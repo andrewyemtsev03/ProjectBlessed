@@ -9,7 +9,7 @@ export class Input {
     addEventListener('pointerup', e => { if (e.button === 0) this.lmb = false; }); el.addEventListener('contextmenu', e => e.preventDefault());
     el.addEventListener('wheel', e => { if (this.live) { e.preventDefault(); this.wheel += Math.sign(e.deltaY); } }, { passive: false });
   }
-  queue(a) { this.act = a; this.actT = .28; }
+  queue(a) { this.act = a; this.actT = a === 'slash' ? .46 : .28; } // a second click made early in a swing waits for it
   take() { const a = this.act; this.act = null; return a; }
   tick(dt) { if (this.act && (this.actT -= dt) < 0) this.act = null; }
   // screen-space direction, up = away from the camera
