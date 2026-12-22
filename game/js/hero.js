@@ -4,15 +4,15 @@ import * as THREE from 'three';
 import { U } from './style.js';
 
 export const SIZE = 1.2;
-// clip segments, in clip seconds: d is how long the move lasts in the game, hit is when it lands (0..1 of d)
-export const MOVES = {
-  slash1: { d: .46, hit: .57, clip: 'slash', a: .28, b: .95 },
-  slash2: { d: .50, hit: .50, clip: 'combo', a: 1.68, b: 2.42 },
-  slash3: { d: .62, hit: .56, clip: 'combo', a: 2.60, b: 3.42 },
-  toll: { d: .95, hit: .53, clip: 'heavy', a: .40, b: 1.75 },
-  hurt: { d: .5, hit: 2, clip: 'hit', a: .1, b: .9 },
-  dead: { d: 2.6, hit: 2, clip: 'dead', a: 0, b: 2.9, hold: 1 },
-};
+// The one attack, in seconds from the click. Coil, cut, follow through, come to rest.
+// wind: blade is cocked and the front foot is down; cut: the sweep is over; hit: the blade crosses straight ahead
+export const ATK = { step: .16, wind: .13, hit: .2095, cut: .245, rest: .42, dodge: .27, move: .38, again: .44, end: .94 };
+const C0 = .33, C1 = .455, C2 = .67, C3 = .81, C4 = 1.22, clamp = x => Math.max(0, Math.min(1, x));
+// which moment of the recorded swing to show: slow into the coil, whip through the cut, let the weight die away
+const swingTime = t => t < ATK.wind ? C0 + (C1 - C0) * (1 - (1 - t / ATK.wind) ** 2.6) : t < ATK.cut ? C1 + (C2 - C1) * ((t - ATK.wind) / (ATK.cut - ATK.wind)) ** 1.35 : t < ATK.rest ? C2 + (C3 - C2) * (1 - (1 - (t - ATK.cut) / (ATK.rest - ATK.cut)) ** 3) : C3 + (C4 - C3) * ((u => u * u * (3 - 2 * u))(clamp((t - ATK.rest) / (ATK.end - ATK.rest))));
+// the part of the cut that leaves a mark in the air: from beside his right hip to past his left
+const cutAt = c => ATK.wind + (ATK.cut - ATK.wind) * ((c - C1) / (C2 - C1)) ** (1 / 1.35), ARC0 = cutAt(.505), ARC1 = cutAt(.662);
+const MOVES = { slash: { d: ATK.end, clip: 'slash' }, hurt: { d: .5, clip: 'hit', a: .1, b: .9 }, dead: { d: 2.6, clip: 'dead', a: 0, b: 2.9, hold: 1 } };
 let D = null; // loaded once, before the first hero is made
 const bytes = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
 const pic = async (url, n) => { const t = new THREE.Texture(await createImageBitmap(await (await fetch(url)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); t.flipY = false; t.premultiplyAlpha = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = n; t.needsUpdate = true; return t; };
@@ -22,7 +22,7 @@ export async function loadHero(base = 'hero/') {
   for (const [k, g] of Object.entries(j.G)) { const b = new THREE.BufferGeometry(), at = (n, T, s, z) => b.setAttribute(n, new THREE.BufferAttribute(new T(bytes(s)), z, T !== Float32Array)); at('position', Int16Array, g.p, 4); at('normal', Int8Array, g.nm, 4); at('uv', Uint16Array, g.uv, 2); if (g.j) { b.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(bytes(g.j)), 4)); at('skinWeight', Uint8Array, g.w, 4); } if (g.cu) { at('aCu', Float32Array, g.cu, 2); at('aCo', Int16Array, g.co, 4); at('aCn', Int8Array, g.cn, 4); } b.setIndex(new THREE.BufferAttribute(g.n < 65536 ? new Uint16Array(bytes(g.i)) : new Uint32Array(bytes(g.i)), 1)); geo[k] = b; }
   const clips = {}, nb = j.bones.length, hip = j.bones[0].w; for (const [k, c] of Object.entries(j.clips)) { const q = new Int16Array(bytes(c.q)), h = new Float32Array(bytes(c.h)), Q = new Float32Array(q.length); for (let i = 0; i < q.length; i++) Q[i] = q[i] / 32767;
     // the game moves him, so travel is taken out of the clip and only the sway stays
-    const s = k === 'roll' ? 0 : k === 'dead' ? 1e9 : 9; if (k === 'roll') for (let f = 0; f < c.f; f++) { h[f * 3] = hip[0]; h[f * 3 + 2] = hip[2]; } else if (k !== 'dead') { const o = h.slice(); for (let f = 0; f < c.f; f++) for (const a of [0, 2]) { let m = 0, w = 0; for (let g = 0; g < c.f; g++) { const e = Math.exp(-(((g - f) / s) ** 2) / 2); m += o[g * 3 + a] * e; w += e; } h[f * 3 + a] = hip[a] + (o[f * 3 + a] - m / w) * .8; } } else { const x = h[0], z = h[2]; for (let f = 0; f < c.f; f++) { h[f * 3] += hip[0] - x; h[f * 3 + 2] += hip[2] - z; } }
+    const s = k === 'roll' ? 0 : k === 'dead' ? 1e9 : 9; if (k === 'roll') for (let f = 0; f < c.f; f++) { h[f * 3] = hip[0]; h[f * 3 + 2] = hip[2]; } else if (k !== 'dead' && k !== 'slash') { const o = h.slice(); for (let f = 0; f < c.f; f++) for (const a of [0, 2]) { let m = 0, w = 0; for (let g = 0; g < c.f; g++) { const e = Math.exp(-(((g - f) / s) ** 2) / 2); m += o[g * 3 + a] * e; w += e; } h[f * 3 + a] = hip[a] + (o[f * 3 + a] - m / w) * .8; } } else { const f0 = k === 'slash' ? 10 : 0, x = h[f0 * 3], z = h[f0 * 3 + 2]; for (let f = 0; f < c.f; f++) { h[f * 3] += hip[0] - x; h[f * 3 + 2] += hip[2] - z; } }
     clips[k] = { f: c.f, len: (c.f - 1) / 30, Q, h }; }
   D = { bones: j.bones, geo, tex, clips, cloth: j.cloth, nb };
 }
@@ -88,7 +88,7 @@ export class Hero {
     // the halo: a broken gold ring and its rays, standing behind the hood
     const gold = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: { uT: U.uT }, vertexShader: 'out vec3 n;out float z;void main(){n=normalize(mat3(modelViewMatrix)*normal);vec4 v=modelViewMatrix*vec4(position,1.);z=-v.z*.01;gl_Position=projectionMatrix*v;}', fragmentShader: 'precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 n;in float z;uniform float uT;void main(){float l=.55+.45*smoothstep(-.4,.7,dot(normalize(n),vec3(-.3,.8,.5)));oC=vec4(vec3(.98,.62,.20)*l*(1.02+.06*sin(uT*3.1)),1.);oG=vec4(n.xy*.5+.5,z,.95);}' }); this.halo = new THREE.Group(); const H = this.b('Head'); const hw = H.getWorldQuaternion(new THREE.Quaternion()); this.halo.quaternion.copy(hw.invert()); this.halo.position.set(0, .13, -.17).applyQuaternion(this.halo.quaternion); H.add(this.halo);
     const seg = (a0, a1) => new THREE.TorusGeometry(.225, .0075, 5, 40, a1 - a0).rotateZ(a0); for (const g of [seg(-.95, 2.15), seg(2.42, 4.35), ...[-.75, -.3, .15, .6, 1.05, 1.5, 1.95, 2.55, 3.0, 3.45, 3.9].map((a, i) => { const L = i % 2 ? .055 : .095; return new THREE.ConeGeometry(.011, L, 4).translate(0, .235 + L / 2, 0).rotateZ(a - Math.PI / 2); })]) { const m = new THREE.Mesh(g, gold); m.frustumCulled = false; this.halo.add(m); }
-    this.carry = [['RightArm', .68], ['RightForeArm', .75], ['RightHand', .8]].map(([n, k]) => [D.bones.findIndex(b => b.n === n), k]); this.lamp = new THREE.Vector3(); this.pose(this.P, 'idle', 0, 1); this.apply(this.P);
+    this.ribbon = new Ribbon(scene); this.carry = [['RightArm', .68], ['RightForeArm', .75], ['RightHand', .8]].map(([n, k]) => [D.bones.findIndex(b => b.n === n), k]); this.lamp = new THREE.Vector3(); this.pose(this.P, 'idle', 0, 1); this.apply(this.P);
   }
   get mat() { return this.parts[0].material; }
   shadow(on) { for (const m of this.parts) m.material = on ? m.userData.b : m.userData.a; }
@@ -97,19 +97,48 @@ export class Hero {
   mix(a, b, k) { // b into a
     for (let o = 0; o < a.q.length; o += 4) { const s = a.q[o] * b.q[o] + a.q[o + 1] * b.q[o + 1] + a.q[o + 2] * b.q[o + 2] + a.q[o + 3] * b.q[o + 3] < 0 ? -1 : 1; let l = 0; for (let e = 0; e < 4; e++) { const v = a.q[o + e] + (b.q[o + e] * s - a.q[o + e]) * k; a.q[o + e] = v; l += v * v; } l = 1 / Math.sqrt(l || 1); for (let e = 0; e < 4; e++) a.q[o + e] *= l; } for (let e = 0; e < 3; e++) a.h[e] += (b.h[e] - a.h[e]) * k; return a; }
   apply(p) { for (let i = 0; i < this.bones.length; i++) { this.bones[i].quaternion.set(p.q[i * 4], p.q[i * 4 + 1], p.q[i * 4 + 2], p.q[i * 4 + 3]).normalize(); } this.bones[0].position.fromArray(p.h); }
-  play(name) { this.move = MOVES[name]; this.name = name; this.mt = 0; this.key = ''; }
-  stop() { this.move = null; }
+  play(name) { this.move = MOVES[name]; this.name = name; this.mt = 0; this.key = ''; if (name === 'slash') this.ribbon.start(); }
+  stop(ft) { this.move = null; this.out = ft; }
+  // one instant of the swing, blended out of whatever he was doing when it began
+  swingPose(t) { this.pose(this.A, 'slash', swingTime(t)); const k = clamp(t / .07), e = k * k * (3 - 2 * k); this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, this.A, e); this.apply(this.P); const u = clamp((t - ATK.wind) / (ATK.cut - ATK.wind + .03)); this.sword.scale.set(.7, .7 * (1 + .16 * Math.sin(u * Math.PI)), .7); }
   update(dt, speed, ground) {
     this.t += dt; this.run += (speed - this.run) * Math.min(1, dt * 11); const r = this.run, P = this.A; this.phase = (this.phase + dt * (r < .5 ? .97 : .97 + (r - .5) * 2 * 1.05)) % 1; let key = 'loco', ft = .13;
-    if (this.tumble > 0) { key = 'roll'; ft = .05; this.pose(P, 'roll', D.clips.roll.len * (.04 + .92 * this.tumble)); }
-    else if (this.move) { const m = this.move; this.mt += dt / m.d; key = 'm' + this.name; ft = .07; this.pose(P, m.clip, m.a + (m.b - m.a) * Math.min(1, this.mt)); if (this.mt >= 1 && !m.hold) this.move = null; }
-    else if (r < .5) { this.pose(P, 'idle', this.t * .8, 1); this.mix(P, this.pose(this.B, 'walk', this.phase * D.clips.walk.len, 1), r * 2); }
-    else { this.pose(P, 'walk', this.phase * D.clips.walk.len, 1); this.mix(P, this.pose(this.B, 'run', this.phase * D.clips.run.len, 1), r * 2 - 1); }
-    if (key === 'loco' && r > .02) { const I = this.pose(this.B, 'idle', this.t * .8, 1); for (const [i, k] of this.carry) { const o = i * 4, g = k * Math.min(1, r * 1.5); let d = 0; for (let e = 0; e < 4; e++) d += P.q[o + e] * I.q[o + e]; for (let e = 0; e < 4; e++) P.q[o + e] += (I.q[o + e] * Math.sign(d || 1) - P.q[o + e]) * g; } } // the sword arm trails instead of pumping
-    if (key !== this.key) { this.F.q.set(this.P.q); this.F.h.set(this.P.h); this.key = key; this.fade = 0; this.fadeT = ft; } this.fade = Math.min(1, this.fade + dt / this.fadeT); const k = this.fade * this.fade * (3 - 2 * this.fade);
-    this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, P, k); this.apply(this.P); this.hit.value = Math.max(0, this.hit.value - dt * 5);
+    if (this.move === MOVES.slash) {
+      if (this.key !== 'slash') { this.F.q.set(this.P.q); this.F.h.set(this.P.h); this.key = 'slash'; }
+      const a = this.mt, b = this.mt + dt; this.mt = b; const from = Math.max(a, ARC0), to = Math.min(b, ARC1);
+      // the trail is read off the blade itself, several times a frame, so it bends exactly as the sword does
+      if (to > from) { const n = Math.max(1, Math.min(10, Math.ceil((to - from) / .0035))); for (let i = 1; i <= n; i++) { this.swingPose(from + (to - from) * i / n); this.root.updateMatrixWorld(true); this.ribbon.add(this.sword.matrixWorld, (from + (to - from) * i / n - ARC0) / (ARC1 - ARC0)); } }
+      this.swingPose(b); if (b >= ATK.end) this.stop(.28);
+    } else {
+      this.sword.scale.setScalar(.7);
+      if (this.tumble > 0) { key = 'roll'; ft = .05; this.pose(P, 'roll', D.clips.roll.len * (.04 + .92 * this.tumble)); }
+      else if (this.move) { const m = this.move; this.mt += dt / m.d; key = 'm' + this.name; ft = .07; this.pose(P, m.clip, m.a + (m.b - m.a) * Math.min(1, this.mt)); if (this.mt >= 1 && !m.hold) this.move = null; }
+      else if (r < .5) { this.pose(P, 'idle', this.t * .8, 1); this.mix(P, this.pose(this.B, 'walk', this.phase * D.clips.walk.len, 1), r * 2); }
+      else { this.pose(P, 'walk', this.phase * D.clips.walk.len, 1); this.mix(P, this.pose(this.B, 'run', this.phase * D.clips.run.len, 1), r * 2 - 1); }
+      if (key === 'loco' && r > .02) { const I = this.pose(this.B, 'idle', this.t * .8, 1); for (const [i, k] of this.carry) { const o = i * 4, g = k * Math.min(1, r * 1.5); let d = 0; for (let e = 0; e < 4; e++) d += P.q[o + e] * I.q[o + e]; for (let e = 0; e < 4; e++) P.q[o + e] += (I.q[o + e] * Math.sign(d || 1) - P.q[o + e]) * g; } } // the sword arm trails instead of pumping
+      if (key !== this.key) { this.F.q.set(this.P.q); this.F.h.set(this.P.h); if (key === 'loco' && this.out) ft = this.out; this.out = 0; this.key = key; this.fade = 0; this.fadeT = ft; } this.fade = Math.min(1, this.fade + dt / this.fadeT); const k = this.fade * this.fade * (3 - 2 * this.fade);
+      this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, P, k); this.apply(this.P);
+    }
+    this.hit.value = Math.max(0, this.hit.value - dt * 5); this.ribbon.update(dt);
     this.root.updateMatrixWorld(true); this.skel.update(); const h = this.bones[0]; this.lamp.set(.155, -.12, .15).applyMatrix4(h.matrixWorld); this.cloak.update(dt, ground);
   }
+}
+
+// The cut hanging in the air: a band between two points on the blade, thinning toward the tip as it fades.
+const RB = 64, LIFE = .15;
+class Ribbon {
+  constructor(scene) {
+    this.s = []; this.n = 0; const g = this.g = new THREE.BufferGeometry(), ix = []; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(RB * 6), 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('aV', new THREE.BufferAttribute(new Float32Array(RB * 6), 3).setUsage(THREE.DynamicDrawUsage)); for (let i = 0; i < RB - 1; i++) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); g.setIndex(ix);
+    this.m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexShader: 'in vec3 aV;out vec3 v;void main(){v=aV;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}', fragmentShader: `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 v;
+      float h(vec2 a){a=fract(a*vec2(123.34,456.21));a+=dot(a,a+45.32);return fract(a.x*a.y);}float n2(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+      // v: age, place along the blade, place along the arc. A brushed crescent, fattest where it lands.
+      void main(){float a=clamp(v.x,0.,1.),e=v.y,q=v.z;float w=pow(max(sin(3.1416*clamp(q*.92+.06,0.,1.)),0.),.75)*(1.-.72*a*a);float in0=1.-.74*w;float t=(e-in0)/max(1.-in0,.02);
+      float br=n2(vec2(e*30.,q*4.+2.))*.6+n2(vec2(e*88.,q*9.))*.4;float dry=smoothstep(.0,.5,t+(br-.62)*(.55+a*1.1));float edge=smoothstep(.80,.96,t+(br-.5)*.12)*smoothstep(1.,.97,e);
+      float k=(dry*(.20+.72*br*t)+edge*.62)*step(0.,t)*smoothstep(0.,.10,q)*pow(1.-a,1.1);if(k<.006)discard;vec3 c=mix(vec3(1.,.95,.84),vec3(.96,.44,.14),smoothstep(.0,.75,a*1.2+(1.-t)*.5));oC=vec4(c*k,k*.7);oG=vec4(0.);}` })); this.m.frustumCulled = false; this.m.renderOrder = 10; this.m.visible = false; scene.add(this.m); this.a = new THREE.Vector3(); this.b = new THREE.Vector3();
+  }
+  start() { this.s.length = 0; }
+  add(M, u) { const a = this.a.set(0, -.30, 0).applyMatrix4(M), b = this.b.set(0, -1.74, 0).applyMatrix4(M); this.s.push([a.x, a.y, a.z, b.x, b.y, b.z, 0, u]); if (this.s.length > RB) this.s.shift(); }
+  update(dt) { const S = this.s; for (const q of S) q[6] += dt / LIFE; while (S.length && S[0][6] > 1) S.shift(); this.m.visible = S.length > 1; if (!this.m.visible) return; const P = this.g.attributes.position, V = this.g.attributes.aV; S.forEach((q, i) => { P.setXYZ(i * 2, q[0], q[1], q[2]); P.setXYZ(i * 2 + 1, q[3], q[4], q[5]); V.setXYZ(i * 2, q[6], 0, q[7]); V.setXYZ(i * 2 + 1, q[6], 1, q[7]); }); P.needsUpdate = V.needsUpdate = true; this.g.setDrawRange(0, (S.length - 1) * 6); }
 }
 
 // Cloth: a coarse sheet hung from the shoulders; the sculpted cloak rides on it.

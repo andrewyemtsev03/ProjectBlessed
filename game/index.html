@@ -64,18 +64,17 @@ body.touch .sk em{display:none}body.touch .sk em+em{display:inline}
 <section id="title">
   <h1>Project<br>Blessed</h1>
   <button id="go" disabled>Loading</button>
-  <ul id="keys"><li><b>WASD</b> walk</li><li><b>Left click</b> strike</li><li><b>Right click</b> toll</li><li><b>Space</b> roll</li><li><b>Wheel</b> zoom</li></ul>
+  <ul id="keys"><li><b>WASD</b> walk</li><li><b>Left click</b> strike</li><li><b>Space</b> roll</li><li><b>Wheel</b> zoom</li></ul>
 </section>
 <div id="cap" role="status"><h2></h2><p></p></div>
 <div id="hud">
   <div class="sk" id="s-slash" data-act="slash"><i><svg viewBox="0 0 50 50"><path d="M6 40C22 40 38 28 43 6 47 26 35 46 12 47Z" fill="#cdb88d"/><path d="M10 43C25 42 37 32 42 15" stroke="#b5562f" stroke-width="2" fill="none"/></svg></i><em>Left click</em><em>Strike</em></div>
-  <div class="sk" id="s-toll" data-act="toll"><i><svg viewBox="0 0 50 50"><path d="M25 6c2 0 3 2 3 4 8 3 9 12 10 20l4 6H8l4-6c1-8 2-17 10-20 0-2 1-4 3-4zM20 39h10c0 7-10 7-10 0z" fill="#cdb88d"/><path d="M3 16c-2 6-2 12 0 18M47 16c2 6 2 12 0 18" stroke="#b5562f" stroke-width="3.4" fill="none"/></svg><u></u></i><em>Right click</em><em>Toll</em></div>
   <div class="sk" id="s-dodge" data-act="dodge"><i><svg viewBox="0 0 50 50"><path d="M41 25A16 16 0 1 1 30 10l-2 6a10 10 0 1 0 6 9h-6l10-12 10 12z" fill="#cdb88d"/><path d="M4 44h30" stroke="#b5562f" stroke-width="3.4"/></svg><u></u></i><em>Space</em><em>Roll</em></div>
 </div>
 <div id="side"><button id="b-snd" aria-pressed="true">Sound on</button><button id="b-help" aria-expanded="false">Controls</button></div>
 <div id="panel" hidden>
   <h2>Controls</h2>
-  <dl><dt>WASD, arrows</dt><dd>Walk</dd><dt>Left click, J</dt><dd>Strike. Three in a row ends heavy.</dd><dt>Right click, Q</dt><dd>Toll: leap and ring the ground</dd><dt>Space</dt><dd>Roll</dd><dt>Wheel</dt><dd>Zoom</dd><dt>M</dt><dd>Sound</dd></dl>
+  <dl><dt>WASD, arrows</dt><dd>Walk</dd><dt>Left click, J</dt><dd>Strike. Hold to keep swinging.</dd><dt>Space</dt><dd>Roll</dd><dt>Wheel</dt><dd>Zoom</dd><dt>M</dt><dd>Sound</dd></dl>
   <strong>Walk with</strong>
   <div class="r"><button id="m-keys" aria-pressed="true">Keys</button><button id="m-click" aria-pressed="false">Mouse click</button></div>
 </div>

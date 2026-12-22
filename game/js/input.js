@@ -1,12 +1,12 @@
 // input.js: keyboard, mouse and touch, turned into a move vector, an aim point and buffered actions.
 export class Input {
   constructor(el) {
-    this.k = new Set(); this.mx = 0; this.my = 0; this.lmb = false; this.rmb = false; this.wheel = 0; this.act = null; this.actT = 0; this.touch = null; this.stick = [0, 0]; this.live = false;
-    addEventListener('keydown', e => { if (!this.live) return; if (e.repeat) { if (e.code === 'Space') e.preventDefault(); return; } this.k.add(e.code); if (e.code === 'Space') { e.preventDefault(); this.queue('dodge'); } if (e.code === 'KeyQ') this.queue('toll'); if (e.code === 'KeyJ') this.queue('slash'); if (/^Arrow/.test(e.code)) e.preventDefault(); this.onKey?.(e.code); });
-    addEventListener('keyup', e => this.k.delete(e.code)); addEventListener('blur', () => { this.k.clear(); this.lmb = this.rmb = false; });
+    this.k = new Set(); this.mx = 0; this.my = 0; this.lmb = false; this.wheel = 0; this.act = null; this.actT = 0; this.touch = null; this.stick = [0, 0]; this.live = false;
+    addEventListener('keydown', e => { if (!this.live) return; if (e.repeat) { if (e.code === 'Space') e.preventDefault(); return; } this.k.add(e.code); if (e.code === 'Space') { e.preventDefault(); this.queue('dodge'); } if (e.code === 'KeyJ') this.queue('slash'); if (/^Arrow/.test(e.code)) e.preventDefault(); this.onKey?.(e.code); });
+    addEventListener('keyup', e => this.k.delete(e.code)); addEventListener('blur', () => { this.k.clear(); this.lmb = false; });
     el.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { this.mx = e.clientX; this.my = e.clientY; } });
-    el.addEventListener('pointerdown', e => { if (!this.live || e.pointerType === 'touch') return; e.preventDefault(); window.focus(); this.mx = e.clientX; this.my = e.clientY; if (e.button === 0) { this.lmb = true; this.lmbNew = true; } if (e.button === 2) { this.rmb = true; this.queue('toll'); } });
-    addEventListener('pointerup', e => { if (e.button === 0) this.lmb = false; if (e.button === 2) this.rmb = false; }); el.addEventListener('contextmenu', e => e.preventDefault());
+    el.addEventListener('pointerdown', e => { if (!this.live || e.pointerType === 'touch') return; e.preventDefault(); window.focus(); this.mx = e.clientX; this.my = e.clientY; if (e.button === 0) { this.lmb = true; this.lmbNew = true; } });
+    addEventListener('pointerup', e => { if (e.button === 0) this.lmb = false; }); el.addEventListener('contextmenu', e => e.preventDefault());
     el.addEventListener('wheel', e => { if (this.live) { e.preventDefault(); this.wheel += Math.sign(e.deltaY); } }, { passive: false });
   }
   queue(a) { this.act = a; this.actT = .28; }

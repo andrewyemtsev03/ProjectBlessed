@@ -137,6 +137,9 @@ void main(){
   oC=vec4(col,1.);
   vec3 vn3=normalize(mat3(viewMatrix)*mix(G,N,.35));
   oG=vec4(vn3.xy*.5+.5,dist*.01,ground?.5:vX.x);
+  #ifdef NOINK
+  oG=vec4(.5,.5,0.,0.);
+  #endif
 }`;
 
 export function worldMaterial(defs = {}, extra = {}) {
