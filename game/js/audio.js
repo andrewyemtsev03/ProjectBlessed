@@ -1,7 +1,7 @@
 // audio.js: recorded sounds (snd/), placed in the world. Rule: every sound has something on screen that makes it. The only thing that
 // runs all the time is the rain, a field recording. Sources: rain by alex36917 and thunder by Digifish music (CC BY, edited); all else
 // is public domain (CC0): Kenney, Versilian Community Sample Library, SFX Kit by Wyzowl.
-const db = x => 10 ** (x / 20), SLOW = new Set(['town', 'dying', 'thunder', 'ash', 'fallen', 'light', 'knell']), BED = db(-16), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), R = Math.random;
+const db = x => 10 ** (x / 20), SLOW = new Set(['town', 'dying', 'thunder', 'ash', 'fallen', 'light', 'knell']), BED = db(-17.4), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), R = Math.random;
 const keep = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 export class Sound {
   constructor() { this.on = true; this.rain = keep.get('pb-rain') !== '0'; this.buf = {}; this.last = {}; this.rises = new Map(); this.live = 0; this.lx = this.lz = 0; this.rx = Math.SQRT1_2; this.rz = -Math.SQRT1_2; this.ready = this.fetch(); }
