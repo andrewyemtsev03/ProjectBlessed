@@ -129,7 +129,7 @@ export class Bellwraith {
       if (this.st >= w.wind) { this.ring(g, w); if (++this.ti >= this.tolls.length) { this.tell = null; this.go('dizzy'); this.spin = this.tolls === FURY ? 2.5 : 1.75; } else { this.st = 0; g.snd.raise(this.tolls[this.ti].wind, this.ti, [this.x, this.z], 0, this); } } void first;
     } else if (S === 'dizzy') { if (this.st > this.spin) { this.go('chase'); this.cool = fury ? .3 : .55; } }
     else if (S === 'stagger') { if (this.st > .72) { this.go('chase'); this.cool = 0; } }
-    if (this.snag > 0) { this.snag -= dt; vx *= .6; vz *= .6; }
+    if (this.snag > 0) { this.snag -= dt; vx *= .8; vz *= .8; }
     // walking, shoving, solid ground
     if (look !== null) { const a = turn(look, this.face); this.face += clamp(a, -dt * (S === 'wind' ? 2.4 : 3.6), dt * (S === 'wind' ? 2.4 : 3.6)); } const ac = Math.min(1, dt * 6); this.vx += (vx - this.vx) * ac; this.vz += (vz - this.vz) * ac; const kd = Math.exp(-dt * 7); this.kx *= kd; this.kz *= kd;
     if (S !== 'die') { { const e = 1 + (clamp(D.gait.v[Math.min(D.gait.n - 1, this.phase * D.gait.n | 0)] / D.gait.mean, .35, 1.7) - 1) * .75 * this.walk; this.x += (this.vx * e + this.kx) * dt; this.z += (this.vz * e + this.kz) * dt; } for (const o of g.foes) if (o !== this && !o.dead) { const q = Math.hypot(this.x - o.x, this.z - o.z) || .01, e = 1.3 - q; if (e > 0) { this.x += (this.x - o.x) / q * e * .5; this.z += (this.z - o.z) / q * e * .5; } } const p = this.v[0].set(this.x, 0, this.z); g.push(p, .40); this.x = p.x; this.z = p.z; } const gy = this.hgt(this.x, this.z); this.y += (gy - this.y) * Math.min(1, dt * 14); if (Math.abs(gy - this.y) > 1.2) this.y = gy;
