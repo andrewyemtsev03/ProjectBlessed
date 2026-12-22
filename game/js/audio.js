@@ -4,11 +4,20 @@
 const db = x => 10 ** (x / 20), SLOW = new Set(['town', 'wake', 'dying', 'thunder', 'ash', 'fallen', 'light', 'knell']), BED = db(-13), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), R = Math.random;
 const keep = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 export class Sound {
-  constructor() { this.on = true; this.rain = keep.get('pb-rain') !== '0'; this.raw = {}; this.buf = {}; this.last = {}; this.rises = new Map(); this.live = 0; this.lx = this.lz = 0; this.rx = Math.SQRT1_2; this.rz = -Math.SQRT1_2; this.ready = this.fetch(); }
-  async fetch() { try { const L = this.list = await (await fetch('snd/list.json')).json(), get = async (k, f) => { const b = await (await fetch('snd/' + f)).arrayBuffer(); if (this.c) await this.open(k, b); else this.raw[k] = b; }; await Promise.all([get('square', 'square.wav'), ...Object.entries(L).flatMap(([n, c]) => Array.from({ length: c }, (_, i) => get(n + i, `${n}${i}.${SLOW.has(n) ? 'mp3' : 'wav'}`)))]); await get('rain', 'rain.mp3'); } catch { /* the game plays on, silently */ } }
-  async open(k, b) { try { this.buf[k] = await this.c.decodeAudioData(b); } catch { return; } if (k === 'square') this.room.buffer = this.buf.square; if (k === 'rain') this.pour(); }
+  constructor() { this.on = true; this.rain = keep.get('pb-rain') !== '0'; this.buf = {}; this.last = {}; this.rises = new Map(); this.live = 0; this.lx = this.lz = 0; this.rx = Math.SQRT1_2; this.rz = -Math.SQRT1_2; this.ready = this.fetch(); }
+  // everything is fetched and decoded while the title is up, so the first click already has every sound. A file that fails is asked for
+  // again, and never takes the others down with it
+  async fetch() {
+    const O = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!O) return; const dec = new O(2, 1, 44100), nap = t => new Promise(r => setTimeout(r, t));
+    const take = async f => { for (let k = 0; ; k++) { try { const r = await fetch('snd/' + f); if (!r.ok) throw 0; return r; } catch { if (k > 4) return null; await nap(300 * 2 ** k); } } }, get = async (k, f) => { const r = await take(f); if (r) try { const b = await r.arrayBuffer(); if (k === 'square') this.echo = b.slice(0); this.buf[k] = await dec.decodeAudioData(b); this.wire(k); } catch { /* that one stays silent */ } };
+    const r = await take('list.json'); if (!r) return; const L = this.list = await r.json(); await Promise.all([get('rain', 'rain.mp3'), get('square', 'square.wav'), ...Object.entries(L).flatMap(([n, c]) => Array.from({ length: c }, (_, i) => get(n + i, `${n}${i}.${SLOW.has(n) ? 'mp3' : 'wav'}`)))]);
+  }
+  wire(k) { if (!this.c || !this.buf[k]) return; if (k === 'square') { if (this.echo) this.c.decodeAudioData(this.echo).then(b => { this.room.buffer = b; }).catch(() => {}); this.echo = null; } // an echo must have the sample rate of the player's own sound card
+    if (k === 'rain') this.pour(); }
   start() {
-    if (this.c) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.graph(new C({ latencyHint: 'interactive' })); for (const [k, b] of Object.entries(this.raw)) this.open(k, b); this.raw = {}; document.addEventListener('visibilitychange', () => document.hidden ? this.c.suspend() : this.c.resume());
+    if (this.c) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.graph(new C({ latencyHint: 'interactive' })); this.wire('square'); this.wire('rain');
+    // browsers may hold sound back at first or after a switch of tab: any click or key wakes it
+    const wake = () => { if (!document.hidden && this.c.state !== 'running') this.c.resume(); }; wake(); for (const e of ['pointerdown', 'keydown']) addEventListener(e, wake, true); document.addEventListener('visibilitychange', () => document.hidden ? this.c.suspend() : this.c.resume());
   }
   graph(c) { // sounds -> master -> a ceiling that only catches the peaks; a little of each goes through the square's echo
     this.c = c; const g = v => { const n = c.createGain(); n.gain.value = v; return n; }, lim = c.createDynamicsCompressor(); lim.threshold.value = -4; lim.ratio.value = 20; lim.knee.value = 3; lim.attack.value = .001; lim.release.value = .08;
@@ -31,7 +40,7 @@ export class Sound {
   cut(on, d, at, crit) { const r = d > 0 ? 1 : .95; this.play(on === 'wood' ? 'flesh' : on, { at, r, w: .08, far: 14, g: on === 'wood' ? .55 : 1 }); if (crit) this.play('crit', { at, w: .12, far: 14 }); }
   dent(d, at, crit) { this.play('dent', { at, r: d > 0 ? 1 : .944, g: crit ? 1.35 : 1, w: .12, far: 14, vary: .012 }); }
   smash(sack, at) { this.play(sack ? 'sack' : 'wood', { at, w: .09, far: 13 }); }
-  step(soft) { this.play(soft ? 'grass' : 'stone', { g: (this.foot = !this.foot) ? 1 : .88, w: .04, vary: .05 }); }
+  step(soft) { this.play(soft ? 'grass' : 'stone', { g: (this.foot = !this.foot) ? .6 : .53, w: .04, vary: .05 }); }
   dodge() { this.play('roll', { w: .05 }); }
   light() { this.play('light', { w: .15, vary: 0 }); }
   wound() { this.play('wound', { w: .06 }); }
