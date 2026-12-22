@@ -8,9 +8,10 @@ import { FRAG, depthOf, bytes, pic, veil } from './hero.js';
 export const BIG = 1.55, HP = 360;
 // one toll: seconds of raising the mallet, reach of the ring in metres. Below half health he rings three times, each wider than the last
 export const TOLL = [{ wind: .95, R: 4.1 }], FURY = [{ wind: .80, R: 3.2 }, { wind: .56, R: 4.3 }, { wind: .74, R: 5.6 }];
-const SPEED = 2.35, SEE = 8.5, LOSE = 17, SLAM = .10, V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q4 = () => new THREE.Quaternion();
+const SPEED = 1.95, SEE = 8.5, LOSE = 17, SLAM = .10, V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q4 = () => new THREE.Quaternion();
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = x => { x = clamp(x); return x * x * (3 - 2 * x); }, turn = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 let D = null;
+export const info = () => D;
 export async function loadBell(base = 'bell/') {
   const [j, bc, bn, mc, mn] = await Promise.all([fetch(base + 'bell.json').then(r => r.json()), pic(base + 'body_c.webp', 4), pic(base + 'body_n.webp', 4), pic(base + 'mallet_c.webp', 4), pic(base + 'mallet_n.webp', 4)]), geo = {};
   for (const [k, g] of Object.entries(j.G)) { const b = new THREE.BufferGeometry(), ib = new THREE.InterleavedBuffer(new Int16Array(bytes(g.p)), 4); b.setAttribute('position', new THREE.InterleavedBufferAttribute(ib, 3, 0, true)); b.setAttribute('aL', new THREE.InterleavedBufferAttribute(ib, 1, 3, true)); b.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(bytes(g.nm)), 4, true)); b.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(bytes(g.uv)), 2, true)); if (g.j) { b.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(bytes(g.j)), 4)); b.setAttribute('skinWeight', new THREE.BufferAttribute(new Uint8Array(bytes(g.w)), 4, true)); } b.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(g.i)), 1)); geo[k] = b; }
@@ -18,7 +19,14 @@ export async function loadBell(base = 'bell/') {
     // travel comes out of the clip; the sway stays. The fall keeps its own path
     const s = 14; if (k === 'die') { const x = h[0], z = h[2]; for (let f = 0; f < c.f; f++) { h[f * 3] += hip[0] - x; h[f * 3 + 2] = hip[2] + (h[f * 3 + 2] - z) * .55; } } else { const o = h.slice(); for (let f = 0; f < c.f; f++) for (const a of [0, 2]) { let m = 0, w = 0; for (let g = 0; g < c.f; g++) { const e = Math.exp(-(((g - f) / s) ** 2) / 2); m += o[g * 3 + a] * e; w += e; } h[f * 3 + a] = hip[a] + (o[f * 3 + a] - m / w) * .8; } }
     clips[k] = { f: c.f, len: (c.f - 1) / 30, Q, h }; }
-  D = { ...j, geo, clips, nb: j.bones.length, tex: { body: [bc, bn], mallet: [mc, mn] } };
+  D = { gait: gait(j.bones, clips.walk), ...j, geo, clips, nb: j.bones.length, tex: { body: [bc, bn], mallet: [mc, mn] } };
+}
+
+// reads the walk itself: when each foot is down, and how fast the ground passes under it at every moment
+function gait(bones, c) {
+  const n = c.f - 1, nb = bones.length, id = s => bones.findIndex(b => b.n === s), W = bones.map(() => [V3(), Q4()]), q = Q4(), F = [0, 1].map(() => ({ z: [], y: [], down: [] })); let lo = 9;
+  for (let f = 0; f < n; f++) { bones.forEach((b, i) => { q.fromArray(c.Q, (f * nb + i) * 4); const [p, r] = W[i]; if (b.p < 0) { p.fromArray(c.h, f * 3); r.copy(q); } else { const [pp, pr] = W[b.p]; p.fromArray(b.t).applyQuaternion(pr).add(pp); r.copy(pr).multiply(q); } }); ['LeftToeBase', 'RightToeBase'].forEach((s, k) => { const p = W[id(s)][0]; F[k].z.push(p.z); F[k].y.push(p.y); }); lo = Math.min(lo, c.h[f * 3 + 1]); }
+  const v = []; for (const k of F) { const m = Math.min(...k.y); k.down = k.y.map(y => y < m + .035); } for (let f = 0; f < n; f++) { let s = 0, w = 0; for (const k of F) if (k.down[f]) { s -= (k.z[(f + 1) % n] - k.z[(f - 1 + n) % n]) * 15; w++; } v.push(w ? s / w : NaN); } const g = v.map((_, f) => { let s = 0, w = 0; for (let d = -4; d <= 4; d++) { const x = v[(f + d + n) % n]; if (x === x) { s += Math.max(0, x); w++; } } return w ? s / w : 0; }), mean = g.reduce((a, b) => a + b) / n; return { n, v: g, mean, down: F.map(k => k.down), lo };
 }
 
 const VERT = `
@@ -113,7 +121,7 @@ export class Bellwraith {
     else if (S === 'alert') { look = to; if (this.st > .95) this.go('chase'); }
     else if (S === 'chase') {
       if (g.fallen || d > LOSE) this.go('home'); else if (!away && d < (fury ? 3.3 : 2.9) && this.cool <= 0 && (d < 2.4 || g.walkLine(this.x, this.z, g.pos.x, g.pos.z))) { this.go('wind'); this.tolls = fury ? FURY : TOLL; this.ti = 0; g.snd.creak?.(this.near(g)); }
-      else if (d > 1.75 || away) walkTo(g.pos.x, g.pos.z, SPEED * (fury ? 1.3 : 1)); else look = to;
+      else if (d > 1.75 || away) walkTo(g.pos.x, g.pos.z, SPEED * (fury ? 1.25 : 1)); else look = to;
     } else if (S === 'home') { const [hx, hz, hf] = this.home, q = Math.hypot(hx - this.x, hz - this.z); if (!g.fallen && !away && d < SEE * .8) this.go('chase'); else if (q > .9) walkTo(hx, hz, SPEED * .8); else { look = hf; this.hp = Math.min(this.max, this.hp + dt * 60); this.crackTo = clamp(1 - this.hp / this.max); if (this.st > 1 && this.hp >= this.max) this.go('sleep'); } }
     else if (S === 'wind') {
       const w = this.tolls[this.ti], first = this.ti === 0; if (this.st < w.wind * .6) look = to; this.tell = { x: this.x, y: this.y, z: this.z, R: w.R, p: clamp(this.st / w.wind) };
@@ -122,16 +130,31 @@ export class Bellwraith {
     else if (S === 'stagger') { if (this.st > .72) { this.go('chase'); this.cool = 0; } }
     // walking, shoving, solid ground
     if (look !== null) { const a = turn(look, this.face); this.face += clamp(a, -dt * (S === 'wind' ? 2.4 : 3.6), dt * (S === 'wind' ? 2.4 : 3.6)); } const ac = Math.min(1, dt * 6); this.vx += (vx - this.vx) * ac; this.vz += (vz - this.vz) * ac; const kd = Math.exp(-dt * 7); this.kx *= kd; this.kz *= kd;
-    if (S !== 'die') { this.x += (this.vx + this.kx) * dt; this.z += (this.vz + this.kz) * dt; for (const o of g.foes) if (o !== this && !o.dead) { const q = Math.hypot(this.x - o.x, this.z - o.z) || .01, e = 1.3 - q; if (e > 0) { this.x += (this.x - o.x) / q * e * .5; this.z += (this.z - o.z) / q * e * .5; } } const p = this.v[0].set(this.x, 0, this.z); g.push(p, .40); this.x = p.x; this.z = p.z; } const gy = this.hgt(this.x, this.z); this.y += (gy - this.y) * Math.min(1, dt * 14); if (Math.abs(gy - this.y) > 1.2) this.y = gy;
-    const sp = Math.hypot(this.vx, this.vz); this.walk += (clamp(sp / 1.4) - this.walk) * Math.min(1, dt * 6); const L = D.clips.walk.len, f0 = this.phase; this.phase = (this.phase + dt * (.55 + sp * .62) / L) % 1; void want;
-    if (this.walk > .5) { const n = 8, a = f0 * n | 0, b = this.phase * n | 0; if (a !== b) { g.snd.drag?.(this.near(g)); this.phv += (Math.random() - .5) * 3; } }
-    this.animate(dt, this.state, fury); this.swing(dt, g); this.look(dt, g, fury);
+    if (S !== 'die') { { const e = 1 + (clamp(D.gait.v[Math.min(D.gait.n - 1, this.phase * D.gait.n | 0)] / D.gait.mean, .35, 1.7) - 1) * .75 * this.walk; this.x += (this.vx * e + this.kx) * dt; this.z += (this.vz * e + this.kz) * dt; } for (const o of g.foes) if (o !== this && !o.dead) { const q = Math.hypot(this.x - o.x, this.z - o.z) || .01, e = 1.3 - q; if (e > 0) { this.x += (this.x - o.x) / q * e * .5; this.z += (this.z - o.z) / q * e * .5; } } const p = this.v[0].set(this.x, 0, this.z); g.push(p, .40); this.x = p.x; this.z = p.z; } const gy = this.hgt(this.x, this.z); this.y += (gy - this.y) * Math.min(1, dt * 14); if (Math.abs(gy - this.y) > 1.2) this.y = gy;
+    const sp = Math.hypot(this.vx, this.vz); this.walk += (clamp(sp / 1.1) - this.walk) * Math.min(1, dt * 7); const L = D.clips.walk.len, nat = D.gait.mean * BIG; this.rate = clamp(sp / nat / 1.35, .8, 2.9); this.stride = clamp(sp / nat / this.rate, .5, 1.7); this.phase = (this.phase + dt * this.rate / L + 1) % 1; void want;
+    this.animate(dt, this.state, fury, g); this.swing(dt, g); this.look(dt, g, fury);
   }
   near(g) { return clamp(1 - this.dist(g) / 20) ** 1.4; }
   // the strike: sound leaves the bell, the bell leaves its place
   ring(g, w) { const big = w.R / 4.1; this.thv += 5.2; this.phv -= 9; this.leanV -= 5.5; this.shiver = .035; this.glow = 1.6; this.arcs.visible = true; this.arcs.material.uniforms.p.value = 0; this.arcs.material.uniforms.uP.value = 1; this.slam = 1; g.toll(this, w.R, big, this.ti); }
 
-  animate(dt, S, fury) {
+  // weight: the hips ride low, each foot stays exactly where it lands until it is lifted, and the body sinks onto it
+  legs(dt, g) {
+    const w = this.walk; this.dipV = (this.dipV || 0) + (-(this.dip || 0) * 260 - (this.dipV || 0) * 21) * dt; this.dip = (this.dip || 0) + this.dipV * dt; if (w < .02) { this.feet = null; return; }
+    const G = D.gait, s = Math.sin(this.face), c = Math.cos(this.face), f = Math.min(G.n - 1, this.phase * G.n | 0), F = this.feet || (this.feet = [0, 1].map(() => ({ on: false, p: V3(), o: V3(), k: 0 }))), aim = this.legAim || (this.legAim = [V3(), V3()]);
+    ['Left', 'Right'].forEach((n, i) => { const a = aim[i].setFromMatrixPosition(this.b[n + 'Foot'].matrixWorld), ahead = (a.x - this.x) * s + (a.z - this.z) * c, m = ahead * (this.stride - 1) * w; a.x += s * m; a.z += c * m; const t = F[i], down = G.down[i][f] && w > .5;
+      if (down && !t.on) { t.on = true; t.p.copy(a).add(t.o); this.dipV -= .85 * w; this.leanV += .5; const q = this.near(g); g.snd.tread(q); g.scatter(a.x, this.y, a.z, 3, [0x9fb3aa, 0x7f918a], { v: 1, h: .05, up: 1, l: .28, s: R => [.03, .08 + R() * .07, .03] }); if (q > .55) g.jolt(0, 1, 2.2 * q); } if (!down) t.on = false;
+      if (t.on) { t.o.subVectors(t.p, a); t.o.y = 0; if (t.o.length() > .55) t.on = false; } else t.o.multiplyScalar(Math.exp(-dt * 9)); a.x += t.o.x; a.z += t.o.z; });
+    const h = this.bones[0]; h.position.y = h.position.y + (G.lo + (h.position.y - G.lo) * .38 - .035 - h.position.y) * w + (this.dip || 0) / BIG; h.updateMatrixWorld(true);
+    ['Left', 'Right'].forEach((n, i) => this.plant(n, aim[i]));
+  }
+  plant(n, at) {
+    const A = this.b[n + 'UpLeg'], E = this.b[n + 'Leg'], H = this.b[n + 'Foot'], v = this.v, q = this.q, s = v[1].setFromMatrixPosition(A.matrixWorld), e = v[2].setFromMatrixPosition(E.matrixWorld), h = v[3].setFromMatrixPosition(H.matrixWorld), l1 = s.distanceTo(e), l2 = e.distanceTo(h), sole = H.getWorldQuaternion(q[3]), d = v[4].subVectors(at, s), L = clamp(d.length(), Math.abs(l1 - l2) + .02, (l1 + l2) * .995); d.normalize(); const pole = v[5].subVectors(e, s), fw = v[6].set(Math.sin(this.face), 0, Math.cos(this.face)); pole.addScaledVector(d, -pole.dot(d)).addScaledVector(fw, .12); pole.addScaledVector(d, -pole.dot(d)).normalize(); const c = (l1 * l1 + L * L - l2 * l2) / (2 * l1 * L), kn = v[7].copy(s).addScaledVector(d, l1 * c).addScaledVector(pole, l1 * Math.sqrt(Math.max(0, 1 - c * c))), an = v[8].copy(s).addScaledVector(d, L);
+    const aim = (b, from, a, z) => { v[9].subVectors(a, from).normalize(); v[10].subVectors(z, from).normalize(); q[0].setFromUnitVectors(v[9], v[10]); b.parent.getWorldQuaternion(q[1]); q[2].copy(q[1]).invert().multiply(q[0]).multiply(q[1]); b.quaternion.premultiply(q[2]); b.updateWorldMatrix(false, true); };
+    aim(A, s, e, kn); e.setFromMatrixPosition(E.matrixWorld); h.setFromMatrixPosition(H.matrixWorld); aim(E, e, h, an); E.getWorldQuaternion(q[1]); H.quaternion.copy(q[1].invert().multiply(sole)); H.updateWorldMatrix(false, true);
+  }
+
+  animate(dt, S, fury, g) {
     const P = this.A; let key = 'loco', ft = .22; this.root.position.set(this.x, this.y, this.z); this.root.rotation.y = this.face;
     if (S === 'wind') { key = 'wind'; ft = .16; this.pose(P, 'idle', this.t * .9, 1); }
     else if (S === 'dizzy') { key = 'dizzy'; ft = .2; this.pose(P, 'dizzy', Math.min(D.clips.dizzy.len, .1 + this.st * 1.15)); }
@@ -140,6 +163,7 @@ export class Bellwraith {
     else { this.pose(P, 'idle', this.t * (S === 'sleep' ? .55 : 1), 1); if (this.walk > .01) this.mix(P, this.pose(this.B, 'walk', this.phase * D.clips.walk.len, 1), this.walk); }
     if (key !== this.key) { this.F.q.set(this.P.q); this.F.h.set(this.P.h); this.fade = this.key ? 0 : 1; this.key = key; this.fadeT = ft; } this.fade = Math.min(1, this.fade + dt / this.fadeT); const k = ease(this.fade); if (k < 1) { this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, P, k); } else { this.P.q.set(P.q); this.P.h.set(P.h); }
     for (let i = 0; i < this.bones.length; i++) this.bones[i].quaternion.fromArray(this.P.q, i * 4).normalize(); this.bones[0].position.fromArray(this.P.h); this.root.updateMatrixWorld(true);
+    if (key === 'loco') this.legs(dt, g); else this.feet = null;
     // the trunk: asleep he hangs forward; winding up he opens his chest; then he throws his head into the mallet
     this.slump += ((S === 'sleep' ? 1 : 0) - this.slump) * Math.min(1, dt * 4); let aim = 0, twist = 0, w = null, u = 0; if (S === 'wind') { w = this.tolls[this.ti].wind; u = this.st; const q = ease(u / (w - SLAM)), s = clamp((u - (w - SLAM)) / SLAM); aim = -.34 * q + (.34 + .42) * s * s; twist = -.38 * q + .62 * s * s; }
     this.twist = (this.twist || 0) + (twist - (this.twist || 0)) * Math.min(1, dt * (S === 'wind' ? 40 : 7)); this.aimL = (this.aimL || 0) + (aim - (this.aimL || 0)) * Math.min(1, dt * (S === 'wind' ? 40 : 6)); this.leanV += (-this.lean * 90 - this.leanV * 9) * dt; this.lean += this.leanV * dt; this.rollV += (-this.roll * 90 - this.rollV * 9) * dt; this.roll += this.rollV * dt; this.lean = clamp(this.lean, -.6, .6); this.roll = clamp(this.roll, -.5, .5);
