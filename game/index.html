@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #side{position:fixed;right:clamp(14px,2.4vw,34px);top:clamp(14px,2.4vw,34px);display:flex;gap:8px}
 #side button,#panel button{min-width:44px;min-height:44px;padding:4px 14px 6px;border:1px solid #5e4c32;background:#17120fe0;color:var(--paper);font-weight:700}
 #side button:hover,#panel button:hover{background:#443830}
-#panel{position:fixed;right:clamp(14px,2.4vw,34px);top:calc(clamp(14px,2.4vw,34px) + 54px);width:min(340px,calc(100vw - 28px));padding:16px 20px 20px;background:#14100df2;color:var(--paper);border:1px solid #6b5636}
+#panel{max-height:calc(100dvh - 100px);overflow-y:auto;position:fixed;right:clamp(14px,2.4vw,34px);top:calc(clamp(14px,2.4vw,34px) + 54px);width:min(340px,calc(100vw - 28px));padding:16px 20px 20px;background:#14100df2;color:var(--paper);border:1px solid #6b5636}
 #panel h2{font:800 30px/1 Gotisch,serif;margin:0 0 8px}#panel dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0 0 14px}#panel dt{font-weight:700}#panel dd{margin:0}
 #panel button[aria-pressed=true]{background:var(--red);color:#ffeccb}#panel .r{display:flex;gap:6px;margin:4px 0 12px}#panel small{font-size:14px;color:var(--paper2)}
 #pops{position:fixed;inset:0;pointer-events:none;overflow:hidden}
@@ -88,9 +88,9 @@ body.touch .sk em{display:none}body.touch .sk em+em{display:inline}
   <dl><dt>WASD, arrows</dt><dd>Walk</dd><dt>Left click, J</dt><dd>Strike. Click again to cut back the other way, or hold to keep swinging.</dd><dt>Space</dt><dd>Roll. Rolling slips through a bell ring.</dd><dt>Candles</dt><dd>Your life. The saint’s oven lights them again.</dd><dt>Wheel</dt><dd>Zoom</dd><dt>M</dt><dd>Sound</dd></dl>
   <strong>Walk with</strong>
   <div class="r"><button id="m-keys" aria-pressed="true">Keys</button><button id="m-click" aria-pressed="false">Mouse click</button></div>
-  <strong>Background music</strong>
-  <div class="r"><button id="b-mus" aria-pressed="true">On</button></div>
-  <small>Sound recordings: Kenney, Versilian Community Sample Library, SFX Kit by Wyzowl</small>
+  <strong>Rain sound</strong>
+  <div class="r"><button id="b-rain" aria-pressed="true">On</button></div>
+  <small>Rain by alex36917 and thunder by Digifish music (Freesound, CC BY, edited). Other sounds: Kenney, Versilian Community Sample Library, SFX Kit by Wyzowl</small>
 </div>
 <div id="stick" hidden><b></b></div>
 <div id="oops" hidden><p>This game needs WebGL 2, and this browser did not provide it.<br>Try a current version of Chrome, Edge, Firefox or Safari with hardware acceleration on.</p></div>
