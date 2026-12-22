@@ -1,7 +1,7 @@
 // audio.js: recorded sounds (snd/), placed in the world. Rule: every sound has something on screen that makes it. The only thing that
 // runs all the time is the rain, a field recording. Sources: rain by alex36917 and thunder by Digifish music (CC BY, edited); all else
 // is public domain (CC0): Kenney, Versilian Community Sample Library, SFX Kit by Wyzowl.
-const db = x => 10 ** (x / 20), SLOW = new Set(['town', 'wake', 'dying', 'thunder', 'ash', 'fallen', 'light', 'knell']), BED = db(-13), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), R = Math.random;
+const db = x => 10 ** (x / 20), SLOW = new Set(['town', 'dying', 'thunder', 'ash', 'fallen', 'light', 'knell']), BED = db(-16), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), R = Math.random;
 const keep = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 export class Sound {
   constructor() { this.on = true; this.rain = keep.get('pb-rain') !== '0'; this.buf = {}; this.last = {}; this.rises = new Map(); this.live = 0; this.lx = this.lz = 0; this.rx = Math.SQRT1_2; this.rz = -Math.SQRT1_2; this.ready = this.fetch(); }
@@ -46,7 +46,6 @@ export class Sound {
   wound() { this.play('wound', { w: .06 }); }
   fallen() { this.play('fallen', { w: .15, vary: 0 }); }
   /* ---- the Bellwraith ---- */
-  wake(at) { this.play('wake', { at, w: .15, far: 12 }); }
   // the swell that leads into a blow and ends exactly on it: when a hit freezes the fight it stretches by as much, and it dies with him
   raise(sec, n, at, first, who) { const s = Math.min(1, sec), q = this.play('raise', { at, pick: clamp(n, 0, 2), off: 1 - s, w: .10, far: 11, vary: 0, wait: sec - s }); if (first) this.play('haul', { at, w: .06, far: 9 }); if (q) this.rises.set(who, { q, t: this.c.currentTime, left: s, r: 1 }); }
   hold(sec) { if (!this.c) return; const T = this.c.currentTime; for (const [k, o] of this.rises) { const left = o.left - (T - o.t) * o.r; if (left <= .004) { this.rises.delete(k); continue; } o.r = left / (left / o.r + sec); o.left = left; o.t = T; o.q.playbackRate.setValueAtTime(o.r, T); } }

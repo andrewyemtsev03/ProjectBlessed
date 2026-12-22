@@ -92,7 +92,7 @@ export class Game {
     if (this.hp <= 0) { this.fallen = 1e-3; this.ui.caption({ n: 'The bell calls you back', d: 'Every soul comes back.' }, 4); }
   }
   rise() { this.fallen = 0; this.state = 'free'; this.st = 0; this.hp = this.maxHp; this.pos.set(...(this.start || [0, 0, 9.2])); this.face = .8; this.vel = [0, 0]; this.kb = [0, 0]; this.safe = 2; this.waves.length = 0; this.hero.stop(.01); this.onRise?.(); for (const f of this.foes) { f.reset(); f.on = null; } this.snd.town(); }
-  met(f) { this.snd.wake([f.x, f.z]); if (!this.told.met) { this.told.met = 1; this.ui.caption({ n: 'Bellwraith', d: 'He strikes his own head. Get outside the gold circle, or roll through the ring.' }, 5.5); } }
+  met(f) { if (!this.told.met) { this.told.met = 1; this.ui.caption({ n: 'Bellwraith', d: 'He strikes his own head. Get outside the gold circle, or roll through the ring.' }, 5.5); } }
   slain(f) { this.stop = .16; this.punch = 1; this.snd.drop(f); this.snd.dying([f.x, f.z]); this.jolt(Math.sin(f.face), Math.cos(f.face), 14); }
   knell(f) { this.snd.knell([f.x, f.z]); if (this.hp < this.maxHp && !this.fallen) { this.hp++; this.snd.light(); this.ui.pop(this.pos.x, this.pos.y + 2.5, this.pos.z, 'A candle lights', 'gold', 1.5, 46); } if (this.foes.every(q => q.dead) && !this.told.all) { this.told.all = 1; setTimeout(() => this.ui.caption({ n: 'The town is quiet', d: 'For now. They wake again when you fall.' }, 5), 2600); } }
 
