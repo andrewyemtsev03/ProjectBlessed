@@ -116,7 +116,15 @@ export class Hero {
   stop(ft) { this.move = null; this.out = ft; }
   // the free hand thrown out toward `a`, raised by `up`: laid over whatever the rest of him is doing
   reach(a, up) { this.cast = 0; this.castA = a; this.castUp = up; }
+  steer(on, a, tw, kind, back) { this.chOn = on; this.chA = a; this.chTw = tw; this.chK = kind; this.back = on ? back * 1.3 : 1; }
   gesture(dt) {
+    const Q = this.q5 || (this.q5 = [0, 1, 2, 3].map(() => new THREE.Quaternion())), V = this.v5 || (this.v5 = [0, 1, 2].map(() => new THREE.Vector3())), Y = V[2]; this.ch = (this.ch || 0) + ((this.chOn ? 1 : 0) - (this.ch || 0)) * Math.min(1, dt * (this.chOn ? 13 : 9));
+    if (Math.abs(this.chTw || 0) > .01) for (const n of ['Spine', 'Spine1', 'Spine2']) { const b = this.b(n); b.parent.updateWorldMatrix(true, false); b.parent.getWorldQuaternion(Q[1]); Q[3].setFromAxisAngle(Y.set(0, 1, 0), this.chTw / 3); Q[2].copy(Q[1]).invert().multiply(Q[3]).multiply(Q[1]); b.quaternion.premultiply(Q[2]); }
+    if (this.ch > .01) { const e = this.ch * this.ch * (3 - 2 * this.ch), t = this.t, sh = this.chK === 'chaos' ? .07 : this.chK === 'bless' ? .018 : .01, j = n => Math.sin(t * 47 + n * 9) * sh + Math.sin(t * 31 + n * 4) * sh, U3 = { bless: [.10, .06, 1.05], chaos: [-.02, .20, .10], fate: [.34, .62, .50] }[this.chK] || [0, 0, 0];
+      ['LeftArm', 'LeftForeArm', 'LeftHand'].forEach((n, i) => { const m = ['LeftForeArm', 'LeftHand', 'LeftHandMiddle4'][i], b = this.b(n), c = this.b(m), up = U3[i] + j(i), a = this.chA + (i === 0 ? .16 : 0) + j(i + 3), k = Math.cos(up); b.updateWorldMatrix(true, true); V[0].setFromMatrixPosition(b.matrixWorld); V[1].setFromMatrixPosition(c.matrixWorld).sub(V[0]).normalize(); V[2].set(Math.sin(a) * k, Math.sin(up), Math.cos(a) * k); Q[0].setFromUnitVectors(V[1], V[2]); Q[3].identity().slerp(Q[0], e); b.parent.getWorldQuaternion(Q[1]); Q[2].copy(Q[1]).invert().multiply(Q[3]).multiply(Q[1]); b.quaternion.premultiply(Q[2]); }); }
+    this.raise(dt);
+  }
+  raise(dt) {
     if (!(this.cast < .62)) return; this.cast += dt; const t = this.cast, k0 = clamp(t / .07) * (1 - clamp((t - .30) / .32)), k = k0 * k0 * (3 - 2 * k0); if (k <= 0) return; const Q = this.q5 || (this.q5 = [0, 1, 2, 3].map(() => new THREE.Quaternion())), V = this.v5 || (this.v5 = [0, 1, 2].map(() => new THREE.Vector3())), c = Math.cos(this.castUp);
     for (const [n, m] of [['LeftArm', 'LeftForeArm'], ['LeftForeArm', 'LeftHand']]) { const b = this.b(n), e = this.b(m); b.updateWorldMatrix(true, true); V[0].setFromMatrixPosition(b.matrixWorld); V[1].setFromMatrixPosition(e.matrixWorld).sub(V[0]).normalize(); V[2].set(Math.sin(this.castA) * c, Math.sin(this.castUp), Math.cos(this.castA) * c); Q[0].setFromUnitVectors(V[1], V[2]); Q[3].identity().slerp(Q[0], k); b.parent.getWorldQuaternion(Q[1]); Q[2].copy(Q[1]).invert().multiply(Q[3]).multiply(Q[1]); b.quaternion.premultiply(Q[2]); }
   }
@@ -128,7 +136,7 @@ export class Hero {
   // one instant of the swing, blended out of whatever he was doing when it began
   swingPose(t) { const w = this.sw; this.pose(this.A, w.clip, swingTime(w, t)); const k = clamp(t / w.blend), e = k * k * (3 - 2 * k); this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, this.A, e); this.apply(this.P); if (w.flat) this.flatten(w, t); const u = clamp((t - w.wind) / (w.cut - w.wind + .03)); this.sword.scale.set(.7, .7 * (1 + .16 * Math.sin(u * Math.PI)), .7); }
   update(dt, speed, ground) {
-    this.t += dt; this.run += (speed - this.run) * Math.min(1, dt * 11); const r = this.run, P = this.A; this.phase = (this.phase + dt * (r < .5 ? .97 : .97 + (r - .5) * 2 * 1.05)) % 1; let key = 'loco', ft = .13;
+    this.t += dt; this.run += (speed - this.run) * Math.min(1, dt * 11); const r = this.run, P = this.A; this.phase = (this.phase + dt * (this.back || 1) * (r < .5 ? .97 : .97 + (r - .5) * 2 * 1.05) + 1) % 1; let key = 'loco', ft = .13;
     if (this.move && this.move === this.sw) {
       const w = this.sw; if (this.key !== 'swing') { this.F.q.set(this.P.q); this.F.h.set(this.P.h); this.key = 'swing'; }
       const a = this.mt, b = this.mt + dt; this.mt = b; const from = Math.max(a, w.a0), to = Math.min(b, w.a1);

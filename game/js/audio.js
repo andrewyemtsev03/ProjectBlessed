@@ -59,7 +59,13 @@ export class Sound {
   knell(at) { this.play('knell', { at, pick: 1, g: .8, w: .2, far: 14, vary: 0 }); }
   thud(v, at) { const T = this.c?.currentTime || 0; if (v < .16 || T - (this.ft || 0) < .15) return; this.ft = T; this.play('fall', { at, g: .2 + v * .9, w: .12, far: 10, vary: .02 }); }
   ash(at) { this.play('ash', { at, w: .1, far: 10 }); }
-  peck(at) { this.play('peck', { at, w: .05, far: 12, vary: .08 }); if (R() < .22) this.play('caw', { at, w: .08, far: 14, vary: .07 }); }
+  /* ---- the left hand: one sound that lasts exactly as long as he holds it ---- */
+  channel(k) {
+    const c = this.c; if (!c) return; const T = c.currentTime; if (this.ch) { const { s, G } = this.ch; G.gain.cancelScheduledValues(T); G.gain.setTargetAtTime(0, T, .07); s.stop(T + .6); this.ch = null; } if (!k) return; const n = { bless: 'holy', chaos: 'void', fate: 'weft' }[k]; this.play(n + 'in', { w: .15, vary: .01 }); const b = this.buf[n + '0']; if (!b) return;
+    const s = c.createBufferSource(), G = c.createGain(), S = c.createGain(); s.buffer = b; s.loop = true; G.gain.value = 0; G.gain.setTargetAtTime(.8, T, .10); S.gain.value = .12; s.connect(G); G.connect(this.dry); G.connect(S); S.connect(this.send); s.start(T, R() * b.duration * .5); this.ch = { s, G, t: T };
+  }
+  bend(r, g) { if (!this.ch || this.c.currentTime - this.ch.t < .15) return; const T = this.c.currentTime; this.ch.s.playbackRate.setTargetAtTime(r, T, .08); this.ch.G.gain.setTargetAtTime(g, T, .08); }
+  lash(at) { const T = this.c?.currentTime || 0; if (T - (this.lt || 0) < .055) return; this.lt = T; this.play('lash', { at, w: .05, far: 12, vary: .12, g: .7 + R() * .4 }); }
   /* ---- the town ---- */
   town() { this.play('town', { w: .2, vary: 0 }); }
   wings(at) { this.play('wings', { at, w: .06, far: 10, vary: .08 }); }
