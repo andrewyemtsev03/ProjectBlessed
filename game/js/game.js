@@ -6,6 +6,7 @@ import { PAL as P, U, worldMaterial, mirrored } from './style.js';
 import { M, barrel, crate, pot } from './parts.js';
 import { heightAt, inside, BOUNDS } from './town.js';
 import { Hero, SWING } from './hero.js';
+import { Spells, SPELLS } from './spells.js';
 
 const LIVES = 5, WAVE = 10.5;
 
@@ -15,7 +16,7 @@ const angDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 export class Game {
   constructor(scene, T, ui, snd) {
     this.scene = scene; this.T = T; this.ui = ui; this.snd = snd; this.cols = T.cols; this.R = rng(99); this.pos = new THREE.Vector3(0, 0, 9.2); this.vel = [0, 0]; this.face = 0; this.state = 'free'; this.st = 0; this.kick = [0, 0]; this.punch = 0; this.flash = { x: 0, y: 0, z: 0, k: 0 }; this.turn = 0; this.lunge = 0; this.sw = SWING.slash; this.far = 0; this.cd = { dodge: 0 }; this.stop = 0; this.shake = 0; this.path = null; this.aim = new THREE.Vector3(0, 0, 0); this.clickMove = false; this.stepAcc = 0; this.stats = { broken: 0 }; this.foes = []; this.waves = []; this.hp = this.maxHp = LIVES; this.safe = 0; this.kb = [0, 0]; this.fallen = 0; this.dim = 0; this.daze = 0; this.heal = 0; this.told = {};
-    this.hero = new Hero(scene); this.mat = worldMaterial(); this.fxs(scene); this.buildDummies(); this.buildBreaks(); this.buildCrows(); this.grid();
+    this.hero = new Hero(scene); this.mat = worldMaterial(); this.fxs(scene); this.buildDummies(); this.buildBreaks(); this.buildCrows(); this.grid(); this.spells = new Spells(this, scene); this.spell = null; this.level = 1; this.rite = 0; this.paused = false;
   }
   /* ---- collision ---- */
   push(p, r) { for (let n = 0; n < 3; n++) { let hit = false; for (const c of this.cols) { const dx = p.x - c.x, dz = p.z - c.z; if (dx * dx + dz * dz > (c.r + r) ** 2) continue; if (c.disc) { const d = Math.hypot(dx, dz) || .001, o = c.r + r - d; if (o > 0) { p.x += dx / d * o; p.z += dz / d * o; hit = true; } continue; }
@@ -74,6 +75,18 @@ export class Game {
     if (!near) return; const a = Math.atan2(near.x - p.x, near.z - p.z), r = Math.max(.7, nd - near.r * .6), X = p.x + Math.sin(a) * r, Z = p.z + Math.cos(a) * r, Y = p.y + (metal ? 1.3 : straw ? 1.15 : .75);
     this.stop = metal ? .095 : straw ? .085 : .07; this.snd.hold(this.stop * .97); this.punch = 1; this.jolt(sx * .8 + fx * .6, sz * .8 + fz * .6, 13); this.flash = { x: X, y: Y + .3, z: Z, k: 1 }; const q = this.ui.cam.quaternion, v = this.v3 || (this.v3 = new THREE.Vector3()); v.set(sx, this.sw.up, sz).applyQuaternion(q.clone().invert()); this.spark.position.set(X, Y, Z).add(v.clone().set(0, 0, 1.2).applyQuaternion(q)); this.spark.quaternion.copy(q); this.spark.rotateZ(Math.atan2(v.y, v.x)); this.spark.scale.setScalar(D > 0 ? 1 : .72); this.spark.visible = true; this.spark.material.uniforms.p.value = 0; this.snd.cut(metal ? 'flesh' : straw ? 'straw' : 'wood', D, [X, Z], lucky); if (metal) this.snd.dent(D, [X, Z], lucky);
   }
+  // a blow that no blade struck. sx, sz: which way it throws them, and how hard
+  smite(t, dmg, sx, sz, o = {}) {
+    if (t.home) { if (t.dead) return; const crit = !o.quiet && Math.random() < .12; if (crit) dmg = Math.round(dmg * 1.5); t.hurt(dmg, sx, sz, this, o.quiet); this.ui.damage(t.x, t.y + 3.2, t.z, dmg, crit || o.big); if (!o.quiet) { this.snd.cut('flesh', 1, [t.x, t.z], o.big); this.scatter(t.x, t.y + 1.3, t.z, 16, [0xd8c29a, 0xa98a5e, 0x7a4c38, 0x5a4030], { v: 2.6, up: 4, dx: sx * 2, dz: sz * 2, l: .8, s: R => [.05, .10 + R() * .16, .02] }); } }
+    else if (t.max) { if (t.dead) return; t.hp -= dmg; t.hit = 1; t.bar = 3.5; t.vx += sx * 5; t.vz += sz * 5; this.ui.damage(t.x, 2.45, t.z, dmg, o.big); this.scatter(t.x + .3, .95, t.z + .3, o.quiet ? 5 : 22, [0xf0c060, 0xd9a040, 0xffdf98, 0xb07c34], { v: 2.2, up: 3.4, dx: sx * 2, dz: sz * 2, l: .8, s: R => [.034, .18 + R() * .26, .034] }); if (!o.quiet) this.snd.cut('straw', 1, [t.x, t.z], false); if (t.hp <= 0) { t.dead = 5; t.m.visible = false; this.cols.splice(this.cols.indexOf(t.c), 1); this.scatter(t.x, .8, t.z, 46, [0xd4ae62, 0xb98f48, 0x6b4c33, 0xc9b489], { v: 3.4, h: 1.4, l: 2 }); this.snd.smash(0, [t.x, t.z]); } }
+    else if (!t.burst) { t.burst = .05; t.dir = [sx * 3, sz * 3]; }
+  }
+  // the first ringer is dead: the light comes down, the candles light, and the town holds still while a card is chosen
+  ascend(raw) {
+    const a = this.rite; this.rite += raw; const T = .95, C = 2.5; if (a < T && this.rite >= T) { this.level = 2; this.safe = 6; this.hp = this.maxHp; this.spells.bless(); this.hero.hit.value = 1; this.hero.reach(this.face, 1.45); this.punch = 1.2; this.jolt(0, 1, 10); this.snd.play('level', { w: .2, vary: 0 }); this.ui.level?.(2); }
+    if (this.rite >= C) { this.rite = 0; this.paused = true; this.onLevel?.(); } return this.rite > T ? Math.max(.06, 1 - (this.rite - T) / (C - T - .3)) : 1;
+  }
+  learn(k) { this.spell = k; this.cd.spell = 0; this.paused = false; this.safe = Math.max(this.safe, 1.6); this.stop = 0; this.ui.spell(k, SPELLS[k]); }
   /* ---- the ring, and what it does ---- */
   toll(f, R, big, n) {
     const y = f.y, near = f.near(this); this.waves.push({ x: f.x, y: y + .1, z: f.z, r: .35, R, k: 1, big, from: f, done: new Set([f]) }); if (this.waves.length > 6) this.waves.shift(); this.snd.toll(n, f.crack, [f.x, f.z], big); if (near > .3) { const d = Math.hypot(this.pos.x - f.x, this.pos.z - f.z) || 1; this.jolt((this.pos.x - f.x) / d, (this.pos.z - f.z) / d, 9 * near * big); this.punch = Math.max(this.punch, .7 * near); }
@@ -93,7 +106,7 @@ export class Game {
   }
   rise() { this.fallen = 0; this.state = 'free'; this.st = 0; this.hp = this.maxHp; this.pos.set(...(this.start || [0, 0, 9.2])); this.face = .8; this.vel = [0, 0]; this.kb = [0, 0]; this.safe = 2; this.hurtBy = null; this.waves.length = 0; this.hero.stop(.01); this.onRise?.(); for (const f of this.foes) { f.reset(); f.on = null; } this.snd.town(); }
   met(f) { if (!this.told.met) { this.told.met = 1; this.ui.caption({ n: 'Bellwraith', d: 'He strikes his own head. Get outside the gold circle, or roll through the ring.' }, 5.5); } }
-  slain(f) { this.stop = .16; this.punch = 1; this.snd.drop(f); this.snd.dying([f.x, f.z]); this.jolt(Math.sin(f.face), Math.cos(f.face), 14); }
+  slain(f) { this.stop = .16; this.punch = 1; this.snd.drop(f); this.snd.dying([f.x, f.z]); this.jolt(Math.sin(f.face), Math.cos(f.face), 14); if (this.level === 1 && !this.rite) this.rite = 1e-3; }
   knell(f) { this.snd.knell([f.x, f.z]); if (this.hp < this.maxHp && !this.fallen) { this.hp++; this.snd.light(); this.ui.pop(this.pos.x, this.pos.y + 2.5, this.pos.z, 'A candle lights', 'gold', 1.5, 46); } if (this.foes.every(q => q.dead) && !this.told.all) { this.told.all = 1; setTimeout(() => this.ui.caption({ n: 'The town is quiet', d: 'For now. They wake again when you fall.' }, 5), 2600); } }
 
   jolt(x, z, px) { const l = Math.hypot(x, z) || 1; this.kick = [x / l * px, z / l * px]; }
@@ -103,7 +116,7 @@ export class Game {
     // things that keep real time while the blow hangs: flash, camera, and whatever is about to come apart
     const raw = this.raw = dt; if (this.spark.visible) { const u = this.spark.material.uniforms.p; u.value += raw / .15; if (u.value >= 1) this.spark.visible = false; } this.flash.k *= Math.exp(-raw * 13); this.punch *= Math.exp(-raw * 11); for (let i = 0; i < 2; i++) this.kick[i] *= Math.exp(-raw * 12);
     for (const b of [...this.breaks]) if (b.burst > 0) { b.burst -= raw; const m = b.m.material.uniforms.uHit; if (m) m.value = Math.max(0, b.burst / .085) ** 1.5; b.m.position.x = b.x + (Math.random() - .5) * .07; b.m.position.z = b.z + (Math.random() - .5) * .07; if (b.burst <= 0) this.shatter(b); }
-    if (this.stop > 0) { this.stop -= dt; dt *= .03; } const p = this.pos, h = this.hero; for (const k in this.cd) this.cd[k] = Math.max(0, this.cd[k] - dt); if (this.regrid && (this.regrid -= dt) <= 0) { this.regrid = 0; this.grid(); }
+    if (this.rite && !this.fallen) dt *= this.ascend(raw); if (this.stop > 0) { this.stop -= dt; dt *= .03; } const p = this.pos, h = this.hero; for (const k in this.cd) this.cd[k] = Math.max(0, this.cd[k] - dt); if (this.regrid && (this.regrid -= dt) <= 0) { this.regrid = 0; this.grid(); }
     // where the player wants to go
     const [ix, iy] = input.dir(); let wx = basis.r[0] * ix + basis.f[0] * iy, wz = basis.r[1] * ix + basis.f[1] * iy; if (this.fallen) { wx = wz = 0; input.act = null; input.lmbNew = false; this.path = this.goal = null; this.fallen += dt; if (this.fallen > 3.5) this.rise(); } this.safe = Math.max(0, this.safe - dt); this.daze = Math.max(0, this.daze - raw / 1.5); this.dim = this.fallen ? Math.min(1, Math.max(0, (this.fallen - 2.1) / 1.1)) : Math.max(0, this.dim - raw / .9); if (ix || iy) this.path = this.goal = null; this.hover = this.pick();
     const press = !this.fallen && (input.lmb || input.lmbNew), fresh = input.lmbNew; // a tap shorter than one frame still counts
@@ -116,6 +129,7 @@ export class Game {
     this.want = [wx, wz]; let sp = Math.min(1, Math.hypot(wx, wz));
     input.tick(dt); this.st += dt; if (this.far > 0) this.far -= dt; const busy = this.state !== 'free';
     if (input.act) { const a = input.act, can = !busy || (this.state === 'slash' && (a === 'dodge' ? this.st < this.sw.wind * .6 || this.st > this.sw.dodge : this.st > this.sw.again)) || (this.state === 'dodge' && this.st > .36 && a !== 'dodge') || (this.state === 'hurt' && this.st > (a === 'dodge' ? .20 : .30)); if (can) { input.take(); this.begin(a, input); } }
+    if (input.cast > 0 && !this.fallen) { if (!this.spell) input.cast = 0; else if (!(this.cd.spell > 0) && !(this.state === 'hurt' && this.st < .2)) { input.cast = 0; this.cd.spell = SPELLS[this.spell].cool; this.spells.cast(this.spell, input.byTouch); } else if (input.castNew && this.cd.spell > .4) this.ui.no('spell'); input.castNew = false; }
     let vx = 0, vz = 0, tumble = 0;
     if (this.state === 'free') { vx = wx * SPEED; vz = wz * SPEED; if (sp > .05) { const t = Math.atan2(wx, wz); this.face += angDiff(t, this.face) * Math.min(1, dt * 14); } }
     else if (this.state === 'dodge') { const D = .44, t = this.st / D; if (t >= 1) this.state = 'free'; else { const v = 12.5 * (1 - t * t * .75); vx = this.dd[0] * v; vz = this.dd[1] * v; tumble = Math.max(.001, t); } }
@@ -126,7 +140,7 @@ export class Game {
     else if (this.state === 'fallen') { const t = this.st; vx = this.kb[0] * Math.max(0, 1 - t / .4); vz = this.kb[1] * Math.max(0, 1 - t / .4); }
     const ac = this.state === 'free' ? Math.min(1, dt * 14) : 1; this.vel[0] += (vx - this.vel[0]) * ac; this.vel[1] += (vz - this.vel[1]) * ac; const n = Math.ceil(Math.hypot(...this.vel) * dt / .2) || 1; for (let i = 0; i < n; i++) { p.x += this.vel[0] * dt / n; p.z += this.vel[1] * dt / n; this.push(p, R0); if (this.state !== 'dodge') for (const f of this.foes) if (!f.dead && f.on) { const dx = p.x - f.x, dz = p.z - f.z, q = Math.hypot(dx, dz) || .01, o = R0 + f.r - q; if (o > 0) { p.x += dx / q * o * .6; p.z += dz / q * o * .6; f.x -= dx / q * o * .4; f.z -= dz / q * o * .4; } } } this.limit?.(p); const gy = heightAt(p.x, p.z); p.y += (gy - p.y) * Math.min(1, dt * 18); if (Math.abs(gy - p.y) > 1.2) p.y = gy;
     const v = Math.hypot(...this.vel) / SPEED; h.root.position.copy(p); h.root.rotation.y = this.face; h.tumble = tumble; h.update(dt, this.state === 'free' ? Math.min(1, v) : 0, p.y); if (this.state === 'free' && v > .3) { this.stepAcc += v * SPEED * dt; if (this.stepAcc > 1.75) { this.stepAcc = 0; this.snd.step((p.x > 12.6 && p.x < 30 && p.z < -18.5) || (p.x > 17.4 && p.x < 32 && p.z > -16 && p.z < -1.8)); if (p.y < .1) this.scatter(p.x, .02, p.z, 2, [0x9fb3aa], { v: .9, h: .05, up: .8, l: .25, s: R => [.03, .08 + R() * .06, .03] }); } }
-    this.ripple(dt); for (const f of this.foes) { const q = Math.hypot(f.x - p.x, f.z - p.z), on = q < 30; f.show(on); if (on) f.update(dt, this); } if (this.oven && this.hp < this.maxHp && !this.fallen && Math.hypot(p.x - this.oven[0], p.z - this.oven[1]) < 2.6) { this.heal += dt; if (this.heal > .55) { this.heal = 0; this.hp++; this.snd.light(); this.ui.pop(p.x, p.y + 2.5, p.z, 'Warm bread', 'gold', 1.4, 46); } } else this.heal = 0;
+    this.spells.update(dt, raw); this.ripple(dt); for (const f of this.foes) { const q = Math.hypot(f.x - p.x, f.z - p.z), on = q < 30; f.show(on); if (on) f.update(dt, this); } if (this.oven && this.hp < this.maxHp && !this.fallen && Math.hypot(p.x - this.oven[0], p.z - this.oven[1]) < 2.6) { this.heal += dt; if (this.heal > .55) { this.heal = 0; this.hp++; this.snd.light(); this.ui.pop(p.x, p.y + 2.5, p.z, 'Warm bread', 'gold', 1.4, 46); } } else this.heal = 0;
     this.props(dt); this.shake = Math.max(0, this.shake - dt * 1.9);
   }
   pick() { let b = null, m = .95; for (const t of [...this.foes, ...this.dummies, ...this.breaks]) { if (t.dead) continue; const d = t.home ? Math.min(Math.hypot(t.x - this.aim.x, t.z - this.aim.z), Math.hypot(t.x - this.aim.x - .9, t.z - this.aim.z - .9)) - .3 : Math.hypot(t.x - this.aim.x, t.z - this.aim.z); if (d < m) { m = d; b = t; } } return b; }

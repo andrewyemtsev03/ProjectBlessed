@@ -1,7 +1,7 @@
 // audio.js: recorded sounds (snd/), placed in the world. Rule: every sound has something on screen that makes it. The only thing that
 // runs all the time is the rain, a field recording. Sources: rain by alex36917 and thunder by Digifish music (CC BY, edited); all else
 // is public domain (CC0): Kenney, Versilian Community Sample Library, SFX Kit by Wyzowl.
-const db = x => 10 ** (x / 20), SLOW = new Set(['town', 'dying', 'thunder', 'ash', 'fallen', 'light', 'knell']), BED = db(-17.4), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), R = Math.random;
+const db = x => 10 ** (x / 20), SLOW = new Set(['town', 'dying', 'thunder', 'ash', 'fallen', 'light', 'knell', 'level']), BED = db(-17.4), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), R = Math.random;
 const keep = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 export class Sound {
   constructor() { this.on = true; this.rain = keep.get('pb-rain') !== '0'; this.buf = {}; this.last = {}; this.rises = new Map(); this.live = 0; this.lx = this.lz = 0; this.rx = Math.SQRT1_2; this.rz = -Math.SQRT1_2; this.ready = this.fetch(); }
@@ -59,6 +59,7 @@ export class Sound {
   knell(at) { this.play('knell', { at, pick: 1, g: .8, w: .2, far: 14, vary: 0 }); }
   thud(v, at) { const T = this.c?.currentTime || 0; if (v < .16 || T - (this.ft || 0) < .15) return; this.ft = T; this.play('fall', { at, g: .2 + v * .9, w: .12, far: 10, vary: .02 }); }
   ash(at) { this.play('ash', { at, w: .1, far: 10 }); }
+  peck(at) { this.play('peck', { at, w: .05, far: 12, vary: .08 }); if (R() < .22) this.play('caw', { at, w: .08, far: 14, vary: .07 }); }
   /* ---- the town ---- */
   town() { this.play('town', { w: .2, vary: 0 }); }
   wings(at) { this.play('wings', { at, w: .06, far: 10, vary: .08 }); }

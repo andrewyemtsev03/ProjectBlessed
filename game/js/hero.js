@@ -114,6 +114,12 @@ export class Hero {
   apply(p) { for (let i = 0; i < this.bones.length; i++) { this.bones[i].quaternion.set(p.q[i * 4], p.q[i * 4 + 1], p.q[i * 4 + 2], p.q[i * 4 + 3]).normalize(); } this.bones[0].position.fromArray(p.h); }
   play(name) { this.sw = SWING[name]; this.move = this.sw || MOVES[name]; this.name = name; this.mt = 0; this.key = ''; if (this.sw) this.ribbon.start(); }
   stop(ft) { this.move = null; this.out = ft; }
+  // the free hand thrown out toward `a`, raised by `up`: laid over whatever the rest of him is doing
+  reach(a, up) { this.cast = 0; this.castA = a; this.castUp = up; }
+  gesture(dt) {
+    if (!(this.cast < .62)) return; this.cast += dt; const t = this.cast, k0 = clamp(t / .07) * (1 - clamp((t - .30) / .32)), k = k0 * k0 * (3 - 2 * k0); if (k <= 0) return; const Q = this.q5 || (this.q5 = [0, 1, 2, 3].map(() => new THREE.Quaternion())), V = this.v5 || (this.v5 = [0, 1, 2].map(() => new THREE.Vector3())), c = Math.cos(this.castUp);
+    for (const [n, m] of [['LeftArm', 'LeftForeArm'], ['LeftForeArm', 'LeftHand']]) { const b = this.b(n), e = this.b(m); b.updateWorldMatrix(true, true); V[0].setFromMatrixPosition(b.matrixWorld); V[1].setFromMatrixPosition(e.matrixWorld).sub(V[0]).normalize(); V[2].set(Math.sin(this.castA) * c, Math.sin(this.castUp), Math.cos(this.castA) * c); Q[0].setFromUnitVectors(V[1], V[2]); Q[3].identity().slerp(Q[0], k); b.parent.getWorldQuaternion(Q[1]); Q[2].copy(Q[1]).invert().multiply(Q[3]).multiply(Q[1]); b.quaternion.premultiply(Q[2]); }
+  }
   // roll chosen joints about the way he is facing, which lays a steep cut down toward level
   flatten(w, t) {
     const k = clamp((t - .02) / .09), e = k * k * (3 - 2 * k), Q = this.q4 || (this.q4 = [0, 1, 2].map(() => new THREE.Quaternion())), f = this.root.rotation.y, ax = (this.f3 || (this.f3 = new THREE.Vector3())).set(Math.sin(f), 0, Math.cos(f));
@@ -139,7 +145,7 @@ export class Hero {
       if (key !== this.key) { this.F.q.set(this.P.q); this.F.h.set(this.P.h); if (key === 'loco' && this.out) ft = this.out; this.out = 0; this.key = key; this.fade = 0; this.fadeT = ft; } this.fade = Math.min(1, this.fade + dt / this.fadeT); const k = this.fade * this.fade * (3 - 2 * this.fade);
       this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, P, k); this.apply(this.P);
     }
-    this.hit.value = Math.max(0, this.hit.value - dt * 5); this.ribbon.update(dt);
+    this.gesture(dt); this.hit.value = Math.max(0, this.hit.value - dt * 5); this.ribbon.update(dt);
     this.root.updateMatrixWorld(true); this.skel.update(); const h = this.bones[0]; this.lamp.set(.155, -.12, .15).applyMatrix4(h.matrixWorld); this.cloak.update(dt, ground);
   }
 }
