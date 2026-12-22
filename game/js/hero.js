@@ -1,95 +1,134 @@
-// hero.js: the wanderer. A small bone rig posed in code, plus a simulated cloak.
+// hero.js: the Penitent. A sculpted body on a real skeleton, blended between recorded moves,
+// with his cloak simulated as cloth, a sword in the right hand and a broken halo behind the hood.
 import * as THREE from 'three';
-import { Kit, S, L, circle } from './kit.js';
-import { PAL as P, worldMaterial } from './style.js';
-import { M } from './parts.js';
+import { U } from './style.js';
 
-const JOINTS = ['hy', 'hx', 'hz', 'tx', 'ty', 'tz', 'nx', 'ny', 'ax', 'ay', 'az', 'fx', 'bx', 'by', 'bz', 'gx', 'lx', 'kx', 'rx', 'jx', 'sx', 'sz'];
-// h hip, t torso, n head, a/f right arm+forearm, b/g left arm+forearm, l/k left leg+shin, r/j right leg+shin, s sword
-const REST = { hy: 0, hx: 0, hz: 0, tx: .06, ty: -.12, tz: 0, nx: .05, ny: .1, ax: .16, ay: 0, az: -.24, fx: -.3, bx: .05, by: 0, bz: .26, gx: -.42, lx: -.12, kx: .16, rx: .1, jx: .14, sx: -2.05, sz: -.12 };
-const pose = o => ({ ...REST, ...o });
-// attack keyframes: [time 0..1, pose]
-const OUT = { fx: -.12, sx: 3.02, sz: 0 };
+export const SIZE = 1.2;
+// clip segments, in clip seconds: d is how long the move lasts in the game, hit is when it lands (0..1 of d)
 export const MOVES = {
-  slash1: { d: .44, hit: .36, key: [[0, null], [.22, pose({ ...OUT, ty: -1.05, tx: .1, ax: -1.3, ay: -.95, az: -.1, hy: -.08, lx: -.45, kx: .5, rx: .45, jx: .4, bx: -.7, gx: -.9 })], [.46, pose({ ...OUT, ty: .95, tx: .22, ax: -1.38, ay: .75, hy: -.14, lx: -.75, kx: .75, rx: .6, jx: .35, bx: .5, bz: .6 })], [.68, pose({ ...OUT, ty: 1.05, tx: .2, ax: -1.3, ay: .9, hy: -.12, lx: -.7, kx: .7, rx: .55, jx: .35, bx: .5, bz: .6 })], [1, null]] },
-  slash2: { d: .42, hit: .34, key: [[0, null], [.18, pose({ ...OUT, ty: 1.15, tx: .16, ax: -1.2, ay: 1, hy: -.1, lx: -.6, kx: .6, rx: .5, jx: .4, bx: .4 })], [.44, pose({ ...OUT, ty: -1, tz: .16, tx: .14, ax: -1.75, ay: -.8, hy: -.06, rx: -.7, jx: .7, lx: .55, kx: .3, bx: -.9, bz: .5 })], [.68, pose({ ...OUT, ty: -1.1, tz: .16, ax: -1.8, ay: -.95, hy: -.06, rx: -.65, jx: .65, lx: .5, kx: .3, bx: -.9, bz: .5 })], [1, null]] },
-  slash3: { d: .62, hit: .46, key: [[0, null], [.3, pose({ ...OUT, fx: -.5, tx: -.34, ty: -.15, ax: -2.9, hy: .1, bx: -2.7, gx: -.6, bz: -.1, lx: -.5, kx: .8, rx: .3, jx: .2 })], [.47, pose({ ...OUT, tx: .62, ax: -.95, hy: -.32, bx: -.9, gx: -.4, bz: -.3, lx: -1.1, kx: 1.25, rx: .55, jx: .8, nx: -.35 })], [.74, pose({ ...OUT, tx: .66, ax: -.85, hy: -.34, bx: -.8, gx: -.4, bz: -.3, lx: -1.1, kx: 1.3, rx: .55, jx: .8, nx: -.35 })], [1, null]] },
-  toll: { d: .95, hit: .5, key: [[0, null], [.16, pose({ ...OUT, tx: .35, hy: -.36, ax: -.5, lx: -.9, kx: 1.4, rx: -.6, jx: 1.3 })], [.38, pose({ ...OUT, fx: -.4, tx: -.45, ax: -3, hy: 1.15, bx: -2.9, gx: -.5, bz: -.1, lx: -.9, kx: 1.5, rx: .2, jx: 1.4 })], [.5, pose({ ...OUT, tx: .85, ax: -.75, hy: -.42, bx: -.8, gx: -.3, bz: -.3, lx: -1.25, kx: 1.5, rx: .4, jx: 1.35, nx: -.45 })], [.8, pose({ ...OUT, tx: .85, ax: -.72, hy: -.42, bx: -.8, gx: -.3, bz: -.3, lx: -1.25, kx: 1.5, rx: .4, jx: 1.35, nx: -.45 })], [1, null]] },
+  slash1: { d: .46, hit: .57, clip: 'slash', a: .28, b: .95 },
+  slash2: { d: .50, hit: .50, clip: 'combo', a: 1.68, b: 2.42 },
+  slash3: { d: .62, hit: .56, clip: 'combo', a: 2.60, b: 3.42 },
+  toll: { d: .95, hit: .53, clip: 'heavy', a: .40, b: 1.75 },
+  hurt: { d: .5, hit: 2, clip: 'hit', a: .1, b: .9 },
+  dead: { d: 2.6, hit: 2, clip: 'dead', a: 0, b: 2.9, hold: 1 },
 };
-const ease = t => t * t * (3 - 2 * t), SIZE = 1.13;
+let D = null; // loaded once, before the first hero is made
+const bytes = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
+const pic = async (url, n) => { const t = new THREE.Texture(await createImageBitmap(await (await fetch(url)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); t.flipY = false; t.premultiplyAlpha = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = n; t.needsUpdate = true; return t; };
+export async function loadHero(base = 'hero/') {
+  const names = ['body_c', 'body_n', 'sleeve_c', 'sleeve_n', 'sword_c', 'sword_n']; const [j, ...t] = await Promise.all([fetch(base + 'hero.json').then(r => r.json()), ...names.map(n => pic(base + n + '.webp', 4))]);
+  const tex = Object.fromEntries(names.map((n, i) => [n, t[i]])), geo = {};
+  for (const [k, g] of Object.entries(j.G)) { const b = new THREE.BufferGeometry(), at = (n, T, s, z) => b.setAttribute(n, new THREE.BufferAttribute(new T(bytes(s)), z, T !== Float32Array)); at('position', Int16Array, g.p, 4); at('normal', Int8Array, g.nm, 4); at('uv', Uint16Array, g.uv, 2); if (g.j) { b.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(bytes(g.j)), 4)); at('skinWeight', Uint8Array, g.w, 4); } if (g.cu) { at('aCu', Float32Array, g.cu, 2); at('aCo', Int16Array, g.co, 4); at('aCn', Int8Array, g.cn, 4); } b.setIndex(new THREE.BufferAttribute(g.n < 65536 ? new Uint16Array(bytes(g.i)) : new Uint32Array(bytes(g.i)), 1)); geo[k] = b; }
+  const clips = {}, nb = j.bones.length, hip = j.bones[0].w; for (const [k, c] of Object.entries(j.clips)) { const q = new Int16Array(bytes(c.q)), h = new Float32Array(bytes(c.h)), Q = new Float32Array(q.length); for (let i = 0; i < q.length; i++) Q[i] = q[i] / 32767;
+    // the game moves him, so travel is taken out of the clip and only the sway stays
+    const s = k === 'roll' ? 0 : k === 'dead' ? 1e9 : 9; if (k === 'roll') for (let f = 0; f < c.f; f++) { h[f * 3] = hip[0]; h[f * 3 + 2] = hip[2]; } else if (k !== 'dead') { const o = h.slice(); for (let f = 0; f < c.f; f++) for (const a of [0, 2]) { let m = 0, w = 0; for (let g = 0; g < c.f; g++) { const e = Math.exp(-(((g - f) / s) ** 2) / 2); m += o[g * 3 + a] * e; w += e; } h[f * 3 + a] = hip[a] + (o[f * 3 + a] - m / w) * .8; } } else { const x = h[0], z = h[2]; for (let f = 0; f < c.f; f++) { h[f * 3] += hip[0] - x; h[f * 3 + 2] += hip[2] - z; } }
+    clips[k] = { f: c.f, len: (c.f - 1) / 30, Q, h }; }
+  D = { bones: j.bones, geo, tex, clips, cloth: j.cloth, nb };
+}
+
+const VERT = `
+#include <skinning_pars_vertex>
+out vec3 vW,vN,vV;out vec2 vU;out float vG;uniform float uUV;
+#ifdef CLOTH
+in vec2 aCu;in vec4 aCo,aCn;uniform sampler2D uCl;
+vec3 cl(ivec2 c,int k){return texelFetch(uCl,ivec2(c.x,c.y+k*CR),0).xyz;}
+vec3 cm(int k){ivec2 c=ivec2(aCu);vec2 f=aCu-vec2(c);return mix(mix(cl(c,k),cl(c+ivec2(1,0),k),f.x),mix(cl(c+ivec2(0,1),k),cl(c+ivec2(1,1),k),f.x),f.y);}
+#endif
+void main(){
+  vec3 p=position.xyz*2.2,n=normal;vG=0.;
+  #ifdef USE_SKINNING
+  mat4 m=getBoneMatrix(skinIndex.x)*skinWeight.x+getBoneMatrix(skinIndex.y)*skinWeight.y+getBoneMatrix(skinIndex.z)*skinWeight.z+getBoneMatrix(skinIndex.w)*skinWeight.w;
+  vec4 w=vec4((m*vec4(p,1.)).xyz,1.);n=mat3(m)*n;
+  vG=step(.085,p.x)*step(p.x,.215)*step(.885,p.y)*step(p.y,1.045)*step(.02,p.z);
+  #else
+  vec4 w=modelMatrix*vec4(p,1.);n=mat3(modelMatrix)*n;
+  #endif
+  #ifdef CLOTH
+  {vec3 T=normalize(cm(1)),N=cm(2);N=normalize(N-T*dot(N,T));vec3 B=cross(N,T);vec3 o=aCo.xyz*.6*SIZE;vec3 q=cm(0)+T*o.x+B*o.y+N*o.z;w.xyz=mix(w.xyz,q,aCo.w);n=mix(normalize(n),T*aCn.x+B*aCn.y+N*aCn.z,aCo.w);}
+  #endif
+  vW=w.xyz;vN=n;vU=uv*uUV;vec4 v=viewMatrix*w;vV=v.xyz;gl_Position=projectionMatrix*v;
+}`;
+const FRAG = `
+precision highp float;precision highp sampler2DShadow;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;
+in vec3 vW,vN,vV;in vec2 vU;in float vG;uniform sampler2D tC,tN,uLM;uniform sampler2DShadow uSh2;uniform mat4 uShM2;uniform vec4 uLMo,uDL[4];uniform vec3 uDC[4],uMoon,uMoonCol,uAmb;uniform float uT,uFlash,uHit,uId,uMet;
+void main(){
+  vec4 t=texture(tC,vU);vec3 nt=texture(tN,vU).rgb;vec3 G=normalize(vN);if(!gl_FrontFacing)G=-G;vec3 W=vW,V=normalize(vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
+  vec3 a=dFdx(W),b=dFdy(W);vec2 c=dFdx(vU),d=dFdy(vU);vec3 bp=cross(b,G),ap=cross(G,a),T=bp*c.x+ap*d.x,B=bp*c.y+ap*d.y;float k=1./sqrt(max(max(dot(T,T),dot(B,B)),1e-14));vec2 nm=nt.xy*2.-1.;vec3 N=normalize(G+(T*nm.x-B*nm.y)*k*.9);
+  float ro=nt.b;vec3 al=t.rgb;
+  vec3 s=(uShM2*vec4(W+G*.03,1.)).xyz*.5+.5;float sh=0.;for(int i=0;i<4;i++)sh+=texture(uSh2,vec3(s.xy+vec2(i&1,i>>1)*.0011-.00055,s.z-.0012));sh*=.25;
+  float nl=max(dot(N,uMoon),0.)*sh;vec3 cool=uMoonCol*(nl*.62+smoothstep(.05,.45,nl)*.16)*(1.+uFlash*3.);
+  float gl=mix(48.,9.,ro);vec3 sp=uMoonCol*pow(max(dot(N,normalize(uMoon+V)),0.),gl)*sh*(1.-ro*.75)*(.6+uMet)*(1.+uFlash*2.);
+  vec4 lm=texture(uLM,(W.xz+G.xz*.5-uLMo.xy)*uLMo.zw);vec3 wc=vec3(0.);
+  if(lm.r>.003){vec3 q=vec3(lm.g/lm.r,lm.a/lm.r-W.y,lm.b/lm.r);vec3 L=normalize(q);float I=lm.r*smoothstep(7.5,.8,abs(q.y));I=I/(1.+I*.32)*(1.+.06*sin(uT*11.)+.05*sin(uT*17.3));float n=clamp(dot(N,L)*.92+.08,0.,1.);float x=I*n;wc=mix(vec3(1.,.42,.15),vec3(1.,.66,.34),smoothstep(.05,.75,x))*(x*1.25+smoothstep(.1,.6,x)*.3);sp+=vec3(1.,.62,.28)*pow(max(dot(N,normalize(L+V)),0.),gl)*I*(1.-ro*.7)*(.6+uMet);}
+  for(int i=0;i<2;i++){vec3 q=uDL[i].xyz-W;float e=max(0.,1.-length(q)/uDL[i].w);if(e>0.){e*=e;vec3 L=normalize(q);wc+=uDC[i]*e*(max(dot(N,L),0.)*1.3+.06);}}
+  vec3 amb=uAmb*(.62+.38*N.y);vec3 col=al*(amb*1.25+cool+wc)*1.35;
+  float rim=pow(1.-max(dot(N,V),0.),3.)*smoothstep(-.2,.7,N.y);sp+=vec3(.20,.26,.27)*rim*(.5+uMet);
+  // brushwork: deep blacks, light laid on in steps
+  {float l=dot(col+sp*.6,vec3(.3,.55,.15)),h=dot(al,vec3(.33));float st=(floor(l*8.+(h-.3)*1.2+.35))/8.;col*=mix(1.,st/max(l,.02),.42);col*=mix(.42,1.,smoothstep(.012,.085,l));sp*=smoothstep(.05,.25,dot(sp,vec3(.4)));}
+  col+=min(sp,vec3(.5));
+  float glass=vG*smoothstep(.55,.8,al.r)*smoothstep(.22,.42,al.r-al.b);col=mix(col,al*vec3(1.75,1.5,1.2)*(1.+.08*sin(uT*9.)+.06*sin(uT*23.)),glass);
+  col=mix(col,vec3(.95,.5,.35),uHit*.55);oC=vec4(col,1.);oG=vec4(normalize(mat3(viewMatrix)*mix(G,N,.25)).xy*.5+.5,-vV.z*.01,uId);
+}`;
+const skinMat = (tex, id, o = {}) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, vertexShader: VERT, fragmentShader: FRAG, defines: { SIZE: SIZE.toFixed(3), CR: D.cloth.R, ...(o.cloth ? { CLOTH: 1 } : {}) }, uniforms: { ...U, uHit: o.hit, tC: { value: D.tex[tex + '_c'] }, tN: { value: D.tex[tex + '_n'] }, uId: { value: id }, uMet: { value: o.met || 0 }, uUV: { value: o.uv || 1 }, uCl: { value: o.cloth || null } } });
+const depthOf = m => { const d = m.clone(); d.uniforms = m.uniforms; d.fragmentShader = 'precision highp float;out vec4 o;void main(){o=vec4(1.);}'; d.polygonOffset = true; d.polygonOffsetFactor = 1.5; d.polygonOffsetUnits = 3; return d; };
 
 export class Hero {
   constructor(scene) {
-    this.mat = worldMaterial({ HERO: 1, FIXID: 1, PAINT: 1 }); this.root = new THREE.Group(); this.root.scale.setScalar(SIZE); scene.add(this.root); this.j = { ...REST }; this.from = { ...REST }; this.phase = 0; this.tumble = 0; this.move = null; this.mt = 0; this.run = 0; this.t = 0;
-    const kit = (seed, fn) => { const k = new Kit(seed, 0); k.part = function () { this.jit = this.R() - .5; this.uo = [this.R() * 4, this.R() * 4]; }; k.id = 12 + seed * 16; k.smooth = true; fn(k); const m = new THREE.Mesh(k.geometry(), this.mat); m.layers.enable(1); return m; };
-    const bone = (p, x, y, z, seed, fn) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.order = 'YXZ'; if (fn) g.add(kit(seed, fn)); p.add(g); return g; };
-    const cloth = S(0x93402a, L.cloth, { us: 2 }), clothD = S(0x5e2c20, L.cloth, { us: 2 }), leather = S(0x6a5040, L.cloth, { us: 2 }), leatherD = S(0x43332a, L.cloth, { us: 2 }), steel = S(0x565c59, L.metal, { us: 2 }), edge = S(0xa9aea3, L.metal, { us: 2, e: .12 }), bone_ = S(0xe0d0a6, L.plaster, { us: 2, v: .02, e: .35 }), glow = S(0xd99a42, L.cloth, { e: .9, v: 0 });
-    this.spin = new THREE.Group(); this.spin.position.y = .8; this.root.add(this.spin); this.body = new THREE.Group(); this.body.position.y = -.8; this.spin.add(this.body);
-    this.hip = bone(this.body, 0, .96, 0, 1, k => {
-      k.rings([[-.12, .17], [.06, .2], [.14, .19]], 8, leatherD, 0, 0, 0, { ex: 1.15, ez: .85 }); k.rings([[0, .215], [.09, .215]], 8, M.gold, 0, .02, 0, { ex: 1.15, ez: .87 });
-      k.rings([[-.66, .4], [-.42, .345], [-.2, .28], [0, .215]], 20, clothD, 0, .04, 0, { pleat: .15, ex: 1.08, ez: .92, open: true, tri: true, hem: q => Math.sin(q * 2.7) * .1 - (q % 3 ? 0 : .09), sm: false });
-      k.slab([[-.11, -.62], [-.03, -.72], [.05, -.6], [.12, -.68], [.1, 0], [-.1, 0]], .03, M.cream, 0, .02, .2, { rx: .12 }); k.slab(circle(.075, 16, .025), .02, M.gold, 0, -.24, .265, { rx: .12 });
-      k.push(.27, -.08, .06); k.cyl(.075, .085, .15, 6, glow, 0, -.14, 0); k.rings([[0, .1], [.07, .03]], 6, M.iron, 0, .01, 0); k.cyl(.095, .095, .03, 6, M.iron, 0, -.17, 0); k.pop();
-    });
-    const leg = (x, s) => { const a = bone(this.hip, x, -.04, 0, 2, k => k.rings([[-.46, .085], [-.2, .115], [0, .13]], 6, leatherD, 0, 0, 0)); const b = bone(a, 0, -.45, 0, 3, k => { k.rings([[-.4, .075], [-.12, .1], [.05, .09]], 6, leather); k.box(.16, .1, .3, leatherD, 0, -.5, .05, { tz: .75 }); k.box(.13, .22, .06, steel, 0, -.28, .085, { tx: .8 }); k.box(.14, .1, .1, steel, 0, -.03, .07, { rx: .2 }); }); return [a, b]; };
-    [this.lL, this.kL] = leg(.12); [this.lR, this.kR] = leg(-.12);
-    this.tor = bone(this.hip, 0, .1, 0, 4, k => {
-      k.rings([[0, .185], [.2, .2], [.42, .265], [.56, .23], [.63, .1]], 8, leather, 0, 0, 0, { ex: 1.22, ez: .8 }); k.beam([-.24, .52, .14], [.2, .06, .2], .09, .03, M.cream); k.box(.09, .09, .04, M.gold, 0, .28, .215, { rz: .8 });
-      k.rings([[-.02, .33], [.12, .24], [.22, .13]], 9, cloth, 0, .46, -.01, { pleat: .12, ex: 1.12, ez: .92, tri: true, hem: q => (q % 2 ? -.12 : .03) });
-    });
-    this.headS = .84; this.head = bone(this.tor, 0, .66, .02, 5, k => {
-      k.rings([[-.1, .19, 0, -.01], [.06, .235, 0, -.03], [.26, .235, 0, -.05], [.42, .15, 0, -.1], [.54, .02, 0, -.2]], 8, cloth, 0, 0, 0, { half: 1, ez: 1.08, tri: true }); k.slab([[-.135, -.02], [0, -.08], [.135, -.02], [.155, .2], [.08, .33], [-.08, .33], [-.155, .2]], .04, M.dark, 0, 0, .165);
-      k.id = 220; k.slab([[-.09, .0], [0, -.09], [.09, .0], [.115, .2], [.06, .285], [-.06, .285], [-.115, .2]], .035, bone_, 0, 0, .205); k.slab([[-.02, 0], [.085, .02], [.02, .16], [-.02, .17]], .035, bone_, .0175, .01, .24, { ry: -Math.PI / 2 }); for (const q of [-1, 1]) { k.box(.06, .028, .02, M.dark, q * .052, .165, .235, { rz: q * .25 }); k.box(.03, .012, .02, glow, q * .052, .172, .242, { rz: q * .25 }); } k.box(.02, .2, .01, S(0x8a3a2b, L.cloth), .055, -.02, .243);
-      k.id = 235; const pts = []; for (let i = 0; i <= 22; i++) { const a = .5 + i / 22 * 5.5; pts.push([Math.sin(a) * .33, .26 + Math.cos(a) * .33, -.27]); } k.tube(pts, .014, 5, glow); for (let i = 0; i < 7; i++) { const a = .85 + i / 7 * 5.5; k.beam([Math.sin(a) * .34, .26 + Math.cos(a) * .34, -.27], [Math.sin(a) * (i % 2 ? .39 : .45), .26 + Math.cos(a) * (i % 2 ? .39 : .45), -.27], .016, .014, glow); }
-    });
-    this.head.scale.setScalar(.84);
-    const arm = (x, big) => { const a = bone(this.tor, x, .5, 0, 6 + big, k => { k.rings([[-.32, .07], [-.12, .1], [.03, .1]], 6, clothD); if (big) { k.rings([[-.15, .19], [-.02, .19], [.12, .13], [.17, .03]], 7, steel, .03, .03, 0, { rz: -.35 }); k.rings([[0, .2], [.035, .2]], 7, M.gold, .03, -.12, 0, { rz: -.35 }); k.cyl(.035, 0, .2, 4, steel, .11, .15, 0, { rz: -.55 }); } else k.rings([[-.09, .15], [.05, .13], [.11, .03]], 6, leather, -.02, .03, 0, { rz: .3 }); }); const b = bone(a, 0, -.31, 0, 8, k => { k.rings([[-.26, .062], [-.08, .085], [.03, .07]], 6, steel); k.box(.1, .12, .1, leatherD, 0, -.38, 0, { tx: .9 }); }); return [a, b]; };
-    [this.aR, this.fR] = arm(-.31, 0); [this.aL, this.fL] = arm(.31, 1);
-    this.sword = bone(this.fR, 0, -.33, 0, 11, k => {
-      k.cyl(.03, .03, .38, 6, leatherD, 0, -.16, 0); k.rings([[0, .02], [.05, .055], [.1, .02]], 6, M.gold, 0, -.24, 0); k.slab([[-.24, .02], [-.3, .16], [-.14, .08], [0, .11], [.14, .08], [.3, .16], [.24, .02], [0, -.02]], .07, M.gold, 0, .2, -.035);
-      k.slab([[-.1, 0], [.1, 0], [.125, .9], [.115, 1.36], [-.02, 1.55], [-.105, 1.3], [-.09, .8]], .03, steel, 0, .28, -.015); k.slab([[.075, .04], [.115, 0], [.15, .9], [.135, 1.37], [-.02, 1.58], [-.01, 1.5], [.085, 1.32]], .018, edge, 0, .28, -.009); k.box(.03, .95, .042, S(0x3e4745, L.metal), 0, .34, 0);
-    });
-    this.bones = { hx: [this.hip, 'x'], hz: [this.hip, 'z'], tx: [this.tor, 'x'], ty: [this.tor, 'y'], tz: [this.tor, 'z'], nx: [this.head, 'x'], ny: [this.head, 'y'], ax: [this.aR, 'x'], ay: [this.aR, 'y'], az: [this.aR, 'z'], fx: [this.fR, 'x'], bx: [this.aL, 'x'], by: [this.aL, 'y'], bz: [this.aL, 'z'], gx: [this.fL, 'x'], lx: [this.lL, 'x'], kx: [this.kL, 'x'], rx: [this.lR, 'x'], jx: [this.kR, 'x'], sx: [this.sword, 'x'], sz: [this.sword, 'z'] };
-    this.cloak = new Cloak(this, scene);
+    const nb = D.nb; this.hit = { value: 0 }; this.root = new THREE.Group(); this.root.scale.setScalar(SIZE); scene.add(this.root); this.scene = scene; this.t = 0; this.run = 0; this.phase = 0; this.tumble = 0; this.move = null; this.mt = 0; this.key = ''; this.fade = 1; this.fadeT = .1;
+    this.bones = D.bones.map(b => { const o = new THREE.Bone(); o.name = b.n; o.position.fromArray(b.t); o.quaternion.fromArray(b.q); return o; }); D.bones.forEach((b, i) => (b.p < 0 ? this.root : this.bones[b.p]).add(this.bones[i]));
+    const sc = this.root.scale.x; this.root.scale.setScalar(1); this.root.updateMatrixWorld(true); const inv = this.bones.map(b => b.matrixWorld.clone().invert()); this.root.scale.setScalar(sc); this.skel = new THREE.Skeleton(this.bones, inv); this.b = n => this.bones[D.bones.findIndex(b => b.n === n)];
+    this.P = { q: new Float32Array(nb * 4), h: new Float32Array(3) }; this.F = { q: new Float32Array(nb * 4), h: new Float32Array(3) }; this.A = { q: new Float32Array(nb * 4), h: new Float32Array(3) }; this.B = { q: new Float32Array(nb * 4), h: new Float32Array(3) };
+    this.cloak = new Cloak(this, scene); this.parts = []; const add = (geo, mat, parent, skinned) => { const m = skinned ? new THREE.SkinnedMesh(D.geo[geo], mat) : new THREE.Mesh(D.geo[geo], mat); if (skinned) { m.bindMode = 'detached'; m.bind(this.skel, new THREE.Matrix4()); } m.frustumCulled = false; m.layers.enable(2); m.userData = { a: mat, b: depthOf(mat) }; parent.add(m); this.parts.push(m); return m; };
+    add('body', skinMat('body', .30, { hit: this.hit }), scene, 1); add('sleeve', skinMat('sleeve', .30, { hit: this.hit, uv: 4 }), scene, 1); this.cloak.m = add('cloak', skinMat('body', .62, { hit: this.hit, cloth: this.cloak.tex }), scene, 1);
+    // sword: grip in the palm, blade out past the thumb
+    const hand = this.b('RightHand'), tip = this.b('RightHandMiddle4'); this.root.updateMatrixWorld(true); const hq = hand.getWorldQuaternion(new THREE.Quaternion()), hp = hand.getWorldPosition(new THREE.Vector3()), tp = tip.getWorldPosition(new THREE.Vector3()), fing = tp.clone().sub(hp).normalize(), blade = new THREE.Vector3(0, .1, 1).addScaledVector(fing, .35); blade.normalize(); const flat = new THREE.Vector3().crossVectors(fing, blade).normalize(), wide = new THREE.Vector3().crossVectors(blade, flat).normalize();
+    // the model's blade points down -Y, its edge along X
+    const m4 = new THREE.Matrix4().makeBasis(wide, blade.clone().negate(), new THREE.Vector3().crossVectors(wide, blade.clone().negate())), q = new THREE.Quaternion().setFromRotationMatrix(m4); this.sword = new THREE.Group(); this.sword.quaternion.copy(hq.clone().invert().multiply(q)); this.sword.position.copy(tip.position).multiplyScalar(.62); this.sword.scale.setScalar(.70); hand.add(this.sword); const sw = add('sword', skinMat('sword', .85, { met: 1, hit: this.hit }), this.sword, 0); sw.position.y = -1.67;
+    // the halo: a broken gold ring and its rays, standing behind the hood
+    const gold = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: { uT: U.uT }, vertexShader: 'out vec3 n;out float z;void main(){n=normalize(mat3(modelViewMatrix)*normal);vec4 v=modelViewMatrix*vec4(position,1.);z=-v.z*.01;gl_Position=projectionMatrix*v;}', fragmentShader: 'precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 n;in float z;uniform float uT;void main(){float l=.55+.45*smoothstep(-.4,.7,dot(normalize(n),vec3(-.3,.8,.5)));oC=vec4(vec3(.98,.62,.20)*l*(1.02+.06*sin(uT*3.1)),1.);oG=vec4(n.xy*.5+.5,z,.95);}' }); this.halo = new THREE.Group(); const H = this.b('Head'); const hw = H.getWorldQuaternion(new THREE.Quaternion()); this.halo.quaternion.copy(hw.invert()); this.halo.position.set(0, .13, -.17).applyQuaternion(this.halo.quaternion); H.add(this.halo);
+    const seg = (a0, a1) => new THREE.TorusGeometry(.225, .0075, 5, 40, a1 - a0).rotateZ(a0); for (const g of [seg(-.95, 2.15), seg(2.42, 4.35), ...[-.75, -.3, .15, .6, 1.05, 1.5, 1.95, 2.55, 3.0, 3.45, 3.9].map((a, i) => { const L = i % 2 ? .055 : .095; return new THREE.ConeGeometry(.011, L, 4).translate(0, .235 + L / 2, 0).rotateZ(a - Math.PI / 2); })]) { const m = new THREE.Mesh(g, gold); m.frustumCulled = false; this.halo.add(m); }
+    this.carry = [['RightArm', .68], ['RightForeArm', .75], ['RightHand', .8]].map(([n, k]) => [D.bones.findIndex(b => b.n === n), k]); this.lamp = new THREE.Vector3(); this.pose(this.P, 'idle', 0, 1); this.apply(this.P);
   }
-  play(name) { this.move = MOVES[name]; this.mt = 0; this.from = { ...this.j }; }
+  get mat() { return this.parts[0].material; }
+  shadow(on) { for (const m of this.parts) m.material = on ? m.userData.b : m.userData.a; }
+  // reads one moment of a clip into p
+  pose(p, clip, t, loop) { const c = D.clips[clip], n = c.f - (loop ? 1 : 0); let x = t * 30; x = loop ? ((x % n) + n) % n : Math.max(0, Math.min(c.f - 1.001, x)); const i = x | 0, j = loop ? (i + 1) % n : i + 1, k = x - i, W = D.nb * 4, a = i * W, b = j * W, Q = c.Q; for (let o = 0; o < W; o += 4) { const s = Q[a + o] * Q[b + o] + Q[a + o + 1] * Q[b + o + 1] + Q[a + o + 2] * Q[b + o + 2] + Q[a + o + 3] * Q[b + o + 3] < 0 ? -1 : 1; for (let e = 0; e < 4; e++) p.q[o + e] = Q[a + o + e] + (Q[b + o + e] * s - Q[a + o + e]) * k; } for (let e = 0; e < 3; e++) p.h[e] = c.h[i * 3 + e] + (c.h[j * 3 + e] - c.h[i * 3 + e]) * k; return p; }
+  mix(a, b, k) { // b into a
+    for (let o = 0; o < a.q.length; o += 4) { const s = a.q[o] * b.q[o] + a.q[o + 1] * b.q[o + 1] + a.q[o + 2] * b.q[o + 2] + a.q[o + 3] * b.q[o + 3] < 0 ? -1 : 1; let l = 0; for (let e = 0; e < 4; e++) { const v = a.q[o + e] + (b.q[o + e] * s - a.q[o + e]) * k; a.q[o + e] = v; l += v * v; } l = 1 / Math.sqrt(l || 1); for (let e = 0; e < 4; e++) a.q[o + e] *= l; } for (let e = 0; e < 3; e++) a.h[e] += (b.h[e] - a.h[e]) * k; return a; }
+  apply(p) { for (let i = 0; i < this.bones.length; i++) { this.bones[i].quaternion.set(p.q[i * 4], p.q[i * 4 + 1], p.q[i * 4 + 2], p.q[i * 4 + 3]).normalize(); } this.bones[0].position.fromArray(p.h); }
+  play(name) { this.move = MOVES[name]; this.name = name; this.mt = 0; this.key = ''; }
   stop() { this.move = null; }
-  loco(speed) { // idle to run, blended by speed 0..1
-    const p = this.phase, r = speed, i = 1 - r, b = Math.sin(this.t * 1.8) * .5 + .5, s = Math.sin(p), c = Math.cos(p);
-    return { hy: -.04 * i + b * .012 * i + r * (-.07 + Math.abs(c) * .1), hx: .05 * r, hz: s * .04 * r, tx: REST.tx + b * .035 * i + .34 * r, ty: REST.ty * i + s * .22 * r, tz: 0, nx: REST.nx - .2 * r + b * .02, ny: REST.ny * i - s * .12 * r + Math.sin(this.t * .5) * .16 * i, ax: REST.ax + r * (.42 - s * .22), ay: 0, az: REST.az - .14 * r, fx: REST.fx, bx: REST.bx * i + (s * .85 - .1) * r, by: 0, bz: REST.bz, gx: REST.gx - .75 * r, lx: REST.lx * i - (s * .92 + .12) * r, kx: REST.kx * i + (.18 + Math.max(0, c) * 1.35) * r, rx: REST.rx * i + (s * .92 - .12) * r, jx: REST.jx * i + (.18 + Math.max(0, -c) * 1.35) * r, sx: REST.sx + .18 * r + b * .03 * i, sz: REST.sz };
-  }
   update(dt, speed, ground) {
-    this.t += dt; this.run += (speed - this.run) * Math.min(1, dt * 12); this.phase += dt * (6.5 + 5.2 * speed) * (speed > .02 ? 1 : 0);
-    const base = this.loco(this.run); let to = base, k = Math.min(1, dt * 16);
-    if (this.move) { this.mt += dt / this.move.d; const K = this.move.key; let i = 0; while (i < K.length - 2 && this.mt > K[i + 1][0]) i++; const A = K[i][1] || this.from, B = K[i + 1][1] || base, t = ease(Math.min(1, Math.max(0, (this.mt - K[i][0]) / (K[i + 1][0] - K[i][0])))); to = {}; for (const q of JOINTS) to[q] = A[q] + (B[q] - A[q]) * t; k = 1; if (this.mt >= 1) this.move = null; }
-    if (this.tumble > 0) { const q = Math.sin(Math.min(1, this.tumble) * Math.PI); const tk = { hy: -.12, tx: .9, nx: .5, lx: -1.7, kx: 2, rx: -1.5, jx: 1.9, ax: -.7, fx: -1, bx: -.8, gx: -1.2 }; for (const n in tk) to[n] = to[n] + (tk[n] - to[n]) * q; k = 1; }
-    for (const q of JOINTS) this.j[q] += (to[q] - this.j[q]) * k;
-    for (const q in this.bones) this.bones[q][0].rotation[this.bones[q][1]] = this.j[q]; this.hip.position.y = .96 + this.j.hy; this.spin.rotation.x = this.tumble > 0 ? ease(this.tumble) * Math.PI * 2 : 0; this.spin.position.y = .8 - (this.tumble > 0 ? Math.sin(this.tumble * Math.PI) * .28 : 0);
-    this.root.updateMatrixWorld(true); this.cloak.update(dt, ground);
+    this.t += dt; this.run += (speed - this.run) * Math.min(1, dt * 11); const r = this.run, P = this.A; this.phase = (this.phase + dt * (r < .5 ? .97 : .97 + (r - .5) * 2 * 1.05)) % 1; let key = 'loco', ft = .13;
+    if (this.tumble > 0) { key = 'roll'; ft = .05; this.pose(P, 'roll', D.clips.roll.len * (.04 + .92 * this.tumble)); }
+    else if (this.move) { const m = this.move; this.mt += dt / m.d; key = 'm' + this.name; ft = .07; this.pose(P, m.clip, m.a + (m.b - m.a) * Math.min(1, this.mt)); if (this.mt >= 1 && !m.hold) this.move = null; }
+    else if (r < .5) { this.pose(P, 'idle', this.t * .8, 1); this.mix(P, this.pose(this.B, 'walk', this.phase * D.clips.walk.len, 1), r * 2); }
+    else { this.pose(P, 'walk', this.phase * D.clips.walk.len, 1); this.mix(P, this.pose(this.B, 'run', this.phase * D.clips.run.len, 1), r * 2 - 1); }
+    if (key === 'loco' && r > .02) { const I = this.pose(this.B, 'idle', this.t * .8, 1); for (const [i, k] of this.carry) { const o = i * 4, g = k * Math.min(1, r * 1.5); let d = 0; for (let e = 0; e < 4; e++) d += P.q[o + e] * I.q[o + e]; for (let e = 0; e < 4; e++) P.q[o + e] += (I.q[o + e] * Math.sign(d || 1) - P.q[o + e]) * g; } } // the sword arm trails instead of pumping
+    if (key !== this.key) { this.F.q.set(this.P.q); this.F.h.set(this.P.h); this.key = key; this.fade = 0; this.fadeT = ft; } this.fade = Math.min(1, this.fade + dt / this.fadeT); const k = this.fade * this.fade * (3 - 2 * this.fade);
+    this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, P, k); this.apply(this.P); this.hit.value = Math.max(0, this.hit.value - dt * 5);
+    this.root.updateMatrixWorld(true); this.skel.update(); const h = this.bones[0]; this.lamp.set(.155, -.12, .15).applyMatrix4(h.matrixWorld); this.cloak.update(dt, ground);
   }
 }
 
-// Cloth: a small grid of points and sticks, drawn with flat facets so it reads as cut paper.
+// Cloth: a coarse sheet hung from the shoulders; the sculpted cloak rides on it.
 class Cloak {
-  constructor(h, scene) {
-    this.h = h; const C = this.C = 11, R = this.R = 13; this.p = new Float32Array(C * R * 3); this.q = new Float32Array(C * R * 3); this.n = 0; this.hem = [2.1, .8, 1.7, .4, 1.3, 2.2, .6, 1.8, .5, 1.5, 2.4]; this.v = new THREE.Vector3(); this.a = new THREE.Vector3(); this.b = new THREE.Vector3();
-    const F = (C - 1) * (R - 1) * 12, g = this.g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(F * 3), 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(F * 3), 3).setUsage(THREE.DynamicDrawUsage));
-    const uv = new Float32Array(F * 2), c = new Uint8Array(F * 4), x = new Uint8Array(F * 4); let o = 0; for (let r = 0; r < R - 1; r++) for (let i = 0; i < C - 1; i++) for (let s = 0; s < 2; s++) for (let t = 0; t < 6; t++, o++) { const trim = r === R - 4; c.set(s ? [44, 28, 23, 0] : trim ? [170, 124, 58, 0] : [142, 56, 38, 0], o * 4); x.set([200 + s, L.cloth, 0, 0], o * 4); { const [u, w] = s ? [[1, 0], [0, 0], [0, 1], [1, 0], [0, 1], [1, 1]][t] : [[0, 0], [1, 0], [0, 1], [0, 1], [1, 0], [1, 1]][t]; uv.set([(i + u) * .045, (r + w) * .045], o * 2); } }
-    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('aC', new THREE.BufferAttribute(c, 4, true)); g.setAttribute('aX', new THREE.BufferAttribute(x, 4)); this.m = new THREE.Mesh(g, h.mat); this.m.frustumCulled = false; this.m.layers.enable(1); scene.add(this.m);
+  constructor(h) {
+    const { C, R, rest } = D.cloth; this.h = h; this.C = C; this.R = R; this.r = rest; const n = C * R * 3; this.p = new Float32Array(n); this.q = new Float32Array(n); this.g = new Float32Array(n); this.data = new Float32Array(C * R * 3 * 4); this.tex = new THREE.DataTexture(this.data, C, R * 3, THREE.RGBAFormat, THREE.FloatType); this.tex.minFilter = this.tex.magFilter = THREE.NearestFilter; this.n = 0;
+    this.sp = h.b('Spine2'); this.hp = h.b('Hips'); const inv = b => h.skel.boneInverses[h.bones.indexOf(b)]; this.si = inv(this.sp); this.hi = inv(this.hp); this.M = new THREE.Matrix4(); this.N = new THREE.Matrix4(); this.v = new THREE.Vector3(); this.w = new THREE.Vector3();
+    const d = (a, b) => Math.hypot(rest[a] - rest[b], rest[a + 1] - rest[b + 1], rest[a + 2] - rest[b + 2]) * SIZE; this.S = []; for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { const o = (r * C + c) * 3; if (r) this.S.push([o - C * 3, o, d(o - C * 3, o)]); if (c && r) this.S.push([o - 3, o, d(o - 3, o)]); if (r > 1) this.S.push([o - C * 6, o, d(o - C * 6, o), .25]); if (c > 1 && r) this.S.push([o - 6, o, d(o - 6, o), .2]); }
   }
-  anchor(i, out) { const t = i / (this.C - 1) * 2 - 1; return out.set(t * .3, .56 - Math.abs(t) * .06, -.17 - (1 - t * t) * .08).applyMatrix4(this.h.tor.matrixWorld); }
   update(dt, ground) {
-    const { C, R, p, q, v } = this, len = .102 * SIZE; dt = Math.min(dt, .033); this.anchor(5, v); if (!this.n || Math.hypot(p[15] - v.x, p[16] - v.y, p[17] - v.z) > 1.5) { for (let r = 0; r < R; r++) for (let i = 0; i < C; i++) { this.anchor(i, v); const o = (r * C + i) * 3; p[o] = q[o] = v.x; p[o + 1] = q[o + 1] = v.y - r * len; p[o + 2] = q[o + 2] = v.z; } this.n = 1; }
-    if (dt <= 0) dt = 1e-4; const w = Math.sin(this.h.t * 1.3) * 1.2 + 1.4, g = -11 * dt * dt; for (let r = 1; r < R; r++) for (let i = 0; i < C; i++) { const o = (r * C + i) * 3, wx = w * dt * dt * (1 + Math.sin(this.h.t * 4 + i + r) * .8); for (let a = 0; a < 3; a++) { const c = p[o + a], vel = (c - q[o + a]) * .955; q[o + a] = c; p[o + a] = c + vel + (a === 1 ? g : a === 0 ? wx : wx * .3); } }
-    const A = this.a.setFromMatrixPosition(this.h.hip.matrixWorld), B = this.b.set(0, .5, 0).applyMatrix4(this.h.tor.matrixWorld), ax = B.x - A.x, ay = B.y - A.y, az = B.z - A.z, al = ax * ax + ay * ay + az * az;
-    const stick = (a, b, l) => { const dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], dz = p[b + 2] - p[a + 2], d = Math.hypot(dx, dy, dz) || 1e-4, k = (d - l) / d, wa = a < C * 3 ? 0 : b < C * 3 ? 1 : .5, wb = b < C * 3 ? 0 : 1 - wa; p[a] += dx * k * wa; p[a + 1] += dy * k * wa; p[a + 2] += dz * k * wa; p[b] -= dx * k * wb; p[b + 1] -= dy * k * wb; p[b + 2] -= dz * k * wb; };
-    for (let it = 0; it < 9; it++) { for (let i = 0; i < C; i++) { this.anchor(i, v); p[i * 3] = v.x; p[i * 3 + 1] = v.y; p[i * 3 + 2] = v.z; }
-      for (let r = 0; r < R; r++) for (let i = 0; i < C; i++) { const o = (r * C + i) * 3; if (r) stick(o - C * 3, o, r === R - 1 ? len * this.hem[i] : len); if (i && r) stick(o - 3, o, .072 + r * .0092); }
-      for (let o = C * 3; o < p.length; o += 3) { let t = ((p[o] - A.x) * ax + (p[o + 1] - A.y) * ay + (p[o + 2] - A.z) * az) / al; const low = t < 0; t = Math.max(-1.6, Math.min(1.1, t)); const cx = A.x + ax * Math.max(0, t), cy = low ? p[o + 1] : A.y + ay * t, cz = A.z + az * Math.max(0, t); const dx = p[o] - cx, dy = p[o + 1] - cy, dz = p[o + 2] - cz, d = Math.hypot(dx, dy, dz) || 1e-4, rad = low ? .34 : .305; if (d < rad) { const k = rad / d; p[o] = cx + dx * k; p[o + 1] = cy + dy * k; p[o + 2] = cz + dz * k; } if (p[o + 1] < ground + .04) { p[o + 1] = ground + .04; q[o] += (p[o] - q[o]) * .4; q[o + 2] += (p[o + 2] - q[o + 2]) * .4; } } }
-    const P = this.g.attributes.position.array, N = this.g.attributes.normal.array, V = this.vn || (this.vn = new Float32Array(p.length)); V.fill(0); // smooth vertex normals
-    for (let r = 0; r < R; r++) for (let i = 0; i < C; i++) { const a = (r * C + Math.max(0, i - 1)) * 3, b = (r * C + Math.min(C - 1, i + 1)) * 3, c = (Math.max(0, r - 1) * C + i) * 3, d = (Math.min(R - 1, r + 1) * C + i) * 3, ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], wx = p[d] - p[c], wy = p[d + 1] - p[c + 1], wz = p[d + 2] - p[c + 2]; const x = uy * wz - uz * wy, y = uz * wx - ux * wz, z = ux * wy - uy * wx, l = Math.hypot(x, y, z) || 1, o = (r * C + i) * 3; V[o] = x / l; V[o + 1] = y / l; V[o + 2] = z / l; }
-    let o = 0; const put = (a, b, c, s) => { for (const e of [a, b, c]) { P[o] = p[e]; P[o + 1] = p[e + 1]; P[o + 2] = p[e + 2]; N[o] = V[e] * s; N[o + 1] = V[e + 1] * s; N[o + 2] = V[e + 2] * s; o += 3; } };
-    for (let r = 0; r < R - 1; r++) for (let i = 0; i < C - 1; i++) { const a = (r * C + i) * 3, b = a + 3, c = a + C * 3, d = c + 3; put(a, b, c, 1); put(c, b, d, 1); put(b, a, c, -1); put(b, c, d, -1); }
-    this.g.attributes.position.needsUpdate = this.g.attributes.normal.needsUpdate = true;
+    const { C, R, p, q, g, r: S0, v, w } = this, n = p.length; dt = Math.min(dt, .033); this.M.multiplyMatrices(this.sp.matrixWorld, this.si); this.N.multiplyMatrices(this.hp.matrixWorld, this.hi);
+    // where the sheet would hang if it were stiff: shoulders above, drifting to the hips below
+    for (let r = 0; r < R; r++) { const k = Math.min(1, r / 6) * .5; for (let c = 0; c < C; c++) { const o = (r * C + c) * 3; v.set(S0[o], S0[o + 1], S0[o + 2]); w.copy(v).applyMatrix4(this.N); v.applyMatrix4(this.M).lerp(w, k); g[o] = v.x; g[o + 1] = v.y; g[o + 2] = v.z; } }
+    if (!this.n || Math.hypot(p[0] - g[0], p[1] - g[1], p[2] - g[2]) > 1.6) { p.set(g); q.set(g); this.n = 1; } if (dt <= 0) dt = 1e-4;
+    const t = this.h.t, wind = Math.sin(t * 1.3) * .8 + 1.1, gr = -10 * dt * dt; for (let r = 1; r < R; r++) for (let c = 0; c < C; c++) { const o = (r * C + c) * 3, e = wind * dt * dt * (1 + Math.sin(t * 3.7 + c * .8 + r * .5) * .9) * r / R; for (let a = 0; a < 3; a++) { const x = p[o + a], vel = (x - q[o + a]) * .94; q[o + a] = x; p[o + a] = x + vel + (a === 1 ? gr : a ? e * .4 : e); } const k = 1 - Math.exp(-dt * (16 * (1 - r / R) ** 2 + 1.1)); for (let a = 0; a < 3; a++) p[o + a] += (g[o + a] - p[o + a]) * k; }
+    const A = v.setFromMatrixPosition(this.hp.matrixWorld), B = w.setFromMatrixPosition(this.sp.matrixWorld), ax = B.x - A.x, ay = B.y - A.y, az = B.z - A.z, al = ax * ax + ay * ay + az * az || 1, legs = this.L || (this.L = ['LeftLeg', 'RightLeg'].map(b => this.h.b(b))), lv = this.lv || (this.lv = [new THREE.Vector3(), new THREE.Vector3()]); legs.forEach((b, i) => lv[i].setFromMatrixPosition(b.matrixWorld)); const up = B.y > A.y + .15;
+    for (let it = 0; it < 7; it++) { for (let i = 0; i < C * 3; i++) p[i] = g[i];
+      for (const [a, b, l, s] of this.S) { const dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], dz = p[b + 2] - p[a + 2], d = Math.hypot(dx, dy, dz) || 1e-4, k = (d - l) / d * (s || 1), wa = a < C * 3 ? 0 : b < C * 3 ? 1 : .5, wb = b < C * 3 ? 0 : 1 - wa; p[a] += dx * k * wa; p[a + 1] += dy * k * wa; p[a + 2] += dz * k * wa; p[b] -= dx * k * wb; p[b + 1] -= dy * k * wb; p[b + 2] -= dz * k * wb; }
+      for (let o = C * 3; o < n; o += 3) { let k = ((p[o] - A.x) * ax + (p[o + 1] - A.y) * ay + (p[o + 2] - A.z) * az) / al; const ball = (x, y, z, rad) => { const dx = p[o] - x, dy = p[o + 1] - y, dz = p[o + 2] - z, d = Math.hypot(dx, dy, dz) || 1e-4; if (d < rad) { const e = rad / d; p[o] = x + dx * e; p[o + 1] = y + dy * e; p[o + 2] = z + dz * e; } }; const kk = Math.max(0, Math.min(1, k)); ball(A.x + ax * kk, A.y + ay * kk, A.z + az * kk, .20); if (k < .1) for (const L of lv) { const lx = L.x - A.x, ly = L.y - A.y, lz = L.z - A.z, e = Math.max(0, Math.min(1.15, ((p[o] - A.x) * lx + (p[o + 1] - A.y) * ly + (p[o + 2] - A.z) * lz) / (lx * lx + ly * ly + lz * lz || 1))); ball(A.x + lx * e, A.y + ly * e, A.z + lz * e, .17); } if (p[o + 1] < ground + .05) { p[o + 1] = ground + .05; q[o] += (p[o] - q[o]) * .4; q[o + 2] += (p[o + 2] - q[o + 2]) * .4; } } } void up;
+    const T = this.data, W = C * R * 4; for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { const i = r * C + c, o = i * 3, a = (r * C + Math.max(0, c - 1)) * 3, b = (r * C + Math.min(C - 1, c + 1)) * 3, e = (Math.max(0, r - 1) * C + c) * 3, f = (Math.min(R - 1, r + 1) * C + c) * 3; let tx = p[b] - p[a], ty = p[b + 1] - p[a + 1], tz = p[b + 2] - p[a + 2], l = Math.hypot(tx, ty, tz) || 1; tx /= l; ty /= l; tz /= l; const dx = p[f] - p[e], dy = p[f + 1] - p[e + 1], dz = p[f + 2] - p[e + 2]; let nx = dy * tz - dz * ty, ny = dz * tx - dx * tz, nz = dx * ty - dy * tx; l = Math.hypot(nx, ny, nz) || 1; T[i * 4] = p[o]; T[i * 4 + 1] = p[o + 1]; T[i * 4 + 2] = p[o + 2]; T[W + i * 4] = tx; T[W + i * 4 + 1] = ty; T[W + i * 4 + 2] = tz; T[W * 2 + i * 4] = nx / l; T[W * 2 + i * 4 + 1] = ny / l; T[W * 2 + i * 4 + 2] = nz / l; } this.tex.needsUpdate = true;
   }
 }
