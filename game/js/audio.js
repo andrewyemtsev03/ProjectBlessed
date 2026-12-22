@@ -2,7 +2,7 @@
 export class Sound {
   constructor() { this.on = true; }
   start() {
-    if (this.c) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const c = this.c = new C(); this.out = c.createGain(); this.out.gain.value = this.on ? .8 : 0; const cp = c.createDynamicsCompressor(); this.out.connect(cp); cp.connect(c.destination);
+    if (this.c) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const c = this.c = new C(); this.out = c.createGain(); this.out.gain.value = this.on ? .8 : 0; const cp = c.createDynamicsCompressor(); const ear = this.ear = c.createBiquadFilter(); ear.type = 'lowpass'; ear.frequency.value = 19000; ear.Q.value = .4; this.out.connect(ear); ear.connect(cp); cp.connect(c.destination);
     const n = c.sampleRate * 3, b = this.noise = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
     const bed = (type, f, q, g) => { const s = c.createBufferSource(); s.buffer = b; s.loop = true; const F = c.createBiquadFilter(); F.type = type; F.frequency.value = f; F.Q.value = q; const G = c.createGain(); G.gain.value = g; s.connect(F); F.connect(G); G.connect(this.out); s.start(0, Math.random() * 2); return G; };
     bed('bandpass', 2600, .4, .045); bed('lowpass', 420, .3, .085); this.fire = bed('bandpass', 900, .8, 0); this.wind = bed('bandpass', 260, 2.2, .06);
@@ -17,6 +17,21 @@ export class Sound {
   cut(straw, d = 1) { const k = (d > 0 ? .94 : .86) + Math.random() * .1; this.burst('highpass', 2600, 1400, .5, .5, .035); this.tone(210 * k, 48, .85, .15); this.tone(92 * k, 38, .6, .26); if (straw) { this.burst('lowpass', 2600, 420, .7, .75, .13); this.burst('bandpass', 1900, 900, .7, .3, .2, .03); this.burst('bandpass', 3200, 1800, .8, .1, .3, .07); } else this.burst('bandpass', 1300, 380, 1.1, .6, .1); for (const [f, g] of [[1870, .05], [2790, .034], [4310, .02]]) this.tone(f * k, f * k * .995, g, .32); }
   smash() { for (let i = 0; i < 5; i++) this.burst('bandpass', 700 + Math.random() * 1700, 300, 2.5, .3, .07 + Math.random() * .08, i * .028); this.tone(140, 60, .3, .14); }
   bell(f = 98, g = .32, len = 5) { [[.5, .7, 1], [1, 1, .8], [1.19, .5, .6], [1.5, .34, .5], [2, .5, .42], [2.74, .22, .26], [3.76, .14, .18], [5.1, .08, .1]].forEach(([r, a, l]) => { this.tone(f * r, f * r * .998, g * a, len * l); this.tone(f * r * 1.004, f * r * 1.003, g * a * .5, len * l * .9); }); this.burst('bandpass', 2400, 900, 1, g * .6, .06); }
+  // a wraith's bell: bronze partials over a hard iron knock. The more it is cracked, the more it buzzes and beats against itself
+  voice(f, g, len, crack = 0) {
+    if (!this.c || g < .004) return; for (const [r, a, l] of [[.5, .62, 1], [1, 1, .85], [1.183, .62, .62], [1.506, .36, .46], [2, .60, .40], [2.514, .20, .26], [2.662, .20, .24], [3.011, .22, .20], [4.166, .13, .13], [5.433, .08, .09], [6.8, .05, .06]]) { this.tone(f * r, f * r * .9985, g * a * .5, len * l); this.tone(f * r * (1.0035 + crack * .021), f * r * (1.002 + crack * .02), g * a * (.26 + crack * .22), len * l * .85); }
+    this.burst('bandpass', 3100, 1500, 1.4, g * 1.1, .03); this.burst('bandpass', 900, 420, 1, g * 1.0, .07); this.tone(150, 52, g * .9, .16); if (crack > .15) { this.tone(f * 1.41, f * 1.39, g * .30 * crack, len * .4, 'sawtooth'); this.burst('bandpass', f * 9, f * 6, 7, g * .55 * crack, .5); }
+  }
+  // sword on bronze
+  dent(d = 1) { const k = (d > 0 ? 1 : .92) * (.96 + Math.random() * .08); for (const [f, g, t] of [[523, .16, .7], [619, .10, .5], [788, .07, .36], [1046, .10, .34], [1575, .05, .2], [2180, .04, .15]]) { this.tone(f * k, f * k * .997, g, t); this.tone(f * k * 1.013, f * k * 1.01, g * .6, t * .8); } this.burst('highpass', 4200, 3000, .7, .22, .025); }
+  clank(v, k = 1) { if (v < .02) return; for (const [f, g, t] of [[415, .09, .9], [491, .055, .6], [830, .05, .42], [1250, .03, .22], [1730, .02, .14]]) this.tone(f * k, f * k * .998, g * v, t); this.burst('bandpass', 2400, 1700, 2, .10 * v, .02); }
+  creak(n) { if (!this.c) return; for (let i = 0; i < 5; i++) this.tone(170 + i * 26 + Math.random() * 20, 150 + i * 30, .035 * n, .07, 'sawtooth', i * .075); this.burst('bandpass', 700, 1500, 4, .10 * n, .4); }
+  drag(n) { this.burst('bandpass', 900, 420, 1.1, .24 * n, .16); this.tone(82, 50, .2 * n, .10); if (Math.random() < .6) for (let i = 0; i < 3; i++) this.tone(2300 + Math.random() * 1700, 2200, .012 * n, .05, 'sine', i * .035); }
+  thud(v) { this.tone(110, 46, .8 * v, .2); this.burst('lowpass', 900, 200, .7, .8 * v, .12); this.clank(v * 1.4, .8); }
+  fizz(n) { this.burst('highpass', 3000, 7000, .5, .10 * n, 1.8); this.burst('bandpass', 700, 300, .8, .12 * n, 1.4); }
+  light() { this.burst('bandpass', 900, 3600, 1, .16, .22); for (const [f, d] of [[523, 0], [659, .07], [784, .14]]) this.tone(f, f, .06, .9, 'sine', .08 + d); }
+  // the ring goes through his skull: the world drops away and one thin note stays
+  wound() { const c = this.c; if (!c) return; this.tone(120, 38, .9, .3); this.burst('lowpass', 1200, 200, .8, .8, .18); const T = c.currentTime, F = this.ear.frequency; F.cancelScheduledValues(T); F.setValueAtTime(Math.max(300, F.value), T); F.exponentialRampToValueAtTime(420, T + .05); F.setValueAtTime(420, T + .35); F.exponentialRampToValueAtTime(19000, T + 1.9); const o = c.createOscillator(), G = c.createGain(); o.frequency.value = 3180; G.gain.setValueAtTime(0, T); G.gain.linearRampToValueAtTime(.05, T + .08); G.gain.exponentialRampToValueAtTime(.0005, T + 2.1); o.connect(G); G.connect(c.destination); if (this.on) { o.start(T); o.stop(T + 2.2); } }
   thunder(d = 1) { this.burst('lowpass', 260, 60, .5, .55, 2.6, d); this.burst('lowpass', 140, 50, .5, .5, 3.6, d + .5); this.burst('bandpass', 700, 130, .6, .16, .5, d); }
   step(wet) { this.burst('bandpass', wet ? 1700 : 1000, 500, .9, wet ? .075 : .05, .07); this.tone(95, 60, .05, .05); }
   dodge() { this.burst('bandpass', 420, 1500, .9, .22, .26); this.burst('lowpass', 700, 200, .6, .16, .16, .26); }

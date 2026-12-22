@@ -17,8 +17,8 @@ SWING.back.hit = cutAt(SWING.back, 1.988); for (const w of Object.values(SWING))
 const swingTime = (w, t) => { const c = w.c; return t < w.wind ? c[0] + (c[1] - c[0]) * (1 - (1 - t / w.wind) ** 2.6) : t < w.cut ? c[1] + (c[2] - c[1]) * ((t - w.wind) / (w.cut - w.wind)) ** w.pow : t < w.rest ? c[2] + (c[3] - c[2]) * (1 - (1 - (t - w.cut) / (w.rest - w.cut)) ** 3) : c[3] + (c[4] - c[3]) * (u => u * u * (3 - 2 * u))(clamp((t - w.rest) / (w.end - w.rest))); };
 const MOVES = { hurt: { d: .5, clip: 'hit', a: .1, b: .9 }, dead: { d: 2.6, clip: 'dead', a: 0, b: 2.9, hold: 1 } };
 let D = null; // loaded once, before the first hero is made
-const bytes = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
-const pic = async (url, n) => { const t = new THREE.Texture(await createImageBitmap(await (await fetch(url)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); t.flipY = false; t.premultiplyAlpha = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = n; t.needsUpdate = true; return t; };
+export const bytes = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
+export const pic = async (url, n) => { const t = new THREE.Texture(await createImageBitmap(await (await fetch(url)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); t.flipY = false; t.premultiplyAlpha = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = n; t.needsUpdate = true; return t; };
 export async function loadHero(base = 'hero/') {
   const names = ['body_c', 'body_n', 'sleeve_c', 'sleeve_n', 'sword_c', 'sword_n']; const [j, ...t] = await Promise.all([fetch(base + 'hero.json').then(r => r.json()), ...names.map(n => pic(base + n + '.webp', 4))]);
   const tex = Object.fromEntries(names.map((n, i) => [n, t[i]])), geo = {};
@@ -52,7 +52,7 @@ void main(){
   #endif
   vW=w.xyz;vN=n;vU=uv*uUV;vec4 v=viewMatrix*w;vV=v.xyz;gl_Position=projectionMatrix*v;
 }`;
-const FRAG = `
+export const FRAG = `
 precision highp float;precision highp sampler2DShadow;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;
 in vec3 vW,vN,vV;in vec2 vU;in float vG;uniform sampler2D tC,tN,uLM;uniform sampler2DShadow uSh2;uniform mat4 uShM2;uniform vec4 uLMo,uDL[4];uniform vec3 uDC[4],uMoon,uMoonCol,uAmb;uniform float uT,uFlash,uHit,uId,uMet;
 void main(){
@@ -64,7 +64,7 @@ void main(){
   float gl=mix(48.,9.,ro);vec3 sp=uMoonCol*pow(max(dot(N,normalize(uMoon+V)),0.),gl)*sh*(1.-ro*.75)*(.6+uMet)*(1.+uFlash*2.);
   vec4 lm=texture(uLM,(W.xz+G.xz*.5-uLMo.xy)*uLMo.zw);vec3 wc=vec3(0.);
   if(lm.r>.003){vec3 q=vec3(lm.g/lm.r,lm.a/lm.r-W.y,lm.b/lm.r);vec3 L=normalize(q);float I=lm.r*smoothstep(7.5,.8,abs(q.y));I=I/(1.+I*.32)*(1.+.06*sin(uT*11.)+.05*sin(uT*17.3));float n=clamp(dot(N,L)*.92+.08,0.,1.);float x=I*n;wc=mix(vec3(1.,.42,.15),vec3(1.,.66,.34),smoothstep(.05,.75,x))*(x*1.25+smoothstep(.1,.6,x)*.3);sp+=vec3(1.,.62,.28)*pow(max(dot(N,normalize(L+V)),0.),gl)*I*(1.-ro*.7)*(.6+uMet);}
-  for(int i=0;i<2;i++){vec3 q=uDL[i].xyz-W;float e=max(0.,1.-length(q)/uDL[i].w);if(e>0.){e*=e;vec3 L=normalize(q);wc+=uDC[i]*e*(max(dot(N,L),0.)*1.3+.06);}}
+  for(int i=0;i<4;i++){if(uDL[i].w<=0.)continue;vec3 q=uDL[i].xyz-W;float e=max(0.,1.-length(q)/uDL[i].w);if(e>0.){e*=e;vec3 L=normalize(q);wc+=uDC[i]*e*(max(dot(N,L),0.)*1.3+.06);}}
   vec3 amb=uAmb*(.62+.38*N.y);vec3 col=al*(amb*1.25+cool+wc)*1.35;
   float rim=pow(1.-max(dot(N,V),0.),3.)*smoothstep(-.2,.7,N.y);sp+=vec3(.20,.26,.27)*rim*(.5+uMet);
   // brushwork: deep blacks, light laid on in steps
@@ -74,7 +74,17 @@ void main(){
   col=mix(col,vec3(.95,.5,.35),uHit*.55);oC=vec4(col,1.);oG=vec4(normalize(mat3(viewMatrix)*mix(G,N,.25)).xy*.5+.5,-vV.z*.01,uId);
 }`;
 const skinMat = (tex, id, o = {}) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, vertexShader: VERT, fragmentShader: FRAG, defines: { SIZE: SIZE.toFixed(3), CR: D.cloth.R, ...(o.cloth ? { CLOTH: 1 } : {}) }, uniforms: { ...U, uHit: o.hit, tC: { value: D.tex[tex + '_c'] }, tN: { value: D.tex[tex + '_n'] }, uId: { value: id }, uMet: { value: o.met || 0 }, uUV: { value: o.uv || 1 }, uCl: { value: o.cloth || null } } });
-const depthOf = m => { const d = m.clone(); d.uniforms = m.uniforms; d.fragmentShader = 'precision highp float;out vec4 o;void main(){o=vec4(1.);}'; d.polygonOffset = true; d.polygonOffsetFactor = 1.5; d.polygonOffsetUnits = 3; return d; };
+export const depthOf = m => { const d = m.clone(); d.uniforms = m.uniforms; d.fragmentShader = 'precision highp float;out vec4 o;void main(){o=vec4(1.);}'; d.polygonOffset = true; d.polygonOffsetFactor = 1.5; d.polygonOffsetUnits = 3; return d; };
+
+// a second copy of a figure that shows only where the picture hides it: comic hatching over roof and wall
+export function veil(scene, parts, skel, col, tall = 1) {
+  const u = { m: { value: null }, uF: { value: new THREE.Matrix4() }, uAt: { value: new THREE.Vector3() }, uCol: { value: new THREE.Vector3(...col) }, on: [] }; for (const p of [...parts]) { const a = p.userData.a, c = a.clone(); c.uniforms = { ...a.uniforms, m: u.m, uF: u.uF, uAt: u.uAt, uCol: u.uCol }; c.vertexShader = a.vertexShader.replace('void main()', `uniform sampler2D m;uniform mat4 uF;uniform vec3 uAt;flat out float vH;
+      float hid(vec3 p){vec4 c=uF*vec4(p,1.);vec2 S=vec2(textureSize(m,0));vec3 a=floor(texelFetch(m,ivec2((c.xy*.5+.5)*S),0).rgb*255.+.5);float h=(a.r*256.+a.g)/64.-4.;return a.b>50.&&(h-p.y)>.25?1.:0.;}
+      void body();void main(){body();vH=hid(uAt+vec3(0.,${(1.95 * tall).toFixed(2)},0.))*.4+hid(uAt+vec3(0.,${(1.3 * tall).toFixed(2)},0.))*.4+hid(uAt+vec3(0.,.7,0.))*.2;}
+      void body()`); c.fragmentShader = `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;flat in float vH;uniform vec3 uCol;void main(){float k=smoothstep(.2,.4,vH);if(k<=0.)discard;float l=step(.5,fract((gl_FragCoord.x+gl_FragCoord.y)*.14));oC=vec4(uCol*mix(.2,1.,l)*k,1.);oG=vec4(0.);}`; c.depthFunc = THREE.GreaterDepth; c.depthWrite = false; c.transparent = true; c.blending = THREE.CustomBlending; c.blendEquation = THREE.MaxEquation; c.blendSrc = c.blendDst = THREE.OneFactor;
+    let q; if (p.isSkinnedMesh) { q = new THREE.SkinnedMesh(p.geometry, c); q.bindMode = 'detached'; q.bind(skel, new THREE.Matrix4()); scene.add(q); } else { q = new THREE.Mesh(p.geometry, c); q.position.copy(p.position); q.quaternion.copy(p.quaternion); q.scale.copy(p.scale); q.matrixAutoUpdate = p.matrixAutoUpdate; if (!p.matrixAutoUpdate) q.matrix = p.matrix; p.parent.add(q); } q.frustumCulled = false; q.renderOrder = -5; u.on.push(q); }
+  return u;
+}
 
 export class Hero {
   constructor(scene) {
@@ -89,11 +99,7 @@ export class Hero {
     // the model's blade points down -Y, its edge along X
     const m4 = new THREE.Matrix4().makeBasis(wide, blade.clone().negate(), new THREE.Vector3().crossVectors(wide, blade.clone().negate())), q = new THREE.Quaternion().setFromRotationMatrix(m4); this.sword = new THREE.Group(); this.sword.quaternion.copy(hq.clone().invert().multiply(q)); this.sword.position.copy(tip.position).multiplyScalar(.62); this.sword.scale.setScalar(.70); hand.add(this.sword); const sw = add('sword', skinMat('sword', .85, { met: 1, hit: this.hit }), this.sword, 0); sw.position.y = -1.67;
     // where a roof or wall hides him he is still drawn, as gold hatching over the paint
-    this.veil = { m: { value: null }, uF: { value: new THREE.Matrix4() }, uAt: { value: new THREE.Vector3() } }; for (const p of [...this.parts]) { const a = p.userData.a, c = a.clone(); c.uniforms = { ...a.uniforms, ...this.veil }; c.vertexShader = a.vertexShader.replace('void main()', `uniform sampler2D m;uniform mat4 uF;uniform vec3 uAt;flat out float vH;
-      float hid(vec3 p){vec4 c=uF*vec4(p,1.);vec2 S=vec2(textureSize(m,0));vec3 a=floor(texelFetch(m,ivec2((c.xy*.5+.5)*S),0).rgb*255.+.5);float h=(a.r*256.+a.g)/64.-4.;return a.b>50.&&(h-p.y)>.25?1.:0.;}
-      void body();void main(){body();vH=hid(uAt+vec3(0.,1.95,0.))*.4+hid(uAt+vec3(0.,1.3,0.))*.4+hid(uAt+vec3(0.,.7,0.))*.2;}
-      void body()`); c.fragmentShader = `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;flat in float vH;void main(){float k=smoothstep(.2,.4,vH);if(k<=0.)discard;float l=step(.5,fract((gl_FragCoord.x+gl_FragCoord.y)*.14));oC=vec4(mix(vec3(.20,.14,.08),vec3(1.,.72,.34),l)*k,1.);oG=vec4(0.);}`; c.depthFunc = THREE.GreaterDepth; c.depthWrite = false; c.transparent = true; c.blending = THREE.CustomBlending; c.blendEquation = THREE.MaxEquation; c.blendSrc = c.blendDst = THREE.OneFactor;
-      let q; if (p.isSkinnedMesh) { q = new THREE.SkinnedMesh(p.geometry, c); q.bindMode = 'detached'; q.bind(this.skel, new THREE.Matrix4()); scene.add(q); } else { q = new THREE.Mesh(p.geometry, c); q.position.copy(p.position); p.parent.add(q); } q.frustumCulled = false; q.renderOrder = -5; }
+    this.veil = veil(scene, this.parts, this.skel, [1, .72, .34]);
     // the halo: a broken gold ring and its rays, standing behind the hood
     const gold = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: { uT: U.uT }, vertexShader: 'out vec3 n;out float z;void main(){n=normalize(mat3(modelViewMatrix)*normal);vec4 v=modelViewMatrix*vec4(position,1.);z=-v.z*.01;gl_Position=projectionMatrix*v;}', fragmentShader: 'precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 n;in float z;uniform float uT;void main(){float l=.55+.45*smoothstep(-.4,.7,dot(normalize(n),vec3(-.3,.8,.5)));oC=vec4(vec3(.98,.62,.20)*l*(1.02+.06*sin(uT*3.1)),1.);oG=vec4(n.xy*.5+.5,z,.95);}' }); this.halo = new THREE.Group(); const H = this.b('Head'); const hw = H.getWorldQuaternion(new THREE.Quaternion()); this.halo.quaternion.copy(hw.invert()); this.halo.position.set(0, .13, -.17).applyQuaternion(this.halo.quaternion); H.add(this.halo);
     const seg = (a0, a1) => new THREE.TorusGeometry(.225, .0075, 5, 40, a1 - a0).rotateZ(a0); for (const g of [seg(-.95, 2.15), seg(2.42, 4.35), ...[-.75, -.3, .15, .6, 1.05, 1.5, 1.95, 2.55, 3.0, 3.45, 3.9].map((a, i) => { const L = i % 2 ? .055 : .095; return new THREE.ConeGeometry(.011, L, 4).translate(0, .235 + L / 2, 0).rotateZ(a - Math.PI / 2); })]) { const m = new THREE.Mesh(g, gold); m.frustumCulled = false; this.halo.add(m); }
