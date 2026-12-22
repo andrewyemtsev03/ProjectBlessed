@@ -1,7 +1,7 @@
 // audio.js: recorded sounds (snd/), placed in the world. Rule: every sound has something on screen that makes it. The only thing that
 // runs all the time is the rain, a field recording. Sources: rain by alex36917 and thunder by Digifish music (CC BY, edited); all else
 // is public domain (CC0): Kenney, Versilian Community Sample Library, SFX Kit by Wyzowl.
-const db = x => 10 ** (x / 20), SLOW = new Set(['town', 'dying', 'thunder', 'ash', 'fallen', 'light', 'knell', 'level']), BED = db(-17.4), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), R = Math.random;
+const db = x => 10 ** (x / 20), SLOW = new Set(['town', 'thunder', 'ash', 'fallen', 'light', 'knell', 'level', 'holy', 'void', 'weft', 'holyin', 'voidin', 'weftin', 'judge', 'sealed', 'sever', 'mend']), BED = db(-17.4), LOOP = db(-8), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), R = Math.random;
 const keep = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 export class Sound {
   constructor() { this.on = true; this.rain = keep.get('pb-rain') !== '0'; this.buf = {}; this.last = {}; this.rises = new Map(); this.live = 0; this.lx = this.lz = 0; this.rx = Math.SQRT1_2; this.rz = -Math.SQRT1_2; this.ready = this.fetch(); }
@@ -53,18 +53,17 @@ export class Sound {
   toll(n, crack, at, big) { this.play(crack > .42 ? 'tollc' : 'toll', { at, pick: n, g: .92 + big * .1, w: .18, far: 13, vary: .006 }); }
   clank(v, at) { const T = this.c?.currentTime || 0; if (v < .05 || T - (this.ct || 0) < .09) return; this.ct = T; this.play('clank', { at, g: .25 + v * 1.1, w: .10, far: 7, vary: .008 }); }
   hum(at) { this.play('clank', { at, g: 1.2, w: .2, far: 12, vary: .006 }); }
-  grunt(at) { this.play('grunt', { at, w: .08, far: 10, vary: .07 }); }
   tread(at) { this.play('tread', { at, w: .06, far: 7.5, vary: .05 }); }
-  dying(at) { this.play('dying', { at, w: .15, far: 13 }); this.play('knell', { at, pick: 0, w: .2, far: 15, vary: 0 }); }
+  dying(at) { this.play('dying', { at, w: .15, far: 15, vary: 0 }); } // he is a bell: he breaks like one
   knell(at) { this.play('knell', { at, pick: 1, g: .8, w: .2, far: 14, vary: 0 }); }
   thud(v, at) { const T = this.c?.currentTime || 0; if (v < .16 || T - (this.ft || 0) < .15) return; this.ft = T; this.play('fall', { at, g: .2 + v * .9, w: .12, far: 10, vary: .02 }); }
   ash(at) { this.play('ash', { at, w: .1, far: 10 }); }
   /* ---- the left hand: one sound that lasts exactly as long as he holds it ---- */
   channel(k) {
-    const c = this.c; if (!c) return; const T = c.currentTime; if (this.ch) { const { s, G } = this.ch; G.gain.cancelScheduledValues(T); G.gain.setTargetAtTime(0, T, .07); s.stop(T + .6); this.ch = null; } if (!k) return; const n = { bless: 'holy', chaos: 'void', fate: 'weft' }[k]; this.play(n + 'in', { w: .15, vary: .01 }); const b = this.buf[n + '0']; if (!b) return;
-    const s = c.createBufferSource(), G = c.createGain(), S = c.createGain(); s.buffer = b; s.loop = true; G.gain.value = 0; G.gain.setTargetAtTime(.8, T, .10); S.gain.value = .12; s.connect(G); G.connect(this.dry); G.connect(S); S.connect(this.send); s.start(T, R() * b.duration * .5); this.ch = { s, G, t: T };
+    const c = this.c; if (!c) return; const T = c.currentTime; if (this.ch) { const { s, G } = this.ch; G.gain.cancelScheduledValues(T); G.gain.setTargetAtTime(0, T, .16); s.stop(T + 1.3); this.ch = null; } if (!k) return; const n = { bless: 'holy', chaos: 'void', fate: 'weft' }[k]; this.play(n + 'in', { w: .15, vary: .01 }); const b = this.buf[n + '0']; if (!b) return;
+    const s = c.createBufferSource(), G = c.createGain(), S = c.createGain(); s.buffer = b; s.loop = true; s.loopStart = .5; s.loopEnd = 12.5; G.gain.value = 0; G.gain.setTargetAtTime(LOOP * .8, T, .07); S.gain.value = .06; s.connect(G); G.connect(this.dry); G.connect(S); S.connect(this.send); s.start(T, .5); this.ch = { s, G, t: T };
   }
-  bend(r, g) { if (!this.ch || this.c.currentTime - this.ch.t < .15) return; const T = this.c.currentTime; this.ch.s.playbackRate.setTargetAtTime(r, T, .08); this.ch.G.gain.setTargetAtTime(g, T, .08); }
+  bend(r, g) { if (!this.ch || this.c.currentTime - this.ch.t < .15) return; const T = this.c.currentTime; this.ch.s.playbackRate.setTargetAtTime(r, T, .08); this.ch.G.gain.setTargetAtTime(g * LOOP, T, .08); }
   lash(at) { const T = this.c?.currentTime || 0; if (T - (this.lt || 0) < .055) return; this.lt = T; this.play('lash', { at, w: .05, far: 12, vary: .12, g: .7 + R() * .4 }); }
   /* ---- the town ---- */
   town() { this.play('town', { w: .2, vary: 0 }); }

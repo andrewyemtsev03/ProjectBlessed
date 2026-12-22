@@ -107,7 +107,7 @@ export class Bellwraith {
   hurt(dmg, sx, sz, g, quiet) {
     if (this.dead) return; this.hp -= dmg; this.hit = quiet ? Math.max(this.hit, .34) : 1; this.bar = 6; this.poise += quiet ? .16 : 1; this.pcool = 1.6; const c = Math.cos(this.face), s = Math.sin(this.face), f = sx * s + sz * c, l = sx * c - sz * s; // the blow in his own terms: ahead, to his left
     this.leanV += f * 3.2; this.rollV += -l * 3.6; this.thv -= f * 4 + (Math.random() - .5) * (quiet ? .3 : 2); this.phv += (Math.random() - .5) * (quiet ? .6 : 5); this.shiver = Math.max(this.shiver, quiet ? .004 : .012); const push = this.state === 'wind' ? .5 : 1.7; this.kx += sx * push; this.kz += sz * push; this.crackTo = clamp(1 - this.hp / this.max);
-    if (this.hp <= 0) return this.die(g); if (Math.random() < (quiet ? .03 : .45)) g.snd.grunt([this.x, this.z]); if (this.state === 'sleep' || this.state === 'home') { this.go('alert'); this.st = .35; this.meet(g); } else if (this.poise >= 5 && !(this.firm > 0) && this.state !== 'wind' && this.state !== 'stagger') { this.poise = 0; this.firm = 6; this.go('stagger'); }
+    if (this.hp <= 0) return this.die(g); if (this.state === 'sleep' || this.state === 'home') { this.go('alert'); this.st = .35; this.meet(g); } else if (this.poise >= 5 && !(this.firm > 0) && this.state !== 'wind' && this.state !== 'stagger') { this.poise = 0; this.firm = 6; this.go('stagger'); }
   }
   die(g) { this.dead = true; this.hp = 0; this.go('die'); this.tell = null; this.tolls = null; this.bar = 1.2; g.slain(this); }
   go(s) { this.state = s; this.st = 0; this.path = null; }

@@ -8,7 +8,7 @@ import { heightAt, inside } from './town.js';
 
 export const SPELLS = {
   bless: { n: 'Bless', o: 'What is granted', d: 'Hold a beam of holy light on an enemy until it is blessed. Every time your sword hits a blessed enemy, you heal.', t: 'Uses mana', drain: 20 },
-  chaos: { n: 'Chaos', o: 'What is uncertain', d: 'Black tendrils lash everything before you. A blow may scratch or it may shatter. By far the strongest.', t: 'Drains your health', drain: 0, blood: 12 },
+  chaos: { n: 'Chaos', o: 'What is uncertain', d: 'Black tendrils lash everything before you. A blow may scratch or it may shatter. The strongest of the three.', t: 'Drains your health', drain: 0, blood: 14 },
   fate: { n: 'Fate', o: 'What is inevitable', d: 'Pale threads bind every enemy near you. Their doom gathers unseen, and all of it falls when you let go.', t: 'Uses mana', drain: 19 },
 };
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), R = Math.random, YAW = Math.PI / 4, diff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
@@ -97,7 +97,7 @@ export class Spells {
     { const u = this.ray.material.uniforms; u.A.value.copy(H).addScaledVector(c, .10); u.B.value.copy(B); u.W.value = 1.15; const w = this.wet.material.uniforms, y = g.pos.y + .05; w.A.value.set(H.x, y, H.z); w.B.value.set(B.x, y, B.z); w.W.value = 1.7; w.L.value = 1; }
     const pulse = 1 + .05 * Math.sin(U.uT.value * 19); [[this.seal, .56, .16], [this.seal2, .34, .66]].forEach(([m, s, o]) => { m.position.copy(H).addScaledVector(c, o); m.quaternion.setFromUnitVectors(e.set(0, 0, 1), this.v[4].copy(c).addScaledVector(this.v[5].set(.5128, .6889, .5128), .62).normalize()); m.scale.setScalar(s * (1 + .55 * this.heat) * pulse * (1.7 - .7 * k)); m.material.uniforms.k.value = k; m.material.uniforms.heat.value = this.heat; });
     this.star.visible = !this.free && k > .2; if (this.star.visible) { this.star.position.copy(B).addScaledVector(e.set(.5128, .6889, .5128), .7); this.star.quaternion.copy(g.ui.cam.quaternion); this.star.scale.setScalar(1); const u = this.star.material.uniforms; u.k.value = k; u.heat.value = this.heat; u.vio.value = 0; }
-    this.lamp.c = [1.15, .66, .24]; g.snd.bend(1 + .10 * this.heat, .75 + .45 * this.heat);
+    this.lamp.c = [1.15, .66, .24]; g.snd.bend(1, .75 + .35 * this.heat);
   }
   // the beam has rested long enough: the light comes down, and for a while they belong to him
   hallow(t) {
@@ -127,13 +127,13 @@ export class Spells {
       for (let i = 0; i <= SEG; i++) { const f = i / SEG, m = Math.sin(Math.PI * f), w1 = Math.sin(f * 9 + l.s + T * 21) * .30 + Math.sin(f * 19 - l.s * 2 - T * 33) * .13 + Math.sin(f * 37 + T * 50 + l.s) * .035, w2 = Math.sin(f * 11 - l.s * 3 - T * 24) * .26 + Math.sin(f * 26 + l.s + T * 37) * .11; q.copy(H).addScaledVector(u, D * f).addScaledVector(s, m * (l.bow * .62 + w1 * (.7 + D * .10))); q.y += m * (l.lift * .75 + w2 * (.7 + D * .08)); p.set(q.x - px, q.y - py, q.z - pz); if (i === 0) p.copy(u); p.cross(e).normalize(); const W = (.36 * (1 - f) ** .75 + .085) * l.w * (.75 + .25 * Math.sin(f * 17 + l.s + T * 28)) * (.55 + .45 * fade), o = (l.i * (SEG + 1) + i) * 2; P[o * 3] = q.x + p.x * W; P[o * 3 + 1] = q.y + p.y * W; P[o * 3 + 2] = q.z + p.z * W; P[o * 3 + 3] = q.x - p.x * W; P[o * 3 + 4] = q.y - p.y * W; P[o * 3 + 5] = q.z - p.z * W; A[o * 2] = A[o * 2 + 2] = fade; A[o * 2 + 1] = A[o * 2 + 3] = reach * 1.02; px = q.x; py = q.y; pz = q.z; }
     }
     this.ink.geometry.attributes.position.needsUpdate = this.ink.geometry.attributes.aL.needsUpdate = true; this.orb.position.copy(H).addScaledVector(e, .25).addScaledVector(this.dir, .12); this.orb.quaternion.copy(g.ui.cam.quaternion); this.orb.scale.setScalar((.52 + .24 * clamp(this.t / 1.6) + .05 * Math.sin(T * 31)) * (.4 + .6 * k)); this.orb.material.uniforms.k.value = k;
-    this.lamp.c = [.72, .20, 1.25]; g.snd.bend(1 + .06 * Math.sin(T * 5) + .08 * clamp(this.t / 1.6), .9);
+    this.lamp.c = [.72, .20, 1.25]; g.snd.bend(1, .75 + .3 * clamp(this.t / 1.6));
     if (on && R() < dt * 26) { const a = R() * 6.28; g.scatter(H.x, H.y - .1, H.z, 1, VOID, { v: 2.2, h: .2, up: 2.4, dx: Math.sin(a), dz: Math.cos(a), l: .6, s: r => [.03, .07 + r() * .08, .03] }); }
   }
   // most blows are nothing much; now and then one is terrible
   bite(l) {
     const g = this.g, t = l.tgt, b = l.b, f = Math.atan2(b.x - this.hand.x, b.z - this.hand.z), sx = Math.sin(f), sz = Math.cos(f); g.snd.lash([b.x, b.z]); if (!t) { if (b.y < heightAt(b.x, b.z) + .3) { this.mark(3, b.x, heightAt(b.x, b.z), b.z, .45 + R() * .4, 1.6); g.scatter(b.x, b.y, b.z, 3, STONE, { v: 1.6, h: .05, up: 3, l: .5, s: r => [.04, .05 + r() * .06, .04] }); } return; }
-    if (t.dead) return; if (!t.max) { g.smite(t, 1, sx * 1.4, sz * 1.4); return; } const wild = R() < .05, d = wild ? 45 + R() * 35 : 2 + R() ** 2 * 14; g.smite(t, Math.round(d), sx * (wild ? .9 : .10), sz * (wild ? .9 : .10), { quiet: !wild, big: wild, soft: true, cls: wild ? 'void' : '' }); g.scatter(b.x, b.y, b.z, wild ? 14 : 3, VOID, { v: wild ? 4 : 2.4, h: .2, up: 3, dx: sx * 2, dz: sz * 2, l: .5, s: r => [.03, .08 + r() * .1, .03] });
+    if (t.dead) return; if (!t.max) { g.smite(t, 1, sx * 1.4, sz * 1.4); return; } const wild = R() < .04, d = wild ? 30 + R() * 25 : 1 + R() ** 2 * 9; g.smite(t, Math.round(d), sx * (wild ? .9 : .10), sz * (wild ? .9 : .10), { quiet: !wild, big: wild, soft: true, cls: wild ? 'void' : '' }); g.scatter(b.x, b.y, b.z, wild ? 14 : 3, VOID, { v: wild ? 4 : 2.4, h: .2, up: 3, dx: sx * 2, dz: sz * 2, l: .5, s: r => [.03, .08 + r() * .1, .03] });
     if (wild) { g.stop = Math.max(g.stop, .06); g.punch = 1; g.jolt(sx, sz, 14); g.flash = { x: b.x, y: b.y, z: b.z, k: 2.6, v: 1 }; g.snd.play('rupture', { at: [b.x, b.z], w: .1, far: 14 }); this.mark(3, t.x, t.y ?? heightAt(t.x, t.z), t.z, 1.5, 2.6); } else if (R() < .3) g.flash = { x: b.x, y: b.y, z: b.z, k: .9, v: 1 };
   }
 
@@ -152,7 +152,7 @@ export class Spells {
         p.set(q.x - px, q.y - py, q.z - pz); if (n === 0) p.copy(this.dir); p.cross(e); if (p.lengthSq() < 1e-8) p.copy(u); p.normalize(); const W = .075, o = (i * (TS + 1) + n) * 2; P[o * 3] = q.x + p.x * W; P[o * 3 + 1] = q.y + p.y * W; P[o * 3 + 2] = q.z + p.z * W; P[o * 3 + 3] = q.x - p.x * W; P[o * 3 + 4] = q.y - p.y * W; P[o * 3 + 5] = q.z - p.z * W; A[o * 2] = A[o * 2 + 2] = idle ? al * (1 - f) : al; A[o * 2 + 1] = A[o * 2 + 3] = idle ? 1.1 : b.k * 1.05; px = q.x; py = q.y; pz = q.z; }
     }
     this.thread.geometry.attributes.position.needsUpdate = this.thread.geometry.attributes.aL.needsUpdate = true; const m = this.wheel; m.position.copy(H).addScaledVector(this.dir, .14); m.quaternion.setFromUnitVectors(s.set(0, 0, 1), p.copy(this.dir).addScaledVector(e, .8).normalize()); m.scale.setScalar((.60 + .04 * Math.sin(T * 7)) * (1.6 - .6 * k)); m.material.uniforms.k.value = k; m.material.uniforms.f.value = this.bound.reduce((a, b) => Math.max(a, clamp(b.d / Math.max(1, b.t.hp))), 0);
-    this.lamp.c = [.74, .70, 1.10]; g.snd.bend(1 + .12 * m.material.uniforms.f.value, .7 + .4 * m.material.uniforms.f.value);
+    this.lamp.c = [.74, .70, 1.10]; g.snd.bend(1 + .06 * m.material.uniforms.f.value, .75 + .4 * m.material.uniforms.f.value);
   }
   // every thread is cut in the same instant
   sever() {
