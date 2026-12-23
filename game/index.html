@@ -87,6 +87,7 @@ body.glass :is(#c,#cap,#stick,#hud,#side,#pops,#lvl,#panel){visibility:hidden}
 @media(max-width:700px){#t-bot{gap:6px}#t-top h2{font-size:30px}#t-gift,#t-clear{padding:4px 10px 6px}#t-in,#t-out{display:none}#t-say{bottom:150px}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<link rel="stylesheet" href="tree/rings.css">
 </head>
 <body>
 <canvas id="c" tabindex="-1" aria-label="Game view"></canvas>
@@ -120,6 +121,7 @@ body.glass :is(#c,#cap,#stick,#hud,#side,#pops,#lvl,#panel){visibility:hidden}
 <div id="tree" role="dialog" aria-modal="true" aria-labelledby="t-h" hidden>
   <canvas id="tc" aria-label="Passive skill tree. Use the search box to find a skill, then Enter to go to it."></canvas>
   <div id="t-top"><h2 id="t-h">The Rose Window</h2><p id="t-pt"><b id="t-n">0</b><span id="t-w">points to spend</span><span id="t-used"></span></p></div>
+  <nav id="t-rings" aria-label="This run’s skill rings"></nav>
   <div id="t-right"><div class="r"><button id="t-sum" aria-expanded="true">Totals</button><button id="t-close">Close</button></div><div id="t-box"><h3>What you have</h3><ul id="t-list"></ul></div></div>
   <div id="t-bot"><input id="t-find" type="search" placeholder="Search, for example: crit" aria-label="Search the tree" autocomplete="off"><span id="t-hits" role="status"></span><i></i><button id="t-out" aria-label="Zoom out">−</button><button id="t-in" aria-label="Zoom in">+</button><button id="t-clear">Take all back</button><button id="t-gift">Practice: +100 points</button></div>
   <div id="t-say" role="status"></div><div id="t-wait">Lighting the window</div><div id="tt" role="tooltip" hidden></div>

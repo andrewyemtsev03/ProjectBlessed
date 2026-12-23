@@ -154,6 +154,22 @@ async function boot(saved) {
   // the tree: opened with P, spent anywhere, and kept in this browser together with your level
   const tree = new Tree(game, snd, ui), KEY = 'blessed.save.1', keep = () => { if (TEST && !TEST.save) return; try { localStorage.setItem(KEY, JSON.stringify({ level: game.level, xp: Math.round(game.xp), bonus: tree.bonus, has: [...tree.has].slice(1) })); } catch { /* private window: it lasts until the page closes */ } }, badge = () => { const n = tree.n ? tree.points : 3 * (game.level - 1); $('b-tree').textContent = n > 0 ? `Tree  ${n}` : 'Tree'; $('b-tree').classList.toggle('new', n > 0); };
   const openTree = () => { if (!started || game.paused || game.fallen || game.rite || tree.open) return; input.live = false; input.drop(); $('panel').hidden = true; $('b-help').setAttribute('aria-expanded', false); tree.show(); };
+  // The run order only changes on respawn. Keep the main save's allocation IDs and gear format intact.
+  game.tree = tree;
+  const resetCamera = game.onRise;
+  game.onRise = () => { tree.startRun(); resetCamera(); };
+  if (!TEST || TEST.save) {
+    const runKey = KEY + '.rings';
+    try {
+      const current = JSON.parse(localStorage.getItem(KEY));
+      if (current) tree.savedRun = JSON.parse(localStorage.getItem(runKey));
+      if (current?.level === 1) {
+        tree.bonus = +current.bonus || 0;
+        tree.want = Array.isArray(current.has) ? current.has : [];
+      }
+    } catch { /* storage unavailable or old save */ }
+    tree.onRun = run => { try { localStorage.setItem(runKey, JSON.stringify(run)); } catch { /* private window */ } };
+  }
   tree.bind(() => { input.live = true; canvas.focus({ preventScroll: true }); }); tree.onChange = () => { badge(); keep(); }; $('b-tree').onclick = e => { openTree(); e.currentTarget.blur(); };
   game.onPoints = n => { badge(); keep(); if (n && !game.told.points) { game.told.points = 1; ui.caption({ n: 'You have points to spend', d: document.body.classList.contains('touch') ? 'Open the tree with the button at the top.' : 'Press P to open the tree.' }, 4.5); } };
   let old = null; if (!TEST || TEST.save) try { old = JSON.parse(localStorage.getItem(KEY)); } catch { /* nothing kept */ } if (old?.level > 1) { game.level = Math.min(400, old.level | 0); game.xp = +old.xp || 0; tree.bonus = +old.bonus || 0; tree.want = Array.isArray(old.has) ? old.has : []; } const grown = tree.load().then(() => { game.hp = game.maxHp; game.mana = game.maxMana; game.P.ward = game.P.max; for (const f of game.foes) if (f.state === 'sleep' && f.hp === f.max) game.wakeUp(f); badge(); }).catch(() => {}); badge();

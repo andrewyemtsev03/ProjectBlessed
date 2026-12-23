@@ -3,7 +3,14 @@ const R = Math.random, STUN = new Set(['dizzy', 'stagger', 'spent', 'reel']), AW
 export const PER = 3, need = l => 100 + Math.max(0, l - 2) * 12; // points a level; what the next level costs
 export class Passives {
   constructor(g) { this.g = g; this.roll = this.kill = this.hurt = this.borrow = this.grace = this.wardT = this.drip = 0; this.ward = 0; this.s = {}; this.k = {}; this.apply({}, {}); }
-  v(k) { return this.s[k] || 0; }
+  v(k) {
+    const base = this.s[k] || 0;
+    // Conditional damage joins the shared attack and spell damage pool, including ranged hits.
+    if (k !== 'ad') return base;
+    if (this.k.strafe && Math.hypot(...this.g.vel) > 3) return base + 35;
+    if (this.k.drawcut && this.roll > 2) return base + 60;
+    return base;
+  }
   apply(sum, keys) {
     const g = this.g, s = { ...sum }, k = this.k = keys, add = (a, n) => { s[a] = (s[a] || 0) + n; }, m = s.mi || 0, q = s.gr || 0, w = s.wi || 0; add('hp', m); add('sd', m * .3); add('cc', q * .6); add('ms', q * .08); add('mp', w); add('ed', w * .3); this.s = s;
     const r = g.maxHp ? g.hp / g.maxHp : 1, q0 = this.max ? this.ward / this.max : 1; let hp = (100 + this.v('hp')) * (1 + this.v('hpp') / 100) * (k.fasting ? 1.8 : 1) * (k.ghost ? .7 : 1), wd = this.v('wd'); if (k.vessel) { wd += (hp - 1) * 1.5; hp = 1; }
@@ -26,6 +33,7 @@ export class Passives {
   chance(t) { const k = this.k; if (k.noluck) return 0; const open = this.stunned(t) || t.blind > 0; if (k.dark) return open || this.unaware(t) ? 1 : 0; if (k.pendulum) return this.g.sw.dir < 0 ? 1 : 0; if (t.blind > 0) return 1; return Math.min(.95, (t.home ? (open ? .34 : .12) : .15) * (1 + this.v('cc') / 100)); }
   bite() { return 1 + (YOU + this.v('cd') / 100) * (this.k.dark ? 2 : 1); } // what a critical hit multiplies by
   sword(t) {
+    if (this.k.tithe && t.hp < .35 * t.max) this.leech(6);
     const k = this.k, crit = R() < this.chance(t); let m = 1 + (this.v('sd') + this.inc(t) + (this.g.sw.dir < 0 ? this.v('bk') : 0) + (t.blessed > 0 ? this.v('vb') : 0)) / 100; m *= this.mult() * (k.onecut ? 2 : 1) * (k.severed ? 1.5 : 1) * (k.nails ? .7 : 1); let judged = false; if (k.judge && t.blessed > 0) { m *= 3; judged = true; }
     return { dmg: Math.max(1, Math.round((31 + R() * 11) * m * (crit ? this.bite() : 1))), crit, judged, twice: R() * 100 < this.v('dbl') };
   }
@@ -45,6 +53,7 @@ export class Passives {
   }
   prick(from) { const n = this.v('th') * (this.k.nails ? 4 : 1), g = this.g; if (n <= 0) return; for (const f of g.foes) if (!f.dead && f.on && (f === from || (this.k.nails && Math.hypot(f.x - g.pos.x, f.z - g.pos.z) < 4))) g.smite(f, Math.round(n), 0, 0, { quiet: true, soft: true, cls: 'gold' }); }
   update(dt) {
+    if (this.g.tree && this.g.worldId !== this.g.tree.sourceWorld) this.g.tree.setWorld(this.g.worldId);
     const g = this.g; for (const q of ['roll', 'kill', 'hurt', 'borrow', 'grace']) this[q] = Math.max(0, this[q] - dt); if (g.fallen) return; this.wardT -= dt; if (this.wardT <= 0 && this.ward < this.max && !this.k.overflow) this.ward = Math.min(this.max, this.ward + this.max * .25 * (1 + this.v('wr') / 100) * dt);
     if (this.v('hr') && g.hp < g.maxHp) this.heal(this.v('hr') * dt);
   }
