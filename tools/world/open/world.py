@@ -17,6 +17,7 @@ def guide(k,styles):
     b=m>0;s=[n for n,q in (('left',b[212:812,:70]),('right',b[212:812,-70:]),('top',b[:60,300:1236]),('bottom',b[-60:,300:1236])) if q.mean()>.55];json.dump(s,open(d+'/edges.json','w'))
     for i,p in enumerate(styles):cv2.imwrite(f'{d}/style{i+1}.jpg',cv2.imread(p))
     return s
+LAB=None
 def join(k,src=None):
     S,M=sheets();x,y=at(k);n=cv2.imread(src or f'{O}/w/{k}/painted.png');b=np.array(S[y:y+TH,x:x+TW]);m=np.array(M[y:y+TH,x:x+TW]);yy,xx=np.mgrid[0:TH,0:TW].astype(np.float32);gray=lambda i:cv2.createCLAHE(3,(8,8)).apply(cv2.cvtColor(i,6))
     # the painter keeps to the plan within a pixel or two, so only the shared strips are pulled onto the finished neighbours
@@ -34,6 +35,10 @@ def join(k,src=None):
         X0,Y0=-1024-OX-x,-1280-OY-y;tb=np.zeros((TH,TW),bool);x0,x1,y0,y1=[int(np.clip(q,0,l)) for q,l in ((X0+40,TW),(X0+4608-40,TW),(Y0+40,TH),(Y0+2944-40,TH))];tb[y0:y1,x0:x1]=True;a,c=GATE[0]-OX-x,GATE[1]-OY-y;tb[max(0,c):max(0,c+GATE[3]),max(0,a):max(0,a+GATE[2])]=False;o[tb]=B[tb]
     else: # first picture of a place: bring it to the town's brightness
         g=cv2.cvtColor(n,6);p=np.median(g)/255;t=25/255;gm=np.clip(np.log(t)/np.log(max(p,.02)),.74,1.05);lut=(np.arange(256)/255.)**gm*255;lut=lut*np.clip(1-(lut-150)/900,.88,1);o=cv2.LUT(n,np.clip(lut,0,255).astype(np.uint8)).astype(np.float32);drift.append(round(float(gm),2))
+    if LAB is not None:
+        i,j=map(int,k.split('_'));mine=np.ones((TH,TW),bool)
+        if v.any():mine=al[...,0]<.5;mine[tb]=False
+        q=LAB[y:y+TH,x:x+TW];q[mine]=1+i+j*15
     S[y:y+TH,x:x+TW]=np.clip(o,0,255);M[y:y+TH,x:x+TW]=255;S.flush();M.flush();return drift
 def off(k): # how far a painting strays from its plan, in pixels, where that can be told
     G,n=cv2.imread(f'{O}/w/{k}/guide.png'),cv2.imread(f'{O}/w/{k}/painted.png');gr=lambda i:cv2.GaussianBlur(cv2.createCLAHE(3,(8,8)).apply(cv2.cvtColor(i,6)),(0,0),1.5);e=lambda i:cv2.GaussianBlur(cv2.magnitude(cv2.Sobel(gr(i),5,1,0),cv2.Sobel(gr(i),5,0,1)),(0,0),1.5);A,B=e(G),e(n);R=[]

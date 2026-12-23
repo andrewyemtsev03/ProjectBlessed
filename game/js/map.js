@@ -19,9 +19,9 @@ export class WorldMap {
     const spot = (X, Z, r) => { const [a, b] = at(X, Z), g = y.createRadialGradient(a / 4, b / 4, 0, a / 4, b / 4, r); g.addColorStop(0, '#000'); g.addColorStop(.45, '#000c'); g.addColorStop(1, '#0000'); y.fillStyle = g; y.fillRect(a / 4 - r, b / 4 - r, r * 2, r * 2); };
     spot(0, 0, R * 2.1); spot(-26, 6, R * 1.6); spot(24, 6, R * 1.6); spot(4, -34, R * 1.7); for (let i = 0; i < N * N; i++) if (this.been[i]) spot(O + (i % N + .5) * C, O + ((i / N | 0) + .5) * C, R);
     const f = document.createElement('canvas'); f.width = W; f.height = H; const z = f.getContext('2d'); z.drawImage(m, 0, 0, W, H); z.globalCompositeOperation = 'source-in'; z.drawImage(this.im, 0, 0, W, H);
-    x.globalAlpha = .12; x.drawImage(this.im, 0, 0, W, H); x.globalAlpha = 1; x.drawImage(f, 0, 0);
+    x.globalAlpha = .2; x.drawImage(this.im, 0, 0, W, H); x.globalAlpha = 1; x.drawImage(f, 0, 0);
     const s = Math.max(12, Math.min(19, W / q / 74)) * q; x.textAlign = 'center'; x.font = `600 ${s}px Gotisch, serif`; x.lineJoin = 'round'; const put = (n, X, Z, dy = 0) => { const [a, b] = at(X, Z); x.lineWidth = s * .3; x.strokeStyle = '#0a0706e6'; x.strokeText(n, a, b + dy); x.fillStyle = '#f0d9a4'; x.fillText(n, a, b + dy); };
-    put('Bell Square', 0, 4); for (const [n, , X, Z] of this.zones) if (this.found.has(n)) put(n, X, Z);
+    put('Bell Square', 0, 4, s * 1.7); for (const [n, , X, Z] of this.zones) if (this.found.has(n)) put(n, X, Z);
     { const [a, b] = at(this.g.pos.x, this.g.pos.z), r = s * .42; x.fillStyle = '#ff5b3c'; x.strokeStyle = '#1a0a06'; x.lineWidth = r * .5; x.beginPath(); x.moveTo(a, b); x.arc(a, b - s * 1.5, r * 1.25, Math.PI * .8, Math.PI * 2.2); x.closePath(); x.stroke(); x.fill(); x.fillStyle = '#ffe9b8'; x.beginPath(); x.arc(a, b - s * 1.5, r * .5, 0, 7); x.fill(); }
     $('m-n').textContent = `${this.found.size} of ${this.zones.length} places found`;
   }
