@@ -14,7 +14,9 @@ Judge every step at the player's camera, never as a whole map: `strip.py` films 
 | 8. Into the game | `config.py <land> <painting>` | Heights, collisions, places, monsters, moving things |
 | 9. Next to its neighbour | `join.py` | Only a strip between two finished lands is drawn new, in ink first, then painted like any land |
 
-A land is about 100 pictures and one to two per cent of a week's painting allowance. The painter needs about 20 minutes for it.
+A land is about 70 pictures: 3 designs, 9 at person size, 4 for the walk map, 54 for the final painting. The Coffin Wood took 45 minutes from the first design to playable, trees that fall included.
+
+Test lands in the game: open `index.html?land=_bench/<land>` in test mode, or build the lab page with `page.py`.
 
 Rules that held in every test
 - Ink first, but never ink last. Thick black outlines round ground colours look like a cartoon next to the town.
