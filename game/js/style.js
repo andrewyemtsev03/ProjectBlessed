@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 THREE.ColorManagement.enabled = false; // colours below are authored as they appear on screen
 
+export const DEEP = { v: 4 }; // how far below the square the painting's heights begin
 export const PAL = {
   ink: 0x14100f, mist: 0x5d726c, fogNight: 0x2f423f, parchment: 0xc9ad7c, ochre: 0xae8850, sand: 0xc2a272, bone: 0xe2d2ac,
   stone: 0x7c7463, stoneDark: 0x5a564b, stoneCold: 0x59605a, timber: 0x46372a, timberDark: 0x2f261f, plank: 0x6a543c,

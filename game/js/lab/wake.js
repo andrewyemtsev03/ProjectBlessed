@@ -3,6 +3,7 @@ import { LAND } from '../world.js';
 import { Linen } from './linen.js';
 import { Feel } from './feel.js';
 import { Grass } from './grass.js';
+import { Stones } from './stones.js';
 
 export async function wake({ game, land, U, scene, cam, yaw, hgt, size, image, snd }) {
   const L = land.D.lab, out = {}; if (!L) return out; const jobs = [];
@@ -13,6 +14,9 @@ export async function wake({ game, land, U, scene, cam, yaw, hgt, size, image, s
     const g = out.grass = new Grass(scene, U, pic, atlas, L.grass, out.kinds, hgt, land.room, yaw), strike = game.strike; let soft = 0;
     game.strike = function (...a) { const n = g.strike(this); if (n > 3) { snd.play('grass', { g: .9, r: 1.25, w: .05 }); game.scatter(game.pos.x + Math.sin(game.face) * 1.3, game.pos.y, game.pos.z + Math.cos(game.face) * 1.3, 9, [0x6d1a1a, 0x4a1012, 0x8a2a20], { v: 2.2, h: .8, up: 2.2, l: .5, s: R => [.02, .12 + R() * .16, .02] }); } return strike.apply(this, a); };
     jobs.push(dt => { g.update(dt, game, out.kinds); soft -= dt; const v = Math.hypot(...game.vel); if (v > 2 && soft < 0 && out.kinds(game.pos.x, game.pos.z) === 5) { soft = .16; out.feel?.noise(3800, 1900, .2, .018 + v * .004, .7); } });
+  }
+  if (L.stones) {
+    const st = out.stones = new Stones(scene, U, L.stones, hgt), strike = game.strike; game.strike = function (...a) { st.strike(this); return strike.apply(this, a); }; jobs.push(dt => st.update(dt, game, snd));
   }
   if (L.linen) {
     const linen = out.linen = new Linen(scene, U, pic, atlas, L.linen, yaw, hgt), strike = game.strike; let last = 0;

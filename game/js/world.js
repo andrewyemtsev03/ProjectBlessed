@@ -1,6 +1,7 @@
 // world.js: the open world. One huge painting, cut into squares that load as you walk; and what the land is made of underneath:
 // how high it stands, where you may go, what blocks you, what each place is called.
 import * as THREE from 'three';
+import { DEEP } from './style.js';
 import { heightAt as townAt, setLand, inside } from './town.js';
 
 export const LAND = (window.__land || (window.__test && location.search.match(/land=([\w/]+)/)?.[1]) || 'art') + '/'; // which land is loaded: the world, or one of the lab's test lands
@@ -10,7 +11,8 @@ const bits = async u => { const b = await createImageBitmap(await (await fetch(u
 
 export async function loadLand() {
   const [D, im] = await Promise.all([fetch(LAND + 'land.json').then(r => r.json()), bits(LAND + 'land.webp')]), N = im.width, { x: GX, z: GZ, s: GS } = D.grid, H = new Float32Array(N * N), F = new Float32Array(N * N);
-  for (let i = 0; i < N * N; i++) { H[i] = (im.data[i * 4] * 256 + im.data[i * 4 + 1]) / 64 - 4; F[i] = (im.data[i * 4 + 2] - 128) / 24; }
+  for (let i = 0; i < N * N; i++) { H[i] = (im.data[i * 4] * 256 + im.data[i * 4 + 1]) / 64 - (D.deep || 4); F[i] = (im.data[i * 4 + 2] - 128) / 24; }
+  DEEP.v = D.deep || 4;
   const at = (A, x, z) => { const u = Math.max(0, Math.min(N - 1.001, (x - GX) * GS)), v = Math.max(0, Math.min(N - 1.001, (z - GZ) * GS)), i = u | 0, j = v | 0, f = u - i, g = v - j, k = j * N + i; return (A[k] * (1 - f) + A[k + 1] * f) * (1 - g) + (A[k + N] * (1 - f) + A[k + N + 1] * f) * g; };
   // what stands in the way, sorted into four metre boxes so that only the near ones are asked
   const cols = D.cols.map(a => a.length === 5 ? { x: a[0], z: a[1], r: a[2], y: a[3], h: a[4], disc: true } : { x: a[0], z: a[1], hw: a[2], hd: a[3], c: a[4], s: a[5], y: a[6], h: a[7], r: Math.hypot(a[2], a[3]) }), box = new Map(), none = [];

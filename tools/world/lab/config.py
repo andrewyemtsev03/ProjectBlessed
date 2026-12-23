@@ -61,5 +61,71 @@ def vigil():
     def zones(F):
         a=at(F);return [[n,d,*a(u,v),r] for n,d,u,v,r in(('The Red Vigil','Four of them knelt. The town has been selling them by the pound.',900,450,16),('The One They Leave Alone','No saw has touched him. Ask why, and people look at their shoes.',190,350,11),('The Fallen One','They took his left side first. It had the better iron.',400,840,12),('The Nailworks','Every coffin in the kingdom is held shut by this man.',900,955,13),('The Last Boots','Next winter, those too.',1290,790,12),('Red Deep','Stand still. Now watch which way the grass moves.',1000,600,11))]
     return dict(lab=lab,fix=fix,kinds=kinds,zones=zones)
+def quarry():
+    S=(0.,-4.7,-9.9,-15.5) # the square, and three steps down
+    C=[[(-20,330),(280,330),(330,350),(420,430),(530,492),(660,496),(748,480)],[(-20,545),(150,545),(300,562),(425,576)],[(-20,690),(120,700),(222,712)],[(-20,880),(90,872),(150,835),(222,750)]]
+    T1=[(425,612),(425,576),(455,553),(520,530),(585,530),(705,510),(748,497),(790,512),(900,508),(1125,500),(1210,497),(1395,490),(1540,548),(1540,552),(1515,552),(1437,606),(500,604)]
+    T2=[(222,752),(222,710),(250,675),(335,632),(425,607),(500,637),(1440,640),(1515,592),(1540,585),(1540,692),(1480,704),(1415,750),(300,747)]
+    L3=[(222,748),(300,782),(1415,790),(1478,752),(1540,736),(1540,1040),(-20,1040),(-20,880),(90,872),(150,835)]
+    st={}
+    def levels(F,RED,GRN):
+        mh,mw=GRN.shape;yy,xx=np.mgrid[0:mh,0:mw];ln=[]
+        for c in C:
+            m=np.ones((mh,mw),np.uint8);cv2.polylines(m,[np.array(c)*2],False,0,1);ln.append(cv2.distanceTransform(m,cv2.DIST_L2,5))
+        L=np.zeros((mh,mw),np.float32);P=lambda q:cv2.fillPoly(np.zeros((mh,mw),np.uint8),[np.array(q)*2],1)>0
+        for i in range(3):r=P(C[i]+C[i+1][::-1]);t=ln[i]/(ln[i]+ln[i+1]+1e-6);L[r]=(S[i]+(S[i+1]-S[i])*t)[r]
+        L[P(L3)]=S[3];L[P(T2)]=S[2];L[P(T1)]=S[1];face=cv2.erode(RED,np.ones((3,3)));shed=P([(60,330),(420,330),(420,540),(60,540)])|P([(1190,805),(1490,805),(1490,975),(1190,975)]);L[(face>0)&~shed]=-99.;st['L']=L;return L
+    lev=lambda u,v:float(max(-15.5,np.max(st['L'][int(v*2)-1:int(v*2)+2,int(u*2)-1:int(u*2)+2])))
+    def fix(ink,RED,GRN,F):
+        m=cv2.fillPoly(np.zeros_like(GRN),[np.array(T1)*2],1);m=cv2.fillPoly(m,[np.array([(610,10),(860,10),(842,75),(610,60)])*2],1);GRN[(m>0)&(RED==0)]=1
+    def kinds(ink):k=np.zeros(ink.shape[:2],np.uint8);cv2.fillPoly(k,[np.array([(75,415),(300,480),(360,500),(300,525),(80,440)])*2],1);return k
+    ramps=[[(1190,456,0,1.55),(1142,542,-4.7,1.55)],[(968,596,-4.7,1.75),(908,696,-9.9,1.75)],[(400,736,-9.9,1.65),(336,830,-15.5,1.65)],[(1198,740,-9.9,1.7),(1142,846,-15.5,1.7)]]
+    def stones(F):
+        import json;from random import Random
+        R=Random(5);a=lambda u,v:F.world(u*2,v*2,lev(u,v));out=[];Kn=st['K']
+        rp=[(np.array(a(p[0],p[1])),np.array(a(q[0],q[1])),p[3]+.9) for p,q in ramps]
+        def on(x,z):
+            for p,q,w in rp:
+                d=q-p;t=np.clip(((x-p[0])*d[0]+(z-p[1])*d[1])/(d@d),-.12,1.12);c_=p+d*t
+                if np.hypot(x-c_[0],z-c_[1])<w:return True
+            return False
+        def add(x,z,r,s):
+            if not on(x,z) and all((x-q[0])**2+(z-q[1])**2>.34 for q in out[-700:]):out.append([round(float(x),2),round(float(z),2),round(r,3),round(s,2)])
+        LONG=[[(470,868),(560,905),(680,900),(780,868),(880,850),(980,868),(1060,905),(1130,915)],[(560,690),(660,672),(760,690),(840,722)],[(1010,712),(1090,680),(1190,672),(1290,690),(1350,716)],[(640,560),(740,574),(850,548),(960,560),(1050,574)],[(250,600),(200,650),(150,660)],[(690,452),(780,428),(870,440),(960,418),(1050,424)],[(1235,535),(1310,556),(1390,556),(1450,540)],[(560,460),(480,440),(420,405)]]
+        for l in LONG:
+            P=[np.array(a(*q)) for q in l];d=np.r_[0,np.cumsum([np.hypot(*(q-p)) for p,q in zip(P,P[1:])])];n=int(d[-1]/.82);X=np.interp(np.linspace(0,d[-1],n*4),d,[p[0] for p in P]);Z=np.interp(np.linspace(0,d[-1],n*4),d,[p[1] for p in P]);k=np.ones(17)/17;pad=lambda v:np.convolve(np.pad(v,8,'edge'),k,'valid');X,Z=pad(X)[::4],pad(Z)[::4]
+            for i in range(len(X)-1):add(X[i],Z[i],float(np.arctan2(X[i+1]-X[i],Z[i+1]-Z[i])),R.uniform(.96,1.06))
+        for u,v in json.load(open('/home/claude/work/lab/land/quarry/stones.json')):
+            iu,iv=int(u*2),int(v*2)
+            if Kn[min(iv,2047),min(iu,3071)] or st['L'][min(iv,2047),min(iu,3071)]<-90 or u>1000:continue
+            x,z=a(u,v);r=-.32+R.uniform(-.12,.12)+(.22 if v>820 else 0)
+            for i in range(R.choice((2,3,3,4))):add(x+np.sin(r)*.8*i,z+np.cos(r)*.8*i,r+R.uniform(-.05,.05),R.uniform(.9,1.08))
+        return out
+    def lab(F):
+        a=lambda u,v:[round(float(q),2) for q in F.world(u*2,v*2,lev(u,v))];f=lambda q:[[*a(u,v),r] for u,v,r in q]
+        return {'stones':stones(F),'foes':[[-4.6,-21.2,.5],[17.6,-22.6,-.9],[-24.5,1.2,1.4],[-46,80.7,1.6],[-52.5,74.5,1.4],[-44.6,56.6,1.1]]+f([(900,440,1.),(1010,540,.3),(1240,566,-.6),(620,700,-.8),(1100,712,.6),(760,890,1.1),(1000,930,.2),(180,480,.7)]),'hounds':[[-2,-5.6,-.7],[-34,73.5,1.6]]+f([(760,560,.3),(820,575,1.4),(420,690,-.7),(1280,700,2.),(560,860,1.),(640,850,-.5),(190,620,.4),(160,770,.9)]),
+         'views':[[-46,80.7,17,0,0,1.3],[-41.9,57.7,8,0,-60,1.2],[*a(1050,446),13,0,190,1.45],[*a(900,560),17,0,60,1.3],[*a(860,690),18,0,60,1.3],[*a(760,880),18,0,-60,1.3],[*a(1330,900),12,0,-120,1.35]]}
+    def zones(F):
+        a=lambda u,v:[round(float(q),2) for q in F.world(u*2,v*2,lev(u,v))];return [[n,d,*a(u,v),r] for n,d,u,v,r in(('The Headstone Quarry','There used to be a hill here. It is all in the churchyard now.',960,420,13),('The First Cut','Blank ones. They are waiting to hear who.',960,556,15),('The Second Cut','Push one. Go on. Nobody is looking.',820,690,16),('The Quarry Floor','Every stone that stands here has already been paid for.',700,880,18),('The Naming Shed','They only carve what the bells tell them.',230,500,10),('The Last Block','Too big for anyone they know of. They keep sawing.',1330,930,12))]
+    def opn(FR):pass
+    return dict(lab=lab,fix=fix,kinds=kinds,zones=zones,ramps=ramps,levels=levels,deep=17,store=st)
+def border(): # salt on the left, vigil on the right, the strip between them drawn new: see join.py
+    sa,vi=salt(),vigil();cut=lambda:cv2.resize(cv2.imread('/home/claude/work/lab/land/border/strip.png',0),(3072,2048),interpolation=cv2.INTER_NEAREST)>0
+    def side():import join;return join.poly([join.RIGHT],3072/join.r.W)>0
+    def fix(ink,RED,GRN,F):
+        import reading;S=cut();R=side();W={n:cv2.imread(f'/home/claude/work/lab/land/{n}/walk.png') for n in('salt','vigil')};P={}
+        for n,cfg in(('salt',sa),('vigil',vi)):r_,g_=reading.split(W[n]);cfg['fix'](cv2.resize(cv2.imread(f'/home/claude/work/lab/land/{n}/two.png'),(3072,2048),interpolation=cv2.INTER_AREA),r_,g_,F);P[n]=(r_,g_)
+        r1,g1=RED.copy(),GRN.copy();sa['fix'](ink,r1,g1,F);x=np.arange(3072)[None]>1160;r1[np.broadcast_to(x,r1.shape)]=0;g1[np.broadcast_to(x,g1.shape)]=1 # all of the new strip right of the basins is open ground
+        g=np.where(S&~x,g1,np.where(S,1,np.where(R,P['vigil'][1],P['salt'][1])));r_=np.where(S,np.where(x,P['vigil'][0],r1),np.where(R,P['vigil'][0],P['salt'][0]));g[(P['vigil'][1]==0)&x&S]=0;GRN[:]=g;RED[:]=r_
+    def kinds(ink):
+        k=sa['kinds'](ink);b,g,r=[cv2.GaussianBlur(ink,(0,0),2)[...,i].astype(int) for i in range(3)];red=((r>64)&(g<52)&(r>g*1.9)).astype(np.uint8);red[:,:1120]=0;red=cv2.morphologyEx(red,cv2.MORPH_CLOSE,np.ones((25,25),np.uint8));k[(np.arange(3072)[None]>1160)&(k==2)]=0;k[red>0]=6;bd=beds(ink);bd[:,:1120]=0;k[bd>0]=5
+        e=(cv2.dilate((red==0).astype(np.uint8),np.ones((41,61)))>0)&(red>0);n=cv2.resize(np.random.default_rng(4).random((52,60),dtype=np.float32),(3072,2048),interpolation=cv2.INTER_CUBIC);e&=n>.56;e[:,1900:]=0;e[:860]=0;k[e]=5;return k # the last tufts stand where the red ends
+    def lab(F):
+        a=at(F);f=lambda q:[[*a(u,v),r] for u,v,r in q]
+        return {'grass':{'x0':-90,'x1':80,'z0':34,'z1':164,'kinds':[f'grass{i}' for i in range(12)],'h':1.95,'step':1.02},'foes':[[-4.6,-21.2,.5],[17.6,-22.6,-.9],[-24.5,1.2,1.4],[-46,80.7,1.6],[-52.5,74.5,1.4],[-44.6,56.6,1.1]]+f([(560,600,1.),(600,730,.3),(660,690,-.9),(780,560,-.6),(250,745,1.1),(1000,880,-.6),(1130,780,.6)]),'hounds':[[-2,-5.6,-.7],[-34,73.5,1.6]]+f([(960,610,.3),(1090,640,1.4),(640,930,-.7),(330,560,.4),(690,960,.4),(1330,850,.9),(120,300,1.)]),
+         'views':[[-46,80.7,17,0,0,1.3],[-41.9,57.7,8,0,-60,1.2],[*a(620,640),26,0,0,1.3],[*a(850,950),13,0,-330,1.5],[*a(1290,770),13,0,-300,1.5],[*a(120,300),22,0,0,1.3]]}
+    def zones(F):
+        a=at(F);return [[n,d,*a(u,v),r] for n,d,u,v,r in(('The Red Vigil','Four of them knelt. The town has been selling them by the pound.',900,450,16),('Where the Grass Gives Up','Salt on one side, blood on the other. Nothing wants the middle.',590,660,15),('The Nailworks','Every coffin in the kingdom is held shut by this man.',900,955,13),('The Last Boots','Next winter, those too.',1290,790,12),('Red Deep','Stand still. Now watch which way the grass moves.',1000,600,11),('The Salt Pans','It keeps the bodies. It keeps the town.',330,590,13),('The Drowned Pans','The tide broke the dykes and stayed.',120,300,20))]
+    return dict(lab=lab,fix=fix,kinds=kinds,zones=zones)
 if __name__=='__main__':
     import sys,build;n=sys.argv[1];build.build(n,globals()[n](),sys.argv[2] if len(sys.argv)>2 else None)

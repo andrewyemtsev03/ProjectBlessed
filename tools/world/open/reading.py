@@ -3,6 +3,7 @@ import cv2,numpy as np
 P=.76;PXU=1024/15.5;KX=PXU*np.sqrt(.5);KY=KX*np.sin(P);KH=PXU*np.cos(P);OX,OY=-8448,-6144
 def split(W):
     b,g,r=[W[...,i].astype(int) for i in range(3)];RED=((r>130)&(g<130)&(b<130)).astype(np.uint8);GRN=((g>120)&(r<130)&(b<140)).astype(np.uint8);RED=cv2.medianBlur(RED,3);return RED,cv2.morphologyEx(cv2.medianBlur(GRN,3),cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))&(1-RED)
+OFF=4 # same as in pack.py
 class Frame: # a picture lying at AT on the sheet, S sheet pixels to a map pixel
     def __init__(s,at,S,size):s.AT,s.S,(s.mh,s.mw)=at,S,size
     def px(s,x,z,h):return (1792+KX*(x-z-17.6)-OX-s.AT[0])/s.S,(512+2.3*KH-KH*h+KY*(x+z-3.8)-OY-s.AT[1])/s.S
@@ -22,4 +23,4 @@ class Frame: # a picture lying at AT on the sheet, S sheet pixels to a map pixel
         k3=np.ones((3,3));fill=np.where(RED>0,F,0).astype(np.float32);fill=np.maximum(fill,cv2.dilate(fill,k3)*(RED==0));bs0=np.where(RED>0,base,cv2.dilate(np.where(RED>0,base,0).astype(np.float32),k3)).astype(np.float32);rf=RED.astype(np.float32)
         for r0 in range(0,h,1024): # in strips, the picture is large
             V,U=np.meshgrid(v[r0:r0+1024],u,indexing='ij');red=cv2.remap(rf,U,V,cv2.INTER_LINEAR)>.5;ins=cv2.remap(IN,U,V,cv2.INTER_NEAREST)>0;H2=np.where(red,cv2.remap(bs0,U,V,cv2.INTER_NEAREST)+(cv2.remap(fill,U,V,cv2.INTER_NEAREST)-V+.5)*S/KH,cv2.remap(G,U,V,cv2.INTER_LINEAR))
-            a=A[y+r0:y+r0+V.shape[0],x:x+w];c=B[y+r0:y+r0+V.shape[0],x:x+w];a[ins]=np.clip((H2[ins]+4)*1000,0,65535).astype(np.uint16);c[ins]=np.where(red[ins],2,1)
+            a=A[y+r0:y+r0+V.shape[0],x:x+w];c=B[y+r0:y+r0+V.shape[0],x:x+w];a[ins]=np.clip((H2[ins]+OFF)*1000,0,65535).astype(np.uint16);c[ins]=np.where(red[ins],2,1)

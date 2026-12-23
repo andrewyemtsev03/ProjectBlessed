@@ -47,7 +47,7 @@ The first image is an enlarged piece of the finished ink design of one land in a
 Render the design in that manner, with restraint. {f}Keep every shape, outline, shadow and empty area exactly in its place and size, and keep the crisp ink outlines and solid dark shadows. Give things their material: worn wet wood, heavy cloth, salt, stone, earth. The calm ground stays calm: a soft uneven tone of wet earth and a few faint tracks, NO pebbles, NO grass blades, NO puddle highlights, NO rain streaks. Night colours, cold and muted, exactly as dark as the second image. Add nothing: no lamps, no new objects, no ornament.
 No people, no text, no border. When done, copy the resulting PNG to ./painted.png and print its pixel size.
 '''
-WHAT={'vigil':' (a land of blood-red grass where the iron armour of dead giants is sawn up)','shroud':' (bare slopes where burial linen is washed and dried)','salt':' (a salt marsh of shallow basins, dykes and channels)'}
+WHAT={'quarry':' (a quarry of pale stone cut into broad terraces, where headstones are made)','vigil':' (a land of blood-red grass where the iron armour of dead giants is sawn up)','shroud':' (bare slopes where burial linen is washed and dried)','salt':' (a salt marsh of shallow basins, dykes and channels)'}
 def ref(s,r_,f):
     if not os.path.exists(f'/home/claude/work/lab/look/{s}_{r_}/painted.png'):s='shroud'
     o=f'{W}/ref_{s}_{r_}_{f}.png'
@@ -55,11 +55,13 @@ def ref(s,r_,f):
     return o
 def two(n):level(n,3840/r.W,f'{W}/{n}/one.png','two',TWO.replace('{what}',WHAT[n]).replace('{INK}',INK),ref(n,'ink',.5),3,3)
 def three(n):level(n,1,f'{W}/{n}/two.png','three',THREE.replace('{what}',WHAT[n]),ref(n,'ink_render',1.36),8,8,tone=fit())
+ALIVE={'shroud':'''Remove ALL hanging linen from this picture: every rope, every pole and mast, every hanging sheet, large and small, and all their shadows. Where they stood there is only the same flat calm dark ground with its few brush strokes. The linen that lies fallen in the mud (lower left) stays, but without its poles and ropes. Everything else stays exactly as it is, same place, same size, same colours: the cathedral, the town, the stone basins with their white runoff, the plank floor with carts and stacks, the black ash circle, the tracks, the river and its bank.''',
+'quarry':'''Remove ALL the small standing headstones from this picture, every single one, everywhere, together with their small shadows. Where they stood there is only the same flat calm pale stone ground with its few scratches. Everything else stays exactly as it is, same place, same size, same colours: the cathedral, the town, the terraces with their cliffs, the four ramps, the shed with the white dust, the huge sawn block with the saw, the edge above the black water.'''}
 def ground(n,v): # the design without what will be alive in the game
     d=f'{W}/{n}/ground';os.makedirs(d,exist_ok=True);cv2.imwrite(d+'/guide.png',cv2.imread(f'{W}/{n}_{v}/painted.png'));q='''Use your built-in image generation tool to EDIT the attached image. Do not write code or draw with scripts. Make exactly one image, landscape 1536x1024.
-Remove ALL hanging linen from this picture: every rope, every pole and mast, every hanging sheet, large and small, and all their shadows. Where they stood there is only the same flat calm dark ground with its few brush strokes. The linen that lies fallen in the mud (lower left) stays, but without its poles and ropes. Everything else stays exactly as it is, same place, same size, same colours: the cathedral, the town, the stone basins with their white runoff, the plank floor with carts and stacks, the black ash circle, the tracks, the river and its bank.
+{what}
 No people, no text, no border. When done, copy the resulting PNG to ./painted.png and print its pixel size.
-''';print(p.codex(d,q,['guide.png']));shutil.copy(d+'/painted.png',f'{W}/{n}/one.png')
+''';print(p.codex(d,q.replace('{what}',ALIVE[n]),['guide.png']));shutil.copy(d+'/painted.png',f'{W}/{n}/one.png')
 if __name__=='__main__':
     a=sys.argv[1:]
     if a[0]=='ground':ground(a[1],a[2])
