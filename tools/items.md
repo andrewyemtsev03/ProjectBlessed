@@ -4,7 +4,7 @@ A weapon keeps its own model, finish and attack across worlds. Origin tells you 
 
 ## Inspecting the second collection
 
-Serve the repository root with `python -m http.server 8124` and open [the Armoury](http://localhost:8124/tools/arsenal.html). Choose any weapon to rotate or zoom. Shift-drag pans the view. The ten designs live in `game/js/items/designs.js` and use the same mesh format and shader as the first collection. Only the viewer loads them. They have no equipped pose, attacks, stats or save entries yet.
+Serve the repository root with `python -m http.server 8124` and open [the Armoury](http://localhost:8124/tools/arsenal.html). Choose any weapon to rotate or zoom. Shift-drag pans the view. The Armoury lists the ten designs in `game/js/items/designs.js`. Black Iris uses the same mesh from `forge.js` in the gallery, inventory and game. The other nine designs are still exclusive to the viewer.
 
 ## Playing in Bell Square
 
@@ -19,9 +19,16 @@ Press **I** or click **Items** while free to move. All weapons are available to 
 | Japanese | Red Camellia | Fast, short katana cuts |
 | Japanese | First Sun | Slower, long-reaching tachi cuts |
 | Japanese | Heron | Stronger return cut |
+| Art Nouveau | Black Iris | Thrust, rising cut and piercing lunge |
 | Retro | Blue Shift | Long-range railgun that pierces targets until it meets a wall |
 | Retro | Undertow | Pressure shotgun with five pellets that can converge on one target |
 | Retro | Daybreak | Rapid-fire solar carbine |
+
+## Black Iris
+
+Equip the rapier under Art Nouveau. Aim with the mouse. Tap left click for each move, or hold left click or J to repeat. Touch uses the Fence button. The three diamonds under the rapier show progress. Each move takes a new aim direction.
+
+The first thrust has a narrow hit area. The rising cut reaches across the front of the player. The last move drives through a line of targets for double base damage and opens a seven-petal flower on contact. Obstacles block the blade. At base attack speed, waiting over 0.72 seconds after impact resets the sequence. Dodging, channeling, getting interrupted and changing weapon also reset it.
 
 ## Blue Shift
 

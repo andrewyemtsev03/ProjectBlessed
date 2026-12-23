@@ -1,6 +1,7 @@
 // hero.js: the Penitent. A sculpted body on a real skeleton, blended between recorded moves,
 // with his cloak simulated as cloth, a sword in the right hand and a broken halo behind the hood.
 import * as THREE from 'three';
+import { fencePose } from './items/fencing.js';
 import { brace } from './items/railPose.js';
 import { forge } from './items/forge.js';
 import { metal } from './items/metal.js';
@@ -110,7 +111,7 @@ export class Hero {
     this.ribbon = new Ribbon(scene); this.carry = [['RightArm', .68], ['RightForeArm', .75], ['RightHand', .8]].map(([n, k]) => [D.bones.findIndex(b => b.n === n), k]); this.lamp = new THREE.Vector3(); this.pose(this.P, 'idle', 0, 1); this.apply(this.P);
   }
   equip(id, weapon) {
-    this.gun = weapon.shot;
+    this.gun = weapon.shot; this.fencing = weapon.fencing; this.fenceMove = null;
     this.socket ||= this.sword.position.clone();
     this.sword.position.copy(this.socket);
     this.grip ||= this.sword.quaternion.clone();
@@ -189,6 +190,13 @@ export class Hero {
       this.sword.scale.set(.7, .7 * (this.gun ? 1 : this.long || 1), .7);
       if (this.tumble > 0) { key = 'roll'; ft = .05; this.pose(P, 'roll', D.clips.roll.len * (.04 + .92 * this.tumble)); }
       else if (this.move) { const m = this.move; this.mt += dt / m.d; key = 'm' + this.name; ft = .07; this.pose(P, m.clip, m.a + (m.b - m.a) * Math.min(1, this.mt)); if (this.mt >= 1 && !m.hold) this.move = null; }
+      else if (this.fenceMove) {
+        const w = this.fenceMove, t = this.fenceTime;
+        const drive = clamp(t/w.hit), rest = clamp((t-w.hit)/(w.end-w.hit));
+        key = 'iris'+w.iris; ft = .07;
+        this.pose(P,'slash',.36+.21*drive+.36*rest);
+        this.mix(P,this.pose(this.B,'idle',this.t*.8,1),.28+.72*rest);
+      }
       else if (r < .5) { this.pose(P, 'idle', this.t * .8, 1); this.mix(P, this.pose(this.B, 'walk', this.phase * D.clips.walk.len, 1), r * 2); }
       else { this.pose(P, 'walk', this.phase * D.clips.walk.len, 1); this.mix(P, this.pose(this.B, 'run', this.phase * D.clips.run.len, 1), r * 2 - 1); }
       if (key === 'loco' && r > .02) { const I = this.pose(this.B, 'idle', this.t * .8, 1); for (const [i, k] of this.carry) { const o = i * 4, g = k * Math.min(1, r * 1.5); let d = 0; for (let e = 0; e < 4; e++) d += P.q[o + e] * I.q[o + e]; for (let e = 0; e < 4; e++) P.q[o + e] += (I.q[o + e] * Math.sign(d || 1) - P.q[o + e]) * g; } } // the sword arm trails instead of pumping
@@ -196,6 +204,10 @@ export class Hero {
       this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, P, k); this.apply(this.P);
     }
     this.gesture(dt);
+    if (this.fencing) {
+      if (!this.move && !this.tumble && !this.chOn) fencePose(this);
+      else this.sword.quaternion.copy(this.grip);
+    }
     if (this.gun && !this.move && !this.tumble) this.aimGun();
     else if (this.gun?.pierce) { this.sword.position.copy(this.socket); this.sword.quaternion.copy(this.grip); }
     this.hit.value = Math.max(0, this.hit.value - dt * 5); this.ribbon.update(dt);

@@ -56,6 +56,7 @@ export function cabinet(game, input, resume, save) {
     <div class="arm-layout">
       <nav aria-label="Equipment"><h3>Dark fantasy</h3><div id="arm-town"></div>
         <h3>Japanese</h3><div id="arm-ink"></div><h3>Retro</h3><div id="arm-retro"></div>
+        <h3>Art Nouveau</h3><div id="arm-nouveau"></div>
         <h3>Relics</h3><div id="arm-relics"></div></nav>
       <section class="arm-stage">
         <div class="arm-view">
@@ -100,6 +101,8 @@ export function cabinet(game, input, resume, save) {
     eq.disabled = active; eq.textContent = active ? 'Equipped' : 'Equip weapon';
     $('arm-state').textContent = relic ?
       (n ? 'Active  ·  '+n+' / 3 stacks'+(n < 3 ? '  ·  Next at level '+(spec.level+n*3) : '') : 'Unlocks at level '+spec.level+'  ·  Stacks automatically') :
+      spec.fencing ? (document.body.classList.contains('touch') ? 'Tap Fence to chain the three moves.' :
+        'Tap left click for each move, or hold to repeat the combo.') :
       spec.shot ? (document.body.classList.contains('touch') ? 'Tap Fire to aim at the nearest target.' :
         spec.shot.pierce ? 'Aim with the mouse. Fire with left click or J. The sight turns gold when a target is in line.' :
         'Aim with the mouse. Left click or J to fire.') : '';

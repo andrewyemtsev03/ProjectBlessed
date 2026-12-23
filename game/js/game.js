@@ -1,6 +1,8 @@
 // game.js: rules. Movement and collision, path-finding, the hero's moves, straw targets,
 // breakables, crows and scraps. No drawing decisions live here beyond placing meshes.
 import * as THREE from 'three';
+import { beginIris, advanceIris, resolveIris, withinIris } from './items/fencing.js';
+import { IrisFX } from './items/irisFX.js';
 import { bearing } from './items/rail.js';
 import { Firearms } from './items/firearms.js';
 import { Equipment } from './items/equipment.js';
@@ -61,17 +63,20 @@ export class Game {
   scatter(x, y, z, n, col, o = {}) { const R = Math.random; for (let i = 0; i < n; i++) { const c = this.chips[this.chipI], a = R() * 6.28, s = (o.v || 3.4) * (.35 + R() * .8); c.p = [x + Math.sin(a) * .2, y + R() * (o.h || .8), z + Math.cos(a) * .2]; c.v = [Math.sin(a) * s + (o.dx || 0), 2 + R() * (o.up || 4), Math.cos(a) * s + (o.dz || 0)]; c.r = [R() * 6, R() * 6, R() * 6]; c.w = [(R() - .5) * 16, (R() - .5) * 16, (R() - .5) * 16]; c.s = o.s ? o.s(R) : [.09, .3 + R() * .3, .04]; c.l = c.m = (o.l || 1.4) * (.7 + R() * .6); const q = col[R() * col.length | 0], j = .8 + R() * .35; this.chipM.instanceColor.setXYZ(this.chipI, (q >> 16 & 255) / 255 * j, (q >> 8 & 255) / 255 * j, (q & 255) / 255 * j); this.chipI = (this.chipI + 1) % this.chipN; } this.chipM.instanceColor.needsUpdate = true; }
 
   equip(id) {
+    if (this.sw.iris) this.sw = SWING.slash;
     this.gear.primary = id;
+    if (this.gear.weapon.fencing) this.irisFX ||= new IrisFX(this.scene);
     this.hero.equip(id, this.gear.weapon);
     this.far = 0; this.goal = this.path = null;
     if (this.gear.weapon.shot) this.firearms ||= new Firearms(this.scene);
     this.firearms?.select(this.gear.weapon.shot);
-    this.ui.weapon(!!this.gear.weapon.shot);
+    this.ui.weapon(!!this.gear.weapon.shot, this.gear.weapon.fencing);
     this.hero.rate = this.P.pace; this.hero.long = this.P.reach;
   }
   /* ---- actions ---- */
   begin(a, input) {
     const p = this.pos; if (a === 'dodge') { if (this.cd.dodge > 0 && !(this.P.k.ghost && this.rolls < 1)) return false; this.rolls = this.cd.dodge > 0 ? this.rolls + 1 : 0; this.P.roll = 3; const d = this.want[0] || this.want[1] ? Math.atan2(this.want[0], this.want[1]) : this.face; this.face = d; this.state = 'dodge'; this.st = 0; this.far = 0; this.cd.dodge = this.P.rollBack; this.dd = [Math.sin(d), Math.cos(d)]; this.hero.stop(); this.snd.dodge(); this.noise(7); this.scatter(p.x, p.y, p.z, 7, [0x8fa39b, 0xb7c7bf], { v: 1.6, h: .1, up: 1.6, l: .35, s: R => [.04, .1 + R() * .1, .04] }); return true; }
+    if (this.gear.weapon.fencing) return beginIris(this,input);
     const shot = this.gear.weapon.shot;
     if (shot) {
       if (this.cd.fire > 0) return false;
@@ -91,12 +96,19 @@ export class Game {
   // the blade crosses in front: everything in its path is thrown the way it was travelling
   strike() {
     this.attack = this.gear.attack(this.sw.dir < 0);
-    const p = this.pos, fx = Math.sin(this.face), fz = Math.cos(this.face), D = this.sw.dir, sx = fz * D, sz = -fx * D, inReach = t => { const dx = t.x - p.x, dz = t.z - p.z, q = Math.hypot(dx, dz); return q < REACH * this.P.reach + t.r && Math.abs((t.y ?? heightAt(t.x, t.z)) - p.y) < 2 && (q < .9 || Math.abs(angDiff(Math.atan2(dx, dz), this.face)) < ARC); }; let near = null, nd = 9, beast = false, boxed = false, bronze = false, wood = false, straw = false, metal = false, lucky = false; const holy = [];  const touch = t => { const d = Math.hypot(t.x - p.x, t.z - p.z); if (d < nd) { nd = d; near = t; } };
+    if (this.sw.iris) this.attack.power *= this.sw.power;
+    const p = this.pos, fx = Math.sin(this.face), fz = Math.cos(this.face), D = this.sw.dir, side = this.sw.width ? 0 : D, sx = fz * side, sz = -fx * side, inReach = this.sw.iris ? t => withinIris(this,t) : t => { const dx = t.x - p.x, dz = t.z - p.z, q = Math.hypot(dx, dz); return q < REACH * this.P.reach + t.r && Math.abs((t.y ?? heightAt(t.x, t.z)) - p.y) < 2 && (q < .9 || Math.abs(angDiff(Math.atan2(dx, dz), this.face)) < ARC); }; let near = null, nd = 9, beast = false, boxed = false, bronze = false, wood = false, straw = false, metal = false, lucky = false; const holy = [];  const touch = t => { const d = Math.hypot(t.x - p.x, t.z - p.z); if (d < nd) { nd = d; near = t; } };
     for (const d of this.dummies) if (!d.dead && inReach(d)) { straw = true; touch(d); const holyD = d.blessed > 0, B = this.P.sword(d), crit = B.crit, dmg = B.dmg * (B.twice ? 2 : 1); if (holyD && !B.judged) holy.push(d); if (B.judged) { d.blessed = 0; d.grace = 0; this.spells.verdict(d); } this.P.took(dmg); lucky ||= crit; d.hp -= dmg; d.hit = 1; d.bar = 3.5; d.tx += sx * .15 + fx * .07; d.tz += sz * .15 + fz * .07; d.vx += sx * 5.4 + fx * 2.4; d.vz += sz * 5.4 + fz * 2.4; this.ui.damage(d.x, 2.45, d.z, dmg, crit); this.scatter(d.x + .42, .95, d.z + .42, crit ? 34 : 24, [0xf0c060, 0xd9a040, 0xffdf98, 0xb07c34], { v: 2, up: 3.2, dx: sx * 3.6 + fx * 1.2, dz: sz * 3.6 + fz * 1.2, l: .8, s: R => [.034, .18 + R() * .26, .034] }); if (d.hp <= 0) { d.dead = 5; d.m.visible = false; this.cols.splice(this.cols.indexOf(d.c), 1); this.scatter(d.x, .8, d.z, 46, [0xd4ae62, 0xb98f48, 0x6b4c33, 0xc9b489], { v: 3.4, h: 1.4, l: 2, dx: sx * 3, dz: sz * 3 }); this.snd.smash(0, [d.x, d.z]); this.snd.smash(1, [d.x, d.z]); } }
     this.noise(11); for (const f of this.foes) if (!f.dead && inReach(f)) { metal = true; if (f.hound) { beast = true; boxed ||= f.state === 'coffin'; } else bronze = true; touch(f); const B = this.P.sword(f), crit = B.crit, dmg = B.dmg; if (f.blessed > 0 && !B.judged) holy.push(f); if (B.judged) { f.blessed = 0; f.grace = 0; this.spells.verdict(f); } this.P.took(dmg * (B.twice ? 2 : 1)); lucky ||= crit; f.poise += this.P.v('sg') / 100; if (B.twice) { f.hurt(B.dmg, 0, 0, this, true); this.ui.damage(f.x, f.y + (f.top || 3.0) + .75, f.z, B.dmg, crit); } f.hurt(dmg, sx * .8 + fx * .7, sz * .8 + fz * .7, this); this.ui.damage(f.x, f.y + (f.top || 3.0) + .2, f.z, dmg, crit); this.scatter(f.x + .35, f.y + 1.2, f.z + .35, crit ? 22 : 14, [0xd8c29a, 0xa98a5e, 0x7a4c38, 0x5a4030], { v: 1.9, up: 3, dx: sx * 3.4 + fx * 1.2, dz: sz * 3.4 + fz * 1.2, l: .7, s: R => [.05, .10 + R() * .16, .02] }); this.scatter(f.x + .2, f.y + 1.9, f.z + .2, crit ? 12 : 6, [0xffd27a, 0xffa53c, 0xfff0c0], { v: 2.6, h: .3, up: 3.4, dx: sx * 4, dz: sz * 4, l: .38, s: () => [.022, .09, .022] }); }
     for (const f of this.foes) if (f.off && f.off.rest < 9) { const b = { x: f.off.c.x, y: f.off.c.y, z: f.off.c.z, r: .3 }; if (inReach(b)) { touch(b); metal = bronze = true; f.off.rest = 0; f.off.v.set(sx * 3 + fx * 2, 2.6, sz * 3 + fz * 2); f.off.w.set(fz * 6 + (Math.random() - .5) * 4, (Math.random() - .5) * 6, -fx * 6); f.shiver = .03; this.snd.thud(1, [b.x, b.z]); } }
     for (const b of this.breaks) if (!b.burst && inReach(b)) { wood = true; touch(b); b.burst = .085; b.dir = [sx * 3.6 + fx * 2, sz * 3.6 + fz * 2]; }
     for (const t of holy) this.spells.repay(t); if (!near) return; const a = Math.atan2(near.x - p.x, near.z - p.z), r = Math.max(.7, nd - near.r * .6), X = p.x + Math.sin(a) * r, Z = p.z + Math.cos(a) * r, Y = p.y + (beast && !bronze ? .95 : metal ? 1.3 : straw ? 1.15 : .75);
+    if (this.sw.iris) {
+      this.irisFX.hit(this,X,Y,Z);
+      this.snd.cut(boxed ? 'wood' : metal ? 'flesh' : straw ? 'straw' : 'wood', D, [X,Z], lucky);
+      if (bronze) this.snd.dent(D,[X,Z],lucky);
+      return;
+    }
     this.stop = metal ? .095 : straw ? .085 : .07; this.snd.hold(this.stop * .97); this.punch = 1; this.jolt(sx * .8 + fx * .6, sz * .8 + fz * .6, 13); this.flash = { x: X, y: Y + .3, z: Z, k: 1 }; const q = this.ui.cam.quaternion, v = this.v3 || (this.v3 = new THREE.Vector3()); v.set(sx, this.sw.up, sz).applyQuaternion(q.clone().invert()); this.spark.position.set(X, Y, Z).add(v.clone().set(0, 0, 1.2).applyQuaternion(q)); this.spark.quaternion.copy(q); this.spark.rotateZ(Math.atan2(v.y, v.x)); this.spark.scale.setScalar(D > 0 ? 1 : .72); this.spark.visible = true; this.spark.material.uniforms.p.value = 0; this.snd.cut(boxed ? 'wood' : metal ? 'flesh' : straw ? 'straw' : 'wood', D, [X, Z], lucky); if (bronze) this.snd.dent(D, [X, Z], lucky);
   }
   mend(n) { const d = Math.round(this.P.heal(n)); if (d > 0) this.ui.pop(this.pos.x, this.pos.y + 2.5, this.pos.z, '+' + d, 'heal', 1.1, 52); }
@@ -164,6 +176,7 @@ export class Game {
 
   update(dt, input, basis) {
     this.firearms?.update(dt);
+    this.irisFX?.update(dt);
     // things that keep real time while the blow hangs: flash, camera, and whatever is about to come apart
     const raw = this.raw = dt; if (this.spark.visible) { const u = this.spark.material.uniforms.p; u.value += raw / .15; if (u.value >= 1) this.spark.visible = false; } this.flash.k *= Math.exp(-raw * 13); this.punch *= Math.exp(-raw * 11); for (let i = 0; i < 2; i++) this.kick[i] *= Math.exp(-raw * 12);
     for (const b of [...this.breaks]) if (b.burst > 0) { b.burst -= raw; const m = b.m.material.uniforms.uHit; if (m) m.value = Math.max(0, b.burst / .085) ** 1.5; b.m.position.x = b.x + (Math.random() - .5) * .07; b.m.position.z = b.z + (Math.random() - .5) * .07; if (b.burst <= 0) this.shatter(b); }
@@ -172,9 +185,9 @@ export class Game {
     const [ix, iy] = input.dir(); let wx = basis.r[0] * ix + basis.f[0] * iy, wz = basis.r[1] * ix + basis.f[1] * iy; if (this.fallen) { wx = wz = 0; input.act = null; input.lmbNew = false; this.path = this.goal = null; this.fallen += dt; if (this.fallen > 3.5) this.rise(); } this.safe = Math.max(0, this.safe - dt); this.daze = Math.max(0, this.daze - raw / 1.5); this.dim = this.fallen ? Math.min(1, Math.max(0, (this.fallen - 2.1) / 1.1)) : Math.max(0, this.dim - raw / .9); if (ix || iy) this.path = this.goal = null; this.hover = this.pick();
     const press = !this.fallen && (input.lmb || input.lmbNew), fresh = input.lmbNew; // a tap shorter than one frame still counts
     // one press is one swing; only a button that is still down when the next swing is ready asks for another
-    this.held = input.lmb ? (this.held || 0) + raw : 0; const shot = this.gear.weapon.shot, rail = shot?.pierce, again = shot ? this.state === 'free' && !this.cd.fire : this.held > .38 && (this.state === 'free' || (this.state === 'slash' && this.st > this.sw.again));
+    this.held = input.lmb ? (this.held || 0) + raw : 0; const shot = this.gear.weapon.shot, rail = shot?.pierce, fencing = this.gear.weapon.fencing, again = shot ? this.state === 'free' && !this.cd.fire : (fencing || this.held > .38) && (this.state === 'free' || (this.state === 'slash' && this.st > this.sw.again));
     if (this.clickMove && press && !input.k.has('ShiftLeft')) { if (input.lmbNew && this.hover && this.state !== 'channel') { this.goal = this.hover; this.goalHit = false; } else if (input.lmbNew || !this.goal) { this.goal = null; this.pathT = (this.pathT || 0) - dt; const d = Math.hypot(this.aim.x - p.x, this.aim.z - p.z); if (input.lmbNew || this.pathT <= 0) { this.pathT = .2; this.path = d < .5 ? null : this.walkLine(p.x, p.z, this.aim.x, this.aim.z) ? [[this.aim.x, this.aim.z]] : this.findPath(this.aim.x, this.aim.z); if (input.lmbNew && this.path) { this.mark.position.set(this.aim.x, this.aim.y + .06, this.aim.z); this.mark.visible = true; this.mark.material.uniforms.p.value = 0; } } } input.lmbNew = false; }
-    else if (press || (rail && input.k.has('KeyJ') && !this.fallen)) { if ((fresh || (again && !input.act)) && this.state !== 'channel') input.queue('slash'); input.lmbNew = false; }
+    else if (press || ((rail || fencing) && input.k.has('KeyJ') && !this.fallen)) { if ((fresh || (again && !input.act)) && this.state !== 'channel') input.queue('slash'); input.lmbNew = false; }
     if (this.goal) { const g = this.goal, d = Math.hypot(g.x - p.x, g.z - p.z); if (g.dead || (g.m && !g.m.parent)) this.goal = null; else if (d < (shot ? shot.range : 1.9 + g.r)) { this.path = null; if (!this.goalHit || again) { this.goalHit = true; if (!input.act) input.queue('slash'); } if (!press) this.goal = null; } else if (!this.path || (this.pathT -= dt) <= 0) { this.pathT = .3; this.path = this.walkLine(p.x, p.z, g.x, g.z) ? [[g.x, g.z]] : this.findPath(g.x, g.z); } }
     if (this.path?.length) { const [tx, tz] = this.path[0], dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz); if (d < .22) { this.path.shift(); } else { wx = dx / d; wz = dz / d; } }
     this.want = [wx, wz]; let sp = Math.min(1, Math.hypot(wx, wz));
@@ -193,6 +206,11 @@ export class Game {
       if (this.st >= .16) this.state = 'free';
     }
     else if (this.state === 'dodge') { const D = .44, t = this.st / D; if (t >= 1) this.state = 'free'; else { const v = 12.5 * this.P.rollFar * (1 - t * t * .75); vx = this.dd[0] * v; vz = this.dd[1] * v; tumble = Math.max(.001, t); } }
+    else if (this.state === 'slash' && this.sw.iris) {
+      const forward = advanceIris(this,dt);
+      const step = this.st > this.sw.dodge ? .55*SPEED*this.P.speed : 0;
+      vx = Math.sin(this.turn)*forward + wx*step; vz = Math.cos(this.turn)*forward + wz*step;
+    }
     else if (this.state === 'slash') { const t = this.st, w = this.sw; if (t < w.wind + .03) this.face += angDiff(this.turn, this.face) * Math.min(1, dt * 34); if (t < w.step) { const v = 2 * this.lunge / w.step * (1 - t / w.step) * this.P.pace; vx = Math.sin(this.turn) * v; vz = Math.cos(this.turn) * v; }
       if (!this.whoosh && t > w.hit - .115) { this.whoosh = true; this.snd.swing(w.dir); this.noise(7.5); } if (!this.did && t >= w.hit) { this.did = true; dt = Math.max(0, dt - (t - w.hit)); this.st = w.hit; this.jolt(Math.cos(this.face) * w.dir + Math.sin(this.face), Math.cos(this.face) - Math.sin(this.face) * w.dir, 3.5); this.strike(); this.scatter(p.x + Math.sin(this.face) * .5, p.y, p.z + Math.cos(this.face) * .5, 4, [0x9fb3aa, 0x7f918a], { v: 1.6, h: .05, up: 1.2, l: .3, s: R => [.03, .07 + R() * .06, .03] }); }
       if (t >= w.move && sp > .05) { this.state = 'free'; h.stop(.16); this.far = Math.min(this.far, .10); } else if (t >= w.end) this.state = 'free'; }
@@ -200,6 +218,9 @@ export class Game {
     else if (this.state === 'fallen') { const t = this.st; vx = this.kb[0] * Math.max(0, 1 - t / .4); vz = this.kb[1] * Math.max(0, 1 - t / .4); }
     const tracking = rail && input.live && (this.state === 'free' || this.state === 'fire') && (input.pointed || input.byTouch || this.firing);
     const ac = this.state === 'free' || this.state === 'channel' || tracking ? Math.min(1, dt * 14) : 1; this.vel[0] += (vx - this.vel[0]) * ac; this.vel[1] += (vz - this.vel[1]) * ac; const n = Math.ceil(Math.hypot(...this.vel) * dt / .2) || 1; for (let i = 0; i < n; i++) { p.x += this.vel[0] * dt / n; p.z += this.vel[1] * dt / n; this.push(p, R0); if (this.state !== 'dodge') for (const f of this.foes) if (!f.dead && f.on) { const dx = p.x - f.x, dz = p.z - f.z, q = Math.hypot(dx, dz) || .01, o = R0 + f.r - q; if (o > 0) { p.x += dx / q * o * .6; p.z += dz / q * o * .6; f.x -= dx / q * o * .4; f.z -= dz / q * o * .4; } } } this.limit?.(p); const gy = heightAt(p.x, p.z); p.y += (gy - p.y) * Math.min(1, dt * 18); if (Math.abs(gy - p.y) > 1.2) p.y = gy;
+    h.fenceMove = fencing && this.state === 'slash' ? this.sw : null;
+    h.fenceTime = this.st;
+    if (h.fenceMove) resolveIris(this);
     if (tracking) this.face = bearing(this,input);
     const v = Math.hypot(...this.vel) / SPEED / (this.state === 'free' ? this.P.speed : 1); h.root.position.copy(p); { // feet walk where they are going, forwards or backwards; the rest of him faces what he is aiming at
       const ch = this.state === 'channel', strafe = ch || tracking; let to = this.face, back = 1; if (strafe && v > .06) { const m = Math.atan2(this.vel[0], this.vel[1]), q = angDiff(m, this.face); if (Math.abs(q) > (this.wasBack ? 1.45 : 1.75)) { back = -1; to = m + Math.PI; } else to = m; } this.wasBack = back < 0; if (strafe) {

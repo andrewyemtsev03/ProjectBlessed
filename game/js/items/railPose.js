@@ -15,20 +15,20 @@ function point(joint,child,dir) {
   rot.multiply(parent).premultiply(parent.invert());
   joint.quaternion.premultiply(rot);
 }
-function arm(hero,name,sign) {
+export function arm(hero,name,sign,goal=target,axis=side,grasp=ahead) {
   const upper=hero.b(name+'Arm'), lower=hero.b(name+'ForeArm'), wrist=hero.b(name+'Hand');
   upper.getWorldPosition(shoulder);
   const a=lower.position.length()*hero.root.scale.x, b=wrist.position.length()*hero.root.scale.x;
-  reach.subVectors(target,shoulder);
+  reach.subVectors(goal,shoulder);
   const d=THREE.MathUtils.clamp(reach.length(),Math.abs(a-b)+.001,a+b-.001);
   reach.normalize();
-  pole.copy(side).multiplyScalar(sign*.56); pole.y=-1;
+  pole.copy(axis).multiplyScalar(sign*.56); pole.y=-1;
   pole.addScaledVector(reach,-pole.dot(reach)).normalize();
   const u=(d*d+a*a-b*b)/(2*d);
   elbow.copy(reach).multiplyScalar(u).addScaledVector(pole,Math.sqrt(Math.max(0,a*a-u*u)));
   point(upper,lower,hand.copy(elbow).normalize());
   point(lower,wrist,hand.copy(reach).multiplyScalar(d).sub(elbow).normalize());
-  point(wrist,hero.b(name+'HandMiddle4'),ahead);
+  point(wrist,hero.b(name+'HandMiddle4'),grasp);
 }
 
 export function brace(hero) {

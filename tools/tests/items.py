@@ -20,7 +20,7 @@ with sync_playwright() as p:
     enter()
     page.keyboard.press('i')
     assert page.evaluate('G.game.paused && !G.input.live')
-    for weapon in ['vesper', 'thread', 'bloodletter', 'camellia', 'heron', 'sunrise', 'shotgun', 'carbine', 'railgun']:
+    for weapon in ['iris', 'vesper', 'thread', 'bloodletter', 'camellia', 'heron', 'sunrise', 'shotgun', 'carbine', 'railgun']:
         page.click('[data-item='+weapon+']')
         page.click('#arm-equip')
         assert page.evaluate('G.game.gear.primary') == weapon
@@ -37,7 +37,7 @@ with sync_playwright() as p:
       const seen=new Set();
       for(const {id} of studies){
         const g=study(id), {position,alloy,normal}=g.attributes;
-        if(weapons[id] || relics[id] || seen.has(g) || g!==study(id)) return false;
+        if((id==='iris')!==!!weapons[id] || relics[id] || seen.has(g) || g!==study(id)) return false;
         if(!position.count || position.count%3 || position.count!==alloy.count || alloy.itemSize!==4) return false;
         if([position,alloy,normal].some(a=>!a.array.every(Number.isFinite))) return false;
         seen.add(g);
@@ -145,6 +145,50 @@ with sync_playwright() as p:
     assert page.evaluate('G.game.cd.fire>.55')
     page.evaluate("run(45); G.game.equip('penitent')")
     assert page.evaluate("G.game.firearms.rail.sight.hidden && !G.game.firearms.rail.guide.visible && !document.body.classList.contains('rail-aim')")
+    # Equip and persist the rapier, then test a real tap, a buffered click and a held chain.
+    page.keyboard.press('i')
+    page.click('[data-item=iris]')
+    page.click('#arm-equip')
+    page.keyboard.press('Escape')
+    page.reload()
+    enter()
+    assert page.evaluate("G.game.gear.primary==='iris' && G.game.hero.fencing")
+    page.mouse.move(1060,360)
+    page.evaluate('''async () => {
+      const g=G.game; G.live(9); window.fixedRoll=.5; window.run=n=>{while(n--)G.step(1/60)};
+      g.foes=[]; g.breaks=[]; g.cols=[];
+      const d=g.dummies[0]; g.dummies=[]; run(35); G.draw();
+      const {bearing}=await import('/js/items/rail.js'), a=bearing(g,G.input,4);
+      const pt=(r,b=a)=>({x:g.pos.x+r*Math.sin(b),z:g.pos.z+r*Math.cos(b)});
+      g.dummies=[pt(1.44),pt(1.75,a+.95),pt(2.91),pt(1.55,a+Math.PI)].map(pos=>({...d,...pos,r:.32,hp:999,max:999,dead:0}));
+      window.hit=stage=>{
+        for(let i=0;i<60;i++){
+          run(1);
+          if(g.sw.iris===stage && g.did){
+            G.draw();
+            return g.dummies.map(t=>999-t.hp);
+          }
+        }
+        throw Error('Failed to reach Black Iris move '+stage);
+      };
+    }''')
+    page.mouse.click(1060,360)
+    assert page.evaluate('hit(1)') == [30,0,0,0]
+    page.mouse.click(1060,360)
+    assert page.evaluate('hit(2)') == [67,37,0,0]
+    page.mouse.click(1060,360)
+    assert page.evaluate('hit(3)') == [140,37,73,0]
+    assert page.evaluate('G.game.irisFX.flower.visible')
+    page.evaluate('run(65)')
+    assert page.evaluate("G.game.state==='free' && !G.game.irisFX.flower.visible")
+    page.mouse.down()
+    page.evaluate('hit(1); hit(2); hit(3)')
+    page.mouse.up()
+    page.keyboard.press('Space')
+    page.evaluate('run(12)')
+    assert page.evaluate("G.game.state==='dodge' && !G.game.far")
+    page.evaluate("run(50); G.game.equip('penitent');run(2)")
+    assert page.evaluate("!G.game.hero.fencing && !G.game.sw.iris && !G.game.ui.irisIcon")
     assert not errors, errors
-    print('Equipment, reload, melee, piercing, obstacles, spread, cooldown, strafing, repeat, buffering, dodge, stacks and mobile layout passed.')
+    print('Equipment, reload, Black Iris combo, melee, piercing, obstacles, spread, cooldown, strafing, repeat, buffering, dodge, stacks and mobile layout passed.')
     browser.close()

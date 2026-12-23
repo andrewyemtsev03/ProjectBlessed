@@ -51,14 +51,16 @@
 #arm-state { font-size:17px; color:var(--accent); margin:10px 0 0 }
 @media(max-width:960px) {
   .arm-layout { grid-template-columns:1fr 38%; gap:16px }
-  #cabinet nav { grid-column:1/-1; display:grid; grid-template-columns:4fr 3fr 3fr 3fr; gap:10px; width:min(100%,790px); margin:auto }
+  #cabinet nav { grid-column:1/-1; display:grid; grid-template-columns:4fr 3fr 3fr 1fr 3fr; gap:10px; width:min(100%,790px); margin:auto }
   #cabinet nav h3 { display:none }
   #cabinet nav div:not(:first-of-type) { grid-template-columns:repeat(3,1fr) }
+  #cabinet #arm-nouveau { grid-template-columns:1fr }
 }
 @media(max-width:740px) {
-  #cabinet nav { grid-template-columns:4fr 3fr; gap:5px; max-width:410px }
+  #cabinet nav { gap:5px; max-width:410px }
   #cabinet nav button { min-height:0 }
-  #cabinet nav div:nth-of-type(3) { grid-template-columns:repeat(4,1fr) }
+  #cabinet nav { grid-template-columns:repeat(7,1fr) }
+  #cabinet nav div { display:contents }
 }
 @media(max-width:840px) {
   body:not(.touch) #cap { top:78px }

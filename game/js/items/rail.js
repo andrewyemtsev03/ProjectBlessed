@@ -5,10 +5,10 @@ import { discharge } from './railSound.js';
 
 export const HEIGHT = 1.45;
 const aimPoint = new THREE.Vector3(), forward = new THREE.Vector3();
-export function bearing(g,input) {
+export function bearing(g,input,range=g.gear.weapon.shot.range) {
   const p = g.pos;
   if (input.byTouch) {
-    const target = g.nearest(g.gear.weapon.shot.range);
+    const target = g.nearest(range);
     return target ? Math.atan2(target.x-p.x,target.z-p.z) : g.face;
   }
   if (!input.pointed) return g.face;

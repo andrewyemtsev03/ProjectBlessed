@@ -69,6 +69,21 @@ export function forge(id, pattern) {
     turn([[-250,0],[-203,40],[-178,41],[-156,28],[-138,25]],trim,0,0,8);
     stone(0,-193,21,35,29,c);
   }
+  // A length of wire may run in any plane. Change the local frame for near-vertical lines.
+  function wire(path,w,c,light=0) {
+    const {sin,cos}=Math;
+    let prev;
+    path.forEach(([x,y,z=0],i)=>{
+      const [a,b,f=0]=path[i-1]||path[i], [u,v,k=0]=path[i+1]||path[i];
+      const t=Math.atan2(v-b,u-a), pitch=Math.atan2(k-f,Math.hypot(v-b,u-a));
+      const ring=Array.from({length:6},(_,j)=>{
+        const r=w*cos(j*tau/6), h=w*sin(j*tau/6);
+        return [x-r*sin(t)-h*cos(t)*sin(pitch),y+r*cos(t)-h*sin(t)*sin(pitch),z+h*cos(pitch)];
+      });
+      if(prev)join(prev,ring,[c],light);
+      prev=ring;
+    });
+  }
   const sides = [-1,1];
   // One cached mesh per item. Equipping it never takes a destination world.
   if (['camellia','heron','sunrise'].includes(id)) {
@@ -212,6 +227,35 @@ export function forge(id, pattern) {
     }
     for (let i=0;i<8;i++) star(0,349+i*148,i%2 ? 12 : 23,0,moon);
     stone(0,159,36,88,36,moon);
+  } else if (id === 'iris') {
+    const {sin,cos}=Math, violet=0x9753e0, plum=0x421b69, teal=0x08777c, white=0xfff6d8;
+    const gold=0xd58c35, pale=0xffdf89, iron=0x404052;
+    grip(violet,gold,0x361943);
+    edge([[0,146,44,24],[0,417,40,25],[0,1340,28,16],[0,1780,17,12],[0,2060,0]],iron,white);
+    for(const f of sides){
+      edge([[0,361,0],[0,541,12],[0,1281,8],[0,1904,0]],violet,white,20*f,.44);
+      for(let j=0;j<4;j++)star(0,565+j*116,13,30*f,pale);
+    }
+    // A basket of overlapping petals wraps around the grip in three dimensions.
+    for(let i=0;i<7;i++){
+      const a=i*tau/7, point=(r,y)=>[cos(a)*r,y,sin(a)*r];
+      const path=[point(12,130),point(118,192),point(223,364),point(201,486),point(110,391),point(39,231)];
+      const centre=point(146,307);
+      for(let k=0;k<6;k++){
+        const p=path[k],q=path[(k+1)%6];
+        face(p,q,centre,[plum,0x57228d,violet,0xbb78fa,0x7434a6,plum][k],.19);
+      }
+      wire([...path,path[0]],9,gold);
+      wire([path[0],centre,path[3]],6,pale);
+    }
+    wire([[0,-194,0],[104,-180,27],[201,-69,46],[218,45,41],[181,147,18],[78,236,10]],18,gold);
+    for(const s of sides){
+      edge([[0,117,21],[s*134,169,29],[s*279,137,23],[s*331,66,17],[s*282,12,0]],teal,pale);
+      arc(s*268,83,52,9,gold);
+      stone(268*s,84,21,33,14,violet);
+    }
+    stone(0,149,49,88,93,violet);
+    stone(0,-195,36,66,29,violet);
   } else if (id === 'heart') {
     arc(0,217,49,12,gold);
     for (const s of sides) {
@@ -242,7 +286,7 @@ export function forge(id, pattern) {
       arc(0,0,67,9,gold,s*50);
     }
     stone(0,0,27,52,58,moon);
-  } else if (pattern) pattern({ face, join, edge, turn, stone, arc, star, grip });
+  } else if (pattern) pattern({ face, join, edge, turn, stone, arc, star, grip, wire });
   else throw new Error('Unknown item form '+id);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));

@@ -19,7 +19,7 @@ const red=0xe32922, ruby=0x8c1325, blue=0x173569, sky=0x53c9f9, mint=0x44edc7, t
 const sides=[-1,1], tau=Math.PI*2, {sin,cos}=Math;
 
 export function study(id) {
-  return forge(id,({face,join,edge,turn,stone,arc,star,grip})=>{
+  return forge(id,({face,join,edge,turn,stone,arc,star,grip,wire})=>{
     // Enamel plates with a bevel on both faces. The centre must see every perimeter point.
     function plate(points,z,d,c,rim,shine=0,bevel=.86) {
       const x=points.reduce((s,v)=>s+v[0],0)/points.length;
@@ -35,20 +35,6 @@ export function study(id) {
     }
     function oval(x,y,w,h,z,d,c,trim,light=0,n=32) {
       plate(Array.from({length:n},(_,i)=>[x+w*cos(i*tau/n),y+h*sin(i*tau/n)]),z,d,c,trim,light);
-    }
-    // A length of wire may run in any plane. Change the local frame for near-vertical lines.
-    function wire(path,w,c,light=0) {
-      let prev;
-      path.forEach(([x,y,z=0],i)=>{
-        const [a,b,f=0]=path[i-1]||path[i], [u,v,k=0]=path[i+1]||path[i];
-        const t=Math.atan2(v-b,u-a), pitch=Math.atan2(k-f,Math.hypot(v-b,u-a));
-        const ring=Array.from({length:6},(_,j)=>{
-          const r=w*cos(j*tau/6), h=w*sin(j*tau/6);
-          return [x-r*sin(t)-h*cos(t)*sin(pitch),y+r*cos(t)-h*sin(t)*sin(pitch),z+h*cos(pitch)];
-        });
-        if(prev)join(prev,ring,[c],light);
-        prev=ring;
-      });
     }
     function hoop(x,y,r,tilt,roll,width,c,offset=0) {
       wire(Array.from({length:65},(_,i)=>{
@@ -255,33 +241,6 @@ export function study(id) {
         stone(76,276*s,40,86,29,sky);
       }
       wire([[-245,-978],[-245,978]],3,white,.32);
-    } else if(id==='iris') {
-      grip(violet,gold,0x361943);
-      edge([[0,146,44,24],[0,417,40,25],[0,1340,28,16],[0,1780,17,12],[0,2060,0]],iron,white);
-      for(const f of sides){
-        edge([[0,361,0],[0,541,12],[0,1281,8],[0,1904,0]],violet,white,20*f,.44);
-        for(let j=0;j<4;j++)star(0,565+j*116,13,30*f,pale);
-      }
-      // A basket of overlapping petals wraps around the grip in three dimensions.
-      for(let i=0;i<7;i++){
-        const a=i*tau/7, point=(r,y)=>[cos(a)*r,y,sin(a)*r];
-        const path=[point(12,130),point(118,192),point(223,364),point(201,486),point(110,391),point(39,231)];
-        const centre=point(146,307);
-        for(let k=0;k<6;k++){
-          const p=path[k],q=path[(k+1)%6];
-          face(p,q,centre,[plum,0x57228d,violet,0xbb78fa,0x7434a6,plum][k],.19);
-        }
-        wire([...path,path[0]],9,gold);
-        wire([path[0],centre,path[3]],6,pale);
-      }
-      wire([[0,-194,0],[104,-180,27],[201,-69,46],[218,45,41],[181,147,18],[78,236,10]],18,gold);
-      for(const s of sides){
-        edge([[0,117,21],[s*134,169,29],[s*279,137,23],[s*331,66,17],[s*282,12,0]],teal,pale);
-        arc(s*268,83,52,9,gold);
-        stone(268*s,84,21,33,14,violet);
-      }
-      stone(0,149,49,88,93,violet);
-      stone(0,-195,36,66,29,violet);
     } else if(id==='dusk') {
       const peach=0xff9f55, hot=0xf9357c;
       shaft(-752,1312,32,0x291737,0xb583c4);
