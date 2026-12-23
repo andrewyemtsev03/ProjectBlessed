@@ -23,7 +23,9 @@ export async function loadItemModel(base,id) {
   g.setAttribute('position',new THREE.BufferAttribute(unpack('p',Int16Array),3,true));
   g.setAttribute('normal',new THREE.BufferAttribute(unpack('nm',Int8Array),3,true));
   g.setAttribute('uv',new THREE.BufferAttribute(unpack('uv',Uint16Array),2,true));
-  g.setIndex(new THREE.BufferAttribute(unpack('i',Uint16Array),1));
+  if (data.ao) g.setAttribute('visibility',new THREE.BufferAttribute(unpack('ao',Uint8Array),1,true));
+  const Index = g.attributes.position.count > 65535 ? Uint32Array : Uint16Array;
+  g.setIndex(new THREE.BufferAttribute(unpack('i',Index),1));
   g.computeBoundingBox();
   g.userData.bladeMap=map;
   g.userData.bladeId=id;
