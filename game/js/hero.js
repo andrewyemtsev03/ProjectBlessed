@@ -134,17 +134,17 @@ export class Hero {
     for (const [n, a] of w.flat) { const b = this.b(n), i = this.bones.indexOf(b); b.parent.updateWorldMatrix(true, false); b.parent.getWorldQuaternion(Q[0]); Q[1].setFromAxisAngle(ax, -a * e); Q[2].copy(Q[0]).invert().multiply(Q[1]).multiply(Q[0]); b.quaternion.premultiply(Q[2]); b.quaternion.toArray(this.P.q, i * 4); }
   }
   // one instant of the swing, blended out of whatever he was doing when it began
-  swingPose(t) { const w = this.sw; this.pose(this.A, w.clip, swingTime(w, t)); const k = clamp(t / w.blend), e = k * k * (3 - 2 * k); this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, this.A, e); this.apply(this.P); if (w.flat) this.flatten(w, t); const u = clamp((t - w.wind) / (w.cut - w.wind + .03)); this.sword.scale.set(.7, .7 * (1 + .16 * Math.sin(u * Math.PI)), .7); }
+  swingPose(t) { const w = this.sw; this.pose(this.A, w.clip, swingTime(w, t)); const k = clamp(t / w.blend), e = k * k * (3 - 2 * k); this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, this.A, e); this.apply(this.P); if (w.flat) this.flatten(w, t); const u = clamp((t - w.wind) / (w.cut - w.wind + .03)); this.sword.scale.set(.7, .7 * (this.long || 1) * (1 + .16 * Math.sin(u * Math.PI)), .7); }
   update(dt, speed, ground) {
-    this.t += dt; this.run += (speed - this.run) * Math.min(1, dt * 11); const r = this.run, P = this.A; this.phase = (this.phase + dt * (this.back || 1) * (r < .5 ? .97 : .97 + (r - .5) * 2 * 1.05) + 1) % 1; let key = 'loco', ft = .13;
+    this.t += dt; this.run += (speed - this.run) * Math.min(1, dt * 11); const r = this.run, P = this.A; this.phase = (this.phase + dt * (this.back || 1) * (this.stride || 1) * (r < .5 ? .97 : .97 + (r - .5) * 2 * 1.05) + 1) % 1; let key = 'loco', ft = .13;
     if (this.move && this.move === this.sw) {
       const w = this.sw; if (this.key !== 'swing') { this.F.q.set(this.P.q); this.F.h.set(this.P.h); this.key = 'swing'; }
-      const a = this.mt, b = this.mt + dt; this.mt = b; const from = Math.max(a, w.a0), to = Math.min(b, w.a1);
+      const a = this.mt, b = this.mt + dt * (this.rate || 1); this.mt = b; const from = Math.max(a, w.a0), to = Math.min(b, w.a1);
       // the trail is read off the blade itself, several times a frame, so it bends exactly as the sword does
       if (to > from) { const n = Math.max(1, Math.min(14, Math.ceil((to - from) / .002))); for (let i = 1; i <= n; i++) { this.swingPose(from + (to - from) * i / n); this.root.updateMatrixWorld(true); this.ribbon.add(this.sword.matrixWorld, (from + (to - from) * i / n - w.a0) / (w.a1 - w.a0), this.lamp.setFromMatrixPosition(this.b('Spine2').matrixWorld)); } }
       this.swingPose(b); if (b >= w.end) this.stop(w.out);
     } else {
-      this.sword.scale.setScalar(.7);
+      this.sword.scale.set(.7, .7 * (this.long || 1), .7);
       if (this.tumble > 0) { key = 'roll'; ft = .05; this.pose(P, 'roll', D.clips.roll.len * (.04 + .92 * this.tumble)); }
       else if (this.move) { const m = this.move; this.mt += dt / m.d; key = 'm' + this.name; ft = .07; this.pose(P, m.clip, m.a + (m.b - m.a) * Math.min(1, this.mt)); if (this.mt >= 1 && !m.hold) this.move = null; }
       else if (r < .5) { this.pose(P, 'idle', this.t * .8, 1); this.mix(P, this.pose(this.B, 'walk', this.phase * D.clips.walk.len, 1), r * 2); }
