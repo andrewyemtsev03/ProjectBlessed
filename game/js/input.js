@@ -2,7 +2,7 @@
 export class Input {
   constructor(el) {
     this.k = new Set(); this.mx = 0; this.my = 0; this.lmb = false; this.wheel = 0; this.act = null; this.actT = 0; this.rmb = false; this.tap = false; this.touch = null; this.stick = [0, 0]; this.live = false;
-    addEventListener('keydown', e => { if (!this.live) return; if (e.repeat) { if (e.code === 'Space') e.preventDefault(); return; } this.k.add(e.code); if (e.code === 'Space') { e.preventDefault(); this.queue('dodge'); } if (e.code === 'KeyJ') this.queue('slash'); if (e.code === 'KeyE' || e.code === 'KeyK') this.castNew = true; if (/^Arrow/.test(e.code)) e.preventDefault(); this.onKey?.(e.code); });
+    addEventListener('keydown', e => { if (!this.live) return; if (e.repeat) { if (e.code === 'Space') e.preventDefault(); return; } this.k.add(e.code); if (e.code === 'Space') { e.preventDefault(); this.queue('dodge'); } if (e.code === 'KeyJ') this.queue('slash'); if (e.code === 'KeyE' || e.code === 'KeyK') this.castNew = true; if (/^Arrow|^Tab$/.test(e.code)) e.preventDefault(); this.onKey?.(e.code); });
     addEventListener('keyup', e => this.k.delete(e.code)); this.drop = () => { this.k.clear(); this.lmb = this.lmbNew = this.rmb = this.tap = this.castNew = false; this.act = null; this.stick = [0, 0]; }; addEventListener('blur', () => { this.k.clear(); this.lmb = this.rmb = this.tap = false; });
     // a second button pressed or let go while the first is down arrives as a move, not as a press
     el.addEventListener('pointerleave', () => { this.pointed = false; });
