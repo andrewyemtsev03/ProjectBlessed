@@ -108,14 +108,39 @@ export class Hero {
     const seg = (a0, a1) => new THREE.TorusGeometry(.225, .0075, 5, 40, a1 - a0).rotateZ(a0); for (const g of [seg(-.95, 2.15), seg(2.42, 4.35), ...[-.75, -.3, .15, .6, 1.05, 1.5, 1.95, 2.55, 3.0, 3.45, 3.9].map((a, i) => { const L = i % 2 ? .055 : .095; return new THREE.ConeGeometry(.011, L, 4).translate(0, .235 + L / 2, 0).rotateZ(a - Math.PI / 2); })]) { const m = new THREE.Mesh(g, gold); m.frustumCulled = false; this.halo.add(m); }
     this.ribbon = new Ribbon(scene); this.carry = [['RightArm', .68], ['RightForeArm', .75], ['RightHand', .8]].map(([n, k]) => [D.bones.findIndex(b => b.n === n), k]); this.lamp = new THREE.Vector3(); this.pose(this.P, 'idle', 0, 1); this.apply(this.P);
   }
-  equip(id, trail) {
+  equip(id, weapon) {
+    this.gun = weapon.shot;
+    this.grip ||= this.sword.quaternion.clone();
+    this.sword.quaternion.copy(this.grip);
     const old = id === 'penitent', m = this.blade;
     m.geometry = this.outline.geometry = old ? D.geo.sword : forge(id);
-    m.position.y = old ? -1.67 : 0;
-    this.outline.matrix.makeTranslation(0, m.position.y, 0);
+    m.position.set(this.gun ? -.18 : 0, old ? -1.67 : this.gun ? .10 : 0, 0);
+    this.outline.matrix.makeTranslation(m.position);
     this.outline.matrixWorldNeedsUpdate = true;
     m.material = m.userData.a = old ? this.original : (this.forged ||= metal(false, null, this.hit));
-    this.ribbon.m.material.uniforms.uTrail.value.set(...trail);
+    if (!old) this.forged.uniforms.finish.value = this.gun ? 2 : weapon.origin === 'ink' ? 1 : 0;
+    this.ribbon.m.material.uniforms.uTrail.value.set(...weapon.trail);
+  }
+  // Bring the right elbow up, then align the grip and barrel to the firing direction.
+  // The left hand remains available to channel a spell.
+  aimGun() {
+    const a = this.chA ?? this.root.rotation.y, kick = this.fireTime >= 0 ? Math.sin(Math.PI*this.fireTime/.16) : 0;
+    const [turn,parent,world] = this.q5, [from,to,axis] = this.v5;
+    const up = this.fireTime >= 0 ? kick*.11 : -.17;
+    for (const [name,child,pitch,yaw] of [['RightArm','RightForeArm',-.65-kick*.15,a-.36],['RightForeArm','RightHand',.44+kick*.15,a+.36]]) {
+      const b = this.b(name); b.updateWorldMatrix(true,true);
+      from.setFromMatrixPosition(b.matrixWorld);
+      to.setFromMatrixPosition(this.b(child).matrixWorld).sub(from).normalize();
+      axis.set(Math.sin(yaw)*Math.cos(pitch), Math.sin(pitch), Math.cos(yaw)*Math.cos(pitch));
+      turn.setFromUnitVectors(to,axis); b.parent.getWorldQuaternion(parent);
+      b.quaternion.premultiply(world.copy(parent).invert().multiply(turn).multiply(parent));
+    }
+    to.set(-Math.sin(a)*Math.cos(up),-Math.sin(up),-Math.cos(a)*Math.cos(up));
+    axis.set(Math.cos(a),0,-Math.sin(a)); from.crossVectors(to,axis);
+    const basis = this.gunBasis ||= new THREE.Matrix4();
+    world.setFromRotationMatrix(basis.makeBasis(from,to,axis));
+    this.sword.parent.getWorldQuaternion(parent);
+    this.sword.quaternion.copy(parent.invert().multiply(world));
   }
   get mat() { return this.parts[0].material; }
   shadow(on) { for (const m of this.parts) m.material = on ? m.userData.b : m.userData.a; }
@@ -156,7 +181,7 @@ export class Hero {
       if (to > from) { const n = Math.max(1, Math.min(14, Math.ceil((to - from) / .002))); for (let i = 1; i <= n; i++) { this.swingPose(from + (to - from) * i / n); this.root.updateMatrixWorld(true); this.ribbon.add(this.sword.matrixWorld, (from + (to - from) * i / n - w.a0) / (w.a1 - w.a0), this.lamp.setFromMatrixPosition(this.b('Spine2').matrixWorld)); } }
       this.swingPose(b); if (b >= w.end) this.stop(w.out);
     } else {
-      this.sword.scale.set(.7, .7 * (this.long || 1), .7);
+      this.sword.scale.set(.7, .7 * (this.gun ? 1 : this.long || 1), .7);
       if (this.tumble > 0) { key = 'roll'; ft = .05; this.pose(P, 'roll', D.clips.roll.len * (.04 + .92 * this.tumble)); }
       else if (this.move) { const m = this.move; this.mt += dt / m.d; key = 'm' + this.name; ft = .07; this.pose(P, m.clip, m.a + (m.b - m.a) * Math.min(1, this.mt)); if (this.mt >= 1 && !m.hold) this.move = null; }
       else if (r < .5) { this.pose(P, 'idle', this.t * .8, 1); this.mix(P, this.pose(this.B, 'walk', this.phase * D.clips.walk.len, 1), r * 2); }
@@ -165,7 +190,9 @@ export class Hero {
       if (key !== this.key) { this.F.q.set(this.P.q); this.F.h.set(this.P.h); if (key === 'loco' && this.out) ft = this.out; this.out = 0; this.key = key; this.fade = 0; this.fadeT = ft; } this.fade = Math.min(1, this.fade + dt / this.fadeT); const k = this.fade * this.fade * (3 - 2 * this.fade);
       this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, P, k); this.apply(this.P);
     }
-    this.gesture(dt); this.hit.value = Math.max(0, this.hit.value - dt * 5); this.ribbon.update(dt);
+    this.gesture(dt);
+    if (this.gun && !this.move && !this.tumble) this.aimGun();
+    this.hit.value = Math.max(0, this.hit.value - dt * 5); this.ribbon.update(dt);
     this.root.updateMatrixWorld(true); this.skel.update(); const h = this.bones[0]; this.lamp.set(.155, -.12, .15).applyMatrix4(h.matrixWorld); this.cloak.update(dt, ground);
   }
 }

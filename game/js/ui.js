@@ -8,6 +8,13 @@ export class UI {
   damage(x, y, z, n, crit, cls = '') { this.pop(x, y, z, n, (crit ? 'crit ' : '') + cls, crit ? 1.1 : .75, crit ? 74 : 58); }
   caption(z, hold = 0) { if (!hold && this.hold > 0) return; this.hold = hold; $('cap').querySelector('h2').textContent = z.n; $('cap').querySelector('p').textContent = z.d; $('cap').classList.add('on'); this.capT = 5.5; }
   health(g) { const k = Math.max(0, g.hp / g.maxHp), n = Math.ceil(g.hp), wd = Math.round(g.P.ward); if (wd !== this.wd || g.P.cap !== this.wc) { this.wd = wd; this.wc = g.P.cap; this.hp = -1; $('ward').hidden = !(g.P.cap > 0); $('ward').style.transform = `scaleX(${Math.min(1, wd / Math.max(1, g.P.k.overflow ? g.maxHp : g.P.max))})`; } $('life').classList.toggle('low', k <= .25); $('life').classList.toggle('vio', g.state === 'channel' && g.spell === 'chaos'); if (n === this.hp) return; this.hp = n; $('hp').style.transform = $('hpl').style.transform = `scaleX(${k})`; $('hpn').textContent = `${n} / ${g.maxHp}` + (wd > 0 ? ` + ${wd}` : ''); $('life').setAttribute('aria-valuenow', n); }
+  weapon(ranged) {
+    const button = $('s-slash'), label = button.querySelector('em:last-child');
+    label.textContent = ranged ? 'Fire' : 'Strike';
+    const svg = button.querySelector('svg');
+    this.swordIcon ??= svg.innerHTML;
+    svg.innerHTML = ranged ? '<path fill="#91eaff" d="M5 37L39 6 43 10 10 43Z M21 36L44 14 46 17 25 39Z"/><path fill="#fff" d="M37 3L39 10 47 12 40 14 38 21 35 14 29 12 36 10Z"/>' : this.swordIcon;
+  }
   no(a) { const e = $('s-' + a); e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); }
   level(n) { const e = $('lvl'); e.textContent = 'Level ' + n; e.classList.remove('up'); void e.offsetWidth; e.classList.add('up'); }
   spell(k, s) { const e = $('s-spell'); e.hidden = false; e.querySelector('i').style.backgroundImage = `url(art/card_${k}.webp)`; e.dataset.k = k; e.querySelector('em+em').textContent = s.n; e.title = s.n; this.sp = s; $('p-spell').hidden = false; $('p-name').textContent = s.n; }

@@ -20,11 +20,8 @@ with sync_playwright() as p:
     enter()
     page.keyboard.press('i')
     assert page.evaluate('G.game.paused && !G.input.live')
-    for weapon in ['vesper', 'thread', 'bloodletter']:
+    for weapon in ['vesper', 'thread', 'bloodletter', 'camellia', 'heron', 'sunrise', 'shotgun', 'carbine', 'railgun']:
         page.click('[data-item='+weapon+']')
-        for i in [1,2,0]:
-            page.locator('#arm-forms button').nth(i).click()
-            assert page.locator('#arm-equip').is_visible() == (i == 0)
         page.click('#arm-equip')
         assert page.evaluate('G.game.gear.primary') == weapon
         page.evaluate('G.draw()')
@@ -32,7 +29,39 @@ with sync_playwright() as p:
     page.wait_for_function('G.input.live')
     page.reload()
     enter()
-    assert page.evaluate('G.game.gear.primary') == 'bloodletter'
+    assert page.evaluate('G.game.gear.primary') == 'railgun'
+    # Fire using the game's input binding. Keep two targets in line with a wall behind them.
+    page.evaluate("""() => {
+      const g = G.game; window.fixedRoll = .5; window.run = n => { while(n--) G.step(1/60); };
+      window.originals = { dummies:g.dummies, cols:g.cols, breaks:g.breaks, foes:g.foes };
+      const d = g.dummies[0], p = g.pos; g.foes = []; g.breaks = [];
+      g.dummies = [3,5,9].map(distance=>({...d,x:p.x,z:p.z+distance,hp:999,max:999,dead:0}));
+      g.cols = [{x:p.x,z:p.z+7,r:.8,disc:true,h:4,y:0}];
+      G.input.byTouch = true;
+    }""")
+    page.keyboard.press('j')
+    page.evaluate('run(1);G.draw()')
+    assert page.evaluate('G.game.dummies.map(t=>999-t.hp)') == [72,72,0]
+    assert page.evaluate("G.game.state==='fire' && G.game.firearms.rays[0].visible && !G.game.hero.ribbon.m.visible")
+    page.keyboard.press('j')
+    page.evaluate('run(13)')
+    assert page.evaluate('G.game.dummies.map(t=>999-t.hp)') == [72,72,0]
+    page.evaluate('G.input.drop();run(55)')
+    for weapon,damage in [('carbine',17),('shotgun',48)]:
+        page.evaluate("""id => {
+          const g=G.game; g.equip(id); g.dummies.forEach(t=>t.hp=999);
+          g.dummies[0].z = g.pos.z+3; G.input.byTouch=true;
+        }""",weapon)
+        page.keyboard.press('j')
+        page.evaluate('run(1);G.draw()')
+        assert page.evaluate('G.game.dummies.map(t=>999-t.hp)') == [damage,0,0]
+        page.evaluate('run(65)')
+    page.evaluate("""() => {
+      const g=G.game; Object.assign(g,originals); g.equip('bloodletter'); run(2);
+      delete window.fixedRoll;
+    }""")
+    assert page.evaluate("!G.game.hero.gun && !G.game.firearms.rays.some(m=>m.visible)")
+
     # Two targets within the same arc. Fix random rolls so we can compare exact damage.
     result = page.evaluate("""() => {
       const g = G.game;
@@ -65,5 +94,5 @@ with sync_playwright() as p:
     page.keyboard.press('Escape')
     page.wait_for_function('G.input.live')
     assert not errors, errors
-    print('Equipment, forms, reload, multi-target combat, stacks and mobile layout passed.')
+    print('Equipment, reload, melee, piercing, obstacles, spread, cooldown, stacks and mobile layout passed.')
     browser.close()

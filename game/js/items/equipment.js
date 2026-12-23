@@ -1,20 +1,41 @@
 // Stable expedition identities. No dependency on a renderer, input scheme or skill tree.
 export const weapons = {
-  penitent: { name: 'Penitent', kind: 'Iron longsword', color: '#e5c692', trail: [.96,.44,.14],
+  penitent: { origin: 'town', name: 'Penitent', kind: 'Iron longsword', color: '#e5c692', trail: [.96,.44,.14],
     lore: 'The watch filed off the names of deserters. One still catches under your thumb.',
     effects: ['Standard reach and tempo', 'No cost to strike'] },
-  bloodletter: { name: 'Bloodletter', kind: 'Chaos  ·  Greatsword', color: '#ff7764', trail: [1,.06,.11],
+  bloodletter: { origin: 'town', name: 'Bloodletter', kind: 'Chaos  ·  Greatsword', color: '#ff7764', trail: [1,.06,.11],
     lore: 'The red line runs from the grip to the point. It flows the wrong way.',
     effects: ['Spend 3 life on first contact for +45% damage to every target in that attack.', '−15% attack speed', 'No cost or bonus below 4 life. Uses ward with Vessel.'],
     speed: .85, cost: 3, power: 1.45 },
-  vesper: { name: 'Vesper', kind: 'Bless  ·  Sunblade', color: '#ffc461', trail: [1,.68,.16],
+  vesper: { origin: 'town', name: 'Vesper', kind: 'Bless  ·  Sunblade', color: '#ffc461', trail: [1,.68,.16],
     lore: 'They melted down the evening bell. Somewhere in the steel, the last note is still ringing.',
     effects: ['Restore 2 life on first contact per attack.', '+12% reach', '−10% damage'],
     heal: 2, reach: 1.12, power: .9 },
-  thread: { name: 'Widow’s Thread', kind: 'Fate  ·  Twin needle', color: '#aebeff', trail: [.41,.51,1],
+  thread: { origin: 'town', name: 'Widow’s Thread', kind: 'Fate  ·  Twin needle', color: '#aebeff', trail: [.41,.51,1],
     lore: 'A single silver hair spans the gap. When it snaps, someone else dies.',
     effects: ['Every fifth attack deals double damage.', '+16% attack speed', '−18% damage'],
-    repeat: 5, speed: 1.16, power: .82 }
+    repeat: 5, speed: 1.16, power: .82 },
+  camellia: { origin: 'ink', name: 'Red Camellia', kind: 'Japanese  ·  Katana', color: '#ff8a70', trail: [1,.19,.12],
+    lore: 'A red silk knot for every duel. The last one is still loose.',
+    effects: ['+20% attack speed', '−12% damage', '−8% reach'], speed: 1.2, power: .88, reach: .92 },
+  sunrise: { origin: 'ink', name: 'First Sun', kind: 'Japanese  ·  Tachi', color: '#ffd68a', trail: [1,.75,.31],
+    lore: 'The long edge catches daylight a moment before the horizon.',
+    effects: ['+18% reach', '+12% damage', '−14% attack speed'], reach: 1.18, power: 1.12, speed: .86 },
+  heron: { origin: 'ink', name: 'Heron', kind: 'Japanese  ·  Split katana', color: '#b4e1ff', trail: [.45,.82,1],
+    lore: 'The two points leave one reflection on still water.',
+    effects: ['+35% damage on the return cut', '−10% damage on the opening cut'], power: .9, back: 1.35 },
+  railgun: { origin: 'retro', name: 'Blue Shift', kind: 'Retro  ·  Railgun', color: '#8deaff', trail: [.12,.82,1],
+    lore: 'The station clock loses a second every time the rails discharge.',
+    effects: ['Pierces targets in a line. Solid walls stop the shot.', '72 damage  ·  18 m range', 'One shot every 0.95 seconds'],
+    shot: { damage: 72, range: 18, interval: .95, pierce: true, barrel: 1.57 } },
+  shotgun: { origin: 'retro', name: 'Undertow', kind: 'Retro  ·  Pressure shotgun', color: '#ff9484', trail: [1,.21,.17],
+    lore: 'Designed for clearing ice from the intake valves beneath the city.',
+    effects: ['Five pellets in a fan. Get close to land all five.', '16 damage per pellet  ·  8 m range', 'One shot every 0.78 seconds'],
+    shot: { damage: 16, range: 8, interval: .78, fan: [-.20,-.10,0,.10,.20], barrel: 1.21 } },
+  carbine: { origin: 'retro', name: 'Daybreak', kind: 'Retro  ·  Solar carbine', color: '#ffdb88', trail: [1,.75,.21],
+    lore: 'It ran for years after they shut off the sun.',
+    effects: ['Hold fire for a steady stream of pulses.', '17 damage  ·  13 m range', 'One shot every 0.23 seconds'],
+    shot: { damage: 17, range: 13, interval: .23, barrel: 1.34 } }
 };
 export const relics = {
   heart: { name: 'Caged Heart', kind: 'Bless  ·  Relic', color: '#ffc461', level: 2, effect: 'Recover 4 life per kill.',
@@ -35,9 +56,9 @@ export class Equipment {
   get weapon() { return weapons[this.primary]; }
   save() { return { primary: this.primary, count: this.count }; }
   // One token per committed attack. A miss advances the cadence but has no life cost.
-  attack() {
+  attack(returning = false) {
     const w = this.weapon;
-    let power = w.power ?? 1;
+    let power = returning && w.back ? w.back : (w.power ?? 1);
     if (w.repeat && ++this.count === w.repeat) { this.count = 0; power *= 2; }
     return { power, cost: w.cost || 0, heal: w.heal || 0, landed: false };
   }

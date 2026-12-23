@@ -44,12 +44,13 @@ export function metal(preview = false, texture = null, hit = { value: 0 }) {
           float bands=.14*sin(19.*k)+.08*cos(32.*k)+.21*smoothstep(.5,.95,cos(9.*k));
           float wear=grit(floor(P.xy*vec2(1120.,104.)))*.18+grit(floor(P.xy*610.))*.16;
           c=c*(.90+bands+wear)+vec3(.28,.19,.11)*pow(max(-n.x,0.),6.);
+        #endif
           if(finish==1.){
             // Selective colour on dry, hatched metal.
             float l=dot(c,vec3(.29,.6,.11));
-            float hatch=step(.79,fract(110.*P.y+194.*P.x+wear*.6));
-            float inked=smoothstep(.31,.38,l+wear*.55-.16*hatch);
-            vec3 printColor=mix(vec3(.068,.057,.061),vec3(1.,.90,.71),inked)*(.72+wear);
+            float hatch=step(.79,fract(110.*P.y+194.*P.x+grit(floor(P.xy*610.))*.1));
+            float inked=smoothstep(.31,.38,l+grit(floor(P.xy*600.))*.16-.16*hatch);
+            vec3 printColor=mix(vec3(.068,.057,.061),vec3(1.,.90,.71),inked)*(.8+.17*grit(floor(P.xy*310.)));
             float pigment=max(max(base.r,base.g),base.b)-min(min(base.r,base.g),base.b);
             c=mix(printColor,c*1.13,smoothstep(.17,.38,pigment));
           }else if(finish==2.){
@@ -60,7 +61,7 @@ export function metal(preview = false, texture = null, hit = { value: 0 }) {
             c=base*(.63+.31*light)+gloss*(.19+.16*n.y+.27*shine)+sheen*.22;
             c=mix(c,c*base*1.35,.26);
           }
-        #else
+        #ifndef PREVIEW
           c=mix(c*.84,vec3(.95,.5,.35),uHit*.55);
           depth=vec4(n.xy*.5+.5,-V.z*.01,.85);
         #endif

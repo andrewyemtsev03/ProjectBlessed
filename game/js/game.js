@@ -1,6 +1,7 @@
 // game.js: rules. Movement and collision, path-finding, the hero's moves, straw targets,
 // breakables, crows and scraps. No drawing decisions live here beyond placing meshes.
 import * as THREE from 'three';
+import { Firearms } from './items/firearms.js';
 import { Equipment } from './items/equipment.js';
 import { Kit, S, L, rng } from './kit.js';
 import { PAL as P, U, worldMaterial, mirrored } from './style.js';
@@ -60,12 +61,23 @@ export class Game {
 
   equip(id) {
     this.gear.primary = id;
-    this.hero.equip(id, this.gear.weapon.trail);
+    this.hero.equip(id, this.gear.weapon);
+    this.far = 0; this.goal = this.path = null;
+    if (this.gear.weapon.shot) this.firearms ||= new Firearms(this.scene);
+    this.ui.weapon(!!this.gear.weapon.shot);
     this.hero.rate = this.P.pace; this.hero.long = this.P.reach;
   }
   /* ---- actions ---- */
   begin(a, input) {
     const p = this.pos; if (a === 'dodge') { if (this.cd.dodge > 0 && !(this.P.k.ghost && this.rolls < 1)) return false; this.rolls = this.cd.dodge > 0 ? this.rolls + 1 : 0; this.P.roll = 3; const d = this.want[0] || this.want[1] ? Math.atan2(this.want[0], this.want[1]) : this.face; this.face = d; this.state = 'dodge'; this.st = 0; this.far = 0; this.cd.dodge = this.P.rollBack; this.dd = [Math.sin(d), Math.cos(d)]; this.hero.stop(); this.snd.dodge(); this.noise(7); this.scatter(p.x, p.y, p.z, 7, [0x8fa39b, 0xb7c7bf], { v: 1.6, h: .1, up: 1.6, l: .35, s: R => [.04, .1 + R() * .1, .04] }); return true; }
+    const shot = this.gear.weapon.shot;
+    if (shot) {
+      if (this.cd.fire > 0) return false;
+      const target = input.byTouch ? this.nearest(shot.range) : this.hover;
+      this.face = target ? Math.atan2(target.x-p.x,target.z-p.z) : this.handAim(input,...this.want);
+      this.sw = SWING.slash; this.state = 'fire'; this.st = 0; this.cd.fire = shot.interval; this.path = null;
+      this.hero.stop(.07); this.firing = true; return true;
+    }
     // turn to the cursor, lean toward something worth hitting, and step just far enough to reach it
     let f = Math.atan2(this.aim.x - p.x, this.aim.z - p.z), t = null; if (input.byTouch) { t = this.nearest(4); f = t ? Math.atan2(t.x - p.x, t.z - p.z) : this.face; } else { let best = .55; for (const q of this.targets()) { const d = Math.hypot(q.x - p.x, q.z - p.z), o = Math.abs(angDiff(Math.atan2(q.x - p.x, q.z - p.z), f)); if (d < 3.4 + q.r && (o - (q.home ? .35 : 0) < best || (d < 1.5 && Math.hypot(q.x - this.aim.x, q.z - this.aim.z) < 1.1))) { best = o - (q.home ? .35 : 0); t = q; } } if (t) f = Math.atan2(t.x - p.x, t.z - p.z); }
     const going = this.vel[0] * Math.sin(f) + this.vel[1] * Math.cos(f), gap = t ? Math.hypot(t.x - p.x, t.z - p.z) - t.r - .95 : 9; this.lunge = Math.max(0, Math.min(gap, t ? 1.7 : going > 2 ? 1.05 : .6)); this.turn = f; this.state = 'slash'; this.st = 0; this.did = this.whoosh = false; this.path = null; const back = this.far > 0; this.sw = back ? SWING.back : SWING.slash; this.far = this.sw.far; this.hero.play(back ? 'back' : 'slash'); return true; // sword still on the far side: bring it back the other way
@@ -74,7 +86,7 @@ export class Game {
   nearest(r) { let b = null, m = r; for (const t of this.targets()) { const d = Math.hypot(t.x - this.pos.x, t.z - this.pos.z) - (t.home ? 1.5 : 0); if (d < m) { m = d; b = t; } } return b; }
   // the blade crosses in front: everything in its path is thrown the way it was travelling
   strike() {
-    this.attack = this.gear.attack();
+    this.attack = this.gear.attack(this.sw.dir < 0);
     const p = this.pos, fx = Math.sin(this.face), fz = Math.cos(this.face), D = this.sw.dir, sx = fz * D, sz = -fx * D, inReach = t => { const dx = t.x - p.x, dz = t.z - p.z, q = Math.hypot(dx, dz); return q < REACH * this.P.reach + t.r && Math.abs((t.y ?? heightAt(t.x, t.z)) - p.y) < 2 && (q < .9 || Math.abs(angDiff(Math.atan2(dx, dz), this.face)) < ARC); }; let near = null, nd = 9, beast = false, boxed = false, bronze = false, wood = false, straw = false, metal = false, lucky = false; const holy = [];  const touch = t => { const d = Math.hypot(t.x - p.x, t.z - p.z); if (d < nd) { nd = d; near = t; } };
     for (const d of this.dummies) if (!d.dead && inReach(d)) { straw = true; touch(d); const holyD = d.blessed > 0, B = this.P.sword(d), crit = B.crit, dmg = B.dmg * (B.twice ? 2 : 1); if (holyD && !B.judged) holy.push(d); if (B.judged) { d.blessed = 0; d.grace = 0; this.spells.verdict(d); } this.P.took(dmg); lucky ||= crit; d.hp -= dmg; d.hit = 1; d.bar = 3.5; d.tx += sx * .15 + fx * .07; d.tz += sz * .15 + fz * .07; d.vx += sx * 5.4 + fx * 2.4; d.vz += sz * 5.4 + fz * 2.4; this.ui.damage(d.x, 2.45, d.z, dmg, crit); this.scatter(d.x + .42, .95, d.z + .42, crit ? 34 : 24, [0xf0c060, 0xd9a040, 0xffdf98, 0xb07c34], { v: 2, up: 3.2, dx: sx * 3.6 + fx * 1.2, dz: sz * 3.6 + fz * 1.2, l: .8, s: R => [.034, .18 + R() * .26, .034] }); if (d.hp <= 0) { d.dead = 5; d.m.visible = false; this.cols.splice(this.cols.indexOf(d.c), 1); this.scatter(d.x, .8, d.z, 46, [0xd4ae62, 0xb98f48, 0x6b4c33, 0xc9b489], { v: 3.4, h: 1.4, l: 2, dx: sx * 3, dz: sz * 3 }); this.snd.smash(0, [d.x, d.z]); this.snd.smash(1, [d.x, d.z]); } }
     this.noise(11); for (const f of this.foes) if (!f.dead && inReach(f)) { metal = true; if (f.hound) { beast = true; boxed ||= f.state === 'coffin'; } else bronze = true; touch(f); const B = this.P.sword(f), crit = B.crit, dmg = B.dmg; if (f.blessed > 0 && !B.judged) holy.push(f); if (B.judged) { f.blessed = 0; f.grace = 0; this.spells.verdict(f); } this.P.took(dmg * (B.twice ? 2 : 1)); lucky ||= crit; f.poise += this.P.v('sg') / 100; if (B.twice) { f.hurt(B.dmg, 0, 0, this, true); this.ui.damage(f.x, f.y + (f.top || 3.0) + .75, f.z, B.dmg, crit); } f.hurt(dmg, sx * .8 + fx * .7, sz * .8 + fz * .7, this); this.ui.damage(f.x, f.y + (f.top || 3.0) + .2, f.z, dmg, crit); this.scatter(f.x + .35, f.y + 1.2, f.z + .35, crit ? 22 : 14, [0xd8c29a, 0xa98a5e, 0x7a4c38, 0x5a4030], { v: 1.9, up: 3, dx: sx * 3.4 + fx * 1.2, dz: sz * 3.4 + fz * 1.2, l: .7, s: R => [.05, .10 + R() * .16, .02] }); this.scatter(f.x + .2, f.y + 1.9, f.z + .2, crit ? 12 : 6, [0xffd27a, 0xffa53c, 0xfff0c0], { v: 2.6, h: .3, up: 3.4, dx: sx * 4, dz: sz * 4, l: .38, s: () => [.022, .09, .022] }); }
@@ -147,6 +159,7 @@ export class Game {
   shatter(b) { this.breaks.splice(this.breaks.indexOf(b), 1); this.cols.splice(this.cols.indexOf(b.c), 1); this.scene.remove(b.m); const pot = b.t === 'pot'; this.scatter(b.x, b.y + .15, b.z, pot ? 20 : 30, pot ? [0x9c7a4e, 0x7d5f3a, 0xd8c69c] : [0x7d5b3b, 0x4a3526, 0x9a7650, 0x3a2a1d], { v: 2.4, up: 4.4, dx: b.dir[0], dz: b.dir[1], l: 2.2, s: pot ? R => [.12 + R() * .12, .14 + R() * .12, .03] : R => [.11, .3 + R() * .45, .04] }); this.snd.smash(pot, [b.x, b.z]); this.noise(13, b.x, b.z); this.regrid = .1; }
 
   update(dt, input, basis) {
+    this.firearms?.update(dt);
     // things that keep real time while the blow hangs: flash, camera, and whatever is about to come apart
     const raw = this.raw = dt; if (this.spark.visible) { const u = this.spark.material.uniforms.p; u.value += raw / .15; if (u.value >= 1) this.spark.visible = false; } this.flash.k *= Math.exp(-raw * 13); this.punch *= Math.exp(-raw * 11); for (let i = 0; i < 2; i++) this.kick[i] *= Math.exp(-raw * 12);
     for (const b of [...this.breaks]) if (b.burst > 0) { b.burst -= raw; const m = b.m.material.uniforms.uHit; if (m) m.value = Math.max(0, b.burst / .085) ** 1.5; b.m.position.x = b.x + (Math.random() - .5) * .07; b.m.position.z = b.z + (Math.random() - .5) * .07; if (b.burst <= 0) this.shatter(b); }
@@ -155,10 +168,10 @@ export class Game {
     const [ix, iy] = input.dir(); let wx = basis.r[0] * ix + basis.f[0] * iy, wz = basis.r[1] * ix + basis.f[1] * iy; if (this.fallen) { wx = wz = 0; input.act = null; input.lmbNew = false; this.path = this.goal = null; this.fallen += dt; if (this.fallen > 3.5) this.rise(); } this.safe = Math.max(0, this.safe - dt); this.daze = Math.max(0, this.daze - raw / 1.5); this.dim = this.fallen ? Math.min(1, Math.max(0, (this.fallen - 2.1) / 1.1)) : Math.max(0, this.dim - raw / .9); if (ix || iy) this.path = this.goal = null; this.hover = this.pick();
     const press = !this.fallen && (input.lmb || input.lmbNew), fresh = input.lmbNew; // a tap shorter than one frame still counts
     // one press is one swing; only a button that is still down when the next swing is ready asks for another
-    this.held = input.lmb ? (this.held || 0) + raw : 0; const again = this.held > .38 && (this.state === 'free' || (this.state === 'slash' && this.st > this.sw.again));
+    this.held = input.lmb ? (this.held || 0) + raw : 0; const shot = this.gear.weapon.shot, again = shot ? this.state === 'free' && !this.cd.fire : this.held > .38 && (this.state === 'free' || (this.state === 'slash' && this.st > this.sw.again));
     if (this.clickMove && press && !input.k.has('ShiftLeft')) { if (input.lmbNew && this.hover && this.state !== 'channel') { this.goal = this.hover; this.goalHit = false; } else if (input.lmbNew || !this.goal) { this.goal = null; this.pathT = (this.pathT || 0) - dt; const d = Math.hypot(this.aim.x - p.x, this.aim.z - p.z); if (input.lmbNew || this.pathT <= 0) { this.pathT = .2; this.path = d < .5 ? null : this.walkLine(p.x, p.z, this.aim.x, this.aim.z) ? [[this.aim.x, this.aim.z]] : this.findPath(this.aim.x, this.aim.z); if (input.lmbNew && this.path) { this.mark.position.set(this.aim.x, this.aim.y + .06, this.aim.z); this.mark.visible = true; this.mark.material.uniforms.p.value = 0; } } } input.lmbNew = false; }
     else if (press) { if ((fresh || (again && !input.act)) && this.state !== 'channel') input.queue('slash'); input.lmbNew = false; }
-    if (this.goal) { const g = this.goal, d = Math.hypot(g.x - p.x, g.z - p.z); if (g.dead || (g.m && !g.m.parent)) this.goal = null; else if (d < 1.9 + g.r) { this.path = null; if (!this.goalHit || again) { this.goalHit = true; if (!input.act) input.queue('slash'); } if (!press) this.goal = null; } else if (!this.path || (this.pathT -= dt) <= 0) { this.pathT = .3; this.path = this.walkLine(p.x, p.z, g.x, g.z) ? [[g.x, g.z]] : this.findPath(g.x, g.z); } }
+    if (this.goal) { const g = this.goal, d = Math.hypot(g.x - p.x, g.z - p.z); if (g.dead || (g.m && !g.m.parent)) this.goal = null; else if (d < (shot ? shot.range : 1.9 + g.r)) { this.path = null; if (!this.goalHit || again) { this.goalHit = true; if (!input.act) input.queue('slash'); } if (!press) this.goal = null; } else if (!this.path || (this.pathT -= dt) <= 0) { this.pathT = .3; this.path = this.walkLine(p.x, p.z, g.x, g.z) ? [[g.x, g.z]] : this.findPath(g.x, g.z); } }
     if (this.path?.length) { const [tx, tz] = this.path[0], dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz); if (d < .22) { this.path.shift(); } else { wx = dx / d; wz = dz / d; } }
     this.want = [wx, wz]; let sp = Math.min(1, Math.hypot(wx, wz));
     input.tick(dt); this.st += dt * (this.state === 'slash' ? this.P.pace : 1); if (this.far > 0) this.far -= dt; const busy = this.state !== 'free';
@@ -167,6 +180,10 @@ export class Game {
     let vx = 0, vz = 0, tumble = 0;
     if (this.state === 'free') { vx = wx * SPEED * this.P.speed; vz = wz * SPEED * this.P.speed; if (sp > .05) { const t = Math.atan2(wx, wz); this.face += angDiff(t, this.face) * Math.min(1, dt * 14); } }
     else if (this.state === 'channel') { { const q = SPEED * .36 * this.P.speed * (1 + this.P.v('cw') / 100); vx = wx * q; vz = wz * q; } this.face += angDiff(this.handAim(input, wx, wz), this.face) * Math.min(1, dt * 11); }
+    else if (this.state === 'fire') {
+      vx = wx * SPEED * .55; vz = wz * SPEED * .55;
+      if (this.st >= .16) this.state = 'free';
+    }
     else if (this.state === 'dodge') { const D = .44, t = this.st / D; if (t >= 1) this.state = 'free'; else { const v = 12.5 * this.P.rollFar * (1 - t * t * .75); vx = this.dd[0] * v; vz = this.dd[1] * v; tumble = Math.max(.001, t); } }
     else if (this.state === 'slash') { const t = this.st, w = this.sw; if (t < w.wind + .03) this.face += angDiff(this.turn, this.face) * Math.min(1, dt * 34); if (t < w.step) { const v = 2 * this.lunge / w.step * (1 - t / w.step) * this.P.pace; vx = Math.sin(this.turn) * v; vz = Math.cos(this.turn) * v; }
       if (!this.whoosh && t > w.hit - .115) { this.whoosh = true; this.snd.swing(w.dir); this.noise(7.5); } if (!this.did && t >= w.hit) { this.did = true; dt = Math.max(0, dt - (t - w.hit)); this.st = w.hit; this.jolt(Math.cos(this.face) * w.dir + Math.sin(this.face), Math.cos(this.face) - Math.sin(this.face) * w.dir, 3.5); this.strike(); this.scatter(p.x + Math.sin(this.face) * .5, p.y, p.z + Math.cos(this.face) * .5, 4, [0x9fb3aa, 0x7f918a], { v: 1.6, h: .05, up: 1.2, l: .3, s: R => [.03, .07 + R() * .06, .03] }); }
@@ -176,11 +193,13 @@ export class Game {
     const ac = this.state === 'free' || this.state === 'channel' ? Math.min(1, dt * 14) : 1; this.vel[0] += (vx - this.vel[0]) * ac; this.vel[1] += (vz - this.vel[1]) * ac; const n = Math.ceil(Math.hypot(...this.vel) * dt / .2) || 1; for (let i = 0; i < n; i++) { p.x += this.vel[0] * dt / n; p.z += this.vel[1] * dt / n; this.push(p, R0); if (this.state !== 'dodge') for (const f of this.foes) if (!f.dead && f.on) { const dx = p.x - f.x, dz = p.z - f.z, q = Math.hypot(dx, dz) || .01, o = R0 + f.r - q; if (o > 0) { p.x += dx / q * o * .6; p.z += dz / q * o * .6; f.x -= dx / q * o * .4; f.z -= dz / q * o * .4; } } } this.limit?.(p); const gy = heightAt(p.x, p.z); p.y += (gy - p.y) * Math.min(1, dt * 18); if (Math.abs(gy - p.y) > 1.2) p.y = gy;
     const v = Math.hypot(...this.vel) / SPEED / (this.state === 'free' ? this.P.speed : 1); h.root.position.copy(p); { // feet walk where they are going, forwards or backwards; the rest of him faces what he is aiming at
       const ch = this.state === 'channel'; let to = this.face, back = 1; if (ch && v > .06) { const m = Math.atan2(this.vel[0], this.vel[1]), q = angDiff(m, this.face); if (Math.abs(q) > (this.wasBack ? 1.45 : 1.75)) { back = -1; to = m + Math.PI; } else to = m; } this.wasBack = back < 0; if (ch) this.legs += angDiff(to, this.legs) * Math.min(1, dt * 11); else if (this.state === 'free') this.legs += angDiff(this.face, this.legs) * Math.min(1, dt * 18); else this.legs = this.face; h.root.rotation.y = this.legs; h.steer(ch, this.face, angDiff(this.face, this.legs), this.spell, back); }
+    h.fireTime = this.state === 'fire' ? this.st : -1;
     h.tumble = tumble; h.update(dt, this.state === 'free' || this.state === 'channel' ? Math.min(1, v) : 0, p.y); if ((this.state === 'free' || this.state === 'channel') && v > .3) { this.stepAcc += v * SPEED * dt; if (this.stepAcc > 1.75) { this.stepAcc = 0; if (this.state === 'free') this.noise(9); this.snd.step((p.x > 12.6 && p.x < 30 && p.z < -18.5) || (p.x > 17.4 && p.x < 32 && p.z > -16 && p.z < -1.8)); if (p.y < .1) this.scatter(p.x, .02, p.z, 2, [0x9fb3aa], { v: .9, h: .05, up: .8, l: .25, s: R => [.03, .08 + R() * .06, .03] }); } }
+    if (this.firing) { this.firing = false; this.firearms.fire(this); }
     if (this.state !== 'channel') this.spells.stop(); this.spells.update(dt, raw); this.ripple(dt); for (const f of this.foes) { const q = Math.hypot(f.x - p.x, f.z - p.z), on = q < 30; f.show(on); if (on) f.update(dt, this); } if (this.oven && this.hp < this.maxHp && !this.fallen && Math.hypot(p.x - this.oven[0], p.z - this.oven[1]) < 2.6) { this.heal += dt; if (this.heal > .55) { this.heal = 0; this.mend(20 * (1 + this.P.v('ov') / 100)); this.snd.light(); } } else this.heal = 0;
     this.props(dt); this.shake = Math.max(0, this.shake - dt * 1.9);
   }
-  pick() { let b = null, m = .95; for (const t of [...this.foes, ...this.dummies, ...this.breaks]) { if (t.dead) continue; const d = t.home ? Math.min(Math.hypot(t.x - this.aim.x, t.z - this.aim.z), Math.hypot(t.x - this.aim.x - .9, t.z - this.aim.z - .9)) - .3 : Math.hypot(t.x - this.aim.x, t.z - this.aim.z); if (d < m) { m = d; b = t; } } return b; }
+  pick() { let b = null, m = .95; for (const t of [...this.foes, ...this.dummies, ...this.breaks]) { if (t.dead) continue; const d = t.home || (this.gear.weapon.shot && t.max) ? Math.min(Math.hypot(t.x - this.aim.x, t.z - this.aim.z), Math.hypot(t.x - this.aim.x - .9, t.z - this.aim.z - .9)) - .3 : Math.hypot(t.x - this.aim.x, t.z - this.aim.z); if (d < m) { m = d; b = t; } } return b; }
   props(dt) {
     const p = this.pos, o = this.o3;
     for (const d of this.dummies) { if (d.dead > 0) { d.dead -= dt; if (d.dead <= 0) { if (Math.hypot(d.x - p.x, d.z - p.z) < 1.3) { d.dead = .5; continue; } d.dead = 0; d.hp = d.max; d.m.visible = true; d.rise = 1; this.cols.push(d.c); } continue; } d.vx += (-d.tx * 230 - d.vx * 7.5) * dt; d.vz += (-d.tz * 230 - d.vz * 7.5) * dt; d.tx += d.vx * dt; d.tz += d.vz * dt; const c = Math.cos(d.m.rotation.y), s = Math.sin(d.m.rotation.y); if (d.bend) d.bend(d.tx, d.tz); else { d.m.rotation.x = (d.tx * s + d.tz * c) * .9; d.m.rotation.z = -(d.tx * c - d.tz * s) * .9; } d.hit = Math.max(0, d.hit - (this.raw || dt) * 17); d.m.material.uniforms.uHit.value = d.hit; if (d.bar > 0) d.bar -= dt; if (d.rise > 0) { d.rise = Math.max(0, d.rise - dt * 3); d.m.scale.set(1, 1 - d.rise * .9, 1); } }

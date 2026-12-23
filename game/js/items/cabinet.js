@@ -3,11 +3,6 @@ import { weapons, relics, stacks } from './equipment.js';
 import { forge } from './forge.js';
 import { metal } from './metal.js';
 
-const forms = {
-  bloodletter: ['Greatsword', 'Crimson katana', 'Pressure shotgun'],
-  vesper: ['Sunblade', 'Sunburst tachi', 'Solar carbine'],
-  thread: ['Twin needle', 'Split katana', 'Paired railgun']
-};
 const $ = id => document.getElementById(id);
 
 // Lazy, event-driven inspection. No animation loop or extra rendering while playing.
@@ -35,11 +30,11 @@ function display(canvas, original, texture) {
     e.preventDefault(); angle += e.key === 'ArrowLeft' ? -.22 : .22; draw();
   };
   return (key, small = false) => {
-    const old = key === 'penitent', relic = !!relics[key], retro = key.endsWith('-retro');
+    const old = key === 'penitent', relic = !!relics[key], retro = weapons[key]?.origin === 'retro';
     const g = item.geometry = old ? original : forge(key);
     item.material = old ? iron : forged;
-    canvas.dataset.style = retro ? 'retro' : key.endsWith('-ink') ? 'ink' : 'town';
-    forged.uniforms.finish.value = retro ? 2 : key.endsWith('-ink') ? 1 : 0;
+    canvas.dataset.style = retro ? 'retro' : weapons[key]?.origin === 'ink' ? 'ink' : 'town';
+    forged.uniforms.finish.value = retro ? 2 : weapons[key]?.origin === 'ink' ? 1 : 0;
     if (!g.boundingBox) g.computeBoundingBox();
     item.position.copy(g.boundingBox.getCenter(new THREE.Vector3())).multiplyScalar(-2.2);
     const size = g.boundingBox.getSize(new THREE.Vector3()).multiplyScalar(2.2);
@@ -59,7 +54,9 @@ export function cabinet(game, input, resume, save) {
   box.innerHTML = `<div class="arm-wrap">
     <header><h2 id="arm-title">The Reliquary</h2><button id="arm-close">Close</button></header>
     <div class="arm-layout">
-      <nav aria-label="Equipment"><h3>Weapons</h3><div id="arm-weapons"></div><h3>Relics</h3><div id="arm-relics"></div></nav>
+      <nav aria-label="Equipment"><h3>Dark fantasy</h3><div id="arm-town"></div>
+        <h3>Japanese</h3><div id="arm-ink"></div><h3>Retro</h3><div id="arm-retro"></div>
+        <h3>Relics</h3><div id="arm-relics"></div></nav>
       <section class="arm-stage">
         <div class="arm-view">
           <svg viewBox="-200 -200 400 400" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".7">
@@ -70,7 +67,6 @@ export function cabinet(game, input, resume, save) {
           <canvas id="arm-art" tabindex="0" aria-label="Turn item with arrow keys or drag"></canvas>
         </div>
         <div class="arm-hint">Drag to turn</div>
-        <div id="arm-forms"><button>Dark fantasy</button><button>Japanese</button><button>Retro</button></div>
       </section>
       <article aria-live="polite">
         <h3 id="arm-kind"></h3><h2 id="arm-name"></h2><p id="arm-lore"></p>
@@ -78,17 +74,14 @@ export function cabinet(game, input, resume, save) {
       </article>
     </div></div>`;
   document.body.append(box);
-  const all = {...weapons,...relics}, buttons = {}, tabs = [...$('arm-forms').children];
+  const all = {...weapons,...relics}, buttons = {};
   const original = game.hero.originalBlade, texture = game.hero.original.uniforms.tC.value;
-  let show, selected, mode;
-  function select(id, form = 0) {
+  let show, selected;
+  function select(id) {
     const spec = all[id], relic = relics[id], n = relic ? stacks(game.level,id) : 0;
-    selected = id; mode = form;
-    const key = id + ['', '-ink', '-retro'][form];
+    selected = id;
     box.style.setProperty('--accent',spec.color);
-    $('arm-forms').hidden = !forms[id];
-    tabs.forEach((t,i) => t.setAttribute('aria-pressed',i === form));
-    $('arm-kind').textContent = form ? forms[id][form]+' · Study' : spec.kind;
+    $('arm-kind').textContent = spec.kind;
     $('arm-name').textContent = spec.name;
     $('arm-lore').textContent = spec.lore;
     const list = $('arm-effects'); list.replaceChildren();
@@ -103,27 +96,26 @@ export function cabinet(game, input, resume, save) {
       b.setAttribute('aria-label',all[k].name + (game.gear.primary === k ? ', equipped' : ''));
     }
     const eq = $('arm-equip'), active = game.gear.primary === id;
-    eq.hidden = !!relic || !!form;
+    eq.hidden = !!relic;
     eq.disabled = active; eq.textContent = active ? 'Equipped' : 'Equip weapon';
     $('arm-state').textContent = relic ?
       (n ? 'Active  ·  '+n+' / 3 stacks'+(n < 3 ? '  ·  Next at level '+(spec.level+n*3) : '') : 'Unlocks at level '+spec.level+'  ·  Stacks automatically') :
-      form ? 'Preview only. Your equipped weapon stays the same.' : '';
-    show(key);
+      spec.shot ? (document.body.classList.contains('touch') ? 'Tap Fire to aim at the nearest target.' : 'Aim with the mouse. Left click or J to fire.') : '';
+    show(id);
   }
   function build() {
     const canvas = $('arm-art');
     show = display(canvas,original,texture);
     for (const [id,spec] of Object.entries(all)) {
       const b = buttons[id] = document.createElement('button');
-      b.dataset.item = id; b.onclick = () => { game.snd.book(); select(id); };
+      b.dataset.item = id; b.title = spec.name; b.onclick = () => { game.snd.book(); select(id); };
       show(id,true);
       const img = document.createElement('img'); img.alt = ''; img.src = canvas.toDataURL();
       const label = document.createElement('span'); label.textContent = spec.name;
       b.append(img,label,document.createElement('small'));
-      $(weapons[id] ? 'arm-weapons' : 'arm-relics').append(b);
+      $('arm-'+(spec.origin || 'relics')).append(b);
     }
   }
-  tabs.forEach((t,i) => t.onclick = () => { if (mode !== i) select(selected,i); });
   $('arm-equip').onclick = () => {
     game.equip(selected); game.snd.play('clank',{g:.45}); save(); select(selected); buttons[selected].focus({preventScroll:true});
   };

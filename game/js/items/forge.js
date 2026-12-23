@@ -70,10 +70,9 @@ export function forge(id) {
     stone(0,-193,21,35,29,c);
   }
   const sides = [-1,1];
-  // Alternate study models are only built on inspection. Preserve the weapon's
-  // identifying negative space and power source even when the mechanism changes.
-  if (id.endsWith('-ink')) {
-    const red = id === 'bloodletter-ink', twin = id === 'thread-ink';
+  // One cached mesh per item. Equipping it never takes a destination world.
+  if (['camellia','heron','sunrise'].includes(id)) {
+    const red = id === 'camellia', twin = id === 'heron';
     const c = red ? blood : twin ? moon : sun, trim = red ? brass : twin ? steel : gold;
     turn([[-359,0],[-352,30],[95,30],[121,0]],red ? 0x800d24 : twin ? 0x34395c : 0x92562d);
     for (const s of sides) {
@@ -104,8 +103,8 @@ export function forge(id) {
       for (let i=0;i<3;i++) edge([[s*90,-371,4],[s*(101+i*13),-404,6],[s*(94+i*22),-482+i*17,0]],c,trim);
       if (!red && !twin) arc(0,166,86,7,gold,s*30,-.2,3.34);
     }
-  } else if (id.endsWith('-retro')) {
-    const red = id === 'bloodletter-retro', twin = id === 'thread-retro';
+  } else if (['railgun','shotgun','carbine'].includes(id)) {
+    const red = id === 'shotgun', twin = id === 'railgun';
     const c = red ? blood : twin ? 0x42e2ff : sun, shell = red ? 0xb9253a : twin ? 0x3476cc : 0xf4be56;
     const enamel = 0xe6f2ff, chrome = 0x92afbe, grip = 0x263041;
     // The stock drops toward the trigger. The bright pressure line runs all the way to the muzzle.

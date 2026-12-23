@@ -8,14 +8,17 @@
 #cabinet header { display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid #70512f }
 #cabinet h2 { font:600 clamp(34px,3.65vw,54px)/1 Gotisch,serif; margin:0; color:#f1d69f }
 #cabinet h3 { margin:0 0 10px; color:#bb9a64; font:700 14px/1.3 Grenze,serif; letter-spacing:.19em; text-transform:uppercase }
-#cabinet nav h3:nth-of-type(2) { margin-top:18px }
+#cabinet nav h3:not(:first-child) { margin-top:14px }
 #cabinet button { background:#120e0b; border:1px solid #63492e; color:#d9bf94; min-height:44px; padding:5px 16px }
 #cabinet button:hover:enabled { background:#35261b; color:#ffefcc }
 #cabinet :focus-visible { outline:2px solid #ffe0a2; outline-offset:2px }
 .arm-layout { display:grid; align-items:center; grid-template-columns:23% 1fr 28%; gap:2% }
-#cabinet nav button { width:100%; display:flex; align-items:center; padding:0 12px 0 4px; gap:10px; font-size:clamp(16px,1.48vw,21px); margin:4px 0; border-color:#473325; text-align:left; line-height:1.05 }
+#cabinet nav div { display:grid; grid-template-columns:repeat(4,1fr); gap:5px }
+#cabinet nav button { display:grid; place-items:center; position:relative; padding:0; aspect-ratio:1; border-color:#58422e }
+#cabinet nav span { display:none }
+#cabinet nav small:not(:empty) { position:absolute; right:1px; bottom:1px; background:#100807cc; padding:1px 3px; text-shadow:0 1px 3px #000 }
 #cabinet nav button[aria-pressed=true] { background:linear-gradient(90deg,#54312288,#241914); border-color:var(--accent) }
-#cabinet nav img { width:clamp(42px,min(4.4vw,7dvh),67px); aspect-ratio:1; flex:none; filter:drop-shadow(2px 4px 3px black) }
+#cabinet nav img { width:96%; aspect-ratio:1; flex:none; filter:drop-shadow(2px 4px 3px black) }
 #cabinet nav small { margin-left:auto; white-space:nowrap; color:#edbe77; font-size:15px }
 #cabinet nav .locked { color:#a1907e }
 #cabinet .locked img { opacity:.62; filter:saturate(.4) }
@@ -36,9 +39,6 @@
   box-shadow:inset 0 0 14px #8bf9ff90,inset 0 2px 3px #fff,0 0 26px #1e85de24
 }
 .arm-hint { text-align:center; font-size:15px; color:#ad9674; margin:2px 0 10px; letter-spacing:.06em }
-#arm-forms { display:flex; justify-content:center; gap:5px }
-#arm-forms button { padding:6px 12px }
-#arm-forms button[aria-pressed=true] { border-color:var(--accent); color:var(--accent) }
 #cabinet article { font-size:clamp(17px,1.52vw,21px); line-height:1.25; padding-right:4% }
 #cabinet #arm-kind { color:var(--accent); letter-spacing:.12em }
 #arm-lore { color:#c4aa89; margin:18px 0 }
@@ -48,16 +48,17 @@
 #cabinet #arm-equip { width:100%; background:#68271c; border-color:#bd8453; color:#ffe7c3; font-weight:700; padding:10px }
 #cabinet #arm-equip:hover:enabled { background:#8b3524 }
 #cabinet #arm-equip:disabled { background:#211810; color:#c9aa7d; cursor:default }
-#arm-state { font-size:17px; color:var(--accent); margin:0 }
+#arm-state { font-size:17px; color:var(--accent); margin:10px 0 0 }
 @media(max-width:960px) {
   .arm-layout { grid-template-columns:1fr 38%; gap:16px }
-  #cabinet nav { grid-column:1/-1; display:flex; gap:12px; justify-content:center }
-  #cabinet nav h3,#cabinet nav span { display:none }
-  #cabinet nav div { display:flex; gap:4px }
-  #cabinet nav button { position:relative; width:clamp(38px,11vw,72px); padding:0; justify-content:center; margin:0 }
-  #cabinet nav img { width:94% }
-  #cabinet nav small { position:absolute; right:1px; bottom:1px; text-shadow:0 1px 3px #000,0 0 4px #000; font-size:13px }
-  #cabinet nav small:not(:empty) { background:#100807cc; padding:2px }
+  #cabinet nav { grid-column:1/-1; display:grid; grid-template-columns:4fr 3fr 3fr 3fr; gap:10px; width:min(100%,790px); margin:auto }
+  #cabinet nav h3 { display:none }
+  #cabinet nav div:not(:first-of-type) { grid-template-columns:repeat(3,1fr) }
+}
+@media(max-width:740px) {
+  #cabinet nav { grid-template-columns:4fr 3fr; gap:5px; max-width:410px }
+  #cabinet nav button { min-height:0 }
+  #cabinet nav div:nth-of-type(3) { grid-template-columns:repeat(4,1fr) }
 }
 @media(max-width:840px) {
   body:not(.touch) #cap { top:78px }
@@ -81,8 +82,6 @@
   #arm-effects { padding:5px 0; margin-bottom:10px }
   #arm-effects li { padding-block:3px }
   #arm-lore { margin:8px 0 }
-  #arm-forms button { padding:4px 8px }
   .arm-hint { display:none }
   #cabinet #arm-close { min-height:40px }
-  #cabinet nav button { width:clamp(34px,calc((100vw - 72px)/7),66px) }
 }
