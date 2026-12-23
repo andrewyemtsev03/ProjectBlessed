@@ -1,7 +1,7 @@
 // hero.js: the Penitent. A sculpted body on a real skeleton, blended between recorded moves,
 // with his cloak simulated as cloth, a sword in the right hand and a broken halo behind the hood.
 import * as THREE from 'three';
-import { U } from './style.js';
+import { U, MIST } from './style.js';
 
 export const SIZE = 1.2;
 // One attack, two directions. Times are seconds from the click; c holds the moments of the recorded swing they map to.
@@ -53,17 +53,21 @@ void main(){
   vW=w.xyz;vN=n;vU=uv*uUV;vec4 v=viewMatrix*w;vV=v.xyz;gl_Position=projectionMatrix*v;
 }`;
 export const FRAG = `
+#ifndef HK
+#define HK 1.
+#endif
 precision highp float;precision highp sampler2DShadow;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;
-in vec3 vW,vN,vV;in vec2 vU;in float vG;uniform sampler2D tC,tN,uLM;uniform sampler2DShadow uSh2;uniform mat4 uShM2;uniform vec4 uLMo,uDL[4];uniform vec3 uDC[4],uMoon,uMoonCol,uAmb;uniform float uT,uFlash,uHit,uId,uMet;
+in vec3 vW,vN,vV;in vec2 vU;in float vG;uniform sampler2D tC,tN,uLM;uniform sampler2DShadow uSh2;uniform mat4 uShM2;uniform vec4 uLMo,uDL[4];uniform vec3 uDC[4],uMoon,uMoonCol,uAmb;uniform float uT,uFlash,uHit,uId,uMet,uVP,uFd;${MIST}
 void main(){
-  vec4 t=texture(tC,vU);vec3 nt=texture(tN,vU).rgb;vec3 G=normalize(vN);if(!gl_FrontFacing)G=-G;vec3 W=vW,V=normalize(vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
+  if(uFd>0.){float d=length(cameraPosition-vW);if(d<uFd&&fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584))))>=smoothstep(uFd*.55,uFd,d))discard;}
+  vec4 t=texture(tC,vU);vec3 nt=texture(tN,vU).rgb;vec3 G=normalize(vN);if(!gl_FrontFacing)G=-G;vec3 W=vW,V=normalize(uVP>.5?cameraPosition-W:vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
   vec3 a=dFdx(W),b=dFdy(W);vec2 c=dFdx(vU),d=dFdy(vU);vec3 bp=cross(b,G),ap=cross(G,a),T=bp*c.x+ap*d.x,B=bp*c.y+ap*d.y;float k=1./sqrt(max(max(dot(T,T),dot(B,B)),1e-14));vec2 nm=nt.xy*2.-1.;vec3 N=normalize(G+(T*nm.x-B*nm.y)*k*.9);
   float ro=nt.b;vec3 al=t.rgb;
   vec3 s=(uShM2*vec4(W+G*.03,1.)).xyz*.5+.5;float sh=0.;for(int i=0;i<4;i++)sh+=texture(uSh2,vec3(s.xy+vec2(i&1,i>>1)*.0011-.00055,s.z-.0012));sh*=.25;
   float nl=max(dot(N,uMoon),0.)*sh;vec3 cool=uMoonCol*(nl*.62+smoothstep(.05,.45,nl)*.16)*(1.+uFlash*3.);
   float gl=mix(48.,9.,ro);vec3 sp=uMoonCol*pow(max(dot(N,normalize(uMoon+V)),0.),gl)*sh*(1.-ro*.75)*(.6+uMet)*(1.+uFlash*2.);
   vec4 lm=texture(uLM,(W.xz+G.xz*.5-uLMo.xy)*uLMo.zw);vec3 wc=vec3(0.);
-  if(lm.r>.003){vec3 q=vec3(lm.g/lm.r,lm.a/lm.r-W.y,lm.b/lm.r);vec3 L=normalize(q);float I=lm.r*smoothstep(7.5,.8,abs(q.y));I=I/(1.+I*.32)*(1.+.06*sin(uT*11.)+.05*sin(uT*17.3));float n=clamp(dot(N,L)*.92+.08,0.,1.);float x=I*n;wc=mix(vec3(1.,.42,.15),vec3(1.,.66,.34),smoothstep(.05,.75,x))*(x*1.25+smoothstep(.1,.6,x)*.3);sp+=vec3(1.,.62,.28)*pow(max(dot(N,normalize(L+V)),0.),gl)*I*(1.-ro*.7)*(.6+uMet);}
+  if(lm.r>.003){vec3 q=vec3(lm.g/lm.r,lm.a/lm.r-W.y,lm.b/lm.r);vec3 L=normalize(q);float I=lm.r*HK*smoothstep(7.5,.8,abs(q.y));I=I/(1.+I*.32)*(1.+.06*sin(uT*11.)+.05*sin(uT*17.3));float n=clamp(dot(N,L)*.92+.08,0.,1.);float x=I*n;wc=mix(vec3(1.,.42,.15),vec3(1.,.66,.34),smoothstep(.05,.75,x))*(x*1.25+smoothstep(.1,.6,x)*.3);sp+=vec3(1.,.62,.28)*pow(max(dot(N,normalize(L+V)),0.),gl)*I*(1.-ro*.7)*(.6+uMet);}
   for(int i=0;i<4;i++){if(uDL[i].w<=0.)continue;vec3 q=uDL[i].xyz-W;float e=max(0.,1.-length(q)/uDL[i].w);if(e>0.){e*=e;vec3 L=normalize(q);wc+=uDC[i]*e*(max(dot(N,L),0.)*1.3+.06);}}
   vec3 amb=uAmb*(.62+.38*N.y);vec3 col=al*(amb*1.25+cool+wc)*1.35;
   float rim=pow(1.-max(dot(N,V),0.),3.)*smoothstep(-.2,.7,N.y);sp+=vec3(.20,.26,.27)*rim*(.5+uMet);
@@ -71,15 +75,18 @@ void main(){
   {float l=dot(col+sp*.6,vec3(.3,.55,.15)),h=dot(al,vec3(.33));float st=(floor(l*8.+(h-.3)*1.2+.35))/8.;col*=mix(1.,st/max(l,.02),.42);col*=mix(.42,1.,smoothstep(.012,.085,l));sp*=smoothstep(.05,.25,dot(sp,vec3(.4)));}
   col+=min(sp,vec3(.5));
   float glass=vG*smoothstep(.55,.8,al.r)*smoothstep(.22,.42,al.r-al.b);col=mix(col,al*vec3(1.75,1.5,1.2)*(1.+.08*sin(uT*9.)+.06*sin(uT*23.)),glass);
-  col=mix(col,vec3(.95,.5,.35),uHit*.55);oC=vec4(col,1.);oG=vec4(normalize(mat3(viewMatrix)*mix(G,N,.25)).xy*.5+.5,-vV.z*.01,uId);
+  col=mix(col,vec3(.95,.5,.35),uHit*.55);col=mist(col,W);oC=vec4(col,1.);oG=vec4(normalize(mat3(viewMatrix)*mix(G,N,.25)).xy*.5+.5,-vV.z*.01,uId);
 }`;
 const skinMat = (tex, id, o = {}) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, vertexShader: VERT, fragmentShader: FRAG, defines: { SIZE: SIZE.toFixed(3), CR: D.cloth.R, ...(o.cloth ? { CLOTH: 1 } : {}) }, uniforms: { ...U, uHit: o.hit, tC: { value: D.tex[tex + '_c'] }, tN: { value: D.tex[tex + '_n'] }, uId: { value: id }, uMet: { value: o.met || 0 }, uUV: { value: o.uv || 1 }, uCl: { value: o.cloth || null } } });
+// the same paint for the hands you see from behind your own eyes: always drawn in front of the world
+const handMat = (tex, id, o = {}) => { const m = skinMat(tex, id, o); m.vertexShader = `out vec3 vW,vN,vV;out vec2 vU;out float vG;uniform float uUV;void main(){vec4 w=modelMatrix*vec4(position.xyz*${o.big ? '2.2' : '1.'},1.);vG=0.;vW=w.xyz;vN=mat3(modelMatrix)*normal;vU=uv*uUV;vec4 v=viewMatrix*w;vV=v.xyz;gl_Position=projectionMatrix*v;gl_Position.z=gl_Position.z*.05-gl_Position.w*.94;}`; m.defines = { HK: '.42' }; m.uniforms.uDC = HANDC; return m; };
+export const HANDC = { value: [0, 1, 2, 3].map(() => new THREE.Vector3()) }; // the lantern at his belt is an arm's length from his own hands: they get less of it
 export const depthOf = m => { const d = m.clone(); d.uniforms = m.uniforms; d.fragmentShader = 'precision highp float;out vec4 o;void main(){o=vec4(1.);}'; d.polygonOffset = true; d.polygonOffsetFactor = 1.5; d.polygonOffsetUnits = 3; return d; };
 
 // a second copy of a figure that shows only where the picture hides it: comic hatching over roof and wall
 export function veil(scene, parts, skel, col, tall = 1) {
-  const u = { m: { value: null }, uF: { value: new THREE.Matrix4() }, uAt: { value: new THREE.Vector3() }, uCol: { value: new THREE.Vector3(...col) }, on: [] }; for (const p of [...parts]) { const a = p.userData.a, c = a.clone(); c.uniforms = { ...a.uniforms, m: u.m, uF: u.uF, uAt: u.uAt, uCol: u.uCol }; c.vertexShader = a.vertexShader.replace('void main()', `uniform sampler2D m;uniform mat4 uF;uniform vec3 uAt;flat out float vH;
-      float hid(vec3 p){vec4 c=uF*vec4(p,1.);vec2 S=vec2(textureSize(m,0));vec3 a=floor(texelFetch(m,ivec2((c.xy*.5+.5)*S),0).rgb*255.+.5);float h=(a.r*256.+a.g)/64.-4.;return a.b>50.&&(h-p.y)>.25?1.:0.;}
+  const u = { m: { value: null }, uF: { value: new THREE.Matrix4() }, uAt: { value: new THREE.Vector3() }, uCol: { value: new THREE.Vector3(...col) }, on: [] }; for (const p of [...parts]) { const a = p.userData.a, c = a.clone(); c.uniforms = { ...a.uniforms, m: u.m, uF: u.uF, uAt: u.uAt, uCol: u.uCol }; c.vertexShader = a.vertexShader.replace('void main()', `uniform sampler2D m;uniform mat4 uF;uniform vec4 uFg;uniform vec3 uAt;flat out float vH;
+      float hid(vec3 p){if(uFg.w>.5)return 0.;vec4 c=uF*vec4(p,1.);vec2 S=vec2(textureSize(m,0));vec3 a=floor(texelFetch(m,ivec2((c.xy*.5+.5)*S),0).rgb*255.+.5);float h=(a.r*256.+a.g)/64.-4.;return a.b>50.&&(h-p.y)>.25?1.:0.;}
       void body();void main(){body();vH=hid(uAt+vec3(0.,${(1.95 * tall).toFixed(2)},0.))*.4+hid(uAt+vec3(0.,${(1.3 * tall).toFixed(2)},0.))*.4+hid(uAt+vec3(0.,.7,0.))*.2;}
       void body()`); c.fragmentShader = `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;flat in float vH;uniform vec3 uCol;void main(){float k=smoothstep(.2,.4,vH);if(k<=0.)discard;float l=step(.5,fract((gl_FragCoord.x+gl_FragCoord.y)*.14));oC=vec4(uCol*mix(.2,1.,l)*k,1.);oG=vec4(0.);}`; c.depthFunc = THREE.GreaterDepth; c.depthWrite = false; c.transparent = true; c.blending = THREE.CustomBlending; c.blendEquation = THREE.MaxEquation; c.blendSrc = c.blendDst = THREE.OneFactor;
     let q; if (p.isSkinnedMesh) { q = new THREE.SkinnedMesh(p.geometry, c); q.bindMode = 'detached'; q.bind(skel, new THREE.Matrix4()); scene.add(q); } else { q = new THREE.Mesh(p.geometry, c); q.position.copy(p.position); q.quaternion.copy(p.quaternion); q.scale.copy(p.scale); q.matrixAutoUpdate = p.matrixAutoUpdate; if (!p.matrixAutoUpdate) q.matrix = p.matrix; p.parent.add(q); } q.frustumCulled = false; q.renderOrder = -5; u.on.push(q); }
@@ -88,7 +95,8 @@ export function veil(scene, parts, skel, col, tall = 1) {
 
 export class Hero {
   constructor(scene) {
-    const nb = D.nb; this.hit = { value: 0 }; this.root = new THREE.Group(); this.root.scale.setScalar(SIZE); scene.add(this.root); this.scene = scene; this.t = 0; this.run = 0; this.phase = 0; this.tumble = 0; this.move = null; this.mt = 0; this.key = ''; this.fade = 1; this.fadeT = .1;
+    const nb = D.nb; this.fd = { value: 0 }; this.hit = { value: 0 }; // fd: outside, he fades as your eye moves into his
+    this.root = new THREE.Group(); this.root.scale.setScalar(SIZE); scene.add(this.root); this.scene = scene; this.t = 0; this.run = 0; this.phase = 0; this.tumble = 0; this.move = null; this.mt = 0; this.key = ''; this.fade = 1; this.fadeT = .1;
     this.bones = D.bones.map(b => { const o = new THREE.Bone(); o.name = b.n; o.position.fromArray(b.t); o.quaternion.fromArray(b.q); return o; }); D.bones.forEach((b, i) => (b.p < 0 ? this.root : this.bones[b.p]).add(this.bones[i]));
     const sc = this.root.scale.x; this.root.scale.setScalar(1); this.root.updateMatrixWorld(true); const inv = this.bones.map(b => b.matrixWorld.clone().invert()); this.root.scale.setScalar(sc); this.skel = new THREE.Skeleton(this.bones, inv); this.b = n => this.bones[D.bones.findIndex(b => b.n === n)];
     this.P = { q: new Float32Array(nb * 4), h: new Float32Array(3) }; this.F = { q: new Float32Array(nb * 4), h: new Float32Array(3) }; this.A = { q: new Float32Array(nb * 4), h: new Float32Array(3) }; this.B = { q: new Float32Array(nb * 4), h: new Float32Array(3) };
@@ -97,15 +105,29 @@ export class Hero {
     // sword: grip in the palm, blade out past the thumb
     const hand = this.b('RightHand'), tip = this.b('RightHandMiddle4'); this.root.updateMatrixWorld(true); const hq = hand.getWorldQuaternion(new THREE.Quaternion()), hp = hand.getWorldPosition(new THREE.Vector3()), tp = tip.getWorldPosition(new THREE.Vector3()), fing = tp.clone().sub(hp).normalize(), blade = new THREE.Vector3(0, .1, 1).addScaledVector(fing, .35); blade.normalize(); const flat = new THREE.Vector3().crossVectors(fing, blade).normalize(), wide = new THREE.Vector3().crossVectors(blade, flat).normalize();
     // the model's blade points down -Y, its edge along X
-    const m4 = new THREE.Matrix4().makeBasis(wide, blade.clone().negate(), new THREE.Vector3().crossVectors(wide, blade.clone().negate())), q = new THREE.Quaternion().setFromRotationMatrix(m4); this.sword = new THREE.Group(); this.sword.quaternion.copy(hq.clone().invert().multiply(q)); this.sword.position.copy(tip.position).multiplyScalar(.62); this.sword.scale.setScalar(.70); hand.add(this.sword); const sw = add('sword', skinMat('sword', .85, { met: 1, hit: this.hit }), this.sword, 0); sw.position.y = -1.67;
+    const m4 = new THREE.Matrix4().makeBasis(wide, blade.clone().negate(), new THREE.Vector3().crossVectors(wide, blade.clone().negate())), q = new THREE.Quaternion().setFromRotationMatrix(m4); this.sword = new THREE.Group(); this.sword.quaternion.copy(hq.clone().invert().multiply(q)); this.sword.position.copy(tip.position).multiplyScalar(.62); this.sword.scale.setScalar(.70); hand.add(this.sword); const sw = add('sword', skinMat('sword', .85, { met: 1, hit: this.hit }), this.sword, 0); sw.position.y = -1.67; for (const m of this.parts) m.userData.a.uniforms.uFd = this.fd;
     // where a roof or wall hides him he is still drawn, as gold hatching over the paint
     this.veil = veil(scene, this.parts, this.skel, [1, .72, .34]);
     // the halo: a broken gold ring and its rays, standing behind the hood
-    const gold = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: { uT: U.uT }, vertexShader: 'out vec3 n;out float z;void main(){n=normalize(mat3(modelViewMatrix)*normal);vec4 v=modelViewMatrix*vec4(position,1.);z=-v.z*.01;gl_Position=projectionMatrix*v;}', fragmentShader: 'precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 n;in float z;uniform float uT;void main(){float l=.55+.45*smoothstep(-.4,.7,dot(normalize(n),vec3(-.3,.8,.5)));oC=vec4(vec3(.98,.62,.20)*l*(1.02+.06*sin(uT*3.1)),1.);oG=vec4(n.xy*.5+.5,z,.95);}' }); this.halo = new THREE.Group(); const H = this.b('Head'); const hw = H.getWorldQuaternion(new THREE.Quaternion()); this.halo.quaternion.copy(hw.invert()); this.halo.position.set(0, .13, -.17).applyQuaternion(this.halo.quaternion); H.add(this.halo);
+    const gold = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: { uT: U.uT, uFd: this.fd }, vertexShader: 'out vec3 n;out float z;void main(){n=normalize(mat3(modelViewMatrix)*normal);vec4 v=modelViewMatrix*vec4(position,1.);z=-v.z*.01;gl_Position=projectionMatrix*v;}', fragmentShader: 'precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 n;in float z;uniform float uT,uFd;void main(){if(uFd>0.&&fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584))))>=smoothstep(uFd*.55,uFd,z*100.))discard;float l=.55+.45*smoothstep(-.4,.7,dot(normalize(n),vec3(-.3,.8,.5)));oC=vec4(vec3(.98,.62,.20)*l*(1.02+.06*sin(uT*3.1)),1.);oG=vec4(n.xy*.5+.5,z,.95);}' }); this.halo = new THREE.Group(); const H = this.b('Head'); const hw = H.getWorldQuaternion(new THREE.Quaternion()); this.halo.quaternion.copy(hw.invert()); this.halo.position.set(0, .13, -.17).applyQuaternion(this.halo.quaternion); H.add(this.halo);
     const seg = (a0, a1) => new THREE.TorusGeometry(.225, .0075, 5, 40, a1 - a0).rotateZ(a0); for (const g of [seg(-.95, 2.15), seg(2.42, 4.35), ...[-.75, -.3, .15, .6, 1.05, 1.5, 1.95, 2.55, 3.0, 3.45, 3.9].map((a, i) => { const L = i % 2 ? .055 : .095; return new THREE.ConeGeometry(.011, L, 4).translate(0, .235 + L / 2, 0).rotateZ(a - Math.PI / 2); })]) { const m = new THREE.Mesh(g, gold); m.frustumCulled = false; this.halo.add(m); }
     this.ribbon = new Ribbon(scene); this.carry = [['RightArm', .68], ['RightForeArm', .75], ['RightHand', .8]].map(([n, k]) => [D.bones.findIndex(b => b.n === n), k]); this.lamp = new THREE.Vector3(); this.pose(this.P, 'idle', 0, 1); this.apply(this.P);
   }
   get mat() { return this.parts[0].material; }
+  // a forearm and its hand cut out of him as he stands now, as still shapes in the hand's own space; the right one brings the sword and is closed round it
+  limb(side) {
+    const at = this.b(side + 'Hand').matrixWorld.clone().invert(), who = re => D.bones.map((b, i) => [i, b.n]).filter(([, n]) => n.startsWith(side) && re.test(n)).map(q => q[0]), hd = who(/Hand/), fa = who(/ForeArm/), out = { hand: [], fore: [] }, M = D.bones.map((_, i) => new THREE.Matrix4().multiplyMatrices(this.bones[i].matrixWorld, this.skel.boneInverses[i]).premultiply(at)), v = new THREE.Vector3(), q = new THREE.Vector3(), N3 = new THREE.Matrix3();
+    // the grip, for closing the fingers: h along the handle, u the way the fingers point, w the way the palm looks
+    const h = new THREE.Vector3(0, -1, 0).applyQuaternion(this.sword.quaternion), u = new THREE.Vector3(0, 1, 0); u.addScaledVector(h, -u.dot(h)).normalize(); const w = new THREE.Vector3().crossVectors(u, h); if (w.x < 0) w.negate(); const c = this.sword.position.clone().addScaledVector(w, .010), a0 = -.004, R0 = .034;
+    const curl = (p, n) => { const d = p.clone().sub(c), a = d.dot(u) - a0, s = d.dot(h), r = -d.dot(w); if (a <= 0) return; const t = Math.min(2.75, a / R0), C = Math.cos(t), S = Math.sin(t), over = Math.max(0, a - 2.75 * R0) * .3, rr = Math.max(r, .010) * (1 - .10 * t / 2.75); p.copy(c).addScaledVector(h, s).addScaledVector(u, a0 + rr * S - over * S).addScaledVector(w, -rr * C + over * .5); const nh = n.dot(h), nu = n.dot(u), nw = n.dot(w); n.set(0, 0, 0).addScaledVector(h, nh).addScaledVector(u, nu * C - nw * S).addScaledVector(w, nu * S + nw * C); };
+    for (const [name, tex, uv] of [['body', 'body', 1], ['sleeve', 'sleeve', 4]]) { const G = D.geo[name], P = G.attributes.position, N = G.attributes.normal, T = G.attributes.uv, J = G.attributes.skinIndex, W = G.attributes.skinWeight, n = P.count, of = L => { const k = new Float32Array(n); for (let i = 0; i < n; i++) for (let e = 0; e < 4; e++) if (L.includes(J.array[i * 4 + e])) k[i] += W.array[i * 4 + e] / 255; return k; }, wh = of(hd), wf = of(fa), I = G.index.array;
+      for (const part of ['hand', 'fore']) { const id = new Int32Array(n).fill(-1), pos = [], nor = [], tx = [], ix = [], take = i => { if (id[i] >= 0) return id[i]; v.set(P.getX(i), P.getY(i), P.getZ(i)).multiplyScalar(2.2); const sum = new THREE.Vector3(), nn = new THREE.Vector3(); for (let e = 0; e < 4; e++) { const k = W.array[i * 4 + e] / 255; if (!k) continue; const m = M[J.array[i * 4 + e]]; sum.addScaledVector(q.copy(v).applyMatrix4(m), k); nn.addScaledVector(q.set(N.getX(i), N.getY(i), N.getZ(i)).applyMatrix3(N3.setFromMatrix4(m)), k); } nn.normalize(); if (part === 'hand' && side === 'Right') curl(sum, nn); pos.push(sum.x, sum.y, sum.z); nor.push(nn.x, nn.y, nn.z); tx.push(T.getX(i), T.getY(i)); return id[i] = pos.length / 3 - 1; };
+        for (let i = 0; i < I.length; i += 3) { const t = [I[i], I[i + 1], I[i + 2]]; if (!t.every(k => wh[k] + wf[k] > .5)) continue; const hand = t.reduce((a, k) => a + wh[k] - wf[k], 0) > 0; if (hand === (part === 'hand')) ix.push(...t.map(take)); }
+        if (!ix.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(tx, 2)); g.setIndex(ix); const m = new THREE.Mesh(g, handMat(tex, .94, { hit: this.hit, uv })); m.frustumCulled = false; m.renderOrder = 8; out[part].push(m); } }
+    if (side === 'Right') { const g = new THREE.Group(); g.position.copy(this.sword.position); g.quaternion.copy(this.sword.quaternion); g.scale.setScalar(.70); const m = new THREE.Mesh(D.geo.sword, handMat('sword', .97, { hit: this.hit, met: 1, big: 1 })); m.position.y = -1.67; m.frustumCulled = false; m.renderOrder = 8; g.add(m); out.hand.push(g); } return out;
+  }
+  // seen from inside: his body only casts a shadow
+  ghost(on) { if (this.gone === on) return; this.gone = on; for (const m of this.parts) on ? m.layers.disable(0) : m.layers.enable(0); this.halo.visible = !on; for (const m of this.veil.on) m.visible = !on; this.ribbon.m.layers.set(on ? 5 : 0); }
   shadow(on) { for (const m of this.parts) m.material = on ? m.userData.b : m.userData.a; }
   // reads one moment of a clip into p
   pose(p, clip, t, loop) { const c = D.clips[clip], n = c.f - (loop ? 1 : 0); let x = t * 30; x = loop ? ((x % n) + n) % n : Math.max(0, Math.min(c.f - 1.001, x)); const i = x | 0, j = loop ? (i + 1) % n : i + 1, k = x - i, W = D.nb * 4, a = i * W, b = j * W, Q = c.Q; for (let o = 0; o < W; o += 4) { const s = Q[a + o] * Q[b + o] + Q[a + o + 1] * Q[b + o + 1] + Q[a + o + 2] * Q[b + o + 2] + Q[a + o + 3] * Q[b + o + 3] < 0 ? -1 : 1; for (let e = 0; e < 4; e++) p.q[o + e] = Q[a + o + e] + (Q[b + o + e] * s - Q[a + o + e]) * k; } for (let e = 0; e < 3; e++) p.h[e] = c.h[i * 3 + e] + (c.h[j * 3 + e] - c.h[i * 3 + e]) * k; return p; }
@@ -160,7 +182,7 @@ export class Hero {
 
 // The cut hanging in the air: a band between two points on the blade, thinning toward the tip as it fades.
 const RB = 64, LIFE = .15, EYE = new THREE.Vector3(Math.SQRT1_2 * Math.cos(.76), Math.sin(.76), Math.SQRT1_2 * Math.cos(.76));
-class Ribbon {
+export class Ribbon {
   constructor(scene) {
     this.s = []; this.n = 0; const g = this.g = new THREE.BufferGeometry(), ix = []; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(RB * 6), 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('aV', new THREE.BufferAttribute(new Float32Array(RB * 6), 3).setUsage(THREE.DynamicDrawUsage)); for (let i = 0; i < RB - 1; i++) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); g.setIndex(ix);
     this.m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexShader: 'in vec3 aV;out vec3 v;void main(){v=aV;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}', fragmentShader: `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 v;

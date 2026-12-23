@@ -3,7 +3,7 @@ import * as THREE from 'three';
 const $ = i => document.getElementById(i);
 export class UI {
   constructor(cam) { this.cam = cam; this.pops = []; this.bars = new Map(); this.capT = 0; this.zone = null; this.seen = {}; this.v = new THREE.Vector3(); }
-  project(x, y, z) { const v = this.v.set(x, y, z).project(this.cam); return [(v.x * .5 + .5) * innerWidth, (.5 - v.y * .5) * innerHeight, v.z < 1]; }
+  project(x, y, z) { const v = this.v.set(x, y, z), M = this.cam.projectionMatrix.elements; v.applyMatrix4(this.cam.matrixWorldInverse); if (M[11] && M[11] * v.z + M[15] <= .02) return [-9999, -9999, false]; v.applyMatrix4(this.cam.projectionMatrix); return [(v.x * .5 + .5) * innerWidth, (.5 - v.y * .5) * innerHeight, v.z < 1]; }
   pop(x, y, z, text, cls, life, rise) { if (this.pops.length > 40) this.pops.shift().e.remove(); const e = document.createElement('span'); e.className = cls; e.textContent = text; $('pops').append(e); this.pops.push({ e, x, y, z, t: 0, life, rise, dx: (Math.random() - .5) * 60, r: (Math.random() - .5) * 16 }); }
   damage(x, y, z, n, crit, cls = '') { this.pop(x, y, z, n, (crit ? 'crit ' : '') + cls, crit ? 1.1 : .75, crit ? 74 : 58); }
   caption(z, hold = 0) { if (!hold && this.hold > 0) return; this.hold = hold; $('cap').querySelector('h2').textContent = z.n; $('cap').querySelector('p').textContent = z.d; $('cap').classList.add('on'); this.capT = 5.5; }

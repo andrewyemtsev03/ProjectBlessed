@@ -18,10 +18,16 @@ export const U = {
   uLM: { value: blank }, uLMo: { value: new THREE.Vector4(0, 0, 1, 1) },
   uDL: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, -99, 0, .01)) }, uDC: { value: [0, 1, 2, 3].map(() => v3(0, 0, 0)) },
   uCut: { value: new THREE.Vector4(0, 0, 0, 0) }, uFog: { value: v3(46, 120, .9) }, uFogCol: { value: new THREE.Color(PAL.fogNight) },
+  // outside the walls: 1 when the eye is a man's eye; the mist (strength, thickness, how fast it thins with height), its colour, and its colour toward the moon
+  uVP: { value: 0 }, uFd: { value: 0 }, uFg: { value: new THREE.Vector4(0, .0165, .05, 0) }, uFc: { value: v3(.088, .128, .124) }, uFm: { value: v3(.205, .285, .262) }, uMd: { value: v3(-.90, .40, .30).normalize() },
   uRes: { value: new THREE.Vector2(1, 1) }, uRefl: { value: blank }, uMirror: { value: 0 }, uRain: { value: 1 },
 };
 
-const NOISE = `
+export const MIST = `uniform vec4 uFg;uniform vec3 uFc,uFm,uMd;
+vec3 haze(vec3 d){float m=max(dot(normalize(vec3(d.x,0.,d.z)+1e-5),normalize(vec3(uMd.x,0.,uMd.z))),0.);return mix(uFc,uFm,m*m*m*.85);}
+vec3 mist(vec3 c,vec3 W){if(uFg.x<=0.)return c;vec3 d=W-cameraPosition;float L=length(d),h=exp(-max(W.y-1.,0.)*uFg.z);return mix(c,haze(d),(1.-exp(-pow(L*uFg.y,1.35)*mix(.30,1.,h)))*uFg.x);}`;
+
+export const NOISE = `
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){return vn(p)*.55+vn(p*2.13+7.)*.3+vn(p*4.31+3.)*.15;}`;
