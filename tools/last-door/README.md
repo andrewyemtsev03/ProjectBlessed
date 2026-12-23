@@ -10,6 +10,8 @@ The viewer uses the game's Three.js modules with a local Three.js r160 GLTFLoade
 
 ## In the game
 
-`game/js/door.js` is the enemy. It loads `door.json` and the small `t*.webp` textures, not the GLB. After changing the GLB, run `python3 tools/last-door/pack.py` from the repository root. `python3 tools/last-door/sounds.py` makes the hinge and fire sounds. `python3 tools/tests/door.py` plays the fight against port 8123.
+`game/js/door.js` is the enemy. It loads `door.json` and the small `t*.webp` textures, not the GLB. After changing the GLB, run `python3 tools/last-door/pack.py` from the repository root. `python3 tools/last-door/sounds.py` makes his sounds. `python3 tools/tests/door.py` plays the fight against port 8123.
 
 He stands at the sealed gate above the Cathedral Steps (`DOORS` in `js/scene.js`) and sleeps until struck. Unlike the preview's proposal he can turn and walk a few steps, but he stays within 5 m of home.
+
+The sounds are cut from real recordings (Kenney, CC0, kept in `src/`) by `sounds.py`. It needs ffmpeg.
