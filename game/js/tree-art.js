@@ -1,74 +1,54 @@
-// Art for the two non-cathedral trees. World codes are independent of palette.
+// A low contrast field for each world. There are no textures behind the graph.
 export const MODE = { dark: 0, retro: 1, ink: 2 };
-export const landscape = `
+export const board = `
 in vec2 w;
 uniform vec3 uModes;
 uniform float uThird;
-uniform sampler2D uRetro, uInk;
-float stripe(float x,float width){return 1.-smoothstep(width,width+max(1.,.9/uS),abs(x));}
 void main(){
-  float r=length(w), angle=atan(w.y,w.x);
-  int band=min(2,int(r/uThird));
-  float mode=uModes[band];
-  bool solo=uModes.x==uModes.y;
-  float outer=float(band+1)*uThird+(band==2?54.:0.);
-  if(mode==0. || r>outer) discard;
-  float radius=solo ? uThird*3.+54. : outer;
-  vec2 uv=.5+.5*w/radius;
-  float rim=solo ? radius-r : min(outer-r,r-float(band)*uThird);
-  vec3 c;
-  if(mode==1.){
-    c=texture(uRetro,uv).rgb;
-    c=mix(c,vec3(.015,.02,.115),.35+.18*uZ);
-    c*=1.-.09*uZ*step(.5,fract(w.y/7.));
-    // Twin phosphor traces, intermittent edge ticks and a bevel.
-    c=mix(c,vec3(.02,.02,.12),1.-smoothstep(8.,29.,rim));
-    c=mix(c,vec3(.98,.17,.72),stripe(rim-4.,2.5));
-    c=mix(c,vec3(.17,.89,1.),max(stripe(rim-13.,1.5),stripe(rim-24.,4.)*step(.70,fract(angle*57.29578/3.))));
-  }else{
-    c=texture(uInk,uv).rgb;
-    c=mix(c,vec3(1.,.915,.765),.23+.19*uZ);
-    // Feathered brushwork on the rim of the print.
-    float brush=sin(53.*angle)*2.+sin(119.*angle)*1.4+sin(417.*angle)*1.2;
-    c=mix(c,vec3(.105,.08,.09),max(stripe(rim-5.+brush,5.),stripe(rim-15.-brush,1.2)));
-    c=mix(c,vec3(.69,.1,.06),stripe(rim-22.+brush*.7,1.5));
-  }
-  o=vec4(c,1.);
+  float r=length(w), outer=uThird*3.+52.;
+  if(r>outer)discard;
+  float mode=uModes[min(2,int(r/uThird))];
+  vec3 base=mode==1.?vec3(.027,.065,.11):mode==2.?vec3(.10,.062,.082):vec3(.093,.073,.053);
+  float edge=outer-r;
+  if(uModes.x!=uModes.y)edge=min(edge,min(abs(r-uThird),abs(r-2.*uThird)));
+  float rim=1.-smoothstep(0.,max(2.,1.2/uS),edge);
+  o=vec4(base+vec3(.13)*rim,1.);
 }`;
 
 export const marks = `
   if(A.w==1.){
-    // Chunky stepped housings and a pixel-sampled icon.
+    // Square arcade sockets, clipped corners and a pixel-sampled symbol.
     vec2 q=abs(v);
-    float side=max(q.x,q.y), size=R*(t>2.2?1.17:1.);
-    d=max(side,(q.x+q.y)*.62);
-    vec3 neon=t>2.2?vec3(1.,.28,.68):t>1.5?vec3(1.,.83,.22):vec3(.24,.93,1.);
+    float size=R*(t>2.2?1.12:1.);
+    d=max(max(q.x,q.y),(q.x+q.y)*.61);
+    vec3 neon=t>2.2?vec3(1.,.33,.73):t>1.5?vec3(1.,.86,.24):vec3(.22,.92,1.);
     if(t>2.2&&t<2.5) d=(q.x+q.y)*.77;
-    lay(vec3(.015,.015,.11),DISC(size+4.));
+    lay(vec3(.01,.03,.07),DISC(size+max(3.,.7*px)));
     lay(own>.5?vec3(1.):neon,DISC(size));
-    if(own<.5)lay(mix(vec3(.04,.055,.21),neon,far*(t>1.5?.65:.18)),DISC(size-max(3.,px*1.12)));
+    if(own<.5)lay(mix(vec3(.025,.085,.15),neon,far*(t>1.5?.72:.25)),DISC(size-max(3.5,px*1.12)));
     if(t>2.5)lay(neon,RING(size+8.,4.,1.));
-    if(t>.5)lay(own>.5?vec3(.04,.05,.16):vec3(.93,1.,1.),ico(H.a,(floor(v/R*9.)+.5)/7.)*smoothstep(.09,.32,uS));
-    else if(own<.5)lay(neon,DISC(size*.32));
-    if(own>.5)lay(vec3(1.,.32,.86),RING(size+6.,3.,1.1));
+    if(t>.5)lay(own>.5?vec3(.04,.05,.16):vec3(.93,1.,1.),ico(H.a,(floor(v/R*10.)+.5)/7.8)*smoothstep(4.,9.,R*uS));
+    else if(own<.5)lay(neon,DISC(size*.34));
     d=length(v);
   }else if(A.w==2.){
-    // Woodblock blossoms, red seal diamonds and uneven sumi outlines.
+    // Brush-edged petals and vermilion seals on a dark ground.
     float a=atan(v.y,v.x), norm=length(v);
-    float brush=.036*sin(5.*a)+.03*sin(9.*a)+.018*cos(17.*a);
+    float brush=.035*sin(5.*a)+.025*sin(9.*a)+.017*cos(17.*a);
     bool seal=t>2.2&&t<2.5;
     float scale=t>2.5?1.24:1.;
-    d=seal?(abs(v.x)+abs(v.y))*.73:norm*(1.+brush-(t>1.5?.13*cos(5.*a+1.57):0.))/scale;
-    vec3 red=vec3(.77,.09,.055), black=vec3(.09,.065,.075), paper=vec3(1.,.916,.76);
-    lay(paper,DISC(R+5.));
-    lay(black,DISC(R+1.+far*1.8));
-    lay(own>.5||t>2.2?red:paper,DISC(R-max(2.,.74*px)));
-    if(t>1.5&&!seal)lay(red,RING(R*.8,2.5,.6));
-    if(t>.5)lay(own>.5||t>2.2?paper:black,ico(H.a,v/(R*.69))*smoothstep(.08,.26,uS));
-    else lay(own>.5?paper:red,DISC(R*.39));
-    if(own>.5)lay(red,RING(R+7.,4.,1.2));
+    d=seal?(abs(v.x)+abs(v.y))*.73:norm*(1.+brush-(t>1.5?.15*cos(5.*a+1.57):0.))/scale;
+    vec3 red=vec3(.88,.19,.12), black=vec3(.12,.055,.075), paper=vec3(1.,.9,.77);
+    vec3 petal=t>1.5?vec3(1.,.52,.48):vec3(1.,.76,.69);
+    lay(black,DISC(R+max(4.,.7*px)));
+    lay(own>.5||t>2.2?paper:petal,DISC(R+1.));
+    vec3 fill=t>2.2?red:mix(black,petal,far*(t>1.5?.78:.28));
+    lay(own>.5?paper:fill,DISC(R-max(2.,.87*px)));
+    if(t>1.5&&!seal)lay(red,RING(R*.81,2.5,.65));
+    if(t>.5)lay(own>.5?black:paper,ico(H.a,v/(R*.72))*smoothstep(4.,9.,R*uS));
+    else lay(own>.5?red:paper,DISC(R*.39));
     d=norm;
   }else`;
+
 
 // Artwork for the focal point and the six outer path labels is cached per world.
 export function emblems(id, paths) {

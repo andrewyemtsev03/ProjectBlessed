@@ -9,15 +9,13 @@ export { parse } from './tree-worlds.js';
 const img = u => new Promise((y, n) => { const i = new Image(); i.onload = () => y(i); i.onerror = n; i.src = u; });
 
 export class Tree {
-  constructor(game, snd, ui) { this.g = game; this.snd = snd; this.ui = ui; this.open = false; this.ready = null; this.bonus = 0; this.has = new Set([0]); this.want = [0]; this.s = .14; this.x = this.y = 0; this.hov = -1; this.lit = []; this.anim = new Map(); this.found = new Set(); this.ptr = new Map(); this.ver = 0; this.soft = 1; }
+  constructor(game, snd, ui) { this.g = game; this.snd = snd; this.ui = ui; this.open = false; this.ready = null; this.bonus = 0; this.has = new Set([0]); this.want = [0]; this.s = .14; this.x = this.y = 0; this.hov = -1; this.anim = new Map(); this.found = new Set(); this.ptr = new Map(); this.ver = 0; this.soft = 1; }
   // the numbers alone are needed as soon as the game starts; the pictures only when the window is first opened
   load(saved = this.savedRun) {
     return this.ready ||= (async () => {
       const r = await fetch('tree/tree.json'), d = this.d = await r.json();
       this.trees = buildTrees(d); this.e = d.e; this.adj = d.n.map(() => []);
       d.e.forEach(([a, b], i) => { this.adj[a].push([b, i]); this.adj[b].push([a, i]); });
-      this.pn = d.p.map(() => 0);
-      for (const a of d.n) if (a[5] >= 0) this.pn[a[5]]++;
       const run = this.pendingRun ?? saved;
       this.pendingRun = null;
       this.configure(Number.isInteger(run?.seed) ? run.seed : rollSeed(), run?.order);
@@ -38,7 +36,7 @@ export class Tree {
     this.has = new Set([0]); this.want = [0]; this.bonus = 0;
     if (!this.d) { this.pendingRun = { seed, order: rings }; return; }
     this.configure(seed, rings);
-    this.been = false; this.fl = null; this.zs = 0; this.hov = -1; this.anim.clear(); this.lit = [];
+    this.been = false; this.fl = null; this.zs = 0; this.hov = -1; this.anim.clear();
     this.found.clear(); $('t-find').value = ''; $('t-hits').textContent = '';
     this.settle(); this.tip(); this.wake();
   }
@@ -52,8 +50,8 @@ export class Tree {
     const { sum, keys } = bonuses(this.n, this.has, this.activeWorld);
     this.sum = sum; this.keys = keys; if (!this.solo) this.g.P.apply(sum, keys);
   }
-  look() { return this.arts ||= (async () => { const [ic, he, retro, ink] = await Promise.all([img('tree/icons.webp'), img('tree/hero.webp'), img('tree/retro.webp'), img('tree/ink.webp'), document.fonts?.load('800 40px Gotisch').catch(() => {})]); this.hero = he; const mk = (w, h, f) => { const k = document.createElement('canvas'); k.width = w; k.height = h; f(k.getContext('2d')); return k; }, heart = mk(1536, 1536, c => { c.translate(768, 768); c.scale(768 / 335, 768 / 335); this.heart(c); this.ring(c); }), names = mk(1024, 1536, c => { c.font = '800 200px Gotisch,serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; REGION.forEach((w, r) => { c.fillStyle = rgb(HUE[r], 1.05); c.fillText(w, 512, r * 256 + 128); }); });
-    const g = new Glass($('tc'), this); g.build(ic, heart, names, this.grain(), HUE, { retro, ink }); this.pane = g; })(); }
+  look() { return this.arts ||= (async () => { const [ic, he] = await Promise.all([img('tree/icons.webp'), img('tree/hero.webp'), document.fonts?.load('800 40px Gotisch').catch(() => {})]); this.hero = he; const mk = (w, h, f) => { const k = document.createElement('canvas'); k.width = w; k.height = h; f(k.getContext('2d')); return k; }, heart = mk(1536, 1536, c => { c.translate(768, 768); c.scale(768 / 335, 768 / 335); this.heart(c); this.ring(c); }), names = mk(1024, 1536, c => { c.font = '800 200px Gotisch,serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; REGION.forEach((w, r) => { c.fillStyle = rgb(HUE[r], 1.05); c.fillText(w, 512, r * 256 + 128); }); });
+    const g = new Glass($('tc'), this); g.build(ic, heart, names, HUE); this.pane = g; })(); }
 
   /* ---- what is owned ---- */
   total() { if (this.solo) return 150 + this.bonus; return 3 * (this.g.level - 1) + this.bonus; }
@@ -63,7 +61,7 @@ export class Tree {
   // how far everything is from what you own
   settle() {
     const D = this.dist = new Int16Array(this.n.length).fill(-1), F = this.from = new Int32Array(this.n.length).fill(-1), q = [...this.has]; for (const i of q) D[i] = 0; for (let h = 0; h < q.length; h++) for (const [b] of this.adj[q[h]]) if (D[b] < 0) { D[b] = D[q[h]] + 1; F[b] = q[h]; q.push(b); }
-    this.applyBonuses(); const L = this.goal = this.d.p.map(() => 0); for (const i of this.has) if (this.n[i].p >= 0) L[this.n[i].p]++; for (let i = 0; i < L.length; i++) L[i] = L[i] / this.pn[i]; if (!this.lit.length) this.lit = [...L]; this.ver++; this.sheet(); if (!this.solo) this.onChange?.();
+    this.applyBonuses(); this.ver++; this.sheet(); if (!this.solo) this.onChange?.();
   }
   path(i) { const o = []; while (i >= 0 && !this.has.has(i)) { o.unshift(i); i = this.from[i]; } return o; }
   hang(i) { const s = new Set(this.has); s.delete(i); const r = this.reach(s); return [...this.has].filter(q => !r.has(q)); } // what falls with it
@@ -74,16 +72,13 @@ export class Tree {
   }
   clear() { this.has = new Set([0]); this.anim.clear(); this.settle(); this.wake(); }
 
-  // grain of old glass and of cut stone
-  grain() { const mk = (f, n = 256) => { const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), d = x.createImageData(n, n); for (let i = 0; i < n * n; i++) { const v = f(i % n, i / n | 0); d.data.set([v, v, v, 255], i * 4); } x.putImageData(d, 0, 0); return c; }, V = Array.from({ length: 4 }, () => Float32Array.from({ length: 4096 }, Math.random)), vn = (x, y, w, t) => { const i = x | 0, j = y | 0, f = x - i, g = y - j, s = f * f * (3 - 2 * f), q = g * g * (3 - 2 * g), h = (a, b) => V[t][(b % w) * w + a % w]; return (h(i, j) * (1 - s) + h(i + 1, j) * s) * (1 - q) + (h(i, j + 1) * (1 - s) + h(i + 1, j + 1) * s) * q; }; return mk((x, y) => 128 + (vn(x / 32, y / 8, 32, 0) - .5) * 110 + (vn(x / 8, y / 4, 64, 1) - .5) * 70 + (Math.random() - .5) * 34); }
-
   /* ---- drawing ---- */
   size() {
     const overview = this.min && Math.abs(this.s - this.min) < .001;
     if (innerWidth < 900 && this.W >= 900) {
       $('t-box').hidden = true; $('t-sum').setAttribute('aria-expanded', false);
     }
-    const d = Math.min(2, devicePixelRatio || 1); this.W = innerWidth; this.H = innerHeight; this.dpr = d; this.res = 1; this.pane.size(this.W, this.H, d); this.min = Math.min(this.W, this.H) / 7100;
+    const d = Math.min(2, devicePixelRatio || 1); this.W = innerWidth; this.H = innerHeight; this.dpr = d; this.res = 1; this.pane.size(this.W, this.H, d); this.min = Math.min(this.W, this.H) / 6700;
     if (overview) this.s = this.min;
     this.wake();
   }
@@ -97,7 +92,6 @@ export class Tree {
   draw(now = performance.now()) {
     const g = this.pane, dt = Math.min(.05, (now - (this.last || now)) / 1000); this.last = now; let busy = false; const key = `${this.hov}|${this.has.size}|${this.points}|${this.found.size}|${this.ver}`; if (key !== this.was || this.anim.size) { this.was = key; if (this.mark(now)) { busy = true; } else if (this.anim.size) busy = true; }
     if (this.zs && Math.abs(Math.log(this.zs / this.s)) > .002) { const s = this.s * (this.zs / this.s) ** (1 - Math.exp(-(dt || .016) * 17)); this.hold(s, ...this.zp); busy = true; } else if (this.zs) { this.hold(this.zs, ...this.zp); this.zs = 0; }
-    let ch = false; for (let i = 0; i < this.goal.length; i++) { const a = this.lit[i], b = this.goal[i]; if (a !== b) { this.lit[i] = Math.abs(a - b) < .004 ? b : a + (b - a) * (1 - Math.exp(-(dt || .016) * 7)); ch = true; } if (g.lit[i] !== this.lit[i]) { g.lit[i] = this.lit[i]; g.litT.needsUpdate = true; } } if (ch) busy = true;
     this.pace(now, busy); g.draw(this.x, this.y, this.s); if (busy) this.wake(); else this.last = 0;
   }
   // a slow machine gets a softer picture while things move, and the sharp one as soon as they stop
@@ -109,7 +103,7 @@ export class Tree {
   ring(c) { c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 46px Gotisch,serif'; REGION.forEach((w, r) => { const f = r > 1 && r < 5, R = f ? 279 : 273, W = [...w].map(q => c.measureText(q).width), L = W.reduce((a, b) => a + b, 0); let u = -L / 2; [...w].forEach((q, i) => { const a = r * 60 * Math.PI / 180 + (f ? -1 : 1) * (u + W[i] / 2) / R; u += W[i]; c.save(); c.translate(Math.sin(a) * R, -Math.cos(a) * R); c.rotate(a + (f ? Math.PI : 0)); c.fillStyle = '#050303'; c.fillText(q, 2, 3); c.fillStyle = rgb(HUE[r].map(v => v * .8 + 46), 1); c.fillText(q, 0, 0); c.restore(); }); }); }
   heart(c) { const R = 205, g = c.createRadialGradient(0, -20, 10, 0, 0, R); g.addColorStop(0, '#ffcf74'); g.addColorStop(.42, '#b9582a'); g.addColorStop(1, '#2a0f0c'); c.fillStyle = '#050303'; c.beginPath(); c.arc(0, 0, R + 34, 0, TAU); c.fill(); c.save(); c.beginPath(); c.arc(0, 0, R, 0, TAU); c.clip(); c.fillStyle = g; c.fillRect(-R, -R, R * 2, R * 2); for (let i = 0; i < 24; i++) { const a = i / 24 * TAU, b = (i + .5) / 24 * TAU; c.beginPath(); c.moveTo(Math.sin(a) * 40, -Math.cos(a) * 40 - 20); c.lineTo(Math.sin(a) * 320, -Math.cos(a) * 320); c.lineTo(Math.sin(b) * 320, -Math.cos(b) * 320); c.closePath(); c.fillStyle = i % 2 ? '#1c0a08b0' : '#7a1f1490'; c.fill(); c.strokeStyle = '#0a0504'; c.lineWidth = 3; c.stroke(); } const h = 392, w = h * this.hero.width / this.hero.height; c.drawImage(this.hero, -w * .66, -h * .50, w, h); c.restore(); c.strokeStyle = '#6d5332'; c.lineWidth = 9; c.beginPath(); c.arc(0, 0, R + 24, 0, TAU); c.stroke(); c.strokeStyle = '#ffb648'; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, R + 4, 0, TAU); c.stroke(); c.fillStyle = '#d3a458'; for (let i = 0; i < 24; i++) { const a = i / 24 * TAU, r0 = R + 26, r1 = i % 4 ? R + 48 : R + 66, d = .026; c.beginPath(); c.moveTo(Math.sin(a - d) * r0, -Math.cos(a - d) * r0); c.lineTo(Math.sin(a) * r1, -Math.cos(a) * r1); c.lineTo(Math.sin(a + d) * r0, -Math.cos(a + d) * r0); c.fill(); } }
 
-// A full tree is an independent practice build. Only the mixed build
+  // A full tree is an independent practice build. Only the mixed build
   // writes to combat, the save file and the HUD.
   get order() { return this.solo ? Array(3).fill(this.solo) : this.run.order; }
   get activeWorld() { return this.solo || this.world; }
@@ -129,7 +123,7 @@ export class Tree {
   }
   refreshLayout() {
     this.n = this.solo ? this.trees[this.solo].nodes : weave(this.d, this.run.order, this.trees).nodes;
-    this.hov = -1; this.tsig = ''; this.anim.clear(); this.lit = []; this.fl = null;
+    this.hov = -1; this.tsig = ''; this.anim.clear(); this.fl = null;
     this.x = this.y = this.zs = 0; this.s = this.min || this.s;
     this.pane?.recolor(); this.legend(); this.settle(); this.tip();
     this.find($('t-find').value); this.wake();
@@ -235,5 +229,5 @@ export class Tree {
     addEventListener('keydown', e => { if (!this.open || e.target.tagName === 'SELECT') return; if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); e.stopPropagation(); this.hide(); return; } const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], KeyA: [-1, 0], KeyD: [1, 0], KeyW: [0, -1], KeyS: [0, 1] }[e.code]; if (m) { e.preventDefault(); this.x += m[0] * 90 / this.s; this.y += m[1] * 90 / this.s; this.keep(); this.wake(); } if (e.key === '+' || e.key === '=') this.zoom(1.25); if (e.key === '-') this.zoom(.8); }, true);
   }
   async show() { if (this.open) return; this.open = true; $('tree').hidden = false; document.body.classList.add('glass'); this.snd.book(); $('t-wait').hidden = !!this.pane; try { await this.load(); await this.look(); } catch { this.say('The tree could not load. Close it and try again.'); this.arts = null; return; } $('t-wait').hidden = true; if (!this.open) return; this.size(); if (!this.been) { this.been = true; this.x = this.y = 0; this.s = this.min; this.s0 = this.s; } if (innerWidth < 900) { $('t-box').hidden = true; $('t-sum').setAttribute('aria-expanded', false); } this.sheet(); this.was = ''; this.draw(); $('t-close').focus({ preventScroll: true }); }
-  hide() { if (!this.open) return; if (this.solo) this.viewTree(null); this.open = false; this.fl = null; this.hov = -1; this.zs = 0; this.ptr.clear(); this.lit = [...(this.goal || [])]; this.anim.clear(); $('tt').hidden = true; $('tree').hidden = true; document.body.classList.remove('glass'); this.snd.book(); this.onClose?.(); }
+  hide() { if (!this.open) return; if (this.solo) this.viewTree(null); this.open = false; this.fl = null; this.hov = -1; this.zs = 0; this.ptr.clear(); this.anim.clear(); $('tt').hidden = true; $('tree').hidden = true; document.body.classList.remove('glass'); this.snd.book(); this.onClose?.(); }
 }

@@ -26,6 +26,6 @@ game.tree.setWorld('retro');
 
 `game/tree/tree.json` owns positions, edges, base stat values and the original Dark Fantasy clusters. In `game/js/tree-worlds.js`, `buildTrees` constructs three complete catalogues. Each school defines its own minor stat cycles, major rewards and capstones. The 18 stable world-specific positions have independent skills in each catalogue. `weave` selects the source node from the catalogue assigned to its third of the radius. Keep these IDs in place if editing the graph.
 
-`game/js/tree-art.js` defines the hand-drawn emblems, labels, shader backgrounds and node shapes. `game/tree/retro.webp` and `game/tree/ink.webp` are the original arcade and woodblock landscapes. Only the Dark Fantasy band shows the rose window underneath.
+`game/js/tree-art.js` defines the centre emblems, labels, flat ring colours and node shapes. Keep the areas behind paths quiet. Retro uses clipped neon squares, Dark Fantasy uses gold medallions and stars, and Japanese uses blossoms and vermilion seals. Purchased paths have a bright core and purchased nodes get a second outline across all three styles.
 
 Run `node --test tools/tests/tree-worlds.mjs` from the repository root. With the game served on port 8123, run `python tools/tests/treeorders.py` to check order swaps, practice isolation, reload and respawn. Set `CHROME_PATH` if needed. The existing browser tests in `tools/tests/treetest.py` and `tools/tests/treeui.py` exercise rendering and input.

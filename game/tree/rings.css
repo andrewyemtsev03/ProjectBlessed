@@ -12,10 +12,13 @@
 #t-rings .visit{font:16px Georgia,serif;color:var(--hue);min-width:32px;padding:0;background:none;border:none}
 #t-rings .visit:hover{background:#3a2a27}
 #t-rings p{color:#cbbfaa;font-size:15px;line-height:1.2;margin:6px 0}
-#t-rings .book{width:100%;display:flex;flex-direction:column;justify-content:center;position:relative;align-items:start;margin:0 0 6px;text-align:left;min-height:55px;padding:6px 10px;background-color:#151117;background-image:linear-gradient(90deg,#121013 27%,transparent 100%),var(--bg);background-size:cover;background-position:50% 33%;border:1px solid #50433b;line-height:1;color:var(--hue);text-shadow:0 1px 4px black}
-#t-rings .book[data-id=retro]{--bg:url('retro.webp');font:900 17px/1.1 'Courier New',monospace;text-transform:uppercase;letter-spacing:1px}
-#t-rings .book[data-id=ink]{--bg:url('ink.webp');font:italic bold 18px/1.1 Georgia,serif}
-#t-rings .book[data-id=dark]{--bg:url('hero.webp');background-position:50% 29%;font:600 21px/1.1 Gotisch,serif}
+#t-rings .book{width:100%;display:flex;flex-direction:column;justify-content:center;position:relative;align-items:start;margin:0 0 6px;text-align:left;min-height:55px;padding:6px 10px;background:#151419;border:1px solid #50433b;line-height:1;color:var(--hue);text-shadow:0 1px 4px black}
+#t-rings .book[data-id=retro]{font:900 17px/1.1 'Courier New',monospace;text-transform:uppercase;letter-spacing:1px}
+#t-rings .book[data-id=ink]{font:italic bold 18px/1.1 Georgia,serif}
+#t-rings .book[data-id=dark]{font:600 21px/1.1 Gotisch,serif}
+#t-rings .book::after{content:'';position:absolute;right:18px;width:16px;height:16px;border:2px solid var(--hue);box-shadow:inset 0 0 0 4px #151419;background:var(--hue)}
+#t-rings .book[data-id=dark]::after{border-radius:50%;outline:1px solid var(--hue);outline-offset:3px}
+#t-rings .book[data-id=ink]::after{transform:rotate(45deg);border-radius:30% 4%}
 #t-rings .book small{font:500 15px/1.15 Grenze,serif;letter-spacing:0;text-transform:none;color:#fff4e1}
 #t-rings .book[aria-pressed=true],#t-rings .book:hover{border-color:var(--hue)}
 #t-rings .back{border:none;background:none;color:#ffe3aa;font-size:16px;padding:0}
