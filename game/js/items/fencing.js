@@ -7,9 +7,9 @@ const sequence = [
   { stage:3, dir:1, wind:.105, hit:.204, dodge:.248, again:.455, end:.565, travel:1.92, reach:2.68, width:.42, power:2 }
 ];
 const reap = [
-  { stage:1, dir:1, wind:.09, hit:.185, dodge:.245, again:.375, end:.59, travel:.91, reach:2.59, arc:1.52, power:1.22 },
-  { stage:2, dir:-1, wind:.079, hit:.175, dodge:.24, again:.36, end:.59, travel:.64, reach:2.63, arc:1.67, power:1.38 },
-  { stage:3, dir:1, wind:.13, hit:.288, dodge:.405, again:.61, end:.81, travel:1.08, reach:2.95, arc:Math.PI, power:2.4 }
+  { stage:1, dir:1, wind:.113, hit:.213, dodge:.265, again:.365, end:.665, travel:1.04, reach:2.1, arc:1.52, power:1.22 },
+  { stage:2, dir:-1, wind:.072, hit:.182, dodge:.248, again:.352, end:.66, travel:.64, reach:2.14, arc:1.67, power:1.38 },
+  { stage:3, dir:1, wind:.148, hit:.322, dodge:.428, again:.659, end:.93, travel:1.08, reach:2.32, arc:Math.PI, power:2.4 }
 ];
 const smooth = t => { t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
 const {sin,cos,hypot}=Math;
@@ -30,7 +30,7 @@ export function beginCombo(g,input) {
   }
   if(!Number.isFinite(gap))g.turn=angle;
   // Leave room for the blade at close range. A miss takes a shorter step.
-  const stride=Number.isFinite(gap) ? Math.min(w.travel,Math.max(0,gap-(moves===reap?1.48:1.13))) : w.travel*.68;
+  const stride=Number.isFinite(gap) ? Math.min(w.travel,Math.max(0,gap-(moves===reap?1.38:1.13))) : w.travel*.68;
   g.lunge=Math.min(stride,Math.max(0,g.spells.open(p.x,p.z,p.y+1.18,g.turn,stride+.4)-.4));
   g.hero.comboStride=g.lunge;
   g.comboStart=g.face;
@@ -49,14 +49,14 @@ export function advanceCombo(g,dt) {
     g.whoosh=true;
     if(g.gear.weapon.combo==='dusk') {
       const big=w.stage===3;
-      g.snd.play('swing',{pick:big?1:w.dir>0?2:5,r:big?.68:.89,g:1.1,w:.16});
-      g.snd.play('swing',{pick:3,r:big?.91:1.25,g:.52,w:.12,wait:big?.14:.06});
+      g.snd.play('swing',{pick:big?1:w.dir>0?2:5,r:big?.61:.78,g:1.1,w:.16});
+      g.snd.play('swing',{pick:3,r:big?.86:1.09,g:.52,w:.12,wait:big?.168:.075});
     } else g.snd.play('swing',{pick:[0,4,2][w.stage-1],r:[1.65,1.32,.97][w.stage-1],g:.76,w:.08});
     g.noise(7);
   }
   if(t>=w.end && g.did)g.state='free';
   // Integrate the distance, including the last partial frame before contact.
-  const start=w.wind*(w.stage===3?.68:.26);
+  const start=w.wind*(g.gear.weapon.combo==='dusk' ? .69 : w.stage===3?.68:.26);
   const step=u=>smooth((u-start)/(w.hit-start));
   return dt>0 ? g.lunge*(step(t)-step(t-dt*g.P.pace))/dt : 0;
 }

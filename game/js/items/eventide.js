@@ -14,32 +14,34 @@ const frame=new THREE.Matrix4(),local=new THREE.Quaternion(), vertical=new THREE
 const guard=[-.32,1.14,-1.31,-.16,.02,1.35,.42];
 const poses=[
   null,
-  [[.09,-2.08,.48,-.37,-.72,.105,1.33,.25],
-   [.185,-.47,.06,-.16,.07,.14,1.17,.62],
-   [.291,1.18,-.14,.13,.76,.105,1.11,.49],
-   [.375,1.39,.15,.43,.84,.052,1.12,.36],
-   [.59,...guard]],
-  [[.079,1.81,-.32,.22,.88,.169,1.08,.31],
-   [.175,-.35,.02,-.10,.08,.113,1.19,.59],
-   [.285,-1.99,.42,-.42,-.91,.048,1.38,.44],
-   [.36,-2.13,.59,-.29,-.86,.06,1.4,.31],
-   [.59,...guard]],
-  [[.13,-2.86,.24,-.31,-1.45,.212,1.12,.28],
-   [.288,-.43,.02,-.03,-.03,.166,1.16,.72],
-   [.46,3.53,.09,-.09,3.71,.124,1.17,.59],
-   [.61,5.01,.54,-.33,5.89,.055,1.33,.39],
-   [.81,guard[0]+2*PI,guard[1],guard[2],guard[3]+2*PI,...guard.slice(4)]]
+  [[.113,-1.93,.48,-.44,-.64,.147,1.32,.24],
+   [.213,-.48,.05,-.14,.24,.153,1.16,.65],
+   [.324,1.17,-.16,.07,.84,.117,1.08,.55],
+   [.414,1.62,-.19,.18,.79,.13,1.03,.42],
+   [.665,...guard]],
+  [[.072,1.72,-.26,.21,.67,.18,1.02,.34],
+   [.182,-.42,.015,-.12,-.12,.129,1.18,.65],
+   [.307,-1.92,.41,-.47,-.88,.058,1.38,.53],
+   [.422,-2.39,.57,-.33,-1.08,.103,1.46,.38],
+   [.66,...guard]],
+  [[.148,-2.86,.19,-.31,-1.22,.229,1.05,.31],
+   [.322,-.44,.01,-.04,.175,.185,1.14,.75],
+   [.50,3.49,.08,-.11,3.93,.15,1.15,.64],
+   [.659,4.83,.47,-.42,5.68,.115,1.26,.43],
+   [.93,guard[0]+2*PI,guard[1],guard[2],guard[3]+2*PI,...guard.slice(4)]]
 ];
 
 function sample(h,dt){
-  const p=h.duskPose ||= {q:guard.slice(),start:guard.slice(),weight:0};
+  const p=h.duskPose ||= {q:guard.slice(),start:guard.slice(),velocity:guard.map(()=>0),carry:guard.map(()=>0),weight:0};
   const w=h.comboMove,t=h.comboTime;
   p.weight+=(1-clamp(h.run*1.55)-p.weight)*(1-Math.exp(-dt*25));
   if(p.move!==w){
+    const chain=w && p.move && w.stage===p.move.stage%3+1;
     p.move=w;
     for(let i=0;i<7;i++){
       if(i===0 || i===3)p.q[i]=Math.atan2(sin(p.q[i]),cos(p.q[i]));
       p.start[i]=p.q[i];
+      p.carry[i]=chain ? p.velocity[i] : 0;
     }
   }
   if(!w){
@@ -53,8 +55,11 @@ function sample(h,dt){
   const u=clamp(1+(t-b[0])/span);
   for(let i=0;i<7;i++){
     const j=i+1,x=a?a[j]:p.start[i],y=b[j],z=d?d[j]:p.start[i];
-    const m=a && (x-z)*(y-x)>0 ? (y-z)*span/(b[0]-(d?.[0]||0)):0;
+    // Preserve the outgoing slope through the handoff, then brake into the reversal.
+    const m=!a ? Math.max(-.55,Math.min(.55,p.carry[i]*span)) :
+      (x-z)*(y-x)>0 ? (y-z)*span/(b[0]-(d?.[0]||0)):0;
     const n=c && (c[j]-y)*(y-x)>0 ? (c[j]-x)*span/(c[0]-(a?.[0]||0)):0;
+    p.velocity[i]=(6*u*(1-u)*(y-x)+(1-u)*(1-3*u)*m+u*(3*u-2)*n)/span;
     p.q[i]=x+(y-x)*ease(u)+u*(1-u)*((1-u)*m-u*n);
   }
   return p;
@@ -63,18 +68,19 @@ function sample(h,dt){
 export function reapPose(h,dt){
   const {q,weight}=sample(h,dt),w=h.comboMove,t=h.comboTime;
   const [yaw,tilt,roll,turn,bend,height,out]=q;
-  const a=h.chA+yaw, spin=w?.stage===3;
-  const twist=spin ? .41*sin(turn) : .43*turn;
+  const a=h.chA+yaw;
+  const twist=.42*sin(turn);
   h.root.rotation.y=h.chA+turn-twist;
   const hips=h.b('Hips'), scale=h.root.scale.x;
-  hips.position.lerp(hand.set(0,(1.164-bend)/scale,.035),weight);
-  hips.quaternion.slerp(local.setFromAxisAngle(vertical,.12*turn*(spin?0:1)),weight);
+  const shift=w ? ease((t-w.wind*.52)/(w.hit-w.wind*.52))*(1-ease((t-w.hit)/(w.again-w.hit))) : 0;
+  hips.position.lerp(hand.set(0,(1.164-bend)/scale,.012+.104*shift),weight);
+  hips.quaternion.slerp(local.setFromAxisAngle(vertical,.12*sin(turn)),weight);
   if(weight>.001){
     const step=w ? ease(t/w.hit) : 0, settle=w ? ease((t-w.hit)/(w.again-w.hit)) : 0;
     plant(h,true,.29+.13*step*(1-settle),.12*sin(PI*step),weight);
     plant(h,false,-.34,.13*sin(PI*settle),weight);
   }
-  h.b('Spine').rotateX(.13+out*.14);
+  h.b('Spine').rotateX(.09+out*.13+.093*shift);
   h.b('Spine2').rotateY(twist);
   h.b('Neck').rotateY(-.42*sin(turn));
   const body=h.chA+turn;
@@ -84,7 +90,7 @@ export function reapPose(h,dt){
   grip.copy(h.root.position).addScaledVector(forward,out).addScaledVector(side,-.065);
   grip.y+=height+.022*sin(h.t*3)-h.run*.09;
   // The front hand slides up the haft during the wind-up.
-  const spacing=.47+.16*(1-out)-.17*Math.max(0,tilt);
+  const spacing=.42+.105*(1-out)-.115*Math.max(0,tilt);
   hand.copy(grip).addScaledVector(shaft,-.09);
   arm(h,'Right',-1,hand,side,shaft);
   if(!(h.cast<.62)){
@@ -92,7 +98,7 @@ export function reapPose(h,dt){
     arm(h,'Left',1,hand,side,shaft);
   }
   const mount=h.sword;
-  mount.scale.setScalar(.98*(h.long||1));
+  mount.scale.setScalar(.74*(h.long||1));
   mount.parent.getWorldQuaternion(local);
   mount.position.copy(grip);mount.parent.worldToLocal(mount.position);
   normal.crossVectors(hook,shaft);
@@ -124,7 +130,7 @@ export class DuskFX {
       vec3 sunset=mix(vec3(.23,.03,.85),vec3(1.,.035,.27),smoothstep(.22,.81,u));
       vec3 c=sunset*pow(u,1.7)*(1.-smoothstep(.83,1.,u))+.68*vec3(1.,.35,.12)*fil+vec3(1.9,1.1,.44)*edge;
       float fade=smoothstep(0.,.17,t)*(1.-smoothstep(.88,1.,t))*(1.-smoothstep(0.,.24,age));
-      col=vec4(c,fade*(.88+.35*big));`);
+      col=vec4(c,fade*(.79+.32*big));`);
     this.flash=layer(new THREE.PlaneGeometry(),`
       vec2 p=st*2.-1.;float r=length(p),a=atan(p.y,p.x);
       float pulse=1.-exp(-age*23.);
@@ -144,7 +150,7 @@ export class DuskFX {
     g.jolt(Math.cos(g.face)*g.sw.dir,-Math.sin(g.face)*g.sw.dir,n===3?5:2);
   }
   follow(g){
-    const w=g.sw,t=g.st,finish=[.291,.285,.46][w.stage-1];
+    const w=g.sw,t=g.st,finish=poses[w.stage][2][0];
     if(t<w.wind*.72){this.prev=-1;return;}
     const m=this.band, big=w.stage===3;
     const u=Math.round(64*clamp((t-w.wind)/(finish-w.wind)));
@@ -172,14 +178,14 @@ export class DuskFX {
     const n=g.sw.stage,big=n===3,m=this.flash;
     m.position.set(x,y,z).addScaledVector(g.ui.cam.getWorldDirection(this.edge),-.45);
     m.quaternion.copy(g.ui.cam.quaternion);m.rotateZ(n===2?.42:-.23);
-    m.scale.setScalar(big?3.55:2.15);m.visible=true;
+    m.scale.setScalar(big?2.88:1.83);m.visible=true;
     m.material.uniforms.age.value=0;m.material.uniforms.big.value=+big;
-    g.stop=big?.084:.047;g.punch=big?1:.54;
+    g.stop=big?.093:.058;g.punch=big?1:.54;
     g.jolt(Math.cos(g.face)*g.sw.dir,-Math.sin(g.face)*g.sw.dir,big?14:7);
     g.scatter(x,y,z,big?36:15,[0xff8e38,0xff2979,0xffe6ae,0x9351de],{
       dx:Math.cos(g.face)*g.sw.dir*3,dz:-Math.sin(g.face)*g.sw.dir*3,v:3,h:.15,up:2.6,l:.54,s:R=>[.032,.12+R()*.21,.029]
     });
-    g.snd.play('thump',{at:[x,z],r:big?.73:.96,g:big?1:.62,w:.17});
+    g.snd.play('thump',{at:[x,z],r:big?.64:.81,g:big?1:.82,w:.17});
     g.snd.play('clank',{at:[x,z],r:big?.75:1.23,g:.42,w:.19,wait:.023});
   }
 }
