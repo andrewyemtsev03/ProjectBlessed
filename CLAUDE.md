@@ -5,9 +5,9 @@ Dark fantasy action RPG in the browser (three.js, no build step). Painted isomet
 - `game/` is the game. Open it through any static server: `cd game && python3 -m http.server 8123`, then http://127.0.0.1:8123
 - `tools/` is how the art was made and how the game is tested. Nothing in `game/` depends on it.
 
-## Concept art first
+## Concept art for new models
 
-Before any new or revised visual design, use **ChatGPT Images**, show the owner the concept images in chat and wait for explicit approval before implementation. Follow [the shared concept art rule](AGENTS.md#concept-art-first), including when you lack access to ChatGPT Images.
+Before making a **new model** (enemy, NPC, item), show the owner **ChatGPT Images** concepts in chat and wait for approval. Polishing existing things needs no concept art. See [the shared rule](AGENTS.md#concept-art-for-new-models).
 
 ## Several agents work here at the same time
 
