@@ -12,8 +12,8 @@ button,input{cursor:pointer;pointer-events:auto}button{background:#100e1199;bord
 button:hover,button.active{background:#482519a3;color:#ffdaad;border-color:#ce8957}
 header>div{margin-left:auto}article{top:24%;width:25%;max-width:330px}
 h1{font:400 clamp(48px,6.7vw,106px)/.85 G;margin:14px 0 27px;letter-spacing:-.02em;color:#ffeacb}
-h2{font:400 26px/1 G;margin:18px 0 8px}nav{gap:7px;flex-wrap:wrap}
-nav button{padding:8px 10px;letter-spacing:.095em;font-size:10px}
+h2{font:400 26px/1 G;margin:18px 0 8px}nav{gap:5px;flex-wrap:wrap}
+nav button{padding:8px 8px;letter-spacing:.095em;font-size:10px}
 .measure{gap:20px;padding-top:16px;border-top:1px solid #d9ae733b;margin:22px 0}
 .measure span{font:23px/1 G;display:block}.measure small{letter-spacing:.13em;font-size:9px}
 p{color:#ccbeb1;margin:9px 0}footer{bottom:4%;gap:12px}input{accent-color:#db995e;flex:1;min-width:22px;height:4px}
@@ -22,12 +22,12 @@ p{color:#ccbeb1;margin:9px 0}footer{bottom:4%;gap:12px}input{accent-color:#db995
 #play:hover{filter:brightness(1.35)}
 @media(max-height:750px){article{top:16%}h1{font-size:54px;margin:7px 0 20px}.measure{margin:15px 0}p{font-size:14px}}
 @media(max-height:560px){.measure,aside,p{display:none}h1{font-size:42px}}
-@media(max-width:720px){section{background:linear-gradient(#08080b96,transparent 27%,transparent 63%,#08080bd9)}header small,#hint,aside,.measure,h2{display:none}article{top:10%;width:92%;max-width:none}h1{font-size:38px;margin:4px 0}h1 br{display:none}nav{position:fixed;bottom:16%;left:4%;right:4%;justify-content:center}nav button{padding:8px}p{position:fixed;bottom:9%;font-size:13px;margin:0;max-width:90%}footer,header>div{gap:5px}footer{bottom:2%}button{padding:8px}#timer{display:none}#play{min-width:88px}header{top:1%;padding-bottom:6px}header strong{font-size:20px}}
+@media(max-width:720px){section{background:linear-gradient(#08080b96,transparent 27%,transparent 63%,#08080bd9)}header small,#hint,aside,.measure,h2{display:none}article{top:10%;width:92%;max-width:none}h1{font-size:38px;margin:4px 0}h1 br{display:none}nav{position:fixed;bottom:16%;left:4%;right:4%;justify-content:center}nav button{padding:6px;font-size:9px}p{position:fixed;bottom:9%;font-size:13px;margin:0;max-width:90%}footer,header>div{gap:5px}footer{bottom:2%}button{padding:8px}#timer{display:none}#play{min-width:88px}header{top:1%;padding-bottom:6px}header strong{font-size:20px}}
 </style>
 <body><canvas></canvas><section>
 <header><strong>Project Blessed</strong><small>✦ &nbsp; The Funeral Procession &nbsp; / &nbsp; 04</small><div><button id=audio>Sound off</button><button id=view>Isometric</button></div></header>
 <article><small>Iron Toll &nbsp; ◆ &nbsp; Elite</small><h1>Broken <br>Wheel</h1>
-<nav><button class=active>Full</button><button>Face</button><button>Rim</button><button>Rear</button></nav>
+<nav><button class=active>Full</button><button>Face</button><button>Rim</button><button>Rear</button><button id=life>Hold pose</button></nav>
 <h2>Last Revolution</h2><p>Step inside the bend. Once the sparks mark his path, he cannot steer.</p>
 <div class=measure><div><span>1.10 s</span><small>Windup</small></div><div><span>1.12 s</span><small>Roll</small></div><div><span>1.60 s</span><small>Opening</small></div></div></article>
 <aside><p id=result></p><small id=phase></small><p id=hint>Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Click stone to test a dodge</p></aside>
@@ -82,28 +82,35 @@ for(let i=0;i<44;i++){
  }}
 let halo=texture(128,g=>{let a=g.createRadialGradient(64,64,0,64,64,64);a.addColorStop(0,'white');a.addColorStop(.25,'#ffebbd66');a.addColorStop(1,'#ffbc5200');g.fillStyle=a;g.fillRect(0,0,128,128)})
 for(let i=0;i<30;i++){let a=i*2.4,m=add(new T.Sprite(new T.SpriteMaterial({map:halo,color:0xff8339,blending:T.AdditiveBlending,depthWrite:false})),16*cos(a),.35+rnd()*2,16*sin(a));m.userData.far=true;m.scale.setScalar(.24+rnd()*.8)}
+let living=true,idleTime=0,fade=0,idle,body
 let model,mix,action,root,ax,t=0,dur=3.82,playing=false,iso=false,rate=1,ctx,muted=true
 let angle,pitch,zoom,detail,dirty=true
-const track=$('input'),views=document.querySelectorAll('nav button')
+const track=$('input'),views=document.querySelectorAll('nav button:not(#life)')
 function updateView(i){
  detail=i;iso=i===4
- ;[angle,pitch,zoom]=[[.44,.17,1],[-.23,.39,.345],[.74,.06,.43],[2.91,.22,1],[-.84,.85,1]][i]
+ ;[angle,pitch,zoom]=[[.44,.17,1],[-.24,.22,.345],[.74,.06,.43],[2.91,.22,1],[-.84,.85,1]][i]
  views.forEach((b,j)=>b.classList.toggle('active',i===j))
  $('#view').textContent=iso?'Close up':'Isometric'
  dirty=true
 }
-views.forEach((b,i)=>b.onclick=()=>{pause(true);t=0;updateView(i)})
+views.forEach((b,i)=>b.onclick=()=>{t=0;fade=0;pause(true);updateView(i)})
 function pause(v){playing=!v;$('#play').textContent=v?(t>=dur?'Replay roll':t>0?'Resume':'Play roll'):'Pause';dirty=true}
+function setLife(enabled){
+ living=enabled
+ $('#life').textContent=living?'Hold pose':'Breathe'
+ dirty=true
+}
+$('#life').onclick=()=>{t=0;fade=0;pause(true);setLife(!living)}
 function toggle(){
  if(!model)return
- if(!playing){if(detail===1||detail===2)updateView(0);if(t>=dur)t=0}
+ if(!playing){if(t===0||t>=dur)fade=1;if(detail===1||detail===2)updateView(0);if(t>=dur)t=0}
  pause(playing)
 }
 $('#play').onclick=toggle
-$('#restart').onclick=()=>{t=0;pause(true);probe=null;updateView(0)}
+$('#restart').onclick=()=>{t=0;fade=0;pause(true);probe=null;updateView(0)}
 $('#speed').onclick=()=>{$('#speed').textContent=(rate=rate===1?.5:rate===.5?.25:1)+'×'}
 $('#view').onclick=()=>updateView(iso?0:4)
-track.oninput=()=>{if(detail===1||detail===2)updateView(0);t=track.value/1000*dur;pause(true)}
+track.oninput=()=>{fade=0;if(detail===1||detail===2)updateView(0);t=track.value/1000*dur;pause(true)}
 let down,probe=null
 const marker=ring(.245,.035,0xb3f2ec,1),ray=new T.Raycaster()
 const pin=add(new T.Mesh(new T.OctahedronGeometry(.112),basic(0x9fffee)))
@@ -157,7 +164,13 @@ let dummy=new T.Object3D(),seeds=Array.from({length:260},()=>[rnd(),rnd(),rnd(),
 let shadow=add(new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:halo,color:0,opacity:.93,transparent:true,depthWrite:false})));shadow.rotation.x=-PI/2
 function draw(){
  if(!model)return
- action.paused=false;action.time=min(t,dur-.0001);mix.update(0);model.updateMatrixWorld(true)
+ action.time=body.time=min(t,dur-.0001)
+ const rest=t===0||t>=dur
+ const blend=rest?1:fade
+ idle.time=idleTime
+ idle.setEffectiveWeight(blend)
+ body.setEffectiveWeight(1-blend)
+ mix.update(0);model.updateMatrixWorld(true)
  const dt=t-2.22,pos=root.position.clone(),a=ax.position.y,progress=min(1,t/1.1),flash=dt<0?0:exp(-dt*9),rush=t>1.1&&dt<0
  sun.position.copy(pos).add(V(5,7,3));sun.target.position.copy(pos);sun.target.updateMatrixWorld()
  const heat=flash+(rush?.84:progress*max(0,1-max(dt,0)*6))
@@ -187,7 +200,7 @@ function draw(){
  if(count)sparks.instanceMatrix.needsUpdate=true
  let mobile=innerWidth<=720,dist=(iso?21:7.05+min(1,t*1.7)*1.4)*zoom*(mobile?max(1,(iso?.97:.78)/c.aspect):iso?max(1,1.42/c.aspect):max(1,1.12/c.aspect))
  let focus=pos.clone().add(V(0,a,0))
- if(detail===1)focus.set(.35,2.11,-.23)
+ if(detail===1)focus.set(.48,2.065,-.205)
  if(detail===2)focus.set(.16,2.04,.8)
  if(iso)focus.copy(path(1).multiplyScalar(.5)).setY(1.08)
  s.fog.density=.046*min(1,8/dist)
@@ -202,10 +215,16 @@ function draw(){
  $('#phase').textContent=t===0?'':dt>=0?(t>=dur?'': 'Exposed  •  '+(dur-t).toFixed(2)+' s'):rush?'Committed':'Windup'
 }
 function tick(now){
+ const dt=min(.18,(now-(tick.last||now))*.001)*rate
+ if(living&&(t===0||t>=dur||(playing&&fade>0))){
+  idleTime=(idleTime+dt)%idle.getClip().duration
+  dirty=true
+ }
  if(playing&&model){
   let old=t
-  t+=min(.06,(now-(tick.last||now))*.001)*rate
-  if(t>=dur){t=dur;pause(true)}
+  t+=dt
+  fade=max(0,fade-dt/.24)
+  if(t>=dur){t=dur;idleTime=0;fade=0;pause(true)}
   const beat=(x,v,h,d)=>{if(old<x&&t>=x)hit(v,h,d)}
   beat(.29,.5,262,.47);beat(1.08,.74,106,.64)
   for(let i=1;i<=19;i++)beat(1.1+1.12*Math.sqrt(i/20),.42,101+i%4*33,.14)
@@ -222,7 +241,11 @@ new Loader().parse(Uint8Array.from(atob('~asset~'),v=>v.charCodeAt(0)).buffer,''
   for(let tex of [m.material.map,m.material.normalMap,m.material.metalnessMap,m.material.roughnessMap])if(tex)tex.anisotropy=8
  }})
  root=model.getObjectByName('Track');ax=model.getObjectByName('Axle')
- let clip=g.animations[0];dur=clip.duration;action=mix.clipAction(clip);action.setLoop(T.LoopOnce,1).play();action.clampWhenFinished=true
+ const clip=g.animations[0],carrier=tr=>/^(Track|Axle|Rim)\./.test(tr.name)
+ dur=clip.duration
+ action=mix.clipAction(new T.AnimationClip('WheelPath',dur,clip.tracks.filter(carrier))).play()
+ body=mix.clipAction(new T.AnimationClip('Bracing',dur,clip.tracks.filter(tr=>!carrier(tr)))).play()
+ idle=mix.clipAction(g.animations[1]).play()
  $('#play').disabled=false;updateView(0);pause(true);requestAnimationFrame(tick)
 },err=>{$('#phase').textContent='Unable to load model';console.error(err)})
 </script></body></html>

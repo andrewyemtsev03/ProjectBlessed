@@ -16,6 +16,11 @@
         2.22,
         3.82
       ]
+    },
+    {
+      "name": "Captive",
+      "duration": 8.8,
+      "loop": true
     }
   ],
   "charge": {
