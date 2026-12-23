@@ -4,7 +4,10 @@ from concurrent.futures import ThreadPoolExecutor
 O=w.O;G='/home/claude/project-blessed/game/art';SQ,AP=1024,16;N=840;PXU=1024/15.5;P=.76;Y=np.pi/4
 KX=PXU*np.sqrt(.5);KY=KX*np.sin(P);KH=PXU*np.cos(P)
 subprocess.run(['node','export.mjs'],check=True,cwd=os.path.dirname(os.path.abspath(__file__)));LAY=json.load(open(O+'/lay.json'));HW=np.fromfile(O+'/H.f32',np.float32).reshape(N,N);FR=np.fromfile(O+'/F.u8',np.uint8).reshape(N*2,N*2)
+import choir;HW,FR=choir.ground(HW,FR);HW=HW.astype(np.float32)
 sd=cv2.distanceTransform(FR,cv2.DIST_L2,5)-cv2.distanceTransform(1-FR,cv2.DIST_L2,5);sd=cv2.GaussianBlur(sd*.25,(0,0),1.2)[::2,::2]
+ZONES=[['The Drowned Choir','The great window fell first. It still remembers the sun.',-46,81,13],['The Singers\u2019 Loft','Seven mouths open. Listen for the one that is breathing.',-41.9,57.7,7.5]]
+LIGHTS=[[-64.2,2.2,79,11,1.3],[-48,2.6,61.5,12,1.2],[-41.5,2.5,54,10,.8],[-12.1,2.8,65.5,8,1],[-46,.6,80.7,14,.5]]
 def heights():
     os.makedirs(G,exist_ok=True);v=np.clip(np.round((HW+4)*64),0,65535).astype(np.uint16);f=np.clip(sd*24+128,0,255).astype(np.uint8);cv2.imwrite(G+'/land.webp',np.dstack([f,(v&255).astype(np.uint8),(v>>8).astype(np.uint8)]),[cv2.IMWRITE_WEBP_QUALITY,101])
     L=json.load(open(O+'/land.json'));T=json.load(open(G+'/town.json'));r=lambda q:round(float(q),3);at=lambda x,z:sd[int(np.clip((z+218)*2,0,N-1)),int(np.clip((x+215)*2,0,N-1))]
@@ -12,6 +15,7 @@ def heights():
     new=[c for c in new if not(c.get('hw')==2.5 and c.get('hd')==.8)]
     cols=[];
     for c in L['cols']+new:
+        if c not in new and choir.clear(c['x'],c['z']):continue
         if abs(c['x']+99.4)<.05 and abs(c['z']-40)<.05:c['x']=-98.7 # the lamp on the jetty leaves room to pass
         if c not in new and at(c['x'],c['z'])<-c['r']-1.5:continue
         cols.append([r(c['x']),r(c['z']),r(c['r']),r(c.get('y') or 0),r(c.get('h',3))] if c.get('disc') else [r(c['x']),r(c['z']),r(c['hw']),r(c['hd']),r(c['c']),r(c['s']),r(c.get('y') or 0),r(c.get('h',3))])
@@ -22,15 +26,15 @@ def heights():
         for x,y,z,s,a in dict((k,v) for k,v in L['trees'])[n]:
             X=x+s*(p[:,0]*np.cos(a)+p[:,2]*np.sin(a));Z=z+s*(-p[:,0]*np.sin(a)+p[:,2]*np.cos(a));Y=y+s*p[:,1];g=np.array([HW[int(np.clip((c+218)*2,0,N-1)),int(np.clip((b+215)*2,0,N-1))] for b,c in zip(X,Z)]);k=(Y>g+.18)&(Y<g+1.5)
             for q in {(round(b/.8),round(c/.8)) for b,c in zip(X[k],Z[k])}:
-                if at(q[0]*.8,q[1]*.8)>-.6:cols.append([r(q[0]*.8),r(q[1]*.8),.42,r(y),1.2])
-    lights=[[r(l[k]) for k in('x','y','z','r','i')] for l in L['lights']];json.dump({**LAY,'cols':cols,'lights':lights,'fx':[[r(v) for v in f] for f in L['fx']],'shelf':{n:l for n,l in L['trees'] if not n.startswith('tree') and n not in('rocks','spruce','willow','grave')}},open(G+'/land.json','w'),separators=(',',':'));print('things in the way',len(cols),'lights',len(lights))
+                if at(q[0]*.8,q[1]*.8)>-.6 and not choir.clear(q[0]*.8,q[1]*.8):cols.append([r(q[0]*.8),r(q[1]*.8),.42,r(y),1.2])
+    lights=[[r(l[k]) for k in('x','y','z','r','i')] for l in L['lights'] if not choir.clear(l['x'],l['z'])]+LIGHTS;L['fx']=[f for f in L['fx'] if not choir.clear(f[0],f[2])];LAY['zones']=ZONES+[z for z in LAY['zones'] if not choir.clear(z[2],z[3])];json.dump({**LAY,'cols':cols,'lights':lights,'fx':[[r(v) for v in f] for f in L['fx']],'shelf':{n:l for n,l in L['trees'] if not n.startswith('tree') and n not in('rocks','spruce','willow','grave')}},open(G+'/land.json','w'),separators=(',',':'));print('things in the way',len(cols),'lights',len(lights))
 def world(lx,ly,h):a=(lx-1792)/KX+17.6;b=(ly-512-2.3*KH+KH*h)/KY+3.8;return (a+b)/2,(b-a)/2
 def plan():
     # stitch every picture's heights (they come from one model, so they simply agree)
     A=np.lib.format.open_memmap(O+'/hgt.npy','w+',np.uint16,(w.WH,w.WW));B=np.lib.format.open_memmap(O+'/kind.npy','w+',np.uint8,(w.WH,w.WW))
     for i,j in json.load(open('tiles.json')):
         z=np.load(f'{O}/g/{i}_{j}.npz');y,x=j*w.SY,i*w.SX;A[y:y+w.TH,x:x+w.TW]=z['h'];B[y:y+w.TH,x:x+w.TW]=z['f']+1
-    A.flush();B.flush()
+    choir.plan(A,B);A.flush();B.flush()
 OLD=cv2.imread(G+'/plan.png') if os.path.exists(G+'/plan.png') else cv2.imread(O+'/plan_town.png')
 def strip(A,B,x0,y0,W,H): # plan for a rectangle of the sheet, as the three numbers per pixel the game reads
     pad=8;X0,Y0=x0-pad,y0-pad;xs=np.clip(np.arange(X0,X0+W+2*pad),0,w.WW-1);ys=np.clip(np.arange(Y0,Y0+H+2*pad),0,w.WH-1);h=A[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1][np.ix_(ys-ys[0],xs-xs[0])].astype(np.float32)/1000-4;k=B[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1][np.ix_(ys-ys[0],xs-xs[0])]
@@ -46,7 +50,7 @@ def lift(c,x0,y0,st=1): # out in the country the night is a touch lighter, so th
     h,ww=c.shape[:2];q=8;lx=(np.arange(0,ww+q,q)*st+x0+w.OX).astype(np.float32)[None];ly=(np.arange(0,h+q,q)*st+y0+w.OY).astype(np.float32)[:,None];x,z=world(lx,ly,0);d=np.maximum.reduce([-44.6-x,x-44.6,-58-z,z-36.6]);t=np.clip(d/16,0,1);t=t*t*(3-2*t);t=cv2.resize(t.astype(np.float32),None,fx=q,fy=q,interpolation=cv2.INTER_LINEAR)[:h,:ww,None];L=(255*(np.arange(256)/255.)**.89).astype(np.float32);return np.clip(c*(1-t)+L[c]*t,0,255).astype(np.uint8)
 def far(S,fade):t=lift(np.array(S[::2,::2]),0,0,2);t=cv2.resize(t,(2432,1584),interpolation=cv2.INTER_AREA);t=(t*cv2.resize(fade.astype(np.float32),(2432,1584))[...,None]).astype(np.uint8);cv2.imwrite(G+'/far.webp',t,[cv2.IMWRITE_WEBP_QUALITY,72])
 def squares(only=None):
-    _,M=w.sheets('r');S=np.load(O+'/final.npy',mmap_mode='r');A=np.load(O+'/hgt.npy',mmap_mode='r');B=np.load(O+'/kind.npy',mmap_mode='r');os.makedirs(G+'/w',exist_ok=True);has=[];sm=cv2.resize(np.array(M[::8,::8]),None,fx=1,fy=1);ed=cv2.distanceTransform(cv2.copyMakeBorder((sm>0).astype(np.uint8),1,1,1,1,cv2.BORDER_CONSTANT,value=1),cv2.DIST_L2,5)[1:-1,1:-1]*8;fade=np.clip(ed/150,0,1);fade=fade*fade*(3-2*fade)
+    _,M=w.sheets('r');S=np.load(O+'/final.npy',mmap_mode='r+');choir.paint(S);S.flush();A=np.load(O+'/hgt.npy',mmap_mode='r');B=np.load(O+'/kind.npy',mmap_mode='r');os.makedirs(G+'/w',exist_ok=True);has=[];sm=cv2.resize(np.array(M[::8,::8]),None,fx=1,fy=1);ed=cv2.distanceTransform(cv2.copyMakeBorder((sm>0).astype(np.uint8),1,1,1,1,cv2.BORDER_CONSTANT,value=1),cv2.DIST_L2,5)[1:-1,1:-1]*8;fade=np.clip(ed/150,0,1);fade=fade*fade*(3-2*fade)
     def one(ij):
         i,j=ij;x0,y0=i*SQ-AP,j*SQ-AP;n=SQ+2*AP;xs=np.clip(np.arange(x0-4,x0+n+4),0,w.WW-1);ys=np.clip(np.arange(y0-4,y0+n+4),0,w.WH-1);m=np.array(M[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1])
         if not m.any():return None
