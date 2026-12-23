@@ -5,7 +5,7 @@ export function metal(preview = false, texture = null, hit = { value: 0 }) {
   return new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, side: THREE.DoubleSide,
     defines: { ...(preview ? { PREVIEW: 1 } : {}), ...(texture ? { ORIGINAL: 1 } : {}) },
-    uniforms: { tC: { value: texture }, uHit: hit },
+    uniforms: { tC: { value: texture }, uHit: hit, finish: { value: 0 } },
     vertexShader: `
       #ifndef ORIGINAL
       in vec4 alloy;
@@ -23,7 +23,7 @@ export function metal(preview = false, texture = null, hit = { value: 0 }) {
       }`,
     fragmentShader: `
       precision highp float;
-      in vec3 N,P,V; in vec4 tint; in vec2 st; uniform sampler2D tC; uniform float uHit;
+      in vec3 N,P,V; in vec4 tint; in vec2 st; uniform sampler2D tC; uniform float uHit,finish;
       layout(location=0) out vec4 ink;
       #ifndef PREVIEW
       layout(location=1) out vec4 depth;
@@ -44,6 +44,22 @@ export function metal(preview = false, texture = null, hit = { value: 0 }) {
           float bands=.14*sin(19.*k)+.08*cos(32.*k)+.21*smoothstep(.5,.95,cos(9.*k));
           float wear=grit(floor(P.xy*vec2(1120.,104.)))*.18+grit(floor(P.xy*610.))*.16;
           c=c*(.90+bands+wear)+vec3(.28,.19,.11)*pow(max(-n.x,0.),6.);
+          if(finish==1.){
+            // Selective colour on dry, hatched metal.
+            float l=dot(c,vec3(.29,.6,.11));
+            float hatch=step(.79,fract(110.*P.y+194.*P.x+wear*.6));
+            float inked=smoothstep(.31,.38,l+wear*.55-.16*hatch);
+            vec3 printColor=mix(vec3(.068,.057,.061),vec3(1.,.90,.71),inked)*(.72+wear);
+            float pigment=max(max(base.r,base.g),base.b)-min(min(base.r,base.g),base.b);
+            c=mix(printColor,c*1.13,smoothstep(.17,.38,pigment));
+          }else if(finish==2.){
+            // Curved softbox highlights over the retro enamel.
+            float band=V.y+.42*V.x+.21*n.x+.1*n.y+.22*sin(V.x*3.);
+            float shine=pow(max(0.,cos(13.*band)),12.);
+            vec3 gloss=mix(vec3(.32,.62,1.),vec3(.94,1.,1.),smoothstep(-.6,.45,n.y+.2*V.y));
+            c=base*(.63+.31*light)+gloss*(.19+.16*n.y+.27*shine)+sheen*.22;
+            c=mix(c,c*base*1.35,.26);
+          }
         #else
           c=mix(c*.84,vec3(.95,.5,.35),uHit*.55);
           depth=vec4(n.xy*.5+.5,-V.z*.01,.85);

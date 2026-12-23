@@ -24,6 +24,17 @@
 .arm-view svg { position:absolute; inset:8%; width:84%; color:#bd945b66 }
 #arm-art { position:absolute; width:100%; height:100%; cursor:grab; filter:drop-shadow(3px 7px 5px #000c) drop-shadow(0 0 9px color-mix(in srgb,var(--accent) 19%,transparent)) }
 #arm-art:active { cursor:grabbing }
+.arm-view:has([data-style=ink]) svg,.arm-view:has([data-style=retro]) svg { display:none }
+.arm-view:has([data-style=ink])::before {
+  inset:11%; border:2px solid #c49459; outline:1px solid #947348; outline-offset:5px;
+  background:repeating-linear-gradient(2deg,#452f1410 0 1px,transparent 1px 3px),radial-gradient(circle at 33% 32%,#a53929 0 16%,transparent 16.4%),radial-gradient(ellipse at 60% 30%,#f4e4bd,#ccb081 65%,#8a603b);
+  box-shadow:inset 0 0 26px #461f1880
+}
+.arm-view:has([data-style=retro])::before {
+  inset:11%; border:1px solid #b1f9ff90; outline:1px solid #7cf4ff3d; outline-offset:6px;
+  background:radial-gradient(ellipse at 45% -2%,#ffffff98 0%,#ffffff15 48%,transparent 48.4%),radial-gradient(ellipse at 50% 120%,#cdff9e,#43d2c7 25%,#1380b6 49%,#093664 78%,#1b98c7);
+  box-shadow:inset 0 0 14px #8bf9ff90,inset 0 2px 3px #fff,0 0 26px #1e85de24
+}
 .arm-hint { text-align:center; font-size:15px; color:#ad9674; margin:2px 0 10px; letter-spacing:.06em }
 #arm-forms { display:flex; justify-content:center; gap:5px }
 #arm-forms button { padding:6px 12px }
@@ -47,6 +58,16 @@
   #cabinet nav img { width:94% }
   #cabinet nav small { position:absolute; right:1px; bottom:1px; text-shadow:0 1px 3px #000,0 0 4px #000; font-size:13px }
   #cabinet nav small:not(:empty) { background:#100807cc; padding:2px }
+}
+@media(max-width:840px) {
+  body:not(.touch) #cap { top:78px }
+}
+@media(max-width:520px) {
+  body.touch #side { display:grid; grid-template-columns:auto auto; width:min(49vw,196px) }
+  body.touch #side button { padding-inline:2px; white-space:nowrap }
+  body.touch #life,body.touch #mana { width:min(40vw,170px); left:10px }
+  body.touch #cap,body.touch #panel { top:116px }
+  body.touch #panel { max-height:calc(100dvh - 128px) }
 }
 @media(max-width:660px) {
   #side { gap:4px; right:8px }

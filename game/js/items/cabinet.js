@@ -38,6 +38,8 @@ function display(canvas, original, texture) {
     const old = key === 'penitent', relic = !!relics[key], retro = key.endsWith('-retro');
     const g = item.geometry = old ? original : forge(key);
     item.material = old ? iron : forged;
+    canvas.dataset.style = retro ? 'retro' : key.endsWith('-ink') ? 'ink' : 'town';
+    forged.uniforms.finish.value = retro ? 2 : key.endsWith('-ink') ? 1 : 0;
     if (!g.boundingBox) g.computeBoundingBox();
     item.position.copy(g.boundingBox.getCenter(new THREE.Vector3())).multiplyScalar(-2.2);
     const size = g.boundingBox.getSize(new THREE.Vector3()).multiplyScalar(2.2);

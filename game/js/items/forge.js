@@ -41,7 +41,7 @@ export function forge(id) {
     }
   }
   function arc(x,y,r,w,c,z = 0,start = 0,end = tau,ratio = 1) {
-    const n = Math.ceil((end-start)*r / Math.max(w*2, r/9));
+    const n = Math.max(12, Math.ceil((end-start)*r / Math.max(w*2, r/9)));
     edge(Array.from({length:n+1}, (_,i) => {
       const t = start+(end-start)*i/n;
       return [x+r*Math.cos(t),y+ratio*r*Math.sin(t),(end-start < tau && (!i || i===n)) ? 0 : w,w*.78];
@@ -79,10 +79,10 @@ export function forge(id) {
     for (const s of sides) {
       for (let i=-332;i<44;i+=42) for (const j of sides)
         edge([[-27*j,i,7],[0,i+21,12],[27*j,i+42,7]],black,iron,s*27);
-      for (const y of [-354,-336,93,114]) turn([[y-9,27],[y,37],[y+8,28]],trim,s*1);
       arc(0,109,red ? 85 : 109,13,trim,s*6,0,tau,.42);
       if (!red && !twin) for (let i=0;i<5;i++) edge([[s*36,107,6],[s*(72+i*12),132-i*6,12],[s*(114+i*14),218-i*16,0]],gold,pale);
     }
+    for (const y of [-354,-336,93,114]) turn([[y-9,27],[y,37],[y+8,28]],trim);
     turn([[95,41],[114,115],[127,112],[138,43],[190,41]],trim,0,0,16);
     const curve = (y,w,x=0) => [x+180*((y-170)/1510)**2,y,w,w*.4];
     for (const s of twin ? sides : [0]) {
@@ -119,7 +119,7 @@ export function forge(id) {
       turn([[493,w],[end-72,w],[end-53,w+12],[end,w+12],[end+1,0]],chrome,x);
       turn([[end,0],[end+2,w-6],[end+4,w-6]],black,x);
       for (let y=end-125;y<end-34;y+=26) turn([[y,w],[y+4,w+6],[y+13,w+6],[y+16,w]],grip,x);
-      edge([[x,574,0],[x,685,16],[x,end-116,11],[x,end-71,0]],c,c,54,.68);
+      for (const f of sides) edge([[x,574,0],[x,685,16],[x,end-116,11],[x,end-71,0]],c,c,f*w,.68);
     }
     edge([[0,-78,0],[0,5,102,69],[0,160,134,83],[0,501,126,80],[0,618,100,74],[0,755,0]],enamel,chrome);
     edge([[24,400,0],[19,620,108,69],[17,910,99,64],[20,994,0]],grip,chrome);
