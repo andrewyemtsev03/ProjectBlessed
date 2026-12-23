@@ -8,14 +8,20 @@ Serve the repository root with `python -m http.server 8124` and open [the Armour
 
 The Armoury reads all 12 weapons and three passive relics from `game/js/items/equipment.js`. It adds eight gallery designs from `designs.js` and the 12 Drowned Parish pieces from `gothic.js`. Playable entries take precedence over gallery entries with the same ID, so Black Iris and Eventide each appear once. The new Dark Fantasy models are exclusive to the viewer.
 
+## Bloodletter
+
+Tap or hold left click for a two-handed cleave, rising cut and overhead slam. Each swing spends 3 life once on contact for 45% more damage, storing one drop up to three. At 3 life or less the combo still works without the cost, bonus or new drops. Vessel uses ward instead.
+
+Right-click, press E or tap Rupture to tear a 6.5 metre line through enemies. The line stops at walls. A hit restores 3 life per stored drop and empties the counter. Missing leaves the counter intact. Rupture has a 2.6 second cooldown from the instant of release. Switching weapons clears stored drops.
+
 ## Playing in Bell Square
 
-Press **I** or click **Items** while free to move. All combat-ready weapons are available to try in this prototype, including those from worlds whose maps and loot tables do not exist yet. Choose an icon, drag to inspect the model and press **Equip weapon**. Close with I or Escape. Aim with the mouse and use left click or J. With click-to-move enabled, hold Shift to shoot at empty ground. Touch uses the closest target. The right hand holds the weapon and the left still channels spells.
+Press **I** or click **Items** while free to move. All combat-ready weapons are available to try in this prototype, including those from worlds whose maps and loot tables do not exist yet. Choose an icon, drag to inspect the model and press **Equip weapon**. Close with I or Escape. Aim with the mouse and use left click or J. With click-to-move enabled, hold Shift to shoot at empty ground. Touch uses the closest target. Right-click or press E to use a weapon secondary attack when shown. Level rewards now arrive automatically.
 
 | Origin | Item | Attack |
 |---|---|---|
 | Dark Fantasy | Penitent | Original longsword |
-| Dark Fantasy | Bloodletter | Spend life once per connecting swing to hit harder |
+| Dark Fantasy | Bloodletter | Build drops with Cleave and reclaim them with Rupture |
 | Dark Fantasy | Vesper | Heal on first contact with a longer reach |
 | Dark Fantasy | Widow’s Thread | Double every fifth attack |
 | Japanese | Red Camellia | Fast, short katana cuts |
@@ -37,7 +43,7 @@ The scythe and rapier share the input buffer, movement and melee clock in `fenci
 
 Equip the rapier under Art Nouveau. Aim with the mouse. Tap left click for each move, or hold left click or J to repeat. Touch uses the Fence button. The three diamonds under the rapier show progress. Each move takes a new aim direction. Three quick clicks can queue both follow-ups during the first thrust. A dodge takes priority over the queued attacks.
 
-The first thrust has a narrow hit area. The rising cut reaches across the front of the player. The last move drives through a line of targets for double base damage and opens a seven-petal flower on contact. Obstacles block the blade. At base attack speed, waiting over 0.72 seconds after impact resets the sequence. Dodging, channeling, getting interrupted and changing weapon also reset it.
+The first thrust has a narrow hit area. The rising cut reaches across the front of the player. The last move drives through a line of targets for double base damage and opens a seven-petal flower on contact. Obstacles block the blade. At base attack speed, waiting over 0.72 seconds after impact resets the sequence. Dodging, getting interrupted and changing weapon also reset it.
 
 The fencing poses are sampled in `irisPose.js` from the same attack clock that triggers contact in `fencing.js`. If you retime a hit, match its full-extension key and the trail timing in `irisFX.js`. The cut samples the physical blade each frame. The straight strokes follow the point and clip at obstructions.
 

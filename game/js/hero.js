@@ -2,7 +2,8 @@
 // with his cloak simulated as cloth, a sword in the right hand and a broken halo behind the hood.
 import * as THREE from 'three';
 import { study } from './items/designs.js';
-import { reapPose } from './items/eventide.js';
+import { bloodStyle } from './items/bloodletter.js';
+import { twoHandPose } from './items/eventide.js';
 import { fencePose } from './items/irisPose.js';
 import { brace } from './items/railPose.js';
 import { forge } from './items/forge.js';
@@ -113,7 +114,7 @@ export class Hero {
     this.ribbon = new Ribbon(scene); this.carry = [['RightArm', .68], ['RightForeArm', .75], ['RightHand', .8]].map(([n, k]) => [D.bones.findIndex(b => b.n === n), k]); this.lamp = new THREE.Vector3(); this.pose(this.P, 'idle', 0, 1); this.apply(this.P);
   }
   equip(id, weapon) {
-    this.gun = weapon.shot; this.combo = weapon.combo; this.comboMove = this.duskPose = this.irisPose = null;
+    this.gun = weapon.shot; this.combo = weapon.combo; this.comboMove = this.twoHandPose = this.irisPose = null;
     this.socket ||= this.sword.position.clone();
     this.sword.position.copy(this.socket);
     this.grip ||= this.sword.quaternion.clone();
@@ -128,7 +129,6 @@ export class Hero {
     this.ribbon.m.material.uniforms.uTrail.value.set(...weapon.trail);
   }
   // Bring the right elbow up, then align the grip and barrel to the firing direction.
-  // The left hand remains available to channel a spell.
   aimGun() {
     if (this.gun.pierce && !this.chOn) return brace(this);
     this.sword.position.copy(this.socket);
@@ -201,10 +201,11 @@ export class Hero {
     this.gesture(dt);
     if (this.combo) {
       if (!this.move && !this.tumble && !this.chOn) {
-        if(this.combo==='dusk') reapPose(this,dt);
+        if(this.combo==='blood') twoHandPose(this,dt,bloodStyle);
+        else if(this.combo==='dusk') twoHandPose(this,dt);
         else fencePose(this,dt);
-      } else if(this.combo==='dusk') {
-        this.sword.position.copy(this.socket); this.sword.quaternion.copy(this.grip); this.duskPose=null;
+      } else if(this.combo==='dusk'||this.combo==='blood') {
+        this.sword.position.copy(this.socket); this.sword.quaternion.copy(this.grip); this.twoHandPose=null;
       }
       else this.sword.quaternion.copy(this.grip);
     }

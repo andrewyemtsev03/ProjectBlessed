@@ -103,6 +103,7 @@ export function cabinet(game, input, resume, save) {
     eq.disabled = active; eq.textContent = active ? 'Equipped' : 'Equip weapon';
     $('arm-state').textContent = relic ?
       (n ? 'Active  ·  '+n+' / 3 stacks'+(n < 3 ? '  ·  Next at level '+(spec.level+n*3) : '') : 'Unlocks at level '+spec.level+'  ·  Stacks automatically') :
+      spec.combo==='blood' ? (document.body.classList.contains('touch') ? 'Tap Cleave to store drops, then Rupture to reclaim them.' : 'Hold left click to chain cuts. Right-click to reclaim the drops.') :
       spec.combo==='dusk' ? (document.body.classList.contains('touch') ? 'Tap Reap to chain the three swings.' : 'Tap left click for each swing or hold to repeat.') :
       spec.combo ? (document.body.classList.contains('touch') ? 'Tap Fence to chain the three moves.' :
         'Tap left click for each move, or hold to repeat the combo.') :

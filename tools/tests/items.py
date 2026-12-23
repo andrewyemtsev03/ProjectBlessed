@@ -258,6 +258,43 @@ with sync_playwright() as p:
     assert page.evaluate("G.game.state==='dodge' && !G.game.far")
     page.evaluate("run(60); G.game.equip('iris');run(2)")
     assert page.evaluate("!G.game.duskFX.band.visible && G.game.comboFX===G.game.irisFX")
+    # Bloodletter pays once per swing and reclaims only on a connecting rupture.
+    page.evaluate('''async () => {
+      const g=G.game;g.equip('bloodletter');g.hp=80;g.cols=[];
+      const {bearing}=await import('/js/items/rail.js'),a=bearing(g,G.input,7);
+      const pt=r=>({x:g.pos.x+r*Math.sin(a),z:g.pos.z+r*Math.cos(a)});
+      const d=g.dummies[0];
+      g.dummies=[1.65,1.75,4,6].map(r=>({...d,...pt(r),hp:999,max:999,dead:0}));
+      g.cols=[{...pt(5),r:.45,disc:true,h:4,y:0}];
+    }''')
+    page.mouse.down()
+    for stage in [1,2]:
+        page.evaluate('reap('+str(stage)+')')
+        assert page.evaluate('[G.game.hp,G.game.drops]')==[80-3*stage,stage]
+    # Press right as soon as the overhead swing starts, while left is still held.
+    assert page.evaluate("for(let i=0;i<60 && G.game.sw.stage!==3;i++)run(1); G.game.sw.stage===3 && !G.game.did")
+    page.mouse.click(1060,360,button='right')
+    page.evaluate('run(1)')
+    page.mouse.up()
+    page.evaluate('reap(3)')
+    assert page.evaluate('[G.game.hp,G.game.drops]')==[71,3]
+    damage=page.evaluate('reap(4)')
+    assert damage[0]==damage[1] and damage[0]>damage[2]>0 and damage[3]==0,damage
+    assert page.evaluate('G.game.hp===80 && !G.game.drops && G.game.cd.secondary===2.6')
+    page.evaluate('run(60)')
+    page.keyboard.press('e')
+    assert page.evaluate("run(5); G.game.state==='free'")
+    page.evaluate('run(120); G.game.hp=3')
+    page.mouse.click(1060,360)
+    page.evaluate('reap(1)')
+    assert page.evaluate('G.game.hp===3 && !G.game.drops')
+    page.evaluate('run(55); G.game.dummies=[]; G.game.drops=2')
+    page.keyboard.press('e')
+    page.evaluate('reap(4);run(60)')
+    assert page.evaluate('G.game.drops===2 && G.game.hp===3')
+    page.evaluate("G.game.equip('penitent')")
+    page.mouse.click(1060,360,button='right')
+    assert page.evaluate("run(10); G.game.state==='free' && !G.game.drops && document.getElementById('s-secondary').hidden")
     assert not errors, errors
-    print('Equipment, reload, Eventide and Black Iris combos, melee, piercing, obstacles, spread, cooldown, strafing, repeat, buffering, dodge, stacks and mobile layout passed.')
+    print('Equipment, reload, Bloodletter, Eventide and Black Iris combos, melee, piercing, obstacles, spread, cooldown, strafing, repeat, buffering, dodge, stacks and mobile layout passed.')
     browser.close()

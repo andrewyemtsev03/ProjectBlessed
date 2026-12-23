@@ -2,6 +2,7 @@
 // breakables, crows and scraps. No drawing decisions live here beyond placing meshes.
 import * as THREE from 'three';
 import { beginCombo, advanceCombo, resolveCombo, withinCombo } from './items/fencing.js';
+import { BloodFX } from './items/bloodletter.js';
 import { DuskFX } from './items/eventide.js';
 import { IrisFX } from './items/irisFX.js';
 import { bearing } from './items/rail.js';
@@ -66,20 +67,26 @@ export class Game {
 
   equip(id) {
     if (this.sw.stage) this.sw = SWING.slash;
+    this.drops = 0;
     this.gear.primary = id;
     if (this.gear.weapon.combo==='iris') this.comboFX = this.irisFX ||= new IrisFX(this.scene);
     else if (this.gear.weapon.combo==='dusk') this.comboFX = this.duskFX ||= new DuskFX(this.scene);
+    else if (this.gear.weapon.combo==='blood') this.comboFX = this.bloodFX ||= new BloodFX(this.scene);
     else this.comboFX = null;
     this.hero.equip(id, this.gear.weapon);
     this.far = 0; this.goal = this.path = null;
     if (this.gear.weapon.shot) this.firearms ||= new Firearms(this.scene);
     this.firearms?.select(this.gear.weapon.shot);
-    this.ui.weapon(!!this.gear.weapon.shot, this.gear.weapon.combo);
+    this.ui.weapon(!!this.gear.weapon.shot, this.gear.weapon.combo, this.gear.weapon.secondary);
     this.hero.rate = this.P.pace; this.hero.long = this.P.reach;
   }
   /* ---- actions ---- */
   begin(a, input) {
     const p = this.pos; if (a === 'dodge') { if (this.cd.dodge > 0 && !(this.P.k.ghost && this.rolls < 1)) return false; this.rolls = this.cd.dodge > 0 ? this.rolls + 1 : 0; this.P.roll = 3; const d = this.want[0] || this.want[1] ? Math.atan2(this.want[0], this.want[1]) : this.face; this.face = d; this.state = 'dodge'; this.st = 0; this.far = 0; this.cd.dodge = this.P.rollBack; this.dd = [Math.sin(d), Math.cos(d)]; this.hero.stop(); this.snd.dodge(); this.noise(7); this.scatter(p.x, p.y, p.z, 7, [0x8fa39b, 0xb7c7bf], { v: 1.6, h: .1, up: 1.6, l: .35, s: R => [.04, .1 + R() * .1, .04] }); return true; }
+    if (a==='secondary') {
+      if (!this.gear.weapon.secondary || this.cd.secondary>0) return false;
+      return beginCombo(this,input,true);
+    }
     if (this.gear.weapon.combo) return beginCombo(this,input);
     const shot = this.gear.weapon.shot;
     if (shot) {
@@ -100,7 +107,8 @@ export class Game {
   // the blade crosses in front: everything in its path is thrown the way it was travelling
   strike() {
     this.attack = this.gear.attack(this.sw.dir < 0);
-    if (this.sw.stage) this.attack.power *= this.sw.power;
+    if (this.sw.secondary) { this.attack.cost = 0; this.attack.power = 1; }
+    if (this.sw.stage) { this.attack.basePower = this.sw.power; this.attack.power *= this.sw.power; }
     const p = this.pos, fx = Math.sin(this.face), fz = Math.cos(this.face), D = this.sw.dir, side = this.sw.width ? 0 : D, sx = fz * side, sz = -fx * side, inReach = this.sw.stage ? t => withinCombo(this,t) : t => { const dx = t.x - p.x, dz = t.z - p.z, q = Math.hypot(dx, dz); return q < REACH * this.P.reach + t.r && Math.abs((t.y ?? heightAt(t.x, t.z)) - p.y) < 2 && (q < .9 || Math.abs(angDiff(Math.atan2(dx, dz), this.face)) < ARC); }; let near = null, nd = 9, beast = false, boxed = false, bronze = false, wood = false, straw = false, metal = false, lucky = false; const holy = [];  const touch = t => { const d = Math.hypot(t.x - p.x, t.z - p.z); if (d < nd) { nd = d; near = t; } };
     for (const d of this.dummies) if (!d.dead && inReach(d)) { straw = true; touch(d); const holyD = d.blessed > 0, B = this.P.sword(d), crit = B.crit, dmg = B.dmg * (B.twice ? 2 : 1); if (holyD && !B.judged) holy.push(d); if (B.judged) { d.blessed = 0; d.grace = 0; this.spells.verdict(d); } this.P.took(dmg); lucky ||= crit; d.hp -= dmg; d.hit = 1; d.bar = 3.5; d.tx += sx * .15 + fx * .07; d.tz += sz * .15 + fz * .07; d.vx += sx * 5.4 + fx * 2.4; d.vz += sz * 5.4 + fz * 2.4; this.ui.damage(d.x, 2.45, d.z, dmg, crit); this.scatter(d.x + .42, .95, d.z + .42, crit ? 34 : 24, [0xf0c060, 0xd9a040, 0xffdf98, 0xb07c34], { v: 2, up: 3.2, dx: sx * 3.6 + fx * 1.2, dz: sz * 3.6 + fz * 1.2, l: .8, s: R => [.034, .18 + R() * .26, .034] }); if (d.hp <= 0) { d.dead = 5; d.m.visible = false; this.cols.splice(this.cols.indexOf(d.c), 1); this.scatter(d.x, .8, d.z, 46, [0xd4ae62, 0xb98f48, 0x6b4c33, 0xc9b489], { v: 3.4, h: 1.4, l: 2, dx: sx * 3, dz: sz * 3 }); this.snd.smash(0, [d.x, d.z]); this.snd.smash(1, [d.x, d.z]); } }
     this.noise(11); for (const f of this.foes) if (!f.dead && inReach(f)) { metal = true; if (f.hound) { beast = true; boxed ||= f.state === 'coffin'; } else bronze = true; touch(f); const B = this.P.sword(f), crit = B.crit, dmg = B.dmg; if (f.blessed > 0 && !B.judged) holy.push(f); if (B.judged) { f.blessed = 0; f.grace = 0; this.spells.verdict(f); } this.P.took(dmg * (B.twice ? 2 : 1)); lucky ||= crit; f.poise += this.P.v('sg') / 100; if (B.twice) { f.hurt(B.dmg, 0, 0, this, true); this.ui.damage(f.x, f.y + (f.top || 3.0) + .75, f.z, B.dmg, crit); } f.hurt(dmg, sx * .8 + fx * .7, sz * .8 + fz * .7, this); this.ui.damage(f.x, f.y + (f.top || 3.0) + .2, f.z, dmg, crit); this.scatter(f.x + .35, f.y + 1.2, f.z + .35, crit ? 22 : 14, [0xd8c29a, 0xa98a5e, 0x7a4c38, 0x5a4030], { v: 1.9, up: 3, dx: sx * 3.4 + fx * 1.2, dz: sz * 3.4 + fz * 1.2, l: .7, s: R => [.05, .10 + R() * .16, .02] }); this.scatter(f.x + .2, f.y + 1.9, f.z + .2, crit ? 12 : 6, [0xffd27a, 0xffa53c, 0xfff0c0], { v: 2.6, h: .3, up: 3.4, dx: sx * 4, dz: sz * 4, l: .38, s: () => [.022, .09, .022] }); }
@@ -156,7 +164,7 @@ export class Game {
     if (this.hp > 0 && this.P.k.unbowed) { this.safe = .5; this.hurtBy = w.from; this.hero.hit.value = 1; this.punch = .7; this.jolt(dx, dz, 9); this.snd.wound(); this.ui.hurt?.(); return; } this.safe = 1.15; this.hurtBy = w.from; /* every ring of one wraith's combo can land; the pause only guards against the others */ { const kn = Math.max(0, 1 - this.P.v('kn') / 100); this.kb = [dx * 7.5 * w.big * kn, dz * 7.5 * w.big * kn]; } this.state = this.hp > 0 ? 'hurt' : 'fallen'; this.st = 0; this.path = this.goal = null; this.far = 0; this.hero.stop(); this.hero.ribbon.s.length = 0; this.hero.hit.value = 1; this.hero.play(this.hp > 0 ? 'hurt' : 'dead'); this.daze = 1; this.stop = .07; this.punch = 1; this.jolt(dx, dz, 16); this.hp > 0 ? this.snd.wound() : this.snd.fallen(); this.scatter(this.pos.x, this.pos.y + 1.2, this.pos.z, 12, [0x8e2a20, 0x5e1a14, 0xc9b489], { v: 2, up: 3, dx: dx * 3, dz: dz * 3, l: .8, s: R => [.04, .08 + R() * .12, .03] }); this.ui.hurt?.();
     if (this.hp <= 0) { this.fallen = 1e-3; this.ui.caption({ n: 'The bell calls you back', d: 'Every soul comes back.' }, 4); }
   }
-  rise() { this.fallen = 0; this.state = 'free'; this.st = 0; this.hp = this.maxHp; this.mana = this.maxMana; this.pos.set(...(this.start || [0, 0, 9.2])); this.face = .8; this.vel = [0, 0]; this.kb = [0, 0]; this.safe = 2; this.hurtBy = null; this.waves.length = this.echoes.length = 0; this.hero.stop(.01); this.onRise?.(); this.P.ward = this.P.max; this.calmT = 0; for (const f of this.foes) this.wakeUp(f); this.snd.town(); }
+  rise() { this.drops = 0; this.fallen = 0; this.state = 'free'; this.st = 0; this.hp = this.maxHp; this.mana = this.maxMana; this.pos.set(...(this.start || [0, 0, 9.2])); this.face = .8; this.vel = [0, 0]; this.kb = [0, 0]; this.safe = 2; this.hurtBy = null; this.waves.length = this.echoes.length = 0; this.hero.stop(.01); this.onRise?.(); this.P.ward = this.P.max; this.calmT = 0; for (const f of this.foes) this.wakeUp(f); this.snd.town(); }
   met(f) { if (f.hound) { if (!this.told.hound) { this.told.hound = 1; this.ui.caption({ n: 'Coffin Hound', d: 'It is blind. When he knocks twice, it leaps at the last sound you made: the pale ring. Roll away and hold still.' }, 5.5); } return; } if (!this.told.met) { this.told.met = 1; this.ui.caption({ n: 'Bellwraith', d: 'He strikes his own head. Get outside the gold circle, or roll through the ring.' }, 5.5); } }
   wakeUp(f) { f.reset(); f.on = null; this.P.toughen(f); }
   // every kill is worth experience, and every level three points for the tree
@@ -169,7 +177,7 @@ export class Game {
 
   update(dt, input, basis) {
     this.firearms?.update(dt);
-    this.irisFX?.update(dt); this.duskFX?.update(dt);
+    this.irisFX?.update(dt); this.duskFX?.update(dt); this.bloodFX?.update(dt);
     // things that keep real time while the blow hangs: flash, camera, and whatever is about to come apart
     const raw = this.raw = dt; if (this.spark.visible) { const u = this.spark.material.uniforms.p; u.value += raw / .15; if (u.value >= 1) this.spark.visible = false; } this.flash.k *= Math.exp(-raw * 13); this.punch *= Math.exp(-raw * 11); for (let i = 0; i < 2; i++) this.kick[i] *= Math.exp(-raw * 12);
     for (const b of [...this.breaks]) if (b.burst > 0) { b.burst -= raw; const m = b.m.material.uniforms.uHit; if (m) m.value = Math.max(0, b.burst / .085) ** 1.5; b.m.position.x = b.x + (Math.random() - .5) * .07; b.m.position.z = b.z + (Math.random() - .5) * .07; if (b.burst <= 0) this.shatter(b); }
@@ -186,11 +194,21 @@ export class Game {
     else if (press || ((rail || combo) && input.k.has('KeyJ') && !this.fallen)) {
       // Two fast taps after the opener may request both remaining moves.
       if (combo && fresh && this.state === 'slash' && this.sw.stage === 1 && input.act === 'slash') input.comboThird = true;
-      if ((fresh || (again && !input.act)) && !(combo && input.act === 'dodge')) input.queue('slash');
+      if ((fresh || (again && !input.act)) && !(combo && (input.act === 'dodge' || input.act === 'secondary'))) input.queue('slash');
       input.lmbNew = false;
     }
     if (this.goal) { const g = this.goal, d = Math.hypot(g.x - p.x, g.z - p.z); if (g.dead || (g.m && !g.m.parent)) this.goal = null; else if (d < (shot ? shot.range : 1.9 + g.r)) { this.path = null; if (!this.goalHit || again) { this.goalHit = true; if (!input.act) input.queue('slash'); } if (!press) this.goal = null; } else if (!this.path || (this.pathT -= dt) <= 0) { this.pathT = .3; this.path = this.walkLine(p.x, p.z, g.x, g.z) ? [[g.x, g.z]] : this.findPath(g.x, g.z); } }
     if (this.path?.length) { const [tx, tz] = this.path[0], dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz); if (d < .22) { this.path.shift(); } else { wx = dx / d; wz = dz / d; } }
+    if (input.secondaryNew && this.gear.weapon.secondary && !this.fallen && input.act!=='dodge') {
+      if (this.cd.secondary>0) this.ui.no('secondary');
+      else {
+        input.comboThird=false; input.queue('secondary');
+        // An early request must survive the remaining wind-up even with slow attack speed.
+        if(this.state==='slash')input.actT=Math.max(input.actT,(this.sw.again-this.st)/this.P.pace+.12);
+        this.goal=this.path=null;
+      }
+    }
+    input.secondaryNew=false;
     this.want = [wx, wz]; let sp = Math.min(1, Math.hypot(wx, wz));
     input.tick(dt); this.st += dt * (this.state === 'slash' ? this.P.pace : 1); if (this.far > 0) this.far -= dt; const busy = this.state !== 'free';
     // A late tap survives the recharge. An earlier tap must not fire long after release.

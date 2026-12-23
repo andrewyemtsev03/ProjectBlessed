@@ -31,12 +31,12 @@ const poses=[
    [.93,guard[0]+2*PI,guard[1],guard[2],guard[3]+2*PI,...guard.slice(4)]]
 ];
 
-function sample(h,dt){
-  const p=h.duskPose ||= {q:guard.slice(),start:guard.slice(),velocity:guard.map(()=>0),carry:guard.map(()=>0),weight:0};
+function sample(h,dt,guard,poses){
+  const p=h.twoHandPose ||= {q:guard.slice(),start:guard.slice(),velocity:guard.map(()=>0),carry:guard.map(()=>0),weight:0};
   const w=h.comboMove,t=h.comboTime;
   p.weight+=(1-clamp(h.run*1.55)-p.weight)*(1-Math.exp(-dt*25));
   if(p.move!==w){
-    const chain=w && p.move && w.stage===p.move.stage%3+1;
+    const chain=w && p.move && (w.secondary || w.stage===p.move.stage%3+1);
     p.move=w;
     for(let i=0;i<7;i++){
       if(i===0 || i===3)p.q[i]=Math.atan2(sin(p.q[i]),cos(p.q[i]));
@@ -65,8 +65,9 @@ function sample(h,dt){
   return p;
 }
 
-export function reapPose(h,dt){
-  const {q,weight}=sample(h,dt),w=h.comboMove,t=h.comboTime;
+export function twoHandPose(h,dt,style){
+  const blood=!!style;
+  const {q,weight}=sample(h,dt,style?.guard||guard,style?.poses||poses),w=h.comboMove,t=h.comboTime;
   const [yaw,tilt,roll,turn,bend,height,out]=q;
   const a=h.chA+yaw;
   const twist=.42*sin(turn);
@@ -90,15 +91,15 @@ export function reapPose(h,dt){
   grip.copy(h.root.position).addScaledVector(forward,out).addScaledVector(side,-.065);
   grip.y+=height+.022*sin(h.t*3)-h.run*.09;
   // The front hand slides up the haft during the wind-up.
-  const spacing=.42+.105*(1-out)-.115*Math.max(0,tilt);
-  hand.copy(grip).addScaledVector(shaft,-.09);
+  const spacing=blood?.22:.42+.105*(1-out)-.115*Math.max(0,tilt);
+  hand.copy(grip).addScaledVector(shaft,blood?.025:-.09);
   arm(h,'Right',-1,hand,side,shaft);
   if(!(h.cast<.62)){
     hand.copy(grip).addScaledVector(shaft,-spacing);
     arm(h,'Left',1,hand,side,shaft);
   }
   const mount=h.sword;
-  mount.scale.setScalar(.74*(h.long||1));
+  mount.scale.setScalar((blood?.83:.74)*(h.long||1));
   mount.parent.getWorldQuaternion(local);
   mount.position.copy(grip);mount.parent.worldToLocal(mount.position);
   normal.crossVectors(hook,shaft);

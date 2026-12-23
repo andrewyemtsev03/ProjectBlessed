@@ -189,29 +189,42 @@ export function forge(id, pattern) {
     }
     stone(0,187,46,74,53,sun);
   } else if (id === 'bloodletter') {
-    grip(blood,brass,0x58142a);
-    // One honed silver edge, a hooked spine and an open, meandering blood channel.
-    const body = [[0,120,40,29],[0,280,106,42],[-9,470,121,46],[-10,730,99,38],[-5,980,108,39],[11,1270,145,44],[39,1435,156,48],[15,1550,111,31],[-133,1740,0,0]];
-    edge(body,0x462736,0xd3a8a3);
-    for (let j=0;j<7;j++) {
-      const y=468+j*138, x=82+(j-2)**2*3.3;
-      edge([[x-54,y-84,0],[x,y+18,39],[x+69,y+67,26],[x+107,y+151,0]],black,0x9b7382);
+    // A long oxblood grip. Two talons cradle a garnet below the sharpened ricasso.
+    grip(blood,brass,0x501124);
+    turn([[-351,0],[-302,42],[-257,29],[-135,28],[-111,0]],0x451021);
+    for(let y=-271;y<100;y+=25)turn([[y-11,26],[y,31],[y+6,28]],y%100===-71?gold:black);
+    stone(0,-302,21,42,32,blood);
+    const bevel=0xeac6ae, wine=0x79132c;
+    const body=[[0,115,43,21],[0,259,91,42],[-6,396,126,44],[-16,616,98,35],[-8,1029,93,32],
+      [15,1302,122,41],[36,1434,143,45],[21,1515,116,33],[-89,1715,0,0]];
+    edge(body,0x362434,bevel);
+    // Leave the cutting edge clean. Three broken hooks interrupt the back of the blade.
+    for(const [x,y,r] of [[91,349,89],[73,498,57],[104,1184,95]]){
+      edge([[x-48,y-83,0],[x,y,37],[x+r*.68,y+57,21],[x+r,y+147,0]],iron,0xc58b76);
     }
-    for (const s of sides) {
-      edge([[0,225,0],[0,323,63],[-15,514,58],[11,710,39],[-26,933,38],[13,1170,50],[2,1314,53],[46,1420,53],[-79,1608,0]],black,0x85314b,s*34);
-      const vein = [[0,260,0],[0,390,24],[-21,513,16],[18,700,14],[-29,930,17],[17,1162,12],[0,1312,23],[51,1411,17],[-41,1544,0]];
-      edge(vein,0xff5950,blood,s*58,.75);
-      for (const [x,y,w] of vein.slice(2,-1)) {
-        const k = Math.sign(x) || -1;
-        edge([[x,y-44,w*.57],[x+k*47,y+23,5],[x+k*62,y+119,0]],blood,blood,s*51,.64);
+    for(const s of sides){
+      edge([[s*9,130,36],[s*111,158,46],[s*192,233,31],[s*216,341,18],[s*196,418,0]],black,gold);
+      edge([[s*52,130,0],[s*130,125,29],[s*206,51,0]],wine,bevel);
+      edge([[s*9,190,18],[s*101,248,24],[s*148,351,0]],brass,gold,s*38);
+      arc(0,202,65,10,gold,s*51,0,tau,1.46);
+      for(const f of sides){
+        const route=[[0,238,0],[-5,365,41],[-20,611,24],[4,829,17],[-19,1020,21],[27,1308,31],[42,1416,34],[-49,1630,0]];
+        if(s===1){
+          edge(route,black,0xa6573f,f*31);
+          edge(route.map(([x,y,w])=>[x,y,w*.46]),blood,wine,f*48,.69);
+          wire(route.slice(1,-1).map(([x,y,w])=>[x,y,f*(48+w*.23)]),3,0xffb18c,.86);
+        }
+        for(let j=0;j<3;j++){
+          const y=300+j*54;
+          edge([[s*15,y,0],[s*(74-j*8),y+45,13],[s*(104-j*7),y+117,0]],brass,bevel,f*42);
+        }
+        edge([[s*24+22,1291,0],[s*76+23,1404,12],[s*37+10,1513,7],[-65,1654,0]],wine,bevel,f*34);
+        for(let j=0;j<5;j++)star(s*52-10,675+74*j,j===2?13:7,f*35,gold);
       }
-      edge([[s*12,110,21],[s*113,153,52],[s*207,257,32],[s*225,386,0]],iron,0xbe8466);
-      edge([[s*43,131,0],[s*118,112,32],[s*199,46,0]],black,gold);
-      for (let j=0;j<3;j++) edge([[s*26,152+j*50,11],[s*(91-j*15),220+j*46,25],[s*(158-j*14),245+j*50,0]],brass,bone,s*49);
-      arc(0,202,71,14,brass,s*55,0,tau,1.42);
     }
-    stone(0,202,49,87,66,blood);
-    for (const s of sides) edge([[0,158,0],[0,199,9],[0,250,0]],black,black,s*142);
+    stone(0,202,46,82,62,blood);
+    stone(39,1414,22,60,47,blood);
+    for(const f of sides)edge([[0,151,0],[0,204,10],[0,252,0]],black,black,f*131);
   } else if (id === 'thread') {
     grip(moon,steel,0x232340);
     // Two needles bow around a suspended sequence of stars.

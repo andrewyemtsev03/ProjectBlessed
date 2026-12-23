@@ -11,12 +11,17 @@ const reap = [
   { stage:2, dir:-1, wind:.072, hit:.182, dodge:.248, again:.352, end:.66, travel:.64, reach:2.14, arc:1.67, power:1.38 },
   { stage:3, dir:1, wind:.148, hit:.322, dodge:.428, again:.659, end:.93, travel:1.08, reach:2.32, arc:Math.PI, power:2.4 }
 ];
+const cleave = [
+  { stage:1, dir:1, wind:.088, hit:.174, dodge:.224, again:.33, end:.56, travel:1.04, reach:2.15, arc:1.32, power:1 },
+  { stage:2, dir:-1, wind:.063, hit:.165, dodge:.215, again:.321, end:.57, travel:.58, reach:2.07, arc:1.18, power:1.13 },
+  { stage:3, dir:1, wind:.135, hit:.26, dodge:.345, again:.525, end:.77, travel:1.17, reach:2.28, arc:.81, power:1.81 }
+];
 const smooth = t => { t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
 const {sin,cos,hypot}=Math;
-export function beginCombo(g,input) {
-  const moves=g.gear.weapon.combo==='dusk'?reap:sequence;
-  const w=moves[g.far>0 && g.sw.stage ? g.sw.stage%3 : 0], p=g.pos;
-  const range=w.travel+w.reach*g.P.reach;
+export function beginCombo(g,input,secondary=false) {
+  const moves={dusk:reap,iris:sequence,blood:cleave}[g.gear.weapon.combo];
+  const w=secondary ? g.gear.weapon.secondary.move : moves[g.far>0 && g.sw.stage ? g.sw.stage%3 : 0], p=g.pos;
+  const range=w.travel+w.reach*(secondary?1:g.P.reach);
   const angle=bearing(g,input,range+.6);
   // A small amount of help for thin targets. Reacquire on each click, then commit.
   let score=.30, gap=Infinity;
@@ -47,7 +52,11 @@ export function advanceCombo(g,dt) {
   }
   if(!g.whoosh && t>=w.wind*.64){
     g.whoosh=true;
-    if(g.gear.weapon.combo==='dusk') {
+    if(g.gear.weapon.combo==='blood'){
+      const heavy=w.stage>=3;
+      g.snd.play('swing',{pick:w.dir<0?5:1,r:heavy?.64:.85,g:1.12,w:.12});
+      g.snd.play('clank',{r:heavy?.61:.91,g:.23,w:.13,wait:.046});
+    }else if(g.gear.weapon.combo==='dusk') {
       const big=w.stage===3;
       g.snd.play('swing',{pick:big?1:w.dir>0?2:5,r:big?.61:.78,g:1.1,w:.16});
       g.snd.play('swing',{pick:3,r:big?.86:1.09,g:.52,w:.12,wait:big?.168:.075});
@@ -65,14 +74,23 @@ export function resolveCombo(g) {
   if(g.did || g.st<g.sw.hit)return;
   // Show the instant of contact during hit-stop even if a long frame crossed it.
   g.did=true; g.face=g.turn; g.st=g.sw.hit;
-  g.far=g.sw.stage===3 ? 0 : .72/g.P.pace;
+  g.far=g.sw.stage>=3 ? 0 : .72/g.P.pace;
+  if(g.sw.secondary)g.cd.secondary=g.gear.weapon.secondary.cooldown;
   g.comboFX.stroke(g);
   g.strike();
+  if(g.gear.weapon.combo==='blood' && g.attack.landed){
+    if(g.sw.secondary){
+      const amount=g.drops*3;
+      if(g.P.k.vessel)g.P.ward+=Math.min(amount,Math.max(0,g.P.max-g.P.ward));
+      else if(amount)g.mend(amount);
+      g.drops=0;
+    }else if(g.attack.cost)g.drops=Math.min(3,g.drops+1);
+  }
 }
 
 export function withinCombo(g,t) {
   const w=g.sw,p=g.pos,x=t.x-p.x,z=t.z-p.z,d=hypot(x,z);
-  if(d>w.reach*g.P.reach+t.r || Math.abs((t.y??p.y)-p.y)>1.8)return false;
+  if(d>w.reach*(w.secondary?1:g.P.reach)+t.r || Math.abs((t.y??p.y)-p.y)>1.8)return false;
   const along=x*sin(g.face)+z*cos(g.face);
   if(!w.arc && along<0)return false;
   if(w.arc ? w.arc<Math.PI && along<cos(w.arc)*d : Math.abs(x*cos(g.face)-z*sin(g.face))>w.width+t.r)return false;

@@ -5,8 +5,12 @@ export const weapons = {
     effects: ['Standard reach and tempo', 'No cost to strike'] },
   bloodletter: { origin: 'town', name: 'Bloodletter', kind: 'Chaos  ·  Greatsword', color: '#ff7764', trail: [1,.06,.11],
     lore: 'The red line runs from the grip to the point. It flows the wrong way.',
-    effects: ['Spend 3 life on first contact for +45% damage to every target in that attack.', '−15% attack speed', 'No cost or bonus below 4 life. Uses ward with Vessel.'],
-    speed: .85, cost: 3, power: 1.45 },
+    effects: ['Left click: cleave \u2192 rising cut \u2192 overhead slam. Each connecting swing pays 3 life for +45% damage and stores one drop (max 3).',
+      'Right click / E: Rupture splits a 6.5 m line. Hit to reclaim 3 life per drop. Walls stop it. 2.6 s cooldown.',
+      'No payment below 4 life. Vessel pays and recovers ward instead.'],
+    combo:'blood', secondary:{name:'Rupture', cooldown:2.6,
+      move:{ stage:4, dir:1, wind:.13, hit:.256, dodge:.338, again:.492, end:.74, travel:.62, reach:6.5, width:.54, power:2.12, secondary:true } },
+    speed:.95, cost:3, power:1.45 },
   vesper: { origin: 'town', name: 'Vesper', kind: 'Bless  ·  Sunblade', color: '#ffc461', trail: [1,.68,.16],
     lore: 'They melted down the evening bell. Somewhere in the steel, the last note is still ringing.',
     effects: ['Restore 2 life on first contact per attack.', '+12% reach', '−10% damage'],
@@ -73,7 +77,7 @@ export class Equipment {
   hit(attack, life) {
     if (attack.landed) return { power: attack.power, spent: 0, heal: 0 };
     attack.landed = true;
-    if (attack.cost && life < attack.cost + 1) { attack.cost = 0; attack.power = 1; }
+    if (attack.cost && life < attack.cost + 1) { attack.cost = 0; attack.power = attack.basePower ?? 1; }
     return { power: attack.power, spent: attack.cost, heal: attack.heal };
   }
   kill(level) { return 4 * stacks(level, 'heart'); }
