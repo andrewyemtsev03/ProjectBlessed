@@ -1,5 +1,5 @@
 // map.js: the painted map. It shows the whole world, dark where you have not been, with the names of the places you found.
-import { SHEET as S } from './world.js';
+import { SHEET as S, LAND } from './world.js';
 const $ = i => document.getElementById(i), KEY = 'blessed.map.1', C = 8, N = 54, O = -216; // eight metre cells
 export class WorldMap {
   constructor(game, toPx, snd, zones, test) {
@@ -11,7 +11,7 @@ export class WorldMap {
   walk(p) { const c = ((p.z - O) / C | 0) * N + ((p.x - O) / C | 0); if (!this.been[c]) { this.been[c] = 1; this.new = 1; } for (const z of this.zones) if (!this.found.has(z[0]) && Math.hypot(p.x - z[2], p.z - z[3]) < z[4]) { this.found.add(z[0]); this.new = 1; } if (this.new && ++this.t > 90) { this.t = this.new = 0; this.keep(); } }
   keep() { if (this.test) return; try { localStorage.setItem(KEY, JSON.stringify({ b: [...this.been.keys()].filter(i => this.been[i]), f: [...this.found] })); } catch { /* private window */ } }
   // the night, a little lighter, as maps are
-  async show() { if (this.open) return; this.open = true; this.g.paused = true; $('map').hidden = false; this.snd.book(); if (!this.im) { const i = new Image(); i.src = 'art/far.webp'; await i.decode().catch(() => {}); if (i.naturalWidth) { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = i.naturalWidth; c.height = i.naturalHeight; x.drawImage(i, 0, 0); x.globalCompositeOperation = 'lighter'; x.globalAlpha = .75; x.drawImage(i, 0, 0); this.im = c; } } if (this.open) this.draw(); $('m-close').focus({ preventScroll: true }); }
+  async show() { if (this.open) return; this.open = true; this.g.paused = true; $('map').hidden = false; this.snd.book(); if (!this.im) { const i = new Image(); i.src = LAND + 'far.webp'; await i.decode().catch(() => {}); if (i.naturalWidth) { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = i.naturalWidth; c.height = i.naturalHeight; x.drawImage(i, 0, 0); x.globalCompositeOperation = 'lighter'; x.globalAlpha = .75; x.drawImage(i, 0, 0); this.im = c; } } if (this.open) this.draw(); $('m-close').focus({ preventScroll: true }); }
   hide() { if (!this.open) return; this.open = false; this.g.paused = false; $('map').hidden = true; this.snd.book(); this.onClose?.(); }
   draw() {
     const c = $('m-c'), box = $('map').getBoundingClientRect(), k = Math.min((box.width - 24) / S.PW, (box.height - 90) / S.PH), q = Math.min(2, devicePixelRatio || 1), W = Math.round(S.PW * k * q), H = Math.round(S.PH * k * q), x = c.getContext('2d'); c.width = W; c.height = H; c.style.width = W / q + 'px'; c.style.height = H / q + 'px'; if (!this.im) return;

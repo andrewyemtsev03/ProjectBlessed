@@ -3,12 +3,13 @@
 import * as THREE from 'three';
 import { heightAt as townAt, setLand, inside } from './town.js';
 
+export const LAND = (window.__land || (window.__test && location.search.match(/land=([\w/]+)/)?.[1]) || 'art') + '/'; // which land is loaded: the world, or one of the lab's test lands
 export const SHEET = { PW: 19456, PH: 12672, X0: 8448, Y0: 6144 }, SQ = 1024, AP = 16; // sheet size, its corner in the grid of the first painting; a square and the rim it shares with its neighbours
 const WALL = { x0: -44.6, x1: 44.6, z0: -58, z1: 36.6 }, inTown = (x, z) => x > WALL.x0 && x < WALL.x1 && z > WALL.z0 && z < WALL.z1;
 const bits = async u => { const b = await createImageBitmap(await (await fetch(u)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), c = new OffscreenCanvas(b.width, b.height), x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(b, 0, 0); return x.getImageData(0, 0, b.width, b.height); };
 
 export async function loadLand() {
-  const [D, im] = await Promise.all([fetch('art/land.json').then(r => r.json()), bits('art/land.webp')]), N = im.width, { x: GX, z: GZ, s: GS } = D.grid, H = new Float32Array(N * N), F = new Float32Array(N * N);
+  const [D, im] = await Promise.all([fetch(LAND + 'land.json').then(r => r.json()), bits(LAND + 'land.webp')]), N = im.width, { x: GX, z: GZ, s: GS } = D.grid, H = new Float32Array(N * N), F = new Float32Array(N * N);
   for (let i = 0; i < N * N; i++) { H[i] = (im.data[i * 4] * 256 + im.data[i * 4 + 1]) / 64 - 4; F[i] = (im.data[i * 4 + 2] - 128) / 24; }
   const at = (A, x, z) => { const u = Math.max(0, Math.min(N - 1.001, (x - GX) * GS)), v = Math.max(0, Math.min(N - 1.001, (z - GZ) * GS)), i = u | 0, j = v | 0, f = u - i, g = v - j, k = j * N + i; return (A[k] * (1 - f) + A[k + 1] * f) * (1 - g) + (A[k + N] * (1 - f) + A[k + N + 1] * f) * g; };
   // what stands in the way, sorted into four metre boxes so that only the near ones are asked
@@ -35,7 +36,7 @@ export class Squares {
   // four squares travel in one file, which is kept while you are near
   file(url) { let f = this.files.get(url); this.files.delete(url); if (!f) f = fetch(url).then(q => { if (!q.ok) throw 0; return q.blob(); }).catch(() => { this.files.delete(url); return null; }); this.files.set(url, f); if (this.files.size > 24) this.files.delete(this.files.keys().next().value); return f; }
   async image(url, i, j, plan) { const b = await this.file(url), n = SQ + 2 * AP; if (!b) return null; const t = new THREE.Texture(await createImageBitmap(b, (i & 1) * n, (j & 1) * n, n, n, { premultiplyAlpha: 'none', colorSpaceConversion: 'none', imageOrientation: 'flipY' })); t.flipY = false; t.premultiplyAlpha = false; t.minFilter = plan ? THREE.NearestFilter : THREE.LinearMipmapLinearFilter; t.magFilter = plan ? THREE.NearestFilter : THREE.LinearFilter; t.generateMipmaps = !plan; t.anisotropy = 4; t.needsUpdate = true; return t; }
-  load(i, j) { const k = i + '_' + j; if (this.map.has(k) || !this.has.has(k)) return null; const c = { i, j, used: this.t, m: null, on: false }; this.map.set(k, c); this.busy++; return c.wait = Promise.all([this.image(`art/w/${i >> 1}_${j >> 1}.webp`, i, j), this.image(`art/w/${i >> 1}_${j >> 1}p.webp`, i, j, true)]).then(([a, b]) => { this.busy--; if (!a || !b || !this.map.has(k)) { a?.dispose(); b?.dispose(); this.map.delete(k); return; } c.m = this.piece({ t: a, m: b, uO: new THREE.Vector4(i * SQ, j * SQ, SQ, SQ), uA: new THREE.Vector4(AP, AP, SQ + 2 * AP, SQ + 2 * AP) }, -10); c.a = a; c.b = b; (this.queue ||= []).push(c); }).catch(() => { this.busy--; this.map.delete(k); }); }
+  load(i, j) { const k = i + '_' + j; if (this.map.has(k) || !this.has.has(k)) return null; const c = { i, j, used: this.t, m: null, on: false }; this.map.set(k, c); this.busy++; return c.wait = Promise.all([this.image(`${LAND}w/${i >> 1}_${j >> 1}.webp`, i, j), this.image(`${LAND}w/${i >> 1}_${j >> 1}p.webp`, i, j, true)]).then(([a, b]) => { this.busy--; if (!a || !b || !this.map.has(k)) { a?.dispose(); b?.dispose(); this.map.delete(k); return; } c.m = this.piece({ t: a, m: b, uO: new THREE.Vector4(i * SQ, j * SQ, SQ, SQ), uA: new THREE.Vector4(AP, AP, SQ + 2 * AP, SQ + 2 * AP) }, -10); c.a = a; c.b = b; (this.queue ||= []).push(c); }).catch(() => { this.busy--; this.map.delete(k); }); }
   // V: the view on the sheet, x y w h from the top left. pull: which way the hero runs, so the next squares are there before him
   update(V, dx = 0, dy = 0) {
     this.t++; const q = this.queue?.shift(); if (q) { this.r.initTexture(q.a); this.r.initTexture(q.b); q.on = true; }

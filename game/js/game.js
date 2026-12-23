@@ -30,7 +30,7 @@ export class Game {
   /* ---- collision ---- */
   push(p, r) { const land = this.land, still = land ? land.near(p.x, p.z) : []; for (let n = 0; n < 3; n++) { let hit = false; for (const set of [this.cols, still]) for (const c of set) { const dx = p.x - c.x, dz = p.z - c.z; if (dx * dx + dz * dz > (c.r + r) ** 2) continue; if (c.disc) { const d = Math.hypot(dx, dz) || .001, o = c.r + r - d; if (o > 0) { p.x += dx / d * o; p.z += dz / d * o; hit = true; } continue; }
         const lx = c.c * dx - c.s * dz, lz = c.s * dx + c.c * dz, qx = Math.max(-c.hw, Math.min(c.hw, lx)), qz = Math.max(-c.hd, Math.min(c.hd, lz)); let ox = lx - qx, oz = lz - qz, d = Math.hypot(ox, oz); if (d >= r) continue; hit = true; if (d < 1e-5) { const ex = c.hw - Math.abs(lx), ez = c.hd - Math.abs(lz); if (ex < ez) { ox = Math.sign(lx) || 1; oz = 0; d = 1; const k = ex + r; p.x += c.c * ox * k; p.z += -c.s * ox * k; } else { oz = Math.sign(lz) || 1; const k = ez + r; p.x += c.s * oz * k; p.z += c.c * oz * k; } continue; } const k = (r - d) / d; ox *= k; oz *= k; p.x += c.c * ox + c.s * oz; p.z += -c.s * ox + c.c * oz; } if (!hit) break; }
-    if (land) land.limit(p, r); else { p.x = Math.max(BOUNDS.x0 + r, Math.min(BOUNDS.x1 - r, p.x)); p.z = Math.max(BOUNDS.z0 + r, Math.min(BOUNDS.z1 - r, p.z)); } }
+    if (land) { if (!(p === this.pos && this.leap)) land.limit(p, r); } else { p.x = Math.max(BOUNDS.x0 + r, Math.min(BOUNDS.x1 - r, p.x)); p.z = Math.max(BOUNDS.z0 + r, Math.min(BOUNDS.z1 - r, p.z)); } }
   blocked(x, z, r = .36) { for (const c of this.cols) if (inside(c, x, z, r)) return true; if (this.land) for (const c of this.land.near(x, z)) if (inside(c, x, z, r)) return true; return false; }
   stamp(G, cols) { for (const c of cols) { const r = c.r + .6; for (let j = Math.max(0, (c.z - r - G.z) * 2 | 0); j < Math.min(G.h, (c.z + r - G.z) * 2 + 1); j++) for (let i = Math.max(0, (c.x - r - G.x) * 2 | 0); i < Math.min(G.w, (c.x + r - G.x) * 2 + 1); i++) if (inside(c, G.x + (i + .5) / 2, G.z + (j + .5) / 2, .4)) G.b[j * G.w + i] = 1; } return G; }
   grid() { let G; if (this.land) { if (!this.base) this.base = this.stamp(this.land.grid(), this.land.cols); G = { ...this.base, b: this.base.b.slice() }; } else { G = { x: BOUNDS.x0, z: BOUNDS.z0, w: (BOUNDS.x1 - BOUNDS.x0) * 2, h: (BOUNDS.z1 - BOUNDS.z0) * 2 }; G.b = new Uint8Array(G.w * G.h); } this.G = this.stamp(G, this.cols); }
@@ -83,7 +83,7 @@ export class Game {
   }
   /* ---- actions ---- */
   begin(a, input) {
-    const p = this.pos; if (a === 'dodge') { if (this.cd.dodge > 0 && !(this.P.k.ghost && this.rolls < 1)) return false; this.rolls = this.cd.dodge > 0 ? this.rolls + 1 : 0; this.P.roll = 3; const d = this.want[0] || this.want[1] ? Math.atan2(this.want[0], this.want[1]) : this.face; this.face = d; this.state = 'dodge'; this.st = 0; this.far = 0; this.cd.dodge = this.P.rollBack; this.dd = [Math.sin(d), Math.cos(d)]; this.hero.stop(); this.snd.dodge(); this.noise(7); this.scatter(p.x, p.y, p.z, 7, [0x8fa39b, 0xb7c7bf], { v: 1.6, h: .1, up: 1.6, l: .35, s: R => [.04, .1 + R() * .1, .04] }); return true; }
+    const p = this.pos; if (a === 'dodge') { if (this.cd.dodge > 0 && !(this.P.k.ghost && this.rolls < 1)) return false; this.rolls = this.cd.dodge > 0 ? this.rolls + 1 : 0; this.P.roll = 3; const d = this.want[0] || this.want[1] ? Math.atan2(this.want[0], this.want[1]) : this.face; this.face = d; this.state = 'dodge'; this.st = 0; this.far = 0; this.cd.dodge = this.P.rollBack; this.dd = [Math.sin(d), Math.cos(d)]; this.leap = this.canLeap ? this.canLeap(p, this.dd) : 0; this.hero.stop(); this.snd.dodge(); this.noise(7); this.scatter(p.x, p.y, p.z, 7, [0x8fa39b, 0xb7c7bf], { v: 1.6, h: .1, up: 1.6, l: .35, s: R => [.04, .1 + R() * .1, .04] }); return true; }
     if (a==='secondary') {
       if (!this.gear.weapon.secondary || this.cd.secondary>0) return false;
       return beginCombo(this,input,true);
@@ -221,13 +221,13 @@ export class Game {
       if (this.state !== 'slash' || this.sw.stage !== 1 || input.act !== 'slash') input.comboThird = false;
     }
     let vx = 0, vz = 0, tumble = 0;
-    if (this.state === 'free') { vx = wx * SPEED * this.P.speed; vz = wz * SPEED * this.P.speed; if (sp > .05) { const t = Math.atan2(wx, wz); this.face += angDiff(t, this.face) * Math.min(1, dt * 14); } }
+    if (this.state === 'free') { const go = SPEED * this.P.speed * (1 + .36 * (this.stride || 0)); vx = wx * go; vz = wz * go; if (sp > .05) { const t = Math.atan2(wx, wz); this.face += angDiff(t, this.face) * Math.min(1, dt * 14); } }
     else if (this.state === 'fire') {
       const speed = SPEED * (rail ? this.P.speed : .55);
       vx = wx * speed; vz = wz * speed;
       if (this.st >= .16) this.state = 'free';
     }
-    else if (this.state === 'dodge') { const D = .44, t = this.st / D; if (t >= 1) this.state = 'free'; else { const v = 12.5 * this.P.rollFar * (1 - t * t * .75); vx = this.dd[0] * v; vz = this.dd[1] * v; tumble = Math.max(.001, t); } }
+    else if (this.state === 'dodge') { const D = .44, t = this.st / D; if (t >= 1) { this.state = 'free'; if (this.leap) { this.leap = 0; this.leapt = true; } } else { const v = 12.5 * (this.leap || this.P.rollFar) * (1 - t * t * .75); vx = this.dd[0] * v; vz = this.dd[1] * v; tumble = Math.max(.001, t); } }
     else if (this.state === 'slash' && this.sw.stage) {
       const forward = advanceCombo(this,dt);
       const brace = combo==='blood' ? (this.sw.stage>=3?.105:.058) : .018;
@@ -247,7 +247,7 @@ export class Game {
     if (h.comboMove) resolveCombo(this);
     h.comboTime = this.st;
     if (tracking) this.face = bearing(this,input);
-    const v = Math.hypot(...this.vel) / SPEED / (this.state === 'free' ? this.P.speed : 1); h.root.position.copy(p); { // feet walk where they are going, forwards or backwards; the rest of him faces what he is aiming at
+    const v = Math.hypot(...this.vel) / SPEED / (this.state === 'free' ? this.P.speed : 1); h.root.position.copy(p); if (this.leap && this.state === 'dodge') h.root.position.y += Math.sin(Math.min(1, this.st / .44) * Math.PI) * .75; { // feet walk where they are going, forwards or backwards; the rest of him faces what he is aiming at
       const strafe = tracking; let to = this.face, back = 1; if (strafe && v > .06) { const m = Math.atan2(this.vel[0], this.vel[1]), q = angDiff(m, this.face); if (Math.abs(q) > (this.wasBack ? 1.45 : 1.75)) { back = -1; to = m + Math.PI; } else to = m; } this.wasBack = back < 0; if (strafe) {
         this.legs += angDiff(to,this.legs) * Math.min(1,dt*(tracking ? 18 : 11));
         if (tracking) this.legs = this.face - Math.max(-1.07,Math.min(1.07,angDiff(this.face,this.legs)));
@@ -255,7 +255,7 @@ export class Game {
     h.fireTime = rail ? (this.firing ? 0 : this.firearms.rail.age) : this.state === 'fire' ? this.st : -1;
     if (tracking) h.back = this.wasBack ? -1 : 1;
     if (h.comboMove && wx*Math.sin(this.face)+wz*Math.cos(this.face)<-.1) h.back = -1;
-    h.tumble = tumble; h.update(dt, h.comboMove ? h.comboWalk : tracking || this.state === 'free' ? Math.min(1, v) : 0, p.y); if ((this.state === 'free') && v > .3) { this.stepAcc += v * SPEED * dt; if (this.stepAcc > 1.75) { this.stepAcc = 0; if (this.state === 'free') this.noise(9); this.snd.step((this.land && this.land.soft(p.x, p.z)) || (p.x > 12.6 && p.x < 30 && p.z < -18.5 && p.z > -51) || (p.x > 17.4 && p.x < 32 && p.z > -16 && p.z < -1.8)); if (p.y < .1) this.scatter(p.x, .02, p.z, 2, [0x9fb3aa], { v: .9, h: .05, up: .8, l: .25, s: R => [.03, .08 + R() * .06, .03] }); } }
+    h.tumble = tumble; h.update(dt, h.comboMove ? h.comboWalk : tracking || this.state === 'free' ? Math.min(1 + .3 * (this.stride || 0), v) : 0, p.y); if ((this.state === 'free') && v > .3) { this.stepAcc += v * SPEED * dt; if (this.stepAcc > 1.75) { this.stepAcc = 0; if (this.state === 'free') this.noise(9); this.onStep?.(p); this.snd.step((this.land && this.land.soft(p.x, p.z)) || (p.x > 12.6 && p.x < 30 && p.z < -18.5 && p.z > -51) || (p.x > 17.4 && p.x < 32 && p.z > -16 && p.z < -1.8)); if (p.y < .1) this.scatter(p.x, .02, p.z, 2, [0x9fb3aa], { v: .9, h: .05, up: .8, l: .25, s: R => [.03, .08 + R() * .06, .03] }); } }
     if (h.comboMove) this.comboFX.follow(this);
     if (rail) this.firearms.aim(this,input);
     else if (this.firing) this.firearms.fire(this);
