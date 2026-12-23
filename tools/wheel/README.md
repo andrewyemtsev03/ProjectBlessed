@@ -10,7 +10,7 @@ The viewer loads the game asset and timing file directly. For an offline copy, r
 
 The 145k triangle GLB has one attack and one idle. Loop Captive while the wheel is stationary.
 Last_Revolution contains root motion on Track, with the torso bracing and recoiling under the Rim joint.
-The skin and skeleton share the scene root. Transform the whole scene to place an instance.
+The skinned mesh and skeleton share Track as their moving parent. Transform the whole scene to place an instance.
 The viewer supplies sparks, sound and warnings. The asset has no town spawner, AI or live damage hooks.
 
 The committed GLB is ready to view. To rebake, use Python with NumPy and the original GLB from

@@ -204,7 +204,9 @@ def attach(g, track, indices, weights):
         nodes[ids[parent]].setdefault('children',[]).append(len(nodes))
         ids.append(len(nodes))
         nodes.append(dict(name=name,translation=offset.tolist()))
-    g['scenes'][0]['nodes'].append(len(nodes))
+    # Keep the mesh and skeleton under Track so cached mesh-local bounds
+    # travel with the roll, including when the camera follows the endpoint.
+    nodes[0]['children'].append(len(nodes))
     nodes.append(dict(name='Prisoner',mesh=0,skin=0))
     ibm = np.tile(np.eye(4),(len(ids),1,1))
     ibm[:,3,:3] = -np.array([p for _,_,p in JOINTS])

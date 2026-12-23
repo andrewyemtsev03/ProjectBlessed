@@ -34,7 +34,10 @@ assert.deepEqual(model.animations.map(c => c.name), ['Last_Revolution', 'Captive
 assert.equal(model.nodes[2].name, 'Rim');
 assert.equal(model.skins[0].skeleton, 2);
 assert.equal(model.skins[0].joints[0], 2);
-assert.ok(model.nodes.some(n => n.mesh === 0 && n.skin === 0));
+const carrier = model.nodes.find(n => n.name === 'Track');
+const prisoner = model.nodes.findIndex(n => n.mesh === 0 && n.skin === 0);
+assert.ok(carrier.children.includes(prisoner), 'Mesh bounds must follow the roll');
+assert.ok(carrier.children.includes(1) && model.nodes[1].children.includes(2), 'Axle must share Track with the mesh');
 console.log('Verified the roll path, swept hits and safe areas.');
 
 // Verify ground support at each exported key, including the intentional brake hop.
