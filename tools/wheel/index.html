@@ -1,7 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Broken Wheel • Project Blessed</title>
 <style>
-@font-face{font-family:G;src:url(data:font/woff2;base64,~font~)}
+@font-face{font-family:G;src:url(../../game/fonts/grenze-500.woff2)}
 *{box-sizing:border-box}body{margin:0;background:#0c0c0f;color:#efdfca;font:16px/1.45 Georgia;overflow:hidden}
 canvas{position:absolute;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 section{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 63% 43%,transparent 32%,#05060a42 72%,#05060ad6),linear-gradient(90deg,#09090cf2 0%,transparent 40%),linear-gradient(0deg,#080709f7,transparent 18%)}
@@ -32,8 +33,12 @@ p{color:#ccbeb1;margin:9px 0}footer{bottom:4%;gap:12px}input{accent-color:#db995
 <div class=measure><div><span>1.10 s</span><small>Windup</small></div><div><span>1.12 s</span><small>Roll</small></div><div><span>1.60 s</span><small>Opening</small></div></div></article>
 <aside><p id=result></p><small id=phase></small><p id=hint>Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Click stone to test a dodge</p></aside>
 <footer><button id=play disabled>Loading</button><button id=restart>Reset</button><input aria-label="Scrub motion" type=range min=0 max=1000 value=0><span id=timer></span><button id=speed>1×</button></footer></section>
-<script>~lib~</script><script>{~loader~
-window.Loader=GLTFLoader}</script><script>
+<script type="module">
+import * as THREE from '../../game/lib/three.module.min.js'
+import {GLTFLoader} from '../last-door/GLTFLoader.js'
+import {wheelHit,wheelPath} from '../../game/js/wheel.js'
+const asset='../../game/wheel/Broken-Wheel.glb'
+const spec=await (await fetch('../../game/wheel/Broken-Wheel.json')).json()
 const T=THREE,$=s=>document.querySelector(s),canvas=$('canvas'),r=new T.WebGLRenderer({canvas,antialias:true}),s=new T.Scene(),c=new T.PerspectiveCamera(32,1,.05,65),V=(...a)=>new T.Vector3(...a),{sin,cos,PI,exp,pow,max,min}=Math,tau=PI*2
 r.setPixelRatio(min(devicePixelRatio,1.7));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.outputColorSpace=T.SRGBColorSpace
 s.background=new T.Color(0x101015);s.fog=new T.FogExp2(0x12121a,.069)
@@ -123,8 +128,7 @@ canvas.onpointerup=e=>{
  if(!p)return
  dirty=true;probe=probe&&probe.distanceTo(p)<.29?null:p
 }
-const spec=~spec~
-~collision~
+
 function checkProbe(){
  marker.visible=pin.visible=!!probe
  let label=$('#result')
@@ -139,8 +143,8 @@ function checkProbe(){
 
 canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){dirty=true;angle-=e.movementX*.009;pitch=min(1.48,max(.04,pitch+e.movementY*.008))}}
 canvas.onwheel=e=>{dirty=true;zoom=max(.21,min(2.4,zoom*exp(e.deltaY*.001)))}
-onkeydown=e=>{if(e.code==='Space'&&!e.repeat&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}}
-onresize=()=>{dirty=true;c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)};onresize()
+window.onkeydown=e=>{if(e.code==='Space'&&!e.repeat&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}}
+window.onresize=()=>{dirty=true;c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)};onresize()
 $('#audio').onclick=()=>{ctx??=new AudioContext();ctx.resume();muted=!muted;$('#audio').textContent=muted?'Sound off':'Sound on';if(!muted)hit(.38,580,.18)}
 function hit(vol,hz,len){
  if(!ctx||muted)return
@@ -234,7 +238,7 @@ function tick(now){
  if(playing||dirty){draw();dirty=false}
  requestAnimationFrame(tick)
 }
-new Loader().parse(Uint8Array.from(atob('~asset~'),v=>v.charCodeAt(0)).buffer,'',g=>{
+new GLTFLoader().load(asset,g=>{
  model=add(g.scene);mix=new T.AnimationMixer(model)
  model.traverse(m=>{if(m.isMesh){
   m.castShadow=true;m.receiveShadow=true;m.material.roughness=.85;m.material.envMapIntensity=1.16
@@ -247,5 +251,5 @@ new Loader().parse(Uint8Array.from(atob('~asset~'),v=>v.charCodeAt(0)).buffer,''
  body=mix.clipAction(new T.AnimationClip('Bracing',dur,clip.tracks.filter(tr=>!carrier(tr)))).play()
  idle=mix.clipAction(g.animations[1]).play()
  $('#play').disabled=false;updateView(0);pause(true);requestAnimationFrame(tick)
-},err=>{$('#phase').textContent='Unable to load model';console.error(err)})
+},undefined,err=>{$('#phase').textContent='Unable to load model';console.error(err)})
 </script></body></html>
