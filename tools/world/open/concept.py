@@ -1,7 +1,7 @@
 # Concepts for a region: one bold idea, clean ground, almost nothing in the way. Shown to the owner before anything is built
 import cv2,numpy as np,os
 from concurrent.futures import ThreadPoolExecutor
-import place as p,parish as r
+import place as p,vigil as r
 D='/home/claude/work/open/concept';os.makedirs(D,exist_ok=True)
 Q='''Use your built-in image generation tool to EDIT the attached image. Do not write code or draw with scripts. Make exactly one image, landscape 1536x1024.
 It is a region of a dark gothic action role-playing game (think of the grandest areas in Diablo or Path of Exile), seen by a fixed high isometric camera, no horizon, no perspective. The cathedral with the round glass floor (upper left) and the walled town with its gate (upper right) are finished and stay exactly as they are. Paint all of the flat grey area. A person is only 13 pixels tall here.

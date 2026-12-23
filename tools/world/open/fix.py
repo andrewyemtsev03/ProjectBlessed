@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import place as p
 D=p.O+'/fix';os.makedirs(D,exist_ok=True)
 Q='''Use your built-in image generation tool to EDIT the attached image. Do not write code or draw with scripts. Make exactly one image, landscape 1536x1024.
-It is a piece of a finished isometric game map: a ruined flooded cathedral in a black swamp, in the rain. A player walks around in it, so every floor, stair and path must make sense: you must be able to see how one gets from one to the next.
+It is a piece of a finished isometric game map in the rain. A player walks around in it, so every floor, stair and path must make sense: you must be able to see how one gets from one to the next.
 Something here is wrong. {t}
 Everything else stays exactly as it is: same place, same size, same fixed isometric camera, same darkness, sharpness and ink-and-paint style, and everything near the four edges is unchanged. No people, no text, no border, no candles. When done, copy the resulting PNG to ./painted.png and print its pixel size.
 '''
