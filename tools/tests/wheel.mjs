@@ -18,8 +18,8 @@ for (const [i, clip] of spec.clips.entries()) {
   const pos = model.accessors[anim.samplers[track.sampler].output];
   const offset = data + model.bufferViews[pos.bufferView].byteOffset;
   for (const [pass,[a,b]] of clip.charges.entries()) {
-    for (let f = Math.round(a*50); f <= Math.round(b*50); f++) {
-      const t = f/50, x = bytes.readFloatLE(offset + 12*f), z = bytes.readFloatLE(offset + 12*f + 8);
+    for (let f = Math.round(a*100); f <= Math.round(b*100); f++) {
+      const t = f/100, x = bytes.readFloatLE(offset + 12*f), z = bytes.readFloatLE(offset + 12*f + 8);
       const q = (t-a)/(b-a), [px,pz] = wheelPath(spec, q*q*(1.9-.9*q), pass);
       assert.ok(Math.hypot(x-px,z-pz) < .001);
       assert.equal(wheelHit(spec, clip, t-.02,t,x,z), 'rim-' + pass);
@@ -30,28 +30,31 @@ for (const [i, clip] of spec.clips.entries()) {
     assert.equal(wheelHit(spec,clip,a,b,-2,-2),null);
   }
 }
-const hit = (i,t,x,z) => wheelHit(spec,spec.clips[i],t-.01,t,x,z);
-assert.equal(hit(3,.86,1.9,-.83),'spoke');
-assert.equal(hit(3,.86,1.9,.83),null);
-assert.equal(hit(5,.85,1,0),'slam');
-assert.equal(hit(5,.85,2,0),null);
-assert.equal(hit(5,.8,1,0),null);
-console.log('Verified six clips, charge positions, swept hits, telegraphs and safe areas.');
+assert.equal(model.animations.length, 1);
+assert.equal(model.animations[0].name, 'Last_Revolution');
+assert.equal(model.nodes[2].mesh, 0);
+assert.equal(model.nodes[2].name, 'Rim');
+assert.ok(!model.skins);
+console.log('Verified the rigid roll, path, swept hits and safe areas.');
 
-// The tattered hem and the wood beneath it are fused in the original sculpt.
-// No rider joint may pull the lower half or the rim away from the axle.
-const attrs = model.meshes[0].primitives[0].attributes;
-function values(id, Type, size) {
-  const a = model.accessors[id];
-  return new Type(bytes.buffer, bytes.byteOffset + data + model.bufferViews[a.bufferView].byteOffset + (a.byteOffset || 0), a.count * size);
+// Verify ground support at each exported key, including the intentional brake hop.
+function floats(i, size) {
+  const a = model.accessors[i];
+  return new Float32Array(bytes.buffer, bytes.byteOffset + data + model.bufferViews[a.bufferView].byteOffset, a.count * size);
 }
-const p = values(attrs.POSITION, Float32Array, 3);
-const w = values(attrs.WEIGHTS_0, Float32Array, 4);
-const joints = values(attrs.JOINTS_0, Uint8Array, 4);
-for (let i = 0; i < p.length/3; i++) {
-  const y = p[3*i+1] - 1.42, z = p[3*i+2];
-  if (y > 0 && Math.hypot(y,z) < 1.15501) continue;
-  assert.equal(joints[4*i], 0);
-  assert.equal(w[4*i], 1);
+const clip = model.animations[0];
+const values = (node, path) => {
+  const channel = clip.channels.find(c => c.target.node === node && c.target.path === path);
+  return floats(clip.samplers[channel.sampler].output, path === 'rotation' ? 4 : 3);
+};
+const p = floats(model.meshes[0].primitives[0].attributes.POSITION, 3);
+const height = values(1, 'translation'), lean = values(1, 'rotation'), spin = values(2, 'rotation');
+for (let i = 0; i < height.length/3; i++) {
+  const a = 2*Math.atan2(lean[4*i+2],lean[4*i+3]), b = 2*Math.atan2(spin[4*i],spin[4*i+3]);
+  const x = Math.sin(a), y = Math.cos(a)*Math.cos(b), z = -Math.cos(a)*Math.sin(b);
+  let low = Infinity;
+  for (let n = 0; n < p.length; n += 3) low = Math.min(low, x*p[n]+y*p[n+1]+z*p[n+2]);
+  const gap = low + height[3*i+1];
+  assert.ok(gap >= -.0001 && gap < (i > 222 && i < 258 ? .161 : .0001), 'ground at key ' + i);
 }
-console.log('Lower half and rim are rigid.');
+console.log('Checked ground contact at every keyframe.');

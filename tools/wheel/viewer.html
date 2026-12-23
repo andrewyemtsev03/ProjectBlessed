@@ -1,32 +1,64 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Broken Wheel • Project Blessed</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Broken Wheel • Project Blessed</title>
 <style>
 @font-face{font-family:G;src:url(data:font/woff2;base64,~font~)}
-*{box-sizing:border-box}body{margin:0;color:#eadfce;background:#0a0b0e;font:15px/1.45 Georgia;overflow:hidden}
-canvas{position:absolute;inset:0;touch-action:none;cursor:grab}section{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 63% 43%,transparent 32%,#05060a6b 73%,#05060ac9),linear-gradient(90deg,#09090ced 0%,transparent 42%),linear-gradient(0deg,#080709f7,transparent 21%)}
-header,footer,.tools,nav{display:flex;align-items:center;gap:18px}
-header,footer,article{position:absolute;left:4%;right:4%}header{top:4%;padding-bottom:14px;border-bottom:1px solid #e4be7f38}
-header strong{font:25px G}small,button,label,#timer{font:600 10px/1.5 Arial;letter-spacing:.17em;text-transform:uppercase;color:#cfaa72}
-button,input{cursor:pointer;pointer-events:auto}button{background:#0d0c0e88;border:1px solid #b992594d;padding:10px 14px;color:#dbccb9}
-button:hover,button.active{background:#482519a3;color:#ffdaad;border-color:#ce8957}header button{margin-left:auto}article{top:19%;width:26%;max-width:340px}h1{font:400 clamp(40px,5.2vw,94px)/.96 G;margin:12px 0 24px;letter-spacing:-.02em;color:#ffeacb}
-nav{align-items:stretch;flex-direction:column;gap:0}nav button{background:none;font:20px G;letter-spacing:.01em;text-align:left;text-transform:none;border:0;border-bottom:1px solid #ffffff1c;padding:6px 8px;transition:.18s}nav button small{margin-right:18px;opacity:.7}nav button.active{box-shadow:inset 2px 0 #e49958;background:linear-gradient(90deg,#813b2199,transparent)}
-p{color:#c9bdb1;margin:12px 0}footer{bottom:4%;flex-wrap:wrap;gap:12px}input{accent-color:#db995e;flex:1;min-width:40px;height:4px}#phase{margin-left:auto;color:#f2bc7f}aside{position:absolute;right:4%;bottom:14%;text-align:right}#timer{letter-spacing:.06em}#hint{color:#b6a99e;font:italic 14px Georgia}#play{min-width:88px}
-@media(max-height:730px){article{top:16%}h1{margin:6px 0 13px}nav button{padding:3px 7px;font-size:18px}p{font-size:14px}}
-@media(max-width:720px){section{background:linear-gradient(#08080b96,transparent 32%,transparent 66%,#08080bd9)}header small,#hint,aside,.meta{display:none}article{top:12%;width:92%;max-width:none}h1{font-size:36px;margin:4px 0}nav{position:fixed;bottom:17%;left:4%;right:4%;display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:15px;text-align:center;padding:6px 0}nav small{display:none}p{position:fixed;bottom:9%;font-size:13px;margin:0;max-width:91%}footer{gap:4px;bottom:2%}button{padding:8px}#timer{display:none}#play{min-width:55px}header{top:1%;padding-bottom:6px}}
+*{box-sizing:border-box}body{margin:0;background:#0c0c0f;color:#efdfca;font:16px/1.45 Georgia;overflow:hidden}
+canvas{position:absolute;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+section{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 63% 43%,transparent 32%,#05060a42 72%,#05060ad6),linear-gradient(90deg,#09090cf2 0%,transparent 40%),linear-gradient(0deg,#080709f7,transparent 18%)}
+header,footer,nav,header>div,.measure{display:flex;align-items:center;gap:15px}
+header,footer,article{position:absolute;left:4%;right:4%}header{top:3%;padding-bottom:12px;border-bottom:1px solid #e4be7f33}
+header strong{font:25px G}small,button,#timer{font:600 10px/1.5 Arial;letter-spacing:.15em;text-transform:uppercase;color:#d9b27b}
+button,input{cursor:pointer;pointer-events:auto}button{background:#100e1199;border:1px solid #b992595c;padding:10px 14px;color:#dbccb9}
+button:hover,button.active{background:#482519a3;color:#ffdaad;border-color:#ce8957}
+header>div{margin-left:auto}article{top:24%;width:25%;max-width:330px}
+h1{font:400 clamp(48px,6.7vw,106px)/.85 G;margin:14px 0 27px;letter-spacing:-.02em;color:#ffeacb}
+h2{font:400 26px/1 G;margin:18px 0 8px}nav{gap:7px;flex-wrap:wrap}
+nav button{padding:8px 10px;letter-spacing:.095em;font-size:10px}
+.measure{gap:20px;padding-top:16px;border-top:1px solid #d9ae733b;margin:22px 0}
+.measure span{font:23px/1 G;display:block}.measure small{letter-spacing:.13em;font-size:9px}
+p{color:#ccbeb1;margin:9px 0}footer{bottom:4%;gap:12px}input{accent-color:#db995e;flex:1;min-width:22px;height:4px}
+#phase{color:#f2bc7f}aside{position:absolute;right:4%;bottom:13%;text-align:right}#timer{letter-spacing:.06em}
+#hint{color:#c6b8ab;font:italic 14px Georgia}#play{min-width:118px;background:linear-gradient(#823d24,#55241b);border-color:#b5754d;color:#ffe2b3}
+#play:hover{filter:brightness(1.35)}
+@media(max-height:750px){article{top:16%}h1{font-size:54px;margin:7px 0 20px}.measure{margin:15px 0}p{font-size:14px}}
+@media(max-height:560px){.measure,aside,p{display:none}h1{font-size:42px}}
+@media(max-width:720px){section{background:linear-gradient(#08080b96,transparent 27%,transparent 63%,#08080bd9)}header small,#hint,aside,.measure,h2{display:none}article{top:10%;width:92%;max-width:none}h1{font-size:38px;margin:4px 0}h1 br{display:none}nav{position:fixed;bottom:16%;left:4%;right:4%;justify-content:center}nav button{padding:8px}p{position:fixed;bottom:9%;font-size:13px;margin:0;max-width:90%}footer,header>div{gap:5px}footer{bottom:2%}button{padding:8px}#timer{display:none}#play{min-width:88px}header{top:1%;padding-bottom:6px}header strong{font-size:20px}}
 </style>
 <body><canvas></canvas><section>
-<header><strong>Project Blessed</strong><small>✦ &nbsp; The Funeral Procession &nbsp; / &nbsp; 04</small><button id=audio>Sound off</button></header>
-<article><small>Iron Toll &nbsp; ◆ &nbsp; Elite</small><h1>Broken Wheel</h1><nav></nav><p id=desc></p></article>
-<aside><p id=result></p><small id=phase></small><p id=hint>Click stone to test a dodge &nbsp; · &nbsp; Drag to orbit &nbsp; · &nbsp; Scroll to zoom</p></aside>
-<footer><button id=play>Pause</button><button id=restart>Replay</button><input aria-label="Scrub motion" type=range min=0 max=1000 value=0><span id=timer></span><button id=speed>1×</button><button id=view>Isometric</button></footer></section>
+<header><strong>Project Blessed</strong><small>✦ &nbsp; The Funeral Procession &nbsp; / &nbsp; 04</small><div><button id=audio>Sound off</button><button id=view>Isometric</button></div></header>
+<article><small>Iron Toll &nbsp; ◆ &nbsp; Elite</small><h1>Broken <br>Wheel</h1>
+<nav><button class=active>Full</button><button>Face</button><button>Rim</button><button>Rear</button></nav>
+<h2>Last Revolution</h2><p>Step inside the bend. Once the sparks mark his path, he cannot steer.</p>
+<div class=measure><div><span>1.10 s</span><small>Windup</small></div><div><span>1.12 s</span><small>Roll</small></div><div><span>1.60 s</span><small>Opening</small></div></div></article>
+<aside><p id=result></p><small id=phase></small><p id=hint>Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Click stone to test a dodge</p></aside>
+<footer><button id=play disabled>Loading</button><button id=restart>Reset</button><input aria-label="Scrub motion" type=range min=0 max=1000 value=0><span id=timer></span><button id=speed>1×</button></footer></section>
 <script>~lib~</script><script>{~loader~
 window.Loader=GLTFLoader}</script><script>
 const T=THREE,$=s=>document.querySelector(s),canvas=$('canvas'),r=new T.WebGLRenderer({canvas,antialias:true}),s=new T.Scene(),c=new T.PerspectiveCamera(32,1,.05,65),V=(...a)=>new T.Vector3(...a),{sin,cos,PI,exp,pow,max,min}=Math,tau=PI*2
 r.setPixelRatio(min(devicePixelRatio,1.7));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.outputColorSpace=T.SRGBColorSpace
-s.background=new T.Color(0x101015);s.fog=new T.FogExp2(0x111117,.069)
+s.background=new T.Color(0x101015);s.fog=new T.FogExp2(0x12121a,.069)
 function add(m,x=0,y=0,z=0){s.add(m);m.position.set(x,y,z);return m}
-add(new T.HemisphereLight(0xdbe5ff,0xffab82,1.24))
-const sun=add(new T.DirectionalLight(0xffdeb7,2.35),5,7,3),back=add(new T.DirectionalLight(0xaccfff,3),-4,3,-4),fire=add(new T.PointLight(0xff5111,3,4)),fill=add(new T.PointLight(0xff9a55,2,4))
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,bottom:-8,top:8,near:.1,far:28});sun.shadow.normalBias=.009;sun.shadow.bias=-.00018
+add(new T.HemisphereLight(0xdbe5ff,0xffab82,.86))
+const sun=add(new T.DirectionalLight(0xffe2c6,2.77),5,7,3),back=add(new T.DirectionalLight(0xaccfff,3.25),-4,3,-4),fire=add(new T.PointLight(0xff5819,3,4)),fill=add(new T.PointLight(0xffc49a,2,4))
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-4,right:4,bottom:-4,top:4,near:.1,far:28});sun.shadow.normalBias=.009;sun.shadow.bias=-.00018
+// Broad cold skylight, warm side bounce and narrow softboxes for the forged tread.
+function lightCards(){
+ const W=512,H=256,data=new Uint16Array(4*W*H)
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+  const phi=(i/W-.5)*tau,lat=(j/H-.5)*PI
+  const x=cos(lat)*cos(phi),y=sin(lat),z=cos(lat)*sin(phi)
+  const blue=.05+.14*max(y,0)+5*max(0,-.71*x+.65*y-.27*z)**36+1.95*max(0,.04*x+.32*y+.947*z)**56
+  const amber=.026+2.1*max(0,.615*x+.57*y-.545*z)**20+.75*max(0,-.7*z-.69*y)**39
+  let k=4*(j*W+i)
+  for(let v of [blue*.59+amber,blue*.77+.68*amber,blue+.41*amber,1])data[k++]=T.DataUtils.toHalfFloat(v)
+ }
+ const tex=new T.DataTexture(data,W,H,T.RGBAFormat,T.HalfFloatType)
+ tex.mapping=T.EquirectangularReflectionMapping;tex.needsUpdate=true
+ const pm=new T.PMREMGenerator(r)
+ s.environment=pm.fromEquirectangular(tex).texture
+ pm.dispose();tex.dispose()
+}
+lightCards()
 let seed=19;function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
 function texture(size,draw){let el=document.createElement('canvas');el.width=el.height=size;draw(el.getContext('2d'),size);return new T.CanvasTexture(el)}
 let tile=texture(1024,(g,N)=>{
@@ -38,11 +70,11 @@ for(let j=0;j<16;j++)for(let i=-1;i<8;i++){
 }
 let im=g.getImageData(0,0,N,N);for(let i=0;i<im.data.length;i+=4){let n=(rnd()-.5)*33;for(let j=0;j<3;j++)im.data[i+j]+=n}g.putImageData(im,0,0)})
 tile.wrapS=tile.wrapT=T.RepeatWrapping;tile.repeat.set(9,9);tile.anisotropy=4
-let floor=add(new T.Mesh(new T.PlaneGeometry(64,64),new T.MeshStandardMaterial({map:tile,color:0x363138,bumpMap:tile,bumpScale:.125,roughness:.73})));floor.rotation.x=-PI/2;floor.receiveShadow=true
+let floor=add(new T.Mesh(new T.PlaneGeometry(64,64),new T.MeshStandardMaterial({map:tile,envMapIntensity:.08,color:0x29272e,bumpMap:tile,bumpScale:.125,roughness:.73})));floor.rotation.x=-PI/2;floor.receiveShadow=true
 const basic=(color,opacity=1)=>new T.MeshBasicMaterial({color,transparent:true,opacity,depthWrite:false,side:T.DoubleSide})
 function ring(rad,w,col,op){let m=add(new T.Mesh(new T.RingGeometry(rad-w,rad,128),basic(col,op)),0,.009);m.rotation.x=-PI/2;return m}
 for(let rad of [2.05,2.12,5.8,5.83,6.03])ring(rad,.014,0xc08b53,.28)
-let stone=new T.MeshStandardMaterial({color:0x292732,roughness:.93})
+let stone=new T.MeshStandardMaterial({envMapIntensity:.11,color:0x18151a,roughness:.93})
 for(let i=0;i<44;i++){
  let a=i*tau/44,R=18+rnd()*3,H=4+rnd()*9
  for(let [h,y,w] of [[H,H/2,.72],[.65,.32,.95],[.18,.76,1],[.12,1,.8]]){
@@ -50,22 +82,28 @@ for(let i=0;i<44;i++){
  }}
 let halo=texture(128,g=>{let a=g.createRadialGradient(64,64,0,64,64,64);a.addColorStop(0,'white');a.addColorStop(.25,'#ffebbd66');a.addColorStop(1,'#ffbc5200');g.fillStyle=a;g.fillRect(0,0,128,128)})
 for(let i=0;i<30;i++){let a=i*2.4,m=add(new T.Sprite(new T.SpriteMaterial({map:halo,color:0xff8339,blending:T.AdditiveBlending,depthWrite:false})),16*cos(a),.35+rnd()*2,16*sin(a));m.userData.far=true;m.scale.setScalar(.24+rnd()*.8)}
-const data=[
-['Bound','Watch his shoulders. The prisoner pulls against the ropes before the wheel moves.'],
-['Last Revolution','Step inside the bend. Once the sparks mark his path, he cannot steer.'],
-['Wreck','Bait him into stone. Strike the exposed rider during the 1.6 second opening.'],
-['Loose Spoke','The left binding gives way. Circle the rim as he drives the splinter down.'],
-['Return Bend','He pivots for a second pass. The fresh trail gives you one more chance to dodge.'],
-['Tollfall','He heaves the axle back, then drops face first. Clear the ring and punish the rebound.']]
-let model,mix,clips,action,root,ax,tip,t=0,dur=4,idx=0,playing=true,iso=false,angle=.29,pitch=.27,zoom=1,rate=1,ctx,muted=true
-let track=$('input')
-data.forEach(([name],i)=>{let b=document.createElement('button');b.innerHTML='<small>0'+(i+1)+'</small>'+name;b.onclick=()=>select(i);$('nav').append(b)})
-function select(i){if(!model)return;idx=i;t=0;mix.stopAllAction();action=mix.clipAction(clips[i]);action.reset().setLoop(T.LoopOnce,1).play();action.clampWhenFinished=true;dur=clips[i].duration;$('#desc').textContent=data[i][1];document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('active',k===i));pause(false);draw()}
-function pause(v){playing=!v;$('#play').textContent=v?'Play':'Pause'}
-$('#play').onclick=()=>pause(playing);$('#restart').onclick=()=>select(idx)
+let model,mix,action,root,ax,t=0,dur=3.82,playing=false,iso=false,rate=1,ctx,muted=true
+let angle,pitch,zoom,detail,dirty=true
+const track=$('input'),views=document.querySelectorAll('nav button')
+function updateView(i){
+ detail=i;iso=i===4
+ ;[angle,pitch,zoom]=[[.44,.17,1],[-.23,.39,.345],[.74,.06,.43],[2.91,.22,1],[-.84,.85,1]][i]
+ views.forEach((b,j)=>b.classList.toggle('active',i===j))
+ $('#view').textContent=iso?'Close up':'Isometric'
+ dirty=true
+}
+views.forEach((b,i)=>b.onclick=()=>{pause(true);t=0;updateView(i)})
+function pause(v){playing=!v;$('#play').textContent=v?(t>=dur?'Replay roll':t>0?'Resume':'Play roll'):'Pause';dirty=true}
+function toggle(){
+ if(!model)return
+ if(!playing){if(detail===1||detail===2)updateView(0);if(t>=dur)t=0}
+ pause(playing)
+}
+$('#play').onclick=toggle
+$('#restart').onclick=()=>{t=0;pause(true);probe=null;updateView(0)}
 $('#speed').onclick=()=>{$('#speed').textContent=(rate=rate===1?.5:rate===.5?.25:1)+'×'}
-$('#view').onclick=()=>{iso=!iso;$('#view').textContent=iso?'Close up':'Isometric';zoom=1;angle=iso?-.84:.29;pitch=iso?.85:.24}
-track.oninput=()=>{pause(true);t=track.value/1000*dur;draw()}
+$('#view').onclick=()=>updateView(iso?0:4)
+track.oninput=()=>{if(detail===1||detail===2)updateView(0);t=track.value/1000*dur;pause(true)}
 let down,probe=null
 const marker=ring(.245,.035,0xb3f2ec,1),ray=new T.Raycaster()
 const pin=add(new T.Mesh(new T.OctahedronGeometry(.112),basic(0x9fffee)))
@@ -76,7 +114,7 @@ canvas.onpointerup=e=>{
  ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),c)
  const p=ray.intersectObject(floor)[0]?.point
  if(!p)return
- probe=probe&&probe.distanceTo(p)<.29?null:p
+ dirty=true;probe=probe&&probe.distanceTo(p)<.29?null:p
 }
 const spec=~spec~
 ~collision~
@@ -84,7 +122,7 @@ function checkProbe(){
  marker.visible=pin.visible=!!probe
  let label=$('#result')
  if(!probe){label.textContent='';return}
- let {x,z}=probe,clip=spec.clips[idx]
+ let {x,z}=probe,clip=spec.clips[0]
  marker.position.set(x,.041,z);pin.position.set(x,.39+sin(t*6)*.044,z)
  let now=wheelHit(spec,clip,0,t,x,z,.21),danger=wheelHit(spec,clip,0,dur,x,z,.21)
  let col=now?0xff3a19:danger?0xffb650:0x8cf6d6
@@ -92,10 +130,10 @@ function checkProbe(){
  label.style.color='#'+col.toString(16);label.textContent=now?'Hit':danger?'In range':'Clear'
 }
 
-canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){angle-=e.movementX*.009;pitch=min(1.48,max(.04,pitch+e.movementY*.008))}}
-canvas.onwheel=e=>zoom=max(.48,min(2.4,zoom*exp(e.deltaY*.001)))
-onkeydown=e=>{if(e.code==='Space'){e.preventDefault();pause(playing)}if(+e.key>=1&&+e.key<=6)select(+e.key-1)}
-onresize=()=>{c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)};onresize()
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){dirty=true;angle-=e.movementX*.009;pitch=min(1.48,max(.04,pitch+e.movementY*.008))}}
+canvas.onwheel=e=>{dirty=true;zoom=max(.21,min(2.4,zoom*exp(e.deltaY*.001)))}
+onkeydown=e=>{if(e.code==='Space'&&!e.repeat&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}}
+onresize=()=>{dirty=true;c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)};onresize()
 $('#audio').onclick=()=>{ctx??=new AudioContext();ctx.resume();muted=!muted;$('#audio').textContent=muted?'Sound off':'Sound on';if(!muted)hit(.38,580,.18)}
 function hit(vol,hz,len){
  if(!ctx||muted)return
@@ -103,93 +141,88 @@ function hit(vol,hz,len){
  let b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*len),ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(rnd()-.5)*.9
  let f=ctx.createBiquadFilter(),src=ctx.createBufferSource();src.buffer=b;f.frequency.value=hz*7;src.connect(f).connect(g);src.start()
 }
-function path(u,side){let k=.19,a=k*1.42*tau*u,v=V((1-cos(a))/k,.021,sin(a)/k);return side===1?v:path(1,1).sub(v)}
+function path(u){const [x,z]=wheelPath(spec,u);return V(x,.021,z)}
 function strip(w,col,op){let geo=new T.BufferGeometry(),arr=new T.BufferAttribute(new Float32Array(3*2*101),3),ids=[]
  for(let i=0;i<200;i++)ids.push(i,i+1,i+2)
  geo.setAttribute('position',arr);geo.setIndex(ids);let m=add(new T.Mesh(geo,basic(col,op)));m.frustumCulled=false
- return (mode,u,alpha)=>{m.visible=alpha>0;if(!m.visible)return
+ return (u,alpha)=>{m.visible=alpha>0;if(!m.visible)return
  m.material.opacity=alpha*op;geo.setDrawRange(0,6*Math.ceil(u*100))
  for(let i=0;i<=100;i++)for(let k of [-1,1]){
  let p=i/100,a=1.42*tau*.19*p,d=w+k*(w===0?.47:.018)
- let v=mode?path(p,mode):V(p*2.08,.019,-.78);arr.setXYZ(2*i+(k+1)/2,v.x+sin(a+PI/2)*d*(mode?1:0),.02,v.z+(mode?-sin(a)*d:d))}
+ let v=path(p);arr.setXYZ(2*i+(k+1)/2,v.x+sin(a+PI/2)*d,.02,v.z+(-sin(a)*d))}
  arr.needsUpdate=true}}
 let strips=[strip(0,0xf44c17,.2),strip(.47,0xff922e,.93),strip(-.47,0xff922e,.93)]
-let circle=ring(1.66,.042,0xff8022,1),pool=ring(1.66,1.66,0xfe4613,.22)
 let sparks=add(new T.InstancedMesh(new T.OctahedronGeometry(1),basic(0xffbc51),260));sparks.frustumCulled=false;sparks.material.blending=T.AdditiveBlending
 let dummy=new T.Object3D(),seeds=Array.from({length:260},()=>[rnd(),rnd(),rnd(),rnd()])
 let shadow=add(new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:halo,color:0,opacity:.93,transparent:true,depthWrite:false})));shadow.rotation.x=-PI/2
-let wall=path(1,1).add(V(1.6,0,-.21)),tomb=add(new T.Group(),wall.x,0,wall.z)
- for(let [w,h,y] of [[.58,.3,.15],[.47,.14,.37],[.4,.76,.81],[.46,.09,1.21],[.35,.24,1.35]]){
- let m=new T.Mesh(new T.CylinderGeometry(w*.94,w,h,8),new T.MeshStandardMaterial({color:0x56535a}));tomb.add(m);m.position.y=y;m.castShadow=true}
- let chips=Array.from({length:53},()=>add(new T.Mesh(new T.DodecahedronGeometry(1),stone)))
 function draw(){
  if(!model)return
  action.paused=false;action.time=min(t,dur-.0001);mix.update(0);model.updateMatrixWorld(true)
- let roll=[1,2,4].includes(idx),jab=idx===3,slam=idx===5,side=idx===4&&t>=3.02?-1:1,local=side===1?t:t-3.02,impact=roll?2.22:jab?.85:slam?.83:88,dt=local-impact,
- pos=root.position.clone(),a=ax.position.y,progress=min(1,local/(roll?1.1:.68)),flash=dt<0?0:exp(-dt*9),rush=roll&&local>1.1&&dt<0,crash=idx===2&&dt>.39?exp(-9*(dt-.39)):0
- let heat=flash+crash+(rush?.84:idx?progress*max(0,1-max(dt,0)*6):.01)
- for(let f of strips)f(roll?side:0,min(1,progress*1.45),(roll||jab)?min(1,local*8)*max(0,1-max(0,dt)*3):0)
- for(let m of [circle,pool])m.visible=slam&&dt<.19
- pool.material.opacity=.18*progress+.35*flash
- fire.position.copy(pos);fire.position.y=.44;fire.intensity=.11+heat*4+crash*9
- fill.position.copy(pos).add(V(1.25,1.83,-.55).applyQuaternion(root.quaternion));fill.intensity=1.65+heat
- let contact=V(0,-1.42,0).applyQuaternion(ax.quaternion).applyQuaternion(root.quaternion);contact.y=0;shadow.position.copy(pos).addScaledVector(contact,min(1,a));shadow.position.y=.013;shadow.scale.setScalar(2.6+(1.42-a)*2)
- tomb.visible=idx===2
- tomb.position.y=min(1,max(0,dt)*3)**2*(-1.65)
- for(let j=0;j<chips.length;j++){
-  let m=chips[j],p=seeds[j],u=dt-p[0]*.09
-  m.visible=idx===2&&u>0&&u<1.5
-  if(!m.visible)continue
-  m.position.copy(wall).add(V(-u*p[2]*3,.78+u*(p[1]*6-9*u),(p[0]-.5)*u*6))
-  m.position.y=max(.02,m.position.y);m.rotation.set(5*u,8*u*p[3],j)
-  m.scale.setScalar((.014+.095*p[1])*min(1,3*(1.5-u)))
- }
+ const dt=t-2.22,pos=root.position.clone(),a=ax.position.y,progress=min(1,t/1.1),flash=dt<0?0:exp(-dt*9),rush=t>1.1&&dt<0
+ sun.position.copy(pos).add(V(5,7,3));sun.target.position.copy(pos);sun.target.updateMatrixWorld()
+ const heat=flash+(rush?.84:progress*max(0,1-max(dt,0)*6))
+ for(let f of strips)f(min(1,progress*1.45),min(1,t*8)*max(0,1-max(0,dt)*3))
+ let contact=V(0,-1.42,0).applyQuaternion(ax.quaternion).applyQuaternion(root.quaternion);contact.y=0
+ shadow.position.copy(pos).add(contact);shadow.position.y=.013;shadow.scale.setScalar(2.6)
+ fire.position.copy(shadow.position);fire.position.y=.34;fire.intensity=.02+heat*4
+ fill.position.copy(pos).add(V(1.9,2.45,-.65).applyQuaternion(root.quaternion));fill.intensity=.61+heat
  let count=0
- for(let [u,v,w,b] of seeds){
-  let origin=idx===2&&dt>=0&&dt<.39?wall.clone():pos.clone(),age=dt-u*.105
-  if(roll&&local<2.22){age=(t+u*.44)%.44;let h=max(0,min(1,(local-age-1.1)/1.12));origin=path(h*h*(1.9-.9*h),side);if(!rush&&v>.16)continue}
-  else if(jab)origin.set(1.91,0,-.83)
-  else if(idx===2&&dt>.39)age-=.39
-  if(age<0||age>.58||!idx)continue
+ if(t>.14)for(let [u,v,w,b] of seeds){
+  let age=dt-u*.105,origin=shadow.position.clone()
+  if(t<2.22){
+   age=(t+u*.44)%.44
+   const h=max(0,min(1,(t-age-1.1)/1.12))
+   origin=path(h*h*(1.9-.9*h)).add(contact)
+   if(!rush&&v>.16)continue
+  }
+  if(age<0||age>.58)continue
   let speed=1.4+5*w,ang=v*tau,y=.07+age*(1+5*b-10*age)
   if(y<0)continue
   dummy.position.set(origin.x+cos(ang)*speed*age,y,origin.z+sin(ang)*speed*age)
-  dummy.scale.set(.013,.013,.04+.065*b).multiplyScalar(1-age/.59)
+  dummy.scale.set(.009,.009,.04+.065*b).multiplyScalar(1-age/.59)
   dummy.lookAt(dummy.position.clone().add(V(cos(ang)*speed,1+5*b-20*age,sin(ang)*speed)))
   dummy.updateMatrix();sparks.setMatrixAt(count++,dummy.matrix)
  }
  sparks.count=count
  if(count)sparks.instanceMatrix.needsUpdate=true
- let mobile=innerWidth<=720,dist=(iso?(roll?21:10):idx?8.9:7.45)*zoom*(mobile?max(1,(iso&&roll?.97:.78)/c.aspect):iso&&roll?max(1,1.42/c.aspect):1)
- let focus=pos.clone().add(V(jab?.58:0,iso?.8:.44+a*.64,jab?-.36:0))
- if(iso&&roll)focus.copy(path(1,1).multiplyScalar(.5)).setY(1.08)
- s.fog.density=.069*min(1,8/dist)
- let az=angle-(roll&&!iso?(idx===4?1.55*min(1,max(0,(t-1.1)/1.12))**2+1.59*min(1,max(0,(t-2.22)/.8))+1.18*min(1,max(0,(t-4.12)/1.12))**2:1.18*min(1,max(0,(t-1.1)/1.12))**2):0),el=pitch+(!iso&&idx===2?.38*min(1,max(0,dt+.27)):0)
+ let mobile=innerWidth<=720,dist=(iso?21:7.05+min(1,t*1.7)*1.4)*zoom*(mobile?max(1,(iso?.97:.78)/c.aspect):iso?max(1,1.42/c.aspect):max(1,1.12/c.aspect))
+ let focus=pos.clone().add(V(0,a,0))
+ if(detail===1)focus.set(.35,2.11,-.23)
+ if(detail===2)focus.set(.16,2.04,.8)
+ if(iso)focus.copy(path(1).multiplyScalar(.5)).setY(1.08)
+ s.fog.density=.046*min(1,8/dist)
+ let az=angle-(iso?0:1.18*min(1,max(0,(t-1.1)/1.12))**2),el=pitch
  let eye=V(cos(az)*cos(el),sin(el),sin(az)*cos(el))
  for(let m of s.children)if(m.userData.far)m.visible=m.position.dot(eye)<9
  c.position.copy(focus).addScaledVector(eye,dist);c.lookAt(focus)
  c.setViewOffset(innerWidth,innerHeight,mobile?0:-innerWidth*.143,mobile?innerHeight*.02:0,innerWidth,innerHeight)
- c.position.y+=(flash+crash)*.089*sin(99*t)
+ c.position.y+=flash*.089*sin(99*t)
  checkProbe();r.render(s,c)
- canvas.style.opacity=roll&&playing?min(1,.32+min(t,dur-t)*5):1;track.value=t/dur*1000;$('#timer').textContent=t.toFixed(2)+' / '+dur.toFixed(2)+' s'
- $('#phase').textContent=!idx?'Bound to the axle':dt>=0?(idx===4&&side===1?'Pivot':idx===2&&dt<1.6?'Exposed  •  '+(1.6-dt).toFixed(2)+' s':'Recovery'):rush?'Committed':progress<1?'Windup':'Impact'
+ track.value=t/dur*1000;$('#timer').textContent=t.toFixed(2)+' / '+dur.toFixed(2)+' s'
+ $('#phase').textContent=t===0?'':dt>=0?(t>=dur?'': 'Exposed  •  '+(dur-t).toFixed(2)+' s'):rush?'Committed':'Windup'
 }
 function tick(now){
- let old=t
  if(playing&&model){
- t+=min(.055,(now-(tick.last||now))*.001)*rate
- if(t>=dur)t=0
- const beat=(x,v,h,d)=>{if(old<x&&t>=x)hit(v,h,d)}
- if([1,2,4].includes(idx)){beat(.29,.5,262,.47);beat(1.08,.74,106,.64);for(let i=1;i<=15;i++)beat(1.1+1.12*Math.sqrt(i/16),.42,101+i%4*33,.14);beat(2.22,1,83,.82);if(idx===2)beat(2.61,.98,122,.57)}
- if(idx===4){beat(3.31,.5,262,.47);beat(4.1,.74,106,.64);for(let i=1;i<=15;i++)beat(4.12+1.12*Math.sqrt(i/16),.42,101+i%4*33,.14);beat(5.24,1,83,.82)}
- if(idx===3){beat(.33,.48,448,.26);beat(.69,.5,376,.3);beat(.85,1,141,.48)}
- if(idx===5){beat(.41,.46,169,.42);beat(.83,1.42,89,.88);beat(1.1,.5,147,.48)}
+  let old=t
+  t+=min(.06,(now-(tick.last||now))*.001)*rate
+  if(t>=dur){t=dur;pause(true)}
+  const beat=(x,v,h,d)=>{if(old<x&&t>=x)hit(v,h,d)}
+  beat(.29,.5,262,.47);beat(1.08,.74,106,.64)
+  for(let i=1;i<=19;i++)beat(1.1+1.12*Math.sqrt(i/20),.42,101+i%4*33,.14)
+  beat(2.22,1,83,.82)
  }
- tick.last=now;draw();requestAnimationFrame(tick)
+ tick.last=now
+ if(playing||dirty){draw();dirty=false}
+ requestAnimationFrame(tick)
 }
 new Loader().parse(Uint8Array.from(atob('~asset~'),v=>v.charCodeAt(0)).buffer,'',g=>{
- model=add(g.scene);clips=g.animations;mix=new T.AnimationMixer(model);model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;if(m.material.map){m.material.map.anisotropy=8;m.material.bumpMap=m.material.map;m.material.bumpScale=.004;m.material.roughness=.81}}})
+ model=add(g.scene);mix=new T.AnimationMixer(model)
+ model.traverse(m=>{if(m.isMesh){
+  m.castShadow=true;m.receiveShadow=true;m.material.roughness=.85;m.material.envMapIntensity=1.16
+  for(let tex of [m.material.map,m.material.normalMap,m.material.metalnessMap,m.material.roughnessMap])if(tex)tex.anisotropy=8
+ }})
  root=model.getObjectByName('Track');ax=model.getObjectByName('Axle')
- select(0);pause(true);window.scrub=(i,v)=>{select(i);pause(true);t=v;draw()};requestAnimationFrame(tick)
-},console.error)
+ let clip=g.animations[0];dur=clip.duration;action=mix.clipAction(clip);action.setLoop(T.LoopOnce,1).play();action.clampWhenFinished=true
+ $('#play').disabled=false;updateView(0);pause(true);requestAnimationFrame(tick)
+},err=>{$('#phase').textContent='Unable to load model';console.error(err)})
 </script></body></html>

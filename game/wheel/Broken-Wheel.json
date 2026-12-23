@@ -1,13 +1,8 @@
 {
   "asset": "Broken-Wheel.glb",
-  "units": "Metres, seconds, Y up. The prisoner faces +X. The wheel rolls along +Z. Track contains root motion. Apply the encounter transform to the entire scene, including Prisoner and Track.",
-  "effects": "Sparks, floor markings, debris, camera and sound are viewer effects.",
+  "units": "Metres, seconds, Y up. Rider faces +X. Wheel rolls along +Z. Track contains root motion. Apply the encounter transform to the entire scene.",
+  "effects": "Sparks, floor markings, camera and sound are viewer effects.",
   "clips": [
-    {
-      "name": "Bound",
-      "duration": 4,
-      "loop": true
-    },
     {
       "name": "Last_Revolution",
       "duration": 3.82,
@@ -21,71 +16,6 @@
         2.22,
         3.82
       ]
-    },
-    {
-      "name": "Wreck",
-      "duration": 4.32,
-      "charges": [
-        [
-          1.1,
-          2.22
-        ]
-      ],
-      "fall": 2.61,
-      "opening": [
-        2.22,
-        3.82
-      ],
-      "followUp": "Loose_Spoke"
-    },
-    {
-      "name": "Loose_Spoke",
-      "duration": 2,
-      "thrust": [
-        0.8,
-        0.99
-      ],
-      "impact": 0.855,
-      "start": [
-        0.1,
-        -0.78
-      ],
-      "end": [
-        2.08,
-        -0.78
-      ],
-      "halfWidth": 0.47
-    },
-    {
-      "name": "Return_Bend",
-      "duration": 6.84,
-      "charges": [
-        [
-          1.1,
-          2.22
-        ],
-        [
-          4.12,
-          5.24
-        ]
-      ],
-      "pivot": [
-        2.22,
-        3.02
-      ],
-      "opening": [
-        5.24,
-        6.84
-      ]
-    },
-    {
-      "name": "Tollfall",
-      "duration": 2.32,
-      "slam": [
-        0.83,
-        1.02
-      ],
-      "radius": 1.66
     }
   ],
   "charge": {
@@ -93,5 +23,6 @@
     "warning": 1.1,
     "curvature": 0.19,
     "distance": 8.922123136195012
-  }
+  },
+  "source": "Meshy 7.5 / 01a2a3bb-3037-7127-8096-7dd793520304"
 }

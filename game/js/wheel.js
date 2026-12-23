@@ -15,8 +15,6 @@ export function wheelHit(spec, clip, from, to, x, z, radius = 0) {
     const f = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
     return Math.hypot(x - ax - f * dx, z - az - f * dz) <= width + radius;
   };
-  if (clip.slam && overlap(clip.slam) && Math.hypot(x, z) <= clip.radius + radius) return 'slam';
-  if (clip.thrust && overlap(clip.thrust) && touches(clip.start, clip.end, clip.halfWidth)) return 'spoke';
   for (const [pass, range] of (clip.charges || []).entries()) {
     if (!overlap(range)) continue;
     const [a, b] = range;
