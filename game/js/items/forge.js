@@ -5,12 +5,16 @@ import * as THREE from 'three';
 const gold = 0xd59745, brass = 0x81502c, pale = 0xffdc89, steel = 0xb9ccd6, iron = 0x454254, black = 0x221921;
 const sun = 0xffac2c, blood = 0xff2532, moon = 0x9ebeff, bone = 0xe1c195;
 const meshes = new Map();
-// Same normalized coordinates as the hero. Decode the imported blade once
+// Same normalized coordinates as the hero. Decode each imported blade once
 // so the inventory, hero and inspection tool share its UVs and grip origin.
-export async function loadBloodletter(base) {
+export function loadBlades(base) {
+  return Promise.all(['bloodletter','iris'].map(id=>loadBlade(base,id)));
+}
+
+async function loadBlade(base,id) {
   const [data, map] = await Promise.all([
-    fetch(base+'bloodletter.json').then(r=>r.json()),
-    new THREE.TextureLoader().loadAsync(base+'bloodletter.webp')
+    fetch(base+id+'.json').then(r=>r.json()),
+    new THREE.TextureLoader().loadAsync(base+id+'.webp')
   ]);
   map.flipY=false;
   map.anisotropy=4;
@@ -22,7 +26,8 @@ export async function loadBloodletter(base) {
   g.setIndex(new THREE.BufferAttribute(unpack('i',Uint16Array),1));
   g.computeBoundingBox();
   g.userData.bladeMap=map;
-  meshes.set('bloodletter',g);
+  g.userData.bladeId=id;
+  meshes.set(id,g);
 }
 
 export function forge(id, pattern) {
@@ -223,35 +228,6 @@ export function forge(id, pattern) {
     }
     for (let i=0;i<8;i++) star(0,349+i*148,i%2 ? 12 : 23,0,moon);
     stone(0,159,36,88,36,moon);
-  } else if (id === 'iris') {
-    const {sin,cos}=Math, violet=0x9753e0, plum=0x421b69, teal=0x08777c, white=0xfff6d8;
-    const gold=0xd58c35, pale=0xffdf89, iron=0x404052;
-    grip(violet,gold,0x361943);
-    edge([[0,146,44,24],[0,417,40,25],[0,1340,28,16],[0,1780,17,12],[0,2060,0]],iron,white);
-    for(const f of sides){
-      edge([[0,361,0],[0,541,12],[0,1281,8],[0,1904,0]],violet,white,20*f,.44);
-      for(let j=0;j<4;j++)star(0,565+j*116,13,30*f,pale);
-    }
-    // A basket of overlapping petals wraps around the grip in three dimensions.
-    for(let i=0;i<7;i++){
-      const a=i*tau/7, point=(r,y)=>[cos(a)*r,y,sin(a)*r];
-      const path=[point(12,130),point(118,192),point(223,364),point(201,486),point(110,391),point(39,231)];
-      const centre=point(146,307);
-      for(let k=0;k<6;k++){
-        const p=path[k],q=path[(k+1)%6];
-        face(p,q,centre,[plum,0x57228d,violet,0xbb78fa,0x7434a6,plum][k],.19);
-      }
-      wire([...path,path[0]],9,gold);
-      wire([path[0],centre,path[3]],6,pale);
-    }
-    wire([[0,-194,0],[104,-180,27],[201,-69,46],[218,45,41],[181,147,18],[78,236,10]],18,gold);
-    for(const s of sides){
-      edge([[0,117,21],[s*134,169,29],[s*279,137,23],[s*331,66,17],[s*282,12,0]],teal,pale);
-      arc(s*268,83,52,9,gold);
-      stone(268*s,84,21,33,14,violet);
-    }
-    stone(0,149,49,88,93,violet);
-    stone(0,-195,36,66,29,violet);
   } else if (id === 'heart') {
     arc(0,217,49,12,gold);
     for (const s of sides) {

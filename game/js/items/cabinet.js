@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { weapons, relics, stacks } from './equipment.js';
 import { study } from './designs.js';
 import { forge } from './forge.js';
-import { metal } from './metal.js';
+import { metal, weaponMetal } from './metal.js';
 
 const $ = id => document.getElementById(id);
 
@@ -11,10 +11,10 @@ function display(canvas, original, texture) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   const camera = new THREE.OrthographicCamera(-1,1,1,-1,.01,10), scene = new THREE.Scene();
   camera.position.z = 4;
-  const forged = metal(true), iron = metal(true,texture);
+  const forged = weaponMetal(true), iron = metal(true,texture);
   const item = new THREE.Mesh(original,iron), pivot = new THREE.Group();
   item.frustumCulled = false; pivot.add(item); scene.add(pivot);
-  let bloodMetal, angle = 0, start, yaw;
+  let angle = 0, start, yaw;
   function draw() {
     pivot.rotation.y = angle;
     renderer.render(scene,camera);
@@ -33,10 +33,9 @@ function display(canvas, original, texture) {
   return (key, small = false) => {
     const old = key === 'penitent', relic = !!relics[key], retro = weapons[key]?.origin === 'retro';
     const g = item.geometry = old ? original : key==='dusk' ? study(key) : forge(key);
-    item.material = old ? iron : key === 'bloodletter' ?
-      (bloodMetal ||= metal(true, g.userData.bladeMap, undefined, true)) : forged;
+    item.material = old ? iron : forged(g);
     canvas.dataset.style = retro ? 'retro' : weapons[key]?.origin === 'ink' ? 'ink' : 'town';
-    forged.uniforms.finish.value = retro ? 2 : weapons[key]?.origin === 'ink' ? 1 : 0;
+    if (!old) item.material.uniforms.finish.value = retro ? 2 : weapons[key]?.origin === 'ink' ? 1 : 0;
     if (!g.boundingBox) g.computeBoundingBox();
     item.position.copy(g.boundingBox.getCenter(new THREE.Vector3())).multiplyScalar(-2.2);
     const size = g.boundingBox.getSize(new THREE.Vector3()).multiplyScalar(2.2);

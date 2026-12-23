@@ -6,8 +6,8 @@ import { bloodStyle } from './items/bloodletter.js';
 import { twoHandPose } from './items/eventide.js';
 import { fencePose } from './items/irisPose.js';
 import { brace } from './items/railPose.js';
-import { forge, loadBloodletter } from './items/forge.js';
-import { metal } from './items/metal.js';
+import { forge, loadBlades } from './items/forge.js';
+import { weaponMetal } from './items/metal.js';
 import { U } from './style.js';
 
 export const SIZE = 1.2;
@@ -29,7 +29,7 @@ export const pic = async (url, n) => { const t = new THREE.Texture(await createI
 export async function loadHero(base = 'hero/') {
   const names = ['body_c', 'body_n', 'sleeve_c', 'sleeve_n', 'sword_c', 'sword_n'];
   const [j, , ...t] = await Promise.all([
-    fetch(base + 'hero.json').then(r => r.json()), loadBloodletter(base),
+    fetch(base + 'hero.json').then(r => r.json()), loadBlades(base),
     ...names.map(n => pic(base + n + '.webp', 4))
   ]);
   const tex = Object.fromEntries(names.map((n, i) => [n, t[i]])), geo = {};
@@ -129,8 +129,7 @@ export class Hero {
     this.outline.matrix.makeTranslation(m.position);
     this.outline.matrixWorldNeedsUpdate = true;
     m.material = m.userData.a = old ? this.original :
-      id === 'bloodletter' ? (this.bloodMetal ||= metal(false, m.geometry.userData.bladeMap, this.hit, true)) :
-      (this.forged ||= metal(false, null, this.hit));
+      (this.weaponMetal ||= weaponMetal(false, this.hit))(m.geometry);
     if (!old) m.material.uniforms.finish.value = this.gun ? 2 : weapon.origin === 'ink' ? 1 : 0;
     this.ribbon.m.material.uniforms.uTrail.value.set(...weapon.trail);
   }

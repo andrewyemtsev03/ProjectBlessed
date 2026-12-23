@@ -100,8 +100,8 @@ import * as T from 'three';
 import { gothic, gothicModel } from '../game/js/items/gothic.js';
 import { weapons, relics } from '../game/js/items/equipment.js';
 import { studies as previous, study } from '../game/js/items/designs.js';
-import { loadBloodletter } from '../game/js/items/forge.js';
-import { metal } from '../game/js/items/metal.js';
+import { loadBlades } from '../game/js/items/forge.js';
+import { metal, weaponMetal } from '../game/js/items/metal.js';
 const $=id=>document.getElementById(id), dialog=document.querySelector('dialog');
 const worlds={town:'Dark Fantasy',ink:'Japanese',retro:'Retro',nouveau:'Art Nouveau',cosmic:'Cosmic'};
 const live={...weapons,...relics};
@@ -116,7 +116,7 @@ let studies=catalog;
 const [original,texture]=await Promise.all([
   fetch('../game/hero/hero.json').then(r=>r.json()).then(j=>j.G.sword),
   new T.TextureLoader().loadAsync('../game/hero/sword_c.webp'),
-  loadBloodletter('../game/hero/')
+  loadBlades('../game/hero/')
 ]);
 texture.flipY=false;
 texture.wrapS=texture.wrapT=T.RepeatWrapping;
@@ -131,17 +131,16 @@ $('space').insertAdjacentHTML('afterbegin',mark);
 const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
 const scene=new T.Scene(), cam=new T.OrthographicCamera(-1,1,1,-1,.01,20);
 cam.position.z=6;
-const mat=metal(true), item=new T.Mesh(new T.BufferGeometry(),mat), pivot=new T.Group();
+const mat=weaponMetal(true), item=new T.Mesh(sword,steel), pivot=new T.Group();
 item.frustumCulled=false;
 pivot.add(item);scene.add(pivot);
-let bloodMetal, selected=0, yaw, pitch, zoom, span, roll, offsetX, offsetY, panX, panY;
+let selected=0, yaw, pitch, zoom, span, roll, offsetX, offsetY, panX, panY;
 const two=n=>String(n).padStart(2,'0');
 function set(i) {
   const {id,world}=studies[i], retro=world==='Retro';
   item.geometry=id==='penitent'?sword:(studies[i].model||study)(id);
-  item.material=id==='penitent'?steel:id==='bloodletter' ?
-    (bloodMetal ||= metal(true,item.geometry.userData.bladeMap,undefined,true)) : mat;
-  mat.uniforms.finish.value=retro?2:world==='Japanese'?1:0;
+  item.material=id==='penitent'?steel:mat(item.geometry);
+  if(id!=='penitent') item.material.uniforms.finish.value=retro?2:world==='Japanese'?1:0;
   item.position.copy(item.geometry.boundingBox.getCenter(new T.Vector3())).multiplyScalar(-2.2);
   yaw=retro?Math.PI+.21:-.21; pitch=.085; zoom=1; panX=panY=0;
   if(id==='widow'||id==='abbot'||id==='wake') pitch=.29;
