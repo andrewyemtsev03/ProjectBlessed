@@ -4,13 +4,50 @@ const $ = i => document.getElementById(i), TAU = Math.PI * 2, clamp = (x, a, b) 
 export const HUE = [[232, 170, 62], [158, 150, 240], [38, 156, 168], [214, 62, 40], [134, 156, 76], [152, 70, 226]], REGION = ['Bless', 'Fate', 'Shadow', 'Blade', 'Stone', 'Chaos'];
 const SIZE = [11, 14, 25, 46, 205], C = 88, COLS = 18, rgb = (h, k, a = 1) => `rgba(${h.map(v => Math.round(Math.min(255, v * k))).join()},${a})`;
 const ATTR = { mi: 'Each point of Might gives 1 life and 0.3% more sword damage.', gr: 'Each point of Grace gives 0.6% more critical hit chance and a little speed.', wi: 'Each point of Will gives 1 mana and 0.3% more damage with all elements.' };
-export const parse = s => (s ? s.split(' ').map(q => { const [, k, n] = q.match(/^([a-z]+)([\d.]*)$/); return [k, n === '' ? null : +n]; }) : []);
+import { WORLDS, weave, bonuses, rollSeed, runOrder, worldId } from './tree-worlds.js';
+export { parse } from './tree-worlds.js';
 const img = u => new Promise((y, n) => { const i = new Image(); i.onload = () => y(i); i.onerror = n; i.src = u; });
 
 export class Tree {
   constructor(game, snd, ui) { this.g = game; this.snd = snd; this.ui = ui; this.open = false; this.ready = null; this.bonus = 0; this.has = new Set([0]); this.want = [0]; this.s = .14; this.x = this.y = 0; this.hov = -1; this.lit = []; this.anim = new Map(); this.found = new Set(); this.ptr = new Map(); this.ver = 0; this.soft = 1; }
   // the numbers alone are needed as soon as the game starts; the pictures only when the window is first opened
-  load() { return this.ready ||= (async () => { const r = await fetch('tree/tree.json'), d = this.d = await r.json(); this.n = d.n.map((a, i) => ({ id: i, x: a[0], y: a[1], t: a[2], r: a[3], st: parse(a[4]).map(([k, v]) => [k, v ?? d.stat[k][0]]), p: a[5], name: a[6], i: a[7], k: a[8], tx: a[9] })); this.adj = this.n.map(() => []); this.e = d.e; d.e.forEach(([a, b], i) => { this.adj[a].push([b, i]); this.adj[b].push([a, i]); }); for (const n of this.n) if (n.t < 2 && n.st[0]) { n.i = d.stat[n.st[0][0]][2]; n.name = n.t ? d.p[n.p].n : { mi: 'Might', gr: 'Grace', wi: 'Will' }[n.st[0][0]]; } this.pn = d.p.map(() => 0); for (const n of this.n) if (n.p >= 0) this.pn[n.p]++; this.has = new Set(this.want.filter(i => this.n[i])); this.has.add(0); this.prune(); this.settle(); })(); }
+  load(saved) {
+    return this.ready ||= (async () => {
+      const r = await fetch('tree/tree.json'), d = this.d = await r.json();
+      this.e = d.e; this.adj = d.n.map(() => []);
+      d.e.forEach(([a, b], i) => { this.adj[a].push([b, i]); this.adj[b].push([a, i]); });
+      this.pn = d.p.map(() => 0);
+      for (const a of d.n) if (a[5] >= 0) this.pn[a[5]]++;
+      this.configure(Number.isInteger(saved?.seed) ? saved.seed : rollSeed(), saved?.order);
+      this.has = new Set([0, ...this.want.filter(i => Number.isInteger(i) && this.n[i])]);
+      this.prune(); this.settle();
+    })();
+  }
+  configure(seed, rings) {
+    const order = runOrder(seed, rings);
+    this.run = { seed, order };
+    const { nodes, extent } = weave(this.d, order);
+    this.n = nodes; this.extent = extent;
+    this.world = worldId(this.g.worldId ?? 'dark');
+    this.pane?.recolor();
+  }
+  startRun(seed = rollSeed(this.run?.order), rings) {
+    this.configure(seed, rings);
+    this.has = new Set([0]); this.want = [0]; this.bonus = 0;
+    this.been = false; this.hov = -1; this.anim.clear(); this.lit = [];
+    this.found.clear(); $('t-find').value = ''; $('t-hits').textContent = '';
+    this.settle(); this.wake();
+  }
+  setWorld(id) {
+    this.g.worldId = id;
+    const world = worldId(id);
+    if (this.world === world || !this.n) return;
+    this.world = world; this.applyBonuses(); this.sheet(); this.tsig = ''; this.tip(); this.wake();
+  }
+  applyBonuses() {
+    const { sum, keys } = bonuses(this.n, this.has, this.world);
+    this.sum = sum; this.keys = keys; this.g.P.apply(sum, keys);
+  }
   look() { return this.arts ||= (async () => { const [ic, he] = await Promise.all([img('tree/icons.webp'), img('tree/hero.webp'), document.fonts?.load('800 40px Gotisch').catch(() => {})]); this.hero = he; const mk = (w, h, f) => { const k = document.createElement('canvas'); k.width = w; k.height = h; f(k.getContext('2d')); return k; }, heart = mk(1536, 1536, c => { c.translate(768, 768); c.scale(768 / 335, 768 / 335); this.heart(c); this.ring(c); }), names = mk(1024, 1536, c => { c.font = '800 200px Gotisch,serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; REGION.forEach((w, r) => { c.fillStyle = rgb(HUE[r], 1.05); c.fillText(w, 512, r * 256 + 128); }); });
     const g = new Glass($('tc'), this); g.build(ic, heart, names, this.grain(), HUE); this.pane = g; })(); }
 
@@ -22,7 +59,7 @@ export class Tree {
   // how far everything is from what you own
   settle() {
     const D = this.dist = new Int16Array(this.n.length).fill(-1), F = this.from = new Int32Array(this.n.length).fill(-1), q = [...this.has]; for (const i of q) D[i] = 0; for (let h = 0; h < q.length; h++) for (const [b] of this.adj[q[h]]) if (D[b] < 0) { D[b] = D[q[h]] + 1; F[b] = q[h]; q.push(b); }
-    const sum = {}, keys = {}; for (const i of this.has) { const n = this.n[i]; if (n.k) keys[n.k] = true; for (const [k, v] of n.st) sum[k] = (sum[k] || 0) + v; } this.sum = sum; this.keys = keys; this.g.P.apply(sum, keys); const L = this.goal = this.d.p.map(() => 0); for (const i of this.has) if (this.n[i].p >= 0) L[this.n[i].p]++; for (let i = 0; i < L.length; i++) L[i] = L[i] / this.pn[i]; if (!this.lit.length) this.lit = [...L]; this.ver++; this.sheet(); this.onChange?.();
+    this.applyBonuses(); const L = this.goal = this.d.p.map(() => 0); for (const i of this.has) if (this.n[i].p >= 0) L[this.n[i].p]++; for (let i = 0; i < L.length; i++) L[i] = L[i] / this.pn[i]; if (!this.lit.length) this.lit = [...L]; this.ver++; this.sheet(); this.onChange?.();
   }
   path(i) { const o = []; while (i >= 0 && !this.has.has(i)) { o.unshift(i); i = this.from[i]; } return o; }
   hang(i) { const s = new Set(this.has); s.delete(i); const r = this.reach(s); return [...this.has].filter(q => !r.has(q)); } // what falls with it

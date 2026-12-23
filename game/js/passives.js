@@ -22,10 +22,11 @@ export class Passives {
   unaware(t) { return !!t.home && (AWAY.has(t.state) || t.blind > 0); }
   // everything that adds up, then everything that multiplies
   inc(t) { const h = t.hp / t.max; return this.v('ad') + (h < .35 ? this.v('lo') : 0) + (h > .9 ? this.v('fu') : 0) + (this.stunned(t) ? this.v('op') : 0) + (this.unaware(t) ? this.v('hs') : 0) + (this.roll > 0 ? this.v('rl') : 0) + (this.kill > 0 ? this.v('fk') : 0) + (this.hurt > 0 ? this.v('fh') : 0); }
-  mult() { const k = this.k, g = this.g; let m = 1; if (k.noluck) m *= 1.4; if (k.silent) m *= .8; if (k.restless) m *= this.roll > 0 ? 1.5 : .75; if (k.wound) m *= 1 + .9 * (1 - g.hp / g.maxHp); if (k.duel) { let n = 0; for (const f of g.foes) if (!f.dead && f.on && Math.hypot(f.x - g.pos.x, f.z - g.pos.z) < 9) n++; m *= n > 1 ? .7 : 1.5; } if (k.lottery) m *= R() * 2.5; return m; }
+  mult() { const k = this.k, g = this.g; let m = 1; if (k.strafe && Math.hypot(...g.vel) > 3) m *= 1.35; if (k.drawcut && this.roll > 2) m *= 1.6; if (k.noluck) m *= 1.4; if (k.silent) m *= .8; if (k.restless) m *= this.roll > 0 ? 1.5 : .75; if (k.wound) m *= 1 + .9 * (1 - g.hp / g.maxHp); if (k.duel) { let n = 0; for (const f of g.foes) if (!f.dead && f.on && Math.hypot(f.x - g.pos.x, f.z - g.pos.z) < 9) n++; m *= n > 1 ? .7 : 1.5; } if (k.lottery) m *= R() * 2.5; return m; }
   chance(t) { const k = this.k; if (k.noluck) return 0; const open = this.stunned(t) || t.blind > 0; if (k.dark) return open || this.unaware(t) ? 1 : 0; if (k.pendulum) return this.g.sw.dir < 0 ? 1 : 0; if (t.blind > 0) return 1; return Math.min(.95, (t.home ? (open ? .34 : .12) : .15) * (1 + this.v('cc') / 100)); }
   bite() { return 1 + (YOU + this.v('cd') / 100) * (this.k.dark ? 2 : 1); } // what a critical hit multiplies by
   sword(t) {
+    if (this.k.tithe && t.hp < .35 * t.max) this.leech(6);
     const k = this.k, crit = R() < this.chance(t); let m = 1 + (this.v('sd') + this.inc(t) + (this.g.sw.dir < 0 ? this.v('bk') : 0) + (t.blessed > 0 ? this.v('vb') : 0)) / 100; m *= this.mult() * (k.onecut ? 2 : 1) * (k.severed ? 1.5 : 1) * (k.nails ? .7 : 1); let judged = false; if (k.judge && t.blessed > 0) { m *= 3; judged = true; }
     return { dmg: Math.max(1, Math.round((31 + R() * 11) * m * (crit ? this.bite() : 1))), crit, judged, twice: R() * 100 < this.v('dbl') };
   }
@@ -45,6 +46,7 @@ export class Passives {
   }
   prick(from) { const n = this.v('th') * (this.k.nails ? 4 : 1), g = this.g; if (n <= 0) return; for (const f of g.foes) if (!f.dead && f.on && (f === from || (this.k.nails && Math.hypot(f.x - g.pos.x, f.z - g.pos.z) < 4))) g.smite(f, Math.round(n), 0, 0, { quiet: true, soft: true, cls: 'gold' }); }
   update(dt) {
+    if (this.g.worldId != null && this.g.worldId !== this.lastWorld) { this.lastWorld = this.g.worldId; this.g.tree?.setWorld(this.lastWorld); }
     const g = this.g; for (const q of ['roll', 'kill', 'hurt', 'borrow', 'grace']) this[q] = Math.max(0, this[q] - dt); if (g.fallen) return; this.wardT -= dt; if (this.wardT <= 0 && this.ward < this.max && !this.k.overflow) this.ward = Math.min(this.max, this.ward + this.max * .25 * (1 + this.v('wr') / 100) * dt);
     if (this.v('hr') && g.hp < g.maxHp) this.heal(this.v('hr') * dt);
   }
