@@ -16,7 +16,7 @@ Right-click, press E or tap Rupture to tear a 6.5 metre line through enemies. Th
 
 ## Killing blows
 
-The killing attack sets the direction of the fall. Sweeps follow the tangent at each enemy, with a small outward push. Thrusts, overheads and Rupture drive forward. A shotgun uses the combined direction of the pellets that connected with each enemy. The impact moves the existing death pose through short collision steps. Reset clears the motion.
+The killing attack sets the direction of the fall. Sweeps follow the tangent at each enemy, with a small outward push. Thrusts, overheads and Rupture drive forward. A shotgun uses the combined direction of the pellets that connected with each enemy. Weapon kills freeze the live pose on contact. The body spins around its centre and rebounds from walls and the ground, skipping the scripted collapse. Flight continues through hit-stop and off camera. The first landing triggers the existing kill reward once. Reset clears the body and motion.
 
 Serve the game on port 8123 and run `python tools/tests/impact.py` to exercise each weapon and Rupture against both enemy types.
 

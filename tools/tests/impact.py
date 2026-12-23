@@ -17,8 +17,13 @@ with sync_playwright() as p:
     counts=page.evaluate("""async ()=>{
       const {weapons}=await import('/js/items/equipment.js');
       const g=G.game,foes=g.foes.slice(),input=G.input;
-      const step=n=>{while(n--)G.step(1/60)};
-      G.live(9); g.dummies=[]; g.breaks=[]; g.level=2;
+      const step=n=>{
+        while(n--){
+          G.step(1/60);
+          if(!g.hero.bones.every(b=>b.matrixWorld.elements.every(Number.isFinite)))throw Error('Bad hero pose at '+g.st);
+        }
+      };
+      G.live(9); g.dummies=[]; g.breaks=[]; g.level=2; g.land=null;
       let kills=0;
       for(const f of foes)for(const id of Object.keys(weapons)){
         for(const alt of id==='bloodletter'?[false,true]:[false]){
@@ -34,21 +39,26 @@ with sync_playwright() as p:
           if(alt||weapons[id].shot||id==='iris'){
             if(dir.z<.94)throw Error('Not forward '+id);
           }else if(dir.x<.75)throw Error('Not across '+id);
-          step(18);
+          step(13);
+          if(!f.corpse || !f.flight || Math.abs(f.flight.angle)<1.8 || f.flight.cy-f.y<1.15)throw Error('No tumble '+id);
+          if(f.burst || f.off || f.key==='die')throw Error('Death clip played '+id);
           if(!f.bones.every(b=>b.matrixWorld.elements.every(Number.isFinite)))throw Error('Bad rig '+id);
-          step(62);
-          if(f.flight || (f.x-x)*dir.x+(f.z-z)*dir.z<.65)throw Error('Bad travel '+id);
+          step(140);
+          if(!f.corpse || f.burst || f.off || f.key==='die')throw Error('Delayed death clip '+id);
+          if(f.flight || (f.x-x)*dir.x+(f.z-z)*dir.z<6)throw Error('Bad travel '+id+' '+[f.x-x,f.z-z,f.flight?.time]);
           kills++;
         }
       }
+      step(160);
+      if(foes[1].on || foes[1].gone!==1)throw Error('Body did not clear');
       const f=foes[0];g.wakeUp(f);
-      if(f.flight)throw Error('Respawn retained throw');
+      if(f.flight||f.corpse)throw Error('Respawn retained throw');
       const {launch,moveBody}=await import('/js/items/impact.js');
       f.dead=true;g.equip('bloodletter');g.sw={stage:2,dir:-1};g.pos.set(0,0,4.3);
       launch(g,f);
       if(f.flight.x>-.75)throw Error('Return did not reverse');
       g.cols=[{x:-1.2,z:6.3,r:.46,disc:true}];
-      for(let i=0;i<40;i++)moveBody(g,f,1/30);
+      for(let i=0;i<90;i++){moveBody(g,f,1/30);if(f.x<-.55)throw Error("Crossed wall");}
       if(f.x<-.55 || f.flight)throw Error('Passed through wall');
       return kills;
     }""")

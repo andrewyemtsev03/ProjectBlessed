@@ -260,7 +260,14 @@ export class Game {
     if (rail) this.firearms.aim(this,input);
     else if (this.firing) this.firearms.fire(this);
     this.firing = false;
-    this.spells.update(dt, raw); this.ripple(dt); for (const f of this.foes) { const q = Math.hypot(f.x - p.x, f.z - p.z), on = q < 30; f.show(on); if (on) { if (f.flight) moveBody(this,f,dt); f.update(dt, this); } } if (this.oven && this.hp < this.maxHp && !this.fallen && (this.wells || [this.oven]).some(q => Math.hypot(p.x - q[0], p.z - q[1]) < (q[2] || 2.6))) { this.heal += dt; if (this.heal > .55) { this.heal = 0; this.mend(20 * (1 + this.P.v('ov') / 100)); this.snd.light(); } } else this.heal = 0;
+    this.spells.update(dt, raw); this.ripple(dt); for (const f of this.foes) {
+      const on = Math.hypot(f.x - p.x, f.z - p.z) < 30;
+      f.show(on && !(f.corpse && f.gone >= 1));
+      if (f.corpse) {
+        if (f.gone < 1) moveBody(this, f, raw);
+      } else if (on) f.update(dt, this);
+    }
+    if (this.oven && this.hp < this.maxHp && !this.fallen && (this.wells || [this.oven]).some(q => Math.hypot(p.x - q[0], p.z - q[1]) < (q[2] || 2.6))) { this.heal += dt; if (this.heal > .55) { this.heal = 0; this.mend(20 * (1 + this.P.v('ov') / 100)); this.snd.light(); } } else this.heal = 0;
     this.props(dt); this.shake = Math.max(0, this.shake - dt * 1.9);
   }
   pick() { let b = null, m = .95; for (const t of [...this.foes, ...this.dummies, ...this.breaks]) { if (t.dead) continue; const d = t.home || (this.gear.weapon.shot && t.max) ? Math.min(Math.hypot(t.x - this.aim.x, t.z - this.aim.z), Math.hypot(t.x - this.aim.x - .9, t.z - this.aim.z - .9)) - .3 : Math.hypot(t.x - this.aim.x, t.z - this.aim.z); if (d < m) { m = d; b = t; } } return b; }
