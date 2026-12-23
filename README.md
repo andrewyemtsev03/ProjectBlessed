@@ -1,5 +1,7 @@
 # Project Blessed
 
-Dark fantasy action RPG in the browser. See CLAUDE.md for how the project is laid out and how several people or agents work on it together.
+Dark fantasy action RPG in the browser. See [CLAUDE.md](CLAUDE.md) for project layout and topic ownership.
+
+**Before contributing**, read [AGENTS.md](AGENTS.md). Start new work from `develop` and target `develop` in feature pull requests. Use `main` for official demos and releases.
 
 Run it: `cd game && python3 -m http.server 8123` and open http://127.0.0.1:8123
