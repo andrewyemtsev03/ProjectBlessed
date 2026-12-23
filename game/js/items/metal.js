@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 
 // One alloy attribute per vertex. In town write normal/depth and the same ID as the original sword.
-export function metal(preview = false, texture = null, hit = { value: 0 }) {
+export function metal(preview = false, texture = null, hit = { value: 0 }, blood = false) {
   return new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, side: THREE.DoubleSide,
-    defines: { ...(preview ? { PREVIEW: 1 } : {}), ...(texture ? { ORIGINAL: 1 } : {}) },
+    defines: { ...(blood ? { BLOOD: 1 } : {}), ...(preview ? { PREVIEW: 1 } : {}), ...(texture ? { ORIGINAL: 1 } : {}) },
     uniforms: { tC: { value: texture }, uHit: hit, finish: { value: 0 } },
     vertexShader: `
       #ifndef ORIGINAL
@@ -64,6 +64,15 @@ export function metal(preview = false, texture = null, hit = { value: 0 }) {
         #ifndef PREVIEW
           c=mix(c*.84,vec3(.95,.5,.35),uHit*.55);
           depth=vec4(n.xy*.5+.5,-V.z*.01,.85);
+        #endif
+        #ifdef BLOOD
+          // Keep the ruby and narrow vein legible when the blade turns away from the light.
+          float ruby=smoothstep(.11,.48,base.r-max(base.g,base.b));
+          #ifdef PREVIEW
+            c+=vec3(.28,.012,.01)*ruby*(1.-.7*c.r);
+          #else
+            c+=vec3(.56,.024,.014)*ruby;
+          #endif
         #endif
         ink=vec4(c+base*tint.w,1.);
       }`

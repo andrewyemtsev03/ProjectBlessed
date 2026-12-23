@@ -14,7 +14,7 @@ function display(canvas, original, texture) {
   const forged = metal(true), iron = metal(true,texture);
   const item = new THREE.Mesh(original,iron), pivot = new THREE.Group();
   item.frustumCulled = false; pivot.add(item); scene.add(pivot);
-  let angle = 0, start, yaw;
+  let bloodMetal, angle = 0, start, yaw;
   function draw() {
     pivot.rotation.y = angle;
     renderer.render(scene,camera);
@@ -33,7 +33,8 @@ function display(canvas, original, texture) {
   return (key, small = false) => {
     const old = key === 'penitent', relic = !!relics[key], retro = weapons[key]?.origin === 'retro';
     const g = item.geometry = old ? original : key==='dusk' ? study(key) : forge(key);
-    item.material = old ? iron : forged;
+    item.material = old ? iron : key === 'bloodletter' ?
+      (bloodMetal ||= metal(true, g.userData.bladeMap, undefined, true)) : forged;
     canvas.dataset.style = retro ? 'retro' : weapons[key]?.origin === 'ink' ? 'ink' : 'town';
     forged.uniforms.finish.value = retro ? 2 : weapons[key]?.origin === 'ink' ? 1 : 0;
     if (!g.boundingBox) g.computeBoundingBox();
