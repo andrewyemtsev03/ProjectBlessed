@@ -2,6 +2,19 @@
 
 Read this file and the topic ownership table in [CLAUDE.md](CLAUDE.md) before editing. Check your current branch, working tree, remote branches and open pull requests. Use a separate clone or Git worktree per agent. Never switch a shared checkout under another agent or discard their changes.
 
+## Concept art first
+
+Every agent working on ProjectBlessed must show the owner concept art made with **ChatGPT Images** and wait for explicit approval before creating or changing a visual design. This includes characters, enemies, equipment, environments, props, UI, icons, animation poses and VFX.
+
+1. Read the brief and existing references. Make the concept art the first creative step. Use ChatGPT Images to show the proposed design in the game's style and from the relevant camera angle. For motion, show key poses or effect stages.
+2. Present the actual images to the owner in chat. Label alternatives clearly and ask which design to use. A prompt, description or plan alone is insufficient.
+3. Wait for the owner to approve a specific concept before prototyping, modeling, painting, rigging, animating, generating production assets or writing implementation code. If the owner requests revisions, show updated concepts and wait for approval again.
+4. Build from the approved image. Include its reference and the owner's decision in any handoff. Reuse that approval for the same design across agents. Get fresh approval before changing direction.
+
+If you lack ChatGPT Images access, pause the visual task and request a ChatGPT Images concept from the owner or an equipped agent. Do not substitute another generator or start implementation while waiting. Only the owner can explicitly waive this step.
+
+This rule applies to visual design work. Purely technical fixes, tests, documentation and other work that leaves the intended appearance unchanged can proceed directly.
+
 ## Choose a branch
 
 - `main` is the stable default branch for official demos and live releases.
