@@ -60,7 +60,7 @@ test('conditional notables use combat state and switch off outside their world',
   const { nodes } = weave(graph, runOrder(0));
   const owned = nodes.filter(n => n.note).map(n => n.id);
   const g = { hp: 50, maxHp: 100, mana: 100, maxMana: 100, vel: [4, 0], sw: { dir: 1 } };
-  g.gear = { hit: () => ({ power: 1 }), critical: () => 0 };
+  g.gear = { hit: () => ({ power: 1 }), critical: () => 0, afterDodge: () => 0 };
   const p = new Passives(g);
   const enter = id => { const { sum, keys } = bonuses(nodes, owned, id); p.apply(sum, keys); };
   enter('retro'); assert.equal(p.inc({ hp: 90, max: 100 }), 35);
