@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Last Door • Project Blessed</title>
+<link rel=icon href=data:,>
+<style>
+@font-face{font-family:grenze;src:url(../../game/fonts/grenze-500.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#100f10;color:#f0e6d3;font:14px/1.46 system-ui,sans-serif;--g:#f0c487;--line:#413932;--muted:#b8aea0}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(324px,27vw,398px);height:100dvh}section{position:relative;isolation:isolate;overflow:hidden;background:#141519}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}section:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 40%,#08080b28 70%,#08080b9e),linear-gradient(#090a0db0,transparent 20%,transparent 75%,#09090ad6)}
+aside{background:linear-gradient(130deg,#1f1b19,#100f11 52%);border-left:1px solid var(--line);padding:clamp(18px,3.6vh,44px) clamp(18px,2vw,32px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#55453a #171416}
+button{font:inherit;line-height:1.3;color:#d8cbbb;background:#171517ca;cursor:pointer;border:1px solid var(--line);padding:8px 12px;border-radius:3px}button:hover{background:#302822;color:white;border-color:#856649}button.on{color:var(--g);border-color:#ad7d46;background:#36291fd9}
+h1,h2,p{margin:0}h1,h2,strong{font:normal 47px/1.08 grenze,Georgia}h1{margin:7px 0 18px}h2{font-size:32px}strong{font-size:23px}
+small,.label{font:600 10px/1.4 system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--g)}
+.row,.line,.views,.transport,header,.phase{display:flex;align-items:center;gap:7px}.line,header{justify-content:space-between}
+.line{margin:16px 0 9px}.row button{flex:1;padding:9px 4px;font-size:13px}.row button[data-i="7"]{flex:1.4}
+#moves button{width:100%;display:flex;align-items:center;gap:14px;margin:6px 0;padding:9px 12px;text-align:left;background:linear-gradient(90deg,#211e1c,#161516)}#moves .on{background:linear-gradient(90deg,#483120,#221b17)}
+svg{width:31px;height:31px;stroke:var(--g);fill:none;stroke-width:1.15}#moves span{font-size:11px;letter-spacing:.75px;color:var(--muted);margin-left:auto}
+#info{min-height:168px;padding:5px 0 10px}#info p{font-size:13px;color:#d3c8bb;margin:7px 0}#info b{font-weight:600;color:#f0c487}#info label{font-size:12px}
+hr{border:0;border-top:1px solid var(--line);margin:8px 0 15px}
+label.slider{display:grid;grid-template-columns:37px 1fr 36px;gap:9px;align-items:center;color:var(--muted);margin-top:9px;font-size:13px}output{text-align:right}
+header,footer{position:absolute;z-index:1;left:3.5%;right:3.5%}header{top:3.6%;align-items:flex-start;pointer-events:none}.views{pointer-events:auto}header h2{margin-top:2px;text-shadow:0 1px 7px black}footer{bottom:3.6%}
+.views button,.transport button,#swap{font-size:12px}
+.phase{gap:2px;font-size:11px;text-align:center;color:#b6ad9f;margin:0 7px -3px}.phase span{padding-bottom:7px;border-bottom:3px solid #938374;white-space:nowrap}.phase span:nth-child(2){border-color:#e66e48}.phase .now{color:white;font-weight:600}
+input{accent-color:var(--g);cursor:pointer;margin:0}input[type=range]{appearance:none;display:block;width:100%;height:18px;background:transparent}input[type=range]::-webkit-slider-runnable-track{height:3px;background:#55483e}input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#ffd393;box-shadow:0 0 9px #ffb44473;margin-top:-5px}
+#time{margin:-7px 0 8px}#time::-webkit-slider-runnable-track{background:transparent}#time::-webkit-slider-thumb{border-radius:0;transform:rotate(45deg);background:white}#timer,output{font:12px ui-monospace,Consolas,monospace}.transport #timer{margin-left:auto;white-space:nowrap}.hint{font-size:12px;color:var(--muted)}button#play{min-width:65px;color:#f0ca94}#status{position:absolute;inset:45% 0 auto;text-align:center}#swap[hidden]{display:none}
+@media(max-height:780px) and (min-width:801px){aside{padding:15px 21px}h1{font-size:39px;margin-bottom:10px}.line{margin:9px 0 6px}#moves button{padding:6px 11px}#info{min-height:140px}#info p{font-size:12px}hr{margin:3px 0}label.slider{margin-top:6px}}
+@media(max-width:800px){main{display:block;height:auto}section{height:max(480px,62dvh)}aside{padding:19px 6%}h1{font-size:38px}h2{font-size:24px}.views{gap:3px}.views button,.transport button{padding:7px 6px}button#play{min-width:49px}.transport{gap:4px}#timer{font-size:11px}.phase{font-size:10px}header small{letter-spacing:1px}#info{min-height:0}}
+button:disabled{opacity:.5;cursor:default}
+</style><main><section id="stage"><canvas id="screen"></canvas><div id="status">Preparing the sanctuary…</div>
+<header><div><small id="tag">Motion study</small><h2 id="title">The Last Door</h2></div><div class="views"><button id="detail">Detail</button><button id="iso">Isometric</button><button id="auto" class="on">Auto</button></div></header>
+<footer><div class="phase" id="phase"></div><input id="time" type="range" min="0" max="1" step=".001" value="0" aria-label="Animation time"><div class="transport"><button id="play">Pause</button><button id="replay">Replay</button><button id="loop" class="on">Loop</button><button id="speed">1×</button><span id="timer"></span></div></footer>
+</section>
+<aside><small>Project Blessed &nbsp; / &nbsp; Bestiary XVI</small><h1>The Last Door</h1>
+<div class="line"><small>Attacks</small><label class="hint"><input type="checkbox" checked id="tells"> Ground tells</label></div>
+<div id="moves">
+<button data-i="3"><svg viewBox="0 0 36 36"><path d="M11 30V13Q11 7 18 3Q25 7 25 13V30ZM18 3V30M1 19H15L10 14M15 19L10 24M35 19H21L26 14M21 19L26 24"/></svg><strong>Admit One</strong><span>Pull</span></button>
+<button data-i="4"><svg viewBox="0 0 36 36"><path d="M8 8L23 3V24L8 29ZM8 8V29H31M15 18A15 15 0 0 1 29 25L29 19M29 25L23 24"/></svg><strong>Hinge Kick</strong><span>Melee</span></button>
+<button data-i="6"><svg viewBox="0 0 36 36"><path d="M10 20V12Q10 7 18 3Q26 7 26 12V20M14 19L5 30M22 19L31 30M18 13V35M3 11L7 13M29 13L33 11"/></svg><strong>Last Light</strong><span>Beam</span></button>
+</div>
+<div id="info"><div class="line"><small id="kind"></small><button id="swap" hidden>Switch side</button></div><p id="desc"></p><p id="dodge"></p></div>
+<hr><div class="line"><small>Door controls</small><label class="hint"><input type="checkbox" id="link"> Link hinges</label></div>
+<div class="row"><button data-i="7">Cycle</button><button data-i="0">Idle</button><button data-i="1">Open</button><button data-i="2">Close</button></div>
+<label class="slider">Left<input type="range" min="0" max="103" id="west" value="0"><output id="wa"></output></label>
+<label class="slider">Right<input type="range" min="0" max="103" id="east" value="0"><output id="ea"></output></label>
+<div class="hint" style="margin-top:18px">Drag to orbit · Scroll to zoom · Space to pause</div></aside></main>
+<script type="module" src="./viewer.js"></script></html>

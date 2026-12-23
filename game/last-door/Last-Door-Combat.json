@@ -1,0 +1,153 @@
+{
+  "actor": "The Last Door",
+  "asset": "Last-Door-Animated.glb",
+  "units": "Seconds and metres. Y up, +Z forward. West is screen left from the front.",
+  "status": "Proposed gameplay events and volumes for a stationary enemy. Model includes motion and attack effects. Ground markings are preview overlays.",
+  "nodes": {
+    "left": "West_leaf",
+    "right": "East_leaf",
+    "body": "Casing",
+    "light": "Sanctuary_glow",
+    "threshold": "Threshold",
+    "beam": "FX_Judgement"
+  },
+  "utility": {
+    "Idle": {
+      "duration": 6.8,
+      "loop": true
+    },
+    "Open": {
+      "duration": 1.64,
+      "holdLastFrame": true
+    },
+    "Close": {
+      "duration": 3.32,
+      "initial": "Fully open",
+      "events": {
+        "westGrip": 0.68,
+        "eastSlip": 0.75,
+        "eastGrip": 1.472,
+        "firstRebound": 1.887,
+        "secondRebound": 2.399,
+        "slam": 2.828
+      }
+    },
+    "Struggle": {
+      "duration": 5.8,
+      "loop": true,
+      "events": {
+        "burst": 0.578,
+        "reach": 1.64,
+        "bothGrips": 3.112,
+        "slam": 4.468
+      }
+    }
+  },
+  "attacks": [
+    {
+      "title": "Admit One",
+      "kind": "Pull & crush",
+      "clips": [
+        "Admit_One"
+      ],
+      "duration": 3.98,
+      "active": [
+        1.35,
+        2.4
+      ],
+      "tell": "Both leaves crack open as the frame draws back.",
+      "action": "Pull the first body in the lane. Crush it as the doors meet.",
+      "counter": "Sidestep the lane. Lure another enemy inside to jam the doors and stun the guardian.",
+      "events": {
+        "pullStart": 1.35,
+        "pullEnd": 2.28,
+        "crush": 2.38,
+        "recovered": 3.98
+      },
+      "volume": {
+        "shape": "lane",
+        "centerX": 0.044,
+        "z": [
+          0.3,
+          5.18
+        ],
+        "halfWidth": 0.68,
+        "crushRadius": 0.88
+      },
+      "rule": "Stop at the first body. Apply crush once if still in reach. An enemy caught in the gate extends recovery by 1 s."
+    },
+    {
+      "title": "Hinge Kick",
+      "kind": "Melee sweep",
+      "clips": [
+        "Hinge_Kick_West",
+        "Hinge_Kick_East"
+      ],
+      "duration": 2.54,
+      "active": [
+        0.8,
+        1.23
+      ],
+      "tell": "One hinge twitches. The frame coils toward the opposite side.",
+      "action": "A single door swings out with a short lunge, knocking targets away.",
+      "counter": "Step to the still hinge. Move in while the swinging leaf folds back.",
+      "events": {
+        "swingStart": 0.8,
+        "fullExtension": 1.105,
+        "swingEnd": 1.23,
+        "latch": 1.79,
+        "recovered": 2.54
+      },
+      "volume": {
+        "shape": "sector",
+        "centerX": 0.044,
+        "centerZ": 0,
+        "radius": 2.06,
+        "anglesDegFromZ": {
+          "West": [
+            -65,
+            6
+          ],
+          "East": [
+            -6,
+            65
+          ]
+        }
+      },
+      "rule": "Mirror with the active leaf. Hit once on the outward swing. The return is safe."
+    },
+    {
+      "title": "Last Light",
+      "kind": "Sweeping beam",
+      "clips": [
+        "Last_Light"
+      ],
+      "duration": 4.72,
+      "active": [
+        1.8,
+        3.11
+      ],
+      "tell": "He hunches over the latch. A second surge wrenches the doors wide.",
+      "action": "A torrent of light sweeps left to right. The fading embers are safe.",
+      "counter": "Circle behind the frame or dodge across the beam. Strike the exposed threshold as the guardian bows.",
+      "events": {
+        "fire": 1.8,
+        "sweepStart": 1.81,
+        "center": 2.43,
+        "sweepEnd": 3.05,
+        "extinguish": 3.11,
+        "recovered": 4.72
+      },
+      "volume": {
+        "shape": "swept line",
+        "angleDegFromZ": [
+          -33,
+          33
+        ],
+        "range": 6.65,
+        "halfWidth": 0.21
+      },
+      "rule": "Project FX_Judgement local +Z onto the ground from its world origin. Only the moving line deals damage, once per target."
+    }
+  ]
+}
