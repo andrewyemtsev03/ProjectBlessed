@@ -1,0 +1,3 @@
+window.LG=(cx,cy,w,h)=>{ // logical pixel centre and size -> straight-on camera of the painted grid
+ const PXU=1024/15.5,Y=Math.PI/4,P=.76,c=G.cam,R=[Math.cos(Y),0,-Math.sin(Y)],Up=[-Math.sin(Y)*Math.sin(P),Math.cos(P),-Math.cos(Y)*Math.sin(P)],B=[Math.sin(Y)*Math.cos(P),Math.sin(P),Math.cos(Y)*Math.cos(P)];
+ const dx=(cx-1792)/PXU,dy=(512-cy)/PXU,t=[10.7+R[0]*dx+Up[0]*dy,2.3+Up[1]*dy,-6.9+R[2]*dx+Up[2]*dy],D=3000;c.position.set(...t.map((v,i)=>v+B[i]*D));c.lookAt(...t);c.fov=2*Math.atan(h/PXU/2/D)*180/Math.PI;c.aspect=w/h;c.near=2800;c.far=3200;c.updateProjectionMatrix();c.updateMatrixWorld(true)};

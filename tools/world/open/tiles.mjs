@@ -1,0 +1,7 @@
+// which pictures of the open world are needed: anything the camera can show while the hero stands on walkable ground
+import * as L from '../town3d/js/lay.js'; import fs from 'fs';
+const S = 32, W = Math.ceil(L.WW / S), H = Math.ceil(L.WH / S), A = new Uint8Array(W * H), mx = 830 / S | 0, my = 490 / S | 0, T = [-1024, -1280, 3584, 1664];
+for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const [x, z] = L.ground(L.OX + i * S, L.OY + j * S); if (L.inTown(x, z) || !L.free(x, z)) continue; for (let b = Math.max(0, j - my); b <= Math.min(H - 1, j + my); b++) A.fill(1, b * W + Math.max(0, i - mx), b * W + Math.min(W - 1, i + mx) + 1); }
+{ const [X, Y] = L.px(-140.5, 0, -18.5); for (let b = -1050; b < 100; b += S) for (let a = -400; a < 400; a += S) A[((Y + b - L.OY) / S | 0) * W + ((X + a - L.OX) / S | 0)] = 1; } // all of the Colossus
+const out = []; for (let j = 0; j < L.NY; j++) { let r = ''; for (let i = 0; i < L.NX; i++) { const x = L.OX + i * L.SX, y = L.OY + j * L.SY; let n = 0, m = 0; for (let b = 0; b < L.TH; b += S) for (let a = 0; a < L.TW; a += S) { const X = x + a, Y = y + b; if (X > T[0] + 40 && X < T[2] - 40 && Y > T[1] + 40 && Y < T[3] - 40) continue; m++; const p = (X - L.OX) / S | 0, q = (Y - L.OY) / S | 0; if (q < H && p < W) n += A[q * W + p]; } const need = n > 70; r += need ? '#' : '.'; if (need) out.push([i, j]); } console.log(r); }
+fs.writeFileSync(new URL('./tiles.json', import.meta.url), JSON.stringify(out)); console.log(out.length);
