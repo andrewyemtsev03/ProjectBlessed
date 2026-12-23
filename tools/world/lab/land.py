@@ -47,8 +47,9 @@ The first image is an enlarged piece of the finished ink design of one land in a
 Render the design in that manner, with restraint. {f}Keep every shape, outline, shadow and empty area exactly in its place and size, and keep the crisp ink outlines and solid dark shadows. Give things their material: worn wet wood, heavy cloth, salt, stone, earth. The calm ground stays calm: a soft uneven tone of wet earth and a few faint tracks, NO pebbles, NO grass blades, NO puddle highlights, NO rain streaks. Night colours, cold and muted, exactly as dark as the second image. Add nothing: no lamps, no new objects, no ornament.
 No people, no text, no border. When done, copy the resulting PNG to ./painted.png and print its pixel size.
 '''
-WHAT={'shroud':' (bare slopes where burial linen is washed and dried)','salt':' (a salt marsh of shallow basins, dykes and channels)'}
+WHAT={'vigil':' (a land of blood-red grass where the iron armour of dead giants is sawn up)','shroud':' (bare slopes where burial linen is washed and dried)','salt':' (a salt marsh of shallow basins, dykes and channels)'}
 def ref(s,r_,f):
+    if not os.path.exists(f'/home/claude/work/lab/look/{s}_{r_}/painted.png'):s='shroud'
     o=f'{W}/ref_{s}_{r_}_{f}.png'
     if not os.path.exists(o):cv2.imwrite(o,cv2.resize(cv2.imread(f'/home/claude/work/lab/look/{s}_{r_}/painted.png'),None,fx=f,fy=f,interpolation=cv2.INTER_AREA if f<1 else cv2.INTER_CUBIC)[:1024,:1536])
     return o

@@ -5,6 +5,7 @@ sys.path.insert(0,'.');sys.path.insert(0,'/home/claude/work/first')
 import land as L,place as p
 from mask import B,T
 X={'salt':' Mud dykes, trampled yards, white cracked salt crust, grey or lilac or red shallow basins with a pale rim, plank bridges and the wooden runways are all green. The wide shallow grey-blue water with white foam lines at the left, where posts stand, is green too. ONLY the narrow almost black channels, the black deep water and black mud at the left and lower edge are blue. Posts, sluice gates, open sheds with their roofs, stacks, baskets, sledges, the salt hill and its sailcloth are red.',
+'vigil':' The red ground, all red grass low and tall, the pale tracks and single flat plates lying on the ground are green. The giants in armour, the loose helmet, the timber scaffolding and the stack of plates are red, each one solid shape without holes. The black cliff, the grey fog and everything beyond the edge are blue.',
 'shroud':' The dark open ground, the tracks, the black ash circle, the plank floor, the white runoff on the ground and the pale linen lying on the ground are all green. The black river with its pale lines is blue. The stone basins, the carts and the stacks of folded linen are red.'}
 def one(k):
     n,i,j=k;d=f'{L.W}/{n}/read_{i}_{j}';os.makedirs(d,exist_ok=True);I=cv2.resize(cv2.imread(f'{L.W}/{n}/two.png'),(3072,2048),interpolation=cv2.INTER_AREA);cv2.imwrite(d+'/out.png',I[j*1024:j*1024+1024,i*1536:i*1536+1536]);return k,p.codex(d,B.format(t=T['walk']+X[n],o='painted'),['out.png'])

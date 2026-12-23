@@ -36,9 +36,9 @@ export class Linen {
         void main(){vec4 c=texture(pic,v);if(c.a<.5)discard;vec2 n=clip.xy;
           // the hero shows through in strokes when a sheet hangs in front of him
           if(uHe.w>0.&&z<uHe.z-.0012){vec2 q=(n-uHe.xy)*vec2(uAs,1.)/uHe.w;float r=length(q*vec2(1.5,1.));if(r<1.&&fract((gl_FragCoord.x+gl_FragCoord.y)/9.)<mix(.72,.0,smoothstep(.55,1.,r)))discard;}
-          vec3 k=c.rgb*(.80+.34*clamp(.5+lit*.7,0.,1.));
+          vec3 k=c.rgb*(.98+.36*clamp(.5+lit*.7,0.,1.));
           // whatever stands behind it darkens the cloth in its own shape
-          for(int i=0;i<4;i++){if(uFo[i].w<=0.)continue;float dz=uFo[i].z-z;if(dz<.0015||dz>.05)continue;vec2 q=(n-uFo[i].xy)*vec2(uAs,1.)/uFo[i].w;float b=length(vec2(q.x*2.3,max(abs(q.y+.12)-.42,0.)*1.9+abs(q.y+.12)*.35)),h=length((q-vec2(0.,.62))*vec2(3.1,3.));float m=max(smoothstep(.52,.30,b),smoothstep(.86,.55,h));k*=1.-m*.62*smoothstep(.05,.012,dz);}
+          for(int i=0;i<4;i++){if(uFo[i].w<=0.)continue;float dz=uFo[i].z-z;if(dz<.0015||dz>.05)continue;vec2 q=(n-uFo[i].xy)*vec2(uAs,1.)/uFo[i].w;float b=length(vec2(q.x*2.3,max(abs(q.y+.12)-.42,0.)*1.9+abs(q.y+.12)*.35)),h=length((q-vec2(0.,.62))*vec2(3.1,3.));float m=max(smoothstep(.52,.30,b),smoothstep(.86,.55,h));k*=1.-m*.74*smoothstep(.05,.012,dz);}
           oC=vec4(k*.92,1.);oG=vec4(.5,.5,z,1.);}` })); cloth.frustumCulled = false; cloth.renderOrder = 3; scene.add(cloth);
     // the same cloth laid flat along the moonlight
     const shade = new THREE.Mesh(geo, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: u, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, blendEquation: THREE.AddEquation, vertexShader: `uniform vec3 uMoon;${vs} void main(){vec3 p=hang();float h=max(0.,p.y-aA.w);p-=uMoon*(h/uMoon.y);p.y=aA.w+.02;v=aU.xy+vec2(position.x,position.y)*aU.zw;v.y=1.-v.y;z=0.;W=p;gl_Position=clip=projectionMatrix*viewMatrix*vec4(p,1.);}`,

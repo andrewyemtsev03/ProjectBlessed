@@ -1,0 +1,40 @@
+# the private lab page: the real game with a choice of land at the start -> work/labpage
+import os,re,shutil,json,cv2
+G='/home/claude/project-blessed/game/';B='/home/claude/work/bench/';T='/home/claude/work/t/';O='/home/claude/work/labpage/'
+LANDS=[('vigil','The Red Vigil','Dead giants, sawn up for coffin nails. Something moves in the tall grass.'),('shroud','The Shroud Fields','Burial linen on the line. Run through it, or cut it down.'),('salt','The Salt Pans','Leap the black channels with a roll. Take the ramp over the salt hill.')]
+def main():
+    shutil.rmtree(O,ignore_errors=True);os.makedirs(O)
+    for d in('bell','fonts','hero','hound','js','lib','tex','tree'):shutil.copytree(G+d,O+d)
+    for f in('js/post.js',):
+        if os.path.exists(O+f):os.remove(O+f)
+    shutil.copytree(T+'snd',O+'snd');shutil.copy(T+'js/audio.js',O+'js/audio.js');os.makedirs(O+'art')
+    for f in os.listdir(G+'art'):
+        if os.path.isfile(G+'art/'+f) and f not in('far.webp','land.json','land.webp','squares.json','plan.png'):shutil.copy(G+'art/'+f,O+'art/'+f)
+    os.makedirs(O+'lands');shutil.copytree(B+'pieces',O+'lands/pieces')
+    have=[l for l in LANDS if os.path.exists(B+l[0]+'/squares.json')]
+    for n,_,_ in have:
+        shutil.copytree(B+n,O+'lands/'+n);c=cv2.imread(f'/home/claude/work/lab/land/{n}/card.jpg');cv2.imwrite(O+f'lands/{n}.jpg',c,[1,86])
+    w=cv2.imread('/home/claude/work/lab/world/1/painted.png');cv2.imwrite(O+'lands/world.webp',w,[64,88]);cv2.imwrite(O+'lands/world.jpg',cv2.resize(w,(640,427),interpolation=cv2.INTER_AREA)[34:394],[1,86])
+    s=open(G+'index.html').read()
+    s=re.sub(r'<title>.*?</title>','<title>Project Blessed LAB</title>',s);s=re.sub(r'<link rel="artifact-thumbnail"[^>]*>','',s)
+    css='''<style>
+#pick{position:fixed;inset:0;z-index:9;overflow-y:auto;background:#0b0908;color:var(--paper,#e9dcc0);font:500 19px/1.35 Grenze,serif;padding:clamp(20px,4vh,48px) clamp(16px,4vw,64px);display:flex;flex-direction:column;gap:clamp(14px,2.4vh,26px)}
+#pick h1{font:800 clamp(34px,4.4vw,62px)/.95 Gotisch,serif;color:#f3d493;margin:0;position:static;text-align:left}#pick p{margin:0;max-width:62ch}
+#pick .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(12px,1.4vw,22px)}
+#pick button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#17120f;border:1px solid #5e4c32}#pick button:hover,#pick button:focus-visible{border-color:#ffcf74;background:#211913}#pick img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+#pick b{font:600 28px/1 Gotisch,serif;color:#ffdf9c;padding:14px 16px 4px}#pick span{padding:0 16px 16px;color:#c9b68e}#pick ul{margin:0;padding-left:1.1em}
+#big{position:fixed;inset:0;z-index:12;background:#0b0908;overflow:auto;display:none;cursor:zoom-out}#big.on{display:block}#big img{width:max(100%,1200px);display:block}
+</style></head>'''
+    s=s.replace('</head>',css,1)
+    cards=''.join(f'<button data-l="{n}"><img src="lands/{n}.jpg" alt=""><b>{t}</b><span>{d}</span></button>' for n,t,d in have)
+    html=f'''<section id="pick"><h1>World lab</h1><p>Three test lands, made in a new way. Pick one and walk out of the gate.</p><div class="g">{cards}<button data-w><img src="lands/world.jpg" alt=""><b>The whole world</b><span>One drawing of all eight lands around the town. Open it to look.</span></button></div><p>Keep running and you speed up. Roll at a gap and you leap it. The button “Running” in the game switches this off, so you can compare.</p></section><div id="big"><img alt="Ink drawing of eight lands around the walled town"></div>'''
+    js='''<script>
+const pick=document.getElementById('pick'),big=document.getElementById('big');
+big.onclick=()=>big.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')big.classList.remove('on')});
+document.querySelector('[data-w]').onclick=()=>{big.firstChild.src='lands/world.webp';big.classList.add('on')};
+for(const b of pick.querySelectorAll('[data-l]'))b.onclick=()=>{window.__land='lands/'+b.dataset.l;pick.remove();import('./js/scene.js');
+ const side=document.getElementById('side'),r=document.createElement('button'),o=document.createElement('button');r.textContent='Running: new';r.onclick=()=>{const f=window.__alive?.feel;if(!f)return;f.off=!f.off;r.textContent=f.off?'Running: old':'Running: new';r.blur()};o.textContent='Other lands';o.onclick=()=>location.reload();side.prepend(o,r)};
+</script>'''
+    a='<script type="module" src="js/scene.js"></script>';assert a in s;s=s.replace(a,html+js);open(O+'index.html','w').write(s)
+    F=[os.path.relpath(os.path.join(d,n),O) for d,_,N in os.walk(O) for n in N];print(len(F),'files',round(sum(os.path.getsize(O+f) for f in F)/1e6),'MB')
+if __name__=='__main__':main()

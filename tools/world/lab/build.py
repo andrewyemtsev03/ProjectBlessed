@@ -33,7 +33,7 @@ def build(n,cfg,painting=None):
     # what the ground is made of: 0 earth 1 salt 2 water 3 wood 4 ash
     kd=cfg['kinds'](ink);z,x=np.mgrid[0:260,0:340]*.5;x=x-90;z=z+34;pu,pv=F.px(x,z,0);k=F.look(kd,pu,pv).astype(np.uint8);k=np.where(F.look(IN,pu,pv)>0,k,0);cv2.imwrite(out+'/kinds.webp',np.dstack([(k*30).astype(np.uint8)]*3),[64,101])
     D=json.load(open(K.G+'/land.json'));inT=lambda x,z:-60<x<60 and -70<z<44;cc=lambda c:inT(c[0],c[1]) or choir.clear(c[0],c[1]);D['cols']=[c for c in D['cols'] if cc(c)];D['lights']=[l for l in D['lights'] if inT(l[0],l[2]) or choir.clear(l[0],l[2])];D['fx']=[f for f in D['fx'] if inT(f[0],f[2]) or choir.clear(f[0],f[2])];D['hard']=[h for h in D['hard'] if inT(h[0],h[1])];D['shelf']={}
-    D['zones']=cfg['zones'](F)+[q for q in D['zones'] if q[0] in('The Drowned Choir','The Singers\u2019 Loft','The South Gate')];D['lab']={'name':n,'feel':True,'kinds':{'x':-90,'z':34,'s':2},**cfg['lab'](F)};json.dump(D,open(out+'/land.json','w'),separators=(',',':'))
+    D['zones']=cfg['zones'](F)+[q for q in D['zones'] if q[0] in('The Drowned Choir','The Singers\u2019 Loft','The South Gate')];D['lab']={'name':n,'start':[.6,0,43.5],'feel':True,'kinds':{'x':-90,'z':34,'s':2},**cfg['lab'](F)};json.dump(D,open(out+'/land.json','w'),separators=(',',':'))
     # picture and heights, block by block
     if painting is None:print(n,'data only');return
     P=cv2.imread(painting);tmp='/home/claude/work/lab/tmp_'

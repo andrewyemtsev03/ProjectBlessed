@@ -28,8 +28,13 @@ T={
 - Right, below the gate: the boiling sheds, three low open roofs over long lead pans, black smoke stains, stacks of cut peat.
 - Far left: the drowned part, dykes broken by the tide, basins run together into one shallow sheet with posts standing in it.
 - At the left and lower edges of the picture the marsh ends in black tidal mud and deep water.''','''White crust, shallow brine and dykes can all be walked on; only the black channels and the deep water cannot. So the ground is open and wide, everything lies low and one sees far. The big white basins and trampled yards are the places for big fights, the dykes are fast straight ways between them, and there is always more than one way round. Nothing else stands around: no fences, bushes, trees or rubble.''')}
+T['vigil']=('''THE LAND: THE RED VIGIL. Four giants in iron armour, each as tall as the cathedral, died here long ago in a sea of blood-red grass. This town lives from burying the dead, and coffins need nails: people have been sawing the iron off these giants for a hundred years.
+- The four giants are far apart and completely different from each other: (upper left) one still kneels upright with his great sword before him, untouched; (lower left) one has fallen on his side, his helmet has rolled away and lies open, dark and hollow; (lower middle) one sits bent forward with his arms round his knees, rough timber scaffolding against his back, big square pieces of his armour already cut away so that one sees he is empty inside; (right) of the last one only the boots, the shins and the hem of his iron cloak are left, everything above is sawn off, flat cut plates lie stacked beside him.
+- The grass: short trampled dull red-brown ground everywhere, and on it large dense beds of tall dark blood-red grass with ragged edges, twenty to sixty paces wide, lying like islands with broad open lanes and clearings between them. The wind has laid all grass towards the lower right.
+- Two or three pale sledge tracks lead from the giants to the town gate, where the iron is hauled in. A few single cut plates have been lost beside the tracks.
+- At the left and lower edges of the picture the land ends in a clean black cliff with pale fog below.''','''Everything is walkable except the giants themselves and the cliff; one can run through the tall grass too, but cannot see what is in it. The clearings between the grass beds are the places for big fights. Nothing else stands around: no fences, bushes, trees, rocks or rubble.''')
 def one(k):
     n,v=k;d=f'{D}/{n}_{v}';os.makedirs(d,exist_ok=True)
     import concept;cv2.imwrite(d+'/guide.png',concept.guide());t,s=T[n];return k,p.codex(d,Q.format(t=t,space=s,ink=INK),['guide.png'])
 if __name__=='__main__':
-    with ThreadPoolExecutor(6) as e:print(list(e.map(one,[(n,v) for n in T for v in(1,2,3)])))
+    with ThreadPoolExecutor(6) as e:print(list(e.map(one,[(n,v) for n in(sys.argv[1:] or T) for v in(1,2,3)])))
