@@ -6,8 +6,10 @@ import { M, Town, ICON, lantern, streetLamp, bell, bellSign, spikeHalo, board, b
 
 export const TERRACE = 3, BOUNDS = { x0: -44, x1: 44, z0: -52, z1: 36 };
 const RAMP = { x0: 24.5, x1: 28.5, z0: -25, z1: -16 };
-// walkable height at a point
+let land = null, within = null; export const setLand = (h, t) => { land = h; within = t; };
+// walkable height at a point: the town's own, and beyond the walls whatever the land says
 export function heightAt(x, z) {
+  if (land && !within(x, z)) return land(x, z);
   if (x > -6.2 && x < 6.2 && z > -17 && z < -9) return TERRACE * (-9 - z) / 8;
   if (x > RAMP.x0 && x < RAMP.x1 && z > RAMP.z0 && z < RAMP.z1) return TERRACE * (RAMP.z1 - z) / (RAMP.z1 - RAMP.z0);
   if (z <= -17 && x > -14.2 && x < 30.2) return TERRACE;
@@ -186,8 +188,8 @@ function graveyard(k, T) {
 }
 
 // Everything the light and the player bump into, baked from the colliders.
-export function bakeLight(T, N = 1024) {
-  const x0 = -56, z0 = -66, size = 112, d = new Float32Array(N * N * 4), px = size / N, tall = T.cols.filter(c => c.tall);
+export function bakeLight(T, N = 1024, x0 = -56, z0 = -66, size = 112) {
+  const d = new Float32Array(N * N * 4), px = size / N, tall = T.cols.filter(c => c.tall);
   for (const l of T.lights) {
     const near = tall.filter(c => Math.hypot(c.x - l.x, c.z - l.z) < l.r + c.r && c.y + c.h > l.y - .3 && !inside(c, l.x, l.z, -.05)); const i0 = Math.max(0, (l.x - l.r - x0) / px | 0), i1 = Math.min(N - 1, (l.x + l.r - x0) / px | 0), j0 = Math.max(0, (l.z - l.r - z0) / px | 0), j1 = Math.min(N - 1, (l.z + l.r - z0) / px | 0);
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {

@@ -21,10 +21,10 @@ export function buildTown() {
   const floor = (x0, x1, z0, z1, y, s) => { g.part(); g.poly([[x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0]], s); };
 
   /* ---- ground ---- */
-  floor(-90, 90, -17, 17.6, 0, cob); floor(-90, 90, 24.4, 80, 0, cob); floor(-90, -14, -90, -17, 0, cob); floor(30, 90, -90, -17, 0, cob);
-  for (const [x0, x1, z0, z1] of [[-14, RAMP.x0, -90, -17], [RAMP.x1, 30, -90, -17], [RAMP.x0, RAMP.x1, -90, RAMP.z0]]) floor(x0, x1, z0, z1, TERRACE, flag);
+  floor(-44.4, 44.4, -17, 17.6, 0, cob); floor(-44.4, 44.4, 24.4, 36.4, 0, cob); floor(-44.4, -14, -57.8, -17, 0, cob); floor(30, 44.4, -57.8, -17, 0, cob);
+  for (const [x0, x1, z0, z1] of [[-14, RAMP.x0, -57.8, -17], [RAMP.x1, 30, -57.8, -17], [RAMP.x0, RAMP.x1, -57.8, RAMP.z0]]) floor(x0, x1, z0, z1, TERRACE, flag);
   floor(17.2, 32, -16.4, -1.6, .02, mud); floor(12.6, RAMP.x0, -50, -19, TERRACE + .02, turf); floor(RAMP.x1, 30, -50, -19, TERRACE + .02, turf); floor(RAMP.x0, RAMP.x1, -50, RAMP.z0 - .6, TERRACE + .02, turf);
-  floor(-90, 90, 17.6, 24.4, -1.25, S(0x2a3b39, L.water, { wuv: true, v: 0, us: .8 }));
+  floor(-44.4, 44.4, 17.6, 24.4, -1.25, S(0x2a3b39, L.water, { wuv: true, v: 0, us: .8 }));
   // the square: rings of flagstone round the bell, with a brass sun let into the floor
   const C = [0, 3]; const ringFloor = (r0, r1, n, y, s) => { g.part(); for (let i = 0; i < n; i++) { const a = i / n * 6.2832, b = (i + 1) / n * 6.2832, q = (r, t) => [C[0] + Math.sin(t) * r, y, C[1] + Math.cos(t) * r]; if (i % 1 === 0) g.part(); const j = .022; g.poly([q(r0 + j, a + j / r0), q(r1 - j, a + j / r1), q(r1 - j, b - j / r1), q(r0 + j, b - j / r0)], s); } };
   let rr = 3.4; [[1.1, 18], [1.5, 26], [.35, 48], [1.6, 34], [1.7, 42]].forEach(([w, n], i) => { ringFloor(rr, rr + w, n, .02, i === 2 ? S(0xa07a3a, L.metal, { v: .06 }) : S(i % 2 ? 0x77705f : 0x66614f, L.carve, { v: .2, us: .8 })); rr += w; });
@@ -106,8 +106,8 @@ export function buildTown() {
   const wall = (x0, z0, x1, z1) => { const w = Math.hypot(x1 - x0, z1 - z0); k.push((x0 + x1) / 2, 0, (z0 + z1) / 2, Math.atan2(-(z1 - z0), x1 - x0)); k.occ = 1; k.box(w, 5.4, 1.5, M.stoneC, 0, 0, 0, { nb: 1 }); k.box(w, .3, 1.9, M.stoneD, 0, 5.2, 0); for (let x = -w / 2 + .5; x < w / 2; x += 1.7) k.box(.95, .85, .45, M.stoneC, x, 5.5, .62); k.occ = 0; T.box(k, 0, 0, w, 1.6, 6); k.pop(); };
   const gate = (x, z, ry, c) => { k.push(x, 0, z, ry); k.occ = 1; for (const q of [-1, 1]) { k.rings([[0, 2.2], [.5, 2], [7.6, 1.8], [7.8, 2.15], [8.6, 2.15]], 10, M.stoneC, q * 4.3, 0, 0); k.rings([[0, 2.6], [.7, 1.8], [2.4, .8], [5, 0]], 10, S(P.slate, L.slate), q * 4.3, 8.6, 0); k.rings([[0, .08], [.3, .14], [1.2, 0]], 5, M.gold, q * 4.3, 13.4, 0); for (const a of [-.5, .5]) { k.push(q * 4.3 + Math.sin(a) * 1.86, 4.6, Math.cos(a) * 1.86, a); windowAt(k, T, 0, 0, .5, 1.3, { lit: true, arch: true, noLight: true, frame: M.stoneD }); k.pop(); } }
     k.box(5.6, 3, 2.6, M.stoneC, 0, 4.4, 0); for (const q of [1, -1]) { k.push(0, 0, q * 1.2, q > 0 ? 0 : Math.PI); k.frame(arch(6.2, 5.6, 3.2, 6), arch(4.6, 4.6, 2.6, 6), .35, M.carve); k.pop(); } for (let i = 0; i < 4; i++) k.box(.8, .8, .5, M.stoneC, -2.1 + i * 1.4, 7.4, 1); k.occ = 0;
-    for (let i = 0; i < 8; i++) k.box(.13, 4.5, .13, M.iron, -2.1 + i * .6, .1, .3); for (let i = 0; i < 7; i++) k.box(4.6, .12, .1, M.iron, 0, .5 + i * .62, .36); for (let i = 0; i < 8; i++) k.rings([[-.3, 0], [0, .1]], 4, M.iron, -2.1 + i * .6, .12, .3);
-    k.beam([-2.6, 1.5, .75], [2.6, 1.5, .75], .34, .26, M.timber); k.push(0, 1.5, .92); spikeHalo(k, .45, 0, 0, 0, M.goldGlow); k.pop(); banner(k, -4.3, 4.3, 2.05, 1.1, 2.6, c); banner(k, 4.3, 4.3, 2.05, 1.1, 2.6, c);
+    for (let i = 0; i < 8; i++) k.box(.13, .9, .13, M.iron, -2.1 + i * .6, 3.75, .3); for (let i = 0; i < 7; i++) k.box(4.6, .08, .1, M.iron, 0, 3.8 + i * .13, .36); for (let i = 0; i < 8; i++) k.rings([[-.3, 0], [0, .1]], 4, M.iron, -2.1 + i * .6, 3.77, .3); // the gates stand open: only the teeth of the portcullis show
+    k.beam([-2.6, 5.2, .75], [2.6, 5.2, .75], .34, .26, M.timber); k.push(0, 5.2, .92); spikeHalo(k, .45, 0, 0, 0, M.goldGlow); k.pop(); banner(k, -4.3, 4.3, 2.05, 1.1, 2.6, c); banner(k, 4.3, 4.3, 2.05, 1.1, 2.6, c);
     for (const q of [-1, 1]) brazier(k, T, q * 2.7, 0, 2.5, .95); T.box(k, -4.3, 0, 4, 4, 8); T.box(k, 4.3, 0, 4, 4, 8); T.box(k, 0, 0, 5, 1.6, 7); k.pop(); };
   gate(-43.6, 3.5, Math.PI / 2, P.red); gate(43.6, 3.5, -Math.PI / 2, P.red); gate(0, 35.4, Math.PI, P.red);
   wall(-43.6, 9.6, -43.6, 17.4); wall(-43.6, 25, -43.6, 36); wall(-43.6, -10, -43.6, -2.6); wall(43.6, 9.6, 43.6, 17.4); wall(43.6, 25, 43.6, 36); wall(43.6, -10, 43.6, -2.6); wall(-43.6, 35.4, -6.2, 35.4); wall(6.2, 35.4, 43.6, 35.4);
@@ -117,7 +117,7 @@ export function buildTown() {
   /* ---- roofs beyond: the rest of the city, not walkable ---- */
   for (let x = -40; x < -16; x += 7.8) for (let z = -16.5; z > -56; z -= 8.4) { k.push(x + (R() - .5) * 1.6, 0, z + (R() - .5) * 1.6, (R() * 4 | 0) * Math.PI / 2 + (R() - .5) * .3); house(k, T, { w: 5.6 + R() * 1.6, d: 5.6 + R() * 1.4, f: 1 + (R() * 3 | 0), low: true, rh: 3.4 + R() * 2 }); k.pop(); }
   for (const x of [34.6, 41.6]) for (let z = -15.5; z > -56; z -= 8.2) { k.push(x + (R() - .5), 0, z + (R() - .5), (R() * 4 | 0) * Math.PI / 2 + (R() - .5) * .24); house(k, T, { w: 5.4 + R() * 1.2, d: 5.6 + R(), f: 1 + (R() * 3 | 0), low: true, rh: 3.2 + R() * 2 }); k.pop(); }
-  for (let i = 0; i < 26; i++) { const a = R() * 1; const x = R() < .5 ? -50 - R() * 18 : 50 + R() * 18, z = -10 + R() * 56; if (x > -48 && x < 48) continue; deadTree(k, new Town(), x, 0, z, 1.6 + R(), 30 + i); } for (let i = 0; i < 16; i++) deadTree(k, new Town(), -44 + i * 6 + R() * 3, 0, 42 + R() * 14, 1.5 + R(), 80 + i);
+  for (let i = 0; i < 26; i++) { const a = R() * 1; const x = R() < .5 ? -50 - R() * 18 : 50 + R() * 18, z = -10 + R() * 56; if (x > -48 && x < 48) continue; R(); } for (let i = 0; i < 16; i++) { R(); R(); R(); }
   T.box(k, -30.5, -36, 32.4, 52.6, 12); T.box(k, 38.4, -36, 15.6, 52.6, 12);
 
   /* ---- breakables ---- */
@@ -139,6 +139,8 @@ export function buildTown() {
     { n: 'Black Canal', d: 'Nothing that falls in is ever asked for.', t: (x, z) => Math.abs(x) < 4 && z > 17.5 && z < 24.5 },
     { n: 'West Gate', d: 'Barred. The wilds are not ready for you yet.', t: (x, z) => x < -38 }, { n: 'East Gate', d: 'Barred. The wilds are not ready for you yet.', t: (x, z) => x > 38 }, { n: 'South Gate', d: 'Barred. The wilds are not ready for you yet.', t: (x, z) => z > 29 },
   ];
+  // the wall closes round the whole town, with a postern behind the cathedral. Kept last, so the dice above fall as they did when the town was painted
+  wall(-43.6, -57, -43.6, -10); wall(43.6, -57, 43.6, -10); wall(-43.6, -57, 16.4, -57); wall(27.6, -57, 43.6, -57); k.push(0, 3, 0); gate(22, -57, Math.PI, P.red); k.pop(); for (const [x, z] of [[-43.6, -57], [43.6, -57], [-43.6, 35.4], [43.6, 35.4]]) { k.occ = 1; k.rings([[0, 2.9], [.6, 2.6], [8.4, 2.4], [8.7, 2.8], [9.6, 2.8]], 12, M.stoneC, x, 0, z); k.rings([[0, 3.3], [1, 2.3], [3.4, 1], [6.4, 0]], 12, S(P.slate, L.slate), x, 9.6, z); k.occ = 0; T.disc(k, x, z, 2.6, 9); }
   return { T, solid: k.geometry(), ground: g.geometry(), church: kc.geometry(), holy, stage: titleStage() };
 }
 
@@ -186,8 +188,8 @@ function graveyard(k, T) {
 }
 
 // Everything the light and the player bump into, baked from the colliders.
-export function bakeLight(T, N = 1024) {
-  const x0 = -56, z0 = -66, size = 112, d = new Float32Array(N * N * 4), px = size / N, tall = T.cols.filter(c => c.tall);
+export function bakeLight(T, N = 1024, x0 = -56, z0 = -66, size = 112) {
+  const d = new Float32Array(N * N * 4), px = size / N, tall = T.cols.filter(c => c.tall);
   for (const l of T.lights) {
     const near = tall.filter(c => Math.hypot(c.x - l.x, c.z - l.z) < l.r + c.r && c.y + c.h > l.y - .3 && !inside(c, l.x, l.z, -.05)); const i0 = Math.max(0, (l.x - l.r - x0) / px | 0), i1 = Math.min(N - 1, (l.x + l.r - x0) / px | 0), j0 = Math.max(0, (l.z - l.r - z0) / px | 0), j1 = Math.min(N - 1, (l.z + l.r - z0) / px | 0);
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {

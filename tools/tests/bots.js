@@ -1,6 +1,6 @@
 G.enter();G.live(9);const g=G.game;G.input.live=true;const out=[];let nan=0;
 const click=()=>{const c=document.getElementById('c');c.dispatchEvent(new PointerEvent('pointerdown',{button:0,clientX:G.input.mx,clientY:G.input.my,pointerType:'mouse',bubbles:true}));dispatchEvent(new PointerEvent('pointerup',{button:0}))};
-const aimAt=f=>{const [x,y,w,h]=G.base.uR.value.toArray(),p=G.toPx(f.x,f.y,f.z);G.input.mx=((p[0]+1024)/4608-x)/w*innerWidth;G.input.my=(1-((1-(p[1]+1280)/2944)-y)/h)*innerHeight};
+const aimAt=f=>{const [x,y,w,h]=G.VW,p=G.toPx(f.x,f.y,f.z);G.input.mx=(p[0]+8448-x)/w*innerWidth;G.input.my=(p[1]+6144-y)/h*innerHeight};
 const keys=(dx,dz)=>{const k=G.input.k;k.clear();const f=-.7071*(dx+dz),r=.7071*(dx-dz);if(f>.3)k.add('KeyW');if(f<-.3)k.add('KeyS');if(r>.3)k.add('KeyD');if(r<-.3)k.add('KeyA')};
 const chk=f=>{for(const v of [f.x,f.z,f.y,f.th,f.ph,f.lean,f.bell.matrix.elements[12],f.mallet.matrix.elements[13],g.pos.x,g.pos.z])if(!Number.isFinite(v))nan++};
 const fight=(name,i,bot,T=90)=>{for(const f of g.foes)f.reset();const f=g.foes[i];g.hp=100;g.fallen=0;g.state='free';g.waves.length=0;g.safe=0;const [hx,hz]=f.home;const a=f.home[2];let sx=hx+Math.sin(a)*6,sz=hz+Math.cos(a)*6;g.pos.set(sx,G.hgt(sx,sz),sz);let t=0,lost=0,hp=100,deaths=0,tolls=0,st='',rolls=0,first=null;const W=g.toll;g.toll=function(...q){if(q[0]===f)tolls++;return W.apply(this,q)};
