@@ -1,22 +1,46 @@
-#t-rings{position:absolute;top:clamp(102px,10vw,128px);left:clamp(12px,2vw,30px);display:grid;width:210px;background:#0d0b0af2;border:1px solid #6b5636;box-shadow:0 5px 24px #0008}
-#t-rings button{display:flex;align-items:center;text-align:left;gap:10px;color:var(--ink,#ebcd97);font:600 19px/1.1 Grenze,serif;padding:9px;border:none;border-top:1px solid #493a2c;background:transparent}
-#t-rings .all{border:0;justify-content:space-between;color:#e7d6b4;font-size:17px;padding:8px 15px}
-#t-rings div{font-size:14px;line-height:1.2;padding:9px;color:#d8c59f;border-top:1px solid #493a2c}
-#t-rings b{display:grid;place-items:center;width:28px;height:28px;border:1px solid;border-radius:50%;font:13px Georgia,serif}
-#t-rings small,#t-list small{display:block;font:500 15px/1.15 Grenze,serif;color:#ccbda1}
-#t-list small{margin:1px 0 6px}
-#t-rings i{margin-left:auto;font:500 14px Grenze,serif}
+#t-rings{position:absolute;top:clamp(108px,9vw,125px);left:clamp(12px,2vw,30px);width:246px;color:#f0e7d7;background:#100f13f7;border:1px solid #5e503d;box-shadow:0 9px 32px #0009;max-height:calc(100dvh - 266px);overflow:auto;scrollbar-width:thin}
+#t-rings .setup{padding:0 12px 10px}
+#t-rings .toggle{display:none}
+#t-rings .all{position:absolute;top:0;right:0;font-size:16px;min-height:38px;padding:4px 12px;background:none;border:none;color:#f6d295;text-decoration:underline;text-underline-offset:3px}
+#t-rings h4{margin:0;padding:12px 0 9px;color:#f3d39e;font:600 12px/16px Arial,sans-serif;text-transform:uppercase;letter-spacing:1.6px}
+#t-rings .ring{clear:both;display:flex;align-items:center;gap:3px;border-top:1px solid #403730}
+#t-rings [data-id=retro]{--hue:#65ecff}
+#t-rings [data-id=dark]{--hue:#ffd286}
+#t-rings [data-id=ink]{--hue:#ff9f8f}
+#t-rings label{display:flex;align-items:center;justify-content:space-between;flex:1;font-size:16px;color:#c6b9a4;gap:4px}
+#t-rings select{cursor:pointer;width:128px;font:600 17px Grenze,serif;background:#1c1a20;color:var(--hue);padding:3px 4px;min-height:35px;border:1px solid #46414c}
+#t-rings .visit{font:16px Georgia,serif;color:var(--hue);min-width:32px;padding:0;background:none;border:none}
+#t-rings .visit:hover{background:#3a2a27}
+#t-rings p{color:#cbbfaa;font-size:15px;line-height:1.2;margin:6px 0}
+#t-rings .book{width:100%;display:flex;flex-direction:column;justify-content:center;position:relative;align-items:start;margin:0 0 6px;text-align:left;min-height:55px;padding:6px 10px;background-color:#151117;background-image:linear-gradient(90deg,#121013 27%,transparent 100%),var(--bg);background-size:cover;background-position:50% 33%;border:1px solid #50433b;line-height:1;color:var(--hue);text-shadow:0 1px 4px black}
+#t-rings .book[data-id=retro]{--bg:url('retro.webp');font:900 17px/1.1 'Courier New',monospace;text-transform:uppercase;letter-spacing:1px}
+#t-rings .book[data-id=ink]{--bg:url('ink.webp');font:italic bold 18px/1.1 Georgia,serif}
+#t-rings .book[data-id=dark]{--bg:url('hero.webp');background-position:50% 29%;font:600 21px/1.1 Gotisch,serif}
+#t-rings .book small{font:500 15px/1.15 Grenze,serif;letter-spacing:0;text-transform:none;color:#fff4e1}
+#t-rings .book[aria-pressed=true],#t-rings .book:hover{border-color:var(--hue)}
+#t-rings .back{border:none;background:none;color:#ffe3aa;font-size:16px;padding:0}
+#tree[data-style=retro] #t-h,#tt[data-id=retro] h3{font:900 24px/1 'Courier New',monospace;text-transform:uppercase;color:#62faff;letter-spacing:1px;text-shadow:2px 2px #6d1574}
+#tree[data-style=retro] #t-h{font-size:38px}
+#tree[data-style=ink] #t-h,#tt[data-id=ink] h3{font:italic bold 25px/1.15 Georgia,serif;color:#ffb29c}
+#tree[data-style=ink] #t-h{font-size:34px}
+#tt[data-id=retro]{border-color:#42deff;background:#050821f7}
+#tt[data-id=ink]{border-color:#f39977;background:#201b1af7}
+#t-list small{display:block;margin:1px 0 6px;font:500 15px/1.15 Grenze,serif;color:#ccbda1}
 #t-right{max-height:calc(100dvh - 62px)}
-@media(max-width:900px),(max-height:520px){
-  #t-rings{top:94px;display:flex;max-width:calc(100vw - 24px);width:max-content}
-  #t-rings button,#t-rings .all{padding:4px 8px;gap:4px;font-size:16px;border:none}
-  #t-rings div,#t-rings small,#t-rings i,#t-rings .all span{display:none}
-  #t-rings b{width:auto;height:auto;border:none;font-size:11px}
-  #t-rings button+button{border-left:1px solid #55432d}
-  #t-rings button:has(i){box-shadow:inset 0 -2px var(--ink)}
-  #t-top h2{font-size:28px}
+@media(min-width:901px) and (max-height:770px){
+  #t-rings{top:100px;max-height:calc(100dvh - 246px)}
+  #t-rings .book{min-height:43px;padding:3px 10px}
+  #t-rings h4{padding:8px 0}
+  #t-rings .visit{min-height:38px}
+}
+@media(max-width:900px),(max-height:570px){
+  #t-rings{top:93px;z-index:1;width:190px;max-height:calc(100dvh - 106px)}
+  #t-rings .toggle{display:inline-block;border:none;background:none}
+  #t-rings .all{min-height:44px}
+  #t-rings .setup{display:none;clear:both;width:246px}
+  #t-rings.expanded{width:248px}#t-rings.expanded .setup{display:block}
   #t-right .r{gap:4px}
   #t-right .r button{padding:4px 9px}
+  #tree[data-style] #t-top h2{font-size:24px}
 }
-@media(max-width:390px){#t-rings button,#t-rings .all{font-size:14px;padding:4px 5px}#t-top h2{font-size:24px}}
-@media(max-height:520px){#t-rings{top:12px;left:50%;transform:translateX(-50%)}#t-box{max-height:calc(100dvh - 100px)}}
+@media(max-height:570px){#t-rings{top:10px;left:calc(50% - 84px);max-height:calc(100dvh - 24px)}}
