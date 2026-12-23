@@ -134,7 +134,46 @@ $('space').insertAdjacentHTML('afterbegin',mark);
 const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
 const scene=new T.Scene(), cam=new T.OrthographicCamera(-1,1,1,-1,.01,20);
 cam.position.z=6;
-const model=assembly();
+const models={cherry:assembly(),fox:assembly(true)};
+const silk=await new T.TextureLoader().loadAsync('armoury/eclipse.png');
+silk.flipY=false;
+silk.anisotropy=8;
+const eclipse=new T.ShaderMaterial({
+  side:T.DoubleSide,uniforms:{silk:{value:silk}},
+  vertexShader:`
+    attribute vec2 finish;
+    attribute vec3 color;
+    varying vec3 N,C;
+    varying vec2 st,rm;
+    void main(){
+      st=uv;C=color;rm=finish;N=normalMatrix*normal;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position*2.2,1.);
+    }`,
+  fragmentShader:`
+    uniform sampler2D silk;
+    varying vec3 N,C;
+    varying vec2 st,rm;
+    void main(){
+      vec3 n=normalize(N);
+      if(n.z<0.) n=-n;
+      float key=dot(n,normalize(vec3(-.5,.62,.8)));
+      float rim=pow(1.-n.z,3.);
+      if(st.x>-.5){
+        vec3 ink=texture2D(silk,st).rgb;
+        gl_FragColor=vec4(ink*(.72+.53*key)+.047*key+vec3(.043,.032,.049),1.);
+        return;
+      }
+      vec3 r=reflect(vec3(0.,0.,-1.),n);
+      float strip=exp(-35.*pow(abs(r.y+.27*r.x-.55),2.));
+      float glint=exp(-45.*pow(abs(r.x+.85),2.));
+      float shine=(strip+.48*glint)*pow(1.-rm.x,2.);
+      vec3 c=C*(.47+.62*max(key,0.)+.19*n.x);
+      c+=mix(vec3(.33,.35,.45),C*1.25,rm.y)*(shine+rim*.57);
+      c+=vec3(1.,.85,.55)*pow(max(dot(n,normalize(vec3(-.26,.34,1.))),0.),42.)*.38*(1.-rm.x);
+      gl_FragColor=vec4(c,1.);
+    }`
+});
+
 const cherry=new T.ShaderMaterial({
   vertexShader:`
     attribute vec2 finish;
@@ -199,14 +238,14 @@ let selected=0, yaw, pitch, zoom, span, roll, offsetX, offsetY, panX, panY;
 const two=n=>String(n).padStart(2,'0');
 function set(i) {
   const {id,world}=studies[i], retro=world==='Retro';
-  item.geometry=id==='penitent'?sword:id==='cherry'?model.geometry:(studies[i].model||study)(id);
-  item.material=id==='penitent'?steel:id==='cherry'?cherry:mat(item.geometry);
-  if(id!=='penitent' && id!=='cherry') item.material.uniforms.finish.value=retro?2:world==='Japanese'?1:0;
+  item.geometry=id==='penitent'?sword:models[id]?models[id].geometry:(studies[i].model||study)(id);
+  item.material=id==='penitent'?steel:id==='cherry'?cherry:id==='fox'?eclipse:mat(item.geometry);
+  if(id!=='penitent' && !models[id]) item.material.uniforms.finish.value=retro?2:world==='Japanese'?1:0;
   item.position.copy(item.geometry.boundingBox.getCenter(new T.Vector3())).multiplyScalar(-2.2);
   yaw=retro?Math.PI+.21:-.21; pitch=.085; zoom=1; panX=panY=0;
   if(id==='cherry') { yaw=Math.PI-.08; pitch=-.49; }
   if(id==='widow'||id==='abbot'||id==='wake') pitch=.29;
-  roll=Math.PI-({abbot:0,widow:0,wake:0,witness:0,vestry:.13,thorn:.52,tithe:.21,mire:.55,heart:0,hour:0,fang:0,railgun:1.02,shotgun:1.02,carbine:1.02,fox:.27,tide:.54,wing:.42,dusk:.89,surf:1.04,cherry:1.38}[id]??.69);
+  roll=Math.PI-({abbot:0,widow:0,wake:0,witness:0,vestry:.13,thorn:.52,tithe:.21,mire:.55,heart:0,hour:0,fang:0,railgun:1.02,shotgun:1.02,carbine:1.02,fox:.015,tide:.54,wing:.42,dusk:.89,surf:1.04,cherry:1.38}[id]??.69);
   // Fit actual vertices in the opening pose, including asymmetric blades and ornaments.
   span=fit();
 }
@@ -232,8 +271,8 @@ function refresh(){draw($('large'),Math.min(1600,Math.max(800,$('large').clientW
 function show(i){
   selected=(i+studies.length)%studies.length;
   const w=studies[selected];
-  $('parts').hidden=w.id!=='cherry';
-  if(w.id==='cherry'){ $('spread').value=0; model.spread(0); }
+  $('parts').hidden=!models[w.id];
+  if(models[w.id]){ $('spread').value=0; models[w.id].spread(0); }
   set(selected);
   dialog.style.setProperty('--c',w.color);
   $('origin').textContent=w.world+'  ·  '+w.kind;
@@ -269,7 +308,7 @@ function filter(){
 $('search').oninput=$('world').onchange=$('status').onchange=filter;
 $('clear').onclick=()=>{$('world').value=$('status').value=$('search').value='';filter()};
 filter();
-$('spread').oninput=()=>{model.spread(Number($('spread').value)/100);refresh()};
+$('spread').oninput=()=>{models[studies[selected].id].spread(Number($('spread').value)/100);refresh()};
 const canvas=$('large');
 function magnify(by){zoom=Math.max(.6,Math.min(3,zoom*by));refresh()}
 $('in').onclick=()=>magnify(1.25);$('out').onclick=()=>magnify(.8);
