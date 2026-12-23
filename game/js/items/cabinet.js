@@ -100,7 +100,9 @@ export function cabinet(game, input, resume, save) {
     eq.disabled = active; eq.textContent = active ? 'Equipped' : 'Equip weapon';
     $('arm-state').textContent = relic ?
       (n ? 'Active  ·  '+n+' / 3 stacks'+(n < 3 ? '  ·  Next at level '+(spec.level+n*3) : '') : 'Unlocks at level '+spec.level+'  ·  Stacks automatically') :
-      spec.shot ? (document.body.classList.contains('touch') ? 'Tap Fire to aim at the nearest target.' : 'Aim with the mouse. Left click or J to fire.') : '';
+      spec.shot ? (document.body.classList.contains('touch') ? 'Tap Fire to aim at the nearest target.' :
+        spec.shot.pierce ? 'Aim with the mouse. Fire with left click or J. The sight turns gold when a target is in line.' :
+        'Aim with the mouse. Left click or J to fire.') : '';
     show(id);
   }
   function build() {

@@ -41,11 +41,11 @@ with sync_playwright() as p:
     }""")
     page.keyboard.press('j')
     page.evaluate('run(1);G.draw()')
-    assert page.evaluate('G.game.dummies.map(t=>999-t.hp)') == [72,72,0]
-    assert page.evaluate("G.game.state==='fire' && G.game.firearms.rays[0].visible && !G.game.hero.ribbon.m.visible")
+    assert page.evaluate('G.game.dummies.map(t=>999-t.hp)') == [82,98,0]
+    assert page.evaluate("G.game.state==='fire' && G.game.firearms.rail.bolt.visible && !G.game.hero.ribbon.m.visible")
     page.keyboard.press('j')
     page.evaluate('run(13)')
-    assert page.evaluate('G.game.dummies.map(t=>999-t.hp)') == [72,72,0]
+    assert page.evaluate('G.game.dummies.map(t=>999-t.hp)') == [82,98,0]
     page.evaluate('G.input.drop();run(55)')
     for weapon,damage in [('carbine',17),('shotgun',48)]:
         page.evaluate("""id => {
@@ -93,6 +93,44 @@ with sync_playwright() as p:
     assert '3 / 3' in page.inner_text('#arm-state')
     page.keyboard.press('Escape')
     page.wait_for_function('G.input.live')
+    # Move away from the cursor while firing. One step is 1/60 s.
+    page.set_viewport_size({'width':1280,'height':720})
+    page.reload()
+    enter()
+    page.evaluate('''() => {
+      const g=G.game; G.live(9); g.equip('railgun');
+      g.foes=[]; g.breaks=[]; g.cols=[]; g.dummies=[];
+      window.run=n=>{while(n--) G.step(1/60)};
+      run(50); G.draw(); window.before=g.pos.clone();
+    }''')
+    page.mouse.move(1060,360)
+    page.keyboard.down('a')
+    page.mouse.down()
+    page.evaluate('run(1)')
+    assert page.evaluate("G.game.firearms.rail.age===0 && !G.game.firearms.rail.sight.hidden")
+    page.evaluate('run(12)')
+    assert page.evaluate('''() => {
+      const g=G.game, delta=g.pos.clone().sub(before);
+      return delta.x*Math.sin(g.face)+delta.z*Math.cos(g.face)<-.4;
+    }''')
+    page.evaluate('run(27)')
+    assert page.evaluate('G.game.cd.fire>.55 && G.game.firearms.rail.age<.05')
+    page.mouse.up()
+    page.keyboard.press('Space')
+    page.evaluate('run(1)')
+    assert page.evaluate("G.game.state==='dodge' && G.game.firearms.rail.sight.hidden")
+    page.keyboard.up('a')
+    page.evaluate('run(50)')
+    page.keyboard.press('j')
+    page.evaluate('run(31)')
+    assert page.evaluate('G.game.cd.fire>0 && G.game.cd.fire<.16')
+    page.keyboard.press('j')
+    page.evaluate('run(5)')
+    assert page.evaluate('G.game.cd.fire<.06')
+    page.evaluate('run(4)')
+    assert page.evaluate('G.game.cd.fire>.55')
+    page.evaluate("run(45); G.game.equip('penitent')")
+    assert page.evaluate("G.game.firearms.rail.sight.hidden && !G.game.firearms.rail.guide.visible && !document.body.classList.contains('rail-aim')")
     assert not errors, errors
-    print('Equipment, reload, melee, piercing, obstacles, spread, cooldown, stacks and mobile layout passed.')
+    print('Equipment, reload, melee, piercing, obstacles, spread, cooldown, strafing, repeat, buffering, dodge, stacks and mobile layout passed.')
     browser.close()

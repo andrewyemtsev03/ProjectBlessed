@@ -1,6 +1,7 @@
 // hero.js: the Penitent. A sculpted body on a real skeleton, blended between recorded moves,
 // with his cloak simulated as cloth, a sword in the right hand and a broken halo behind the hood.
 import * as THREE from 'three';
+import { brace } from './items/railPose.js';
 import { forge } from './items/forge.js';
 import { metal } from './items/metal.js';
 import { U } from './style.js';
@@ -110,6 +111,8 @@ export class Hero {
   }
   equip(id, weapon) {
     this.gun = weapon.shot;
+    this.socket ||= this.sword.position.clone();
+    this.sword.position.copy(this.socket);
     this.grip ||= this.sword.quaternion.clone();
     this.sword.quaternion.copy(this.grip);
     const old = id === 'penitent', m = this.blade;
@@ -124,6 +127,8 @@ export class Hero {
   // Bring the right elbow up, then align the grip and barrel to the firing direction.
   // The left hand remains available to channel a spell.
   aimGun() {
+    if (this.gun.pierce && !this.chOn) return brace(this);
+    this.sword.position.copy(this.socket);
     const a = this.chA ?? this.root.rotation.y, kick = this.fireTime >= 0 ? Math.sin(Math.PI*this.fireTime/.16) : 0;
     const [turn,parent,world] = this.q5, [from,to,axis] = this.v5;
     const up = this.fireTime >= 0 ? kick*.11 : -.17;
@@ -192,6 +197,7 @@ export class Hero {
     }
     this.gesture(dt);
     if (this.gun && !this.move && !this.tumble) this.aimGun();
+    else if (this.gun?.pierce) { this.sword.position.copy(this.socket); this.sword.quaternion.copy(this.grip); }
     this.hit.value = Math.max(0, this.hit.value - dt * 5); this.ribbon.update(dt);
     this.root.updateMatrixWorld(true); this.skel.update(); const h = this.bones[0]; this.lamp.set(.155, -.12, .15).applyMatrix4(h.matrixWorld); this.cloak.update(dt, ground);
   }

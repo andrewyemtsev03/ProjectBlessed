@@ -85,3 +85,12 @@
   .arm-hint { display:none }
   #cabinet #arm-close { min-height:40px }
 }
+
+/* Keep the pointer visible over menus. Only the game surface gets the sight. */
+body.play.rail-aim:not(.glass):not(.deal) #c { cursor:none }
+#rail-sight { position:fixed; top:-32px; left:-32px; width:64px; height:64px; pointer-events:none; filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 1px #000); z-index:1 }
+#rail-sight svg { display:block; width:100% }
+body:not(.play) #rail-sight, body.deal #rail-sight, body.glass #rail-sight, body:has(#cabinet[open]) #rail-sight,
+body:has(#side:hover,#panel:hover) #rail-sight { display:none }
+#s-slash.rail-active i { border-color:#6e9ca4 }
+#s-slash.rail-active i::after { content:""; position:absolute; bottom:2px; left:3px; right:3px; height:3px; background:#98faff; transform-origin:left; transform:scaleX(var(--rail,1)); box-shadow:0 0 6px #26cafa }

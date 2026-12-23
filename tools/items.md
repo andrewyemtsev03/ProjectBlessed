@@ -19,6 +19,12 @@ Press **I** or click **Items** while free to move. All weapons are available to 
 | Retro | Undertow | Pressure shotgun with five pellets that can converge on one target |
 | Retro | Daybreak | Rapid-fire solar carbine |
 
+## Blue Shift
+
+Aim with the mouse while moving with WASD. The guide and the actual shot share a ray and stop at the same wall. A gold sight means a damageable target is on that line. Tap to fire immediately or hold left click or J to repeat. The ring and action bar show recharge. A tap in the last 160 ms queues the next shot. Space cancels the firing pose into a dodge while the cooldown continues.
+
+The railgun has 18 m of reach and a 0.62 s firing interval. In one shot, consecutive targets take 82, 98, 115, then 131 base damage before passives and critical hits. The bonus caps at +60%. Breakable props do not consume a bonus step.
+
 ## Integration
 
 - **Equipment** stores the primary ID and fifth-attack counter in the existing save at equipment and progression checkpoints. The three relics unlock at levels 2, 3 and 4 and gain a stack every three levels up to three. Levels stand in for drops during testing. The current town respawn keeps equipment.
