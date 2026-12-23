@@ -17,9 +17,9 @@ export class Passives {
     g.maxHp = Math.round(hp); if (g.hp > 0) g.hp = Math.max(1, Math.min(g.maxHp, g.maxHp * r)); this.max = Math.round(wd); this.cap = k.overflow ? this.max + g.maxHp : this.max; this.ward = Math.min(this.cap, k.overflow ? this.ward : this.max * q0);
     const mr = g.maxMana ? g.mana / g.maxMana : 1; g.maxMana = Math.round((100 + this.v('mp')) * (k.borrowed ? .5 : 1)); g.mana = g.maxMana * mr; if (g.hero) { g.hero.rate = this.pace; g.hero.stride = this.speed; g.hero.long = this.reach; } if (g.ui) g.ui.hp = -1;
   }
-  get pace() { return (1 + this.v('sa') / 100) * (this.k.onecut ? .65 : 1); }
+  get pace() { return (this.g.gear.weapon.speed || 1) * (1 + this.v('sa') / 100) * (this.k.onecut ? .65 : 1); }
   get speed() { return 1 + this.v('ms') / 100; }
-  get reach() { return 1 + this.v('rg') / 100; }
+  get reach() { return (this.g.gear.weapon.reach || 1) * (1 + this.v('rg') / 100); }
   get quiet() { return this.k.silent ? 0 : Math.max(.25, 1 - this.v('qt') / 100); }
   get rollBack() { return .75 / (1 + this.v('rc') / 100) * (this.k.unbowed ? 2 : 1); }
   get rollFar() { return 1 + this.v('rd') / 100; }
@@ -28,14 +28,19 @@ export class Passives {
   stunned(t) { return STUN.has(t.state) && !!t.home; }
   unaware(t) { return !!t.home && (AWAY.has(t.state) || t.blind > 0); }
   // everything that adds up, then everything that multiplies
-  inc(t) { const h = t.hp / t.max; return this.v('ad') + (h < .35 ? this.v('lo') : 0) + (h > .9 ? this.v('fu') : 0) + (this.stunned(t) ? this.v('op') : 0) + (this.unaware(t) ? this.v('hs') : 0) + (this.roll > 0 ? this.v('rl') : 0) + (this.kill > 0 ? this.v('fk') : 0) + (this.hurt > 0 ? this.v('fh') : 0); }
+  inc(t) { const h = t.hp / t.max; return this.v('ad') + (h < .35 ? this.v('lo') : 0) + (h > .9 ? this.v('fu') : 0) + (this.stunned(t) ? this.v('op') : 0) + (this.unaware(t) ? this.v('hs') : 0) + (this.roll > 0 ? this.v('rl') + this.g.gear.afterDodge(this.g.level) : 0) + (this.kill > 0 ? this.v('fk') : 0) + (this.hurt > 0 ? this.v('fh') : 0); }
   mult() { const k = this.k, g = this.g; let m = 1; if (k.noluck) m *= 1.4; if (k.silent) m *= .8; if (k.restless) m *= this.roll > 0 ? 1.5 : .75; if (k.wound) m *= 1 + .9 * (1 - g.hp / g.maxHp); if (k.duel) { let n = 0; for (const f of g.foes) if (!f.dead && f.on && Math.hypot(f.x - g.pos.x, f.z - g.pos.z) < 9) n++; m *= n > 1 ? .7 : 1.5; } if (k.lottery) m *= R() * 2.5; return m; }
   chance(t) { const k = this.k; if (k.noluck) return 0; const open = this.stunned(t) || t.blind > 0; if (k.dark) return open || this.unaware(t) ? 1 : 0; if (k.pendulum) return this.g.sw.dir < 0 ? 1 : 0; if (t.blind > 0) return 1; return Math.min(.95, (t.home ? (open ? .34 : .12) : .15) * (1 + this.v('cc') / 100)); }
-  bite() { return 1 + (YOU + this.v('cd') / 100) * (this.k.dark ? 2 : 1); } // what a critical hit multiplies by
+  bite() { return 1 + (YOU + this.v('cd') / 100 + this.g.gear.critical(this.g.level)) * (this.k.dark ? 2 : 1); } // what a critical hit multiplies by
   sword(t) {
     if (this.k.tithe && t.hp < .35 * t.max) this.leech(6);
     const k = this.k, crit = R() < this.chance(t); let m = 1 + (this.v('sd') + this.inc(t) + (this.g.sw.dir < 0 ? this.v('bk') : 0) + (t.blessed > 0 ? this.v('vb') : 0)) / 100; m *= this.mult() * (k.onecut ? 2 : 1) * (k.severed ? 1.5 : 1) * (k.nails ? .7 : 1); let judged = false; if (k.judge && t.blessed > 0) { m *= 3; judged = true; }
-    return { dmg: Math.max(1, Math.round((31 + R() * 11) * m * (crit ? this.bite() : 1))), crit, judged, twice: R() * 100 < this.v('dbl') };
+    const g = this.g, hit = g.gear.hit(g.attack, k.vessel ? this.ward : g.hp);
+    if (hit.spent) {
+      if (k.vessel) { this.ward -= hit.spent; this.wardT = 3; } else g.hp -= hit.spent;
+    }
+    if (hit.heal) g.mend(hit.heal);
+    return { dmg: Math.max(1, Math.round((31 + R() * 11) * m * hit.power * (crit ? this.bite() : 1))), crit, judged, twice: R() * 100 < this.v('dbl') };
   }
   // the blade has landed: what flows back
   took(dmg) { const g = this.g; this.leech(dmg * this.v('ls') / 100 + this.v('lh')); g.mana = Math.min(g.maxMana, g.mana + this.v('mh')); this.dealt(dmg); }
