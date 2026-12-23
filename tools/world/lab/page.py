@@ -28,8 +28,8 @@ def main():
     s=s.replace('</head>',css,1)
     cards=''.join(f'<button data-l="{n}"><img src="lands/{n}.jpg" alt=""><b>{t}</b><span>{d}</span></button>' for n,t,d in have)
     WORD={3:'Three',4:'Four',5:'Five',6:'Six'}[len(have)]
-    ST='/home/claude/work/lab/rich/compare.jpg';STYLE='<button data-c><img src="lands/compare_s.jpg" alt=""><b>How painted?</b><span>One place, painted three ways. The lands here use the middle one.</span></button>' if os.path.exists(ST) else ''
-    if STYLE:q=cv2.imread(ST);cv2.imwrite(O+'lands/compare.jpg',q,[1,90]);cv2.imwrite(O+'lands/compare_s.jpg',cv2.resize(q,(640,360),interpolation=cv2.INTER_AREA),[1,86])
+    ST='/home/claude/work/lab/rich/compare.jpg';STYLE='<button data-c><img src="lands/compare_s.jpg" alt=""><b>How painted?</b><span>One place, painted three ways. The lands here use the second.</span></button>' if os.path.exists(ST) else ''
+    if STYLE:q=cv2.imread(ST);cv2.imwrite(O+'lands/compare.jpg',q,[1,90]);shutil.copy(ST.replace('.jpg','_s.jpg'),O+'lands/compare_s.jpg')
     html=f'''<section id="pick"><h1>World lab</h1><p>{WORD} test lands, made in a new way. Pick one and walk out of the gate.</p><div class="g">{cards}<button data-w><img src="lands/world.jpg" alt=""><b>The whole world</b><span>One drawing of all eight lands around the town. Open it to look.</span></button>{STYLE}</div><p>Keep running and you speed up. Roll at a gap or a cliff edge and you leap. The button “Running” in the game switches this off, so you can compare.</p></section><div id="big"><img alt="Ink drawing of eight lands around the walled town"></div>'''
     js='''<script>
 const pick=document.getElementById('pick'),big=document.getElementById('big');

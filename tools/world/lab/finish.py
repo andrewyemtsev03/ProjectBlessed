@@ -2,8 +2,8 @@
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import cv2,numpy as np,land as L
 # open ground per land: its ink colours (b,g,r, reach), how much of the painted detail stays on it, and a last tint
-CALM={'wood':[([((96,116,134),36),((22,27,58),30)],.75,(1,1,1))],'vigil':[([((33,28,93),30)],.5,(1.02,1.12,.90))],'quarry':[([((158,143,134),44),((108,96,89),13)],.7,(1,1,1))],'salt':[([((136,148,160),30)],.7,(1,1,1))],'shroud':[([((72,64,58),26)],.8,(1,1,1))]}
-CALM['border']=CALM['salt']+[([((32,27,95),30)],.5,(1.02,1.12,.90))]
+CALM={'wood':[([((96,116,134),36),((22,27,58),30)],.75,(1,1,1))],'vigil':[([((33,28,93),30)],.5,(1.20,1.33,1.08))],'quarry':[([((158,143,134),44),((108,96,89),13)],.7,(1,1,1))],'salt':[([((136,148,160),30)],.7,(1,1,1))],'shroud':[([((72,64,58),26)],.8,(1,1,1))]}
+CALM['border']=CALM['salt']+[([((32,27,95),30)],.5,(1.20,1.33,1.08))]
 def calm(n,W,H): # one mask per kind of ground
     I=cv2.GaussianBlur(cv2.resize(cv2.imread(f'{L.W}/{n}/two.png'),(W//8,H//8),interpolation=cv2.INTER_AREA).astype(np.float32),(0,0),.7);out=[];T=cv2.resize(FIXED(.125),(W//8,H//8),interpolation=cv2.INTER_NEAREST)==0
     for inks,k,t in CALM.get(n,[]):
