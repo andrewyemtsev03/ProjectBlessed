@@ -1,0 +1,75 @@
+// Run from the repository root with node --test tools/tests/tree-worlds.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { bonuses, runOrder, weave, WORLDS } from '../../game/js/tree-worlds.js';
+import { Passives } from '../../game/js/passives.js';
+
+const graph = JSON.parse(readFileSync(new URL('../../game/tree/tree.json', import.meta.url)));
+const ids = Object.keys(WORLDS);
+const orders = Array.from({ length: 6 }, (_, i) => runOrder(i));
+
+test('all six deterministic orders preserve the same graph and radial thirds', () => {
+  assert.equal(new Set(orders.map(o => o.join())).size, 6);
+  for (const [seed, order] of orders.entries()) {
+    assert.deepEqual(runOrder(seed), order);
+    const { nodes, extent } = weave(graph, order);
+    assert.equal(nodes.length, graph.n.length);
+    for (const n of nodes) {
+      assert.deepEqual([n.x, n.y, n.t, n.r], graph.n[n.id].slice(0, 4));
+      const r = Math.hypot(n.x, n.y) / extent;
+      assert.equal(n.world, order[r < 1 / 3 ? 0 : r < 2 / 3 ? 1 : 2]);
+      assert.ok(n.name && n.st.every(([k, v]) => graph.stat[k] && Number.isFinite(v) && v > 0));
+    }
+    const local = nodes.filter(n => n.local);
+    assert.equal(local.length, 18);
+    for (const world of ids) {
+      const chosen = local.filter(n => n.world === world);
+      assert.equal(new Set(chosen.map(n => n.r)).size, 6);
+      assert.ok(chosen.every(n => n.t === 2));
+    }
+  }
+});
+
+test('world order takes precedence and ignores unrelated rings', () => {
+  const rings = ['sanctuary', { worldId: 'japanese' }, 'retro', 'cosmic', 'dark-fantasy'];
+  assert.deepEqual(runOrder(0, rings), ['ink', 'retro', 'dark']);
+  assert.deepEqual(runOrder(0, ['ink', 'ink', 'dark']), runOrder(0));
+  assert.deepEqual(runOrder(0), ['retro', 'dark', 'ink']);
+});
+
+test('travelling keeps universal nodes and deactivates foreign notables', () => {
+  for (const order of orders) {
+    const { nodes } = weave(graph, order);
+    const shared = nodes.filter(n => !n.local).map(n => n.id);
+    const base = bonuses(nodes, shared, 'sanctuary');
+    const all = nodes.map(n => n.id);
+    assert.deepEqual(bonuses(nodes, all, 'sanctuary'), base);
+    for (const world of ids) {
+      assert.deepEqual(bonuses(nodes, shared, world), base);
+      for (const n of nodes.filter(n => n.local)) {
+        const active = bonuses(nodes, [n.id], world);
+        assert.deepEqual(active.sum, n.world === world ? Object.fromEntries(n.st) : {});
+        assert.deepEqual(active.keys, n.world === world && n.k ? { [n.k]: true } : {});
+      }
+    }
+  }
+});
+
+test('conditional notables use combat state and switch off outside their world', () => {
+  const { nodes } = weave(graph, runOrder(0));
+  const owned = nodes.filter(n => n.note).map(n => n.id);
+  const g = { hp: 50, maxHp: 100, mana: 100, maxMana: 100, vel: [4, 0], sw: { dir: 1 } };
+  g.gear = { hit: () => ({ power: 1 }), critical: () => 0 };
+  const p = new Passives(g);
+  const enter = id => { const { sum, keys } = bonuses(nodes, owned, id); p.apply(sum, keys); };
+  enter('retro'); assert.equal(p.mult(), 1.35);
+  g.vel = [0, 0]; assert.equal(p.mult(), 1);
+  enter('ink'); p.roll = 3; assert.equal(p.mult(), 1.6);
+  p.roll = 2; assert.equal(p.mult(), 1);
+  enter('dark'); p.sword({ hp: 30, max: 100 }); assert.equal(g.hp, 56);
+  enter('sanctuary');
+  const health = g.hp;
+  p.sword({ hp: 30, max: 100 }); assert.equal(g.hp, health);
+  assert.deepEqual(p.k, {});
+});

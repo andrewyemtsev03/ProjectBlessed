@@ -46,7 +46,7 @@ export class Passives {
   }
   prick(from) { const n = this.v('th') * (this.k.nails ? 4 : 1), g = this.g; if (n <= 0) return; for (const f of g.foes) if (!f.dead && f.on && (f === from || (this.k.nails && Math.hypot(f.x - g.pos.x, f.z - g.pos.z) < 4))) g.smite(f, Math.round(n), 0, 0, { quiet: true, soft: true, cls: 'gold' }); }
   update(dt) {
-    if (this.g.worldId != null && this.g.worldId !== this.lastWorld) { this.lastWorld = this.g.worldId; this.g.tree?.setWorld(this.lastWorld); }
+    if (this.g.tree && this.g.worldId !== this.g.tree.sourceWorld) this.g.tree.setWorld(this.g.worldId);
     const g = this.g; for (const q of ['roll', 'kill', 'hurt', 'borrow', 'grace']) this[q] = Math.max(0, this[q] - dt); if (g.fallen) return; this.wardT -= dt; if (this.wardT <= 0 && this.ward < this.max && !this.k.overflow) this.ward = Math.min(this.max, this.ward + this.max * .25 * (1 + this.v('wr') / 100) * dt);
     if (this.v('hr') && g.hp < g.maxHp) this.heal(this.v('hr') * dt);
   }

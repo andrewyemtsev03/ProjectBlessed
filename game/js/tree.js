@@ -18,7 +18,9 @@ export class Tree {
       d.e.forEach(([a, b], i) => { this.adj[a].push([b, i]); this.adj[b].push([a, i]); });
       this.pn = d.p.map(() => 0);
       for (const a of d.n) if (a[5] >= 0) this.pn[a[5]]++;
-      this.configure(Number.isInteger(saved?.seed) ? saved.seed : rollSeed(), saved?.order);
+      const run = this.pendingRun ?? saved;
+      this.pendingRun = null;
+      this.configure(Number.isInteger(run?.seed) ? run.seed : rollSeed(), run?.order);
       this.has = new Set([0, ...this.want.filter(i => Number.isInteger(i) && this.n[i])]);
       this.prune(); this.settle();
     })();
@@ -28,19 +30,21 @@ export class Tree {
     this.run = { seed, order };
     const { nodes, extent } = weave(this.d, order);
     this.n = nodes; this.extent = extent;
-    this.world = worldId(this.g.worldId ?? 'dark');
+    this.sourceWorld = this.g.worldId;
+    this.world = worldId(this.sourceWorld ?? 'dark');
     this.pane?.recolor(); this.legend(); this.tsig = null;
   }
   startRun(seed = rollSeed(this.run?.order), rings) {
-    this.configure(seed, rings);
     this.has = new Set([0]); this.want = [0]; this.bonus = 0;
+    if (!this.d) { this.pendingRun = { seed, order: rings }; return; }
+    this.configure(seed, rings);
     this.been = false; this.fl = null; this.zs = 0; this.hov = -1; this.anim.clear(); this.lit = [];
     this.found.clear(); $('t-find').value = ''; $('t-hits').textContent = '';
     this.settle(); this.tip(); this.wake();
   }
   setWorld(id) {
-    this.g.worldId = id;
-    const world = worldId(id);
+    this.sourceWorld = this.g.worldId = id;
+    const world = worldId(id ?? 'dark');
     if (this.world === world || !this.n) return;
     this.world = world; this.legend(); this.applyBonuses(); this.sheet(); this.tsig = ''; this.tip(); this.wake();
   }
