@@ -7,9 +7,9 @@ Dark fantasy action RPG in the browser (three.js, no build step). Painted isomet
 
 ## Several agents work here at the same time
 
-1. Never commit to `main` directly. Make your own branch from the newest `main` (`git fetch && git checkout -b <topic> origin/main`).
+1. Read and follow [AGENTS.md](AGENTS.md) before editing. Start new topics from `origin/develop`. Keep existing work on its current branch. Never push directly to `main` or `develop`.
 2. Stay in the files of your own topic. If you must touch a shared file, change as few lines as you can and say so in the commit.
-3. Commit small and often. Before you ask to merge: `git fetch && git merge origin/main`, fix conflicts, run the tests, then open a pull request.
+3. Commit small and often. On your topic branch run `git fetch origin && git merge origin/develop`, resolve conflicts, test in game and open a PR targeting `develop`. Reserve `main` for approved releases.
 4. Only the owner of the `open-world` topic publishes the live game, always from `main`. Everyone else hands over a branch.
 5. Do not reformat files. Lines are long on purpose, and reformatting makes every merge a conflict.
 
