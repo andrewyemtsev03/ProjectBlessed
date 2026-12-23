@@ -17,7 +17,7 @@ export class Feel {
   step(p) {
     const g = this.g, k = this.kind(p.x, p.z), s = g.stride; if (k === 2) { this.splash(p.x, p.z, .7 + s * .5); g.scatter(p.x, p.y, p.z, 2 + (s * 4 | 0), [0x8fa6b8, 0xaebfca], { v: 1.1 + s * 1.6, h: .05, up: 1.1 + s * 1.4, l: .28, s: R => [.03, .03 + R() * .04, .03], dx: g.vel[0] * .18, dz: g.vel[1] * .18 }); this.noise(1500, 520, .15, .10 + s * .06); }
     else if (k === 1) { g.scatter(p.x, p.y, p.z, 2 + (s * 3 | 0), [0xc9ccd0, 0x9fa3aa], { v: .9 + s, h: .04, up: .8 + s, l: .3, s: R => [.04 + R() * .04, .02, .04 + R() * .04] }); this.noise(3400, 2100, .05, .055, 1.6); this.noise(2600, 1700, .045, .04, 2.2); }
-    else if (s > .5 && k !== 5) g.scatter(p.x, p.y, p.z, 2, k === 4 ? [0x77777a, 0x56565a] : k === 6 ? [0x4a2422, 0x35191a] : [0x3a3a40, 0x2b2c31], { v: .8, h: .04, up: .9, l: .3, s: R => [.04 + R() * .05, .03, .04 + R() * .05] });
+    else if (s > .5 && k !== 5) g.scatter(p.x, p.y, p.z, 2, k === 4 ? [0x77777a, 0x56565a] : k === 6 ? [0x4a2422, 0x35191a] : k === 7 ? [0x5e3d24, 0x3f2919] : [0x3a3a40, 0x2b2c31], { v: .8, h: .04, up: .9, l: .3, s: R => [.04 + R() * .05, .03, .04 + R() * .05] });
     return k;
   }
   update(dt) {

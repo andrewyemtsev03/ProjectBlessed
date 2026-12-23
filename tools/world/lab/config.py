@@ -127,5 +127,36 @@ def border(): # salt on the left, vigil on the right, the strip between them dra
     def zones(F):
         a=at(F);return [[n,d,*a(u,v),r] for n,d,u,v,r in(('The Red Vigil','Four of them knelt. The town has been selling them by the pound.',900,450,16),('Where the Grass Gives Up','Salt on one side, blood on the other. Nothing wants the middle.',590,660,15),('The Nailworks','Every coffin in the kingdom is held shut by this man.',900,955,13),('The Last Boots','Next winter, those too.',1290,790,12),('Red Deep','Stand still. Now watch which way the grass moves.',1000,600,11),('The Salt Pans','It keeps the bodies. It keeps the town.',330,590,13),('The Drowned Pans','The tide broke the dykes and stayed.',120,300,20))]
     return dict(lab=lab,fix=fix,kinds=kinds,zones=zones)
+def wood():
+    st={}
+    def fix(ink,RED,GRN,F):pass
+    def needles(ink):
+        b,g,r=[cv2.GaussianBlur(ink,(0,0),2)[...,i].astype(int) for i in range(3)];m=((r<92)&(r>34)&(r>b*1.7)&(g<48)).astype(np.uint8);m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((13,13),np.uint8));m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((21,21),np.uint8));return m
+    def kinds(ink):
+        k=np.zeros(ink.shape[:2],np.uint8);m=needles(ink);k[m>0]=7;st['m']=m
+        for q in([(296,846),(322,858),(420,762),(392,750)],[(876,898),(904,908),(972,830),(944,822)]):cv2.fillPoly(k,[np.array(q)*2],3)
+        return k
+    ramps=[[(310,851,0,1.7),(345,812,1.9,1.7),(378,781,3.0,1.7),(402,764,3.2,1.7),(430,742,0,1.7)],[(889,903,0,1.6),(914,872,1.6,1.6),(938,843,2.7,1.6),(956,830,2.8,1.6),(980,812,0,1.6)]]
+    def trees(F): # every stand was planted by other hands: its rows run its own way
+        from random import Random
+        R=Random(8);ink=cv2.resize(cv2.imread('/home/claude/work/lab/land/wood/two.png'),(3072,2048),interpolation=cv2.INTER_AREA);m=needles(ink)*(st['K']==0);n,l,s,_=cv2.connectedComponentsWithStats(m);far=cv2.distanceTransform(m,cv2.DIST_L2,5);out=[]
+        for i in range(1,n):
+            if s[i][4]<4000:continue
+            ys,xs=np.where(l[::6,::6]==i);P=[F.world(x*6,y*6,0) for x,y in zip(xs,ys)];P=np.array(P);c=P.mean(0);an=R.choice((-.95,-.6,-.2,.25,.6,.95,1.3))+R.uniform(-.1,.1);d=np.array([np.sin(an),np.cos(an)]);e=np.array([d[1],-d[0]]);q=(P-c)@np.stack([d,e],1);a0,b0=q.min(0);a1,b1=q.max(0);b=b0
+            while b<b1:
+                a=a0+R.uniform(0,2)
+                while a<a1:
+                    p=c+d*(a+R.uniform(-.25,.25))+e*(b+R.uniform(-.22,.22));u,v=F.px(p[0],p[1],0);iu,iv=int(round(u)),int(round(v))
+                    if 8<iu<3064 and 8<iv<2040 and l[iv,iu]==i and far[iv,iu]>17 and R.random()>.09:out.append([round(float(p[0]),2),round(float(p[1]),2),round(R.uniform(.82,1.1),2),R.choice((0,1,2,2,3,3,4,5,5)),round(an,3)])
+                    a+=3.5
+                b+=R.uniform(4.6,5.6)
+        print('trees',len(out));return out
+    def lab(F):
+        a=at(F);f=lambda q:[[*a(u,v),r] for u,v,r in q]
+        return {'trees':trees(F),'foes':[[-4.6,-21.2,.5],[17.6,-22.6,-.9],[-24.5,1.2,1.4],[-46,80.7,1.6],[-52.5,74.5,1.4],[-44.6,56.6,1.1]]+f([(600,540,1.),(830,590,.3),(930,640,-.6),(560,720,-.8),(1180,470,.6),(230,560,1.1),(130,250,.4),(1080,700,.2)]),'hounds':[[-2,-5.6,-.7],[-34,73.5,1.6]]+f([(1030,560,.3),(420,640,1.4),(300,600,-.7),(700,760,2.),(620,920,1.),(1200,640,-.5),(60,160,.4)]),
+         'views':[[-46,80.7,17,0,0,1.3],[-41.9,57.7,8,0,-60,1.2],[*a(760,600),24,0,-40,1.3],[*a(330,800),14,0,-60,1.35],[*a(1160,470),13,0,-60,1.25],[*a(120,190),16,0,0,1.3],[*a(930,860),12,0,-60,1.3]]}
+    def zones(F):
+        a=at(F);return [[n,d,*a(u,v),r] for n,d,u,v,r in(('The Coffin Wood','Planted the year the bells began. They knew how many they would need.',1010,350,14),('The Sawpit','One man stands above, one below. The one below never sees the sky.',760,590,18),('The Coffin Yard','Three sizes. The small ones go first.',1150,460,12),('The Old Father','It took them eleven winters to bring him down.',360,800,14),('The Old Cut','They still count the rings. They stop at the same one.',120,190,15),('The Long Rows','Two blows will do. Mind which way it leans.',480,600,12),('The Far Rows','Nobody has marked these yet.',1300,760,16))]
+    return dict(lab=lab,fix=fix,kinds=kinds,zones=zones,ramps=ramps,store=st)
 if __name__=='__main__':
     import sys,build;n=sys.argv[1];build.build(n,globals()[n](),sys.argv[2] if len(sys.argv)>2 else None)

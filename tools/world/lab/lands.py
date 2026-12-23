@@ -41,6 +41,14 @@ T['quarry']=('''THE LAND: THE HEADSTONE QUARRY. This town buries the dead of a w
 - Left: one long shed roof on posts where names are cut, open on all sides, stone dust white around it.
 - One huge single block, as big as a house, half sawn off, with the long saw still in the cut, stands alone at the lower right.
 - At the left and lower edges the pale stone floor ends in a clean cut edge above deep black water.''','''Everything flat can be walked on, also the terraces; the hero runs up the ramps and leaps down from the edges. Wide empty floors for fights on every level. Nothing else stands around: no fences, bushes, trees, no rubble, no loose stones.''')
+T['wood']=('''THE LAND: THE COFFIN WOOD. This town buries the dead of a whole kingdom, and every one of them needs a coffin. Here the boards are cut. The standing trees themselves are added LATER by someone else: do NOT draw any standing tree, bush or branch. You draw the floor of the wood and what lies on it.
+- The floor where the trees will stand: soft dark rust-brown pine needles, one flat colour, with only a few brush strokes, in seven or eight large areas with ragged edges.
+- Between these areas lie broad CLEARINGS and lanes of pale trampled sawdust and bark, dull grey-ochre, one flat colour: one very large clearing in the middle, two medium ones, and wide lanes, wide enough for ten people side by side, that connect everything in more than one way and lead to the town gate. Clear straight drag marks of logs in the sawdust.
+- In the large middle clearing: the sawpit, a long rectangular black pit framed with beams, one huge log lying across it with a long two-man saw stuck in it; beside it a few flat stacks of pale fresh boards.
+- Right, below the gate: the coffin yard, an open roof on posts, and in front of it plain new coffins stacked crosswise in three uneven piles, a few lids leaning.
+- Lower left to middle: ONE single gigantic fallen tree, a hundred times older than the others, as thick as two people are high and as long as a street, stripped of its bark, lying across the land from left to right, its torn roots standing up at the left end, broken off at the right end. A wide timber ramp leads up on it and another down on the other side.
+- Upper left: the old cut, a wide open field of low tree stumps, a third of them with roots, very unevenly spread, some very big.
+- At the left and lower edges of the picture the wood ends at a black river with a muddy bank; a loose raft of floating logs lies in it.''','''All floor, needles and sawdust alike, can be walked on. The big clearings are the places for big fights. Nothing else stands around: no fences, no bushes, no rocks, no rubble, no standing trees, no axes lying about.''')
 def one(k):
     n,v=k;d=f'{D}/{n}_{v}';os.makedirs(d,exist_ok=True)
     import concept;cv2.imwrite(d+'/guide.png',concept.guide());t,s=T[n];return k,p.codex(d,Q.format(t=t,space=s,ink=INK),['guide.png'])
