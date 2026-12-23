@@ -15,6 +15,16 @@ If you lack ChatGPT Images access, pause the visual task and request a ChatGPT I
 
 This rule applies to visual design work. Purely technical fixes, tests, documentation and other work that leaves the intended appearance unchanged can proceed directly.
 
+## 3D models for all agents
+
+Follow this process for new or redesigned weapons, equipment, characters, enemies, props and environment models. The concept approval above comes first. Preserve approved designs when repairing or optimizing existing assets.
+
+1. **Prepare matching views.** Use ChatGPT Images to produce a clean front view from the approved concept. Use that view as the reference for a three-quarter view and a rear or side view that explains depth. Show one complete object per image against a plain background. Keep proportions, pose, handedness, materials and attachment points consistent. Inspect the views together and correct discrepancies before generation.
+2. **Build the model.** Use Meshy multi-image generation with the front view first. Check credit cost and available balance before submitting. Choose a triangle budget and textures for the intended use. Preserve the detailed source and use PBR materials where appropriate. Track the task ID and check its status before retrying. Get approval before spending credits on another generation.
+3. **Fit it to ProjectBlessed.** Verify scale, axes, pivot and silhouette against existing assets. Preserve weapon grips, edge direction, reach and attachment sockets. Check depth from the side. Keep functional gaps open. Separate moving parts and pin rigid geometry so cloth or character motion cannot bend it. Reuse the same weapon model across worlds.
+4. **Inspect the export.** Load the actual GLB or game asset. Orbit and zoom in on faces, hands, bindings, edges and texture seams. Check readability at gameplay distance. For motion, inspect the whole cycle, transitions, ground contact, camera bounds and final frame. Test equipped items through the real game, including attacks and inventory. Profile representative instance counts before using high-detail assets in crowds.
+5. **Hand off a reviewable result.** Provide an interactive preview with camera controls and playback controls for animated assets. Record the approved reference and decision, Meshy task ID, asset location, scale, triangle count, texture sizes, tests and remaining limitations. Distinguish preview-only effects from exported behavior. Keep temporary renders and duplicate builds out of Git.
+
 ## Choose a branch
 
 - `main` is the stable default branch for official demos and live releases.
