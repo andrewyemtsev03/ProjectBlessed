@@ -11,6 +11,7 @@ import { Kit } from './kit.js';
 import { loadHero } from './hero.js';
 import { loadBell, Bellwraith } from './bell.js';
 import { loadHound, Hound } from './hound.js';
+import { loadDoor, LastDoor } from './door.js';
 import { Game } from './game.js';
 import { Input } from './input.js';
 import { Tree } from './tree.js';
@@ -21,6 +22,7 @@ import { UI } from './ui.js';
 import { WorldMap } from './map.js';
 
 const HOUNDS = [[-2, -5.6, -.7], [0, 22.4, 3.0], [-34, 73.5, 1.6], [-57.5, 84.5, 1.8]]; // the last two sleep in the Drowned Choir
+const DOORS = [[0, -25.2, 0]];
 const $ = i => document.getElementById(i), canvas = $('c'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, TEST = window.__test;
 const { PW, PH, X0, Y0 } = SHEET, YAW = Math.PI / 4, PITCH = .76, DIST = 120, PXU = 1024 / 15.5, VIEW = PH / PXU; // straight-on grid: 1024 px = 15.5 m. The first picture's corner is (1024, 0) in that grid; the whole world's sheet starts X0 left of and Y0 above its zero
 const AT = (() => { const c = Math.SQRT1_2, sp = Math.sin(PITCH), cp = Math.cos(PITCH), a = (PW / 2 - X0 - 1792) / PXU, b = (512 - PH / 2 + Y0) / PXU; return [10.7 + c * a - c * sp * b, 2.3 + cp * b, -6.9 - c * a - c * sp * b]; })();
@@ -33,7 +35,7 @@ const NOISE = `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32
 async function boot(saved) {
   let r; try { r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); } catch { $('oops').hidden = false; return; }
   r.outputColorSpace = THREE.LinearSRGBColorSpace; r.autoClear = false; r.setPixelRatio(1);
-  const [[a, n], art, land, has, town, barrel, sack, , straw] = await Promise.all([loadSurfaces(p => say(`Loading ${Math.round(p * 90)}%`), 512, ['cloth', 'metal', 'carve', 'wood', 'straw']), image('art/far.webp', { mip: 1 }), loadLand(), fetch('art/squares.json').then(q => q.json()), fetch('art/town.json').then(q => q.json()), image('art/barrel.png', { mip: 1 }), image('art/sack.png', { mip: 1 }), loadHero(), image('art/dummy.png', { mip: 1 }), loadBell(), loadHound()]); U.uTex.value = a; U.uNrm.value = n;
+  const [[a, n], art, land, has, town, barrel, sack, , straw] = await Promise.all([loadSurfaces(p => say(`Loading ${Math.round(p * 90)}%`), 512, ['cloth', 'metal', 'carve', 'wood', 'straw']), image('art/far.webp', { mip: 1 }), loadLand(), fetch('art/squares.json').then(q => q.json()), fetch('art/town.json').then(q => q.json()), image('art/barrel.png', { mip: 1 }), image('art/sack.png', { mip: 1 }), loadHero(), image('art/dummy.png', { mip: 1 }), loadBell(), loadHound(), loadDoor()]); U.uTex.value = a; U.uNrm.value = n;
   const hw = PW / PXU / 2, whole = new THREE.OrthographicCamera(-hw, hw, VIEW / 2, -VIEW / 2, 40, 260), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 40, 260), BACK = [Math.sin(YAW) * Math.cos(PITCH), Math.sin(PITCH), Math.cos(YAW) * Math.cos(PITCH)]; for (const c of [whole, cam]) { c.position.set(...AT.map((v, i) => v + BACK[i] * DIST)); c.lookAt(...AT); c.updateMatrixWorld(true); c.updateProjectionMatrix(); }
   // the whole sheet has one fixed camera, which says where every pixel is. What is drawn is a window on it: a second camera that slides along with the hero
   const FULL = new THREE.Matrix4().multiplyMatrices(whole.projectionMatrix, whole.matrixWorldInverse), LIVE = new THREE.Matrix4(), INV = FULL.clone().invert(), v = V3();
@@ -120,6 +122,8 @@ async function boot(saved) {
   for (const [x, z, f] of TEST?.foes || [[-4.6, -21.2, .5], [17.6, -22.6, -.9], [20.6, -29.2, -.5], [-24.5, 1.2, 1.4], [-46, 80.7, 1.6], [-52.5, 74.5, 1.4], [-43.5, 90, 2.4], [-44.6, 56.6, 1.1], [-38.6, 59.6, .9]]) { const b = new Bellwraith(scene, x, z, f, heightAt); b.veil.uF.value = FULL; game.foes.push(b); }
   // coffins nobody buried. They are not empty
   for (const [x, z, f] of TEST?.hounds || HOUNDS) { const b = new Hound(scene, x, z, f, heightAt); b.veil.uF.value = FULL; game.foes.push(b); }
+  // the sealed gate at the top of the steps. It is not a gate
+  for (const [x, z, f] of TEST?.doors || DOORS) { const b = new LastDoor(scene, x, z, f, heightAt); b.veil.uF.value = FULL; game.foes.push(b); }
   game.start = s0; game.oven = [13.2, -5.2]; game.wells = [game.oven, [-98.5, 9.6, 3.6]]; game.onRise = () => { const [x, y] = toPx(...s0); eye[0] = x; eye[1] = y; };
 
   /* ---- frame ---- */
@@ -182,7 +186,7 @@ async function boot(saved) {
   $('b-new').onclick = e => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Sure? Everything is lost'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Start again from level 1'; }, 2600); return; } try { localStorage.removeItem(KEY); } catch { /* nothing kept */ } location.reload(); };
   input.bindTouch($('stick'), document.querySelectorAll('.sk')); if (matchMedia('(hover:none) and (pointer:coarse)').matches) { document.body.classList.add('touch'); $('stick').hidden = false; $('keys').innerHTML = '<li><b>Left thumb</b> walk</li><li><b>Right thumb</b> strike, roll</li>'; }
   const enter = () => { if (started) return; started = true; try { snd.start(); snd.ready.then(() => snd.town()).catch(() => {}); } catch (e) { console.warn('no sound', e); } $('title').style.opacity = 0; setTimeout(() => { $('title').hidden = true; }, 520); setTimeout(() => { document.body.classList.add('play'); input.live = true; canvas.focus({ preventScroll: true }); }, TEST ? 0 : 500); }; $('go').onclick = enter; const open = () => { $('go').disabled = false; say('Enter the town'); if (saved?.on) enter(); }; window.claude?.hot?.snapshot?.(() => ({ on: started })); if (TEST) open(); else { say('Tuning the bells'); Promise.race([snd.ready, new Promise(r => setTimeout(r, 4000))]).then(open, open); }
-  view(.001); await ground.first(TEST ? [VW[0], VW[1], VW[2], VW[3]] : [1250 + X0 - 1500, 330 + Y0 - 850, 3000, 1700]); step(.001); game.spells.warm(true); draw(); game.spells.warm(false);
+  view(.001); await ground.first(TEST ? [VW[0], VW[1], VW[2], VW[3]] : [1250 + X0 - 1500, 330 + Y0 - 850, 3000, 1700]); step(.001); game.spells.warm(true); const gates = game.foes.filter(f => f.door); for (const f of gates) f.show(true); draw(); for (const f of gates) f.show(false); game.spells.warm(false);
   if (TEST) { window.G = { map, openMap, land, ground, VW, look, tree, grown, snd, base, fin, hgt: heightAt, cam, game, step, draw, enter, input, toWorld, toPx, U, live: v => { live = v; } }; step(.016); draw(); window.READY = true; return; }
   let t0 = performance.now(); const loop = now => { requestAnimationFrame(loop); const ms = Math.max(0, now - t0); t0 = now; if (tree.open && tree.pane) return; step(Math.min(.05, ms / 1000)); draw(); if (ms < 200) { acc += ms; if (++fr >= 50) { const m = acc / fr; acc = fr = 0; if (m > 21 && scale > .6) { scale = Math.max(.6, scale * .86); size(); } else if (m < 11.5 && scale < 1) { scale = Math.min(1, scale * 1.08); size(); } } } }; requestAnimationFrame(loop);
 }
