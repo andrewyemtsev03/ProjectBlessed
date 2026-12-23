@@ -11,7 +11,7 @@ const img = u => new Promise((y, n) => { const i = new Image(); i.onload = () =>
 export class Tree {
   constructor(game, snd, ui) { this.g = game; this.snd = snd; this.ui = ui; this.open = false; this.ready = null; this.bonus = 0; this.has = new Set([0]); this.want = [0]; this.s = .14; this.x = this.y = 0; this.hov = -1; this.lit = []; this.anim = new Map(); this.found = new Set(); this.ptr = new Map(); this.ver = 0; this.soft = 1; }
   // the numbers alone are needed as soon as the game starts; the pictures only when the window is first opened
-  load(saved) {
+  load(saved = this.savedRun) {
     return this.ready ||= (async () => {
       const r = await fetch('tree/tree.json'), d = this.d = await r.json();
       this.e = d.e; this.adj = d.n.map(() => []);
@@ -27,7 +27,7 @@ export class Tree {
   }
   configure(seed, rings) {
     const order = runOrder(seed, rings);
-    this.run = { seed, order };
+    this.run = { seed, order }; this.onRun?.(this.run);
     const { nodes, extent } = weave(this.d, order);
     this.n = nodes; this.extent = extent;
     this.sourceWorld = this.g.worldId;

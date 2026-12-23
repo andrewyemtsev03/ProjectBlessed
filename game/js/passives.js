@@ -3,7 +3,14 @@ const R = Math.random, STUN = new Set(['dizzy', 'stagger', 'spent', 'reel']), AW
 export const PER = 3, need = l => 100 + Math.max(0, l - 2) * 12; // points a level; what the next level costs
 export class Passives {
   constructor(g) { this.g = g; this.roll = this.kill = this.hurt = this.borrow = this.grace = this.wardT = this.drip = 0; this.ward = 0; this.s = {}; this.k = {}; this.apply({}, {}); }
-  v(k) { return this.s[k] || 0; }
+  v(k) {
+    const base = this.s[k] || 0;
+    // Conditional damage joins the shared attack and spell damage pool, including ranged hits.
+    if (k !== 'ad') return base;
+    if (this.k.strafe && Math.hypot(...this.g.vel) > 3) return base + 35;
+    if (this.k.drawcut && this.roll > 2) return base + 60;
+    return base;
+  }
   apply(sum, keys) {
     const g = this.g, s = { ...sum }, k = this.k = keys, add = (a, n) => { s[a] = (s[a] || 0) + n; }, m = s.mi || 0, q = s.gr || 0, w = s.wi || 0; add('hp', m); add('sd', m * .3); add('cc', q * .6); add('ms', q * .08); add('mp', w); add('ed', w * .3); this.s = s;
     const r = g.maxHp ? g.hp / g.maxHp : 1, q0 = this.max ? this.ward / this.max : 1; let hp = (100 + this.v('hp')) * (1 + this.v('hpp') / 100) * (k.fasting ? 1.8 : 1) * (k.ghost ? .7 : 1), wd = this.v('wd'); if (k.vessel) { wd += (hp - 1) * 1.5; hp = 1; }
@@ -22,7 +29,7 @@ export class Passives {
   unaware(t) { return !!t.home && (AWAY.has(t.state) || t.blind > 0); }
   // everything that adds up, then everything that multiplies
   inc(t) { const h = t.hp / t.max; return this.v('ad') + (h < .35 ? this.v('lo') : 0) + (h > .9 ? this.v('fu') : 0) + (this.stunned(t) ? this.v('op') : 0) + (this.unaware(t) ? this.v('hs') : 0) + (this.roll > 0 ? this.v('rl') : 0) + (this.kill > 0 ? this.v('fk') : 0) + (this.hurt > 0 ? this.v('fh') : 0); }
-  mult() { const k = this.k, g = this.g; let m = 1; if (k.strafe && Math.hypot(...g.vel) > 3) m *= 1.35; if (k.drawcut && this.roll > 2) m *= 1.6; if (k.noluck) m *= 1.4; if (k.silent) m *= .8; if (k.restless) m *= this.roll > 0 ? 1.5 : .75; if (k.wound) m *= 1 + .9 * (1 - g.hp / g.maxHp); if (k.duel) { let n = 0; for (const f of g.foes) if (!f.dead && f.on && Math.hypot(f.x - g.pos.x, f.z - g.pos.z) < 9) n++; m *= n > 1 ? .7 : 1.5; } if (k.lottery) m *= R() * 2.5; return m; }
+  mult() { const k = this.k, g = this.g; let m = 1; if (k.noluck) m *= 1.4; if (k.silent) m *= .8; if (k.restless) m *= this.roll > 0 ? 1.5 : .75; if (k.wound) m *= 1 + .9 * (1 - g.hp / g.maxHp); if (k.duel) { let n = 0; for (const f of g.foes) if (!f.dead && f.on && Math.hypot(f.x - g.pos.x, f.z - g.pos.z) < 9) n++; m *= n > 1 ? .7 : 1.5; } if (k.lottery) m *= R() * 2.5; return m; }
   chance(t) { const k = this.k; if (k.noluck) return 0; const open = this.stunned(t) || t.blind > 0; if (k.dark) return open || this.unaware(t) ? 1 : 0; if (k.pendulum) return this.g.sw.dir < 0 ? 1 : 0; if (t.blind > 0) return 1; return Math.min(.95, (t.home ? (open ? .34 : .12) : .15) * (1 + this.v('cc') / 100)); }
   bite() { return 1 + (YOU + this.v('cd') / 100) * (this.k.dark ? 2 : 1); } // what a critical hit multiplies by
   sword(t) {

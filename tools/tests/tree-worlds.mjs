@@ -63,10 +63,10 @@ test('conditional notables use combat state and switch off outside their world',
   g.gear = { hit: () => ({ power: 1 }), critical: () => 0 };
   const p = new Passives(g);
   const enter = id => { const { sum, keys } = bonuses(nodes, owned, id); p.apply(sum, keys); };
-  enter('retro'); assert.equal(p.mult(), 1.35);
-  g.vel = [0, 0]; assert.equal(p.mult(), 1);
-  enter('ink'); p.roll = 3; assert.equal(p.mult(), 1.6);
-  p.roll = 2; assert.equal(p.mult(), 1);
+  enter('retro'); assert.equal(p.inc({ hp: 90, max: 100 }), 35);
+  g.vel = [0, 0]; assert.equal(p.v('ad'), 0);
+  enter('ink'); p.roll = 3; assert.equal(p.inc({ hp: 90, max: 100 }), 80);
+  p.roll = 2; assert.equal(p.v('ad'), 0);
   enter('dark'); p.sword({ hp: 30, max: 100 }); assert.equal(g.hp, 56);
   enter('sanctuary');
   const health = g.hp;
