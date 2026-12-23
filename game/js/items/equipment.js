@@ -5,7 +5,7 @@ export const weapons = {
     effects: ['Standard reach and tempo', 'No cost to strike'] },
   bloodletter: { name: 'Bloodletter', kind: 'Chaos  ·  Greatsword', color: '#ff7764', trail: [1,.06,.11],
     lore: 'The red line runs from the grip to the point. It flows the wrong way.',
-    effects: ['Spend 3 life on first contact for +45% damage to every target in that attack.', '−15% attack speed', 'Strikes normally if you cannot pay.'],
+    effects: ['Spend 3 life on first contact for +45% damage to every target in that attack.', '−15% attack speed', 'No cost or bonus below 4 life. Uses ward with Vessel.'],
     speed: .85, cost: 3, power: 1.45 },
   vesper: { name: 'Vesper', kind: 'Bless  ·  Sunblade', color: '#ffc461', trail: [1,.68,.16],
     lore: 'They melted down the evening bell. Somewhere in the steel, the last note is still ringing.',
@@ -29,7 +29,7 @@ export const stacks = (level, id) => Math.min(3, Math.max(0, 1 + Math.floor((lev
 
 export class Equipment {
   constructor(saved) {
-    this.primary = Object.hasOwn(weapons, saved?.primary) && typeof saved.primary === 'string' ? saved.primary : 'penitent';
+    this.primary = typeof saved?.primary === 'string' && Object.hasOwn(weapons, saved.primary) ? saved.primary : 'penitent';
     this.count = Number.isInteger(saved?.count) && saved.count >= 0 && saved.count < 5 ? saved.count : 0;
   }
   get weapon() { return weapons[this.primary]; }
@@ -44,7 +44,7 @@ export class Equipment {
   hit(attack, life) {
     if (attack.landed) return { power: attack.power, spent: 0, heal: 0 };
     attack.landed = true;
-    if (life <= attack.cost) { attack.cost = 0; attack.power = 1; }
+    if (attack.cost && life < attack.cost + 1) { attack.cost = 0; attack.power = 1; }
     return { power: attack.power, spent: attack.cost, heal: attack.heal };
   }
   kill(level) { return 4 * stacks(level, 'heart'); }

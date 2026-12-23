@@ -98,6 +98,12 @@ export function forge(id) {
     }
     stone(0,110,25,49,44,c);
     if (twin) for (let i=0;i<6;i++) star(...curve(290+i*189,13),0,moon);
+    // Braided cords at the pommel and a chased collar at the foot of the blade.
+    for (const s of sides) {
+      edge([[0,-322,7],[s*44,-363,9],[s*90,-371,7],[s*114,-457,0]],trim,c);
+      for (let i=0;i<3;i++) edge([[s*90,-371,4],[s*(101+i*13),-404,6],[s*(94+i*22),-482+i*17,0]],c,trim);
+      if (!red && !twin) arc(0,166,86,7,gold,s*30,-.2,3.34);
+    }
   } else if (id.endsWith('-retro')) {
     const red = id === 'bloodletter-retro', twin = id === 'thread-retro';
     const c = red ? blood : twin ? 0x42e2ff : sun, shell = red ? 0xb9253a : twin ? 0x3476cc : 0xf4be56;
@@ -134,6 +140,19 @@ export function forge(id) {
       arc(0,278,91,20,chrome,s*101);
     }
     stone(0,278,54,84,109,c);
+    if (twin) {
+      // Raised optic and cheek rest on the long-range railgun.
+      edge([[88,95,24],[186,237,32],[188,414,27],[78,547,20]],enamel,chrome);
+      turn([[86,0],[88,64],[159,64],[211,37],[422,37],[512,68],[581,68],[582,0]],grip,218);
+      for (const y of [112,146,480,523,562]) turn([[y-8,60],[y,69],[y+8,60]],chrome,218);
+      turn([[576,0],[584,51],[598,0]],c,218,0,12,.6);
+    }
+    if (red) {
+      // Ribbed pump and a magazine below the chamber.
+      edge([[-74,384,63],[-200,360,82],[-287,318,82],[-308,312,0]],grip,chrome);
+      for (let i=0;i<3;i++) edge([[-120-i*48,268,0],[-140-i*48,356,9],[-160-i*48,438,0]],shell,c,-54);
+      for (let i=0;i<6;i++) turn([[640+i*49,46],[647+i*49,64],[678+i*49,66],[686+i*49,47]],grip,-85);
+    }
   } else if (id === 'vesper') {
     grip(sun,gold,0x462728);
     edge([[0,115,22],[0,285,84,27],[0,408,66,24],[0,460,78,24],[0,525,65,22],[0,1390,45,18],[0,1740,0]],steel,0xffefd0);
@@ -151,7 +170,7 @@ export function forge(id) {
         const x = 338-i*43, y = 362-i*57;
         edge([[s*25,162,9],[s*104,162-i*10,29],[s*(x-55),y-75,22],[s*x,y,0]],i%2 ? brass : gold,pale);
       }
-      edge([[0,100,8],[s*82,150,32],[s*224,198,17],[s*358,298,0]],brass,gold,s*0);
+      edge([[0,100,8],[s*82,150,32],[s*224,198,17],[s*358,298,0]],brass,gold);
       arc(0,187,72,14,pale,s*47);
     }
     stone(0,187,46,74,53,sun);
