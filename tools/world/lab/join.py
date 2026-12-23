@@ -59,6 +59,14 @@ def hook(f):
 L.WHAT[N]=' (the ground where a salt marsh dies out into a land of blood-red grass)'
 def two():hook('two');L.level(N,3840/r.W,f'{D}/one.png','two',L.TWO.replace('{what}',L.WHAT[N]).replace('{INK}',L.INK),L.ref('salt','ink',.5),3,3)
 def three():hook('three');L.level(N,1,f'{D}/two.png','three',L.THREE.replace('{what}',L.WHAT[N]),L.ref('salt','ink_render',1.36),8,8,tone=L.fit())
+def fbase(): # the finished neighbours, and in the strip its own even colours
+    o=both('fine',1);c=cv2.imread(f'{D}/clean.png');s=known(1)==0;o[s]=c[s];cv2.imwrite(f'{D}/fbase.png',o)
+def direct(): # the strip straight from the ink, like a whole land
+    if not os.path.exists(f'{D}/night.png'):L.night(N)
+    hook('fine');L.level(N,1,f'{D}/night.png','five',L.FOUR.replace('{what}',L.WHAT[N]).replace('{mat}',L.MAT[N]).replace('{f}','The first image is slightly blurred: draw it sharp. {f}'),L.W+'/ref_step.png',8,8,tone=lambda i:i)
+def finish():
+    import finish as F
+    fbase();L.known=known;F.finish(N,'five','fbase','fine',keep=known(1));cv2.imwrite('/home/claude/work/shots/a.jpg',cv2.resize(cv2.imread(f'{D}/fine.png'),(1920,1280),interpolation=cv2.INTER_AREA),[1,92])
 def clean(): # the strip is cleaned like a land, its colours held to what the two neighbours have after their own cleaning
     import clean2 as C
     hook('two');L.known=known;t=1/8;K=known(t)>0;fx=fixed(t)>0;I=both('two',t)[:K.shape[0],:K.shape[1]];Q=both('clean',t);S=poly(STRIP,t);near=(cv2.dilate(S,np.ones((160,160)))>0)&K&~fx;rules=[]

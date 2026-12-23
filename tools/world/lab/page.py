@@ -1,7 +1,7 @@
 # the private lab page: the real game with a choice of land at the start -> work/labpage
 import os,re,shutil,json,cv2
 G='/home/claude/project-blessed/game/';B='/home/claude/work/bench/';T='/home/claude/work/t/';O='/home/claude/work/labpage/'
-LANDS=[('vigil','The Red Vigil','Dead giants, sawn up for coffin nails. Something moves in the tall grass.'),('shroud','The Shroud Fields','Burial linen on the line. Run through it, or cut it down.'),('salt','The Salt Pans','Leap the black channels with a roll. Take the ramp over the salt hill.'),('quarry','The Headstone Quarry','Roll off the cliffs. Run into a row of headstones and watch it go.'),('border','Two lands, one border','Salt on one side, red grass on the other. Walk from one into the other.')]
+LANDS=[('vigil','The Red Vigil','Dead giants, sawn up for coffin nails. Something moves in the tall grass.'),('shroud','The Shroud Fields','Burial linen on the line. Run through it, or cut it down.'),('salt','The Salt Pans','Leap the black channels with a roll. Take the ramp over the salt hill.'),('quarry','The Headstone Quarry','Roll off the cliffs. Run into a row of headstones and watch it go.'),('wood','The Coffin Wood','Hit a tree twice. If it stands in a row, they all go.'),('border','Two lands, one border','Salt on one side, red grass on the other. Walk from one into the other.')]
 def main():
     shutil.rmtree(O,ignore_errors=True);os.makedirs(O)
     for d in('bell','fonts','hero','hound','js','lib','tex','tree'):shutil.copytree(G+d,O+d)
@@ -27,12 +27,15 @@ def main():
 </style></head>'''
     s=s.replace('</head>',css,1)
     cards=''.join(f'<button data-l="{n}"><img src="lands/{n}.jpg" alt=""><b>{t}</b><span>{d}</span></button>' for n,t,d in have)
-    WORD={3:'Three',4:'Four',5:'Five'}[len(have)]
-    html=f'''<section id="pick"><h1>World lab</h1><p>{WORD} test lands, made in a new way. Pick one and walk out of the gate.</p><div class="g">{cards}<button data-w><img src="lands/world.jpg" alt=""><b>The whole world</b><span>One drawing of all eight lands around the town. Open it to look.</span></button></div><p>Keep running and you speed up. Roll at a gap and you leap it. The button “Running” in the game switches this off, so you can compare.</p></section><div id="big"><img alt="Ink drawing of eight lands around the walled town"></div>'''
+    WORD={3:'Three',4:'Four',5:'Five',6:'Six'}[len(have)]
+    ST='/home/claude/work/lab/rich/compare.jpg';STYLE='<button data-c><img src="lands/compare_s.jpg" alt=""><b>How painted?</b><span>One place, painted three ways. The lands here use the middle one.</span></button>' if os.path.exists(ST) else ''
+    if STYLE:q=cv2.imread(ST);cv2.imwrite(O+'lands/compare.jpg',q,[1,90]);cv2.imwrite(O+'lands/compare_s.jpg',cv2.resize(q,(640,360),interpolation=cv2.INTER_AREA),[1,86])
+    html=f'''<section id="pick"><h1>World lab</h1><p>{WORD} test lands, made in a new way. Pick one and walk out of the gate.</p><div class="g">{cards}<button data-w><img src="lands/world.jpg" alt=""><b>The whole world</b><span>One drawing of all eight lands around the town. Open it to look.</span></button>{STYLE}</div><p>Keep running and you speed up. Roll at a gap or a cliff edge and you leap. The button “Running” in the game switches this off, so you can compare.</p></section><div id="big"><img alt="Ink drawing of eight lands around the walled town"></div>'''
     js='''<script>
 const pick=document.getElementById('pick'),big=document.getElementById('big');
 big.onclick=()=>big.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')big.classList.remove('on')});
 document.querySelector('[data-w]').onclick=()=>{big.firstChild.src='lands/world.webp';big.classList.add('on')};
+document.querySelector('[data-c]')?.addEventListener('click',()=>{big.firstChild.src='lands/compare.jpg';big.classList.add('on')});
 for(const b of pick.querySelectorAll('[data-l]'))b.onclick=()=>{window.__land='lands/'+b.dataset.l;pick.remove();import('./js/scene.js');
  const side=document.getElementById('side'),r=document.createElement('button'),o=document.createElement('button');r.textContent='Running: new';r.onclick=()=>{const f=window.__alive?.feel;if(!f)return;f.off=!f.off;r.textContent=f.off?'Running: old':'Running: new';r.blur()};o.textContent='Other lands';o.onclick=()=>location.reload();side.prepend(o,r)};
 </script>'''

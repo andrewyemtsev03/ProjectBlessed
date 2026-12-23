@@ -129,7 +129,7 @@ def border(): # salt on the left, vigil on the right, the strip between them dra
     return dict(lab=lab,fix=fix,kinds=kinds,zones=zones)
 def wood():
     st={}
-    def fix(ink,RED,GRN,F):pass
+    def fix(ink,RED,GRN,F):cv2.fillPoly(GRN,[np.array([(632,640),(850,558),(928,586),(715,672)])*2],0) # nobody walks in the sawpit
     def needles(ink):
         b,g,r=[cv2.GaussianBlur(ink,(0,0),2)[...,i].astype(int) for i in range(3)];m=((r<92)&(r>34)&(r>b*1.7)&(g<48)).astype(np.uint8);m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((13,13),np.uint8));m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((21,21),np.uint8));return m
     def kinds(ink):
