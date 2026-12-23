@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { weapons, relics, stacks } from './equipment.js';
+import { study } from './designs.js';
 import { forge } from './forge.js';
 import { metal } from './metal.js';
 
@@ -31,7 +32,7 @@ function display(canvas, original, texture) {
   };
   return (key, small = false) => {
     const old = key === 'penitent', relic = !!relics[key], retro = weapons[key]?.origin === 'retro';
-    const g = item.geometry = old ? original : forge(key);
+    const g = item.geometry = old ? original : key==='dusk' ? study(key) : forge(key);
     item.material = old ? iron : forged;
     canvas.dataset.style = retro ? 'retro' : weapons[key]?.origin === 'ink' ? 'ink' : 'town';
     forged.uniforms.finish.value = retro ? 2 : weapons[key]?.origin === 'ink' ? 1 : 0;
@@ -39,7 +40,7 @@ function display(canvas, original, texture) {
     item.position.copy(g.boundingBox.getCenter(new THREE.Vector3())).multiplyScalar(-2.2);
     const size = g.boundingBox.getSize(new THREE.Vector3()).multiplyScalar(2.2);
     const span = Math.max(size.y,size.x);
-    pivot.scale.setScalar((relic ? 1.48 : small ? 2.33 : retro ? 1.86 : 2.12)/span);
+    pivot.scale.setScalar((relic ? 1.48 : key==='dusk' ? 1.78 : small ? 2.33 : retro ? 1.86 : 2.12)/span);
     angle = retro ? Math.PI+.28 : -.17;
     pivot.rotation.set(.04,angle,Math.PI-(relic ? 0 : retro ? 1.12 : small ? .785 : .65),'ZXY');
     const pixels = small ? 160 : Math.min(1536,Math.max(720,canvas.clientWidth*2));
@@ -57,6 +58,7 @@ export function cabinet(game, input, resume, save) {
       <nav aria-label="Equipment"><h3>Dark fantasy</h3><div id="arm-town"></div>
         <h3>Japanese</h3><div id="arm-ink"></div><h3>Retro</h3><div id="arm-retro"></div>
         <h3>Art Nouveau</h3><div id="arm-nouveau"></div>
+        <h3>Cosmic</h3><div id="arm-cosmic"></div>
         <h3>Relics</h3><div id="arm-relics"></div></nav>
       <section class="arm-stage">
         <div class="arm-view">
@@ -101,7 +103,8 @@ export function cabinet(game, input, resume, save) {
     eq.disabled = active; eq.textContent = active ? 'Equipped' : 'Equip weapon';
     $('arm-state').textContent = relic ?
       (n ? 'Active  ·  '+n+' / 3 stacks'+(n < 3 ? '  ·  Next at level '+(spec.level+n*3) : '') : 'Unlocks at level '+spec.level+'  ·  Stacks automatically') :
-      spec.fencing ? (document.body.classList.contains('touch') ? 'Tap Fence to chain the three moves.' :
+      spec.combo==='dusk' ? (document.body.classList.contains('touch') ? 'Tap Reap to chain the three swings.' : 'Tap left click for each swing or hold to repeat.') :
+      spec.combo ? (document.body.classList.contains('touch') ? 'Tap Fence to chain the three moves.' :
         'Tap left click for each move, or hold to repeat the combo.') :
       spec.shot ? (document.body.classList.contains('touch') ? 'Tap Fire to aim at the nearest target.' :
         spec.shot.pierce ? 'Aim with the mouse. Fire with left click or J. The sight turns gold when a target is in line.' :

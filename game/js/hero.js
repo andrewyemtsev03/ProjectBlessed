@@ -1,6 +1,8 @@
 // hero.js: the Penitent. A sculpted body on a real skeleton, blended between recorded moves,
 // with his cloak simulated as cloth, a sword in the right hand and a broken halo behind the hood.
 import * as THREE from 'three';
+import { study } from './items/designs.js';
+import { reapPose } from './items/eventide.js';
 import { fencePose } from './items/irisPose.js';
 import { brace } from './items/railPose.js';
 import { forge } from './items/forge.js';
@@ -111,13 +113,13 @@ export class Hero {
     this.ribbon = new Ribbon(scene); this.carry = [['RightArm', .68], ['RightForeArm', .75], ['RightHand', .8]].map(([n, k]) => [D.bones.findIndex(b => b.n === n), k]); this.lamp = new THREE.Vector3(); this.pose(this.P, 'idle', 0, 1); this.apply(this.P);
   }
   equip(id, weapon) {
-    this.gun = weapon.shot; this.fencing = weapon.fencing; this.fenceMove = this.irisPose = null;
+    this.gun = weapon.shot; this.combo = weapon.combo; this.comboMove = this.duskPose = this.irisPose = null;
     this.socket ||= this.sword.position.clone();
     this.sword.position.copy(this.socket);
     this.grip ||= this.sword.quaternion.clone();
     this.sword.quaternion.copy(this.grip);
     const old = id === 'penitent', m = this.blade;
-    m.geometry = this.outline.geometry = old ? D.geo.sword : forge(id);
+    m.geometry = this.outline.geometry = old ? D.geo.sword : id==='dusk' ? study(id) : forge(id);
     m.position.set(this.gun ? -.18 : 0, old ? -1.67 : this.gun ? .10 : 0, 0);
     this.outline.matrix.makeTranslation(m.position);
     this.outline.matrixWorldNeedsUpdate = true;
@@ -197,8 +199,13 @@ export class Hero {
       this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, P, k); this.apply(this.P);
     }
     this.gesture(dt);
-    if (this.fencing) {
-      if (!this.move && !this.tumble && !this.chOn) fencePose(this,dt);
+    if (this.combo) {
+      if (!this.move && !this.tumble && !this.chOn) {
+        if(this.combo==='dusk') reapPose(this,dt);
+        else fencePose(this,dt);
+      } else if(this.combo==='dusk') {
+        this.sword.position.copy(this.socket); this.sword.quaternion.copy(this.grip); this.duskPose=null;
+      }
       else this.sword.quaternion.copy(this.grip);
     }
     if (this.gun && !this.move && !this.tumble) this.aimGun();

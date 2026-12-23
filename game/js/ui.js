@@ -8,14 +8,16 @@ export class UI {
   damage(x, y, z, n, crit, cls = '') { this.pop(x, y, z, n, (crit ? 'crit ' : '') + cls, crit ? 1.1 : .75, crit ? 74 : 58); }
   caption(z, hold = 0) { if (!hold && this.hold > 0) return; this.hold = hold; $('cap').querySelector('h2').textContent = z.n; $('cap').querySelector('p').textContent = z.d; $('cap').classList.add('on'); this.capT = 5.5; }
   health(g) { const k = Math.max(0, g.hp / g.maxHp), n = Math.ceil(g.hp), wd = Math.round(g.P.ward); if (wd !== this.wd || g.P.cap !== this.wc) { this.wd = wd; this.wc = g.P.cap; this.hp = -1; $('ward').hidden = !(g.P.cap > 0); $('ward').style.transform = `scaleX(${Math.min(1, wd / Math.max(1, g.P.k.overflow ? g.maxHp : g.P.max))})`; } $('life').classList.toggle('low', k <= .25); $('life').classList.toggle('vio', g.state === 'channel' && g.spell === 'chaos'); if (n === this.hp) return; this.hp = n; $('hp').style.transform = $('hpl').style.transform = `scaleX(${k})`; $('hpn').textContent = `${n} / ${g.maxHp}` + (wd > 0 ? ` + ${wd}` : ''); $('life').setAttribute('aria-valuenow', n); }
-  weapon(ranged, fencing) {
+  weapon(ranged, combo) {
     const button = $('s-slash'), label = button.querySelector('em:last-child');
-    label.textContent = ranged ? 'Fire' : fencing ? 'Fence' : 'Strike';
+    label.textContent = ranged ? 'Fire' : combo==='dusk' ? 'Reap' : combo ? 'Fence' : 'Strike';
     const svg = button.querySelector('svg');
     this.swordIcon ??= svg.innerHTML;
-    this.irisIcon = fencing ? svg : null;
-    if (fencing) {
+    this.comboIcon = combo ? svg : null;
+    delete svg.dataset.combo;
+    if (combo) {
       svg.innerHTML = '<path d="M15 30L44 3 20 34Z" fill="#e7cdff"/><path d="M7 40L20 27M9 26Q17 27 22 37Q10 40 9 31" stroke="#edbb69" stroke-width="2" fill="none"/><path d="M16 31L13 18 19 22 23 18 23 25 31 26Z" fill="#bf80fd"/><g stroke="#ddb1ff" stroke-width=".7"><path d="M11 42l3 3-3 3-3-3Z"/><path d="M25 42l3 3-3 3-3-3Z"/><path d="M39 42l3 3-3 3-3-3Z"/></g>';
+      if(combo==='dusk') svg.innerHTML='<path stroke="#ffd884" stroke-width="3" d="M9 39L33 6"/><path fill="#fa6aad" d="M22 6Q49 6 43 38Q39 16 22 13Z"/><circle cx="30" cy="11" r="6" fill="#221438" stroke="#ffba78" stroke-width="2"/>'+svg.querySelector('g').outerHTML;
       return;
     }
     svg.innerHTML = ranged ? '<path fill="#91eaff" d="M5 37L39 6 43 10 10 43Z M21 36L44 14 46 17 25 39Z"/><path fill="#fff" d="M37 3L39 10 47 12 40 14 38 21 35 14 29 12 36 10Z"/>' : this.swordIcon;
@@ -25,11 +27,11 @@ export class UI {
   spell(k, s) { const e = $('s-spell'); e.hidden = false; e.querySelector('i').style.backgroundImage = `url(art/card_${k}.webp)`; e.dataset.k = k; e.querySelector('em+em').textContent = s.n; e.title = s.n; this.sp = s; $('p-spell').hidden = false; $('p-name').textContent = s.n; }
   hurt() { const l = $('life'); l.classList.remove('jolt'); void l.offsetWidth; l.classList.add('jolt'); }
   update(dt, g) {
-    if (this.irisIcon) {
-      const n = g.state === 'slash' || g.far > 0 ? g.sw.iris : 0;
-      if (this.irisIcon.dataset.combo !== String(n)) {
-        this.irisIcon.dataset.combo = n;
-        this.irisIcon.querySelectorAll('g path').forEach((p,i)=>p.setAttribute('fill',i<n ? '#f9d2ff' : '#392349'));
+    if (this.comboIcon) {
+      const n = g.state === 'slash' || g.far > 0 ? g.sw.stage : 0;
+      if (this.comboIcon.dataset.combo !== String(n)) {
+        this.comboIcon.dataset.combo = n;
+        this.comboIcon.querySelectorAll('g path').forEach((p,i)=>p.setAttribute('fill',i<n ? '#f9d2ff' : '#392349'));
       }
     }
     for (const p of [...this.pops]) { p.t += dt / p.life; if (p.t >= 1) { p.e.remove(); this.pops.splice(this.pops.indexOf(p), 1); continue; } const [x, y] = this.project(p.x, p.y, p.z), k = p.t, s = k < .12 ? .5 + k / .12 * .75 : 1.25 - Math.min(1, (k - .12) / .15) * .25; p.e.style.transform = `translate(${x + p.dx * k}px,${y - p.rise * (1 - (1 - k) ** 2)}px) translate(-50%,-100%) rotate(${p.r}deg) scale(${s})`; p.e.style.opacity = k > .7 ? (1 - k) / .3 : 1; }

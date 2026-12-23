@@ -4,11 +4,11 @@ A weapon keeps its own model, finish and attack across worlds. Origin tells you 
 
 ## Inspecting the second collection
 
-Serve the repository root with `python -m http.server 8124` and open [the Armoury](http://localhost:8124/tools/arsenal.html). Choose any weapon to rotate or zoom. Shift-drag pans the view. The Armoury lists the ten designs in `game/js/items/designs.js`. Black Iris uses the same mesh from `forge.js` in the gallery, inventory and game. The other nine designs are still exclusive to the viewer.
+Serve the repository root with `python -m http.server 8124` and open [the Armoury](http://localhost:8124/tools/arsenal.html). Choose any weapon to rotate or zoom. Shift-drag pans the view. The Armoury lists the ten designs in `game/js/items/designs.js`. Black Iris and Eventide share their respective meshes across the gallery, inventory and game. The other eight designs are still exclusive to the viewer.
 
 ## Playing in Bell Square
 
-Press **I** or click **Items** while free to move. All weapons are available to try in this prototype, including those from worlds whose maps and loot tables do not exist yet. Choose an icon, drag to inspect the model and press **Equip weapon**. Close with I or Escape. Aim with the mouse and use left click or J. With click-to-move enabled, hold Shift to shoot at empty ground. Touch uses the closest target. The right hand holds the weapon and the left still channels spells.
+Press **I** or click **Items** while free to move. All combat-ready weapons are available to try in this prototype, including those from worlds whose maps and loot tables do not exist yet. Choose an icon, drag to inspect the model and press **Equip weapon**. Close with I or Escape. Aim with the mouse and use left click or J. With click-to-move enabled, hold Shift to shoot at empty ground. Touch uses the closest target. The right hand holds the weapon and the left still channels spells.
 
 | Origin | Item | Attack |
 |---|---|---|
@@ -19,10 +19,17 @@ Press **I** or click **Items** while free to move. All weapons are available to 
 | Japanese | Red Camellia | Fast, short katana cuts |
 | Japanese | First Sun | Slower, long-reaching tachi cuts |
 | Japanese | Heron | Stronger return cut |
+| Cosmic | Eventide | Broad sweep, rising return, full-circle finish |
 | Art Nouveau | Black Iris | Thrust, rising cut and piercing lunge |
 | Retro | Blue Shift | Long-range railgun that pierces targets until it meets a wall |
 | Retro | Undertow | Pressure shotgun with five pellets that can converge on one target |
 | Retro | Daybreak | Rapid-fire solar carbine |
+
+## Eventide
+
+Equip the scythe under Cosmic. Tap left click for each swing, hold left click or J to repeat, or tap Reap on touch. Reap sweeps across the front. The rising return swings the other way. Total Eclipse hits all around the player for 2.4× base damage. Each swing checks walls and damages each target once. Dodge with Space to break the chain.
+
+The scythe and rapier share the input buffer, movement and melee clock in `fencing.js`. Eventide has its own two-hand poses, blade trail and hit effects in `eventide.js`.
 
 ## Black Iris
 

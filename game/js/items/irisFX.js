@@ -83,7 +83,7 @@ export class IrisFX {
   }
   stroke(g){
     if(g.sw.arc)return;
-    this.show(this.trail,g.sw.iris);
+    this.show(this.trail,g.sw.stage);
     this.base.copy(g.pos);
     this.base.y+=1.28;
     this.limit=g.spells.open(this.base.x,this.base.z,this.base.y,g.face,g.sw.reach*g.P.reach+.45);
@@ -95,7 +95,7 @@ export class IrisFX {
     if(!w.arc){
       const start=this.base, dist=start.distanceTo(tip);
       if(dist>this.limit)tip.lerp(start,1-this.limit/dist);
-      stretch(this.trail,start,tip,g.ui.cam.getWorldDirection(this.eye),w.iris===3?.69:.34);
+      stretch(this.trail,start,tip,g.ui.cam.getWorldDirection(this.eye),w.stage===3?.69:.34);
       return;
     }
     if(t<w.wind-.02){this.last=-1;this.count=0;return;}
@@ -132,7 +132,7 @@ export class IrisFX {
     if(u>0)this.show(mesh,2);
   }
   hit(g,x,y,z){
-    const n=g.sw.iris, finisher=n===3;
+    const n=g.sw.stage, finisher=n===3;
     this.show(this.flower,n);
     this.flower.position.set(x,y,z).addScaledVector(g.ui.cam.getWorldDirection(new THREE.Vector3()),-.43);
     this.flower.quaternion.copy(g.ui.cam.quaternion);

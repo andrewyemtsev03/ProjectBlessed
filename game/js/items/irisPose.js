@@ -36,7 +36,7 @@ const keys=[
 
 function motion(h,dt) {
   const pose=h.irisPose ||= {values:guard.slice(),start:guard.slice(),weight:0,move:null};
-  const w=h.fenceMove,t=h.fenceTime, q=pose.values;
+  const w=h.comboMove,t=h.comboTime, q=pose.values;
   if(w!==pose.move){
     pose.move=w;
     for(let i=0;i<q.length;i++)pose.start[i]=q[i];
@@ -49,7 +49,7 @@ function motion(h,dt) {
   }
   // Shape-preserving cubic tangents carry momentum through the hit, without
   // overshooting the stops at full extension or at a change of direction.
-  const path=keys[w.iris];
+  const path=keys[w.stage];
   let j=0;
   while(j<path.length-1 && t>path[j][0])j++;
   const a=path[j-1],b=path[j],c=path[j+1],prev=path[j-2];
@@ -69,7 +69,8 @@ const ahead=vec(),side=vec(),goal=vec(),blade=vec(),up=vec(),flat=vec();
 const frame=new THREE.Matrix4(),local=new THREE.Quaternion();
 const hip=vec(),axis=vec(),pole=vec(),thigh=vec(),calf=vec(),ankle=vec(),toe=vec();
 const worldUp=new THREE.Vector3(0,1,0);
-function plant(h,lead,forward,lift,weight) {
+export function plant(h,lead,forward,lift,weight) {
+  ahead.set(sin(h.root.rotation.y),0,cos(h.root.rotation.y)); side.set(ahead.z,0,-ahead.x);
   const name=lead?'Right':'Left', upper=h.b(name+'UpLeg'), lower=h.b(name+'Leg'), foot=h.b(name+'Foot');
   upper.getWorldPosition(hip);
   goal.copy(h.root.position).addScaledVector(ahead,forward).addScaledVector(side,lead?-.185:.215);
@@ -97,7 +98,7 @@ function plant(h,lead,forward,lift,weight) {
 export function fencePose(h,dt) {
   const {values:q,weight}=motion(h,dt);
   const [across,high,reach,turn,pitch,drive,bend,twist,counter]=q;
-  const a=h.chA,w=h.fenceMove,t=h.fenceTime;
+  const a=h.chA,w=h.comboMove,t=h.comboTime;
   const breath=.014*sin(h.t*3)*(1-counter);
   ahead.set(sin(a),0,cos(a));side.set(ahead.z,0,-ahead.x);
   const hips=h.b('Hips'),spine=h.b('Spine'),chest=h.b('Spine2');
@@ -106,15 +107,16 @@ export function fencePose(h,dt) {
     hips.position.lerp(goal.set(0,(1.171-bend+breath)/scale,(.015+drive)/scale),weight);
     hips.quaternion.slerp(local.setFromAxisAngle(worldUp,.32+twist*.4),weight);
     // The lead foot lands just before contact. The back foot follows later.
-    const stride=w ? min(.52,h.irisStride*.65) : 0;
+    const stride=w ? min(.52,h.comboStride*.65) : 0;
     const step=w ? ease((t-w.wind*.25)/(w.hit-w.wind*.25)) : 0;
     const gather=w ? ease((t-w.hit)/(w.again-w.hit)) : 0;
-    const stretch=w ? (w.iris===3?.185:w.iris===1?.073:.035)*step*(1-gather) : 0;
+    const stretch=w ? (w.stage===3?.185:w.stage===1?.073:.035)*step*(1-gather) : 0;
     const frontLift=stride*.23*sin(Math.PI*step);
     const backLift=stride*.17*sin(Math.PI*gather);
     plant(h,true,.34+stretch+stride*.22*sin(Math.PI*step),frontLift,weight);
     plant(h,false,-.31-stride*.43*step*(1-gather),backLift,weight);
   }
+  ahead.set(sin(a),0,cos(a));side.set(ahead.z,0,-ahead.x);
   spine.rotateX(drive*.94+.035*weight);
   chest.rotateY(twist*.68);
   h.b('Neck').rotateY(-.36*weight-.65*twist);

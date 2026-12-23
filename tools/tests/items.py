@@ -37,7 +37,7 @@ with sync_playwright() as p:
       const seen=new Set();
       for(const {id} of studies){
         const g=study(id), {position,alloy,normal}=g.attributes;
-        if((id==='iris')!==!!weapons[id] || relics[id] || seen.has(g) || g!==study(id)) return false;
+        if((['iris','dusk'].includes(id))!==!!weapons[id] || relics[id] || seen.has(g) || g!==study(id)) return false;
         if(!position.count || position.count%3 || position.count!==alloy.count || alloy.itemSize!==4) return false;
         if([position,alloy,normal].some(a=>!a.array.every(Number.isFinite))) return false;
         seen.add(g);
@@ -152,7 +152,7 @@ with sync_playwright() as p:
     page.keyboard.press('Escape')
     page.reload()
     enter()
-    assert page.evaluate("G.game.gear.primary==='iris' && G.game.hero.fencing")
+    assert page.evaluate("G.game.gear.primary==='iris' && G.game.hero.combo")
     page.mouse.move(1060,360)
     page.evaluate('''async () => {
       const g=G.game; G.live(9); window.fixedRoll=.5; window.run=n=>{while(n--)G.step(1/60)};
@@ -164,7 +164,7 @@ with sync_playwright() as p:
       window.hit=stage=>{
         for(let i=0;i<60;i++){
           run(1);
-          if(g.sw.iris===stage && g.did){
+          if(g.sw.stage===stage && g.did){
             G.draw();
             return g.dummies.map(t=>999-t.hp);
           }
@@ -190,7 +190,7 @@ with sync_playwright() as p:
     page.evaluate('hit(1);hit(2);run(5)')
     assert page.evaluate('G.game.irisFX.sweep.visible && G.game.irisFX.sweep.geometry.drawRange.count>0')
     page.evaluate('hit(3);run(50)')
-    assert page.evaluate("G.game.state==='free' && !G.input.irisThird")
+    assert page.evaluate("G.game.state==='free' && !G.input.comboThird")
     page.mouse.down()
     page.evaluate('hit(1); hit(2); hit(3)')
     page.mouse.up()
@@ -205,9 +205,9 @@ with sync_playwright() as p:
           for(let i=0;i<fps*2;i++){
             G.step(1/fps);
             if(!h.bones.every(b=>b.matrixWorld.elements.every(Number.isFinite)))throw Error('Bad pose');
-            if(g.state==='slash' && g.did && moves.at(-1)!==g.sw.iris){
-              if(g.st!==g.sw.hit || h.fenceTime!==g.st)throw Error('Animation missed contact');
-              moves.push(g.sw.iris);
+            if(g.state==='slash' && g.did && moves.at(-1)!==g.sw.stage){
+              if(g.st!==g.sw.hit || h.comboTime!==g.st)throw Error('Animation missed contact');
+              moves.push(g.sw.stage);
               if(moves.length===3)break;
             }
           }
@@ -217,7 +217,47 @@ with sync_playwright() as p:
         page.mouse.up()
         page.evaluate('run(60)')
     page.evaluate("G.game.equip('penitent');run(2)")
-    assert page.evaluate("!G.game.hero.fencing && !G.game.sw.iris && !G.game.ui.irisIcon")
+    assert page.evaluate("!G.game.hero.combo && !G.game.sw.stage && !G.game.ui.comboIcon")
+    # The scythe shares the combo clock but has different arcs and a full-circle finish.
+    page.keyboard.press('i')
+    page.click('[data-item=dusk]')
+    page.click('#arm-equip')
+    page.keyboard.press('Escape')
+    page.reload()
+    enter()
+    assert page.evaluate("G.game.gear.primary==='dusk' && G.game.hero.combo==='dusk'")
+    page.mouse.move(1060,360)
+    page.evaluate('''async () => {
+      const g=G.game; G.live(9); window.fixedRoll=.5;
+      const d=g.dummies[0]; g.dummies=[]; g.foes=[]; g.breaks=[]; g.cols=[];
+      window.run=n=>{while(n--)G.step(1/60)};
+      run(35); G.draw();
+      const {bearing}=await import('/js/items/rail.js'),a=bearing(g,G.input,4);
+      const pt=(r,b)=>({x:g.pos.x+r*Math.sin(a+b),z:g.pos.z+r*Math.cos(a+b)});
+      g.dummies=[pt(1.78,0),pt(2.1,1.15),pt(2,Math.PI),pt(2.4,-1.1)].map(pos=>({...d,...pos,r:.32,hp:999,max:999,dead:0}));
+      g.cols=[{...pt(1.45,-1.1),r:.45,disc:true,h:4,y:0}];
+      window.reap=stage=>{
+        for(let i=0;i<70;i++){
+          run(1);
+          if(g.sw.stage===stage && g.did){
+            G.draw();
+            return g.dummies.map(t=>999-t.hp);
+          }
+        }
+        throw Error('Eventide stage '+stage);
+      };
+    }''')
+    page.mouse.down()
+    assert page.evaluate('reap(1)')==[45,45,0,0]
+    assert page.evaluate('reap(2)')==[95,95,0,0]
+    assert page.evaluate('reap(3)')==[183,183,88,0]
+    page.mouse.up()
+    assert page.evaluate('G.game.duskFX.band.visible && G.game.duskFX.flash.visible')
+    page.keyboard.press('Space')
+    page.evaluate('run(16)')
+    assert page.evaluate("G.game.state==='dodge' && !G.game.far")
+    page.evaluate("run(60); G.game.equip('iris');run(2)")
+    assert page.evaluate("!G.game.duskFX.band.visible && G.game.comboFX===G.game.irisFX")
     assert not errors, errors
-    print('Equipment, reload, Black Iris combo, melee, piercing, obstacles, spread, cooldown, strafing, repeat, buffering, dodge, stacks and mobile layout passed.')
+    print('Equipment, reload, Eventide and Black Iris combos, melee, piercing, obstacles, spread, cooldown, strafing, repeat, buffering, dodge, stacks and mobile layout passed.')
     browser.close()

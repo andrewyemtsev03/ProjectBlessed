@@ -2,14 +2,20 @@ import { bearing } from './rail.js';
 
 // Seconds in the existing melee clock. Pace affects footwork and the sword together.
 const sequence = [
-  { iris:1, dir:1, wind:.034, hit:.098, dodge:.116, again:.237, end:.36, travel:.93, reach:2.40, width:.24, power:.82 },
-  { iris:2, dir:-1, wind:.066, hit:.142, dodge:.179, again:.30, end:.435, travel:.48, reach:2.24, arc:1.28, power:1 },
-  { iris:3, dir:1, wind:.105, hit:.204, dodge:.248, again:.455, end:.565, travel:1.92, reach:2.68, width:.42, power:2 }
+  { stage:1, dir:1, wind:.034, hit:.098, dodge:.116, again:.237, end:.36, travel:.93, reach:2.40, width:.24, power:.82 },
+  { stage:2, dir:-1, wind:.066, hit:.142, dodge:.179, again:.30, end:.435, travel:.48, reach:2.24, arc:1.28, power:1 },
+  { stage:3, dir:1, wind:.105, hit:.204, dodge:.248, again:.455, end:.565, travel:1.92, reach:2.68, width:.42, power:2 }
+];
+const reap = [
+  { stage:1, dir:1, wind:.09, hit:.185, dodge:.245, again:.375, end:.59, travel:.91, reach:2.59, arc:1.52, power:1.22 },
+  { stage:2, dir:-1, wind:.079, hit:.175, dodge:.24, again:.36, end:.59, travel:.64, reach:2.63, arc:1.67, power:1.38 },
+  { stage:3, dir:1, wind:.13, hit:.288, dodge:.405, again:.61, end:.81, travel:1.08, reach:2.95, arc:Math.PI, power:2.4 }
 ];
 const smooth = t => { t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
 const {sin,cos,hypot}=Math;
-export function beginIris(g,input) {
-  const w=sequence[g.far>0 && g.sw.iris ? g.sw.iris%3 : 0], p=g.pos;
+export function beginCombo(g,input) {
+  const moves=g.gear.weapon.combo==='dusk'?reap:sequence;
+  const w=moves[g.far>0 && g.sw.stage ? g.sw.stage%3 : 0], p=g.pos;
   const range=w.travel+w.reach*g.P.reach;
   const angle=bearing(g,input,range+.6);
   // A small amount of help for thin targets. Reacquire on each click, then commit.
@@ -24,47 +30,51 @@ export function beginIris(g,input) {
   }
   if(!Number.isFinite(gap))g.turn=angle;
   // Leave room for the blade at close range. A miss takes a shorter step.
-  const stride=Number.isFinite(gap) ? Math.min(w.travel,Math.max(0,gap-1.13)) : w.travel*.68;
+  const stride=Number.isFinite(gap) ? Math.min(w.travel,Math.max(0,gap-(moves===reap?1.48:1.13))) : w.travel*.68;
   g.lunge=Math.min(stride,Math.max(0,g.spells.open(p.x,p.z,p.y+1.18,g.turn,stride+.4)-.4));
-  g.hero.irisStride=g.lunge;
-  g.irisStart=g.face;
+  g.hero.comboStride=g.lunge;
+  g.comboStart=g.face;
   g.state='slash'; g.st=0; g.sw=w; g.did=g.whoosh=false;
   g.path=null; g.far=0; g.hero.stop(.06);
   return true;
 }
 
-export function advanceIris(g,dt) {
+export function advanceCombo(g,dt) {
   const w=g.sw,t=g.st;
   if(!g.did) {
-    const d=g.turn-g.irisStart;
-    g.face=g.irisStart+Math.atan2(sin(d),cos(d))*smooth(t/Math.min(.09,w.hit*.82));
+    const d=g.turn-g.comboStart;
+    g.face=g.comboStart+Math.atan2(sin(d),cos(d))*smooth(t/Math.min(.09,w.hit*.82));
   }
   if(!g.whoosh && t>=w.wind*.64){
     g.whoosh=true;
-    g.snd.play('swing',{pick:[0,4,2][w.iris-1],r:[1.65,1.32,.97][w.iris-1],g:.76,w:.08});
+    if(g.gear.weapon.combo==='dusk') {
+      const big=w.stage===3;
+      g.snd.play('swing',{pick:big?1:w.dir>0?2:5,r:big?.68:.89,g:1.1,w:.16});
+      g.snd.play('swing',{pick:3,r:big?.91:1.25,g:.52,w:.12,wait:big?.14:.06});
+    } else g.snd.play('swing',{pick:[0,4,2][w.stage-1],r:[1.65,1.32,.97][w.stage-1],g:.76,w:.08});
     g.noise(7);
   }
   if(t>=w.end && g.did)g.state='free';
   // Integrate the distance, including the last partial frame before contact.
-  const start=w.wind*(w.iris===3?.68:.26);
+  const start=w.wind*(w.stage===3?.68:.26);
   const step=u=>smooth((u-start)/(w.hit-start));
   return dt>0 ? g.lunge*(step(t)-step(t-dt*g.P.pace))/dt : 0;
 }
 
-export function resolveIris(g) {
+export function resolveCombo(g) {
   if(g.did || g.st<g.sw.hit)return;
   // Show the instant of contact during hit-stop even if a long frame crossed it.
   g.did=true; g.face=g.turn; g.st=g.sw.hit;
-  g.far=g.sw.iris===3 ? 0 : .72/g.P.pace;
-  g.irisFX.stroke(g);
+  g.far=g.sw.stage===3 ? 0 : .72/g.P.pace;
+  g.comboFX.stroke(g);
   g.strike();
 }
 
-export function withinIris(g,t) {
+export function withinCombo(g,t) {
   const w=g.sw,p=g.pos,x=t.x-p.x,z=t.z-p.z,d=hypot(x,z);
   if(d>w.reach*g.P.reach+t.r || Math.abs((t.y??p.y)-p.y)>1.8)return false;
   const along=x*sin(g.face)+z*cos(g.face);
-  if(along<0)return false;
-  if(w.arc ? along<cos(w.arc)*d : Math.abs(x*cos(g.face)-z*sin(g.face))>w.width+t.r)return false;
+  if(!w.arc && along<0)return false;
+  if(w.arc ? w.arc<Math.PI && along<cos(w.arc)*d : Math.abs(x*cos(g.face)-z*sin(g.face))>w.width+t.r)return false;
   return g.spells.open(p.x,p.z,p.y+1.18,Math.atan2(x,z),d)>=d;
 }
