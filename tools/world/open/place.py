@@ -70,7 +70,7 @@ It is a piece of a finished game map, but in the middle there is a mistake: the 
     cv2.imwrite(O+'/done.png',C)
 def read():
     sys.path.insert(0,'/home/claude/work/first');from mask import B,T
-    C=cv2.imread(O+'/done.png');t=1536/C.shape[1];L=cv2.resize(C,(1536,round(C.shape[0]*t)),interpolation=cv2.INTER_AREA);h=L.shape[0]
+    C=cv2.imread(O+('/done2.png' if os.path.exists(O+'/done2.png') else '/done.png'));t=1536/C.shape[1];L=cv2.resize(C,(1536,round(C.shape[0]*t)),interpolation=cv2.INTER_AREA);h=L.shape[0]
     T['walk']+=' Wooden walkways and roads through the swamp are green too. Swamp grass and mud banks are green. Black water is blue even with reflections and rain rings. The altar platform and all steps are green, the altar itself is red.'
     def one(a):
         y,o=a;d=f'{O}/r_{o}_{y}';os.makedirs(d,exist_ok=True);cv2.imwrite(d+'/out.png',L[y:y+1024]);ok=codex(d,B.format(t=T[o],o='painted'),['out.png']);return y,o,ok

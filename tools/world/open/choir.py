@@ -19,7 +19,7 @@ def solve(x,z): # height of the ground under a place: try the loft, then the sta
     h=np.where(look(LOFT,*px(x,z,UP))>0,UP,0.);s=np.full(x.shape,.5)
     for _ in range(12):u,v=px(x,z,s);s=np.clip(ramp(u,v),0,UP)
     u,v=px(x,z,s);h=np.where((h==0)&(look(STAIR,u,v)>0),s,h);return np.where((h==0)&(look(DAIS,*px(x,z,.4))>0),.4,h)
-WAYS=[(2.6,[(1050,850),(1190,874),(1300,868),(1405,864),(-3.5,63)]),(2.4,[(850,870),(880,925),(885,1010),(900,1062),(872,1130),(850,1195)])]
+WAYS=[] # (width, points) of ways the reading missed; none needed
 def ground(HW,FR):
     n=HW.shape[0];z,x=np.mgrid[0:n,0:n]/2.;x=x-215;z=z-218;i=look(IN,*px(x,z,0))>0;h=solve(x,z);m=cv2.GaussianBlur(cv2.erode(i.astype(np.float32),np.ones((3,3))),(0,0),1.);h=np.where(cv2.dilate((h>0).astype(np.uint8),np.ones((3,3)))>0,cv2.GaussianBlur(h.astype(np.float32),(0,0),.7),h);HW=HW*(1-m)+h.astype(np.float32)*m
     n=FR.shape[0];open_=np.zeros((n,n),np.uint8) # ways that must stay open, whatever the painting's edges say
