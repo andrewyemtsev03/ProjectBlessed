@@ -69,7 +69,7 @@ export class Spells {
   // how far a straight line from the hand gets before a wall
   open(x, z, y, a, L) { const g = this.g, soft = this.soft || (this.soft = new Set()); soft.clear(); for (const q of g.breaks) soft.add(q.c); for (const q of g.dummies) soft.add(q.c); const sx = Math.sin(a), sz = Math.cos(a); for (let s = .4; s < L; s += .3) { const X = x + sx * s, Z = z + sz * s; if (heightAt(X, Z) > y - .15) return s; for (const c of g.cols) if (!soft.has(c) && (c.y || 0) + (c.h ?? 3) > y && inside(c, X, Z, 0)) return s; } return L; }
   foes(r) { const g = this.g, p = g.pos; return g.targets().filter(t => t.on !== false && Math.hypot(t.x - p.x, t.z - p.z) < r + (t.r || .4) && Math.abs((t.y ?? heightAt(t.x, t.z)) - p.y) < 1.6); }
-  chest(t, o) { return t.home ? o.set(t.x, t.y + 1.75, t.z) : t.max ? o.set(t.x, heightAt(t.x, t.z) + 1.35, t.z) : o.set(t.x, (t.y ?? 0) + .5, t.z); }
+  chest(t, o) { return t.home ? o.set(t.x, t.y + (t.mid || 1.75), t.z) : t.max ? o.set(t.x, heightAt(t.x, t.z) + 1.35, t.z) : o.set(t.x, (t.y ?? 0) + .5, t.z); }
   palm() { const h = this.g.hero, a = this.hA || (this.hA = h.b('LeftHand')), b = this.hB || (this.hB = h.b('LeftHandMiddle4')), v = this.v[0].setFromMatrixPosition(b.matrixWorld); this.hand.setFromMatrixPosition(a.matrixWorld).lerp(v, .7); return this.hand; }
 
   update(dt, raw) {
