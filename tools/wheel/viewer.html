@@ -127,11 +127,11 @@ function draw(){
  action.paused=false;action.time=min(t,dur-.0001);mix.update(0);model.updateMatrixWorld(true)
  let roll=[1,2,4].includes(idx),jab=idx===3,slam=idx===5,side=idx===4&&t>=3.02?-1:1,local=side===1?t:t-3.02,impact=roll?2.22:jab?.85:slam?.83:88,dt=local-impact,
  pos=root.position.clone(),a=ax.position.y,progress=min(1,local/(roll?1.1:.68)),flash=dt<0?0:exp(-dt*9),rush=roll&&local>1.1&&dt<0,crash=idx===2&&dt>.39?exp(-9*(dt-.39)):0
- let heat=flash+crash+(rush?.84:idx?progress*max(0,1-max(dt,0)*6):.1)
+ let heat=flash+crash+(rush?.84:idx?progress*max(0,1-max(dt,0)*6):.01)
  for(let f of strips)f(roll?side:0,min(1,progress*1.45),(roll||jab)?min(1,local*8)*max(0,1-max(0,dt)*3):0)
  for(let m of [circle,pool])m.visible=slam&&dt<.19
  pool.material.opacity=.18*progress+.35*flash
- fire.position.copy(pos);fire.position.y=.44;fire.intensity=.32+heat*6+crash*9
+ fire.position.copy(pos);fire.position.y=.44;fire.intensity=.11+heat*4+crash*9
  fill.position.copy(pos).add(V(1.25,1.83,-.55).applyQuaternion(root.quaternion));fill.intensity=1.65+heat
  let contact=V(0,-1.42,0).applyQuaternion(ax.quaternion).applyQuaternion(root.quaternion);contact.y=0;shadow.position.copy(pos).addScaledVector(contact,min(1,a));shadow.position.y=.013;shadow.scale.setScalar(2.6+(1.42-a)*2)
  tomb.visible=idx===2
@@ -188,8 +188,8 @@ function tick(now){
  tick.last=now;draw();requestAnimationFrame(tick)
 }
 new Loader().parse(Uint8Array.from(atob('~asset~'),v=>v.charCodeAt(0)).buffer,'',g=>{
- model=add(g.scene);clips=g.animations;mix=new T.AnimationMixer(model);model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false}})
+ model=add(g.scene);clips=g.animations;mix=new T.AnimationMixer(model);model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;if(m.material.map){m.material.map.anisotropy=8;m.material.bumpMap=m.material.map;m.material.bumpScale=.004;m.material.roughness=.81}}})
  root=model.getObjectByName('Track');ax=model.getObjectByName('Axle')
- select(0);window.scrub=(i,v)=>{select(i);pause(true);t=v;draw()};requestAnimationFrame(tick)
+ select(0);pause(true);window.scrub=(i,v)=>{select(i);pause(true);t=v;draw()};requestAnimationFrame(tick)
 },console.error)
 </script></body></html>

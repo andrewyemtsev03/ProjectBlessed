@@ -37,3 +37,21 @@ assert.equal(hit(5,.85,1,0),'slam');
 assert.equal(hit(5,.85,2,0),null);
 assert.equal(hit(5,.8,1,0),null);
 console.log('Verified six clips, charge positions, swept hits, telegraphs and safe areas.');
+
+// The tattered hem and the wood beneath it are fused in the original sculpt.
+// No rider joint may pull the lower half or the rim away from the axle.
+const attrs = model.meshes[0].primitives[0].attributes;
+function values(id, Type, size) {
+  const a = model.accessors[id];
+  return new Type(bytes.buffer, bytes.byteOffset + data + model.bufferViews[a.bufferView].byteOffset + (a.byteOffset || 0), a.count * size);
+}
+const p = values(attrs.POSITION, Float32Array, 3);
+const w = values(attrs.WEIGHTS_0, Float32Array, 4);
+const joints = values(attrs.JOINTS_0, Uint8Array, 4);
+for (let i = 0; i < p.length/3; i++) {
+  const y = p[3*i+1] - 1.42, z = p[3*i+2];
+  if (y > 0 && Math.hypot(y,z) < 1.15501) continue;
+  assert.equal(joints[4*i], 0);
+  assert.equal(w[4*i], 1);
+}
+console.log('Lower half and rim are rigid.');
