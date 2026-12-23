@@ -87,6 +87,7 @@ body.deal :is(#cap,#stick,#hud,#side,#pops){opacity:0!important;pointer-events:n
 
 #ward{position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(#f6f1ff,#a9b6e8);transform-origin:0 50%;box-shadow:0 1px 0 #0c0908}
 #b-tree.new{border-color:#ffb648;color:#ffdf9c;box-shadow:0 0 14px #c0702a99}#b-tree{white-space:pre}
+#map{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#070505f5;z-index:4}#map header{display:flex;align-items:center;gap:18px;width:100%;padding:0 clamp(14px,2vw,30px)}#map h2{font:800 clamp(28px,3vw,44px)/1 Gotisch,serif;margin:0;color:#f3d493}#map p{margin:0;flex:1;color:var(--paper2);font-size:18px}#map button{min-height:44px;padding:4px 16px 6px;border:1px solid #5e4c32;background:#17120fee;color:var(--paper);font-weight:700}#map button:hover{background:#443830}#m-c{border:1px solid #4a3a24}
 body.glass :is(#c,#cap,#stick,#hud,#side,#pops,#lvl,#panel){visibility:hidden}
 #tree{position:fixed;inset:0;background:#070505;color:var(--paper);z-index:5}#tc{cursor:grab}#tc:active{cursor:grabbing}
 #t-top{isolation:isolate;position:absolute;left:clamp(12px,2vw,30px);top:clamp(12px,2vw,26px);pointer-events:none;text-shadow:0 1px 3px #000,0 0 12px #000}#t-top::before{content:'';position:absolute;inset:-60px -90px -40px -60px;background:radial-gradient(closest-side,#070505d9,#07050500);z-index:-1}
@@ -108,7 +109,7 @@ body.glass :is(#c,#cap,#stick,#hud,#side,#pops,#lvl,#panel){visibility:hidden}
 <section id="title">
   <h1>Project<br>Blessed</h1>
   <button id="go" disabled>Loading</button>
-  <ul id="keys"><li><b>WASD</b> walk</li><li><b>Left click</b> strike</li><li><b>Space</b> roll</li><li><b>P</b> skill tree</li></ul>
+  <ul id="keys"><li><b>WASD</b> walk</li><li><b>Left click</b> strike</li><li><b>Space</b> roll</li><li><b>P</b> skill tree</li><li><b>Tab</b> map</li></ul>
 </section>
 <div id="cap" role="status"><h2></h2><p></p></div>
 <div id="hud">
@@ -120,10 +121,10 @@ body.glass :is(#c,#cap,#stick,#hud,#side,#pops,#lvl,#panel){visibility:hidden}
 </div>
 <div id="lvl" aria-live="polite"></div>
 <div id="draw" role="dialog" aria-modal="true" aria-labelledby="d-t" hidden><header><h2 id="d-t"></h2><p id="d-p"></p></header><div id="deck"></div></div>
-<div id="side"><button id="b-tree">Tree</button><button id="b-snd" aria-pressed="true">Sound on</button><button id="b-help" aria-expanded="false">Controls</button></div>
+<div id="side"><button id="b-map">Map</button><button id="b-tree">Tree</button><button id="b-snd" aria-pressed="true">Sound on</button><button id="b-help" aria-expanded="false">Controls</button></div>
 <div id="panel" hidden>
   <h2>Controls</h2>
-  <dl><dt>WASD, arrows</dt><dd>Walk</dd><dt>Left click, J</dt><dd>Strike. Click again to cut back the other way, or hold to keep swinging.</dd><dt>Hold right click, E</dt><dd>Channel your element with the left hand. You walk slowly and cannot strike. You choose it after your first kill.</dd><dt>Space</dt><dd>Roll. Rolling slips through a bell ring.</dd><dt>Health</dt><dd>Stand at the saint’s oven to heal.</dd><dt>Wheel</dt><dd>Zoom</dd><dt>P</dt><dd>Open the skill tree. Every level gives 3 points.</dd><dt>M</dt><dd>Sound</dd></dl>
+  <dl><dt>WASD, arrows</dt><dd>Walk</dd><dt>Left click, J</dt><dd>Strike. Click again to cut back the other way, or hold to keep swinging.</dd><dt>Hold right click, E</dt><dd>Channel your element with the left hand. You walk slowly and cannot strike. You choose it after your first kill.</dd><dt>Space</dt><dd>Roll. Rolling slips through a bell ring.</dd><dt>Health</dt><dd>Stand at the saint’s oven to heal. Far from town, the Drinking Saint on the moor heals too.</dd><dt>Wheel</dt><dd>Zoom</dd><dt>P</dt><dd>Open the skill tree. Every level gives 3 points.</dd><dt>Tab</dt><dd>Open the map</dd><dt>M</dt><dd>Sound</dd></dl>
   <strong>Walk with</strong>
   <div class="r"><button id="m-keys" aria-pressed="true">Keys</button><button id="m-click" aria-pressed="false">Mouse click</button></div>
   <div id="p-spell" hidden><strong>Element: <span id="p-name"></span></strong><div class="r"><button id="b-spell">Change element</button></div></div>
@@ -133,6 +134,7 @@ body.glass :is(#c,#cap,#stick,#hud,#side,#pops,#lvl,#panel){visibility:hidden}
   <div class="r" style="margin:12px 0 0"><button id="b-new">Start again from level 1</button></div>
 </div>
 <div id="stick" hidden><b></b></div>
+<div id="map" role="dialog" aria-modal="true" aria-labelledby="m-h" hidden><header><h2 id="m-h">The World</h2><p id="m-n"></p><button id="m-close">Close</button></header><canvas id="m-c" aria-label="Map of the places you have found"></canvas></div>
 <div id="tree" role="dialog" aria-modal="true" aria-labelledby="t-h" hidden>
   <canvas id="tc" aria-label="Passive skill tree. Use the search box to find a skill, then Enter to go to it."></canvas>
   <div id="t-top"><h2 id="t-h">The Rose Window</h2><p id="t-pt"><b id="t-n">0</b><span id="t-w">points to spend</span><span id="t-used"></span></p></div>
