@@ -1,10 +1,11 @@
 # sounds.py: the Broken Wheel's sounds, mixed from real recordings: heavy shelves and rocks rolling, wood and iron dragged over a floor,
 # a rusty oven door, crates, a chain. Source: the FilmCow Royalty Free Sound Effects Library (free in any game, no credit needed;
-# https://filmcow.itch.io/filmcow-sfx). The raw library is not kept here. Slowed, a small heavy thing is a big one.
-# Run from the repository root (needs ffmpeg): python3 tools/wheel/sounds.py <folder of the library>
+# https://filmcow.itch.io/filmcow-sfx). The raw library is not kept here. Short thuds and booms: SFX Kit by Wyzowl (CC0, npm @fastmotion/sfx).
+# Everything plays at or near its natural speed: slowed far down, a recording turns to mud.
+# Run from the repository root (needs ffmpeg): python3 tools/wheel/sounds.py <folder of the library> <folder of the kit>
 import glob, json, os, subprocess, sys, wave, numpy as np
 from scipy.signal import butter, sosfiltfilt
-SR = 44100; F = {os.path.basename(f)[:-4]: f for f in glob.glob(sys.argv[1] + '/**/*.wav', recursive=True)}; rng = np.random.default_rng(7)
+SR = 44100; F = {os.path.basename(f)[:-4]: f for f in glob.glob(sys.argv[1] + '/**/*.wav', recursive=True)}; F.update({os.path.basename(f)[:-5]: f for f in glob.glob(sys.argv[2] + '/**/*.flac', recursive=True)}); rng = np.random.default_rng(7)
 def load(n, a=0, L=None):
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', F[n], '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, '<f4').astype(float); return x[int(a * SR):][:int(L * SR) if L else None]
 slow = lambda x, r: np.interp(np.arange(0, len(x) - 1, r), np.arange(len(x)), x)
@@ -36,24 +37,44 @@ def bed(names, r, L, lo, hi):
 # a loop without a seam: its end runs into its beginning
 def ring(x, L): n, f = int(L * SR), int(.6 * SR); a = np.sin(np.linspace(0, np.pi / 2, f)); y = x[:n].copy(); y[:f] = y[:f] * a + x[n:n + f] * a[::-1]; return y
 unit = lambda x: x / np.sqrt(np.mean(x * x))
-L = 8.4
-# iron tyre and oak on wet stone: weight underneath, grain on top, and the studs of the tread knocking past unevenly
-low, grain = bed(['big shelves rotated 10', 'big shelves rotated 11', 'big shelves rotated 12', 'big shelves rotated 2'], .8, L, 45, 900), bed(['wood scrape 3', 'wood scrape 5', 'scraping across floor 4'], .5, L, 160, 2200)
-n = int((L + .6) * SR); kn = np.zeros(n + SR); R = [hit(cut(slow(load(f'rock {i} low'), .75), 60, 1900)) for i in range(3, 15)]; t = 0
-while t < L: x = R[rng.integers(len(R))][:SR]; i = int(t * SR); kn[i:i + len(x)] += x / np.abs(x).max() * rng.uniform(.35, 1); t += rng.normal(.21, .035)
-kn[:SR] += kn[int(L * SR):int(L * SR) + SR]; x = unit(low[:n]) * 1 + unit(grain[:n]) * .34 + unit(kn[:n]) * .62; x = ring(cut(x, 38), L); write('wroll0', x / np.sqrt(np.mean(x * x)) * 10 ** (-23 / 20))
-# the same wheel when it means it: iron biting stone
-g1, g2 = bed(['metal dragged on floor 13', 'metal dragged on floor 14', 'metal dragged on floor 7', 'metal dragged on floor 8'], .34, L, 220, 2600), bed(['rumbling 8'], .9, L, 60, 700); x = unit(g1[:n]) * .8 + unit(g2[:n]) * .75 + unit(grain[:n][::-1]) * .5; x = ring(cut(x, 50), L); write('wgrind0', x / np.sqrt(np.mean(x * x)) * 10 ** (-25 / 20))
-# old iron and oak complaining
-for i, (o, r, a, l) in enumerate([(3, .62, .85, 2.3), (4, .58, 1.85, 1.1), (9, .66, 1.75, 1.15)]): x = cut(slow(load(f'rusty oven {o}'), r), 90, 2600)[int(a * SR):][:int(l * SR)]; k = int(.18 * SR); x[:k] *= np.linspace(0, 1, k) ** 2; save(f'wcreak{i}', x, -24, .5)
-# he goes over: the rim lands, the frame follows, then it rocks itself still, faster and quieter
-W = [hit(cut(slow(load(f'wood hitting ground {i}'), .5), 45, 2400)) for i in (7, 11, 12, 13, 14)]
-def crash(a, b, c, k):
-    S = [(cut(slow(hit(load(a)), .5), 45, 2600), 1, 0), (W[k], .95, 0), (cut(slow(load(b), 1.7), 34, 140), .8, 0), (cut(slow(hit(load(c)), .42), 120, 1900), .26, .01), (cut(slow(load('chain 7', .4, 1.8), .8), 200, 3200), .13, .05)]; t, d, v = .52, .30, .42
-    while d > .05: S.append((W[(k + len(S)) % 5][:int(.5 * SR)] * np.exp(-np.arange(min(len(W[(k + len(S)) % 5]), int(.5 * SR))) / SR * 6), v, t)); t += d; d *= .80; v *= .80
-    return mix(*S)
-save('wcrash0', crash('boxes knocked over 1', 'body fall with lots of bass 5', 'metal hit floor large 5', 0), -15.5, .5); save('wcrash1', crash('boxes knocked over 5', 'body fall with lots of bass 4', 'metal hit floor large 2', 2), -15.5, .5)
-# he goes over you; a failed heave and the last thud before he rolls; the straps and chain when he is struck
-for i in range(3): save(f'wthud{i}', mix((W[i + 1], 1, 0), (cut(slow(hit(load(f'boxes knocked over {i + 2}')), .7), 60, 1800), .5, 0), (cut(slow(load('body fall with lots of bass 4'), 2), 40, 160), .5, 0))[:int(.95 * SR)], -17, .5)
-for i, k in enumerate([(2, .25), (5, .5), (3, 1.4)]): save(f'wchain{i}', cut(slow(load(f'chain {k[0]}', k[1], .9), .78), 180, 3400), -27, .3)
-p = 'game/snd/list.json'; J = json.load(open(p)); J.update(wroll=1, wgrind=1, wcreak=3, wcrash=2, wthud=3, wchain=3); open(p, 'w').write(json.dumps(J))
+L = 7.2
+# Three voices to choose from. Each has: bed (a loop, his weight moving), stud (one knock of the tread; the game times them to the turning
+# wheel), dig (before the charge), crash, thud, strain (getting up), hit (struck by a blade)
+n = int((L + .6) * SR)
+def loop(name, x, db): x = ring(cut(x[:n], 38), L); write(name, x / np.sqrt(np.mean(x * x)) * 10 ** (db / 20))
+def short(x, d): x = x[:int(d * SR)].copy(); k = int(d * SR * .6); x[-k:] *= np.cos(np.linspace(0, np.pi / 2, min(k, len(x)))) ** 2 if len(x) >= k else 1; return x
+def part(n, a, l, r=1, lo=None, hi=None, up=.04): x = cut(slow(load(n, a, l), r), lo, hi); k = int(up * SR); x[:k] *= np.linspace(0, 1, k); return x
+def rocking(P, t, d, v, q=.8): # a heavy ring settling: knocks that hurry as they fade
+    o = [];
+    while d > .045: o.append((short(P[len(o) % len(P)], .22), v, t)); t += d; d *= q; v *= q
+    return o
+H = lambda n, r=1, lo=None, hi=None: cut(slow(hit(load(n)), r), lo, hi)
+# a: iron. Hatches, canisters, sheet and bar
+loop('wabed0', unit(bed(['metal dragged on floor 13', 'metal dragged on floor 14', 'metal dragged on floor 7'], .8, L, 260, 4200)[:n]) * .55 + unit(bed(['big shelves rotated 10', 'big shelves rotated 12'], 1, L, 45, 500)[:n]), -27)
+for i, (a, b) in enumerate([(4, 3), (6, 10), (7, 12), (4, 19), (6, 24), (7, 31)]): save(f'wastud{i}', short(mix((H(f'metal hit {a}', .9 + i * .03, 90, 3800), .7, 0), (H(f'rock {b}', 1, 90, 5000), .8, 0)), .17), -25, .08)
+P = [H(f'gas canister dropped {i}', .95, 60, 5000) for i in (1, 2, 5, 6)]
+for i, (a, b) in enumerate([(3, 1), (1, 2)]): save(f'wacrash{i}', mix((H(f'metal hatch {a}', .92, 40, 6500), 1, 0), (H('impact-deep-hard'), .75, 0), (H(f'body hits metal {5 + 5 * i}', 1, 80, 5000), .35, .01), (H('chain 7', 1, 200, 7000), .14, .06), *rocking(P, .46, .26, .34)), -17, .5)
+for i, b in enumerate((1, 2, 5)): save(f'wathud{i}', short(mix((P[i], .8, 0), (H('impact-heavy-hard'), .8, 0)), .5), -19)
+for i, (o, a, l) in enumerate([(3, .5, 1.6), (4, 1.0, .75), (9, 1.1, .8)]): save(f'wastrain{i}', part(f'rusty oven {o}', a, l, .92, 140, 6000, .1), -25)
+for i in range(3): save(f'wahit{i}', short(mix((H(f'metal hit {(4, 6, 7)[i]}', 1.1, 150, 6000), .8, 0), (H(f'chain {(2, 5, 9)[i]}', 1, 250, 8000), .5, .02)), .4), -25)
+save('wadig0', part('metal dragged on floor 10', .25, 1.0, .9, 200, 6000, .3), -24)
+# b: oak on stone. Logs, crates, stones; hardly any iron
+loop('wbbed0', unit(bed(['big shelves rotated 5', 'big shelves rotated 7', 'big shelves rotated 9'], 1, L, 50, 1400)[:n]) + unit(bed(['wood scrape 3', 'wood scrape 5'], .85, L, 200, 4000)[:n]) * .22, -26)
+W = [H(f'wood hitting ground {i}', .92, 50, 7000) for i in (7, 11, 13, 9, 10, 17)]
+for i in range(6): save(f'wbstud{i}', short(mix((W[i], .8, 0), (H(f'rock {(2, 10, 12, 16, 22, 28)[i]}', 1, 80, 6000), .55, .004)), .19), -25, .09)
+for i in range(2): save(f'wbcrash{i}', mix((H(f'boxes knocked over {(1, 5)[i]}', .9, 40, 6500), 1, 0), (H('impact-deep-hard'), .7, 0), (W[i + 1], .9, 0), (H(f'wood and metal cabinet closed {(4, 1)[i]}', .9, 45, 6000), .5, .08), *rocking(W[:4], .50, .28, .38)), -17, .5)
+for i in range(3): save(f'wbthud{i}', short(mix((W[i], 1, 0), (H('impact-heavy-hard'), .5, 0)), .6), -19)
+for i, (o, a, l) in enumerate([(1, 1.0, 1.8), (4, 2.3, .8), (3, 5.0, .8)]): save(f'wbstrain{i}', part(f'crate moved around {o}', a, l, .92, 90, 6500, .1), -24)
+for i in range(3): save(f'wbhit{i}', short(mix((H(f'wood hit {(4, 9, 13)[i]}', .8, 120, 6000), 1, 0), (H(f'chain {(2, 5, 9)[i]}', 1, 250, 8000), .22, .02)), .35), -25)
+save('wbdig0', part('wood scrape 5', 0, 1.1, .85, 120, 5000, .3), -24)
+# c: weight only. Low, dark and sparse: you feel him more than you hear him
+loop('wcbed0', bed(['big shelves rotated 10', 'big shelves rotated 11', 'big shelves rotated 12'], .95, L, 38, 230), -24)
+for i in range(3): save(f'wcstud{i}', short(H(('impact-medium-soft', 'impact-heavy-soft', 'impact-medium-firm')[i], 1, None, 1500), .22), -26, .1)
+for i in range(2): save(f'wccrash{i}', mix((H(('cinematic-slam-big', 'cinematic-drum-big')[i]), 1, 0), (H(f'suitcase dropped to floor {(2, 6)[i]}', 1, 40, 3000), .7, 0), (H('chain 7', 1, 200, 5000), .10, .10)), -16, .5)
+for i in range(3): save(f'wcthud{i}', short(H(('impact-deep-firm', 'impact-heavy-firm', 'impact-deep-soft')[i]), .6), -19)
+for i, (o, a, l) in enumerate([(3, .2, 1.8), (2, .3, .9), (5, .3, .9)]): save(f'wcstrain{i}', part(f'chain {o}', a, l, .95, 150, 5000, .1), -29)
+for i in range(3): save(f'wchit{i}', short(H(f'chain {(2, 5, 9)[i]}', 1, 250, 7000), .4), -28)
+save('wcdig0', part('bass-rumble-short', 0, 1.4, 1, 30, 400, .4), -20)
+p = 'game/snd/list.json'; J = json.load(open(p)); [J.pop(k, None) for k in ('wroll', 'wgrind', 'wcreak', 'wthud', 'wchain')]; J.pop('wcrash', None)
+for v in 'abc': J.update({f'w{v}bed': 1, f'w{v}stud': 3 if v == 'c' else 6, f'w{v}crash': 2, f'w{v}thud': 3, f'w{v}strain': 3, f'w{v}hit': 3, f'w{v}dig': 1})
+open(p, 'w').write(json.dumps(J))
