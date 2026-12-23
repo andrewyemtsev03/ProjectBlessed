@@ -30,6 +30,20 @@ with sync_playwright() as p:
     page.reload()
     enter()
     assert page.evaluate('G.game.gear.primary') == 'railgun'
+    # The design collection uses the same mesh format, without unlocking unfinished attacks.
+    assert page.evaluate('''async () => {
+      const {studies, study}=await import('/js/items/designs.js');
+      const {weapons,relics}=await import('/js/items/equipment.js');
+      const seen=new Set();
+      for(const {id} of studies){
+        const g=study(id), {position,alloy,normal}=g.attributes;
+        if(weapons[id] || relics[id] || seen.has(g) || g!==study(id)) return false;
+        if(!position.count || position.count%3 || position.count!==alloy.count || alloy.itemSize!==4) return false;
+        if([position,alloy,normal].some(a=>!a.array.every(Number.isFinite))) return false;
+        seen.add(g);
+      }
+      return seen.size===10;
+    }''')
     # Fire using the game's input binding. Keep two targets in line with a wall behind them.
     page.evaluate("""() => {
       const g = G.game; window.fixedRoll = .5; window.run = n => { while(n--) G.step(1/60); };

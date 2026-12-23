@@ -5,7 +5,7 @@ import * as THREE from 'three';
 const gold = 0xd59745, brass = 0x81502c, pale = 0xffdc89, steel = 0xb9ccd6, iron = 0x454254, black = 0x221921;
 const sun = 0xffac2c, blood = 0xff2532, moon = 0x9ebeff, bone = 0xe1c195;
 const meshes = new Map();
-export function forge(id) {
+export function forge(id, pattern) {
   if (meshes.has(id)) return meshes.get(id);
   const pos = [], alloy = [], tau = Math.PI * 2;
   function face(a, b, c, color, light = 0) {
@@ -242,7 +242,8 @@ export function forge(id) {
       arc(0,0,67,9,gold,s*50);
     }
     stone(0,0,27,52,58,moon);
-  } else throw new Error('Unknown item form '+id);
+  } else if (pattern) pattern({ face, join, edge, turn, stone, arc, star, grip });
+  else throw new Error('Unknown item form '+id);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   g.setAttribute('alloy',new THREE.Float32BufferAttribute(alloy,4));

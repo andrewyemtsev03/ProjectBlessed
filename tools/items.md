@@ -2,6 +2,10 @@
 
 A weapon keeps its own model, finish and attack across worlds. Origin tells you where it came from. There is no destination argument to the model builder or weapon selection. A future first-person controller should attach the same mesh to the new hand rig and translate camera input to an aim direction. Bloodletter still swings, and Blue Shift still fires.
 
+## Inspecting the second collection
+
+Serve the repository root with `python -m http.server 8124` and open [the Armoury](http://localhost:8124/tools/arsenal.html). Choose any weapon to rotate or zoom. Shift-drag pans the view. The ten designs live in `game/js/items/designs.js` and use the same mesh format and shader as the first collection. Only the viewer loads them. They have no equipped pose, attacks, stats or save entries yet.
+
 ## Playing in Bell Square
 
 Press **I** or click **Items** while free to move. All weapons are available to try in this prototype, including those from worlds whose maps and loot tables do not exist yet. Choose an icon, drag to inspect the model and press **Equip weapon**. Close with I or Escape. Aim with the mouse and use left click or J. With click-to-move enabled, hold Shift to shoot at empty ground. Touch uses the closest target. The right hand holds the weapon and the left still channels spells.
