@@ -53,7 +53,7 @@ function place(f,v){
 
 // Commit the launch direction once. A sweep uses the tangent at each enemy.
 export function launch(g,f,shotX,shotZ){
-  if(!f.dead || f.corpse)return;
+  if(!f.dead || f.corpse || f.door)return; // a door falls over, it does not fly
   const {shot,combo}=g.gear.weapon,w=g.sw;
   let x=shotX,z=shotZ,speed,lift;
   if(shot){
