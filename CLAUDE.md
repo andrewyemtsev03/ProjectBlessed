@@ -1,0 +1,40 @@
+# Project Blessed
+
+Dark fantasy action RPG in the browser (three.js, no build step). Painted isometric town, 3D characters drawn through the same camera.
+
+- `game/` is the game. Open it through any static server: `cd game && python3 -m http.server 8123`, then http://127.0.0.1:8123
+- `tools/` is how the art was made and how the game is tested. Nothing in `game/` depends on it.
+
+## Several agents work here at the same time
+
+1. Never commit to `main` directly. Make your own branch from the newest `main` (`git fetch && git checkout -b <topic> origin/main`).
+2. Stay in the files of your own topic. If you must touch a shared file, change as few lines as you can and say so in the commit.
+3. Commit small and often. Before you ask to merge: `git fetch && git merge origin/main`, fix conflicts, run the tests, then open a pull request.
+4. Only the owner of the `open-world` topic publishes the live game, always from `main`. Everyone else hands over a branch.
+5. Do not reformat files. Lines are long on purpose, and reformatting makes every merge a conflict.
+
+| Topic | Files |
+|---|---|
+| World, painting, camera (`open-world`) | `js/scene.js` `js/town.js` `js/style.js` `art/` `tools/world/` |
+| Fighting and rules | `js/game.js` |
+| Hero | `js/hero.js` `hero/` |
+| Enemies | `js/bell.js` `bell/`, `js/hound.js` `hound/` |
+| Spells | `js/spells.js` |
+| Skill tree | `js/tree.js` `js/glass.js` `js/passives.js` `tree/` |
+| Sound | `js/audio.js` `snd/` |
+| Menus and HUD | `js/ui.js` `js/cards.js` `index.html` |
+
+## What the owner wants
+
+- The game is not about candles. Normal health bar. Three elements: Bless, Chaos, Fate.
+- Sounds are never musical. The Bellwraith only sounds like a bell and metal. Rain level is right as it is.
+- Look: grim painted occult noir, rain, night, warm lantern light. Never cartoony.
+- Worlds are crafted by hand, not procedurally generated.
+
+## Branches to know
+
+- `seamless-first-person` (tag `seamless-transition`): walking out of the West Gate turns the painted camera into first person with no cut. Finished and working, taken out of the game for now. Its code is `js/eyes.js`, `js/wild.js`, `js/land.js` and the `wild/` folder.
+
+## Tests
+
+`tools/tests/uitest.py`, `start.py` and `treetest.py` run against port 8123 with Playwright and Chrome. `?`-free test handle: set `window.__test = {scale:.5}` before the page loads and use `window.G`.

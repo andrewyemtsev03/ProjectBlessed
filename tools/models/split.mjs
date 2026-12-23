@@ -1,0 +1,13 @@
+import {NodeIO} from '@gltf-transform/core';import {prune} from '@gltf-transform/functions';import sharp from 'sharp';
+const io=new NodeIO(),d=await io.read('glb/hero_light.glb'),p=d.getRoot().listMeshes()[0].listPrimitives()[0],P=p.getAttribute('POSITION').getArray(),U=p.getAttribute('TEXCOORD_0').getArray(),I=p.getIndices().getArray(),T=I.length/3;
+const {data,info}=await sharp(p.getMaterial().getBaseColorTexture().getImage()).removeAlpha().blur(3).raw().toBuffer({resolveWithObject:true});
+const px=(u,v)=>{const x=Math.min(info.width-1,Math.max(0,u*info.width|0)),y=Math.min(info.height-1,Math.max(0,v*info.height|0)),o=(y*info.width+x)*3;return [data[o],data[o+1],data[o+2]]};
+const key=new Map(),W=new Uint32Array(P.length/3);for(let i=0;i<W.length;i++){const k=[0,1,2].map(a=>Math.round(P[i*3+a]*2e4)).join();if(!key.has(k))key.set(k,i);W[i]=key.get(k)}
+const edge=new Map(),N=Array.from({length:T},()=>[]);for(let t=0;t<T;t++)for(let e=0;e<3;e++){const a=W[I[t*3+e]],b=W[I[t*3+(e+1)%3]],k=a<b?a+'_'+b:b+'_'+a;if(edge.has(k)){const o=edge.get(k);N[t].push(o);N[o].push(t)}else edge.set(k,t)}
+let L=new Float32Array(T);for(let t=0;t<T;t++){const c=[0,1,2].map(k=>I[t*3+k]),u=c.reduce((s,i)=>s+U[i*2],0)/3,v=c.reduce((s,i)=>s+U[i*2+1],0)/3,y=c.reduce((s,i)=>s+P[i*3+1],0)/3;const [r,g]=px(u,v);const q=r/(g+1);L[t]=y>.50?0:(q>2.3&&r>52?1:q>1.9&&r>40?.62:0)}
+for(let n=0;n<14;n++){const M=L.slice();for(let t=0;t<T;t++){let s=L[t]*2,w=2;for(const o of N[t]){s+=L[o];w++}M[t]=s/w}L=M}
+let S=Uint8Array.from(L,v=>v>.5?1:0);
+const comps=v=>{const C=new Int32Array(T).fill(-1),z=[];for(let t=0;t<T;t++)if(S[t]===v&&C[t]<0){const st=[t];C[t]=z.length;let n=0;while(st.length){const q=st.pop();n++;for(const o of N[q])if(S[o]===v&&C[o]<0){C[o]=z.length;st.push(o)}}z.push(n)}return [C,z]};
+let [C,z]=comps(1);console.log('cloak parts',[...z].sort((a,b)=>b-a).slice(0,8));for(let t=0;t<T;t++)if(S[t]&&z[C[t]]<700)S[t]=0;[C,z]=comps(0);console.log('body parts',[...z].sort((a,b)=>b-a).slice(0,12));for(let t=0;t<T;t++)if(!S[t]&&z[C[t]]<60)S[t]=1;
+for(const [v,o] of [[0,'glb/body.glb'],[1,'glb/cloak.glb']]){const e=await io.read('glb/hero_light.glb'),q=e.getRoot().listMeshes()[0].listPrimitives()[0],K=[],R=new Map();for(let t=0;t<T;t++)if(S[t]===v)for(let k=0;k<3;k++){const i=I[t*3+k];if(!R.has(i))R.set(i,R.size);K.push(R.get(i))}
+for(const s of q.listSemantics()){const a=q.getAttribute(s),A=a.getArray(),n=a.getElementSize(),B=new A.constructor(R.size*n);for(const [i,j] of R)for(let c=0;c<n;c++)B[j*n+c]=A[i*n+c];a.setArray(B)}q.getIndices().setArray(new Uint32Array(K));await io.write(o,e);console.log(o,K.length/3)}

@@ -1,0 +1,18 @@
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);L=[]
+        async def page(w,h,**k):
+            c=await b.new_context(viewport={'width':w,'height':h},**k);pg=await c.new_page();pg.on('pageerror',lambda e:L.append(str(e)[:300]));await pg.add_init_script('window.__test={scale:1,samples:0}');await pg.goto('http://127.0.0.1:8123/index.html');await pg.wait_for_function('window.READY===true',timeout=120000);await pg.evaluate("G.enter();G.live(9);window.run=n=>{for(let i=0;i<n;i++)G.step(1/60)};run(20)");return pg
+        st='()=>[G.game.spell,G.game.paused?"PAUSED":"",G.game.state,"mana",Math.round(G.game.mana),"hp",Math.round(G.game.hp)].join(" ")'
+        pg=await page(1280,720);await pg.mouse.click(700,400,button='right');await pg.evaluate('run(5)');print('right click before learning:',await pg.evaluate(st))
+        await pg.evaluate("{const f=G.game.foes[0];f.home=[3,8,-1];f.reset();f.hp=1;G.game.hp=70;G.game.pos.set(1.6,0,8.6);G.input.queue('slash');run(60);G.draw()}");await pg.screenshot(path='shots/hud0.jpg',type='jpeg',quality=88);await pg.evaluate('run(110)');print('after the kill:',await pg.evaluate(st));await pg.evaluate('G.draw()');await pg.wait_for_timeout(1900);await pg.mouse.move(640,330);await pg.wait_for_timeout(350);await pg.screenshot(path='shots/cards1.jpg',type='jpeg',quality=90)
+        await pg.keyboard.press('2');await pg.wait_for_timeout(1000);print('key 2:',await pg.evaluate(st))
+        await pg.evaluate("{const f=G.game.foes[0];f.home=[6,7,-1];f.reset();run(3)}");await pg.mouse.move(850,330);await pg.mouse.down(button='right');await pg.evaluate('run(50);G.draw()');print('right held:',await pg.evaluate(st));await pg.wait_for_timeout(150);await pg.screenshot(path='shots/hud1.jpg',type='jpeg',quality=88)
+        await pg.mouse.down();await pg.evaluate('run(10)');print('+ left pressed:',await pg.evaluate(st));await pg.mouse.up();await pg.evaluate('run(3)');print('left let go:',await pg.evaluate(st));await pg.mouse.up(button='right');await pg.evaluate('run(3)');print('right let go:',await pg.evaluate(st))
+        await pg.click('#b-help');await pg.wait_for_timeout(100);await pg.click('#b-spell');await pg.wait_for_timeout(1500);await pg.keyboard.press('ArrowRight');await pg.keyboard.press('Enter');await pg.wait_for_timeout(1000);print('changed:',await pg.evaluate(st));await pg.keyboard.down('e');await pg.evaluate('run(40);G.draw()');print('E held:',await pg.evaluate(st));await pg.wait_for_timeout(150);await pg.screenshot(path='shots/hud2.jpg',type='jpeg',quality=88);await pg.keyboard.up('e');await pg.evaluate('run(3)');print('E up:',await pg.evaluate(st))
+        q=await page(390,800,has_touch=True,is_mobile=True);await q.evaluate("G.game.level=2;G.game.onLevel();G.draw()");await q.wait_for_timeout(1700);await q.screenshot(path='shots/cards_m.jpg',type='jpeg',quality=88);await q.tap('.card[data-k=fate]');await q.wait_for_timeout(1000)
+        bx=await q.locator('#s-spell i').bounding_box();c=await q.context.new_cdp_session(q);P=[{'x':bx['x']+20,'y':bx['y']+20}];await c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':P});await q.evaluate('run(45);G.draw()');print('touch held:',await q.evaluate(st));await q.wait_for_timeout(150);await q.screenshot(path='shots/hud_m.jpg',type='jpeg',quality=88);await c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});await q.evaluate('run(5)');print('touch up:',await q.evaluate(st))
+        print('errors',L);await b.close()
+asyncio.run(main())

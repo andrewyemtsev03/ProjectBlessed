@@ -1,0 +1,187 @@
+# cluster|shape|small stats|Notable:icon:stats;...
+@bless
+Open Hands|cup|he hp he hp|Open Palm:glowing-hands:he20 hp20
+First Light|trident|bd bs bd ed|Small Mercy:sun-radiations:bd25 bs15
+Warm Bread|heart|hp he hr|Daily Bread:bread:hp25 hr1;Crumbs for Crows:crow-dive:lk8 he10
+Halo Work|halo|bd ed bd br|Gold Leaf:spiked-halo:bd30 br10
+Pale Shield|shield|wd wd wr|Thin Gold:bordered-shield:wd25 wr20
+Answered Prayer|cross|bs bh bs bh|Heard at Last:holy-symbol:bs25 bh20;Amen:hand-of-god:bh40
+Morning Mass|quatrefoil|mr mp mr|Long Hymn:bookmarklet:mr30 mp15
+Mended Wings|wings|wd he wd|Borrowed Feathers:feathered-wing:wd30 ms4;Soft Landing:two-feathers:wd20 kn25
+Oath of Oil|bell|bu vb bu|Anointed:drop:bu40 vb15
+Sun Wheel|wheel|bd ed bd bd|Noon:striped-sun:bd45 mc6;High Noon:barbed-sun:ed25 br15
+The Kind Blade|sword|vb sd vb|Mercy Stroke:shining-sword:vb40 lh2
+Deep Well|cup|mp mr mp wi|Holy Water:holy-water:mp40 mr20
+Healer's Hands|hand|he bh he|Laying On:hand-bandage:he35 bh25;Closed Wound:arm-bandage:hr2 he15
+White Stone|arch|wd dr wd|Altar Slab:stone-block:wd45 dr3
+Ring of Saints|crown|bs bu bs bu|Seven Saints:laurel-crown:bs30 bu30;The Eighth:queen-crown:vb25 bh30
+Dawn Watch|eye|br bd br|Far Lamp:lighthouse:br30 bd25
+Bright Blood|heart|hpp he hpp|Clean Blood:heart-wings:hpp8 he15;Full Cup:holy-grail:hp40
+Choir|scales|ed mr ed mp|One Voice:sonic-lightning:ed30 mr25;Second Voice:sound-waves:mp30 cw20
+Book of Names|key|bh lh bh|Your Name Inside:open-book:lh4 bh35
+Gold Vein|snake|vb bd vb bd|Gilded Edge:two-coins:vb45 cc25
+Relic Bones|skull|wd wr wd|Saint's Finger:bone-knife:wd40 wr40;Saint's Jaw:jawbone:wd30 th20
+Pilgrim Road|spiral|ms hr ms he|Forty Days:boot-prints:ms8 hr2
+Cathedral Glass|diamond|wd ed wd|Rose Window:kaleidoscope-pearls:wd40 ed30;Lead and Light:crystal-shine:wd25 bd40
+Burning Bush|leaf|bd bs bd|It Does Not Burn:burning-tree:bd70 bs20
+Last Rites|coffin|lk he lk vb|Peace Be With You:grave-flowers:lk20 he20;And With You:tombstone:lk12 vb40
+The Great Sun|greatsun|bd ed bd bs bd br|Heaven's Gate:heaven-gate:bd60 br20;Seven Trumpets:trumpet:ed45 bs30;The Seventh Day:sun-priest:hr4 he40
+*Empty Vessel|jeweled-chalice|vessel|Your maximum life is 1.|You gain ward equal to the life you gave up, and half as much again.|Chaos drains your ward instead.
+*Judgement|gavel|judge|Hitting a blessed enemy deals three times the damage and uses up the blessing.|You no longer heal from blessed enemies.
+*The Long Light|laser-burst|pierce|Your beam passes through every enemy and deals 40% more damage.|Blessing an enemy takes twice as long.
+*Overflowing Cup|pouring-chalice|overflow|Healing beyond full life becomes ward, up to your maximum life.|Your ward no longer comes back on its own.
+@fate
+Thin Thread|snake|fd mp fd|Silk:sewing-string:fd15 mp15
+Counting Hours|hourglass|mr fd mr|Slow Sand:hourglass:mr25 fd12
+Weaver's Knot|chain|fd fr fd|Tight Knot:knot:fd20 fr10
+Reading Palms|hand|cc wi cc|Life Line:hand:cc30 hp20;Head Line:brain:mp25 cc20
+Spider's Patience|spider|fd fr fd fr|Eight Legs:spider-web:fd25 fr20;The Ninth:spider-alt:cu3
+Silver Moon|moon|wd mp wd|Half Moon:moon:wd30 mr15
+Clockwork|wheel|sa mr sa mr|Escapement:gears:sa7 rc10;Mainspring:clockwork:mr35 sa4
+Known Ending|coffin|lo cu lo|Read the Last Page:death-note:lo40 cu2;Foregone:death-zone:lo25 fd20
+Needlework|trident|cd fd cd|Needle's Eye:sewing-needle:cd35 cc15
+Even Scales|scales|ed ad ed|Balance Due:weight-scale:ed25 ad10;Heavy Side:scales:ad18
+Cold Star|star|mp mr mp mc|North Star:polar-star:mp45 mc6
+The Loom|arch|fd fd ed fd|Warp and Weft:rolled-cloth:fd35 mc5
+Tide Table|spiral|mr cw mr|Undertow:big-wave:mr40 cw25
+Bound Hands|chain|fr fd fr|Fourth Thread:andromeda-chain:ft1 fr10
+Quiet Clock|hourglass|xp mr xp|Early Riser:alarm-clock:xp15 ms4;Late Hour:clock-tower:xp10 mp30
+Marked Cards|diamond|cc cd cc|High Card:card-ace-spades:cc45;Low Card:card-joker:cd45
+Black Ledger|key|lo ad lo|What You Owe:book-cover:lo50 ad10
+Foresight|eye|ev cc ev|I Saw This:third-eye:ev7;And This:all-seeing-eye:ev4 cc30
+Raven's Message|wings|fr ms fr|Bad News:raven:fr30 fd20;Fast News:feather:ms8 mr15
+Cut Cord|scythe|cu lo cu|Reaper's Due:scythe:cu5 lo30
+Silver Skin|shield|wd wr wd wr|Mirror:mirror-mirror:wd55 th15;Quicksilver:metal-scales:wr60
+Old Queen|crown|ed mp ed|Her Number:queen-crown:ed35 mp25;Her Answer:crown-of-thorns:mc10 ed20
+Third Sister|quatrefoil|fd cu fd|The Shears:scissors:fd30 cu3
+Graveyard Shift|skull|mh lk mh|Night Work:night-sleep:mh3 mr20;Paid Double:coins:lk12 xp10
+Falling Star|star|ed cd ed|Make a Wish:falling-star:ed45 cd30
+The Great Wheel|greatwheel|fd fr fd mp fd mc|It Turns:cartwheel:fd50;It Has Always Turned:time-trap:cu5 fd20;It Will Turn Again:infinity:mr60 mp50
+*One Thread|yarn|onethread|Fate binds only one enemy.|Its doom gathers 80% faster.
+*Borrowed Time|stopwatch|borrowed|When a hit would kill you, you stay at 1 life and cannot be hurt for 2 seconds. This can happen once a minute.|Your maximum mana is halved.
+*Paid in Silver|crown-coin|silver|Half of all damage you take is paid from mana before life.|Mana comes back 30% slower.
+*No Such Thing as Luck|perspective-dice-six|noluck|You deal 40% more damage with everything.|You can never land a critical hit.
+@shadow
+Soft Boots|leaf|ms qt ms|Felt Soles:boots:ms6 qt15
+Sharp Eye|eye|cc gr cc|Soft Spot:eye-target:cc30 cd15
+Tumbler|wheel|rc rd rc|Back on Your Feet:acrobatic:rc20;Long Roll:rolling-energy:rd20
+Cat's Whisker|fang|ev ms ev|Not Today:cat:ev5 ms4
+Hidden Knife|sword|cd cc cd|Between the Ribs:cloak-dagger:cd40 op15
+Wet Cobbles|snake|ms rc ms|Rain Runner:heavy-rain:ms9
+Held Tongue|moon|qt hs qt|Hush:silenced:qt30 hs25
+Running Start|trident|rl ms rl|From the Roll:run:rl35 rc10
+Alley Cat|quatrefoil|ev rc ev|Nine Lives:cat:ev6 rc12;Tenth Life:sitting-dog:hp30 ev3
+Rat King|crown|sa ms sa|Quick Little Hands:rat:sa8 ms4;Tails Tied:plague-doctor-profile:sa5 cc25
+Crow's Eye|wings|cc cd cc|Pick It Clean:crow-dive:cc35 cd30;Shiny Things:crystal-eye:lh2 cc20
+Shallow Grave|coffin|hs qt hs|Up from Under:hasty-grave:hs60;Buried Alive:shadow-grasp:qt25 hs20
+Smoke|spiral|ev qt ev|Where Did He Go:smoke-bomb:ev8 qt15
+Rope Trick|chain|rd rc rd|Over the Wall:rope-coil:rd35 rc15
+Black Cloak|arch|ev rl ev|Folded Night:cloak:ev7 rl20
+Bad Dog|fang|hs cc hs|Do Not Wake It:hound:hs50 qt20;Throw a Stone:stone-pile:qt35
+Thief's Lamp|key|sa cd sa cd|Lockpick:lock-picking:sa6 cd35
+Slip Knot|diamond|rl cc rl|Loose End:rope-dart:rl45;Tight End:gibbet:rl25 cd35
+Cold Trail|spider|ms qt ms qt|No Footprints:footprint:ms10 qt20;No Shadow:two-shadows:ev6 ms5
+Paper Mask|skull|ev hp ev|Another Face:duality-mask:ev6 hp30;No Face:domino-mask:qt25 ev5
+Moth Wings|wings|rd ms rd|Dust Off:butterfly:rd30 ms6;Drawn to It:moon-bats:cc40
+Long Night|moon|hs cd hs|Midnight:evil-moon:hs55 cd30
+Quicksand|hourglass|rc sa rc|No Waiting:sands-of-time:rc35;Now:quick-slash:sa10
+Needle Rain|star|cc sa cc|Thousand Cuts:triple-needle:cc30 sa8
+Poisoned Well|cup|lo cd lo|Bitter Drink:poison-bottle:lo45 cd30
+The Great Raven|greateye|cc cd cc ms cc ev|What the Raven Saw:raven:cc70;What the Raven Took:bird-claw:cd80;Where the Raven Went:wing-cloak:ms12 ev8
+*Held Breath|ninja-heroic-stance|silent|Your steps, rolls and swings make no sound at all.|You deal 20% less damage.
+*Ghost Step|floating-ghost|ghost|You can roll twice before you have to wait.|Your maximum life is 30% lower.
+*From the Dark|hidden|dark|Hits on enemies that are asleep, lost or stunned always crit, for twice the critical damage.|You cannot crit against anyone else.
+*Never Still|run|restless|You deal 50% more damage while you have rolled in the last 3 seconds.|You deal 25% less damage the rest of the time.
+@blade
+Honed Edge|sword|sd sd sa|Whetstone:sharp-axe:sd25 cc10
+Strong Arm|trident|sd mi sd|Shoulder Behind It:biceps:sd20 sg25
+Two Ways to Cut|scales|bk sd bk|And Back Again:crossed-swords:bk40;There:sword-clash:sd22
+Red Rain|cup|lh ls lh|Drink Deep:blood:ls2 lh1
+Fast Hands|star|sa sa mi sa|No Wasted Motion:sword-spin:sa9
+Long Reach|scythe|rg sd rg|Arm's Length:pointy-sword:rg15 sd15
+Butcher's Row|fang|lo sd lo|Clean Cut:meat-cleaver:lo40;Scraps:meat:lk12 lh1
+Anvil Song|arch|sd sg sd|Hammered Flat:anvil-impact:sd30 sg30
+Old Scars|heart|fh hp fh|Reminded:pierced-heart:fh45;Hard Lesson:broken-heart:fh20 hp30
+Executioner|coffin|lo cd lo|Block and Basket:guillotine:lo45 cd25;One Clean Blow:executioner-hood:lo20 cc30
+Hot Iron|quatrefoil|sd ad sd|From the Forge:flaming-trident:sd35 ad8
+Pendulum|bell|bk sa bk|Swing Back:pendulum-swing:bk45 sa5
+War Drum|wheel|sa fk sa|Keep the Beat:drum:sa8 fk20;Louder:drum-kit:fk50
+Twin Teeth|fang|dbl sd dbl|Bites Twice:crossed-sabres:dbl8;And Again:saber-slash:dbl5 sa5
+Giant Slayer|crown|fu sd fu|Bigger They Are:giant:fu55;Harder They Fall:falling:sg50 sd20
+Broken Sword|key|cd sd cd|Shard:shattered-sword:cd45 dbl4
+Funeral Feast|diamond|fk lk fk|Next Guest:bloody-sword:fk45 ms5;Last Guest:dripping-sword:lk18 fk20
+Weight of Steel|shield|sg sd sg|It Lands Hard:warhammer:sg60 sd20;It Lands Harder:thor-hammer:op50
+Knife Grinder|spiral|cc sd cc|Sparks:stone-wheel:cc40 sd25
+Open Guard|eye|op cc op|There It Is:pierced-body:op60
+Bone Saw|snake|sd lo sd|Through and Through:hand-saw:sd40 rg8
+Scarecrow's Field|cross|sd rg sd|Harvest:scarecrow:rg18 sd25;Winter Wheat:wheat:sd25 hp35
+Blood Oath|skull|ls hpp ls|Signed in Red:quill-ink:ls3;Kept in Red:chained-heart:hpp8 ls1
+Blade Storm|star|sa bk sa|No One Left Standing:spinning-blades:sa10 bk30
+Iron Lung|arch|sd hr sd|Second Wind:lungs:hr3 sd25
+The Great Sword|greatsword|sd sa sd rg sd cd|Heavier than Grief:broadsword:sd80;Lighter than Air:winged-sword:sa16;Longer than the Night:relic-blade:rg25 dbl6
+*One Cut|sword-slice|onecut|Every swing deals twice the damage.|You swing 35% slower.
+*Pendulum's Vow|sword-brandish|pendulum|Your second swing, the one that comes back, always crits.|Your first swing never does.
+*Duel|sabers-choc|duel|You deal 50% more damage while only one enemy is within 9 metres.|You deal 30% less when there are more.
+*Severed Hand|severed-hand|severed|You deal 50% more sword damage.|You cannot use any element.
+@stone
+Thick Skin|shield|hp dr hp|Callus:layered-armor:hp30 dr2
+Full Belly|heart|hp hr hp|Second Helping:meat:hp35 hr1
+Heavy Coat|arch|dr hp dr|Buttoned Up:leather-armor:dr4 kn20
+Closed Door|key|bl dr bl|Barred:closed-doors:bl6;Bolted:locked-door:dr5
+Nail Bed|star|th hp th|Do Not Touch:spiked-armor:th25
+Deep Roots|leaf|hr hpp hr|Older than the Town:tree-roots:hr2 hpp5
+Town Wall|tower|dr bl dr|Gatehouse:medieval-gate:dr4 bl4;Watchman:guarded-tower:bl8
+Mason's Mark|diamond|hp mi hp|Cornerstone:stone-block:hp50;Keystone Arch:stone-bridge:dr4 hp20
+Buried Bell|bell|kn hp kn|Still Ringing:ringing-bell:kn50 hp30
+Grave Dirt|coffin|hpp dr hpp|Six Feet:tombstone:hpp9;Seven Feet:grave-flowers:hpp5 dr3
+Iron Hat|crown|dr kn dr|Hard Head:visored-helm:dr5 kn30;Harder Head:crested-helmet:hp45
+Turned Blade|sword|bl sd bl|Answer:sword-break:bl6 fh25
+Ox Heart|heart|hpp hp hpp|Beats Twice:heart-beats:hpp10;Beats Once:anatomy:hr3 hp20
+Chain Shirt|chain|dr dr hp dr|Every Link:chain-mail:dr7
+Thorn Hedge|wheel|th dr th|Bleed for It:thorn-helix:th35;Hedge King:plant-roots:th20 dr4
+Mill Stone|spiral|sg hp sg|Grinds Slowly:stone-wheel:sg45 hp35
+Winter Stores|cup|lk hp lk|Salt and Smoke:barrel:lk18;Locked Cellar:wooden-crate:hp35 lk8
+Saint of Stone|cross|dr he dr|He Leans Closer:stone-bust:dr6 he20;He Listens:stone-throne:hr3 he15
+Gravel|quatrefoil|kn dr kn|Stand There:boot-stomp:kn60 dr4
+Shield Song|shield|bl wd bl|Ring It Like a Bell:bell-shield:bl9;Hum:shield-echoes:wd40 bl4
+Cold Hearth|moon|hr hp hr|Banked Coals:campfire:hr4;Ash Bed:fire-bowl:hp50
+Bear Trap|fang|th op th|Snap:wolf-trap:th40 op25
+Mountain|trident|hpp mi hpp|It Does Not Move:mountains:hpp12
+Oven Door|arch|ov hp ov|Baker's Friend:chicken-oven:ov60 hp30
+Skull Wall|skull|dr th dr|Ossuary:crowned-skull:dr6 th15;Familiar Faces:skull-shield:hpp7
+The Great Bell|greatbell|hp dr hp hpp hp bl|Cast in One Piece:church:hpp15;Rung by No One:ringing-bell:dr10;Heard by Everyone:temple-gate:bl12
+*Unbowed|stone-tower|unbowed|Hits never push you back or interrupt you.|Your roll takes twice as long to come back.
+*Statue|stone-bust|statue|You take 40% less damage while standing still.|You take 15% more while moving.
+*Crown of Nails|crown-of-thorns|nails|Your thorns deal four times the damage and strike everyone within 4 metres.|Your sword deals 30% less damage.
+*Fasting|bowl-of-rice|fasting|You have 80% more maximum life.|All healing on you is halved.
+@chaos
+Spilled Ink|cup|kd wi kd|Black Water:ink-swirl:kd25 kr8
+Loaded Dice|diamond|kw cc kw|Sixes:dice-six-faces-six:kw30;Ones:dice-six-faces-one:kc10
+Bad Blood|heart|kc hp kc|Thin Blood:drop:kc15 hp20
+Long Fingers|hand|kr kd kr|Further In:tentacle-strike:kr20;Deeper In:spiral-tentacle:kd30
+Bitten Tongue|fang|kl kd kl|Taste of Iron:bleeding-wound:kl2
+Wild Card|star|kw kx kw|Joker:card-joker:kw35 kx20
+Leaking Roof|snake|kd kr kd|Drip:dripping-goo:kd35 kr10
+Broken Mirror|spider|kx kd kx|Seven Years:cracked-glass:kx50;Eight Years:shattered-glass:kd30 kw15
+Open Vein|trident|kc kl kc|It Gives:bleeding-heart:kc18 kl1
+Black Mass|cross|kd ed kd|Said Backwards:evil-book:kd40;Sung Backwards:black-book:ed28
+Coin Toss|scales|cc kw cc|Heads:coins:cc40;Tails:two-coins:kw40
+Fever Dream|spiral|ad kw ad|Nothing Is Nailed Down:vortex:ad20 kw15
+Worm in the Apple|skull|lo kd lo|Rotten Inside:maggot:lo40 kd15;Core:shiny-apple:hp35 kl1
+Hungry Dark|moon|kl hp kl|Second Mouth:bestial-fangs:kl3
+Crooked Crown|crown|ad ed ad|King of Nothing:crown:ad18 cd20;Queen of Less:pschent-double-crown:ed30 kc8
+Spite|sword|fh ad fh|Eye for an Eye:bleeding-eye:fh50;Tooth for a Tooth:tooth:th30 fh20
+Three Black Cats|quatrefoil|cd kx cd|Crossed Your Path:cat:cd45 kx20
+Ink and Iron|chain|sd kd sd kd|Written on the Blade:rune-sword:sd30 kd30
+Locust Year|wheel|kr kw kr|Swarm:fly:kr25 kd20;Famine:swallow:kw45
+Drowned Bridge|arch|kd hpp kd|Hold Your Breath:drowning:hpp8 kd25
+Little Hells|coffin|kx kw kx|Knock Knock:daemon-skull:kx60;Come In:evil-hand:kw30 kx25
+Unwritten|eye|ad kd ad|Blank Page:book-aura:ad22
+Bone Dice|key|cc kx cc|Knucklebones:crossed-bones:cc35 kx35
+Stolen Breath|wings|ls kl ls|Yours Now:ghost:ls2 kl2;Mine Now:death-juice:lk16 kl1
+Devil's Hour|hourglass|sa kd sa|Three in the Morning:devil-mask:sa8 kd30;Almost Four:clockwork:kc12 sa4
+The Great Maw|greatmaw|kd kr kd kw kd kx|It Has No Bottom:black-hole-bolas:kd75;It Has No Name:kraken-tentacle:kw60 kr20;It Knows Yours:chewed-skull:kx90
+*Blood Price|bloody-stash|bloodprice|Every element costs life instead of mana and deals 40% more damage.|You can no longer use mana for them.
+*Bone Lottery|rolling-dices|lottery|Every hit you land deals anywhere from nothing to three times its damage.|You never know which.
+*Hollow Heart|broken-heart|hollow|A twentieth of all the damage you deal comes back as life.|Nothing else can heal you.
+*Open Wound|bleeding-wound|wound|You deal up to 90% more damage, the closer you are to death.|You cannot be healed above half your life.
