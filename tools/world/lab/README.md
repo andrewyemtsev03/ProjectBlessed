@@ -28,4 +28,6 @@ Rules that held in every test
 
 `game/js/lab/feel.js` is the running: stride, leap, and what the ground does under your feet.
 
-`land.py three` and `clean2.py` are the older, longer way (ink look). `finish.py` still takes the even large colours from `clean.png`, which they make.
+A new land needs one line in each of these: `T` in `lands.py` (what it is), `WHAT` and `MAT` in `land.py` (its materials), `NIGHT` in `land.py` (which night colour each flat ink colour gets), `CALM` in `finish.py` (which ink colours are open ground), `X` in `readland.py` (what can be walked on), and its own function in `config.py`.
+
+`land.py three`, `land.py four` and `clean2.py` are the older, longer way. Do not use them for new lands.

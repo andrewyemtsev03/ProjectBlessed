@@ -74,7 +74,7 @@ NIGHT={'wood':[((22,27,58),(27,38,58),30),((96,116,134),(72,82,90),30),((105,150
 def night0(n,t):
     s=cv2.resize(t,(r.W//8,r.H//8),interpolation=cv2.INTER_AREA);a=fit()(s).astype(np.float32);b=cv2.GaussianBlur(s.astype(np.float32),(0,0),.7)
     for q,o,e in NIGHT[n]:k=np.exp(-(np.linalg.norm(b-np.array(q,np.float32),axis=2)/(e*1.3))**4)[...,None];a=a*(1-k)+np.array(o,np.float32)*k
-    o=cv2.resize(np.clip(a,0,255).astype(np.uint8),(r.W,r.H),interpolation=cv2.INTER_LINEAR);cv2.imwrite(f'{W}/{n}/clean.png',o);return o
+    o=cv2.resize(np.clip(a,0,255).astype(np.uint8),(r.W,r.H),interpolation=cv2.INTER_LINEAR);k=known(1)>0;o[k]=r.base(1)[k];cv2.imwrite(f'{W}/{n}/clean.png',o);return o
 def night(n,known_=None): # the ink at full size in night colours: colours over wide areas as clean.png has them -> night.png, what the painter is shown
     t=cv2.imread(f'{W}/{n}/two.png');C=cv2.imread(f'{W}/{n}/clean.png');C=night0(n,t) if C is None else C;Hh,Ww=C.shape[:2];ft=fit();s=lambda i:cv2.resize(i,(Ww//8,Hh//8),interpolation=cv2.INTER_AREA);a=ft(s(t)).astype(np.float32);b=s(C).astype(np.float32);w=((a.max(2)>18)&(b.max(2)>16)).astype(np.float32);G=np.ones_like(a);bl=lambda i,q:cv2.GaussianBlur(i,(0,0),q)
     for q in(16,6):v=bl(w,q)[...,None];G*=1+(np.clip((bl(b*w[...,None],q)+2*v+.02)/(bl(a*G*w[...,None],q)+2*v+.02),.4,2.4)-1)*np.clip(v*4,0,1)

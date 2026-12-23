@@ -153,10 +153,12 @@ def wood():
         print('trees',len(out));return out
     def lab(F):
         a=at(F);f=lambda q:[[*a(u,v),r] for u,v,r in q]
-        return {'trees':trees(F),'foes':[[-4.6,-21.2,.5],[17.6,-22.6,-.9],[-24.5,1.2,1.4],[-46,80.7,1.6],[-52.5,74.5,1.4],[-44.6,56.6,1.1]]+f([(600,540,1.),(830,590,.3),(930,640,-.6),(560,720,-.8),(1180,470,.6),(230,560,1.1),(130,250,.4),(1080,700,.2)]),'hounds':[[-2,-5.6,-.7],[-34,73.5,1.6]]+f([(1030,560,.3),(420,640,1.4),(300,600,-.7),(700,760,2.),(620,920,1.),(1200,640,-.5),(60,160,.4)]),
+        return {'start':[-3.5,0,45.5],'trees':trees(F),'foes':[[-4.6,-21.2,.5],[17.6,-22.6,-.9],[-24.5,1.2,1.4],[-46,80.7,1.6],[-52.5,74.5,1.4],[-44.6,56.6,1.1]]+f([(600,540,1.),(830,590,.3),(930,640,-.6),(560,720,-.8),(1180,470,.6),(230,560,1.1),(130,250,.4),(1080,700,.2)]),'hounds':[[-2,-5.6,-.7],[-34,73.5,1.6]]+f([(1030,560,.3),(420,640,1.4),(300,600,-.7),(700,760,2.),(620,920,1.),(1200,640,-.5),(60,160,.4)]),
          'views':[[-46,80.7,17,0,0,1.3],[-41.9,57.7,8,0,-60,1.2],[*a(760,600),24,0,-40,1.3],[*a(330,800),14,0,-60,1.35],[*a(1160,470),13,0,-60,1.25],[*a(120,190),16,0,0,1.3],[*a(930,860),12,0,-60,1.3]]}
     def zones(F):
         a=at(F);return [[n,d,*a(u,v),r] for n,d,u,v,r in(('The Coffin Wood','Planted the year the bells began. They knew how many they would need.',1010,350,14),('The Sawpit','One man stands above, one below. The one below never sees the sky.',760,590,18),('The Coffin Yard','Three sizes. The small ones go first.',1150,460,12),('The Old Father','It took them eleven winters to bring him down.',360,800,14),('The Old Cut','They still count the rings. They stop at the same one.',120,190,15),('The Long Rows','Two blows will do. Mind which way it leans.',480,600,12),('The Far Rows','Nobody has marked these yet.',1300,760,16))]
-    return dict(lab=lab,fix=fix,kinds=kinds,zones=zones,ramps=ramps,store=st)
+    def opn(FR): # no gap is left that is too narrow to run through
+        k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7));z,x=np.mgrid[0:FR.shape[0],0:FR.shape[1]]/4.;x=x-215;z=z-218;m=(z>41)&(z<170)&(x>-95)&(x<110)&~((x<-20)&(z<100)&(z-x>95)&(x>-70)&(z>45)&(z+x<65)&(z+x>-20));q=cv2.morphologyEx(FR,cv2.MORPH_OPEN,k);FR[m]=np.where(FR[m]>0,q[m],0)
+    return dict(lab=lab,fix=fix,kinds=kinds,zones=zones,ramps=ramps,store=st,open=opn)
 if __name__=='__main__':
     import sys,build;n=sys.argv[1];build.build(n,globals()[n](),sys.argv[2] if len(sys.argv)>2 else None)
