@@ -117,6 +117,8 @@ async function boot(saved) {
   // the ringers: one waits at the top of the steps, two among the graves, one on Lantern Row
   for (const [x, z, f] of TEST?.foes || [[-4.6, -21.2, .5], [17.6, -22.6, -.9], [20.6, -29.2, -.5], [-24.5, 1.2, 1.4]]) { const b = new Bellwraith(scene, x, z, f, heightAt); b.veil.uF.value = FULL; game.foes.push(b); }
   // coffins nobody buried. They are not empty
+  for (const [x, z, f] of TEST?.hounds || HOUNDS) { const b = new Hound(scene, x, z, f, heightAt); b.veil.uF.value = FULL; game.foes.push(b); }
+  game.start = s0; game.oven = [13.2, -5.2]; game.wells = [game.oven, [-98.5, 9.6, 3.6]]; game.onRise = () => { const [x, y] = toPx(...s0); eye[0] = x; eye[1] = y; };
 
   /* ---- frame ---- */
   const o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }, main = new THREE.WebGLRenderTarget(4, 4, { ...o, count: 2, samples: TEST ? 0 : 4 }), glow = [0, 1].map(() => new THREE.WebGLRenderTarget(4, 4, { ...o, depthBuffer: false })); main.textures[1].minFilter = main.textures[1].magFilter = THREE.NearestFilter;
