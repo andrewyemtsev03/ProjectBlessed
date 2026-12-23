@@ -1,6 +1,11 @@
 # Skill rings
 
-Press **P** and choose **All rings** to see the entire graph. Select a world repeatedly to visit its six diamond notables. Search for `world notable` to highlight all 18. A dormant diamond still connects its neighbours. The totals panel only adds its bonuses in the matching world.
+Press **P** to open the mixed tree. On small screens, open **Tree setup** to see the menus.
+
+- Select a world for **Inner**, **Middle** or **Outer**. Each choice exchanges two bands, keeps all purchased positions, and recalculates their effects immediately. The order lasts for the current run.
+- Choose **Full trees** to practice with any complete tree. Each gets 150 practice points and its own allocation during the run. Practice changes never affect combat or the saved build. **Back to this run** restores the mixed tree.
+- The diamond beside a menu visits the next world notable. Search for `world notable` to highlight all 18. A dormant diamond still connects its neighbours. The totals panel only adds its bonuses in the matching world.
+- **All rings** fits the graph to the screen. Select the centre emblem to zoom in.
 
 ## Connecting the expedition
 
@@ -19,6 +24,8 @@ game.tree.setWorld('retro');
 
 ## Editing and testing
 
-`game/tree/tree.json` owns positions, edges, base stat values and the original Dark Fantasy clusters. `game/js/tree-worlds.js` owns the world definitions, alternative stat mappings and the 18 stable socket IDs. Keep those IDs in place if editing the graph.
+`game/tree/tree.json` owns positions, edges, base stat values and the original Dark Fantasy clusters. In `game/js/tree-worlds.js`, `buildTrees` constructs three complete catalogues. Each school defines its own minor stat cycles, major rewards and capstones. The 18 stable world-specific positions have independent skills in each catalogue. `weave` selects the source node from the catalogue assigned to its third of the radius. Keep these IDs in place if editing the graph.
 
-Run `node --test tools/tests/tree-worlds.mjs` from the repository root. The existing browser tests in `tools/tests/treetest.py` and `tools/tests/treeui.py` exercise rendering and input.
+`game/js/tree-art.js` defines the hand-drawn emblems, labels, shader backgrounds and node shapes. `game/tree/retro.webp` and `game/tree/ink.webp` are the original arcade and woodblock landscapes. Only the Dark Fantasy band shows the rose window underneath.
+
+Run `node --test tools/tests/tree-worlds.mjs` from the repository root. With the game served on port 8123, run `python tools/tests/treeorders.py` to check order swaps, practice isolation, reload and respawn. Set `CHROME_PATH` if needed. The existing browser tests in `tools/tests/treetest.py` and `tools/tests/treeui.py` exercise rendering and input.

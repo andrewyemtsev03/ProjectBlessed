@@ -2,12 +2,48 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { bonuses, runOrder, weave, WORLDS } from '../../game/js/tree-worlds.js';
+import { bonuses, runOrder, weave, WORLDS, buildTrees, swapWorld } from '../../game/js/tree-worlds.js';
 import { Passives } from '../../game/js/passives.js';
 
 const graph = JSON.parse(readFileSync(new URL('../../game/tree/tree.json', import.meta.url)));
 const ids = Object.keys(WORLDS);
 const orders = Array.from({ length: 6 }, (_, i) => runOrder(i));
+
+test('each complete tree has its own skills and the same playable geometry', () => {
+  const trees = buildTrees(graph);
+  const names = new Set();
+  for (const id of ids) {
+    const { nodes, edges } = trees[id];
+    assert.equal(nodes.length, graph.n.length);
+    assert.equal(edges, graph.e);
+    assert.equal(nodes.filter(n => n.t === 3).length, 24);
+    for (const node of nodes) {
+      assert.equal(node.world, id);
+      assert.deepEqual([node.x, node.y, node.t], graph.n[node.id].slice(0, 3));
+      assert.ok(node.id === 0 || node.k || node.st.length);
+      assert.ok(node.name && !node.name.includes('undefined'));
+      if (node.local) names.add(node.name);
+    }
+  }
+  assert.equal(names.size, 54);
+  for (const order of orders) {
+    const merged = weave(graph, order, trees).nodes;
+    for (const n of merged) assert.equal(n, trees[order[n.band]].nodes[n.id]);
+  }
+});
+
+test('each order control swaps with the selected world without changing the seed defaults', () => {
+  for (const order of orders) {
+    const original = [...order];
+    for (const band of [0, 1, 2]) for (const id of ids) {
+      const swapped = swapWorld(order, band, id);
+      assert.equal(swapped[band], id);
+      assert.equal(swapped[order.indexOf(id)], order[band]);
+      assert.equal(new Set(swapped).size, 3);
+      assert.deepEqual(order, original);
+    }
+  }
+});
 
 test('all six deterministic orders preserve the same graph and radial thirds', () => {
   assert.equal(new Set(orders.map(o => o.join())).size, 6);

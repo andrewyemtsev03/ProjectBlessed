@@ -22,7 +22,7 @@ async def main():
         # drag must not spend
         await pg.mouse.move(640,360);await pg.mouse.down();await pg.mouse.move(500,300,steps=6);await pg.mouse.up();print('drag:',await pg.evaluate(st),await pg.evaluate('[G.tree.x|0,G.tree.y|0]'))
         await pg.fill('#t-find','crit');await pg.wait_for_timeout(100);print('search crit:',await pg.inner_text('#t-hits'));await pg.keyboard.press('Enter');await pg.wait_for_timeout(900);await pg.screenshot(path='shots/u3.png');print('found:',(await pg.inner_text('#tt')).replace('\n',' | '));await pg.keyboard.press('Escape');await pg.keyboard.press('Escape');await pg.wait_for_timeout(100);print('closed:',await pg.evaluate('G.tree.open'),'input live',await pg.evaluate('G.input.live'))
-        await pg.keyboard.press('p');await pg.wait_for_timeout(200);await pg.click('#t-gift');k=await pg.evaluate("(()=>{const t=G.tree,n=t.n.find(n=>n.name==='Statue');t.take(n.id);return t.keys})()");print('keystone',k,await pg.evaluate(st));await pg.keyboard.press('Escape')
+        await pg.keyboard.press('p');await pg.wait_for_timeout(200);await pg.click('#t-gift');k=await pg.evaluate("(()=>{const t=G.tree,n=t.n.find(n=>n.t===3);t.take(n.id);return [n.name,t.has.has(n.id)]})()");print('keystone',k,await pg.evaluate(st));await pg.keyboard.press('Escape')
         await boot(pg);print('after reload:',await pg.evaluate(st),await pg.evaluate('JSON.stringify(G.tree.keys)'),'button:',await pg.inner_text('#b-tree'))
         await pg.click('#b-help');await pg.wait_for_timeout(150);await pg.screenshot(path='shots/u4.png')
         # phone
