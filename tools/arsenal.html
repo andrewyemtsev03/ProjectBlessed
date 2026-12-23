@@ -100,7 +100,7 @@ import * as T from 'three';
 import { gothic, gothicModel } from '../game/js/items/gothic.js';
 import { weapons, relics } from '../game/js/items/equipment.js';
 import { studies as previous, study } from '../game/js/items/designs.js';
-import { loadBlades } from '../game/js/items/forge.js';
+import { loadBlades, loadItemModel } from '../game/js/items/forge.js';
 import { metal, weaponMetal } from '../game/js/items/metal.js';
 const $=id=>document.getElementById(id), dialog=document.querySelector('dialog');
 const worlds={town:'Dark Fantasy',ink:'Japanese',retro:'Retro',nouveau:'Art Nouveau',cosmic:'Cosmic'};
@@ -116,7 +116,8 @@ let studies=catalog;
 const [original,texture]=await Promise.all([
   fetch('../game/hero/hero.json').then(r=>r.json()).then(j=>j.G.sword),
   new T.TextureLoader().loadAsync('../game/hero/sword_c.webp'),
-  loadBlades('../game/hero/')
+  loadBlades('../game/hero/'),
+  loadItemModel('armoury/', 'cherry')
 ]);
 texture.flipY=false;
 texture.wrapS=texture.wrapT=T.RepeatWrapping;
@@ -143,8 +144,9 @@ function set(i) {
   if(id!=='penitent') item.material.uniforms.finish.value=retro?2:world==='Japanese'?1:0;
   item.position.copy(item.geometry.boundingBox.getCenter(new T.Vector3())).multiplyScalar(-2.2);
   yaw=retro?Math.PI+.21:-.21; pitch=.085; zoom=1; panX=panY=0;
+  if(id==='cherry') { yaw=Math.PI-.08; pitch=-.49; }
   if(id==='widow'||id==='abbot'||id==='wake') pitch=.29;
-  roll=Math.PI-({abbot:0,widow:0,wake:0,witness:0,vestry:.13,thorn:.52,tithe:.21,mire:.55,heart:0,hour:0,fang:0,railgun:1.02,shotgun:1.02,carbine:1.02,fox:.27,tide:.54,wing:.42,dusk:.89,surf:1.04,cherry:.99}[id]??.69);
+  roll=Math.PI-({abbot:0,widow:0,wake:0,witness:0,vestry:.13,thorn:.52,tithe:.21,mire:.55,heart:0,hour:0,fang:0,railgun:1.02,shotgun:1.02,carbine:1.02,fox:.27,tide:.54,wing:.42,dusk:.89,surf:1.04,cherry:1.38}[id]??.69);
   // Fit actual vertices in the opening pose, including asymmetric blades and ornaments.
   span=fit();
 }
