@@ -8,10 +8,10 @@ const meshes = new Map();
 // Same normalized coordinates as the hero. Decode each imported blade once
 // so the inventory, hero and inspection tool share its UVs and grip origin.
 export function loadBlades(base) {
-  return Promise.all(['bloodletter','iris'].map(id=>loadItemModel(base,id)));
+  return Promise.all(['bloodletter','iris'].map(id=>loadBlade(base,id)));
 }
 
-export async function loadItemModel(base,id) {
+async function loadBlade(base,id) {
   const [data, map] = await Promise.all([
     fetch(base+id+'.json').then(r=>r.json()),
     new THREE.TextureLoader().loadAsync(base+id+'.webp')
@@ -23,9 +23,7 @@ export async function loadItemModel(base,id) {
   g.setAttribute('position',new THREE.BufferAttribute(unpack('p',Int16Array),3,true));
   g.setAttribute('normal',new THREE.BufferAttribute(unpack('nm',Int8Array),3,true));
   g.setAttribute('uv',new THREE.BufferAttribute(unpack('uv',Uint16Array),2,true));
-  if (data.ao) g.setAttribute('visibility',new THREE.BufferAttribute(unpack('ao',Uint8Array),1,true));
-  const Index = g.attributes.position.count > 65535 ? Uint32Array : Uint16Array;
-  g.setIndex(new THREE.BufferAttribute(unpack('i',Index),1));
+  g.setIndex(new THREE.BufferAttribute(unpack('i',Uint16Array),1));
   g.computeBoundingBox();
   g.userData.bladeMap=map;
   g.userData.bladeId=id;
