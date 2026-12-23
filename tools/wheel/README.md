@@ -14,7 +14,9 @@ The skinned mesh and skeleton share Track as their moving parent. Transform the 
 The viewer supplies sparks, sound and warnings. The fight is in `game/js/broken-wheel.js`; he has no place in the world yet.
 
 **Fight him:** serve `game/` and open `http://localhost:8123/?fight=wheel`. He stands alone in the Drowned Choir, R starts over, nothing is saved.
-Health, damage and how long he can still steer are in `WHEEL` at the top of that file.
+Health, damage, speeds and how long he stays down are in `WHEEL` at the top of that file. He hunts and charges freely, so the game does not use the preview's fixed bend (`js/wheel.js` is only for the preview).
+
+His sounds are mixed from recordings by `sounds.py`; the source library and its terms are named there.
 
 The committed GLB is ready to view. To rebake, use Python with NumPy and the original GLB from
 Meshy task `01a2a3bb-3037-7127-8096-7dd793520304`.
