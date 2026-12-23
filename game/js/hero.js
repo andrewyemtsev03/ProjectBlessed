@@ -1,6 +1,8 @@
 // hero.js: the Penitent. A sculpted body on a real skeleton, blended between recorded moves,
 // with his cloak simulated as cloth, a sword in the right hand and a broken halo behind the hood.
 import * as THREE from 'three';
+import { forge } from './items/forge.js';
+import { metal } from './items/metal.js';
 import { U } from './style.js';
 
 export const SIZE = 1.2;
@@ -100,10 +102,20 @@ export class Hero {
     const m4 = new THREE.Matrix4().makeBasis(wide, blade.clone().negate(), new THREE.Vector3().crossVectors(wide, blade.clone().negate())), q = new THREE.Quaternion().setFromRotationMatrix(m4); this.sword = new THREE.Group(); this.sword.quaternion.copy(hq.clone().invert().multiply(q)); this.sword.position.copy(tip.position).multiplyScalar(.62); this.sword.scale.setScalar(.70); hand.add(this.sword); const sw = add('sword', skinMat('sword', .85, { met: 1, hit: this.hit }), this.sword, 0); sw.position.y = -1.67;
     // where a roof or wall hides him he is still drawn, as gold hatching over the paint
     this.veil = veil(scene, this.parts, this.skel, [1, .72, .34]);
+    this.blade = sw; this.original = sw.userData.a; this.outline = this.veil.on[this.parts.indexOf(sw)];
     // the halo: a broken gold ring and its rays, standing behind the hood
     const gold = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: { uT: U.uT }, vertexShader: 'out vec3 n;out float z;void main(){n=normalize(mat3(modelViewMatrix)*normal);vec4 v=modelViewMatrix*vec4(position,1.);z=-v.z*.01;gl_Position=projectionMatrix*v;}', fragmentShader: 'precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 n;in float z;uniform float uT;void main(){float l=.55+.45*smoothstep(-.4,.7,dot(normalize(n),vec3(-.3,.8,.5)));oC=vec4(vec3(.98,.62,.20)*l*(1.02+.06*sin(uT*3.1)),1.);oG=vec4(n.xy*.5+.5,z,.95);}' }); this.halo = new THREE.Group(); const H = this.b('Head'); const hw = H.getWorldQuaternion(new THREE.Quaternion()); this.halo.quaternion.copy(hw.invert()); this.halo.position.set(0, .13, -.17).applyQuaternion(this.halo.quaternion); H.add(this.halo);
     const seg = (a0, a1) => new THREE.TorusGeometry(.225, .0075, 5, 40, a1 - a0).rotateZ(a0); for (const g of [seg(-.95, 2.15), seg(2.42, 4.35), ...[-.75, -.3, .15, .6, 1.05, 1.5, 1.95, 2.55, 3.0, 3.45, 3.9].map((a, i) => { const L = i % 2 ? .055 : .095; return new THREE.ConeGeometry(.011, L, 4).translate(0, .235 + L / 2, 0).rotateZ(a - Math.PI / 2); })]) { const m = new THREE.Mesh(g, gold); m.frustumCulled = false; this.halo.add(m); }
     this.ribbon = new Ribbon(scene); this.carry = [['RightArm', .68], ['RightForeArm', .75], ['RightHand', .8]].map(([n, k]) => [D.bones.findIndex(b => b.n === n), k]); this.lamp = new THREE.Vector3(); this.pose(this.P, 'idle', 0, 1); this.apply(this.P);
+  }
+  equip(id, trail) {
+    const old = id === 'penitent', m = this.blade;
+    m.geometry = this.outline.geometry = old ? D.geo.sword : forge(id);
+    m.position.y = old ? -1.67 : 0;
+    this.outline.matrix.makeTranslation(0, m.position.y, 0);
+    this.outline.matrixWorldNeedsUpdate = true;
+    m.material = m.userData.a = old ? this.original : (this.forged ||= metal(false, null, this.hit));
+    this.ribbon.m.material.uniforms.uTrail.value.set(...trail);
   }
   get mat() { return this.parts[0].material; }
   shadow(on) { for (const m of this.parts) m.material = on ? m.userData.b : m.userData.a; }
@@ -163,12 +175,12 @@ const RB = 64, LIFE = .15, EYE = new THREE.Vector3(Math.SQRT1_2 * Math.cos(.76),
 class Ribbon {
   constructor(scene) {
     this.s = []; this.n = 0; const g = this.g = new THREE.BufferGeometry(), ix = []; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(RB * 6), 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('aV', new THREE.BufferAttribute(new Float32Array(RB * 6), 3).setUsage(THREE.DynamicDrawUsage)); for (let i = 0; i < RB - 1; i++) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); g.setIndex(ix);
-    this.m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexShader: 'in vec3 aV;out vec3 v;void main(){v=aV;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}', fragmentShader: `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 v;
+    this.m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { uTrail: { value: new THREE.Vector3(.96,.44,.14) } }, vertexShader: 'in vec3 aV;out vec3 v;void main(){v=aV;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}', fragmentShader: `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 v;uniform vec3 uTrail;
       float h(vec2 a){a=fract(a*vec2(123.34,456.21));a+=dot(a,a+45.32);return fract(a.x*a.y);}float n2(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
       // v: age, place along the blade, place along the arc. A brushed crescent, fattest where it lands.
       void main(){float a=clamp(v.x,0.,1.),e=v.y,q=v.z;float w=pow(max(sin(3.1416*clamp(q*.92+.06,0.,1.)),0.),.75)*(1.-.72*a*a);float in0=1.-.74*w;float t=(e-in0)/max(1.-in0,.02);
       float br=n2(vec2(e*30.,q*4.+2.))*.6+n2(vec2(e*88.,q*9.))*.4;float dry=smoothstep(.0,.5,t+(br-.62)*(.55+a*1.1));float edge=smoothstep(.80,.96,t+(br-.5)*.12)*smoothstep(1.,.97,e);
-      float k=(dry*(.20+.72*br*t)+edge*.62)*step(0.,t)*smoothstep(0.,.10,q)*pow(1.-a,1.1);if(k<.006)discard;vec3 c=mix(vec3(1.,.95,.84),vec3(.96,.44,.14),smoothstep(.0,.75,a*1.2+(1.-t)*.5));oC=vec4(c*k,k*.7);oG=vec4(0.);}` })); this.m.frustumCulled = false; this.m.renderOrder = 10; this.m.visible = false; scene.add(this.m); this.a = new THREE.Vector3(); this.b = new THREE.Vector3();
+      float k=(dry*(.20+.72*br*t)+edge*.62)*step(0.,t)*smoothstep(0.,.10,q)*pow(1.-a,1.1);if(k<.006)discard;vec3 c=mix(vec3(1.,.95,.84),uTrail,smoothstep(.0,.75,a*1.2+(1.-t)*.5));oC=vec4(c*k,k*.7);oG=vec4(0.);}` })); this.m.frustumCulled = false; this.m.renderOrder = 10; this.m.visible = false; scene.add(this.m); this.a = new THREE.Vector3(); this.b = new THREE.Vector3();
   }
   start() { this.s.length = 0; this.side = 0; }
   // tip of the blade, and an inner edge laid flat to the camera so the band never turns edge-on: along the blade, leaning in toward his chest

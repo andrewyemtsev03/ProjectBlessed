@@ -1,6 +1,7 @@
 // game.js: rules. Movement and collision, path-finding, the hero's moves, straw targets,
 // breakables, crows and scraps. No drawing decisions live here beyond placing meshes.
 import * as THREE from 'three';
+import { Equipment } from './items/equipment.js';
 import { Kit, S, L, rng } from './kit.js';
 import { PAL as P, U, worldMaterial, mirrored } from './style.js';
 import { M, barrel, crate, pot } from './parts.js';
@@ -17,7 +18,7 @@ const angDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 export class Game {
   constructor(scene, T, ui, snd) {
     this.scene = scene; this.T = T; this.ui = ui; this.snd = snd; this.cols = T.cols; this.R = rng(99); this.pos = new THREE.Vector3(0, 0, 9.2); this.vel = [0, 0]; this.face = 0; this.state = 'free'; this.st = 0; this.kick = [0, 0]; this.punch = 0; this.flash = { x: 0, y: 0, z: 0, k: 0 }; this.turn = 0; this.lunge = 0; this.sw = SWING.slash; this.far = 0; this.cd = { dodge: 0 }; this.stop = 0; this.shake = 0; this.path = null; this.aim = new THREE.Vector3(0, 0, 0); this.clickMove = false; this.stepAcc = 0; this.stats = { broken: 0 }; this.foes = []; this.waves = []; this.echoes = []; this.nt = 0; this.hp = this.maxHp = LIVES; this.safe = 0; this.kb = [0, 0]; this.fallen = 0; this.dim = 0; this.daze = 0; this.heal = 0; this.told = {};
-    this.hero = new Hero(scene); this.mat = worldMaterial(); this.fxs(scene); this.buildDummies(); this.buildBreaks(); this.buildCrows(); this.grid(); this.spells = new Spells(this, scene); this.spell = null; this.mana = this.maxMana = 100; this.rest = 0; this.dry = false; this.legs = 0; this.level = 1; this.xp = 0; this.rolls = 0; this.calmT = 0; this.rite = 0; this.paused = false; this.P = new Passives(this);
+    this.hero = new Hero(scene); this.mat = worldMaterial(); this.fxs(scene); this.buildDummies(); this.buildBreaks(); this.buildCrows(); this.grid(); this.spells = new Spells(this, scene); this.spell = null; this.mana = this.maxMana = 100; this.rest = 0; this.dry = false; this.legs = 0; this.level = 1; this.xp = 0; this.rolls = 0; this.calmT = 0; this.rite = 0; this.paused = false; this.gear = new Equipment(); this.P = new Passives(this);
   }
   /* ---- collision ---- */
   push(p, r) { for (let n = 0; n < 3; n++) { let hit = false; for (const c of this.cols) { const dx = p.x - c.x, dz = p.z - c.z; if (dx * dx + dz * dz > (c.r + r) ** 2) continue; if (c.disc) { const d = Math.hypot(dx, dz) || .001, o = c.r + r - d; if (o > 0) { p.x += dx / d * o; p.z += dz / d * o; hit = true; } continue; }
@@ -57,6 +58,11 @@ export class Game {
   }
   scatter(x, y, z, n, col, o = {}) { const R = Math.random; for (let i = 0; i < n; i++) { const c = this.chips[this.chipI], a = R() * 6.28, s = (o.v || 3.4) * (.35 + R() * .8); c.p = [x + Math.sin(a) * .2, y + R() * (o.h || .8), z + Math.cos(a) * .2]; c.v = [Math.sin(a) * s + (o.dx || 0), 2 + R() * (o.up || 4), Math.cos(a) * s + (o.dz || 0)]; c.r = [R() * 6, R() * 6, R() * 6]; c.w = [(R() - .5) * 16, (R() - .5) * 16, (R() - .5) * 16]; c.s = o.s ? o.s(R) : [.09, .3 + R() * .3, .04]; c.l = c.m = (o.l || 1.4) * (.7 + R() * .6); const q = col[R() * col.length | 0], j = .8 + R() * .35; this.chipM.instanceColor.setXYZ(this.chipI, (q >> 16 & 255) / 255 * j, (q >> 8 & 255) / 255 * j, (q & 255) / 255 * j); this.chipI = (this.chipI + 1) % this.chipN; } this.chipM.instanceColor.needsUpdate = true; }
 
+  equip(id) {
+    this.gear.primary = id;
+    this.hero.equip(id, this.gear.weapon.trail);
+    this.hero.rate = this.P.pace; this.hero.long = this.P.reach;
+  }
   /* ---- actions ---- */
   begin(a, input) {
     const p = this.pos; if (a === 'dodge') { if (this.cd.dodge > 0 && !(this.P.k.ghost && this.rolls < 1)) return false; this.rolls = this.cd.dodge > 0 ? this.rolls + 1 : 0; this.P.roll = 3; const d = this.want[0] || this.want[1] ? Math.atan2(this.want[0], this.want[1]) : this.face; this.face = d; this.state = 'dodge'; this.st = 0; this.far = 0; this.cd.dodge = this.P.rollBack; this.dd = [Math.sin(d), Math.cos(d)]; this.hero.stop(); this.snd.dodge(); this.noise(7); this.scatter(p.x, p.y, p.z, 7, [0x8fa39b, 0xb7c7bf], { v: 1.6, h: .1, up: 1.6, l: .35, s: R => [.04, .1 + R() * .1, .04] }); return true; }
@@ -68,6 +74,7 @@ export class Game {
   nearest(r) { let b = null, m = r; for (const t of this.targets()) { const d = Math.hypot(t.x - this.pos.x, t.z - this.pos.z) - (t.home ? 1.5 : 0); if (d < m) { m = d; b = t; } } return b; }
   // the blade crosses in front: everything in its path is thrown the way it was travelling
   strike() {
+    this.attack = this.gear.attack();
     const p = this.pos, fx = Math.sin(this.face), fz = Math.cos(this.face), D = this.sw.dir, sx = fz * D, sz = -fx * D, inReach = t => { const dx = t.x - p.x, dz = t.z - p.z, q = Math.hypot(dx, dz); return q < REACH * this.P.reach + t.r && Math.abs((t.y ?? heightAt(t.x, t.z)) - p.y) < 2 && (q < .9 || Math.abs(angDiff(Math.atan2(dx, dz), this.face)) < ARC); }; let near = null, nd = 9, beast = false, boxed = false, bronze = false, wood = false, straw = false, metal = false, lucky = false; const holy = [];  const touch = t => { const d = Math.hypot(t.x - p.x, t.z - p.z); if (d < nd) { nd = d; near = t; } };
     for (const d of this.dummies) if (!d.dead && inReach(d)) { straw = true; touch(d); const holyD = d.blessed > 0, B = this.P.sword(d), crit = B.crit, dmg = B.dmg * (B.twice ? 2 : 1); if (holyD && !B.judged) holy.push(d); if (B.judged) { d.blessed = 0; d.grace = 0; this.spells.verdict(d); } this.P.took(dmg); lucky ||= crit; d.hp -= dmg; d.hit = 1; d.bar = 3.5; d.tx += sx * .15 + fx * .07; d.tz += sz * .15 + fz * .07; d.vx += sx * 5.4 + fx * 2.4; d.vz += sz * 5.4 + fz * 2.4; this.ui.damage(d.x, 2.45, d.z, dmg, crit); this.scatter(d.x + .42, .95, d.z + .42, crit ? 34 : 24, [0xf0c060, 0xd9a040, 0xffdf98, 0xb07c34], { v: 2, up: 3.2, dx: sx * 3.6 + fx * 1.2, dz: sz * 3.6 + fz * 1.2, l: .8, s: R => [.034, .18 + R() * .26, .034] }); if (d.hp <= 0) { d.dead = 5; d.m.visible = false; this.cols.splice(this.cols.indexOf(d.c), 1); this.scatter(d.x, .8, d.z, 46, [0xd4ae62, 0xb98f48, 0x6b4c33, 0xc9b489], { v: 3.4, h: 1.4, l: 2, dx: sx * 3, dz: sz * 3 }); this.snd.smash(0, [d.x, d.z]); this.snd.smash(1, [d.x, d.z]); } }
     this.noise(11); for (const f of this.foes) if (!f.dead && inReach(f)) { metal = true; if (f.hound) { beast = true; boxed ||= f.state === 'coffin'; } else bronze = true; touch(f); const B = this.P.sword(f), crit = B.crit, dmg = B.dmg; if (f.blessed > 0 && !B.judged) holy.push(f); if (B.judged) { f.blessed = 0; f.grace = 0; this.spells.verdict(f); } this.P.took(dmg * (B.twice ? 2 : 1)); lucky ||= crit; f.poise += this.P.v('sg') / 100; if (B.twice) { f.hurt(B.dmg, 0, 0, this, true); this.ui.damage(f.x, f.y + (f.top || 3.0) + .75, f.z, B.dmg, crit); } f.hurt(dmg, sx * .8 + fx * .7, sz * .8 + fz * .7, this); this.ui.damage(f.x, f.y + (f.top || 3.0) + .2, f.z, dmg, crit); this.scatter(f.x + .35, f.y + 1.2, f.z + .35, crit ? 22 : 14, [0xd8c29a, 0xa98a5e, 0x7a4c38, 0x5a4030], { v: 1.9, up: 3, dx: sx * 3.4 + fx * 1.2, dz: sz * 3.4 + fz * 1.2, l: .7, s: R => [.05, .10 + R() * .16, .02] }); this.scatter(f.x + .2, f.y + 1.9, f.z + .2, crit ? 12 : 6, [0xffd27a, 0xffa53c, 0xfff0c0], { v: 2.6, h: .3, up: 3.4, dx: sx * 4, dz: sz * 4, l: .38, s: () => [.022, .09, .022] }); }
@@ -133,7 +140,7 @@ export class Game {
   wakeUp(f) { f.reset(); f.on = null; this.P.toughen(f); }
   // every kill is worth experience, and every level three points for the tree
   gain(n) { this.xp += n * (1 + this.P.v('xp') / 100); let up = 0; while (this.xp >= need(this.level)) { this.xp -= need(this.level); this.level++; up++; } if (!up) return; this.hp = Math.max(this.hp, this.P.k.wound ? 1 : this.maxHp); this.mana = this.maxMana; this.ui.level?.(this.level); this.snd.play('level', { g: .55, w: .2, vary: 0 }); this.hero.hit.value = 1; this.onPoints?.(PER * up); }
-  slain(f) { this.P.kill = 5; this.P.leech(this.P.v('lk')); if (this.level > 1) this.gain(f.hound ? 120 : 100); this.stop = .16; this.punch = 1; this.snd.drop(f); if (!f.hound) this.snd.dying([f.x, f.z]); this.jolt(Math.sin(f.face), Math.cos(f.face), 14); if (this.level === 1 && !this.rite) { this.rite = 1e-3; this.spells.draw(f); } }
+  slain(f) { this.P.kill = 5; this.P.leech(this.P.v('lk') + this.gear.kill(this.level)); if (this.level > 1) this.gain(f.hound ? 120 : 100); this.stop = .16; this.punch = 1; this.snd.drop(f); if (!f.hound) this.snd.dying([f.x, f.z]); this.jolt(Math.sin(f.face), Math.cos(f.face), 14); if (this.level === 1 && !this.rite) { this.rite = 1e-3; this.spells.draw(f); } }
   knell(f) { if (!f.hound) this.snd.knell([f.x, f.z]); if (this.hp < this.maxHp && !this.fallen) { this.mend(15); this.snd.light(); } if (this.foes.every(q => q.dead) && !this.told.all) { this.told.all = 1; setTimeout(() => this.ui.caption({ n: 'The town is quiet', d: 'For now. They will wake again, and stronger.' }, 5), 2600); } }
 
   jolt(x, z, px) { const l = Math.hypot(x, z) || 1; this.kick = [x / l * px, z / l * px]; }
