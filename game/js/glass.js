@@ -23,8 +23,20 @@ export class Glass {
       ${o.road ? `float mode=uModes[min(2,int(length(linePos)/uThird))];
         color=mode==1.?vec3(.24,.52,.63):mode==2.?vec3(.62,.41,.43):vec3(.60,.47,.31);
       ` : ''}
+      ${o.cluster ? `color=mix(color,mode==1.?vec3(.42,.92,1.):mode==2.?vec3(1.,.53,.48):vec3(.98,.75,.38),.78*smoothstep(.19,.58,uS));` : ''}
       o=vec4(color*a,a);}`, { w: { value: w }, mn: { value: min }, c: { value: new THREE.Vector4(...color) } }, o.soft ? { blendDst: THREE.OneMinusSrcColorFactor } : {})); }
-  curve(e, off = 0) { const N = this.T.n, a = N[e[0]], b = N[e[1]], dx = b.x - a.x, dy = b.y - a.y, cx = (a.x + b.x) / 2 + dy * e[2], cy = (a.y + b.y) / 2 - dx * e[2]; let ax = a.x, ay = a.y; if (a.t === 4) { const l = Math.hypot(dx, dy); ax += dx / l * 205; ay += dy / l * 205; } const n = e[2] ? clamp(Math.ceil(Math.hypot(dx, dy) * (.4 + Math.abs(e[2]) * 5) / 26), 2, 12) : 1, o = []; let px = ax, py = ay; for (let i = 1; i <= n; i++) { const t = i / n, u = 1 - t, x = n === 1 ? b.x : u * u * ax + 2 * u * t * cx + t * t * b.x, y = n === 1 ? b.y : u * u * ay + 2 * u * t * cy + t * t * b.y; o.push([px, py, x, y, off]); off += Math.hypot(x - px, y - py); px = x; py = y; } o.len = off; return o; }
+  curve(e, off = 0) {
+    // Every bend follows the same polyline for the base, preview and bought route.
+    if (e[3]?.length) {
+      const a = this.T.n[e[0]], b = this.T.n[e[1]], lines = [];
+      let x = a.x, y = a.y;
+      for (const [u, v] of [...e[3], [b.x, b.y]]) {
+        lines.push([x, y, u, v, off]);
+        off += Math.hypot(u - x, v - y); x = u; y = v;
+      }
+      lines.len = off; return lines;
+    }
+    const N = this.T.n, a = N[e[0]], b = N[e[1]], dx = b.x - a.x, dy = b.y - a.y, cx = (a.x + b.x) / 2 + dy * e[2], cy = (a.y + b.y) / 2 - dx * e[2]; let ax = a.x, ay = a.y; if (a.t === 4) { const l = Math.hypot(dx, dy); ax += dx / l * 205; ay += dy / l * 205; } const n = e[2] ? clamp(Math.ceil(Math.hypot(dx, dy) * (.4 + Math.abs(e[2]) * 5) / 26), 2, 12) : 1, o = []; let px = ax, py = ay; for (let i = 1; i <= n; i++) { const t = i / n, u = 1 - t, x = n === 1 ? b.x : u * u * ax + 2 * u * t * cx + t * t * b.x, y = n === 1 ? b.y : u * u * ay + 2 * u * t * cy + t * t * b.y; o.push([px, py, x, y, off]); off += Math.hypot(x - px, y - py); px = x; py = y; } o.len = off; return o; }
 
   recolor() {
     const { n, order } = this.T;
@@ -33,9 +45,17 @@ export class Glass {
     for (const m of this.names) m.material.uniforms.t.value = this.art[order[2]].names;
     this.ids.forEach((id, i) => {
       const node = n[id], color = WORLDS[node.world].color;
+      this.positions.setXY(i, node.x, node.y);
       this.beads.setXYZW(i, color[0]/255, color[1]/255, color[2]/255, node.i ?? -1);
     });
-    this.beads.needsUpdate = true;
+    this.beads.needsUpdate = this.positions.needsUpdate = true;
+    const roads = [], contours = [];
+    for (const e of this.T.e) {
+      const [a,b] = e;
+      (n[a].motif && n[a].p === n[b].p ? contours : roads).push(...this.curve(e));
+    }
+    this.put(this.baseRoads, roads);
+    this.put(this.contours, contours);
   }
   build(icons, heart, names, HUE) {
     const T = this.T, { TOP } = T.d.R, D = Math.PI / 180;
@@ -43,9 +63,17 @@ export class Glass {
     this.add(world, this.mat(`in vec2 q;out vec2 w;void main(){vec2 p=q*3060.;w=p;gl_Position=${POS};}`, board));
     this.at = { value: this.tex(icons) }; this.at.value.anisotropy = 8; const ATLAS = `uniform sampler2D uA;float ico(float i,vec2 v){if(abs(v.x)>1.||abs(v.y)>1.)return 0.;vec2 c=vec2(mod(i,18.),floor(i/18.));return texture(uA,(c+v*.5+.5)*88./vec2(1584.,1320.)).a;}`;
     // Roads stay quieter than the nodes. Allocated paths get a bright core.
-    const all = this.segs(T.e.flatMap(e => this.curve(e)));
-    this.stroke(all, [1, 1, 1, 1], 4.5, 1.05, { road: true });
-    this.on = this.segs([], all.instanceCount); this.stroke(this.on, [.23, .13, .04, 1], 46, 9, { soft: 1 }); this.stroke(this.on, [1, .685, .22, 1], 10, 2.7); this.stroke(this.on, [1, .94, .77, 1], 3.6, .9); this.plan = this.segs([], 600); this.planM = this.stroke(this.plan, [1, .886, .627, 1], 8, 2, { dash: 1 });
+    // Reserve the longest variant of each outline so swaps reuse the same GPU buffers.
+    const simple = T.e.reduce((total, e) => total + (e[3] ? 0 : this.curve(e).length), 0);
+    let outlines = 0;
+    for (const plan of Object.values(T.plans)) if (plan.forms) {
+      outlines += Math.max(...Object.values(plan.forms).map(f => f.via.reduce((m, p) => m + p.length + 1, 0)));
+    }
+    this.baseRoads = this.segs([], simple + outlines);
+    this.contours = this.segs([], outlines);
+    this.stroke(this.baseRoads, [1, 1, 1, 1], 4.5, 1.05, { road: true });
+    this.stroke(this.contours, [1, 1, 1, 1], 3.6, 1.1, { road: true, cluster: true });
+    this.on = this.segs([], simple + outlines); this.stroke(this.on, [.23, .13, .04, 1], 46, 9, { soft: 1 }); this.stroke(this.on, [1, .685, .22, 1], 10, 2.7); this.stroke(this.on, [1, .94, .77, 1], 3.6, .9); this.plan = this.segs([], 600); this.planM = this.stroke(this.plan, [1, .886, .627, 1], 8, 2, { dash: 1 });
     // pictures: the hero, and the names around the rim
     const pic = (t, box, cut = [0, 1]) => { const g = this.quad(); g.setAttribute('a', new THREE.InstancedBufferAttribute(new Float32Array([0]), 1)); g.instanceCount = 1; return this.add(g, this.mat(`in vec2 q;in float a;uniform vec4 b;uniform vec3 r;uniform vec2 ct;out vec2 v;void main(){v=vec2(q.x*.5+.5,ct.x+(q.y*.5+.5)*ct.y);vec2 e=q*b.zw*r.z;vec2 p=b.xy+vec2(e.x*r.x-e.y*r.y,e.x*r.y+e.y*r.x)+a;gl_Position=${POS};}`, `in vec2 v;uniform sampler2D t;uniform float k;void main(){vec4 c=texture(t,v);o=vec4(c.rgb*c.a,c.a)*k;}`, { t: { value: t }, b: { value: new THREE.Vector4(...box) }, r: { value: new THREE.Vector3(1, 0, 1) }, ct: { value: new THREE.Vector2(...cut) }, k: { value: 1 } })); };
     const nt = this.tex(names); this.art = { dark: { heart: this.tex(heart), names: nt } };
@@ -55,7 +83,7 @@ export class Glass {
     }
     this.center = pic(this.art.dark.heart, [0, 0, 335, 335]); this.names = HUE.map((_, r) => { const b = r * 60 * D, R = TOP + 715, m = pic(nt, [Math.sin(b) * R, -Math.cos(b) * R, 512, 128], [r / 6, 1 / 6]), f = r > 1 && r < 5 ? b + Math.PI : b; m.material.uniforms.r.value.set(Math.cos(f), Math.sin(f), 1); return m; });
     // every bead is one square; its shape is worked out per pixel
-    { const g = this.quad(), N = T.n.filter(n => n.t < 4), SIZE = [11, 14, 25, 46]; this.ids = N.map(n => n.id); g.setAttribute('a', new THREE.InstancedBufferAttribute(new Float32Array(N.flatMap(n => [n.x, n.y, n.local ? 36 : SIZE[n.t], n.local ? 2.4 : n.t])), 4)); g.setAttribute('h', new THREE.InstancedBufferAttribute(new Float32Array(N.length * 4), 4)); this.beads = g.attributes.h; this.recolor(); this.st = new THREE.InstancedBufferAttribute(new Float32Array(N.length * 3), 3); this.st.setUsage(THREE.DynamicDrawUsage); g.setAttribute('s', this.st); g.instanceCount = N.length;
+    { const g = this.quad(), N = T.n.filter(n => n.t < 4), SIZE = [11, 14, 25, 46]; this.ids = N.map(n => n.id); g.setAttribute('a', new THREE.InstancedBufferAttribute(new Float32Array(N.flatMap(n => [n.x, n.y, n.local ? 32 : n.motif ? SIZE[n.t] * .82 : SIZE[n.t], n.local ? 2.4 : n.t])), 4)); g.setAttribute('h', new THREE.InstancedBufferAttribute(new Float32Array(N.length * 4), 4)); this.beads = g.attributes.h; this.positions = g.attributes.a; this.recolor(); this.st = new THREE.InstancedBufferAttribute(new Float32Array(N.length * 3), 3); this.st.setUsage(THREE.DynamicDrawUsage); g.setAttribute('s', this.st); g.instanceCount = N.length;
       // s.x: how much it is lit (0 to 1). s.y: ring: 1 planned, 2 too dear, 3 would be lost, +4 under the pointer. s.z: found by the search
       this.add(g, this.mat(`in vec2 q;in vec4 a,h;uniform vec3 uModes;uniform float uThird;in vec3 s;out vec2 v;flat out vec4 A,H;flat out vec3 S;void main(){float far=1.-uZ,R=a.z*(a.w<1.5?1.+.14*far:1.),b=s.x>0.&&s.x<1.?1.:0.;float e=max(R*(a.w>2.2?1.65:1.)+(a.w>1.5?20.:14.),s.z>0.?max(R+20.,9./uS):0.);e=max(e,b*R*5.8)+3./uS;v=q*e;A=vec4(R,a.w,1./uS,uModes[min(2,int(length(a.xy)/uThird+.000001))]);H=h;S=s;vec2 p=a.xy+v;gl_Position=${POS};}`, `in vec2 v;flat in vec4 A,H;flat in vec3 S;${ATLAS}vec4 O;void lay(vec3 c,float a){O=vec4(mix(O.rgb,c,a),a+O.a*(1.-a));}
         // premultiplied by hand at the end

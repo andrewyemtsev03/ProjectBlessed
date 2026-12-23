@@ -1,4 +1,5 @@
 // tree.js: the rose window. One great wheel of stained glass; every point you spend lights a piece of it.
+import { clusterLayout } from './tree-clusters.js';
 import { Glass } from './glass.js';
 const $ = i => document.getElementById(i), TAU = Math.PI * 2, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ease = x => 1 - (1 - x) ** 3;
 export const HUE = [[232, 170, 62], [158, 150, 240], [38, 156, 168], [214, 62, 40], [134, 156, 76], [152, 70, 226]], REGION = ['Bless', 'Fate', 'Shadow', 'Blade', 'Stone', 'Chaos'];
@@ -13,9 +14,12 @@ export class Tree {
   // the numbers alone are needed as soon as the game starts; the pictures only when the window is first opened
   load(saved = this.savedRun) {
     return this.ready ||= (async () => {
-      const r = await fetch('tree/tree.json'), d = this.d = await r.json();
-      this.trees = buildTrees(d); this.e = d.e; this.adj = d.n.map(() => []);
-      d.e.forEach(([a, b], i) => { this.adj[a].push([b, i]); this.adj[b].push([a, i]); });
+      const [d, plans] = await Promise.all(['tree/tree.json', 'tree/cluster-layouts.json'].map(async url => {
+        const response = await fetch(url);
+        if (!response.ok) throw Error('Could not load ' + url);
+        return response.json();
+      }));
+      this.d = d; this.plans = plans; this.trees = buildTrees(d);
       const run = this.pendingRun ?? saved;
       this.pendingRun = null;
       this.configure(Number.isInteger(run?.seed) ? run.seed : rollSeed(), run?.order);
@@ -23,11 +27,20 @@ export class Tree {
       this.prune(); this.settle();
     })();
   }
+  place(catalogue) {
+    const { nodes, edges } = clusterLayout(this.d, catalogue, this.plans);
+    this.n = nodes; this.e = edges;
+    // The order of links is identical across all nine layouts, including practice.
+    if (!this.adj) {
+      this.adj = nodes.map(() => []);
+      edges.forEach(([a, b], i) => { this.adj[a].push([b, i]); this.adj[b].push([a, i]); });
+    }
+  }
   configure(seed, rings) {
     const order = runOrder(seed, rings);
     this.solo = null; this.builds = {}; this.run = { seed, order }; this.onRun?.(this.run);
     const { nodes, extent } = weave(this.d, order, this.trees);
-    this.n = nodes; this.extent = extent;
+    this.place(nodes); this.extent = extent;
     this.sourceWorld = this.g.worldId;
     this.world = worldId(this.sourceWorld ?? 'dark');
     this.pane?.recolor(); this.legend(); this.tsig = null;
@@ -122,7 +135,7 @@ export class Tree {
     this.refreshLayout();
   }
   refreshLayout() {
-    this.n = this.solo ? this.trees[this.solo].nodes : weave(this.d, this.run.order, this.trees).nodes;
+    this.place(this.solo ? this.trees[this.solo].nodes : weave(this.d, this.run.order, this.trees).nodes);
     this.hov = -1; this.tsig = ''; this.anim.clear(); this.fl = null;
     this.x = this.y = this.zs = 0; this.s = this.min || this.s;
     this.pane?.recolor(); this.legend(); this.settle(); this.tip();
@@ -185,6 +198,7 @@ export class Tree {
     const t = $('tt'), n = this.n?.[this.hov]; if (px !== undefined) this.tp = [px, py]; if (!n || !this.open) { t.hidden = true; return; } t.dataset.id = n.world; const sig = `${n.id}|${this.points}|${this.has.size}|${this.touch}`; if (sig === this.tsig && !t.hidden) return this.move(); this.tsig = sig; const own = this.has.has(n.id), d = this.dist[n.id]; let h = `<h3>${n.t === 4 ? 'The Blessed' : n.name}</h3>`; if (n.t !== 4) {
       const w = WORLDS[n.world], active = n.world === this.activeWorld;
       h += '<em style="color:' + rgb(w.color, 1.1) + '">' + w.name + (n.local ? ' only · ' + (active ? 'Active here' : 'Dormant here') : ' · All worlds') + '</em>';
+      if (n.motif) h += '<em>' + n.motif + '</em>';
       if (n.local) h += '<em>World notable</em>';
       else if (n.t === 3) h += '<em>Keystone</em>';
       else if (n.t === 2) h += '<em>' + n.path + '</em>';
@@ -207,7 +221,7 @@ export class Tree {
       return '<li class="k">' + n.name + status + '</li>';
     }); $('t-list').innerHTML = o.length || K.length ? K.join('') + o.join('') : '<li>Nothing yet. Pick a road out of the centre.</li>'; $('t-clear').disabled = this.has.size < 2; }
   say(w) { const e = $('t-say'); e.textContent = w; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
-  find(q) { this.found.clear(); q = q.trim().toLowerCase(); if (q.length > 1) for (const n of this.n) if (n.t < 4) { const w = (WORLDS[n.world].name + ' ' + WORLDS[n.world].genre + (n.local ? ' world notable ' : ' ') + (n.note || '') + ' ' + n.name + ' ' + (n.tx || []).join(' ') + ' ' + n.st.map(([k, v]) => this.words(k, v)).join(' ') + ' ' + (n.t === 3 ? 'keystone' : '')).toLowerCase(); if (w.includes(q)) this.found.add(n.id); } $('t-hits').textContent = q.length > 1 ? `${this.found.size} found` : ''; this.fi = -1; this.ver++; this.wake(); }
+  find(q) { this.found.clear(); q = q.trim().toLowerCase(); if (q.length > 1) for (const n of this.n) if (n.t < 4) { const w = (WORLDS[n.world].name + ' ' + WORLDS[n.world].genre + (n.local ? ' world notable ' : ' ') + (n.note || '') + ' ' + (n.motif || '') + ' ' + n.name + ' ' + (n.tx || []).join(' ') + ' ' + n.st.map(([k, v]) => this.words(k, v)).join(' ') + ' ' + (n.t === 3 ? 'keystone' : '')).toLowerCase(); if (w.includes(q)) this.found.add(n.id); } $('t-hits').textContent = q.length > 1 ? `${this.found.size} found` : ''; this.fi = -1; this.ver++; this.wake(); }
   next() { const L = [...this.found].sort((a, b) => Number(this.n[b].local) - Number(this.n[a].local) || this.n[b].t - this.n[a].t || this.dist[a] - this.dist[b]); if (!L.length) return; this.fi = (this.fi + 1) % L.length; const n = this.n[L[this.fi]]; this.hov = n.id; this.fly(n.x, n.y, Math.max(this.s, .55)); this.tip(this.W / 2, this.H / 2); }
   fly(x, y, s) { this.zs = 0; const a = [this.x, this.y, this.s], t0 = performance.now(), T = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 480; const id = this.fl = {}; const f = t => { if (this.fl !== id || !this.open) return; const k = clamp((t - t0) / T, 0, 1), q = k * k * (3 - 2 * k); this.x = a[0] + (x - a[0]) * q; this.y = a[1] + (y - a[1]) * q; this.s = a[2] * (s / a[2]) ** q; this.wake(); if (k < 1) requestAnimationFrame(f); }; f(t0); }
   hold(s, px, py) { const wx = this.x + (px - this.W / 2) / this.s, wy = this.y + (py - this.H / 2) / this.s; this.x = wx - (px - this.W / 2) / s; this.y = wy - (py - this.H / 2) / s; this.s = s; this.keep(); }
