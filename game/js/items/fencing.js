@@ -12,9 +12,9 @@ const reap = [
   { stage:3, dir:1, wind:.148, hit:.322, dodge:.428, again:.659, end:.93, travel:1.08, reach:2.32, arc:Math.PI, power:2.4 }
 ];
 const cleave = [
-  { stage:1, dir:1, wind:.088, hit:.174, dodge:.224, again:.33, end:.56, travel:1.04, reach:2.15, arc:1.32, power:1 },
-  { stage:2, dir:-1, wind:.063, hit:.165, dodge:.215, again:.321, end:.57, travel:.58, reach:2.07, arc:1.18, power:1.13 },
-  { stage:3, dir:1, wind:.135, hit:.26, dodge:.345, again:.525, end:.77, travel:1.17, reach:2.28, arc:.81, power:1.81 }
+  { stage:1, dir:1, wind:.119, hit:.212, dodge:.264, again:.391, end:.94, travel:1.04, reach:2.15, arc:1.32, power:1 },
+  { stage:2, dir:-1, wind:.083, hit:.19, dodge:.247, again:.371, end:.69, travel:.58, reach:2.07, arc:1.18, power:1.13 },
+  { stage:3, dir:1, wind:.176, hit:.312, dodge:.389, again:.586, end:.92, travel:1.17, reach:2.28, arc:.81, power:1.81 }
 ];
 const smooth = t => { t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
 const {sin,cos,hypot}=Math;
@@ -39,6 +39,7 @@ export function beginCombo(g,input,secondary=false) {
   g.lunge=Math.min(stride,Math.max(0,g.spells.open(p.x,p.z,p.y+1.18,g.turn,stride+.4)-.4));
   g.hero.comboStride=g.lunge;
   g.comboStart=g.face;
+  if(w.secondary)g.snd.play('clank',{r:.52,g:.69,w:.19});
   g.state='slash'; g.st=0; g.sw=w; g.did=g.whoosh=false;
   g.path=null; g.far=0; g.hero.stop(.06);
   return true;
@@ -54,8 +55,8 @@ export function advanceCombo(g,dt) {
     g.whoosh=true;
     if(g.gear.weapon.combo==='blood'){
       const heavy=w.stage>=3;
-      g.snd.play('swing',{pick:w.dir<0?5:1,r:heavy?.64:.85,g:1.12,w:.12});
-      g.snd.play('clank',{r:heavy?.61:.91,g:.23,w:.13,wait:.046});
+      g.snd.play('swing',{pick:w.dir<0?5:1,r:heavy?.56:.74,g:1.08,w:.16});
+      g.snd.play('swing',{pick:3,r:heavy?.84:1.07,g:heavy?.83:.51,w:.12,wait:(w.hit-t)*.52/g.P.pace});
     }else if(g.gear.weapon.combo==='dusk') {
       const big=w.stage===3;
       g.snd.play('swing',{pick:big?1:w.dir>0?2:5,r:big?.61:.78,g:1.1,w:.16});
@@ -65,7 +66,7 @@ export function advanceCombo(g,dt) {
   }
   if(t>=w.end && g.did)g.state='free';
   // Integrate the distance, including the last partial frame before contact.
-  const start=w.wind*(g.gear.weapon.combo==='dusk' ? .69 : w.stage===3?.68:.26);
+  const start=w.wind*({blood:.78,dusk:.69}[g.gear.weapon.combo] ?? (w.stage===3?.68:.26));
   const step=u=>smooth((u-start)/(w.hit-start));
   return dt>0 ? g.lunge*(step(t)-step(t-dt*g.P.pace))/dt : 0;
 }

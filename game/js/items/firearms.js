@@ -1,3 +1,4 @@
+import { launch } from './impact.js';
 import * as THREE from 'three';
 import { Rail, HEIGHT, stretch } from './rail.js';
 
@@ -70,12 +71,17 @@ export class Firearms {
     }
     for (const [i,offset] of (shot.fan || [0]).entries()) {
       const {targets,end} = railRay || trace(g,a+offset,shot);
-      for (const {target} of targets) hits.set(target,(hits.get(target) || 0)+shot.damage);
+      for (const {target} of targets){
+        const hit=hits.get(target)||{base:0,x:0,z:0};
+        hit.base+=shot.damage;
+        hit.x+=Math.sin(a+offset); hit.z+=Math.cos(a+offset);
+        hits.set(target,hit);
+      }
       if (!railRay) stretch(this.rays[i],start,end,eye,.16);
     }
     // Resolve one hit per target even when several pellets land together.
     let pierced = 0;
-    for (const [t,base] of hits) {
+    for (const [t,{base,x,z}] of hits) {
       let damage = base;
       if (t.max) {
         const bonus = railRay ? 1+.2*Math.min(3,pierced++) : 1;
@@ -86,6 +92,7 @@ export class Firearms {
         if (t.blessed > 0) g.spells.repay(t);
         const impulse = railRay ? 1.55 : 1;
         g.smite(t,damage,dx*impulse,dz*impulse,{quiet:true,big:crit,rail:!!railRay});
+        if(t.home && t.dead)launch(g,t,x,z);
       } else g.smite(t,damage,dx,dz);
     }
     g.noise(18);

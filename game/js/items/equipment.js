@@ -9,7 +9,7 @@ export const weapons = {
       'Right click / E: Rupture splits a 6.5 m line. Hit to reclaim 3 life per drop. Walls stop it. 2.6 s cooldown.',
       'No payment below 4 life. Vessel pays and recovers ward instead.'],
     combo:'blood', secondary:{name:'Rupture', cooldown:2.6,
-      move:{ stage:4, dir:1, wind:.13, hit:.256, dodge:.338, again:.492, end:.74, travel:.62, reach:6.5, width:.54, power:2.12, secondary:true } },
+      move:{ stage:4, dir:1, wind:.193, hit:.326, dodge:.413, again:.593, end:.93, travel:.85, reach:6.5, width:.54, power:2.95, secondary:true } },
     speed:.95, cost:3, power:1.45 },
   vesper: { origin: 'town', name: 'Vesper', kind: 'Bless  ·  Sunblade', color: '#ffc461', trail: [1,.68,.16],
     lore: 'They melted down the evening bell. Somewhere in the steel, the last note is still ringing.',

@@ -80,7 +80,7 @@ export class Bellwraith {
     const q = new THREE.PlaneGeometry(6, 6); this.arcs = new THREE.Mesh(q, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, depthTest: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { p: { value: 1 }, uP: { value: 1 }, uS: { value: new THREE.Vector2() } }, vertexShader: 'out vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: ARCS })); this.arcs.visible = false; this.arcs.renderOrder = 11; this.arcs.frustumCulled = false; scene.add(this.arcs);
     this.v = Array.from({ length: 12 }, () => V3()); this.q = Array.from({ length: 6 }, Q4); this.M = Array.from({ length: 6 }, () => new THREE.Matrix4()); this.Y = new THREE.Matrix4(); this.axle = V3(); this.ax0 = V3(); this.av = V3(); this.lampAt = V3(); this.r = .55; this.reset(); this.show(false);
   }
-  reset() { const [x, z, f] = this.home; this.x = x; this.z = z; this.y = this.hgt(x, z); this.face = f; this.state = 'sleep'; this.st = 0; this.hp = this.max = HP; this.bar = 0; this.poise = 0; this.cool = 0; this.hit = 0; this.vx = this.vz = 0; this.kx = this.kz = 0; this.path = null; this.pt = 0; this.t = Math.random() * 9; this.phase = 0; this.walk = 0; this.key = ''; this.fade = 1; this.fadeT = .2; this.slump = 1; this.lean = this.leanV = 0; this.roll = this.rollV = 0; this.arm = 0; this.glow = 0; this.shiver = 0; this.th = this.thv = this.ph = this.phv = 0; this.tolls = null; this.ti = 0; this.gone = 0; this.dead = false; this.off = null; this.fresh = 1; this.crack = this.crackTo = 0; this.met = false; this.cap = 0; this.snag = 0; this.doom = 0; this.grace = 0; this.blessed = 0; this.u.uGone.value = 0; this.body.visible = this.mallet.visible = true; this.seen = false; this.tell = null; }
+  reset() { this.flight = null; const [x, z, f] = this.home; this.x = x; this.z = z; this.y = this.hgt(x, z); this.face = f; this.state = 'sleep'; this.st = 0; this.hp = this.max = HP; this.bar = 0; this.poise = 0; this.cool = 0; this.hit = 0; this.vx = this.vz = 0; this.kx = this.kz = 0; this.path = null; this.pt = 0; this.t = Math.random() * 9; this.phase = 0; this.walk = 0; this.key = ''; this.fade = 1; this.fadeT = .2; this.slump = 1; this.lean = this.leanV = 0; this.roll = this.rollV = 0; this.arm = 0; this.glow = 0; this.shiver = 0; this.th = this.thv = this.ph = this.phv = 0; this.tolls = null; this.ti = 0; this.gone = 0; this.dead = false; this.off = null; this.fresh = 1; this.crack = this.crackTo = 0; this.met = false; this.cap = 0; this.snag = 0; this.doom = 0; this.grace = 0; this.blessed = 0; this.u.uGone.value = 0; this.body.visible = this.mallet.visible = true; this.seen = false; this.tell = null; }
   shadow(on) { for (const m of this.parts) m.material = on ? m.userData.b : m.userData.a; }
   show(on) { if (on === this.on) return; this.on = on; for (const m of [...this.parts, ...this.veil.on]) m.visible = on; if (!on) this.arcs.visible = false; if (on && this.gone >= 1) this.body.visible = this.mallet.visible = this.veil.on[0].visible = this.veil.on[2].visible = false; }
 
@@ -157,7 +157,14 @@ export class Bellwraith {
   }
 
   animate(dt, S, fury, g) {
-    const P = this.A; let key = 'loco', ft = .22; this.root.position.set(this.x, this.y, this.z); this.root.rotation.y = this.face;
+    const P = this.A; let key = 'loco', ft = .22; const flight=this.flight;
+    this.root.position.set(this.x, this.y+(flight?.lift||0), this.z);
+    this.root.rotation.set(0,this.face,0,'YXZ');
+    if(flight){
+      const s=Math.sin(this.face),c=Math.cos(this.face);
+      this.root.rotation.x=flight.lean*(flight.x*s+flight.z*c);
+      this.root.rotation.z=flight.lean*(flight.z*s-flight.x*c);
+    }
     if (S === 'wind') { key = 'wind'; ft = .16; this.pose(P, 'idle', this.t * .9, 1); }
     else if (S === 'dizzy') { key = 'dizzy'; ft = .2; this.pose(P, 'dizzy', Math.min(D.clips.dizzy.len, .1 + this.st * 1.15)); }
     else if (S === 'stagger') { key = 'stagger'; ft = .06; this.pose(P, 'hit', .30 + this.st * 1.55); }

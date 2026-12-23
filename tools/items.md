@@ -12,7 +12,13 @@ The Armoury reads all 12 weapons and three passive relics from `game/js/items/eq
 
 Tap or hold left click for a two-handed cleave, rising cut and overhead slam. Each swing spends 3 life once on contact for 45% more damage, storing one drop up to three. At 3 life or less the combo still works without the cost, bonus or new drops. Vessel uses ward instead.
 
-Right-click, press E or tap Rupture to tear a 6.5 metre line through enemies. The line stops at walls. A hit restores 3 life per stored drop and empties the counter. Missing leaves the counter intact. Rupture has a 2.6 second cooldown from the instant of release. Switching weapons clears stored drops.
+Right-click, press E or tap Rupture to tear a 6.5 metre line through enemies. The line deals 2.95 times base damage and stops at walls. A hit restores 3 life per stored drop and empties the counter. Missing leaves the counter intact. Rupture has a 2.6 second cooldown from the instant of release. Switching weapons clears stored drops.
+
+## Killing blows
+
+The killing attack sets the direction of the fall. Sweeps follow the tangent at each enemy, with a small outward push. Thrusts, overheads and Rupture drive forward. A shotgun uses the combined direction of the pellets that connected with each enemy. The impact moves the existing death pose through short collision steps. Reset clears the motion.
+
+Serve the game on port 8123 and run `python tools/tests/impact.py` to exercise each weapon and Rupture against both enemy types.
 
 ## Playing in Bell Square
 

@@ -2,6 +2,7 @@
 // breakables, crows and scraps. No drawing decisions live here beyond placing meshes.
 import * as THREE from 'three';
 import { beginCombo, advanceCombo, resolveCombo, withinCombo } from './items/fencing.js';
+import { launch, moveBody } from './items/impact.js';
 import { BloodFX } from './items/bloodletter.js';
 import { DuskFX } from './items/eventide.js';
 import { IrisFX } from './items/irisFX.js';
@@ -93,7 +94,7 @@ export class Game {
       if (this.cd.fire > 0) return false;
       if (!shot.pierce) {
         const target = input.byTouch ? this.nearest(shot.range) : this.hover;
-        this.face = target ? Math.atan2(target.x-p.x,target.z-p.z) : this.handAim(input,...this.want);
+        this.face = target ? Math.atan2(target.x-p.x,target.z-p.z) : bearing(this,input,shot.range);
       }
       this.sw = SWING.slash; this.state = 'fire'; this.st = 0; this.cd.fire = shot.interval; this.path = null;
       this.hero.stop(.07); this.firing = true; return true;
@@ -111,7 +112,7 @@ export class Game {
     if (this.sw.stage) { this.attack.basePower = this.sw.power; this.attack.power *= this.sw.power; }
     const p = this.pos, fx = Math.sin(this.face), fz = Math.cos(this.face), D = this.sw.dir, side = this.sw.width ? 0 : D, sx = fz * side, sz = -fx * side, inReach = this.sw.stage ? t => withinCombo(this,t) : t => { const dx = t.x - p.x, dz = t.z - p.z, q = Math.hypot(dx, dz); return q < REACH * this.P.reach + t.r && Math.abs((t.y ?? heightAt(t.x, t.z)) - p.y) < 2 && (q < .9 || Math.abs(angDiff(Math.atan2(dx, dz), this.face)) < ARC); }; let near = null, nd = 9, beast = false, boxed = false, bronze = false, wood = false, straw = false, metal = false, lucky = false; const holy = [];  const touch = t => { const d = Math.hypot(t.x - p.x, t.z - p.z); if (d < nd) { nd = d; near = t; } };
     for (const d of this.dummies) if (!d.dead && inReach(d)) { straw = true; touch(d); const holyD = d.blessed > 0, B = this.P.sword(d), crit = B.crit, dmg = B.dmg * (B.twice ? 2 : 1); if (holyD && !B.judged) holy.push(d); if (B.judged) { d.blessed = 0; d.grace = 0; this.spells.verdict(d); } this.P.took(dmg); lucky ||= crit; d.hp -= dmg; d.hit = 1; d.bar = 3.5; d.tx += sx * .15 + fx * .07; d.tz += sz * .15 + fz * .07; d.vx += sx * 5.4 + fx * 2.4; d.vz += sz * 5.4 + fz * 2.4; this.ui.damage(d.x, 2.45, d.z, dmg, crit); this.scatter(d.x + .42, .95, d.z + .42, crit ? 34 : 24, [0xf0c060, 0xd9a040, 0xffdf98, 0xb07c34], { v: 2, up: 3.2, dx: sx * 3.6 + fx * 1.2, dz: sz * 3.6 + fz * 1.2, l: .8, s: R => [.034, .18 + R() * .26, .034] }); if (d.hp <= 0) { d.dead = 5; d.m.visible = false; this.cols.splice(this.cols.indexOf(d.c), 1); this.scatter(d.x, .8, d.z, 46, [0xd4ae62, 0xb98f48, 0x6b4c33, 0xc9b489], { v: 3.4, h: 1.4, l: 2, dx: sx * 3, dz: sz * 3 }); this.snd.smash(0, [d.x, d.z]); this.snd.smash(1, [d.x, d.z]); } }
-    this.noise(11); for (const f of this.foes) if (!f.dead && inReach(f)) { metal = true; if (f.hound) { beast = true; boxed ||= f.state === 'coffin'; } else bronze = true; touch(f); const B = this.P.sword(f), crit = B.crit, dmg = B.dmg; if (f.blessed > 0 && !B.judged) holy.push(f); if (B.judged) { f.blessed = 0; f.grace = 0; this.spells.verdict(f); } this.P.took(dmg * (B.twice ? 2 : 1)); lucky ||= crit; f.poise += this.P.v('sg') / 100; if (B.twice) { f.hurt(B.dmg, 0, 0, this, true); this.ui.damage(f.x, f.y + (f.top || 3.0) + .75, f.z, B.dmg, crit); } f.hurt(dmg, sx * .8 + fx * .7, sz * .8 + fz * .7, this); this.ui.damage(f.x, f.y + (f.top || 3.0) + .2, f.z, dmg, crit); this.scatter(f.x + .35, f.y + 1.2, f.z + .35, crit ? 22 : 14, [0xd8c29a, 0xa98a5e, 0x7a4c38, 0x5a4030], { v: 1.9, up: 3, dx: sx * 3.4 + fx * 1.2, dz: sz * 3.4 + fz * 1.2, l: .7, s: R => [.05, .10 + R() * .16, .02] }); this.scatter(f.x + .2, f.y + 1.9, f.z + .2, crit ? 12 : 6, [0xffd27a, 0xffa53c, 0xfff0c0], { v: 2.6, h: .3, up: 3.4, dx: sx * 4, dz: sz * 4, l: .38, s: () => [.022, .09, .022] }); }
+    this.noise(11); for (const f of this.foes) if (!f.dead && inReach(f)) { metal = true; if (f.hound) { beast = true; boxed ||= f.state === 'coffin'; } else bronze = true; touch(f); const B = this.P.sword(f), crit = B.crit, dmg = B.dmg; if (f.blessed > 0 && !B.judged) holy.push(f); if (B.judged) { f.blessed = 0; f.grace = 0; this.spells.verdict(f); } this.P.took(dmg * (B.twice ? 2 : 1)); lucky ||= crit; f.poise += this.P.v('sg') / 100; if (B.twice) { f.hurt(B.dmg, 0, 0, this, true); this.ui.damage(f.x, f.y + (f.top || 3.0) + .75, f.z, B.dmg, crit); } f.hurt(dmg, sx * .8 + fx * .7, sz * .8 + fz * .7, this); if (f.dead) launch(this,f); this.ui.damage(f.x, f.y + (f.top || 3.0) + .2, f.z, dmg, crit); this.scatter(f.x + .35, f.y + 1.2, f.z + .35, crit ? 22 : 14, [0xd8c29a, 0xa98a5e, 0x7a4c38, 0x5a4030], { v: 1.9, up: 3, dx: sx * 3.4 + fx * 1.2, dz: sz * 3.4 + fz * 1.2, l: .7, s: R => [.05, .10 + R() * .16, .02] }); this.scatter(f.x + .2, f.y + 1.9, f.z + .2, crit ? 12 : 6, [0xffd27a, 0xffa53c, 0xfff0c0], { v: 2.6, h: .3, up: 3.4, dx: sx * 4, dz: sz * 4, l: .38, s: () => [.022, .09, .022] }); }
     for (const f of this.foes) if (f.off && f.off.rest < 9) { const b = { x: f.off.c.x, y: f.off.c.y, z: f.off.c.z, r: .3 }; if (inReach(b)) { touch(b); metal = bronze = true; f.off.rest = 0; f.off.v.set(sx * 3 + fx * 2, 2.6, sz * 3 + fz * 2); f.off.w.set(fz * 6 + (Math.random() - .5) * 4, (Math.random() - .5) * 6, -fx * 6); f.shiver = .03; this.snd.thud(1, [b.x, b.z]); } }
     for (const b of this.breaks) if (!b.burst && inReach(b)) { wood = true; touch(b); b.burst = .085; b.dir = [sx * 3.6 + fx * 2, sz * 3.6 + fz * 2]; }
     for (const t of holy) this.spells.repay(t); if (!near) return; const a = Math.atan2(near.x - p.x, near.z - p.z), r = Math.max(.7, nd - near.r * .6), X = p.x + Math.sin(a) * r, Z = p.z + Math.cos(a) * r, Y = p.y + (beast && !bronze ? .95 : metal ? 1.3 : straw ? 1.15 : .75);
@@ -229,7 +230,8 @@ export class Game {
     else if (this.state === 'dodge') { const D = .44, t = this.st / D; if (t >= 1) this.state = 'free'; else { const v = 12.5 * this.P.rollFar * (1 - t * t * .75); vx = this.dd[0] * v; vz = this.dd[1] * v; tumble = Math.max(.001, t); } }
     else if (this.state === 'slash' && this.sw.stage) {
       const forward = advanceCombo(this,dt);
-      const mobility = Math.max(0,Math.min(1,(this.st-this.sw.hit-.018)/.115));
+      const brace = combo==='blood' ? (this.sw.stage>=3?.105:.058) : .018;
+      const mobility = Math.max(0,Math.min(1,(this.st-this.sw.hit-brace)/.115));
       const step = mobility*SPEED*this.P.speed;
       h.comboWalk = mobility*sp;
       vx = Math.sin(this.turn)*forward + wx*step; vz = Math.cos(this.turn)*forward + wz*step;
@@ -258,7 +260,7 @@ export class Game {
     if (rail) this.firearms.aim(this,input);
     else if (this.firing) this.firearms.fire(this);
     this.firing = false;
-    this.spells.update(dt, raw); this.ripple(dt); for (const f of this.foes) { const q = Math.hypot(f.x - p.x, f.z - p.z), on = q < 30; f.show(on); if (on) f.update(dt, this); } if (this.oven && this.hp < this.maxHp && !this.fallen && (this.wells || [this.oven]).some(q => Math.hypot(p.x - q[0], p.z - q[1]) < (q[2] || 2.6))) { this.heal += dt; if (this.heal > .55) { this.heal = 0; this.mend(20 * (1 + this.P.v('ov') / 100)); this.snd.light(); } } else this.heal = 0;
+    this.spells.update(dt, raw); this.ripple(dt); for (const f of this.foes) { const q = Math.hypot(f.x - p.x, f.z - p.z), on = q < 30; f.show(on); if (on) { if (f.flight) moveBody(this,f,dt); f.update(dt, this); } } if (this.oven && this.hp < this.maxHp && !this.fallen && (this.wells || [this.oven]).some(q => Math.hypot(p.x - q[0], p.z - q[1]) < (q[2] || 2.6))) { this.heal += dt; if (this.heal > .55) { this.heal = 0; this.mend(20 * (1 + this.P.v('ov') / 100)); this.snd.light(); } } else this.heal = 0;
     this.props(dt); this.shake = Math.max(0, this.shake - dt * 1.9);
   }
   pick() { let b = null, m = .95; for (const t of [...this.foes, ...this.dummies, ...this.breaks]) { if (t.dead) continue; const d = t.home || (this.gear.weapon.shot && t.max) ? Math.min(Math.hypot(t.x - this.aim.x, t.z - this.aim.z), Math.hypot(t.x - this.aim.x - .9, t.z - this.aim.z - .9)) - .3 : Math.hypot(t.x - this.aim.x, t.z - this.aim.z); if (d < m) { m = d; b = t; } } return b; }

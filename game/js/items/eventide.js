@@ -31,12 +31,12 @@ const poses=[
    [.93,guard[0]+2*PI,guard[1],guard[2],guard[3]+2*PI,...guard.slice(4)]]
 ];
 
-function sample(h,dt,guard,poses){
+function sample(h,dt,guard,poses,reverse){
   const p=h.twoHandPose ||= {q:guard.slice(),start:guard.slice(),velocity:guard.map(()=>0),carry:guard.map(()=>0),weight:0};
   const w=h.comboMove,t=h.comboTime;
   p.weight+=(1-clamp(h.run*1.55)-p.weight)*(1-Math.exp(-dt*25));
   if(p.move!==w){
-    const chain=w && p.move && (w.secondary || w.stage===p.move.stage%3+1);
+    const chain=w && p.move && (w.secondary || p.move.secondary || w.stage===p.move.stage%3+1);
     p.move=w;
     for(let i=0;i<7;i++){
       if(i===0 || i===3)p.q[i]=Math.atan2(sin(p.q[i]),cos(p.q[i]));
@@ -48,7 +48,7 @@ function sample(h,dt,guard,poses){
     for(let i=0;i<7;i++)p.q[i]+=(guard[i]-p.q[i])*(1-Math.exp(-dt*17));
     return p;
   }
-  const path=poses[w.stage];
+  const path=w.secondary && reverse && p.start[0]>.6 ? reverse : poses[w.stage];
   let k=0;
   while(k<path.length-1 && t>path[k][0])k++;
   const a=path[k-1],b=path[k],c=path[k+1],d=path[k-2],span=b[0]-(a?.[0]||0);
@@ -67,21 +67,25 @@ function sample(h,dt,guard,poses){
 
 export function twoHandPose(h,dt,style){
   const blood=!!style;
-  const {q,weight}=sample(h,dt,style?.guard||guard,style?.poses||poses),w=h.comboMove,t=h.comboTime;
+  const {q,weight}=sample(h,dt,style?.guard||guard,style?.poses||poses,style?.reverse),w=h.comboMove,t=h.comboTime;
   const [yaw,tilt,roll,turn,bend,height,out]=q;
   const a=h.chA+yaw;
   const twist=.42*sin(turn);
   h.root.rotation.y=h.chA+turn-twist;
   const hips=h.b('Hips'), scale=h.root.scale.x;
-  const shift=w ? ease((t-w.wind*.52)/(w.hit-w.wind*.52))*(1-ease((t-w.hit)/(w.again-w.hit))) : 0;
+  const step=w ? ease(t/w.hit) : 0;
+  const settle=w ? ease((t-w.hit)/(w.again-w.hit)) : 0;
+  const load=w ? w.wind*(blood?.78:.52) : 0;
+  const shift=w ? ease((t-load)/(w.hit-load))*(1-settle) : 0;
   hips.position.lerp(hand.set(0,(1.164-bend)/scale,.012+.104*shift),weight);
   hips.quaternion.slerp(local.setFromAxisAngle(vertical,.12*sin(turn)),weight);
   if(weight>.001){
-    const step=w ? ease(t/w.hit) : 0, settle=w ? ease((t-w.hit)/(w.again-w.hit)) : 0;
-    plant(h,true,.29+.13*step*(1-settle),.12*sin(PI*step),weight);
-    plant(h,false,-.34,.13*sin(PI*settle),weight);
+    // Plant the lead boot just before impact and let the back heel follow the hips.
+    const plantTime=blood && w ? ease(t/(w.hit*.83)) : step;
+    plant(h,true,.29+(blood?.19:.13)*plantTime*(1-settle),(blood?.082:.12)*sin(PI*plantTime),weight);
+    plant(h,false,-.34,(blood?.065:.13)*sin(PI*settle),weight);
   }
-  h.b('Spine').rotateX(.09+out*.13+.093*shift);
+  h.b('Spine').rotateX(.09+out*.13+(blood?.158:.093)*shift);
   h.b('Spine2').rotateY(twist);
   h.b('Neck').rotateY(-.42*sin(turn));
   const body=h.chA+turn;
