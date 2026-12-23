@@ -33,7 +33,7 @@ Dark fantasy action RPG in the browser (three.js, no build step). Painted isomet
 
 ## How the open world is made
 
-One painting, 19456 x 12672 pixels (66 pixels are one metre), cut into 1024 squares in `game/art/w/` (`3_5.webp` is what it looks like, `3_5p.webp` how high every pixel stands). `js/world.js` loads them as you walk.
+One painting, 19456 x 12672 pixels (66 pixels are one metre), cut into 1024 squares in `game/art/w/` (four to a file: `3_5.webp` is what it looks like, `3_5p.webp` how high every pixel stands). `js/world.js` loads them as you walk.
 
 1. `tools/world/town3d/js/lay.js`: the layout by hand (roads, water, clearings, names, heights). `land3d.js` puts the objects on it.
 2. `tools/world/open/guides.py`: renders each of the 216 pictures as a rough 3D guide.

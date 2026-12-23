@@ -53,9 +53,18 @@ def squares(only=None):
         c=np.array(S[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1])[np.ix_(ys-ys[0],xs-xs[0])];u=cv2.addWeighted(c,1.45,cv2.GaussianBlur(c,(0,0),.8),-.45,0)[4:-4,4:-4];u=lift(u,x0,y0)
         f=cv2.remap(fade.astype(np.float32),*np.meshgrid(((np.arange(x0,x0+n)+.5)/8-.5).astype(np.float32),((np.arange(y0,y0+n)+.5)/8-.5).astype(np.float32)),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
         if f.min()<1:u=(u*f[...,None]).astype(np.uint8)
-        cv2.imwrite(f'{G}/w/{i}_{j}.webp',u,[cv2.IMWRITE_WEBP_QUALITY,82]);p=strip(A,B,x0,y0,n,n);cv2.imwrite(f'{G}/w/{i}_{j}p.webp',p,[cv2.IMWRITE_WEBP_QUALITY,101]);return [i,j]
-    L=[(i,j) for j in range(13) for i in range(19) if not only or (i,j) in only]
-    with ThreadPoolExecutor(2) as ex:has=[r for r in ex.map(one,L) if r]
+        return [i,j],u,strip(A,B,x0,y0,n,n)
+    # four squares travel together in one file
+    def block(b):
+        n=SQ+2*AP;U=np.zeros((2*n,2*n,3),np.uint8);Q=U.copy();got=[]
+        for k in((0,0),(1,0),(0,1),(1,1)):
+            i,j=b[0]*2+k[0],b[1]*2+k[1]
+            if i>18 or j>12:continue
+            r=one((i,j))
+            if r:got.append(r[0]);U[k[1]*n:k[1]*n+n,k[0]*n:k[0]*n+n]=r[1];Q[k[1]*n:k[1]*n+n,k[0]*n:k[0]*n+n]=r[2]
+        cv2.imwrite(f'{G}/w/{b[0]}_{b[1]}.webp',U,[cv2.IMWRITE_WEBP_QUALITY,82]);cv2.imwrite(f'{G}/w/{b[0]}_{b[1]}p.webp',Q,[cv2.IMWRITE_WEBP_QUALITY,101]);return got
+    L=[(i,j) for j in range(7) for i in range(10) if not only or (i,j) in only]
+    with ThreadPoolExecutor(2) as ex:has=[r for g in ex.map(block,L) for r in g]
     if not only:
         json.dump([f'{i}_{j}' for i,j in has],open(G+'/squares.json','w'),separators=(',',':'));far(S,fade)
     print(len(has),'squares')
