@@ -11,7 +11,10 @@ The viewer loads the game asset and timing file directly. For an offline copy, r
 The 145k triangle GLB has one attack and one idle. Loop Captive while the wheel is stationary.
 Last_Revolution contains root motion on Track, with the torso bracing and recoiling under the Rim joint.
 The skinned mesh and skeleton share Track as their moving parent. Transform the whole scene to place an instance.
-The viewer supplies sparks, sound and warnings. The asset has no town spawner, AI or live damage hooks.
+The viewer supplies sparks, sound and warnings. The fight is in `game/js/broken-wheel.js`; he has no place in the world yet.
+
+**Fight him:** serve `game/` and open `http://localhost:8123/?fight=wheel`. He stands alone in the Drowned Choir, R starts over, nothing is saved.
+Health, damage and how long he can still steer are in `WHEEL` at the top of that file.
 
 The committed GLB is ready to view. To rebake, use Python with NumPy and the original GLB from
 Meshy task `01a2a3bb-3037-7127-8096-7dd793520304`.

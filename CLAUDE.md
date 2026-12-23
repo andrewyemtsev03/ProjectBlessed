@@ -18,7 +18,7 @@ Dark fantasy action RPG in the browser (three.js, no build step). Painted isomet
 | World, painting, camera (`open-world`) | `js/scene.js` `js/world.js` `js/map.js` `js/town.js` `js/style.js` `art/` `tools/world/` |
 | Fighting and rules | `js/game.js` |
 | Hero | `js/hero.js` `hero/` |
-| Enemies | `js/bell.js` `bell/`, `js/hound.js` `hound/`, `js/door.js` `last-door/` |
+| Enemies | `js/bell.js` `bell/`, `js/hound.js` `hound/`, `js/door.js` `last-door/`, `js/broken-wheel.js` `js/wheel.js` `wheel/` |
 | Spells | `js/spells.js` |
 | Skill tree | `js/tree.js` `js/glass.js` `js/passives.js` `tree/` |
 | Sound | `js/audio.js` `snd/` |
