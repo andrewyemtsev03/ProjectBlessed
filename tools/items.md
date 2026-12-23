@@ -2,9 +2,11 @@
 
 A weapon keeps its own model, finish and attack across worlds. Origin tells you where it came from. There is no destination argument to the model builder or weapon selection. A future first-person controller should attach the same mesh to the new hand rig and translate camera input to an aim direction. Bloodletter still swings, and Blue Shift still fires.
 
-## Inspecting the second collection
+## Inspecting the full collection
 
-Serve the repository root with `python -m http.server 8124` and open [the Armoury](http://localhost:8124/tools/arsenal.html). Choose any weapon to rotate or zoom. Shift-drag pans the view. The Armoury lists the ten designs in `game/js/items/designs.js`. Black Iris and Eventide share their respective meshes across the gallery, inventory and game. The other eight designs are still exclusive to the viewer.
+Serve the repository root with `python -m http.server 8124` and open [the Armoury](http://localhost:8124/tools/arsenal.html). Search by name or type, filter by world or availability, and select any item to rotate or zoom. Shift-drag pans the view. Previous and Next follow the filtered list.
+
+The Armoury reads all 12 weapons and three passive relics from `game/js/items/equipment.js`. It adds eight gallery designs from `designs.js` and the 12 Drowned Parish pieces from `gothic.js`. Playable entries take precedence over gallery entries with the same ID, so Black Iris and Eventide each appear once. The new Dark Fantasy models are exclusive to the viewer.
 
 ## Playing in Bell Square
 

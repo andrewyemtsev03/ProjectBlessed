@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Project Blessed · The Armoury</title>
 <style>
 @font-face{font-family:Title;src:url(../game/fonts/gotisch-600.woff2)}
@@ -13,21 +14,26 @@ main{width:min(97%,1780px);margin:auto;text-align:center;padding:2.6vh 2vw 1vh}
 header,footer,.controls,.tools{display:flex;align-items:center;justify-content:space-between;gap:1em}
 header{padding-bottom:1.8vh;border-bottom:1px solid var(--line)}
 .brand{font:clamp(30px,3.1vw,52px)/1 Title;white-space:nowrap}
-.label,h2,.num,.type{font:normal 11px/1.4 Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.label,.type{font:normal 11px/1.4 Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 h1{font:normal clamp(30px,3.3vw,57px)/1 Title;margin:0}
-#racks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:2.2vh 0}
-section+section{border-left:1px solid #b899633d}
-h2{margin:0 0 6px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(10px,.93vw,15px)}
-h2:before,h2:after{content:'';background:#c3a878;width:4px;height:4px;transform:rotate(45deg)}
+#racks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 18px}
+nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0}
+input,select,nav button{background:#0a1017;color:#ebd6b5;border:1px solid var(--line);padding:7px 14px;font:18px Book;min-width:0}
+input{width:24%}
+nav button:hover,select:hover,input:focus{border-color:var(--gold)}
+#count{margin-left:auto}
+#effects{font-size:18px;color:var(--gold);margin-bottom:1em}
+#effects div{margin:.32em 0}
 button{color:inherit;cursor:pointer;background:transparent;font:inherit;border:0;padding:0}
 button:focus-visible,canvas:focus-visible{outline:1px solid var(--gold);outline-offset:1px}
-.card{display:block;width:100%;position:relative;padding:0 0 1.5vh}
-.card+.card{padding-top:1vh}
-.card+.card:before{content:'';position:absolute;top:0;left:28%;width:44%;border-top:1px solid #b8996344}
+.card{display:flex;flex-direction:column;align-items:center;position:relative;padding:12px 0 20px;border:1px solid #af885541;background:radial-gradient(ellipse at top,#28323650,transparent 64%),#090d13aa}
+.card:hover{border-color:var(--c)}
+.card canvas{transition:transform .2s}
+.meta{width:90%;display:flex;justify-content:space-between;color:#c9b392;font:10px Georgia;text-transform:uppercase;letter-spacing:.14em}
+.meta b{font-weight:normal;color:var(--c)}
 .name{font:normal clamp(22px,2.1vw,38px)/1.1 Title;display:block}
 .type{display:block;font-size:clamp(10px,.72vw,13px);margin-top:.65em;color:#b8b6af;letter-spacing:.13em}
-.num{position:absolute;left:9%;top:9%;font-size:11px;color:#b89c70}
-.art{position:relative;display:block;width:min(100%,29vh);aspect-ratio:1;margin:auto;isolation:isolate}
+.art{position:relative;display:block;width:min(100%,30vh,350px);aspect-ratio:1;isolation:isolate}
 .art:before,#space:before{content:'';position:absolute;inset:2%;z-index:-2;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 16%,transparent),transparent)}
 svg{position:absolute;width:78%;height:78%;inset:11%;color:#ac90584f;z-index:-1;pointer-events:none}
 canvas{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 3px #020305) drop-shadow(0 0 6px color-mix(in srgb,var(--c) 17%,transparent))}
@@ -50,27 +56,38 @@ aside h1{font-size:clamp(44px,5.3vw,84px);color:#f5e4c7;margin:14px 0}
 .tools button{border:1px solid var(--line);padding:4px 14px;min-width:40px}
 aside button:hover,#close:hover{color:var(--c)}
 .hint{font-size:17px;color:#c6bcac;margin:10px 0}
+@media(max-width:1100px){#racks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){
-  #racks{display:block}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  section+section{border:0}h2{grid-column:1/-1;margin:16px 0 4px;font-size:13px}
-  .card+.card{padding-top:0}.card+.card:before{display:none}.art{width:min(100%,320px)}
+  #racks{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .art{width:min(100%,320px)}
+  .meta{font-size:9px;letter-spacing:.05em}
+  nav{gap:6px}nav>*{flex:1 1 45%}#count{text-align:right}
+  nav button,input,select{padding:6px;font-size:16px}
   .detail{grid-template-columns:1fr}#space{width:min(90%,48vh)}aside{padding:4px 6vw 12px}
   header .label,footer .label{display:none}header,footer{justify-content:center;flex-wrap:wrap;gap:6px}
   header h1{width:100%;font:14px Book;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-  aside h1{margin:6px 0}#desc{margin:10px 0}.tools{margin-top:10px}.type{letter-spacing:.08em}.num{left:3%}
+  aside h1{margin:6px 0}#desc{margin:10px 0}.tools{margin-top:10px}.type{letter-spacing:.08em}
 }
 </style>
 <main>
-  <header><div class="brand">Project Blessed</div><div class="label">Five worlds &nbsp; ◆ &nbsp; Ten weapons</div><h1>The Armoury</h1></header>
-  <div id="racks"></div>
-  <footer><span class="label">Collection &nbsp; II</span><span>Select a weapon to inspect it in 3D</span><span class="label">Weapon studies</span></footer>
+  <header><div class="brand">Project Blessed</div><div class="label">Featured &nbsp; &#9670; &nbsp; The Drowned Parish</div><h1>The Armoury</h1></header>
+  <nav aria-label="Catalogue filters">
+    <input id="search" type="search" placeholder="Search items" aria-label="Search items">
+    <select id="world" aria-label="World"><option value="">All worlds</option></select>
+    <select id="status" aria-label="Availability"><option value="">All items</option><option>New designs</option><option>Playable</option><option>Relics</option><option>All designs</option></select>
+    <button id="clear">Clear filters</button>
+    <span class="label" id="count" aria-live="polite"></span>
+  </nav>
+  <div id="racks">Preparing the collection&hellip;</div>
+  <p id="empty" hidden>No matches. Try another name or clear the filters.</p>
+  <footer>Select an item to inspect it in 3D</footer>
 </main>
 <dialog aria-labelledby="name">
   <button id="close" aria-label="Close">×</button>
   <div class="detail">
-    <div id="space"><canvas tabindex="0" id="large" aria-label="Weapon model. Use the arrow keys to turn it."></canvas></div>
+    <div id="space"><canvas tabindex="0" id="large" aria-label="Item model. Use the arrow keys to turn it."></canvas></div>
     <aside>
-      <div id="origin" class="label"></div><h1 id="name"></h1><p id="desc"></p>
+      <div id="origin" class="label"></div><h1 id="name"></h1><p id="desc"></p><div id="effects"></div>
       <div class="controls"><button id="prev">← Previous</button><span class="label" id="index"></span><button id="next">Next →</button></div>
       <div class="tools"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
       <p class="hint">Drag to turn · Scroll to zoom · Shift-drag to pan</p>
@@ -80,9 +97,33 @@ aside button:hover,#close:hover{color:var(--c)}
 <script type="importmap">{"imports":{"three":"../game/lib/three.module.min.js"}}</script>
 <script type="module">
 import * as T from 'three';
-import { studies, study } from '../game/js/items/designs.js';
+import { gothic, gothicModel } from '../game/js/items/gothic.js';
+import { weapons, relics } from '../game/js/items/equipment.js';
+import { studies as previous, study } from '../game/js/items/designs.js';
 import { metal } from '../game/js/items/metal.js';
 const $=id=>document.getElementById(id), dialog=document.querySelector('dialog');
+const worlds={town:'Dark Fantasy',ink:'Japanese',retro:'Retro',nouveau:'Art Nouveau',cosmic:'Cosmic'};
+const live={...weapons,...relics};
+const catalog=[
+  ...gothic.filter(w=>!live[w.id]).map(w=>({...w,status:'New',model:gothicModel})),
+  ...previous.filter(w=>!live[w.id]).map(w=>({...w,status:'Design'})),
+  ...Object.entries(live).map(([id,w])=>({...w,id,world:worlds[w.origin]||'Relics',
+    kind:w.kind.split('\u00b7').map(v=>v.trim()).filter(v=>v!==worlds[w.origin]).join(' \u00b7 '),
+    status:relics[id]?'Passive':'Playable'}))
+];
+let studies=catalog;
+const [original,texture]=await Promise.all([
+  fetch('../game/hero/hero.json').then(r=>r.json()).then(j=>j.G.sword),
+  new T.TextureLoader().loadAsync('../game/hero/sword_c.webp')
+]);
+texture.flipY=false;
+texture.wrapS=texture.wrapT=T.RepeatWrapping;
+const steel=metal(true,texture), sword=new T.BufferGeometry();
+const bytes=key=>Uint8Array.from(atob(original[key]),c=>c.charCodeAt(0)).buffer;
+for(const [name,Type,key,n] of [['position',Int16Array,'p',4],['normal',Int8Array,'nm',4],['uv',Uint16Array,'uv',2]])
+  sword.setAttribute(name,new T.BufferAttribute(new Type(bytes(key)),n,true));
+sword.setIndex(new T.BufferAttribute(original.n<65536?new Uint16Array(bytes('i')):new Uint32Array(bytes('i')),1));
+sword.computeBoundingBox();
 const mark='<svg viewBox="-200 -200 400 400" aria-hidden="true" fill="none" stroke="currentColor"><circle r="182"/><circle r="177"/><circle r="166" stroke-dasharray="1 7.7" stroke-width="6"/><circle r="124"/>'+Array.from({length:8},(_,i)=>'<path transform="rotate('+i*45+')" d="M0 -197L-8 -176L0 -154L8 -176Z M0 -154Q-30 -105 0 -47Q30 -105 0 -154 M0 -43V-18"/>').join('')+'</svg>';
 $('space').insertAdjacentHTML('afterbegin',mark);
 const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
@@ -95,11 +136,13 @@ let selected=0, yaw, pitch, zoom, span, roll, offsetX, offsetY, panX, panY;
 const two=n=>String(n).padStart(2,'0');
 function set(i) {
   const {id,world}=studies[i], retro=world==='Retro';
-  item.geometry=study(id);
+  item.geometry=id==='penitent'?sword:(studies[i].model||study)(id);
+  item.material=id==='penitent'?steel:mat;
   mat.uniforms.finish.value=retro?2:world==='Japanese'?1:0;
   item.position.copy(item.geometry.boundingBox.getCenter(new T.Vector3())).multiplyScalar(-2.2);
   yaw=retro?Math.PI+.21:-.21; pitch=.085; zoom=1; panX=panY=0;
-  roll=Math.PI-({fox:.27,tide:.54,wing:.42,dusk:.89,surf:1.04,cherry:.99}[id]??.69);
+  if(id==='widow'||id==='abbot'||id==='wake') pitch=.29;
+  roll=Math.PI-({abbot:0,widow:0,wake:0,witness:0,vestry:.13,thorn:.52,tithe:.21,mire:.55,heart:0,hour:0,fang:0,railgun:1.02,shotgun:1.02,carbine:1.02,fox:.27,tide:.54,wing:.42,dusk:.89,surf:1.04,cherry:.99}[id]??.69);
   // Fit actual vertices in the opening pose, including asymmetric blades and ornaments.
   span=fit();
 }
@@ -129,24 +172,37 @@ function show(i){
   dialog.style.setProperty('--c',w.color);
   $('origin').textContent=w.world+'  ·  '+w.kind;
   $('name').textContent=w.name;
+  const lines=w.effects||[w.effect];
+  $('effects').replaceChildren(...[w.level?'Passive relic at level '+w.level:w.status==='New'?'New design':w.status,...lines].filter(Boolean).map(t=>{
+    const line=document.createElement('div');line.textContent=t;return line;
+  }));
   $('desc').textContent=w.lore;
   $('index').textContent=two(selected+1)+' / '+studies.length;
   if(!dialog.open)dialog.showModal();
   refresh();
 }
-const racks=new Map();
-studies.forEach((w,i)=>{
-  if(!racks.has(w.world)){
-    const s=document.createElement('section');s.innerHTML='<h2>'+w.world+'</h2>';
-    $('racks').append(s);racks.set(w.world,s);
-  }
+for(const name of new Set(catalog.map(w=>w.world))) $('world').add(new Option(name,name));
+const cards=new Map();
+catalog.forEach((w,i)=>{
   const b=document.createElement('button');b.className='card';b.dataset.id=w.id;
   b.style.setProperty('--c',w.color);
-  b.innerHTML='<span class="num">'+two(i+1)+'</span><span class="art">'+mark+'<canvas></canvas></span><span class="name">'+w.name+'</span><span class="type">'+w.kind+'</span>';
-  racks.get(w.world).append(b);
-  set(i);draw(b.querySelector('canvas'),720);
-  b.onclick=()=>show(i);
+  b.innerHTML='<span class="meta"><span>'+w.world+'</span><b>'+w.status+'</b></span><span class="art">'+mark+'<canvas></canvas></span><span class="name">'+w.name+'</span><span class="type">'+w.kind.split('\u00b7').pop().trim()+'</span>';
+  set(i);draw(b.querySelector('canvas'),Math.min(580,Math.ceil(innerWidth*.8)));
+  b.onclick=()=>show(studies.indexOf(w));
+  cards.set(w,b);
 });
+function filter(){
+  const q=$('search').value.trim().toLowerCase(), world=$('world').value;
+  const allowed={'New designs':['New'],Playable:['Playable','Passive'],Relics:['Passive'],'All designs':['Design','New']}[$('status').value];
+  studies=catalog.filter(w=>(!world||w.world===world)&&(!allowed||allowed.includes(w.status))&&
+    [w.name,w.kind,w.world].join(' ').toLowerCase().includes(q));
+  $('racks').replaceChildren(...studies.map(w=>cards.get(w)));
+  $('count').textContent=studies.length+' / '+catalog.length+' items';
+  $('empty').hidden=!!studies.length;
+}
+$('search').oninput=$('world').onchange=$('status').onchange=filter;
+$('clear').onclick=()=>{$('world').value=$('status').value=$('search').value='';filter()};
+filter();
 const canvas=$('large');
 function magnify(by){zoom=Math.max(.6,Math.min(3,zoom*by));refresh()}
 $('in').onclick=()=>magnify(1.25);$('out').onclick=()=>magnify(.8);
