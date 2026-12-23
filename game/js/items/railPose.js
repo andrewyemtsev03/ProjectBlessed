@@ -7,7 +7,7 @@ const vec = () => new THREE.Vector3();
 const shoulder=vec(), reach=vec(), pole=vec(), elbow=vec(), direction=vec(), current=vec();
 const hand=vec(), ahead=vec(), side=vec(), pivot=vec(), target=vec();
 const rot=new THREE.Quaternion(), parent=new THREE.Quaternion(), basis=new THREE.Matrix4();
-function point(joint,child,dir) {
+export function point(joint,child,dir) {
   joint.updateWorldMatrix(true,false);
   child.getWorldPosition(current).sub(direction.setFromMatrixPosition(joint.matrixWorld)).normalize();
   rot.setFromUnitVectors(current,dir);

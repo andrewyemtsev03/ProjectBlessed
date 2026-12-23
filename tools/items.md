@@ -26,9 +26,11 @@ Press **I** or click **Items** while free to move. All weapons are available to 
 
 ## Black Iris
 
-Equip the rapier under Art Nouveau. Aim with the mouse. Tap left click for each move, or hold left click or J to repeat. Touch uses the Fence button. The three diamonds under the rapier show progress. Each move takes a new aim direction.
+Equip the rapier under Art Nouveau. Aim with the mouse. Tap left click for each move, or hold left click or J to repeat. Touch uses the Fence button. The three diamonds under the rapier show progress. Each move takes a new aim direction. Three quick clicks can queue both follow-ups during the first thrust. A dodge takes priority over the queued attacks.
 
 The first thrust has a narrow hit area. The rising cut reaches across the front of the player. The last move drives through a line of targets for double base damage and opens a seven-petal flower on contact. Obstacles block the blade. At base attack speed, waiting over 0.72 seconds after impact resets the sequence. Dodging, channeling, getting interrupted and changing weapon also reset it.
+
+The fencing poses are sampled in `irisPose.js` from the same attack clock that triggers contact in `fencing.js`. If you retime a hit, match its full-extension key and the trail timing in `irisFX.js`. The cut samples the physical blade each frame. The straight strokes follow the point and clip at obstructions.
 
 ## Blue Shift
 

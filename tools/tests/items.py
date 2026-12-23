@@ -181,13 +181,42 @@ with sync_playwright() as p:
     assert page.evaluate('G.game.irisFX.flower.visible')
     page.evaluate('run(65)')
     assert page.evaluate("G.game.state==='free' && !G.game.irisFX.flower.visible")
+    # All three taps arrive before the first recovery. The third must survive the cut.
+    page.mouse.click(1060,360)
+    page.evaluate('run(3)')
+    page.mouse.click(1060,360)
+    page.evaluate('run(3)')
+    page.mouse.click(1060,360)
+    page.evaluate('hit(1);hit(2);run(5)')
+    assert page.evaluate('G.game.irisFX.sweep.visible && G.game.irisFX.sweep.geometry.drawRange.count>0')
+    page.evaluate('hit(3);run(50)')
+    assert page.evaluate("G.game.state==='free' && !G.input.irisThird")
     page.mouse.down()
     page.evaluate('hit(1); hit(2); hit(3)')
     page.mouse.up()
     page.keyboard.press('Space')
     page.evaluate('run(12)')
     assert page.evaluate("G.game.state==='dodge' && !G.game.far")
-    page.evaluate("run(50); G.game.equip('penitent');run(2)")
+    page.evaluate("run(50)")
+    for fps in [30,120]:
+        page.mouse.down()
+        result=page.evaluate('''fps=>{
+          const g=G.game,h=g.hero; const moves=[];
+          for(let i=0;i<fps*2;i++){
+            G.step(1/fps);
+            if(!h.bones.every(b=>b.matrixWorld.elements.every(Number.isFinite)))throw Error('Bad pose');
+            if(g.state==='slash' && g.did && moves.at(-1)!==g.sw.iris){
+              if(g.st!==g.sw.hit || h.fenceTime!==g.st)throw Error('Animation missed contact');
+              moves.push(g.sw.iris);
+              if(moves.length===3)break;
+            }
+          }
+          return moves;
+        }''',fps)
+        assert result==[1,2,3], result
+        page.mouse.up()
+        page.evaluate('run(60)')
+    page.evaluate("G.game.equip('penitent');run(2)")
     assert page.evaluate("!G.game.hero.fencing && !G.game.sw.iris && !G.game.ui.irisIcon")
     assert not errors, errors
     print('Equipment, reload, Black Iris combo, melee, piercing, obstacles, spread, cooldown, strafing, repeat, buffering, dodge, stacks and mobile layout passed.')
