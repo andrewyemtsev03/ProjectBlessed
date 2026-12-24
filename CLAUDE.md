@@ -20,7 +20,7 @@ Dark fantasy action RPG in the browser (three.js, no build step). Painted isomet
 | Hero | `js/hero.js` `js/models.js` `js/silk.js` `js/spirit.js` `js/penitent.js` `js/coat.js` `js/items/worn.js` `hero/` |
 | Enemies | `js/bell.js` `bell/`, `js/hound.js` `hound/`, `js/crow.js` `js/crow-fight.js` `crow/` |
 | Spells | `js/spells.js` |
-| Bosses | `js/lady.js` `lady/` `tools/lady/` |
+| Bosses | `js/lady.js` `js/lady-look.js` `lady/` `tools/lady/` |
 | Skill tree | `js/tree.js` `js/glass.js` `js/passives.js` `tree/` |
 | Sound | `js/audio.js` `snd/` |
 | Menus and HUD | `js/ui.js` `js/cards.js` `index.html` |
