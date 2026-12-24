@@ -30,6 +30,8 @@ export async function voice(snd) {
 }
 
 /* ---- how she looks ---- */
+// her body wears the hero's brushwork with a few lines swapped. If a line it looks for has changed in hero.js, say so loudly: a silent miss once left her invisible
+const swap = (s, ...L) => { for (const [a, b] of L) { if (!(a instanceof RegExp ? a.test(s) : s.includes(a))) console.error('lady.js: hero.js no longer has', String(a)); s = s.replace(a, b); } return s; };
 const NOISE = `float bh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float bv(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(bh(i),bh(i+vec2(1,0)),f.x),mix(bh(i+vec2(0,1)),bh(i+1.),f.x),f.y);}`;
 // the skirt is a bell of glass: it opens when she turns, lags behind the turn, and its panes knock against each other. uSk: open, lag, tremble, lift
 const VERT = `
@@ -42,19 +44,19 @@ void main(){
   vec4 w=vec4((m*vec4(p,1.)).xyz,1.);vO=position;vHd=aCl.y;vG=0.;vW=w.xyz;vN=mat3(m)*n;vU=uv;vec4 v=viewMatrix*w;vV=v.xyz;gl_Position=projectionMatrix*v;
 }`;
 // the hero's brushwork, plus what burns: panes lit from inside (uLit), the head (uHot), its eyes (uEye) and what runs out of them. uBrk: how much glass is gone
-const FR = FRAG.replace('uHit,uId,uMet;', 'uHit,uId;').replace('void main(){', `
+const FR = swap(FRAG, [/,uMet;/, ';'], ['void main(){', `
   in vec3 vO;in float vHd;uniform float uGone,uLit,uHot,uEye,uBrk;float uMet;
   ${NOISE}
   float lid(vec2 e){vec2 q=(vO.xy-e)/vec2(.098,.012+.042*uEye);return smoothstep(1.15,.55,dot(q,q))*smoothstep(1.2,1.32,vO.z);}
   float tear(float x0,float x1,float s){float y=clamp((3.39-vO.y)/.42,0.,1.),x=mix(x0,x1,y)+.012*sin(vO.y*31.+s);return smoothstep(.019,.006,abs(vO.x-x))*step(vO.y,3.42)*smoothstep(2.86,2.98,vO.y)*smoothstep(.95,1.1,vO.z)*(.55+.45*smoothstep(.35,.6,fract(vO.y*1.4+uT*.55+s)));}
-  void main(){float gone=0.;if(uGone>0.){float q=bv(vO.xy*4.+vO.z*3.)*.6+bv(vO.yz*15.+vO.x*7.)*.4,e=q-uGone*1.1;if(e<0.)discard;gone=smoothstep(.08,0.,e);}`)
-  .replace('float ro=nt.b;', `float ro=nt.b,gls=t.a*(1.-vHd);uMet=.95-.5*gls-.5*vHd;
-  if(uBrk>0.&&gls>.35){float az=atan(vO.x-.27,vO.z+.05);vec2 c=vec2(az*4.2+vO.y*.35,vO.y*1.9+az*.7);float h=bh(floor(c)+3.);if(h<uBrk)discard;}`)
-  .replace('oC=vec4(col,1.);', `{float br=.72+.28*bv(vO.xy*2.3+vec2(uT*.7,uT*.4));vec3 gc=t.rgb*(.35+1.3*t.rgb);col+=gc*gls*uLit*br*(gl_FrontFacing?1.:.5);
+  void main(){float gone=0.;if(uGone>0.){float q=bv(vO.xy*4.+vO.z*3.)*.6+bv(vO.yz*15.+vO.x*7.)*.4,e=q-uGone*1.1;if(e<0.)discard;gone=smoothstep(.08,0.,e);}`],
+  ['float ro=nt.b;', `float ro=nt.b,gls=t.a*(1.-vHd);uMet=.95-.5*gls-.5*vHd;
+  if(uBrk>0.&&gls>.35){float az=atan(vO.x-.27,vO.z+.05);vec2 c=vec2(az*4.2+vO.y*.35,vO.y*1.9+az*.7);float h=bh(floor(c)+3.);if(h<uBrk)discard;}`],
+  ['oC=vec4(col,1.);', `{float br=.72+.28*bv(vO.xy*2.3+vec2(uT*.7,uT*.4));vec3 gc=t.rgb*(.35+1.3*t.rgb);col+=gc*gls*uLit*br*(gl_FrontFacing?1.:.5);
     float low=smoothstep(3.55,2.75,vO.y);float fc=max(dot(N,V),0.);fc=.10+.90*fc*fc;col=mix(col,col*.72,vHd);col+=vHd*t.rgb*vec3(1.0,.62,.24)*min(uHot,1.25)*(.20+.70*low)*br*fc;
     float ey=lid(vec2(.509,3.457))+lid(vec2(.894,3.47)),te=tear(.489,.536,0.)+tear(.949,1.004,.4);col=mix(col,vec3(3.6,2.5,1.05),vHd*clamp(ey*uEye*1.4,0.,1.));col=mix(col,vec3(1.9,1.15,.34),vHd*clamp(te,0.,1.)*(.35+.65*min(uHot,1.)));
     float ht=smoothstep(.2,.42,t.r-max(t.g,t.b))*smoothstep(.30,.10,length(vec2(vO.x-.30,(vO.y-4.62)*1.1)))*step(0.,vO.z)*(1.-vHd);col+=vec3(1.1,.06,.05)*ht*(.55+.45*pow(.5+.5*sin(uT*2.6),6.));}
-  col=mix(col,vec3(1.6,.95,.35),gone);oC=vec4(col,1.);`);
+  col=mix(col,vec3(1.6,.95,.35),gone);oC=vec4(col,1.);`]);
 // what lies on the floor: her light, the shadows the pillars cut out of it, where tears will land and what they leave. It adds light and also
 // multiplies what is already painted there, so the window's own glass answers. uA: light x z, yaw, half width. uB: strength, warning, near circle, window
 const FLOOR = `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 v;uniform vec4 uA,uB,uP[3],uD[14],uQ,uK;uniform vec3 uC;uniform float uDk;uniform float uT;${NOISE}
@@ -82,8 +84,8 @@ const RAYF = `precision highp float;layout(location=0) out vec4 oC;layout(locati
 const PANEV = `out vec3 vN,vV;out vec3 c;out float vl;void main(){vec4 w=instanceMatrix*vec4(position,1.);vN=mat3(instanceMatrix)*normal;c=instanceColor;vl=position.x*.5+.5;vec4 e=viewMatrix*w;vV=e.xyz;gl_Position=projectionMatrix*e;}`;
 const PANEF = `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 vN,vV,c;in float vl;uniform float uT;void main(){vec3 N=normalize(mat3(viewMatrix)*vN);float f=pow(abs(N.z),2.),g=pow(1.-abs(N.z),2.);oC=vec4(c*c*(.55+1.1*f)+c*.18+vec3(.9,.75,.5)*smoothstep(.965,1.,abs(N.z))*.35,1.);oG=vec4(N.xy*.5+.5,-vV.z*.01,.77);}`;
 const CLOTHV = `out vec3 vW,vN,vV;out vec2 vU;out float vG;void main(){vG=0.;vU=uv;vW=position;vN=normal;vec4 v=viewMatrix*vec4(position,1.);vV=v.xyz;gl_Position=projectionMatrix*v;}`;
-const CLOTHF = FRAG.replace('void main(){', `uniform float uGone;${NOISE}\n  void main(){float tt=bv(vec2(vU.x*9.,vU.y*3.))*.6+bv(vU*vec2(31.,13.))*.4,hm=vU.y+tt*.42;if(hm>1.04||(vU.y>.45&&bv(vU*vec2(15.,5.)+4.)>.90-.14*vU.y)||tt<uGone*1.2-.1)discard;`)
-  .replace('vec4 t=texture(tC,vU);vec3 nt=texture(tN,vU).rgb;', `float gt=max(smoothstep(.030,.020,min(vU.x,1.-vU.x))*step(.25,bv(vU*vec2(9.,40.))),smoothstep(.975,.99,hm)*step(.5,bv(vU*vec2(40.,9.)))*.8);vec4 t=vec4(mix(vec3(.078,.060,.070)*(.6+.8*bv(vU*vec2(60.,18.))),vec3(.50,.33,.12)*(.6+.6*tt),gt),1.);vec3 nt=vec3(.5,.5,mix(.82,.4,gt));`);
+const CLOTHF = swap(FRAG, ['void main(){', `uniform float uGone;${NOISE}\n  void main(){float tt=bv(vec2(vU.x*9.,vU.y*3.))*.6+bv(vU*vec2(31.,13.))*.4,hm=vU.y+tt*.42;if(hm>1.04||(vU.y>.45&&bv(vU*vec2(15.,5.)+4.)>.90-.14*vU.y)||tt<uGone*1.2-.1)discard;`],
+  ['vec4 t=texture(tC,vU);vec3 nt=texture(tN,vU).rgb;', `float gt=max(smoothstep(.030,.020,min(vU.x,1.-vU.x))*step(.25,bv(vU*vec2(9.,40.))),smoothstep(.975,.99,hm)*step(.5,bv(vU*vec2(40.,9.)))*.8);vec4 t=vec4(mix(vec3(.078,.060,.070)*(.6+.8*bv(vU*vec2(60.,18.))),vec3(.50,.33,.12)*(.6+.6*tt),gt),1.);vec3 nt=vec3(.5,.5,mix(.82,.4,gt));`]);
 
 /* ---- the pillars ---- */
 // cut from the same stone as the choir, with a lily on every head
