@@ -12,8 +12,9 @@ for r,ds,fs in os.walk(G):
         groups.setdefault(k,[]).append(p)
 idx={}
 for k,L in groups.items():
-    o=0
+    o=16 # a header of our own, or a host takes the pack for the picture it begins with
     with open(f'{out}/packs/{k}.bin','wb') as h:
+        h.write(b'\x01PBPACK'.ljust(16,b'\0'))
         for p in sorted(L):b=open(G+p,'rb').read();h.write(b);idx[p]=[k,o,len(b)];o+=len(b)
 shim='''(()=>{const I=%s,P=new Map(),L=new Map(),T={webp:'image/webp',png:'image/png',jpg:'image/jpeg',svg:'image/svg+xml',json:'application/json',mp3:'audio/mpeg',wav:'audio/wav'},root=new URL('.',document.currentScript.src).href,real=window.fetch.bind(window),nap=t=>new Promise(r=>setTimeout(r,t));
 const key=u=>{try{const a=new URL(typeof u==='string'?u:u.url||String(u),document.baseURI).href.split(/[?#]/)[0];return a.startsWith(root)?decodeURIComponent(a.slice(root.length)):'';}catch{return '';}};
