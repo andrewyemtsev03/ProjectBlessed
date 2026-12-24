@@ -2,12 +2,11 @@
 // how high it stands, where you may go, what blocks you, what each place is called.
 import * as THREE from 'three';
 import { DEEP } from './style.js';
-import { heightAt as townAt, setLand, inside } from './town.js';
+import { setLand } from './town.js';
 
 export const LAND = (window.__land || (window.__test && location.search.match(/land=([\w/]+)/)?.[1]) || 'art') + '/'; // which land is loaded: the world, or one of the lab's test lands
-const TILE = n => (window.__town?.includes(n) ? 'lands/town/' : LAND + 'w/') + n; // the lab's lands share the pictures that only show the town
-export const SHEET = { PW: 24576, PH: 16384, X0: 11008, Y0: 8000 }, SQ = 1024, AP = 16; // sheet size, its corner in the grid of the first painting; a square and the rim it shares with its neighbours
-const WALL = { x0: -44.6, x1: 44.6, z0: -58, z1: 36.6 }, inTown = (x, z) => x > WALL.x0 && x < WALL.x1 && z > WALL.z0 && z < WALL.z1;
+const TILE = n => LAND + 'w/' + n;
+export const SHEET = { PW: 6144, PH: 4096, X0: 2642.1, Y0: 1800.2 }, SQ = 1024, AP = 16; // sheet size, its corner in the grid of the first painting; a square and the rim it shares with its neighbours
 const bits = async u => { const b = await createImageBitmap(await (await fetch(u)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), c = new OffscreenCanvas(b.width, b.height), x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(b, 0, 0); return x.getImageData(0, 0, b.width, b.height); };
 
 export async function loadLand() {
@@ -19,13 +18,13 @@ export async function loadLand() {
   const cols = D.cols.map(a => a.length === 5 ? { x: a[0], z: a[1], r: a[2], y: a[3], h: a[4], disc: true } : { x: a[0], z: a[1], hw: a[2], hd: a[3], c: a[4], s: a[5], y: a[6], h: a[7], r: Math.hypot(a[2], a[3]) }), box = new Map(), none = [];
   for (const c of cols) { const q = c.r + 1.2; for (let i = Math.floor((c.x - q) / 4); i <= (c.x + q) / 4; i++) for (let j = Math.floor((c.z - q) / 4); j <= (c.z + q) / 4; j++) { const k = i * 1000 + j; if (!box.has(k)) box.set(k, []); box.get(k).push(c); } }
   const L = {
-    D, cols, inTown, size: N / GS, height: (x, z) => at(H, x, z), room: (x, z) => at(F, x, z), near: (x, z) => box.get(Math.floor(x / 4) * 1000 + Math.floor(z / 4)) || none,
+    D, cols, size: N / GS, height: (x, z) => at(H, x, z), room: (x, z) => at(F, x, z), near: (x, z) => box.get(Math.floor(x / 4) * 1000 + Math.floor(z / 4)) || none,
     // keep off water, cliffs and the thick of the woods: slide along their edge
     limit(p, r) { for (let n = 0; n < 4; n++) { const d = at(F, p.x, p.z); if (d >= r) return n > 0; let gx = at(F, p.x + .4, p.z) - at(F, p.x - .4, p.z), gz = at(F, p.x, p.z + .4) - at(F, p.x, p.z - .4); const l = Math.hypot(gx, gz); if (l < 1e-3) return true; p.x += gx / l * (r - d) * 1.02; p.z += gz / l * (r - d) * 1.02; } return true; },
-    soft: (x, z) => !inTown(x, z) && at(H, x, z) < 9 && !D.hard.some(q => Math.abs((x - q[0]) * q[3] - (z - q[1]) * q[2]) < q[5] && Math.abs((x - q[0]) * q[2] + (z - q[1]) * q[3]) < q[4]),
+    soft: (x, z) => at(H, x, z) < 9 && !D.hard.some(q => Math.abs((x - q[0]) * q[3] - (z - q[1]) * q[2]) < q[5] && Math.abs((x - q[0]) * q[2] + (z - q[1]) * q[3]) < q[4]),
     grid() { const G = { x: GX, z: GZ, w: N, h: N, b: new Uint8Array(N * N) }; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) if (F[j * N + i] < .44) G.b[j * N + i] = 1; return G; },
   };
-  setLand(L.height, inTown); void townAt; void inside; return L;
+  setLand(L.height); return L;
 }
 
 // the painting itself. Each square is its own flat piece with its own two pictures: what it looks like, and how high every pixel stands

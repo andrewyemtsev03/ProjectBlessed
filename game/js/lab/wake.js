@@ -6,6 +6,7 @@ import { Grass } from './grass.js';
 import { Stones } from './stones.js';
 import { Trees } from './trees.js';
 import { Urns } from './urns.js';
+import { Gate } from './gate.js';
 import { Marks, Sparks, Gleam } from './marks.js';
 
 const PITCH = .76;
@@ -35,6 +36,7 @@ export async function wake({ game, land, U, scene, cam, yaw, hgt, size, image, s
     game.strike = function (...a) { const n = linen.strike(this); if (n) { out.gleam?.cut(); snd.play('sack', { g: .5, r: 1.5, w: .05 }); snd.swing(1); } return strike.apply(this, a); };
     jobs.push(dt => linen.update(dt, game, cam, size(), k => { if (U.uT.value - last > .12) { last = U.uT.value; snd.play('wings', { g: Math.min(.8, .2 + k * .07), r: .55, w: .05, vary: .12 }); } }));
   }
+  if (L.gate) { const g = out.gate = new Gate(scene, U, game, hgt, L.gate); game.grid(); jobs.push(dt => g.update(dt, snd)); }
   if (L.veil) { const V = out.veil = new Linen(scene, U, await image(LAND + 'veil.webp', { mip: 1 }), { veil: [0, 0, 1, 1, L.veil.as] }, [L.veil], yaw, hgt); out.gleam2 = new Gleam(scene, U, V.lamps); jobs.push(dt => V.update(dt, game, cam, size())); }
   out.update = dt => { for (const f of jobs) f(dt); }; return out;
 }
