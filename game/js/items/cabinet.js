@@ -3,11 +3,12 @@ import { weapons, relics, stacks } from './equipment.js';
 import { study } from './designs.js';
 import { forge } from './forge.js';
 import { metal } from './metal.js';
+import { worn, PIECES } from './worn.js';
 
 const $ = id => document.getElementById(id);
 
 // Lazy, event-driven inspection. No animation loop or extra rendering while playing.
-function display(canvas, original, texture) {
+function display(canvas, original, texture, hero) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   const camera = new THREE.OrthographicCamera(-1,1,1,-1,.01,10), scene = new THREE.Scene();
   camera.position.z = 4;
@@ -32,8 +33,9 @@ function display(canvas, original, texture) {
   };
   return (key, small = false) => {
     const old = key === 'penitent', relic = !!relics[key], retro = weapons[key]?.origin === 'retro';
-    const g = item.geometry = old ? original : key==='dusk' ? study(key) : forge(key);
-    item.material = old ? iron : forged;
+    const cloth = worn[key] && hero.parts[hero.pieces[key][0]];
+    const g = item.geometry = cloth ? cloth.geometry : old ? original : key==='dusk' ? study(key) : forge(key);
+    item.material = cloth ? (cloth.shown ||= metal(true,cloth.userData.a.uniforms.tC.value)) : old ? iron : forged;
     canvas.dataset.style = retro ? 'retro' : weapons[key]?.origin === 'ink' ? 'ink' : 'town';
     forged.uniforms.finish.value = retro ? 2 : weapons[key]?.origin === 'ink' ? 1 : 0;
     if (!g.boundingBox) g.computeBoundingBox();
@@ -43,6 +45,7 @@ function display(canvas, original, texture) {
     pivot.scale.setScalar((relic ? 1.48 : key==='dusk' ? 1.78 : small ? 2.33 : retro ? 1.86 : 2.12)/span);
     angle = retro ? Math.PI+.28 : -.17;
     pivot.rotation.set(.04,angle,Math.PI-(relic ? 0 : retro ? 1.12 : small ? .785 : .65),'ZXY');
+    if (cloth) { pivot.scale.setScalar((small ? 1.75 : 1.6)/span); angle = .35; pivot.rotation.set(.28,angle,0,'XYZ'); }
     const pixels = small ? 160 : Math.min(1536,Math.max(720,canvas.clientWidth*2));
     renderer.setSize(pixels,pixels,false);
     draw();
@@ -55,7 +58,7 @@ export function cabinet(game, input, resume, save) {
   box.innerHTML = `<div class="arm-wrap">
     <header><h2 id="arm-title">The Reliquary</h2><button id="arm-close">Close</button></header>
     <div class="arm-layout">
-      <nav aria-label="Equipment"><h3>Dark fantasy</h3><div id="arm-town"></div>
+      <nav aria-label="Equipment"><h3>Worn</h3><div id="arm-worn"></div><h3>Dark fantasy</h3><div id="arm-town"></div>
         <h3>Japanese</h3><div id="arm-ink"></div><h3>Retro</h3><div id="arm-retro"></div>
         <h3>Art Nouveau</h3><div id="arm-nouveau"></div>
         <h3>Cosmic</h3><div id="arm-cosmic"></div>
@@ -77,7 +80,7 @@ export function cabinet(game, input, resume, save) {
       </article>
     </div></div>`;
   document.body.append(box);
-  const all = {...weapons,...relics}, buttons = {};
+  const all = {...weapons,...relics,...worn}, buttons = {};
   const original = game.hero.originalBlade, texture = game.hero.original.uniforms.tC.value;
   let show, selected;
   function select(id) {
@@ -94,13 +97,13 @@ export function cabinet(game, input, resume, save) {
     for (const [k,b] of Object.entries(buttons)) {
       b.setAttribute('aria-pressed',id === k);
       const count = relics[k] && stacks(game.level,k);
-      b.querySelector('small').textContent = relics[k] ? (count ? '×'+count : 'Lv. '+relics[k].level) : game.gear.primary === k ? '◆' : '';
+      b.querySelector('small').textContent = relics[k] ? (count ? '×'+count : 'Lv. '+relics[k].level) : game.gear.primary === k || game.gear.worn.has(k) ? '◆' : '';
       b.classList.toggle('locked',count === 0);
-      b.setAttribute('aria-label',all[k].name + (game.gear.primary === k ? ', equipped' : ''));
+      b.setAttribute('aria-label',all[k].name + (game.gear.primary === k ? ', equipped' : game.gear.worn.has(k) ? ', worn' : ''));
     }
     const eq = $('arm-equip'), active = game.gear.primary === id;
     eq.hidden = !!relic;
-    eq.disabled = active; eq.textContent = active ? 'Equipped' : 'Equip weapon';
+    eq.disabled = active; eq.textContent = worn[id] ? (game.gear.worn.has(id) ? 'Take off' : 'Put on') : active ? 'Equipped' : 'Equip weapon';
     $('arm-state').textContent = relic ?
       (n ? 'Active  ·  '+n+' / 3 stacks'+(n < 3 ? '  ·  Next at level '+(spec.level+n*3) : '') : 'Unlocks at level '+spec.level+'  ·  Stacks automatically') :
       spec.combo==='blood' ? (document.body.classList.contains('touch') ? 'Tap Cleave to store drops, then Rupture to reclaim them.' : 'Hold left click to chain cuts. Right-click to reclaim the drops.') :
@@ -114,7 +117,7 @@ export function cabinet(game, input, resume, save) {
   }
   function build() {
     const canvas = $('arm-art');
-    show = display(canvas,original,texture);
+    show = display(canvas,original,texture,game.hero);
     for (const [id,spec] of Object.entries(all)) {
       const b = buttons[id] = document.createElement('button');
       b.dataset.item = id; b.title = spec.name; b.onclick = () => { game.snd.book(); select(id); };
@@ -126,7 +129,7 @@ export function cabinet(game, input, resume, save) {
     }
   }
   $('arm-equip').onclick = () => {
-    game.equip(selected); game.snd.play('clank',{g:.45}); save(); select(selected); buttons[selected].focus({preventScroll:true});
+    if (worn[selected]) game.wear(selected, !game.gear.worn.has(selected)); else { game.equip(selected); game.snd.play('clank',{g:.45}); } save(); select(selected); buttons[selected].focus({preventScroll:true});
   };
   $('arm-close').onclick = () => box.close();
   addEventListener('keydown', e => {

@@ -1,4 +1,4 @@
-// hero.js: a hero with no body, only what is worn: hat, coat, belt, gloves and boots on an unseen skeleton, blended between
+// hero.js: a hero with no body, only power (spirit.js) and what is worn over it: hat, coat, belt, gloves and boots, each on or off, blended between
 // recorded moves. The coat's skirt is simulated as cloth (coat.js); the pieces are made by tools/models/hero-outfit/.
 import * as THREE from 'three';
 import { study } from './items/designs.js';
@@ -10,6 +10,8 @@ import { forge } from './items/forge.js';
 import { metal } from './items/metal.js';
 import { U } from './style.js';
 import { Skirt } from './coat.js';
+import { Spirit } from './spirit.js';
+import { PIECES, BARE } from './items/worn.js';
 
 export const SIZE = 1.2;
 // One attack, two directions. Times are seconds from the click; c holds the moments of the recorded swing they map to.
@@ -28,9 +30,9 @@ let D = null; // loaded once, before the first hero is made
 export const bytes = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
 export const pic = async (url, n) => { const t = new THREE.Texture(await createImageBitmap(await (await fetch(url)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); t.flipY = false; t.premultiplyAlpha = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = n; t.needsUpdate = true; return t; };
 export async function loadHero(base = 'hero/') {
-  const names = ['coat', 'lining', 'belt', 'hat', 'gloveL', 'gloveR', 'boot', 'sword'].flatMap(n => [n + '_c', n + '_n']); const [j, fit, ...t] = await Promise.all([fetch(base + 'hero.json').then(r => r.json()), fetch(base + 'outfit.json').then(r => r.json()), ...names.map(n => pic(base + n + '.webp', 4))]);
+  const names = ['coat', 'lining', 'belt', 'hat', 'gloveL', 'gloveR', 'boot', 'sword'].flatMap(n => [n + '_c', n + '_n']); const [j, fit, soul, ...t] = await Promise.all([fetch(base + 'hero.json').then(r => r.json()), fetch(base + 'outfit.json').then(r => r.json()), fetch(base + 'spirit.json').then(r => r.json()), ...names.map(n => pic(base + n + '.webp', 4))]);
   const tex = Object.fromEntries(names.map((n, i) => [n, t[i]])), geo = {};
-  for (const [k, g] of Object.entries({ ...j.G, ...fit.G })) { const b = new THREE.BufferGeometry(), at = (n, T, s, z) => b.setAttribute(n, new THREE.BufferAttribute(new T(bytes(s)), z, T !== Float32Array)); at('position', Int16Array, g.p, 4); at('normal', Int8Array, g.nm, 4); at('uv', Uint16Array, g.uv, 2); if (g.j) { b.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(bytes(g.j)), 4)); at('skinWeight', Uint8Array, g.w, 4); } if (g.cu) { at('aCu', Float32Array, g.cu, 2); at('aCo', Int16Array, g.co, 4); at('aCn', Int8Array, g.cn, 4); } b.setIndex(new THREE.BufferAttribute(g.n < 65536 ? new Uint16Array(bytes(g.i)) : new Uint32Array(bytes(g.i)), 1)); geo[k] = b; }
+  for (const [k, g] of Object.entries({ ...j.G, ...fit.G, ...soul.G })) { const b = new THREE.BufferGeometry(), at = (n, T, s, z) => b.setAttribute(n, new THREE.BufferAttribute(new T(bytes(s)), z, T !== Float32Array)); at('position', Int16Array, g.p, 4); at('normal', Int8Array, g.nm, 4); at('uv', Uint16Array, g.uv, 2); if (g.j) { b.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(bytes(g.j)), 4)); at('skinWeight', Uint8Array, g.w, 4); } if (g.r) at('aR', Uint8Array, g.r, 4); if (g.cu) { at('aCu', Float32Array, g.cu, 2); at('aCo', Int16Array, g.co, 4); at('aCn', Int8Array, g.cn, 4); } b.setIndex(new THREE.BufferAttribute(g.n < 65536 ? new Uint16Array(bytes(g.i)) : new Uint32Array(bytes(g.i)), 1)); geo[k] = b; }
   const clips = {}, nb = j.bones.length, hip = j.bones[0].w; for (const [k, c] of Object.entries(j.clips)) { const q = new Int16Array(bytes(c.q)), h = new Float32Array(bytes(c.h)), Q = new Float32Array(q.length); for (let i = 0; i < q.length; i++) Q[i] = q[i] / 32767;
     // the game moves him, so travel is taken out of the clip and only the sway stays
     const s = k === 'roll' ? 0 : k === 'dead' ? 1e9 : 9; if (k === 'roll') for (let f = 0; f < c.f; f++) { h[f * 3] = hip[0]; h[f * 3 + 2] = hip[2]; } else if (k !== 'dead' && k !== 'slash') { const o = h.slice(); for (let f = 0; f < c.f; f++) for (const a of [0, 2]) { let m = 0, w = 0; for (let g = 0; g < c.f; g++) { const e = Math.exp(-(((g - f) / s) ** 2) / 2); m += o[g * 3 + a] * e; w += e; } h[f * 3 + a] = hip[a] + (o[f * 3 + a] - m / w) * .8; } } else { const f0 = k === 'slash' ? 10 : 0, x = h[f0 * 3], z = h[f0 * 3 + 2]; for (let f = 0; f < c.f; f++) { h[f * 3] += hip[0] - x; h[f * 3 + 2] += hip[2] - z; } }
@@ -80,7 +82,10 @@ void main(){
   float glass=vG*smoothstep(.55,.8,al.r)*smoothstep(.22,.42,al.r-al.b);col=mix(col,al*vec3(1.75,1.5,1.2)*(1.+.08*sin(uT*9.)+.06*sin(uT*23.)),glass);
   col=mix(col,vec3(.95,.5,.35),uHit*.55);oC=vec4(col,1.);oG=vec4(normalize(mat3(viewMatrix)*mix(G,N,.25)).xy*.5+.5,-vV.z*.01,uId);
 }`;
-const skinMat = (tex, id, o = {}) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, vertexShader: VERT, fragmentShader: FRAG, defines: { SIZE: SIZE.toFixed(3), CR: D.cloth.R, ...(o.cloth ? { CLOTH: 1 } : {}) }, uniforms: { ...U, uHit: o.hit, tC: { value: D.tex[tex + '_c'] }, tN: { value: D.tex[tex + '_n'] }, uId: { value: id }, uMet: { value: o.met || 0 }, uUV: { value: o.uv || 1 }, uCl: { value: o.cloth || null } } });
+// a garment comes out of the light that he is, and goes back into it: uForm 0 to 1
+const WEAR = FRAG.replace('void main(){', `uniform float uForm;float wh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float wn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(wh(i),wh(i+vec3(1,0,0)),f.x),mix(wh(i+vec3(0,1,0)),wh(i+vec3(1,1,0)),f.x),f.y),mix(mix(wh(i+vec3(0,0,1)),wh(i+vec3(1,0,1)),f.x),mix(wh(i+vec3(0,1,1)),wh(i+1.),f.x),f.y),f.z);}
+  void main(){float glow=0.;if(uForm<1.){float q=wn(vec3(vU*9.,1.))*.6+wn(vec3(vU*31.,4.))*.4,e=uForm*1.25-q;if(e<0.)discard;glow=smoothstep(.22,.0,e);}`).replace('oC=vec4(col,1.);', 'col=mix(col,vec3(.62,.90,1.05)*1.5,glow);oC=vec4(col,1.);');
+const skinMat = (tex, id, o = {}) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, vertexShader: VERT, fragmentShader: o.form ? WEAR : FRAG, defines: { SIZE: SIZE.toFixed(3), CR: D.cloth.R, ...(o.cloth ? { CLOTH: 1 } : {}) }, uniforms: { ...U, uHit: o.hit, tC: { value: D.tex[tex + '_c'] }, tN: { value: D.tex[tex + '_n'] }, uId: { value: id }, uMet: { value: o.met || 0 }, uUV: { value: o.uv || 1 }, uForm: o.form || { value: 1 }, uCl: { value: o.cloth || null } } });
 export const depthOf = m => { const d = m.clone(); d.uniforms = m.uniforms; d.fragmentShader = 'precision highp float;out vec4 o;void main(){o=vec4(1.);}'; d.polygonOffset = true; d.polygonOffsetFactor = 1.5; d.polygonOffsetUnits = 3; return d; };
 
 // a second copy of a figure that shows only where the picture hides it: comic hatching over roof and wall
@@ -100,16 +105,16 @@ export class Hero {
     const sc = this.root.scale.x; this.root.scale.setScalar(1); this.root.updateMatrixWorld(true); const inv = this.bones.map(b => b.matrixWorld.clone().invert()); this.root.scale.setScalar(sc); this.skel = new THREE.Skeleton(this.bones, inv); this.b = n => this.bones[D.bones.findIndex(b => b.n === n)];
     this.P = { q: new Float32Array(nb * 4), h: new Float32Array(3) }; this.F = { q: new Float32Array(nb * 4), h: new Float32Array(3) }; this.A = { q: new Float32Array(nb * 4), h: new Float32Array(3) }; this.B = { q: new Float32Array(nb * 4), h: new Float32Array(3) };
     this.cloak = new Skirt(this, D.cloth, SIZE); this.parts = []; const add = (geo, mat, parent, skinned) => { const m = skinned ? new THREE.SkinnedMesh(D.geo[geo], mat) : new THREE.Mesh(D.geo[geo], mat); if (skinned) { m.bindMode = 'detached'; m.bind(this.skel, new THREE.Matrix4()); } m.frustumCulled = false; m.layers.enable(2); m.userData = { a: mat, b: depthOf(mat) }; parent.add(m); this.parts.push(m); return m; };
-    const hit = this.hit, cloth = this.cloak.tex; add('coat', skinMat('coat', .30, { hit, cloth }), scene, 1); add('lining', skinMat('lining', .62, { hit, cloth, uv: 8 }), scene, 1); add('belt', skinMat('belt', .45, { hit, cloth, met: .2 }), scene, 1);
-    const boot = skinMat('boot', .38, { hit }); add('bootL', boot, scene, 1); add('bootR', boot, scene, 1); this.open = add('gloveL', skinMat('gloveL', .52, { hit }), scene, 1);
+    const hit = this.hit, cloth = this.cloak.tex; this.forms = Object.fromEntries(PIECES.map(k => [k, { value: BARE ? 0 : 1 }])); this.wants = Object.fromEntries(PIECES.map(k => [k, !BARE])); this.form = {}; const { hat: fHat, coat: fCoat, belt: fBelt, gloves: fGlove, boots: fBoot } = this.forms; add('coat', skinMat('coat', .30, { hit, cloth, form: fCoat }), scene, 1); add('lining', skinMat('lining', .62, { hit, cloth, uv: 8, form: fCoat }), scene, 1); add('belt', skinMat('belt', .45, { hit, cloth, met: .2, form: fBelt }), scene, 1);
+    const boot = skinMat('boot', .38, { hit, form: fBoot }); add('bootL', boot, scene, 1); add('bootR', boot, scene, 1); this.open = add('gloveL', skinMat('gloveL', .52, { hit, form: fGlove }), scene, 1);
     // the hat rides a little loose over where a head would be; the gripping gloves go wherever the weapon goes
-    const loose = b => { const g = new THREE.Group(); this.b(b).add(g); return g; }, grip = skinMat('gloveR', .52, { hit }); this.hat = loose('Head'); this.hatV = [0, 0, 0, 0, 0, 0]; add('hat', skinMat('hat', .75, { hit }), this.hat, 0); this.fist = loose('RightHand'); add('gloveR', grip, this.fist, 0); this.fist2 = loose('LeftHand'); this.shut = add('fistL', grip, this.fist2, 0);
+    const loose = b => { const g = new THREE.Group(); this.b(b).add(g); return g; }, grip = skinMat('gloveR', .52, { hit, form: fGlove }); this.hat = loose('Head'); this.hatV = [0, 0, 0, 0, 0, 0]; add('hat', skinMat('hat', .75, { hit, form: fHat }), this.hat, 0); this.fist = loose('RightHand'); add('gloveR', grip, this.fist, 0); this.fist2 = loose('LeftHand'); this.shut = add('fistL', grip, this.fist2, 0);
     // sword: grip in the palm, blade out past the thumb
     const hand = this.b('RightHand'), tip = this.b('RightHandMiddle4'); this.root.updateMatrixWorld(true); const hq = hand.getWorldQuaternion(new THREE.Quaternion()), hp = hand.getWorldPosition(new THREE.Vector3()), tp = tip.getWorldPosition(new THREE.Vector3()), fing = tp.clone().sub(hp).normalize(), blade = new THREE.Vector3(0, .1, 1).addScaledVector(fing, .35); blade.normalize(); const flat = new THREE.Vector3().crossVectors(fing, blade).normalize(), wide = new THREE.Vector3().crossVectors(blade, flat).normalize();
     // the model's blade points down -Y, its edge along X
     const m4 = new THREE.Matrix4().makeBasis(wide, blade.clone().negate(), new THREE.Vector3().crossVectors(wide, blade.clone().negate())), q = new THREE.Quaternion().setFromRotationMatrix(m4); this.sword = new THREE.Group(); this.sword.quaternion.copy(hq.clone().invert().multiply(q)); this.sword.position.copy(tip.position).multiplyScalar(.95); this.sword.scale.setScalar(.70); hand.add(this.sword); const sw = add('sword', skinMat('sword', .85, { met: 1, hit: this.hit }), this.sword, 0); sw.position.y = -1.67;
     // where a roof or wall hides him he is still drawn, as gold hatching over the paint
-    this.veil = veil(scene, this.parts, this.skel, [1, .72, .34]);
+    this.spirit = new Spirit(this, scene, D.geo.spirit); this.veil = veil(scene, [...this.parts, this.spirit.body], this.skel, [1, .72, .34]); this.pieces = { coat: [0, 1], belt: [2], boots: [3, 4], hat: [6], gloves: [5, 7, 8] }; /* places in parts */
     this.blade = sw; this.originalBlade = sw.geometry; this.original = sw.userData.a; this.outline = this.veil.on[this.parts.indexOf(sw)]; this.openV = this.veil.on[this.parts.indexOf(this.open)]; this.shutV = this.veil.on[this.parts.indexOf(this.shut)]; this.handQ = this.sword.quaternion.clone();
     this.ribbon = new Ribbon(scene); this.carry = [['RightArm', .68], ['RightForeArm', .75], ['RightHand', .8]].map(([n, k]) => [D.bones.findIndex(b => b.n === n), k]); this.lamp = new THREE.Vector3(); this.pose(this.P, 'idle', 0, 1); this.apply(this.P);
   }
@@ -150,10 +155,14 @@ export class Hero {
     this.sword.parent.getWorldQuaternion(parent);
     this.sword.quaternion.copy(parent.invert().multiply(world));
   }
+  // put a piece on, or take it off. now: without the show
+  dress(k, on, now) { if (this.wants[k] === on && !now) return; this.wants[k] = on; if (now) this.forms[k].value = on ? 1 : 0; else { const L = [], v = new THREE.Vector3(); for (const [a, b] of { hat: [['Head', 'HeadTop_End']], coat: [['Hips', 'Neck'], ['LeftArm', 'LeftHand'], ['RightArm', 'RightHand'], ['LeftUpLeg', 'LeftLeg'], ['RightUpLeg', 'RightLeg']], belt: [['Hips', 'Spine']], gloves: [['LeftHand', 'LeftHandMiddle4'], ['RightHand', 'RightHandMiddle4']], boots: [['LeftLeg', 'LeftFoot'], ['RightLeg', 'RightFoot']] }[k]) for (let i = 0; i < 7; i++) { v.setFromMatrixPosition(this.b(a).matrixWorld).lerp(this.lamp2 = (this.lamp2 || new THREE.Vector3()).setFromMatrixPosition(this.b(b).matrixWorld), i / 6); L.push([v.x + (Math.random() - .5) * .3, v.y + (Math.random() - .5) * .15, v.z + (Math.random() - .5) * .3]); } this.spirit.burst(L); } }
+  // who shows: every garment as far as it has formed, and the light wherever there is none
+  cover(dt) { for (const k of PIECES) { const f = this.forms[k]; f.value = Math.max(0, Math.min(1, f.value + (this.wants[k] ? 1 : -1) * dt / .55)); this.form[k] = f.value; const on = f.value > 0; for (const i of this.pieces[k]) { const m = this.parts[i], v = this.veil.on[i], hand = m === this.open ? !this.two : m === this.shut ? this.two : true; m.visible = v.visible = on && hand; } } this.spirit.update(dt, this.form); }
   // gloves close on the weapon, and the hat drags behind every start, stop and turn
   wear(dt) {
     this.fist.position.copy(this.sword.position); this.fist.quaternion.copy(this.gun ? this.handQ : this.sword.quaternion);
-    const two = (this.combo === 'blood' || this.combo === 'dusk') && !this.chOn && !(this.cast < .62) && !this.tumble; this.open.visible = this.openV.visible = !two; this.shut.visible = this.shutV.visible = two;
+    const two = (this.combo === 'blood' || this.combo === 'dusk') && !this.chOn && !(this.cast < .62) && !this.tumble; this.two = two;
     this.root.updateMatrixWorld(true);
     if (two) { const Q = this.w4 || (this.w4 = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Vector3(), new THREE.Vector3()]); this.sword.getWorldQuaternion(Q[0]); this.fist2.parent.getWorldQuaternion(Q[1]); this.fist2.quaternion.copy(Q[1].invert().multiply(Q[0])); this.b('LeftHand').getWorldPosition(Q[2]); this.sword.getWorldPosition(Q[3]); const v = this.w5 || (this.w5 = new THREE.Vector3()); v.set(0, 1, 0).applyQuaternion(Q[0]); Q[2].copy(Q[3]).addScaledVector(v, Math.max(.16, Q[2].sub(Q[3]).dot(v))); this.fist2.position.copy(this.fist2.parent.worldToLocal(Q[2])); }
     const V = this.hatV, m = this.b('Head').matrixWorld.elements, f = this.root.rotation.y, c = Math.cos(f), s = Math.sin(f); if (this.hatP && dt > 0) { const k = Math.min(dt, .033), vx = (m[12] - this.hatP[0]) / dt, vy = (m[13] - this.hatP[1]) / dt, vz = (m[14] - this.hatP[2]) / dt, lim = (x, a) => Math.max(-a, Math.min(a, x)), want = [lim(-(vx * s + vz * c) * .035, .22), lim((vx * c - vz * s) * .03, .16), lim(-vy * .022, .06) + .012 * Math.sin(this.t * 1.9)]; for (let i = 0; i < 3; i++) { V[i + 3] += ((want[i] - V[i]) * 150 - V[i + 3] * 13) * k; V[i] += V[i + 3] * k; } } (this.hatP ||= [0, 0, 0]).splice(0, 3, m[12], m[13], m[14]);
@@ -221,7 +230,7 @@ export class Hero {
     if (this.gun && !this.move && !this.tumble) this.aimGun();
     else if (this.gun?.pierce) { this.sword.position.copy(this.socket); this.sword.quaternion.copy(this.grip); }
     this.hit.value = Math.max(0, this.hit.value - dt * 5); this.ribbon.update(dt);
-    this.wear(dt); this.root.updateMatrixWorld(true); this.skel.update(); const h = this.bones[0]; this.lamp.set(.155, -.12, .15).applyMatrix4(h.matrixWorld); this.cloak.update(dt, ground);
+    this.wear(dt); this.cover(dt); this.root.updateMatrixWorld(true); this.skel.update(); const h = this.bones[0]; this.lamp.set(.155, -.12, .15).applyMatrix4(h.matrixWorld); this.cloak.update(dt, ground);
   }
 }
 

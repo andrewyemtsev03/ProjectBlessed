@@ -1,3 +1,4 @@
+import { PIECES, BARE } from './worn.js';
 // Stable expedition identities. No dependency on a renderer, input scheme or skill tree.
 export const weapons = {
   penitent: { origin: 'town', name: 'Penitent', kind: 'Iron longsword', color: '#e5c692', trail: [.96,.44,.14],
@@ -63,10 +64,11 @@ export const stacks = (level, id) => Math.min(3, Math.max(0, 1 + Math.floor((lev
 export class Equipment {
   constructor(saved) {
     this.primary = typeof saved?.primary === 'string' && Object.hasOwn(weapons, saved.primary) ? saved.primary : 'penitent';
+    this.worn = new Set(Array.isArray(saved?.worn) ? saved.worn.filter(k => PIECES.includes(k)) : BARE ? [] : PIECES); // an older save has no word on clothes: he keeps them all
     this.count = Number.isInteger(saved?.count) && saved.count >= 0 && saved.count < 5 ? saved.count : 0;
   }
   get weapon() { return weapons[this.primary]; }
-  save() { return { primary: this.primary, count: this.count }; }
+  save() { return { primary: this.primary, count: this.count, worn: [...this.worn] }; }
   // One token per committed attack. A miss advances the cadence but has no life cost.
   attack(returning = false) {
     const w = this.weapon;

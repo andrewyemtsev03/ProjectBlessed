@@ -15,6 +15,7 @@ import { Game } from './game.js';
 import { Input } from './input.js';
 import { Tree } from './tree.js';
 import { cabinet } from './items/cabinet.js';
+import { bareKeys } from './items/worn.js';
 import { Equipment } from './items/equipment.js';
 import { Sound } from './audio.js';
 import { UI } from './ui.js';
@@ -156,7 +157,7 @@ async function boot(saved) {
   // the tree: opened with P, spent anywhere, and kept in this browser together with your level
   const tree = new Tree(game, snd, ui), KEY = 'blessed.save.1', keep = () => { if (TEST && !TEST.save) return; try { localStorage.setItem(KEY, JSON.stringify({ level: game.level, xp: Math.round(game.xp), gear: game.gear.save(), bonus: tree.bonus, has: tree.n ? [...tree.has].slice(1) : tree.want })); } catch { /* private window: it lasts until the page closes */ } }, badge = () => { const n = tree.n ? tree.points : 3 * (game.level - 1); $('b-tree').textContent = n > 0 ? `Tree  ${n}` : 'Tree'; $('b-tree').classList.toggle('new', n > 0); };
   const openItems = cabinet(game, input, () => { input.live = true; canvas.focus({ preventScroll: true }); }, keep);
-  $('b-items').onclick = openItems;
+  $('b-items').onclick = openItems; bareKeys(game, input);
   const openTree = () => { if (!started || game.paused || game.fallen || game.rite || tree.open) return; input.live = false; input.drop(); $('panel').hidden = true; $('b-help').setAttribute('aria-expanded', false); tree.show(); };
   // The run order only changes on respawn. Keep the main save's allocation IDs and gear format intact.
   game.tree = tree;
