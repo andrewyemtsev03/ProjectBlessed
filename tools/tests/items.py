@@ -28,7 +28,7 @@ with sync_playwright() as p:
     page.click('#b-bestiary')
     beasts = page.frame_locator('#bestiary iframe')
     beasts.locator('.card').first.wait_for()
-    assert beasts.locator('.card').count() == 6
+    assert beasts.locator('.card').count() == 7
     beasts.locator('#filter').select_option(label='In town')
     assert beasts.locator('.card').count() == 2
     beasts.locator('#clear').click()
