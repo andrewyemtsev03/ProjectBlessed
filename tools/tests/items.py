@@ -18,6 +18,53 @@ with sync_playwright() as p:
         page.wait_for_function('G.input.live')
 
     enter()
+    assert not page.locator('#armoury iframe').get_attribute('src')
+    page.keyboard.press('Escape')
+    page.click('#b-controls')
+    page.wait_for_selector('#panel')
+    page.keyboard.press('Escape')
+    page.wait_for_selector('#choices')
+    assert not page.locator('#bestiary iframe').get_attribute('src')
+    page.click('#b-bestiary')
+    beasts = page.frame_locator('#bestiary iframe')
+    beasts.locator('.card').first.wait_for()
+    assert beasts.locator('.card').count() == 6
+    beasts.locator('#filter').select_option(label='In town')
+    assert beasts.locator('.card').count() == 2
+    beasts.locator('#clear').click()
+    beasts.locator('#search').fill('wheel')
+    assert beasts.locator('.card').count() == 1
+    beasts.locator('[data-id=wheel]').click()
+    beasts.locator('#motion').select_option(label='Last Revolution')
+    beasts.locator('#play').click()
+    page.keyboard.press('Escape')
+    beasts.locator('dialog[open]').wait_for(state='hidden')
+    page.keyboard.press('Escape')
+    page.wait_for_selector('#bestiary',state='hidden')
+    assert page.evaluate('G.game.paused && !G.input.live')
+    page.click('#b-armoury')
+    gallery = page.frame_locator('#armoury iframe')
+    gallery.locator('.card').first.wait_for()
+    assert page.evaluate('G.game.paused && !G.input.live')
+    assert gallery.locator('.card').count() == 35
+    gallery.locator('#search').fill('Nine Tails')
+    assert gallery.locator('.card').count() == 1
+    gallery.locator('[data-id=fox]').click()
+    gallery.locator('dialog[open]').wait_for()
+    page.keyboard.press('Escape')
+    gallery.locator('dialog[open]').wait_for(state='hidden')
+    assert page.evaluate('G.game.paused && !G.input.live')
+    page.keyboard.press('Escape')
+    page.wait_for_selector('#armoury',state='hidden')
+    page.keyboard.press('Escape')
+    page.wait_for_function('G.input.live && !G.game.paused')
+    page.keyboard.press('Escape')
+    page.click('#b-armoury')
+    gallery.locator('#resume').wait_for()
+    assert gallery.locator('.card').count() == 35
+    gallery.locator('#resume').click()
+    page.click('#continue')
+    page.wait_for_function('G.input.live')
     page.keyboard.press('i')
     assert page.evaluate('G.game.paused && !G.input.live')
     for weapon in ['iris', 'vesper', 'thread', 'bloodletter', 'camellia', 'heron', 'sunrise', 'shotgun', 'carbine', 'railgun']:
@@ -30,7 +77,7 @@ with sync_playwright() as p:
     page.reload()
     enter()
     assert page.evaluate('G.game.gear.primary') == 'railgun'
-    # The design collection uses the same mesh format, without unlocking unfinished attacks.
+    # Both textured and procedural models must remain valid without unlocking design-only items.
     assert page.evaluate('''async () => {
       const {studies, study}=await import('/js/items/designs.js');
       const {weapons,relics}=await import('/js/items/equipment.js');
@@ -38,8 +85,12 @@ with sync_playwright() as p:
       for(const {id} of studies){
         const g=study(id), {position,alloy,normal}=g.attributes;
         if((['iris','dusk'].includes(id))!==!!weapons[id] || relics[id] || seen.has(g) || g!==study(id)) return false;
-        if(!position.count || position.count%3 || position.count!==alloy.count || alloy.itemSize!==4) return false;
-        if([position,alloy,normal].some(a=>!a.array.every(Number.isFinite))) return false;
+        const surface = id==='iris' ? g.attributes.uv : alloy;
+        if(!position.count || position.count!==surface.count || position.count!==normal.count) return false;
+        if(id==='iris'){
+          if(!g.userData.bladeMap || surface.itemSize!==2 || !g.index?.count || g.index.count%3) return false;
+        } else if(position.count%3 || surface.itemSize!==4) return false;
+        if([position,surface,normal].some(a=>!a.array.every(Number.isFinite))) return false;
         seen.add(g);
       }
       return seen.size===10;

@@ -1,0 +1,44 @@
+{
+  "actor": "Grave Snail",
+  "role": "Support",
+  "asset": "Grave-Snail.glb",
+  "units": "Seconds and metres. Y up, +Z forward. All clips are in place.",
+  "nodes": {
+    "body": "Reliquary",
+    "crypt": "Mausoleum",
+    "door": "Vesper_door",
+    "tail": "Soft_tail",
+    "light": "Soul_lantern"
+  },
+  "crawl": {
+    "clip": "Processional_Crawl",
+    "duration": 6,
+    "loop": true,
+    "wavePeriod": 1.5,
+    "speed": 0.26
+  },
+  "littleFuneral": {
+    "clip": "Little_Funeral",
+    "duration": 5.6,
+    "interruptWindow": [
+      1.6,
+      3.2
+    ],
+    "target": "door",
+    "onInterrupt": "Door_Interrupted",
+    "reactionStart": 2.563,
+    "reviveAt": 3.2
+  },
+  "stoneRetreat": {
+    "clip": "Stone_Retreat",
+    "duration": 4.8,
+    "interruptWindow": [
+      0.58,
+      1.93
+    ],
+    "target": "tail",
+    "onInterrupt": "Tail_Broken_Guard",
+    "reactionStart": 1.44
+  },
+  "opening": 1.3
+}
