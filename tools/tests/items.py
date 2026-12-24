@@ -30,12 +30,12 @@ with sync_playwright() as p:
     beasts.locator('.card').first.wait_for()
     assert beasts.locator('.card').count() == 6
     beasts.locator('#filter').select_option(label='In town')
-    assert beasts.locator('.card').count() == 2
+    assert beasts.locator('.card').count() == 1
     beasts.locator('#clear').click()
     beasts.locator('#search').fill('wheel')
     assert beasts.locator('.card').count() == 1
     beasts.locator('[data-id=wheel]').click()
-    beasts.locator('#motion').select_option(label='Last Revolution')
+    beasts.locator('#motion').select_option(label='Last revolution')
     beasts.locator('#play').click()
     page.keyboard.press('Escape')
     beasts.locator('dialog[open]').wait_for(state='hidden')

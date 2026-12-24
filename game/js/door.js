@@ -8,7 +8,8 @@
 // Body and clips: tools/last-door/pack.py. Ground marks, light, beam and steps are worked out here.
 import * as THREE from 'three';
 import { U } from './style.js';
-import { FRAG, bytes, depthOf, pic, veil } from './hero.js';
+import { bytes, depthOf, pic, veil } from './hero.js';
+import { finish, finishOf, FIN_IN, FIN_OUT, LIGHT } from './finish.js';
 
 export const DOOR = { hp: 1900, crush: 45, kick: 26, beam: 36, stamp: 24, stampR: 3.1, grip: 15, lane: 5.2, half: .68, kickR: 2.35, range: 6.65, sweep: .576, lose: 15, leash: 7.5 };
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = x => { x = clamp(x); return x * x * (3 - 2 * x); }, turn = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b)), R = Math.random;
@@ -19,6 +20,7 @@ export async function loadDoor(base = 'last-door/') {
   const T = [0, 1, 4, 6, 8, 9, 10], [bin, ...tex] = await Promise.all([fetch(base + 'door.json').then(r => { if (!r.ok) throw Error('door.json'); return r.json(); }).then(bytes), ...T.map(i => pic(`${base}t${i}.webp`, 4))]);
   const n = new DataView(bin).getUint32(0, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(bin, 4, n))), o0 = 4 + n, at = (A, o, k) => new A(bin, o0 + o, k), F = (A, o, k, s, norm) => new THREE.BufferAttribute(at(A, o, k * s), s, norm), white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.needsUpdate = true;
   const groups = J.groups.map(g => { const b = new THREE.BufferGeometry(); b.setAttribute('position', F(Int16Array, g.p, g.n, 4, true)); b.setAttribute('uv', F(Int16Array, g.uv, g.n, 2, true)); b.setAttribute('normal', F(Int8Array, g.nm, g.n, 4, true)); b.setAttribute('aC', F(Uint8Array, g.c, g.n, 4, true)); b.setAttribute('aM', F(Uint8Array, g.k, g.n, 4, true)); b.setAttribute('skinIndex', F(Uint8Array, g.s, g.n, 4)); b.setAttribute('skinWeight', F(Uint8Array, g.w, g.n, 4, true)); b.setIndex(F(g.big ? Uint32Array : Uint16Array, g.ix, g.i, 1)); return { b, t: g.t < 0 ? white : tex[T.indexOf(g.t)], seam: g.t === 0 }; });
+  { let k = 0, fin; for (const { b } of groups) { const n = b.attributes.position.count; fin = await finishOf(base, b, k, n, fin); k += n; } }
   const m = new THREE.BufferGeometry(); m.setAttribute('position', F(Float32Array, J.mouth.p, J.mouth.n, 3)); m.setAttribute('uv', F(Float32Array, J.mouth.uv, J.mouth.n, 2)); m.setIndex(F(Uint16Array, J.mouth.ix, J.mouth.i, 1));
   const clips = {}; for (const [k, c] of Object.entries(J.clips)) { const q = at(Int16Array, c.o, c.f * J.nodes.length * 10), Z = new Float32Array(q.length); for (let i = 0; i < q.length; i++) Z[i] = q[i] / (i % 10 > 2 && i % 10 < 7 ? 32767 : 4096); clips[k] = { f: c.f, len: c.len, Z }; }
   const node = n => J.nodes.indexOf(n), bones = J.bones.map((b, i) => ({ n: b, node: node(b.replace('=', '').replace(/^Feet_.$/, 'Feet')), inv: new THREE.Matrix4().fromArray(J.inv[i]), foot: b === 'Feet_W' ? 0 : b === 'Feet_E' ? 1 : -1 }));
@@ -28,28 +30,26 @@ export async function loadDoor(base = 'last-door/') {
 const NOISE = `float bh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float bv(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(bh(i),bh(i+vec2(1,0)),f.x),mix(bh(i+vec2(0,1)),bh(i+1.),f.x),f.y);}`;
 const VERT = `
 #include <skinning_pars_vertex>
-in vec4 aC,aM;out vec3 vW,vN,vV,vC,vO;out vec2 vU;out float vG;out vec4 vM;
-void main(){
+${FIN_IN}in vec4 aC,aM;out vec3 vW,vN,vV,vC,vO;out vec2 vU;out vec4 vM;
+void main(){${FIN_OUT}
   mat4 m=getBoneMatrix(skinIndex.x)*skinWeight.x+getBoneMatrix(skinIndex.y)*skinWeight.y+getBoneMatrix(skinIndex.z)*skinWeight.z+getBoneMatrix(skinIndex.w)*skinWeight.w;
-  vO=position*4.;vec4 w=vec4((m*vec4(vO,1.)).xyz,1.);vC=aC.rgb;vM=aM;vG=0.;vW=w.xyz;vN=mat3(m)*normal;vU=uv*8.;vec4 v=viewMatrix*w;vV=v.xyz;gl_Position=projectionMatrix*v;
+  vO=position*4.;vec4 w=vec4((m*vec4(vO,1.)).xyz,1.);vC=aC.rgb;vM=aM;vW=w.xyz;vN=mat3(m)*normal;vU=uv*8.;vec4 v=viewMatrix*w;vV=v.xyz;gl_Position=projectionMatrix*v;
 }`;
-// the hero's brushwork. The model brings no relief of its own, so the grain of the wood is read out of its colour
-const FR = FRAG.replace('uHit,uId,uMet;', 'uHit;').replace('void main(){', `
-  in vec3 vC,vO;in vec4 vM;uniform float uSeam,uGone,uHot;uniform vec3 uCore;uniform sampler2D tE;
-  #define uMet vM.y*.8
-  #define uId vM.w
-  ${NOISE}
-  void main(){float gone=0.;if(uGone>0.){float q=bv(vO.xy*7.+vO.z*5.)*.6+bv(vO.yz*23.+vO.x*9.)*.3+vO.y*.03;float e=q-uGone*1.1;if(e<0.)discard;gone=smoothstep(.09,0.,e);}`)
-  .replace('vec3 nt=texture(tN,vU).rgb;', 'vec3 nt=vec3(.5,.5,vM.x);{const vec3 K=vec3(.35,.5,.15);vec2 e=1.5/vec2(textureSize(tC,0));float b=dot(t.rgb,K);nt.xy=clamp(.5-vec2(dot(texture(tC,vU+vec2(e.x,0.)).rgb,K)-b,dot(texture(tC,vU+vec2(0.,e.y)).rgb,K)-b)*2.6,.12,.88);}')
-  .replace('vec3 al=t.rgb;', 'vec3 al=t.rgb*vC*1.22;')
-  .replace('oC=vec4(col,1.);', `
+// the model brings no relief of its own, so the grain of the wood is read out of its colour
+// The fire behind him has found every crack; the free byte of vF says how near the middle seam a point of a leaf is, or how open the carving above
+const FR = finish({ decl: 'in vec3 vC;in vec4 vM;uniform float uSeam,uHot,uCrk;uniform vec3 uCore;uniform sampler2D tE;'
+  + '\n#define uId vM.w\n', stuff: `
+  ro=vM.x;{const vec3 Q=vec3(.35,.5,.15);vec2 e=1.5/vec2(textureSize(tC,0));float b=dot(t.rgb,Q);nt.xy=clamp(.5-vec2(dot(texture(tC,vU+vec2(e.x,0.)).rgb,Q)-b,dot(texture(tC,vU+vec2(0.,e.y)).rgb,Q)-b)*2.6,.12,.88);}
+  K.x=max(K.x,vM.y*.8);al*=vC*1.22;{float g=dot(al,vec3(.35,.5,.15));al=mix(al,mix(vec3(g),al,.72)*vec3(.86,.78,.72),K.y);al=mix(al,al*vec3(.66,.52,.55),K.y*smoothstep(.52,.78,p5)*.7);al*=1.-.12*K.w;}`, glow: `
   float fl=.82+.12*sin(uT*9.+vO.y*3.)+.10*sin(uT*23.7+vO.x*7.);
   #ifdef SEAM
-  col+=texture(tE,vU).rgb*vec3(1.25,.95,.60)*uSeam*fl;
+  lit+=texture(tE,vU).rgb*vec3(1.25,.95,.60)*uSeam*fl;
   #endif
   // what stands in the open mouth catches the fire on its inner edges
-  {vec3 q=uCore-W;float e=max(0.,1.-length(q)/2.3);col+=al*vec3(1.9,1.05,.42)*uHot*e*e*(.25+.95*max(0.,dot(N,normalize(q))));}
-  col=mix(col,vC*(1.1+.5*uSeam)*fl,vM.z);col=mix(col,vec3(1.,.55,.16)*1.6,gone);oC=vec4(col,1.);`);
+  {vec3 q=uCore-W;float e=max(0.,1.-length(q)/2.3);lit+=al*vec3(1.9,1.05,.42)*uHot*e*e*(.25+.95*max(0.,dot(N,normalize(q))));}
+  if(vF.w>.02&&vO.y<2.){float pr=vF.w;vec2 q=cell(vO.xy*vec2(4.6,2.9)+(n3(vO*6.)-.5)*.9);float w=q.y-q.x,m=smoothstep(.80,.42,n3(vO*2.6+4.)+(1.-pr)*.42),ln=smoothstep(.075*pr+.020,.0,w)*m,ha=smoothstep(.42,.0,w)*m*pr;lit+=(vec3(1.,.62,.22)*ln*2.1+vec3(1.,.34,.06)*ha*ha*.42)*uCrk*fl*(1.-K.x)*(1.-K.y);col*=1.-ln*.6*min(1.,uCrk);}
+  else if(vF.w>.02){vec2 q=cell(vO.xy*9.);float id=bh(floor(vO.xy*9.+.5));lit+=mix(vec3(1.,.50,.12),vec3(.95,.18,.05),step(.6,id))*vF.w*smoothstep(.16,.07,dot(t.rgb*vC,vec3(.33)))*smoothstep(.02,.09,q.y-q.x)*(.55+.6*n3(vec3(vO.xy*3.,uT*.8)))*uCrk*1.25;}
+  col=mix(col,vC*(1.1+.5*uSeam)*fl,vM.z);` }).replace(',uId,uRain', ',uRain');
 const ADD = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, side: THREE.DoubleSide, glslVersion: THREE.GLSL3 }, OUT = `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;uniform float uT;${NOISE}`;
 const fx = (u, vertexShader, fragmentShader, o = {}) => new THREE.ShaderMaterial({ ...ADD, uniforms: { uT: U.uT, ...u }, vertexShader, fragmentShader: OUT + fragmentShader, ...o }), val = v => ({ value: v });
 
@@ -74,7 +74,7 @@ export class LastDoor {
   constructor(scene, x, z, face, hgt) {
     this.door = true; this.name = 'The Last Door'; this.scene = scene; this.hgt = hgt; this.home = [x, z, face]; this.r = .85; this.mid = 1.6; this.top = 4.25;
     this.bones = D.bones.map(() => { const b = new THREE.Bone(); b.matrixAutoUpdate = b.matrixWorldAutoUpdate = false; return b; }); this.skel = new THREE.Skeleton(this.bones, D.bones.map(b => b.inv)); this.W = Array.from({ length: D.nn }, () => new THREE.Matrix4());
-    this.u = { uHit: val(0), uSeam: val(0), uGone: val(0), uHot: val(0), uCore: val(V3()) }; this.parts = D.groups.map(g => { const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, vertexShader: VERT, fragmentShader: FR, defines: g.seam ? { SEAM: 1 } : {}, uniforms: { ...U, ...this.u, tC: val(g.t), tE: val(D.seam) } }), o = new THREE.SkinnedMesh(g.b, m); o.bindMode = 'detached'; o.bind(this.skel, new THREE.Matrix4()); o.frustumCulled = false; o.layers.enable(2); o.userData = { a: m, b: depthOf(m) }; scene.add(o); return o; }); this.veil = veil(scene, this.parts.filter((_, i) => D.groups[i].b.attributes.position.count > 5000), this.skel, [.95, .30, .12], 1.75);
+    this.u = { uHit: val(0), uSeam: val(0), uGone: val(0), uHot: val(0), uCrk: val(0), uCore: val(V3()) }; this.parts = D.groups.map(g => { const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, vertexShader: VERT, fragmentShader: FR, defines: g.seam ? { SEAM: 1 } : {}, uniforms: { ...U, ...LIGHT, ...this.u, tC: val(g.t), tE: val(D.seam) } }), o = new THREE.SkinnedMesh(g.b, m); o.bindMode = 'detached'; o.bind(this.skel, new THREE.Matrix4()); o.frustumCulled = false; o.layers.enable(2); o.userData = { a: m, b: depthOf(m) }; scene.add(o); return o; }); this.veil = veil(scene, this.parts.filter((_, i) => D.groups[i].b.attributes.position.count > 5000), this.skel, [.95, .30, .12], 1.75);
     const add = (g, m, order) => { const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.matrixAutoUpdate = false; o.renderOrder = order; scene.add(o); return o; }, PV = 'gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);';
     this.mouth = add(D.mouth, fx({ uK: val(0), uGone: this.u.uGone }, `out vec2 v;out vec3 q;void main(){v=uv;q=position;${PV}}`, MOUTH, { transparent: false, depthWrite: true, blending: THREE.NoBlending }), 1);
     // light in the crack between the leaves
@@ -194,7 +194,7 @@ export class LastDoor {
   /* ---- the light ---- */
   shine(dt, g) {
     const o = this.open, out = this.fell ? 0 : 1, id = D.id, core = this.core.setFromMatrixPosition(this.W[id('Threshold')]), fx = Math.sin(this.face), fz = Math.cos(this.face), S = this.state, fl = .92 + .05 * Math.sin(this.t * 13) + .04 * Math.sin(this.t * 31), u = this.u; this.hit = Math.max(0, this.hit - (g.raw || dt) * 13); u.uHit.value = this.hit; u.uCore.value.copy(core).add(this.v[0].set(fx * .25, 0, fz * .25)); if (this.bar > 0) this.bar -= dt;
-    this.lit = (this.lit ?? 1) + (out - (this.lit ?? 1)) * Math.min(1, dt * 9); const L = this.lit, seam = this.seamK + this.surge * .8; u.uSeam.value = seam * L * 1.1; u.uHot.value = (o * 1.1 + this.surge * .5) * L;
+    this.lit = (this.lit ?? 1) + (out - (this.lit ?? 1)) * Math.min(1, dt * 9); const L = this.lit, seam = this.seamK + this.surge * .8; u.uSeam.value = seam * L * 1.1; { const w = this.state === 'sleep' ? .10 : this.state === 'home' ? .5 : .85 + this.surge * .5 + (this.hp < this.max * .5 ? .35 : 0); this.crkK = (this.crkK ?? 0) + (w - (this.crkK ?? 0)) * Math.min(1, dt * 3); u.uCrk.value = this.crkK * L * (.85 + .15 * Math.sin(this.t * 1.7)); } u.uHot.value = (o * 1.1 + this.surge * .5) * L;
     this.mouth.matrix.copy(this.W[id('Threshold')]); this.mouth.matrixWorldNeedsUpdate = true; this.mouth.material.uniforms.uK.value = (clamp(.35 + this.surge * .6 + o * .35, 0, 1.5) * fl) * L; const M = this.M[0]; M.copy(this.W[id('Latch_light')]).multiply(this.M[1].makeTranslation(0, 0, .06)); this.seam.matrix.copy(M); this.seam.matrixWorldNeedsUpdate = true; this.seam.material.uniforms.k.value = seam * (1 - o) ** 2 * L * fl;
     for (const m of [this.rays, this.wind]) { m.matrix.copy(this.W[id('Inner_sanctum')]); m.matrixWorldNeedsUpdate = true; } this.rays.material.uniforms.k.value = (o * .9 + this.surge * .7 * o) * L; this.blow = Math.max(0, this.blow - dt * .9); this.wind.material.uniforms.uI.value = this.suck; this.wind.material.uniforms.uO.value = Math.max(this.blow, o * .55) * L * (1 - this.suck);
     // the beam: from the heart of the light to the stones

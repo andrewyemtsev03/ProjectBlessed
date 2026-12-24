@@ -4,7 +4,9 @@
 // That is when you hit him. Body: tools/wheel/bake.py. Sounds: tools/wheel/sounds.py.
 import * as THREE from 'three';
 import { U } from './style.js';
-import { FRAG, depthOf, veil } from './hero.js';
+import { depthOf, veil } from './hero.js';
+import { Chain } from './chain.js';
+import { finish, finishOf, FIN_IN, FIN_OUT, LIGHT } from './finish.js';
 
 // speeds in metres a second, turns in radians a second, times in seconds. The hero walks 6.1
 export const WHEEL = { hp: 900, dmg: 34, brush: 12, see: 13, lose: 26, hunt: 5.5, bend: 2.5, wind: .60, rush: 12, home: 2.7, down: 2.7, rise: 2.0 };
@@ -15,8 +17,8 @@ let D = null;
 export async function loadWheel(base = 'wheel/') {
   const spec = await fetch(base + 'Broken-Wheel.json').then(r => r.json()), bin = await fetch(base + spec.asset).then(r => { if (!r.ok) throw Error(spec.asset); return r.arrayBuffer(); }), n = new DataView(bin).getUint32(12, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(bin, 20, n))), o0 = 28 + n;
   const get = i => { const a = J.accessors[i], v = J.bufferViews[a.bufferView], z = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 }[a.type], A = { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }[a.componentType]; return new THREE.BufferAttribute(new A(bin, o0 + (v.byteOffset || 0) + (a.byteOffset || 0), a.count * z), z); };
-  const P = J.meshes[0].primitives[0], g = new THREE.BufferGeometry(); for (const [k, q] of [['position', 'POSITION'], ['normal', 'NORMAL'], ['uv', 'TEXCOORD_0'], ['skinIndex', 'JOINTS_0'], ['skinWeight', 'WEIGHTS_0']]) g.setAttribute(k, get(P.attributes[q])); g.setIndex(get(P.indices));
-  const M = J.materials[0], pic = async i => { const m = J.images[J.textures[i].source], v = J.bufferViews[m.bufferView], t = new THREE.Texture(await createImageBitmap(new Blob([new Uint8Array(bin, o0 + (v.byteOffset || 0), v.byteLength)], { type: m.mimeType }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', resizeWidth: 2048, resizeHeight: 2048, resizeQuality: 'high' })); t.flipY = false; t.premultiplyAlpha = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; };
+  const P = J.meshes[0].primitives[0], g = new THREE.BufferGeometry(); for (const [k, q] of [['position', 'POSITION'], ['normal', 'NORMAL'], ['uv', 'TEXCOORD_0'], ['skinIndex', 'JOINTS_0'], ['skinWeight', 'WEIGHTS_0']]) g.setAttribute(k, get(P.attributes[q])); g.setIndex(get(P.indices)); await finishOf(base, g);
+  const M = J.materials[0], pic = async i => { const m = J.images[J.textures[i].source ?? J.textures[i].extensions.EXT_texture_webp.source], v = J.bufferViews[m.bufferView], t = new THREE.Texture(await createImageBitmap(new Blob([new Uint8Array(bin, o0 + (v.byteOffset || 0), v.byteLength)], { type: m.mimeType }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', resizeWidth: 2048, resizeHeight: 2048, resizeQuality: 'high' })); t.flipY = false; t.premultiplyAlpha = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; };
   const [c, nm, orm] = await Promise.all([M.pbrMetallicRoughness.baseColorTexture.index, M.normalTexture.index, M.pbrMetallicRoughness.metallicRoughnessTexture.index].map(pic));
   // every key stands the same time apart, so a moment is found by its number
   const clip = name => { const A = J.animations.find(q => q.name === name); return A.channels.map(q => { const s = A.samplers[q.sampler], t = get(s.input).array, o = get(s.output); return { node: q.target.node, path: q.target.path, v: o.array, z: o.itemSize, n: t.length, f: (t.length - 1) / t[t.length - 1] }; }); };
@@ -28,18 +30,22 @@ export async function loadWheel(base = 'wheel/') {
 const NOISE = `float bh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float bv(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(bh(i),bh(i+vec2(1,0)),f.x),mix(bh(i+vec2(0,1)),bh(i+1.),f.x),f.y);}`;
 const VERT = `
 #include <skinning_pars_vertex>
-out vec3 vW,vN,vV,vO;out vec2 vU;out float vG;
-void main(){
+${FIN_IN}out vec3 vW,vN,vV,vO;out vec2 vU;
+void main(){${FIN_OUT}
   mat4 m=getBoneMatrix(skinIndex.x)*skinWeight.x+getBoneMatrix(skinIndex.y)*skinWeight.y+getBoneMatrix(skinIndex.z)*skinWeight.z+getBoneMatrix(skinIndex.w)*skinWeight.w;
-  vO=position;vec4 w=vec4((m*vec4(position,1.)).xyz,1.);vG=0.;vW=w.xyz;vN=mat3(m)*normal;vU=uv;vec4 v=viewMatrix*w;vV=v.xyz;gl_Position=projectionMatrix*v;
+  vO=position;vec4 w=vec4((m*vec4(position,1.)).xyz,1.);vW=w.xyz;vN=mat3(m)*normal;vU=uv;vec4 v=viewMatrix*w;vV=v.xyz;gl_Position=projectionMatrix*v;
 }`;
-// the hero's brushwork. Iron and skin are told apart by the metal map; the tread glows where it has been grinding
-const FR = FRAG.replace('uHit,uId,uMet;', 'uHit,uId;').replace('void main(){', `
-  in vec3 vO;uniform float uGone,uHot;uniform sampler2D tO;float uMet;
-  ${NOISE}
-  void main(){float gone=0.;if(uGone>0.){float q=bv(vO.zy*7.+vO.x*5.)*.65+bv(vO.yz*23.+vO.x*9.)*.35;float e=q-uGone*1.1;if(e<0.)discard;gone=smoothstep(.09,0.,e);}vec4 orm=texture(tO,vU);uMet=orm.b*.8;`)
-  .replace('float ro=nt.b;', 'float ro=orm.g;').replace('vec3 al=t.rgb;', 'vec3 al=t.rgb*1.3;')
-  .replace('oC=vec4(col,1.);', 'float rr=length(vO.yz);col+=vec3(1.,.34,.07)*uHot*smoothstep(1.16,1.38,rr)*(.35+.65*bv(vO.zy*5.+uT*.6));col=mix(col,vec3(1.,.55,.16)*1.6,gone);oC=vec4(col,1.);');
+// iron and skin are told apart by the metal map; the tread glows where it has been grinding
+const FR = finish({ decl: 'uniform float uHot;uniform sampler2D tO;',
+  stuff: `vec4 orm=texture(tO,vU);ro=orm.g;float rr=length(vO.yz),cap=smoothstep(1.275,1.30,rr);K.x=max(max(K.x*.35,orm.b*(1.-K.y)*(1.-K.z*.6)),cap);K.w*=1.-K.x;al*=1.3;
+  // the cleats are iron, whatever the picture says; the rim is nearly black
+  {float g=dot(al,vec3(.33));al=mix(al,vec3(g)*vec3(.50,.47,.46)+vec3(.10,.035,.01)*smoothstep(.45,.75,p5),cap*.85);al*=1.-.30*K.x*(1.-cap);ro=mix(ro,.46+.3*p13,cap);edge*=1.-cap*.55;}
+  // he has been up there a long time: bled white, bruised, raw where the ropes hold him
+  {float g=dot(al,vec3(.35,.5,.15));vec3 pale=mix(al,vec3(g)*vec3(1.10,1.0,.93),.58)*1.12;float br=smoothstep(.55,.80,p5);pale=mix(pale,pale*vec3(.72,.62,.74),br*.7);
+   float raw=0.;const vec3 Q[4]=vec3[4](vec3(.18,.76,-.73),vec3(.18,.86,.61),vec3(.24,-.78,-.73),vec3(.26,-.78,.71));for(int i=0;i<4;i++){vec3 q=vO-Q[i];float run=length(q*vec3(1.,1.,1.));raw=max(raw,smoothstep(.27,.06,run+(p13-.5)*.26));}
+   pale=mix(pale,vec3(.34,.045,.025)*(.5+.9*p13),raw*.50);al=mix(al,pale,K.y);al=mix(al,al*vec3(.62,.30,.24),raw*.45*(1.-K.y)*(1.-K.x));ro=mix(ro,.28,raw*.7);}`,
+  // the heat sits in the seams of the iron first, then in all of it
+  glow: `{vec2 cr=cell(vec2(atan(vO.y,vO.z)*5.73,vO.x*4.5+rr*4.)+(p13-.5)*.5);float seam=smoothstep(.11,.0,cr.y-cr.x)*smoothstep(.30,.62,n3(vO*3.1+7.)+.12),face=smoothstep(1.12,1.36,rr);lit+=(vec3(1.,.30,.05)*seam*1.5+vec3(1.,.42,.10)*smoothstep(1.27,1.40,rr)*(.25+.75*n3(vec3(vO.zy*5.,uT*.6)))*1.15)*uHot*face*K.x;lit+=al*vec3(1.4,.5,.16)*uHot*smoothstep(.75,1.25,rr)*.8;}` });
 // where he has been: two scored lines in the stone and the heat going out of them
 const TRAIL = `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 v;in vec3 w;uniform float hot,head;${NOISE}void main(){float x=abs(v.y),n=bv(w.xz*9.),q=bv(w.xz*6.),age=head-v.x,t=smoothstep(11.,1.,age)*smoothstep(0.,.5,v.x)*v.z*hot;
   float rut=smoothstep(.075,.02,abs(x-.13+(n-.5)*.05)),vein=smoothstep(.10,0.,abs(q-.5))*smoothstep(.45,.1,x);vec3 g=vec3(1.,.38,.07)*(rut*1.15+vein*.5+.10*n*smoothstep(.45,.1,x))*t*(.35+.65*exp(-age*.35));float al=clamp((.12+.40*rut)*smoothstep(.5,.1,x)*min(1.,t*2.),0.,.6);if(max(g.r,al)<.004)discard;oC=vec4(g,al);oG=vec4(0.);}`;
@@ -51,17 +57,20 @@ export class BrokenWheel {
     this.door = this.wheel = true; this.name = 'The Broken Wheel'; this.scene = scene; this.hgt = hgt; this.home = [x, z, face];
     this.root = new THREE.Bone(); this.root.matrixAutoUpdate = false; scene.add(this.root); this.N = D.nodes.map(q => { const b = new THREE.Bone(); if (q.translation) b.position.fromArray(q.translation); return b; }); D.nodes.forEach((q, i) => q.children?.forEach(j => this.N[i].add(this.N[j]))); this.root.add(this.N[0]);
     const inv = D.joints.map((_, i) => new THREE.Matrix4().fromArray(D.inv, i * 16)); this.skel = new THREE.Skeleton(D.joints.map(i => this.N[i]), inv); this.u = { uHit: { value: 0 }, uGone: { value: 0 }, uHot: { value: 0 } };
-    const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, vertexShader: VERT, fragmentShader: FR, uniforms: { ...U, ...this.u, uId: { value: .37 }, tC: { value: D.c }, tN: { value: D.nm }, tO: { value: D.orm } } }), o = this.body = new THREE.SkinnedMesh(D.g, m); o.bindMode = 'detached'; o.bind(this.skel, new THREE.Matrix4()); o.frustumCulled = false; o.layers.enable(2); o.userData = { a: m, b: depthOf(m) }; scene.add(o); this.veil = veil(scene, [o], this.skel, [.95, .30, .12], 1.3);
+    const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, vertexShader: VERT, fragmentShader: FR, uniforms: { ...U, ...LIGHT, ...this.u, uId: { value: .37 }, tC: { value: D.c }, tN: { value: D.nm }, tO: { value: D.orm } } }), o = this.body = new THREE.SkinnedMesh(D.g, m); o.bindMode = 'detached'; o.bind(this.skel, new THREE.Matrix4()); o.frustumCulled = false; o.layers.enable(2); o.userData = { a: m, b: depthOf(m) }; scene.add(o); this.veil = veil(scene, [o], this.skel, [.95, .30, .12], 1.3);
     const g = new THREE.BufferGeometry(), I = []; for (let i = 0; i < SEG; i++) for (let j = 0; j < 4; j++) { const a = i * 5 + j; I.push(a, a + 1, a + 5, a + 1, a + 6, a + 5); } g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((SEG + 1) * 15), 3)); g.setAttribute('aV', new THREE.BufferAttribute(new Float32Array((SEG + 1) * 15), 3)); g.setIndex(I);
     this.f = { hot: { value: 0 }, head: { value: 0 } }; this.floor = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: this.f, vertexShader: 'in vec3 aV;out vec3 v;out vec3 w;void main(){v=aV;w=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}', fragmentShader: TRAIL })); this.floor.frustumCulled = false; this.floor.renderOrder = 2; scene.add(this.floor);
+    // two ends of the chain that once stopped him
+    this.chains = [[.34, .62, .98], [.30, -.98, -.52]].map(([x, y, z], i) => Object.assign(new Chain(scene, i ? 9 : 12, .092, this.u), { at: V3(x, y, z) }));
     this.lampAt = V3(); this.v = V3(); this.p = V3(); this.q = [0, 1].map(() => new THREE.Quaternion()); this.M = [0, 1].map(() => new THREE.Matrix4()); this.reset(); this.show(false);
   }
   reset() {
-    this.corpse = false; this.flight = null; [this.cx, this.cz, this.face] = this.home; this.x = this.cx; this.z = this.cz; this.y = this.hgt(this.x, this.z); this.state = 'sleep'; this.st = this.ct = 0; this.hp = this.max = WHEEL.hp; this.lay = undefined; this.stood = this.dead = this.fell = this.told = this.hitYou = this.past = false; this.t = R() * 8; this.line = null; this.path = []; this.run = 0; this.pace = 1; this.open = true; this.route = null; this.others = new Set(); this.u.uGone.value = this.u.uHot.value = 0; this.f.hot.value = 0;
+    this.corpse = false; this.flight = null; [this.cx, this.cz, this.face] = this.home; this.x = this.cx; this.z = this.cz; this.y = this.hgt(this.x, this.z); this.state = 'sleep'; this.st = this.ct = 0; this.hp = this.max = WHEEL.hp; this.lay = undefined; this.stood = this.dead = this.fell = this.told = this.hitYou = this.past = false; this.t = R() * 8; this.line = null; this.path = []; this.run = 0; this.pace = 1; this.open = true; this.route = null; this.others = new Set(); for (const c of this.chains) c.fresh = true; this.u.uGone.value = this.u.uHot.value = 0; this.f.hot.value = 0;
     for (const k of ['bar', 'poise', 'hit', 'glow', 'gone', 'sp', 'om', 'spin', 'bank', 'tilt', 'tiltV', 'w', 'cool', 'brush', 'away', 'heat', 'spark', 'jar', 'think', 'keep', 'way', 'seek', 'wedge', 'pull', 'heave', 'blessed', 'grace', 'doom', 'snag', 'blind', 'crack', 'thv', 'phv', 'shiver']) this[k] = 0; this.stance(); this.trail(); if (this.on !== undefined) this.show(this.on, true);
   }
-  shadow(on) { this.body.material = on ? this.body.userData.b : this.body.userData.a; }
-  show(on, force) { if (on === this.on && !force) return; this.on = on; const v = !!on && this.gone < 1; for (const m of [this.body, ...this.veil.on, this.floor]) m.visible = v; }
+  shadow(on) { this.body.material = on ? this.body.userData.b : this.body.userData.a; for (const c of this.chains) c.shadow(on); }
+  dangle(dt) { this.root.updateMatrixWorld(true); for (const c of this.chains) c.step(dt, this.v.copy(c.at).applyMatrix4(this.N[2].matrixWorld), this.hgt); }
+  show(on, force) { if (on === this.on && !force) return; this.on = on; const v = !!on && this.gone < 1; for (const m of [this.body, ...this.veil.on, this.floor, ...this.chains.map(c => c.mesh)]) m.visible = v; }
   go(s) { this.state = s; this.st = 0; this.line = null; }
   near(g) { return clamp(1 - Math.hypot(g.pos.x - this.x, g.pos.z - this.z) / 20) ** 1.4; }
   // which of his three voices speaks: a iron, b oak on stone, c weight only (tools/wheel/sounds.py)
@@ -135,7 +144,7 @@ export class BrokenWheel {
     const lean = this.state === 'hunt' || this.state === 'wind' || this.state === 'charge' ? clamp(-this.sp * this.om / 9.8 * .55, -.55, .55) : 0; this.bank += (lean - this.bank) * Math.min(1, dt * 7); this.jar *= Math.exp(-dt * 7);
     if (this.tilt > .3 && this.state !== 'rise') { this.stance(); const p = this.p.set(this.x, 0, this.z); g.push(p, .95); const q = Math.min(1, dt * 9); this.cx += (p.x - this.x) * q; this.cz += (p.z - this.z) * q; }
     this.y += (this.hgt(this.cx, this.cz) - this.y) * Math.min(1, dt * 14); this.stance(); this.f.hot.value = this.state === 'charge' ? 1 : this.f.hot.value * Math.exp(-dt * .9); this.f.head.value = this.run - (this.base || 0);
-    this.heat += (heat - this.heat) * Math.min(1, dt * 8); this.hit = Math.max(0, this.hit - (g.raw || dt) * 13); this.u.uHit.value = this.hit; this.u.uHot.value = this.heat * .9; if (this.bar > 0) this.bar -= dt; this.glow = this.heat * 1.1 * (1 - this.gone); this.lampAt.set(this.cx, this.y + .5, this.cz); this.hum(g); this.pose(dt);
+    this.heat += (heat - this.heat) * Math.min(1, dt * 8); this.hit = Math.max(0, this.hit - (g.raw || dt) * 13); this.u.uHit.value = this.hit; this.u.uHot.value = this.heat * .9; if (this.bar > 0) this.bar -= dt; this.glow = this.heat * 1.1 * (1 - this.gone); this.lampAt.set(this.cx, this.y + .5, this.cz); this.hum(g); this.pose(dt); this.dangle(dt);
   }
   // whatever the rim meets goes under it
   touch(g, low) {
@@ -157,7 +166,7 @@ export class BrokenWheel {
     this.corpse = true; this.st = 0; this.bar = 0; this.glow = 0; this.line = null; this.hum(g); const n = this.N[1], F = this.fly = { p: V3(this.cx, this.y, this.cz), v: V3(x * speed * .9, lift * .9, z * speed * .9), q: new THREE.Quaternion(), w: V3(z, 0, -x).multiplyScalar(6 + speed * .16), land: 0, rest: null, still: 0 };
     this.root.updateMatrixWorld(true); F.p.setFromMatrixPosition(n.matrixWorld); F.q.setFromRotationMatrix(n.matrixWorld); this.axle = V3(1, 0, 0); F.w.addScaledVector(this.axle.clone().applyQuaternion(F.q), 5); this.f.hot.value *= .5; n.position.set(0, 0, 0); n.quaternion.identity(); this.N[0].position.set(0, 0, 0); this.N[0].quaternion.identity(); this.place();
   }
-  place() { const F = this.fly; this.root.matrix.compose(F.p, F.q, this.v.set(1, 1, 1)); this.root.matrixWorldNeedsUpdate = true; this.x = this.cx = F.p.x; this.z = this.cz = F.p.z; this.lampAt.copy(F.p); }
+  place() { const F = this.fly; this.root.matrix.compose(F.p, F.q, this.v.set(1, 1, 1)); this.root.matrixWorldNeedsUpdate = true; this.dangle(1 / 60); this.x = this.cx = F.p.x; this.z = this.cz = F.p.z; this.lampAt.copy(F.p); }
   // how high his middle has to be so that no part of him is in the ground
   prop(n) { return 1.40 * Math.sqrt(Math.max(0, 1 - n.y * n.y)) + (n.y > 0 ? .34 : .52) * Math.abs(n.y); }
   drift(g, dt) {

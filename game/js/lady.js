@@ -42,7 +42,7 @@ void main(){
   vec4 w=vec4((m*vec4(p,1.)).xyz,1.);vO=position;vHd=aCl.y;vG=0.;vW=w.xyz;vN=mat3(m)*n;vU=uv;vec4 v=viewMatrix*w;vV=v.xyz;gl_Position=projectionMatrix*v;
 }`;
 // the hero's brushwork, plus what burns: panes lit from inside (uLit), the head (uHot), its eyes (uEye) and what runs out of them. uBrk: how much glass is gone
-const FR = FRAG.replace('uHit,uId,uMet;', 'uHit,uId;').replace('void main(){', `
+const FR = FRAG.replace(',uMet;', ';').replace('void main(){', `
   in vec3 vO;in float vHd;uniform float uGone,uLit,uHot,uEye,uBrk;float uMet;
   ${NOISE}
   float lid(vec2 e){vec2 q=(vO.xy-e)/vec2(.098,.012+.042*uEye);return smoothstep(1.15,.55,dot(q,q))*smoothstep(1.2,1.32,vO.z);}

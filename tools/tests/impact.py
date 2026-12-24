@@ -1,4 +1,4 @@
-"""Serve game on 8123. Exercise the real strike and death paths with both enemy rigs."""
+"""Serve game on 8123. Exercise the real strike and death paths with the Bellwraith's rig."""
 import os
 from playwright.sync_api import sync_playwright
 
@@ -8,7 +8,7 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={'width':1024,'height':700})
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
-    page.add_init_script("window.__test={scale:.5,samples:0,foes:[[0,6,3.14]],hounds:[[0,6,3.14]]}")
+    page.add_init_script("window.__test={scale:.5,samples:0,foes:[[0,6,3.14]]}")
     page.goto('http://127.0.0.1:8123/')
     page.wait_for_function('window.READY===true',timeout=120000)
     page.evaluate('G.grown')
@@ -50,7 +50,7 @@ with sync_playwright() as p:
         }
       }
       step(160);
-      if(foes[1].on || foes[1].gone!==1)throw Error('Body did not clear');
+      if(foes[0].on || foes[0].gone!==1)throw Error('Body did not clear');
       const f=foes[0];g.wakeUp(f);
       if(f.flight||f.corpse)throw Error('Respawn retained throw');
       const {launch,moveBody}=await import('/js/items/impact.js');
@@ -62,6 +62,6 @@ with sync_playwright() as p:
       if(f.x<-.55 || f.flight)throw Error('Passed through wall');
       return kills;
     }""")
-    assert counts==26 and not errors,(counts,errors)
+    assert counts==13 and not errors,(counts,errors)
     print('Passed',counts,'weapon kills, reverse sweep, reset and wall collision')
     browser.close()

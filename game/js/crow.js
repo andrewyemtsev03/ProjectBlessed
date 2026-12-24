@@ -4,7 +4,8 @@
 // Body: tools/crow/bake.py. Sounds: tools/crow/sounds.py. Try him alone at ?fight=crow
 import * as THREE from 'three';
 import { U } from './style.js';
-import { FRAG, depthOf, veil } from './hero.js';
+import { depthOf, veil } from './hero.js';
+import { finish, finishOf, FIN_IN, FIN_OUT, LIGHT } from './finish.js';
 
 // metres, seconds. Steel cuts between `safe` and `edge` from the stake. The hero walks 6.1 a second and his sword reaches 2.15
 export const CROW = { hp: 820, dmg: 26, land: 14, see: 11, lose: 20, leash: 17, safe: 1.42, edge: 2.85, hop: 2.5, air: .34, rest: .20, drill: 1.0, turn: .66, stuck: 1.5, tug: .5, leap: .62, cool: .55, soft: 1.5, scale: 1.12 };
@@ -16,7 +17,7 @@ let D = null;
 export async function loadCrow(base = 'crow/') {
   const bin = await fetch(base + 'crow.glb').then(r => { if (!r.ok) throw Error('crow.glb'); return r.arrayBuffer(); }), n = new DataView(bin).getUint32(12, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(bin, 20, n))), o = 28 + n;
   const get = i => { const a = J.accessors[i], v = J.bufferViews[a.bufferView], z = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 }[a.type]; return new THREE.BufferAttribute(new { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }[a.componentType](bin, o + v.byteOffset, a.count * z), z); };
-  const P = J.meshes[0].primitives[0], g = new THREE.BufferGeometry(); for (const [k, q] of [['position', 'POSITION'], ['normal', 'NORMAL'], ['uv', 'TEXCOORD_0'], ['skinIndex', 'JOINTS_0'], ['skinWeight', 'WEIGHTS_0'], ['aCl', '_CLOTH']]) g.setAttribute(k, get(P.attributes[q])); g.setIndex(get(P.indices));
+  const P = J.meshes[0].primitives[0], g = new THREE.BufferGeometry(); for (const [k, q] of [['position', 'POSITION'], ['normal', 'NORMAL'], ['uv', 'TEXCOORD_0'], ['skinIndex', 'JOINTS_0'], ['skinWeight', 'WEIGHTS_0'], ['aCl', '_CLOTH']]) g.setAttribute(k, get(P.attributes[q])); g.setIndex(get(P.indices)); await finishOf(base, g);
   const pic = async f => { const t = new THREE.Texture(await createImageBitmap(await (await fetch(base + f)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); t.flipY = false; t.premultiplyAlpha = false; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; }, [c, nm] = await Promise.all(['c.webp', 'n.webp'].map(pic));
   D = { g, c, nm, nodes: J.nodes.slice(0, 10), inv: get(J.skins[0].inverseBindMatrices).array };
 }
@@ -26,23 +27,28 @@ const NOISE = `float bh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32)
 // out when he turns (uFl.x near one), and behind the turn by how far it is from the rope (uFl.y)
 const VERT = `
 #include <skinning_pars_vertex>
-in vec3 aCl;uniform float uT;uniform vec4 uFl;uniform float uGr;out vec3 vW,vN,vV,vO;out vec2 vU;out float vG,vS;
-void main(){
+in vec3 aCl;uniform float uT;uniform vec4 uFl;uniform float uGr;${FIN_IN}out vec3 vW,vN,vV,vO;out vec2 vU;out float vS;
+void main(){${FIN_OUT}
   vec3 p=position,nn=normal,q=p-vec3(-.07,1.66,.06);float l=aCl.x,L=max(length(q),1e-3),r=max(length(q.xz),1e-4),th=atan(r,-q.y),az=atan(q.x,q.z),wv=sin(uT*(2.1+uFl.z*7.)+az*3.+L*4.)*.6+sin(uT*(3.3+uFl.z*11.)-az*5.+L*7.)*.4;
   float t2=th*mix(1.,uFl.x,l)+wv*l*L*(.045+.09*uFl.z),z2=az-uFl.y*l*L*.55+wv*l*L*.05;t2=mix(t2,min(t2,1.95),l);vec2 er=vec2(sin(az),cos(az)),e2=vec2(sin(z2),cos(z2));float nr=dot(nn.xz,er),na=nn.x*er.y-nn.z*er.x,c=cos(t2-th),s=sin(t2-th);
   q=vec3(e2.x*sin(t2),-cos(t2),e2.y*sin(t2))*L;p=vec3(-.07,1.66,.06)+q;float r2=nr*c-nn.y*s;nn=vec3(e2.x*r2+e2.y*na,nn.y*c+nr*s,e2.y*r2-e2.x*na);
   p+=nn*wv*.02*aCl.z*(1.-l);
   mat4 m=getBoneMatrix(skinIndex.x)*skinWeight.x+getBoneMatrix(skinIndex.y)*skinWeight.y+getBoneMatrix(skinIndex.z)*skinWeight.z+getBoneMatrix(skinIndex.w)*skinWeight.w;
   vec4 w=vec4((m*vec4(p,1.)).xyz,1.);float fl=uGr+.03+.05*aCl.z*(.5+.5*sin(az*9.));if(w.y<fl)w.y=mix(w.y,fl,smoothstep(.15,.5,l));
-  vO=position;vS=aCl.y;vG=0.;vW=w.xyz;vN=mat3(m)*nn;vU=uv;vec4 v=viewMatrix*w;vV=v.xyz;gl_Position=projectionMatrix*v;
+  vO=position;vS=aCl.y;vW=w.xyz;vN=mat3(m)*nn;vU=uv;vec4 v=viewMatrix*w;vV=v.xyz;gl_Position=projectionMatrix*v;
 }`;
-// the hero's brushwork. The steel is wet and catches light; its edge warms as the blades open. He goes the way straw burns
-const FR = FRAG.replace('uHit,uId,uMet;', 'uHit,uId;').replace('void main(){', `
-  in vec3 vO;in float vS;uniform float uGone,uHot;float uMet;
-  ${NOISE}
-  void main(){float gone=0.;uMet=vS*1.1;if(uGone>0.){float q=bv(vO.xy*6.+vO.z*5.)*.6+bv(vO.yz*21.+vO.x*9.)*.4;float e=q-uGone*1.1;if(e<0.)discard;gone=smoothstep(.10,0.,e);}`)
-  .replace('vec3 al=t.rgb;', 'vec3 al=t.rgb*mix(vec3(1.16,1.0,.80),vec3(1.2),vS);')
-  .replace('oC=vec4(col,1.);', 'col+=vec3(1.,.42,.12)*uHot*vS*(.10+.55*pow(1.-max(dot(N,V),0.),2.))*(.6+.4*bv(vO.xy*9.+uT));col=mix(col,vec3(1.,.55,.16)*1.6,gone);oC=vec4(col,1.);');
+// the steel is wet and catches light; its edge warms as the blades open. He goes the way straw burns
+// Under the hat there is only a sack. What looks at you is the fire inside it, through two holes it has burned in the brim
+const EYES = 'float look(vec2 q,float s,float w){float c=cos(.46*s),k=sin(.46*s);q=mat2(c,k,-k,c)*q;return length(q*vec2(1.,2.25+.5*step(0.,q.y)))+(n3(vO*31.)-.5)*w*.55;}';
+const FR = finish({ decl: 'in float vS;uniform float uHot,uEye;' + EYES, stuff: `K.x=max(K.x,vS);K.z*=1.-vS;al*=mix(vec3(1.12,1.0,.84),vec3(1.0),vS);
+  // sackcloth that has hung in the rain for years: dun, mouldy across the shoulders, black at the hems
+  {float g=dot(al,vec3(.35,.5,.15)),gold=smoothstep(.08,.28,t.r-t.b)*(1.-vS);al=mix(al,mix(vec3(g),al,.66)*vec3(.96,.86,.74),gold);al*=mix(1.,.22,smoothstep(1.35,.45,vO.y+(p5-.5)*1.1)*(1.-vS));al=mix(al,al*vec3(.58,.72,.50),smoothstep(.50,.72,p5)*smoothstep(1.3,2.0,vO.y)*smoothstep(2.35,2.15,vO.y)*.75*(1.-vS));
+   if(vS>.4){float y=n3(vec3(vO.xy*5.,vO.z*30.));al=mix(al,vec3(dot(al,vec3(.33)))*vec3(.92,1.,1.04),.55);al=mix(al,vec3(.24,.115,.06),smoothstep(.58,.80,y)*.45);ro=mix(ro,.16+.35*y,.7);}}
+  float hole=0.,burnt=0.;for(int i=0;i<2;i++){float s=i==0?-1.:1.,d=9.;if(vO.y>2.36&&vO.y<2.74&&vO.z>.16)d=look(vO.xz-vec2(.12+s*.165,.405),s,.075)/.076;if(vO.z>.12&&vO.y<2.36)d=min(d,look(vec2(vO.x-.02-s*.105,-(vO.y-2.245)),s,.06)/.062);hole=max(hole,smoothstep(1.,.62,d)*step(2.36,vO.y));burnt=max(burnt,smoothstep(2.5,.9,d)*(vO.y<2.36?.6:1.));}
+  al*=1.-burnt*.88;`,
+  glow: `{float f=.75+.25*sin(uT*7.3)*sin(uT*3.1)+.2*(n3(vec3(vO.xz*16.,uT*2.2))-.5);float q0=hole*(.45+.75*n3(vec3(vO.xz*26.,uT*1.6)));vec3 fire=mix(vec3(.55,.07,.01),vec3(1.,.38,.05),smoothstep(.12,.55,q0));fire=mix(fire,vec3(1.,.80,.36),smoothstep(.62,1.02,q0));float em=n3(vO*52.+uT*.25)*.55+n3(vO*117.)*.45;lit+=fire*smoothstep(.0,.35,hole)*uEye*f*1.55+vec3(.85,.16,.02)*burnt*burnt*(1.-hole)*smoothstep(.50,.80,em)*uEye*.75*(vO.y<2.36?.5:1.);col*=1.-hole*.9;
+   vec3 q=vO-vec3(.12,2.30,.42);float e=max(0.,1.-length(q)/.85);lit+=al*vec3(1.,.42,.12)*uEye*e*e*2.6*f*(1.-hole);}
+  lit+=vec3(1.,.42,.12)*uHot*vS*(.10+.55*pow(1.-nv,2.))*(.6+.4*n3(vO*9.+uT));` });
 // what he writes on the ground: where the steel will pass, hatched, and a clean circle round the stake where it will not; or straw where he will land
 const FLOOR = `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec2 v;uniform vec4 uA,uB;uniform float uT;${NOISE}void main(){float r=length(v),an=atan(v.y,v.x),n=bv(v*9.)-.5,p=uA.z,a=uA.w;vec3 g=vec3(0.);float k=0.;
   if(a>.003){float I=uA.x,E=uA.y,in1=smoothstep(I-.02,I+.05,r+n*.04)*smoothstep(E+.02,E-.05,r+n*.04),fr=smoothstep(.0,-.06,r-mix(I,E,p))*in1,dash=smoothstep(.10,.18,abs(fract(an*6.366)-.5)),
@@ -71,13 +77,13 @@ export class Scythecrow {
     // he answers to the rules of the heavy ones (see LastDoor): no bell in his sounds
     this.door = this.crow = true; this.name = 'Scythecrow'; this.scene = scene; this.hgt = hgt; this.home = [x, z, face];
     this.N = D.nodes.map(q => { const b = new THREE.Bone(); b.position.fromArray(q.translation); return b; }); D.nodes.forEach((q, i) => q.children?.forEach(j => this.N[i].add(this.N[j]))); this.root = this.N[ROOT]; this.root.matrixAutoUpdate = false; scene.add(this.root);
-    this.skel = new THREE.Skeleton(this.N, this.N.map((_, i) => new THREE.Matrix4().fromArray(D.inv, i * 16))); this.u = { uHit: { value: 0 }, uGone: { value: 0 }, uHot: { value: 0 }, uFl: { value: new THREE.Vector4(.4, 0, 0, 0) }, uGr: { value: 0 } };
-    const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, vertexShader: VERT, fragmentShader: FR, uniforms: { ...U, ...this.u, uId: { value: .43 }, tC: { value: D.c }, tN: { value: D.nm } } }), b = this.body = new THREE.SkinnedMesh(D.g, m); b.bindMode = 'detached'; b.bind(this.skel, new THREE.Matrix4()); b.frustumCulled = false; b.layers.enable(2); b.userData = { a: m, b: depthOf(m) }; scene.add(b); this.veil = veil(scene, [b], this.skel, [.95, .62, .18], 1.35);
+    this.skel = new THREE.Skeleton(this.N, this.N.map((_, i) => new THREE.Matrix4().fromArray(D.inv, i * 16))); this.u = { uHit: { value: 0 }, uGone: { value: 0 }, uHot: { value: 0 }, uEye: { value: 0 }, uFl: { value: new THREE.Vector4(.4, 0, 0, 0) }, uGr: { value: 0 } };
+    const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, vertexShader: VERT, fragmentShader: FR, uniforms: { ...U, ...LIGHT, ...this.u, uId: { value: .43 }, tC: { value: D.c }, tN: { value: D.nm } } }), b = this.body = new THREE.SkinnedMesh(D.g, m); b.bindMode = 'detached'; b.bind(this.skel, new THREE.Matrix4()); b.frustumCulled = false; b.layers.enable(2); b.userData = { a: m, b: depthOf(m) }; scene.add(b); this.veil = veil(scene, [b], this.skel, [.95, .62, .18], 1.35);
     this.f = { uA: { value: new THREE.Vector4(CROW.safe, CROW.edge, 0, 0) }, uB: { value: new THREE.Vector4() } }; this.g2 = { uA: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector4(.95, 0, 0, 0) } }; this.a = { uS: { value: new THREE.Vector4(0, 1.9, 0, 0) }, uE: { value: new THREE.Vector2(2.80, 2.68) } }; const flat = (rad, mat, o) => { const q = new THREE.Mesh(disc(rad), mat); q.frustumCulled = false; q.renderOrder = o; scene.add(q); return q; }; this.floor = flat(3.4, glaze(FLOOR, this.f), 2); this.spot = flat(2, glaze(FLOOR, this.g2), 2); this.arcs = flat(3.4, glaze(ARCS, this.a), 9);
     this.lampAt = V3(); this.v = V3(); this.p = V3(); this.q = new THREE.Quaternion(); this.q2 = new THREE.Quaternion(); this.M = new THREE.Matrix4(); this.s3 = V3(); this.reset(); this.show(false);
   }
   reset() {
-    this.corpse = false; this.flight = this.fly = null; [this.x, this.z, this.face] = this.home; this.y = this.hgt(this.x, this.z); this.state = 'sleep'; this.st = 0; this.hp = this.max = CROW.hp; this.dead = this.fell = this.told = this.quit = false; this.t = R() * 8; this.line = this.tell = null; this.r = .42; this.top = 3.1; this.mid = 1.5; this.others = new Set(); this.route = null; this.u.uGone.value = this.u.uHot.value = 0;
+    this.corpse = false; this.flight = this.fly = null; [this.x, this.z, this.face] = this.home; this.y = this.hgt(this.x, this.z); this.state = 'sleep'; this.st = 0; this.hp = this.max = CROW.hp; this.dead = this.fell = this.told = this.quit = false; this.t = R() * 8; this.line = this.tell = null; this.r = .42; this.top = 3.1; this.mid = 1.5; this.others = new Set(); this.route = null; for (const c of this.birds || []) if (c.lent) { this.giveBack(c); c.g.position.set(...c.h); } this.birds = null; if (this.u) this.u.uEye.value = 0; this.u.uGone.value = this.u.uHot.value = 0;
     for (const k of ['bar', 'poise', 'hit', 'glow', 'gone', 'spin', 'spinV', 'lag', 'lagV', 'air', 'cool', 'heat', 'jar', 'hug', 'turns', 'blessed', 'grace', 'doom', 'snag', 'blind', 'crack', 'thv', 'phv', 'shiver', 'lean', 'leanV', 'hatV', 'hatX', 'bend', 'bendV', 'ink', 'land', 'arc', 'kx', 'kz', 'spark', 'stage', 'lie']) this[k] = 0; this.sink = .14; this.flare = .4; this.mix = { open: 0, fold: 0 }; this.g2.uB.value.w = 0; this.pose(0); if (this.on !== undefined) this.show(this.on, true);
   }
   shadow(on) { this.body.material = on ? this.body.userData.b : this.body.userData.a; }
@@ -94,14 +100,23 @@ export class Scythecrow {
     if (!quiet) { this.snd(g, 'hit', {}); this.chaff(g, 9, 1.4, sx * 2.4, sz * 2.4); } if (this.hp <= 0) return this.die(g); if (this.state === 'sleep') this.wake(g);
   }
   heard() { if (!this.dead) { this.jar += .5; this.hatV += 3; } }
-  wake(g) { this.go('wake'); this.snd(g, 'tug', { g: .9 }); if (!g.told.crow) { g.told.crow = 1; g.ui.caption({ n: 'Scythecrow', d: 'Only the ends of his arms cut. Step in under his hat before he turns, or stay well outside. If the hat drops, watch where the straw falls.' }, 6.5); } }
+  stare(dt, want) { const e = this.u.uEye; e.value += (want - e.value) * (1 - Math.exp(-dt * 7)); }
+  // as long as he stands still, the crows take him for what he pretends to be
+  perch(g) {
+    if (!g.crows?.length) return; if (!this.birds) { this.birds = g.crows.filter(c => !c.f && !c.lent && Math.hypot(c.h[0] - this.x, c.h[2] - this.z) > 34).slice(0, 2); this.birds.forEach((c, i) => { c.lent = c.h; c.g.rotation.y = this.face + (i ? -1.9 : 1.2); }); this.root.updateMatrixWorld(true); }
+    this.birds.forEach((c, i) => { if (c.f) return this.giveBack(c); const b = i ? ARMR : ARML; this.v.set(...(i ? [.80, 2.09, .02] : [-.60, 2.18, -.02])).applyMatrix4(this.skel.boneInverses[b]).applyMatrix4(this.N[b].matrixWorld); c.h = [this.v.x, this.v.y, this.v.z]; c.g.position.copy(this.v); });
+  }
+  giveBack(c) { if (c.lent) { c.h = c.lent; c.lent = null; } }
+  shoo(g) { for (const c of this.birds || []) if (!c.f && c.lent) { const a = Math.random() * 6.28; c.f = 1; c.fl = 0; c.v = [Math.sin(a) * 5, 4.6 + Math.random() * 2, Math.cos(a) * 5]; c.g.rotation.set(0, a, 0); g.snd.wings?.([this.x, this.z]); this.giveBack(c); } }
+  wake(g) { this.shoo(g); this.go('wake'); this.snd(g, 'tug', { g: .9 }); if (!g.told.crow) { g.told.crow = 1; g.ui.caption({ n: 'Scythecrow', d: 'Only the ends of his arms cut. Step in under his hat before he turns, or stay well outside. If the hat drops, watch where the straw falls.' }, 6.5); } }
   die(g) { this.dead = true; this.hp = 0; this.bar = 1.4; this.go('die'); this.tell = null; g.slain(this); }
 
   /* ---- one moment ---- */
   update(dt, g) {
     this.t += dt; this.st += dt; const W = CROW, S = this.state, dx = g.pos.x - this.x, dz = g.pos.z - this.z, d = Math.hypot(dx, dz), far = Math.hypot(this.home[0] - this.x, this.home[1] - this.z), low = !this.level(g.pos) || g.fallen || this.quit, to = Math.atan2(dx, dz), slow = this.snag > 0 ? 1.45 : 1; if (this.snag > 0) this.snag -= dt; this.cool = Math.max(0, this.cool - dt); let open = 0, fold = 0, flare = .40, ink = 0, heat = 0, wantSink = 0, spinTo = null;
     this.hug = !low && d < W.safe + .1 ? this.hug + dt : Math.max(0, this.hug - dt * 2);
-    if (S === 'sleep') { wantSink = .14; if (!low && d < W.see) this.wake(g); }
+    this.stare(dt, S === 'sleep' ? 0 : S === 'wake' ? 1.5 : S === 'stuck' ? .5 : .85 + this.heat * .6);
+    if (S === 'sleep') { wantSink = .14; this.perch(g); if (!low && d < W.see) this.wake(g); }
     // the head comes round first, then he pulls himself out of the ground
     else if (S === 'wake') { wantSink = this.st > .75 ? 0 : .14; if (this.st > .3) this.jar = Math.max(this.jar, .5); if (this.st > .75 && !this.stage) { this.stage = 1; this.free(g, .7); } this.face += turn(to, this.face) * Math.min(1, dt * 3); if (this.st > 1.05) this.go('stand'); }
     // on the ground between two hops: he picks what comes next
@@ -138,7 +153,7 @@ export class Scythecrow {
     this.sink += (o.wantSink - this.sink) * k(this.state === 'stand' || this.state === 'hop' ? 30 : 18); this.mix.open += (o.open - this.mix.open) * k(22); this.mix.fold += (o.fold - this.mix.fold) * k(16); this.flare += (o.flare - this.flare) * k(o.flare > this.flare ? 10 : 4.5);
     const n = Math.max(1, Math.ceil(dt / .012)), h = dt / n; for (let i = 0; i < n; i++) { this.lagV += (clamp(this.spinV * .085, -1.1, 1.1) - this.lag) * 160 * h - this.lagV * 13 * h; this.lag += this.lagV * h; this.leanV += -this.lean * 190 * h - this.leanV * 11 * h; this.lean += this.leanV * h; this.bendV += -this.bend * 190 * h - this.bendV * 11 * h; this.bend += this.bendV * h; this.hatV += -this.hatX * 260 * h - this.hatV * 10 * h; this.hatX += this.hatV * h * .12; }
     this.lean = clamp(this.lean, -.55, .55); this.bend = clamp(this.bend, -.55, .55); this.jar *= Math.exp(-dt * 7); this.heat += (o.heat - this.heat) * k(9); this.arc = this.state === 'reap' ? 1 : this.arc * Math.exp(-dt * 11); if (this.state !== 'leap') this.g2.uB.value.w *= Math.exp(-dt * 12);
-    this.p.set(this.x, 0, this.z); if (!this.air) { g.push(this.p, .4); this.x = this.p.x; this.z = this.p.z; } this.y += (this.hgt(this.x, this.z) - this.y) * k(14); this.hit = Math.max(0, this.hit - (g.raw || dt) * 13); this.u.uHit.value = this.hit; this.u.uHot.value = this.heat; if (this.bar > 0) this.bar -= dt; this.glow = this.heat * .55; this.lampAt.set(this.x, this.y + 1.2, this.z); this.top = 3.1 - this.sink + this.air;
+    this.p.set(this.x, 0, this.z); if (!this.air) { g.push(this.p, .4); this.x = this.p.x; this.z = this.p.z; } this.y += (this.hgt(this.x, this.z) - this.y) * k(14); this.hit = Math.max(0, this.hit - (g.raw || dt) * 13); this.u.uHit.value = this.hit; this.u.uHot.value = this.heat; if (this.bar > 0) this.bar -= dt; this.glow = Math.max(this.heat * .55, this.u.uEye.value * .16); this.lampAt.set(this.x, this.y + 1.2, this.z); this.top = 3.1 - this.sink + this.air;
     this.ink = o.ink; const A = this.f.uA.value; A.w = this.ink; if (this.ink > .003) this.lay(this.floor, this.x, this.z); if (this.arc > .01) this.steel(); this.a.uS.value.set(this.face + this.spin, 1.9, this.arc, 0); this.pose(dt);
   }
   lay(m, x, z, h) { const P = m.geometry.attributes.position, a = m.geometry.attributes.aV.array; if (m.at && m.at[0] === x && m.at[1] === z && m.at[2] === h) return; m.at = [x, z, h]; for (let i = 0; i < P.count; i++) P.setXYZ(i, x + a[i * 2], h ?? this.hgt(x + a[i * 2], z + a[i * 2 + 1]) + .035, z + a[i * 2 + 1]); P.needsUpdate = true; }
@@ -183,7 +198,7 @@ export class Scythecrow {
     this.corpse = true; this.st = 0; this.bar = 0; this.glow = 0; this.tell = null; this.floor.visible = this.spot.visible = this.arcs.visible = false; const a = Math.atan2(x, z); this.fly = { p: V3(this.x, this.y + 1.45 - this.sink + this.air, this.z), v: V3(x * speed * .9, Math.max(lift, 3), z * speed * .9), a, th: this.lean, w: 5 + speed * .22, land: 0, still: 0, yaw: this.face + this.spin - a, roll: this.spinV * .4 + (R() - .5) * 3 }; this.sink = this.air = this.lean = this.bend = 0; this.chaff(g, 26, 1.5, x * 2.5, z * 2.5);
   }
   drift(g, dt) {
-    this.st += dt; this.t += dt; const F = this.fly; this.hit = Math.max(0, this.hit - dt * 13); this.u.uHit.value = this.hit; this.heat *= Math.exp(-dt * 5); this.u.uHot.value = this.heat; const k = 1 - Math.exp(-dt * 6); this.mix.open += (.35 - this.mix.open) * k; this.mix.fold *= 1 - k; this.jar *= Math.exp(-dt * 6); this.lag *= Math.exp(-dt * 4);
+    this.st += dt; this.t += dt; const F = this.fly; this.hit = Math.max(0, this.hit - dt * 13); this.u.uHit.value = this.hit; this.heat *= Math.exp(-dt * 5); this.u.uHot.value = this.heat; this.stare(dt, 0); const k = 1 - Math.exp(-dt * 6); this.mix.open += (.35 - this.mix.open) * k; this.mix.fold *= 1 - k; this.jar *= Math.exp(-dt * 6); this.lag *= Math.exp(-dt * 4);
     if (F.still) { F.still += dt; this.flare += (.55 - this.flare) * k; if (F.still > 1.7) { this.gone = clamp((F.still - 1.7) / 1.4); this.u.uGone.value = this.gone; if (R() < dt * 22 * (1 - this.gone)) this.chaff(g, 1, .3, 0, 0, .9); if (this.gone >= 1) this.show(false); } return this.pose(dt); }
     this.flare += (.9 - this.flare) * k; const N = Math.max(1, Math.ceil(dt * 120)), h = dt / N; for (let i = 0; i < N && !F.still; i++) {
       const p = this.p.set(F.p.x + F.v.x * h, 0, F.p.z + F.v.z * h), ax = p.x, az = p.z; g.push(p, .6); g.limitFoe?.(p); const nx = p.x - ax, nz = p.z - az, l = Math.hypot(nx, nz); if (l > 1e-4) { const into = (nx * F.v.x + nz * F.v.z) / l; if (into < 0) { F.v.x -= 1.45 * into * nx / l; F.v.z -= 1.45 * into * nz / l; if (into < -5) this.snd(g, 'hit', { g: 1.2 }); } } F.p.x = p.x; F.p.z = p.z; F.v.y -= 34 * h; F.p.y += F.v.y * h; F.th += F.w * h; F.yaw += F.roll * h; this.x = F.p.x; this.z = F.p.z; this.y = this.hgt(this.x, this.z);
