@@ -53,7 +53,7 @@ function place(f,v){
 
 // Commit the launch direction once. A sweep uses the tangent at each enemy.
 export function launch(g,f,shotX,shotZ){
-  if(!f.dead || f.corpse)return;
+  if(!f.dead || f.corpse || (f.door && !f.fling))return; // a door falls over, it does not fly
   const {shot,combo}=g.gear.weapon,w=g.sw;
   let x=shotX,z=shotZ,speed,lift;
   if(shot){
@@ -73,6 +73,7 @@ export function launch(g,f,shotX,shotZ){
   const length=Math.hypot(x,z);
   if(!(length>.001))return;
   x/=length;z/=length;
+  if(f.fling)return f.fling(g,x,z,speed,lift);
   const mass=f.hound?1:.94;
   const v=f.flight={x,z,vx:x*speed*mass,vz:z*speed*mass,vy:lift*mass,
     axis:new THREE.Vector3(z,0,-x),angle:0,spin:10+speed*.24,
@@ -137,6 +138,7 @@ function advance(g,f,v,h){
 
 // Keep moving beyond the camera radius, so a launch cannot defer the kill reward.
 export function moveBody(g,f,dt){
+  if(f.drift)return f.drift(g,dt);
   f.st+=dt;f.hit=Math.max(0,f.hit-dt*13);f.u.uHit.value=f.hit;
   const v=f.flight;
   if(v){
