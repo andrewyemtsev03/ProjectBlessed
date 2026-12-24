@@ -68,7 +68,7 @@ void main(){
 }`;
 export const FRAG = `
 precision highp float;precision highp sampler2DShadow;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;
-in vec3 vW,vN,vV;in vec2 vU;in float vG;uniform sampler2D tC,tN,uLM;uniform sampler2DShadow uSh2;uniform mat4 uShM2;uniform vec4 uLMo,uDL[4];uniform vec3 uDC[4],uMoon,uMoonCol,uAmb,uHero;uniform float uT,uFlash,uHit,uKey,uId,uMet;
+in vec3 vW,vN,vV;in vec2 vU;in float vG;uniform sampler2D tC,tN,uLM;uniform sampler2DShadow uSh2;uniform mat4 uShM2;uniform vec4 uLMo,uDL[4];uniform vec3 uDC[4],uMoon,uMoonCol,uAmb,uHero;uniform float uT,uFlash,uKey,uHit,uId,uMet;
 void main(){
   vec4 t=texture(tC,vU);vec3 nt=texture(tN,vU).rgb;vec3 G=normalize(vN);if(!gl_FrontFacing)G=-G;vec3 W=vW,V=normalize(vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
   vec3 a=dFdx(W),b=dFdy(W);vec2 c=dFdx(vU),d=dFdy(vU);vec3 bp=cross(b,G),ap=cross(G,a),T=bp*c.x+ap*d.x,B=bp*c.y+ap*d.y;float k=1./sqrt(max(max(dot(T,T),dot(B,B)),1e-14));vec2 nm=nt.xy*2.-1.;vec3 N=normalize(G+(T*nm.x-B*nm.y)*k*.9);

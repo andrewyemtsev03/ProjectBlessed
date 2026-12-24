@@ -49,3 +49,14 @@ for i in range(3): save(f'drag{i}', mix((S('foley-glass-slide', .55 + i * .07, 1
 save('fall0', mix((glass(burst(90, 1.6, 2.4), .36, 1.9, .10), 1, 0), (S('boom-hit-strong', .85, 32, 1500), 1, 0), (Q('slam0', .6, 40, 4000), .7, .05), (Q('dent2', .55, 80, 4000), .5, .12), (Q('dent0', .6, 80, 4000), .4, .34)), -16, 2.2, .8)
 for i in range(2): save(f'shed{i}', mix((glass(burst(40, .4), .5, 1.6, .06), 1, 0), (S('whoosh-fast-hard', .8 + i * .08, 120, 8000), .9, 0)), -18, .8, .3)
 save('out0', mix((env(heat(1.1, 200, 4000), [(0, 1), (.2, .5), (1.1, 0)]), 1, 0), (env(S('whoosh-slow-medium', .8, 60, 2500), [(0, 1), (1.2, .4)]), .8, 0)), -22, 1.2, .5)
+# her one iron foot, coming down on wet stone, and what it does to the glass above it
+for i in range(4): save(f'step{i}', mix((Q(f'slam{i % 2}', 1.15 + i * .07, 45, 2600), 1, 0), (Q(f'dent{i % 3}', .62 + i * .05, 180, 5000), .42, .004), (slow(ST[i * 2], .55), .6, .01), (env(noise(.28, 900, 7000), [(0, 0), (.02, 1), (.28, 0)]), .22, .02), (glass(burst(5, .16), .7, 1.5, .035), .24, .03)), -21, .5, .2)
+# the eyes catch: air dries out, a few panes tick
+for i in range(2): save(f'glint{i}', mix((env(heat(.6, 1800, 9500), [(0, 0), (.5, 1), (.6, .8)]), 1, 0), (glass(rise(12, .52), 1.3, 2.6, .025), .7, 0), (env(S('whoosh-slow-medium', 1.5, 200, 3000), [(0, .2), (.5, 1)]), .4, 0)), -22, .62, .08)
+for i in range(2): save(f'glance{i}', mix((S('whoosh-fast-hard', .95 + i * .08, 120, 7000), .9, 0), (env(heat(.8, 160, 5000), [(0, .5), (.12, 1), (.45, .8), (.8, 0)]), 1, 0), (S('boom-hit-medium', 1.1, 40, 1200), .55, 0)), -17, .8, .3)
+for i in range(4): save(f'tick{i}', mix((slow(ST[(i * 3 + 1) % 8], 1.1 + .15 * i), 1, 0), (env(noise(.09, 700, 6000), [(0, 1), (.015, .5), (.09, 0)]), .8, 0), (slow(ST[(i * 3 + 2) % 8], 1.6), .5, .05 + .03 * i)), -27, .25, .1)
+for i in range(4): save(f'chunk{i}', mix((Q(f'slam{i % 2}', .82 + .11 * i, 50, 3200), 1, 0), (slow(ST[i], .42), .9, .01), (slow(ST[7 - i], .6), .5, .09), (S('boom-hit-medium', 1.5, 45, 700), .35, 0)), -23, .5, .2)
+save('waltz0', mix(*[(S('whoosh-medium-hard', .78 + .05 * k, 80, 7000), .8, .52 * k) for k in range(5)], (glass(even(120, .05, 2.6), .5, 1.6, .045), .5, 0), (env(grind(2.8), [(0, 0), (.3, 1), (2.5, .8), (2.8, 0)]), .4, 0)), -18, 2.9, .4)
+save('leak0', mix((env(heat(2.6, 90, 2600), [(0, 0), (.5, 1), (1.8, .8), (2.6, 0)]), 1, 0), (env(S('bass-rumble-medium', .8, 32, 240), [(0, .3), (1, 1), (2.6, .2)]), .8, 0), (glass(even(26, .2, 2.4), .8, 2.2, .04), .2, 0)), -20, 2.6, .6)
+# glass coming down again, after it was thrown up
+save('pour0', mix((glass(np.r_[burst(60, 1.3, 1.6), burst(50, 2.2, 1.2)], .5, 2.2, .07), 1, 0), (glass(even(16, .1, 1.4), .34, .7, .1), .5, 0)), -20, 2.6, .8)
