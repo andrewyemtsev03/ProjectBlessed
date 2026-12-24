@@ -157,6 +157,25 @@ async function boot(saved) {
   const tree = new Tree(game, snd, ui), KEY = 'blessed.save.1', keep = () => { if (TEST && !TEST.save) return; try { localStorage.setItem(KEY, JSON.stringify({ level: game.level, xp: Math.round(game.xp), gear: game.gear.save(), bonus: tree.bonus, has: tree.n ? [...tree.has].slice(1) : tree.want })); } catch { /* private window: it lasts until the page closes */ } }, badge = () => { const n = tree.n ? tree.points : 3 * (game.level - 1); $('b-tree').textContent = n > 0 ? `Tree  ${n}` : 'Tree'; $('b-tree').classList.toggle('new', n > 0); };
   const openItems = cabinet(game, input, () => { input.live = true; canvas.focus({ preventScroll: true }); }, keep);
   $('b-items').onclick = openItems;
+  const armoury = $('armoury'), gallery = armoury.querySelector('iframe');
+  function openArmoury() {
+    if (!started || !input.live || game.paused || game.fallen || game.rite) return;
+    input.live = false; input.drop(); game.paused = true;
+    $('panel').hidden = true; $('b-help').setAttribute('aria-expanded', false);
+    if (!gallery.hasAttribute('src')) gallery.src = gallery.dataset.src;
+    armoury.showModal();
+    gallery.focus();
+  }
+  $('b-armoury').onclick = openArmoury;
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.defaultPrevented || !input.live) return;
+    e.preventDefault();
+    if (!e.repeat) openArmoury();
+  });
+  armoury.onclose = () => {
+    game.paused = false; input.drop(); input.live = true;
+    canvas.focus({ preventScroll: true });
+  };
   const openTree = () => { if (!started || game.paused || game.fallen || game.rite || tree.open) return; input.live = false; input.drop(); $('panel').hidden = true; $('b-help').setAttribute('aria-expanded', false); tree.show(); };
   // The run order only changes on respawn. Keep the main save's allocation IDs and gear format intact.
   game.tree = tree;
@@ -184,6 +203,6 @@ async function boot(saved) {
   const enter = () => { if (started) return; started = true; try { snd.start(); snd.ready.then(() => snd.town()).catch(() => {}); } catch (e) { console.warn('no sound', e); } $('title').style.opacity = 0; setTimeout(() => { $('title').hidden = true; }, 520); setTimeout(() => { document.body.classList.add('play'); input.live = true; canvas.focus({ preventScroll: true }); }, TEST ? 0 : 500); }; $('go').onclick = enter; const open = () => { $('go').disabled = false; say('Enter the town'); if (saved?.on) enter(); }; window.claude?.hot?.snapshot?.(() => ({ on: started })); if (TEST) open(); else { say('Tuning the bells'); Promise.race([snd.ready, new Promise(r => setTimeout(r, 4000))]).then(open, open); }
   view(.001); await ground.first(TEST ? [VW[0], VW[1], VW[2], VW[3]] : [1250 + X0 - 1500, 330 + Y0 - 850, 3000, 1700]); step(.001); game.spells.warm(true); draw(); game.spells.warm(false);
   if (TEST) { window.G = { map, openMap, land, ground, VW, look, tree, grown, snd, base, fin, hgt: heightAt, cam, game, step, draw, enter, input, toWorld, toPx, U, live: v => { live = v; } }; step(.016); draw(); window.READY = true; return; }
-  let t0 = performance.now(); const loop = now => { requestAnimationFrame(loop); const ms = Math.max(0, now - t0); t0 = now; if (tree.open && tree.pane) return; step(Math.min(.05, ms / 1000)); draw(); if (ms < 200) { acc += ms; if (++fr >= 50) { const m = acc / fr; acc = fr = 0; if (m > 21 && scale > .6) { scale = Math.max(.6, scale * .86); size(); } else if (m < 11.5 && scale < 1) { scale = Math.min(1, scale * 1.08); size(); } } } }; requestAnimationFrame(loop);
+  let t0 = performance.now(); const loop = now => { requestAnimationFrame(loop); const ms = Math.max(0, now - t0); t0 = now; if (armoury.open || (tree.open && tree.pane)) return; step(Math.min(.05, ms / 1000)); draw(); if (ms < 200) { acc += ms; if (++fr >= 50) { const m = acc / fr; acc = fr = 0; if (m > 21 && scale > .6) { scale = Math.max(.6, scale * .86); size(); } else if (m < 11.5 && scale < 1) { scale = Math.min(1, scale * 1.08); size(); } } } }; requestAnimationFrame(loop);
 }
 if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});

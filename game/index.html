@@ -96,7 +96,7 @@ body.glass :is(#c,#cap,#stick,#hud,#side,#pops,#lvl,#panel){visibility:hidden}
 <section id="title">
   <h1>Project<br>Blessed</h1>
   <button id="go" disabled>Loading</button>
-  <ul id="keys"><li><b>WASD</b> walk</li><li><b>Left click</b> strike</li><li><b>Space</b> roll</li><li><b>P</b> skill tree</li><li><b>Tab</b> map</li></ul>
+  <ul id="keys"><li><b>WASD</b> walk</li><li><b>Left click</b> strike</li><li><b>Space</b> roll</li><li><b>P</b> skill tree</li><li><b>Tab</b> map</li><li><b>Esc</b> armoury</li></ul>
 </section>
 <div id="cap" role="status"><h2></h2><p></p></div>
 <div id="hud">
@@ -108,9 +108,11 @@ body.glass :is(#c,#cap,#stick,#hud,#side,#pops,#lvl,#panel){visibility:hidden}
 </div>
 <div id="lvl" aria-live="polite"></div>
 <div id="side"><button id="b-items" aria-haspopup="dialog" aria-keyshortcuts="I">Items</button><button id="b-map">Map</button><button id="b-tree">Tree</button><button id="b-snd" aria-pressed="true">Sound on</button><button id="b-help" aria-expanded="false">Controls</button></div>
+<dialog id="armoury" aria-label="The Armoury"><iframe title="The Armoury" data-src="armoury.html"></iframe></dialog>
 <div id="panel" hidden>
   <h2>Controls</h2>
-  <dl><dt>WASD, arrows</dt><dd>Walk</dd><dt>Left click, J</dt><dd>Strike. Click again to cut back the other way, or hold to keep swinging.</dd><dt>Right click, E</dt><dd>Use the equipped weapon's secondary attack when available. Bloodletter reclaims stored drops on a hit.</dd><dt>Space</dt><dd>Roll. Rolling slips through a bell ring.</dd><dt>Health</dt><dd>Stand at the saint’s oven to heal. Far from town, the Drinking Saint on the moor heals too.</dd><dt>Wheel</dt><dd>Zoom</dd><dt>I</dt><dd>Inspect weapons, equip a blade or firearm and see your relics.</dd><dt>P</dt><dd>Open the skill tree. Every level gives 3 points.</dd><dt>Tab</dt><dd>Open the map</dd><dt>M</dt><dd>Sound</dd></dl>
+  <button id="b-armoury" aria-haspopup="dialog" aria-keyshortcuts="Escape">The Armoury &middot; Esc</button>
+  <dl><dt>WASD, arrows</dt><dd>Walk</dd><dt>Left click, J</dt><dd>Strike. Click again to cut back the other way, or hold to keep swinging.</dd><dt>Right click, E</dt><dd>Use the equipped weapon's secondary attack when available. Bloodletter reclaims stored drops on a hit.</dd><dt>Space</dt><dd>Roll. Rolling slips through a bell ring.</dd><dt>Health</dt><dd>Stand at the saint’s oven to heal. Far from town, the Drinking Saint on the moor heals too.</dd><dt>Wheel</dt><dd>Zoom</dd><dt>Esc</dt><dd>Browse all items in the Armoury.</dd><dt>I</dt><dd>Inspect weapons, equip a blade or firearm and see your relics.</dd><dt>P</dt><dd>Open the skill tree. Every level gives 3 points.</dd><dt>Tab</dt><dd>Open the map</dd><dt>M</dt><dd>Sound</dd></dl>
   <strong>Walk with</strong>
   <div class="r"><button id="m-keys" aria-pressed="true">Keys</button><button id="m-click" aria-pressed="false">Mouse click</button></div>
   <strong>Rain sound</strong>
