@@ -1,13 +1,14 @@
 // spirit.js: what the hero is before he puts anything on. There is no body, only power that keeps to the shape of one. Clothes lie over it, and
 // wherever they leave a gap it shows. The shape is made by tools/models/hero-spirit/build.py.
-// Three looks, until the owner picks one (LOOKS; key V with ?bare). Then the other two go.
+// Four looks, until the owner picks one (LOOKS; key V with ?bare). Then the others go.
+//   silk   his own picture: one long satin ribbon that keeps the shape of a man. It is in silk.js; this file then draws nothing
 //   line   one unbroken stroke of light round an empty figure, and a heart
 //   stars  a constellation: stars that hang where he would be, joined by threads, trailing after him when he moves
 //   rings  a saint's halo, and turning rings of small marks where head, trunk and limbs would be
 import * as THREE from 'three';
 import { U } from './style.js';
 
-export const LOOKS = { line: 'One stroke', stars: 'Constellation', rings: 'Halo and rings' };
+export const LOOKS = { silk: 'Ribbon', line: 'One stroke', stars: 'Constellation', rings: 'Halo and rings' };
 const NOISE = `float sh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float sn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(sh(i),sh(i+vec3(1,0,0)),f.x),mix(sh(i+vec3(0,1,0)),sh(i+vec3(1,1,0)),f.x),f.y),mix(mix(sh(i+vec3(0,0,1)),sh(i+vec3(1,0,1)),f.x),mix(sh(i+vec3(0,1,1)),sh(i+1.),f.x),f.y),f.z);}`;
 const OUT = 'precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;';
 // the figure, swollen by so many metres. Drawn from the inside, only the rim outside the empty figure is left: an outline of even width
@@ -37,7 +38,7 @@ const LIMBS = [['Head', 'HeadTop_End', 'hat', .11, 0], ['Hips', 'Spine', 'coat',
 
 export class Spirit {
   constructor(hero, scene, geo) {
-    this.hero = hero; this.look = 'line'; const u = this.u = { uT: U.uT, uHit: hero.hit, uBare: { value: 1 }, uCov: { value: new THREE.Vector4() }, uTint: { value: new THREE.Vector3(...TINTS.none[0]) }, uTint2: { value: new THREE.Vector3(...TINTS.none[1]) } };
+    this.hero = hero; this.look = 'silk'; const u = this.u = { uT: U.uT, uHit: hero.hit, uBare: { value: 1 }, uCov: { value: new THREE.Vector4() }, uTint: { value: new THREE.Vector3(...TINTS.none[0]) }, uTint2: { value: new THREE.Vector3(...TINTS.none[1]) } };
     const skin = (grow, fs, order, o = {}) => { const q = new THREE.SkinnedMesh(geo, new THREE.ShaderMaterial({ ...add, uniforms: u, vertexShader: VERT(grow), fragmentShader: fs, ...o })); q.bindMode = 'detached'; q.bind(hero.skel, new THREE.Matrix4()); q.frustumCulled = false; q.renderOrder = order; scene.add(q); return q; };
     // line: the empty figure first, then the strokes behind it, wide and faint, narrow and bright
     this.body = skin(0, HOLLOW, 4, { depthWrite: true }); this.body.userData = { a: this.body.material }; const back = { side: THREE.BackSide }; this.lines = [skin(.085, STROKE(.09), 5, back), skin(.050, STROKE(.20), 5, back), skin(.021, STROKE(1.0), 6, back)];
@@ -62,7 +63,7 @@ export class Spirit {
     const u = this.u, h = this.hero, t = TINTS[h.chOn ? h.chK : 'none'] || TINTS.none, k = 1 - Math.exp(-dt * 7), T = this.T, time = U.uT.value; for (const [q, c] of [[u.uTint, t[0]], [u.uTint2, t[1]]]) { q.value.x += (c[0] - q.value.x) * k; q.value.y += (c[1] - q.value.y) * k; q.value.z += (c[2] - q.value.z) * k; }
     // covered only once the garment is whole; until then he shines through its holes
     u.uCov.value.set(form.gloves >= 1 ? 1 : 0, form.boots >= 1 ? 1 : 0, form.coat >= 1 ? 1 : 0, form.hat >= 1 ? 1 : 0); u.uBare.value = 1 - (form.hat + form.coat * 2 + form.gloves * .5 + form.boots * .5 + form.belt * .2) / 4.2 * .85; const r = h.root.position; this.halo.position.set(r.x, r.y + .045, r.z);
-    const line = this.look === 'line'; this.body.visible = line; for (const m of this.lines) m.visible = line; const at = (b, o) => o.setFromMatrixPosition(b.matrixWorld), hurt = 1 + h.hit.value;
+    this.halo.visible = this.look !== 'silk'; if (!this.halo.visible) { this.body.visible = false; for (const m of [...this.lines, this.spots.m, this.links.m, this.rings.m]) m.visible = false; return; } const line = this.look === 'line'; this.body.visible = line; for (const m of this.lines) m.visible = line; const at = (b, o) => o.setFromMatrixPosition(b.matrixWorld), hurt = 1 + h.hit.value;
     const heart = at(h.b('Spine2'), T[7]), beat = .8 + .2 * Math.sin(time * 2.1); if (this.look === 'stars') this.constellation(dt, form, time, hurt); else if (this.look === 'rings') this.armature(form, time, hurt);
     if (!line && form.coat < 1) this.spots.put([heart.x, heart.y + .02, heart.z, .30], [.95 * beat * hurt, .6, 0, 0]);
     // sparks that leave him
