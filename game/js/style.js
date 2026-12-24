@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 THREE.ColorManagement.enabled = false; // colours below are authored as they appear on screen
 
+export const DEEP = { v: 4 }; // how far below the square the painting's heights begin
 export const PAL = {
   ink: 0x14100f, mist: 0x5d726c, fogNight: 0x2f423f, parchment: 0xc9ad7c, ochre: 0xae8850, sand: 0xc2a272, bone: 0xe2d2ac,
   stone: 0x7c7463, stoneDark: 0x5a564b, stoneCold: 0x59605a, timber: 0x46372a, timberDark: 0x2f261f, plank: 0x6a543c,
@@ -13,7 +14,7 @@ export const PAL = {
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blank.needsUpdate = true;
 export const U = {
-  uTex: { value: null }, uNrm: { value: null }, uWarmFog: { value: 1 }, uLmK: { value: 1 }, uPud: { value: 0 }, uT: { value: 0 }, uMoon: { value: v3(-.5, .88, .52).normalize() }, uMoonCol: { value: new THREE.Color(.62, .78, .74) }, uAmb: { value: new THREE.Color(.10, .128, .126) }, uFlash: { value: 0 },
+  uTex: { value: null }, uNrm: { value: null }, uWarmFog: { value: 1 }, uLmK: { value: 1 }, uPud: { value: 0 }, uT: { value: 0 }, uHero: { value: v3(0, -99, 0) }, uKey: { value: .5 }, uMoon: { value: v3(-.5, .88, .52).normalize() }, uMoonCol: { value: new THREE.Color(.62, .78, .74) }, uAmb: { value: new THREE.Color(.10, .128, .126) }, uFlash: { value: 0 },
   uShM: { value: new THREE.Matrix4() }, uSh: { value: null }, uShM2: { value: new THREE.Matrix4() }, uSh2: { value: null },
   uLM: { value: blank }, uLMo: { value: new THREE.Vector4(0, 0, 1, 1) },
   uDL: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, -99, 0, .01)) }, uDC: { value: [0, 1, 2, 3].map(() => v3(0, 0, 0)) },

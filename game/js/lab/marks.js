@@ -1,0 +1,32 @@
+// marks.js: what stays behind him, and what rises. Footprints in raked ash and salt; sparks over the burning places, more where he treads.
+import * as THREE from 'three';
+const N = 220, LIFE = 70;
+
+export class Marks {
+  constructor(scene, U) {
+    this.U = U; this.i = 0; this.side = 1; const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1], 3)); g.setIndex([0, 2, 1, 0, 3, 2]); g.instanceCount = N; this.A = new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4); this.B = new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4); for (let i = 0; i < N; i++) this.A.array[i * 4 + 3] = -999; for (const a of [this.A, this.B]) a.setUsage(THREE.DynamicDrawUsage); g.setAttribute('aA', this.A); g.setAttribute('aB', this.B);
+    const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.SrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, uniforms: { uT: U.uT }, vertexShader: `in vec4 aA,aB;uniform float uT;out vec2 v;out float a;void main(){v=position.xz;float t=(uT-aA.w)/${LIFE}.;a=t<1.&&t>=0.?(1.-t*t)*aB.w:0.;vec2 f=vec2(sin(aB.x),cos(aB.x)),q=position.xz*vec2(.15,.27)*aB.y;gl_Position=a>0.?projectionMatrix*viewMatrix*vec4(aA.x+f.y*q.x+f.x*q.y,aA.y+.012,aA.z-f.x*q.x+f.y*q.y,1.):vec4(2.);}`,
+      fragmentShader: `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec2 v;in float a;void main(){float r=length(v*vec2(1.+.35*v.y,1.)),in_=smoothstep(.86,.60,r),rim=smoothstep(.22,.05,abs(r-.86))*step(-.2,v.x+v.y);oC=vec4(vec3(.050,.055,.066)*rim*a,1.-in_*.55*a);oG=vec4(0.);}` })); m.frustumCulled = false; m.renderOrder = -4; scene.add(m);
+  }
+  step(p, face, k) { const i = this.i++ % N; this.side = -this.side; const s = this.side * .15; this.A.array.set([p.x + Math.cos(face) * s, p.y, p.z - Math.sin(face) * s, this.U.uT.value], i * 4); this.B.array.set([face, 1, 0, k], i * 4); this.A.needsUpdate = this.B.needsUpdate = true; }
+}
+
+const M = 170;
+export class Sparks {
+  constructor(scene, U, fires, hgt) { // fires: [x, z, radius]
+    this.U = U; this.F = fires.map(([x, z, r]) => ({ x, z, y: hgt(x, z), r })); const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-.5, -.5, 0, .5, -.5, 0, .5, .5, 0, -.5, .5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = M * 3; g.setAttribute('aR', new THREE.InstancedBufferAttribute(new Float32Array(M * 12).map(() => Math.random()), 4)); this.f = [0, 1, 2].map(() => new THREE.Vector4(0, -99, 0, 0));
+    this.m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, uniforms: { uT: U.uT, uF: { value: this.f } }, vertexShader: `in vec4 aR;uniform float uT;uniform vec4 uF[3];out float a;out vec2 v;void main(){vec4 F=uF[gl_InstanceID/${M}];float t=fract(uT*(.10+aR.w*.16)+aR.z*7.),an=aR.x*6.283,r=sqrt(aR.y)*F.w;vec3 p=F.xyz+vec3(sin(an)*r,0.,cos(an)*r);p.y+=t*t*3.4+t*.6;p.xz+=vec2(.86,-.5)*t*t*1.9+vec2(sin(uT*2.3+aR.z*30.),cos(uT*1.9+aR.x*30.))*.16*t;a=F.w>0.?smoothstep(0.,.08,t)*pow(1.-t,1.6)*(.55+.45*sin(uT*13.+aR.y*50.)):0.;v=position.xy;vec4 e=viewMatrix*vec4(p,1.);e.xy+=position.xy*(.035+.05*aR.w*aR.w);gl_Position=projectionMatrix*e;}`, fragmentShader: `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in float a;in vec2 v;void main(){float k=a*smoothstep(.5,.12,length(v));if(k<.01)discard;oC=vec4(vec3(1.7,.62,.14)*k,1.);oG=vec4(0.);}` })); this.m.frustumCulled = false; this.m.renderOrder = 6; scene.add(this.m);
+  }
+  update(dt, game) { if ((this.t = (this.t || 0) - dt) > 0) return; this.t = .4; const p = game.pos, n = this.F.map(f => [Math.hypot(f.x - p.x, f.z - p.z) - f.r, f]).filter(q => q[0] < 26).sort((a, b) => a[0] - b[0]); for (let i = 0; i < 3; i++) { const f = n[i]?.[1]; if (f) this.f[i].set(f.x, f.y, f.z, f.r); else this.f[i].w = 0; } this.m.visible = n.length > 0; }
+}
+
+// what a light leaves on wet ground: a long broken streak that runs toward the eye and never stands still
+export class Gleam {
+  constructor(scene, U, list) { // list: { x, y, z: the foot of the light, h: how high it hangs, w: width, g: strength, s: the sheet that carries it }
+    this.L = list; const n = list.length, g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = n; const at = (k, f) => { const b = new THREE.InstancedBufferAttribute(new Float32Array(list.flatMap(f)), 4); g.setAttribute(k, b); return b; }; at('aA', l => [l.x, l.y, l.z, l.h]); this.B = at('aB', (l, i) => [l.w, l.g, i * .37 % 1, 0]);
+    const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, uniforms: { uT: U.uT }, vertexShader: `in vec4 aA,aB;out vec2 v;out vec4 b;out float l;void main(){l=aA.w*1.55;v=vec2(position.x,position.y);b=aB;float x=position.x*aB.x*1.5,t=.05+position.y*l;gl_Position=projectionMatrix*viewMatrix*vec4(aA.x+(x+t)*.7071,aA.y+.012,aA.z+(t-x)*.7071,1.);}`,
+      fragmentShader: `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec2 v;in vec4 b;in float l;uniform float uT;float h(float n){return fract(sin(n*12.9898)*43758.5453);}float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h(i),h(i+1.),f);}
+        void main(){float y=v.y*l,r=floor(y*15.),j=h(r+b.z*91.),s=n1(uT*2.2+j*30.),w=(.35+.65*j)*(.55+.6*s),x=v.x*1.5+(n1(uT*1.3+j*17.)-.5)*.55,band=smoothstep(.5,.2,abs(fract(y*15.)-.5)),a=smoothstep(w,w*.35,abs(x))*mix(.35,1.,band)*smoothstep(0.,.14,v.y)*pow(1.-v.y,1.15);if(a*b.y*(1.-b.w)<.004)discard;oC=vec4(vec3(1.,.55,.10)*a*b.y*(1.-b.w)*.62,1.);oG=vec4(0.);}` })); m.frustumCulled = false; m.renderOrder = -4; scene.add(m); this.U = U;
+  }
+  cut() { this.L.forEach((l, i) => { this.B.array[i * 4 + 3] = l.s?.cut ? 1 : 0; }); this.B.needsUpdate = true; }
+}
