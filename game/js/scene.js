@@ -15,6 +15,9 @@ import { Game } from './game.js';
 import { Input } from './input.js';
 import { Tree } from './tree.js';
 import { cabinet } from './items/cabinet.js';
+import { bareKeys } from './items/worn.js';
+import { chooser } from './models.js';
+import { crowIn } from './crow-fight.js';
 import { Equipment } from './items/equipment.js';
 import { Sound } from './audio.js';
 import { UI } from './ui.js';
@@ -123,7 +126,7 @@ async function boot(saved) {
   for (const [x, z, f] of TEST?.hounds || HOUNDS) { const b = new Hound(scene, x, z, f, heightAt); b.veil.uF.value = FULL; game.foes.push(b); }
   game.start = s0; game.oven = [13.2, -5.2]; game.wells = [game.oven, [-98.5, 9.6, 3.6]]; game.onRise = () => { const [x, y] = toPx(...s0); eye[0] = x; eye[1] = y; };
 
-  await ladyIn(scene, game, FULL, heightAt, s0); // the boss of the Drowned Choir. Alone at ?fight=lady
+  await crowIn(scene, game, FULL, heightAt, s0); await ladyIn(scene, game, FULL, heightAt, s0); // the boss of the Drowned Choir. Alone at ?fight=lady
   /* ---- frame ---- */
   const o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }, main = new THREE.WebGLRenderTarget(4, 4, { ...o, count: 2, samples: TEST ? 0 : 4 }), glow = [0, 1].map(() => new THREE.WebGLRenderTarget(4, 4, { ...o, depthBuffer: false })); main.textures[1].minFilter = main.textures[1].magFilter = THREE.NearestFilter;
   const sh = shadowTarget(1024), sun = new THREE.OrthographicCamera(-8, 8, 8, -8, 1, 260); sun.layers.set(1); U.uSh.value = sh.depthTexture; const big = shadowTarget(8);
@@ -158,7 +161,7 @@ async function boot(saved) {
   // the tree: opened with P, spent anywhere, and kept in this browser together with your level
   const tree = new Tree(game, snd, ui), KEY = 'blessed.save.1', keep = () => { if (TEST && !TEST.save) return; try { localStorage.setItem(KEY, JSON.stringify({ level: game.level, xp: Math.round(game.xp), gear: game.gear.save(), bonus: tree.bonus, has: tree.n ? [...tree.has].slice(1) : tree.want })); } catch { /* private window: it lasts until the page closes */ } }, badge = () => { const n = tree.n ? tree.points : 3 * (game.level - 1); $('b-tree').textContent = n > 0 ? `Tree  ${n}` : 'Tree'; $('b-tree').classList.toggle('new', n > 0); };
   const openItems = cabinet(game, input, () => { input.live = true; canvas.focus({ preventScroll: true }); }, keep);
-  $('b-items').onclick = openItems;
+  $('b-items').onclick = openItems; bareKeys(game, input);
   const pause = $('pause'), panel = $('panel'), choices = $('choices');
   function openMenu() {
     if (!started || !input.live || game.paused || game.fallen || game.rite) return;
@@ -169,6 +172,10 @@ async function boot(saved) {
     choices.hidden = show; panel.hidden = !show;
     $(show ? 'controls-back' : 'b-controls').focus();
   }
+  const heroes = $('heroes'), who = chooser(game, keep, () => draw());
+  function people(show) { choices.hidden = show; heroes.hidden = !show; if (show) { who.mark(); who.focus(); } else $('b-heroes').focus(); }
+  $('b-heroes').onclick = () => people(true);
+  $('heroes-back').onclick = () => people(false);
   $('b-help').onclick = openMenu;
   $('continue').onclick = () => pause.close();
   $('b-controls').onclick = () => controls(true);
@@ -188,6 +195,7 @@ async function boot(saved) {
   });
   pause.oncancel = e => {
     if (!panel.hidden) { e.preventDefault(); controls(false); }
+    if (!heroes.hidden) { e.preventDefault(); people(false); }
   };
   pause.onclose = () => {
     game.paused = false; input.drop(); input.live = true;

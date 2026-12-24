@@ -125,3 +125,15 @@ body:has(#side:hover,#panel:hover) #rail-sight { display:none }
 }
 #choices small { display:block; margin-top:22px; letter-spacing:.12em; color:#d3ae73 }
 #pause #panel { position:static; width:auto; max-height:none; padding:26px; border:0; background:none }
+#heroes { padding:26px 30px; text-align:center }
+#heroes h2 { font:600 44px/1 Gotisch,serif; margin:0 0 18px }
+#heroes .who { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:16px }
+#heroes button { background:#14100d; color:inherit; border:1px solid #6b5636; font:inherit; cursor:pointer; padding:8px 12px; min-height:44px }
+#heroes .who button { padding:0 0 12px; display:flex; flex-direction:column; align-items:center; gap:3px; line-height:1.15 }
+#heroes .who button[aria-pressed=true] { border-color:#ebc082; box-shadow:inset 0 0 0 1px #ebc082; background:#2a2119 }
+#heroes button:is(:hover,:focus-visible) { border-color:#ebc082 }
+#heroes img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block }
+#heroes .who span { font-size:15px; color:#cdb88d; padding:0 6px }
+#heroes small { display:block; margin:0 0 12px; color:#cdb88d }
+#pause:has(#heroes:not([hidden])) { width:min(94vw,960px); max-width:none }
+@media (max-width:700px) { #heroes .who { grid-template-columns:repeat(2,1fr) } }

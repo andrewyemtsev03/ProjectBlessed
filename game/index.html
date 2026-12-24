@@ -114,11 +114,18 @@ body.glass :is(#c,#cap,#stick,#hud,#side,#pops,#lvl,#panel){visibility:hidden}
   <div id="choices">
     <h2 id="pause-title">Paused</h2>
     <button id="continue" autofocus>Resume</button>
+    <button id="b-heroes">Character</button>
     <button id="b-armoury">The Armoury</button>
     <button id="b-bestiary">The Bestiary</button>
     <button id="b-controls">Controls</button>
     <small>Esc &nbsp; &middot; &nbsp; Resume</small>
   </div>
+<div id="heroes" hidden>
+  <h2>Character</h2>
+  <div class="who"></div>
+  <small>Hat, coat, belt, gloves and boots are under Items.</small>
+  <button id="heroes-back">Back to menu &middot; Esc</button>
+</div>
 <div id="panel" hidden>
   <h2>Controls</h2>
   <button id="controls-back">Back to menu &middot; Esc</button>

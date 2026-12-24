@@ -66,6 +66,7 @@ export class Game {
   }
   scatter(x, y, z, n, col, o = {}) { const R = Math.random; for (let i = 0; i < n; i++) { const c = this.chips[this.chipI], a = R() * 6.28, s = (o.v || 3.4) * (.35 + R() * .8); c.p = [x + Math.sin(a) * .2, y + R() * (o.h || .8), z + Math.cos(a) * .2]; c.v = [Math.sin(a) * s + (o.dx || 0), 2 + R() * (o.up || 4), Math.cos(a) * s + (o.dz || 0)]; c.r = [R() * 6, R() * 6, R() * 6]; c.w = [(R() - .5) * 16, (R() - .5) * 16, (R() - .5) * 16]; c.s = o.s ? o.s(R) : [.09, .3 + R() * .3, .04]; c.l = c.m = (o.l || 1.4) * (.7 + R() * .6); const q = col[R() * col.length | 0], j = .8 + R() * .35; this.chipM.instanceColor.setXYZ(this.chipI, (q >> 16 & 255) / 255 * j, (q >> 8 & 255) / 255 * j, (q & 255) / 255 * j); this.chipI = (this.chipI + 1) % this.chipN; } this.chipM.instanceColor.needsUpdate = true; }
 
+  wear(k, on) { this.gear.worn[on ? 'add' : 'delete'](k); this.hero.dress(k, on); this.snd.play(on ? 'sack' : 'swing', { g: .5, w: .06 }); this.snd.play('light', { g: on ? .5 : .25, w: .15, vary: .03 }); return on; }
   equip(id) {
     if (this.sw.stage) this.sw = SWING.slash;
     this.drops = 0;
@@ -74,7 +75,7 @@ export class Game {
     else if (this.gear.weapon.combo==='dusk') this.comboFX = this.duskFX ||= new DuskFX(this.scene);
     else if (this.gear.weapon.combo==='blood') this.comboFX = this.bloodFX ||= new BloodFX(this.scene);
     else this.comboFX = null;
-    this.hero.equip(id, this.gear.weapon);
+    this.hero.equip(id, this.gear.weapon); for (const k in this.hero.wants) this.hero.dress(k, this.gear.worn.has(k), true); if (this.hero.model !== this.gear.model) this.hero.become(this.gear.model);
     this.far = 0; this.goal = this.path = null;
     if (this.gear.weapon.shot) this.firearms ||= new Firearms(this.scene);
     this.firearms?.select(this.gear.weapon.shot);
