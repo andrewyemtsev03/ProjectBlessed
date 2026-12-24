@@ -4,7 +4,7 @@ A weapon keeps its own model, finish and attack across worlds. Origin tells you 
 
 ## Inspecting the full collection
 
-In town, press Esc to pause and browse the complete catalog. Esc closes the item detail first and then resumes play. I still opens equipment. For the standalone view, serve the repository root with `python -m http.server 8124` and open [the Armoury](http://localhost:8124/tools/arsenal.html). Search by name or type, filter by world or availability, and select any item to rotate or zoom. Shift-drag pans the view. Previous and Next follow the filtered list.
+In town, press Esc to pause. Choose The Armoury for all items, The Bestiary for monster models and animation previews, or Controls for bindings and settings. Esc backs out one level at a time. Resume returns to play. Only monsters marked In town are active encounters. I still opens equipment. For the standalone view, serve the repository root with `python -m http.server 8124` and open [the Armoury](http://localhost:8124/tools/arsenal.html). Search by name or type, filter by world or availability, and select any item to rotate or zoom. Shift-drag pans the view. Previous and Next follow the filtered list.
 
 The Armoury reads all 12 weapons and three passive relics from `game/js/items/equipment.js`. It adds eight gallery designs from `designs.js` and the 12 Drowned Parish pieces from `gothic.js`. Playable entries take precedence over gallery entries with the same ID, so Black Iris and Eventide each appear once. The new Dark Fantasy models are exclusive to the viewer.
 

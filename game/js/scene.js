@@ -151,32 +151,47 @@ async function boot(saved) {
     { const seen = game.foes.filter(f => f.on), tl = seen.filter(f => f.tell), lit = seen.slice().sort((a, b) => b.glow - a.glow); for (let i = 0; i < 3; i++) { const t = tl[i]?.tell; if (t) { base.uTl.value[i].set(t.x, t.y, t.z, t.R); base.uTp.value[i] = t.p; } else base.uTl.value[i].w = 0; } for (let i = 0; i < 4; i++) { const f = seen[i]; if (f && !f.dead) base.uFo.value[i].set(f.x, f.y, f.z, 1); else base.uFo.value[i].w = 0; } for (let i = 0; i < 2; i++) { const f = lit[i], a = f && f.glow > .02 ? f.glow : 0; U.uDL.value[2 + i].set(0, 0, 0, 0); if (a) { U.uDL.value[2 + i].set(f.lampAt.x, f.lampAt.y - .15, f.lampAt.z, 3.4 + Math.min(1.6, a) * 2.4); U.uDC.value[2 + i].set(.62, .34, .11).multiplyScalar(Math.min(1.7, a)); } } for (const f of seen) { f.veil.uAt.value.set(f.x, f.y, f.z); hide(f.veil, f, f.hound ? 1.6 : 2.9); } } { const c = toWorld(eye[0], eye[1]); rm.uniforms.uC.value.set(c[0], 12, c[2]); } const p = game.pos; const lp = game.hero.lamp; { const m = game.spells.lamp, q = m.k, h = game.spells.hand, f = .92 + .08 * Math.sin(U.uT.value * 31); U.uDL.value[0].set(lp.x + (h.x - lp.x) * q, lp.y + (h.y - lp.y) * q, lp.z + (h.z - lp.z) * q, 3.6 + 2.8 * q); U.uDC.value[0].set(.7 + (m.c[0] * f - .7) * q, .40 + (m.c[1] * f - .40) * q, .17 + (m.c[2] * f - .17) * q); } const fl = game.flash; U.uDL.value[1].set(fl.x, fl.y, fl.z, 4.5); U.uDC.value[1].set(...(fl.v ? [.42, .12, .78] : fl.p ? [.50, .47, .74] : [.55, .36, .2])).multiplyScalar(fl.k > .02 ? fl.k : 0); next -= dt; if (next < 0) { next = 45 + Math.random() * 50; if (!calm) flash = 1; snd.thunder(.6 + Math.random()); } flash = Math.max(0, flash - dt * 1.9); U.uFlash.value = (flash > .72 || (flash < .5 && flash > .34) ? flash : flash * .3) * .7; if (started) { map.walk(game.pos); ui.update(dt, game); snd.listen(p.x, p.z, basis.r); } };
   const draw = () => { const p = game.pos; sun.position.copy(p).addScaledVector(U.uMoon.value, 130); sun.lookAt(p); sun.updateMatrixWorld(true); scene.overrideMaterial = depthMat; r.setRenderTarget(sh); r.clear(); r.render(scene, sun); scene.overrideMaterial = null; const near = game.foes.filter(f => f.on); game.hero.shadow(1); near.forEach(f => f.shadow(1)); sun.layers.set(2); r.render(scene, sun); sun.layers.set(1); game.hero.shadow(0); near.forEach(f => f.shadow(0)); U.uShM2.value.multiplyMatrices(sun.projectionMatrix, sun.matrixWorldInverse); U.uSh2.value = sh.depthTexture; U.uShM.value.copy(U.uShM2.value); U.uSh.value = big.depthTexture; r.setRenderTarget(main); r.clear(); r.render(scene, cam); const [c, g] = main.textures; blur.uniforms.t.value = c; blur.uniforms.th.value = .8; blur.uniforms.d.value.set(5 / main.width, 0); run(blur, glow[0]); blur.uniforms.t.value = glow[0].texture; blur.uniforms.th.value = -.5; blur.uniforms.d.value.set(0, 5 / main.height); run(blur, glow[1]); fin.uniforms.t.value = c; fin.uniforms.g.value = g; fin.uniforms.b.value = glow[1].texture; run(fin, null); };
   r.setRenderTarget(big); r.clear();
-  const setMode = c => { game.clickMove = c; $('m-click').setAttribute('aria-pressed', c); $('m-keys').setAttribute('aria-pressed', !c); }, setSnd = () => { const q = snd.toggle(); $('b-snd').textContent = q ? 'Sound on' : 'Sound off'; $('b-snd').setAttribute('aria-pressed', q); }; $('m-keys').onclick = e => { setMode(false); e.currentTarget.blur(); }; $('m-click').onclick = e => { setMode(true); e.currentTarget.blur(); }; $('b-snd').onclick = e => { setSnd(); e.currentTarget.blur(); }; $('b-help').onclick = e => { const s = $('panel').hidden; $('panel').hidden = !s; $('b-help').setAttribute('aria-expanded', s); e.currentTarget.blur(); }; $('b-rain').onclick = e => { const q = snd.toggleRain(); e.currentTarget.setAttribute('aria-pressed', q); e.currentTarget.textContent = q ? 'On' : 'Off'; e.currentTarget.blur(); }; $('b-rain').setAttribute('aria-pressed', snd.rain); $('b-rain').textContent = snd.rain ? 'On' : 'Off'; for (const b of document.querySelectorAll('#side button,#panel button')) b.addEventListener('click', () => snd.book()); input.onKey = c => { if (c === 'KeyM') setSnd(); if (c === 'KeyP') openTree(); if (c === 'KeyI') openItems(); if (c === 'Tab') openMap(); };
-  const map = new WorldMap(game, toPx, snd, land.D.zones, TEST && !TEST.save), openMap = () => { if (!started || game.paused || game.fallen || game.rite || map.open) return; input.live = false; input.drop(); $('panel').hidden = true; $('b-help').setAttribute('aria-expanded', false); map.show(); }; map.onClose = () => { input.live = true; canvas.focus({ preventScroll: true }); }; $('b-map').onclick = e => { openMap(); e.currentTarget.blur(); };
+  const setMode = c => { game.clickMove = c; $('m-click').setAttribute('aria-pressed', c); $('m-keys').setAttribute('aria-pressed', !c); }, setSnd = () => { const q = snd.toggle(); $('b-snd').textContent = q ? 'Sound on' : 'Sound off'; $('b-snd').setAttribute('aria-pressed', q); }; $('m-keys').onclick = e => { setMode(false); e.currentTarget.blur(); }; $('m-click').onclick = e => { setMode(true); e.currentTarget.blur(); }; $('b-snd').onclick = e => { setSnd(); e.currentTarget.blur(); }; $('b-rain').onclick = e => { const q = snd.toggleRain(); e.currentTarget.setAttribute('aria-pressed', q); e.currentTarget.textContent = q ? 'On' : 'Off'; e.currentTarget.blur(); }; $('b-rain').setAttribute('aria-pressed', snd.rain); $('b-rain').textContent = snd.rain ? 'On' : 'Off'; for (const b of document.querySelectorAll('#side button,#panel button')) b.addEventListener('click', () => snd.book()); input.onKey = c => { if (c === 'KeyM') setSnd(); if (c === 'KeyP') openTree(); if (c === 'KeyI') openItems(); if (c === 'Tab') openMap(); };
+  const map = new WorldMap(game, toPx, snd, land.D.zones, TEST && !TEST.save), openMap = () => { if (!started || game.paused || game.fallen || game.rite || map.open) return; input.live = false; input.drop(); $('panel').hidden = true; map.show(); }; map.onClose = () => { input.live = true; canvas.focus({ preventScroll: true }); }; $('b-map').onclick = e => { openMap(); e.currentTarget.blur(); };
   // the tree: opened with P, spent anywhere, and kept in this browser together with your level
   const tree = new Tree(game, snd, ui), KEY = 'blessed.save.1', keep = () => { if (TEST && !TEST.save) return; try { localStorage.setItem(KEY, JSON.stringify({ level: game.level, xp: Math.round(game.xp), gear: game.gear.save(), bonus: tree.bonus, has: tree.n ? [...tree.has].slice(1) : tree.want })); } catch { /* private window: it lasts until the page closes */ } }, badge = () => { const n = tree.n ? tree.points : 3 * (game.level - 1); $('b-tree').textContent = n > 0 ? `Tree  ${n}` : 'Tree'; $('b-tree').classList.toggle('new', n > 0); };
   const openItems = cabinet(game, input, () => { input.live = true; canvas.focus({ preventScroll: true }); }, keep);
   $('b-items').onclick = openItems;
-  const armoury = $('armoury'), gallery = armoury.querySelector('iframe');
-  function openArmoury() {
+  const pause = $('pause'), panel = $('panel'), choices = $('choices');
+  function openMenu() {
     if (!started || !input.live || game.paused || game.fallen || game.rite) return;
     input.live = false; input.drop(); game.paused = true;
-    $('panel').hidden = true; $('b-help').setAttribute('aria-expanded', false);
-    if (!gallery.hasAttribute('src')) gallery.src = gallery.dataset.src;
-    armoury.showModal();
-    gallery.focus();
+    pause.showModal();
   }
-  $('b-armoury').onclick = openArmoury;
+  function controls(show) {
+    choices.hidden = show; panel.hidden = !show;
+    $(show ? 'controls-back' : 'b-controls').focus();
+  }
+  $('b-help').onclick = openMenu;
+  $('continue').onclick = () => pause.close();
+  $('b-controls').onclick = () => controls(true);
+  $('controls-back').onclick = () => controls(false);
+  for (const id of ['armoury','bestiary']) {
+    const box = $(id), frame = box.querySelector('iframe');
+    $('b-'+id).onclick = () => {
+      if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
+      box.showModal();
+      frame.focus();
+    };
+  }
   addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || e.defaultPrevented || !input.live) return;
-    e.preventDefault();
-    if (!e.repeat) openArmoury();
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    if (e.repeat) { e.preventDefault(); return; }
+    if (input.live) { e.preventDefault(); openMenu(); }
   });
-  armoury.onclose = () => {
+  pause.oncancel = e => {
+    if (!panel.hidden) { e.preventDefault(); controls(false); }
+  };
+  pause.onclose = () => {
     game.paused = false; input.drop(); input.live = true;
     canvas.focus({ preventScroll: true });
   };
-  const openTree = () => { if (!started || game.paused || game.fallen || game.rite || tree.open) return; input.live = false; input.drop(); $('panel').hidden = true; $('b-help').setAttribute('aria-expanded', false); tree.show(); };
+  const openTree = () => { if (!started || game.paused || game.fallen || game.rite || tree.open) return; input.live = false; input.drop(); $('panel').hidden = true; tree.show(); };
   // The run order only changes on respawn. Keep the main save's allocation IDs and gear format intact.
   game.tree = tree;
   const resetCamera = game.onRise;
@@ -203,6 +218,6 @@ async function boot(saved) {
   const enter = () => { if (started) return; started = true; try { snd.start(); snd.ready.then(() => snd.town()).catch(() => {}); } catch (e) { console.warn('no sound', e); } $('title').style.opacity = 0; setTimeout(() => { $('title').hidden = true; }, 520); setTimeout(() => { document.body.classList.add('play'); input.live = true; canvas.focus({ preventScroll: true }); }, TEST ? 0 : 500); }; $('go').onclick = enter; const open = () => { $('go').disabled = false; say('Enter the town'); if (saved?.on) enter(); }; window.claude?.hot?.snapshot?.(() => ({ on: started })); if (TEST) open(); else { say('Tuning the bells'); Promise.race([snd.ready, new Promise(r => setTimeout(r, 4000))]).then(open, open); }
   view(.001); await ground.first(TEST ? [VW[0], VW[1], VW[2], VW[3]] : [1250 + X0 - 1500, 330 + Y0 - 850, 3000, 1700]); step(.001); game.spells.warm(true); draw(); game.spells.warm(false);
   if (TEST) { window.G = { map, openMap, land, ground, VW, look, tree, grown, snd, base, fin, hgt: heightAt, cam, game, step, draw, enter, input, toWorld, toPx, U, live: v => { live = v; } }; step(.016); draw(); window.READY = true; return; }
-  let t0 = performance.now(); const loop = now => { requestAnimationFrame(loop); const ms = Math.max(0, now - t0); t0 = now; if (armoury.open || (tree.open && tree.pane)) return; step(Math.min(.05, ms / 1000)); draw(); if (ms < 200) { acc += ms; if (++fr >= 50) { const m = acc / fr; acc = fr = 0; if (m > 21 && scale > .6) { scale = Math.max(.6, scale * .86); size(); } else if (m < 11.5 && scale < 1) { scale = Math.min(1, scale * 1.08); size(); } } } }; requestAnimationFrame(loop);
+  let t0 = performance.now(); const loop = now => { requestAnimationFrame(loop); const ms = Math.max(0, now - t0); t0 = now; if (pause.open || (tree.open && tree.pane)) return; step(Math.min(.05, ms / 1000)); draw(); if (ms < 200) { acc += ms; if (++fr >= 50) { const m = acc / fr; acc = fr = 0; if (m > 21 && scale > .6) { scale = Math.max(.6, scale * .86); size(); } else if (m < 11.5 && scale < 1) { scale = Math.min(1, scale * 1.08); size(); } } } }; requestAnimationFrame(loop);
 }
 if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
