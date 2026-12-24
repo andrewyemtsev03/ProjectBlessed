@@ -3,7 +3,7 @@
 # Only the land around the arena is inside; further out you see the coarse painting. The skill tree is left out.
 import base64, json, os, re, shutil, subprocess, sys, tempfile, concurrent.futures as cf
 name, out, esb = sys.argv[1], sys.argv[2], (sys.argv + ['esbuild'])[3]; G = 'game/'; read = lambda f: open(G + f, 'rb').read()
-OWN = {'crow': ('crow/', 'crow'), 'wheel': ('wheel/', 'w')}[name]; SQUARES = '0_3 0_4 1_2 1_3 1_4 2_2 2_3 2_4 3_2 3_3 4_2 4_3 5_2 5_3'.split() # files of art/w round the Drowned Choir
+OWN = {'crow': ('crow/', 'crow'), 'wheel': ('wheel/', 'w'), 'hand': ('hand/', 'hand')}[name]; SQUARES = '0_3 0_4 1_2 1_3 1_4 2_2 2_3 2_4 3_2 3_3 4_2 4_3 5_2 5_3'.split() # files of art/w round the Drowned Choir
 files = {}
 for d in ('tex', 'hero', 'tree', OWN[0].strip('/')):
     for r, _, fs in os.walk(G + d):
@@ -16,7 +16,7 @@ for k in want:
 sq = json.loads(read('art/squares.json')); near = lambda k: '_'.join(str(int(q) >> 1) for q in k.split('_')) in want
 files['art/squares.json'] = json.dumps([k for k in sq if near(k)] if isinstance(sq, list) else {k: v for k, v in sq.items() if near(k)}).encode()
 # the other enemies' voices stay at home. What is left is stored without loss at about half the size
-other = re.compile(r'^(w[abc](bed|stud|crash|thud|strain|hit|dig))$' if name != 'wheel' else r'^crow'); L = {k: v for k, v in json.loads(read('snd/list.json')).items() if not other.match(k)}; files['snd/list.json'] = json.dumps(L).encode()
+other = re.compile(r'^(' + '|'.join(v for k, v in {'wheel': r'w[abc](bed|stud|crash|thud|strain|hit|dig)$', 'crow': 'crow', 'hand': 'hand'}.items() if k != name) + ')'); L = {k: v for k, v in json.loads(read('snd/list.json')).items() if not other.match(k)}; files['snd/list.json'] = json.dumps(L).encode()
 S = ['rain.mp3', 'square.wav'] + [f'{k}{i}.{e}' for k, n in L.items() for i in range(n) for e in ('mp3', 'wav') if os.path.exists(f'{G}snd/{k}{i}.{e}')]
 def flac(f): return f, read('snd/' + f) if f.endswith('mp3') else subprocess.run(['ffmpeg', '-v', 'error', '-i', G + 'snd/' + f, '-c:a', 'flac', '-compression_level', '8', '-f', 'flac', '-'], capture_output=True, check=True).stdout
 with cf.ThreadPoolExecutor(4) as ex: files.update({'snd/' + f: b for f, b in ex.map(flac, S)})
