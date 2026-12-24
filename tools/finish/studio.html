@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Monster studio</title>
+<!-- studio.html: a monster from any side under still light, to judge its paint. Serve the repository root: python3 -m http.server 8130, then /tools/finish/studio.html#crow
+     window.S: { f (the monster), g (a game with nobody in it), run(frames, eachFrame), look(yaw, pitch, height in metres, y) } -->
+<style>body{margin:0;background:#1b2126}</style><canvas id="c" width="900" height="900"></canvas>
+<script type="importmap">{"imports":{"three":"/game/lib/three.module.min.js"}}</script>
+<script type="module">
+import * as T from 'three'; import { U } from '/game/js/style.js'; import { studio } from '/game/js/finish.js';
+const WHO = { wheel: ['broken-wheel', 'loadWheel', 'BrokenWheel', 'wheel/'], crow: ['crow', 'loadCrow', 'Scythecrow', 'crow/'], hand: ['hand', 'loadHand', 'BottledHand', 'hand/'], door: ['door', 'loadDoor', 'LastDoor', 'last-door/'], snail: ['snail', 'loadSnail', 'GraveSnail', 'grave-snail/'] };
+const id = location.hash.slice(1) || 'crow', [file, load, cls, dir] = WHO[id], m = await import(`/game/js/${file}.js`); await m[load]('/game/' + dir);
+const r = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true }), scene = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, .01, 80); r.outputColorSpace = T.LinearSRGBColorSpace; r.setClearColor(0x1b2126, 1); r.setSize(900, 900, false);
+studio(r); const f = new m[cls](scene, 0, 0, 0, () => 0); f.show(true); for (const q of f.veil?.on || []) q.visible = false;
+const g = { pos: new T.Vector3(1.3, 0, 25), vel: [0, 0], foes: [f], breaks: [], cols: [], told: { wheel: 1, crow: 1, hand: 1, door: 1 }, state: 'free', st: 0, hp: 1, maxHp: 1, kb: [0, 0], G: { x: -200, z: -200, w: 800, b: new Uint8Array(640000) }, push() {}, jolt() {}, scatter() {}, wound() {}, slain() {}, knell() {}, met() {}, noise() {}, toll() {}, walkLine: () => true, findPath: () => null, ui: { caption() {}, damage() {}, pop() {} }, snd: new Proxy({}, { get: () => () => {} }), P: { v: () => 0, k: {} }, raw: .016, scene };
+let v = [.5, .2, 3.6, 1.4]; const draw = () => { const [y, p, h, t] = v, c = new T.Vector3(f.x || 0, t, f.z || 0); cam.position.setFromSphericalCoords(30, Math.PI / 2 - p, y).add(c); cam.lookAt(c); cam.left = cam.bottom = -h / 2; cam.right = cam.top = h / 2; cam.updateProjectionMatrix(); r.render(scene, cam); };
+window.S = { f, g, T, U, scene, run(n, e) { for (let i = 0; i < n; i++) { U.uT.value += 1 / 60; if (e?.(i) === false) break; f.corpse ? f.drift?.(g, 1 / 60) : f.update(1 / 60, g); } }, look(...a) { a.forEach((x, i) => v[i] = x); draw(); }, draw }; draw(); window.READY = 1;
+</script>

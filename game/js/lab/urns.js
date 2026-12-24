@@ -29,7 +29,7 @@ export class Urns {
   strike(game, snd, reach = 2.6) { const p = game.pos, fx = Math.sin(game.face), fz = Math.cos(game.face); let n = 0; this.near(p.x, p.z, reach, (u, d) => { const dx = u.x - p.x, dz = u.z - p.z; if ((dx * fx + dz * fz) / (d || 1) > .05 && Math.abs(u.y - p.y) < 1) { this.crack(u, dx, dz, game, snd, d * .03); n++; } }); return n; }
   update(dt, game, snd) {
     const p = game.pos, T = this.U.uT.value; this.quiet -= dt; for (const c of this.cells.values()) c.m.visible = c.h.visible = Math.abs(c.x - p.x) < 27 && Math.abs(c.z - p.z) < 27;
-    const who = [[p.x, p.z, p.y, game.vel[0], game.vel[1], .5]]; for (const f of game.foes) if (!f.dead && f.on && f.state !== 'sleep' && f.state !== 'coffin') { const o = f.pots ||= { x: f.x, z: f.z }; who.push([f.x, f.z, f.y, (f.x - o.x) / (dt || .016), (f.z - o.z) / (dt || .016), .75]); o.x = f.x; o.z = f.z; }
+    const who = [[p.x, p.z, p.y, game.vel[0], game.vel[1], .5]]; for (const f of game.foes) if (!f.dead && f.on && f.state !== 'sleep') { const o = f.pots ||= { x: f.x, z: f.z }; who.push([f.x, f.z, f.y, (f.x - o.x) / (dt || .016), (f.z - o.z) / (dt || .016), .75]); o.x = f.x; o.z = f.z; }
     for (const [x, z, y, vx, vz, r] of who) if (Math.hypot(vx, vz) > .7) this.near(x, z, r, u => { if (Math.abs(u.y - y) < 1) this.crack(u, vx, vz, game, snd); });
     // whatever strikes the ground nearby breaks them in a ring
     for (const w of game.waves) this.near(w.x, w.z, w.r + .4, (u, d) => { if (d > w.r - 1.2) this.crack(u, u.x - w.x, u.z - w.z, game, snd); });

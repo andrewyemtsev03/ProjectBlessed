@@ -33,10 +33,11 @@ def live():
     zones=[[n,t,*L.w(u,v),r_] for n,t,u,v,r_ in LAND]+[[n,t,*L.w(u,v),r_] for n,t,u,v,r_ in PLACE]+[['The Drowned Choir','The great window fell first. It still remembers the sun.',-46,81,13],['The Singers’ Loft','Seven mouths open. Listen for the one that is breathing.',-41.9,57.7,7.5]]
     herd=[]
     for k,u,v in FOE:
+        if k:continue # kind 1 was the Coffin Hound, taken out of the game
         x,z=L.w(u,v)
         if L.room(x,z)<1.2:print('no room for',k,u,v,round(L.room(x,z),2));continue
         herd.append([k,x,z,round(R.random()*6.28,2)])
-    herd+=[[0,-4.6,-21.2,.5],[0,17.6,-22.6,-.9],[0,20.6,-29.2,-.5],[0,-24.5,1.2,1.4],[0,-46,80.7,1.6],[0,-52.5,74.5,1.4],[0,-43.5,90,2.4],[0,-44.6,56.6,1.1],[0,-38.6,59.6,.9],[1,-2,-5.6,-.7],[1,0,22.4,3.0],[1,-34,73.5,1.6],[1,-57.5,84.5,1.8]];lab['herd']=herd
+    herd+=[[0,-4.6,-21.2,.5],[0,17.6,-22.6,-.9],[0,20.6,-29.2,-.5],[0,-24.5,1.2,1.4],[0,-46,80.7,1.6],[0,-52.5,74.5,1.4],[0,-43.5,90,2.4],[0,-44.6,56.6,1.1],[0,-38.6,59.6,.9]];lab['herd']=herd
     # linen
     lin=[]
     for P,l in LINES:

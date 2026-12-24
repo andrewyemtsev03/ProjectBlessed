@@ -12,6 +12,6 @@ export class Fires {
     if (!g.told.fire) { g.told.fire = 1; g.ui.caption({ n: f.n, d: 'The fire knows you now. Fall, and you wake here. On the map you can go from fire to fire.' }, 5.5); } this.snd.light();
   }
   // may he leave now? Not while something is after him
-  free() { const g = this.g, p = g.pos; return !g.fallen && !g.rite && !g.foes.some(f => !f.dead && f.on && !['sleep', 'coffin', 'home'].includes(f.state) && Math.hypot(f.x - p.x, f.z - p.z) < 16); }
+  free() { const g = this.g, p = g.pos; return !g.fallen && !g.rite && !g.foes.some(f => !f.dead && f.on && !['sleep', 'home'].includes(f.state) && Math.hypot(f.x - p.x, f.z - p.z) < 16); }
   go(f) { const g = this.g; g.pos.set(...this.wakeAt(f)); g.vel = [0, 0]; g.kb = [0, 0]; g.path = g.goal = null; g.state = 'free'; g.dim = 1; g.safe = 1.5; this.last = f; g.start = this.wakeAt(f); if (g.herd) g.herd.t = 0; this.snd.town(); this.onGo?.(); }
 }

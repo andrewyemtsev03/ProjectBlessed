@@ -1,29 +1,34 @@
 import * as T from 'three';
-import { GLTFLoader } from '../lib/GLTFLoader.js';
 import { mark } from './seal.js';
 import { loadBell, Bellwraith } from './bell.js';
-import { loadHound, Hound } from './hound.js';
+import { U } from './style.js';
+import { studio } from './finish.js';
 import { loadCrow, Scythecrow } from './crow.js';
+import { loadWheel, BrokenWheel } from './broken-wheel.js';
+import { loadHand, BottledHand } from './hand.js';
+import { loadDoor, LastDoor } from './door.js';
+import { loadSnail, GraveSnail } from './snail.js';
 
+// Every monster here is the one you fight: same body, same paint, same moves
 const entries = [
   {id:'bell', name:'Bellwraith', role:'Bell bearer', color:'#f1bc73', town:true,
    desc:'Watch the mallet. When it rises, make room for the toll.',
    view:[1.4,3.55,.45], rig:Bellwraith, load:loadBell, moves:['Idle','Toll']},
-  {id:'hound', name:'Coffin Hound', role:'Blind hunter', color:'#e38a69', town:true,
-   desc:'Two knocks from inside the coffin signal a leap. Roll clear, then stand still. The hound hunts by sound.',
-   view:[.77,2.95,1], rig:Hound, load:loadHound, moves:['Idle','Pounce']},
-  {id:'wheel', name:'Broken Wheel', role:'Charger', color:'#ea7755',
-   desc:'The captive rolls with the wheel. Step across its path as it commits to the charge.',
-   view:[1.42,3.4,1.1], file:'wheel/Broken-Wheel.glb', idle:'Captive'},
   {id:'crow', name:'Scythecrow', role:'Reaper', color:'#e5be68',
-   desc:'The scythes cut a wide circle. Slip inside the blades when the stake bites into the road.',
-   view:[1.4,4.15,.36], rig:Scythecrow, load:loadCrow, moves:['Idle','Scythe turn']},
-  {id:'snail', name:'Grave Snail', role:'Support', color:'#84d7bb',
-   desc:'A moving mausoleum. Watch for the little door to open and circle behind the shell to reach the soft tail.',
-   view:[1.0,3.95,.95], file:'grave-snail/Grave-Snail.glb', idle:'Processional_Crawl'},
+   desc:'Only the ends of his arms cut. Slip in under the hat when the stake bites into the road. While he stands still, the crows believe him.',
+   view:[1.5,4.1,.36,.42], rig:Scythecrow, load:loadCrow, moves:['Idle','Scythe turn']},
+  {id:'wheel', name:'Broken Wheel', role:'Charger', color:'#ea7755',
+   desc:'He cannot stop and he always turns to you. Roll through him when he charges. His own weight throws him down.',
+   view:[1.42,3.5,.9], rig:BrokenWheel, load:loadWheel, moves:['Captive','Last revolution']},
+  {id:'hand', name:'Bottled Hand', role:'Ambusher', color:'#a9cf4a',
+   desc:'Five nails tap while the eye follows you. Move when the pupil shuts. If the leap misses, the nails stick and the bottle tips within reach.',
+   view:[1.35,3.6,.5], rig:BottledHand, load:loadHand, moves:['Idle','Eye contact']},
   {id:'door', name:'The Last Door', role:'Gatekeeper', color:'#dfa572',
-   desc:'Each hinge can strike independently. Watch which leaf moves first and clear its arc.',
-   view:[1.85,4.85,.26], file:'last-door/Last-Door-Animated.glb', idle:'Idle'}
+   desc:'He has spent his life holding himself shut. Each leaf can strike alone. When he opens, he is soft.',
+   view:[1.95,5.0,.26], rig:LastDoor, load:loadDoor, moves:['Idle','Admit one','Hinge kick','Last light']},
+  {id:'snail', name:'Grave Snail', role:'Support', color:'#a88be0',
+   desc:'A moving mausoleum. Watch for the little door to open and circle behind the shell to reach the soft tail.',
+   view:[1.05,3.9,.75], rig:GraveSnail, load:loadSnail, moves:['Processional Crawl','Little Funeral','Door Interrupted','Stone Retreat','Tail Broken Guard']}
 ];
 const $ = id => document.getElementById(id);
 const availability = e => e.town ? 'In town' : 'Preview';
@@ -57,7 +62,7 @@ window.frameElement?.closest('dialog')?.addEventListener('close', () => {
 });
 list();
 
-// Keep the game rigs and skinning, replacing the town's multi-target lighting pass.
+// The Bellwraith is lit by the town. Here he gets a plain light of his own.
 const portrait = `
 in vec3 vN;
 in vec2 vU;
@@ -69,58 +74,92 @@ void main(){
   float rim=pow(1.-abs(n.z),3.);
   col=vec4(texture(tC,vU).rgb*(.72+.76*key)+vec3(.26,.21,.14)*rim,1.);
 }`;
-async function rig(e,scene) {
-  await e.load();
-  const actor = new e.rig(scene,0,0,0,()=>0);
-  actor.show(true);
-  for (const mesh of actor.veil.on) mesh.visible = false;
-  for (const mesh of actor.parts || [actor.mesh || actor.body]) mesh.material.fragmentShader = portrait;
-  const silent = {pos:new T.Vector3(0,0,25),snd:{play(){},clank(){},tread(){}}};
-  actor.tolls = [{wind:1.15}];
-  actor.ti = actor.slump = 0;
-  let time = 0, attack = false;
-  function step(dt) {
-    time = (time+dt)%2.6;
-    actor.t += dt;
-    actor.st = time;
-    if (e.id === 'bell') {
-      actor.state = attack && time < 1.15 ? 'wind' : 'alert';
-      actor.animate(dt,actor.state,false,silent);
-      actor.swing(dt,silent);
-    } else if (e.id === 'hound') {
-      const state = !attack ? 'stalk' : time < .55 ? 'crouch' : time < .97 ? 'leap' : 'spent';
-      if (state === 'leap' && actor.state !== state) actor.hV = 4;
-      actor.st -= state === 'spent' ? .97 : state === 'leap' ? .55 : 0;
-      actor.state = state;
-      actor.pose(dt,silent,25,0);
-    } else {
-      const smooth = T.MathUtils.smoothstep;
-      actor.mix.open = attack ? smooth(time,0,.55)-smooth(time,1.3,2) : 0;
-      actor.spin = attack ? smooth(time,.55,1.25)*2*Math.PI : 0;
-      actor.pose(dt);
-    }
-  }
-  for (let i=0;i<12;i++) step(1/60);
-  return {scene,step,moves:e.moves,play(i){ time=0; attack=!!i; }};
+// A world with nobody in it, for the others to live in
+function nobody() {
+  const quiet = new Proxy({},{get:()=>()=>{}});
+  return {pos:new T.Vector3(1.3,0,25),vel:[0,0],kb:[0,0],foes:[],breaks:[],cols:[],state:'free',st:0,hp:1,maxHp:1,safe:9,raw:1/60,
+    told:{wheel:1,crow:1,hand:1,door:1},G:{x:-400,z:-400,w:1600,b:new Uint8Array(2560000)},P:{v:()=>0,k:{}},ui:quiet,snd:quiet,
+    push(){},jolt(){},scatter(){},wound(){},slain(){},knell(){},met(){},noise(){},walkLine:()=>true,findPath:()=>null};
 }
+const smooth = T.MathUtils.smoothstep;
+const acts = {
+  bell(actor,g) {
+    let time=0, attack=false;
+    for (const mesh of actor.parts || [actor.mesh || actor.body]) mesh.material.fragmentShader = portrait;
+    actor.tolls=[{wind:1.15}];
+    actor.ti=actor.slump=0;
+    return {play(i){time=0;attack=!!i;},step(dt){
+      time=(time+dt)%2.6; actor.t+=dt; actor.st=time;
+      actor.state=attack && time<1.15 ? 'wind' : 'alert';
+      actor.animate(dt,actor.state,false,g);
+      actor.swing(dt,g);
+    }};
+  },
+  crow(actor,g) {
+    let time=0, attack=false;
+    return {play(i){time=0;attack=!!i;actor.state='stand';},step(dt){
+      time=(time+dt)%2.6; actor.t+=dt; actor.st=time;
+      const open=attack ? smooth(time,0,.55)-smooth(time,1.3,2) : 0, turn=attack ? smooth(time,.55,1.25) : 0;
+      actor.mix.open=open;
+      actor.spinV=attack && time>.55 && time<1.25 ? 9 : 0;
+      actor.spin=turn*2*Math.PI;
+      actor.flare+=((attack ? .3+.65*open : .3)-actor.flare)*Math.min(1,dt*8);
+      actor.u.uHot.value=open;
+      actor.stare(dt,.95+open*.6);
+      actor.pose(dt);
+    }};
+  },
+  wheel(actor,g) {
+    let roll=false;
+    return {play(i){roll=!!i;actor.reset();actor.show(true,true);actor.veil.on.forEach(m=>m.visible=false);if(roll){actor.wake(g);actor.cool=.9;}},step(dt){
+      if (roll) { const a=actor.face+.12; g.pos.set(actor.cx+Math.sin(a)*9,0,actor.cz+Math.cos(a)*9); }
+      else g.pos.set(actor.x,0,actor.z+90);
+      actor.update(dt,g);
+    }};
+  },
+  hand(actor,g) {
+    let attack=false;
+    const idle=()=>{actor.reset();actor.go('creep');actor.high=1;actor.veil.on.forEach(m=>m.visible=false);};
+    g.walkLine=()=>false;
+    g.pos.set(1.3,0,2.6);
+    const step=dt=>{
+      actor.cool=actor.restT=9;
+      if (attack && actor.state==='creep' && actor.st>.8) { actor.tapOut(g); actor.seen=[0,0]; }
+      actor.update(dt,g);
+    };
+    return {step,play(i){attack=!!i;idle();for(let k=0;k<30;k++)step(1/60);}};
+  },
+  door(actor,g) {
+    let act=null;
+    const names=[null,'pull','kickW','beam'];
+    return {play(i){act=names[i];actor.reset();actor.go('stalk');actor.veil.on.forEach(m=>m.visible=false);},step(dt){
+      g.pos.set(actor.x,0,actor.z+3.2);
+      [actor.x,actor.z,actor.face]=actor.home;
+      if (actor.state==='stalk') { actor.cool=actor.wait=9; if (act && actor.st>1.1) actor.go(act); else if (actor.st>8) actor.st=1; }
+      actor.update(dt,g);
+      if (!act && actor.state!=='stalk') actor.go('stalk');
+    }};
+  },
+  snail(actor) {
+    return {play(i){actor.play(actor.clips[i].name);},step(dt){actor.update(dt);}};
+  }
+};
 async function load(e) {
-  const scene = new T.Scene();
-  if (e.rig) return rig(e,scene);
-  const {scene:model,animations} = await new GLTFLoader().loadAsync(e.file);
-  const key = new T.DirectionalLight(0xffe2bc,3.2), rim = new T.DirectionalLight(0xa5cdff,4);
-  key.position.set(3,5,4);
-  rim.position.set(-3,3,-4);
-  scene.add(model,key,rim,new T.HemisphereLight(0xfff5e9,0xc8b6ad,1.65));
-  const mixer = new T.AnimationMixer(model);
-  const clips = animations.sort((a,b)=>Number(b.name===e.idle)-Number(a.name===e.idle));
-  return {scene,track:model.getObjectByName('Track'),moves:clips.map(c=>c.name.replaceAll('_',' ')),
-    play(i){ mixer.stopAllAction(); mixer.clipAction(clips[i]).reset().play(); },
-    step(dt){ mixer.update(dt); }};
+  const scene=new T.Scene(), g=nobody();
+  await e.load();
+  const actor=new e.rig(scene,0,0,0,()=>0);
+  g.foes.push(actor);
+  actor.show(true);
+  for (const mesh of actor.veil?.on || []) mesh.visible=false;
+  const act=acts[e.id](actor,g);
+  act.play(0);
+  for (let i=0;i<20;i++) act.step(1/60);
+  return {scene,actor,moves:e.moves,play:i=>act.play(i),step(dt){U.uT.value+=dt;act.step(dt);}};
 }
 
 const camera = new T.OrthographicCamera(-1,1,1,-1,.01,60), target = new T.Vector3();
 let renderer, active, entry, yaw, pitch, zoom, playing, frame, last, dirty;
-function reset() { dirty=true; yaw=entry.view[2]; pitch=.16; zoom=1; }
+function reset() { dirty=true; yaw=entry.view[2]; pitch=entry.view[3] ?? .16; zoom=1; }
 function draw(now) {
   frame = requestAnimationFrame(draw);
   const dt = Math.min(.05,(now-last)/1000);
@@ -129,7 +168,7 @@ function draw(now) {
   dirty=false;
   if (playing) active.step(dt);
   target.set(0,0,0);
-  active.track?.getWorldPosition(target);
+  target.set(active.actor.x,0,active.actor.z);
   target.y += entry.view[0];
   camera.position.setFromSphericalCoords(15,Math.PI/2-pitch,yaw).add(target);
   camera.lookAt(target);
@@ -154,6 +193,7 @@ async function inspect(e) {
     if (!renderer) {
       renderer = new T.WebGLRenderer({canvas,alpha:true,antialias:true});
       renderer.setSize(900,900,false);
+      studio(renderer);
     }
     const model = await (e.pending ??= load(e));
     if (entry!==e || active) return;

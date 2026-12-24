@@ -4,28 +4,22 @@ const up=new THREE.Vector3(0,1,0);
 const transform=new THREE.Matrix4(), rotation=new THREE.Quaternion(), yaw=new THREE.Quaternion();
 const point=new THREE.Vector3(), scale=new THREE.Vector3(1,1,1);
 
-// Freeze the last live pose around its centre of mass. The hound writes world
-// matrices directly. The wraith has a skeleton root and three separate props.
+// Freeze the last live pose around its centre of mass. The wraith has a skeleton root and three separate props.
 function capture(g,f,v){
   if(f.fresh){
-    if(f.hound)f.pose(0,g,0,f.face);
-    else { f.animate(0,'sleep',false,g); f.swing(0,g); }
+    f.animate(0,'sleep',false,g); f.swing(0,g);
   }
-  const center=f.hound?f.bones[0].matrixWorld.elements[13]:f.y+1.42;
+  const center=f.y+1.42;
   v.cy=Math.max(f.y+.32,center);
   const origin=new THREE.Matrix4().makeTranslation(-f.x,-v.cy,-f.z);
   const local=m=>new THREE.Matrix4().multiplyMatrices(origin,m);
   v.lamp=f.lampAt.clone().applyMatrix4(origin);
-  if(f.hound){
-    v.bones=f.bones.map(b=>local(b.matrixWorld));
-  }else{
-    v.root=local(f.root.matrix);
-    v.props=[f.bell,f.clap,f.mallet].map(o=>[o,local(o.matrix)]);
-    f.arcs.visible=false;
-  }
+  v.root=local(f.root.matrix);
+  v.props=[f.bell,f.clap,f.mallet].map(o=>[o,local(o.matrix)]);
+  f.arcs.visible=false;
   // Project the rig onto the plane of the tumble for ground contact.
   v.points=[];
-  for(const b of f.hound?f.bones.slice(0,41):f.bones){
+  for(const b of f.bones){
     if(b.matrixWorld.elements[15]===0)continue;
     point.setFromMatrixPosition(b.matrixWorld).applyMatrix4(origin);
     if(point.lengthSq()<10)v.points.push([point.y,point.x*v.x+point.z*v.z]);
@@ -36,16 +30,11 @@ function capture(g,f,v){
 function place(f,v){
   rotation.setFromAxisAngle(v.axis,v.angle).premultiply(yaw.setFromAxisAngle(up,v.twist));
   transform.compose(point.set(f.x,v.cy,f.z),rotation,scale);
-  if(f.hound){
-    f.bones.forEach((b,i)=>b.matrixWorld.multiplyMatrices(transform,v.bones[i]));
-    f.u.uFl.value=f.y+.01;
-  }else{
-    f.root.matrix.multiplyMatrices(transform,v.root).decompose(f.root.position,f.root.quaternion,f.root.scale);
-    f.root.updateMatrixWorld(true);
-    for(const [o,m] of v.props){
-      o.matrix.multiplyMatrices(transform,m);
-      o.matrixWorldNeedsUpdate=true;
-    }
+  f.root.matrix.multiplyMatrices(transform,v.root).decompose(f.root.position,f.root.quaternion,f.root.scale);
+  f.root.updateMatrixWorld(true);
+  for(const [o,m] of v.props){
+    o.matrix.multiplyMatrices(transform,m);
+    o.matrixWorldNeedsUpdate=true;
   }
   f.skel.update();
   f.lampAt.copy(v.lamp).applyMatrix4(transform);
@@ -74,7 +63,7 @@ export function launch(g,f,shotX,shotZ){
   if(!(length>.001))return;
   x/=length;z/=length;
   if(f.fling)return f.fling(g,x,z,speed,lift);
-  const mass=f.hound?1:.94;
+  const mass=.94;
   const v=f.flight={x,z,vx:x*speed*mass,vz:z*speed*mass,vy:lift*mass,
     axis:new THREE.Vector3(z,0,-x),angle:0,spin:10+speed*.24,
     twist:0,yawSpeed:(x*Math.cos(f.face)-z*Math.sin(f.face)>0?1:-1)*3.4,
@@ -93,7 +82,7 @@ function advance(g,f,v,h){
   v.time+=h;
   const dx=v.vx*h,dz=v.vz*h;
   const p=point.set(f.x+dx,f.y,f.z+dz);
-  g.push(p,f.hound?.5:.4);
+  g.push(p,.4);
   g.limitFoe?.(p);
   const nx=p.x-f.x-dx,nz=p.z-f.z-dz,n=Math.hypot(nx,nz);
   if(n>.0001){
@@ -109,7 +98,7 @@ function advance(g,f,v,h){
   v.angle+=v.spin*h;v.twist+=v.yawSpeed*h;
   // Gravity acts on the centre. The lowest part of the rotating pose hits first.
   const c=Math.cos(v.angle),s=Math.sin(v.angle);
-  let support=f.hound?.31:.38;
+  let support=.38;
   for(const [y,d] of v.points)support=Math.max(support,d*s-y*c+.09);
   const floor=f.y+support;
   if(v.cy<=floor && v.vy<0){
@@ -124,7 +113,7 @@ function advance(g,f,v,h){
       const drag=Math.exp(-12*h);
       v.vx*=drag;v.vz*=drag;v.yawSpeed*=drag;
       if(v.rest==null){
-        const offset=f.hound?0:Math.PI/2;
+        const offset=Math.PI/2;
         v.rest=offset+Math.PI*Math.round((v.angle+v.spin*.08-offset)/Math.PI);
       }
     }

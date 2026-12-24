@@ -18,6 +18,6 @@ CASES = {
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=ARGS); ok = 0
     for n, (bare, js) in CASES.items():
-        g = b.new_page(viewport={'width': 400, 'height': 260}); bad = []; g.on('pageerror', lambda e: bad.append(str(e)[:300])); g.add_init_script(('window.__bare=1;' if bare else '') + 'window.__test={scale:.5,foes:[],hounds:[],doors:[]}'); g.goto('http://127.0.0.1:8123/index.html'); g.wait_for_function('window.READY', timeout=150000); g.evaluate('G.grown'); g.evaluate('G.enter()'); g.wait_for_timeout(500)
+        g = b.new_page(viewport={'width': 400, 'height': 260}); bad = []; g.on('pageerror', lambda e: bad.append(str(e)[:300])); g.add_init_script(('window.__bare=1;' if bare else '') + 'window.__test={scale:.5,foes:[]}'); g.goto('http://127.0.0.1:8123/index.html'); g.wait_for_function('window.READY', timeout=150000); g.evaluate('G.grown'); g.evaluate('G.enter()'); g.wait_for_timeout(500)
         r = g.evaluate("(()=>{const P=G.game,H=P.hero,run=n=>{for(let i=0;i<n;i++)G.step(1/60)};try{" + js + "}catch(e){return String(e.stack).slice(0,400)}})()"); good = r is True and not bad; ok += good; print('ok  ' if good else 'FAIL', n, '' if good else (r, bad), flush=True); g.close()
     print(ok, 'of', len(CASES)); b.close()
