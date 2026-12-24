@@ -1,58 +1,84 @@
-// spirit.js: what the hero is before he puts anything on. There is no body, only power that keeps to the shape of one: outlines, a heart,
-// currents that run from it to the fingertips, and light that comes off him in threads and drifts away behind. Clothes lie over it, and
-// wherever they leave a gap it shows. The figure is made by tools/models/hero-spirit/build.py
+// spirit.js: what the hero is before he puts anything on. There is no body, only power that keeps to the shape of one. Clothes lie over it, and
+// wherever they leave a gap it shows. The shape is made by tools/models/hero-spirit/build.py.
+// Three looks, until the owner picks one (LOOKS; key V with ?bare). Then the other two go.
+//   line   one unbroken stroke of light round an empty figure, and a heart
+//   stars  a constellation: stars that hang where he would be, joined by threads, trailing after him when he moves
+//   rings  a saint's halo, and turning rings of small marks where head, trunk and limbs would be
 import * as THREE from 'three';
 import { U } from './style.js';
 
+export const LOOKS = { line: 'One stroke', stars: 'Constellation', rings: 'Halo and rings' };
 const NOISE = `float sh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float sn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(sh(i),sh(i+vec3(1,0,0)),f.x),mix(sh(i+vec3(0,1,0)),sh(i+vec3(1,1,0)),f.x),f.y),mix(mix(sh(i+vec3(0,0,1)),sh(i+vec3(1,0,1)),f.x),mix(sh(i+vec3(0,1,1)),sh(i+1.),f.x),f.y),f.z);}`;
-// shell 0: the figure itself. shell 1: the light around it, blown upward and back
-const VERT = shell => `
+const OUT = 'precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;';
+// the figure, swollen by so many metres. Drawn from the inside, only the rim outside the empty figure is left: an outline of even width
+const VERT = grow => `
 #include <skinning_pars_vertex>
-in vec4 aR;out vec3 vW,vN,vO;out vec4 vR;out float vF;uniform float uT;uniform vec3 uDrag;${NOISE}
-void main(){vec3 p=position.xyz*2.2,n=normal;vO=p;vR=aR;vF=uv.x*1.6;
-  mat4 m=getBoneMatrix(skinIndex.x)*skinWeight.x+getBoneMatrix(skinIndex.y)*skinWeight.y+getBoneMatrix(skinIndex.z)*skinWeight.z+getBoneMatrix(skinIndex.w)*skinWeight.w;vec4 w=vec4((m*vec4(p,1.)).xyz,1.);n=normalize(mat3(m)*n);
-  ${shell ? '' : 'w.xyz+=n*(sn(vec3(p.x*6.,p.y*5.-uT*1.3,p.z*6.))-.55)*.035*smoothstep(.1,.9,uv.x*1.6);'}${shell ? `float a=sn(vec3(p.x*7.,p.y*4.5-uT*1.9,p.z*7.)),b=sn(vec3(p.x*17.,p.y*8.-uT*3.4,p.z*17.));float l=.022+.11*a*a+.09*b*a;w.xyz+=n*l*.75+(vec3(0.,1.7,0.)+uDrag*1.3)*l*(.5+a);` : ''}
-  vW=w.xyz;vN=n;gl_Position=projectionMatrix*viewMatrix*w;}`;
-const HEAD = `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec3 vW,vN,vO;in vec4 vR;in float vF;uniform float uT,uHit,uBare;uniform vec4 uCov;uniform vec3 uTint,uTint2;${NOISE}`, COVER = 'if(dot(step(.5,vR.xyz),uCov.xyz)>.5)discard;';
-// nothing of him is solid: strokes of light, and what stands behind him seen through them. The further from the heart, the more of it is missing
-const BODY = HEAD + `void main(){${COVER}
-  vec3 V=normalize(vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));float e=1.-abs(dot(normalize(vN),V)),far=smoothstep(.25,1.35,vF),n1=sn(vO*vec3(7.,4.,7.)+vec3(0.,-uT*.9,0.)),n2=sn(vO*vec3(16.,9.,16.)+vec3(3.,-uT*1.6,0.)),fray=smoothstep(far*.62-.10,far*.62+.16,n1*.7+n2*.3);
-  // the outline: a stroke that swells, thins and breaks, never the same twice
-  float w=mix(.44,.66,n1),line=smoothstep(w,w+.22,e)*fray;
-  // currents: threads that wander from the heart outward, and pulses that run along them
-  float q=abs(sn(vec3(vO.x*9.,vO.y*3.6-uT*.5,vO.z*9.)+vec3(0.,0.,uT*.22))-.5),q2=abs(sn(vec3(vO.x*17.,vO.y*7.-uT*1.1,vO.z*17.)+7.)-.5),pulse=pow(.5+.5*sin(vF*12.-uT*4.4+n1*4.),4.),thread=(smoothstep(.060,.0,q)+smoothstep(.045,.0,q2)*.4)*fray*(1.-far*.35);
-  float heart=pow(vR.w,1.5)*(.8+.22*sin(uT*2.1)+.12*sin(uT*5.3)),mist=(1.-e)*n1*n1*(1.-far*.7);
-  vec3 g=uTint*(line*1.25+thread*(.30+1.0*pulse)+mist*.20+heart*.5)+uTint2*(line*line*.45+thread*pulse*.7+heart*1.2);g+=vec3(1.,.45,.3)*uHit*line;float k=.34*(1.-e*e)*(1.-far*.6);/* a breath of dusk behind the strokes, so they read on bright ground. It has no edge */if(max(k,max(g.r,max(g.g,g.b)))<.004)discard;oC=vec4(g,k);oG=vec4(0.);}`;
-const AURA = HEAD + `void main(){${COVER}if(uCov.w>.5&&vO.y>1.62)discard;
-  vec3 V=normalize(vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));float f=abs(dot(normalize(vN),V)),a=sn(vec3(vO.x*9.,vO.y*3.4-uT*1.9,vO.z*9.)),s=smoothstep(.34,.78,a);float k=smoothstep(.0,.55,f)*smoothstep(1.,.45,f)*(.05+.60*s)*(.35+.65*uBare);if(k<.004)discard;oC=vec4(uTint*k,0.);oG=vec4(0.);}`;
-const WISP = `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec2 v;in float l;uniform vec3 uTint,uTint2;void main(){float d=length(v),k=smoothstep(1.,0.,d);k=k*k*sin(l*3.1416);if(k<.01)discard;oC=vec4(mix(uTint,uTint2,k*.6)*k,0.);oG=vec4(0.);}`;
-const HALO = `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec2 v;uniform float uT,uBare;uniform vec3 uTint;void main(){float d=length(v),k=pow(max(0.,1.-d),2.2)*(.17+.02*sin(uT*2.1))*uBare;if(k<.003)discard;oC=vec4(uTint*k,0.);oG=vec4(0.);}`;
+in vec4 aR;out vec3 vO;out vec4 vR;out float vF;uniform float uT;${NOISE}
+void main(){vec3 p=position.xyz*2.2,n=normal;vO=p;vR=aR;vF=uv.x*1.6;mat4 m=getBoneMatrix(skinIndex.x)*skinWeight.x+getBoneMatrix(skinIndex.y)*skinWeight.y+getBoneMatrix(skinIndex.z)*skinWeight.z+getBoneMatrix(skinIndex.w)*skinWeight.w;vec4 w=vec4((m*vec4(p,1.)).xyz,1.);n=normalize(mat3(m)*n);
+  ${grow ? `w.xyz+=n*${grow.toFixed(4)}*(1.-.62*aR.x)*(.55+.9*sn(p*vec3(6.,4.,6.)+vec3(0.,-uT*1.1,0.)));` : ''}gl_Position=projectionMatrix*viewMatrix*w;}`;
+const HEAD = OUT + `in vec3 vO;in vec4 vR;in float vF;uniform float uT,uHit;uniform vec4 uCov;uniform vec3 uTint,uTint2;${NOISE}`, COVER = 'if(dot(step(.5,vR.xyz),uCov.xyz)>.5||(uCov.w>.5&&vO.y>1.70))discard;';
+const STROKE = a => HEAD + `void main(){${COVER}float run=pow(.5+.5*sin(vF*7.-uT*3.4),5.);oC=vec4(mix(uTint,uTint2,${a > .5 ? '.12+.8*run' : '.0'})*(${a.toFixed(2)}+${(a * .5).toFixed(2)}*run)+vec3(1.,.4,.3)*uHit*${a.toFixed(2)},0.);oG=vec4(0.);}`;
+// inside there is nothing but a breath of dusk, so the stroke reads on bright ground, and the heart
+const HOLLOW = HEAD + `void main(){${COVER}float h=pow(vR.w,1.4)*(.8+.2*sin(uT*2.1)+.1*sin(uT*5.3));oC=vec4(mix(uTint,uTint2,h)*h*1.1,.30);oG=vec4(0.);}`;
+const SPOT = OUT + `in vec2 v;in vec2 k;uniform vec3 uTint,uTint2;void main(){float d=length(v),c=smoothstep(.30,.0,d),g=pow(max(0.,1.-d),3.)*.45,s=k.y*(smoothstep(.055,.0,abs(v.x))*pow(max(0.,1.-abs(v.y)),2.)+smoothstep(.055,.0,abs(v.y))*pow(max(0.,1.-abs(v.x)),2.));float a=(c*1.1+g+s*.8)*k.x;if(a<.006)discard;oC=vec4(mix(uTint,uTint2,min(1.,c+s*.5))*a,0.);oG=vec4(0.);}`;
+const LINK = OUT + `in vec2 v;in float k;uniform float uT;uniform vec3 uTint,uTint2;void main(){float a=(1.-v.x*v.x)*k*(.55+.45*sin(v.y*6.-uT*3.));if(a<.004)discard;oC=vec4(mix(uTint,uTint2,.25)*a,0.);oG=vec4(0.);}`;
+// one ring: two fine circles, marks between them. A halo has rays as well
+const RING = OUT + `in vec2 v;flat in vec4 k;uniform float uT;uniform vec3 uTint,uTint2;float h1(float x){return fract(sin(x*91.7)*437.5);}void main(){float r=length(v)*1.35,an=atan(v.y,v.x)/6.28318+.5,px=fwidth(r)*1.1+.012,w=k.y;
+  float a=smoothstep(px,0.,abs(r-1.))+smoothstep(px,0.,abs(r-1.+w))*.65;float n=k.z,q=fract(an)*n,i=floor(q),f=abs(fract(q)-.5),m=h1(i+k.w*13.);float in1=step(1.-w,r)*step(r,1.);a+=in1*(m<.45?smoothstep(.16,.06,f):m<.7?smoothstep(.12,.04,abs(f-.24)):m<.85?smoothstep(.30,.18,length(vec2(f*2.,(r-1.+w*.5)/w*1.3))):0.)*.75;
+  if(k.x<0.){float y=abs(fract(an*24.)-.5);a+=smoothstep(.07,.02,y*r)*step(1.05,r)*smoothstep(mod(floor(an*24.),2.)<.5?1.32:1.20,1.06,r)*.9;}
+  a*=abs(k.x);if(a<.01)discard;oC=vec4(mix(uTint,uTint2,.35)*a,0.);oG=vec4(0.);}`;
+const HALO = OUT + `in vec2 v;uniform float uT,uBare;uniform vec3 uTint;void main(){float d=length(v),k=pow(max(0.,1.-d),2.2)*(.20+.02*sin(uT*2.1))*uBare;if(k<.003)discard;oC=vec4(uTint*k,0.);oG=vec4(0.);}`;
 const add = { glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor };
 // himself, and what each hand of power does to him while he holds it
-export const TINTS = { none: [[.50, .82, 1.0], [1.0, .95, .82]], bless: [[1.0, .70, .24], [1.0, .96, .80]], chaos: [[1.0, .20, .14], [1.0, .74, .52]], fate: [[.52, .56, 1.0], [.95, .95, 1.0]] };
+export const TINTS = { none: [[.55, .80, 1.0], [1.0, .97, .88]], bless: [[1.0, .68, .24], [1.0, .96, .80]], chaos: [[1.0, .20, .14], [1.0, .74, .52]], fate: [[.52, .56, 1.0], [.95, .95, 1.0]] };
+const R = Math.random, V3 = () => new THREE.Vector3();
+// joints, the garment that hides them, and how wide he is there
+const LIMBS = [['Head', 'HeadTop_End', 'hat', .11, 0], ['Hips', 'Spine', 'coat', .135, 2], ['Spine1', 'Spine2', 'coat', .15, 2], ['Spine2', 'Neck', 'coat', .175, 1], ['LeftArm', 'LeftForeArm', 'coat', .062, 2], ['LeftForeArm', 'LeftHand', 'coat', .050, 3], ['RightArm', 'RightForeArm', 'coat', .062, 2], ['RightForeArm', 'RightHand', 'coat', .050, 3], ['LeftHand', 'LeftHandMiddle4', 'gloves', .040, 1], ['RightHand', 'RightHandMiddle4', 'gloves', .044, 1], ['LeftUpLeg', 'LeftLeg', 'coat', .092, 3], ['RightUpLeg', 'RightLeg', 'coat', .092, 3], ['LeftLeg', 'LeftFoot', 'boots', .064, 3], ['RightLeg', 'RightFoot', 'boots', .064, 3]];
 
 export class Spirit {
   constructor(hero, scene, geo) {
-    this.hero = hero; const u = this.u = { uT: U.uT, uHit: hero.hit, uBare: { value: 1 }, uCov: { value: new THREE.Vector4() }, uTint: { value: new THREE.Vector3(...TINTS.none[0]) }, uTint2: { value: new THREE.Vector3(...TINTS.none[1]) }, uDrag: { value: new THREE.Vector3() } };
-    const mesh = (m, order) => { const q = new THREE.SkinnedMesh(geo, m); q.bindMode = 'detached'; q.bind(hero.skel, new THREE.Matrix4()); q.frustumCulled = false; q.renderOrder = order; scene.add(q); return q; };
-    // first only his depth, so that no line of the far side shows through the near one
-    this.first = mesh(new THREE.ShaderMaterial({ ...add, uniforms: u, vertexShader: VERT(0), fragmentShader: HEAD + `void main(){${COVER}oC=vec4(0.);oG=vec4(0.);}`, depthWrite: true, colorWrite: false }), 4);
-    const m = new THREE.ShaderMaterial({ ...add, uniforms: u, vertexShader: VERT(0), fragmentShader: BODY }); this.body = mesh(m, 5); this.body.userData = { a: m }; this.aura = mesh(new THREE.ShaderMaterial({ ...add, uniforms: u, vertexShader: VERT(1), fragmentShader: AURA }), 6);
-    // threads of light that leave him and stay behind in the air
-    const n = this.n = 130, g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); this.pw = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); this.pv = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); g.setAttribute('aP', this.pw); g.setAttribute('aV', this.pv); g.instanceCount = n;
-    this.wisps = new THREE.Mesh(g, new THREE.ShaderMaterial({ ...add, uniforms: u, vertexShader: `in vec4 aP,aV;out vec2 v;out float l;void main(){v=position.xy;l=aP.w;vec4 c=viewMatrix*vec4(aP.xyz,1.);vec2 d=(viewMatrix*vec4(aV.xyz,0.)).xy;float m=length(d);d=m>.001?d/m:vec2(0.,1.);vec2 s=vec2(d.y,-d.x);c.xy+=(s*v.x+d*v.y*(1.8+m*2.2))*aV.w*step(.001,l);gl_Position=projectionMatrix*c;}`, fragmentShader: WISP })); this.wisps.frustumCulled = false; this.wisps.renderOrder = 7; scene.add(this.wisps);
+    this.hero = hero; this.look = 'line'; const u = this.u = { uT: U.uT, uHit: hero.hit, uBare: { value: 1 }, uCov: { value: new THREE.Vector4() }, uTint: { value: new THREE.Vector3(...TINTS.none[0]) }, uTint2: { value: new THREE.Vector3(...TINTS.none[1]) } };
+    const skin = (grow, fs, order, o = {}) => { const q = new THREE.SkinnedMesh(geo, new THREE.ShaderMaterial({ ...add, uniforms: u, vertexShader: VERT(grow), fragmentShader: fs, ...o })); q.bindMode = 'detached'; q.bind(hero.skel, new THREE.Matrix4()); q.frustumCulled = false; q.renderOrder = order; scene.add(q); return q; };
+    // line: the empty figure first, then the strokes behind it, wide and faint, narrow and bright
+    this.body = skin(0, HOLLOW, 4, { depthWrite: true }); this.body.userData = { a: this.body.material }; const back = { side: THREE.BackSide }; this.lines = [skin(.085, STROKE(.09), 5, back), skin(.050, STROKE(.20), 5, back), skin(.021, STROKE(1.0), 6, back)];
+    const inst = (n, names, corners, vs, fs, order) => { const g = new THREE.InstancedBufferGeometry(), A = {}; g.setAttribute('position', new THREE.Float32BufferAttribute(corners, 3)); g.setIndex([0, 1, 2, 0, 2, 3]); for (const k of names) { A[k] = new Float32Array(n * 4); const b = new THREE.InstancedBufferAttribute(A[k], 4); b.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, b); } g.instanceCount = n; const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ ...add, side: THREE.DoubleSide, uniforms: u, vertexShader: vs, fragmentShader: fs })); m.frustumCulled = false; m.renderOrder = order; scene.add(m); return { m, A, n, i: 0, put(...v) { if (this.i >= n) return; names.forEach((k, j) => A[k].set(v[j], this.i * 4)); this.i++; }, done() { g.instanceCount = this.i; for (const k of names) g.attributes[k].needsUpdate = true; m.visible = this.i > 0; this.i = 0; } }; }, Q = [-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0];
+    // spots of light (x y z size, brightness glint), threads (from, to, width brightness), rings (centre radius, two directions, look)
+    this.spots = inst(420, ['aP', 'aK'], Q, 'in vec4 aP,aK;out vec2 v;out vec2 k;void main(){v=position.xy;k=aK.xy;vec4 c=viewMatrix*vec4(aP.xyz,1.);c.xy+=v*aP.w;c.z+=.05;gl_Position=projectionMatrix*c;}', SPOT, 8);
+    this.links = inst(420, ['aA', 'aB'], Q, 'in vec4 aA,aB;out vec2 v;out float k;void main(){vec4 a=viewMatrix*vec4(aA.xyz,1.),b=viewMatrix*vec4(aB.xyz,1.);vec2 d=b.xy-a.xy;d=length(d)>1e-5?normalize(d):vec2(0.,1.);float t=position.y*.5+.5;vec4 c=mix(a,b,t);c.xy+=vec2(d.y,-d.x)*position.x*aA.w;v=vec2(position.x,t*length(aB.xyz-aA.xyz)*8.);k=aB.w;gl_Position=projectionMatrix*c;}', LINK, 7);
+    this.rings = inst(48, ['aC', 'aX', 'aY', 'aL'], Q, 'in vec4 aC,aX,aY,aL;out vec2 v;flat out vec4 k;void main(){v=position.xy;k=aL;gl_Position=projectionMatrix*viewMatrix*vec4(aC.xyz+(aX.xyz*v.x+aY.xyz*v.y)*aC.w*1.35,1.);}', RING, 7);
     const h = this.halo = new THREE.Mesh(new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ ...add, uniforms: u, vertexShader: 'out vec2 v;void main(){v=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: HALO })); h.scale.setScalar(1.7); h.frustumCulled = false; h.renderOrder = 1; scene.add(h);
-    this.L = Array.from({ length: n }, () => ({ l: 0, p: new THREE.Vector3(), v: new THREE.Vector3() })); this.next = 0; this.due = 0; this.a = new THREE.Vector3(); this.b = new THREE.Vector3(); this.was = null; const b = k => hero.b(k); this.seg = [['Head', 'HeadTop_End', 'hat', 2], ['Spine', 'Neck', 'coat', 2], ['LeftArm', 'LeftForeArm', 'coat', 1], ['LeftForeArm', 'LeftHand', 'coat', 1], ['RightArm', 'RightForeArm', 'coat', 1], ['RightForeArm', 'RightHand', 'coat', 1], ['LeftHand', 'LeftHandMiddle4', 'gloves', 2], ['LeftUpLeg', 'LeftLeg', 'coat', 1], ['RightUpLeg', 'RightLeg', 'coat', 1], ['LeftLeg', 'LeftFoot', 'boots', 1], ['RightLeg', 'RightFoot', 'boots', 1]].map(([p, q, w, k]) => ({ p: b(p), q: b(q), w, k }));
+    this.limbs = LIMBS.map(([a, b, w, r, n]) => ({ a: hero.b(a), b: hero.b(b), w, r, n })); this.L = Array.from({ length: 64 }, () => ({ l: 0, p: V3(), v: V3() })); this.next = 0; this.due = 0; this.T = Array.from({ length: 8 }, V3); this.scatterStars(geo);
   }
-  loose(x, y, z, vx, vy, vz, l, s) { const o = this.L[this.next]; this.next = (this.next + 1) % this.n; o.p.set(x, y, z); o.v.set(vx, vy, vz); o.l = o.m = l; o.s = s; }
+  // places on the figure, evenly far apart, and the threads between neighbours
+  scatterStars(geo) {
+    const P = geo.attributes.position, S = geo.attributes.skinIndex, W = geo.attributes.skinWeight, A = geo.attributes.aR, n = P.count, L = this.stars = []; let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    for (let t = 0; t < 9000 && L.length < 190; t++) { const i = rnd() * n | 0, p = V3().fromBufferAttribute(P, i).multiplyScalar(2.2), hand = A.getX(i) > .5, gap = hand ? .035 : p.y > 1.62 ? .062 : .088; if (L.some(o => o.p.distanceToSquared(p) < gap * gap)) continue; L.push({ p, j: [0, 1, 2, 3].map(k => [S.getComponent(i, k), W.getComponent(i, k)]).filter(q => q[1] > .02), w: hand ? 'gloves' : A.getY(i) > .5 ? 'boots' : p.y > 1.66 ? 'hat' : A.getZ(i) > .5 || p.y > .4 ? 'coat' : 'boots', at: V3(), big: rnd(), ph: rnd() * 6.28, lag: 24 + rnd() * 46 }); }
+    this.pairs = []; L.forEach((a, i) => { const near = L.map((b, j) => [a.p.distanceTo(b.p), j]).filter(q => q[1] !== i && q[0] < .17).sort((x, y) => x[0] - y[0]).slice(0, 3); for (const [, j] of near) if (!this.pairs.some(q => q[0] === j && q[1] === i)) this.pairs.push([i, j]); });
+  }
   // a garment coming on or off throws light
-  burst(points) { for (const [x, y, z] of points) { const a = Math.random() * 6.28, k = .4 + Math.random() * .9; this.loose(x, y, z, Math.sin(a) * k, .5 + Math.random() * 1.1, Math.cos(a) * k, .5 + Math.random() * .5, .016 + Math.random() * .014); } }
+  loose(p, vx, vy, vz, l, s) { const o = this.L[this.next]; this.next = (this.next + 1) % this.L.length; o.p.copy(p); o.v.set(vx, vy, vz); o.l = o.m = l; o.s = s; }
+  burst(points) { for (const [x, y, z] of points) { const a = R() * 6.28, k = .4 + R() * .9; this.loose(this.T[0].set(x, y, z), Math.sin(a) * k, .5 + R() * 1.1, Math.cos(a) * k, .5 + R() * .5, .03 + R() * .03); } }
   update(dt, form) {
-    const u = this.u, h = this.hero, t = TINTS[h.chOn ? h.chK : 'none'] || TINTS.none, k = 1 - Math.exp(-dt * 7); for (const [q, c] of [[u.uTint, t[0]], [u.uTint2, t[1]]]) { q.value.x += (c[0] - q.value.x) * k; q.value.y += (c[1] - q.value.y) * k; q.value.z += (c[2] - q.value.z) * k; }
+    const u = this.u, h = this.hero, t = TINTS[h.chOn ? h.chK : 'none'] || TINTS.none, k = 1 - Math.exp(-dt * 7), T = this.T, time = U.uT.value; for (const [q, c] of [[u.uTint, t[0]], [u.uTint2, t[1]]]) { q.value.x += (c[0] - q.value.x) * k; q.value.y += (c[1] - q.value.y) * k; q.value.z += (c[2] - q.value.z) * k; }
     // covered only once the garment is whole; until then he shines through its holes
-    u.uCov.value.set(form.gloves >= 1 ? 1 : 0, form.boots >= 1 ? 1 : 0, form.coat >= 1 ? 1 : 0, form.hat > .6 ? 1 : 0); const on = (form.hat + form.coat * 2 + form.gloves * .5 + form.boots * .5 + form.belt * .2) / 4.2; u.uBare.value = 1 - on * .85;
-    const r = h.root.position; if (this.was && dt > 0) { const lim = x => Math.max(-1.6, Math.min(1.6, x)); this.a.set(lim((this.was.x - r.x) / dt * .28), 0, lim((this.was.z - r.z) / dt * .28)); u.uDrag.value.lerp(this.a, 1 - Math.exp(-dt * 9)); } (this.was ||= new THREE.Vector3()).copy(r); this.halo.position.set(r.x, r.y + .045, r.z);
-    this.due += dt * (62 + 40 * Math.min(1, u.uDrag.value.length())) * u.uBare.value; while (this.due > 1) { this.due--; let w = 0; for (const s of this.seg) w += form[s.w] < 1 ? s.k : 0; if (!w) break; w *= Math.random(); const s = this.seg.find(q => form[q.w] < 1 && (w -= q.k) <= 0); if (!s) break; this.a.setFromMatrixPosition(s.p.matrixWorld).lerp(this.b.setFromMatrixPosition(s.q.matrixWorld), Math.random()); const j = () => (Math.random() - .5) * .16; this.loose(this.a.x + j(), this.a.y + j(), this.a.z + j(), j(), .35 + Math.random() * .5, j(), .7 + Math.random() * .8, .008 + Math.random() * .010); }
-    const P = this.pw.array, V = this.pv.array; for (let i = 0; i < this.n; i++) { const o = this.L[i]; if (o.l > 0) { o.l -= dt; const w = Math.sin(o.p.y * 7 + i) * .5; o.v.x += w * dt; o.v.z += Math.cos(o.p.y * 6 + i * 2) * .5 * dt; o.v.multiplyScalar(Math.exp(-dt * 1.1)); o.p.addScaledVector(o.v, dt); } const l = Math.max(0, o.l) / (o.m || 1); P[i * 4] = o.p.x; P[i * 4 + 1] = o.p.y; P[i * 4 + 2] = o.p.z; P[i * 4 + 3] = l; V[i * 4] = o.v.x; V[i * 4 + 1] = o.v.y; V[i * 4 + 2] = o.v.z; V[i * 4 + 3] = o.s || 0; } this.pw.needsUpdate = this.pv.needsUpdate = true;
+    u.uCov.value.set(form.gloves >= 1 ? 1 : 0, form.boots >= 1 ? 1 : 0, form.coat >= 1 ? 1 : 0, form.hat >= 1 ? 1 : 0); u.uBare.value = 1 - (form.hat + form.coat * 2 + form.gloves * .5 + form.boots * .5 + form.belt * .2) / 4.2 * .85; const r = h.root.position; this.halo.position.set(r.x, r.y + .045, r.z);
+    const line = this.look === 'line'; this.body.visible = line; for (const m of this.lines) m.visible = line; const at = (b, o) => o.setFromMatrixPosition(b.matrixWorld), hurt = 1 + h.hit.value;
+    const heart = at(h.b('Spine2'), T[7]), beat = .8 + .2 * Math.sin(time * 2.1); if (this.look === 'stars') this.constellation(dt, form, time, hurt); else if (this.look === 'rings') this.armature(form, time, hurt);
+    if (!line && form.coat < 1) this.spots.put([heart.x, heart.y + .02, heart.z, .30], [.95 * beat * hurt, .6, 0, 0]);
+    // sparks that leave him
+    this.due += dt * (line ? 12 : 9) * u.uBare.value; while (this.due > 1) { this.due--; const L = this.limbs.filter(q => form[q.w] < 1); if (!L.length) break; const q = L[R() * L.length | 0]; at(q.a, T[0]).lerp(at(q.b, T[1]), R()); this.loose(T[0], (R() - .5) * .3, .3 + R() * .5, (R() - .5) * .3, .6 + R() * .8, .016 + R() * .018); }
+    for (const o of this.L) if (o.l > 0) { o.l -= dt; o.v.multiplyScalar(Math.exp(-dt * 1.1)); o.p.addScaledVector(o.v, dt); if (o.l > 0) this.spots.put([o.p.x, o.p.y, o.p.z, o.s], [Math.sin(o.l / o.m * 3.1416), 0, 0, 0]); }
+    this.spots.done(); this.links.done(); this.rings.done();
+  }
+  constellation(dt, form, time, hurt) {
+    const M = this.M ||= new THREE.Matrix4(), v = this.T[0], w = this.T[1], bones = this.hero.skel.bones, inv = this.hero.skel.boneInverses, step = Math.min(dt, .05);
+    for (const s of this.stars) { w.set(0, 0, 0); let sum = 0; for (const [j, a] of s.j) { w.addScaledVector(v.copy(s.p).applyMatrix4(M.multiplyMatrices(bones[j].matrixWorld, inv[j])), a); sum += a; } w.divideScalar(sum); /* each star has its own weight, so he draws out when he runs */ if (!s.set || s.at.distanceToSquared(w) > 4) { s.at.copy(w); s.set = true; } else s.at.lerp(w, 1 - Math.exp(-step * s.lag)); s.on = form[s.w] < 1; if (s.on) { const tw = .65 + .35 * Math.sin(time * (1.4 + s.big * 2) + s.ph); this.spots.put([s.at.x, s.at.y, s.at.z, s.big > .86 ? .135 : .044 + s.big * .036], [(s.big > .86 ? 1.1 : .9) * tw * hurt, s.big > .86 ? 1 : 0, 0, 0]); } }
+    for (const [i, j] of this.pairs) { const a = this.stars[i], b = this.stars[j]; if (!a.on || !b.on) continue; const d = a.at.distanceTo(b.at), f = Math.max(0, 1 - d / .55); if (f > 0) this.links.put([a.at.x, a.at.y, a.at.z, .0100], [b.at.x, b.at.y, b.at.z, .80 * f * hurt]); }
+  }
+  armature(form, time, hurt) {
+    const [A, B, D, X, Y] = this.T, head = this.limbs[0], ring = (c, x, y, r, a, w, n, seed) => this.rings.put([c.x, c.y, c.z, r], [x.x, x.y, x.z, 0], [y.x, y.y, y.z, 0], [a, w, n, seed]), spin = (x, y, an) => { const c = Math.cos(an), s = Math.sin(an), ax = x.x, ay = x.y, az = x.z; x.set(ax * c + y.x * s, ay * c + y.y * s, az * c + y.z * s); y.set(y.x * c - ax * s, y.y * c - ay * s, y.z * c - az * s); }; let id = 0;
+    for (const q of this.limbs) { id++; if (form[q.w] >= 1 || q === head) continue; A.setFromMatrixPosition(q.a.matrixWorld); B.setFromMatrixPosition(q.b.matrixWorld); D.copy(B).sub(A).normalize(); this.links.put([A.x, A.y, A.z, .012], [B.x, B.y, B.z, .85 * hurt]); this.spots.put([A.x, A.y, A.z, .040], [.9 * hurt, 0, 0, 0]); X.set(D.y, -D.x, 0); if (X.lengthSq() < .02) X.set(0, D.z, -D.y); X.normalize(); Y.crossVectors(D, X); spin(X, Y, time * (id % 2 ? .7 : -.55) + id); for (let i = 0; i < q.n; i++) { const f = (i + .5) / q.n, c = this.T[5].copy(A).lerp(B, f); ring(c, X, Y, (q.r + .012 * Math.sin(time * 1.7 + id + i)) * 1.2 * (1 - .12 * Math.abs(f - .5)), .62 * hurt, .26, q.r > .12 ? 26 : 12, id * 3 + i); } }
+    // the halo stands behind where a head would be, and one star burns in it
+    if (form.hat < 1) { A.setFromMatrixPosition(head.a.matrixWorld); B.setFromMatrixPosition(head.b.matrixWorld); const c = this.T[5].copy(A).lerp(B, .55), f = this.hero.root.rotation.y; X.set(Math.cos(f), 0, -Math.sin(f)); Y.set(-Math.sin(f) * .35, .94, -Math.cos(f) * .35); spin(X, Y, time * .18); ring(this.T[6].set(c.x - Math.sin(f) * .05, c.y + .02, c.z - Math.cos(f) * .05), X, Y, .30, -1.1 * hurt, .16, 36, 5); this.spots.put([c.x, c.y, c.z, .15], [1.0 * hurt, 1, 0, 0]); const n = this.T[6].setFromMatrixPosition(this.hero.b('Neck').matrixWorld); this.links.put([n.x, n.y, n.z, .010], [c.x, c.y, c.z, .6]); }
   }
 }

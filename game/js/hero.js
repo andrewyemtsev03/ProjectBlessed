@@ -198,8 +198,15 @@ export class Hero {
   }
   // one instant of the swing, blended out of whatever he was doing when it began
   swingPose(t) { const w = this.sw; this.pose(this.A, w.clip, swingTime(w, t)); const k = clamp(t / w.blend), e = k * k * (3 - 2 * k); this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, this.A, e); this.apply(this.P); if (w.flat) this.flatten(w, t); const u = clamp((t - w.wind) / (w.cut - w.wind + .03)); this.sword.scale.set(.7, .7 * (this.long || 1) * (1 + .16 * Math.sin(u * Math.PI)), .7); }
+  // steps a second. One round of the walk carries him 2.05 m and one of the run 4.25, so this is what keeps his feet from sliding
+  beat(r) { const L = r < .5 ? 2.05 : 2.05 + (r - .5) * 2 * 2.2; return Math.max(r < .5 ? .55 * Math.min(1, r * 6) : 0, r * 6.1 / L); }
+  // he leans into a start and a turn, and sits back into a stop
+  weigh(dt, r) {
+    const L = this.lean3 ||= [0, 0, 0, 0], f = this.root.rotation.y, still = this.tumble > 0 || (this.move && this.move !== this.sw && !this.sw); if (dt <= 0) return; const w = this.wasF === undefined ? 0 : Math.atan2(Math.sin(f - this.wasF), Math.cos(f - this.wasF)) / dt; this.wasF = f; const a = this.wasR === undefined ? 0 : (r - this.wasR) / dt; this.wasR = r; const lim = (x, m) => Math.max(-m, Math.min(m, x));
+    L[0] += ((still ? 0 : lim(a * .05, .22)) - L[0]) * Math.min(1, dt * 9); L[1] += ((still ? 0 : lim(-w * .045 * r, .30)) - L[1]) * Math.min(1, dt * 8); if (Math.abs(L[0]) + Math.abs(L[1]) < .002) return; const q = this.q6 ||= new THREE.Quaternion(), e = this.e6 ||= new THREE.Euler(); this.bones[0].quaternion.premultiply(q.setFromEuler(e.set(L[0], 0, L[1])));
+  }
   update(dt, speed, ground) {
-    this.t += dt; this.run += (speed - this.run) * Math.min(1, dt * 11); const r = this.run, P = this.A; this.phase = (this.phase + dt * (this.back || 1) * (this.stride || 1) * (r < .5 ? .97 : .97 + (r - .5) * 2 * 1.05) + 1) % 1; let key = 'loco', ft = .13;
+    this.t += dt; this.run += (speed - this.run) * Math.min(1, dt * 11); const r = this.run, P = this.A; this.phase = (this.phase + dt * (this.back || 1) * (this.stride || 1) * this.beat(r) + 1) % 1; let key = 'loco', ft = .13;
     if (this.move && this.move === this.sw) {
       const w = this.sw; if (this.key !== 'swing') { this.F.q.set(this.P.q); this.F.h.set(this.P.h); this.key = 'swing'; }
       const a = this.mt, b = this.mt + dt * (this.rate || 1); this.mt = b; const from = Math.max(a, w.a0), to = Math.min(b, w.a1);
@@ -212,10 +219,11 @@ export class Hero {
       else if (this.move) { const m = this.move; this.mt += dt / m.d; key = 'm' + this.name; ft = .07; this.pose(P, m.clip, m.a + (m.b - m.a) * Math.min(1, this.mt)); if (this.mt >= 1 && !m.hold) this.move = null; }
       else if (r < .5) { this.pose(P, 'idle', this.t * .8, 1); this.mix(P, this.pose(this.B, 'walk', this.phase * D.clips.walk.len, 1), r * 2); }
       else { this.pose(P, 'walk', this.phase * D.clips.walk.len, 1); this.mix(P, this.pose(this.B, 'run', this.phase * D.clips.run.len, 1), r * 2 - 1); }
-      if (key === 'loco' && r > .02) { const I = this.pose(this.B, 'idle', this.t * .8, 1); for (const [i, k] of this.carry) { const o = i * 4, g = k * Math.min(1, r * 1.5); let d = 0; for (let e = 0; e < 4; e++) d += P.q[o + e] * I.q[o + e]; for (let e = 0; e < 4; e++) P.q[o + e] += (I.q[o + e] * Math.sign(d || 1) - P.q[o + e]) * g; } } // the sword arm trails instead of pumping
+      if (key === 'loco' && r > .02) { const I = this.pose(this.B, 'idle', this.t * .8, 1); for (const [i, k] of this.carry) { const o = i * 4, g = k * Math.min(1, r * 1.5) * (1 - clamp(r * 2 - 1)); let d = 0; for (let e = 0; e < 4; e++) d += P.q[o + e] * I.q[o + e]; for (let e = 0; e < 4; e++) P.q[o + e] += (I.q[o + e] * Math.sign(d || 1) - P.q[o + e]) * g; } } // the sword arm hangs while he walks. The run has its own way of carrying it (tools/models/hero-run)
       if (key !== this.key) { this.F.q.set(this.P.q); this.F.h.set(this.P.h); if (key === 'loco' && this.out) ft = this.out; this.out = 0; this.key = key; this.fade = 0; this.fadeT = ft; } this.fade = Math.min(1, this.fade + dt / this.fadeT); const k = this.fade * this.fade * (3 - 2 * this.fade);
       this.P.q.set(this.F.q); this.P.h.set(this.F.h); this.mix(this.P, P, k); this.apply(this.P);
     }
+    this.weigh(dt, r);
     this.gesture(dt);
     if (this.combo) {
       if (!this.move && !this.tumble && !this.chOn) {

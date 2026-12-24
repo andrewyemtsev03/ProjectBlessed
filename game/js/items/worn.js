@@ -7,9 +7,10 @@ export const worn = {
   boots: { origin: 'worn', name: 'The Boots', kind: 'Feet', color: '#a98262', lore: 'They have walked further without him than with him.', effects: ['Gives the light a tread.'] }
 };
 export const PIECES = Object.keys(worn);
-// ?bare: begin with nothing on. 1 to 5 put a piece on or take it off
+// ?bare: begin with nothing on. 1 to 5 put a piece on or take it off, V changes how the light looks
 export const BARE = typeof window !== 'undefined' && (window.__bare || new URLSearchParams(location.search).has('bare'));
+import { LOOKS } from '../spirit.js';
 export function bareKeys(game, input) {
-  if (!BARE) return; $keys(); addEventListener('keydown', e => { const i = /^Digit([1-5])$/.exec(e.code)?.[1]; if (!i || !input.live || e.repeat || game.paused) return; const k = PIECES[i - 1], on = game.wear(k, !game.gear.worn.has(k)); game.ui.caption({ n: worn[k].name, d: on ? worn[k].lore : 'Only the light is left.' }, 2.2); });
-  function $keys() { document.getElementById('keys')?.insertAdjacentHTML('beforeend', '<li><b>1 2 3 4 5</b> hat, coat, belt, gloves, boots</li>'); }
+  if (!BARE) return; $keys(); addEventListener('keydown', e => { if (e.code === 'KeyV' && input.live && !e.repeat && !game.paused) { const L = Object.keys(LOOKS), s = game.hero.spirit; s.look = L[(L.indexOf(s.look) + 1) % L.length]; game.ui.caption({ n: `Look ${L.indexOf(s.look) + 1}: ${LOOKS[s.look]}`, d: 'V for the next one.' }, 3); return; } const i = /^Digit([1-5])$/.exec(e.code)?.[1]; if (!i || !input.live || e.repeat || game.paused) return; const k = PIECES[i - 1], on = game.wear(k, !game.gear.worn.has(k)); game.ui.caption({ n: worn[k].name, d: on ? worn[k].lore : 'Only the light is left.' }, 2.2); });
+  function $keys() { document.getElementById('keys')?.insertAdjacentHTML('beforeend', '<li><b>1 2 3 4 5</b> hat, coat, belt, gloves, boots</li><li><b>V</b> three looks for the light</li>'); }
 }
