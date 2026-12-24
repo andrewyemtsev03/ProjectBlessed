@@ -4,6 +4,7 @@ import { mark } from './seal.js';
 import { loadBell, Bellwraith } from './bell.js';
 import { loadHound, Hound } from './hound.js';
 import { loadCrow, Scythecrow } from './crow.js';
+import { loadHand, BottledHand } from './hand.js';
 
 const entries = [
   {id:'bell', name:'Bellwraith', role:'Bell bearer', color:'#f1bc73', town:true,
@@ -18,6 +19,9 @@ const entries = [
   {id:'crow', name:'Scythecrow', role:'Reaper', color:'#e5be68',
    desc:'The scythes cut a wide circle. Slip inside the blades when the stake bites into the road.',
    view:[1.4,4.15,.36], rig:Scythecrow, load:loadCrow, moves:['Idle','Scythe turn']},
+  {id:'hand', name:'Bottled Hand', role:'Ambusher', color:'#a9cf4a',
+   desc:'Five nails tap while the eye follows you. Move when the pupil shuts. If the leap misses, the nails stick and the bottle tips within reach.',
+   view:[1.35,3.6,.5], rig:BottledHand, load:loadHand, moves:['Idle','Eye contact']},
   {id:'snail', name:'Grave Snail', role:'Support', color:'#84d7bb',
    desc:'A moving mausoleum. Watch for the little door to open and circle behind the shell to reach the soft tail.',
    view:[1.0,3.95,.95], file:'grave-snail/Grave-Snail.glb', idle:'Processional_Crawl'},
@@ -76,6 +80,7 @@ async function rig(e,scene) {
   for (const mesh of actor.veil.on) mesh.visible = false;
   for (const mesh of actor.parts || [actor.mesh || actor.body]) mesh.material.fragmentShader = portrait;
   const silent = {pos:new T.Vector3(0,0,25),snd:{play(){},clank(){},tread(){}}};
+  if (e.id === 'hand') return hand(e,scene,actor,silent);
   actor.tolls = [{wind:1.15}];
   actor.ti = actor.slump = 0;
   let time = 0, attack = false;
@@ -102,6 +107,21 @@ async function rig(e,scene) {
   }
   for (let i=0;i<12;i++) step(1/60);
   return {scene,step,moves:e.moves,play(i){ time=0; attack=!!i; }};
+}
+// The hand runs its own fight against nobody: it taps, shuts its eye, leaps on the spot and gets stuck.
+function hand(e,scene,actor,silent) {
+  const g = Object.assign(silent,{foes:[],breaks:[],told:{},push(){},jolt(){},scatter(){},walkLine:()=>false});
+  g.pos.set(1.3,0,2.6);
+  let attack = false;
+  function idle() { actor.reset(); actor.go('creep'); actor.high=1; }
+  function step(dt) {
+    actor.cool = actor.restT = 9;
+    if (attack && actor.state === 'creep' && actor.st > .8) { actor.tapOut(g); actor.seen=[0,0]; }
+    actor.update(dt,g);
+  }
+  idle();
+  for (let i=0;i<40;i++) step(1/60);
+  return {scene,step,moves:e.moves,play(i){ attack=!!i; idle(); for (let k=0;k<20;k++) step(1/60); }};
 }
 async function load(e) {
   const scene = new T.Scene();
