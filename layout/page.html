@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Blessed: Valley layout</title>
+<style>
+/*FONTS*/
+:root{--ink:#14171b;--pane:rgba(20,23,27,.86);--line:rgba(233,228,218,.24);--text:#ece7dc;--dim:#a9adb0;--hot:#ff9c4a}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;background:#2a3840;color:var(--text);font:500 17px/1.35 Grenze,Georgia,serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;touch-action:none;cursor:crosshair}
+#bar{position:fixed;top:max(12px,env(safe-area-inset-top));left:14px;right:14px;display:flex;gap:8px;align-items:center;pointer-events:none;flex-wrap:wrap}
+#bar>*{pointer-events:auto}#level{font-weight:700;font-size:22px;margin-right:auto;text-shadow:0 1px 6px #000;pointer-events:none}
+button{font:700 16px/1 Grenze,Georgia,serif;color:var(--text);background:var(--pane);border:1px solid var(--line);padding:11px 14px;min-height:42px;cursor:pointer}button:hover{border-color:var(--hot)}button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}button[aria-pressed=true]{border-color:var(--hot);color:#fff}
+#cap{position:fixed;left:50%;top:15%;transform:translateX(-50%);text-align:center;width:min(620px,86vw);opacity:0;pointer-events:none;text-shadow:0 0 12px #000,0 1px 3px #000}#cap b{display:block;font-size:34px;line-height:1.1}#cap span{font-size:19px}#cap.on{animation:cap 4.2s ease both}@keyframes cap{0%{opacity:0}10%,72%{opacity:1}100%{opacity:0}}
+#foot{position:fixed;left:14px;right:14px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;gap:14px;pointer-events:none;text-shadow:0 1px 4px #000,0 0 8px #000}#keys{color:var(--text);max-width:70ch;font-size:16px}#num{font-weight:700;white-space:pre;font-variant-numeric:tabular-nums}
+#fade{position:fixed;inset:0;background:#07080a;opacity:0;pointer-events:none}#b-r{display:none}
+#map{position:fixed;inset:0;background:var(--ink);display:grid;grid-template-rows:auto 1fr auto;z-index:5}#map header{display:flex;gap:8px;padding:12px 14px;align-items:center;flex-wrap:wrap}#tabs{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}#mb{min-height:0;position:relative;overflow:hidden}#mc{position:absolute;inset:0;cursor:pointer}
+#map label{display:flex;gap:7px;align-items:center;min-height:42px;cursor:pointer}#map input{accent-color:var(--hot);width:18px;height:18px}
+#leg{display:flex;flex-wrap:wrap;gap:4px 18px;padding:10px 14px max(12px,env(safe-area-inset-bottom));font-size:15px;color:var(--dim)}#leg i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1px solid #000}
+@media (pointer:coarse){#b-r{display:block;position:fixed;right:18px;bottom:84px;border-radius:50%;width:76px;height:76px}#keys{display:none}}@media (max-width:640px){#level{width:100%}#leg{font-size:13px}}@media (prefers-reduced-motion:reduce){#cap.on{animation-duration:4.2s;animation-timing-function:step-end}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Walk through the valley layout"></canvas>
+<div id="bar"><div id="level"></div><button id="b-m">Map</button><button id="b-o">See it all</button><button id="b-k" aria-pressed="true">Fight spots</button></div>
+<div id="cap" role="status"></div>
+<div id="foot"><div id="keys">WASD or hold the mouse to walk. Space rolls, the wheel zooms, M opens the map.</div><div id="num"></div></div>
+<button id="b-r">Roll</button><div id="fade"></div>
+<section id="map" hidden aria-label="Map"><header><div id="tabs"></div><label><input type="checkbox" id="t-n" checked>Names</label><label><input type="checkbox" id="t-m" checked>Signs</label><button id="mx">Close</button></header><div id="mb"><canvas id="mc" aria-label="Click a place to go there"></canvas></div>
+<div id="leg"><span>Click anywhere to go there.</span><span><i style="background:#efe9dc"></i>House you can enter</span><span><i style="background:#83878d"></i>Closed house</span><span><i style="background:#a99bff;border-radius:50%"></i>Way to another level</span><span><i style="background:#ff7a63;border-radius:50%"></i>Fight, brighter for a boss</span><span><i style="background:#e0ac4a"></i>Chest</span><span><i style="background:#c99bff"></i>Hidden chest</span><span><i style="background:#ff6a3d"></i>Seal</span><span><i style="background:#6fd3ff"></i>Key</span><span><i style="background:#7ee0a8;transform:rotate(45deg)"></i>Rest</span><span><i style="background:#ff8a3d;transform:rotate(45deg)"></i>Shortcut, still shut</span></div></section>
+<script>/*APP*/</script></body></html>
