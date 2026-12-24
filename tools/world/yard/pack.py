@@ -20,11 +20,12 @@ def data(y):
     lit,dim=['lit0','lit1','lit2','lit3'],['dim0','dim1','dim2','dim3'];line=lambda a,b,k,**o:dict(p=[P(*a),P(*b)],h=3.6,len=2.75,kinds=k,sag=.03,gap=0,air=.5,**o)
     linen=[line((-23.8,5.6),(-12.6,4.6),dim+lit[:2]+dim),line((-20.6,.2),(-10.4,.9),dim+lit[1:3]+dim[:2]),line((-25.0,-4.2),(-14.2,-5.0),dim+lit[:2]+dim[1:]),line((-20.6,-10.2),(-10.0,-9.2),dim+lit[1:]),line((-25.7,-5.7),(-25.7,.5),['dim0','dim2']),line((14.6,1.9),(20.2,.2),lit[:2]+['dim1','dim3'])]
     veil=dict(p=[P(-6.6,-10.6),P(12.4,-10.6)],h=9.2,L=8.9,big=True,bare_posts=True,kinds=['veil'],sag=0,rope=1.0,**{'as':1.6355})
-    L=[(u,GH+.5,-21.2,8,1.15) for u in(-9.5,-2,5.5)]+[(-8.,3.6,8.4,6,.9),(-6.5,3.6,14.4,6,.9),(-17.8,4.,20.4,6.5,.95),(-12.2,4.,20.4,6.5,.95),(-1.5,3,-12.6,9,.9),(7.5,3,-12.6,9,.9),(18.2,GH+2.4,-23.6,6,.8),(-28.8,2.6,-5.2,5,.8)]
+    L=[(u,GH+.5,-21.2,8,1.15) for u in(-9.5,-2,5.5)]+[*[(*lamp(k,h),q,i) for k,h,q,i in(('gate0',3.2,6,.9),('gate1',3.2,6,.9),('in0',3.7,6.5,.95),('in1',3.7,6.5,.95))],(-1.5,3,-12.6,9,.9),(7.5,3,-12.6,9,.9),(18.2,GH+2.4,-23.6,6,.8),(-28.8,2.6,-5.2,5,.8)]
     lights=[[*[round(q,2) for q in (P(u,v)[0],h,P(u,v)[1])],r,i] for u,h,v,r,i in L]
     F=lambda u,h,v,s,k,p,q:[P(u,v)[0],round(h,2),P(u,v)[1],s,k,round(abs(np.sin(u*7+v*3+p))%1,3),q,0];fx=[]
-    for u in(-9.5,-2,5.5):fx+=[F(u,GH+.35,-21.3,.42,1,0,1.),F(u+.3,GH+.32,-21.3,.34,1,1,1.05),F(u-.3,GH+.32,-21.3,.36,1,2,.95),F(u,GH+.6,-21,2.6,0,0,.34)]+[F(u+a,GH+1.9,-23.2+b,1.1,2,p,.5) for a,b,p in((0,0,0),(.8,.2,1.7),(-.8,-.1,3.1),(.3,-.4,4.4),(-.4,.4,5.6))]
-    fx+=[F(u,h,v,1.5,0,0,.36) for u,h,v in((-8.,3.85,8.4),(-6.5,3.85,14.4),(-17.8,4.35,20.45),(-12.2,4.35,20.45))]
+    for i,(x,b) in enumerate(FIRES):
+        u,v=spot(x,b,GH);fx+=[F(u,GH,v,.60,3,i,1.05),F(u,GH+.4,v,2.6,0,0,.34)];u=(-9.5,-2,5.5)[i];fx+=[F(u+a,GH+2.1,-23.2+b,1.1,2,p,.5) for a,b,p in((0,0,0),(.8,.2,1.7),(-.8,-.1,3.1),(.3,-.4,4.4),(-.4,.4,5.6))]
+    fx+=[F(u,h,v,1.5,0,0,.36) for u,h,v in(lamp('gate0',3.2),lamp('gate1',3.2),lamp('in0',3.7),lamp('in1',3.7))]
     zones=[['The Drying Yard','The town washes for its dead. Nobody collects.',*P(-15,14),9],['The Long Lines','If a sheet moves and there is no wind, it is not the wind.',*P(-17,-2),8],['The Kettles','Kept hot. No one remembers lighting them.',*P(-4,-19.5),10],['The Rinsing Pool','White goes in. The water keeps the rest.',*P(4,2),9],['Behind the Great Sheet','Too big for any bed in town.',*P(3,-13.6),4]]
     D=dict(grid=dict(x=GX,z=GX,s=GS),deep=4,zones=zones,hard=[],cols=[],lights=lights,fx=fx,shelf={},lab=dict(name='world',start=P3(-15,25.4),face=face(180),title=P3(-4,-3),feel=True,kinds=dict(x=GX,z=GX,s=GS),kstep=20,linen=linen,veil=veil,gate=dict(a=P(-7.75,8.95),b=P(-6.75,13.85),open=P(-3,10.6)),
         foes=[[*P(-16.5,-6.4),face(20)],[*P(-1,-19.4),face(-60)],[*P(-1.4,-13.6),face(0)],[*P(7.4,-13.8),face(0)]],hounds=[[*P(16.4,5.0),face(-90)]],wells=[[*P(-15,14),4]],views=[],
@@ -47,4 +48,4 @@ def tone(p,O,y):
     f=p.astype(np.float32);b,g,r=f[...,0],f[...,1],f[...,2];L=.114*b+.587*g+.299*r;warm=r-b;fire=np.clip((warm-62)/46,0,1)*np.clip((L-70)/50,0,1);k=cv2.resize(p,(W//8,H//8),interpolation=cv2.INTER_AREA).astype(np.float32);near=np.clip((cv2.GaussianBlur(np.clip(k[...,2]-k[...,0]-70,0,200),(0,0),9)-3)/22,0,1);near=cv2.resize(near,(W,H),interpolation=cv2.INTER_CUBIC)
     a=(1-np.maximum(fire,near*.75))[...,None];cold=np.stack([L*.98+b*.10,L*.90+g*.10,L*.66+r*.22],-1)*.92;return np.clip(f*(1-a*.72)+cold*a*.72,0,255).astype(np.uint8)
 if __name__=='__main__':
-    y=build();O,T,P=render(y);pic=tone(cv2.imread(sys.argv[1]),O,y) if len(sys.argv)>1 else np.clip(grey(y,O,T,P)*.62,0,255).astype(np.uint8);data(y);squares(y,O,T,P,pic)
+    y=build(True);O,T,P=render(y);pic=tone(cv2.imread(sys.argv[1]),O,y) if len(sys.argv)>1 else np.clip(grey(y,O,T,P)*.62,0,255).astype(np.uint8);data(y);squares(y,O,T,P,pic)

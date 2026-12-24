@@ -189,7 +189,7 @@ export function fxMaterial() {
       if(k>1.5&&k<2.5){float a=fract(uT*.13+aK.y);c.y+=a*5.5;c.x+=a*a*2.2+sin(a*9.+aK.y*20.)*.25;s*=.45+a*1.5;vK.w=a;}
       if(uMirror>.5)c.y=-c.y;
       vec4 v=viewMatrix*vec4(c,1.);vF=smoothstep(uFog.x,uFog.y*1.15,-v.z);v.xyz+=normalize(-v.xyz)*(k<.5?.5:.15);
-      vec2 q=position.xy*s;if(k>.5&&k<1.5){q.y=(position.y+.92)*s*aK.z;if(uMirror>.5)q.y=-q.y;}
+      vec2 q=position.xy*s;if(k>2.5)q=vec2(q.x,(position.y*.5+.5)*s*aK.z+position.x*s*.17);if(k>.5&&k<1.5){q.y=(position.y+.92)*s*aK.z;if(uMirror>.5)q.y=-q.y;}
       v.xy+=q;gl_Position=projectionMatrix*v;}`,
     fragmentShader: `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;in vec2 vQ;flat in vec4 vK;in float vF;uniform float uT;uniform vec3 uFogCol;${NOISE}
     void main(){oG=vec4(0.);float k=vK.x,s=vK.y*31.;
@@ -198,6 +198,9 @@ export function fxMaterial() {
       else if(k<1.5){vec2 p=vQ;float y=p.y*.5+.5;float n=fbm(vec2(p.x*1.6+s,y*2.2-uT*2.3+s)),n2=vn(vec2(p.x*4.6+s,y*5.-uT*4.6));
         p.x+=(n-.5)*1.5*y+(n2-.5)*.35*y;float w=pow(max(1.-y,0.),.75)*.62*smoothstep(-.03,.2,y)+.01;float d=abs(p.x)/w;float tear=fbm(vec2(p.x*5.+s*3.,y*3.2-uT*3.1));float body=1.-smoothstep(.35,1.,d+y*(n2*.7+n*.4)+max(tear-.42,0.)*2.6*smoothstep(.1,.6,y));if(body<.02||y>.985)discard;
         float heat=body*(1.15-y*.75);vec3 c=mix(vec3(.55,.12,.02),vec3(1.,.42,.07),smoothstep(.05,.4,heat));c=mix(c,vec3(1.3,.86,.34),smoothstep(.35,.75,heat));c=mix(c,vec3(1.15,.95,.58),smoothstep(.8,1.05,heat));float al=smoothstep(.02,.3,body);oC=vec4(c*al,al*.8);}
+      else if(k>2.5){ // a fire in a hole in the wall: a bed of coals from side to side, and tongues that rise from it
+        float x=vQ.x,y=vQ.y*.5+.5,side=smoothstep(1.,.82,abs(x)),n=fbm(vec2(x*2.6+s,y*1.5-uT*1.7)),n2=vn(vec2(x*7.+s+n*2.,y*3.2-uT*3.3)),top=(.42+.5*vn(vec2(x*3.1+s,uT*1.3)))*(1.-.35*x*x);float body=smoothstep(0.,.30,top-y+(n-.5)*.55+(n2-.5)*.22),coal=smoothstep(.26,.0,y)*(.7+.5*vn(vec2(x*9.+s,uT*.7)));float h=max(body*(1.05-y*.7),coal)*side*smoothstep(0.,.05,y);if(h<.03)discard;
+        vec3 c=mix(vec3(.50,.10,.02),vec3(1.,.42,.07),smoothstep(.08,.45,h));c=mix(c,vec3(1.25,.84,.34),smoothstep(.5,.95,h));float al=smoothstep(.03,.35,h)*.85;oC=vec4(c*al,al*.75);}
       else {float d=length(vQ)+(.5-fbm(vQ*2.1+s+uT*.12))*.75;if(d>.86)discard;float a=vK.w;float e=smoothstep(.86,.35,d);vec3 c=mix(vec3(.10,.125,.12),vec3(.30,.345,.33),smoothstep(-.5,.6,dot(vQ,vec2(-.5,.7))+(fbm(vQ*3.+s)-.5)*.9));float al=(1.-a)*smoothstep(0.,.12,a)*.5*vK.z;c=mix(c,uFogCol,vF*.7);oC=vec4(c*al*e,al*e);}
     }` });
 }

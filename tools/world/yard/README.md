@@ -4,5 +4,5 @@ The one place in the game now. The old town, the eight lands and the Drowned Cho
 2. Play it grey: `pack.py` without a picture. Only go on when it is good to walk and fight in.
 3. `paint.py whole abcd`: four paintings over the grey model, pick one. `paint.py full b`: the same at full size, tile by tile.
 4. `pack.py picture/full.webp`: the game's files (game/art). Cloth, lamps, monsters, gate, crows and names stand in `data()`.
-Because the painting is made over the model, walls, heights and hiding are exact. Never paint first and guess the ground afterwards.
+The painter follows the model, but not everywhere: `check.py` draws the outlines over the finished painting. Where they part, trace the paint into `build(True)` in yard.py, or the hero will stand on walls.
 The Lady and the Scythecrow fought in the Drowned Choir and have no arena at the moment (scene.js, `land.D.choir`).

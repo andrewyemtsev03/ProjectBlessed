@@ -31,8 +31,16 @@ class Yard:
 def ell(u,v,a,b,n=72,t0=0,t1=2*np.pi):return [(u+a*np.cos(t),v+b*np.sin(t)) for t in np.linspace(t0,t1,n)]
 A,G=1.2,3.4 # heights: the yard and the gallery; the bank of the pool is 0, its water a little lower
 PU,PV=4.,.4;PC=(PU,PV,11.6,8.6)
-def build():
-    y=Yard();f=y.floor
+def spot(x,y,h): # the plan place that is seen at sheet pixel x,y when it stands h high
+    U,V=(x-CX)/KU,(y+h*KH-CY)/KV;return (U*CR-V*SR,U*SR+V*CR)
+# The painter keeps to the model, but not everywhere. What he drew bigger or beside its place is traced from the finished picture (picture/full.webp),
+# in sheet pixels. build(True) is the yard AS PAINTED, which is what the game must use; build() is the grey model that was handed to him.
+# After a new painting: draw both over each other (check.py) and trace again.
+POST=dict(gate0=(3263,2637,2579),gate1=(3503,2824,2753),in0=(2810,3242,3153),in1=(3205,3171,3097)) # lamp posts: x, y of the middle of the top, y of the flame
+FIRES=[(2618,1319),(3095,1226),(3574,1135)] # the middle of the lower edge of each fire hole
+def lamp(k,h):x,t,f=POST[k];u,v=spot(x,t,h);return u,h+(t-f)/KH,v
+def build(painted=False):
+    y=Yard();f=y.floor;tr=lambda P,h,m='wall':y.block([spot(a,b,h) for a,b in P],h,m)
     # the yard: an arrival court in front, and the hanging lanes going up from it
     f([(-24.5,8),(-7,8),(-6.6,14),(-9,20),(-21,20),(-25,15.5)],A,'court')
     f([(-26,-17),(-9.,-17),(-9.,-13),(-8.4,-6),(-9.4,2),(-7,8.2),(-24.8,8.2),(-26,2)],A,'lane')
@@ -54,9 +62,10 @@ def build():
     w([(-22.6,-12.6),(-22.6,-24.6)],1.8,6.4);w([(-13.2,-17.2),(12,-17.2),(13.4,-16.2)],.55,G+.75)
     w([(13.8,-16.2),(13.8,-8.9)],.6,1.6);w([(21.7,-24.6),(21.7,-9)],.7,G+.9)
     w([(21.9,-9),(21.3,3),(17.8,9.4),(10.2,13.9),(3,14.5),(-2.6,13.2)],.65,.6)
-    for u,v in((-8.0,8.4),(-6.5,14.4)):y.block([(u-.55,v-.55),(u+.55,v-.55),(u+.55,v+.55),(u-.55,v+.55)],3.2,'wall') # posts of the gate at the short steps
-    for u in(-17.8,-12.2):y.block([(u-.65,19.8),(u+.65,19.8),(u+.65,21.1),(u-.65,21.1)],3.7,'wall') # and of the entrance
-    for u,v,h in((-8.0,8.4,3.2),(-6.5,14.4,3.2),(-17.8,20.45,3.7),(-12.2,20.45,3.7)):y.block([(u-.27,v-.27),(u+.27,v-.27),(u+.27,v+.27),(u-.27,v+.27)],h+1.25,'wall') # the lanterns on them
+    g0,g1=((-8.0,8.4),(-6.5,14.4)) if not painted else (lamp('gate0',3.2)[::2],lamp('gate1',3.2)[::2]);i0,i1=((-17.8,20.45),(-12.2,20.45)) if not painted else (lamp('in0',3.7)[::2],lamp('in1',3.7)[::2])
+    for u,v in(g0,g1):y.block([(u-.55,v-.55),(u+.55,v-.55),(u+.55,v+.55),(u-.55,v+.55)],3.2,'wall') # posts of the gate at the short steps
+    for u,v in(i0,i1):y.block([(u-.65,v-.65),(u+.65,v-.65),(u+.65,v+.65),(u-.65,v+.65)],3.7,'wall') # and of the entrance
+    for u,v,h in((*g0,3.2),(*g1,3.2),(*i0,3.7),(*i1,3.7)):w_=.42 if painted else .27;y.block([(u-w_,v-w_),(u+w_,v-w_),(u+w_,v+w_),(u-w_,v+w_)],h+(1.9 if painted else 1.25),'wall') # the lanterns on them
     f([(-17.2,23.6),(-12.8,23.6),(-12.4,27),(-17.6,27)],.2,'court');y.stairs([(-17.2,23.7),(-12.8,23.7),(-12.8,20.0),(-17.2,20.0)],.2,A,5);w([(-18.,27),(-17.6,21.4)],.6,1.2);w([(-12.,27),(-12.4,21.4)],.6,1.2);w([(-18,27.2),(-12,27.2)],.7,1.1)
     # the wash house behind the gallery, the drying tower that one sees from everywhere, and a lower wing on the left
     y.block([(-24,-30),(22,-30),(22,-24.8),(-24,-24.8)],8.2,'house');y.roof(-24.6,22.6,-33,-24.4,8.2,3.4)
@@ -65,14 +74,21 @@ def build():
     for u in(-16,-3.5):y.block([(u-1,-30.),(u+1,-30.),(u+1,-28.4),(u-1,-28.4)],14.,'wall')
     # the kettles: three big coppers on brick hearths along the back wall
     for u in(-9.5,-2.,5.5):
-        y.block([(u-2.2,-24.7),(u+2.2,-24.7),(u+2.2,-21.6),(u-2.2,-21.6)],G+.7,'wall');y.disc(u,-23.2,1.8,G+1.85,'vat',1.3);y.block([(u-.6,-21.7),(u+.6,-21.7),(u+.6,-21.4),(u-.6,-21.4)],G+.45,'fire')
-    for u in(-6.6,12.4):y.disc(u,-10.6,.42,7.4,'wood') # masts of the great sheet
+        y.block([(u-2.2,-24.7),(u+2.2,-24.7),(u+2.2,-21.6),(u-2.2,-21.6)],G+.7,'wall');y.disc(u,-23.2,1.95 if painted else 1.8,G+(2.1 if painted else 1.85),'vat',1.42 if painted else 1.3);y.block([(u-.6,-21.7),(u+.6,-21.7),(u+.6,-21.4),(u-.6,-21.4)],G+.45,'fire')
+    for u,x,b in((-6.6,3000,1968),(12.4,4205,1738)):y.disc(*((u,-10.6) if not painted else spot(x,b,0)),.52 if painted else .42,8.7 if painted else 7.4,'wood') # masts of the great sheet
     # things that make corners to fight around, never a maze
     y.disc(PU,PV+.4,1.5,.55,'wall',1.1);y.disc(PU,PV+.4,.55,3.2,'wall',.45) # the drain stone in the middle of the pool
     for u,v in((-3.6,4.4),(11,4.2)):y.block([(u-1.5,v-.55),(u+1.5,v-.55),(u+1.5,v+.55),(u-1.5,v+.55)],.55,'wall') # beating stones
     y.block([(17.8,-4.6),(20.6,-4.6),(20.6,-2.9),(17.8,-2.9)],1.1,'wood');y.block([(14.6,8),(17,6.6),(17.8,7.8),(15.4,9.3)],.9,'wood') # a table, a cart
-    y.disc(-21.8,12.2,1.1,A+1.0,'wood',1.1);y.block([(-22.8,16.4),(-21,18.2),(-20.2,17.4),(-22,15.6)],A+.7,'wood') # tub and bench in the court
+    
+    if painted:y.disc(*spot(2449,2984,A+1.1),1.27,A+1.1,'wood',1.15);tr([(2484,3147),(2642,3224),(2611,3268),(2439,3189)],A+.7,'wood')
+    else:y.disc(-21.8,12.2,1.1,A+1.0,'wood',1.1);y.block([(-22.8,16.4),(-21,18.2),(-20.2,17.4),(-22,15.6)],A+.7,'wood')
+    # tub and bench in the court
     y.block([(-30.6,-5.6),(-28,-5.6),(-28,-4.4),(-30.6,-4.4)],A+.8,'wood');y.block([(9.8,-24.4),(12.8,-24.4),(12.8,-22.8),(9.8,-22.8)],G+1.2,'wood')
+    if painted:
+        tr([(2405,1479),(2563,1449),(2950,1374),(3158,1330),(3400,1288),(3620,1246),(3620,1262),(2446,1529),(2432,1515)],G+.75) # the ledge of the gallery is far thicker towards the stairs
+        tr([(2466,1655),(2721,1608),(2750,1690),(2500,1758)],A);tr([(2800,1650),(3005,1610),(4089,1405),(4185,1428),(4172,1513),(4079,1489),(3826,1532),(3500,1574),(3289,1616),(3037,1665),(2870,1705)],0) # and its wall comes down further out
+        tr([(3568,2866),(3655,2850),(3658,2880),(3572,2900)],.6) # a low wall beside the steps
     return y
 COL={0:(38,30,22),1:(92,96,98),2:(84,90,92),3:(100,106,112),4:(92,66,34),5:(122,126,128),6:(116,120,124),7:(58,88,122),8:(66,110,176),9:(72,58,58),10:(104,108,108),11:(86,86,96),12:(40,150,255),13:(200,200,200),14:(100,100,100)}
 def render(y):
@@ -86,4 +102,4 @@ def grey(y,O,T,P):
 def pos(u,v,h=0):
     (u,v),=turn([(u,v)]);return CX+u*KU,CY+v*KV-h*KH
 if __name__=='__main__':
-    os.makedirs(OUT,exist_ok=True);y=build();O,T,P=render(y);np.savez(OUT+'geo.npz',h=y.h,m=y.m,w=y.w,g=y.g,O=O,T=T,P=P);g=grey(y,O,T,P);cv2.imwrite(OUT+'grey.png',g);cv2.imwrite(OUT+'grey_s.jpg',cv2.resize(g,(1536,1024),interpolation=cv2.INTER_AREA),[1,92])
+    os.makedirs(OUT,exist_ok=True);y=build('painted' in sys.argv);O,T,P=render(y);np.savez(OUT+'geo.npz',h=y.h,m=y.m,w=y.w,g=y.g,O=O,T=T,P=P);g=grey(y,O,T,P);cv2.imwrite(OUT+'grey.png',g);cv2.imwrite(OUT+'grey_s.jpg',cv2.resize(g,(1536,1024),interpolation=cv2.INTER_AREA),[1,92])
