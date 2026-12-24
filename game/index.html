@@ -96,7 +96,7 @@ body.glass :is(#c,#cap,#stick,#hud,#side,#pops,#lvl,#panel){visibility:hidden}
 <section id="title">
   <h1>Project<br>Blessed</h1>
   <button id="go" disabled>Loading</button>
-  <ul id="keys"><li><b>WASD</b> walk</li><li><b>Left click</b> strike</li><li><b>Space</b> roll</li><li><b>P</b> skill tree</li><li><b>Tab</b> map</li></ul>
+  <ul id="keys"><li><b>WASD</b> walk</li><li><b>Left click</b> strike</li><li><b>Space</b> roll</li><li><b>P</b> skill tree</li><li><b>Tab</b> map</li><li><b>Esc</b> menu</li></ul>
 </section>
 <div id="cap" role="status"><h2></h2><p></p></div>
 <div id="hud">
@@ -107,10 +107,22 @@ body.glass :is(#c,#cap,#stick,#hud,#side,#pops,#lvl,#panel){visibility:hidden}
   <div class="sk" id="s-dodge" data-act="dodge"><i><svg viewBox="0 0 50 50"><path d="M41 25A16 16 0 1 1 30 10l-2 6a10 10 0 1 0 6 9h-6l10-12 10 12z" fill="#cdb88d"/><path d="M4 44h30" stroke="#b5562f" stroke-width="3.4"/></svg><u></u></i><em>Space</em><em>Roll</em></div>
 </div>
 <div id="lvl" aria-live="polite"></div>
-<div id="side"><button id="b-items" aria-haspopup="dialog" aria-keyshortcuts="I">Items</button><button id="b-map">Map</button><button id="b-tree">Tree</button><button id="b-snd" aria-pressed="true">Sound on</button><button id="b-help" aria-expanded="false">Controls</button></div>
+<div id="side"><button id="b-items" aria-haspopup="dialog" aria-keyshortcuts="I">Items</button><button id="b-map">Map</button><button id="b-tree">Tree</button><button id="b-snd" aria-pressed="true">Sound on</button><button id="b-help" aria-haspopup="dialog" aria-keyshortcuts="Escape">Menu</button></div>
+<dialog id="armoury" aria-label="The Armoury"><iframe title="The Armoury" data-src="armoury.html"></iframe></dialog>
+<dialog id="bestiary" aria-label="The Bestiary"><iframe title="The Bestiary" data-src="bestiary.html"></iframe></dialog>
+<dialog id="pause" aria-labelledby="pause-title">
+  <div id="choices">
+    <h2 id="pause-title">Paused</h2>
+    <button id="continue" autofocus>Resume</button>
+    <button id="b-armoury">The Armoury</button>
+    <button id="b-bestiary">The Bestiary</button>
+    <button id="b-controls">Controls</button>
+    <small>Esc &nbsp; &middot; &nbsp; Resume</small>
+  </div>
 <div id="panel" hidden>
   <h2>Controls</h2>
-  <dl><dt>WASD, arrows</dt><dd>Walk</dd><dt>Left click, J</dt><dd>Strike. Click again to cut back the other way, or hold to keep swinging.</dd><dt>Right click, E</dt><dd>Use the equipped weapon's secondary attack when available. Bloodletter reclaims stored drops on a hit.</dd><dt>Space</dt><dd>Roll. Rolling slips through a bell ring.</dd><dt>Health</dt><dd>Stand at the saint’s oven to heal. Far from town, the Drinking Saint on the moor heals too.</dd><dt>Wheel</dt><dd>Zoom</dd><dt>I</dt><dd>Inspect weapons, equip a blade or firearm and see your relics.</dd><dt>P</dt><dd>Open the skill tree. Every level gives 3 points.</dd><dt>Tab</dt><dd>Open the map</dd><dt>M</dt><dd>Sound</dd></dl>
+  <button id="controls-back">Back to menu &middot; Esc</button>
+  <dl><dt>WASD, arrows</dt><dd>Walk</dd><dt>Left click, J</dt><dd>Strike. Click again to cut back the other way, or hold to keep swinging.</dd><dt>Right click, E</dt><dd>Use the equipped weapon's secondary attack when available. Bloodletter reclaims stored drops on a hit.</dd><dt>Space</dt><dd>Roll. Rolling slips through a bell ring.</dd><dt>Health</dt><dd>Stand at the saint’s oven to heal. Far from town, the Drinking Saint on the moor heals too.</dd><dt>Wheel</dt><dd>Zoom</dd><dt>Esc</dt><dd>Pause or go back one level.</dd><dt>I</dt><dd>Inspect weapons, equip a blade or firearm and see your relics.</dd><dt>P</dt><dd>Open the skill tree. Every level gives 3 points.</dd><dt>Tab</dt><dd>Open the map</dd><dt>M</dt><dd>Sound</dd></dl>
   <strong>Walk with</strong>
   <div class="r"><button id="m-keys" aria-pressed="true">Keys</button><button id="m-click" aria-pressed="false">Mouse click</button></div>
   <strong>Rain sound</strong>
@@ -118,6 +130,7 @@ body.glass :is(#c,#cap,#stick,#hud,#side,#pops,#lvl,#panel){visibility:hidden}
   <small>Rain by alex36917 and thunder by Digifish music (Freesound, CC BY, edited). Other sounds: Kenney, Versilian Community Sample Library, SFX Kit by Wyzowl. Tree icons by the artists of game-icons.net (CC BY 3.0)</small>
   <div class="r" style="margin:12px 0 0"><button id="b-new">Start again from level 1</button></div>
 </div>
+</dialog>
 <div id="stick" hidden><b></b></div>
 <div id="map" role="dialog" aria-modal="true" aria-labelledby="m-h" hidden><header><h2 id="m-h">The World</h2><p id="m-n"></p><button id="m-close">Close</button></header><canvas id="m-c" aria-label="Map of the places you have found"></canvas></div>
 <div id="tree" role="dialog" aria-modal="true" aria-labelledby="t-h" hidden>

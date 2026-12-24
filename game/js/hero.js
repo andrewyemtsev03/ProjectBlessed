@@ -6,8 +6,8 @@ import { bloodStyle } from './items/bloodletter.js';
 import { twoHandPose } from './items/eventide.js';
 import { fencePose } from './items/irisPose.js';
 import { brace } from './items/railPose.js';
-import { forge } from './items/forge.js';
-import { metal } from './items/metal.js';
+import { forge, loadBlades } from './items/forge.js';
+import { weaponMetal } from './items/metal.js';
 import { U } from './style.js';
 
 export const SIZE = 1.2;
@@ -27,7 +27,11 @@ let D = null; // loaded once, before the first hero is made
 export const bytes = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
 export const pic = async (url, n) => { const t = new THREE.Texture(await createImageBitmap(await (await fetch(url)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); t.flipY = false; t.premultiplyAlpha = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = n; t.needsUpdate = true; return t; };
 export async function loadHero(base = 'hero/') {
-  const names = ['body_c', 'body_n', 'sleeve_c', 'sleeve_n', 'sword_c', 'sword_n']; const [j, ...t] = await Promise.all([fetch(base + 'hero.json').then(r => r.json()), ...names.map(n => pic(base + n + '.webp', 4))]);
+  const names = ['body_c', 'body_n', 'sleeve_c', 'sleeve_n', 'sword_c', 'sword_n'];
+  const [j, , ...t] = await Promise.all([
+    fetch(base + 'hero.json').then(r => r.json()), loadBlades(base),
+    ...names.map(n => pic(base + n + '.webp', 4))
+  ]);
   const tex = Object.fromEntries(names.map((n, i) => [n, t[i]])), geo = {};
   for (const [k, g] of Object.entries(j.G)) { const b = new THREE.BufferGeometry(), at = (n, T, s, z) => b.setAttribute(n, new THREE.BufferAttribute(new T(bytes(s)), z, T !== Float32Array)); at('position', Int16Array, g.p, 4); at('normal', Int8Array, g.nm, 4); at('uv', Uint16Array, g.uv, 2); if (g.j) { b.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(bytes(g.j)), 4)); at('skinWeight', Uint8Array, g.w, 4); } if (g.cu) { at('aCu', Float32Array, g.cu, 2); at('aCo', Int16Array, g.co, 4); at('aCn', Int8Array, g.cn, 4); } b.setIndex(new THREE.BufferAttribute(g.n < 65536 ? new Uint16Array(bytes(g.i)) : new Uint32Array(bytes(g.i)), 1)); geo[k] = b; }
   const clips = {}, nb = j.bones.length, hip = j.bones[0].w; for (const [k, c] of Object.entries(j.clips)) { const q = new Int16Array(bytes(c.q)), h = new Float32Array(bytes(c.h)), Q = new Float32Array(q.length); for (let i = 0; i < q.length; i++) Q[i] = q[i] / 32767;
@@ -124,8 +128,9 @@ export class Hero {
     m.position.set(this.gun ? -.18 : 0, old ? -1.67 : this.gun ? .10 : 0, 0);
     this.outline.matrix.makeTranslation(m.position);
     this.outline.matrixWorldNeedsUpdate = true;
-    m.material = m.userData.a = old ? this.original : (this.forged ||= metal(false, null, this.hit));
-    if (!old) this.forged.uniforms.finish.value = this.gun ? 2 : weapon.origin === 'ink' ? 1 : 0;
+    m.material = m.userData.a = old ? this.original :
+      (this.weaponMetal ||= weaponMetal(false, this.hit))(m.geometry);
+    if (!old) m.material.uniforms.finish.value = this.gun ? 2 : weapon.origin === 'ink' ? 1 : 0;
     this.ribbon.m.material.uniforms.uTrail.value.set(...weapon.trail);
   }
   // Bring the right elbow up, then align the grip and barrel to the firing direction.
