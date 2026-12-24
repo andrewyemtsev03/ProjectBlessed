@@ -1,0 +1,33 @@
+# the look, second round: one finished screen per land, in the town's own richness: a crafted floor and one reason for light
+import sys,os;sys.path.insert(0,'/home/claude/project-blessed/tools/world/open');os.chdir('/home/claude/project-blessed/tools/world/open')
+import cv2,numpy as np,place as p,shutil
+from concurrent.futures import ThreadPoolExecutor
+D='/home/claude/work/lab/two'
+def refs():
+    S=np.load('/home/claude/work/open/final.npy',mmap_mode='r')
+    for n,x,y in(('ref_town',8400,6000),('ref_choir',2150,6900)):cv2.imwrite(f'{D}/{n}.png',np.array(S[y:y+1024,x:x+1536]))
+CAM='''The picture is one SCREEN of an isometric action game at night in the rain: a FIXED orthographic camera looks down at 45 degrees; no horizon, no sky, no perspective, far things are as big as near ones. A grown person would be 85 pixels tall, a door 110. Nobody is in the picture.'''
+LOOK='''The two attached images are finished screens of the same game. Match them exactly in: darkness, deep blacks, wet shine, how fine the pen lines are, how colour glows out of the dark, how the floor is a DESIGNED thing made by craftsmen. It must look as if the same artist painted this place on the same night: grim occult pulp-comic noir, inked and painted by hand. Do not copy their objects.
+Light: the night is almost black and cold blue-grey; the only light comes from {light}. Its reflection lies in long broken strokes on the wet ground. Away from it things sink into black. Strong contrast, few colours.
+Floor: {floor} The floor is readable and beautiful as a pattern, but it is flat and empty enough to fight on: at least two thirds of the picture is open floor without anything standing on it.
+{what}
+Forbidden: even all-over texture, random pebbles and tufts, clutter, candles, modern things, people, animals, text, border, vignette, airbrushed or foggy grey surfaces, cartoon outlines.'''
+L={
+'water':('THE LONG WATER: the river on which the dead arrive. Dozens of long flat black boats lie moored side by side, gunwale to gunwale, so close that they make a broad wooden street over black water; planks lead from one to the next.','iron ship lanterns hung low on poles at a few bows, orange, mirrored in the black water between the hulls','the flat decks themselves: long wet boards, each boat laid in another direction or another wood, tarred seams, iron nail heads in rows, numbers burned into the bow boards as notches.'),
+'clay':('THE CLAY PITS: urns are made here by the thousand. One long low brick kiln at the upper right with its fire mouths open. Hundreds of fired urns stand in strict rows along the left edge. A round pit of wet ochre clay at the lower right.','the open fire mouths of the kiln: a hard orange glow that lies low across the floor','a wide drying floor laid from broken urn shards and fired tiles in fans and rings, dark brick red, black and dull ochre, wet.'),
+'ash':('THE ASH MEADOWS: where the poor are burned. One huge round burning place, flat, black, still glowing in cracks, at the upper left. One long black iron rack at the right edge.','the embers in the cracks of the burning place, deep red orange','deep grey ash that has been RAKED by hand into long perfect parallel curves, like combed hair, rings running round the burning place and round a few black stones, never crossing. Clean and quiet.'),
+'salt':('THE SALT PANS: salt for the dead. Shallow square and crooked basins between low black plank edges. One heap of salt under a black tarpaulin at the upper right.','the moon behind the clouds: a cold white blue shine on salt and brine; and one single orange lantern on a post far left','a dried pan of white salt broken into large flat plates with dark cracks, each plate slightly raised at its rim; beside it black brine as smooth as glass that mirrors the sky.'),
+'wood':('THE COFFIN WOOD: coffins are made here. Straight black pine trunks in a planted row at the upper left. A few unfinished plain coffins lie in a row at the right edge. One broad stump.','two iron fire baskets in which offcuts burn, one upper right, one lower left','a working floor of halved logs and boards laid flat into the earth, in fans and lanes, worn by feet, sawdust in the joints, rust brown needles blown into the corners, wet.'),
+'quarry':('THE HEADSTONE QUARRY: headstones for the whole kingdom are cut here out of the hill. At the top edge a straight cut wall of pale stone with a wooden ramp. A row of finished blank headstones at the left.','torches in iron rings on the cut wall at the top, and wet sheen','the quarry floor itself, sawn flat: huge slabs marked by saw kerfs into a grid of headstone shapes, some already lifted out and leaving shallow headstone shaped holes with black water, pale grey stone going to blue black in the dark.'),
+'shroud':('THE SHROUD FIELDS: burial linen is washed and dried here. Long lines of pale wet linen hang on ropes between masts along the top edge, transparent where light comes from behind. A stone trough with running water at the left.','lanterns hanging behind the hanging sheets, so that the cloth itself glows warm like lampshades, all else is dark blue','a washing floor of big dark river slabs with shallow gutters cut in branching lines, thin milky water running in them; long strips of linen lie spread flat over parts of it like pale paths.'),
+'vigil':('THE RED VIGIL: dead giants in iron armour lie in blood-red grass and are sawn up for coffin nails. At the upper right lies one gigantic iron gauntlet, larger than a house, with worn engraving. Beds of tall blood-red grass at the left and the bottom left corner.','a small forge fire burning inside the hollow gauntlet, shining out between the iron fingers','trampled earth, black and wet, into which rusty iron plates cut out of the armour are laid as a broad floor, riveted, engraved, uneven, with red grass growing in the joints.'),
+}
+def q(n):w,l,f=L[n];return 'Use your built-in image generation tool to make exactly one image, landscape 1536x1024. Do not write code or draw with scripts.\n'+CAM+'\n'+LOOK.format(what=w,light=l,floor=f)+'\nWhen done, copy the resulting PNG to ./painted.png and print its pixel size.\n'
+def one(k):
+    n,v=k;d=f'{D}/{n}_{v}';os.makedirs(d,exist_ok=True)
+    if os.path.exists(d+'/painted.png'):return k,True
+    for r in('ref_town','ref_choir'):shutil.copy(f'{D}/{r}.png',d+'/'+r+'.png')
+    return k,p.codex(d,q(n),['ref_town.png','ref_choir.png'])
+if __name__=='__main__':
+    refs();J=[(n,v) for v in sys.argv[1].split(',') for n in(sys.argv[2:] or L)]
+    with ThreadPoolExecutor(8) as e:print([k for k,ok in e.map(one,J) if not ok])

@@ -118,7 +118,7 @@ export class Bellwraith {
   update(dt, g) {
     this.t += dt; this.st += dt; const d = this.dist(g), away = Math.abs(g.pos.y - this.y) > 1.3 || g.fallen, to = Math.atan2(g.pos.x - this.x, g.pos.z - this.z), fury = this.hp < this.max * .5; this.cool = Math.max(0, this.cool - dt); if (this.pcool > 0 && (this.pcool -= dt) <= 0) this.poise = 0; this.firm = Math.max(0, (this.firm || 0) - dt); let vx = 0, vz = 0, want = 0, look = null;
     const S = this.state, walkTo = (x, z, sp) => { this.pt -= dt; if (this.pt <= 0 || !this.path) { this.pt = .35 + Math.random() * .2; this.path = g.walkLine(this.x, this.z, x, z) ? [[x, z]] : g.findPath(x, z, this.x, this.z) || [[x, z]]; } while (this.path.length > 1 && Math.hypot(this.path[0][0] - this.x, this.path[0][1] - this.z) < .3) this.path.shift(); const [tx, tz] = this.path[0], a = Math.atan2(tx - this.x, tz - this.z), al = Math.max(0, Math.cos(turn(a, this.face))); look = a; want = sp; vx = Math.sin(this.face) * sp * al; vz = Math.cos(this.face) * sp * al; };
-    if (S === 'sleep') { if (!away && d < SEE) { this.go('alert'); this.meet(g); } }
+    if (S === 'sleep') { if (!away && d < SEE * (g.cover || 1)) { this.go('alert'); this.meet(g); } }
     else if (S === 'alert') { look = to; if (this.st > .95) this.go('chase'); }
     else if (S === 'chase') {
       if (g.fallen || d > LOSE) this.go('home'); else if (!away && d < (fury ? 3.3 : 2.9) && this.cool <= 0 && (d < 2.4 || g.walkLine(this.x, this.z, g.pos.x, g.pos.z))) { this.go('wind'); this.tolls = fury ? FURY : TOLL; this.ti = 0; g.snd.raise(this.tolls[0].wind, 0, [this.x, this.z], 1, this); }

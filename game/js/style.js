@@ -14,7 +14,7 @@ export const PAL = {
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blank.needsUpdate = true;
 export const U = {
-  uTex: { value: null }, uNrm: { value: null }, uWarmFog: { value: 1 }, uLmK: { value: 1 }, uPud: { value: 0 }, uT: { value: 0 }, uMoon: { value: v3(-.5, .88, .52).normalize() }, uMoonCol: { value: new THREE.Color(.62, .78, .74) }, uAmb: { value: new THREE.Color(.10, .128, .126) }, uFlash: { value: 0 },
+  uTex: { value: null }, uNrm: { value: null }, uWarmFog: { value: 1 }, uLmK: { value: 1 }, uPud: { value: 0 }, uT: { value: 0 }, uHero: { value: v3(0, -99, 0) }, uKey: { value: .5 }, uMoon: { value: v3(-.5, .88, .52).normalize() }, uMoonCol: { value: new THREE.Color(.62, .78, .74) }, uAmb: { value: new THREE.Color(.10, .128, .126) }, uFlash: { value: 0 },
   uShM: { value: new THREE.Matrix4() }, uSh: { value: null }, uShM2: { value: new THREE.Matrix4() }, uSh2: { value: null },
   uLM: { value: blank }, uLMo: { value: new THREE.Vector4(0, 0, 1, 1) },
   uDL: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, -99, 0, .01)) }, uDC: { value: [0, 1, 2, 3].map(() => v3(0, 0, 0)) },

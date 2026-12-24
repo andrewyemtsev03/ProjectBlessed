@@ -9,6 +9,7 @@ import { brace } from './items/railPose.js';
 import { forge } from './items/forge.js';
 import { metal } from './items/metal.js';
 import { U, DEEP } from './style.js';
+import { SHEET } from './world.js';
 
 export const SIZE = 1.2;
 // One attack, two directions. Times are seconds from the click; c holds the moments of the recorded swing they map to.
@@ -61,7 +62,7 @@ void main(){
 }`;
 export const FRAG = `
 precision highp float;precision highp sampler2DShadow;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;
-in vec3 vW,vN,vV;in vec2 vU;in float vG;uniform sampler2D tC,tN,uLM;uniform sampler2DShadow uSh2;uniform mat4 uShM2;uniform vec4 uLMo,uDL[4];uniform vec3 uDC[4],uMoon,uMoonCol,uAmb;uniform float uT,uFlash,uHit,uId,uMet;
+in vec3 vW,vN,vV;in vec2 vU;in float vG;uniform sampler2D tC,tN,uLM;uniform sampler2DShadow uSh2;uniform mat4 uShM2;uniform vec4 uLMo,uDL[4];uniform vec3 uDC[4],uMoon,uMoonCol,uAmb,uHero;uniform float uT,uFlash,uHit,uId,uMet,uKey;
 void main(){
   vec4 t=texture(tC,vU);vec3 nt=texture(tN,vU).rgb;vec3 G=normalize(vN);if(!gl_FrontFacing)G=-G;vec3 W=vW,V=normalize(vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
   vec3 a=dFdx(W),b=dFdy(W);vec2 c=dFdx(vU),d=dFdy(vU);vec3 bp=cross(b,G),ap=cross(G,a),T=bp*c.x+ap*d.x,B=bp*c.y+ap*d.y;float k=1./sqrt(max(max(dot(T,T),dot(B,B)),1e-14));vec2 nm=nt.xy*2.-1.;vec3 N=normalize(G+(T*nm.x-B*nm.y)*k*.9);
@@ -72,8 +73,10 @@ void main(){
   vec4 lm=texture(uLM,(W.xz+G.xz*.5-uLMo.xy)*uLMo.zw);vec3 wc=vec3(0.);
   if(lm.r>.003){vec3 q=vec3(lm.g/lm.r,lm.a/lm.r-W.y,lm.b/lm.r);vec3 L=normalize(q);float I=lm.r*smoothstep(7.5,.8,abs(q.y));I=I/(1.+I*.32)*(1.+.06*sin(uT*11.)+.05*sin(uT*17.3));float n=clamp(dot(N,L)*.92+.08,0.,1.);float x=I*n;wc=mix(vec3(1.,.42,.15),vec3(1.,.66,.34),smoothstep(.05,.75,x))*(x*1.25+smoothstep(.1,.6,x)*.3);sp+=vec3(1.,.62,.28)*pow(max(dot(N,normalize(L+V)),0.),gl)*I*(1.-ro*.7)*(.6+uMet);}
   for(int i=0;i<4;i++){if(uDL[i].w<=0.)continue;vec3 q=uDL[i].xyz-W;float e=max(0.,1.-length(q)/uDL[i].w);if(e>0.){e*=e;vec3 L=normalize(q);wc+=uDC[i]*e*(max(dot(N,L),0.)*1.3+.06);}}
+  // a figure must read at a glance: a soft key over the viewer's shoulder, and the lantern at the hero's belt for whoever comes near him
+  {float ky=max(dot(N,normalize(V+vec3(-.35,.75,.15))),0.);wc+=vec3(.92,.97,1.)*uKey*(.10+.62*ky*ky);vec3 q=uHero-W;float e=max(0.,1.-length(q*vec3(1.,.5,1.))/6.5);wc+=vec3(1.,.74,.44)*uKey*e*e*(.22+.55*max(dot(N,normalize(q+vec3(0.,.4,0.))),0.));}
   vec3 amb=uAmb*(.62+.38*N.y);vec3 col=al*(amb*1.25+cool+wc)*1.35;
-  float rim=pow(1.-max(dot(N,V),0.),3.)*smoothstep(-.2,.7,N.y);sp+=vec3(.20,.26,.27)*rim*(.5+uMet);
+  float rim=pow(1.-max(dot(N,V),0.),3.)*smoothstep(-.2,.7,N.y);sp+=vec3(.20,.26,.27)*rim*(.5+uMet)*(1.+uKey);
   // brushwork: deep blacks, light laid on in steps
   {float l=dot(col+sp*.6,vec3(.3,.55,.15)),h=dot(al,vec3(.33));float st=(floor(l*8.+(h-.3)*1.2+.35))/8.;col*=mix(1.,st/max(l,.02),.42);col*=mix(.42,1.,smoothstep(.012,.085,l));sp*=smoothstep(.05,.25,dot(sp,vec3(.4)));}
   col+=min(sp,vec3(.5));
@@ -86,7 +89,7 @@ export const depthOf = m => { const d = m.clone(); d.uniforms = m.uniforms; d.fr
 // a second copy of a figure that shows only where the picture hides it: comic hatching over roof and wall
 export function veil(scene, parts, skel, col, tall = 1) {
   const u = { m: { value: null }, m2: { value: null }, uO: { value: new THREE.Vector4() }, uF: { value: new THREE.Matrix4() }, uAt: { value: new THREE.Vector3() }, uCol: { value: new THREE.Vector3(...col) }, on: [] }; for (const p of [...parts]) { const a = p.userData.a, c = a.clone(); c.uniforms = { ...a.uniforms, m: u.m, m2: u.m2, uO: u.uO, uF: u.uF, uAt: u.uAt, uCol: u.uCol }; c.vertexShader = a.vertexShader.replace('void main()', `uniform sampler2D m,m2;uniform vec4 uO;uniform mat4 uF;uniform vec3 uAt;flat out float vH;
-      float hid(vec3 p){vec4 c=uF*vec4(p,1.);vec2 q=vec2((c.x*.5+.5)*19456.,(.5-c.y*.5)*12672.),u=q-uO.xy*1024.;bool A=u.y>=0.&&u.y<1024.;if(!A)u=q-uO.zw*1024.;ivec2 k=ivec2(int(u.x)+16,1039-int(u.y));vec3 a=floor((A?texelFetch(m,k,0):texelFetch(m2,k,0)).rgb*255.+.5);float h=(a.r*256.+a.g)/64.-${DEEP.v.toFixed(1)};return a.b>50.&&(h-p.y)>.25?1.:0.;}
+      float hid(vec3 p){vec4 c=uF*vec4(p,1.);vec2 q=vec2((c.x*.5+.5)*${SHEET.PW}.,(.5-c.y*.5)*${SHEET.PH}.),u=q-uO.xy*1024.;bool A=u.y>=0.&&u.y<1024.;if(!A)u=q-uO.zw*1024.;ivec2 k=ivec2(int(u.x)+16,1039-int(u.y));vec3 a=floor((A?texelFetch(m,k,0):texelFetch(m2,k,0)).rgb*255.+.5);float h=(a.r*256.+a.g)/64.-${DEEP.v.toFixed(1)};return a.b>50.&&(h-p.y)>.25?1.:0.;}
       void body();void main(){body();vH=hid(uAt+vec3(0.,${(1.95 * tall).toFixed(2)},0.))*.4+hid(uAt+vec3(0.,${(1.3 * tall).toFixed(2)},0.))*.4+hid(uAt+vec3(0.,.7,0.))*.2;}
       void body()`); c.fragmentShader = `precision highp float;layout(location=0) out vec4 oC;layout(location=1) out vec4 oG;flat in float vH;uniform vec3 uCol;void main(){float k=smoothstep(.2,.4,vH);if(k<=0.)discard;float l=step(.5,fract((gl_FragCoord.x+gl_FragCoord.y)*.14));oC=vec4(uCol*mix(.2,1.,l)*k,1.);oG=vec4(0.);}`; c.depthFunc = THREE.GreaterDepth; c.depthWrite = false; c.transparent = true; c.blending = THREE.CustomBlending; c.blendEquation = THREE.MaxEquation; c.blendSrc = c.blendDst = THREE.OneFactor;
     let q; if (p.isSkinnedMesh) { q = new THREE.SkinnedMesh(p.geometry, c); q.bindMode = 'detached'; q.bind(skel, new THREE.Matrix4()); scene.add(q); } else { q = new THREE.Mesh(p.geometry, c); q.position.copy(p.position); q.quaternion.copy(p.quaternion); q.scale.copy(p.scale); q.matrixAutoUpdate = p.matrixAutoUpdate; if (!p.matrixAutoUpdate) q.matrix = p.matrix; p.parent.add(q); } q.frustumCulled = false; q.renderOrder = -5; u.on.push(q); }
