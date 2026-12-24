@@ -1,7 +1,7 @@
 # pack.py: one test fight (see FIGHTS in js/scene.js) as a single HTML file that plays from a double click, without a server.
 # Run from the repository root (needs ffmpeg and esbuild): python3 tools/fight/pack.py crow Play-Scythecrow.html [path of esbuild]
 # Only the land around the arena is inside; further out you see the coarse painting. The skill tree is left out.
-import base64, json, os, re, subprocess, sys, tempfile, concurrent.futures as cf
+import base64, json, os, re, shutil, subprocess, sys, tempfile, concurrent.futures as cf
 name, out, esb = sys.argv[1], sys.argv[2], (sys.argv + ['esbuild'])[3]; G = 'game/'; read = lambda f: open(G + f, 'rb').read()
 OWN = {'crow': ('crow/', 'crow'), 'wheel': ('wheel/', 'w')}[name]; SQUARES = '0_3 0_4 1_2 1_3 1_4 2_2 2_3 2_4 3_2 3_3 4_2 4_3 5_2 5_3'.split() # files of art/w round the Drowned Choir
 files = {}
@@ -20,7 +20,10 @@ other = re.compile(r'^(w[abc](bed|stud|crash|thud|strain|hit|dig))$' if name != 
 S = ['rain.mp3', 'square.wav'] + [f'{k}{i}.{e}' for k, n in L.items() for i in range(n) for e in ('mp3', 'wav') if os.path.exists(f'{G}snd/{k}{i}.{e}')]
 def flac(f): return f, read('snd/' + f) if f.endswith('mp3') else subprocess.run(['ffmpeg', '-v', 'error', '-i', G + 'snd/' + f, '-c:a', 'flac', '-compression_level', '8', '-f', 'flac', '-'], capture_output=True, check=True).stdout
 with cf.ThreadPoolExecutor(4) as ex: files.update({'snd/' + f: b for f, b in ex.map(flac, S)})
-with tempfile.TemporaryDirectory() as t: subprocess.run([esb, G + 'js/scene.js', '--bundle', '--format=iife', '--minify', '--target=es2022', '--alias:three=./game/lib/three.module.min.js', '--outfile=' + t + '/a.js', '--log-level=error'], check=True); js = open(t + '/a.js', encoding='utf8').read().replace('</script', '<\\/script')
+with tempfile.TemporaryDirectory() as t:
+    # over land that is not in the file, the coarse painting stays visible
+    shutil.copytree(G + 'js', t + '/js'); w = open(t + '/js/world.js', encoding='utf8').read(); a = 'if (!this.has.has(k)) continue; const c'; assert w.count(a) == 1; open(t + '/js/world.js', 'w', encoding='utf8').write(w.replace(a, 'if (!this.has.has(k)) { if (see(i * SQ, j * SQ, SQ, SQ)) miss = true; continue; } const c'))
+    subprocess.run([esb, t + '/js/scene.js', '--bundle', '--format=iife', '--minify', '--target=es2022', '--alias:three=' + os.path.abspath(G + 'lib/three.module.min.js'), '--outfile=' + t + '/a.js', '--log-level=error'], check=True); js = open(t + '/a.js', encoding='utf8').read().replace('</script', '<\\/script')
 h = read('index.html').decode(); css = lambda f: '<style>' + read(f).decode() + '</style>'
 def once(a, b):
     global h
