@@ -1,3 +1,4 @@
+import { fitting } from './fitting.js';
 import * as THREE from 'three';
 import { weapons, relics, stacks } from './equipment.js';
 import { study } from './designs.js';
@@ -52,37 +53,51 @@ function display(canvas, original, texture) {
 export function cabinet(game, input, resume, save) {
   const box = document.createElement('dialog');
   box.id = 'cabinet'; box.setAttribute('aria-labelledby','arm-title');
-  box.innerHTML = `<div class="arm-wrap">
-    <header><h2 id="arm-title">The Reliquary</h2><button id="arm-close">Close</button></header>
+
+  box.innerHTML = `
+    <header><h2 id="arm-title">Inventory</h2><span id="arm-level"></span>
+      <button id="arm-close" aria-label="Close inventory">Esc &nbsp; ×</button></header>
     <div class="arm-layout">
-      <nav aria-label="Equipment"><h3>Dark fantasy</h3><div id="arm-town"></div>
-        <h3>Japanese</h3><div id="arm-ink"></div><h3>Retro</h3><div id="arm-retro"></div>
-        <h3>Art Nouveau</h3><div id="arm-nouveau"></div>
-        <h3>Cosmic</h3><div id="arm-cosmic"></div>
-        <h3>Relics</h3><div id="arm-relics"></div></nav>
       <section class="arm-stage">
-        <div class="arm-view">
-          <svg viewBox="-200 -200 400 400" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".7">
-            <circle r="184"/><circle r="180"/><circle r="170" stroke-width="6" stroke-dasharray="1 7.9"/><circle r="159"/>
-            <circle r="121"/><circle r="117"/><circle r="68"/>
-            ${Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30})"><path d="M0 -194L-6 -178L0 -161L6 -178Z M0 -159Q-49 -105 0 -68Q49 -105 0 -159 M0 -116L-32 -68L0 0L32 -68Z"/><circle cy="-133" r="5"/></g>`).join('')}
-          </svg>
-          <canvas id="arm-art" tabindex="0" aria-label="Turn item with arrow keys or drag"></canvas>
+        <div id="arm-orbit"></div>
+        <canvas id="arm-hero" tabindex="0" aria-label="Rotate character with arrow keys or drag"></canvas>
+        <canvas id="arm-art" hidden tabindex="0" aria-label="Rotate item with arrow keys or drag"></canvas>
+        <div class="arm-switch">
+          <button id="arm-fit">Character</button><button id="arm-inspect">Inspect item</button>
         </div>
-        <div class="arm-hint">Drag to turn</div>
+        <div class="arm-tip">↔ &nbsp; Drag to rotate</div>
       </section>
-      <article aria-live="polite">
-        <h3 id="arm-kind"></h3><h2 id="arm-name"></h2><p id="arm-lore"></p>
-        <ul id="arm-effects"></ul><button id="arm-equip"></button><p id="arm-state"></p>
-      </article>
-    </div></div>`;
+      <section class="arm-bag">
+        <div class="arm-label">Equipped</div>
+        <div id="arm-worn"><button id="arm-current"></button><div id="arm-relics"></div></div>
+        <div class="arm-label">Weapons <span id="arm-count"></span></div>
+        <nav id="arm-grid" aria-label="Weapons"></nav>
+        <article aria-live="polite">
+          <h3 id="arm-kind"></h3><h2 id="arm-name"></h2>
+          <ul id="arm-effects"></ul><p id="arm-lore"></p>
+          <button id="arm-equip"></button><p id="arm-state"></p>
+        </article>
+      </section>
+    </div>`;
   document.body.append(box);
   const all = {...weapons,...relics}, buttons = {};
   const original = game.hero.originalBlade, texture = game.hero.original.uniforms.tC.value;
-  let show, selected;
+  let show, selected, dress, inspect=false;
+  function view(item) {
+    inspect=item;
+    $('arm-hero').hidden=item;
+    $('arm-art').hidden=!item;
+    $('arm-inspect').setAttribute('aria-pressed',item);
+    $('arm-fit').setAttribute('aria-pressed',!item);
+    if(item) show(selected);
+    else dress(selected);
+  }
+  $('arm-inspect').onclick=()=>view(true);
+  $('arm-fit').onclick=()=>view(false);
+  $('arm-current').onclick=()=>{inspect=false;select(game.gear.primary);};
   function select(id) {
     const spec = all[id], relic = relics[id], n = relic ? stacks(game.level,id) : 0;
-    selected = id;
+    const previous=selected; selected = id;
     box.style.setProperty('--accent',spec.color);
     $('arm-kind').textContent = spec.kind;
     $('arm-name').textContent = spec.name;
@@ -110,10 +125,16 @@ export function cabinet(game, input, resume, save) {
       spec.shot ? (document.body.classList.contains('touch') ? 'Tap Fire to aim at the nearest target.' :
         spec.shot.pierce ? 'Aim with the mouse. Fire with left click or J. The sight turns gold when a target is in line.' :
         'Aim with the mouse. Left click or J to fire.') : '';
-    show(id);
+    const worn = game.gear.primary;
+    $('arm-current').replaceChildren(buttons[worn].firstChild.cloneNode(),weapons[worn].name);
+    $('arm-level').textContent='Level '+game.level;
+    $('arm-fit').disabled=!!relic;
+    view(!!relic || (inspect && !relics[previous]));
   }
   function build() {
     const canvas = $('arm-art');
+    dress = fitting($('arm-hero'));
+    $('arm-count').textContent=Object.keys(weapons).length;
     show = display(canvas,original,texture);
     for (const [id,spec] of Object.entries(all)) {
       const b = buttons[id] = document.createElement('button');
@@ -122,7 +143,7 @@ export function cabinet(game, input, resume, save) {
       const img = document.createElement('img'); img.alt = ''; img.src = canvas.toDataURL();
       const label = document.createElement('span'); label.textContent = spec.name;
       b.append(img,label,document.createElement('small'));
-      $('arm-'+(spec.origin || 'relics')).append(b);
+      $(relics[id]?'arm-relics':'arm-grid').append(b);
     }
   }
   $('arm-equip').onclick = () => {
@@ -142,7 +163,7 @@ export function cabinet(game, input, resume, save) {
     input.live = false; input.drop(); game.paused = true; game.snd.book(); box.showModal();
     try {
       if (!show) build();
-      select(game.gear.primary); buttons[selected].focus({preventScroll:true});
+      inspect=false; select(game.gear.primary); buttons[selected].focus({preventScroll:true});
     } catch (error) { box.close(); throw error; }
   };
 }
