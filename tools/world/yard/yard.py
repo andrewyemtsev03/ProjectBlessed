@@ -57,7 +57,7 @@ def build(painted=False):
     # walls. Whatever stands in front is low, whatever stands behind is high
     w=y.wall
     w([(-26.4,-13),(-26.4,-6.3)],.8,4.6);w([(-31.4,-6.4),(-26.4,-6.4)],.8,4.6);w([(-31.4,-6.4),(-31.4,1.2)],.8,3.6);w([(-31.4,1.2),(-26.4,1.2)],.8,2.1);w([(-26.4,1.2),(-25.2,8)],.8,2.9);w([(-25.2,8),(-25.6,15.6)],.8,2.4)
-    w([(-25.6,15.6),(-21.4,20.4),(-17.8,20.4)],.8,2.0);w([(-12.2,20.4),(-8.8,20.4),(-6.3,14.2)],.8,2.0)
+    w([(-25.6,15.6),(-21.4,20.4),(-18.7 if painted else -17.8,20.4)],.8,2.0);w([(-12.2,20.4),(-8.8,20.4),(-6.3,14.2)],.8,2.0)
     w([(-8.8,-17),(-8.8,-13),(-8.1,-6),(-9.1,2),(-7.2,7.6)],.7,2.1) # the parapet between the lanes and the pool: you see over it from the start
     w([(-22.6,-12.6),(-22.6,-24.6)],1.8,6.4);w([(-13.2,-17.2),(12,-17.2),(13.4,-16.2)],.55,G+.75)
     w([(13.8,-16.2),(13.8,-8.9)],.6,1.6);w([(21.7,-24.6),(21.7,-9)],.7,G+.9)
@@ -86,10 +86,16 @@ def build(painted=False):
     # tub and bench in the court
     y.block([(-30.6,-5.6),(-28,-5.6),(-28,-4.4),(-30.6,-4.4)],A+.8,'wood');y.block([(9.8,-24.4),(12.8,-24.4),(12.8,-22.8),(9.8,-22.8)],G+1.2,'wood')
     if painted:
-        tr([(2405,1479),(2563,1449),(2950,1374),(3158,1330),(3400,1288),(3620,1246),(3620,1262),(2446,1529),(2432,1515)],G+.75) # the ledge of the gallery is far thicker towards the stairs
+        tr([(2405,1479),(2563,1449),(2950,1374),(3158,1330),(3400,1286),(3620,1248),(3720,1233),(3830,1210),(3950,1192),(4070,1171),(4198,1202),(4203,1245),(4172,1238),(4063,1210),(3620,1292),(2446,1529),(2432,1515)],G+.75) # the ledge of the gallery is far thicker towards the stairs
         tr([(2466,1655),(2721,1608),(2750,1690),(2500,1758)],A);tr([(2800,1650),(3005,1610),(4089,1405),(4185,1428),(4172,1513),(4079,1489),(3826,1532),(3500,1574),(3289,1616),(3037,1665),(2870,1705)],0) # and its wall comes down further out
         tr([(3568,2866),(3655,2850),(3658,2880),(3572,2900)],.6) # a low wall beside the steps
     return y
+def tidy(y,O):
+    # what a person would never do is not allowed either. One: step over the open side of a stair, or off anything higher than a knee.
+    k=np.ones((13,19),np.uint8);far=np.float32(9);a=np.where(y.w>0,y.g,-far);b=np.where(y.w>0,y.g,far);jump=(cv2.dilate(a,k)-cv2.erode(b,k)>.45)&(y.w>0);y.w[jump]=0
+    # Two: stand so close behind a low wall that it covers the feet. From above that reads as standing ON the wall. Behind tall things he may go, there he shows as an outline
+    r,c=np.where(y.w>0);h=y.g[r,c];py=np.round(r+CY+TOPV*KV-h*KH).astype(int);ok=(py>=0)&(py<H-1);r,c,h,py=r[ok],c[ok],h[ok],py[ok];ob=(y.w.ravel()[O]==0)&(y.m.ravel()[O]!=0)&(~jump.ravel()[O]);top=np.where(ob,y.h.ravel()[O],-9).astype(np.float32)
+    e=np.zeros((27,9),np.uint8);e[13:,:]=1;top=cv2.dilate(top,e);t=top[py,c];q=(t>h+.15)&(t<h+1.5);y.w[r[q],c[q]]=0
 COL={0:(38,30,22),1:(92,96,98),2:(84,90,92),3:(100,106,112),4:(92,66,34),5:(122,126,128),6:(116,120,124),7:(58,88,122),8:(66,110,176),9:(72,58,58),10:(104,108,108),11:(86,86,96),12:(40,150,255),13:(200,200,200),14:(100,100,100)}
 def render(y):
     L=ctypes.CDLL('/tmp/scan.so');O=np.full((H,W),0,np.int32);T=np.zeros((H,W),np.uint8);P=np.full((H,W),-1.6,np.float32);h=np.ascontiguousarray(y.h);f=ctypes.POINTER(ctypes.c_float)

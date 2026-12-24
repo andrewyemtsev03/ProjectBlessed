@@ -22,7 +22,7 @@ export async function loadLand() {
     // keep off water, cliffs and the thick of the woods: slide along their edge
     limit(p, r) { for (let n = 0; n < 4; n++) { const d = at(F, p.x, p.z); if (d >= r) return n > 0; let gx = at(F, p.x + .4, p.z) - at(F, p.x - .4, p.z), gz = at(F, p.x, p.z + .4) - at(F, p.x, p.z - .4); const l = Math.hypot(gx, gz); if (l < 1e-3) return true; p.x += gx / l * (r - d) * 1.02; p.z += gz / l * (r - d) * 1.02; } return true; },
     soft: (x, z) => at(H, x, z) < 9 && !D.hard.some(q => Math.abs((x - q[0]) * q[3] - (z - q[1]) * q[2]) < q[5] && Math.abs((x - q[0]) * q[2] + (z - q[1]) * q[3]) < q[4]),
-    grid() { const G = { x: GX, z: GZ, w: N, h: N, b: new Uint8Array(N * N) }; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) if (F[j * N + i] < .44) G.b[j * N + i] = 1; return G; },
+    grid() { const M = Math.floor(N / GS * 2), G = { x: GX, z: GZ, w: M, h: M, b: new Uint8Array(M * M) }; for (let j = 0; j < M; j++) for (let i = 0; i < M; i++) if (at(F, GX + (i + .5) / 2, GZ + (j + .5) / 2) < .42) G.b[j * M + i] = 1; return G; },
   };
   setLand(L.height); return L;
 }

@@ -6,3 +6,4 @@ The one place in the game now. The old town, the eight lands and the Drowned Cho
 4. `pack.py picture/full.webp`: the game's files (game/art). Cloth, lamps, monsters, gate, crows and names stand in `data()`.
 The painter follows the model, but not everywhere: `check.py` draws the outlines over the finished painting. Where they part, trace the paint into `build(True)` in yard.py, or the hero will stand on walls.
 The Lady and the Scythecrow fought in the Drowned Choir and have no arena at the moment (scene.js, `land.D.choir`).
+5. `walk.py` checks every place the hero can reach (inside a thing, on a low wall, over a high edge); all must be 0. `mend.py` repaints small flaws in the finished picture.
