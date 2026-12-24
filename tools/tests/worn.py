@@ -8,7 +8,7 @@ CASES = {
  'light is hidden where cloth covers it': (1, "P.wear('gloves',true);run(60);const c=H.spirit.u.uCov.value;return c.x===1&&c.y===0&&c.z===0"),
  'weapons do not undress him': (1, "P.wear('hat',true);for(const w of ['bloodletter','dusk','railgun','iris','penitent']){P.equip(w);run(20)}return P.gear.worn.size===1&&H.forms.hat.value===1&&H.forms.coat.value===0"),
  'what he wears is saved, an old save keeps everything': (0, "const E=P.gear.constructor;return new E({primary:'penitent',worn:['hat','crown']}).save().worn.join()==='hat'&&new E({primary:'penitent'}).worn.size===5"),
- 'he can fight, roll, fall and rise bare': (1, "P.begin('slash',G.input);run(60);P.want=[1,0];P.begin('dodge',G.input);run(60);P.safe=0;P.wound(1,0,{from:null,big:1,dmg:999});run(300);return P.hp>0&&H.spirit.body.visible&&[...H.spirit.pw.array].every(Number.isFinite)"),
+ 'he can fight, roll, fall and rise bare': (1, "P.begin('slash',G.input);run(60);P.want=[1,0];P.begin('dodge',G.input);run(60);P.safe=0;P.wound(1,0,{from:null,big:1,dmg:999});run(300);return P.hp>0&&H.spirit.body.visible&&[...H.spirit.spots.A.aP,...H.bones[0].matrixWorld.elements].every(Number.isFinite)"),
 }
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=ARGS); ok = 0
