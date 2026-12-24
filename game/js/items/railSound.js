@@ -36,7 +36,7 @@ export function discharge(sound,target,critical) {
   sound.play('clank',{g:.34,r:1.48,w:.04,wait:.41});
   if (target) {
     const at=[target.x,target.z];
-    sound.play(target.hound ? 'plank' : target.home ? 'dent' : 'straw',{at,g:.95,r:.84,wait:.038,far:16});
+    sound.play(target.home ? 'dent' : 'straw',{at,g:.95,r:.84,wait:.038,far:16});
     if (critical) sound.play('crit',{at,g:.72,wait:.04,far:16});
   }
 }

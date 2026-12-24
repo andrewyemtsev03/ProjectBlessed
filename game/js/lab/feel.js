@@ -23,7 +23,7 @@ export class Feel {
   }
   update(dt) {
     if (this.off) { this.g.stride = 0; this.lead = [0, 0]; return; }
-    const g = this.g, v = Math.hypot(...g.vel), free = g.state === 'free' || g.state === 'dodge', danger = g.foes.some(f => !f.dead && f.on && f.state !== 'sleep' && f.state !== 'coffin' && f.state !== 'home' && Math.hypot(f.x - g.pos.x, f.z - g.pos.z) < 8);
+    const g = this.g, v = Math.hypot(...g.vel), free = g.state === 'free' || g.state === 'dodge', danger = g.foes.some(f => !f.dead && f.on && f.state !== 'sleep' && f.state !== 'home' && Math.hypot(f.x - g.pos.x, f.z - g.pos.z) < 8);
     this.run = free && v > 4.6 && !g.fallen ? this.run + dt : Math.max(0, this.run - dt * 5); const want = danger ? clamp(this.run - 1.6, 0, .4) : clamp((this.run - .9) / 1.3, 0, 1); g.stride += (want - g.stride) * Math.min(1, dt * (want > g.stride ? 2.2 : 6));
     if (g.leapt) { g.leapt = false; if (this.drop > 2) { g.jolt(0, 1, 9); g.snd.play('thump', { g: .9, r: 1.15, w: .08 }); g.scatter(g.pos.x, g.pos.y, g.pos.z, 16, [0x8b8f98, 0x6b6f78, 0xa9adb5], { v: 3.4, h: .05, up: 1.2, l: .55, s: R => [.05 + R() * .06, .03, .05 + R() * .06] }); } this.drop = 0; const k = this.kind(g.pos.x, g.pos.z); g.scatter(g.pos.x, g.pos.y, g.pos.z, 9, k === 2 ? [0x8fa6b8, 0xaebfca] : k === 1 ? [0xc9ccd0, 0x9fa3aa] : [0x4a463f, 0x35322d], { v: 2.2, h: .04, up: 1.6, l: .4, s: R => [.04 + R() * .05, .03 + R() * .03, .04] }); if (k === 2) { this.splash(g.pos.x, g.pos.z, 1.7); this.noise(1100, 300, .3, .22); } }
     const lx = (g.vel[0] - g.vel[1]) * .7071, ly = (g.vel[0] + g.vel[1]) * .7071, k = v > .5 ? g.stride / Math.max(v, 1) : 0; for (const [i, t] of [[0, lx * k * 190], [1, ly * k * 120]]) this.lead[i] += (t - this.lead[i]) * Math.min(1, dt * 1.5);

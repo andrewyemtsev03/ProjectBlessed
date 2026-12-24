@@ -164,7 +164,7 @@ export class Rail {
     stretch(this.bolt,start,ray.end,cam.getWorldDirection(forward),1.14);
     flash(0,start,2.3,.2);
     hits.slice(0,7).forEach(({target:t},i)=>{
-      const at=new THREE.Vector3(t.x,(t.y??g.pos.y)+(t.hound ? .84 : 1.35),t.z);
+      const at=new THREE.Vector3(t.x,(t.y??g.pos.y)+1.35,t.z);
       flash(i+1,at,crit ? 3.25 : 2.6,1.7+i*.8);
     });
     if (ray.distance<g.gear.weapon.shot.range) flash(8,ray.end,1.85,2.4);

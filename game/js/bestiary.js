@@ -2,16 +2,12 @@ import * as T from 'three';
 import { GLTFLoader } from '../lib/GLTFLoader.js';
 import { mark } from './seal.js';
 import { loadBell, Bellwraith } from './bell.js';
-import { loadHound, Hound } from './hound.js';
 import { loadCrow, Scythecrow } from './crow.js';
 
 const entries = [
   {id:'bell', name:'Bellwraith', role:'Bell bearer', color:'#f1bc73', town:true,
    desc:'Watch the mallet. When it rises, make room for the toll.',
    view:[1.4,3.55,.45], rig:Bellwraith, load:loadBell, moves:['Idle','Toll']},
-  {id:'hound', name:'Coffin Hound', role:'Blind hunter', color:'#e38a69', town:true,
-   desc:'Two knocks from inside the coffin signal a leap. Roll clear, then stand still. The hound hunts by sound.',
-   view:[.77,2.95,1], rig:Hound, load:loadHound, moves:['Idle','Pounce']},
   {id:'wheel', name:'Broken Wheel', role:'Charger', color:'#ea7755',
    desc:'The captive rolls with the wheel. Step across its path as it commits to the charge.',
    view:[1.42,3.4,1.1], file:'wheel/Broken-Wheel.glb', idle:'Captive'},
@@ -87,12 +83,6 @@ async function rig(e,scene) {
       actor.state = attack && time < 1.15 ? 'wind' : 'alert';
       actor.animate(dt,actor.state,false,silent);
       actor.swing(dt,silent);
-    } else if (e.id === 'hound') {
-      const state = !attack ? 'stalk' : time < .55 ? 'crouch' : time < .97 ? 'leap' : 'spent';
-      if (state === 'leap' && actor.state !== state) actor.hV = 4;
-      actor.st -= state === 'spent' ? .97 : state === 'leap' ? .55 : 0;
-      actor.state = state;
-      actor.pose(dt,silent,25,0);
     } else {
       const smooth = T.MathUtils.smoothstep;
       actor.mix.open = attack ? smooth(time,0,.55)-smooth(time,1.3,2) : 0;
