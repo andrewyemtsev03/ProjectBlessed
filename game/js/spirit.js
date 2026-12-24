@@ -1,6 +1,6 @@
 // spirit.js: what the hero is before he puts anything on. There is no body, only power that keeps to the shape of one. Clothes lie over it, and
 // wherever they leave a gap it shows. The shape is made by tools/models/hero-spirit/build.py.
-// Four looks, until the owner picks one (LOOKS; key V with ?bare). Then the others go.
+// Four looks. The player chooses in the menu (models.js), or with V in the test mode ?bare
 //   silk   his own picture: one long satin ribbon that keeps the shape of a man. It is in silk.js; this file then draws nothing
 //   line   one unbroken stroke of light round an empty figure, and a heart
 //   stars  a constellation: stars that hang where he would be, joined by threads, trailing after him when he moves
@@ -63,7 +63,7 @@ export class Spirit {
     const u = this.u, h = this.hero, t = TINTS[h.chOn ? h.chK : 'none'] || TINTS.none, k = 1 - Math.exp(-dt * 7), T = this.T, time = U.uT.value; for (const [q, c] of [[u.uTint, t[0]], [u.uTint2, t[1]]]) { q.value.x += (c[0] - q.value.x) * k; q.value.y += (c[1] - q.value.y) * k; q.value.z += (c[2] - q.value.z) * k; }
     // covered only once the garment is whole; until then he shines through its holes
     u.uCov.value.set(form.gloves >= 1 ? 1 : 0, form.boots >= 1 ? 1 : 0, form.coat >= 1 ? 1 : 0, form.hat >= 1 ? 1 : 0); u.uBare.value = 1 - (form.hat + form.coat * 2 + form.gloves * .5 + form.boots * .5 + form.belt * .2) / 4.2 * .85; const r = h.root.position; this.halo.position.set(r.x, r.y + .045, r.z);
-    this.halo.visible = this.look !== 'silk'; if (!this.halo.visible) { this.body.visible = false; for (const m of [...this.lines, this.spots.m, this.links.m, this.rings.m]) m.visible = false; return; } const line = this.look === 'line'; this.body.visible = line; for (const m of this.lines) m.visible = line; const at = (b, o) => o.setFromMatrixPosition(b.matrixWorld), hurt = 1 + h.hit.value;
+    this.halo.visible = this.look !== 'silk' && !!LOOKS[this.look]; if (!this.halo.visible) { this.body.visible = false; for (const m of [...this.lines, this.spots.m, this.links.m, this.rings.m]) m.visible = false; return; } const line = this.look === 'line'; this.body.visible = line; for (const m of this.lines) m.visible = line; const at = (b, o) => o.setFromMatrixPosition(b.matrixWorld), hurt = 1 + h.hit.value;
     const heart = at(h.b('Spine2'), T[7]), beat = .8 + .2 * Math.sin(time * 2.1); if (this.look === 'stars') this.constellation(dt, form, time, hurt); else if (this.look === 'rings') this.armature(form, time, hurt);
     if (!line && form.coat < 1) this.spots.put([heart.x, heart.y + .02, heart.z, .30], [.95 * beat * hurt, .6, 0, 0]);
     // sparks that leave him

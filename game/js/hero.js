@@ -6,13 +6,13 @@ import { bloodStyle } from './items/bloodletter.js';
 import { twoHandPose } from './items/eventide.js';
 import { fencePose } from './items/irisPose.js';
 import { brace } from './items/railPose.js';
-import { forge } from './items/forge.js';
-import { metal } from './items/metal.js';
+import { forge, loadBlades } from './items/forge.js';
+import { weaponMetal } from './items/metal.js';
 import { U } from './style.js';
 import { Skirt } from './coat.js';
 import { Spirit, TINTS } from './spirit.js';
 import { Silk } from './silk.js';
-import { PIECES, BARE } from './items/worn.js';
+import { PIECES } from './items/worn.js';
 
 export const SIZE = 1.2;
 // One attack, two directions. Times are seconds from the click; c holds the moments of the recorded swing they map to.
@@ -30,15 +30,18 @@ const MOVES = { hurt: { d: .5, clip: 'hit', a: .1, b: .9 }, dead: { d: 2.6, clip
 let D = null; // loaded once, before the first hero is made
 export const bytes = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
 export const pic = async (url, n) => { const t = new THREE.Texture(await createImageBitmap(await (await fetch(url)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); t.flipY = false; t.premultiplyAlpha = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = n; t.needsUpdate = true; return t; };
+const shapes = G => { const geo = {};
+  for (const [k, g] of Object.entries(G)) { const b = new THREE.BufferGeometry(), at = (n, T, s, z) => b.setAttribute(n, new THREE.BufferAttribute(new T(bytes(s)), z, T !== Float32Array)); at('position', Int16Array, g.p, 4); at('normal', Int8Array, g.nm, 4); at('uv', Uint16Array, g.uv, 2); if (g.j) { b.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(bytes(g.j)), 4)); at('skinWeight', Uint8Array, g.w, 4); } if (g.r) at('aR', Uint8Array, g.r, 4); if (g.q) { at('aQ', Int16Array, g.q, 4); at('aT', Int8Array, g.tg, 4); } if (g.cu) { at('aCu', Float32Array, g.cu, 2); at('aCo', Int16Array, g.co, 4); at('aCn', Int8Array, g.cn, 4); } b.setIndex(new THREE.BufferAttribute(g.n < 65536 ? new Uint16Array(bytes(g.i)) : new Uint32Array(bytes(g.i)), 1)); geo[k] = b; }
+  return geo; };
 export async function loadHero(base = 'hero/') {
-  const names = ['coat', 'lining', 'belt', 'hat', 'gloveL', 'gloveR', 'boot', 'sword'].flatMap(n => [n + '_c', n + '_n']); const [j, fit, soul, silk, ...t] = await Promise.all([fetch(base + 'hero.json').then(r => r.json()), fetch(base + 'outfit.json').then(r => r.json()), fetch(base + 'spirit.json').then(r => r.json()), fetch(base + 'silk.json').then(r => r.json()), ...names.map(n => pic(base + n + '.webp', 4))]);
+  const names = ['coat', 'lining', 'belt', 'hat', 'gloveL', 'gloveR', 'boot', 'sword'].flatMap(n => [n + '_c', n + '_n']); const [, j, fit, soul, silk, ...t] = await Promise.all([loadBlades(base), fetch(base + 'hero.json').then(r => r.json()), fetch(base + 'outfit.json').then(r => r.json()), fetch(base + 'spirit.json').then(r => r.json()), fetch(base + 'silk.json').then(r => r.json()), ...names.map(n => pic(base + n + '.webp', 4))]);
   const tex = Object.fromEntries(names.map((n, i) => [n, t[i]])), geo = {};
-  for (const [k, g] of Object.entries({ ...j.G, ...fit.G, ...soul.G, ...silk.G })) { const b = new THREE.BufferGeometry(), at = (n, T, s, z) => b.setAttribute(n, new THREE.BufferAttribute(new T(bytes(s)), z, T !== Float32Array)); at('position', Int16Array, g.p, 4); at('normal', Int8Array, g.nm, 4); at('uv', Uint16Array, g.uv, 2); if (g.j) { b.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(bytes(g.j)), 4)); at('skinWeight', Uint8Array, g.w, 4); } if (g.r) at('aR', Uint8Array, g.r, 4); if (g.q) { at('aQ', Int16Array, g.q, 4); at('aT', Int8Array, g.tg, 4); } if (g.cu) { at('aCu', Float32Array, g.cu, 2); at('aCo', Int16Array, g.co, 4); at('aCn', Int8Array, g.cn, 4); } b.setIndex(new THREE.BufferAttribute(g.n < 65536 ? new Uint16Array(bytes(g.i)) : new Uint32Array(bytes(g.i)), 1)); geo[k] = b; }
+  Object.assign(geo, shapes({ ...j.G, ...fit.G, ...soul.G, ...silk.G }));
   const clips = {}, nb = j.bones.length, hip = j.bones[0].w; for (const [k, c] of Object.entries(j.clips)) { const q = new Int16Array(bytes(c.q)), h = new Float32Array(bytes(c.h)), Q = new Float32Array(q.length); for (let i = 0; i < q.length; i++) Q[i] = q[i] / 32767;
     // the game moves him, so travel is taken out of the clip and only the sway stays
     const s = k === 'roll' ? 0 : k === 'dead' ? 1e9 : 9; if (k === 'roll') for (let f = 0; f < c.f; f++) { h[f * 3] = hip[0]; h[f * 3 + 2] = hip[2]; } else if (k !== 'dead' && k !== 'slash') { const o = h.slice(); for (let f = 0; f < c.f; f++) for (const a of [0, 2]) { let m = 0, w = 0; for (let g = 0; g < c.f; g++) { const e = Math.exp(-(((g - f) / s) ** 2) / 2); m += o[g * 3 + a] * e; w += e; } h[f * 3 + a] = hip[a] + (o[f * 3 + a] - m / w) * .8; } } else { const f0 = k === 'slash' ? 10 : 0, x = h[f0 * 3], z = h[f0 * 3 + 2]; for (let f = 0; f < c.f; f++) { h[f * 3] += hip[0] - x; h[f * 3 + 2] += hip[2] - z; } }
     clips[k] = { f: c.f, len: (c.f - 1) / 30, Q, h }; }
-  D = { bones: j.bones, geo, tex, clips, cloth: fit.cloth, nb };
+  D = { bones: j.bones, geo, tex, clips, cloth: fit.cloth, nb, base };
 }
 
 const VERT = `
@@ -106,7 +109,7 @@ export class Hero {
     const sc = this.root.scale.x; this.root.scale.setScalar(1); this.root.updateMatrixWorld(true); const inv = this.bones.map(b => b.matrixWorld.clone().invert()); this.root.scale.setScalar(sc); this.skel = new THREE.Skeleton(this.bones, inv); this.b = n => this.bones[D.bones.findIndex(b => b.n === n)];
     this.P = { q: new Float32Array(nb * 4), h: new Float32Array(3) }; this.F = { q: new Float32Array(nb * 4), h: new Float32Array(3) }; this.A = { q: new Float32Array(nb * 4), h: new Float32Array(3) }; this.B = { q: new Float32Array(nb * 4), h: new Float32Array(3) };
     this.cloak = new Skirt(this, D.cloth, SIZE); this.parts = []; const add = (geo, mat, parent, skinned) => { const m = skinned ? new THREE.SkinnedMesh(D.geo[geo], mat) : new THREE.Mesh(D.geo[geo], mat); if (skinned) { m.bindMode = 'detached'; m.bind(this.skel, new THREE.Matrix4()); } m.frustumCulled = false; m.layers.enable(2); m.userData = { a: mat, b: depthOf(mat) }; parent.add(m); this.parts.push(m); return m; };
-    const hit = this.hit, cloth = this.cloak.tex; this.forms = Object.fromEntries(PIECES.map(k => [k, { value: BARE ? 0 : 1 }])); this.wants = Object.fromEntries(PIECES.map(k => [k, !BARE])); this.form = {}; const { hat: fHat, coat: fCoat, belt: fBelt, gloves: fGlove, boots: fBoot } = this.forms; add('coat', skinMat('coat', .30, { hit, cloth, form: fCoat }), scene, 1); add('lining', skinMat('lining', .62, { hit, cloth, uv: 8, form: fCoat }), scene, 1); add('belt', skinMat('belt', .45, { hit, cloth, met: .2, form: fBelt }), scene, 1);
+    const hit = this.hit, cloth = this.cloak.tex; this.forms = Object.fromEntries(PIECES.map(k => [k, { value: 0 }])); this.model = 'silk'; this.wants = Object.fromEntries(PIECES.map(k => [k, false])); this.form = {}; const { hat: fHat, coat: fCoat, belt: fBelt, gloves: fGlove, boots: fBoot } = this.forms; add('coat', skinMat('coat', .30, { hit, cloth, form: fCoat }), scene, 1); add('lining', skinMat('lining', .62, { hit, cloth, uv: 8, form: fCoat }), scene, 1); add('belt', skinMat('belt', .45, { hit, cloth, met: .2, form: fBelt }), scene, 1);
     const boot = skinMat('boot', .38, { hit, form: fBoot }); add('bootL', boot, scene, 1); add('bootR', boot, scene, 1); this.open = add('gloveL', skinMat('gloveL', .52, { hit, form: fGlove }), scene, 1);
     // the hat rides a little loose over where a head would be; the gripping gloves go wherever the weapon goes
     const loose = b => { const g = new THREE.Group(); this.b(b).add(g); return g; }, grip = skinMat('gloveR', .52, { hit, form: fGlove }); this.hat = loose('Head'); this.hatV = [0, 0, 0, 0, 0, 0]; add('hat', skinMat('hat', .75, { hit, form: fHat }), this.hat, 0); this.fist = loose('RightHand'); add('gloveR', grip, this.fist, 0); this.fist2 = loose('LeftHand'); this.shut = add('fistL', grip, this.fist2, 0);
@@ -130,8 +133,9 @@ export class Hero {
     m.position.set(this.gun ? -.18 : 0, old ? -1.67 : this.gun ? .10 : 0, 0);
     this.outline.matrix.makeTranslation(m.position);
     this.outline.matrixWorldNeedsUpdate = true;
-    m.material = m.userData.a = old ? this.original : (this.forged ||= metal(false, null, this.hit));
-    if (!old) this.forged.uniforms.finish.value = this.gun ? 2 : weapon.origin === 'ink' ? 1 : 0;
+    m.material = m.userData.a = old ? this.original :
+      (this.weaponMetal ||= weaponMetal(false, this.hit))(m.geometry);
+    if (!old) m.material.uniforms.finish.value = this.gun ? 2 : weapon.origin === 'ink' ? 1 : 0;
     this.ribbon.m.material.uniforms.uTrail.value.set(...weapon.trail);
   }
   // Bring the right elbow up, then align the grip and barrel to the firing direction.
@@ -156,10 +160,16 @@ export class Hero {
     this.sword.parent.getWorldQuaternion(parent);
     this.sword.quaternion.copy(parent.invert().multiply(world));
   }
+  // which figure he is (models.js). The Penitent is fetched the first time he is chosen
+  async become(id) {
+    this.asked = id; if (id === 'penitent' && !this.old) { const base = D.base, names = ['body_c', 'body_n', 'sleeve_c', 'sleeve_n']; this.oldLoad ||= Promise.all([fetch(base + 'penitent.json').then(r => r.json()), import('./penitent.js'), ...names.map(n => pic(base + n + '.webp', 4))]); const [j, { Penitent }, ...t] = await this.oldLoad;
+      if (!this.old) { names.forEach((n, i) => { D.tex[n] = t[i]; }); const p = new Penitent(this, this.scene, { skinMat, depthOf, geo: shapes(j.G), cloth: j.cloth, SIZE, U }), v = veil(this.scene, p.parts, this.skel, [1, .72, .34]); for (const q of v.on) for (const k of ['m', 'm2', 'uO', 'uF', 'uAt']) q.material.uniforms[k] = this.veil[k]; p.veils = v.on; this.old = p; } if (this.asked !== id) return; }
+    this.model = this.spirit.look = id; const on = id === 'penitent'; (this.socket ||= this.sword.position.clone()).copy(this.b('RightHandMiddle4').position).multiplyScalar(on ? .62 : .95); this.sword.position.copy(this.socket); this.old?.show(on); this.cover(0);
+  }
   // put a piece on, or take it off. now: without the show
   dress(k, on, now) { if (this.wants[k] === on && !now) return; this.wants[k] = on; if (now) this.forms[k].value = on ? 1 : 0; else { const L = [], v = new THREE.Vector3(); for (const [a, b] of { hat: [['Head', 'HeadTop_End']], coat: [['Hips', 'Neck'], ['LeftArm', 'LeftHand'], ['RightArm', 'RightHand'], ['LeftUpLeg', 'LeftLeg'], ['RightUpLeg', 'RightLeg']], belt: [['Hips', 'Spine']], gloves: [['LeftHand', 'LeftHandMiddle4'], ['RightHand', 'RightHandMiddle4']], boots: [['LeftLeg', 'LeftFoot'], ['RightLeg', 'RightFoot']] }[k]) for (let i = 0; i < 7; i++) { v.setFromMatrixPosition(this.b(a).matrixWorld).lerp(this.lamp2 = (this.lamp2 || new THREE.Vector3()).setFromMatrixPosition(this.b(b).matrixWorld), i / 6); L.push([v.x + (Math.random() - .5) * .3, v.y + (Math.random() - .5) * .15, v.z + (Math.random() - .5) * .3]); } this.spirit.burst(L); } }
   // who shows: every garment as far as it has formed, and the light wherever there is none
-  cover(dt) { for (const k of PIECES) { const f = this.forms[k]; f.value = Math.max(0, Math.min(1, f.value + (this.wants[k] ? 1 : -1) * dt / .55)); this.form[k] = f.value; const on = f.value > 0; for (const i of this.pieces[k]) { const m = this.parts[i], v = this.veil.on[i], hand = m === this.open ? !this.two : m === this.shut ? this.two : true; m.visible = v.visible = on && hand; } } this.spirit.update(dt, this.form); const silk = this.spirit.look === 'silk', n = this.parts.length; this.silk.show(silk); this.veil.on[n].visible = this.spirit.body.visible; this.veil.on[n + 1].visible = this.veil.on[n + 2].visible = silk; }
+  cover(dt) { for (const k of PIECES) { const f = this.forms[k]; f.value = Math.max(0, Math.min(1, f.value + (this.wants[k] ? 1 : -1) * dt / .55)); this.form[k] = f.value; const on = f.value > 0 && this.model !== 'penitent'; for (const i of this.pieces[k]) { const m = this.parts[i], v = this.veil.on[i], hand = m === this.open ? !this.two : m === this.shut ? this.two : true; m.visible = v.visible = on && hand; } } this.spirit.update(dt, this.form); const silk = this.spirit.look === 'silk', n = this.parts.length; this.silk.show(silk); this.veil.on[n].visible = this.spirit.body.visible; this.veil.on[n + 1].visible = this.veil.on[n + 2].visible = silk; }
   // gloves close on the weapon, and the hat drags behind every start, stop and turn
   wear(dt) {
     this.fist.position.copy(this.sword.position); this.fist.quaternion.copy(this.gun ? this.handQ : this.sword.quaternion);
@@ -170,7 +180,7 @@ export class Hero {
     this.hat.rotation.set(V[0], 0, V[1] - .07); this.hat.position.set(0, Math.max(-.03, V[2]), -Math.max(0, -V[0]) * .12);
   }
   get mat() { return this.parts[0].material; }
-  shadow(on) { for (const m of [...this.parts, ...this.silk.meshes]) m.material = on ? m.userData.b : m.userData.a; }
+  shadow(on) { for (const m of [...this.parts, ...this.silk.meshes, ...(this.old?.parts || [])]) m.material = on ? m.userData.b : m.userData.a; }
   // reads one moment of a clip into p
   pose(p, clip, t, loop) { const c = D.clips[clip], n = c.f - (loop ? 1 : 0); let x = t * 30; x = loop ? ((x % n) + n) % n : Math.max(0, Math.min(c.f - 1.001, x)); const i = x | 0, j = loop ? (i + 1) % n : i + 1, k = x - i, W = D.nb * 4, a = i * W, b = j * W, Q = c.Q; for (let o = 0; o < W; o += 4) { const s = Q[a + o] * Q[b + o] + Q[a + o + 1] * Q[b + o + 1] + Q[a + o + 2] * Q[b + o + 2] + Q[a + o + 3] * Q[b + o + 3] < 0 ? -1 : 1; for (let e = 0; e < 4; e++) p.q[o + e] = Q[a + o + e] + (Q[b + o + e] * s - Q[a + o + e]) * k; } for (let e = 0; e < 3; e++) p.h[e] = c.h[i * 3 + e] + (c.h[j * 3 + e] - c.h[i * 3 + e]) * k; return p; }
   mix(a, b, k) { // b into a
@@ -239,7 +249,7 @@ export class Hero {
     if (this.gun && !this.move && !this.tumble) this.aimGun();
     else if (this.gun?.pierce) { this.sword.position.copy(this.socket); this.sword.quaternion.copy(this.grip); }
     this.hit.value = Math.max(0, this.hit.value - dt * 5); this.ribbon.update(dt);
-    this.wear(dt); this.cover(dt); this.root.updateMatrixWorld(true); this.skel.update(); this.silk.update(dt, this.form); const h = this.bones[0]; this.lamp.set(.155, -.12, .15).applyMatrix4(h.matrixWorld); this.cloak.update(dt, ground);
+    this.wear(dt); this.cover(dt); this.root.updateMatrixWorld(true); this.skel.update(); this.silk.update(dt, this.form); const h = this.bones[0]; this.lamp.set(.155, -.12, .15).applyMatrix4(h.matrixWorld); this.cloak.update(dt, ground); if (this.model === 'penitent') this.old.cloak.update(dt, ground);
   }
 }
 

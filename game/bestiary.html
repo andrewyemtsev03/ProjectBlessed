@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Project Blessed · The Bestiary</title>
+<link rel="stylesheet" href="./collection.css">
+<style>
+@media(min-width:901px){#racks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.art{width:min(100%,max(170px,calc(50vh - 170px)),370px)}
+.card{padding:10px 0 14px}
+.card img{width:100%;filter:drop-shadow(0 4px 4px #04070b);transition:transform .25s}
+.card:hover img{transform:scale(1.06)}
+#back{color:var(--gold)}
+#back:hover{color:white}
+.tools,.controls{flex-wrap:wrap;gap:8px}
+#status{position:absolute;top:45%;width:100%;text-align:center;pointer-events:none}
+#motion{max-width:100%}
+@media(max-width:600px){.meta{font-size:8px}.type{font-size:9px}}
+</style>
+<main>
+<header><div class="brand">Project Blessed</div><button id="back">Back to menu · Esc</button><h1>The Bestiary</h1></header>
+<nav aria-label="Monster filters">
+<input id="search" type="search" placeholder="Search monsters" aria-label="Search monsters">
+<select id="filter" aria-label="Availability"><option value="">All monsters</option><option>In town</option><option>Preview</option></select>
+<button id="clear">Clear filters</button><span id="count" class="label" aria-live="polite"></span>
+</nav>
+<section id="racks"></section>
+<p id="empty" hidden>No monsters match these filters.</p>
+</main>
+<dialog id="detail" aria-labelledby="name">
+<button id="close" aria-label="Close">×</button>
+<div class="detail">
+<div id="space"><canvas id="large" aria-label="Rotatable monster model"></canvas><div id="status" role="status"></div></div>
+<aside>
+<div class="label" id="origin"></div><h1 id="name"></h1>
+<p id="desc"></p>
+<div class="controls"><select id="motion" aria-label="Animation"></select><button id="play">Pause</button></div>
+<div class="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
+<p class="hint">Drag to turn · Scroll to zoom · Esc to go back</p>
+</aside></div></dialog>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script>
+const host = window.frameElement?.closest('#bestiary');
+const detail = document.querySelector('#detail');
+document.querySelector('#back').hidden = !host;
+document.querySelector('#back').onclick = () => host.close();
+document.querySelector('#close').onclick = () => detail.close();
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  e.preventDefault();
+  if (!e.repeat) detail.open ? detail.close() : host?.close();
+});
+</script>
+<script type="module" src="./js/bestiary.js"></script>
+</html>

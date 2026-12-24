@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { weapons, relics, stacks } from './equipment.js';
 import { study } from './designs.js';
 import { forge } from './forge.js';
-import { metal } from './metal.js';
+import { metal, weaponMetal } from './metal.js';
 import { worn, PIECES } from './worn.js';
 
 const $ = id => document.getElementById(id);
@@ -12,7 +12,7 @@ function display(canvas, original, texture, hero) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   const camera = new THREE.OrthographicCamera(-1,1,1,-1,.01,10), scene = new THREE.Scene();
   camera.position.z = 4;
-  const forged = metal(true), iron = metal(true,texture);
+  const forged = weaponMetal(true), iron = metal(true,texture);
   const item = new THREE.Mesh(original,iron), pivot = new THREE.Group();
   item.frustumCulled = false; pivot.add(item); scene.add(pivot);
   let angle = 0, start, yaw;
@@ -35,9 +35,9 @@ function display(canvas, original, texture, hero) {
     const old = key === 'penitent', relic = !!relics[key], retro = weapons[key]?.origin === 'retro';
     const cloth = worn[key] && hero.parts[hero.pieces[key][0]];
     const g = item.geometry = cloth ? cloth.geometry : old ? original : key==='dusk' ? study(key) : forge(key);
-    item.material = cloth ? (cloth.shown ||= metal(true,cloth.userData.a.uniforms.tC.value)) : old ? iron : forged;
+    item.material = cloth ? (cloth.shown ||= metal(true,cloth.userData.a.uniforms.tC.value)) : old ? iron : forged(g);
     canvas.dataset.style = retro ? 'retro' : weapons[key]?.origin === 'ink' ? 'ink' : 'town';
-    forged.uniforms.finish.value = retro ? 2 : weapons[key]?.origin === 'ink' ? 1 : 0;
+    if (!old) item.material.uniforms.finish.value = retro ? 2 : weapons[key]?.origin === 'ink' ? 1 : 0;
     if (!g.boundingBox) g.computeBoundingBox();
     item.position.copy(g.boundingBox.getCenter(new THREE.Vector3())).multiplyScalar(-2.2);
     const size = g.boundingBox.getSize(new THREE.Vector3()).multiplyScalar(2.2);
@@ -103,8 +103,8 @@ export function cabinet(game, input, resume, save) {
     }
     const eq = $('arm-equip'), active = game.gear.primary === id;
     eq.hidden = !!relic;
-    eq.disabled = active; eq.textContent = worn[id] ? (game.gear.worn.has(id) ? 'Take off' : 'Put on') : active ? 'Equipped' : 'Equip weapon';
-    $('arm-state').textContent = relic ?
+    eq.disabled = active || !!worn[id] && game.gear.model === 'penitent'; eq.textContent = worn[id] ? (game.gear.worn.has(id) ? 'Take off' : 'Put on') : active ? 'Equipped' : 'Equip weapon';
+    $('arm-state').textContent = worn[id] && game.gear.model === 'penitent' ? 'The Penitent wears his own clothes. Choose another character in the menu.' : relic ?
       (n ? 'Active  ·  '+n+' / 3 stacks'+(n < 3 ? '  ·  Next at level '+(spec.level+n*3) : '') : 'Unlocks at level '+spec.level+'  ·  Stacks automatically') :
       spec.combo==='blood' ? (document.body.classList.contains('touch') ? 'Tap Cleave to store drops, then Rupture to reclaim them.' : 'Hold left click to chain cuts. Right-click to reclaim the drops.') :
       spec.combo==='dusk' ? (document.body.classList.contains('touch') ? 'Tap Reap to chain the three swings.' : 'Tap left click for each swing or hold to repeat.') :

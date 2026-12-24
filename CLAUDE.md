@@ -5,10 +5,6 @@ Dark fantasy action RPG in the browser (three.js, no build step). Painted isomet
 - `game/` is the game. Open it through any static server: `cd game && python3 -m http.server 8123`, then http://127.0.0.1:8123
 - `tools/` is how the art was made and how the game is tested. Nothing in `game/` depends on it.
 
-## Concept art first
-
-Before any new or revised visual design, use **ChatGPT Images**, show the owner the concept images in chat and wait for explicit approval before implementation. Follow [the shared concept art rule](AGENTS.md#concept-art-first), including when you lack access to ChatGPT Images.
-
 ## Several agents work here at the same time
 
 1. Read and follow [AGENTS.md](AGENTS.md) before editing. Start new topics from `origin/develop`. Keep existing work on its current branch. Never push directly to `main` or `develop`.
@@ -21,9 +17,10 @@ Before any new or revised visual design, use **ChatGPT Images**, show the owner 
 |---|---|
 | World, painting, camera (`open-world`) | `js/scene.js` `js/world.js` `js/map.js` `js/town.js` `js/style.js` `art/` `tools/world/` |
 | Fighting and rules | `js/game.js` |
-| Hero | `js/hero.js` `hero/` |
-| Enemies | `js/bell.js` `bell/`, `js/hound.js` `hound/` |
+| Hero | `js/hero.js` `js/models.js` `js/silk.js` `js/spirit.js` `js/penitent.js` `js/coat.js` `js/items/worn.js` `hero/` |
+| Enemies | `js/bell.js` `bell/`, `js/hound.js` `hound/`, `js/crow.js` `js/crow-fight.js` `crow/` |
 | Spells | `js/spells.js` |
+| Bosses | `js/lady.js` `lady/` `tools/lady/` |
 | Skill tree | `js/tree.js` `js/glass.js` `js/passives.js` `tree/` |
 | Sound | `js/audio.js` `snd/` |
 | Menus and HUD | `js/ui.js` `js/cards.js` `index.html` |

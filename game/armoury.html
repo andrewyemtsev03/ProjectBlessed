@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Project Blessed · The Armoury</title>
+<link rel="stylesheet" href="./collection.css">
+<main>
+  <header><div class="brand">Project Blessed</div><div class="label">Featured &nbsp; &#9670; &nbsp; The Drowned Parish</div><h1>The Armoury</h1></header>
+  <nav aria-label="Catalogue filters">
+    <input id="search" type="search" placeholder="Search items" aria-label="Search items">
+    <select id="world" aria-label="World"><option value="">All worlds</option></select>
+    <select id="status" aria-label="Availability"><option value="">All items</option><option>New designs</option><option>Playable</option><option>Relics</option><option>All designs</option></select>
+    <button id="resume" hidden>Back to menu &nbsp; &middot; &nbsp; Esc</button>
+    <button id="clear">Clear filters</button>
+    <span class="label" id="count" aria-live="polite"></span>
+  </nav>
+  <div id="racks">Preparing the collection&hellip;</div>
+  <p id="empty" hidden>No matches. Try another name or clear the filters.</p>
+  <footer>Select an item to inspect it in 3D</footer>
+</main>
+<dialog aria-labelledby="name">
+  <button id="close" aria-label="Close">×</button>
+  <div class="detail">
+    <div id="space"><canvas tabindex="0" id="large" aria-label="Item model. Use the arrow keys to turn it."></canvas></div>
+    <aside>
+      <div id="origin" class="label"></div><h1 id="name"></h1><p id="desc"></p><div id="effects"></div>
+      <div class="controls"><button id="prev">← Previous</button><span class="label" id="index"></span><button id="next">Next →</button></div>
+      <div class="tools"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
+      <label id="parts" hidden>Separate parts <input type="range" min="0" max="100" value="0" id="spread" style="accent-color:var(--c);vertical-align:middle;width:52%"></label>
+      <p class="hint">Drag to turn · Scroll to zoom · Shift-drag to pan</p>
+    </aside>
+  </div>
+</dialog>
+<script>
+// Install before loading any 3D assets so Esc also works during first open.
+const host=window.frameElement?.closest('#armoury');
+if(host){
+  const resume=document.getElementById('resume');
+  resume.hidden=false;
+  resume.onclick=()=>host.close();
+  host.addEventListener('close',()=>{
+    document.querySelector('dialog[open]')?.close();
+    document.getElementById('clear').click();
+    scrollTo(0,0);
+  });
+  addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    e.preventDefault();
+    if(e.repeat)return;
+    const detail=document.querySelector('dialog');
+    if(detail.open)detail.close();
+    else host.close();
+  });
+}
+</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import { gothic, gothicModel } from './js/items/gothic.js';
+import { weapons, relics } from './js/items/equipment.js';
+import { studies as previous, study } from './js/items/designs.js';
+import { loadBlades } from './js/items/forge.js';
+import { assembly } from './armoury/assembly.js';
+import { metal, weaponMetal } from './js/items/metal.js';
+const $=id=>document.getElementById(id), dialog=document.querySelector('dialog');
+const worlds={town:'Dark Fantasy',ink:'Japanese',retro:'Retro',nouveau:'Art Nouveau',cosmic:'Cosmic'};
+const live={...weapons,...relics};
+const catalog=[
+  ...gothic.filter(w=>!live[w.id]).map(w=>({...w,status:'New',model:gothicModel})),
+  ...previous.filter(w=>!live[w.id]).map(w=>({...w,status:'Design'})),
+  ...Object.entries(live).map(([id,w])=>({...w,id,world:worlds[w.origin]||'Relics',
+    kind:w.kind.split('\u00b7').map(v=>v.trim()).filter(v=>v!==worlds[w.origin]).join(' \u00b7 '),
+    status:relics[id]?'Passive':'Playable'}))
+];
+let studies=catalog;
+const [original,texture]=await Promise.all([
+  fetch('./hero/hero.json').then(r=>r.json()).then(j=>j.G.sword),
+  new T.TextureLoader().loadAsync('./hero/sword_c.webp'),
+  loadBlades('./hero/')
+
+]);
+texture.flipY=false;
+texture.wrapS=texture.wrapT=T.RepeatWrapping;
+const steel=metal(true,texture), sword=new T.BufferGeometry();
+const bytes=key=>Uint8Array.from(atob(original[key]),c=>c.charCodeAt(0)).buffer;
+for(const [name,Type,key,n] of [['position',Int16Array,'p',4],['normal',Int8Array,'nm',4],['uv',Uint16Array,'uv',2]])
+  sword.setAttribute(name,new T.BufferAttribute(new Type(bytes(key)),n,true));
+sword.setIndex(new T.BufferAttribute(original.n<65536?new Uint16Array(bytes('i')):new Uint32Array(bytes('i')),1));
+sword.computeBoundingBox();
+import {mark} from './js/seal.js';
+$('space').insertAdjacentHTML('afterbegin',mark);
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
+const scene=new T.Scene(), cam=new T.OrthographicCamera(-1,1,1,-1,.01,20);
+cam.position.z=6;
+const models={cherry:assembly(),fox:assembly(true)};
+const silk=await new T.TextureLoader().loadAsync('armoury/eclipse.png');
+silk.flipY=false;
+silk.anisotropy=8;
+const eclipse=new T.ShaderMaterial({
+  side:T.DoubleSide,uniforms:{silk:{value:silk}},
+  vertexShader:`
+    attribute vec2 finish;
+    attribute vec3 color;
+    varying vec3 N,C;
+    varying vec2 st,rm;
+    void main(){
+      st=uv;C=color;rm=finish;N=normalMatrix*normal;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position*2.2,1.);
+    }`,
+  fragmentShader:`
+    uniform sampler2D silk;
+    varying vec3 N,C;
+    varying vec2 st,rm;
+    void main(){
+      vec3 n=normalize(N);
+      if(n.z<0.) n=-n;
+      float key=dot(n,normalize(vec3(-.5,.62,.8)));
+      float rim=pow(1.-n.z,3.);
+      if(st.x>-.5){
+        vec3 ink=texture2D(silk,st).rgb;
+        gl_FragColor=vec4(ink*(.72+.53*key)+.047*key+vec3(.043,.032,.049),1.);
+        return;
+      }
+      vec3 r=reflect(vec3(0.,0.,-1.),n);
+      float strip=exp(-35.*pow(abs(r.y+.27*r.x-.55),2.));
+      float glint=exp(-45.*pow(abs(r.x+.85),2.));
+      float shine=(strip+.48*glint)*pow(1.-rm.x,2.);
+      vec3 c=C*(.47+.62*max(key,0.)+.19*n.x);
+      c+=mix(vec3(.33,.35,.45),C*1.25,rm.y)*(shine+rim*.57);
+      c+=vec3(1.,.85,.55)*pow(max(dot(n,normalize(vec3(-.26,.34,1.))),0.),42.)*.38*(1.-rm.x);
+      gl_FragColor=vec4(c,1.);
+    }`
+});
+
+const cherry=new T.ShaderMaterial({
+  vertexShader:`
+    attribute vec2 finish;
+    attribute vec3 rest;
+    attribute vec3 color;
+    varying vec3 N,base,local;
+    varying vec2 rm;
+    void main(){
+      local=rest;
+      base=color; rm=finish; N=normalMatrix*normal;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position*2.2,1.);
+    }`,
+  fragmentShader:`
+    varying vec3 N,base,local;
+    varying vec2 rm;
+    float strip(float x,float width,float blur){
+      return 1.-smoothstep(width,width+blur,abs(x));
+    }
+    void main(){
+      vec3 n=normalize(N), r=reflect(vec3(0.,0.,-1.),n);
+      float metal=smoothstep(.2,.85,rm.y);
+      float blur=.080+.55*rm.x;
+      // Narrow contact shadows under the collar edges and around the drum recess.
+      float x=730.-2800.*local.y;
+      float radius=length(vec2(2800.*local.x+17.,2800.*local.z));
+      float seam=min(abs(x-1123.)-24.,min(abs(x-1236.)-34.,abs(x-1354.)-24.));
+      float band=(1.-smoothstep(124.,148.,radius))*exp(-max(seam,0.)*.05);
+      float recess=smoothstep(116.,161.,radius)*(1.-smoothstep(170.,185.,radius))
+                   *smoothstep(520.,546.,x)*(1.-smoothstep(912.,950.,x));
+      float contact=band*step(1050.,x)*(1.-step(1378.,x));
+      contact+=recess*exp(-max(0.,min(x-545.,914.-x))*.034);
+      float edge=pow(1.-clamp(n.z,0.,1.),4.);
+      float key=max(0.,dot(n,normalize(vec3(-.55,.72,.66))));
+      float fill=max(0.,dot(n,normalize(vec3(.8,.3,.45))));
+      // Long softboxes in the reflected direction stay anchored as the item turns.
+      float top=strip(r.y+.18*r.x-.62,.11,blur);
+      float left=strip(r.x+.79-.15*r.y,.035,blur)*smoothstep(-.6,.1,r.y);
+      float back=strip(r.z+.62,.035,blur);
+      float floorLight=strip(r.y-.1*r.x+.68,.06,.18);
+      vec3 lights=vec3(1.,.96,.91)*(top+.66*left)+vec3(.66,.82,1.)*(.65*back+.4*floorLight);
+      vec3 env=mix(vec3(.072,.081,.112),vec3(.55,.65,.82),smoothstep(-.28,.75,r.y));
+      env+=lights*.62;
+      vec3 chrome=(.43+.57*base)*env+.20*base;
+      // Roll bright chrome into white without clipping the blue reflections.
+      vec3 high=max(chrome-.74,0.);
+      chrome=min(chrome,vec3(.74))+.26*high/(high+.26);
+      vec3 enamel=pow(base,vec3(1.10))*(.54+.48*key+.18*fill);
+      enamel+=lights*(.09+.18*(1.-rm.x)+.16*edge)+edge*vec3(.27,.28,.37);
+      float spec=pow(max(dot(n,normalize(vec3(-.31,.42,.85))),0.),140.);
+      vec3 c=mix(enamel,chrome,metal)*.98;
+      c+=vec3(1.,.92,.87)*spec*.46;
+      c+=vec3(.18,.12,.065)*smoothstep(.26,.58,base.r-base.b)*metal;
+      float glass=smoothstep(.45,.86,base.b)*smoothstep(.27,.6,base.r-base.g);
+      c+=glass*(vec3(.16,.065,.11)+vec3(.22,.28,.21)*pow(max(n.z,0.),6.));
+      gl_FragColor=vec4(c*(1.-.34*contact),1.);
+    }`
+});
+const mat=weaponMetal(true), item=new T.Mesh(sword,steel), pivot=new T.Group();
+item.frustumCulled=false;
+pivot.add(item);scene.add(pivot);
+let selected=0, yaw, pitch, zoom, span, roll, offsetX, offsetY, panX, panY;
+const two=n=>String(n).padStart(2,'0');
+function set(w) {
+  const {id,world}=w, retro=world==='Retro';
+  item.geometry=id==='penitent'?sword:models[id]?models[id].geometry:(w.model||study)(id);
+  item.material=id==='penitent'?steel:id==='cherry'?cherry:id==='fox'?eclipse:mat(item.geometry);
+  if(id!=='penitent' && !models[id]) item.material.uniforms.finish.value=retro?2:world==='Japanese'?1:0;
+  item.position.copy(item.geometry.boundingBox.getCenter(new T.Vector3())).multiplyScalar(-2.2);
+  yaw=retro?Math.PI+.21:-.21; pitch=.085; zoom=1; panX=panY=0;
+  if(id==='cherry') { yaw=Math.PI-.08; pitch=-.49; }
+  if(id==='widow'||id==='abbot'||id==='wake') pitch=.29;
+  roll=Math.PI-({abbot:0,widow:0,wake:0,witness:0,vestry:.13,thorn:.52,tithe:.21,mire:.55,heart:0,hour:0,fang:0,railgun:1.02,shotgun:1.02,carbine:1.02,fox:.015,tide:.54,wing:.42,dusk:.89,surf:1.04,cherry:1.38}[id]??.69);
+  // Fit actual vertices in the opening pose, including asymmetric blades and ornaments.
+  span=fit();
+}
+function fit(){
+  pivot.rotation.set(pitch,yaw,roll,'ZXY');
+  const bounds=new T.Box3(), p=new T.Vector3(), a=item.geometry.attributes.position;
+  for(let k=0;k<a.count;k++) bounds.expandByPoint(p.fromBufferAttribute(a,k).multiplyScalar(2.2).add(item.position).applyQuaternion(pivot.quaternion));
+  bounds.getCenter(p); offsetX=-p.x;offsetY=-p.y;
+  bounds.getSize(p); return Math.max(p.x,p.y);
+}
+function draw(canvas,size) {
+  const scale=1.76*zoom/Math.max(span,fit());
+  pivot.rotation.set(pitch,yaw,roll,'ZXY');
+  pivot.scale.setScalar(scale);
+  pivot.position.set(offsetX*scale+panX,offsetY*scale+panY,0);
+  if(renderer.domElement.width!==size)renderer.setSize(size,size,false);
+  renderer.render(scene,cam);
+  if(canvas.width!==size)canvas.width=canvas.height=size;
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,size,size);ctx.drawImage(renderer.domElement,0,0);
+}
+function refresh(){draw($('large'),Math.min(1600,Math.max(800,$('large').clientWidth*2)))}
+function show(i){
+  selected=(i+studies.length)%studies.length;
+  const w=studies[selected];
+  $('parts').hidden=!models[w.id];
+  if(models[w.id]){ $('spread').value=0; models[w.id].spread(0); }
+  set(w);
+  dialog.style.setProperty('--c',w.color);
+  $('origin').textContent=w.world+'  ·  '+w.kind;
+  $('name').textContent=w.name;
+  const lines=w.effects||[w.effect];
+  $('effects').replaceChildren(...[w.level?'Passive relic at level '+w.level:w.status==='New'?'New design':w.status,...lines].filter(Boolean).map(t=>{
+    const line=document.createElement('div');line.textContent=t;return line;
+  }));
+  $('desc').textContent=w.lore;
+  $('index').textContent=two(selected+1)+' / '+studies.length;
+  if(!dialog.open)dialog.showModal();
+  refresh();
+}
+for(const name of new Set(catalog.map(w=>w.world))) $('world').add(new Option(name,name));
+// Draw only visible cards. The inspector owns the renderer while open.
+const pending=new Set(), specs=new WeakMap();
+let scheduled=false;
+function paintNext(){
+  scheduled=false;
+  if(dialog.open || (host && !host.open))return;
+  for(const card of pending){
+    pending.delete(card);
+    if(!card.isConnected || !card.clientWidth)continue;
+    set(specs.get(card));
+    draw(card.querySelector('canvas'),Math.min(580,Math.ceil(card.clientWidth*2)));
+    thumbnails.unobserve(card);
+    break;
+  }
+  if(pending.size)schedule();
+}
+function schedule(){
+  if(!scheduled){scheduled=true;requestAnimationFrame(paintNext)}
+}
+const thumbnails=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(entry.isIntersecting) pending.add(entry.target);
+    else pending.delete(entry.target);
+  }
+  schedule();
+},{rootMargin:'240px'});
+dialog.addEventListener('close',schedule);
+host?.addEventListener('toggle',schedule);
+const cards=new Map();
+catalog.forEach(w=>{
+  const b=document.createElement('button');b.className='card';b.dataset.id=w.id;
+  b.style.setProperty('--c',w.color);
+  b.innerHTML='<span class="meta"><span>'+w.world+'</span><b>'+w.status+'</b></span><span class="art">'+mark+'<canvas></canvas></span><span class="name">'+w.name+'</span><span class="type">'+w.kind.split('\u00b7').pop().trim()+'</span>';
+  specs.set(b,w); thumbnails.observe(b);
+  b.onclick=()=>show(studies.indexOf(w));
+  cards.set(w,b);
+});
+function filter(){
+  const q=$('search').value.trim().toLowerCase(), world=$('world').value;
+  const allowed={'New designs':['New'],Playable:['Playable','Passive'],Relics:['Passive'],'All designs':['Design','New']}[$('status').value];
+  studies=catalog.filter(w=>(!world||w.world===world)&&(!allowed||allowed.includes(w.status))&&
+    [w.name,w.kind,w.world].join(' ').toLowerCase().includes(q));
+  $('racks').replaceChildren(...studies.map(w=>cards.get(w)));
+  $('count').textContent=studies.length+' / '+catalog.length+' items';
+  $('empty').hidden=!!studies.length;
+}
+$('search').oninput=$('world').onchange=$('status').onchange=filter;
+$('clear').onclick=()=>{$('world').value=$('status').value=$('search').value='';filter()};
+filter();
+$('spread').oninput=()=>{models[studies[selected].id].spread(Number($('spread').value)/100);refresh()};
+const canvas=$('large');
+function magnify(by){zoom=Math.max(.6,Math.min(3,zoom*by));refresh()}
+$('in').onclick=()=>magnify(1.25);$('out').onclick=()=>magnify(.8);
+$('reset').onclick=()=>show(selected);
+$('next').onclick=()=>show(selected+1);$('prev').onclick=()=>show(selected-1);
+$('close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+let start;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,yaw,pitch,panX,panY,e.shiftKey]};
+canvas.onpointermove=e=>{
+  if(!canvas.hasPointerCapture(e.pointerId))return;
+  if(start[6]){
+    panX=start[4]+2*(e.clientX-start[0])/canvas.clientWidth;
+    panY=start[5]-2*(e.clientY-start[1])/canvas.clientHeight;
+    refresh();return;
+  }
+  yaw=start[2]+(e.clientX-start[0])*.012;
+  pitch=start[3]+(e.clientY-start[1])*.012;refresh();
+};
+canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0015))};
+dialog.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight')yaw+=e.key==='ArrowRight'?.18:-.18;
+  else pitch+=e.key==='ArrowUp'?.18:-.18;
+  refresh();
+};
+</script>
+</html>
