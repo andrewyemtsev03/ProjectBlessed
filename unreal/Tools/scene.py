@@ -6,9 +6,9 @@ W = M + 'M_Shrine_World.M_Shrine_World'; WF = M + 'M_Shrine_World_Flat.M_Shrine_
 ROCK = {'Color': tex('T_RockA_C'), 'Normal': tex('T_RockA_N'), 'AO Rough': tex('T_RockA_M'), 'Height': tex('T_RockA_H')}
 LICH = {'Color': tex('T_Lichen_C'), 'Normal': tex('T_Lichen_N'), 'AO Rough': tex('T_Lichen_M'), 'Height': tex('T_Lichen_H')}
 def instances():
-    instance('MI_Cliff', W, {'Tile cm': 310, 'Desaturate': .55, 'Lichen': .5, 'Snow Bias': .0}, {'Tint': (1.75, 1.75, 1.78)})
+    instance('MI_Cliff', W, {'Tile cm': 310, 'Desaturate': .7, 'Lichen': .18, 'Snow Bias': .0}, {'Tint': (1.75, 1.75, 1.78)})
     instance('MI_Masonry', W, {'Tile cm': 170, 'Desaturate': .6, 'Lichen': .4, 'Snow Bias': -.16, 'SnowDepth': .26, 'StoneRelief': .14, 'Macro Normal': .3}, {'Tint': (1.7, 1.62, 1.5)}, LICH)
-    instance('MI_Paving', W, {'Tile cm': 150, 'Desaturate': .5, 'Lichen': .35, 'Snow Bias': -.20, 'SnowDepth': .20, 'StoneRelief': .10, 'Macro Normal': .2}, {'Tint': (1.55, 1.5, 1.42)}, LICH)
+    instance('MI_Paving', W, {'Tile cm': 150, 'Desaturate': .5, 'Lichen': .12, 'Snow Bias': -.34, 'SnowDepth': .20, 'StoneRelief': .10, 'Macro Normal': .2}, {'Tint': (1.45, 1.47, 1.47)}, LICH)
     instance('MI_Carved', WF, {'Tile cm': 190, 'Desaturate': .75, 'Lichen': .12, 'Snow Bias': -.10, 'Macro Normal': .1, 'Normal Strength': .55}, {'Tint': (3.1, 3.0, 2.85)}, ROCK)
     instance('MI_ColdAsh', WF, {'Tile cm': 40, 'Desaturate': 1, 'Lichen': 0, 'Snow Bias': .42}, {'Tint': (.5, .5, .52)})
     instance('MI_FarCliff', WF, {'Tile cm': 1050, 'Desaturate': .6, 'Lichen': 0, 'Snow Bias': .06, 'Snow Noise Scale': 3.5, 'Normal Strength': 1.2}, {'Tint': (1.5, 1.55, 1.65)})
