@@ -1,0 +1,4 @@
+// node tone.mjs a.png b.png ... : how dark, how bright, what colour. Brightness percentiles (0..255) and the mean colour of six brightness bands, to lay two pictures side by side as numbers
+import {createRequire} from 'node:module';const sharp=createRequire(import.meta.url)('sharp');
+for(const f of process.argv.slice(2)){const {data:d}=await sharp(f).resize(960,540).blur(1).removeAlpha().raw().toBuffer({resolveWithObject:true}),n=d.length/3,l=new Float32Array(n);for(let i=0;i<n;i++)l[i]=d[i*3]*.2126+d[i*3+1]*.7152+d[i*3+2]*.0722;const s=Float32Array.from(l).sort(),E=[0,8,20,40,75,130,256];
+ console.log(f.split(/[\\/]/).pop().padEnd(20),'p10..99',[.1,.25,.4,.5,.6,.7,.8,.9,.95,.99].map(p=>s[p*n|0].toFixed(0)).join(' '),'|',E.slice(0,-1).map((a,k)=>{let c=[0,0,0],m=0;for(let i=0;i<n;i++)if(l[i]>=a&&l[i]<E[k+1]){m++;for(let j=0;j<3;j++)c[j]+=d[i*3+j];}return`${(m/n*100).toFixed(0)}%(${c.map(x=>(x/m).toFixed(0)).join(',')})`}).join(' '));}

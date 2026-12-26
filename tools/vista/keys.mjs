@@ -1,6 +1,6 @@
 // node keys.mjs : opens the page headless as a player would, presses every key, walks, and checks that nothing is loaded from the network and nothing throws. Also loads the painted game once.
-import {chromium} from 'playwright-core';import {spawn} from 'node:child_process';import {fileURLToPath} from 'node:url';
-const port=9000+Math.floor(Math.random()*700),srv=spawn(process.execPath,[fileURLToPath(new URL('node_modules/http-server/bin/http-server',import.meta.url)),fileURLToPath(new URL('../../game',import.meta.url)),'-p',port,'-c-1','-s','-a','127.0.0.1'],{stdio:'ignore'});let b;
+import {serve} from './serve.mjs';import {chromium} from 'playwright-core';import {fileURLToPath} from 'node:url';
+const srv=await serve(fileURLToPath(new URL('../../game',import.meta.url))),port=srv.port;let b;
 try{await new Promise(r=>setTimeout(r,700));b=await chromium.launch({headless:true,channel:'msedge',args:['--mute-audio','--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});
  const p=await b.newPage({viewport:{width:1280,height:720}}),out=[],err=[];const n={req:0};p.on('request',r=>{n.req++;const u=r.url();if(!u.startsWith(`http://127.0.0.1:${port}/`)&&!/^(data|blob):/.test(u))out.push(u)});p.on('pageerror',e=>err.push(e.message));p.on('console',m=>m.type()==='error'&&err.push(m.text()));p.on('response',r=>r.status()>=400&&err.push(r.status()+' '+r.url()));
  await p.goto(`http://127.0.0.1:${port}/vista/`);await p.waitForFunction(()=>window.VISTA?.ready,null,{timeout:60000});const st=()=>p.evaluate(()=>{const g=VISTA,c=g.rig.cam||g.rig.camera||g.camera;return{mode:g.rig.mode,tier:g.tier||g.pipe.tier?.name||g.pipe.tier,pos:c?.position.toArray().map(v=>+v.toFixed(2)),text:document.body.innerText.replace(/\s+/g,' ').slice(0,260)}});

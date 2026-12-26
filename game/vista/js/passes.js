@@ -1,11 +1,13 @@
 // The fragment shaders of the frame, in the order they run.
-import {HEAD,FRAME,LIGHTS,ENV,BRDF} from './glsl.js';
+import {HEAD,FRAME,LIGHTS,ENV,BRDF,BOUNCE} from './glsl.js';
 const top=(x='')=>`${HEAD}${FRAME}${x}in vec2 vUv;`;
 const GB=`uniform sampler2D tG0,tG1,tG2,tG3,tD;\n`;
 
 // 1. occlusion and bounce light at half size: horizon search with a 32 bit visibility mask per slice.
-// rgb = light arriving from what is on screen (last frame), a = how open the point is
-export const GI=`${top()}${GB}uniform sampler2D tPrev;uniform vec2 uHalf;uniform int uSl,uSt;uniform float uRad,uThick;out vec4 o;
+// rgb = light arriving from what is on screen (last frame), a = how open the point is. The torch's own bounce comes on top: world.js looks where its light falls and
+// leaves NV weak lamps there, which light everything around them
+export const NV=48;
+export const GI=`${top()}${GB}uniform sampler2D tPrev;uniform vec2 uHalf;uniform int uSl,uSt;uniform float uRad,uThick,uNear2;uniform vec4 uVp[${NV}],uVn[${NV}];uniform vec3 uVc;out vec4 o;
 uint bits(float a,float b){uint s=uint(clamp(a,0.,1.)*32.),n=uint(ceil(clamp(b-a,0.,1.)*32.));if(n==0u||s>31u)return 0u;uint m=n>=32u?0xFFFFFFFFu:((1u<<n)-1u);return m<<s;}
 float cnt(uint i){i=i-((i>>1u)&0x55555555u);i=(i&0x33333333u)+((i>>2u)&0x33333333u);return float((((i+(i>>4u))&0x0F0F0F0Fu)*0x01010101u)>>24u);}
 void main(){float d=textureLod(tD,vUv,0.).r;if(d>=1.){o=vec4(0,0,0,1);return;}
@@ -21,7 +23,8 @@ void main(){float d=textureLod(tD,vUv,0.).r;if(d>=1.){o=vec4(0,0,0,1);return;}
     float fall=sat(1.-ln/(R*1.6));uint b=bits(fb.x,fb.y)&~mask;if(fall>.15)mask|=b;
     if(b!=0u){vec3 sn=mat3(uV)*octD(textureLod(tG1,u,0.).xy);vec2 pu=u-textureLod(tG2,u,0.).xy;vec3 c=textureLod(tPrev,pu,0.).rgb;c=c/(1.+luma(c)*.12);gi+=c*(cnt(b)/32.)*sat(dot(N,l))*sat(dot(sn,-l)+.15);}}}
   occ+=1.-cnt(mask)/32.;}
- o=vec4(gi*2./float(uSl),occ/float(uSl));}`;
+ gi*=uNear2*2./float(uSl);if(uVc.r>0.){vec3 W=worldAt(vUv,d),M=octD(textureLod(tG1,vUv,0.).xy);float e=0.;for(int i=0;i<${NV};i++){float F=uVn[i].w;if(F<=0.)continue;vec3 D=uVp[i].xyz-W;float d2=dot(D,D);float k=dot(D,M),q=-dot(D,uVn[i].xyz);if(k>0.&&q>0.)e+=F*k*q/((d2+1e-3)*(d2+uVp[i].w));}gi+=uVc*e;}
+ o=vec4(gi,occ/float(uSl));}`;
 
 // 2. shared temporal filter for half size buffers
 export const ACC=`${top()}${GB}uniform sampler2D tNow,tHis,tHisD;uniform vec2 uHalf;uniform float uKeep,uClip;layout(location=0) out vec4 o;layout(location=1) out vec4 oD;
@@ -48,13 +51,16 @@ void main(){float d=textureLod(tD,vUv,0.).r;o=vec4(0,0,0,0);if(d>=1.)return;vec4
  vec3 dl=p1-p0;float cl=1.;if(p1.x>1.)cl=min(cl,(1.-p0.x)/dl.x);if(p1.x<0.)cl=min(cl,-p0.x/dl.x);if(p1.y>1.)cl=min(cl,(1.-p0.y)/dl.y);if(p1.y<0.)cl=min(cl,-p0.y/dl.y);dl*=cl;
  float pxl=length(dl.xy*uHalf);int n=int(clamp(pxl*.5,8.,float(uSt)));float st=1./float(n),j=blue(px,4);float tp=0.;bool hit=false;float th=0.;
  for(int i=0;i<n;i++){float tt=(float(i)+.3+j*.7)*st;tt=tt*mix(tt,1.,.55);vec3 q=p0+dl*tt;float sd=textureLod(tD,q.xy,0.).r;float rz=1./q.z,sz=linZ(sd);float prz=1./(p0.z+dl.z*tp);
-  if(sd<1.&&rz>sz&&min(prz,rz)<sz+.12+sz*.03+abs(rz-prz)*.5){float lo=tp,hi=tt;for(int k=0;k<5;k++){float m=(lo+hi)*.5;vec3 w=p0+dl*m;if(1./w.z>linZ(textureLod(tD,w.xy,0.).r))hi=m;else lo=m;}vec3 w=p0+dl*hi;float z=linZ(textureLod(tD,w.xy,0.).r);if(abs(1./w.z-z)<.15+z*.02){hit=true;th=hi;break;}}tp=tt;}
+  if(sd<1.&&rz>sz&&min(prz,rz)<sz+.12+sz*.03+abs(rz-prz)*.5){float lo=tp,hi=tt;for(int k=0;k<5;k++){float m=(lo+hi)*.5;vec3 w=p0+dl*m;if(1./w.z>linZ(textureLod(tD,w.xy,0.).r))hi=m;else lo=m;}vec3 w=p0+dl*hi;float z=linZ(textureLod(tD,w.xy,0.).r);if(abs(1./w.z-z)<.02+z*.006+abs(rz-prz)*.06){/* a ray that slips past behind something has not met it */hit=true;th=hi;break;}}tp=tt;}
  if(hit){vec2 u=p0.xy+dl.xy*th;vec2 e=smoothstep(vec2(0),vec2(.06,.08),u)*smoothstep(vec2(0),vec2(.06,.08),1.-u);o=vec4(u,min(pdf,60000.),max(e.x*e.y,.01));}else o=vec4(0,0,pdf,0);}`;
 
 // 5. every full pixel gathers the rays of its neighbours that fit its own surface
-export const RES=`${top()}${GB}${ENV}${BRDF}uniform sampler2D tRay,tPrev;uniform vec2 uHalf;uniform float uMaxR,uSSR;out vec4 o;
+export const RES=`${top()}${GB}${ENV}${BRDF}uniform sampler3D tShell;uniform vec3 uSo,uSs;uniform vec4 uSk;/* corner; 1/size; cell in metres, brightest value, lamps now, 1: there is one */uniform vec4 uTl;uniform vec3 uTc;/* the torch */
+// where the screen ends the ray goes on through a coarse picture of the whole place that knows how far the next surface is and what light it sends out
+vec4 shell(vec3 P,vec3 R,vec3 N,float ro){float t=.32,j=blue(ivec2(gl_FragCoord.xy),13);vec3 a=P+N*.10;for(int i=0;i<26;i++){vec3 p=a+R*t,u=(p-uSo)*uSs;if(any(lessThan(u,vec3(0)))||any(greaterThan(u,vec3(1))))return vec4(0);vec4 s=textureLod(tShell,u,0.);float d=s.a*2.;if(d<uSk.x*.42){vec3 c=s.rgb*s.rgb*uSk.y*uSk.z;vec3 D=uTl.xyz-p;float d2=dot(D,D);c+=uTc*.045/(d2+.3)*sat(1.-d2/(uTl.w*uTl.w));return vec4(c,1.);}t+=max(d*.92,uSk.x*.35)*(i==0?.6+.5*j:1.);if(t>16.)break;}return vec4(0);}
+uniform sampler2D tRay,tPrev;uniform vec2 uHalf;uniform float uMaxR,uSSR;out vec4 o;
 void main(){float d=textureLod(tD,vUv,0.).r;o=vec4(0);if(d>=1.)return;vec4 g=textureLod(tG1,vUv,0.);vec3 P=worldAt(vUv,d),V=normalize(uCam-P),N=octD(g.xy),R=reflect(-V,N);R=normalize(mix(R,N,g.z*g.z*g.z*g.z));
- float ao=textureLod(tG2,vUv,0.).z;vec3 env=envAt(R,g.z)*sat(1.+R.y*1.2)*mix(1.,ao,.6);if(uSSR<.5||g.z>uMaxR){o=vec4(env,0.);return;}
+ float ao=textureLod(tG2,vUv,0.).z;vec3 env=envAt(R,g.z)*sat(1.+R.y*1.2)*mix(1.,ao,.6);if(uSk.w>0.&&g.z<.75){vec3 q=R;if(g.z>.1){vec3 t,b;basis(R,t,b);vec2 k=disk(int(blue(ivec2(gl_FragCoord.xy),14)*16.),16,blue(ivec2(gl_FragCoord.xy),16))*g.z*g.z*.9;q=normalize(R+t*k.x+b*k.y);if(dot(q,N)<.02)q=R;}vec4 s=shell(P,q,N,g.z);env=mix(env,s.rgb*mix(1.,ao,.5),s.a);}if(uSSR<.5||g.z>uMaxR){o=vec4(env,0.);return;}
  float a=max(g.z*g.z,.002),nv=max(dot(N,V),.03);ivec2 px=ivec2(gl_FragCoord.xy);float rt=blue(px,6)*6.283;vec2 cs=vec2(cos(rt),sin(rt));vec4 s=vec4(0);float ws=0.,cs2=0.;float z=linZ(d);
  float spread=g.z<.07?0.:mix(.6,2.2,sat(g.z*3.));
  for(int i=0;i<5;i++){vec2 q=i==0?vec2(0):vec2(i==1||i==2?1.:-1.,i==1||i==3?1.:-1.)*spread*(i>2?.8:1.);q=vec2(q.x*cs.x-q.y*cs.y,q.x*cs.y+q.y*cs.x);vec2 u=vUv+q/uHalf;vec4 r=textureLod(tRay,u,0.);if(r.z<=0.)continue;
@@ -75,7 +81,7 @@ void main(){float d=textureLod(tD,vUv,0.).r;o=vec4(1);if(d>=1.)return;vec3 P=wor
  float cl=cloud(P);o=vec4(cl*moonSh(P,nl>.05?N:normalize(N+uMoonDir*(.1-nl)),ivec2(gl_FragCoord.xy)),cl,0.,1.);}`;
 
 // 6. light: lamps with soft shadows, contact shadows, moon, bounce, reflections
-export const LIT=`${top()}${GB}${LIGHTS}${ENV}${BRDF}uniform sampler2D tGI,tRef,tSky,tFire,tKey;uniform vec2 uHalf;uniform int uBl,uPf,uCs;uniform float uAmb,uGI,uSkyI,uSkyRot;uniform vec3 uSkyTint,uGround;uniform sampler2D tPrev;uniform vec4 uDeep;/* top, bottom, light left down there */uniform float uSunS,uGlint,uSkyCap;out vec4 o;
+export const LIT=`${top()}${GB}${LIGHTS}${ENV}${BRDF}${BOUNCE}uniform vec3 uSkyA;uniform sampler2D tGI,tRef,tSky,tFire,tKey;uniform vec2 uHalf;uniform int uBl,uPf,uCs;uniform float uAmb,uGI,uSkyI,uSkyRot;uniform vec3 uSkyTint,uGround;uniform sampler2D tPrev;uniform vec4 uDeep;/* top, bottom, light left down there */uniform float uSunS,uGlint,uSkyCap;out vec4 o;
 // ice crystals: one tiny mirror per cell, cells as big as a pixel so that they neither swim nor crawl
 float glint(vec3 P,vec3 N,vec3 H,float z,out float on){float px=z/(abs(uP[1][1])*uRes.y*.5),s=max(exp2(ceil(log2(px*1.3))),.0012);vec3 c=floor(P/s);vec2 a=hash22(c.xz+c.y*17.31),b=hash22(c.zy*1.7+c.x*3.11+5.);on=step(.955,a.x);if(on<.5)return 0.;vec3 n=normalize(N+(vec3(a.y,b)-.5)*1.7);float h=sat(dot(n,H));return pow(h,420.);}
 // flames and lamp glass are not in the depth buffer, so mirrors find them here
@@ -83,21 +89,22 @@ vec3 body(int i,vec3 P,vec3 r,float ro){vec4 b=uLBody[i];if(b.z<=0.)return vec3(
  if(b.w>.5){u.y+=.62;vec2 e=vec2(bl)/b.xy;if(abs(u.x)>1.+e.x||u.y<-1.-e.y||u.y>1.+e.y)return vec3(0);float h=0.;for(int k=0;k<5;k++){vec2 o2=k==0?vec2(0):vec2(k==1||k==2?1.:-1.,k==1||k==3?1.:-1.)*(e*.6+.012);h+=textureLod(tFire,clamp((u+o2)*.5+.5,0.,1.),0.).x;}h*=.2*smoothstep(-.96,-.5,u.y)*smoothstep(1.,.45,abs(u.x)*(1.25+.5*u.y));return .6*(vec3(1.,.24,.03)*smoothstep(.02,.4,h)+vec3(.9,.45,.09)*smoothstep(.25,.75,h)+vec3(.8,.6,.25)*smoothstep(.65,1.,h))*b.z;}
  vec2 w=1.+vec2(bl)/b.xy;vec2 e=smoothstep(w,w*.55,abs(u));return uLCol[i].rgb/max(luma(uLCol[i].rgb),1e-3)*e.x*e.y/(w.x*w.y)*b.z;}
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
-float shadow(int i,vec3 P,vec3 N,vec3 L,float dist,ivec2 px,bool dim){int nB=dim?min(uBl,3):uBl,nP=dim?min(uPf,5):uPf;if(uLMove[i].w<.5)return 1.;vec3 lp=uLPos[i].xyz;float R=max(uLPos[i].w,.005);float nl=dot(N,L);
+float shadow(int i,vec3 P,vec3 N,vec3 L,float dist,ivec2 px,bool dim){int nB=dim?min(uBl,3):uBl,nP=dim?min(uPf,5):uPf;if(uLSh[i].z==0)return 1.;vec3 lp=uLPos[i].xyz;float R=max(uLPos[i].w,.005);float nl=dot(N,L);
  vec3 d=P+N*(.012+dist*.006*(1.-nl))-lp;float len=length(d);vec3 f=d/len,t,b;basis(f,t,b);float n=blue(px,8+i);float slope=sqrt(1.-nl*nl)/max(nl,.15);
  float rs=min(R*2.2,.10*len+.02),bd=0.,bn=0.;for(int k=0;k<nB;k++){vec2 q=disk(k,nB,n)*rs;float s=shLook(i,d+t*q.x+b*q.y);if(s<len-.02-length(q)*min(slope,3.)*.5){bd+=s;bn+=1.;}}
- if(bn<.5)return 1.;bd/=bn;float pr=clamp(R*(len-bd)/max(bd,.05),len*1.2/uShRes,.35);vec3 mv=uLMove[i].xyz;mv-=f*dot(mv,f);vec3 sh=-mv*(len-bd)/max(bd,.08);
+ if(bn<.5)return 1.;bd/=bn;float pr=clamp(R*(len-bd)/max(bd,.05),len*1.2/float(uLSh[i].z),.35);vec3 mv=uLMove[i].xyz;mv-=f*dot(mv,f);vec3 sh=-mv*(len-bd)/max(bd,.08);
  float v=0.;for(int k=0;k<nP;k++){vec2 q=disk(k,nP,n)*pr;float s=shLook(i,d+sh+t*q.x+b*q.y);v+=s>len-.012-len*.004-length(q)*min(slope,3.)*.7?1.:0.;}return v/float(nP);}
 float contact(vec3 Pv,vec3 Lv,float len,float j,float bias){vec3 a=Pv+Lv*bias;float st=len/float(uCs);for(int i=0;i<uCs;i++){vec3 q=a+Lv*(float(i)+j)*st;vec4 c=uP*vec4(q,1.);vec2 u=c.xy/c.w*.5+.5;if(any(lessThan(u,vec2(0)))||any(greaterThan(u,vec2(1))))return 1.;float z=linZ(textureLod(tD,u,0.).r),dz=-q.z-z;if(dz>.002-q.z*.0008&&dz<.05+len*.25)return smoothstep(.5,1.,float(i)/float(uCs))*.6;}return 1.;}
 void main(){float d=textureLod(tD,vUv,0.).r;ivec2 px=ivec2(gl_FragCoord.xy);
  if(d>=1.){vec3 r=normalize(worldAt(vUv,.9999)-uCam);float cr=cos(uSkyRot),sr=sin(uSkyRot);vec3 q=vec3(r.x*cr-r.z*sr,max(r.y,.004),r.x*sr+r.z*cr);vec3 c=textureLod(tSky,vec2(atan(q.z,q.x)/(2.*PI)+.5,asin(q.y)/PI+.5),0.).rgb*uSkyTint*uSkyI;{float l=luma(c);if(l>uSkyCap)c=vec3(.79,1.,1.20)*uSkyCap;}/* a storm hides the bright horizon the light comes from */o=vec4(mix(uGround,c,uGround.r<0.?1.:smoothstep(-.06,.0,r.y)),1.);return;}
- vec4 g0=textureLod(tG0,vUv,0.),g1=textureLod(tG1,vUv,0.),g2=textureLod(tG2,vUv,0.);vec3 em=textureLod(tG3,vUv,0.).rgb;vec3 al=g0.rgb*g0.rgb;float me=g0.a,ro=g1.z,fl=g2.w,wat=max(-fl,0.),sno=fl>=2.&&fl<3.5?fl-2.:0.,ice=fl>=4.?fl-4.:0.,fol=fl>0.&&fl<1.5?fl:0.;vec3 N=octD(g1.xy);
- vec3 P=worldAt(vUv,d),V=normalize(uCam-P);float nv=max(dot(N,V),.03),a=ro*ro;vec3 f0=mix(vec3(mix(.04,.021,wat)),al,me),df=al*(1.-me);if(ice>0.){f0=vec3(.03);df*=.7*(1.-ice);}
- vec3 dif=vec3(0),spc=vec3(0);vec3 Pv=(uV*vec4(P,1.)).xyz;float j=blue(px,7);
- for(int i=0;i<uLN;i++){vec3 lp=uLPos[i].xyz+uLMove[i].xyz,D=lp-P;float d2=dot(D,D),rg=uLCol[i].w;if(d2>rg*rg)continue;float dist=sqrt(d2);vec3 L=D/dist;float nl=dot(N,L);float R=uLPos[i].w;
-  float wrap=fol>0.?sat(nl*.6+.4)*.6:max(nl,0.);float thru=sno>0.?sat((nl+.38)/1.38)-max(nl,0.):ice>0.?1.:0.;if(nl<=0.&&fol<=0.&&thru<=0.)continue;float nr=sat(dist/(R*3.+.02));float at=atten(d2+R*R*4.,rg)*nr*nr;vec3 E=uLCol[i].rgb*at;float lu=luma(E)*max(wrap+thru,.05);if(lu<3e-4)continue;/* where a lamp hardly counts, fewer taps do */bool dim=lu<.03;
-  float s=shadow(i,P,nl>0.?N:-N,nl>0.?L:-L*-1.,dist,px,dim);if(s>.003&&uCs>0&&fol<=0.&&!dim){float ln=min(.05-Pv.z*.045,dist*.5);s*=contact(Pv,mat3(uV)*L,min(ln,.38),j,.004-Pv.z*.0012);}
+ vec4 g0=textureLod(tG0,vUv,0.),g1=textureLod(tG1,vUv,0.),g2=textureLod(tG2,vUv,0.);vec3 em=textureLod(tG3,vUv,0.).rgb;vec3 al=g0.rgb*g0.rgb;float me=g0.a,ro=g1.z,fl=g2.w,wat=max(-fl,0.),sno=fl>=2.&&fl<3.5?fl-2.:0.,ice=fl>=4.&&fl<5.5?fl-4.:0.,clo=fl>=6.?fl-6.:0.,fol=fl>0.&&fl<1.5?fl:0.;vec3 N=octD(g1.xy);
+ vec3 P=worldAt(vUv,d),V=normalize(uCam-P);float nv=max(dot(N,V),.03),a=ro*ro;vec3 f0=mix(vec3(mix(.04,.021,wat)),al,me),df=al*(1.-me);if(clo>0.)f0=min(al*.5+.006,vec3(.04));/* wool hardly mirrors */if(ice>0.){f0=vec3(.03);df*=.7*(1.-ice);}
+ vec3 dif=vec3(0),spc=vec3(0);float sm=1e-5,sw=1e-5;/* how the small lamps around here are doing just now */vec3 Pv=(uV*vec4(P,1.)).xyz;float j=blue(px,7);
+ for(int i=0;i<uLN;i++){vec3 lp=uLPos[i].xyz+uLMove[i].xyz,D=lp-P;float d2=dot(D,D),rg=uLCol[i].w;if(d2>rg*rg)continue;{float k=uLCol[i].g/(d2+.3);sm+=k;sw+=k/max(uLMove[i].w,.05);}float dist=sqrt(d2);vec3 L=D/dist;float nl=dot(N,L);float R=uLPos[i].w;
+  float wrap=fol>0.?sat(nl*.6+.4)*.6:max(nl,0.);float thru=clo>0.?sat(nl+.3)*step(nl,0.):sno>0.?sat((nl+.38)/1.38)-max(nl,0.):ice>0.?1.:0.;if(nl<=0.&&fol<=0.&&thru<=0.)continue;float nr=sat(dist/(R*3.+.02));float at=atten(d2+R*R*4.,rg)*nr*nr;vec3 E=uLCol[i].rgb*at;float lu=luma(E)*max(wrap+thru,.05);if(lu<1e-3)continue;/* where a lamp hardly counts, fewer taps do */bool dim=lu<.05;
+  float s=shadow(i,P,nl>0.||clo>0.?N:-N,nl>0.?L:-L*-1.,dist,px,dim);if(s>.003&&uCs>0&&fol<=0.&&!dim){float ln=min(.05-Pv.z*.045,dist*.5);s*=contact(Pv,mat3(uV)*L,min(ln,.38),j,.004-Pv.z*.0012);}
   if(s<=.003)continue;E*=s;dif+=E*wrap/PI*(fol>0.?1.+.9*pow(sat(dot(-V,L)),3.):1.);
+  if(clo>0.){dif+=E*clo*.30*(sat(nl*.7+.3)-max(nl,0.))/PI;/* wool: the fuzz takes light from beside and behind and shows it at its edge */if(nl>-.25){vec3 H=normalize(L+V);float sh=sqrt(sat(1.-pow(sat(dot(N,H)),2.)));float w2=sat(nl*.8+.2);spc+=E*(al*1.4+.0008)*clo*(2.+1./.42)*pow(sh,1./.42)/(2.*PI)*w2/(4.*(w2+nv-w2*nv)+.05)*1.5;}}
   if(sno>0.){dif+=E*thru*vec3(.42,.50,.62)*sno/PI;if(nl>.02){float on;float g=glint(P,N,normalize(L+V),length(P-uCam),on);spc+=E*g*on*uGlint*sno*nl;}}// light creeps through the snow and comes out bluer
   if(ice>0.)spc+=E*ice*vec3(.66,.84,.95)*(.005+.30*pow(sat(dot(-V,normalize(L+N*.25))),5.)+.007*sat(nl)+.34*pow(sat(.22-nl),4.));// the last: the round body gathers the light on its far side
   float mir=smoothstep(.24,.08,ro)*step(1e-3,uLBody[i].z);if(mir>0.)spc+=body(i,P,reflect(-V,N),ro)*s*mir*F_Sch(f0,nv);
@@ -109,11 +116,11 @@ void main(){float d=textureLod(tD,vUv,0.).r;ivec2 px=ivec2(gl_FragCoord.xy);
  // ambient, joined from half size with depth in mind
  float z=linZ(d);vec4 gi=vec4(0);float w=0.;vec2 b=vUv*uHalf-.5,fr=fract(b);b=(floor(b)+.5)/uHalf;for(int k=0;k<4;k++){vec2 q=vec2(k&1,k>>1),u=b+q/uHalf;float ww=(q.x>0.?fr.x:1.-fr.x)*(q.y>0.?fr.y:1.-fr.y)+.01;ww*=exp(-abs(linZ(textureLod(tD,u,0.).r)-z)/(z*.01+.005));gi+=textureLod(tGI,u,0.)*ww;w+=ww;}gi/=max(w,1e-5);
  float ao=min(gi.a,1.)*mix(1.,g2.z,.8);vec3 mao=max(vec3(ao),((ao*(2.0404*al-.3324)+(-4.7951*al+.6417))*ao+(2.7552*al+.6903))*ao);// coloured bounce in cracks (Jimenez)
- float deep=mix(uDeep.z,1.,smoothstep(uDeep.y,uDeep.x,P.y));vec3 amb=envDiff(N)*uAmb*mix(1.,sat(.6+N.y*.6),.5)*deep;if(sno>0.)amb=mix(amb,envDiff(normalize(N+vec3(0.,.8,0.)))*uAmb*deep,.45*sno);dif+=amb*mao+gi.rgb*uGI*mix(1.,g2.z,.5);
+ float deep=mix(uDeep.z,1.,smoothstep(uDeep.y,uDeep.x,P.y));float sky;vec3 bo=bounce(P,N,sm/sw,sky);sky*=mix(sat(.5+N.y*.5),1.,.25+.35*sno);vec3 amb=uSkyA*uAmb*sky*deep;dif+=(amb+bo)*mao+gi.rgb*uGI*mix(1.,g2.z,.5);
  vec2 eb=envBRDF(ro,nv);float so=sat(pow(nv+ao,exp2(-16.*ro-1.))-1.+ao);vec4 rf=textureLod(tRef,vUv,0.);vec3 ref=rf.rgb*(f0*eb.x+eb.y)*mix(so,1.,rf.a*.7);
  if(ice>0.){// what stands behind the ice, bent and tinted; seen in the last frame
-  vec3 vn=mat3(uV)*N;vec2 u=vUv-vn.xy*vec2(uRes.y/uRes.x,1.)*(.085/max(z*.12,.6))*abs(uP[1][1])*.5;vec2 du=u-vUv+vec2(sign(vn.x)*.0006,0.);for(int k=0;k<5&&textureLod(tG2,u,0.).w>=4.;k++)u+=du*.8+vec2(sign(du.x)*.0012,0.);/* not through other ice: it would light itself */u-=textureLod(tG2,u,0.).xy;vec3 bg=all(greaterThan(u,vec2(0)))&&all(lessThan(u,vec2(1)))?textureLod(tPrev,u,0.).rgb:amb;bg=min(bg,vec3(6.));vec3 en=envAt(refract(-V,N,.76),.25)*uAmb*deep;
-  float edge=pow(1.-nv,2.);spc+=(mix(bg,en,.10)*vec3(.74,.86,.92)*(1.-.75*edge)+amb*vec3(.22,.31,.37)*(.06+1.5*edge*edge))*ice;}
+  vec3 vn=mat3(uV)*N;vec2 u=vUv-vn.xy*vec2(uRes.y/uRes.x,1.)*(.085/max(z*.12,.6))*abs(uP[1][1])*.5;vec2 du=u-vUv+vec2(sign(vn.x)*.0006,0.);for(int k=0;k<5&&abs(textureLod(tG2,u,0.).w-4.5)<=.6;k++)u+=du*.8+vec2(sign(du.x)*.0012,0.);/* not through other ice: it would light itself */u-=textureLod(tG2,u,0.).xy;vec3 bg=all(greaterThan(u,vec2(0)))&&all(lessThan(u,vec2(1)))?textureLod(tPrev,u,0.).rgb:amb;bg=min(bg,vec3(6.));vec3 en=envAt(refract(-V,N,.76),.25)*uAmb*deep+bo;
+  float edge=pow(1.-nv,2.);spc+=(mix(bg,en,.10)*vec3(.74,.86,.92)*(1.-.75*edge)+(amb+bo*.6)*vec3(.22,.31,.37)*(.06+1.5*edge*edge))*ice;}
  ref*=deep;o=vec4(max(df*dif+spc+ref+em,vec3(0)),1.);if(any(isnan(o))||any(isinf(o)))o=vec4(0,0,0,1);}`;
 
 // 7. fog and light in the air. Samples are placed by angle around each lamp, so halos are smooth with few steps
@@ -156,9 +163,10 @@ void main(){vec2 ip=vUv*uRes;ivec2 c0=ivec2(floor(ip));ivec2 mx=ivec2(uRes)-1;ve
  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ivec2 q=clamp(c0+ivec2(x,y),ivec2(0),mx);vec3 c=Y(tm(texelFetch(tNow,q,0).rgb));vec2 dl=vec2(q)+.5-uJit-ip;// where this sample really looked
   float k=exp(-2.29*dot(dl,dl)*uSharp);s+=c*k;w+=k;best=max(best,k);m+=c;m2+=c*c;float d=texelFetch(tD,q,0).r;if(d<dm){dm=d;dp=q;}}
  s/=w;m/=9.;vec3 sd=sqrt(max(m2/9.-m*m,0.));vec2 v=texelFetch(tG2,dp,0).xy;if(dm>=1.){vec4 q=uPVPn*vec4(worldAt(vUv,.99999),1.);v=vUv-(q.xy/q.w*.5+.5);}
- vec2 p=vUv-v;if(uCut>.5||any(lessThan(p,vec2(0)))||any(greaterThan(p,vec2(1)))){o=vec4(itm(IY(s)),1.);return;}
+ /* the fourth channel remembers what moved by itself. Where such a thing has just moved away, what is left of it in the history is thrown out at once: noisy wet stone would keep a red cape for a second */float own=0.;if(dm<1.){vec4 W=vec4(worldAt((vec2(dp)+.5)/uRes,dm),1.),qa=uVPn*W,qb=uPVPn*W;own=step(.08,length((v-(qa.xy/qa.w-qb.xy/qb.w)*.5)*uOut));}
+ vec2 p=vUv-v;if(uCut>.5||any(lessThan(p,vec2(0)))||any(greaterThan(p,vec2(1)))){o=vec4(itm(IY(s)),own);return;}if(own<.5&&texelFetch(tHis,ivec2(p*uOut),0).a>.5){o=vec4(itm(max(IY(s),0.)),0.);if(any(isnan(o))||any(isinf(o)))o=vec4(0);return;}
  vec3 h=Y(cat(tHis,p,uOut));float mvp=length(v*uOut);float g=mix(3.2,.95,sat(mvp*.6));vec3 e=sd*g+1e-4,q=h-m;vec3 u=abs(q/e);float mu=max(u.x,max(u.y,u.z));if(mu>1.)h=m+q/mu;
- float a=mix(.021,.115,sat(mvp*.12))*mix(.35,1.,best);o=vec4(itm(max(IY(mix(h,s,a)),0.)),1.);if(any(isnan(o))||any(isinf(o)))o=vec4(0,0,0,1);}`;
+ float a=mix(.021,.115,sat(mvp*.12))*mix(.35,1.,best);o=vec4(itm(max(IY(mix(h,s,a)),0.)),own);if(any(isnan(o))||any(isinf(o)))o=vec4(0);}`;
 
 // 9. depth of field, only in the inspect camera
 export const DOF=`${top()}uniform sampler2D tNow,tD;uniform float uFocus,uAper,uMaxC;uniform vec2 uOut;out vec4 o;
@@ -177,7 +185,7 @@ vec3 S(float x,float y){return textureLod(tNow,vUv+vec2(x,y)*uPx,0.).rgb;}
 void main(){vec3 s=S(0.,0.)*4.+(S(-1.,0.)+S(1.,0.)+S(0.,1.)+S(0.,-1.))*2.+S(-1.,-1.)+S(1.,1.)+S(-1.,1.)+S(1.,-1.);o=vec4(mix(textureLod(tBase,vUv,0.).rgb,s/16.,uMix),1.);}`;
 
 // 11. film: exposure, bloom, tone curve, grade, grain, vignette
-export const FILM=`${top()}uniform sampler2D tNow,tBloom;uniform vec2 uOut;uniform float uExp,uBloom,uGrain,uVig,uSharp,uSat,uCon;uniform vec3 uShC,uMidC,uHiC;out vec4 o;
+export const FILM=`${top()}uniform sampler2D tNow,tBloom;uniform vec2 uOut;uniform float uExp,uBloom,uGrain,uVig,uSharp,uSat,uCon,uBlack;uniform vec3 uShC,uMidC,uHiC;out vec4 o;
 vec3 agx(vec3 v){v=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104)*v;v=clamp(log2(max(v,1e-10)),-12.47393,4.026069);v=(v+12.47393)/(4.026069+12.47393);
  vec3 x2=v*v,x4=x2*x2;return 15.5*x4*x2-40.14*x4*v+31.96*x4-6.868*x2*v+.4298*x2+.1191*v-.00232;}
 vec3 iagx(vec3 v){v=mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116)*v;return v;}
@@ -188,7 +196,7 @@ void main(){vec2 c=vUv-.5;float r2=dot(c,c);vec2 ca=c*r2*.0022;vec3 h=vec3(px(vU
  vec3 v=agx(h);// grade in log-like display space
  float l=luma(v);v=pow(max(v,0.),vec3(uCon));v*=1.06;l=luma(v);v=l+(v-l)*uSat;
  float sh=1.-smoothstep(0.,.42,l),hi=smoothstep(.45,1.,l);v+=uShC*sh*(l*.8+.012)+uMidC*(1.-sh)*(1.-hi)*l+uHiC*hi*.1;
- v=iagx(v);v=max(v,0.);
+ v=iagx(v);v=max(v-uBlack,0.)/(1.-uBlack);
  float n=hash2(gl_FragCoord.xy+fract(uTime)*731.)+hash2(gl_FragCoord.xy*1.37+fract(uTime*1.7)*517.)-1.;v+=n*uGrain*(1.-.6*l)*(.35+l);v+=(hash2(gl_FragCoord.xy+9.)-.5)/255.;o=vec4(v,1.);}`;
 // hot air over a fire bends what is behind it
 export const HAZE=`${top()}uniform sampler2D tNow;uniform vec4 uHz[4];uniform int uHzN;out vec4 o;void main(){vec2 u=vUv;for(int i=0;i<uHzN;i++){vec2 q=(vUv-uHz[i].xy)/uHz[i].zw;float k=smoothstep(1.,.1,length(q));if(k<=0.)continue;vec2 n=vec2(textureLod(tNoise,vec2(q.x*.33,q.y*.42-uTime*.62)+float(i)*.3,0.).b,textureLod(tNoise,vec2(q.x*.37+.5,q.y*.36-uTime*.55),0.).b)-.5;u+=n*k*uHz[i].zw*.05;}o=textureLod(tNow,u,0.);}`;
