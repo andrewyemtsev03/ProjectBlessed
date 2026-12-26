@@ -1,8 +1,8 @@
 """The one wind of the shrine. Everything that moves asks the same formula: gust strength 0..1 at a place and time.
-Gusts roll across the scene along DIR at 9 m/s, a strong one about every 12 s. HLSL for materials, HLSL for Niagara, node text for blueprints, plain Python for tests."""
+Gusts roll across the scene along DIR at 9 m/s, a strong one about every 12 s, and the whole storm repeats after LOOP seconds (so simulated chains can be stored). HLSL for materials, HLSL for Niagara, node text for blueprints, plain Python for tests."""
 import math
-DIR = (.952, .307); V = 900.0                       # heading (Unreal x, y), cm/s of the gust fronts
-W = ((.30, .52, 0.0), (.20, 1.13, 1.0), (.12, 2.37, 2.1)); BASE = .40
+DIR = (.883, -.469); V = 900.0; LOOP = 60.0; K = 2 * math.pi / LOOP                       # heading (Unreal x, y), cm/s of the gust fronts
+W = ((.36, round(5 * K, 6), 0.0), (.22, round(11 * K, 6), 1.0), (.13, round(23 * K, 6), 2.1)); BASE = .44     # frequencies are whole turns per LOOP
 # materials: needs an input T (Time). GU(p) = local wind time, GUST(u) = strength
 HLSL = f'#define GU(p) (T - dot((p).xy, float2({DIR[0]}, {DIR[1]})) / {V})\n#define GUST(u) saturate({BASE}' + ''.join(f' + {a} * sin({w} * (u) + {p})' for a, w, p in W) + f')\n#define WD float3({DIR[0]}, {DIR[1]}, 0)\n'
 # Niagara: u as an expression; the swept distance is the integral, so particles speed up in gusts and never jump back

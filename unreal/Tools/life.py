@@ -43,11 +43,11 @@ def lantern():
 (event EventTick (DeltaSeconds)
   (bind loc (Variables|Default|GetHome))
   (bind s (Variables|Default|GetSeed)){wind.BP}
-  (bind lean (+ (+ 2.0 (* g 17.0)) (* (+ 2.5 (* g 9.0)) {SIN('(+ (* t 3.15) s)')})))
-  (bind cross (* (+ 2.0 (* g 8.0)) {SIN('(+ (* t 2.72) (* s 2.0))')}))
+  (bind lean (+ (+ 2.0 (* g 19.0)) (* (+ 4.0 (* g 17.0)) {SIN('(+ (* t 3.15) s)')})))
+  (bind cross (* (+ 4.0 (* g 15.0)) {SIN('(+ (* t 2.72) (* s 2.0))')}))
   (bind rv {VEC(f'(+ (* lean {wind.DIR[1]}) (* cross {wind.DIR[0]}))', f'(- (* cross {wind.DIR[1]}) (* lean {wind.DIR[0]}))', '0.0')})
   (bind q (Math|Vector|RotatorfromAxisandAngle :Axis (Math|Vector|Normalize rv) :Angle (Math|Vector|VectorLength rv)))
-  (bind twist (+ (Variables|Default|GetYaw) (* (+ 4.0 (* g 14.0)) {SIN('(+ (* t 0.83) s)')})))
+  (bind twist (+ (Variables|Default|GetYaw) (* (+ 6.0 (* g 20.0)) {SIN('(+ (* t 0.83) s)')})))
   (Transformation|SetActorRotation :self self :NewRotation (Math|Rotator|CombineRotators :A (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0 :Yaw twist) :B q)){FLICK}
   (Rendering|Components|Light|SetIntensity :self (Variables|Default|GetLamp) :NewIntensity (* (Variables|Default|GetCandelas) f)))
 """)
@@ -68,11 +68,37 @@ def turn(bone, child, want, n):   # swing a bone so that it points along `want`,
   (bind d{n} (Math|Vector|Normalize (- e{n} p{n})))
   (bind r{n} {G(bone, 'Rotation')})
   (Components|PoseableMesh|SetBoneRotationbyName :self (Variables|Default|GetPose) :BoneName "{bone}" :InRotation (Math|Rotator|CombineRotators :A r{n} :B (Math|Vector|RotatorfromAxisandAngle :Axis (Math|Vector|Normalize (Math|Vector|CrossProduct d{n} {want})) :Angle (Math|Trig|Acos(Degrees) (Math|Vector|DotProduct d{n} {want})))) :BoneSpace "WorldSpace")"""
+def feet(comp='(Variables|Default|GetPose)', names=('foot_l', 'foot_r'), low=15.0, high=19.0):
+    """a foot lands when its ankle comes back down to the ground: ask the ground what it is (tag of the walk piece), sound the step, press a print into snow"""
+    o = ''
+    for i, n in enumerate(names):
+        snd = lambda k: f'(Audio|PlaySoundatLocation :Sound (Utilities|Array|RandomArrayItem (Variables|Default|GetStep{k.title()})) :Location ft{i} :VolumeMultiplier (+ 0.55 (* sp 0.0014)) :PitchMultiplier (Math|Random|RandomFloatinRange 0.94 1.06))'
+        mat = ('/Game/Materials/MI_FX_Footprint_L.MI_FX_Footprint_L', '/Game/Materials/M_FX_Footprint.M_FX_Footprint')[i]
+        dec = f'(Rendering|Decal|SpawnDecalatLocation :DecalMaterial "{mat}" :DecalSize {VEC("14.0", "8.5", "17.0")} :Location (+ hp{i} {mix(("fw", 6.0))}) :Rotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch -90.0 :Yaw (Math|Trig|Atan2(Degrees) (.y fw) (.x fw))) :LifeSpan 90.0)'
+        o += f"""
+  (bind ft{i} (Transformation|GetSocketLocation :self {comp} :InSocketName "{n}"))
+  (bind (hr{i} ok{i}) (Collision|LineTraceByChannel :Start (+ ft{i} {VEC('0.0', '0.0', '25.0')}) :End (- ft{i} {VEC('0.0', '0.0', '90.0')}) :TraceChannel "Visibility" :bTraceComplex true :bIgnoreSelf true))
+  (bind (bh{i} ip{i} ti{i} di{i} hp{i} ipt{i} nn{i} inn{i} pm{i} ha{i}) (Collision|BreakHitResult hr{i}))
+  (bind up{i} (- (.z ft{i}) (.z hp{i})))
+  (if (and ok{i} (> up{i} {high})) (Variables|Default|SetAir{i} true))
+  (if (and (and ok{i} (Variables|Default|GetAir{i})) (and (< up{i} {low}) (> sp 25.0)))
+    (Variables|Default|SetAir{i} false)
+    (if (Actor|ActorHasTag :self ha{i} :Tag "snow")
+      {snd('snow')}
+      {dec}
+      (elif (Actor|ActorHasTag :self ha{i} :Tag "deepsnow")
+        {snd('deepsnow')}
+        {dec}
+        (elif (Actor|ActorHasTag :self ha{i} :Tag "wetstone")
+          {snd('wetstone')}
+          (else {snd('stone')})))))"""
+    return o
 def traveller():
     K = lambda k, v: f'(select (Game|Player|IsInputKeyDown :self pc :Key "{k}") {v} 0.0)'
     att = lambda c, bone: f'\n  (Transformation|AttachComponentToComponent :self (Variables|Default|Get{c}) :Parent (Variables|Default|GetPose) :SocketName "{bone}" :LocationRule "KeepWorld" :RotationRule "KeepWorld" :ScaleRule "KeepWorld" :bWeldSimulatedBodies false)'
     cpd = lambda i, v: f'\n  (Rendering|Material|SetCustomPrimitiveDataFloat :self (Variables|Default|GetCloak) :DataIndex {i} :Value {v})'
-    b = bp('BP_Traveller', '/Script/Engine.Character', dict(Walk='Vector', Candelas='float', Flicker='float', Seed='float', LastStep='Vector', Side='bool', Pace='float'), f"""
+    import sound; sound.arrays(V + '/BP_Traveller', {'Step_' + k: 'object' for k in sound.STEPS})
+    b = bp('BP_Traveller', '/Script/Engine.Character', dict(Walk='Vector', Candelas='float', Flicker='float', Seed='float', Pace='float', Air0='bool', Air1='bool'), f"""
 (event EventBeginPlay
   (Components|PoseableMesh|CopyPosefromSkeletalComponent :self (Variables|Default|GetPose) :InComponentToCopy (Variables|Character|GetMesh)){att('Hood', 'head')})
 (event EventTick (DeltaSeconds)
@@ -103,14 +129,7 @@ def traveller():
   (Rendering|Components|Light|SetIntensity :self (Variables|Default|GetTorchLight) :NewIntensity (* (Variables|Default|GetCandelas) f))
   (bind sp (Math|Vector|VectorLength vel))
   (Variables|Default|SetPace (+ (* (Variables|Default|GetPace) 0.93) (* sp 0.000163))){cpd(0, '(Variables|Default|GetPace)')}{cpd(1, '(.x fw)')}{cpd(2, '(.y fw)')}
-  (if (> (Math|Vector|VectorLength (- loc (Variables|Default|GetLastStep))) 68.0)
-    (Variables|Default|SetLastStep loc)
-    (bind sd (Variables|Default|GetSide))
-    (bind o (select sd 9.0 -9.0))
-    (Variables|Default|SetSide (not sd))
-    (if sd
-      (Rendering|Decal|SpawnDecalatLocation :DecalMaterial "/Game/Materials/M_FX_Footprint.M_FX_Footprint" :DecalSize {VEC('14.0', '8.5', '16.0')} :Location (+ loc {mix(('rt', 'o'), ('up', -90.0))}) :Rotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch -90.0 :Yaw (Math|Trig|Atan2(Degrees) (.y fw) (.x fw))) :LifeSpan 90.0)
-      (Rendering|Decal|SpawnDecalatLocation :DecalMaterial "/Game/Materials/MI_FX_Footprint_L.MI_FX_Footprint_L" :DecalSize {VEC('14.0', '8.5', '16.0')} :Location (+ loc {mix(('rt', 'o'), ('up', -90.0))}) :Rotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch -90.0 :Yaw (Math|Trig|Atan2(Degrees) (.y fw) (.x fw))) :LifeSpan 90.0))))
+{feet()})
 """)
     C = comps(b); MQ = '/Game/Characters/Mannequins'; NB = dict(BodyInstance=NC['BodyInstance'])
     setp(C['CharacterMesh0'], bVisible=False, VisibilityBasedAnimTickOption='AlwaysTickPoseAndRefreshBones', CastShadow=False)
@@ -120,7 +139,7 @@ def traveller():
     for k in ('TorchLight', 'TorchFire'): ue.call(AC, 'set_parent_component', dict(component=C[k], parent=C['Torch']))
     C = comps(b); setp(C['Torch'], StaticMesh=r(PR + 'SM_Torch.SM_Torch'), RelativeLocation=dict(X=40, Y=25, Z=40), CastShadow=False, **NC); setp(C['TorchLight'], RelativeLocation=dict(X=0, Y=0, Z=66), Mobility='Movable', CastShadows=True, bCastVolumetricShadow=True, **look.TORCH)
     if ue.call(AT, 'exists', dict(path='/Game/FX/NS_Torch')): setp(C['TorchFire'], Asset=r('/Game/FX/NS_Torch.NS_Torch'), RelativeLocation=dict(X=0, Y=-.7, Z=40))
-    setp(cdo(b), Candelas=look.TORCH['Intensity'], Flicker=1.0, Seed=2.0); done(b, 'BP_Traveller')
+    setp(cdo(b), Candelas=look.TORCH['Intensity'], Flicker=1.0, Seed=2.0); done(b, 'BP_Traveller'); sound.steps(V + '/BP_Traveller')
 def crows():
     b = bp('BP_Crow', '/Script/Engine.StaticMeshActor', dict(Home='Vector', Radius='float', Rate='float', Seed='float'), f"""
 (event EventTick (DeltaSeconds)
