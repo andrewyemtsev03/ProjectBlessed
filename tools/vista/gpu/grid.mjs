@@ -1,0 +1,3 @@
+// A sheet of pictures to look at: node tools/vista/gpu/grid.mjs out.jpg <columns> <width of one> a.png b.png ...   a.png@x,y,w,h cuts a piece out
+import sharp from 'sharp';
+const [out,c,w,...f]=process.argv.slice(2),C=+c,W=+w,H=W*9/16|0;const l=await Promise.all(f.map(async(x,i)=>{const [p,q]=x.split('@');let s=sharp(p);if(q){const [left,top,width,height]=q.split(',').map(Number);s=s.extract({left,top,width,height});}return{input:await s.resize(W,H,{fit:'cover'}).toBuffer(),left:(i%C)*W,top:(i/C|0)*H}}));await sharp({create:{width:W*C,height:H*Math.ceil(f.length/C),channels:3,background:'#000'}}).composite(l).jpeg({quality:90}).toFile(out);
