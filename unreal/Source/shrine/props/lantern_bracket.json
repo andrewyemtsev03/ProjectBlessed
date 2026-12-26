@@ -1,0 +1,8 @@
+{
+ "pivot": "centre of the pole at ground level; the foot plate lies on y=0, a spike goes 0.25 m below; the crook reaches out along +Z",
+ "hang": [0, 2.4, 0.6],
+ "lanternPivotAt": [0, 2.4, 0.6],
+ "postPivotAt": [0, 0, -0.33],
+ "postYawDegrees": 180,
+ "note": "post.glb with its pivot at postPivotAt and turned 180 degrees (plain back toward the pole) touches the two clamp plates; with the cross side toward the pole use z = -0.31; hide the node lantern_bracket_clamps when the crook stands free"
+}
