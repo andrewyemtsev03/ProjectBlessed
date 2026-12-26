@@ -1,0 +1,10 @@
+// node storm.mjs [view] [game folder] : how strong the storm reads. Nobody walks; every half second of a 12 s gust cycle two neighbouring frames are compared:
+// moved = share of the picture that changed by more than 3/255, by = mean change of the brightest 2 %. Hand in an older copy of game/ to compare builds.
+import {serve} from './serve.mjs';import {chromium} from 'playwright-core';import {fileURLToPath as F} from 'node:url';
+const [view='landing',game=F(new URL('../../game',import.meta.url))]=process.argv.slice(2),srv=await serve(game),port=srv.port;let b;
+try{await new Promise(r=>setTimeout(r,700));b=await chromium.launch({headless:true,channel:'msedge',args:['--mute-audio','--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1920,height:1080}});
+ await p.goto(`http://127.0.0.1:${port}/vista/?tier=High&shot&dpr=1`);await p.waitForFunction(()=>window.VISTA?.ready,null,{timeout:60000});await p.evaluate(()=>VISTA.hold());
+ console.log(view,await p.evaluate(async v=>{const g=VISTA,c=document.createElement('canvas');c.width=960;c.height=540;const x=c.getContext('2d',{willReadFrequently:true}),grab=()=>{x.drawImage(g.r.domElement,0,0,960,540);const d=x.getImageData(0,0,960,540).data,o=new Float32Array(960*540);for(let i=0;i<o.length;i++)o[i]=.21*d[i*4]+.72*d[i*4+1]+.07*d[i*4+2];return o};
+  g.go(v);for(let i=0;i<120;i++){g.frames(1);if(i%8===7)await new Promise(r=>setTimeout(r));}const M=[],B=[],W=[];for(let k=0;k<24;k++){for(let i=0;i<28;i++)g.frames(1);const a=grab();g.frames(2);const q=grab(),d=a.map((t,i)=>Math.abs(t-q[i]));let n=0;for(const t of d)if(t>3)n++;M.push(n/d.length*100);const s=d.slice().sort(),e=s.subarray(Math.floor(s.length*.98));B.push(e.reduce((a,b)=>a+b)/e.length);await new Promise(r=>setTimeout(r));}
+  const m=a=>a.reduce((a,b)=>a+b)/a.length,f=t=>t.toFixed(2);return`moved mean ${f(m(M))}% top ${f(Math.max(...M))}% | by ${f(m(B))} top ${f(Math.max(...B))}`},view));
+}catch(e){console.log(e.message)}finally{await b?.close();srv.kill()}

@@ -30,23 +30,24 @@ vec2 disk(int i,int n,float r){float a=float(i)*2.39996323+r*2.*PI;return vec2(c
 `;
 export const VS=`in vec3 position;out vec2 vUv;void main(){vUv=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}`;
 
-// lights and their shadows. Six faces per light in one texture array, distance in metres.
-export const MAXL=16,MAXH=16;
+// lights and their shadows: six square tiles per light somewhere in one texture array (shadows.js deals them out), distance in metres.
+export const MAXL=32,MAXH=32;
 export const LIGHTS=`
 #define MAXL ${MAXL}
-uniform int uLN,uLA;uniform vec4 uLPos[MAXL];/* xyz, source radius */uniform vec4 uLCol[MAXL];/* rgb, range */uniform vec4 uLMove[MAXL];/* sway of the flame xyz, 1 + its place among the shadow maps, 0: casts none */
+uniform int uLN,uLA;uniform vec4 uLPos[MAXL];/* xyz, source radius */uniform vec4 uLCol[MAXL];/* rgb, range */uniform vec4 uLMove[MAXL];/* sway of the flame xyz, how bright it is just now */
 uniform vec4 uLBody[MAXL];/* what a mirror shows: half width, half height, brightness, 1 = the simulated flame */
-uniform sampler2DArray tSh,tShD;uniform float uShRes,uShResD;uniform int uDyn;/* what moves before a lamp that stands still has maps of its own: one bit per light. A lamp that moves is drawn anew with everything around it */
+uniform sampler2DArray tSh;uniform ivec4 uLSh[MAXL],uLSd[MAXL];/* its shadow tiles: first layer, log2 of the tiles in a row, pixels of a tile (0: casts none), first tile. uLSd: the same for what moves before a lamp that stands still. A lamp that moves is drawn anew with everything around it */
+float tile(ivec4 s,int f,vec2 u){int t=s.w+f,m=(1<<s.y)-1;ivec2 c=ivec2(clamp(u*float(s.z),vec2(0),vec2(s.z-1)))+ivec2(t&m,(t>>s.y)&m)*s.z;return texelFetch(tSh,ivec3(c,s.x+(t>>(2*s.y))),0).r;}
 uniform vec3 uMoonDir,uMoonCol,uMoonK;/* 1/width, 1/height, depth of its map in metres */uniform vec4 uCl;/* clouds: drift x,z, 1/size, how dark */uniform mat4 uMoonVP;uniform sampler2D tMoon;uniform vec4 uMoonA[3],uMoonF;/* where the moon does not reach: stretches of path; it begins at these distances from them and depths below them */
-float shLook(int l,vec3 d){vec3 a=abs(d);float m;vec2 u;int f,n=int(uLMove[l].w)*6-6;
+float shLook(int l,vec3 d){vec3 a=abs(d);float m;vec2 u;int f;
  if(a.x>=a.y&&a.x>=a.z){m=a.x;if(d.x>0.){f=0;u=vec2(d.z,d.y);}else{f=1;u=vec2(-d.z,d.y);}}
  else if(a.y>=a.z){m=a.y;if(d.y>0.){f=2;u=vec2(d.x,d.z);}else{f=3;u=vec2(-d.x,d.z);}}
  else{m=a.z;if(d.z>0.){f=4;u=vec2(-d.x,d.y);}else{f=5;u=vec2(d.x,d.y);}}
- u=u/m*.5+.5;ivec2 c=ivec2(clamp(u*uShRes,vec2(0),vec2(uShRes-1.)));float s=texelFetch(tSh,ivec3(c,n+f),0).r;if((uDyn>>l&1)==1)s=min(s,texelFetch(tShD,ivec3(ivec2(clamp(u*uShResD,vec2(0),vec2(uShResD-1.))),n+f),0).r);return s;}
+ u=u/m*.5+.5;float s=tile(uLSh[l],f,u);if(uLSd[l].z>0)s=min(s,tile(uLSd[l],f,u));return s;}
 float sunZ(vec2 u){return texture(tMoon,u).r;}
 float atten(float d2,float range){float x=d2/(range*range);float w=sat(1.-x*x);return w*w/(d2+.02);}
 // one tap, for rain, splashes and fog
-float shTap(int i,vec3 p){if(uLMove[i].w<.5)return 1.;vec3 d=p-uLPos[i].xyz;return shLook(i,d)>length(d)-.06?1.:0.;}
+float shTap(int i,vec3 p){if(uLSh[i].z==0)return 1.;vec3 d=p-uLPos[i].xyz;return shLook(i,d)>length(d)-.06?1.:0.;}
 float moonTap(vec3 p){vec4 q=uMoonVP*vec4(p,1.);vec3 s=q.xyz*.5+.5;if(any(lessThan(s,vec3(0)))||any(greaterThan(s,vec3(1))))return 1.;return sunZ(s.xy)>s.z-.05/uMoonK.z?1.:0.;}
 // clouds pass before the moon, and the storm swallows it over the path: 1 in the clear, less elsewhere. The same for ground, fog and flakes
 float cloud(vec3 p){vec2 q=(p.xz-uMoonDir.xz/max(uMoonDir.y,.2)*p.y)*uCl.z+uCl.xy;float n=textureLod(tNoise,q,0.).r*.72+textureLod(tNoise,q*2.6+.3,0.).g*.28;float d=99.;if(uMoonF.y>0.){for(int i=0;i<3;i++){vec2 a=uMoonA[i].xy,b=uMoonA[i].zw-a,c=p.xz-a;d=min(d,length(c-b*sat(dot(c,b)/max(dot(b,b),1e-4))));}d=max(smoothstep(uMoonF.x,uMoonF.y,d),smoothstep(uMoonF.z,uMoonF.w,-p.y));}else d=1.;return d*(1.-uCl.w*(1.-smoothstep(.34,.56,n)));}
@@ -64,6 +65,12 @@ export const ENV=`
 uniform highp samplerCube tEnv;uniform float uEnvLod;
 vec3 envAt(vec3 d,float r){float k=1.-r;return textureLod(tEnv,d,uEnvLod*(1.-k*k)).rgb;}
 vec3 envDiff(vec3 n){return textureLod(tEnv,n,uEnvLod).rgb;}
+`;
+// the baked light of the place (bounce.js): what arrives after its first bounce, for the big fire and for the small lamps, and how much sky is seen
+export const BOUNCE=`
+uniform sampler3D tVol;uniform vec3 uVo,uVs;uniform vec4 uVk;/* corner; 1/size; fire now, small lamps now, half a cell in z, metres of a cell */
+vec3 toward(vec3 e,vec3 d,vec3 n){float r=min(length(d),.98);if(r<1e-3)return e;float h=sat(.5+.5*dot(d,n)/r),a=(1.-r)/(1.+r);return e*(a+(1.-a)*(2.+2.*r)*pow(h,1.+2.*r));}/* light by direction from four numbers (Geomerics) */
+vec3 bounce(vec3 P,vec3 N,float small,out float sky){vec3 u=(P+N*uVk.w*.55-uVo)*uVs;vec3 q=abs(u-.5)*2.;float out1=sat((max(q.x,max(q.y,q.z))-.96)*25.);u=vec3(clamp(u.xy,0.,1.),clamp(u.z,uVk.z,1.-uVk.z)*.25);vec4 a=textureLod(tVol,u,0.),b=textureLod(tVol,u+vec3(0,0,.25),0.);vec3 da=textureLod(tVol,u+vec3(0,0,.5),0.).xyz,db=textureLod(tVol,u+vec3(0,0,.75),0.).xyz;sky=mix(a.w,.6,out1);return(toward(a.rgb,da,N)*uVk.x+toward(b.rgb,db,N)*uVk.y*small)*(1.-out1);}
 `;
 // split sum without a lookup table (Karis)
 export const BRDF=`

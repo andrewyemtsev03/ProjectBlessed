@@ -1,0 +1,3 @@
+// node crop.mjs out.png file x y w h [file x y w h ...] : pieces of pictures at 960 wide, two to a row
+import {createRequire} from 'node:module';const sharp=createRequire(import.meta.url)('sharp');const [out,...a]=process.argv.slice(2),l=[];while(a.length)l.push(a.splice(0,5));const H=Math.round(960*l[0][4]/l[0][3]);
+await sharp({create:{width:l.length>1?1920:960,height:H*Math.ceil(l.length/2),channels:3,background:'#000'}}).composite(await Promise.all(l.map(async([f,x,y,w,h],i)=>({input:await sharp(f).extract({left:+x,top:+y,width:+w,height:+h}).resize(960,H,{fit:'fill'}).toBuffer(),left:960*(i%2),top:H*(i>>1)})))).png().toFile(out);

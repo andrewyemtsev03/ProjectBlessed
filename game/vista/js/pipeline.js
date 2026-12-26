@@ -4,9 +4,9 @@ import {VS,MAXL} from './glsl.js';import * as F from './passes.js';import {quali
 export const fireTex={value:new THREE.DataTexture(new Uint8Array(4),1,1)};fireTex.value.needsUpdate=true;// the flame simulation puts its picture here
 
 export const TIERS={
- High:{name:'High',scale:1,ssr:1,half:.5,sl:2,st:7,rayN:56,blk:6,pcf:12,cs:12,vol:8,volHalf:.42,pom:48,mip:0,dof:true,shadow:1024,moon:2048,shadowD:512,dyn:true,lantern:2,trail:4096,rain:1,aniso:16,blur:1},
- Medium:{name:'Medium',scale:.77,ssr:1,half:.5,sl:1,st:6,rayN:36,blk:4,pcf:7,cs:8,vol:7,volHalf:.4,pom:30,mip:-.3,dof:true,shadow:768,moon:2048,shadowD:512,lantern:2,trail:2048,rain:.7,aniso:8,blur:1},
- Low:{name:'Low',scale:.75,ssr:0,half:.5,sl:1,st:4,rayN:0,blk:3,pcf:4,cs:0,vol:5,volHalf:.34,pom:16,mip:-.5,dof:false,shadow:512,moon:1024,shadowD:384,lantern:4,trail:2048,rain:.45,aniso:4,blur:1}};
+ High:{name:'High',scale:1,ssr:1,half:.5,sl:2,st:7,rayN:56,blk:5,pcf:9,cs:9,vol:8,volHalf:.36,pom:48,mip:0,dof:true,shadow:1024,moon:2048,dyn:true,lantern:2,trail:4096,rain:1,aniso:16,blur:1},
+ Medium:{name:'Medium',scale:.77,ssr:1,half:.5,sl:1,st:6,rayN:36,blk:4,pcf:7,cs:8,vol:7,volHalf:.4,pom:30,mip:-.3,dof:true,shadow:768,moon:2048,lantern:2,trail:2048,rain:.7,aniso:8,blur:1},
+ Low:{name:'Low',scale:.75,ssr:0,half:.5,sl:1,st:4,rayN:0,blk:3,pcf:4,cs:0,vol:5,volHalf:.34,pom:16,mip:-.5,dof:false,shadow:512,moon:1024,lantern:4,trail:2048,rain:.45,aniso:4,blur:1}};
 const HF=THREE.HalfFloatType,LN=THREE.LinearFilter,NR=THREE.NearestFilter;
 const rt=(w,h,o={})=>new THREE.WebGLRenderTarget(Math.max(1,w|0),Math.max(1,h|0),{type:HF,minFilter:LN,magFilter:LN,depthBuffer:false,stencilBuffer:false,...o});
 const halton=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
@@ -14,7 +14,12 @@ const M=()=>({value:new THREE.Matrix4()}),V2=(x=0,y=0)=>({value:new THREE.Vector
 
 /* uniforms every shader shares, one set of objects, updated once a frame */
 export const frame={uV:M(),uP:M(),uIP:M(),uIV:M(),uVP:M(),uIVP:M(),uVPn:M(),uPVPn:M(),uIVPn:M(),uCam:V3(),uRes:V2(),uFull:V2(),uTime:N(),uDt:N(),uFrame:N(),uNear:N(.1),uFar:N(200),tBlue:T(),tNoise:T(),tN3:T(),uWd:{value:new THREE.Vector4(1,0,0,0)},uWo:{value:new THREE.Vector4()}};
-export const lights={uLN:N(),uLPos:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLCol:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLMove:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLBody:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},tSh:T(),uShRes:N(1024),uMoonDir:V3(0,1,0),uMoonCol:V3(),uMoonVP:M(),uMoonK:V3(1,1,1),uCl:{value:new THREE.Vector4(0,0,.014,0)},tMoon:T(),tShD:T(),uShResD:N(512),uDyn:N(0),uMoonA:{value:Array.from({length:3},()=>new THREE.Vector4())},uMoonF:{value:new THREE.Vector4()},uLA:N(0),uLv:{value:new Float32Array(MAXL).fill(1)}};
+export const lights={uLN:N(),uLPos:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLCol:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLMove:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLBody:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},tSh:T(),uLSh:{value:new Int32Array(MAXL*4)},uLSd:{value:new Int32Array(MAXL*4)},uMoonDir:V3(0,1,0),uMoonCol:V3(),uMoonVP:M(),uMoonK:V3(1,1,1),uCl:{value:new THREE.Vector4(0,0,.014,0)},tMoon:T(),uMoonA:{value:Array.from({length:3},()=>new THREE.Vector4())},uMoonF:{value:new THREE.Vector4()},uLA:N(0),uLv:{value:new Float32Array(MAXL).fill(1)}};
+const flat=new THREE.Data3DTexture(new Float32Array([0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0]),1,1,4);flat.type=THREE.FloatType;flat.needsUpdate=true;
+// the light of the place after its first bounce: baked for what stands still (bounce.js), found anew every frame for the torch (world.js)
+export const bounced={tVol:{value:flat},uVo:V3(-500,-500,-500),uVs:V3(.001,.001,.001),uVk:{value:new THREE.Vector4(0,0,.5,.45)},uSkyA:V3()};
+export const shell={tShell:{value:flat},uSo:V3(),uSs:V3(),uSk:{value:new THREE.Vector4()},uTl:{value:new THREE.Vector4(0,-90,0,1)},uTc:V3()};
+export const sprung={uVp:{value:Array.from({length:F.NV},()=>new THREE.Vector4())},uVn:{value:Array.from({length:F.NV},()=>new THREE.Vector4())},uVc:V3()};
 export const env={tEnv:T(),uEnvLod:N(5)};
 setFrame(frame);
 
@@ -27,12 +32,12 @@ export class Pipeline{
  constructor(renderer,o={}){this.r=renderer;this.probe=!!o.probe;this.frameNo=0;this.cut=true;this.t={};this.look={exp:1,bloom:.05,grain:.05,vig:.5,sharp:.12,sat:1.05,con:1.12,shadows:[-.05,.02,.13],mids:[.03,0,-.03],highs:[.1,.02,-.1],amb:1,gi:1,air:1,fogG:.62};
   const G={tG0:T(),tG1:T(),tG2:T(),tG3:T(),tD:T()};this.G=G;const sky={tSky:T(),uSkyRot:N(),uSkyI:N(1),uSkyTint:V3(1,1,1),uDeep:{value:new THREE.Vector4(-1e4,-2e4,1,0)},uSunS:N(1),uGlint:N(0),uSkyCap:N(1e4),uGround:V3(-1,0,0)};this.sky=sky;
   this.fog={uFog:{value:new THREE.Vector4(.02,3,.002,1)},uFogC:V3(),uFogM:V3(),uFogF:V3(),uBank:{value:new THREE.Vector4()},uBankC:V3(),uBankD:V3(),uVeil:{value:new THREE.Vector4()},uShaft:{value:new THREE.Vector4(26,0,0,0)}};
-  this.p={gi:new Pass(F.GI,{...G,tPrev:T(),uHalf:V2(),uSl:N(2),uSt:N(6),uRad:N(1.6),uThick:N(.35)}),acc:new Pass(F.ACC,{...G,tNow:T(),tHis:T(),tHisD:T(),uHalf:V2(),uKeep:N(.9),uClip:N(1.5)}),blur:new Pass(F.BLUR,{...G,tNow:T(),uHalf:V2(),uDir:V2(),uNrm:N(8)}),
-   ssr:new Pass(F.SSR,{...G,uHalf:V2(),uSt:N(48),uMaxR:N(.55)}),res:new Pass(F.RES,{...G,...env,tRay:T(),tPrev:T(),uHalf:V2(),uMaxR:N(.55),uSSR:N(1)}),
-   lit:new Pass(F.LIT,{...G,...lights,...env,...sky,tGI:T(),tRef:T(),tFire:fireTex,tKey:T(),tPrev:T(),uHalf:V2(),uBl:N(6),uPf:N(10),uCs:N(10),uAmb:N(1),uGI:N(1)}),
+  this.p={gi:new Pass(F.GI,{...G,tPrev:T(),uHalf:V2(),uSl:N(2),uSt:N(6),uRad:N(1.6),uThick:N(.35),uNear2:N(1),...sprung}),acc:new Pass(F.ACC,{...G,tNow:T(),tHis:T(),tHisD:T(),uHalf:V2(),uKeep:N(.9),uClip:N(1.5)}),blur:new Pass(F.BLUR,{...G,tNow:T(),uHalf:V2(),uDir:V2(),uNrm:N(8)}),
+   ssr:new Pass(F.SSR,{...G,uHalf:V2(),uSt:N(48),uMaxR:N(.55)}),res:new Pass(F.RES,{...G,...env,...shell,tRay:T(),tPrev:T(),uHalf:V2(),uMaxR:N(.55),uSSR:N(1)}),
+   lit:new Pass(F.LIT,{...G,...lights,...env,...bounced,...sky,tGI:T(),tRef:T(),tFire:fireTex,tKey:T(),tPrev:T(),uHalf:V2(),uBl:N(6),uPf:N(10),uCs:N(10),uAmb:N(1),uGI:N(1)}),
    key:new Pass(F.KEY,{...G,...lights,uSunS:sky.uSunS,uBl:N(6),uPf:N(10)}),vol:new Pass(F.VOL,{...lights,...this.fog,tD:G.tD,uSt:N(10),uG:N(.6),uAir:N(1)}),fog:new Pass(F.FOG,{tNow:T(),tVol:T(),tD:G.tD,uHalf:V2()}),
    taa:new Pass(F.TAA,{...G,tNow:T(),tHis:T(),uOut:V2(),uJit:V2(),uCut:N(1),uSharp:N(1)}),dof:new Pass(F.DOF,{tNow:T(),tD:G.tD,uFocus:N(5),uAper:N(.01),uMaxC:N(.012),uOut:V2()}),
-   down:new Pass(F.DOWN,{tNow:T(),uPx:V2(),uFirst:N()}),up:new Pass(F.UP,{tNow:T(),tBase:T(),uPx:V2(),uMix:N(.6)}),film:new Pass(F.FILM,{tNow:T(),tBloom:T(),uOut:V2(),uExp:N(1),uBloom:N(.05),uGrain:N(.04),uVig:N(.4),uSharp:N(.1),uSat:N(1),uCon:N(1),uShC:V3(),uMidC:V3(),uHiC:V3()}),copy:new Pass(F.COPY,{tNow:T()}),haze:new Pass(F.HAZE,{tNow:T(),uHz:{value:Array.from({length:4},()=>new THREE.Vector4())},uHzN:N(0)})};
+   down:new Pass(F.DOWN,{tNow:T(),uPx:V2(),uFirst:N()}),up:new Pass(F.UP,{tNow:T(),tBase:T(),uPx:V2(),uMix:N(.6)}),film:new Pass(F.FILM,{tNow:T(),tBloom:T(),uOut:V2(),uExp:N(1),uBloom:N(.05),uGrain:N(.04),uVig:N(.4),uSharp:N(.1),uSat:N(1),uCon:N(1),uBlack:N(0),uShC:V3(),uMidC:V3(),uHiC:V3()}),copy:new Pass(F.COPY,{tNow:T()}),haze:new Pass(F.HAZE,{tNow:T(),uHz:{value:Array.from({length:4},()=>new THREE.Vector4())},uHzN:N(0)})};
   this.setTier(o.tier||TIERS.High);this.timer=null;}
  setTier(t){this.tier=t;if(!this.probe){quality.steps.value=t.pom;quality.mip.value=t.mip;}if(this.w)this.resize(this.w,this.h);}
  resize(W,H){this.w=W;this.h=H;for(const k in this.t)this.t[k].dispose();const s=this.probe?1:this.tier.scale,w=Math.round(W*s),h=Math.round(H*s),hw=Math.round(w*this.tier.half),hh=Math.round(h*this.tier.half),vw=Math.round(w*this.tier.volHalf),vh=Math.round(h*this.tier.volHalf);this.iw=w;this.ih=h;
@@ -56,7 +61,7 @@ export class Pipeline{
   this.mark('gbuffer');r.setRenderTarget(t.g);r.clear(true,true,false);r.render(world.solid,cam);
   const cur=n&1,prev=cur?t.taaA:t.taaB,next=cur?t.taaB:t.taaA;const hv=(u)=>u.value.set(...this.half);
   // occlusion and bounce
-  this.mark('gi');p.gi.u.tPrev.value=prev.texture;hv(p.gi.u.uHalf);p.gi.u.uSl.value=pr?3:q.sl;p.gi.u.uSt.value=pr?6:q.st;p.gi.to(r,t.gi);let gi=t.gi;
+  this.mark('gi');p.gi.u.tPrev.value=prev.texture;p.gi.u.uNear2.value=L.near??1;hv(p.gi.u.uHalf);p.gi.u.uSl.value=pr?3:q.sl;p.gi.u.uSt.value=pr?6:q.st;p.gi.to(r,t.gi);let gi=t.gi;
   if(!pr){const a=cur?t.giA:t.giB,b=cur?t.giB:t.giA;const u=p.acc.u;u.tNow.value=t.gi.texture;u.tHis.value=b.textures[0];u.tHisD.value=b.textures[1];hv(u.uHalf);u.uKeep.value=this.cut?0:.93;u.uClip.value=2.2;p.acc.to(r,a);gi=a;}
   {const u=p.blur.u;hv(u.uHalf);u.uNrm.value=8;u.tNow.value=(gi.textures||[gi.texture])[0];u.uDir.value.set(1.4,0);p.blur.to(r,t.gi1);u.tNow.value=t.gi1.texture;u.uDir.value.set(0,1.4);p.blur.to(r,t.gi);}
   // reflections
@@ -79,7 +84,7 @@ export class Pipeline{
   this.mark('rain');if(world.rain){r.setRenderTarget(img);r.render(world.rain,cam);}
   this.mark('bloom');{const u=p.down.u;let src=img,sw=this.w,sh=this.h;this.bl.forEach(([d],i)=>{u.tNow.value=src.texture;u.uPx.value.set(1/sw,1/sh);u.uFirst.value=i?0:1;p.down.to(r,d);src=d;sw=d.width;sh=d.height;});
    const v=p.up.u;for(let i=this.bl.length-2;i>=0;i--){const [d,up]=this.bl[i];v.tNow.value=src.texture;v.tBase.value=d.texture;v.uPx.value.set(1/src.width,1/src.height);v.uMix.value=.58;p.up.to(r,up);src=up;}
-   const f=p.film.u;f.tNow.value=img.texture;f.tBloom.value=src.texture;f.uOut.value.set(this.w,this.h);f.uExp.value=L.exp;f.uBloom.value=L.bloom;f.uGrain.value=L.grain;f.uVig.value=L.vig;f.uSharp.value=L.sharp*(q.scale<1?1.5:1);f.uSat.value=L.sat;f.uCon.value=L.con;f.uShC.value.set(...L.shadows);f.uMidC.value.set(...L.mids);f.uHiC.value.set(...L.highs);}
+   const f=p.film.u;f.tNow.value=img.texture;f.tBloom.value=src.texture;f.uOut.value.set(this.w,this.h);f.uExp.value=L.exp;f.uBloom.value=L.bloom;f.uGrain.value=L.grain;f.uVig.value=L.vig;f.uSharp.value=L.sharp*(q.scale<1?1.5:1);f.uSat.value=L.sat;f.uCon.value=L.con;f.uBlack.value=L.black??0;f.uShC.value.set(...L.shadows);f.uMidC.value.set(...L.mids);f.uHiC.value.set(...L.highs);}
   this.mark('film');
   if(this.debug){p.copy.u.tNow.value=this.debug==='gi'?t.gi.texture:this.debug==='ref'?ref:this.debug==='fire'?fireTex.value:this.debug==='vol'?t.vol.texture:this.debug==='bloom'?this.bl[0][1].texture:t.g.textures[+this.debug]||t.lit.texture;p.copy.to(r,null);}
   else p.film.to(r,null);
