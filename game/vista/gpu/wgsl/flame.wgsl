@@ -7,7 +7,7 @@ fn hot(q0:vec3f)->vec2f{let r=A.s.x;let m=q0*A.n.xyz*A.n.w;let t=F.uTime*select(
  let d=vec2f(cloud3(a*.17).g,cloud3(a*.17+vec3f(.4,0.,.7)).g)-.5;let q=q0+vec3f(d.x,0.,d.y)*(.03+.16*q0.y);if(any(q<vec3f(0.))||any(q>vec3f(1.))){return vec2f(0.);}var g=textureSampleLevel(tT,sCla,q,0.).xy;if(g.x<.02&&g.y<.03){return vec2f(0.);}
  let big=r>.2;let n=cloud3(a*select(.20,.40,big)+vec3f(d.x,0.,d.y)*.12).g*.62+cloud3(a*select(.46,1.05,big)+.3).g*.38;let h=m.y/r;g.x=sat(g.x-(n-.36)*(.55+.55*smoothstep(.2,2.4,h))*select(.62,1.,big));
  // what leans over the rim does not hang down outside of it
- let c=q0.xz-.5;g*=mix(smoothstep(1.12,.92,length(c)*A.n.x*A.n.w/r),1.,smoothstep(.30,.62,h));return g;}
+ if(A.k.w>0.){return g;}let c=q0.xz-.5;g*=mix(smoothstep(1.12,.92,length(c)*A.n.x*A.n.w/r),1.,smoothstep(.30,.62,h));return g;}
 fn soot(t:f32,y:f32)->vec4f{let c=mix(mix(vec3f(1.,.13,.008)*.7,vec3f(1.,.33,.042)*2.8,smoothstep(.10,.42,t)),vec3f(1.,.58,.17)*6.5,smoothstep(.42,.92,t));return vec4f(c,smoothstep(.02,.30,t));}
 // one step through it: light so far, how much of what lies behind is hidden
 fn burnt(e:vec4f,h:vec2f,y:f32,k:f32)->vec4f{let c=soot(h.x,y);let d=1.-exp(-c.a*k*4.2);let s=(1.-d)*(1.-exp(-h.y*k*.5));return vec4f(e.rgb+(1.-e.a)*c.rgb*d,e.a+(1.-e.a)*(d+s));}

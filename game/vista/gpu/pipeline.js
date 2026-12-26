@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {frame,TIERS,quality} from './frame.js';import {Block} from './gfx.js';
 export {frame,TIERS};export {fireTex} from './frame.js';
-export const FILES=['common','lamps','rays','probes','probes-write','probes-find','snowfall','shadow','skin','prep','tiles','gi','temporal','blur','mirror','resolve','light','air','join','taa','fire','flame','flame-draw','flame-look','sprite','candle','spark','glass','snow','trail','lens','film','first','medium','medium-at'];
+export const FILES=['common','lamps','rays','probes','probes-write','probes-find','snowfall','shadow','skin','prep','tiles','gi','temporal','blur','mirror','resolve','light','air','join','taa','fire','flame','flame-draw','flame-look','sprite','candle','spark','glass','snow','trail','lens','film','first','medium','medium-at','toll','grain-move','grain','edge','blow','steel','gleam'];
 const halton=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r},M4=()=>new THREE.Matrix4(),U=globalThis.GPUBufferUsage?.UNIFORM;
 export class Pipeline{
  constructor(g){this.g=g;this.frameNo=0;this.cut=true;this.look={};const K=(n,f=n,e)=>g.kernel(n,[f],e);this.k={prep:K('prep'),tiles:K('tiles'),gi:K('gi'),acc:K('temporal'),blur:K('blur'),mir:K('mirror'),res:K('resolve'),lit:K('light'),air:K('air'),med:K('medium'),join:K('join'),taa:K('taa'),heat:K('lens heat','lens','heat'),dof:K('dof','lens','dof'),down:K('glare down','lens','down'),up:K('glare up','lens','up')};
@@ -26,14 +26,14 @@ export class Pipeline{
   k.mir.run(e,{...room,hz:t.hz,hc:t.hc,hn:t.hn,g2,tPrev:prev,oC:t.rayC,oR:t.rayR},hw/8,hh/8);k.res.run(e,{hz:t.hz,tD,g1,g4,tC:t.rayC,tR:t.rayR,oC:t.ref},w/8,h/8);
   k.acc.run(e,{tNow:t.ref,tHis:t.refH[p],tHisZ:t.refZ[p],tZ:t.hz,g2,oC:t.refH[c],oZ:t.refZ[c],A:u.refA,tRay:t.rayR},w/8,h/8);
   k.lit.run(e,{tD,g0,g1,g2,g3,g4,hz:t.hz,tAO:t.ao2,tS:t.sh,tC:t.shC,tRef:t.refH[c],tT:t.tile,tPrev:prev,tFlame:world.fires.look,oC:t.lit},w/8,h/8);
-  {const s=g.pass(e,'glass',[t.lit]);world.fires.glass(s,tD);s.end();}
+  {const s=g.pass(e,'glass',[t.lit]);world.fx?.glow(s,tD,g0,g1);world.fires.glass(s,tD);s.end();}
   k.med.run(e,{oM:this.med},40,23,14);k.air.run(e,{tD,tM:this.med,oC:t.air,oZ:t.airZ},vw/8,vh/8);k.acc.run(e,{tNow:t.air,tHis:t.airH[p],tHisZ:t.airY[p],tZ:t.airZ,g2,oC:t.airH[c],oZ:t.airY[c],A:u.airA,tRay:t.rayR},vw/8,vh/8);k.blur.run(e,{tNow:t.airH[c],tZ:t.airZ,tN:t.airH[c],tAge:t.airY[c],oC:t.air1,A:u.b3},vw/8,vh/8);
   k.join.run(e,{tNow:t.lit,tVol:t.air1,tZ:t.airZ,tD,oC:t.joined},w/8,h/8);k.taa.run(e,{tNow:t.joined,tHis:prev,g2,tD,oC:now},this.w/8,this.h/8);
   // hot air; then flames and snow, which never stand still and get every pixel of the screen
-  {const f=new Float32Array(24),v=new THREE.Vector3(),a=new THREE.Vector3();let m=0;for(const z of world.haze){v.set(...z.pos);v.y+=z.height*1.15;const s=v.clone().applyMatrix4(frame.uV.value);if(s.z>-.3||m>3)continue;a.copy(v).applyMatrix4(frame.uVPn.value);const j=frame.uP.value.elements[5]*.5/-s.z;f.set([a.x*.5+.5,.5-a.y*.5,z.height*.62*j*this.h/this.w,z.height*1.15*j],4+4*m++);}f[0]=m;Q.writeBuffer(u.heat,0,f);k.heat.run(e,{tNow:now,oC:t.out,tD,tBase:now,A:u.heat},this.w/8,this.h/8);}
-  {const s=g.pass(e,'flames',[t.out]);world.fires.draw(s,tD);s.end();}let img=t.out;
+  {const f=new Float32Array(24),v=new THREE.Vector3(),a=new THREE.Vector3();let m=0;for(const z of world.haze){v.set(...z.pos);v.y+=z.height*1.15;const s=v.clone().applyMatrix4(frame.uV.value);if(s.z>-.3||m>3)continue;a.copy(v).applyMatrix4(frame.uVPn.value);const j=frame.uP.value.elements[5]*.5/-s.z;f.set([a.x*.5+.5,.5-a.y*.5,z.height*.62*j*this.h/this.w,z.height*1.15*j],4+4*m++);}f[0]=m;Q.writeBuffer(u.heat,0,f);const b=world.fx?.busy;k.heat.run(e,{tNow:now,oC:b?t.dof:t.out,tD,tBase:now,A:u.heat},this.w/8,this.h/8);if(b)world.fight.blow.run(e,{tNow:t.dof,tD,g1,oC:t.out},this.w/8,this.h/8);}
+  {const s=g.pass(e,'flames',[t.out]);world.fires.draw(s,tD);world.fx?.blade(s,tD);s.end();}let img=t.out;
   if(q.dof&&o.dof){Q.writeBuffer(u.dof,0,new Float32Array([o.dof.focus,o.dof.aperture,.012,0]));k.dof.run(e,{tNow:img,oC:t.dof,tD,tBase:img,A:u.dof},this.w/8,this.h/8);img=t.dof;}
-  if(world.weather.on){const s=g.pass(e,'snow',[img]);world.weather.draw(s,tD,world.heat);s.end();}
+  if(world.weather.on){const s=g.pass(e,'snow',[img]);world.weather.draw(s,tD,world.heat);world.fx?.draw(s,tD,g0,g1);s.end();}
   {let src=img;this.bl.forEach(([d,,,x,y],i)=>{this.dn??=[0,1].map(i=>g.buf('par',new Float32Array([i?0:1,...Array(19).fill(0)]),U));k.down.run(e,{tNow:src,oC:d,tD,tBase:img,A:this.dn[i?1:0]},x/8,y/8);src=d;});for(let i=this.bl.length-2;i>=0;i--){const [d,up,,x,y]=this.bl[i];if(!this.up0)this.up0=g.buf('par',new Float32Array([L.spread??.58,...Array(19).fill(0)]),U);k.up.run(e,{tNow:src,oC:up,tD,tBase:d,A:this.up0},x/8,y/8);src=up;}
    Q.writeBuffer(u.film,0,new Float32Array([L.exp,L.bloom,L.grain??.03,L.vig,L.sharp*(q.scale<1?1.4:1),L.sat,L.con,L.black??0,...L.shadows,0,...L.mids,0,...L.highs,0]));const v=r.backend.context.getCurrentTexture().createView(),s=g.pass(e,'film',[v],{clear:true});
    const D=this.debug,pic=D&&(t[D]?[].concat(t[D])[c]||t[D]:this[D]||world.fires[D]);if(pic){const b=this.ub??=g.buf('film',80,U);Q.writeBuffer(b,0,new Float32Array([this.gain??1,this.alpha?1:0]));this.show.use(s,{tNow:Array.isArray(t[D])?t[D][c]:pic,tBloom:src,A:b});}else this.film.use(s,{tNow:img,tBloom:src,A:u.film});s.draw(3);s.end();}
