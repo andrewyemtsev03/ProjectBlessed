@@ -15,3 +15,13 @@ Licence of everything below: CC0 1.0 (public domain, no attribution required).
 | Ice002, Ice003 | ice, icicles | https://ambientcg.com/a/Ice002 , https://ambientcg.com/a/Ice003 |
 
 Licence pages: https://polyhaven.com/license , https://docs.ambientcg.com/license/
+
+## Not CC0
+
+| Asset | Used for | Source and licence |
+|---|---|---|
+| Unreal Mannequin (Manny) and its walk animations, `Content/Characters/Mannequins` | stand-in walking figure | Copied from the Unreal Engine 5.8 template content, Epic's Unreal Engine EULA: may only be used in Unreal Engine projects |
+
+## Made here
+
+Blockout models (`Tools/blockout.py`), noise texture (`Tools/noise_tex.py`), flame pictures (`Tools/flame_sim.py`, own fire simulation), all materials, effects and blueprints.
