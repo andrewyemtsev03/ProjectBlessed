@@ -34,7 +34,7 @@ export class Foe{
  // something else of his that a stroke turns to, {x,z}, and the stroke on it: true if it was struck (his fallen bell)
  thing(){return null}
  struck(){return false}
- // For one that seizes the hero: F.seize() puts the hero into state 'held'. As long as that lasts grip(dt) says each moment where he is, {x,y,z,yaw}. null, or F.wound() with a big throw, lets go of him; a throw over the edge is a fall like any other
+ // For one that seizes the hero: F.seize(object) puts the hero into state 'held' and hangs his grip at that object (without one he is held at the height grip() says). As long as that lasts grip(dt) says each moment where he is, {x,y,z,yaw}. null, or F.wound() with a big throw, lets go of him; a throw over the edge is a fall like any other
  grip(dt){void dt;return null}
  // is his bar to be seen
  shown(){const f=this.f;return!['sleep','home'].includes(f.state)&&!(f.dead&&f.st>1.4)}

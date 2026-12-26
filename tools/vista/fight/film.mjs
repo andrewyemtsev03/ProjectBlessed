@@ -14,6 +14,7 @@ const S={toll:[`F.reset([-3.0,-1.3,-2.2]);F.auto=()=>[0,0];await PLAY(6,f=>f.f.s
  // the Broken Wheel
  ...Object.fromEntries(Object.entries({
   charge:[`F.reset([2.9,1.7,-2.2]);F.auto=BOTS.roller();await PLAY(6,f=>f.f.state==='wind')`,5.2],
+  flung:[`F.reset([-4.9,-2.9,1.0]);Object.assign(F.f,{cx:.6,cz:.35,face:-2.1});F.auto=WAIT;F.go('hunt');F.act('roll');await PLAY(5,f=>f.f.state==='wind')`,4.4],
   impact:[`F.reset([-6.3,-4.06,-2.2]);Object.assign(F.f,{cx:-2.4,cz:-1.05,face:-2.23});F.auto=BOTS.roller();F.go('hunt');F.act('roll');await PLAY(5,f=>f.f.state==='wind')`,4.6],
   hit:[`F.reset([2.0,1.4,-2.2]);F.auto=WAIT;await PLAY(5,f=>f.f.state==='wind')`,3.4],
   fight:[`F.told.met=0;F.reset([5.7,3.3,4.2]);F.auto=BOTS.breaker();await PLAY(.6)`,24],

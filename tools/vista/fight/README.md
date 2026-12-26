@@ -20,7 +20,13 @@ When he is dead his bell stays on the ground. Strike it: it rings, hops and roll
 
 ## One more enemy
 
-One file `js/fight-<name>.js` and one line in `js/fight-foes.js`. The file exports `cast` (makes the body, gives back its lamps), `Mind extends Foe` (rules, and what he does to the place) and, if he has them, `enter`, `Sound`, `look`. Every hook of `Foe` can be left out. For one that seizes the hero: `F.seize()`, then `grip(dt)` says each moment where he is held; `null` lets go, `F.wound(dx,dz,{big,dmg})` throws him, over the edge too (test `held`).
+One file `js/fight-<name>.js` and one line in `js/fight-foes.js`. The file exports `cast` (makes the body, gives back its lamps), `Mind extends Foe` (rules, and what he does to the place) and, if he has them, `enter`, `Sound`, `look`. Every hook of `Foe` can be left out. For one that seizes the hero: `F.seize(object)` hangs him at that object (`hero.carry`; the object has to be up to date before the hero is posed), then `grip(dt)` says each moment where the ground under him is, `{x,y,z,yaw}`; without an object `y` is his height; `null` lets go, `F.wound(dx,dz,{big,dmg})` throws him, over the edge too (test `held`).
+
+## Heavy blows
+
+`F.wound(dx,dz,{big,dmg,as})`: `as` says how the hero takes it, and is only the picture. `flung`: `knocked_flying` 1.8 times as fast, `land_hard` and `rise` 1.25 times (the Wheel's rush, the Last Door's leaves and stamp). `crushed`: 1.7 times. `thrown`: out of a grip, by itself. Without it: a stagger. The rules are the painted game's in every case: he slides for .3 s (12 m/s and 1.7 m after a rush), may roll after .20, strike after .30 and walk after .42 s. As long as no key is pressed the clips go on (2.6 s after a rush) and he gets up by himself; the first step, roll or blow takes him out of them.
+
+`F.tow=[dx,dz,yaw]`, set by an enemy in each moment he drags the hero: `pulled`, facing `yaw`.
 
 ## The Broken Wheel
 

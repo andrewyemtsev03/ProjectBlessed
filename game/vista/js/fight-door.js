@@ -66,7 +66,7 @@ export class Mind extends Foe{
    else if(!low){// painted he always walks straight at you, in the open. Here the crevasse may lie between: too far off for his light, he goes round it
     let on=off;if(d>6.3&&!A.line(f.x,f.z,p.x,p.z)){const q=A.path(f.x,f.z,p.x,p.z);if(q){look=Math.atan2(q[0]-f.x,q[1]-f.z);on=turn(look,f.face)}}
     if(d>1.9&&Math.abs(on)<.9)go=(fury?W.walkFury:W.walk)*cl((d-1.7)/.8);if(f.cool<=0&&!(F.safe>0&&F.state==='hurt'))this.choose(d,off,fury)}}
-  else if(S==='pull'){if(c<.95){look=to;rate=1.9}if(c>=1.35&&c<2.34)this.drag(dt,c,low);
+  else if(S==='pull'){if(c<.95){look=to;rate=1.9}if(c>=1.35&&c<2.34)this.drag(dt,c,low);else if(c>=2.34&&c<2.40&&!low&&!this.slip()&&F.state==='free'){/* the wind is over, the leaves are not shut yet: he still leans against it */const [x,z]=this.local(p.x,p.z);if(z>.2&&z<1.65&&Math.abs(x)<.98)F.tow=[0,0,f.face+Math.PI]}
    if(c>2.75&&d<2.6&&!low&&Math.abs(off)<1.3&&(fury||R()<dt*1.2)){f.combo=fury?1:2;this.kick(off<0?-1:1,true)}}
   else if(S==='stamp'){if(c<.5){look=to;rate=1.4}}
   else if(S==='kick'){if(c<.55){look=to;rate=1.3}this.leaf(low);if(f.state==='kick'&&c>1.8&&f.combo<(fury?2:1)&&d<3.1&&!low&&Math.abs(off)<1.5){f.combo++;this.kick((Math.abs(off)<.25?f.side<0:off>0)?1:-1)}}
@@ -90,7 +90,7 @@ export class Mind extends Foe{
   const v=W.pullV*ss(0,1,(c-1.3)/.25)*dt,nz=Math.max(.98,z-v),nx=x-cl(x,-1.6*dt,1.6*dt),was={x:p.x,z:p.z},[X,Z]=this.out(nx,nz);p.x=X;p.z=Z;this.arena.keep(p,F.rule.R0,was);F.tow=[p.x-was.x,p.z-was.z,f.face+Math.PI];f.rumble=(f.rumble||0)-dt;if(f.rumble<=0){f.rumble=.09;this.jolt(-Math.sin(f.face),-Math.cos(f.face),3)}}
  crush(){const f=this.f,p=this.pos,[x,z]=this.local(p.x,p.z);if(z<.2||z>1.65||Math.abs(x)>.98||this.low()||this.slip()||this.F.state==='plunge')return;if(this.wound(Math.sin(f.face),Math.cos(f.face),1.5,W.crush,'crush','crushed'))this.showCrush()}
  leaf(low){const f=this.f,b=this.body,p=this.pos;if(f.struck||low||!b.hits(p.x,p.z))return;if(this.slip()){this.through();return}f.struck=true;const a=f.face+f.side*.75;this.snd.cue('pound',{g:1.1});if(this.wound(Math.sin(a),Math.cos(a),1.35,W.kick,'kick','flung'))this.jolt(Math.sin(a),Math.cos(a),9)}
- ray(low){const f=this.f,b=this.body,p=this.pos;if(b.ct<1.8||f.struck||low||!b.hits(p.x,p.z))return;if(this.slip()){this.through();return}f.struck=true;const a=f.face+b.beam.angle;this.wound(Math.sin(a),Math.cos(a),1.1,W.beam,'beam','flung')}
+ ray(low){const f=this.f,b=this.body,p=this.pos;if(b.ct<1.8||f.struck||low||!b.hits(p.x,p.z))return;if(this.slip()){this.through();return}f.struck=true;const a=f.face+b.beam.angle;this.wound(Math.sin(a),Math.cos(a),1.1,W.beam,'beam')}
  thud(){const f=this.f,p=this.pos,x=p.x-f.x,z=p.z-f.z,d=Math.hypot(x,z)||1;if(d>W.stampR+.1||this.low())return;if(this.slip()){this.through();return}this.wound(x/d,z/d,1.3,W.stamp,'stamp','flung')}
  through(){const f=this.f;if(f.through)return;f.through=true;this.note('through')}
  block(p){const f=this.f,F=this.F,[HW,HD]=W.block,r=.36,[x,z]=this.local(p.x,p.z),qx=cl(x,-HW,HW),qz=cl(z,-HD,HD),ox=x-qx,oz=z-qz,d=Math.hypot(ox,oz);if(d>=r)return;let nx=x,nz=z;if(d<1e-4)nz=(z>=0?1:-1)*(HD+r);else{nx=qx+ox/d*r;nz=qz+oz/d*r}const was={x:p.x,z:p.z},[X,Z]=this.out(nx,nz);p.x=X;p.z=Z;if(!F.out)this.arena.keep(p,F.rule.R0,was);void f}
