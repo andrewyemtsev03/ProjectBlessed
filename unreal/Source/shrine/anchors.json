@@ -1,0 +1,257 @@
+{
+ "units": "metres, Y up, camera looks toward -Z. rotationY in radians, a piece with its front on +Z is turned by rotationY (three.js rotation.y)",
+ "bridge": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "rotationY": -0.5585,
+  "length": 9.0,
+  "width": 3.0,
+  "note": "origin = centre of the deck top. Length runs along the local X axis; local +X end is the path side. Bearing blocks have their top at y=-0.62 under the last 0.85 m of each end",
+  "bearing_top": -0.62
+ },
+ "alcove": {
+  "position": [
+   -10.0,
+   0.0,
+   -6.1
+  ],
+  "rotationY": 0.3142,
+  "note": "floor level, middle of the opening, in the facade plane. Recess behind it, measured clear: 4.5 m wide, 4.6 m tall from its rough rock floor (which lies 0.25 to 0.6 m below 0), roof at y=4.19 or higher, 2.8 m deep"
+ },
+ "statue": {
+  "position": [
+   -10.562,
+   0.0,
+   -7.021
+  ],
+  "rotationY": 0.4189
+ },
+ "brazier": {
+  "position": [
+   -7.45,
+   -0.002,
+   -4.95
+  ],
+  "rotationY": 0,
+  "lit": true
+ },
+ "cold_brazier": {
+  "position": [
+   12.35,
+   -2.4,
+   5.45
+  ],
+  "rotationY": -0.3491,
+  "lit": false
+ },
+ "chains": [
+  {
+   "run": "far_side",
+   "note": "behind the bridge, landing to waymarker 2",
+   "posts": [
+    {
+     "position": [
+      -5.0,
+      -0.007,
+      -6.45
+     ],
+     "rotationY": -0.8921,
+     "on_bridge": false
+    },
+    {
+     "position": [
+      -3.75,
+      -0.021,
+      -4.9
+     ],
+     "rotationY": -1.0527,
+     "on_bridge": false
+    },
+    {
+     "position": [
+      -3.392,
+      -0.011,
+      -3.629
+     ],
+     "rotationY": -0.7635,
+     "on_bridge": false
+    },
+    {
+     "position": [
+      -0.668,
+      0.0,
+      -1.95
+     ],
+     "rotationY": -0.5553,
+     "on_bridge": true
+    },
+    {
+     "position": [
+      2.046,
+      0.0,
+      -0.255
+     ],
+     "rotationY": -0.5616,
+     "on_bridge": true
+    },
+    {
+     "position": [
+      4.749,
+      -0.003,
+      1.458
+     ],
+     "rotationY": -0.4674,
+     "on_bridge": false
+    },
+    {
+     "position": [
+      8.0,
+      -0.805,
+      2.75
+     ],
+     "rotationY": -0.1639,
+     "on_bridge": false
+    },
+    {
+     "position": [
+      11.35,
+      -0.236,
+      2.55
+     ],
+     "rotationY": 0.0596,
+     "on_bridge": false
+    }
+   ]
+  },
+  {
+   "run": "near_side_path",
+   "note": "camera side of the path, ends at waymarker 1",
+   "posts": [
+    {
+     "position": [
+      3.392,
+      0.004,
+      3.629
+     ],
+     "rotationY": -0.7107,
+     "on_bridge": false
+    },
+    {
+     "position": [
+      5.977,
+      -1.574,
+      5.854
+     ],
+     "rotationY": -0.6745,
+     "on_bridge": false
+    },
+    {
+     "position": [
+      7.623,
+      -2.697,
+      7.012
+     ],
+     "rotationY": -0.6131,
+     "on_bridge": false
+    }
+   ],
+   "chain_end": [
+    5.0,
+    -2.001,
+    7.55
+   ]
+  },
+  {
+   "run": "near_side_landing",
+   "note": "one post at the bridge, its chain is torn off and hangs over the edge",
+   "posts": [
+    {
+     "position": [
+      -4.749,
+      0.016,
+      -1.458
+     ],
+     "rotationY": -0.6713,
+     "on_bridge": false
+    }
+   ],
+   "chain_end": [
+    -3.567,
+    -0.9,
+    -0.519
+   ]
+  },
+  {
+   "run": "stair",
+   "note": "left of the shrine stair, from the cliff to the top post, torn end hanging down the stair",
+   "posts": [
+    {
+     "position": [
+      -13.401,
+      -0.137,
+      -3.786
+     ],
+     "rotationY": -0.4922,
+     "on_bridge": false
+    },
+    {
+     "position": [
+      -10.865,
+      -0.139,
+      -2.426
+     ],
+     "rotationY": -0.4922,
+     "on_bridge": false
+    }
+   ],
+   "chain_end": [
+    -9.694,
+    -0.55,
+    -1.753
+   ]
+  }
+ ],
+ "waymarkers": [
+  {
+   "name": "waymarker_1",
+   "position": [
+    4.9,
+    -2.568,
+    7.75
+   ],
+   "rotationY": 0.3142,
+   "scale": 1.0
+  },
+  {
+   "name": "waymarker_2",
+   "position": [
+    13.75,
+    -0.713,
+    1.75
+   ],
+   "rotationY": -0.4189,
+   "scale": 1.0
+  },
+  {
+   "name": "waymarker_3",
+   "position": [
+    14.05,
+    -2.177,
+    4.55
+   ],
+   "rotationY": -0.4887,
+   "scale": 0.95
+  }
+ ],
+ "hero_start": {
+  "position": [
+   11.542,
+   -4.952,
+   13.491
+  ],
+  "rotationY": 3.1416
+ }
+}
