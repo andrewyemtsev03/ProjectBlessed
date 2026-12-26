@@ -23,7 +23,17 @@ window.BOTS=(()=>{const to=(F,x,z)=>{const p=F.pos,A=F.arena;const q=A.line(p.x,
   if(f.state==='stuck'||f.state==='stand'||f.state==='hop'){if(d>1.6)return to(F,f.x,f.z);if(o.greedy!==false||f.state==='stuck')hit(F);return[0,0]}return d>2?to(F,f.x,f.z):[0,0]};
  // waits outside and rolls out past the band when he begins to turn
  const outer=(o={})=>F=>{const f=F.f,p=F.pos;if(F.fallen||F.over)return[0,0];const d=Math.hypot(f.x-p.x,f.z-p.z)||1,ux=(p.x-f.x)/d,uz=(p.z-f.z)/d;if(f.state==='drill'&&d<3.1&&f.len-f.st<(o.early??.34)&&F.cd<=0&&F.state==='free'){F.input.queue('dodge');F.rolls=(F.rolls||0)+1;for(const a of [0,.5,-.5,1,-1]){const x=ux*Math.cos(a)+uz*Math.sin(a),z=uz*Math.cos(a)-ux*Math.sin(a);if([1,2,3].every(s=>free(F,p.x+x*s,p.z+z*s)))return[x,z]}return[ux,uz]}if(f.state==='stuck'){if(d>1.6)return to(F,f.x,f.z);hit(F)}return[0,0]};
- return{to,hit,fighter,breaker,dodge,reaper,outer,
+ /* ---- against the Last Door ---- */
+ // knocks, keeps to his flank, steps or rolls out of whatever is coming, and strikes most while he stands open
+ const knocker=(o={})=>F=>{const f=F.f,p=F.pos,M=F.him;if(F.fallen||F.over)return[0,0];const [x,z]=M.local(p.x,p.z),c=F.foe.ct,d=Math.hypot(x,z)||1,s=x<0?-1:1,S=f.state,go=(u,w)=>{const q=M.out(u,w);return Math.hypot(q[0]-p.x,q[1]-p.z)<.2?[0,0]:to(F,...q)};
+  const roll=(...L)=>{if(F.cd<=0&&F.state!=='dodge'&&F.state!=='hurt'&&F.input.act!=='dodge'){F.input.queue('dodge');F.rolls=(F.rolls||0)+1}for(const [u,w] of L){const q=M.out(x+u*2,z+w*2),a=(q[0]-p.x)/2,b=(q[1]-p.z)/2,l=Math.hypot(a,b)||1;if([1,2,3].every(k=>free(F,p.x+a/l*k,p.z+b/l*k)))return[a/l,b/l]}const q=M.out(0,0);return[(q[0]-p.x)/d,(q[1]-p.z)/d]},cut=()=>{if(d>2)return to(F,f.x,f.z);/* in front of him only while he is open */if(!o.bold&&S==='stalk'&&f.cool<.12&&F.state==='free'&&z>.5)return go(s*1.6,.1);if(o.greedy!==false)hit(F);return[0,0]};
+  if(S==='answer'||S==='wake')return d<2.8?go(x/d*3.4,z/d*3.4):[0,0];
+  if(S==='stamp'&&c<.92){if(d>3.4)return[0,0];return c>.62?roll([x/d,z/d],[s,0],[-s,0],[0,1]):[0,0]}
+  if(S==='pull'&&c<2.5&&z>0&&Math.abs(x)<1.15)return c>.95?roll([s,-.2],[-s,-.2]):go(s*1.7,z);
+  if(S==='kick'&&c<1.2&&z>-.4&&d<2.9&&(f.side*x>-.45))return c>.55?roll([-f.side,-.3],[0,1]):[0,0];
+  if(S==='beam'&&(z>.2&&Math.abs(Math.atan2(x,z))<1.1)){if(c>1.75&&d>1.6){const b=F.foe.beam.angle;return Math.abs(Math.atan2(x,z)-b)*d<.75?roll([b<Math.atan2(x,z)?-1:1,0],[s,-.3]):[0,0]}return go(s*1.5,-.1)}
+  return cut()};
+ return{to,hit,fighter,breaker,dodge,reaper,outer,knocker,
   // rolls through the rush and does nothing else
   roller:(o={})=>F=>F.fallen||F.over?[0,0]:dodge(F,o)||[0,0],
   // stands where he is, his back to the brink, and rolls aside

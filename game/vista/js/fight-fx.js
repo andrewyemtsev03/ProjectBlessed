@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import {HEAD,FRAME,LIGHTS} from './glsl.js';import {Pass,frame,lights} from './pipeline.js';import {Look,LOOK,both} from './fight-look.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},pn=()=>R()*2-1;
 const NR=4,GOLD=[1,.50,.145];
-const U={uRing:{value:Array.from({length:NR},()=>new THREE.Vector4(0,-90,0,0))},uRingK:{value:Array.from({length:NR},()=>new THREE.Vector4())},uTell:{value:new THREE.Vector4(0,-90,0,1)},uTellP:{value:new THREE.Vector4()},uBand:{value:new THREE.Vector4(0,-90,0,0)},uBandK:{value:new THREE.Vector4(1,2,0,0)},uStun:{value:new THREE.Vector4()},uGold:{value:new THREE.Vector3(...GOLD)}};
+const U={uRing:{value:Array.from({length:NR},()=>new THREE.Vector4(0,-90,0,0))},uRingK:{value:Array.from({length:NR},()=>new THREE.Vector4())},uTell:{value:new THREE.Vector4(0,-90,0,1)},uTellP:{value:new THREE.Vector4()},uBand:{value:new THREE.Vector4(0,-90,0,0)},uBandK:{value:new THREE.Vector4(1,2,0,0)},uMark:{value:new THREE.Vector4(0,-90,0,0)},uMarkA:{value:new THREE.Vector4()},uMarkB:{value:new THREE.Vector4()},uStun:{value:new THREE.Vector4()},uGold:{value:new THREE.Vector3(...GOLD)}};
 // the hero on the screen: feet u,v, shape of the picture, his distance | head u,v, width, how far things before him are dissolved
 const SEE={uSeeA:{value:new THREE.Vector4(0,0,1,0)},uSeeB:{value:new THREE.Vector4(0,0,.1,0)},uSeeF:{value:0},props:{value:0},foe:{value:0}},SKIN={uRimC:{value:new THREE.Vector3()},uRimD:{value:new THREE.Vector3(0,1,0)}},SEEN=`uniform vec4 uSeeA,uSeeB;uniform float uSeeF;float seen(vec2 u){vec2 k=vec2(uSeeA.z,1.),a=uSeeA.xy*k,d=uSeeB.xy*k-a,p=u*k-a;return 1.-smoothstep(.62,1.35,length(p-d*sat(dot(p,d)/max(dot(d,d),1e-6)))/uSeeB.z);}\n`;
 // WebGL only: puts the hole into a finished surface shader of material.js, grain by grain, which the temporal pass turns into a soft edge
@@ -18,7 +18,9 @@ export const prime=(w,root)=>root.traverse(m=>m.isMesh&&seeThrough(m.material,SE
 // and the big flame thins out where the hero stands behind it (fight-cast.js)
 export const ready=w=>{
  for(const m of w.flame.children)if(m.material?.uniforms?.uCore&&(w.cards||[]).some(([u])=>u===m.material.uniforms)){m.material.fragmentShader=m.material.fragmentShader.replace('uniform vec3 uLean;',()=>'uniform vec3 uLean;'+SEEN).replace('o=vec4(e*uPow,al*.8);','float hole=1.-.88*uSeeF*seen(gl_FragCoord.xy/uFull);o=vec4(e*uPow,al*.8)*hole;');Object.assign(m.material.uniforms,{uSeeA:SEE.uSeeA,uSeeB:SEE.uSeeB,uSeeF:SEE.uSeeF});m.material.needsUpdate=true}};
-const RINGS=`uniform vec4 uRing[${NR}],uRingK[${NR}];/* x,y,z,radius | light, how much of it is left, seconds, size */uniform vec4 uTell,uTellP;/* x,y,z,reach | how far wound up, strength */uniform vec4 uBand,uBandK;/* x,y,z, how far wound up | from, to (metres), strength */uniform vec3 uGold;\n`;
+// WebGL only: what an enemy's own light looks like in the air, drawn by the file that belongs to him from his plain data. Gives back (world,body) => {step(dt)}
+export const lightOf=async n=>({door:()=>import('./lastdoor-light.js').then(m=>(w,d)=>new m.DoorLight(w,d))})[n]();
+const RINGS=`uniform vec4 uRing[${NR}],uRingK[${NR}];/* x,y,z,radius | light, how much of it is left, seconds, size */uniform vec4 uTell,uTellP;/* x,y,z,reach | how far wound up, strength */uniform vec4 uBand,uBandK;/* x,y,z, how far wound up | from, to (metres), strength */uniform vec4 uMark,uMarkA,uMarkB;/* x,y,z, 1 a lane 2 a sector | where it points, from, to (metres), how far wound up | half its width, or its two angles, strength, where the blow begins (angle) */uniform vec3 uGold;\n`;
 const BLAST=`${HEAD}${FRAME}${RINGS}in vec2 vUv;uniform sampler2D tNow,tG0,tG1,tG2,tD;uniform float uCeil;uniform vec4 uStun;/* blow to the head: sideways x,y, how much, darkness */out vec4 o;
 void main(){vec2 uv=vUv;float d=textureLod(tD,vUv,0.).r;vec3 P=worldAt(vUv,d);vec3 add=vec3(0);float shade=1.;vec2 bend=vec2(0);
  if(d<1.){vec4 g0=textureLod(tG0,vUv,0.),g1=textureLod(tG1,vUv,0.);vec3 al=g0.rgb*g0.rgb,N=octD(g1.xy);float me=g0.a,sno=sat(textureLod(tG2,vUv,0.).w-2.);
@@ -40,7 +42,12 @@ void main(){vec2 uv=vUv;float d=textureLod(tD,vUv,0.).r;vec3 P=worldAt(vUv,d);ve
   // steel is about to pass here, from this far out to that far. Between the two lines the snow is drawn off the stone and the ground goes dark; inside of them it stays as it was. Both lines are exactly where the rule has them, on every stone
   if(uBandK.z>0.){vec2 e=P.xz-uBand.xz;float l=length(e),h=abs(P.y-uBand.y);if(l>uBandK.x-.4&&l<uBandK.y+.4&&h<1.1&&N.y>.3){float up=smoothstep(.3,.7,N.y)*smoothstep(1.1,.6,h)*uBandK.z,p=uBand.w,an=atan(e.y,e.x),F0=mix(uBandK.x,uBandK.y,smoothstep(0.,.9,p));float fi=textureLod(tNoise,vec2(an*3.1,l*.10+uTime*.13),0.).r,ra=textureLod(tNoise,vec2(an*.9+uTime*.05,l*.55),0.).b;
     float in1=smoothstep(uBandK.x-.012,uBandK.x+.012,l)*smoothstep(uBandK.y+.012,uBandK.y-.012,l)*smoothstep(F0+.10,F0-.10,l);shade*=1.-in1*up*(.26+.34*p)*(.55+.75*ra);
-    float a1=l-uBandK.x,a2=l-uBandK.y,w=.00042+.0005*p;add+=up*vec3(.62,.80,1.)*(exp(-a1*a1/w)+exp(-a2*a2/w)*smoothstep(uBandK.y-.12,uBandK.y-.02,F0))*(.035+.26*p*p)*(.25+1.1*fi);}}}
+    float a1=l-uBandK.x,a2=l-uBandK.y,w=.00042+.0005*p;add+=up*vec3(.62,.80,1.)*(exp(-a1*a1/w)+exp(-a2*a2/w)*smoothstep(uBandK.y-.12,uBandK.y-.02,F0))*(.035+.26*p*p)*(.25+1.1*fi);}}
+  // the same for a lane or a sector before somebody: edges like embers, exactly where the rule has them, and the ground between them fills toward the blow
+  if(uMarkB.z>0.){vec2 e=P.xz-uMark.xz;float r=length(e),h=abs(P.y-uMark.y),sn=sin(uMarkA.x),cn=cos(uMarkA.x);if(r<uMarkA.z+.9&&h<1.2&&N.y>.3){vec2 q=vec2(e.x*cn-e.y*sn,e.x*sn+e.y*cn);float up=smoothstep(.3,.7,N.y)*smoothstep(1.2,.7,h)*uMarkB.z,p=uMarkA.w,a=atan(q.x,q.y),lane=step(uMark.w,1.5),m,fl;
+    if(lane>.5){m=min(uMarkB.x-abs(q.x),min(q.y-uMarkA.y,uMarkA.z-q.y));fl=smoothstep(-.15,.15,p*(uMarkA.z-uMarkA.y)-(uMarkA.z-q.y));}else{float s=min(a-uMarkB.x,uMarkB.y-a)*r;m=min(s,min(r-uMarkA.y,uMarkA.z-r));fl=exp(-abs(a-uMarkB.w)*r*1.6)+.25;}
+    float n1=textureLod(tNoise,P.xz*.9+uTime*vec2(.03,.11),0.).r,n2=textureLod(tNoise,vec2(q.y*.35+(lane>.5?uTime*(.5+1.6*p):0.),q.x*1.7),0.).b,in1=smoothstep(-.012,.012,m),w=.0005+.0007*p,near=smoothstep(uMarkA.y-.1,uMarkA.y+.7,lane>.5?q.y:r);
+    shade*=1.-in1*up*near*(.18+.22*p)*(.6+.6*n1);add+=up*near*(vec3(1.,.55,.20)*exp(-m*m/(w*(.35+1.6*n1)))*(.15+.80*p*p)*(.12+2.1*n1*n1)+vec3(1.,.44,.12)*in1*fl*(.022+.12*p*p)*(.35+1.3*n2));}}}
  uv+=clamp(bend,vec2(-.03),vec2(.03));vec3 c=textureLod(tNow,uv,0.).rgb;
  if(uStun.z>0.){vec2 a=uStun.xy*uStun.z;c=c*.4+(textureLod(tNow,uv+a,0.).rgb+textureLod(tNow,uv-a*.6,0.).rgb+textureLod(tNow,uv+a*.45,0.).rgb)*.2;float l=luma(c);c=mix(c,vec3(l)*vec3(.92,.98,1.08),uStun.z*.5)*(1.-.22*uStun.z);}
  vec2 q=vUv*2.-1.;c*=1.-uStun.w*(.35+.65*smoothstep(.1,1.5,dot(q,q)));c=max(c*shade,0.)+add;/* snow under a toll burns bronze, never white: what is brighter than that is held, and keeps its colour */if(uCeil>0.){float m=max(c.r,max(c.g,c.b)),t=.34;if(m>t){float n=t+(m-t)/(1.+(m-t)/.55);vec3 q=c*n/m;q*=mix(vec3(1.),vec3(1.10,.88,.62),smoothstep(t,1.6,m));c=mix(c,q,uCeil);}}o=vec4(c,1.);}`;
@@ -90,13 +97,15 @@ export class FX{
   this.cam={k:V(),v:V(),shake:0,off:V(),fov:0,fv:0};this.clear();this.setLamps();}
  // everything of some height that he can walk behind, as plain cylinders
  blocks(place){const l=[],b=new THREE.Box3(),s=V(),c=V();place.root.updateMatrixWorld(true);place.root.traverse(m=>{if(m.isMesh&&/^(post_1|waymarker|brazier)$/.test(m.name)){b.setFromObject(m);b.getSize(s);b.getCenter(c);const q={x:c.x,z:c.z,y:b.min.y,r:Math.min(s.x,s.z)/2,h:s.y};for(const f of place.fires||[])if(Math.hypot(f.pos[0]-c.x,f.pos[2]-c.z)<.6)q.fire=(f.height||1.5)*.62;l.push(q)}});return l}
- clear(){this.look.clear();this.rings=[];this.echo=[];this.booms=[];this.g?.clear();this.edge.h=[];this.tl=null;this.tp=0;this.bl=null;this.bk=0;U.uBandK.value.z=0;this.stun=0;this.dark=0;this.gut=0;this.flash=this.spark=0;this.dip=this.world.lamps.map(()=>0);this.f.him.clear();if(this.eyeWas){this.f.rig.sub=this.eyeWas;this.eyeWas=null}for(const k of U.uRingK.value)k.set(0,0,0,0);U.uTellP.value.set(0,0,0,0)}
+ clear(){this.look.clear();this.rings=[];this.echo=[];this.booms=[];this.g?.clear();this.edge.h=[];this.tl=null;this.tp=0;this.bl=null;this.bk=0;U.uBandK.value.z=0;this.ml=null;U.uMarkB.value.z=0;this.stun=0;this.dark=0;this.gut=0;this.flash=this.spark=0;this.dip=this.world.lamps.map(()=>0);this.f.him.clear();if(this.eyeWas){this.f.rig.sub=this.eyeWas;this.eyeWas=null}for(const k of U.uRingK.value)k.set(0,0,0,0);U.uTellP.value.set(0,0,0,0)}
  y(x,z,d=null){return this.arena.y(x,z)??d}
 
  /* ---- a ring, for whoever sends one: F.waves (the rules) and rings (the picture) ---- */
  tell(q){this.tl=q}
  // a band on the ground through which steel will pass: {x,y,z,r,R,p}, or null
  band(q){this.bl=q}
+ // the ground a blow will cover, before somebody who stands at x,y,z and looks along face: a lane {half,r,R} or a sector {a,b,r,R,lead}, angles from face, positive to his left hand (+x of his own). p: how far wound up. Or null
+ mark(q){this.ml=q}
  // the ring on its way, called for each step of each ring
  pass(w){const g=this.g,A=this.arena,k=w.k,n=Math.min(64,Math.round((w.r-w.r0)*w.r*TAU*4.4));for(let i=0;i<n;i++){const a=R()*TAU,r=w.r0+(w.r-w.r0)*R(),s=Math.sin(a),c=Math.cos(a),x=w.x+s*r,z=w.z+c*r,y=A.y(x,z);if(y===null||Math.abs(y-w.y)>1.4)continue;const v=(4.5+R()*5.5)*(.4+.6*k),q=R();if(q<.70)g.bit(x,y+.02+R()*.12,z,s*v+pn(),.8+R()*2.9*k,c*v+pn(),.5+R()*.6,.0030+R()*.0036,0,1.15);else g.puff(x-s*.15,y+.08+R()*.10,z-c*.15,s*v*.62,.25+R()*.6,c*v*.62,.35+R()*.5,.15+R()*.2,.34*k+.04)}
   const t=this.world.trail;if(t&&n&&R()<.8){const a=R()*TAU,x=w.x+Math.sin(a)*w.r,z=w.z+Math.cos(a)*w.r;if(A.y(x,z)!==null)t.press(x,z,.25+R()*.3,.16)}}
@@ -143,6 +152,7 @@ export class FX{
   // the warning
   if(this.tl){const q=this.tl;U.uTell.value.set(q.x,q.y,q.z,q.R);this.tp=q.p;this.tk=1;if(R()<.4+q.p)for(let i=0;i<1+q.p*7;i++){const a=R()*TAU,r=R()<.5?q.R+pn()*.05:R()*q.R,x=q.x+Math.sin(a)*r,z=q.z+Math.cos(a)*r,y=this.y(x,z);if(y!==null&&Math.abs(y-q.y)<1.2)g.bit(x,y+.015,z,pn()*.3,.5+1.5*q.p*R(),pn()*.3,.25+R()*.25,.0034,0,1.3)}}else this.tk=Math.max(0,(this.tk||0)-raw*7);U.uTellP.value.set(this.tp||0,this.tk,0,0);
   if(this.bl){const q=this.bl;U.uBand.value.set(q.x,q.y,q.z,q.p);U.uBandK.value.set(q.r,q.R,1,0);this.bk=1}else if(this.bk>0){this.bk=Math.max(0,this.bk-raw*4);U.uBandK.value.z=this.bk}
+  if(this.ml){const q=this.ml,lane=q.half!==undefined;U.uMark.value.set(q.x,q.y,q.z,lane?1:2);U.uMarkA.value.set(q.face,q.r,q.R,q.p);U.uMarkB.value.set(lane?q.half:q.a,lane?0:q.b,1,q.lead??0)}else if(U.uMarkB.value.z>0)U.uMarkB.value.z=Math.max(0,U.uMarkB.value.z-raw*6);
   // the marks a sliding body leaves
   const s=this.sl;if(s){const d=Math.hypot(p.x-s.x,p.z-s.z),n=Math.floor(d/.11);if(f.state==='free'||f.state==='plunge')this.sl=null;else if(n){for(let i=1;i<=n;i++){const x=s.x+(p.x-s.x)*i/n,z=s.z+(p.z-s.z)*i/n;if(this.arena.y(x,z)!==null)this.world.trail?.press(x+pn()*.03,z+pn()*.03,.25+.05*R(),.62*s.k)}const v=f.vel;for(let i=0;i<n;i++){g.puff(p.x+pn()*.2,p.y+.08,p.z+pn()*.2,v[0]*.35+pn()*.8,.35+R()*.7,v[1]*.35+pn()*.8,.5+R()*.6,.13+R()*.17,.34);for(let j=0;j<4;j++)g.bit(p.x+pn()*.25,p.y+.05,p.z+pn()*.25,v[0]*.5+pn()*1.6,.7+R()*2,v[1]*.5+pn()*1.6,.35+R()*.5,.0034+R()*.003)}s.x=p.x;s.z=p.z}}
   // the blade
@@ -151,7 +161,7 @@ export class FX{
   if(this.eyeWas){const q=f.rig.sub;q.p.y+=((q.hold.y>-1.4?q.hold.y:-1.4)-q.p.y)*Math.min(1,raw*1.5)}
   // light of the bell, of the blow, and the blow to the head
   this.flash*=Math.exp(-dt*7.5);this.look.fade(dt);this.blast.u.uCeil.value=this.look.ceil;this.spark*=Math.exp(-dt*15);this.stun=Math.max(0,this.stun-raw*1.9);this.dark*=Math.exp(-raw*(f.fallen?0:3.2));this.gut*=Math.exp(-raw*1.7);const z=.007*this.stun*(this.side?1:0);U.uStun.value.set((this.side?.[0]||0)*z,(this.side?.[1]||0)*z,this.stun*this.stun,this.dark);if(this.dark<.004)this.dark=0;
-  g.step(dt);this.busy=this.rings.length>0||U.uTellP.value.y>0||U.uBandK.value.z>0||this.stun>0||this.dark>0||this.look.ceil>0;}
+  g.step(dt);this.busy=this.rings.length>0||U.uTellP.value.y>0||U.uBandK.value.z>0||U.uMarkB.value.z>0||this.stun>0||this.dark>0||this.look.ceil>0;}
  // the lamps that burn here, without those of the fight, as plain data
  fires(){return this.world.lamps.filter(l=>!l.fight).map(l=>({x:l.p.x,y:l.p.y,z:l.p.z,range:l.range,light:(l.colU.value.x*.2126+l.colU.value.y*.7152+l.colU.value.z*.0722)*(l.live.value.w||0)}))}
  setLamps(){if(!this.f.f)return;const h=this.lh,k=this.look,his=this.f.him.lamps(k);this.rims.forEach((l,i)=>{const q=k.rims[i],o=this.stage.rimAt[i];l.up=q.strength;o.position.set(q.x,q.y,q.z);o.updateMatrixWorld()});SKIN.uRimC.value.set(...LOOK.rim.skin.color).multiplyScalar(k.skin.strength);SKIN.uRimD.value.set(...k.skin.dir).normalize();h.up=this.spark*1.25;if(h.up<.03)this.stage.hitAt.position.y=-90;for(const l of [...his,h,...this.rims]){/* through the colour, not through up: the renderer makes a lamp whiter the higher up is */l.colU.value.set(...l.color).multiplyScalar(l.full*l.up);l.up=1}this.stage.hitAt.updateMatrixWorld();
