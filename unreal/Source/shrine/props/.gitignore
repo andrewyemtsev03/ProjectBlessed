@@ -1,0 +1,7 @@
+# Heavy full-detail models live only on the studio computer; README.md and the .json files are tracked
+*.glb
+*.gltf
+*.bin
+*.png
+*.jpg
+*.webp

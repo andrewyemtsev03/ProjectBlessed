@@ -1,0 +1,13 @@
+{
+ "pivot": "top of the chain, inside the first link",
+ "flames": [
+  {
+   "pos": [0.0027, -0.3448, 0.0013],
+   "candleRadius": 0.0185,
+   "flameHeight": 0.032
+  }
+ ],
+ "light": {
+  "pos": [0, -0.325, 0]
+ }
+}
