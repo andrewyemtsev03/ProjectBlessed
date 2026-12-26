@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- The Vista with the owner's hero in place of the stand-in. It is index.html itself, fetched and started with one more line in the import map: subject.js becomes hero.js.
+     Same options as index.html (?tier= ?view= ?place=shrine). Not needed any more once main.js imports hero.js.
+     Key T: how he moves (1 stalk, 2 trudge, the old recordings). ?gait=trudge starts with one. -->
+<meta charset="utf-8"><script>
+{const u=new URL('./',location.href),x=new XMLHttpRequest();x.open('GET',new URL('index.html',u),false);x.send();
+ document.open();document.write(x.responseText.replace('"imports":{',`"imports":{"${new URL('js/subject.js',u).href}":"${new URL('js/hero.js',u).href}",`));document.close();
+ addEventListener('DOMContentLoaded',()=>{const g=new URLSearchParams(location.search).get('gait'),l=['stalk','trudge','old'],n={stalk:'1 stalk',trudge:'2 trudge',old:'old recordings'},say=document.createElement('div');say.style.cssText='position:fixed;left:50%;bottom:8vh;transform:translateX(-50%);font:15px Georgia,serif;letter-spacing:.06em;color:#d9c8a0;text-shadow:0 1px 4px #000;opacity:0;transition:opacity .5s;pointer-events:none';document.body.append(say);let t;
+  const set=(h,k)=>{h.gait=k;say.textContent='How he moves: '+n[k];say.style.opacity=1;clearTimeout(t);t=setTimeout(()=>say.style.opacity=0,1800);},hero=()=>window.VISTA?.world?.subject;if(g){const w=setInterval(()=>{const h=hero();if(h?.ways){clearInterval(w);if(l.includes(g))set(h,g);}},100);}
+  addEventListener('keydown',e=>{const h=hero();if(e.code==='KeyT'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&h?.ways)set(h,l[(l.indexOf(h.gait)+1)%3]);});});}
+</script>

@@ -10,14 +10,16 @@ def rig():
     a = [x['refPath'] for x in ue.call(SC, 'find_actors', dict(name='Game_Camera', tag='', collision_channels=[]))][0]
     return {'refPath': a if 'UEDPIE' in a else a.replace('/Game/Maps/Shrine.', '/Game/Maps/UEDPIE_0_Shrine.')}
 def tell(**k): return ue.call(OT, 'set_properties', dict(instance=rig(), values=json.dumps(k)))
-def start(warm=4.0):
+PLAYSET = {'refPath': '/Script/UnrealEd.Default__LevelEditorPlaySettings'}
+def audible(on): ue.call(OT, 'set_properties', dict(instance=PLAYSET, values=json.dumps(dict(EnableGameSound=on))))      # play sessions of these tools are silent; stop() puts the setting back
+def start(warm=4.0, sound=False):
     import shutil
     if shutil.disk_usage('C:/').free < 5e9: raise SystemExit('C: has less than 5 GB free, not playing now')
     throttle(False)
-    if not running(): ue.call(E, 'StartPIE', dict(options=dict(bSimulate=False, playMode='PlayMode_InViewPort', warmupSeconds=warm)), 300)
+    if not running(): audible(sound); ue.call(E, 'StartPIE', dict(options=dict(bSimulate=False, playMode='PlayMode_InViewPort', warmupSeconds=warm)), 300)
 def stop():
     if running(): ue.call(E, 'StopPIE', {})
-    throttle(True)
+    audible(True); throttle(True)
 def cmd(c): tell(Command=c); time.sleep(.4)
 def shot(views, out=LOOK, wait=4.0, res='2560x1440'):
     for v in views:

@@ -5,7 +5,7 @@ AT = 'editor_toolset.toolsets.asset.AssetTools'; OT = 'editor_toolset.toolsets.o
 MPC = '/Game/Materials/MPC_Shrine.MPC_Shrine'
 def lc(v): return dict(r=v[0], g=v[1], b=v[2], a=v[3])
 NH = 16; HEATV = {f'Heat{i + 1}': h for i, h in enumerate((list(ST.HEATS) + [(0, 0, -99999, 1)] * NH)[:NH])}
-VEC = dict(Heat0=ST.HEAT0, GlazeA=(-560, -350, 0, 175), GlazeB=(330, 206, 0, 120), WindDir=(.93, .30, -.18, 1), SnowTint=(.70, .705, .73, 1), **HEATV)
+VEC = dict(Heat0=ST.HEAT0, GlazeA=(-560, -350, 0, 175), GlazeB=(330, 206, 0, 120), WindDir=(*wind.DIR, -.18, 1), SnowTint=(.74, .76, .80, 1), **HEATV)
 SCA = dict(Snow=.66, Frost=.55, Wind=1.0, Gust=.0, FireFlicker=1.0)
 def mpc():
     if not ue.call(AT, 'exists', dict(path='/Game/Materials/MPC_Shrine')): ue.call(MT, 'create_parameter_collection', dict(folder_path='/Game/Materials', asset_name='MPC_Shrine'))
@@ -68,8 +68,8 @@ float3 gd = GB.xyz - GA.xyz; float gt = saturate(dot(WP - GA.xyz, gd) / dot(gd, 
 float glaze = (1 - smoothstep(.65, 1.1, gr)) * step(abs(WP.z - GA.z), 60) * smoothstep(.6, .9, VN.z);
 // ---- where snow rests: up-facing, drifted by wind, first in the hollows of the stone
 float face = lerp(VN.z, NW.z, .30) + .16 * dot(VN, -Wind.xyz) * (1 - abs(VN.z));
-float s = face + (nz - .5) * .55 - (H - .5) * .34 - (1 - AO) * -.12 + (Snow - .5) * .9 + Bias;
-float cov = smoothstep(.62, .80, s) * smoothstep(.15, .45, VN.z + .1); float thick = smoothstep(.62, 1.25, s);
+float s = face + (nz - .5) * .30 - (H - .5) * .30 + (1 - AO) * .10 + (b.a - .5) * .06 + (Snow - .5) * .9 + Bias;
+float cov = smoothstep(.60, .86, s) * smoothstep(.15, .45, VN.z + .1); float thick = smoothstep(.66, 1.25, s);
 cov *= 1 - melt; cov *= 1 - glaze * .92; thick *= (1 - melt) * (1 - glaze); float dust = smoothstep(.40, .78, s) * (1 - melt) * .55;
 // ---- snow
 #define SN(t, d) (Texture2DSampleGrad(t, t##Sampler, WP.xy / (d * k), DX.xy / (d * k), DY.xy / (d * k)).xy * 2 - 1)
@@ -77,8 +77,8 @@ float2 sn = SN(SnowN, 236) * .85 + SN(CrustN, 71) * .55 + SN(SnowN, 1130) * .8; 
 float3 sN = normalize(lerp(VN, up, .35 * thick) + float3(sn, 0) * .62 + side * (1 - VN.z));
 float sl = dot(Texture2DSampleGrad(SnowC, SnowCSampler, WP.xy / (236 * k), DX.xy / (236 * k), DY.xy / (236 * k)).rgb, .333); float3 sC = STint.rgb * clamp(.86 + (sl - .62) * .55, .55, 1) * lerp(.80, 1, saturate(thick * 1.4));
 // ---- sparkle: single crystals that catch the light as the camera moves
-float3 cell = floor(WP / .55); float3 r3 = frac(sin(float3(dot(cell, float3(127.1,311.7,74.7)), dot(cell, float3(269.5,183.3,246.1)), dot(cell, float3(113.5,271.9,124.6)))) * 43758.5453);
-float px = length(DX) + length(DY); float sp = step(.972, r3.x) * saturate(1.6 - px / .9); float3 spN = normalize(sN + (r3 - .5) * 1.5);
+float px = length(DX) + length(DY); float cz = exp2(ceil(log2(max(px * .8, .45)))); float3 cell = floor(WP / cz); float3 r3 = frac(sin(float3(dot(cell, float3(127.1,311.7,74.7)), dot(cell, float3(269.5,183.3,246.1)), dot(cell, float3(113.5,271.9,124.6)))) * 43758.5453);
+float sp = step(.985, r3.x) * saturate(1.5 - px / 4); float3 spN = normalize(sN + (r3 - .5) * 1.5);
 // ---- bare stone under it: frost, wet, puddles
 float3 c = BC; float3 n = NW; float r = Ro;
 float cold = 1 - saturate(melt + slush); float fr = Frost * cold * saturate(.25 + .55 * smoothstep(-.2, .8, VN.z) + .4 * smoothstep(.35, .75, nz)) * smoothstep(.28, .72, b.a * .55 + H * .45) * (1 - glaze * .92); dust *= 1 - glaze * .9; c = lerp(c, float3(.46,.53,.62), fr * .52); r = lerp(r, .62, fr); c = lerp(c, sC * .8, dust * smoothstep(.62, .30, H + (b.a - .5) * .3));
@@ -135,8 +135,10 @@ def metal():
            dict(WP='wp', DX='dx', DY='dy', VN='vn', Tile='tile', Col='col', Nor='nor', Arm='arm', Hgt='hgt', Mac='mac', MacN='macn', Noise='noi', NStr='nstr', MacroN='macs', Desat='des', Lichen='lic', Tint='tint')),
           ('wf', 'MaterialFunctionCall', dict(MaterialFunction=WF), dict(BaseColor='rk', NormalWS='rk.Nrm', Roughness='rk.Rgh', Occlusion='one', Height='rk.H', Metallic='rk.Met', SnowBias='bias', NoiseScale='one'))]
     build('M_Shrine_Iron', N, weather_out(), dict(BASE))
-    # chain mesh: second UV = how far the link hangs under the straight line (cm), phase of the span; vertex colour = flat side vector * .5 + .5
-    C = N + [('t', 'Time', None, None), ('q', 'WorldPosition', dict(WorldPositionShaderOffset='WPT_ExcludeAllShaderOffsets'), None), ('uv1', 'TextureCoordinate', dict(CoordinateIndex=1), None), ('vc', 'VertexColor', None, None), ('wpo', 'Custom', custom('float3 Q = WP; float H = UV.x; float P = UV.y; float2 S = normalize(C.rg * 2 - 1 + 1e-4);\n' + wind.SWING + 'return off;', ['T', 'WP', 'UV', 'C'], 'CMOT_Float3'), dict(T='t', WP='q', UV='uv1', C='vc'))]
+    # chain mesh: second UV = the joint its link starts at; place and roll come from the storm's film
+    C = N + [('t', 'Time', None, None), ('q', 'WorldPosition', dict(WorldPositionShaderOffset='WPT_ExcludeAllShaderOffsets'), None), ('uv1', 'TextureCoordinate', dict(CoordinateIndex=1), None), ('vc', 'VertexColor', None, None), ('wpo', 'Custom', custom(LINK + 'float3 v = WP - (a0 + b0) * .5; v = TURN(v, k, sn, cs); v = TURN(v, e1, rs, rc); return (a1 + b1) * .5 + v - WP;', ['T', 'WP', 'UV', 'Rst', 'Mov'], 'CMOT_Float3'), dict(T='t', WP='q', UV='uv1', Rst='tR', Mov='tM'))]
+    C += [STR, STM, ('vr', 'Custom', custom(LINK + 'float3 v = TURN(N, k, sn, cs); return TURN(v, e1, rs, rc);', ['T', 'N', 'UV', 'Rst', 'Mov'], 'CMOT_Float3'), dict(T='t', N='vn', UV='uv1', Rst='tR', Mov='tM'))]
+    C = [(k, c, p, dict(i, VN='vr', WP='q', DX='qx', DY='qy') if k == 'rk' else i) for k, c, p, i in C] + [('qx', 'DDX', None, {'': 'q'}), ('qy', 'DDY', None, {'': 'q'})]
     build('M_Shrine_Chain', C, dict(weather_out(), WorldPositionOffset='wpo'), dict(BASE))
 def prop(only=''):
     # for finished models with their own UVs: Base Color, Normal (OpenGL green by default), ORM (occlusion, roughness, metal), vertex colour. Same snow, frost, melt and glaze as the blockout stone
@@ -149,8 +151,10 @@ def prop(only=''):
     J = dict(M_Shrine_Prop=(N, {}, {}), M_Shrine_Prop_TwoSided=(N, {}, dict(TwoSided=True)))
     cpd = lambda k, i: (k, 'ScalarParameter', dict(ParameterName=k, DefaultValue=0.0, bUseCustomPrimitiveData=True, PrimitiveDataIndex=i, Group='Hanging'), None)
     W = N + [('t', 'Time', None, None), ('q', 'WorldPosition', dict(WorldPositionShaderOffset='WPT_ExcludeAllShaderOffsets'), None), ('op0', 'ObjectPositionWS', None, None), ('uv1', 'TextureCoordinate', dict(CoordinateIndex=1), None)]
-    # cloth tied to a chain: the knot rides on the chain (custom primitive data 0-3: sag, phase, side x, side y), the strip streams with the gusts
-    J['M_Shrine_Streamer'] = (W + [cpd('Sag', 0), cpd('Phase', 1), cpd('SideX', 2), cpd('SideY', 3), ('len', 'ScalarParameter', scalar('Stiffness', .22), None), ('wpo', 'Custom', custom('float3 Q = O; float H = Sag; float P = Ph; float2 S = float2(SX, SY);\n' + wind.SWING + STREAM, ['T', 'WP', 'O', 'UV', 'Sag', 'Ph', 'SX', 'SY', 'Stiff'], 'CMOT_Float3'), dict(T='t', WP='q', O='op0', UV='uv1', Sag='Sag', Ph='Phase', SX='SideX', SY='SideY', Stiff='len'))], dict(WorldPositionOffset='wpo'), dict(TwoSided=True))
+    # prayer ribbons: custom primitive data 0-2 = first joint in the storm's film, length in metres, twist
+    WS = W + [cpd('Joint', 0), cpd('Length', 1), cpd('Twist', 2), STR, STM]; SI = ['T', 'WP', 'O', 'UV', 'Node', 'Len', 'Tw', 'Rst', 'Mov']; SW = dict(T='t', WP='q', O='op0', UV='uv1', Node='Joint', Len='Length', Tw='Twist', Rst='tR', Mov='tM')
+    WS += [('wpo', 'Custom', custom(STRIP + 'float3 v = float3(r.xy, 0); v = TURN(v, e0, rs, rc); v = TURN(v, k, sn, cs); return C + v - WP;', SI, 'CMOT_Float3'), SW), ('nr', 'Custom', custom(STRIP + 'float3 v = TURN(N, e0, rs, rc); return normalize(TURN(v, k, sn, cs));', SI + ['N'], 'CMOT_Float3'), dict(SW, N='nw'))]; WS = [(k, c, p, dict(i, NormalWS='nr') if k == 'wf' else i) for k, c, p, i in WS]
+    J['M_Shrine_Streamer'] = (WS, dict(WorldPositionOffset='wpo'), dict(TwoSided=True))
     # grass, twigs
     J['M_Shrine_Plant'] = (W + [('len', 'ScalarParameter', scalar('Give', 9), None), ('wpo', 'Custom', custom(PLANT, ['T', 'WP', 'O', 'UV', 'Give'], 'CMOT_Float3'), dict(T='t', WP='q', O='op0', UV='uv1', Give='len'))], dict(WorldPositionOffset='wpo'), dict(TwoSided=True))
     # crow: wings turn about their shoulders (4 cm out, 3 cm up in the model's own axes)
@@ -159,12 +163,21 @@ def prop(only=''):
     J['M_Shrine_Wax'] = (N + [('wp', 'WorldPosition', None, None), ('ob', 'ObjectPositionWS', None, None), cp('FireFlicker'), ('gl', 'ScalarParameter', scalar('Glow', 1.0), None), ('wpos', 'ScalarParameter', scalar('Glow Height', 6.0), None), ('em', 'Custom', custom('float h = WP.z - O.z; return B.rgb * float3(1, .36, .09) * G * (.25 + .75 * saturate(h / (H * 3))) * F;', ['WP', 'O', 'B', 'G', 'H', 'F'], 'CMOT_Float3'), dict(WP='wp', O='ob', B='bc', G='gl', H='wpos', F='pFireFlicker'))], dict(EmissiveColor='em'), {})
     for k, (n, o, p) in J.items():
         if only in k: build(k, n, dict(weather_out(), **o), dict(BASE, **p))
-STREAM = r"""
-float b = saturate(UV.x); float3 r = WP - O; float gg = GUST(GU(O)); float ph = P * 6.28 + UV.y * 3.1;
-float A = (.10 + (1.45 - Stiff) * gg) * lerp(.55, 1.12, b) + .10 * sin(T * 3.1 + ph) * (1 - gg * .5);
-float3 K = float3(WD.y, -WD.x, 0); float3 rr = r * cos(A) + cross(K, r) * sin(A) + K * dot(K, r) * (1 - cos(A));   // K x down = wind
-float wv = T * (7 + 5 * gg) - b * 6.5 + ph; float am = b * (1.2 + 9.5 * gg);
-return off + rr - r + float3(-WD.y, WD.x, 0) * sin(wv) * am + float3(0, 0, 1) * cos(wv * .83 + 1.1) * am * .55 + WD * sin(wv * 1.7) * am * .18;
+STR = tobj('tR', 'T_Storm_Rest', LIN); STM = tobj('tM', 'T_Storm_Move', LIN)
+# ---- the storm's film (storm.py): column = joint, row = moment
+FILM = f"""#define REST(i) Texture2DSampleLevel(Rst, RstSampler, float2(((i) + .5) / 1024., .5), 0).xyz
+#define MOVE(i) Texture2DSampleLevel(Mov, MovSampler, float2(((i) + .5) / 1024., frac(T / {wind.LOOP}) + .5 / 2048.), 0)
+"""
+TURN = "#define TURN(v, k, s, c) ((v) * (c) + cross(k, v) * (s) + (k) * dot(k, v) * (1 - (c)))\n"
+LINK = FILM + TURN + r"""
+float i = floor(UV.x + .25); float3 a0 = REST(i), b0 = REST(i + 1); float4 da = MOVE(i), db = MOVE(i + 1); float3 a1 = a0 + da.xyz, b1 = b0 + db.xyz;
+float3 e0 = normalize(b0 - a0), e1 = normalize(b1 - a1); float3 k = cross(e0, e1); float sn = length(k), cs = dot(e0, e1); k = sn > 1e-4 ? k / sn : float3(0, 0, 1); float rs = sin(da.a), rc = cos(da.a);
+"""
+STRIP = FILM + TURN + wind.HLSL + r"""
+float3 r = WP - O; float L = Len * 100; float b = saturate(-r.z / L * .995); float j = b * 8; float i = min(floor(j), 7), f = j - i; float q0 = Node + max(i - 1, 0), q1 = Node + i, q2 = Node + i + 1, q3 = Node + min(i + 2, 8);
+float3 p0 = REST(q0) + MOVE(q0).xyz, p1 = REST(q1) + MOVE(q1).xyz, p2 = REST(q2) + MOVE(q2).xyz, p3 = REST(q3) + MOVE(q3).xyz; if (i < .5) p0 = 2 * p1 - p2; if (i > 6.5) p3 = 2 * p2 - p1;
+float3 C = .5 * ((2 * p1) + (p2 - p0) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (3 * p1 - p0 - 3 * p2 + p3) * f * f * f); float3 e1 = normalize((p2 - p0) + (4 * p0 - 10 * p1 + 8 * p2 - 2 * p3) * f + (9 * p1 - 3 * p0 - 9 * p2 + 3 * p3) * f * f + 1e-3);
+float3 e0 = float3(0, 0, -1); float3 k = cross(e0, e1); float sn = length(k), cs = dot(e0, e1); k = sn > 1e-4 ? k / sn : float3(0, 1, 0); float g = GUST(GU(O)); float tw = b * (Tw - 3.14) * .35 + b * (.25 + .7 * g) * sin(T * (6 + 3 * floor(frac(Tw * 7) * 3)) - b * 4 + Tw * 5); float rs = sin(tw), rc = cos(tw);
 """
 PLANT = wind.HLSL + r"""
 float b = UV.x * UV.x; float g = GUST(GU(O)); float ph = UV.y * 6.28 + O.x * .1; return (WD * (.25 + 1.3 * g + .22 * sin(T * (5 + 4 * g) + ph)) + float3(-WD.y, WD.x, 0) * .20 * sin(T * 7.3 + ph * 1.7) - float3(0, 0, .45 * g * g)) * b * Give;
@@ -174,6 +187,34 @@ float s = L.x < 0 ? -1 : 1; float d = abs(L.x) - 4; float k = smoothstep(0, 2.5,
 float beat = saturate(.62 + .8 * sin(T * .61 + ph)); float w = T * 21; float a = (.10 + beat * (.30 + .62 * sin(w))) + beat * .42 * sin(w - 1.1) * saturate(d / 50) + UV.x * .25 * beat * sin(w - 1.6);
 float x = d * cos(a) - (L.z - 3) * sin(a), z = d * sin(a) + (L.z - 3) * cos(a); return float3(s * (x - d), 0, z - (L.z - 3)) * k;
 """
-S = dict(prop=prop, functions=functions, mpc=mpc, world=lambda: world('M_Shrine_World', True), flat=lambda: world('M_Shrine_World_Flat', False), metal=metal)
+DRIFT = r"""
+// lying snow: VC.r = depth / 10 cm, VC.g = wetness near warmth, VC.b = lee of something
+#define SN(t, d) (Texture2DSampleGrad(t, t##Sampler, WP.xy / (d), DX.xy / (d), DY.xy / (d)).xy * 2 - 1)
+#define NO(d) Texture2DSampleGrad(Noise, NoiseSampler, WP.xy / (d), DX.xy / (d), DY.xy / (d))
+float4 a = NO(640), b = NO(150), c = NO(37); float3 vc = min(VC.g, VC.b) > .99 ? float3(1, 0, .5) : VC.rgb; float th = vc.r; bool own = min(VC.g, VC.b) <= .99; float hr = length((WP - Heat.xyz) * float3(1, 1, 1.25)) / Heat.w + (b.r - .5) * .35; float wet = own ? smoothstep(.05, .9, vc.g + (b.r - .5) * .3) : 1 - smoothstep(1.0, 1.35, hr);
+// the last centimetre breaks up into crumbs instead of ending in a line; drifts without their own depth simply melt near the fire
+Msk = own ? step(.5, saturate((th - .10) * 2.4) + (b.a * .25 + c.a * .45 + NO(9).a * .3 - .5) * 1.7) : step(1.0, hr);
+// the wind combs fine ribs across its own way
+float2 w = normalize(Wind.xy), q = float2(dot(WP.xy, w), dot(WP.xy, float2(-w.y, w.x))); float2 qx = float2(dot(DX.xy, w), dot(DX.xy, float2(-w.y, w.x))), qy = float2(dot(DY.xy, w), dot(DY.xy, float2(-w.y, w.x))); float2 sc = float2(1 / 58., 1 / 190.);
+float r0 = Texture2DSampleGrad(Noise, NoiseSampler, q * sc, qx * sc, qy * sc).r, r1 = Texture2DSampleGrad(Noise, NoiseSampler, (q + float2(2.2, 0)) * sc, qx * sc, qy * sc).r; float rib = (r1 - r0) * smoothstep(.25, .7, a.g) * smoothstep(.1, .5, th) * (1 - wet) * .9;
+float2 g = SN(SnowN, 118) * .30 + SN(CrustN, 61) * .30 * (1 - vc.b * .6) + SN(CrustN, 17) * .20; float3 n = normalize(VN + float3(g - w * rib, 0) * lerp(1, .5, wet));
+float sl = dot(Texture2DSampleGrad(SnowC, SnowCSampler, WP.xy / 236, DX.xy / 236, DY.xy / 236).rgb, .333); float3 s = STint.rgb * clamp(.95 + (sl - .62) * .45, .7, 1.08) * lerp(.90, 1.04, a.r);
+float px = length(DX) + length(DY), cz = exp2(ceil(log2(max(px * .8, .35)))); float3 cell = floor(WP / cz), r3 = frac(sin(float3(dot(cell, float3(127.1,311.7,74.7)), dot(cell, float3(269.5,183.3,246.1)), dot(cell, float3(113.5,271.9,124.6)))) * 43758.5453); float sp = step(.982, r3.x) * saturate(1.5 - px / 4) * (1 - wet) * smoothstep(.1, .3, th); float3 spN = normalize(n + (r3 - .5) * 1.5);
+// where it thins out it is grey and icy, near the fire soaked slush
+float edge = smoothstep(.02, .30, th + (c.a - .5) * .16); s = lerp(s * float3(.40, .43, .48), s, edge); s *= lerp(1, lerp(.42, .60, edge), wet); Rgh = lerp(lerp(.48, .80, edge), .20 + .15 * c.a, wet * .9); n = normalize(lerp(n, VN, wet * .55));
+Nrm = normalize(lerp(n, spN, sp)); Rgh = lerp(Rgh, .14, sp); Spc = lerp(.35, .9, sp); SSS = s * float3(.62, .80, 1.0); Opc = lerp(.85, .45, edge * (1 - wet)); return s;
+"""
+def drift():
+    N = GEO + [cp('Heat0'), cp('WindDir'), cp('SnowTint'), ('vc', 'VertexColor', None, None), tobj('tNo', 'T_Noise', LIN), tobj('tSN', 'T_Snow_N', NOR), tobj('tSC', 'T_Snow_C'), tobj('tCN', 'T_Crust_N', NOR), ('w', 'Custom', custom(DRIFT, ['Heat', 'WP', 'DX', 'DY', 'VN', 'VC', 'Wind', 'STint', 'Noise', 'SnowN', 'SnowC', 'CrustN'], 'CMOT_Float3', [('Nrm', 'CMOT_Float3'), ('Rgh', 'CMOT_Float1'), ('Spc', 'CMOT_Float1'), ('SSS', 'CMOT_Float3'), ('Opc', 'CMOT_Float1'), ('Msk', 'CMOT_Float1')]), dict(Heat='pHeat0', WP='wp', DX='dx', DY='dy', VN='vn', VC='vc', Wind='pWindDir', STint='pSnowTint', Noise='tNo', SnowN='tSN', SnowC='tSC', CrustN='tCN'))]
+    build('M_Shrine_Drift', N, dict(BaseColor='w', Normal='w.Nrm', Roughness='w.Rgh', Specular='w.Spc', SubsurfaceColor='w.SSS', Opacity='w.Opc', OpacityMask='w.Msk'), dict(BASE, BlendMode='BLEND_Masked', OpacityMaskClipValue=.5))
+WALLICE = r"""
+float3 an = abs(VN); float2 u = an.x > an.y ? WP.yz : WP.xz, ux = an.x > an.y ? DX.yz : DX.xz, uy = an.x > an.y ? DY.yz : DY.xz; float2 b1 = Texture2DSampleGrad(IceN, IceNSampler, u / 170, ux / 170, uy / 170).xy * 2 - 1, b2 = Texture2DSampleGrad(IceN, IceNSampler, u / 41, ux / 41, uy / 41).xy * 2 - 1;
+float3 t = an.x > an.y ? float3(0,1,0) : float3(1,0,0); float3 n = normalize(VN + t * (b1.x * .35 + b2.x * .18) + float3(0,0,1) * (b1.y * .16 + b2.y * .12)); float4 z = Texture2DSampleGrad(Noise, NoiseSampler, u / 210, ux / 210, uy / 210), y = Texture2DSampleGrad(Noise, NoiseSampler, u / 33, ux / 33, uy / 33);
+float fr = saturate(smoothstep(.30, .85, VN.z) + smoothstep(.55, .85, z.r * .7 + y.a * .3) * .7); float deep = smoothstep(.25, .8, z.g * .6 + (1 - saturate(dot(n, V))) * .5); float3 c = lerp(float3(.30,.40,.46), float3(.10,.17,.21), deep); c = lerp(c, STint.rgb * .92, fr); Nrm = n; Rgh = lerp(.10 + .14 * y.a, .7, fr); SSS = lerp(float3(.16,.34,.42), STint.rgb * .7, fr); Opc = lerp(.22, .6, fr); return c;
+"""
+def wallice():
+    N = GEO + [cp('SnowTint'), ('v', 'CameraVectorWS', None, None), tobj('tNo', 'T_Noise', LIN), tobj('tIN', 'T_Ice_N', NOR), ('w', 'Custom', custom(WALLICE, ['WP', 'DX', 'DY', 'VN', 'V', 'STint', 'Noise', 'IceN'], 'CMOT_Float3', [('Nrm', 'CMOT_Float3'), ('Rgh', 'CMOT_Float1'), ('SSS', 'CMOT_Float3'), ('Opc', 'CMOT_Float1')]), dict(WP='wp', DX='dx', DY='dy', VN='vn', V='v', STint='pSnowTint', Noise='tNo', IceN='tIN'))]
+    build('M_Shrine_IceWall', N, dict(BaseColor='w', Normal='w.Nrm', Roughness='w.Rgh', SubsurfaceColor='w.SSS', Opacity='w.Opc'), dict(BASE))
+S = dict(drift=drift, wallice=wallice, prop=prop, functions=functions, mpc=mpc, world=lambda: world('M_Shrine_World', True), flat=lambda: world('M_Shrine_World_Flat', False), metal=metal)
 if __name__ == '__main__':
     for k in sys.argv[1:]: S[k]()

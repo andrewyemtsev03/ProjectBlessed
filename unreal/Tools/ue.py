@@ -1,6 +1,6 @@
 """Talks to the Unreal MCP server of the open Vista editor (loopback).
 CLI: ue.py tools [filter] | ue.py desc <toolset> [filter] | ue.py call <toolset> <tool> '<json>' | ue.py script <file>"""
-import json, os, sys, tempfile, urllib.request
+import json, os, sys, tempfile, time, urllib.request
 # C: is short of space: temp files of every tool (and of the programs it starts) go next to the project, <drive>/ProjectBlessed/tmp/viktor
 TMP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../tmp/viktor')); os.makedirs(TMP, exist_ok=True); tempfile.tempdir = TMP
 os.environ.update(TEMP=TMP, TMP=TMP, TMPDIR=TMP, PIP_CACHE_DIR=os.path.join(TMP, 'pip'))
@@ -41,6 +41,12 @@ def top(name, args=None, timeout=300):
     except ValueError: return txt
 
 def call(toolset, tool, args=None, timeout=300):
+    # while a level plays, the editor does not see existing assets: making one would ask to overwrite it in a box on the screen
+    if tool in ('create', 'import_file', 'create_parameter_collection', 'CreateNiagaraSystem') or 'MaterialTools' in str((args or {}).get('script', '')):
+        for _ in range(20):
+            if not call('EditorToolset.EditorAppToolset', 'IsPIERunning', {}): break
+            time.sleep(.5)
+        else: raise SystemExit(f'not making {str(args)[:80]}: a play session is running')
     r = top("call_tool", {"toolset_name": toolset, "tool_name": tool, "arguments": args or {}}, timeout)
     return r["returnValue"] if isinstance(r, dict) and "returnValue" in r else r
 

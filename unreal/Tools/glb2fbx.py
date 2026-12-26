@@ -51,8 +51,9 @@ def mat4(n):
 def load(src):
     if src.endswith('.gltf'): import os; j = json.load(open(src, encoding='utf8')); return j, open(os.path.join(os.path.dirname(src), j['buffers'][0]['uri']), 'rb').read()
     with open(src, 'rb') as f: f.read(12); n, _ = struct.unpack('<II', f.read(8)); j = json.loads(f.read(n)); n, _ = struct.unpack('<II', f.read(8)); return j, f.read(n)
-def conv(src, dst, keep=lambda n: True, skip_mats=()):
-    j, b = load(src)
+def conv(src, dst, keep=lambda n: True, skip_mats=(), mesh=None, data=None):
+    """mesh=index writes that one mesh in its own space (for instances); data=(json, bytes) already loaded"""
+    j, b = data or load(src)
     def acc(i):
         a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0); t = np.dtype(CT[a['componentType']]); c = NC[a['type']]; st = v.get('byteStride')
         r = np.ndarray((a['count'], c), t, b, o, (st, t.itemsize)) if st and st != t.itemsize * c else np.frombuffer(b, t, a['count'] * c, o).reshape(-1, c)
@@ -62,7 +63,9 @@ def conv(src, dst, keep=lambda n: True, skip_mats=()):
         n = j['nodes'][i]; M = M @ mat4(n)
         if 'mesh' in n and keep(n.get('name', '')): Q.extend((M, p) for p in j['meshes'][n['mesh']]['primitives'] if mats[p.get('material', 0)] not in skip_mats)
         for k in n.get('children', []): walk(k, M)
-    for i in j['scenes'][j.get('scene', 0)]['nodes']: walk(i, np.eye(4))
+    if mesh is None:
+        for i in j['scenes'][j.get('scene', 0)]['nodes']: walk(i, np.eye(4))
+    else: Q.extend((np.eye(4), p) for p in j['meshes'][mesh]['primitives'])
     has = lambda k: any(k in p['attributes'] for _, p in Q); used = sorted({p.get('material', 0) for _, p in Q}); V = []; N = []; U = []; U2 = []; C = []; F = []; FM = []; base = 0
     for M, p in Q:
         A = p['attributes']; v = acc(A['POSITION']) @ M[:3, :3].T + M[:3, 3]; k = len(v); n = acc(A['NORMAL']) @ np.linalg.inv(M[:3, :3])
