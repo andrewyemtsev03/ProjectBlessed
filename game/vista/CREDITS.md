@@ -58,8 +58,11 @@ Geometry packed with meshopt, textures as WebP. The light bulbs in the two stree
 | Belfast Sunset (Pure Sky) | Greg Zaal, Dimitrios Savva, Jarod Guest | https://polyhaven.com/a/belfast_sunset_puresky |
 | Overcast Soil (Pure Sky) | Jarod Guest, Sergej Majboroda | https://polyhaven.com/a/overcast_soil_puresky |
 
+## Shrine props
+The knight, the alcove, the brazier, the posts, the waymarker and the bridge: made by the studio, partly with Meshy. Sources and licences are in `assets/shrine/props/CREDITS.md`.
+
 ## Made here
-Shrine yard (`js/place.js`): mountain, crevasse, bridge, steps, posts, chains, ribbons, icicles, drifts, alcove, braziers, waymarkers. The hooded figure (`js/subject.js`). Rain yard (`js/place-rain.js`): house, walls, gate pillars, roof slates, brazier, coals, cart wheel, plinth, chopping block, lane buildings, leaded glass, puddle map. Noise textures, blue noise (`tools/vista/blue.mjs`), flame simulation, rain, snow, fog, footprints and all shaders.
+Shrine yard (`js/place.js`): mountain, crevasse, steps, chains, ribbons, icicles, drifts, coals. The wanderer (`js/subject.js`). Rain yard (`js/place-rain.js`): house, walls, gate pillars, roof slates, brazier, coals, cart wheel, plinth, chopping block, lane buildings, leaded glass, puddle map. Noise textures, blue noise (`tools/vista/blue.mjs`), flame simulation, rain, snow, fog, footprints and all shaders.
 
 ## Code
 | What | Licence | Source |

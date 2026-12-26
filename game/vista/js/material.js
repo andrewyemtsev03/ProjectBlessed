@@ -18,7 +18,7 @@ in vec3 color;
 in mat4 instanceMatrix;
 #endif
 uniform mat4 modelMatrix,uPrevModel;uniform mat4 uVP,uVPn,uPVPn;uniform vec2 uUvS,uUvO;
-out vec3 vP,vN,vCol;out vec2 vUv;out vec4 vPrev;
+out vec3 vP,vN,vCol,vL;out vec2 vUv;out vec4 vPrev;
 void main(){
  mat4 M=modelMatrix;vec2 off=vec2(0);vCol=vec3(1);
 #ifdef USE_COLOR
@@ -33,16 +33,21 @@ void main(){
  vec4 w=M*vec4(position,1.);vP=w.xyz;vN=mat3(M)*(normal/vec3(dot(M[0].xyz,M[0].xyz),dot(M[1].xyz,M[1].xyz),dot(M[2].xyz,M[2].xyz)));
  vUv=uv*uUvS+uUvO+off;
 #ifdef DYNAMIC
- vPrev=uPrevModel*vec4(position,1.);
+ vPrev=uPrevModel*vec4(position,1.);vL=position;
 #else
- vPrev=w;
+ vPrev=w;vL=w.xyz;
 #endif
  gl_Position=uVP*w;}`;
 
 const FS=`${HEAD}${FRAME}
-in vec3 vP,vN,vCol;in vec2 vUv;in vec4 vPrev;
+in vec3 vP,vN,vCol,vL;in vec2 vUv;in vec4 vPrev;
+#ifdef DYNAMIC
+#define PN vL /* what moves carries its own pattern of snow and wear with it */
+#else
+#define PN P
+#endif
 layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;layout(location=2) out vec4 o2;layout(location=3) out vec4 o3;
-uniform sampler2D tC,tN,tP,tE,tDN,tWat,tRoof,tRip;uniform vec3 uTint,uEmit,uMossCol;uniform vec2 uNS;uniform float uRough,uMetal,uAlpha,uPor,uDepth,uSteps,uDetS,uDetA,uVary,uMoss,uGrime,uFol,uWet,uRipple,uFilm,uAoS,uSat,uSnowK,uGlzK;
+uniform sampler2D tC,tN,tP,tE,tDN,tWat,tRoof,tRip;uniform vec3 uTint,uEmit,uMossCol;uniform vec2 uNS;uniform float uRough,uMetal,uAlpha,uPor,uDepth,uSteps,uDetS,uDetA,uVary,uMoss,uGrime,uFol,uWet,uRipple,uFilm,uAoS,uSat,uSnowK,uGlzK,uShel;
 uniform float uSnow,uFrost,uGlaze,uTrailD;uniform vec3 uSnowCol;uniform sampler2D tSN,tSP,tTrail;uniform int uHeatN,uSweptN;uniform vec4 uHeat[6],uSwept[12],uTrailR;uniform vec2 uWindD;
 uniform vec4 uWatR;uniform mat4 uRoofVP;uniform float uMip,uTri;
 vec2 gx,gy;float mv;
@@ -84,9 +89,9 @@ void main(){
 #endif
  float wl=-1.;
  // what the cold and the fire do here
- float warm=-9.,fine=sat(1.6-dist*.03),mA=nG(P*.27+.3),mB=mix(.5,nG(P*1.55),fine);float sK=uSnow*uSnowK;
+ float warm=-9.,fine=sat(1.6-dist*.03),mA=nG(PN*.27+.3),mB=mix(.5,nG(PN*1.55),fine);float sK=uSnow*uSnowK;
  if(uHeatN>0)warm=warmth(P)+(mA-.5)*.20+(mB-.5)*.09;
- float melted=smoothstep(.0,.13,warm),damp=smoothstep(-.16,.02,warm);
+ float melted=smoothstep(.0,.13,warm),cold=1.-smoothstep(-.16,.02,warm),damp=uFilm>0.?1.-cold:0.;
  float soft=0.,prs=0.;vec2 pg=vec2(0);
  if(sK>0.)soft=sat((G.y+dot(G.xz,-uWindD)*.16-.5)*2.6+(mA-.5)*.9)*min(sK*1.35,1.)*(1.-melted)*(1.-.8*swept(P));
 #ifdef GROUND
@@ -95,7 +100,7 @@ void main(){
   if(a>.004){float t0=0.,j=blue(ivec2(gl_FragCoord.xy),2);q+=st*j*.5;float k=j*.5;for(int i=0;i<10;i++){if(trail(q.xz).r*9.<=k)break;q+=st;k+=1.;}q-=st*.5;vec3 mv=q-P;P=q;vP2=mv;uv+=vec2(dot(mv,gU),dot(mv,gV));
    const float e=.028;vec2 c=trail(P.xz),x1=trail(P.xz+vec2(e,0)),x0=trail(P.xz-vec2(e,0)),y1=trail(P.xz+vec2(0,e)),y0=trail(P.xz-vec2(0,e));prs=c.r;pg=vec2((x1.r-x0.r)-(x1.g-x0.g)*.5,(y1.r-y0.r)-(y1.g-y0.g)*.5)*D/(2.*e);}}
 #endif
- if(warm>-.1&&G.y>.6)wl=mix(-.4,.30+.62*smoothstep(.30,.75,mA*.75+mB*.35),smoothstep(-.02,.2,warm));
+ if(warm>-.1&&G.y>.6&&uFilm>0.)wl=mix(-.4,.30+.62*smoothstep(.30,.75,mA*.75+mB*.35),smoothstep(-.02,.2,warm));
 #ifdef PUDDLE
  {vec2 q=(vP.xz-uWatR.xy)/uWatR.zw;wl=max(wl,min(textureLod(tWat,q,0.).r*1.6-.3,1.15));}
 #endif
@@ -155,16 +160,16 @@ void main(){
  nt=normalize(nt);vec3 N=normalize(T*nt.x+B*nt.y+G*nt.z);
  if(dot(N,V)<.02)N=normalize(N+V*(.03-dot(N,V)));
  // large scale life: tone, soot and moss
- float m1=nR(P*.11),m2=nG(P*.57+.6),m3=mix(.5,nG(P*3.7),fine);
+ float m1=nR(PN*.11),m2=nG(PN*.57+.6),m3=mix(.5,nG(PN*3.7),fine);
  al*=mix(1.,mix(.55,1.3,m1)*mix(.8,1.2,m2),uVary);
  if(uGrime>0.){float g=sat(uGrime*(1.3-m2*1.6)+uGrime*.7*exp(-max(P.y,0.)*2.2)*(.5+m3));al*=mix(vec3(1),vec3(.30,.27,.24),g);ro=mix(ro,.9,g*.4);}
  if(uMoss>0.){float up=sat(G.y*.5+.5),k=sat((m2*1.5+m3*.8-1.55+uMoss)*3.)*sat(.35+up)*sat(1.3-h*1.1);k*=.85;al=mix(al,uMossCol*(.35+m3*1.1),k);ro=mix(ro,.85,k);nt.xy*=1.-k*.5;}
  float up=sat(G.y);
  // rime on whatever is cold
- if(uFrost>0.){float f=uFrost*uSnowK*(1.-damp)*smoothstep(.35,.95,m3*.55+m2*.45+(h-.5)*.35+dot(N,vec3(-uWindD.x,.5,-uWindD.y))*.22);al=mix(al,uSnowCol*.62,min(f*.42,.6));ro=mix(ro,.72,f*.5);me*=1.-f*.5;}
+ if(uFrost>0.){float f=uFrost*uSnowK*cold*smoothstep(.35,.95,m3*.55+m2*.45+(h-.5)*.35+dot(N,vec3(-uWindD.x,.5,-uWindD.y))*.22);al=mix(al,uSnowCol*.62,min(f*.42,.6));ro=mix(ro,.72,f*.5);me*=1.-f*.5;}
  // rain
  float ex=uWet>0.?rain(P+G*.05):0.;float wet=max(uWet*mix(.18,1.,ex),damp*smoothstep(-.1,.4,G.y)),run=0.;
- float glz=uGlaze*uGlzK*(1.-damp)*smoothstep(.42,.60,mA*.6+mB*.35+(.5-h)*.25)*smoothstep(.55,.85,G.y);wet=max(wet,glz*.8);
+ float glz=uGlaze*uGlzK*cold*smoothstep(.42,.60,mA*.6+mB*.35+(.5-h)*.25)*smoothstep(.55,.85,G.y);wet=max(wet,glz*.8);
  if(up<.6&&uWet>0.){// water running down walls
   vec2 q=vec2(dot(P.xz,vec2(-G.z,G.x))*1.7,P.y*.16);float s=textureLod(tNoise,q+vec2(0,uTime*.012),0.).b*textureLod(tNoise,q*vec2(2.7,1.4)+vec2(.3,uTime*.03),0.).g;run=smoothstep(.2,.42,s)*(1.-up);wet*=mix(.62,1.,run);}
  al*=mix(1.,mix(1.,.42,uPor),wet);if(uPor>0.)al=mix(al,al*al*1.9,wet*uPor*.35);
@@ -186,20 +191,20 @@ void main(){
 #ifdef DRIFT
   float th=1.2,sl=smoothstep(-.2,.05,warm);
 #else
-  float ex2=G.y>-.1?open(P+G*.04):0.;vec3 n0=N;float uq=mix(G.y,n0.y,.4)+dot(n0.xz,-uWindD)*.14;
+  float ex2=G.y>-.1?mix(1.,open(P+G*.04),uShel):0.;vec3 n0=N;float uq=mix(G.y,n0.y,.4)+dot(n0.xz,-uWindD)*.14;
   float cv=uq+(mA-.5)*.42+(m3-.5)*.22+(.52-h)*.42*sat(1.5-sK)+(m1-.5)*.18-.75*swept(P)-(1.-ex2)*1.1;
   float th=(cv-mix(1.35,.38,sat(sK)))*3.2;th-=smoothstep(-.10,.10,warm)*3.;th-=prs*.75*sat(1.6-th);float sl=smoothstep(-.22,-.02,warm)*sat(th*4.);
 #endif
-  if(th>0.){float mA2=nG(P*vec3(.9,.9,.35));vec2 su=P.xz/1.9;vec3 sp=texture(tSP,su).rgb;vec3 sn=texture(tSN,su).xyz*2.-1.;{/* a second lay, turned and larger, so that no pattern repeats over open snow */vec3 sb=texture(tSN,mat2(.788,.616,-.616,.788)*P.xz/2.87+.37).xyz*2.-1.;sb.xy=mat2(.788,-.616,.616,.788)*sb.xy;float kb=smoothstep(.36,.64,nR(P*.23+.7));sn=mix(sn,sb,kb)*vec3(vec2(mix(.35,1.,smoothstep(.25,.7,nR(P*.13+.2)))),1.);}vec3 s2=texture(tSN,P.zx/.47+.3).xyz*2.-1.;float k=smoothstep(.0,.16,th-(1.-sp.b)*.10-(m3-.5)*.05);
+  if(th>0.){float mA2=nG(PN*vec3(.9,.9,.35));vec2 su=PN.xz/1.9;vec3 sp=texture(tSP,su).rgb;vec3 sn=texture(tSN,su).xyz*2.-1.;{/* a second lay, turned and larger, so that no pattern repeats over open snow */vec3 sb=texture(tSN,mat2(.788,.616,-.616,.788)*PN.xz/2.87+.37).xyz*2.-1.;sb.xy=mat2(.788,-.616,.616,.788)*sb.xy;float kb=smoothstep(.36,.64,nR(PN*.23+.7));sn=mix(sn,sb,kb)*vec3(vec2(mix(.35,1.,smoothstep(.25,.7,nR(PN*.13+.2)))),1.);}vec3 s2=texture(tSN,PN.zx/.47+.3).xyz*2.-1.;float k=smoothstep(.0,.16,th-(1.-sp.b)*.10-(m3-.5)*.05);
    // the edge of the cover has a thickness of its own
    float te=min(th,.55);vec3 gS=(r1*dFdx(te)+r2*dFdy(te))/det;float gl=length(gS);gS*=min(1.,18./max(gl,1e-3))*.035;
-   vec3 Ns=normalize(mix(N,G,sat(.35+th*1.1)));Ns=normalize(Ns-gS*(1.-sat(th-.6))+vec3(mA2-nG(P*vec3(.9,.9,.35)+vec3(.045,0,0)),0.,mA2-nG(P*vec3(.9,.9,.35)+vec3(0,0,.03)))*.9*sat(th-.2)+vec3(sn.x,0.,-sn.y)*.55+vec3(s2.y,0.,-s2.x)*.16*sat(1.6-dist*.05)-vec3(pg.x,0.,pg.y)*-1.*1.);
+   vec3 Ns=normalize(mix(N,G,sat(.35+th*1.1)));Ns=normalize(Ns-gS*(1.-sat(th-.6))+vec3(mA2-nG(PN*vec3(.9,.9,.35)+vec3(.045,0,0)),0.,mA2-nG(PN*vec3(.9,.9,.35)+vec3(0,0,.03)))*.9*sat(th-.2)+vec3(sn.x,0.,-sn.y)*.55+vec3(s2.y,0.,-s2.x)*.16*sat(1.6-dist*.05)-vec3(pg.x,0.,pg.y)*-1.*1.);
    vec3 sc=uSnowCol*(.90+.14*sp.b)*mix(1.,.86,sat(prs*1.4))*mix(.93,1.03,mA);sc=mix(sc,vec3(.23,.27,.31),sl*.75);
    al=mix(al,sc,k);ro=mix(ro,mix(.78,.24,sl),k);N=normalize(mix(N,Ns,k));me*=1.-k;ao=mix(ao,mix(sp.r,1.,.4)*(1.-.35*sat(prs)),k);water*=1.-k;var*=1.-k;flag=k>.02?2.+.98*k*(1.-.7*sl):flag;
    if(dot(N,V)<.02)N=normalize(N+V*(.03-dot(N,V)));}}
 #ifdef ICE
- {float b1=textureLod(tNoise,vec2(dot(P.xz,vec2(.7,.7))*2.3,P.y*.55),0.).g,b2=textureLod(tNoise,P.xz*3.1+P.y*vec2(1.3,.7),0.).b;vec3 w=vec3(textureLod(tNoise,P.xy*vec2(3.,.8),0.).r-.5,0.,textureLod(tNoise,P.zy*vec2(3.,.8)+.4,0.).r-.5);
-  float k=flag>=2.&&flag<3.5?flag-2.:0.;if(k<.5){N=normalize(G+w*.55+vec3(0.,(b1-.5)*.35,0.));al=mix(vec3(.30,.42,.50),vec3(.72,.80,.86),smoothstep(.40,1.,b2*.7+b1*.4)*.75);ro=.09+.22*smoothstep(.4,.8,b2);me=0.;ao=1.;flag=4.+.97*(1.-smoothstep(.40,1.05,b2*.7+b1*.4)*.75);water=0.;}}
+ {float b1=textureLod(tNoise,vec2(dot(P.xz,vec2(.7,.7))*2.3,P.y*.55),0.).g,b2=textureLod(tNoise,P.xz*3.1+P.y*vec2(1.3,.7),0.).b;vec3 w=1.5*vec3(textureLod(tNoise,P.xy*vec2(3.,.8),0.).r-.5,0.,textureLod(tNoise,P.zy*vec2(3.,.8)+.4,0.).r-.5);
+  float k=flag>=2.&&flag<3.5?flag-2.:0.;if(k<.5){N=normalize(G+w*.55+vec3(0.,(b1-.5)*.35,0.));al=mix(vec3(.30,.42,.50),vec3(.72,.80,.86),smoothstep(.45,1.05,b2*.7+b1*.4)*.55);ro=.09+.22*smoothstep(.4,.8,b2);me=0.;ao=1.;flag=4.+.97*(1.-smoothstep(.50,1.05,b2*.7+b1*.4)*.42);water=0.;}}
 #endif
  // curvature of the final normal on screen widens the highlight (Tokuyoshi)
  vec3 nx=dFdx(N),ny=dFdy(N);float k2=min(.25*(dot(nx,nx)+dot(ny,ny))*(water>.5?.15:1.),.12);float a2=ro*ro;a2=sqrt(sat(a2*a2+min(var*.5,.2)+k2));ro=clamp(sqrt(a2),.03,1.);
@@ -225,9 +230,10 @@ export const quality={steps:{value:44},mip:{value:0}};// set by the tier
    scale: metres covered by one repeat (for uv in metres), offset, tint, saturation, rough, metal, normalScale, emissive [r,g,b]
    depth: metres of relief, seen through parallax with correct depth
    vary: 0..1 large scale change of tone, mix: true lays the texture twice to hide the repeat
-   detail {map,scale,strength}, moss, grime, porous (how dark it gets when wet), film (how shiny)
+   detail {map,scale,strength}, moss, grime, porous (how dark it gets when wet), film (how shiny; 0: stays dry, for hot iron)
    world: metres per repeat, lays the texture by world position instead of uv (cliffs, hand-made shapes)
-   snow: 0..1.5 how readily snow lies here (1), ground: takes footprints, drift: is snow, ice: is ice, glaze: how much of the place's glaze ice it takes (1)
+   snow: 0..1.5 how readily snow lies here (1), ground: takes footprints, drift: is snow, ice: is ice, glaze: how much of the place's glaze ice it takes (1),
+   shelter: how well a roof above keeps snow off it, 0 (the wind blows it in) .. 1    vertexColors: the geometry's colour multiplies the albedo
    water {map,rect:[x,z,w,d]} puddles, cut: alpha test, foliage: light passes through, ember: glowing coals, scatter: random piece per instance */
 export function surface(o={}){
  const d={};const t=(k,f)=>{if(o[k])d[f]='';return{value:o[k]||none()}};
@@ -237,8 +243,8 @@ export function surface(o={}){
   uTint:{value:new THREE.Color(...(o.tint||[1,1,1]))},uEmit:{value:new THREE.Vector3(...(o.emissive||[0,0,0]))},uMossCol:{value:new THREE.Color(...(o.mossTint||[.045,.055,.018]))},
   uNS:{value:Array.isArray(ns)?new THREE.Vector2(...ns):new THREE.Vector2(ns??1,ns??1)},uRough:{value:o.rough??1},uMetal:{value:o.metal??(o.arm?1:0)},uAlpha:{value:o.cut||0},uPor:{value:o.porous??.8},uDepth:{value:o.depth||0},
   uDetS:{value:o.detail?.scale||1},uDetA:{value:o.detail?.strength??.5},uVary:{value:o.vary??.5},uMoss:{value:o.moss||0},uGrime:{value:o.grime||0},uFol:{value:o.foliage||0},uFilm:{value:o.film??1},uAoS:{value:o.ao??1},uSat:{value:o.saturation??1},
-  uWatR:{value:new THREE.Vector4(...(o.water?.rect||[0,0,1,1]))},uTri:{value:o.world?1/o.world:1},uSnowK:{value:o.drift?1.5:o.snow??1},uGlzK:{value:o.glaze??1},uUvS:{value:new THREE.Vector2(...sc)},uUvO:{value:new THREE.Vector2(...(o.offset||[0,0]))},uPrevModel:{value:new THREE.Matrix4()}};
- if(o.depth)d.POM='';if(o.mix)d.VARY='';if(o.detail)d.DETAIL='';if(o.water)d.PUDDLE='';if(o.cut)d.CUT='';if(o.ember)d.EMBER='';if(o.scatter)d.SCATTER='';if(o.dynamic)d.DYNAMIC='';if(o.world)d.TRI='';if(o.ground||o.drift)d.GROUND='';if(o.drift)d.DRIFT='';if(o.ice)d.ICE='';
+  uWatR:{value:new THREE.Vector4(...(o.water?.rect||[0,0,1,1]))},uTri:{value:o.world?1/o.world:1},uSnowK:{value:o.drift?1.5:o.snow??1},uGlzK:{value:o.glaze??1},uShel:{value:o.shelter??1},uUvS:{value:new THREE.Vector2(...sc)},uUvO:{value:new THREE.Vector2(...(o.offset||[0,0]))},uPrevModel:{value:new THREE.Matrix4()}};
+ if(o.depth)d.POM='';if(o.mix)d.VARY='';if(o.detail)d.DETAIL='';if(o.water)d.PUDDLE='';if(o.cut)d.CUT='';if(o.ember)d.EMBER='';if(o.scatter)d.SCATTER='';if(o.dynamic)d.DYNAMIC='';if(o.world)d.TRI='';if(o.ground||o.drift)d.GROUND='';if(o.drift)d.DRIFT='';if(o.ice)d.ICE='';if(o.vertexColors)d.USE_COLOR='';
  const m=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:VS,fragmentShader:FS,uniforms:u,defines:d,blending:THREE.NoBlending,side:o.doubleSided||o.foliage?THREE.DoubleSide:THREE.FrontSide,vertexColors:!!o.vertexColors});
  m.userData={surface:true,o,cut:o.cut?u.tC:null};return m;}
 export let FRAME_U={};export const setFrame=u=>{FRAME_U=u};

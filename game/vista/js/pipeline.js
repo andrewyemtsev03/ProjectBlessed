@@ -25,7 +25,7 @@ export class Pass{constructor(fs,u={},o={}){this.m=new THREE.RawShaderMaterial({
 
 export class Pipeline{
  constructor(renderer,o={}){this.r=renderer;this.probe=!!o.probe;this.frameNo=0;this.cut=true;this.t={};this.look={exp:1,bloom:.05,grain:.05,vig:.5,sharp:.12,sat:1.05,con:1.12,shadows:[-.05,.02,.13],mids:[.03,0,-.03],highs:[.1,.02,-.1],amb:1,gi:1,air:1,fogG:.62};
-  const G={tG0:T(),tG1:T(),tG2:T(),tG3:T(),tD:T()};this.G=G;const sky={tSky:T(),uSkyRot:N(),uSkyI:N(1),uSkyTint:V3(1,1,1),uDeep:{value:new THREE.Vector4(-1e4,-2e4,1,0)},uSunS:N(1),uGlint:N(0),uGround:V3(-1,0,0)};this.sky=sky;
+  const G={tG0:T(),tG1:T(),tG2:T(),tG3:T(),tD:T()};this.G=G;const sky={tSky:T(),uSkyRot:N(),uSkyI:N(1),uSkyTint:V3(1,1,1),uDeep:{value:new THREE.Vector4(-1e4,-2e4,1,0)},uSunS:N(1),uGlint:N(0),uSkyCap:N(1e4),uGround:V3(-1,0,0)};this.sky=sky;
   this.fog={uFog:{value:new THREE.Vector4(.02,3,.002,1)},uFogC:V3(),uFogM:V3(),uFogF:V3(),uBank:{value:new THREE.Vector4()},uBankC:V3(),uBankD:V3(),uVeil:{value:new THREE.Vector4()},uShaft:{value:new THREE.Vector4(26,0,0,0)}};
   this.p={gi:new Pass(F.GI,{...G,tPrev:T(),uHalf:V2(),uSl:N(2),uSt:N(6),uRad:N(1.6),uThick:N(.35)}),acc:new Pass(F.ACC,{...G,tNow:T(),tHis:T(),tHisD:T(),uHalf:V2(),uKeep:N(.9),uClip:N(1.5)}),blur:new Pass(F.BLUR,{...G,tNow:T(),uHalf:V2(),uDir:V2(),uNrm:N(8)}),
    ssr:new Pass(F.SSR,{...G,uHalf:V2(),uSt:N(48),uMaxR:N(.55)}),res:new Pass(F.RES,{...G,...env,tRay:T(),tPrev:T(),uHalf:V2(),uMaxR:N(.55),uSSR:N(1)}),

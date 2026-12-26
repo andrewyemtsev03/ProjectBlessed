@@ -65,7 +65,7 @@ void main(){float d=textureLod(tD,vUv,0.).r;o=vec4(0);if(d>=1.)return;vec4 g=tex
  float conf=ws>0.?cs2/ws:0.;conf*=1.-smoothstep(uMaxR*.75,uMaxR,g.z);vec3 c=cs2>0.?s.rgb/cs2:vec3(0);o=vec4(mix(env,c,conf),conf);}`;
 
 // 6. light: lamps with soft shadows, contact shadows, moon, bounce, reflections
-export const LIT=`${top()}${GB}${LIGHTS}${ENV}${BRDF}uniform sampler2D tGI,tRef,tSky,tFire;uniform vec2 uHalf;uniform int uBl,uPf,uCs;uniform float uAmb,uGI,uSkyI,uSkyRot;uniform vec3 uSkyTint,uGround;uniform sampler2D tPrev;uniform vec4 uDeep;/* top, bottom, light left down there */uniform float uSunS,uGlint;out vec4 o;
+export const LIT=`${top()}${GB}${LIGHTS}${ENV}${BRDF}uniform sampler2D tGI,tRef,tSky,tFire;uniform vec2 uHalf;uniform int uBl,uPf,uCs;uniform float uAmb,uGI,uSkyI,uSkyRot;uniform vec3 uSkyTint,uGround;uniform sampler2D tPrev;uniform vec4 uDeep;/* top, bottom, light left down there */uniform float uSunS,uGlint,uSkyCap;out vec4 o;
 // ice crystals: one tiny mirror per cell, cells as big as a pixel so that they neither swim nor crawl
 float glint(vec3 P,vec3 N,vec3 H,float z,out float on){float px=z/(abs(uP[1][1])*uRes.y*.5),s=max(exp2(ceil(log2(px*1.3))),.0012);vec3 c=floor(P/s);vec2 a=hash22(c.xz+c.y*17.31),b=hash22(c.zy*1.7+c.x*3.11+5.);on=step(.955,a.x);if(on<.5)return 0.;vec3 n=normalize(N+(vec3(a.y,b)-.5)*1.7);float h=sat(dot(n,H));return pow(h,420.);}
 // flames and lamp glass are not in the depth buffer, so mirrors find them here
@@ -81,7 +81,7 @@ float shadow(int i,vec3 P,vec3 N,vec3 L,float dist,ivec2 px){if(uLMove[i].w<.5)r
 float contact(vec3 Pv,vec3 Lv,float len,float j,float bias){vec3 a=Pv+Lv*bias;float st=len/float(uCs);for(int i=0;i<uCs;i++){vec3 q=a+Lv*(float(i)+j)*st;vec4 c=uP*vec4(q,1.);vec2 u=c.xy/c.w*.5+.5;if(any(lessThan(u,vec2(0)))||any(greaterThan(u,vec2(1))))return 1.;float z=linZ(textureLod(tD,u,0.).r),dz=-q.z-z;if(dz>.002-q.z*.0008&&dz<.05+len*.25)return smoothstep(.5,1.,float(i)/float(uCs))*.6;}return 1.;}
 float moonSh(vec3 P,vec3 N,ivec2 px){vec4 q=uMoonVP*vec4(P+N*.04,1.);vec3 s=q.xyz*.5+.5;if(any(lessThan(s,vec3(0)))||any(greaterThan(s,vec3(1))))return 1.;float n=blue(px,15),v=0.;for(int k=0;k<uPf;k++){vec2 d=disk(k,uPf,n)*.0035;v+=sunZ(s.xy+d*uSunS)>s.z-.0012-.0016*(uSunS-1.)?1.:0.;}return v/float(uPf);}
 void main(){float d=textureLod(tD,vUv,0.).r;ivec2 px=ivec2(gl_FragCoord.xy);
- if(d>=1.){vec3 r=normalize(worldAt(vUv,.9999)-uCam);float cr=cos(uSkyRot),sr=sin(uSkyRot);vec3 q=vec3(r.x*cr-r.z*sr,max(r.y,.004),r.x*sr+r.z*cr);vec3 c=textureLod(tSky,vec2(atan(q.z,q.x)/(2.*PI)+.5,asin(q.y)/PI+.5),0.).rgb*uSkyTint*uSkyI;o=vec4(mix(uGround,c,uGround.r<0.?1.:smoothstep(-.06,.0,r.y)),1.);return;}
+ if(d>=1.){vec3 r=normalize(worldAt(vUv,.9999)-uCam);float cr=cos(uSkyRot),sr=sin(uSkyRot);vec3 q=vec3(r.x*cr-r.z*sr,max(r.y,.004),r.x*sr+r.z*cr);vec3 c=textureLod(tSky,vec2(atan(q.z,q.x)/(2.*PI)+.5,asin(q.y)/PI+.5),0.).rgb*uSkyTint*uSkyI;{float l=luma(c);if(l>uSkyCap)c=vec3(.79,1.,1.20)*uSkyCap;}/* a storm hides the bright horizon the light comes from */o=vec4(mix(uGround,c,uGround.r<0.?1.:smoothstep(-.06,.0,r.y)),1.);return;}
  vec4 g0=textureLod(tG0,vUv,0.),g1=textureLod(tG1,vUv,0.),g2=textureLod(tG2,vUv,0.);vec3 em=textureLod(tG3,vUv,0.).rgb;vec3 al=g0.rgb*g0.rgb;float me=g0.a,ro=g1.z,fl=g2.w,wat=max(-fl,0.),sno=fl>=2.&&fl<3.5?fl-2.:0.,ice=fl>=4.?fl-4.:0.,fol=fl>0.&&fl<1.5?fl:0.;vec3 N=octD(g1.xy);
  vec3 P=worldAt(vUv,d),V=normalize(uCam-P);float nv=max(dot(N,V),.03),a=ro*ro;vec3 f0=mix(vec3(mix(.04,.021,wat)),al,me),df=al*(1.-me);if(ice>0.){f0=vec3(.03);df*=.7*(1.-ice);}
  vec3 dif=vec3(0),spc=vec3(0);vec3 Pv=(uV*vec4(P,1.)).xyz;float j=blue(px,7);
@@ -90,11 +90,11 @@ void main(){float d=textureLod(tD,vUv,0.).r;ivec2 px=ivec2(gl_FragCoord.xy);
   float s=shadow(i,P,nl>0.?N:-N,nl>0.?L:-L*-1.,dist,px);if(s>.003&&uCs>0&&fol<=0.){float ln=min(.05-Pv.z*.045,dist*.5);s*=contact(Pv,mat3(uV)*L,min(ln,.38),j,.004-Pv.z*.0012);}
   if(s<=.003)continue;E*=s;dif+=E*wrap/PI*(fol>0.?1.+.9*pow(sat(dot(-V,L)),3.):1.);
   if(sno>0.){dif+=E*thru*vec3(.42,.50,.62)*sno/PI;if(nl>.02){float on;float g=glint(P,N,normalize(L+V),length(P-uCam),on);spc+=E*g*on*uGlint*sno*nl;}}// light creeps through the snow and comes out bluer
-  if(ice>0.)spc+=E*ice*vec3(.55,.78,.95)*(.014+.30*pow(sat(dot(-V,normalize(L+N*.25))),5.)+.016*sat(nl));
+  if(ice>0.)spc+=E*ice*vec3(.66,.84,.95)*(.005+.30*pow(sat(dot(-V,normalize(L+N*.25))),5.)+.007*sat(nl)+.34*pow(sat(.22-nl),4.));// the last: the round body gathers the light on its far side
   float mir=smoothstep(.24,.08,ro)*step(1e-3,uLBody[i].z);if(mir>0.)spc+=body(i,P,reflect(-V,N),ro)*s*mir*F_Sch(f0,nv);
   if(nl>0.){vec3 r=reflect(-V,N),cr=dot(D,r)*r-D,cp=D+cr*sat(R/max(length(cr),1e-4));vec3 Ls=normalize(cp),H=normalize(Ls+V);float a2=sat(a+R/(2.*dist)),nz=a/max(a2,1e-4);nz*=nz;float nls=max(dot(N,Ls),0.),nh=sat(dot(N,H));
    spc+=E*nls*D_GGX(nh,max(a,.0025))*nz*V_Smith(nv,max(nls,.001),a)*F_Sch(f0,sat(dot(V,H)))*(1.-mir);}}
- {float nl=dot(N,uMoonDir);if(nl>0.){float s=moonSh(P,N,px);if(s>0.){if(uCs>0)s*=contact(Pv,mat3(uV)*uMoonDir,.25,j,.004-Pv.z*.0012);vec3 E=uMoonCol*s;dif+=E*mix(nl,sat((nl+.3)/1.3),sno*.6)/PI;vec3 H=normalize(uMoonDir+V);if(sno>0.){float on;spc+=E*glint(P,N,H,length(P-uCam),on)*on*uGlint*sno*nl*.7;}float am=max(a,.05);spc+=E*nl*D_GGX(sat(dot(N,H)),am)*V_Smith(nv,nl,am)*F_Sch(f0,sat(dot(V,H)));}}}
+ {float nl=dot(N,uMoonDir);if(ice>0.)spc+=uMoonCol*ice*vec3(.66,.84,.95)*.10*pow(sat(.35-nl),4.)*moonSh(P,-N,px);if(nl>0.){float s=moonSh(P,N,px);if(s>0.){if(uCs>0)s*=contact(Pv,mat3(uV)*uMoonDir,.25,j,.004-Pv.z*.0012);vec3 E=uMoonCol*s;dif+=E*mix(nl,sat((nl+.3)/1.3),sno*.6)/PI;vec3 H=normalize(uMoonDir+V);if(sno>0.){float on;spc+=E*glint(P,N,H,length(P-uCam),on)*on*uGlint*sno*nl*.7;}float am=max(a,.05);spc+=E*nl*D_GGX(sat(dot(N,H)),am)*V_Smith(nv,nl,am)*F_Sch(f0,sat(dot(V,H)));}}}
  spc=min(spc,vec3(40.));
  // ambient, joined from half size with depth in mind
  float z=linZ(d);vec4 gi=vec4(0);float w=0.;vec2 b=vUv*uHalf-.5,fr=fract(b);b=(floor(b)+.5)/uHalf;for(int k=0;k<4;k++){vec2 q=vec2(k&1,k>>1),u=b+q/uHalf;float ww=(q.x>0.?fr.x:1.-fr.x)*(q.y>0.?fr.y:1.-fr.y)+.01;ww*=exp(-abs(linZ(textureLod(tD,u,0.).r)-z)/(z*.01+.005));gi+=textureLod(tGI,u,0.)*ww;w+=ww;}gi/=max(w,1e-5);
@@ -102,8 +102,8 @@ void main(){float d=textureLod(tD,vUv,0.).r;ivec2 px=ivec2(gl_FragCoord.xy);
  float deep=mix(uDeep.z,1.,smoothstep(uDeep.y,uDeep.x,P.y));vec3 amb=envDiff(N)*uAmb*mix(1.,sat(.6+N.y*.6),.5)*deep;if(sno>0.)amb=mix(amb,envDiff(normalize(N+vec3(0.,.8,0.)))*uAmb*deep,.45*sno);dif+=amb*mao+gi.rgb*uGI*mix(1.,g2.z,.5);
  vec2 eb=envBRDF(ro,nv);float so=sat(pow(nv+ao,exp2(-16.*ro-1.))-1.+ao);vec4 rf=textureLod(tRef,vUv,0.);vec3 ref=rf.rgb*(f0*eb.x+eb.y)*mix(so,1.,rf.a*.7);
  if(ice>0.){// what stands behind the ice, bent and tinted; seen in the last frame
-  vec3 vn=mat3(uV)*N;vec2 u=vUv-vn.xy*vec2(uRes.y/uRes.x,1.)*(.05/max(z*.12,.6))*abs(uP[1][1])*.5;vec2 du=u-vUv+vec2(sign(vn.x)*.0006,0.);for(int k=0;k<5&&textureLod(tG2,u,0.).w>=4.;k++)u+=du*.8+vec2(sign(du.x)*.0012,0.);/* not through other ice: it would light itself */u-=textureLod(tG2,u,0.).xy;vec3 bg=all(greaterThan(u,vec2(0)))&&all(lessThan(u,vec2(1)))?textureLod(tPrev,u,0.).rgb:amb;bg=min(bg,vec3(6.));vec3 en=envAt(refract(-V,N,.76),.25)*uAmb*deep;
-  float edge=pow(1.-nv,2.);spc+=(mix(bg,en,.2)*vec3(.74,.86,.92)*(1.-.6*edge)+amb*vec3(.20,.29,.35)*(.18+edge))*ice;}
+  vec3 vn=mat3(uV)*N;vec2 u=vUv-vn.xy*vec2(uRes.y/uRes.x,1.)*(.085/max(z*.12,.6))*abs(uP[1][1])*.5;vec2 du=u-vUv+vec2(sign(vn.x)*.0006,0.);for(int k=0;k<5&&textureLod(tG2,u,0.).w>=4.;k++)u+=du*.8+vec2(sign(du.x)*.0012,0.);/* not through other ice: it would light itself */u-=textureLod(tG2,u,0.).xy;vec3 bg=all(greaterThan(u,vec2(0)))&&all(lessThan(u,vec2(1)))?textureLod(tPrev,u,0.).rgb:amb;bg=min(bg,vec3(6.));vec3 en=envAt(refract(-V,N,.76),.25)*uAmb*deep;
+  float edge=pow(1.-nv,2.);spc+=(mix(bg,en,.10)*vec3(.74,.86,.92)*(1.-.75*edge)+amb*vec3(.22,.31,.37)*(.06+1.5*edge*edge))*ice;}
  ref*=deep;o=vec4(max(df*dif+spc+ref+em,vec3(0)),1.);if(any(isnan(o))||any(isinf(o)))o=vec4(0,0,0,1);}`;
 
 // 7. fog and light in the air. Samples are placed by angle around each lamp, so halos are smooth with few steps
@@ -112,13 +112,15 @@ float dens(vec3 p){return uFog.x*exp(-max(p.y,0.)/uFog.y)+uFog.z;}
 float tau(vec3 a,vec3 r,float t){float k=r.y/uFog.y;float e=exp(-max(a.y,0.)/uFog.y);float h=abs(k)<1e-3?t:(1.-exp(-min(k*t,30.)))/k;if(k<0.)h=min(h,t*exp(min(-k*t,8.)));return max(uFog.x*e*h,0.)+uFog.z*t;}
 float smoke(vec3 p){vec2 w=vec2(uTime*uFog.w,uTime*uFog.w*.4);float a=textureLod(tNoise,p.xz*.07+p.y*.05-w*.07,0.).r,b=textureLod(tNoise,p.xz*.19+vec2(p.y*.16,-p.y*.13)-w*.16+.4,0.).g;return sat(a*b*3.6-.18)*1.35+.35;}
 float hg(float c,float g){float g2=g*g;return (1.-g2)/(4.*PI*pow(1.+g2-2.*g*c,1.5));}
-void main(){float d=textureLod(tD,vUv,0.).r;vec3 E=worldAt(vUv,d)-uCam;float L=length(E);vec3 r=E/L;L=min(L,d>=1.?260.:240.);ivec2 px=ivec2(gl_FragCoord.xy);
+void main(){float d=textureLod(tD,vUv,0.).r;vec3 E=worldAt(vUv,d)-uCam;float L=length(E);vec3 r=E/L;L=d>=1.?mix(1600.,900.,sat(r.y*3.)):min(L,240.);ivec2 px=ivec2(gl_FragCoord.xy);
  float T=exp(-tau(uCam,r,L));vec3 S=mix(uFogC,uFogF,1.-exp(-L*.012))*(1.-T);
  // the bank: thick billowing fog that fills whatever lies below its top, lit from the sky, darker the deeper you look
- if(uBank.z>0.){float top=uBank.x+uBank.y,t0=r.y<0.?max((top-uCam.y)/r.y,0.):0.,t1=r.y>0.?min((top-uCam.y)/r.y,L):L;if(t1>t0){int n=uSt*2;float len=min(t1-t0,130.),j=blue(px,17),bt=1.;vec3 bs=vec3(0);vec3 w=vec3(uTime*uFog.w*.55,uTime*.03,uTime*uFog.w*.16);
+ if(uBank.z>0.){float top=uBank.x+uBank.y*2.2,t0=r.y<0.?max((top-uCam.y)/r.y,0.):0.,t1=r.y>0.?min((top-uCam.y)/r.y,L):L;if(t1>t0){int n=uSt*2;float len=min(t1-t0,130.),j=blue(px,17),bt=1.;vec3 bs=vec3(0);vec3 w=vec3(uTime*uFog.w*.55,uTime*.03,uTime*uFog.w*.16);
   for(int k=0;k<n;k++){float a=(float(k)+j)/float(n),dt=len*(2.*a+.25)/(1.25*float(n));float t=t0+len*(a*a+.25*a)/1.25;vec3 p=uCam+r*t;float f1=textureLod(tN3,(p-w*2.)/uBank.w,0.).r,f2=textureLod(tN3,(p-w*3.4)/(uBank.w*.29),0.).g;float nn=f1*.72+f2*.28;
-   float dn=smoothstep(uBank.x+uBank.y,uBank.x-uBank.y*2.2,p.y+(nn-.5)*uBank.y*3.2)*smoothstep(.36,.64,nn+.30*sat((uBank.x-p.y)*.05));dn*=.12+.88*smoothstep(.34,.60,textureLod(tN3,(p-w)/(uBank.w*3.7)+.17,0.).r+.35*sat((uBank.x-p.y)*.035));if(dn<=.002)continue;dn*=uBank.z;
-   float up=textureLod(tN3,(p+vec3(.4,1.,.2)*uBank.w*.09-w*2.)/uBank.w,0.).r;float li=sat(.40+(f1-up)*5.)*exp(-max(uBank.x-p.y,0.)*.045);vec3 c=mix(uBankD,uBankC,li);float e=exp(-dn*dt);bs+=bt*(1.-e)*c;bt*=e;if(bt<.01)break;}
+   float hy=p.y-uBank.x,dn=smoothstep(uBank.y,-uBank.y*2.2,hy+(nn-.5)*uBank.y*3.2)*smoothstep(.40,.60,nn+.24*sat((uBank.x-p.y)*.05));float fh=smoothstep(.34,.60,textureLod(tN3,(p-w)/(uBank.w*3.7)+.17,0.).r+.35*sat((uBank.x-p.y)*.035));dn*=.12+.88*fh;
+   // flat torn sheets that drift over the bank, one above the other
+   float f3=textureLod(tN3,(p-w*1.4)*vec3(1.,3.1,1.)/(uBank.w*.95)+.41,0.).r*.68+f2*.32;dn=max(dn,smoothstep(.47,.70,f3)*smoothstep(uBank.y*2.1,-uBank.y*.3,hy)*.34);if(dn<=.002)continue;dn*=uBank.z;
+   float up=textureLod(tN3,(p+vec3(.4,1.,.2)*uBank.w*.09-w*2.)/uBank.w,0.).r;float u2=textureLod(tN3,(p+vec3(.5,1.,.1)*uBank.w*.035-w*3.4)/(uBank.w*.29),0.).g;float li=sat(.30+(f1-up)*9.+(f2-u2)*3.4)*exp(-max(uBank.x-p.y,0.)*.045);vec3 c=mix(uBankD,uBankC,li*mix(.42,1.25,smoothstep(.36,.62,textureLod(tN3,(p-w*1.2)/(uBank.w*2.1)+.63,0.).g)));float e=exp(-dn*dt);bs+=bt*(1.-e)*c;bt*=e;if(bt<.01)break;}
   float Tb=exp(-tau(uCam,r,t0));S=S*mix(1.,bt,.6)+bs*Tb;T*=bt;}}
  // snow torn off the ledges by the wind
  if(uVeil.x>0.){int n=uSt;float len=min(L,46.),j=blue(px,19),vt=0.;for(int k=0;k<n;k++){float t=(float(k)+j)/float(n)*len;vec3 p=uCam+r*t;vec3 q=vec3(p.x-uTime*uVeil.w,p.y*1.9+uTime*.35,p.z-uTime*uVeil.w*.3)/uVeil.z;float a=textureLod(tN3,q*vec3(.45,1.,1.),0.).r*textureLod(tN3,q*vec3(1.1,2.3,2.3)+.37,0.).g;vt+=smoothstep(.24,.62,a)*exp(-abs(p.y-1.)/uVeil.y)*smoothstep(1.5,8.,t);}

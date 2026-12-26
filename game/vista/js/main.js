@@ -4,7 +4,7 @@ import {Pipeline,TIERS,frame,lights,env} from './pipeline.js';import {World} fro
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),el=$('#view');const fail=t=>{$('#load').classList.add('bad');$('#load p').textContent=t};
 let tier=TIERS[Object.keys(TIERS).find(k=>k.toLowerCase()===(Q.get('tier')||localStorage.getItem('vista-tier')||'high').toLowerCase())]||TIERS.High;
 async function boot(){const r=new THREE.WebGLRenderer({canvas:el,antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'});r.outputColorSpace=THREE.LinearSRGBColorSpace;r.setPixelRatio(1);r.info.autoReset=false;const gl=r.getContext();for(const e of ['EXT_color_buffer_float','OES_texture_float_linear'])if(!gl.getExtension(e))return fail('This graphics card or browser lacks '+e+', which the Vista needs.');
- const as=new Assets(r,tier===TIERS.Low);as.on=(d,a)=>{$('#bar').style.transform=`scaleX(${d/a})`};
+ const as=new Assets(r,tier===TIERS.Low,{High:4096,Medium:2048,Low:1024}[tier.name]);as.on=(d,a)=>{$('#bar').style.transform=`scaleX(${d/a})`};
  frame.tNoise.value=noiseTexture();const b=await as.tex('tex/blue.png');b.minFilter=b.magFilter=THREE.NearestFilter;b.generateMipmaps=false;b.needsUpdate=true;frame.tBlue.value=b;
  const pipe=new Pipeline(r,{tier});frame.tN3.value=noise3D();
  const {build}=await import({rain:'./place-rain.js',shrine:'./place-shrine.js'}[Q.get('place')]||'./place.js');const place=await build({THREE,assets:as,tier});const sub=place.camera.game?await Subject.make(as,place):null;const world=new World(r,pipe,place);const rig=new Rig(el,place,world,sub);let W=0,H=0;
