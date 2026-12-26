@@ -1,0 +1,29 @@
+// The viewer of scythecrow.html: the shrine as it is, with the Scythecrow standing in it. scythecrow.html points place-shrine.js at this file (import map), so main.js boots untouched.
+// It plays his states one by one or strung together as the painted game does it. It holds no fight: nobody is hurt here.
+import {build as shrine} from './place-shrine.js';import {createScythecrow,CROW,CLIPS} from './scythecrow.js';
+const HOME=[-6.1,-2.7,1.0],$=s=>document.querySelector(s),TAU=Math.PI*2;
+// what follows what. speed as below half health when fury is on
+const CHAIN={harvest:['drill','spin','stuck','recover'],feint:['feint','leap','drill_quick','spin','stuck','recover'],fury:['drill','spin','leap','drill_quick','spin','stuck','recover'],wake:['wake'],leap:['leap']};
+export async function build(ctx){const place=await shrine(ctx),crow=await createScythecrow({assets:ctx.assets});place.lights=[...place.lights.slice(0,29),crow.lamp];
+ const show=window.CROW={crow,CLIPS,CROW,HOME,queue:[],log:[],slow:1,follow:false,fury:false,time:0,
+  put(x,z,a){crow.root.position.set(x,this.world?.ground(x,z)??0,z);crow.root.rotation.y=a;crow.first=true},
+  // the nearest way to a that is clear for a man of his length to be thrown
+  clear(a){const p=crow.root.position,w=this.world;for(let i=0;i<16;i++){const b=a+(i+1>>1)*(i&1?.35:-.35);let ok=true;for(let d=.6;d<4.4&&ok;d+=.4)ok=w.free(p.x+Math.sin(b)*d,p.z+Math.cos(b)*d);if(ok)return b}return a},
+  // one state, or one after the other. A state runs into the next with what was left of the frame
+  run(names,o={}){this.queue=[...names];this.next(0,o)},
+  next(at=0,o={}){const n=this.queue.shift();if(!n){crow.play(this.follow?'move':'idle');return}const s=this.fury&&/^drill/.test(n)?CROW.furyDrill:this.fury&&n==='spin'?CROW.furyTurn:1;crow.play(n,{speed:s,at,...o});this.from=[crow.root.position.x,crow.root.position.z];this.goal=null;if(n==='leap'){const a=crow.root.rotation.y,p=this.hero?.p,d=p?Math.hypot(p.x-this.from[0],p.z-this.from[1]):0;const [x,z]=p&&d<5&&d>1.2?[p.x-Math.sin(a)*2.1,p.z-Math.cos(a)*2.1]:[this.from[0]+Math.sin(a)*3.2,this.from[1]+Math.cos(a)*3.2];this.goal=this.back?[HOME[0],HOME[1]]:[x,z];this.back=!this.back}this.say(n)},
+  say(n){const e=$('#state');if(e){e.textContent=n.replace('_',' ');$('#secs').textContent=(CLIPS[n].loop?'loops, ':'')+(crow.length/crow.speed).toFixed(2)+' s'}},
+  // he goes after the hero, hop by hop, as in the painted game: so far and no further than his reach wants
+  hop(){const p=this.hero?.p,r=crow.root;this.from=[r.position.x,r.position.z];if(!p||!this.follow){this.goal=[...this.from];return}const d=Math.hypot(p.x-this.from[0],p.z-this.from[1]),a=Math.atan2(p.x-this.from[0],p.z-this.from[1]),L=Math.max(-1.6,Math.min(CROW.hop,d-1.9));this.goal=[this.from[0]+Math.sin(a)*L,this.from[1]+Math.cos(a)*L];this.near=d<3.3},
+  step(dt,w){this.hero=w.subject;const n=crow.name,t=crow.t,r=crow.root;if(this.follow&&this.hero&&(n==='move'||n==='idle')){const a=Math.atan2(this.hero.p.x-r.position.x,this.hero.p.z-r.position.z),e=Math.atan2(Math.sin(a-r.rotation.y),Math.cos(a-r.rotation.y));r.rotation.y+=e*Math.min(1,dt*9)}
+   if(n==='move'&&this.follow&&this.near&&t+dt*this.slow>=crow.length){this.near=false;this.run(CHAIN[this.pick]||(Math.random()<.34?CHAIN.feint:CHAIN.harvest))}
+   crow.update(dt*this.slow,{wind:w.wind});this.time+=dt*this.slow;
+   if(crow.name===n&&(n==='move'&&this.from&&this.goal||n==='leap'&&this.goal)){const q=Math.min(1,crow.t/(n==='leap'?CROW.leap:CROW.air)),e=n==='leap'?q*q*(3-2*q):q,x=this.from[0]+(this.goal[0]-this.from[0])*e,z=this.from[1]+(this.goal[1]-this.from[1])*e;r.position.set(x,w.ground(x,z)??r.position.y,z)}
+   if(crow.ended&&!crow.loop&&n!=='die')this.next(0)}};
+ crow.onEvent(e=>{show.log.push([+show.time.toFixed(3),e.clip,e.name,+e.t.toFixed(3)]);if(show.log.length>400)show.log.shift();const b=$('#events');if(b){const l=document.createElement('div');l.textContent=e.name.replaceAll('_',' ')+(e.sound?'  ('+e.sound+')':'');b.prepend(l);while(b.children.length>7)b.lastChild.remove()}if(e.name==='hops')show.hop()});
+ const start=place.start,step=place.update;place.start=w=>{start?.(w);show.world=w;show.put(...HOME);crow.enter(w);for(let i=0;i<90;i++)crow.update(1/60,{wind:w.wind})};place.update=(t,dt,w)=>{step?.(t,dt,w);if(dt>0)show.step(dt,w)};
+ const stand=[-3.1,-.9,-2.5];place.camera={...place.camera,game:{...place.camera.game,start:[stand[0],stand[1]],yaw:6,dist:12.5,shift:[-.9,-.5]}};place.views={crow:{game:[stand[0],stand[1]],yaw:stand[2],dist:12.5,pitch:50,shift:[-.9,-.5]},near:{stand,pos:[-3.3,2.3,2.3],target:[-4.9,1.75,-2.3],fov:40},face:{stand,pos:[-3.75,2.3,-.35],target:[-4.85,2.35,-2.25],fov:36},...place.views};
+ // keys and buttons
+ const keys={Digit1:['idle'],Digit2:['move'],Digit3:'wake',Digit4:'harvest',Digit5:'feint',Digit6:'leap',Digit7:'fury',Digit8:'hit',Digit9:'stagger',Digit0:'die'},act=k=>{const c=keys[k]||k;show.follow=false;show.fury=c==='fury';if(crow.fly||c==='wake'){show.put(...HOME);crow.reset();if(c==='die')crow.play('idle',{fade:0})}if(c==='hit'){const a=crow.root.rotation.y+Math.PI+(Math.random()-.5)*2;crow.flinch(Math.sin(a),Math.cos(a),1);return}if(c==='die'){const a=show.clear(crow.root.rotation.y+Math.PI);show.queue=[];crow.play('die',{x:Math.sin(a),z:Math.cos(a),away:5,lift:5});show.say('die');return}show.run(CHAIN[c]||[].concat(c));};
+ show.act=act;addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey)return;if(keys[e.code])act(e.code);else if(e.code==='KeyT')show.sleep();else if(e.code==='KeyE'){show.follow=!show.follow;if(crow.name==='sleep')show.run(['wake']);else if(show.follow)show.run(['move'])}else if(e.code==='KeyX')show.slow=show.slow===1?.25:1});show.sleep=()=>{show.follow=false;show.queue=[];show.put(...HOME);crow.reset();show.say('sleep')};
+ return place}
