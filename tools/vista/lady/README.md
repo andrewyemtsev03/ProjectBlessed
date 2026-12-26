@@ -5,7 +5,7 @@ The Drowned Choir boss: blackened armour in a skirt of stained glass, carrying h
 | Made here | |
 |---|---|
 | `game/vista/assets/lady/lady.glb` + `lady.json` | 14.2 MB, 117,044 triangles, 24 clips, standard glTF materials |
-| `game/vista/assets/lady/pillar.glb` | 2.6 MB, 39,274 triangles: whole, cracks, broken pieces |
+| `game/vista/assets/lady/pillar.glb` | 4.0 MB, 73,678 triangles, of which 39,000 are the torn faces that only show once it is broken |
 | `game/vista/js/lady.js` | `createLady(ctx)`, `createPillar(ctx)`, `RULES`, `ARENA`, `CLIPS`. No shader code |
 | `game/vista/js/lady-gl.js` | glass, coloured light and gaze for the WebGL Vista only. `STAIN` is the sum for light through the skirt, for any renderer |
 | `game/vista/lady.html` | viewer: every move, phases, health, pillars, blows |
@@ -20,7 +20,9 @@ The Drowned Choir boss: blackened armour in a skirt of stained glass, carrying h
 ## Look and test (all out of sight, silent)
 - `check.mjs` (parts `a` to `e`, or all): validator, events at 30/60/144 pictures a second, hands on the head, foot, cape, tears, panes, pillars, slope, 80 s of chaos.
 - `timing.mjs` runs the painted `lady.js` unchanged beside this one; the result is `timing.md`.
-- `shot.mjs` viewer page; `vista.mjs` stills in the real Vista (`--shrine 1`: the shrine; else `choir.js`, a bare test floor that is not a place of the game); `film.mjs --takes all`. Results in `shots/`.
+- `shot.mjs` viewer page; `vista.mjs` stills in the real Vista (`--shrine 1`: the shrine; else `choir.js`, a bare test floor that is not a place of the game); `film.mjs --takes all --out <films> --sheets <sheets>`.
+- `fight.sh <dir>`: seven fixed moments from the fight's own distance (24 m), for before and after.
+- `shots/` has stills and a sheet of moments per attack. The films are not in git: `A:\ProjectBlessed\tmp\greta\films\lady\`.
 
 ## Use
 ```js
@@ -42,6 +44,11 @@ The fight does these itself:
 - pillars: `wear` and `heat` while she looks (`RULES.pillar.wear`), and `e.pillar.break(e.dir)` on `crashes`.
 - the floor window at her death: `sun` says how bright and how far.
 - the camera: it has to stand about 24 m back, as in the painted game. The default 17 m cuts off her shoulders.
+
+## Light she brings along (WebGL: `lady-gl.js`; another renderer has to do the same)
+- `HIGH`: the Vista keeps the moon off everything near a path, so whatever stands higher than the fires was black. The place's own moon, with its clouds and shadows, fades in from .6 to 3.6 m above her feet, on her and the pillars only. The burning skirt also lights the armour from below.
+- Every tear in the air (`lady.tears`, with `position`) lights the snow under it and has a halo.
+- Loose panes are slabs: `aEdge` on their glass is the colour of the broken edge, black on the faces.
 
 ## Differs from the painted game on purpose
 - `release`: the head rises along the painted curve. The painted code jumped up at once, faster with more pictures a second. It leaves and arrives at the same moments.
