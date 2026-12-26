@@ -1,0 +1,1 @@
+{"name":"vista-tools","private":true,"type":"module","dependencies":{"playwright-core":"^1.66.1","sharp":"*","three":"0.188.0","@gltf-transform/core":"*","@gltf-transform/functions":"*","@gltf-transform/extensions":"*","meshoptimizer":"*","http-server":"*"}}
