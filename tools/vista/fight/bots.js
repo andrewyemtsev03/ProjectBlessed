@@ -10,6 +10,10 @@ window.BOTS=(()=>{const to=(F,x,z)=>{const p=F.pos,A=F.arena;const q=A.line(p.x,
   if(['dizzy','stagger'].includes(f.state)&&!w){if(d>1.7)return to(F,f.x,f.z);hit(F);return[0,0]}
   if(f.state==='chase'&&d<2.1){hit(F);return[0,0]}return d>2.4||f.state==='sleep'?to(F,f.x,f.z):[0,0]};
  return{to,hit,fighter,
+  // rings his fallen bell: goes to where it lies, waits a moment, strikes
+  ringer:(wait=40)=>F=>{const b=F.bell(),p=F.pos;if(!b)return[0,0];const d=Math.hypot(b.x-p.x,b.z-p.z);F.aim.set(b.x,p.y,b.z);if(d>1.35)return to(F,b.x,b.z);if(!F.input.act&&F.state==='free'&&(F.idle=(F.idle||0)+1)>wait){F.idle=0;F.input.queue('slash')}return[0,0]},
+ // up and down the bridge at a run
+  runner:(way=[[4.4,2.7],[-3.6,-2.2],[-6.2,-2.6],[-3.4,-1.9],[4.4,2.7]])=>{let i=0;return F=>{const p=F.pos,w=way[i%way.length];if(Math.hypot(w[0]-p.x,w[1]-p.z)<.4)i++;return to(F,...way[i%way.length])}},
   // walks up and stands there
   idle:()=>F=>{const d=Math.hypot(F.f.x-F.pos.x,F.f.z-F.pos.z);return !F.stay&&d>3?to(F,F.f.x,F.f.z):(F.stay=true,[0,0])},
   // to the middle of the bridge, then over the side with a roll
