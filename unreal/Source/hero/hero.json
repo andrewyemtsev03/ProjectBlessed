@@ -1,8 +1,20 @@
 {
  "parts": {
   "hero_body": {
-   "vertices": 12333,
-   "triangles": 12319
+   "vertices": 15598,
+   "triangles": 15949
+  },
+  "hero_hood": {
+   "vertices": 5671,
+   "triangles": 5701
+  },
+  "hero_tabard": {
+   "vertices": 2602,
+   "triangles": 4233
+  },
+  "hero_hem": {
+   "vertices": 2159,
+   "triangles": 2204
   },
   "hero_sleeves": {
    "vertices": 3362,
@@ -19,18 +31,6 @@
   "hero_halo": {
    "vertices": 3822,
    "triangles": 6156
-  },
-  "hero_hood": {
-   "vertices": 8135,
-   "triangles": 8233
-  },
-  "hero_tabard": {
-   "vertices": 2056,
-   "triangles": 3229
-  },
-  "hero_hem": {
-   "vertices": 2021,
-   "triangles": 1933
   }
  },
  "note": "Written by tools/vista/hero/build.mjs. Metres, he faces +Z.",
