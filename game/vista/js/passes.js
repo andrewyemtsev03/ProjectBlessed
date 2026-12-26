@@ -51,7 +51,7 @@ void main(){float d=textureLod(tD,vUv,0.).r;o=vec4(0,0,0,0);if(d>=1.)return;vec4
  vec3 dl=p1-p0;float cl=1.;if(p1.x>1.)cl=min(cl,(1.-p0.x)/dl.x);if(p1.x<0.)cl=min(cl,-p0.x/dl.x);if(p1.y>1.)cl=min(cl,(1.-p0.y)/dl.y);if(p1.y<0.)cl=min(cl,-p0.y/dl.y);dl*=cl;
  float pxl=length(dl.xy*uHalf);int n=int(clamp(pxl*.5,8.,float(uSt)));float st=1./float(n),j=blue(px,4);float tp=0.;bool hit=false;float th=0.;
  for(int i=0;i<n;i++){float tt=(float(i)+.3+j*.7)*st;tt=tt*mix(tt,1.,.55);vec3 q=p0+dl*tt;float sd=textureLod(tD,q.xy,0.).r;float rz=1./q.z,sz=linZ(sd);float prz=1./(p0.z+dl.z*tp);
-  if(sd<1.&&rz>sz&&min(prz,rz)<sz+.12+sz*.03+abs(rz-prz)*.5){float lo=tp,hi=tt;for(int k=0;k<5;k++){float m=(lo+hi)*.5;vec3 w=p0+dl*m;if(1./w.z>linZ(textureLod(tD,w.xy,0.).r))hi=m;else lo=m;}vec3 w=p0+dl*hi;float z=linZ(textureLod(tD,w.xy,0.).r);if(abs(1./w.z-z)<.15+z*.02){hit=true;th=hi;break;}}tp=tt;}
+  if(sd<1.&&rz>sz&&min(prz,rz)<sz+.12+sz*.03+abs(rz-prz)*.5){float lo=tp,hi=tt;for(int k=0;k<5;k++){float m=(lo+hi)*.5;vec3 w=p0+dl*m;if(1./w.z>linZ(textureLod(tD,w.xy,0.).r))hi=m;else lo=m;}vec3 w=p0+dl*hi;float z=linZ(textureLod(tD,w.xy,0.).r);if(abs(1./w.z-z)<.02+z*.006+abs(rz-prz)*.06){/* a ray that slips past behind something has not met it */hit=true;th=hi;break;}}tp=tt;}
  if(hit){vec2 u=p0.xy+dl.xy*th;vec2 e=smoothstep(vec2(0),vec2(.06,.08),u)*smoothstep(vec2(0),vec2(.06,.08),1.-u);o=vec4(u,min(pdf,60000.),max(e.x*e.y,.01));}else o=vec4(0,0,pdf,0);}`;
 
 // 5. every full pixel gathers the rays of its neighbours that fit its own surface
@@ -163,9 +163,10 @@ void main(){vec2 ip=vUv*uRes;ivec2 c0=ivec2(floor(ip));ivec2 mx=ivec2(uRes)-1;ve
  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ivec2 q=clamp(c0+ivec2(x,y),ivec2(0),mx);vec3 c=Y(tm(texelFetch(tNow,q,0).rgb));vec2 dl=vec2(q)+.5-uJit-ip;// where this sample really looked
   float k=exp(-2.29*dot(dl,dl)*uSharp);s+=c*k;w+=k;best=max(best,k);m+=c;m2+=c*c;float d=texelFetch(tD,q,0).r;if(d<dm){dm=d;dp=q;}}
  s/=w;m/=9.;vec3 sd=sqrt(max(m2/9.-m*m,0.));vec2 v=texelFetch(tG2,dp,0).xy;if(dm>=1.){vec4 q=uPVPn*vec4(worldAt(vUv,.99999),1.);v=vUv-(q.xy/q.w*.5+.5);}
- vec2 p=vUv-v;if(uCut>.5||any(lessThan(p,vec2(0)))||any(greaterThan(p,vec2(1)))){o=vec4(itm(IY(s)),1.);return;}
+ /* the fourth channel remembers what moved by itself. Where such a thing has just moved away, what is left of it in the history is thrown out at once: noisy wet stone would keep a red cape for a second */float own=0.;if(dm<1.){vec4 W=vec4(worldAt((vec2(dp)+.5)/uRes,dm),1.),qa=uVPn*W,qb=uPVPn*W;own=step(.08,length((v-(qa.xy/qa.w-qb.xy/qb.w)*.5)*uOut));}
+ vec2 p=vUv-v;if(uCut>.5||any(lessThan(p,vec2(0)))||any(greaterThan(p,vec2(1)))){o=vec4(itm(IY(s)),own);return;}if(own<.5&&texelFetch(tHis,ivec2(p*uOut),0).a>.5){o=vec4(itm(max(IY(s),0.)),0.);if(any(isnan(o))||any(isinf(o)))o=vec4(0);return;}
  vec3 h=Y(cat(tHis,p,uOut));float mvp=length(v*uOut);float g=mix(3.2,.95,sat(mvp*.6));vec3 e=sd*g+1e-4,q=h-m;vec3 u=abs(q/e);float mu=max(u.x,max(u.y,u.z));if(mu>1.)h=m+q/mu;
- float a=mix(.021,.115,sat(mvp*.12))*mix(.35,1.,best);o=vec4(itm(max(IY(mix(h,s,a)),0.)),1.);if(any(isnan(o))||any(isinf(o)))o=vec4(0,0,0,1);}`;
+ float a=mix(.021,.115,sat(mvp*.12))*mix(.35,1.,best);o=vec4(itm(max(IY(mix(h,s,a)),0.)),own);if(any(isnan(o))||any(isinf(o)))o=vec4(0);}`;
 
 // 9. depth of field, only in the inspect camera
 export const DOF=`${top()}uniform sampler2D tNow,tD;uniform float uFocus,uAper,uMaxC;uniform vec2 uOut;out vec4 o;

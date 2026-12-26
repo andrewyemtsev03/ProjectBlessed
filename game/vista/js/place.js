@@ -14,7 +14,7 @@
               body:[half width, half height, brightness] how it looks mirrored in water, wide: throws the shadow of chains and ribbons, air: false does not light the fog,
               on: the thing it hangs on or is carried by (then at:[x,y,z] on that thing). Such a lamp gets its whole shadow map drawn anew as it moves}
              kind may also be 'candle' (gutters in the wind) or 'coals' (glow up in it)
-   torch     {color, power, range, radius, height, width, flame, sparks}: the wanderer carries one; leave it out and he goes without     probeLamps 0..1 how much lamplight the captured surroundings hold
+   torch     {color, power, range, radius, height, width, flame, sparks}: the wanderer carries one; leave it out and he goes without. Off while subject.torchHeld is false     belt {color, power, range, radius}: the light of the little lantern on his belt (subject.lantern)     hero {mesh name: options of surface()}: how his cloth and metal take the light     probeLamps 0..1 how much lamplight the captured surroundings hold
    wind      {dir:[x,z] where it blows to, base: m/s, gust: m/s more in a gust, roll: m/s the gust fronts travel, start}  the ONE wind: snow, fog, fire, chains, cloth, grass, birds and clouds follow it
    clouds    {size: metres, dark: 0..1 how much of the moon they take, speed, start}  their shadows cross the place and the moon breaks and returns
    fires     [{pos: foot of the flames, height, width, power, embers, go: how far the sparks fly with the wind, lean: always, bend: more of it in a gust, haze}]     flames  [{pos, height, power, open: 0..1 how much wind reaches it, on: the thing it hangs on, pos is measured there}] small ones: lamps and candles
@@ -63,6 +63,7 @@ export function atmosphere({F,sky,snow,swept=[],away={path:[[7.4,12.5,4.6,2.9],[
   wind:{dir:[-.80,.60],base:2.1,gust:5.2,roll:9,start:0},clouds:{size:46,dark:.80,speed:3.6,start:[.1,.2]},
   lights:[{pos:[F[0],F[1]+1.22,F[2]],color:fire,power:36,radius:.17,range:22,kind:'fire',body:[.48,.64,60],near:.05,wide:true},
    {pos:[F[0],F[1]+.80,F[2]],color:[1,.33,.10],power:13,radius:.03,range:5.5,kind:'fire',near:.05,air:false}],
+  belt:{color:[1,.40,.15],power:1.4,radius:.03,range:2.6},hero:{hero_cloth:{cloth:.3,foliage:0,saturation:1.22,tint:[.78,.73,.73],emissive:[5.5,3.5,1.7]},hero_halo:{rough:.58,tint:[2.0,1.75,1.5]}},// red stays red in firelight
   torch:{color:[1,.38,.14],flame:2.4,power:12,radius:.055,range:14,body:[.11,.26,24]},
   fires:[{pos:[F[0],F[1]+.70,F[2]],height:1.85,width:1.38,power:1.25,embers:260,go:.75,lean:.08,bend:.62}],
   heat:[{pos:[F[0],F[1],F[2]],radius:2.5},{pos:[F[0],F[1],F[2]],radius:3.9,damp:true}],
