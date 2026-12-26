@@ -16,3 +16,14 @@ Tools/.venv/
 Source/blockout/
 Tools/__pycache__/
 Source/converted/
+# Heavy delivered models and their pictures (too big for GitHub). README.md, *.json and snd/ stay tracked
+Source/shrine/**/*.glb
+Source/shrine/**/*.gltf
+Source/shrine/**/*.bin
+Source/shrine/**/*.fbx
+Source/shrine/**/*.png
+Source/shrine/**/*.jpg
+Source/shrine/**/*.jpeg
+Source/shrine/**/*.exr
+Source/shrine/**/*.tga
+Source/shrine/**/*.ktx2

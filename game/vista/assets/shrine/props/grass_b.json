@@ -1,0 +1,4 @@
+{
+ "pivot": "root at ground level; blades start 2 cm below it",
+ "wind": "TEXCOORD_1: x = bend 0..1, y = phase per blade"
+}
