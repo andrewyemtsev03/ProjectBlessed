@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import * as Original from './place.js';import {Subject as Wanderer} from './subject.js';
 import {surface} from './material.js';import {Hanging,Swing} from './life.js';
-import {MAXL} from './glsl.js';import {block,lathe,lump,tube,at,smooth,n3,rng} from './kit.js';import {mergeGeometries} from '../lib/addons/utils/BufferGeometryUtils.js';
+import {MAXL} from './glsl.js';import {LOOK} from './fight-look.js';import {seeThrough,prime} from './fight-fx.js';import {block,lathe,lump,tube,at,smooth,n3,rng} from './kit.js';import {mergeGeometries} from '../lib/addons/utils/BufferGeometryUtils.js';
 export const {atmosphere,kindle,PROPS,DRESS}=Original;
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Q=new URLSearchParams(location.search),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),es=x=>{x=cl(x);return x*x*(3-2*x)};
 export const stage={};// what the rules (fight.js) pick up: place, hero, enemy, lamps, real:{hero,enemy}
@@ -15,15 +15,17 @@ export async function build(ctx){const place=await(Q.get('place')==='shrine'||!O
  if((Q.get('place')==='shrine'||!Original.build)&&!place.parts?.hung)await dress(ctx,place);
  // listed almost dark (power), so that baked light and reflections do not count on them; fight-fx.js turns them up to so many times full.
  // the bell and the blows light the place like any lamp. on: they follow these points
- const bell=stage.bellAt=new THREE.Object3D(),hit=stage.hitAt=new THREE.Object3D(),edge=stage.edgeAt=new THREE.Object3D();place.root.add(bell,hit,edge);
- place.lights=[...place.lights.slice(0,MAXL-5),{pos:[0,-90,0],on:bell,color:[1,.33,.066],power:1e-3,full:25,radius:.10,range:13,kind:'steady',near:.05,each:1,wide:true,shadow:true,fight:'bell'},{pos:[0,-90,0],on:hit,color:[1,.45,.14],power:1e-3,full:9,radius:.05,range:6,kind:'steady',near:.04,each:1,shadow:false,fight:'hit'},
-  // the pale of the storm behind him: an edge of cold light on yoke, bell and shoulders, too short to reach the ground
-  {pos:[0,-90,0],on:edge,color:[.68,.81,1],power:1e-3,full:4.2,radius:.25,range:2.8,kind:'steady',near:.04,each:1,shadow:false,air:false,fight:'edge'}];
+ const bell=stage.bellAt=new THREE.Object3D(),hit=stage.hitAt=new THREE.Object3D(),rims=stage.rimAt=LOOK.rim.at.map(()=>new THREE.Object3D()),B=LOOK.bell;place.root.add(bell,hit,...rims);
+ // tall props dissolve around the hero when he stands behind them
+ place.root.traverse(m=>{if(m.isMesh&&!m.userData.dynamic&&/^(post|waymarker|lantern_bracket|brazier|coals?)(_|$)/.test(m.name||(m.parent?.children[0]?.name==='brazier'?'coals':'')))seeThrough(m.material)});
+ place.lights=[...place.lights.slice(0,MAXL-4-rims.length),{pos:[0,-90,0],on:bell,color:B.color,power:1e-3,full:B.full,radius:.10,range:B.range,kind:'steady',near:.05,each:1,wide:true,shadow:true,fight:'bell'},{pos:[0,-90,0],on:hit,color:[1,.45,.14],power:1e-3,full:9,radius:.05,range:6,kind:'steady',near:.04,each:1,shadow:false,fight:'hit'},
+  // the pale of the storm behind him: an edge of cold light on yoke, bell, shoulders and rags (fight-look.js says where and how strong)
+  ...rims.map(on=>({pos:[0,-90,0],on,color:LOOK.rim.color,power:1e-3,full:1,radius:LOOK.rim.radius,range:LOOK.rim.range,kind:'steady',near:.04,each:1,shadow:false,air:false,fight:'rim'}))];
  stage.real={hero:false,enemy:false};
  if(await there('./bellwraith.js')){const m=await import('./bellwraith.js');stage.enemy=await make(m,['createBellwraith','default'],{assets:ctx.assets});stage.real.enemy=true;}else stage.enemy=new StandInWraith();
  // bellwraith.js hands over one object, {name, position, strength ..}; the rules take (name, {x, y, z, v, t})
  const e0=stage.enemy,on=e0.onEvent.bind(e0);e0.onEvent=f=>on((n,d)=>typeof n==='object'?f(n.name,{...n,...(n.position?{x:n.position.x,y:n.position.y,z:n.position.z}:{}),v:n.strength}):f(n,d));
- const e=stage.enemy;/* clean bronze only mirrors, and here there is little but night to mirror. Old and weathered it takes the light of torch and brazier */e.root.traverse(m=>{const u=m.isMesh&&/_(bell|clapper)$/.test(m.name)&&m.material.uniforms;if(u?.uMetal){u.uMetal.value=.62;u.uRough.value*=1.12;u.uTint.value.multiplyScalar(1.5)}});if(!e.root.parent)place.root.add(e.root);e.root.traverse(m=>{if(m.isMesh){m.userData.dynamic=true;m.frustumCulled=false}});return place}
+ const e=stage.enemy;/* clean bronze only mirrors, and here there is little but night to mirror. Old and weathered it takes the light of torch and brazier */e.root.traverse(m=>{const u=m.isMesh&&/_(bell|clapper)$/.test(m.name)&&m.material.uniforms;if(u?.uMetal){u.uMetal.value=LOOK.bronze.metal;u.uRough.value*=LOOK.bronze.rough;u.uTint.value.multiplyScalar(LOOK.bronze.tint)}});if(!e.root.parent)place.root.add(e.root);e.root.traverse(m=>{if(m.isMesh){m.userData.dynamic=true;m.frustumCulled=false}});const st=place.start;place.start=w=>{st?.(w);prime(w,stage)};return place}
 
 // The real terrain comes bare. Until its place brings chains of its own (parts.hung), the rest of the artists' rock, posts, frozen chains, ribbons and lanterns are set here by anchors.json
 async function dress({assets:A},place){const D='assets/shrine/',rock={},rag=DRESS.ribbon_a;const [j,cliffs,rocks,ice,post,rust,lj,...p]=await Promise.all([A.json(D+'anchors.json'),A.glb(D+'cliffs.glb',rock),A.glb(D+'rocks.glb',rock),A.glb(D+'snow_ice.glb'),A.glb(D+'props/post.glb',PROPS.post),A.set('rust_coarse_01'),A.json(D+'props/lantern.json'),...['ribbon_a','ribbon_b','ribbon_c'].map(k=>A.glb(D+`props/${k}.glb`,rag)),A.glb(D+'props/lantern.glb',DRESS.lantern,DRESS.lantern.mats),A.glb(D+'props/lantern_bracket.glb',DRESS.lantern_bracket)]);
