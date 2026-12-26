@@ -30,5 +30,7 @@ The owner wants to try the game WITHOUT painted environments: everything real-ti
 
 ## Working rules
 - The branch/PR rules in AGENTS.md and CLAUDE.md do not apply to studio work (owner, 2026-12-26); finished work goes to main through the Director. Still: stay in your own files, do not reformat files, do not touch the painted game.
+- For the Director (owner, 2026-12-27): never leave an agent's reasoning effort on the default. Judge every job and set it on purpose: low for simple mechanical jobs, medium for clear jobs with a finish line, high for jobs judged by eye or feel, extra high for the rare job that decides the outcome.
+- The owner asked for the next new agent to be named Dynamo.
 - Drive C: is tight, drive A: has room: heavy scratch files, caches and browser profiles go to `A:\ProjectBlessed\tmp\<name>`. The PC has 32 GB of memory and has run out before: load big scenes in pieces.
 - Prove what you claim with screenshots and, for anything that moves, film of the running scene, and say honestly what still looks weak.
