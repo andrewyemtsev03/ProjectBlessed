@@ -11,7 +11,8 @@ const u=(ref,type)=>uniform(ref.value,type).setGroup(renderGroup).onRenderUpdate
 let S=null;// nodes every surface shares, made when the first shader is built: by then world.js has filled in the textures
 const shared=()=>S??={VP:u(frame.uVP,'mat4'),VPn:u(frame.uVPn,'mat4'),PVPn:u(frame.uPVPn,'mat4'),roofVP:u(frame.uRoofVP,'mat4'),cam:u(frame.uCam,'vec3'),time:u(frame.uTime,'float'),dt:u(frame.uDt,'float'),n:u(frame.uFrame,'float'),wd:u(frame.uWd,'vec4'),wo:u(frame.uWo,'vec4'),
  snow:u(WET.uSnow,'float'),snowV:u(WET.uSnowV,'float'),frost:u(WET.uFrost,'float'),glaze:u(WET.uGlaze,'float'),snowCol:u(WET.uSnowCol,'color'),windD:u(WET.uWindD,'vec2'),trailR:u(WET.uTrailR,'vec4'),trailD:u(WET.uTrailD,'float'),heatO:u(WET.uHeatO,'vec3'),heatS:u(WET.uHeatS,'vec3'),mip:u(quality.mip,'float'),
- first:texture(frame.tFirst.value).onRenderUpdate(function(){this.value=frame.tFirst.value}),near:u(frame.uNear,'float'),far:u(frame.uFar,'float'),noise:frame.tNoise.value,n3:frame.tN3.value,blue:frame.tBlue.value,sn:WET.tSN.value,sp:WET.tSP.value,rock:WET.tRock.value,heat:WET.tHeat.value,roof:WET.tRoof.value,trail:WET.tTrail.value};
+ first:texture(frame.tFirst.value).onRenderUpdate(function(){this.value=frame.tFirst.value}),near:u(frame.uNear,'float'),far:u(frame.uFar,'float'),noise:frame.tNoise.value,n3:frame.tN3.value,blue:frame.tBlue.value,sn:WET.tSN.value,sp:WET.tSP.value,rock:WET.tRock.value,heat:WET.tHeat.value,roof:WET.tRoof.value,trail:WET.tTrail.value,
+ res:u(frame.uRes,'vec2'),seeA:u(frame.uSeeA,'vec4'),seeB:u(frame.uSeeB,'vec4'),see:u(frame.uSee,'vec4'),rimC:u(frame.uRimC,'vec3'),rimD:u(frame.uRimD,'vec3')};
 const sat=x=>float(x).clamp(0,1),luma=c=>dot(c,vec3(.2126,.7152,.0722)),V=(...a)=>vec3(...a);
 const octE=Fn(([n0])=>{const n=n0.div(abs(n0.x).add(abs(n0.y)).add(abs(n0.z))).toVar();return select(n.z.greaterThanEqual(0),n.xy,vec2(1).sub(abs(n.yx)).mul(vec2(select(n.x.greaterThanEqual(0),1,-1),select(n.y.greaterThanEqual(0),1,-1))))});
 const gustAt=(p,o)=>{const s=shared(),w=s.wd.xy;return smoothstep(.40,.80,texture(s.noise,vec2(dot(p,w).sub(o).mul(.0125),dot(p,vec2(w.y.negate(),w.x)).mul(.0085).add(o.mul(.0011)))).level(0).r)};
@@ -23,13 +24,13 @@ const ribAt=(tex,p,aR,old)=>{const n=8,row=int(aR.x.add(.5)).mul(2).add(old),q=p
  return{at:o.add(s.mul(p.x)).add(t.mul(min(p.y,0))).add(w.mul(p.z)),s,t,w}};
 
 const vP=varyingProperty('vec3','vP'),vN=varyingProperty('vec3','vN'),vCol=varyingProperty('vec3','vCol'),vL=varyingProperty('vec3','vL'),vUv=varyingProperty('vec2','vUv'),vPrev=varyingProperty('vec3','vPrev'),vG=varyingProperty('float','vG'),vE=varyingProperty('float','vE');
-const vertex=(o,d,k)=>Fn(()=>{const s=shared(),p=attribute('position','vec3'),n=attribute('normal','vec3');let M=modelWorldMatrix;vCol.assign(d.color?attribute('color','vec3'):vec3(1));vUv.assign(attribute('uv','vec2').mul(k.uvS).add(k.uvO));
+const vertex=(o,d,k)=>Fn(()=>{const s=shared(),p=o.shape?o.shape(attribute('position','vec3'),s).toVar():attribute('position','vec3'),n=attribute('normal','vec3');let M=modelWorldMatrix;vCol.assign(d.color?attribute('color','vec3'):vec3(1));vUv.assign(attribute('uv','vec2').mul(k.uvS).add(k.uvO));
  if(d.rib){const aR=attribute('aR','vec3'),r=ribAt(o.ribbon.value,p,aR,0),q=ribAt(o.ribbon.value,p,aR,1);vP.assign(r.at);vPrev.assign(q.at);vN.assign(r.s.mul(n.x).sub(r.t.mul(n.y)).add(r.w.mul(n.z)));vL.assign(p.mul(vec3(1,-1,1)).add(aR.z));}
  else{if(d.inst)M=M.mul(d.inst.element(instanceIndex));M=M.toVar();const w=M.mul(vec4(p,1)).xyz.toVar();
   if(d.sway){const a=attribute('aSway','float'),at=w.toVar(),h=dot(at,vec3(5.1,3.7,4.3)),q=s.wd.xy,sway=(t,o2)=>{const g=gustAt(at.xz,o2).toVar(),w2=q.mul(g.mul(.30).add(.05).add(g.mul(.09).mul(sin(t.mul(7.3).add(h))))).add(vec2(q.y.negate(),q.x).mul(g.mul(.075).add(.012)).mul(sin(t.mul(11.7).add(h.mul(1.7))))).toVar();return vec3(w2.x,length(w2).mul(g).mul(-.35),w2.y)};vPrev.assign(at.add(sway(s.time.sub(s.dt),s.wo.w).mul(a)));w.addAssign(sway(s.time,s.wo.y).mul(a));}
-  else if(d.inst&&d.prev)vPrev.assign(modelWorldMatrix.mul(d.prev.element(instanceIndex)).mul(vec4(p,1)).xyz);else if(d.own)vPrev.assign(attribute('aPrev','vec3'));else if(d.dynamic)vPrev.assign(uniform('mat4').onObjectUpdate(({object})=>object.userData.prevM).mul(vec4(p,1)).xyz);else vPrev.assign(w);
+  else if(d.inst&&d.prev)vPrev.assign(modelWorldMatrix.mul(d.prev.element(instanceIndex)).mul(vec4(p,1)).xyz);else if(d.own&&o.lag)vPrev.assign(uniform('mat4').onObjectUpdate(({object})=>object.userData.prevM).mul(vec4(attribute('aPrev','vec3'),1)).xyz);else if(d.own)vPrev.assign(attribute('aPrev','vec3'));else if(d.dynamic)vPrev.assign(uniform('mat4').onObjectUpdate(({object})=>object.userData.prevM).mul(vec4(p,1)).xyz);else vPrev.assign(w);
   vP.assign(w);const X=M[0].xyz,Y=M[1].xyz,Z=M[2].xyz;vN.assign(X.mul(n.x.div(dot(X,X))).add(Y.mul(n.y.div(dot(Y,Y)))).add(Z.mul(n.z.div(dot(Z,Z)))));
-  if(d.own)vL.assign(vec3(vUv,vUv.x.mul(.7)));else if(d.inst&&d.dynamic)vL.assign(p.add(vec3(1.37,.71,2.03).mul(float(instanceIndex))));else vL.assign(d.dynamic?p:w);}
+  if(d.own&&o.rest)vL.assign(attribute('aRest','vec3'));else if(d.own)vL.assign(vec3(vUv,vUv.x.mul(.7)));else if(d.inst&&d.dynamic)vL.assign(p.add(vec3(1.37,.71,2.03).mul(float(instanceIndex))));else vL.assign(d.dynamic?p:w);}
  if(d.glow)vG.assign(attribute('aGlow','float'));if(d.drift)vE.assign(attribute('aEdge','float'));return s.VP.mul(vec4(vP,1))})();
 
 // three wants the struct of outputs at the very end, so the shader leaves them in five variables
@@ -42,11 +43,12 @@ const pixel=(o,d,k)=>outputStruct(Fn(()=>{const s=shared();
  const gU=r1.mul(dx0.x).add(r2.mul(dy0.x)).div(det).toVar(),gV=r1.mul(dx0.y).add(r2.mul(dy0.y)).div(det).toVar(),T=normalize(gU.add(1e-9)).toVar(),B=normalize(gV.add(1e-9)).toVar();
  const wrld=(t)=>normalize(T.mul(t.x).add(B.mul(t.y)).add(G.mul(t.z))),face=n=>{const c=dot(n,Vw);return normalize(n.add(Vw.mul(max(float(.03).sub(c),0))))};// a normal never looks away from the eye
  const wind3=vec3(s.windD.x.negate(),0,s.windD.y.negate());
+ /* the fight: what stands between the eye and the hero opens around him, grain by grain; the temporal pass makes a soft edge of it */if(o.see){const f=s.near.mul(s.far).div(s.far.sub(screenCoordinate.z.mul(s.far.sub(s.near)))),q=screenCoordinate.xy.div(s.res),k=vec2(s.seeA.z,1),a=s.seeA.xy.mul(k),e=s.seeB.xy.mul(k).sub(a),p=q.mul(k).sub(a),h=float(1).sub(smoothstep(.62,1.35,length(p.sub(e.mul(sat(dot(p,e).div(max(dot(e,e),1e-6)))))).div(s.seeB.z))).mul(o.see==='foe'?s.see.y:s.see.x);Discard(f.lessThan(s.seeA.w.sub(.25)).and(h.greaterThan(blue(14).mul(.98).add(.01))));}
  // what the cold and the fire do here
  const fine=sat(float(1.6).sub(dist.mul(.03))).toVar('fine'),mA=nG(PN.mul(.27).add(.3)).toVar('mA'),mB=mix(float(.5),nG(PN.mul(1.55)),fine).toVar('mB');
  const hu=P.sub(s.heatO).mul(s.heatS),ht=texture3D(s.heat,hu).level(0).toVar(),q0=mA.sub(.5).mul(.20).add(mB.sub(.5).mul(.09)).toVar(),pool=ht.g.add(q0).toVar('pool'),onlyDamp=ht.r.greaterThan(ht.g.add(.001)),warm=max(pool,ht.r.add(q0.mul(select(onlyDamp,3.2,1))).sub(select(onlyDamp,smoothstep(.35,.7,mB).mul(.10).mul(sat(float(1).sub(ht.r.mul(1.6)))),0))).toVar('warm');
  const melted=smoothstep(0,.13,warm).toVar('melted'),cold=float(1).sub(smoothstep(-.16,.02,warm)).toVar('cold'),film=o.film??1,damp=(film>0?float(1).sub(cold):float(0)).toVar('damp');
- const snowK=o.drift?1.5:o.snow??1,sK=s.snow.mul(snowK);
+ const snowK=o.drift?1.5:o.snow??1,sK=s.snow.mul(d.dynamic&&!o.drift?k.snow:snowK).mul(o.hang?smoothstep(.52,.88,G.y):1);
  // footprints: pressed into the snow, seen a little from the side
  const prs=float(0).toVar('prs'),pg=vec2(0).toVar('pg');
  if(d.ground&&s.trail){const tr=q=>texture(s.trail,q.sub(s.trailR.xy).div(s.trailR.zw)).level(0).rg,soft=sat(G.y.sub(.5).mul(2.6).add(mA.sub(.5).mul(.9))).mul(min(sK.mul(1.35),1)).mul(melted.oneMinus()).toVar();
@@ -54,7 +56,7 @@ const pixel=(o,d,k)=>outputStruct(Fn(()=>{const s=shared();
  // the bare material
  const smp=(t,m=1)=>texture(t,uv).grad(gx.mul(m),gy.mul(m));
  const c=(o.map?smp(o.map):vec4(1)).toVar('c'),nt=(o.normal?smp(o.normal).xyz.mul(2).sub(1):vec3(0,0,1)).toVar('nt'),pk=o.arm?smp(o.arm).xyz:o.pack?smp(o.pack).xyz:null,p=(pk||vec3(1,1,.5)).toVar('p');
- if(o.cut)Discard(c.a.lessThan(o.cut));
+ if(o.cut)Discard(c.a.lessThan(d.dynamic?k.cut:o.cut));
  // the artists' stones bring no height: broad patches of tone stand in for it
  const h=(o.arm?sat((o.map?smp(o.map,3).g:float(.2)).sub(.2).mul(.5).add(.45).add(mB.sub(.5).mul(.3))):o.pack?p.b:mB.sub(.5).mul(.5).add(.5)).toVar('h');
  const al=c.rgb.mul(k.tint).mul(vCol).toVar('al'),ao=mix(float(1),p.r,o.ao??1).toVar('ao'),ro=p.g.mul(k.rough).toVar('ro'),me=k.metal.mul(o.arm?p.b:1).toVar('me');al.assign(mix(vec3(luma(al)),al,k.sat));
@@ -84,7 +86,7 @@ const pixel=(o,d,k)=>outputStruct(Fn(()=>{const s=shared();
   if(d.drift){th=rim.mul(2.2).clamp(0,1.2).toVar('th');sl.assign(smoothstep(-.2,.05,warm));}
   else{const sh=o.shelter??1,open=float(1).toVar('open');if(sh>0)If(G.y.greaterThan(-.1),()=>{const q=s.roofVP.mul(vec4(P.add(G.mul(.04)),1)).toVar(),ru=vec2(q.x.mul(.5).add(.5),q.y.mul(-.5).add(.5)).toVar(),K=vec2(s.roofVP[0].x,s.roofVP[2].y).mul(.5),a=blue(11).toVar();let r=float(0);for(let i=0;i<4;i++){const R=Math.sqrt((i+.5)/4)*.34,an=a.mul(6.2832).add(i*2.39996),of=vec2(cos(an),sin(an)).mul(R).sub(s.windD.mul(.16)).mul(K);const sz=vec2(1024);r=r.add(select(textureLoad(s.roof,ivec2(ru.add(of).clamp(.001,.999).mul(sz))).r.sub(.16).lessThan(P.y),1,0));}open.assign(mix(r.mul(.25),1,smoothstep(.80,.985,max(abs(q.x),abs(q.y)))));});
    const ex=mix(float(1),open,sh),n0=o.arm?normalize(mix(G,N,.35)):N,uq=mix(G.y,n0.y,d.ground?.4:.62).add(dot(n0,wind3).mul(.14));
-   const cv=uq.add(mA.sub(.5).mul(.42)).add(nG(PN.mul(.155).add(.21)).sub(.5).mul(1.25).add(nR(PN.mul(.62).add(.4)).sub(.5).mul(.75)).mul(s.snowV.mul(d.ground?1:.42))).add(m3.sub(.5).mul(d.ground?.22:.36)).add(float(.52).sub(h).mul(.55)).add(m1.sub(.5).mul(.18)).sub(ex.oneMinus().mul(1.1));
+   const cv=(o.hang?uq.sub(.42):uq).add(mA.sub(.5).mul(.42)).add(nG(PN.mul(.155).add(.21)).sub(.5).mul(1.25).add(nR(PN.mul(.62).add(.4)).sub(.5).mul(.75)).mul(s.snowV.mul(d.ground?1:.42))).add(m3.sub(.5).mul(d.ground?.22:.36)).add(float(.52).sub(h).mul(.55)).add(m1.sub(.5).mul(.18)).sub(ex.oneMinus().mul(1.1));
    th=cv.sub(mix(float(1.35),.38,sat(sK))).mul(float(3.2).sub(min(s.snowV,1).mul(1.3))).toVar('th');th.subAssign(smoothstep(-.10,.10,warm).mul(3));th.subAssign(prs.mul(.75).mul(sat(float(1.6).sub(th))));sl.assign(smoothstep(-.22,-.02,warm).mul(sat(th.mul(4))));}
   // the edge of the cover has a thickness of its own: it catches the light like the rim of a cloth
   const te=min(th,.55).toVar(),gS=r1.mul(dFdx(te)).add(r2.mul(dFdy(te))).div(det).toVar();gS.mulAssign(min(float(1),float(18).div(max(length(gS),1e-3))).mul(.040));
@@ -101,18 +103,21 @@ const pixel=(o,d,k)=>outputStruct(Fn(()=>{const s=shared();
  // curvature of the final normal on screen widens the highlight (Tokuyoshi)
  const nx=dFdx(N).toVar(),ny=dFdy(N).toVar(),kk=min(dot(nx,nx).add(dot(ny,ny)).mul(.25),.12),a2=ro.mul(ro).toVar();ro.assign(sqrt(sqrt(sat(a2.mul(a2).add(min(vr.mul(.5),.2)).add(kk)))).clamp(.03,1));
  const fx=dFdx(fN).toVar(),fy=dFdy(fN).toVar(),f2=fR.mul(fR).toVar();fR.assign(sqrt(sqrt(sat(f2.mul(f2).add(min(dot(fx,fx).add(dot(fy,fy)).mul(.12),.03))))).clamp(.03,1));
- let em=k.emit;if(d.glow)em=em.mul(vG).mul(mix(vec3(1,.55,.35),vec3(1),sat(vG)));if(o.emissiveMap)em=em.mul(smp(o.emissiveMap).rgb);
+ let em=k.emit;const own=vec3(0).toVar('own');/* what belongs to one character alone: cracks, heat, ash (foes/) */if(o.paint)o.paint({al,ro,me,ao,N,em:own,uv,gx,gy,P,PN,G,Vw,cover,flag,fA,s,c,sat,nz,n3});if(d.glow)em=em.mul(vG).mul(mix(vec3(1,.55,.35),vec3(1),sat(vG)));if(o.emissiveMap)em=em.mul(smp(o.emissiveMap).rgb);
  if(o.ember){const t=nz(P.xz.mul(1.7).add(vec2(P.y.mul(1.3),s.time.mul(-.021)))).b.mul(nz(P.zx.mul(.9).add(s.time.mul(.013))).g),e=smoothstep(.34,.8,t.add(float(.5).sub(h).mul(.3))).toVar();em=em.mul(e).mul(e).mul(mix(vec3(1,.09,.008),vec3(1,.34,.05),e));}
  const a=s.VPn.mul(vec4(vP,1)).toVar(),b=s.PVPn.mul(vec4(vPrev,1)).toVar(),fo=octE(fN);
- OUT[1].assign(vec4(octE(N),ro,flag));OUT[2].assign(vec4(a.xy.div(a.w).sub(b.xy.div(b.w)).mul(vec2(.5,-.5)),ao,cover));OUT[3].assign(vec4(em,fA));OUT[4].assign(vec4(fo.mul(.5).add(.5),fR,fA));return vec4(sqrt(al.clamp(0,1)),me);})(),OUT[1],OUT[2],OUT[3],OUT[4]);
+ OUT[1].assign(vec4(octE(N),ro,flag));OUT[2].assign(vec4(a.xy.div(a.w).sub(b.xy.div(b.w)).mul(vec2(.5,-.5)),ao,cover));OUT[3].assign(vec4(vec3(em).add(own).add(o.skin?(()=>{const f=float(1).sub(sat(dot(N,Vw))),b=sat(dot(N,s.rimD).mul(.95).add(.06));return s.rimC.mul(f).mul(f).mul(b).mul(b.mul(.6).add(.4)).mul(al.mul(.85).add(.05)).mul(ao)})():vec3(0)),fA));OUT[4].assign(vec4(fo.mul(.5).add(.5),fR,fA));return vec4(sqrt(al.clamp(0,1)),me);})(),OUT[1],OUT[2],OUT[3],OUT[4]);
 
 /* A surface. Options as in js/material.js; the ones in use here:
    map, normal, pack (R occlusion, G roughness, B height) or arm (B metalness, as in glTF), emissiveMap, scale: metres covered by one repeat, offset, tint, saturation, rough, metal, normalScale, emissive [r,g,b]
    vary: large scale change of tone, detail {map,scale,strength}, porous (how dark it gets when wet), film (how much water stands on it; 0: stays dry), snow: how readily snow lies here, frost, glaze, shelter
-   ground: takes footprints, drift: is snow, ice: is ice, foliage, cloth, ember, dynamic: it moves, own: its vertices are set every frame (attribute aPrev), sway, ribbon: {value:texture}, glow: attribute aGlow */
-export function surface(o={}){const m=new THREE.NodeMaterial();m.lights=false;m.fog=false;m.blending=THREE.NoBlending;m.side=o.doubleSided||o.foliage?THREE.DoubleSide:THREE.FrontSide;m.vertexColors=!!o.vertexColors;m.userData={surface:true,o};
+   ground: takes footprints, drift: is snow, ice: is ice, foliage, cloth, ember, dynamic: it moves, own: its vertices are set every frame (attribute aPrev), sway, ribbon: {value:texture}, glow: attribute aGlow, hang: hanging cloth, snow only where it can lie, lag: own, but bent in the space of the mesh, paint: a function that goes over the finished surface (foes/) */
+// k: the numbers of another surface to share, so that who holds one of them turns both
+export function surface(o={},k0=null){const m=new THREE.NodeMaterial();m.lights=false;m.fog=false;m.blending=THREE.NoBlending;m.side=o.doubleSided||o.foliage?THREE.DoubleSide:THREE.FrontSide;m.vertexColors=!!o.vertexColors;m.userData={surface:true,o};
  const ns=o.normalScale,sc=o.scale?[1/o.scale,1/o.scale]:o.repeat||[1,1];
- const k={uvS:uniform(new THREE.Vector2(...sc)),uvO:uniform(new THREE.Vector2(...(o.offset||[0,0]))),tint:uniform(new THREE.Vector3(...(o.tint||[1,1,1]))),rough:uniform(o.rough??1),metal:uniform(o.metal??(o.arm?1:0)),sat:uniform(o.saturation??1),ns:uniform(Array.isArray(ns)?new THREE.Vector2(...ns):new THREE.Vector2(ns??1,ns??1)),emit:uniform(new THREE.Vector3(...(o.emissive||[0,0,0])))};
- m.wear=(x={})=>{/* builds the shader for the kind of mesh it is worn by: world.js calls it once everything stands */if(m.vertexNode)return m;const d={color:!!o.vertexColors,rib:!!o.ribbon,sway:!!o.sway,glow:!!o.glow,own:!!o.own,ground:!!(o.ground||o.drift),drift:!!o.drift,dynamic:!!(o.dynamic||o.own||o.ribbon),...x};m.vertexNode=vertex(o,d,k);m.fragmentNode=pixel(o,d,k);return m};return m}
+ const k=k0||{uvS:uniform(new THREE.Vector2(...sc)),uvO:uniform(new THREE.Vector2(...(o.offset||[0,0]))),tint:uniform(new THREE.Vector3(...(o.tint||[1,1,1]))),rough:uniform(o.rough??1),metal:uniform(o.metal??(o.arm?1:0)),sat:uniform(o.saturation??1),ns:uniform(Array.isArray(ns)?new THREE.Vector2(...ns):new THREE.Vector2(ns??1,ns??1)),emit:uniform(new THREE.Vector3(...(o.emissive||[0,0,0]))),cut:uniform(o.cut||0),snow:uniform(o.snow??1)};
+ /* the numbers by the names the WebGL version gives them: enemies and their rules turn them while they run */m.k=k;m.uniforms={uTint:k.tint,uSat:k.sat,uMetal:k.metal,uRough:k.rough,uEmit:k.emit,uNS:k.ns,uAlpha:k.cut,uSnowK:k.snow,uPrevModel:{value:new THREE.Matrix4()}};m.defines??={};
+ m.again=more=>{Object.assign(o,more);const d=m.userData.d;m.vertexNode=m.fragmentNode=null;m.needsUpdate=true;return d?m.wear(d):m};
+ m.wear=(x={})=>{m.userData.d=x;/* builds the shader for the kind of mesh it is worn by: world.js calls it once everything stands */if(m.vertexNode)return m;const d={color:!!o.vertexColors,rib:!!o.ribbon,sway:!!o.sway,glow:!!o.glow,own:!!o.own,ground:!!(o.ground||o.drift),drift:!!o.drift,dynamic:!!(o.dynamic||o.own||o.ribbon),...x};m.vertexNode=vertex(o,d,k);m.fragmentNode=pixel(o,d,k);return m};return m}
 // a material that came with a glTF model
 export function fromGLTF(m,o={}){const c=m.color;return surface({map:m.map,normal:m.normalMap,arm:m.roughnessMap||m.metalnessMap||m.aoMap,normalScale:m.normalScale?[m.normalScale.x*(o.bump??1),m.normalScale.y*(o.bump??1)]:1,tint:[c.r,c.g,c.b],rough:m.roughness,metal:m.metalness,ao:m.aoMap?1:0,cut:m.alphaTest||0,foliage:m.alphaTest?.6:0,doubleSided:m.side===THREE.DoubleSide,emissiveMap:m.emissiveMap,emissive:m.emissiveMap?[m.emissive.r,m.emissive.g,m.emissive.b]:null,vary:.2,porous:.6,...o});}

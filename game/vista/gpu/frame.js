@@ -16,6 +16,10 @@ export const FIELDS={
  uGridO:['vec3f',V3()],uGridC:['f32',N(.75)],uGridN:['vec4f',V4(1,1,1,0)],
  uTorch:['vec4f',V4(0,-90,0,1)],uSubj:['vec4f',V4(0,-90,0,1)],
  uFlake:['vec3f',V3(.026,.038,.056)],uSheet:['f32',N(.11)],uSn:['vec4f',V4(1.1,1,1,1)],uHeatO:['vec3f',V3()],uFocus:['f32',N(14)],uHeatS:['vec3f',V3(1,1,1)],/* light on the flakes from nowhere; drift sheets; fall, size, swirl, near ones; the warmth volume; focus */
+ /* the fight. uRing: four rings, a column each: x,y,z, radius; uRingK: light, how much of it is left, seconds, seed. uTell: x,y,z, reach; uTellP: how far wound up, strength. uBand, uBandK: x,y,z, how far wound up; from, to, strength. uBlow: a blow to the head: sideways x,y, how much, darkness. uFx: how hard the brightest is held back, rings about, lamp whose maps the rings use, - */
+ uRing:['mat4x4f',M()],uRingK:['mat4x4f',M()],uTell:['vec4f',V4(0,-90,0,1)],uTellP:['vec4f',V4()],uBand:['vec4f',V4(0,-90,0,0)],uBandK:['vec4f',V4(1,2,0,0)],uBlow:['vec4f',V4()],uFx:['vec4f',V4(0,0,-1,0)],
+ /* the hero on the screen: feet u,v, shape of the picture, his distance; head u,v, width; how far things before him are dissolved: props, enemy, flames. The cold edge on an enemy: colour, where it comes from */
+ uSeeA:['vec4f',V4(0,0,1,0)],uSeeB:['vec4f',V4(0,0,.1,0)],uSee:['vec4f',V4()],uRimC:['vec3f',V3()],uRimD:['vec3f',V3(0,1,0)],
  uQ:['vec4f',V4(2,6,48,4)],uQ2:['vec4f',V4(10,8,8,1)],/* quality: GI slices, GI steps, mirror steps, blocker taps | shadow taps, contact steps, air steps, more */
 };
 export const frame=Object.fromEntries(Object.entries(FIELDS).map(([k,[,v]])=>[k,v]));

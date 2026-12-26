@@ -1,4 +1,4 @@
-//#use lamps
+//#use toll
 // The light on everything seen: lamps with soft shadows, the moon, the light in the room, and mirrors. A wet or icy thing has two skins: the stone, rough and dark, and over it a clear film that
 // has a shape of its own and throws the flames back.
 @bind var tD:texture_depth_2d;
@@ -60,6 +60,11 @@ fn contact(Pv:vec3f,Lv:vec3f,len:f32,j:f32,bias:f32)->f32{let n=i32(F.uQ2.y);if(
   if(s>.003){let E=F.uMoonCol*s*mix(.10,1.,smoothstep(-13.,-2.5,P.y));let n1=max(nl,0.);dif+=E*n1/PI;if(ice>0.){spc+=E*ice*vec3f(.66,.84,.95)*.10*pow(sat(.35-nl),4.);}if(fol>0.){dif+=E*fol*.5*sat(-nl*.6+.4)/PI;}let H=normalize(F.uMoonDir+V);
    if(sno>0.){let fw=pow(sat(dot(-V,F.uMoonDir)*.5+.5),3.);dif+=E*sno*((wr-n1)*vec3f(.08,.14,.23)+wr*fw*vec3f(.16,.21,.26))/PI;spc+=E*glint(P,N,H,z)*F.uGlint*sno*n1;}
    let am=max(a,.05);spc+=E*n1*D_GGX(sat(dot(N,H)),am)*V_Smith(nv,n1,am)*F_Sch(f0,sat(dot(V,H)));if(fA>0.){let n2=max(dot(Nf,F.uMoonDir),0.);let af=max(fr*fr,.03);coat+=E*n2*D_GGX(sat(dot(Nf,H)),af)*V_Smith(nf,n2,af)*(.02+.98*pow(1.-sat(dot(V,H)),5.))*fA;}}}}
+ // a toll rushing outwards: a hoop of bronze light low over the ground, the point of it that is nearest (toll.wgsl)
+ if(F.uFx.y>0.){for(var i=0;i<4;i++){let H=hoop(i,P);if(H.E<=0.){continue;}let r2=dot(H.L,H.L);let dist=sqrt(r2+1e-4);let l=H.L/dist;let nl=dot(N,l);var wr=max(nl,0.);if(sno>0.){wr=mix(wr,sat(nl*.7+.3),sno);}if(fol>0.){wr=sat(nl*.6+.4)*.6;}if(clo>0.){wr=max(wr,sat(-nl)*.5);}
+  var s=1.;if(H.s>.12&&H.E>.01){s=ringSh(i,P,N,F.uRing[i].w,px);}if(s>0.&&fol<=0.&&dist<3.){s*=contact(Pv,(F.uV*vec4f(l,0.)).xyz,min(dist*.7,.5),j,.004-Pv.z*.0012);}
+  /* close to it as js/fight-fx.js has it; farther out a hoop fades with the distance, not with its square: that is what floods the place */let near=(.42/(r2+.11)*exp(-max(H.h-1.6,0.)*1.3)+.62/(dist+.7)*exp(-dist*.20))*mix(s,1.,.03);let wide=.035*exp(-r2*.16)*smoothstep(-4.4,0.,H.s)*select(.4*(.35+.65*s),1.,H.s<0.);let E=GOLD*H.E;dif+=E*(near*wr+wide)*(1.+sno*.4+ice);
+  let Hv=normalize(l+V);let am=max(a+.10/(dist+.4),.02);if(nl>0.){spc+=E*near*nl*min(D_GGX(sat(dot(N,Hv)),am),40.)*.22*f0;if(sno>0.){spc+=E*near*glint(P,N,Hv,z)*F.uGlint*sno*nl*.5;}}if(fA>0.){let n2=dot(Nf,l);if(n2>0.){let af=max(fr*fr+.06/(dist+.4),.02);coat+=E*near*n2*min(D_GGX(sat(dot(Nf,Hv)),af),40.)*.25*(F0F+(1.-F0F)*pow(1.-sat(dot(V,Hv)),5.))*fA;}}}}
  spc=min(spc,vec3f(40.));coat=min(coat,vec3f(60.));
  // the light in the room, joined from half size with distance in mind
  var gi=vec4f(0.);var S=vec4f(0.);var C=vec3f(0.);var w=0.;{let q=uv*F.uHalf-.5;let b=vec2i(floor(q));let f=fract(q);let mx=vec2i(F.uHalf)-1;for(var k=0;k<4;k++){let o=vec2i(k&1,k>>1);let t=clamp(b+o,vec2i(0),mx);var g=select(1.-f.x,f.x,o.x==1)*select(1.-f.y,f.y,o.y==1)+.01;g*=exp(-abs(textureLoad(hz,t,0).r-z)/(z*.008+.005));gi+=textureLoad(tAO,t,0)*g;S+=textureLoad(tS,t,0)*g;C+=textureLoad(tC,t,0).rgb*g;w+=g;}}

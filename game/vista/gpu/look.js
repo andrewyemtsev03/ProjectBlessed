@@ -4,7 +4,7 @@
 // On the bridge the torch he carries has to win, or he throws no shadow there; at the graves and along the path the candles make the pools
 const bridge=([x,y])=>y>0&&x>-5.6&&x<5.6;
 export function look(P){const fire=[1,.40,.12],F=P.fires?.[0]?.pos||[0,0,0];const p={...P,
-  lights:P.lights.map(l=>l.kind==='fire'?(l.air===false?{...l,color:[1,.40,.12]}:{...l,color:fire,power:19,range:17,body:[.816,1.36,11,1,.55]}):l.kind==='lantern'?{...l,color:[1,.41,.13],power:l.power*1.2,range:6.5}:{...l,color:[1,.37,.10],power:l.power*(bridge(l.pos)?2.4:l.pos[1]<0?13:5),range:(l.range||3)*(bridge(l.pos)?1.05:l.pos[1]<0?1.45:1.2)}),
+  /* the fight's own lamps are set by its rules */lights:P.lights.map(l=>l.fight?l:l.kind==='fire'?(l.air===false?{...l,color:[1,.40,.12]}:{...l,color:fire,power:19,range:17,body:[.816,1.36,11,1,.55]}):l.kind==='lantern'?{...l,color:[1,.41,.13],power:l.power*1.2,range:6.5}:{...l,color:[1,.37,.10],power:l.power*(bridge(l.pos)?2.4:l.pos[1]<0?13:5),range:(l.range||3)*(bridge(l.pos)?1.05:l.pos[1]<0?1.45:1.2)}),
   // the lantern on his belt throws no shadow of its own: at full strength it lights the snow just where the torch wants to lay his
   belt:P.belt&&{...P.belt,power:.35,range:1.6},
   torch:P.torch&&{...P.torch,power:38,color:[1,.40,.12],body:[.296,.518,24,2,.62],sparks:120},
