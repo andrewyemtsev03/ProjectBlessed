@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Blessed: The Scythecrow</title>
+<link rel="icon" href="data:,">
+<!-- main.js runs as it is. Its place is handed to it by js/scythecrow-view.js, which takes the original and stands the Scythecrow in it -->
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","./js/place-shrine.js":"./js/scythecrow-view.js"},"scopes":{"./js/scythecrow-view.js":{"./js/place-shrine.js":"./js/place-shrine.js"}}}</script>
+<style>
+html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#cdbf9f;font:14px/1.5 Georgia,"Times New Roman",serif}
+#view{display:block;width:100vw;height:100vh;cursor:grab;touch-action:none;outline:0}#view:active{cursor:grabbing}
+#panel,#moves,#now{position:fixed;text-shadow:0 1px 3px #000,0 0 12px #000}
+#panel{left:22px;bottom:18px;pointer-events:none;opacity:.7;font-size:12px}#panel b{color:#eadcb8;font-weight:400}#panel .k{color:#8d8672}#panel .k b{margin-left:12px}#panel .k b:first-child{margin-left:0}
+#moves{left:22px;top:18px;display:grid;gap:2px;justify-items:start}#moves button{all:unset;cursor:pointer;color:#cdbf9f;padding:1px 4px}#moves button b{color:#8d8672;font-weight:400;margin-right:9px}#moves button:hover,#moves button:focus-visible{color:#fff2cf}
+#now{right:22px;top:18px;text-align:right;pointer-events:none}#state{font-size:22px;color:#eadcb8}#secs{color:#8d8672}#events{margin-top:8px;font-size:12px;color:#a89c80}#events div:not(:first-child){opacity:.55}
+#panel.nofps .f{display:none}#prof{position:fixed;right:20px;bottom:16px;margin:0;font:12px/1.45 Consolas,monospace;color:#b9ae92;background:#0009;padding:10px 14px}
+.bare #panel,.bare #prof,.bare #moves,.bare #now{display:none}
+#load{position:fixed;inset:0;z-index:5;background:#050608;display:grid;place-content:center;gap:14px;text-align:center;transition:opacity 1.2s}#load.gone{opacity:0;pointer-events:none}
+#load h1{font-weight:400;letter-spacing:.06em;font-size:26px;margin:0;color:#d9c79c}#load p{margin:0;color:#837b68;max-width:460px}#load i{display:block;width:260px;height:1px;background:#2b2619;margin:0 auto}#bar{display:block;height:1px;background:#c98f3c;transform:scaleX(0);transform-origin:left;transition:transform .3s}#load.bad i{display:none}
+</style></head><body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="moves"><button data-k="sleep"><b>T</b>asleep, with his crows</button><button data-k="Digit3"><b>3</b>wakes</button><button data-k="Digit1"><b>1</b>stands</button><button data-k="Digit2"><b>2</b>hops</button><button data-k="Digit4"><b>4</b>harvest: drills in, turns, is stuck</button><button data-k="Digit5"><b>5</b>false harvest: the hat drops, he leaps</button><button data-k="Digit6"><b>6</b>leap</button><button data-k="Digit7"><b>7</b>below half health: turns twice</button><button data-k="Digit8"><b>8</b>is hit</button><button data-k="Digit9"><b>9</b>reels</button><button data-k="Digit0"><b>0</b>dies</button><button data-k="follow"><b>E</b>comes after you</button><button data-k="slow"><b>X</b>a quarter of the speed</button></div>
+<div id="now"><div id="state">sleep</div><div id="secs"></div><div id="events"></div></div>
+<div id="panel"><div><b id="cam"></b> camera, <b id="tier"></b> quality<span class="f">, <b id="fps">0</b> fps</span>. <b id="snd"></b></div>
+<div class="k"><b>C</b> camera <b>V</b> views <b>WASD</b> walk <b>drag</b> look <b>wheel</b> distance <b>Q</b> quality <b>G</b> gpu times <b>M</b> sound <b>H</b> hide</div></div>
+<pre id="prof" hidden></pre>
+<div id="load"><h1>The Scythecrow</h1><i><span id="bar"></span></i><p>Lighting the fire</p></div>
+<script type="module" src="./js/main.js"></script>
+<script type="module">document.querySelector('#moves').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k,C=window.CROW;if(!k||!C)return;if(k==='sleep')C.sleep();else if(k==='follow'||k==='slow')dispatchEvent(new KeyboardEvent('keydown',{code:k==='follow'?'KeyE':'KeyX'}));else C.act(k);document.querySelector('#view').focus()})</script>
+</body></html>
