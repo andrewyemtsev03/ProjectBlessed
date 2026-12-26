@@ -1,0 +1,4 @@
+// node vista.mjs [--at x,z,yaw] [--size WxH] [--tier High] [--out dir] name:js ...   Photographs the Lady in the real Vista. js sees what stage.mjs lists; a name of _ takes no picture
+import {open} from './stage.mjs';import fs from 'node:fs';
+const a=process.argv.slice(2),o={size:'1600x900',tier:'High',out:'A:/ProjectBlessed/tmp/greta/lady/s',at:''},v=[];for(let i=0;i<a.length;i++)if(a[i].startsWith('--'))o[a[i].slice(2)]=a[++i];else v.push(a[i]);fs.mkdirSync(o.out,{recursive:true});let g;
+try{g=await open(o);for(const s of v){const i=s.indexOf(':'),k=s.slice(0,i),r=await g.p.evaluate(j=>(0,eval)('(async()=>{'+j+'})()'),s.slice(i+1));if(r!==undefined)console.log(k,JSON.stringify(r));if(!k.startsWith('_'))await g.p.screenshot({path:`${o.out}/${k}.png`})}}catch(e){console.log('FAIL',e.message);process.exitCode=1}finally{await g?.close()}
