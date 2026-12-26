@@ -7,6 +7,9 @@ const S={toll:[`F.reset([-3.0,-1.3,-2.2]);F.auto=()=>[0,0];await PLAY(6,f=>f.f.s
  hit:[`F.reset([-4.2,-2.1,-2.2]);F.f.hp=170;F.auto=()=>[0,0];await PLAY(8,f=>f.f.state==='wind')`,3.8],
  kill:[`F.reset([-1.4,-.7,-2.2]);Object.assign(F.f,{x:-4.4,z:-2.6,y:0,face:1.05});F.go('chase');F.auto=BOTS.fighter();await PLAY(8,f=>f.f.state==='dizzy');F.f.hp=60`,9],
  bridge:[`F.told.met=0;F.reset([5.7,3.3,4.2]);F.auto=BOTS.fighter({patient:true});await PLAY(1.2)`,17],
+ run:[`F.reset([4.2,2.6,-2.2]);F.f.state='home';F.f.x=-9.6;F.f.z=-4;F.auto=BOTS.runner();await PLAY(.2)`,6],
+ bell:[`F.reset([-4.6,-2.2,-2.2]);Object.assign(F.f,{x:-6.0,z:-3.4,y:0,face:1});F.go('chase');F.f.hp=1;F.auto=G=>{if(!G.f.dead)BOTS.hit(G);return[0,0]};await PLAY(3,f=>f.f.dead);await PLAY(6.6);F.auto=BOTS.ringer(26)`,14],
+ topple:[`F.reset([.25,-.75,-2.2]);const f=F.f;Object.assign(f,{x:-.6,z:.7,y:0,face:2.6});F.auto=()=>[0,0];F.go('dizzy');F.act('dizzy',{fade:0});f.spin=9;f.hp=150;f.crack=.55;await PLAY(.5);F.auto=G=>{if(f.dead)return[0,0];const p=G.pos;if(Math.hypot(f.x-p.x,f.z-p.z)>1.75)return BOTS.to(G,f.x,f.z);BOTS.hit(G);return[0,0]}`,6.5],
  fall:[`F.reset([1.6,1,-2.2]);F.leap=0;F.auto=BOTS.jumper();await PLAY(.6)`,5]};
 const run=async n=>{let g;try{g=await open({size:o.size,tier:o.tier,query:o.q,quiet:true});const p=g.p;await p.addScriptTag({path:P(new URL('../node_modules/mp4-muxer/build/mp4-muxer.js',import.meta.url))});await p.addScriptTag({content:'window.HUD=1'});const [set,secs]=S[n];
  // the bars are part of the picture: they are drawn over every frame from what the page shows

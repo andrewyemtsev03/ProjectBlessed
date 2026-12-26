@@ -21,6 +21,10 @@ export class FightSound{
  dent(d,at,crit){this.play('dent',{at,r:d>0?1:.944,g:crit?1.35:1,w:.14,far:14,vary:.012});if(crit)this.play('crit',{at,w:.12,far:14})}
  toll(n,crack,at,big){this.play(crack>.42?'tollc':'toll',{at,pick:n,g:.92+big*.1,w:.3,far:13,vary:.006})}
  clank(v,at){const T=performance.now()/1e3;if(v<.05||T-(this.ct||0)<.09)return;this.ct=T;this.play('clank',{at,g:.25+v*1.1,w:.1,far:7,vary:.008})}
+ // his bell on the ground, struck: the blow, the bronze that is still in it, and the clapper falling about inside. Metal only
+ struck(d,at,crack){this.dent(d,at,false);this.play('tollc',{at,g:.34,w:.26,far:12,r:1.06,vary:.03});this.play('clank',{at,g:.55,w:.12,far:8,wait:.09+R()*.05,vary:.02});this.play('fall',{at,g:.45,w:.14,far:10,vary:.03});void crack}
+ // the bell against the wall of the crevasse, on its way down
+ rock(v,at){this.play('dent',{at,g:1.1*v,w:.4,far:16,r:.9,vary:.01});this.play('knell',{at,pick:v>.8?1:0,g:.85*v,w:.4,far:16,vary:0})}
  thud(v,at){const T=performance.now()/1e3;if(v<.16||T-(this.ft||0)<.12)return;this.ft=T;this.play('fall',{at,g:.2+v*.9,w:.16,far:10,vary:.02})}
  tread(at){this.play('tread',{at,w:.06,far:7.5,vary:.05})}dodge(){this.play('roll',{w:.05})}wound(){this.play('wound',{w:.06})}fallen(){this.play('fallen',{w:.15,vary:0})}
  dying(at){this.play('dying',{at,w:.3,far:15,vary:0})}knell(at){this.play('knell',{at,pick:1,g:.8,w:.35,far:14,vary:0})}
