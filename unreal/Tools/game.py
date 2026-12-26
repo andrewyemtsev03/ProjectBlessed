@@ -10,9 +10,8 @@ def bp(name, parent, variables, code):
     for n, t in variables.items():
         if f'"{n}"' not in have: ue.call(BT, 'add_variable', dict(blueprint=b, name=n, type_name=t)); ue.call(BT, 'set_variable_instance_editable', dict(blueprint=b, variable_name=n, instance_editable=True))
     ue.call(BT, 'compile_blueprint', dict(blueprint=b)); eg = r(f'{p}.{name}:EventGraph')
-    for n in ue.call(BT, 'find_nodes', dict(graph=eg, title='')):
-        try: ue.call(BT, 'delete_node', dict(node=n if 'refPath' in n else n['node']))
-        except Exception: pass
+    if code and (code.count('(') != code.count(')')): raise SystemExit(f"{name}: {code.count('(')} opening and {code.count(')')} closing brackets")
+    from mat import batch; batch([(BT + '.delete_node', dict(node=n if 'refPath' in n else n['node'])) for n in ue.call(BT, 'find_nodes', dict(graph=eg, title=''))])
     if code: print(name, ue.call(BT, 'write_graph_dsl', dict(graph=eg, code=code)))
     print(name, 'compiled', ue.call(BT, 'compile_blueprint', dict(blueprint=b))); ue.call(AT, 'save_assets', dict(asset_paths=[p])); return b
 def cdo(b): return ue.call(BT, 'get_default_object', dict(blueprint=b))

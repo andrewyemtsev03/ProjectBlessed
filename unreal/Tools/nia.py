@@ -1,5 +1,5 @@
 """Builds Niagara systems whose particles are pure functions of time and their own random numbers (no simulation to go wrong, loops for ever)."""
-import json, ue; from import_mesh import AT, OT
+import json, ue; from import_mesh import AT, OT; from mat import batch
 N = 'NiagaraToolsets.NiagaraToolset_System'; TY = dict(f='/Script/Niagara.NiagaraFloat', v2='/Script/CoreUObject.Vector2f', v3='/Script/CoreUObject.Vector3f', p='/Script/Niagara.NiagaraPosition', c='/Script/CoreUObject.LinearColor', b='/Script/Niagara.NiagaraBool', i='/Script/Niagara.NiagaraInt32')
 ZERO = dict(f=dict(value=0), v2=dict(x=0, y=0), v3=dict(x=0, y=0, z=0), p=dict(x=0, y=0, z=0), c=dict(r=0, g=0, b=0, a=0), b=dict(value=0), i=dict(value=0))
 val = lambda t, v: dict(struct=dict(refPath=TY[t]), value=v if isinstance(v, dict) else dict(value=v))
@@ -17,7 +17,7 @@ def setpar(s, e, sc, items):
     """items: (name, type, hlsl)"""
     have = mods(s, e, sc); call('AddSetParametersModule', moduleLocationRef=ref(s, e, sc), parameters=[dict(variable=dict(name='Particles.' + n, type=dict(classStructOrEnum=dict(refPath=TY[t]))), defaultValue=val(t, ZERO[t])) for n, t, _ in items])
     m = [x for x in mods(s, e, sc) if x not in have][0]
-    for n, t, x in items: call('SetStackInputData', stackInputRef=ref(s, e, sc, m, st=['Particles.' + n]), inputData=hl(x))
+    batch([(N + '.SetStackInputData', dict(stackInputRef=ref(s, e, sc, m, st=['Particles.' + n]), inputData=hl(x))) for n, t, x in items])
 # rand() in an expression leaves the particle undrawn, so every particle hashes its own number
 RND = [('R1', 'v3', 'float3(frac(Particles.UniqueID * 0.6180340 + 0.31), frac(Particles.UniqueID * 0.7548777 + 0.17), frac(Particles.UniqueID * 0.5698403 + 0.73))'), ('R2', 'v3', 'float3(frac(sin(Particles.UniqueID * 1.313 + 0.5) * 437.5), frac(sin(Particles.UniqueID * 2.777 + 1.1) * 753.1), frac(sin(Particles.UniqueID * 3.491 + 2.3) * 291.7))')]
 def emitter(s, e, count, material, spawn, update, bounds, align=True, facing='FaceCamera', gpu=True, sort=False):
