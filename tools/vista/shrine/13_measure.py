@@ -1,0 +1,15 @@
+import sys;import os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));sys.path.append(os.environ['W']+'/pylib')
+from common import *;import place,layout as LY
+fresh()
+for f in('terrain','cliffs','rocks'):bpy.ops.import_scene.gltf(filepath=f'{OUT}/{f}.glb')
+bpy.context.view_layer.update();T=place.bvh([o for o in bpy.data.objects if o.type=='MESH'])
+ray=lambda o,d,m=60:T.ray_cast(B(*o),B(*d).normalized(),m)
+for n in(-1.2,0,1.2):print('MS depth across',n,[round(place.down(T,*LY.br(a,n),y0=-.7) or -99,1) for a in(-3,-2,-1,0,1,2,3)])
+print('MS near side',[round(place.down(T,*LY.br(a,-4),y0=-.7) or -99,1) for a in(-3,-2,-1,0,1,2,3)])
+def al3(r,f,y):q=LY.al(r,f);return(q[0],y,q[1])
+R3=(LY.R[0],0,LY.R[1]);F3=(LY.F[0],0,LY.F[1])
+for y in(.5,2,3.5):
+    print('MS recess y',y,'| f=-1.2 right',ray(al3(0,-1.2,y),R3)[3],'left',ray(al3(0,-1.2,y),tuple(-c for c in R3))[3],'back',[ray(al3(r,0,y),tuple(-c for c in F3))[3] for r in(-1.5,0,1.5)])
+print('MS recess floor',[[round(place.down(T,*LY.al(r,f),y0=2),2) for r in(-1.8,-.9,0,.9,1.8)] for f in(-.3,-1,-1.8,-2.4)],'ceiling',[ray(al3(r,-1.2,1),(0,1,0))[3] for r in(-1.5,0,1.5)])
+print('MS facade zone rock in front (f 0..1.2, |r|<3.4), heights',[[round(place.down(T,*LY.al(r,f),y0=8),2) for r in(-3.3,-2.7,2.7,3.3)] for f in(.2,.7,1.1)])
+print('MS under deck clearance along bridge', [round(place.down(T,*LY.br(a,n),y0=5),2) for a in(-4.4,-4,-3.7,3.7,4,4.4) for n in(-1.4,0,1.4)])
