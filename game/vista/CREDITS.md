@@ -31,6 +31,10 @@ The Last Door (`assets/door/`, `js/lastdoor.js`): made by the studio, partly wit
 
 The Scythecrow (`assets/crow/`, `js/scythecrow.js`): made by the studio, partly with Meshy, with Poly Haven textures (CC0). Sources and licences are in `assets/crow/CREDITS.md`.
 
+The Bottled Hand (`assets/hand/`, `js/bottledhand.js`): made by the studio, partly with Meshy. Sources and licences are in `assets/hand/CREDITS.md`.
+
+Our Lady of the Fallen Window and her pillars (`assets/lady/`, `js/lady.js`): made by the studio, partly with Meshy and ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/lady/CREDITS.md`.
+
 ## Sound
 Wind, fire, chains, cloth, steps, drips, snow slides and crows in `snd/`, played by `js/sound.js`. Sources and licences are in `snd/` (see the credits file there).
 
