@@ -1,0 +1,173 @@
+{
+ "height": 2.94544,
+ "radius": 0.55,
+ "scale": 1.55,
+ "strike": {
+  "point": [
+   -0.17135712789199067,
+   2.3552250000000003,
+   0.1623669150946515
+  ],
+  "normal": [
+   -0.6177048374213122,
+   0.4228374091523289,
+   0.6630605245734785
+  ],
+  "angle": 0.75
+ },
+ "axle": [
+  -0.0013250159099005164,
+  2.713971609830856,
+  -0.015860158197712734
+ ],
+ "clapper": {
+  "pivot": [
+   -0.0013250159099005164,
+   2.58075,
+   -0.02015
+  ],
+  "limit": 0.492
+ },
+ "mallet": {
+  "face": 0.576755
+ },
+ "rim": 0.25759498720760243,
+ "inside": 0.526053,
+ "clips": {
+  "idle": {
+   "duration": 1.833333,
+   "loop": true,
+   "events": []
+  },
+  "sleep": {
+   "duration": 3.333333,
+   "loop": true,
+   "events": []
+  },
+  "walk": {
+   "duration": 2.004165,
+   "loop": true,
+   "events": [
+    {
+     "t": 0.434,
+     "name": "foot_down",
+     "side": "left"
+    },
+    {
+     "t": 0.935,
+     "name": "foot_down",
+     "side": "right"
+    },
+    {
+     "t": 1.436,
+     "name": "foot_down",
+     "side": "left"
+    },
+    {
+     "t": 1.921,
+     "name": "foot_down",
+     "side": "right"
+    }
+   ],
+   "speed": 1.95
+  },
+  "wake": {
+   "duration": 0.95,
+   "loop": false,
+   "events": []
+  },
+  "toll": {
+   "duration": 2.7,
+   "loop": false,
+   "events": [
+    {
+     "t": 0.95,
+     "name": "mallet_hits_bell",
+     "reach": 4.1
+    },
+    {
+     "t": 1.317,
+     "name": "foot_down",
+     "side": "right"
+    }
+   ],
+   "winds": [
+    0.95
+   ],
+   "open": [
+    0.95,
+    2.7
+   ]
+  },
+  "triple_toll": {
+   "duration": 4.6,
+   "loop": false,
+   "events": [
+    {
+     "t": 0.8,
+     "name": "mallet_hits_bell",
+     "reach": 3.2
+    },
+    {
+     "t": 1.36,
+     "name": "mallet_hits_bell",
+     "reach": 4.3
+    },
+    {
+     "t": 2.1,
+     "name": "mallet_hits_bell",
+     "reach": 5.6
+    },
+    {
+     "t": 2.46,
+     "name": "foot_down",
+     "side": "right"
+    }
+   ],
+   "winds": [
+    0.8,
+    0.56,
+    0.74
+   ],
+   "open": [
+    2.1,
+    4.6
+   ]
+  },
+  "reel": {
+   "duration": 1.75,
+   "loop": false,
+   "events": [
+    {
+     "t": 0.367,
+     "name": "foot_down",
+     "side": "right"
+    }
+   ]
+  },
+  "stagger": {
+   "duration": 0.72,
+   "loop": false,
+   "events": []
+  },
+  "hit": {
+   "duration": 0.55,
+   "loop": false,
+   "events": []
+  },
+  "die": {
+   "duration": 3.45,
+   "loop": false,
+   "events": [
+    {
+     "t": 1.32,
+     "name": "bell_breaks_loose"
+    },
+    {
+     "t": 2.567,
+     "name": "falls"
+    }
+   ]
+  }
+ }
+}
