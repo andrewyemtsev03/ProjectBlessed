@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf8"><title>Vista: listening room</title>
+<!-- Serve the repository root:  npx --yes http-server . -p 8130 -c-1   then open http://127.0.0.1:8130/tools/vista/sound/test.html -->
+<style>
+body{margin:0;background:#101418;color:#c9ced3;font:14px/1.5 "Segoe UI",sans-serif}
+main{max-width:1080px;margin:auto;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+h1{font-size:19px;margin:0;grid-column:1/-1}h2{font-size:14px;margin:18px 0 6px;color:#e0a868}
+label{display:grid;grid-template-columns:150px 1fr 52px;gap:10px;align-items:center;margin:5px 0}input[type=range]{width:100%;accent-color:#d08a45}
+button{background:#1d242b;color:inherit;border:1px solid #39434d;padding:6px 11px;margin:0 6px 6px 0;font:inherit;cursor:pointer}button:hover,button.on{border-color:#d08a45}
+#go{font-size:16px;padding:10px 24px;background:#8a4f1e}.bar{height:9px;background:#1d242b;margin:2px 0 8px}.bar i{display:block;height:100%;background:#6c93ad}
+pre{margin:0;color:#87929c;white-space:pre-wrap}canvas{width:100%;background:#0a0d10}
+</style>
+<main>
+<h1>The Vista: listening room <button id="go">Start</button> <span id="status">silent until you press Start</span></h1>
+<section>
+<h2>Weather</h2><div id="weather"></div>
+<button id="auto" class="on">Gusts come by themselves</button><button id="onegust">One gust now</button><button id="turn">Wind blows to the right</button>
+<h2>Where the figure stands</h2><div id="where"></div>
+<h2>Iron and cloth nearby</h2><div id="moving"></div>
+<h2>Walk</h2><div id="walk"></div>
+<h2>Single sounds</h2><div id="shots"></div>
+<p>Placed sounds come from <span id="side"></span>. Pressing drip, slide, crack or crow stops the module from doing that kind by itself, as in the game.</p>
+</section>
+<section>
+<h2>Levels, dB</h2><div id="bars"></div>
+<h2>Spectrum of everything, 40 Hz to 20 kHz</h2><canvas id="spec" width="500" height="150"></canvas>
+<h2>Played so far</h2><pre id="log"></pre>
+</section>
+</main>
+<script type="module">
+import { createSound } from '../../../game/vista/js/sound.js';
+const $ = id => document.getElementById(id), sound = createSound({ base: '../../../game/vista/snd/' });
+const v = {}, sliders = [
+  ['weather', 'strength', 'Wind', 0, 1, .55], ['weather', 'gust', 'Gust', 0, 1, 0], ['weather', 'volume', 'Volume', 0, 1, 1],
+  ['where', 'fire', 'Metres to the fire', 0, 40, 6], ['where', 'heat', 'Fire intensity', 0, 1, 1], ['where', 'bridge', 'Metres to the bridge', 0, 40, 8],
+  ['moving', 'swing', 'Chain swing', 0, 1, .3], ['moving', 'flutter', 'Ribbon flutter', 0, 1, .4], ['moving', 'near', 'Metres away', 0, 25, 3], ['moving', 'side', 'Events left / right', -20, 20, 4]];
+for (const [box, key, name, a, b, x] of sliders) {
+  const l = document.createElement('label'); l.innerHTML = `<span>${name}</span><input type="range" min="${a}" max="${b}" step=".01" id="s-${key}" value="${x}"><output>${x}</output>`; $(box).append(l);
+  v[key] = x; l.querySelector('input').oninput = e => { v[key] = +e.target.value; l.querySelector('output').textContent = (+e.target.value).toFixed(2); if (key === 'volume') sound.setVolume(v.volume); };
+}
+let autoGust = true, dir = 1, push = -9, walking = null, stepIn = 0, t = 0, nextGust = 4;
+const ear = { x: 0, y: 0, z: 0 }, at = () => ({ x: v.side, y: 0, z: -1 });
+$('go').onclick = () => { sound.start().then(() => $('status').textContent = 'playing'); $('status').textContent = 'loading'; };
+$('auto').onclick = e => e.target.classList.toggle('on', autoGust = !autoGust);
+$('onegust').onclick = () => push = t;
+$('turn').onclick = e => { dir = -dir; e.target.textContent = `Wind blows to the ${dir > 0 ? 'right' : 'left'}`; };
+for (const s of ['snow', 'deepsnow', 'wetstone', 'stone']) {
+  const b = document.createElement('button'); b.textContent = s; b.id = 'w-' + s; $('walk').append(b);
+  b.onclick = () => { walking = walking === s ? null : s; for (const x of $('walk').children) x.classList.toggle('on', x.textContent === walking); };
+}
+for (const s of ['drip', 'snowslide', 'crack', 'crow', 'wings', 'mute']) {
+  const b = document.createElement('button'); b.textContent = s; b.id = 'b-' + s; $('shots').append(b); let m = false;
+  b.onclick = () => { if (s === 'mute') { sound.mute(m = !m); b.classList.toggle('on', m); } else if (s === 'crow') sound.crow(at(), { wings: Math.random() < .5 }); else sound[s](at()); };
+}
+// Fire and bridge can be set to any distance at once: the bridge is the module's fixed point (0,0,0), the figure stands away from it, the fire away from the figure.
+function state(dt) {
+  t += dt; if (autoGust && t > nextGust) { push = t; nextGust = t + 8 + Math.random() * 12; }
+  const a = t - push, wave = a < 6 ? Math.sin(Math.PI * Math.min(1, a / 6) ** .7) ** 2 * .9 : 0, gust = Math.max(v.gust, wave);
+  ear.z = v.bridge; const near = x => ({ x, y: 0, z: ear.z - v.near });
+  return { listener: ear, wind: { strength: v.strength, gust, direction: { x: dir, z: 0 } }, fires: [{ pos: { x: -v.fire * .8, y: 0, z: ear.z - v.fire * .6 }, intensity: v.heat }],
+    chains: [-1.5, 1.5].map(x => ({ pos: near(x), swing: Math.min(1, v.swing + gust * .5) })), ribbons: [-2, 0, 2].map(x => ({ pos: near(x), flutter: Math.min(1, v.flutter + gust * .5) })) };
+}
+let was = performance.now();
+function frame(now) {
+  const dt = Math.min(.1, (now - was) / 1000); was = now; sound.update(dt, state(dt));
+  if (walking && (stepIn -= dt) <= 0) { stepIn = .52 + Math.random() * .05; sound.footstep({ pos: ear, surface: walking }); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+setInterval(() => {
+  $('side').textContent = v.side < 0 ? `${-v.side} m to the left` : `${v.side} m to the right`;
+  if (!sound.ready) return; const d = sound.debug();
+  $('bars').innerHTML = Object.entries(d.levels).map(([k, l]) => `${k} ${l.rms.toFixed(0)}<div class="bar"><i style="width:${Math.max(0, 100 + l.rms * 1.4)}%"></i></div>`).join('') + `<pre>gust ${d.gust.toFixed(2)}  shelter ${d.shelter.toFixed(2)}  crevasse ${d.crevasse.toFixed(2)}  fire ${d.fire.toFixed(2)}  limiter ${d.limiting.toFixed(1)} dB  voices ${d.voices}</pre>`;
+  $('log').textContent = Object.entries(d.variations).map(([k, n]) => `${k.padEnd(16)} ${String(d.played[k] || 0).padStart(4)}   of ${n} variations`).join('\n');
+  const c = $('spec').getContext('2d'), a = d.taps.out, f = new Float32Array(a.frequencyBinCount); a.getFloatFrequencyData(f); c.clearRect(0, 0, 500, 150); c.strokeStyle = '#d08a45'; c.beginPath();
+  for (let x = 0; x < 500; x++) { const hz = 40 * 500 ** (x / 500); c.lineTo(x, -f[Math.min(f.length - 1, Math.round(hz / sound.context.sampleRate * a.fftSize))] * 1.3 - 20); } c.stroke();
+}, 200);
+window.__sound = sound; window.__v = v;
+</script>
