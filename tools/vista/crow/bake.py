@@ -1,7 +1,7 @@
 # bake.py: runs in Blender without a window (blender -b -P bake.py -- W size). Makes the cloth light enough for the game, lays it out flat, and bakes onto it: the folds of the fine shape (normal), how much sky every
 # spot sees (ao), the colours of the painted sculpt (col), and where every texel lies (pos, nor). Also the shade on the hard parts. Out: W/low.npz, W/bake_*.npy
 import bpy, sys, math, numpy as np
-W, S = sys.argv[sys.argv.index('--') + 1:][:2]; S = int(S); TRIS = 41000
+W, S = sys.argv[sys.argv.index('--') + 1:][:2]; S = int(S); TRIS = 21000
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; pr = bpy.context.preferences.addons['cycles'].preferences
 for kind in ('OPTIX', 'CUDA'):
     try: pr.compute_device_type = kind; pr.get_devices(); [setattr(d, 'use', True) for d in pr.devices]; sc.cycles.device = 'GPU'; break
