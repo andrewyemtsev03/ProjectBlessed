@@ -92,7 +92,7 @@ wound('armL', 'ArmL', PL, .42, 2.2, .057, .0125, .16, 1); wound('armL', 'ArmL', 
 BL = dict(back=[(-1.205, 2.507), (-1.290, 2.440), (-1.413, 2.320), (-1.491, 2.200), (-1.546, 2.080), (-1.579, 1.960), (-1.600, 1.840), (-1.6075, 1.720), (-1.604, 1.600), (-1.586, 1.490), (-1.553, 1.405)], edge=[(-1.015, 2.388), (-1.130, 2.320), (-1.296, 2.200), (-1.408, 2.080), (-1.485, 1.960), (-1.536, 1.840), (-1.566, 1.720), (-1.581, 1.600), (-1.574, 1.490), (-1.553, 1.405)])
 BR = dict(back=[(1.385, 1.965), (1.428, 1.890), (1.496, 1.770), (1.549, 1.650), (1.587, 1.530), (1.606, 1.380), (1.605, 1.290), (1.594, 1.170), (1.568, 1.050), (1.527, .930), (1.476, .810), (1.409, .690), (1.300, .555)], edge=[(1.225, 1.775), (1.337, 1.650), (1.406, 1.530), (1.450, 1.410), (1.476, 1.290), (1.490, 1.170), (1.490, 1.050), (1.471, .930), (1.439, .810), (1.387, .690), (1.300, .555)])
 def blade(name, bone, D, bar, Z, seed):
-    n = 170; g = np.random.default_rng(seed); z3 = lambda l: np.c_[np.array(l), np.full(len(l), Z)]; S, L = curve(z3(D['back']), n); E, _ = curve(z3(D['edge']), n); s = np.linspace(0, 1, n); W2 = E - S; wd = np.linalg.norm(W2, axis=1)
+    n = 170; g = np.random.default_rng(seed); z3 = lambda l: np.c_[np.array(l), np.full(len(l), Z)]; S, L = curve(z3(D['back']), n); E, _ = curve(z3(D['edge']), n); s = np.linspace(0, 1, n); W2 = (E - S) * (1 + .36 * np.clip(s / .12, 0, 1) ** 2 * (3 - 2 * np.clip(s / .12, 0, 1)))[:, None]; wd = np.linalg.norm(W2, axis=1)
     # nicks: what he has met
     nick = np.zeros(n)
     for _ in range(9): c = g.uniform(.06, .93); nick += g.uniform(.04, .13) * np.exp(-((s - c) / g.uniform(.002, .006)) ** 2)
@@ -130,10 +130,10 @@ knot = kn
 
 # ---- straw: single stalks, each its own bend. They are bent with the cloth by the wind. extra: how far a point gives (0 at the root)
 stalks = []
-def stalk(root, d, L, bone, droop=.5, width=.0075, give=1.):
-    n = 6; s = np.linspace(0, 1, n)[:, None]; d = np.array(d, float); d /= np.linalg.norm(d); side = np.cross(d, R.standard_normal(3)); side /= np.linalg.norm(side); kink = R.uniform(-.10, .10, 3) * L; P = root + d * s * L + np.array([0, -1, 0]) * droop * L * s ** 2 * .5 + side * np.sin(s * np.pi * R.uniform(.5, 1.6)) * L * R.uniform(-.13, .13) + kink * np.maximum(0, s - R.uniform(.3, .8)); wd = width * R.uniform(.6, 1.25) * np.interp(s[:, 0], [0, .15, .8, 1], [.8, 1, .75, .25]); T = np.gradient(P, axis=0); B = np.cross(T, side); B /= np.linalg.norm(B, axis=1, keepdims=True); N2 = np.cross(T, B); N2 /= np.linalg.norm(N2, axis=1, keepdims=True); k = R.integers(0, 32); u0 = (k % 8) / 8 + .004; v0 = .725 + (k // 8) * .068
-    # an open fold, like a split stalk: three lines of points
-    V = np.stack([P - B * wd[:, None] * .5, P + N2 * wd[:, None] * .28, P + B * wd[:, None] * .5], 1).reshape(-1, 3); U = np.stack([np.c_[u0 + s * .117, np.full(n, v0 + q * .06)] for q in (0, .5, 1)], 1).reshape(-1, 2); i = (np.arange(n - 1)[:, None] * 3 + np.arange(2)).ravel(); stalks.append((V, np.vstack([np.c_[i, i + 1, i + 4], np.c_[i, i + 4, i + 3]]), U, bone, np.repeat((s[:, 0] ** 1.6) * min(1.6, L / .22) * give, 3)))
+def stalk(root, d, L, bone, droop=.5, width=.0105, give=1.):
+    n = 5; s = np.linspace(0, 1, n)[:, None]; d = np.array(d, float); d /= np.linalg.norm(d); side = np.cross(d, R.standard_normal(3)); side /= np.linalg.norm(side); kink = R.uniform(-.10, .10, 3) * L; P = root + d * s * L + np.array([0, -1, 0]) * droop * L * s ** 2 * .5 + side * np.sin(s * np.pi * R.uniform(.5, 1.6)) * L * R.uniform(-.13, .13) + kink * np.maximum(0, s - R.uniform(.3, .8)); wd = width * R.uniform(.6, 1.25) * np.interp(s[:, 0], [0, .15, .8, 1], [.8, 1, .75, .25]); T = np.gradient(P, axis=0); B = np.cross(T, side); B /= np.linalg.norm(B, axis=1, keepdims=True); N2 = np.cross(T, B); N2 /= np.linalg.norm(N2, axis=1, keepdims=True); k = R.integers(0, 32); u0 = (k % 8) / 8 + .004; v0 = .725 + (k // 8) * .068
+    # a flat stalk: two lines of points
+    V = np.stack([P - B * wd[:, None] * .5, P + B * wd[:, None] * .5], 1).reshape(-1, 3); U = np.stack([np.c_[u0 + s * .117, np.full(n, v0 + q * .06)] for q in (0, 1)], 1).reshape(-1, 2); i = np.arange(n - 1) * 2; stalks.append((V, np.vstack([np.c_[i, i + 1, i + 3], np.c_[i, i + 3, i + 2]]), U, bone, np.repeat((s[:, 0] ** 1.6) * min(1.6, L / .22) * give, 2)))
 def tuft(P0, axis, r, n, L, spread, bone, droop=.5, skip=None, give=1., out=.5):
     ax = np.array(axis, float) / np.linalg.norm(axis); T, X, Y = ax, *np.linalg.svd(ax[None])[2][1:]
     for _ in range(n):
