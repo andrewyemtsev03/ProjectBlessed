@@ -15,7 +15,15 @@ window.BOTS=(()=>{const to=(F,x,z)=>{const p=F.pos,A=F.arena;const q=A.line(p.x,
  // the whole fight as it is meant: roll through, then strike him while he lies
  const breaker=(o={})=>F=>{const f=F.f,p=F.pos;if(F.fallen||F.over)return[0,0];const d=Math.hypot(f.x-p.x,f.z-p.z),r=dodge(F,o);if(r)return r;if(f.state==='down'||f.state==='fall'&&F.foe.fell||f.state==='rise'&&f.st<.7){if(d>f.r+1.5)return to(F,f.x,f.z);hit(F);return[0,0]}if(f.state==='sleep')return to(F,f.x,f.z);if(['wind','charge'].includes(f.state))return[0,0];
   /* keeps to the middle of the open ground, off the brink */const home=[[-4.6,-2.6],[1.0,.6],[6.6,3.6]].sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.z)-Math.hypot(b[0]-p.x,b[1]-p.z))[0];return Math.hypot(home[0]-p.x,home[1]-p.z)>.6?to(F,...home):[0,0]};
- return{to,hit,fighter,breaker,dodge,
+ /* ---- against the Scythecrow ---- */
+ // steps in under his hat when he drills, strikes from there and while he is stuck; when the hat drops he goes away from the falling straw and then in again
+ const reaper=(o={})=>F=>{const f=F.f,p=F.pos;if(F.fallen||F.over)return[0,0];const d=Math.hypot(f.x-p.x,f.z-p.z),ux=(p.x-f.x)/(d||1),uz=(p.z-f.z)/(d||1);if(f.state==='sleep')return to(F,f.x,f.z);
+  if(f.state==='leap'){const g=f.goal,e=Math.hypot(p.x-g[0],p.z-g[1])||1;return e<1.3?[(p.x-g[0])/e,(p.z-g[1])/e]:[0,0]}
+  if(f.state==='drill'||f.state==='spin'){if(d>1.12){if(f.state==='spin'&&d>1.36&&d<3.1&&F.cd<=0&&F.state!=='dodge')F.input.queue('dodge');return to(F,f.x,f.z)}if(o.greedy!==false)hit(F);return[0,0]}
+  if(f.state==='stuck'||f.state==='stand'||f.state==='hop'){if(d>1.6)return to(F,f.x,f.z);if(o.greedy!==false||f.state==='stuck')hit(F);return[0,0]}return d>2?to(F,f.x,f.z):[0,0]};
+ // waits outside and rolls out past the band when he begins to turn
+ const outer=(o={})=>F=>{const f=F.f,p=F.pos;if(F.fallen||F.over)return[0,0];const d=Math.hypot(f.x-p.x,f.z-p.z)||1,ux=(p.x-f.x)/d,uz=(p.z-f.z)/d;if(f.state==='drill'&&d<3.1&&f.len-f.st<(o.early??.34)&&F.cd<=0&&F.state==='free'){F.input.queue('dodge');F.rolls=(F.rolls||0)+1;for(const a of [0,.5,-.5,1,-1]){const x=ux*Math.cos(a)+uz*Math.sin(a),z=uz*Math.cos(a)-ux*Math.sin(a);if([1,2,3].every(s=>free(F,p.x+x*s,p.z+z*s)))return[x,z]}return[ux,uz]}if(f.state==='stuck'){if(d>1.6)return to(F,f.x,f.z);hit(F)}return[0,0]};
+ return{to,hit,fighter,breaker,dodge,reaper,outer,
   // rolls through the rush and does nothing else
   roller:(o={})=>F=>F.fallen||F.over?[0,0]:dodge(F,o)||[0,0],
   // stands where he is, his back to the brink, and rolls aside
