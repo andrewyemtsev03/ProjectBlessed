@@ -22,6 +22,12 @@ Licence pages: https://polyhaven.com/license , https://docs.ambientcg.com/licens
 |---|---|---|
 | Unreal Mannequin (Manny) and its walk animations, `Content/Characters/Mannequins` | stand-in walking figure | Copied from the Unreal Engine 5.8 template content, Epic's Unreal Engine EULA: may only be used in Unreal Engine projects |
 
+## Shrine props (`Content/Shrine/Props`)
+
+Statue, alcove, brazier and waymarker: generated with Meshy (meshy.ai) from the studio's own concept art. Bridge, posts, alcove back wall, lantern, crook, torch, candles, ribbons, swords, offerings, shrub, grass and crows: modelled by the studio in code. Their textures come from Poly Haven, CC0, recoloured by the studio:
+
+seaside_rock, rust_coarse_01, rough_linen, brown_leather, rough_wood, bark_willow (https://polyhaven.com/a/ followed by the name)
+
 ## Made here
 
-Blockout models (`Tools/blockout.py`), noise texture (`Tools/noise_tex.py`), flame pictures (`Tools/flame_sim.py`, own fire simulation), all materials, effects and blueprints.
+Blockout models and hung chains (`Tools/blockout.py`), the traveller's cloak, hood, sleeves and all candle flames (`Tools/small_meshes.py`), noise texture (`Tools/noise_tex.py`), flame pictures (`Tools/flame_sim.py`, own fire simulation), all materials, effects and blueprints.

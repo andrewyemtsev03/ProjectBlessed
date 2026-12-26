@@ -48,6 +48,7 @@ def custom(code, inputs, out='CMOT_Float4', extra=()):
 def scalar(n, v, g='Look'): return dict(ParameterName=n, DefaultValue=v, Group=g)
 def vector(n, v, g='Look'): return dict(ParameterName=n, DefaultValue=dict(R=v[0], G=v[1], B=v[2], A=v[3] if len(v) > 3 else 1), Group=g)
 def instance(name, parent, scalars={}, vectors={}, textures={}, switches={}, folder='/Game/Materials'):
+    if ue.call('EditorToolset.EditorAppToolset', 'IsPIERunning', {}): raise SystemExit('stop the play session first (play.py stop): while playing the editor does not see existing assets and asks to overwrite them')
     MI = 'editor_toolset.toolsets.material_instance.MaterialInstanceTools'; AT = 'editor_toolset.toolsets.asset.AssetTools'; p = f'{folder}/{name}'; r = {'refPath': f'{p}.{name}'}
     if not ue.call(AT, 'exists', dict(path=p)): r = ue.call(MI, 'create', INST(folder, name, parent))
     J = [('set_scalar_parameter', dict(instance=r, name=k, value=v)) for k, v in scalars.items()] + [('set_vector_parameter', dict(instance=r, name=k, value=dict(r=v[0], g=v[1], b=v[2], a=v[3] if len(v) > 3 else 1))) for k, v in vectors.items()] + [('set_texture_parameter', dict(instance=r, name=k, value={'refPath': v})) for k, v in textures.items()]

@@ -18,7 +18,7 @@ for i in range(len(S) - 1):
         na, nb = np.array([-ta[1], ta[0]]) * 1.45 * side, np.array([-tb[1], tb[0]]) * 1.45 * side
         if i: wall(f'Wall_Path_{k}{i:02d}', a + na, b + nb, Y[i], Y[i + 1])
 wall('Wall_Path_End', C[-1][0] + np.array([-C[-1][1][1], C[-1][1][0]]) * 1.6, C[-1][0] - np.array([-C[-1][1][1], C[-1][1][0]]) * 1.6, Y[-1])
-bz = json.load(open(L.__file__.replace('Tools', 'Source/blockout').replace('layout.py', 'place.json').replace('\\', '/')))['brazier']['pos']; box('Block_Brazier', (bz[0], bz[2], 1), (1.0, 1.0, 2.4))
+import stage; bz = stage.FIRE['pos']; box('Block_Brazier', (bz[0], bz[2], 1), (1.0, 1.0, 2.4))
 def build():
     old = 'Walk' in json.dumps(ue.call(SC, 'get_folders', {})) and ue.call(SC, 'get_actors_in_folder', dict(folder_path='Walk', recursive=True)); batch([(SC + '.remove_from_scene', dict(actor=a)) for a in old]) if old else None
     r = batch([(SC + '.add_to_scene_from_asset', dict(asset_path=CUBE, name=n, xform=x)) for n, x in J]); Q = []
