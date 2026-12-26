@@ -1,0 +1,22 @@
+// Takes the man, his ropes and his rags out of the old sculpt and leaves the old wheel behind. {P,N,U,J,W (skin weights),K,F,I,weld,loose,sd}
+import {G} from './source.mjs';import {solid} from './shape.mjs';
+const PATCH=+(process.env.PATCH||14),RINGS=+(process.env.RINGS||3);const n=G.P.length/3,key=new Map(),W=new Int32Array(n);for(let i=0;i<n;i++){const k=Math.round(G.P[i*3]*1e5)+','+Math.round(G.P[i*3+1]*1e5)+','+Math.round(G.P[i*3+2]*1e5);if(!key.has(k))key.set(k,key.size);W[i]=key.get(k)}const m=key.size;
+const pos=new Float32Array(m*3),nor=new Float32Array(m*3),skin=new Float32Array(m),cloth=new Float32Array(m),cnt=new Float32Array(m);for(let i=0;i<n;i++){const w=W[i];cnt[w]++;for(let k=0;k<3;k++){pos[w*3+k]=G.P[i*3+k];nor[w*3+k]+=G.N[i*3+k]}skin[w]+=G.K[i*4+1]/255;cloth[w]+=G.K[i*4+2]/255}for(let w=0;w<m;w++){skin[w]/=cnt[w];cloth[w]/=cnt[w];const l=Math.hypot(nor[w*3],nor[w*3+1],nor[w*3+2])||1;for(let k=0;k<3;k++)nor[w*3+k]/=l}
+// neighbours
+const at=new Int32Array(m+1);for(const i of G.I)at[W[i]+1]+=2;for(let i=0;i<m;i++)at[i+1]+=at[i];const nb=new Int32Array(at[m]),fill=at.slice();for(let t=0;t<G.I.length;t+=3){const a=W[G.I[t]],b=W[G.I[t+1]],c=W[G.I[t+2]];nb[fill[a]++]=b;nb[fill[a]++]=c;nb[fill[b]++]=a;nb[fill[b]++]=c;nb[fill[c]++]=a;nb[fill[c]++]=b}
+// 1. what is surely wheel: buried, or lying in one of its faces and looking the same way
+const sd=new Float32Array(m),al=new Float32Array(m);for(let w=0;w<m;w++){const [d,q]=solid(pos[w*3],pos[w*3+1],pos[w*3+2]);sd[w]=d;al[w]=q[0]*nor[w*3]+q[1]*nor[w*3+1]+q[2]*nor[w*3+2]}
+const gone=new Uint8Array(m);for(let w=0;w<m;w++)gone[w]=sd[w]<-.004||sd[w]<.014&&al[w]>.80&&skin[w]<.7?1:0;
+// small flat patches are rope lying on the felloe, not wood: give them back, and the strip that joins them to the man
+{const seen=new Uint8Array(m);for(let s=0;s<m;s++){if(seen[s]||gone[s]!==1||sd[s]<-.004)continue;const q=[s],all=[];seen[s]=1;while(q.length){const w=q.pop();all.push(w);for(let k=at[w];k<at[w+1];k++){const v=nb[k];if(!seen[v]&&gone[v]&&sd[v]>=-.004){seen[v]=1;q.push(v)}}}if(all.length<PATCH)for(const w of all)gone[w]=0}
+for(let r=0;r<RINGS;r++){const add=[];for(let w=0;w<m;w++){if(!gone[w]||sd[w]<.003)continue;let c=0,a=0;for(let k=at[w];k<at[w+1];k++){a++;if(!gone[nb[k]]&&sd[nb[k]]>.012)c++}if(c*2>=a)add.push(w)}for(const w of add)gone[w]=0}}
+// 2. islands that are left over: keep the man himself, drop crumbs of the old wheel
+{const seen=new Int32Array(m).fill(-1),size=[],near=[];for(let s=0;s<m;s++){if(gone[s]||seen[s]>=0)continue;const id=size.length,q=[s];seen[s]=id;let c=0,f=0;while(q.length){const w=q.pop();c++;f=Math.max(f,sd[w]);for(let k=at[w];k<at[w+1];k++){const v=nb[k];if(!gone[v]&&seen[v]<0){seen[v]=id;q.push(v)}}}size.push(c);near.push(f)}for(let w=0;w<m;w++)if(!gone[w]&&(size[seen[w]]<160||near[seen[w]]<.03))gone[w]=1;console.log('islands kept',size.map((c,i)=>[c,+near[i].toFixed(3)]).filter(([c,f])=>c>=160&&f>=.03).join(' | '))}
+// triangles with one foot in the wood stay: they close the seam
+const I=[];for(let t=0;t<G.I.length;t+=3){const g=gone[W[G.I[t]]]+gone[W[G.I[t+1]]]+gone[W[G.I[t+2]]];if(g<3)I.push(G.I[t],G.I[t+1],G.I[t+2])}
+// 3. what hangs loose: rags and locks, by how far along the cloth it is to where they are held
+const fast=new Uint8Array(m);for(let w=0;w<m;w++){const x=pos[w*3],y=pos[w*3+1],z=pos[w*3+2],rag=y<-.02&&y>-.95&&Math.abs(z)<.52&&skin[w]<.30&&Math.hypot(y+.80,z-.75)>.36&&Math.hypot(y+.80,z+.80)>.36&&x>.05,hair=y>.55&&skin[w]<.35&&x>.10&&Math.abs(z+.12)<.40&&Math.hypot(y,z)<1.02&&y<.99,sash=y>.05&&y<.55&&cloth[w]>.5&&skin[w]<.3;fast[w]=rag?0:hair?0:sash?0:1}
+const dist=new Float32Array(m).fill(9);{const q=[];for(let w=0;w<m;w++)if(fast[w]&&!gone[w]){dist[w]=0;q.push(w)}for(let h=0;h<q.length;h++){const w=q[h];if(dist[w]>.45)continue;for(let k=at[w];k<at[w+1];k++){const v=nb[k],d=dist[w]+Math.hypot(pos[w*3]-pos[v*3],pos[w*3+1]-pos[v*3+1],pos[w*3+2]-pos[v*3+2]);if(d<dist[v]-1e-5){dist[v]=d;q.push(v)}}}}
+const loose=new Float32Array(m);for(let w=0;w<m;w++){const y=pos[w*3+1],k=Math.min(1,Math.max(0,(dist[w]-.02)/(y>.5?.22:.30)));loose[w]=dist[w]>8?0:k*(y>.5?.45:1)}for(let r=0;r<6;r++){const o=loose.slice();for(let w=0;w<m;w++){if(fast[w])continue;let s=0,c=0;for(let k=at[w];k<at[w+1];k++){s+=o[nb[k]];c++}if(c)loose[w]=.5*o[w]+.5*s/c}}
+export const man={...G,I,weld:W,loose:Float32Array.from({length:n},(_,i)=>loose[W[i]]),sd:Float32Array.from({length:n},(_,i)=>sd[W[i]])};
+console.log('man',I.length/3,'of',G.I.length/3,'triangles');
