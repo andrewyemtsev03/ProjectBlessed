@@ -12,6 +12,9 @@ export const GAITS={stalk:{walk:'walk',run:'run',pace:PACE},trudge:{walk:'walk_t
 const FLESH=[['Hips','Spine2',.150,.155],['LeftUpLeg','LeftArm',.115,.085],['RightUpLeg','RightArm',.115,.085],['LeftUpLeg','LeftLeg',.125,.088],['RightUpLeg','RightLeg',.125,.088],['LeftLeg','LeftFoot',.092,.075],['RightLeg','RightFoot',.092,.075],['LeftFoot','LeftToeBase',.070,.055],['RightFoot','RightToeBase',.070,.055],['LeftArm','LeftForeArm',.070,.056],['RightArm','RightForeArm',.070,.056]];
 const TC=4,TR=8;// the tabard: points across and down
 const SINK=.022;// how deep his boots stand in the snow
+// where he meets the ground: which part of him, how wide the hollow, how much snow it throws up
+const MARKS={body_down:['Spine2',.34,4],knee_down:['RightLeg',.13,2],hand_down:['LeftHand',.09,1],lift_off:['Hips',.20,2],skids:['LeftToeBase',.12,2]};
+const CLEAR=1.22;// how high his hips hang at least while he is carried
 const UP=V(0,1,0),A=V(),B=V(),C=V(),E=V(),F=V(),q0=Qn(),q1=Qn(),q2=Qn(),m0=M4();
 
 // ---- the meshes are bent here, once a frame, by the graphics card itself (transform feedback): place, normal and where every point was a frame ago
@@ -47,7 +50,7 @@ export class Hero{
   const own=new Map();this.J=sk.bones.map(b=>{const n=new THREE.Object3D();n.name=b.name;n.position.copy(b.position);n.quaternion.copy(b.quaternion);n.matrixAutoUpdate=true;own.set(b,n);return n});sk.bones.forEach((b,i)=>own.get(b.parent)?.add(this.J[i]));this.root.add(this.J[0]);this.b=Object.fromEntries(this.J.map((n,i)=>(n.userData.i=i,[n.name,n])));this.bind=Object.fromEntries(['Spine2','Hips'].map(n=>[n,this.inv[this.b[n].userData.i]]));
   this.capeJ=this.J.filter(n=>n.name.startsWith('cape_')).map(n=>{const [,c,r]=n.name.split('_').map(Number);n.removeFromParent();return[n.userData.i,c*2,r*2]});this.cloth(parts,data);
   this.film=Object.fromEntries(g.animations.map(a=>{const only=data.clips[a.name].only,T=a.tracks.filter(t=>!t.name.startsWith('cape_')).map(t=>{const [n,k]=t.name.split('.');return{b:this.b[n],n,rot:k==='quaternion',v:t.values}}).filter(t=>!only||only.includes(t.n)),F=a.tracks[0].times.length;return[a.name,{T,F,len:a.duration,only}]}));
-  this.clips=Object.keys(this.film);this.sockets=Object.fromEntries(['hand_r','hand_l','belt_lantern','sword_tip','sword_base'].map(n=>[n,this.b[n]]));this.heard=new Set();this.sweep=[];this.drive=null;this.torchHeld=true;this.held=1;this.out=null;
+  this.clips=Object.keys(this.film);this.sockets=Object.fromEntries(['hand_r','hand_l','belt_lantern','sword_tip','sword_base'].map(n=>[n,this.b[n]]));this.sockets.grip=(()=>{/* the middle of his chest and belly, where a fist closes round him: +Y to his head, +Z to his front */const n=new THREE.Object3D();n.name='grip';m0.copy(this.inv[this.b.Spine1.userData.i]).multiply(M4().makeTranslation(0,1.24,.045)).decompose(n.position,n.quaternion,A);this.b.Spine1.add(n);return n})();this.carry=null;this.hang=V();this.hangK=0;this.drawn=V();this.heard=new Set();this.sweep=[];this.drive=null;this.torchHeld=true;this.held=1;this.out=null;
   this.moved=[...new Set(Object.values(this.film).flatMap(c=>c.T.map(t=>t.b)))].map(b=>({b,q:Qn(),p:b.name==='hand_r'?b.position.clone():null}));this.slot=new Map(this.moved.map(m=>[m.b,m]));this.hip=V();
   // meshes
   this.bend=new Bend(r,parts,this.J.length+TC*TR,this.sheet);let at=0;const wv=weave&&{map:weave.normal,strength:.55};
@@ -75,14 +78,14 @@ export class Hero{
  // what he looks like now, to blend out of: joints as set, before feet and arms are corrected
  keep(){return{q:this.moved.map(m=>m.q.clone()),p:this.moved.map(m=>m.p?.clone()),h:this.hip.clone()}}
  blend(from,k){if(k>=1)return;this.moved.forEach((m,i)=>{m.q.copy(q0.copy(from.q[i]).slerp(m.q,k));if(m.p)m.p.lerp(from.p[i],1-k);});this.hip.lerp(from.h,1-k);}
- play(name,o={}){const c=this.film[name],d=this.data.clips[name];if(!c)throw Error('hero: no clip '+name+', he has '+this.clips.join(', '));const speed=o.speed??1,fade=o.fade??(name==='roll'?.05:d.timing&&name!=='hit'?.07:.1);
-  if(this.act)this.tell('end',{clip:this.act.name});const was=this.act&&!this.act.only;this.act={name,t:0,first:true,speed,fade,only:!!c.only,loop:o.loop??(d.loop&&!c.only),hold:name==='death',at:o.at,from:this.keep(),age:0,torch:d.torch,calm:was||this.out?this.calm:1};this.out=null;return c.len/speed;}
+ play(name,o={}){const c=this.film[name],d=this.data.clips[name];if(!c)throw Error('hero: no clip '+name+', he has '+this.clips.join(', '));const speed=o.speed??1,fade=o.fade??d.fade??(name==='roll'?.05:d.timing&&name!=='hit'?.07:.1);
+  if(this.act)this.tell('end',{clip:this.act.name});const was=this.act&&!this.act.only;this.act={name,t:0,first:true,speed,fade,only:!!c.only,loop:o.loop??(d.loop&&!c.only),hold:name==='death',then:o.then===undefined?d.next:o.then,at:o.at,from:this.keep(),age:0,torch:d.torch,up:was&&d.fade?this.torchUp:1,calm:was||this.out?this.calm:1};this.out=null;return c.len/speed;}
  stop(fade=.16){const a=this.act;if(!a)return;this.act=null;this.out={from:this.keep(),age:0,fade:Math.max(fade,1e-3),calm:a.only?1:this.calm,torch:this.torchUp};if(!a.only)for(const f of this.feet)f.fresh=true;this.tell('end',{clip:a.name});}
  get playing(){const a=this.act;return a&&{name:a.name,time:a.t,seconds:this.film[a.name].len}}
  onEvent(fn){this.heard.add(fn);return()=>this.heard.delete(fn)}
  tell(name,o){for(const f of [...this.heard])f(name,o)}
  // the moments a move passes between two times
- passed(a,t0,t1,world,run){const c=this.film[a.name],tell=t=>{for(const e of this.data.clips[a.name].events)if((e.t>t[0]||(t[2]&&e.t===t[0]))&&e.t<=t[1]){const o={clip:a.name,time:e.t};if(e.side){const f=this.feet[e.side==='right'?1:0],p=o.p=V().setFromMatrixPosition(f.toe.matrixWorld);o.side=e.side;p.y=world.ground(p.x,p.z)??this.y??0;this.onStep?.(p.x,p.y,p.z,true);world.trail?.foot(p.x,p.z,this.yaw+.1*f.s,.95,f.s);world.weather?.kick?.(p.x,p.y+.03,p.z);}else if(e.name==='strike_hits')o.p=V().setFromMatrixPosition(this.b.sword_tip.matrixWorld);this.tell(e.name,o);if(this.act!==a)return;}};
+ passed(a,t0,t1,world,run){const c=this.film[a.name],tell=t=>{for(const e of this.data.clips[a.name].events)if((e.t>t[0]||(t[2]&&e.t===t[0]))&&e.t<=t[1]){const o={clip:a.name,time:e.t};if(e.side){const f=this.feet[e.side==='right'?1:0],p=o.p=V().setFromMatrixPosition(f.toe.matrixWorld);o.side=e.side;p.y=world.ground(p.x,p.z)??this.y??0;this.onStep?.(p.x,p.y,p.z,true);world.trail?.foot(p.x,p.z,this.yaw+.1*f.s,.95,f.s);world.weather?.kick?.(p.x,p.y+.03,p.z);}else if(MARKS[e.name]&&this.data.clips[a.name].fade){const [n,r,k]=MARKS[e.name],p=o.p=V().setFromMatrixPosition(this.b[n].matrixWorld);p.y=world.ground(p.x,p.z)??this.y??0;world.trail?.press(p.x,p.z,r,.9);for(let i=0;i<k;i++)world.weather?.kick?.(p.x+(i-(k-1)/2)*.22,p.y+.04,p.z+(i%2-.5)*.24);}else if(e.name==='strike_hits')o.p=V().setFromMatrixPosition(this.b.sword_tip.matrixWorld);this.tell(e.name,o);if(this.act!==a)return;}};
   if(a.loop&&t1>=c.len){tell([t0,1/0,a.first]);if(this.act===a)tell([0,t1%c.len,true]);}else tell([t0,t1>=c.len?1/0:t1,a.first]);a.first=false;}
  // turns bone b so that the line from it to its child points along d (world), as far as k says
  aim(b,child,d,k){A.setFromMatrixPosition(b.matrixWorld);B.setFromMatrixPosition(child.matrixWorld).sub(A).normalize();q0.setFromUnitVectors(B,d);if(k<1)q0.slerp(q1.identity(),1-k);this.rot(b,q0);}
@@ -111,12 +114,17 @@ export class Hero{
     const base=this.keep(),fast=c.len>0&&this.data.clips[a.name].events.some(e=>e.name==='strike_hits')&&a.t<c.len&&a.age-dt>=a.fade?Math.min(8,Math.max(1,Math.ceil(dt*a.speed/.003))):1,yaw=this.yaw,p1=V().copy(this.p);
     for(let i=1;i<=fast;i++){const u=i/fast,q=t0+(a.t-t0)*u,w=a.at!==undefined?1:ss(0,a.fade,a.age-dt*(1-u));this.moved.forEach((m,n)=>{m.q.copy(base.q[n]);m.p?.copy(base.p[n])});this.hip.copy(base.h);this.pose(a.name,a.loop?q%c.len:Math.min(q,c.len),1);this.blend(a.from,w);
      if(fast>1&&i<fast){this.set();this.yaw=y0+turn(yaw-y0)*u;this.p.lerpVectors(x0,p1,u);this.place();this.mark(q);this.p.copy(p1);this.yaw=yaw;}}
-    calm=a.calm*(1-k);torch=a.torch+(1-a.torch)*(1-k);}
+    const up=this.data.clips[a.name].raise,h=up?ss(...up,a.t):a.torch;calm=a.calm*(1-k);torch=h+(a.up-h)*(1-k);}
    if(a.loop&&a.t>=c.len)a.wrap=true;}
   this.calm=calm;this.torchUp=torch;this.held+=((this.torchHeld?1:0)-this.held)*(1-Math.exp(-dt*10));if(this.torchModel)this.torchModel.visible=this.torchHeld;
-  this.set();this.place();if(!jump||!a)this.walk(dt,world,want,go,mix,calm,run,[ix,iz]);this.arm(t,torch*this.held,calm);this.blade(dt,t,calm,world);this.root.updateMatrixWorld(true);this.mark(a?a.t:0);
-  if(ran){const [a,t0,t1,over]=ran;this.passed(a,t0,t1,world);const len=this.film[a.name].len;if(this.act===a){if(a.loop)a.t%=len;else if(over&&!a.hold)this.stop(a.name==='roll'?.13:.22);else if(over&&!a.done){a.done=true;this.tell('end',{clip:a.name});}}}
-  this.air(dt,jump,world);if(jump)this.bend.fresh=true;this.skin(t);}
+  this.set();this.place();if(!jump||!a)this.walk(dt,world,want,go,mix,calm,run,[ix,iz]);this.hangs(dt);this.arm(t,torch*this.held,calm);this.blade(dt,t,calm,world);this.root.updateMatrixWorld(true);this.mark(a?a.t:0);
+  if(ran){const [a,t0,t1,over]=ran;this.passed(a,t0,t1,world);const len=this.film[a.name].len;if(this.act===a){if(a.loop)a.t%=len;else if(over&&!a.hold){const n=a.then;if(n)this.play(...[].concat(n));else this.stop(a.name==='roll'?.13:.22);}else if(over&&!a.done){a.done=true;this.tell('end',{clip:a.name});}}}
+  if(ran&&mv>0)this.plough(ran[0],mv,world);this.air(dt,jump,world);if(jump)this.bend.fresh=true;this.skin(t);}
+ // held: his grip goes to where the holder has him, only his hips are moved for it, p stays the game's. Let go, what is left of the way dies out in his flight
+ hangs(dt){const c=this.carry,H=this.b.Hips;if(c){this.hangK=Math.min(1,this.hangK+dt/.09);A.setFromMatrixPosition(c.matrixWorld);B.setFromMatrixPosition(this.sockets.grip.matrixWorld);A.sub(B).applyAxisAngle(UP,-this.yaw);/* a low holder has him further down his body: his boots stay clear of the ground */A.y=Math.max(A.y,CLEAR-H.position.y);if(Number.isFinite(A.x+A.y+A.z)&&A.length()<4)this.hang.copy(A).multiplyScalar(ss(0,1,this.hangK));}else if(this.hangK){this.hangK=Math.max(0,this.hangK-dt/.45);this.hang.multiplyScalar(Math.exp(-dt*9));if(!this.hangK)this.hang.set(0,0,0);}
+  if(this.hang.lengthSq()>1e-8){H.position.add(this.hang);H.updateWorldMatrix(false,true);}}
+ // what drags over the snow leaves a furrow: his back while he slides, boots and the point of the sword while he is pulled
+ plough(a,mv,world){const T=world.trail;if(!T||!this.data.clips[a.name].travel||this.hang.y>.1)return;this.dug=(this.dug||0)+mv;if(this.dug<.11)return;this.dug=0;const at=(n,r,d)=>{A.setFromMatrixPosition(this.b[n].matrixWorld);if(A.y-(world.ground(A.x,A.z)??this.y??0)<r+.10)T.press(A.x,A.z,r,d)};if(a.name==='land_hard'){at('Hips',.25,.8);at('Spine2',.24,.7);at('LeftFoot',.09,.6);at('RightFoot',.09,.6);}else if(a.name==='pulled'){at('LeftToeBase',.10,.9);at('RightToeBase',.10,.9);at('sword_tip',.045,.8);}}
  // his cloth: the cape, a sheet for the tabard laid into the sculpted one, and three loose edges
  cloth(parts,data){this.cape=new Cloth({...data.cape,pin:1,soft:4,its:3});const at=[],X0=-.078,X1=.100,Y0=.985,Y1=.395;let n=0;for(const p of parts){const P=p.geometry.attributes.position,U=p.geometry.attributes.uv1;for(let i=0;i<P.count;i++)if(U&&Math.floor(U.getX(i)+.001)===4)at.push([n+i,P.getX(i),P.getY(i),P.getZ(i)]);n+=P.count;}
   const rest=[];for(let r=0;r<TR;r++)for(let c=0;c<TC;c++){const x=X0+(X1-X0)*c/(TC-1),y=Y0+(Y1-Y0)*r/(TR-1);let z=0,s=0;for(const [,a,b,d] of at){const w=Math.exp(-((a-x)**2+(b-y)**2)/.0018)+1e-9;z+=d*w;s+=w;}rest.push(x,y,s?z/s:.16);}
@@ -183,6 +191,11 @@ export {Hero as Subject};
 //   sockets                            hand_r, hand_l, belt_lantern, sword_tip, sword_base (Object3D, up to date after step)
 //   sweep                              where the blade went since the last step: [{t,base,tip},...], a few points per frame while a move plays, for trails and for hits between two frames
 //   drive                              null: he goes where step's ix,iz say. {x,z,yaw}: metres per second and the way he faces, for lunges, rolls and knocks; walls still stop him
+//   seized, held, thrown, land_hard, rise, knocked_flying, pulled, crushed   something stronger has him. They follow each other by themselves: seized > held (goes on until something else is played), thrown and knocked_flying > land_hard > rise > standing.
+//                                      play(name,{then:null}) or {then:'held'} or {then:['land_hard',{speed:1.3}]} to have it otherwise. Their height is in the clip (he rises, flies, falls); the way over the ground is the game's (drive), clips[name].travel says how far fits
+//                                      thrown, knocked_flying, land_hard: he flies backwards, so face him against the way he goes: yaw=atan2(-x,-z). pulled: he slides forwards, yaw=atan2(x,z). pulled and held repeat until something else is played or stop()
+//                                      events: 'gripped', 'lift_off', 'released', 'struck', 'body_down' (twice), 'slides', 'stops', 'hand_down', 'skids', 'crushes', 'knee_down'
+//   sockets.grip                       the middle of his trunk. carry=Object3D: from now on his grip hangs at that object's place (brought up to date before step); carry=null lets go. Held low, he hangs a little higher than the object, so that his boots are clear of the ground. p stays the game's: keep it under him
 //   gait                               'stalk', 'trudge' or 'old': how he walks and runs; GAITS has the pace of each
 //   put(x,z,yaw)                       sets him down somewhere else. torchHeld=false takes the torch away: then his left hand goes to the sword in the two-handed moves
 // A game that stops time for a blow gives step a smaller dt.
