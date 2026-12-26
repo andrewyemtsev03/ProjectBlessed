@@ -3,7 +3,7 @@
 The painted game's enemy (`feature/enemies-polish`, `game/js/door.js`) as a finished character for the browser version. His design, moves and timings are the owner's; the model, the surfaces, the light and the way weight carries through him are new.
 
 - `game/vista/js/lastdoor.js`: him. How to use him, every state, every number and every event stand at the top of the file.
-- `game/vista/js/lastdoor-light.js`: what his light does in the air, drawn for the WebGL Vista from his plain data alone: the beam, the scar it leaves, sparks, dust, the ring of a stamp. Another renderer draws its own from the same data.
+- `game/vista/js/lastdoor-light.js`: what his light does in the air, drawn for the WebGL Vista from his plain data alone: the beam, the scar it leaves, the burning seam and the blade of light it lays on the ground while he is shut (`d.spill`), sparks, dust, the ring of a stamp. Another renderer draws its own from the same data.
 - `game/vista/lastdoor.html`: look at him in the shrine. Keys and buttons play every state, "hunt me" lets him loose. `js/lastdoor-stage.js` is only for this page.
 - `game/vista/assets/door/`: the model and its credits.
 
@@ -22,4 +22,4 @@ Things to know:
 - **Ash and glow need no shader.** The alpha of every base colour picture says when that spot turns to ash: raise the alpha cutoff from 0 to 1 and he is gone. It is not foliage. Glow is the emissive picture times the emissive colour, set every frame.
 - **Some meshes stand in no scene** of the file: the coarse bodies for shadows. `lastdoor.js` fetches them by name.
 - Arms and legs are bent on the processor, because the Vista needs to know where every point was a frame ago. Everything together costs about 0.75 ms.
-- He falls backward when he dies and needs about 3.5 m of free ground behind him. `play('die', {back: false})` lets him fall on his face.
+- He falls backward when he dies and needs about 3.5 m of free ground behind him. `play('die', {back: false})` lets him fall on his face; the ground presses his leaves shut.

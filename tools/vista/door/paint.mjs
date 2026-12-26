@@ -31,6 +31,8 @@ async function sheet(g,n,draw){const {P,U,N,A,I}=g,cnt=P.length/3,S0=g.S,X0=g.X,
 const ashOf=(x,y,z,p40)=>cl(.03+.97*ss(.26,.74,n3(x*4,y*4,z*4)*.55+n3(x*11,y*11,z*11)*.3+p40*.15));
 
 /* ---- oak, shingles, gilding, painted glass and the cracks ---- */
+// how high a leaf stands at x from its hinge, measured from the leaf's own middle
+const TOPS=[1.10,1.155,1.21,1.25,1.285,1.31,1.33,1.342],topOf=a=>{const s=(a<0?0:a)/.1,i=Math.min(6,s|0);return mix(TOPS[i],TOPS[i+1],cl(s-i))};
 export const gate=(g,n)=>sheet(g,n,T=>{const {x,y,z,lin,sky,L}=T,back=ss(-.05,-.45,T.nz)*(L?0:1),r=lin[0],gr=lin[1],b=lin[2],l=r*.35+gr*.5+b*.15;
  const p2=n3(x*2.1+5,y*2.1,z*2.1),p7=n3(x*7.3,y*7.3,z*7.3+3),p22=n3(x*22,y*22,z*22),p60=n3(x*60,y*60,z*60),p240=n3(x*240,y*240,z*240),fib=n3(x*120,y*7,z*120),fin=n3(x*430,y*24,z*430);
  // gold in the old picture: gilding on the leaves, but everywhere else, and beside the seam, only painted light
@@ -44,6 +46,11 @@ export const gate=(g,n)=>sheet(g,n,T=>{const {x,y,z,lin,sky,L}=T,back=ss(-.05,-.
  // gilding on iron, rubbed through
  if(gilt>.01){const rub=ss(.52,.70,p60*.55+p22*.45+T.relief*-1.5),v=.45+1.0*ss(.04,.42,r),gold=[.78*v,.46*v,.165*v];for(let c=0;c<3;c++)gold[c]=mix(gold[c],[.055,.045,.038][c],rub*.8);for(let c=0;c<3;c++)q[c]=mix(q[c],gold[c],gilt);ro=mix(ro,mix(.33+.20*p240,.74,rub),gilt);me=gilt*mix(1,.55,rub);h+=gilt*(.0022+(p60-.5)*.0011+(p240-.5)*.0003)}
  let e=[0,0,0];const add=(c,k)=>{for(let i=0;i<3;i++)e[i]+=c[i]*k};
+ // what is seen of him from above, from where he is played: iron and rubbed gold along the top of each leaf, the ledge over them and the rim of his hood
+ const crown=L?0:ss(.10,.45,T.ny)*ss(1.65,1.90,y)*ss(-.62,-.30,z),rail=L?ss(.062,.050,topOf(L<0?x+.717:.805-x)+.79-y)*(1-back):Math.max(ss(1.98,2.04,y)*ss(2.26,2.22,y)*ss(.30,.36,z)*ss(-.2,.2,T.ny),ss(.02,.09,z)*ss(1.86,1.96,y)*ss(.25,.18,z)*ss(.35,.6,Math.hypot(T.nx,T.ny)));
+ if(rail>.01){const rub=ss(.50,.74,p60*.5+p22*.5),v=.62+.55*fin,gold=[.74*v,.44*v,.155*v];for(let c=0;c<3;c++)q[c]=mix(q[c],mix(gold[c],[.10,.080,.066][c],rub*.85),rail);ro=mix(ro,mix(.36+.2*p240,.68,rub),rail);me=mix(me,mix(1,.7,rub),rail);h+=rail*(.004+(p60-.5)*.0012-(p22-.5)*.002);if(L)add([1,.42,.08],ss(.45,.95,T.ny)*rail*ss(.40,.62,p22*.6+p60*.4)*.55)}
+ // the fire has got into the hood as well: hot at the front rim and over the seam, dead at the back
+ if(crown>.01){const f=cl(ss(-.62,.22,z)*(1-.55*ss(.15,1.2,Math.abs(x-.04)))),jx=(p7-.5)*.5+(p22-.5)*.20+(p60-.5)*.06,[a1,a2]=cell(x*4.2+jx,z*3.4+jx*.8,15),w=a2-a1,m=ss(.86,.40,n3(x*2.4+7,y*2,z*2.4)+(1-f)*.62)*(1-rail*.8),ln=ss(.058*f+.008,0,w)*m*crown,ha=ss(.36,0,w)*m*crown*f,[f1,f2]=cell(x*12+jx*2.5,z*10+jx*2,16),fine=ss(.055*f+.008,0,f2-f1)*ss(.45,.95,f+(p7-.5)*.5)*m*crown;add(hot(cl(ln*.95+fine*.35)),1);add([1,.24,.03],ha*ha*.12);h-=ln*.0045+fine*.0016;for(let c=0;c<3;c++)q[c]*=1-.5*cl(ln+fine)}
  // his fire has found every crack: a net of them, dense and bright at the seam, dying away toward the hinges
  if(L){const pr=cl(1-seam/.66),jx=(n3(x*6,y*6,z*6)-.5)*.9+(p22-.5)*.24+(p60-.5)*.07,[a1,a2]=cell(x*4.6+jx,y*2.9+jx*.8,5),w=a2-a1,m=ss(.80,.42,n3(x*2.6+(L<0?11.3:4),y*2.6,z*2.6)+(1-pr)*.42),ln=ss(.050*pr+.013,.0,w)*m,ha=ss(.34,0,w)*m*pr,[f1,f2]=cell(x*13+jx*2.5,y*8+jx*2,6),fine=ss(.055*pr+.01,0,f2-f1)*ss(.30,.85,pr+(p7-.5)*.5)*m,free=1-gilt*.9;
   const side=ss(.55,.85,Math.abs(T.nx))*ss(.12,.07,seam),edge=ss(.055,.004,seam+(p22-.5)*.030+(p60-.5)*.012)*(1-side),brk=.35+.65*ss(.35,.62,p60*.6+p22*.4);add([1,.20,.016],side*ss(.50,.80,p60*.55+p240*.25+p22*.2)*.30);add(hot(cl(ln*.95+fine*.42)*(1-side)),free);add([1,.26,.035],ha*ha*.10*free);add([1,.60,.20],edge*edge*.85*brk);const char=cl(ha*.55+ss(.20,.02,seam+(p22-.5)*.08)*.8+ln*.6)*free;for(let c=0;c<3;c++)q[c]*=1-.80*char;ro=mix(ro,.88,char);h-=(ln*.0045+fine*.0018)*free;
