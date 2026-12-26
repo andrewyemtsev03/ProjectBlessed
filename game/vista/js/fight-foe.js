@@ -46,7 +46,7 @@ export class Foe{
  clear(){}
  // every frame, after rings, marks and blade
  show(raw,dt){void raw;void dt}
- // where the camera leans to, seen from the hero (t, a vector of the renderer's). Gives back how far it may go, how quickly, and by how many degrees it opens (0)
+ // where the camera leans to, seen from the hero (t, a vector of the renderer's). Gives back how far it may go, how quickly, by how many degrees it opens (0), and how quickly it opens (2). fx.frameBoth(t,e) finds lean and degrees for an enemy who goes far
  gaze(t,d){const e=this.f,p=this.pos;if(this.shown()&&!this.F.fallen&&!e.dead){const k=Math.min(.34,1.6/Math.max(d,.1))*ss(13,7,d);t.set((e.x-p.x)*k,.12,(e.z-p.z)*k)}return[1.9,1.9]}
  // upright cylinders that can hide the hero, {x,y,z,r,h}, and whether they still do
  bulk(){const f=this.f,b=this.body,h=(b.height||2)*.8;return{parts:[{x:f.x,y:f.y,z:f.z,r:(b.radius||.5),h}],alive:this.solid()}}

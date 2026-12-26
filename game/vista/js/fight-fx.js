@@ -4,7 +4,7 @@
 //  grains  one pool of clouds, snow grains and sparks, simulated here, lit by the lamps and by the ring
 // Rhea's modules are used as they are; everything is done through what they expose (weather.scene, world.flame, lamps, Hanging, Swing, Torch, Trail).
 import * as THREE from 'three';
-import {HEAD,FRAME,LIGHTS} from './glsl.js';import {Pass,frame,lights} from './pipeline.js';import {Look,LOOK} from './fight-look.js';
+import {HEAD,FRAME,LIGHTS} from './glsl.js';import {Pass,frame,lights} from './pipeline.js';import {Look,LOOK,both} from './fight-look.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},pn=()=>R()*2-1;
 const NR=4,GOLD=[1,.50,.145];
 const U={uRing:{value:Array.from({length:NR},()=>new THREE.Vector4(0,-90,0,0))},uRingK:{value:Array.from({length:NR},()=>new THREE.Vector4())},uTell:{value:new THREE.Vector4(0,-90,0,1)},uTellP:{value:new THREE.Vector4()},uStun:{value:new THREE.Vector4()},uGold:{value:new THREE.Vector3(...GOLD)}};
@@ -120,10 +120,12 @@ export class FX{
  foot(d,face){const x=d.x,z=d.z,y=this.y(x,z,d.y||0);for(let i=0;i<5;i++)this.g.puff(x+pn()*.15,y+.06,z+pn()*.15,pn()*1.1,.2+R()*.4,pn()*1.1,.5+R()*.5,.10+R()*.12,.30);for(let i=0;i<10;i++)this.g.bit(x+pn()*.15,y+.04,z+pn()*.15,pn()*1.5,.5+R()*1.3,pn()*1.5,.35+R()*.4,.004);this.world.trail?.press(x,z,.21*this.stage.size,.75);const D=Math.hypot(x-this.f.pos.x,z-this.f.pos.z);this.cam.shake=Math.max(this.cam.shake,.10*cl(1-D/7));void face}
 
  /* ---- camera ---- */
+ // both of them in the picture. t gets the lean; e: where he is or will be in a moment, {x,y,z,r,h}. Gives back the degrees it has to open
+ frameBoth(t,e,least){const r=this.f.rig,g=r.g,q=both(this.f.pos,e,{yaw:g.yaw,pitch:g.pitch+(r.gd-g.dist)*.3,dist:r.gd,fov:g.fov,aspect:r.cam.aspect,lift:g.lift},least);t.set(q.x,t.y,q.z);return q.wide}
  jolt(x,z,k){this.cam.v.x+=x*k*.055;this.cam.v.z+=z*k*.055}
  camera(dt){const c=this.cam,rig=this.f.rig;if(rig.mode!=='game'||this.still)return;const h=Math.min(dt,.033);for(let i=0;i<2;i++){c.v.addScaledVector(c.k,-420*h/2).multiplyScalar(Math.exp(-13*h/2));c.k.addScaledVector(c.v,h/2*12);c.fv+=(-c.fov*300-c.fv*20)*h/2;c.fov+=c.fv*h/2}c.shake*=Math.exp(-dt*5.2);
-  const e=this.f.f,p=this.f.pos,d=Math.hypot(e.x-p.x,e.z-p.z),t=V(),[far,quick,wide=0]=this.f.him.gaze(t,d),l=t.length();if(l>far)t.multiplyScalar(far/l);if(rig.cut)c.off.set(0,0,0);c.off.lerp(t,1-Math.exp(-dt*quick));
-  const T=rig.time*31,s=c.shake*c.shake,q=(a,b)=>Math.sin(T*a+b)*.6+Math.sin(T*a*1.73+b*2.1)*.4,C=rig.cam;C.position.add(c.off).add(c.k);C.position.x+=q(1,1)*.07*s;C.position.y+=q(1.1,4)*.06*s;C.rotation.z+=q(.9,7)*.012*s;C.rotation.x+=q(1.2,2)*.006*s;if(wide||c.wide){c.wide=rig.cut?wide:(c.wide||0)+(wide-(c.wide||0))*(1-Math.exp(-dt*2));if(!wide&&c.wide<.01)c.wide=0}if(Math.abs(c.fov)>.005||c.wide){C.fov+=c.fov+(c.wide||0);C.updateProjectionMatrix()}
+  const e=this.f.f,p=this.f.pos,d=Math.hypot(e.x-p.x,e.z-p.z),t=V(),[far,quick,wide=0,opens=2]=this.f.him.gaze(t,d),l=t.length();if(l>far)t.multiplyScalar(far/l);if(rig.cut)c.off.set(0,0,0);c.off.lerp(t,1-Math.exp(-dt*quick));
+  const T=rig.time*31,s=c.shake*c.shake,q=(a,b)=>Math.sin(T*a+b)*.6+Math.sin(T*a*1.73+b*2.1)*.4,C=rig.cam;C.position.add(c.off).add(c.k);C.position.x+=q(1,1)*.07*s;C.position.y+=q(1.1,4)*.06*s;C.rotation.z+=q(.9,7)*.012*s;C.rotation.x+=q(1.2,2)*.006*s;if(wide||c.wide){c.wide=rig.cut?wide:(c.wide||0)+(wide-(c.wide||0))*(1-Math.exp(-dt*opens));if(!wide&&c.wide<.01)c.wide=0}if(Math.abs(c.fov)>.005||c.wide){C.fov+=c.fov+(c.wide||0);C.updateProjectionMatrix()}
   // the camera climbs until it sees the hero over whatever stands there; props he is still behind open around him
   const k=this.look,y=p.y;C.updateMatrixWorld();k.see(dt,{x:p.x,y,z:p.z},this.f.him.bulk(),{yaw:rig.g.yaw*Math.PI/180});rig.g.pitch=k.pitch;
   const lay=this.f.fallen?.45:1,a=V(p.x,y+.1,p.z).project(C),b=V(p.x,y+1.72*lay,p.z).project(C),D=V(p.x,y+1,p.z).applyMatrix4(C.matrixWorldInverse);SEE.uSeeA.value.set(a.x*.5+.5,a.y*.5+.5,C.aspect,-D.z);SEE.uSeeB.value.set(b.x*.5+.5,b.y*.5+.5,LOOK.cut.width/(2*-D.z*Math.tan(C.fov*Math.PI/360)),0);SEE.uSeeF.value=k.flame;SEE.props.value=k.cut;SEE.foe.value=k.foe}
