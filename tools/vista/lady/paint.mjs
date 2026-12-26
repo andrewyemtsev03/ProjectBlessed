@@ -1,4 +1,4 @@
-// The surfaces. The window of her skirt comes from the painted game's own picture, unrolled (unroll.mjs) and mended in two places (window/a.png, b.png): here it is parted into lead and gold, glass, and the cracks to come.
+// The surfaces. The window of her skirt comes from the painted game's own picture, unrolled (unroll.mjs) and mended in two places (window/a.webp, b.webp): here it is parted into lead and gold, glass, and the cracks to come.
 // Armour, the head and the cape are worked out in numbers, on the painted game's drawing of them.
 import sharp from 'sharp';import {colour,RAW} from './source.mjs';import {unroll} from './unroll.mjs';import {dressed,ss,cl,mix} from './shape.mjs';import fs from 'node:fs';
 const T=new Float32Array(65536);{let s=9;for(let i=0;i<65536;i++){s=Math.imul(s^s>>>15,2246822519)+i|0;s=Math.imul(s^s>>>13,3266489917);T[i]=((s^s>>>16)>>>0)/4294967296}}
@@ -14,7 +14,7 @@ const relief=(H,W,h,ppu,ppv,wrap)=>{const o=new Uint8Array(W*h*3);for(let y=0;y<
 // ---- the window. One metre is about 305 points of the small picture across (at the middle of the skirt) and 332 up
 export async function pane(){const W=3072,H=1280,N=W*H,{R,C}=await unroll(W,H),o=Buffer.alloc(N*3);for(let i=0;i<N;i++)for(let c=0;c<3;c++)o[i*3+c]=cl(C[i*4+c])*255;
  const patch=async(f,w,q,x,y)=>{const a=await sharp(new URL('window/'+f,import.meta.url).pathname.slice(1)).resize(w,q,{fit:'fill'}).removeAlpha().raw().toBuffer(),e=24,A=Buffer.alloc(w*q*4);for(let j=0;j<q;j++)for(let i=0;i<w;i++){const k=j*w+i;let m=Math.min(i,w-1-i,q-1-j,y?j:99)/e;A[k*4]=a[k*3];A[k*4+1]=a[k*3+1];A[k*4+2]=a[k*3+2];A[k*4+3]=255*ss(0,1,m)}return{input:A,raw:{width:w,height:q,channels:4},left:x,top:y}};
- let p=await sharp(o,{raw:{width:W,height:H,channels:3}}).composite([await patch('a.png',1240,827,763,0),await patch('b.png',460,307,1060,790)]).removeAlpha().raw().toBuffer();
+ let p=await sharp(o,{raw:{width:W,height:H,channels:3}}).composite([await patch('a.webp',1240,827,763,0),await patch('b.webp',460,307,1060,790)]).removeAlpha().raw().toBuffer();
  // what is still torn, from places like it: [x,y,w,h, from x, from y, mirrored]
  const src=Buffer.from(p),cp=(x,y,w,q,sx,sy,m)=>{for(let j=0;j<q;j++)for(let i=0;i<w;i++){const k=ss(0,8,Math.min(i,w-1-i,j,q-1-j)),a=((y+j)*W+(x+i)%W)*3,b=((sy+j)*W+(sx+(m?w-1-i:i))%W)*3;for(let c=0;c<3;c++)p[a+c]=mix(p[a+c],src[b+c],k)}};
  cp(1478,430,120,66,938,451);return{p,R,W,H}}
@@ -64,7 +64,7 @@ export async function armour(W=4096){const N=W*W,{body:b,head:hd}=dressed(),sp=a
    em[2]=.75*ss(.25,.02,Math.hypot((x-.509)*.8,(y-3.455)*1.5))+.75*ss(.25,.02,Math.hypot((x-.894)*.8,(y-3.468)*1.6))+.5*ss(.11,.03,Math.hypot((x-.735)*.7,(y-3.182)*2.2));{const w=em[2]*ss(1.05,1.2,z)*.7*(1-flake);em=[t+w*.9*(1-t),t*.60+w*.26*(1-t),t*.18+w*.045*(1-t)]}}
   else{const r=at(C0,4,0,u,v)/255,g=at(C0,4,1,u,v)/255,b=at(C0,4,2,u,v)/255,a=at(C0,4,3,u,v)/255,sat=(Math.max(r,g,b)-Math.min(r,g,b))/(Math.max(r,g,b)+.02),hue=g/(r+.01),gold=ss(.46,.56,hue)*ss(.35,.5,sat)*ss(.16,.34,r)*(r>b?1:0),gls=ss(.35,.65,a)*(1-gold)*ss(.10,.2,Math.max(r,g,b)),cav=cl((1-ao)*1.35),run=v3(x*24,y*2.2,z*24);
    // blackened steel, ground bright along every edge and scratch, brown where the rain stands
-   const edge=cl(d1*3+d2*2.2),scr=ss(.90,.97,v3(x*40+y*9,y*11-x*17,z*40))*ss(.4,.7,mid),rust=ss(.55,.80,big*.45+cav*.35+run*.35+mid*.1),st=mix(.045,.21,cl(ss(.42,.85,mid*.6+big*.4)*.45+edge+scr*.6));q=[st,st*1.005,st*1.04].map((c,k)=>mix(c,[.105,.046,.020][k]*mix(.5,1.2,fine),rust*.75));ro=mix(.44,.30,cl(edge*1.5+scr))+.16*(fine-.5)+.34*rust+.10*(1-mid);mt=1-.85*rust;
+   const edge=cl(d1*3+d2*2.2),scr=ss(.90,.97,v3(x*40+y*9,y*11-x*17,z*40))*ss(.4,.7,mid),rust=ss(.55,.80,big*.45+cav*.35+run*.35+mid*.1),bare=cl(edge*1.5+scr*.7+ss(.40,.72,big*.75+fine*.25)*.42-cav*.8),st=mix(mix(.062,.13,ss(.35,.8,mid)),.56,bare);q=[st,st*1.005,st*1.04].map((c,k)=>mix(c,[.105,.046,.020][k]*mix(.5,1.2,fine),rust*.75*(1-bare)));ro=mix(.46,.27,bare)+.16*(fine-.5)+.34*rust+.10*(1-mid);mt=1-.85*rust;
    const worn=cl(.38+(big-.45)*1.0+d1*3+(fine-.5)*.45-cav*.6),gq=[0,1,2].map(k=>mix([.150,.092,.040][k],[.84,.55,.20][k],worn));q=q.map((c,k)=>mix(c,gq[k],gold));ro=mix(ro,mix(.54,.28,worn),gold);mt=mix(mt,1,gold);
    if(gls>0){const s=Math.max(r,g,b)||1,t=[r,g,b].map(c=>Math.pow(lin(c/s),1.2)*.30*mix(.5,1.1,mid));q=q.map((c,k)=>mix(c,t[k],gls));ro=mix(ro,.10,gls);mt=mix(mt,0,gls);const heart=ss(.30,.10,Math.hypot(x-.30,(y-4.62)*1.1))*(z>0?1:0)*ss(.2,.42,r-Math.max(g,b));em=[r/s,g/s,b/s].map(c=>lin(c)*gls*(.16+.84*heart)*(.5+.5*mid))}
    const nk=Math.exp(-(((x-.25)*3.6)**2+((y-5)*3)**2+((z+.05)*3.6)**2)*1.4)*ss(.55,.25,Math.hypot(x-.25,z+.05)*3.2)*ss(.3,.8,up);if(nk>.02){em=em.map((c,k)=>Math.max(c,[1,.45,.12][k]*nk*ss(.3,.7,mid)))}
