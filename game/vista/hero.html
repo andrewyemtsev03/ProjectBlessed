@@ -1,0 +1,7 @@
+<!doctype html>
+<!-- The Vista with the owner's hero in place of the stand-in. It is index.html itself, fetched and started with one more line in the import map: subject.js becomes hero.js.
+     Same options as index.html (?tier= ?view= ?place=shrine). Not needed any more once main.js imports hero.js. -->
+<meta charset="utf-8"><script>
+{const u=new URL('./',location.href),x=new XMLHttpRequest();x.open('GET',new URL('index.html',u),false);x.send();
+ document.open();document.write(x.responseText.replace('"imports":{',`"imports":{"${new URL('js/subject.js',u).href}":"${new URL('js/hero.js',u).href}",`));document.close();}
+</script>

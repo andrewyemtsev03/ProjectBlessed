@@ -1,0 +1,98 @@
+{
+ "parts": {
+  "hero_body": {
+   "vertices": 21875,
+   "triangles": 22803
+  },
+  "hero_sleeves": {
+   "vertices": 3362,
+   "triangles": 6400
+  },
+  "hero_cape": {
+   "vertices": 17718,
+   "triangles": 17050
+  },
+  "hero_sword": {
+   "vertices": 2169,
+   "triangles": 3000
+  },
+  "hero_halo": {
+   "vertices": 3822,
+   "triangles": 6156
+  }
+ },
+ "note": "Written by tools/vista/hero/build.mjs. Metres, he faces +Z.",
+ "height": 1.8,
+ "sockets": {
+  "hand_r": "sword: grip at the origin, blade along +Y",
+  "hand_l": "torch: grip at the origin, shaft along +Y",
+  "belt_lantern": "middle of the lantern on his belt",
+  "halo": "middle of the broken ring behind the hood"
+ },
+ "clips": {
+  "idle": {
+   "seconds": 4,
+   "frames": 121,
+   "loop": true,
+   "lift": -0.003
+  },
+  "walk": {
+   "seconds": 1.033,
+   "frames": 32,
+   "loop": true,
+   "speed": 1.543,
+   "plantedFrames": [
+    "00000000111111111111111100000000",
+    "11111111100000000000000011111111"
+   ],
+   "lift": -0.029
+  },
+  "run": {
+   "seconds": 0.633,
+   "frames": 20,
+   "loop": true,
+   "speed": 5.36,
+   "plantedFrames": [
+    "00000111110000000000",
+    "10000000000000011111"
+   ],
+   "lift": -0.046
+  },
+  "attack": {
+   "seconds": 0.94,
+   "frames": 57,
+   "loop": false,
+   "lift": 0
+  },
+  "attack_back": {
+   "seconds": 0.52,
+   "frames": 32,
+   "loop": false,
+   "lift": -0.019
+  },
+  "combo": {
+   "seconds": 4.5,
+   "frames": 136,
+   "loop": false,
+   "lift": -0.016
+  },
+  "roll": {
+   "seconds": 1.267,
+   "frames": 39,
+   "loop": false,
+   "lift": 0
+  },
+  "hit": {
+   "seconds": 1.2,
+   "frames": 37,
+   "loop": false,
+   "lift": 0.031
+  },
+  "death": {
+   "seconds": 2.9,
+   "frames": 88,
+   "loop": false,
+   "lift": 0
+  }
+ }
+}
