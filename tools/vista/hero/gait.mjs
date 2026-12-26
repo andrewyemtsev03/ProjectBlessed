@@ -1,0 +1,39 @@
+// The ways he moves, made for him: two takes of walk and run. Every number is a choice about how he carries himself; the legs are then solved so that a standing foot goes back exactly as fast as he goes forward.
+//   stalk    quick and low: bent knees, no bob, the chest hangs forward over the lead foot. A hunter closing in
+//   trudge   heavy: he drops onto each step, rocks from side to side and pushes the hood into the storm
+// phase 0: the left foot lands, .5: the right one. Metres, seconds, degrees. He faces +Z, his left is +X.
+const D=Math.PI/180,TAU=Math.PI*2;
+export const TAKES={
+ walk:{v:2.7,T:.72,on:.50,lead:.47,drop:.105,bob:[[0,-.008],[.2,-.016],[.62,.009],[.85,.006]],sway:.018,pYaw:10,pRoll:3.5,lean:17,hang:.42,nod:1.6,cYaw:9,cRoll:2.5,rock:1,head:[7,2.5],land:-10,flat:.09,heel:.50,push:50,fold:[[.18,66],[.45,38],[.75,-2]],lift:[[.22,.085],[.5,.085],[.8,.045]],wide:.070,out:7,
+  sword:{at:[-.33,.90,.02],swing:.085,rise:.018,dir:[-.36,-.66,.74]},torch:{at:[.52,1.37,.22]},shrug:3},
+ run:{v:4.6,T:.61,on:.345,lead:.44,drop:.150,bob:[[0,-.004],[.30,-.022],[.62,.002],[.86,.018]],sway:.012,pYaw:13,pRoll:4,lean:32,hang:.40,nod:2,cYaw:12,cRoll:2,rock:1.5,head:[9,2],land:-3,flat:.06,heel:.42,push:58,fold:[[.22,92],[.5,58],[.78,8]],lift:[[.25,.20],[.5,.19],[.78,.08]],wide:.050,out:5,
+  sword:{at:[-.36,.93,-.06],swing:.11,rise:.03,dir:[-.52,-.40,.76]},torch:{at:[.48,1.36,.32]},shrug:5},
+ walk_trudge:{v:1.6,T:.93,on:.585,lead:.50,drop:.066,bob:[[0,-.010],[.16,-.026],[.55,.014],[.84,.004]],sway:.040,pYaw:8,pRoll:5.5,lean:14,hang:.30,nod:3.2,cYaw:8,cRoll:4,rock:4.5,head:[14,4],land:-15,flat:.10,heel:.60,push:44,fold:[[.16,52],[.45,24],[.78,-12]],lift:[[.22,.075],[.5,.07],[.8,.055]],wide:.098,out:11,
+  sword:{at:[-.32,.88,.05],swing:.06,rise:.014,dir:[-.28,-.76,.66]},torch:{at:[.48,1.34,.27]},shrug:7},
+ run_trudge:{v:3.9,T:.66,on:.355,lead:.45,drop:.138,bob:[[0,0],[.28,-.036],[.62,.006],[.86,.026]],sway:.026,pYaw:12,pRoll:6,lean:22,hang:.32,nod:4,cYaw:15,cRoll:4,rock:4,head:[13,4],land:-7,flat:.07,heel:.46,push:56,fold:[[.22,84],[.5,50],[.78,4]],lift:[[.25,.17],[.5,.16],[.78,.075]],wide:.075,out:9,
+  sword:{at:[-.35,.92,-.02],swing:.13,rise:.035,dir:[-.44,-.52,.73]},torch:{at:[.47,1.34,.33]},shrug:8}};
+// a closed curve through points [x,y], x 0..1, that never swings past them
+const ring=k=>{const n=k.length,X=i=>k[(i%n+n)%n][0]+Math.floor(i/n),Y=i=>k[(i%n+n)%n][1],m=k.map((_,i)=>{const a=(Y(i)-Y(i-1))/(X(i)-X(i-1)),b=(Y(i+1)-Y(i))/(X(i+1)-X(i));return a*b<=0?0:2*a*b/(a+b)});return x=>{x-=Math.floor(x);let i=n-1;while(i>=0&&X(i)>x)i--;const h=X(i+1)-X(i),t=(x-X(i))/h,M=j=>m[(j%n+n)%n];return Y(i)*(1+2*t)*(1-t)**2+M(i)*h*t*(1-t)**2+Y(i+1)*t*t*(3-2*t)+M(i+1)*h*t*t*(t-1)}};
+export const gaits=(THREE,node,arm)=>{
+ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Qn=()=>new THREE.Quaternion(),X=V(1),Y=V(0,1),Z=V(0,0,1),wp=n=>V().setFromMatrixPosition(node[n].matrixWorld),wq=n=>node[n].getWorldQuaternion(Qn()),rx=a=>Qn().setFromAxisAngle(X,a*D),ry=a=>Qn().setFromAxisAngle(Y,a*D),rz=a=>Qn().setFromAxisAngle(Z,a*D);
+ const bind=[];node.root.traverse(b=>bind.push([b,b.position.clone(),b.quaternion.clone()]));const set=(n,q)=>{const b=node[n];b.quaternion.copy(wq(b.parent.name).invert().multiply(q)).normalize();b.updateWorldMatrix(false,true)},add=(n,q)=>set(n,q.clone().multiply(wq(n)));
+ const B={};for(const n of ['LeftUpLeg','LeftLeg','LeftFoot','LeftToeBase','RightUpLeg','RightLeg','RightFoot','RightToeBase','Hips','Head','Neck'])B[n]={p:wp(n),q:wq(n)};
+ const leg=(s,ank,knee)=>{const U=s+'UpLeg',L=s+'Leg',F=s+'Foot',a=wp(U),l1=node[L].position.length(),l2=node[F].position.length(),u=ank.clone().sub(a),far=u.length(),l=Math.min(far,(l1+l2)*.9995);u.normalize();const p=knee.clone().addScaledVector(u,-knee.dot(u)).normalize(),k=(l*l+l1*l1-l2*l2)/(2*l),e=u.clone().multiplyScalar(k).addScaledVector(p,Math.sqrt(Math.max(0,l1*l1-k*k))),ua=e.clone().normalize(),fa=u.clone().multiplyScalar(l).sub(e).normalize();
+  let q=wq(node[U].parent.name).multiply(node[U].quaternion.clone());const dir=node[L].position.clone().normalize().applyQuaternion(q);q.premultiply(Qn().setFromUnitVectors(dir,ua));const f=Z.clone().applyQuaternion(B[U].q.clone().invert()).applyQuaternion(q);f.addScaledVector(ua,-f.dot(ua)).normalize();q.premultiply(Qn().setFromAxisAngle(ua,Math.atan2(f.clone().cross(p).dot(ua),f.dot(p))));set(U,q);
+  const d=wp(F).sub(wp(L)).normalize();add(L,Qn().setFromUnitVectors(d,fa));return far/(l1+l2)};
+ return Object.fromEntries(Object.entries(TAKES).map(([name,g])=>{const bob=ring(g.bob),go=g.v*g.T*g.on,b=1-g.on,fl=g.on*g.heel,heel=.15;
+  const pitch=ring([[0,g.land],[g.flat,0],[fl,0],[g.on,g.push],...g.fold.map(([w,a])=>[g.on+b*w,a]),[.9999,g.land]]),high=ring([[0,Math.sin(-g.land*D)*heel],[g.flat,0],[g.on,0],...g.lift.map(([w,a])=>[g.on+b*w,a]),[.9999,Math.sin(-g.land*D)*heel]]);
+  const back=p=>{const z0=go*g.lead;if(p<=g.on)return z0-g.v*g.T*p;const w=(p-g.on)/b,m0=-g.v*g.T*b*.75,m1=-g.v*g.T*b*.55,z1=z0-go;return z1*(1+2*w)*(1-w)**2+m0*w*(1-w)**2+z0*w*w*(3-2*w)+m1*w*w*(w-1)};
+  let worst=0,air=0,low=9,memR={},memL={};const pose=(t)=>{const p=((t/g.T)%1+1)%1,c=(o=0)=>Math.cos(TAU*(p-o)),s=(o=0)=>Math.sin(TAU*(p-o)),st=(2*p)%1;for(const [n,q,r] of bind){n.position.copy(q);n.quaternion.copy(r);}node.root.updateMatrixWorld(true);
+   const pY=-g.pYaw*c(-.02),pR=g.pRoll*c(.14),pP=g.lean*g.hang,H=node.Hips;H.position.set(B.Hips.p.x+g.sway*s(.03),B.Hips.p.y-g.drop+bob(st),B.Hips.p.z-.02-Math.sin(g.lean*D)*.10+.012*Math.cos(TAU*(st-.75)));H.quaternion.copy(ry(pY).multiply(rx(pP)).multiply(rz(pR)).multiply(B.Hips.q));H.updateWorldMatrix(false,true);
+   // the chest against the hips, a third in each joint of the back; it sinks forward a moment after the weight has come down
+   const cY=g.cYaw*c(.03)-pY,cR=-(pR*.75)+g.cRoll*.0+g.rock*-s(.02)-0,cP=g.lean*(1-g.hang)+g.nod*Math.cos(TAU*(st-.30));for(const n of ['Spine','Spine1','Spine2'])add(n,ry(cY/3).multiply(rx(cP/3)).multiply(rz(cR/3)));
+   for(const [n,k] of [['LeftShoulder',1],['RightShoulder',-1]])add(n,rz(k*g.shrug*.6).multiply(ry(k*-g.shrug)));
+   // the head stays on the way ahead
+   const to=ry(g.cYaw*c(.03)*.18).multiply(rx(g.head[0]+g.head[1]*Math.cos(TAU*(st-.42)))).multiply(rz(-g.rock*.25*s(.05))).multiply(B.Head.q);const half=wq('Neck').slerp(to.clone().multiply(B.Head.q.clone().invert()).multiply(B.Neck.q),.55);set('Neck',half);set('Head',to);
+   for(const [side,o,x] of [['Left',0,1],['Right',.5,-1]]){const q=((p+o)%1),b0=B[side+'ToeBase'].p,a0=B[side+'Foot'].p,th=pitch(q),out=ry(x*(g.out-12)),R=out.clone().multiply(rx(th)),ball=V(x*(g.wide+.028*Math.sin(Math.PI*Math.max(0,(q-g.on)/b))),b0.y+high(q),back(q)),ank=ball.clone().sub(b0.clone().sub(a0).applyQuaternion(R));const e=leg(side,ank,V(x*.10,0,1));q<=g.on?worst=Math.max(worst,e):air=Math.max(air,e);low=Math.min(low,q<g.on?e:9);set(side+'Foot',R.clone().multiply(B[side+'Foot'].q));const toe=q<g.on?Math.min(th,0):th*(1-.55*Math.max(0,1-(q-g.on)/b*2.2));set(side+'ToeBase',out.clone().multiply(rx(toe)).multiply(B[side+'ToeBase'].q));}
+   // the sword arm hangs and follows the shoulder late; the torch arm takes the steps out of itself
+   {const w=g.sword,l=V(...w.dir),lag=c(.08),at=V(w.at[0],w.at[1]-g.drop*.6+w.rise*Math.cos(TAU*(st-.35))*.6+Math.abs(lag)*w.rise*.5,w.at[2]+w.swing*lag+Math.sin(g.lean*D)*.38);l.x+=.05*lag;l.y+=.10*lag;arm('Right','hand_r',at,l.normalize(),memR,wp('RightShoulder').add(V(-.42,-.42,-.30)));}
+   {const w=g.torch,at=V(w.at[0],w.at[1]-g.drop*.6+bob(st)*.35,w.at[2]);arm('Left','hand_l',at,V(.18,1,.12).normalize(),memL,wp('LeftArm').add(V(.30,-.32,-.10)));}};
+  return[name,{len:g.T,speed:g.v,stance:[[0,g.on],[.5,g.on]],pose,report:()=>`${name}: longest leg standing ${(worst*100).toFixed(1)}%, in the air ${(air*100).toFixed(1)}%, shortest standing ${(low*100).toFixed(0)}%`}]}));
+};

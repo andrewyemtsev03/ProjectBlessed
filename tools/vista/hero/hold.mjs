@@ -16,11 +16,11 @@ export const holder=(THREE,node,names,REST,S,put)=>{
   let f=mem.f||0,p=mem.p||0,best=cost(f,p);if(!mem.on)for(let F=-90;F<=90;F+=30)for(let Q=-60;Q<=60;Q+=30){const v=cost(F*deg,Q*deg);if(v<best){best=v;f=F*deg;p=Q*deg;}}
   for(const d of [12,5,2])for(let n=0;n<4;n++){let hit=0;for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]){const v=cost(f+x*d*deg,p+y*d*deg);if(v<best){best=v;f+=x*d*deg;p+=y*d*deg;hit=1;}}if(!hit)break;}
   mem.on=1;mem.f=f;mem.p=p;const o=reach(s,sock,a,P,c,b,pole,f,p);set(s+'Arm',o.qA);set(s+'ForeArm',o.qF);set(s+'Hand',o.qh);return{...o,twist:f,x:V(0,1,0).cross(b)}};
- return (frames,two)=>{const R={},L={};let e=null,say=[0,0,0,0];const o=frames.map(p=>{if(!p.blade)return p;put(p);const b=p.blade,at=p.grip.clone().multiplyScalar(S),pr=wp('RightForeArm'),pl=wp('LeftForeArm');
+ const hold=(frames,two)=>{const R={},L={};let e=null,say=[0,0,0,0];const o=frames.map(p=>{if(!p.blade)return p;put(p);const b=p.blade,at=p.grip.clone().multiplyScalar(S),pr=wp('RightForeArm'),pl=wp('LeftForeArm');
    const r=arm('Right','hand_r',at,b,R,pr);say=[Math.max(say[0],r.miss),Math.max(say[1],r.wrist),say[2],Math.max(say[3],Math.abs(r.twist))];
    // the sword in the fist: its edge where the painted one had it (either edge will do), two hands leave the right one near the guard
    let E=p.edge.clone().addScaledVector(b,-p.edge.dot(b)).normalize();if(E.dot(e||V(1,0,0).applyQuaternion(REST.q).applyQuaternion(wq('RightHand')))<0)E.negate();e=E;const hq=wq('RightHand').invert(),c=wp('RightHand').add(REST.p.clone().applyQuaternion(wq('RightHand')));
    const sq=hq.clone().multiply(basis(E,b,E.clone().cross(b))),sp=node.RightHand.worldToLocal(c.clone().addScaledVector(b,two?-UP.hand_r:0));node.hand_r.position.copy(sp);node.hand_r.quaternion.copy(sq);node.hand_r.updateMatrixWorld(true);
    if(two){const l=arm('Left','hand_l',c.clone().addScaledVector(b,-.112),b,L,pl);say[2]=Math.max(say[2],l.miss);}
-   return{...p,q:names.map(n=>node[n].quaternion.clone()),sq,sp}});console.log('hands: right misses',(say[0]*100).toFixed(1),'cm, left',(say[2]*100).toFixed(1),'cm, wrist up to',(say[1]*57.3).toFixed(0),'degrees, forearm turn',(say[3]*57.3).toFixed(0));return o};
+   return{...p,q:names.map(n=>node[n].quaternion.clone()),sq,sp}});console.log('hands: right misses',(say[0]*100).toFixed(1),'cm, left',(say[2]*100).toFixed(1),'cm, wrist up to',(say[1]*57.3).toFixed(0),'degrees, forearm turn',(say[3]*57.3).toFixed(0));return o};hold.arm=arm;return hold;
 };

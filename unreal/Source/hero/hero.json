@@ -1,8 +1,8 @@
 {
  "parts": {
   "hero_body": {
-   "vertices": 21875,
-   "triangles": 22803
+   "vertices": 12333,
+   "triangles": 12319
   },
   "hero_sleeves": {
    "vertices": 3362,
@@ -19,6 +19,18 @@
   "hero_halo": {
    "vertices": 3822,
    "triangles": 6156
+  },
+  "hero_hood": {
+   "vertices": 8135,
+   "triangles": 8233
+  },
+  "hero_tabard": {
+   "vertices": 2056,
+   "triangles": 3229
+  },
+  "hero_hem": {
+   "vertices": 2021,
+   "triangles": 1933
   }
  },
  "note": "Written by tools/vista/hero/build.mjs. Metres, he faces +Z.",
@@ -40,7 +52,7 @@
    "torch": 1,
    "events": []
   },
-  "walk": {
+  "walk_old": {
    "seconds": 1.033,
    "frames": 32,
    "loop": true,
@@ -64,7 +76,7 @@
     }
    ]
   },
-  "run": {
+  "run_old": {
    "seconds": 0.633,
    "frames": 20,
    "loop": true,
@@ -658,6 +670,126 @@
     },
     {
      "t": 4,
+     "name": "foot_down",
+     "side": "right"
+    }
+   ]
+  },
+  "walk": {
+   "seconds": 0.72,
+   "frames": 44,
+   "loop": true,
+   "speed": 2.7,
+   "stance": [
+    [
+     0,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "lift": 0,
+   "torch": 1,
+   "events": [
+    {
+     "t": 0,
+     "name": "foot_down",
+     "side": "left"
+    },
+    {
+     "t": 0.36,
+     "name": "foot_down",
+     "side": "right"
+    }
+   ]
+  },
+  "run": {
+   "seconds": 0.61,
+   "frames": 38,
+   "loop": true,
+   "speed": 4.6,
+   "stance": [
+    [
+     0,
+     0.345
+    ],
+    [
+     0.5,
+     0.345
+    ]
+   ],
+   "lift": 0,
+   "torch": 1,
+   "events": [
+    {
+     "t": 0,
+     "name": "foot_down",
+     "side": "left"
+    },
+    {
+     "t": 0.305,
+     "name": "foot_down",
+     "side": "right"
+    }
+   ]
+  },
+  "walk_trudge": {
+   "seconds": 0.93,
+   "frames": 57,
+   "loop": true,
+   "speed": 1.6,
+   "stance": [
+    [
+     0,
+     0.585
+    ],
+    [
+     0.5,
+     0.585
+    ]
+   ],
+   "lift": 0,
+   "torch": 1,
+   "events": [
+    {
+     "t": 0,
+     "name": "foot_down",
+     "side": "left"
+    },
+    {
+     "t": 0.465,
+     "name": "foot_down",
+     "side": "right"
+    }
+   ]
+  },
+  "run_trudge": {
+   "seconds": 0.66,
+   "frames": 41,
+   "loop": true,
+   "speed": 3.9,
+   "stance": [
+    [
+     0,
+     0.355
+    ],
+    [
+     0.5,
+     0.355
+    ]
+   ],
+   "lift": 0,
+   "torch": 1,
+   "events": [
+    {
+     "t": 0,
+     "name": "foot_down",
+     "side": "left"
+    },
+    {
+     "t": 0.33,
      "name": "foot_down",
      "side": "right"
     }
