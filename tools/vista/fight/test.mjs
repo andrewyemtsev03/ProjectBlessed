@@ -1,4 +1,4 @@
-// node test.mjs [win idle fall lean topple keys default] [--tier Low] [--q standins]   Plays the fight with bots in a real browser and checks the rules. Without names: all, two at a time.
+// node test.mjs [win idle fall lean topple keys default] [--tier Low] [--q standins]   Plays the fight with bots in a real browser and checks the rules. Without names: all, one after the other.
 import {open,args,OUT} from './lib.mjs';const [o,names]=args({tier:'Low',q:''});let failed=0;
 const T={
  // approaches, rolls through the ring, strikes in the opening, wins; starts again and wins once more
@@ -24,4 +24,4 @@ const T={
  // the older place without the real terrain still works
  async default(p,ok){const r=await p.evaluate(async()=>{const F=FIGHT;F.auto=BOTS.fighter();await PLAY(45,f=>f.over>1||f.fallen);return{over:F.over,k:F.log.filter(l=>l.k==='toll').length,s:F.log.filter(l=>l.k==='strike').length,fallen:F.fallen}});ok('a fight is fought there',r.k>0&&r.s>0,JSON.stringify(r))}};
 const run=async n=>{let g;const t=Date.now(),lines=[];const ok=(what,yes,more='')=>{if(!yes)failed++;lines.push(`  ${yes?'ok  ':'FAIL'} ${what}${more?' ('+more+')':''}`)};try{g=await open({tier:o.tier,size:'640x360',quiet:true,query:[o.q,n==='default'?'place=':''].filter(Boolean).join('&')});await T[n](g.p,ok);const e=g.errors.filter(e=>!/404/.test(e));ok('no errors in the browser',!e.length,e[0]||'')}catch(e){ok('ran through',false,e.message.slice(0,400))}finally{await g?.close()}console.log(`${n} ${((Date.now()-t)/1e3).toFixed(0)} s\n`+lines.join('\n'))};
-const q=names.length?names:Object.keys(T);await Promise.all([0,1].map(async()=>{while(q.length)await run(q.shift())}));console.log(failed?failed+' FAILED':'all passed');process.exit(failed?1:0);
+const q=names.length?names:Object.keys(T);await Promise.all([0].map(async()=>{while(q.length)await run(q.shift())}));console.log(failed?failed+' FAILED':'all passed');process.exit(failed?1:0);
