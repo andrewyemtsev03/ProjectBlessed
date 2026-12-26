@@ -1,0 +1,60 @@
+// What an enemy of the fight is. Everything that belongs to one of them stands in one file (fight-bellwraith.js, fight-wheel.js) and is listed in fight-foes.js. That file exports:
+//  cast({ctx,place,stage})   before the place is lit: makes the body, sets stage.enemy and stage.real.enemy, and returns his lamps for place.lights. They carry fight:'foe', so that only he turns them up and down
+//  enter(world,stage)        once the place stands and before the first picture: joins the world, readies his surfaces (prime, fight-fx.js). Optional
+//  Mind                      extends Foe: rules, state, what he does to the place. One is made for each fight
+//  Sound                     extends FightSound (fight-snd.js) with his recordings. Optional
+//  look                      his own numbers laid over LOOK (fight-look.js). Optional
+// The Fight (fight.js) keeps the hero, the clock, the edge of the stone and the blade, and asks the Mind only through what is written out below. Anything here can be left as it is.
+// F.f is his state, plain numbers: x y z face (where the rules have him), hp, state, st (seconds in it), r (his girth now), dead. The body only follows it.
+import {stage} from './fight-cast.js';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+export class Foe{
+ constructor(F){this.F=F;this.body=stage.enemy;this.max=100;this.E={};/* the name of the clip for each word act() knows */this.words={over:['It is over','Press R to fight again'],dead:['The bell calls you back','Every soul comes back']}}
+ get f(){return this.F.f}get pos(){return this.F.pos}get arena(){return this.F.arena}get world(){return this.F.world}get rig(){return this.F.rig}get fx(){return this.F.fx}get snd(){return this.F.snd}get hud(){return this.F.hud}get told(){return this.F.told}get clock(){return this.F.clock}
+ go(s){this.F.go(s)}act(k,o){return this.F.act(k,o)}note(k,d){this.F.note(k,d)}
+
+ /* ---- asked by the rules ---- */
+ // sets F.f anew and puts the body where he waits. Runs at the start and at every R
+ reset(){}
+ // one moment: dt slowed by the blow that just landed, raw not
+ step(dt,raw){void dt;void raw}
+ // is there someone to hit, and to bump into?
+ solid(){const f=this.f;return!f.dead&&f.state!=='plunge'}
+ // his girth for the sword, and how he gives way when the hero runs into him
+ reach(){return this.f.r}
+ shove(x,z){this.f.x-=x;this.f.z-=z}
+ // lies or reels before the hero: more strokes find the weak spot
+ open(){return false}
+ // height the blade meets him at, above the hero's feet
+ mid(){return 1.35}
+ // a stroke of that much harm, driving him along x, z (not of length one)
+ hurt(dmg,x,z){void dmg;void x;void z}
+ // what the stroke looks and sounds like. p: where steel meets him, o: its way, D: 1 from the right, -1 from the left
+ cut(p,o,crit,D){void p;void o;void crit;void D}
+ // something else of his that a stroke turns to, {x,z}, and the stroke on it: true if it was struck (his fallen bell)
+ thing(){return null}
+ struck(){return false}
+ // For one that seizes the hero: F.seize() puts the hero into state 'held'. As long as that lasts grip(dt) says each moment where he is, {x,y,z,yaw}. null, or F.wound() with a big throw, lets go of him; a throw over the edge is a fall like any other
+ grip(dt){void dt;return null}
+ // is his bar to be seen
+ shown(){const f=this.f;return!['sleep','home'].includes(f.state)&&!(f.dead&&f.st>1.4)}
+
+ /* ---- asked by the show (fight-fx.js) ---- */
+ // the show has been set up: find lamps, mark meshes
+ attach(X){void X}
+ // everything of his that is still flying about is gone
+ clear(){}
+ // every frame, after rings, marks and blade
+ show(raw,dt){void raw;void dt}
+ // where the camera leans to, seen from the hero (t, a vector of the renderer's). Gives back how far it may go, how quickly, and by how many degrees it opens (0)
+ gaze(t,d){const e=this.f,p=this.pos;if(this.shown()&&!this.F.fallen&&!e.dead){const k=Math.min(.34,1.6/Math.max(d,.1))*ss(13,7,d);t.set((e.x-p.x)*k,.12,(e.z-p.z)*k)}return[1.9,1.9]}
+ // upright cylinders that can hide the hero, {x,y,z,r,h}, and whether they still do
+ bulk(){const f=this.f,b=this.body,h=(b.height||2)*.8;return{parts:[{x:f.x,y:f.y,z:f.z,r:(b.radius||.5),h}],alive:this.solid()}}
+ // sets the strength of his own lamps, up, and gives them back. k: the Look, with the cold edge behind him
+ lamps(k){void k;return[]}
+}
+
+/* ---- helpers for cast ---- */
+const Q=new URLSearchParams(location.search);
+export const there=async f=>Q.has('standins')?false:fetch(new URL(f,import.meta.url),{method:'HEAD'}).then(r=>r.ok,()=>false);
+export const make=async(m,names,...a)=>{for(const n of names){const f=m[n];if(!f)continue;return f.make?await f.make(...a):/^create/.test(n)?await f(...a):new f(...a)}throw Error('no maker among '+names)};
