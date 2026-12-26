@@ -19,7 +19,18 @@ const S={toll:[`F.reset([-3.0,-1.3,-2.2]);F.auto=()=>[0,0];await PLAY(6,f=>f.f.s
   fight:[`F.told.met=0;F.reset([5.7,3.3,4.2]);F.auto=BOTS.breaker();await PLAY(.6)`,24],
   edge:[`F.reset([.1,-1.1,-2.2]);F.f.hp=440;F.f.fury=F.foe.fury=true;Object.assign(F.f,{cx:-3.0,cz:-.45,face:1.75});F.go('hunt');F.act('roll');F.auto=BOTS.baiter();await PLAY(5,f=>f.f.state==='wind')`,5],
   kill:[`F.reset([1.6,.9,-2.2]);Object.assign(F.f,{cx:-2.4,cz:-1.0,face:1.0,sp:5,fury:true});F.go('charge');F.act('charge');F.f.past=true;F.f.pastAt=0;F.auto=WAIT;await PLAY(5,f=>f.f.state==='down');F.f.hp=45;F.auto=BOTS.breaker()`,7],
-  stand:[`F.reset([6.9,3.4,-2.2]);F.auto=BOTS.breaker();await PLAY(9,f=>f.f.state==='down')`,5]}).map(([k,[a,b]])=>['wheel-'+k,[a,b,'enemy=wheel']]))};
+  stand:[`F.reset([6.9,3.4,-2.2]);F.auto=BOTS.breaker();await PLAY(9,f=>f.f.state==='down')`,5]}).map(([k,[a,b]])=>['wheel-'+k,[a,b,'enemy=wheel']])),
+ // the Scythecrow
+ ...Object.fromEntries(Object.entries({
+  wake:[`F.told.met=0;F.reset([5.7,3.3,4.2]);F.auto=G=>G.f.state==='sleep'||G.f.st<.9&&G.f.state==='wake'?BOTS.to(G,0,0):[0,0];await PLAY(.4)`,5],
+  inside:[`F.reset([1.2,.6,-2.2]);SET(-1.4,-.9);F.auto=BOTS.reaper();await PLAY(4,f=>f.f.state==='drill')`,5],
+  outside:[`F.reset([1.6,.9,-2.2]);SET(-1.2,-.7);F.auto=BOTS.outer();await PLAY(4,f=>f.f.state==='drill')`,5],
+  feint:[`F.reset([1.3,.75,-2.2]);SET(-1.2,-.75);F.auto=()=>[0,0];F.him.first=true;do{F.him.plant(false,0)}while(!F.f.lie);F.auto=BOTS.reaper()`,6],
+  stuck:[`F.reset([-.1,-.1,-2.2]);SET(-1.4,-.9);F.auto=WAIT;F.him.first=false;await PLAY(4,f=>f.f.state==='drill');F.auto=G=>{const f=G.f;if(f.state!=='stuck'&&Math.hypot(f.x-G.pos.x,f.z-G.pos.z)>1.1)return BOTS.to(G,f.x,f.z);if(f.state!=='stuck')return[0,0];return BOTS.reaper()(G)};await PLAY(3,f=>f.f.state==='spin')`,4.4],
+  fury:[`F.reset([-5.4,-2.4,-2.2]);SET(-7.2,-3.2);F.f.hp=440;F.auto=BOTS.reaper();await PLAY(4,f=>f.f.state==='drill')`,8],
+  kill:[`F.reset([-.75,.55,-2.2]);SET(-0.3,-0.35);F.him.to('drill');F.f.hp=40;const [hx,hz]=[-0.75,0.55];F.auto=G=>{if(!G.f.dead&&G.f.state!=='stuck'){if(G.state==='free'){G.pos.x=hx;G.pos.z=hz}return[0,0]}if(!G.f.dead){G.f.hp=30;if(G.f.st>.35)BOTS.hit(G)}return[0,0]};F.f.hp=820;await PLAY(5,f=>f.f.state==='spin')`,9],
+  edge:[`F.reset([1.05,.65,-2.2]);SET(0.1,0.05);F.him.to('drill');F.f.hp=40;const [hx,hz]=[1.05,0.65];F.auto=G=>{if(!G.f.dead&&G.f.state!=='stuck'){if(G.state==='free'){G.pos.x=hx;G.pos.z=hz}return[0,0]}if(!G.f.dead){G.f.hp=30;if(G.f.st>.35)BOTS.hit(G)}return[0,0]};F.f.hp=820;await PLAY(5,f=>f.f.state==='spin')`,6.5],
+  fight:[`F.told.met=0;F.reset([5.7,3.3,4.2]);F.auto=BOTS.reaper();await PLAY(.3)`,20]}).map(([k,[a,b]])=>['crow-'+k,['const SET=(x,z)=>{F.f.x=x;F.f.z=z;F.him.body.root.position.set(x,F.f.y,z);F.him.body.ring={x,y:0,z};F.him.to(\'stand\',\'idle\');F.f.cool=.4;F.log=[]};'+a,b,'enemy=crow']]))};
 const run=async n=>{let g;try{g=await open({size:o.size,tier:o.tier,query:[S[n][2],o.q].filter(Boolean).join('&'),quiet:true});const p=g.p;await p.addScriptTag({path:P(new URL('../node_modules/mp4-muxer/build/mp4-muxer.js',import.meta.url))});await p.addScriptTag({content:'window.HUD=1'});const [set,secs]=S[n];
  // the bars are part of the picture: they are drawn over every frame from what the page shows
  const r=await p.evaluate(async([set,secs,o])=>{const F=FIGHT,V=VISTA,WAIT=()=>[0,0];F.told.met=1;await eval(`(async()=>{${set}})()`);let dead='';const c=V.r.domElement,k=document.createElement('canvas');k.width=c.width;k.height=c.height;const x=k.getContext('2d');await document.fonts.load('500 23px Grenze');

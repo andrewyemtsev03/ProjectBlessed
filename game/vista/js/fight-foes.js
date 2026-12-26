@@ -2,6 +2,7 @@
 //  name: over his bar and on the page   file: his module   warn: the words under the name while the place is loading
 export const FOES={
  bellwraith:{name:'Bellwraith',title:'The Bellwraith',file:'./fight-bellwraith.js'},
- wheel:{name:'The Broken Wheel',title:'The Broken Wheel',file:'./fight-wheel.js'}};
+ wheel:{name:'The Broken Wheel',title:'The Broken Wheel',file:'./fight-wheel.js'},
+ crow:{name:'The Scythecrow',title:'The Scythecrow',file:'./fight-crow.js'}};
 const q=new URLSearchParams(location.search).get('enemy');
 export const chosen=q&&Object.hasOwn(FOES,q)?q:'bellwraith';
