@@ -211,7 +211,7 @@ class BottledHand{
 }
 
 // ---- the skin on its bones, worked out here once a frame: place, normal, and where every point was a frame ago (the Vista needs that for its motion vectors). Plain buffers, which every renderer and shadow pass can draw
-class Bend{
+export class Bend{
  constructor(G,inv){const p=G.attributes.position,n=this.n=p.count,ji=G.attributes.skinIndex,jw=G.attributes.skinWeight;this.P=p.array;this.N=G.attributes.normal.array;this.inv=inv;const at=[],J=[],W=[];for(let i=0;i<n;i++){at.push(J.length);let s=0;const m=J.length;for(let k=0;k<4;k++){const w=jw.getComponent(i,k);if(w>.004){J.push(ji.getComponent(i,k)*12);W.push(w);s+=w}}for(let k=m;k<W.length;k++)W[k]/=s}at.push(J.length);this.at=Uint32Array.from(at);this.Jn=Uint16Array.from(J);this.W=Float32Array.from(W);const A=()=>new THREE.BufferAttribute(new Float32Array(n*3),3).setUsage(THREE.DynamicDrawUsage);this.pos=A();this.nor=A();this.prev=A();this.M=new Float32Array(inv.length*12);this.last=new Float32Array(16)}
  before(){const X=this.pos.array,Z=this.prev.array,e=this.last;for(let i=0;i<X.length;i+=3){const x=X[i],y=X[i+1],z=X[i+2];Z[i]=e[0]*x+e[4]*y+e[8]*z+e[12];Z[i+1]=e[1]*x+e[5]*y+e[9]*z+e[13];Z[i+2]=e[2]*x+e[6]*y+e[10]*z+e[14]}}
  run(J,toRoot,world,first){const {P,N,at,Jn,W,M,n}=this,X=this.pos.array,Y=this.nor.array;if(!first)this.before();for(let j=0;j<J.length;j++){const e=m0.multiplyMatrices(toRoot,J[j].matrixWorld).multiply(this.inv[j]).elements,o=j*12;M[o]=e[0];M[o+1]=e[4];M[o+2]=e[8];M[o+3]=e[12];M[o+4]=e[1];M[o+5]=e[5];M[o+6]=e[9];M[o+7]=e[13];M[o+8]=e[2];M[o+9]=e[6];M[o+10]=e[10];M[o+11]=e[14]}
