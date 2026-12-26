@@ -14,4 +14,4 @@ def one(sp, view):
 if __name__ == '__main__':
     play.start(2); play.cmd('t.MaxFPS 0')
     try: [one(a, v) for a in (sys.argv[1:] or ['56']) for v in ('Game', 'Blueprint')]
-    finally: play.stop()
+    finally: play.cmd('r.ScreenPercentage 0'); play.stop()   # 0 = the engine's own choice, what the owner plays with
