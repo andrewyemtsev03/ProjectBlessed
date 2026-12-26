@@ -5,16 +5,19 @@ HERE = os.path.dirname(os.path.abspath(__file__)); C = HERE + '/../Vista/Saved/r
 col = lambda r, g, b, a=1: dict(R=r, G=g, B=b, A=a)
 byte = lambda r, g, b: dict(r=r / 255, g=g / 255, b=b / 255, a=1)      # the editor tool wants light colours as 0..1
 lin = lambda r, g, b: dict(r=r, g=g, b=b, a=1)
-KEY = dict(Intensity=.60, LightColor=lin(.76, .815, 1.0), LightSourceAngle=16.0, LightSourceSoftAngle=8.0, VolumetricScatteringIntensity=.6)
-SKY = dict(Intensity=7.2, LightColor=lin(1.0, .775, .72), VolumetricScatteringIntensity=1.0)
-FILL = dict(IntensityUnits='Candelas', Intensity=3.6, LightColor=lin(1, .56, .26), AttenuationRadius=420.0, SourceRadius=40.0, SoftSourceRadius=40.0, VolumetricScatteringIntensity=.0, SpecularScale=.35)   # firelight thrown back into the alcove
-FIRE = dict(IntensityUnits='Candelas', Intensity=38.0, LightColor=lin(1, .55, .22), AttenuationRadius=2400.0, SourceRadius=20.0, SoftSourceRadius=18.0, VolumetricScatteringIntensity=.45)
-BOWL = dict(IntensityUnits='Candelas', Intensity=10.0, LightColor=lin(1, .42, .12), AttenuationRadius=700.0, SourceRadius=9.0, SoftSourceRadius=6.0, VolumetricScatteringIntensity=.3)
-FOG = dict(FogDensity=2.6, FogHeightFalloff=2.4, SecondFogData=dict(FogDensity=.038, FogHeightFalloff=.02, FogHeightOffset=0), FogInscatteringLuminance=col(.086, .106, .124), FogMaxOpacity=.97, StartDistance=0, bEnableVolumetricFog=True, VolumetricFogScatteringDistribution=.3, VolumetricFogAlbedo=lin(.84, .88, .95), VolumetricFogExtinctionScale=1.0, VolumetricFogDistance=9000.0)
-_G = dict(AutoExposureMethod='AEM_Manual', AutoExposureApplyPhysicalCameraExposure=False, AutoExposureBias=2.0, BloomIntensity=.55, VignetteIntensity=.42, FilmGrainIntensity=.10, SceneFringeIntensity=.12, MotionBlurAmount=.15, WhiteTemp=6500.0,
-  ColorSaturation=dict(X=1, Y=1, Z=1, W=.80), ColorContrast=dict(X=1, Y=1, Z=1, W=1.15), ColorGainShadows=dict(X=.96, Y=.98, Z=1.07, W=1.0), ColorGammaShadows=dict(X=1, Y=1, Z=1, W=1.02), ColorGainHighlights=dict(X=1.05, Y=1.0, Z=.95, W=1.0), FilmToe=.52, FilmSlope=.86, FilmShoulder=.28,
-  LumenSceneLightingQuality=2.0, LumenSceneDetail=2.0, LumenFinalGatherQuality=2.0, LumenReflectionQuality=2.0)
-WHAT = dict(key=('Dusk_Key', 'DirectionalLightComponent', KEY), sky=('Dusk_Sky', 'SkyLightComponent', SKY), fog=('Fog', 'ExponentialHeightFogComponent', FOG), fire=('Fire_Light', 'PointLightComponent', FIRE), bowl=('Fire_Bowl', 'PointLightComponent', BOWL), fill=('Alcove_Fill', 'PointLightComponent', FILL), grade=('Grade', '', None))
+# STORM NIGHT: almost all light is fire. The moon only touches what lies on light channel 1 (far cliffs, peaks) and the fog in the drop
+KEY = dict(Intensity=1.1, LightColor=lin(.42, .78, 1.0), LightSourceAngle=3.0, LightSourceSoftAngle=2.0, VolumetricScatteringIntensity=.7, LightingChannels=dict(bChannel0=False, bChannel1=True, bChannel2=False))
+SKY = dict(Intensity=1.3, LightColor=lin(.66, .92, 1.0), VolumetricScatteringIntensity=.3)
+FIRE = dict(IntensityUnits='Candelas', Intensity=120.0, LightColor=lin(1, .60, .30), AttenuationRadius=3200.0, SourceRadius=16.0, SoftSourceRadius=14.0, VolumetricScatteringIntensity=0.5)
+BOWL = dict(IntensityUnits='Candelas', Intensity=22.0, LightColor=lin(1, .48, .17), AttenuationRadius=900.0, SourceRadius=8.0, SoftSourceRadius=6.0, VolumetricScatteringIntensity=0.25)
+TORCH = dict(IntensityUnits='Candelas', Intensity=44.0, LightColor=lin(1, .60, .30), AttenuationRadius=1900.0, SourceRadius=5.0, SoftSourceRadius=5.0, VolumetricScatteringIntensity=0.8)
+LAMP = dict(IntensityUnits='Candelas', Intensity=26.0, LightColor=lin(1, .62, .32), AttenuationRadius=1300.0, SourceRadius=1.6, SoftSourceRadius=1.5, VolumetricScatteringIntensity=1.0)
+CANDLE = dict(IntensityUnits='Candelas', Intensity=4.0, LightColor=lin(1, .60, .28), AttenuationRadius=420.0, SourceRadius=7.0, SoftSourceRadius=5.0, VolumetricScatteringIntensity=0.4)
+FOG = dict(FogDensity=2.6, FogHeightFalloff=2.4, SecondFogData=dict(FogDensity=.038, FogHeightFalloff=.02, FogHeightOffset=0), FogInscatteringLuminance=col(.0020, .0040, .0050), FogMaxOpacity=.97, StartDistance=0, bEnableVolumetricFog=True, VolumetricFogScatteringDistribution=.3, VolumetricFogAlbedo=lin(.84, .88, .95), VolumetricFogExtinctionScale=1.0, VolumetricFogDistance=9000.0)
+_G = dict(AutoExposureMethod='AEM_Manual', AutoExposureApplyPhysicalCameraExposure=False, AutoExposureBias=-0.1, BloomIntensity=.55, VignetteIntensity=.42, FilmGrainIntensity=.10, SceneFringeIntensity=.12, MotionBlurAmount=.15, WhiteTemp=6500.0,
+  ColorSaturation=dict(X=1, Y=1, Z=1, W=.80), ColorContrast=dict(X=1, Y=1, Z=1, W=1.15), ColorGainShadows=dict(X=.94, Y=1.03, Z=1.03, W=1.0), ColorGammaShadows=dict(X=1, Y=1, Z=1, W=1.02), ColorGainHighlights=dict(X=1.05, Y=1.0, Z=.95, W=1.0), FilmToe=.52, FilmSlope=.86, FilmShoulder=.28,
+  LumenSceneLightingQuality=1.0, LumenSceneDetail=1.0, LumenFinalGatherQuality=1.0, LumenReflectionQuality=1.0)
+WHAT = dict(key=('Dusk_Key', 'DirectionalLightComponent', KEY), sky=('Dusk_Sky', 'SkyLightComponent', SKY), fog=('Fog', 'ExponentialHeightFogComponent', FOG), fire=('Fire_Light', 'PointLightComponent', FIRE), bowl=('Fire_Bowl', 'PointLightComponent', BOWL), grade=('Grade', '', None))
 def refs(fresh=False):
     if os.path.exists(C) and not fresh: return json.load(open(C))
     o = {}

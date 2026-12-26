@@ -307,14 +307,20 @@ def link_ring(n=14, m=7, R=.052, r=.0125, s=1.55):
     a = np.linspace(0, 2 * np.pi, n, endpoint=False); b = np.linspace(0, 2 * np.pi, m, endpoint=False); A, B = np.meshgrid(a, b, indexing='ij'); c = (R + r * np.cos(B)); V = np.stack([c * np.cos(A) * s, c * np.sin(A), r * np.sin(B)], -1).reshape(-1, 3)
     i = np.arange(n)[:, None]; j = np.arange(m); q = lambda i, j: ((i % n) * m + j % m).ravel(); F = np.r_[np.c_[q(i, j), q(i + 1, j), q(i, j + 1)], np.c_[q(i, j + 1), q(i + 1, j), q(i + 1, j + 1)]]; return V, F
 def chains():
-    parts = []; rib = []; rng = np.random.default_rng(4); V0, F0 = link_ring()
-    for g in posts():
-        for p, q in zip(g[:-1], g[1:]):
-            a = np.array(p) + (0, .86, 0); b = np.array(q) + (0, .86, 0); D = np.hypot(*(b - a)[[0, 2]]); sag = .13 * D ** 1.15; t = np.linspace(0, 1, 400); C = a + (b - a) * t[:, None]; C[:, 1] -= sag * 4 * t * (1 - t) ; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; n = int(s[-1] / .125)
-            for i in range(n):
-                k = (i + .5) / n * s[-1]; c = np.array([np.interp(k, s, C[:, j]) for j in range(3)]); d = np.array([np.interp(k + .03, s, C[:, j]) for j in range(3)]) - c; d /= np.linalg.norm(d); u = np.cross(d, (0, 1, 0)); u /= np.linalg.norm(u); w = np.cross(u, d); r = (i % 2) * np.pi / 2 + rng.normal(0, .15) + .5; M = np.stack([d, u * np.cos(r) + w * np.sin(r), -u * np.sin(r) + w * np.cos(r)], 1); parts.append((V0 @ M.T + c, F0))
-            for k in np.linspace(.12, .88, max(2, int(D / 1.3))) + rng.normal(0, .03, max(2, int(D / 1.3))): rib.append(ribbon(np.array([np.interp(k * s[-1], s, C[:, j]) for j in range(3)]), rng))
-    return join(parts), join(rib)
+    """every link of every span with its second UV set (how far it hangs under the straight line in cm, phase of the span) and the span's side vector as colour; also writes where ribbons are tied"""
+    import stage as S; V0, F0 = link_ring(20, 9, .040, .0098, 1.6); rng = np.random.default_rng(4); parts = []; U1 = []; C = []; knots = []; top = .93
+    ends = dict(path=(5.0, -2.001 + .7, 7.55), stair=None, far=None, deck=None)
+    spans = [(p['pos'], q['pos'], top, top) for g in S.RUNS.values() for p, q in zip(g[:-1], g[1:])] + [(S.RUNS['path'][-1]['pos'], ends['path'], top, 0.0)]
+    for si, (p, q, h0, h1) in enumerate(spans):
+        a, b = np.array(p, float) + (0, h0, 0), np.array(q, float) + (0, h1, 0); d = (b - a)[[0, 2]]; D = np.hypot(*d); d /= D; a[[0, 2]] += d * .19; b[[0, 2]] -= d * (.19 if h1 else 0); D = np.hypot(*(b - a)[[0, 2]])
+        sag = .115 * D ** 1.12; t = np.linspace(0, 1, 500); k = 2.2; w = 1 - (np.cosh(k * (2 * t - 1)) - 1) / (np.cosh(k) - 1); P = a + (b - a) * t[:, None]; P[:, 1] -= sag * w; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; n = int(s[-1] / .098); ph = (si * .618) % 1; side = np.array([-d[1], d[0]])
+        at = lambda z: np.array([np.interp(z, s, P[:, j]) for j in range(3)])
+        for i in range(n):
+            z = (i + .5) / n * s[-1]; c = at(z); e = at(min(z + .03, s[-1])) - at(max(z - .03, 0)); e /= np.linalg.norm(e); u = np.cross(e, (0, 1, 0)); u /= np.linalg.norm(u); v = np.cross(u, e); r = (i % 2) * np.pi / 2 + rng.normal(0, .12) + .5
+            M = np.stack([e, u * np.cos(r) + v * np.sin(r), -u * np.sin(r) + v * np.cos(r)], 1); parts.append((V0 @ M.T + c, F0)); U1.append(np.tile([np.interp(z, s, sag * w) * 100, ph], (len(V0), 1))); C.append(np.tile([side[0] * .5 + .5, side[1] * .5 + .5, 0], (len(V0), 1)))
+        m = max(1, int(D / 1.15))
+        for f in (np.arange(m) + .5) / m + rng.normal(0, .035, m): z = f * s[-1]; knots.append(dict(pos=at(z).tolist(), dir=d.tolist(), sag=float(np.interp(z, s, sag * w) * 100), phase=ph, side=side.tolist()))
+    json.dump(knots, open(OUT + '/knots.json', 'w'), indent=1); V, N, F = join(parts); return V, N, F, np.concatenate(U1), np.concatenate(C)
 def ribbon(c, rng, length=None):
     """a stiff frozen strip: root at the chain, blown toward +X; torn end"""
     ln = length or rng.uniform(.38, .8); w = rng.uniform(.05, .1); n, m = 26, 7; t = np.linspace(0, 1, n)[:, None]; u = np.linspace(-1, 1, m)[None]; g = rng.uniform(-.5, .5); blow = rng.uniform(.18, .5)
@@ -342,7 +348,9 @@ def place():
     json.dump(j, open(OUT + '/place.json', 'w'), indent=1, default=float); print('placed')
 
 one = lambda n, m, f: lambda: glb(n, [(m, *f())])
-def _chains(): c, r = chains(); glb('SM_Chains', [('iron', *c)]); glb('SM_Ribbons', [('cloth', *r)])
+def _chains():
+    """straight to FBX, because the second UV set matters here"""
+    import glb2fbx as X; V, N, F, U1, C = chains(); N = N / np.linalg.norm(N, axis=1, keepdims=True); U = np.stack([V[:, 0] + V[:, 1], V[:, 2]], -1); X.write(OUT + '/SM_ChainsHung.fbx', 'mesh', V[:, [0, 2, 1]] * [100., -100., 100.], N[:, [0, 2, 1]] * [1., -1., 1.], U, U1 * [1., -1.] + [0., 1.], np.c_[C, np.ones(len(C))], F.astype(np.int64), np.zeros(len(F), int), ['iron']); print('chains', len(F), 'tris')
 def _brazier(): glb('SM_Brazier', [('iron', *brazier())]); glb('SM_Coals', [('coal', *coals())])
 PIECES = dict(cliff_shrine=one('SM_Cliff_Shrine', 'rock', lambda: terrain('shrine', (-24, -34, -20), (-1, 13, 9), .125)), cliff_path=one('SM_Cliff_Path', 'rock', lambda: terrain('path', (-5, -34, -9), (25, 10, 23), .135)), far=one('SM_Far_Cliffs', 'rock', far), peaks=one('SM_Peaks', 'rock', peaks), paving=one('SM_Paving', 'stone', paving), stairs=one('SM_Stairs', 'stone', stairs), bridge=one('SM_Bridge', 'stone', bridge),
               post=one('SM_Post', 'stone', post), alcove=one('SM_Alcove', 'stone', alcove), statue=one('SM_Statue', 'stone', statue), brazier=_brazier, waymarker=one('SM_Waymarker', 'stone', waymarker), chains=_chains, ice=one('SM_Icicles', 'ice', ice), place=place)

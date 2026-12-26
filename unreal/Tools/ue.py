@@ -1,6 +1,9 @@
 """Talks to the Unreal MCP server of the open Vista editor (loopback).
 CLI: ue.py tools [filter] | ue.py desc <toolset> [filter] | ue.py call <toolset> <tool> '<json>' | ue.py script <file>"""
-import json, sys, urllib.request
+import json, os, sys, tempfile, urllib.request
+# C: is short of space: temp files of every tool (and of the programs it starts) go next to the project, <drive>/ProjectBlessed/tmp/viktor
+TMP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../tmp/viktor')); os.makedirs(TMP, exist_ok=True); tempfile.tempdir = TMP
+os.environ.update(TEMP=TMP, TMP=TMP, TMPDIR=TMP, PIP_CACHE_DIR=os.path.join(TMP, 'pip'))
 URL = "http://127.0.0.1:8000/mcp"
 _sid = None; _n = 0
 

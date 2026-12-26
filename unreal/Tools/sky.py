@@ -13,5 +13,5 @@ c *= lerp(1, .55, smoothstep(.35, .7, st) * smoothstep(.02, .2, e) * (1 - .6 * g
 return lerp(c, float3(.055,.085,.105), smoothstep(.01, -.08, e)) * Gain;
 '''
 build('M_Sky', [('wp', 'WorldPosition', None, None), ('cam', 'CameraPositionWS', None, None), ('tS', 'TextureObject', dict(Texture={'refPath': tex('T_Sky_Dusk')}, SamplerType='SAMPLERTYPE_LinearColor'), None), ('tN', 'TextureObject', dict(Texture={'refPath': tex('T_Noise')}, SamplerType='SAMPLERTYPE_LinearColor'), None),
-  ('glow', 'VectorParameter', vector('Glow Direction', (.62, -.78, 0)), None), ('warm', 'VectorParameter', vector('Horizon Fire', (1.9, .62, .17)), None), ('gain', 'ScalarParameter', scalar('Gain', 1.9), None), ('spin', 'ScalarParameter', scalar('Spin', .1), None),
+  ('glow', 'VectorParameter', vector('Glow Direction', (.62, -.78, 0)), None), ('warm', 'VectorParameter', vector('Horizon Fire', (1.9, .62, .17)), None), ('gain', 'ScalarParameter', scalar('Gain', .085), None), ('spin', 'ScalarParameter', scalar('Spin', .1), None),
   ('s', 'Custom', custom(SKY, ['WP', 'Cam', 'Sky', 'Noise', 'Glow', 'Warm', 'Gain', 'Spin'], 'CMOT_Float3'), dict(WP='wp', Cam='cam', Sky='tS', Noise='tN', Glow='glow', Warm='warm', Gain='gain', Spin='spin'))], dict(EmissiveColor='s'), dict(ShadingModel='MSM_Unlit', TwoSided=True, bIsSky=True))
