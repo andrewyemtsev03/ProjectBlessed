@@ -28,6 +28,15 @@ No extra rotation or scale. A yaw in a glTF layout file becomes minus that yaw i
 - For everything at once, in `/Game/Materials/MPC_Shrine`: `Snow`, `Frost`, `WindDir`, `SnowTint`, `Heat0` (x, y, z in cm, radius: where the fire melts the snow), `GlazeA` / `GlazeB` (ice patches on the paving).
 - Heat spots: `Heat0` is the brazier, `Heat1`..`Heat16` the candles and lanterns; list them in `Tools/stage.py`.
 
+## Where the big files go
+
+Drive C: is short of space, so everything that grows stays on A:.
+
+- Shader and texture cache: `Vista/DerivedDataCache` (set in `Config/DefaultEngine.ini`, entries unused for 60 days are removed). Deleting the folder while the editor is closed is safe; the next start is slow because everything is built again.
+- Logs, autosaves, screenshots, film frames: `Vista/Saved`. Asset work files: `Vista/Intermediate`.
+- Temp files of the tools: `<drive>/ProjectBlessed/tmp/viktor`, set in `Tools/ue.py`.
+- Check after an editor start: `Vista/Saved/Logs/Vista.log` must say `Local: Using data cache path` with a path ending in `Vista/DerivedDataCache`, and must have no `ZenLocal` line.
+
 ## Tools (`unreal/Tools`, need the open editor)
 
 `look.py` all light, fog and grading values - `scene.py` stone materials and placing - `surfaces.py` surface materials - `fxfire.py`, `fxsnow.py`, `fxmat.py` fire and weather - `game.py` game camera and shot cameras - `walklayer.py` the invisible floor the figure walks on - `play.py shot -o unreal/Shots Game Mood` photographs cameras - `speed.py` frame times.
