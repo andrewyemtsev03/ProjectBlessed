@@ -1,0 +1,5 @@
+{
+ "pivot": "centre of the back plate; the plate lies on the wall plane z=0, the arm reaches out along +Z",
+ "hang": [0, 0.012, 0.345],
+ "lanternPivotAt": [0, 0.012, 0.345]
+}
