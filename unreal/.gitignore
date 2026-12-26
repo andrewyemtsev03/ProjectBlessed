@@ -1,0 +1,13 @@
+# Only the project file, Config, Content and small text files are tracked.
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+.vs/
+.idea/
+*.sln
+*.slnx
+*.log
+# Raw CC0 downloads: fetched again with Source/cc0/fetch.py, imported copies live in Vista/Content
+Source/cc0/*/

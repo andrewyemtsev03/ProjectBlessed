@@ -1,0 +1,17 @@
+# Credits
+
+Raw files are fetched by `unreal/Source/cc0/fetch.py` into `unreal/Source/cc0/` (not tracked).
+Licence of everything below: CC0 1.0 (public domain, no attribution required).
+
+| Asset | Used for | Source |
+|---|---|---|
+| dark_rock_02 | cliffs | https://polyhaven.com/a/dark_rock_02 |
+| lichen_rock | weathered masonry | https://polyhaven.com/a/lichen_rock |
+| rock_face_03 | rock breakup (to be desaturated) | https://polyhaven.com/a/rock_face_03 |
+| snow_02 | fresh snow | https://polyhaven.com/a/snow_02 |
+| snow_floor | snow crust, frost | https://polyhaven.com/a/snow_floor |
+| snow_field_aerial | distant slopes | https://polyhaven.com/a/snow_field_aerial |
+| qwantani_dusk_2_puresky | dusk sky light | https://polyhaven.com/a/qwantani_dusk_2_puresky |
+| Ice002, Ice003 | ice, icicles | https://ambientcg.com/a/Ice002 , https://ambientcg.com/a/Ice003 |
+
+Licence pages: https://polyhaven.com/license , https://docs.ambientcg.com/license/
