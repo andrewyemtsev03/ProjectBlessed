@@ -168,6 +168,33 @@
      "name": "falls"
     }
    ]
+  },
+  "teeter": {
+   "duration": 0.8,
+   "loop": false,
+   "events": [
+    {
+     "t": 0.72,
+     "name": "foot_slips"
+    }
+   ]
+  },
+  "fall": {
+   "duration": 4.7,
+   "loop": true,
+   "events": [
+    {
+     "t": 1.25,
+     "name": "bell_strikes_rock",
+     "strength": 1
+    },
+    {
+     "t": 2.15,
+     "name": "bell_strikes_rock",
+     "strength": 0.6
+    }
+   ],
+   "from": 2.3
   }
  }
 }
