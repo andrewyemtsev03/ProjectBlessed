@@ -24,6 +24,13 @@ The knight, the alcove, the brazier, the posts, the waymarker and the bridge: ma
 ## Hero
 The owner's hero from the painted game (`js/hero.js`, `js/cape.js`, `assets/hero/`). Sources and licences are in `assets/hero/CREDITS.md`.
 
+## Enemies
+The Broken Wheel (`assets/wheel/`, `js/brokenwheel.js`): made by the studio, partly with Meshy, with Poly Haven textures (CC0). Sources and licences are in `assets/wheel/CREDITS.md`.
+
+The Last Door (`assets/door/`, `js/lastdoor.js`): made by the studio, partly with Meshy, with Poly Haven textures (CC0). Sources and licences are in `assets/door/CREDITS.md`.
+
+The Scythecrow (`assets/crow/`, `js/scythecrow.js`): made by the studio, partly with Meshy, with Poly Haven textures (CC0). Sources and licences are in `assets/crow/CREDITS.md`.
+
 ## Sound
 Wind, fire, chains, cloth, steps, drips, snow slides and crows in `snd/`, played by `js/sound.js`. Sources and licences are in `snd/` (see the credits file there).
 
