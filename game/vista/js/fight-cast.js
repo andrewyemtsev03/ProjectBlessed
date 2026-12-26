@@ -6,7 +6,14 @@ import {surface} from './material.js';import {Hanging,Swing} from './life.js';
 import {MAXL} from './glsl.js';import {LOOK} from './fight-look.js';import {seeThrough,prime} from './fight-fx.js';import {block,lathe,lump,tube,at,smooth,n3,rng} from './kit.js';import {mergeGeometries} from '../lib/addons/utils/BufferGeometryUtils.js';
 export const {atmosphere,kindle,PROPS,DRESS}=Original;
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Q=new URLSearchParams(location.search),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),es=x=>{x=cl(x);return x*x*(3-2*x)};
-export const stage={};// what the rules (fight.js) pick up: place, hero, enemy, lamps, real:{hero,enemy}
+export const stage={size:1};// what the rules (fight.js) pick up: place, hero, enemy, lamps, real:{hero,enemy}, size: how big the Bellwraith is against his file
+// He moves, swings, strikes and tumbles in the size he was made in, and is drawn smaller about the point he stands on. So whatever meets in his file (iron and bronze, sole and stone, rim and snow) meets here as well.
+// The ground is handed to him as he would see it from there. toWorld: a place he names, as it is on the stage
+const sized=(e,k)=>{const R=e.root,P=R.position,up=e.update.bind(e),tumble=e.tumble?.bind(e);stage.size=k;e.radius*=k;e.height*=k;const toWorld=v=>v.sub(P).multiplyScalar(k).add(P);
+ e.update=(dt,o)=>{const G=e.ground,first=e.first;if(G)e.ground=(x,z)=>{const y=G(P.x+(x-P.x)*k,P.z+(z-P.z)*k);return y===null||y===undefined?null:P.y+(y-P.y)/k};R.scale.setScalar(1);up(dt,o);e.ground=G;R.scale.setScalar(k);R.updateMatrixWorld(true);
+  /* where every point was a frame ago is reckoned from this */const b=e.bend,m=R.matrixWorld.elements;if(b){b.last.set(m);if(first){const X=b.pos.array,Z=b.prev.array;for(let i=0;i<X.length;i+=3)for(let j=0;j<3;j++)Z[i+j]=m[j]*X[i]+m[4+j]*X[i+1]+m[8+j]*X[i+2]+m[12+j]}}};
+ // burned to ash he no longer pushes his bell away
+ if(tumble)e.tumble=dt=>{if(e.U.uGone.value>=1){const h=e.b.Hips;h.position.y+=40;h.updateWorldMatrix(false,true)}tumble(dt)};return toWorld};
 const there=async f=>Q.has('standins')?false:fetch(new URL(f,import.meta.url),{method:'HEAD'}).then(r=>r.ok,()=>false);
 const make=async(m,names,...a)=>{for(const n of names){const f=m[n];if(!f)continue;return f.make?await f.make(...a):/^create/.test(n)?await f(...a):new f(...a)}throw Error('no maker among '+names)};
 
@@ -22,9 +29,9 @@ export async function build(ctx){const place=await(Q.get('place')==='shrine'||!O
   // the pale of the storm behind him: an edge of cold light on yoke, bell, shoulders and rags (fight-look.js says where and how strong)
   ...rims.map(on=>({pos:[0,-90,0],on,color:LOOK.rim.color,power:1e-3,full:1,radius:LOOK.rim.radius,range:LOOK.rim.range,kind:'steady',near:.04,each:1,shadow:false,air:false,fight:'rim'}))];
  stage.real={hero:false,enemy:false};
- if(await there('./bellwraith.js')){const m=await import('./bellwraith.js');stage.enemy=await make(m,['createBellwraith','default'],{assets:ctx.assets});stage.real.enemy=true;}else stage.enemy=new StandInWraith();
+ if(await there('./bellwraith.js')){const m=await import('./bellwraith.js');stage.enemy=await make(m,['createBellwraith','default'],{assets:ctx.assets});stage.real.enemy=true;stage.toWorld=sized(stage.enemy,cl(+Q.get('foe')||LOOK.tall,1.8,3.2)/stage.enemy.height);}else stage.enemy=new StandInWraith();
  // bellwraith.js hands over one object, {name, position, strength ..}; the rules take (name, {x, y, z, v, t})
- const e0=stage.enemy,on=e0.onEvent.bind(e0);e0.onEvent=f=>on((n,d)=>typeof n==='object'?f(n.name,{...n,...(n.position?{x:n.position.x,y:n.position.y,z:n.position.z}:{}),v:n.strength}):f(n,d));
+ const e0=stage.enemy,on=e0.onEvent.bind(e0);e0.onEvent=f=>on((n,d)=>typeof n==='object'?f(n.name,{...n,...(n.position?(p=>({x:p.x,y:p.y,z:p.z}))(stage.toWorld(n.position.clone())):{}),v:n.strength}):f(n,d));
  const e=stage.enemy;/* clean bronze only mirrors, and here there is little but night to mirror. Old and weathered it takes the light of torch and brazier */e.root.traverse(m=>{const u=m.isMesh&&/_(bell|clapper)$/.test(m.name)&&m.material.uniforms;if(u?.uMetal){u.uMetal.value=LOOK.bronze.metal;u.uRough.value*=LOOK.bronze.rough;u.uTint.value.multiplyScalar(LOOK.bronze.tint)}});if(!e.root.parent)place.root.add(e.root);e.root.traverse(m=>{if(m.isMesh){m.userData.dynamic=true;m.frustumCulled=false}});const st=place.start;place.start=w=>{st?.(w);prime(w,stage)};return place}
 
 // The real terrain comes bare. Until its place brings chains of its own (parts.hung), the rest of the artists' rock, posts, frozen chains, ribbons and lanterns are set here by anchors.json
