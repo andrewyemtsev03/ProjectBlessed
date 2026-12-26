@@ -1,0 +1,7 @@
+//#use sprite
+// All the small flames of candles and lanterns in one draw
+@bind var<storage,read> S:array<vec4f>;// place, height | brightness, seed, how open to the wind, which lamp
+struct O{@builtin(position) p:vec4f,@location(0) u:vec2f,@location(1) b:vec2f,@location(2) @interpolate(flat) s:vec2f}
+@vertex fn vs(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->O{let A=S[i*2u];let B=S[i*2u+1u];let q=corner(v)*.5;let f=normalize(vec3f(F.uCam.x-A.x,0.,F.uCam.z-A.z));let r=vec3f(f.z,0.,-f.x);let b=dot(r.xz,F.uWd.xy)*B.z*(.12+1.1*gust(A.xz)*(.7+.5*sin(F.uTime*9.+B.y)));let up=normalize(vec3f(0.,1.,0.)+f*.35);let P=A.xyz+r*q.x*A.w*1.12+up*(q.y+.5)*A.w;return O(F.uVPn*vec4f(P,1.),q+.5,vec2f(b,L[u32(B.w)].m.w),B.xy);}
+@fragment fn fs(o:O)->@location(0) vec4f{let mz=1./o.p.w;if(behind(o.p)<mz-.03){discard;}let t=F.uTime*1.1+o.s.y;var p=vec2f((o.u.x-.5)*1.8,o.u.y);p.x-=o.b.x*p.y*p.y*.75;p.y*=1.+abs(o.b.x)*.45;let n=noise(vec2f(p.y*.35-t*.42,o.s.y*.1)).r-.5;let m=noise(vec2f(p.y*.9-t*.9,o.s.y*.3+.5)).g-.5;p.x+=(n*.42+m*.16)*p.y*p.y;p.y/=.82+.3*(o.b.y-.8);
+ let w=.27*sqrt(sat(p.y*4.))*pow(sat(1.-p.y),.62)*(1.05-p.y*.35);let d=abs(p.x)/max(w,1e-3);let b=smoothstep(1.,.35,d)*smoothstep(0.,.06,p.y);let core=smoothstep(.75,0.,d)*smoothstep(.05,.3,p.y);var c=mix(vec3f(1.,.36,.07),vec3f(1.,.74,.36),core)*b;c=mix(c,vec3f(.10,.09,.16)*b*.25,smoothstep(.16,.02,p.y));c*=mix(.55,1.,smoothstep(.05,.4,p.y))*vec3f(1.,.82,.62);return vec4f(c*o.s.x*o.b.y,b*.6);}
