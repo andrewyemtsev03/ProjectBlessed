@@ -1,13 +1,13 @@
-// Boot, loop, keys and the small panel. ?tier=low|medium|high  ?shot hides the panel  ?view=name  ?place=rain the other test yard  ?place=shrine the artists' files in assets/shrine/
+// Boot, loop, keys and the small panel. ?tier=low|medium|high  ?shot hides the panel  ?view=name  ?place=shrine the artists' files in assets/shrine/
 import * as THREE from 'three';
 import {Pipeline,TIERS,frame,lights,env} from './pipeline.js';import {World} from './world.js';import {Assets} from './assets.js';import {Rig} from './camera.js';import {noiseTexture,noise3D} from './noise.js';import {Subject} from './subject.js';
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),el=$('#view');const fail=t=>{$('#load').classList.add('bad');$('#load p').textContent=t};
 let tier=TIERS[Object.keys(TIERS).find(k=>k.toLowerCase()===(Q.get('tier')||localStorage.getItem('vista-tier')||'high').toLowerCase())]||TIERS.High;
 async function boot(){const r=new THREE.WebGLRenderer({canvas:el,antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'});r.outputColorSpace=THREE.LinearSRGBColorSpace;r.setPixelRatio(1);r.info.autoReset=false;const gl=r.getContext();for(const e of ['EXT_color_buffer_float','OES_texture_float_linear'])if(!gl.getExtension(e))return fail('This graphics card or browser lacks '+e+', which the Vista needs.');
- const as=new Assets(r,tier===TIERS.Low,{High:4096,Medium:2048,Low:1024}[tier.name]);as.on=(d,a)=>{$('#bar').style.transform=`scaleX(${d/a})`};
+ gl.getExtension('EXT_conservative_depth');const as=new Assets(r,tier===TIERS.Low,{High:4096,Medium:2048,Low:1024}[tier.name]);as.on=(d,a)=>{$('#bar').style.transform=`scaleX(${d/a})`};
  frame.tNoise.value=noiseTexture();const b=await as.tex('tex/blue.png');b.minFilter=b.magFilter=THREE.NearestFilter;b.generateMipmaps=false;b.needsUpdate=true;frame.tBlue.value=b;
  const pipe=new Pipeline(r,{tier});frame.tN3.value=noise3D();
- const {build}=await import({rain:'./place-rain.js',shrine:'./place-shrine.js'}[Q.get('place')]||'./place.js');const place=await build({THREE,assets:as,tier});const sub=place.camera.game?await Subject.make(as,place):null;const world=new World(r,pipe,place);const rig=new Rig(el,place,world,sub);let W=0,H=0;
+ const {build}=await import({shrine:'./place-shrine.js'}[Q.get('place')]||'./place.js');const place=await build({THREE,assets:as,tier});const sub=place.camera.game?await Subject.make(as,place):null;const world=new World(r,pipe,place);const rig=new Rig(el,place,world,sub);let W=0,H=0;
  const size=()=>{const d=Math.min(devicePixelRatio||1,Q.has('dpr')?+Q.get('dpr'):1.5);let w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);const k=Math.min(1,Math.sqrt(2560*1440/(w*h)));w=Math.round(w*k);h=Math.round(h*k);if(w===W&&h===H)return;W=w;H=h;r.setSize(W,H,false);pipe.resize(W,H);rig.cam.aspect=W/H;};
  const setTier=t=>{tier=t;pipe.setTier(t);world.setTier(t);localStorage.setItem('vista-tier',t.name);show()};
  const show=()=>{$('#tier').textContent=tier.name;$('#cam').textContent=rig.mode==='inspect'?'Inspect':'Game'};

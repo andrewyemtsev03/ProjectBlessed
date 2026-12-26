@@ -4,17 +4,17 @@ import {VS,MAXL} from './glsl.js';import * as F from './passes.js';import {quali
 export const fireTex={value:new THREE.DataTexture(new Uint8Array(4),1,1)};fireTex.value.needsUpdate=true;// the flame simulation puts its picture here
 
 export const TIERS={
- High:{name:'High',scale:1,ssr:1,half:.5,sl:2,st:7,rayN:56,blk:6,pcf:12,cs:12,vol:8,volHalf:.42,pom:48,mip:0,dof:true,shadow:1024,moon:2048,rain:1,aniso:16,blur:1},
- Medium:{name:'Medium',scale:.77,ssr:1,half:.5,sl:1,st:6,rayN:36,blk:4,pcf:7,cs:8,vol:7,volHalf:.4,pom:30,mip:-.3,dof:true,shadow:768,moon:1536,rain:.7,aniso:8,blur:1},
- Low:{name:'Low',scale:.75,ssr:0,half:.5,sl:1,st:4,rayN:0,blk:3,pcf:4,cs:0,vol:5,volHalf:.34,pom:16,mip:-.5,dof:false,shadow:512,moon:1024,rain:.45,aniso:4,blur:1}};
+ High:{name:'High',scale:1,ssr:1,half:.5,sl:2,st:7,rayN:56,blk:6,pcf:12,cs:12,vol:8,volHalf:.42,pom:48,mip:0,dof:true,shadow:1024,moon:4096,moonD:2048,trail:4096,rain:1,aniso:16,blur:1},
+ Medium:{name:'Medium',scale:.77,ssr:1,half:.5,sl:1,st:6,rayN:36,blk:4,pcf:7,cs:8,vol:7,volHalf:.4,pom:30,mip:-.3,dof:true,shadow:768,moon:3072,moonD:1536,trail:2048,rain:.7,aniso:8,blur:1},
+ Low:{name:'Low',scale:.75,ssr:0,half:.5,sl:1,st:4,rayN:0,blk:3,pcf:4,cs:0,vol:5,volHalf:.34,pom:16,mip:-.5,dof:false,shadow:512,moon:2048,moonD:1024,trail:2048,rain:.45,aniso:4,blur:1}};
 const HF=THREE.HalfFloatType,LN=THREE.LinearFilter,NR=THREE.NearestFilter;
 const rt=(w,h,o={})=>new THREE.WebGLRenderTarget(Math.max(1,w|0),Math.max(1,h|0),{type:HF,minFilter:LN,magFilter:LN,depthBuffer:false,stencilBuffer:false,...o});
 const halton=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
 const M=()=>({value:new THREE.Matrix4()}),V2=(x=0,y=0)=>({value:new THREE.Vector2(x,y)}),V3=(x=0,y=0,z=0)=>({value:new THREE.Vector3(x,y,z)}),N=(v=0)=>({value:v}),T=()=>({value:null});
 
 /* uniforms every shader shares, one set of objects, updated once a frame */
-export const frame={uV:M(),uP:M(),uIP:M(),uIV:M(),uVP:M(),uIVP:M(),uVPn:M(),uPVPn:M(),uIVPn:M(),uCam:V3(),uRes:V2(),uFull:V2(),uTime:N(),uDt:N(),uFrame:N(),uNear:N(.1),uFar:N(200),tBlue:T(),tNoise:T(),tN3:T()};
-export const lights={uLN:N(),uLPos:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLCol:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLMove:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLBody:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},tSh:T(),uShRes:N(1024),uMoonDir:V3(0,1,0),uMoonCol:V3(),uMoonVP:M(),tMoon:T(),tShD:T(),uShResD:N(512),uDyn:N(0),tMoonD:T()};
+export const frame={uV:M(),uP:M(),uIP:M(),uIV:M(),uVP:M(),uIVP:M(),uVPn:M(),uPVPn:M(),uIVPn:M(),uCam:V3(),uRes:V2(),uFull:V2(),uTime:N(),uDt:N(),uFrame:N(),uNear:N(.1),uFar:N(200),tBlue:T(),tNoise:T(),tN3:T(),uWd:{value:new THREE.Vector4(1,0,0,0)},uWo:{value:new THREE.Vector4()}};
+export const lights={uLN:N(),uLPos:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLCol:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLMove:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLBody:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},tSh:T(),uShRes:N(1024),uMoonDir:V3(0,1,0),uMoonCol:V3(),uMoonVP:M(),uMoonK:V3(1,1,1),uCl:{value:new THREE.Vector4(0,0,.014,0)},tMoon:T(),tShD:T(),uShResD:N(512),uDyn:N(0),tMoonD:T()};
 export const env={tEnv:T(),uEnvLod:N(5)};
 setFrame(frame);
 
@@ -29,8 +29,8 @@ export class Pipeline{
   this.fog={uFog:{value:new THREE.Vector4(.02,3,.002,1)},uFogC:V3(),uFogM:V3(),uFogF:V3(),uBank:{value:new THREE.Vector4()},uBankC:V3(),uBankD:V3(),uVeil:{value:new THREE.Vector4()},uShaft:{value:new THREE.Vector4(26,0,0,0)}};
   this.p={gi:new Pass(F.GI,{...G,tPrev:T(),uHalf:V2(),uSl:N(2),uSt:N(6),uRad:N(1.6),uThick:N(.35)}),acc:new Pass(F.ACC,{...G,tNow:T(),tHis:T(),tHisD:T(),uHalf:V2(),uKeep:N(.9),uClip:N(1.5)}),blur:new Pass(F.BLUR,{...G,tNow:T(),uHalf:V2(),uDir:V2(),uNrm:N(8)}),
    ssr:new Pass(F.SSR,{...G,uHalf:V2(),uSt:N(48),uMaxR:N(.55)}),res:new Pass(F.RES,{...G,...env,tRay:T(),tPrev:T(),uHalf:V2(),uMaxR:N(.55),uSSR:N(1)}),
-   lit:new Pass(F.LIT,{...G,...lights,...env,...sky,tGI:T(),tRef:T(),tFire:fireTex,tPrev:T(),uHalf:V2(),uBl:N(6),uPf:N(10),uCs:N(10),uAmb:N(1),uGI:N(1)}),
-   vol:new Pass(F.VOL,{...lights,...this.fog,tD:G.tD,uSt:N(10),uG:N(.6),uAir:N(1)}),fog:new Pass(F.FOG,{tNow:T(),tVol:T(),tD:G.tD,uHalf:V2()}),
+   lit:new Pass(F.LIT,{...G,...lights,...env,...sky,tGI:T(),tRef:T(),tFire:fireTex,tKey:T(),tPrev:T(),uHalf:V2(),uBl:N(6),uPf:N(10),uCs:N(10),uAmb:N(1),uGI:N(1)}),
+   key:new Pass(F.KEY,{...G,...lights,uSunS:sky.uSunS,uBl:N(6),uPf:N(10)}),vol:new Pass(F.VOL,{...lights,...this.fog,tD:G.tD,uSt:N(10),uG:N(.6),uAir:N(1)}),fog:new Pass(F.FOG,{tNow:T(),tVol:T(),tD:G.tD,uHalf:V2()}),
    taa:new Pass(F.TAA,{...G,tNow:T(),tHis:T(),uOut:V2(),uJit:V2(),uCut:N(1),uSharp:N(1)}),dof:new Pass(F.DOF,{tNow:T(),tD:G.tD,uFocus:N(5),uAper:N(.01),uMaxC:N(.012),uOut:V2()}),
    down:new Pass(F.DOWN,{tNow:T(),uPx:V2(),uFirst:N()}),up:new Pass(F.UP,{tNow:T(),tBase:T(),uPx:V2(),uMix:N(.6)}),film:new Pass(F.FILM,{tNow:T(),tBloom:T(),uOut:V2(),uExp:N(1),uBloom:N(.05),uGrain:N(.04),uVig:N(.4),uSharp:N(.1),uSat:N(1),uCon:N(1),uShC:V3(),uMidC:V3(),uHiC:V3()}),copy:new Pass(F.COPY,{tNow:T()}),haze:new Pass(F.HAZE,{tNow:T(),uHz:{value:Array.from({length:4},()=>new THREE.Vector4())},uHzN:N(0)})};
   this.setTier(o.tier||TIERS.High);this.timer=null;}
@@ -38,7 +38,7 @@ export class Pipeline{
  resize(W,H){this.w=W;this.h=H;for(const k in this.t)this.t[k].dispose();const s=this.probe?1:this.tier.scale,w=Math.round(W*s),h=Math.round(H*s),hw=Math.round(w*this.tier.half),hh=Math.round(h*this.tier.half),vw=Math.round(w*this.tier.volHalf),vh=Math.round(h*this.tier.volHalf);this.iw=w;this.ih=h;
   const g=new THREE.WebGLRenderTarget(w,h,{count:4,type:HF,minFilter:NR,magFilter:NR,depthBuffer:true,stencilBuffer:false});g.textures[0].type=THREE.UnsignedByteType;g.textures[2].minFilter=g.textures[2].magFilter=LN;g.depthTexture=new THREE.DepthTexture(w,h,THREE.FloatType);g.depthTexture.minFilter=g.depthTexture.magFilter=NR;
   const acc=(w,h)=>{const a=new THREE.WebGLRenderTarget(w,h,{count:2,type:HF,minFilter:LN,magFilter:LN,depthBuffer:false});a.textures[1].minFilter=a.textures[1].magFilter=NR;a.textures[1].format=THREE.RedFormat;return a};
-  this.t={g,gi:rt(hw,hh),gi1:rt(hw,hh),giA:acc(hw,hh),giB:acc(hw,hh),ray:rt(hw,hh,{minFilter:NR,magFilter:NR}),res:rt(w,h),refA:acc(w,h),refB:acc(w,h),lit:rt(w,h),fogd:rt(w,h),vol:rt(vw,vh),vol1:rt(vw,vh),volA:acc(vw,vh),volB:acc(vw,vh),taaA:rt(W,H),taaB:rt(W,H),dof:rt(W,H),comp:rt(W,H)};
+  this.t={g,gi:rt(hw,hh),gi1:rt(hw,hh),giA:acc(hw,hh),giB:acc(hw,hh),ray:rt(hw,hh,{minFilter:NR,magFilter:NR}),res:rt(w,h),refA:acc(w,h),refB:acc(w,h),lit:rt(w,h),key:rt(w,h,{type:THREE.UnsignedByteType,minFilter:NR,magFilter:NR}),fogd:rt(w,h),vol:rt(vw,vh),vol1:rt(vw,vh),volA:acc(vw,vh),volB:acc(vw,vh),taaA:rt(W,H),taaB:rt(W,H),dof:rt(W,H),comp:rt(W,H)};
   this.bl=[];if(!this.probe){let bw=W,bh=H;for(let i=0;i<7&&bh>8;i++){bw=bw/2|0;bh=bh/2|0;this.t['d'+i]=rt(bw,bh);this.t['u'+i]=rt(bw,bh);this.bl.push([this.t['d'+i],this.t['u'+i]]);}}
   this.G.tG0.value=g.textures[0];this.G.tG1.value=g.textures[1];this.G.tG2.value=g.textures[2];this.G.tG3.value=g.textures[3];this.G.tD.value=g.depthTexture;
   this.half=[hw,hh];this.vhalf=[vw,vh];this.cut=true;}
@@ -63,7 +63,8 @@ export class Pipeline{
   this.mark('reflections');const ssr=q.ssr&&!pr;if(ssr){hv(p.ssr.u.uHalf);p.ssr.u.uSt.value=q.rayN;p.ssr.to(r,t.ray);}
   {const u=p.res.u;u.tRay.value=t.ray.texture;u.tPrev.value=prev.texture;hv(u.uHalf);u.uSSR.value=ssr&&!this.cut?1:0;p.res.to(r,t.res);}let ref=t.res.texture;
   if(ssr){const a=cur?t.refA:t.refB,b=cur?t.refB:t.refA,u=p.acc.u;u.tNow.value=t.res.texture;u.tHis.value=b.textures[0];u.tHisD.value=b.textures[1];u.uHalf.value.set(w,h);u.uKeep.value=this.cut?0:.88;u.uClip.value=1.3;p.acc.to(r,a);ref=a.textures[0];}
-  this.mark('light');{const u=p.lit.u;u.tGI.value=t.gi.texture;u.tRef.value=ref;u.tPrev.value=prev.texture;hv(u.uHalf);u.uBl.value=pr?6:q.blk;u.uPf.value=pr?12:q.pcf;u.uCs.value=pr?0:q.cs;u.uAmb.value=L.amb;u.uGI.value=pr?0:L.gi;p.lit.to(r,t.lit);}
+  this.mark('moon');{const u=p.key.u;u.uBl.value=pr?6:q.blk;u.uPf.value=pr?12:q.pcf;p.key.to(r,t.key);}
+  this.mark('light');{const u=p.lit.u;u.tKey.value=t.key.texture;u.tGI.value=t.gi.texture;u.tRef.value=ref;u.tPrev.value=prev.texture;hv(u.uHalf);u.uBl.value=pr?6:q.blk;u.uPf.value=pr?12:q.pcf;u.uCs.value=pr?0:q.cs;u.uAmb.value=L.amb;u.uGI.value=pr?0:L.gi;p.lit.to(r,t.lit);}
   // flames and glass
   this.mark('glow');if(world.glow){r.setRenderTarget(t.lit);r.render(world.glow,cam);}
   this.mark('air');let vol=t.vol;{const u=p.vol.u;u.uSt.value=pr?16:q.vol;u.uG.value=L.fogG;u.uAir.value=L.air;p.vol.to(r,t.vol);}

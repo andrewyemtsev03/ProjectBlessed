@@ -8,10 +8,14 @@ export const FRAME=`
 uniform mat4 uV,uP,uIP,uIV,uVP,uIVP,uVPn,uPVPn,uIVPn;
 uniform vec3 uCam;uniform vec2 uRes,uFull;uniform float uTime,uDt,uFrame,uNear,uFar;
 uniform sampler2D tBlue,tNoise;uniform sampler3D tN3;
+uniform vec4 uWd,uWo;/* the wind (wind.js). blows to x,z; base speed; what a gust adds | metres the air has moved; metres the gust fronts have rolled; both one frame ago */
 float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
 float hash1(float n){return fract(sin(n)*43758.5453);}
 float hash2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec2 hash22(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
+// 0 calm .. 1 the middle of a gust, at a spot on the ground. Fronts roll along with the wind
+float gustAt(vec2 p,float o){vec2 w=uWd.xy;return smoothstep(.40,.80,textureLod(tNoise,vec2((dot(p,w)-o)*.0125,dot(p,vec2(-w.y,w.x))*.0085+o*.0011),0.).r);}
+float gust(vec2 p){return gustAt(p,uWo.y);}
 // animated blue noise, k picks an independent sequence
 float blue(ivec2 p,int k){float b=texelFetch(tBlue,(p+ivec2(k*23,k*37))&63,0).r;return fract(b+(uFrame+float(k)*7.)*.61803399+.5/256.);}
 vec2 blue2(ivec2 p,int k){return vec2(blue(p,k),blue(p,k+5));}
@@ -33,7 +37,7 @@ export const LIGHTS=`
 uniform int uLN;uniform vec4 uLPos[MAXL];/* xyz, source radius */uniform vec4 uLCol[MAXL];/* rgb, range */uniform vec4 uLMove[MAXL];/* sway of the flame xyz, has shadow */
 uniform vec4 uLBody[MAXL];/* what a mirror shows: half width, half height, brightness, 1 = the simulated flame */
 uniform sampler2DArray tSh,tShD;uniform float uShRes,uShResD;uniform int uDyn;/* what moves has its own maps: bit per light, bit 8 = sun */
-uniform vec3 uMoonDir,uMoonCol;uniform mat4 uMoonVP;uniform sampler2D tMoon,tMoonD;
+uniform vec3 uMoonDir,uMoonCol,uMoonK;/* 1/width, 1/height, depth of its map in metres */uniform vec4 uCl;/* clouds: drift x,z, 1/size, how dark */uniform mat4 uMoonVP;uniform sampler2D tMoon,tMoonD;
 float shLook(int l,vec3 d){vec3 a=abs(d);float m;vec2 u;int f;
  if(a.x>=a.y&&a.x>=a.z){m=a.x;if(d.x>0.){f=0;u=vec2(d.z,d.y);}else{f=1;u=vec2(-d.z,d.y);}}
  else if(a.y>=a.z){m=a.y;if(d.y>0.){f=2;u=vec2(d.x,d.z);}else{f=3;u=vec2(-d.x,d.z);}}
@@ -43,7 +47,9 @@ float sunZ(vec2 u){float z=texture(tMoon,u).r;if((uDyn>>8&1)==1)z=min(z,texture(
 float atten(float d2,float range){float x=d2/(range*range);float w=sat(1.-x*x);return w*w/(d2+.02);}
 // one tap, for rain, splashes and fog
 float shTap(int i,vec3 p){if(uLMove[i].w<.5)return 1.;vec3 d=p-uLPos[i].xyz;return shLook(i,d)>length(d)-.06?1.:0.;}
-float moonTap(vec3 p){vec4 q=uMoonVP*vec4(p,1.);vec3 s=q.xyz*.5+.5;if(any(lessThan(s,vec3(0)))||any(greaterThan(s,vec3(1))))return 1.;return sunZ(s.xy)>s.z-.0015?1.:0.;}
+float moonTap(vec3 p){vec4 q=uMoonVP*vec4(p,1.);vec3 s=q.xyz*.5+.5;if(any(lessThan(s,vec3(0)))||any(greaterThan(s,vec3(1))))return 1.;return sunZ(s.xy)>s.z-.05/uMoonK.z?1.:0.;}
+// clouds pass before the moon: 1 in the clear, less under them. The same for ground, fog and flakes
+float cloud(vec3 p){vec2 q=(p.xz-uMoonDir.xz/max(uMoonDir.y,.2)*p.y)*uCl.z+uCl.xy;float n=textureLod(tNoise,q,0.).r*.72+textureLod(tNoise,q*2.6+.3,0.).g*.28;return 1.-uCl.w*(1.-smoothstep(.34,.56,n));}
 `;
 
 // sky and captured surroundings, prefiltered by three (PMREM cube: roughness 0..1 over the mips, the last one is diffuse light)

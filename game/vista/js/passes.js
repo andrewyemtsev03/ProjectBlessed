@@ -64,8 +64,18 @@ void main(){float d=textureLod(tD,vUv,0.).r;o=vec4(0);if(d>=1.)return;vec4 g=tex
   vec2 pu=r.xy-textureLod(tG2,r.xy,0.).xy;vec3 c=textureLod(tPrev,pu,0.).rgb;c/=1.+luma(c)*.05;s+=vec4(c,1.)*w*r.w;cs2+=w*r.w;ws+=w;}
  float conf=ws>0.?cs2/ws:0.;conf*=1.-smoothstep(uMaxR*.75,uMaxR,g.z);vec3 c=cs2>0.?s.rgb/cs2:vec3(0);o=vec4(mix(env,c,conf),conf);}`;
 
+// 6a. the moon's light on what is seen: how much of it gets past rock, chains and clouds
+export const KEY=`${top()}${GB}${LIGHTS}uniform int uBl,uPf;uniform float uSunS;out vec4 o;
+// the key light. Its shadows start crisp at the foot of a thing and soften with length. Taps are laid out on the surface itself, so a light this low needs no thick bias
+float moonSh(vec3 P,vec3 N,ivec2 px){vec3 p=P+N*.018;vec4 q=uMoonVP*vec4(p,1.);vec3 s=q.xyz*.5+.5;if(any(lessThan(s,vec3(0)))||any(greaterThan(s,vec3(1))))return 1.;float n=blue(px,15),nl=max(dot(N,uMoonDir),.02);
+ vec3 a=uMoonDir-N*nl;float al=length(a);vec3 t=al>.05?a/al:normalize(cross(N,vec3(.3,.1,.9))),b=cross(N,t);mat3 M=mat3(uMoonVP);vec3 T=M*t*.5*min(1./nl,2.6),B=M*b*.5;float iz=1./uMoonK.z,sr=.34,bd=0.,bn=0.;
+ for(int k=0;k<uBl;k++){vec2 d=disk(k,uBl,n)*sr;vec3 u=s+T*d.x+B*d.y;float z=sunZ(u.xy);if(z<u.z-(.02+length(d)*.30)*iz){bd+=u.z-z;bn+=1.;}}if(bn<.5)return 1.;
+ float r=clamp(bd/bn*uMoonK.z*uSunS,.010,sr),v=0.;for(int k=0;k<uPf;k++){vec2 d=disk(k,uPf,n)*r;vec3 u=s+T*d.x+B*d.y;v+=sunZ(u.xy)>u.z-(.012+length(d)*.30)*iz?1.:0.;}return v/float(uPf);}
+void main(){float d=textureLod(tD,vUv,0.).r;o=vec4(1);if(d>=1.)return;vec3 P=worldAt(vUv,d),N=octD(textureLod(tG1,vUv,0.).xy);float fl=textureLod(tG2,vUv,0.).w,nl=dot(N,uMoonDir);if(fl==0.&&nl<=0.){o=vec4(0,0,0,1);return;}
+ float cl=cloud(P);o=vec4(cl*moonSh(P,nl>.05?N:normalize(N+uMoonDir*(.1-nl)),ivec2(gl_FragCoord.xy)),cl,0.,1.);}`;
+
 // 6. light: lamps with soft shadows, contact shadows, moon, bounce, reflections
-export const LIT=`${top()}${GB}${LIGHTS}${ENV}${BRDF}uniform sampler2D tGI,tRef,tSky,tFire;uniform vec2 uHalf;uniform int uBl,uPf,uCs;uniform float uAmb,uGI,uSkyI,uSkyRot;uniform vec3 uSkyTint,uGround;uniform sampler2D tPrev;uniform vec4 uDeep;/* top, bottom, light left down there */uniform float uSunS,uGlint,uSkyCap;out vec4 o;
+export const LIT=`${top()}${GB}${LIGHTS}${ENV}${BRDF}uniform sampler2D tGI,tRef,tSky,tFire,tKey;uniform vec2 uHalf;uniform int uBl,uPf,uCs;uniform float uAmb,uGI,uSkyI,uSkyRot;uniform vec3 uSkyTint,uGround;uniform sampler2D tPrev;uniform vec4 uDeep;/* top, bottom, light left down there */uniform float uSunS,uGlint,uSkyCap;out vec4 o;
 // ice crystals: one tiny mirror per cell, cells as big as a pixel so that they neither swim nor crawl
 float glint(vec3 P,vec3 N,vec3 H,float z,out float on){float px=z/(abs(uP[1][1])*uRes.y*.5),s=max(exp2(ceil(log2(px*1.3))),.0012);vec3 c=floor(P/s);vec2 a=hash22(c.xz+c.y*17.31),b=hash22(c.zy*1.7+c.x*3.11+5.);on=step(.955,a.x);if(on<.5)return 0.;vec3 n=normalize(N+(vec3(a.y,b)-.5)*1.7);float h=sat(dot(n,H));return pow(h,420.);}
 // flames and lamp glass are not in the depth buffer, so mirrors find them here
@@ -79,7 +89,6 @@ float shadow(int i,vec3 P,vec3 N,vec3 L,float dist,ivec2 px){if(uLMove[i].w<.5)r
  if(bn<.5)return 1.;bd/=bn;float pr=clamp(R*(len-bd)/max(bd,.05),len*1.2/uShRes,.35);vec3 mv=uLMove[i].xyz;mv-=f*dot(mv,f);vec3 sh=-mv*(len-bd)/max(bd,.08);
  float v=0.;for(int k=0;k<uPf;k++){vec2 q=disk(k,uPf,n)*pr;float s=shLook(i,d+sh+t*q.x+b*q.y);v+=s>len-.012-len*.004-length(q)*min(slope,3.)*.7?1.:0.;}return v/float(uPf);}
 float contact(vec3 Pv,vec3 Lv,float len,float j,float bias){vec3 a=Pv+Lv*bias;float st=len/float(uCs);for(int i=0;i<uCs;i++){vec3 q=a+Lv*(float(i)+j)*st;vec4 c=uP*vec4(q,1.);vec2 u=c.xy/c.w*.5+.5;if(any(lessThan(u,vec2(0)))||any(greaterThan(u,vec2(1))))return 1.;float z=linZ(textureLod(tD,u,0.).r),dz=-q.z-z;if(dz>.002-q.z*.0008&&dz<.05+len*.25)return smoothstep(.5,1.,float(i)/float(uCs))*.6;}return 1.;}
-float moonSh(vec3 P,vec3 N,ivec2 px){vec4 q=uMoonVP*vec4(P+N*.04,1.);vec3 s=q.xyz*.5+.5;if(any(lessThan(s,vec3(0)))||any(greaterThan(s,vec3(1))))return 1.;float n=blue(px,15),v=0.;for(int k=0;k<uPf;k++){vec2 d=disk(k,uPf,n)*.0035;v+=sunZ(s.xy+d*uSunS)>s.z-.0012-.0016*(uSunS-1.)?1.:0.;}return v/float(uPf);}
 void main(){float d=textureLod(tD,vUv,0.).r;ivec2 px=ivec2(gl_FragCoord.xy);
  if(d>=1.){vec3 r=normalize(worldAt(vUv,.9999)-uCam);float cr=cos(uSkyRot),sr=sin(uSkyRot);vec3 q=vec3(r.x*cr-r.z*sr,max(r.y,.004),r.x*sr+r.z*cr);vec3 c=textureLod(tSky,vec2(atan(q.z,q.x)/(2.*PI)+.5,asin(q.y)/PI+.5),0.).rgb*uSkyTint*uSkyI;{float l=luma(c);if(l>uSkyCap)c=vec3(.79,1.,1.20)*uSkyCap;}/* a storm hides the bright horizon the light comes from */o=vec4(mix(uGround,c,uGround.r<0.?1.:smoothstep(-.06,.0,r.y)),1.);return;}
  vec4 g0=textureLod(tG0,vUv,0.),g1=textureLod(tG1,vUv,0.),g2=textureLod(tG2,vUv,0.);vec3 em=textureLod(tG3,vUv,0.).rgb;vec3 al=g0.rgb*g0.rgb;float me=g0.a,ro=g1.z,fl=g2.w,wat=max(-fl,0.),sno=fl>=2.&&fl<3.5?fl-2.:0.,ice=fl>=4.?fl-4.:0.,fol=fl>0.&&fl<1.5?fl:0.;vec3 N=octD(g1.xy);
@@ -94,7 +103,8 @@ void main(){float d=textureLod(tD,vUv,0.).r;ivec2 px=ivec2(gl_FragCoord.xy);
   float mir=smoothstep(.24,.08,ro)*step(1e-3,uLBody[i].z);if(mir>0.)spc+=body(i,P,reflect(-V,N),ro)*s*mir*F_Sch(f0,nv);
   if(nl>0.){vec3 r=reflect(-V,N),cr=dot(D,r)*r-D,cp=D+cr*sat(R/max(length(cr),1e-4));vec3 Ls=normalize(cp),H=normalize(Ls+V);float a2=sat(a+R/(2.*dist)),nz=a/max(a2,1e-4);nz*=nz;float nls=max(dot(N,Ls),0.),nh=sat(dot(N,H));
    spc+=E*nls*D_GGX(nh,max(a,.0025))*nz*V_Smith(nv,max(nls,.001),a)*F_Sch(f0,sat(dot(V,H)))*(1.-mir);}}
- {float nl=dot(N,uMoonDir);if(ice>0.)spc+=uMoonCol*ice*vec3(.66,.84,.95)*.10*pow(sat(.35-nl),4.)*moonSh(P,-N,px);if(nl>0.){float s=moonSh(P,N,px);if(s>0.){if(uCs>0)s*=contact(Pv,mat3(uV)*uMoonDir,.25,j,.004-Pv.z*.0012);vec3 E=uMoonCol*s;dif+=E*mix(nl,sat((nl+.3)/1.3),sno*.6)/PI;vec3 H=normalize(uMoonDir+V);if(sno>0.){float on;spc+=E*glint(P,N,H,length(P-uCam),on)*on*uGlint*sno*nl*.7;}float am=max(a,.05);spc+=E*nl*D_GGX(sat(dot(N,H)),am)*V_Smith(nv,nl,am)*F_Sch(f0,sat(dot(V,H)));}}}
+ {float nl=dot(N,uMoonDir),key=textureLod(tKey,vUv,0.).r;if(ice>0.)spc+=uMoonCol*ice*vec3(.66,.84,.95)*.10*pow(sat(.35-nl),4.)*key;float wr=sat((nl+.22)/1.22);if(nl>0.||(sno>0.&&wr>0.)||fol>0.){float s=key;if(s>0.){if(uCs>0&&fol<=0.)s*=contact(Pv,mat3(uV)*uMoonDir,.34,j,.004-Pv.z*.0012);nl=max(nl,0.);vec3 E=uMoonCol*s;dif+=E*nl/PI;if(fol>0.)dif+=E*fol*.5*sat(-dot(N,uMoonDir)*.6+.4)/PI;vec3 H=normalize(uMoonDir+V);
+   if(sno>0.){/* light goes into the snow, wanders and leaves bluer; looking toward the moon the grains glow */float fw=pow(sat(dot(-V,uMoonDir)*.5+.5),3.);dif+=E*sno*((wr-nl)*vec3(.16,.28,.46)+wr*fw*vec3(.16,.21,.26))/PI;float on;spc+=E*glint(P,N,H,length(P-uCam),on)*on*uGlint*sno*nl;}float am=max(a,.05);spc+=E*nl*D_GGX(sat(dot(N,H)),am)*V_Smith(nv,nl,am)*F_Sch(f0,sat(dot(V,H)));}}}
  spc=min(spc,vec3(40.));
  // ambient, joined from half size with depth in mind
  float z=linZ(d);vec4 gi=vec4(0);float w=0.;vec2 b=vUv*uHalf-.5,fr=fract(b);b=(floor(b)+.5)/uHalf;for(int k=0;k<4;k++){vec2 q=vec2(k&1,k>>1),u=b+q/uHalf;float ww=(q.x>0.?fr.x:1.-fr.x)*(q.y>0.?fr.y:1.-fr.y)+.01;ww*=exp(-abs(linZ(textureLod(tD,u,0.).r)-z)/(z*.01+.005));gi+=textureLod(tGI,u,0.)*ww;w+=ww;}gi/=max(w,1e-5);
@@ -107,31 +117,31 @@ void main(){float d=textureLod(tD,vUv,0.).r;ivec2 px=ivec2(gl_FragCoord.xy);
  ref*=deep;o=vec4(max(df*dif+spc+ref+em,vec3(0)),1.);if(any(isnan(o))||any(isinf(o)))o=vec4(0,0,0,1);}`;
 
 // 7. fog and light in the air. Samples are placed by angle around each lamp, so halos are smooth with few steps
-export const VOL=`${top()}${LIGHTS}uniform sampler2D tD;uniform vec4 uFog;/* density, height, floor density, wind */uniform vec3 uFogC,uFogM;uniform int uSt;uniform float uG,uAir;uniform vec4 uBank,uVeil;/* bank: top, softness, density, size of the billows. veil: density, height, size, speed */uniform vec3 uBankC,uBankD,uFogF;uniform vec4 uShaft;/* reach, forward, -, - */out vec4 o;
+export const VOL=`${top()}${LIGHTS}uniform sampler2D tD;uniform vec4 uFog;/* density, height, floor density, wind */uniform vec3 uFogC,uFogM;uniform int uSt;uniform float uG,uAir;uniform vec4 uBank,uVeil;/* bank: top, softness, density, size of the billows. veil: density, height, size, speed */uniform vec3 uBankC,uBankD,uFogF;uniform vec4 uShaft;/* reach, forward, how much moon the bank takes, top of the lit air */out vec4 o;
 float dens(vec3 p){return uFog.x*exp(-max(p.y,0.)/uFog.y)+uFog.z;}
 float tau(vec3 a,vec3 r,float t){float k=r.y/uFog.y;float e=exp(-max(a.y,0.)/uFog.y);float h=abs(k)<1e-3?t:(1.-exp(-min(k*t,30.)))/k;if(k<0.)h=min(h,t*exp(min(-k*t,8.)));return max(uFog.x*e*h,0.)+uFog.z*t;}
-float smoke(vec3 p){vec2 w=vec2(uTime*uFog.w,uTime*uFog.w*.4);float a=textureLod(tNoise,p.xz*.07+p.y*.05-w*.07,0.).r,b=textureLod(tNoise,p.xz*.19+vec2(p.y*.16,-p.y*.13)-w*.16+.4,0.).g;return sat(a*b*3.6-.18)*1.35+.35;}
+float smoke(vec3 p){vec2 w=uWd.xy*uWo.x*uFog.w*.45;float a=textureLod(tNoise,p.xz*.07+p.y*.05-w*.07,0.).r,b=textureLod(tNoise,p.xz*.19+vec2(p.y*.16,-p.y*.13)-w*.16+.4,0.).g;return sat(a*b*3.6-.18)*1.35+.35;}
 float hg(float c,float g){float g2=g*g;return (1.-g2)/(4.*PI*pow(1.+g2-2.*g*c,1.5));}
 void main(){float d=textureLod(tD,vUv,0.).r;vec3 E=worldAt(vUv,d)-uCam;float L=length(E);vec3 r=E/L;L=d>=1.?mix(1600.,900.,sat(r.y*3.)):min(L,240.);ivec2 px=ivec2(gl_FragCoord.xy);
  float T=exp(-tau(uCam,r,L));vec3 S=mix(uFogC,uFogF,1.-exp(-L*.012))*(1.-T);
  // the bank: thick billowing fog that fills whatever lies below its top, lit from the sky, darker the deeper you look
- if(uBank.z>0.){float top=uBank.x+uBank.y*2.2,t0=r.y<0.?max((top-uCam.y)/r.y,0.):0.,t1=r.y>0.?min((top-uCam.y)/r.y,L):L;if(t1>t0){int n=uSt*2;float len=min(t1-t0,130.),j=blue(px,17),bt=1.;vec3 bs=vec3(0);vec3 w=vec3(uTime*uFog.w*.55,uTime*.03,uTime*uFog.w*.16);
+ if(uBank.z>0.){float top=uBank.x+uBank.y*2.2,t0=r.y<0.?max((top-uCam.y)/r.y,0.):0.,t1=r.y>0.?min((top-uCam.y)/r.y,L):L;if(t1>t0){int n=uSt*2;float len=min(t1-t0,130.),j=blue(px,17),bt=1.;vec3 bs=vec3(0);vec3 w=vec3(uWd.x*uWo.x*uFog.w*.20,uTime*.17,uWd.y*uWo.x*uFog.w*.20);float mph=.35+hg(dot(r,uMoonDir),.45)*8.;
   for(int k=0;k<n;k++){float a=(float(k)+j)/float(n),dt=len*(2.*a+.25)/(1.25*float(n));float t=t0+len*(a*a+.25*a)/1.25;vec3 p=uCam+r*t;float f1=textureLod(tN3,(p-w*2.)/uBank.w,0.).r,f2=textureLod(tN3,(p-w*3.4)/(uBank.w*.29),0.).g;float nn=f1*.72+f2*.28;
-   float hy=p.y-uBank.x,dn=smoothstep(uBank.y,-uBank.y*2.2,hy+(nn-.5)*uBank.y*3.2)*smoothstep(.40,.60,nn+.24*sat((uBank.x-p.y)*.05));float fh=smoothstep(.34,.60,textureLod(tN3,(p-w)/(uBank.w*3.7)+.17,0.).r+.35*sat((uBank.x-p.y)*.035));dn*=.12+.88*fh;
+   float gu=gust(p.xz);float hy=p.y-uBank.x-gu*uBank.y*.55,dn=smoothstep(uBank.y,-uBank.y*2.2,hy+(nn-.5)*uBank.y*3.2)*smoothstep(.40,.60,nn+.24*sat((uBank.x-p.y)*.05));float fh=smoothstep(.34,.60,textureLod(tN3,(p-w)/(uBank.w*3.7)+.17,0.).r+.35*sat((uBank.x-p.y)*.035));dn*=.12+.88*fh;
    // flat torn sheets that drift over the bank, one above the other
    float f3=textureLod(tN3,(p-w*1.4)*vec3(1.,3.1,1.)/(uBank.w*.95)+.41,0.).r*.68+f2*.32;dn=max(dn,smoothstep(.47,.70,f3)*smoothstep(uBank.y*2.1,-uBank.y*.3,hy)*.34);if(dn<=.002)continue;dn*=uBank.z;
-   float up=textureLod(tN3,(p+vec3(.4,1.,.2)*uBank.w*.09-w*2.)/uBank.w,0.).r;float u2=textureLod(tN3,(p+vec3(.5,1.,.1)*uBank.w*.035-w*3.4)/(uBank.w*.29),0.).g;float li=sat(.30+(f1-up)*9.+(f2-u2)*3.4)*exp(-max(uBank.x-p.y,0.)*.045);vec3 c=mix(uBankD,uBankC,li*mix(.42,1.25,smoothstep(.36,.62,textureLod(tN3,(p-w*1.2)/(uBank.w*2.1)+.63,0.).g)));float e=exp(-dn*dt);bs+=bt*(1.-e)*c;bt*=e;if(bt<.01)break;}
+   vec3 ld=normalize(uMoonDir+vec3(0.,.35,0.));float up=textureLod(tN3,(p+ld*uBank.w*.10-w*2.)/uBank.w,0.).r;float u2=textureLod(tN3,(p+ld*uBank.w*.035-w*3.4)/(uBank.w*.29),0.).g;/* the side of a billow that looks at the moon is bright, the other one is in its own shade */float li=smoothstep(-.10,.62,.16+(f1-up)*2.6+(f2-u2)*1.1)*exp(-max(uBank.x-p.y,0.)*.05);vec3 c=mix(uBankD,uBankC,li*mix(.42,1.25,smoothstep(.36,.62,textureLod(tN3,(p-w*1.2)/(uBank.w*2.1)+.63,0.).g)));if(uShaft.z>0.)c+=uMoonCol*uShaft.z*mph*moonTap(p)*cloud(p)*(.04+li*li*1.5)*exp(-max(uBank.x-p.y,0.)*.10);float e=exp(-dn*dt);bs+=bt*(1.-e)*c;bt*=e;if(bt<.01)break;}
   float Tb=exp(-tau(uCam,r,t0));S=S*mix(1.,bt,.6)+bs*Tb;T*=bt;}}
- // snow torn off the ledges by the wind
- if(uVeil.x>0.){int n=uSt;float len=min(L,46.),j=blue(px,19),vt=0.;for(int k=0;k<n;k++){float t=(float(k)+j)/float(n)*len;vec3 p=uCam+r*t;vec3 q=vec3(p.x-uTime*uVeil.w,p.y*1.9+uTime*.35,p.z-uTime*uVeil.w*.3)/uVeil.z;float a=textureLod(tN3,q*vec3(.45,1.,1.),0.).r*textureLod(tN3,q*vec3(1.1,2.3,2.3)+.37,0.).g;vt+=smoothstep(.24,.62,a)*exp(-abs(p.y-1.)/uVeil.y)*smoothstep(1.5,8.,t);}
-  vt=1.-exp(-vt*len/float(n)*uVeil.x);S=mix(S,uFogF*1.15,vt);T*=1.-vt;}
+ // the air above the ground: haze, and snow the gusts tear off the ledges. The moon draws shafts in it wherever rock, posts or clouds break its light
+ {float top=uShaft.w,t0=r.y<0.?max((top-uCam.y)/r.y,0.):0.,t1=min(L,t0+uShaft.x);if(r.y>0.&&uCam.y>top)t1=t0;if(t1>t0){float j=blue(px,3),vt=0.,mt=0.;int n=uSt+3;float st=(t1-t0)/float(n);vec3 s=vec3(0);float ph=mix(1.,hg(dot(r,uMoonDir),.62)*4.*PI,uShaft.y);
+  for(int k=0;k<n;k++){float t=t0+(float(k)+j)*st;vec3 p=uCam+r*t;float ve=0.;if(uVeil.x>0.){float gu=gust(p.xz);vec3 q=vec3(dot(p.xz,uWd.xy)-uWo.x*uVeil.w,p.y*1.9+uTime*.35,dot(p.xz,vec2(-uWd.y,uWd.x)))/uVeil.z;float a=textureLod(tN3,q*vec3(.45,1.,1.),0.).r*textureLod(tN3,q*vec3(1.1,2.3,2.3)+.37,0.).g;ve=smoothstep(.20,.60,a)*exp(-abs(p.y-.4)/uVeil.y)*smoothstep(1.5,8.,t)*(.25+1.9*gu)*uVeil.x;}
+   float m=moonTap(p)*cloud(p),tr=exp(-vt*st-tau(uCam,r,t));s+=(uFogF*1.1+uFogM*m*ph*2.2)*ve*tr;s+=uFogM*m*ph*dens(p)*smoke(p)*tr;vt+=ve;}
+  S=S*mix(1.,exp(-vt*st),.7)+s*st;T*=exp(-vt*st);}}
  for(int i=0;i<uLN;i++){vec3 lp=uLPos[i].xyz+uLMove[i].xyz;float rg=uLCol[i].w,td=dot(lp-uCam,r);vec3 cl=uCam+r*td;float D=length(cl-lp);if(D>rg)continue;float hw=sqrt(rg*rg-D*D),t0=max(td-hw,0.),t1=min(td+hw,L);if(t1<=t0)continue;
   D=max(D,.03+uLPos[i].w*.8);float a0=atan((t0-td)/D),a1=atan((t1-td)/D);int n=uSt;float j=blue(px,9+i);vec3 s=vec3(0);
   for(int k=0;k<n;k++){float an=mix(a0,a1,(float(k)+j)/float(n)),t=td+D*tan(an);vec3 p=uCam+r*t;vec3 dl=p-lp;float dd=length(dl);float x=dd/rg,win=sat(1.-x*x*x*x);// the 1/r2 falls out of the angular sampling
    float ph=hg(dot(dl/dd,-r),uG)*.6+.4/(4.*PI);s+=dens(p)*smoke(p)*win*win*ph*exp(-tau(uCam,r,t))*shTap(i,p);}
   S+=uLCol[i].rgb*s*(a1-a0)/(D*float(n))*uAir;}
- // light from the sky's one bright direction: shafts wherever something breaks it up
- if(uFogM.x+uFogM.y+uFogM.z>0.){float j=blue(px,3);int n=uSt+2;float m=min(L,uShaft.x);vec3 s=vec3(0);for(int k=0;k<n;k++){float t=(float(k)+j)/float(n)*m;vec3 p=uCam+r*t;s+=dens(p)*smoke(p)*exp(-tau(uCam,r,t))*moonTap(p);}S+=uFogM*s*m/float(n)*mix(1.,hg(dot(r,uMoonDir),.72)*4.*PI,uShaft.y);}
  o=vec4(min(S,vec3(30.)),T);if(any(isnan(o)))o=vec4(0,0,0,1);}`;
 export const FOG=`${top()}uniform sampler2D tNow,tVol,tD;uniform vec2 uHalf;out vec4 o;
 void main(){vec4 c=texelFetch(tNow,ivec2(gl_FragCoord.xy),0);float z=linZ(texelFetch(tD,ivec2(gl_FragCoord.xy),0).r);vec4 v=vec4(0);float w=0.;vec2 b=vUv*uHalf-.5,fr=fract(b);b=(floor(b)+.5)/uHalf;for(int k=0;k<4;k++){vec2 q=vec2(k&1,k>>1),u=b+q/uHalf;float ww=(q.x>0.?fr.x:1.-fr.x)*(q.y>0.?fr.y:1.-fr.y)+.002;ww*=1./(.02+abs(linZ(textureLod(tD,u,0.).r)-z)/z);v+=textureLod(tVol,u,0.)*ww;w+=ww;}v/=w;o=vec4(c.rgb*v.a+v.rgb,1.);}`;
@@ -147,8 +157,8 @@ void main(){vec2 ip=vUv*uRes;ivec2 c0=ivec2(floor(ip));ivec2 mx=ivec2(uRes)-1;ve
   float k=exp(-2.29*dot(dl,dl)*uSharp);s+=c*k;w+=k;best=max(best,k);m+=c;m2+=c*c;float d=texelFetch(tD,q,0).r;if(d<dm){dm=d;dp=q;}}
  s/=w;m/=9.;vec3 sd=sqrt(max(m2/9.-m*m,0.));vec2 v=texelFetch(tG2,dp,0).xy;if(dm>=1.){vec4 q=uPVPn*vec4(worldAt(vUv,.99999),1.);v=vUv-(q.xy/q.w*.5+.5);}
  vec2 p=vUv-v;if(uCut>.5||any(lessThan(p,vec2(0)))||any(greaterThan(p,vec2(1)))){o=vec4(itm(IY(s)),1.);return;}
- vec3 h=Y(cat(tHis,p,uOut));float mvp=length(v*uOut);float g=mix(2.7,.95,sat(mvp*.6));vec3 e=sd*g+1e-4,q=h-m;vec3 u=abs(q/e);float mu=max(u.x,max(u.y,u.z));if(mu>1.)h=m+q/mu;
- float a=mix(.030,.13,sat(mvp*.12))*mix(.35,1.,best);o=vec4(itm(max(IY(mix(h,s,a)),0.)),1.);if(any(isnan(o))||any(isinf(o)))o=vec4(0,0,0,1);}`;
+ vec3 h=Y(cat(tHis,p,uOut));float mvp=length(v*uOut);float g=mix(3.2,.95,sat(mvp*.6));vec3 e=sd*g+1e-4,q=h-m;vec3 u=abs(q/e);float mu=max(u.x,max(u.y,u.z));if(mu>1.)h=m+q/mu;
+ float a=mix(.021,.115,sat(mvp*.12))*mix(.35,1.,best);o=vec4(itm(max(IY(mix(h,s,a)),0.)),1.);if(any(isnan(o))||any(isinf(o)))o=vec4(0,0,0,1);}`;
 
 // 9. depth of field, only in the inspect camera
 export const DOF=`${top()}uniform sampler2D tNow,tD;uniform float uFocus,uAper,uMaxC;uniform vec2 uOut;out vec4 o;

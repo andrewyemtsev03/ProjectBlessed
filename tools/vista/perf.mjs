@@ -1,6 +1,6 @@
 // node perf.mjs [tiers] : GPU milliseconds per pass and uncapped frame rate at 1920x1080 on the real card (headless Edge, D3D11)
 import {chromium} from 'playwright-core';import {spawn} from 'node:child_process';import {fileURLToPath as F} from 'node:url';
-const port=8200+Math.floor(Math.random()*700),srv=spawn(process.execPath,[F(new URL('node_modules/http-server/bin/http-server',import.meta.url)),F(new URL('../../game',import.meta.url)),'-p',port,'-c-1','-s','-a','127.0.0.1'],{stdio:'ignore'});let b;
+const port=8200+Math.floor(Math.random()*700),srv=spawn(process.execPath,[F(new URL('node_modules/http-server/bin/http-server',import.meta.url)),process.env.GAME||F(new URL('../../game',import.meta.url)),'-p',port,'-c-1','-s','-a','127.0.0.1'],{stdio:'ignore'});let b;
 try{await new Promise(r=>setTimeout(r,700));b=await chromium.launch({headless:true,channel:'msedge',args:['--mute-audio','--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--disable-frame-rate-limit','--disable-gpu-vsync']});const p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log(e.message));
 await p.goto(`http://127.0.0.1:${port}/vista/?shot&dpr=1`);await p.waitForFunction(()=>window.VISTA?.ready,null,{timeout:60000});await p.waitForTimeout(1500);
 console.log(await p.evaluate(()=>{const g=VISTA.r.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e.UNMASKED_RENDERER_WEBGL)}));

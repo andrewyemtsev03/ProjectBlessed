@@ -9,7 +9,7 @@ export const WET={uWet:{value:1},tRoof:{value:null},uRoofVP:{value:new THREE.Mat
  uSnow:{value:0},uFrost:{value:0},uGlaze:{value:0},uSnowCol:{value:new THREE.Color(.80,.845,.90)},tSN:{value:null},tSP:{value:null},uHeatN:{value:0},uHeat:{value:Array.from({length:6},()=>new THREE.Vector4())},uSweptN:{value:0},uSwept:{value:Array.from({length:12},()=>new THREE.Vector4())},
  tTrail:{value:null},uTrailR:{value:new THREE.Vector4(0,0,1,1)},uTrailD:{value:0},uWindD:{value:new THREE.Vector2(1,0)}};// weather.js, world.js and trail.js fill these
 
-const VS=`${HEAD}
+const VS=`${HEAD}${FRAME}
 in vec3 position;in vec3 normal;in vec2 uv;
 #ifdef USE_COLOR
 in vec3 color;
@@ -17,7 +17,17 @@ in vec3 color;
 #ifdef USE_INSTANCING
 in mat4 instanceMatrix;
 #endif
-uniform mat4 modelMatrix,uPrevModel;uniform mat4 uVP,uVPn,uPVPn;uniform vec2 uUvS,uUvO;
+#if defined(USE_INSTANCING)&&defined(DYNAMIC)
+in mat4 aPrevM;
+#endif
+#ifdef OWN
+in vec3 aPrev;/* a shape bent anew every frame brings where it was */
+#endif
+#ifdef SWAY
+in float aSway;/* stalks and twigs: 0 at the root, 1 where the wind has them */
+vec3 swayAt(vec3 p,float t,float o){float g=gustAt(p.xz,o),h=dot(p,vec3(5.1,3.7,4.3));vec2 w=uWd.xy*(.05+.30*g+.09*g*sin(t*7.3+h))+vec2(-uWd.y,uWd.x)*(.012+.075*g)*sin(t*11.7+h*1.7);return vec3(w.x,-.35*length(w)*g,w.y);}
+#endif
+uniform mat4 modelMatrix,uPrevModel;uniform vec2 uUvS,uUvO;
 out vec3 vP,vN,vCol,vL;out vec2 vUv;out vec4 vPrev;
 void main(){
  mat4 M=modelMatrix;vec2 off=vec2(0);vCol=vec3(1);
@@ -30,16 +40,33 @@ void main(){
  off=vec2(fract(r*91.7),fract(r*53.3));vCol*=mix(.55,1.25,fract(r*17.3));
  #endif
 #endif
- vec4 w=M*vec4(position,1.);vP=w.xyz;vN=mat3(M)*(normal/vec3(dot(M[0].xyz,M[0].xyz),dot(M[1].xyz,M[1].xyz),dot(M[2].xyz,M[2].xyz)));
+ vec4 w=M*vec4(position,1.),wp=w;
+#ifdef SWAY
+ vec3 at0=w.xyz;w.xyz+=swayAt(at0,uTime,uWo.y)*aSway;wp.xyz+=swayAt(at0,uTime-uDt,uWo.w)*aSway;
+#endif
+ vP=w.xyz;vN=mat3(M)*(normal/vec3(dot(M[0].xyz,M[0].xyz),dot(M[1].xyz,M[1].xyz),dot(M[2].xyz,M[2].xyz)));
  vUv=uv*uUvS+uUvO+off;
-#ifdef DYNAMIC
+#if defined(DYNAMIC)&&defined(USE_INSTANCING)
+ vPrev=modelMatrix*aPrevM*vec4(position,1.);vL=position+vec3(1.37,.71,2.03)*float(gl_InstanceID);
+#elif defined(OWN)
+ vPrev=vec4(aPrev,1.);vL=vec3(uv,uv.x*.7);
+#elif defined(DYNAMIC)
  vPrev=uPrevModel*vec4(position,1.);vL=position;
 #else
- vPrev=w;vL=w.xyz;
+ vPrev=wp;vL=w.xyz;
 #endif
  gl_Position=uVP*w;}`;
 
-const FS=`${HEAD}${FRAME}
+// relief only ever lies deeper than the face it is drawn on. Told so, the card can still skip what is hidden before it runs the shader
+const FS=`#if defined(GL_EXT_conservative_depth)&&(defined(POM)||defined(GROUND))
+#extension GL_EXT_conservative_depth : enable
+#define DEEPER
+#endif
+${HEAD}
+#ifdef DEEPER
+layout(depth_greater) out highp float gl_FragDepth;
+#endif
+${FRAME}
 in vec3 vP,vN,vCol,vL;in vec2 vUv;in vec4 vPrev;
 #ifdef DYNAMIC
 #define PN vL /* what moves carries its own pattern of snow and wear with it */
@@ -66,7 +93,7 @@ float vNoise(vec2 p){return textureLod(tNoise,p,0.).r;}
 float nR(vec3 p){return textureLod(tN3,p,0.).r;}float nG(vec3 p){return textureLod(tN3,p,0.).g;}
 float rain(vec3 p){vec4 q=uRoofVP*vec4(p,1.);vec2 u=q.xy*.5+.5;float s=0.;for(int i=0;i<4;i++){vec2 o=(vec2(i&1,i>>1)-.5)*.006+(vNoise(p.xz*.7)-.5)*.01;s+=step(textureLod(tRoof,u+o,0.).r-.12,p.y);}return any(greaterThan(abs(q.xy),vec2(.999)))?1.:s*.25;}
 // how far a point is out in the open, soft at the edge of a roof: snow blows in a little
-float open(vec3 p){vec4 q=uRoofVP*vec4(p,1.);if(any(greaterThan(abs(q.xy),vec2(.995))))return 1.;vec2 u=q.xy*.5+.5,k=vec2(uRoofVP[0].x,uRoofVP[2].y)*.5;float a=blue(ivec2(gl_FragCoord.xy),11),s=0.;for(int i=0;i<6;i++){vec2 o=disk(i,6,a)*.34-uWindD*.16;s+=step(textureLod(tRoof,u+o*k,0.).r-.16,p.y);}return s/6.;}
+float open(vec3 p){vec4 q=uRoofVP*vec4(p,1.);if(any(greaterThan(abs(q.xy),vec2(.995))))return 1.;vec2 u=q.xy*.5+.5,k=vec2(uRoofVP[0].x,uRoofVP[2].y)*.5;float a=blue(ivec2(gl_FragCoord.xy),11),s=0.;for(int i=0;i<6;i++){vec2 o=disk(i,6,a)*.34-uWindD*.16;s+=step(textureLod(tRoof,u+o*k,0.).r-.16,p.y);}return mix(s/6.,1.,smoothstep(.80,.985,max(abs(q.x),abs(q.y))));}
 // 1 at the fire, 0 where its warmth ends, negative outside
 float warmth(vec3 p){float w=-9.;for(int i=0;i<uHeatN;i++){vec3 d=p-uHeat[i].xyz;d.y*=1.3;w=max(w,1.-length(d)/uHeat[i].w);}return w;}
 float swept(vec3 p){float w=0.;for(int i=0;i<uSweptN;i++){vec2 d=p.xz-uSwept[i].xy;w=max(w,uSwept[i].w*smoothstep(1.,.45,length(d)/uSwept[i].z));}return w;}
@@ -98,7 +125,7 @@ void main(){
  // footprints: the view ray walks down into the pressed snow
  if(uTrailD>0.&&soft>.05&&G.y>.35&&dist<60.){float D=uTrailD*soft,nv=max(dot(V,G),.25);vec3 st=-V*(D/nv)/9.;vec3 q=P;float a=trail(P.xz).r+trail((P-V*(D/nv)).xz).r+trail((P-V*(D/nv)*.5).xz).r;
   if(a>.004){float t0=0.,j=blue(ivec2(gl_FragCoord.xy),2);q+=st*j*.5;float k=j*.5;for(int i=0;i<10;i++){if(trail(q.xz).r*9.<=k)break;q+=st;k+=1.;}q-=st*.5;vec3 mv=q-P;P=q;vP2=mv;uv+=vec2(dot(mv,gU),dot(mv,gV));
-   const float e=.028;vec2 c=trail(P.xz),x1=trail(P.xz+vec2(e,0)),x0=trail(P.xz-vec2(e,0)),y1=trail(P.xz+vec2(0,e)),y0=trail(P.xz-vec2(0,e));prs=c.r;pg=vec2((x1.r-x0.r)-(x1.g-x0.g)*.5,(y1.r-y0.r)-(y1.g-y0.g)*.5)*D/(2.*e);}}
+   const float e=.017;vec2 c=trail(P.xz),x1=trail(P.xz+vec2(e,0)),x0=trail(P.xz-vec2(e,0)),y1=trail(P.xz+vec2(0,e)),y0=trail(P.xz-vec2(0,e));prs=c.r;pg=vec2((x1.r-x0.r)-(x1.g-x0.g)*.5,(y1.r-y0.r)-(y1.g-y0.g)*.5)*D/(2.*e);}}
 #endif
  if(warm>-.1&&G.y>.6&&uFilm>0.)wl=mix(-.4,.30+.62*smoothstep(.30,.75,mA*.75+mB*.35),smoothstep(-.02,.2,warm));
 #ifdef PUDDLE
@@ -203,7 +230,7 @@ void main(){
    al=mix(al,sc,k);ro=mix(ro,mix(.78,.24,sl),k);N=normalize(mix(N,Ns,k));me*=1.-k;ao=mix(ao,mix(sp.r,1.,.4)*(1.-.35*sat(prs)),k);water*=1.-k;var*=1.-k;flag=k>.02?2.+.98*k*(1.-.7*sl):flag;
    if(dot(N,V)<.02)N=normalize(N+V*(.03-dot(N,V)));}}
 #ifdef ICE
- {float b1=textureLod(tNoise,vec2(dot(P.xz,vec2(.7,.7))*2.3,P.y*.55),0.).g,b2=textureLod(tNoise,P.xz*3.1+P.y*vec2(1.3,.7),0.).b;vec3 w=1.5*vec3(textureLod(tNoise,P.xy*vec2(3.,.8),0.).r-.5,0.,textureLod(tNoise,P.zy*vec2(3.,.8)+.4,0.).r-.5);
+ {vec3 I=PN;float b1=textureLod(tNoise,vec2(dot(I.xz,vec2(.7,.7))*2.3,I.y*.55),0.).g,b2=textureLod(tNoise,I.xz*3.1+I.y*vec2(1.3,.7),0.).b;vec3 w=1.5*vec3(textureLod(tNoise,I.xy*vec2(3.,.8),0.).r-.5,0.,textureLod(tNoise,I.zy*vec2(3.,.8)+.4,0.).r-.5);
   float k=flag>=2.&&flag<3.5?flag-2.:0.;if(k<.5){N=normalize(G+w*.55+vec3(0.,(b1-.5)*.35,0.));al=mix(vec3(.30,.42,.50),vec3(.72,.80,.86),smoothstep(.45,1.05,b2*.7+b1*.4)*.55);ro=.09+.22*smoothstep(.4,.8,b2);me=0.;ao=1.;flag=4.+.97*(1.-smoothstep(.50,1.05,b2*.7+b1*.4)*.42);water=0.;}}
 #endif
  // curvature of the final normal on screen widens the highlight (Tokuyoshi)
@@ -234,7 +261,8 @@ export const quality={steps:{value:44},mip:{value:0}};// set by the tier
    world: metres per repeat, lays the texture by world position instead of uv (cliffs, hand-made shapes)
    snow: 0..1.5 how readily snow lies here (1), ground: takes footprints, drift: is snow, ice: is ice, glaze: how much of the place's glaze ice it takes (1),
    shelter: how well a roof above keeps snow off it, 0 (the wind blows it in) .. 1    vertexColors: the geometry's colour multiplies the albedo
-   water {map,rect:[x,z,w,d]} puddles, cut: alpha test, foliage: light passes through, ember: glowing coals, scatter: random piece per instance */
+   water {map,rect:[x,z,w,d]} puddles, cut: alpha test, foliage: light passes through, ember: glowing coals, scatter: random piece per instance
+   dynamic: it moves, own: its vertices are set every frame (attribute aPrev: where they were), sway: the wind shakes it (attribute aSway 0..1 per vertex) */
 export function surface(o={}){
  const d={};const t=(k,f)=>{if(o[k])d[f]='';return{value:o[k]||none()}};
  const ns=o.normalScale;const sc=o.scale?[1/o.scale,1/o.scale]:o.repeat||[1,1];
@@ -244,7 +272,7 @@ export function surface(o={}){
   uNS:{value:Array.isArray(ns)?new THREE.Vector2(...ns):new THREE.Vector2(ns??1,ns??1)},uRough:{value:o.rough??1},uMetal:{value:o.metal??(o.arm?1:0)},uAlpha:{value:o.cut||0},uPor:{value:o.porous??.8},uDepth:{value:o.depth||0},
   uDetS:{value:o.detail?.scale||1},uDetA:{value:o.detail?.strength??.5},uVary:{value:o.vary??.5},uMoss:{value:o.moss||0},uGrime:{value:o.grime||0},uFol:{value:o.foliage||0},uFilm:{value:o.film??1},uAoS:{value:o.ao??1},uSat:{value:o.saturation??1},
   uWatR:{value:new THREE.Vector4(...(o.water?.rect||[0,0,1,1]))},uTri:{value:o.world?1/o.world:1},uSnowK:{value:o.drift?1.5:o.snow??1},uGlzK:{value:o.glaze??1},uShel:{value:o.shelter??1},uUvS:{value:new THREE.Vector2(...sc)},uUvO:{value:new THREE.Vector2(...(o.offset||[0,0]))},uPrevModel:{value:new THREE.Matrix4()}};
- if(o.depth)d.POM='';if(o.mix)d.VARY='';if(o.detail)d.DETAIL='';if(o.water)d.PUDDLE='';if(o.cut)d.CUT='';if(o.ember)d.EMBER='';if(o.scatter)d.SCATTER='';if(o.dynamic)d.DYNAMIC='';if(o.world)d.TRI='';if(o.ground||o.drift)d.GROUND='';if(o.drift)d.DRIFT='';if(o.ice)d.ICE='';if(o.vertexColors)d.USE_COLOR='';
+ if(o.depth)d.POM='';if(o.mix)d.VARY='';if(o.detail)d.DETAIL='';if(o.water)d.PUDDLE='';if(o.cut)d.CUT='';if(o.ember)d.EMBER='';if(o.scatter)d.SCATTER='';if(o.dynamic||o.own)d.DYNAMIC='';if(o.own)d.OWN='';if(o.sway)d.SWAY='';if(o.world)d.TRI='';if(o.ground||o.drift)d.GROUND='';if(o.drift)d.DRIFT='';if(o.ice)d.ICE='';if(o.vertexColors)d.USE_COLOR='';
  const m=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:VS,fragmentShader:FS,uniforms:u,defines:d,blending:THREE.NoBlending,side:o.doubleSided||o.foliage?THREE.DoubleSide:THREE.FrontSide,vertexColors:!!o.vertexColors});
  m.userData={surface:true,o,cut:o.cut?u.tC:null};return m;}
 export let FRAME_U={};export const setFrame=u=>{FRAME_U=u};

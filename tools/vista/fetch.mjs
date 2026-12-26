@@ -5,10 +5,10 @@ import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-
 import {dedup,prune,weld,textureCompress,meshopt,simplify,join,flatten} from '@gltf-transform/functions';import {MeshoptEncoder,MeshoptSimplifier} from 'meshoptimizer';
 const OUT='../../game/vista/';
 // id: [resolution of the packed files]
-const TEX={cobblestone_floor_07:2048,rock_wall_08:2048,worn_mossy_plasterwall:1024,rough_wood:1024,weathered_planks:1024,plastered_stone_wall:1024,rust_coarse_01:1024,roof_slates_03:1024,snow_02:1024,rock_tile_floor:2048,rock_face_03:2048,rough_linen:512};
+const TEX={rust_coarse_01:1024,snow_02:1024,rock_tile_floor:2048,rock_face_03:2048,rough_linen:512};
 // id: [source resolution, texture size, triangles to keep 0..1]
-const MODELS={street_lamp_01:['2k',1024,1],street_lamp_02:['2k',1024,1],wine_barrel_01:['2k',2048,1],wooden_crate_01:['2k',1024,1],wooden_bucket_01:['2k',1024,1],wooden_bucket_02:['1k',1024,1],large_castle_door:['2k',2048,1],large_iron_gate:['1k',1024,1],gothic_statue:['2k',2048,1],dry_branches_medium_01:['1k',1024,1],wooden_lantern_01:['2k',1024,1],rock_moss_set_02:['1k',1024,.5],street_rat:['1k',1024,1],wooden_axe_03:['1k',1024,1],kite_shield:['1k',1024,1],wicker_basket_01:['1k',1024,1],nettle_plant:['1k',1024,1],fern_02:["1k",1024,1],mountainside:["2k",2048,.3],namaqualand_cliff_02:["2k",2048,.3],rock_face_01:["2k",2048,1],rock_face_02:["2k",2048,1],namaqualand_boulder_03:["2k",1024,.14],namaqualand_boulder_04:["2k",1024,.14],rock_moss_set_01:["2k",1024,.6]};
-const SKY={overcast_soil_puresky:"2k",belfast_sunset_puresky:"2k"};
+const MODELS={dry_branches_medium_01:['1k',1024,1],wooden_lantern_01:['2k',1024,1],mountainside:["2k",2048,.3],namaqualand_cliff_02:["2k",2048,.3],rock_face_01:["2k",2048,1],rock_face_02:["2k",2048,1],namaqualand_boulder_03:["2k",1024,.14],namaqualand_boulder_04:["2k",1024,.14],rock_moss_set_01:["2k",1024,.6]};
+const SKY={belfast_sunset_puresky:"2k"};
 const get=async(url,f)=>{if(!fs.existsSync(f)){fs.mkdirSync(path.dirname(f),{recursive:true});const r=await fetch(url);if(!r.ok)throw Error(url+' '+r.status);fs.writeFileSync(f,Buffer.from(await r.arrayBuffer()))}return f};
 const files=async id=>JSON.parse(fs.readFileSync(await get('https://api.polyhaven.com/files/'+id,`raw/api/${id}.json`)));
 const [what,only]=process.argv.slice(2);const want=(k,id)=>(!what||what===k)&&(!only||only===id);

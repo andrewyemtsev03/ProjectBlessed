@@ -1,4 +1,4 @@
-// node stable.mjs [view] [tier] [--place=rain]: shimmer. World time stands still, only the camera's sub-pixel jitter goes on.
+// node stable.mjs [view] [tier] [--place=shrine]: shimmer. World time stands still, only the camera's sub-pixel jitter goes on.
 // 1. a still camera: how much each pixel swings over 8 frames. 2. a walking camera: the frame taken on the move against the settled picture from the same spot.
 import {chromium} from 'playwright-core';import {spawn} from 'node:child_process';import {fileURLToPath as F} from 'node:url';import sharp from 'sharp';import fs from 'node:fs';
 const [view='path',tier='High',place='']=process.argv.slice(2),port=8200+Math.floor(Math.random()*700),srv=spawn(process.execPath,[F(new URL('node_modules/http-server/bin/http-server',import.meta.url)),F(new URL('../../game',import.meta.url)),'-p',port,'-c-1','-s','-a','127.0.0.1'],{stdio:'ignore'});let b;fs.mkdirSync('raw/st',{recursive:true});
