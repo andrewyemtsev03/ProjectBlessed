@@ -1,0 +1,25 @@
+{
+ "pivot": "middle of the grip, shaft along +Y",
+ "length": 0.701,
+ "grip": {
+  "from": -0.063,
+  "to": 0.061,
+  "radius": 0.02
+ },
+ "flames": [
+  {
+   "pos": [0, 0.5096, -0.0074],
+   "radius": 0.042,
+   "flameHeight": 0.28
+  }
+ ],
+ "burn": {
+  "fromY": 0.365,
+  "toY": 0.511,
+  "note": "the fire wraps the rag between these heights and rises from flames[0].pos"
+ },
+ "light": {
+  "pos": [0, 0.6006, -0.0074]
+ },
+ "wind": "TEXCOORD_1: x = bend of the three loose rag ends 0..1, y = phase"
+}

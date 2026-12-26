@@ -31,25 +31,32 @@ vec2 disk(int i,int n,float r){float a=float(i)*2.39996323+r*2.*PI;return vec2(c
 export const VS=`in vec3 position;out vec2 vUv;void main(){vUv=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}`;
 
 // lights and their shadows. Six faces per light in one texture array, distance in metres.
-export const MAXL=8;
+export const MAXL=16,MAXH=16;
 export const LIGHTS=`
 #define MAXL ${MAXL}
-uniform int uLN;uniform vec4 uLPos[MAXL];/* xyz, source radius */uniform vec4 uLCol[MAXL];/* rgb, range */uniform vec4 uLMove[MAXL];/* sway of the flame xyz, has shadow */
+uniform int uLN,uLA;uniform vec4 uLPos[MAXL];/* xyz, source radius */uniform vec4 uLCol[MAXL];/* rgb, range */uniform vec4 uLMove[MAXL];/* sway of the flame xyz, 1 + its place among the shadow maps, 0: casts none */
 uniform vec4 uLBody[MAXL];/* what a mirror shows: half width, half height, brightness, 1 = the simulated flame */
-uniform sampler2DArray tSh,tShD;uniform float uShRes,uShResD;uniform int uDyn;/* what moves has its own maps: bit per light, bit 8 = sun */
-uniform vec3 uMoonDir,uMoonCol,uMoonK;/* 1/width, 1/height, depth of its map in metres */uniform vec4 uCl;/* clouds: drift x,z, 1/size, how dark */uniform mat4 uMoonVP;uniform sampler2D tMoon,tMoonD;
-float shLook(int l,vec3 d){vec3 a=abs(d);float m;vec2 u;int f;
+uniform sampler2DArray tSh,tShD;uniform float uShRes,uShResD;uniform int uDyn;/* what moves before a lamp that stands still has maps of its own: one bit per light. A lamp that moves is drawn anew with everything around it */
+uniform vec3 uMoonDir,uMoonCol,uMoonK;/* 1/width, 1/height, depth of its map in metres */uniform vec4 uCl;/* clouds: drift x,z, 1/size, how dark */uniform mat4 uMoonVP;uniform sampler2D tMoon;uniform vec4 uMoonA[3],uMoonF;/* where the moon does not reach: stretches of path; it begins at these distances from them and depths below them */
+float shLook(int l,vec3 d){vec3 a=abs(d);float m;vec2 u;int f,n=int(uLMove[l].w)*6-6;
  if(a.x>=a.y&&a.x>=a.z){m=a.x;if(d.x>0.){f=0;u=vec2(d.z,d.y);}else{f=1;u=vec2(-d.z,d.y);}}
  else if(a.y>=a.z){m=a.y;if(d.y>0.){f=2;u=vec2(d.x,d.z);}else{f=3;u=vec2(-d.x,d.z);}}
  else{m=a.z;if(d.z>0.){f=4;u=vec2(-d.x,d.y);}else{f=5;u=vec2(d.x,d.y);}}
- u=u/m*.5+.5;ivec2 c=ivec2(clamp(u*uShRes,vec2(0),vec2(uShRes-1.)));float s=texelFetch(tSh,ivec3(c,l*6+f),0).r;if((uDyn>>l&1)==1)s=min(s,texelFetch(tShD,ivec3(ivec2(clamp(u*uShResD,vec2(0),vec2(uShResD-1.))),l*6+f),0).r);return s;}
-float sunZ(vec2 u){float z=texture(tMoon,u).r;if((uDyn>>8&1)==1)z=min(z,texture(tMoonD,u).r);return z;}
+ u=u/m*.5+.5;ivec2 c=ivec2(clamp(u*uShRes,vec2(0),vec2(uShRes-1.)));float s=texelFetch(tSh,ivec3(c,n+f),0).r;if((uDyn>>l&1)==1)s=min(s,texelFetch(tShD,ivec3(ivec2(clamp(u*uShResD,vec2(0),vec2(uShResD-1.))),n+f),0).r);return s;}
+float sunZ(vec2 u){return texture(tMoon,u).r;}
 float atten(float d2,float range){float x=d2/(range*range);float w=sat(1.-x*x);return w*w/(d2+.02);}
 // one tap, for rain, splashes and fog
 float shTap(int i,vec3 p){if(uLMove[i].w<.5)return 1.;vec3 d=p-uLPos[i].xyz;return shLook(i,d)>length(d)-.06?1.:0.;}
 float moonTap(vec3 p){vec4 q=uMoonVP*vec4(p,1.);vec3 s=q.xyz*.5+.5;if(any(lessThan(s,vec3(0)))||any(greaterThan(s,vec3(1))))return 1.;return sunZ(s.xy)>s.z-.05/uMoonK.z?1.:0.;}
-// clouds pass before the moon: 1 in the clear, less under them. The same for ground, fog and flakes
-float cloud(vec3 p){vec2 q=(p.xz-uMoonDir.xz/max(uMoonDir.y,.2)*p.y)*uCl.z+uCl.xy;float n=textureLod(tNoise,q,0.).r*.72+textureLod(tNoise,q*2.6+.3,0.).g*.28;return 1.-uCl.w*(1.-smoothstep(.34,.56,n));}
+// clouds pass before the moon, and the storm swallows it over the path: 1 in the clear, less elsewhere. The same for ground, fog and flakes
+float cloud(vec3 p){vec2 q=(p.xz-uMoonDir.xz/max(uMoonDir.y,.2)*p.y)*uCl.z+uCl.xy;float n=textureLod(tNoise,q,0.).r*.72+textureLod(tNoise,q*2.6+.3,0.).g*.28;float d=99.;if(uMoonF.y>0.){for(int i=0;i<3;i++){vec2 a=uMoonA[i].xy,b=uMoonA[i].zw-a,c=p.xz-a;d=min(d,length(c-b*sat(dot(c,b)/max(dot(b,b),1e-4))));}d=max(smoothstep(uMoonF.x,uMoonF.y,d),smoothstep(uMoonF.z,uMoonF.w,-p.y));}else d=1.;return d*(1.-uCl.w*(1.-smoothstep(.34,.56,n)));}
+`;
+
+// a strip of cloth laid along points the processor simulates (Hanging in life.js). Two rows of the picture per strip: where the points are, where they were
+export const RIBBON=`
+uniform highp sampler2D tRib;in vec3 aR;/* which strip, how fast it twists, phase */
+vec3 ribAt(vec3 p,int old,out mat3 F){int n=textureSize(tRib,0).x-1,row=int(aR.x)*2+old;float u=clamp(p.y,0.,1.)*float(n);int j=min(int(u),n-1);float f=u-float(j);vec4 a=texelFetch(tRib,ivec2(max(j-1,0),row),0),b=texelFetch(tRib,ivec2(j,row),0),c=texelFetch(tRib,ivec2(j+1,row),0),d=texelFetch(tRib,ivec2(min(j+2,n),row),0);
+ vec3 q=b.xyz+.5*f*(c.xyz-a.xyz+f*(2.*a.xyz-5.*b.xyz+4.*c.xyz-d.xyz+f*(3.*(b.xyz-c.xyz)+d.xyz-a.xyz))),t=normalize(c.xyz-a.xyz+f*(d.xyz-b.xyz-c.xyz+a.xyz));float an=b.w+sin(p.y*3.2+aR.z)*aR.y;vec3 s=vec3(cos(an),0.,sin(an));s=normalize(s-t*dot(s,t));F=mat3(s,-t,cross(t,s));return q+F*vec3(p.x,-min(p.y,0.),p.z);}
 `;
 
 // sky and captured surroundings, prefiltered by three (PMREM cube: roughness 0..1 over the mips, the last one is diffuse light)

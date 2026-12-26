@@ -18,7 +18,6 @@ Geometry packed with meshopt, textures as WebP.
 
 | Name | Author | Source |
 |---|---|---|
-| Dry Branches Medium 01 | Rico Cilliers | https://polyhaven.com/a/dry_branches_medium_01 |
 | Mountainside | Dario Barresi, Rico Cilliers | https://polyhaven.com/a/mountainside |
 | Namaqualand Boulder 03 | Jenelle van Heerden, Dario Barresi | https://polyhaven.com/a/namaqualand_boulder_03 |
 | Namaqualand Boulder 04 | Jenelle van Heerden | https://polyhaven.com/a/namaqualand_boulder_04 |
@@ -26,7 +25,6 @@ Geometry packed with meshopt, textures as WebP.
 | Rock Face 01 | Dario Barresi | https://polyhaven.com/a/rock_face_01 |
 | Rock Face 02 | Dario Barresi, Rico Cilliers | https://polyhaven.com/a/rock_face_02 |
 | Rock Moss Set 01 | Kless Gyzen | https://polyhaven.com/a/rock_moss_set_01 |
-| Wooden Lantern 01 | James Ray Cock | https://polyhaven.com/a/wooden_lantern_01 |
 
 ## Sky (Poly Haven, CC0)
 
@@ -35,10 +33,13 @@ Geometry packed with meshopt, textures as WebP.
 | Belfast Sunset (Pure Sky) | Greg Zaal, Dimitrios Savva, Jarod Guest | https://polyhaven.com/a/belfast_sunset_puresky |
 
 ## Shrine props
-The knight, the alcove, the brazier, the posts, the waymarker and the bridge: made by the studio, partly with Meshy. Sources and licences are in `assets/shrine/props/CREDITS.md`.
+The knight, the alcove, the brazier, the posts, the waymarker and the bridge: made by the studio, partly with Meshy. The small dressing (lantern, crooks, torch, candles, ribbons, swords, offerings, thorn, grass, crows): modelled by the studio in code, with Poly Haven textures (CC0). Sources and licences are in `assets/shrine/props/CREDITS.md`.
+
+## Sound
+Wind, fire, chains, cloth, steps, drips, snow slides and crows in `snd/`, played by `js/sound.js`. Sources and licences are in `snd/` (see the credits file there).
 
 ## Made here
-Shrine yard (`js/place.js`): mountain, crevasse, steps, icicles, drifts, coals, candles, the lantern's crook. What moves (`js/life.js`): chains, ribbons, dry grass, crows. The wind (`js/wind.js`). The wanderer (`js/subject.js`). Noise textures, blue noise (`tools/vista/blue.mjs`), flame simulation, rain, snow, fog, footprints and all shaders.
+Shrine yard (`js/place.js`): mountain, crevasse, steps, icicles, drifts, coals. What moves (`js/life.js`): how chains, ribbons, lanterns and crows move. Flames and sparks (`js/fire.js`). The wind (`js/wind.js`). The wanderer (`js/subject.js`). Noise textures, blue noise (`tools/vista/blue.mjs`), flame simulation, rain, snow, fog, footprints and all shaders.
 
 ## Code
 | What | Licence | Source |

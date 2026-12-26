@@ -4,9 +4,9 @@ import {VS,MAXL} from './glsl.js';import * as F from './passes.js';import {quali
 export const fireTex={value:new THREE.DataTexture(new Uint8Array(4),1,1)};fireTex.value.needsUpdate=true;// the flame simulation puts its picture here
 
 export const TIERS={
- High:{name:'High',scale:1,ssr:1,half:.5,sl:2,st:7,rayN:56,blk:6,pcf:12,cs:12,vol:8,volHalf:.42,pom:48,mip:0,dof:true,shadow:1024,moon:4096,moonD:2048,trail:4096,rain:1,aniso:16,blur:1},
- Medium:{name:'Medium',scale:.77,ssr:1,half:.5,sl:1,st:6,rayN:36,blk:4,pcf:7,cs:8,vol:7,volHalf:.4,pom:30,mip:-.3,dof:true,shadow:768,moon:3072,moonD:1536,trail:2048,rain:.7,aniso:8,blur:1},
- Low:{name:'Low',scale:.75,ssr:0,half:.5,sl:1,st:4,rayN:0,blk:3,pcf:4,cs:0,vol:5,volHalf:.34,pom:16,mip:-.5,dof:false,shadow:512,moon:2048,moonD:1024,trail:2048,rain:.45,aniso:4,blur:1}};
+ High:{name:'High',scale:1,ssr:1,half:.5,sl:2,st:7,rayN:56,blk:6,pcf:12,cs:12,vol:8,volHalf:.42,pom:48,mip:0,dof:true,shadow:1024,moon:2048,shadowD:512,dyn:true,lantern:2,trail:4096,rain:1,aniso:16,blur:1},
+ Medium:{name:'Medium',scale:.77,ssr:1,half:.5,sl:1,st:6,rayN:36,blk:4,pcf:7,cs:8,vol:7,volHalf:.4,pom:30,mip:-.3,dof:true,shadow:768,moon:2048,shadowD:512,lantern:2,trail:2048,rain:.7,aniso:8,blur:1},
+ Low:{name:'Low',scale:.75,ssr:0,half:.5,sl:1,st:4,rayN:0,blk:3,pcf:4,cs:0,vol:5,volHalf:.34,pom:16,mip:-.5,dof:false,shadow:512,moon:1024,shadowD:384,lantern:4,trail:2048,rain:.45,aniso:4,blur:1}};
 const HF=THREE.HalfFloatType,LN=THREE.LinearFilter,NR=THREE.NearestFilter;
 const rt=(w,h,o={})=>new THREE.WebGLRenderTarget(Math.max(1,w|0),Math.max(1,h|0),{type:HF,minFilter:LN,magFilter:LN,depthBuffer:false,stencilBuffer:false,...o});
 const halton=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
@@ -14,7 +14,7 @@ const M=()=>({value:new THREE.Matrix4()}),V2=(x=0,y=0)=>({value:new THREE.Vector
 
 /* uniforms every shader shares, one set of objects, updated once a frame */
 export const frame={uV:M(),uP:M(),uIP:M(),uIV:M(),uVP:M(),uIVP:M(),uVPn:M(),uPVPn:M(),uIVPn:M(),uCam:V3(),uRes:V2(),uFull:V2(),uTime:N(),uDt:N(),uFrame:N(),uNear:N(.1),uFar:N(200),tBlue:T(),tNoise:T(),tN3:T(),uWd:{value:new THREE.Vector4(1,0,0,0)},uWo:{value:new THREE.Vector4()}};
-export const lights={uLN:N(),uLPos:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLCol:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLMove:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLBody:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},tSh:T(),uShRes:N(1024),uMoonDir:V3(0,1,0),uMoonCol:V3(),uMoonVP:M(),uMoonK:V3(1,1,1),uCl:{value:new THREE.Vector4(0,0,.014,0)},tMoon:T(),tShD:T(),uShResD:N(512),uDyn:N(0),tMoonD:T()};
+export const lights={uLN:N(),uLPos:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLCol:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLMove:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},uLBody:{value:Array.from({length:MAXL},()=>new THREE.Vector4())},tSh:T(),uShRes:N(1024),uMoonDir:V3(0,1,0),uMoonCol:V3(),uMoonVP:M(),uMoonK:V3(1,1,1),uCl:{value:new THREE.Vector4(0,0,.014,0)},tMoon:T(),tShD:T(),uShResD:N(512),uDyn:N(0),uMoonA:{value:Array.from({length:3},()=>new THREE.Vector4())},uMoonF:{value:new THREE.Vector4()},uLA:N(0),uLv:{value:new Float32Array(MAXL).fill(1)}};
 export const env={tEnv:T(),uEnvLod:N(5)};
 setFrame(frame);
 

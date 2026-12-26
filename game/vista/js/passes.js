@@ -83,11 +83,11 @@ vec3 body(int i,vec3 P,vec3 r,float ro){vec4 b=uLBody[i];if(b.z<=0.)return vec3(
  if(b.w>.5){u.y+=.62;vec2 e=vec2(bl)/b.xy;if(abs(u.x)>1.+e.x||u.y<-1.-e.y||u.y>1.+e.y)return vec3(0);float h=0.;for(int k=0;k<5;k++){vec2 o2=k==0?vec2(0):vec2(k==1||k==2?1.:-1.,k==1||k==3?1.:-1.)*(e*.6+.012);h+=textureLod(tFire,clamp((u+o2)*.5+.5,0.,1.),0.).x;}h*=.2*smoothstep(-.96,-.5,u.y)*smoothstep(1.,.45,abs(u.x)*(1.25+.5*u.y));return .6*(vec3(1.,.24,.03)*smoothstep(.02,.4,h)+vec3(.9,.45,.09)*smoothstep(.25,.75,h)+vec3(.8,.6,.25)*smoothstep(.65,1.,h))*b.z;}
  vec2 w=1.+vec2(bl)/b.xy;vec2 e=smoothstep(w,w*.55,abs(u));return uLCol[i].rgb/max(luma(uLCol[i].rgb),1e-3)*e.x*e.y/(w.x*w.y)*b.z;}
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
-float shadow(int i,vec3 P,vec3 N,vec3 L,float dist,ivec2 px){if(uLMove[i].w<.5)return 1.;vec3 lp=uLPos[i].xyz;float R=max(uLPos[i].w,.012);float nl=dot(N,L);
+float shadow(int i,vec3 P,vec3 N,vec3 L,float dist,ivec2 px,bool dim){int nB=dim?min(uBl,3):uBl,nP=dim?min(uPf,5):uPf;if(uLMove[i].w<.5)return 1.;vec3 lp=uLPos[i].xyz;float R=max(uLPos[i].w,.005);float nl=dot(N,L);
  vec3 d=P+N*(.012+dist*.006*(1.-nl))-lp;float len=length(d);vec3 f=d/len,t,b;basis(f,t,b);float n=blue(px,8+i);float slope=sqrt(1.-nl*nl)/max(nl,.15);
- float rs=min(R*2.2,.10*len+.02),bd=0.,bn=0.;for(int k=0;k<uBl;k++){vec2 q=disk(k,uBl,n)*rs;float s=shLook(i,d+t*q.x+b*q.y);if(s<len-.02-length(q)*min(slope,3.)*.5){bd+=s;bn+=1.;}}
+ float rs=min(R*2.2,.10*len+.02),bd=0.,bn=0.;for(int k=0;k<nB;k++){vec2 q=disk(k,nB,n)*rs;float s=shLook(i,d+t*q.x+b*q.y);if(s<len-.02-length(q)*min(slope,3.)*.5){bd+=s;bn+=1.;}}
  if(bn<.5)return 1.;bd/=bn;float pr=clamp(R*(len-bd)/max(bd,.05),len*1.2/uShRes,.35);vec3 mv=uLMove[i].xyz;mv-=f*dot(mv,f);vec3 sh=-mv*(len-bd)/max(bd,.08);
- float v=0.;for(int k=0;k<uPf;k++){vec2 q=disk(k,uPf,n)*pr;float s=shLook(i,d+sh+t*q.x+b*q.y);v+=s>len-.012-len*.004-length(q)*min(slope,3.)*.7?1.:0.;}return v/float(uPf);}
+ float v=0.;for(int k=0;k<nP;k++){vec2 q=disk(k,nP,n)*pr;float s=shLook(i,d+sh+t*q.x+b*q.y);v+=s>len-.012-len*.004-length(q)*min(slope,3.)*.7?1.:0.;}return v/float(nP);}
 float contact(vec3 Pv,vec3 Lv,float len,float j,float bias){vec3 a=Pv+Lv*bias;float st=len/float(uCs);for(int i=0;i<uCs;i++){vec3 q=a+Lv*(float(i)+j)*st;vec4 c=uP*vec4(q,1.);vec2 u=c.xy/c.w*.5+.5;if(any(lessThan(u,vec2(0)))||any(greaterThan(u,vec2(1))))return 1.;float z=linZ(textureLod(tD,u,0.).r),dz=-q.z-z;if(dz>.002-q.z*.0008&&dz<.05+len*.25)return smoothstep(.5,1.,float(i)/float(uCs))*.6;}return 1.;}
 void main(){float d=textureLod(tD,vUv,0.).r;ivec2 px=ivec2(gl_FragCoord.xy);
  if(d>=1.){vec3 r=normalize(worldAt(vUv,.9999)-uCam);float cr=cos(uSkyRot),sr=sin(uSkyRot);vec3 q=vec3(r.x*cr-r.z*sr,max(r.y,.004),r.x*sr+r.z*cr);vec3 c=textureLod(tSky,vec2(atan(q.z,q.x)/(2.*PI)+.5,asin(q.y)/PI+.5),0.).rgb*uSkyTint*uSkyI;{float l=luma(c);if(l>uSkyCap)c=vec3(.79,1.,1.20)*uSkyCap;}/* a storm hides the bright horizon the light comes from */o=vec4(mix(uGround,c,uGround.r<0.?1.:smoothstep(-.06,.0,r.y)),1.);return;}
@@ -95,8 +95,8 @@ void main(){float d=textureLod(tD,vUv,0.).r;ivec2 px=ivec2(gl_FragCoord.xy);
  vec3 P=worldAt(vUv,d),V=normalize(uCam-P);float nv=max(dot(N,V),.03),a=ro*ro;vec3 f0=mix(vec3(mix(.04,.021,wat)),al,me),df=al*(1.-me);if(ice>0.){f0=vec3(.03);df*=.7*(1.-ice);}
  vec3 dif=vec3(0),spc=vec3(0);vec3 Pv=(uV*vec4(P,1.)).xyz;float j=blue(px,7);
  for(int i=0;i<uLN;i++){vec3 lp=uLPos[i].xyz+uLMove[i].xyz,D=lp-P;float d2=dot(D,D),rg=uLCol[i].w;if(d2>rg*rg)continue;float dist=sqrt(d2);vec3 L=D/dist;float nl=dot(N,L);float R=uLPos[i].w;
-  float wrap=fol>0.?sat(nl*.6+.4)*.6:max(nl,0.);float thru=sno>0.?sat((nl+.38)/1.38)-max(nl,0.):ice>0.?1.:0.;if(nl<=0.&&fol<=0.&&thru<=0.)continue;float nr=sat(dist/(R*3.+.02));float at=atten(d2+R*R*4.,rg)*nr*nr;vec3 E=uLCol[i].rgb*at;if(luma(E)*max(wrap+thru,.05)<2e-5)continue;
-  float s=shadow(i,P,nl>0.?N:-N,nl>0.?L:-L*-1.,dist,px);if(s>.003&&uCs>0&&fol<=0.){float ln=min(.05-Pv.z*.045,dist*.5);s*=contact(Pv,mat3(uV)*L,min(ln,.38),j,.004-Pv.z*.0012);}
+  float wrap=fol>0.?sat(nl*.6+.4)*.6:max(nl,0.);float thru=sno>0.?sat((nl+.38)/1.38)-max(nl,0.):ice>0.?1.:0.;if(nl<=0.&&fol<=0.&&thru<=0.)continue;float nr=sat(dist/(R*3.+.02));float at=atten(d2+R*R*4.,rg)*nr*nr;vec3 E=uLCol[i].rgb*at;float lu=luma(E)*max(wrap+thru,.05);if(lu<3e-4)continue;/* where a lamp hardly counts, fewer taps do */bool dim=lu<.03;
+  float s=shadow(i,P,nl>0.?N:-N,nl>0.?L:-L*-1.,dist,px,dim);if(s>.003&&uCs>0&&fol<=0.&&!dim){float ln=min(.05-Pv.z*.045,dist*.5);s*=contact(Pv,mat3(uV)*L,min(ln,.38),j,.004-Pv.z*.0012);}
   if(s<=.003)continue;E*=s;dif+=E*wrap/PI*(fol>0.?1.+.9*pow(sat(dot(-V,L)),3.):1.);
   if(sno>0.){dif+=E*thru*vec3(.42,.50,.62)*sno/PI;if(nl>.02){float on;float g=glint(P,N,normalize(L+V),length(P-uCam),on);spc+=E*g*on*uGlint*sno*nl;}}// light creeps through the snow and comes out bluer
   if(ice>0.)spc+=E*ice*vec3(.66,.84,.95)*(.005+.30*pow(sat(dot(-V,normalize(L+N*.25))),5.)+.007*sat(nl)+.34*pow(sat(.22-nl),4.));// the last: the round body gathers the light on its far side
@@ -137,7 +137,7 @@ void main(){float d=textureLod(tD,vUv,0.).r;vec3 E=worldAt(vUv,d)-uCam;float L=l
   for(int k=0;k<n;k++){float t=t0+(float(k)+j)*st;vec3 p=uCam+r*t;float ve=0.;if(uVeil.x>0.){float gu=gust(p.xz);vec3 q=vec3(dot(p.xz,uWd.xy)-uWo.x*uVeil.w,p.y*1.9+uTime*.35,dot(p.xz,vec2(-uWd.y,uWd.x)))/uVeil.z;float a=textureLod(tN3,q*vec3(.45,1.,1.),0.).r*textureLod(tN3,q*vec3(1.1,2.3,2.3)+.37,0.).g;ve=smoothstep(.20,.60,a)*exp(-abs(p.y-.4)/uVeil.y)*smoothstep(1.5,8.,t)*(.25+1.9*gu)*uVeil.x;}
    float m=moonTap(p)*cloud(p),tr=exp(-vt*st-tau(uCam,r,t));s+=(uFogF*1.1+uFogM*m*ph*2.2)*ve*tr;s+=uFogM*m*ph*dens(p)*smoke(p)*tr;vt+=ve;}
   S=S*mix(1.,exp(-vt*st),.7)+s*st;T*=exp(-vt*st);}}
- for(int i=0;i<uLN;i++){vec3 lp=uLPos[i].xyz+uLMove[i].xyz;float rg=uLCol[i].w,td=dot(lp-uCam,r);vec3 cl=uCam+r*td;float D=length(cl-lp);if(D>rg)continue;float hw=sqrt(rg*rg-D*D),t0=max(td-hw,0.),t1=min(td+hw,L);if(t1<=t0)continue;
+ for(int i=0;i<uLA;i++){vec3 lp=uLPos[i].xyz+uLMove[i].xyz;float rg=min(uLCol[i].w,9.),td=dot(lp-uCam,r);vec3 cl=uCam+r*td;float D=length(cl-lp);if(D>rg)continue;float hw=sqrt(rg*rg-D*D),t0=max(td-hw,0.),t1=min(td+hw,L);if(t1<=t0)continue;
   D=max(D,.03+uLPos[i].w*.8);float a0=atan((t0-td)/D),a1=atan((t1-td)/D);int n=uSt;float j=blue(px,9+i);vec3 s=vec3(0);
   for(int k=0;k<n;k++){float an=mix(a0,a1,(float(k)+j)/float(n)),t=td+D*tan(an);vec3 p=uCam+r*t;vec3 dl=p-lp;float dd=length(dl);float x=dd/rg,win=sat(1.-x*x*x*x);// the 1/r2 falls out of the angular sampling
    float ph=hg(dot(dl/dd,-r),uG)*.6+.4/(4.*PI);s+=dens(p)*smoke(p)*win*win*ph*exp(-tau(uCam,r,t))*shTap(i,p);}

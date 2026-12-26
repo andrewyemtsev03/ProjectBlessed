@@ -1,0 +1,5 @@
+{
+ "pivot": "ground level; the stump goes 0.3 m below it",
+ "front": "flat of the blade faces +Z",
+ "note": "the hilt is its own node and can be moved or hidden"
+}

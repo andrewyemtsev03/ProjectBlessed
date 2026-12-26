@@ -7,7 +7,7 @@ const OUT='../../game/vista/';
 // id: [resolution of the packed files]
 const TEX={rust_coarse_01:1024,snow_02:1024,rock_tile_floor:2048,rock_face_03:2048,rough_linen:512};
 // id: [source resolution, texture size, triangles to keep 0..1]
-const MODELS={dry_branches_medium_01:['1k',1024,1],wooden_lantern_01:['2k',1024,1],mountainside:["2k",2048,.3],namaqualand_cliff_02:["2k",2048,.3],rock_face_01:["2k",2048,1],rock_face_02:["2k",2048,1],namaqualand_boulder_03:["2k",1024,.14],namaqualand_boulder_04:["2k",1024,.14],rock_moss_set_01:["2k",1024,.6]};
+const MODELS={mountainside:["2k",2048,.3],namaqualand_cliff_02:["2k",2048,.3],rock_face_01:["2k",2048,1],rock_face_02:["2k",2048,1],namaqualand_boulder_03:["2k",1024,.14],namaqualand_boulder_04:["2k",1024,.14],rock_moss_set_01:["2k",1024,.6]};
 const SKY={belfast_sunset_puresky:"2k"};
 const get=async(url,f)=>{if(!fs.existsSync(f)){fs.mkdirSync(path.dirname(f),{recursive:true});const r=await fetch(url);if(!r.ok)throw Error(url+' '+r.status);fs.writeFileSync(f,Buffer.from(await r.arrayBuffer()))}return f};
 const files=async id=>JSON.parse(fs.readFileSync(await get('https://api.polyhaven.com/files/'+id,`raw/api/${id}.json`)));

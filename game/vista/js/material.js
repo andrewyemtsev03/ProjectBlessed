@@ -3,10 +3,10 @@
 // footprints pressed into it, frost, glaze ice, and rings of slush and water around whatever is hot. Artists author none of it.
 // Nothing in here knows what the place looks like.
 import * as THREE from 'three';
-import {HEAD,FRAME} from './glsl.js';
+import {HEAD,FRAME,MAXH,RIBBON} from './glsl.js';
 
 export const WET={uWet:{value:1},tRoof:{value:null},uRoofVP:{value:new THREE.Matrix4()},tRip:{value:null},uRipple:{value:1},
- uSnow:{value:0},uFrost:{value:0},uGlaze:{value:0},uSnowCol:{value:new THREE.Color(.80,.845,.90)},tSN:{value:null},tSP:{value:null},uHeatN:{value:0},uHeat:{value:Array.from({length:6},()=>new THREE.Vector4())},uSweptN:{value:0},uSwept:{value:Array.from({length:12},()=>new THREE.Vector4())},
+ uSnow:{value:0},uFrost:{value:0},uGlaze:{value:0},uSnowCol:{value:new THREE.Color(.80,.845,.90)},tSN:{value:null},tSP:{value:null},uHeatN:{value:0},uHeat:{value:Array.from({length:MAXH},()=>new THREE.Vector4())},uSweptN:{value:0},uSwept:{value:Array.from({length:12},()=>new THREE.Vector4())},
  tTrail:{value:null},uTrailR:{value:new THREE.Vector4(0,0,1,1)},uTrailD:{value:0},uWindD:{value:new THREE.Vector2(1,0)}};// weather.js, world.js and trail.js fill these
 
 const VS=`${HEAD}${FRAME}
@@ -22,6 +22,13 @@ in mat4 aPrevM;
 #endif
 #ifdef OWN
 in vec3 aPrev;/* a shape bent anew every frame brings where it was */
+#endif
+#ifdef GLOW
+in float aGlow;/* how close a flame sits: wax lets its light through */
+out float vG;
+#endif
+#ifdef RIB
+${RIBBON}
 #endif
 #ifdef SWAY
 in float aSway;/* stalks and twigs: 0 at the root, 1 where the wind has them */
@@ -41,6 +48,12 @@ void main(){
  #endif
 #endif
  vec4 w=M*vec4(position,1.),wp=w;
+#ifdef RIB
+ mat3 F,F0;w.xyz=ribAt(position,0,F);wp=vec4(ribAt(position,1,F0),1.);M=mat4(F);
+#endif
+#ifdef GLOW
+ vG=aGlow;
+#endif
 #ifdef SWAY
  vec3 at0=w.xyz;w.xyz+=swayAt(at0,uTime,uWo.y)*aSway;wp.xyz+=swayAt(at0,uTime-uDt,uWo.w)*aSway;
 #endif
@@ -48,6 +61,8 @@ void main(){
  vUv=uv*uUvS+uUvO+off;
 #if defined(DYNAMIC)&&defined(USE_INSTANCING)
  vPrev=modelMatrix*aPrevM*vec4(position,1.);vL=position+vec3(1.37,.71,2.03)*float(gl_InstanceID);
+#elif defined(RIB)
+ vPrev=wp;vL=position*vec3(1.,-1.,1.)+aR.z;
 #elif defined(OWN)
  vPrev=vec4(aPrev,1.);vL=vec3(uv,uv.x*.7);
 #elif defined(DYNAMIC)
@@ -68,6 +83,9 @@ layout(depth_greater) out highp float gl_FragDepth;
 #endif
 ${FRAME}
 in vec3 vP,vN,vCol,vL;in vec2 vUv;in vec4 vPrev;
+#ifdef GLOW
+in float vG;
+#endif
 #ifdef DYNAMIC
 #define PN vL /* what moves carries its own pattern of snow and wear with it */
 #else
@@ -75,7 +93,7 @@ in vec3 vP,vN,vCol,vL;in vec2 vUv;in vec4 vPrev;
 #endif
 layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;layout(location=2) out vec4 o2;layout(location=3) out vec4 o3;
 uniform sampler2D tC,tN,tP,tE,tDN,tWat,tRoof,tRip;uniform vec3 uTint,uEmit,uMossCol;uniform vec2 uNS;uniform float uRough,uMetal,uAlpha,uPor,uDepth,uSteps,uDetS,uDetA,uVary,uMoss,uGrime,uFol,uWet,uRipple,uFilm,uAoS,uSat,uSnowK,uGlzK,uShel;
-uniform float uSnow,uFrost,uGlaze,uTrailD;uniform vec3 uSnowCol;uniform sampler2D tSN,tSP,tTrail;uniform int uHeatN,uSweptN;uniform vec4 uHeat[6],uSwept[12],uTrailR;uniform vec2 uWindD;
+uniform float uSnow,uFrost,uGlaze,uTrailD;uniform vec3 uSnowCol;uniform sampler2D tSN,tSP,tTrail;uniform int uHeatN,uSweptN;uniform vec4 uHeat[${MAXH}],uSwept[12],uTrailR;uniform vec2 uWindD;
 uniform vec4 uWatR;uniform mat4 uRoofVP;uniform float uMip,uTri;
 vec2 gx,gy;float mv;
 // two differently laid copies of the texture meet where noise says so, the higher stone wins: no visible repeat
@@ -95,7 +113,8 @@ float rain(vec3 p){vec4 q=uRoofVP*vec4(p,1.);vec2 u=q.xy*.5+.5;float s=0.;for(in
 // how far a point is out in the open, soft at the edge of a roof: snow blows in a little
 float open(vec3 p){vec4 q=uRoofVP*vec4(p,1.);if(any(greaterThan(abs(q.xy),vec2(.995))))return 1.;vec2 u=q.xy*.5+.5,k=vec2(uRoofVP[0].x,uRoofVP[2].y)*.5;float a=blue(ivec2(gl_FragCoord.xy),11),s=0.;for(int i=0;i<6;i++){vec2 o=disk(i,6,a)*.34-uWindD*.16;s+=step(textureLod(tRoof,u+o*k,0.).r-.16,p.y);}return mix(s/6.,1.,smoothstep(.80,.985,max(abs(q.x),abs(q.y))));}
 // 1 at the fire, 0 where its warmth ends, negative outside
-float warmth(vec3 p){float w=-9.;for(int i=0;i<uHeatN;i++){vec3 d=p-uHeat[i].xyz;d.y*=1.3;w=max(w,1.-length(d)/uHeat[i].w);}return w;}
+float pool=-9.;/* the same, only for the kind of warmth under which water stands */
+float warmth(vec3 p){float w=-9.;for(int i=0;i<uHeatN;i++){vec3 d=p-uHeat[i].xyz;d.y*=1.3;float k=1.-length(d)/abs(uHeat[i].w);w=max(w,k);if(uHeat[i].w>0.)pool=max(pool,k);}return w;}
 float swept(vec3 p){float w=0.;for(int i=0;i<uSweptN;i++){vec2 d=p.xz-uSwept[i].xy;w=max(w,uSwept[i].w*smoothstep(1.,.45,length(d)/uSwept[i].z));}return w;}
 vec2 trail(vec2 q){return textureLod(tTrail,(q-uTrailR.xy)/uTrailR.zw,0.).rg;}
 void main(){
@@ -117,7 +136,7 @@ void main(){
  float wl=-1.;
  // what the cold and the fire do here
  float warm=-9.,fine=sat(1.6-dist*.03),mA=nG(PN*.27+.3),mB=mix(.5,nG(PN*1.55),fine);float sK=uSnow*uSnowK;
- if(uHeatN>0)warm=warmth(P)+(mA-.5)*.20+(mB-.5)*.09;
+ if(uHeatN>0){float q=(mA-.5)*.20+(mB-.5)*.09;warm=warmth(P);pool+=q;warm=max(pool,warm+q*(warm>pool-q+.001?3.2:1.)-(warm>pool-q+.001?.10*smoothstep(.35,.7,mB)*sat(1.-warm*1.6):0.));}
  float melted=smoothstep(.0,.13,warm),cold=1.-smoothstep(-.16,.02,warm),damp=uFilm>0.?1.-cold:0.;
  float soft=0.,prs=0.;vec2 pg=vec2(0);
  if(sK>0.)soft=sat((G.y+dot(G.xz,-uWindD)*.16-.5)*2.6+(mA-.5)*.9)*min(sK*1.35,1.)*(1.-melted)*(1.-.8*swept(P));
@@ -127,7 +146,7 @@ void main(){
   if(a>.004){float t0=0.,j=blue(ivec2(gl_FragCoord.xy),2);q+=st*j*.5;float k=j*.5;for(int i=0;i<10;i++){if(trail(q.xz).r*9.<=k)break;q+=st;k+=1.;}q-=st*.5;vec3 mv=q-P;P=q;vP2=mv;uv+=vec2(dot(mv,gU),dot(mv,gV));
    const float e=.017;vec2 c=trail(P.xz),x1=trail(P.xz+vec2(e,0)),x0=trail(P.xz-vec2(e,0)),y1=trail(P.xz+vec2(0,e)),y0=trail(P.xz-vec2(0,e));prs=c.r;pg=vec2((x1.r-x0.r)-(x1.g-x0.g)*.5,(y1.r-y0.r)-(y1.g-y0.g)*.5)*D/(2.*e);}}
 #endif
- if(warm>-.1&&G.y>.6&&uFilm>0.)wl=mix(-.4,.30+.62*smoothstep(.30,.75,mA*.75+mB*.35),smoothstep(-.02,.2,warm));
+ if(pool>-.1&&G.y>.6&&uFilm>0.)wl=mix(-.4,.30+.62*smoothstep(.30,.75,mA*.75+mB*.35),smoothstep(-.02,.2,pool));
 #ifdef PUDDLE
  {vec2 q=(vP.xz-uWatR.xy)/uWatR.zw;wl=max(wl,min(textureLod(tWat,q,0.).r*1.6-.3,1.15));}
 #endif
@@ -200,8 +219,8 @@ void main(){
  if(up<.6&&uWet>0.){// water running down walls
   vec2 q=vec2(dot(P.xz,vec2(-G.z,G.x))*1.7,P.y*.16);float s=textureLod(tNoise,q+vec2(0,uTime*.012),0.).b*textureLod(tNoise,q*vec2(2.7,1.4)+vec2(.3,uTime*.03),0.).g;run=smoothstep(.2,.42,s)*(1.-up);wet*=mix(.62,1.,run);}
  al*=mix(1.,mix(1.,.42,uPor),wet);if(uPor>0.)al=mix(al,al*al*1.9,wet*uPor*.35);
- float film=wet*uFilm*mix(.75,1.,up)*sat(1.25-h*.45);
- float wr=mix(.34,.14,sat(film*.8+run*.4+(m3-.5)*.7));ro=mix(ro,min(ro,wr),sat(film*1.05));
+ al*=1.-.48*damp*up*min(uFilm,1.);float film=wet*uFilm*mix(.75,1.,up)*sat(1.25-h*.45);
+ float wr=mix(.34,.14,sat(film*.8+run*.4+(m3-.5)*.7));wr*=1.-.45*damp;ro=mix(ro,min(ro,wr),sat(film*1.05));
  nt.xy*=1.-.35*film;N=normalize(T*nt.x+B*nt.y+G*nt.z);if(dot(N,V)<.02)N=normalize(N+V*(.03-dot(N,V)));
  // rings where drops hit
  vec2 rp=vec2(0);if(up>.7&&uRipple*uWet>0.&&dist<22.){rp=texture(tRip,P.xz/1.6).xy*2.-1.;rp+=.6*(texture(tRip,P.zx/1.13+.37).xy*2.-1.).yx;rp*=ex*uRipple;}
@@ -236,6 +255,9 @@ void main(){
  // curvature of the final normal on screen widens the highlight (Tokuyoshi)
  vec3 nx=dFdx(N),ny=dFdy(N);float k2=min(.25*(dot(nx,nx)+dot(ny,ny))*(water>.5?.15:1.),.12);float a2=ro*ro;a2=sqrt(sat(a2*a2+min(var*.5,.2)+k2));ro=clamp(sqrt(a2),.03,1.);
  vec3 em=uEmit;
+#ifdef GLOW
+ em*=vG*mix(vec3(1.,.55,.35),vec3(1),sat(vG));
+#endif
 #ifdef HAS_E
  em*=textureGrad(tE,uv,gx,gy).rgb;
 #endif
@@ -262,7 +284,8 @@ export const quality={steps:{value:44},mip:{value:0}};// set by the tier
    snow: 0..1.5 how readily snow lies here (1), ground: takes footprints, drift: is snow, ice: is ice, glaze: how much of the place's glaze ice it takes (1),
    shelter: how well a roof above keeps snow off it, 0 (the wind blows it in) .. 1    vertexColors: the geometry's colour multiplies the albedo
    water {map,rect:[x,z,w,d]} puddles, cut: alpha test, foliage: light passes through, ember: glowing coals, scatter: random piece per instance
-   dynamic: it moves, own: its vertices are set every frame (attribute aPrev: where they were), sway: the wind shakes it (attribute aSway 0..1 per vertex) */
+   dynamic: it moves, own: its vertices are set every frame (attribute aPrev: where they were), sway: the wind shakes it (attribute aSway 0..1 per vertex)
+   ribbon: {value:texture} cloth bent along simulated points (Hanging in life.js), glow: emissive is multiplied by the attribute aGlow (wax near its flame) */
 export function surface(o={}){
  const d={};const t=(k,f)=>{if(o[k])d[f]='';return{value:o[k]||none()}};
  const ns=o.normalScale;const sc=o.scale?[1/o.scale,1/o.scale]:o.repeat||[1,1];
@@ -271,8 +294,8 @@ export function surface(o={}){
   uTint:{value:new THREE.Color(...(o.tint||[1,1,1]))},uEmit:{value:new THREE.Vector3(...(o.emissive||[0,0,0]))},uMossCol:{value:new THREE.Color(...(o.mossTint||[.045,.055,.018]))},
   uNS:{value:Array.isArray(ns)?new THREE.Vector2(...ns):new THREE.Vector2(ns??1,ns??1)},uRough:{value:o.rough??1},uMetal:{value:o.metal??(o.arm?1:0)},uAlpha:{value:o.cut||0},uPor:{value:o.porous??.8},uDepth:{value:o.depth||0},
   uDetS:{value:o.detail?.scale||1},uDetA:{value:o.detail?.strength??.5},uVary:{value:o.vary??.5},uMoss:{value:o.moss||0},uGrime:{value:o.grime||0},uFol:{value:o.foliage||0},uFilm:{value:o.film??1},uAoS:{value:o.ao??1},uSat:{value:o.saturation??1},
-  uWatR:{value:new THREE.Vector4(...(o.water?.rect||[0,0,1,1]))},uTri:{value:o.world?1/o.world:1},uSnowK:{value:o.drift?1.5:o.snow??1},uGlzK:{value:o.glaze??1},uShel:{value:o.shelter??1},uUvS:{value:new THREE.Vector2(...sc)},uUvO:{value:new THREE.Vector2(...(o.offset||[0,0]))},uPrevModel:{value:new THREE.Matrix4()}};
- if(o.depth)d.POM='';if(o.mix)d.VARY='';if(o.detail)d.DETAIL='';if(o.water)d.PUDDLE='';if(o.cut)d.CUT='';if(o.ember)d.EMBER='';if(o.scatter)d.SCATTER='';if(o.dynamic||o.own)d.DYNAMIC='';if(o.own)d.OWN='';if(o.sway)d.SWAY='';if(o.world)d.TRI='';if(o.ground||o.drift)d.GROUND='';if(o.drift)d.DRIFT='';if(o.ice)d.ICE='';if(o.vertexColors)d.USE_COLOR='';
+  uWatR:{value:new THREE.Vector4(...(o.water?.rect||[0,0,1,1]))},uTri:{value:o.world?1/o.world:1},uSnowK:{value:o.drift?1.5:o.snow??1},uGlzK:{value:o.glaze??1},uShel:{value:o.shelter??1},uUvS:{value:new THREE.Vector2(...sc)},uUvO:{value:new THREE.Vector2(...(o.offset||[0,0]))},uPrevModel:{value:new THREE.Matrix4()},...(o.ribbon?{tRib:o.ribbon}:{})};
+ if(o.depth)d.POM='';if(o.mix)d.VARY='';if(o.detail)d.DETAIL='';if(o.water)d.PUDDLE='';if(o.cut)d.CUT='';if(o.ember)d.EMBER='';if(o.scatter)d.SCATTER='';if(o.dynamic||o.own)d.DYNAMIC='';if(o.own)d.OWN='';if(o.sway)d.SWAY='';if(o.glow)d.GLOW='';if(o.ribbon){d.RIB='';d.DYNAMIC='';}if(o.world)d.TRI='';if(o.ground||o.drift)d.GROUND='';if(o.drift)d.DRIFT='';if(o.ice)d.ICE='';if(o.vertexColors)d.USE_COLOR='';
  const m=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:VS,fragmentShader:FS,uniforms:u,defines:d,blending:THREE.NoBlending,side:o.doubleSided||o.foliage?THREE.DoubleSide:THREE.FrontSide,vertexColors:!!o.vertexColors});
  m.userData={surface:true,o,cut:o.cut?u.tC:null};return m;}
 export let FRAME_U={};export const setFrame=u=>{FRAME_U=u};
