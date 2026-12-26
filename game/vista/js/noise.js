@@ -12,3 +12,8 @@ export function noiseTexture(){const N=256,d=new Uint8Array(N*N*4);// each chann
  for(let c=0;c<3;c++){const s=[...C[c]].sort((a,b)=>a-b),lo=s[N*N*.01|0],hi=s[N*N*.99|0];for(let i=0;i<N*N;i++)d[i*4+c]=Math.max(0,Math.min(1,(C[c][i]-lo)/(hi-lo)))*255}
  for(let i=0;i<N*N;i++)d[i*4+3]=h(i,3,5,9)*255;
  const t=new THREE.DataTexture(d,N,N);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t}
+
+// a tiling block of cloud: R soft billows, G finer ones
+export function noise3D(){const N=48,d=new Uint8Array(N*N*N*2),m=(a,p)=>((a%p)+p)%p;const T=(p,s)=>{const g=new Float32Array(p*p*p);for(let i=0;i<g.length;i++)g[i]=h(i%p,(i/p|0)%p,i/(p*p)|0,s);return(x,y,z)=>{const X=x|0,Y=y|0,Z=z|0,u=s5(x-X),v=s5(y-Y),w=s5(z-Z),X1=(X+1)%p,Y1=((Y+1)%p)*p,Z1=((Z+1)%p)*p*p,y0=Y*p,z0=Z*p*p;return mix(mix(mix(g[X+y0+z0],g[X1+y0+z0],u),mix(g[X+Y1+z0],g[X1+Y1+z0],u),v),mix(mix(g[X+y0+Z1],g[X1+y0+Z1],u),mix(g[X+Y1+Z1],g[X1+Y1+Z1],u),v),w)}};
+ for(const [c,ps] of [[0,[4,8,16]],[1,[6,12,24]]]){const f=ps.map((p,i)=>T(p,c*9+i+3)),o=new Float32Array(N*N*N);let i=0;for(let z=0;z<N;z++)for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=0,a=.55;for(let k=0;k<3;k++){const p=ps[k]/N;v+=a*(1-Math.abs(f[k](x*p,y*p,z*p)*2-1))*.6+a*f[k](x*p,y*p,z*p)*.4;a*=.5;}o[i++]=v;}const so=o.slice().sort(),lo=so[o.length*.015|0],hi=so[o.length*.985|0];for(i=0;i<o.length;i++)d[i*2+c]=Math.max(0,Math.min(1,(o[i]-lo)/(hi-lo)))*255;}
+ const t=new THREE.Data3DTexture(d,N,N,N);t.format=THREE.RGFormat;t.wrapS=t.wrapT=t.wrapR=THREE.RepeatWrapping;t.minFilter=t.magFilter=THREE.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;return t}

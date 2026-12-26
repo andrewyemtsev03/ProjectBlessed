@@ -1,5 +1,5 @@
 // Shared GLSL. Every shader of the Vista is built from these pieces.
-export const HEAD=`precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;
+export const HEAD=`precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;precision highp sampler3D;
 #define PI 3.14159265
 #define sat(x) clamp(x,0.,1.)
 `;
@@ -7,7 +7,7 @@ export const HEAD=`precision highp float;precision highp int;precision highp sam
 export const FRAME=`
 uniform mat4 uV,uP,uIP,uIV,uVP,uIVP,uVPn,uPVPn,uIVPn;
 uniform vec3 uCam;uniform vec2 uRes,uFull;uniform float uTime,uDt,uFrame,uNear,uFar;
-uniform sampler2D tBlue,tNoise;
+uniform sampler2D tBlue,tNoise;uniform sampler3D tN3;
 float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
 float hash1(float n){return fract(sin(n)*43758.5453);}
 float hash2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -32,17 +32,18 @@ export const LIGHTS=`
 #define MAXL ${MAXL}
 uniform int uLN;uniform vec4 uLPos[MAXL];/* xyz, source radius */uniform vec4 uLCol[MAXL];/* rgb, range */uniform vec4 uLMove[MAXL];/* sway of the flame xyz, has shadow */
 uniform vec4 uLBody[MAXL];/* what a mirror shows: half width, half height, brightness, 1 = the simulated flame */
-uniform sampler2DArray tSh;uniform float uShRes;
-uniform vec3 uMoonDir,uMoonCol;uniform mat4 uMoonVP;uniform sampler2D tMoon;
+uniform sampler2DArray tSh,tShD;uniform float uShRes,uShResD;uniform int uDyn;/* what moves has its own maps: bit per light, bit 8 = sun */
+uniform vec3 uMoonDir,uMoonCol;uniform mat4 uMoonVP;uniform sampler2D tMoon,tMoonD;
 float shLook(int l,vec3 d){vec3 a=abs(d);float m;vec2 u;int f;
  if(a.x>=a.y&&a.x>=a.z){m=a.x;if(d.x>0.){f=0;u=vec2(d.z,d.y);}else{f=1;u=vec2(-d.z,d.y);}}
  else if(a.y>=a.z){m=a.y;if(d.y>0.){f=2;u=vec2(d.x,d.z);}else{f=3;u=vec2(-d.x,d.z);}}
  else{m=a.z;if(d.z>0.){f=4;u=vec2(-d.x,d.y);}else{f=5;u=vec2(d.x,d.y);}}
- ivec2 c=ivec2(clamp((u/m*.5+.5)*uShRes,vec2(0),vec2(uShRes-1.)));return texelFetch(tSh,ivec3(c,l*6+f),0).r;}
+ u=u/m*.5+.5;ivec2 c=ivec2(clamp(u*uShRes,vec2(0),vec2(uShRes-1.)));float s=texelFetch(tSh,ivec3(c,l*6+f),0).r;if((uDyn>>l&1)==1)s=min(s,texelFetch(tShD,ivec3(ivec2(clamp(u*uShResD,vec2(0),vec2(uShResD-1.))),l*6+f),0).r);return s;}
+float sunZ(vec2 u){float z=texture(tMoon,u).r;if((uDyn>>8&1)==1)z=min(z,texture(tMoonD,u).r);return z;}
 float atten(float d2,float range){float x=d2/(range*range);float w=sat(1.-x*x);return w*w/(d2+.02);}
 // one tap, for rain, splashes and fog
 float shTap(int i,vec3 p){if(uLMove[i].w<.5)return 1.;vec3 d=p-uLPos[i].xyz;return shLook(i,d)>length(d)-.06?1.:0.;}
-float moonTap(vec3 p){vec4 q=uMoonVP*vec4(p,1.);vec3 s=q.xyz*.5+.5;if(any(lessThan(s,vec3(0)))||any(greaterThan(s,vec3(1))))return 1.;return texture(tMoon,s.xy).r>s.z-.0015?1.:0.;}
+float moonTap(vec3 p){vec4 q=uMoonVP*vec4(p,1.);vec3 s=q.xyz*.5+.5;if(any(lessThan(s,vec3(0)))||any(greaterThan(s,vec3(1))))return 1.;return sunZ(s.xy)>s.z-.0015?1.:0.;}
 `;
 
 // sky and captured surroundings, prefiltered by three (PMREM cube: roughness 0..1 over the mips, the last one is diffuse light)

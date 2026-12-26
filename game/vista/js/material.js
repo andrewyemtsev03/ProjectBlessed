@@ -1,9 +1,13 @@
 // Surfaces. One physically based G-buffer shader with switches: parallax with real depth, detail normals, layer mixing against
-// tiling, rain wetness, puddles, moss and grime, foliage, emission. Nothing in here knows what the place looks like.
+// tiling, rain wetness, puddles, moss and grime, foliage, emission. On top of every surface lies the weather: snow that gathers where it can lie,
+// footprints pressed into it, frost, glaze ice, and rings of slush and water around whatever is hot. Artists author none of it.
+// Nothing in here knows what the place looks like.
 import * as THREE from 'three';
 import {HEAD,FRAME} from './glsl.js';
 
-export const WET={uWet:{value:1},tRoof:{value:null},uRoofVP:{value:new THREE.Matrix4()},tRip:{value:null},uRipple:{value:1}};// weather.js fills these
+export const WET={uWet:{value:1},tRoof:{value:null},uRoofVP:{value:new THREE.Matrix4()},tRip:{value:null},uRipple:{value:1},
+ uSnow:{value:0},uFrost:{value:0},uGlaze:{value:0},uSnowCol:{value:new THREE.Color(.80,.845,.90)},tSN:{value:null},tSP:{value:null},uHeatN:{value:0},uHeat:{value:Array.from({length:6},()=>new THREE.Vector4())},uSweptN:{value:0},uSwept:{value:Array.from({length:12},()=>new THREE.Vector4())},
+ tTrail:{value:null},uTrailR:{value:new THREE.Vector4(0,0,1,1)},uTrailD:{value:0},uWindD:{value:new THREE.Vector2(1,0)}};// weather.js, world.js and trail.js fill these
 
 const VS=`${HEAD}
 in vec3 position;in vec3 normal;in vec2 uv;
@@ -38,8 +42,9 @@ void main(){
 const FS=`${HEAD}${FRAME}
 in vec3 vP,vN,vCol;in vec2 vUv;in vec4 vPrev;
 layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;layout(location=2) out vec4 o2;layout(location=3) out vec4 o3;
-uniform sampler2D tC,tN,tP,tE,tDN,tWat,tRoof,tRip;uniform vec3 uTint,uEmit,uMossCol;uniform vec2 uNS;uniform float uRough,uMetal,uAlpha,uPor,uDepth,uSteps,uDetS,uDetA,uVary,uMoss,uGrime,uFol,uWet,uRipple,uFilm,uAoS,uSat;
-uniform vec4 uWatR;uniform mat4 uRoofVP;uniform float uMip;
+uniform sampler2D tC,tN,tP,tE,tDN,tWat,tRoof,tRip;uniform vec3 uTint,uEmit,uMossCol;uniform vec2 uNS;uniform float uRough,uMetal,uAlpha,uPor,uDepth,uSteps,uDetS,uDetA,uVary,uMoss,uGrime,uFol,uWet,uRipple,uFilm,uAoS,uSat,uSnowK,uGlzK;
+uniform float uSnow,uFrost,uGlaze,uTrailD;uniform vec3 uSnowCol;uniform sampler2D tSN,tSP,tTrail;uniform int uHeatN,uSweptN;uniform vec4 uHeat[6],uSwept[12],uTrailR;uniform vec2 uWindD;
+uniform vec4 uWatR;uniform mat4 uRoofVP;uniform float uMip,uTri;
 vec2 gx,gy;float mv;
 // two differently laid copies of the texture meet where noise says so, the higher stone wins: no visible repeat
 #define ROT(u) (vec2(.37,.61)-(u))
@@ -53,21 +58,46 @@ float hAt(vec2 u){
 #endif
 }
 float vNoise(vec2 p){return textureLod(tNoise,p,0.).r;}
+float nR(vec3 p){return textureLod(tN3,p,0.).r;}float nG(vec3 p){return textureLod(tN3,p,0.).g;}
 float rain(vec3 p){vec4 q=uRoofVP*vec4(p,1.);vec2 u=q.xy*.5+.5;float s=0.;for(int i=0;i<4;i++){vec2 o=(vec2(i&1,i>>1)-.5)*.006+(vNoise(p.xz*.7)-.5)*.01;s+=step(textureLod(tRoof,u+o,0.).r-.12,p.y);}return any(greaterThan(abs(q.xy),vec2(.999)))?1.:s*.25;}
+// how far a point is out in the open, soft at the edge of a roof: snow blows in a little
+float open(vec3 p){vec4 q=uRoofVP*vec4(p,1.);if(any(greaterThan(abs(q.xy),vec2(.995))))return 1.;vec2 u=q.xy*.5+.5,k=vec2(uRoofVP[0].x,uRoofVP[2].y)*.5;float a=blue(ivec2(gl_FragCoord.xy),11),s=0.;for(int i=0;i<6;i++){vec2 o=disk(i,6,a)*.34-uWindD*.16;s+=step(textureLod(tRoof,u+o*k,0.).r-.16,p.y);}return s/6.;}
+// 1 at the fire, 0 where its warmth ends, negative outside
+float warmth(vec3 p){float w=-9.;for(int i=0;i<uHeatN;i++){vec3 d=p-uHeat[i].xyz;d.y*=1.3;w=max(w,1.-length(d)/uHeat[i].w);}return w;}
+float swept(vec3 p){float w=0.;for(int i=0;i<uSweptN;i++){vec2 d=p.xz-uSwept[i].xy;w=max(w,uSwept[i].w*smoothstep(1.,.45,length(d)/uSwept[i].z));}return w;}
+vec2 trail(vec2 q){return textureLod(tTrail,(q-uTrailR.xy)/uTrailR.zw,0.).rg;}
 void main(){
  vec3 G=normalize(vN);if(!gl_FrontFacing)G=-G;
  vec3 toC=uCam-vP;float dist=length(toC);vec3 V=toC/dist;vec2 uv=vUv;
  float mip=exp2(uMip);gx=dFdx(uv)*mip;gy=dFdy(uv)*mip;
  vec3 px=dFdx(vP),py=dFdy(vP),r1=cross(py,G),r2=cross(G,px);float det=dot(px,r1);det=abs(det)<1e-12?1e-12:det;
  vec2 dx0=dFdx(uv),dy0=dFdy(uv);vec3 gU=(r1*dx0.x+r2*dy0.x)/det,gV=(r1*dx0.y+r2*dy0.y)/det;
+#ifdef TRI
+ {vec3 w=pow(abs(G),vec3(9.));w/=w.x+w.y+w.z;float q=blue(ivec2(gl_FragCoord.xy),10);vec3 a,b;// one of three projections per pixel, blended by the temporal pass
+ if(q<w.y){a=vec3(1,0,0);b=vec3(0,0,-1);}else if(q<w.y+w.x){a=vec3(0,0,1);b=vec3(0,1,0);}else{a=vec3(1,0,0);b=vec3(0,1,0);}
+ uv=vec2(dot(a,vP),dot(b,vP))*uTri+vec2(.13,.57);gx=vec2(dot(a,px),dot(b,px))*uTri*mip;gy=vec2(dot(a,py),dot(b,py))*uTri*mip;gU=(a-G*dot(a,G))*uTri;gV=(b-G*dot(b,G))*uTri;}
+#endif
  vec3 T=normalize(gU+1e-9),B=normalize(gV+1e-9);
- vec3 P=vP;float water=0.,wdepth=0.;vec2 bot=uv;
+ vec3 P=vP,vP2=vec3(0);float water=0.,wdepth=0.;vec2 bot=uv;
 #ifdef VARY
  {float n=textureLod(tNoise,vP.xz*.045+vP.y*.03,0.).r;mv=smoothstep(.47,.53,n);}
 #endif
  float wl=-1.;
+ // what the cold and the fire do here
+ float warm=-9.,fine=sat(1.6-dist*.03),mA=nG(P*.27+.3),mB=mix(.5,nG(P*1.55),fine);float sK=uSnow*uSnowK;
+ if(uHeatN>0)warm=warmth(P)+(mA-.5)*.20+(mB-.5)*.09;
+ float melted=smoothstep(.0,.13,warm),damp=smoothstep(-.16,.02,warm);
+ float soft=0.,prs=0.;vec2 pg=vec2(0);
+ if(sK>0.)soft=sat((G.y+dot(G.xz,-uWindD)*.16-.5)*2.6+(mA-.5)*.9)*min(sK*1.35,1.)*(1.-melted)*(1.-.8*swept(P));
+#ifdef GROUND
+ // footprints: the view ray walks down into the pressed snow
+ if(uTrailD>0.&&soft>.05&&G.y>.35&&dist<60.){float D=uTrailD*soft,nv=max(dot(V,G),.25);vec3 st=-V*(D/nv)/9.;vec3 q=P;float a=trail(P.xz).r+trail((P-V*(D/nv)).xz).r+trail((P-V*(D/nv)*.5).xz).r;
+  if(a>.004){float t0=0.,j=blue(ivec2(gl_FragCoord.xy),2);q+=st*j*.5;float k=j*.5;for(int i=0;i<10;i++){if(trail(q.xz).r*9.<=k)break;q+=st;k+=1.;}q-=st*.5;vec3 mv=q-P;P=q;vP2=mv;uv+=vec2(dot(mv,gU),dot(mv,gV));
+   const float e=.028;vec2 c=trail(P.xz),x1=trail(P.xz+vec2(e,0)),x0=trail(P.xz-vec2(e,0)),y1=trail(P.xz+vec2(0,e)),y0=trail(P.xz-vec2(0,e));prs=c.r;pg=vec2((x1.r-x0.r)-(x1.g-x0.g)*.5,(y1.r-y0.r)-(y1.g-y0.g)*.5)*D/(2.*e);}}
+#endif
+ if(warm>-.1&&G.y>.6)wl=mix(-.4,.30+.62*smoothstep(.30,.75,mA*.75+mB*.35),smoothstep(-.02,.2,warm));
 #ifdef PUDDLE
- {vec2 q=(vP.xz-uWatR.xy)/uWatR.zw;wl=textureLod(tWat,q,0.).r*1.6-.3;wl=min(wl,1.15);}
+ {vec2 q=(vP.xz-uWatR.xy)/uWatR.zw;wl=max(wl,min(textureLod(tWat,q,0.).r*1.6-.3,1.15));}
 #endif
  float h=.5;
 #ifdef POM
@@ -77,16 +107,22 @@ void main(){
   for(int i=0;i<72;i++){ht=max(hAt(uv+duv*t),wl);if(ht>=1.-t||t>=1.)break;t0=t;h0=ht;t+=st;}
   float a=(1.-t0)-h0,b=ht-(1.-t);float k=sat(a/max(a+b,1e-5));float tm=mix(t0,t,k);
   for(int i=0;i<2;i++){float hm=max(hAt(uv+duv*tm),wl);float e=(1.-tm)-hm;if(e>0.){t0=tm;h0=hm;}else{t=tm;ht=hm;}a=(1.-t0)-h0;b=ht-(1.-t);tm=mix(t0,t,sat(a/max(a+b,1e-5)));}
-  uv+=duv*tm;P=vP-V*(tm*D/nv);h=hAt(uv);}
+  uv+=duv*tm;P-=V*(tm*D/nv);h=hAt(uv);}
  else h=hAt(uv);
 #elif defined(HAS_P)
  h=hAt(uv);
 #endif
  bot=uv;
-#ifdef PUDDLE
- wdepth=wl-h;water=smoothstep(.0,.07,wdepth);
- if(water>0.){vec3 R=refract(-V,G,.75);bot=uv+vec2(dot(R,gU),dot(R,gV))/max(-dot(R,G),.2)*max(wdepth,0.)*uDepth;}
+#ifndef POM
+ #ifndef HAS_P
+ h=.5+(mB-.5)*.5;
+ #endif
 #endif
+#ifdef ARM
+ h=sat(.45+(textureGrad(tC,uv,gx,gy).g-.2)*.7+(mB-.5)*.3);
+#endif
+ if(wl>-.5){wdepth=wl-h;water=smoothstep(.0,.07,wdepth);
+ if(water>0.){vec3 R=refract(-V,G,.75);bot=uv+vec2(dot(R,gU),dot(R,gV))/max(-dot(R,G),.2)*max(wdepth,0.)*uDepth;}}
  // base maps
  vec4 c=vec4(1);vec3 nt=vec3(0,0,1);vec3 p=vec3(1,1,.5);
 #ifdef HAS_C
@@ -107,7 +143,7 @@ void main(){
 #endif
  vec3 al=c.rgb*uTint*vCol;float ao=mix(1.,p.r,uAoS),ro=p.g*uRough,me=uMetal;
 #ifdef ARM
- me*=p.b;h=.5;
+ me*=p.b;
 #endif
  al=mix(vec3(luma(al)),al,uSat);
  nt.xy*=uNS;
@@ -119,26 +155,52 @@ void main(){
  nt=normalize(nt);vec3 N=normalize(T*nt.x+B*nt.y+G*nt.z);
  if(dot(N,V)<.02)N=normalize(N+V*(.03-dot(N,V)));
  // large scale life: tone, soot and moss
- float m1=vNoise(P.xz*.11+P.y*vec2(.09,.13)),m2=textureLod(tNoise,P.xz*.43+P.yy*vec2(.31,.17)+.3,0.).g,m3=textureLod(tNoise,(P.xz+P.y*vec2(.7,1.1))*1.9,0.).b;
+ float m1=nR(P*.11),m2=nG(P*.57+.6),m3=mix(.5,nG(P*3.7),fine);
  al*=mix(1.,mix(.55,1.3,m1)*mix(.8,1.2,m2),uVary);
  if(uGrime>0.){float g=sat(uGrime*(1.3-m2*1.6)+uGrime*.7*exp(-max(P.y,0.)*2.2)*(.5+m3));al*=mix(vec3(1),vec3(.30,.27,.24),g);ro=mix(ro,.9,g*.4);}
  if(uMoss>0.){float up=sat(G.y*.5+.5),k=sat((m2*1.5+m3*.8-1.55+uMoss)*3.)*sat(.35+up)*sat(1.3-h*1.1);k*=.85;al=mix(al,uMossCol*(.35+m3*1.1),k);ro=mix(ro,.85,k);nt.xy*=1.-k*.5;}
+ float up=sat(G.y);
+ // rime on whatever is cold
+ if(uFrost>0.){float f=uFrost*uSnowK*(1.-damp)*smoothstep(.35,.95,m3*.55+m2*.45+(h-.5)*.35+dot(N,vec3(-uWindD.x,.5,-uWindD.y))*.22);al=mix(al,uSnowCol*.62,min(f*.42,.6));ro=mix(ro,.72,f*.5);me*=1.-f*.5;}
  // rain
- float ex=uWet>0.?rain(P+G*.05):0.;float up=sat(G.y),wet=uWet*mix(.18,1.,ex),run=0.;
- if(up<.6){// water running down walls
+ float ex=uWet>0.?rain(P+G*.05):0.;float wet=max(uWet*mix(.18,1.,ex),damp*smoothstep(-.1,.4,G.y)),run=0.;
+ float glz=uGlaze*uGlzK*(1.-damp)*smoothstep(.42,.60,mA*.6+mB*.35+(.5-h)*.25)*smoothstep(.55,.85,G.y);wet=max(wet,glz*.8);
+ if(up<.6&&uWet>0.){// water running down walls
   vec2 q=vec2(dot(P.xz,vec2(-G.z,G.x))*1.7,P.y*.16);float s=textureLod(tNoise,q+vec2(0,uTime*.012),0.).b*textureLod(tNoise,q*vec2(2.7,1.4)+vec2(.3,uTime*.03),0.).g;run=smoothstep(.2,.42,s)*(1.-up);wet*=mix(.62,1.,run);}
  al*=mix(1.,mix(1.,.42,uPor),wet);if(uPor>0.)al=mix(al,al*al*1.9,wet*uPor*.35);
  float film=wet*uFilm*mix(.75,1.,up)*sat(1.25-h*.45);
  float wr=mix(.34,.14,sat(film*.8+run*.4+(m3-.5)*.7));ro=mix(ro,min(ro,wr),sat(film*1.05));
  nt.xy*=1.-.35*film;N=normalize(T*nt.x+B*nt.y+G*nt.z);if(dot(N,V)<.02)N=normalize(N+V*(.03-dot(N,V)));
  // rings where drops hit
- vec2 rp=vec2(0);if(up>.7&&uRipple>0.&&dist<22.){rp=texture(tRip,P.xz/1.6).xy*2.-1.;rp+=.6*(texture(tRip,P.zx/1.13+.37).xy*2.-1.).yx;rp*=ex*uRipple;}
+ vec2 rp=vec2(0);if(up>.7&&uRipple*uWet>0.&&dist<22.){rp=texture(tRip,P.xz/1.6).xy*2.-1.;rp+=.6*(texture(tRip,P.zx/1.13+.37).xy*2.-1.).yx;rp*=ex*uRipple;}
+ nt.xy*=1.-.8*glz;ro=mix(ro,.13+.1*m3,glz*.85);al=mix(al,al*.7+vec3(.015,.022,.028),glz);N=normalize(T*nt.x+B*nt.y+G*nt.z);if(dot(N,V)<.02)N=normalize(N+V*(.03-dot(N,V)));
  float flag=uFol;
-#ifdef PUDDLE
  if(water>0.){vec3 wn=normalize(vec3(rp.x*.42,1.,rp.y*.42)+vec3(textureLod(tNoise,P.xz*.9+uTime*.02,0.).g-.5,0.,textureLod(tNoise,P.zx*.8-uTime*.017,0.).g-.5)*.018);
   float mur=1.-exp(-max(wdepth,0.)*2.6);al=mix(al,al*mix(vec3(.62),vec3(.16,.15,.13),mur),water);N=normalize(mix(N,wn,water));ro=mix(ro,.035,water);var*=1.-water;ao=mix(ao,1.,water);flag=-water;}
-#endif
  N=normalize(N+vec3(rp.x,0.,rp.y)*.09*film*(1.-water));
+ // snow
+#ifdef DRIFT
+ if(melted>.35+.5*blue(ivec2(gl_FragCoord.xy),12))discard;
+#endif
+ if(sK>0.){
+#ifdef DRIFT
+  float th=1.2,sl=smoothstep(-.2,.05,warm);
+#else
+  float ex2=G.y>-.1?open(P+G*.04):0.;vec3 n0=N;float uq=mix(G.y,n0.y,.4)+dot(n0.xz,-uWindD)*.14;
+  float cv=uq+(mA-.5)*.42+(m3-.5)*.22+(.52-h)*.42*sat(1.5-sK)+(m1-.5)*.18-.75*swept(P)-(1.-ex2)*1.1;
+  float th=(cv-mix(1.35,.38,sat(sK)))*3.2;th-=smoothstep(-.10,.10,warm)*3.;th-=prs*.75*sat(1.6-th);float sl=smoothstep(-.22,-.02,warm)*sat(th*4.);
+#endif
+  if(th>0.){float mA2=nG(P*vec3(.9,.9,.35));vec2 su=P.xz/1.9;vec3 sp=texture(tSP,su).rgb;vec3 sn=texture(tSN,su).xyz*2.-1.;{/* a second lay, turned and larger, so that no pattern repeats over open snow */vec3 sb=texture(tSN,mat2(.788,.616,-.616,.788)*P.xz/2.87+.37).xyz*2.-1.;sb.xy=mat2(.788,-.616,.616,.788)*sb.xy;float kb=smoothstep(.36,.64,nR(P*.23+.7));sn=mix(sn,sb,kb)*vec3(vec2(mix(.35,1.,smoothstep(.25,.7,nR(P*.13+.2)))),1.);}vec3 s2=texture(tSN,P.zx/.47+.3).xyz*2.-1.;float k=smoothstep(.0,.16,th-(1.-sp.b)*.10-(m3-.5)*.05);
+   // the edge of the cover has a thickness of its own
+   float te=min(th,.55);vec3 gS=(r1*dFdx(te)+r2*dFdy(te))/det;float gl=length(gS);gS*=min(1.,18./max(gl,1e-3))*.035;
+   vec3 Ns=normalize(mix(N,G,sat(.35+th*1.1)));Ns=normalize(Ns-gS*(1.-sat(th-.6))+vec3(mA2-nG(P*vec3(.9,.9,.35)+vec3(.045,0,0)),0.,mA2-nG(P*vec3(.9,.9,.35)+vec3(0,0,.03)))*.9*sat(th-.2)+vec3(sn.x,0.,-sn.y)*.55+vec3(s2.y,0.,-s2.x)*.16*sat(1.6-dist*.05)-vec3(pg.x,0.,pg.y)*-1.*1.);
+   vec3 sc=uSnowCol*(.90+.14*sp.b)*mix(1.,.86,sat(prs*1.4))*mix(.93,1.03,mA);sc=mix(sc,vec3(.23,.27,.31),sl*.75);
+   al=mix(al,sc,k);ro=mix(ro,mix(.78,.24,sl),k);N=normalize(mix(N,Ns,k));me*=1.-k;ao=mix(ao,mix(sp.r,1.,.4)*(1.-.35*sat(prs)),k);water*=1.-k;var*=1.-k;flag=k>.02?2.+.98*k*(1.-.7*sl):flag;
+   if(dot(N,V)<.02)N=normalize(N+V*(.03-dot(N,V)));}}
+#ifdef ICE
+ {float b1=textureLod(tNoise,vec2(dot(P.xz,vec2(.7,.7))*2.3,P.y*.55),0.).g,b2=textureLod(tNoise,P.xz*3.1+P.y*vec2(1.3,.7),0.).b;vec3 w=vec3(textureLod(tNoise,P.xy*vec2(3.,.8),0.).r-.5,0.,textureLod(tNoise,P.zy*vec2(3.,.8)+.4,0.).r-.5);
+  float k=flag>=2.&&flag<3.5?flag-2.:0.;if(k<.5){N=normalize(G+w*.55+vec3(0.,(b1-.5)*.35,0.));al=mix(vec3(.30,.42,.50),vec3(.72,.80,.86),smoothstep(.40,1.,b2*.7+b1*.4)*.75);ro=.09+.22*smoothstep(.4,.8,b2);me=0.;ao=1.;flag=4.+.97*(1.-smoothstep(.40,1.05,b2*.7+b1*.4)*.75);water=0.;}}
+#endif
  // curvature of the final normal on screen widens the highlight (Tokuyoshi)
  vec3 nx=dFdx(N),ny=dFdy(N);float k2=min(.25*(dot(nx,nx)+dot(ny,ny))*(water>.5?.15:1.),.12);float a2=ro*ro;a2=sqrt(sat(a2*a2+min(var*.5,.2)+k2));ro=clamp(sqrt(a2),.03,1.);
  vec3 em=uEmit;
@@ -150,7 +212,7 @@ void main(){
 #endif
  vec4 a=uVPn*vec4(P,1.),b=uPVPn*vec4(P+(vPrev.xyz-vP),1.);
  o0=vec4(sqrt(sat(al)),me);o1=vec4(octE(N),ro,water);o2=vec4((a.xy/a.w-b.xy/b.w)*.5,ao,flag);o3=vec4(em,1.);
-#ifdef POM
+#if defined(POM)||defined(GROUND)
  vec4 q=uVP*vec4(P,1.);gl_FragDepth=q.z/q.w*.5+.5;
 #endif
 }`;
@@ -164,6 +226,8 @@ export const quality={steps:{value:44},mip:{value:0}};// set by the tier
    depth: metres of relief, seen through parallax with correct depth
    vary: 0..1 large scale change of tone, mix: true lays the texture twice to hide the repeat
    detail {map,scale,strength}, moss, grime, porous (how dark it gets when wet), film (how shiny)
+   world: metres per repeat, lays the texture by world position instead of uv (cliffs, hand-made shapes)
+   snow: 0..1.5 how readily snow lies here (1), ground: takes footprints, drift: is snow, ice: is ice, glaze: how much of the place's glaze ice it takes (1)
    water {map,rect:[x,z,w,d]} puddles, cut: alpha test, foliage: light passes through, ember: glowing coals, scatter: random piece per instance */
 export function surface(o={}){
  const d={};const t=(k,f)=>{if(o[k])d[f]='';return{value:o[k]||none()}};
@@ -173,8 +237,8 @@ export function surface(o={}){
   uTint:{value:new THREE.Color(...(o.tint||[1,1,1]))},uEmit:{value:new THREE.Vector3(...(o.emissive||[0,0,0]))},uMossCol:{value:new THREE.Color(...(o.mossTint||[.045,.055,.018]))},
   uNS:{value:Array.isArray(ns)?new THREE.Vector2(...ns):new THREE.Vector2(ns??1,ns??1)},uRough:{value:o.rough??1},uMetal:{value:o.metal??(o.arm?1:0)},uAlpha:{value:o.cut||0},uPor:{value:o.porous??.8},uDepth:{value:o.depth||0},
   uDetS:{value:o.detail?.scale||1},uDetA:{value:o.detail?.strength??.5},uVary:{value:o.vary??.5},uMoss:{value:o.moss||0},uGrime:{value:o.grime||0},uFol:{value:o.foliage||0},uFilm:{value:o.film??1},uAoS:{value:o.ao??1},uSat:{value:o.saturation??1},
-  uWatR:{value:new THREE.Vector4(...(o.water?.rect||[0,0,1,1]))},uUvS:{value:new THREE.Vector2(...sc)},uUvO:{value:new THREE.Vector2(...(o.offset||[0,0]))},uPrevModel:{value:new THREE.Matrix4()}};
- if(o.depth)d.POM='';if(o.mix)d.VARY='';if(o.detail)d.DETAIL='';if(o.water)d.PUDDLE='';if(o.cut)d.CUT='';if(o.ember)d.EMBER='';if(o.scatter)d.SCATTER='';if(o.dynamic)d.DYNAMIC='';
+  uWatR:{value:new THREE.Vector4(...(o.water?.rect||[0,0,1,1]))},uTri:{value:o.world?1/o.world:1},uSnowK:{value:o.drift?1.5:o.snow??1},uGlzK:{value:o.glaze??1},uUvS:{value:new THREE.Vector2(...sc)},uUvO:{value:new THREE.Vector2(...(o.offset||[0,0]))},uPrevModel:{value:new THREE.Matrix4()}};
+ if(o.depth)d.POM='';if(o.mix)d.VARY='';if(o.detail)d.DETAIL='';if(o.water)d.PUDDLE='';if(o.cut)d.CUT='';if(o.ember)d.EMBER='';if(o.scatter)d.SCATTER='';if(o.dynamic)d.DYNAMIC='';if(o.world)d.TRI='';if(o.ground||o.drift)d.GROUND='';if(o.drift)d.DRIFT='';if(o.ice)d.ICE='';
  const m=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:VS,fragmentShader:FS,uniforms:u,defines:d,blending:THREE.NoBlending,side:o.doubleSided||o.foliage?THREE.DoubleSide:THREE.FrontSide,vertexColors:!!o.vertexColors});
  m.userData={surface:true,o,cut:o.cut?u.tC:null};return m;}
 export let FRAME_U={};export const setFrame=u=>{FRAME_U=u};
