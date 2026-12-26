@@ -1,0 +1,26 @@
+// The painted game bends the arms so that an open hand points along the weapon, which floats beside it. Here the hands are fists: the arms are bent again so that the closed hand goes round the grip
+// where the painted weapon was, with a wrist a person has. Two hands: the right one under the guard, the left one behind it.
+export const holder=(THREE,node,names,REST,S,put)=>{
+ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Qn=()=>new THREE.Quaternion(),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),wp=n=>V().setFromMatrixPosition(node[n].matrixWorld),wq=n=>node[n].getWorldQuaternion(Qn()),basis=(x,y,z)=>Qn().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
+ const set=(n,q)=>{const b=node[n];b.quaternion.copy(wq(b.parent.name).invert().multiply(q)).normalize();b.updateWorldMatrix(false,true)},UP={hand_r:.072},deg=Math.PI/180;
+ const rest={hand_r:REST,hand_l:{p:node.hand_l.position.clone(),q:node.hand_l.quaternion.clone()}},Y=V(0,1,0);
+ // the arm as it is built: arms down, thumbs forward, elbows bending forward. From there the elbow is a hinge, the forearm turns, the wrist bends
+ const made=Object.fromEntries(['Right','Left'].map(s=>{const A=node[s+'Arm'],F=node[s+'ForeArm'],H=node[s+'Hand'];return[s,{A:A.quaternion.clone(),F:F.quaternion.clone(),H:H.quaternion.clone(),l1:F.position.length(),l2:H.position.length(),da:F.position.clone().normalize(),df:H.position.clone().normalize(),fwd:V(0,0,1).applyQuaternion(wq(s+'Arm').invert())}]}));
+ const about=(ax,a)=>Qn().setFromAxisAngle(ax,a);
+ // phi: turn of the forearm, psi: elbow lifted out of the plane of the recording
+ const reach=(s,sock,a,P,c,b,pole,phi,psi)=>{const m=made[s],r=rest[sock];let w=pole.clone().lerp(c,.7),o={};for(let it=0;it<5;it++){const u=w.clone().sub(a),far=u.length(),L=cl(far,Math.abs(m.l1-m.l2)+.03,(m.l1+m.l2)*.997);u.normalize();const p=pole.clone().sub(a);p.addScaledVector(u,-p.dot(u)).normalize().applyAxisAngle(u,psi);const k=(L*L+m.l1**2-m.l2**2)/(2*L),e=u.clone().multiplyScalar(k).addScaledVector(p,Math.sqrt(Math.max(0,m.l1**2-k*k))),ua=e.clone().normalize(),fa=u.clone().multiplyScalar(L).sub(e).normalize();
+   let qA=P.clone().multiply(m.A);qA.premultiply(Qn().setFromUnitVectors(m.da.clone().applyQuaternion(qA),ua));const now=m.fwd.clone().applyQuaternion(qA).addScaledVector(ua,0),to=fa.clone().addScaledVector(ua,-fa.dot(ua)),bent=to.length();now.addScaledVector(ua,-now.dot(ua));if(bent>1e-3)qA.premultiply(about(ua,Math.atan2(now.clone().cross(to).dot(ua),now.dot(to))*cl(bent*4,0,1)));
+   const qF=qA.clone().multiply(m.F);qF.premultiply(Qn().setFromUnitVectors(m.df.clone().applyQuaternion(qF),fa));const qh=about(fa,phi).multiply(qF).multiply(m.H),y=Y.clone().applyQuaternion(r.q).applyQuaternion(qh),beta=y.angleTo(b),ex=Math.min(beta*.36,32*deg),ax=y.clone().cross(b);if(ax.lengthSq()>1e-9)qh.premultiply(about(ax.normalize(),beta-ex));
+   w=c.clone().sub(r.p.clone().applyQuaternion(qh));o={qA,qF:about(fa,phi*.6).multiply(qF),qh,wrist:beta-ex,miss:Math.abs(far-L)};}return o};
+ const arm=(s,sock,c,b,mem,pole)=>{const a=wp(s+'Arm'),P=wq(node[s+'Arm'].parent.name),cost=(f,p)=>{const o=reach(s,sock,a,P,c,b,pole,f,p);return 1.3*(f/(95*deg))**4+(Math.max(0,o.wrist-25*deg)/(32*deg))**2+.35*(p/(60*deg))**2+(o.miss*25)**2+(mem.on?.5*((f-mem.f)/(30*deg))**2+.5*((p-mem.p)/(25*deg))**2:0)};
+  let f=mem.f||0,p=mem.p||0,best=cost(f,p);if(!mem.on)for(let F=-90;F<=90;F+=30)for(let Q=-60;Q<=60;Q+=30){const v=cost(F*deg,Q*deg);if(v<best){best=v;f=F*deg;p=Q*deg;}}
+  for(const d of [12,5,2])for(let n=0;n<4;n++){let hit=0;for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]){const v=cost(f+x*d*deg,p+y*d*deg);if(v<best){best=v;f+=x*d*deg;p+=y*d*deg;hit=1;}}if(!hit)break;}
+  mem.on=1;mem.f=f;mem.p=p;const o=reach(s,sock,a,P,c,b,pole,f,p);set(s+'Arm',o.qA);set(s+'ForeArm',o.qF);set(s+'Hand',o.qh);return{...o,twist:f,x:V(0,1,0).cross(b)}};
+ return (frames,two)=>{const R={},L={};let e=null,say=[0,0,0,0];const o=frames.map(p=>{if(!p.blade)return p;put(p);const b=p.blade,at=p.grip.clone().multiplyScalar(S),pr=wp('RightForeArm'),pl=wp('LeftForeArm');
+   const r=arm('Right','hand_r',at,b,R,pr);say=[Math.max(say[0],r.miss),Math.max(say[1],r.wrist),say[2],Math.max(say[3],Math.abs(r.twist))];
+   // the sword in the fist: its edge where the painted one had it (either edge will do), two hands leave the right one near the guard
+   let E=p.edge.clone().addScaledVector(b,-p.edge.dot(b)).normalize();if(E.dot(e||V(1,0,0).applyQuaternion(REST.q).applyQuaternion(wq('RightHand')))<0)E.negate();e=E;const hq=wq('RightHand').invert(),c=wp('RightHand').add(REST.p.clone().applyQuaternion(wq('RightHand')));
+   const sq=hq.clone().multiply(basis(E,b,E.clone().cross(b))),sp=node.RightHand.worldToLocal(c.clone().addScaledVector(b,two?-UP.hand_r:0));node.hand_r.position.copy(sp);node.hand_r.quaternion.copy(sq);node.hand_r.updateMatrixWorld(true);
+   if(two){const l=arm('Left','hand_l',c.clone().addScaledVector(b,-.112),b,L,pl);say[2]=Math.max(say[2],l.miss);}
+   return{...p,q:names.map(n=>node[n].quaternion.clone()),sq,sp}});console.log('hands: right misses',(say[0]*100).toFixed(1),'cm, left',(say[2]*100).toFixed(1),'cm, wrist up to',(say[1]*57.3).toFixed(0),'degrees, forearm turn',(say[3]*57.3).toFixed(0));return o};
+};
