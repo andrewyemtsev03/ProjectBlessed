@@ -14,7 +14,7 @@ def add(items):
     batch(J); print(len(A), items[0][3] if items else ''); return A
 def clear():
     # blockout pieces that finished models replace
-    gone = ('Bridge', 'Alcove', 'Statue', 'Brazier_', 'Coals_', 'Post_', 'Waymarker_', 'Chains', 'Ribbons'); a = folder('Shrine'); lab = batch([(AC + '.get_label', dict(actor=x)) for x in a]); k = [x for x, l in zip(a, lab) if l.startswith(gone)]
+    gone = ('Paving', 'Stairs', 'Icicles', 'Bridge', 'Alcove', 'Statue', 'Brazier_', 'Coals_', 'Post_', 'Waymarker_', 'Chains', 'Ribbons'); a = folder('Shrine'); lab = batch([(AC + '.get_label', dict(actor=x)) for x in a]); k = [x for x, l in zip(a, lab) if l.startswith(gone)]
     batch([(SC + '.remove_from_scene', dict(actor=x)) for x in k]); print('removed', len(k), 'blockout pieces')
 def setmats():
     for n, m in dict(SM_ChainsHung='M_Shrine_Chain', SM_Cloak='M_Traveller_Cloak', SM_Hood='M_Traveller_Cloak', SM_SleeveUpper='M_Traveller_Cloak', SM_SleeveLower='M_Traveller_Cloak', SM_Flames_A='M_FX_Candle', SM_Flames_B='M_FX_Candle', SM_Flames_C='M_FX_Candle', SM_Flames_Lantern='M_FX_Candle', SM_LanternGlass='M_FX_LanternGlass').items():
@@ -30,10 +30,11 @@ def props():
     for i, c in enumerate(S.CANDLES): K = c['kind'].upper(); I += [(PR + f'SM_Candles{K}', f'Candles_{i:02d}', xf(c), 'Props/Candles', {}), (MD + f'SM_Flames_{K}', f'CandleFlames_{i:02d}', xf(c), 'Props/Candles', dict(CastShadow=False))]
     add(I)
 def chains():
-    wipe('Hanging'); K = json.load(open(B + '/knots.json')); kind = 'ABCBAC'; I = [(MD + 'SM_ChainsHung', 'Chains', X(), 'Hanging', {})]
-    for i, k in enumerate(K): p = k['pos']; yaw = math.degrees(math.atan2(k['dir'][1], k['dir'][0])); I.append((PR + 'SM_Ribbon' + kind[i % 6], f'Ribbon_{i:02d}', X((p[0] * 100, p[2] * 100, p[1] * 100), yaw + (180 if i % 2 else 0), .72 + .3 * ((i * .618) % 1)), 'Hanging', dict(CustomPrimitiveData=dict(Data=[float(k['sag']), float(k['phase']), float(k['side'][0]), float(k['side'][1])]))))
-    # strips tied to the crooks and the waymarkers do not ride on a chain
-    for i, l in enumerate(S.LANTERNS): h = l['pole']; I.append((PR + 'SM_RibbonC', f'RibbonCrook_{i}', X((h[0] * 100, h[2] * 100, h[1] * 100 + 205), i * 70, 1.0), 'Hanging', dict(CustomPrimitiveData=dict(Data=[0.0, .3 * i, 1.0, 0.0]))))
+    """chains and ribbons ride on the simulated storm (storm.py): node = first joint in its film"""
+    wipe('Hanging'); K = json.load(open(B + '/../converted/storm.json'))['ribbons']; kind = 'ABCBAC'; LEN = {}
+    for k in 'ABC': b = ue.call(SM, 'get_bounds', dict(mesh=r(f'{PR}SM_Ribbon{k}.SM_Ribbon{k}'))); LEN[k] = -b['min']['z'] / 100
+    I = [(MD + 'SM_ChainsHung', 'Chains', X(), 'Hanging', dict(bEvaluateWorldPositionOffsetInRayTracing=True, BoundsScale=1.3))]; print('ribbon lengths', LEN)
+    for i, k in enumerate(K): p = k['pos']; q = kind[i % 6]; I.append((PR + 'SM_Ribbon' + q, f'Ribbon_{i:02d}', X((p[0] * 100, p[2] * 100, p[1] * 100), i * 77 % 360, float(k['len'] / LEN[q])), 'Hanging', dict(bEvaluateWorldPositionOffsetInRayTracing=True, BoundsScale=3.0, CustomPrimitiveData=dict(Data=[float(k['node']), float(k['len']), float(k['twist'])]))))
     add(I)
 def plants():
     wipe('Plants'); k2 = dict(shrub='Shrub', grass_a='GrassA', grass_b='GrassB'); add([(PR + 'SM_' + k2[o['kind']], f'Plant_{i:02d}', xf(o, -.02), 'Plants', {}) for i, o in enumerate(S.PLANTS)])
