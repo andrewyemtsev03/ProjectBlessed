@@ -35,78 +35,54 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 
 ## Tools (`tools/vista/gpu/`, Node; no window, no sound)
 
-`shot.mjs` pictures, `strip.mjs` Unreal, old and new side by side, `film.mjs` a film while walking, `perf.mjs` speed, `stable.mjs` what flickers, `keys.mjs` presses every key, `quiet.mjs` frame rate per second next to what other programs draw, `storm.mjs` storm motion old against new, `soak.mjs` memory over time, `wgsl.mjs` compiles all shaders in seconds, `passes.mjs` what each pass costs whatever else the card is doing, `crowd.mjs` what one, two and three enemies cost, `bake.mjs` see above.
+`shot.mjs` pictures, `strip.mjs` Unreal, old and new side by side, `film.mjs` a film while walking, `perf.mjs` speed, `stable.mjs` what flickers, `keys.mjs` presses every key, `quiet.mjs` frame rate per second next to what other programs draw, `storm.mjs` storm motion old against new, `soak.mjs` memory over time, `wgsl.mjs` compiles all shaders in seconds, `passes.mjs` what each pass costs whatever else the card is doing, `crowd.mjs` what one, two and three enemies cost, `bake.mjs` see above. For the fight: `fight.mjs` runs code in it and takes pictures, `beside.mjs` puts WebGL and WebGPU next to each other, `fight-perf.mjs` frame rate while a bot fights, `fight-passes.mjs` what a toll, a rush and a turn of the scythes cost pass by pass, `fight-script.mjs` where the script's time goes.
 
-## Bringing the fight over (a plan, nothing of it is built except `World.join`)
+## The fight
 
-Read against `js/fight*.js`, `bellwraith.js`, `brokenwheel.js` and `bottledhand.js` as they are on main after fight round two. The rules (`fight.js`), the numbers of the look (`fight-look.js`), the HUD and the sounds need no change. What ties the fight to WebGL is GLSL in three files and four private handles.
+`game/vista/gpu-fight.html` is `fight.html` with this renderer: the hero against the Bellwraith, the Broken Wheel or the Scythecrow, chosen on the page or with `?enemy=wheel`. N changes the darkness as in `gpu.html`, everything else is as in `fight.html`. Rules, enemies, sounds, bars and camera are the very same files (`js/fight*.js`, `js/bellwraith.js`, `js/brokenwheel.js`, `js/scythecrow.js`), unchanged. The page's import map hands them the files here wherever they ask for something that draws:
 
-### 1. One seam: effects say what, the renderer says how
-
-`fight-fx.js` already keeps every effect as numbers and only then writes GLSL. Cut it there. The part that thinks stays in `js/fight-fx.js`; the part that draws becomes `js/fight-gl.js` (today's shaders, moved word for word) and `gpu/fight.js` (new), both with this one shape, and the page's import map picks which:
-
-```js
-draw = createFightDraw(world, pipe)
-draw.rings   // 4 x {x,y,z, r, light, left, age, seed}     the toll: r is the very radius the rules use
-draw.tell    // {x,y,z, reach, wound, strength}             snow trembling before the blow
-draw.eye     // {x,y, stun, dark}                           a blow to the hero's head
-draw.ceil    // 0..1                                        how hard the brightest snow is held back
-draw.see     // {feet:[u,v], head:[u,v], width, dist, props, foe, flame}   the hole around the hero
-draw.edge    // {color, strength, dir}                      cold light on the enemy's own surface
-draw.puff(x,y,z, vx,vy,vz, life, size, alpha, kind)         clouds of snow, soot
-draw.bit(x,y,z, vx,vy,vz, life, size, kind, bright)         grains of snow, sparks, bronze dust
-draw.blade(base, tip, speed, time)                          the way of the blade
-draw.step(dt)
-```
-
-Plain numbers, no three.js objects, no uniforms. `puff` and `bit` keep the arguments they have, so the hundred or so calls in `fight-fx.js` stay as they are.
-
-### 2. Where each effect goes in here
-
-| Effect | Today (WebGL) | Here | Cost |
-|---|---|---|---|
-| **Toll ring and its light** | `BLAST`, a pass laid over the finished picture | A small uniform block `Fight`, read by `wgsl/light.wgsl`: the ring is one more light there, so it falls on stone, snow and wet film with the real normal and roughness, *before* exposure and glare. The hot line of the front is added in the same place. `wgsl/air.wgsl` adds its glow to the dust it passes. Nothing is computed while no ring runs | about .2 ms while a ring runs |
-| Air bending behind the front, blow to the head | same pass | `wgsl/lens.wgsl` (`heat`), which already bends the picture over the brazier | under .05 ms |
-| Snow trembling before the blow | same pass | `light.wgsl`, next to the ring | in the ring's |
-| **Sparks, blown snow, clouds** | 3400 + 520 instances, moved on the processor, uploaded each frame | Two storage buffers. Only *births* are sent (16 numbers each); a compute pass moves them, with the wind the shaders already know and the height map from above (`shadows.roofG`) as the floor. Drawn like `spark.wgsl` and `snow.wgsl`: sparks add light, clouds are lit by lamps and bounced light | about .15 ms, and .3 to .6 ms of script saved |
-| **Hit flash** | the lamp `hit` for a moment | The same lamp entry works unchanged (3) | none |
-| Snow pressed down | `world.trail.press` | exists with the same call | none |
-| Flames torn by the boom | `world.cards`, `uLean`, `uPow` | `fires.shove(x,z,k)`: a gust into the gas simulation of that fire, it answers by itself. To be written, a uniform and one line in `fire.wgsl` | none |
-| Chains, ribbons, lanterns, crows | `js/life.js` | shared, works unchanged | none |
-| Hole around the hero | `seeThrough` patches the shader text | a flag `see:true` in `surface()`, a `Discard` with the blue noise `material.js` already has | none |
-| Way of the blade | `Edge` | one triangle strip in the flames pass | none |
-
-### 3. Characters and lights of their own
-
-A character is `{root, update(dt,{wind}), lamp, lampOn}`. That is what all three enemies are today, and it is enough:
-
-- **Taking one in**: `world.join(actor)` exists. It gives every mesh (chain links too) the moving version of its surface, a shadow, a simpler shape for shadows and its place in the frame. `tools/vista/gpu/crowd.mjs` puts Bellwraith, Broken Wheel and Bottled Hand into the shrine this way, through the `material` option they already have (picture: `shots/enemies-joined.jpg`): `createBellwraith({ground, material:m=>fromGLTF(m,{ground:false})})`.
-- **Lamps**: the plain entry of `place.lights` (`{pos, on, at, color, power, range, radius, kind:'steady', each:1, shadow, air}`) means the same here. `l.live`, `l.colU`, `l.up` and `l.on` have the same names, so `setLamps` runs unchanged. Lamps must be in `place.lights` before the world is made: 32 at most, the shrine uses 22, so six fighters' lamps fit. A lamp put away at y -90, as `setLamps` does it, costs nothing. Give the bell `shadow:true`, all others `false`.
-- **Moving bodies**: Bellwraith, wheel and hand bend their bodies on the processor, .6 to 1.2 ms each per picture, nearly as much again to send them over. The hero is already bent on the card (`skin.js`, `wgsl/skin.wgsl`). Moving the others there is the one change that matters for more than three enemies at once.
-
-### 4. What has to be written anew
-
-| What | Where it is GLSL now | Size |
+| They ask for | They get | What it does |
 |---|---|---|
-| Bellwraith: cracks, glow, shiver, turning to ash | `MARKS` and `vista()` in `bellwraith.js` | An option `marks:{map, glow, crack, gone, shiver}` of `surface()`, about 30 lines of node code. The .value handles stay, so `setCracks`, `setGone` and the rest work as they are |
-| Broken Wheel: glowing iron, ash | `shine` and `cutoff` reach for `uniforms.uEmit` and `uAlpha` | `surface()` gets `.uniforms` with those two names. `fromGLTF` returns a node material, `plain` is the only place that must not be taken |
-| Bottled Hand: glass, fluid, eye | `bottledhand-gl.js` | The largest piece: one shader of its own in the `glass` pass. Can come last; until then `crowd.mjs` shows the bottle as a solid ball, because its glass has no shader here yet |
-| Arena reads the height map with `readRenderTargetPixels` | constructor in `fight.js` | `world.heights()` in both versions returns that array; here it is already read back in `World.walk` |
-| `pipe.p.haze`, `pipe.t.dof`, `pipe.mark` | `FX` constructor | gone with `BLAST` |
+| `js/fight-fx.js` | `fight-fx.js` | Takes the original, lets it work everything out (rings, camera, lamps, every grain that is born), and draws what it worked out. `fight-shim.js` stands in for the WebGL pass the original would make |
+| `js/bellwraith.js` | `foes/bellwraith.js` | The original, with cracks, glow, shiver and ash as node materials |
+| `js/scythecrow-gl.js` | `foes/scythecrow-gl.js` | His cloth and its burning edge, the trails of the scythes, and the fire he ends in |
+| `js/material.js`, `js/pipeline.js`, `js/shadows.js` | the ones here | as in `gpu.html`. The Broken Wheel needs nothing else |
 
-### 5. Order
+What an effect is on this renderer:
 
-1. `fight-gl.js` split out of `fight-fx.js`, WebGL fight unchanged and proven so with its own tests. 2. `fight-gpu.html` with the import map, rules, hero, one enemy with `marks`, lamps: playable without effects. 3. Rings and tell. 4. Grains, blade, hole. 5. Second and third enemy, bottle. 6. `bake.mjs` on the fight page for simpler shapes of the enemies (`thin` in `lod.js` looks them up by shape).
+- **Toll** (`wgsl/toll.wgsl`): the ring is a hoop of light. `light.wgsl` lets it fall on stone, snow, bodies and the wet film, `air.wgsl` on fog and torn-up dust, `sprite.wgsl` on every flake. The last two rings have shadow maps of their own (`world.tolls`, two more places behind the 32 lamps), so posts and the hero throw shadows that turn as the ring passes. The enemy it came from throws none. `blow.wgsl` lays the sharp line of the front, the bent air, the warning before the blow, the marks on the ground and the stun over the finished picture; it only runs while one of them is there.
+- **Grains and clouds** (`grain-move.wgsl`, `grain.wgsl`): only births are sent, the card moves them, lets them land on the ground and stay there. Sparks light what they fly past. With every flake the rules ask for go two finer ones.
+- **The bell before the blow** (`gleam.wgsl`): light wells up under the rim and stands in the driven snow, driven by the same `glow` that heats the bronze.
+- **Blade** (`edge.wgsl`), **scythes** (`steel.wgsl`): triangle strips in the flames pass.
+- **The hole round the hero**: `surface({see:'props'|'foe'})`, grain by grain in the G-buffer; the big flame opens too.
+- **A burning body**: a third gas simulation, fed by up to 16 spots (`fires.add({points:16})`, `sim.fuel`).
 
-### 6. What it will cost
+**A new enemy** needs nothing here if his surfaces come from `fromGLTF`/`surface` of `./material.js`, he changes them only through `material.uniforms` (`uEmit uAlpha uSnowK uTint uSat uMetal uRough uNS`), and he comes in through his own `enter(world)`: `world.dress()` gives stiff parts, bent bodies (`userData.own`, attribute `aPrev`) and chains (InstancedMesh with `aPrevM`) their shaders and shadows. GLSL of his own needs a file in `foes/` with the same exports and a line in the import map; `surface({paint})` is where such a surface puts its marks. Things that only shine set `root.userData.shine = world => (pass, depth) => draw`, or push such a function into `world.shine`.
 
-Measured with `crowd.mjs` on the bridge, High, 1080p, RTX 4070. Each enemy also carries a lantern whose shadows are drawn anew every picture, which is more than the fight asks for.
+### What reaches into WebGL and should not
 
-| ms per picture | surfaces | shadows | light | all passes | script in the running game |
-|---|---|---|---|---|---|
-| nobody but the hero | 2.3 | .4 | 1.8 | 9.1 to 9.2 | 4.2 |
-| Bellwraith | 2.3 | .7 | 1.8 | 9.3 to 9.6 | |
-| and Broken Wheel | 2.5 | .8 | 1.7 | 9.6 to 9.9 | |
-| and Bottled Hand (its glass shown as a solid ball for now) | 2.6 | 1.1 | 1.7 | 9.8 to 10.7 | 8.2 |
+These places in the shared files work here only because `fight-fx.js` pretends to be what they expect. They are worth cleaning up on that side:
 
-With ring and grains (section 2, estimated) three enemies should come to 10.2 to 11.2 ms on the card, about 80 to 85 pictures a second (nobody: 9.1 ms and 94 to 103). The first thing that becomes too much is the script, at five or six enemies, and moving their bodies to the card is the answer to that.
+1. `fight.js`, `Arena`: reads heights with `world.r.readRenderTargetPixels(world.shadows.roof …)`. Should be `world.top(x,z)`, given by both worlds.
+2. `fight-fx.js` is two files in one: what happens (rings, booms, camera, lamps, births) and GLSL. The numbers of the hole and of the cold edge (`U`, `SEE`, `SKIN`) are private; they are got out of it here by handing it three dummy materials.
+3. Its constructor takes `pipe.p.haze`, `pipe.t`, `pipe.G`, `weather.scene`, `weather.u.uOut` and `world.flame` for itself.
+4. Flames are pushed by writing `uLean`, `uAt`, `uPow` into `world.cards[].uniforms` and `torch.card.material.uniforms`, `torch.lv`. Should be one call, `fire.shove(x,z,k)`.
+5. `bellwraith.js`, `scythecrow-gl.js`, `lastdoor-light.js`, `bottledhand-gl.js`, `lady-gl.js`: marks are patched into the shader text by replacing lines of it. The pattern of `scythecrow-gl.js` (all GLSL in one file that can be swapped) is the good one; `bellwraith.js` keeps its patch in the same file as his body.
+6. `fight-cast.js` has no way to pass `material` or `gl` to an enemy, so the swap has to happen by file name.
+7. `tools/vista/fight/lib.mjs` opens `vista/fight.html` by name. With `process.env.FIGHT_PAGE||'fight.html'` there, all its tests, films and stills run on this page.
+
+### What it costs
+
+High, 1920 x 1080, RTX 4070, a bot playing (`fight-perf.mjs`). Only the seconds in which no other program drew are counted.
+
+| | fps | ms on the card (`fight-passes.mjs`) |
+|---|---|---|
+| Bellwraith, waiting | 110 to 115 | 9.2 to 9.5 |
+| Bellwraith, the whole fight | 90 to 94 | |
+| Bellwraith, while a toll rings | 87 to 90 | 9.8 to 10.7 (third of three tolls at once) |
+| Broken Wheel, the whole fight | 90 to 95 | 9.0 waiting |
+| Broken Wheel, while he rushes | 90 to 95 | 9.3 |
+| Scythecrow, the whole fight | 91 to 97 | 9.3 waiting |
+| Scythecrow, while the scythes turn | 83 to 98 (about a second each time) | 9.6 |
+
+The card is the closer limit: the script takes about 6 ms of a picture. 0.75 to 1.1 ms of that is `Bend.run`, which bends the enemy's body on the processor. The hero is already bent on the card (`skin.js`); the enemies could be too, by the same way, without a change to their files. When other programs draw as well, a toll falls to 50 to 70 fps.
