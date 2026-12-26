@@ -2,8 +2,8 @@
 // and what this renderer has no use for (the baked light and the sky of the WebGL version) is not fetched at all.
 import {Assets} from '../js/assets.js';
 export class Stock extends Assets{
- constructor(view,small,max,renderer){super(view,small,max);this.up=renderer;this.wait=[];const url=f=>new URL('../assets/'+f,import.meta.url).href;
-  /* the same names under which js/hero.js will ask for them */this.once('ghero',()=>this.g.loadAsync(url('hero/hero.glb')).then(g=>this.fit(g)));this.once('gassets/shrine/props/torch.glb',()=>this.g.loadAsync(url('shrine/props/torch.glb')).then(g=>this.fit(g)));}
+ constructor(view,small,max,renderer){super(view,small,max);this.up=renderer;this.wait=[];const ahead=(f,key='g'+f)=>this.once(key,()=>this.g.loadAsync(new URL('../'+f,import.meta.url).href).then(g=>this.fit(g)));
+  /* kept under the names js/hero.js will ask for: 'g' and the path, as in js/assets.js, only the hero has a name of its own */ahead('assets/hero/hero.glb','ghero');ahead('assets/shrine/props/torch.glb');}
  async bounce(){return null}
  async sky(){return null}
  send(t){if(!t?.image||this.wait.includes(t))return;this.wait.push(t);if(this.wait.length===1)this.pump();}
