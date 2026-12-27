@@ -15,7 +15,7 @@ export const prime=(w,root)=>root.traverse(m=>m.isMesh&&m.material.again&&m.mate
 const MIST={bellwraith:.3};
 // once, while the place is being made ready: everything the card needs for a fight, and what the rules read from the WebGL renderer
 export const ready=w=>{if(stage.enemy)w.bends(stage.enemy);w.dress();/* whoever brings a light of his own to draw */w.solid.traverse(o=>o.userData.shine&&w.shine.push(o.userData.shine(w)));const g=w.g,pool=(name,n)=>({n,S:g.storage(name,n*48),K:g.storage(name+' light',n*16),A:g.buf(name+' step',16,U.UNIFORM),f:new Float32Array(n*12),l:new Float32Array(n),at:0,born:0,live:0}),N=w.shadows.roofG.width,b=w.bounds,H=w.heights,go=g.tex('ground',Math.sqrt(H.length),Math.sqrt(H.length),'r32float');g.d.queue.writeTexture({texture:go},H,{bytesPerRow:go.width*4},[go.width,go.width]);
- w.fight={puffs:pool('clouds',1024),bits:pool('grains',9600),go,R:g.buf('ground at',new Float32Array([b.min.x,b.min.z,1/(b.max.x-b.min.x),1/(b.max.z-b.min.z),0,0,0,0]),U.UNIFORM),edge:g.storage('blade',new Float32Array(64*2*8)),blow:g.kernel('blow',['blow']),...(w.own?{marks:g.draw('marks on the water',['lady-marks'],{targets:[T],blend:'over'})}:{}),move:g.kernel('grains',['grain-move']),
+ w.fight={puffs:pool('clouds',1024),bits:pool('grains',9600),go,R:g.buf('ground at',new Float32Array([b.min.x,b.min.z,1/(b.max.x-b.min.x),1/(b.max.z-b.min.z),0,0,0,0]),U.UNIFORM),edge:g.storage('blade',new Float32Array(64*2*8)),blow:g.kernel('blow',['blow']),...(w.own?.pool?{marks:g.draw('marks on the water',['lady-marks'],{targets:[T],blend:'over'})}:{}),move:g.kernel('grains',['grain-move']),
   puff:g.draw('clouds',['grain'],{vs:'vPuff',fs:'fPuff',targets:[T],blend:'over'}),bit:g.draw('grains',['grain'],{vs:'vBit',fs:'fBit',targets:[T],blend:'add'}),glow:g.draw('spark light',['grain'],{vs:'vGlow',fs:'fGlow',targets:[T],blend:'add'}),blade:g.draw('blade',['edge'],{targets:[T],blend:'over'})};
  // how high everything stands, seen from above. The rules (fight.js, Arena) read it from the renderer, rows from far to near and four numbers a point
  const m=g.d.createBuffer({size:N*N*4,usage:U.MAP_READ|U.COPY_DST}),e=g.d.createCommandEncoder();e.copyTextureToBuffer({texture:w.shadows.roofG},{buffer:m,bytesPerRow:N*4},[N,N]);g.d.queue.submit([e.finish()]);
@@ -57,4 +57,4 @@ class Show extends O.FX{
  draw(p,tD,g0,g1){const F=this.world.fight;for(const [q,k] of [[this.g.P,F.puff],[this.g.B,F.bit]])if(q.live){k.use(p,{S:q.S,K:q.K,tD,g0,g1});p.draw(6,q.n)}}
 }
 // in the crypt the show has water under it, and shows what the Lady does itself (lady-fx.js). The floor is dry in every other place
-const Wet=wet(Show);export const FX=function(f,stage){return f.V.world.own?new Wet(f,stage):new Show(f,stage)};
+const Wet=wet(Show);export const FX=function(f,stage){return f.V.world.own?.pool?new Wet(f,stage):new Show(f,stage)};

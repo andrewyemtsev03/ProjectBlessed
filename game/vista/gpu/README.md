@@ -73,6 +73,27 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 
 **Another place** needs a module like the two there are, a line in `main.js` that loads it, and a bake. Only if it has light or water of its own kind does it need an `own` class with `start()`, `step(dt,t)`, `before(e,dt)`, `resize(w,h)`, `tiles(e,t,w,h)`, and, if it wants them, `hours`, `gaze`, `static weather(w)`, `eye()`, `water(e,t,room,tD,prev)`, `res`.
 
+## The Reliquary Ossuary
+
+`gpu.html?place=ossuary` is the hall by itself, `gpu-fight.html?enemy=hand` the Bottled Hand's fight in it (on this page alone: the line `gpu` in `js/fight-foes.js`; `fight.html` keeps the shrine). `js/place-ossuary.js` describes it: stone from `assets/ossuary/`, what `props/dressing.json` says stands where, every flame, every vessel. Its `own` class is `Ossuary` in `ossuary.js`. It borrows from the crypt how small lamps are listed and looked up (`wax-list`, `wax-tiles`, `wax-room`), nothing else: there is no water here.
+
+| File | What it does |
+|---|---|
+| `ossuary.js` | Puts it together, holds the clock (`DAY`), and has what the fight may call (below). `Lamps`: 131 flames (ten more never were lit), each a light of its own with a life of its own: a slow swell, a tremble, a tick when the wick spits; they duck when somebody runs past or a wave of the Hand's goes out |
+| `wgsl/ossuary-thru.wgsl` | Night falls in through ten holes in the roots, laid by hand (`HOLE`: where on the floor, how wide, how strong). `roofIn`: the same holes as pale patches in the polished slabs. `aglow`: the dust in the shafts sends their light sideways, on arches and piers no lamp reaches |
+| `wgsl/ossuary-wax.wgsl`, `-see`, `-shaft` | The lamps on every pixel, soft shadows of whoever stands before one, the cold mirror patches / how far a lamp sees from inside its jar / the shafts in the air |
+| `ossuary-glass.js`, `wgsl/ossuary-glass.wgsl`, `-web` | All glass is one list of corners, one draw a vessel, farthest first, on the lit picture before the air. The film of dirt catches the flame from within, more on the far wall than on the near one: that is what the hand stands dark against. Cobwebs the same way |
+| `ossuary-air.js`, `wgsl/ossuary-mote.wgsl` | In place of the storm: dust in shafts and round lamps, dry earth that runs from the roots, three moths. What can be heard of it goes to the sound when it is seen (`calls`, taken up by `js/ear.js`) |
+| `baked/ossuary.bin` | As `baked/shrine.bin` |
+
+**For the fight,** `world.own`: `jar(i,'broken' | 'gone' | 'whole')` one vessel with its hand, its lamps, its shadow and the sound of it; `lamp(i,on)` one flame (`on` null: the clock decides again); `near(x,z,r)` which vessels and lamps are within reach; `gust(x,z,k,r)` flames duck; `body({id,x,z,r,top,vx,vz})` every frame for anyone else who shall throw soft shadows (hero and enemy do already); `burning` how each flame burns just now. What a vessel is stands in `place.jars[i]`: `kind, at, height, lamps, group`. Broken forms there are for great, tall, crown, bell and small jars, eight of each kind at a time; other kinds simply go. The nine big soft lamps follow the flames of their bay: put those out and that side of the hall is dark.
+
+**The clock in the ossuary.** Nobody fills these lamps. At dusk all of them burn; from midnight on one after the other burns down, at three 79 are left of 131, by day 57 (those in the great jars last). The holes do the opposite: at three nearly nothing falls in, at first light a grey twice as strong as at night, and by day the pale storm stands in the hall in shafts. 22:30 is the approved picture.
+
+**What to look at:** `gpu.html?place=ossuary&view=` `picture middle entry far left right near jar jar_far shelf window shaft floor centre`. Pictures: `tools/vista/gpu/shots/ossuary-*.jpg`.
+
+**Tuning.** The order that makes the picture: jars brightest and most orange, walls behind them brown and darker, floor cold. Tints, big lamps, night (`sun`), floor (`floor$`) stand in `js/place-ossuary.js`; how strong and how far the small lamps are (`EACH`, `REACH`), how brightly the floor mirrors (`wx.n.w`) in `ossuary.js`. After changing a tint or moving a piece: `node tools/vista/gpu/bake.mjs ossuary`.
+
 ## Baking
 
 
@@ -166,12 +187,15 @@ High, 1920 x 1080, RTX 4070, a bot playing (`fight-perf.mjs`). fps: only the sec
 | Bottled Hand, taps and leaps | 114 | | 8.1 |
 | Bottled Hand, camera of the game (viewer, full size) | | | 9.0, close up 11.7 |
 | Lady, standing / her gaze (viewer, full size) | | | 10.4 / 11.1 |
+| Bottled Hand in its ossuary, 2560 x 1440: waiting / taps and leaps | 98 to 102 (2.3 s undisturbed, before the last .4 ms were saved) | | 8.3 / 8.3 |
 | Lady in her crypt, standing | 124 | | 7.2 |
 | Lady in her crypt, a whole fight / looking, weeping, turning | 93 to 100 / 95 to 103 | | 7.9 to 8.2 |
 
 Where it went, third of three tolls, ms before > now: light 2.26 > 1.47, G-buffer 2.27 > 1.89, mirrors .86 > .59, air .72 > .57, probes .42 > .35, near light .31 > .26, smoothing .33 > .28, shadows .79 > .84. About half of it is less work in the shaders, the other half this: **in a fight High draws at .9 of the screen in each direction** and `taa.wgsl` adds the frames up to its full size (one line in `fight-fx.js`; `?full` in the address draws every pixel). In the same frozen moment the two pictures lie .6 of 255 apart, two pictures of the same size .2; pixels that stir while nothing moves go from .16 to .24 %. `gpu.html` and the viewer draw every pixel.
 
 The script takes 6 to 8 ms of a picture with other programs at work beside it. What bending the bodies costs there, before > now: Bellwraith 1.9 > .04 ms, Broken Wheel 1.4 > .04, Scythecrow 1.3 > .14, Last Door .7 > .02, Bottled Hand .9 > .04, Lady 2.0 > .08.
+
+In the ossuary, 2560 x 1440, the Hand's leap, ms: light 1.68 (the 131 lamps in it .36, the nine big ones .7), G-buffer 1.25, its bottle .55, air .42, jars and cobwebs .15. Taken on a busy card: 160 pictures, the fastest 3 %.
 
 In the crypt, her gaze, ms: light 1.74 (all candle lamps in it), G-buffer .98, shadows .88, her glass .74, wet stone's mirrors .70, the room upside down for the water .58, water .26. Water and candle points at rest: .02 to .04 % of the pixels stir by more than 24 of 255 (the shrine: .05 to .23); with everything alive .01 to .04 % flash up for a single picture.
 
