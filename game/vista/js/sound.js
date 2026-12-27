@@ -113,8 +113,8 @@ const KIND = {
   snow_clump:    { bus: 'detail', lufs: -34, ref: 4,   far: 50, rate: .1,  vary: 2,   wet: .8,  gap: 1 },
   stone_settle:  { bus: 'detail', lufs: -33, ref: 9,   far: 90, rate: .1,  vary: 2,   wet: 1.4,  gap: 4 },
   stone_grit:    { bus: 'detail', lufs: -36, ref: 5,   far: 60, rate: .1,  vary: 3,   wet: 1.1,  gap: 2 },
-  step_water:    { bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .45 },
-  step_water_run:{ bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .45 },
+  step_water:    { bus: 'feet',   lufs: -29, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .45 },
+  step_water_run:{ bus: 'feet',   lufs: -29, ref: 4,   far: 40, rate: .09, vary: 2.2, wet: .45 },
   roll_water:    { bus: 'feet',   lufs: -24, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .48 },
   slide_water:   { bus: 'feet',   lufs: -25, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .45 },
   fall_water:    { bus: 'feet',   lufs: -21, ref: 5,   far: 50, rate: .05, vary: 1,   wet: .6 },
@@ -538,7 +538,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       layer.air?.set(dB(-38), 9000, 0, .5);
       layer.storm?.set(dB(mix(-44, -36, s) + 4 * g) * mix(.7, 1, hole.gain), mix(300, 900, g), hole.pan * .4, .6);
       layer.lap?.set(dB(mix(-46, -37, pier)), mix(2600, 8000, pier), wall * .35, .4);
-      layer.trickle?.set(dB(mix(-51, -41, edge * edge)), mix(2500, 9000, edge), wall * .5, .4);
+      layer.trickle?.set(dB(mix(-53, -43.5, edge * edge)), mix(2500, 9000, edge), wall * .5, .4);
       layer.flames?.set(dB(mix(-46, -39, edge) + 3 * g) * Math.sqrt(candles), mix(4000, 9000, edge), wall * .25, .3);
       layer.sift?.set(dB(mix(-46, -41, s)) * shaft.gain, Math.min(9000, shaft.cut), shaft.pan, .4);
       live.edge = edge; mixFires(fires);
@@ -593,9 +593,9 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     if ((tick -= dt) <= 0) {
       tick = .05;
       const edge = clamp(off / pit.r);        // the wheat stands behind the fire
-      layer.wind?.set(dB(mix(-42, -29, s) + 5 * g) * (s > .001 || g > .01 ? 1 : 0), mix(1800, 6500, clamp(s * .5 + g * .7)), -.12 * across);
-      layer.rush?.set(dB(mix(-52, -38, s) + 9 * g) * smooth((s + g) * 4) * mix(.75, 1.15, edge), mix(2400, 9000, clamp(s * .4 + g * .8)), .2 * across, .3);
-      layer.rattle?.set(dB(mix(-58, -46, s) + 12 * g) * smooth((s + g) * 4) * mix(.7, 1.2, edge), mix(4500, 12000, g), .3 * across, .2);
+      layer.wind?.set(dB(mix(-42, -29, s) + 5 * g) * (s > .001 || g > .01 ? 1 : 0), mix(1100, 3600, clamp(s * .5 + g * .7)), -.12 * across);
+      layer.rush?.set(dB(mix(-56, -44, s) + 9 * g) * smooth((s + g) * 4) * mix(.75, 1.15, edge), mix(1600, 4500, clamp(s * .4 + g * .8)), .2 * across, .3);
+      layer.rattle?.set(dB(mix(-52, -42, s) + 10 * g) * smooth((s + g) * 4) * mix(.7, 1.2, edge), mix(4500, 12000, g), .3 * across, .2);
       glide(layer.gusts.gain, .25 + .75 * g, .12);
       live.fire = 0;
       for (const arc of pit.arcs) {
@@ -605,7 +605,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         arc.until -= .05; arc.heat += (Math.min(1.5, arc.aim * (1 + .4 * g) + (arc.until > 0 ? .6 : 0)) - arc.heat) * .12;
         const on = burnt * Math.pow(arc.heat, .6) * at.gain, near = Math.exp(-Math.max(0, at.d - 1.6) / 6);
         live.fire = Math.max(live.fire, on);
-        arc.crackle?.set(on * dB(-29 + g), mix(4200, 17000, near), pan, .12);
+        arc.crackle?.set(on * dB(-31 + g), mix(2600, 17000, near), pan, .12);
         arc.roar?.set(on * dB(-30 + 5 * g), mix(260, 1100, clamp(near * .7 + g * .4)), pan * .7, .15);
       }
       live.edge = edge; mixFires(open);

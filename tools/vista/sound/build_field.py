@@ -15,6 +15,10 @@ def crisp(x, rng, g=-4):
     """the film reels end at 8 kHz. Gives each crackle its missing top: noise that follows the crackle's own upper band, moment by moment (closes on itself, so loops stay whole)"""
     m = eq(x, lambda f: band(f, 4500, 7600, 4)); e = eq(np.abs(m), lambda f: 1/(1+(f/700)**2)).clip(0); h = eq(rng.standard_normal(len(x))*e, lambda f: band(f, 7600, 13500, 4)); return x+h*rms(m)/max(1e-9, rms(h))*lin(g)
 
+def sparse(x, depth=1.6, over=1.5, ms=5):
+    """keeps what sticks out and lets the steady hiss between fall away: single dry sounds instead of a wash"""
+    n = int(ms*SR/1000); e = np.sqrt(signal.fftconvolve(x**2, np.hanning(n)/np.hanning(n).sum(), 'same').clip(0)); m = np.sqrt(signal.fftconvolve(np.pad(x**2, SR//2, mode='reflect'), np.ones(SR)/SR, 'valid')[:len(x)].clip(1e-14)); return x*np.clip(e/(over*m), .02, 1.4)**depth
+
 # ---- the open field: no walls. The ground scatters a little, the far rise gives one soft slap back --------------------------
 def field_ir(secs=1.5):
     rng = R(200); n = int(secs*SR); t = np.arange(n)/SR; o = []
@@ -33,19 +37,40 @@ def field_wind():
 def wheat_spans(): return [rub('q_trees', 1.5, 33.5, 500, 1.2), rub('q_hgrass2', .4, 19.3, 650), rub('q_bush', .5, 21.5, 1100)]
 def rattle_spans(): return [rub('q_straw', 2.2, 24.2, 900, .25), rub('q_shake', .3, 15.6, 1700)]
 def wheat_rush():
-    """the whole field leaning over: dry stalks and leaves by the hundred thousand"""
+    """the whole field leaning over: only the body of it, low and dull. A bright wash reads as leaves or rain"""
     rng = R(202); n = 41*SR; S = wheat_spans(); o = []; slow = drift(n, rng, 2, 4)
-    for ch in range(2): o.append(unit(eq(.8*quilt(41, [S[0], S[1]], rng, 6, 2)+.55*quilt(41, [S[1], S[2]], rng, 6, 2), lambda f: band(f, 420, 7500, 1.2)))*slow*drift(n, rng, .6, 3))
+    for ch in range(2): o.append(unit(eq(.8*quilt(41, [S[0], S[1]], rng, 6, 2)+.55*quilt(41, [S[1], S[2]], rng, 6, 2), lambda f: band(f, 260, 2600, 1.1)))*slow*drift(n, rng, .6, 4))
     return [np.stack(o, 1)]
+def knocks(rng, m=90):
+    """single dry knocks of stalk on stalk and ear on ear, cut out of the straw and corn recordings: woody, hollow, over at once"""
+    out = []
+    for _ in range(m):
+        k, a, b = [('q_straw', 2.2, 24.), ('q_crush', 5.7, 15.5), ('q_straw', 2.2, 24.), ('q_shake', .3, 15.4)][rng.integers(0, 4)]; s = src(k); i = int(rng.uniform(a, b-.4)*SR); i += int(np.argmax(np.abs(s[i:i+int(.35*SR)]))); L = rng.uniform(.018, .045)
+        out.append(hit(fade(damp(lp(hp(unwhistle(speed(s[max(0, i-90):i+int(L*SR)], rng.uniform(.5, .85)), .8, 1024), 380), 4200), rng.uniform(40, 90)), .001, .012)))
+    return out
+def clatter(n, rng, K, busy, per_s, closed=True):
+    """knocks in clusters: one stem moves and strikes its neighbours, then it is quiet again. busy = how much of the wheat moves, moment by moment"""
+    y = np.zeros(n); t = 0.; top = max(busy)
+    while t < n/SR:
+        t += rng.exponential(1/per_s); i = int(t*SR)
+        if i >= n: break
+        q = busy[i]/top
+        if rng.random() > q: continue
+        g = -min(20, rng.exponential(6))+6*(q-1); u = 0.
+        for _ in range(int(rng.integers(2, 8))):
+            c = K[rng.integers(0, len(K))]*lin(g-rng.uniform(0, 7)); at = i+int(u*SR)+np.arange(len(c)); u += rng.uniform(.012, .075)
+            if closed: y[at % n] += c
+            else: m = at < n; y[at[m]] += c[m]
+    return y
 def wheat_rattle():
-    """the ears knocking together"""
-    rng = R(203); n = 34*SR; S = rattle_spans(); o = []; slow = drift(n, rng, 1.2, 4.5)
-    for ch in range(2): o.append((.9*quilt(34, [S[0]], rng, 5, 1.6)+.35*quilt(34, [S[1]], rng, 5, 1.6)+.5*grains(n, rng, 420, 2200, 7000, .7)*drift(n, rng, .3, 6))*slow*drift(n, rng, .5, 3))
+    """stalks and ears knocking together, puff by puff, with quiet between"""
+    rng = R(203); n = 34*SR; s = sparse(rub('q_straw', 2.2, 24.2, 600, .25)); K = knocks(rng); o = []; slow = drift(n, rng, 1.2, 7)
+    for ch in range(2): b = slow*drift(n, rng, .5, 5); o.append(clatter(n, rng, K, b**1.5, 26)+.05*lp(unit(quilt(34, [s], rng, 5, 1.6)), 4500)*b)
     return [np.stack(o, 1)]
 def stubble_fire():
-    rng = R(204); a = unit(hp(cut('q_corn', .2, 34.5), 160)); b = unit(hp(cut('f_small', 3, 27), 300)); y = quilt(37, [a], rng, 6, 1.4)+.3*quilt(37, [b], rng, 7, 2); n = len(y); y = crisp(y, rng); x, ev = B.camp_events(); s = np.zeros(n)
-    for q, t in ev[20:90]: p = hit(fade(x[int((t-.012)*SR):int((t+.14)*SR)], .003, .07)); i = rng.integers(0, n); s[(i+np.arange(len(p))) % n] += p*rng.uniform(.4, 1.5)
-    return [calm_seam((y+s+.05*ring(n, rng, lambda f: band(f, 6000, 13000)/f**.3))*drift(n, rng, .9, 2.5))]
+    rng = R(204); a = unit(hp(cut('q_corn', .2, 34.5), 160)); b = unit(hp(cut('f_small', 3, 27), 300)); y = quilt(37, [lp(sparse(a), 7000)], rng, 6, 1.4)+.2*lp(quilt(37, [sparse(b)], rng, 7, 2), 5000); n = len(y); x, ev = B.camp_events(); s = np.zeros(n)
+    for q, t in ev[20:110]*2: p = hit(fade(speed(x[int((t-.012)*SR):int((t+.14)*SR)], rng.uniform(.8, 1.1)), .003, .07)); i = rng.integers(0, n); s[(i+np.arange(len(p))) % n] += p*rng.uniform(.5, 2.2)
+    return [calm_seam((.55*unit(y)*.3+s)*drift(n, rng, .9, 2.5))]
 def stubble_roar():
     rng = R(205); r, c = unit(cut('f_rumble', .5, 42.8)), unit(lp(cut('q_corn', .2, 34.5), 500)); y = unit(unwhistle(eq(quilt(29, [r, c], rng, 5, 1.6), lambda f: band(f, 50, 360, 1.5)))); return [y*drift(len(y), rng, .6, 3.5)]
 
@@ -61,10 +86,10 @@ def field_gust():
         out.append(fade(np.stack(o, 1), .25, .5))
     return out
 def wheat_wave():
-    """a gust runs through the wheat: the rush first, the rattle on its crest"""
-    rng = R(211); S, T = wheat_spans(), rattle_spans(); out = []
+    """a gust runs through the wheat: a low lean first, then stalk after stalk knocks on its crest"""
+    rng = R(211); S, K = wheat_spans(), knocks(R(231)); out = []
     for i, (L, pk) in enumerate([(3.4, .42), (4.4, .36), (3., .5), (5., .4), (3.8, .3), (4.6, .52), (3.6, .38)]):
-        e = blow(L, pk); n = len(e); f = flutter(n, rng, 9, 2.5); out.append(fade(unit(lp(piece(S[i % 3], L, rng)+.6*piece(S[(i+1) % 3], L, rng), 6500))*e*f+.8*e**2.5*(piece(T[0], L, rng)+.4*piece(T[1], L, rng)+.4*grains(n, rng, 380, 2300, 7000, .8))*flutter(n, rng, 14, 3), .1, .3))
+        e = blow(L, pk); n = len(e); f = flutter(n, rng, 9, 2.5); k = clatter(n, rng, K, e**1.6*flutter(n, rng, 9, 3)+1e-3, 30, False); out.append(fade(.02*unit(lp(piece(S[i % 3], L, rng)+.6*piece(S[(i+1) % 3], L, rng), 2200))*e*f+k, .1, .3))
     return out
 
 # ---- the fire ring ---------------------------------------------------------------------------------------------------------
@@ -82,7 +107,7 @@ def stubble_flare():
     """wind gets under the line of fire: a dry whoof, then a burst of crackle"""
     rng = R(213); c = unit(hp(cut('q_corn', .2, 34.5), 420)); out = []
     for a, b, r in [(1.55, 2.75, .9), (3.75, 4.5, .7), (5.95, 7.35, .95), (9.45, 11.2, 1.), (12.15, 13.45, .85), (15.3, 17.1, .95), (9.9, 11.2, .8), (6.1, 7.35, .75)]:
-        w = unit(fade(speed(hp(cut('f_torch', a, b), 60), r), .06, .4)); L = len(w)/SR*rng.uniform(1.4, 1.9); e = blow(L, .3)*1.; y = squash(unit(crisp(piece(c, L, rng), rng))*.2, .7)/.2*e**1.3; out.append(fade(add((lp(w, 2600), 0, 0), (y, .04, -2.5)), .04, .35))
+        w = unit(fade(speed(hp(cut('f_torch', a, b), 60), r), .06, .4)); L = len(w)/SR*rng.uniform(1.4, 1.9); e = blow(L, .3)*1.; y = squash(unit(sparse(piece(c, L, rng), 1.2))*.2, .7)/.2*e**1.3; out.append(fade(add((lp(w, 2600), 0, 0), (y, .04, -2.5)), .04, .35))
     return out
 
 # ---- sparse things -----------------------------------------------------------------------------------------------------------
@@ -114,7 +139,7 @@ def straw_skitter():
     for i in range(12):
         L = rng.uniform(.55, 1.15) if i % 3 == 2 else rng.uniform(.7, 1.7); n = int(L*SR); e = np.zeros(n); t = .03
         while t < L-.05: w = rng.uniform(.015, .05); e = np.maximum(e, np.exp(-((np.arange(n)/SR-t)/w)**2)*rng.uniform(.25, 1)); t += rng.uniform(.04, .16)      # it hops
-        out.append(fade(swell(lp(piece(S[i % 3], L, rng), 7500)*e+.25*grains(n, rng, 220, 2500, 7500, .9)*e, rng.uniform(.25, .5)), .02, .15))
+        out.append(fade(swell(lp(sparse(piece(S[i % 3], L, rng), 1.), 5500)*e, rng.uniform(.25, .5)), .02, .15))
     return out
 def shutter_bang():
     """a loose shutter at the farmhouse: swings, hits, bounces. The air between takes its edge off in the game"""
@@ -148,20 +173,34 @@ def stalks(rng, n, over, g):
 def step_earth():
     rng = R(220); return [prompt(fade(add((soil(i, rng.uniform(.85, 1.02)), 0, -1), (sole(i*5+2, rng.uniform(.72, .85)), .008, 0), (heel(i*7+1, .7, 230), .006, -3), (soil(i*3+4, 1.15, 2600, .25), rng.uniform(.09, .16), -12)), .004, .14), .012) for i in range(18)]
 def step_stubble():
-    rng = R(221); return [prompt(fade(crisp(add((dry(i, rng.uniform(.9, 1.08)), .004, 0), (sole(i*3+1, .75), .006, -2), (soil(i*5+2, .95, 2600, .3), 0, -5), *stalks(rng, int(rng.integers(4, 9)), .17, -1)), rng, -5), .003, .14), .012) for i in range(20)]
+    rng = R(221); return [prompt(fade(crisp(add((soften(dry(i, rng.uniform(.82, 1.)), 7), .008, -3), (sole(i*3+1, .75), .002, 0), (soil(i*5+2, .95, 2600, .3), 0, -3), *stalks(rng, int(rng.integers(5, 10)), .2, -6)), rng, -12), .004, .14), .012) for i in range(20)]
 def step_straw():
-    rng = R(222); f = rub('q_straw', 2.2, 24.2, 480); return [np.pad(prompt(fade(crisp(add((dry(i*7+3, rng.uniform(.72, .88), 420, .4), 0, 0), (hit(swell(damp(lp(piece(f, .42, rng), 5200), 4), .12)), 0, -3), (sole(i*5+3, .65, 300), .015, -5)), rng, -7), .006, .18), .024), (240, 0)) for i in range(16)]
+    """long hollow stems pressed flat: they slide on each other and give way one by one. No leaves in it"""
+    rng = R(222); f = sparse(rub('q_straw', 2.2, 24.2, 480), .8); K = knocks(R(232), 60); out = []
+    for i in range(16):
+        p = [(hit(swell(lp(speed(piece(f, .5, rng), .85), 3800), .2)), 0, -4), (sole(i*5+3, .65, 300), .02, -6), (soil(i*3, .7, 1100, .3), .01, -5)]
+        for _ in range(int(rng.integers(9, 16))): p.append((speed(K[rng.integers(0, 60)], rng.uniform(.7, 1.)), min(.36, rng.exponential(.11)), -rng.uniform(1, 11)))
+        out.append(np.pad(prompt(fade(add(*p), .008, .18), .024), (240, 0)))
+    return out
 def step_ash():
-    """powder over baked ground: a soft crump, a little char"""
-    rng = R(223); out = []
-    for i in range(15): n = int(.22*SR); p = hit(swell(ring(n, rng, lambda f: band(f, 300, 2300, 1.5)/f**.4), .2, 1.6)); out.append(prompt(fade(add((soil(i*3+1, rng.uniform(.66, .78), 1500, .32), 0, 0), (p, 0, -9), (sole(i*7, .62, 260), .01, -2), *stalks(rng, int(rng.integers(1, 4)), .14, -13)), .008, .15), .016))
+    """powder over baked ground: the sole sinks, the ash is pushed aside and sifts back, a little char. The powder is loose snow, slowed and dulled"""
+    rng = R(223); D = [4.86, 10.62, 14.34, 19.06, 24.82, 28.57, 33.33, 37.89, 41.76]; out = []
+    for i in range(15):
+        t = D[i*4 % 9]; w = unwhistle(hp(speed(cut('s_deep', t-.05, t+.6), rng.uniform(.8, 1.05)), 260), .6, 4096); push = hit(fade(damp(soften(lp(w, 2400), 14), 5), .012, .25)); sift = hit(fade(swell(lp(hp(piece(w, .4, rng), 900), 3800), .3), .05, .2))
+        out.append(prompt(fade(add((soil(i*3+1, rng.uniform(.62, .74), 1000, .3), 0, -4), (push, .004, 0), (sift, .13, -13), (sole(i*7, .62, 240), .01, -4), *stalks(rng, int(rng.integers(0, 3)), .16, -16)), .01, .18), .02))
     return out
 def thud(i, r=1.):
     a = [6.41, 7.12, 7.73, 8.78, 10.62, 11.2, 12.15][i % 7]; b = [5.02, 10.6, 16.55][i % 3]; return add((hit(fade(damp(lp(hp(speed(cut('q_sand', a-.008, a+.32), .8*r), 48), 900), 11), .003, .2)), 0, 0), (hit(fade(damp(lp(hp(cut('a_body', b, b+.5), 45), 420), 6), .004, .28)), 0, -2))
+def mail(rng, L):
+    """plates and rings coming to rest under a coat: heavy chain, slowed, dulled, no ring left in it"""
+    a = pick(rng, [.3, 3.2, 4.4, 7.2, 12.55, 14.4, 17.65]); return hit(fade(swell(lp(hp(unwhistle(speed(cut('c_drag', a, a+L*.6), .6), 1, 2048), 180), 2000), .25), .01, L*.4))
+def settle(rng, i, t=.36):
+    """after the hit the rest of him arrives: hip and shoulder, then an arm, then the harness lies still"""
+    return [(thud(i+4, rng.uniform(.9, 1.)), t+rng.uniform(0, .1), -6), (mail(rng, .5), t+rng.uniform(.0, .08), -12), (thud(i+1, rng.uniform(1.25, 1.4)), t+rng.uniform(.3, .46), -11), (mail(rng, .6), t+rng.uniform(.34, .5), -17), (scuff(rng, .55, 260, 2600), t+rng.uniform(.3, .4), -17)]
 def scuff(rng, L, lo=220, f=4200): k, a, b = pick(rng, [('q_mdirt', .3, 9.2), ('q_mdirt', 9.6, 21.2), ('q_strug', 3.6, 16.6), ('q_mdirt2', .3, 7.3)]); return hit(swell(lp(piece(rub(k, a, b, lo, .2), L, rng), f), .3))
 def brush_by(rng, L): return hit(swell(lp(piece(rub('q_straw', 2.2, 24.2, 700), L, rng), 6000), .35))
 def roll_earth():
-    rng = R(224); return [prompt(fade(add((thud(i, 1.05), .02, 0), (scuff(rng, .8), .0, -2), (thud(i+3, 1.2), .3+rng.uniform(0, .07), -4), (brush_by(rng, .75), .08, -8), (soil(i*3, .9), .58+rng.uniform(0, .06), -5), (sole(i, .8), .59, -4)), .004, .2), .014) for i in range(7)]
+    rng = R(224); return [prompt(fade(add((thud(i, 1.05), .02, 0), (scuff(rng, .8), .0, -2), (thud(i+3, 1.2), .3+rng.uniform(0, .07), -4), (brush_by(rng, .75), .08, -8), (soil(i*3, .9), .58+rng.uniform(0, .06), -5), (sole(i, .8), .59, -4), (mail(rng, .5), .62, -14), (scuff(rng, .45, 260, 2600), .66, -14)), .004, .2), .014) for i in range(7)]
 def slide_earth():
     rng = R(225); out = []
     for i in range(6): g = hit(fade(swell(lp(hp(cut('a_debris', [2.2, 5.9, 10.8, 16., 18.5, 21.][i], [2.2, 5.9, 10.8, 16., 18.5, 21.][i]+1.3), 260), 3200), .2), .03, .4)); out.append(prompt(fade(add((scuff(rng, 1.25, 180, 3600), 0, 0), (scuff(rng, 1., 300, 4600), .06, -4), (g, .03, -8), (sole(i*2, .7, 320), .01, -3), (brush_by(rng, 1.), .1, -10)), .008, .35), .025))
@@ -172,7 +211,7 @@ def fall_earth():
     for i in range(7):
         p = [(thud(i, .85), 0, 0), (thud(i+2, 1.1), .09+rng.uniform(0, .07), -6), (sole(i*3, .6, 260), 0, -1), (soil(i*5+1, .75, 2600), .004, -4), (damp(scuff(rng, .7, 250), 4), .03, -9), (dry(i*3, .8, 500), .004, -5)]
         for _ in range(8): p.append((soil(int(rng.integers(0, 16)), rng.uniform(1.5, 2.2), 4500, .16), .22+rng.exponential(.16), -rng.uniform(15, 24)))
-        out.append(prompt(fade(add(*p), .003, .25), .008))
+        p += settle(rng, i); out.append(prompt(fade(add(*p), .003, .25), .008))
     return out
 def rise_earth():
     rng = R(227); return [fade(add((scuff(rng, .8), 0, -1), (scuff(rng, .7), .55+rng.uniform(0, .15), -3), (soil(i*3+2, .9), .35, -3), (sole(i*4, .75), .36, -5), (soil(i*5, .95), 1.05, -2), (sole(i*3+1, .75), 1.06, -4), (brush_by(rng, .9), .1, -9)), .02, .2) for i in range(6)]
