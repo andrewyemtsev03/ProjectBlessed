@@ -4,7 +4,7 @@
 //  grains  one pool of clouds, snow grains and sparks, simulated here, lit by the lamps and by the ring
 // Rhea's modules are used as they are; everything is done through what they expose (weather.scene, world.flame, lamps, Hanging, Swing, Torch, Trail).
 import * as THREE from 'three';
-import {HEAD,FRAME,LIGHTS} from './glsl.js';import {Pass,frame,lights} from './pipeline.js';import {Look,LOOK,both} from './fight-look.js';
+import {HEAD,FRAME,LIGHTS} from './glsl.js';import {Pass,frame,lights} from './pipeline.js';import {Look,LOOK,FRAME as VIEW,both} from './fight-look.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},pn=()=>R()*2-1;
 const NR=4,GOLD=[1,.50,.145];
 const U={uRing:{value:Array.from({length:NR},()=>new THREE.Vector4(0,-90,0,0))},uRingK:{value:Array.from({length:NR},()=>new THREE.Vector4())},uTell:{value:new THREE.Vector4(0,-90,0,1)},uTellP:{value:new THREE.Vector4()},uBand:{value:new THREE.Vector4(0,-90,0,0)},uBandK:{value:new THREE.Vector4(1,2,0,0)},uMark:{value:new THREE.Vector4(0,-90,0,0)},uMarkA:{value:new THREE.Vector4()},uMarkB:{value:new THREE.Vector4()},uEye:{value:new THREE.Vector4(0,-90,0,1)},uEyeK:{value:new THREE.Vector4()},uPulse:{value:[0,1].map(()=>new THREE.Vector4(0,-90,0,0))},uPulseK:{value:new THREE.Vector2()},uSplit:{value:new THREE.Vector4(0,-90,0,0)},uStun:{value:new THREE.Vector4()},uGold:{value:new THREE.Vector3(...GOLD)}};
@@ -115,7 +115,7 @@ export class FX{
  tell(q){this.tl=q}
  // a band on the ground through which steel will pass: {x,y,z,r,R,p}, or null
  band(q){this.bl=q}
- // the ground a blow will cover, before somebody who stands at x,y,z and looks along face: a lane {half,r,R} or a sector {a,b,r,R,lead}, angles from face, positive to his left hand (+x of his own). p: how far wound up. Or null
+ // the ground a blow will cover, before somebody who stands at x,y,z and looks along face: a lane {half,r,R} or a sector {a,b,r,R,lead}, angles from face, positive to his left hand (+x of his own). p: how far wound up. k: how strong (1). Or null
  mark(q){this.ml=q}
  // an eye that rests on the ground, and what will come down there: {x,y,z,R,beats,shut,face}, R metres, beats 0 to 5 (one claw each), shut 0 or 1 (its light is out, the place is final). Or null
  eye(q){this.el=q}
@@ -153,13 +153,17 @@ export class FX{
 
  /* ---- camera ---- */
  // both of them in the picture. t gets the lean; e: where he is or will be in a moment, {x,y,z,r,h}. Gives back the degrees it has to open
- frameBoth(t,e,least){const r=this.f.rig,g=r.g,q=both(this.f.pos,e,{yaw:g.yaw,pitch:g.pitch+(r.gd-g.dist)*.3,dist:r.gd,fov:g.fov,aspect:r.cam.aspect,lift:g.lift},least);t.set(q.x,t.y,q.z);return q.wide}
+ frameBoth(t,e,least){const r=this.f.rig,g=r.g,p=this.f.pos,s=g.shift||[0,0],z=this.near(),q=both(p,e,{at:r.look&&!r.cut?{x:r.look.x-p.x+s[0]*z,z:r.look.z-p.z+s[1]*z}:{x:s[0]*z,z:s[1]*z},yaw:g.yaw,pitch:g.pitch+(r.gd-g.dist)*.3,dist:r.gd,fov:g.fov,aspect:r.cam.aspect,lift:g.lift},least);t.set(q.x,t.y,q.z);return q.wide}
+ // the place has the camera look a little to one side of the hero. Close up that is less, or it would push him out of the picture
+ near(){const r=this.f.rig;return Math.min(1,r.gd/r.g.dist)}
+ // the hero stays in the picture, whatever the camera wants besides: past the line it goes along with him at once. And whoever is about to do something to him comes into it more quickly
+ hold(C,c){const p=this.f.pos,H=VIEW.hold,T=Math.tan(C.fov*Math.PI/360),a=V(),f=V(),r=V(1,0,0).applyQuaternion(C.quaternion).setY(0).normalize(),u=V(-r.z,0,r.x).negate(),sn=Math.max(.3,-V(0,0,-1).applyQuaternion(C.quaternion).y);for(let i=0;i<4;i++){C.updateMatrixWorld();let X=0,Y=0,Z=0;for(const h of [.05,1.8]){a.set(p.x,p.y+h,p.z).project(C);const z=f.set(p.x,p.y+h,p.z).applyMatrix4(C.matrixWorldInverse).z;const x=Math.abs(a.x)>H.side?a.x-Math.sign(a.x)*H.side:0,y=a.y>H.top?a.y-H.top:a.y<-H.foot?a.y+H.foot:0;if(Math.abs(x)>Math.abs(X)){X=x;Z=-z}if(Math.abs(y)>Math.abs(Y)){Y=y;Z=-z}}if(!X&&!Y)return;const m=r.clone().multiplyScalar(X*Z*T*C.aspect).addScaledVector(u,Y*Z*T/sn);C.position.add(m);c.off.add(m)}}
  jolt(x,z,k){this.cam.v.x+=x*k*.055;this.cam.v.z+=z*k*.055}
  camera(dt){const c=this.cam,rig=this.f.rig;if(rig.mode!=='game'||this.still)return;const h=Math.min(dt,.033);for(let i=0;i<2;i++){c.v.addScaledVector(c.k,-420*h/2).multiplyScalar(Math.exp(-13*h/2));c.k.addScaledVector(c.v,h/2*12);c.fv+=(-c.fov*300-c.fv*20)*h/2;c.fov+=c.fv*h/2}c.shake*=Math.exp(-dt*5.2);
   const e=this.f.f,p=this.f.pos,d=Math.hypot(e.x-p.x,e.z-p.z),t=V(),[far,quick,wide=0,opens=2]=this.f.him.gaze(t,d),l=t.length();if(l>far)t.multiplyScalar(far/l);if(rig.cut)c.off.set(0,0,0);c.off.lerp(t,1-Math.exp(-dt*quick));
-  const T=rig.time*31,s=c.shake*c.shake,q=(a,b)=>Math.sin(T*a+b)*.6+Math.sin(T*a*1.73+b*2.1)*.4,C=rig.cam;C.position.add(c.off).add(c.k);C.position.x+=q(1,1)*.07*s;C.position.y+=q(1.1,4)*.06*s;C.rotation.z+=q(.9,7)*.012*s;C.rotation.x+=q(1.2,2)*.006*s;if(wide||c.wide){c.wide=rig.cut?wide:(c.wide||0)+(wide-(c.wide||0))*(1-Math.exp(-dt*opens));if(!wide&&c.wide<.01)c.wide=0}if(Math.abs(c.fov)>.005||c.wide){C.fov+=c.fov+(c.wide||0);C.updateProjectionMatrix()}
+  const T=rig.time*31,s=c.shake*c.shake,q=(a,b)=>Math.sin(T*a+b)*.6+Math.sin(T*a*1.73+b*2.1)*.4,C=rig.cam,z0=this.near()-1,sh=rig.g.shift;if(z0&&sh&&!rig.frame){C.position.x+=sh[0]*z0;C.position.z+=sh[1]*z0}C.position.add(c.off).add(c.k);C.position.x+=q(1,1)*.07*s;C.position.y+=q(1.1,4)*.06*s;C.rotation.z+=q(.9,7)*.012*s;C.rotation.x+=q(1.2,2)*.006*s;if(wide||c.wide){c.wide=rig.cut?wide:(c.wide||0)+(wide-(c.wide||0))*(1-Math.exp(-dt*opens));if(!wide&&c.wide<.01)c.wide=0}if(Math.abs(c.fov)>.005||c.wide){C.fov+=c.fov+(c.wide||0);C.updateProjectionMatrix()}
   // the camera climbs until it sees the hero over whatever stands there; props he is still behind open around him
-  const k=this.look,y=p.y;C.updateMatrixWorld();k.see(dt,{x:p.x,y,z:p.z},this.f.him.bulk(),{yaw:rig.g.yaw*Math.PI/180});rig.g.pitch=k.pitch;
+  const k=this.look,y=p.y;if(!this.f.fallen&&this.f.state!=='plunge')this.hold(C,c);C.updateMatrixWorld();k.see(dt,{x:p.x,y,z:p.z},this.f.him.bulk(),{yaw:rig.g.yaw*Math.PI/180});rig.g.pitch=k.pitch;
   const lay=this.f.fallen?.45:1,a=V(p.x,y+.1,p.z).project(C),b=V(p.x,y+1.72*lay,p.z).project(C),D=V(p.x,y+1,p.z).applyMatrix4(C.matrixWorldInverse);SEE.uSeeA.value.set(a.x*.5+.5,a.y*.5+.5,C.aspect,-D.z);SEE.uSeeB.value.set(b.x*.5+.5,b.y*.5+.5,LOOK.cut.width/(2*-D.z*Math.tan(C.fov*Math.PI/360)),0);SEE.uSeeF.value=k.flame;SEE.props.value=k.cut;SEE.foe.value=k.foe}
 
  /* ---- every frame ---- */
@@ -169,7 +173,7 @@ export class FX{
   // the warning
   if(this.tl){const q=this.tl;U.uTell.value.set(q.x,q.y,q.z,q.R);this.tp=q.p;this.tk=1;if(R()<.4+q.p)for(let i=0;i<1+q.p*7;i++){const a=R()*TAU,r=R()<.5?q.R+pn()*.05:R()*q.R,x=q.x+Math.sin(a)*r,z=q.z+Math.cos(a)*r,y=this.y(x,z);if(y!==null&&Math.abs(y-q.y)<1.2)g.bit(x,y+.015,z,pn()*.3,.5+1.5*q.p*R(),pn()*.3,.25+R()*.25,.0034,0,1.3)}}else this.tk=Math.max(0,(this.tk||0)-raw*7);U.uTellP.value.set(this.tp||0,this.tk,0,0);
   if(this.bl){const q=this.bl;U.uBand.value.set(q.x,q.y,q.z,q.p);U.uBandK.value.set(q.r,q.R,1,0);this.bk=1}else if(this.bk>0){this.bk=Math.max(0,this.bk-raw*4);U.uBandK.value.z=this.bk}
-  if(this.ml){const q=this.ml,lane=q.half!==undefined;U.uMark.value.set(q.x,q.y,q.z,lane?1:2);U.uMarkA.value.set(q.face,q.r,q.R,q.p);U.uMarkB.value.set(lane?q.half:q.a,lane?0:q.b,1,q.lead??0)}else if(U.uMarkB.value.z>0)U.uMarkB.value.z=Math.max(0,U.uMarkB.value.z-raw*6);
+  if(this.ml){const q=this.ml,lane=q.half!==undefined;U.uMark.value.set(q.x,q.y,q.z,lane?1:2);U.uMarkA.value.set(q.face,q.r,q.R,q.p);U.uMarkB.value.set(lane?q.half:q.a,lane?0:q.b,q.k??1,q.lead??0)}else if(U.uMarkB.value.z>0)U.uMarkB.value.z=Math.max(0,U.uMarkB.value.z-raw*6);
   {const q=this.el,k=U.uEyeK.value;if(q&&q.shut)this.beats.length=0;if(q){U.uEye.value.set(q.x,q.y,q.z,q.R);k.set(q.beats,q.shut,Math.min(1,k.z+raw*9),q.face||0)}else if(k.z>0)k.z=Math.max(0,k.z-raw*7);this.beats=this.beats.filter(b=>(b.t+=dt)<.34);for(let i=0;i<2;i++){const b=this.beats[i],u=b?b.t/.34:1;if(b)U.uPulse.value[i].set(b.x,b.y,b.z,.3+b.R*(1-(1-u)**1.7));U.uPulseK.value.setComponent(i,b?b.k*(1-u)**1.4:0)}if(this.sp>0){this.sp-=dt;U.uSplit.value.w=cl(this.sp/3)}}
   // the marks a sliding body leaves
   const s=this.sl;if(s){const d=Math.hypot(p.x-s.x,p.z-s.z),n=Math.floor(d/.11);if(f.state==='free'||f.state==='plunge')this.sl=null;else if(n){for(let i=1;i<=n;i++){const x=s.x+(p.x-s.x)*i/n,z=s.z+(p.z-s.z)*i/n;if(this.arena.y(x,z)!==null)this.world.trail?.press(x+pn()*.03,z+pn()*.03,.25+.05*R(),.62*s.k)}const v=f.vel;for(let i=0;i<n;i++){g.puff(p.x+pn()*.2,p.y+.08,p.z+pn()*.2,v[0]*.35+pn()*.8,.35+R()*.7,v[1]*.35+pn()*.8,.5+R()*.6,.13+R()*.17,.34);for(let j=0;j<4;j++)g.bit(p.x+pn()*.25,p.y+.05,p.z+pn()*.25,v[0]*.5+pn()*1.6,.7+R()*2,v[1]*.5+pn()*1.6,.35+R()*.5,.0034+R()*.003)}s.x=p.x;s.z=p.z}}

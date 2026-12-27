@@ -82,5 +82,12 @@ window.BOTS=(()=>{const to=(F,x,z)=>{const p=F.pos,A=F.arena;const q=A.line(p.x,
 window.PLAY=async(secs,done=()=>false,each)=>{const n=Math.round(secs*60);let i=0;for(;i<n;i++){VISTA.frames(1,1/60);each?.(i);if(done(FIGHT))break;if(i%10===9)await new Promise(r=>setTimeout(r))}return i/60};
 // the rules alone, nothing drawn: many times faster than it is played. For counting, not for looking
 window.RULES=async(secs,done=()=>false,each)=>{const F=FIGHT,n=Math.round(secs*60);let i=0;for(;i<n;i++){F.step(1/60,F.clock,0,0);each?.(i);if(done(F))break;if(i%240===239)await new Promise(r=>setTimeout(r))}return i/60};
-// for counting many fights against the Lady: her cloth, flying glass and drops, and the hero's limbs, are left out. None of it is asked by any rule
-window.LEAN=()=>{const b=FIGHT.foe,no=()=>{};b.cape.run=b.loose.run=b.drops.run=no;b.bends=[];FIGHT.hero.body0=no};
+// hero, enemy, camera, without a picture: rules and view, many times faster than it is played
+window.VIEW=async(secs,done=()=>false,each)=>{const F=FIGHT,r=VISTA.rig,n=Math.round(secs*60);let i=0;for(;i<n;i++){r.step(1/60);r.cut=false;each?.(i);if(done(F))break;if(i%240===239)await new Promise(q=>setTimeout(q))}return i/60};
+// where the hero (feet and head) and the enemy's middle stand in the picture now, 1 is the edge
+window.SEEN=()=>{const F=FIGHT,T=VISTA.THREE,c=VISTA.rig.cam,f=F.f,p=F.pos,at=(x,y,z)=>{const v=new T.Vector3(x,y,z).project(c);return Math.max(Math.abs(v.x),Math.abs(v.y))};c.updateMatrixWorld();return{hero:Math.max(at(p.x,p.y+.05,p.z),at(p.x,p.y+1.8,p.z)),foe:at(f.x,f.y+1,f.z)}};
+// what share of the hero's own pixels the enemy leaves to be seen, now. For one frame each he is painted a colour nothing else has
+window.LEFT=()=>{const F=FIGHT,V=VISTA,r=V.r,ms=new Set(),K=['uSnowK','uGlzK','uVary','uFilm','uSat'],old=[];F.hero.root.traverse(m=>{if(m.isMesh&&m.material.uniforms?.uTint)ms.add(m.material.uniforms)});for(const u of ms){old.push([u,u.uTint.value.clone(),...K.map(k=>u[k]?.value)]);u.uTint.value.set(400,0,400);for(const k of K)if(u[k])u[k].value=k==='uSat'?1:0}
+ const count=()=>{V.frames(1,1e-4);const t=V.pipe.t.g,w=t.width,h=t.height,b=new Uint8Array(w*h*4);r.readRenderTargetPixels(t,0,0,w,h,b,undefined,0);let n=0;for(let i=0;i<b.length;i+=4)if(b[i]>90&&b[i+2]>90&&b[i+1]<b[i]*.45)n++;return n};const a=count(),was=F.foe.root.visible;F.foe.root.visible=false;const all=count();F.foe.root.visible=was;for(const [u,c,...v] of old){u.uTint.value.copy(c);K.forEach((k,i)=>{if(u[k])u[k].value=v[i]})}return all<20?1:Math.min(1,a/all)};
+// for counting many fights: cloth, chains, flying glass and the hero's limbs are left out. None of it is asked by any rule
+window.LEAN=()=>{const b=FIGHT.foe,no=()=>{};if(b.cape){b.cape.run=b.loose.run=b.drops.run=no;b.bends=[]}if(FIGHT.him.cleat){b.chains=[];b.bend.run=no}FIGHT.hero.body0=no};

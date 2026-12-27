@@ -26,6 +26,7 @@ export class Mind extends Foe{
  jolt(x,z,px){this.fx.jolt(x,z,px)}
  mid(){return 1.6}open(){return false/* the painted dice know no weak moment of his. Open, he takes half as much again */}
  shove(){/* nobody moves him */}
+ shown(){const f=this.f;return f.state!=='sleep'&&!(f.dead&&f.st>1.4)}
  // a place in his own terms: x to his east side, z in front of him, and back
  local(x,z){const f=this.f,dx=x-f.x,dz=z-f.z,s=Math.sin(f.face),c=Math.cos(f.face);return[dx*c-dz*s,dx*s+dz*c]}
  out(x,z,q=this.f){const s=Math.sin(q.face),c=Math.cos(q.face);return[q.x+x*c+z*s,q.z-x*s+z*c]}
@@ -62,16 +63,16 @@ export class Mind extends Foe{
   let look=null,rate=0,go=0,near=0;
   if(S==='sleep'){near=low?0:cl((5.2-d)/3);if(!low&&d<4&&!f.met){f.met=true;this.snd.cue('hinge',{g:.8,pick:1});b.rattle=1;this.say('sleep','The Last Door','It is breathing. Strike it to knock.',5)}if(d>9)f.met=false}
   else if(S==='wake'){look=to;rate=f.st>1.2?1.2:0}
-  else if(S==='stalk'){look=to;rate=Math.abs(off)>1.4?W.turnWide:W.turn;f.away=low||d>W.lose?f.away+dt:0;if(F.fallen||f.away>4)this.go('home');
+  else if(S==='stalk'){look=to;rate=Math.abs(off)>1.4?W.turnWide:W.turn;f.away=low||d>W.lose?f.away+dt:0;if(F.fallen||f.away>4)this.go('home');/* nobody before him: he steps back under the arch and bars it. Awake, and with every wound he has, as long as you live */
    else if(!low){// painted he always walks straight at you, in the open. Here the crevasse may lie between: too far off for his light, he goes round it
     let on=off;if(d>6.3&&!A.line(f.x,f.z,p.x,p.z)){const q=A.path(f.x,f.z,p.x,p.z);if(q){look=Math.atan2(q[0]-f.x,q[1]-f.z);on=turn(look,f.face)}}
     if(d>1.9&&Math.abs(on)<.9)go=(fury?W.walkFury:W.walk)*cl((d-1.7)/.8);if(f.cool<=0&&!(F.safe>0&&F.state==='hurt'))this.choose(d,off,fury)}}
   else if(S==='pull'){if(c<.95){look=to;rate=1.9}if(c>=1.35&&c<2.34)this.drag(dt,c,low);else if(c>=2.34&&c<2.40&&!low&&!this.slip()&&F.state==='free'){/* the wind is over, the leaves are not shut yet: he still leans against it */const [x,z]=this.local(p.x,p.z);if(z>.2&&z<1.65&&Math.abs(x)<.98)F.tow=[0,0,f.face+Math.PI]}
    if(c>2.75&&d<2.6&&!low&&Math.abs(off)<1.3&&(fury||R()<dt*1.2)){f.combo=fury?1:2;this.kick(off<0?-1:1,true)}}
   else if(S==='stamp'){if(c<.5){look=to;rate=1.4}}
-  else if(S==='kick'){if(c<.55){look=to;rate=1.3}this.leaf(low);if(f.state==='kick'&&c>1.8&&f.combo<(fury?2:1)&&d<3.1&&!low&&Math.abs(off)<1.5){f.combo++;this.kick((Math.abs(off)<.25?f.side<0:off>0)?1:-1)}}
+  else if(S==='kick'){if(c<.55){look=to;rate=1.3}this.leaf(low);const next=f.state==='kick'&&c>1.8?this.next():0;if(next){f.combo++;this.kick(next)}}
   else if(S==='beam'){if(c<1.35){look=to;rate=1.5}this.ray(low)}
-  else if(S==='home'){const q=Math.hypot(HOME[0]-f.x,HOME[1]-f.z);if(!F.fallen&&!low&&d<6){this.go('stalk');f.cool=.6}else if(q>.25){let g=[HOME[0],HOME[1]];if(!A.line(f.x,f.z,...g))g=A.path(f.x,f.z,...g)||g;look=Math.atan2(g[0]-f.x,g[1]-f.z);rate=2.4;go=Math.abs(turn(look,f.face))<.5?W.home:0;if(f.st>14){f.x=HOME[0];f.z=HOME[1]}}else{look=HOME[2];rate=2;f.hp=Math.min(W.hp,f.hp+dt*240);if(Math.abs(turn(HOME[2],f.face))<.04&&f.hp>=W.hp){this.note('home');this.go('sleep');f.met=false;this.act('sleep');this.snd.cue('shut',{g:.5})}}}
+  else if(S==='home'){const q=Math.hypot(HOME[0]-f.x,HOME[1]-f.z);if(!F.fallen&&!low&&d<W.range+.4){this.go('stalk');f.cool=.6}else if(q>.25){let g=[HOME[0],HOME[1]];if(!A.line(f.x,f.z,...g))g=A.path(f.x,f.z,...g)||g;look=Math.atan2(g[0]-f.x,g[1]-f.z);rate=2.4;go=Math.abs(turn(look,f.face))<.5?W.home:0;if(f.st>14){f.x=HOME[0];f.z=HOME[1]}}else if(!F.fallen){look=d<W.lose?to:HOME[2];rate=1.2}else{look=HOME[2];rate=2;f.hp=Math.min(W.hp,f.hp+dt*240);if(Math.abs(turn(HOME[2],f.face))<.04&&f.hp>=W.hp){this.note('home');this.go('sleep');f.met=false;this.act('sleep');this.snd.cue('shut',{g:.5})}}}
   if(look!==null)f.face+=cl(turn(look,f.face),-dt*rate,dt*rate);
   if(go>0){const q={x:f.x+Math.sin(f.face)*go*dt,z:f.z+Math.cos(f.face)*go*dt},was={x:f.x,z:f.z};A.keep(q,.95,was);const h=A.y(q.x+Math.sin(f.face)*.7,q.z+Math.cos(f.face)*.7);if(h!==null&&Math.abs(h-f.y)<.2&&(f.state==='home'||Math.hypot(q.x-HOME[0],q.z-HOME[1])<W.leash)){f.x=q.x;f.z=q.z}}
   f.y+=((A.y(f.x,f.z)??f.y)-f.y)*(1-Math.exp(-dt*10));b.root.position.set(f.x,f.y,f.z);b.root.rotation.set(0,f.face,0);b.update(dt,{wind:this.world.wind,near});if(this.f!==f||f.dead)return;this.reach7();
@@ -84,6 +85,8 @@ export class Mind extends Foe{
  begin(k,off=0){const f=this.f;f.last=k;f.combo=0;f.struck=f.through=false;if(k==='kick')this.kick((Math.abs(off)<.22?R()<.5:off<0)?-1:1);else{this.go(k);this.act(k)}
   this.say(k,...{pull:['Admit One','He takes whoever stands in the lane before him. Step aside, or roll.'],kick:['Hinge Kick','One leaf swings. The other side is safe.'],stamp:['Threshold','He picks the whole gate up. Get out of the circle, or roll as it lands.'],beam:['Last Light','It sweeps across. Roll through it, or get behind him.']}[k],3.2)}
  // one leaf goes out like a boot. fresh: it follows on a pull, and has to be wound up from the start
+ // with which leaf he would kick once more, if he did so now: -1 west, 1 east, 0 he will not
+ next(){const f=this.f,p=this.pos,x=p.x-f.x,z=p.z-f.z,off=turn(Math.atan2(x,z),f.face);return f.combo<(this.fury?2:1)&&Math.hypot(x,z)<3.1&&!this.low()&&Math.abs(off)<1.5?(Math.abs(off)<.25?f.side<0:off>0)?1:-1:0}
  kick(side,fresh){const f=this.f,b=this.body;f.side=side;f.struck=f.through=false;this.go('kick');this.act(side<0?'kick_west':'kick_east',{combo:f.combo>0});if(fresh){b.len+=b.ct/b.rush();b.ct=0;b.pt=-1}}
  // the wind takes whoever stands in the lane
  drag(dt,c,low){const f=this.f,F=this.F,p=this.pos;if(low||this.slip()||F.state==='plunge')return;const [x,z]=this.local(p.x,p.z);if(!(z>.3&&z<W.lane+.1&&Math.abs(x)<W.half+.16))return;if(!f.caught){f.caught=true;this.note('caught',{z:+z.toFixed(2)})}
@@ -192,16 +195,19 @@ export class Mind extends Foe{
  show(raw,dt){const f=this.f,b=this.body,S=f.state,X=this.fx,c=b.ct;stage.shine?.step(raw>0?dt:0);this.hud.burn(f.dead?0:cl((b.open-.4)*8));if(dt<=0)return;if(f.dead){X.tell(null);X.mark(null);this.smoulder(dt);return this.blaze(dt)}
   X.tell(S==='stamp'&&c<.92?{x:f.x,y:f.y,z:f.z,R:W.stampR,p:cl(c/.92)}:null);const at={x:f.x,y:f.y,z:f.z,face:f.face};
   // where it will strike, on every stone: exactly the shapes of the rules
-  X.mark(S==='pull'&&c<2.3?{...at,half:W.half,r:.5,R:W.lane,p:cl(c/1.35)}:S==='kick'&&c<1.15?{...at,a:f.side<0?-1.2:-.16,b:f.side<0?.16:1.2,r:.45,R:W.kickR,p:cl(c/.8),lead:f.side*mix(-.16,1.2,cl(c/.8))}:S==='beam'&&c<1.85?{...at,a:-W.sweep,b:W.sweep,r:1,R:W.range,p:cl(c/1.8),lead:-W.sweep}:null);
+  /* a kick is short, and the one after it shorter still: its half of the floor is bright from the first moment, and while he sets his foot down it already shows where he would kick next */const leaf=(side,p)=>({...at,a:side<0?-1.2:-.16,b:side<0?.16:1.2,r:.45,R:W.kickR,p,k:1.9,lead:side*mix(-.16,1.2,cl(p*1.3-.3))}),then=S==='kick'&&c>=1.15?this.next():0;if(S==='kick'&&c<1.15)this.glint(dt,f.side,cl(c/.8));else if(then)this.glint(dt,then,.15);
+  X.mark(S==='pull'&&c<2.3?{...at,half:W.half,r:.5,R:W.lane,p:cl(c/1.35)}:S==='kick'&&c<1.15?leaf(f.side,.4+.6*cl(c/.8)):then?leaf(then,.25):S==='beam'&&c<1.85?{...at,a:-W.sweep,b:W.sweep,r:1,R:W.range,p:cl(c/1.8),lead:-W.sweep}:null);
   if(S==='pull'&&c<2.36)this.inhale(dt,c<1.3?.30*ss(.4,1.3,c):1);
   if(b.beam.strength>0)this.sear(dt);this.smoulder(dt);
   // open: sparks pour out of him for as long as it lasts
   if(b.open>.4){const n=this.some('hot',dt*(S==='reel'?150:60));if(n)this.sparks(n,.7)}
   if(S==='reel'&&R()<dt*9)this.shed(8)}
+ // the leaf that is about to go out: light runs up its free edge, and down on the stone under it
+ glint(dt,side,p){const s=this.body.sockets[side<0?'leaf_west':'leaf_east'],q=V().setFromMatrixPosition(s.matrixWorld),g=this.fx.g;for(let n=this.some('hot',dt*(120+420*p));n--;){const h=R()*2.3;g.bit(q.x+pn()*.05,q.y+h,q.z+pn()*.05,pn()*.5,.3+R()*1.4,pn()*.5,.12+R()*.22,.004+R()*.004,1,1.6)}}
  // the eye holds both of them, all four metres of him, and rises over him
  gaze(t,d){const e=this.f,p=this.pos;if(e.dead){const k=cl(e.st*1.5);if(e.over&&e.under){const a=this.rig.g.yaw*Math.PI/180,gone=e.gone>=1,m=gone?0:4.2*ss(0,6,p.y-e.y),n=gone?0:.55*k;t.set((e.x-p.x)*n+Math.sin(a)*m,0,(e.z-p.z)*n+Math.cos(a)*m);return[9,gone?1.4:4.4,gone?0:6*k]}const [x,z]=this.out(0,e.way*1.6);const w=this.fx.frameBoth(t,{x,y:e.y,z,r:2.3,h:2.2},.45);return[10,3.2,w,2.6]}
-  if(this.F.fallen)return[0,1.5,0];const q=ss(19,13,d);if(!this.shown()){t.set((e.x-p.x)*.2*ss(16,8,d),0,(e.z-p.z)*.2*ss(16,8,d));return[2.6,1.4,2*ss(9,5,d)]}t.set(0,.12,0);const w=this.fx.frameBoth(t,{x:e.x,y:e.y,z:e.z,r:1.5,h:4.1},.36);t.x*=q;t.z*=q;return[7,2.2,Math.max(w,1.9)*q,1.5]}
- bulk(){const f=this.f;return{parts:[-.75,0,.75].map(u=>{const [x,z]=this.out(u,0);return{x,y:f.y,z,r:.6,h:4.4}}),alive:!f.dead||!f.under&&this.body.tipA<.5}}
+  if(this.F.fallen)return[0,1.5,0];if(!this.shown()){t.set((e.x-p.x)*.2*ss(16,8,d),0,(e.z-p.z)*.2*ss(16,8,d));return[2.6,1.4,2*ss(9,5,d)]}t.set(0,.12,0);const w=this.fx.frameBoth(t,{x:e.x,y:e.y,z:e.z,r:1.5,h:4.1},.36),q=e.state==='home'?ss(19,13,d):1/* waiting under his arch he is no danger to anybody far off */;t.x*=q;t.z*=q;return[14,2.2,Math.max(w,1.9)*q,2]}
+ bulk(){const f=this.f;return{parts:[-.75,0,.75].map(u=>{const [x,z]=this.out(u,0);return{x,y:f.y,z,r:.7,h:4.4}}),see:.94,alive:!f.dead||!f.under&&this.body.tipA<.5}}
  lamps(k){const f=this.f,c=V(f.x,f.y+2.3,f.z);k.light({x:f.x,y:f.y,z:f.z,size:1.5,alive:!f.dead},c,this.rig.cam.position,this.fx.fires());
   const l=this.day??=this.world.lamps.find(q=>q.on===day),b=this.body,w=cl((b.open-.12)/.5)*b.lit*(f.dead?0:1);this.lum=(this.lum||0)+(Math.max(w*(.8+.5*Math.min(1,b.surge)),b.beam.strength*1.25)-(this.lum||0))*.35;const [x,z]=this.out(0,1.7);day.position.set(x,f.y+3.5,z);day.updateMatrixWorld(true);l.up=this.lum;if(l.up<.02){l.up=0;day.position.y=-90;day.updateMatrixWorld(true)}return[l]}
 }

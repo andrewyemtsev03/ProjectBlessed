@@ -6,8 +6,9 @@ export const FOES={
  wheel:{name:'The Broken Wheel',title:'The Broken Wheel',file:'./fight-wheel.js'},
  crow:{name:'The Scythecrow',title:'The Scythecrow',file:'./fight-crow.js'},
  door:{name:'The Last Door',title:'The Last Door',file:'./fight-door.js'},
- hand:{name:'The Bottled Hand',title:'The Bottled Hand',file:'./fight-hand.js'},
- /* the arena: a bare stand-in, until the Sunken Crypt Choir is built. Then only this one file name changes */
- lady:{name:'Our Lady of the Fallen Window',title:'Our Lady of the Fallen Window',file:'./fight-lady.js',place:'./fight-choir.js',spots:{first:[0,9.4,Math.PI],again:[0,9.4,Math.PI]},marks:[1/3,2/3]}};
+ hand:{name:'The Bottled Hand',title:'The Bottled Hand',file:'./fight-hand.js'}};
+/* Not finished, so not on the list and not to be reached from the page (fight-lady.js, fight-choir.js). Her line, for when she is:
+   the arena: a bare stand-in, until the Sunken Crypt Choir is built. Then only this one file name changes
+ lady:{name:'Our Lady of the Fallen Window',title:'Our Lady of the Fallen Window',file:'./fight-lady.js',place:'./fight-choir.js',spots:{first:[0,9.4,Math.PI],again:[0,9.4,Math.PI]},marks:[1/3,2/3]} */
 const q=new URLSearchParams(location.search).get('enemy');
 export const chosen=q&&Object.hasOwn(FOES,q)?q:'bellwraith';

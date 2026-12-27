@@ -29,9 +29,17 @@ One file `js/fight-<name>.js` and one line in `js/fight-foes.js`. The file expor
 
 `F.tow=[dx,dz,yaw]`, set by an enemy in each moment he drags the hero: `pulled`, facing `yaw`.
 
+## What holds in every fight
+
+A fight that has begun goes on for as long as the hero lives: nobody sleeps, nobody heals, whatever height he goes to. The Bellwraith, the Wheel, the Scythecrow and the Hand come after him, over the bridge, down the stairs, to the end of the road. The Last Door does not follow: after 4 s without anybody before him he steps back under the arch, awake and with his wounds, and bars it. Only when the hero has fallen do they go home whole.
+
+The hero is always in the picture: past `FRAME.hold` (`fight-look.js`) the camera goes along at once, whatever else it wants. Whoever is awake is in it too: `fx.frameBoth` leans toward him and opens the view, up to 24 degrees more. Zoomed in, the place's own sideways look (`shift`) shrinks with the distance. An enemy says with `see` in `bulk()` how far he opens as soon as any part of him comes between the eye and the hero.
+
+Hero and enemies: `node test.mjs <bell|wheel|crow|door|hand>-stay -view -seen` (in `faults.mjs`). For decisions about length and danger: `node numbers.mjs <enemy>` (a careful win at 1, 1.5 and 2 times his health) and `node numbers.mjs edge` (how often each blow throws him off the bridge).
+
 ## The Broken Wheel
 
-Rules and times are the painted game's (`WHEEL` in `brokenwheel.js`). Added for this place: a post, the brazier or the cliff stops him in the rush and he topples, as every wall does in the painted game. The edge of the stone is such a wall while he has more than half his health; below that he no longer sees it, and a rush over it is his end. Where he has no room to swing round (the bridge) he brakes and turns on the spot. The killing stroke throws him, and that may be over the edge as well. His rush knocks the hero over it just the same.
+Rules and times are the painted game's (`WHEEL` in `brokenwheel.js`). Added for this place: a post, the brazier or the cliff stops him in the rush and he topples, as every wall does in the painted game. The edge of the stone is such a wall while he has more than half his health; below that he no longer sees it, and a rush over it is his end. Where he has no room to swing round (the bridge) he brakes and turns on the spot. He climbs ledges up to .3 m and goes round higher ones; should he hang anywhere for a second and a half he is lifted along his way (note `jams`). While he hunts his iron is cold; red studs and a lane on the ground (`fx.mark`, .68 m to each side, as wide as he strikes) mean he is about to come. The killing stroke throws him, and that may be over the edge as well. His rush knocks the hero over it just the same.
 
 ## The Scythecrow
 
@@ -41,13 +49,13 @@ Added for this place. He stands on one point, so he only ever sets it down on fi
 
 ## The Last Door
 
-Rules and times are the painted game's (`DOOR` in `lastdoor.js`, `door.js` on `origin/feature/enemies-polish`): 1,900 health; asleep until somebody strikes him; the pull takes whoever stands in a lane 5.2 m long and 1.36 m wide into a crush for 45; either leaf kicks its own side for 26, up to 2.35 m; the stamp hits for 24 within 3.1 m; the beam sweeps 6.65 m far for 36. Open (`open` above .4) a blow counts half as much again, and fifteen blows without a pause of 2.6 s tear him open for 3.6 s, then not again for 13 s. Below half he kicks three times instead of twice and the beam comes back the way it went, and can hit twice. The clock of the rules is the clock of his clips (`ct`).
+Rules and times are the painted game's (`DOOR` in `lastdoor.js`, `door.js` on `origin/feature/enemies-polish`): 1,900 health; asleep until somebody strikes him; the pull takes whoever stands in a lane 5.2 m long and 1.36 m wide into a crush for 45; either leaf kicks its own side for 26, up to 2.35 m; the stamp hits for 24 within 3.1 m; the beam sweeps 6.65 m far for 36. Open (`open` above .4) a blow counts half as much again, and fifteen blows without a pause of 2.6 s tear him open for 3.6 s, then not again for 13 s. Below half he kicks three times instead of twice and the beam comes back the way it went, and can hit twice. A kick marks its half of the floor from its first moment and light runs up the leaf that will go out; the side of the kick after it shows while he still sets his foot down, .4 s before it begins. The clock of the rules is the clock of his clips (`ct`).
 
 Ways out. Pull: step out of the lane while he draws breath, walk or roll sideways while it drags you, or roll as he shuts; running away from it does not help. Kick: the other side, or a roll. Stamp: out of the circle, or a roll as it lands. Beam: his flanks, his back, or a roll through it, below half his health twice.
 
 Decided for this place. He sleeps before the shrine's arch and passes for its door. His painted leash of 7.5 m ends on the first stones of the bridge, so he holds the landing and the shrine's end of the bridge; his light reaches 6.65 m further. The beam goes through posts, as it goes through everything in the painted game: they spit sparks and are scorched, but are no shelter. The rule ends at 6.65 m; past the edge of the stone the picture of the beam goes on until it meets rock. The draught never drags the hero over the edge (his feet catch at the rim, as when he walks), but whatever throws him can. The hero does not walk through him. When the crevasse lies between them and he is too far off for his light, he walks round it. Killed, he looks for stone that holds all four metres of him: backwards if there is room (as painted), else on his face, staggering round by up to 1.2 rad; at the brink, where there is none, he goes over it. The hero is moved out from under him. While he is open his bar burns and a wide soft lamp stands for the light that comes back from snow and rock.
 
-New for a renderer: `fx.mark(q)` (the lane or the sector of the next blow on the stone, plain numbers, written out above it), `lightOf('door')` in `fight-fx.js` (gives back `(world,body)=>({step(dt)})`, draws the beam, the seam and the scar from `body.beam` and `body.spill`), `hud.burn(k)`, and three lamps from `cast` (his two, and `DAY`).
+New for a renderer: `fx.mark(q)` (the lane or the sector of the next blow on the stone, plain numbers, written out above it; `k`: how strong, 1 if nothing is said), `lightOf('door')` in `fight-fx.js` (gives back `(world,body)=>({step(dt)})`, draws the beam, the seam and the scar from `body.beam` and `body.spill`), `hud.burn(k)`, and three lamps from `cast` (his two, and `DAY`).
 
 ## The Bottled Hand
 

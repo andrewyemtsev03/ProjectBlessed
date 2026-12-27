@@ -20,10 +20,10 @@ const clutch=h=>{const want=h.want.bind(h);h.stone=null;h.want=(i,out,...a)=>{wa
 
 export class Mind extends Foe{
  constructor(F){super(F);this.max=W.hp;this.words.over=['It will not look at you again','Press R to fight it again'];const b=this.body;for(const k in CLIPS)this.E[k]=k;b.stone=this.arena;b.ground=(x,z)=>this.floor(x,z);b.push=(p,r)=>this.off(p,r);this.at=V();b.onEvent(e=>this.heard(e))}
- reset(){const [x,z,face]=HOME,b=this.body;this.F.f={x,z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,len:9e9,dead:false,r:.60,vx:0,vz:0,cool:0,hug:0,restT:0,burstT:0,goal:null,side:R()<.5?-1:1,seen:[x,z],aimed:null,from:null,held:null,quick:false,twice:false,touched:false,quit:false,gone:0,over:false};b.over=0;b.reset();b.setCracks(0);b.setGlow(1);b.lampOn.position.set(0,0,0);b.root.position.set(x,this.f.y,z);b.root.rotation.set(0,face,0);this.act('sleep');b.high=.62;b.fresh=true;this.lum=0;this.beat=0;this.wetAt=null}
+ reset(){const [x,z,face]=HOME,b=this.body;this.F.f={x,z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,len:9e9,dead:false,r:.60,vx:0,vz:0,cool:0,hug:0,restT:0,burstT:0,goal:null,side:R()<.5?-1:1,seen:[x,z],aimed:null,from:null,held:null,quick:false,twice:false,touched:false,gone:0,over:false};b.over=0;b.reset();b.setCracks(0);b.setGlow(1);b.lampOn.position.set(0,0,0);b.root.position.set(x,this.f.y,z);b.root.rotation.set(0,face,0);this.act('sleep');b.high=.62;b.fresh=true;this.lum=0;this.beat=0;this.wetAt=null}
  get fury(){return this.f.hp<W.hp*.5}
- // on another height than it, fallen, or too far from its field: then it goes home
- low(){return Math.abs(this.pos.y-this.f.y)>=1.3||!!this.F.fallen||this.f.quit}
+ // on another height than it, or fallen: there it cannot reach him
+ low(){return Math.abs(this.pos.y-this.f.y)>=1.3||!!this.F.fallen}
  near(){const f=this.f,p=this.pos;return cl(1-Math.hypot(p.x-f.x,p.z-f.z)/18)**1.4}
  jolt(x,z,px){const l=Math.hypot(x,z)||1;this.fx.jolt(x/l,z/l,px*this.near())}
  mid(){return this.f.state==='stuck'?1.05:.95}open(){return false/* the painted dice know no weak moment of its. Stuck, it takes half as much again */}
@@ -59,15 +59,15 @@ export class Mind extends Foe{
  // the next state, begun as far in as the last frame ran over
  to(s,clip=s,{len=9e9,rest=0,speed=1,...o}={}){const f=this.f;this.go(s);f.st=rest;f.len=len;this.act(clip,{speed,at:rest*speed,...o})}
  step(dt,raw){void raw;const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;if(f.dead)return this.drift(dt);
-  const S=f.state,dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz),far=Math.hypot(HOME[0]-f.x,HOME[1]-f.z),to=Math.atan2(dx,dz);let low=this.low(),go=[0,0],strike=false,look=low?null:p;f.cool=Math.max(0,f.cool-dt);f.hug=!low&&d<1.7?f.hug+dt:Math.max(0,f.hug-dt*2);
+  const S=f.state,dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz),far=Math.hypot(HOME[0]-f.x,HOME[1]-f.z),to=Math.atan2(dx,dz),gone=!!F.fallen/* only then it goes home: here there is one road and one fight, and it follows you along all of it, wherever it has thrown you */,low=this.low();let go=[0,0],strike=false,look=gone?null:p;f.cool=Math.max(0,f.cool-dt);f.hug=!low&&d<1.7?f.hug+dt:Math.max(0,f.hug-dt*2);
   if(S==='sleep'){look=null;if(!low&&d<W.see)this.wake()}
   else if(S==='wake')f.face+=turn(to,f.face)*Math.min(1,dt*7);
   // it runs in bursts and stops dead between them, always a little to one side of you
-  else if(S==='creep'){if(d>W.lose||far>W.leash)f.quit=true;else if(f.quit&&d<6&&far<W.leash-5)f.quit=false;if(low&&far<.35){this.note('home');this.reset();return}
+  else if(S==='creep'){if(gone&&far<.35){this.note('home');this.reset();return}
    if(!low&&f.cool<=0&&d<W.reach&&(d>1.7||f.hug>.35)&&this.way(f.x,f.z,p.x,p.z)&&this.sees())strike=true;
-   else{if(f.restT>0){f.restT-=dt;if(f.restT<=0)this.plan(low,d)}else if(!f.goal)this.plan(low,d);
-    if(f.goal&&f.restT<=0){const gx=f.goal[0]-f.x,gz=f.goal[1]-f.z,l=Math.hypot(gx,gz);f.burstT-=dt;if(l<.25||f.burstT<0){f.goal=null;f.restT=low?.05:.12+R()*.24;if(R()<.3)f.side=-f.side}else{const v=Math.min(W.run,l*9);go=[gx/l*v,gz/l*v]}}
-    f.face+=turn(low?Math.atan2(HOME[0]-f.x,HOME[1]-f.z):to,f.face)*Math.min(1,dt*7)}}
+   else{if(f.restT>0){f.restT-=dt;if(f.restT<=0)this.plan(gone,d,low)}else if(!f.goal)this.plan(gone,d,low);
+    if(f.goal&&f.restT<=0){const gx=f.goal[0]-f.x,gz=f.goal[1]-f.z,l=Math.hypot(gx,gz);f.burstT-=dt;if(l<.25||f.burstT<0){f.goal=null;f.restT=gone||low?.05:.12+R()*.24;if(R()<.3)f.side=-f.side}else{const v=Math.min(W.run,l*9);go=[gx/l*v,gz/l*v]}}
+    f.face+=turn(gone?Math.atan2(HOME[0]-f.x,HOME[1]-f.z):to,f.face)*Math.min(1,dt*7)}}
   // what the eye sees is where it will leap. Behind something it sees nothing, and remembers
   else if(S==='tap'){if(!low&&this.sees())f.seen=[p.x,p.z];else look=null;f.face+=turn(Math.atan2(f.seen[0]-f.x,f.seen[1]-f.z),f.face)*Math.min(1,dt*9)}
   else if(S==='leap'){const q=cl(f.st/W.fly);f.x=mix(f.from[0],f.aimed[0],q);f.z=mix(f.from[1],f.aimed[1],q)}
@@ -83,7 +83,7 @@ export class Mind extends Foe{
   const rest=f.st-f.len;
   if(S==='wake'){if(f.st>=W.wake){this.to('creep','idle');f.cool=.25}}
   else if(S==='creep'){if(strike)this.tapOut()}
-  else if(S==='tap'){if(low){this.to('creep','idle');f.cool=.4}else if(rest>=-1e-6){f.aimed=this.landing();this.to('shut','shut',{len:W.shut,rest:Math.max(0,rest),to:{x:f.aimed[0],y:f.y+.3,z:f.aimed[1]}});this.snd.cue('shut',{g:1.5});this.note('shuts',{d:+Math.hypot(p.x-f.aimed[0],p.z-f.aimed[1]).toFixed(2)})}}
+  else if(S==='tap'){if(gone){this.to('creep','idle');f.cool=.4}else if(rest>=-1e-6){f.aimed=this.landing();this.to('shut','shut',{len:W.shut,rest:Math.max(0,rest),to:{x:f.aimed[0],y:f.y+.3,z:f.aimed[1]}});this.snd.cue('shut',{g:1.5});this.note('shuts',{d:+Math.hypot(p.x-f.aimed[0],p.z-f.aimed[1]).toFixed(2)})}}
   // shut. From here on it goes where you were
   else if(S==='shut'){if(rest>=-1e-6){f.from=[f.x,f.z];this.to('leap','leap',{len:W.fly,rest:Math.max(0,rest),to:{x:f.aimed[0],y:f.y,z:f.aimed[1]}});b.path=null;this.snd.cue('leap',{g:1.1});this.showLeap()}}
   else if(S==='leap'){if(rest>=-1e-6)this.land(Math.max(0,rest))}
@@ -91,8 +91,8 @@ export class Mind extends Foe{
   else if(S==='back'){if(rest>=-1e-6){this.to('creep','idle');f.restT=.25;f.goal=null;f.vx=f.vz=0}}
   else if(S==='stuck'&&rest>=-1e-6){this.to('creep','recover');f.cool=this.fury?W.coolFury:W.cool;f.twice=f.quick=false;f.goal=null;f.restT=0;this.snd.cue('tap',{g:1.2});this.snd.cue('step',{g:1.3});this.eachNail(q=>this.chips(q,5))}}
  // the next burst: to one side of you, or round whatever is in the way
- plan(low,d){const f=this.f,p=this.pos,A=this.arena,path=(x,z)=>{const r=A.path(f.x,f.z,x,z);return r&&[r[0],r[1]]};f.burstT=.28+R()*.30;f.goal=null;if(low){f.goal=this.way(f.x,f.z,HOME[0],HOME[1])?[HOME[0],HOME[1]]:path(HOME[0],HOME[1])||[HOME[0],HOME[1]];f.burstT=1.2;return}
-  if(!this.way(f.x,f.z,p.x,p.z)||d>8){f.goal=path(p.x,p.z);if(f.goal)return}
+ plan(gone,d,low){const f=this.f,p=this.pos,A=this.arena,path=(x,z)=>{const r=A.path(f.x,f.z,x,z);return r&&[r[0],r[1]]};f.burstT=.28+R()*.30;f.goal=null;if(gone){f.goal=this.way(f.x,f.z,HOME[0],HOME[1])?[HOME[0],HOME[1]]:path(HOME[0],HOME[1])||[HOME[0],HOME[1]];f.burstT=1.2;return}
+  if(!this.way(f.x,f.z,p.x,p.z)||d>8||low){f.goal=path(p.x,p.z);if(f.goal)return}
   const a=Math.atan2(f.x-p.x,f.z-p.z);for(const [q,m] of [[.55,4.3],[.95,4.6],[-.6,4.4],[.3,5.4],[-1.1,4],[1.6,4.4],[0,3.4],[2.4,4.2]]){const e=a+f.side*(q+(R()-.5)*.3),l=m+(R()-.5)*.8,x=p.x+Math.sin(e)*l,z=p.z+Math.cos(e)*l;if(this.room(x,z)&&this.way(f.x,f.z,x,z)){f.goal=[x,z];return}}f.restT=.15}
  tapOut(quick=false,rest=0){const f=this.f,T=(quick?W.quick:W.warn)*(this.fury?W.bolt:1);f.quick=quick;f.goal=null;f.seen=[this.pos.x,this.pos.z];this.to('tap','taps',{len:T,rest,speed:W.warn/T});this.snd.cue('slosh',{g:.5})}
  // it comes down. Whoever is still there, and does not roll, is bitten and held
@@ -165,8 +165,8 @@ export class Mind extends Foe{
  // it holds both of them. In the fist, it comes closer to him; killed, it goes with the bottle, over the edge too
  gaze(t,d){const e=this.f,p=this.pos,q=ss(17,12,d);if(e.dead){const k=cl(e.st*2),w=this.wetAt;if(e.over){const a=this.rig.g.yaw*Math.PI/180,gone=e.gone>=1,m=gone?0:4.2*ss(0,6,p.y-e.y),n=gone?0:.55*k;t.set((e.x-p.x)*n+Math.sin(a)*m,0,(e.z-p.z)*n+Math.cos(a)*m);return[9,gone?1.4:4.6,gone?0:5*k]}const x=w?mix(e.x,w.x,.5):e.x,z=w?mix(e.z,w.z,.5):e.z;return[9,3.4,this.fx.frameBoth(t,{x,y:e.y,z,r:1.3,h:1.4},.45),2.4]}
   if(this.F.fallen)return[0,1.5,0];if(e.state==='sleep'){t.set((e.x-p.x)*.2*q,0,(e.z-p.z)*.2*q);return[2.4,1.4,0]}if(e.state==='grip'||e.state==='back'){t.set((e.x-p.x)*.4,.25,(e.z-p.z)*.4);return[3,4,0]}
-  const g=e.state==='shut'||e.state==='leap'?e.aimed:[e.x,e.z];t.set(0,.12,0);const w=this.fx.frameBoth(t,{x:mix(e.x,g[0],.4),y:e.y,z:mix(e.z,g[1],.4),r:1.1,h:2.7},.34);t.x*=q;t.z*=q;return[8,2.6,w*q,2.2]}
- bulk(){const f=this.f;return{parts:[{x:f.x,y:f.y+(this.body.lift||0),z:f.z,r:.55,h:f.state==='stuck'?1.7:2.5}],alive:!f.dead}}
+  void q;const g=e.state==='shut'||e.state==='leap'?e.aimed:[e.x,e.z];t.set(0,.12,0);const w=this.fx.frameBoth(t,{x:mix(e.x,g[0],.4),y:e.y,z:mix(e.z,g[1],.4),r:1.1,h:2.7},.34);return[14,2.6,w,3]}
+ bulk(){const f=this.f;return{parts:[{x:f.x,y:f.y+(this.body.lift||0),z:f.z,r:.55,h:f.state==='stuck'?1.7:2.5}],alive:!f.dead,see:f.state==='grip'?.7:.92}}
  lamps(k){const f=this.f,b=this.body,l=this.lb,X=this.fx,L=look.hand,dt=X.dt||0,S=f.state,shut=S==='shut'||S==='leap',w=this.wetAt;
   // open it glows, every beat and every squeeze lifts it; shut it is out, at once, everywhere; stuck it strains and burns; spilled it dies with the fluid
   const want=f.dead?f.over?1.7*Math.exp(-f.st*.75)*(1-f.gone):w?2.4*Math.exp(-w.t*.40)*(1-ss(6,9,w.t)):b.whole?.7:.4*(1-f.gone):shut?0:(b.shine||0)*(S==='sleep'?1.25:1)*(S==='stuck'?1.25+.22*Math.sin(X.now*23)*Math.sin(X.now*7.7):1),a=want<this.lum?(shut?55:9):24;this.lum+=(want-this.lum)*(1-Math.exp(-dt*a));l.up=(this.lum+(shut?0:this.beat*.85))*L.full;if(shut&&this.lum<.03)l.up=0;
