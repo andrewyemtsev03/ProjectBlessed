@@ -12,7 +12,7 @@ All of them were cut, slowed or sped up, filtered, layered and levelled by Odile
 | R09-66-Close Up Burning Fire | kiln_mouth | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Fire |
 | FIREBurn_Fire burning with rumble; without crackle_CS_USC | kiln_roar | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_FIRE |
 | 729395__heckfricker__campfire-01 | kiln_mouth, kiln_tick | heckfricker | https://archive.org/details/soundica-fs-729395-campfire-01 |
-| R10-53-Slow Deliberate Footsteps | step_brick, step_shards, step_sand | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Footsteps_2 |
+| R10-53-Slow Deliberate Footsteps | step_brick, step_shards, step_grind, step_sand | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Footsteps_2 |
 | FEETHmn-Samsung Galaxy Smartphone, CU_Cold Puddle, Splashes_Nicholas Judy_TDC | rain_brick, rain_puddle, drop_sizzle, beam_drip, glass_drop, step_brick, step_puddle, roll_brick, fall_brick, rise_brick | Nicholas A. Judy, The Designer's Choice | https://archive.org/details/designers-choice-complete |
 | WATRDrip_Bathtub Dripping_Nicholas Judy_TDC | rain_puddle | Nicholas A. Judy, The Designer's Choice | https://archive.org/details/Designers-Choice-Collection-Water |
 | SNOWImpt_Body falls in hard snow_CS_USC | roll_brick, fall_brick, glass_carboy, glass_rack | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_SNOW |
@@ -41,10 +41,10 @@ All of them were cut, slowed or sped up, filtered, layered and levelled by Odile
 | THUN_Rolling thunder rumble_CS_USC | far_thunder | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_WEATHER |
 | THUN-Samsung Galaxy Smartphone, CU_Thunder, Rumble, Muffled, LFE_Nicholas Judy_TDC | far_thunder | Nicholas A. Judy, The Designer's Choice | https://archive.org/details/Designers-Choice-Collection-Weather |
 | THUN-Samsung Galaxy Smartphone, CU_Thunder, Rolling, Muffled, Brief Prop Plane Noise at End_Nicholas Judy_TDC | far_thunder | Nicholas A. Judy, The Designer's Choice | https://archive.org/details/Designers-Choice-Collection-Weather |
-| GLASBrk_Small & medium glass breaking; many takes_CS_USC | rain_glass, shard_slide, step_shards, glass_flask, glass_bottle, glass_carboy, glass_rack, shard_scatter | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_GLASS |
+| GLASBrk_Small & medium glass breaking; many takes_CS_USC | rain_glass, shard_slide, step_shards, step_grind, glass_flask, glass_bottle, glass_carboy, glass_rack, shard_scatter | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_GLASS |
 | GLASCrsh_Small glass breaks_CS_USC | glass_bottle, glass_carboy, glass_rack | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_GLASS |
-| R28-09-Big Glass Breaks | shard_slide, step_shards, glass_rack, shard_scatter | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Crashes |
-| R28-10-Many Bottles Break | shard_slide, step_shards, glass_carboy, glass_rack, shard_scatter | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Crashes |
+| R28-09-Big Glass Breaks | shard_slide, step_shards, step_grind, glass_rack, shard_scatter | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Crashes |
+| R28-10-Many Bottles Break | shard_slide, step_shards, step_grind, glass_carboy, glass_rack, shard_scatter | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Crashes |
 | R28-14-Glass Bottles Roll and Break | bottle_roll, glass_rack | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Crashes |
 | R28-13-Glass Windows Smashed | glass_carboy | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Crashes |
 | R27-24-Crashes - Wood and Glass | glass_carboy, glass_rack | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Crashes |
@@ -58,7 +58,7 @@ All of them were cut, slowed or sped up, filtered, layered and levelled by Odile
 | R19-40-Steam Hiss | rain_kiln, drop_sizzle | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Air_Industry |
 | WATRStm_Large burst of steam_CS_USC | steam_puff | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_WATER |
 | R09-60-Furnace Flame | kiln_roar, kiln_mouth | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Fire |
-| R10-05-Footsteps on Hard Tile Floor | step_brick, step_puddle, step_shards, roll_brick, slide_brick, fall_brick, rise_brick | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Footsteps_1 |
+| R10-05-Footsteps on Hard Tile Floor | step_brick, step_puddle, step_shards, step_grind, roll_brick, slide_brick, fall_brick, rise_brick | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Footsteps_1 |
 
 Calculated, no recording: `hall_ir.wav`, the echo of the hall, from the mirror images of its walls and floor. The old film reels end at 8 kHz; the top above that in the rain, the steam and the glass is noise shaped by the recording itself.
 

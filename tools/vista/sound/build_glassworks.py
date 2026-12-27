@@ -48,11 +48,24 @@ def rain_kiln():
     """rain on hot brick: every drop goes up at once"""
     rng = R(306); n = 31*SR; c = [sizzle(rng, rng.uniform(.12, .5), rng.uniform(7, 22)) for _ in range(40)]; s = unit(unwhistle(hp(cut('h_steam', .8, 16.3), 1500), 1)); return [crisp(sow(n, rng, 15, c, -12, 4)+.10*quilt(31, [s], rng, 5, 2)*drift(n, rng, 1.2, 3), rng, -5)]
 
+def unring(x, n=1024, lo=1100, k=1.3):
+    """takes out squeals and ringing, also ones that slide: what stays at one pitch from moment to moment is pressed down to the level of the noise around it. Knocks and debris pass"""
+    from scipy.ndimage import median_filter as med
+    if len(x) < 3*n: return unring(np.pad(x, (0, 3*n-len(x))), n, lo, k)[:len(x)]
+    f, t, S = signal.stft(x, SR, nperseg=n, noverlap=n*3//4); A = np.abs(S); H = med(A, (1, 9)); P = med(A, (max(9, int(1400/f[1])) | 1, 1)); g = np.minimum(1, k*P/np.maximum(H, 1e-12))**1.4; g[f < lo] = 1
+    y = signal.istft(S*g, SR, nperseg=n, noverlap=n*3//4)[1]; return np.pad(y, (0, max(0, len(x)-len(y))))[:len(x)]
+def hush(x, a, b, d): m = eq(x, lambda f: band(f, a, b, 3)); return x-m*(1-lin(d))      # a dip between two frequencies
+
 # ---- the kilns -------------------------------------------------------------------------------------------------------------------
 def kiln_roar():
     rng = R(307); a, b = unit(level_out(cut('h_furn', .3, 14.6), 1, .5)), unit(cut('f_rumble', .5, 42.8)); y = unit(unwhistle(eq(quilt(43, [a, b, a], rng, 6, 2), lambda f: band(f, 45, 420, 1.3)), 1)); n = len(y); return [y*drift(n, rng, 3.2, 3.5)*drift(n, rng, .7, 1.5)]      # it breathes, slowly and never evenly
 def kiln_mouth():
-    rng = R(308); a, b = unit(hp(cut('h_furn', .3, 14.6), 350)), unit(hp(cut('f_close', 13, 48.5), 500)); y = .8*unit(quilt(29, [a], rng, 5, 1.6))+.35*quilt(29, [b], rng, 6, 2); x, ev = B.camp_events(); c = [hit(fade(lp(x[int((t-.01)*SR):int((t+.1)*SR)], 5000), .003, .06)) for q, t in ev[30:60]]; n = len(y); return [(y+sow(n, rng, 1.5, c, -8, 6))*drift(n, rng, 1.6, 2)]
+    rng = R(308); a, b = unit(hp(cut('h_furn', .3, 14.6), 350)), unit(hp(cut('f_close', 13, 48.5), 500)); y = .8*unit(quilt(29, [a], rng, 5, 1.6))+.35*quilt(29, [b], rng, 6, 2); x, ev = B.camp_events(); c = [hit(fade(lp(x[int((t-.01)*SR):int((t+.1)*SR)], 5000), .003, .06)) for q, t in ev[30:60]]; n = len(y)
+    # it draws breath and lets go, never twice alike: a quick swell that brightens, a slow release, sometimes two running into each other, sometimes nothing for a while
+    e, t = np.zeros(n), .5
+    while t < 29:
+        up, down, h = rng.uniform(.18, .7), rng.uniform(.5, 1.7), rng.uniform(.35, 1); m = int((up+down)*SR); u = np.arange(m)/SR; v = np.where(u < up, np.sin(np.pi/2*np.minimum(u/up, 1))**2, np.cos(np.pi/2*np.clip((u-up)/down, 0, 1))**2)*h; i = (int(t*SR)+np.arange(m)) % n; e[i] = np.maximum(e[i], v); t += up+down*rng.uniform(.5, 1.)+(rng.uniform(.6, 2.) if rng.random() < .35 else 0)
+    e = e*flutter(n, rng, 9, 1.5); return [calm_seam(.32*lp(y, 1500)+1.5*e*lp(y, 2600)+.9*e**2*hp(y, 700)+sow(n, rng, 1.5, c, -8, 6)*(.5+e))]
 def bk(i, r, L=.35, f=2600, k=9): t = [.02, 3.59, 5.59, 7.88, 9.70, 11.58, 13.40, 15.26][i % 8]; return hit(fade(damp(lp(hp(unwhistle(speed(cut('c_brick', max(0, t-.004), t+L), r), .9, 4096), 70), f), k), .002, L*.4))
 def kiln_tick():
     x, ev = B.camp_events(); rng = R(310); out = []
@@ -139,6 +152,16 @@ def step_shards():
         c = hit(damp(note_free(piece(H[i % 4], .2, rng)), 16)); n = int(rng.uniform(.16, .27)*SR); q = piece(H[(i+1) % 4], n/SR+.001, rng)[:n]; g = hit(fade(swell(note_free(hp(speed(q, .8), 1500)[:n]), .35), .01, .08)); g = g*np.clip(flutter(len(g), rng, 55, 7), 0, 4)
         p = [(boot(i*5, .8, 2200, .14, 120, 24), 0, -4), (c, .003, -1), (hit(g), rng.uniform(.07, .13), -5), (damp(prompt(heel(i*7, .7, 240), .004), 12), .002, -5), *[(a, .002+min(b, .3), g_) for a, b, g_ in bits(rng, int(rng.integers(10, 18)), .06, 0, -12, 1500)]]; out.append(prompt(fade(crisp(add(*p), rng, -4), .0015, .1), .01))
     return out
+def step_grind():
+    """most steps on a heap already trodden: no fresh break. Crushed flat under the sole, ground in as he turns on it, or a few pieces pushed aside"""
+    rng = R(345); H = [unring(h) for h in heap()]; out = []
+    for i in range(27):
+        q = lambda L, f, r=.7: lp(note_free(speed(piece(H[rng.integers(0, 4)], L*r+.01, rng), r))[:int(L*SR)], f); p = [(boot(i*5+1, .82, 2000, .14, 120, 24), 0, -3), (damp(prompt(heel(i*7+2, .7, 260), .004), 12), .002, -4)]
+        if i % 3 == 0: p += [(hit(damp(sparse(q(.2, 3800, .6), .8), 11)), .004, -5), (hit(fade(swell(q(.16, 2600, .5), .3), .01, .06)), .05, -11)]
+        elif i % 3 == 1: L = rng.uniform(.2, .34); g = q(L, 4200); p.append((hit(fade(swell(g*np.clip(flutter(len(g), rng, 38, 6), 0, 3), .4), .02, .1)), .02, -7))
+        else: p += [(hit(damp(q(.12, 3000, .6), 20)), .003, -9), *[(lp(a, 4500), .05+b, g-8) for a, b, g in bits(rng, int(rng.integers(3, 6)), .1, 0, -8, 1100)]]
+        out.append(prompt(fade(add(*p), .003, .1), .01))
+    return out
 def step_sand():
     rng = R(333); s = rub('q_strug', 3.6, 16.6, 900); return [prompt(fade(add((soil(i, rng.uniform(1., 1.2), 5200, .34), 0, 0), (hit(swell(damp(piece(s, .3, rng), 5), .12)), .004, -6), (heel(i*5+2, .66, 240), .008, -4)), .005, .14), .014) for i in range(14)]
 def slap(i): return hit(fade(lp(hp(speed(cut('x_wring', [3.8, 6.1, 11.4, 14.2, 4.6, 18.05, 11.7][i % 7], [3.8, 6.1, 11.4, 14.2, 4.6, 18.05, 11.7][i % 7]+.35), .9), 300), 4200), .01, .2))       # wet cloth
@@ -161,6 +184,7 @@ def drag_wet():
     rng = R(338); return [fade(add((hit(swell(lp(piece(rub('q_strug', 3.6, 16.6, 700, .3), L, rng), 3600), .35)), 0, 0), (slap(i), .05, -7)), .02, .12) for i, L in enumerate(rng.uniform(.35, .65, 9))]
 
 # ---- for the fight: glass that breaks. Nothing in the place plays these by itself ---------------------------------------------------
+def calm(x, n=1024, k=1.1): return hush(unring(unring(x, n, 500, k), 2*n, 500, k), 2600, 5200, -3)       # for the takes in which glass squeals along glass
 def tail(rng, m, start, over, top): return [(a, start+b, g) for a, b, g in bits(rng, m, over, top, -14, 900)]
 def glass_flask():
     rng = R(340); return [prompt(fade(unwhistle(crisp(add((gl(i*2, rng.uniform(.85, 1.05), .55, 7, 350), 0, 0), (gl(i*2+1, .8, .3, 14, 500), .004, -4), *tail(rng, 7, .04, .12, -5)), rng, -6), .8, 4096), .0015, .2), .006) for i in range(9)]
@@ -174,7 +198,7 @@ def glass_carboy():
     for i, (k, t, L) in enumerate([('g_win', 8.56, 1.2), ('g_win', 12.63, 1.2), ('g_win', .4, 1.), ('g_many', 6.19, 1.5), ('g_many', 9.19, 1.7), ('g_wood', 5.57, 1.1), ('g_many', 2.33, 1.5)]):
         p = [(smash(k, t, L, .78, 1.6), 0, 0), (hit(fade(damp(lp(belly(i, .3, 9, 900), 900), 5), .002, .2)), 0, -1), (thud(i, .8), 0, -6), (smash('g_sm2', [3.66, 13.72, 1.49][i % 3], 1., .62, 2), .012, -4)]
         for _ in range(5): p.append((smash('g_sm2', [5.74, 7.28, 9.91, 11.56][rng.integers(0, 4)], .35, rng.uniform(.6, .8), 9), .12+rng.exponential(.18), -rng.uniform(8, 14)))
-        out.append(prompt(fade(unwhistle(crisp(add(*p, *tail(rng, 26, .1, .4, -9)), rng, -6), .8, 4096), .0015, .35), .006))
+        out.append(prompt(fade(unwhistle(crisp(add(*p, *tail(rng, 26, .1, .4, -9)), rng, -6), .8, 4096), .0015, .35), .006)); out[-1] = calm(out[-1]) if i in (3, 4, 6) else out[-1]
     return out
 def glass_rack():
     """a whole rack goes over: timber gives, bottles slide, everything arrives at once, the last ones roll out"""
@@ -183,13 +207,13 @@ def glass_rack():
         t = rng.uniform(.75, 1.); wood = lambda k, a, L, r: hit(fade(lp(hp(unwhistle(speed(cut(k, a, a+L), r), .9, 4096), 90), 2800), .03, .25))
         p = [(wood('q_wcreak2', [2.85, 3.82, 4.48, 5.2, 3.3][i], .8, .7), 0, -7), (hit(fade(swell(piece(rub('g_roll', 1, 9.8, 200, .3), t, rng), .85), .05, .05)), .1, -8), (smash('g_wood', [2.2, 4.17, 2.2, 5.57, 4.17][i], [.9, .4, .9, 1., .4][i], .8, 1.2), t, 0), (smash('g_many', [12.6, 13.6, 2.33, 6.19, 9.19][i], [2.4, 1.6, 1.6, 1.5, 1.8][i], .88, .8), t+.03, 0), (thud(i, .7), t, -2), (smash('g_big', [8.2, 1.9, 8.9, 2.3, 9.4][i], 2., .9, 1.2), t+.08, -5), (H_(i), t+.02, -4)]
         for j in range(9): p.append((smash('g_sm2', [.12, 1.49, 3.66, 7.28, 9.91, 13.72][rng.integers(0, 6)], .6, rng.uniform(.7, .95), 5), t+.1+rng.exponential(.35), -rng.uniform(4, 12)))
-        p.append((hit(fade(lp(speed(cut('g_broll', 0, 2.2), .8), 2600), .1, .5)), t+1.1, -13)); out.append(fade(unwhistle(crisp(add(*p, *tail(rng, 45, t+.15, .6, -9)), rng, -6), .8, 4096), .02, .5))
+        p.append((hit(fade(lp(speed(cut('g_broll', 0, 2.2), .8), 2600), .1, .5)), t+1.1, -13)); out.append(fade(unwhistle(crisp(add(*p, *tail(rng, 45, t+.15, .6, -9)), rng, -6), .8, 4096), .02, .5)); out[-1] = calm(out[-1]) if i in (0, 1, 4) else out[-1]
     return out
 def H_(i): return hit(fade(damp(lp(hp(speed(cut('q_wslam', [3.67, 2.97][i % 2]-.01, [3.67, 2.97][i % 2]+.4), .7), 60), 1800), 5), .003, .15))      # the frame hits the floor
 def shard_scatter():
     """pieces skittering over brick after a blow"""
     rng = R(344); H = heap(); out = []
-    for i in range(10): L = rng.uniform(.5, 1.); out.append(prompt(fade(crisp(add((hit(damp(note_free(piece(H[i % 4], L, rng)), 5)), 0, -5), *bits(rng, int(rng.integers(16, 30)), .2, 0, -13, 1100)), rng, -5), .0015, .2), .008))
+    for i in range(10): L = rng.uniform(.5, 1.); out.append(prompt(fade(crisp(add((hit(damp(note_free(piece(H[i % 4], L, rng)), 5)), 0, -5), *bits(rng, int(rng.integers(16, 30)), .2, 0, -13, 1100)), rng, -5), .0015, .2), .008)); out[-1] = calm(out[-1], 512, .5) if i in (2, 3, 6) else out[-1]
     return out
 
 def lead(fn):
@@ -198,6 +222,6 @@ def lead(fn):
     def led(): return [np.pad(x, ((240, 0),)+((0, 0),)*(x.ndim-1)) for x in fn()]
     return led
 LOOPS = [rain_open, rain_brick, rain_puddle, rain_glass, rain_timber, rain_kiln, kiln_roar, kiln_mouth]
-SHOTS = [lead(f) for f in (roof_gust, far_thunder, kiln_tick, kiln_settle, drop_sizzle, steam_puff, beam_drip, glass_drop, shard_slide, bottle_roll, slate_shift, pipe_shift, step_brick, step_puddle, step_shards, step_sand, roll_brick, slide_brick, fall_brick, rise_brick, drag_wet, glass_flask, glass_bottle, glass_carboy, glass_rack, shard_scatter)]
+SHOTS = [lead(f) for f in (roof_gust, far_thunder, kiln_tick, kiln_settle, drop_sizzle, steam_puff, beam_drip, glass_drop, shard_slide, bottle_roll, slate_shift, pipe_shift, step_brick, step_puddle, step_shards, step_grind, step_sand, roll_brick, slide_brick, fall_brick, rise_brick, drag_wet, glass_flask, glass_bottle, glass_carboy, glass_rack, shard_scatter)]
 C.OUT, C.LOOPS, C.SHOTS, C.NAMES, C.room_ir, C.IR = OUT, LOOPS, SHOTS, [f.__name__ for f in LOOPS+SHOTS]+['hall_ir'], hall_ir, 'hall_ir'     # build_choir.make() and main() do the rest
 if __name__ == '__main__': C.main()

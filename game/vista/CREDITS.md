@@ -24,6 +24,9 @@ The knight, the alcove, the brazier, the posts, the waymarker and the bridge: ma
 ## The Reliquary Ossuary
 The Bottled Hand's place (`assets/ossuary/`): made by the studio in code, with models generated with Tripo from sheets painted with ChatGPT after the approved picture, and Poly Haven textures (CC0). Sources and licences are in `assets/ossuary/CREDITS.md` and `assets/ossuary/props/CREDITS.md`.
 
+## Red canyon court
+The stone, sand, canyon and props of the Broken Wheels' fight place (`assets/court/`): made by the studio, the sculpted props partly with Tripo and ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/court/CREDITS.md`.
+
 ## Hero
 The owner's hero from the painted game (`js/hero.js`, `js/cape.js`, `assets/hero/`). Sources and licences are in `assets/hero/CREDITS.md`.
 
