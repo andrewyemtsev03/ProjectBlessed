@@ -203,6 +203,7 @@ export class Mind extends Foe{
  cut(p,o,crit,D){void D;const f=this.f,X=this.fx,l=Math.hypot(...o)||1,x=o[0]/l,z=o[1]/l,soft=f.state==='stagger'||f.state==='spent',u=this.pos.x-f.x,w=this.pos.z-f.z,m=Math.hypot(u,w)||1;X.spark=crit?1:soft?.7:.4;stage.hitAt.position.set(p.x+u/m*.35,p.y+.2,p.z+w/m*.35);X.sparks({x:p.x,y:p.y,z:p.z,dx:u/m*2+x*1.5,dy:.4,dz:w/m*2+z*1.5,n:crit?22:12,v:1.6,up:2.4,T:.35});X.cam.shake=Math.max(X.cam.shake,crit?.6:soft?.5:.28);X.cam.fv-=crit?14:soft?11:6;if(crit)this.snd.play('crit',{at:[f.x,f.z],w:.12,far:14})}
 
  /* ---- eye and light ---- */
+ crown(){const h=this.body.headAt;return{x:h.x,z:h.z,top:h.y+1.6,low:h.y-.7,r:.8}}
  bulk(){const f=this.f;return{parts:[{x:f.x,y:f.y,z:f.z,r:1.25,h:3.4}],alive:!f.dead||f.st<4,see:.9}}
  lamps(){const f=this.f,b=this.body,l=this.lamp1,G=b.gaze;
   // the shadow of a pillar has to be dark as far as it keeps him safe. So the lamp of her look is let down until it is no higher than that

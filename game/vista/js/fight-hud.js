@@ -1,7 +1,7 @@
 // Two thin bars, a name, a few words when they are needed. Everything else belongs to the picture.
 const CSS=`@font-face{font-family:Grenze;font-weight:500;src:url(${new URL('../fonts/grenze-500.woff2',import.meta.url)}) format("woff2")}@font-face{font-family:Grenze;font-weight:700;src:url(${new URL('../fonts/grenze-700.woff2',import.meta.url)}) format("woff2")}
 #fight{position:fixed;inset:0;pointer-events:none;font-family:Grenze,Georgia,serif;color:#d8ccb0;--s:clamp(.8,100vh/1080px,1.5);text-shadow:0 1px 2px #000,0 0 14px #000c}
-#fight .bar{position:absolute;height:7px;background:linear-gradient(#0b0a09e6,#151210e6);box-shadow:0 0 0 1px #000,0 0 0 2px #4a4136,0 0 18px #000a;transition:opacity .8s}
+#fight .bar{position:absolute;height:7px;background:linear-gradient(#0b0a09e6,#151210e6);box-shadow:0 0 0 1px #000,0 0 0 2px #4a4136,0 0 18px #000a;transition:opacity .8s}#fight #foe{transition-duration:.35s}
 #fight .bar i{position:absolute;inset:0;transform-origin:left;transform:scaleX(1)}#fight .lag{background:#c9b48a}#fight .now{background:linear-gradient(#9c2a20,#5d120d 60%,#3b0907)}
 #fight .bar:before,#fight .bar:after{content:"";position:absolute;top:50%;width:9px;height:9px;background:#2a241d;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #6b5d49;transform:translate(-50%,-50%) rotate(45deg);z-index:1}#fight .bar:before{left:-2px}#fight .bar:after{left:calc(100% + 2px)}
 #hp{left:46px;bottom:52px;width:min(330px,40vw)}#foe{left:50%;top:52px;width:min(620px,64vw);margin-left:calc(min(620px,64vw)/-2);height:6px!important;opacity:0}#foe .now{background:linear-gradient(#b07a34,#6d4416 60%,#3d2409)}#foe .half{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#000;box-shadow:1px 0 #7d6c50}
@@ -15,5 +15,8 @@ export class Hud{
  // k 0..1: every blow now counts for more: his bar burns
  burn(k){k=k<.02?0:Math.round(k*20)/20;if(k===this.hot)return;this.hot=k;this.b.foe[0].style.filter=k?`brightness(${1+1.15*k})`:'';this.foe.style.boxShadow=k?`0 0 0 1px #000,0 0 0 2px rgba(255,190,96,${.35+.65*k}),0 0 ${10+26*k}px ${4*k}px rgba(255,140,40,${.75*k})`:''}
  caption(n,d,sec=5){this.say.children[0].textContent=n;this.say.children[1].textContent=d||'';this.say.style.opacity=1;this.left=sec;this.shown=n}
- step(dt,{hp,foe,on,dim}){this.bar('hp',hp,dt);this.bar('foe',foe,dt);this.foe.style.opacity=on?1:0;this.dark.style.opacity=dim.toFixed(3);if(this.left>0&&(this.left-=dt)<=0){this.say.style.opacity=0;this.shown=''}if(on)this.keys.style.opacity=0}
+ // where his bar lies in the picture, [left, top, right, bottom], pixels: with the name
+ get lies(){const r=this.foe.getBoundingClientRect();return[r.left,r.top-34,r.right,r.bottom+4]}
+ // under: his face is behind his own bar. Then the bar gives way until he has moved on
+ step(dt,{hp,foe,on,dim,under}){this.bar('hp',hp,dt);this.bar('foe',foe,dt);this.foe.style.opacity=on?under?.16:1:0;this.dark.style.opacity=dim.toFixed(3);if(this.left>0&&(this.left-=dt)<=0){this.say.style.opacity=0;this.shown=''}if(on)this.keys.style.opacity=0}
 }

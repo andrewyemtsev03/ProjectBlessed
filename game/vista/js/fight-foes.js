@@ -7,7 +7,9 @@ export const FOES={
  crow:{name:'The Scythecrow',title:'The Scythecrow',file:'./fight-crow.js'},
  door:{name:'The Last Door',title:'The Last Door',file:'./fight-door.js'},
  hand:{name:'The Bottled Hand',title:'The Bottled Hand',file:'./fight-hand.js'},
- // she is fought in the Sunken Crypt Choir. gpu-fight.html puts place-choir.js in the place of fight-choir.js (its import map); the old renderer cannot draw the crypt and keeps the bare floor
+ // she is fought in the Sunken Crypt Choir. gpu-fight.html puts place-choir.js in the place of fight-choir.js (its import map); the old renderer cannot draw the crypt, so she is not offered there (below)
  lady:{name:'Our Lady of the Fallen Window',title:'Our Lady of the Fallen Window',file:'./fight-lady.js',place:'./fight-choir.js',marks:[1/3,2/3]}};
+// a page without her crypt has only a bare floor to practise on: no link and no address leads to her there. The test tools ask for it by name (tools/vista/fight/lib.mjs)
+if(!import.meta.resolve('./fight-choir.js').endsWith('/place-choir.js')&&window.__fight!=='lady')delete FOES.lady;
 const q=new URLSearchParams(location.search).get('enemy');
 export const chosen=q&&Object.hasOwn(FOES,q)?q:'bellwraith';

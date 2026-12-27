@@ -46,6 +46,8 @@ export class Foe{
  clear(){}
  // every frame, after rings, marks and blade
  show(raw,dt){void raw;void dt}
+ // his face and shoulders, where his health bar may not lie over him: {x,z,top,low,r}, heights in the world. fight.js, covered()
+ crown(){const f=this.f,h=this.body.height||2;return{x:f.x,z:f.z,top:f.y+h,low:f.y+h*.6,r:.55}}
  // upright cylinders that can hide the hero, {x,y,z,r,h}, and whether they still do
  bulk(){const f=this.f,b=this.body,h=(b.height||2)*.8;return{parts:[{x:f.x,y:f.y,z:f.z,r:(b.radius||.5),h}],alive:this.solid()}}
  // sets the strength of his own lamps, up, and gives them back. k: the Look

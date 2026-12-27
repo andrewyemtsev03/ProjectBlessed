@@ -1,7 +1,7 @@
 # The fight in the Vista
 
 `cd game && npx --yes http-server . -p 8123 -c-1`, then http://127.0.0.1:8123/vista/fight.html
-Six enemies so far: `?enemy=bellwraith` (as without it), `?enemy=wheel`, the Broken Wheel, `?enemy=crow`, the Scythecrow, `?enemy=door`, the Last Door, `?enemy=hand`, the Bottled Hand, and `?enemy=lady`, Our Lady of the Fallen Window; the same choice stands on the page until he wakes, and again after a victory.
+Six enemies so far: `?enemy=bellwraith` (as without it), `?enemy=wheel`, the Broken Wheel, `?enemy=crow`, the Scythecrow, `?enemy=door`, the Last Door, `?enemy=hand`, the Bottled Hand, and, only on `gpu-fight.html`, `?enemy=lady`, Our Lady of the Fallen Window; the same choice stands on the page until he wakes, and again after a victory.
 WASD move, left click strike (hold to go on), space roll, R rise or fight again, P pause. `?speed=` how fast the hero runs in metres a second (4.6; his roll and lunge follow, their timing does not), `?foe=` how tall the Bellwraith is in metres (2.4), `?standins` plays it without hero.js and bellwraith.js, `?place=` picks the older place.
 When he is dead his bell stays on the ground. Strike it: it rings, hops and rolls, for as long as you like; it cannot leave the stone. Knocked over the edge he fights for his footing, goes over backwards (Greta's `teeter` and `fall`), and his bell strikes the rock twice on the way down; that bell is gone.
 
@@ -15,7 +15,7 @@ When he is dead his bell stays on the ground. Strike it: it rings, hops and roll
 | `js/fight-crow.js`, `snd/fight/crow/` | everything of the Scythecrow |
 | `js/fight-door.js`, `snd/fight/door/` | everything of the Last Door (his beam in the air is drawn by `js/lastdoor-light.js`) |
 | `js/fight-hand.js`, `snd/fight/hand/` | everything of the Bottled Hand |
-| `js/fight-lady.js`, `snd/fight/lady/` | everything of Our Lady: rules, mind, sounds, and the list of what she tells a renderer. `js/fight-lady-fx.js`: simple stand-ins for that on this page. `js/fight-choir.js`: a bare floor until the crypt stands |
+| `js/fight-lady.js`, `snd/fight/lady/` | everything of Our Lady: rules, mind, sounds, and the list of what she tells a renderer. `js/fight-lady-fx.js`: simple stand-ins for that on this page. `js/fight-choir.js`: the bare floor her rules are tested on without a crypt; no player is sent there |
 | `js/fight-show.js` | what the fight does to the place, as plain numbers, the same on every page: rings, warnings, snow, sparks, blade, lamps, chains, flames, camera (`Show`) |
 | `js/fight-fx.js` | how the old WebGL page draws that: all GLSL of the fight, `class FX extends Show`. On the WebGPU page `gpu/fight-fx.js` stands in its place |
 | `js/fight-cast.js` | place, hero, enemy and his size (`sized`: he moves in the size of his file and is drawn smaller, so iron still meets bronze and soles stone); the stand-ins; dresses the bare terrain with chains and lanterns |
@@ -39,11 +39,13 @@ A fight that has begun goes on for as long as the hero lives: nobody sleeps, nob
 
 **The shaking** is laid on in the same place and nowhere else: whoever wants some calls `fx.jolt(x,z,k)` or raises `fx.cam.shake` / `fx.cam.fv`. Key B turns all of it off (`SHAKE`), the corner says so, the next visit remembers it (`vista-shake`), `?shake=0` or `1` goes before that.
 
+**An enemy's bar gives way to his face.** Up in the picture he can stand behind his own health bar. `crown()` of `Foe` says where his face and shoulders are (`{x,z,top,low,r}`, metres); where they meet the bar (`covered()` in `fight.js`) it goes down to a shadow of itself (.16) and comes back once he is clear of it. Never moved, so it is always in its place. Tests `<name>-bar`.
+
 **No enemy is outlined or lit by the fight**: only his own lamps, the flash of a blow and the lamps of the place fall on him.
 
 An enemy says with `see` in `bulk()` how far he opens as soon as any part of him comes between the eye and the hero.
 
-Hero and enemies: `node test.mjs <bell|wheel|crow|door|hand>-stay -view -seen` (in `faults.mjs`). For decisions about length and danger: `node numbers.mjs <enemy>` (a careful win at 1, 1.5 and 2 times his health) and `node numbers.mjs edge` (how often each blow throws him off the bridge).
+Hero and enemies: `node test.mjs <bell|wheel|crow|door|hand|lady>-stay -view -seen -bar` (in `faults.mjs`). For decisions about length and danger: `node numbers.mjs <enemy>` (a careful win at 1, 1.5 and 2 times his health) and `node numbers.mjs edge` (how often each blow throws him off the bridge).
 
 ## The Broken Wheel
 
@@ -79,7 +81,7 @@ New for a renderer (plain numbers in `SIGNS`, `fight-show.js`, all drawn in `BLA
 
 ## Our Lady of the Fallen Window
 
-**On the page** since her crypt stands. `gpu-fight.html` puts `js/place-choir.js`, the lit Sunken Crypt Choir, in the place of `js/fight-choir.js` (its import map); `fight.html` cannot draw it and keeps the bare floor.
+**On the page** since her crypt stands. `gpu-fight.html` puts `js/place-choir.js`, the lit Sunken Crypt Choir, in the place of `js/fight-choir.js` (its import map). `fight.html` cannot draw it, so she is not offered there and `?enemy=lady` brings the Bellwraith; the tests still call her onto the bare floor of that page (`window.__fight='lady'`, `lib.mjs`).
 
 Rules and times are the painted game's; the numbers live once, in `RULES` and `ARENA` of Greta's `js/lady.js`. 3,600 health in three phases, and no blow skips one. Turn 22 within 3.8 m; charge 24 at 17 m/s (1, 2, 3 in a row by phase); tears 15 and the pool 4 every .4 s; panes 12; glance 16; waltz 15 a beat; the glass of a phase's end 14 within 5 m; her look 5 every .25 s for 3.6 s (4.6 in the second phase), wherever no pillar stands between. A pillar falls after 6.2 s of her look on whoever hides behind it, never the last one. Charge or waltz into a pillar: 3.3 s, half as much harm again.
 
