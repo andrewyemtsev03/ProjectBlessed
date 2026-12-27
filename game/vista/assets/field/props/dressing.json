@@ -1,9 +1,9 @@
 {
 "about":"What stands where in the burning field. position metres, rotation radians (three.js Euler XYZ), one scale. solids: what the hero cannot walk through, already in the place's own measure; box: half along its own X and Z, turned by turn like rotation.y. slows: he may walk through it. Heights of near pieces are 0: the soil lies within 10 cm of it.",
 "solids":[
-{"prop":"scarecrow_post","shape":"circle","at":[0,0],"radius":0.26,"height":2.6},
-{"prop":"hay_cart","shape":"box","at":[9.237,1.721],"half":[0.72,1.32],"turn":-0.22,"height":1.9},
-{"prop":"hay_cart","shape":"circle","at":[8.719,1.605],"radius":0.72,"height":0.6},
+{"prop":"scarecrow_post","shape":"circle","at":[0,0],"radius":0.28,"height":3.399},
+{"prop":"hay_cart","shape":"box","at":[9.178,1.841],"half":[0.657,1.368],"turn":0.57,"height":2},
+{"prop":"hay_cart","shape":"circle","at":[8.815,1.924],"radius":0.72,"height":0.6},
 {"prop":"sheaf_standing","shape":"circle","at":[-8.55,-6.05],"radius":0.24,"height":1.05},
 {"prop":"sheaf_standing","shape":"circle","at":[-8.05,-6.25],"radius":0.23,"height":1.008},
 {"prop":"sheaf_standing","shape":"circle","at":[-8.35,-5.65],"radius":0.247,"height":1.082},
@@ -13,11 +13,11 @@
 {"prop":"wattle_standing","shape":"box","at":[-10.57,7.13],"half":[1.71,0.14],"turn":-0.877,"height":1.1}
 ],
 "slows":[
-{"prop":"hay_cart","shape":"circle","at":[8.068,1.767],"radius":0.75,"note":"loose hay, .4 m deep and less: he may wade through it"}
+{"prop":"hay_cart","shape":"circle","at":[8.472,2.5],"radius":0.75,"note":"loose hay, .4 m deep and less: he may wade through it"}
 ],
 "items":[
 {"prop":"scarecrow_post","file":"scarecrow_post.glb","position":[0,0,0],"rotation":[0,0,0],"scale":1,"group":"middle"},
-{"prop":"hay_cart","file":"hay_cart.glb","position":[9.15,0,1.65],"rotation":[0,-0.22,0],"scale":1,"group":"middle"},
+{"prop":"hay_cart","file":"hay_cart.glb","position":[9.15,0,1.65],"rotation":[0,0.57,0],"scale":1,"group":"middle"},
 {"prop":"straw_c","file":"straw_c.glb","position":[-1.5,0,0.9],"rotation":[0,0.45,0],"scale":1,"group":"straw"},
 {"prop":"straw_a","file":"straw_a.glb","position":[0.95,0,0.95],"rotation":[0,-0.5,0],"scale":1,"group":"straw"},
 {"prop":"straw_a","file":"straw_a.glb","position":[-0.7,0,-0.75],"rotation":[0,2.5,0],"scale":0.9,"group":"straw"},
