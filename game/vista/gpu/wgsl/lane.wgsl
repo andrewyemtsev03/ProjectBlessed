@@ -22,5 +22,6 @@ const N=1024.;const W=128.;const SIDE=array<vec2i,4>(vec2i(2,0),vec2i(-2,0),vec2
  if(cold>.01){l.z=max(l.z,mix(l.z,cold,1.-exp(-dt*9.)));q.w=max(q.w,cold);q.z*=1.-cold;}
  var z=q.z;if(hot>.01){z=max(z,mix(z,hot*(.72+.40*n1.g),1.-exp(-dt*7.)));l.z*=1.-hot*(1.-exp(-dt*8.));}
  /* it creeps on into what has not burnt, a step here and there, and dies of itself */if(z<.5&&l.w<.12&&l.z<.4){var m=0.;for(var i=0;i<4;i++){m=max(m,textureLoad(tQ,clamp(px+SIDE[i],vec2i(0),vec2i(i32(N)-1)),0).z);}if(m>.56&&n2.b>.42){z+=(m*.94-z)*(1.-exp(-dt*2.6*n1.b));}}
+ /* in the trodden circle there is only stubble: it is out in a moment (js/serpent-air.js, fuel) */z*=exp(-dt*.85*smoothstep(13.2,11.4,length(p)));
  /* it flares, and then smoulders for long */z*=exp(-dt*(.10+.24*n2.a*n2.a+.42*smoothstep(.34,.62,z)+.22*l.w*smoothstep(.5,1.,l.w)));z=max(z-dt*.012,0.);l.w=min(l.w+z*dt*(.55+.5*n1.r),1.);q.z=z;q.w=max(q.w*exp(-dt*.55)-dt*.01,0.);if(length(q.xy)<.004){q=vec4f(0.,0.,q.zw);}
  textureStore(oL,px,l);textureStore(oQ,px,q);}

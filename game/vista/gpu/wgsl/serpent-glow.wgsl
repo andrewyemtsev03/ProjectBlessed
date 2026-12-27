@@ -11,5 +11,5 @@ fn gas(p:vec3f)->vec4f{return textureSampleLevel(tG,sCla,(p-A.lo.xyz)/(A.n.xyz*A
  var s=(q(j+vec3i(1,0,0),m)+q(j-vec3i(1,0,0),m)+q(j+vec3i(0,1,0),m)+select(q(j-vec3i(0,1,0),m),q(j,m)*.5,i.y==0)+q(j+vec3i(0,0,1),m)+q(j-vec3i(0,0,1),m))/6.;if(A.go.w>.5){s=0.;}let f=s*.9955*exp(-.05*(g.x+g.z+g.w*2.))+g.y*g.y*.34;textureStore(oQ,i,vec4f(min(f,40.),0.,0.,0.));
  var o=0.;let N=A.n.xyz;for(var k=0;k<8;k++){let d=vec3f(f32(k&1),f32((k>>1)&1),f32(k>>2))-.5;let t=textureSampleLevel(tG,sCla,u+d*2.6/N,0.);o=max(o,t.x+t.z+t.w+t.y*.02);}
  var L0=vec3f(0.);if(o>.004){L0=vec3f(1.,.33,.075)*f*.9;for(var l=0;l<i32(F.uLN);l++){let d=p-L[l].p.xyz;let d2=dot(d,d);let rg=L[l].c.w;if(d2>rg*rg){continue;}L0+=L[l].c.rgb*atten(d2+.35,rg)*.09;}
-  var t=0.;for(var k=1;k<=5;k++){let a=gas(p+F.uMoonDir*(f32(k)*.55-.1));t+=a.x+a.z+a.w;}L0+=F.uMoonCol*moonTap(p)*cloud(p)*exp(-t*.5)*.19;/* the sky from above, thinned by what lies over it */let ab=gas(p+vec3f(0.,.7,0.));L0+=(F.uSkyA*1.6+F.uSkyH)*exp(-(ab.x+ab.z+ab.w)*.6)+waxIn(p)*.10;}
+  var t=0.;for(var k=1;k<=5;k++){let a=gas(p+F.uMoonDir*(f32(k)*.55-.1));t+=a.x+a.z+a.w;}L0+=F.uMoonCol*moonTap(p)*cloud(p)*exp(-t*.5)*.19;/* the sky from above, thinned by what lies over it */let ab=gas(p+vec3f(0.,.7,0.));L0+=(F.uSkyA*1.6+F.uSkyH)*exp(-(ab.x+ab.z+ab.w)*.6)+waxIn(p)*.06;}
  textureStore(oL,i,vec4f(min(L0,vec3f(30.)),o));}
