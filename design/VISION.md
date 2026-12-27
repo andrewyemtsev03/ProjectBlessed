@@ -8,6 +8,8 @@ Dark fantasy action RPG.
 - Sounds are never musical. The Bellwraith only ever sounds like a bell and metal. Rain level in the painted game is right as it is.
 - Worlds are crafted by hand, never procedurally generated.
 - Places and environments must look "sooo good", "as good as the snowy area that we did": the frozen shrine is the bar for every place.
+- "I want a quality product": quality comes before saving credits or time.
+- The long goal is a big open world game.
 - Drama and spectacle win over safe and small: the owner picked the frozen mountain shrine, the biggest layout (stair and bridge over a crevasse), the darkest lighting (storm night lit by fire), and for the boss the sunken candle-lit crypt.
 - Weapons must be interesting dark fantasy weapons, not plain historical ones: the owner turned down an ordinary greatsword, maul, spear and flail ("I want an interesting dark fantasy weapon") and chose a blade of thorn-grown black iron.
 - The owner judges by playing, not by screenshots. Every result must be something they can walk around in or fight in. Nothing is "done" until the owner has played it and said so.
@@ -28,7 +30,7 @@ Dark fantasy action RPG.
 |---|---|---|---|
 | Bellwraith | Frozen mountain shrine, storm night | `design/approved/vista-frozen-shrine-*.png` | `assets/shrine/` (approved by the owner) |
 | Our Lady of the Fallen Window | Sunken Crypt Choir | `design/approved/choir-sunken-crypt.png` | `assets/choir/` (first version; owner: NOT good yet, see below) |
-| Scythecrow | Burning stubble field at night, tall dead wheat in the wind, a ring of creeping fire, red moon | `design/approved/place-crow-burning-field.png` | `assets/field/` |
+| Scythecrow | Burning stubble field at night, tall dead wheat in the wind, a ring of creeping fire, red moon | `design/approved/place-crow-burning-field.png` | `assets/field/` (ground, wheat and props in; light and fire being built) |
 | Bottled Hand | Reliquary ossuary: bones, glass reliquaries each with a withered hand and a lamp; dry, dusty, amber; must not feel like the Lady's crypt | `design/approved/place-hand-reliquary-ossuary.png` | `assets/ossuary/` |
 | Last Door | Abandoned glassworks: three glowing kilns, carboys, shard heaps, rain through the broken roof; grimmer than the painting | `design/approved/place-door-glassworks.png` | `assets/glassworks/` |
 | Broken Wheels (a pack) | Red canyon court in a sunny desert: the one bright place in the game, hard sun, black moving shadows, still grim. The owner chose the original picture and turned down combined versions. | `design/approved/place-wheel-red-canyon-court.png` | `assets/court/` |
@@ -65,7 +67,7 @@ Not one big Wheel: several, "much smaller than they currently are", each "relati
 ## Shared measures and assets
 - Metres, Y up in glTF, camera looks toward -Z, screen right is +X. Places and props are delivered bare; the renderer adds snow, frost, ice, water, wetness, fire, dust and light.
 - Sound `game/vista/snd/<place>/`, hero `assets/hero/`, weapons `assets/weapons/`, enemies `assets/bell|wheel|crow|hand|door|lady/`.
-- Assets: hand-made here, CC0 scans (Poly Haven, ambientCG), or generated with Tripo from approved concept art. The owner connected Tripo on 2026-12-29 and said its credits may be used freely; report roughly what was used. THE TRIPO ACCOUNT IS OUT OF CREDITS for now: do not wait on it, build by hand or from CC0 scans until the owner tops it up. Meshy has 6 credits left: do not use it. Nothing sent to an outside service may contain the owner's name, e-mail or the project's name. Generated models are cleaned up to the bar (no baked light, true PBR, sane budgets). Credits files list every source. Nothing with an unclear licence. Nothing taken from another game.
+- Assets: hand-made here, CC0 scans (Poly Haven, ambientCG), or generated with Tripo from approved concept art. Tripo: the owner upgraded to the Max plan (25,000 credits a month) and said NOT to limit credit use: use it wherever it makes the result better, and regenerate compromises. Still report roughly how many generations were used. Meshy has 6 credits left: do not use it. Nothing sent to an outside service may contain the owner's name, e-mail or the project's name. Generated models are cleaned up to the bar (no baked light, true PBR, sane budgets). Credits files list every source. Nothing with an unclear licence. Nothing taken from another game.
 
 ## Working rules
 - The branch/PR rules in AGENTS.md and CLAUDE.md do not apply to studio work; finished work goes to main through the Director. Still: stay in your own files, do not reformat files, do not touch the painted game.
