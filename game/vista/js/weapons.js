@@ -1,6 +1,6 @@
 // Weapons in two hands: the rules. Plain numbers in, plain numbers out: nothing here knows three.js, a renderer, a page or an enemy. What each weapon is stands in weapons.json.
 // Left button is the left hand's next strike, right button the right hand's. From `flow` on the OTHER hand may strike, only from `again` on the same one: going from hand to hand is quicker by itself, there is nothing to memorise.
-// A click made early is kept for a moment (rhythm.keep, or a slow weapon's own keep; with waits as long as the stroke lasts that is in its way), up to two of them if they are for different hands: tapped left-right-left, all three come. Clicking one hand faster than it can strike gains nothing.
+// A click made early is kept for a moment (rhythm.keep, or a slow weapon's own keep), up to two of them if they are for different hands: tapped left-right-left, all three come. A weapon with `tap` has only one waiting, the newest, except for what is tapped at once out of a stand. Clicking one hand faster than it can strike gains nothing.
 //   const kit=arsenal(json,hero.data.clips)          weapons with their moves, every number filled in
 //   const h=new TwoHands(kit)
 //   h.press('l'), h.release('l')                     the buttons. press gives back false if there is nothing in that hand
@@ -27,7 +27,7 @@ export function arsenal(json,clips={}){const W={};for(const [id,w] of Object.ent
 export function reaches(e,at,face,targets){const out=[];for(const g of targets){const dx=g.x-at.x,dz=g.z-at.z,d=Math.hypot(dx,dz),r=e.r??e.reach;if(d-g.r>r||g.y+g.h<at.y-.6||g.y>at.y+(e.up??1.8))continue;if(e.do==='cone'&&d>g.r+.35){const o=Math.atan2(dx,dz)-face;if(Math.abs(Math.atan2(Math.sin(o),Math.cos(o)))>e.arc+Math.asin(Math.min(1,g.r/d)))continue}out.push(g)}return out}
 
 export class TwoHands{
- constructor(kit,rnd=Math.random){this.kit=kit;this.rnd=rnd;this.things=[];this.n=0;this.l=this.hand();this.r=this.hand();this.two=null;this.queue=[];this.now=null;this.count=0;this.clock=0;this.time=null;this.answer=null;/* after a blow was caught: {left,by,weight} for the next strike */}
+ constructor(kit,rnd=Math.random){this.kit=kit;this.rnd=rnd;this.things=[];this.n=0;this.l=this.hand();this.r=this.hand();this.two=null;this.queue=[];this.now=null;this.count=0;this.clock=0;this.time=null;this.answer=null;/* after a blow was caught: {left,by,weight} for the next strike */this.phrase=null;/* the clicks tapped at once out of a stand: {at,n} */}
  hand(){return{thing:null,next:0,mem:0,down:false,held:0,at:0,/* pressed when, and was that press half of a pair's move */t:-9,joined:false}}
 
  /* ---- what he holds, and what lies about ---- */
@@ -50,11 +50,13 @@ export class TwoHands{
  press(h){const s=this[h],t=this.time?this.time():this.clock;s.down=true;s.held=0;s.at=++this.count;s.t=t;s.joined=false;if(!this.arms(h))return false;if(!this.join(h,t))this.want(h);return true}
  // was this the second of two buttons pressed together? Within the window, and the first one still down: whoever only taps quickly from hand to hand has let go of it. (Two taps as short as rhythm.tap apart are one, down or not.)
  join(h,t){const R=this.kit.rhythm,s=this[h],o=this[other(h)],gap=t-o.t;if(!(gap<=R.together)||o.joined||!(o.down||gap<=R.tap)||!this.pair())return false;s.joined=o.joined=true;
-  /* the first one's strike: has it begun already? Then the move may take its place (turn), as long as it is young. If not, it never comes */const n=this.now,turn=n&&n.press===o.at?n.id:null;this.before='both';this.queue=[{hand:'both',t:this.pair().keep??(this.two&&this.arms('l').keep)??R.keep,turn}];return true}
- want(h){const keep=this.arms(h)?.keep??this.kit.rhythm.keep;/* clicked twice running: he insists on that hand, whatever else was meant is off */if(this.before===h)this.queue=this.queue.filter(q=>q.hand===h);this.before=h;const q=this.queue.find(q=>q.hand===h);if(q){q.t=keep;q.press=this[h].at}else{this.queue.push({hand:h,t:keep,press:this[h].at});if(this.queue.length>this.kit.rhythm.queue)this.queue.shift()}}
+  /* the first one's strike: has it begun already? Then the move may take its place (turn), as long as it is young. If not, it never comes */const n=this.now,turn=n&&n.press===o.at?n.id:null;this.before='both';this.phrase=null;this.queue=[{hand:'both',t:this.pair().keep??(this.two&&this.arms('l').keep)??R.keep,turn}];return true}
+ want(h){const w=this.arms(h),keep=w?.keep??this.kit.rhythm.keep;if(w?.tap)return this.taps(h,keep,w.tap);/* clicked twice running: he insists on that hand, whatever else was meant is off */if(this.before===h)this.queue=this.queue.filter(q=>q.hand===h);this.before=h;const q=this.queue.find(q=>q.hand===h);if(q){q.t=keep;q.press=this[h].at}else{this.queue.push({hand:h,t:keep,press:this[h].at});if(this.queue.length>this.kit.rhythm.queue)this.queue.shift()}}
+ // a slow weapon: up to three clicks tapped together out of a stand are one thing he means, and each has its turn. Whoever goes on clicking has the newest one waiting and nothing else
+ taps(h,t,tap){const Q=this.queue,P=this.phrase,{at,t:now}=this[h],q={hand:h,t,press:at};this.before=h;if(!this.now&&!Q.length){this.phrase={at:now,n:1};Q.push({...q,phrase:true});return}if(P&&P.n<3&&now-P.at<=tap){const l=Q.at(-1);if(l?.hand===h){l.press=at;return}P.n++;Q.push({...q,phrase:true});return}this.phrase=null;/* whose turn has come goes all the same */const W=this.was,o=Q[0];this.queue=o&&o.hand!==h&&W&&this.may(o.hand,W.state,W.st+.034,o.turn)?[o,q]:[q]}
  release(h){this[h].down=false;this[h].held=0}
  // a roll asked for, a wound, a grip: what was meant before it is over
- drop(){this.queue=[];this.answer=null;this.l.mem=this.r.mem=0}
+ drop(){this.queue=[];this.answer=this.phrase=null;this.l.mem=this.r.mem=0}
  // may that hand strike in this moment?
  may(h,state,st,turn=null){const R=this.kit.rhythm,n=this.now;if(h==='both'?!this.pair():!this.arms(h))return false;return state==='free'||state==='slash'&&!!n&&(/* a strike of one hand that has hardly begun gives way to the move of both */turn===n.id&&!n.struck.size&&st<Math.min(R.turn,n.hit-.015)||st>(n.hand===h||n.pair||h==='both'?n.again:n.flow))||state==='dodge'&&st>R.after_roll||state==='hurt'&&st>R.after_hurt}
 
@@ -65,7 +67,7 @@ export class TwoHands{
   // a button held down goes on striking, at the pace of one hand. Both held: the one pressed last. Both pressed together and held: the pair's move again, but for a guard, which has to be meant each time
   const two=this.l.down&&this.r.down&&this.l.joined&&this.r.joined;if(two){if(!this.queue.length&&Math.min(this.l.held,this.r.held)>R.hold&&this.pair()&&this.pair().kind!=='guard'&&(state==='free'||state==='slash'&&n&&st>n.again))this.queue.push({hand:'both',t:R.keep,turn:null})}
   else if(!this.queue.length){const h=HANDS.filter(h=>this[h].down&&this[h].held>R.hold&&this.arms(h)).sort((a,b)=>this[b].at-this[a].at)[0];if(h&&(state==='free'||state==='slash'&&this.now&&st>this.now.again))this.want(h)}
-  /* while he rolls or takes something up, a click waits for him to be done */if(state!=='dodge'&&state!=='pick')for(const q of this.queue)if(state!=='slash'||!(q.hand==='both'?this.arms('l'):this.arms(q.hand))?.waits)q.t-=dt;this.queue=this.queue.filter(q=>q.t>=0);
+  /* while he rolls or takes something up, a click waits for him to be done */if(state!=='dodge'&&state!=='pick')for(const q of this.queue)if(state!=='slash'||!q.phrase)q.t-=dt;this.queue=this.queue.filter(q=>q.t>=0);
   // in the order they were clicked. Whoever hammers both buttons blindly gets the slow repeats along with the quick changes; tapping left and right in turn too quickly costs nothing
   this.queue=this.queue.filter(q=>q.hand==='both'?this.pair():this.arms(q.hand));const q=this.queue[0];if(!q||!this.may(q.hand,state,st,q.turn))return null;this.queue.shift();if(q.hand==='both')return this.stage(this.pair(),0);const s=this.begin(q.hand,state);if(s)s.press=q.press;return s}
  // one stage of a pair's move, as a strike. with: whose blade, a weapon's name or a hand (of a weapon for both hands: the button whose set it is taken from); use: which of that weapon's own moves it is made of, its clip and its times; everything written beside them wins. clip can be one name or one for each hand, {l,r}
