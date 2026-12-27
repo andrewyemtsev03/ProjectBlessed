@@ -6,10 +6,10 @@
 /* WHAT A RENDERER GETS, calls on the show (fx). Metres, seconds, radians (0 looks along +z, angles grow towards +x), y is the ground. On the old page fight-lady-fx.js draws a stand-in for each; a renderer that has a method of that name draws it itself.
  Told anew every frame, or null / [] when there is nothing:
   tell   {x,y,z, R, p}                     (there already) a circle she is about to fill, p 0..1 how far wound up. R 3.7 the turn, 2.8 the waltz (p stays 1 as long as she whirls), 5 the breaking of a phase
-  mark   {x,y,z, face, half:1.5, r:0, R, p}  (there already) the lane of a charge, R as far as it will go (2.5 to 20). Until p .62 it follows him, then it stays
+  mark   {x,y,z, face, half:1.5, r:0, R, p}  (there already) the lane of a charge, R as far as it will go (.5 to 20). Until p .62 it follows him, then it stays
   gaze   {x,y,z, yaw, half, near, bx,bz, range:24, strength, warn, fan, detached, colour, hits, shades:[{x,z,a,w,open,far,used,wear}]}
          everything between yaw-half and yaw+half burns, out to range, and all within near of bx,bz (her body). strength 0..1.25: how bright, above .05 it burns; warn 0..1: it is about to open there, draw the outline. fan -1/1: that way the glance will sweep. detached: it is the head over the middle, 4.4 m up. hits: it is on the hero now
-         shades: where a pillar makes him safe. The strip that begins at x,z (the pillar), w metres to either side, runs away from the light along a, widens by `open` radians on either side, and never ends before the rim (far). It must be dark to its end, or he will not trust it: a pillar 3.3 m tall throws too short a shadow by itself
+         shades: where a pillar makes him safe. It begins at x,z (the pillar), w metres to either side, runs away from the light along a, widens by `open` radians on either side (half as wide as w + d tan open after d metres), and never ends before he can go no further (far). It must be dark to its end, or he will not trust it: a pillar 3.3 m tall throws too short a shadow by itself
          half 1.2 the regard, .24 the glance (fan 1.1 while it warns), .36 the head
   tears  [{x,y,z, r:1.35, pool:.95, p, down, left}]   p 0..1: a tear is on its way there, .95 s; down: it lies there and burns whoever stands in the pool, left 1..0 over 3.4 s
   panes  [{x,y,z, dx,dz, p, fly, left, r:.62}]        p 0..1: a pane hangs before her and points along dx,dz; fly: on its way, 9.5 m/s, left metres to go of 13
@@ -28,37 +28,47 @@ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=(
 const W=RULES,SAFE=.42/* a roll hides him that long */,POOL=6;
 export const look={rim:{lamp:0,range:4,skin:{base:.5,perFire:.25,most:3}}};
 
+/* ---- the place she is fought in ---- */
+// Everything the fight measures. A: the artists' own list (assets/choir/anchors.json), handed over by the place as `anchors`; edge: how far from the middle he can stand (place.edge), without it as far as the water goes. No list: Greta's ARENA
+// Gives C the middle, home [x, z, facing], turn: the slabs a pillar can come up through (bearing of the first, step from one to the next, radians), edge, seats, spots
+export const measure=(A,edge,spots)=>{const q=A?.fight,h=A?.hero_entry,g=q?.pillar_ring,d=Math.PI/180,C=q?[q.centre[0],q.centre[2]]:[0,0],sea=(A?.water?.outline||[]).map(p=>Math.hypot(p[0]-C[0],p[1]-C[1]));
+ return{C,home:q?[q.home[0],q.home[2],q.home_rotationY||0]:[C[0]+ARENA.home[0],C[1]+ARENA.home[1],ARENA.home[2]],turn:g?.step?[(g.first_bearing||0)*d,g.step*d]:null,edge:edge||(sea.length?Math.max(...sea)+.3:ARENA.R+1),seats:ARENA.seats.map(s=>[C[0]+s[0],C[1]+s[1]]),
+  spots:spots||(h?{first:[h.position[0],h.position[2],h.rotationY],again:[h.into_fight[0],h.into_fight[2],Math.PI]}:{first:[C[0],C[1]+9.4,Math.PI],again:[C[0],C[1]+9.4,Math.PI]})}};
+
 /* ---- her body, her pillars ---- */
-export async function cast({ctx,place}){const l=stage.enemy=await createLady({assets:ctx.assets});stage.stones=[];for(let i=0;i<POOL;i++)stage.stones.push(await createPillar({assets:ctx.assets}));l.pillars=stage.stones;stage.real.enemy=true;stage.size=1;
+export async function cast({ctx,place}){const at=stage.measure=measure(place.anchors,place.edge,place.spots);stage.spots=at.spots;stage.closed=true;/* a vault: no one rolls out of it into the open air (fight.js: leaves) */const l=stage.enemy=await createLady({assets:ctx.assets});stage.stones=[];for(let i=0;i<POOL;i++)stage.stones.push(await createPillar({assets:ctx.assets}));l.pillars=stage.stones;stage.real.enemy=true;stage.size=1;
  // she is six metres tall: the camera stands 24 m off, as in the painted game
  place.camera.game={...place.camera.game,dist:24,min:14,max:30};return l.lamps.map(q=>Object.assign(q,{fight:'foe'}))}
-export const enter=w=>{const l=stage.enemy;l.setArena(0,0);l.root.position.set(ARENA.home[0],w.ground(ARENA.home[0],ARENA.home[1])??0,ARENA.home[1]);l.reset();l.enter(w);prime(w,l.root);for(const p of stage.stones){p.enter(w);p.root.traverse(m=>m.isMesh&&seeThrough(m.material))}};
+export const enter=w=>{const l=stage.enemy,{C,home:h}=stage.measure;l.setArena(...C);l.root.position.set(h[0],w.ground(h[0],h[1])??0,h[1]);l.reset();l.enter(w);prime(w,l.root);for(const p of stage.stones){p.enter(w);p.root.traverse(m=>m.isMesh&&seeThrough(m.material))}};
 
 export class Mind extends Foe{
- constructor(F){super(F);this.max=W.hp;this.words={over:['The window remembers the sun','Press R to face her again'],dead:['She lowers her head','Every soul comes back']};this.stones=[];this.at=V();this.still=F.arena.sol.slice();this.steps=0;
+ constructor(F){super(F);this.max=W.hp;this.words={over:['The window remembers the sun','Press R to face her again'],dead:['She lowers her head','Every soul comes back']};this.O=stage.measure;this.stones=[];this.at=V();this.body.ground=(x,z)=>this.arena.y(x,z);this.still=F.arena.sol.slice();this.steps=0;
   this.body.onEvent(e=>this.heard(e));for(const p of stage.stones){p.onEvent(e=>this.stone(e));p.worn=p.tick=0}}
- reset(){const [x,z,face]=ARENA.home,b=this.body;this.hush();for(const p of stage.stones){p.reset();p.worn=p.tick=0}this.stones=[];
-  this.F.f={x,z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,T:9e9,dead:false,r:W.r,phase:1,count:0,saw:0,after:0,last:'',chain:1,chain0:1,long:false,did:false,far:0,away:0,lonely:0,burnT:0,shelter:null,seen:false,volley:0,beat:0,roarT:0,scraped:0,told2:0};
+ reset(){const [x,z,face]=this.O.home,b=this.body;this.hush();for(const p of stage.stones){p.reset();p.worn=p.tick=0}this.stones=[];
+  this.F.f={x,z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,T:9e9,dead:false,r:W.r,phase:1,count:0,saw:0,after:0,last:'',chain:1,chain0:1,long:false,did:false,far:0,lonely:0,burnT:0,shelter:null,seen:false,volley:0,beat:0,roarT:0,scraped:0,told2:0};
   b.root.position.set(x,this.f.y,z);b.root.rotation.set(0,face,0);b.setPhase(1);b.reset();this.act('sleep');this.wall();if(this.fx?.calls)forget(this.fx)}
  act(k,o){this.f.clip=k;return this.body.play(k,o)}
  get phase(){return this.f.phase}
  get slip(){return this.F.state==='dodge'&&this.F.st<SAFE}
- level(){return Math.abs(this.pos.y-this.f.y)<1.4}
- low(){return!!this.F.fallen||this.F.state==='plunge'||!this.level()||Math.hypot(this.pos.x,this.pos.z)>W.lose}
+ // the stair he comes down by (2.1 m) is no refuge from her light, her tears or her glass
+ level(){return Math.abs(this.pos.y-this.f.y)<3}
+ // she has no one before her. Only his death makes her forget: as long as he lives she neither sleeps nor heals, wherever he goes
+ low(){return!!this.F.fallen||this.F.state==='plunge'}
  near(){const f=this.f,p=this.pos;return cl(1-Math.hypot(p.x-f.x,p.z-f.z)/22)**1.2}
  jolt(x,z,px){const l=Math.hypot(x,z)||1;this.fx.jolt(x/l,z/l,px)}
  punch(k){this.fx.cam.fv-=k*11;this.fx.cam.shake=Math.max(this.fx.cam.shake,Math.min(1,k*.55))}
  mid(){return 1.35}
  open(){return false/* the painted dice know no weak moment of hers; the harm itself grows */}
  solid(){return!this.f.dead}
- shove(x,z){const P=this.body.root.position;P.x-=x;P.z-=z;this.f.x=P.x;this.f.z=P.z}
+ // he leans on her with his whole weight, but neither out of the window nor into a pillar
+ shove(x,z){const P=this.body.root.position;this.body.go(-x,-z);this.f.x=P.x;this.f.z=P.z}
  shown(){const f=this.f;return f.state!=='sleep'&&!(f.dead&&f.st>1.4)}
 
  /* ---- pillars ---- */
  standing(){return this.stones.filter(p=>!p.go)}
  // what stands in his way: a pillar as soon as it comes out of the floor, until it breaks or sinks
  wall(){const A=this.arena,L=this.still.slice();for(const p of this.stones)if(p.up>0&&!p.go)L.push([p.x,p.z,p.r+.1]);A.sol=L}
- raise(a0=R()*TAU){for(const p of this.stones)p.sinkAway();const free=stage.stones.filter(p=>p.state==='down').concat(stage.stones.filter(p=>p.state==='rubble').sort((a,b)=>b.t-a.t),stage.stones.filter(p=>p.state==='sink').sort((a,b)=>a.up-b.up));ARENA.pillars(a0).forEach((q,i)=>{const p=free[i];this.stones=this.stones.filter(o=>o!==p);p.place(q.x,this.arena.y(q.x,q.z)??this.f.y,q.z,R()*TAU);p.rise(q.wait);p.worn=p.tick=0;this.stones.push(p)});this.snd.cue('grind',{at:[0,0],g:1.1,far:20});this.note('raise')}
+ raise(a0=R()*TAU){const [cx,cz]=this.O.C,T=this.O.turn;if(T)a0=T[0]+Math.round((a0-T[0])/T[1])*T[1];for(const p of this.stones)p.sinkAway();const free=stage.stones.filter(p=>p.state==='down').concat(stage.stones.filter(p=>p.state==='rubble').sort((a,b)=>b.t-a.t),stage.stones.filter(p=>p.state==='sink').sort((a,b)=>a.up-b.up));ARENA.pillars(a0).forEach((q,i)=>{const p=free[i];this.stones=this.stones.filter(o=>o!==p);p.place(cx+q.x,this.arena.y(cx+q.x,cz+q.z)??this.f.y,cz+q.z,R()*TAU);p.rise(q.wait);p.worn=p.tick=0;this.stones.push(p)});this.snd.cue('grind',{at:[cx,cz],g:1.1,far:20});this.note('raise')}
  // her light eats stone, and the one he hides behind three times as fast. It never takes the last one
  wear(dt){const f=this.f;for(const p of this.standing())if(p.up>.9){p.worn+=dt*(p===f.shelter?1:.3);const k=p.wear=cl(p.worn/W.pillar.wear);if(k>.3&&k*9>p.tick+3){p.tick=k*9-2;this.snd.cue('tick',{at:[p.x,p.z],g:.7+k*.5,far:16});p.shake=.10;this.fx.dust({x:p.x,y:f.y+1.2+R()*1.4,z:p.z,n:3,r:.8,up:-.2,v:.4});this.fx.sparks({x:p.x,y:f.y+1+R()*1.5,z:p.z,n:5,v:2,up:2.4,T:.4});this.note('ticks',{wear:+k.toFixed(2)})}if(p.worn>W.pillar.wear&&this.standing().length>1){const G=this.body.gaze.origin;this.fell(p,p.x-G.x,p.z-G.z,.8);this.note('eaten')}}}
  fell(p,x,z,k){const X=this.fx,l=Math.hypot(x,z)||1;p.break({x:x/l,z:z/l},k);if(this.f.shelter===p)this.f.shelter=null;this.wall();this.snd.cue('stone',{at:[p.x,p.z],g:1.25,far:20});X.dust({x:p.x,y:this.f.y+.3,z:p.z,n:14,r:.9,h:2.2,v:1.8});X.ripple({x:p.x,z:p.z,r:.6,R:4,v:8,k:.6});X.splash({x:p.x,z:p.z,dx:x/l*k,dz:z/l*k,n:14,v:3,up:3.4});X.booms.push({x:p.x,y:this.f.y,z:p.z,r:.2,k:.35,R:8})}
@@ -100,16 +110,16 @@ export class Mind extends Foe{
   f.last=s;this.note('does',{what:s});if(s==='seat')return this.toSeat();if(s==='glint')return this.glint();if(s==='waltz'){f.long=true;this.enterState('coil','waltz_wind')}else if(s==='aim')this.aim();else{this.enterState(s);if(s==='loosen')f.volley=0}if(s!=='weep')this.snd.cue('wind',{g:.85})}
  glint(){this.enterState('glint','glint',{dir:R()<.5?-1:1});this.snd.cue('glint',{g:1.1,far:20});if(!this.told.glance){this.told.glance=1;this.hud.caption('A glance','Her light sweeps the floor once. Roll through it, or let stone take it.',4)}}
  // always one of the two seats furthest from him, on the far side of the picture, so that the shadows fall towards him
- toSeat(){const p=this.pos,L=ARENA.seats.slice().sort((a,b)=>Math.hypot(b[0]-p.x,b[1]-p.z)-Math.hypot(a[0]-p.x,a[1]-p.z)),to=L[R()*2|0];if(this.standing().length<2)this.raise();this.enterState('seat','seat',{to})}
+ toSeat(){const p=this.pos,L=this.O.seats.slice().sort((a,b)=>Math.hypot(b[0]-p.x,b[1]-p.z)-Math.hypot(a[0]-p.x,a[1]-p.z)),to=L[R()*2|0];if(this.standing().length<2)this.raise();this.enterState('seat','seat',{to})}
  aim(){const f=this.f;this.enterState('aim','aim',{chained:f.chain<f.chain0})}
- // how far a charge that way goes before the rim ends it
- reach(a,want){const f=this.f,s=Math.sin(a),c=Math.cos(a),b=f.x*s+f.z*c,m=ARENA.R-.4,q=b*b-(f.x*f.x+f.z*f.z-m*m);return cl(want,2.5,Math.max(2.5,-b+Math.sqrt(Math.max(0,q))))}
+ // how far a charge that way goes before the rim ends it. (The painted game gives her 2.5 m at least; from the rim outward that would carry her into the wall.)
+ reach(a,want){const f=this.f,x=f.x-this.O.C[0],z=f.z-this.O.C[1],s=Math.sin(a),c=Math.cos(a),b=x*s+z*c,m=ARENA.R-.4,q=b*b-(x*x+z*z-m*m);return Math.min(want,Math.max(.5,-b+Math.sqrt(Math.max(0,q))))}
 
  /* ---- one moment ---- */
  step(dt,raw){const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena,P=b.root.position;f.st+=dt;this.at.set(p.x,p.y+1.1,p.z);b.lookAt(this.at);if(f.dead)return this.drift(dt);
   const S=f.state,low=this.low();let d=Math.hypot(p.x-f.x,p.z-f.z);const x0=P.x,z0=P.z;this.crashed=null;
   if(S==='sleep'){if(!low&&d<W.wake)this.wake()}
-  else if(S==='stand'){if(low){f.away+=dt;if(f.away>2.5&&!F.fallen){this.note('home');return this.reset()}}else f.away=0;const go=d>4.4;if(go!==(b.name==='walk'))this.act(go?'walk':'stand',{to:true})}
+  else if(S==='stand'){const go=d>4.4;if(go!==(b.name==='walk'))this.act(go?'walk':'stand',{to:true})}
   else if(S==='aim'&&f.st/f.T<.62){const a=b.beamYaw;f.far=this.reach(a,d+4.5)}
   b.update(dt,{viewer:this.rig.cam});if(this.f!==f||f.dead)return;
   f.x=P.x;f.z=P.z;f.y=A.y(P.x,P.z)??f.y;f.face=b.root.rotation.y;const moved=Math.hypot(f.x-x0,f.z-z0),dx=p.x-f.x,dz=p.z-f.z;d=Math.hypot(dx,dz);const D=d||1,q=f.st/f.T,over=f.st>=f.T-EPS;
@@ -133,11 +143,11 @@ export class Mind extends Foe{
   else if(S==='reel'||S==='stagger'){if(over)this.enterState('stand')}
   else if(S==='loosen'){if(over){this.snd.cue('shed',{g:1.2});this.fx.ripple({x:f.x,z:f.z,r:1,R:4,v:12,k:.8});this.jolt(dx,dz,5*this.near());if(++f.volley<(f.phase===3?2:1))this.enterState('loosen');else{f.volley=0;this.reel(.7)}}}
   else if(S==='break'){if(f.st<1.5)this.jolt(pn(),pn(),3.4*f.st/1.5*this.near()*dt*30);if(over){this.raise();if(f.phase===3){this.enterState('release');this.snd.cue('open',{g:1.2,far:22});this.snd.cue('leak',{g:1,far:20});this.hud.caption('She lets go','The head turns over the window by itself. Keep a pillar between you and its eyes.',5.5)}else{this.hud.caption('Her panes come loose','What flies can be stopped by stone. So can she.',4.5);this.enterState('stand')}}}
-  else if(S==='release'){if(over){this.enterState('stand');this.fx.ripple({x:0,z:0,r:.5,R:12,v:14,k:1.2});this.fx.booms.push({x:0,y:f.y,z:0,r:.2,k:.6,R:16})}}
+  else if(S==='release'){if(over){this.enterState('stand');const [x,z]=this.O.C;this.fx.ripple({x,z,r:.5,R:12,v:14,k:1.2});this.fx.booms.push({x,y:f.y,z,r:.2,k:.6,R:16})}}
   this.after(dt,moved)}
  // everything that goes on beside what she does: the head by itself, tears, panes, pillars
  after(dt,moved){const f=this.f,b=this.body,F=this.F;void moved;
-  if(f.phase===3&&b.free>0&&b.lampOn&&!f.dead){if(F.fallen){f.seen=false;this.hush()}else{if(!this.voice||this.clock>f.roarT){f.roarT=this.clock+4.2;this.roar([0,0],{g:.55,far:20,w:.1})}this.wear(dt*.45);this.burn(dt)}}else if(f.state!=='blaze')f.seen=false;
+  if(f.phase===3&&b.free>0&&b.lampOn&&!f.dead){if(F.fallen){f.seen=false;this.hush()}else{if(!this.voice||this.clock>f.roarT){f.roarT=this.clock+4.2;this.roar(this.O.C,{g:.55,far:20,w:.1})}this.wear(dt*.45);this.burn(dt)}}else if(f.state!=='blaze')f.seen=false;
   this.missiles(dt);this.stir(dt)}
  missiles(dt){const f=this.f,F=this.F,b=this.body,p=this.pos,X=this.fx,A=this.arena;
   for(const t of b.tears)if(t.down&&this.level()&&!F.fallen&&Math.hypot(p.x-t.to.x,p.z-t.to.z)<.95){t.b=(t.b||0)+dt;if(t.b>.4){t.b=0;if(!(F.safe>0)&&!this.slip&&!F.over&&F.hp>6){this.scald(4,'pool');this.snd.cue('tear',{at:[p.x,p.z],g:.35});X.sparks({x:p.x,y:p.y+.2,z:p.z,n:6,up:3})}}}
@@ -171,33 +181,33 @@ export class Mind extends Foe{
  shatter(){const f=this.f,F=this.F,p=this.pos,X=this.fx,P=this.body.root.position,dx=p.x-P.x,dz=p.z-P.z,d=Math.hypot(dx,dz);f.phase=this.body.phase;f.count=f.after=0;this.note('phase',{n:f.phase});this.snd.cue('pour',{g:1,far:22});this.punch(1.5);F.stop=Math.max(F.stop,.10);X.ripple({x:f.x,z:f.z,r:1,R:13,v:19,k:2});X.ripple({x:f.x,z:f.z,r:1,R:8,v:9,k:1});this.jolt(dx,dz,16*this.near());f.did=false;if(d<5)this.strike(14,dx,dz,1.6,{as:'flung'});for(const q of this.stones)q.sinkAway();this.wall()}
 
  /* ---- the picture ---- */
- attach(X){install(X);this.lamp1=this.body.live?.[1]}
+ attach(X){install(X);/* her pillars are props he can stand behind, seen from the camera: they open round him like any other (fight-look.js: blocks) */this.blocks=stage.stones.map(()=>({x:0,z:0,y:-90,r:1,h:0}));X.look?.blocks.push(...this.blocks);this.lamp1=this.body.live?.[1]}
  clear(){this.steps=0;if(this.fx?.calls)forget(this.fx)}
  // what is said anew every frame
- show(raw,dt){const f=this.f,b=this.body,X=this.fx,S=f.state,G=b.gaze,p=this.pos,F=this.F;X.runRings(dt);this.hud.burn(f.dead?0:S==='stagger'?1-ease((f.st-3.05)/.25):S==='spent'?.45*(1-ease((f.st-2.45)/.25)):0);
+ show(raw,dt){const f=this.f,b=this.body,X=this.fx,S=f.state,G=b.gaze,p=this.pos,F=this.F;X.runRings(dt);stage.stones.forEach((q,i)=>Object.assign(this.blocks[i],{x:q.x,z:q.z,r:q.r,y:q.up>0&&!q.go?q.y??f.y:-90,h:q.height*q.up}));this.hud.burn(f.dead?0:S==='stagger'?1-ease((f.st-3.05)/.25):S==='spent'?.45*(1-ease((f.st-2.45)/.25)):0);
   const at={x:f.x,y:f.y,z:f.z};X.tell(f.dead?null:S==='coil'?{...at,R:f.long?W.waltz.r:W.turn.r,p:cl(f.st/f.T)}:S==='waltz'?{...at,R:W.waltz.r,p:1}:S==='break'&&f.st<1.5?{...at,R:5,p:f.st/1.5}:null);
   X.mark(S==='aim'&&!f.dead?{...at,face:b.beamYaw,half:W.rush.w,r:0,R:f.far,p:cl(f.st/f.T)}:null);
   X.gaze(G.strength>.01||G.warn>.03?{x:G.origin.x,y:G.origin.y,z:G.origin.z,yaw:G.yaw,half:G.half,near:G.near,bx:f.x,bz:f.z,range:G.range,strength:G.strength,warn:G.warn,fan:G.fan,detached:G.detached,colour:G.colour,hits:!!f.seen,shades:this.shades()}:null);
-  X.tears(b.tears.map(t=>({x:t.to.x,y:f.y,z:t.to.z,r:W.weep.r,pool:.95,p:cl(t.t/t.T),down:!!t.down,left:t.down?cl(1-(t.t-t.T)/W.weep.pool):1})));
+  X.tears(b.tears.map(t=>({x:t.to.x,y:t.to.y,z:t.to.z,r:W.weep.r,pool:.95,p:cl(t.t/t.T),down:!!t.down,left:t.down?cl(1-(t.t-t.T)/W.weep.pool):1})));
   X.panes(b.shards.map(s=>({x:s.x,y:f.y+s.y,z:s.z,dx:s.dx,dz:s.dz,p:s.wait?s.h:1,fly:!s.wait,left:W.shed.far-s.l,r:.62})));
   X.stones(stage.stones.filter(q=>q.up>0||q.state==='rubble').map(q=>({x:q.x,y:q.y??f.y,z:q.z,r:q.r,up:q.state==='rubble'?0:q.up,wear:q.wear,heat:q.heat,used:q===f.shelter})));
-  X.sun(b.sun.strength>0?{x:0,y:this.arena.y(0,0)??f.y,z:0,R:ARENA.R,strength:b.sun.strength,spread:b.sun.spread}:null);if(dt<=0)return;
+  X.sun(b.sun.strength>0?{x:this.O.C[0],y:this.arena.y(...this.O.C)??f.y,z:this.O.C[1],R:ARENA.R,strength:b.sun.strength,spread:b.sun.spread}:null);if(dt<=0)return;
   // the water
   X.wake({id:'lady',x:f.x,z:f.z,vx:b.vel[0],vz:b.vel[1],w:1.45,k:f.dead?0:S==='rush'?1.3:.7,spin:b.spinV});{const v=Math.abs(b.spinV);if(v>2&&!f.dead)for(let i=R()<dt*46?1:0;i--;){const a=R()*TAU,s=Math.sin(a),c=Math.cos(a),w=Math.sign(b.spinV)*Math.min(5,v*.5);X.splash({x:f.x+s*1.75,z:f.z+c*1.75,dx:s*2+c*w,dz:c*2-s*w,n:4,v:.6,up:1.8});X.sparks({x:f.x+s*1.55,y:f.y+.08,z:f.z+c*1.55,dx:c*w*1.4,dz:-s*w*1.4,n:3,v:1,up:1.8,T:.4})}}
   const v=Math.hypot(F.vel[0],F.vel[1]);X.wake({id:'hero',x:p.x,z:p.z,vx:F.vel[0],vz:F.vel[1],w:.24,k:F.state==='dodge'?1.2:.28,spin:0});if(F.state==='free'||F.state==='dodge'){this.steps+=v*dt;if(this.steps>(F.state==='dodge'?.7:1.05)){this.steps=0;X.ripple({x:p.x,z:p.z,r:.14,R:1.3,v:2.6,k:F.state==='dodge'?.5:.3});X.splash({x:p.x,z:p.z,dx:F.vel[0]*.2,dz:F.vel[1]*.2,n:F.state==='dodge'?6:3,v:.8,up:1.1,k:.8})}}
   // light drawn in towards the face, before it looks, before she breaks, before it leaves her hands
   const draw=S==='raise'?40*f.st/f.T:S==='break'&&f.st<1.5?46*f.st/1.5:S==='release'?30:0;if(R()<dt*draw){const a=R()*TAU,r=1.6+R()*1.6,h=(R()-.4)*2.2,H=b.headAt;X.sparks({x:H.x+Math.sin(a)*r,y:H.y+h,z:H.z+Math.cos(a)*r,dx:-Math.sin(a)*r*2.4,dy:-h*2.4,dz:-Math.cos(a)*r*2.4,n:1,v:.1,up:.1,T:.42})}
   if(f.dead&&f.st<1.6&&R()<dt*60){const a=R()*TAU,s=Math.sin(a),c=Math.cos(a);X.sparks({x:f.x+s*1.4,y:f.y+.4+R()*3,z:f.z+c*1.4,dx:s*6,dy:1,dz:c*6,n:2,v:.5,T:.45})}}
- // where stone keeps her light off the floor: strips behind the pillars, as wide as the rule has them (r + .12), to the rim
- shades(){const G=this.body.gaze,o=[];for(const p of this.stones){if(p.up<.55||p.go)continue;const x=p.x-G.origin.x,z=p.z-G.origin.z,l=Math.hypot(x,z)||1,a=Math.atan2(x,z);if(Math.abs(turn(a,G.yaw))>G.half+.3&&!(G.near>0&&l<G.near+2))continue;const w=p.r+.12,far=this.edge(p.x,p.z,x/l,z/l);o.push({x:p.x,z:p.z,a,w,open:0,far,used:p===this.f.shelter,wear:p.wear})}return o}
- edge(x,z,s,c){const m=ARENA.R+1,b=x*s+z*c;return-b+Math.sqrt(Math.max(0,b*b-(x*x+z*z-m*m)))}
+ // where stone keeps her light off the floor: behind each pillar, between the two lines from the light that pass it at r + .12, as the rule has it, to where he can go no further
+ shades(){const G=this.body.gaze,o=[];for(const p of this.stones){if(p.up<.55||p.go)continue;const x=p.x-G.origin.x,z=p.z-G.origin.z,l=Math.hypot(x,z)||1,a=Math.atan2(x,z);if(Math.abs(turn(a,G.yaw))>G.half+.3&&!(G.near>0&&l<G.near+2))continue;const open=Math.asin(Math.min(.8,(p.r+.12)/l)),w=l*Math.tan(open),far=this.edge(p.x,p.z,x/l,z/l);o.push({x:p.x,z:p.z,a,w,open,far,used:p===this.f.shelter,wear:p.wear})}return o}
+ edge(x,z,s,c){x-=this.O.C[0];z-=this.O.C[1];const m=this.O.edge,b=x*s+z*c;return-b+Math.sqrt(Math.max(0,b*b-(x*x+z*z-m*m)))}
  cut(p,o,crit,D){void D;const f=this.f,X=this.fx,l=Math.hypot(...o)||1,x=o[0]/l,z=o[1]/l,soft=f.state==='stagger'||f.state==='spent',u=this.pos.x-f.x,w=this.pos.z-f.z,m=Math.hypot(u,w)||1;X.spark=crit?1:soft?.7:.4;stage.hitAt.position.set(p.x+u/m*.35,p.y+.2,p.z+w/m*.35);X.sparks({x:p.x,y:p.y,z:p.z,dx:u/m*2+x*1.5,dy:.4,dz:w/m*2+z*1.5,n:crit?22:12,v:1.6,up:2.4,T:.35});X.cam.shake=Math.max(X.cam.shake,crit?.6:soft?.5:.28);X.cam.fv-=crit?14:soft?11:6;if(crit)this.snd.play('crit',{at:[f.x,f.z],w:.12,far:14})}
 
  /* ---- eye and light ---- */
  // both of them, and in the last phase the head, in one picture. It goes further back when she looks, breaks or dies
  gaze(t,d){const f=this.f,F=this.F,p=this.pos,b=this.body;void d;if(F.fallen)return[0,1.5,0];  
-  const e={foot:.66,x:f.x,y:f.y,z:f.z,r:1.5,h:f.dead&&f.st>1.7?3:5.4,also:f.phase===3&&!f.dead&&b.free>.3?[{x:0,y:f.y+3.9,z:0,r:.7,h:1.3}]:null};t.set(0,.1,0);const w=this.fx.frameBoth(t,e,.3),wide=f.phase===3||['seat','raise','blaze'].includes(f.state)||f.dead?3:0;return[12,f.state==='sleep'?1.4:2,Math.max(f.state==='sleep'?Math.min(w,8):w,wide),1.8]}
- bulk(){const f=this.f;return{parts:[{x:f.x,y:f.y,z:f.z,r:1.25,h:3.4}],alive:!f.dead||f.st<4}}
+  const e={foot:.66,x:f.x,y:f.y,z:f.z,r:1.5,h:f.dead&&f.st>1.7?3:5.4,also:f.phase===3&&!f.dead&&b.free>.3?[{x:this.O.C[0],y:f.y+3.9,z:this.O.C[1],r:.7,h:1.3}]:null};t.set(0,.1,0);const w=this.fx.frameBoth(t,e,.3),wide=f.phase===3||['seat','raise','blaze'].includes(f.state)||f.dead?3:0;return[12,f.state==='sleep'?1.4:2,Math.max(f.state==='sleep'?Math.min(w,8):w,wide),1.8]}
+ bulk(){const f=this.f;return{parts:[{x:f.x,y:f.y,z:f.z,r:1.25,h:3.4}],alive:!f.dead||f.st<4,see:.9}}
  lamps(k){const f=this.f,b=this.body,l=this.lamp1,G=b.gaze;k.light({x:f.x,y:f.y,z:f.z,size:1,alive:!f.dead},V(f.x,f.y+4,f.z),this.rig.cam.position,this.fx.fires());
   // the shadow of a pillar has to be dark as far as it keeps him safe. So the lamp of her look is let down until it is no higher than that
   if(l&&b.b?.eye){const want=G.strength>.02&&!G.detached?cl(G.strength*4):0;this.drop=(this.drop||0)+(want-(this.drop||0))*.3;const e=b.b.eye;e.updateWorldMatrix(true,false);const w=V(0,0,.10).applyMatrix4(e.matrixWorld),y=f.y+this.lampY();if(w.y>y)w.y+=(y-w.y)*this.drop;e.worldToLocal(w);l.at=[w.x,w.y,w.z]}

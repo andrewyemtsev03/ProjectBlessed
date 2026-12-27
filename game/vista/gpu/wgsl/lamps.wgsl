@@ -17,4 +17,4 @@ fn cloud(p:vec3f)->f32{let q=(p.xz-F.uMoonDir.xz/max(F.uMoonDir.y,.2)*p.y)*F.uCl
  if(F.uMoonF.y>0.){d=min(min(seg(p.xz,F.uMoonA0),seg(p.xz,F.uMoonA1)),seg(p.xz,F.uMoonA2));d=max(smoothstep(F.uMoonF.x,F.uMoonF.y,d),smoothstep(F.uMoonF.z,F.uMoonF.w,-p.y));d=mix(F.uPathMoon.x,1.,d);}return d*(1.-F.uCl.w*(1.-smoothstep(.34,.56,n)));}
 fn roof(p:vec3f)->f32{let q=F.uRoofVP*vec4f(p,1.);if(any(abs(q.xy)>vec2f(1.))){return -99.;}return textureLoad(tRoof,vec2i(vec2f(q.x*.5+.5,.5-q.y*.5)*vec2f(textureDimensions(tRoof))),0).r;}
 // what the sky sends from a direction: a storm at night, a little less dark up where the moon stands behind it
-fn sky(d:vec3f)->vec3f{let up=sat(d.y);return mix(F.uSkyH,F.uSkyZ,sqrt(up))*smoothstep(-.35,.10,d.y)*(1.+2.2*pow(sat(dot(d,F.uMoonDir)*.5+.5),6.));}
+fn sky(d:vec3f)->vec3f{let up=sat(d.y);return mix(F.uSkyH,F.uSkyZ,sqrt(up))*smoothstep(-.35,.10,d.y)*(1.+F.uHour.x*pow(sat(dot(d,F.uMoonDir)*.5+.5),6.));}

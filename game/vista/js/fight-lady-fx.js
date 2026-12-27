@@ -12,7 +12,7 @@ const STAND={
  // the edges of what she sees while it is only a warning, and of every shadow that keeps you safe
  gaze(q){if(!q||this.dt<=0)return;const line=(x,z,a,r0,r1,n,k)=>{for(let i=some(n*(r1-r0));i--;){const r=r0+(r1-r0)*R();ember(this,x+Math.sin(a)*r,z+Math.cos(a)*r,.16+.16*R(),.014+.014*R(),k)}},w=q.warn*(1-cl(q.strength*2));
   if(w>.03&&!q.detached)for(const s of [-1,1])line(q.x,q.z,q.yaw+s*q.half,1.4,Math.min(q.range,16),.5*w,2.2*w);
-  if(q.strength>.05)for(const o of q.shades)for(const s of [-1,1])line(o.x+Math.cos(o.a)*s*o.w,o.z-Math.sin(o.a)*s*o.w,o.a+s*o.open,0,o.far,.22,o.used?1.8:.8)},
+  if(q.strength>.05)for(const o of q.shades)for(const s of [-1,1])line(o.x+Math.cos(o.a)*s*o.w,o.z-Math.sin(o.a)*s*o.w,o.a+s*o.open,0,o.far,o.used?.6:.22,o.used?2.6:.8)},
  // where a tear will come down, tighter and brighter towards the end; then what lies burning there
  tears(L){decals(this,L);if(this.dt<=0)return;for(const q of L){if(!q.down){for(let i=some(this.dt*(90+160*q.p));i--;){const a=R()*TAU,r=i%3?q.r:q.r*(1-q.p)+.06;ember(this,q.x+Math.sin(a)*r,q.z+Math.cos(a)*r,.20+.16*R(),.018+.012*q.p,1.3+1.9*q.p)}}
    else for(let i=some(this.dt*70*q.left);i--;){const a=R()*TAU,r=q.pool*(R()<.6?1:Math.sqrt(R()));ember(this,q.x+Math.sin(a)*r,q.z+Math.cos(a)*r,.3+.4*R(),.016+.014*R(),.9+1.5*q.left)}}},
