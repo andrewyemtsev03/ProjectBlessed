@@ -120,7 +120,9 @@ export class Fight{
   const y=down?now.y:h.p.y;h.p.copy(now);h.v.set(this.vel[0]*(free?1:.3),0,this.vel[1]*(free?1:.3));h.yaw=this.face;h.root.position.set(now.x,stage.real.hero&&!down?y-.022:now.y-.035,now.z);{// the blow bends him back over his heels while he slides
    const a=this.laid?0:this.state==='hurt'?.50*Math.sin(Math.min(1,this.st/.07)*1.57)*(1-cl((this.st-.14)/.28))**1.5:.46*(this.brace||0);h.root.rotation.set(-a,this.face,0,'YXZ')}h.root.updateMatrixWorld(true)}
 }
-const boot=async()=>{while(!window.VISTA?.ready){if(document.querySelector('#load.bad'))return;await new Promise(r=>setTimeout(r,60))}window.FIGHT=new Fight(VISTA);FIGHT.ready=true};
+// what has to be done to the fight before it counts as ready: async (Fight) => void (fight-arms.js puts the weapons into his hands)
+export const before=[];
+const boot=async()=>{await new Promise(r=>setTimeout(r));while(!window.VISTA?.ready){if(document.querySelector('#load.bad'))return;await new Promise(r=>setTimeout(r,60))}const F=window.FIGHT=new Fight(VISTA);if(before.length){F.input.live=false;for(const f of before)await f(F);F.input.live=true}F.ready=true};
 // B: the camera shakes, or it does not. Said in the corner of the page with the other keys
 const corner=document.querySelector('#panel .k');if(corner){const b=document.createElement('b'),s=document.createElement('span'),say=()=>s.textContent=' shake '+(SHAKE.on?'on':'off');b.textContent='B';corner.append(' ',b,s);say();addEventListener('keydown',e=>{if(e.code==='KeyB'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){SHAKE.flip();say()}})}
 boot().catch(e=>{console.error(e);const l=document.querySelector('#load');l.classList.remove('gone');l.classList.add('bad');l.querySelector('p').textContent='The fight could not start: '+e.message});

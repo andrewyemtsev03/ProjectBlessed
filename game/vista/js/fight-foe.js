@@ -6,7 +6,7 @@
 //  look                      his own numbers laid over LOOK (fight-look.js). Optional
 // The Fight (fight.js) keeps the hero, the clock, the edge of the stone and the blade, and asks the Mind only through what is written out below. Anything here can be left as it is.
 // F.f is his state, plain numbers: x y z face (where the rules have him), hp, state, st (seconds in it), r (his girth now), dead. The body only follows it.
-import {stage} from './fight-cast.js';
+import {Vector3} from 'three';import {stage} from './fight-cast.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export class Foe{
  constructor(F){this.F=F;this.body=stage.enemy;this.max=100;this.E={};/* the name of the clip for each word act() knows */this.words={over:['It is over','Press R to fight again'],dead:['The bell calls you back','Every soul comes back']}}
@@ -29,6 +29,15 @@ export class Foe{
  mid(){return 1.35}
  // a stroke of that much harm, driving him along x, z (not of length one)
  hurt(dmg,x,z){void dmg;void x;void z}
+ // whoever of his a stroke of a weapon can meet, always a list: one enemy is a list of one, a pack gives one for each of them. {id,x,y,z,r,h,open,hp} are upright cylinders, hurt(blow) and burn(dmg) what happens to that one. A stroke meets each id once (weapons.js), and the hero leans toward the best of them
+ targets(){return this.solid()?[this.own??=this.target()]:[]}
+ target(){const F=this.F,M=this;return{id:'enemy',get x(){return F.f.x},get y(){return F.f.y},get z(){return F.f.z},get hp(){return Math.max(0,F.f.hp)},get r(){return M.reach()},get h(){return Math.max(1.2,(M.body.height||2)*.9)},get open(){return M.open()},hurt:b=>M.suffer(b),burn:d=>M.afire(d)}}
+ // the blow of a weapon: {dmg,way:[x,z],weight,p,crit,strike}. A light one counts for less towards a stagger (poise counts strokes) and pushes less
+ suffer(b){const f=this.f,F=this.F,k=b.weight,q=.45+.55*k,[x,z]=b.way;if(f.poise!==undefined)f.poise+=k-1;this.hurt(b.dmg,x*q,z*q);this.cut(new Vector3(b.p[0],F.pos.y+this.mid(),b.p[2]),b.way,b.crit,b.strike.dir)}
+ // fire that burns on him, a little at a time, and never the last of him: the last stroke is steel's. It counts for his halves like every other harm; it does not push, wake or stagger him
+ // fury: a getter, is he past the point where he changes. enrage(): what he does in that moment
+ afire(dmg){const f=this.f,was=this.fury;if(f.dead||f.state==='sleep')return;f.hp=Math.max(1,f.hp-dmg);if(was===false&&this.fury)this.enrage()}
+ enrage(){}
  // what the stroke looks and sounds like. p: where steel meets him, o: its way, D: 1 from the right, -1 from the left
  cut(p,o,crit,D){void p;void o;void crit;void D}
  // something else of his that a stroke turns to, {x,z}, and the stroke on it: true if it was struck (his fallen bell)

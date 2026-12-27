@@ -35,7 +35,9 @@ export class Mind extends Foe{
  room(om,sp,len){const f=this.f,A=this.arena;let x=f.cx,z=f.cz,a=f.face,y=f.y,out=false;for(let s=.25;s<=len;s+=.25){a+=om/sp*.25;x+=Math.sin(a)*.25;z+=Math.cos(a)*.25;const h=A.y(x,z);if(h===null||Math.abs(h-y)>.3)return s;y=h;if(this.shut(x,z)){if(out||s>.9)return s}else out=true}return len}
 
  /* ---- being hit ---- */
- hurt(dmg,x,z){const f=this.f;if(f.dead)return;f.hp-=dmg;this.body.flinch(x,z,1);this.snd.cue('hit');if(f.hp<=0)return this.kill(x,z);if(f.state==='sleep')this.wake();if(!f.fury&&f.hp<W.hp*.5){f.fury=this.body.fury=true;this.note('fury');this.hud.caption('The Broken Wheel','Half broken, he no longer sees the edge.',4)}}
+ hurt(dmg,x,z){const f=this.f;if(f.dead)return;f.hp-=dmg;this.body.flinch(x,z,1);this.snd.cue('hit');if(f.hp<=0)return this.kill(x,z);if(f.state==='sleep')this.wake();this.half()}
+ afire(dmg){super.afire(dmg);this.half()}
+ half(){const f=this.f;if(!f.fury&&f.hp<W.hp*.5){f.fury=this.body.fury=true;this.note('fury');this.hud.caption('The Broken Wheel','Half broken, he no longer sees the edge.',4)}}
  wake(){const f=this.f;this.go('hunt');f.cool=1.4;this.act('roll',{wake:true});if(!this.told.met){this.told.met=1;this.hud.caption('The Broken Wheel','He never stops and he always turns to you. Roll through him when he charges. His own weight will throw him down.',6.5)}}
  // the killing stroke throws him the way it was going, as it does every body in the painted game (items/impact.js, slash)
  kill(){const f=this.f,F=this.F,a=Math.atan2(f.x-this.pos.x,f.z-this.pos.z),D=F.sw.dir;let x=Math.sin(a)*.22+Math.cos(a)*D,z=Math.cos(a)*.22-Math.sin(a)*D;const l=Math.hypot(x,z);x/=l;z/=l;f.dead=true;f.hp=0;F.stop=.16;F.over=1e-3;this.jolt(Math.sin(f.face),Math.cos(f.face),14);this.note('kill',{x,z});

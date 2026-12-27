@@ -45,7 +45,8 @@ export class Mind extends Foe{
 
  /* ---- being hit ---- */
  hurt(dmg,x,z){const f=this.f,b=this.body;if(f.dead)return;const was=this.fury,soft=f.state==='stuck',crack=cl(1-f.hp/W.hp)*.9;if(soft)dmg*=W.soft;f.hp-=dmg;this.note('bite',{dmg,soft});b.flinch(x,z,1);const now=cl(1-f.hp/W.hp)*.9;b.setCracks(now);this.snd.cue('hit');this.snd.cue('clink',{g:.55+now*.7});if(now-crack>.04)this.shards(5,.5,x,z);if(f.hp<=0)return this.kill(x,z);if(f.state==='sleep')this.wake();
-  if(!was&&this.fury){this.note('fury');this.beat=1.6;this.wind(.35,9);/* its taps grow quicker at once, in the middle of them too */if(f.state==='tap'){const T=f.len*W.bolt;b.speed=Math.max(.05,W.warn-b.t)/Math.max(.02,T-f.st);f.len=T}}}
+  if(!was&&this.fury)this.enrage()}
+ enrage(){const f=this.f,b=this.body;this.note('fury');this.beat=1.6;this.wind(.35,9);/* its taps grow quicker at once, in the middle of them too */if(f.state==='tap'){const T=f.len*W.bolt;b.speed=Math.max(.05,W.warn-b.t)/Math.max(.02,T-f.st);f.len=T}}
  wake(){this.to('wake');this.snd.cue('slosh',{g:.9});this.wind(.25,8);if(!this.told.met){this.told.met=1;this.hud.caption('The Bottled Hand','It leaps at the last place it saw you. Five taps, then the eye shuts: move then, not before. When it misses, its nails are stuck. Break the bottle.',6.5)}}
  // the killing stroke throws it the way it was going. The painted field has room for fifteen metres of that; here it is a man's length, and it looks for stone to lie on, or the broken bottle would always be lost to the crevasse. At the brink, where there is none that way, over it goes
  kill(x,z){const f=this.f,F=this.F,b=this.body,A=this.arena,D=F.sw.dir,a=Math.atan2(f.x-this.pos.x,f.z-this.pos.z),u=Math.sin(a)*.22+Math.cos(a)*D,w=Math.cos(a)*.22-Math.sin(a)*D,a0=Math.atan2(u,w);void x;void z;let best=null;
