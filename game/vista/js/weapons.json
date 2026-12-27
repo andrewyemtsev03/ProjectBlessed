@@ -1,0 +1,49 @@
+{
+ "note": "Weapons in two hands. The rules are js/weapons.js; this is the file to tune. Seconds, metres, health points. What stands in a move here wins over what assets/hero/hero.json says about its clip; what is left out is read from there (timing, lunge, flow_from, again_from), divided by rate.",
+ "fields": {
+  "hands": "one: held in one hand, moves.l and moves.r say which hands can take it. two: takes both hands, moves.l is the left button, moves.r the right",
+  "grip": "the entry it turns into when the other hand is empty and he takes it in both",
+  "thick": "how far beside the blade it still counts",
+  "reach": "who stands nearer than this to him, surface to body, is met at the moment hit even if the blade passes just short. Left out it is the clip's own reach (hero.json) and grace on top. The longsword's is RULE.REACH. arc: how far to the side of him, 1.5 (RULE.ARC) if left out",
+  "stand": "how far from the surface of the enemy the step into the strike ends",
+  "step": "the longest step into a strike: at somebody, running, standing",
+  "damage": "from, to", "weight": "1 is a stroke of the longsword: how it pushes, how much it counts towards a stagger, how hard the camera takes it", "stop": "seconds the blow holds time still",
+  "glint": "how bright the way of the blade in the air is at least, however dark it is there. 0 or left out: only as the lamps have it",
+  "burn": "each: harm a second, for: seconds. Struck again it starts anew, it does not add up",
+  "element": "bless, chaos, fate or null; a move can have its own. Nothing here acts on it, it travels with every blow (TwoHands.change)",
+  "moves": "clip, dir 1 from his right or -1 from his left, and of the seconds: step wind hit cut dodge move flow again end far. flow: from then on the OTHER hand may strike, again: the same hand, far: how long its next move is remembered (0: it begins anew)"
+ },
+ "rhythm": {"keep": 0.46, "queue": 2, "hold": 0.38, "rest": 0.30, "after_roll": 0.36, "after_hurt": 0.30, "flow_weight": 0.85, "again_weight": 1},
+ "crit": {"plain": 0.12, "open": 0.34, "by": 1.8},
+ "pick": {"reach": 1.7, "up": 1.2},
+ "grace": 0.15,
+ "weapons": {
+  "longsword": {
+   "name": "Longsword", "hands": "one", "grip": "longsword_two", "thick": 0.17, "reach": 2.15, "stand": 0.95, "step": [1.7, 1.05, 0.6], "damage": [31, 42], "weight": 1, "stop": 0.095, "element": null, "sound": "sword",
+   "moves": {"l": [{"clip": "attack_l", "dir": -1, "far": 0.70}, {"clip": "attack_back_l", "dir": 1}], "r": [
+    {"clip": "attack", "dir": 1, "step": 0.16, "wind": 0.13, "hit": 0.2095, "cut": 0.245, "dodge": 0.27, "move": 0.38, "again": 0.44, "end": 0.94, "far": 0.70, "fade": 0.07},
+    {"clip": "attack_back", "dir": -1, "step": 0.17, "wind": 0.115, "hit": 0.1824, "cut": 0.235, "dodge": 0.26, "move": 0.37, "again": 0.42, "end": 0.52, "far": 0, "fade": 0.095}
+   ]}
+  },
+  "torch": {
+   "name": "Torch", "hands": "one", "light": true, "thick": 0.24, "stand": 0.80, "step": [1.7, 1.05, 0.6], "damage": [18, 24], "weight": 0.8, "stop": 0.07, "burn": {"each": 5, "for": 3}, "element": null, "sound": "torch",
+   "moves": {"l": [{"clip": "torch_1", "dir": -1}, {"clip": "torch_2", "dir": 1}, {"clip": "torch_3", "dir": -1, "damage": [24, 32], "weight": 1.2}],
+    "r": [{"clip": "torch_r_1", "dir": 1}, {"clip": "torch_r_2", "dir": -1}, {"clip": "torch_r_3", "dir": 1, "damage": [24, 32], "weight": 1.2}]}
+  },
+  "dagger": {
+   "name": "Dagger", "hands": "one", "thick": 0.20, "stand": 0.56, "step": [2.0, 1.05, 0.5], "damage": [14, 19], "weight": 0.5, "stop": 0.045, "glint": 0.12, "element": null, "sound": "dagger",
+   "moves": {
+    "l": [{"clip": "dagger_l_1", "dir": -1}, {"clip": "dagger_l_2", "dir": 1}, {"clip": "dagger_l_3", "dir": -1, "damage": [19, 26], "weight": 0.8}],
+    "r": [{"clip": "dagger_r_1", "dir": 1}, {"clip": "dagger_r_2", "dir": -1}, {"clip": "dagger_r_3", "dir": 1, "damage": [19, 26], "weight": 0.8}]
+   }
+  },
+  "longsword_two": {
+   "name": "Longsword, both hands", "standin": "Stand-in until there is a real two-handed weapon: it proves that both buttons change. Clips are the old two-handed ones of the painted game's skill tree",
+   "hands": "two", "of": "longsword", "thick": 0.20, "reach": 2.15, "stand": 1.05, "step": [1.7, 1.05, 0.6], "damage": [44, 58], "weight": 1.7, "stop": 0.12, "element": null, "sound": "heavy", "guard": "heavy_guard",
+   "moves": {
+    "l": [{"clip": "heavy_1", "dir": 1, "rate": 0.82, "flow": 0.37}, {"clip": "heavy_2", "dir": -1, "rate": 0.82, "flow": 0.34}, {"clip": "heavy_3", "dir": 1, "rate": 0.82, "flow": 0.49, "damage": [62, 80], "weight": 2.4}],
+    "r": [{"clip": "thrust_1", "dir": 1, "rate": 0.62, "flow": 0.30, "damage": [38, 50], "weight": 1.2}, {"clip": "thrust_2", "dir": -1, "rate": 0.68, "flow": 0.34, "damage": [38, 50], "weight": 1.2}, {"clip": "thrust_3", "dir": 1, "rate": 0.80, "flow": 0.37, "damage": [54, 70], "weight": 2}]
+   }
+  }
+ }
+}
