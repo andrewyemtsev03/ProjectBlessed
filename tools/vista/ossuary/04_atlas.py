@@ -12,15 +12,15 @@ def metal(n,c,o):
     l=lum(c);red=c[...,0]/np.maximum(c[...,1],1e-3);keep=(l<.006)|((red>3.3)&(l>.02));k=cv2.GaussianBlur(keep.astype(np.float32),(0,0),1.2)
     lo,hi=np.percentile(l[~keep],[12,99]);w=np.clip((l-lo)/(hi-lo),0,1)**.8;fine=np.clip(l/np.maximum(cv2.GaussianBlur(l,(0,0),6),1e-3),.55,1.6)[...,None]
     pat=np.array([.105,.055,.022],np.float32);gold=np.array([.56,.325,.095],np.float32);C=(pat+(gold-pat)*(w**1.25)[...,None])*fine**.7
-    M=.55+.42*w;R=.70-.34*w+.10*(1-np.clip(fine[...,0],0,1));k3=k[...,None];return np.clip(C*(1-k3)+c*k3,.004,.92),np.clip(R*(1-k)+o[...,1]*k,.2,1),M*(1-k)
+    M=.55+.42*w;R=.70-.34*w+.10*(1-np.clip(fine[...,0],0,1));k3=k[...,None];return np.clip(C*(1-k3)+c*k3*[.42,.34,.34],.004,.92),np.clip(R*(1-k)+o[...,1]*k,.2,1),M*(1-k)
 for a in sys.argv[1:] or AT:
     A=AT[a];px=A['px'];gw,gh=A['grid'];H,Wd=gh*px,gw*px;col=np.zeros((H,Wd,3),np.float32);nor=np.full((H,Wd,3),(.5,.5,1),np.float32);orm=np.zeros((H,Wd,3),np.float32);orm[...,:2]=(1,.8)
     for n,q in A['cells'].items():
         x,y=q[:2];s=px*(q[2] if len(q)>2 else 1);c=lin(load(n,'col',s));o=load(n,'orm',s);N=load(n,'nor',s);R,M=o[...,1],o[...,2]*0
-        if a=='bone':c=fit(c,.30,(1.10,1.0,.80),.55);R=np.clip(R*.35+.50,.45,1)
-        elif a=='hand':c=fit(c,.062,(1.12,1.0,.88),.85);R=np.clip(R*.4+.38,.4,1)
+        if a=='bone':c=fit(c,.47,(1.13,1.0,.68),.42);R=np.clip(R*.35+.50,.45,1)
+        elif a=='hand':c=fit(c,.040,(1.13,1.0,.80),.62);R=np.clip(R*.4+.38,.4,1)
         elif a=='metal':c,R,M=metal(n,c,o)
-        elif a=='carved':c=fit(c,.25,(1.07,1.0,.885),.60);R=np.clip(R*.3+.62,.5,1)
+        elif a=='carved':c=fit(c,.24,(1.055,1.0,.905),.45);R=np.clip(R*.3+.62,.5,1)
         elif a=='root':c=fit(c,.13,(1.10,1.0,.84),.80);R=np.clip(R*.3+.62,.5,1)
         Y,X=slice(y*px,y*px+s),slice(x*px,x*px+s);col[Y,X]=c;nor[Y,X]=N;orm[Y,X]=np.dstack([o[...,0],R,M]);print(a,n,'mean',round(float(lum(c).mean()),3))
     s8=lambda v:(np.clip(v,0,1)*255+.5).astype(np.uint8);Image.fromarray(s8(srgb(col))).save(f'{W}/tex/{a}_col.png',compress_level=1);Image.fromarray(s8(nor)).save(f'{W}/tex/{a}_nor.png',compress_level=1);Image.fromarray(s8(orm)).resize((Wd//2,H//2),Image.LANCZOS).save(f'{W}/tex/{a}_orm.png',compress_level=1)

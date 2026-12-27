@@ -5,12 +5,12 @@ import {createRequire} from 'node:module';import fs from 'node:fs';import {pathT
 const W=process.env.W,req=createRequire(W+'/node/x.js'),imp=n=>import(pathToFileURL(req.resolve(n)).href);
 const {NodeIO}=await imp('@gltf-transform/core'),{ALL_EXTENSIONS}=await imp('@gltf-transform/extensions'),{MeshoptDecoder,MeshoptSimplifier:S}=await imp('meshoptimizer');await MeshoptDecoder.ready;await S.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});
 // atlas: [width, height] in cells, px per cell. [column, row, span]
-export const ATLAS={bone:{grid:[3,2],px:1024,cells:{skull_a:[0,0],skull_b:[1,0],skull_c:[2,0],femur:[0,1],tibia:[1,1],humerus:[2,1]}},hand:{grid:[3,2],px:1024,cells:{hand_claw:[0,0],hand_open:[1,0],hand_crook:[2,0],hand_droop:[0,1],hand_bless:[1,1],hand_broken:[2,1]}},
+export const ATLAS={bone:{grid:[3,2],px:1024,cells:{skull_a:[0,0],skull_b:[1,0],skull_c:[2,0],femur:[0,1],tibia:[1,1],humerus:[2,1]}},hand:{grid:[2,2],px:1024,cells:{hand_claw:[0,0],hand_open:[1,0],hand_droop:[0,1],hand_broken:[1,1]}},
  metal:{grid:[4,4],px:1024,cells:{centre:[0,0,2],base_quatre:[2,0],base_octagon:[3,0],base_bead:[2,1],base_chalice:[3,1],lid_dome:[0,2],lid_leaf:[1,2],lid_crown:[2,2],lamp_cup:[3,2],lamp_bowl:[0,3],lamp_ring:[1,3]}},
  carved:{grid:[2,2],px:2048,cells:{ped_tall:[0,0],ped_octagon:[1,0],ped_block:[0,1],pier:[1,1]}},root:{grid:[3,1],px:1024,cells:{root_claw:[0,0],root_hang:[1,0],root_long:[2,0]}}};
 // size: metres along the axis named by `by` (after turning); levels: triangles
 const M={skull_a:{by:'z',size:.205,levels:[6000,1500,600,260]},skull_b:{by:'z',size:.205,levels:[6000,1600,700,300]},skull_c:{by:'z',size:.205,levels:[6000,1600,700,300]},femur:{by:'y',size:.47,levels:[2400,700,300,140]},tibia:{by:'y',size:.40,levels:[2000,600,260,120]},humerus:{by:'y',size:.35,levels:[2000,600,260,120]},
- ...Object.fromEntries(['claw','open','crook','droop','bless','broken'].map(k=>['hand_'+k,{by:'y',size:1,levels:[9000,3500,1300]}])),
+ ...Object.fromEntries(['claw','open','droop','broken'].map(k=>['hand_'+k,{by:'y',size:1,levels:[9000,3500,1300]}])),
  base_quatre:{by:'x',size:1,levels:[14000,5000,1600]},base_octagon:{by:'x',size:1,levels:[12000,4500,1400]},base_bead:{by:'x',size:1,levels:[10000,3500,1100]},base_chalice:{by:'x',size:1,levels:[10000,3500,1200]},
  lid_dome:{by:'x',size:1,levels:[9000,3200,1000]},lid_leaf:{by:'x',size:1,levels:[8000,2800,900]},lid_crown:{by:'x',size:1,levels:[10000,4000,1300]},lamp_cup:{by:'y',size:1,levels:[4000,1200,400]},lamp_bowl:{by:'x',size:1,levels:[4000,1200,400]},lamp_ring:{by:'x',size:1,levels:[4500,1500,500]},
  centre:{by:'x',size:2.45,levels:[42000,20000]},ped_tall:{by:'y',size:1,levels:[16000,7000,2600]},ped_octagon:{by:'y',size:1,levels:[12000,5000,1900]},ped_block:{by:'y',size:1,levels:[12000,5000,1900]},pier:{by:'y',size:1,levels:[24000,9000]},

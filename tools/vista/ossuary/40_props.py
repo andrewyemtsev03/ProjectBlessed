@@ -29,8 +29,8 @@ def lathe_(prof,n,ribs=0,rib=0.,seed=0,wob=.004):               # returns points
     if out<0:N=-N;F=F[:,::-1]
     return X,N,np.c_[A.ravel()/TAU*max(1,round(TAU*r.max()/.35)),s[K].ravel()/.35],F
 def grime(P,N,y0,y1,seed,k=1.):  # how dull the glass is: dust on the shoulders, soot over the flame, a dirty foot, wiped streaks
-    h=(P[:,1]-y0)/max(y1-y0,1e-6);n=fbm(P*[9,4,9],seed,4);d=.30*np.clip(N[:,1],0,1)+.42*sm(.22,0,h)+.30*sm(.72,1,h)+.34*n+.16;return np.clip(d*k,.03,.95)
-GL=(.93,.90,.80)
+    h=(P[:,1]-y0)/max(y1-y0,1e-6);n=fbm(P*[9,4,9],seed,4);d=.30*np.clip(N[:,1],0,1)+.42*sm(.22,0,h)+.30*sm(.72,1,h)+.34*n+.21;return np.clip(d*k,.03,.95)
+GL=(.93,.87,.72)
 def addglass(q,obj,X,N,UV,F,y0,y1,seed,k=1.):q.p.add(obj,'glass',X,F,UV,(1,1,1),30,N);a=grime(X,N,y0,y1,seed,k);l=q.p.d[(obj,'glass')];x=l[-1];l[-1]=(*x[:3],np.c_[np.broadcast_to(np.array(GL),(len(X),3))*(1-.35*a[:,None]),a].astype(np.float32),*x[4:])
 def shell(q,obj,prof,n,t=.006,ribs=0,rib=0,seed=1,inner=True):
     X,N,UV,F=lathe_(prof,n,ribs,rib,seed);y0,y1=prof[:,1].min(),prof[:,1].max();addglass(q,obj,X,N,UV,F,y0,y1,seed)
@@ -84,7 +84,7 @@ def J(name,base,D,wall,top,lid,hand,lamp,**k):
             m,s,x,z,yw=lamp;q.lay('metal',model(m,LV),(x,fl-.002,z),yw,s);w=np.array(WICK[m])*s;fx=[(euler(0,yw,0)@w+[x,fl,z],round(k.get('fh',.055),3))]
         return q,fx
     q,fx=make(name,0,40,.0006);done(q,fx,name+'_low',kind='reliquary' if hand else 'lantern',base=round(D/2,3),blocks=dict(radius=round(D/2+.04,2),note='only where it stands on the floor'))
-    q,fx=make(name+'_low',1,18 if D>.4 else 14,.004);done(q,fx)
+    q,fx=make(name+'_low',1,30 if D>.4 else 18,.0022);done(q,fx)
     if k.get('shards'):
         q,_=make(name+'_broken',0,0,0,True);sh=Piece('reliquaries',name+'_shards');prof=arcprof(k['prof']) if 'prof' in k else dome(r,fl-.004,wall,top,neck=nk,n=12);S=shatter(q,sh,prof,40 if D>.55 else 30,k['shards'],k.get('seed',1)+11,k.get('stump',.26),k.get('t',.006));L=None
         if lid:sh.lay('lid',model(lid[0],1),(0,0,0),k.get('lidyaw',0),lid[1]);sh.at[sh.name+'_lid']=[0,lid[2],0];S.append(dict(name=sh.name+'_lid',rest=[0,lid[2],0],size=[lid[1],round(lid[1]*model(lid[0],1)[5][1],3),lid[1]]))
@@ -92,11 +92,11 @@ def J(name,base,D,wall,top,lid,hand,lamp,**k):
 P2=math.pi
 J('jar_great','base_quatre',1.0,1.12,1.50,('lid_leaf',.30,1.485),('hand_claw',.88,.25,-.06,-.07),('lamp_cup',.19,.17,.19,0),neck=.10,t=.008,shards=17,seed=3,fh=.075)
 J('jar_tall','base_octagon',.60,1.06,1.12,('lid_dome',.50,1.075),('hand_open',.62,.35,-.01,-.05),('lamp_cup',.125,.085,.125,0),neck=.20,t=.006,shards=13,seed=5,fh=.06)
-J('jar_crown','base_octagon',.48,.66,.71,('lid_crown',.40,.685),('hand_crook',.47,-.2,-.03,-.04),('lamp_ring',.13,.08,.095,.4),neck=.165,shards=11,seed=7,fh=.055)
-J('jar_bell','base_bead',.60,.60,.80,None,('hand_bless',.50,.15,-.06,-.04),('lamp_cup',.12,.095,.10,0),neck=.012,knob=.062,shards=12,seed=9,fh=.055)
+J('jar_crown','base_octagon',.48,.66,.71,('lid_crown',.40,.685),('hand_talon',.38,-.1,-.042,.040),('lamp_ring',.12,.095,.085,.4),neck=.165,shards=11,seed=7,fh=.055)
+J('jar_bell','base_bead',.60,.60,.80,None,('hand_reach',.50,.15,-.06,-.05),('lamp_cup',.12,.10,.11,0),neck=.012,knob=.062,shards=12,seed=9,fh=.055)
 J('jar_chalice','base_chalice',.40,.46,.585,('lid_leaf',.17,.578),('hand_droop',.31,.2,-.02,-.03),('lamp_bowl',.105,.09,.075,.9),neck=.05,ribs=14,rib=.022,seed=13,fh=.045)
-J('jar_onion','base_bead',.46,0,0,('lid_dome',.20,.475),('hand_broken',.29,-.3,-.03,-.025),('lamp_cup',.085,.07,.085,0),prof=[(.150,.085),(.172,.11),(.205,.20),(.205,.30),(.165,.39),(.095,.445),(.078,.485)],ribs=18,rib=.028,seed=17,fh=.045)
-J('jar_small','base_quatre',.27,.24,.315,('lid_leaf',.11,.308),('hand_bless',.185,.1,-.02,-.02),('lamp_cup',.06,.042,.05,0),neck=.035,t=.004,shards=7,seed=19,fh=.035)
+J('jar_onion','base_bead',.46,0,0,('lid_dome',.20,.475),('hand_broken',.27,-.3,-.055,.045),('lamp_cup',.085,.07,.085,0),prof=[(.150,.085),(.172,.11),(.205,.20),(.205,.30),(.165,.39),(.095,.445),(.078,.485)],ribs=18,rib=.028,seed=17,fh=.045)
+J('jar_small','base_quatre',.27,.24,.315,('lid_leaf',.11,.308),('hand_talon',.170,.25,-.040,.030),('lamp_cup',.06,.042,.05,0),neck=.035,t=.004,shards=7,seed=19,fh=.035)
 J('lantern_small','base_bead',.22,.155,.175,('lid_dome',.17,.165),None,('lamp_cup',.075,0,0,0),neck=.06,t=.004,seed=23,fh=.04)
 J('lantern_tall','base_octagon',.25,.36,.385,('lid_crown',.20,.372),None,('lamp_bowl',.12,.035,0,0),neck=.075,t=.004,seed=29,fh=.05)
 def cork(q,obj,y,r,n,h):                                                # waxed stopper, coloured from a bare spot of the hands' picture
@@ -110,7 +110,7 @@ for nm,lv,n,e in (('bottle',0,36,.0005),('bottle_low',1,14,.004)):     # a plain
 for nm,m,s,fh in (('lamp_cup','lamp_cup',.17,.06),('lamp_bowl','lamp_bowl',.19,.06),('lamp_ring','lamp_ring',.20,.06)):
     for lv,sf in ((0,''),(1,'_low')):q=Piece('reliquaries',nm+sf);q.lay('metal',model(m,1+lv),(0,0,0),0,s);done(q,[(np.array(WICK[m])*s,fh)],nm+'_low' if not lv else None,**(dict(kind='lamp') if not lv else {}))
 # the thing it came out of
-q=Piece('reliquaries','reliquary_shattered');q.lay('metal',model('centre',0));sh=Piece('reliquaries','reliquary_shattered_shards');pr=dome(.905,.50,1.75,2.6,neck=.10,n=16);S=shatter(q,sh,pr,64,46,43,.40,.012,.45);TEETH=q
+q=Piece('reliquaries','reliquary_shattered');q.lay('metal',model('centre',0));sh=Piece('reliquaries','reliquary_shattered_shards');pr=dome(.905,.50,1.75,2.6,neck=.10,n=16);S=shatter(q,sh,pr,64,64,43,.40,.012,.45);TEETH=q
 done(q,(),'reliquary_shattered_low',kind='centre',blocks=dict(radius=1.32,height=2.27),note='stands in the middle of the disc (anchors fight.centre_piece)')
 q=Piece('reliquaries','reliquary_shattered_low');q.lay('metal',model('centre',1));q.p.d[(q.name+'_glass','glass')]=list(TEETH.p.d[(TEETH.name+'_glass','glass')]);done(q)
 rng=np.random.default_rng(77);at=sh.at                                    # its glass lies on the floor: every shard laid flat where it fell, by the numbers below. rest: where it sat
@@ -123,20 +123,24 @@ LAID=[]
 for i,s in enumerate(sorted(S,key=lambda s:-max(s['size']))):
     lo=flat(sh,s['name'],rng);R0=max(s['size'])*.42;best=None;inn=i%9==4          # a few fell back into the dish; the others lie where there is room, the big ones close by
     for _ in range(90):
-        a=rng.uniform(0,TAU);r=rng.uniform(.15,.55) if inn else 1.38+R0+abs(rng.normal(0,.15+.02*i));p=np.array([r*math.sin(a),r*math.cos(a)]);c=sum(max(0,(R0+q)*.92-np.hypot(*(p-w))) for w,q in LAID)+max(0,r-3.3)*2
+        a=rng.uniform(0,TAU);r=rng.uniform(.15,.55) if inn else 1.40+R0*1.1+abs(rng.normal(0,.35+.045*i));p=np.array([r*math.sin(a),r*math.cos(a)]);c=sum(max(0,(R0+q)*.92-np.hypot(*(p-w))) for w,q in LAID)+max(0,r-5.2)*2
         if best is None or c<best[0]:best=(c,p)
         if c==0:break
-    p=best[1];LAID.append((p,R0));at[s['name']]=[round(float(p[0]),4),round((.52 if inn else 0)-lo+.004,4),round(float(p[1]),4)];fin.append(dict(name=s['name'],size=s['size'],lies=at[s['name']]))
+    p=best[1];LAID.append((p,R0))
+    if not inn:                 # its long side points outward
+        l=sh.p.d[(s['name'],'glass')];X=np.concatenate([x[0] for x in l])[:,[0,2]].astype(float);v=np.linalg.svd(X-X.mean(0),full_matrices=False)[2][0];w=math.atan2(p[0],p[1])-math.atan2(v[0],v[1])+rng.normal(0,.30);R_=euler(0,w,0)
+        for j,x in enumerate(l):l[j]=((x[0]@R_.T).astype(np.float32),*x[1:5],(x[5]@R_.T).astype(np.float32))
+    at[s['name']]=[round(float(p[0]),4),round((.52 if inn else 0)-lo+.004,4),round(float(p[1]),4)];fin.append(dict(name=s['name'],size=s['size'],lies=at[s['name']]))
 def splinters(q,obj,n,rmin,rmax,rng,s0=.02,s1=.09):         # small bits of glass
     for _ in range(n):
         k=rng.integers(3,6);s=rng.uniform(s0,s1);a=np.sort(rng.uniform(0,TAU,k));p=np.c_[np.cos(a)*s,np.sin(a)*s*rng.uniform(.35,1)];p=p@np.array([[math.cos(s*99),-math.sin(s*99)],[math.sin(s*99),math.cos(s*99)]]);b=rng.uniform(0,TAU);r=rmin+(rmax-rmin)*rng.random()**1.4;c=np.array([r*math.sin(b),.003,r*math.cos(b)]);t=.006;up=np.array([rng.normal(0,.10),1,rng.normal(0,.10)]);up/=np.linalg.norm(up)
         T=np.c_[p[:,0],-(p@up[[0,2]])/up[1],p[:,1]];T[:,1]-=T[:,1].min();X=np.r_[T+[0,t,0],T]+c;f=[(0,i+1,i) for i in range(1,k-1)];x=X[:k];x=x.mean(0)+(x-x.mean(0))
         F=[*f];N=np.tile(up,(k,1));addglass(q,obj,x,N,p*3,np.array(F) if np.cross(x[F[0][1]]-x[0],x[F[0][2]]-x[0])[1]>0 else np.array(F)[:,::-1],-.3,.3,5)
         i=np.arange(k);j=(i+1)%k;E=np.r_[X[i],X[j],X[k+j],X[k+i]];ef=np.r_[np.c_[i,i+k,i+2*k],np.c_[i,i+2*k,i+3*k]];en=np.cross(E[ef[:k,1]]-E[ef[:k,0]],E[ef[:k,2]]-E[ef[:k,0]]);o=((E[:k]+E[k:2*k])/2-X.mean(0));sg=np.sign((en*o).sum());nn=en*sg/np.maximum(np.linalg.norm(en,axis=1,keepdims=True),1e-12);addglass(q,obj,E,np.tile(nn,(4,1)),E[:,[0,2]]*3,ef if sg>0 else ef[:,::-1],-.3,.3,5)
-splinters(sh,sh.name+'_crumbs',90,1.25,3.3,rng);done(sh,(),kind='shards',of='reliquary_shattered',shards=fin,note='lies on the floor round the reliquary, laid flat by hand; every shard is a node of its own. On the floor nothing is taller than 0.4 m and nothing blocks; a few fell back into the dish')
-q=Piece('reliquaries','glass_litter');splinters(q,'glass_litter_glass',46,0,.75,np.random.default_rng(5),.012,.06);done(q,(),kind='shards',note='crumbs for the foot of any broken jar')
+splinters(sh,sh.name+'_crumbs',210,1.25,6.2,rng,.018,.085);done(sh,(),kind='shards',of='reliquary_shattered',shards=fin,note='lies on the floor round the reliquary, laid flat by hand; every shard is a node of its own. On the floor nothing is taller than 0.4 m and nothing blocks; a few fell back into the dish')
+q=Piece('reliquaries','glass_litter');splinters(q,'glass_litter_glass',40,0,.85,np.random.default_rng(5),.012,.06);done(q,(),kind='shards',note='crumbs for the foot of any broken jar')
 # ---- stone ----------------------------------------------------------------------------------------------
-ST=(.47,.435,.38)
+ST=(.335,.317,.288)
 def stone(name,mk,**k):
     q=Piece('stone',name);mk(q,0);q2=None
     done(q,(),k.pop('low',None),**k)
@@ -154,7 +158,7 @@ q=Piece('stone','shelf_fallen');blk(q,'stone',(1.02,.085,.46),(-.12,.05,0),euler
 for i in range(3):
     q=Piece('stone',f'block_{"abc"[i]}');s=(.46,.34,.62)[i];blk(q,'stone',(s,s*.62,s*.8),(0,s*.29,0),euler(.05,0,.04),rng=rg,brk=.9);done(q,(),kind='rubble',blocks=dict(radius=round(s*.6,2)))
 # ---- loose bones ---------------------------------------------------------------------------------------------
-BT=(1.0,.95,.84)
+BT=(1.0,.96,.87)
 for m in ('skull_a','skull_b','skull_c','femur','tibia','humerus'):
     for lv,sf in ((0,''),(1,'_low')):
         q=Piece('bones',m+sf);P=model(m,lv)
@@ -196,7 +200,7 @@ def aged(q,G):
         P,N=d['P'].astype(float),d['N'].astype(float);a=np.where(np.abs(N[:,:1])>.8,[[0,1.,0]],[[1.,0,0]]);T=np.cross(N,a);T/=np.maximum(np.linalg.norm(T,axis=1,keepdims=True),1e-9);Bn=np.cross(N,T);r=np.zeros(len(P));ph=rg.random(len(P))
         for i in range(16):
             u=(i+.5)/16;w,c=math.sqrt(u),math.sqrt(1-u);p=(ph+i*.618034)*TAU;D=(T*(np.cos(p)*w)[:,None]+Bn*(np.sin(p)*w)[:,None]+N*c).astype(np.float32);r+=np.clip(sc.run((P+N*.0015).astype(np.float32),D,query='DISTANCE',dists=np.full(len(P),L,np.float32))/L,0,1)
-        A=r/16;k=(.30+.70*np.clip(1.2*A-.06,0,1)**1.1)[:,None];du=sm(.4,.95,N[:,1])*np.clip(.6+.6*fbm(P*[7,3,7],3,3)+.3*(1-A),0,1)*(.25 if m=='hand' else 1);C=d['C']*k;C=C+(np.array([.86,.79,.67])*(.4+.6*A[:,None])-C)*du[:,None]*(.30 if m!='metal' else .12);d['C']=np.c_[np.clip(C,.01,1),du].astype(np.float32)
+        A=r/16;k=(.30+.70*np.clip(1.2*A-.06,0,1)**1.1)[:,None];du=sm(.4,.95,N[:,1])*np.clip(.6+.6*fbm(P*[7,3,7],3,3)+.3*(1-A),0,1)*(.25 if m=='hand' else 1);C=d['C']*k;C=C+(np.array([.86,.78,.62] if m=='bone' else [.45,.42,.37])*(.4+.6*A[:,None])-C)*du[:,None]*(.30 if m!='metal' else .12);d['C']=np.c_[np.clip(C,.01,1),du].astype(np.float32)
 # ---- out ------------------------------------------------------------------------------------------------------------------
 only=sys.argv[1:]
 for f,L in FILES.items():

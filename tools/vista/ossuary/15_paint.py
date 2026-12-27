@@ -40,7 +40,7 @@ def smooth(v,F,n=2):
         v=np.where(w>0,s/np.maximum(w,1),v)
     return v
 mix=lambda a,b,t:a+(b-a)*t[:,None]
-DUST=np.array([.86,.79,.67])
+DUST=dict(fl=np.array([.23,.226,.22]),st=np.array([.43,.40,.35]),bone=np.array([.86,.78,.62]),root=np.array([.42,.36,.28]),earth=np.array([.17,.146,.116]))
 # a part may be split over several runs: bones:left takes the objects with 'left' in their name
 for arg in sys.argv[1:]:
     part,_,only=arg.partition(':');t0=time.time();J=[];buf=b'';tot=[0,0];D_=raw(f'{W}/raw/{part}.npz');part=part+('_'+only if only else '')
@@ -69,14 +69,15 @@ for arg in sys.argv[1:]:
                     c=np.c_[x*2.7,y*.17,z*2.7];s=fbm(c,21,3)+.4*noise(np.c_[x*7,y*.3,z*7],22);C=mix(C,C*[.42,.36,.29],sm(.08,.42,s+.05*(y-2))*wall*.75)      # old brown runs where rain once found its way down along the roots
                     C=mix(C,C*[.52,.47,.40],(1-sm(.0,.55,y+.12*mid))*(r>12)*.6)
                 if fl:
-                    path=np.exp(-((r-6.5)/3.4)**2)*sm(-.4,.3,big);C=mix(C,C*1.28,path*.45);C=mix(C,C*[.66,.61,.55],sm(.05,.55,fbm(P*[.8,1,.8],41,4)+.22*sm(9,12.5,r))*.7)
+                    path=np.exp(-((r-6.5)/3.4)**2)*sm(-.4,.3,big);C=mix(C,C*1.14,path*.45);C=mix(C,C*[.62,.58,.54],sm(.05,.55,fbm(P*[.8,1,.8],41,4)+.22*sm(9,12.5,r))*.7)
             # dust: thick where it lies undisturbed, gone where one walks and where it slides off
-            u_=sm(.35,.92,N[:,1]);und=1.0 if not fl else np.clip(.16+.84*sm(8.6,12.2,r+.9*big)+.34*np.exp(-(r/2.1)**2),0,1);du=u_*und*np.clip(.62+.55*mid+.35*big+.35*(1-A),0,1)
-            if fl:du=np.maximum(du,.75*sm(.30,.85,1-A)*u_)
+            u_=sm(.35,.92,N[:,1]);und=1.0 if not fl else np.clip(.05+.95*sm(8.2,12.3,r+1.3*big+.5*mid),0,1);du=u_*und*np.clip(.62+.55*mid+.35*big+.35*(1-A),0,1)
+            if fl:du=np.maximum(du,.40*sm(.30,.85,1-A)*u_)
             if K in(5,):du*=.55
             if K==6:du*=.8
-            fade=1 if K!=5 else np.clip(C.mean(1)/.5,0,1);C=mix(C,DUST*(.80+.20*fine)[:,None]*(.40+.60*g)[:,None],du*.42*fade)
-            if K!=5:l=np.maximum(C@np.array([.2126,.7152,.0722]),1e-3);C*=(np.sqrt(l*l+.05**2)/l)[:,None]
+            fade=1 if K!=5 else np.clip(C.mean(1)/.11,0,1);C=mix(C,DUST['earth' if K==5 or m=='earth' else 'fl' if fl else 'bone' if K==20 else 'root' if K in(6,22) else 'st']*(.80+.20*fine)[:,None]*(.40+.60*g)[:,None],du*(.34 if fl else .40)*fade)
+            if part in('wall','piers','ribs'):C*=(1-(.82 if part=='wall' else .45)*sm(3.9,6.2,y+.5*big)*(r>12.4))[:,None]        # soot and damp: the stone goes dark where it leaves the lamps
+            if K!=5:l=np.maximum(C@np.array([.2126,.7152,.0722]),1e-3);C*=(np.sqrt(l*l+(.018 if fl else .035)**2)/l)[:,None]
             C=np.c_[np.clip(C,.004,1),np.clip(du,0,1)]
         J.append(dict(object=o,material=m,kind=K,nv=len(P),nf=len(F),at=len(buf)));buf+=P.astype(np.float32).tobytes()+N.astype(np.float32).tobytes()+d['UV'].astype(np.float32).tobytes()+C.astype(np.float32).tobytes()+F.astype(np.uint32).tobytes()
     open(f'{W}/paint/{part}.bin','wb').write(buf);json.dump(J,open(f'{W}/paint/{part}.json','w'));print(part,tot,f'{time.time()-t0:.0f}s',flush=True)

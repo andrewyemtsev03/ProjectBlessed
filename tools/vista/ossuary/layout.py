@@ -10,7 +10,11 @@ LEDGE=dict(y=1.28,nose=12.60,back=13.55)          # its top carries the jars
 WR=13.62                          # face of the wall above, set back behind the ledge
 PIERS=[-130,-110,-90,-70,-50,-30,-10,10,30,50,70,90,110,130]
 PIER=dict(r=13.18,w=1.00,h=5.05)  # bundled shafts; the two outermost are broken off
-STUMP={-130:2.05,130:2.75}
+TALL={-90:5.9,-70:6.6,-50:6.6,-30:6.6,-10:6.6,10:6.6,30:6.6,50:6.6,70:6.6,90:6.1}   # on the far half they go up into the dark and carry arches
+STUMP={-130:1.62,130:2.05}
+PH=lambda q:TALL.get(q,PIER['h'])
+# the wall arches between the tall piers, how much of each half still stands (left of the bay, right of it): 1 = up to the top
+ARCH={-80:(.35,.7),-60:(1,.45),-40:(1,1),-20:(1,1),0:(1,1),20:(1,1),40:(1,.55),60:(.62,1),80:(.8,.3)}
 BAYS=list(range(-120,121,20))     # one between every two piers
 OPEN=dict(w=3.44,spring=3.30,apex=5.35,base=LEDGE['y'])   # the pointed recess of a bay, full of bones
 SHELF=[2.04,2.78,3.52]            # tops of the thin stone shelves in it
@@ -21,13 +25,13 @@ GTOP=GATE['steps']*GATE['rise']
 BAY={-120:dict(low='UEU',rows='S',kind='torn'),-100:dict(low='EUS',rows='EUES',kind='fallen'),-80:dict(low='UUE',rows='SEUS'),-60:dict(low='ESU',rows='UES',kind='root'),-40:dict(low='SUE',rows='EUSE'),-20:dict(low='USU',rows='SESE'),
      0:dict(low='S-S',rows='SSSS',kind='shrine'),20:dict(low='UES',rows='ESUS'),40:dict(low='EUU',rows='USES'),60:dict(low='SEU',rows='EUSE'),80:dict(low='UU E'.replace(' ',''),rows='--ES',kind='niche'),100:dict(low='USE',rows='SUES'),120:dict(low='EUE',rows='U',kind='torn')}
 HB=[-180,-150,-143,-138,-133,-128,-124,-119,-114,-109,-100,100,106,112,118,124,129,134,139,145,150,180]
-HY=[0,0,1.1,1.6,2.5,2.4,3.4,3.9,5.2,6.1,6.7,6.7,6.4,6.0,4.6,4.3,3.0,3.1,1.8,1.2,0,0]     # how high the wall still stands, by bearing
+HY=[0,0,1.1,1.6,2.5,2.4,3.4,3.9,5.0,5.7,5.95,5.95,5.8,6.0,4.6,4.3,3.0,3.1,1.8,1.2,0,0]     # how high the wall still stands, by bearing
 def P(az,r,y=0.):a=math.radians(az);return [round(r*math.sin(a),3),round(y,3),round(-r*math.cos(a),3)]
 def face(az):t=-math.radians(az);return round(math.atan2(math.sin(t),math.cos(t)),4)
 CAMERA=dict(game=dict(pitch=47,dist=19,fov=46,yaw=0,position=[0,round(1+19*math.sin(math.radians(47)),3),round(19*math.cos(math.radians(47)),3)],target=[0,1.0,0],note='recommended for the fight: follows the hero, 19 m back. Closer than the crypt (24 m): the room is tight. Wide enough that the jars on the far ledge stay in the picture from the middle of the floor'),
   steep=dict(pitch=50,dist=19,fov=42,position=[0,round(1+19*math.sin(math.radians(50)),3),round(19*math.cos(math.radians(50)),3)],target=[0,1.0,0]),
   picture=dict(position=[0,12.6,18.4],target=[0,1.0,1.3],fov=54,note='the angle of design/approved/place-hand-reliquary-ossuary.png: intro or establishing shot'),
-  rule='nothing hangs over the disc. Between bearings 145 and 215 nothing solid is higher than 2.4 m at r 13, so that the hero stays in sight at the near edge')
+  rule='nothing hangs over the disc; the canopy of roots on the far half keeps outside r 12 and above y 5. Between bearings 145 and 215 nothing solid is higher than 2.4 m at r 13, so that the hero stays in sight at the near edge')
 def ledges():
     L=[]
     for b in BAYS:
@@ -42,8 +46,8 @@ def anchors(blockers=()):
       stair=dict(bearing=g['az'],width=g['w'],bottom=P(g['az'],g['r0']),top=P(g['az'],z0,round(GTOP,3)),steps=g['steps'],rise=g['rise'],tread=g['tread']),
       arch=dict(position=P(g['az'],g['r'],round(GTOP,3)),width=g['w'],spring=g['spring'],apex=g['apex'],note='heights above the step it stands on'),
       camera=CAMERA,ledges=ledges(),
-      piers=[dict(id=f'pier_{p}',bearing=p,position=P(p,PIER['r']),radius=round(PIER['w']/2,2),height=STUMP.get(p,PIER['h'])) for p in PIERS],
-      wall=dict(low_front=FR,ledge=LEDGE,face=WR,recess=OPEN,shelves=SHELF,height=6.7),
+      piers=[dict(id=f'pier_{p}',bearing=p,position=P(p,PIER['r']),radius=round(PIER['w']/2,2),height=STUMP.get(p,PH(p))) for p in PIERS],
+      wall=dict(low_front=FR,ledge=LEDGE,face=WR,recess=OPEN,shelves=SHELF,height=5.95),
       blockers=list(blockers))
 def write(A):
     def dump(o,ind=0):
