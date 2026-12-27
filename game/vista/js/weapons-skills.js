@@ -3,7 +3,7 @@
 //   S.carry('ember_step')       gives him one, as a fight begins      S.use()   uses it, as its key does      S.take()   takes up the one at his feet, or changes it
 // Who listens with arms.on((what,d)=>…) also hears: 'guard' (n) a guard is raised; 'caught' {n,guard,from,way,p} it turned a blow; 'does' {e,n,at,face,..} an event of weapons.json happens (do or say names it); 'flame' {fire,raw} and 'spreads' {ring} every moment while one goes on;
 // 'relic' (n) one is used, 'arrives' {at,met} the step is over, 'waits' {left} it was asked for too soon, 'relic took' {took,laid}
-// An enemy who wants to know that his blow was turned has parried(seconds) in his Mind. Without it he stands open to the answer all the same (targets), and nothing else happens to him.
+// An enemy whose blow was turned is told so: parried(seconds) in his Mind (fight-foe.js), and there he reels. Whatever he does then, he stands open to the answer for that long (targets).
 // A blow that no guard can turn says so: F.wound(x,z,{..,guard:false}). A ring that runs along the ground (F.waves) never is.
 import {Relics,Ground,Rings,stride} from './relics.js';import {reaches} from './weapons.js';import {plain} from './weapons-plain.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)};
@@ -17,7 +17,7 @@ export class Skills{
   A.on((k,n)=>{if(k!=='swing')return;this.pace=null;if(n.from&&F.hero.act)F.hero.act.t=n.from;this.last=n.pair?n:null;if(n.guard)A.tell('guard',n)});
   const h1=F.hero1.bind(F);F.hero1=(dt,ix,iz)=>{const p=F.pos;if(F.fallen){this.relic.drop();this.go=null}else{const n=this.relic.step(F.raw??dt,A.pick?'pick':F.state,F.st,H.now);if(n)this.begin(n)}
    h1(dt,ix,iz);if(F.fallen)return;/* H.now begins and ends in there */const n=H.now;if(n&&F.state==='slash'){for(const e of H.due(F.st))this.does(e,n);this.stand(n)}else if(this.last){/* a stand-in may be longer than the stage it is used for */if(F.state==='free'&&F.hero.playing?.name===this.last.clip)F.quiet(.18);this.last=null}
-   if(F.state==='skill'){const n=this.relic.now;if(!n){F.state='free';F.quiet(.16);return}for(const e of this.relic.due(F.st))this.does(e,n);this.moves(p);if(!this.go&&(F.st>=n.end||F.st>=n.free&&(Math.hypot(ix,iz)>.05||H.queue.length))){F.state='free';F.quiet(.16)}}else if(this.go){this.go=null}};
+   if(F.state==='skill'){const n=this.relic.now;if(!n){F.state='free';F.quiet(.16);return}for(const e of this.relic.due(F.st))this.does(e,n);this.moves(p);/* a roll asked for meanwhile waits for him to be done, as a click does (weapons.js: step) */const I=F.input;if(I.act)I.t=Math.max(I.t,.28);if(!this.go&&(F.st>=n.end||F.st>=n.free&&(Math.hypot(ix,iz)>.05||H.queue.length||I.act))){F.state='free';F.quiet(.16)}}else if(this.go){this.go=null}};
   // whoever is open to the answer is open to the blade
   const tg=A.targets.bind(A);A.targets=()=>{const T=tg();return this.bare.size?T.map(g=>this.bare.has(g.id)&&!g.open?Object.assign(Object.create(g),{open:true}):g):T};
   // fight.js wound(): the first thing asked is whether he turned it
