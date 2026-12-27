@@ -74,7 +74,7 @@ A fight that has begun goes on for as long as the hero lives: nobody sleeps, nob
 
 An enemy says with `see` in `bulk()` how far he opens as soon as any part of him comes between the eye and the hero.
 
-Hero and enemies: `node test.mjs <bell|wheel|crow|door|hand|lady>-stay -view -seen -bar` (in `faults.mjs`). For decisions about length and danger: `node numbers.mjs <enemy>` (a careful win at 1, 1.5 and 2 times his health) and `node numbers.mjs edge` (how often each blow throws him off the bridge).
+Hero and enemies: `node test.mjs <bell|wheel|crow|door|hand|lady>-stay -view -seen -bar` (in `faults.mjs`). `<crow|door|hand>-room` asks in his own closed room on the WebGPU page what `-place` and `-kill` ask at the shrine on the old one. For decisions about length and danger: `node numbers.mjs <enemy>` (a careful win at 1, 1.5 and 2 times his health) and `node numbers.mjs edge` (how often each blow throws him off the bridge).
 
 ## The Broken Wheel
 
