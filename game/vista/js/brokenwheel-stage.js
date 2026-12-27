@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import {build as shrine} from './place-shrine.js';import {createBrokenWheel} from './brokenwheel.js';import {MAXL} from './glsl.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),HOME=[-6.6,-3.3,1.03];
-export async function build(ctx){const place=await shrine(ctx),w=await createBrokenWheel({assets:ctx.assets});place.lights=[...place.lights.slice(0,MAXL-3),w.lamp];const st=place.start,up=place.update,D=window.WHEEL=new Driver(w);place.start=W=>{st?.(W);D.start(W)};place.update=(t,dt,W)=>{up?.(t,dt,W);D.step(dt,W)};return place}
+// Without ?big, and not on the page of the WebGPU version (?who=wheel), it is the pack that stands here: js/brokenwheel-pack.js
+export async function build(ctx){const q=new URLSearchParams(location.search);if(!q.has('big')&&!q.has('who'))return(await import('./brokenwheel-pack.js')).build(ctx);const place=await shrine(ctx),w=await createBrokenWheel({assets:ctx.assets});place.lights=[...place.lights.slice(0,MAXL-3),w.lamp];const st=place.start,up=place.update,D=window.WHEEL=new Driver(w);place.start=W=>{st?.(W);D.start(W)};place.update=(t,dt,W)=>{up?.(t,dt,W);D.step(dt,W)};return place}
 class Driver{
  constructor(w){this.w=w;this.mode='';this.v=this.om=0;this.log=[];this.free=true;this.at={};
   w.onEvent(e=>{if(!['cleat','stud','chain'].includes(e.name)){this.log.unshift(`${e.t.toFixed(2).padStart(5)}  ${e.clip.padEnd(7)}${e.name}`);this.log.length=Math.min(7,this.log.length);const p=document.getElementById('log');if(p)p.textContent=this.log.join('\n')}

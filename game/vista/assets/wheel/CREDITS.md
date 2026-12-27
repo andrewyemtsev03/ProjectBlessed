@@ -1,6 +1,6 @@
 # Credits: the Broken Wheel
 
-`wheel.glb` and `wheel.json` are written by `tools/vista/wheel/build.mjs`.
+`wheel.glb` and `wheel.json` are written by `tools/vista/wheel/build.mjs`, `small.glb` (the small wheels of the pack) by `tools/vista/wheel/small.mjs` out of the same parts: the same man, wood and rust, nothing new from outside.
 
 | What | Licence | Source |
 |---|---|---|
