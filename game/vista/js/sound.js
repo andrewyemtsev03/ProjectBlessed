@@ -27,14 +27,29 @@
 //   lanterns   [{pos, swing 0..1}]       only if there are any; creaks
 //   shelter    0..1, overrides the alcove muffling
 //
+// Other places. createSound({ ..., place: 'choir' }) gives the place its own sounds (snd/<place>/sounds.json), its own bed and its own
+// reverb; without `place` everything is the shrine, as ever. A place in the 3D game says it in its `hear`: { place: 'choir', room: {...} }.
+//   room, for 'choir', all optional, positions as above:
+//     center, radius   the middle of the water and where the wall stands. Default [0,0,0] and 11
+//     window           the broken window. Default [-6,8,-8]        shaft   where its snow meets the water. Default [-1,0,0]
+//     piers            [pos]  where water laps; default eight, evenly round the edge
+//     drips            [{pos, onto: 'water' | 'stone', height}]    where drops land and how far they fell; default anywhere
+//   In the choir state.wind is the storm outside, state.fires still are fires (a torch, a bowl) and state.candles (0..1, default 1) says
+//   how many of the candles burn. footstep() also takes surface 'water', walking or running (run: true, or a weight over 1.1).
+//
 // Methods:
 //   start()            call inside a click or key handler. Returns a promise that resolves when everything is loaded. Safe to repeat.
 //   update(dt, state)  safe to call before start()
 //   footstep({pos, surface, weight})   surface: 'snow' | 'deepsnow' | 'wetstone' | 'stone'; weight 0..1.5, default 1. Call when the foot lands
 //   drip(pos)  snowslide(pos)  crack(pos)  crow(pos, {wings:false})  wings(pos)
+//   drip(pos, {onto, height})      in the choir
+//   splash(kind, {pos, weight})    the hero in water: 'roll' 'slide' 'fall' 'rise' 'drag'
+//   detail(kind, pos)              'gutter' 'wax' 'drown' (a flame goes under) 'clump' (snow into water) 'grit' 'settle'; as with drip(), the first
+//                                  call takes that kind over from the module. 'drown' only ever happens when the game says so
 //   setVolume(v)  mute(bool)  dispose()
 //   debug()            levels in dB per bus, live values, how often each group has played. For the test page.
 //   ready, context     whether all sounds are loaded; the AudioContext
+//   echo               after start(): the way into this place's reverb. Anything may be connected to it (the fight's sounds, say)
 
 const clamp = (v, a = 0, b = 1) => v > a ? (v < b ? v : b) : a; // NaN becomes a
 const mix = (a, b, t) => a + (b - a) * t;
@@ -69,16 +84,43 @@ const KIND = {
   crow:          { bus: 'detail', lufs: -27, ref: 8,   far: 90, rate: .05, vary: 2,   wet: .4,  gap: 2 },
   wings:         { bus: 'detail', lufs: -31, ref: 4,   far: 40, rate: .06, vary: 2,   wet: .1,  gap: 1 },
   lantern_creak: { bus: 'detail', lufs: -33, ref: 2,   far: 14, rate: .08, vary: 3,   wet: .04, gap: 1.2 },
+  // the Sunken Crypt Choir
+  window_gust:   { bus: 'wind',   lufs: -35, ref: 9,   far: 60, rate: .07, vary: 2,   wet: 1.1 },
+  drip_water:    { bus: 'detail', lufs: -38, ref: 3,   far: 50, rate: .1,  vary: 3,   wet: .8,  gap: .05 },
+  drip_stone:    { bus: 'detail', lufs: -40, ref: 3,   far: 50, rate: .1,  vary: 3,   wet: .8,  gap: .05 },
+  candle_gutter: { bus: 'fire',   lufs: -41, ref: 2,   far: 26, rate: .12, vary: 3,   wet: .5,  gap: .3 },
+  wax_tick:      { bus: 'fire',   lufs: -47, ref: 2,   far: 20, rate: .15, vary: 4,   wet: .55, gap: .1 },
+  candle_drown:  { bus: 'fire',   lufs: -34, ref: 2.5, far: 40, rate: .08, vary: 2,   wet: .65,  gap: .05 },
+  snow_clump:    { bus: 'detail', lufs: -34, ref: 4,   far: 50, rate: .1,  vary: 2,   wet: .8,  gap: 1 },
+  stone_settle:  { bus: 'detail', lufs: -33, ref: 9,   far: 90, rate: .1,  vary: 2,   wet: 1.4,  gap: 4 },
+  stone_grit:    { bus: 'detail', lufs: -36, ref: 5,   far: 60, rate: .1,  vary: 3,   wet: 1.1,  gap: 2 },
+  step_water:    { bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .45 },
+  step_water_run:{ bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .45 },
+  roll_water:    { bus: 'feet',   lufs: -24, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .48 },
+  slide_water:   { bus: 'feet',   lufs: -25, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .45 },
+  fall_water:    { bus: 'feet',   lufs: -21, ref: 5,   far: 50, rate: .05, vary: 1,   wet: .6 },
+  rise_water:    { bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .45 },
+  drag_water:    { bus: 'feet',   lufs: -37, ref: 3,   far: 25, rate: .08, vary: 2,   wet: .4 },
 };
-const SURFACE = { snow: 'step_snow', deepsnow: 'step_deepsnow', wetstone: 'step_wetstone', stone: 'step_stone' };
+const SURFACE = { snow: 'step_snow', deepsnow: 'step_deepsnow', wetstone: 'step_wetstone', stone: 'step_stone', water: 'step_water' };
+const SPLASH = { roll: 'roll_water', slide: 'slide_water', fall: 'fall_water', rise: 'rise_water', drag: 'drag_water' };
+const DETAIL = { gutter: 'candle_gutter', wax: 'wax_tick', drown: 'candle_drown', clump: 'snow_clump', grit: 'stone_grit', settle: 'stone_settle' };
+// Places that are not the shrine: which folder, which of the shrine's sounds they also use, and how much of those goes into their reverb.
+const PLACES = {
+  choir: { dir: 'choir/', keep: ['fire', 'fire_roar', 'fire_pop', 'step_stone', 'step_wetstone'], wet: { step_stone: .45, step_wetstone: .45, fire_pop: .45 }, fire: .25 },
+};
 const MAX_VOICES = 30, FIRE_SLOTS = 4;
 const LIFT = 4.5; // dB on everything: the one number to turn if the whole scene should be louder or quieter
 
-export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, alcove } = {}) {
+export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, alcove, place: where = 'shrine', room } = {}) {
   if (!base.endsWith('/')) base += '/';
   const root = new URL(base, document.baseURI).href;
   const bridgeAt = point(bridge?.pos) || { x: 0, y: 0, z: 0 }, bridgeR = bridge?.radius ?? 4;
   const alcoveAt = point(alcove?.pos), alcoveR = alcove?.radius ?? 3.5;
+
+  const inside = PLACES[where] || null;    // null: the shrine
+  if (!inside && where !== 'shrine') console.warn('[sound] no such place:', where);
+  const pit = inside && chamber(room || {});
 
   let ctx = null, starting = null, ready = false, dead = false, muted = false;
   let master, limiter, busses, echo, taps;
@@ -93,10 +135,12 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   const wait = { drip: rnd(1, 4), snowslide: rnd(18, 45), crack: rnd(12, 40), crow: rnd(15, 50) };
 
   // Fetching needs no click, so it begins at once; decoding waits for start().
-  const files = fetch(root + 'sounds.json').then(r => {
+  const list = dir => fetch(root + dir + 'sounds.json').then(r => {
     if (!r.ok) throw new Error('sounds.json ' + r.status);
     return r.json();
-  }).then(list => Promise.all(list.map(async s => {
+  });
+  const wanted = !inside ? list('') : Promise.all([list(''), list(inside.dir)]).then(([a, b]) => [...a.filter(s => inside.keep.includes(s.group)), ...b.map(s => ({ ...s, file: inside.dir + s.file }))]);
+  const files = wanted.then(list => Promise.all(list.map(async s => {
     try {
       const r = await fetch(root + s.file);
       if (!r.ok) throw new Error(r.status);
@@ -122,6 +166,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       const a = taps[b] = ctx.createAnalyser(); a.fftSize = 8192; busses[b].connect(a);
     }
     const out = taps.out = ctx.createAnalyser(); out.fftSize = 8192; trim.connect(out);
+
+    if (inside) { echo = ctx.createConvolver(); echo.normalize = false; echo.connect(busses.echo); return; } // its room comes with the recordings, see start()
 
     // The gorge: a few late slaps off the far wall and a dark tail. Made of noise, so it has no note of its own.
     const n = Math.floor(ctx.sampleRate * 3.2), ir = ctx.createBuffer(2, n, ctx.sampleRate);
@@ -185,7 +231,9 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     if (sweep) { p.pan.setValueAtTime(clamp(side - sweep, -1, 1), now); p.pan.linearRampToValueAtTime(clamp(side + sweep, -1, 1), now + secs); }
     src.connect(lp).connect(g).connect(p).connect(into || busses[k.bus]);
     let send = null;
-    if (k.wet) { send = gainNode(k.wet); g.connect(send); send.connect(echo); }
+    const wet = inside ? inside.wet[name] ?? k.wet : k.wet;
+    // Between walls the echo of a far sound is as loud as that of a near one, so there the send makes up for most of the distance.
+    if (wet) { send = gainNode(inside ? wet * Math.min(8, Math.pow(at.gain, -.65)) : wet); g.connect(send); send.connect(echo); }
     voices.add(src);
     src.onended = () => { voices.delete(src); for (const x of [src, lp, g, p, send]) x?.disconnect(); };
     src.start(now + delay);
@@ -194,12 +242,13 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
 
   // ---- things that sound all the time ------------------------------------------------------------------------------
 
-  function loop(name, bus, rate = 1) {
+  function loop(name, bus, rate = 1, wet = 0) {
     const l = loops[name]; if (!l) return null;
     const src = ctx.createBufferSource(); src.buffer = l.buffer; src.loop = true; src.loopStart = l.start; src.loopEnd = l.end; src.playbackRate.value = rate;
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = .3; lp.frequency.value = 8000;
     const g = gainNode(0), p = ctx.createStereoPanner();
     src.connect(lp).connect(g).connect(p).connect(busses[bus]);
+    if (wet) g.connect(gainNode(wet, echo));
     src.start(0, l.start + Math.random() * (l.end - l.start));   // never the same opening twice
     return {
       set(level, cut, pan, tau = .25) { glide(g.gain, level * l.trim, tau); glide(lp.frequency, clamp(cut, 60, ctx.sampleRate * .45), tau); glide(p.pan, clamp(pan, -1, 1), tau); },
@@ -208,6 +257,10 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   }
 
   function begin() {
+    if (inside) {
+      for (const [k, name, bus, wet] of [['air', 'room_air', 'wind', 0], ['storm', 'room_storm', 'wind', .45], ['lap', 'water_lap', 'detail', .5], ['trickle', 'water_trickle', 'detail', .75], ['flames', 'candle_bed', 'fire', .4], ['sift', 'snow_sift', 'detail', .45]]) layer[k] = loop(name, bus, 1, wet);
+      ready = true; setMaster(1.2); return;
+    }
     layer.wind = loop('wind_base', 'wind');
     layer.spray = loop('wind_spindrift', 'wind');
     layer.gorge = loop('wind_crevasse', 'wind');
@@ -239,7 +292,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     return starting = files.then(list => Promise.all(list.filter(Boolean).map(async s => {
       try {
         const buffer = await ctx.decodeAudioData(s.bytes); s.bytes = null;
-        if (s.loop) loops[s.group] = { buffer, start: s.loop[0], end: s.loop[1], trim: dB(-s.lufs) };
+        if (s.ir) { echo.buffer = buffer; busses.echo.gain.value = s.ir; } // s.ir brings the room to unit gain between 250 and 4000 Hz, so `wet` is the true share of echo
+        else if (s.loop) loops[s.group] = { buffer, start: s.loop[0], end: s.loop[1], trim: dB(-s.lufs) };
         else (groups[s.group] ||= []).push({ buffer, name: s.file, lufs: s.lufs });
       } catch (e) { if (!dead) console.warn('[sound] cannot decode', s.file, e.message); }
     }))).then(() => { if (!dead) begin(); });
@@ -283,6 +337,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     live.crevasse = 1 - smooth((Math.hypot(bridgeAt.x - ear.x, bridgeAt.z - ear.z) - bridgeR) / 14);
 
     sinceGust += dt;
+    if (inside) return choir(dt, state, gust, across, fires);
     if (gust < .18) armed = true;
     if (gust > .28 && (armed || (gust > .5 && sinceGust > 4.5))) {
       armed = false; sinceGust = 0;
@@ -291,12 +346,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
 
     if ((tick -= dt) <= 0) { tick = .05; mixLayers(across, fires); }
 
-    // Fire: small pops all the time, a flare when the wind gets into it.
-    for (const f of fires) {
-      if (!f.pos || f.heat < .05) continue;
-      if (chance(.55 * f.heat * (1 + 2.5 * live.gust), dt)) play('fire_pop', { pos: f.pos, level: rnd(.5, 1) * mix(.6, 1, f.heat) });
-      if (gust > .35 && chance(.5 * gust * f.heat, dt)) play('fire_flare', { pos: f.pos, level: mix(.45, 1, gust) * mix(.5, 1, f.heat) });
-    }
+    burn(dt, fires, gust);
 
     // Iron, cloth. How often follows how much of it moves around you, how loud follows how much that one moves.
     const busy = 1 + live.gust;
@@ -316,6 +366,15 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     if (auto) details(dt, fires);
   }
 
+  // Fire: small pops all the time, a flare when the wind gets into it.
+  function burn(dt, fires, gust) {
+    for (const f of fires) {
+      if (!f.pos || f.heat < .05) continue;
+      if (chance(.55 * f.heat * (1 + 2.5 * live.gust), dt)) play('fire_pop', { pos: f.pos, level: rnd(.5, 1) * mix(.6, 1, f.heat) });
+      if (gust > .35 && chance(.5 * gust * f.heat, dt)) play('fire_flare', { pos: f.pos, level: mix(.45, 1, gust) * mix(.5, 1, f.heat) });
+    }
+  }
+
   // The numbers inside dB() are loudness in LUFS: what that layer alone would measure.
   function mixLayers(across, fires) {
     const s = live.strength, g = live.gust, lee = live.shelter;
@@ -326,11 +385,16 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     glide(layer.gusts.gain, g * mix(1, .5, lee), .12);
     glide(layer.gustCut.frequency, mix(14000, 2200, lee), .25);
 
+    mixFires(fires);
+  }
+
+  function mixFires(fires) {
+    const g = live.gust;
     live.fire = 0;
     for (let i = 0; i < Math.min(FIRE_SLOTS, fires.length); i++) {
       const f = fires[i], at = f.pos && place(f.pos, 1.6, 30);
       const on = at && f.heat > .02 ? Math.pow(f.heat, .7) * at.gain : 0;
-      if (on && !fireSlots[i]) fireSlots[i] = { crackle: loop('fire', 'fire', 1 + rnd(-.03, .03)), roar: loop('fire_roar', 'fire', 1 + rnd(-.04, .04)) };
+      if (on && !fireSlots[i]) fireSlots[i] = { crackle: loop('fire', 'fire', 1 + rnd(-.03, .03), inside?.fire), roar: loop('fire_roar', 'fire', 1 + rnd(-.04, .04), inside?.fire) };
       const slot = fireSlots[i]; if (!slot) continue;
       live.fire = Math.max(live.fire, on);
       // Close by it is bright and crackling; far off only the low part is left.
@@ -360,15 +424,72 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     if (wings) play('wings', { pos, delay: rnd(1.4, 2.6) });
   }
 
+  // ---- the Sunken Crypt Choir --------------------------------------------------------------------------------------
+
+  function chamber(o) {
+    const c = point(o.center) || { x: 0, y: 0, z: 0 }, radius = o.radius ?? 11, at = (x, y, z) => ({ x: c.x + x, y: c.y + y, z: c.z + z });
+    const piers = (o.piers || []).map(point).filter(Boolean);
+    if (!piers.length) for (let i = 0; i < 8; i++) piers.push(at(Math.sin(i * Math.PI / 4 + .2) * radius, 0, Math.cos(i * Math.PI / 4 + .2) * radius));
+    const drips = (o.drips || []).map(d => ({ pos: point(d?.pos), onto: d?.onto, height: d?.height })).filter(d => d.pos);
+    return { c, radius, piers, drips, window: point(o.window) || at(-6, 8, -8), shaft: point(o.shaft) || at(-1, 0, 0), since: 0, wait: { drip: .5, gutter: 2, wax: 1, clump: rnd(8, 20), grit: rnd(15, 40), settle: rnd(20, 60) } };
+  }
+
+  function choir(dt, state, gust, across, fires) {
+    const candles = clamp(state.candles ?? 1), s = live.strength, g = live.gust;
+    if (gust < .3) armed = true;
+    if (gust > .45 && armed && pit.since <= 0) { armed = false; pit.since = rnd(7, 16); play('window_gust', { pos: pit.window, level: mix(.5, 1, gust) }); } // only now and then does one find the window
+    pit.since -= dt;
+
+    if ((tick -= dt) <= 0) {
+      tick = .05;
+      const dx = ear.x - pit.c.x, dz = ear.z - pit.c.z, off = Math.hypot(dx, dz), edge = clamp(1 - (pit.radius - off) / pit.radius), wall = clamp((dx * right.x + dz * right.z) / pit.radius, -1, 1);
+      const pier = Math.max(...pit.piers.map(p => 1.5 / Math.max(1.5, Math.hypot(p.x - ear.x, p.z - ear.z)))), shaft = place(pit.shaft, 2.5, 30), hole = place(pit.window, 10, 80);
+      layer.air?.set(dB(-38), 9000, 0, .5);
+      layer.storm?.set(dB(mix(-44, -36, s) + 4 * g) * mix(.7, 1, hole.gain), mix(300, 900, g), hole.pan * .4, .6);
+      layer.lap?.set(dB(mix(-46, -37, pier)), mix(2600, 8000, pier), wall * .35, .4);
+      layer.trickle?.set(dB(mix(-51, -41, edge * edge)), mix(2500, 9000, edge), wall * .5, .4);
+      layer.flames?.set(dB(mix(-46, -39, edge) + 3 * g) * Math.sqrt(candles), mix(4000, 9000, edge), wall * .25, .3);
+      layer.sift?.set(dB(mix(-46, -41, s)) * shaft.gain, Math.min(9000, shaft.cut), shaft.pan, .4);
+      live.edge = edge; mixFires(fires);
+    }
+    burn(dt, fires, 0);
+
+    if (!auto) return;
+    const w = pit.wait, again = (least, mean) => least - Math.log(1 - Math.random()) * mean, from = l => l[Math.floor(Math.random() * l.length)];
+    const wet = far => { const a = rnd(0, Math.PI * 2), d = Math.sqrt(Math.random()) * far; return { x: pit.c.x + Math.sin(a) * d, y: pit.c.y, z: pit.c.z + Math.cos(a) * d }; };
+    const ledge = () => { const p = from(pit.piers); return { x: p.x + rnd(-1.5, 1.5), y: p.y + rnd(.4, 2.2), z: p.z + rnd(-1.5, 1.5) }; };
+    if (!owned.drip && (w.drip -= dt) <= 0) { w.drip = again(.08, .75); const d = pit.drips.length ? from(pit.drips) : { pos: wet(pit.radius), onto: Math.random() < .78 ? 'water' : 'stone', height: rnd(4, 11) }; drop(d.pos, d); }
+    if (candles > .05) {
+      if (!owned.gutter && (w.gutter -= dt * (1 + 3 * g)) <= 0) { w.gutter = again(.6, 4) / Math.sqrt(candles); play('candle_gutter', { pos: ledge(), level: rnd(.4, 1) }); }
+      if (!owned.wax && (w.wax -= dt) <= 0) { w.wax = again(.3, 2.2) / Math.sqrt(candles); play('wax_tick', { pos: ledge() }); }
+    }
+    if (!owned.clump && (w.clump -= dt * (1 + 2 * g)) <= 0) { w.clump = again(14, 30); play('snow_clump', { pos: { x: pit.shaft.x + rnd(-2, 2), y: pit.shaft.y, z: pit.shaft.z + rnd(-2, 2) }, level: rnd(.4, 1) }); }
+    if (!owned.grit && (w.grit -= dt) <= 0) { w.grit = again(20, 40); play('stone_grit', { pos: wet(pit.radius * 1.2), level: rnd(.4, 1) }); }
+    if (!owned.settle && (w.settle -= dt) <= 0) { w.settle = again(35, 60); play('stone_settle', { pos: { ...wet(pit.radius), y: pit.c.y + 10 } }); }
+  }
+
+  // The further a drop falls, the heavier it lands.
+  function drop(pos, { onto = 'water', height = 7 } = {}) {
+    const h = clamp((Number.isFinite(height) ? height : 7) / 12);
+    return play(onto === 'stone' ? 'drip_stone' : 'drip_water', { pos, level: mix(.5, 1.15, h), rate: mix(1.18, .86, h) });
+  }
+
   // ---- what the game can call --------------------------------------------------------------------------------------
 
   return {
     start, update,
-    footstep({ pos, surface = 'snow', weight = 1 } = {}) {
+    footstep({ pos, surface = 'snow', weight = 1, run } = {}) {
       foot = -foot;
+      if (surface === 'water') {
+        const fast = run ?? weight > 1.1;
+        if (Math.random() < .35) play('drag_water', { pos: point(pos), delay: rnd(.1, .22), level: rnd(.5, 1) }); // the hem of his coat
+        return play(fast ? 'step_water_run' : 'step_water', { pos: point(pos), level: clamp(run === undefined && fast ? weight / 1.25 : weight, 0, 1.5), pan: .05 * foot });
+      }
       return play(SURFACE[surface] || 'step_snow', { pos: point(pos), level: clamp(weight, 0, 1.5), pan: .05 * foot });
     },
-    drip(pos) { owned.drip = true; return play('drip', { pos: point(pos) }); },
+    splash(kind, { pos, weight = 1 } = {}) { return SPLASH[kind] ? play(SPLASH[kind], { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null; },
+    detail(kind, pos) { if (!DETAIL[kind]) return null; owned[kind] = true; return play(DETAIL[kind], { pos: point(pos) }); },
+    drip(pos, how) { owned.drip = true; if (inside) return drop(point(pos), how); return play('drip', { pos: point(pos) }); },
     snowslide(pos) { owned.snowslide = true; return play('snowslide', { pos: point(pos) }); },
     crack(pos) { owned.crack = true; return play('crack', { pos: point(pos) }); },
     crow(pos, { wings = false } = {}) { owned.crow = true; crowAt(point(pos), wings); },
@@ -392,5 +513,6 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     },
     get ready() { return ready; },
     get context() { return ctx; },
+    get echo() { return echo || null; },
   };
 }
