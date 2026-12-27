@@ -23,7 +23,7 @@ def hp(x, f, o=2): return signal.sosfiltfilt(signal.butter(o, f, 'hp', fs=SR, ou
 def lp(x, f, o=2): return signal.sosfiltfilt(signal.butter(o, f, 'lp', fs=SR, output='sos'), x, axis=0)
 def speed(x, r): n = int(len(x)/r); return np.interp(np.arange(n)*r, np.arange(len(x)), lp(x, min(23000, 23000/r)) if r > 1 else x)
 def fade(x, a=.004, b=.04):
-    x = x.copy(); n, m = max(2, int(a*SR)), max(2, int(b*SR)); s = (slice(None),)+(None,)*(x.ndim-1)
+    x = x.copy(); n, m = min(len(x), max(2, int(a*SR))), min(len(x), max(2, int(b*SR))); s = (slice(None),)+(None,)*(x.ndim-1)
     x[:n] *= (np.sin(np.linspace(0, np.pi/2, n))**2)[s]; x[-m:] *= (np.cos(np.linspace(0, np.pi/2, m))**2)[s]; return x
 def add(*parts):
     """(sound, start seconds, dB) laid over each other"""
