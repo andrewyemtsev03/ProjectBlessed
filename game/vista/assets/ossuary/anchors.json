@@ -81,11 +81,30 @@
     "face": 13.62,
     "recess": {"w": 3.44, "spring": 3.3, "apex": 5.35, "base": 1.28},
     "shelves": [2.04, 2.78, 3.52],
-    "height": 5.95
+    "height": 5.95,
+    "shrine_recess": {"spring": 2.6, "apex": 5.62}
   },
+  "corbels": [
+    {"bearing": -30, "position": [-6.21, 3.3, -10.756]},
+    {"bearing": -10, "position": [-2.157, 3.75, -12.231]},
+    {"bearing": 10, "position": [2.157, 3.95, -12.231]},
+    {"bearing": 30, "position": [6.21, 3.2, -10.756]},
+    {"bearing": 50, "position": [9.514, 3.6, -7.983]},
+    {"bearing": -50, "position": [-9.514, 3.85, -7.983]},
+    {"bearing": -70, "position": [-11.671, 3.1, -4.248]},
+    {"bearing": 70, "position": [11.671, 3.3, -4.248]},
+    {"bearing": 90, "position": [12.42, 3.75, -0.0]},
+    {"bearing": -90, "position": [-12.42, 3.6, -0.0]},
+    {"bearing": 110, "position": [11.671, 2.8, 4.248]},
+    {"bearing": -110, "position": [-11.671, 2.9, 4.248]},
+    {"bearing": -30, "position": [-6.21, 4.7, -10.756]},
+    {"bearing": 30, "position": [6.21, 4.55, -10.756]},
+    {"bearing": 70, "position": [11.671, 4.75, -4.248]},
+    {"bearing": -70, "position": [-11.671, 4.45, -4.248]}
+  ],
   "blockers": [
     {"id":"reliquary_shattered","circle":[0,0,1.32],"height":2.27,"note":"only while the centre piece stands"},
-    {"id":"pedestal_block_0","circle":[0,-12.22,0.816],"height":1.26},
+    {"id":"pedestal_block_0","circle":[0,-12.22,0.684],"height":1.26},
     {"id":"pedestal_octagon_-30","circle":[-6.06,-10.496,0.264],"height":1.155},
     {"id":"pedestal_octagon_30","circle":[6.151,-10.443,0.264],"height":1.155},
     {"id":"pedestal_tall_-11","circle":[-2.222,-11.874,0.313],"height":1.122},

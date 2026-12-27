@@ -17,6 +17,8 @@ PH=lambda q:TALL.get(q,PIER['h'])
 ARCH={-80:(.35,.7),-60:(1,.45),-40:(1,1),-20:(1,1),0:(1,1),20:(1,1),40:(1,.55),60:(.62,1),80:(.8,.3)}
 BAYS=list(range(-120,121,20))     # one between every two piers
 OPEN=dict(w=3.44,spring=3.30,apex=5.35,base=LEDGE['y'])   # the pointed recess of a bay, full of bones
+SHRINE=dict(spring=2.60,apex=5.62)                 # the bay in the middle is higher: the great window stands in it
+CORBEL=[(-30,3.30),(-10,3.75),(10,3.95),(30,3.20),(50,3.60),(-50,3.85),(-70,3.10),(70,3.30),(90,3.75),(-90,3.60),(110,2.80),(-110,2.90),(-30,4.70),(30,4.55),(70,4.75),(-70,4.45)]     # carved brackets on the piers that carry a jar: bearing, top
 SHELF=[2.04,2.78,3.52]            # tops of the thin stone shelves in it
 PARA=dict(y=.98,front=12.80,back=13.50)           # the low wall on the camera side
 GATE=dict(az=180.,w=2.5,r=14.95,steps=5,rise=.17,tread=.36,r0=12.95,spring=1.20,apex=2.55)
@@ -47,7 +49,8 @@ def anchors(blockers=()):
       arch=dict(position=P(g['az'],g['r'],round(GTOP,3)),width=g['w'],spring=g['spring'],apex=g['apex'],note='heights above the step it stands on'),
       camera=CAMERA,ledges=ledges(),
       piers=[dict(id=f'pier_{p}',bearing=p,position=P(p,PIER['r']),radius=round(PIER['w']/2,2),height=STUMP.get(p,PH(p))) for p in PIERS],
-      wall=dict(low_front=FR,ledge=LEDGE,face=WR,recess=OPEN,shelves=SHELF,height=5.95),
+      wall=dict(low_front=FR,ledge=LEDGE,face=WR,recess=OPEN,shelves=SHELF,height=5.95,shrine_recess=SHRINE),
+      corbels=[dict(bearing=q,position=P(q,12.42,y)) for q,y in CORBEL],
       blockers=list(blockers))
 def write(A):
     def dump(o,ind=0):

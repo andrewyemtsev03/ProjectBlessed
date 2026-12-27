@@ -144,9 +144,9 @@ ST=(.335,.317,.288)
 def stone(name,mk,**k):
     q=Piece('stone',name);mk(q,0);q2=None
     done(q,(),k.pop('low',None),**k)
-for nm,m,s in (('pedestal_tall','ped_tall',1.22),('pedestal_octagon','ped_octagon',1.05),('pedestal_block','ped_block',1.05)):
+for nm,m,s in (('pedestal_tall','ped_tall',1.22),('pedestal_octagon','ped_octagon',1.05),('pedestal_block','ped_shrine',np.array((1.18,1.05,1.02)))):
     sz=np.array(model(m,0)[5])*s
-    for lv,sf in ((0,''),(1,'_low')):q=Piece('stone',nm+sf);q.lay('stone',model(m,lv),(0,0,0),0,s,ST);done(q,(),nm+'_low' if not lv else None,**(dict(kind='pedestal',top=round(s*.998,3),blocks=dict(radius=round(float(max(sz[0],sz[2]))/2,2))) if not lv else {}))
+    for lv,sf in ((0,''),(1,'_low')):q=Piece('stone',nm+sf);q.lay('stone',model(m,lv),(0,0,0),0,s,ST);done(q,(),nm+'_low' if not lv else None,**(dict(kind='pedestal',top=round(float(np.ravel(s)[len(np.ravel(s))//2])*.998,3),blocks=dict(radius=round(float(max(sz[0],sz[2]))/2,2))) if not lv else {}))
 def blk(q,part,size,at,rot=I3,rng=None,n=9,brk=.35):v,F,t=block(rng,size,n,brk,.022,.006);loose(q.p,q.name+'_'+part,rng,v,F,t,at,rot,B.STONE)
 rg=np.random.default_rng(9)
 for nm,sz in (('riser_low',(.80,.20,.56)),('riser_mid',(.62,.38,.54)),('riser_high',(.56,.62,.52))):
@@ -171,7 +171,7 @@ def heap_(name,n,rad_,h,sk,seed,lv):
     rg=np.random.default_rng(seed);q=Piece('bones',name);LB=['femur','tibia','humerus'];SK=['skull_a','skull_b','skull_c']
     for i in range(n):
         a=rg.uniform(0,TAU);r=rad_*math.sqrt(rg.random())*(.5+.5*rg.random());y=h*max(0,1-(r/rad_)**1.3)*rg.uniform(.55,1);c=np.array([r*math.sin(a),y,r*math.cos(a)]);t=np.array(BT)*(1+rg.normal(0,.10))
-        if rg.random()<sk:q.lay('bone',model(SK[rg.integers(3)],lv),c,0,1.2*rg.uniform(.92,1.06),t,euler(rg.normal(-.15,.4),rg.uniform(0,TAU),rg.normal(0,.45)))
+        if rg.random()<sk:q.lay('bone',model(SK[rg.integers(3)]+('_lo' if lv==2 else ''),lv),c,0,1.2*rg.uniform(.92,1.06),t,euler(rg.normal(-.15,.4),rg.uniform(0,TAU),rg.normal(0,.45)))
         else:m=model(LB[rg.integers(3)],lv);R_=euler(0,rg.uniform(0,TAU),0)@euler(0,0,P2/2+rg.normal(0,.16));q.lay('bone',m,c+[0,.042,0]-R_@np.array([0,m[5][1]*.56,0]),0,1.12,t,R_@euler(0,rg.uniform(0,TAU),0))
     done(q,(),name+'_low' if lv==1 else None,kind='bones',blocks=dict(radius=round(rad_*.7,2)) if h>.25 else None)
 heap('heap_skulls',16,.42,.34,.85,3);heap('heap_bones',26,.62,.22,.22,4);heap('heap_wide',44,1.05,.30,.35,5)

@@ -4,7 +4,7 @@ import os,sys,time,json
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[HERE+'/../choir'];sys.path.insert(0,HERE)
 import stonelib as SL,layout as LY
 from stonelib import *
-from layout import PH,TALL,ARCH,R,RINGS,FR,LEDGE,WR,PIERS,PIER,STUMP,BAYS,OPEN,SHELF,PARA,GATE,GTOP,BAY,HB,HY
+from layout import PH,TALL,ARCH,SHRINE,CORBEL,R,RINGS,FR,LEDGE,WR,PIERS,PIER,STUMP,BAYS,OPEN,SHELF,PARA,GATE,GTOP,BAY,HB,HY
 W=os.environ['W'];rad=math.radians
 SCALE.update(ashlar=2.6,flag=2.2,broken=2.2,earth=2.6,bark=1.0)
 TB=(1.0,.95,.84)
@@ -23,6 +23,7 @@ def sheet(p,obj,mat,Pf,u,v,C,up=None,sc=None,um=1):             # a plain skin o
     t=P[F];N=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);s=(N*((np.array([0,99.,0]) if up is None else np.asarray(up,float))-t[:,0])).sum()
     p.add(obj,mat,P,F if s>0 else F[:,::-1],A*[um,1]/(sc or SCALE[mat]),C,0)
 def hw(y,w=OPEN['w'],sp=OPEN['spring'],ap=OPEN['apex']):r=((w/2)**2+(ap-sp)**2)/w;return np.where(y<=sp,w/2,np.maximum(w/2-r+np.sqrt(np.maximum(r*r-(y-sp)**2,0)),0))
+OP=lambda b:(OPEN['w'],SHRINE['spring'],SHRINE['apex']) if b==0 else (OPEN['w'],OPEN['spring'],OPEN['apex'])      # width, springing, point of the recess of a bay
 # ==================================================================================== finished models laid into the building
 _M={}
 def model(n,lv):
@@ -32,6 +33,12 @@ def model(n,lv):
         _M[n,lv]=(*q,np.frombuffer(B,np.uint32,L['nf']*3,a).reshape(-1,3).astype(np.int64),J['atlas'],J['size'])
     return _M[n,lv]
 def lay(p,obj,m,at,rot,s,tone=(1,1,1),kind=20):P,N,U,F,a,_=m;s=np.broadcast_to(np.asarray(s,float),3);n=N/s;n/=np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-9);p.add(obj,a,P*s@rot.T+np.asarray(at),F,U,tone,kind,n@rot.T)
+def bent(p,obj,m,b,R0,fx,fy,sz,z0=0.,tone=(1,1,1),kind=21,flip=False):      # a flat piece bent round the wall: fx, fy = (places on the model, places in metres), sz: how much of its depth stays; its back at radius R0-z0
+    P,N,U,F,a,_=m
+    if flip:P=P*[-1,1,1];N=N*[-1,1,1];F=F[:,::-1]
+    x=np.sign(P[:,0])*np.interp(np.abs(P[:,0]),*fx);y=np.interp(P[:,1],*fy);d=(P[:,2]-P[:,2].min())*sz+z0;e=1e-4
+    gx=(np.interp(np.abs(P[:,0])+e,*fx)-np.interp(np.abs(P[:,0])-e,*fx))/(2*e);gy=(np.interp(P[:,1]+e,*fy)-np.interp(P[:,1]-e,*fy))/(2*e);n=N/np.c_[np.maximum(gx,1),np.maximum(gy,1),0*gx+sz];n/=np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-9)
+    t=rad(b)+x/R0;c,s=np.cos(t),np.sin(t);r=R0-d;p.add(obj,a,np.c_[s*r,y,-c*r],F,U,tone,kind,np.c_[c*n[:,0]-s*n[:,2],n[:,1],s*n[:,0]+c*n[:,2]])
 def clip(m,y0,y1):              # the part of a model between two heights, cut clean
     P,N,U,F,a,z=m;X=np.c_[P,N,U]
     for y,sg in ((y0,1),(y1,-1)):
@@ -100,12 +107,13 @@ def wall(p):
         bk=lambda r:(lambda u,v:np.c_[r*np.sin(u),v,-r*np.cos(u)]);sheet(p,'wall_backing','earth',bk(13.52),np.radians(np.linspace(b-d,b+d,9)),np.array([-.05,.6,1.2]),np.array(DARK)*.6,(0,.6,0),um=13.5)
         run(p,O,[(14.42,1.28),(12.68,1.28),(12.615,1.265),(12.60,1.235),(12.60,1.19),(12.64,1.165),(12.70,1.15),(12.76,1.13),(13.0,1.13)],b-d-.1,b+d+.1,rng,1.0,**{**K,'h':.07,'rough':.008,'edge':.022,'depth':.05,'chips':4})
         # the wall above with its pointed recess
-        cu=rad(b)*WR;uh=rad(10)*WR;op=Polygon(pointed(OPEN['w'],OPEN['spring'],OPEN['apex'],1.0,16)+[cu,0]);ht=lambda u,v:v<HT(math.degrees(u/WR))
-        for g in courses(rng,cu-uh,cu+uh,1.26,7.0,.40,.72,keep=ht,cut=op.buffer(.17,join_style=2)):cap(p,O,'ashlar',g,cyl(WR),rng,**{**K,'depth':.30 if g.bounds[3]>HT(math.degrees(g.centroid.x/WR))-.5 else .07,'lift':rng.normal(0,.008)})
-        top=float(HT(b));path=pointed(OPEN['w'],OPEN['spring'],OPEN['apex'],1.27,18)
+        cu=rad(b)*WR;uh=rad(10)*WR;op=Polygon(pointed(*OP(b),1.0,16)+[cu,0]);ht=lambda u,v:v<HT(math.degrees(u/WR))
+        for g in courses(rng,cu-uh,cu+uh,1.26,7.0,.40,.72,keep=ht,cut=op.buffer(.17 if b else .05,join_style=2)):cap(p,O,'ashlar',g,cyl(WR),rng,**{**K,'depth':.30 if g.bounds[3]>HT(math.degrees(g.centroid.x/WR))-.5 else .07,'lift':rng.normal(0,.008)})
+        top=float(HT(b));path=pointed(*OP(b),1.27,18)
         if torn:path=path[[y<top for y in path[:,1]]] if False else path
         S=cyl(WR);s=strip(S,path+[cu,0],smooth_prof([(-.05,-.05),(-.05,.03),(-.035,.10),(.015,.10),(.05,.03),(.09,.03),(.13,.085),(.19,.05),(.19,-.02)],2));e=split(0,s.L,.42,rng,.12)
-        for i in range(len(e)-1):
+        if b and not torn:bent(p,'wall_arches',model('bay_arch',1),b,WR+.03,([0,.25,.34],[0,1.68,2.02]),([0,.43,.84,1],[1.27,3.15,5.35,6.13]),2.2,tone=np.array((.43,.406,.368))*(1+rng.normal(0,.05)),flip=b%40==0)
+        for i in range(len(e)-1 if torn else 0):      # where the wall is torn down only the plain old moulding is left
             m=s(np.array([[(e[i]+e[i+1])/2,s.W/2]]))[0][0];az=math.degrees(math.atan2(m[0],-m[2]))
             if m[1]<HT(az)-.1:cap(p,O,'ashlar',box(e[i],0,e[i+1],s.W),s,rng,**{**K,'h':.045,'edge':.012,'rough':.004,'depth':.06})
         o=line_offset(path,-.0);sl=np.r_[0,np.cumsum(np.hypot(*np.diff(o,axis=0).T))]     # the reveal
@@ -127,20 +135,14 @@ def wall(p):
             run(p,O,[(14.34,y),(13.70,y),(13.665,y-.015),(13.66,y-.05),(13.68,y-.085),(14.2,y-.085)],b-hd,cut,rng,1.15,**{**K,'h':.07,'edge':.012,'depth':.03})
     # mortar behind the stones, so that no joint looks into nothing
     for b in BAYS:
-        cu=rad(b)*WR;uh=rad(10)*WR+.02;top=lambda u:max(1.4,float(HT(math.degrees(u/WR)))-.10);e=np.linspace(cu-uh,cu+uh,25);g=Polygon([(cu+uh,1.1),(cu-uh,1.1),*[(u,top(u)) for u in e]]).buffer(0).difference(Polygon(pointed(OPEN['w'],OPEN['spring'],OPEN['apex'],1.0,16)+[cu,0]).buffer(.03))
+        cu=rad(b)*WR;uh=rad(10)*WR+.02;top=lambda u:max(1.4,float(HT(math.degrees(u/WR)))-.10);e=np.linspace(cu-uh,cu+uh,25);g=Polygon([(cu+uh,1.1),(cu-uh,1.1),*[(u,top(u)) for u in e]]).buffer(0).difference(Polygon(pointed(*OP(b),1.0,16)+[cu,0]).buffer(.03))
         for q_ in polys(g):
             rr=[ringpts(r,.35) for r in (q_.exterior,*q_.interiors)];x0,y0,x1,y1=q_.bounds;gx,gy=np.meshgrid(np.arange(x0,x1,.5),np.arange(y0,y1,.5));G=np.c_[gx.ravel(),gy.ravel()];A=np.concatenate(rr+[G[shapely.contains_xy(q_.buffer(-.2),*G.T)]]);T=Delaunay(A).simplices;T=T[shapely.contains_xy(q_,*A[T].mean(1).T)];X,Nn=cyl(WR+.055)(A);t=X[T];n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);f=(n*Nn[T[:,0]]).sum(1)<0;T[f]=T[f][:,::-1];p.add('wall_backing','earth',X,T,A/SCALE['earth'],np.array(DARK)*.9,0)
     for a0,a1,y,r0,r1 in ((-134,134,1.215,12.80,14.42),(-134,134,.205,12.70,13.60),(-134,134,-.055,12.80,14.45)):sheet(p,'wall_backing','earth',lambda u,v,y=y:np.c_[v*np.sin(u),0*u+y,-v*np.cos(u)],np.radians(np.linspace(a0,a1,135)),np.linspace(r0,r1,3),np.array(DARK)*.6,um=13.5)
     for q in PIERS:
         for g in courses(rng,rad(q-(5 if q==-130 else 3))*13.28,rad(q+(5 if q==130 else 3))*13.28,-.05,1.30,.42,.7):cap(p,'wall_'+('left' if q<-50 else 'right' if q>50 else 'far'),'ashlar',g,cyl(13.28),rng,**K)
-    # the shrine: free tracery in front of the skulls
-    B=[(-.075,-.10),(-.075,.05),(-.03,.12),(.03,.12),(.075,.05),(.075,-.10)];S=cyl(WR+.10);KK=dict(h=.05,edge=.010,rough=.0035,depth=.05,chips=1.5,tone=np.array(STONE)*1.06)
-    hw2=OPEN['w']/4;L=[np.array([[0,1.27],[0,2.2],[0,3.32]]),pointed(OPEN['w']/2-.06,3.10,4.02,3.05,9)+[-hw2+.03,0],pointed(OPEN['w']/2-.06,3.10,4.02,3.05,9)+[hw2-.03,0]]
-    t=np.linspace(0,TAU,25);L+=[np.c_[np.sin(t)*.42,4.42+np.cos(t)*.42]]+[np.c_[np.sin(k*TAU/4+math.pi/4)*.21+np.sin(t[::2])*.19,4.42+np.cos(k*TAU/4+math.pi/4)*.21+np.cos(t[::2])*.19] for k in range(4)]
-    L+=[np.array([[sx*hw2*2*.985-sx*.05,1.27],[sx*hw2*2*.985-sx*.05,3.1]]) for sx in (-1,1)]
-    for i,l in enumerate(L):
-        f=.42 if i>3 and i<8 else 1.;s=strip(S,l,np.array(B)*[f,1 if f==1 else .7]);e=split(0,s.L,.5 if f==1 else .4,rng,.1)
-        for j in range(len(e)-1):cap(p,'wall_tracery','ashlar',box(e[j],0,e[j+1],s.W),s,rng,**KK)
+    # the shrine: the great window in front of the skulls, cut off where it meets the ledge
+    bent(p,'wall_tracery',clip(model('tracery',1),.362,None),0,WR+.20,([0,.26],[0,1.815]),([0,1],[5.72-6.98,5.72]),4.0,tone=(.47,.444,.402))
 # ==================================================================================== bundled piers between the bays
 def piers(p):
     rng=np.random.default_rng(41);m=model('pier',0);s=PIER['w']/.3754;a,b=.215,.755;base,shaft,capi=clip(m,None,a),clip(model('pier',1),a,b),clip(m,b,None);
@@ -160,6 +162,8 @@ def piers(p):
         else:                       # broken shafts: a raw stump
             v,F,torn=block(rng,(.72,.5,.70),9,1.6,.05,.02);loose(p,o,rng,v,F,np.ones(len(v)),at+[0,H-.10,0],Y(q)@euler(.15,0,.12),STONE)
         v,F,torn=block(rng,(1.22,.30,1.16),9,.25,.035,.010);loose(p,o,rng,v,F,torn,pol(q,PIER['r']+.02,.04),Y(q),STONE)
+        for c,y in CORBEL:            # carved brackets for a jar
+            if c==q:cm=model('corbel',1);k=.64;lay(p,'pier_corbels',cm,pol(q,12.74-cm[5][2]*k/2,y-cm[5][1]*k),Y(q),k,np.array((.43,.406,.368))*(1+rng.normal(0,.05)),21)
         # abacus the ribs spring from
         if H>50:
             r,F,torn=block(rng,(1.12,.17,1.10),8,.25,.03,.008);loose(p,o,rng,r,F,torn,pol(q,PIER['r']+.03,ph+.07),Y(q),STONE)
@@ -212,7 +216,7 @@ def bones(p):
     rng=np.random.default_rng(61);SK=['skull_a','skull_b','skull_c'];LB=['femur','tibia','humerus'];yy=euler(0,0,0)
     def tone():v=1+rng.normal(0,.13);return np.array(TB)*v*(1+rng.normal(0,.025,3))*[1,1-max(0,rng.normal(0,.04)),1-max(0,rng.normal(0,.07))]
     def put(obj,n,lv,b,u,r,y,Rl,s):a=b+math.degrees(u/r);lay(p,obj,model(n,lv),pol(a,r,y),Y(a)@Rl,s,tone(),20)
-    def skull(obj,lv,b,u,r,y,s,wild=1.):n=SK[rng.integers(3)];put(obj,n,lv,b,u,r,y,euler(rng.normal(-.05,.10*wild),rng.normal(0,.24*wild),rng.normal(0,.09*wild)),s)
+    def skull(obj,lv,b,u,r,y,s,wild=1.):n=SK[rng.integers(3)]+'_lo';put(obj,n,lv,b,u,r,y,euler(rng.normal(-.05,.10*wild),rng.normal(0,.24*wild),rng.normal(0,.09*wild)),s)
     def heads(obj,lv,b,wid,r,y,top,s=1.22,n=9,gap=.03):             # layers of skulls, each sitting in the gaps of the one below
         w,h=.150*s,.150*s;j=0
         while y+h*.92<=top+.03 and j<n:
@@ -255,7 +259,7 @@ def bones(p):
             if k=='-':continue
             c=(x[2*i]+x[2*i+1])/2;hf=(x[2*i+1]-x[2*i])/2;row(k,O+'_low',2,b+math.degrees(c/FR),lambda y,hf=hf:hf,12.84,.235,1.06)
         ys=[OPEN['base'],*SHELF];tops=[SHELF[0]-.09,SHELF[1]-.09,SHELF[2]-.09,5.0]
-        if kd=='shrine':heads(O,2,b,lambda y:hw(y)-.10,WR+.26,1.285,5.12,n=40,gap=.012);continue
+        if kd=='shrine':heads(O,2,b,lambda y:hw(y,*OP(0))-.08,WR+.30,1.285,5.42,n=40,gap=.012);continue
         for i,k in enumerate(q['rows']):
             if k=='-' or ys[i]>HT(b)-.6:continue
             wid=lambda y:hw(y)-.07;lv=2 if i==0 else 3
@@ -277,6 +281,8 @@ def bones(p):
 CLIFF=lambda a:1-sm(98,128,np.abs(wrap(np.asarray(a,float))))
 def bankY(az,r):
     az=wrap(np.asarray(az,float));q=np.ravel(az);a=np.abs(az);b=np.maximum(HT(az)-.10,PARA['y']-.10);far=1-sm(108,140,a);rs=13.55+.17*far;sl=.75-.50*far;return b+np.clip(r-rs,0,None)*sl*(1-.035*np.clip(r-rs,0,8))+CLIFF(az)*(2.75*np.clip(r-14.25,0,1.9)-.10*np.clip(r-16.15,0,8)),rs
+def ground(az,r):               # the earth as bank() lays it, with its lumps
+    az=np.asarray(az,float);y,rs=bankY(az,r);x,z=np.sin(np.radians(az))*r,-np.cos(np.radians(az))*r;q=np.c_[x,y*.6,z];return y+(.42*fbm(q*.55,7,5)+.12*fbm(q*2.1,8,4))*(1+1.6*CLIFF(az))*sm(0,.5,r-rs)*sm(0,1.4,r-rs+.4)
 def bank(p):
     az=np.unique(np.r_[np.linspace(0,360,361),np.linspace(168,192,121)]);TOP=lambda q:np.clip(1.02+(q-13.4)*.62,.9,3.0);k=np.linspace(0,1,44)**1.6
     def f(u,v):y,rs=bankY(u,0*u);r=rs-.12+v*(30-rs);y,_=bankY(u,r);x,z=np.sin(np.radians(u))*r,-np.cos(np.radians(u))*r;q=np.c_[x,y*.6,z];n=fbm(q*.55,7,5);m=fbm(q*2.1,8,4);g=sm(0,.5,r-rs);y=y+(.42*n+.12*m)*(1+1.6*CLIFF(u))*g*sm(0,1.4,r-rs+.4);w=(1-sm(1.6,3.6,np.abs(x)))*(z>0)*(1-sm(18.2,20.5,z));y=y+(np.minimum(y,TOP(z)-.02)-y)*w;return np.c_[x,y,z]
@@ -310,7 +316,7 @@ def tube(p,obj,pts,r0,r1,rng,sides=9,step=.13,C=(1,1,1),wig=.07):       # a root
     X=CubicSpline(s,pts)(from_) if len(pts)>2 else np.c_[[np.interp(from_,s,pts[:,i]) for i in range(3)]].T;sd=int(rng.integers(1<<20));X=X+np.stack([fbm(X*1.6,sd+k,2) for k in range(3)],1)*wig*sm(0,.4,from_)[:,None]
     t=np.gradient(X,axis=0);t/=np.linalg.norm(t,axis=1,keepdims=True);n=np.cross(t[0],[.3,.2,1.]);n/=np.linalg.norm(n);Ns=[]
     for i in range(len(X)):n=n-t[i]*(n@t[i]);n/=np.linalg.norm(n);Ns.append(n)
-    Ns=np.array(Ns);B=np.cross(t,Ns);a=np.linspace(0,TAU,sides+1);k=from_/from_[-1];rr=r0+(r1-r0)*k**.8;V=[];N=[];tw=rng.uniform(-1.4,1.4)
+    Ns=np.array(Ns);B=np.cross(t,Ns);a=np.linspace(0,TAU,sides+1);k=from_/from_[-1];rr=r0+(r1-r0)*k**.8;rr=rr*(.10+.90*sm(0,1.2,from_)) if r0>.06 else rr;V=[];N=[];tw=rng.uniform(-1.4,1.4)
     for i in range(len(X)):
         aa=a+tw*k[i]*3;d=np.cos(aa)[:,None]*Ns[i]+np.sin(aa)[:,None]*B[i]*.82;q=X[i]+d*rr[i];g=1+.42*fbm(np.c_[np.cos(a)*1.7,np.sin(a)*1.7,0*a+from_[i]*1.1],sd+5,3)+.22*noise(np.c_[np.cos(a)*.5,np.sin(a)*.5,0*a+from_[i]*3.3],sd+6);V.append(X[i]+d*(rr[i]*g)[:,None])
     V=np.concatenate(V);m=sides+1;I=np.arange(len(V)).reshape(len(X),m);F=np.r_[np.c_[I[:-1,:-1].ravel(),I[:-1,1:].ravel(),I[1:,1:].ravel()],np.c_[I[:-1,:-1].ravel(),I[1:,1:].ravel(),I[1:,:-1].ravel()]]
@@ -344,14 +350,17 @@ def roots(p):
     for a0,a1,y0,ym,y1,t in ((-104,-62,10.4,6.9,9.8,.21),(-74,-33,9.8,7.5,10.2,.15),(-38,-6,10.0,8.0,9.6,.12),(20,60,9.8,7.6,10.0,.16),(56,102,9.8,6.8,10.2,.20)):          # thick limbs slung across the arches
         tube(p,'roots_canopy',[pol(a0-3,14.9,y0+.8),pol(a0+2,13.3,y0-.3),*[pol(a0+(a1-a0)*f,12.75+.2*math.sin(f*9),ym+(y0-ym)*abs(2*f-1)**1.7) for f in (.2,.4,.6,.8)],pol(a1-2,13.3,y1-.3),pol(a1+3,14.9,y1+.8)],t,t*.6,rng,9,.24,np.array(col)*.8,.35)
     for az,y,s,lv in ((-88,5.6,5.2,1),(-67,6.0,4.6,1),(-46,6.2,4.4,1),(-25,6.4,4.0,2),(-3,6.6,3.8,2),(21,6.3,4.2,2),(43,6.1,4.4,1),(63,5.7,5.0,1),(84,5.5,5.4,1)):big('root_hang',lv,az,13.95,y,euler(-.06,rng.uniform(-.6,.6),rng.normal(0,.06)),s,.95)
+    for az,s,y,sx in ((-83,4.2,6.55,1),(-58,3.7,7.05,-1),(-31,3.3,7.45,1),(-7,2.9,7.85,-1),(20,3.2,7.55,1),(43,3.6,7.15,-1),(68,4.0,6.75,1),(91,4.3,6.35,-1)):          # the curtains (Tripo): they hang from the lip in front of the arches
+        m=model('root_curtain',1);k=np.array([sx*s,s,s]);P,N,U,F,a,z=m;lay(p,'roots_curtain',(P,N,U,F if sx>0 else F[:,::-1],a,z),pol(az,12.95,y),Y(az)@euler(-.05,rng.normal(0,.10),rng.normal(0,.03)),k,np.array((.34,.285,.235))*.9,22)
     # what breaks through the floor at its edge: flush with the tiles inside the fight, thick outside
     for az,t,sd in ((-104,.10,1),(-82,.07,-1),(-60,.12,1),(-33,.06,-1),(26,.06,1),(57,.08,-1),(84,.10,1),(103,.09,-1),(124,.10,1),(-126,.09,-1),(150,.07,1),(-153,.07,-1)):
         for j in range(3):
             d=sd*(j*3.2-2)+rng.normal(0,1.2);l=[1,.72,.55][j];q=t*[1,.7,.5][j];tube(p,'roots_floor',[pol(az+d*.05,13.1,.42 if abs(az)<128 else .20),pol(az+d*.25,12.55,.07),pol(az+d*.6+sd,11.9,.012),pol(az+d*1.1-sd*.6,11.1,-.040-q*.3),pol(az+d*1.7+sd*.8,11.1-1.1*l,-.045-q*.15),pol(az+d*2.4,11.1-2.1*l,-.075)],q,.012,rng,7,.17,np.array(col)*1.1,.018)
-    # camera side: roots that crawl over the bank toward the low wall and the gate
-    for az,s,ry in ((136,3.8,.5),(219,3.9,-.5),(160,3.2,.6),(201,3.0,-.7),(148,2.6,-.4),(230,3.4,.3)):y=float(bankY(az,16.0)[0]);big('root_long',1,az,16.0,y-s*.25,euler(0,-math.pi/2+ry,0)@euler(0,0,-.42),s)
-    for a0,a1,r in ((128,143,.12),(134,150,.08),(150,163,.10),(168,158,.07),(192,204,.09),(205,196,.06),(212,226,.12),(221,231,.09),(224,214,.08),(131,139,.07)):
-        q=[pol(a0+(a1-a0)*t,19-5.75*t,float(bankY(a0+(a1-a0)*t,19-5.75*t)[0])+(-.70 if t==0 else .04+.10*math.sin(t*7))) for t in np.linspace(0,1,6)];e=q[-1];q+=[pol(a1+1,12.98,PARA['y']+.06),pol(a1+1.6,12.60,PARA['y']-.12),pol(a1+2.4,12.55,.45)];tube(p,'roots_near',q,r*1.2,.018,rng,8,.15,col,.30)
+    # camera side: sprawls (Tripo) that creep down over the bank to the low wall, every one bent to the ground it lies on (bearing and r of its knot, width, turn, mirrored)
+    for az,r,w,ry,sx in ((134,17.5,5.4,.25,1),(150,17.1,5.0,-.15,-1),(164,17.0,4.2,.45,1),(-135,17.6,5.6,-.20,-1),(-151,17.0,4.8,.20,1),(-165,17.1,4.3,-.45,-1)):
+        P,N,U,F,a,z=model('root_sprawl',1);X=P*[sx*w,w,w];X[:,2]-=X[:,2].min()+.12*w;q=(X@euler(0,ry,0).T)@Y(az).T;c=pol(az,r);q[:,[0,2]]+=c[[0,2]];R_=np.hypot(q[:,0],q[:,2]);b=np.degrees(np.arctan2(q[:,0],-q[:,2]));rim=13.62;h=X[:,1]
+        on=np.maximum(R_,rim);gy=ground(b,on);gy=np.where(R_<rim,np.maximum(np.where(R_>12.72,PARA['y'],.98-1.6*(12.72-R_)),0.),gy);e=.05;sl=(ground(b,on+e)-ground(b,on))/e;q[:,1]=gy+h-.045*w*.35;n=(N*[sx,1,1])@euler(0,ry,0).T@Y(az).T;k=np.where(R_<rim,0,sl);n=np.c_[n[:,0]-k*np.sin(np.radians(b))*n[:,1],n[:,1],n[:,2]+k*np.cos(np.radians(b))*n[:,1]];n/=np.linalg.norm(n,axis=1,keepdims=True)
+        keep=(R_[F]>12.35).all(1)&(np.abs(np.abs(b[F])-180)>8.4).all(1);p.add('roots_near','root',q,(F if sx>0 else F[:,::-1])[keep],U,np.array((.30,.25,.205))*(1-.93*sm(14.4,17.6,R_))[:,None],22,n)
 def ribs(p):
     rng=np.random.default_rng(91);PR=smooth_prof([(-.20,-.16),(-.20,.02),(-.14,.07),(-.09,.05),(-.055,.17),(.055,.17),(.09,.05),(.14,.07),(.20,.02),(.20,-.16)],1)
     for q,L in {-110:.5,-90:.9,-70:1.7,-50:2.6,-30:1.5,-10:2.7,10:2.2,30:2.7,50:1.2,70:2.4,90:.7,110:.6}.items():

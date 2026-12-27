@@ -8,8 +8,8 @@ The bare place of the Bottled Hand, after `design/approved/place-hand-reliquary-
 |---|---|---|
 | once | `01_download.py "" rock_2:4k,concrete_wall_003:4k,worn_rock_natural_01:4k,rock_surface:4k,rock_face_03:4k,brown_mud_03:4k,bark_willow_02:4k`, run in `$W` | CC0 photographs |
 | once | `02_textures.py ashlar`, `flag`, `broken`, `earth`, `bark` | five tiling pictures |
-| once | `03_models.mjs`, `04_atlas.py` | the raw Tripo models (`$W/tripo/<name>.glb`, not in the repository) to metres, several levels of detail, and five shared pictures: bone, hand, metal, carved, root |
-| once | `05_hands.py`, `06_stain.py`, `41_webs.py` | two more poses (`hand_talon`, `hand_reach`) bent finger by finger out of the open hand; the stain of the outbreak; the cobwebs |
+| once | `03_models.mjs`, `04_atlas.py` | the raw Tripo models (`$W/tripo/<name>.glb`, not in the repository) to metres, several levels of detail, and six shared pictures: bone, hand, metal, carved, relief, root. `skull_a_lo`, `_b_lo`, `_c_lo` are Tripo's own low versions with the detail baked in; the stacks are built of them |
+| once | `06_stain.py`, `41_webs.py` | the stain of the outbreak; the cobwebs |
 | 1 | `layout.py` | **the plan**: all measures; writes `anchors.json` (keeps the blockers) |
 | 2 | `10_build.py <part>` | lays every stone, bone and root. Uses the crypt's `../choir/stonelib.py` |
 | 3 | `15_paint.py <part>` | dirt and dust as vertex colours; drops what no eye in the room can see |
@@ -27,15 +27,15 @@ Metres, Y up, the camera looks toward -Z. Bearing 0 is the far side, +90 right, 
 |---|---|
 | Fight disc | radius 11, tile tops at y 0 (highest edge 2 cm), narrow edge ring 10.72 to 11.12, looser tiles to 12.8 |
 | Low bone shelves | front at radius 12.75, ledge top y 1.28, 0.95 deep |
-| Piers | 14, every 20 degrees from -130 to 130, radius 13.18, 1.0 wide, 6.6 high on the far half (`TALL` in `layout.py`), 5.2 at +-110; the outer two are stumps |
-| Bays | 13 between them: recess 3.44 wide, springing 3.30, apex 5.35, thin shelves at 2.04, 2.78, 3.52; wall to about 6. Above it, on the far half, free wall arches from pier to pier (`ARCH`, apex 8.6), some broken, and broken ribs that lean in to radius 11.4. 0 is the shrine with tracery, 80 a niche, -60 broken open by a root, -100 and +-120 fallen |
+| Piers | 14, every 20 degrees from -130 to 130, radius 13.18, 1.0 wide, 6.6 high on the far half (`TALL` in `layout.py`), 5.2 at +-110; the outer two are stumps. Carved brackets for a jar: `CORBEL` in `layout.py`, `corbels` in `anchors.json` (`place.mjs` refuses a jar without its bracket) |
+| Bays | 13 between them: recess 3.44 wide, springing 3.30, apex 5.35, thin shelves at 2.04, 2.78, 3.52; wall to about 6. Above it, on the far half, free wall arches from pier to pier (`ARCH`, apex 8.6), some broken, and broken ribs that lean in to radius 11.4. 0 is the shrine with the great window, its recess is higher (`SHRINE`: springing 2.60, apex 5.62), 80 a niche, -60 broken open by a root, -100 and +-120 fallen |
 | Camera side | wall 0.98 high from bearing 131 round to 229, earth behind it; nothing there hides more than the hero's legs |
 | Top | behind the arches a cliff of nearly black earth up to y 12, a lip of earth at y 11.2 from bearing -103 to 103, outside radius 12; roots hang from it down to y 4.6. Nothing over the disc, open sky in the middle |
 | Way in | bearing 180, 2.5 wide, 5 steps of 0.17 to y 0.85, low arch at radius 14.95, a cutting that has lost its roof so the hero is seen from the start |
 
 ## For the renderer
 - `floor.glb` `walls.glb` `rim.glb` (earth, roots, broken ribs) are drawn; `walk.glb` is for walking only.
-- Materials: `ossuary_ashlar`, `_flag`, `_broken`, `_earth`, `_bark`, `_bone`, `_carved`, `_root` in the building; `_metal`, `_hand`, `_glass`, `_web` and some of the first in the props. The same name is the same picture in every file: `_bone`, `_carved`, `_ashlar`, `_broken` can be shared (the largest are in `walls.glb`; `_carved` colour and normal are the same size in both).
+- Materials: `ossuary_ashlar`, `_flag`, `_broken`, `_earth`, `_bark`, `_bone`, `_carved`, `_relief` (window, bay arches, brackets), `_root` in the building; `_metal`, `_hand`, `_glass`, `_web` and some of the first in the props. The same name is the same picture in every file: `_bone`, `_carved`, `_ashlar`, `_broken` can be shared (the largest are in `walls.glb`; `_carved` colour and normal are the same size in both).
 - Vertex colours must stay on. **`COLOR_0.rgb`** is tone and dirt in the corners. **`COLOR_0.a` is dust depth:** 0 bare, 1 a soft layer (on the floor: the walked disc is nearly bare, thick at the rim and in the joints). It is not transparency, and not wetness as in the crypt. It is already in the colour; let it also make the surface dull (below).
 - **Glass:** `ossuary_glass`, single sided, with an outer and an inner wall (`_low`: outer wall only). KHR_materials_transmission is set but any glass of your own can replace it. `COLOR_0.rgb` tint, `COLOR_0.a` grime: 0 clear, 1 blind.
 - `ossuary_web` is a blended two-sided card, 384 triangles in all.

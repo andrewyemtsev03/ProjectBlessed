@@ -3,7 +3,7 @@ import {createRequire} from 'node:module';import fs from 'node:fs';import {pathT
 const W=process.env.W,req=createRequire(fs.existsSync(W+'/node/node_modules')?W+'/node/x.js':new URL('../x.js',import.meta.url)),imp=n=>import(pathToFileURL(req.resolve(n)).href);
 const {MeshoptSimplifier:S,MeshoptEncoder,MeshoptDecoder}=await imp('meshoptimizer'),{Document,NodeIO,Logger}=await imp('@gltf-transform/core'),{ALL_EXTENSIONS,EXTTextureWebP,KHRMaterialsTransmission,KHRMaterialsIOR}=await imp('@gltf-transform/extensions'),{meshopt}=await imp('@gltf-transform/functions'),sharp=(await imp('sharp')).default;await S.ready;await MeshoptEncoder.ready;
 const [mode='final',...only]=process.argv.slice(2),OUT=new URL('../../../game/vista/assets/ossuary/props/',import.meta.url).pathname.replace(/^\/(\w:)/,'$1'),PR=JSON.parse(fs.readFileSync(W+'/props/props.json'));fs.mkdirSync(OUT,{recursive:true});
-const PX={metal:[4096,4096],hand:[2048,2048],carved:[2048,4096],bone:[2048,2048],ashlar:[2048,2048],broken:[1024,1024]},cache={};
+const PX={metal:[4096,4096],hand:[3072,3072],carved:[2048,4096],bone:[3072,3072],ashlar:[2048,2048],broken:[1024,1024]},cache={};
 const tris={};
 for(const file of ['reliquaries','stone','bones','webs']){if(only.length&&!only.includes(file))continue;
  const doc=new Document();doc.setLogger(new Logger(Logger.Verbosity.ERROR));Object.assign(doc.getRoot().getAsset(),{generator:'tools/vista/ossuary',copyright:'See CREDITS.md. Stone photographs: Poly Haven, CC0'});doc.createExtension(EXTTextureWebP).setRequired(true);const buf=doc.createBuffer(),scene=doc.createScene('ossuary_'+file),mats={};

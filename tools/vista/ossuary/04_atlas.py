@@ -16,11 +16,15 @@ def metal(n,c,o):
 for a in sys.argv[1:] or AT:
     A=AT[a];px=A['px'];gw,gh=A['grid'];H,Wd=gh*px,gw*px;col=np.zeros((H,Wd,3),np.float32);nor=np.full((H,Wd,3),(.5,.5,1),np.float32);orm=np.zeros((H,Wd,3),np.float32);orm[...,:2]=(1,.8)
     for n,q in A['cells'].items():
-        x,y=q[:2];s=px*(q[2] if len(q)>2 else 1);c=lin(load(n,'col',s));o=load(n,'orm',s);N=load(n,'nor',s);R,M=o[...,1],o[...,2]*0
+        x,y=q[:2];s=px*(q[2] if len(q)>2 else 1);c=lin(load(n,'col',s));o=load(n,'orm',s);o[...,0]=1 if np.median(o[...,0])<.1 else o[...,0];N=load(n,'nor',s);
+        if n.endswith('_lo'):       # the baked pictures are black between their patches: fill that from the nearest patch, or the seams go dark from afar
+            from scipy.ndimage import distance_transform_edt as edt,binary_erosion as er
+            i=edt(~er(lum(c)>.004,iterations=2),return_distances=False,return_indices=True);c,o,N=(v[i[0],i[1]] for v in (c,o,N))
+        R,M=o[...,1],o[...,2]*0
         if a=='bone':c=fit(c,.47,(1.13,1.0,.68),.42);R=np.clip(R*.35+.50,.45,1)
         elif a=='hand':c=fit(c,.040,(1.13,1.0,.80),.62);R=np.clip(R*.4+.38,.4,1)
         elif a=='metal':c,R,M=metal(n,c,o)
-        elif a=='carved':c=fit(c,.24,(1.055,1.0,.905),.45);R=np.clip(R*.3+.62,.5,1)
+        elif a in('carved','relief'):c=fit(c,.24,(1.055,1.0,.905),.45);R=np.clip(R*.3+.62,.5,1)
         elif a=='root':c=fit(c,.13,(1.10,1.0,.84),.80);R=np.clip(R*.3+.62,.5,1)
         Y,X=slice(y*px,y*px+s),slice(x*px,x*px+s);col[Y,X]=c;nor[Y,X]=N;orm[Y,X]=np.dstack([o[...,0],R,M]);print(a,n,'mean',round(float(lum(c).mean()),3))
     s8=lambda v:(np.clip(v,0,1)*255+.5).astype(np.uint8);Image.fromarray(s8(srgb(col))).save(f'{W}/tex/{a}_col.png',compress_level=1);Image.fromarray(s8(nor)).save(f'{W}/tex/{a}_nor.png',compress_level=1);Image.fromarray(s8(orm)).resize((Wd//2,H//2),Image.LANCZOS).save(f'{W}/tex/{a}_orm.png',compress_level=1)

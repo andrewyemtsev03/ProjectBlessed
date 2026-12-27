@@ -5,7 +5,7 @@
 | What | Licence | Source |
 |---|---|---|
 | The room: every tile, wall stone, shelf, arch, rib, step, the earth and the long hanging roots | the studio's own | modelled in code (`tools/vista/ossuary/`) after `design/approved/place-hand-reliquary-ossuary.png` |
-| Skulls, long bones, bundled piers, the great roots | the studio's own, generated with Tripo (v3.5) from sheets painted with ChatGPT (`make_image`) after the approved picture; thinned, turned, recoloured and laid one by one by our scripts | https://studio.tripo3d.ai |
+| Skulls, long bones, bundled piers, the shrine's window, the carved arches of the bays, the brackets on the piers, the great roots, root curtains and root sprawls | the studio's own, generated with Tripo (v3.5) from sheets painted with ChatGPT (`make_image`) after the approved picture; thinned, turned, recoloured and laid one by one by our scripts | https://studio.tripo3d.ai |
 | Dust, dirt and shade in the corners (vertex colours) | the studio's own | painted in code (`15_paint.py`) |
 | The stain round the middle (`ossuary_stain`) | the studio's own | painted in code (`06_stain.py`) |
 | Dressed stone (`ossuary_ashlar`): Rock 2, by Rob Tuytel | CC0 1.0 | https://polyhaven.com/a/rock_2 |
