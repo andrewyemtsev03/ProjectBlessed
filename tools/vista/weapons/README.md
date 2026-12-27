@@ -2,14 +2,13 @@
 
 `cd game && npx --yes http-server . -p 8123 -c-1`, then http://127.0.0.1:8123/vista/gpu-weapons.html (needs WebGPU). `?enemy=wheel` or `crow`, `?dark=`, `?tier=` as in `gpu-fight.html`.
 
-Left click: the left hand's next strike. Right click: the right hand's. Q takes up with the left hand, E with the right; if the hand is full, the two change places. Held down, Q or E lays down what that hand holds. F takes the longsword in both hands when the left is empty, and back. WASD, space, the wheel, N, M, C, H, R as in the fight; T changes the quality, because Q is taken. J is still the sword (the right hand), K the left. Two straw figures stand before the bridge and never fall; whoever was chosen sleeps beyond it.
+Left click: the left hand's next strike. Right click: the right hand's. Q takes up with the left hand, E with the right, every weapon with either; if the hand is full, the two change places when the key is let go. Held down, Q or E lays down what that hand holds. F takes the longsword in both hands when the left is empty, and back. WASD, space, the wheel, N, M, C, H, R as in the fight; T changes the quality, because Q is taken. J is still the sword (the right hand), K the left. Two straw figures stand before the bridge and never fall; whoever was chosen sleeps beyond it.
 
 | File in `game/vista/` | |
 |---|---|
 | `js/weapons.json` | **the place to tune**: every weapon, its moves, harm, weight, reach, fire, and the rhythm |
 | `js/weapons.js` | the rules: hands, clicks, which strike comes when, the way of the blade, what lies on the ground. Numbers in, numbers out |
 | `js/weapons-fight.js` | puts them into a Fight (`fight.js`) from outside |
-| `js/weapons-standin.js` | moves the hero does not have yet, made from old ones. Skips every clip `hero.json` has; delete it when it makes nothing any more |
 | `js/weapons-page.js`, `gpu-weapons.html` | the try-out page: things on the ground, figures, prompts, readout |
 
 ## Rhythm
@@ -35,7 +34,13 @@ That is all it takes; `fights.mjs` does exactly this to pages that know nothing 
 - `A.hands.change.push(blow=>{…})` may change a blow before it lands (`dmg`, `burn`, `element`, `extra`): the place for Bless, Chaos and Fate.
 - `A.marks` are others he can strike besides the enemy: `{id,x,y,z,r,h,open,hurt(blow),burn(dmg)}`.
 
-As soon as the hero has `hold(hand,item)`, it is called with `torch`, `longsword`, `dagger` or null; sockets `base_l tip_l base_r tip_r torch_tip` and the clips and times of `hero.json` are used wherever they exist.
+- `await A.put('dagger',{x,z,yaw})` lays a thing into the world; `A.take(h)`, `A.lay(h)`, `A.grip()` are what Q, E and F do.
+
+Taking up: he runs to the thing if it is more than a step away, plays `pickup_l` or `pickup_r` while he slides to where `at` in `hero.json` wants him, and only at the event `takes` it changes hands (`hero.hold`). Until `timing.free` he can strike no blow, but clicks are kept; a roll or a wound before `takes` leaves the thing where it is. Laying down is the same clip.
+
+Clips, their times and `reach` come from `hero.json` (`rules.mjs` checks the clips against its `weapons`); what stands in `weapons.json` wins. To keep a weapon out of a hand, take that hand's line out of its `moves`.
+
+For the renderer there are only numbers and calls it had already. A torch on the ground: `world.torch.take(A.lying)`, `{torch: Object3D where the flame is, torchModel, torchHeld: true}`, and `lamp.at`, .2 m higher so that it does not burn out the snow; taken up again it is `take(hero)`. There is one torch lamp, so one torch burns at a time. The dagger's `glint`: the way of the blade is handed to `fx.edge` stronger where `fx.fires()` says it is dark.
 
 A weapon for both hands: `"hands":"two"`, `moves.l` for the left button and `moves.r` for the right. `longsword_two` is a **stand-in** that proves it.
 
@@ -46,11 +51,11 @@ A weapon for both hands: `"hands":"two"`, `moves.l` for the left button and `mov
 What a perfect player gets out of each pairing, one enemy, no critical strokes, the stop of each blow included:
 
     longsword alone (as the game was)          1.90 strikes/s   0.525 s apart   70 harm/s
-    torch and longsword, hand after hand       2.50 strikes/s   0.401 s apart   81 harm/s (5 of it fire)
-    torch alone                                1.71 strikes/s   0.585 s apart   45 harm/s (5 of it fire)
-    dagger and longsword, hand after hand      2.98 strikes/s   0.335 s apart   87 harm/s
-    two daggers, hand after hand               3.47 strikes/s   0.288 s apart   74 harm/s
-    one dagger                                 2.15 strikes/s   0.466 s apart   46 harm/s
+    torch and longsword, hand after hand       2.77 strikes/s   0.361 s apart   89 harm/s (5 of it fire)
+    torch alone                                1.91 strikes/s   0.524 s apart   49 harm/s (5 of it fire)
+    dagger and longsword, hand after hand      3.44 strikes/s   0.291 s apart   96 harm/s
+    two daggers, hand after hand               4.56 strikes/s   0.219 s apart   87 harm/s
+    one dagger                                 3.19 strikes/s   0.313 s apart   61 harm/s
     sword in both hands, left button           1.50 strikes/s   0.667 s apart   87 harm/s
     sword in both hands, right button          1.71 strikes/s   0.583 s apart   86 harm/s
-    sword in both hands, left and right        2.05 strikes/s   0.487 s apart   111 harm/s
+    sword in both hands, left and right        2.06 strikes/s   0.486 s apart   111 harm/s

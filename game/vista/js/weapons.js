@@ -4,7 +4,7 @@
 //   const kit=arsenal(json,hero.data.clips)          weapons with their moves, every number filled in
 //   const h=new TwoHands(kit)
 //   h.press('l'), h.release('l')                     the buttons. press gives back false if there is nothing in that hand
-//   h.step(dt,raw,state,st)                          once a moment, before the hero moves. state: 'free', 'slash' (a strike), 'dodge', 'hurt' or anything else (he can do nothing); st: seconds in it. Gives back a strike to begin now, or null
+//   h.step(dt,raw,state,st)                          once a moment, before the hero moves. state: 'free', 'slash' (a strike), 'dodge', 'hurt', 'pick' (he takes something up: clicks wait) or anything else (he can do nothing); st: seconds in it. Gives back a strike to begin now, or null
 //   h.swept(st,path,targets,face)                    after he has been posed: where the blade went, [{base:[x,y,z],tip:[x,y,z]},...], the last one is now. Gives back the blows that landed. targets: upright cylinders {id,x,y,z,r,h,open}
 //   h.reached(at,targets,face)                    at the moment `hit`: whoever stands within the weapon's reach is met though the blade passed just short of him, as REACH and ARC of fight.js have it. One only, and only if the blade met nobody
 //   h.put(id,at) h.near(p) h.take(hand,p) h.lay(hand,at) h.grip()    things that lie in the world, {x,y,z,yaw}
@@ -13,9 +13,9 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),other=h=>h==='l'?'r':'l',mix=(a,
 export const HANDS=['l','r'];
 const SECONDS=['step','wind','hit','cut','dodge','move','flow','again','end'];
 // one move: what weapons.json says, and for the rest what the hero knows about the clip
-export function move(m,w,clip,last){const d=clip||{},t=d.timing||{},rate=m.rate||1,hit=t.hit??d.events?.find(e=>e.name==='strike_hits')?.t??.2,dodge=t.dodge??hit+.06,s={step:d.lunge?.to??hit*.8,wind:t.wind??hit*.6,hit,cut:t.cut??hit+.045,dodge,move:t.move??dodge+.11,flow:d.flow_from??Math.max(dodge,hit+.09),again:d.again_from??t.chain??dodge+.17,end:t.end??d.seconds??.6};
- for(const k of SECONDS)s[k]=m[k]??s[k]/rate;return{...s,rate,clip:m.clip,known:!!clip,dir:m.dir??1,far:m.far??(last?0:s.again+.26),fade:m.fade??(m.dir<0?.095:.07),damage:m.damage??w.damage,weight:m.weight??w.weight,stop:m.stop??w.stop,burn:m.burn??w.burn??null,element:m.element??w.element??null,thick:m.thick??w.thick,stand:m.stand??w.stand,steps:w.step,reach:m.reach??w.reach??0,arc:m.arc??w.arc??1.5}}
-export function arsenal(json,clips={}){const W={};for(const [id,w] of Object.entries(json.weapons)){const moves={};for(const h in w.moves)moves[h]=w.moves[h].map((m,i,a)=>move(m,w,clips[m.clip],i===a.length-1));W[id]={...w,id,moves}}return{weapons:W,rhythm:json.rhythm,crit:json.crit,pick:json.pick}}
+export function move(m,w,clip,last,grace=0){const d=clip||{},t=d.timing||{},rate=m.rate||1,hit=t.hit??d.events?.find(e=>e.name==='strike_hits')?.t??.2,dodge=t.dodge??hit+.06,s={step:d.lunge?.to??hit*.8,wind:t.wind??hit*.6,hit,cut:t.cut??hit+.045,dodge,move:t.move??dodge+.11,flow:d.flow_from??Math.max(dodge,hit+.09),again:d.again_from??t.chain??dodge+.17,end:t.end??d.seconds??.6};
+ for(const k of SECONDS)s[k]=m[k]??s[k]/rate;return{...s,rate,clip:m.clip,known:!!clip,dir:m.dir??1,far:m.far??(last?0:s.again+.26),fade:m.fade??d.fade??(m.dir<0?.095:.07),damage:m.damage??w.damage,weight:m.weight??w.weight,stop:m.stop??w.stop,burn:m.burn??w.burn??null,element:m.element??w.element??null,thick:m.thick??w.thick,glint:m.glint??w.glint??0,stand:m.stand??w.stand,steps:w.step,reach:m.reach??w.reach??(d.reach?d.reach+grace:0),arc:m.arc??w.arc??1.5}}
+export function arsenal(json,clips={}){const W={};for(const [id,w] of Object.entries(json.weapons)){const moves={};for(const h in w.moves)moves[h]=w.moves[h].map((m,i,a)=>move(m,w,clips[m.clip],i===a.length-1,json.grace));W[id]={...w,id,moves}}return{weapons:W,rhythm:json.rhythm,crit:json.crit,pick:json.pick}}
 
 export class TwoHands{
  constructor(kit,rnd=Math.random){this.kit=kit;this.rnd=rnd;this.things=[];this.n=0;this.l=this.hand();this.r=this.hand();this.two=null;this.queue=[];this.now=null;this.count=0;/* whoever wants to change a blow before it lands: Bless, Chaos, Fate. (blow) => void */this.change=[]}
@@ -34,9 +34,9 @@ export class TwoHands{
   t.at=null;t.hand=h;this[h].thing=t;this.two=null;if(w.hands==='two'){this.l.thing=this.r.thing=t;this.two=t.id}this.forget();return{took:t,laid}}
  lay(h,at){const t=this[h].thing;if(!t)return null;if(this.l.thing===t)this.l.thing=null;if(this.r.thing===t)this.r.thing=null;t.hand=null;t.at={...at};this.two=null;this.forget();return t}
  // both hands on the one weapon he holds, or back to one. false: it cannot be held so, or the other hand is full
- grip(){const a=this.l.thing,b=this.r.thing;if(this.two){if(a&&a===b)return false;this.two=null;this.forget();return true}const g=this.can2();if(!g)return false;this.two=g;this.forget();return true}
+ grip(){const a=this.l.thing,b=this.r.thing;if(this.two){if(a&&a===b)return false;this.two=null;this.forget();return true}const g=this.can2();if(!g)return false;/* the right hand is the one at the guard */if(a){this.l.thing=null;this.r.thing=a;a.hand='r'}this.two=g;this.forget();return true}
  can2(){const t=this.l.thing||this.r.thing;return this.two||!t||this.l.thing&&this.r.thing?null:this.kit.weapons[t.id].grip||null}
- forget(){this.before=null;for(const h of HANDS){this[h].next=0;this[h].mem=0}this.queue=[]}
+ forget(){this.before=null;for(const h of HANDS){this[h].next=0;this[h].mem=0}/* a click made while something changes hands still counts */}
 
  /* ---- buttons ---- */
  press(h){const s=this[h];s.down=true;s.held=0;s.at=++this.count;if(!this.arms(h))return false;this.want(h);return true}
@@ -47,12 +47,12 @@ export class TwoHands{
  // may that hand strike in this moment?
  may(h,state,st){const R=this.kit.rhythm,n=this.now;if(!this.arms(h))return false;return state==='free'||state==='slash'&&!!n&&st>(n.hand===h?n.again:n.flow)||state==='dodge'&&st>R.after_roll||state==='hurt'&&st>R.after_hurt}
 
- step(dt,raw,state,st){const R=this.kit.rhythm,was=this.was,n=this.now;this.was={state,st};/* a wound, a fall, a grip begins; a roll only makes both hands begin anew: what was clicked before it was dropped when it was asked for */if(state!=='free'&&state!=='slash'&&(was?.state!==state||st<was.st)){if(state==='dodge')this.l.mem=this.r.mem=0;else this.drop()}
+ step(dt,raw,state,st){const R=this.kit.rhythm,was=this.was,n=this.now;this.was={state,st};/* a wound, a fall, a grip begins; a roll only makes both hands begin anew: what was clicked before it was dropped when it was asked for */if(state!=='free'&&state!=='slash'&&(was?.state!==state||st<was.st)){if(state==='dodge'||state==='pick')this.l.mem=this.r.mem=0;else this.drop()}
   if(n&&state!=='slash'){/* he walked out of it: the next strike begins anew very soon */if(state==='free'&&was?.state==='slash'&&was.st+dt<n.end-.02)for(const h of HANDS)this[h].mem=Math.min(this[h].mem,.10);this.now=null;this.last=null}
   for(const h of HANDS){const s=this[h];if(s.mem>0)s.mem-=dt;if(s.down)s.held+=raw}
   // a button held down goes on striking, at the pace of one hand. Both held: the one pressed last
   if(!this.queue.length){const h=HANDS.filter(h=>this[h].down&&this[h].held>R.hold&&this.arms(h)).sort((a,b)=>this[b].at-this[a].at)[0];if(h&&(state==='free'||state==='slash'&&this.now&&st>this.now.again))this.want(h)}
-  /* while he rolls, a click waits for him to come up */if(state!=='dodge')for(const q of this.queue)q.t-=dt;this.queue=this.queue.filter(q=>q.t>=0);
+  /* while he rolls or takes something up, a click waits for him to be done */if(state!=='dodge'&&state!=='pick')for(const q of this.queue)q.t-=dt;this.queue=this.queue.filter(q=>q.t>=0);
   // in the order they were clicked. Whoever hammers both buttons blindly gets the slow repeats along with the quick changes; tapping left and right in turn too quickly costs nothing
   this.queue=this.queue.filter(q=>this.arms(q.hand));const q=this.queue[0];if(!q||!this.may(q.hand,state,st))return null;this.queue.shift();return this.begin(q.hand,state)}
  begin(h,state='free'){const w=this.arms(h);if(!w)return null;const s=this[h],o=this[other(h)],set=w.moves[h],i=s.mem>0?s.next%set.length:0,m=set[i],R=this.kit.rhythm,p=this.now,how=state!=='slash'||!p?'fresh':p.hand===h?'again':'flow';s.next=i+1;s.mem=m.far;/* the other hand remembers where it was for as long as this one is busy */if(o.mem>0)o.mem=Math.max(o.mem,m.again+R.rest);
