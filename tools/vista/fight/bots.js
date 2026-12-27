@@ -40,7 +40,30 @@ window.BOTS=(()=>{const to=(F,x,z)=>{const p=F.pos,A=F.arena;const q=A.line(p.x,
   if(S==='stuck'){if(d>1.55)return to(F,f.x,f.z);if(o.greedy!==false)hit(F);return[0,0]}
   if(S==='sleep')return to(F,f.x,f.z);if(o.greedy!==false&&d<1.5&&S==='creep'){hit(F);return[0,0]}
   /* waits where there is stone on both sides */const home=[[-5.2,-2.7],[1.0,.6],[6.6,3.6]].sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.z)-Math.hypot(b[0]-p.x,b[1]-p.z))[0];return S==='creep'&&Math.hypot(home[0]-p.x,home[1]-p.z)>.5?to(F,...home):[0,0]};
- return{to,hit,fighter,breaker,dodge,reaper,outer,knocker,matador,
+ /* ---- against the Lady ---- */
+ // a way there round her pillars and round herself
+ const round=(F,x,z)=>{const p=F.pos;let ux=x-p.x,uz=z-p.z;const l=Math.hypot(ux,uz);if(l<.2)return[0,0];ux/=l;uz/=l;for(const q of [...F.him.standing(),{x:F.f.x,z:F.f.z,r:1.75}]){const a=q.x-p.x,b=q.z-p.z,on=a*ux+b*uz,off=a*uz-b*ux,w=q.r+.62;if(on>0&&on<w+1.1&&on<l&&Math.abs(off)<w){const g=off>0?-1:1,m=Math.hypot(a,b)||1;const tx=b/m*g,tz=-a/m*g;const k=m<w+.1?.35:0;return[tx-a/m*k,tz-b/m*k]}}return[ux,uz]};
+ // the spot in the shadow of that pillar, m metres behind it
+ const behind=(F,q,m=2.2)=>{const G=F.foe.gaze.origin,x=q.x-G.x,z=q.z-G.z,l=Math.hypot(x,z)||1;return[q.x+x/l*m,q.z+z/l*m]};
+ // the painted game's own test player: sees a thing .28 s after it begins, hides from her look, steps out of lanes, rings and pools, rolls through charge, turn, glance and panes, and strikes whenever nothing is coming. bait: when she aims he puts a pillar between the two of them. swings: does nothing but strike
+ const pilgrim=(o={})=>{let was='',since=0;return(F,dt=1/60)=>{const f=F.f,p=F.pos,b=F.foe,M=F.him;if(F.fallen||F.over)return[0,0];const dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz)||1,S=f.state;if(S!==was){/* one long warning, not three */if(!((was==='seat'||was==='raise')&&(S==='raise'||S==='blaze')))since=0;was=S}since+=dt;const aware=since>(o.late??.28);
+  const roll=()=>{if(F.cd<=0&&F.state!=='dodge'&&F.input.act!=='dodge'){F.input.queue('dodge');F.rolls=(F.rolls||0)+1}},swing=()=>{if(d<f.r+2){hit(F);return[0,0]}return round(F,f.x,f.z)},near=(L,x=p.x,z=p.z)=>L.sort((a,b)=>Math.hypot(a[0]-x,a[1]-z)-Math.hypot(b[0]-x,b[1]-z))[0],up=()=>M.standing().filter(q=>q.up>.5);
+  if(S==='sleep'||o.swings)return swing();
+  const hide=()=>{const h=near(up().map(q=>behind(F,q,f.phase===3?1.7:2.2)));return h?round(F,...h):null};
+  if(aware&&(S==='seat'||S==='raise'||S==='blaze'&&f.st<f.T-.05)){const h=hide();if(h)return h}
+  if(S==='aim'){const s=Math.sin(b.beamYaw),c=Math.cos(b.beamYaw),q=f.st/f.T;if(o.bait!==false&&q<.62){const g=near(up().filter(q=>Math.hypot(q.x-f.x,q.z-f.z)>2.6).map(q=>{const x=q.x-f.x,z=q.z-f.z,l=Math.hypot(x,z);return[q.x+x/l*1.7,q.z+z/l*1.7]}));if(g&&Math.hypot(g[0]-p.x,g[1]-p.z)<4)return round(F,...g)}
+   if(q>.45){const k=dx*c-dz*s,g=k>=0?1:-1;if(Math.abs(k)<2.4)return[c*g,-s*g]}}
+  if(S==='rush'&&d<4.5&&!f.did){const s=Math.sin(b.beamYaw),c=Math.cos(b.beamYaw),k=dx*c-dz*s,g=k>=0?1:-1;if(dx*s+dz*c>-.5&&Math.abs(k)<2.4){roll();return[c*g,-s*g]}}
+  if(S==='coil'&&f.st/f.T>.25&&d<(f.long?3.3:4.2)){if(f.st/f.T>.75)roll();return[dx/d,dz/d]}
+  if(S==='glint'&&f.st>.3||S==='glance'){const a=Math.atan2(dx,dz),e=turn(a,b.beamYaw)*b.dir;if(S==='glance'&&e>0&&e<.55)roll();return[-Math.cos(a)*b.dir,Math.sin(a)*b.dir]}
+  if(S==='waltz'&&d<5.5){if(d<3.4)roll();const g=near(up().filter(q=>q.up>.6).map(q=>{const x=q.x-f.x,z=q.z-f.z,l=Math.hypot(x,z)||1;return[q.x+x/l*2,q.z+z/l*2]}));if(g&&Math.hypot(g[0]-p.x,g[1]-p.z)<7)return round(F,...g);return[dx/d,dz/d]}
+  if(S==='turn'&&f.st<.45&&d<4){roll();return[dx/d,dz/d]}
+  if(S==='break'&&d<5.6&&f.st<1.55)return[dx/d,dz/d];
+  const s=b.shards.find(q=>!q.wait&&Math.hypot(q.x-p.x,q.z-p.z)<1.7&&(p.x-q.x)*q.dx+(p.z-q.z)*q.dz>0);if(s){roll();return[s.dz,-s.dx]}
+  const t=b.tears.find(q=>{const l=Math.hypot(q.to.x-p.x,q.to.z-p.z);return l<(q.down?1.15:1.6)});if(t){const x=p.x-t.to.x,z=p.z-t.to.z,l=Math.hypot(x,z);return l<.1?[1,0]:[x/l,z/l]}
+  if(f.phase===3&&b.lampOn){const a=Math.atan2(p.x,p.z),e=turn(a,b.gaze.yaw);if(Math.abs(e)<.62&&M.sees(p.x,p.z)||Math.abs(e)<.5&&Math.sign(e)===Math.sign(b.lampV)){const g=e>=0?1:-1;if(Math.abs(e)<.3)roll();return[Math.cos(a)*g,-Math.sin(a)*g]}}
+  return swing()}},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+ return{to,hit,fighter,breaker,dodge,reaper,outer,knocker,matador,pilgrim,round,behind,
   // rolls through the rush and does nothing else
   roller:(o={})=>F=>F.fallen||F.over?[0,0]:dodge(F,o)||[0,0],
   // stands where he is, his back to the brink, and rolls aside
@@ -59,3 +82,12 @@ window.BOTS=(()=>{const to=(F,x,z)=>{const p=F.pos,A=F.arena;const q=A.line(p.x,
 window.PLAY=async(secs,done=()=>false,each)=>{const n=Math.round(secs*60);let i=0;for(;i<n;i++){VISTA.frames(1,1/60);each?.(i);if(done(FIGHT))break;if(i%10===9)await new Promise(r=>setTimeout(r))}return i/60};
 // the rules alone, nothing drawn: many times faster than it is played. For counting, not for looking
 window.RULES=async(secs,done=()=>false,each)=>{const F=FIGHT,n=Math.round(secs*60);let i=0;for(;i<n;i++){F.step(1/60,F.clock,0,0);each?.(i);if(done(F))break;if(i%240===239)await new Promise(r=>setTimeout(r))}return i/60};
+// hero, enemy, camera, without a picture: rules and view, many times faster than it is played
+window.VIEW=async(secs,done=()=>false,each)=>{const F=FIGHT,r=VISTA.rig,n=Math.round(secs*60);let i=0;for(;i<n;i++){r.step(1/60);r.cut=false;each?.(i);if(done(F))break;if(i%240===239)await new Promise(q=>setTimeout(q))}return i/60};
+// where the hero (feet and head) and the enemy's middle stand in the picture now, 1 is the edge
+window.SEEN=()=>{const F=FIGHT,T=VISTA.THREE,c=VISTA.rig.cam,f=F.f,p=F.pos,at=(x,y,z)=>{const v=new T.Vector3(x,y,z).project(c);return Math.max(Math.abs(v.x),Math.abs(v.y))};c.updateMatrixWorld();return{hero:Math.max(at(p.x,p.y+.05,p.z),at(p.x,p.y+1.8,p.z)),foe:at(f.x,f.y+1,f.z)}};
+// what share of the hero's own pixels the enemy leaves to be seen, now. For one frame each he is painted a colour nothing else has
+window.LEFT=()=>{const F=FIGHT,V=VISTA,r=V.r,ms=new Set(),K=['uSnowK','uGlzK','uVary','uFilm','uSat'],old=[];F.hero.root.traverse(m=>{if(m.isMesh&&m.material.uniforms?.uTint)ms.add(m.material.uniforms)});for(const u of ms){old.push([u,u.uTint.value.clone(),...K.map(k=>u[k]?.value)]);u.uTint.value.set(400,0,400);for(const k of K)if(u[k])u[k].value=k==='uSat'?1:0}
+ const count=()=>{V.frames(1,1e-4);const t=V.pipe.t.g,w=t.width,h=t.height,b=new Uint8Array(w*h*4);r.readRenderTargetPixels(t,0,0,w,h,b,undefined,0);let n=0;for(let i=0;i<b.length;i+=4)if(b[i]>90&&b[i+2]>90&&b[i+1]<b[i]*.45)n++;return n};const a=count(),was=F.foe.root.visible;F.foe.root.visible=false;const all=count();F.foe.root.visible=was;for(const [u,c,...v] of old){u.uTint.value.copy(c);K.forEach((k,i)=>{if(u[k])u[k].value=v[i]})}return all<20?1:Math.min(1,a/all)};
+// for counting many fights: cloth, chains, flying glass and the hero's limbs are left out. None of it is asked by any rule
+window.LEAN=()=>{const b=FIGHT.foe,no=()=>{};if(b.cape){b.cape.run=b.loose.run=b.drops.run=no;b.bends=[]}if(FIGHT.him.cleat){b.chains=[];b.bend.run=no}FIGHT.hero.body0=no};

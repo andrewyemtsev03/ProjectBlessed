@@ -20,10 +20,10 @@ export class Mind extends Foe{
  constructor(F){super(F);this.max=W.hp;this.words.over=['Only straw','Press R to fight him again'];this.first=false;const b=this.body;for(const k of b.clips)this.E[k]=k;b.ground=(x,z)=>this.floor(x,z);b.push=(p,r)=>this.off(p,r);b.onEvent(e=>this.heard(e));
   // thrown, he flies as his own code has it. Out over the crevasse he falls as things fall here, so that the eye can follow him down
   const fall=b.fall.bind(b);b.fall=(T,h)=>{this.high=T.p.y;fall(T,h);if(!T.deep&&T.v.y<2&&this.arena.air(T.p.x,T.p.z,this.f.y))T.deep=true;if(T.deep){T.v.y=Math.max(T.v.y+(34-DEEP)*h,-9.5);T.v.x*=1-2.4*h;T.v.z*=1-2.4*h}}}
- reset(){const [x,z,face]=HOME,b=this.body;this.F.f={x,z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,len:9,dead:false,r:.42,air:0,cool:0,hug:0,turns:0,lie:false,quit:false,from:null,goal:null,cutYou:false,touched:false,gone:0};b.ring=null;b.reset();b.setGlow(0);b.root.position.set(x,this.f.y,z);b.root.rotation.set(0,face,0);this.act('sleep',{fade:0})}
+ reset(){const [x,z,face]=HOME,b=this.body;this.F.f={x,z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,len:9,dead:false,r:.42,air:0,cool:0,hug:0,turns:0,lie:false,from:null,goal:null,cutYou:false,touched:false,gone:0};b.ring=null;b.reset();b.setGlow(0);b.root.position.set(x,this.f.y,z);b.root.rotation.set(0,face,0);this.act('sleep',{fade:0})}
  get fury(){return this.f.hp<W.hp*W.fury}
- // on another height than he, fallen, or too far from his field: then he turns home
- low(){return Math.abs(this.pos.y-this.f.y)>=1.3||!!this.F.fallen||this.f.quit}
+ // on another height than he, or fallen: his steel does not reach there
+ low(){return Math.abs(this.pos.y-this.f.y)>=1.3||!!this.F.fallen}
  near(){const f=this.f,p=this.pos;return cl(1-Math.hypot(p.x-f.x,p.z-f.z)/18)**1.4}
  jolt(x,z,px){const l=Math.hypot(x,z)||1;this.fx.jolt(x/l,z/l,px*this.near())}
  mid(){const b=this.body;return cl(1.45-.5*b.sink+b.air,.7,2.4)}open(){return false/* the painted dice know no weak moment of his. Stuck, he takes half as much again */}
@@ -32,7 +32,7 @@ export class Mind extends Foe{
  // what lies under a point. Whole: the stone he stands on and its curb. Dead: whatever there is, however deep
  floor(x,z){const A=this.arena,y=A.y(x,z);if(y!==null)return y;const t=A.top(x,z);if(this.f?.dead)return t<-90?-60:t;return this.f&&Math.abs(t-this.f.y)<.35?t:null}
  // may he set his stake down there?
- firm(x,z,r=.5){const A=this.arena,h=A.y(x,z);if(h===null||Math.abs(h-this.f.y)>=.5||!A.on(x,z,.5))return false;for(let i=0;i<12;i++)if(A.y(x+Math.cos(i/12*TAU)*r,z+Math.sin(i/12*TAU)*r)===null)return false;return true}
+ firm(x,z,r=.5){const A=this.arena,h=A.y(x,z);if(h===null||Math.abs(h-this.f.y)>=1.3/* as painted. A flight of stairs is no brink */||!A.on(x,z,.5))return false;for(let i=0;i<12;i++)if(A.y(x+Math.cos(i/12*TAU)*r,z+Math.sin(i/12*TAU)*r)===null)return false;return true}
  // a free way from there to there. Not asked of the last half metre at either end: whoever stands close to a brink or a wall must not be out of his reach for that
  sees(ax,az,bx,bz){const l=Math.hypot(bx-ax,bz-az),n=Math.ceil(l/.2),A=this.arena;for(let i=1;i<=n;i++){const s=i/n*l,x=ax+(bx-ax)*i/n,z=az+(bz-az)*i/n;if(s<.6||s>l-.6?A.y(x,z)===null:!A.on(x,z,.14))return false}return true}
  // for his thrown body: out of posts, fire and cliffs, as far as it is not above them
@@ -52,18 +52,18 @@ export class Mind extends Foe{
  // the next state, begun as far in as the last frame ran over
  to(s,clip=s,{speed=1,rest=0}={}){const f=this.f;this.go(s);f.st=rest;f.len=this.act(clip,{speed,at:rest*speed})}
  step(dt,raw){void raw;const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;if(f.dead)return this.drift(dt);
-  const S=f.state,dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz),far=Math.hypot(HOME[0]-f.x,HOME[1]-f.z),to=Math.atan2(dx,dz);let low=this.low();f.cool=Math.max(0,f.cool-dt);f.hug=!low&&d<W.safe+.1?f.hug+dt:Math.max(0,f.hug-dt*2);
+  const S=f.state,dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz),far=Math.hypot(HOME[0]-f.x,HOME[1]-f.z),to=Math.atan2(dx,dz),gone=!!F.fallen,low=this.low();f.cool=Math.max(0,f.cool-dt);f.hug=!low&&d<W.safe+.1?f.hug+dt:Math.max(0,f.hug-dt*2);
   if(S==='sleep'){if(!low&&d<W.see)this.wake()}
   // the head comes round first, then he pulls himself out of the ground
   else if(S==='wake')f.face+=turn(to,f.face)*Math.min(1,dt*3);
-  // on the ground between two hops. Too far from his field he turns round and hops back to it. Come close again and he changes his mind
-  else if(S==='stand'){if(d>W.lose||far>W.leash)f.quit=true;else if(f.quit&&d<6&&far<W.leash-5)f.quit=false;low=this.low();if(low&&far<.3){this.note('home');this.reset();return}f.face+=turn(to,f.face)*Math.min(1,dt*9)}
+  // on the ground between two hops. In the painted world there is always somewhere else to go, and he has a field he turns back to. Here there is one road and one fight: as long as you live he comes after you, down the stairs too, and only then hops home
+  else if(S==='stand'){if(gone&&far<.3){this.note('home');this.reset();return}f.face+=turn(to,f.face)*Math.min(1,dt*9)}
   else if(S==='hop'||S==='leap'){const leap=S==='leap',q=cl(f.st/f.len),e=leap?ss(0,1,q):q;f.x=mix(f.from[0],f.goal[0],e);f.z=mix(f.from[1],f.goal[1],e);if(!leap)f.face+=turn(to,f.face)*Math.min(1,dt*6)}
   if(S!=='hop'&&S!=='leap'&&S!=='sleep'){const q={x:f.x,z:f.z};A.keep(q,f.r,b.root.position);f.x=q.x;f.z=q.z}
   f.y+=((A.y(f.x,f.z)??f.y)-f.y)*(1-Math.exp(-dt*14));b.root.position.set(f.x,f.y,f.z);b.root.rotation.set(0,f.face,0);if(b.ring){const k=1-Math.exp(-dt*.8);b.ring.x+=(f.x-b.ring.x)*k;b.ring.y=f.y;b.ring.z+=(f.z-b.ring.z)*k}b.update(dt,{wind:this.world.wind});f.air=b.air;
   if(S==='spin')this.blades(low);if(this.f!==f||f.dead||f.state!==S)return;
   const over=f.st-f.len;
-  if(S==='stand'){if(f.st>(this.fury?W.restFury:W.rest)){const rest=0;if(!low&&f.cool<=0&&d<3.3&&(d>.9||f.hug>.2))this.plant(false,rest);else this.hop(low,d,to)}}
+  if(S==='stand'){if(f.st>(this.fury?W.restFury:W.rest)){const rest=0;if(!low&&f.cool<=0&&d<3.3&&(d>.9||f.hug>.2))this.plant(false,rest);else this.hop(gone,d,to)}}
   else if(over>=-1e-6&&S!=='sleep'){const rest=Math.max(0,over);
    if(S==='wake')this.to('stand','idle',{rest});
    else if(S==='hop')this.to('stand','idle',{rest});
@@ -73,9 +73,9 @@ export class Mind extends Foe{
    else if(S==='spin'){f.turns++;if(this.fury&&f.turns%2){f.quick=true;this.leapTo(d,low,rest);this.snd.cue('crowfree',{g:.8});b.leanV+=3;b.hatV+=8;this.splash(14)}else{f.quick=false;f.turns=0;this.to('stuck','stuck',{rest});this.showStuck()}}
    // the stake is stuck. He hauls at it, twice, and the second time it comes
    else if(S==='stuck'){this.to('stand','recover',{rest});f.cool=this.fury?W.coolFury:W.cool;this.splash(14)}}}
- hop(low,d,to){const f=this.f,p=this.pos,home=Math.hypot(HOME[0]-f.x,HOME[1]-f.z);let a=to,L=cl(d-1.9,-1.6,W.hop);if(low){a=Math.atan2(HOME[0]-f.x,HOME[1]-f.z);L=Math.min(home,W.hop);if(!this.sees(f.x,f.z,...HOME)){const r=this.arena.path(f.x,f.z,HOME[0],HOME[1]);if(r){a=Math.atan2(r[0]-f.x,r[1]-f.z);L=Math.min(W.hop,Math.hypot(r[0]-f.x,r[1]-f.z))}}}else if(!this.sees(f.x,f.z,p.x,p.z)){const r=this.arena.path(f.x,f.z,p.x,p.z);if(r){a=Math.atan2(r[0]-f.x,r[1]-f.z);L=Math.min(W.hop,Math.hypot(r[0]-f.x,r[1]-f.z))}}
+ hop(low/* it is over: home */,d,to){const f=this.f,p=this.pos,home=Math.hypot(HOME[0]-f.x,HOME[1]-f.z);let a=to,L=cl(d-1.9,-1.6,W.hop);if(low){a=Math.atan2(HOME[0]-f.x,HOME[1]-f.z);L=Math.min(home,W.hop);if(!this.sees(f.x,f.z,...HOME)){const r=this.arena.path(f.x,f.z,HOME[0],HOME[1]);if(r){a=Math.atan2(r[0]-f.x,r[1]-f.z);L=Math.min(W.hop,Math.hypot(r[0]-f.x,r[1]-f.z))}}}else if(!this.sees(f.x,f.z,p.x,p.z)){const r=this.arena.path(f.x,f.z,p.x,p.z);if(r){a=Math.atan2(r[0]-f.x,r[1]-f.z);L=Math.min(W.hop,Math.hypot(r[0]-f.x,r[1]-f.z))}}
   // never quite straight at you
-  const w=Math.abs(L)>1.5&&!low?(R()-.5)*.7:0;for(const [q,m] of [[w,1],[-w,1],[0,.7],[.7,.8],[-.7,.8],[1.3,.7],[-1.3,.7],[0,.35]]){const x=f.x+Math.sin(a+q)*L*m,z=f.z+Math.cos(a+q)*L*m;if(!(low&&home<=W.hop)&&!this.firm(x,z)||!this.sees(f.x,f.z,x,z))continue;f.from=[f.x,f.z];f.goal=[x,z];this.to('hop');return}f.st=0;if(f.cool<=0&&!low&&d<4.5)this.plant(false,0)}
+  const w=Math.abs(L)>1.5&&!low?(R()-.5)*.7:0;for(const [q,m] of [[w,1],[-w,1],[0,.7],[.7,.8],[-.7,.8],[1.3,.7],[-1.3,.7],[0,.35]]){const x=f.x+Math.sin(a+q)*L*m,z=f.z+Math.cos(a+q)*L*m;if(!(low&&home<=W.hop)&&!this.firm(x,z)||!this.sees(f.x,f.z,x,z))continue;f.from=[f.x,f.z];f.goal=[x,z];this.to('hop');return}f.st=0;if(f.cool<=0&&!this.low()&&d<4.5)this.plant(false,0)}
  // he drills in. Whether he means it shows only when the hat drops. The very first time he always does
  plant(quick,rest){const f=this.f;f.quick=quick;f.lie=!quick&&this.first&&R()<(f.hug>.5?.6:.34);this.first=true;this.to('drill',quick?'drill_quick':f.lie?'feint':'drill',{speed:this.fury?W.furyDrill:1,rest})}
  leapTo(d,low,rest){// he comes down beside you, so that where you stand is where the steel will pass
@@ -170,8 +170,8 @@ export class Mind extends Foe{
   else if(S==='wake'&&f.st<.75){const n=this.some('leak',dt*30);if(n)this.chaff(n,1.4,0,0,.25,.6)}}
  // the eye holds both of them, and where he is about to come down. Killed over the edge, it follows him into the crevasse
  gaze(t,d){const e=this.f,p=this.pos,T=this.body.fly;if(e.dead){if(!T)return[0,1.5,0];const q=T.p,k=cl(e.st*2),a=this.rig.g.yaw*Math.PI/180,gone=e.gone>=1&&e.under;if(e.under||T.deep){const m=gone?0:4.2*ss(0,6,p.y-q.y),n=gone?0:.55*k;t.set((q.x-p.x)*n+Math.sin(a)*m,0,(q.z-p.z)*n+Math.cos(a)*m);return[9,gone?1.4:4.6,gone?0:5*k]}const w=this.fx.frameBoth(t,{x:q.x,y:e.y,z:q.z,r:1.3,h:1.6},.45);return[12,4,w,3]}
-  if(this.F.fallen)return[0,1.5,0];const l=e.state==='leap'?e.goal:[e.x,e.z],q=ss(17,12,d);if(e.state==='sleep'){/* a scarecrow, over there */t.set((e.x-p.x)*.16*q,0,(e.z-p.z)*.16*q);return[2.4,1.4,0]}t.set(0,.12,0);const w=this.fx.frameBoth(t,{x:mix(e.x,l[0],.5),y:e.y,z:mix(e.z,l[1],.5),r:1.6,h:2.7},.34);t.x*=q;t.z*=q;return[8,2.6,w*q,2.2]}
- bulk(){const f=this.f,b=this.body;return{parts:[{x:f.x,y:f.y+b.air,z:f.z,r:.46,h:2.5-b.sink}],alive:!f.dead}}
+  if(this.F.fallen)return[0,1.5,0];const l=e.state==='leap'?e.goal:[e.x,e.z];if(e.state==='sleep'){/* a scarecrow, over there */const q=ss(17,12,d);t.set((e.x-p.x)*.16*q,0,(e.z-p.z)*.16*q);return[2.4,1.4,0]}t.set(0,.12,0);const w=this.fx.frameBoth(t,{x:mix(e.x,l[0],.5),y:e.y,z:mix(e.z,l[1],.5),r:1.6,h:2.7},.34);return[14,2.6,w,3]}
+ bulk(){const f=this.f,b=this.body;return{parts:[{x:f.x,y:f.y+b.air,z:f.z,r:.46,h:2.5-b.sink}],alive:!f.dead,see:.92}}
  lamps(k){const f=this.f,b=this.body,l=this.lb,X=this.fx,L=look.crow,n=X.now,h=b.burning.heat,flick=.80+.13*Math.sin(n*7.3)*Math.sin(n*3.1)+.09*Math.sin(n*17.7+Math.sin(n*5))+.06*Math.sin(n*31),eye=f.dead?b.eye*(1-cl(h*4)):b.eye;for(let i=0;i<3;i++)l.color[i]=mix(L.eyes.color[i],L.burn.color[i],cl(h*2));l.up=eye*flick*L.eyes.full+h*(flick+.12)*L.burn.full;const on=l.up>.02&&f.y>-34&&b.at.y>-34;if(this.slot===undefined||l.slot>=0)this.slot=l.slot;l.slot=on?this.slot:-1;
   // stuck, he stands out against the night more than ever: that is the opening
   const c=V(f.x,f.y+1.5-b.sink*.6+b.air,f.z);k.light({x:f.x,y:c.y-1.3,z:f.z,size:1,alive:!f.dead},c,this.rig.cam.position,X.fires());const want=f.state==='stuck'?1:0;this.bare=(this.bare||0)+(want-(this.bare||0))*(1-Math.exp(-(X.dt||0)*(want?9:5)));if(!f.dead){k.skin.strength*=1+.9*this.bare;for(const r of k.rims)r.strength*=1+.25*this.bare}return[l]}
