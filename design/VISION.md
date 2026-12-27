@@ -10,11 +10,12 @@ Dark fantasy action RPG.
 - Places and environments must look "sooo good", "as good as the snowy area that we did": the frozen shrine is the bar for every place.
 - "I want a quality product": quality comes before saving credits or time.
 - The long goal is a big open world game.
+- DO NOT LIMIT THE PLAYER (owner): "I don't want to limit the player; if he wants to run away from the boss, he can. Kind of like Elden Ring open world." Fights are not locked arenas: no walls of fire, coils or fog that pen the hero in for a whole fight. Bosses live in open places, chase, and give up when he is far away.
 - Drama and spectacle win over safe and small: the owner picked the frozen mountain shrine, the biggest layout (stair and bridge over a crevasse), the darkest lighting (storm night lit by fire), and for the boss the sunken candle-lit crypt.
 - Weapons must be interesting dark fantasy weapons, not plain historical ones: the owner turned down an ordinary greatsword, maul, spear and flail ("I want an interesting dark fantasy weapon") and chose a blade of thorn-grown black iron.
 - Weapon handling must "feel impactful and strong": the owner called the first Thorn-iron blade hold and animations "cheap and stupid". Heavy weapons need a strong stance, big wind-ups, violent strikes, a moment of impact, weight in every transition.
 - The owner judges by playing, not by screenshots. Every result must be something they can walk around in or fight in. Nothing is "done" until the owner has played it and said so.
-- The owner also likes short videos of new places to see progress (often from the phone); rough videos are fine, do not polish them.
+- The owner also likes short videos of new places to see progress (often from the phone); rough videos are fine, do not polish them. Videos shown to the owner must lie in the Director's media folder, about 25 MB each.
 - Lighting matters most to them. Flat, even, directionless light is a failure even if materials are good.
 - A still scene is a dead scene. They love a strong storm: "those chains move like crazy, and I actually like that." Wind must visibly throw chains, cloth, snow, wheat, sand, fog and fire around.
 - CAMERA (owner, 2026-12-29): always centred on the hero. It must not drift to frame an enemy, a fallen bell, an edge or anything else, and must not change with movement or situation. A place may have its own fixed pitch and distance; the mouse wheel is the player's.
@@ -32,12 +33,18 @@ Dark fantasy action RPG.
 |---|---|---|---|
 | Bellwraith | Frozen mountain shrine, storm night | `design/approved/vista-frozen-shrine-*.png` | `assets/shrine/`: approved by the owner |
 | Our Lady of the Fallen Window | Sunken Crypt Choir | `design/approved/choir-sunken-crypt.png` | `assets/choir/`: first version; owner: NOT good yet, see below |
-| Scythecrow | Burning stubble field at night, tall dead wheat in the wind, a ring of creeping fire, red moon | `design/approved/place-crow-burning-field.png` | `assets/field/`: lit, with sound, fight moved there; waits for the owner's verdict; second pass on flames, smoke, speed under way |
+| THE TWO-HEADED SERPENT, a new boss (see below); the Scythecrow is fought there for now | Burning stubble field at night, tall dead wheat in the wind, creeping fire, red moon | `design/approved/place-crow-burning-field.png` | `assets/field/`: lit, with sound; the owner LOVES this place; second pass on flames, smoke, speed under way |
 | Bottled Hand | Reliquary ossuary: bones, glass reliquaries each with a withered hand and a lamp; dry, dusty, amber; must not feel like the Lady's crypt | `design/approved/place-hand-reliquary-ossuary.png` | `assets/ossuary/`: lit, with sound, fight moved there; waits for the owner's verdict; art quality pass (camera-side foreground) under way |
 | Last Door | Abandoned glassworks: three glowing kilns, carboys, shard heaps, rain through the broken roof; grimmer than the painting | `design/approved/place-door-glassworks.png` | `assets/glassworks/`: bare place and sound in; kilns, rain, wet floor and real glass on the renderer under way |
 | Broken Wheels (a pack) | Red canyon court in a sunny desert: the one bright place in the game, hard sun, black moving shadows, still grim. The owner chose the original picture and turned down combined versions. | `design/approved/place-wheel-red-canyon-court.png` | `assets/court/`: lit (moving sun), with sound, walkable with four harmless Wheels (`gpu.html?place=court&wheels=4`); art quality pass (masonry, paving, rock, foreground) under way; pack fight not built |
 
 The Lady's fight (owner, 2026-12-29): "nowhere near done, it looks not good": the crypt's visuals are "not quite there", and the Lady herself, her animation and her look are "not there". To be reworked AFTER the four new places are finished, not before.
+
+## DECIDED: the burning field's boss is the two-headed serpent (owner)
+- "What I really love is Burning field. I actually wanna put a boss fight in there." Cold and fire in one creature, with two heads. Approved picture: `design/approved/boss-serpent-two-heads.png` ("I love the snake so much!"): an enormous serpent with a head at EACH END and no tail; one end a pale ice head (frost-crusted scales, icicle fangs, freezing mist), the other a black burning head (ember eyes, fire dripping from the fangs); the body blends from frosted white through steaming grey to charred black with glowing cracks. Each head is larger than a horse. It has no name yet.
+- NOT an arena fight: the coil is not a wall and the fire is not a fence. The serpent roams the open field, slithers fast through the wheat (a flattened lane behind it, frost on one end's trail, embers on the other's), circles, chases, and gives up and returns to its lair to coil and sleep when the hero is far away. Either head can lead; in the open it curves round the hero so both heads attack from two sides. The field must become open ground the hero can cross and leave, not a ring he is stopped inside.
+- Fight plan the owner agreed to ("sounds good"), minus the wall: the ice head lays freezing fog that turns ground and wheat white and slows the hero; the fire head sets wheat alight; where frost and fire meet, steam bursts and hides things for a moment; after a lunging bite the head lies on the ground and can be hit; each head has its own health; when one head is badly hurt the serpent changes (heads swap sides, faster, both strike together); a thrown loop of body is an attack he can roll or run out of; death: the two heads turn on each other, the body freezes from one end and burns from the other and lies still, steaming.
+- Being built: character (`js/serpent.js`, `assets/serpent/`, test page `serpent.html`); then fight rules, frost/fire/steam effects in the renderer, sound. "Don't worry about Scythecrow for now": he stays in the field only so it is playable until the serpent exists.
 
 ## DECIDED: the Broken Wheel is a pack (owner, 2026-12-29)
 Not one big Wheel: several, "much smaller than they currently are", each "relatively weak", about four "coming at you" at once. The small Wheel exists as a character (1.25 m, four looks, pack moves; `createBrokenWheel` with `size`, `look`); the pack's fight rules come next (for the court: `world.own.roll(wheel)`, `world.weather.burst`, `world.own.more`).
@@ -48,11 +55,13 @@ Not one big Wheel: several, "much smaller than they currently are", each "relati
 - Darkness follows a clock in the game (owner's wish, built): `world.clock`; N / Shift+N change the hour, T stops time. Each place has its own hours (shrine: storm dusk to grey first light, first visit 22:30; court: a real moving sun, first visit 10:30). "Never a sunny day" holds everywhere except the Wheels' desert.
 - Speed bar: 100+ fps at 1440p on an RTX 4070 in a fight. Field and ossuary sit only just at it and were never measured on a free graphics card.
 
-## DECIDED: weapons in two hands (owner, 2026-12-28)
-- The hero can pick up and hold a weapon in each hand. Left click uses the left-hand weapon, right click the right-hand weapon.
+## DECIDED: the hero's fighting system (owner, 2026-12-28, extended since)
+- A weapon in the left hand and a weapon in the right hand. Left click uses the left-hand weapon, right click the right-hand weapon.
 - Free flow: every click is that hand's next strike; alternating hands is quicker and more fluid than repeating one hand, so left-right-left becomes a natural rhythm. No memorised combo strings.
+- LEFT + RIGHT TOGETHER is a combined move, and what it is DEPENDS ON THE PAIR of weapons held: some pairs get a big joint attack, some a guard or parry, some a trick (for example torch + dagger might throw fire). Every pair of weapons should get its own. Rules being built on the try-out page (first designs: torch + sword a blinding two-step that sets alight; torch + dagger a thrown gout of fire; dagger + sword a cross-parry and riposte; Thorn-iron blade a planted guard and shove).
 - The torch is a left-hand weapon like any other: left click swings it (fire, light). Laying it down means fighting darker, with only the belt lantern.
 - A two-handed weapon takes both hands, and left click and right click are two different sets of moves.
+- RELICS: the hero carries ONE relic at a time. Each relic gives one special skill, limited by a COOLDOWN (use it, wait some seconds, use it again). Choosing the relic is a big decision. The slot is being built with stand-in relics; real relics need designs and concept art (interesting dark fantasy objects, like the weapons).
 - Built: longsword (his existing strikes), torch, dagger; rules in `js/weapons.js` + `js/weapons.json`, hero side in `js/hero.js` / `js/held.js`, try-out page `gpu-weapons.html` (Q / E take up with left / right hand, hold to lay down). Being wired into the real fights (Finn).
 - First real two-hander (approved 2026-12-29): the Thorn-iron blade, `design/approved/weapon-thorn-iron-blade.png`. Model from Tripo (`assets/weapons/thornblade.glb`), pitted iron with a thin ember-red seam; tip 1.70 m from the grip; second set of carry and strikes (heavy, `impact` events, own click memory) merged and waiting for the owner's verdict. Known weak: its swing streak is dim and the blade is hard to see at the moment of impact (renderer work under way); its new sounds exist in `snd/fight/` but are not wired (`snd/fight/WIRING.md`).
 - Open with the owner: any weapon in either hand (as built) or torch left / sword right only.
@@ -62,7 +71,7 @@ Not one big Wheel: several, "much smaller than they currently are", each "relati
 - The 3D game in `game/vista/` (three.js r188 vendored, no build step, no CDN at runtime): five places on WebGPU (shrine, crypt, field, court, ossuary) plus the bare glassworks; the hero with storm cloth and moves for being grabbed, thrown, pulled, crushed and knocked flying; six enemies as 3D characters (Bellwraith, Broken Wheel big and small, Scythecrow, Bottled Hand, Last Door, the boss Our Lady of the Fallen Window); six playable fights on `gpu-fight.html`.
 - Sound: nobody on the crew can reliably hear. All sound (places and the 48 rebuilt fight sounds) is measured, not listened to; the owner's ears are the only judge. Each sound report lists what to listen for.
 - Not built: the Grave Snail (needs the owner's decision on what it revives).
-- Open with the owner: how deadly the bridge edge is; enemy health in 3D (fights last 9–36 s with painted numbers, shorter with two weapons); the Lady is much harder at the hero's 4.6 m/s than at 6.1.
+- Open with the owner: how deadly the bridge edge is; enemy health in 3D (fights last 9–36 s with painted numbers, shorter with two weapons); the Lady is much harder at the hero's 4.6 m/s than at 6.1; whether the other fights' places should also be opened up so the hero can leave.
 
 ## The look
 - Camera: from above, classic action RPG camera, centred on the hero at all times, in perspective and close enough that materials read. Each place has its own fixed pitch and distance (the field's is low to show the horizon and moon).
@@ -70,7 +79,7 @@ Not one big Wheel: several, "much smaller than they currently are", each "relati
 
 ## Shared measures and assets
 - Metres, Y up in glTF, camera looks toward -Z, screen right is +X. Places and props are delivered bare; the renderer adds snow, frost, ice, water, wetness, fire, dust and light.
-- Sound `game/vista/snd/<place>/`, hero `assets/hero/`, weapons `assets/weapons/`, enemies `assets/bell|wheel|crow|hand|door|lady/`.
+- Sound `game/vista/snd/<place>/`, hero `assets/hero/`, weapons `assets/weapons/`, enemies `assets/bell|wheel|crow|hand|door|lady|serpent/`.
 - Assets: hand-made here, CC0 scans (Poly Haven, ambientCG), or generated with Tripo from approved concept art. Tripo: the owner upgraded to the Max plan (25,000 credits a month) and said NOT to limit credit use: use it wherever it makes the result better, and regenerate compromises. Still report roughly how many generations were used. Meshy has 6 credits left: do not use it. Nothing sent to an outside service may contain the owner's name, e-mail or the project's name. Generated models are cleaned up to the bar (no baked light, true PBR, sane budgets). Credits files list every source. Nothing with an unclear licence. Nothing taken from another game.
 
 ## Working rules

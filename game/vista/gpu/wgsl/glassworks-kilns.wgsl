@@ -1,0 +1,5 @@
+// The three mouths of the glassworks (assets/glassworks/anchors.json): middle, width, which way they look, height. Their lamps are the first three in the list (js/place-glassworks.js), so whatever they do just now stands there
+struct Mouth{c:vec3f,w:f32,d:vec3f,h:f32}
+const MOUTH=array<Mouth,3>(Mouth(vec3f(.053,1.859,-8.712),2.08,vec3f(0.,0.,1.),2.2),Mouth(vec3f(-8.045,1.08,-6.705),1.36,vec3f(.7174,0.,.6967),1.45),Mouth(vec3f(7.242,1.14,-7.264),1.37,vec3f(-.7174,0.,.6967),1.47));
+// how much of a mouth a look from P along R finds: 0..1. bx, by: how blurred, metres for every metre of the way, sideways and up and down
+fn mouthSeen(k:i32,P:vec3f,R:vec3f,bx:f32,by:f32)->f32{let M=MOUTH[k];let dn=dot(R,M.d);if(dn>-.03){return 0.;}let t=dot(M.c-P,M.d)/dn;if(t<=.02){return 0.;}let q=P+R*t-M.c;let x=abs(q.x*M.d.z-q.z*M.d.x);let ax=bx*t+.05;let ay=by*t+.05;let hw=M.w*.5;let hh=M.h*.5;/* an arch, not a box */let top=hh*(1.-.38*sat(x/hw)*sat(x/hw));let sx=smoothstep(hw+ax,hw-ax,x);let sy=smoothstep(top+ay,top-ay,q.y)*smoothstep(-hh-ay,-hh+ay,q.y);return sx*sy*sat(-dn*6.)*(hw/(hw+ax*.5))*(hh/(hh+ay*.5));}

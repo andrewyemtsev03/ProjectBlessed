@@ -17,7 +17,7 @@ class Arena{
   const C=.25,b=this.b,w=this.gw=Math.ceil((b.max.x-b.min.x)/C),h=this.gh=Math.ceil((b.max.z-b.min.z)/C);this.C=C;this.g=new Uint8Array(w*h);this.hy=new Float32Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=b.min.x+(i+.5)*C,z=b.min.z+(j+.5)*C;let ok=1;for(let a=0;a<8&&ok;a++)if(!this.on(x+Math.cos(a*.785)*.38,z+Math.sin(a*.785)*.38,.3))ok=0;this.g[j*w+i]=ok;this.hy[j*w+i]=ok?this.y(x,z):0}}
  y(x,z){return this.w.ground(x,z)}
  top(x,z){const b=this.b,N=this.N,i=(x-b.min.x)/(b.max.x-b.min.x)*N|0,j=(b.max.z-z)/(b.max.z-b.min.z)*N|0;return i<0||j<0||i>=N||j>=N?-99:this.h[j*N+i]}
- on(x,z,pad=0){if(this.y(x,z)===null)return false;for(const s of this.sol)if(Math.hypot(x-s[0],z-s[1])<s[2]+pad)return false;for(const s of this.box)if(x>s[0]-pad&&x<s[2]+pad&&z>s[1]-pad&&z<s[3]+pad)return false;return true}
+ on(x,z,pad=0){if(this.y(x,z)===null)return false;for(const s of this.sol){const a=x-s[0],b=z-s[1],r=s[2]+pad;if(a*a+b*b<r*r)return false}for(const s of this.box)if(x>s[0]-pad&&x<s[2]+pad&&z>s[1]-pad&&z<s[3]+pad)return false;return true}
  // open air: nothing under it for more than a man's height
  air(x,z,y){return this.y(x,z)===null&&this.top(x,z)<y-1.7}
  // metres from here until the stone ends in open air, going that way. null: it does not, or something stands there. The outermost stones are no place to walk, but one can roll across them
@@ -87,7 +87,7 @@ export class Fight{
   else if(this.state==='slash'){const t=this.st,w=this.sw;if(t<w.wind+.03)this.face+=diff(this.turn,this.face)*Math.min(1,dt*34);if(t<w.step){const v=2*this.lunge/w.step*(1-t/w.step);vx=Math.sin(this.turn)*v;vz=Math.cos(this.turn)*v}if(!this.whoosh&&t>w.hit-.115){this.whoosh=true;this.snd.swing(w.dir)}if(!this.did&&t>=w.hit){this.did=true;this.strike()}if(t>=w.move&&Math.hypot(ix,iz)>.05){this.state='free';this.quiet(.16);this.far=Math.min(this.far,.10)}else if(t>=w.end)this.state='free'}
   else if(this.state==='hurt'){const k=Math.max(0,1-this.st/.3);vx=this.kb[0]*k;vz=this.kb[1]*k;this.face+=diff(Math.atan2(-this.kb[0],-this.kb[1]),this.face)*Math.min(1,dt*(this.laid?45:16));if(this.st>.42)this.state='free'}
   else if(this.state==='fallen'){const k=Math.max(0,1-this.st/.4);vx=this.kb[0]*k;vz=this.kb[1]*k}
-  const ac=this.state==='free'?Math.min(1,dt*14):1;this.vel[0]+=(vx-this.vel[0])*ac;this.vel[1]+=(vz-this.vel[1])*ac;const n=Math.ceil(Math.hypot(...this.vel)*dt/.1)||1,f=this.f,loose=['dodge','hurt','fallen'].includes(this.state);
+  const ac=this.state==='free'?Math.min(1,dt*14):1;this.vel[0]+=(vx-this.vel[0])*ac;this.vel[1]+=(vz-this.vel[1])*ac;/* a place without a fence (place-field.js) holds him back where it ends */if(this.world.place.verge)this.vel=this.world.place.verge(p.x,p.z,...this.vel);const n=Math.ceil(Math.hypot(...this.vel)*dt/.1)||1,f=this.f,loose=['dodge','hurt','fallen'].includes(this.state);
   for(let i=0;i<n;i++){const was={x:p.x,z:p.z};p.x+=this.vel[0]*dt/n;p.z+=this.vel[1]*dt/n;if(loose&&this.leaves(p,was,this.vel,this.left()))return this.plunge();if(this.state!=='dodge'&&this.him.solid()){const dx=p.x-f.x,dz=p.z-f.z,q=Math.hypot(dx,dz)||.01,o=L.R0+f.r-q;if(o>0&&Math.abs(p.y-f.y)<2){p.x+=dx/q*o*.6;p.z+=dz/q*o*.6;this.him.shove(dx/q*o*.4,dz/q*o*.4)}}if(!this.out)this.arena.keep(p,L.R0,was);}
   if(this.out&&this.state!=='dodge'&&this.state!=='hurt'&&this.state!=='fallen')this.out=false;const gy=this.arena.y(p.x,p.z)??p.y;p.y+=(gy-p.y)*Math.min(1,dt*18);if(Math.abs(gy-p.y)>1.2)p.y=gy}
  // metres a roll or a throw still has in it
