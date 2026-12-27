@@ -56,7 +56,7 @@ def water_lap():
     for ch in range(2): o.append(unit(lp(level_out(quilt(41, [s], rng, 7, 2), 1.5, .55, True), 3800))*.8+.55*unit(quilt(41, [l], rng, 7, 2.5)))
     return [np.stack(o, 1)*drift(n, rng, 4, 3)[:, None]]
 def water_trickle():
-    rng = R(104); g = unit(squash(unit(hp(cut('x_gutter', 4, 53), 700, 3))*.12)); s = unit(unwhistle(hp(cut('x_stream', .1, 7), 350, 3), 1)); y = .8*quilt(33, [g], rng, 7, 2)+.6*quilt(33, [s], rng, 5, 2); return [lp(y, 9000)]
+    rng = R(104); g = unit(squash(unit(hp(cut('x_gutter', 4, 53), 700, 3))*.12)); s = unit(unwhistle(hp(cut('x_stream', .1, 7), 350, 3), 1)); y = quilt(33, [g], rng, 7, 2)*drift(33*SR, rng, .7, 6)+.22*quilt(33, [s], rng, 5, 2); return [lp(y*drift(33*SR, rng, 2.5, 5), 7000)]     # it comes and stops: a wall that weeps, no stream
 def candle_bed():
     """hundreds of small flames: a breath of hiss, and each now and then shivers"""
     rng = R(105); n = 35*SR; h = unit(unwhistle(hp(cut('x_fuse2', .05, 7.8), 900), 1)); f = unit(unwhistle(hp(cut('f_rumble', .5, 42), 140), 1)); o = []
@@ -139,13 +139,14 @@ HEEL = [.70, 1.45, 2.23, 2.97, 3.79, 5.31, 6.92, 7.68, 8.49, 9.26, 11.54, 12.24,
 def heel(i, r, f): return hit(fade(lp(hp(speed(cut('s_slow', HEEL[i % 30]-.01, HEEL[i % 30]+.16), r), 55), f), .004, .09))      # the boot meets the flagstone, through water
 def wade(i, r, L=.5): t = WADE[i % 31]; return hit(fade(unwhistle(hp(speed(cut('x_wade', t-.02, t+L), r), 170, 3), .7, 4096), .008, .16))
 def pud(i, r, L=.34, lo=260): t = PUD[i % 32]; return hit(fade(hp(speed(cut('s_puddle', t-.012, t+L), r), lo), .003, .14))
+def dull(x): return unwhistle(unwhistle(x, 1, 1024), .8, 4096)      # takes the hollow bubble out of a splash
 def step_water():
-    rng = R(120); return [prompt(fade(add((wade(i, rng.uniform(.84, .96)), 0, 0), (pud(i*7+3, rng.uniform(.72, .88)), .012, -5), (heel(i, .8, 380), .02, -3), (lp(pud(i*5+11, .95, .2, 700), 5000), rng.uniform(.2, .3), -15)), .005, .15), .014) for i in range(20)]
+    rng = R(120); return [prompt(fade(add((wade(i, rng.uniform(.82, 1.04)), 0, 0), (dull(pud(i*7+3, rng.uniform(.78, 1.12))), rng.uniform(.004, .03), -rng.uniform(5, 10)), (heel(i*11+2, rng.uniform(.7, 1.), rng.uniform(200, 340)), rng.uniform(.012, .03), -rng.uniform(7, 14)), (lp(pud(i*5+11, .95, .2, 700), 5000), rng.uniform(.16, .32), -rng.uniform(11, 18))), .005, .15), .014) for i in range(20)]
 def step_water_run():
     rng = R(121); sp = [('x_sp3', 1.6), ('x_sp3', 3.35), ('x_sp3', 5.9), ('x_sp3', 6.9), ('x_sp3', 7.75), ('x_sp3', 9.7), ('x_sp3', 10.6), ('x_sp2', 2.0), ('x_sp2', 2.9), ('x_sp2', 3.7), ('x_sp2', 7.8), ('x_sp2', 8.94), ('x_man', 2.0), ('x_man', 3.7), ('x_man', 5.3)]; out = []
     for i in range(22):
-        k, t = sp[i % 15]; s = hit(fade(swell(unwhistle(hp(speed(cut(k, t, t+.55), rng.uniform(.95, 1.2)), 330, 3), .9, 4096), .22, 1.4), .01, .2))
-        out.append(prompt(fade(add((pud(i*5+1, rng.uniform(.62, .8), .36, 160), 0, 0), (wade(i*3+2, rng.uniform(.95, 1.1), .42), .004, -3), (heel(i*7+4, .72, 420), .006, -1.5), (s, .02, -4.5), (lp(pud(i*11, 1.1, .2, 800), 6000), rng.uniform(.16, .26), -13)), .004, .16), .012))
+        k, t = sp[i % 15]; big = [0, -4, 1, -7, -2][i % 5]; s = hit(fade(swell(unwhistle(hp(speed(cut(k, t, t+rng.uniform(.34, .5)), rng.uniform(1., 1.35)), 330, 3), .9, 4096), rng.uniform(.14, .32), 1.6), .01, .16))       # no two strides throw up the same: a full one, a flat one, a toe that only skims
+        out.append(prompt(fade(add((dull(pud(i*5+1, rng.uniform(.8, 1.15), rng.uniform(.2, .3), 190)), 0, -4+big*.5), (wade(i*3+2, rng.uniform(.95, 1.3), rng.uniform(.28, .42)), rng.uniform(0, .02), -1), (heel(i*7+4, rng.uniform(.68, .95), rng.uniform(240, 420)), .006, -rng.uniform(3, 9)), (s, rng.uniform(.01, .04), -5+big), (lp(pud(i*11, rng.uniform(1., 1.5), .2, 800), 6000), rng.uniform(.12, .28), -rng.uniform(9, 17))), .004, .14), .012))
     return out
 def rush(k, a, L, lo=220): return unit(level_out(clean(k, a, a+L, lo, .9), .25, .5))
 def tub(t, L, r=1.): return hit(fade(speed(hp(cut('x_tub', t, t+L), 60), r), .006, L*.45))

@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf8"><title>The reliquary ossuary: listening room</title>
+<!-- Serve the repository root:  npx --yes http-server . -p 8130 -c-1   then open http://127.0.0.1:8130/tools/vista/sound/ossuary.html -->
+<style>body{margin:0;background:#100d0b;color:#cfc8c0;font:14px/1.5 "Segoe UI",sans-serif}main{max-width:760px;margin:auto;padding:24px}h1{font-size:19px}h2{font-size:14px;color:#e0a868;margin:20px 0 6px}
+button{background:#2a211b;color:inherit;border:1px solid #4d4036;padding:7px 12px;margin:0 6px 6px 0;font:inherit;cursor:pointer}button:hover{border-color:#d08a45}#go{font-size:16px;background:#8a4f1e}canvas{background:#17120f;cursor:crosshair}pre{color:#9c9187;white-space:pre-wrap}label{margin-right:18px}</style>
+<main><h1>The reliquary ossuary</h1>
+<button id="go">Start</button><button id="demo">Demo: stand still, walk to the lamps, over bone and dust, across the broken jar, a fall</button> <span id="say">silent until you press a button</span>
+<h2>Click to walk there, hold Shift to run</h2><canvas id="map" width="380" height="380"></canvas>
+<p><label>Lamps <input type="range" id="lamps" min="0" max="1" step=".01" value="1"></label></p>
+<h2>The hero, on <select id="on"><option value="">the floor that lies there<option>tile<option>dust<option>bone<option>glass</select></h2><div id="hero"></div><h2>The ossuary</h2><div id="room"></div><h2>What breaks, for the fight</h2><div id="glass"></div><pre id="log"></pre></main>
+<script type="module">
+import { createSound } from '../../../game/vista/js/sound.js';
+const $ = id => document.getElementById(id), sound = createSound({ base: '../../../game/vista/snd/', place: 'ossuary' }), ear = { x: 1, y: 0, z: 7 }, M = 14;
+// the same defaults as in sound.js, only to draw them
+const map = { dust: [[-6.5, 5], [6, -6], [8, 3]], bone: [[-8, -4.5], [5.5, 7.5], [-4, 8.5]], glass: [[0, 0]], lamps: Array.from({ length: 16 }, (_, i) => { const a = (i + .5) / 8 * Math.PI; return [Math.sin(a) * 11.3, Math.cos(a) * 11.3]; }) };
+// [x, z, metres a second, seconds to stand there]
+const ROUTE = [[1, 7, 1.9, 8], [-3, 8.6, 1.9, 0], [-5.2, 8.2, 1.9, 0], [-7.2, 4.6, 1.9, 0], [-10, 1.5, 1.9, 6], [-8.6, -3.6, 1.9, 0], [-7.2, -5.2, 1.9, 0], [-1.5, -1, 4.6, 0], [1.6, .9, 1.9, 1], [5, 6.6, 4.6, 0], [2, 6, 1.9, 9]];
+let goal = null, run = false, stride = 0, demo = null, was = performance.now(), clock = 0, log = [];
+$('go').onclick = () => { $('say').textContent = 'loading'; return sound.start().then(() => $('say').textContent = 'playing'); };
+$('demo').onclick = async () => { ear.x = 1; ear.z = 7; await $('go').onclick(); demo = { t: 0, leg: 0, still: 0 }; };
+const button = (box, name, f) => { const b = document.createElement('button'); b.textContent = name; b.onclick = f; $(box).append(b); };
+for (const k of ['roll', 'slide', 'fall', 'rise', 'drag']) button('hero', k, () => sound.splash(k, { pos: ear, surface: $('on').value }));
+const spots = { earth: [0, 5, 0], grit: [4, .1, -6], shift: [-10, 1.4, -6], creak: [6, 4, 5], tick: [-9, 1.6, 6], breath: [9, 1.6, 6], glass: [10, 1.6, 3], moth: [-11, 1.6, 2] };
+for (const k of Object.keys(spots)) button('room', k, () => sound.detail(k, spots[k]));
+for (const k of ['belljar', 'reliquary', 'bones', 'splinters', 'scatter']) button('glass', k, () => sound.shatter(k, { pos: [ear.x + 2, .8, ear.z - 2] }));
+$('map').onclick = e => { goal = [(e.offsetX - 190) / M, (e.offsetY - 190) / M]; run = e.shiftKey; };
+function move(dt) {
+  let v = 0, tx = ear.x, tz = ear.z, gust = 0; clock += dt;
+  if (demo) {
+    const t = demo.t += dt, w = ROUTE[demo.leg]; window.__demo = t;
+    if (demo.leg === 10 && demo.still > (demo.fell ? 4.4 : 2)) { if (demo.fell !== 2) sound.splash(demo.fell ? 'rise' : 'fall', { pos: ear }); demo.fell = demo.fell ? 2 : 1; }
+    if (!w) { demo = null; window.__done = true; } else { [tx, tz, v] = w; run = v > 3; if (Math.hypot(tx - ear.x, tz - ear.z) < .05) { v = 0; if ((demo.still += dt) >= w[3]) { demo.still = 0; demo.leg++; if (!w[3]) v = w[2]; } } }
+  } else {
+    if (goal) { [tx, tz] = goal; v = run ? 4.6 : 1.9; if (Math.hypot(tx - ear.x, tz - ear.z) < .1) { goal = null; v = 0; } }
+  }
+  const d = Math.hypot(tx - ear.x, tz - ear.z), s = Math.min(d, v * dt); if (d > 0) { ear.x += (tx - ear.x) / d * s; ear.z += (tz - ear.z) / d * s; }
+  if (v && (stride -= dt) <= 0) { stride = (v > 3 ? .33 : .54) * (.97 + Math.random() * .06); log.push(sound.footstep({ pos: { ...ear }, surface: $('on').value || undefined, weight: v > 3 ? 1.25 : .95 })); } if (!v) stride = 0;
+  return gust;
+}
+function frame(now) { const dt = Math.min(.1, (now - was) / 1000); was = now; move(dt); sound.update(dt, { listener: ear, lamps: +$('lamps').value, fires: window.__fires || [] }); requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+setInterval(() => { const c = $('map').getContext('2d'), dot = (l, col, r) => { c.fillStyle = col; for (const [x, z] of l) { c.beginPath(); c.arc(190 + x * M, 190 + z * M, r * M, 0, 7); c.fill(); } }; c.clearRect(0, 0, 380, 380); c.strokeStyle = '#6b5a48'; c.beginPath(); c.arc(190, 190, 11 * M, 0, 7); c.stroke(); dot(map.dust, '#3a332b', 1.6); dot(map.bone, '#8d8065', 1.2); dot(map.glass, '#5f7a70', 1.7); dot(map.lamps, '#c4822a', .3); dot([[ear.x, ear.z]], '#e8d9c4', .35); if (sound.ready) { const d = sound.debug(); $('log').textContent = Object.entries(d.levels).map(([k, l]) => `${k} ${l.rms.toFixed(0)} dB`).join('   ') + '\n' + Object.entries(d.variations).map(([k, n]) => `${k} ${d.played[k] || 0} (${n})`).join('   '); } }, 200);
+window.__sound = sound; window.__ear = ear; window.__steps = log; window.__set = o => { for (const k in o) $(k).value = o[k]; };
+</script>

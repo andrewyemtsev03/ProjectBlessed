@@ -89,9 +89,9 @@ def wind_base():
 def wind_spindrift():
     rng = np.random.default_rng(12); n = 31*SR; shared = drift(n, rng, 1.4, 5); o = []
     for ch in range(2):
-        hiss = ring(n, rng, lambda f: band(f, 2600, 8500, 2)/f**.35)*shared*drift(n, rng, .35, 4)
-        g = np.zeros(n); at = rng.integers(0, n, 31*1100); g[at] = rng.lognormal(0, .45, len(at))*rng.choice([-1, 1], len(at)); g = unit(eq(g, lambda f: band(f, 3000, 9500, 2)))*shared**1.6
-        o.append(hiss+.4*g)
+        hiss = ring(n, rng, lambda f: band(f, 2000, 7000, 1.4)/f**.6)*shared*drift(n, rng, .35, 4)
+        g = np.zeros(n); at = rng.integers(0, n, 31*1100); g[at] = rng.lognormal(0, .45, len(at))*rng.choice([-1, 1], len(at)); g = unit(eq(g, lambda f: band(f, 2200, 7000, 1.5)))*shared**1.6
+        o.append(hiss+.25*g)
     return [np.stack(o, 1)]
 def wind_crevasse():
     rng = np.random.default_rng(13); n = 37*SR; d, p, b = unit(level_out(cut('w_dull', .8, 42.2))), unit(level_out(cut('w_prairie', 36, 70))), unit(level_out(cut('w_blust', 9.8, 47.2))); o = []
@@ -163,6 +163,7 @@ def steps(k, times, a, b, f, r=1, out=.12): return [prompt(hit(fade(hp(speed(cut
 def step_snow(): return steps('s_crunch', [1.97, 3.33, 4.59, 5.95, 6.45, 7.69, 8.40, 9.59, 10.93, 15.97], .03, .5, 110, .95, .16)
 def step_deepsnow():
     d = steps('s_deep', [4.86, 10.62, 14.34, 19.06, 24.82, 28.57, 33.33, 37.89, 41.76], .06, .72, 90, .86, .25); c = steps('s_crunch', [2.72, 7.17, 12.04, 13.42, 14.78, 17.28, 17.84, 18.46, 5.28], .03, .45, 160, .7, .2)
+    for i in (0, 1): n = len(d[i]); d[i] = hit(fade(lp(damp(d[i], 5.5), 3200)*np.minimum(1, .35+np.arange(n)/SR/.05), .015, .2))       # these two went off like a bang and kept caving in
     return [add((a, 0, 0), (lp(b, 5000), .05, -9)) for a, b in zip(d, c)]
 def step_stone():
     s = steps('s_stone', [.12, .84, 1.49, 2.89, 4.30, 5.03, 7.53, 13.82, 14.60], .02, .3, 90, .92, .2); g = [hit(fade(hp(cut('a_debris', t, t+.32), 900), .03, .2)) for t in (3.2, 5.9, 6.2, 10.8, 11.0, 18.6, 19.4, 20.0, 20.8)]
