@@ -14,7 +14,6 @@
   "pick": "(above) reach: from how far he goes to a thing, up: how much higher or lower it may lie, lies: which way a weapon for both hands points as pickup_two lifts it, against his face (radians, measured from the clip)",
   "ground": "(above) the lamp of a torch that lies: how far over the flame's foot, how wide the flame is, metres, and how strong (up, 1 as in his hand). The wider, the less it burns out the snow beside it; farther off nothing changes",
   "burn": "each: harm a second, for: seconds. Struck again it starts anew, it does not add up",
-  "element": "bless, chaos, fate or null; a move can have its own. Nothing here acts on it, it travels with every blow (TwoHands.change)",
   "moves": "clip, dir 1 from his right or -1 from his left, and of the seconds: step wind hit cut dodge move flow again end far. flow: from then on the OTHER hand may strike, again: the same hand, far: how long its next move is remembered (0: it begins anew)"
  },
  "rhythm": {"keep": 0.46, "queue": 2, "hold": 0.38, "rest": 0.30, "after_roll": 0.36, "after_hurt": 0.30, "flow_weight": 0.85, "again_weight": 1},
@@ -24,26 +23,26 @@
  "ground": {"at": [0, 0.2, 0], "radius": 0.28, "up": 0.85},
  "weapons": {
   "longsword": {
-   "name": "Longsword", "hands": "one", "thick": 0.17, "reach": 2.15, "stand": 0.95, "step": [1.7, 1.05, 0.6], "damage": [31, 42], "weight": 1, "stop": 0.095, "element": null, "sound": "sword",
+   "name": "Longsword", "hands": "one", "thick": 0.17, "reach": 2.15, "stand": 0.95, "step": [1.7, 1.05, 0.6], "damage": [31, 42], "weight": 1, "stop": 0.095, "sound": "sword",
    "moves": {"l": [{"clip": "attack_l", "dir": -1, "far": 0.70}, {"clip": "attack_back_l", "dir": 1}], "r": [
     {"clip": "attack", "dir": 1, "step": 0.16, "wind": 0.13, "hit": 0.2095, "cut": 0.245, "dodge": 0.27, "move": 0.38, "again": 0.44, "end": 0.94, "far": 0.70, "fade": 0.07},
     {"clip": "attack_back", "dir": -1, "step": 0.17, "wind": 0.115, "hit": 0.1824, "cut": 0.235, "dodge": 0.26, "move": 0.37, "again": 0.42, "end": 0.52, "far": 0, "fade": 0.095}
    ]}
   },
   "torch": {
-   "name": "Torch", "hands": "one", "light": true, "thick": 0.24, "stand": 0.80, "step": [1.7, 1.05, 0.6], "damage": [18, 24], "weight": 0.8, "stop": 0.07, "burn": {"each": 5, "for": 3}, "element": null, "sound": "torch",
+   "name": "Torch", "hands": "one", "light": true, "thick": 0.24, "stand": 0.80, "step": [1.7, 1.05, 0.6], "damage": [18, 24], "weight": 0.8, "stop": 0.07, "burn": {"each": 5, "for": 3}, "sound": "torch",
    "moves": {"l": [{"clip": "torch_1", "dir": -1}, {"clip": "torch_2", "dir": 1}, {"clip": "torch_3", "dir": -1, "damage": [24, 32], "weight": 1.2}],
     "r": [{"clip": "torch_r_1", "dir": 1}, {"clip": "torch_r_2", "dir": -1}, {"clip": "torch_r_3", "dir": 1, "damage": [24, 32], "weight": 1.2}]}
   },
   "dagger": {
-   "name": "Dagger", "hands": "one", "thick": 0.20, "stand": 0.56, "step": [2.0, 1.05, 0.5], "damage": [14, 19], "weight": 0.5, "stop": 0.045, "glint": 0.12, "shine": 0.14, "element": null, "sound": "dagger",
+   "name": "Dagger", "hands": "one", "thick": 0.20, "stand": 0.56, "step": [2.0, 1.05, 0.5], "damage": [14, 19], "weight": 0.5, "stop": 0.045, "glint": 0.12, "shine": 0.14, "sound": "dagger",
    "moves": {
     "l": [{"clip": "dagger_l_1", "dir": -1}, {"clip": "dagger_l_2", "dir": 1}, {"clip": "dagger_l_3", "dir": -1, "damage": [19, 26], "weight": 0.8}],
     "r": [{"clip": "dagger_r_1", "dir": 1}, {"clip": "dagger_r_2", "dir": -1}, {"clip": "dagger_r_3", "dir": 1, "damage": [19, 26], "weight": 0.8}]
    }
   },
   "thornblade": {
-   "name": "Thorn-iron blade", "hands": "two", "thick": 0.24, "grace": 0.45, "stand": 1.25, "step": [1.7, 1.25, 1.1], "damage": [64, 82], "weight": 2, "stop": 0.13, "arc": 1.9, "element": "chaos", "sound": "thorn",
+   "name": "Thorn-iron blade", "hands": "two", "thick": 0.24, "grace": 0.45, "stand": 1.25, "step": [1.7, 1.25, 1.1], "damage": [64, 82], "weight": 2, "stop": 0.13, "arc": 1.9, "sound": "thorn",
    "glow": {"rest": 2.2, "lit": 1.2, "lies": 3, "strike": 1.5, "hit": 3, "cools": 2.4, "color": [1, 0.03, 0.06], "lamp": [0.05, 1.7, 0.5], "range": 1.5, "up": 0.42, "trail": 1.6},
    "moves": {
     "l": [{"clip": "thorn_1", "dir": 1}, {"clip": "thorn_2", "dir": -1}, {"clip": "thorn_3", "dir": 1, "damage": [84, 106], "weight": 2.6, "stop": 0.15, "arc": 2.4}],

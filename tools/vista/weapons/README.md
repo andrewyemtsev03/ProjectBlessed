@@ -27,11 +27,10 @@ The longsword's two strikes are `RULE.SWING`, `RULE.REACH`, `RULE.ARC` and `RULE
 That is all it takes; `fights.mjs` does exactly this to pages that know nothing of it. Nothing in `fight.js` is changed: `arm` wraps `hero1`, `strike`, `pose`, `step`, `reset` of that one Fight, its `input`, `snd.swing`, `fx.setLamps` and `fx.edge.add`, and says at each place which lines it stands for. Moving it into `fight.js` for good means putting those pieces where they say.
 
 - Buttons are heard through `mousedown`, not `pointerdown`: with one button held, pressing the second sends no `pointerdown`.
-- `F.sw` is the strike. It has every field of a `SWING` entry, and `hand`, `weapon`, `how` (`fresh`, `flow`, `again`), `weight`, `element`.
+- `F.sw` is the strike. It has every field of a `SWING` entry, and `hand`, `weapon`, `how` (`fresh`, `flow`, `again`), `weight`.
 - An enemy is told of a blow through the calls he has (`hurt`, `cut`). His count towards a stagger (`f.poise`) goes up by the weight of the blow instead of by one.
 - Fire (`burn`) takes health directly and never the last point: killing is left to a blow, so that every enemy dies the way his file says.
 - `A.on((what,d)=>…)` tells of `swing`, `hit`, `burn`, `took`, `laid`, `empty`, and of `buries` and `frees` (`{p,weapon}`: the Thorn-iron blade goes into the ground at p, and he has it out again). `A.stuck` is true between the two.
-- `A.hands.change.push(blow=>{…})` may change a blow before it lands (`dmg`, `burn`, `element`, `extra`): the place for Bless, Chaos and Fate.
 - `A.marks` are others he can strike besides the enemy: `{id,x,y,z,r,h,open,hurt(blow),burn(dmg)}`.
 
 - `await A.put('dagger',{x,z,yaw})` lays a thing into the world; `A.take(h)`, `A.lay(h)` are what Q and E do.
@@ -49,7 +48,6 @@ For the renderer there are only numbers and calls it had already. A torch on the
 - Left: three wide cuts (`arc` up to 2.4 rad to either side), every one meets whoever stands in its way. Right: rip, bury, lunge. While it is buried nothing is allowed: `dodge`, `move`, `flow` and `again` of `thorn_bury` all come after `timing.frees`; only a wound takes him out of it.
 - `weight` 2 to 3.6: the Bellwraith counts to 5 until he staggers. It is not lessened by going from button to button, as it is from hand to hand.
 - `glow` in `weapons.json` drives what is in its cracks, as numbers: `item.glow` for the surface (hero.js multiplies his own `swell` in), and the one lamp a fight has for blows (`fx.lh`, `stage.hitAt`), which goes with the blade while he holds it. The way of the blade takes its colour from that lamp; `trail` is its strength. `edge.wgsl` has no colour of its own to give it, so beside a fire it turns pale.
-- Chaos: every blow has `element:'chaos'` and goes through `A.hands.change`; `buries` and `frees` are told. Nothing acts on it yet.
 - It lies with its grip at `at`, not its middle; `pick.lies` is the way `pickup_two` lifts it, so that he goes round to stand to it rightly.
 
 From the game camera (`shots/16-thorn-thickness.jpg`, at rest, by a fire and in the shade, as it is, 1.35 and 1.7 times as thick): in the shade the glow is enough, on firelit stone only the thickness helps.

@@ -14,11 +14,11 @@ export const HANDS=['l','r'];
 const SECONDS=['step','wind','hit','cut','dodge','move','flow','again','end'];
 // one move: what weapons.json says, and for the rest what the hero knows about the clip
 export function move(m,w,clip,last,grace=0){const d=clip||{},t=d.timing||{},rate=m.rate||1,hit=t.hit??d.events?.find(e=>e.name==='strike_hits')?.t??.2,dodge=t.dodge??hit+.06,s={step:d.lunge?.to??hit*.8,wind:t.wind??hit*.6,hit,cut:t.cut??hit+.045,dodge,move:t.move??dodge+.11,flow:d.flow_from??Math.max(dodge,hit+.09),again:d.again_from??t.chain??dodge+.17,end:t.end??d.seconds??.6};
- for(const k of SECONDS)s[k]=m[k]??s[k]/rate;return{...s,rate,clip:m.clip,known:!!clip,dir:m.dir??1,far:m.far??(last?0:s.again+.26),fade:m.fade??d.fade??(m.dir<0?.095:.07),damage:m.damage??w.damage,weight:m.weight??w.weight,stop:m.stop??w.stop,/* it sticks in the ground from the one moment to the other: nothing can follow before he has it out */buries:t.buries?t.buries/rate:0,frees:t.frees?t.frees/rate:0,burn:m.burn??w.burn??null,element:m.element??w.element??null,thick:m.thick??w.thick,glint:m.glint??w.glint??0,stand:m.stand??w.stand,steps:m.lunge??w.step,reach:m.reach??w.reach??(d.reach?d.reach+(w.grace??grace):0),arc:m.arc??w.arc??1.5}}
+ for(const k of SECONDS)s[k]=m[k]??s[k]/rate;return{...s,rate,clip:m.clip,known:!!clip,dir:m.dir??1,far:m.far??(last?0:s.again+.26),fade:m.fade??d.fade??(m.dir<0?.095:.07),damage:m.damage??w.damage,weight:m.weight??w.weight,stop:m.stop??w.stop,/* it sticks in the ground from the one moment to the other: nothing can follow before he has it out */buries:t.buries?t.buries/rate:0,frees:t.frees?t.frees/rate:0,burn:m.burn??w.burn??null,thick:m.thick??w.thick,glint:m.glint??w.glint??0,stand:m.stand??w.stand,steps:m.lunge??w.step,reach:m.reach??w.reach??(d.reach?d.reach+(w.grace??grace):0),arc:m.arc??w.arc??1.5}}
 export function arsenal(json,clips={}){const W={};for(const [id,w] of Object.entries(json.weapons)){const moves={};for(const h in w.moves)moves[h]=w.moves[h].map((m,i,a)=>move(m,w,clips[m.clip],i===a.length-1,json.grace));W[id]={...w,id,moves}}return{weapons:W,rhythm:json.rhythm,crit:json.crit,pick:json.pick,ground:json.ground}}
 
 export class TwoHands{
- constructor(kit,rnd=Math.random){this.kit=kit;this.rnd=rnd;this.things=[];this.n=0;this.l=this.hand();this.r=this.hand();this.two=null;this.queue=[];this.now=null;this.count=0;/* whoever wants to change a blow before it lands: Bless, Chaos, Fate. (blow) => void */this.change=[]}
+ constructor(kit,rnd=Math.random){this.kit=kit;this.rnd=rnd;this.things=[];this.n=0;this.l=this.hand();this.r=this.hand();this.two=null;this.queue=[];this.now=null;this.count=0;}
  hand(){return{thing:null,next:0,mem:0,down:false,held:0,at:0}}
 
  /* ---- what he holds, and what lies about ---- */
@@ -65,7 +65,7 @@ export class TwoHands{
   return out}
  reached(at,targets,face=0){const n=this.now;if(!n||!n.reach||n.struck.size)return[];let best=null,near=9;for(const g of targets){const dx=g.x-at.x,dz=g.z-at.z,d=Math.hypot(dx,dz),o=Math.atan2(dx,dz)-face;if(d<n.reach+g.r&&d-g.r<near&&Math.abs(g.y-at.y)<2&&(d<.9||Math.abs(Math.atan2(Math.sin(o),Math.cos(o)))<n.arc)){near=d-g.r;best=[g,dx/(d||1),dz/(d||1)]}}
   if(!best)return[];const [g,x,z]=best;n.struck.add(g.id);return[this.blow(n,g,[g.x-x*g.r,at.y+.95,g.z-z*g.r],g.r,face)]}
- blow(n,g,p,q,face){const C=this.kit.crit,crit=this.rnd()<(g.open?C.open:C.plain),dmg=Math.max(1,Math.round((n.damage[0]+this.rnd()*(n.damage[1]-n.damage[0]))*(crit?C.by:1))),fx=Math.sin(face),fz=Math.cos(face),sx=fz*n.dir,sz=-fx*n.dir,k=q>g.r?g.r/q:1,b={target:g.id,strike:n,dmg,crit,open:!!g.open,/* where the blade meets it */p:[g.x+(p[0]-g.x)*k,p[1],g.z+(p[2]-g.z)*k],/* the way of the stroke, as fight.js reckons it */way:[sx*.8+fx*.7,sz*.8+fz*.7],weight:n.weight,stop:n.struck.size>1?n.stop*.35:n.stop,burn:n.burn,element:n.element,extra:[]};for(const f of this.change)f(b);return b}
+ blow(n,g,p,q,face){const C=this.kit.crit,crit=this.rnd()<(g.open?C.open:C.plain),dmg=Math.max(1,Math.round((n.damage[0]+this.rnd()*(n.damage[1]-n.damage[0]))*(crit?C.by:1))),fx=Math.sin(face),fz=Math.cos(face),sx=fz*n.dir,sz=-fx*n.dir,k=q>g.r?g.r/q:1,b={target:g.id,strike:n,dmg,crit,open:!!g.open,/* where the blade meets it */p:[g.x+(p[0]-g.x)*k,p[1],g.z+(p[2]-g.z)*k],/* the way of the stroke, as fight.js reckons it */way:[sx*.8+fx*.7,sz*.8+fz*.7],weight:n.weight,stop:n.struck.size>1?n.stop*.35:n.stop,burn:n.burn};return b}
 }
 
 // Fires that go on burning on whoever was struck. each moment: what it takes from whom, {target,dmg}, in whole points
