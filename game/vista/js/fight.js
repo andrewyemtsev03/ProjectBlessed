@@ -2,7 +2,7 @@
 // Numbers are the painted game's, but for how fast he runs: its 6.1 m/s read as too quick in this close camera. PACE is what everything he covers with his legs was cut by; no timing changed.
 // New here: the edge. Walking keeps you on stone; a roll or a blow can carry anyone over it, and the crevasse kills either side.
 import * as THREE from 'three';
-import {stage} from './fight-cast.js';import {FX,heights} from './fight-fx.js';import {Hud} from './fight-hud.js';import {FightSound} from './fight-snd.js';import {FOES} from './fight-foes.js';
+import {stage} from './fight-cast.js';import {FX,heights} from './fight-fx.js';import {SHAKE} from './fight-show.js';import {Hud} from './fight-hud.js';import {FightSound} from './fight-snd.js';import {FOES} from './fight-foes.js';
 const ask=(k,a,b,d)=>{const v=parseFloat(new URLSearchParams(location.search).get(k));return v?Math.max(a,Math.min(b,v)):d},SPEED=ask('speed',2,9,4.6),PACE=SPEED/6.1;/* 4.6: what his run was recorded at, so that a stride covers what it shows. ?speed= tries others */
 export const RULE={LIVES:100,RING:20,WAVE:10.5,SPEED,R0:.42,REACH:2.15,ARC:1.5,LUNGE:{most:1.7*PACE,going:1.05*PACE,still:.6*PACE,from:2*PACE},ROLL:{cd:.75,len:.44,v:12.5*PACE,safe:.42},
  DMG:[31,42],CRIT:{plain:.12,open:.34,by:1.8},
@@ -119,4 +119,6 @@ export class Fight{
    const a=this.laid?0:this.state==='hurt'?.50*Math.sin(Math.min(1,this.st/.07)*1.57)*(1-cl((this.st-.14)/.28))**1.5:.46*(this.brace||0);h.root.rotation.set(-a,this.face,0,'YXZ')}h.root.updateMatrixWorld(true)}
 }
 const boot=async()=>{while(!window.VISTA?.ready){if(document.querySelector('#load.bad'))return;await new Promise(r=>setTimeout(r,60))}window.FIGHT=new Fight(VISTA);FIGHT.ready=true};
+// B: the camera shakes, or it does not. Said in the corner of the page with the other keys
+const corner=document.querySelector('#panel .k');if(corner){const b=document.createElement('b'),s=document.createElement('span'),say=()=>s.textContent=' shake '+(SHAKE.on?'on':'off');b.textContent='B';corner.append(' ',b,s);say();addEventListener('keydown',e=>{if(e.code==='KeyB'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){SHAKE.flip();say()}})}
 boot().catch(e=>{console.error(e);const l=document.querySelector('#load');l.classList.remove('gone');l.classList.add('bad');l.querySelector('p').textContent='The fight could not start: '+e.message});

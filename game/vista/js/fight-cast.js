@@ -20,12 +20,10 @@ export async function build(ctx){const own1=FOES[chosen].place,place=await(own1?
  if(!own1&&(Q.get('place')==='shrine'||!Original.build)&&!place.parts?.hung)await dress(ctx,place);
  // listed almost dark (power), so that baked light and reflections do not count on them; fight-fx.js turns them up to so many times full.
  // he and the blows light the place like any lamp. on: they follow these points
- const foe=stage.foe=await import(FOES[chosen].file);stage.who=chosen;stage.real={hero:false,enemy:false};own(foe.look);const his=await foe.cast({ctx,place,stage}),hit=stage.hitAt=new THREE.Object3D(),rims=stage.rimAt=LOOK.rim.at.map(()=>new THREE.Object3D());place.root.add(hit,...rims);
+ const foe=stage.foe=await import(FOES[chosen].file);stage.who=chosen;stage.real={hero:false,enemy:false};own(foe.look);const his=await foe.cast({ctx,place,stage}),hit=stage.hitAt=new THREE.Object3D();place.root.add(hit);
  // tall props dissolve around the hero when he stands behind them
  place.root.traverse(m=>{if(m.isMesh&&!m.userData.dynamic&&/^(post|waymarker|lantern_bracket|brazier|coals?)(_|$)/.test(m.name||(m.parent?.children[0]?.name==='brazier'?'coals':'')))seeThrough(m.material)});
- place.lights=[...place.lights.slice(0,MAXL-3-his.length-rims.length),...his,{pos:[0,-90,0],on:hit,color:[1,.45,.14],power:1e-3,full:9,radius:.05,range:6,kind:'steady',near:.04,each:1,shadow:false,fight:'hit'},
-  // the pale of the storm behind him: an edge of cold light on yoke, bell, shoulders and rags (fight-look.js says where and how strong)
-  ...rims.map(on=>({pos:[0,-90,0],on,color:LOOK.rim.color,power:1e-3,full:1,radius:LOOK.rim.radius,range:LOOK.rim.range,kind:'steady',near:.04,each:1,shadow:false,air:false,fight:'rim'}))];
+ place.lights=[...place.lights.slice(0,MAXL-3-his.length),...his,{pos:[0,-90,0],on:hit,color:[1,.45,.14],power:1e-3,full:9,radius:.05,range:6,kind:'steady',near:.04,each:1,shadow:false,fight:'hit'}];
  const st=place.start;place.start=w=>{st?.(w);foe.enter?.(w,stage);ready(w)};return place}
 
 // The real terrain comes bare. Until its place brings chains of its own (parts.hung), the rest of the artists' rock, posts, frozen chains, ribbons and lanterns are set here by anchors.json

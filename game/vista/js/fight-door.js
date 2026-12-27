@@ -7,7 +7,6 @@ import * as THREE from 'three';
 import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime,lightOf} from './fight-fx.js';import {createLastDoor,DOOR} from './lastdoor.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),mix=(a,b,k)=>a+(b-a)*k;
 const W=DOOR,HOME=[-9.4,-5.2,.62]/* before the arch of the shrine, where its door would be. His leash of 7.5 m ends on the first stones of the bridge */,DEEP=15/* how things fall into the crevasse here */;
-export const look={rim:{lamp:3.2,range:4.6,at:[[1.5,0,.9]],skin:{base:1.15,perFire:.4,most:5.5}}};
 
 /* ---- his body and his two lamps ---- */
 let light=null;
@@ -213,12 +212,8 @@ export class Mind extends Foe{
   if(S==='reel'&&R()<dt*9)this.shed(8)}
  // the leaf that is about to go out: light runs up its free edge, and down on the stone under it
  glint(dt,side,p){const s=this.body.sockets[side<0?'leaf_west':'leaf_east'],q=V().setFromMatrixPosition(s.matrixWorld),g=this.fx.g;for(let n=this.some('hot',dt*(120+420*p));n--;){const h=R()*2.3;g.bit(q.x+pn()*.05,q.y+h,q.z+pn()*.05,pn()*.5,.3+R()*1.4,pn()*.5,.12+R()*.22,.004+R()*.004,1,1.6)}}
- // the eye holds both of them, all four metres of him, and rises over him
- gaze(t,d){const e=this.f,p=this.pos;if(e.dead){const k=cl(e.st*1.5);if(e.over&&e.under){const a=this.rig.g.yaw*Math.PI/180,gone=e.gone>=1,m=gone?0:4.2*ss(0,6,p.y-e.y),n=gone?0:.55*k;t.set((e.x-p.x)*n+Math.sin(a)*m,0,(e.z-p.z)*n+Math.cos(a)*m);return[9,gone?1.4:4.4,gone?0:6*k]}const [x,z]=this.out(0,e.way*1.6);const w=this.fx.frameBoth(t,{x,y:e.y,z,r:2.3,h:2.2},.45);return[10,3.2,w,2.6]}
-  if(this.F.fallen)return[0,1.5,0];if(!this.shown()){t.set((e.x-p.x)*.2*ss(16,8,d),0,(e.z-p.z)*.2*ss(16,8,d));return[2.6,1.4,2*ss(9,5,d)]}t.set(0,.12,0);const w=this.fx.frameBoth(t,{x:e.x,y:e.y,z:e.z,r:1.5,h:4.1},.36),q=e.state==='home'?ss(19,13,d):1/* waiting under his arch he is no danger to anybody far off */;t.x*=q;t.z*=q;return[14,2.2,Math.max(w,1.9)*q,2]}
  bulk(){const f=this.f;return{parts:[-.75,0,.75].map(u=>{const [x,z]=this.out(u,0);return{x,y:f.y,z,r:.7,h:4.4}}),see:.94,alive:!f.dead||!f.under&&this.body.tipA<.5}}
- lamps(k){const f=this.f,c=V(f.x,f.y+2.3,f.z);k.light({x:f.x,y:f.y,z:f.z,size:1.5,alive:!f.dead},c,this.rig.cam.position,this.fx.fires());
-  const l=this.day??=this.world.lamps.find(q=>q.on===day),b=this.body,w=cl((b.open-.12)/.5)*b.lit*(f.dead?0:1);this.lum=(this.lum||0)+(Math.max(w*(.8+.5*Math.min(1,b.surge)),b.beam.strength*1.25)-(this.lum||0))*.35;const [x,z]=this.out(0,1.7);day.position.set(x,f.y+3.5,z);day.updateMatrixWorld(true);l.up=this.lum;if(l.up<.02){l.up=0;day.position.y=-90;day.updateMatrixWorld(true)}return[l]}
+ lamps(){const f=this.f,l=this.day??=this.world.lamps.find(q=>q.on===day),b=this.body,w=cl((b.open-.12)/.5)*b.lit*(f.dead?0:1);this.lum=(this.lum||0)+(Math.max(w*(.8+.5*Math.min(1,b.surge)),b.beam.strength*1.25)-(this.lum||0))*.35;const [x,z]=this.out(0,1.7);day.position.set(x,f.y+3.5,z);day.updateMatrixWorld(true);l.up=this.lum;if(l.up<.02){l.up=0;day.position.y=-90;day.updateMatrixWorld(true)}return[l]}
 }
 
 /* ---- his sounds: hinges, oak, iron, the roar of what burns behind him. The takes, their loudness and pitch are what the painted game plays ---- */
