@@ -9,4 +9,4 @@ fn sky(d:vec3f)->vec3f{let up=sat(d.y);let q=d.xz/(up+.22);let w=F.uWd.xy*F.uTim
 fn waxOn(p:vec3f,n:vec3f)->vec3f{return vec3f(0.);}
 fn waxIn(p:vec3f)->vec3f{return vec3f(0.);}
 // what falls in through the open roof from the whole sky
-fn aglow(p:vec3f,n:vec3f)->vec3f{/* it comes and goes in wide patches, as cloud thins over the hall */let o=smoothstep(13.6,9.5,abs(p.x))*(.45+1.1*smoothstep(.30,.66,veil(p.zx*1.7+9.)));return F.uMoonCol*(sat(n.y*.62+.38)+.85*smoothstep(.8,3.2,p.y)*sat(dot(n,vec3f(-.24,.70,.67))*.7+.3))*(.050+.21*o)*(1.+.8*smoothstep(.8,3.2,p.y))*smoothstep(-.5,.1,p.y);}
+fn aglow(p:vec3f,n:vec3f)->vec3f{/* it comes and goes in wide patches, as cloud thins over the hall */let o=smoothstep(13.6,9.5,abs(p.x))*(.25+1.35*smoothstep(.34,.66,veil(p.zx*1.7+9.)));return F.uMoonCol*(sat(n.y*.62+.38)+.85*smoothstep(.8,3.2,p.y)*sat(dot(n,vec3f(-.24,.70,.67))*.7+.3))*(.10+.62*o)*(1.+.8*smoothstep(.8,3.2,p.y))*smoothstep(-.5,.1,p.y);}

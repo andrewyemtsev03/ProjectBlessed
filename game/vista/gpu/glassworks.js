@@ -23,7 +23,7 @@ class Kilns{
 }
 export class Glassworks{
  static weather(w){return new Rain(w,w.place)}
- constructor(world){this.w=world;const p=this.p=world.place;this.hours=TABLE;this.kilns=new Kilns(world,p);this.glass=new Vessels(world,p);this.steam=new Steam(world,p);world.lays.push(s=>this.glass.draw(s));this.flash=0;this.next=24;frame.uDraftV.value.set(0,0,1,.0040);frame.uFlake.value.set(...(p.weather.sky||[.0030,.0042,.0060]))}
+ constructor(world){this.w=world;const p=this.p=world.place;this.hours=TABLE;this.kilns=new Kilns(world,p);this.glass=new Vessels(world,p);this.steam=new Steam(world,p);world.lays.push(s=>this.glass.draw(s));this.flash=0;this.next=24;frame.uDraftV.value.set(0,0,1,.0066);frame.uFlake.value.set(...(p.weather.sky||[.0030,.0042,.0060]))}
  get soil(){return true}/* what the fight throws up is wet dirt, no snow (fight-fx.js) */
  get burning(){return this.kilns.k}
  start(){this.kilns.warm()}
