@@ -10,29 +10,39 @@ Dark fantasy action RPG. Three elements: Bless, Chaos, Fate. Normal health bar. 
 - The owner judges by playing, not by screenshots. Every result must be something they can walk around in or fight in.
 - Lighting matters most to them. Flat, even, directionless light is a failure even if materials are good.
 - A still scene is a dead scene. They love a strong storm: "those chains move like crazy, and I actually like that." Wind must visibly throw chains, cloth, snow, fog and fire around.
-- The hero's combat moves and controls are the owner's own and stay exactly as in the painted game. His run speed in 3D is 4.6 m/s (owner found 6.1 too fast). The torch and the storm-blown coat are liked additions.
+- The hero's existing combat moves and controls are the owner's own and stay exactly as in the painted game. His run speed in 3D is 4.6 m/s (owner found 6.1 too fast). The torch and the storm-blown coat are liked additions.
 - The Bellwraith is 2.4 m (owner found 2.9 m too big). Striking his fallen bell after death is a feature the owner loves; keep it.
 - The owner does NOT want the Coffin Hound brought over. All their other enemies, yes.
 - Speed of development matters: Unreal felt "10 times slower" to them.
 
 ## DECIDED: browser, full 3D, on three.js WebGPU + TSL
-- 2026-12-27: the game is built in the browser. "The browser option looks and fight is amazing... I am 100% certain." Unreal work has stopped; `unreal/` stays only as reference (its shots in `unreal/Shots/` are a lighting target).
-- 2026-12-28: "I think we are going with WebGPU." The WebGPU renderer in `game/vista/gpu/` (Dynamo's; pages `gpu.html`, `gpu-fight.html`; read `game/vista/gpu/README.md`) is THE renderer from now on. The old WebGL renderer (`game/vista/js/pipeline.js`, `material.js`, `fight-fx.js`, the `*-gl.js` files; pages `index.html`, `fight.html`) keeps working until everything it shows runs on WebGPU, but nothing new is built only for it. New places, effects and surfaces are built for WebGPU first. Gameplay, characters, rules and sound stay independent of the renderer and feed it plain data (positions, colours, strengths, timings), never shader code.
+- 2026-12-27: the game is built in the browser. Unreal work has stopped; `unreal/` stays only as reference.
+- 2026-12-28: "I think we are going with WebGPU." The WebGPU renderer in `game/vista/gpu/` (Dynamo's; pages `gpu.html`, `gpu-fight.html`; read `game/vista/gpu/README.md`) is THE renderer from now on. The old WebGL renderer (`game/vista/js/pipeline.js`, `material.js`, `fight-fx.js`, the `*-gl.js` files; pages `index.html`, `fight.html`) keeps working until everything it shows runs on WebGPU, but nothing new is built only for it. Gameplay, characters, rules and sound stay independent of the renderer and feed it plain data (positions, colours, strengths, timings), never shader code.
+- Darkness follows a clock in the game (owner's wish): the hour runs, and the look blends continuously from storm dusk through the deepest hour (the approved look) to a grey snow-filled first light; never a sunny day. The clock is plain data gameplay can read and set.
+
+## DECIDED: weapons in two hands (owner, 2026-12-28)
+- The hero can pick up and hold a weapon in each hand. Left click uses the left-hand weapon, right click the right-hand weapon.
+- Free flow: every click is that hand's next strike; alternating hands is quicker and more fluid than repeating one hand, so left-right-left becomes a natural rhythm. No memorised combo strings.
+- The torch is a left-hand weapon like any other: left click swings it (fire, light). Swapping it for something else means fighting darker, with only the belt lantern.
+- A two-handed weapon takes both hands, and left click and right click are two different sets of moves.
+- First weapons to prove it: the longsword (his existing strikes stay as its moves), the torch, and a dagger / short blade. A two-hander comes next.
 
 ## What exists
 - The painted game in `game/` (outside `vista/`): works, stays untouched. Its rules and timings, and those on the branches `origin/feature/enemies-polish` and `origin/feature/bosses-lady-polish`, are the source of truth for every enemy. Read branches with `git show`; never check them out or merge them.
-- The 3D game in `game/vista/` (three.js r188 vendored, no build step, no CDN at runtime): the frozen mountain shrine in a storm night; the hero with storm cloth and moves for being grabbed, thrown, pulled, crushed and knocked flying; six enemies as 3D characters (Bellwraith, Broken Wheel, Scythecrow, Bottled Hand, Last Door, the boss Our Lady of the Fallen Window); five playable fights (all but the Lady). Fight structure: one file per enemy (`js/fight-foe.js`, `fight-foes.js`).
-- Not built: the Grave Snail (needs the owner's decision on what it revives), the Lady's fight and arena.
+- The 3D game in `game/vista/` (three.js r188 vendored, no build step, no CDN at runtime): the frozen mountain shrine in a storm night; the hero with storm cloth and moves for being grabbed, thrown, pulled, crushed and knocked flying; six enemies as 3D characters (Bellwraith, Broken Wheel, Scythecrow, Bottled Hand, Last Door, the boss Our Lady of the Fallen Window); five playable fights (all but the Lady), one file per enemy (`js/fight-foe.js`, `fight-foes.js`).
+- In progress: the Lady's fight; her arena (stone and dressing done in `assets/choir/`, not yet lit or playable); crypt sound (`snd/choir/`).
+- Not built: the Grave Snail (needs the owner's decision on what it revives).
+- Open with the owner: how deadly the bridge edge is; enemy health in 3D (fights last 9–36 s with painted numbers).
 
 ## The look
-- Shrine (approved): `design/approved/vista-frozen-shrine-layout.png`, mood `vista-frozen-shrine-mood.png`, lighting `vista-lighting-storm-night.png` (deep night in a snowstorm, lit almost only by fire; faint cold moon for depth), pieces in `design/approved/vista-props/`.
-- The Lady's arena (approved 2026-12-28): the Sunken Crypt Choir, `design/approved/choir-sunken-crypt.png`: a round vaulted chamber deep under a mountain church, the floor under shallow dark water, drowned stone saints in niches, hundreds of votive candles on ledges and floating, one broken stained-glass window high up letting a shaft of cold snow-light fall onto the water where its colours lie. Fight measures come from `ARENA` in `game/vista/js/lady.js` (radius 11 m; three pillars that rise from the floor at 5.3 m; her camera stands about 24 m back).
+- Shrine (approved): `design/approved/vista-frozen-shrine-layout.png`, mood `vista-frozen-shrine-mood.png`, lighting `vista-lighting-storm-night.png`, pieces in `design/approved/vista-props/`.
+- The Lady's arena (approved): the Sunken Crypt Choir, `design/approved/choir-sunken-crypt.png`: a round vaulted chamber under a mountain church, the floor under shallow dark water, drowned stone saints in niches, hundreds of votive candles, one broken stained-glass window letting a shaft of cold snow-light fall onto the water where its colours lie. Measures in `assets/choir/anchors.json` and `ARENA` in `js/lady.js`; her camera: pitch 44, 24 m, fov 48.
 - Camera: from above, classic action RPG camera, about 50 degrees down, following the hero, in perspective and close enough that materials read.
 - The bar is a modern game, not "good for a browser": physically based materials, dramatic convincing light, weather and particles that sit in the light, reflections where surfaces are wet or icy, film-like grading, motion everywhere. No flat colours, no visible low-poly silhouettes, no repeating-tile look, no flicker or shimmer. Everything must read from the game camera, not only close up.
 
 ## Shared measures and assets
 - Metres, Y up in glTF, camera looks toward -Z, screen right is +X. Places and props are delivered bare; the renderer adds snow, frost, ice, water and wetness.
-- Shrine `game/vista/assets/shrine/` (+ `props/`), sound `game/vista/snd/`, hero `assets/hero/`, enemies `assets/bell|wheel|crow|hand|door|lady/`.
+- Shrine `game/vista/assets/shrine/` (+ `props/`), crypt `assets/choir/` (+ `props/`), sound `game/vista/snd/`, hero `assets/hero/`, enemies `assets/bell|wheel|crow|hand|door|lady/`.
 - Assets: hand-made here, CC0 scans (Poly Haven, ambientCG), or generated from approved concept art with Meshy (owner allowed spending credits; the Director announces each batch; 6 credits left). Credits files list every source. Nothing with an unclear licence. Nothing taken from another game.
 
 ## Working rules
