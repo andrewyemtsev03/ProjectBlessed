@@ -4,7 +4,7 @@
 // and takes him along, and he has to drag it home. Left button: flat cleaving sweeps, round him. Right button: up and down, off the ground and into it.
 // Set by hand on the machine of grabbed.mjs. Moments are given in his own frame, but his feet stay where they stand (plant) and his body goes forward when the clip says so (surge), not when the game begins to push him: hero.js sees to both.
 import {grabbed} from './grabbed.mjs';
-export const LEFT=.20,TIP=1.335;// the left fist under the right one; the point
+export const LEFT=.20,TIP=1.70;// the left fist under the right one; the point
 const g=(x,y,z)=>[x,y,z,1],a=(az,el,roll=0)=>[az,el,roll,1],f=(x,z,y=.135)=>[x,y,z,1];
 // turned about the vertical with him, who stands at z0
 const q=(d,x,y,z,z0)=>{const c=Math.cos(d*Math.PI/180),s=Math.sin(d*Math.PI/180);return[x*c+z*s,y,-x*s+z*c+z0,1]};
@@ -103,13 +103,13 @@ export const THORN={
   [1.07,{y:.77,x:-.05,z:-.12,r:[-8,-22,-3],s:[-14,-26,5],h:[4,38,0],RH:g(-.28,1.24,.06),A:a(-40,26,62),LF:f(.24,.42,.22),RF:f(-.26,-.44,.20)}],
   [1.185,{y:.78,x:-.07,z:-.14,r:[2,-36,-3],s:[2,-36,6],h:[-6,62,0],RH:g(-.42,1.10,-.08),A:a(-120,6,36),LF:f(.21,.30),RF:f(-.23,-.30),rw:-38}],
   [1.35,{y:.71,x:-.04,z:-.08,r:[18,-32,0],s:[35,-33,3],h:[-30,56,0],RH:g(-.36,.70,-.15),A:a(-158,-28,14)}],[1.735,HOME]]},
- // it comes round to his hip, he folds up behind it, and then all of him is one line: heel, back, arms, iron. It carries him on until the point finds the ground
- thorn_lunge:{button:'r',step:3,len:1.55,hit:.505,cut:.575,flow:.77,again:.905,lunge:[0,.65,1.75],surge:[.38,.54],hold:.065,power:.9,l:[[0,.36],[.5,.99],[1.26,1.55]],r:[[0,.595],[.81,1.17],[1.315,1.55]],keys:[
-  [0,HOME],
-  [.155,{y:.78,x:-.04,z:-.14,r:[8,-44,0],s:[12,-32,3],h:[-12,66,0],RH:g(-.42,1.10,-.10),A:a(-96,4,30)}],
-  [.26,{y:.72,x:-.04,z:-.23,r:[10,-60,0],s:[20,-36,3],h:[-18,86,0],RH:g(-.31,1.06,-.34),A:a(-16,2,8)}],
-  [.38,{y:.67,x:-.04,z:-.27,r:[13,-64,0],s:[24,-38,3],h:[-20,92,0],RH:g(-.30,1.02,-.38),A:a(-6,3,2),LF:f(.17,.14),lp:0}],
-  [.45,{y:.67,x:-.02,z:.02,r:[24,-28,0],s:[34,-28,0],h:[-34,54,0],RH:g(-.26,1.00,.14),A:a(-2,2,0),LF:f(.17,.74,.24),lp:-14}],
+ // he heaves it up behind his shoulder until it stands over him, folds up under it, and then all of him is one line: heel, back, arms, iron. It carries him on until the point finds the ground
+ thorn_lunge:{button:'r',step:3,len:1.55,hit:.505,cut:.575,flow:.77,again:.905,lunge:[0,.65,1.75],surge:[.385,.53],hold:.065,power:.9,l:[[0,.37],[.5,.99],[1.26,1.55]],r:[[0,.595],[.81,1.17],[1.315,1.55]],keys:[
+  [0,{...HOME,A:a(24,212,190)}],
+  [.13,{y:.74,x:-.04,z:-.14,r:[8,-44,0],s:[14,-32,3],h:[-14,66,0],RH:g(-.42,.98,-.20),A:a(14,172,140)}],
+  [.27,{y:.67,x:-.05,z:-.22,r:[6,-60,0],s:[8,-40,4],h:[-8,90,0],RH:g(-.38,1.24,-.30),A:a(-8,122,96)}],
+  [.385,{y:.61,x:-.05,z:-.25,r:[12,-64,0],s:[16,-42,4],h:[-14,96,0],RH:g(-.36,1.20,-.36),A:a(-10,116,90),LF:f(.17,.14),lp:0}],
+  [.45,{y:.66,x:-.02,z:.04,r:[24,-28,0],s:[30,-28,0],h:[-32,54,0],RH:g(-.26,1.24,.20),A:a(-6,62,45),LF:f(.17,.74,.24),lp:-14}],
   [.505,{y:.57,x:0,z:.32,r:[40,4,0],s:[36,8,0],h:[-52,-8,0],RH:g(-.04,.94,.96),A:a(0,0,0),LF:f(.17,.88),lp:0,rp:58,RF:f(-.20,-.42,.20)}],
   [.565,{y:.565,z:.34,r:[41,6,0],s:[37,10,0],h:[-53,-12,0],RH:g(-.03,.92,.97),A:a(0,-1,0),RF:f(-.20,-.42,.22)}],
   [.7,{y:.62,x:.02,z:.34,r:[34,14,1],s:[40,10,-1],h:[-46,-18,0],RH:g(.04,.76,.88),A:a(6,-16,4),RF:f(-.24,.06,.30),rp:34}],
@@ -143,11 +143,11 @@ export const twohand=(THREE,node,names,S,arm,idle,put,CLIPS)=>{
   out[n]={...c,at:t=>l[Math.round(t/c.len*N)],torch:0,extra:{}};}
  // his hands where he stands with it, for what begins or ends there
  const at0=()=>[V(...HOME.RH),HOME.A.slice(0,3)];
- // in the middle of something else. roll: he goes over it as over an axle, the blade lies across his way. hit: it is knocked aside and he holds on. The rest: something stronger has him, one hand lets go; when and when it comes back
+ // in the middle of something else. roll: he goes over it as over an axle, the blade trails beside him. hit: it is knocked aside and he holds on. The rest: something stronger has him, one hand lets go; when and when it comes back
  
  const loose={seized:[[0,1],[.10,1],[.2,0]],held:[[0,0]],thrown:[[0,0]],knocked_flying:[[0,1],[.10,1],[.24,0]],land_hard:[[0,0]],rise:[[0,0],[1.10,0],[1.42,1]],pulled:[[0,0]],crushed:[[0,0]],death:[[0,1],[.30,1],[.55,0]]},step=(L,t)=>{let v=L[0][1];for(let k=1;k<L.length;k++)v+= (L[k][1]-L[k-1][1])*ss(L[k-1][0],L[k][0],t);return v};
  for(const n of ['roll','hit',...Object.keys(loose)]){const c=CLIPS[n];if(!c)continue;const fps=c.fps||30,N=Math.round(c.len*fps),l=[],mem={},m2={};for(let j=0;j<=N;j++){const t=j/N*c.len,p=c.at(Math.min(t,c.len-1e-4));put({...p,sq:null});let sq=REST.clone();
-   if(n==='roll'){const f=t/c.len,ch=wp('Spine2'),hp=wp('Hips'),m=ch.clone().lerp(hp,.35),fw=V(0,0,1).applyQuaternion(wq('Spine2').multiply(B.clone().invert())),k=ss(0,.16,f)*(1-ss(.80,1,f)),[hc,hd]=at0(),g=m.addScaledVector(fw,.30).add(V(-.12,0,0));g.y=Math.max(g.y,.20);g.lerp(hc,1-k);sq=round(g,[hd[0]+(-92-hd[0])*k,hd[1]+(3-hd[1])*k,hd[2]*(1-k)],mem,n);}
+   if(n==='roll'){const f=t/c.len,ch=wp('Spine2'),hp=wp('Hips'),m=ch.clone().lerp(hp,.35),fw=V(0,0,1).applyQuaternion(wq('Spine2').multiply(B.clone().invert())),k=ss(0,.36,f)*(1-ss(.60,1,f)),[hc,hd]=at0(),g=m.addScaledVector(fw,.26).add(V(-.30,0,0));g.y=Math.max(g.y,.20);g.lerp(hc,1-k);sq=round(g,[hd[0]+(-126-hd[0])*k,hd[1]+(3-hd[1])*k,hd[2]*(1-k)],mem,n);}
    else if(n==='hit'){const k=ss(0,.09,t)*(1-ss(.18,.48,t)),[g,d]=at0(),m=wp('Spine2');sq=round(V(m.x-.30,.88+.12*k,m.z-.06).lerp(g,.3),[d[0]+26*k,d[1]+20*k,d[2]],mem,n);}
    else{const b=Y.clone().applyQuaternion(wq('hand_r')),g=wp('hand_r'),el=Math.asin(cl(b.y,-1,1))/D,az=Math.atan2(b.x,b.z)/D,own=take(p.h,REST.clone());const w=step(loose[n],t);/* longer than his longsword: the point is kept out of the ground here as well */if(g.y+b.y*TIP<.04){const y=(.04-g.y)/TIP,r=Math.hypot(b.x,b.z)||1,q=Math.sqrt(1-Math.min(.98,y*y))/r;const e=V(b.x*q,y,b.z*q).normalize();arm('Right','hand_r',g,e,mem.o??={},wp('RightForeArm'));for(const i of I)own.q[i].copy(node[names[i]].quaternion);}
     if(w>0){const [hg,hd]=at0();if(n==='rise'||n==='death'&&t<.3||n==='seized'&&t<.02){sq=round(hg,hd,m2,n);}else{const l1=arm('Left','hand_l',wp('hand_r').addScaledVector(Y.clone().applyQuaternion(wq('hand_r')),-LEFT),Y.clone().applyQuaternion(wq('hand_r')),m2.l??={},wp('LeftForeArm'));if(l1.miss>.03)say[n]=[0,l1.miss,l1.wrist];}
