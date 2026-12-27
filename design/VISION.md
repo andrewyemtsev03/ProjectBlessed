@@ -7,6 +7,7 @@ Dark fantasy action RPG. Three elements: Bless, Chaos, Fate. Normal health bar. 
 - Sounds are never musical. The Bellwraith only ever sounds like a bell and metal. Rain level in the painted game is right as it is.
 - Worlds are crafted by hand, never procedurally generated.
 - Drama and spectacle win over safe and small: the owner picked the frozen mountain shrine, the biggest layout (stair and bridge over a crevasse), the darkest lighting (storm night lit by fire), and for the boss the sunken candle-lit crypt.
+- Weapons must be interesting dark fantasy weapons, not plain historical ones: the owner turned down an ordinary greatsword, maul, spear and flail ("I want an interesting dark fantasy weapon") and chose a blade of thorn-grown black iron.
 - The owner judges by playing, not by screenshots. Every result must be something they can walk around in or fight in.
 - Lighting matters most to them. Flat, even, directionless light is a failure even if materials are good.
 - A still scene is a dead scene. They love a strong storm: "those chains move like crazy, and I actually like that." Wind must visibly throw chains, cloth, snow, fog and fire around.
@@ -17,22 +18,24 @@ Dark fantasy action RPG. Three elements: Bless, Chaos, Fate. Normal health bar. 
 
 ## DECIDED: browser, full 3D, on three.js WebGPU + TSL
 - 2026-12-27: the game is built in the browser. Unreal work has stopped; `unreal/` stays only as reference.
-- 2026-12-28: "I think we are going with WebGPU." The WebGPU renderer in `game/vista/gpu/` (Dynamo's; pages `gpu.html`, `gpu-fight.html`; read `game/vista/gpu/README.md`) is THE renderer from now on. The old WebGL renderer (`game/vista/js/pipeline.js`, `material.js`, `fight-fx.js`, the `*-gl.js` files; pages `index.html`, `fight.html`) keeps working until everything it shows runs on WebGPU, but nothing new is built only for it. Gameplay, characters, rules and sound stay independent of the renderer and feed it plain data (positions, colours, strengths, timings), never shader code.
-- Darkness follows a clock in the game (owner's wish): the hour runs, and the look blends continuously from storm dusk through the deepest hour (the approved look) to a grey snow-filled first light; never a sunny day. The clock is plain data gameplay can read and set.
+- 2026-12-28: "I think we are going with WebGPU." The WebGPU renderer in `game/vista/gpu/` (Dynamo's; pages `gpu.html`, `gpu-fight.html`, `gpu-weapons.html`; read `game/vista/gpu/README.md`) is THE renderer from now on. The old WebGL renderer (`game/vista/js/pipeline.js`, `material.js`, `fight-fx.js`, the `*-gl.js` files; pages `index.html`, `fight.html`) keeps working until everything it shows runs on WebGPU, but nothing new is built only for it. Gameplay, characters, rules and sound stay independent of the renderer and feed it plain data (positions, colours, strengths, timings), never shader code.
+- Darkness follows a clock in the game (owner's wish, built): `world.clock` runs from storm dusk (17:00) through the deepest hour (03:00) to a grey snow-filled first light (7:36); a first visit starts at 22:30, the approved look; never a sunny day. N / Shift+N change the hour, T stops time. Each hour is a line in `HOURS` in `gpu/look.js`.
 
 ## DECIDED: weapons in two hands (owner, 2026-12-28)
 - The hero can pick up and hold a weapon in each hand. Left click uses the left-hand weapon, right click the right-hand weapon.
 - Free flow: every click is that hand's next strike; alternating hands is quicker and more fluid than repeating one hand, so left-right-left becomes a natural rhythm. No memorised combo strings.
-- The torch is a left-hand weapon like any other: left click swings it (fire, light). Swapping it for something else means fighting darker, with only the belt lantern.
+- The torch is a left-hand weapon like any other: left click swings it (fire, light). Laying it down means fighting darker, with only the belt lantern.
 - A two-handed weapon takes both hands, and left click and right click are two different sets of moves.
-- First weapons to prove it: the longsword (his existing strikes stay as its moves), the torch, and a dagger / short blade. A two-hander comes next.
+- Built: longsword (his existing strikes), torch, dagger; rules in `js/weapons.js` + `js/weapons.json`, hero side in `js/hero.js` / `js/held.js` (`hero.hold`, clips per hand, `flow_from` / `again_from`), try-out page `gpu-weapons.html` (Q / E take up with left / right hand, hold to lay down, F both hands on the sword as a stand-in). Not yet in the real fights.
+- First real two-hander (approved 2026-12-29): the Thorn-iron blade, `design/approved/weapon-thorn-iron-blade.png`: a Chaos greatsword of black iron that grew rather than was forged, twisted branches and barbs, a dull violet-red glow deep in the cracks.
+- Open with the owner: any weapon in either hand (as built) or torch left / sword right only.
 
 ## What exists
 - The painted game in `game/` (outside `vista/`): works, stays untouched. Its rules and timings, and those on the branches `origin/feature/enemies-polish` and `origin/feature/bosses-lady-polish`, are the source of truth for every enemy. Read branches with `git show`; never check them out or merge them.
-- The 3D game in `game/vista/` (three.js r188 vendored, no build step, no CDN at runtime): the frozen mountain shrine in a storm night; the hero with storm cloth and moves for being grabbed, thrown, pulled, crushed and knocked flying; six enemies as 3D characters (Bellwraith, Broken Wheel, Scythecrow, Bottled Hand, Last Door, the boss Our Lady of the Fallen Window); five playable fights (all but the Lady), one file per enemy (`js/fight-foe.js`, `fight-foes.js`).
-- In progress: the Lady's fight; her arena (stone and dressing done in `assets/choir/`, not yet lit or playable); crypt sound (`snd/choir/`).
+- The 3D game in `game/vista/` (three.js r188 vendored, no build step, no CDN at runtime): the frozen mountain shrine in a storm night; the hero with storm cloth and moves for being grabbed, thrown, pulled, crushed and knocked flying; six enemies as 3D characters (Bellwraith, Broken Wheel, Scythecrow, Bottled Hand, Last Door, the boss Our Lady of the Fallen Window); five playable fights on both renderers, one file per enemy (`js/fight-foe.js`, `fight-foes.js`); the Lady's fight finished (`js/fight-lady.js`) but hidden in `COMING` until her crypt is playable.
+- In progress: the crypt lit and playable on WebGPU with the Lady in it; fight code clean-up before weapons go into the real fights.
 - Not built: the Grave Snail (needs the owner's decision on what it revives).
-- Open with the owner: how deadly the bridge edge is; enemy health in 3D (fights last 9–36 s with painted numbers).
+- Open with the owner: how deadly the bridge edge is; enemy health in 3D (fights last 9–36 s with painted numbers, shorter with two weapons); the Lady is much harder at the hero's 4.6 m/s than at 6.1.
 
 ## The look
 - Shrine (approved): `design/approved/vista-frozen-shrine-layout.png`, mood `vista-frozen-shrine-mood.png`, lighting `vista-lighting-storm-night.png`, pieces in `design/approved/vista-props/`.
@@ -42,12 +45,12 @@ Dark fantasy action RPG. Three elements: Bless, Chaos, Fate. Normal health bar. 
 
 ## Shared measures and assets
 - Metres, Y up in glTF, camera looks toward -Z, screen right is +X. Places and props are delivered bare; the renderer adds snow, frost, ice, water and wetness.
-- Shrine `game/vista/assets/shrine/` (+ `props/`), crypt `assets/choir/` (+ `props/`), sound `game/vista/snd/`, hero `assets/hero/`, enemies `assets/bell|wheel|crow|hand|door|lady/`.
+- Shrine `game/vista/assets/shrine/` (+ `props/`), crypt `assets/choir/` (+ `props/`), sound `game/vista/snd/`, hero `assets/hero/`, weapons `assets/weapons/`, enemies `assets/bell|wheel|crow|hand|door|lady/`.
 - Assets: hand-made here, CC0 scans (Poly Haven, ambientCG), or generated from approved concept art with Meshy (owner allowed spending credits; the Director announces each batch; 6 credits left). Credits files list every source. Nothing with an unclear licence. Nothing taken from another game.
 
 ## Working rules
 - The branch/PR rules in AGENTS.md and CLAUDE.md do not apply to studio work; finished work goes to main through the Director. Still: stay in your own files, do not reformat files, do not touch the painted game.
 - `node tools/check/check.mjs` must pass before anything is merged.
 - For the Director: never leave an agent's reasoning effort on the default; set low, medium, high or extra high on purpose for every job.
-- Drive C: is tight, drive A: has room: heavy scratch files, caches, browser profiles and films go to `A:\ProjectBlessed\tmp\<name>`. The PC has 32 GB of memory and has run out before: one test browser per agent, closed when done.
+- Drive C: is tight, drive A: has room: heavy scratch files, caches, browser profiles and films go to `A:\ProjectBlessed\tmp\<name>`. The PC has 32 GB of memory and has run out before: one test browser per agent, closed when done. Films never go into a change; stills only.
 - Prove what you claim with screenshots from the game camera and, for anything that moves, stills or film of the running game, and say honestly what still looks weak.
