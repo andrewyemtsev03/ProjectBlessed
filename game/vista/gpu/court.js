@@ -1,8 +1,8 @@
 // What the red canyon court (js/place-court.js) has and no other place: the sun (court-sun.js) and hours of its own, sand in the air and off the ledges (court-air.js), cloth in the wind (court-cloth.js), vultures (court-birds.js), hot ground.
 // main.js loads this file for the court alone and hands it to the world: prepare(g) before the first shader, then the world calls hour, start, step, before and late.
-import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './court-sun.js';import {Air,FILES as AIR} from './court-air.js';import {Cloths} from './court-cloth.js';import {Birds} from './court-birds.js';
+import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './court-sun.js';import {Air,FILES as AIR} from './court-air.js';import {Cloths} from './court-cloth.js';import {Birds} from './court-birds.js';import {Open} from './court-open.js';
 export const CLOCK='vista-clock-court';// where its clock was left: it is another day here than in the shrine
-export const FILES=['court-tap','court-soft','court-sight','court-thru','court-haze','court-medium','court-heat','court-cloth','court-bird','court-fill',...AIR];
+export const FILES=['court-tap','court-soft','court-sight','court-thru','court-haze','court-medium','court-heat','court-cloth','court-bird','court-fill','court-seen',...AIR];
 export const prepare=async g=>{g.alias={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'court-thru',air:'court-haze',medium:'court-medium','wax-none':'court-fill'};frame.uGridC.value=.9;await g.load(FILES)};
 // THE DAY. Two lights take turns; both go the way that leads over the walls into the court: in at the gate's left corner, over the zenith, out over the open side at the right, where the canyon lets the last sun in.
 // az: degrees from the gate (-z) to the right, el: above the ground. At half past ten the shadow lies as in design/approved/place-wheel-red-canyon-court.png, and there the clock stands on a first visit
@@ -32,14 +32,14 @@ const DUST=new THREE.Vector3(1,.78,.56);// dust is the colour of the sand it was
 const way=W=>{const x=W.map(q=>q[0]);return{from:x[0],to:x[x.length-1],az:curve(x,W.map(q=>q[1])),el:curve(x,W.map(q=>q[2]))}},SUN=way(WAY),MOON=way(NIGHT),R=Math.PI/180,sm=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
 export class Court{
  static weather(w){return new Air(w,w.place)}
- constructor(world){this.w=world;const p=world.place;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();world.trail=new Trail(world.g,p,world.tier.trail);world.clock.hours=10.5;world.clock.haste=1;this.fog=p.fog;this.heat=world.g.kernel('hot ground',['court-heat']);this.cloth=new Cloths(world,p.cloths);this.birds=new Birds(world,p.birds);this.bodies=[];this.wheels=[];this.ruts=new WeakMap();this.vx=this.vz=this.speed=0}
+ constructor(world){this.w=world;const p=world.place;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();world.trail=new Trail(world.g,p,world.tier.trail);world.clock.hours=10.5;world.clock.haste=1;this.fog=p.fog;this.heat=world.g.kernel('hot ground',['court-heat']);this.cloth=new Cloths(world,p.cloths);this.birds=new Birds(world,p.birds);this.open=new Open(world,p.cloths);this.bodies=[];this.wheels=[];this.ruts=new WeakMap();this.vx=this.vz=this.speed=0}
  // what time it is, and all that follows from it. Written once a frame into the numbers every shader reads: it costs the card nothing
  hour(h){const o=this.now,F=frame,L=this.w.place.look,c=this.w.clock,f=this.fog;for(const [k,v] of LOOK)o[k]=Array.isArray(v)?v.map(q=>q(h)):v(h);
   // who is up: the sun, else the moon. Between them nothing throws a shadow
   const day=h>=SUN.from&&h<=SUN.to,W=day?SUN:MOON,t=!day&&h<12?h+24:h,up=t>=W.from&&t<=W.to,k=up?sm(0,.6,t-W.from)*sm(0,.6,W.to-t):0,az=W.az(t)*R,el=W.el(t)*R;this.sun.aim(this.d.set(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)));
   const l=day?1:k;F.uMoonCol.value.set(...o.light).multiplyScalar(up?o.k*k:0);F.uMoonSoft.value=o.soft;F.uSkyA.value.set(0,0,0);F.uSkyZ.value.set(...o.z);F.uSkyH.value.set(...o.s);F.uSunA.value.set(...o.glow.map(v=>v*l),0);F.uSunB.value.set(...o.rock,0);
   F.uFogC.value.set(...o.haze);F.uFogF.value.set(...o.far);F.uFogM.value.copy(F.uMoonCol.value).multiply(DUST).multiplyScalar(o.ray);F.uFog.value.x=f.density*o.thick;F.uFog.value.z=f.floor*o.thick;F.uVeil.value.x=f.veil.density*o.sand;F.uShaft.value.z=0;F.uFlake.value.set(...o.s).multiplyScalar(.17);F.uBankD.value.set(...o.s).multiplyScalar(.5);F.uSand.value.set(o.sand,o.heat,FILL,RIM);
-  L.exp=o.exp;L.black=o.black;L.sat=o.sat;L.con=o.con;L.shadows=o.sh;L.mids=o.mi;L.highs=o.hi;c.dark=Math.max(0,o.dark);c.name=(HOURS.filter(q=>q.h<=h+1e-6).pop()||HOURS[HOURS.length-1]).name;this.w.hours.now.fire=o.fire;return false}
+  L.exp=o.exp;L.black=o.black;L.sat=o.sat;L.con=o.con;L.shadows=o.sh;L.mids=o.mi;L.highs=o.hi;c.dark=Math.max(0,o.dark);c.name=(HOURS.filter(q=>q.h<=h+1e-6).pop()||HOURS[HOURS.length-1]).name;this.w.hours.now.fire=o.fire+Math.max(0,.62-o.fire)*(this.open?.dim||0);return false}
  tier(t){this.sun.tier(t)}
  get map(){return this.sun.map}
  get air(){return this.w.weather.res}
@@ -48,11 +48,11 @@ export class Court{
  // whoever walks or rolls about here is told to the light by a mark on his surfaces (k: how much of it he takes): hero, wheels, anyone else who comes to fight
  known(root,k=1){root.traverse(m=>{const M=m.material;if(!m.isMesh||!M?.again||M.userData.known)return;M.userData.known=true;const p=M.userData.o.paint;M.again({paint:c=>{p?.(c);c.cover.assign(k)}})})}
  step(dt,t){const B=this.bodies,s=this.w.subject;B.length=0;if(s)B.push({x:s.p.x,y:s.p.y,z:s.p.z,r:.26,top:s.p.y+1.85});{const q=this.was??={x:s?.p.x||0,z:s?.p.z||0};if(s&&dt>0){let vx=(s.p.x-q.x)/dt,vz=(s.p.z-q.z)/dt;if(Math.hypot(vx,vz)>14)vx=vz=0;const k=1-Math.exp(-dt*16);this.vx+=(vx-this.vx)*k;this.vz+=(vz-this.vz)*k;this.speed=Math.hypot(this.vx,this.vz);q.x=s.p.x;q.z=s.p.z}}
-  for(const w of this.wheels)this.under(w,dt,B);for(const q of this.more||[])B.push(q);this.w.weather.step(dt,t);this.cloth.step(dt,t,B);this.birds.step(dt,t,B)}
+  for(const w of this.wheels)this.under(w,dt,B);for(const q of this.more||[])B.push(q);this.w.weather.step(dt,t);this.cloth.step(dt,t,B);this.birds.step(dt,t,B);this.open.step(dt)}
   // a wheel on the sand: the dust it throws, the groove it leaves, the cloth it pushes aside. Whoever brings one says roll(wheel) once (js/brokenwheel-small.js: wheel.dust)
  roll(w){if(!this.wheels.includes(w)){this.wheels.push(w);if(w.root)this.known(w.root,.7)}/* pale wood takes more of it than cloth */return()=>{this.wheels=this.wheels.filter(q=>q!==w)}}
  under(w,dt,B){const d=w.dust,p=w.root?.position;if(!d||!p||w.root.visible===false)return;B.push({x:p.x,y:p.y,z:p.z,r:.42,top:p.y+2});this.w.weather.roll(w,d,dt);if(!d.on)return;const o=this.ruts.get(w)||{x:d.x,z:d.z},l=Math.hypot(d.x-o.x,d.z-o.z),n=l>1.6?1:Math.floor(l/.075);/* a groove, not a row of dots: from where it was to where it is */for(let i=1;i<=n;i++)this.w.trail.press(o.x+(d.x-o.x)*i/n,o.z+(d.z-o.z)*i/n,d.width*.34,Math.min(1,.62+.1*d.slip));if(n){o.x=d.x;o.z=d.z}this.ruts.set(w,o)}
- before(e,dt){this.cloth.before(e);this.birds.before(e)}
+ before(e,dt){this.cloth.before(e);this.birds.before(e);this.open.before(e)}
  late(e){this.sun.draw(e)}
  resize(){}
  tiles(){}
