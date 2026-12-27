@@ -15,11 +15,11 @@ export const LOOK={tall:2.4,
  toll:{ceil:1,fade:3.2}};
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 // Where the camera has to lean, and by how many degrees it has to open, so that hero and enemy are both in the picture: the smallest lean that does it, and only if none does, the opening as well.
-// hero {x,y,z}, foe {x,y,z,r,h} (a cylinder), cam {yaw, pitch, dist, fov (degrees, as set), aspect, lift}, least: it leans at least this share of the way. Gives back {x,z,wide,k}: metres on the ground, degrees
+// hero {x,y,z}, foe {x,y,z,r,h} (a cylinder; also: more of them that have to be seen, it leans to the middle of all; foot: how near to the lower edge he may stand, 1 is the edge), cam {yaw, pitch, dist, fov (degrees, as set), aspect, lift}, least: it leans at least this share of the way. Gives back {x,z,wide,k}: metres on the ground, degrees
 export const FRAME={side:.86,top:.70,foot:.78,most:15};
-export function both(hero,foe,cam,least=0){const y=cam.yaw*Math.PI/180,a=cam.pitch*Math.PI/180,sy=Math.sin(y),cy=Math.cos(y),sa=Math.sin(a),ca=Math.cos(a),T=Math.tan(cam.fov*Math.PI/360),dx=foe.x-hero.x,dz=foe.z-hero.z,P=[];const add=(x,h,z)=>P.push([x-hero.x,h-hero.y-(cam.lift??1),z-hero.z]);
- for(const s of [-.4,.4]){add(hero.x+cy*s,hero.y,hero.z-sy*s);add(hero.x+cy*s,hero.y+1.8,hero.z-sy*s)}for(let i=0;i<8;i++){const q=i*Math.PI/4;for(const h of [0,foe.h])add(foe.x+Math.sin(q)*foe.r,foe.y+h,foe.z+Math.cos(q)*foe.r)}
- const need=k=>{let n=0;for(const [px,py,pz] of P){const u=px-dx*k,w=pz-dz*k,X=u*cy-w*sy,Y=-(u*sy+w*cy)*sa+py*ca,Z=cam.dist-((u*sy+w*cy)*ca+py*sa);if(Z<1)return 9;n=Math.max(n,Math.abs(X)/(Z*T*cam.aspect*FRAME.side),Y>0?Y/(Z*T*FRAME.top):-Y/(Z*T*FRAME.foot))}return n};
+export function both(hero,foe,cam,least=0){const y=cam.yaw*Math.PI/180,a=cam.pitch*Math.PI/180,sy=Math.sin(y),cy=Math.cos(y),sa=Math.sin(a),ca=Math.cos(a),T=Math.tan(cam.fov*Math.PI/360),all=[foe,...(foe.also||[])],dx=all.reduce((s,q)=>s+q.x,0)/all.length-hero.x,dz=all.reduce((s,q)=>s+q.z,0)/all.length-hero.z,P=[];const add=(x,h,z)=>P.push([x-hero.x,h-hero.y-(cam.lift??1),z-hero.z]);
+ for(const s of [-.4,.4]){add(hero.x+cy*s,hero.y,hero.z-sy*s);add(hero.x+cy*s,hero.y+1.8,hero.z-sy*s)}for(const f of all)for(let i=0;i<8;i++){const q=i*Math.PI/4;for(const h of [0,f.h])add(f.x+Math.sin(q)*f.r,f.y+h,f.z+Math.cos(q)*f.r)}
+ const need=k=>{let n=0;for(const [px,py,pz] of P){const u=px-dx*k,w=pz-dz*k,X=u*cy-w*sy,Y=-(u*sy+w*cy)*sa+py*ca,Z=cam.dist-((u*sy+w*cy)*ca+py*sa);if(Z<1)return 9;n=Math.max(n,Math.abs(X)/(Z*T*cam.aspect*FRAME.side),Y>0?Y/(Z*T*FRAME.top):-Y/(Z*T*(foe.foot||FRAME.foot)))}return n};
  let k=least,n=need(k);for(let i=least+.02,b=n;n>1&&i<=.9;i+=.02){b=need(i);if(b<n){n=b;k=i}}return{x:dx*k,z:dz*k,k,wide:n>1?Math.min(FRAME.most,2*Math.atan(T*n)*180/Math.PI-cam.fov):0}}
 export class Look{
  // blocks: what stands around, {x,z,y,r,h,fire}: foot, radius, height above it

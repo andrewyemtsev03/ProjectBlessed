@@ -41,8 +41,8 @@ class Input{
 }
 
 export class Fight{
- constructor(V){this.V=V;this.world=V.world;this.rig=V.rig;this.hero=stage.hero;this.foe=stage.enemy;this.arena=new Arena(V.world);addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat)this.paused=!this.paused});this.input=new Input(V.r.domElement,()=>V.rig.mode==='game'&&!this.paused);this.snd=new (stage.foe.Sound||FightSound)(V.ear);this.hud=new Hud(FOES[stage.who].name);this.told={};this.log=[];this.rule=L;
-  const q=new URLSearchParams(location.search).get('place');this.spots=START[q]||START[''];this.pos=this.hero.p;this.vel=[0,0];this.kb=[0,0];this.aim=new THREE.Vector3();this.ray=new THREE.Raycaster();
+ constructor(V){this.V=V;this.world=V.world;this.rig=V.rig;this.hero=stage.hero;this.foe=stage.enemy;this.arena=new Arena(V.world);addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat)this.paused=!this.paused});this.input=new Input(V.r.domElement,()=>V.rig.mode==='game'&&!this.paused);this.snd=new (stage.foe.Sound||FightSound)(V.ear);this.hud=new Hud(FOES[stage.who].name,FOES[stage.who].marks);this.told={};this.log=[];this.rule=L;
+  const q=new URLSearchParams(location.search).get('place');this.spots=FOES[stage.who].spots||START[q]||START[''];this.pos=this.hero.p;this.vel=[0,0];this.kb=[0,0];this.aim=new THREE.Vector3();this.ray=new THREE.Raycaster();
   this.H={};for(const [k,l] of Object.entries({slash:['slash','attack','strike','slash1'],back:['back','attack_back','slash_back','backslash','slash2','slash'],roll:['roll','dodge'],hurt:['hurt','hit'],dead:['dead','death','die'],fall:['fall','falling','hurt','hit'],held:['seized','held','hurt','hit'],pulled:['pulled']}))this.H[k]=pick(this.hero.clips,l);
   this.him=new stage.foe.Mind(this);this.fx=new FX(this,stage);this.reset(this.spots.first);
   this.body={hold:false,get wind(){return V.world.wind},get trail(){return this.hold?null:V.world.trail},get weather(){return this.hold?null:V.world.weather},free:()=>true,ground:(x,z)=>this.state==='plunge'?this.pos1.y-9:this.arena.y(x,z)??this.pos1?.y??0};
