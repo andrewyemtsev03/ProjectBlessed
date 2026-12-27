@@ -56,8 +56,8 @@ async function boot(){while(!window.FIGHT?.ready){if($('#load.bad'))return;await
   else if(k==='grip'){if(b.ok)F.snd.play('clink',{g:.6,w:.04,r:.75});else flash(H.l.thing?'l':'r','no');write()}
   else if(k==='empty')flash(b,'no');else if(k==='swing'){flash(b.hand,'go');beat(b)}});
 
- /* ---- keys. Q and F mean something else in gpu/main.js, so they are caught before it hears them ---- */
- const down={l:0,r:0};const key=e=>{const c=e.code;if(e.wrenPass)return;const h=c==='KeyQ'?'l':c==='KeyE'?'r':null;if(!h&&c!=='KeyF'&&c!=='KeyT')return;if(e.ctrlKey||e.metaKey)return;e.stopImmediatePropagation();if(e.repeat)return;if(c==='KeyT'){const k=new KeyboardEvent('keydown',{code:'KeyQ'});k.wrenPass=true;dispatchEvent(k);return}if(F.paused||F.fallen)return;if(c==='KeyF')return void arms.soon(()=>arms.grip());
+ /* ---- keys. Q and F mean something else in gpu/main.js (quality, pictures a second), so they are caught before it hears them; the quality is on X here. All others are those of gpu-fight.html: N and shift N the hour, T stops time ---- */
+ const down={l:0,r:0};const key=e=>{const c=e.code;const h=c==='KeyQ'?'l':c==='KeyE'?'r':null;if(!h&&c!=='KeyF'&&c!=='KeyX')return;if(e.ctrlKey||e.metaKey||e.altKey)return;e.stopImmediatePropagation();if(e.repeat)return;if(c==='KeyX'){const a=Object.keys(X.TIERS);X.setTier(a[(a.indexOf($('#tier').textContent)+1)%a.length]);return}if(F.paused||F.fallen)return;if(c==='KeyF')return void arms.soon(()=>arms.grip());
    /* an empty hand takes at once. A full one: let go of soon it swaps, held it lays down */if(H[h].thing||H.two)down[h]=1e-3;else arms.soon(()=>arms.take(h))};const up=h=>{if(down[h]&&H.near(F.pos)[h])arms.soon(()=>arms.take(h));down[h]=0};addEventListener('keydown',key,true);addEventListener('keyup',e=>{if(e.code==='KeyQ')up('l');if(e.code==='KeyE')up('r')},true);addEventListener('blur',()=>{down.l=down.r=0});
 
  /* ---- on the glass ---- */
