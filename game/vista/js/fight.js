@@ -2,7 +2,7 @@
 // Numbers are the painted game's, but for how fast he runs: its 6.1 m/s read as too quick in this close camera. PACE is what everything he covers with his legs was cut by; no timing changed.
 // New here: the edge. Walking keeps you on stone; a roll or a blow can carry anyone over it, and the crevasse kills either side.
 import * as THREE from 'three';
-import {stage} from './fight-cast.js';import {FX} from './fight-fx.js';import {Hud} from './fight-hud.js';import {FightSound} from './fight-snd.js';import {FOES} from './fight-foes.js';
+import {stage} from './fight-cast.js';import {FX,heights} from './fight-fx.js';import {Hud} from './fight-hud.js';import {FightSound} from './fight-snd.js';import {FOES} from './fight-foes.js';
 const ask=(k,a,b,d)=>{const v=parseFloat(new URLSearchParams(location.search).get(k));return v?Math.max(a,Math.min(b,v)):d},SPEED=ask('speed',2,9,4.6),PACE=SPEED/6.1;/* 4.6: what his run was recorded at, so that a stride covers what it shows. ?speed= tries others */
 export const RULE={LIVES:100,RING:20,WAVE:10.5,SPEED,R0:.42,REACH:2.15,ARC:1.5,LUNGE:{most:1.7*PACE,going:1.05*PACE,still:.6*PACE,from:2*PACE},ROLL:{cd:.75,len:.44,v:12.5*PACE,safe:.42},
  DMG:[31,42],CRIT:{plain:.12,open:.34,by:1.8},
@@ -13,7 +13,7 @@ const has=(c,n)=>Array.isArray(c)?c.includes(n):c instanceof Map||c instanceof S
 
 /* ---- where one may stand, and what lies beyond the edge ---- */
 class Arena{
- constructor(world){this.w=world;const r=world.r,t=world.shadows.roof,N=t.width,d=new Float32Array(N*N*4);r.readRenderTargetPixels(t,0,0,N,N,d);this.N=N;this.h=new Float32Array(N*N);for(let i=0;i<N*N;i++)this.h[i]=d[i*4];this.b=world.bounds;this.sol=(world.place.solids||[]).filter(s=>s.length===3);this.box=(world.place.solids||[]).filter(s=>s.length>3);
+ constructor(world){this.w=world;Object.assign(this,heights(world));/* N, h */this.b=world.bounds;this.sol=(world.place.solids||[]).filter(s=>s.length===3);this.box=(world.place.solids||[]).filter(s=>s.length>3);
   const C=.25,b=this.b,w=this.gw=Math.ceil((b.max.x-b.min.x)/C),h=this.gh=Math.ceil((b.max.z-b.min.z)/C);this.C=C;this.g=new Uint8Array(w*h);this.hy=new Float32Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=b.min.x+(i+.5)*C,z=b.min.z+(j+.5)*C;let ok=1;for(let a=0;a<8&&ok;a++)if(!this.on(x+Math.cos(a*.785)*.38,z+Math.sin(a*.785)*.38,.3))ok=0;this.g[j*w+i]=ok;this.hy[j*w+i]=ok?this.y(x,z):0}}
  y(x,z){return this.w.ground(x,z)}
  top(x,z){const b=this.b,N=this.N,i=(x-b.min.x)/(b.max.x-b.min.x)*N|0,j=(b.max.z-z)/(b.max.z-b.min.z)*N|0;return i<0||j<0||i>=N||j>=N?-99:this.h[j*N+i]}

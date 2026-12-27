@@ -45,14 +45,18 @@ export class Mind extends Foe{
  burst(){const f=this.f;f.poise=0;f.firm=W.firm;this.go('reel');this.act('reel');this.F.tow=null;this.say('open','His grip is broken','Both doors are open. Every blow you land now goes deeper.',3.6)}
  say(k,a,b,t){if(this.told['door_'+k])return;this.told['door_'+k]=1;this.hud.caption(a,b,t)}
  kill(){const f=this.f,F=this.F;f.dead=true;f.hp=0;F.stop=.16;F.over=1e-3;F.tow=null;this.jolt(Math.sin(f.face),Math.cos(f.face),14);this.note('kill');this.go('die');
-  const {way,by,over}=this.falls(),back=way<0;f.way=way;f.lean=f.face+by;f.over=over;this.act('die',{back});if(f.over)this.body.wide=2.9;this.showKill();if(this.hud.left<9)this.hud.left=.01}
+  const {way,by,over}=(!this.low()&&F.state!=='plunge'&&this.block(this.pos),this.falls()),back=way<0;f.way=way;f.lean=f.face+by;f.over=over;this.act('die',{back});if(f.over)this.body.wide=2.9;this.showKill();if(this.hud.left<9)this.hud.left=.01}
 
  // which way so much oak goes over: backwards, as painted, unless there is no room; or on his face. New: he looks for stone that holds all four metres of him and staggers round to it; at the brink, where there is none, he goes over the edge
  falls(){const f=this.f,A=this.arena,way=(s,by)=>{const q={x:f.x,z:f.z,face:f.face+by};let lies=0,deep=0,n=0,wall=0;for(let i=1;i<8;i++)for(const u of [-.9,0,.9]){const [x,z]=this.out(u,s*i*.55,q),t=A.top(x,z);n++;if(t>f.y+.6)wall++;else if(t>f.y-.5)lies++;else if(t<f.y-1.7&&i>2)deep++}return{lies:lies/n,wall:wall/n,deep:deep/15,air:deep/n}};
-  let best=null;for(const by of [0,.2,-.2,.4,-.4,.6,-.6,.8,-.8,1,-1,1.2,-1.2])for(const s of [-1,1]){const q=way(s,by),q0={x:f.x,z:f.z,face:f.face+by},over=q.deep>.72&&!q.wall,v=(q.lies>.97?3:over?2:q.lies-q.air*1.5-q.wall*1.5)-Math.abs(by)*.3-(s>0?.05:0)-(this.under(s,q0)?.45:0);if(!best||v>best.v)best={...q,v,way:s,by,over}}return best}
+  let best=null;for(const by of [0,.2,-.2,.4,-.4,.6,-.6,.8,-.8,1,-1,1.2,-1.2])for(const s of [-1,1]){const q=way(s,by),q0={x:f.x,z:f.z,face:f.face+by},over=q.deep>.72&&!q.wall,v=(q.lies>.97?3:over?2:q.lies-q.air*1.5-q.wall*1.5)-Math.abs(by)*.3-(s>0?.05:0)-(this.under(s,q0)?.45+(o=>o?Math.max(0,o.d-1.5)*.4:9)(this.exit(s,q0)):0);/* and there is a way out for the hero, the shorter the better */if(!best||v>best.v)best={...q,v,way:s,by,over}}return best}
 
  // does the hero stand where he comes down
  under(s,q=this.f,r=.35){const p=this.pos,dx=p.x-q.x,dz=p.z-q.z,c=Math.cos(q.face),n=Math.sin(q.face),u=dx*c-dz*n,w=(dx*n+dz*c)*s;return w>-.3&&w<4.2+r&&Math.abs(u)<1.25+r}
+ // the nearest place where the hero may stand and which he does not come down on, on foot and round whatever is in the way: {x,z,d metres to go}. null: there is none within six metres, on a narrow bridge for one, and then he must not fall that way
+ exit(s,q=this.f){const A=this.arena,p=this.pos,W0=A.gw,G=A.g,at=c=>[A.b.min.x+(c%W0+.5)*A.C,A.b.min.z+((c/W0|0)+.5)*A.C],c=Math.cos(q.face),n=Math.sin(q.face),in1=(x,z)=>{const dx=x-q.x,dz=z-q.z,u=dx*c-dz*n,w=(dx*n+dz*c)*s;return Math.abs(u)<W.block[0]+.15&&Math.abs(w)<W.block[1]+.15?2:w>-.4&&w<4.65&&Math.abs(u)<1.7?1:0};
+  let e=A.id(p.x,p.z);if(!G[e]){let b=9;for(let j=-3;j<4;j++)for(let i=-3;i<4;i++){const o=A.id(p.x,p.z)+i+j*W0,l=Math.hypot(i,j);if(G[o]&&l<b){b=l;e=o}}if(b===9)return null}
+  const seen=new Map([[e,0]]),L=[e];for(let k=0;k<L.length;k++){const o=L[k],m=seen.get(o),[x,z]=at(o);if(!in1(x,z))return{x,z,d:m*A.C};if(m>24)return null;for(const j of [1,-1,W0,-W0]){const t=o+j;if(G[t]&&!seen.has(t)&&Math.abs(A.hy[t]-A.hy[o])<.6&&in1(...at(t))<2){seen.set(t,m+1);L.push(t)}}}return null}
 
  /* ---- one moment ---- */
  rest(t){this.go('stalk');this.f.cool=t+R()*.35}
@@ -102,8 +106,13 @@ export class Mind extends Foe{
  drift(dt){const f=this.f,b=this.body;if(f.over&&f.gone>=1)return;
   // the light goes first, then the balance; and at the brink the whole gate goes after it
   if(f.over&&b.tipA>1.05){if(!f.under){f.under=true;f.vy=0;this.note('falls');this.showBrink()}f.vy=Math.min(f.vy+DEEP*dt,13);f.y-=f.vy*dt;const s=f.way*2.2*dt;f.x+=Math.sin(f.face)*s;f.z+=Math.cos(f.face)*s;f.gone=cl((f.sink=(f.sink||0)+dt)/2.7);if(f.gone>=1)this.note('gone',{y:+f.y.toFixed(0)})}
-  // nobody is buried under him: whoever stands there has to get out of the way
-  if(!f.under&&b.tipA>.35&&f.gone<.5&&!this.low()&&this.F.state!=='plunge'&&this.under(f.way)){const p=this.pos,was={x:p.x,z:p.z},[u,w]=this.local(p.x,p.z),free=s=>{const q=this.out(s*1.75,w);return this.arena.on(q[0],q[1],.3)},s=free(u<0?-1:1)||!free(u<0?1:-1)?u<0?-1:1:u<0?1:-1,k=(f.side0??=s)*5.5*dt;p.x+=Math.cos(f.face)*k;p.z-=Math.sin(f.face)*k;this.arena.keep(p,this.F.rule.R0,was)}
+  // nobody is buried under him: whoever stands there is driven out by the wind of it, the shortest way there is, and in good time if that way is long. Against it nobody walks
+  if(f.gone<.5&&!f.under&&!this.low()&&this.F.state!=='plunge')this.block(this.pos);/* its foot is as solid dead as alive */
+  // until he tips the hero can still walk to where he would come down. If there is no way out for him from there, or a long one, the gate goes over the other way
+  if(b.tipA<.02&&!f.over&&f.st>(f.look??=.1)){f.look=f.st+.1;const e=!this.low()&&this.F.state!=='plunge'&&this.under(f.way,{x:f.x,z:f.z,face:f.lean})?this.exit(f.way,{x:f.x,z:f.z,face:f.lean}):0;if(e===null||e.d>2.5){const n=this.falls();if(n.way!==f.way||n.over){f.way=b.way=n.way;f.lean=f.face+n.by;f.over=n.over;const h=this.floor(f.x+Math.sin(f.lean)*2.4*n.way,f.z+Math.cos(f.lean)*2.4*n.way);b.wide=n.over?2.9:h!=null&&Math.abs(h-f.y)<1.5?cl(1.46-Math.atan((h-f.y)/2.4),1.1,1.75):1.46}}}
+  const q={x:f.x,z:f.z,y:f.y,face:b.fell?f.face:f.lean},go=!f.under&&b.tipA>.05&&f.gone<.5&&!this.low()&&this.F.state!=='plunge'&&this.under(f.way,q)?this.exit(f.way,q):0;
+  if(go){if(b.tipA>.35||go.d>1.2){const p=this.pos,was={x:p.x,z:p.z},to=this.arena.path(p.x,p.z,go.x,go.z)||[go.x,go.z],x=to[0]-p.x,z=to[1]-p.z,l=Math.hypot(x,z)||1,v=this.F.vel,k=Math.min(l,(Math.max(5.5,Math.min(9,go.d/Math.max(.05,.14-.24*Math.log(b.tipA))/* seconds until he is down */))+Math.max(0,-(v[0]*x+v[1]*z)/l))*dt);p.x+=x/l*k;p.z+=z/l*k;this.arena.keep(p,this.F.rule.R0,was)}}
+  else if(go===null&&b.tipA>.35){const p=this.pos,was={x:p.x,z:p.z},[u,w]=this.local(p.x,p.z),free=s=>{const q=this.out(s*1.75,w);return this.arena.on(q[0],q[1],.3)},s=free(u<0?-1:1)||!free(u<0?1:-1)?u<0?-1:1:u<0?1:-1,k=(f.side0??=s)*5.5*dt;p.x+=Math.cos(f.face)*k;p.z-=Math.sin(f.face)*k;this.arena.keep(p,this.F.rule.R0,was)}
   if(!b.fell&&!f.under)f.face+=cl(turn(f.lean,f.face),-dt*.95,dt*.95);
   b.root.position.set(f.x,f.y,f.z);b.root.rotation.set(0,f.face,0);b.update(dt,{wind:this.world.wind});if(f.under)b.setGone(f.gone);else f.gone=b.gone}
 
@@ -150,8 +159,8 @@ export class Mind extends Foe{
  // gives a push of v metres a second to everything light that hangs or burns where hit(x,z) says so, the way dir(x,z) says
  stir(hit,dir,v){const X=this.fx,H=X.parts.hung,h=1/120;if(H){const x=H.x,rope=H.rib[0]?.s??H.w.length;for(let i=0;i<H.w.length;i++){if(!H.w[i])continue;const j=i*3,k=+hit(x[j],x[j+2]);if(!k)continue;const [a,b]=dir(x[j],x[j+2]),q=v*k*(i>=rope?1.5:.8)*(.7+.6*R());H.o[j]-=a*q*h;H.o[j+1]-=q*.18*h;H.o[j+2]-=b*q*h}}
   for(const s of X.parts.swings||[]){const q=s.g.position,k=+hit(q.x,q.z);if(k){const [a,b]=dir(q.x,q.z);s.v[0]+=a*v*.6*k;s.v[1]+=b*v*.6*k}}
-  for(const [,q] of this.world.cards||[]){const k=+hit(q.pos[0],q.pos[2]);if(!k)continue;const [a,b]=dir(q.pos[0],q.pos[2]),e=q.fx??={x:0,z:0,vx:0,vz:0,p:0};e.vx+=a*v*1.3*k;e.vz+=b*v*1.3*k;e.p=Math.max(e.p,Math.min(1,v*k*.12))}
-  const T=this.world.torch;if(T?.s){const k=+hit(T.p.x,T.p.z);if(k){const [a,b]=dir(T.p.x,T.p.z);T.lv.x+=a*v*1.4*k;T.lv.z+=b*v*1.4*k;X.gut=Math.max(X.gut,Math.min(.5,v*k*.08))}}}
+  for(const q of X.flames){const k=+hit(q.pos[0],q.pos[2]);if(!k)continue;const [a,b]=dir(q.pos[0],q.pos[2]);X.shove(q,a*v*1.3*k,b*v*1.3*k,Math.min(1,v*k*.12))}
+  const T=X.torchAt();if(T){const k=+hit(T.x,T.z);if(k){const [a,b]=dir(T.x,T.z);X.shove('torch',a*v*1.4*k,b*v*1.4*k);X.gut=Math.max(X.gut,Math.min(.5,v*k*.08))}}}
  showFoot(e){const q=e.position,f=this.f;this.fx.foot(q,f.face);this.world.trail?.press(q.x,q.z,.30,.9);const [u,w]=this.local(q.x,q.z);this.dust(u,w,2,.7);if(R()<.5)this.shed(6)}
  // the whole gate comes down: the ring of it reaches 3.1 metres, and the bridge feels it
  showStamp(){const f=this.f,g=this.fx.g,X=this.fx;this.fx.tell(null);X.cam.shake=Math.max(X.cam.shake,1.25*this.near());X.cam.fv-=16*this.near();this.wind(1,18);this.shed(70);
