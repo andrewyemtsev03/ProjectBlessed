@@ -1,0 +1,15 @@
+//#use sprite
+// What flies off the serpent: sparks, splinters of ice, earth, molten drops, rime, ash. Each is thrown once by the script (foes/serpent-bits.js) and flies by itself from then on: where it is follows from the clock alone
+struct Bit{p:vec4f,v:vec4f,k:vec4f}// from where, when | how fast, how long it lives | what it is, how big, its own number, how high the ground is there
+@bind var<storage,read> B:array<Bit>;
+struct O{@builtin(position) p:vec4f,@location(0) u:vec2f,@location(1) c:vec4f,@location(2) @interpolate(flat) z:vec2f}
+fn hot(t:f32)->vec3f{return mix(mix(vec3f(.9,.035,-.004),vec3f(1.6,.22,-.01),smoothstep(0.,.45,t)),vec3f(2.6,.95,.12),smoothstep(.45,1.,t));}
+@vertex fn vs(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->O{let b=B[i];let c=corner(v);var o=O(OFF,c,vec4f(0.),vec2f(0.));let t=F.uTime-b.p.w;let life=b.v.w;if(t<0.||t>=life||life<=0.){return o;}let kind=i32(b.k.x);let r=b.k.z;let n=t/life;
+ /* how much the air holds it, and how fast it ends up falling */var drag=.7;var end=vec3f(0.,-11.,0.);let W=vec3f(F.uWd.x,0.,F.uWd.y)*(F.uWd.z+F.uWd.w*gust(b.p.xz));if(kind==0){drag=1.5;end=W*.8+vec3f(0.,.9-2.6*r,0.);}else if(kind==3){drag=.3;end=vec3f(0.,-20.,0.);}else if(kind==4){drag=2.6;end=W*.55+vec3f(0.,-.9-.7*r,0.);}else if(kind==5){drag=2.2;end=W*.9+vec3f(0.,.25-.8*r,0.);}
+ let a=(1.-exp(-drag*t))/drag;let t0=max(t-.016,0.);let a0=(1.-exp(-drag*t0))/drag;var p=b.p.xyz+end*t+(b.v.xyz-end)*a;var q=b.p.xyz+end*t0+(b.v.xyz-end)*a0;let wob=vec3f(sin(t*(3.+5.*r)+r*40.),0.,cos(t*(2.6+4.*r)+r*57.))*select(0.,.10,kind==0||kind>3)*min(t,1.);p+=wob;q+=wob;
+ /* it comes down and lies there */let gr=b.k.w+.02;var lies=false;if(p.y<gr){if(kind==0||kind==5){return o;}lies=true;p.y=gr;q=p;}
+ var w=b.k.y;let f=smoothstep(1.,.75,n);var s=Streak(OFF,0.);if(kind==0){s=streak(p,q,w,c);if(s.p.w<.6){return o;}let h=1.-n;o.c=vec4f(hot(h*h)*(1.5+4.*r)*(.55+.45*sin(t*(12.+17.*r)+r*30.)),0.);}
+ else if(kind==3){if(lies){/* it bursts on the ground and goes out there */let e=vec3f(sin(r*50.),.12,cos(r*50.))*w*3.;s=streak(p-e,p+e,w*1.5,c);}else{s=streak(p+vec3f(0.,w*2.5,0.),min(q,p)-vec3f(0.,w,0.),w,c);}o.c=vec4f(hot(.92-.75*n)*select(2.4,1.2,lies),0.);}
+ else{/* splinters tumble */let an=t*(6.+12.*r)+r*50.;let e=select(vec3f(cos(an),sin(an*.8)*.8,sin(an)),vec3f(cos(r*50.),.08,sin(r*50.)),lies)*w*select(.6,2.6,kind==1);s=streak(p+e,p-e,w*select(1.,.62,kind==1),c);if(s.p.w<.5){return o;}var al=vec3f(.62,.78,.92);if(kind==2){al=vec3f(.17,.125,.09);}else if(kind==5){al=vec3f(.20,.18,.17);}let L=glow(p,select(.4,1.,kind==1||kind==4));/* now and then a splinter catches the light full in the face */let gl=select(0.,pow(sat(sin(an*1.7+r*9.)),24.)*3.5,kind==1);o.c=vec4f(al*L*select(1.6,1.15,kind==2)*(1.+gl),select(1.,.65,kind==4))*f*smoothstep(0.,.04,t);}
+ o.p=s.p;o.z=vec2f(s.p.w-.03,select(0.,1.,kind==1||kind==2));o.c*=s.thin;return o;}
+@fragment fn fs(o:O)->@location(0) vec4f{if(behind(o.p)<o.z.x){discard;}let q=abs(o.u);let round=sat(1.-dot(o.u,o.u));/* splinters and clods have corners */let k=mix(round,smoothstep(1.,.86,q.y+q.x*.8),o.z.y);if(k<=.003){discard;}return o.c*k;}
