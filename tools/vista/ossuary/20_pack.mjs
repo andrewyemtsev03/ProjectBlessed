@@ -1,0 +1,34 @@
+// Thins the painted stones out, puts the textures in and writes the files of the game: node 20_pack.mjs [draft|final] [file ..]
+// W: work folder. Needs meshoptimizer, @gltf-transform/core, extensions, functions and sharp, found in W/node or tools/vista
+import {createRequire} from 'node:module';import fs from 'node:fs';import {pathToFileURL} from 'node:url';
+const W=process.env.W,req=createRequire(fs.existsSync(W+'/node/node_modules')?W+'/node/x.js':new URL('../x.js',import.meta.url)),imp=n=>import(pathToFileURL(req.resolve(n)).href);
+const {MeshoptSimplifier:S,MeshoptEncoder,MeshoptDecoder}=await imp('meshoptimizer'),{Document,NodeIO,Logger}=await imp('@gltf-transform/core'),{ALL_EXTENSIONS,EXTTextureWebP}=await imp('@gltf-transform/extensions'),{meshopt}=await imp('@gltf-transform/functions'),sharp=(await imp('sharp')).default;
+await S.ready;await MeshoptEncoder.ready;
+const [mode='final',...only]=process.argv.slice(2),OUT=new URL('../../../game/vista/assets/ossuary/',import.meta.url).pathname.replace(/^\/(\w:)/,'$1');
+const FILES={floor:['floor'],walls:['wall','piers','near','bones_left','bones_far','bones_right','bones_heaps','rubble'],rim:['bank','earthbones','roots','ribs']};
+// what share of the triangles stays, and how far a surface may move at most (metres). Bones are thin already (03_models.mjs) and stay as they are
+const BUD=[[/^floor_bed/,.5,.004],[/^floor_/,.29,.0045],[/backing/,.9,.004],[/^wall_tracery/,.42,.004],[/^wall_/,.30,.0065],[/^pier_/,.26,.007],[/^near_/,.32,.007],[/^bones_heaps/,.55,.008],[/^bones_.*_low/,.5,.008],[/^bones_far/,.46,.008],[/^bones_/,.34,.012],[/^bank_bones/,.36,.014],[/^rubble/,.30,.010],[/^drifts/,.7,.006],[/^bank_stones/,.22,.015],[/^bank/,.8,.02],[/^roots_great/,.30,.009],[/^roots_/,.75,.006],[/^ribs/,.30,.006]];
+const PX={col:{ashlar:4096,flag:4096,carved:2048,bone:2048,broken:1024,earth:2048,bark:1024,root:2048},nor:{ashlar:4096,flag:4096,carved:4096,bone:2048,broken:1024,earth:2048,bark:1024,root:2048}},cache={};
+async function tex(doc,name,kind,file){const f=`${W}/tex/${name}_${kind}.png`,md=await sharp(f).metadata(),want=mode==='draft'?1024:kind==='orm'?1024:Math.min(PX[kind][name],file==='rim'&&name!=='root'&&name!=='earth'?1024:4096),k=Math.min(1,want/Math.max(md.width,md.height)),K=f+want;cache[K]??=sharp(f).removeAlpha().resize(Math.round(md.width*k),Math.round(md.height*k)).webp(kind==='col'?{quality:80,effort:5}:kind==='nor'?{quality:76,effort:5,smartSubsample:true}:{quality:72}).toBuffer();return doc.createTexture(`${name}_${kind}`).setImage(await cache[K]).setMimeType('image/webp')}
+const rows=[];
+for(const [file,parts] of Object.entries(FILES)){if(only.length&&!only.includes(file))continue;
+ const doc=new Document();doc.setLogger(new Logger(Logger.Verbosity.ERROR));doc.getRoot().getAsset().generator='tools/vista/ossuary';doc.getRoot().getAsset().copyright='See CREDITS.md. Stone photographs: Poly Haven, CC0';doc.createExtension(EXTTextureWebP).setRequired(true);const buf=doc.createBuffer(),scene=doc.createScene('ossuary_'+file),mats={};
+ const mat=async m=>mats[m]??=await(async()=>{const o=await tex(doc,m,'orm',file);return doc.createMaterial('ossuary_'+m).setBaseColorTexture(await tex(doc,m,'col',file)).setNormalTexture(await tex(doc,m,'nor',file)).setMetallicRoughnessTexture(o).setOcclusionTexture(o).setMetallicFactor(0).setRoughnessFactor(1)})();
+ const nodes={};
+ for(const part of parts){const J=JSON.parse(fs.readFileSync(`${W}/paint/${part}.json`)),B=fs.readFileSync(`${W}/paint/${part}.bin`),ab=B.buffer.slice(B.byteOffset,B.byteOffset+B.length);
+  for(const o of J){let at=o.at;const f=n=>{const a=new Float32Array(ab,at,o.nv*n);at+=o.nv*n*4;return a};const P=f(3),N=f(3),U=f(2),C=f(4);let I=new Uint32Array(ab,at,o.nf*3);
+   for(let i=0;i<o.nv;i++){let l=Math.hypot(N[i*3],N[i*3+1],N[i*3+2]);if(!(l>.5)){N[i*3]=N[i*3+2]=0;N[i*3+1]=l=1}for(let k=0;k<3;k++)N[i*3+k]/=l}
+   const [,ratio,err]=BUD.find(b=>b[0].test(o.object));let idx=I;
+   if(ratio<1){const w=/^(bone|carved|root)$/.test(o.material)?5:0,A=new Float32Array(o.nv*8);for(let i=0;i<o.nv;i++){for(let k=0;k<3;k++){A[i*8+k]=N[i*3+k];A[i*8+3+k]=C[i*4+k]}if(w){A[i*8+6]=U[i*2];A[i*8+7]=U[i*2+1]}}     // pieces with a picture of their own must not smear it
+    [idx]=S.simplifyWithAttributes(I,P,3,A,8,[.45,.45,.45,.8,.8,.8,w,w],null,Math.floor(o.nf*ratio)*3,err*6/S.getScale(P,3),/bones|^pier/.test(o.object)?['Permissive']:[]);if(idx.length<9)idx=I}
+   const [re,un]=S.compactMesh(idx);const pick=(a,n)=>{const r=new Float32Array(un*n);for(let i=0;i<o.nv;i++)if(re[i]!==0xffffffff)for(let k=0;k<n;k++)r[re[i]*n+k]=a[i*n+k];return r};
+   const c8=new Uint8Array(un*4);for(let i=0;i<o.nv;i++)if(re[i]!==0xffffffff)for(let k=0;k<4;k++)c8[re[i]*4+k]=Math.round(Math.min(1,C[i*4+k])*255);
+   const acc=(t,a,n=false)=>doc.createAccessor().setType(t).setArray(a).setNormalized(n).setBuffer(buf),p=doc.createPrimitive().setIndices(acc('SCALAR',un<65535?new Uint16Array(idx):new Uint32Array(idx))).setAttribute('POSITION',acc('VEC3',pick(P,3))).setAttribute('NORMAL',acc('VEC3',pick(N,3))).setAttribute('TEXCOORD_0',acc('VEC2',pick(U,2))).setAttribute('COLOR_0',acc('VEC4',c8,true)).setMaterial(await mat(o.material));
+   const name=o.object;nodes[name]??=(()=>{const m=doc.createMesh(name);scene.addChild(doc.createNode(name).setMesh(m));return m})();nodes[name].addPrimitive(p);rows.push([file,name,o.material,o.nf,idx.length/3])}}
+ await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium',quantizePosition:16,quantizeNormal:10,quantizeTexcoord:16,quantizeColor:8}));
+ const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});fs.mkdirSync(OUT,{recursive:true});await io.write(OUT+file+'.glb',doc);
+ console.log(file,(fs.statSync(OUT+file+'.glb').size/1e6).toFixed(1)+' MB',rows.filter(r=>r[0]===file).reduce((a,r)=>a+r[4],0),'triangles')}
+if(!only.length||only.includes('walk')){ // the floor one may walk on: plain, uncompressed, no material
+ const J=JSON.parse(fs.readFileSync(W+'/paint/walk.json'))[0],B=fs.readFileSync(W+'/paint/walk.bin'),ab=B.buffer.slice(B.byteOffset,B.byteOffset+B.length),doc=new Document(),b=doc.createBuffer();doc.getRoot().getAsset().generator='tools/vista/ossuary';
+ const p=doc.createPrimitive().setAttribute('POSITION',doc.createAccessor().setType('VEC3').setArray(new Float32Array(ab,0,J.nv*3)).setBuffer(b)).setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint16Array(new Uint32Array(ab,J.nv*48,J.nf*3))).setBuffer(b));doc.createScene('ossuary_walk').addChild(doc.createNode('walk').setMesh(doc.createMesh('walk').addPrimitive(p)));await new NodeIO().write(OUT+'walk.glb',doc);console.log('walk',J.nf,'triangles')}
+for(const r of rows)console.log('  ',r[0],r[1],r[2],r[3],'->',r[4]);console.log('total',rows.reduce((a,r)=>a+r[4],0));

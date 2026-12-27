@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/game/vista/lib/three.module.js"}}</script>
+<script type="module">
+/* One piece on a plain stage under a plain light (WebGL). show(url,{node,yaw,pitch,clay,fov,bg}) */
+import * as THREE from 'three';import {GLTFLoader} from '/game/vista/lib/addons/loaders/GLTFLoader.js';import {MeshoptDecoder} from '/game/vista/lib/addons/libs/meshopt_decoder.module.js';
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(innerWidth,innerHeight);R.toneMapping=THREE.AgXToneMapping;R.toneMappingExposure=1.15;R.shadowMap.enabled=true;document.body.append(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.01,60),L=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);S.background=new THREE.Color(0x2b2825);
+{const E=new THREE.Scene();E.background=new THREE.Color(.10,.095,.09);for(const [x,y,z,w,h,c] of [[-4,5,3,3,3,[9,7.6,6]],[5,2,2,1.5,4,[3,3,3.4]],[0,6,-4,5,1.5,[4,3.8,3.6]],[2,-5,1,6,6,[.2,.17,.14]]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(...c),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)}S.environment=new THREE.PMREMGenerator(R).fromScene(E,.03).texture;S.environmentIntensity=.8;}const s=new THREE.DirectionalLight(0xffe6c4,3.2);s.position.set(-3,4,3.5);s.castShadow=true;s.shadow.mapSize.set(2048,2048);s.shadow.bias=-.0004;s.shadow.normalBias=.01;S.add(s,s.target,new THREE.HemisphereLight(0xcfd8e6,0x4a443c,.5));
+const cache={};let cur=null;const clay=new THREE.MeshStandardMaterial({color:0x99958d,roughness:.85});
+window.show=async(url,o={})=>{const g=(cache[url]??=await L.loadAsync(url)).scene;if(cur)S.remove(cur);cur=new THREE.Group();let k=g;if(o.node){k=null;g.traverse(n=>{if(n.name===o.node&&!k)k=n})}if(!k)throw Error('no '+o.node);k=k.clone(true);k.position.set(0,0,0);k.rotation.set(0,0,0);cur.add(k);k.traverse(m=>{if(m.isMesh){m.castShadow=!/glass/.test(m.material.name);m.receiveShadow=true;if(o.clay)m.material=clay}});S.add(cur);
+ const b=new THREE.Box3().setFromObject(cur),c=b.getCenter(new THREE.Vector3()),r=b.getBoundingSphere(new THREE.Sphere()).radius,y=(o.yaw??25)*Math.PI/180,p=(o.pitch??18)*Math.PI/180,d=r*(o.zoom??1.05)/Math.sin(C.fov/2*Math.PI/180);C.position.set(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)).multiplyScalar(d).add(c);C.near=d/50;C.far=d*4;C.updateProjectionMatrix();C.lookAt(c);
+ s.position.set(-3,4,3.5).normalize().multiplyScalar(r*4).add(c);s.target.position.copy(c);Object.assign(s.shadow.camera,{left:-r*1.1,right:r*1.1,top:r*1.1,bottom:-r*1.1,near:r,far:r*7});s.shadow.camera.updateProjectionMatrix();R.render(S,C);return b.getSize(new THREE.Vector3()).toArray().map(v=>+v.toFixed(3))};
+window.ready=true;
+</script>
