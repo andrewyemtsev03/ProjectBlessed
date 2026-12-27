@@ -3,8 +3,11 @@
 //  grains  clouds, snow, sparks, straw: born by the rules, moved and lit on the card (grain-move.wgsl); sparks light what they fly past
 //  blade   the strip that Edge works out, drawn here
 // gpu-fight.html hands this file to everybody who asks for js/fight-fx.js, and hands that one only to us.
-import * as THREE from 'three';import * as O from '../js/fight-fx.js';import {frame} from './frame.js';
+import * as THREE from 'three';import * as O from '../js/fight-fx.js';import {frame,TIERS} from './frame.js';import {stage} from '../js/fight-cast.js';
+export * from '../js/fight-fx.js';/* whatever stands there and not here goes through as it is */
 const T='rgba16float',U=globalThis.GPUBufferUsage,V3=(...a)=>new THREE.Vector3(...a),V4=(...a)=>new THREE.Vector4(...a);
+// In a fight High draws at nine tenths of the screen and the frames are added up to its full size (wgsl/taa.wgsl): the same picture for a tenth less on the card. ?full draws every pixel. gpu.html and the viewer always do
+if(!/[?&]full\b/.test(location.search))TIERS.High.scale=.9;
 // js/fight-fx.js keeps the numbers of the hole round the hero and of the cold edge to itself, but writes them into every surface it is given: so it is given three that nobody sees
 const NUM=(()=>{const mat=s=>({fragmentShader:s,uniforms:{},userData:{}}),a=mat('void main(){ o3=vec4(em,1.);}'),b=mat('void main(){ o3=vec4(em,1.);}'),c=mat('uniform vec3 uLean; o=vec4(e*uPow,al*.8);');c.uniforms.uCore={};O.seeThrough(a);O.prime(null,{traverse:f=>f({isMesh:true,material:b})});O.ready({flame:{children:[{material:c}]},cards:[[c.uniforms]]});
  const A=a.uniforms,B=b.uniforms,C=c.uniforms,n=()=>({value:0});if(!A.uSeeA||!B.uRimC||!C.uSeeF)console.warn('js/fight-fx.js has changed: the hole round the hero or the cold edge is missing in gpu/fight-fx.js');return{a:A.uSeeA||{value:V4(0,0,1,0)},b:A.uSeeB||{value:V4(0,0,.1,0)},props:A.uSeeK||n(),foe:B.uSeeK||n(),flame:C.uSeeF||n(),rim:B.uRimC||{value:V3()},from:B.uRimD||{value:V3(0,1,0)}}})();
@@ -12,7 +15,7 @@ const NUM=(()=>{const mat=s=>({fragmentShader:s,uniforms:{},userData:{}}),a=mat(
 export const seeThrough=m=>{if(m?.again&&!m.userData.o.see)m.again({see:'props'})};
 export const prime=(w,root)=>root.traverse(m=>m.isMesh&&m.material.again&&m.material.userData.o.see!=='foe'&&m.material.again({see:'foe',skin:true}));
 // once, while the place is being made ready: everything the card needs for a fight, and what the rules read from the WebGL renderer
-export const ready=w=>{w.dress();/* whoever brings a light of his own to draw */w.solid.traverse(o=>o.userData.shine&&w.shine.push(o.userData.shine(w)));const g=w.g,pool=(name,n)=>({n,S:g.storage(name,n*48),K:g.storage(name+' light',n*16),A:g.buf(name+' step',16,U.UNIFORM),f:new Float32Array(n*12),l:new Float32Array(n),at:0,born:0,live:0}),N=w.shadows.roofG.width,b=w.bounds,H=w.heights,go=g.tex('ground',Math.sqrt(H.length),Math.sqrt(H.length),'r32float');g.d.queue.writeTexture({texture:go},H,{bytesPerRow:go.width*4},[go.width,go.width]);
+export const ready=w=>{if(stage.enemy)w.bends(stage.enemy);w.dress();/* whoever brings a light of his own to draw */w.solid.traverse(o=>o.userData.shine&&w.shine.push(o.userData.shine(w)));const g=w.g,pool=(name,n)=>({n,S:g.storage(name,n*48),K:g.storage(name+' light',n*16),A:g.buf(name+' step',16,U.UNIFORM),f:new Float32Array(n*12),l:new Float32Array(n),at:0,born:0,live:0}),N=w.shadows.roofG.width,b=w.bounds,H=w.heights,go=g.tex('ground',Math.sqrt(H.length),Math.sqrt(H.length),'r32float');g.d.queue.writeTexture({texture:go},H,{bytesPerRow:go.width*4},[go.width,go.width]);
  w.fight={puffs:pool('clouds',1024),bits:pool('grains',9600),go,R:g.buf('ground at',new Float32Array([b.min.x,b.min.z,1/(b.max.x-b.min.x),1/(b.max.z-b.min.z),0,0,0,0]),U.UNIFORM),edge:g.storage('blade',new Float32Array(64*2*8)),blow:g.kernel('blow',['blow']),move:g.kernel('grains',['grain-move']),
   puff:g.draw('clouds',['grain'],{vs:'vPuff',fs:'fPuff',targets:[T],blend:'over'}),bit:g.draw('grains',['grain'],{vs:'vBit',fs:'fBit',targets:[T],blend:'add'}),glow:g.draw('spark light',['grain'],{vs:'vGlow',fs:'fGlow',targets:[T],blend:'add'}),blade:g.draw('blade',['edge'],{targets:[T],blend:'over'})};
  // how high everything stands, seen from above. The rules (fight.js, Arena) read it from the renderer, rows from far to near and four numbers a point
@@ -51,6 +54,6 @@ export class FX extends O.FX{
  /* ---- called by the renderer ---- */
  move(e){this.g.move(e);const m=this.edge.m;if(this.bladeOn=m.visible){const a=this.edge.a.array,b=this.edge.b.array,f=this.ef;for(let i=0;i<128;i++){const o=i*8,j=i*3;f[o]=a[j];f[o+1]=a[j+1];f[o+2]=a[j+2];f[o+3]=b[j];f[o+4]=b[j+2];f[o+5]=b[j+1]}this.world.g.d.queue.writeBuffer(this.world.fight.edge,0,f)}}
  glow(p,tD,g0,g1){const q=this.g.B;if(!(this.g.hot>0))return;this.world.fight.glow.use(p,{S:q.S,K:q.K,tD,g0,g1});p.draw(6,q.n/3|0)}
- blade(p,tD){for(const f of this.world.shine)f(p,tD);if(!this.bladeOn)return;const F=this.world.fight;F.blade.use(p,{S:F.edge,tD});p.draw(63*6)}
+ blade(p,tD){if(!this.bladeOn)return;const F=this.world.fight;F.blade.use(p,{S:F.edge,tD});p.draw(63*6)}
  draw(p,tD,g0,g1){const F=this.world.fight;for(const [q,k] of [[this.g.P,F.puff],[this.g.B,F.bit]])if(q.live){k.use(p,{S:q.S,K:q.K,tD,g0,g1});p.draw(6,q.n)}}
 }

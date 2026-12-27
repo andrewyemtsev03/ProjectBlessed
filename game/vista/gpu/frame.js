@@ -20,6 +20,7 @@ export const FIELDS={
  uRing:['mat4x4f',M()],uRingK:['mat4x4f',M()],uTell:['vec4f',V4(0,-90,0,1)],uTellP:['vec4f',V4()],uBand:['vec4f',V4(0,-90,0,0)],uBandK:['vec4f',V4(1,2,0,0)],uBlow:['vec4f',V4()],uFx:['vec4f',V4(0,0,-1,0)],
  /* the hero on the screen: feet u,v, shape of the picture, his distance; head u,v, width; how far things before him are dissolved: props, enemy, flames. The cold edge on an enemy: colour, where it comes from */
  uSeeA:['vec4f',V4(0,0,1,0)],uSeeB:['vec4f',V4(0,0,.1,0)],uSee:['vec4f',V4()],uRimC:['vec3f',V3()],uRimD:['vec3f',V3(0,1,0)],
+ /* a ray of light in the air: where from, how strong; where to, how thick; its colour */uRayA:['vec4f',V4()],uRayB:['vec4f',V4()],uRayC:['vec3f',V3()],
  uQ:['vec4f',V4(2,6,48,4)],uQ2:['vec4f',V4(10,8,8,1)],/* quality: GI slices, GI steps, mirror steps, blocker taps | shadow taps, contact steps, air steps, more */
 };
 export const frame=Object.fromEntries(Object.entries(FIELDS).map(([k,[,v]])=>[k,v]));
@@ -29,6 +30,6 @@ export const fireTex={value:null};
 export const WET={uSnow:N(),uSnowV:N(),uFrost:N(),uGlaze:N(),uSnowCol:{value:new THREE.Color(.8,.845,.9)},tSN:N(null),tSP:N(null),tRock:N(null),tHeat:N(null),uHeatO:frame.uHeatO,uHeatS:frame.uHeatS,tRoof:N(null),tTrail:N(null),uTrailR:V4(0,0,1,1),uTrailD:N(),uWindD:V2(1,0)};
 export const quality={mip:N(-.7)};
 export const TIERS={
- High:{name:'High',scale:1,sl:2,st:7,ray:36,blk:5,pcf:8,cs:8,air:7,airK:.42,mip:-.75,dof:true,shadow:1024,moon:2048,lantern:2,trail:4096,snow:1,aniso:16,probes:1050,rt:1},
+ High:{name:'High',scale:1,sl:2,st:7,ray:36,blk:5,pcf:8,cs:8,air:7,airK:.42,mip:-.75,dof:true,shadow:1024,moon:2048,lantern:2,trail:4096,snow:1,aniso:16,probes:760,rt:1},
  Medium:{name:'Medium',scale:.77,sl:1,st:7,ray:30,blk:5,pcf:8,cs:7,air:7,airK:.45,mip:-.9,dof:true,shadow:768,moon:2048,lantern:2,trail:2048,snow:.65,aniso:8,probes:700,rt:1},
  Low:{name:'Low',scale:.6,sl:1,st:5,ray:20,blk:3,pcf:5,cs:0,air:5,airK:.4,mip:-1,dof:false,shadow:512,moon:1024,lantern:3,trail:2048,snow:.4,aniso:4,probes:500,rt:0}};

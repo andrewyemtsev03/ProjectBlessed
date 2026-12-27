@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Blessed: the enemies on WebGPU</title>
+<link rel="icon" href="data:,">
+<!-- The enemies one by one on the WebGPU renderer, with the hero beside them: ?who=hand|door|lady|wheel|crow|bell. The stage is gpu/view.js; whatever draws for the old renderer is taken by its counterpart in gpu/ -->
+<script type="importmap">{"imports":{"three":"./gpu/three.js","three/webgpu":"./gpu/lib/three.webgpu.js","three/tsl":"./gpu/lib/three.tsl.js","./js/pipeline.js":"./gpu/pipeline.js","./js/material.js":"./gpu/material.js","./js/shadows.js":"./gpu/shadows.js",
+"./js/place-shrine.js":"./gpu/view.js","./js/bellwraith.js":"./gpu/foes/bellwraith.js","./js/scythecrow-gl.js":"./gpu/foes/scythecrow-gl.js","./js/lastdoor.js":"./gpu/foes/lastdoor.js","./js/lastdoor-light.js":"./gpu/foes/lastdoor-light.js","./js/bottledhand-gl.js":"./gpu/foes/bottledhand-gl.js","./js/lady-gl.js":"./gpu/foes/lady-gl.js"},
+"scopes":{"./gpu/view.js":{"./js/place-shrine.js":"./js/place-shrine.js"},"./js/lastdoor-stage.js":{"./js/place-shrine.js":"./js/place-shrine.js"},"./js/brokenwheel-stage.js":{"./js/place-shrine.js":"./js/place-shrine.js"},"./js/scythecrow-view.js":{"./js/place-shrine.js":"./js/place-shrine.js"},
+"./gpu/foes/bellwraith.js":{"./js/bellwraith.js":"./js/bellwraith.js"},"./gpu/foes/lastdoor.js":{"./js/lastdoor.js":"./js/lastdoor.js"},"./gpu/foes/lastdoor-light.js":{"./js/lastdoor-light.js":"./js/lastdoor-light.js"},"./gpu/foes/lady-gl.js":{"./js/lady-gl.js":"./js/lady-gl.js"}}}</script>
+<style>
+html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#cdbf9f;font:14px/1.5 Georgia,"Times New Roman",serif}
+#view{display:block;width:100vw;height:100vh;cursor:grab;touch-action:none;outline:0}#view:active{cursor:grabbing}
+#panel{position:fixed;left:22px;bottom:18px;text-shadow:0 1px 3px #000,0 0 12px #000;pointer-events:none;opacity:.8}
+#panel b{color:#eadcb8;font-weight:400}#panel .k{color:#8d8672}#panel .k b{margin-left:14px}#panel .k b:first-child{margin-left:0}
+#panel.nofps .f{display:none}#prof{position:fixed;right:20px;top:60px;margin:0;font:12px/1.45 Consolas,monospace;color:#b9ae92;background:#0009;padding:10px 14px}
+.bare #panel,.bare #prof,.bare #foes,.bare #moves{display:none}
+#foes{position:fixed;left:0;right:0;top:18px;text-align:center;font-size:17px;pointer-events:none;text-shadow:0 1px 3px #000,0 0 12px #000}#foes a{pointer-events:auto;color:#8d8672;text-decoration:none;margin:0 14px;padding:4px 2px;border-bottom:1px solid transparent}#foes a:hover{color:#eadcb8}#foes a.now{color:#d9c79c;border-color:#c98f3c}
+#moves{position:fixed;left:22px;top:18px;display:grid;gap:1px;justify-items:start;text-shadow:0 1px 3px #000}#moves button{all:unset;cursor:pointer;color:#cdbf9f;padding:1px 4px}#moves button:hover,#moves button:focus-visible{color:#fff2cf}#log{font:12px/1.45 Consolas,monospace;color:#9a8f76;margin:10px 4px;pointer-events:none}
+#load{position:fixed;inset:0;z-index:5;background:#050608;display:grid;place-content:center;gap:14px;text-align:center;transition:opacity 1.2s}#load.gone{opacity:0;pointer-events:none}
+#load h1{font-weight:400;letter-spacing:.06em;font-size:26px;margin:0;color:#d9c79c}#load p{margin:0;color:#837b68;max-width:460px}#load i{display:block;width:260px;height:1px;background:#2b2619;margin:0 auto}#bar{display:block;height:1px;background:#c98f3c;transform:scaleX(0);transform-origin:left;transition:transform .3s}#load.bad i{display:none}
+</style></head><body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="panel"><div>WebGPU. <b id="cam"></b> camera, <b id="tier"></b> quality<span class="f">, <b id="fps">0</b> fps</span>. Darkness <b id="dark"></b>. <b id="snd"></b></div>
+<div class="k"><b>C</b> camera <b>V</b> views <b>WASD</b> walk <b>shift</b> run <b>drag</b> look <b>wheel</b> distance <b>X</b> quarter speed <b>Q</b> quality <b>N</b> darkness <b>G</b> gpu times <b>P</b> stop <b>M</b> sound <b>H</b> hide</div></div>
+<pre id="prof" hidden></pre>
+<nav id="foes"></nav><div id="moves"><div id="btn"></div><pre id="log"></pre></div>
+<div id="load"><h1></h1><i><span id="bar"></span></i><p>Lighting the fire</p></div>
+<script type="module">
+const NAME={hand:'The Bottled Hand',door:'The Last Door',lady:'Our Lady of the Fallen Window',wheel:'The Broken Wheel',crow:'The Scythecrow',bell:'The Bellwraith'},who=new URLSearchParams(location.search).get('who')||'hand',$=s=>document.querySelector(s);$('#load h1').textContent=NAME[who]||NAME.hand;
+for(const k in NAME){const a=document.createElement('a'),q=new URLSearchParams(location.search);q.set('who',k);q.delete('view');a.href='?'+q;a.textContent=NAME[k].replace(/^(The|Our) | of the.*/g,'');if(k===who)a.className='now';$('#foes').append(a)}
+const wait=setInterval(()=>{const V=window.VIEW;if(!V||!window.VISTA?.ready)return;clearInterval(wait);let i=1;for(const [n,m] of [...Object.entries(V.moves),['again','back to the start']]){const b=document.createElement('button');b.textContent=(i<10?i+'  ':'')+(m.t||m);const k=String(i++);b.onclick=()=>{V.show(n);$('#view').focus()};$('#btn').append(b,document.createElement('br'));if(k.length===1)addEventListener('keydown',e=>{if(e.key===k&&!e.repeat)V.show(n)})}},200);
+let slow=false;addEventListener('keydown',e=>{if(e.code==='KeyX'&&!e.repeat&&window.VIEW){slow=!slow;if('slow' in VIEW)VIEW.slow=slow?.25:1;else if(window.CROW)CROW.slow=slow?.25:1}});
+</script>
+<script type="module" src="./gpu/main.js"></script>
+</body></html>
