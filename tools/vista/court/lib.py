@@ -42,11 +42,15 @@ def blockwall(p,obj,rng,a,b,th,hgt,h0=.0,course=.42,length=.85,tone=(1,1,1),cut=
                 t=np.array(tone)*(1+rng.normal(0,var))*(1+rng.normal(0,.02,3))
                 stone(p,obj,rng,(u1-u0-.012,c-.010,th/nt-.008),(q[0],y+c/2,q[1]),(rng.normal(0,.003),ang+rng.normal(0,.005+.05*last),rng.normal(0,.003+.03*last)),t,1,broken+(.8*fallen if last else 0),.014,n)
         y+=c
+def chip(rng,size):
+    """a broken piece: flat breaks between corners that lie anywhere. Every face has its own corners, so its edges stay hard"""
+    from scipy.spatial import ConvexHull
+    q=rng.uniform(-1,1,(13,3));q=np.sign(q)*np.abs(q)**.62;q/=np.maximum(1,np.linalg.norm(q,axis=1,keepdims=True)/1.25);q*=np.asarray(size,float)/2;H=ConvexHull(q);F=H.simplices.copy();a,b,c=q[F[:,0]],q[F[:,1]],q[F[:,2]];f=(np.cross(b-a,c-a)*H.equations[:,:3]).sum(1)<0;F[f]=F[f][:,[0,2,1]];return q[F].reshape(-1,3),np.arange(len(F)*3).reshape(-1,3),np.ones(len(F)*3)
 def scatter(p,obj,rng,pts,tone=(1,1,1),size=(.12,.6),mat='ashlar',ground=lambda x,z:0*x,sink=.25,n=5):
     """fallen pieces lying about, half sunk"""
     for x,z,k in pts:
         s=size[0]+(size[1]-size[0])*k;w=s*np.array([rng.uniform(.8,1.5),rng.uniform(.5,.85),rng.uniform(.7,1.1)]);y=float(ground(np.array([x]),np.array([z]))[0])
-        stone(p,obj,rng,w,(x,y+w[1]*(.5-sink*rng.uniform(.4,1.2)),z),(rng.normal(0,.28),rng.uniform(0,TAU),rng.normal(0,.28)),np.array(tone)*(1+rng.normal(0,.13)),1,1.2,.022 if s>.2 else .014,n if s>.18 else 3,mat=mat)
+        q,F,t=chip(rng,w*1.15);loose(p,obj,rng,q,F,t,(x,y+w[1]*(.5-sink*rng.uniform(.4,1.4)),z),euler(rng.normal(0,.2),rng.uniform(0,TAU),rng.normal(0,.2)),np.array(tone)*(1+rng.normal(0,.13)),1,mat)
 def quad(p,obj,mat,o,u,v,nu=1,nv=1,tone=(.5,.5,.5),kind=2,uv=3.):
     """a plain sheet, for what stands behind the stones"""
     o,u,v=map(lambda a:np.asarray(a,float),(o,u,v));a,b=np.meshgrid(np.linspace(0,1,nu+1),np.linspace(0,1,nv+1));P=o+a.ravel()[:,None]*u+b.ravel()[:,None]*v;I=np.arange(len(P)).reshape(nv+1,nu+1);f=np.c_[I[:-1,:-1].ravel(),I[:-1,1:].ravel(),I[1:,1:].ravel(),I[1:,:-1].ravel()]

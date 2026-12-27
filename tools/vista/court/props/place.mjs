@@ -22,7 +22,7 @@ const m=(k,x,y,z,turn=0,s=1,o={})=>put(k,x,z,turn,{y,s,sink:0,g:'masonry',free:1
 [['bay_d',-9.7],['bay_a',-6.0],['bay_b',-2.3],['bay_c',1.4],['bay_a',5.1]].forEach(([k,z])=>m(k,RX,0,z,-Q));
 [['bay_b',-11.4],['bay_d',-7.7],['bay_a',-4.0],['bay_c',-.3]].forEach(([k,z])=>m(k,LX,0,z,Q));
 [-4.98,-1.25,2.45,6.15,9.85].forEach((x,i)=>m(i%2?'pier_b':'pier_a',x,0,BZ+.05));[-11.5,-7.85,-4.15,-.45,3.25,6.95,9.05].forEach((z,i)=>m(i%3===1||i===5?'pier_b':'pier_a',RX-.05,0,z,-Q));[-13.3,-9.55,-5.85,-2.15,1.6].forEach((z,i)=>m(i%2?'pier_b':'pier_a',LX+.05,0,z,Q));
-m('gate_front',-9.6,0,-14.5);m('tower',15.25,-.02,-13.05);
+m('gate_front',-9.6,0,-14.5);m('pier_b',-5.42,0,-13.85);m('tower',15.25,-.02,-13.05);
 // what is left of the upper storeys: left, over the gallery; right, a room with its roof and a window that stands alone; back, one gable
 m('ruin_room',-18.87,TOP-.05,-11.1,Q);m('ruin_a',-18.0,TOP-.05,-6.75,Q,1.08);m('ruin_room',17.62,TOP-.05,5.95,-Q);m('ruin_a',16.55,TOP-.05,-8.75,-Q,1.04);m('ruin_a',1.6,TOP-.05,-17.0,0,.72);
 // the broken wall down the left side and along the front, the end of the right side

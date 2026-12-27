@@ -29,9 +29,9 @@ Done
 - Covered wagon, stall with goods, goods heap, great red rocks, talus, two sculpted cliffs.
 - Awnings and sail with painted, patched cloth, folds and torn edges (`awnings.glb`); carpets over the near and the left wall (`carpet.glb`).
 - Near left corner: high broken wall with carpet and vulture, greater rocks, fallen dressed blocks (`blocks_a.glb`); blind bays on the short ends of both buildings.
+- Second look at the paving: stones lie free with sand in the joints, less pink; loose stones are broken pieces, not cubes.
 
 Next
-- Paving: less sand on the stones, less pink. Loose cubes outside the wall smaller and fewer.
 - Canyon: close the hole above the gate, stronger strata.
 - Bring the triangles down to about 2 million.
 
@@ -40,7 +40,7 @@ Metres, Y up, camera looks toward -Z, screen right +X. Origin in the middle of t
 
 | | |
 |---|---|
-| Open fight | 26 (X) x 22 (Z). Sand covers 38 % of it, .38 high at most; no other thing over .17 |
+| Open fight | 26 (X) x 22 (Z). Sand covers 22 % of it, .38 high at most; no other thing over .17 |
 | Left building | face at x -15.6, z -13.7 to 2.0, four arches, gallery at 5.15, upper wall set back to x -17.45, up to 9.9 high. Its bays are closed by one solid (`left_wall`): nobody goes in |
 | Hero enters | (0.6, 16.8), through the breach in the near wall |
 | Sun | travels (0.16, -0.866, 0.4737): 60 degrees high, from the back-left |

@@ -6,7 +6,7 @@ from plan import *
 DUST=(.92,.84,.76);OLD=(.80,.72,.64)
 def floor_top(S,x,z):return S[0](x,z)+S[1](x,z)
 # ==================================================================================== floor
-TONES=[np.array(v) for v in ([.98,.90,.81],[1.0,.78,.67],[.90,.60,.49],[1.10,1.02,.92],[.76,.67,.60])]     # tan, pink, rust red, pale, dark: no two neighbours of one tone
+TONES=[np.array(v) for v in ([1.0,.92,.82],[1.0,.84,.73],[.90,.68,.57],[1.12,1.05,.95],[.76,.68,.62])]     # tan, pink, rust red, pale, dark: no two neighbours of one tone
 def flags(p):
     import sandfield as SF;S=SF.load();rng=np.random.default_rng(11);A=math.radians(-7);rot=np.array([[math.cos(A),-math.sin(A)],[math.sin(A),math.cos(A)]])
     G=GATE;area=unary_union([box(LX+.1,-14.6,RX+.2,NZ-.1),box(-5.4,-17.7,RX+DEPTH+.1,-13),box(RX-.1,-17.7,RX+DEPTH+.1,RIGHT_Z[1]),box(G['x']-2.6,-21.5,G['x']+2.6,-14)]);fight=box(-FX,-FZ,FX,FZ)
@@ -30,14 +30,14 @@ def flags(p):
             if gone:                    # a stone is missing: what is left of it lies in the hollow
                 for _ in range(rng.integers(5,13)):
                     a=np.asarray(q.representative_point().coords[0])+rng.normal(0,.22,2);w=rng.uniform(.05,.17)
-                    if q.contains(Point(a)):stone(p,obj,rng,(w*1.4,w*.55,w),(a[0],-.055+w*.12,a[1]),(rng.normal(0,.2),rng.uniform(0,TAU),rng.normal(0,.2)),np.array([.92,.80,.70])*(1+rng.normal(0,.1)),0,1.2,.012,3,mat='flag')
+                    if q.contains(Point(a)):q_,F_,t_=chip(rng,(w*1.6,w*.6,w*1.15));loose(p,obj,rng,q_,F_,t_,(a[0],-.055+w*.12,a[1]),euler(rng.normal(0,.2),rng.uniform(0,TAU),rng.normal(0,.2)),np.array([.92,.82,.72])*(1+rng.normal(0,.1)),0,'flag')
                 continue
             parts=[q]
             for _ in range(rng.choice([0,1,2,3,4],p=[.44,.26,.16,.09,.05])):      # cracked, some of them right through into pieces
                 g=max(parts,key=lambda t:t.area)
                 if g.area<.18:break
                 a=rng.uniform(0,math.pi);d=np.array([math.cos(a),math.sin(a)])*1.6;o=np.array([g.centroid.x,g.centroid.y])+rng.normal(0,.14,2);l=LineString(jag(o-d,o+d,rng,.07)).buffer(rng.uniform(.004,.016));parts=[t for t in parts if t is not g]+polys(g.difference(l),.012)
-            deep=rng.random();sink=-abs(rng.normal(0,.010))-(rng.uniform(.018,.036) if deep<.17 else 0);t=TONES[rng.choice(5,p=[.34,.22,.13,.19,.12])]*(1+rng.normal(0,.07))*(1+rng.normal(0,.02,3))
+            deep=rng.random();sink=-abs(rng.normal(0,.010))-(rng.uniform(.018,.036) if deep<.17 else 0);t=TONES[rng.choice(5,p=[.40,.20,.06,.22,.12])]*(1+rng.normal(0,.07))*(1+rng.normal(0,.02,3))
             for k_,g in enumerate(parts):
                 s=rng.uniform(.004,.014);c0=np.array([cx,cz]);c1=np.array([g.centroid.x,g.centroid.y]);tl=rng.normal(0,(.016 if inside else .026)*(1.3 if len(parts)>1 else 1),2);tl=np.clip(tl,-.03,.03);r_=max(.1,math.sqrt(g.area))
                 cap(p,obj,'flag',g,floor_(),rng,h=.075,gap=rng.uniform(.026,.050) if k_==0 else .024,lift=max(-.05,sink-rng.random()*.008-(rng.random()*.016 if len(parts)>1 else 0)),edge=.013,rough=.0065,rf=2.6,depth=.075,maxh=0.,tilt=.002,chips=7,corner=.62,tone=t*(1+rng.normal(0,.03)),kind=0,wear=lambda A,P,c0=c0,s=s,c1=c1,tl=tl:-s*np.exp(-((A-c0)**2).sum(1)/.16)-np.abs((A-c1)@tl)*.5+(A-c1)@tl*.5);n+=1
@@ -129,7 +129,7 @@ def near(p):
     scatter(p,'near_blocks',rng,[(rng.uniform(-14,14.5),12.9-abs(rng.normal(0,.5)),rng.random()**2) for _ in range(60)],DUST,(.07,.40),ground=gy)
     # inside the fight only loose stones that nobody trips over
     scatter(p,'floor_stones',rng,[(rng.uniform(-12.5,12.5),rng.uniform(-10.6,10.6),rng.random()**3) for _ in range(70)],DUST,(.04,.17),ground=gy)
-    scatter(p,'near_outside',rng,[(rng.uniform(-24,21),rng.uniform(14.8,23),rng.random()**2) for _ in range(150)],(.86,.66,.55),(.07,.36),ground=lambda x,z:outer_y(x,z),n=7)
+    scatter(p,'near_outside',rng,[(rng.uniform(-24,21),rng.uniform(14.8,23),rng.random()**3) for _ in range(150)],(.86,.66,.55),(.05,.34),ground=lambda x,z:outer_y(x,z),n=7)
 # ==================================================================================== the canyon
 STR=np.random.default_rng(3);YS=np.r_[-3,np.cumsum(STR.choice([.55,.9,1.3,1.9,2.8,3.9],120,p=[.2,.22,.2,.16,.13,.09])*STR.uniform(.8,1.25,120))-2.2];HARD=STR.uniform(-.42,.42,121);BAND=STR.random(121);GR=np.r_[0,np.cumsum(STR.choice([3,4,5],60))]     # layers: the same ones all through the canyon; groups of layers break along the same joints
 def cell(s,w,seed):                 # irregular joints along s: which block, how far from its edge, where in it

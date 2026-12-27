@@ -51,7 +51,7 @@ for part in sys.argv[1:]:
                 fl=part=='flags';C*=(1+(.10 if fl else .17)*big+.13*mid+.09*fine)[:,None]
                 D=np.stack([smooth(P[:,i],F,1) for i in range(3)],1);cv=((P-D)*N).sum(1)/.008;g=np.clip(1.2*A-.08,0,1);C*=(.36+.64*g)[:,None];C=mix(C,np.array([1.0,.90,.80])*(1+.2*fine)[:,None]*np.clip(C.mean(1)*1.45,.3,1)[:,None],sm(.15,.8,cv)*sm(-.3,.4,mid)*.45)
                 if fl:
-                    h=S[0](x,z);sand=np.clip(np.maximum(sm(-.020,.010,h+.012*fine),1.0*(y<-.058)*.85),0,1);dust=np.clip(sand*(.42+.45*mid)+.04+.40*(1-g),0,.85);C=mix(C,DUSTC*(1+.10*fine)[:,None]*1.04,dust);C=mix(C,C*[.74,.60,.55],sm(.18,.55,fbm(P*[.55,1,.55],41,3))*.55)       # rust-red stains of the canyon's dust
+                    h=S[0](x,z);sand=np.clip(np.maximum(sm(-.020,.010,h+.012*fine),1.0*(y<-.074)*.85),0,1);dust=np.clip(sand*(.42+.45*mid)+.04+.40*(1-g),0,.85);C=mix(C,DUSTC*(1+.10*fine)[:,None]*1.04,dust);C=mix(C,C*[.74,.60,.55],sm(.18,.55,fbm(P*[.55,1,.55],41,3))*.55)       # rust-red stains of the canyon's dust
                 else:
                     C=mix(C,C*[.94,.80,.72],sm(-.05,.5,fbm(P*.41,10,3))*.75);C=mix(C,C*[1.05,.97,.88],sm(.1,.5,fbm(P*.6,12,3))*.6)
                     st=sm(.05,.42,fbm(np.c_[x*2.3,y*.14,z*2.3],21,3)+.3*fbm(np.c_[x*.5,y*.2,z*.5],23,2))*np.clip(wall*1.4,0,1);C=mix(C,C*[.52,.44,.42],st*.55)      # old rain, long ago

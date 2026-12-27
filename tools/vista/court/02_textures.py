@@ -31,8 +31,8 @@ def carved():                    # the carving of the gate, 1.68 m a tile: heigh
     gx=(np.roll(H,-1,1)-np.roll(H,1,1))/(2*px);gy=(np.roll(H,-1,0)-np.roll(H,1,0))/(2*px);a=np.asarray(Image.open(W+'/tex/ashlar_col.png').resize((s,s),Image.LANCZOS),np.float32)/255;c=lin(a);cv=np.clip(.5+(h-wide(h,16))*1.3,0,1);low=(1-np.clip(h*1.25,0,1))*worn
     c=c*(.62+.55*cv)[...,None]*(1-low[...,None]*np.array([.30,.58,.66],np.float32));n=nrm('sandstone_cracks',s,1,.45);save('carved',np.clip(c*1.08,.012,.86),np.dstack([-gx,gy])+n,np.clip(.42+.75*cv,0,1),np.full((s,s),.86,np.float32))
 def flag():
-    a=flat(lin(im('worn_rock_natural_01','diff.jpg',S)),300);b=lum(lin(im('rock_surface','diff.jpg',S)));c=grade(a,.37,(1.32,.95,.70),.5,.74)*np.clip(cav('worn_rock_natural_01',S,60,5),.45,1.2)[...,None]*(.7+.3*b/b.mean())[...,None];arm=im('worn_rock_natural_01','arm.jpg',S)
-    p=lin(np.asarray(Image.open(W+'/up/flagface.png').convert('RGB').resize((S//2,)*2,Image.LANCZOS),np.float32)/255);p=np.concatenate([np.concatenate([p,p[:,::-1]],1),np.concatenate([p[::-1],p[::-1,::-1]],1)],0);c=c*(p/p.mean((0,1)))**1.25      # pits, scratches and clouds of tone, painted
+    a=flat(lin(im('worn_rock_natural_01','diff.jpg',S)),300);b=lum(lin(im('rock_surface','diff.jpg',S)));c=grade(a,.39,(1.25,.97,.74),.5,.74)*np.clip(cav('worn_rock_natural_01',S,60,5),.45,1.2)[...,None]*(.7+.3*b/b.mean())[...,None];arm=im('worn_rock_natural_01','arm.jpg',S)
+    p=lin(np.asarray(Image.open(W+'/up/flagface.png').convert('RGB').resize((S//2,)*2,Image.LANCZOS),np.float32)/255);p=np.concatenate([np.concatenate([p,p[:,::-1]],1),np.concatenate([p[::-1],p[::-1,::-1]],1)],0);p=.55*p/p.mean((0,1))+.45*(p.mean(2)/p.mean())[...,None];c=c*p**1.25      # pits, scratches and clouds of tone, painted
     save('flag',np.clip(c,.012,.86),nrm('worn_rock_natural_01',S,1,.9)+nrm('rock_surface',S,1,.6),arm[...,0]**.7,np.clip(arm[...,1]*.25+.62,.55,1))
 def plaster():
     a=flat(lin(im('sandstone_cracks','diff.jpg',S)),260);c=grade(a,.38,(1.36,.95,.66),.6,.8);arm=im('sandstone_cracks','arm.jpg',S);save('plaster',c,nrm('sandstone_cracks',S,1,.9),arm[...,0]**.6,np.clip(arm[...,1]*.2+.75,.7,1))
