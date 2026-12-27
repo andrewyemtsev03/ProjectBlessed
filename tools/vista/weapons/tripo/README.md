@@ -31,6 +31,20 @@ node finish.mjs bake                        iron, hide, ember and their surfaces
 - `bake.py`: the hilt slimmed to 41 mm for his fists and centred on the grip; the blade 1.32 x as wide, branches 3 mm thicker all round, the ember 2.5 mm thinner. The hilt keeps his grip only: the guard starts at y .10.
 - `finish.mjs`: Tripo's colours only say where it is worn and where the ember is. The iron is nearly black on purpose: grey or brown iron disappears on firelit stone. Cracks are laid in space, along the blade.
 - `look.py` any model from five sides; `shots.mjs` any model in the real place, close and in every strike, fire and dark; `pages.mjs` both WebGPU pages, errors and stills; `sheet.mjs` puts pictures together.
+- `thick.py` measures how bold a model is.
 - On the fight pages a weapon has to go through `enterItem(VISTA.world, item)` before `hero.hold`, or it is drawn black (true of every weapon; `weapons-fight.js` does it).
 
-`shots/`: `close.jpg` (approved, hand-built, now), `game-camera.jpg` (cut out at the size of the screen), `weapons-page.jpg` (above hand-built, below now, enlarged), `generations.jpg`.
+## How bold
+
+Wren measured that it must be 1.6 to 1.7 times as thick as the hand-built one to read from the game camera. `thick.py`, in mm:
+
+| | One branch (median) | Iron across | Outline | Iron in the outline |
+|---|---|---|---|---|
+| hand-built | 29 | 126 | 167 | 75 % |
+| **this one** | **53** (1.8 x) | 233 | 324 | 72 % |
+| `IRON=.0062 WIDE=1.40` | 64 | 266 | 347 | 77 % |
+| `IRON=.0095 WIDE=1.50` | 79 | 305 | 377 | 81 % |
+
+The two bolder ones were tried in the game by the lantern: no easier to see, and the gaps begin to close. Right under a lantern the iron looks brown; with its colour set to pure black it looks nearly the same, so darker iron would not help there.
+
+`shots/`: `close.jpg` (approved, hand-built, now), `game-camera.jpg` (cut out at the size of the screen), `weapons-page.jpg` (above hand-built, below now, enlarged), `generations.jpg`, `lantern-and-shade.jpg` (left hand-built, right now, `gpu-weapons.html`, enlarged twice).
