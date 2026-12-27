@@ -100,5 +100,22 @@
  "h_hiss": {"item":"Red_Library_Air_Industry","file":"R19-40-Steam Hiss.wav"},
  "h_burst": {"item":"SSE_Library_WATER","file":"STEAM/WATRStm_Large burst of steam_CS_USC.wav"},
  "h_furn": {"item":"Red_Library_Fire","file":"R09-60-Furnace Flame.wav"},
- "s_tile": {"item":"Red_Library_Footsteps_1","file":"R10-05-Footsteps on Hard Tile Floor.wav"}
+ "s_tile": {"item":"Red_Library_Footsteps_1","file":"R10-05-Footsteps on Hard Tile Floor.wav"},
+ "q_trail": {"item":"SSE_Library_FOOTSTEPS","file":"HUMAN/FEETHmn_Movement and footsteps on dirt trail; debris_CS_USC.wav"},
+ "n_bones": {"item":"designers-choice-complete","file":"CREATURES/HUMANOID/CREAHmn-Blue Snowball Microphone, CU_Skeleton, Bones Rattling, Movement_Nicholas Judy_TDC.wav"},
+ "n_nuts": {"item":"Red_Library_Foley_Props_4","file":"R21-39-Nut Shells Breaking.wav"},
+ "n_snap": {"item":"Red_Library_Foley_Props_4","file":"R27-09-Sticks or Bones Break.wav"},
+ "n_pops": {"item":"Designers-Choice-Collection-Wood","file":"WOOD/IMPACT/WOODImpt-Blue Snowball Microphone, CU_Sticks, Popsicle, Drop_Nicholas Judy_TDC.wav"},
+ "n_lid": {"item":"Designers-Choice-Collection-Metal","file":"METAL/HANDLE/METLHndl-Samsung Galaxy Smartphone, CU_Tin Metal Lid, Open, Close_Nicholas Judy_TDC.wav"},
+ "b_goose": {"item":"SSE_Library_BIRDS","file":"MISC/BIRDMisc-WINGS_Goose wing flaps indoors; or indoor fight_CS_USC.wav"},
+ "q_ghost": {"item":"SSE_Library_WIND","file":"DESIGNED/WINDDsgn_Ghost town wind; hinges squeak_CS_USC.wav"},
+ "v_tarp": {"item":"Red_Library_Foley_Props_3","file":"R24-18-Tent or Tarp Whoosh.wav"},
+ "v_cloth": {"item":"Red_Library_Foley_Props_3","file":"R26-10-Shaking Heavy Cloth.wav"},
+ "v_flut": {"item":"Red_Library_Foley_Props_5","file":"R27-32-Heavy Cloth Fluttering or Torch.wav"},
+ "v_splint": {"item":"Red_Library_Creaks","file":"R27-16-Wood Splinters and Creaks.wav"},
+ "v_gravel": {"item":"Red_Library_Footsteps_3","file":"R11-03-Walking on Gravel.wav"},
+ "v_porc": {"item":"SSE_Library_ANIMALS","file":"WILD/ANMLWild_Porcupine puffing grunting & rattling quills_CS_USC.wav"},
+ "v_slide": {"item":"Red_Library_Footsteps_1","file":"R10-10-Sliding Steps on Gravel.wav"},
+ "v_boat": {"item":"SSE_Library_BOATS","file":"MISC/BOATMisc-CREAKS_Creak and roll of old sailing boat; closer;_CS_USC.wav"},
+ "v_heavy": {"item":"Red_Library_Foley_Props_2","file":"R21-42-Heavy Fabric Rustling.wav"}
 }

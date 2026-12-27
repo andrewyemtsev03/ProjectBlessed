@@ -1,0 +1,4 @@
+// Its soft shadow on what is seen: how far off is what stands in the way, and from that how wide the edge is. NB, NP: light.wgsl
+fn moonSh(P:vec3f,N:vec3f,px:vec2i)->f32{let q=F.uMoonVP*vec4f(P+N*.02,1.);let s=vec3f(q.x*.5+.5,.5-q.y*.5,q.z);if(any(s<vec3f(0.))||any(s>vec3f(1.))){return 1.;}let n=blue(px,15);let nl=max(dot(N,F.uMoonDir),.02);let k=F.uMoonK.xy;let iz=1./F.uMoonK.z;let sl=min(sqrt(1.-nl*nl)/nl,4.);let ts=vec2f(textureDimensions(tMoon));var bd=0.;var bn=0.;
+ for(var i=0;i<NB;i++){let d=disk(i,NB,n)*.34;let z=textureLoad(tMoon,vec2i((s.xy+d*k)*ts),0);if(z<s.z-(.02+length(d)*sl)*iz){bd+=s.z-z;bn+=1.;}}if(bn<.5){return 1.;}
+ let r=clamp(bd/bn*F.uMoonK.z*F.uMoonSoft,.012,.34);var v=0.;for(var i=0;i<NP;i++){let d=disk(NP-1-i,NP,n)*r;v+=textureSampleCompareLevel(tMoon,sCmp,s.xy+d*k,s.z-(.014+length(d)*sl)*iz);if(i==3){if(v<.004){return 0.;}if(v>3.996){return 1.;}}}return v/f32(NP);}
