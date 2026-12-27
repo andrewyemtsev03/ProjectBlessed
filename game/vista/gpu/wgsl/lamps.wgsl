@@ -10,6 +10,6 @@ fn depthOf(i:i32,m:f32)->f32{let n=L[i].n.x;let f=L[i].n.y;return f/(f-n)-f*n/((
 fn metres(i:i32,d:f32)->f32{let n=L[i].n.x;let f=L[i].n.y;return f*n/(f-d*(f-n));}
 // one smooth tap. bias in metres
 fn shTap(i:i32,p:vec3f,bias:f32)->f32{if(L[i].s.w==0u){return 1.;}let t=tileOf(i,p-L[i].p.xyz);return textureSampleCompareLevel(tShadow,sCmp,t.uv,t.layer,depthOf(i,t.m-bias));}
-fn moonTap(p:vec3f)->f32{let q=F.uMoonVP*vec4f(p,1.);let s=vec3f(q.x*.5+.5,.5-q.y*.5,q.z);if(any(s<vec3f(0.))||any(s>vec3f(1.))){return 1.;}return textureSampleCompareLevel(tMoon,sCmp,s.xy,s.z-.05/F.uMoonK.z);}
+//#use moon-tap
 fn roof(p:vec3f)->f32{let q=F.uRoofVP*vec4f(p,1.);if(any(abs(q.xy)>vec2f(1.))){return -99.;}return textureLoad(tRoof,vec2i(vec2f(q.x*.5+.5,.5-q.y*.5)*vec2f(textureDimensions(tRoof))),0).r;}
 //#use thru

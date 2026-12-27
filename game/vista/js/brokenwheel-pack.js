@@ -7,7 +7,7 @@ export async function build(ctx){const Q=new URLSearchParams(location.search),ni
  const P=window.PACK=new Pack(w,night),st=place.start,up=place.update;place.start=W=>{st?.(W);P.start(W);if(!night)for(const a of w)a.shine=2.5};place.update=(t,dt,W)=>{up?.(t,dt,W);P.step(dt,W);if(!night)sun(W)};return place}
 // the shrine's moon draws its shadows once; here what moves throws one as well, anew in every picture
 const sun=W=>{if(W.bends)return;W.solid.updateMatrixWorld();const L=W.dynamic;for(const m of L)m.userData.dynamic=false;W.shadows.moon(W);for(const m of L)m.userData.dynamic=true};
-class Pack{
+export class Pack{
  constructor(w,night){this.w=w;this.night=night;this.mode='hunt';this.log=[];this.t=0;this.way=1;this.next=1.2;for(const a of w){a.ai={v:0,om:0,st:0};a.onEvent(e=>{if(['cleat','stud','chain'].includes(e.name))return;this.log.unshift(`${a.name.padEnd(6)}${e.clip.padEnd(7)}${e.name}`);this.log.length=Math.min(9,this.log.length);const p=document.getElementById('log');if(p)p.textContent=this.log.join('\n')})}}
  start(W){this.W=W;for(const a of this.w){a.enter(W);W.bends?.(a);a.open=(x,z)=>this.free(x,z)}W.dress?.();this.home()}
  get hero(){return this.W.subject?.p||new THREE.Vector3()}
