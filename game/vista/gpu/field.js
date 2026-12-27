@@ -26,7 +26,7 @@ export class Field{
  static weather(w){return new Embers(w)}
  constructor(w){this.w=w;const P=this.p=w.place,g=w.g,F=frame;this.hours=TABLE;this.lanes=new Lanes(w);if(P.lane){[P.lane.lies.value,P.lane.now.value]=this.lanes.maps}this.wheat=new Wheat(w,P.wheat);this.blaze=new Blaze(w,P.blaze,P.fire);this.smoke=new Smoke(w,P.blaze,this.blaze);this.disc=g.draw('moon',['moon-disc'],{targets:['rgba16float'],blend:'over'});this.vx=this.vz=0;this.drift=[.13,.41];F.uFlake.value.set(.0016,.0016,.0020);
   w.lays.push(p=>{this.disc.use(p,{tD:w.pipe.gD});p.draw(6)});w.shine.push((p,tD)=>{this.blaze.draw(p,tD);this.lanes.draw(p,tD)});this.power=P.sun.power;this.color=P.sun.color;this.fire=[5.0,2.1,.74];this.glow=[1,.15,.07];this.pale=[.92,.84,.84,.42];this.thick=.5;const me=this;let her=null;Object.defineProperty(w,'serpent',{get:()=>her,set(s){if(s===her)return;her=s;me.lives(s)}})}
- /* somebody very long lives here: world.serpent = serpent, and she is dressed (foes/serpent-fx.js) */lives(s){(this.w.wait??=[]).push(import('./foes/serpent-fx.js').then(m=>{this.her=new m.SerpentFx(this.w,this,s)}))}
+ /* somebody very long lives here: world.serpent = serpent, and she is dressed (foes/serpent-fx.js) */lives(s){(this.w.wait??=[]).push(import('./foes/serpent-fx.js').then(m=>m.SerpentFx.make(this.w,this,s)).then(h=>{this.her=h}))}
  get soil(){return true}get dull(){return true}/* what the fight throws up is earth and straw, no snow (fight-fx.js) */
  resize(){}
  /* the moon's map covers what lies round him, not the whole field: thirty-four metres, as the circle needs. Out in the wheat it goes with him, in steps, and keeps to the side of the circle, where whatever throws a shadow stands */
@@ -53,12 +53,12 @@ export class Field{
  // hero and enemy near the ring: every stride there stirs up ash, and the draught of whoever is quick lifts embers out of the fire next to him. Gives back how fast the two are
  fan(dt,...B){const M=this.fans??=[0,1].map(()=>({v:0,go:0,x:0,z:0,vx:0,vz:0,far:true})),E=this.w.weather,R=this.p.fire;return M.map((m,i)=>{const p=B[i];if(!p){m.far=true;return m.v=0}if(m.far){m.far=false;m.x=p.x;m.z=p.z}if(!(dt>0))return m.v;let vx=(p.x-m.x)/dt,vz=(p.z-m.z)/dt;m.x=p.x;m.z=p.z;if(Math.hypot(vx,vz)>16)vx=vz=0;const k=1-Math.exp(-dt*12);m.vx+=(vx-m.vx)*k;m.vz+=(vz-m.vz)*k;m.v=Math.hypot(m.vx,m.vz);const h=R.warm(p.x,p.z);
    if(h<.012||m.v<1.2){m.go=0;return m.v}m.go+=m.v*dt;const step=i?.55:.9;if(m.go<step)return m.v;m.go=0;const q=R.near(p.x,p.z),hard=Math.min(1.5,.5+m.v*.13);if(i)E.throw(p.x,.03,p.z,m.vx,m.vz,Math.min(.5,h*2),hard,true);this.w.fx?.g.puff(p.x-m.vx*.05,.10,p.z-m.vz*.05,m.vx*.25,.35+Math.random()*.3,m.vz*.25,.9+Math.random()*.6,.22+.10*i,Math.min(.34,.12+h*1.6),.3);/* out of the fire itself: only where it burns, and only if he is quick */if(m.v>2.6&&q.k>.2&&q.d<2.4){const dx=q.x-p.x,dz=q.z-p.z,l=Math.hypot(dx,dz)||1;for(let n=-1;n<2;n++){const t=n*.55+Math.random()*.5-.25;E.throw(q.x-dz/l*t-dx/l*.2,.10+Math.random()*.25,q.z+dx/l*t-dz/l*.2,m.vx*.9-dx/l*.9,m.vz*.9-dz/l*.9,.95,hard*(1.3-.25*q.d/2.4),true)}}return m.v})}
- before(e,dt){this.moon(e);this.lanes.run(e);if(this.ready){this.smoke.step(e,dt,this.w.hours.now.fire??1)}}
+ before(e,dt){this.moon(e);this.lanes.run(e);if(this.ready){this.her?.sim(e,dt);this.smoke.step(e,dt,this.w.hours.now.fire??1)}}
  // The moon is the key light, so whoever moves has to stand in it as well: what stands still is drawn when the moon has moved on, what moves is laid over it in every picture
  moon(e){const w=this.w,g=w.g,S=w.shadows,n=w.tier.moon;if(this.size!==n){for(const t of [this.still,this.live])t?.destroy();const U=GPUTextureUsage,o={usage:U.TEXTURE_BINDING|U.RENDER_ATTACHMENT|U.COPY_SRC|U.COPY_DST};this.still=g.tex('moon still',n,n,'depth32float',o);this.live=g.tex('moon live',n,n,'depth32float',o);this.size=n;this.due=true}
   if(!S.mg)return;g.d.queue.writeBuffer(S.me,0,new Float32Array(w.moonE.elements));if(this.due){this.due=false;const p=g.pass(e,'moon still',[],{depth:g.view(this.still)});p.setPipeline(S.p.stone);p.setBindGroup(0,S.mg,[0]);S.full(p,[0,1]);p.end()}
   e.copyTextureToTexture({texture:this.still},{texture:this.live},[n,n]);const p=g.pass(e,'moon movers',[],{depth:g.view(this.live),load:true});p.setBindGroup(0,S.mg,[0]);for(const o of S.cast){let on=true;for(let m=o.m;m;m=m.parent)if(!m.visible){on=false;break}if(!on)continue;p.setPipeline(o.kind==='strip'?S.p.strip:S.p.many);p.setBindGroup(1,S.bind(o));p.setIndexBuffer(o.ib,'uint32');p.drawIndexed(o.count,o.copies||1)}p.end();if(g.was?.moon!==this.live)g.share({moon:this.live})}
  grow(e,pipe){this.wheat.grow(e,pipe)}
- tiles(){}
+ tiles(e,t){this.her?.look(e,t,...this.w.pipe.half)}
  get res(){return{bz:this.blaze.b,bg:this.blaze.G}}
 }
