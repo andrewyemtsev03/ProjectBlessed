@@ -73,6 +73,30 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 
 **Another place** needs a module like the two there are, a line in `main.js` that loads it, and a bake. Only if it has light or water of its own kind does it need an `own` class with `start()`, `step(dt,t)`, `before(e,dt)`, `resize(w,h)`, `tiles(e,t,w,h)`, and, if it wants them, `hours`, `gaze`, `static weather(w)`, `eye()`, `water(e,t,room,tD,prev)`, `res`.
 
+## The red canyon court
+
+`gpu.html?place=court` is the Broken Wheels' place by itself, the one under the sun; `&wheels=4` lets small wheels roll round the hero (steered by `js/brokenwheel-pack.js`, nobody is hurt), `&time=17.5` is another hour. The place is described in `js/place-court.js`: stone from `assets/court/`, the dressing of `props/dressing.json`, what blocks the way. What only it has lies in `court*.js`; `main.js` loads that for the court alone. Approved look: `design/approved/place-wheel-red-canyon-court.png`; what stands now: `tools/vista/court/shots/lit_*.jpg`.
+
+| File | What it does |
+|---|---|
+| `court.js` | Puts it together. The way of the sun and of the moon (`WAY`, `NIGHT`) and the look at 13 hours of the day (`HOURS`), one smooth curve through each number. `prepare()` swaps six shader files for this place (`moon-tap`, `moon-soft`, `sight`, `thru`, `air`, `medium`), so the shrine and the crypt compile exactly what they always did |
+| `court-sun.js`, `wgsl/court-tap.wgsl`, `wgsl/court-soft.wgsl` | The shadows. One picture holds two maps: 4096 x 4096 over the court (`place.sunbox.near`, 1 cm a point) and 2048 x 2048 over the whole canyon (`sunbox.far`), whose rock throws the big shadow and sends light back. What stands still is drawn anew when the sun has gone on by .012 degrees (.9 ms, about 19 times a second), whoever moves is drawn over a copy each frame. The box lies still and does not follow the camera, so nothing crawls. The edge is as soft as the sun is wide: sharp at a pole's foot, half a metre under the canyon's rim |
+| `court-paint.js` | How sand lies on things (`sanded, dune, rock, rag`), a `paint` of `js/material.js`'s `surface()`. The alpha of the vertex colour says how far sand covers a slab |
+| `court-air.js`, `wgsl/court-sand.wgsl`, `wgsl/court-haze.wgsl`, `wgsl/court-medium.wgsl` | Everything that flies: sand off the ledges (`anchors.json > sand_falls`), what the gusts drive over the ground, motes, what feet and wheels throw up; and the dust in which the shafts stand |
+| `court-cloth.js`, `wgsl/court-cloth.wgsl` | Awnings, banners, canvas: about a thousand points in the wind on the processor (.9 ms), forty thousand corners hung on them by the card. Hero and wheels push them aside |
+| `court-birds.js`, `wgsl/court-bird.wgsl` | The vultures. They look about, shake themselves, hop; who comes within 3 m drives one up, it circles and comes back. Two more hang high above the canyon by day, only their shadows are seen |
+| `wgsl/court-heat.wgsl` | Hot air over the ground, only well behind the hero |
+
+**For the fight.** `world.own.roll(wheel)` once for each small wheel: from then on `wheel.dust` throws sand, leaves a track and moves cloth; it gives back a function that ends it. `world.weather.burst({x,y,z,r,k,dx,dz,up})` is a cloud of sand for a blow or a fall (k 1 a heavy one). `world.own.more=[{x,y,z,r,top}]` are other bodies that push cloth and scare birds. The fine shadow map reaches 12 m up.
+
+**The clock** is its own (`vista-clock-court`) and starts at 10:30, where the shadow lies as in the approved picture; it runs evenly, .7 hours a minute like the shrine's. The light in the shade needs some seconds to follow when an hour is jumped with N.
+
+**What a place may bring** (`world.own`, new with the court, each one optional): `map` its own shadow map for sun or moon, `eye()` the matrix that belongs to it, `tier(t)` when the quality changes, `late(e)` after everything that moves has its place, `hour(h)` the look at an hour instead of `hours.js`, `heat` its own hot air, `air` what `medium` and `air` need besides; `export const CLOCK` where its clock is kept.
+
+After anything has moved: `node tools/vista/gpu/bake.mjs court`.
+
+**What it costs.** High, 2560 x 1440, RTX 4070, hero and four small wheels: 7.6 to 8.4 ms for the whole picture on the card while little else draws (G-buffer 1.4, light .9, smoothing .6, air .55, `gi` .5), the page by itself 110 to 120 fps with other programs drawing beside it, 78 when they take most of the card. At rest .009 % of the pixels stir by more than 24 of 255 (the shrine's landing: .015); with the clock running only the edge of the shadow changes.
+
 ## Baking
 
 
