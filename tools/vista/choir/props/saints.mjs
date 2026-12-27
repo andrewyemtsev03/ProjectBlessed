@@ -44,6 +44,13 @@ export const SAINTS={
  feet:{seed:83,w:1,hip:.8,wear:'cloak',cover:'hood',arms:'none',part:'feet',wide:1},
  bearer:{seed:61,w:-1,hip:.9,wear:'cloak',headless:2,arms:'bearer',halo:'spikes',wide:1.03,wax:[1,.150]},
 };
+// the repeats: the same saints, struck and turned another way
+Object.assign(SAINTS,{
+ hooded_b:{...SAINTS.hooded,seed:103,w:-1,tilt:.22,yaw:.30,wax:null,wide:.98,breaks:[{c:[.21,.13,.20],n:[.5,.1,.86],r:.15},{c:[.20,1.42,.02],n:[.85,.5,.15],r:.16}]},
+ praying_b:{...SAINTS.praying,seed:111,w:1,m:-1,tilt:.34,yaw:-.22,halo:null,wax:[-1,.140],breaks:[{c:[.0,1.40,.24],n:[.15,.75,.65],r:.13}]},
+ book_b:{...SAINTS.book,seed:119,w:-1,m:1,headless:1,halo:null,breaks:[{c:[.20,1.40,.0],n:[.8,.55,.1],r:.15}]},
+ key_b:{...SAINTS.key,seed:137,w:1,tilt:.02,yaw:-.36,breaks:[{c:[0,1.93,.0],n:[-.35,.93,.1],r:.40},{nose:1}]},
+});
 function saint(o,key){const R=rng(o.seed),S=o.seed*1.37,w=o.w,hp=o.hip,j=k=>(R()-.5)*k,wd=o.wide||1;
  const cxT=tab([[0,w*.016*hp],[.55,w*.024*hp],[1.0,w*.044*hp],[1.18,w*.020*hp],[1.40,-w*.012*hp],[1.75,-w*.004*hp]]),cx=y=>cxT(y)[0],cz=y=>.012*ss(1.0,1.6,y),roll=w*.030*hp;// hips rise over the leg that carries, shoulders fall
  const hands=[],extra=[],AR=[],sh=s=>[cx(1.40)+s*.165*wd,1.398-s*roll*.8,-.002];const arm=(s,e,q,p={})=>AR.push({s,a:sh(s),e,w:q,drop:.22,...p});
