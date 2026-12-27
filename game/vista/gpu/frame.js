@@ -21,6 +21,8 @@ export const FIELDS={
  /* the hero on the screen: feet u,v, shape of the picture, his distance; head u,v, width; how far things before him are dissolved: props, enemy, flames. The cold edge on an enemy: colour, where it comes from */
  uSeeA:['vec4f',V4(0,0,1,0)],uSeeB:['vec4f',V4(0,0,.1,0)],uSee:['vec4f',V4()],uRimC:['vec3f',V3()],uRimD:['vec3f',V3(0,1,0)],
  /* a ray of light in the air: where from, how strong; where to, how thick; its colour */uRayA:['vec4f',V4()],uRayB:['vec4f',V4()],uRayC:['vec3f',V3()],
+ /* the crypt (crypt.js). The window: its middle, width; what leads from a place to where on it the light of that place came through, sideways and upwards, pixels to a metre, how much the light spreads. The light of all candles in the room: where the box begins, 1/its size, colour. The water: how high it stands. What stirs the air: x, z, how strongly, how far squared; which way it goes x,z, how much snow falls in the shaft, how thick the air is there */
+ uWinP:['vec4f',V4()],uWinA:['vec4f',V4()],uWinB:['vec4f',V4()],uWaxO:['vec4f',V4()],uWaxS:['vec4f',V4()],uWaxC:['vec4f',V4()],uWater:['vec4f',V4(-99,0,0,0)],/* where in the picture of all coloured light the window ends, x,y, where the round window begins and how wide it is | the round window in the floor: x,z, how far it is lit, how strongly */uStain:['vec4f',V4(1,1,0,1)],uSun:['vec4f',V4(0,0,1,0)],uDraft:['vec4f',V4(0,0,0,1)],uDraftV:['vec4f',V4()],
  uQ:['vec4f',V4(2,6,48,4)],uQ2:['vec4f',V4(10,8,8,1)],/* quality: GI slices, GI steps, mirror steps, blocker taps | shadow taps, contact steps, air steps, more */
 };
 export const frame=Object.fromEntries(Object.entries(FIELDS).map(([k,[,v]])=>[k,v]));

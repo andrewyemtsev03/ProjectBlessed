@@ -17,6 +17,6 @@ struct O{@builtin(position) p:vec4f,@location(0) w:vec3f,@location(1) n:vec3f,@l
  var a=back*t*(1.-f)*.94+mirrorOf(o.w+G*.01,reflect(-V,N),.05,own)*f*1.2+gleams(o.w,N,V,max(.05,min(nw*.5,.3)),-1)*1.4;
  // lamps wake it, most when they stand behind it
  for(var i=0;i<i32(F.uLN);i++){let D=L[i].p.xyz-o.w;let d2=dot(D,D);if(d2>L[i].c.w*L[i].c.w){continue;}let l=D/sqrt(d2);a+=t*L[i].c.rgb*atten(d2+L[i].p.w+.05,L[i].c.w)*(.03+.30*pow(sat(dot(-V,l)),6.)+.05*select(0.,1.,dot(G,l)<0.));}
- a+=t*(.34+.55*pow(1.-nv,2.))*vec3f(1.,.86,.70);if(rim){/* broken glass: bright where the break is clean, dull between */let g=noise(o.w.xz*.7+o.w.y*.9+o.u*3.).g;a=a*.55+(t*t*.42+.03)*(.15+1.3*g*g*g);}
+ a+=t*(.34+.55*pow(1.-nv,2.))*vec3f(1.,.86,.70)*select(1.,.30,F.uWater.x>-50.);/* in the dark crypt they hold less of the fire */if(rim){/* broken glass: bright where the break is clean, dull between */let g=noise(o.w.xz*.7+o.w.y*.9+o.u*3.).g;a=a*.55+(t*t*.42+.03)*(.15+1.3*g*g*g);}
  /* and flashes as it turns over */a+=(t*.5+.5)*vec3f(1.,.93,.82)*4.*pow(sat(dot(N,normalize(V+vec3f(.25,.9,.2)))),70.);
  return ok4(vec4f(min(a,vec3f(14.)),1.))*see;}

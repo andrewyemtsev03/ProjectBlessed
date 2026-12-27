@@ -3,7 +3,7 @@
 //  grains  clouds, snow, sparks, straw: born by the rules, moved and lit on the card (grain-move.wgsl); sparks light what they fly past
 //  blade   the strip that Edge works out, drawn here
 // gpu-fight.html hands this file to everybody who asks for js/fight-fx.js, and hands that one only to us.
-import * as THREE from 'three';import * as O from '../js/fight-fx.js';import {frame,TIERS} from './frame.js';import {stage} from '../js/fight-cast.js';
+import * as THREE from 'three';import * as O from '../js/fight-fx.js';import {frame,TIERS} from './frame.js';import {stage} from '../js/fight-cast.js';import {wet} from './lady-fx.js';
 export * from '../js/fight-fx.js';/* whatever stands there and not here goes through as it is */
 const T='rgba16float',U=globalThis.GPUBufferUsage,V3=(...a)=>new THREE.Vector3(...a),V4=(...a)=>new THREE.Vector4(...a);
 // In a fight High draws at nine tenths of the screen and the frames are added up to its full size (wgsl/taa.wgsl): the same picture for a tenth less on the card. ?full draws every pixel. gpu.html and the viewer always do
@@ -18,7 +18,7 @@ export const prime=(w,root)=>root.traverse(m=>m.isMesh&&m.material.again&&m.mate
 const RIM=2.3,MIST={bellwraith:.3};
 // once, while the place is being made ready: everything the card needs for a fight, and what the rules read from the WebGL renderer
 export const ready=w=>{if(stage.enemy)w.bends(stage.enemy);w.dress();/* whoever brings a light of his own to draw */w.solid.traverse(o=>o.userData.shine&&w.shine.push(o.userData.shine(w)));const g=w.g,pool=(name,n)=>({n,S:g.storage(name,n*48),K:g.storage(name+' light',n*16),A:g.buf(name+' step',16,U.UNIFORM),f:new Float32Array(n*12),l:new Float32Array(n),at:0,born:0,live:0}),N=w.shadows.roofG.width,b=w.bounds,H=w.heights,go=g.tex('ground',Math.sqrt(H.length),Math.sqrt(H.length),'r32float');g.d.queue.writeTexture({texture:go},H,{bytesPerRow:go.width*4},[go.width,go.width]);
- w.fight={puffs:pool('clouds',1024),bits:pool('grains',9600),go,R:g.buf('ground at',new Float32Array([b.min.x,b.min.z,1/(b.max.x-b.min.x),1/(b.max.z-b.min.z),0,0,0,0]),U.UNIFORM),edge:g.storage('blade',new Float32Array(64*2*8)),blow:g.kernel('blow',['blow']),move:g.kernel('grains',['grain-move']),
+ w.fight={puffs:pool('clouds',1024),bits:pool('grains',9600),go,R:g.buf('ground at',new Float32Array([b.min.x,b.min.z,1/(b.max.x-b.min.x),1/(b.max.z-b.min.z),0,0,0,0]),U.UNIFORM),edge:g.storage('blade',new Float32Array(64*2*8)),blow:g.kernel('blow',['blow']),...(w.own?{marks:g.draw('marks on the water',['lady-marks'],{targets:[T],blend:'over'})}:{}),move:g.kernel('grains',['grain-move']),
   puff:g.draw('clouds',['grain'],{vs:'vPuff',fs:'fPuff',targets:[T],blend:'over'}),bit:g.draw('grains',['grain'],{vs:'vBit',fs:'fBit',targets:[T],blend:'add'}),glow:g.draw('spark light',['grain'],{vs:'vGlow',fs:'fGlow',targets:[T],blend:'add'}),blade:g.draw('blade',['edge'],{targets:[T],blend:'over'})};
  // how high everything stands, seen from above. The rules (fight.js, Arena) read it from the renderer, rows from far to near and four numbers a point
  const m=g.d.createBuffer({size:N*N*4,usage:U.MAP_READ|U.COPY_DST}),e=g.d.createCommandEncoder();e.copyTextureToBuffer({texture:w.shadows.roofG},{buffer:m,bytesPerRow:N*4},[N,N]);g.d.queue.submit([e.finish()]);
@@ -39,7 +39,7 @@ class Grains{
  // before each picture: what was born goes to the card, and all of them move on
  move(e){const w=this.w,g=w.g,F=w.fight,Q=g.d.queue;for(const q of [this.P,this.B]){if(q.born){q.used=true;const a=(q.at-q.born+q.n)%q.n,n=Math.min(q.born,q.n-a);Q.writeBuffer(q.S,a*48,q.f,a*12,n*12);if(n<q.born)Q.writeBuffer(q.S,0,q.f,0,(q.born-n)*12);q.born=0}else if(!q.live&&!q.on)continue;q.on=q.live>0;Q.writeBuffer(q.A,0,new Float32Array([this.dt,q===this.P?1:0,q.n,0]));F.move.run(e,{A:q.A,S:q.S,K:q.K,tGo:F.go,R:F.R},q.n/64)}this.dt=0}
 }
-export class FX extends O.FX{
+class Show extends O.FX{
  constructor(f,stage){const w=f.V.world,pipe=f.V.pipe,none={add(){},children:[]},
   /* what the original sets up for WebGL ends in things nobody draws */world=Object.create(w,{weather:{value:{scene:none,u:{uOut:{value:null}}}},flame:{value:none}});super(Object.create(f,{V:{value:{world,pipe:{G:{},t:{},p:{haze:{to(){}}},mark(){}},rig:f.V.rig,ear:f.V.ear}}}),stage);
   this.f=f;this.world=w;for(const l of w.lamps)if(l.fight==='foe'&&MIST[stage.who])l.mist=MIST[stage.who];this.pipe=pipe;this.g=new Grains(w);w.foe=stage.enemy.root;w.fx=this;this.ef=new Float32Array(64*2*8);this.maps()}
@@ -59,3 +59,5 @@ export class FX extends O.FX{
  blade(p,tD){if(!this.bladeOn)return;const F=this.world.fight;F.blade.use(p,{S:F.edge,tD});p.draw(63*6)}
  draw(p,tD,g0,g1){const F=this.world.fight;for(const [q,k] of [[this.g.P,F.puff],[this.g.B,F.bit]])if(q.live){k.use(p,{S:q.S,K:q.K,tD,g0,g1});p.draw(6,q.n)}}
 }
+// in the crypt the show has water under it, and shows what the Lady does itself (lady-fx.js). The floor is dry in every other place
+const Wet=wet(Show);export const FX=function(f,stage){return f.V.world.own?new Wet(f,stage):new Show(f,stage)};

@@ -13,6 +13,8 @@ struct Lamp{p:vec4f,c:vec4f,m:vec4f,b:vec4f,s:vec4u,n:vec4f}
 @group(0)@binding(8) var tShadow:texture_depth_2d_array;
 @group(0)@binding(9) var tMoon:texture_depth_2d;
 @group(0)@binding(10) var tRoof:texture_2d<f32>;
+@group(0)@binding(11) var tWax:texture_3d<f32>;// the light of all small candles in a room, by direction (crypt.js), else nothing
+@group(0)@binding(12) var tStain:texture_2d<f32>;// what a coloured window lets through, else nothing
 const PI=3.14159265;
 fn sat(x:f32)->f32{return clamp(x,0.,1.);}
 fn luma(c:vec3f)->f32{return dot(c,vec3f(.2126,.7152,.0722));}

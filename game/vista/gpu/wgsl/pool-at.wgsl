@@ -1,0 +1,2 @@
+// The water of the crypt: where its square map lies on the ground, and the numbers of this moment (pool.js)
+struct Pool{a:vec4f,/* corner x,z, side in metres, how high the water stands */b:vec4f,/* speed of a wave squared, in cells a step; how much of it is left after a step; how far between two steps this picture is; how many rings */r:array<vec4f,32>/* rings that somebody drew: x,z, radius, how steep | how wide a wave of it is */}

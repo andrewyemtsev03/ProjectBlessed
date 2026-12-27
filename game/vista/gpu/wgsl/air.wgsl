@@ -1,5 +1,5 @@
 //#use toll
-//#use medium-at
+//#use medium-at shaft-none
 // The storm air. Three things stand in it: haze that every fire lights up around itself, snow dust the gusts tear along, and the bank of fog that fills the depth.
 // Samples lie by angle around each lamp, so that halos are smooth with few of them (equi-angular sampling, Kulla 2012), and each one asks the shadow map: posts and figures cut dark shafts into the light.
 @bind var tD:texture_depth_2d;
@@ -30,4 +30,4 @@ fn hg(c:f32,g:f32)->f32{let g2=g*g;return (1.-g2)/(4.*PI*pow(1.+g2-2.*g*c,1.5));
    let n=12;let dt=(t1-t0)/f32(n);let j=blue(px,29+i);var s=0.;var th=0.;for(var m=0;m<n;m++){let t=t0+(f32(m)+j)*dt;let p=F.uCam+r*t;let e=p.xz-q.xz;let l=length(e);let sd=l-q.w;let h=p.y-q.y;if(sd>2.4||sd<-3.5||h<-.3){continue;}let nn=e/max(l,.05);
     /* what the front has torn off the ground hangs behind it, highest a little way back */let hi=.18+.75*k.y*smoothstep(.05,-1.1,sd);let nz=cloud3(vec3f(nn*.62+vec2f(k.w,h*.35-k.z*.5),l*.22-k.z*1.4)).r;let du=smoothstep(.10,-.10,sd)*exp(sd*1.05)*exp(-max(h,0.)/hi)*smoothstep(.34,.70,nz)*k.y;let gl=.20/(sd*sd*select(2.2,7.,sd>0.)+.10)*exp(-max(h-.4,0.)*1.1);var v=1.;if(sd>.2){v=ringSh(i,p,vec3f(0.),q.w,px);}s+=gl*v*(dens0(p)+du*.55);th+=du*.12;}
    let ab=exp(-th*dt);S=S*mix(1.,ab,.5)+GOLD*k.x*RING*s*dt;T*=ab;}}
- textureStore(oC,px,ok4(vec4f(min(S,vec3f(30.)),T)));}
+ S+=shaft(r,len,px);textureStore(oC,px,ok4(vec4f(min(S,vec3f(30.)),T)));}

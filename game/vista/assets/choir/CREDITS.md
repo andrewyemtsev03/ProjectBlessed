@@ -13,5 +13,6 @@
 | Plaster (`choir_plaster`): Worn Mossy Plasterwall, by Amal Kumar | CC0 1.0 | https://polyhaven.com/a/worn_mossy_plasterwall |
 | its cracks: Cracked Concrete Wall, by Dimitrios Savva, Rico Cilliers | CC0 1.0 | https://polyhaven.com/a/cracked_concrete_wall |
 | Torn faces and living rock (`choir_broken`): Rock Face 03, by Dario Barresi, Rico Cilliers | CC0 1.0 | https://polyhaven.com/a/rock_face_03 |
+| The round window that lights up in the floor when the Lady dies (`rose_window.webp`) | the studio's own | painted with ChatGPT (`make_image`) after her own window |
 
 CC0 needs no attribution; it is listed so that everybody knows where it came from.

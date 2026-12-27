@@ -51,7 +51,30 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 
 `gpu.html` maps `js/pipeline.js`, `js/material.js` and `js/shadows.js` to the files here. All other modules of `js/` are shared and must not use WebGL. `wgsl/skin.wgsl` does what `SKIN` in `js/hero.js` does: change both together.
 
+## The Sunken Crypt Choir
+
+`gpu.html?place=choir` is the crypt by itself, `gpu-fight.html?enemy=lady` the Lady's fight in it. The place is described in `js/place-choir.js`, like the shrine in `js/place-shrine.js`: stone from `assets/choir/`, the 256 pieces of `props/dressing.json`, lamps, camera. What only this place can do on the card is one class it names as `own`: `Crypt` in `crypt.js`. `world.js` and `pipeline.js` ask `own` at a handful of spots and do nothing different where a place has none.
+
+| File | What it does |
+|---|---|
+| `crypt.js` | Puts it together. `Wax`: the candles as light. `Pane`: the broken window. The look at each hour (`DAY`). `prepare()` swaps three shader files for this place (`thru` for `thru-window`, `wax-none` for `wax`, `shaft-none` for `shaft`), so the shrine does not pay for any of it |
+| `wgsl/wax*.wgsl` | 810 flames are gathered into at most 256 small lamps (groups on piers, sills and cornice, the light in every niche, the swimming ones). Each knows once and for all how far it sees in every direction (rays, `wax-see`), each 16 pixel square of the picture knows which of them reach it (`wax-tiles`), and a small box of the room holds all of them together for haze and water (`wax-room`). They flicker, and lean where somebody runs past |
+| `wgsl/thru-window.wgsl` | The one light from outside: which colour of the window (`props/window_light.webp`) falls where. `stain()` in `crypt.js` makes that picture fit for it first: soot along the frame, so that the colours end in loose panes instead of a cut, and shards in the broken half, so that they lie as wide as the beam. `aglow`: snow dust in the shaft sends its light sideways on vault, piers and water; it alone shows the stone where no candle reaches |
+| `wgsl/shaft.wgsl` | The shaft in the air, exact in its edges, and the light over the round window when she dies |
+| `pool.js`, `wgsl/pool*.wgsl` | The water, at y .085. Waves run in a 1024 square map 60 times a second (`drop, drag, ring, push`); the crypt is drawn a second time upside down at half size from the light copy of the stone, with everything that moves and every flame; `pool.wgsl` puts floor, murk, colours of the window and mirror picture together. Nothing in it is drawn by lot, so still water stands still |
+| `floats.js` | Candles that swim: they bob on the waves, are pushed aside, go out when something rushes past, and burn again 16 s later |
+| `motes.js`, `wgsl/mote.wgsl` | In place of the storm: snow and dust in the shaft, drops from the vault with their rings, splashes at feet and hem |
+| `lady-fx.js`, `wgsl/lady-marks.wgsl` | What `js/fight-lady.js` tells of the fight, drawn on the water: gaze, safe wedges, tears, panes, the window in the floor (below, "The Lady in the crypt") |
+| `baked/choir.bin` | As `baked/shrine.bin` |
+
+**The clock in the crypt.** It lies under the ground: the hour changes only the window. At three at night its shaft has a third of the light of the approved hour (22:30), from there it grows to a cold pale at first light (1.5 times at 7:36), by day it is storm grey, at most 1.9 times, and at dusk still 1.5. It never moves, for the stone is built round it. While she looks, and already while she raises her head, it dies back to a sixth (`Pane.step`, `hush`; `lady-fx.js` tells it how hard she looks) and returns slowly: at noon, the worst hour, it adds 2 to 14 % to her light on the water where its colours lie. Candles, haze, exposure and all rules of the fight stay as they are: the candles carry this place at every hour. The table is `DAY` in `crypt.js`.
+
+**Tuning.** Candle colour and strength, tints of the stone, water (`dark`, `window`: how bright the window lies in the mirror), her gaze in this room (`look.gaze`) and the pale fill (`look.glint`) stand in `js/place-choir.js`. After changing a tint or moving a piece: `node tools/vista/gpu/bake.mjs choir`.
+
+**Another place** needs a module like the two there are, a line in `main.js` that loads it, and a bake. Only if it has light or water of its own kind does it need an `own` class with `start()`, `step(dt,t)`, `before(e,dt)`, `resize(w,h)`, `tiles(e,t,w,h)`, and, if it wants them, `hours`, `gaze`, `static weather(w)`, `eye()`, `water(e,t,room,tD,prev)`, `res`.
+
 ## Baking
+
 
 `node tools/vista/gpu/bake.mjs` (half a minute; needs `npm i meshoptimizer` in `tools/vista`) writes `baked/shrine.bin`. Do it after anything in the place has moved, been added, tinted or modelled anew, and after changing how much snow lies or its colour in `look.js`. Lamps, fires and all other numbers in `look.js` do not need it. If it is forgotten nothing breaks: the game notices, says so in the console, works everything out while loading (10 seconds instead of 5) and draws the full shapes.
 
@@ -65,7 +88,7 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 
 ## The fight
 
-`game/vista/gpu-fight.html` is `fight.html` with this renderer: the hero against the Bellwraith, the Broken Wheel, the Scythecrow, the Last Door or the Bottled Hand, chosen on the page or with `?enemy=wheel`. The clock is the one of `gpu.html`, everything else is as in `fight.html`. Rules, enemies, sounds, bars and camera are the very same files (`js/fight*.js`, `js/bellwraith.js`, `js/brokenwheel.js`, `js/scythecrow.js`, `js/lastdoor.js`, `js/bottledhand.js`), unchanged. The page's import map hands them the files here wherever they ask for something that draws:
+`game/vista/gpu-fight.html` is `fight.html` with this renderer: the hero against the Bellwraith, the Broken Wheel, the Scythecrow, the Last Door, the Bottled Hand or Our Lady of the Fallen Window, chosen on the page or with `?enemy=wheel`. The clock is the one of `gpu.html`, everything else is as in `fight.html`. Rules, enemies, sounds, bars and camera are the very same files (`js/fight*.js`, `js/bellwraith.js`, `js/brokenwheel.js`, `js/scythecrow.js`, `js/lastdoor.js`, `js/bottledhand.js`), unchanged. The page's import map hands them the files here wherever they ask for something that draws:
 
 | They ask for | They get | What it does |
 |---|---|---|
@@ -76,9 +99,10 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 | `js/lastdoor-light.js` | `foes/lastdoor-light.js` | The light behind him: seam, flood, spill, beam (`wgsl/door.wgsl`) |
 | `js/bottledhand-gl.js` | `foes/bottledhand-gl.js` | Glass, fluid, eye, shards, splash (`surf`, `clear`, `bottle`, `shards`, `splash`, `caustic`) |
 | `js/lady-gl.js` | `foes/lady-gl.js` | Her window, gaze, tears, loose panes, pillars (`window`, `window-map`, `lady`, `skirt`, `panes`, `high`) |
+| `js/fight-choir.js` | `../js/place-choir.js` | The Sunken Crypt Choir in place of the bare floor (above) |
 | `js/material.js`, `js/pipeline.js`, `js/shadows.js` | the ones here | as in `gpu.html`. The Broken Wheel needs nothing else |
 
-The Lady has no fight here yet; her line is in the page already. Should an enemy fail to load, the page says so in plain words and the menu leads on to the others. What she still needs is under "Bringing the next ones in".
+Should an enemy fail to load, the page says so in plain words and the menu leads on to the others.
 
 What an effect is on this renderer:
 
@@ -93,6 +117,7 @@ What an effect is on this renderer:
 - **The Last Door** (`door.wgsl`): the doorway is a sheet of light of its own shape, not a lamp: surfaces get what of it they can see, past the leaves. His two lamps carry the shadows, so posts and hero throw long ones that swing with the leaves. The beam lights snow and stone as a line, stands in the fog as thick as the haze is there, and every flake that drifts through it lights up (`uRayA/B/C`, `rayAir` in `toll.wgsl`).
 - **The Bottled Hand** (`bottle.wgsl`): drawn over the finished picture ("clear glass" pass) from a copy of it. Every pixel follows its ray through glass, fluid, eye and out again, and looks up in the copy where it leaves; the fluid swallows red and blue on the way (`SIG`), so it is dark where it is deep and clear at the rim. The surface of the fluid is a plane that tilts with him, with a meniscus that climbs the glass. The lamps' light through all that lies on the ground as a caustic (`caustic.wgsl`). The shards are clear pieces with the same refraction (`shards.wgsl`).
 - **The Lady** (`window*.wgsl`, `lady.wgsl`): her skirt is shut to every lamp's shadow map; what comes through her panes is laid on top in their colours, from the fire inside her and from lamps outside, on snow, stone, wet film and in the haze. The fire inside has a second shadow map that leaves her out, so hero and pillars stand dark in the colours. Her gaze is a fan of light with the shadows of its lamp, also in the air. Tears light what they fly over.
+- **The Lady in the crypt** (`lady-fx.js`, `lady-marks.wgsl`): a pass between her light on the floor and her glass, only while something is there. *Gaze*: a warning first draws the outline of the fan from her feet outward, the shadows of the pillars already in it; then all water in it burns gold and glitters, and the wedge behind a pillar is black to its very end with a thin bright edge, brighter where the hero stands in it. *Tears*: a ring of coals as wide as it will burn, a second one closes in, then crusted fire on the water. *Panes*: a cold line runs out from each the way it will fly. *Her death*: the round window (`assets/choir/rose_window.webp`) burns its way through the water from the middle outward; vault, piers and hero are lit by it from below (`aglow`), he most of all, and the glass under him goes dark in his outline as the camera sees it; it stands in the haze (`shaft.wgsl`, `risen`). Warnings that other enemies use as well (landing circles, lanes, reach) come from `blow.wgsl` as everywhere.
 
 **Bodies are bent on the card** (`bend.js`, `bend.wgsl`). Every enemy brings a `Bend` of his own in his file; its `run` stays the truth. `world.bends(enemy)` takes the loop over the points out of it and does it in a compute pass that reads the same bones, waves, shiver and flinches and writes place, place before and normal into the buffers three draws from. Same corners to within .001 mm (crow .6 mm, in cloth that flies). **Whoever changes a formula in one of those loops changes `bend.wgsl` as well** and runs `bend.mjs`; until that is done `?bend=0` in the address lets the script bend again.
 
@@ -102,7 +127,7 @@ What an effect is on this renderer:
 
 - **Last Door**: is in, with everything.
 - **Bottled Hand**: is in, with everything.
-- **Lady**: the same: `lady.lamps` (two) into `place.lights`, `lady.enter(world)`, `pillar.enter(world)` for each pillar, `setArena`. She needs the camera further out (19 m in the viewer against 14.5).
+- **Lady**: is in, with everything, in a place of her own.
 
 **A new enemy** needs nothing here if his surfaces come from `fromGLTF`/`surface` of `./material.js`, he changes them only through `material.uniforms` (`uEmit uAlpha uSnowK uTint uSat uMetal uRough uNS`), and he comes in through his own `enter(world)`: `world.dress()` gives stiff parts, bent bodies (`userData.own`, attribute `aPrev`) and chains (InstancedMesh with `aPrevM`) their shaders and shadows. GLSL of his own needs a file in `foes/` with the same exports and a line in the import map; `surface({paint})` is where such a surface puts its marks. Things that only shine set `root.userData.shine = world => (pass, depth) => draw`, or push such a function into `world.shine`.
 
@@ -141,10 +166,14 @@ High, 1920 x 1080, RTX 4070, a bot playing (`fight-perf.mjs`). fps: only the sec
 | Bottled Hand, taps and leaps | 114 | | 8.1 |
 | Bottled Hand, camera of the game (viewer, full size) | | | 9.0, close up 11.7 |
 | Lady, standing / her gaze (viewer, full size) | | | 10.4 / 11.1 |
+| Lady in her crypt, standing | 124 | | 7.2 |
+| Lady in her crypt, a whole fight / looking, weeping, turning | 93 to 100 / 95 to 103 | | 7.9 to 8.2 |
 
 Where it went, third of three tolls, ms before > now: light 2.26 > 1.47, G-buffer 2.27 > 1.89, mirrors .86 > .59, air .72 > .57, probes .42 > .35, near light .31 > .26, smoothing .33 > .28, shadows .79 > .84. About half of it is less work in the shaders, the other half this: **in a fight High draws at .9 of the screen in each direction** and `taa.wgsl` adds the frames up to its full size (one line in `fight-fx.js`; `?full` in the address draws every pixel). In the same frozen moment the two pictures lie .6 of 255 apart, two pictures of the same size .2; pixels that stir while nothing moves go from .16 to .24 %. `gpu.html` and the viewer draw every pixel.
 
 The script takes 6 to 8 ms of a picture with other programs at work beside it. What bending the bodies costs there, before > now: Bellwraith 1.9 > .04 ms, Broken Wheel 1.4 > .04, Scythecrow 1.3 > .14, Last Door .7 > .02, Bottled Hand .9 > .04, Lady 2.0 > .08.
+
+In the crypt, her gaze, ms: light 1.74 (all candle lamps in it), G-buffer .98, shadows .88, her glass .74, wet stone's mirrors .70, the room upside down for the water .58, water .26. Water and candle points at rest: .02 to .04 % of the pixels stir by more than 24 of 255 (the shrine: .05 to .23); with everything alive .01 to .04 % flash up for a single picture.
 
 The clock, the clearer warnings and the steel scythes changed none of this: measured right after one another against the version before, each moment lies within .4 ms.
 
