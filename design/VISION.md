@@ -11,6 +11,9 @@ Dark fantasy action RPG. Three elements: Bless, Chaos, Fate. Normal health bar. 
 - The owner judges by playing, not by screenshots. Every result must be something they can walk around in or fight in.
 - Lighting matters most to them. Flat, even, directionless light is a failure even if materials are good.
 - A still scene is a dead scene. They love a strong storm: "those chains move like crazy, and I actually like that." Wind must visibly throw chains, cloth, snow, fog and fire around.
+- CAMERA (owner, 2026-12-29): always centred on the hero. It must not drift to frame an enemy, a fallen bell, an edge or anything else, and must not change with movement or situation. A place may have its own fixed pitch and distance; the mouse wheel is the player's.
+- Screen shake must have an off switch.
+- No coloured highlight on enemies: the owner disliked enemies outlined / rim-lit in blue. Enemies are lit by the scene only.
 - The hero's existing combat moves and controls are the owner's own and stay exactly as in the painted game. His run speed in 3D is 4.6 m/s (owner found 6.1 too fast). The torch and the storm-blown coat are liked additions.
 - The Bellwraith is 2.4 m (owner found 2.9 m too big). Striking his fallen bell after death is a feature the owner loves; keep it.
 - The owner does NOT want the Coffin Hound brought over. All their other enemies, yes.
@@ -39,8 +42,8 @@ Dark fantasy action RPG. Three elements: Bless, Chaos, Fate. Normal health bar. 
 
 ## The look
 - Shrine (approved): `design/approved/vista-frozen-shrine-layout.png`, mood `vista-frozen-shrine-mood.png`, lighting `vista-lighting-storm-night.png`, pieces in `design/approved/vista-props/`.
-- The Lady's arena (approved): the Sunken Crypt Choir, `design/approved/choir-sunken-crypt.png`: a round vaulted chamber under a mountain church, the floor under shallow dark water, drowned stone saints in niches, hundreds of votive candles, one broken stained-glass window letting a shaft of cold snow-light fall onto the water where its colours lie. Measures in `assets/choir/anchors.json` and `ARENA` in `js/lady.js`; her camera: pitch 44, 24 m, fov 48.
-- Camera: from above, classic action RPG camera, about 50 degrees down, following the hero, in perspective and close enough that materials read.
+- The Lady's arena (approved): the Sunken Crypt Choir, `design/approved/choir-sunken-crypt.png`: a round vaulted chamber under a mountain church, the floor under shallow dark water, drowned stone saints in niches, hundreds of votive candles, one broken stained-glass window letting a shaft of cold snow-light fall onto the water where its colours lie. Measures in `assets/choir/anchors.json` and `ARENA` in `js/lady.js`; her camera: pitch 44, 24 m, fov 48, centred on the hero.
+- Camera: from above, classic action RPG camera, about 50 degrees down, centred on the hero at all times, in perspective and close enough that materials read.
 - The bar is a modern game, not "good for a browser": physically based materials, dramatic convincing light, weather and particles that sit in the light, reflections where surfaces are wet or icy, film-like grading, motion everywhere. No flat colours, no visible low-poly silhouettes, no repeating-tile look, no flicker or shimmer. Everything must read from the game camera, not only close up.
 
 ## Shared measures and assets
