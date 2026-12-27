@@ -2,13 +2,16 @@
 
 `cd game && npx --yes http-server . -p 8123 -c-1`, then http://127.0.0.1:8123/vista/gpu-weapons.html (needs WebGPU). `?enemy=wheel` or `crow`, `?dark=`, `?tier=` as in `gpu-fight.html`.
 
-Left click: the left hand's next strike. Right click: the right hand's. Q takes up with the left hand, E with the right, every weapon with either; if the hand is full, the two change places when the key is let go. Held down, Q or E lays down what that hand holds. The Thorn-iron blade takes both hands, whether Q or E takes it up: then left and right click are its two sets of strikes. WASD, space, the wheel, B, C, F, H, M, R, N and shift N (the hour), T (stops time) are those of `gpu-fight.html`; the quality is on X, because Q is taken. J is still the sword (the right hand), K the left. Two straw figures stand before the bridge and never fall; whoever was chosen sleeps beyond it.
+Left click: the left hand's next strike. Right click: the right hand's. Q takes up with the left hand, E with the right, every weapon with either; if the hand is full, the two change places when the key is let go. Held down, Q or E lays down what that hand holds. The Thorn-iron blade takes both hands, whether Q or E takes it up: then left and right click are its two sets of strikes. WASD, space, the wheel, B, C, F, H, M, R, N and shift N (the hour), T (stops time) are those of `gpu-fight.html`; the quality is on X, because Q is taken. J is still the sword (the right hand), K the left. **Left and right together**: the move of the pair he holds. **F** uses the relic, **G** takes up the one at his feet or changes it, **Z** makes the straw men strike back (to try the guards); shift F and shift G are what F and G are elsewhere. Two straw figures stand before the bridge and never fall; whoever was chosen sleeps beyond it.
 
 | File in `game/vista/` | |
 |---|---|
 | `js/weapons.json` | **the place to tune**: every weapon, its moves, harm, weight, reach, fire, and the rhythm |
 | `js/weapons.js` | the rules: hands, clicks, which strike comes when, the way of the blade, what lies on the ground. Numbers in, numbers out |
 | `js/weapons-fight.js` | puts them into a Fight (`fight.js`) from outside |
+| `js/relics.js` | the rules of the relics: one carried, its cooldown, the step, the burning way, the ring |
+| `js/weapons-skills.js` | puts both buttons together and the relics into an armed Fight: `skills(arms)` |
+| `js/weapons-plain.js` | stand-in: what is seen and heard of them until the real effects exist |
 | `js/weapons-page.js`, `gpu-weapons.html` | the try-out page: things on the ground, figures, prompts, readout |
 
 ## Rhythm
@@ -52,9 +55,41 @@ For the renderer there are only numbers and calls it had already. A torch on the
 
 From the game camera (`shots/16-thorn-thickness.jpg`, at rest, by a fire and in the shade, as it is, 1.35 and 1.7 times as thick): in the shade the glow is enough, on firelit stone only the thickness helps.
 
+## Both buttons together
+
+A single click never waits: its strike begins at once. If the other button is pressed within 75 ms (`rhythm.together`) while the first is still down, and that strike is younger than 0.11 s (`turn`) and has met nobody, the pair's move takes its place out of the same pose. Two taps within 30 ms (`tap`) count even if the first was let go. In the middle of another strike the move waits for its turn like any click. The two presses are measured by the time of the mouse events, so a slow picture changes nothing. Why so: waiting 75 ms to see whether the other button comes would be felt in every click; this is felt in none, and the first frames of a wind-up can be taken back unseen. "Still down" keeps quick left-right tapping apart from it.
+
+`pairs` in `weapons.json`, one entry a pair, left+right; the other order counts too unless it has its own. `kind` attack, guard or trick, and `stages`, one strike after the other (all fields are explained at the top of the file). `any` is every pair without an entry.
+
+| Pair | Move | |
+|---|---|---|
+| torch + longsword | Brand | the torch (weight 3), then the sword (2.6): the Bellwraith staggers. Burns 4 s |
+| torch + dagger | Gout of fire | a cone, 3.3 m, small harm, burns 3 s |
+| dagger + longsword | Cross-parry | catches from 0.03 to 0.28 s; then 1.3 s for an answer of either hand, harm x1.9, weight x2.4. Caught nothing: 0.5 s lost |
+| dagger + dagger, longsword + longsword | Double cut | |
+| Thorn-iron blade | Planted guard | catches as long as both are held, 1.6 s at most, then the shove (weight 4). A caught blow brings the shove at once, harm x2 |
+| any other | Joint strike | left, then right |
+
+**All clips there are stand-ins** (`"stand_in": true`): made for something else, begun in the middle (`from`), quicker (`rate`) or held (`still`). For a real clip: write its name into `clip` (one name, or `{"l":..,"r":..}` by the hand that holds the `with` weapon), take `use`, `rate`, `from`, `still` and the seconds out (they come from `hero.json` then), and `stand_in`. One clip a stage.
+
+## Relics
+
+`relics` in `weapons.json`: `cooldown`, `clip` (`clip_two` with a weapon for both hands), `free` and `end`, and `events`. One is carried. The cooldown belongs to the relic and goes on while it lies on the ground. A press is kept for 0.25 s; it may be used whenever he may roll. The two there are stand-ins: `ember_step` (6 s; up to 4.4 m towards the cursor, through whoever stands there, nothing hurts him for 0.4 s, the way burns for 2.8 s; it ends at edges, walls and never inside of anybody) and `stagger_ring` (9 s; 3.8 m all round, weight 5).
+
+## Pairs and relics in the real fights
+
+    import {skills} from './weapons-skills.js';
+    const A=await arm(FIGHT),S=skills(A);S.carry('ember_step');   // S.use() on its key, S.relic.part for its mark
+
+That is all. It wraps `hero1`, `wound`, `reset` of the Fight and `targets`, `after` of the Armed, from outside. While a relic is used `F.state` is `'skill'`.
+
+- A blow is turned in `F.wound(x,z,w)`: caught, it gives back false like a blow that missed. `w.guard:false` cannot be caught; rings along the ground and grips never are.
+- The enemy whose blow was caught counts as open (`targets`) for the time of the answer. If his Mind has `parried(seconds)` it is called: there he can reel, break off his combo. None has it yet.
+- Effects and sounds: `A.on((what,d)=>…)`, words at the top of `weapons-skills.js`; `skills(A,{look:mine})` puts another function in the place of `weapons-plain.js`.
+
 ## Tests
 
-`node tools/vista/weapons/rules.mjs` (no browser, a second): clicks, memory, hands, the blade at 24, 60 and 144 pictures a second, and the table below. `test.mjs [--part rules|rhythm|two] [--shots dir]`: real mouse and keys in a hidden browser, also that every key of the page does one thing only; `two` is the Thorn-iron blade. Each part takes a minute. `fights.mjs [page] [enemy ...] [--both]`: the weapons in the real fights, every stroke against the old rule; `--both` with the Thorn-iron blade. One browser at a time.
+`node tools/vista/weapons/rules.mjs` (no browser, a second): clicks, memory, hands, the blade at 24, 60 and 144 pictures a second, and the table below. `test.mjs [--part rules|rhythm|two] [--shots dir]`: real mouse and keys in a hidden browser, also that every key of the page does one thing only; `two` is the Thorn-iron blade. Each part takes a minute. `pairs.mjs` (no browser): both buttons together at 30, 60 and 144 pictures a second, every pair, guards, relics, and what each is worth. `skills.mjs [--part pairs|relics|fight] [--shots dir]`: the same with a real mouse, and on `gpu-fight.html` against the Wheel and the Bellwraith. `fights.mjs [page] [enemy ...] [--both]`: the weapons in the real fights, every stroke against the old rule; `--both` with the Thorn-iron blade. One browser at a time.
 
 What a perfect player gets out of each pairing, one enemy, no critical strokes, the stop of each blow included:
 
