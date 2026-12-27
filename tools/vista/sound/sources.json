@@ -100,5 +100,11 @@
  "h_hiss": {"item":"Red_Library_Air_Industry","file":"R19-40-Steam Hiss.wav"},
  "h_burst": {"item":"SSE_Library_WATER","file":"STEAM/WATRStm_Large burst of steam_CS_USC.wav"},
  "h_furn": {"item":"Red_Library_Fire","file":"R09-60-Furnace Flame.wav"},
- "s_tile": {"item":"Red_Library_Footsteps_1","file":"R10-05-Footsteps on Hard Tile Floor.wav"}
+ "s_tile": {"item":"Red_Library_Footsteps_1","file":"R10-05-Footsteps on Hard Tile Floor.wav"},
+ "q_trail": {"item":"SSE_Library_FOOTSTEPS","file":"HUMAN/FEETHmn_Movement and footsteps on dirt trail; debris_CS_USC.wav"},
+ "n_bones": {"item":"designers-choice-complete","file":"CREATURES/HUMANOID/CREAHmn-Blue Snowball Microphone, CU_Skeleton, Bones Rattling, Movement_Nicholas Judy_TDC.wav"},
+ "n_nuts": {"item":"Red_Library_Foley_Props_4","file":"R21-39-Nut Shells Breaking.wav"},
+ "n_snap": {"item":"Red_Library_Foley_Props_4","file":"R27-09-Sticks or Bones Break.wav"},
+ "n_pops": {"item":"Designers-Choice-Collection-Wood","file":"WOOD/IMPACT/WOODImpt-Blue Snowball Microphone, CU_Sticks, Popsicle, Drop_Nicholas Judy_TDC.wav"},
+ "n_lid": {"item":"Designers-Choice-Collection-Metal","file":"METAL/HANDLE/METLHndl-Samsung Galaxy Smartphone, CU_Tin Metal Lid, Open, Close_Nicholas Judy_TDC.wav"}
 }

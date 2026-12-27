@@ -52,6 +52,14 @@
 //   A fire listed in state.fires within 2.2 m of a kiln mouth is taken as light only. footstep() takes 'brick' | 'puddle' | 'shards' | 'sand';
 //   anything else becomes the floor that lies there.
 //
+//   room, for 'ossuary' (the reliquary ossuary), all optional, spots as in the glassworks:
+//     center, radius   the middle of the tiled floor and where the bone walls stand. Default [0,0,0] and 11
+//     lamps            every little flame [pos]. Default sixteen round the wall                jars    glass that ticks as it warms and has a moth at it; default: the lamps
+//     stacks           where bones lie stacked. Default ten round the wall                    roots   where roots come through and grit runs down. Default six, 4 m up
+//     dust, bones, glass    what lies on the floor and how far it reaches (radius, default 1.6, 1.2 and 1.7)
+//   There state.lamps (0..1, or one number for each lamp, default 1) says how they burn. Nothing is wet: drip() does nothing. A fire listed in state.fires
+//   within .8 m of a lamp is taken as light only. footstep() takes 'tile' | 'dust' | 'bone' | 'glass'; anything else becomes the floor that lies there.
+//
 // Methods:
 //   start()            call inside a click or key handler. Returns a promise that resolves when everything is loaded. Safe to repeat.
 //   update(dt, state)  safe to call before start()
@@ -64,7 +72,9 @@
 //                                  call takes that kind over from the module. 'drown' only ever happens when the game says so
 //                                  in the field: 'creak' 'rope' (post) 'wheel' (cart) 'skitter' (loose straw) 'shutter' 'crow' 'flare' 'spit' (the fire ring)
 //                                  in the glassworks: 'shard' 'bottle' 'slate' 'pipes' 'tick' 'settle' (a kiln) 'sizzle' 'puff' (steam) 'thunder'
-//   shatter(kind, {pos, weight})   glass that breaks, only in the glassworks and only when the game says so: 'flask' 'bottle' 'carboy' 'rack' 'scatter'
+//                                  in the ossuary: 'earth' 'grit' 'shift' (a bone) 'creak' (a root) 'tick' 'breath' (a lamp) 'glass' (a jar warms) 'moth'
+//   shatter(kind, {pos, weight})   things that break, only when the game says so. In the glassworks: 'flask' 'bottle' 'carboy' 'rack' 'scatter'
+//                                  in the ossuary: 'belljar' 'reliquary' (glass and thin metal) 'bones' (a stack comes down) 'splinters' (of bone) 'scatter' (of glass)
 //   setVolume(v)  mute(bool)  dispose()
 //   debug()            levels in dB per bus, live values, how often each group has played. For the test page.
 //   ready, context     whether all sounds are loaded; the AudioContext
@@ -113,8 +123,8 @@ const KIND = {
   snow_clump:    { bus: 'detail', lufs: -34, ref: 4,   far: 50, rate: .1,  vary: 2,   wet: .8,  gap: 1 },
   stone_settle:  { bus: 'detail', lufs: -33, ref: 9,   far: 90, rate: .1,  vary: 2,   wet: 1.4,  gap: 4 },
   stone_grit:    { bus: 'detail', lufs: -36, ref: 5,   far: 60, rate: .1,  vary: 3,   wet: 1.1,  gap: 2 },
-  step_water:    { bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .45 },
-  step_water_run:{ bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .45 },
+  step_water:    { bus: 'feet',   lufs: -29, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .45 },
+  step_water_run:{ bus: 'feet',   lufs: -29, ref: 4,   far: 40, rate: .09, vary: 2.2, wet: .45 },
   roll_water:    { bus: 'feet',   lufs: -24, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .48 },
   slide_water:   { bus: 'feet',   lufs: -25, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .45 },
   fall_water:    { bus: 'feet',   lufs: -21, ref: 5,   far: 50, rate: .05, vary: 1,   wet: .6 },
@@ -156,6 +166,7 @@ const KIND = {
   step_brick:    { bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .16 },
   step_puddle:   { bus: 'feet',   lufs: -27, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .16 },
   step_shards:   { bus: 'feet',   lufs: -24, ref: 4,   far: 45, rate: .07, vary: 1.5, wet: .2 },
+  step_grind:    { bus: 'feet',   lufs: -29, ref: 4,   far: 40, rate: .08, vary: 2.5, wet: .16 },
   step_sand:     { bus: 'feet',   lufs: -29, ref: 4,   far: 35, rate: .06, vary: 1.5, wet: .1 },
   roll_brick:    { bus: 'feet',   lufs: -25, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .2 },
   slide_brick:   { bus: 'feet',   lufs: -26, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .2 },
@@ -167,6 +178,31 @@ const KIND = {
   glass_carboy:  { bus: 'detail', lufs: -19, ref: 5,   far: 80, rate: .05, vary: 1,   wet: .35 },
   glass_rack:    { bus: 'detail', lufs: -17, ref: 6,   far: 90, rate: .04, vary: .5,  wet: .35, gap: .3 },
   shard_scatter: { bus: 'detail', lufs: -28, ref: 4,   far: 50, rate: .08, vary: 2,   wet: .3,  gap: .06 },
+  // the reliquary ossuary
+  earth_settle:  { bus: 'wind',   lufs: -37, ref: 6,   far: 60, rate: .08, vary: 2,   gap: 6 },
+  grit_fall:     { bus: 'detail', lufs: -43, ref: 2.5, far: 30, rate: .1,  vary: 3,   wet: .25, gap: .4 },
+  bone_shift:    { bus: 'detail', lufs: -40, ref: 3,   far: 35, rate: .1,  vary: 3,   wet: .3,  gap: .8 },
+  root_creak:    { bus: 'detail', lufs: -42, ref: 3.5, far: 35, rate: .08, vary: 2,   wet: .3,  gap: 4 },
+  lamp_tick:     { bus: 'fire',   lufs: -48, ref: 2,   far: 25, rate: .12, vary: 4,   wet: .2,  gap: .06 },
+  lamp_breath:   { bus: 'fire',   lufs: -44, ref: 2,   far: 25, rate: .1,  vary: 3,   wet: .2,  gap: .3 },
+  glass_tick:    { bus: 'detail', lufs: -47, ref: 2,   far: 25, rate: .12, vary: 3.5, wet: .25, gap: .15 },
+  moth_jar:      { bus: 'detail', lufs: -44, ref: 2,   far: 22, rate: .08, vary: 2,   wet: .15, gap: 2 },
+  step_tile:     { bus: 'feet',   lufs: -29, ref: 4,   far: 30, rate: .06, vary: 1.5, wet: .20 },
+  step_dust:     { bus: 'feet',   lufs: -32, ref: 4,   far: 30, rate: .06, vary: 1.5, wet: .13 },
+  step_bone:     { bus: 'feet',   lufs: -29, ref: 4,   far: 30, rate: .09, vary: 2.5, wet: .18 },
+  step_bone_snap:{ bus: 'feet',   lufs: -26, ref: 4,   far: 30, rate: .08, vary: 1.5, wet: .20 },
+  step_glass:    { bus: 'feet',   lufs: -30, ref: 4,   far: 30, rate: .08, vary: 2.5, wet: .16 },
+  step_glass_crack:{bus: 'feet',  lufs: -27, ref: 4,   far: 30, rate: .07, vary: 1.5, wet: .18 },
+  roll_tile:     { bus: 'feet',   lufs: -26, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .20 },
+  slide_tile:    { bus: 'feet',   lufs: -27, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .20 },
+  fall_tile:     { bus: 'feet',   lufs: -22, ref: 5,   far: 50, rate: .05, vary: 1,   wet: .21 },
+  rise_tile:     { bus: 'feet',   lufs: -30, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .16 },
+  drag_dry:      { bus: 'feet',   lufs: -42, ref: 3,   far: 25, rate: .08, vary: 2,   wet: .10 },
+  glass_belljar: { bus: 'detail', lufs: -21, ref: 4,   far: 60, rate: .06, vary: 1.5, wet: .35 },
+  reliquary_break:{bus: 'detail', lufs: -22, ref: 4,   far: 60, rate: .06, vary: 1.5, wet: .35 },
+  bone_collapse: { bus: 'detail', lufs: -19, ref: 5,   far: 60, rate: .05, vary: 1,   wet: .35, gap: .2 },
+  bone_scatter:  { bus: 'detail', lufs: -29, ref: 4,   far: 45, rate: .09, vary: 2,   wet: .3,  gap: .06 },
+  glass_scatter: { bus: 'detail', lufs: -30, ref: 4,   far: 45, rate: .08, vary: 2,   wet: .3,  gap: .06 },
 };
 const SURFACE = { snow: 'step_snow', deepsnow: 'step_deepsnow', wetstone: 'step_wetstone', stone: 'step_stone', water: 'step_water' };
 const SPLASH = { roll: 'roll_water', slide: 'slide_water', fall: 'fall_water', rise: 'rise_water', drag: 'drag_water' };
@@ -178,11 +214,16 @@ const FLOOR = { brick: 'step_brick', puddle: 'step_puddle', shards: 'step_shards
 const TOPPLE = { roll: 'roll_brick', slide: 'slide_brick', fall: 'fall_brick', rise: 'rise_brick', drag: 'drag_wet' };
 const RUIN = { shard: 'shard_slide', bottle: 'bottle_roll', slate: 'slate_shift', pipes: 'pipe_shift', tick: 'kiln_tick', settle: 'kiln_settle', sizzle: 'drop_sizzle', puff: 'steam_puff', thunder: 'far_thunder' };
 const GLASS = { flask: 'glass_flask', bottle: 'glass_bottle', carboy: 'glass_carboy', rack: 'glass_rack', scatter: 'shard_scatter' };
+const TILES = { tile: 'step_tile', dust: 'step_dust', bone: 'step_bone', glass: 'step_glass' };
+const TUMULT = { roll: 'roll_tile', slide: 'slide_tile', fall: 'fall_tile', rise: 'rise_tile', drag: 'drag_dry' };
+const TOMB = { earth: 'earth_settle', grit: 'grit_fall', shift: 'bone_shift', creak: 'root_creak', tick: 'lamp_tick', breath: 'lamp_breath', glass: 'glass_tick', moth: 'moth_jar' };
+const RELIC = { belljar: 'glass_belljar', reliquary: 'reliquary_break', bones: 'bone_collapse', splinters: 'bone_scatter', scatter: 'glass_scatter' };
 // Places that are not the shrine: which folder, which of the shrine's sounds they also use, and how much of those goes into their reverb.
 const PLACES = {
   choir: { dir: 'choir/', keep: ['fire', 'fire_roar', 'fire_pop', 'step_stone', 'step_wetstone'], wet: { step_stone: .45, step_wetstone: .45, fire_pop: .45 }, fire: .25 },
   field: { dir: 'field/', keep: ['fire', 'fire_roar', 'fire_pop', 'wings'], wet: { fire_pop: 0, wings: .1 }, open: true },   // open: no walls, so the echo of a far sound is as faint as the sound
   glassworks: { dir: 'glassworks/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .3 }, fire: .15 },
+  ossuary: { dir: 'ossuary/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .25 }, fire: .15 },
 };
 const MAX_VOICES = 30, FIRE_SLOTS = 4, SECTORS = 8;
 const LIFT = 4.5; // dB on everything: the one number to turn if the whole scene should be louder or quieter
@@ -197,7 +238,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   if (!inside && where !== 'shrine') console.warn('[sound] no such place:', where);
   const field = where === 'field';
   const works = where === 'glassworks';
-  const pit = inside && (field ? ground : works ? hall : chamber)(room || {});
+  const tomb = where === 'ossuary';
+  const pit = inside && (field ? ground : works ? hall : tomb ? vault : chamber)(room || {});
 
   let ctx = null, starting = null, ready = false, dead = false, muted = false;
   let master, limiter, busses, echo, taps;
@@ -348,6 +390,10 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       layer.gusts = gainNode(0, busses.wind);
       ready = true; setMaster(1.2); return;
     }
+    if (tomb) {
+      for (const [k, name, bus, wet] of [['air', 'tomb_air', 'wind', 0], ['flames', 'lamp_bed', 'fire', .15], ['near', 'lamp_near', 'fire', .15], ['sift', 'root_sift', 'detail', .2]]) layer[k] = loop(name, bus, 1, wet);
+      ready = true; setMaster(1.2); return;
+    }
     if (inside) {
       for (const [k, name, bus, wet] of [['air', 'room_air', 'wind', 0], ['storm', 'room_storm', 'wind', .45], ['lap', 'water_lap', 'detail', .5], ['trickle', 'water_trickle', 'detail', .75], ['flames', 'candle_bed', 'fire', .4], ['sift', 'snow_sift', 'detail', .45]]) layer[k] = loop(name, bus, 1, wet);
       ready = true; setMaster(1.2); return;
@@ -428,7 +474,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     live.crevasse = 1 - smooth((Math.hypot(bridgeAt.x - ear.x, bridgeAt.z - ear.z) - bridgeR) / 14);
 
     sinceGust += dt;
-    if (inside) return (field ? meadow : works ? glassworks : choir)(dt, state, gust, across, fires);
+    if (inside) return (field ? meadow : works ? glassworks : tomb ? ossuary : choir)(dt, state, gust, across, fires);
     if (gust < .18) armed = true;
     if (gust > .28 && (armed || (gust > .5 && sinceGust > 4.5))) {
       armed = false; sinceGust = 0;
@@ -538,7 +584,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       layer.air?.set(dB(-38), 9000, 0, .5);
       layer.storm?.set(dB(mix(-44, -36, s) + 4 * g) * mix(.7, 1, hole.gain), mix(300, 900, g), hole.pan * .4, .6);
       layer.lap?.set(dB(mix(-46, -37, pier)), mix(2600, 8000, pier), wall * .35, .4);
-      layer.trickle?.set(dB(mix(-51, -41, edge * edge)), mix(2500, 9000, edge), wall * .5, .4);
+      layer.trickle?.set(dB(mix(-53, -43.5, edge * edge)), mix(2500, 9000, edge), wall * .5, .4);
       layer.flames?.set(dB(mix(-46, -39, edge) + 3 * g) * Math.sqrt(candles), mix(4000, 9000, edge), wall * .25, .3);
       layer.sift?.set(dB(mix(-46, -41, s)) * shaft.gain, Math.min(9000, shaft.cut), shaft.pan, .4);
       live.edge = edge; mixFires(fires);
@@ -593,9 +639,9 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     if ((tick -= dt) <= 0) {
       tick = .05;
       const edge = clamp(off / pit.r);        // the wheat stands behind the fire
-      layer.wind?.set(dB(mix(-42, -29, s) + 5 * g) * (s > .001 || g > .01 ? 1 : 0), mix(1800, 6500, clamp(s * .5 + g * .7)), -.12 * across);
-      layer.rush?.set(dB(mix(-52, -38, s) + 9 * g) * smooth((s + g) * 4) * mix(.75, 1.15, edge), mix(2400, 9000, clamp(s * .4 + g * .8)), .2 * across, .3);
-      layer.rattle?.set(dB(mix(-58, -46, s) + 12 * g) * smooth((s + g) * 4) * mix(.7, 1.2, edge), mix(4500, 12000, g), .3 * across, .2);
+      layer.wind?.set(dB(mix(-42, -29, s) + 5 * g) * (s > .001 || g > .01 ? 1 : 0), mix(1100, 3600, clamp(s * .5 + g * .7)), -.12 * across);
+      layer.rush?.set(dB(mix(-56, -44, s) + 9 * g) * smooth((s + g) * 4) * mix(.75, 1.15, edge), mix(1600, 4500, clamp(s * .4 + g * .8)), .2 * across, .3);
+      layer.rattle?.set(dB(mix(-52, -42, s) + 10 * g) * smooth((s + g) * 4) * mix(.7, 1.2, edge), mix(4500, 12000, g), .3 * across, .2);
       glide(layer.gusts.gain, .25 + .75 * g, .12);
       live.fire = 0;
       for (const arc of pit.arcs) {
@@ -605,7 +651,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         arc.until -= .05; arc.heat += (Math.min(1.5, arc.aim * (1 + .4 * g) + (arc.until > 0 ? .6 : 0)) - arc.heat) * .12;
         const on = burnt * Math.pow(arc.heat, .6) * at.gain, near = Math.exp(-Math.max(0, at.d - 1.6) / 6);
         live.fire = Math.max(live.fire, on);
-        arc.crackle?.set(on * dB(-29 + g), mix(4200, 17000, near), pan, .12);
+        arc.crackle?.set(on * dB(-31 + g), mix(2600, 17000, near), pan, .12);
         arc.roar?.set(on * dB(-30 + 5 * g), mix(260, 1100, clamp(near * .7 + g * .4)), pan * .7, .15);
       }
       live.edge = edge; mixFires(open);
@@ -639,11 +685,14 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
 
   // ---- the glassworks -------------------------------------------------------------------------------------------------
 
+  // A list of places as the game gives it, or this module's own. An empty list means there are none.
+  function listed(c) { return (list, r, own) => {
+    const l = (Array.isArray(list) ? list : []).map(s => ({ pos: point(s?.pos ?? s), r: +(s?.radius ?? s?.r) || r, onto: s?.onto })).filter(s => s.pos);
+    return l.length || Array.isArray(list) && !list.length ? l : own.map(([x, y, z, onto]) => ({ pos: { x: c.x + x, y: c.y + y, z: c.z + z }, r, onto }));
+  }; }
+
   function hall(o) {
-    const c = point(o.center) || { x: 0, y: 0, z: 0 }, spots = (list, r, own) => {
-      const l = (Array.isArray(list) ? list : []).map(s => ({ pos: point(s?.pos ?? s), r: +(s?.radius ?? s?.r) || r, onto: s?.onto })).filter(s => s.pos);
-      return l.length || Array.isArray(list) && !list.length ? l : own.map(([x, y, z, onto]) => ({ pos: { x: c.x + x, y: c.y + y, z: c.z + z }, r, onto }));      // an empty list means there are none
-    };
+    const c = point(o.center) || { x: 0, y: 0, z: 0 }, spots = listed(c);
     return {
       c, since: 0, kilns: spots(o.kilns, 1, [[0, 1.2, -9], [-9.5, 1.1, -7], [9.5, 1.1, -7]]).slice(0, 6),
       puddles: spots(o.puddles, 1.3, [[-2.5, 0, -2.5], [-5, 0, -1], [-1, 0, 4], [4, 0, 2.5], [3.5, 0, -4]]), shards: spots(o.shards, 1.5, [[6, 0, 8], [10, 0, 6], [-8, 0, 6], [-10, 0, 3]]), sand: spots(o.sand, .9, []),
@@ -682,8 +731,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       kilns.forEach((k, i) => {
         const heat = Math.pow(burning(state, i), .7), at = place(k.pos, 2.7, 60), near = Math.exp(-Math.max(0, at.d - 1.8) / 4), pan = clamp(((k.pos.x - ear.x) * right.x + (k.pos.z - ear.z) * right.z) / (at.d + 1), -.85, .85);
         live.fire = Math.max(live.fire, heat * at.gain);
-        k.roar?.set(heat * at.gain * dB(-28 + 2 * g), mix(260, 1100, near), pan * .8, .15);
-        k.mouth?.set(heat * at.gain * dB(-32 + 2 * g), mix(900, 9000, near), pan, .15);
+        k.roar?.set(heat * at.gain * dB(-28 - 3 * near + 2 * g), mix(260, 1100, near), pan * .8, .15);
+        k.mouth?.set(heat * at.gain * dB(-32 + 5 * near + 2 * g), mix(900, 9000, near), pan, .15);
       });
       mixFires(open);
     }
@@ -718,12 +767,74 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     return play(onto === 'glass' ? 'glass_drop' : onto === 'kiln' ? 'drop_sizzle' : 'beam_drip', { pos, level: mix(.5, 1.2, h), rate: mix(1.12, .9, h) });
   }
 
+  // Whether this step breaks something whole. Said of every step onto a heap: the first one does, later only one in four to nine.
+  function breaks() {
+    const now = performance.now(); pit.trod = now - (pit.trodAt ?? -1e9) < 1500 ? pit.trod + 1 : 0; pit.trodAt = now;
+    if (pit.trod && pit.trod < pit.next) return false;
+    pit.trod = 1; pit.next = 4 + Math.floor(Math.random() * 6); return true;
+  }
+
   // The floor under pos, when the game does not name it.
   function paving(surface, pos) {
     if (FLOOR[surface]) return surface;
     if (surface === 'water') return 'puddle'; if (surface === 'glass') return 'shards';
     const p = pos || ear, on = l => l.some(s => Math.hypot(p.x - s.pos.x, p.z - s.pos.z) < s.r);
     return on(pit.shards) ? 'shards' : on(pit.puddles) ? 'puddle' : on(pit.sand) ? 'sand' : 'brick';
+  }
+
+  // ---- the reliquary ossuary -----------------------------------------------------------------------------------------
+
+  function vault(o) {
+    const c = point(o.center) || { x: 0, y: 0, z: 0 }, radius = +o.radius || 11, spots = listed(c), ring = (n, r, y, off) => Array.from({ length: n }, (_, i) => { const a = (i + off) / n * Math.PI * 2; return [Math.sin(a) * r, y + (i * 7 % 3 - 1) * .4, Math.cos(a) * r]; });
+    const lamps = spots(o.lamps, 1, ring(16, radius + .3, 1.6, .5));
+    return {
+      c, radius, lamps, jars: spots(o.jars, 1, []), stacks: spots(o.stacks, 1, ring(10, radius + .8, 1.4, .2)), roots: spots(o.roots, 1, ring(6, radius * .72, 4, .35)),
+      dust: spots(o.dust, 1.6, [[-6.5, 0, 5], [6, 0, -6], [8, 0, 3]]), bones: spots(o.bones, 1.2, [[-8, 0, -4.5], [5.5, 0, 7.5], [-4, 0, 8.5]]), glass: spots(o.glass, 1.7, [[0, 0, 0]]),
+      wait: { earth: rnd(12, 40), grit: 2, shift: rnd(3, 9), creak: rnd(15, 45), tick: .3, breath: 1, glass: 2, moth: rnd(5, 14) }, moth: null, stay: 0,
+    };
+  }
+
+  function ossuary(dt, state, gust, across, fires) {
+    const burns = i => clamp((Array.isArray(state.lamps) ? state.lamps[i] : state.lamps) ?? 1), lit = pit.lamps.filter((l, i) => burns(i) > .05), light = pit.lamps.length ? pit.lamps.reduce((a, l, i) => a + burns(i), 0) / pit.lamps.length : 0;
+    const open = fires.filter(f => !f.pos || !pit.lamps.some(l => Math.hypot(l.pos.x - f.pos.x, l.pos.y - f.pos.y, l.pos.z - f.pos.z) < .8));
+    if ((tick -= dt) <= 0) {
+      tick = .05;
+      const near = many(lit, 1.2, 9), sift = many(pit.roots, 2.5, 18);
+      layer.air?.set(dB(-46), 2500, 0, .5);
+      layer.flames?.set(dB(-49) * Math.sqrt(light), 5000, 0, .4);
+      let side = 0, sum = 1e-9; for (const l of lit) { const a = place(l.pos, 1.2, 9), g = a.gain * a.gain; sum += g; side += g * ((l.pos.x - ear.x) * right.x + (l.pos.z - ear.z) * right.z) / (a.d + .5); }     // a lamp at his shoulder is on that side
+      layer.near?.set(dB(-42) * near.gain, mix(900, 6000, near.near), side / sum * .85, .15);
+      layer.sift?.set(dB(-52) * sift.gain, mix(2500, 8000, sift.near), sift.pan, .3);
+      live.fire = near.gain; mixFires(open);
+    }
+    burn(dt, open, 0);
+
+    if (!auto) return;
+    const w = pit.wait, again = (least, mean) => least - Math.log(1 - Math.random()) * mean, from = l => l[Math.floor(Math.random() * l.length)], at = (l, spread = .3) => { const p = from(l).pos; return { x: p.x + rnd(-spread, spread), y: p.y, z: p.z + rnd(-spread, spread) }; };
+    const due = (k, least, mean) => !owned[k] && (w[k] -= dt) <= 0 && ((w[k] = again(least, mean)), true);
+    // Half of the small things happen among the few that are closest: only those can be told apart.
+    const close = l => { if (Math.random() < .5) return l; const s = [...l].sort((a, b) => Math.hypot(a.pos.x - ear.x, a.pos.z - ear.z) - Math.hypot(b.pos.x - ear.x, b.pos.z - ear.z)); return s.slice(0, 4); };
+    if (lit.length) {
+      if (due('tick', .08, .8)) play('lamp_tick', { pos: at(close(lit)), level: rnd(.35, 1) });
+      if (due('breath', .8, 3.5)) play('lamp_breath', { pos: at(close(lit)), level: rnd(.4, 1) });
+      const jars = pit.jars.length ? pit.jars : lit;
+      if (due('glass', 1.2, 5)) play('glass_tick', { pos: at(close(jars)), level: rnd(.4, 1) });
+      if (due('moth', 1.5, 6)) {                         // one moth. It stays with its jar for a while, rests, then tries another
+        if (!pit.moth || --pit.stay <= 0) { pit.moth = from(close(jars)).pos; pit.stay = 2 + Math.floor(Math.random() * 5); w.moth += rnd(8, 25); }
+        play('moth_jar', { pos: pit.moth, level: rnd(.5, 1) });
+      }
+    }
+    if (pit.roots.length && due('grit', 1.5, 6)) { const p = at(pit.roots, .5); play('grit_fall', { pos: { ...p, y: pit.c.y + .1 }, level: rnd(.35, 1) }); }
+    if (pit.stacks.length && due('shift', 4, 11)) play('bone_shift', { pos: at(close(pit.stacks), .6), level: rnd(.4, 1) });
+    if (pit.roots.length && due('creak', 25, 45)) play('root_creak', { pos: at(pit.roots), level: rnd(.5, 1) });
+    if (due('earth', 28, 45)) play('earth_settle', { pos: { x: pit.c.x + rnd(-6, 6), y: pit.c.y + 5, z: pit.c.z + rnd(-6, 6) }, level: rnd(.6, 1) });
+  }
+
+  function tiles(surface, pos) {
+    if (TILES[surface]) return surface;
+    if (surface === 'shards') return 'glass'; if (surface === 'bones') return 'bone';
+    const p = pos || ear, on = l => l.some(s => Math.hypot(p.x - s.pos.x, p.z - s.pos.z) < s.r);
+    return on(pit.glass) ? 'glass' : on(pit.bones) ? 'bone' : on(pit.dust) ? 'dust' : 'tile';
   }
 
   // ---- what the game can call --------------------------------------------------------------------------------------
@@ -739,9 +850,19 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       }
       if (works) {
         const p = point(pos), fast = run ?? weight > 1.1, on = paving(surface, p), level = clamp(weight, 0, 1.5);
-        if (on === 'shards' && Math.random() < .4) play('shard_scatter', { pos: p, delay: rnd(.06, .16), level: level * rnd(.2, .45) });   // what his boot kicks away
-        else if (Math.random() < .2) play('drag_wet', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });                                  // the hem of his soaked coat
+        if (on === 'shards') {     // The first step onto a heap breaks glass, after that only one now and then: the rest is crushed, ground and pushed aside.
+          const fresh = breaks();
+          if (fresh && Math.random() < .5) play('shard_scatter', { pos: p, delay: rnd(.06, .16), level: level * rnd(.2, .4) });          // what his boot kicks away
+          return play(fresh ? 'step_shards' : 'step_grind', { pos: p, level, rate: fast ? 1.05 : .97, pan: .05 * foot });
+        }
+        if (Math.random() < .2) play('drag_wet', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });                                  // the hem of his soaked coat
         return play(FLOOR[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
+      }
+      if (tomb) {
+        const p = point(pos), fast = run ?? weight > 1.1, on = tiles(surface, p), level = clamp(weight, 0, 1.5), fresh = (on === 'bone' || on === 'glass') && breaks();
+        if (fresh && Math.random() < .5) play(on === 'bone' ? 'bone_scatter' : 'glass_scatter', { pos: p, delay: rnd(.06, .16), level: level * rnd(.2, .4) });
+        else if (Math.random() < .2) play('drag_dry', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });
+        return play(fresh ? (on === 'bone' ? 'step_bone_snap' : 'step_glass_crack') : TILES[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
       }
       if (surface === 'water') {
         const fast = run ?? weight > 1.1;
@@ -764,15 +885,28 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         if (on === 'shards') play('shard_scatter', { pos: p, level: level * (kind === 'drag' ? .3 : .9), delay: kind === 'rise' ? .3 : .05 });
         return play(TOPPLE[kind], { pos: p, level });
       }
+      if (tomb) {
+        if (!TUMULT[kind]) return null;
+        const p = point(pos), on = tiles(surface, p), level = clamp(weight, 0, 1.5), late = kind === 'rise' ? .4 : .01;
+        if (kind !== 'drag') {
+          if (on === 'dust') play('step_dust', { pos: p, level: level * 1.2, delay: late, rate: .85 });
+          if (on === 'bone' || on === 'glass') {
+            play(on === 'bone' ? 'step_bone_snap' : 'step_glass_crack', { pos: p, level: level * (kind === 'fall' ? 1.2 : .8), delay: late, rate: .88 });
+            play(on === 'bone' ? 'bone_scatter' : 'glass_scatter', { pos: p, level: level * .9, delay: late + .05 });
+          }
+        }
+        return play(TUMULT[kind], { pos: p, level });
+      }
       return SPLASH[kind] ? play(SPLASH[kind], { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null;
     },
     detail(kind, pos) {
       if (field) { if (!LOOSE[kind]) return null; owned[kind] = true; return play(LOOSE[kind], { pos: point(pos) }); }
       if (works) { if (!RUIN[kind]) return null; owned[kind] = true; return play(RUIN[kind], { pos: point(pos) }); }
+      if (tomb) { if (!TOMB[kind]) return null; owned[kind] = true; return play(TOMB[kind], { pos: point(pos) }); }
       if (!DETAIL[kind]) return null; owned[kind] = true; return play(DETAIL[kind], { pos: point(pos) });
     },
-    shatter(kind, { pos, weight = 1 } = {}) { return works && GLASS[kind] ? play(GLASS[kind], { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null; },
-    drip(pos, how) { if (field) return null; if (works) { owned[{ glass: 'glass', kiln: 'sizzle' }[how?.onto] || 'drip'] = true; return fallen(point(pos), how); } owned.drip = true; if (inside) return drop(point(pos), how); return play('drip', { pos: point(pos) }); },
+    shatter(kind, { pos, weight = 1 } = {}) { const name = (works ? GLASS : tomb ? RELIC : {})[kind]; return name ? play(name, { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null; },
+    drip(pos, how) { if (field || tomb) return null; if (works) { owned[{ glass: 'glass', kiln: 'sizzle' }[how?.onto] || 'drip'] = true; return fallen(point(pos), how); } owned.drip = true; if (inside) return drop(point(pos), how); return play('drip', { pos: point(pos) }); },
     snowslide(pos) { owned.snowslide = true; return play('snowslide', { pos: point(pos) }); },
     crack(pos) { owned.crack = true; return play('crack', { pos: point(pos) }); },
     crow(pos, { wings = false } = {}) { owned.crow = true; if (field) { play('far_crow', { pos: point(pos) }); if (wings) play('wings', { pos: point(pos) }); return; } crowAt(point(pos), wings); },
