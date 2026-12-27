@@ -154,7 +154,14 @@ After anything has moved: `node tools/vista/gpu/bake.mjs court`.
 
 **What to look at:** `gpu.html?place=glassworks&view=` `picture middle entry far left right flasks near mouth mouth_left glass glass_near heap rack puddle moon dome roof wall`.
 
-**Done:** kilns, rain, wet floor, glass, shards, steam, clock, sound calls, the fight's place. **Next:** see the end of this list in the report of the change: baking, speed, pictures.
+Pictures: `tools/vista/gpu/shots/glassworks-*.jpg`.
+
+**Watch out.** The floor keeps its true shape at every distance: where water stands hangs on millimetres of height, so `place-glassworks.js` gives those shapes a name for which lod.js finds no shorter list. Only standing water (roughness under .30) sends rays; wet brick gets its streaks and its sheen from `glassworks-wax.wgsl`. If a kiln moves in the model, `MOUTH` in `glassworks-kilns.wgsl` must move with it. After a change of shapes: `node tools/vista/gpu/bake.mjs glassworks`.
+
+**What it costs.** 2560 x 1440, High, RTX 4070, the Door waiting / open / sweeping his beam: 10.1 / 9.7 / 10.1 ms on the card (light 2.1 to 2.3, G-buffer 1.5, mirrors .7, glass .5), the fast fifth of 80 pictures, while other programs used the card. The Bottled Hand's ossuary, measured the same way in the same hour: 8.8 to 10.2.
+
+**Done:** three kilns, rain, drips, rings, wet floor, glass, shards, steam, lightning, clock, sound calls, baking, the fight's place, things that can break.
+**Next:** frame rate on a free card; the fight breaking glass and racks (`world.own.item`); splinters that fly when a vessel breaks; more racks that differ, sharper coals and taller domes in the light (artist).
 
 ## Baking
 
