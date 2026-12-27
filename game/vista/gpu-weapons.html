@@ -4,8 +4,10 @@
 <!-- The page to try the weapons on: gpu-fight.html (the same rules, enemies, light and controls) with js/weapons-page.js on top, which lays the weapons on the ground, sets up two figures to strike and puts js/weapons.js into the hero's hands.
      The import map is the one of gpu-fight.html: if that changes, change this one too -->
 <script type="importmap">{"imports":{"three":"./gpu/three.js","three/webgpu":"./gpu/lib/three.webgpu.js","three/tsl":"./gpu/lib/three.tsl.js","./js/pipeline.js":"./gpu/pipeline.js","./js/material.js":"./gpu/material.js","./js/shadows.js":"./gpu/shadows.js",
-"./js/place-shrine.js":"./js/fight-cast.js","./js/hero.js":"./js/fight-cast.js","./js/fight-fx.js":"./gpu/fight-fx.js","./js/bellwraith.js":"./gpu/foes/bellwraith.js","./js/scythecrow-gl.js":"./gpu/foes/scythecrow-gl.js"},
-"scopes":{"./js/fight-cast.js":{"./js/place-shrine.js":"./js/place-shrine.js","./js/hero.js":"./js/hero.js"},"./gpu/fight-fx.js":{"./js/fight-fx.js":"./js/fight-fx.js"},"./js/fight-fx.js":{"./js/pipeline.js":"./gpu/fight-shim.js"},"./gpu/foes/bellwraith.js":{"./js/bellwraith.js":"./js/bellwraith.js"}}}</script>
+"./js/place-shrine.js":"./js/fight-cast.js","./js/hero.js":"./js/fight-cast.js","./js/fight-fx.js":"./gpu/fight-fx.js","./js/bellwraith.js":"./gpu/foes/bellwraith.js","./js/scythecrow-gl.js":"./gpu/foes/scythecrow-gl.js",
+"./js/lastdoor.js":"./gpu/foes/lastdoor.js","./js/lastdoor-light.js":"./gpu/foes/lastdoor-light.js","./js/bottledhand-gl.js":"./gpu/foes/bottledhand-gl.js","./js/lady-gl.js":"./gpu/foes/lady-gl.js",
+"./js/fight-choir.js":"./js/place-choir.js"},
+"scopes":{"./js/fight-cast.js":{"./js/place-shrine.js":"./js/place-shrine.js","./js/hero.js":"./js/hero.js"},"./gpu/fight-fx.js":{"./js/fight-fx.js":"./js/fight-fx.js"},"./js/fight-fx.js":{"./js/pipeline.js":"./gpu/fight-shim.js"},"./gpu/foes/bellwraith.js":{"./js/bellwraith.js":"./js/bellwraith.js"},"./gpu/foes/lastdoor.js":{"./js/lastdoor.js":"./js/lastdoor.js"},"./gpu/foes/lastdoor-light.js":{"./js/lastdoor-light.js":"./js/lastdoor-light.js"}}}</script>
 <script>{const q=new URLSearchParams(location.search);if(q.get('place')!=='shrine'){q.set('place','shrine');history.replaceState(null,'','?'+q)}}</script>
 <style>
 html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#cdbf9f;font:14px/1.5 Georgia,"Times New Roman",serif}

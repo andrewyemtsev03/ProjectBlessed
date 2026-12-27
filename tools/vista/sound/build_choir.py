@@ -183,9 +183,9 @@ def drag_water():
 
 LOOPS = [room_air, room_storm, water_lap, water_trickle, candle_bed, snow_sift]
 SHOTS = [window_gust, drip_water, drip_stone, candle_gutter, wax_tick, candle_drown, snow_clump, stone_settle, stone_grit, step_water, step_water_run, roll_water, slide_water, fall_water, rise_water, drag_water]
-NAMES = [f.__name__ for f in LOOPS+SHOTS]+['room_ir']
+NAMES = [f.__name__ for f in LOOPS+SHOTS]+['room_ir']; IR = 'room_ir'      # build_field.py puts its own names, folder and echo here
 def make(g):
-    if g == 'room_ir': sf.write(f'{OUT}/room_ir.wav', .5*(y := room_ir())/abs(y).max(), SR, subtype='PCM_16'); F = abs(np.fft.rfft(y, axis=0))**2; b = slice(*(int(f*len(y)/SR) for f in (250, 4000))); return [dict(file='room_ir.wav', group='room_ir', ir=round(float(abs(y).max()/.5/np.sqrt(F[b].mean(0).sum())), 6))]    # `ir`: with it both sides together have unit gain where these sounds live
+    if g == IR: sf.write(f'{OUT}/{IR}.wav', .5*(y := room_ir())/abs(y).max(), SR, subtype='PCM_16'); F = abs(np.fft.rfft(y, axis=0))**2; b = slice(*(int(f*len(y)/SR) for f in (250, 4000))); return [dict(file=f'{IR}.wav', group=IR, ir=round(float(abs(y).max()/.5/np.sqrt(F[b].mean(0).sum())), 6))]    # `ir`: with it both sides together have unit gain where these sounds live
     i = NAMES.index(g); fn = (LOOPS+SHOTS)[i]; loop = i < len(LOOPS); info = []; xs = [np.asarray(x) if loop else tidy(np.asarray(x)) for x in fn()]
     xs = [x*lin(-24-loud(x, loop)) for x in xs]; room = 0 if loop else 1.5; G = min([-2.2+room-db(abs(x).max()) for x in xs]+[4 if loop else 8])
     for j, x in enumerate(xs):
@@ -197,10 +197,11 @@ def make(g):
         d = dict(file=f'{stem}.mp3', group=g, lufs=round(loud(x, loop), 1)); info.append(d)
         if loop: d['loop'] = [PAD, PAD+T]
     return info
-if __name__ == '__main__':
+def main():
     os.makedirs(OUT, exist_ok=True); J = f'{OUT}/sounds.json'; todo = sys.argv[3:] or NAMES; old = json.load(open(J)) if os.path.exists(J) else []
     for g in todo:
         for f in glob.glob(f'{OUT}/{g}_*'):
             if os.path.basename(f)[len(g)+1:].split('.')[0].replace('loop', '0').isdigit(): os.remove(f)
     with cf.ProcessPoolExecutor(2) as ex: new = [d for l in ex.map(make, todo) for d in l]
     r = sorted([d for d in old if d['group'] not in todo]+new, key=lambda d: (NAMES.index(d['group']), d['file'])); open(J, 'w', newline='\n').write('[\n'+',\n'.join(' '+json.dumps(d) for d in r)+'\n]\n'); print(len(r), 'files')
+if __name__ == '__main__': main()
