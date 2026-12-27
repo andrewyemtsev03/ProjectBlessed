@@ -26,7 +26,7 @@ fn bounce(P:vec3f,N:vec3f,V:vec3f)->vec4f{let w=P+(N*.35+V*.15)*F.uGridC;let g=(
  return vec4f(c.rgb/W,sat(c.a*50.));}
 // all lamps on a spot, one shadow tap each: no gloss, for bounces
 fn lit(P:vec3f,N:vec3f)->vec3f{var e=vec3f(0.);for(var i=0;i<i32(F.uLN);i++){let D=L[i].p.xyz+L[i].m.xyz-P;let d2=dot(D,D);let r=L[i].c.w;if(d2>r*r){continue;}let nl=dot(N,D)/sqrt(d2);if(nl<=0.){continue;}let R=L[i].p.w;let E=L[i].c.rgb*atten(d2+R*R*4.,r)*nl;if(luma(E)<4e-4){continue;}e+=E*shTap(i,P+N*.05,.06);}
- let nl=dot(N,F.uMoonDir);if(nl>0.){e+=F.uMoonCol*nl*cloud(P)*moonTap(P+N*.05);}return e/PI;}
+ let nl=dot(N,F.uMoonDir);if(nl>0.){let s=cloud(P);if(s>0.){e+=F.uMoonCol*nl*s*moonHue(P)*moonTap(P+N*.05);}}return (e+waxOn(P,N))/PI;}
 struct Spot{c:vec3f,n:vec3f,al:vec3f}
 fn spot(h:Hit,d:vec3f)->Spot{let T=tris[h.i];var n=normalize(cross(T.e.xyz,T.f.xyz));let c=unpack4x8unorm(bitcast<u32>(T.v.w));let sn=c.a*smoothstep(.35,.75,abs(n.y));if(dot(n,d)>0.){n=-n;}return Spot(vec3f(0.),n,mix(c.rgb*c.rgb,vec3f(.60,.625,.65),sn));}
 // the light a surface sends back to where the ray came from

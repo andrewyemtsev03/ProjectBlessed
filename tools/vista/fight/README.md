@@ -1,7 +1,7 @@
 # The fight in the Vista
 
 `cd game && npx --yes http-server . -p 8123 -c-1`, then http://127.0.0.1:8123/vista/fight.html
-Five enemies so far: `?enemy=bellwraith` (as without it), `?enemy=wheel`, the Broken Wheel, `?enemy=crow`, the Scythecrow, `?enemy=door`, the Last Door, and `?enemy=hand`, the Bottled Hand; the same choice stands on the page until he wakes, and again after a victory.
+Six enemies so far: `?enemy=bellwraith` (as without it), `?enemy=wheel`, the Broken Wheel, `?enemy=crow`, the Scythecrow, `?enemy=door`, the Last Door, `?enemy=hand`, the Bottled Hand, and `?enemy=lady`, Our Lady of the Fallen Window; the same choice stands on the page until he wakes, and again after a victory.
 WASD move, left click strike (hold to go on), space roll, R rise or fight again, P pause. `?speed=` how fast the hero runs in metres a second (4.6; his roll and lunge follow, their timing does not), `?foe=` how tall the Bellwraith is in metres (2.4), `?standins` plays it without hero.js and bellwraith.js, `?place=` picks the older place.
 When he is dead his bell stays on the ground. Strike it: it rings, hops and rolls, for as long as you like; it cannot leave the stone. Knocked over the edge he fights for his footing, goes over backwards (Greta's `teeter` and `fall`), and his bell strikes the rock twice on the way down; that bell is gone.
 
@@ -79,7 +79,7 @@ New for a renderer (plain numbers in `SIGNS`, `fight-show.js`, all drawn in `BLA
 
 ## Our Lady of the Fallen Window
 
-**Not reachable from the page.** Her line stands in `COMING` in `js/fight-foes.js`; only `window.__fight='lady'`, said before the page loads, lets her in, and the tools here say it by themselves for `enemy=lady`. To let her out, move the line up into `FOES` (and expect six names in the test `choice`; `lady-closed` goes).
+**On the page** since her crypt stands. `gpu-fight.html` puts `js/place-choir.js`, the lit Sunken Crypt Choir, in the place of `js/fight-choir.js` (its import map); `fight.html` cannot draw it and keeps the bare floor.
 
 Rules and times are the painted game's; the numbers live once, in `RULES` and `ARENA` of Greta's `js/lady.js`. 3,600 health in three phases, and no blow skips one. Turn 22 within 3.8 m; charge 24 at 17 m/s (1, 2, 3 in a row by phase); tears 15 and the pool 4 every .4 s; panes 12; glance 16; waltz 15 a beat; the glass of a phase's end 14 within 5 m; her look 5 every .25 s for 3.6 s (4.6 in the second phase), wherever no pillar stands between. A pillar falls after 6.2 s of her look on whoever hides behind it, never the last one. Charge or waltz into a pillar: 3.3 s, half as much harm again.
 

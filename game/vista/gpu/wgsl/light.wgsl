@@ -1,4 +1,4 @@
-//#use toll bodies
+//#use toll bodies wax-none
 // The light on everything seen: lamps with soft shadows, the moon, the light in the room, and mirrors. A wet or icy thing has two skins: the stone, rough and dark, and over it a clear film that
 // has a shape of its own and throws the flames back.
 @bind var tD:texture_depth_2d;
@@ -51,8 +51,9 @@ fn contact(Pv:vec3f,Lv:vec3f,len:f32,j:f32,bias:f32)->f32{if(NC==0){return 1.;}l
    {let cr=dot(D,rb)*rb-D;let ls=normalize(D+cr*sat(R/max(length(cr),1e-4)));let H=normalize(ls+V);let q=sat(a+R/(2.*dist));var nz=a/max(q,1e-4);nz*=nz;let ns=max(dot(N,ls),0.);spc+=E*ns*D_GGX(sat(dot(N,H)),max(a,.0025))*nz*V_Smith(nv,max(ns,.001),a)*F_Sch(f0,sat(dot(V,H)))*(1.-mb);}}
   if(fA>0.&&dot(Nf,l)>0.){let af=fr*fr;let mb=smoothstep(.30,.14,fr)*step(1e-3,L[i].b.z);if(mb>0.){coat+=body(i,P,rf,fr)*s*mb*Ff;}
    let cr=dot(D,rf)*rf-D;let ls=normalize(D+cr*sat(R/max(length(cr),1e-4)));let H=normalize(ls+V);let q=sat(af+R/(2.*dist));var nz=af/max(q,1e-4);nz*=nz;let ns=max(dot(Nf,ls),0.);coat+=E*ns*D_GGX(sat(dot(Nf,H)),max(af,.0025))*nz*V_Smith(nf,max(ns,.001),af)*(F0F+(1.-F0F)*pow(1.-sat(dot(V,H)),5.))*fA*(1.-mb);}}
+ {let w=waxes(px,P,N,V,nv,f0,a,Nf,nf,fA,fr,rf,clo);dif+=w.d;spc+=w.s;coat+=w.c;}
  {let nl=dot(N,F.uMoonDir);let wr=sat((nl+.22)/1.22);if(nl>0.||(sno>0.&&wr>0.)||fol>0.||ice>0.){var s=cloud(P);if(s>.01){s*=moonSh(P,select(normalize(N+F.uMoonDir*(.1-nl)),N,nl>.05),px);if(s>.003&&fol<=0.&&luma(F.uMoonCol)*max(nl,.2)>luma(dif)*.8){s*=contact(Pv,(F.uV*vec4f(F.uMoonDir,0.)).xyz,.34,j,.004-Pv.z*.0012);}}
-  if(s>.003){let E=F.uMoonCol*s*mix(.10,1.,smoothstep(-13.,-2.5,P.y));let n1=max(nl,0.);dif+=E*n1/PI;if(ice>0.){spc+=E*ice*vec3f(.66,.84,.95)*.10*pow(sat(.35-nl),4.);}if(fol>0.){dif+=E*fol*.5*sat(-nl*.6+.4)/PI;}let H=normalize(F.uMoonDir+V);
+  if(s>.003){let E=F.uMoonCol*moonHue(P)*s*mix(.10,1.,smoothstep(-13.,-2.5,P.y));let n1=max(nl,0.);dif+=E*n1/PI;if(ice>0.){spc+=E*ice*vec3f(.66,.84,.95)*.10*pow(sat(.35-nl),4.);}if(fol>0.){dif+=E*fol*.5*sat(-nl*.6+.4)/PI;}let H=normalize(F.uMoonDir+V);
    if(sno>0.){let fw=pow(sat(dot(-V,F.uMoonDir)*.5+.5),3.);dif+=E*sno*((wr-n1)*vec3f(.08,.14,.23)+wr*fw*vec3f(.16,.21,.26))/PI;spc+=E*glint(P,N,H,z)*F.uGlint*sno*n1;}
    let am=max(a,.05);spc+=E*n1*D_GGX(sat(dot(N,H)),am)*V_Smith(nv,n1,am)*F_Sch(f0,sat(dot(V,H)));if(fA>0.){let n2=max(dot(Nf,F.uMoonDir),0.);let af=max(fr*fr,.03);coat+=E*n2*D_GGX(sat(dot(Nf,H)),af)*V_Smith(nf,n2,af)*(.02+.98*pow(1.-sat(dot(V,H)),5.))*fA;}}}}
  // a toll rushing outwards: a hoop of bronze light low over the ground, the point of it that is nearest (toll.wgsl)
@@ -64,7 +65,7 @@ fn contact(Pv:vec3f,Lv:vec3f,len:f32,j:f32,bias:f32)->f32{if(NC==0){return 1.;}l
  // the light in the room, joined from half size with distance in mind
  var gi=vec4f(0.);var S=vec4f(0.);var C=vec3f(0.);var w=0.;{let q=uv*F.uHalf-.5;let b=vec2i(floor(q));let f=fract(q);let mx=vec2i(F.uHalf)-1;for(var k=0;k<4;k++){let o=vec2i(k&1,k>>1);let t=clamp(b+o,vec2i(0),mx);var g=select(1.-f.x,f.x,o.x==1)*select(1.-f.y,f.y,o.y==1)+.01;g*=exp(-abs(textureLoad(hz,t,0).r-z)/(z*.008+.005));gi+=textureLoad(tAO,t,0)*g;S+=textureLoad(tS,t,0)*g;C+=textureLoad(tC,t,0).rgb*g;w+=g;}}
  w=max(w,1e-6);gi/=w;S/=w;C/=w;let ao=min(gi.a,1.)*mix(1.,a2.z,.8);let mao=max(vec3f(ao),((ao*(2.0404*al-.3324)+(-4.7951*al+.6417))*ao+(2.7552*al+.6903))*ao);let deep=mix(F.uDeep.z,1.,smoothstep(F.uDeep.y,F.uDeep.x,P.y));
- let room=(toward(S,N)*C*F.uBounce+F.uSkyA*F.uAmbK*sat(.5+N.y*.5))*deep;dif+=room*mao+gi.rgb*mix(1.,a2.z,.5);
+ let room=(toward(S,N)*C*F.uBounce+F.uSkyA*F.uAmbK*sat(.5+N.y*.5)+aglow(P,N))*deep;dif+=room*mao+gi.rgb*mix(1.,a2.z,.5);
  let eb=envBRDF(ro,nv);let so=sat(pow(nv+ao,exp2(-16.*ro-1.))-1.+ao);let mi=textureLoad(tRef,px,0);let film=a4.w>.04;let rough=toward(S,normalize(mix(rb,N,a)))*C*F.uBounce*deep;
  var refl=mix(rough,mi.rgb*F.uMirror,select(mi.a,0.,film))*(f0*eb.x+eb.y)*so;
  if(ice>0.){// what stands behind the ice, bent and tinted; seen in the last frame

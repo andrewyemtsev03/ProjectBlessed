@@ -6,11 +6,8 @@ export const FOES={
  wheel:{name:'The Broken Wheel',title:'The Broken Wheel',file:'./fight-wheel.js'},
  crow:{name:'The Scythecrow',title:'The Scythecrow',file:'./fight-crow.js'},
  door:{name:'The Last Door',title:'The Last Door',file:'./fight-door.js'},
- hand:{name:'The Bottled Hand',title:'The Bottled Hand',file:'./fight-hand.js'}};
-// Made, but not to be reached from the page: no parameter and no link leads here. The test tools say window.__fight='lady' before the page loads (tools/vista/fight/lib.mjs). To let her out, move her line up into FOES.
-// place: a bare floor in place of the Sunken Crypt Choir. When that stands as a place, only this file name changes: she takes every measure from its `anchors` (fight-lady.js: measure)
-const COMING={
+ hand:{name:'The Bottled Hand',title:'The Bottled Hand',file:'./fight-hand.js'},
+ // she is fought in the Sunken Crypt Choir. gpu-fight.html puts place-choir.js in the place of fight-choir.js (its import map); the old renderer cannot draw the crypt and keeps the bare floor
  lady:{name:'Our Lady of the Fallen Window',title:'Our Lady of the Fallen Window',file:'./fight-lady.js',place:'./fight-choir.js',marks:[1/3,2/3]}};
-if(Object.hasOwn(COMING,window.__fight||''))FOES[window.__fight]=COMING[window.__fight];
 const q=new URLSearchParams(location.search).get('enemy');
 export const chosen=q&&Object.hasOwn(FOES,q)?q:'bellwraith';

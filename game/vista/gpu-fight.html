@@ -2,10 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Blessed: The Vista, the fight on WebGPU</title>
 <link rel="icon" href="data:,">
 <!-- The fight is the one of fight.html: the same rules, enemies, sounds and controls (js/fight*.js). Only what draws is another: wherever those files ask for the renderer they get the one in gpu/.
-     js/fight-fx.js is taken by gpu/fight-fx.js, which itself takes the original and draws what that one works out -->
+     js/fight-fx.js is taken by gpu/fight-fx.js, which itself takes the original and draws what that one works out.
+     The Lady's bare floor (js/fight-choir.js) is the sunken crypt itself here -->
 <script type="importmap">{"imports":{"three":"./gpu/three.js","three/webgpu":"./gpu/lib/three.webgpu.js","three/tsl":"./gpu/lib/three.tsl.js","./js/pipeline.js":"./gpu/pipeline.js","./js/material.js":"./gpu/material.js","./js/shadows.js":"./gpu/shadows.js",
 "./js/place-shrine.js":"./js/fight-cast.js","./js/hero.js":"./js/fight-cast.js","./js/fight-fx.js":"./gpu/fight-fx.js","./js/bellwraith.js":"./gpu/foes/bellwraith.js","./js/scythecrow-gl.js":"./gpu/foes/scythecrow-gl.js",
-"./js/lastdoor.js":"./gpu/foes/lastdoor.js","./js/lastdoor-light.js":"./gpu/foes/lastdoor-light.js","./js/bottledhand-gl.js":"./gpu/foes/bottledhand-gl.js","./js/lady-gl.js":"./gpu/foes/lady-gl.js"},
+"./js/lastdoor.js":"./gpu/foes/lastdoor.js","./js/lastdoor-light.js":"./gpu/foes/lastdoor-light.js","./js/bottledhand-gl.js":"./gpu/foes/bottledhand-gl.js","./js/lady-gl.js":"./gpu/foes/lady-gl.js",
+"./js/fight-choir.js":"./js/place-choir.js"},
 "scopes":{"./js/fight-cast.js":{"./js/place-shrine.js":"./js/place-shrine.js","./js/hero.js":"./js/hero.js"},"./gpu/fight-fx.js":{"./js/fight-fx.js":"./js/fight-fx.js"},"./js/fight-fx.js":{"./js/pipeline.js":"./gpu/fight-shim.js"},"./gpu/foes/bellwraith.js":{"./js/bellwraith.js":"./js/bellwraith.js"},"./gpu/foes/lastdoor.js":{"./js/lastdoor.js":"./js/lastdoor.js"},"./gpu/foes/lastdoor-light.js":{"./js/lastdoor-light.js":"./js/lastdoor-light.js"}}}</script>
 <script>{const q=new URLSearchParams(location.search);if(q.get('place')!=='shrine'){q.set('place','shrine');history.replaceState(null,'','?'+q)}}</script>
 <style>
@@ -26,7 +28,7 @@ html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#cdbf9f;
 <nav id="foes"></nav>
 <div id="load"><h1></h1><i><span id="bar"></span></i><p>Lighting the fire</p></div>
 <!-- whom to fight: ?enemy= in the address, or one of these, as long as he has not woken and again when it is over -->
-<script type="module">import {FOES,chosen} from './js/fight-foes.js';document.querySelector('#load h1').textContent=FOES[chosen].title;const n=document.querySelector('#foes');for(const k in FOES){const a=document.createElement('a'),q=new URLSearchParams(location.search);q.set('enemy',k);a.href='?'+q;a.textContent=FOES[k].name;if(k===chosen)a.className='now';n.append(a)}
+<script type="module">import {FOES,chosen} from './js/fight-foes.js';document.querySelector('#load h1').textContent=FOES[chosen].title;/* gpu/main.js asks which place it is */globalThis.VISTA_PLACE=/choir/.test(FOES[chosen].place||'')?'choir':'shrine';const n=document.querySelector('#foes');for(const k in FOES){const a=document.createElement('a'),q=new URLSearchParams(location.search);q.set('enemy',k);a.href='?'+q;a.textContent=FOES[k].name;if(k===chosen)a.className='now';n.append(a)}
 const look=()=>{const F=window.FIGHT;n.classList.toggle('off',!!F?.ready&&!(F.f.state==='sleep'||F.over>2.5))};setInterval(look,250);n.addEventListener('pointerdown',e=>e.stopPropagation())</script>
 <script type="module" src="./gpu/main.js"></script>
 <script type="module" src="./js/fight.js"></script>
