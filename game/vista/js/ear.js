@@ -20,7 +20,7 @@ export class Ear{
   const q=P.parts||{},h=q.hung;if(h){const v=(i)=>{const k=i*3;return Math.hypot(h.x[k]-h.o[k],h.x[k+1]-h.o[k+1],h.x[k+2]-h.o[k+2])*120};
    st.chains=h.chains.map((c,i)=>{const m=c.s+(c.n>>1),k=m*3;return{pos:[h.x[k],h.x[k+1],h.x[k+2]],swing:this.str('c'+i,cl(Math.max(v(m),v(c.s+(c.n>>2)))/1.7),dt)}});
    st.ribbons=h.rib.map((c,i)=>{const m=c.s+c.m,k=m*3;return{pos:[h.x[k],h.x[k+1],h.x[k+2]],flutter:this.str('r'+i,cl(v(m)/3.4),dt)}});}
-  if(q.swings)st.lanterns=q.swings.map((s,i)=>({pos:s.g.position,swing:this.str('l'+i,cl(Math.hypot(s.v[0],s.v[1])/.9),dt)}));this.st=st;this.s.update(dt,st);
+  if(q.swings)st.lanterns=q.swings.map((s,i)=>({pos:s.g.position,swing:this.str('l'+i,cl(Math.hypot(s.v[0],s.v[1])/.9),dt)}));if(w.own?.burning)st.lamps=w.own.burning;for(const c of w.weather.calls?.splice(0)||[])this.tell(...c);this.st=st;this.s.update(dt,st);
   // drops land and loads of snow let go when the picture shows it
   for(const d of w.weather.drops||[]){const a=(t/d.T+d.ph)%1*d.T;if(a>=d.fall&&a-dt<d.fall)this.tell('drip',d.pos);}
   for(const s of P.slides||[]){const a=(t+(s.at??0))%(s.every??11);if(a>=.45&&a-dt<.45)this.tell('snowslide',s.a.map((v,i)=>(v+s.b[i])/2));}
