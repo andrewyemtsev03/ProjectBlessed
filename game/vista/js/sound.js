@@ -43,6 +43,14 @@
 //   In the field state.wind bends the wheat, stirs the fire and moves everything that is loose. The ring needs no state.fires: a fire listed there
 //   that stands in the ring is taken as light only, others (his torch) sound as ever. state.ring (0..1, default 1) says how strongly the ring burns.
 //   footstep() takes 'earth' | 'stubble' | 'straw' | 'ash'; anything else becomes the ground that lies there: ash by the fire, else earth or stubble.
+//   room, for 'glassworks' (the abandoned glassblowers' hall), all optional. A spot is a position or {pos, radius}; every list may be left out:
+//     kilns            the three glowing mouths. Default [0,1.2,-9], [-9.5,1.1,-7], [9.5,1.1,-7]
+//     puddles, shards, sand    what lies on the floor and how far it reaches (radius, default 1.3, 1.5 and .9): heard under rain and under his feet
+//     glass, timber    where rain lands on carboys and bottle racks, on fallen beams          pipes   racks of blowpipes that shift in a gust
+//     drips            [pos, or {pos, onto: 'brick' | 'glass' | 'kiln'}]   where broken beams drip          slates   loose ones on what is left of the roof
+//   There state.rain (0..1, default 1) is the rain through the roof and state.kilns (0..1, or one number for each kiln, default 1) how hard they still burn.
+//   A fire listed in state.fires within 2.2 m of a kiln mouth is taken as light only. footstep() takes 'brick' | 'puddle' | 'shards' | 'sand';
+//   anything else becomes the floor that lies there.
 //
 // Methods:
 //   start()            call inside a click or key handler. Returns a promise that resolves when everything is loaded. Safe to repeat.
@@ -55,6 +63,8 @@
 //   detail(kind, pos)              'gutter' 'wax' 'drown' (a flame goes under) 'clump' (snow into water) 'grit' 'settle'; as with drip(), the first
 //                                  call takes that kind over from the module. 'drown' only ever happens when the game says so
 //                                  in the field: 'creak' 'rope' (post) 'wheel' (cart) 'skitter' (loose straw) 'shutter' 'crow' 'flare' 'spit' (the fire ring)
+//                                  in the glassworks: 'shard' 'bottle' 'slate' 'pipes' 'tick' 'settle' (a kiln) 'sizzle' 'puff' (steam) 'thunder'
+//   shatter(kind, {pos, weight})   glass that breaks, only in the glassworks and only when the game says so: 'flask' 'bottle' 'carboy' 'rack' 'scatter'
 //   setVolume(v)  mute(bool)  dispose()
 //   debug()            levels in dB per bus, live values, how often each group has played. For the test page.
 //   ready, context     whether all sounds are loaded; the AudioContext
@@ -130,6 +140,33 @@ const KIND = {
   fall_earth:    { bus: 'feet',   lufs: -21, ref: 5,   far: 50, rate: .05, vary: 1,   wet: .1 },
   rise_earth:    { bus: 'feet',   lufs: -30, ref: 4,   far: 40, rate: .05, vary: 1 },
   drag_straw:    { bus: 'feet',   lufs: -39, ref: 3,   far: 25, rate: .08, vary: 2 },
+  // the glassworks
+  roof_gust:     { bus: 'wind',   lufs: -30, rate: .07, vary: 1.5 },
+  far_thunder:   { bus: 'wind',   lufs: -34, rate: .06, vary: 2,   gap: 45 },
+  kiln_tick:     { bus: 'fire',   lufs: -38, ref: 2.5, far: 50, rate: .14, vary: 4,   wet: .3,  gap: .07 },
+  kiln_settle:   { bus: 'fire',   lufs: -33, ref: 3.5, far: 60, rate: .1,  vary: 2,   wet: .4,  gap: 5 },
+  drop_sizzle:   { bus: 'fire',   lufs: -38, ref: 3,   far: 45, rate: .14, vary: 3.5, wet: .25, gap: .12 },
+  steam_puff:    { bus: 'fire',   lufs: -38, ref: 3,   far: 45, rate: .1,  vary: 2.5, wet: .25, gap: 3 },
+  beam_drip:     { bus: 'detail', lufs: -37, ref: 2.5, far: 45, rate: .1,  vary: 3,   wet: .35, gap: .05 },
+  glass_drop:    { bus: 'detail', lufs: -40, ref: 2.5, far: 40, rate: .14, vary: 3.5, wet: .3,  gap: .2 },
+  shard_slide:   { bus: 'detail', lufs: -35, ref: 3,   far: 45, rate: .1,  vary: 3,   wet: .35, gap: 2 },
+  bottle_roll:   { bus: 'detail', lufs: -35, ref: 3,   far: 45, rate: .08, vary: 2,   wet: .35, gap: 6 },
+  slate_shift:   { bus: 'detail', lufs: -34, ref: 5,   far: 60, rate: .1,  vary: 2.5, wet: .35, gap: 3 },
+  pipe_shift:    { bus: 'detail', lufs: -36, ref: 3,   far: 45, rate: .1,  vary: 2.5, wet: .3,  gap: 2 },
+  step_brick:    { bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .16 },
+  step_puddle:   { bus: 'feet',   lufs: -27, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .16 },
+  step_shards:   { bus: 'feet',   lufs: -24, ref: 4,   far: 45, rate: .07, vary: 1.5, wet: .2 },
+  step_sand:     { bus: 'feet',   lufs: -29, ref: 4,   far: 35, rate: .06, vary: 1.5, wet: .1 },
+  roll_brick:    { bus: 'feet',   lufs: -25, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .2 },
+  slide_brick:   { bus: 'feet',   lufs: -26, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .2 },
+  fall_brick:    { bus: 'feet',   lufs: -21, ref: 5,   far: 50, rate: .05, vary: 1,   wet: .25 },
+  rise_brick:    { bus: 'feet',   lufs: -29, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .16 },
+  drag_wet:      { bus: 'feet',   lufs: -40, ref: 3,   far: 25, rate: .08, vary: 2,   wet: .1 },
+  glass_flask:   { bus: 'detail', lufs: -27, ref: 4,   far: 60, rate: .07, vary: 1.5, wet: .3 },
+  glass_bottle:  { bus: 'detail', lufs: -24, ref: 4,   far: 60, rate: .06, vary: 1.5, wet: .3 },
+  glass_carboy:  { bus: 'detail', lufs: -19, ref: 5,   far: 80, rate: .05, vary: 1,   wet: .35 },
+  glass_rack:    { bus: 'detail', lufs: -17, ref: 6,   far: 90, rate: .04, vary: .5,  wet: .35, gap: .3 },
+  shard_scatter: { bus: 'detail', lufs: -28, ref: 4,   far: 50, rate: .08, vary: 2,   wet: .3,  gap: .06 },
 };
 const SURFACE = { snow: 'step_snow', deepsnow: 'step_deepsnow', wetstone: 'step_wetstone', stone: 'step_stone', water: 'step_water' };
 const SPLASH = { roll: 'roll_water', slide: 'slide_water', fall: 'fall_water', rise: 'rise_water', drag: 'drag_water' };
@@ -137,10 +174,15 @@ const DETAIL = { gutter: 'candle_gutter', wax: 'wax_tick', drown: 'candle_drown'
 const SOIL = { earth: 'step_earth', stubble: 'step_stubble', straw: 'step_straw', ash: 'step_ash' };
 const TUMBLE = { roll: 'roll_earth', slide: 'slide_earth', fall: 'fall_earth', rise: 'rise_earth', drag: 'drag_straw' };
 const LOOSE = { creak: 'post_creak', rope: 'rope_tap', wheel: 'wheel_turn', skitter: 'straw_skitter', shutter: 'shutter_bang', crow: 'far_crow', flare: 'stubble_flare', spit: 'stubble_spit' };
+const FLOOR = { brick: 'step_brick', puddle: 'step_puddle', shards: 'step_shards', sand: 'step_sand' };
+const TOPPLE = { roll: 'roll_brick', slide: 'slide_brick', fall: 'fall_brick', rise: 'rise_brick', drag: 'drag_wet' };
+const RUIN = { shard: 'shard_slide', bottle: 'bottle_roll', slate: 'slate_shift', pipes: 'pipe_shift', tick: 'kiln_tick', settle: 'kiln_settle', sizzle: 'drop_sizzle', puff: 'steam_puff', thunder: 'far_thunder' };
+const GLASS = { flask: 'glass_flask', bottle: 'glass_bottle', carboy: 'glass_carboy', rack: 'glass_rack', scatter: 'shard_scatter' };
 // Places that are not the shrine: which folder, which of the shrine's sounds they also use, and how much of those goes into their reverb.
 const PLACES = {
   choir: { dir: 'choir/', keep: ['fire', 'fire_roar', 'fire_pop', 'step_stone', 'step_wetstone'], wet: { step_stone: .45, step_wetstone: .45, fire_pop: .45 }, fire: .25 },
   field: { dir: 'field/', keep: ['fire', 'fire_roar', 'fire_pop', 'wings'], wet: { fire_pop: 0, wings: .1 }, open: true },   // open: no walls, so the echo of a far sound is as faint as the sound
+  glassworks: { dir: 'glassworks/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .3 }, fire: .15 },
 };
 const MAX_VOICES = 30, FIRE_SLOTS = 4, SECTORS = 8;
 const LIFT = 4.5; // dB on everything: the one number to turn if the whole scene should be louder or quieter
@@ -154,7 +196,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   const inside = PLACES[where] || null;    // null: the shrine
   if (!inside && where !== 'shrine') console.warn('[sound] no such place:', where);
   const field = where === 'field';
-  const pit = inside && (field ? ground : chamber)(room || {});
+  const works = where === 'glassworks';
+  const pit = inside && (field ? ground : works ? hall : chamber)(room || {});
 
   let ctx = null, starting = null, ready = false, dead = false, muted = false;
   let master, limiter, busses, echo, taps;
@@ -298,6 +341,13 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       layer.gusts = gainNode(0, busses.wind);
       ready = true; setMaster(1.2); return;
     }
+    if (works) {
+      // Rain through an open roof has no place, rain on things has: `wet` is the hall around it.
+      for (const [k, name, bus, wet] of [['open', 'rain_open', 'wind', 0], ['brick', 'rain_brick', 'wind', .12], ['puddle', 'rain_puddle', 'wind', .2], ['glass', 'rain_glass', 'wind', .25], ['timber', 'rain_timber', 'wind', .2], ['hiss', 'rain_kiln', 'fire', .2]]) layer[k] = loop(name, bus, 1, wet);
+      pit.kilns.forEach((k, i) => { k.roar = loop('kiln_roar', 'fire', [1, .93, 1.06][i % 3] * rnd(.98, 1.02), .2); k.mouth = loop('kiln_mouth', 'fire', [1, 1.05, .94][i % 3] * rnd(.98, 1.02), .15); });
+      layer.gusts = gainNode(0, busses.wind);
+      ready = true; setMaster(1.2); return;
+    }
     if (inside) {
       for (const [k, name, bus, wet] of [['air', 'room_air', 'wind', 0], ['storm', 'room_storm', 'wind', .45], ['lap', 'water_lap', 'detail', .5], ['trickle', 'water_trickle', 'detail', .75], ['flames', 'candle_bed', 'fire', .4], ['sift', 'snow_sift', 'detail', .45]]) layer[k] = loop(name, bus, 1, wet);
       ready = true; setMaster(1.2); return;
@@ -378,7 +428,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     live.crevasse = 1 - smooth((Math.hypot(bridgeAt.x - ear.x, bridgeAt.z - ear.z) - bridgeR) / 14);
 
     sinceGust += dt;
-    if (inside) return (field ? meadow : choir)(dt, state, gust, across, fires);
+    if (inside) return (field ? meadow : works ? glassworks : choir)(dt, state, gust, across, fires);
     if (gust < .18) armed = true;
     if (gust > .28 && (armed || (gust > .5 && sinceGust > 4.5))) {
       armed = false; sinceGust = 0;
@@ -587,6 +637,95 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     return Math.sin(p.x * 1.3 + 2) + Math.sin(p.z * 1.1 + p.x * .4) > .35 ? 'stubble' : 'earth';                              // patches, the same ones every time
   }
 
+  // ---- the glassworks -------------------------------------------------------------------------------------------------
+
+  function hall(o) {
+    const c = point(o.center) || { x: 0, y: 0, z: 0 }, spots = (list, r, own) => {
+      const l = (Array.isArray(list) ? list : []).map(s => ({ pos: point(s?.pos ?? s), r: +(s?.radius ?? s?.r) || r, onto: s?.onto })).filter(s => s.pos);
+      return l.length || Array.isArray(list) && !list.length ? l : own.map(([x, y, z, onto]) => ({ pos: { x: c.x + x, y: c.y + y, z: c.z + z }, r, onto }));      // an empty list means there are none
+    };
+    return {
+      c, since: 0, kilns: spots(o.kilns, 1, [[0, 1.2, -9], [-9.5, 1.1, -7], [9.5, 1.1, -7]]).slice(0, 6),
+      puddles: spots(o.puddles, 1.3, [[-2.5, 0, -2.5], [-5, 0, -1], [-1, 0, 4], [4, 0, 2.5], [3.5, 0, -4]]), shards: spots(o.shards, 1.5, [[6, 0, 8], [10, 0, 6], [-8, 0, 6], [-10, 0, 3]]), sand: spots(o.sand, .9, []),
+      glass: spots(o.glass, 1, [[-10, 1, 4], [-8, 1, 6], [10, 1, 6], [-6, 1.2, -8], [6, 1.2, -8]]), timber: spots(o.timber, 1, [[-7, 1, 9], [8, 0, 9]]), pipes: spots(o.pipes, 1, [[7, 1, -6], [-7, 1, 8]]),
+      drips: spots(o.drips, 1, [[-7, 0, 8.5], [2.5, 0, 6], [8, 0, 3], [-9.5, .9, 4, 'glass']]).map(d => ({ ...d, wait: rnd(.2, 2), every: rnd(1.3, 3.4) })), slates: spots(o.slates, 1, [[-10, 6, 0], [11, 6, 2], [5, 6.5, -9]]),
+      wait: { tick: 1, settle: rnd(12, 40), sizzle: .5, puff: rnd(4, 12), glass: 2, shard: rnd(6, 20), bottle: rnd(20, 60), slate: rnd(10, 35), pipes: rnd(5, 18), thunder: rnd(70, 200) },
+    };
+  }
+
+  // A sound that comes from many spots at once: all of them add up, and the side they are on is the side most of it comes from. Nothing jumps when another becomes the nearest.
+  function many(list, ref, far) {
+    let sum = 0, pan = 0, near = 1e9;
+    for (const s of list) { const at = place(s.pos, ref + s.r - 1, far), w = at.gain * at.gain; sum += w; pan += w * at.pan; near = Math.min(near, Math.max(0, at.d - s.r)); }
+    return { gain: Math.min(1.5, Math.sqrt(sum)), pan: sum ? pan / sum : 0, near: Math.exp(-near / 5) };
+  }
+  const burning = (state, i) => clamp((Array.isArray(state.kilns) ? state.kilns[i] : state.kilns) ?? 1);
+  const dome = k => ({ x: k.pos.x + rnd(-1.2, 1.2), y: k.pos.y + 2.2, z: k.pos.z + rnd(-1.2, .6) });
+
+  function glassworks(dt, state, gust, across, fires) {
+    const rain = clamp(state.rain ?? 1), s = live.strength, g = live.gust, kilns = pit.kilns, open = fires.filter(f => !f.pos || !kilns.some(k => Math.hypot(k.pos.x - f.pos.x, k.pos.z - f.pos.z) < 2.2));
+    if (gust < .25) armed = true;
+    if (gust > .35 && armed && pit.since <= 0) { armed = false; pit.since = rnd(4, 9); play('roof_gust', { sweep: .5 * across, into: layer.gusts }); }     // it passes over the open roof
+    pit.since -= dt;
+
+    if ((tick -= dt) <= 0) {
+      tick = .05;
+      const wet = Math.sqrt(rain), puddle = many(pit.puddles, 1.6, 40), glass = many(pit.glass, 2, 40), timber = many(pit.timber, 2, 40), hot = many(kilns.map(k => ({ pos: k.pos, r: 1.8 })), 2.2, 45);
+      layer.open?.set(wet * dB(-43.5 + 2 * g + s), mix(10000, 15000, g), -.1 * across, .4);
+      layer.brick?.set(wet * dB(-45 + 1.5 * g), 13000, 0, .4);
+      layer.puddle?.set(wet * dB(-43) * puddle.gain, mix(4000, 14000, puddle.near), puddle.pan, .2);
+      layer.glass?.set(wet * dB(-43.5) * glass.gain, mix(3000, 12000, glass.near), glass.pan, .2);
+      layer.timber?.set(wet * dB(-44) * timber.gain, mix(2500, 9000, timber.near), timber.pan, .2);
+      layer.hiss?.set(wet * dB(-40) * hot.gain * Math.sqrt(kilns.reduce((a, k, i) => a + burning(state, i), 0) / Math.max(1, kilns.length)), mix(4500, 16000, hot.near), hot.pan, .2);
+      glide(layer.gusts.gain, .25 + .75 * g, .12);
+      live.fire = 0;
+      kilns.forEach((k, i) => {
+        const heat = Math.pow(burning(state, i), .7), at = place(k.pos, 2.7, 60), near = Math.exp(-Math.max(0, at.d - 1.8) / 4), pan = clamp(((k.pos.x - ear.x) * right.x + (k.pos.z - ear.z) * right.z) / (at.d + 1), -.85, .85);
+        live.fire = Math.max(live.fire, heat * at.gain);
+        k.roar?.set(heat * at.gain * dB(-28 + 2 * g), mix(260, 1100, near), pan * .8, .15);
+        k.mouth?.set(heat * at.gain * dB(-32 + 2 * g), mix(900, 9000, near), pan, .15);
+      });
+      mixFires(open);
+    }
+    burn(dt, open, 0);
+
+    if (!auto) return;
+    const w = pit.wait, again = (least, mean) => least - Math.log(1 - Math.random()) * mean, stir = 1 + 4 * g * g, from = l => l[Math.floor(Math.random() * l.length)];
+    const due = (k, speed, least, mean) => !owned[k] && (w[k] -= dt * speed) <= 0 && ((w[k] = again(least, mean)), true), at = (l, y, spread) => { const p = from(l).pos; return { x: p.x + rnd(-spread, spread), y: p.y + y, z: p.z + rnd(-spread, spread) }; };
+    const lit = kilns.filter((k, i) => burning(state, i) > .05);
+    if (lit.length) {
+      if (due('tick', 1, .15, 1.3)) play('kiln_tick', { pos: at(lit, .5, 1), level: rnd(.4, 1) });
+      if (due('settle', 1, 22, 40)) play('kiln_settle', { pos: at(lit, .2, .6), level: rnd(.5, 1) });
+      if (rain > .02) {
+        if (due('sizzle', rain, .15, 1.6)) play('drop_sizzle', { pos: dome(from(lit)), level: rnd(.35, 1) });
+        if (due('puff', rain, 9, 18)) play('steam_puff', { pos: dome(from(lit)), level: rnd(.5, 1) });
+      }
+    }
+    if (!owned.drip) for (const d of pit.drips) if ((d.wait -= dt * mix(.25, 1, rain)) <= 0) {        // each beam keeps its own pace, but never evenly: now two together, now a pause
+      d.wait = Math.random() < .14 ? rnd(.12, .3) : d.every * rnd(.55, 1.5) + (Math.random() < .1 ? rnd(1, 4) : 0); fallen(d.pos, { onto: d.onto });
+    }
+    if (rain > .02 && pit.glass.length && due('glass', rain, .8, 5)) play('glass_drop', { pos: at(pit.glass, .3, .8), level: rnd(.4, 1) });
+    if (pit.shards.length && due('shard', 1 + g, 14, 26)) play('shard_slide', { pos: at(pit.shards, .3, .7), level: rnd(.5, 1) });
+    if (pit.glass.length && due('bottle', stir, 40, 60)) play('bottle_roll', { pos: { ...at(pit.glass, 0, 1), y: pit.c.y }, level: rnd(.6, 1), sweep: rnd(-.15, .15) });
+    if (pit.slates.length && due('slate', stir, 20, 45)) play('slate_shift', { pos: at(pit.slates, 0, 1), level: rnd(.5, 1) });
+    if (pit.pipes.length && due('pipes', g > .25 ? stir : .12, 7, 14)) play('pipe_shift', { pos: at(pit.pipes, 0, .3), level: mix(.45, 1, g) });     // hardly ever without a gust
+    if (due('thunder', 1, 150, 170)) play('far_thunder', { level: rnd(.5, 1), pan: rnd(-.4, .4) });
+  }
+
+  // A drop off a beam: on brick, on a carboy, on a kiln.
+  function fallen(pos, { onto, height = 5 } = {}) {
+    const h = clamp((Number.isFinite(height) ? height : 5) / 9);
+    return play(onto === 'glass' ? 'glass_drop' : onto === 'kiln' ? 'drop_sizzle' : 'beam_drip', { pos, level: mix(.5, 1.2, h), rate: mix(1.12, .9, h) });
+  }
+
+  // The floor under pos, when the game does not name it.
+  function paving(surface, pos) {
+    if (FLOOR[surface]) return surface;
+    if (surface === 'water') return 'puddle'; if (surface === 'glass') return 'shards';
+    const p = pos || ear, on = l => l.some(s => Math.hypot(p.x - s.pos.x, p.z - s.pos.z) < s.r);
+    return on(pit.shards) ? 'shards' : on(pit.puddles) ? 'puddle' : on(pit.sand) ? 'sand' : 'brick';
+  }
+
   // ---- what the game can call --------------------------------------------------------------------------------------
 
   return {
@@ -597,6 +736,12 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         const fast = run ?? weight > 1.1, on = soil(surface, point(pos));
         if (on !== 'ash' && Math.random() < (on === 'earth' ? .12 : .35)) play('drag_straw', { pos: point(pos), delay: rnd(.08, .2), level: rnd(.5, 1) });
         return play(SOIL[on], { pos: point(pos), level: clamp(weight, 0, 1.5), rate: fast ? 1.07 : .97, pan: .05 * foot });
+      }
+      if (works) {
+        const p = point(pos), fast = run ?? weight > 1.1, on = paving(surface, p), level = clamp(weight, 0, 1.5);
+        if (on === 'shards' && Math.random() < .4) play('shard_scatter', { pos: p, delay: rnd(.06, .16), level: level * rnd(.2, .45) });   // what his boot kicks away
+        else if (Math.random() < .2) play('drag_wet', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });                                  // the hem of his soaked coat
+        return play(FLOOR[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
       }
       if (surface === 'water') {
         const fast = run ?? weight > 1.1;
@@ -612,13 +757,22 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         if (on !== 'earth' && kind !== 'drag') play(SOIL[on], { pos: p, level: level * (kind === 'fall' ? 1.2 : .9), delay: kind === 'rise' ? .35 : .01, rate: .85 });  // what he lands in, over the thud
         return play(TUMBLE[kind], { pos: p, level });
       }
+      if (works) {
+        if (!TOPPLE[kind]) return null;
+        const p = point(pos), on = paving(surface, p), level = clamp(weight, 0, 1.5);
+        if (on !== 'brick' && kind !== 'drag') play(FLOOR[on], { pos: p, level: level * (kind === 'fall' ? 1.2 : .9), delay: kind === 'rise' ? .4 : .01, rate: .88 });
+        if (on === 'shards') play('shard_scatter', { pos: p, level: level * (kind === 'drag' ? .3 : .9), delay: kind === 'rise' ? .3 : .05 });
+        return play(TOPPLE[kind], { pos: p, level });
+      }
       return SPLASH[kind] ? play(SPLASH[kind], { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null;
     },
     detail(kind, pos) {
       if (field) { if (!LOOSE[kind]) return null; owned[kind] = true; return play(LOOSE[kind], { pos: point(pos) }); }
+      if (works) { if (!RUIN[kind]) return null; owned[kind] = true; return play(RUIN[kind], { pos: point(pos) }); }
       if (!DETAIL[kind]) return null; owned[kind] = true; return play(DETAIL[kind], { pos: point(pos) });
     },
-    drip(pos, how) { if (field) return null; owned.drip = true; if (inside) return drop(point(pos), how); return play('drip', { pos: point(pos) }); },
+    shatter(kind, { pos, weight = 1 } = {}) { return works && GLASS[kind] ? play(GLASS[kind], { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null; },
+    drip(pos, how) { if (field) return null; if (works) { owned[{ glass: 'glass', kiln: 'sizzle' }[how?.onto] || 'drip'] = true; return fallen(point(pos), how); } owned.drip = true; if (inside) return drop(point(pos), how); return play('drip', { pos: point(pos) }); },
     snowslide(pos) { owned.snowslide = true; return play('snowslide', { pos: point(pos) }); },
     crack(pos) { owned.crack = true; return play('crack', { pos: point(pos) }); },
     crow(pos, { wings = false } = {}) { owned.crow = true; if (field) { play('far_crow', { pos: point(pos) }); if (wings) play('wings', { pos: point(pos) }); return; } crowAt(point(pos), wings); },
