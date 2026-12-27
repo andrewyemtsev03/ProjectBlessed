@@ -16,7 +16,7 @@ Left click: the left hand's next strike. Right click: the right hand's. Q takes 
 
 ## Rhythm
 
-Every strike has two moments after which another may begin: `flow` for the other hand, `again` for the same one, and `flow` is always earlier. A click waits up to 0.46 s for its turn (longer through a roll), two at most, one for each hand, in the order they were made. Clicking the same hand twice running drops what was meant for the other: so left and right in turn, however fast, always gives the quick rhythm, and hammering blindly is slower. A strike after the same hand counts in full towards a stagger, a strike after the other hand 0.85 of it (`flow_weight`).
+Every strike has two moments after which another may begin: `flow` for the other hand, `again` for the same one, and `flow` is always earlier. A click waits up to 0.46 s for its turn (longer through a roll), two at most, one for each hand, in the order they were made. Clicking the same hand twice running drops what was meant for the other: so left and right in turn, however fast, always gives the quick rhythm, and hammering blindly is slower. A slow weapon with `tap` (the Thorn-iron blade) has only ONE click waiting, the newest, for `keep` (0.62 s; its shortest flow is 0.60; the moment a landed blow holds the picture does not count). Up to three clicks within `tap` (0.25 s), the first out of a stand, are one phrase and all come: left-right-left gives three. So one strike at most begins after the last click of a hammering, no later than 0.62 s after it, plus the hold of a blow that landed in between. A strike after the same hand counts in full towards a stagger, a strike after the other hand 0.85 of it (`flow_weight`).
 
 A strike meets whoever the blade passes through between `hit` and `cut`, and, as in `fight.js`, whoever stands within the weapon's `reach` at `hit` though the blade ends just short of him (one, and only if the blade met nobody).
 
@@ -99,8 +99,8 @@ What a perfect player gets out of each pairing, one enemy, no critical strokes, 
     dagger and longsword, hand after hand      3.44 strikes/s   0.291 s apart   96 harm/s   2.3 stagger/s
     two daggers, hand after hand               4.56 strikes/s   0.219 s apart   87 harm/s   2.3 stagger/s
     one dagger                                 3.19 strikes/s   0.313 s apart   61 harm/s   1.9 stagger/s
-    thorn-iron blade, left button              1.15 strikes/s   0.869 s apart   93 harm/s   2.6 stagger/s
-    thorn-iron blade, right button             0.91 strikes/s   1.094 s apart   92 harm/s   2.4 stagger/s
-    thorn-iron blade, left and right in turn   1.22 strikes/s   0.819 s apart   111 harm/s  2.9 stagger/s
+    thorn-iron blade, left button              1.05 strikes/s   0.952 s apart   85 harm/s    2.3 stagger/s
+    thorn-iron blade, right button             0.91 strikes/s   1.099 s apart   90 harm/s    2.3 stagger/s
+    thorn-iron blade, left and right in turn   1.11 strikes/s   0.903 s apart   100 harm/s   2.7 stagger/s
 
 Stagger is the weight of the blows: the enemies count it.

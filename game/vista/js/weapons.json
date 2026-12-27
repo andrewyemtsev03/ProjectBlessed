@@ -15,7 +15,7 @@
   "ground": "(above) the lamp of a torch that lies: how far over the flame's foot, how wide the flame is, metres, and how strong (up, 1 as in his hand). The wider, the less it burns out the snow beside it; farther off nothing changes",
   "burn": "each: harm a second, for: seconds. Struck again it starts anew, it does not add up",
   "keep": "a weapon's own rhythm.keep: seconds an early click is remembered, for one too slow for the common value",
-  "waits": "true: an early click does not run out while a stroke is still in its way, for one whose strokes are longer than anybody waits to click again",
+  "tap": "for a slow one: only the newest click waits, and no longer than keep (the moment a landed blow holds the picture does not count). But up to three clicks within so many seconds, the first out of a stand, are one phrase: they come in order, however long the strokes before them last",
   "moves": "clip, dir 1 from his right or -1 from his left, and of the seconds: step wind hit cut dodge move flow again end far. flow: from then on the OTHER hand may strike, again: the same hand, far: how long its next move is remembered (0: it begins anew)",
   "together": "(rhythm) both buttons pressed within this many seconds of each other, the first still down, are the pair's move. tap: two presses this close are one even if the first was let go. turn: until so many seconds into it a strike that has already begun may still turn into the pair's move",
   "pairs": "(below) what LEFT and RIGHT together do. The key is the pair, left+right; if only the other order stands here it counts for both; a weapon for both hands is its own name; any: every pair without an entry. kind: attack, guard or trick. stand_in: true as long as it is put together from clips made for something else: whoever makes the real clip writes its name into clip and takes use, rate, from, still and the seconds out again (hero.json has them), and stand_in too",
@@ -50,7 +50,7 @@
    }
   },
   "thornblade": {
-   "keep": 0.8, "waits": true, "name": "Thorn-iron blade", "hands": "two", "thick": 0.24, "grace": 0.45, "stand": 1.5, "step": [1.7, 1.1, 0.95], "damage": [64, 82], "weight": 2, "stop": 0.13, "arc": 1.9, "sound": "thorn",
+   "keep": 0.62, "tap": 0.25, "name": "Thorn-iron blade", "hands": "two", "thick": 0.24, "grace": 0.45, "stand": 1.5, "step": [1.7, 1.1, 0.95], "damage": [64, 82], "weight": 2, "stop": 0.13, "arc": 1.9, "sound": "thorn",
    "glow": {"rest": 2.2, "lit": 1.2, "lies": 3, "strike": 1.5, "hit": 3, "cools": 2.4, "color": [1, 0.075, 0], "lamp": [0.05, 1.2, 0.35], "range": 1.3, "up": 0.25, "trail": 0.4},
    "moves": {
     "l": [{"clip": "thorn_1", "dir": 1}, {"clip": "thorn_2", "dir": -1}, {"clip": "thorn_3", "dir": 1, "damage": [84, 106], "weight": 2.6, "stop": 0.15, "arc": 2.4}],
