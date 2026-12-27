@@ -3,7 +3,7 @@
 window.TAP=h=>{const q=ARMS.press(h);ARMS.hands.release(h);return q};if(window.ARMS){const I=FIGHT.input,q=I.queue;I.queue=a=>{q.call(I,a);if(a==='slash')ARMS.hands.release('r')}}
 window.BOTS=(()=>{
  // his next stroke: with the right hand, as every test before the weapons had it, or as BOTS.way says: 'l' the left one, 'both' hand after hand, as quickly as the rhythm allows
- const stroke=F=>{const A=window.ARMS,w=BOTS.way;if(!A||!w||w==='r'){if(!F.input.act)F.input.queue('slash');return}const H=A.hands;if(H.queue.length)return;TAP(w==='l'?'l':(H.now?H.now.hand:H.last1)==='l'?H.last1='r':H.last1='l')};
+ const stroke=F=>{const A=window.ARMS,w=BOTS.way;if(!A||!w||w==='r'){if(!F.input.act)F.input.queue('slash');return}const H=A.hands;if(H.queue.length)return;/* a slow weapon takes clicks as quick as `tap` for a phrase of three blows, and all three come: who is careful clicks once for each */const k=H.kit.weapons[H.two]?.tap;if(k){if(Math.abs(F.clock-(H.last2??-9))<k+.05)return;H.last2=F.clock}TAP(w==='l'?'l':(H.now?H.now.hand:H.last1)==='l'?H.last1='r':H.last1='l')};
  const to=(F,x,z)=>{const p=F.pos,A=F.arena;const q=A.line(p.x,p.z,x,z)?[x,z]:A.path(p.x,p.z,x,z)||[x,z];const dx=q[0]-p.x,dz=q[1]-p.z,l=Math.hypot(dx,dz)||1;return[dx/l,dz/l]};
  const hit=F=>{F.aim.set(F.f.x,F.pos.y,F.f.z);stroke(F)},free=(F,x,z)=>F.arena.g[F.arena.id(x,z)];
  // goes up to him, waits for the toll, rolls through the ring, strikes while he reels
