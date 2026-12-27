@@ -1,6 +1,6 @@
 // Weapons in two hands: the rules. Plain numbers in, plain numbers out: nothing here knows three.js, a renderer, a page or an enemy. What each weapon is stands in weapons.json.
 // Left button is the left hand's next strike, right button the right hand's. From `flow` on the OTHER hand may strike, only from `again` on the same one: going from hand to hand is quicker by itself, there is nothing to memorise.
-// A click made early is kept for a moment (rhythm.keep), up to two of them if they are for different hands: tapped left-right-left, all three come. Clicking one hand faster than it can strike gains nothing.
+// A click made early is kept for a moment (rhythm.keep, or a slow weapon's own keep; with waits as long as the stroke lasts that is in its way), up to two of them if they are for different hands: tapped left-right-left, all three come. Clicking one hand faster than it can strike gains nothing.
 //   const kit=arsenal(json,hero.data.clips)          weapons with their moves, every number filled in
 //   const h=new TwoHands(kit)
 //   h.press('l'), h.release('l')                     the buttons. press gives back false if there is nothing in that hand
@@ -37,7 +37,7 @@ export class TwoHands{
 
  /* ---- buttons ---- */
  press(h){const s=this[h];s.down=true;s.held=0;s.at=++this.count;if(!this.arms(h))return false;this.want(h);return true}
- want(h){const keep=this.kit.rhythm.keep;/* clicked twice running: he insists on that hand, whatever else was meant is off */if(this.before===h)this.queue=this.queue.filter(q=>q.hand===h);this.before=h;const q=this.queue.find(q=>q.hand===h);if(q)q.t=keep;else{this.queue.push({hand:h,t:keep});if(this.queue.length>this.kit.rhythm.queue)this.queue.shift()}}
+ want(h){const keep=this.arms(h)?.keep??this.kit.rhythm.keep;/* clicked twice running: he insists on that hand, whatever else was meant is off */if(this.before===h)this.queue=this.queue.filter(q=>q.hand===h);this.before=h;const q=this.queue.find(q=>q.hand===h);if(q)q.t=keep;else{this.queue.push({hand:h,t:keep});if(this.queue.length>this.kit.rhythm.queue)this.queue.shift()}}
  release(h){this[h].down=false;this[h].held=0}
  // a roll asked for, a wound, a grip: what was meant before it is over
  drop(){this.queue=[];this.l.mem=this.r.mem=0}
@@ -49,7 +49,7 @@ export class TwoHands{
   for(const h of HANDS){const s=this[h];if(s.mem>0)s.mem-=dt;if(s.down)s.held+=raw}
   // a button held down goes on striking, at the pace of one hand. Both held: the one pressed last
   if(!this.queue.length){const h=HANDS.filter(h=>this[h].down&&this[h].held>R.hold&&this.arms(h)).sort((a,b)=>this[b].at-this[a].at)[0];if(h&&(state==='free'||state==='slash'&&this.now&&st>this.now.again))this.want(h)}
-  /* while he rolls or takes something up, a click waits for him to be done */if(state!=='dodge'&&state!=='pick')for(const q of this.queue)q.t-=dt;this.queue=this.queue.filter(q=>q.t>=0);
+  /* while he rolls or takes something up, a click waits for him to be done */if(state!=='dodge'&&state!=='pick')for(const q of this.queue)if(state!=='slash'||!this.arms(q.hand)?.waits)q.t-=dt;this.queue=this.queue.filter(q=>q.t>=0);
   // in the order they were clicked. Whoever hammers both buttons blindly gets the slow repeats along with the quick changes; tapping left and right in turn too quickly costs nothing
   this.queue=this.queue.filter(q=>this.arms(q.hand));const q=this.queue[0];if(!q||!this.may(q.hand,state,st))return null;this.queue.shift();return this.begin(q.hand,state)}
  begin(h,state='free'){const w=this.arms(h);if(!w)return null;const s=this[h],o=this[other(h)],set=w.moves[h],i=s.mem>0?s.next%set.length:0,m=set[i],R=this.kit.rhythm,p=this.now,how=state!=='slash'||!p?'fresh':p.hand===h?'again':'flow';s.next=i+1;s.mem=m.far;/* the other hand remembers where it was for as long as this one is busy */if(o.mem>0)o.mem=Math.max(o.mem,m.again+R.rest);
