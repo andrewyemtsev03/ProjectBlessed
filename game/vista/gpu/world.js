@@ -29,6 +29,8 @@ export class World{
    if(m.userData.dynamic){const old=new StorageBufferAttribute(pr.array,16);q.userData.own2=[mat,old];q.material=surface({...m.material.userData.o,dynamic:true},m.material.k).wear({dynamic:true,inst:storage(mat,'mat4'),prev:storage(old,'mat4')});/* who made it hides and shows the one he knows */Object.defineProperty(q,'visible',{get:()=>m.visible,set:v=>{m.visible=v}});}else{q.userData.mats=m.instanceMatrix.array;q.material=surface({...m.material.userData.o}).wear({inst:storage(mat,'mat4')});}m.parent.add(q);m.removeFromParent();q.updateMatrixWorld(true);return q;}
  // a body bent point by point on the processor (his Bend) is bent on the card from here on
  bends(actor){/* ?bend=0: bent by the script, as before */if(/[?&]bend=0/.test(location.search))return;for(const b of bendsOf(actor))if(!this.soft.some(s=>s.b===b))this.soft.push(new Soft(this.g,b,actor.burning?.at));}
+ // a body that goes through what grows there and leaves a lane, frost or fire behind: {samples:[[x,z,radius,value], ..]} (field-lane.js). Where nothing grows nothing happens. An enemy only carries it: root.userData.lane
+ lanes(b){return this.own?.lanes?.add(b)??{...b,drop(){}}}
  // whoever came in by himself (an enemy's own enter(world), written for the other version) brought his meshes as they are
  dress(){this.dynamic=this.dynamic.map(m=>{const u=m.userData;if(u.prevM||u.matA)return m;if(m.isInstancedMesh)m=this.copy(m);else this.move(m);if(!m.userData.own)this.lod.moves(m);return m});}
  // any other character: {root} whose meshes wear surface() materials. Stiff parts as they are; a body bent on the processor says userData.own and brings the attribute aPrev (where every corner was)
