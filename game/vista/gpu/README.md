@@ -136,6 +136,26 @@ After anything has moved: `node tools/vista/gpu/bake.mjs court`.
 
 **Tuning.** The order that makes the picture: jars brightest and most orange, walls behind them brown and darker, floor cold. Tints, big lamps, night (`sun`), floor (`floor$`) stand in `js/place-ossuary.js`; how strong and how far the small lamps are (`EACH`, `REACH`), how brightly the floor mirrors (`wx.n.w`) in `ossuary.js`. After changing a tint or moving a piece: `node tools/vista/gpu/bake.mjs ossuary`.
 
+## The abandoned glassworks
+
+`gpu.html?place=glassworks` is the hall by itself, `gpu-fight.html?enemy=door` the Last Door's fight in it (on this page alone; `fight.html` keeps the shrine). `js/place-glassworks.js` describes it: stone and dressing from `assets/glassworks/`, paints for wet brick, puddles, shards, the inside of the kilns, lamps, drips, sound. It imports nothing from here.
+
+| File | What it does |
+|---|---|
+| `glassworks.js` | Puts it together, holds the clock (`DAY`), lightning far off, and what the fight may call (below). `Kilns`: three small gas fires (fire.js) taken out of the common list, because water and glass must see them; they swell and sink each in its own time, and flare up when the coals settle |
+| `wgsl/glassworks-kilns.wgsl` | The three mouths as numbers (`MOUTH`), and how much of one a look finds (`mouthSeen`). The kilns' lamps are always the first three in the list |
+| `wgsl/glassworks-flame.wgsl` | How the fire looks: tongues torn out of the gas, deep orange |
+| `wgsl/glassworks-thru.wgsl`, `-wax`, `-shaft` | Moon behind cloud, the sky, cold light from the open roof / the mouths as long streaks in the wet floor, and the pale night in it / rain haze between the beams |
+| `glassworks-glass.js`, `wgsl/glassworks-glass.wgsl` | All blown glass. Which vessel is whole, broken or gone is `ossuary-glass.js`; new is the look, in two layers: `fsTint` colours what lies behind, `fsShine` adds rims, mouths mirrored whole, caught light, and the place behind bent at the rim |
+| `glassworks-rain.js`, `wgsl/glassworks-rain.wgsl` | In place of the storm: rain that ends on whatever stands highest there, splashes, water off the beams, rings, boots in puddles. Small rings in the puddles are painted on the floor (`ring`) |
+| `glassworks-steam.js`, `wgsl/glassworks-steam.wgsl` | Steam on the domes and at the mouths, wisps that lean with the wind |
+
+**For the fight,** `world.own`: `item(i,'whole'|'broken'|'gone')` one thing with all that stands on it, gives back the numbers of what went; `near(x,z,r)` the numbers of what stands round a spot; `surge(i,k)` a kiln flares up; `burning`. The numbers count `place.jars` ({kind, at, height, r, glass, on}).
+
+**What to look at:** `gpu.html?place=glassworks&view=` `picture middle entry far left right flasks near mouth mouth_left glass glass_near heap rack puddle moon dome roof wall`.
+
+**Done:** kilns, rain, wet floor, glass, shards, steam, clock, sound calls, the fight's place. **Next:** see the end of this list in the report of the change: baking, speed, pictures.
+
 ## Baking
 
 
