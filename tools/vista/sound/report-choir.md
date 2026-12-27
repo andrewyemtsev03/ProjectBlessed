@@ -58,4 +58,4 @@ Line = dB by which the strongest narrow line stands over the octave around it, t
 | rise_water | 5 | 2.61-2.95 | 1 | -16.0 | 0.0 | -3.2 | 7 / 13 |
 | drag_water | 9 | 0.52-1.00 | 1 | -18.2 | 0.0 | -3.0 | 9 / 16 |
 
-165 sounds and the room, 6.7 MB + 0.8 MB. Clipped, off-centre or with a click at an end: none.
+165 sounds and the room, 6.7 MB + 0.8 MB. Clipped, off-centre or with a click at an end: none. Listed but not there: 0; there but not listed: 0.
