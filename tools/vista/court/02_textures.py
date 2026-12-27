@@ -45,7 +45,7 @@ def sand():                      # 4 m of level blown sand for what lies outside
     for _ in range(26):kx,ky=rng.integers(-3,4,2);w+=np.sin(2*np.pi*(kx*x+ky*y)+rng.uniform(0,7))*rng.normal()/(1+math_hypot(kx,ky))
     w/=w.std();ph=13*x+4*y+.33*w;r=ripple(ph%1);am=np.clip(.75+.3*np.roll(w,700,0),.2,1.2);h=r*am*.009;px=4./s;gx=(np.roll(h,-1,1)-np.roll(h,1,1))/(2*px);gy=(np.roll(h,-1,0)-np.roll(h,1,0))/(2*px)
     a=flat(lin(im('sandy_gravel','diff.jpg',s,2)),80);c=grade(a,.36,SAND_TINT,.35,.5)*(.965+.07*r)[...,None];save('sand',c,np.dstack([-gx,gy])+nrm('sandy_gravel',s,2,.55),np.clip(.85+.15*r,0,1),np.full((s,s),.93,np.float32))
-SAND_TINT=(1.50,.93,.44)
+SAND_TINT=(1.54,.855,.385)
 def math_hypot(a,b):return (a*a+b*b)**.5
 def ripple(p):                   # one ripple: a long back and a short steep face
     return np.where(p<.68,.5-.5*np.cos(np.pi*p/.68),.5+.5*np.cos(np.pi*(p-.68)/.32))

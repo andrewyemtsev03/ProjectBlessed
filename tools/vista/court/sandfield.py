@@ -22,7 +22,7 @@ def make():
     H=np.maximum(H,.20*np.exp(-dl/.75)*k+.02*fine-.035);H=np.maximum(H,(.16*np.exp(-dn/.6)*k+.02*fine-.035));H=np.maximum(H,(.30*np.exp(-db/1.3)*k+.02*fine-.035)*np.clip((x+6.2)/1.4,0,1)+(-.05)*(1-np.clip((x+6.2)/1.4,0,1)));H=np.maximum(H,(.26*np.exp(-dr/1.2)*k+.02*fine-.035))
     fall=np.zeros((N,N),np.float32)
     for f in PL.SAND_FALLS:
-        if f['id']=='rim':continue
+        if f['to'][1]>2:continue           # those that end on a roof
         cx,cy,cz=f['to'];r=np.hypot((x-cx)/(1+0*x),(z-cz)*(1.6/(f['width']+.7)))+.18*fine;h=cy*np.clip(1-r/(cy*2.3),0,1);H=np.where(h>0,smax(H,h-.03,.06),H);fall=np.maximum(fall,np.clip(1-r/(cy*2.3+.35),0,1)**.7)
     o=np.maximum(np.abs(x)-PL.FX,np.abs(z)-PL.FZ);L=.375+.45*np.clip(o,0,1.5)**1.4;H=-smax(-H,-L,.08)
     # ripples, across the wind; they wander, fork and die out where the sand is thin

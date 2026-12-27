@@ -2,11 +2,12 @@
   "units": "metres, Y up, camera looks toward -Z, screen right +X. rotationY in radians (three.js rotation.y)",
   "fight": {"centre": [0, 0, 0], "size": [26.0, 22.0], "floor": 0, "note": "open ground: nothing higher than .40 m (sand) or .17 m (loose stones) stands inside. The tops of the flagstones lie at y 0 or up to .03 under it"},
   "hero_entry": {"position": [0.6, 0.12, 16.8], "rotationY": 3.1416, "into_fight": [0.4, 0, 9.6], "note": "through the breach in the near wall"},
-  "camera": {"game": {"pitch": 44, "dist": 24, "fov": 48, "yaw": 0, "position": [0, 17.672, 17.264], "target": [0, 1, 0], "note": "centred on the hero at all times"}, "picture": {"position": [-8.6, 11.8, 24.6], "target": [1.6, 0.4, -3.6], "fov": 46, "note": "the angle of the approved picture, for stills"}},
+  "camera": {"game": {"pitch": 44, "dist": 24, "fov": 48, "yaw": 0, "position": [0, 17.672, 17.264], "target": [0, 1, 0], "note": "centred on the hero at all times"}, "picture": {"position": [-8.6, 11.8, 24.6], "target": [2.2, 0.4, -2.6], "fov": 52, "note": "the angle of the approved picture, for stills"}},
   "sun": {"travel": [0.16, -0.866, 0.4737], "elevation": 60, "azimuth": "from the back-left: the light goes toward +Z and a little toward +X", "cast_box": {"min": [-36, -1, -40], "max": [33, 62, 34]}, "note": "travel is the way the light goes. The rim of the rock, canyon.glb up to 60 m, and canyon_bridge at 45 m must throw shadow, or the picture is lost: the shadow camera has to reach up to them", "edge": [[-4.2, -14.6], [-3.6, -12.9], [-2.7, -12.3], [-2.3, -10.9], [-1.4, -10.6], [-1.1, -9.2], [0.2, -8.9], [0.7, -7.8], [1.7, -7.7], [2.1, -6.8], [3.3, -6.7], [3.7, -5.5], [4.7, -5.4], [5.0, -4.2], [5.7, -3.9], [5.9, -2.7], [7.2, -2.5], [7.5, -1.4], [8.4, -1.1], [8.6, 0.4], [9.2, 0.7], [9.35, 2.0], [9.6, 2.9], [10.3, 3.4], [10.5, 4.7], [11.0, 5.9]], "near_edge": [[11.0, 5.9], [8.9, 6.7], [8.2, 7.5], [6.6, 7.9], [5.6, 9.0], [3.9, 9.9], [2.9, 11.1], [1.4, 11.6], [0.3, 12.4], [-1.3, 12.7], [-3.2, 13.9], [-5.5, 14.3], [-9, 16.6]], "lit_note": "edge and near_edge: the border of the sunlit field on the floor (x, z), from the gate down to its tip on the right and back along the near side"},
   "sand_falls": [
-    {"id": "left_wall", "top": [-14.95, 6.9, -8.6], "to": [-14.35, 0.62, -8.4], "width": 2.6},
-    {"id": "left_wall_thin", "top": [-15.0, 4.15, -1.5], "to": [-14.45, 0.42, -1.4], "width": 0.6},
+    {"id": "left_wall", "top": [-15.0, 5.5, -11.9], "to": [-14.4, 0.62, -11.7], "width": 1.7},
+    {"id": "left_top", "top": [-17.05, 9.3, -12.0], "to": [-16.6, 5.2, -12.0], "width": 1.7, "note": "from the top of the upper storey onto the gallery, over the edge of which left_wall goes on"},
+    {"id": "left_wall_thin", "top": [-15.0, 5.35, -1.5], "to": [-14.45, 0.42, -1.4], "width": 0.6},
     {"id": "right_a", "top": [15.05, 5.35, -3.9], "to": [14.45, 0.55, -3.9], "width": 1.0},
     {"id": "right_b", "top": [15.05, 5.3, -1.0], "to": [14.5, 0.5, -1.0], "width": 0.5},
     {"id": "gate_side", "top": [-13.6, 9.4, -14.2], "to": [-13.4, 0.45, -13.6], "width": 0.9},
@@ -38,10 +39,11 @@
     {"id": "right_pier_5", "shape": "box", "at": [15.8, 7.73], "half": [0.6, 1.27]}
   ],
   "perches": [
-    {"id": "left_wall_high", "position": [-16.05, 6.6, -7.4], "rotationY": 1.2},
-    {"id": "left_wall_mid", "position": [-16.05, 4.2, -1.4], "rotationY": 1.0},
-    {"id": "right_ruin", "position": [16.3, 8.9, -8.7], "rotationY": -1.4},
-    {"id": "gate_top", "position": [-9.6, 9.5, -14.8], "rotationY": 0.3}
+    {"id": "left_upper", "position": [-17.76, 7.59, -4.6], "rotationY": 0.3},
+    {"id": "left_roof", "position": [-15.85, 5.63, 2.35], "rotationY": -0.75},
+    {"id": "left_wall_low", "position": [-15.75, 1.8, 6.55], "rotationY": 0.15},
+    {"id": "right_ruin", "position": [16.3, 9.04, -8.6], "rotationY": 2.9},
+    {"id": "gate_top", "position": [-6.0, 10.23, -14.85], "rotationY": -1.1}
   ],
   "walk": "walk.glb: floor of the court at y 0, the arcades, the three ways in and the ramp to the entry. Not drawn. The sand (up to .40 m in the fight) lies above it and slows nobody"
 }

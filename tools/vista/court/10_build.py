@@ -42,9 +42,9 @@ def meet(x,z):                      # 0..1: where the court's sand gives way to 
     P=np.c_[x.ravel()*.5,0*x.ravel(),z.ravel()*.5];w=np.clip((x+4.6)/1.5,0,1)*np.clip((6.2-x)/1.6,0,1);e=NZ-.1+w*(1.25+.55*np.sin(x*1.15+.6)+1.5*fbm(P,91,3).reshape(x.shape));t=np.clip(np.maximum((z-e)/1.2+.5,(z-14.9)/.7),0,1);return t*t*(3-2*t)
 def sand(p):
     import sandfield as SF;S=SF.load()
-    for k,(x0,x1) in enumerate(((-15.8,-5),(-5,6),(6,19.75))):
+    for k,(x0,x1) in enumerate(((-18.0,-5),(-5,6),(6,19.75))):
         xs=np.linspace(x0,x1,int((x1-x0)/.075)+1);zs=np.linspace(-21.6,13.9,int(35.5/.075)+1);zs=np.r_[zs,np.arange(13.975,15.75,.075)];x,z=np.meshgrid(xs,zs);y=floor_top(S,x,z);br=(x>-4.7)&(x<6.3)&(z>12);t=meet(x,z);y=np.where(br,y*(1-t)+(outer_y(x,z)-.07)*t,y);uv=np.c_[(x.ravel()-SF.X0)/SF.SZ,(z.ravel()-SF.Z0)/SF.SZ]
-        G=GATE;inn=((x>LX-.15)&(z>-17.2))|((x>-6)&(z>-17.8))|((np.abs(x-G['x'])<2.7));sheet(p,'sand_'+'abc'[k],'drift',x,z,y,uv,(1,1,1),4,~inn|((z>13.95)&~br))
+        G=GATE;inn=((x>LX-.15)&(z>-17.2))|((z>LEFT_Z[0]+.05)&(z<LEFT_Z[1]-.05))|((x>-6)&(z>-17.8))|((np.abs(x-G['x'])<2.7));sheet(p,'sand_'+'abc'[k],'drift',x,z,y,uv,(1,1,1),4,~inn|((z>13.95)&~br))
 # ==================================================================================== arcade
 def arcade(p,name,o,u,nrm,L,bays,rng,parapet,passes=(),ruin=()):
     """a row of pointed arches on the plane through o along u (length L), looking along nrm; bays: the middle of each opening along u"""
@@ -222,22 +222,25 @@ def gate(p):
     for a,b in zip(e[:-1],e[1:]):
         if rng.random()>.18:cap(p,'gate_face','ashlar',box(a,0,b,SW.W),SW,rng,h=.06,gap=.012,edge=.014,rough=.009,depth=.06,chips=5,corner=.6,tone=np.array(DUST),kind=1)
 def left(p):
-    rng=np.random.default_rng(43);ht=lambda q:float(np.interp(-13.9+q,LZ,LH));A1=[c+13.9 for c in LEFT_BAYS];w=2.5;holes=unary_union([Polygon(np.array(pointed(w+.7,2.3,4.35,-.3,12))+[c,0]) for c in A1])
-    blockwall(p,'left_wall',rng,(LX-.45,-13.9),(LX-.45,-3.2),.95,ht,0.,.60,1.15,DUST,cut=lambda q,y:holes.buffer(-.07).contains(Point(q,y)),broken=.8,n=8,var=.13,jit=.09);blockwall(p,'left_wall_low',rng,(LX-.45,-3.2),(LX-.45,14.2),1.05,lambda q:ht(q+10.7)+.35*math.sin(q*3.1)*(q<13),0.,.58,1.15,DUST,broken=.95,n=8,var=.13,jit=.10)
-    for c in A1:                 # two blind arches: arch stones and a sunk back
-        a2=np.asarray(pointed(w,2.3,3.95,0,12));s2=np.r_[0,np.cumsum(np.hypot(*np.diff(a2,axis=0).T))];n2=17
-        for i in range(n2):
-            q=(i+.5)*s2[-1]/n2;k=np.array([np.interp(q,s2,a2[:,j]) for j in (0,1)]);tt=np.array([np.interp(q+.05,s2,a2[:,j])-np.interp(q-.05,s2,a2[:,j]) for j in (0,1)]);tt/=np.linalg.norm(tt);oo=np.array([tt[1],-tt[0]]);m=k+oo*.19;U=V3(0,0,1);R2=np.stack([U*tt[0]+V3(0,1,0)*tt[1],U*oo[0]+V3(0,1,0)*oo[1],V3(1,0,0)],1);R2[:,2]*=np.sign(np.linalg.det(R2));stone(p,'left_wall',rng,(s2[-1]/n2-.012,.38,1.06),V3(LX-.42,m[1],-13.9+c+m[0]),R2,np.array(DUST)*(1+rng.normal(0,.08)),1,.35,.03,6)
-        for q in courses(rng,-1.3,1.3,0,3.9,.45,.8):
-            g=q.intersection(Polygon(pointed(w+.05,2.3,3.98,-.3,12)))
-            for g in polys(g,.01):cap(p,'left_wall','plaster',g,lambda A,c=c:(np.c_[np.full(len(A),LX-.62),A[:,1],-13.9+c+A[:,0]],np.broadcast_to(V3(1,0,0),(len(A),3))),rng,h=.13,gap=.012,edge=.018,rough=.01,depth=.05,chips=2,tone=np.array(OLD)*.85*(1+rng.normal(0,.08)),kind=6)
-    # a string course while the wall is high, buttresses, and what fell off the wall outside and inside
-    e=split(.4,9.4,.8,rng,.2)
+    # four arches, as on the other sides; over them, behind a gallery, the walls of the rooms that looked down into the court
+    rng=np.random.default_rng(43);Z0,Z1=LEFT_Z;L=Z1-Z0;h=[.0,.35,.0,.2,.55,.70,.3,.5,.72,.65,0,0,0,0,0,.2,.68,.72,.72]
+    arcade(p,'left',(LX,0,Z1),(0,0,-1),(1,0,0),L,[Z1-c for c in LEFT_BAYS][::-1],rng,lambda q:float(np.interp(q,np.linspace(0,L,len(h)),h)),(),((-.1,1.5),(4.4,5.5)))
+    U=LEFT_UP-.31;up=lambda v,q,a:lambda u:TOP+float(np.interp(u,v,q))
+    window_wall(p,'left_upper',rng,(U,-13.75),(U,-10.0),.62,up([0,.6,1.4,2.3,3.0,3.75],[4.5,4.3,4.75,4.6,4.1,4.4],0),TOP,1.95,1.10,1.45,2.35,.75)
+    window_wall(p,'left_upper',rng,(U,-10.0),(U,-6.3),.62,up([0,.8,1.5,2.4,2.9,3.7],[4.4,4.5,4.0,3.75,3.85,3.3],0),TOP,1.85,1.35,1.75,2.75,.02)
+    window_wall(p,'left_upper',rng,(U,-6.3),(U,-1.4),.62,up([0,.7,1.3,2.2,2.8,3.3,4.1,4.9],[3.3,3.0,3.1,2.2,1.5,1.7,.8,.4],0),TOP,1.35,1.10,1.45,2.30,.75)
+    for z,q in ((-10.0,[4.2,3.6,3.3]),(-6.3,[3.1,2.0,1.3])):blockwall(p,'left_upper',rng,(U-.35,z),(LX-DEPTH+.1,z),.5,lambda u,q=q:TOP+float(np.interp(u,[0,1,2],q)),TOP,.40,.72,OLD,broken=.6)
+    blockwall(p,'left_upper',rng,(LX-DEPTH+.05,-13.6),(LX-DEPTH+.05,-1.0),.55,lambda u:TOP+float(np.interp(u,[0,3,5,7,9,11,12.6],[4.4,3.9,3.4,2.2,1.5,1.0,.5])),TOP,.42,.80,OLD,broken=.6)
+    e=split(0,9.4,.8,rng,.2)      # a string course over its windows
     for a,b in zip(e[:-1],e[1:]):
-        if rng.random()>.2:stone(p,'left_wall',rng,(b-a-.012,.22,.30),V3(LX+.08,5.05,-13.9+(a+b)/2),(0,-math.pi/2,0),np.array(DUST)*1.02,1,.6,.035,6)
-    for z,h in ((-8.75,5.6),(-4.7,3.9),(1.6,2.2),(7.4,1.4)):blockwall(p,'left_wall_low',rng,(LX-.1,z-.42),(LX-.1,z+.42),.95,lambda q,h=h:h,0.,.46,.84,DUST,broken=.6,n=7)
+        if rng.random()>.22 and not 7.0<(a+b)/2<7.8:stone(p,'left_upper',rng,(b-a-.012,.17,.26),V3(LEFT_UP+.04,TOP+2.95,-13.7+(a+b)/2),(0,-math.pi/2,0),np.array(DUST)*1.02,1,.6,.03,5)
+    # its torn end toward the front, and the broken wall that goes on from there
+    blockwall(p,'left_end',rng,(LX+.10,Z1+.34),(LX-DEPTH-.6,Z1+.34),.68,lambda q:float(np.interp(q,[0,.6,1.3,2.0,2.7,3.3,4.1,4.8],[4.9,5.75,5.5,6.2,5.6,4.9,5.3,4.6])),0.,.48,.88,DUST,broken=.7,n=7);both(p,'left_backing','plaster',(LX-.15,-.1,Z1+.02),(-DEPTH+.1,0,0),(0,TOP-.35,0),6,6,(.36,.28,.23))
+    ht=lambda q:float(np.interp(2.6+q,LZ,LH));blockwall(p,'left_wall_low',rng,(LX-.45,2.6),(LX-.45,14.2),1.05,lambda q:ht(q)+.30*math.sin((q+10.7)*3.1)*(q<9),0.,.58,1.15,DUST,broken=.95,n=8,var=.13,jit=.10)
+    for z,h_ in ((3.3,2.9),(7.4,1.4)):blockwall(p,'left_wall_low',rng,(LX-.1,z-.42),(LX-.1,z+.42),.95,lambda q,h_=h_:h_,0.,.46,.84,DUST,broken=.6,n=7)
+    scatter(p,'left_rubble',rng,[(LX-abs(rng.uniform(.7,3.9)),rng.uniform(-13,1.6),rng.random()**2) for _ in range(46)],OLD,(.10,.55),ground=lambda x,z:0*x+TOP)
     import sandfield as SF;S=SF.load();gy=lambda x,z:np.maximum(S[0](x,z),0)
-    scatter(p,'left_rubble',rng,[(LX+abs(rng.normal(.4,.6)),rng.choice([-3.2,-1,.6,3.6,6,8.8,11.4])+rng.normal(0,.8),rng.random()**1.6) for _ in range(60)],DUST,(.10,.62),ground=gy);scatter(p,'left_rubble',rng,[(LX-1.2-abs(rng.normal(.4,1.0)),rng.uniform(-5,13),rng.random()) for _ in range(70)],DUST,(.2,.9),ground=lambda x,z:0*x+.1)
+    scatter(p,'left_rubble',rng,[(LX+abs(rng.normal(.4,.6)),rng.choice([-13,-5.8,.8,3.6,6,8.8,11.4])+rng.normal(0,.8),rng.random()**1.6) for _ in range(60)],DUST,(.10,.62),ground=gy);scatter(p,'left_rubble',rng,[(LX-1.2-abs(rng.normal(.4,1.0)),rng.uniform(3.4,13),rng.random()) for _ in range(50)],DUST,(.2,.9),ground=lambda x,z:0*x+.1)
 def near(p):
     rng=np.random.default_rng(47);ht=lambda q:float(np.interp(q-15.8,NX,NH));gap=lambda q,y:-3.4<q-15.8<4.6
     blockwall(p,'near_wall',rng,(-15.8,NZ+.5),(16.6,NZ+.5),1.05,ht,0.,.46,1.05,DUST,cut=gap,broken=.95,n=8,var=.13,jit=.10);blockwall(p,'near_wall',rng,(16.2,9.2),(16.2,13.6),1.0,lambda q:float(np.interp(q,[0,1,2.2,4.4],[3.4,2.6,1.7,2.0])),0.,.46,.9,DUST,broken=.6,n=7)
@@ -298,7 +301,7 @@ def outer(p):
     def road(x,z):return low(x,z)+.10+.55*np.clip(np.hypot(np.clip(x+13.6,0,None),0*z)-3.4,0,3)*(z>-24)-.27*np.clip((z+19.4)/2.2,0,1)*(np.abs(x+9.6)<4.1)
     for k,(x0,x1,z0,z1,Y_) in enumerate(((-34,LX+.15,-20,34,outer_y),(LX-.8,34,NZ-.25,34,lambda x,z:outer_y(x,z)-np.where((x>-4.7)&(x<6.3),.20*(1-meet(x,z)),.16*np.clip((NZ+.7-z),0,1))),(19.3,27,-22,NZ+.8,lambda x,z:np.where(z>8.9,outer_y(x,z),low(x,z)+.1)),(-38,-5.0,-38,-14.6,road),(-5,20,-23,-17.3,lambda x,z:low(x,z)-.05))):
         st=.22 if k<3 else .25;x,z=np.meshgrid(np.arange(x0,x1+st,st),np.arange(z0,z1+st,st));y=np.asarray(Y_(x,z),float);P=np.c_[x.ravel(),0*x.ravel(),z.ravel()]
-        ph=(x*.93+z*.36)/.36+1.3*fbm(P*.5,81,2).reshape(x.shape);y=y+.007*np.sin(ph*TAU*.5);y=y-1.0*np.clip((19.9-x)/.5,0,1) if k==2 else y-.35*np.clip((x-LX+.75)/.35,0,1) if k==0 else y;G=GATE;drop=(np.abs(x-G['x'])<4.2)&(z>-16.7) if k==3 else ((x>16)&(x<20)&(z<9)) if k==1 else None;sheet(p,'ground_'+['left','near','right','road','back'][k],'sand',x,z,y,np.c_[x.ravel(),z.ravel()]/4,(1,1,1),4,drop)
+        ph=(x*.93+z*.36)/.36+1.3*fbm(P*.5,81,2).reshape(x.shape);y=y+.007*np.sin(ph*TAU*.5);y=y-1.0*np.clip((19.9-x)/.5,0,1) if k==2 else y-.35*np.clip((x-np.where((z>LEFT_Z[0]-.2)&(z<LEFT_Z[1]+.2),-17.7,LX-.75))/.35,0,1) if k==0 else y;G=GATE;drop=(np.abs(x-G['x'])<4.2)&(z>-16.7) if k==3 else ((x>16)&(x<20)&(z<9)) if k==1 else None;sheet(p,'ground_'+['left','near','right','road','back'][k],'sand',x,z,y,np.c_[x.ravel(),z.ravel()]/4,(1,1,1),4,drop)
     rng=np.random.default_rng(53);scatter(p,'road_stones',rng,[(-10.4+rng.choice([-1,1])*rng.uniform(2.0,4.2),rng.uniform(-26,-18.6),rng.random()) for _ in range(34)],(.86,.60,.50),(.15,1.2),ground=lambda x,z:0*x+.15)
 def walk(p):
     q=unary_union([box(LX+.25,-14.3,RX+.1,NZ-.1),box(-3.6,NZ-.2,4.4,20),box(-5.2+.3,BZ-DEPTH+.2,RX+.1,BZ+.1).difference(unary_union([box(a-.65,BZ-1.0,a+.65,BZ+.2) for a in [-4.95+BAY*i for i in range(6)]])),box(RX-.1,BZ,RX+DEPTH-.2,RIGHT_Z[1]-.3).difference(unary_union([box(RX-.2,a-.65,RX+1.,a+.65) for a in [-11.55+BAY*i for i in range(6)]])),box(BACK_BAYS[PASS_B]-1.1,BZ-DEPTH-PASS_LEN+.5,BACK_BAYS[PASS_B]+1.1,BZ-DEPTH+.3),box(RX+DEPTH-.3,RIGHT_BAYS[PASS_R]-1.1,RX+DEPTH+PASS_LEN-.5,RIGHT_BAYS[PASS_R]+1.1),box(GATE['x']-1.5,-26,GATE['x']+1.5,-14.2)]).buffer(-.02).buffer(.02)

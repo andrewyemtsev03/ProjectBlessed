@@ -6,8 +6,8 @@
 |---|---|---|
 | All shapes of the court: every stone, arch, slab, the sand and the canyon | the studio's own | modelled in code after `design/approved/place-wheel-red-canyon-court.png` |
 | Carved relief of the gate, red cloth, canvas | the studio's own | painted with ChatGPT (`make_image`) |
-| Wagon, wrecked wagon, cart, well, wheel, broken wheel, chest, crate, two vultures, ox bones, ox skull, rubble heap, red boulder | the studio's own | sculpted with Tripo from the studio's own pictures (painted with ChatGPT), then cleaned, thinned and evened out in `props/clean.mjs` |
-| Awnings, banners, canvas, jars, sacks, carpets, boards, poles, thorn bushes, grass, ropes | the studio's own | modelled in code (`props/sewn.mjs`) |
+| Wagon, wrecked wagon, cart, well, wheel, broken wheel, chest, crate, bundle, balcony, stone lattice, fallen capital, jars (big, slim, broken), thorn bush, four vultures, ox bones, ox skull, rubble heap, red boulder, red ledge | the studio's own | sculpted with Tripo from the studio's own pictures (painted with ChatGPT), then cleaned, thinned and evened out in `props/clean.mjs` |
+| Awnings, banners, canvas, jar foot and shards, sacks, carpet rolls, boards, poles, grass, ropes | the studio's own | modelled in code (`props/sewn.mjs`) |
 | Cliff Side, by James Ray Cock, Jenelle van Heerden, Dario Barresi | CC0 1.0 | https://polyhaven.com/a/cliff_side |
 | Rock Face, by Greg Zaal, Dario Barresi | CC0 1.0 | https://polyhaven.com/a/rock_face |
 | Sandstone Cracks, by Rob Tuytel | CC0 1.0 | https://polyhaven.com/a/sandstone_cracks |

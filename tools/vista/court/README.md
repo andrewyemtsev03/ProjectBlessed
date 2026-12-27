@@ -12,7 +12,7 @@ The fight place of the Broken Wheels, after `design/approved/place-wheel-red-can
 | 4 | `15_paint.py <part>` | tint, sand and shelter as vertex colours |
 | 5 | `20_pack.mjs` | thins and packs |
 | props | `props/clean.mjs` (settings in `props/pieces.json`) | sculpted models to game pieces with a low version |
-| props | `props/textures.mjs`, `props/sewn.mjs cloth\|clay\|bits` (`NM=$W/node OUT=$W/kit`) | cloth, jars, sacks, carpets, thorns, grass, rope, boards, in code. Uses `tools/vista/field/props/kit.mjs` |
+| props | `props/textures.mjs`, `props/sewn.mjs cloth\|clay\|bits` (`NM=$W/node OUT=$W/kit`) | cloth, shards, sacks, carpets, grass, rope, boards, in code. Uses `tools/vista/field/props/kit.mjs` |
 | **placing** | `props/place.mjs` | the placement tool: every piece by hand in the list at its top; sets it on the sand (`heights.py`), writes `dressing.json` and `props.json`, fails if the fight, the entry or a way in is not open |
 
 **Checks:** `32_check.mjs` (how much of the hero the game camera sees from 276 places, and holes to the sky), `33_validate.mjs` (glTF validator and the budgets), `props/place.mjs`.
@@ -25,6 +25,7 @@ Metres, Y up, camera looks toward -Z, screen right +X. Origin in the middle of t
 | | |
 |---|---|
 | Open fight | 26 (X) x 22 (Z). Sand covers 38 % of it, .38 high at most; no other thing over .17 |
+| Left building | face at x -15.6, z -13.7 to 2.0, four arches, gallery at 5.15, upper wall set back to x -17.45, up to 9.9 high. Its bays are closed by one solid (`left_wall`): nobody goes in |
 | Hero enters | (0.6, 16.8), through the breach in the near wall |
 | Sun | travels (0.16, -0.866, 0.4737): 60 degrees high, from the back-left |
 | Shadow | made by the rim of the canyon (up to 60 m) and a rock bridge at 45 m. **The shadow camera must cover `anchors.json` > `sun.cast_box`**, or the hard edge is gone |
@@ -41,9 +42,9 @@ Metres, Y up, camera looks toward -Z, screen right +X. Origin in the middle of t
 ## Budgets
 | | MB | triangles |
 |---|---|---|
-| floor.glb | 14.4 | 284,134 |
-| walls.glb | 16.2 | 255,400 |
+| floor.glb | 14.3 | 283,993 |
+| walls.glb | 16.9 | 292,420 |
 | canyon.glb | 7.8 | 123,744 |
-| 17 prop files (43 props) | 18 | 109 placed pieces: 751,086; all low 424,796 |
+| 28 prop files (47 props) | 24 | 125 placed pieces: 993,300; all low 456,596 |
 
-The placed place is about 1.41 million triangles, 1.09 million with every low version. All files 56.5 MB, 41 of them textures.
+The placed place is about 1.69 million triangles, 1.16 million with every low version. All files 63 MB, 45 of them textures.
