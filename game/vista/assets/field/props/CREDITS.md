@@ -1,6 +1,6 @@
 # Credits: props of the burning field
 
-All shapes are made by the studio, in code (`tools/vista/field/props/`). No generated models.
+All shapes are made by the studio, in code (`tools/vista/field/props/`), except the three below.
 
 | Material | Source | Licence |
 |---|---|---|
@@ -11,3 +11,5 @@ All shapes are made by the studio, in code (`tools/vista/field/props/`). No gene
 | Thatch | [Thatch Roof Angled](https://polyhaven.com/a/thatch_roof_angled) by Rob Tuytel and Dimitrios Savva, Poly Haven, recoloured | CC0 |
 | Farmhouse walls | [Plastered Stone Wall](https://polyhaven.com/a/plastered_stone_wall) by Rob Tuytel, Poly Haven, recoloured | CC0 |
 | Hay, straw, rope, char colour | made by the studio in code | own work |
+| Cart body (`cart_wood`) and scarecrow's cross with its lashings (`post_wood`) | generated with Tripo (HD v3.5) from the studio's own pictures after the approved one, thinned, baked and recoloured (`tools/vista/field/props/tripo/`) | made for this game, owner's Tripo account |
+| Cart wheel (`cart_wheel_wood`) | shape generated with Tripo (v2.5) in the same way; surface: Rough Wood and Rust Coarse 01, as above | the same; CC0 |
