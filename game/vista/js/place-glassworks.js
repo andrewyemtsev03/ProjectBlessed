@@ -70,7 +70,9 @@ export async function build({assets:Q}){
  floor.traverse(m=>{/* flat things throw no shadow worth its price */if(/^floor_(bed|glass|gutter)/.test(m.name||m.parent?.name))m.userData.noShadow=true});walls.traverse(m=>{if(/window_glass/.test((m.name||'')+m.parent?.name))m.userData.noShadow=true});kilns.traverse(m=>{if(/_embers/.test((m.name||'')+m.parent?.name))m.userData.noShadow=true});
 
  // the paints of the hall ask every corner how wet it is; what has no painted corners is half wet
- root.traverse(m=>{const g=m.geometry;if(m.isMesh&&m.material.userData.o?.shape===carry&&!g.attributes.color){const c=new Uint8Array(g.attributes.position.count*4).fill(255);for(let i=3;i<c.length;i+=4)c[i]=120;g.setAttribute('color',new THREE.BufferAttribute(c,4,true))}});
+ root.traverse(m=>{const g=m.geometry;if(m.isMesh&&m.material.userData.o?.shape===carry&&!g.attributes.color){const c=new Uint8Array(g.attributes.position.count*4).fill(255);for(let i=3;i<c.length;i+=4)c[i]=120;g.setAttribute('color',new THREE.BufferAttribute(c,4,true));m.material.userData.o.vertexColors=true}});
+ // where water stands is a matter of millimetres, and a joint is a centimetre deep: the floor keeps its true shape at every distance (lod.js finds a shorter list by this name, and there is none)
+ floor.traverse(m=>{if(m.isMesh&&/^floor_(far|mid|near|side|bed|gutter)|\|floor_(far|mid|near|side|bed|gutter)/.test((m.name||'')+'|'+(m.parent?.name||'')))m.geometry.userData.key='whole '+m.geometry.uuid});
 
  // THE DRESSING. Many of one kind, laid out by numbers, so that any single thing can go; glass is a list of corners (gpu/glassworks-glass.js). What stands on something knows on what
  const [VESSELS]=['glass'].map(n=>n+'.glb'),SEA=[.27,.52,.42],jars=[],pieces=new Map(),panes=[],corners=new Map(),seen={};
