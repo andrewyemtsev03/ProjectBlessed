@@ -145,23 +145,24 @@ After anything has moved: `node tools/vista/gpu/bake.mjs court`.
 | `glassworks.js` | Puts it together, holds the clock (`DAY`), lightning far off, and what the fight may call (below). `Kilns`: three small gas fires (fire.js) taken out of the common list, because water and glass must see them; they swell and sink each in its own time, and flare up when the coals settle |
 | `wgsl/glassworks-kilns.wgsl` | The three mouths as numbers (`MOUTH`), and how much of one a look finds (`mouthSeen`). The kilns' lamps are always the first three in the list |
 | `wgsl/glassworks-flame.wgsl` | How the fire looks: tongues torn out of the gas, deep orange |
-| `wgsl/glassworks-thru.wgsl`, `-wax`, `-shaft` | Moon behind cloud, the sky, cold light from the open roof / the mouths as long streaks in the wet floor, and the pale night in it / rain haze between the beams |
+| `wgsl/glassworks-thru.wgsl`, `-wax`, `-shaft` | Moon behind cloud, the sky, cold light from the open roof / the mouths as long streaks in the wet floor, and the pale night in it, brick by brick / rain haze between the beams, and the night mist outside the walls |
 | `glassworks-glass.js`, `wgsl/glassworks-glass.wgsl` | All blown glass. Which vessel is whole, broken or gone is `ossuary-glass.js`; new is the look, in two layers: `fsTint` colours what lies behind, `fsShine` adds rims, mouths mirrored whole, caught light, and the place behind bent at the rim |
 | `glassworks-rain.js`, `wgsl/glassworks-rain.wgsl` | In place of the storm: rain that ends on whatever stands highest there, splashes, water off the beams, rings, boots in puddles. Small rings in the puddles are painted on the floor (`ring`) |
+| `glassworks-splinters.js`, `wgsl/glassworks-splinters.wgsl` | What flies when a vessel is smashed: 56 splinters each, reckoned from the clock alone, that bounce once and stay lying; the last twenty vessels' worth. Swept away when everything stands again |
 | `glassworks-steam.js`, `wgsl/glassworks-steam.wgsl` | Steam on the domes and at the mouths, wisps that lean with the wind |
 
-**For the fight,** `world.own`: `item(i,'whole'|'broken'|'gone')` one thing with all that stands on it, gives back the numbers of what went; `near(x,z,r)` the numbers of what stands round a spot; `surge(i,k)` a kiln flares up; `burning`. The numbers count `place.jars` ({kind, at, height, r, glass, on}).
+**For the fight,** `world.own`: `item(i,'whole'|'broken'|'gone',{dir:[x,z],hard})` one thing with all that stands on it, gives back the numbers of what went (`dir`, `hard` 0 to 4: which way the blow drives the splinters); `near(x,z,r)` the numbers of what stands round a spot; `surge(i,k)` a kiln flares up; `burning`. The numbers count `place.jars` ({kind, at, height, r, glass, on}).
 
 **What to look at:** `gpu.html?place=glassworks&view=` `picture middle entry far left right flasks near mouth mouth_left glass glass_near heap rack puddle moon dome roof wall`.
 
 Pictures: `tools/vista/gpu/shots/glassworks-*.jpg`.
 
-**Watch out.** The floor keeps its true shape at every distance: where water stands hangs on millimetres of height, so `place-glassworks.js` gives those shapes a name for which lod.js finds no shorter list. Only standing water (roughness under .30) sends rays; wet brick gets its streaks and its sheen from `glassworks-wax.wgsl`. If a kiln moves in the model, `MOUTH` in `glassworks-kilns.wgsl` must move with it. After a change of shapes: `node tools/vista/gpu/bake.mjs glassworks`.
+**Watch out.** Film turns bright orange pale: fire here stays under about 1.5 in red with a tenth to a fifth of that in green, and streaks are held back in `glassworks-wax.wgsl`. The kiln lamps name sides nothing ever moves on (`skip`), so their shadow maps are not copied there. The floor keeps its true shape at every distance: where water stands hangs on millimetres of height, so `place-glassworks.js` gives those shapes a name for which lod.js finds no shorter list. Only standing water (roughness under .30) sends rays; wet brick gets its streaks and its sheen from `glassworks-wax.wgsl`. If a kiln moves in the model, `MOUTH` in `glassworks-kilns.wgsl` must move with it. After a change of shapes: `node tools/vista/gpu/bake.mjs glassworks`.
 
-**What it costs.** 2560 x 1440, High, RTX 4070, the Door waiting / open / sweeping his beam: 10.1 / 9.7 / 10.1 ms on the card (light 2.1 to 2.3, G-buffer 1.5, mirrors .7, glass .5), the fast fifth of 80 pictures, while other programs used the card. The Bottled Hand's ossuary, measured the same way in the same hour: 8.8 to 10.2.
+**What it costs.** 2560 x 1440, High, RTX 4070, played live (`fight-perf.mjs 9 door --size 2560x1440`), counting only seconds in which no other program drew: 108 fps standing, 99 fps in the fight (about one such second each; other programs were at work on the card all day). All passes together 7.5 to 7.9 ms, waiting or in the beam (fastest tenth of some 400 pictures): light 1.5 to 1.9, G-buffer 1.35, smoothing .5, mirrors .5, glass .4 to .5, `gi` .43, air .4, shadows .3.
 
-**Done:** three kilns, rain, drips, rings, wet floor, glass, shards, steam, lightning, clock, sound calls, baking, the fight's place, things that can break.
-**Next:** frame rate on a free card; the fight breaking glass and racks (`world.own.item`); splinters that fly when a vessel breaks; more racks that differ, sharper coals and taller domes in the light (artist).
+**Done:** three kilns, rain, drips, rings, wet floor, glass, shards, steam, trembling air, lightning, clock, sound calls, baking, the fight's place, things that can break and the splinters that fly.
+**Next:** the fight breaking glass and racks (`world.own.item`, fight-door.js); more racks that differ, sharper coals, big things close to the eye at the front edge (artist).
 
 ## Baking
 
