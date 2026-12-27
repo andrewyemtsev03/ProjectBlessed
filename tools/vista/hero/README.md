@@ -7,6 +7,10 @@
 | `record.mjs`, `hold.mjs` | runs the painted game's own hero without a browser and records its combos; puts the closed hands round the sword |
 | `gait.mjs` | the new walk and run, both takes, made from curves: numbers for speed, length, lean and height at the top |
 | `grabbed.mjs` | seized, held, thrown, knocked_flying, land_hard, rise, pulled, crushed: set by hand, moment by moment |
+| `strikes.mjs` | weapons in two hands: dagger and torch strikes, picking up, the left hand's way of carrying, and his own sword strikes in a mirror |
+| `weapons.mjs` | `assets/weapons/dagger.glb` and `longsword.glb`; run after `build.mjs` |
+| `hands.mjs` | checks that every old move is joint for joint what it was in a given commit, `hold()`, the sockets, and the rhythm from hand to hand (25 s) |
+| `pairs.mjs` | films strikes, left right left right, and picking up in the Vista from the game's camera |
 | `taken.mjs` | films him with the real Bottled Hand, Last Door and Broken Wheel in the Vista |
 | `cloth.mjs` | checks the cloth: every move, lull and gust, 15 to 144 frames a second; depth in the body, stretch, cost |
 | `tear.mjs` | reads back what the graphics card drew in a constant full gust and counts torn edges in hood, mantle, hem and tabard |
@@ -45,3 +49,23 @@ hero.play('thrown', {speed: 1.2, then: ['land_hard', {speed: 1.1}]});   // then:
 - `pulled`: he faces what draws him, `drive` goes the way he faces.
 - He keeps the torch, held away from him. Its light goes with him.
 - The clips have no recorded cape in the file: his cloth is simulated anyway. `test.html` shows the bare clip in the list with a stiff cape.
+
+## Weapons in two hands
+
+| Clip | Seconds | Hits | Other hand from | Same hand from | Lunge, m | Reach, m |
+|---|---|---|---|---|---|---|
+| `torch_1` | 0.66 | 0.175 | 0.25 | 0.4 | 0.65 | 1.25 |
+| `torch_2` | 0.62 | 0.155 | 0.23 | 0.38 | 0.5 | 1.23 |
+| `torch_3` | 0.92 | 0.275 | 0.4 | 0.58 | 0.85 | 1.28 |
+| `dagger_r_1` | 0.44 | 0.115 | 0.165 | 0.25 | 0.45 | 1.07 |
+| `dagger_r_2` | 0.42 | 0.11 | 0.16 | 0.24 | 0.35 | 1.06 |
+| `dagger_r_3` | 0.5 | 0.13 | 0.19 | 0.31 | 0.8 | 1.12 |
+| `attack` | 0.94 | 0.2095 | 0.27 | 0.44 | 1.34 | 1.81 |
+| `attack_back` | 0.52 | 0.1824 | 0.26 | 0.42 | 1.34 | 1.58 |
+| `pickup_r` | 0.48 | takes 0.2 | 0.34 | 0.34 | - | - |
+
+`dagger_l_*`, `torch_r_*`, `pickup_l`, `attack_l`, `attack_back_l`, `thrust_l_*` are the mirrors, with the same seconds. `data.weapons` lists whose is which. Everything to call is written at the bottom of `js/hero.js`.
+
+- A strike is a list of moments in `strikes.mjs`; the numbers are explained in `grabbed.mjs`. R, L, Rd, Ld are meant in the frame of the chest: the further he bends, the more they point down.
+- Strikes carry no way over the ground. Lunge is what the game moves him between `from` and `to`.
+- A new weapon needs: a model in the same frame, a line in `ITEMS` of `js/held.js`, strikes in `strikes.mjs` and its line in `WEAPONS` of `build.mjs`.

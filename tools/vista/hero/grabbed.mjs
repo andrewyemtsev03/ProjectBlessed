@@ -5,10 +5,11 @@
 //   s, h         back against the hips, head against the chest [pitch, yaw, roll]
 //   R, L         a hand from its shoulder, in the frame of the chest; Rd, Ld: where blade and torch point; Re, Le: where the elbow goes. dw: 1 = Rd is meant in the world, LD the same for the torch
 //   lf, rf       an ankle from its hip joint, in the frame of the hips; lk, rk: where the knee points; lp, rp: pitch of the foot
+//   RH           the right hand in the world [x,y,z,how much]
 //   LF, RF       an ankle in the world [x,y,z,how much], then lp, rp are in the world as well
 // what a key does not name stays as it was
 const D=Math.PI/180,G=9.8;
-const START={y:.99,x:0,z:0,down:0,r:[0,0,0],tw:0,s:[0,0,0],h:[0,0,0],R:[-.14,-.48,.10],Rd:[-.25,-.35,.85],Re:[-.5,-.4,-.4],dw:0,L:[.30,-.20,.36],Ld:[.15,1,.1],Le:[.4,-.6,-.1],LD:0,lf:[.05,-.78,.04],rf:[-.05,-.78,-.02],lk:[.12,0,1],rk:[-.12,0,1],lp:0,rp:0,LF:[.15,.135,.10,0],RF:[-.17,.135,-.02,0]};
+const START={y:.99,x:0,z:0,down:0,r:[0,0,0],tw:0,s:[0,0,0],h:[0,0,0],R:[-.14,-.48,.10],Rd:[-.25,-.35,.85],Re:[-.5,-.4,-.4],dw:0,L:[.30,-.20,.36],Ld:[.15,1,.1],Le:[.4,-.6,-.1],LD:0,lf:[.05,-.78,.04],rf:[-.05,-.78,-.02],lk:[.12,0,1],rk:[-.12,0,1],lp:0,rp:0,LF:[.15,.135,.10,0],RF:[-.17,.135,-.02,0],RH:[0,0,0,0]};
 // the moment his shoulders meet the ground: head first on his way, on his back, legs still flying
 const HITS={down:1,x:0,z:0,r:[-104,0,8],tw:-8,s:[14,6,0],h:[26,0,-6],R:[-.44,.18,.10],Rd:[-.75,.35,.35],Re:[-.6,-.2,-.2],dw:0,L:[.42,.22,.12],Ld:[.65,.55,.45],Le:[.6,-.2,-.2],LD:0,lf:[.12,-.52,.50],rf:[-.10,-.66,.26],lk:[.2,.4,1],rk:[-.2,.3,1],lp:25,rp:35,LF:[.15,.135,.30,0],RF:[-.17,.135,.1,0]};
 // where he comes to lie
@@ -78,7 +79,7 @@ export const MOVES={
 const SKIN=[['Hips',.165],['Spine1',.175],['Spine2',.170],['Neck',.12],['Head',.135],['HeadTop_End',.05],['LeftArm',.10],['RightArm',.10],['LeftForeArm',.065],['RightForeArm',.065],['LeftHand',.05],['RightHand',.05],['LeftUpLeg',.13],['RightUpLeg',.13],['LeftLeg',.075],['RightLeg',.075],['LeftFoot',.075],['RightFoot',.075],['LeftToeBase',.031],['RightToeBase',.034],['LeftToe_End',.02],['RightToe_End',.02]];
 // curves through the moments of every number, without swinging past them
 const curve=(k,loop,len)=>{const n=k.length,m=k.map(([t,v],i)=>{let a,b;if(i>0)a=(v-k[i-1][1])/(t-k[i-1][0]);if(i<n-1)b=(k[i+1][1]-v)/(k[i+1][0]-t);if(loop&&i===0)a=(v-k[n-2][1])/(len-k[n-2][0]);if(loop&&i===n-1)b=(k[1][1]-v)/k[1][0];if(a===undefined)return b*.5;if(b===undefined)return a*.35;return a*b<=0?0:2*a*b/(a+b)});return t=>{let i=0;while(i<n-2&&t>k[i+1][0])i++;const h=k[i+1][0]-k[i][0],u=Math.max(0,Math.min(1,(t-k[i][0])/h));return k[i][1]*(1+2*u)*(1-u)**2+m[i]*h*u*(1-u)**2+k[i+1][1]*u*u*(3-2*u)+m[i+1]*h*u*u*(u-1)}};
-export const grabbed=(THREE,node,names,S,arm,idle)=>{
+export const grabbed=(THREE,node,names,S,arm,idle,moves=MOVES)=>{
  const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Qn=()=>new THREE.Quaternion(),wp=n=>V().setFromMatrixPosition(node[n].matrixWorld),wq=n=>node[n].getWorldQuaternion(Qn()),about=(a,d)=>Qn().setFromAxisAngle(a,d*D),X=V(1),Y=V(0,1),Z=V(0,0,1),turn=(r,tw=0)=>about(Y,r[1]).multiply(about(X,r[0])).multiply(about(Z,r[2])).multiply(about(Y,tw)),ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  const bind=[];node.root.traverse(b=>bind.push([b,b.position.clone(),b.quaternion.clone()]));const B={};for(const n of names)B[n]=wq(n);const LONG=wp('hand_r').distanceTo(wp('sword_tip'))+.0,set=(n,q)=>{const b=node[n];b.quaternion.copy(wq(b.parent.name).invert().multiply(q)).normalize();b.updateWorldMatrix(false,true)};
  const frame=n=>wq(n).multiply(B[n].clone().invert()),bend=(n,F,q)=>set(n,F.clone().multiply(q).multiply(F.clone().invert()).multiply(wq(n)));
@@ -86,22 +87,22 @@ export const grabbed=(THREE,node,names,S,arm,idle)=>{
   let q=wq('Hips').multiply(node[U].quaternion.clone().copy(bind.find(b=>b[0]===node[U])[2]));q.premultiply(Qn().setFromUnitVectors(node[L].position.clone().normalize().applyQuaternion(q),ua));const f=Z.clone().applyQuaternion(B[U].clone().invert()).applyQuaternion(q);f.addScaledVector(ua,-f.dot(ua)).normalize();q.premultiply(Qn().setFromAxisAngle(ua,Math.atan2(f.clone().cross(p).dot(ua),f.dot(p))));set(U,q);
   set(L,Qn().setFromUnitVectors(wp(F).sub(wp(L)).normalize(),fa).multiply(wq(L)));set(F,foot.clone().multiply(B[F]));set(s+'ToeBase',foot.clone().multiply(B[s+'ToeBase']))};
  const lowest=p=>Math.min(...SKIN.filter(([n])=>!(/Foot|Toe/.test(n)&&(n[0]==='L'?p.LF:p.RF)[3]>.5)).map(([n,r])=>node[n].getWorldPosition(V()).y-r));
- const out={};for(const [name,m] of Object.entries(MOVES)){
+ const out={};for(const [name,m] of Object.entries(moves)){
   // every number a curve of its own
   let now=structuredClone(START);const at=m.keys.map(([t,k],i)=>{if(k==='first')return null;now={...now,...structuredClone(k)};return[t,now]});if(at.at(-1)===null)at[at.length-1]=[m.len,at[0][1]];const C={};for(const k in START)C[k]=Array.isArray(START[k])?START[k].map((_,i)=>curve(at.map(([t,p])=>[t,p[k][i]]),m.loop,m.len)):curve(at.map(([t,p])=>[t,p[k]]),m.loop,m.len);
-  const get=t=>Object.fromEntries(Object.entries(C).map(([k,c])=>[k,Array.isArray(c)?c.map(f=>f(t)):c(t)])),N=Math.round(m.len*60),memR={},memL={},l=[];let wrist=0;
+  const get=t=>Object.fromEntries(Object.entries(C).map(([k,c])=>[k,Array.isArray(c)?c.map(f=>f(t)):c(t)])),fps=m.fps||60,N=Math.round(m.len*fps),memR={},memL={},l=[];let wrist=0;
   const one=t=>{for(const [b,p,q] of bind){b.position.copy(p);b.quaternion.copy(q);}node.root.updateMatrixWorld(true);const p=get(t),H=node.Hips;
    if(m.fly&&t>=m.fly[1]){/* thrown weight: only gravity bends his way */const T=m.len-m.fly[1],u=t-m.fly[1],v=(m.lands-m.fly[0]+G/2*T*T)/T;p.y=m.fly[0]+v*u-G/2*u*u;p.down=0;}
    H.position.set(p.x,p.y,p.z);H.quaternion.copy(turn(p.r,p.tw).multiply(B.Hips));H.updateWorldMatrix(false,true);
    const hF=frame('Hips');for(const n of ['Spine','Spine1','Spine2'])bend(n,hF,turn(p.s.map(v=>v/3)));const cF=frame('Spine2');bend('Neck',cF,turn(p.h.map(v=>v*.45)));bend('Head',cF,turn(p.h.map(v=>v*.55)));
    const limbs=()=>{for(const [s,f,F,k,q] of [['Left',p.lf,p.LF,p.lk,p.lp],['Right',p.rf,p.RF,p.rk,p.rp]]){const w=Math.max(0,Math.min(1,F[3])),x=s==='Left'?1:-1,a=V(...f).applyQuaternion(hF).add(wp(s+'UpLeg')).lerp(V(F[0],F[1],F[2]),w),own=hF.clone().multiply(about(X,q)),std=about(Y,x*8).multiply(about(X,q)),kn=V(...k).applyQuaternion(hF);if(w>0){kn.lerp(V(x*.18,.1,1),w*(k[1]<-.3?0:.6));own.slerp(std,w);}leg(s,a,kn,own);}
-    for(const [s,k,h,d,e,world,long,mem] of [['Right','hand_r',p.R,p.Rd,p.Re,p.dw,LONG,memR],['Left','hand_l',p.L,p.Ld,p.Le,p.LD,.62,memL]]){const a=wp(s+'Arm'),c=V(...h).applyQuaternion(cF).add(a),b=V(...d).normalize();b.lerp(b.clone().applyQuaternion(cF),1-world).normalize();c.y=Math.max(c.y,.085);const low=(long<.7?.10:.03);/* neither point nor flame goes into the ground */if(c.y+b.y*long<low){const y=(low-c.y)/long,r=Math.hypot(b.x,b.z)||1,q=Math.sqrt(1-y*y)/r;b.set(b.x*q,y,b.z*q);}const o=arm(s,k,c,b,mem,a.clone().add(V(...e).applyQuaternion(cF)));wrist=Math.max(wrist,o.wrist);}};
+    for(const [s,k,h,d,e,world,long,mem] of [['Right','hand_r',p.R,p.Rd,p.Re,p.dw,m.long||LONG,memR],['Left','hand_l',p.L,p.Ld,p.Le,p.LD,.62,memL]]){const a=wp(s+'Arm'),c=V(...h).applyQuaternion(cF).add(a),b=V(...d).normalize();b.lerp(b.clone().applyQuaternion(cF),1-world).normalize();if(s==='Right'&&p.RH[3]>0)c.lerp(V(...p.RH),Math.min(1,p.RH[3]));c.y=Math.max(c.y,.085);const low=(long<.7?.10:.03);/* neither point nor flame goes into the ground */if(c.y+b.y*long<low){const y=(low-c.y)/long,r=Math.hypot(b.x,b.z)||1,q=Math.sqrt(1-y*y)/r;b.set(b.x*q,y,b.z*q);}const o=arm(s,k,c,b,mem,a.clone().add(V(...e).applyQuaternion(cF)));wrist=Math.max(wrist,o.wrist);}};
    limbs();for(let i=0;i<4;i++){const g=lowest(p),up=g<0?-g*(p.down>.99?1:1):-g*p.down;if(Math.abs(up)<5e-4)break;H.position.y+=up;H.updateWorldMatrix(false,true);limbs();}
    return{q:names.map(n=>node[n].quaternion.clone()),h:H.position.clone().divideScalar(S),y:H.position.y}};
   if(m.fly){const f=m.fly;m.fly=null;m.lands=one(m.len).y;m.fly=f;memR.on=memL.on=0;}
   if(m.loop)for(let i=0;i<N;i++)one(i/N*m.len);for(let i=0;i<=N;i++)l.push(one(i/N*m.len));
   if(m.loop)/* what the arms still remember of the turn before is laid over the first moments */{const e=l[N];for(let i=0;i<6;i++){const w=1-ss(i/6);l[i].q.forEach((q,n)=>q.slerp(e.q[n],w));l[i].h.lerp(e.h,w);}}
-  if(m.idle){const z=idle(0);for(let i=0;i<=N;i++){const w=ss((i/60-(m.len-m.idle))/(m.idle-1/60));if(w>0){l[i].q.forEach((q,n)=>q.slerp(z.q[n],w));l[i].h.lerp(z.h,w);}}}
+  if(m.idle){const z=idle(0);for(let i=0;i<=N;i++){const w=ss((i/fps-(m.len-m.idle))/(m.idle-1/60));if(w>0){l[i].q.forEach((q,n)=>q.slerp(z.q[n],w));l[i].h.lerp(z.h,w);}}}
   console.log(name+': lands at',m.lands?.toFixed(2)??'-','wrist up to',(wrist/D).toFixed(0));
-  out[name]={at:t=>l[Math.round(t/m.len*N)],len:m.len,loop:m.loop,fps:60,torch:m.torch??0,own:m.events.map(([t,n,side])=>({t,name:n,...(side?{side}:{})})),fade:m.fade,next:m.next,travel:m.travel,raise:m.raise,timing:m.timing};}
+  out[name]={at:t=>l[Math.round(t/m.len*N)],len:m.len,loop:m.loop,fps,frames:l,torch:m.torch??0,own:m.events.map(([t,n,side])=>({t,name:n,...(side?{side}:{})})),fade:m.fade,next:m.next,travel:m.travel,raise:m.raise,timing:m.timing};}
  for(const [b,p,q] of bind){b.position.copy(p);b.quaternion.copy(q);}node.root.updateMatrixWorld(true);return out};
