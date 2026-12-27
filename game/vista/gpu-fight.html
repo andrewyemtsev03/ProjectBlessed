@@ -28,7 +28,7 @@ html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#cdbf9f;
 <nav id="foes"></nav>
 <div id="load"><h1></h1><i><span id="bar"></span></i><p>Lighting the fire</p></div>
 <!-- whom to fight: ?enemy= in the address, or one of these, as long as he has not woken and again when it is over -->
-<script type="module">import {FOES,chosen} from './js/fight-foes.js';document.querySelector('#load h1').textContent=FOES[chosen].title;/* gpu/main.js asks which place it is */globalThis.VISTA_PLACE=/choir/.test(FOES[chosen].place||'')?'choir':'shrine';const n=document.querySelector('#foes');for(const k in FOES){const a=document.createElement('a'),q=new URLSearchParams(location.search);q.set('enemy',k);a.href='?'+q;a.textContent=FOES[k].name;if(k===chosen)a.className='now';n.append(a)}
+<script type="module">import {FOES,chosen} from './js/fight-foes.js';document.querySelector('#load h1').textContent=FOES[chosen].title;/* places only this renderer can draw */for(const f of Object.values(FOES))if(f.gpu)f.place=f.gpu;/* gpu/main.js asks which place it is */globalThis.VISTA_PLACE=(/choir|field/.exec(FOES[chosen].place)||['shrine'])[0];const n=document.querySelector('#foes');for(const k in FOES){const a=document.createElement('a'),q=new URLSearchParams(location.search);q.set('enemy',k);a.href='?'+q;a.textContent=FOES[k].name;if(k===chosen)a.className='now';n.append(a)}
 const look=()=>{const F=window.FIGHT;n.classList.toggle('off',!!F?.ready&&!(F.f.state==='sleep'||F.over>2.5))};setInterval(look,250);n.addEventListener('pointerdown',e=>e.stopPropagation())</script>
 <script type="module" src="./gpu/main.js"></script>
 <script type="module" src="./js/fight.js"></script>
