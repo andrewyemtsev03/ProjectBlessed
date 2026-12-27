@@ -33,7 +33,14 @@ window.BOTS=(()=>{const to=(F,x,z)=>{const p=F.pos,A=F.arena;const q=A.line(p.x,
   if(S==='kick'&&c<1.2&&z>-.4&&d<2.9&&(f.side*x>-.45))return c>.55?roll([-f.side,-.3],[0,1]):[0,0];
   if(S==='beam'&&(z>.2&&Math.abs(Math.atan2(x,z))<1.1)){if(c>1.75&&d>1.6){const b=F.foe.beam.angle;return Math.abs(Math.atan2(x,z)-b)*d<.75?roll([b<Math.atan2(x,z)?-1:1,0],[s,-.3]):[0,0]}return go(s*1.5,-.1)}
   return cut()};
- return{to,hit,fighter,breaker,dodge,reaper,outer,knocker,
+ /* ---- against the Bottled Hand ---- */
+ // stands still while it taps, goes when the eye shuts (late: seconds after), and comes back to it when its nails are stuck. roll: rolls instead of walking
+ const matador=(o={})=>F=>{const f=F.f,p=F.pos;if(F.fallen||F.over)return[0,0];const S=f.state,d=Math.hypot(f.x-p.x,f.z-p.z)||1,ux=(p.x-f.x)/d,uz=(p.z-f.z)/d,late=o.late??.05,t=S==='shut'?f.st:S==='leap'?.14+f.st:-1;
+  if(t>=late){const [ax,az]=f.aimed,k=Math.hypot(p.x-ax,p.z-az);if(k>1.35)return[0,0];if(!F.way||F.wayOf!==f.aimed){F.wayOf=f.aimed;let b=null;for(let i=0;i<16;i++){const a=i/16*6.283,x=Math.sin(a),z=Math.cos(a);let q=0;while(q<8&&free(F,p.x+x*(q+1)*.25,p.z+z*(q+1)*.25))q++;const v=q-Math.abs(x*ux+z*uz)*1.5-(x*ux+z*uz>.5?3:0);if(!b||v>b.v)b={v,x,z}}F.way=[b.x,b.z]}if((o.roll||t-late<.02&&late>.2)&&F.cd<=0&&F.state==='free'){F.input.queue('dodge');F.rolls=(F.rolls||0)+1}return F.way}
+  if(S==='stuck'){if(d>1.55)return to(F,f.x,f.z);if(o.greedy!==false)hit(F);return[0,0]}
+  if(S==='sleep')return to(F,f.x,f.z);if(o.greedy!==false&&d<1.5&&S==='creep'){hit(F);return[0,0]}
+  /* waits where there is stone on both sides */const home=[[-5.2,-2.7],[1.0,.6],[6.6,3.6]].sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.z)-Math.hypot(b[0]-p.x,b[1]-p.z))[0];return S==='creep'&&Math.hypot(home[0]-p.x,home[1]-p.z)>.5?to(F,...home):[0,0]};
+ return{to,hit,fighter,breaker,dodge,reaper,outer,knocker,matador,
   // rolls through the rush and does nothing else
   roller:(o={})=>F=>F.fallen||F.over?[0,0]:dodge(F,o)||[0,0],
   // stands where he is, his back to the brink, and rolls aside
