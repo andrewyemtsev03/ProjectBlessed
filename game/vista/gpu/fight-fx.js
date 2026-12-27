@@ -28,9 +28,9 @@ class Grains{
  constructor(w){this.w=w;this.P=w.fight.puffs;this.B=w.fight.bits;this.live=0;this.hot=0;this.dt=0;this.q=7;this.clear(true)}
  r(){return(this.q=(this.q*1664525+1013904223)>>>0)/2**32}
  put(q,x,y,z,vx,vy,vz,T,s,a,k,r){const i=q.at,f=q.f,o=i*12;q.at=(i+1)%q.n;f[o]=x;f[o+1]=y;f[o+2]=z;f[o+3]=T;f[o+4]=vx;f[o+5]=vy;f[o+6]=vz;f[o+7]=T;f[o+8]=s;f[o+9]=a;f[o+10]=k;f[o+11]=r;q.l[i]=T;q.born=Math.min(q.born+1,q.n);if(k===1||k===3)this.hot=Math.max(this.hot,T)}
- puff(x,y,z,vx,vy,vz,T,s,a,k=0){this.put(this.P,x,y,z,vx,vy,vz,T,s,a,k,Math.random())}
+ puff(x,y,z,vx,vy,vz,T,s,a,k=0){if(k===0&&this.w.own?.soil){k=.3;a*=.7}/* dry earth where there is no snow */this.put(this.P,x,y,z,vx,vy,vz,T,s,a,k,Math.random())}
  // snow: with every grain the rules ask for go two finer ones, for which the processor had no time
- bit(x,y,z,vx,vy,vz,T,s,k=0,a=1){this.put(this.B,x,y,z,vx,vy,vz,T,s,a,k,Math.random());if(k===0&&this.w.tier.snow>.5)for(let i=0;i<2;i++){const j=()=>1+(this.r()-.5)*.5,e=()=>(this.r()-.5)*.09;this.put(this.B,x+e(),y+e()*.5,z+e(),vx*j(),vy*j(),vz*j(),T*(.7+.5*this.r()),s*(.5+.3*this.r()),a*.8,0,this.r())}}
+ bit(x,y,z,vx,vy,vz,T,s,k=0,a=1){if(k===0&&this.w.own?.soil)k=this.r()<.22?4:2;/* clods and straw */this.put(this.B,x,y,z,vx,vy,vz,T,s,a,k,Math.random());if(k===0&&this.w.tier.snow>.5)for(let i=0;i<2;i++){const j=()=>1+(this.r()-.5)*.5,e=()=>(this.r()-.5)*.09;this.put(this.B,x+e(),y+e()*.5,z+e(),vx*j(),vy*j(),vz*j(),T*(.7+.5*this.r()),s*(.5+.3*this.r()),a*.8,0,this.r())}}
  clear(first){for(const q of [this.P,this.B]){q.l.fill(0);q.f.fill(0);q.born=0;q.at=0;q.live=0;if(!first||q.used)this.w.g.d.queue.writeBuffer(q.S,0,q.f)}this.live=this.hot=0}
  step(dt){this.dt+=dt;this.hot=Math.max(0,this.hot-dt);this.live=0;for(const q of [this.P,this.B]){let n=0;const l=q.l;for(let i=0;i<q.n;i++)if(l[i]>0&&(l[i]-=dt)>0)n++;q.live=n;this.live+=n}}
  // before each picture: what was born goes to the card, and all of them move on

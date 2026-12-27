@@ -16,7 +16,7 @@ export const sized=(e,k)=>{const R=e.root,P=R.position,up=e.update.bind(e);stage
 // his numbers laid over LOOK
 const own=(b,a=LOOK)=>{for(const k in b||{})if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k])own(b[k],a[k]);else a[k]=b[k]};
 /* ---- the place ---- */
-export async function build(ctx){const own1=globalThis.VISTA_PLACE&&FOES[chosen].gpu||FOES[chosen].place,place=await(own1?await import(own1):Q.get('place')==='shrine'||!Original.build?await import('./place-shrine.js'):Original).build(ctx);stage.place=place;stage.ctx=ctx;stage.spots=place.spots;stage.closed=!!place.closed;
+export async function build(ctx){const own1=FOES[chosen].place,place=await(own1?await import(own1):Q.get('place')==='shrine'||!Original.build?await import('./place-shrine.js'):Original).build(ctx);stage.place=place;stage.ctx=ctx;
  if(!own1&&(Q.get('place')==='shrine'||!Original.build)&&!place.parts?.hung)await dress(ctx,place);
  // listed almost dark (power), so that baked light and reflections do not count on them; fight-fx.js turns them up to so many times full.
  // he and the blows light the place like any lamp. on: they follow these points

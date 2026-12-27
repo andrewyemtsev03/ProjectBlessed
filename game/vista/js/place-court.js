@@ -1,0 +1,50 @@
+/* THE RED CANYON COURT. The courtyard of a ruined caravanserai at the bottom of a red canyon, the Broken Wheels' place: stone in assets/court/, dressing in assets/court/props/ (dressing.json says what stands where), after design/approved/place-wheel-red-canyon-court.png.
+   What a place is stands in place.js. This one has a few things of its own, plain numbers which gpu/court.js turns into light and life:
+   sunbox   {near, far}: what the fine and the wide map of the sun's shadows have to hold          cloths  what the wind throws about: awnings, banners, canvas: {geometry in metres, loose: 0..1 per corner, material}
+   falls    where sand trickles off a ledge {top, to, width}                                        birds   the vultures: {kind, pose, at, turn, scale, ground: walks about}
+   paint    how sand and dust lie on a surface is named in the options of surface() by the functions of gpu/court-paint.js */
+import * as THREE from 'three';
+import {surface} from './material.js';import {sanded,dune,rock,rag} from '../gpu/court-paint.js';
+const D='assets/court/',P=D+'props/',V=(...a)=>new THREE.Vector3(...a);
+// attributes that came packed small become plain numbers: the shadow maps, the light copy and the far patches all want to read them
+const plain=g=>{for(const [k,n] of [['position',3],['normal',3],['uv',2],['uv1',2],['color',4]]){const a=g.attributes[k];if(!a||!a.isInterleavedBufferAttribute&&a.array instanceof Float32Array)continue;if(k==='color'){const c=new Uint8Array(a.count*4);for(let i=0;i<a.count;i++){c[i*4]=a.getX(i)*255+.5;c[i*4+1]=a.getY(i)*255+.5;c[i*4+2]=a.getZ(i)*255+.5;c[i*4+3]=a.itemSize>3?a.getW(i)*255+.5:255}g.setAttribute(k,new THREE.BufferAttribute(c,4,true));/* how far sand covers it: the far, coarser shapes keep it */if(a.itemSize>3)g.userData.mask=true;continue}
+ const f=new Float32Array(a.count*n);for(let i=0;i<a.count;i++)for(let j=0;j<n;j++)f[i*n+j]=a.getComponent(i,j);g.setAttribute(k,new THREE.BufferAttribute(f,n))}g.deleteAttribute('color_1');return g};
+// what blocks the way, in the words of place.js: a box that stands askew becomes a row of circles
+const blocks=l=>l.flatMap(b=>{const [x,z]=b.at;if(b.shape==='circle')return[[x,z,b.radius]];const [a,c]=b.half,t=b.turn||0,q=Math.abs(Math.sin(t));if(q<.13||q>.99){const [u,v]=q<.5?[a,c]:[c,a];return[[x-u,z-v,x+u,z+v,b.height??3]]}const r=Math.min(a,c),L=Math.max(a,c)-r,w=a>c?t:t+Math.PI/2,n=Math.max(1,Math.ceil(L*2/r));return[...Array(n+1)].map((_,i)=>{const s=(i/n*2-1)*L;return[x+Math.cos(w)*s,z-Math.sin(w)*s,r]})});
+export async function build({assets:Q}){
+ // dry as bone: no snow, no frost, no water anywhere
+ const dry={snow:0,frost:0,glaze:0,film:0,porous:0,ground:false},stone={...dry,tint:[.64,.62,.64],vary:.42,bump:1.5,paint:sanded({dust:.55,mask:true})},sand={...dry,tint:[.74,.79,.86],vary:.14,bump:1.35,paint:dune()},prop={...dry,vary:.14,bump:1.15,paint:sanded({dust:.42})},cloth={...dry,vary:.16,foliage:.62,doubleSided:true,paint:rag()};
+ const mats={court_flag:{...stone,vary:.34,tint:[.60,.515,.475],vary:.6,bump:1.7,paint:sanded({dust:.18,mask:true,floor:true})},court_ashlar:stone,court_broken:stone,court_plaster:{...stone,vary:.42},court_carved:{...stone,bump:1.4,paint:sanded({dust:.25,mask:true})},court_drift:sand,court_sand:sand,court_rock:{...dry,vary:.18,bump:1.3,paint:rock()},
+  court_cloth_red:{...cloth,tint:[1.12,.90,.82],saturation:1.08},court_cloth_canvas:cloth,court_timber:prop,court_rope:{...prop,vary:.1},court_straw:{...dry,vary:.4,foliage:.5,doubleSided:true,sway:true},court_clay:prop,
+  // the loose red blocks were cut from redder stone than the arcades; here they come from the same quarry
+  red_boulder:{...prop,saturation:.72,tint:[1.02,1.02,1.0]},red_ledge:{...prop,saturation:.70,tint:[1.02,1.02,1.0]},wagon:{...prop,tint:[1.5,1.42,1.32]},wagon_wreck:{...prop,tint:[1.4,1.34,1.26]},cart:{...prop,tint:[1.35,1.28,1.2]},wheel:{...prop,tint:[1.35,1.28,1.2]},thorn_a:{...dry,vary:.4}};
+ for(const k of ['perched','spread','drying','walking'])mats['vulture_'+k]={...dry,vary:.1,doubleSided:true};
+ /* no snow lies here, but his own clothes ask for its picture */const [A,dress,walk,grit,floor,walls,canyon]=await Promise.all([Q.json(D+'anchors.json'),Q.json(P+'dressing.json'),Q.glb(D+'walk.glb'),Q.set('snow_02'),...['floor','walls','canyon'].map(n=>Q.glb(D+n+'.glb',stone,mats))]);
+ const root=new THREE.Group(),F={};root.add(floor,walls,canyon);await Promise.all([...new Set(dress.items.map(i=>i.file))].map(async f=>{F[f]=await Q.glb(P+f,prop,mats)}));for(const o of [walk,floor,walls,canyon,...Object.values(F)])o.traverse(m=>{if(!m.isMesh)return;const g=plain(m.geometry);if(m.material.userData.o?.sway)g.setAttribute('aSway',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count),1))});
+
+ // THE DRESSING. What is cloth, and the birds, move: they are handed on as shapes. Everything else stands
+ const cloths=[],birds=[];
+ for(const q of dress.items){const src=F[q.file].getObjectByName(q.prop);if(!src){console.warn('no such piece: '+q.prop);continue}const g=src.clone(true);g.position.set(...q.position);g.rotation.set(...q.rotation);g.scale.setScalar(q.scale||1);g.updateMatrixWorld(true);
+  if(q.group==='birds'){g.traverse(m=>{if(m.isMesh)birds.push({kind:q.prop.replace('vulture_',''),mesh:m,root:g,at:q.position,turn:q.rotation[1],scale:q.scale||1})});continue}
+  const out=[];g.traverse(m=>{if(!m.isMesh)return;const G=m.geometry,l=G.attributes.uv1,o=m.material.userData.o||{};if(o.foliage>.55&&l){const h=G.clone().applyMatrix4(m.matrixWorld),n=l.count,loose=new Float32Array(n),phase=new Float32Array(n);for(let i=0;i<n;i++){loose[i]=l.getX(i);phase[i]=l.getY(i)}/* a tail hangs from the big cloth it was torn from */cloths.push({geometry:h,loose,phase,material:m.material,name:m.name||q.prop,prop:q.prop,of:dress.items.indexOf(q),tail:/_tail_/.test(m.name+(m.parent?.name||''))});out.push(m);return}
+   if(o.sway&&l){const s=new Float32Array(l.count),k=q.scale||1;for(let i=0;i<s.length;i++)s[i]=Math.min(1,l.getX(i))**2*.42*k;m.geometry=G.clone();m.geometry.setAttribute('aSway',new THREE.BufferAttribute(s,1));m.userData.thin=true}
+   if(q.group==='dry')m.userData.thin=true});for(const m of out)m.removeFromParent();root.add(g)}
+
+ const e=A.hero_entry,cam=A.camera.game,game=(x,z,o)=>({game:[x,z],...o}),stand=[e.into_fight[0],e.into_fight[2]-4,Math.PI],start=[e.position[0],e.position[2]-6];
+ const place={id:'court',root,bounds:{min:[-18,-1,-24],max:[18,6,19]},room:{min:[-20,-.9,-22],max:[20.5,11.8,20]},sunbox:{near:{min:[-20.5,-.7,-23.5],max:[20.5,12.2,21]},far:{min:[-46,-1,-52],max:[58,62,38]}},walk:[walk],step:.6,anchors:A,solids:[...blocks(A.solids),...blocks(dress.solids)],low:dress.low,slows:dress.slows,
+  cloths,birds,falls:A.sand_falls,perches:A.perches,
+  // the hot wind of the afternoon: it comes in at the gate and runs across the court
+  wind:{dir:[.80,.60],base:2.4,gust:5.6,roll:8,start:0},lights:[],flames:[],fires:[],heat:[],drips:[],spill:[],slides:[],clouds:{size:60,dark:0},
+  belt:{color:[1,.40,.15],power:2.2,radius:.03,range:4},torch:{color:[1,.40,.12],flame:2.4,power:24,radius:.055,range:13,body:[.296,.518,24,2,.62],sparks:90},hero:{hero_cloth:{cloth:.3,foliage:0,saturation:1.12,tint:[.86,.80,.78],emissive:[0,0,0]},hero_halo:{rough:.58,tint:[2.0,1.75,1.5]}},
+  // what stands here is only where court.js begins: sun, moon, sky, air and film follow the hour (HOURS in gpu/court.js)
+  sun:{dir:A.sun.travel.map(v=>-v),color:[1,.86,.66],power:8,soft:.006},weather:{kind:'sand',amount:1},snow:{amount:0,frost:0,glaze:0,map:grit},
+  fog:{density:.0012,height:9,floor:.0003,wind:1,color:[.10,.07,.05],far:[.16,.11,.08],shafts:[.5,.4,.3],reach:44,forward:.55,top:13,veil:{density:.030,height:.75,size:6,speed:1.15}},
+  look:{ambient:[0,0,0],exp:1,bloom:.05,grain:.022,vig:.42,sharp:.36,sat:1.06,con:1.14,black:.02,shadows:[.0,.0,.0],mids:[.0,.0,.0],highs:[.0,.0,.0],near:1,bounce:1.15,mirror:1,air:.30,dust:.35,sky:[.1,.15,.25],horizon:[.3,.25,.2],glint:0,aperture:.0012,gameAperture:.0010},
+  probe:[0,2.5,0],probeLamps:0,under:()=>'stone',/* it has no recordings of its own yet: wind and steps on stone only, no drips, no snow, no gorge */hear:{auto:false,volume:.8,bridge:{pos:[400,0,400],radius:1}},trail:{depth:.06,fill:150,paths:[]},
+  // always in the middle of the picture: how far he is looked ahead is just what the camera lags behind (js/camera.js), so that he stands there running as well
+  camera:{game:{start,yaw:cam.yaw,pitch:cam.pitch,dist:cam.dist,fov:cam.fov,min:12,max:30,lift:1,ahead:1/4.2},inspect:{pos:A.camera.picture.position,target:A.camera.picture.target,fov:46}},
+  views:{picture:{pos:A.camera.picture.position,target:A.camera.picture.target,fov:46,stand:[1.5,2.2,Math.PI]},middle:game(0,1.5,{yaw:Math.PI}),entry:game(...start,{yaw:Math.PI}),edge:game(4.5,-1.5,{yaw:2.4}),gate:game(-8,-8.5,{yaw:2.6}),right:game(9.5,-1,{yaw:1.9}),left:game(-10,2,{yaw:-1.7}),
+   arcade:{pos:[7.5,2.6,-2.5],target:[14.8,2.2,-7.5],fov:50,stand},stall:{pos:[-9.4,2.6,5.4],target:[-14.2,1.1,.8],fov:46,stand},falls:{pos:[-8.5,3.2,-6.4],target:[-15.2,2.6,-11.9],fov:46,stand},well:{pos:[7.6,3.2,10.4],target:[11.6,.9,6.6],fov:46,stand},rim:{pos:[2,2.0,8],target:[-6,24,-20],fov:62,stand},vulture:{pos:[-11.6,6.9,4.6],target:[-15.85,6.0,2.35],fov:34,stand},ground:{pos:[-2.4,1.1,4.6],target:[-3.6,.05,1.2],fov:44,stand:[-3.4,1.0,2.2]}}};
+ // ?wheels=4: small wheels roll round the hero, to see them in the sand and to measure (steered by js/brokenwheel-pack.js; nobody is hurt). The fight brings its own
+ const n=Math.min(8,+new URLSearchParams(location.search).get('wheels')||0);if(n){const [{createBrokenWheel},{Pack}]=await Promise.all([import('./brokenwheel.js'),import('./brokenwheel-pack.js')]),w=[];for(let i=0;i<n;i++)w.push(await createBrokenWheel({assets:Q},{size:1.25,look:i%4,tone:.35}));const P=place.pack=new Pack(w,false);place.start=W=>{P.start(W);for(const a of w){a.shine=2.5;W.own?.roll?.(a)}};place.update=(t,dt,W)=>P.step(dt,W)}
+ return place}
