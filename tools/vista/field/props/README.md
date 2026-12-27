@@ -11,3 +11,5 @@ Make it again (heavy files stay out of the repo): `export NM=<node_modules with 
 1. `node textures.mjs <scans of the crypt props> <scans>`  2. `node near.mjs [names]`, `node far.mjs [names]`  3. `node place.mjs <folder with anchors.json of the field>`: heights, house, tree and fence line come from there; run it again if they move. It fails loudly if anything blocks inside 9.4 m.
 4. Look: `node shot.mjs <out> a.jpg:"n=hay_cart&size=900x700"` (one piece), `a.jpg:"page=stage.html&cam=game&hero=2,2&size=1600x900"` (the place; `FIELD=<folder with anchors.json>`). `stage.html` is a stand-in: its soil, wheat, flames and moon are not the game's.
 5. `node validate.mjs -t`
+
+The cart, its wheel and the cross come from Tripo: `tripo/README.md`. After `near.mjs` or `place.mjs`, run `tripo/build.mjs` again.
