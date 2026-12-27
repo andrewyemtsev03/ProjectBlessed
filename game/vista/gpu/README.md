@@ -71,7 +71,25 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 
 **Tuning.** Candle colour and strength, tints of the stone, water (`dark`, `window`: how bright the window lies in the mirror), her gaze in this room (`look.gaze`) and the pale fill (`look.glint`) stand in `js/place-choir.js`. After changing a tint or moving a piece: `node tools/vista/gpu/bake.mjs choir`.
 
-**Another place** needs a module like the two there are, a line in `main.js` that loads it, and a bake. Only if it has light or water of its own kind does it need an `own` class with `start()`, `step(dt,t)`, `before(e,dt)`, `resize(w,h)`, `tiles(e,t,w,h)`, and, if it wants them, `hours`, `gaze`, `static weather(w)`, `eye()`, `water(e,t,room,tD,prev)`, `res`.
+**Another place** needs a module like the three there are, a line in `main.js` that loads it, and a bake. Only if it has light or water of its own kind does it need an `own` class with `start()`, `step(dt,t)`, `before(e,dt)`, `resize(w,h)`, `tiles(e,t,w,h)`, and, if it wants them, `hours`, `gaze`, `grow(e,pipe)` (its own things into the G-buffer), `soil` (what the fight throws up is earth, not snow), `pool`, `static weather(w)`, `eye()`, `water(e,t,room,tD,prev)`, `res`.
+
+## The burning field
+
+`gpu.html?place=field` is the Scythecrow's field by itself, `gpu-fight.html?enemy=crow` his fight in it (`gpu:` in his line of `js/fight-foes.js` names a place for this renderer only; `fight.html` still fights him at the shrine). The place is described in `js/place-field.js`: ground, wheat and props from `assets/field/`, where and how hard it burns, camera, colours. Its `own` class is `Field` in `field.js`.
+
+| File | What it does |
+|---|---|
+| `field.js` | Puts it together. The clock (`NIGHT`), the moon: its disc, its light, and a shadow map in which whoever moves stands too (what stands still is drawn only when the moon has moved on). Hot air over the four nearest hearts of the fire. `prepare()` swaps four shader files for this place (`thru`, `wax-none`, `air`, `taa`), so the others do not pay for it |
+| `field-wheat.js`, `wgsl/wheat*.wgsl` | 44,000 clumps out of one buffer. The card finds out which are in view and in which of three shapes (full to 12 m, light to 31 m, far beyond; they dissolve into one another), and draws them in at most 44 calls into the G-buffer, near ones first. Bending: a slow sway, gusts that run over the field as waves (`gust()`, the same that lays over flames and smoke), and away from hero and enemy (`bodies`). They are in no shadow map and not in the ray buffer; stalks get darker toward the root instead |
+| `field-fire.js`, `wgsl/blaze*.wgsl` | `Blaze`: along the line the fire has eaten to stand some 130 small lights without shadow maps, each with a flicker of its own; for whatever is more than 3 m off four of them count as one. Six real lamps with shadows stand at the strongest hearts (`place-field.js`) and the small ones step back there. The flames are cards that reckon their own tongues, no picture and no gas simulation, so they stay sharp however near one stands |
+| `field-fire.js`, `wgsl/smoke*.wgsl`, `air-field.wgsl` | `Smoke`: 128 x 28 x 128 cells over 52 m, 25 steps a second, fed by the hearts, blown by the same wind. It hides what lies behind it, takes the light of ring and moon, and is thin over the circle where they fight. `air-field.wgsl` tears it into wisps |
+| `field-embers.js`, `wgsl/embers.wgsl` | In place of the storm: sparks, ash, straw in the wind, earth and embers under his boots |
+| `wgsl/taa-field.wgsl` | Smoothing that knows stalks move by themselves (else a gust smears the field), and lets blue go below nought where there is much red: `blaze-draw.wgsl` needs that, because the film turns a plain orange into peach |
+| `baked/field.bin` | As `baked/shrine.bin` |
+
+**The clock in the field.** It is always the night of the fire; the hours change who rules, moon or ring. Half past ten is the approved picture. The moon rises red at 19:12 and hangs over the farmhouse; at three it stands highest and palest and the fire is at its lowest; by day there is no sun but a brown sky behind the smoke, the smoke is thick and grey, and the ring carries the light. The table is `NIGHT` in `field.js`.
+
+**Tuning.** In `js/place-field.js`: `tone` (tint of the earth), `HEARTS` (where it burns hard), `sun.power`, `look`, `disc.size`. In `field.js`, constructor: `fire` (colour of the ring's light), `glow` (moon in the clouds), `pale` (how much paler than itself the moon lights the ground), `thick` (smoke). After a new tint or a moved piece: `node tools/vista/gpu/bake.mjs field`. **Lighter**: Q goes down to Medium and Low, which also shorten the reach of the full and the light wheat (`near` and `C` in `field-wheat.js`).
 
 ## Baking
 
@@ -159,7 +177,7 @@ High, 1920 x 1080, RTX 4070, a bot playing (`fight-perf.mjs`). fps: only the sec
 | Broken Wheel, rush | 109 | 10.0 | 8.4 |
 | Broken Wheel, crash | | 10.1 | 8.3 |
 | Scythecrow, scythes | 112 | 9.5 | 8.2 |
-| Scythecrow, burning | | 9.7 | 8.1 |
+| Scythecrow, burning (both at the shrine; in his field see below) | | 9.7 | 8.1 |
 | Last Door, waiting | 128 | | 8.1 |
 | Last Door, beam | 116 | | 8.9 |
 | Bottled Hand, waiting | 127 | | 7.9 |
@@ -174,6 +192,8 @@ Where it went, third of three tolls, ms before > now: light 2.26 > 1.47, G-buffe
 The script takes 6 to 8 ms of a picture with other programs at work beside it. What bending the bodies costs there, before > now: Bellwraith 1.9 > .04 ms, Broken Wheel 1.4 > .04, Scythecrow 1.3 > .14, Last Door .7 > .02, Bottled Hand .9 > .04, Lady 2.0 > .08.
 
 In the crypt, her gaze, ms: light 1.74 (all candle lamps in it), G-buffer .98, shadows .88, her glass .74, wet stone's mirrors .70, the room upside down for the water .58, water .26. Water and candle points at rest: .02 to .04 % of the pixels stir by more than 24 of 255 (the shrine: .05 to .23); with everything alive .01 to .04 % flash up for a single picture.
+
+In the field, at 2560 x 1440 (High, the Scythecrow fighting; other programs were at work on the card all day, so only bursts in moments when it was idle count): 9.0 to 9.9 ms while he waits, 9.5 to 9.7 with the scythes turning, 9.7 to 10.2 while he burns, that is 98 to 111 fps; Medium 8.8, Low 5.7. Walking there without him keeps step with a 144 Hz display. Where it goes, scythes, ms: wheat 2.0 (full shape .9, light .5, far .8), light 1.75 (the six fire lamps and the torch 1.2, the 130 small fires .4), G-buffer 1.24 (nearly all of it the soil), air and smoke .85, smoothing of the light .9, everything else together 2. **A fight in the field draws at .86 of the screen** instead of .9 (`prepare()` in `field.js`; `?full` draws every pixel).
 
 The clock, the clearer warnings and the steel scythes changed none of this: measured right after one another against the version before, each moment lies within .4 ms.
 
