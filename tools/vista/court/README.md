@@ -30,10 +30,13 @@ Done
 - Awnings and sail with painted, patched cloth, folds and torn edges (`awnings.glb`); carpets over the near and the left wall (`carpet.glb`).
 - Near left corner: high broken wall with carpet and vulture, greater rocks, fallen dressed blocks (`blocks_a.glb`); blind bays on the short ends of both buildings.
 - Second look at the paving: stones lie free with sand in the joints, less pink; loose stones are broken pieces, not cubes.
+- High canyon: harder ledges, deeper beds, broken steps over the rim; hole above the gate closed. Heavy pieces thinned.
+- Stills: `shots/quality_beside_approved.jpg`, `quality_game_camera.jpg` (before and now), `quality_near.jpg`. The other stills in `shots/` show the court before this pass.
 
-Next
-- Canyon: close the hole above the gate, stronger strata.
-- Bring the triangles down to about 2 million.
+Next (not begun, nothing is half built)
+- Canyon over the rim is still plain when one looks straight up.
+- The angle of the approved picture stands above the near-left corner, so carpet, vulture and great rocks show only from the game camera.
+- Stone of the arcades could be a little warmer in the shade.
 
 ## Measures
 Metres, Y up, camera looks toward -Z, screen right +X. Origin in the middle of the court, flagstones at y 0.
@@ -58,9 +61,9 @@ Metres, Y up, camera looks toward -Z, screen right +X. Origin in the middle of t
 ## Budgets
 | | MB | triangles |
 |---|---|---|
-| floor.glb | 14.3 | 283,993 |
-| walls.glb | 16.9 | 292,420 |
-| canyon.glb | 7.8 | 123,744 |
-| 28 prop files (47 props) | 24 | 125 placed pieces: 993,300; all low 456,596 |
+| floor.glb | 12.6 | 277,830 |
+| walls.glb | 11.7 | 81,888 |
+| canyon.glb | 8.5 | 160,028 |
+| prop files (69 props) | 60 | 197 placed pieces: 2,291,807; all low 874,994 |
 
-The placed place is about 1.69 million triangles, 1.16 million with every low version. All files 63 MB, 45 of them textures.
+With everything full the placed place is 2.81 million triangles, with every low version 1.39 million. The renderer makes its own lighter versions when it bakes and draws those far off. All files 93 MB, 70 of them textures.

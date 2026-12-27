@@ -143,20 +143,21 @@ def relief(s,y,P,far):
         m=g==gi;a,b,e,t=cell(s[m]+.10*yy[m],3.9,100+gi);d[m]+=a*.62+b*t*1.25-.42*np.exp(-(e/.13)**2);cr[m]=np.maximum(cr[m],.8*np.exp(-(e/.22)**2))
     for ki in np.unique(k):
         m=k==ki;a,b,e,t=cell(s[m]+ki*3.7,2.1,300+ki);d[m]+=a*.11+b*t*.20-.10*np.exp(-(e/.09)**2)
-    d+=HARD[k]*.36-.10*np.exp(-(np.minimum(f,1-f)*(YS[k+1]-YS[k])/.08)**2);d+=1.9*fbm(np.c_[s*.05,y*.02,0*s],7,3)+.15*fbm(P*[.9,1.6,.9],8,3)+(0 if far else .05*fbm(P*[3.1,5,3.1],9,2));return d,k,cr
+    d+=HARD[k]*(.62+.45*np.clip((y-12)/14,0,1))-.24*np.exp(-(np.minimum(f,1-f)*(YS[k+1]-YS[k])/.13)**2);d+=1.9*fbm(np.c_[s*.05,y*.02,0*s],7,3)+.15*fbm(P*[.9,1.6,.9],8,3)+(0 if far else .05*fbm(P*[3.1,5,3.1],9,2));return d,k,cr
 def cliff(p,obj,line,H0,rng_seed,ds=.24,fine_top=15.):
     L=np.asarray(line,float);q=np.r_[0,np.cumsum(np.hypot(*np.diff(L,axis=0).T))];s=np.arange(0,q[-1],ds);c=np.c_[np.interp(s,q,L[:,0]),np.interp(s,q,L[:,1])];kk=np.hanning(int(3.2/ds)|1);kk/=kk.sum();pad=len(kk)//2;cp=np.pad(c,((pad,pad),(0,0)),mode='reflect',reflect_type='odd');c=np.c_[np.convolve(cp[:,0],kk,'valid'),np.convolve(cp[:,1],kk,'valid')];t=np.gradient(c,axis=0);t/=np.linalg.norm(t,axis=1,keepdims=True);n=np.c_[t[:,1],-t[:,0]]
-    ys=np.r_[np.arange(-1.2,fine_top,.24),np.arange(fine_top,28,.5),np.arange(28,72,1.0)];lean=lambda y:-.075*np.clip(y,0,99)-.9*sm(16,17.2,y)-1.3*sm(31,32.5,y)
+    ys=np.r_[np.arange(-1.2,fine_top,.24),np.arange(fine_top,30,.36),np.arange(30,72,.62)];lean=lambda y:-.075*np.clip(y,0,99)-.9*sm(16,17.2,y)-1.3*sm(31,32.5,y)
     # how high the rim may stand: the edge of the shadow on the floor decides
     h=np.zeros(len(s));y=np.full(len(s),20.)
     for _ in range(12):
         off=lean(y)+.3;X=c+n*off[:,None];h=np.minimum(H0(s),np.maximum(HMAX(X[:,0],X[:,1]),3.));y=.5*y+.5*h
     h=h+.0*s;SS,YY=np.meshgrid(s,ys);C=np.repeat(c[None],len(ys),0).reshape(-1,2);Nn=np.repeat(n[None],len(ys),0).reshape(-1,2);hh=np.repeat(h[None],len(ys),0).ravel();S_,Y_=SS.ravel(),YY.ravel();ov=np.maximum(Y_-hh,0);yy=np.minimum(Y_,hh)
-    P=np.c_[C[:,0],yy,C[:,1]];d,k,cr=relief(S_,yy,P,False);d=np.minimum(d,1.15+.05*np.clip(yy-8,0,20));d=d*(1-.0*ov)+lean(yy);d-=ov*1.0;yy=yy+np.where(ov>0,.35*fbm(np.c_[S_*.5,ov*.5,0*S_],12,3)+.02*ov,0);P=np.c_[C[:,0]+Nn[:,0]*d,yy,C[:,1]+Nn[:,1]*d]
+    P=np.c_[C[:,0],yy,C[:,1]];d,k,cr=relief(S_,yy,P,False);d=np.minimum(d,1.15+.05*np.clip(yy-8,0,20));d=d*(1-.0*ov)+lean(yy);kt=np.clip(np.searchsorted(YS,Y_*1.25+.6*fbm(np.c_[S_*.12,0*S_,0*S_],19,3))-1,0,119);ca,cb,ce,ct=cell(S_+kt*2.3,3.1,512);d-=ov*1.0+np.clip(ov/1.2,0,1)*(1.5*(.42+HARD[kt])+.55*(1+ca)+.8*np.exp(-(ce/.2)**2));         # over the rim it goes back in broken steps, never forward: the rim makes the shadow on the floor
+    yy=yy+np.where(ov>0,.35*fbm(np.c_[S_*.5,ov*.5,0*S_],12,3)+.02*ov,0);P=np.c_[C[:,0]+Nn[:,0]*d,yy,C[:,1]+Nn[:,1]*d]
     I=np.arange(len(P)).reshape(SS.shape);a,b,c_,e=I[:-1,:-1].ravel(),I[:-1,1:].ravel(),I[1:,1:].ravel(),I[1:,:-1].ravel();F=np.r_[np.c_[a,b,c_],np.c_[a,c_,e]];tt=P[F];fn=np.cross(tt[:,1]-tt[:,0],tt[:,2]-tt[:,0]);mid=S_[F].mean(1);nf=Nn[F].mean(1)
     if (fn[:,0]*nf[:,0]+fn[:,2]*nf[:,1]).sum()<0:F=F[:,::-1];fn=-fn
     l=np.linalg.norm(fn,axis=1);ok=l>1e-9;F,fn,mid=F[ok],fn[ok]/l[ok][:,None],mid[ok];flat=np.abs(fn[:,1])>.72
-    seg=np.clip((mid/q[-1]*max(1,round(q[-1]/26))).astype(int),0,99);B=BAND[k];tone=np.where((B>.82)[:,None],[1.0,.88,.80],np.where((B<.25)[:,None],[.66,.50,.47],[.86,.70,.64]))*(1-.35*cr[:,None])
+    seg=np.clip((mid/q[-1]*max(1,round(q[-1]/26))).astype(int),0,99);B=BAND[k];tone=np.where((B>.82)[:,None],[1.0,.90,.80],np.where((B<.25)[:,None],[.58,.43,.41],[.86,.70,.64]))*(1-.35*cr[:,None])
     ps=pillar(S_,Y_);pe=np.r_[0,np.cumsum(np.random.default_rng(77).uniform(.45,1.6,500)*7.6)]-20;pc=np.clip(np.searchsorted(pe,ps[F].mean(1)),0,500);PO=np.random.default_rng(78+rng_seed).random((501,2))
     out_=np.abs(fn[:,0]*nf[:,0]+fn[:,2]*nf[:,1])/np.maximum(np.hypot(nf[:,0],nf[:,1]),1e-6);way=np.where(np.abs(fn[:,1])>.80,2,np.where(out_<.55,1,0))          # laid on from the front, from the side, from above
     for sg in np.unique(seg):
