@@ -11,4 +11,6 @@ The burning field: `field.html`, `build_field.py <work> <repo> [group ...]` (mak
 
 The glassworks: `glassworks.html`, `build_glassworks.py <work> <repo> [group ...]` (makes `game/vista/snd/glassworks/`; the echo is the group `hall_ir`), `check_choir.py <work> <repo> glassworks` (writes `report-glassworks.md`) and `run-glassworks.mjs <folder with playwright-core installed> <out> [demo room hero glass files]` (records the demo and the breaking glass, checks the place).
 
+The reliquary ossuary: `ossuary.html`, `build_ossuary.py <work> <repo> [group ...]` (makes `game/vista/snd/ossuary/`; the echo is the group `tomb_ir`), `check_choir.py <work> <repo> ossuary` (writes `report-ossuary.md`) and `run-ossuary.mjs <folder with playwright-core installed> <out> [demo room hero glass files]`.
+
 Python needs numpy, scipy, soundfile, pyloudnorm and imageio-ffmpeg (which brings its own ffmpeg).

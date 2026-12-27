@@ -21,6 +21,12 @@ Colour, normal, and a packed map (R occlusion, G roughness, B height), 1K or 2K.
 ## Shrine props
 The knight, the alcove, the brazier, the posts, the waymarker and the bridge: made by the studio, partly with Meshy. The small dressing (lantern, crooks, torch, candles, ribbons, swords, offerings, thorn, grass, crows): modelled by the studio in code, with Poly Haven textures (CC0). Sources and licences are in `assets/shrine/props/CREDITS.md`.
 
+## The Reliquary Ossuary
+The Bottled Hand's place (`assets/ossuary/`): made by the studio in code, with models generated with Tripo from sheets painted with ChatGPT after the approved picture, and Poly Haven textures (CC0). Sources and licences are in `assets/ossuary/CREDITS.md` and `assets/ossuary/props/CREDITS.md`.
+
+## Red canyon court
+The stone, sand, canyon and props of the Broken Wheels' fight place (`assets/court/`): made by the studio, the sculpted props partly with Tripo and ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/court/CREDITS.md`.
+
 ## Hero
 The owner's hero from the painted game (`js/hero.js`, `js/cape.js`, `assets/hero/`). Sources and licences are in `assets/hero/CREDITS.md`.
 
@@ -34,6 +40,9 @@ The Scythecrow (`assets/crow/`, `js/scythecrow.js`): made by the studio, partly 
 The Bottled Hand (`assets/hand/`, `js/bottledhand.js`): made by the studio, partly with Meshy. Sources and licences are in `assets/hand/CREDITS.md`.
 
 Our Lady of the Fallen Window and her pillars (`assets/lady/`, `js/lady.js`): made by the studio, partly with Meshy and ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/lady/CREDITS.md`.
+
+## Glassworks
+The Last Door's glassworks (`assets/glassworks/`): made by the studio in code, partly with Tripo from pictures painted with ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/glassworks/CREDITS.md`.
 
 ## Sound
 Wind, fire, chains, cloth, steps, drips, snow slides and crows in `snd/`, played by `js/sound.js`. Sources and licences are in `snd/` (see the credits file there).

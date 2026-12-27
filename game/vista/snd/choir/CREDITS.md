@@ -12,7 +12,7 @@ All of them were cut, slowed or sped up, filtered, layered and levelled by Odile
 | R22-15-Noisy Dull Wind | room_air | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Nature_Wind |
 | R27-33-Torch Pulled Back and Forth | candle_gutter | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Fire |
 | FIREBurn_Fire burning with rumble; without crackle_CS_USC | candle_bed | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_FIRE |
-| 729395__heckfricker__campfire-01 | wax_tick | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/soundica-fs-729395-campfire-01 |
+| 729395__heckfricker__campfire-01 | wax_tick | heckfricker (Freesound 729395) | https://archive.org/details/soundica-fs-729395-campfire-01 |
 | R10-35-Footsteps in Deep Snow | snow_clump | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Footsteps_2 |
 | R10-53-Slow Deliberate Footsteps | step_water, step_water_run, roll_water | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Footsteps_2 |
 | FEETHmn-Samsung Galaxy Smartphone, CU_Cold Puddle, Splashes_Nicholas Judy_TDC | drip_water, drip_stone, candle_drown, stone_grit, step_water, step_water_run, roll_water, slide_water, fall_water, rise_water | Nicholas A. Judy, The Designer's Choice | https://archive.org/details/designers-choice-complete |

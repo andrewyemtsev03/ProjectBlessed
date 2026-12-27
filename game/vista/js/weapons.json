@@ -10,7 +10,7 @@
   "damage": "from, to", "weight": "1 is a stroke of the longsword: how it pushes, how much it counts towards a stagger, how hard the camera takes it", "stop": "seconds the blow holds time still",
   "glint": "how bright the way of the blade in the air is at least, however dark it is there. 0 or left out: only as the lamps have it",
   "shine": "the light a blade at rest in his hand catches where it is dark. 0 or left out: none",
-  "glow": "what lives in its cracks: how strongly it shows at rest (1 is the model's own light, dull even close by), how much of that more beside a fire (lit), how many times that where it lies on the ground (lies), and what a strike and a hit add, how fast it cools (1/s), its colour, and as a lamp: at rest, in a strike, after a hit, how far that reaches (range, metres) and how high over the blade it hangs (up). The way of the blade in the air has its colour from this lamp; trail: how much stronger than steel it is drawn",
+  "glow": "what lives in its cracks: how strongly it shows at rest (1 is the model's own light, dull even close by), how much of that more beside a fire (lit), how many times that where it lies on the ground (lies), and what a strike and a hit add, how fast it cools (1/s), its colour, and as a lamp: at rest, in a strike, after a hit, how far that reaches (range, metres) and how high over the blade it hangs (up). The way of the blade in the air has its colour from this lamp; trail: how strongly it is drawn, 1 as steel; the stronger, the paler",
   "pick": "(above) reach: from how far he goes to a thing, up: how much higher or lower it may lie, lies: which way a weapon for both hands points as pickup_two lifts it, against his face (radians, measured from the clip)",
   "ground": "(above) the lamp of a torch that lies: how far over the flame's foot, how wide the flame is, metres, and how strong (up, 1 as in his hand). The wider, the less it burns out the snow beside it; farther off nothing changes",
   "burn": "each: harm a second, for: seconds. Struck again it starts anew, it does not add up",
@@ -43,7 +43,7 @@
   },
   "thornblade": {
    "name": "Thorn-iron blade", "hands": "two", "thick": 0.24, "grace": 0.45, "stand": 1.25, "step": [1.7, 1.25, 1.1], "damage": [64, 82], "weight": 2, "stop": 0.13, "arc": 1.9, "sound": "thorn",
-   "glow": {"rest": 2.2, "lit": 1.2, "lies": 3, "strike": 1.5, "hit": 3, "cools": 2.4, "color": [1, 0.03, 0.06], "lamp": [0.05, 1.7, 0.5], "range": 1.5, "up": 0.42, "trail": 1.6},
+   "glow": {"rest": 2.2, "lit": 1.2, "lies": 3, "strike": 1.5, "hit": 3, "cools": 2.4, "color": [1, 0.075, 0], "lamp": [0.05, 1.2, 0.35], "range": 1.3, "up": 0.25, "trail": 0.4},
    "moves": {
     "l": [{"clip": "thorn_1", "dir": 1}, {"clip": "thorn_2", "dir": -1}, {"clip": "thorn_3", "dir": 1, "damage": [84, 106], "weight": 2.6, "stop": 0.15, "arc": 2.4}],
     "r": [{"clip": "thorn_rip", "dir": 1, "arc": 1.3}, {"clip": "thorn_bury", "dir": 1, "arc": 0.7, "damage": [122, 154], "weight": 3.6, "stop": 0.18}, {"clip": "thorn_lunge", "dir": 1, "arc": 0.6, "lunge": [2.5, 2.05, 2.05], "damage": [78, 100], "weight": 2.2}]
