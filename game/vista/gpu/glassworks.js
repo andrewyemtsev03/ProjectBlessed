@@ -27,7 +27,7 @@ export class Glassworks{
  get soil(){return true}/* what the fight throws up is wet dirt, no snow (fight-fx.js) */
  get burning(){return this.kilns.k}
  start(){this.kilns.warm()}
- resize(w,h){this.back?.destroy();this.back=this.w.g.tex('behind the glass',w,h,'rgba16float')}
+ resize(){}
  /* blow: {dir:[x,z], hard:0..4} which way the splinters are driven */item(i,state='gone',blow={}){const J=this.p.jars,j=J[i],out=[];if(!j)return out;const go=(k,s)=>{if(this.glass.state[k]===s)return;if(s==='broken'&&this.glass.state[k]==='whole'&&J[k].glass)this.bits.burst(J[k],blow.dir,blow.hard??1.2);if(s==='broken'&&this.glass.state[k]==='whole')this.w.weather.calls.push(['shatter',/^carboy/.test(J[k].kind)?'carboy':/^bottle/.test(J[k].kind)?'bottle':/^rack|crate|bench/.test(J[k].kind)?'rack':'scatter',{pos:J[k].at.slice(),weight:Math.min(1.5,.5+J[k].height*.4)}]);this.glass.set(k,s);out.push(k)};go(i,j.glass||state!=='broken'?state:'gone');/* what stood on it does not hang in the air */J.forEach((q,k)=>{if(q.on===i){if(state!=='whole'&&q.glass&&this.glass.state[k]==='whole')this.bits.burst(q,blow.dir,blow.hard??1.2);go(k,state==='whole'?'whole':'gone')}});/* all of it stands again: the floor is swept */if(state==='whole'&&!this.glass.state.some((s,k)=>s!=='whole'&&!J[k].broken))this.bits.clear();return out}
  near(x,z,r){return this.p.jars.map((j,i)=>i).filter(i=>this.glass.state[i]==='whole'&&Math.hypot(this.p.jars[i].at[0]-x,this.p.jars[i].at[2]-z)<r)}
  surge(i,k){this.kilns.surge(i,k)}
@@ -36,6 +36,6 @@ export class Glassworks{
  before(e,dt){this.kilns.sim(e,dt)}
  tiles(){}
  get res(){return{}}
- // on the lit picture, before haze and film: the fire in the mouths and the steam. What stands behind the glass is kept as a picture of its own, for it bends what one sees through it
- water(e,t,room,tD){const g=this.w.g,s=g.pass(e,'kiln fire',[t.lit]);this.kilns.draw(s,tD);this.steam.draw(s,tD);s.end();e.copyTextureToTexture({texture:t.lit},{texture:this.back},[this.w.pipe.iw,this.w.pipe.ih]);return t.lit}
+ // on the lit picture, before haze and film: the fire in the mouths and the steam. What the glass bends at its rim is taken from the picture before this one (back): nobody sees that it is a moment old, and it saves a copy of the whole screen
+ water(e,t,room,tD,prev){const g=this.w.g,s=g.pass(e,'kiln fire',[t.lit]);this.kilns.draw(s,tD);this.steam.draw(s,tD);s.end();this.back=prev;return t.lit}
 }

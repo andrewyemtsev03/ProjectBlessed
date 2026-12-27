@@ -6,7 +6,7 @@
 struct Jar{M:mat4x4f,K:vec4f}// K: -, seed, how clean, 1/how high it is
 @bind var<storage,read> J:array<Jar>;
 @bind var<storage,read> S:array<vec4f>;// place, colour of the glass (four bytes) | which way it faces
-@bind var tB:texture_2d<f32>;// what stands behind (glassworks.js)
+@bind var tB:texture_2d<f32>;// the picture before this one, for what stands behind (glassworks.js)
 struct O{@builtin(position) p:vec4f,@location(0) w:vec3f,@location(1) n:vec3f,@location(2) c:vec3f,@location(3) l:vec3f,@location(4) @interpolate(flat) i:u32}
 @vertex fn vs(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->O{let A=S[v*2u];let M=J[i].M;let w=M*vec4f(A.xyz,1.);return O(F.uVP*w,w.xyz,(M*vec4f(S[v*2u+1u].xyz,0.)).xyz,unpack4x8unorm(bitcast<u32>(A.w)).rgb,A.xyz,i);}
 fn hidden(p:vec4f)->bool{return linZ(textureLoad(tD,vec2i(p.xy),0))<1./p.w-.004;}
@@ -20,8 +20,8 @@ fn hidden(p:vec4f)->bool{return linZ(textureLoad(tD,vec2i(p.xy),0))<1./p.w-.004;
  let R=reflect(-V,N);let through=select(vec3f(1.),tint*tint,inner);
  for(var k=0;k<3;k++){let m=mouthSeen(k,o.w,R,.05,.10);let D=L[k].p.xyz-o.w;let d2=dot(D,D);let l=D/sqrt(d2);let E=L[k].c.rgb/(1.+d2*.028);let sh=shTap(k,o.w+G*.05,.12);
   if(m>0.){c+=L[k].c.rgb*m*sh*(fr*.62+.012)*through;}
-  /* light that goes in on the far side and is gathered on this one: a warm patch low in the belly, on the side away from the fire */let bend=refract(-V,N,.80);let cau=pow(sat(dot(bend,l)),9.);let side=sat(dot(G,-l)*.6+.4);c+=mix(E,vec3f(luma(E))*vec3f(1.,.8,.42),.45)*sh*tn*(cau*(.050+.16*edge)+side*side*side*edge*.030+edge*.003+(limb*.004+.0011)*body)*select(1.,.5,inner);}
- let up=smoothstep(.10,.55,R.y);c+=sky(R)*up*fr*open*1.6*through;c+=F.uMoonCol*moonTap(o.w+G*.06)*cloud(o.w)*pow(sat(dot(N,normalize(F.uMoonDir+V))),900.)*(8.+80.*fr)*mix(vec3f(1.),tint,select(.12,.9,inner));/* and the night in the glass: green even where nothing burns */c+=F.uMoonCol*mix(.45,1.,cloud(o.w)*5.)*tn*(edge*.026+(limb*.042+.0085)*body);
+  /* light that goes in on the far side and is gathered on this one: a warm patch low in the belly, on the side away from the fire */let bend=refract(-V,N,.80);let cau=pow(sat(dot(bend,l)),9.);let side=sat(dot(G,-l)*.6+.4);c+=mix(E,vec3f(luma(E))*vec3f(1.,.8,.42),.45)*sh*tn*(cau*(.050+.16*edge)+side*side*side*edge*.030+edge*.003+(limb*.0032+.00035)*body)*select(1.,.5,inner);}
+ let up=smoothstep(.10,.55,R.y);c+=sky(R)*up*fr*open*1.6*through;c+=F.uMoonCol*moonTap(o.w+G*.06)*cloud(o.w)*pow(sat(dot(N,normalize(F.uMoonDir+V))),900.)*(8.+80.*fr)*mix(vec3f(1.),tint,select(.12,.9,inner));/* and the night in the glass: green even where nothing burns */c+=F.uMoonCol*mix(.45,1.,cloud(o.w)*5.)*tn*(edge*.026+(limb*.042+.0095)*body);
  // every other lamp: a point of light, on the outside and once more on the far wall
  for(var i=3;i<i32(F.uLN);i++){let D=L[i].p.xyz-o.w;let d2=dot(D,D);let r=L[i].c.w;if(d2>r*r){continue;}let l=D/sqrt(d2);let s=shTap(i,o.w,.10);if(s<=0.){continue;}let E=L[i].c.rgb*atten(d2+.06,r)*s;c+=E*(pow(sat(dot(N,normalize(l+V))),300.)*9.*(fr+.02)*through+tint*(limb*.030+.004*abs(dot(G,l))));}
  // the rim: thick glass, in which the place behind it stands bent
