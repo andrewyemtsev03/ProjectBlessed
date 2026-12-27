@@ -12,12 +12,12 @@ def load(p,n):
  return o,Q
 H,_=load(f,'thick');L,Q=load(t,'thin');tri=np.empty(len(L.data.polygons)*3,'i4');L.data.polygons.foreach_get('vertices',tri);tri=tri.reshape(-1,3);print(name,Q.min(0).round(2),Q.max(0).round(2),len(tri),flush=True)
 # JAW: 0 skull .. 1 lower jaw, spread over throat and cheek like warmth between what is surely the one and surely the other
-HINGE={'fire':(-.32,.72),'ice':(-.45,.92)}[name];hy,hz=HINGE;x,y,z=Q.T;d=np.hypot(y-hy,z-hz);phi=np.degrees(np.arctan2(hy-y,z-hz))
-jaw=(z>hz+.15)&((phi>36)|((phi>30)&(d<1.72)))&(d>.55);skull=((phi<17)&(z>hz-.1))|((phi<35)&(d>1.76)&(z>hz+.5))|((y>hy-.05)&(z<=hz))|(z<-.75);jaw&=~skull
+HINGE={'fire':(-.25,.55),'ice':(-.20,.75)}[name];hy,hz=HINGE;x,y,z=Q.T;d=np.hypot(y-hy,z-hz);phi=np.degrees(np.arctan2(hy-y,z-hz))# phi: how far below the line from the hinge to the snout. The fangs reach down to 28 degrees, the tongue lies below 31
+jaw=(z>hz+.15)&((phi>35)|((phi>30)&(d>1.25)))&(d>.75);skull=((phi<14)&(z>hz-.1))|((phi<29.5)&(d>1.45)&(z>hz+.5))|((y>hy-.05)&(z<=hz))|(z<-.65);jaw&=~skull
 from scipy.sparse import coo_matrix,diags;from scipy.sparse.linalg import cg
 n=len(Q);e=np.concatenate([tri[:,[0,1]],tri[:,[1,2]],tri[:,[2,0]]]);w=1/np.maximum(np.linalg.norm(Q[e[:,0]]-Q[e[:,1]],axis=1),1e-3);A=coo_matrix((np.r_[w,w],(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),shape=(n,n)).tocsr();D=np.asarray(A.sum(1)).ravel();fix=jaw|skull;free=~fix;J=np.where(jaw,1.,0.);Lp=diags(D)-A;b=-(Lp[free][:,fix]@J[fix]);u,info=cg(Lp[free][:,free]+diags(np.full(free.sum(),1e-6)),b,rtol=1e-5,maxiter=4000);J[free]=np.clip(u,0,1);J=J*J*(3-2*J);print('jaw',jaw.sum(),'skull',skull.sum(),'between',free.sum(),info,flush=True)
-# TONGUE: what hangs out over the lower teeth
-tz={'fire':(1.55,2.70),'ice':(1.45,2.05)}[name];T=np.where(jaw&(abs(x-np.median(x[jaw&(z>tz[1]-.35)]) if (jaw&(z>tz[1]-.35)).any() else x)<.30),np.clip((z-tz[0])/(tz[1]-tz[0]),0,1),0) if name=='fire' else np.where(jaw&(phi<41.5)&(d>.9)&(abs(x)<.12)&(z>1.5),np.clip((z-tz[0])/(tz[1]-tz[0]),0,1),0)
+# TONGUE: how far out on it a corner is, 0 at the root .. 1 at the tips, by the way there over the skin: so no neighbour is left behind when she draws it in. TIPS: where its two ends are
+TIPS={'fire':(1.95,1.50),'ice':(2.45,1.70)}[name];from scipy.sparse.csgraph import dijkstra;ln=np.linalg.norm(Q[e[:,0]]-Q[e[:,1]],axis=1)+1e-6;ends=np.where((z>TIPS[0])&(phi>30.5)&(y<hy-.7)&(abs(x)<.7))[0];q=np.r_[e[:,0],np.full(len(ends),n)];r_=np.r_[e[:,1],ends];G=coo_matrix((np.r_[ln,ln,Q[ends,2].max()-Q[ends,2]+1e-4,Q[ends,2].max()-Q[ends,2]+1e-4],(np.r_[q[:len(e)],r_[:len(e)],q[len(e):],r_[len(e):]],np.r_[r_[:len(e)],q[:len(e)],r_[len(e):],q[len(e):]])),shape=(n+1,n+1)).tocsr();way=dijkstra(G,indices=n)[:n];T=np.clip(1-way/TIPS[1],0,1);T[~np.isfinite(T)]=0;J=np.maximum(J,np.clip(T*6,0,1));print('tongue',len(ends),'ends',(T>0).sum(),'corners, skull among them',(skull&(T>.1)).sum(),flush=True)
 import xatlas
 at=xatlas.Atlas();at.add_mesh(Q.astype('f4'),tri.astype('u4'));co=xatlas.ChartOptions();co.max_iterations=2;co.max_cost=3.0;po=xatlas.PackOptions();po.resolution=N;po.padding=6 if N>2048 else 4;po.bilinear=True;po.rotate_charts=True;at.generate(chart_options=co,pack_options=po);vm,ix,uv=at[0];uv=uv/(1 if uv.max()<=1.001 else np.array([at.width,at.height]));print('islands',at.chart_count,'pages',at.atlas_count,flush=True)
 ul=L.data.uv_layers.new(name='UVMap');ul.data.foreach_set('uv',uv[ix.ravel()].astype('f4').ravel())
@@ -26,9 +26,10 @@ np.savez(os.path.join(out,'head.npz'),p=Q[vm].astype('f4'),n=nr[vm].astype('f4')
 if N>0 and '--no' not in sys.argv:
  m=bpy.data.materials.new('thin');m.use_nodes=True;L.data.materials.clear();L.data.materials.append(m);nt=m.node_tree;tn=nt.nodes.new('ShaderNodeTexImage');nt.nodes.active=tn
  S.render.engine='CYCLES';S.cycles.use_denoising=False;S.render.use_persistent_data=True
- q=bpy.context.preferences.addons['cycles'].preferences;q.compute_device_type='OPTIX';q.get_devices()
- for d_ in q.devices:d_.use=True
- S.cycles.device='GPU';hm=H.data.materials[0];hn=hm.node_tree;bs=next(n for n in hn.nodes if n.type=='BSDF_PRINCIPLED');om=next(n for n in hn.nodes if n.type=='OUTPUT_MATERIAL');em=hn.nodes.new('ShaderNodeEmission');tex=lambda w:next(n for n in hn.nodes if n.type=='TEX_IMAGE' and w in n.image.name)
+ cpu='--cpu' in sys.argv# when the graphics card has other work
+ if not cpu:q=bpy.context.preferences.addons['cycles'].preferences;q.compute_device_type='OPTIX';q.get_devices()
+ for d_ in ([] if cpu else q.devices):d_.use=True
+ S.cycles.device='CPU' if cpu else 'GPU';hm=H.data.materials[0];hn=hm.node_tree;bs=next(n for n in hn.nodes if n.type=='BSDF_PRINCIPLED');om=next(n for n in hn.nodes if n.type=='OUTPUT_MATERIAL');em=hn.nodes.new('ShaderNodeEmission');tex=lambda w:next(n for n in hn.nodes if n.type=='TEX_IMAGE' and w in n.image.name)
  bpy.ops.object.select_all(action='DESELECT');H.select_set(True);L.select_set(True);bpy.context.view_layer.objects.active=L
  def bake(k,kind,src=None,spp=4,col=False):
   i=bpy.data.images.new(k,N,N,alpha=False,float_buffer=False);i.colorspace_settings.name='sRGB' if col else 'Non-Color';tn.image=i;S.cycles.samples=spp;hn.links.new((em if src else bs).outputs[0],om.inputs['Surface'])

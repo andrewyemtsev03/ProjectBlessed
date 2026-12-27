@@ -6,10 +6,12 @@
    and between two joints it turns by no more than KINK. */
 const TAU=Math.PI*2,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k,wrap=a=>a-TAU*Math.round(a/TAU);
 export {cl,ss,mix,wrap,TAU};
-export const HEAD=[3.08,2.92],NECK=7.5,BELLY=26,LONG=HEAD[0]+NECK+BELLY+NECK+HEAD[1],GIRTH=.80,STEP=.25,JOINTS=15,LINK=NECK/JOINTS,ROWS=256;
+export const HEAD=[3.08,2.92],NECK=7.5,BELLY=26,LONG=HEAD[0]+NECK+BELLY+NECK+HEAD[1],GIRTH=1.0,STEP=.25,JOINTS=15,LINK=NECK/JOINTS,ROWS=256;
 /* where on her: the seats of the skulls, and where the necks leave the ground */
 export const SEAT=[HEAD[0],LONG-HEAD[1]],ROOT=[HEAD[0]+NECK,LONG-HEAD[1]-NECK];
-const KINK=.40,OUT=Math.ceil((NECK+HEAD[0])/STEP)+4;
+/* SIT: how high her middle lies over the ground, of her own thickness: the weight presses her flat below (wgsl/serpent.wgsl) */
+export const SIT=.80;
+const KINK=.36,OUT=Math.ceil((NECK+HEAD[0])/STEP)+4;
 // how thick she is at s: her neck is a little slimmer than her middle
 export const girth=s=>{const d=Math.min(s-SEAT[0],SEAT[1]-s);return GIRTH*mix(.87,1.08,ss(3,13,d))};
 // a spring that never swings past: x, its speed, where to, how quick
@@ -78,7 +80,7 @@ export class Spine{
  constructor(){this.S=new Float32Array(ROWS*12);this.mid=new Float32Array(ROWS*4);this.old=null;this.ds=LONG/(ROWS-1)}
  put(i,x,y,z,yaw,up,roll,e,thick,stand,low){const S=this.S,o=i*12,sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(up),cp=Math.cos(up),cr=Math.cos(roll),sr=Math.sin(roll);/* outward, its right, its up */const X=[cy,0,-sy],U=[-sy*sp,cp,-cy*sp];const g=e?1:-1;S[o]=x;S[o+1]=y;S[o+2]=z;S[o+3]=thick;for(let k=0;k<3;k++){S[o+4+k]=g*(X[k]*cr+U[k]*sr);S[o+8+k]=U[k]*cr-X[k]*sr}S[o+7]=stand;S[o+11]=low}
  build(way,necks,o){const {ground,lift,thick,stand,shake}=o,p={},m=this.mid;(this.old??=new Float32Array(ROWS*4)).set(m);for(let i=0;i<ROWS;i++){const s=i*this.ds,T=thick(s),K=stand(s);const e=s<ROOT[0]?0:s>ROOT[1]?1:-1;
-  if(e<0){const u=way.u+(s-ROOT[0])/STEP;way.at(u,p);const yaw=way.yaw(u),g=ground(p.x,p.z),r=girth(s)*T,q=way.at(u+1.2,A),g1=ground(q.x,q.z)+q.l,q2=way.at(u-1.2,A),g0=ground(q2.x,q2.z)+q2.l,j=shake(s);this.put(i,p.x+Math.cos(yaw)*j[0],g+p.l+r*.90+j[1]+lift(s),p.z-Math.sin(yaw)*j[0],yaw,Math.atan2(g1-g0,2.4*STEP),j[2],1,T,K,g+p.l)}
+  if(e<0){const u=way.u+(s-ROOT[0])/STEP;way.at(u,p);const yaw=way.yaw(u),g=ground(p.x,p.z),r=girth(s)*T,q=way.at(u+1.2,A),g1=ground(q.x,q.z)+q.l,q2=way.at(u-1.2,A),g0=ground(q2.x,q2.z)+q2.l,j=shake(s);this.put(i,p.x+Math.cos(yaw)*j[0],g+p.l+r*SIT+j[1]+lift(s),p.z-Math.sin(yaw)*j[0],yaw,Math.atan2(g1-g0,2.4*STEP),j[2],1,T,K,g+p.l)}
   else{const N=necks[e],d=e?s-ROOT[1]:ROOT[0]-s,n=JOINTS;let x,y,z,a,q;if(d>=NECK){const h=d-NECK;a=N.yaw[n];q=N.up[n];x=N.x[n]+Math.sin(a)*Math.cos(q)*h;y=N.y[n]+Math.sin(q)*h;z=N.z[n]+Math.cos(a)*Math.cos(q)*h}
    else{/* between two joints: bent evenly, so summed up from the one before */const v=d/LINK,k=Math.min(n-1,Math.floor(v)),t=v-k,a0=N.yaw[k],a1=N.yaw[k+1],p0=N.up[k],p1=N.up[k+1];a=mix(a0,a1,t);q=mix(p0,p1,t);const am=mix(a0,a1,t/2),pm=mix(p0,p1,t/2),l=t*LINK;x=N.x[k]+Math.sin(am)*Math.cos(pm)*l;y=N.y[k]+Math.sin(pm)*l;z=N.z[k]+Math.cos(am)*Math.cos(pm)*l;/* whatever the chord missed is shared out */const ax=(a0+a1)/2,px=(p0+p1)/2;x+=(N.x[k+1]-N.x[k]-Math.sin(ax)*Math.cos(px)*LINK)*t;y+=(N.y[k+1]-N.y[k]-Math.sin(px)*LINK)*t;z+=(N.z[k+1]-N.z[k]-Math.cos(ax)*Math.cos(px)*LINK)*t}
    const j=shake(s),g=e?1:-1/* the same side all along her */;this.put(i,x+Math.cos(a)*j[0]*g,y+j[1]*mix(1,.6,cl(d/2))+lift(s)*(1-cl(d/2)),z-Math.sin(a)*j[0]*g,a,q,N.roll*ss(.35,1,d/NECK),e,T,K,o.floor(x,z,e,d))}
