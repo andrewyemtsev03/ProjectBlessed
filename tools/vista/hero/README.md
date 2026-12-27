@@ -71,18 +71,20 @@ hero.play('thrown', {speed: 1.2, then: ['land_hard', {speed: 1.1}]});   // then:
 
 ## The Thorn-iron blade, for both hands
 
-| Clip | Seconds | Hits | Other button from | Same button from | Lunge, m | Reach, m |
-|---|---|---|---|---|---|---|
-| `thorn_1` | 1.1 | 0.345 | 0.52 | 0.68 | 0.85 | 1.82 |
-| `thorn_2` | 1.08 | 0.32 | 0.5 | 0.66 | 0.75 | 1.84 |
-| `thorn_3` | 1.34 | 0.43 | 0.66 | 0.86 | 1.1 | 1.89 |
-| `thorn_rip` | 1.32 | 0.44 | 0.68 | 0.86 | 0.8 | 1.84 |
-| `thorn_bury` | 1.62 | 0.475 | 1 | 1.1 | 0.9 | 2.02 |
-| `thorn_lunge` | 1.3 | 0.42 | 0.7 | 0.88 | 1.55 | 2.15 |
+| Clip | Seconds | Winds up to | Hits | Cuts to | Other button from | Same button from | Impact: strength, hold | Lunge, m | Reach, m |
+|---|---|---|---|---|---|---|---|---|---|
+| `thorn_1` | 1.46 | 0.335 | 0.47 | 0.54 | 0.65 | 0.765 | 0.75, 0.05 s | 1.15 | 1.95 |
+| `thorn_2` | 1.35 | 0.295 | 0.425 | 0.495 | 0.6 | 0.72 | 0.75, 0.05 s | 1.05 | 1.96 |
+| `thorn_3` | 1.845 | 0.38 | 0.52 | 0.595 | 0.87 | 0.97 | 1, 0.06 s | 1.35 | 2.03 |
+| `thorn_rip` | 1.53 | 0.395 | 0.54 | 0.605 | 0.695 | 0.885 | 0.85, 0.045 s | 0.95 | 1.9 |
+| `thorn_bury` | 1.735 | 0.325 | 0.54 | 0.57 | 1 | 1.04 | 1, 0.115 s, ground | 1.25 | 2.09 |
+| `thorn_lunge` | 1.55 | 0.38 | 0.505 | 0.575 | 0.77 | 0.905 | 0.9, 0.065 s | 1.75 | 2.3 |
 
-Left button `thorn_1..3`, right button `thorn_rip`, `thorn_bury` (events `buries` 0.545, `frees` 0.95), `thorn_lunge`. `pickup_two`: 1.06 s, takes 0.34, free 0.8; its `at` is where the GRIP lies.
+Left button `thorn_1..3`: wide sweeps, the third turns him once round. Right button `thorn_rip` (up out of the ground), `thorn_bury` (overhead; events `buries` 0.57, `frees` 0.99), `thorn_lunge`. `pickup_two`: 1.3 s, takes 0.34, free 0.98; its `at` is where the GRIP lies.
 
-- `two_*` are arms only and play over the clip of the same name while he holds the blade. Hero.js keeps the point over the ground and the left fist on the hilt.
+- `two_idle`, `two_walk`, `two_run` are whole clips, used by themselves while he holds the blade; the other `two_*` are arms only, over the clip of the same name. Hero.js keeps the point over the ground and the left fist on the hilt, lets the blade come round later than he does and draws its furrow.
+- `surge` [from,to]: his body hangs back while he winds up and is there with the blow, whatever way the game pushes him. `plant` {l,r}: when a foot stands fast. Both are hero.js's business, p stays the game's.
+- `thornlook.mjs` films it on gpu-weapons.html by the real rules and lays before and after under each other (`shots/thorn-*-before-after.jpg`: old row, new row).
 - Key `A` in a move sets the blade itself in the world: azimuth, height, roll. Its flat is what shows the branches; keep it towards the camera.
 - Glow: `item.glow` is the rules' (1 as it is), `item.swell` the clip's (record `flare`), `ITEMS.thornblade.glow` the look.
 

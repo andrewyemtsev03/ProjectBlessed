@@ -11,7 +11,12 @@ export const TAKES={
  walk_trudge:{v:1.6,T:.93,on:.585,lead:.50,drop:.066,bob:[[0,-.010],[.16,-.026],[.55,.014],[.84,.004]],sway:.040,pYaw:8,pRoll:5.5,lean:14,hang:.30,nod:3.2,cYaw:8,cRoll:4,rock:4.5,head:[14,4],land:-15,flat:.10,heel:.60,push:44,fold:[[.16,52],[.45,24],[.78,-12]],lift:[[.22,.075],[.5,.07],[.8,.055]],wide:.098,out:11,
   sword:{at:[-.32,.88,.05],swing:.06,rise:.014,dir:[-.28,-.76,.66]},torch:{at:[.48,1.34,.27]},shrug:7},
  run_trudge:{v:3.9,T:.66,on:.355,lead:.45,drop:.138,bob:[[0,0],[.28,-.036],[.62,.006],[.86,.026]],sway:.026,pYaw:12,pRoll:6,lean:22,hang:.32,nod:4,cYaw:15,cRoll:4,rock:4,head:[13,4],land:-7,flat:.07,heel:.46,push:56,fold:[[.22,84],[.5,50],[.78,4]],lift:[[.25,.17],[.5,.16],[.78,.075]],wide:.075,out:9,
-  sword:{at:[-.35,.92,-.02],swing:.13,rise:.035,dir:[-.44,-.52,.73]},torch:{at:[.47,1.34,.33]},shrug:8}};
+  sword:{at:[-.35,.92,-.02],swing:.13,rise:.035,dir:[-.44,-.52,.73]},torch:{at:[.47,1.34,.33]},shrug:8},
+ // with the Thorn-iron blade in both hands (its arms: twohand.mjs). The shoulders are turned to the weight behind him (twist) and he hauls: low, bent, a heave in every step
+ two_walk:{v:2.7,T:.76,on:.53,lead:.50,drop:.175,bob:[[0,-.012],[.18,-.034],[.60,.016],[.85,.006]],sway:.040,pYaw:11,pRoll:5,lean:34,hang:.40,nod:5,cYaw:7,cRoll:3,rock:4.5,head:[12,5],land:-10,flat:.09,heel:.52,push:50,fold:[[.18,60],[.45,32],[.75,-6]],lift:[[.22,.085],[.5,.085],[.8,.05]],wide:.115,out:12,twist:-34,
+  sword:{at:[-.33,.90,.02],swing:.0,rise:.0,dir:[-.36,-.66,.74]},torch:{at:[.52,1.37,.22]},shrug:5},
+ two_run:{v:4.6,T:.64,on:.350,lead:.46,drop:.195,bob:[[0,-.006],[.28,-.048],[.62,.008],[.86,.030]],sway:.028,pYaw:15,pRoll:6,lean:47,hang:.42,nod:6,cYaw:9,cRoll:3,rock:5,head:[10,5],land:-5,flat:.07,heel:.46,push:60,fold:[[.22,92],[.5,56],[.78,6]],lift:[[.25,.19],[.5,.18],[.78,.08]],wide:.085,out:9,twist:-36,
+  sword:{at:[-.36,.93,-.06],swing:.0,rise:.0,dir:[-.52,-.40,.76]},torch:{at:[.48,1.36,.32]},shrug:8}};
 // a closed curve through points [x,y], x 0..1, that never swings past them
 const ring=k=>{const n=k.length,X=i=>k[(i%n+n)%n][0]+Math.floor(i/n),Y=i=>k[(i%n+n)%n][1],m=k.map((_,i)=>{const a=(Y(i)-Y(i-1))/(X(i)-X(i-1)),b=(Y(i+1)-Y(i))/(X(i+1)-X(i));return a*b<=0?0:2*a*b/(a+b)});return x=>{x-=Math.floor(x);let i=n-1;while(i>=0&&X(i)>x)i--;const h=X(i+1)-X(i),t=(x-X(i))/h,M=j=>m[(j%n+n)%n];return Y(i)*(1+2*t)*(1-t)**2+M(i)*h*t*(1-t)**2+Y(i+1)*t*t*(3-2*t)+M(i+1)*h*t*t*(t-1)}};
 export const gaits=(THREE,node,arm)=>{
@@ -27,7 +32,7 @@ export const gaits=(THREE,node,arm)=>{
   let worst=0,air=0,low=9,memR={},memL={};const pose=(t)=>{const p=((t/g.T)%1+1)%1,c=(o=0)=>Math.cos(TAU*(p-o)),s=(o=0)=>Math.sin(TAU*(p-o)),st=(2*p)%1;for(const [n,q,r] of bind){n.position.copy(q);n.quaternion.copy(r);}node.root.updateMatrixWorld(true);
    const pY=-g.pYaw*c(-.02),pR=g.pRoll*c(.14),pP=g.lean*g.hang,H=node.Hips;H.position.set(B.Hips.p.x+g.sway*s(.03),B.Hips.p.y-g.drop+bob(st),B.Hips.p.z-.02-Math.sin(g.lean*D)*.10+.012*Math.cos(TAU*(st-.75)));H.quaternion.copy(ry(pY).multiply(rx(pP)).multiply(rz(pR)).multiply(B.Hips.q));H.updateWorldMatrix(false,true);
    // the chest against the hips, a third in each joint of the back; it sinks forward a moment after the weight has come down
-   const cY=g.cYaw*c(.03)-pY,cR=-(pR*.75)+g.cRoll*.0+g.rock*-s(.02)-0,cP=g.lean*(1-g.hang)+g.nod*Math.cos(TAU*(st-.30));for(const n of ['Spine','Spine1','Spine2'])add(n,ry(cY/3).multiply(rx(cP/3)).multiply(rz(cR/3)));
+   const cY=g.cYaw*c(.03)-pY+(g.twist||0),cR=-(pR*.75)+g.cRoll*.0+g.rock*-s(.02)-0,cP=g.lean*(1-g.hang)+g.nod*Math.cos(TAU*(st-.30));for(const n of ['Spine','Spine1','Spine2'])add(n,ry(cY/3).multiply(rx(cP/3)).multiply(rz(cR/3)));
    for(const [n,k] of [['LeftShoulder',1],['RightShoulder',-1]])add(n,rz(k*g.shrug*.6).multiply(ry(k*-g.shrug)));
    // the head stays on the way ahead
    const to=ry(g.cYaw*c(.03)*.18).multiply(rx(g.head[0]+g.head[1]*Math.cos(TAU*(st-.42)))).multiply(rz(-g.rock*.25*s(.05))).multiply(B.Head.q);const half=wq('Neck').slerp(to.clone().multiply(B.Head.q.clone().invert()).multiply(B.Neck.q),.55);set('Neck',half);set('Head',to);
