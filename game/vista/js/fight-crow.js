@@ -20,10 +20,12 @@ export class Mind extends Foe{
  constructor(F){super(F);this.max=W.hp;this.words.over=['Only straw','Press R to fight him again'];this.first=false;const b=this.body;for(const k of b.clips)this.E[k]=k;b.ground=(x,z)=>this.floor(x,z);b.push=(p,r)=>this.off(p,r);b.onEvent(e=>this.heard(e));
   // thrown, he flies as his own code has it. Out over the crevasse he falls as things fall here, so that the eye can follow him down
   const fall=b.fall.bind(b);b.fall=(T,h)=>{this.high=T.p.y;fall(T,h);if(!T.deep&&T.v.y<2&&this.arena.air(T.p.x,T.p.z,this.f.y))T.deep=true;if(T.deep){T.v.y=Math.max(T.v.y+(34-DEEP)*h,-9.5);T.v.x*=1-2.4*h;T.v.z*=1-2.4*h}}}
- reset(){const [x,z,face]=HOME,b=this.body;this.F.f={x,z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,len:9,dead:false,r:.42,air:0,cool:0,hug:0,turns:0,lie:false,from:null,goal:null,cutYou:false,touched:false,gone:0};b.ring=null;b.reset();b.setGlow(0);b.root.position.set(x,this.f.y,z);b.root.rotation.set(0,face,0);this.act('sleep',{fade:0})}
+ reset(){const [x,z,face]=HOME,b=this.body;this.F.f={x,z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,len:9,dead:false,r:.42,air:0,cool:0,hug:0,turns:0,lie:false,from:null,goal:null,cutYou:false,touched:false,gone:0};this.off_=false;b.ring=null;b.reset();b.setGlow(0);b.root.position.set(x,this.f.y,z);b.root.rotation.set(0,face,0);this.act('sleep',{fade:0})}
  get fury(){return this.f.hp<W.hp*W.fury}
  // on another height than he, or fallen: his steel does not reach there
  low(){return Math.abs(this.pos.y-this.f.y)>=1.3||!!this.F.fallen}
+ // in a place without a fence the hero may run away from him: too far from his post, or the hero out of his sight, he gives up, hops home and sleeps
+ lost(d,far){return this.off_=!!this.world.place.verge&&(this.off_?d>W.see||far>W.leash:d>W.lose||far>W.leash*1.6)}
  near(){const f=this.f,p=this.pos;return cl(1-Math.hypot(p.x-f.x,p.z-f.z)/18)**1.4}
  jolt(x,z,px){const l=Math.hypot(x,z)||1;this.fx.jolt(x/l,z/l,px*this.near())}
  mid(){const b=this.body;return cl(1.45-.5*b.sink+b.air,.7,2.4)}open(){return false/* the painted dice know no weak moment of his. Stuck, he takes half as much again */}
@@ -52,7 +54,7 @@ export class Mind extends Foe{
  // the next state, begun as far in as the last frame ran over
  to(s,clip=s,{speed=1,rest=0}={}){const f=this.f;this.go(s);f.st=rest;f.len=this.act(clip,{speed,at:rest*speed})}
  step(dt,raw){void raw;const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;if(f.dead)return this.drift(dt);
-  const S=f.state,dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz),far=Math.hypot(HOME[0]-f.x,HOME[1]-f.z),to=Math.atan2(dx,dz),gone=!!F.fallen,low=this.low();f.cool=Math.max(0,f.cool-dt);f.hug=!low&&d<W.safe+.1?f.hug+dt:Math.max(0,f.hug-dt*2);
+  const S=f.state,dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz),far=Math.hypot(HOME[0]-f.x,HOME[1]-f.z),to=Math.atan2(dx,dz),gone=!!F.fallen||this.lost(d,far),low=this.low();f.cool=Math.max(0,f.cool-dt);f.hug=!low&&d<W.safe+.1?f.hug+dt:Math.max(0,f.hug-dt*2);
   if(S==='sleep'){if(!low&&d<W.see)this.wake()}
   // the head comes round first, then he pulls himself out of the ground
   else if(S==='wake')f.face+=turn(to,f.face)*Math.min(1,dt*3);
