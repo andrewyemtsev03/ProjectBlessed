@@ -6,36 +6,38 @@ Dark fantasy action RPG. Three elements: Bless, Chaos, Fate. Normal health bar. 
 - Dark fantasy action RPG. Grim, never cartoony, never stylised-cute, never plastic.
 - Sounds are never musical. The Bellwraith only ever sounds like a bell and metal. Rain level in the painted game is right as it is.
 - Worlds are crafted by hand, never procedurally generated.
-- Drama and spectacle win over safe and small: of nine moods the owner picked the frozen mountain shrine, of three layouts the biggest (stair and bridge over a crevasse), of three lightings the darkest (storm night lit by fire).
-- The owner judges by playing, not by screenshots: "I can't really tell unless I am actually playing." Every result must be something they can walk around in.
+- Drama and spectacle win over safe and small: the owner picked the frozen mountain shrine, the biggest layout (stair and bridge over a crevasse), the darkest lighting (storm night lit by fire), and for the boss the sunken candle-lit crypt.
+- The owner judges by playing, not by screenshots. Every result must be something they can walk around in or fight in.
 - Lighting matters most to them. Flat, even, directionless light is a failure even if materials are good.
 - A still scene is a dead scene. They love a strong storm: "those chains move like crazy, and I actually like that." Wind must visibly throw chains, cloth, snow, fog and fire around.
-- Sound approved by ear (Odile's storm mix): "sounds good!"
-- The hero's combat moves and controls are the owner's own and stay exactly as in the painted game. Only his walk/run was disliked and is being replaced. The torch and the storm-blown coat are liked additions.
+- The hero's combat moves and controls are the owner's own and stay exactly as in the painted game. His run speed in 3D is 4.6 m/s (owner found 6.1 too fast). The torch and the storm-blown coat are liked additions.
+- The Bellwraith is 2.4 m (owner found 2.9 m too big). Striking his fallen bell after death is a feature the owner loves; keep it.
+- The owner does NOT want the Coffin Hound brought over. All their other enemies, yes.
 - Speed of development matters: Unreal felt "10 times slower" to them.
 
-## DECIDED (owner, 2026-12-27): the game is built in the BROWSER, in full 3D
-After playing both versions and the fight: "the browser option looks and fight is amazing... I am 100% certain that we are going with browser now." Unreal work has stopped; `unreal/` stays in the project as reference only (its shots in `unreal/Shots/` remain the lighting target to beat). Nobody works in Unreal any more.
+## DECIDED: browser, full 3D, on three.js WebGPU + TSL
+- 2026-12-27: the game is built in the browser. "The browser option looks and fight is amazing... I am 100% certain." Unreal work has stopped; `unreal/` stays only as reference (its shots in `unreal/Shots/` are a lighting target).
+- 2026-12-28: "I think we are going with WebGPU." The WebGPU renderer in `game/vista/gpu/` (Dynamo's; pages `gpu.html`, `gpu-fight.html`; read `game/vista/gpu/README.md`) is THE renderer from now on. The old WebGL renderer (`game/vista/js/pipeline.js`, `material.js`, `fight-fx.js`, the `*-gl.js` files; pages `index.html`, `fight.html`) keeps working until everything it shows runs on WebGPU, but nothing new is built only for it. New places, effects and surfaces are built for WebGPU first. Gameplay, characters, rules and sound stay independent of the renderer and feed it plain data (positions, colours, strengths, timings), never shader code.
 
-Open question being answered now: move the browser renderer from three.js WebGL (current, `game/vista/js/`) to three.js WebGPU + TSL. Dynamo is building the same shrine on WebGPU next to the old one (`game/vista/gpu.html`, `game/vista/gpu/`) for a side-by-side comparison. Until the owner decides, the WebGL version stays the playable one and is not broken; new rendering effects should be written so they are easy to port, and gameplay code must stay independent of the renderer.
-
-## What exists today
-- The painted game in `game/`: a painted isometric town with 3D characters (hero, Bellwraith, Coffin Hound, The Last Door, spells, skill tree on P). It works and stays untouched. Its fight rules and timings (`game/js/game.js`, `hero.js`, `bell.js`) are the source of truth for combat.
-- The Vista in `game/vista/` (three.js r188 vendored, no build step, no CDN at runtime): the frozen mountain shrine in a storm night, the owner's hero with storm cloth, the Bellwraith, and a playable fight (`fight.html`). This is the seed of the real game.
+## What exists
+- The painted game in `game/` (outside `vista/`): works, stays untouched. Its rules and timings, and those on the branches `origin/feature/enemies-polish` and `origin/feature/bosses-lady-polish`, are the source of truth for every enemy. Read branches with `git show`; never check them out or merge them.
+- The 3D game in `game/vista/` (three.js r188 vendored, no build step, no CDN at runtime): the frozen mountain shrine in a storm night; the hero with storm cloth and moves for being grabbed, thrown, pulled, crushed and knocked flying; six enemies as 3D characters (Bellwraith, Broken Wheel, Scythecrow, Bottled Hand, Last Door, the boss Our Lady of the Fallen Window); five playable fights (all but the Lady). Fight structure: one file per enemy (`js/fight-foe.js`, `fight-foes.js`).
+- Not built: the Grave Snail (needs the owner's decision on what it revives), the Lady's fight and arena.
 
 ## The look
-- The place (approved): a frozen mountain shrine. Blueprint from the game camera: `design/approved/vista-frozen-shrine-layout.png`. Mood: `design/approved/vista-frozen-shrine-mood.png`. Lighting target: `design/approved/vista-lighting-storm-night.png` (deep night in a snowstorm, lit almost only by fire: brazier, swinging lanterns, candle clusters, and a torch the hero carries; faint cold moon only for depth). Single pieces: `design/approved/vista-props/`.
-- Camera (decided): from above, classic action RPG camera, about 50 degrees down, following the hero, in perspective and close enough that materials read.
-- The bar is a modern game, not "good for a browser": physically based materials, dramatic convincing light, weather and particles that sit in the light, reflections where surfaces are wet or icy, film-like grading, motion everywhere. No flat colours, no visible low-poly silhouettes, no repeating-tile look, no flicker or shimmer.
-- Fight effects are built for a lit 3D world (the toll as a real shockwave that moves snow, flames and chains; sparks on bronze; no painted strokes or outlines). Rules and timings stay as in the painted game unless the owner asks to tune them.
+- Shrine (approved): `design/approved/vista-frozen-shrine-layout.png`, mood `vista-frozen-shrine-mood.png`, lighting `vista-lighting-storm-night.png` (deep night in a snowstorm, lit almost only by fire; faint cold moon for depth), pieces in `design/approved/vista-props/`.
+- The Lady's arena (approved 2026-12-28): the Sunken Crypt Choir, `design/approved/choir-sunken-crypt.png`: a round vaulted chamber deep under a mountain church, the floor under shallow dark water, drowned stone saints in niches, hundreds of votive candles on ledges and floating, one broken stained-glass window high up letting a shaft of cold snow-light fall onto the water where its colours lie. Fight measures come from `ARENA` in `game/vista/js/lady.js` (radius 11 m; three pillars that rise from the floor at 5.3 m; her camera stands about 24 m back).
+- Camera: from above, classic action RPG camera, about 50 degrees down, following the hero, in perspective and close enough that materials read.
+- The bar is a modern game, not "good for a browser": physically based materials, dramatic convincing light, weather and particles that sit in the light, reflections where surfaces are wet or icy, film-like grading, motion everywhere. No flat colours, no visible low-poly silhouettes, no repeating-tile look, no flicker or shimmer. Everything must read from the game camera, not only close up.
 
 ## Shared measures and assets
-- Metres, Y up in glTF, camera looks toward -Z, screen right is +X, origin at the centre of the bridge deck top. Terrain and props are bare of snow; the renderer adds snow, frost, ice and the melted wet ring.
-- Terrain and anchors `game/vista/assets/shrine/`, props `.../shrine/props/`, sound `game/vista/snd/`, hero `game/vista/assets/hero/`, Bellwraith `game/vista/assets/bell/`.
+- Metres, Y up in glTF, camera looks toward -Z, screen right is +X. Places and props are delivered bare; the renderer adds snow, frost, ice, water and wetness.
+- Shrine `game/vista/assets/shrine/` (+ `props/`), sound `game/vista/snd/`, hero `assets/hero/`, enemies `assets/bell|wheel|crow|hand|door|lady/`.
 - Assets: hand-made here, CC0 scans (Poly Haven, ambientCG), or generated from approved concept art with Meshy (owner allowed spending credits; the Director announces each batch; 6 credits left). Credits files list every source. Nothing with an unclear licence. Nothing taken from another game.
 
 ## Working rules
-- The branch/PR rules in AGENTS.md and CLAUDE.md do not apply to studio work (owner, 2026-12-26); finished work goes to main through the Director. Still: stay in your own files, do not reformat files, do not touch the painted game.
-- For the Director (owner, 2026-12-27): never leave an agent's reasoning effort on the default. Judge every job and set it on purpose: low for simple mechanical jobs, medium for clear jobs with a finish line, high for jobs judged by eye or feel, extra high for the rare job that decides the outcome.
-- Drive C: is tight, drive A: has room: heavy scratch files, caches and browser profiles go to `A:\ProjectBlessed\tmp\<name>`. The PC has 32 GB of memory and has run out before: one test browser at a time, closed when done.
-- Prove what you claim with screenshots and, for anything that moves, film of the running scene, and say honestly what still looks weak.
+- The branch/PR rules in AGENTS.md and CLAUDE.md do not apply to studio work; finished work goes to main through the Director. Still: stay in your own files, do not reformat files, do not touch the painted game.
+- `node tools/check/check.mjs` must pass before anything is merged.
+- For the Director: never leave an agent's reasoning effort on the default; set low, medium, high or extra high on purpose for every job.
+- Drive C: is tight, drive A: has room: heavy scratch files, caches, browser profiles and films go to `A:\ProjectBlessed\tmp\<name>`. The PC has 32 GB of memory and has run out before: one test browser per agent, closed when done.
+- Prove what you claim with screenshots from the game camera and, for anything that moves, stills or film of the running game, and say honestly what still looks weak.
