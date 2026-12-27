@@ -44,7 +44,7 @@
 "pedestal_octagon": {"file":"stone.glb","size":[0.486,1.05,0.433],"min":[-0.243,0,-0.216],"triangles":12000,"parts":["pedestal_octagon_stone"],"low":"pedestal_octagon_low","kind":"pedestal","top":1.048,"blocks":{"radius":0.24}},
 "pedestal_octagon_low": {"file":"stone.glb","size":[0.484,1.05,0.432],"min":[-0.243,0,-0.216],"triangles":2500,"parts":["pedestal_octagon_low_stone"]},
 "pedestal_block": {"file":"stone.glb","size":[1.145,1.05,1.091],"min":[-0.573,0,-0.546],"triangles":24000,"parts":["pedestal_block_stone"],"low":"pedestal_block_low","kind":"pedestal","top":1.048,"blocks":{"radius":0.57}},
-"pedestal_block_low": {"file":"stone.glb","size":[1.145,1.049,1.087],"min":[-0.573,0.001,-0.542],"triangles":4488,"parts":["pedestal_block_low_stone"]},
+"pedestal_block_low": {"file":"stone.glb","size":[1.145,1.049,1.087],"min":[-0.573,0.001,-0.542],"triangles":4486,"parts":["pedestal_block_low_stone"]},
 "riser_low": {"file":"stone.glb","size":[0.81,0.204,0.569],"min":[-0.404,-0.002,-0.286],"triangles":874,"parts":["riser_low_stone"],"kind":"riser","top":0.198,"note":"a stone foot that lifts a jar above its neighbours"},
 "riser_mid": {"file":"stone.glb","size":[0.622,0.386,0.548],"min":[-0.312,-0.005,-0.274],"triangles":874,"parts":["riser_mid_stone"],"kind":"riser","top":0.378,"note":"a stone foot that lifts a jar above its neighbours"},
 "riser_high": {"file":"stone.glb","size":[0.564,0.627,0.524],"min":[-0.283,-0.004,-0.262],"triangles":874,"parts":["riser_high_stone"],"kind":"riser","top":0.618,"note":"a stone foot that lifts a jar above its neighbours"},

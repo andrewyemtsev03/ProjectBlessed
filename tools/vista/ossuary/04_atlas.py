@@ -24,7 +24,11 @@ for a in sys.argv[1:] or AT:
         if a=='bone':c=fit(c,.47,(1.13,1.0,.68),.42);R=np.clip(R*.35+.50,.45,1)
         elif a=='hand':c=fit(c,.040,(1.13,1.0,.80),.62);R=np.clip(R*.4+.38,.4,1)
         elif a=='metal':c,R,M=metal(n,c,o)
-        elif a in('carved','relief'):c=fit(c,.24,(1.055,1.0,.905),.45);R=np.clip(R*.3+.62,.5,1)
+        elif a in('carved','relief'):
+            if n=='balustrade':l=lum(c);v=(c.max(-1)-c.min(-1)<.10*c.max(-1))&(l>.07)&(cv2.blur(np.abs(l-cv2.blur(l,(9,9))),(9,9))<.012);v=cv2.morphologyEx(v.astype(np.uint8),cv2.MORPH_OPEN,np.ones((9,9),np.uint8));v=cv2.dilate(v,np.ones((7,7),np.uint8))>0;print('   openings',round(float(v.mean()),3))     # the painter's grey ground came along as a plate in every opening: there it is black
+            bony=n in('bone_spandrel','niche','ped_hero','bal_post','frieze');c=fit(c,.27 if n=='bone_spandrel' else .24,(1.055,1.0,.905),.72 if bony else .45);R=np.clip(R*.3+.62,.5,1)
+            if n=='balustrade':c[v]=.006;R[v]=1
+        elif a=='rock':c=fit(c,.105,(1.04,1.0,.90),.75);R=np.clip(R*.35+.55,.45,1)
         elif a=='root':c=fit(c,.13,(1.10,1.0,.84),.80);R=np.clip(R*.3+.62,.5,1)
         Y,X=slice(y*px,y*px+s),slice(x*px,x*px+s);col[Y,X]=c;nor[Y,X]=N;orm[Y,X]=np.dstack([o[...,0],R,M]);print(a,n,'mean',round(float(lum(c).mean()),3))
     s8=lambda v:(np.clip(v,0,1)*255+.5).astype(np.uint8);Image.fromarray(s8(srgb(col))).save(f'{W}/tex/{a}_col.png',compress_level=1);Image.fromarray(s8(nor)).save(f'{W}/tex/{a}_nor.png',compress_level=1);Image.fromarray(s8(orm)).resize((Wd//2,H//2),Image.LANCZOS).save(f'{W}/tex/{a}_orm.png',compress_level=1)
