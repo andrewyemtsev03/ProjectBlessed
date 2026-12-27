@@ -33,10 +33,11 @@ const shine=(m,r,g,b)=>{const u=m.uniforms?.uEmit;if(u)u.value.set(r,g,b);else i
 
 const files=new Map();
 async function load(ctx){if(ctx.gltf)return ctx.gltf;const url=ctx.url||new URL('../assets/wheel/wheel.glb',import.meta.url).href,a=ctx.assets;if(a)return a.once('g'+url,()=>a.g.loadAsync(url).then(g=>a.fit?a.fit(g):g));if(!files.has(url))files.set(url,(async()=>{const l=ctx.loader||new(await import('../lib/addons/loaders/GLTFLoader.js')).GLTFLoader();return l.loadAsync(url)})());return files.get(url)}
-export async function createBrokenWheel(ctx={}){const g=await load(ctx),J=g.parser.json,spare={};await Promise.all(J.meshes.map(async(m,i)=>{if(/^chain_link|_shadow$/.test(m.name)){let o=await g.parser.getDependency('mesh',i);o.traverse?.(x=>{if(x.isMesh)o=x});spare[m.name]=o}}));return new BrokenWheel(g,spare,ctx.material||(ctx.assets?await vista(ctx):plain()),ctx)}
+// {size, look}: metres across, and which one of them. With a size he is one of the pack, small and quick (brokenwheel-small.js); without, he is the big one, exactly as he always was
+export async function createBrokenWheel(ctx={},{size,look,tone,mirror}={}){if(size)return(await import('./brokenwheel-small.js')).createSmallWheel(ctx,{size,look,tone,mirror});const g=await load(ctx),J=g.parser.json,spare={};await Promise.all(J.meshes.map(async(m,i)=>{if(/^chain_link|_shadow$/.test(m.name)){let o=await g.parser.getDependency('mesh',i);o.traverse?.(x=>{if(x.isMesh)o=x});spare[m.name]=o}}));return new BrokenWheel(g,spare,ctx.material||(ctx.assets?await vista(ctx):plain()),ctx)}
 
-class BrokenWheel{
- constructor(g,spare,make,ctx){this.info=(()=>{let k;g.scene.traverse(n=>{k??=n.userData?.brokenwheel});return k})();const K=this.info;this.ground=ctx.ground||null;this.radius=K.radius;this.height=K.height;this.turnR=K.way/TAU;this.stats=WHEEL;
+export class BrokenWheel{
+ constructor(g,spare,make,ctx){if(!g)return;/* the small ones are put together differently */this.info=(()=>{let k;g.scene.traverse(n=>{k??=n.userData?.brokenwheel});return k})();const K=this.info;this.ground=ctx.ground||null;this.radius=K.radius;this.height=K.height;this.turnR=K.way/TAU;this.stats=WHEEL;
   // root: where he stands. tip: leans and falls. rim: the wheel, turning
   this.root=new THREE.Group();this.root.name='brokenwheel';this.tip=new THREE.Group();this.tip.matrixAutoUpdate=false;this.rim=new THREE.Group();this.rim.name='rim';this.root.add(this.tip);this.tip.add(this.rim);
   const src={};g.scene.traverse(m=>{if(m.isMesh)src[m.name]=m});const live=src.man_live,sk=live.skeleton;
@@ -148,13 +149,13 @@ class BrokenWheel{
 }
 
 // a length of torn chain that swings, drags and whips after him: the painted game's, with the storm in it, and unable to pass through the wheel
-class Chain{
- constructor(n,L,at,seed){this.n=n;this.L=L;this.at=V(...at);this.seed=seed*7.7;this.p=Array.from({length:n+1},()=>V());this.o=Array.from({length:n+1},()=>V());this.fresh=true;this.quiet=0;this.from=V();this.to=V();this.i0=M4()}
+export class Chain{
+ constructor(n,L,at,seed){this.n=n;this.L=L;this.rise=.03;this.at=V(...at);this.seed=seed*7.7;this.p=Array.from({length:n+1},()=>V());this.o=Array.from({length:n+1},()=>V());this.fresh=true;this.quiet=0;this.from=V();this.to=V();this.i0=M4()}
  step(dt,M,ground,y0,wind,t,hit){const P=this.p,O=this.o,n=this.n,L=this.L,at=this.to.copy(this.at).applyMatrix4(M);if(this.fresh||P[0].distanceTo(at)>2.5){P.forEach((p,i)=>{p.copy(at);p.y-=i*L;O[i].copy(p)});this.fresh=false}if(dt<=0)return;this.quiet-=dt;
   let wx=0,wz=0,g=0;if(typeof wind?.gust==='function'){g=wind.gust(at.x,at.z);const s=wind.speed?wind.speed(at.x,at.z):1.7+3.9*g;wx=wind.x*s;wz=wind.z*s}else if(wind){wx=wind.x||0;wz=wind.z||0;g=cl((Math.hypot(wx,wz)-1.5)/4)}
   const N=Math.max(1,Math.min(12,Math.ceil(dt/.007))),h=dt/N,from=this.from.copy(P[0]),inv=this.i0.copy(M).invert(),d=v[6],r=v[7],keep=Math.exp(-1.1*h);let slam=0;for(let s=1;s<=N;s++){for(let i=1;i<=n;i++){const p=P[i],o=O[i],w=.35+1.3*(.5+.5*Math.sin(i*.5+this.seed+t*2.9+1.3*Math.sin(t*1.7+i*.2))),ax=(wx*w-(p.x-o.x)/h)*1.15,az=(wz*w-(p.z-o.z)/h)*1.15,ay=-16+Math.sin(t*9+i*.9+this.seed)*7*g*g,vx=(p.x-o.x)*keep,vy=(p.y-o.y)*keep,vz=(p.z-o.z)*keep;o.copy(p);p.x+=vx+ax*h*h;p.y+=vy+ay*h*h;p.z+=vz+az*h*h}
    P[0].lerpVectors(from,at,s/N);for(let k=0;k<7;k++)for(let i=0;i<n;i++){const a=P[i],b=P[i+1];d.subVectors(b,a);const l=d.length()||1e-4,e=(l-L)/l;if(i){a.addScaledVector(d,e*.5);b.addScaledVector(d,-e*.5)}else b.addScaledVector(d,-e)}
-   for(let i=1;i<=n;i++){const p=P[i],y=(ground?.(p.x,p.z)??y0)+.03;if(p.y<y&&p.y>y-1.2){if(i===n)slam=Math.max(slam,(O[i].y-p.y)/h);p.y=y;O[i].x+=(p.x-O[i].x)*.35;O[i].z+=(p.z-O[i].z)*.35;O[i].y=y}
+   for(let i=1;i<=n;i++){const p=P[i],y=(ground?.(p.x,p.z)??y0)+this.rise;if(p.y<y&&p.y>y-1.2){if(i===n)slam=Math.max(slam,(O[i].y-p.y)/h);p.y=y;O[i].x+=(p.x-O[i].x)*.35;O[i].z+=(p.z-O[i].z)*.35;O[i].y=y}
     if(s===N||s&1){r.copy(p).applyMatrix4(inv);const R=Math.hypot(r.y,r.z);if(R<1.40&&r.x<.225&&r.x>-.30){const e=.225-r.x;if(r.x>-.12){r.x=.225;p.copy(r).applyMatrix4(M);if(e>.01)O[i].lerp(p,.5)}else if(R>1.24){const k=1.41/R;r.y*=k;r.z*=k;p.copy(r).applyMatrix4(M)}}}}}
   // iron does not stretch: whatever a jolt has torn apart is drawn together again, from the hook outward
   for(let i=0;i<n;i++){d.subVectors(P[i+1],P[i]);const l=d.length();if(l>L*1.02){d.multiplyScalar(1-L*1.02/l);P[i+1].sub(d);O[i+1].addScaledVector(d,-.9)}}
@@ -164,7 +165,7 @@ class Chain{
 }
 
 // Bends the man once a frame, in the space of the wheel he is tied to. aPrev is where every point was a frame ago in the world (the Vista needs that for its motion vectors)
-class Bend{
+export class Bend{
  constructor(G,inv){const p=G.attributes.position,n=this.n=p.count,ji=G.attributes.skinIndex,jw=G.attributes.skinWeight,l=G.attributes.uv1;this.P=p.array;this.N=G.attributes.normal.array;this.inv=inv;this.R=inv.map(()=>M4());const at=[0],J=[],W=[];for(let i=0;i<n;i++){let s=0;const m=J.length;for(let k=0;k<4;k++){const w=jw.getComponent(i,k);if(w>.004){J.push(ji.getComponent(i,k)*12);W.push(w);s+=w}}for(let k=m;k<W.length;k++)W[k]/=s;at.push(J.length)}this.at=Uint32Array.from(at);this.Jn=Uint16Array.from(J);this.W=Float32Array.from(W);this.L=Float32Array.from({length:n},(_,i)=>l?l.getX(i):0);this.S=Float32Array.from({length:n*2},(_,i)=>{const k=i>>1,h=l?l.getY(k)*6.283:0,a=p.getY(k)*7+p.getZ(k)*5+h;return i&1?Math.cos(a):Math.sin(a)});
   const A=()=>new THREE.BufferAttribute(new Float32Array(n*3),3).setUsage(THREE.DynamicDrawUsage);this.pos=A();this.nor=A();this.prev=A();this.M=new Float32Array(inv.length*12);this.last=new Float32Array(16)}
  back(){const X=this.pos.array,Z=this.prev.array,e=this.last;for(let i=0;i<X.length;i+=3){const x=X[i],y=X[i+1],z=X[i+2];Z[i]=e[0]*x+e[4]*y+e[8]*z+e[12];Z[i+1]=e[1]*x+e[5]*y+e[9]*z+e[13];Z[i+2]=e[2]*x+e[6]*y+e[10]*z+e[14]}}
