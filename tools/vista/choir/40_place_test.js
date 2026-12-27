@@ -1,0 +1,12 @@
+// The bare crypt in the game's own renderer, only to photograph it: 41_game.mjs hands this to the hidden browser in place of place-shrine.js. It is not a place of the game.
+import * as THREE from 'three';import {atmosphere} from './place.js';
+const D='assets/choir/',LAMP=[1,.42,.15];
+export async function build({assets:Q}){const o={porous:.7,vary:.15,snow:0,frost:0,glaze:0,bump:1},[sky,snow,A,walk,...G]=await Promise.all([Q.sky('belfast_sunset_puresky.hdr'),Q.set('snow_02'),Q.json(D+'anchors.json'),Q.glb(D+'walk.glb'),...['floor','walls','vault','rubble'].map(n=>Q.glb(D+n+'.glb',o))]);
+ const root=new THREE.Group();root.add(...G);root.updateMatrixWorld(true);walk.updateMatrixWorld(true);const w=[];walk.traverse(m=>m.isMesh&&w.push(m));const F=[40,0,40],a=atmosphere({F,sky,snow,away:undefined}),W=A.window,d=W.shaft.direction,p=W.position,L=[{...a.lights[0],pos:[0,-6,0],power:.001,range:1}];// the first lamp belongs to the brazier of atmosphere()
+ L.push({pos:[p[0]-d[0]*2.2,p[1]-d[1]*2.2+.6,p[2]-d[2]*2.2],color:[.42,.62,1],power:3200,radius:.5,range:44,kind:'steady',shadow:true,near:.3});
+ const at=(e,h=.24,k=2.6)=>L.push({pos:[(e.from[0]+e.to[0])/2,e.height+h,(e.from[2]+e.to[2])/2],color:LAMP,power:k,radius:.05,range:9,kind:'steady',shadow:'High',near:.05});
+ for(const P of [-112.5,-67.5,-22.5,22.5,67.5,112.5]){const l=A.candle_ledges.filter(e=>e.pier===P&&!e.at_niche).sort((a,b)=>Math.hypot(a.from[0],a.from[2])-Math.hypot(b.from[0],b.from[2]));at(l[0]);at(l[3])}
+ A.candle_ledges.filter(e=>e.kind==='cornice').forEach((e,i)=>{if(i%4===1&&L.length<28)at(e,.24,2.2)});
+ return{root,bounds:{min:[-17,-1,-17],max:[17,6,26]},walk:w,step:.5,solids:[],...a,sun:{...a.sun,power:.02},moon:a.moon&&{...a.moon,power:.02},lights:L,fires:[],flames:[],heat:[],weather:{...a.weather,kind:'none',amount:0},snow:{...a.snow,amount:0,frost:0,glaze:0,swept:[]},fog:{...a.fog,density:.002,bank:undefined,veil:undefined},clouds:undefined,bounce:undefined,drips:[],spill:[],slides:[],probe:[0,2.5,0],under:()=>'stone',trail:{depth:0,old:0,paths:[]},parts:undefined,
+  camera:{game:{start:[0,3],yaw:0,pitch:44,dist:24,min:8,max:26,fov:48,lift:1},inspect:{pos:A.camera.picture.position,target:A.camera.picture.target,fov:46}},
+  views:{mid:{game:[0,2],yaw:3.14,dist:24},picture:{pos:A.camera.picture.position,target:A.camera.picture.target,fov:46,stand:[0,3,3.14]},stair:{game:[2.1,19.5],yaw:3.1,dist:24},wall:{pos:[1.5,3.2,-5.5],target:[-.2,2.6,-16.2],fov:50,stand:[2,-9,3.14]},pier:{pos:[8.5,2.4,1.8],target:[12.4,2.1,-5.1],fov:48,stand:[9.6,-2.6,2.2]}}}}

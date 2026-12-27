@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>crypt, bare</title><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/game/vista/lib/three.module.js"}}</script>
+<script type="module">
+/* A bare test stage for the crypt (WebGL, no wetness, no fog, no game). look(mode,camera): neutral, clay, lit (warm points on the candle ledges and one cold shaft through the window) */
+import * as THREE from 'three';import {GLTFLoader} from '/game/vista/lib/addons/loaders/GLTFLoader.js';import {MeshoptDecoder} from '/game/vista/lib/addons/libs/meshopt_decoder.module.js';
+const D='/game/vista/assets/choir/',q=new URLSearchParams(location.search),R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(innerWidth,innerHeight);R.toneMapping=THREE.AgXToneMapping;R.shadowMap.enabled=true;document.body.append(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,120),L=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),A=await(await fetch(D+'anchors.json')).json();window.A=A;S.background=new THREE.Color(0x020304);
+const names=['floor','walls','vault','rubble'],G={};await Promise.all(names.map(async n=>{const g=await L.loadAsync(D+n+'.glb');G[n]=g.scene;S.add(g.scene);g.scene.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;m.material.shadowSide=THREE.DoubleSide;for(const k of ['map','normalMap','roughnessMap'])if(m.material[k])m.material[k].anisotropy=8}})}));
+const water=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(A.water.outline.map(p=>new THREE.Vector2(p[0],-p[1])))),new THREE.MeshPhysicalMaterial({color:0x05080a,roughness:.06,transparent:true,opacity:.42}));water.rotation.x=-Math.PI/2;water.position.y=A.water.level;water.receiveShadow=true;S.add(water);
+const neutral=new THREE.Group(),lit=new THREE.Group();S.add(neutral,lit);
+{const h=new THREE.HemisphereLight(0xcfd8e6,0x4a443c,1.5),s=new THREE.DirectionalLight(0xfff1dc,3.4);s.position.set(-13,30,20);s.castShadow=true;s.shadow.mapSize.set(4096,4096);Object.assign(s.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:80});s.shadow.bias=-.0006;s.shadow.normalBias=.03;neutral.add(h,s)}
+{const W=A.window,p=W.position,d=W.shaft.direction,s=new THREE.SpotLight(0xa9c6ff,6500,60,.155,.35,2);s.position.set(p[0]-d[0]*9,p[1]-d[1]*9,p[2]-d[2]*9);s.target.position.set(...W.shaft.target);s.castShadow=true;s.shadow.mapSize.set(2048,2048);s.shadow.bias=-.0004;s.shadow.camera.near=6;lit.add(s,s.target,new THREE.HemisphereLight(0x33465f,0x14110e,.75));
+ const l=A.candle_ledges.filter(e=>e.kind==='pier_foot'&&!e.at_niche);let i=0;const add=(x,y,z,k)=>{const c=new THREE.PointLight(0xff9a4e,k,9,1.7);c.position.set(x,y,z);lit.add(c)};
+ for(const pier of [-112.5,-67.5,-22.5,22.5,67.5,112.5]){const e=l.filter(e=>e.pier===pier).map(e=>({e,r:Math.hypot(e.from[0]+e.to[0],e.from[2]+e.to[2])/2})).sort((a,b)=>a.r-b.r);for(const k of [1,4]){const m=e[k].e;add((m.from[0]+m.to[0])/2,m.height+.22,(m.from[2]+m.to[2])/2,5.5)}}
+ A.candle_ledges.filter(e=>e.kind==='cornice').forEach((e,i)=>{if(i%3===1)add((e.from[0]+e.to[0])/2,e.height+.2,(e.from[2]+e.to[2])/2,4.5)});A.floating_candles.forEach((e,i)=>{if(i%5===0)add(e.position[0],e.position[1]+.2,e.position[2],2.2)});window.lights=lit.children.length}
+const clay=new THREE.MeshStandardMaterial({color:0x8d8a84,roughness:.9});
+window.look=(mode,c,o={})=>{neutral.visible=mode!=='lit';lit.visible=mode==='lit';S.overrideMaterial=mode==='clay'?clay:null;water.visible=o.water??mode==='lit';for(const n of names)G[n].visible=!(o.hide||[]).includes(n);R.toneMappingExposure=o.exp??(mode==='lit'?1.5:1.0);C.fov=c.fov||48;C.position.set(...c.position);C.updateProjectionMatrix();C.lookAt(...c.target);R.render(S,C);return{calls:R.info.render.calls,triangles:R.info.render.triangles}};
+window.ready=true;
+</script>
