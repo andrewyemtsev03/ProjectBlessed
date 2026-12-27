@@ -5,6 +5,7 @@ export class Ear{
  constructor(world,rig){this.w=world;this.rig=rig;this.off=localStorage.getItem('vista-mute')==='1';const P=world.place,F=(P.fires||[])[0]?.pos;this.s=createSound({base:new URL('../snd/',import.meta.url).href,...(P.hear||{}),...(F&&!P.hear?.alcove?{alcove:{pos:F,radius:3.5}}:{})});this.s.mute(this.off);this.n={};this.mem=new Map();this.flown=0;
   const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);this.s.start()};addEventListener('pointerdown',go);addEventListener('keydown',go);
   if(world.subject)world.subject.onStep=(x,y,z,run)=>{const on=this.under(x,y,z);this.tell('footstep',{pos:[x,y,z],surface:on,weight:run?1.25:.95});};
+  /* a vulture flies up or has come down again (gpu/court-birds.js) */if(world.own?.birds)world.own.birds.on=(k,b)=>this.tell('bird',k,b.p.toArray());
   if(P.parts?.crows)P.parts.crows.on=b=>this.tell('crow',b.p.toArray(),{wings:true});}
  tell(k,...a){this.n[k]=(this.n[k]||0)+1;this.last=[k,...a];this.s[k](...a)}
  // the ground under a boot, read from the same warmth that melts the snow in the picture
@@ -13,7 +14,7 @@ export class Ear{
  // how strongly a thing moves: rises at once, dies away slowly
  str(k,v,dt){const o=this.mem.get(k)||0,n=v>o?o+(v-o)*(1-Math.exp(-dt*10)):o+(v-o)*(1-Math.exp(-dt*1.6));this.mem.set(k,n);return n}
  step(dt){const w=this.w,P=w.place,W=w.wind,t=w.t,p=w.subject?.p||{x:0,y:0,z:0},r=this.rig.cam.matrixWorld.elements,L=Math.hypot(r[0],r[2])||1;if(!(dt>0))return;
-  const st={listener:p,right:{x:r[0]/L,z:r[2]/L},wind:{strength:cl(W.speed(p.x,p.z)/(W.base+W.more)),gust:W.gust(p.x,p.z),direction:{x:W.x,z:W.z}},fires:[]};
+  const st={listener:p,right:{x:r[0]/L,z:r[2]/L},wind:{strength:cl(W.speed(p.x,p.z)/(W.base+W.more)),gust:W.gust(p.x,p.z),direction:{x:W.x,z:W.z}},hour:w.clock?.hours,fires:[]};
   for(const f of P.fires||[]){const l=w.lamps.find(l=>l.kind==='fire');st.fires.push({pos:f.pos,intensity:cl((l?.live.value.w??1)*.9)});}
   if(w.torch?.s)st.fires.push({pos:w.torch.p,intensity:cl(.20+.16*w.torch.l.live.value.w+.05*w.torch.v.length())});
   const q=P.parts||{},h=q.hung;if(h){const v=(i)=>{const k=i*3;return Math.hypot(h.x[k]-h.o[k],h.x[k+1]-h.o[k+1],h.x[k+2]-h.o[k+2])*120};
