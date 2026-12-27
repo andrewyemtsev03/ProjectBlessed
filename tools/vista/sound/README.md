@@ -7,4 +7,6 @@
 
 The Sunken Crypt Choir has the same four: `choir.html` (listening room and demo), `build_choir.py <work> <repo> [group ...]` (makes `game/vista/snd/choir/`; the reverb is the group `room_ir`), `check_choir.py <work> <repo>` (writes `report-choir.md`) and `run-choir.mjs <folder with playwright-core installed> <out> [demo room]` (records `choir-demo.wav` and tests the room).
 
+The burning field: `field.html`, `build_field.py <work> <repo> [group ...]` (makes `game/vista/snd/field/`; the echo is the group `field_ir`), `check_choir.py <work> <repo> field` (writes `report-field.md`) and `run-field.mjs <folder with playwright-core installed> <out> [demo wind hero files]` (records `field-demo.wav`, tests the place and that every listed file is there and loads). Both runners share `stage.mjs`.
+
 Python needs numpy, scipy, soundfile, pyloudnorm and imageio-ffmpeg (which brings its own ffmpeg).
