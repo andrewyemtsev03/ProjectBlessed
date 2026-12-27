@@ -10,6 +10,7 @@ fn S(uv:vec2f)->vec3f{return textureSampleLevel(tNow,sCla,uv,0.).rgb;}
 fn zAt(uv:vec2f)->f32{return min(linZ(textureLoad(tD,clamp(vec2i(uv*F.uRes+F.uJit),vec2i(0),vec2i(F.uRes)-1),0)),F.uFar);}
 // a: fires
 @compute @workgroup_size(8,8) fn heat(@builtin(global_invocation_id) id:vec3u){let p=vec2i(id.xy);if(any(vec2f(p)>=F.uOut)){return;}let v=(vec2f(p)+.5)/F.uOut;var u=v;for(var i=0;i<i32(A.a.x);i++){let q=(v-A.hz[i].xy)/A.hz[i].zw;let k=smoothstep(1.,.1,length(q));if(k<=0.){continue;}u+=(vec2f(noise(vec2f(q.x*.33,-q.y*.42-F.uTime*.62)+f32(i)*.3).b,noise(vec2f(q.x*.37+.5,-q.y*.36-F.uTime*.55)).b)-.5)*k*A.hz[i].zw*.05;}
+ /* never past the edge of the picture: mirrored there */u=1.-abs(1.-abs(u));
  textureStore(oC,p,vec4f(select(S(u),textureLoad(tNow,p,0).rgb,all(u==v)),1.));}
 // a: focus, opening, largest circle
 fn coc(z:f32)->f32{return clamp((z-A.a.x)/z*A.a.y,-A.a.z*.6,A.a.z);}
