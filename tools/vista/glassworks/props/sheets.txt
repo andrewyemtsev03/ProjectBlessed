@@ -1,0 +1,16 @@
+p:carboy_a+carboy_d+carboy_b+carboy_c+wicker_jar@az=.2&el=.3&near=.9
+p:carboy_d_broken+carboy_d_broken_shards@az=.2&near=.75
+p:bottle_a+bottle_b+bottle_c+bottle_d+bottle_slumped+bottle_a_broken@az=.2&near=.9
+p:cullet_heap_a+cullet_mound@az=.2&near=.9
+p:cullet_bank@near=.8
+p:glass_crate+cullet_crate+cullet_bucket+cullet_heap_c@az=.2&near=.9
+p:cullet_scatter_a+cullet_scatter_b@az=.2&near=.8
+p:sand_heap+sand_bin+sand_fill@az=.3&near=.9
+p:rack+rack_b@az=.3&near=.9
+p:bench+bench_b+marver@az=.3&near=.9
+p:trough+chair+crate+bucket+glass_pot@az=.3&near=.9
+p:annealer+coal_barrow@az=.3&near=.9
+p:pipes_leaning+pipes_lying+tongs+shears+paddle@az=.3&near=.9
+p:timber_heap+roof_heap_a+roof_heap_b@az=.3&near=.9
+p:wall_chunk+brick_heap+slag_heap@az=.3&near=.9
+p:truss+slates_a+bricks_a@az=.3&near=.9

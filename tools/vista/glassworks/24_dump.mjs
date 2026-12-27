@@ -1,0 +1,8 @@
+// Unpacks the finished files, hall and placed props, into one heap of triangles for 25_check.py: W/final.json + .bin
+import fs from 'node:fs';import {W,ASSETS,NodeIO,MeshoptDecoder,EXT} from './packlib.mjs';
+const io=new NodeIO().registerExtensions(EXT).registerDependencies({'meshopt.decoder':MeshoptDecoder}),J=[],B=[],get=async f=>{const d=await io.read(ASSETS+f),L=[];for(const n of d.getRoot().listNodes()){const m=n.getMesh();if(!m)continue;const M=n.getWorldMatrix();for(const p of m.listPrimitives()){const a=p.getAttribute('POSITION'),V=new Float32Array(a.getCount()*3),v=[];for(let i=0;i<a.getCount();i++){a.getElement(i,v);for(let k=0;k<3;k++)V[i*3+k]=M[k]*v[0]+M[4+k]*v[1]+M[8+k]*v[2]+M[12+k]}L.push({name:(f.startsWith('props')?n.getParentNode():n).getName(),mat:p.getMaterial()?.getName()||'',V,I:new Uint32Array(p.getIndices().getArray())})}}return L};
+const push=(n,m,V,I)=>{J.push([n,V.length/3,I.length/3,m]);B.push(Buffer.from(V.buffer),Buffer.from(I.buffer))};
+for(const f of ['floor','walls','kilns','roof','walk'])for(const o of await get(f+'.glb'))push(f+':'+o.name,o.mat,o.V,o.I);
+const D=JSON.parse(fs.readFileSync(ASSETS+'props/dressing.json')),LIB={};for(const f of new Set(D.items.map(i=>i.file)))for(const o of await get('props/'+f))(LIB[o.name]??=[]).push(o);
+for(const i of D.items)for(const o of LIB[i.prop]){const c=Math.cos(i.rotation[1]),s=Math.sin(i.rotation[1]),k=i.scale,V=new Float32Array(o.V.length);for(let j=0;j<V.length;j+=3){const [x,y,z]=o.V.subarray(j,j+3);V[j]=(x*c+z*s)*k+i.position[0];V[j+1]=y*k+i.position[1];V[j+2]=(-x*s+z*c)*k+i.position[2]}push('prop:'+i.prop,o.mat,V,o.I)}
+fs.writeFileSync(W+'/final.json',JSON.stringify(J));fs.writeFileSync(W+'/final.bin',Buffer.concat(B));console.log(J.length,'meshes');
