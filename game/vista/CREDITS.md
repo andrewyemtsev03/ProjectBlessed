@@ -21,6 +21,9 @@ Colour, normal, and a packed map (R occlusion, G roughness, B height), 1K or 2K.
 ## Shrine props
 The knight, the alcove, the brazier, the posts, the waymarker and the bridge: made by the studio, partly with Meshy. The small dressing (lantern, crooks, torch, candles, ribbons, swords, offerings, thorn, grass, crows): modelled by the studio in code, with Poly Haven textures (CC0). Sources and licences are in `assets/shrine/props/CREDITS.md`.
 
+## Red canyon court
+The stone, sand, canyon and props of the Broken Wheels' fight place (`assets/court/`): made by the studio, the sculpted props partly with Tripo and ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/court/CREDITS.md`.
+
 ## Hero
 The owner's hero from the painted game (`js/hero.js`, `js/cape.js`, `assets/hero/`). Sources and licences are in `assets/hero/CREDITS.md`.
 

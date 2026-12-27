@@ -1,0 +1,34 @@
+// Thins the painted stones out (keeps edges, normals and colours), puts the textures in and writes the files of the game: node 20_pack.mjs [draft|final] [floor|walls|canyon|walk ..]
+// W: work folder with node/node_modules (meshoptimizer, @gltf-transform/core, extensions, functions, sharp)
+import {createRequire} from 'node:module';import fs from 'node:fs';import {pathToFileURL,fileURLToPath} from 'node:url';
+const W=process.env.W,req=createRequire(W+'/node/x.js'),imp=n=>import(pathToFileURL(req.resolve(n)).href);
+const {MeshoptSimplifier:S,MeshoptEncoder,MeshoptDecoder}=await imp('meshoptimizer'),{Document,NodeIO,Logger}=await imp('@gltf-transform/core'),{ALL_EXTENSIONS,EXTTextureWebP}=await imp('@gltf-transform/extensions'),{meshopt}=await imp('@gltf-transform/functions'),sharp=(await imp('sharp')).default;
+await S.ready;await MeshoptEncoder.ready;
+const [mode='final',...only]=process.argv.slice(2),OUT=fileURLToPath(new URL('../../../game/vista/assets/court/',import.meta.url));fs.mkdirSync(OUT,{recursive:true});
+const FILES={floor:['flags','sand','outer'],walls:['back','right','gate','left','near'],canyon:['canyon','bridge']};
+// what share of the triangles stays, and how far a surface may move at most (metres; colours and normals count too)
+const BUD=[[/^floor_stones/,.30,.008],[/^floor_flags/,.165,.006],[/^sand_/,.34,.004],[/^ground_(left|road)/,.10,.03],[/^ground_(back|right)/,.06,.03],[/^ground_/,.18,.02],[/^road_stones/,.12,.02],[/_backing/,.5,.01],[/_inner/,.12,.012],[/^gate_carving/,.22,.008],[/_roof/,.22,.010],[/_rubble/,.14,.014],[/^near_outside/,.09,.02],[/^near_blocks/,.16,.012],[/^canyon_back_[1-3]/,.72,.035],[/^canyon_bridge/,.5,.1],[/^canyon/,.42,.06],[/^left_wall_low|^near_wall/,.15,.012],[/_upper|_ruin|_parapet|gate_top/,.17,.012],[/./,.19,.0085]];
+const wide=mode==='draft'?1024:4096,cache={};
+async function tex(doc,name,kind,file){const f=`${W}/tex/${name}_${kind}.png`,big=name==='drift'||name==='rock',px=Math.min(wide,kind==='orm'?1024:big?4096:2048),k=f+px;cache[k]??=sharp(f).resize(px,px).webp(kind==='col'?{quality:name==='drift'?76:80,effort:4}:kind==='nor'?{quality:name==='drift'?76:80,effort:4,smartSubsample:true}:{quality:72}).toBuffer();return doc.createTexture(`${name}_${kind}`).setImage(await cache[k]).setMimeType('image/webp')}
+const rows=[],check=[],chunks=[];
+const walkOnly=only.length===1&&only[0]==='walk';
+if(!walkOnly)for(const [file,parts] of Object.entries(FILES)){if(only.length&&!only.includes(file))continue;
+ const doc=new Document();doc.setLogger(new Logger(Logger.Verbosity.ERROR));doc.getRoot().getAsset().generator='tools/vista/court';doc.getRoot().getAsset().copyright='Stone and sand photographs: Poly Haven, CC0 (see CREDITS.md)';doc.createExtension(EXTTextureWebP).setRequired(true);const buf=doc.createBuffer(),scene=doc.createScene('court_'+file),mats={};
+ const mat=async m=>mats[m]??=await(async()=>{const o=await tex(doc,m,'orm',file);return doc.createMaterial('court_'+m).setBaseColorTexture(await tex(doc,m,'col',file)).setNormalTexture(await tex(doc,m,'nor',file)).setMetallicRoughnessTexture(o).setOcclusionTexture(o).setMetallicFactor(0).setRoughnessFactor(1)})(),nodes={};
+ for(const part of parts){const J=JSON.parse(fs.readFileSync(`${W}/paint/${part}.json`)),B=fs.readFileSync(`${W}/paint/${part}.bin`),ab=B.buffer.slice(B.byteOffset,B.byteOffset+B.length);
+  for(const o of J){let at=o.at;const f=n=>{const a=new Float32Array(ab,at,o.nv*n);at+=o.nv*n*4;return a};const P=f(3),N=f(3),U=f(2),C=f(6),I=new Uint32Array(ab,at,o.nf*3);
+   for(let i=0;i<o.nv;i++){let l=Math.hypot(N[i*3],N[i*3+1],N[i*3+2]);if(!(l>.5)){N[i*3]=N[i*3+2]=0;N[i*3+1]=l=1}for(let k=0;k<3;k++)N[i*3+k]/=l}
+   const A=new Float32Array(o.nv*7);for(let i=0;i<o.nv;i++){for(let k=0;k<3;k++){A[i*7+k]=N[i*3+k];A[i*7+3+k]=C[i*6+k]}A[i*7+6]=C[i*6+3]}
+   const [,ratio,err]=BUD.find(b=>b[0].test(o.object)),scale=S.getScale(P,3);let [idx]=S.simplifyWithAttributes(I,P,3,A,7,[.45,.45,.45,.9,.9,.9,.4],null,Math.floor(o.nf*ratio)*3,err*6/scale,/^(canyon_[lbr]|sand_|ground)/.test(o.object)?['LockBorder']:[]);if(idx.length<9)idx=I;
+   const [re,un]=S.compactMesh(idx);const pick=(a,n)=>{const r=new Float32Array(un*n);for(let i=0;i<o.nv;i++)if(re[i]!==0xffffffff)for(let k=0;k<n;k++)r[re[i]*n+k]=a[i*n+k];return r};
+   const c0=new Uint8Array(un*4),c1=new Uint8Array(un*4);for(let i=0;i<o.nv;i++)if(re[i]!==0xffffffff){const j=re[i]*4;for(let k=0;k<4;k++)c0[j+k]=Math.round(Math.min(1,C[i*6+k])*255);c1[j]=Math.round(C[i*6+4]*255);c1[j+1]=Math.round(C[i*6+5]*255);c1[j+3]=255}
+   const ac=(t,a,n)=>doc.createAccessor().setType(t).setArray(a).setBuffer(buf).setNormalized(!!n);
+   const p=doc.createPrimitive().setIndices(ac('SCALAR',un<65535?new Uint16Array(idx):new Uint32Array(idx))).setAttribute('POSITION',ac('VEC3',pick(P,3))).setAttribute('NORMAL',ac('VEC3',pick(N,3))).setAttribute('TEXCOORD_0',ac('VEC2',pick(U,2))).setAttribute('COLOR_0',ac('VEC4',c0,1)).setAttribute('COLOR_1',ac('VEC4',c1,1)).setMaterial(await mat(o.material));
+   const name=o.object;nodes[name]??=(()=>{const m=doc.createMesh(name),n=doc.createNode(name).setMesh(m);scene.addChild(n);return m})();nodes[name].addPrimitive(p);rows.push([file,name,o.material,o.nf,idx.length/3]);check.push([name,un,idx.length/3]);chunks.push(Buffer.from(pick(P,3).buffer),Buffer.from(new Uint32Array(idx).buffer))}}
+ await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium',quantizePosition:16,quantizeNormal:10,quantizeTexcoord:16,quantizeColor:8}));
+ const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});await io.write(OUT+file+'.glb',doc);
+ fs.writeFileSync(`${W}/final_${file}.bin`,Buffer.concat(chunks.splice(0)));fs.writeFileSync(`${W}/final_${file}.json`,JSON.stringify(check.splice(0)));
+ console.log(file,(fs.statSync(OUT+file+'.glb').size/1e6).toFixed(1)+' MB',rows.filter(r=>r[0]===file).reduce((a,r)=>a+r[4],0),'triangles')}
+if(!only.length||walkOnly){const J=JSON.parse(fs.readFileSync(W+'/paint/walk.json'))[0],B=fs.readFileSync(W+'/paint/walk.bin'),ab=B.buffer.slice(B.byteOffset,B.byteOffset+B.length),doc=new Document(),b=doc.createBuffer();doc.getRoot().getAsset().generator='tools/vista/court';
+ const p=doc.createPrimitive().setAttribute('POSITION',doc.createAccessor().setType('VEC3').setArray(new Float32Array(ab,0,J.nv*3)).setBuffer(b)).setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(ab,J.nv*56,J.nf*3)).setBuffer(b));doc.createScene('court_walk').addChild(doc.createNode('walk').setMesh(doc.createMesh('walk').addPrimitive(p)));await new NodeIO().write(OUT+'walk.glb',doc);console.log('walk',J.nf,'triangles')}
+const g={};for(const r of rows){const k=r[0]+' '+r[1].replace(/_\d+$|_[abc]$|_[lr][bf]$/,'');g[k]??=[0,0];g[k][0]+=r[3];g[k][1]+=r[4]}if(process.env.LIST)for(const k in g)console.log('  ',k,g[k].map(Math.round).join(' -> '));
