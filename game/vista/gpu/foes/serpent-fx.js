@@ -7,7 +7,7 @@ const R=Math.random,TAU=6.2832,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((
 // her place along herself, 0 ice .. 1 fire, in the numbers a lane understands (field-lane.js): 0 leaves frost, .5 only lies there, 1 sets it alight
 const mark=k=>k<.5?.5*ss(.22,.50,k):.5+.5*ss(.52,.80,k);
 // how far the eye goes back: times the distance he chose, and degrees it looks flatter
-const VIEW={wake:[1.42,-6.5],die:[1.32,-4],far:27,min:1.10,max:1.62};
+const VIEW={wake:[1.10,-7.5],die:[1.18,-4],far:25,min:1,max:1.48};
 export class SerpentFx{
  static async make(w,field,s){await w.g.load([...GAS,...BITS]);return new SerpentFx(w,field,s)}
  constructor(w,field,s){this.w=w;this.f=field;this.s=s;this.air=airOf(s,{wind:()=>w.wind});const n=Math.floor((s.count-1)/5)+1;this.lane=field.lanes.add({samples:Array.from({length:n},()=>[0,0,0,.5])});
@@ -66,10 +66,10 @@ export class SerpentFx{
 
  /* ---- the eye ---- */
  // He stays in the middle. The eye goes back, along the line it stands on, as far as both heads need, and in the waking further, and flatter, so that they rise against the sky
- eye(dt){const rig=globalThis.VISTA?.rig;if(!rig)return;if(rig.lens!==this.lensF){this.lensF=(c,o)=>this.lens(c,o,rig);rig.lens=this.lensF}if(!(dt>0))return;const s=this.s,S=s.state,h=s.hero,near=Math.hypot(h.x-this.at.x,h.z-this.at.z);let [k,p]=[1,0];if(S==='wake')[k,p]=VIEW.wake;else if(S==='die'||S==='dead'&&near<18)[k,p]=VIEW.die;else if(S==='fight'&&near<26){k=this.fits();p=-2}
-  const q=1-Math.exp(-dt*(S==='wake'?.95:S==='fight'?.8:.55));this.zoom+=(k-this.zoom)*q;this.tilt+=(p-this.tilt)*q}
+ eye(dt){const rig=globalThis.VISTA?.rig;if(!rig)return;if(!this.lensF)rig.lens=this.lensF=(c,o)=>this.lens(c,o,rig);if(!(dt>0))return;const s=this.s,S=s.state,h=s.hero,near=Math.hypot(h.x-this.at.x,h.z-this.at.z);let [k,p]=[1,0];if(S==='wake')[k,p]=VIEW.wake;else if(S==='die'||S==='dead'&&near<18)[k,p]=VIEW.die;else if(S==='fight'&&near<26){k=this.fits();p=-2}
+  /* back quickly, in again slowly: it must not pump */const q=1-Math.exp(-dt*(S==='wake'?.95:k>this.zoom?.9:.35));this.zoom+=(k-this.zoom)*q;this.tilt+=(p-this.tilt)*q}
  // the least that shows both heads, if there is such a distance
- fits(){const c=this.cam;if(!c)return VIEW.min;const {o,u,r}=c,tv=Math.tan(c.fov*Math.PI/360),th=tv*c.aspect,f=[-u[0],-u[1],-u[2]],l=Math.hypot(f[0],f[2])||1,x=[-f[2]/l,0,f[0]/l],y=[-f[1]*f[0]/l,l,-f[1]*f[2]/l];for(let k=VIEW.min;k<=VIEW.max;k+=.06){let ok=true;for(const h of this.s.heads){const d=[h.pos.x-o.x-u[0]*r*k,h.pos.y+.4-o.y-u[1]*r*k,h.pos.z-o.z-u[2]*r*k],z=d[0]*f[0]+d[1]*f[1]+d[2]*f[2],X=d[0]*x[0]+d[2]*x[2],Y=d[0]*y[0]+d[1]*y[1]+d[2]*y[2];if(z<2||Math.abs(X)>z*th*.86-.8||Math.abs(Y)>z*tv*.88-.6){ok=false;break}}if(ok)return k}/* one is behind him or far off: then the eye does not run after it */return 1.3}
+ fits(){const c=this.cam;if(!c)return VIEW.min;const {o,u,r}=c,tv=Math.tan(c.fov*Math.PI/360),th=tv*c.aspect,f=[-u[0],-u[1],-u[2]],l=Math.hypot(f[0],f[2])||1,x=[-f[2]/l,0,f[0]/l],y=[-f[1]*f[0]/l,l,-f[1]*f[2]/l];for(let k=VIEW.min;k<=VIEW.max;k+=.06){let ok=true;for(const h of this.s.heads){const d=[h.pos.x-o.x-u[0]*r*k,h.pos.y+.4-o.y-u[1]*r*k,h.pos.z-o.z-u[2]*r*k],z=d[0]*f[0]+d[1]*f[1]+d[2]*f[2],X=d[0]*x[0]+d[2]*x[2],Y=d[0]*y[0]+d[1]*y[1]+d[2]*y[2];if(z<2||Math.abs(X)>z*th*.86-.8||Math.abs(Y)>z*tv*.88-.6){ok=false;break}}if(ok)return k}/* one is behind him or far off: then the eye does not run after it */return 1.28}
  // c: the camera where the game has set it, o: what it looks at
  lens(c,o,rig){const v=c.position.clone().sub(o),r=v.length();if(r<.01)return;const w=v.clone().divideScalar(r);this.cam={o:o.clone(),u:w.toArray(),r,fov:c.fov,aspect:c.aspect};const a=Math.asin(cl(w.y,-1,1))+this.tilt*Math.PI/180,yaw=Math.atan2(w.x,w.z),R1=Math.max(r,Math.min(r*this.zoom,VIEW.far));c.position.set(Math.sin(yaw)*Math.cos(a),Math.sin(a),Math.cos(yaw)*Math.cos(a)).multiplyScalar(R1).add(o);const g=this.s.ground(c.position.x,c.position.z)+1.6;if(c.position.y<g)c.position.y=g;c.lookAt(o);
   /* the ground trembles, unless he has switched that off (key B in a fight) */const quake=Math.min(1,Math.max(this.s.shiver*.30,this.jolt*this.jolt,(this.loud||0)*.42));if(quake>.004&&this.shakes()){const T=rig.time*29,q=(a,b)=>Math.sin(T*a+b)*.6+Math.sin(T*a*1.71+b*2.3)*.4;c.position.x+=q(1,1)*.085*quake;c.position.y+=q(1.13,4)*.075*quake;c.rotation.z+=q(.9,7)*.011*quake;c.rotation.x+=q(1.21,2)*.006*quake}}
