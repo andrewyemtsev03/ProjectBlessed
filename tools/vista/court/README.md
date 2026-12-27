@@ -19,6 +19,21 @@ The fight place of the Broken Wheels, after `design/approved/place-wheel-red-can
 **Looking, all hidden:** `31_shots.mjs <out> all 1600x900 dress=1` (one plain hard sun from the agreed direction), `props/stills.sh <out>`, `41_game.mjs` (the real WebGPU renderer; `40_place_test.js` is only a stand-in place). Stills in `shots/`.
 **Walking:** serve the repo root, open `/tools/vista/court/30_view.html?dress=1&walk=1`. WASD or arrows, Shift runs.
 
+
+## Quality pass: done and next
+After every change of geometry: `node tools/vista/gpu/bake.mjs court` in a tree that has the renderer.
+
+Done
+- Masonry sculpted: four arcade bays, two piers, gate front, corner tower, ruined room, gable, broken walls. `10_build.py` only makes roofs, ceilings and inner walls now.
+- Paving: five tones, cracked, tilted, sunken and missing stones, rubble, sand in the joints, ripples and small dunes.
+- Covered wagon, stall with goods, goods heap, great red rocks, talus, two sculpted cliffs.
+
+Next
+- Awnings and sail with painted cloth and torn edges; carpet over the near wall.
+- Near left corner: high wall, rocks, vulture. Fallen blocks in place of the loose cubes.
+- Canyon: close the hole above the gate, stronger strata.
+- Bring the triangles down to about 2 million.
+
 ## Measures
 Metres, Y up, camera looks toward -Z, screen right +X. Origin in the middle of the court, flagstones at y 0.
 
