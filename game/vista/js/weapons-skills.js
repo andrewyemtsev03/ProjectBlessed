@@ -29,7 +29,7 @@ export class Skills{
  // still: his clip waits at that second of it for as long as the stage lasts
  stand(n){const a=this.F.hero.act;if(n.still===undefined||!a||a.name!==n.clip)return;if(a.t>=n.still){a.t=n.still;a.speed=0}}
  caught(g,x,z,w){const F=this.F,n=this.H.now,id=w.from??'foe',T=g.riposte?.for??1,l=Math.hypot(x,z)||1,p=[F.pos.x-x/l*.55,F.pos.y+1.25,F.pos.z-z/l*.55];F.safe=Math.max(F.safe,.35);this.bare.set(id,T);F.stop=Math.max(F.stop,.09);F.snd.hold?.(.085);
-  if(g.lets)F.hp=Math.max(1,F.hp-Math.round((w.dmg??F.rule.RING)*g.lets));if(id==='foe')F.him.parried?.(T);else this.A.marks.find(m=>m.id===id)?.parried?.(T);F.note('caught',{by:id,pair:n.pair,at:+F.st.toFixed(3)});this.A.tell('caught',{n,guard:g,from:id,way:[x/l,z/l],p})}
+  if(g.lets)F.hp=Math.max(1,F.hp-Math.round((w.dmg??F.rule.RING)*g.lets));if(id==='foe')F.him.parried?.(T);else this.A.marks.find(m=>m.id===id)?.parried?.(T);/* a guard can have a clip for the blow it catches (guard.clip, one name or {l,r}): he goes through it unless he answers or walks */const c=typeof g.clip==='object'?g.clip[n.hand]:g.clip;if(c&&!n.after){n.clip=F.lastClip=c;n.still=undefined;n.end=F.st+F.hero.data.clips[c].timing.end;F.hero.play(c,{loop:false})}F.note('caught',{by:id,pair:n.pair,at:+F.st.toFixed(3)});this.A.tell('caught',{n,guard:g,from:id,way:[x/l,z/l],p})}
 
  /* ---- what a stage or a relic does ---- */
  does(e,n){const F=this.F,A=this.A,p=F.pos,at={x:p.x,y:p.y,z:p.z},face=F.face,d={e,n,at,face};
@@ -46,7 +46,7 @@ export class Skills{
  /* ---- the relic ---- */
  carry(id){const t=this.relic.put(id,null),was=this.relic.held;this.relic.held=t;this.F.hero.relic=id;if(was)this.relic.things.splice(this.relic.things.indexOf(was),1);return t}
  use(){const F=this.F;if(F.paused||F.fallen||!F.input.live)return;const k=this.relic.press();if(k!=='ok')this.A.tell('waits',{left:this.relic.left,none:k==='none'})}
- take(){const F=this.F;if(F.paused||F.fallen)return null;const q=this.relic.take(F.pos);if(q){F.hero.relic=q.took.id;F.note('relic',{took:q.took.id});this.A.tell('relic took',q)}return q}
+ take(){const F=this.F;if(F.paused||F.fallen)return null;const q=this.relic.take(F.pos);if(q){F.hero.relic=q.took.id;F.note('relic',{took:q.took.id});this.A.tell('relic took',q);/* he shows it to the dark: head, back and one arm, his feet go on */if(F.state==='free'&&F.hero.film.invoke)F.hero.play('invoke',{loop:false})}return q}
  begin(n){const F=this.F,two=!!this.H.two&&n.clip_two,c=two?n.clip_two:n.clip,f=(two?n.from_two:n.from)||0;n.clip=c;F.state='skill';F.st=0;F.far=0;F.vel=[0,0];F.face=F.turn=this.toward();F.lastClip=c;F.hero.play(c,{fade:.07,loop:false});if(f&&F.hero.act)F.hero.act.t=f;F.note('relic',{used:n.id});this.A.tell('relic',n)}
  // the step itself. Whoever stands in the way is passed, so his place is set, not walked to
  moves(p){const g=this.go,F=this.F;if(!g)return;const k=cl((F.st-g.e.t)/g.e.for),q=ss(k),x=g.from.x+(g.to.x-g.from.x)*q,z=g.from.z+(g.to.z-g.from.z)*q;p.x=x;p.z=z;p.y=F.arena.y(x,z)??p.y;F.vel=[0,0];g.k=k;if(k>=1){this.go=null;/* and he looks back at whom he went through */const m=g.to.met.at(-1);if(m&&g.n.back!==false)F.face=F.turn=Math.atan2(m.x-p.x,m.z-p.z);this.A.tell('arrives',{n:g.n,at:{x:p.x,y:p.y,z:p.z},met:g.to.met})}}

@@ -72,11 +72,11 @@ Nothing but the two mouse events decides whether they were together: the times a
 | Thorn-iron blade | Planted guard | catches as long as both are held, 1.6 s at most, then the shove (weight 4). A caught blow brings the shove at once, harm x2 |
 | any other | Joint strike | left, then right |
 
-**All clips there are stand-ins** (`"stand_in": true`): made for something else, begun in the middle (`from`), quicker (`rate`) or held (`still`). For a real clip: write its name into `clip` (one name, or `{"l":..,"r":..}` by the hand that holds the `with` weapon), take `use`, `rate`, `from`, `still` and the seconds out (they come from `hero.json` then), and `stand_in`. One clip a stage.
+Every stage has a clip made for it, named in `clip` (one name, or `{"l":..,"r":..}` by the hand that holds the `with` weapon); its seconds come from `hero.json`, what is written beside it wins. Three more places take a clip: `guard.clip` (played when a blow is caught), `guard.riposte.clips` (`{weapon:{l,r}}`: the answer of either hand instead of its next ordinary strike) and `caught` (a stage's clip when it answers a caught blow). For a new pair a stand-in can be put together from other clips with `use`, `rate`, `from` and `still`; mark it `"stand_in": true`.
 
 ## Relics
 
-`relics` in `weapons.json`: `cooldown`, `clip` (`clip_two` with a weapon for both hands), `free` and `end`, and `events`. One is carried. The cooldown belongs to the relic and goes on while it lies on the ground. A press is kept for 0.25 s; it may be used whenever he may roll. A click or a roll asked for while it goes on waits for him, however early it was, and ends it at `free`. The two there are stand-ins: `ember_step` (6 s; up to 4.4 m towards the cursor, through whoever stands there, nothing hurts him for 0.4 s, the way burns for 2.8 s; it ends at edges, walls and never inside of anybody) and `stagger_ring` (9 s; 3.8 m all round, weight 5).
+`relics` in `weapons.json`: `cooldown`, `clip` (`clip_two` with a weapon for both hands), `free` and `end`, and `events`. One is carried. The cooldown belongs to the relic and goes on while it lies on the ground. A press is kept for 0.25 s; it may be used whenever he may roll. A click or a roll asked for while it goes on waits for him, however early it was, and ends it at `free`. There are two: `ember_step` (6 s; up to 4.4 m towards the cursor, through whoever stands there, nothing hurts him for 0.4 s, the way burns for 2.8 s; it ends at edges, walls and never inside of anybody) and `stagger_ring` (9 s; 3.8 m all round, weight 5). Taking a relic up plays `invoke` over whatever his feet do.
 
 ## Pairs and relics in the real fights
 
