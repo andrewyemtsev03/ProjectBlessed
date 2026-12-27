@@ -2,7 +2,7 @@
 
 `cd game && npx --yes http-server . -p 8123 -c-1`, then http://127.0.0.1:8123/vista/gpu-weapons.html (needs WebGPU). `?enemy=wheel` or `crow`, `?dark=`, `?tier=` as in `gpu-fight.html`.
 
-Left click: the left hand's next strike. Right click: the right hand's. Q takes up with the left hand, E with the right, every weapon with either; if the hand is full, the two change places when the key is let go. Held down, Q or E lays down what that hand holds. F takes the longsword in both hands when the left is empty, and back. WASD, space, the wheel, C, H, M, R, N and shift N (the hour), T (stops time) are those of `gpu-fight.html`; the quality is on X, because Q is taken, and F does not hide the pictures a second. J is still the sword (the right hand), K the left. Two straw figures stand before the bridge and never fall; whoever was chosen sleeps beyond it.
+Left click: the left hand's next strike. Right click: the right hand's. Q takes up with the left hand, E with the right, every weapon with either; if the hand is full, the two change places when the key is let go. Held down, Q or E lays down what that hand holds. The Thorn-iron blade takes both hands, whether Q or E takes it up: then left and right click are its two sets of strikes. WASD, space, the wheel, B, C, F, H, M, R, N and shift N (the hour), T (stops time) are those of `gpu-fight.html`; the quality is on X, because Q is taken. J is still the sword (the right hand), K the left. Two straw figures stand before the bridge and never fall; whoever was chosen sleeps beyond it.
 
 | File in `game/vista/` | |
 |---|---|
@@ -30,11 +30,11 @@ That is all it takes; `fights.mjs` does exactly this to pages that know nothing 
 - `F.sw` is the strike. It has every field of a `SWING` entry, and `hand`, `weapon`, `how` (`fresh`, `flow`, `again`), `weight`, `element`.
 - An enemy is told of a blow through the calls he has (`hurt`, `cut`). His count towards a stagger (`f.poise`) goes up by the weight of the blow instead of by one.
 - Fire (`burn`) takes health directly and never the last point: killing is left to a blow, so that every enemy dies the way his file says.
-- `A.on((what,d)=>…)` tells of `swing`, `hit`, `burn`, `took`, `laid`, `grip`, `empty`.
+- `A.on((what,d)=>…)` tells of `swing`, `hit`, `burn`, `took`, `laid`, `empty`, and of `buries` and `frees` (`{p,weapon}`: the Thorn-iron blade goes into the ground at p, and he has it out again). `A.stuck` is true between the two.
 - `A.hands.change.push(blow=>{…})` may change a blow before it lands (`dmg`, `burn`, `element`, `extra`): the place for Bless, Chaos and Fate.
 - `A.marks` are others he can strike besides the enemy: `{id,x,y,z,r,h,open,hurt(blow),burn(dmg)}`.
 
-- `await A.put('dagger',{x,z,yaw})` lays a thing into the world; `A.take(h)`, `A.lay(h)`, `A.grip()` are what Q, E and F do.
+- `await A.put('dagger',{x,z,yaw})` lays a thing into the world; `A.take(h)`, `A.lay(h)` are what Q and E do.
 
 Taking up: he runs to the thing if it is more than a step away, plays `pickup_l` or `pickup_r` while he slides to where `at` in `hero.json` wants him, and only at the event `takes` it changes hands (`hero.hold`). Until `timing.free` he can strike no blow, but clicks are kept; a roll or a wound before `takes` leaves the thing where it is. Laying down is the same clip.
 
@@ -42,20 +42,32 @@ Clips, their times and `reach` come from `hero.json` (`rules.mjs` checks the cli
 
 For the renderer there are only numbers and calls it had already. A torch on the ground: `world.torch.take(A.lying)`, `{torch: Object3D where the flame is, torchModel, torchHeld: true}`, and `lamp.at` and `lamp.radius` from `ground` in `weapons.json` (a higher and wider flame burns out no snow, farther off it is as bright as before); taken up again it is `take(hero)`. There is one torch lamp, so one torch burns at a time. The dagger's `glint`: the way of the blade is handed to `fx.edge` stronger where `fx.fires()` says it is dark. Its `shine`: at rest in his hand the blade's own `uEmit` is set once a frame, from the same lamps and how its flat side is turned to the eye; 0 on the ground and in the light.
 
-A weapon for both hands: `"hands":"two"`, `moves.l` for the left button and `moves.r` for the right. `longsword_two` is a **stand-in** that proves it.
+## The Thorn-iron blade
+
+`"hands":"two"`: `moves.l` is the left button, `moves.r` the right; from `flow` on the other button's set may go on, and each set remembers where it was. `A.give('r','thornblade')` puts it into both hands. There is no torch then: `A.torch()` says `none` (or `ground`).
+
+- Left: three wide cuts (`arc` up to 2.4 rad to either side), every one meets whoever stands in its way. Right: rip, bury, lunge. While it is buried nothing is allowed: `dodge`, `move`, `flow` and `again` of `thorn_bury` all come after `timing.frees`; only a wound takes him out of it.
+- `weight` 2 to 3.6: the Bellwraith counts to 5 until he staggers. It is not lessened by going from button to button, as it is from hand to hand.
+- `glow` in `weapons.json` drives what is in its cracks, as numbers: `item.glow` for the surface (hero.js multiplies his own `swell` in), and the one lamp a fight has for blows (`fx.lh`, `stage.hitAt`), which goes with the blade while he holds it. The way of the blade takes its colour from that lamp; `trail` is its strength. `edge.wgsl` has no colour of its own to give it, so beside a fire it turns pale.
+- Chaos: every blow has `element:'chaos'` and goes through `A.hands.change`; `buries` and `frees` are told. Nothing acts on it yet.
+- It lies with its grip at `at`, not its middle; `pick.lies` is the way `pickup_two` lifts it, so that he goes round to stand to it rightly.
+
+From the game camera (`shots/16-thorn-thickness.jpg`, at rest, by a fire and in the shade, as it is, 1.35 and 1.7 times as thick): in the shade the glow is enough, on firelit stone only the thickness helps.
 
 ## Tests
 
-`node tools/vista/weapons/rules.mjs` (no browser, a second): clicks, memory, hands, the blade at 24, 60 and 144 pictures a second, and the table below. `test.mjs [--part rules|rhythm] [--shots dir]`: real mouse and keys in a hidden browser, also that every key of the page does one thing only; the two parts take a minute each. `fights.mjs [page] [enemy ...]`: the weapons in the real fights, every stroke against the old rule. One browser at a time.
+`node tools/vista/weapons/rules.mjs` (no browser, a second): clicks, memory, hands, the blade at 24, 60 and 144 pictures a second, and the table below. `test.mjs [--part rules|rhythm|two] [--shots dir]`: real mouse and keys in a hidden browser, also that every key of the page does one thing only; `two` is the Thorn-iron blade. Each part takes a minute. `fights.mjs [page] [enemy ...] [--both]`: the weapons in the real fights, every stroke against the old rule; `--both` with the Thorn-iron blade. One browser at a time.
 
 What a perfect player gets out of each pairing, one enemy, no critical strokes, the stop of each blow included:
 
-    longsword alone (as the game was)          1.90 strikes/s   0.525 s apart   70 harm/s
-    torch and longsword, hand after hand       2.77 strikes/s   0.361 s apart   89 harm/s (5 of it fire)
-    torch alone                                1.91 strikes/s   0.524 s apart   49 harm/s (5 of it fire)
-    dagger and longsword, hand after hand      3.44 strikes/s   0.291 s apart   96 harm/s
-    two daggers, hand after hand               4.56 strikes/s   0.219 s apart   87 harm/s
-    one dagger                                 3.19 strikes/s   0.313 s apart   61 harm/s
-    sword in both hands, left button           1.50 strikes/s   0.667 s apart   87 harm/s
-    sword in both hands, right button          1.71 strikes/s   0.583 s apart   86 harm/s
-    sword in both hands, left and right        2.06 strikes/s   0.486 s apart   111 harm/s
+    longsword alone (as the game was)          1.90 strikes/s   0.525 s apart   70 harm/s   1.9 stagger/s
+    torch and longsword, hand after hand       2.77 strikes/s   0.361 s apart   89 harm/s   2.3 stagger/s  (5 harm of it fire)
+    torch alone                                1.91 strikes/s   0.524 s apart   49 harm/s   1.8 stagger/s  (5 harm of it fire)
+    dagger and longsword, hand after hand      3.44 strikes/s   0.291 s apart   96 harm/s   2.3 stagger/s
+    two daggers, hand after hand               4.56 strikes/s   0.219 s apart   87 harm/s   2.3 stagger/s
+    one dagger                                 3.19 strikes/s   0.313 s apart   61 harm/s   1.9 stagger/s
+    thorn-iron blade, left button              1.15 strikes/s   0.869 s apart   93 harm/s   2.6 stagger/s
+    thorn-iron blade, right button             0.91 strikes/s   1.094 s apart   92 harm/s   2.4 stagger/s
+    thorn-iron blade, left and right in turn   1.22 strikes/s   0.819 s apart   111 harm/s  2.9 stagger/s
+
+Stagger is the weight of the blows: the enemies count it.

@@ -2,14 +2,16 @@
  "note": "Weapons in two hands. The rules are js/weapons.js; this is the file to tune. Seconds, metres, health points. What stands in a move here wins over what assets/hero/hero.json says about its clip; what is left out is read from there (timing, lunge, flow_from, again_from), divided by rate.",
  "fields": {
   "hands": "one: held in one hand, moves.l and moves.r say which hands can take it. two: takes both hands, moves.l is the left button, moves.r the right",
-  "grip": "the entry it turns into when the other hand is empty and he takes it in both",
   "thick": "how far beside the blade it still counts",
   "reach": "who stands nearer than this to him, surface to body, is met at the moment hit even if the blade passes just short. Left out it is the clip's own reach (hero.json) and grace on top. The longsword's is RULE.REACH. arc: how far to the side of him, 1.5 (RULE.ARC) if left out",
   "stand": "how far from the surface of the enemy the step into the strike ends",
-  "step": "the longest step into a strike: at somebody, running, standing",
+  "grace": "(above, or a weapon's own) metres on top of a clip's reach",
+  "step": "the longest step into a strike: at somebody, running, standing. A move can have its own: lunge",
   "damage": "from, to", "weight": "1 is a stroke of the longsword: how it pushes, how much it counts towards a stagger, how hard the camera takes it", "stop": "seconds the blow holds time still",
   "glint": "how bright the way of the blade in the air is at least, however dark it is there. 0 or left out: only as the lamps have it",
   "shine": "the light a blade at rest in his hand catches where it is dark. 0 or left out: none",
+  "glow": "what lives in its cracks: how strongly it shows at rest (1 is the model's own light, dull even close by), how much of that more beside a fire (lit), how many times that where it lies on the ground (lies), and what a strike and a hit add, how fast it cools (1/s), its colour, and as a lamp: at rest, in a strike, after a hit, how far that reaches (range, metres) and how high over the blade it hangs (up). The way of the blade in the air has its colour from this lamp; trail: how much stronger than steel it is drawn",
+  "pick": "(above) reach: from how far he goes to a thing, up: how much higher or lower it may lie, lies: which way a weapon for both hands points as pickup_two lifts it, against his face (radians, measured from the clip)",
   "ground": "(above) the lamp of a torch that lies: how far over the flame's foot, how wide the flame is, metres, and how strong (up, 1 as in his hand). The wider, the less it burns out the snow beside it; farther off nothing changes",
   "burn": "each: harm a second, for: seconds. Struck again it starts anew, it does not add up",
   "element": "bless, chaos, fate or null; a move can have its own. Nothing here acts on it, it travels with every blow (TwoHands.change)",
@@ -17,12 +19,12 @@
  },
  "rhythm": {"keep": 0.46, "queue": 2, "hold": 0.38, "rest": 0.30, "after_roll": 0.36, "after_hurt": 0.30, "flow_weight": 0.85, "again_weight": 1},
  "crit": {"plain": 0.12, "open": 0.34, "by": 1.8},
- "pick": {"reach": 1.7, "up": 1.2},
+ "pick": {"reach": 1.7, "up": 1.2, "lies": -1.22},
  "grace": 0.15,
  "ground": {"at": [0, 0.2, 0], "radius": 0.28, "up": 0.85},
  "weapons": {
   "longsword": {
-   "name": "Longsword", "hands": "one", "grip": "longsword_two", "thick": 0.17, "reach": 2.15, "stand": 0.95, "step": [1.7, 1.05, 0.6], "damage": [31, 42], "weight": 1, "stop": 0.095, "element": null, "sound": "sword",
+   "name": "Longsword", "hands": "one", "thick": 0.17, "reach": 2.15, "stand": 0.95, "step": [1.7, 1.05, 0.6], "damage": [31, 42], "weight": 1, "stop": 0.095, "element": null, "sound": "sword",
    "moves": {"l": [{"clip": "attack_l", "dir": -1, "far": 0.70}, {"clip": "attack_back_l", "dir": 1}], "r": [
     {"clip": "attack", "dir": 1, "step": 0.16, "wind": 0.13, "hit": 0.2095, "cut": 0.245, "dodge": 0.27, "move": 0.38, "again": 0.44, "end": 0.94, "far": 0.70, "fade": 0.07},
     {"clip": "attack_back", "dir": -1, "step": 0.17, "wind": 0.115, "hit": 0.1824, "cut": 0.235, "dodge": 0.26, "move": 0.37, "again": 0.42, "end": 0.52, "far": 0, "fade": 0.095}
@@ -40,12 +42,12 @@
     "r": [{"clip": "dagger_r_1", "dir": 1}, {"clip": "dagger_r_2", "dir": -1}, {"clip": "dagger_r_3", "dir": 1, "damage": [19, 26], "weight": 0.8}]
    }
   },
-  "longsword_two": {
-   "name": "Longsword, both hands", "standin": "Stand-in until there is a real two-handed weapon: it proves that both buttons change. Clips are the old two-handed ones of the painted game's skill tree",
-   "hands": "two", "of": "longsword", "thick": 0.20, "reach": 2.15, "stand": 1.05, "step": [1.7, 1.05, 0.6], "damage": [44, 58], "weight": 1.7, "stop": 0.12, "element": null, "sound": "heavy", "guard": "heavy_guard",
+  "thornblade": {
+   "name": "Thorn-iron blade", "hands": "two", "thick": 0.24, "grace": 0.45, "stand": 1.25, "step": [1.7, 1.25, 1.1], "damage": [64, 82], "weight": 2, "stop": 0.13, "arc": 1.9, "element": "chaos", "sound": "thorn",
+   "glow": {"rest": 2.2, "lit": 1.2, "lies": 3, "strike": 1.5, "hit": 3, "cools": 2.4, "color": [1, 0.03, 0.06], "lamp": [0.05, 1.7, 0.5], "range": 1.5, "up": 0.42, "trail": 1.6},
    "moves": {
-    "l": [{"clip": "heavy_1", "dir": 1, "rate": 0.82, "flow": 0.37}, {"clip": "heavy_2", "dir": -1, "rate": 0.82, "flow": 0.34}, {"clip": "heavy_3", "dir": 1, "rate": 0.82, "flow": 0.49, "damage": [62, 80], "weight": 2.4}],
-    "r": [{"clip": "thrust_1", "dir": 1, "rate": 0.62, "flow": 0.30, "damage": [38, 50], "weight": 1.2}, {"clip": "thrust_2", "dir": -1, "rate": 0.68, "flow": 0.34, "damage": [38, 50], "weight": 1.2}, {"clip": "thrust_3", "dir": 1, "rate": 0.80, "flow": 0.37, "damage": [54, 70], "weight": 2}]
+    "l": [{"clip": "thorn_1", "dir": 1}, {"clip": "thorn_2", "dir": -1}, {"clip": "thorn_3", "dir": 1, "damage": [84, 106], "weight": 2.6, "stop": 0.15, "arc": 2.4}],
+    "r": [{"clip": "thorn_rip", "dir": 1, "arc": 1.3}, {"clip": "thorn_bury", "dir": 1, "arc": 0.7, "damage": [122, 154], "weight": 3.6, "stop": 0.18}, {"clip": "thorn_lunge", "dir": 1, "arc": 0.6, "lunge": [2.5, 2.05, 2.05], "damage": [78, 100], "weight": 2.2}]
    }
   }
  }

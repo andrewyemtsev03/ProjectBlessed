@@ -7,14 +7,14 @@
 //   h.step(dt,raw,state,st)                          once a moment, before the hero moves. state: 'free', 'slash' (a strike), 'dodge', 'hurt', 'pick' (he takes something up: clicks wait) or anything else (he can do nothing); st: seconds in it. Gives back a strike to begin now, or null
 //   h.swept(st,path,targets,face)                    after he has been posed: where the blade went, [{base:[x,y,z],tip:[x,y,z]},...], the last one is now. Gives back the blows that landed. targets: upright cylinders {id,x,y,z,r,h,open}
 //   h.reached(at,targets,face)                    at the moment `hit`: whoever stands within the weapon's reach is met though the blade passed just short of him, as REACH and ARC of fight.js have it. One only, and only if the blade met nobody
-//   h.put(id,at) h.near(p) h.take(hand,p) h.lay(hand,at) h.grip()    things that lie in the world, {x,y,z,yaw}
+//   h.put(id,at) h.near(p) h.take(hand,p) h.lay(hand,at)    things that lie in the world, {x,y,z,yaw}. A weapon for both hands takes both, whichever asked for it, and each button is one of its two sets of strikes; it leaves both when it is laid down or either hand takes something else
 // A strike has the fields of RULE.SWING in fight.js (dir step wind hit cut dodge move again end far), so it can stand where one of those stood (F.sw).
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),other=h=>h==='l'?'r':'l',mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 export const HANDS=['l','r'];
 const SECONDS=['step','wind','hit','cut','dodge','move','flow','again','end'];
 // one move: what weapons.json says, and for the rest what the hero knows about the clip
 export function move(m,w,clip,last,grace=0){const d=clip||{},t=d.timing||{},rate=m.rate||1,hit=t.hit??d.events?.find(e=>e.name==='strike_hits')?.t??.2,dodge=t.dodge??hit+.06,s={step:d.lunge?.to??hit*.8,wind:t.wind??hit*.6,hit,cut:t.cut??hit+.045,dodge,move:t.move??dodge+.11,flow:d.flow_from??Math.max(dodge,hit+.09),again:d.again_from??t.chain??dodge+.17,end:t.end??d.seconds??.6};
- for(const k of SECONDS)s[k]=m[k]??s[k]/rate;return{...s,rate,clip:m.clip,known:!!clip,dir:m.dir??1,far:m.far??(last?0:s.again+.26),fade:m.fade??d.fade??(m.dir<0?.095:.07),damage:m.damage??w.damage,weight:m.weight??w.weight,stop:m.stop??w.stop,burn:m.burn??w.burn??null,element:m.element??w.element??null,thick:m.thick??w.thick,glint:m.glint??w.glint??0,stand:m.stand??w.stand,steps:w.step,reach:m.reach??w.reach??(d.reach?d.reach+grace:0),arc:m.arc??w.arc??1.5}}
+ for(const k of SECONDS)s[k]=m[k]??s[k]/rate;return{...s,rate,clip:m.clip,known:!!clip,dir:m.dir??1,far:m.far??(last?0:s.again+.26),fade:m.fade??d.fade??(m.dir<0?.095:.07),damage:m.damage??w.damage,weight:m.weight??w.weight,stop:m.stop??w.stop,/* it sticks in the ground from the one moment to the other: nothing can follow before he has it out */buries:t.buries?t.buries/rate:0,frees:t.frees?t.frees/rate:0,burn:m.burn??w.burn??null,element:m.element??w.element??null,thick:m.thick??w.thick,glint:m.glint??w.glint??0,stand:m.stand??w.stand,steps:m.lunge??w.step,reach:m.reach??w.reach??(d.reach?d.reach+(w.grace??grace):0),arc:m.arc??w.arc??1.5}}
 export function arsenal(json,clips={}){const W={};for(const [id,w] of Object.entries(json.weapons)){const moves={};for(const h in w.moves)moves[h]=w.moves[h].map((m,i,a)=>move(m,w,clips[m.clip],i===a.length-1,json.grace));W[id]={...w,id,moves}}return{weapons:W,rhythm:json.rhythm,crit:json.crit,pick:json.pick,ground:json.ground}}
 
 export class TwoHands{
@@ -29,13 +29,10 @@ export class TwoHands{
  // {l,r}: the nearest thing on the ground that each hand could take, or null
  near(p){const R=this.kit.pick,o={l:null,r:null},D={l:R.reach,r:R.reach};for(const t of this.things){if(!t.at)continue;const d=Math.hypot(t.at.x-p.x,t.at.z-p.z);if(Math.abs((t.at.y??0)-(p.y??0))>R.up)continue;for(const h of HANDS)if(d<D[h]&&this.fits(h,t.id)){D[h]=d;o[h]=t}}return o}
  // takes it up; what was in the way is laid where it lay. Gives back {took,laid:[..]} or null
- take(h,p,t=this.near(p)[h]){if(!t||!t.at||!this.fits(h,t.id))return null;const w=this.kit.weapons[t.id],at=t.at,laid=[];const down=k=>{const o=this[k].thing;if(!o)return;o.hand=null;o.at={...at,x:at.x+(laid.length?.35:0)};this[k].thing=null;laid.push(o)};
+ take(h,p,t=this.near(p)[h]){if(!t||!t.at||!this.fits(h,t.id))return null;const w=this.kit.weapons[t.id],at=t.at,laid=[];const down=k=>{const o=this[k].thing;if(!o)return;o.hand=null;{/* the second one lies beside the first */const k=laid.length?.38:0,a=at.yaw||0;o.at={...at,x:at.x+Math.cos(a)*k,z:at.z-Math.sin(a)*k}}for(const q of HANDS)if(this[q].thing===o)this[q].thing=null;laid.push(o)};
   if(w.hands==='two'){down('l');down('r')}else{down(h);const o=this[other(h)].thing;if(o&&this.kit.weapons[o.id].hands==='two'){o.hand=null;o.at={...at};this.l.thing=this.r.thing=null;laid.push(o)}}
   t.at=null;t.hand=h;this[h].thing=t;this.two=null;if(w.hands==='two'){this.l.thing=this.r.thing=t;this.two=t.id}this.forget();return{took:t,laid}}
  lay(h,at){const t=this[h].thing;if(!t)return null;if(this.l.thing===t)this.l.thing=null;if(this.r.thing===t)this.r.thing=null;t.hand=null;t.at={...at};this.two=null;this.forget();return t}
- // both hands on the one weapon he holds, or back to one. false: it cannot be held so, or the other hand is full
- grip(){const a=this.l.thing,b=this.r.thing;if(this.two){if(a&&a===b)return false;this.two=null;this.forget();return true}const g=this.can2();if(!g)return false;/* the right hand is the one at the guard */if(a){this.l.thing=null;this.r.thing=a;a.hand='r'}this.two=g;this.forget();return true}
- can2(){const t=this.l.thing||this.r.thing;return this.two||!t||this.l.thing&&this.r.thing?null:this.kit.weapons[t.id].grip||null}
  forget(){this.before=null;for(const h of HANDS){this[h].next=0;this[h].mem=0}/* a click made while something changes hands still counts */}
 
  /* ---- buttons ---- */
@@ -56,7 +53,7 @@ export class TwoHands{
   // in the order they were clicked. Whoever hammers both buttons blindly gets the slow repeats along with the quick changes; tapping left and right in turn too quickly costs nothing
   this.queue=this.queue.filter(q=>this.arms(q.hand));const q=this.queue[0];if(!q||!this.may(q.hand,state,st))return null;this.queue.shift();return this.begin(q.hand,state)}
  begin(h,state='free'){const w=this.arms(h);if(!w)return null;const s=this[h],o=this[other(h)],set=w.moves[h],i=s.mem>0?s.next%set.length:0,m=set[i],R=this.kit.rhythm,p=this.now,how=state!=='slash'||!p?'fresh':p.hand===h?'again':'flow';s.next=i+1;s.mem=m.far;/* the other hand remembers where it was for as long as this one is busy */if(o.mem>0)o.mem=Math.max(o.mem,m.again+R.rest);
-  this.last=null;return this.now={...m,id:++this.count,no:i,hand:h,weapon:w.id,sound:w.sound,two:!!this.two,how,weight:m.weight*(how==='flow'?R.flow_weight:R.again_weight),struck:new Set()}}
+  this.last=null;return this.now={...m,id:++this.count,no:i,hand:h,weapon:w.id,sound:w.sound,two:!!this.two,how,/* a stroke out of the other hand's has less behind it; with both hands on one weapon there is no other hand */weight:m.weight*(how==='flow'&&!this.two?R.flow_weight:R.again_weight),struck:new Set()}}
 
  /* ---- the blade ---- */
  // up and down it is generous: somebody a ledge higher or lower is met as well, as the old rule had it (2 m)
