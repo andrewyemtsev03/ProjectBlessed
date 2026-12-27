@@ -1,9 +1,8 @@
-/* WHERE THE BURNING FIELD BURNS, as plain numbers: no shader, no renderer. js/place-field.js lays its ground after it, gpu/field-fire.js sets it alight, and whoever fights there can ask it.
+/* WHERE THE BURNING FIELD BURNS, as plain numbers: no shader, no renderer. js/place-field.js lays its ground after it, gpu/field-fire.js sets it alight, and the ground, the ash and the sounds are laid after it.
+   IT IS A SIGN, NO FENCE AND NO WEAPON (the owner): it shows where the boss has his place. Everybody walks and runs right through it, it never hurts anyone, and nobody has to ask it for damage. Flames part before whoever goes through, and sparks fly.
    place.fire:
-     inner, outer      the ring lies between these two distances from the middle of the circle (metres). One can walk as far as 12.0
-     hot(x,z)          the heat: 0 cold ground .. 1 in the flames where they stand highest, falling off over 2.4 m
-     burns(x,z,r)      is a body of radius r (.25) in the flames themselves? 0 no, else how hard it burns there, .1 .. 1
-                       Mind: one can only walk as far as 12.0 (walk.glb), a metre and a half before the line. There it never burns and hot is 0 to .12. To let somebody get into the fire, let him go or be thrown as far as edge()
+     inner, outer      the ring lies between these two distances from the middle of the circle (metres)
+     warm(x,z)         how near the fire is, for looks and sounds alone: 0 cold ground .. 1 in the flames where they stand highest, falling off over 2.4 m
      near(x,z)         {d: metres to the line of the fire, k: how hard it burns there, .2 smouldering .. 1.1 the great hearts, x, z: the nearest place on it}
      edge(angle)       how far from the middle the ring burns in a direction (atan2(x,-z), radians), its tongues left out
      spots             [{x,z,k,ring}] a third of a metre apart; ring: 1 the ring itself, 0 one of its five tongues out into the wheat
@@ -25,7 +24,6 @@ export function ring(A){const R=A.fire_ring,spots=[];
  const at=(M,x,z)=>{const u=(x+SPAN)/c-.5,v=(z+SPAN)/c-.5,i=Math.floor(u),j=Math.floor(v);if(i<0||j<0||i>N-2||j>N-2)return null;const f=u-i,g=v-j,o=j*N+i;return(M[o]*(1-f)+M[o+1]*f)*(1-g)+(M[o+N]*(1-f)+M[o+N+1]*f)*g};
  const edges=new Float32Array(360);{const l=spots.filter(q=>q.ring).map(q=>[(Math.atan2(q.x,-q.z)*180/Math.PI+360)%360,Math.hypot(q.x,q.z)]).sort((a,b)=>a[0]-b[0]);for(let a=0,i=0;a<360;a++){while(i<l.length&&l[i][0]<a)i++;const p=l[(i+l.length-1)%l.length],q=l[i%l.length],s=(q[0]-p[0]+360)%360||1;edges[a]=p[1]+(q[1]-p[1])*((a-p[0]+360)%360)/s}}
  return{spots,list:spots,segments,span:SPAN,far:FAR,size:N,D,K,inner:Math.min(...edges),outer:Math.max(...edges),
-  hot(x,z){const d=at(D,x,z);if(d===null||d>=FAR)return 0;const k=Math.min(1,at(K,x,z)),w=.12+.33*k,q=Math.max(0,d-w)/(FAR-w);return(.25+.75*Math.sqrt(k))*(1-q)**2.4},
-  burns(x,z,r=.25){const d=at(D,x,z);if(d===null)return 0;const k=Math.min(1,at(K,x,z));return d<.12+.33*k+r?Math.max(.1,k):0},
+  warm(x,z){const d=at(D,x,z);if(d===null||d>=FAR)return 0;const k=Math.min(1,at(K,x,z)),w=.12+.33*k,q=Math.max(0,d-w)/(FAR-w);return(.25+.75*Math.sqrt(k))*(1-q)**2.4},
   near(x,z){let b=null,m=1e9;for(const q of spots){const d=(q.x-x)**2+(q.z-z)**2;if(d<m){m=d;b=q}}return{d:Math.sqrt(m),k:b.k,x:b.x,z:b.z}},
   edge(a){const q=((a*180/Math.PI)%360+360)%360,i=Math.floor(q);return edges[i%360]*(1-q+i)+edges[(i+1)%360]*(q-i)}}}
