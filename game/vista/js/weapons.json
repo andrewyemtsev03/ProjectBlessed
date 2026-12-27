@@ -59,39 +59,39 @@
   }
  },
  "pairs": {
-  "torch+longsword": {"name": "Brand", "kind": "attack", "says": "the torch in his face, the sword after it", "stand_in": true, "stages": [
-   {"with": "torch", "use": 2, "rate": 1.15, "damage": [14, 18], "weight": 3, "stop": 0.06, "burn": {"each": 7, "for": 4}, "then": "cut", "events": [{"t": 0.22, "say": "blinds"}]},
-   {"with": "longsword", "clip": {"l": "attack_l", "r": "heavy_3"}, "damage": [52, 66], "weight": 2.6, "stop": 0.14, "lunge": [1.2, 0.8, 0.5], "again": 0.66, "fade": 0.12}
+  "torch+longsword": {"name": "Brand", "kind": "attack", "says": "the torch in his face, the sword after it", "stages": [
+   {"with": "torch", "clip": {"l": "brand_torch_l", "r": "brand_torch_r"}, "damage": [14, 18], "weight": 3, "stop": 0.06, "burn": {"each": 7, "for": 4}, "then": "cut", "events": [{"t": 0.19, "say": "blinds"}]},
+   {"with": "longsword", "clip": {"l": "brand_sword_l", "r": "brand_sword_r"}, "damage": [52, 66], "weight": 2.6, "stop": 0.14, "lunge": [1.2, 0.8, 0.5]}
   ]},
-  "torch+dagger": {"name": "Gout of fire", "kind": "trick", "says": "a gout of fire from the torch", "stand_in": true, "stages": [
-   {"with": "torch", "use": 1, "blade": false, "lunge": [0, 0, 0], "again": 0.44, "end": 0.62, "events": [{"t": 0.15, "do": "cone", "reach": 3.3, "arc": 0.40, "damage": [8, 12], "weight": 0.8, "stop": 0.03, "burn": {"each": 5, "for": 3}}]}
+  "torch+dagger": {"name": "Gout of fire", "kind": "trick", "says": "a gout of fire from the torch", "stages": [
+   {"with": "torch", "clip": {"l": "gout_l", "r": "gout_r"}, "blade": false, "lunge": [0, 0, 0], "events": [{"t": 0.15, "do": "cone", "reach": 3.3, "arc": 0.40, "damage": [8, 12], "weight": 0.8, "stop": 0.03, "burn": {"each": 5, "for": 3}}]}
   ]},
-  "dagger+longsword": {"name": "Cross-parry", "kind": "guard", "says": "a parry; caught, strike back with either hand", "stand_in": true, "stages": [
-   {"with": "longsword", "clip": {"l": "attack_back_l", "r": "attack_back"}, "still": 0.10, "blade": false, "lunge": [0, 0, 0], "wind": 0.04, "dodge": 0.34, "move": 0.48, "again": 0.50, "end": 0.62, "fade": 0.06, "guard": {"from": 0.03, "to": 0.28, "arc": 1.3, "lets": 0, "riposte": {"for": 1.3, "by": 1.9, "weight": 2.4}}}
+  "dagger+longsword": {"name": "Cross-parry", "kind": "guard", "says": "a parry; caught, strike back with either hand", "stages": [
+   {"with": "longsword", "clip": {"l": "cross_parry_l", "r": "cross_parry_r"}, "blade": false, "lunge": [0, 0, 0], "move": 0.48, "guard": {"from": 0.03, "to": 0.28, "arc": 1.3, "lets": 0, "clip": {"l": "cross_caught_l", "r": "cross_caught_r"}, "riposte": {"for": 1.3, "by": 1.9, "weight": 2.4, "clips": {"longsword": {"l": "riposte_sword_l", "r": "riposte_sword_r"}, "dagger": {"l": "riposte_dagger_l", "r": "riposte_dagger_r"}}}}}
   ]},
-  "dagger+dagger": {"name": "Double cut", "kind": "attack", "says": "both daggers, one cut upon the other", "stand_in": true, "stages": [
-   {"with": "l", "use": 0, "rate": 1.3, "damage": [17, 22], "weight": 0.7, "then": "cut"},
-   {"with": "r", "use": 2, "rate": 1.25, "damage": [22, 29], "weight": 1, "lunge": [1, 0.5, 0.3], "again": 0.36, "fade": 0.05}
+  "dagger+dagger": {"name": "Double cut", "kind": "attack", "says": "both daggers, one cut upon the other", "stages": [
+   {"with": "l", "clip": "shears_1", "damage": [17, 22], "weight": 0.7, "then": "cut"},
+   {"with": "r", "clip": "shears_2", "damage": [22, 29], "weight": 1, "lunge": [1, 0.5, 0.3]}
   ]},
-  "longsword+longsword": {"name": "Double cut", "kind": "attack", "says": "both swords, one cut upon the other", "stand_in": true, "stages": [
-   {"with": "l", "use": 0, "rate": 1.2, "damage": [30, 40], "weight": 1, "then": "cut"},
-   {"with": "r", "use": 0, "rate": 1.2, "damage": [36, 46], "weight": 1.3, "lunge": [1, 0.5, 0.3], "again": 0.48, "end": 0.78, "fade": 0.06}
+  "longsword+longsword": {"name": "Double cut", "kind": "attack", "says": "both swords, one cut upon the other", "stages": [
+   {"with": "l", "clip": "mill_1", "dir": 1, "damage": [30, 40], "weight": 1, "then": "cut"},
+   {"with": "r", "clip": "mill_2", "damage": [36, 46], "weight": 1.3, "lunge": [1, 0.5, 0.3]}
   ]},
-  "thornblade": {"name": "Planted guard", "kind": "guard", "says": "a guard behind the blade, then a shove; hold it", "stand_in": true, "stages": [
-   {"with": "r", "use": 1, "from": 0.18, "rate": 2.2, "still": 0.88, "blade": false, "lunge": [0, 0, 0], "wind": 0.04, "dodge": 99, "fade": 0.09, "then": 0.45, "hold": {"most": 1.6}, "guard": {"from": 0.12, "arc": 1.2, "lets": 0, "riposte": {"for": 1.0, "by": 2, "weight": 1.4}}},
-   {"with": "r", "use": 2, "from": 0.22, "rate": 1.15, "damage": [34, 44], "weight": 4, "stop": 0.12, "lunge": [1.8, 1.2, 1.2], "arc": 0.9, "fade": 0.12}
+  "thornblade": {"name": "Planted guard", "kind": "guard", "says": "a guard behind the blade, then a shove; hold it", "stages": [
+   {"with": "r", "clip": "thorn_guard", "blade": false, "lunge": [0, 0, 0], "wind": 0.04, "dodge": 99, "then": 0.45, "hold": {"most": 1.6}, "guard": {"from": 0.12, "arc": 1.2, "lets": 0, "riposte": {"for": 1.0, "by": 2, "weight": 1.4}}},
+   {"with": "r", "clip": "thorn_shove", "caught": "thorn_answer", "damage": [34, 44], "weight": 4, "stop": 0.12, "lunge": [1.8, 1.2, 1.2], "arc": 0.9}
   ]},
-  "any": {"name": "Joint strike", "kind": "attack", "says": "both weapons at once", "stand_in": true, "stages": [
-   {"with": "l", "use": 0, "rate": 1.15, "then": "cut"},
-   {"with": "r", "use": 0, "rate": 1.1, "lunge": [1, 0.5, 0.3], "fade": 0.07}
+  "any": {"name": "Joint strike", "kind": "attack", "says": "both weapons at once", "stages": [
+   {"with": "l", "clip": "torches_1", "dir": 1, "then": "cut"},
+   {"with": "r", "clip": "torches_2", "lunge": [1, 0.5, 0.3]}
   ]}
  },
  "relics": {
-  "ember_step": {"name": "Ember step", "stand_in": true, "says": "a step through whoever stands there, and the way burns", "cooldown": 6, "clip": "thrust_3", "clip_two": "thorn_lunge", "from": 0.1, "from_two": 0.35, "free": 0.30, "end": 0.40, "events": [
+  "ember_step": {"name": "Ember step", "says": "a step through whoever stands there, and the way burns", "cooldown": 6, "clip": "ember_step", "clip_two": "thorn_step", "free": 0.30, "end": 0.40, "events": [
    {"t": 0.04, "do": "step", "far": 4.4, "least": 2.4, "for": 0.15, "safe": 0.40, "through": true},
    {"t": 0.20, "do": "fire", "wide": 0.40, "for": 2.8, "damage": [10, 14], "weight": 1, "stop": 0.03, "burn": {"each": 6, "for": 3}}
   ]},
-  "stagger_ring": {"name": "Stagger ring", "stand_in": true, "says": "a ring that staggers everything near", "cooldown": 9, "clip": "rupture", "clip_two": "thorn_bury", "from": 0.05, "from_two": 0.25, "free": 0.55, "end": 0.75, "events": [
+  "stagger_ring": {"name": "Stagger ring", "says": "a ring that staggers everything near", "cooldown": 9, "clip": "stagger_ring", "clip_two": "thorn_ring", "free": 0.55, "end": 0.75, "events": [
    {"t": 0.27, "do": "ring", "reach": 3.8, "speed": 14, "damage": [6, 10], "weight": 5, "stop": 0.05}
   ]}
  }

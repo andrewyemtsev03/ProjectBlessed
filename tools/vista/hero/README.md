@@ -92,6 +92,39 @@ Left button `thorn_1..3`: wide sweeps, the third turns him once round. Right but
 - Key `A` in a move sets the blade itself in the world: azimuth, height, roll. Its flat is what shows the branches; keep it towards the camera.
 - Glow: `item.glow` is the rules' (1 as it is), `item.swell` the clip's (record `flare`), `ITEMS.thornblade.glow` the look.
 
+## Both hands together, and the relics
+
+| Clip | Seconds | What | Impact at | Strength, hold, on |
+|---|---|---|---|---|
+| `cross_parry` | 0.66 | dagger + longsword: both blades crossed hard before him; held while the guard lasts | 0.06 | 0.5, 0.03 s, air |
+| `cross_caught` | 0.8 | the caught blow runs through him, he holds, throws it aside | 0.02 | 1, 0.05 s, body |
+| `riposte_sword` | 0.92 | the answer of the sword | 0.165 | 1, 0.06 s, body |
+| `riposte_dagger` | 0.8 | the answer of the dagger | 0.135 | 0.9, 0.06 s, body |
+| `brand_torch` | 0.8 | the torch thrust into the face | 0.19 | 0.7, 0.05 s, body |
+| `brand_sword` | 1.1 | the sword after it, the whole body turning | 0.215 | 1, 0.08 s, body |
+| `gout` | 0.8 | the torch whipped past the dagger hand, the fire flies off it | 0.15 | 0.8, 0.05 s, air |
+| `shears_1` | 0.5 | two daggers: shut across each other | 0.085 | 0.6, 0.03 s, body |
+| `shears_2` | 0.76 | torn open | 0.095 | 0.8, 0.05 s, body |
+| `mill_1` | 0.8 | two swords: both the same way round | 0.145 | 0.8, 0.04 s, body |
+| `mill_2` | 1.02 | and back | 0.135 | 1, 0.07 s, body |
+| `torches_1` | 0.8 | the same with torches; any pair without a clip of its own | 0.145 | 0.8, 0.04 s, body |
+| `torches_2` | 1.02 | and back | 0.135 | 1, 0.07 s, body |
+| `thorn_guard` | 2 | Thorn-iron blade: point driven in, shoulder behind it; may be held up to `frees` | 0.15 | 0.7, 0.05 s, ground |
+| `thorn_shove` | 1.42 | the blade thrown forward | 0.27 | 0.9, 0.07 s, body |
+| `thorn_answer` | 1.52 | the same after a caught blow, which shudders through it first | 0.37 | 0.9, 0.07 s, body |
+| `invoke` | 0.72 | a relic held up in the left fist: back, head and left arm only, his feet go on | 0.2 | 0.8, 0.05 s, air |
+| `ember_step` | 0.7 | a low lunge, not there during `gone`, out of it skidding | 0.19 | 0.6, 0.04 s, air |
+| `thorn_step` | 0.8 | the same with the Thorn-iron blade | 0.19 | 0.6, 0.04 s, air |
+| `stagger_ring` | 1.05 | up, and down on both feet, arms flung wide | 0.27 | 1, 0.09 s, ground |
+| `thorn_ring` | 1.36 | the Thorn-iron blade slammed into the ground | 0.27 | 1, 0.09 s, ground |
+
+The first seven exist as `_r` and `_l`: the hand that holds the sword (cross, brand_sword, riposte_sword), the torch (brand_torch, gout) or the dagger (riposte_dagger). They are in `joint.mjs`, the ones with the Thorn-iron blade in `twohand.mjs`.
+
+- `whole` in `hero.json`: both arms belong to the clip, hero.js gives none back to the walk or to the raised torch.
+- `gone` [from,to]: hero.js hides him between these seconds. `strike_hits` is only on blows that land with a blade; `impact` is on every one.
+- Bent forward or turned, directions in the frame of the chest dip with him: a weapon that has to stay level takes `dw:1` / `LD:1` (the world's frame).
+- `jointlook.mjs shoot <dir> <take ...>` films them on gpu-weapons.html by the real rules, `strip` and `pair` lay the pictures side by side, before over after (`shots/joint-*.jpg`).
+
 ## All strikes
 
 - A strike is a list of moments in `strikes.mjs`; the numbers are explained in `grabbed.mjs`. R, L, Rd, Ld are meant in the frame of the chest: the further he bends, the more they point down.

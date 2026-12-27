@@ -92,4 +92,5 @@ export const strikes=(THREE,node,names,S,arm,idle,put,CLIPS)=>{
   const z=rest(m,60,c.len,Math.min(.36,c.len-c.timing.dodge-.04));m.forEach((q,i)=>{z[i].h.y=q.h.y});m=z;}out[to]={at:t=>m[Math.round(t/c.len*N)],len:c.len,fps:60,torch:0,lift:c.lift,mirrors:n,own:[{t:c.hit,name:'strike_hits',side:'left'}],fade:.07,raise:[c.timing.chain,c.len-.03],timing:c.timing,lunge:c.lunge,extra:{hand:'l',weapon:'longsword',mirror_of:n}};}
  // how a left hand carries something that is no torch, while he stands and walks: the right one's way, half a stride later. Only the arm
  for(const n of ['idle','walk','run','walk_trudge','run_trudge','walk_old','run_old']){const c=CLIPS[n],fps=c.fps||30,N=Math.round(c.len*fps),l=[];for(let i=0;i<N;i++)l.push(c.at(((i/N+(n==='idle'?.35:.5))%1)*c.len));const m=mirror(l,false,'r');m.push(m[0]);out['carry_'+n]={at:t=>m[Math.round(t/c.len*N)],len:c.len,fps,loop:1,torch:0,only:['LeftArm','LeftForeArm','LeftHand'],own:[],extra:{part:true}};}
+ out.mirrored=l=>mirror(l);// (joint.mjs) not a clip
  back();return out};
