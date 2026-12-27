@@ -1,0 +1,56 @@
+# Weapons in two hands
+
+`cd game && npx --yes http-server . -p 8123 -c-1`, then http://127.0.0.1:8123/vista/gpu-weapons.html (needs WebGPU). `?enemy=wheel` or `crow`, `?dark=`, `?tier=` as in `gpu-fight.html`.
+
+Left click: the left hand's next strike. Right click: the right hand's. Q takes up with the left hand, E with the right; if the hand is full, the two change places. Held down, Q or E lays down what that hand holds. F takes the longsword in both hands when the left is empty, and back. WASD, space, the wheel, N, M, C, H, R as in the fight; T changes the quality, because Q is taken. J is still the sword (the right hand), K the left. Two straw figures stand before the bridge and never fall; whoever was chosen sleeps beyond it.
+
+| File in `game/vista/` | |
+|---|---|
+| `js/weapons.json` | **the place to tune**: every weapon, its moves, harm, weight, reach, fire, and the rhythm |
+| `js/weapons.js` | the rules: hands, clicks, which strike comes when, the way of the blade, what lies on the ground. Numbers in, numbers out |
+| `js/weapons-fight.js` | puts them into a Fight (`fight.js`) from outside |
+| `js/weapons-standin.js` | moves the hero does not have yet, made from old ones. Skips every clip `hero.json` has; delete it when it makes nothing any more |
+| `js/weapons-page.js`, `gpu-weapons.html` | the try-out page: things on the ground, figures, prompts, readout |
+
+## Rhythm
+
+Every strike has two moments after which another may begin: `flow` for the other hand, `again` for the same one, and `flow` is always earlier. A click waits up to 0.46 s for its turn (longer through a roll), two at most, one for each hand, in the order they were made. Clicking the same hand twice running drops what was meant for the other: so left and right in turn, however fast, always gives the quick rhythm, and hammering blindly is slower. A strike after the same hand counts in full towards a stagger, a strike after the other hand 0.85 of it (`flow_weight`).
+
+A strike meets whoever the blade passes through between `hit` and `cut`, and, as in `fight.js`, whoever stands within the weapon's `reach` at `hit` though the blade ends just short of him (one, and only if the blade met nobody).
+
+The longsword's two strikes are `RULE.SWING`, `RULE.REACH`, `RULE.ARC` and `RULE.DMG` of `fight.js` number for number; `rules.mjs` fails if either side changes.
+
+## Into the real fights
+
+    import {arm} from './weapons-fight.js';
+    const A=await arm(FIGHT);A.give('l','torch');A.give('r','longsword');
+
+That is all it takes; `fights.mjs` does exactly this to pages that know nothing of it. Nothing in `fight.js` is changed: `arm` wraps `hero1`, `strike`, `pose`, `step`, `reset` of that one Fight, its `input`, `snd.swing`, `fx.setLamps` and `fx.edge.add`, and says at each place which lines it stands for. Moving it into `fight.js` for good means putting those pieces where they say.
+
+- Buttons are heard through `mousedown`, not `pointerdown`: with one button held, pressing the second sends no `pointerdown`.
+- `F.sw` is the strike. It has every field of a `SWING` entry, and `hand`, `weapon`, `how` (`fresh`, `flow`, `again`), `weight`, `element`.
+- An enemy is told of a blow through the calls he has (`hurt`, `cut`). His count towards a stagger (`f.poise`) goes up by the weight of the blow instead of by one.
+- Fire (`burn`) takes health directly and never the last point: killing is left to a blow, so that every enemy dies the way his file says.
+- `A.on((what,d)=>…)` tells of `swing`, `hit`, `burn`, `took`, `laid`, `grip`, `empty`.
+- `A.hands.change.push(blow=>{…})` may change a blow before it lands (`dmg`, `burn`, `element`, `extra`): the place for Bless, Chaos and Fate.
+- `A.marks` are others he can strike besides the enemy: `{id,x,y,z,r,h,open,hurt(blow),burn(dmg)}`.
+
+As soon as the hero has `hold(hand,item)`, it is called with `torch`, `longsword`, `dagger` or null; sockets `base_l tip_l base_r tip_r torch_tip` and the clips and times of `hero.json` are used wherever they exist.
+
+A weapon for both hands: `"hands":"two"`, `moves.l` for the left button and `moves.r` for the right. `longsword_two` is a **stand-in** that proves it.
+
+## Tests
+
+`node tools/vista/weapons/rules.mjs` (no browser, a second): clicks, memory, hands, the blade at 24, 60 and 144 pictures a second, and the table below. `test.mjs [--part rules] [--shots dir]`: real mouse and keys in a hidden browser. `fights.mjs [page] [enemy ...]`: the weapons in the real fights, every stroke against the old rule. One browser at a time.
+
+What a perfect player gets out of each pairing, one enemy, no critical strokes, the stop of each blow included:
+
+    longsword alone (as the game was)          1.90 strikes/s   0.525 s apart   70 harm/s
+    torch and longsword, hand after hand       2.50 strikes/s   0.401 s apart   81 harm/s (5 of it fire)
+    torch alone                                1.71 strikes/s   0.585 s apart   45 harm/s (5 of it fire)
+    dagger and longsword, hand after hand      2.98 strikes/s   0.335 s apart   87 harm/s
+    two daggers, hand after hand               3.47 strikes/s   0.288 s apart   74 harm/s
+    one dagger                                 2.15 strikes/s   0.466 s apart   46 harm/s
+    sword in both hands, left button           1.50 strikes/s   0.667 s apart   87 harm/s
+    sword in both hands, right button          1.71 strikes/s   0.583 s apart   86 harm/s
+    sword in both hands, left and right        2.05 strikes/s   0.487 s apart   111 harm/s
