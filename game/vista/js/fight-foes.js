@@ -7,7 +7,7 @@ export const FOES={
  wheel:{name:'The Broken Wheel',title:'The Broken Wheel',file:'./fight-wheel.js'},
  crow:{name:'The Scythecrow',title:'The Scythecrow',file:'./fight-crow.js',gpu:'./place-field.js'},
  door:{name:'The Last Door',title:'The Last Door',file:'./fight-door.js'},
- hand:{name:'The Bottled Hand',title:'The Bottled Hand',file:'./fight-hand.js'},
+ hand:{name:'The Bottled Hand',title:'The Bottled Hand',file:'./fight-hand.js',gpu:'./place-ossuary.js'},
  // she is fought in the Sunken Crypt Choir. gpu-fight.html puts place-choir.js in the place of fight-choir.js (its import map); the old renderer cannot draw the crypt and keeps the bare floor
  lady:{name:'Our Lady of the Fallen Window',title:'Our Lady of the Fallen Window',file:'./fight-lady.js',place:'./fight-choir.js',marks:[1/3,2/3]}};
 const q=new URLSearchParams(location.search).get('enemy');
