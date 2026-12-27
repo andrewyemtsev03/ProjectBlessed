@@ -7,7 +7,7 @@ const R=Math.random,TAU=6.2832,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((
 // her place along herself, 0 ice .. 1 fire, in the numbers a lane understands (field-lane.js): 0 leaves frost, .5 only lies there, 1 sets it alight
 const mark=k=>k<.5?.5*ss(.22,.50,k):.5+.5*ss(.52,.80,k);
 // how far the eye goes back: times the distance he chose, and degrees it looks flatter
-const VIEW={wake:[1.10,-7.5],die:[1.18,-4],far:25,min:1,max:1.48};
+const VIEW={wake:[1.0,-10.5],die:[1.18,-4],far:25,min:1,max:1.48};
 export class SerpentFx{
  static async make(w,field,s){await w.g.load([...GAS,...BITS]);return new SerpentFx(w,field,s)}
  constructor(w,field,s){this.w=w;this.f=field;this.s=s;this.air=airOf(s,{wind:()=>w.wind});const n=Math.floor((s.count-1)/5)+1;this.lane=field.lanes.add({samples:Array.from({length:n},()=>[0,0,0,.5])});
