@@ -7,7 +7,7 @@
 // The Fight (fight.js) keeps the hero, the clock, the edge of the stone and the blade, and asks the Mind only through what is written out below. Anything here can be left as it is.
 // F.f is his state, plain numbers: x y z face (where the rules have him), hp, state, st (seconds in it), r (his girth now), dead. The body only follows it.
 import {stage} from './fight-cast.js';
-const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export class Foe{
  constructor(F){this.F=F;this.body=stage.enemy;this.max=100;this.E={};/* the name of the clip for each word act() knows */this.words={over:['It is over','Press R to fight again'],dead:['The bell calls you back','Every soul comes back']}}
  get f(){return this.F.f}get pos(){return this.F.pos}get arena(){return this.F.arena}get world(){return this.F.world}get rig(){return this.F.rig}get fx(){return this.F.fx}get snd(){return this.F.snd}get hud(){return this.F.hud}get told(){return this.F.told}get clock(){return this.F.clock}
@@ -46,11 +46,9 @@ export class Foe{
  clear(){}
  // every frame, after rings, marks and blade
  show(raw,dt){void raw;void dt}
- // where the camera leans to, seen from the hero (t, a vector of the renderer's). Gives back how far it may go, how quickly, by how many degrees it opens (0), and how quickly it opens (2). fx.frameBoth(t,e) finds lean and degrees for an enemy who goes far
- gaze(t,d){const e=this.f,p=this.pos;if(this.shown()&&!this.F.fallen&&!e.dead){const k=Math.min(.34,1.6/Math.max(d,.1))*ss(13,7,d);t.set((e.x-p.x)*k,.12,(e.z-p.z)*k)}return[1.9,1.9]}
  // upright cylinders that can hide the hero, {x,y,z,r,h}, and whether they still do
  bulk(){const f=this.f,b=this.body,h=(b.height||2)*.8;return{parts:[{x:f.x,y:f.y,z:f.z,r:(b.radius||.5),h}],alive:this.solid()}}
- // sets the strength of his own lamps, up, and gives them back. k: the Look, with the cold edge behind him
+ // sets the strength of his own lamps, up, and gives them back. k: the Look
  lamps(k){void k;return[]}
 }
 

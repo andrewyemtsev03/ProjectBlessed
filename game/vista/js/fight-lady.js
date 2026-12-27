@@ -26,7 +26,6 @@ import * as THREE from 'three';
 import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime,seeThrough} from './fight-fx.js';import {install,forget} from './fight-lady-fx.js';import {createLady,createPillar,RULES,ARENA} from './lady.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),EPS=1e-9;
 const W=RULES,SAFE=.42/* a roll hides him that long */,POOL=6;
-export const look={rim:{lamp:0,range:4,skin:{base:.5,perFire:.25,most:3}}};
 
 /* ---- the place she is fought in ---- */
 // Everything the fight measures. A: the artists' own list (assets/choir/anchors.json), handed over by the place as `anchors`; edge: how far from the middle he can stand (place.edge), without it as far as the water goes. No list: Greta's ARENA
@@ -204,11 +203,8 @@ export class Mind extends Foe{
  cut(p,o,crit,D){void D;const f=this.f,X=this.fx,l=Math.hypot(...o)||1,x=o[0]/l,z=o[1]/l,soft=f.state==='stagger'||f.state==='spent',u=this.pos.x-f.x,w=this.pos.z-f.z,m=Math.hypot(u,w)||1;X.spark=crit?1:soft?.7:.4;stage.hitAt.position.set(p.x+u/m*.35,p.y+.2,p.z+w/m*.35);X.sparks({x:p.x,y:p.y,z:p.z,dx:u/m*2+x*1.5,dy:.4,dz:w/m*2+z*1.5,n:crit?22:12,v:1.6,up:2.4,T:.35});X.cam.shake=Math.max(X.cam.shake,crit?.6:soft?.5:.28);X.cam.fv-=crit?14:soft?11:6;if(crit)this.snd.play('crit',{at:[f.x,f.z],w:.12,far:14})}
 
  /* ---- eye and light ---- */
- // both of them, and in the last phase the head, in one picture. It goes further back when she looks, breaks or dies
- gaze(t,d){const f=this.f,F=this.F,p=this.pos,b=this.body;void d;if(F.fallen)return[0,1.5,0];  
-  const e={foot:.66,x:f.x,y:f.y,z:f.z,r:1.5,h:f.dead&&f.st>1.7?3:5.4,also:f.phase===3&&!f.dead&&b.free>.3?[{x:this.O.C[0],y:f.y+3.9,z:this.O.C[1],r:.7,h:1.3}]:null};t.set(0,.1,0);const w=this.fx.frameBoth(t,e,.3),wide=f.phase===3||['seat','raise','blaze'].includes(f.state)||f.dead?3:0;return[12,f.state==='sleep'?1.4:2,Math.max(f.state==='sleep'?Math.min(w,8):w,wide),1.8]}
  bulk(){const f=this.f;return{parts:[{x:f.x,y:f.y,z:f.z,r:1.25,h:3.4}],alive:!f.dead||f.st<4,see:.9}}
- lamps(k){const f=this.f,b=this.body,l=this.lamp1,G=b.gaze;k.light({x:f.x,y:f.y,z:f.z,size:1,alive:!f.dead},V(f.x,f.y+4,f.z),this.rig.cam.position,this.fx.fires());
+ lamps(){const f=this.f,b=this.body,l=this.lamp1,G=b.gaze;
   // the shadow of a pillar has to be dark as far as it keeps him safe. So the lamp of her look is let down until it is no higher than that
   if(l&&b.b?.eye){const want=G.strength>.02&&!G.detached?cl(G.strength*4):0;this.drop=(this.drop||0)+(want-(this.drop||0))*.3;const e=b.b.eye;e.updateWorldMatrix(true,false);const w=V(0,0,.10).applyMatrix4(e.matrixWorld),y=f.y+this.lampY();if(w.y>y)w.y+=(y-w.y)*this.drop;e.worldToLocal(w);l.at=[w.x,w.y,w.z]}
   return[]}

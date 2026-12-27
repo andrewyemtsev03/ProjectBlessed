@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {createBrokenWheel,WHEEL} from './brokenwheel.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),X1=V(1,0,0),Y1=V(0,1,0);
 const W=WHEEL,HOME=[-6.6,-3.3,1.03],STEP=.30/* the highest ledge he rolls over, as painted */,G=38/* the painted game's weight of a thrown body */,COOL=6/* how fast his iron goes out when he hunts on */,DEEP=15/* and how things fall into the crevasse here */;
-export const look={wheel:{lamp:{full:17,range:9,color:[1,.30,.05]}},rim:{lamp:4.6,skin:{base:3}}};
+export const look={wheel:{lamp:{full:17,range:9,color:[1,.30,.05]}}};
 
 /* ---- his body and his lamp ---- */
 export async function cast({ctx}){const w=stage.enemy=await createBrokenWheel({assets:ctx.assets});stage.real.enemy=true;stage.size=1;w.clips=Object.fromEntries(w.clips.map(n=>[n,{}]));free(w);const l=look.wheel.lamp;return[{...w.lamp,color:l.color,power:1e-3,full:l.full,range:l.range,near:.05,wide:true,shadow:true,air:true,fight:'foe'}]}
@@ -156,11 +156,9 @@ export class Mind extends Foe{
   if(S==='down'||S==='fall'&&b.fell){a.steam+=dt*(8+34*b.ember);for(;a.steam>1;a.steam--){const q=R()*TAU,x=f.x+Math.sin(q)*1.36,z=f.z+Math.cos(q)*1.36;g.puff(x,this.fx.y(x,z,f.y)+.12,z,pn()*.15,.7+R()*.7,pn()*.15,.9+R()*.9,.10+R()*.14,.20*(.3+b.ember));if(R()<.7)g.bit(x,this.fx.y(x,z,f.y)+.06,z,pn()*.5,.4+R()*1.2,pn()*.5,.4+R()*.5,.0028,1,.9)}}}
  // the way he will take, on the ground: as wide as he strikes, from his rim to a little past you. It turns with him while he digs in, and burns out when he is past
  lane(){const f=this.f,S=f.state,p=this.pos;if(this.fly||f.dead||S!=='wind'&&!(S==='charge'&&!f.past))return null;const d=Math.hypot(p.x-f.cx,p.z-f.cz);return{x:f.cx,y:(f.y+p.y)/2,z:f.cz,face:f.face,half:.68,r:.9,R:Math.min(9,d+2.2),p:S==='wind'?.3+.7*cl(f.st*(f.fury?W.fury:1)/W.wind):1,k:1.8}}
- // the eye goes further ahead to him than to one who walks: he comes from nine metres away
- gaze(t,d){const e=this.f,p=this.pos,F=this.fly;if(F){/* into the crevasse the eye follows him down */const k=cl(e.st*2),a=this.rig.g.yaw*Math.PI/180,q=F.gone?0:4.2*ss(0,6,p.y-F.p.y),n=F.gone?0:.55*k;t.set((F.p.x-p.x)*n+Math.sin(a)*q,0,(F.p.z-p.z)*n+Math.cos(a)*q);return[9,F.gone?1.4:4.6,F.gone?0:5*k]}if(e.state==='sleep'||this.F.fallen)return[0,1.5,0];/* he and you, always both: in the rush the eye goes to where he will be in a moment */const c=e.state==='charge'||e.state==='fall',L=c?e.sp*.28:0,low=this.body.fell;t.set(0,.12,0);const w=this.fx.frameBoth(t,{x:e.x+Math.sin(e.face)*L,y:e.y,z:e.z+Math.cos(e.face)*L,r:1.45,h:low?.8:2.7},.36);return[18,c?5.5:3,w,c?5:3]}
  bulk(){const f=this.f,b=this.body,low=b.fell;const s=Math.sin(f.face),c=Math.cos(f.face);return{parts:low?[{x:f.x,y:f.y,z:f.z,r:1.2,h:.9}]:[0,.95,-.95].map(u=>({x:f.x+s*u,y:f.y,z:f.z+c*u,r:.62,h:u?2:2.6})),alive:!f.dead,see:.92}}
- lamps(k){const f=this.f,b=this.body,l=this.lb,X=this.fx,h=Math.max(b.heat,b.ember*(b.fell?.8:.55)),burn=b.gone>0?.5*ss(0,.1,b.gone)*(1-ss(.55,1,b.gone)):0;l.up=(Math.max(h,this.fly&&!b.gone?.62:0)*1.1*(1-b.gone))**2*(1+.10*Math.sin(X.now*31)*Math.sin(X.now*17))+burn;const on=l.up>.01&&f.y>-34;if(this.slot===undefined||l.slot>=0)this.slot=l.slot;l.slot=on?this.slot:-1;
-  const c=b.sockets.center.getWorldPosition(V());c.y+=b.fell?.2:.7;k.light({x:f.x,y:c.y-1.6,z:f.z,size:1,alive:!f.dead},c,this.rig.cam.position,X.fires());return[l]}
+ lamps(){const f=this.f,b=this.body,l=this.lb,X=this.fx,h=Math.max(b.heat,b.ember*(b.fell?.8:.55)),burn=b.gone>0?.5*ss(0,.1,b.gone)*(1-ss(.55,1,b.gone)):0;l.up=(Math.max(h,this.fly&&!b.gone?.62:0)*1.1*(1-b.gone))**2*(1+.10*Math.sin(X.now*31)*Math.sin(X.now*17))+burn;const on=l.up>.01&&f.y>-34;if(this.slot===undefined||l.slot>=0)this.slot=l.slot;l.slot=on?this.slot:-1;
+  return[l]}
 }
 
 /* ---- his sounds: iron, stone, a rusty strap, weight. The takes, their loudness and pitch are what the painted game plays ---- */

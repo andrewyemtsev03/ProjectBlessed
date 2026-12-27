@@ -6,7 +6,7 @@ export const FILES=['thru-window','wax-list','wax','wax-tiles','wax-see','wax-ro
 export const prepare=async g=>{g.alias={thru:'thru-window','wax-none':'wax','shaft-none':'shaft'};await g.load(FILES)};
 // The clock. Under the mountain it changes one thing: how bright the night, or the day, stands behind the broken window. The candles know no hour, nor do haze, exposure and the darkness between them; the light always falls along the same line, for it is no moon but what the snow outside sends in.
 // Her look outshines even the brightest day: while she looks, what comes in at the window dies back to a sixth (Pane.step, README, The Lady in the crypt)
-const DAY={.75:[.62,0],3:[.36,0],5:[.52,.1],6.4:[1.0,.45],7.6:[1.5,.75],9:[1.9,.85],15.4:[1.8,.8],17:[1.55,.55],19:[1.25,.15],20.8:[1.1,.03],22.5:[1,0]},SAME={sky:1,fog:1,dens:1,snow:1,exp:1,black:1,fire:1,reach:1,rim:1,soft:1};
+const DAY={.75:[.62,0],3:[.36,0],5:[.52,.1],6.4:[1.0,.45],7.6:[1.5,.75],9:[1.9,.85],15.4:[1.8,.8],17:[1.55,.55],19:[1.25,.15],20.8:[1.1,.03],22.5:[1,0]},SAME={sky:1,fog:1,dens:1,snow:1,exp:1,black:1,fire:1,reach:1,soft:1};
 const TABLE=HOURS.map(q=>({...SAME,h:q.h,name:q.name,dark:q.dark,moon:(DAY[q.h]||[1,0])[0],grey:(DAY[q.h]||[1,0])[1]}));
 const MOST=256,HEAD=36,CELL=.28,REACH=3.2,EACH=.30,SWIM=2.0;// lamps; numbers before them; metres between two points of the light in the air; how far a group reaches; light of one flame; how far one that swims
 class Wax{
