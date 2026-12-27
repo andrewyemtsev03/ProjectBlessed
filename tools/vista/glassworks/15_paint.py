@@ -80,9 +80,9 @@ for part in sys.argv[1:]:
             C*=.50
         elif m=='timber':C*=(1+.22*big+.22*mid+.18*fine)[:,None]*shade[:,None];char=sm(.0,.45,fbm(P*.6,71,3)+.2*sm(5,8,y)+.5*so);C=mix(C,C*[.30,.30,.33],char*.85);C*=.52;C*=np.where((N[:,1]>.8)&(np.abs(x)>L.X-.6)&(y>1),.30,1.)[:,None];so=np.maximum(char,so)
         elif m=='stone':C*=(1+.2*mid)[:,None]*shade[:,None]
-        elif m in('kiln','kilnb','kiln_mouth_b','stump'):
+        elif m in('kiln','kilnb','kilnc','kiln_mouth_b','kiln_mouth_c','stump'):
             C*=np.clip(shade*1.12,0,1)[:,None]*(1+.10*big+.06*mid)[:,None];s=np.clip(.35*so+.65*sm(.12,.75,heat)*sm(1.6,3.2,y),0,1) if m!='stump' else np.clip(.3*so+.6*sm(-.1,.4,fbm(P*[.5,.9,.5],81,3)),0,1);C=mix(C,C*[.28,.27,.29],s*.8);so=s;foot=1-sm(.02,.55,y+.2*mid);C=mix(C,C*[.5,.5,.5],foot*.6)
-            if m=='kiln_mouth_b':C=mix(C,C*[.55,.48,.45],np.full(len(P),.6))
+            if m in('kiln_mouth_b','kiln_mouth_c'):C=mix(C,C*[.55,.48,.45],np.full(len(P),.6))
         elif m.startswith('kiln_mouth'):C*=(.45+.55*shade)[:,None]*(1+.2*fine)[:,None]
         if m not in('embers','glass_window'):l=np.maximum(lum(C),1e-3);C*=(np.sqrt(l*l+(.010 if part=='floor' else .022 if part=='roof' else .040)**2)/l)[:,None]
         C=np.clip(C,.008,1);C0=np.c_[C,1-np.clip(wet,0,1)];C1=np.c_[np.clip(so,0,1),low,np.clip(heat,0,1),np.ones(len(P))]

@@ -236,16 +236,19 @@ def roof():
     # the great broken timbers: the generated beam, sound end first, broken end last (w: section)
     B=[]
     from scipy.spatial.transform import Rotation as Ro
-    def big(n,a,b,w=.56,roll=0.):
+    def big(n,a,b,w=.56,roll=0.,model=None):
+        model=model or ['beam','beamb','beamc'][len(B)%3];mw,mh={'beam':(.14,.13),'beamb':(.137,.122),'beamc':(.167,.150)}[model]
         a,b=np.array(a,float),np.array(b,float);d=b-a;l=np.linalg.norm(d);z=-d/l;u=np.array([0,1.,0]) if abs(z[1])<.9 else np.array([0,0,1.]);x=nrmz(np.cross(u,z));y=np.cross(z,x);c,s=math.cos(roll),math.sin(roll);x,y=x*c+y*s,y*c-x*s
-        B.append(dict(name=n,t=((a+b)/2).round(4).tolist(),q=Ro.from_matrix(np.stack([x,y,z],1)).as_quat().round(6).tolist(),s=[round(w/.14,4),round(w/.13,4),round(l,4)],a=a.tolist(),b=b.tolist(),w=w))
+        B.append(dict(name=n,model=model,t=((a+b)/2).round(4).tolist(),q=Ro.from_matrix(np.stack([x,y,z],1)).as_quat().round(6).tolist(),s=[round(w/mw,4),round(w/mh,4),round(l,4)],a=a.tolist(),b=b.tolist(),w=w))
     e=X+.45
     for i,(z,xi,y) in enumerate([(-5.3,-9.5,7.2),(-1.8,-10.3,7.15),(1.7,-9.4,7.0),(9.2,-9.25,6.75)]):big(f'tie_left_{i+1}',(-e,7.42,z),(xi,y,z+.15),.58,[0,1.57,2.4,.6][i])
     for i,(z,xi,y) in enumerate([(-5.6,9.4,7.2),(-2.1,10.6,7.15),(1.5,9.35,7.0),(9.0,9.3,6.8)]):big(f'tie_right_{i+1}',(e,7.42,z),(xi,y,z-.1),.58,[1.57,0,3.14,2.0][i])
     for i,(x,z,y) in enumerate([(-7.25,-12.0,7.0),(-3.95,-13.6,7.2),(3.95,-13.4,7.15),(7.25,-11.8,7.0)]):big(f'tie_far_{i+1}',(x,7.40,ZB-.3),(x+.1,y,z),.54,i*1.57)
     big('principal_left_1',(-e,7.6,-3.4),(-9.4,11.0,-3.6),.50);big('principal_left_2',(-e,7.6,.4),(-10.4,10.1,.6),.50,1.57);big('principal_left_3',(-e,7.5,9.8),(-9.7,10.3,9.5),.46,.7);big('principal_right_1',(e,7.6,-3.8),(9.5,11.0,-3.6),.50,3.14);big('principal_right_2',(e,7.6,-8.4),(10.6,10.0,-8.5),.50);big('principal_right_3',(e,7.5,8.2),(10.2,10.0,8.5),.46,2.7)
     big('principal_far_1',(-5.6,7.6,ZB-.4),(-5.8,10.0,ZB+2.7),.46);big('principal_far_2',(5.6,7.6,ZB-.4),(5.4,9.8,ZB+2.4),.46,1.57)
-    for n,a,b,w,roll in L.FALLEN:big(n,a,b,w,roll)
+    # two long ones that broke in the middle of the hall and still hang from the side walls, right across the top of the picture
+    big('hanging_left',(-13.7,7.62,-3.9),(-4.75,5.7,-7.75),.66,.2,'beamb');big('hanging_right',(13.7,7.62,-4.5),(5.35,5.5,-7.9),.64,1.9,'beam')
+    for i,(n,a,b,w,roll) in enumerate(L.FALLEN):big(n,a,b,w,roll,['beam','beamb'][i%2])
     big('post_front_1',(-9.9,-.1,L.ZF+.25),(-9.75,2.7,L.ZF+.35),.50,.3);big('post_front_2',(10.15,-.1,L.ZF+.3),(10.35,2.3,L.ZF+.25),.50,1.2);big('post_gate_1',(-3.05,-.1,L.ZF+.25),(-3.15,1.9,L.ZF+.2),.42,.9)
     json.dump(B,open(W+'/beams.json','w'))
     # slates that still hang on
@@ -266,7 +269,7 @@ def tri(n):
 def sub(P,N,U,F):i,v=np.unique(F,return_inverse=True);return P[i],N[i],U[i],v.reshape(-1,3)
 MOUTH=L.MOUTH
 def place(k):                               # model space (front +X) -> the hall
-    s,c,q=k['s'],math.cos(k['ry']),math.sin(k['ry']);lo={'kiln':-.5,'kilnb':-.29}[k['model']]
+    s,c,q=k['s'],math.cos(k['ry']),math.sin(k['ry']);lo=L.LO[k['model']]
     def f(P,vec=False):
         a=-P[:,2]*(-1 if k['mirror'] else 1);b=P[:,0];y=P[:,1]
         if vec:return nrmz(np.c_[a*c+b*q,y/k['hy'],-a*q+b*c])
@@ -278,10 +281,11 @@ def kilns():
         P,N,U,F=tri(k['model']);m=MOUTH[k['model']];c=P[F].mean(1);T=place(k);z=np.abs(c[:,2]-m['z']);r=np.hypot(c[:,0],c[:,2])
         if k['model']=='kiln':
             inn=(z<.16)&(c[:,1]>-.402)&(c[:,1]<-.135)&(c[:,0]<.335)&(c[:,0]>-.3);inn|=(z<.075)&(c[:,1]>-.385)&(c[:,1]<-.2)&(c[:,0]<.402);inn|=(np.abs(c[:,2]+.006)<.095)&(c[:,1]>-.392)&(c[:,1]<-.24)&(c[:,0]<.402);F0=F[~inn];ins=None;P=P.copy();e=np.unique(F0[(z[~inn]<.17)&(c[~inn][:,1]>-.402)&(c[~inn][:,1]<-.12)&(c[~inn][:,0]<.36)&(c[~inn][:,0]>.3)]);P[e,0]=np.maximum(P[e,0],.347)      # no rags behind the arch
+        elif k['model']=='kilnc':ins=(np.abs(c[:,2]-.012)<.11)&(c[:,1]>-.322)&(c[:,1]<-.10)&(c[:,0]<.318)&(c[:,0]>-.1);F0=F[~ins]      # its mouth is really hollow
         else:n=N[F].mean(1);ins=(r<.452)&(c[:,1]<.235)&(((n*np.c_[c[:,0],c[:,1]*.4,c[:,2]]).sum(1)<.02)|(c[:,1]<-.2))&(r<np.interp(c[:,1],[-.29,-.05,.05,.12,.17,.23],[.44,.44,.40,.345,.28,.17]));F0=F[~ins]
         w=lambda F:F[:,::-1] if k['mirror'] else F
         a=sub(P,N,U,F0);p.add(k['id'],k['model'],T(a[0]),w(a[3]),a[2],(1,1,1),T(a[1],True))
-        if ins is not None:a=sub(P,N,U,F[ins]);p.add(k['id']+'_inside','kiln_mouth_b',T(a[0]),w(a[3]),a[2],(1,1,1),T(a[1],True))
+        if ins is not None:a=sub(P,N,U,F[ins]);p.add(k['id']+'_inside','kiln_mouth_'+k['model'][-1],T(a[0]),w(a[3]),a[2],(1,1,1),T(a[1],True))
         s=k['s'];h=m['half']+(.009 if ins is None else .006);x1,x0=m['x']-(.018 if ins is None else .03),m['back'];Tq=lambda q:T(np.asarray(q,float).reshape(-1,3)).reshape(-1,4,3);xb=x0+.012
         if ins is None:                      # the fire chamber: a barrel of bricks behind the arch
             path=[[-h,m['sill']]]+[[-h,y] for y in np.linspace(m['sill'],m['spring'],8)[1:]]+[[-math.cos(t)*h,m['spring']+math.sin(t)*h] for t in np.linspace(0,math.pi,15)[1:]]+[[h,y] for y in np.linspace(m['spring'],m['sill'],8)[1:]];path=np.array(path);nx=7;C=[]
@@ -300,10 +304,10 @@ def kilns():
                 for a,b in zip(e[:-1],e[1:]):C.append([[xb,yb[i],a+m['z']],[xb,yb[i],b+m['z']],[xb,yb[i+1],b+m['z']],[xb,yb[i+1],a+m['z']]])
             C=Tq(C);mid=T(np.array([[(x0+x1)/2,m['spring'],m['z']]]))[0];n=np.cross(C[:,1]-C[:,0],C[:,3]-C[:,0]);f=(n*(mid-C.mean(1))).sum(1)<0;C[f]=C[f][:,[1,0,3,2]];n=nrmz(np.cross(C[:,1]-C[:,0],C[:,3]-C[:,0]));bricks(p,k['id']+'_inside',C,n,rng,mat='kiln_mouth',long=.4,joint=.016,bevel=.02,tone=(.8,.62,.55),vary=.22,bed='kiln_mouth_joint')
         # the bed of coals: lumps, each its own stone. The renderer makes them glow
-        a0=x0+.02 if ins is None else -.26;a1=m['x']-.10;hw=h*.96 if ins is None else .30;G=[]
-        for i in range(240 if ins is None else 360):
-            u=rng.random();x=a0+(a1-a0)*u;ww=hw if ins is None else (hw if x<.2 else h*.95)
-            if ins is not None:ww=min(ww,math.sqrt(max(.40**2-x*x,0)))
+        kc=k['model']=='kilnc';a0=x0+.02 if ins is None or kc else -.26;a1=m['x']-.10;hw=h*.96 if ins is None or kc else .30;G=[]
+        for i in range(360 if k['model']=='kilnb' else 240):
+            u=rng.random();x=a0+(a1-a0)*u;ww=hw if ins is None or kc else (hw if x<.2 else h*.95)
+            if k['model']=='kilnb':ww=min(ww,math.sqrt(max(.40**2-x*x,0)))
             zz=rng.uniform(-1,1)*ww;y=m['sill']+(.012+.05*(1-u)**1.3)*(1-.55*(zz/ww)**2)+rng.normal(0,.003);r_=rng.uniform(.010,.024)*(8/s);G.append((x,y,zz+m['z'],r_))
         V0,F1=ico();
         for x,y,zz,r_ in G:

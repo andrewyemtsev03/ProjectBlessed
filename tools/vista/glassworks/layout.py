@@ -5,8 +5,8 @@ FIGHT=dict(x=8.5,z=7.0,cut=3.4)            # the clear floor, its two far corner
 PLATE=7.0                                  # top of the wall, where the roof sat
 DOOR=(-2.9,3.3)                            # the gap in the front wall
 # name, x, z, turn (its mouth looks along +Z turned by this), which model, scale (metres per model unit), mirrored, height factor
-KILNS=[dict(id='kiln_far',x=0.,z=-12.1,ry=0.,model='kiln',s=8.8,mirror=False,hy=.98),dict(id='kiln_left',x=-10.2,z=-9.0,ry=.80,model='kiln',s=8.0,mirror=True,hy=.90),dict(id='kiln_right',x=9.75,z=-9.7,ry=-.80,model='kilnb',s=7.6,mirror=False,hy=1.06)]
-RAD={'kiln':.44,'kilnb':.50}               # radius of the plinth in model units
+KILNS=[dict(id='kiln_far',x=0.,z=-12.1,ry=0.,model='kiln',s=8.8,mirror=False,hy=.98),dict(id='kiln_left',x=-10.2,z=-9.0,ry=.80,model='kilnc',s=8.5,mirror=False,hy=1.02),dict(id='kiln_right',x=9.75,z=-9.7,ry=-.80,model='kilnb',s=7.6,mirror=False,hy=1.06)]
+RAD={'kiln':.44,'kilnb':.50,'kilnc':.455};LO={'kiln':-.5,'kilnb':-.29,'kilnc':-.363};TOP={'kiln':1.,'kilnb':.58,'kilnc':.726}               # radius of the plinth in model units
 def kiln_r(k):return RAD[k['model']]*k['s']
 # the ground: hollows where the rain stands (x, z, rx, rz, turn, depth)
 HOLLOWS=[(-3.2,-1.6,1.9,1.5,.35,.062),(-3.6,4.7,1.7,2.1,-.2,.064),(4.6,1.7,2.6,1.2,.10,.064),(3.0,-4.6,1.8,.9,.1,.050),(7.0,4.6,1.2,1.6,.4,.052),(-7.0,2.0,1.1,1.7,.3,.054),(6.9,-1.9,1.1,.9,.8,.046),(-6.2,-4.3,1.3,.9,0,.044),(1.6,6.0,1.7,.8,.1,.056),(-10.9,1.0,1.1,1.8,.1,.045),(11.2,3.0,1.1,1.6,-.2,.05),(.8,13.0,2.4,1.1,.2,.07),(-6.6,6.9,1.2,.8,-.3,.046)]
@@ -50,7 +50,7 @@ def wall_top(wall,u):                      # how high the wall still stands; u r
 # the broken front wall: which wall of the generated ruin, from x, to x, mirrored, height, out of line
 FRONT=[('A',-13.7,-9.7,0,1.,0.),('C',-10.1,-6.1,0,.85,.03),('B',-6.6,-2.9,0,.92,0.),('D',3.3,7.0,0,.8,.02),('C',6.7,10.5,1,1.05,-.03),('A',10.0,13.7,1,.95,0.)]
 # the big timbers that came down: from the high end to the low end (splintered), width, roll. At the sides they lean steeply, for nothing beyond x 9.1 can come between the hero and the camera; along the near side they stay under the camera's line
-FALLEN=[('fallen_left_1',(-13.5,6.3,1.6),(-9.55,.22,4.0),.56,.4),('fallen_left_2',(-13.4,3.6,6.6),(-9.7,.24,9.3),.52,1.9),('fallen_left_3',(-13.5,6.8,-4.6),(-11.2,.9,-2.3),.46,1.1),('fallen_right_1',(13.5,6.4,2.8),(9.6,.22,.3),.56,2.2),('fallen_right_2',(13.4,3.7,6.2),(9.75,.24,8.8),.52,.8),('fallen_near_1',(-11.6,4.0,11.9),(-6.0,.26,8.35),.52,1.4),('fallen_near_2',(12.0,4.3,12.0),(6.7,.26,8.6),.52,.2),('fallen_right_3',(13.5,6.7,-5.2),(11.4,.5,-3.1),.44,2.0)]
+FALLEN=[('fallen_left_1',(-13.5,6.3,1.6),(-9.55,.22,4.0),.56,.4),('fallen_left_2',(-13.4,3.6,6.6),(-9.7,.24,9.3),.52,1.9),('fallen_left_3',(-13.5,6.8,-4.6),(-11.2,.9,-2.3),.46,1.1),('fallen_right_1',(13.5,6.4,2.8),(9.6,.22,.3),.56,2.2),('fallen_right_2',(13.4,3.7,6.2),(9.75,.24,8.8),.52,.8),('fallen_near_1',(-11.6,4.0,11.9),(-6.0,.26,8.35),.52,1.4),('fallen_near_2',(12.0,4.3,12.0),(6.7,.26,8.6),.52,.2),('fallen_right_3',(13.5,6.7,-5.2),(11.7,1.78,-2.45),.44,2.0)]
 def fallen():                              # only the part a man cannot walk under
     R=[]
     for _,a,b,w,_r in FALLEN:t=max(0,(a[1]-2.2)/(a[1]-b[1]));x0,z0=a[0]+(b[0]-a[0])*t,a[2]+(b[2]-a[2])*t;R.append([round((x0+b[0])/2,2),round((z0+b[2])/2,2),round(math.hypot(b[0]-x0,b[2]-z0)/2,2),round(w/2,2),round(math.atan2(-(b[2]-z0),b[0]-x0),3)])
@@ -58,8 +58,8 @@ def fallen():                              # only the part a man cannot walk und
 CAM=dict(pitch=48,dist=24,fov=46)
 def cam(c,t=(0,1.,0)):a=math.radians(c['pitch']);return [round(t[0],3),round(t[1]+c['dist']*math.sin(a),3),round(t[2]+c['dist']*math.cos(a),3)]
 def pos(k,p):                              # a point in a kiln's model space (front +X) set in the hall. The same as place() in 10_build.py
-    s=k['s'];a=-p[2]*(-1 if k['mirror'] else 1);b=p[0];c,q=math.cos(k['ry']),math.sin(k['ry']);lo={'kiln':-.5,'kilnb':-.29}[k['model']];return [round((a*c+b*q)*s+k['x'],3),round((p[1]-lo)*s*k['hy']-.06,3),round((-a*q+b*c)*s+k['z'],3)]
-MOUTH={'kiln':dict(z=-.006,half=.118,sill=-.405,spring=-.268,x=.385,back=.02),'kilnb':dict(z=.0,half=.090,sill=-.232,spring=-.140,x=.46,back=-.20)}
+    s=k['s'];a=-p[2]*(-1 if k['mirror'] else 1);b=p[0];c,q=math.cos(k['ry']),math.sin(k['ry']);lo=LO[k['model']];return [round((a*c+b*q)*s+k['x'],3),round((p[1]-lo)*s*k['hy']-.06,3),round((-a*q+b*c)*s+k['z'],3)]
+MOUTH={'kiln':dict(z=-.006,half=.118,sill=-.405,spring=-.268,x=.385,back=.02),'kilnb':dict(z=.0,half=.090,sill=-.232,spring=-.140,x=.46,back=-.20),'kilnc':dict(z=.017,half=.080,sill=-.315,spring=-.228,x=.37,back=.09)}
 def puddles():
     from shapely.geometry import box
     from shapely.ops import unary_union
@@ -73,9 +73,9 @@ def puddles():
 def anchors():
     KL=[]
     for k in KILNS:
-        m=MOUTH[k['model']];h=m['half'];d=[round(math.sin(k['ry']),4),0,round(math.cos(k['ry']),4)];s=k['s'];KL.append(dict(id=k['id'],position=[k['x'],0,k['z']],rotationY=k['ry'],radius=round(kiln_r(k),2),height=round((1. if k['model']=='kiln' else .58)*s*k['hy']-.06,2),ruined=k['model']=='kilnb',
+        m=MOUTH[k['model']];h=m['half'];d=[round(math.sin(k['ry']),4),0,round(math.cos(k['ry']),4)];s=k['s'];KL.append(dict(id=k['id'],position=[k['x'],0,k['z']],rotationY=k['ry'],radius=round(kiln_r(k),2),height=round(TOP[k['model']]*s*k['hy']-.06,2),ruined=k['model']=='kilnb',
           mouth=dict(centre=pos(k,(m['x'],(m['sill']+m['spring']+h)/2,m['z'])),sill=pos(k,(m['x'],m['sill'],m['z']))[1],width=round(2*h*s,2),height=round((m['spring']+h-m['sill'])*s*k['hy'],2),direction=d,fire=pos(k,((m['x']+m['back'])/2-.02,m['sill']+.075,m['z'])),light=pos(k,(m['x']+.03,m['spring']+.01,m['z'])),spill=[round(k['x']+d[0]*(kiln_r(k)+1.6),2),0,round(k['z']+d[2]*(kiln_r(k)+1.6),2)]),
-          nodes=dict(shell=k['id'],inside=k['id']+'_inside',embers=k['id']+'_embers'),vent=pos(k,(0,.5,0)) if k['model']=='kiln' else pos(k,(0,.25,0)),steam=[pos(k,(math.cos(a)*RAD[k['model']]*.92,.02,math.sin(a)*RAD[k['model']]*.92)) for a in(-1.2,-.6,.6,1.2)]))
+          nodes=dict(shell=k['id'],inside=k['id']+'_inside',embers=k['id']+'_embers'),vent=pos(k,(0,{'kiln':.5,'kilnb':.25,'kilnc':.363}[k['model']],0)),steam=[pos(k,(math.cos(a)*RAD[k['model']]*.92,.02,math.sin(a)*RAD[k['model']]*.92)) for a in(-1.2,-.6,.6,1.2)]))
     KL[2]['hole']=dict(position=pos(KILNS[2],(.10,.10,.24)),radius=1.3,note='the dome has fallen in here, toward the hall: firelight and sparks come out of it')
     F=FIGHT;R=[(-6.6,2.2),(-3.0,-1.5),(3.1,-4.4),(4.8,1.8),(1.4,5.9),(-6.2,-4.2),(7.0,4.4),(-3.6,4.6),(4.4,8.0),(-9.4,7.3),(9.4,.6),(7.0,-1.9)]
     D=dict(units='metres, Y up, camera looks toward -Z. rotationY in radians, a piece with its front on +Z is turned by rotationY (three.js rotation.y)',
@@ -90,7 +90,8 @@ def anchors():
      water=dict(level=WATER,note='flat, one height for all. The paving sinks under it by up to 6 cm. The outlines run about 10 cm outside the shore, so their edge is never seen',puddles=puddles()),
      rain=dict(note='the roof is gone over all of this; under the rafters along the walls and close to the kilns it is drier (COLOR_0.a in the files). hiss: where rain meets hot brick and turns to steam',open=dict(min=[-10.4,-12.6],max=[10.4,16]),strings=[dict(position=[x,8.0,z],falls_to=[x,0,z]) for x,z in R],hiss=[KL[i]['steam'][j] for i in range(3) for j in range(4)]+[KL[i]['mouth']['spill'] for i in range(3)]),
      windows=[dict(id=w['id'],wall=w['wall'],centre=[w['c'],round((w['sill']+w['spring']+w['w']/2)/2,2),ZB-.24] if w['wall']=='far' else [(-1 if w['wall']=='left' else 1)*(X+.24),round((w['sill']+w['spring']+w['w']/2)/2,2),w['c']],rotationY=0 if w['wall']=='far' else (math.pi/2 if w['wall']=='left' else -math.pi/2),width=w['w'],sill=w['sill'],spring=w['spring'],apex=round(w['spring']+w['w']/2,2),glass_left=w['left']) for w in WINDOWS],
-     blockers=dict(note='circles (x, z, r) and boxes (centre x, z, half width, half depth, rotationY). The structure only; props with "blocks" in props/props.json add their own, listed turned and placed in props/dressing.json',circles=[[k['x'],k['z'],round(kiln_r(k)+.05,2)] for k in KILNS],
+     blockers=dict(note='circles (x, z, r) and boxes (centre x, z, half width, half depth, rotationY). The structure only; props with "blocks" in props/props.json add their own, listed turned and placed in props/dressing.json',circles=[[k['x'],k['z'],round(kiln_r(k)+.05,2)] for k in KILNS]+[[p[0],p[2],.62] for k in KILNS if k['model']=='kilnc' for q in(.80,1.96,4.31,5.49) for p in[pos(k,(.45*math.cos(q),0,.45*math.sin(q)))]],      # the kilns, and the four buttresses of the left one
+       
         boxes=[[0,ZB-.25,X+.5,.42,0],[-X-.25,(ZB+ZF)/2,.42,(ZF-ZB)/2+.5,0],[X+.25,(ZB+ZF)/2,.42,(ZF-ZB)/2+.5,0],[(-X-.5+DOOR[0])/2,ZF+.25,(X+.5+DOOR[0])/2,.36,0],[(X+.5+DOOR[1])/2,ZF+.25,(X+.5-DOOR[1])/2,.36,0],*fallen()]))
     return D
 if __name__=='__main__':

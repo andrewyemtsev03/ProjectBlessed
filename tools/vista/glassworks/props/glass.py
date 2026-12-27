@@ -11,14 +11,14 @@ def smoothp(P,k=3):                         # rounds a drawn profile, keeps its 
     for _ in range(k):a=P[:-1]*.75+P[1:]*.25;b=P[:-1]*.25+P[1:]*.75;P=np.r_[P[:1],np.stack([a,b],1).reshape(-1,2)[1:-1],P[-1:]]
     return P
 class Vessel:
-    """a blown vessel: profile [(radius, height)] from the middle of the foot to the lip; never quite round, never quite upright"""
-    def __init__(s,prof,seed,wall=.008,wob=.02,lean=.015,n=40,m=30,bend=None):
-        s.q=smoothp(prof);s.d=np.r_[0,np.cumsum(np.hypot(*np.diff(s.q,axis=0).T))];s.L=s.d[-1];s.seed=seed;s.wall=wall;s.wob=wob;s.lean=lean;s.n=n;s.m=m;s.R=s.q[:,0].max();s.H=s.q[:,1].max();s.bend=bend
+    """a blown vessel: profile [(radius, height)] from the middle of the foot to the lip; rib: how deep the fourteen ribs are that the mould left; never quite round, never quite upright"""
+    def __init__(s,prof,seed,wall=.008,wob=.02,lean=.015,n=40,m=30,bend=None,rib=0.):
+        s.q=smoothp(prof);s.d=np.r_[0,np.cumsum(np.hypot(*np.diff(s.q,axis=0).T))];s.L=s.d[-1];s.seed=seed;s.wall=wall;s.wob=wob;s.lean=lean;s.n=n;s.m=m;s.R=s.q[:,0].max();s.H=s.q[:,1].max();s.bend=bend;s.rib=rib
         c=np.abs(np.gradient(np.unwrap(np.arctan2(np.gradient(s.q[:,1]),np.gradient(s.q[:,0])))));w=np.cumsum(.35*np.gradient(s.d)/s.L*len(s.d)+c*3+.02);w=(w-w[0])/(w[-1]-w[0]);s.v=np.interp(np.linspace(0,1,m),w,s.d)     # rings where it curves
     def at(s,a,v,inn=0.):                   # angle, length along the profile, how far inside the outer face
         r=np.interp(v,s.d,s.q[:,0]);y=np.interp(v,s.d,s.q[:,1]);e=s.L*.004;dr=np.interp(v+e,s.d,s.q[:,0])-np.interp(v-e,s.d,s.q[:,0]);dy=np.interp(v+e,s.d,s.q[:,1])-np.interp(v-e,s.d,s.q[:,1]);l=np.maximum(np.hypot(dr,dy),1e-9);nr,ny=dy/l,-dr/l
-        sa,ca=np.sin(a),np.cos(a);k=1+s.wob*fbm(np.c_[sa*1.2,y/s.R*1.1,ca*1.2],s.seed,2)*np.clip(r/s.R*2.,.0,1.6)+s.wob*.5*np.sin(2*a+s.seed);r2=np.maximum(r*k-nr*inn,0);y2=y-ny*inn
-        P=np.c_[sa*r2,y2,ca*r2];N=nrmz(np.c_[sa*nr,ny,ca*nr]);t=P[:,1]/s.H;P[:,0]+=s.lean*s.H*t**2*math.cos(s.seed);P[:,2]+=s.lean*s.H*t**2*math.sin(s.seed)
+        sa,ca=np.sin(a),np.cos(a);k=1+s.wob*fbm(np.c_[sa*1.2,y/s.R*1.1,ca*1.2],s.seed,2)*np.clip(r/s.R*2.,.0,1.6)+s.wob*.5*np.sin(2*a+s.seed);rw=(s.rib if s.n>40 else 0)*np.clip(r/s.R*1.5-.3,0,1);k=k+rw*np.cos(14*a+y*.8);kt=-14*rw*np.sin(14*a+y*.8);r2=np.maximum(r*k-nr*inn,0);y2=y-ny*inn
+        P=np.c_[sa*r2,y2,ca*r2];N=nrmz(np.c_[sa*nr-kt*ca,ny,ca*nr+kt*sa]);t=P[:,1]/s.H;P[:,0]+=s.lean*s.H*t**2*math.cos(s.seed);P[:,2]+=s.lean*s.H*t**2*math.sin(s.seed)
         if s.bend:                          # a neck that sank before it was cold
             y0,an=s.bend;f=np.clip((P[:,1]-y0)/(s.H-y0),0,1);th=f*an;L=np.maximum(P[:,1]-y0,0);cx=np.where(f>0,L*np.sin(th)*.6,0);cy=np.where(f>0,y0+L*np.cos(th*.8),P[:,1]);x0=P[:,0]*np.cos(th);P=np.c_[x0+cx,cy-P[:,0]*np.sin(th),P[:,2]];N=np.c_[N[:,0]*np.cos(th)+N[:,1]*np.sin(th),N[:,1]*np.cos(th)-N[:,0]*np.sin(th),N[:,2]]
         return P,N
@@ -54,12 +54,12 @@ def setp(obj,mat,S,at,R,sc=1.,tone=1.):P,F,N=S;p.add(obj,mat,P*sc@R.T+at,F,P[:,[
 def poly(rng,cx,cy,r,ar=1.5):k=rng.integers(3,7);t=np.sort(rng.random(k)*.6+np.arange(k)*1.0)/k*TAU;s=r*rng.uniform(.55,1.15,k);a=rng.random()*TAU;x,y=np.cos(t)*s*ar,np.sin(t)*s;return Polygon(np.c_[cx+x*math.cos(a)-y*math.sin(a),cy+x*math.sin(a)+y*math.cos(a)]).convex_hull
 def shards(obj,mat,s,rng,n,spread,size,inner=0.):   # what flew off when it broke: curved pieces of that very vessel, lying round it
     for i in range(n):
-        r=size*rng.uniform(.3,1.)**1.2;v0,v1=np.interp([.18*s.H,.72*s.H],s.q[:,1],s.d);q=poly(rng,rng.random()*TAU*s.R,rng.uniform(v0,v1),r);S=s.piece(q);a=rng.random()*TAU;d=inner+(spread-inner)*math.sqrt(rng.random());up=rng.random()<.35;R=euler(rng.normal(0,.12)+(math.pi if up else 0),rng.random()*TAU,rng.normal(0,.12));P=S[0]@R.T;setp(obj,mat,S,[math.sin(a)*d,-P[:,1].min()+.001,math.cos(a)*d],R)
+        r=size*rng.uniform(.3,1.)**1.2;v0,v1=np.interp([.18*s.H,(.50 if s.H>1.95 else .72)*s.H],s.q[:,1],s.d);q=poly(rng,rng.random()*TAU*s.R,rng.uniform(v0,v1),r);S=s.piece(q);a=rng.random()*TAU;d=inner+(spread-inner)*math.sqrt(rng.random());up=rng.random()<.35;R=euler(rng.normal(0,.12)+(math.pi if up else 0),rng.random()*TAU,rng.normal(0,.12));P=S[0]@R.T;setp(obj,mat,S,[math.sin(a)*d,-P[:,1].min()+.001,math.cos(a)*d],R)
 # ------------------------------------------------------------------------------------ the vessels
 def big(P,k):return [(a*k,b*k) for a,b in P]
 C=dict(
- carboy_a=(Vessel(big([(0,.05),(.20,.045),(.36,0),(.48,.03),(.60,.16),(.655,.42),(.63,.66),(.52,.86),(.33,1.00),(.16,1.09),(.095,1.20),(.082,1.42),(.080,1.60),(.082,1.62),(.112,1.63),(.112,1.68),(.086,1.69)],1.28),3,wall=.020,wob=.034,lean=.018,n=48,m=40),'glass_green'),
- carboy_b=(Vessel(big([(0,.045),(.16,.04),(.30,0),(.43,.03),(.505,.18),(.52,.40),(.46,.60),(.31,.74),(.15,.81),(.080,.90),(.072,1.10),(.072,1.17),(.100,1.18),(.100,1.22),(.076,1.23)],1.45),5,wall=.018,wob=.038,lean=-.022,n=44,m=36),'glass_green'),
+ carboy_a=(Vessel(big([(0,.05),(.20,.045),(.36,0),(.48,.03),(.60,.16),(.655,.42),(.63,.66),(.52,.86),(.33,.99),(.17,1.09),(.105,1.22),(.082,1.45),(.074,1.74),(.075,1.90),(.108,1.91),(.108,1.97),(.080,1.98)],1.18),3,wall=.020,wob=.034,lean=.018,n=56,m=42,rib=.006),'glass_green'),
+ carboy_b=(Vessel(big([(0,.045),(.16,.04),(.30,0),(.43,.03),(.505,.18),(.52,.40),(.46,.60),(.31,.74),(.15,.82),(.086,.93),(.068,1.14),(.062,1.40),(.063,1.46),(.092,1.47),(.092,1.52),(.066,1.53)],1.42),5,wall=.018,wob=.038,lean=-.026,n=56,m=38,rib=.006),'glass_green'),
  carboy_c=(Vessel(big([(0,.035),(.14,.03),(.27,0),(.37,.03),(.42,.15),(.41,.32),(.33,.46),(.17,.535),(.085,.57),(.070,.64),(.070,.70),(.095,.71),(.095,.745),(.072,.75)],1.6),8,wall=.016,wob=.040,lean=.02,n=40,m=34),'glass_amber'),
  carboy_d=(Vessel([(0,.06),(.2,.05),(.40,0),(.58,.05),(.70,.26),(.69,.50),(.55,.78),(.36,1.00),(.21,1.16),(.125,1.34),(.105,1.62),(.105,1.72),(.145,1.735),(.145,1.80),(.11,1.81)],29,wall=.018,wob=.040,lean=-.02,n=46,m=38),'glass_aqua'),
  bottle_a=(Vessel([(0,.02),(.05,.018),(.10,0),(.135,.02),(.15,.09),(.14,.17),(.09,.235),(.045,.27),(.030,.33),(.028,.47),(.040,.475),(.040,.495),(.028,.50)],11,wall=.005,wob=.04,lean=.03,n=18,m=20),'glass_green'),
@@ -71,7 +71,7 @@ C=dict(
 rng=np.random.default_rng(7)
 for k,(v,m) in C.items():
     v.whole(k,m);v.whole(k+'_lod1',m,20 if v.H>.7 else 12,17 if v.H>.7 else 11)
-for k,l,n,sp,sz in(('carboy_a',.30,44,2.0,.27),('carboy_b',.34,38,1.8,.26),('carboy_c',.38,30,1.5,.22),('carboy_d',.33,38,1.8,.24),('bottle_a',.36,11,.42,.055),('bottle_b',.40,11,.42,.06)):
+for k,l,n,sp,sz in(('carboy_a',.26,44,2.0,.27),('carboy_b',.29,38,1.8,.26),('carboy_c',.38,30,1.5,.22),('carboy_d',.33,38,1.8,.24),('bottle_a',.36,11,.42,.055),('bottle_b',.40,11,.42,.06)):
     v,m=C[k];v.broken(k+'_broken',m,l,rng);shards(k+'_broken_shards',m,v,rng,n,sp,sz,v.R*.45)
 for i,(k,s) in enumerate((('carboy_a',.24),('carboy_a',.17),('carboy_b',.15),('carboy_b',.11),('carboy_a',.09),('carboy_c',.12),('bottle_a',.05),('bottle_b',.045))):  # loose shards for the moment of breaking, turning round their own middle
     v,m=C[k];S=list(v.piece(poly(rng,1.,np.interp(.45*v.H,v.q[:,1],v.d),s,1.3)));S[0]=S[0]-(S[0].min(0)+S[0].max(0))/2;setp('shard_'+'abcdefgh'[i],m,S,0,np.eye(3))
@@ -79,16 +79,20 @@ for i,(k,s) in enumerate((('carboy_a',.24),('carboy_a',.17),('carboy_b',.15),('c
 SMALL=[1.]
 def lump(rng,r,flat=.55):k=rng.integers(3,6);a=(np.arange(k)+rng.random(k)*.75)/k*TAU;w=r*rng.uniform(.45,1.35,k);e=np.c_[np.cos(a)*w*1.2,0*a,np.sin(a)*w*.85];t=r*flat*.22;q=np.r_[e+[0,t,0],e*rng.uniform(.8,1.05,(k,1))+rng.normal(0,r*.06,(k,3))-[0,t,0],[[rng.normal(0,r*.2),t+r*flat*.35,rng.normal(0,r*.2)]]];h=ConvexHull(q);t=q[h.simplices];n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);f=(n*t.mean(1)).sum(1)<0;t[f]=t[f][:,::-1];return t
 def cullet(obj,rng,n,hf,area,r,mix=(.52,.30,.18),lod=0,push=0.):   # hf(x,z) height of the heap, area(rng)->x,z. Many small ones, few big. lod: the small ones are left out of <obj>_lod1
-    M=['cullet_green','cullet_aqua','cullet_amber'];B={(o,m):[] for o in(0,1) for m in M};patch=rng.integers(1<<16)
+    M=['cullet_green','cullet_aqua','cullet_amber','dirt'];B={(o,m):[] for o in(0,1) for m in M};patch=rng.integers(1<<16)
     for i in range(n):
         x,z=area(rng);q=r[0]+(r[1]-r[0])*rng.random()**2.6;big_=rng.random()<.05
         if big_:q*=1.6
         t=lump(rng,q,rng.uniform(.18,.8));t=t@euler(rng.normal(0,.55),rng.random()*TAU,rng.normal(0,.55)).T;y=hf(x,z)+q*rng.uniform(-.05,.30);t=t+[x,y,z];lo=t[...,1].min()
         if lo<.0:t[...,1]-=lo-.001
-        w=np.array(mix)*np.exp(2.0*np.array([noise(np.array([[x*1.1+7*j,0,z*1.1]]),patch)[0] for j in range(3)]));m=M[rng.choice(3,p=w/w.sum())];d=np.clip(.16+.9*rng.random(len(t))**1.5,0,1)*(1-.55*(rng.random()<.22));tt=(t,d);B[0,m].append(tt)
+        if 'scatter' in obj:t[...,1]*=min(1,.13/t[...,1].max())      # trodden flat: the hero walks here
+        w=np.array(mix)*np.exp(2.0*np.array([noise(np.array([[x*1.1+7*j,0,z*1.1]]),patch)[0] for j in range(3)]));m=M[rng.choice(3,p=w/w.sum())];d=np.clip(.10+.9*rng.random(len(t))**2.1,0,1)*(1-.55*(rng.random()<.35))
+        # some are caked with years of dust: no glass to be seen, only its shape
+        if rng.random()<(.36 if lod else .22):m='dirt';d=rng.uniform(.10,.42)*rng.uniform(.75,1.1,len(t))
+        tt=(t,d);B[0,m].append(tt)
         if lod and q>r[0]+(r[1]-r[0])*lod:B[1,m].append(tt)
     for (o,m),l in B.items():
-        if l:t=np.concatenate([a for a,_ in l]);sh=np.repeat(np.concatenate([b for _,b in l]),3);k=len(t);c=np.array([1,1,1])*sh[:,None];u=np.repeat(rng.random((k,2)),3,0)+t.reshape(-1,3)[:,[0,2]]*2.2;p.add(obj+('_lod1' if o else ''),m,t.reshape(-1,3),np.arange(k*3).reshape(-1,3),u,c,np.repeat(nrmz(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])),3,0))
+        if l:t=np.concatenate([a for a,_ in l]);sh=np.repeat(np.concatenate([b for _,b in l]),3);k=len(t);c=np.array([.92,1,.84] if m=='dirt' else [1,1,1])*sh[:,None];u=np.repeat(rng.random((k,2)),3,0)+t.reshape(-1,3)[:,[0,2]]*2.2;p.add(obj+('_lod1' if o else ''),m,t.reshape(-1,3),np.arange(k*3).reshape(-1,3),u,c,np.repeat(nrmz(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])),3,0))
 def mound(R,H,seed,sq=1.,pw=1.15,back=0.):  # back: the wall it is shovelled against stands at z -back
     return lambda x,z:H*np.clip(1-((np.abs(x)/R)**2.2+(np.maximum(z+back,0)*sq/R if back else np.abs(z)*sq/R)**2.2)**(1/2.2)*1.0,0,1)**(1/pw)*(1+.42*fbm(np.array([[x*2.1/R,0,z*2.1/R]]),seed,3)[0])
 def core(obj,hf,X,Z,n=18,drop=.05,z0=None,glass_=True,lod=False):  # the body of the heap: crushed glass, every facet its own way, and dust and mud at its foot
@@ -105,7 +109,7 @@ disc=lambda R,sq=1.:lambda r:(lambda a,d:(math.cos(a)*d,math.sin(a)*d/sq))(r.ran
 def curved(obj,rng,n,hf,area,size=(.08,.24),lod=False):        # curved pieces of real vessels stick out of the heap: bottoms, shoulders, a neck
     V=[C[k] for k in('carboy_a','carboy_b','carboy_d','carboy_c','carboy_b')]
     for i in range(n):
-        v,m=V[rng.integers(len(V))];neck=rng.random()<.16;y0=rng.uniform(.80,.95) if neck else rng.uniform(.10,.65);S=v.piece(poly(rng,rng.random()*TAU*v.R,np.interp(y0*v.H,v.q[:,1],v.d),size[0]+(size[1]-size[0])*rng.random()**1.6,1.4));x,z=area(rng);R=euler(rng.normal(0,.75),rng.random()*TAU,rng.normal(0,.75));P=S[0]@R.T;y=hf(x,z)+.02;y=max(y,-P[:,1].min()+.001)
+        v,m=V[rng.integers(len(V))];neck=rng.random()<.16;y0=rng.uniform(.80,.95) if neck else rng.uniform(.10,.48);S=v.piece(poly(rng,rng.random()*TAU*v.R,np.interp(y0*v.H,v.q[:,1],v.d),size[0]+(size[1]-size[0])*rng.random()**1.6,1.4));x,z=area(rng);R=euler(rng.normal(0,.75),rng.random()*TAU,rng.normal(0,.75));P=S[0]@R.T;P[:,1]*=min(1,.12/np.ptp(P[:,1])) if 'scatter' in obj else 1;y=hf(x,z)+(0 if 'scatter' in obj else .02);y=max(y,-P[:,1].min()+.001)
         for o in [obj]+([obj+'_lod1'] if lod and i%2==0 else []):
             for_uv=S[0][:,[0,2]]*1.6;p.add(o,m.replace('glass','cullet'),P+[x,y,z],S[1],for_uv+rng.random(2),np.array([1,1,1])*rng.uniform(.45,1.1),S[2]@R.T)
 def heap(o,R,H,seed,n,nc,r,sq=1.,back=0.,mix=(.52,.30,.18),grid=30):
