@@ -5,11 +5,11 @@
 import * as THREE from 'three';
 import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {createScythecrow,CROW} from './scythecrow.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),mix=(a,b,k)=>a+(b-a)*k;
-const W=CROW,HOME=[-3.6,-2.0,1.05]/* at the shrine's end of the bridge, facing whoever comes over it */,DEEP=15/* how things fall into the crevasse here */;
+const W=CROW,DEEP=15/* how things fall into the crevasse here */;let HOME=[-3.6,-2.0,1.05]/* at the shrine's end of the bridge, facing whoever comes over it. A place of his own says itself where he sleeps (home), where the hero stands (spots), and has no edge to fall from */;
 export const look={crow:{eyes:{full:3.4,color:[1,.20,.018]},burn:{full:15,color:[1,.36,.07]},range:9}};
 
 /* ---- his body, his lamp, his crows ---- */
-export async function cast({ctx}){const c=stage.enemy=await createScythecrow({assets:ctx.assets});stage.real.enemy=true;stage.size=1;tame(c);const l=look.crow;return[{...c.lamp,color:[...l.eyes.color],power:1e-3,full:1,range:l.range,wide:true,fight:'foe'}]}
+export async function cast({ctx,place}){if(place.home){HOME=place.home;stage.spots=place.spots;stage.closed=true}const c=stage.enemy=await createScythecrow({assets:ctx.assets});stage.real.enemy=true;stage.size=1;tame(c);const l=look.crow;return[{...c.lamp,color:[...l.eyes.color],power:1e-3,full:1,range:l.range,wide:true,fight:'foe'}]}
 export const enter=w=>{stage.enemy.enter(w);stage.enemy.live=null;/* his lamp is turned up and down by lamps() below */for(const n of stage.enemy.root.children)if(n!==stage.enemy.roost)prime(w,n)/* his crows stay black */};
 // His own two crows fly off and are gone. For the fight they stay: as long as c.ring {x,y,z} is set they wheel around it, and burst apart when c.scare() is called. His own code goes on flapping their wings
 const tame=c=>{const own=c.fowl.bind(c);c.ring=null;c.scare=()=>{for(const b of c.crows)if(b.c){b.t=0;const l=Math.hypot(b.c.p.x-c.ring.x,b.c.p.z-c.ring.z)||1;b.c.v.x+=(b.c.p.x-c.ring.x)/l*3.5+pn();b.c.v.z+=(b.c.p.z-c.ring.z)/l*3.5+pn();b.c.v.y+=2.6;b.c.hot=1}};
