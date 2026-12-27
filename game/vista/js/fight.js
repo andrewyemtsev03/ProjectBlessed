@@ -43,9 +43,9 @@ class Input{
 
 export class Fight{
  constructor(V){this.V=V;this.world=V.world;this.rig=V.rig;this.hero=stage.hero;this.foe=stage.enemy;this.arena=new Arena(V.world);addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat)this.paused=!this.paused});this.input=new Input(V.r.domElement,()=>V.rig.mode==='game'&&!this.paused);this.snd=new (stage.foe.Sound||FightSound)(V.ear);this.hud=new Hud(FOES[stage.who].name,FOES[stage.who].marks);this.told={};this.log=[];this.rule=L;
-  const q=new URLSearchParams(location.search).get('place');this.spots=FOES[stage.who].spots||START[q]||START[''];this.pos=this.hero.p;this.vel=[0,0];this.kb=[0,0];this.aim=new THREE.Vector3();this.ray=new THREE.Raycaster();
+  const q=new URLSearchParams(location.search).get('place');this.spots=FOES[stage.who].spots||stage.spots||START[q]||START[''];this.pos=this.hero.p;this.vel=[0,0];this.kb=[0,0];this.aim=new THREE.Vector3();this.ray=new THREE.Raycaster();
   this.H={};for(const [k,l] of Object.entries({slash:['slash','attack','strike','slash1'],back:['back','attack_back','slash_back','backslash','slash2','slash'],roll:['roll','dodge'],hurt:['hurt','hit'],dead:['dead','death','die'],fall:['fall','falling','hurt','hit'],held:['seized','held','hurt','hit'],pulled:['pulled']}))this.H[k]=pick(this.hero.clips,l);
-  this.him=new stage.foe.Mind(this);this.fx=new FX(this,stage);this.reset(this.spots.first);
+  this.him=new stage.foe.Mind(this);this.fx=new FX(this,stage);this.reset(this.spots.first);this.hero.onEvent?.((n,o)=>this.snd.body(n,o));
   this.body={hold:false,get wind(){return V.world.wind},get trail(){return this.hold?null:V.world.trail},get weather(){return this.hold?null:V.world.weather},free:()=>true,ground:(x,z)=>this.state==='plunge'?this.pos1.y-9:this.arena.y(x,z)??this.pos1?.y??0};
   stage.drive=(dt,t,w,ix,iz)=>this.step(dt,t,ix,iz);const rs=V.rig.step.bind(V.rig);V.rig.step=dt=>{rs(dt);this.fx.camera(dt)};const ws=V.world.step.bind(V.world);V.world.step=(dt,...a)=>{this.fx.before(dt);ws(dt,...a);this.fx.after(dt)};}
  get E(){return this.him.E}bell(){return this.him.bell?.()??null}
@@ -91,7 +91,7 @@ export class Fight{
  // metres a roll or a throw still has in it
  left(){if(this.state==='dodge'){const T=L.ROLL.len,t=cl(this.st/T);return L.ROLL.v*T*((1-t)-.25*(1-t*t*t))}const T=this.state==='hurt'?.3:.4;return Math.hypot(...this.kb)*.5*T*Math.max(0,1-this.st/T)**2}
  // over the edge: only outward, only with enough way on it, only where there is nothing below. Otherwise the feet catch the rim
- leaves(p,was,v,left){const A=this.arena,y=this.pos1.y;if(this.out)return A.air(p.x,p.z,y);const l=Math.hypot(...v)||1,dx=v[0]/l,dz=v[1]/l;if(A.y(p.x+dx*.32,p.z+dz*.32)!==null)return false;const rim=A.rim(p.x,p.z,.45)||[dx,dz],to=A.brink(p.x,p.z,dx,dz,y,1.7);if(dx*rim[0]+dz*rim[1]<.5||to===null||left<to+.25)return false;this.out=true;return to<=0}
+ leaves(p,was,v,left){const A=this.arena,y=this.pos1.y;if(stage.closed)return false;if(this.out)return A.air(p.x,p.z,y);const l=Math.hypot(...v)||1,dx=v[0]/l,dz=v[1]/l;if(A.y(p.x+dx*.32,p.z+dz*.32)!==null)return false;const rim=A.rim(p.x,p.z,.45)||[dx,dz],to=A.brink(p.x,p.z,dx,dz,y,1.7);if(dx*rim[0]+dz*rim[1]<.5||to===null||left<to+.25)return false;this.out=true;return to<=0}
  plunge(){this.hero.carry=null;this.state='plunge';this.st=0;this.vy=1.2;const l=Math.hypot(...this.vel)||1,s=Math.min(l,5.5);this.vel=[this.vel[0]/l*s,this.vel[1]/l*s];this.hp=0;this.fallen=1e-3;this.perform('fall',2.6,.12);this.fx.over(this.pos,this.vel);this.snd.wound();setTimeout(()=>this.fallen&&this.snd.fallen(),900);this.hud.caption('The crevasse takes you','Every soul comes back',3.2);this.note('hero falls')}
  rise(){const won=this.f.dead;this.reset(this.spots.again);this.safe=2;this.dim=1;this.note('retry',{won})}
 
