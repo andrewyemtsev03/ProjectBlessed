@@ -32,5 +32,20 @@
  "a_debris": {"item":"SSE_Library_DIRT_SAND","file":"MOVEMENT/DIRTMvmt_Falling rock & dirt debris_CS_USC.wav"},
  "b_raven": {"item":"SSE_Library_BIRDS","file":"MISC/BIRDMisc_Raven scolding_CS_USC.wav"},
  "b_wings": {"item":"Red_Library_Animals_Birds","file":"R21-40b-Bird Wings Flapping.wav"},
- "b_pigeon": {"item":"Designers-Choice-Collection-Wings","file":"WINGS/BIRD/WINGBird-Blue Snowball Microphone, MCU_Pigeon, Flap Away, Simulated_Nicholas Judy_TDC.wav"}
+ "b_pigeon": {"item":"Designers-Choice-Collection-Wings","file":"WINGS/BIRD/WINGBird-Blue Snowball Microphone, MCU_Pigeon, Flap Away, Simulated_Nicholas Judy_TDC.wav"},
+ "d_bath": {"item":"Designers-Choice-Collection-Water","file":"WATER/DRIP/WATRDrip_Bathtub Dripping_Nicholas Judy_TDC.wav"},
+ "x_wade": {"item":"Red_Library_Footsteps_2","file":"R10-31-Walking in Water.wav"},
+ "x_lap": {"item":"Red_Library_Water_2","file":"R23-43-Water Against Wood.wav"},
+ "x_slow": {"item":"SSE_Library_WATER","file":"FLOW/WATRFlow_Slow river; small water movement_CS_USC.wav"},
+ "x_stream": {"item":"Red_Library_Water_1","file":"R23-16-Small Stream.wav"},
+ "x_gutter": {"item":"Designers-Choice-Collection-Water","file":"WATER/FLOW/WATRFlow-Samsung Galaxy Smartphone, CU_Water Gutter_Nicholas Judy_TDC.wav"},
+ "x_sp2": {"item":"Red_Library_Water_1","file":"R23-15-Several Water Splashes.wav"},
+ "x_sp3": {"item":"Red_Library_Water_2","file":"R23-25-Water Splash.wav"},
+ "x_jump": {"item":"Red_Library_Water_2","file":"R23-45-Jumping Into Water.wav"},
+ "x_heavy": {"item":"Red_Library_Water_2","file":"R27-12-Heavy Splashing in Water.wav"},
+ "x_tub": {"item":"Red_Library_Water_2","file":"R27-11-Water Splash Into and Out of Tub..wav"},
+ "x_man": {"item":"Red_Library_Water_1","file":"R23-06-Man Splashing.wav"},
+ "x_wring": {"item":"Designers-Choice-Collection-Water","file":"WATER/DRIP/WATRDrip-Samsung Galaxy Smartphone, MCU_Cloth, Wet, Wring Out_Nicholas Judy_TDC.wav"},
+ "x_fuse": {"item":"SSE_Library_FIRE","file":"SIZZLE/FIRESizz_Fire bomb; lights and hisses; fuse_CS_USC.wav"},
+ "x_fuse2": {"item":"SSE_Library_FIRE","file":"SIZZLE/FIRESizz_Fuse burning_CS_USC.wav"}
 }
