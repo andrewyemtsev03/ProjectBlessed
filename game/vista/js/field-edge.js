@@ -1,0 +1,22 @@
+/* WHERE THE BURNING FIELD ENDS. There is no fence and no wall: he may leave the ring on any side and walk out through the wheat as far as he likes, up to some fifty metres from the post. There the wheat stands higher and closer, it has grown over the lanes, and it holds him back more and more until he goes along its edge instead of on. Beyond it stands wheat too, as far as one can see it.
+   Plain numbers, no renderer: js/place-field.js uses it.
+     lie(mesh)          (x,z) => how high the ground lies, out to r 96, from assets/field/walk.glb (tools/vista/field/22_walk.mjs)
+     verge(x,z,vx,vz)   place.verge: the speed that is left of a speed at that place. Hero (hero.js) and fight (fight.js) ask it, for whoever moves by his own legs
+     grown(rows, A, h)  the clumps that close the lanes out there and those beyond the edge of assets/field/wheat_stand.bin (r 64), in the same form as the rows: [x, y, z, turn, height, width, lean, burnt, tone, own number, kind, 0] */
+import {n3} from './noise.js';
+export const EDGE={free:46,last:55};// metres from the post: he goes as he likes up to the first, and not one step beyond the second
+const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+export const verge=(x,z,vx,vz)=>{const r=Math.hypot(x,z);if(r<=EDGE.free)return[vx,vz];const a=x/r,b=z/r,out=vx*a+vz*b;if(out<=0)return[vx,vz];const k=ss(EDGE.free,EDGE.last,r),side=vz*a-vx*b,/* what holds him back turns him: along the edge, to the side he was going to anyway */t=side+(side<0?-1:1)*out*k*.55,o=out*(1-k),/* and never makes him quicker */c=Math.min(1,Math.hypot(vx,vz)/(Math.hypot(o,t)||1));return[(a*o-b*t)*c,(b*o+a*t)*c]};
+export function lie(mesh){const p=mesh.geometry.attributes.position,by=new Map();for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z);if(r<11.9)continue;const k=Math.round(r*50);if(!by.has(k))by.set(k,[]);by.get(k).push([Math.atan2(x,-z),p.getY(i)])}
+ const R=[...by].filter(([,l])=>l.length>=240).sort((a,b)=>a[0]-b[0]).map(([k,l])=>{const h=new Float32Array(240);for(const [a,y] of l)h[((Math.round(a/Math.PI*120)%240)+240)%240]=y;return[k/50,h]});
+ return(x,z)=>{const r=Math.hypot(x,z),u=((Math.atan2(x,-z)/Math.PI*120)%240+240)%240,i=Math.floor(u)%240,f=u-Math.floor(u),at=h=>h[i]*(1-f)+h[(i+1)%240]*f;if(r<=R[0][0])return at(R[0][1])*r/R[0][0];let j=1;while(j<R.length-1&&R[j][0]<r)j++;const [a,A]=R[j-1],[b,B]=R[j],k=Math.min(1,(r-a)/(b-a));return at(A)*(1-k)+at(B)*k}}
+export function grown(rows,A,h){const out=[],like=rows.filter(q=>q[10]<4&&Math.hypot(q[0],q[2])>40),R=k=>{const v=Math.sin(k*127.1+11.7)*43758.5453;return v-Math.floor(v)};let n=0;
+ const put=(x,z,tall)=>{const q=[...like[Math.floor(R(++n)*like.length)]];q[0]=x;q[1]=h(x,z);q[2]=z;q[4]*=tall;q[9]=R(n+.37);out.push(q)};
+ // the drill rows go on, as Bram drew them (tools/vista/field/plan.py, rows). Behind the fence on the rise lies the yard: nothing grows there
+ const c=Math.cos(38*Math.PI/180),s=Math.sin(38*Math.PI/180),F=A.rise.fence.map(q=>[q[0],q[2]]),yard=(x,z)=>{for(let i=0;i<F.length-1;i++){const [a,b]=F[i],[e,f]=F[i+1],l=Math.hypot(e-a,f-b),t=((x-a)*(e-a)+(z-b)*(f-b))/l/l;if(t<-.05||t>1.05)continue;const px=a+(e-a)*t,pz=b+(f-b)*t;if((x-px)*px+(z-pz)*pz>-1.2*Math.hypot(px,pz))return true}return Math.hypot(x-59.5,z+58)<9||Math.hypot(x-49,z+63.5)<4};
+ for(let i=-134;i<=134;i++)for(let j=-128;j<=128;j++){const o=R(i*3.7+j*.13),a=j*.76+(o-.5)*.5,w0=i*.72-2.6*Math.sin(a/31+.4)-.35*Math.sin(a/9),x=w0*c+a*s,z=w0*s-a*c,r=Math.hypot(x,z);if(r<63.4||r>95)continue;/* it thins out, and ends raggedly */const m=n3(x*.06,z*.06,5,2);if(R(i*1.3+j*7.9+.5)>(.62-.30*ss(70,88,r))*ss(95,80,r+(m-.5)*22)||yard(x,z))continue;put(x+(o-.5)*.2,z,1)}
+ // the lanes, grown over. The one the cart came by, the one from the farm, two paths
+ for(const L of A.lanes){const P=L.line;for(let i=0;i<P.length-1;i++){const [x0,,z0]=P[i],[x1,,z1]=P[i+1],l=Math.hypot(x1-x0,z1-z0),dx=(x1-x0)/l,dz=(z1-z0)/l;for(let t=0;t<l;t+=.42){const x=x0+dx*t,z=z0+dz*t,r=Math.hypot(x,z);if(r<45||r>64)continue;for(let v=-L.width/2;v<=L.width/2+.01;v+=.44)if(R(x*9.1+v*3.3+z)<ss(44,52,r)*.85)put(x-dz*v+(R(n+.1)-.5)*.3,z+dx*v+(R(n+.2)-.5)*.3,.72+.28*ss(46,54,r))}}}
+ // and all of it stands higher and closer where it holds him back
+ for(const q of [...rows,...out]){const k=ss(44,53,Math.hypot(q[0],q[2]));if(!k||q[10]>3)continue;q[4]*=1+.26*k;q[5]*=1+.22*k}
+ return out}

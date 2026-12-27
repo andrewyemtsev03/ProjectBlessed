@@ -1,4 +1,4 @@
-// Works out once what gpu.html would otherwise work out at every start, and writes game/vista/gpu/baked/<place>.bin: node tools/vista/gpu/bake.mjs [shrine | choir | field | court | ossuary]   (about half a minute)
+// Works out once what gpu.html would otherwise work out at every start, and writes game/vista/gpu/baked/<place>.bin: node tools/vista/gpu/bake.mjs [shrine | choir | field | court | ossuary | glassworks]   (about half a minute)
 // Run it again after anything in that place has moved, or a model or its colours have changed. Until then the page still works, but loads slowly and draws every triangle; it says so in the console.
 import {open} from './lib.mjs';import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';import {fileURLToPath as F} from 'node:url';import {createRequire} from 'node:module';const R=createRequire(import.meta.url);
 const PLACE=process.argv[2]||'shrine';const js=(route,f)=>route.fulfill({contentType:'text/javascript',body:readFileSync(f,'utf8')});

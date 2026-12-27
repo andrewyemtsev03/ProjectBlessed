@@ -81,11 +81,32 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 |---|---|
 | `field.js` | Puts it together. The clock (`NIGHT`), the moon: its disc, its light, and a shadow map in which whoever moves stands too (what stands still is drawn only when the moon has moved on). Hot air over the four nearest hearts of the fire. `prepare()` swaps four shader files for this place (`thru`, `wax-none`, `air`, `taa`), so the others do not pay for it |
 | `field-wheat.js`, `wgsl/wheat*.wgsl` | 44,000 clumps out of one buffer. The card finds out which are in view and in which of three shapes (full to 12 m, light to 31 m, far beyond; they dissolve into one another), and draws them in at most 44 calls into the G-buffer, near ones first. Bending: a slow sway, gusts that run over the field as waves (`gust()`, the same that lays over flames and smoke), and away from hero and enemy (`bodies`). They are in no shadow map and not in the ray buffer; stalks get darker toward the root instead |
-| `field-fire.js`, `wgsl/blaze*.wgsl` | `Blaze`: along the line the fire has eaten to stand some 130 small lights without shadow maps, each with a flicker of its own; for whatever is more than 3 m off four of them count as one. Six real lamps with shadows stand at the strongest hearts (`place-field.js`) and the small ones step back there. The flames are cards that reckon their own tongues, no picture and no gas simulation, so they stay sharp however near one stands |
-| `field-fire.js`, `wgsl/smoke*.wgsl`, `air-field.wgsl` | `Smoke`: 128 x 28 x 128 cells over 52 m, 25 steps a second, fed by the hearts, blown by the same wind. It hides what lies behind it, takes the light of ring and moon, and is thin over the circle where they fight. `air-field.wgsl` tears it into wisps |
-| `field-embers.js`, `wgsl/embers.wgsl` | In place of the storm: sparks, ash, straw in the wind, earth and embers under his boots |
+| `field-fire.js`, `wgsl/blaze*.wgsl` | `Blaze`: along the line the fire has eaten to stand some 130 small lights without shadow maps, each with a flicker of its own; for whatever is more than 3 m off four of them count as one. Six real lamps with shadows stand at the strongest hearts (`place-field.js`) and the small ones step back there. The flames have a body: boxes of 1.2 m stand along the line without gaps or overlap, drawn far to near, and the eye steps through each (`blaze-draw.wgsl`): height, width and lean come from how hard it burns there, the wind and noise in the world, so no two places look alike and none lies flat, from wherever one looks. Straw in front of them is hardly a pixel wide and sways: there 13 pixels are asked how many let the fire through, and that share of it comes (`straw`), else it would break up into dots. Under them the coals. |
+| `js/field-ring.js` | Where the ring burns, as plain numbers without a renderer, for rules as well as for the look: `place.fire` (`F.V.place.fire` in a fight). The ring is a sign, no fence and no weapon (owner's decision): it hurts nobody and stops nobody. `warm(x,z)` 0..1 is there for looks and sounds only, `near(x,z)` the nearest burning point, `edge(angle)` how far out the fire begins, `segments` the line itself |
+| `js/field-edge.js` | The open field. `EDGE` {free 46, last 55}: metres from the middle he walks as everywhere, and where he gets no farther. `verge(x,z,vx,vz)` between the two: the wheat gets thicker and higher, he gets slower and is turned along the edge, no wall (`place.verge`, asked by `js/hero.js` and `js/fight.js`). `lie` puts whatever grows on the hills, `grown` sows the outer belt of high wheat |
+| `field-lane.js`, `wgsl/lane*.wgsl` | Lanes: what goes through the wheat and what it leaves (next section) |
+| `field-fire.js`, `wgsl/smoke*.wgsl`, `air-field.wgsl` | `Smoke`: 128 x 28 x 128 cells over 52 m, 25 steps a second, fed by the hearts, blown by the same wind. Up to 14 vents at the hottest spots feed it, the less the sooner the wind carries their plume over the circle where they fight. `air-field.wgsl` tears it into wisps drawn out along the wind, dense and brown over the fire, pale farther off; before hero and enemy it opens (`open`, `uDraft`, `uDraftV`), and of the ground within some twenty metres it never hides more than half (`keep`) |
+| `field-embers.js`, `wgsl/embers.wgsl` | In place of the storm: sparks, ash, straw in the wind, earth and embers under his boots; and what hero and enemy stir up when they are quick near the ring (`throw`, called by `Field.fan`) |
+| `wgsl/flame-field.wgsl`, `wgsl/spark-field.wgsl` | The hero's torch out here, under the names of `flame` and `spark` (`g.alias` in `prepare`): the colours of the ring's flames, tongues, a flame with room and some shelter from the wind (`torch.hold`, `torch.gas` in `place-field.js`), thin orange sparks. The other places keep theirs |
 | `wgsl/taa-field.wgsl` | Smoothing that knows stalks move by themselves (else a gust smears the field), and lets blue go below nought where there is much red: `blaze-draw.wgsl` needs that, because the film turns a plain orange into peach |
 | `baked/field.bin` | As `baked/shrine.bin` |
+
+**Lanes: long bodies in the wheat.** Two pictures of the field from above (128 m wide, 12.5 cm a point) hold where the wheat lies and which way, how white it is and how far burnt, who pushes it just now, where it burns and how fresh the frost is. The wheat bends after them, the ground is painted with them, the flames of a lane are the flames of the ring over another map (`lane-fire.wgsl` in place of `blaze-map.wgsl`). Hero and enemy leave a trodden lane by themselves. An enemy with a long body carries it on its root and changes the numbers in every frame; nothing else has to be called, and the WebGL version does not look at it:
+
+```js
+root.userData.lane={samples:[[x,z,radius,value], ..]}   // from one end to the other, up to 90
+// radius  metres, half its thickness where it lies on the ground; 0 = raised here, the lane is interrupted
+// value   0 frost: white, brittle wheat | .5 only a flattened lane | 1 embers: it catches fire, smoulders, is black
+// samples may lie up to twice their thickness apart. Anybody else (no enemy): const t=world.lanes({samples}); t.drop()
+```
+
+Flames stand about three seconds behind it, then it smoulders some ten more; three lamps without shadow maps and two plumes of smoke go where it burns hardest and are dark otherwise. Frost puts fire out, fire melts frost. A body of fire that lies still does not burn on: what is black only glows. In some minutes the wheat gets up again (not quite), the frost melts, and burnt ground stays longest, so that a long fight does not lay the whole field flat. The picture is worked out only round moving bodies, and one square of 16 m a frame elsewhere.
+
+**The hero deep in the wheat.** Between the camera and him the stalks lean out of the way to both sides, just as far as they would cover him (`Wheat.see`, `W[4]` in `wheat.wgsl`); the moon's shadow map goes with him in steps of 4 m (`Field.about`).
+
+**What it costs.** RTX 4070, 2560 x 1440, High, nobody else on the card, whole picture: he waits 6.7 ms, the scythes turn 7.0, the field round them burns 7.2 (before this round 9.0, 9.5, 9.7). Where it came from: the wheat is drawn before everything else, so what it covers is never shaded (`grow` stands before three's own pass in `pipeline.js`); nothing in this place mirrors, so the mirror chain is left out (`dull`); far clumps thin out from 34 m; and `prepare()` asks for .82 of the screen's size and fewer looks into the shadows in a fight.
+
+With the field open, its outer belt, the lanes and the new torch (other programs were on the card all day, so this is the card's own clock, the fastest of 150 pictures, old and new in turns; compare the pairs, not the absolute numbers): in the ring 9.2 to 9.8 ms (before 9.7), out in the wheat 8.5 to 8.8 (9.0), two bodies 14 m long gliding round him, one of fire, 9.5 to 10.3. The pictures of the lanes cost .03 ms, the flames .57 (before .37: they ask how much straw stands before them), and .72 with a burning lane.
 
 **The clock in the field.** It is always the night of the fire; the hours change who rules, moon or ring. Half past ten is the approved picture. The moon rises red at 19:12 and hangs over the farmhouse; at three it stands highest and palest and the fire is at its lowest; by day there is no sun but a brown sky behind the smoke, the smoke is thick and grey, and the ring carries the light. The table is `NIGHT` in `field.js`.
 
@@ -135,6 +156,34 @@ After anything has moved: `node tools/vista/gpu/bake.mjs court`.
 **What to look at:** `gpu.html?place=ossuary&view=` `picture middle entry far left right near jar jar_far shelf window shaft floor centre`. Pictures: `tools/vista/gpu/shots/ossuary-*.jpg`.
 
 **Tuning.** The order that makes the picture: jars brightest and most orange, walls behind them brown and darker, floor cold. Tints, big lamps, night (`sun`), floor (`floor$`) stand in `js/place-ossuary.js`; how strong and how far the small lamps are (`EACH`, `REACH`), how brightly the floor mirrors (`wx.n.w`) in `ossuary.js`. After changing a tint or moving a piece: `node tools/vista/gpu/bake.mjs ossuary`.
+
+## The abandoned glassworks
+
+`gpu.html?place=glassworks` is the hall by itself, `gpu-fight.html?enemy=door` the Last Door's fight in it (on this page alone; `fight.html` keeps the shrine). `js/place-glassworks.js` describes it: stone and dressing from `assets/glassworks/`, paints for wet brick, puddles, shards, the inside of the kilns, lamps, drips, sound. It imports nothing from here.
+
+| File | What it does |
+|---|---|
+| `glassworks.js` | Puts it together, holds the clock (`DAY`), lightning far off, and what the fight may call (below). `Kilns`: three small gas fires (fire.js) taken out of the common list, because water and glass must see them; they swell and sink each in its own time, and flare up when the coals settle |
+| `wgsl/glassworks-kilns.wgsl` | The three mouths as numbers (`MOUTH`), and how much of one a look finds (`mouthSeen`). The kilns' lamps are always the first three in the list |
+| `wgsl/glassworks-flame.wgsl` | How the fire looks: tongues torn out of the gas, deep orange |
+| `wgsl/glassworks-thru.wgsl`, `-wax`, `-shaft` | Moon behind cloud, the sky, cold light from the open roof / the mouths as long streaks in the wet floor, and the pale night in it, brick by brick / rain haze between the beams, and the night mist outside the walls |
+| `glassworks-glass.js`, `wgsl/glassworks-glass.wgsl` | All blown glass. Which vessel is whole, broken or gone is `ossuary-glass.js`; new is the look, in two layers: `fsTint` colours what lies behind, `fsShine` adds rims, mouths mirrored whole, caught light, and the place behind bent at the rim |
+| `glassworks-rain.js`, `wgsl/glassworks-rain.wgsl` | In place of the storm: rain that ends on whatever stands highest there, splashes, water off the beams, rings, boots in puddles. Small rings in the puddles are painted on the floor (`ring`) |
+| `glassworks-splinters.js`, `wgsl/glassworks-splinters.wgsl` | What flies when a vessel is smashed: 56 splinters each, reckoned from the clock alone, that bounce once and stay lying; the last twenty vessels' worth. Swept away when everything stands again |
+| `glassworks-steam.js`, `wgsl/glassworks-steam.wgsl` | Steam on the domes and at the mouths, wisps that lean with the wind |
+
+**For the fight,** `world.own`: `item(i,'whole'|'broken'|'gone',{dir:[x,z],hard})` one thing with all that stands on it, gives back the numbers of what went (`dir`, `hard` 0 to 4: which way the blow drives the splinters); `near(x,z,r)` the numbers of what stands round a spot; `surge(i,k)` a kiln flares up; `burning`. The numbers count `place.jars` ({kind, at, height, r, glass, on}).
+
+**What to look at:** `gpu.html?place=glassworks&view=` `picture middle entry far left right flasks near mouth mouth_left glass glass_near heap rack puddle moon dome roof wall`.
+
+Pictures: `tools/vista/gpu/shots/glassworks-*.jpg`.
+
+**Watch out.** Film turns bright orange pale: fire here stays under about 1.5 in red with a tenth to a fifth of that in green, and streaks are held back in `glassworks-wax.wgsl`. The kiln lamps name sides nothing ever moves on (`skip`), so their shadow maps are not copied there. The floor keeps its true shape at every distance: where water stands hangs on millimetres of height, so `place-glassworks.js` gives those shapes a name for which lod.js finds no shorter list. Only standing water (roughness under .30) sends rays; wet brick gets its streaks and its sheen from `glassworks-wax.wgsl`. If a kiln moves in the model, `MOUTH` in `glassworks-kilns.wgsl` must move with it. After a change of shapes: `node tools/vista/gpu/bake.mjs glassworks`.
+
+**What it costs.** 2560 x 1440, High, RTX 4070, played live (`fight-perf.mjs 9 door --size 2560x1440`), counting only seconds in which no other program drew: 108 fps standing, 99 fps in the fight (about one such second each; other programs were at work on the card all day). All passes together 7.5 to 7.9 ms, waiting or in the beam (fastest tenth of some 400 pictures): light 1.5 to 1.9, G-buffer 1.35, smoothing .5, mirrors .5, glass .4 to .5, `gi` .43, air .4, shadows .3.
+
+**Done:** three kilns, rain, drips, rings, wet floor, glass, shards, steam, trembling air, lightning, clock, sound calls, baking, the fight's place, things that can break and the splinters that fly.
+**Next:** the fight breaking glass and racks (`world.own.item`, fight-door.js); more racks that differ, sharper coals, big things close to the eye at the front edge (artist).
 
 ## Baking
 

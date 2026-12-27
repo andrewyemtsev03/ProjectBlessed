@@ -12,7 +12,7 @@ const W=DOOR,HOME=[-9.4,-5.2,.62]/* before the arch of the shrine, where its doo
 let light=null;
 // the night turned to day: what floods out of him also comes back from snow, rock and the falling snow all round. One wide soft lamp stands for that, his own two throw the shadows
 const day=new THREE.Object3D(),DAY={kind:'steady',pos:[0,-90,0],on:day,each:1,shadow:false,air:false,color:[1,.62,.30],power:1e-3,full:34,radius:.5,range:15,body:[0,0,0],fight:'foe'};
-export async function cast({ctx}){const [d,l]=await Promise.all([createLastDoor({assets:ctx.assets}),lightOf('door')]);light=l;stage.enemy=d;stage.real.enemy=true;stage.size=1;return[...d.lamps.map(q=>({...q,fight:'foe'})),DAY]/* he turns them up and down himself */}
+export async function cast({ctx,place}){if(place.home){Object.assign(HOME,place.home);stage.spots=place.spots;stage.closed=true}const [d,l]=await Promise.all([createLastDoor({assets:ctx.assets}),lightOf('door')]);light=l;stage.enemy=d;stage.real.enemy=true;stage.size=1;return[...d.lamps.map(q=>({...q,fight:'foe'})),DAY]/* he turns them up and down himself */}
 export const enter=w=>{const d=stage.enemy;d.enter(w);prime(w,d.root);w.solid.add(day);stage.shine=light(w,d)};
 
 export class Mind extends Foe{

@@ -27,10 +27,10 @@ export const ready=w=>{if(stage.enemy)w.bends(stage.enemy);w.dress();/* whoever 
 class Grains{
  constructor(w){this.w=w;this.P=w.fight.puffs;this.B=w.fight.bits;this.live=0;this.hot=0;this.dt=0;this.q=7;this.clear(true)}
  r(){return(this.q=(this.q*1664525+1013904223)>>>0)/2**32}
- put(q,x,y,z,vx,vy,vz,T,s,a,k,r){const i=q.at,f=q.f,o=i*12;q.at=(i+1)%q.n;f[o]=x;f[o+1]=y;f[o+2]=z;f[o+3]=T;f[o+4]=vx;f[o+5]=vy;f[o+6]=vz;f[o+7]=T;f[o+8]=s;f[o+9]=a;f[o+10]=k;f[o+11]=r;q.l[i]=T;q.born=Math.min(q.born+1,q.n);if(k===1||k===3)this.hot=Math.max(this.hot,T)}
+ put(q,x,y,z,vx,vy,vz,T,s,a,k,r){const i=q.at,f=q.f,o=i*12;q.at=(i+1)%q.n;f[o]=x;f[o+1]=y;f[o+2]=z;f[o+3]=T;f[o+4]=vx;f[o+5]=vy;f[o+6]=vz;f[o+7]=T;f[o+8]=s;f[o+9]=a;f[o+10]=k;f[o+11]=r;q.l[i]=T;q.born=Math.min(q.born+1,q.n);if(k===1||k===1.3||k===3)this.hot=Math.max(this.hot,T)}
  puff(x,y,z,vx,vy,vz,T,s,a,k=0){if(k===0&&this.w.own?.soil){k=.3;a*=.7}/* dry earth where there is no snow */this.put(this.P,x,y,z,vx,vy,vz,T,s,a,k,Math.random())}
  // snow: with every grain the rules ask for go two finer ones, for which the processor had no time
- bit(x,y,z,vx,vy,vz,T,s,k=0,a=1){if(k===0&&this.w.own?.soil)k=this.r()<.22?4:2;/* clods and straw */this.put(this.B,x,y,z,vx,vy,vz,T,s,a,k,Math.random());if(k===0&&this.w.tier.snow>.5)for(let i=0;i<2;i++){const j=()=>1+(this.r()-.5)*.5,e=()=>(this.r()-.5)*.09;this.put(this.B,x+e(),y+e()*.5,z+e(),vx*j(),vy*j(),vz*j(),T*(.7+.5*this.r()),s*(.5+.3*this.r()),a*.8,0,this.r())}}
+ bit(x,y,z,vx,vy,vz,T,s,k=0,a=1){if(k===0&&this.w.own?.soil)k=this.r()<.22?4:2;/* clods and straw */if(this.coals){/* struck by a blade with embers in it: its sparks are embers, and straw flies singed or burning */if(k===4&&this.r()<.4){k=1;s*=.3;T*=.6}k+=k===1||k===4?.3:0}this.put(this.B,x,y,z,vx,vy,vz,T,s,a,k,Math.random());if(k===0&&this.w.tier.snow>.5)for(let i=0;i<2;i++){const j=()=>1+(this.r()-.5)*.5,e=()=>(this.r()-.5)*.09;this.put(this.B,x+e(),y+e()*.5,z+e(),vx*j(),vy*j(),vz*j(),T*(.7+.5*this.r()),s*(.5+.3*this.r()),a*.8,0,this.r())}}
  clear(first){for(const q of [this.P,this.B]){q.l.fill(0);q.f.fill(0);q.born=0;q.at=0;q.live=0;if(!first||q.used)this.w.g.d.queue.writeBuffer(q.S,0,q.f)}this.live=this.hot=0}
  step(dt){this.dt+=dt;this.hot=Math.max(0,this.hot-dt);this.live=0;for(const q of [this.P,this.B]){let n=0;const l=q.l;for(let i=0;i<q.n;i++)if(l[i]>0&&(l[i]-=dt)>0)n++;q.live=n;this.live+=n}}
  // before each picture: what was born goes to the card, and all of them move on
@@ -39,7 +39,7 @@ class Grains{
 class Show extends O.FX{
  constructor(f,stage){const w=f.V.world,pipe=f.V.pipe,none={add(){},children:[]},
   /* what the original sets up for WebGL ends in things nobody draws */world=Object.create(w,{weather:{value:{scene:none,u:{uOut:{value:null}}}},flame:{value:none}});super(Object.create(f,{V:{value:{world,pipe:{G:{},t:{},p:{haze:{to(){}}},mark(){}},rig:f.V.rig,ear:f.V.ear}}}),stage);
-  this.f=f;this.world=w;for(const l of w.lamps)if(l.fight==='foe'&&MIST[stage.who])l.mist=MIST[stage.who];this.pipe=pipe;this.g=new Grains(w);w.foe=stage.enemy.root;w.fx=this;this.ef=new Float32Array(64*2*8);this.maps()}
+  this.f=f;this.world=w;for(const l of w.lamps)if(l.fight==='foe'&&MIST[stage.who])l.mist=MIST[stage.who];this.pipe=pipe;this.g=new Grains(w);w.foe=stage.enemy.root;w.fx=this;this.ef=new Float32Array(64*2*8);this.edge.arc=null;/* weapons.json: glow.arc, set by whoever swings (weapons-fight.js) */this.maps()}
  // numbers of js/fight-fx.js into the block all shaders read
  maps(){const u=this.blast.u,F=frame,E=F.uRing.value.elements,K=F.uRingK.value.elements,w=this.world,lf=w.g.lampF,lu=w.g.lampU;let n=0;for(let i=0;i<4;i++){u.uRing.value[i].toArray(E,i*4);u.uRingK.value[i].toArray(K,i*4);if(K[i*4]>0)n++;const t=w.tolls?.[i];if(t){t.live=K[i*4]>0&&!!t.tiles;t.p.set(E[i*4],E[i*4+1]+.75,E[i*4+2]);const o=t.i*24,T=t.tiles;lf[o]=t.p.x;lf[o+1]=t.p.y;lf[o+2]=t.p.z;lf[o+7]=t.range;if(T)lu.set([T[0],T[1],T[2],t.live?1:0],o+16);lf.set([t.near,t.range,T?T[3]:1,0],o+20)}}if(w.tolls)w.g.d.queue.writeBuffer(w.g.lampB,32*96,lf,32*24,48);
   for(const k of ['uTell','uTellP','uBand','uBandK','uMark','uMarkA','uMarkB','uEye','uEyeK','uPulseK','uSplit'])F[k].value.copy(u[k].value);F.uPulseA.value.copy(u.uPulse.value[0]);F.uPulseB.value.copy(u.uPulse.value[1]);F.uBlow.value.copy(u.uStun.value);F.uFx.value.set(u.uCeil.value,n,n&&w.tolls?w.tolls[0].i:-1,this.unit);const N=O.SEE,a=F.uSeeA.value.copy(N.uSeeA.value),b=F.uSeeB.value.copy(N.uSeeB.value);a.y=1-a.y;b.y=1-b.y;F.uSee.value.set(N.props.value,N.foe.value,N.uSeeF.value,0)}
@@ -51,7 +51,7 @@ class Show extends O.FX{
   if(t&&T.s){T.sim.w.x+=T.shove.x;T.sim.w.z+=T.shove.z;T.shove.multiplyScalar(Math.exp(-dt*7))}
   this.maps()}
  /* ---- called by the renderer ---- */
- move(e){this.g.move(e);const m=this.edge.m;if(this.bladeOn=m.visible){const a=this.edge.a.array,b=this.edge.b.array,f=this.ef;for(let i=0;i<128;i++){const o=i*8,j=i*3;f[o]=a[j];f[o+1]=a[j+1];f[o+2]=a[j+2];f[o+3]=b[j];f[o+4]=b[j+2];f[o+5]=b[j+1]}this.world.g.d.queue.writeBuffer(this.world.fight.edge,0,f)}}
+ move(e){this.g.move(e);const m=this.edge.m;if(this.bladeOn=m.visible){const a=this.edge.a.array,b=this.edge.b.array,f=this.ef,c=this.edge.arc;for(let i=0;i<128;i++){const o=i*8,j=i*3;f[o]=a[j];f[o+1]=a[j+1];f[o+2]=a[j+2];f[o+3]=b[j];f[o+4]=b[j+2];f[o+5]=b[j+1];f[o+6]=c?c[i&1?2:0]:0;f[o+7]=c&&!(i&1)?c[1]:0}this.world.g.d.queue.writeBuffer(this.world.fight.edge,0,f)}}
  glow(p,tD,g0,g1){const q=this.g.B;if(!(this.g.hot>0))return;this.world.fight.glow.use(p,{S:q.S,K:q.K,tD,g0,g1});p.draw(6,q.n/3|0)}
  blade(p,tD){if(!this.bladeOn)return;const F=this.world.fight;F.blade.use(p,{S:F.edge,tD});p.draw(63*6)}
  draw(p,tD,g0,g1){const F=this.world.fight;for(const [q,k] of [[this.g.P,F.puff],[this.g.B,F.bit]])if(q.live){k.use(p,{S:q.S,K:q.K,tD,g0,g1});p.draw(6,q.n)}}
