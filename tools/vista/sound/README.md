@@ -5,4 +5,6 @@
 - `check.py` measures the finished files and writes `report.md`.
 - `run-test.mjs` drives the listening room in a hidden, muted browser. `node run-test.mjs <folder with playwright-core installed> <out> [state fire events mix misuse]`
 
+The Sunken Crypt Choir has the same four: `choir.html` (listening room and demo), `build_choir.py <work> <repo> [group ...]` (makes `game/vista/snd/choir/`; the reverb is the group `room_ir`), `check_choir.py <work> <repo>` (writes `report-choir.md`) and `run-choir.mjs <folder with playwright-core installed> <out> [demo room]` (records `choir-demo.wav` and tests the room).
+
 Python needs numpy, scipy, soundfile, pyloudnorm and imageio-ffmpeg (which brings its own ffmpeg).
