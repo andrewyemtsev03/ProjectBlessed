@@ -29,7 +29,7 @@ Strongest narrow line 3.8 dB over its octave (noise 0.8): the room holds no note
 | rain_timber | 0.0218 / 0.4312 | 76 | 0.5 dB (22) | 0.5 dB (66) |
 | rain_kiln | 0.0720 / 0.5945 | 92 | 2.0 dB (61) | 0.5 dB (11) |
 | kiln_roar | 0.0000 / 0.0076 | 0 | 1.7 dB (58) | 0.7 dB (50) |
-| kiln_mouth | 0.0127 / 0.1300 | 81 | 1.5 dB (46) | 1.7 dB (87) |
+| kiln_mouth | 0.0018 / 0.2042 | 49 | 0.0 dB (0) | 0.2 dB (3) |
 
 ## Groups
 
@@ -44,7 +44,7 @@ Line = dB by which the strongest narrow line stands over the octave around it, t
 | rain_timber | 1 | 33.00-33.00 | 1 | -22.3 | 0.0 | -2.2 | 5 / 8 |
 | rain_kiln | 1 | 31.00-31.00 | 1 | -20.2 | 0.0 | -2.3 | 5 / 8 |
 | kiln_roar | 1 | 43.00-43.00 | 1 | -20.0 | 0.0 | -9.5 | 5 / 7 |
-| kiln_mouth | 1 | 29.00-29.00 | 1 | -20.0 | 0.0 | -6.2 | 5 / 7 |
+| kiln_mouth | 1 | 29.00-29.00 | 1 | -22.4 | 0.0 | -2.3 | 5 / 7 |
 | roof_gust | 6 | 4.03-6.76 | 2 | -16.0 | 0.0 | -9.1 | 5 / 9 |
 | far_thunder | 6 | 10.37-17.31 | 2 | -16.0 | 0.0 | -11.6 | 7 / 12 |
 | kiln_tick | 14 | 0.06-0.24 | 1 | -28.1 | 0.0 | -3.2 | 7 / 8 |
@@ -60,6 +60,7 @@ Line = dB by which the strongest narrow line stands over the octave around it, t
 | step_brick | 20 | 0.20-0.22 | 1 | -23.7 | 0.0 | -3.3 | 5 / 8 |
 | step_puddle | 20 | 0.29-0.38 | 1 | -22.5 | 0.1 | -2.6 | 6 / 10 |
 | step_shards | 22 | 0.22-0.39 | 1 | -17.6 | 0.1 | -2.2 | 7 / 11 |
+| step_grind | 27 | 0.19-0.35 | 1 | -19.9 | 0.0 | -3.3 | 6 / 12 |
 | step_sand | 14 | 0.27-0.33 | 1 | -16.5 | 0.0 | -3.4 | 5 / 7 |
 | roll_brick | 7 | 0.80-0.87 | 1 | -16.0 | 0.1 | -4.4 | 5 / 10 |
 | slide_brick | 6 | 0.99-1.08 | 1 | -16.0 | 0.1 | -3.6 | 4 / 10 |
@@ -68,8 +69,8 @@ Line = dB by which the strongest narrow line stands over the octave around it, t
 | drag_wet | 9 | 0.38-0.62 | 1 | -16.0 | 0.0 | -3.7 | 6 / 14 |
 | glass_flask | 9 | 0.42-0.71 | 1 | -22.5 | 0.1 | -2.4 | 9 / 26 |
 | glass_bottle | 10 | 0.78-0.98 | 1 | -20.1 | 0.1 | -3.1 | 8 / 16 |
-| glass_carboy | 7 | 1.48-2.64 | 1 | -16.0 | 0.1 | -3.4 | 8 / 24 |
-| glass_rack | 5 | 4.49-4.58 | 1 | -16.0 | 0.0 | -5.6 | 9 / 22 |
-| shard_scatter | 10 | 0.51-1.10 | 1 | -17.7 | 0.0 | -3.0 | 6 / 16 |
+| glass_carboy | 7 | 1.48-2.64 | 1 | -16.0 | 0.1 | -3.4 | 6 / 19 |
+| glass_rack | 5 | 4.49-4.65 | 1 | -16.0 | 0.0 | -5.8 | 7 / 20 |
+| shard_scatter | 10 | 0.51-1.09 | 1 | -21.0 | 0.0 | -2.4 | 6 / 15 |
 
-276 sounds and the room, 8.7 MB + 0.2 MB. Clipped, off-centre or with a click at an end: none. Listed but not there: 0; there but not listed: 0.
+303 sounds and the room, 8.7 MB + 0.2 MB. Clipped, off-centre or with a click at an end: none. Listed but not there: 0; there but not listed: 0.
