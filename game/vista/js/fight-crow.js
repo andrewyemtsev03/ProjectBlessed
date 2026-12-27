@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {createScythecrow,CROW} from './scythecrow.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),mix=(a,b,k)=>a+(b-a)*k;
 const W=CROW,HOME=[-3.6,-2.0,1.05]/* at the shrine's end of the bridge, facing whoever comes over it */,DEEP=15/* how things fall into the crevasse here */;
-export const look={crow:{eyes:{full:3.4,color:[1,.20,.018]},burn:{full:15,color:[1,.36,.07]},range:9},rim:{lamp:4.2,skin:{base:2.6}}};
+export const look={crow:{eyes:{full:3.4,color:[1,.20,.018]},burn:{full:15,color:[1,.36,.07]},range:9}};
 
 /* ---- his body, his lamp, his crows ---- */
 export async function cast({ctx}){const c=stage.enemy=await createScythecrow({assets:ctx.assets});stage.real.enemy=true;stage.size=1;tame(c);const l=look.crow;return[{...c.lamp,color:[...l.eyes.color],power:1e-3,full:1,range:l.range,wide:true,fight:'foe'}]}
@@ -128,12 +128,12 @@ export class Mind extends Foe{
   const was=this.met;for(const q of X.look.blocks){if(was.has(q)||q.y+q.h<lo||q.y>up)continue;if(swept(q.x,q.z,q.r*.8)){was.add(q);const a=Math.atan2(q.x-f.x,q.z-f.z);this.scrape(q.x-Math.sin(a)*q.r,Math.min(y0,q.y+q.h),q.z-Math.cos(a)*q.r,a,q.fire?1.6:1.2);if(q.fire)this.spill(q,a)}}
   // flames
   this.world.lamps.forEach((l,i)=>{if(l.fight||l.kind==='torch'||l.kind==='belt'||was.has(l)||Math.abs(l.p.y-y0)>1.1||!swept(l.p.x,l.p.z,.25))return;was.add(l);X.dip[i]=l.kind==='lantern'?.6:.95});
-  for(const [,c] of this.world.cards||[]){const q=c.pos;if(was.has(c)||Math.abs(q[1]+.4-y0)>1.2||!swept(q[0],q[2],.3))continue;was.add(c);const a=Math.atan2(q[0]-f.x,q[2]-f.z),h=c.fx??={x:0,z:0,vx:0,vz:0,p:0};h.vx+=Math.cos(a)*13;h.vz-=Math.sin(a)*13;h.p=1;for(let i=0;i<60;i++){const v=3+R()*6;g.bit(q[0]+pn()*.15,q[1]+R()*.6,q[2]+pn()*.15,Math.cos(a)*v+pn(),.6+R()*2.6,-Math.sin(a)*v+pn(),.4+R()*.9,.003,1,1)}}
+  for(const c of X.flames){const q=c.pos;if(was.has(c)||Math.abs(q[1]+.4-y0)>1.2||!swept(q[0],q[2],.3))continue;was.add(c);const a=Math.atan2(q[0]-f.x,q[2]-f.z);X.shove(c,Math.cos(a)*13,-Math.sin(a)*13,1);for(let i=0;i<60;i++){const v=3+R()*6;g.bit(q[0]+pn()*.15,q[1]+R()*.6,q[2]+pn()*.15,Math.cos(a)*v+pn(),.6+R()*2.6,-Math.sin(a)*v+pn(),.4+R()*.9,.003,1,1)}}
   // chains are thrown aside, ribbons are cut
   const H=X.parts.hung;if(H){const x=H.x,h=1/120,rope=H.rib[0]?.s??H.w.length;for(let i=0;i<H.w.length;i++){if(!H.w[i])continue;const j=i*3;if(Math.abs(x[j+1]-y0)>.45||!swept(x[j],x[j+2],.05))continue;const a=Math.atan2(x[j]-f.x,x[j+2]-f.z),v=(i>=rope?8:5.5)*(.7+.6*R());H.o[j]-=Math.cos(a)*v*h;H.o[j+1]-=(1+R()*1.5)*h;H.o[j+2]+=Math.sin(a)*v*h;if(i<rope&&R()<.10)this.scrape(x[j],x[j+1],x[j+2],a,.25)}
    for(const r of H.rib){if(was.has(r))continue;for(let i=2;i<=r.m;i++){const j=(r.s+i)*3;if(x[j+1]<lo-.12||x[j+1]>up+.12||!swept(x[j],x[j+2],.05))continue;was.add(r);r.seg0||=r.seg;const n=Math.max(r.seg0*.24,r.seg*(i-.5)/r.m);if(n>=r.seg)break;const a=Math.atan2(x[j]-f.x,x[j+2]-f.z);r.seg=n;this.note('ribbon');for(let k=0;k<26;k++){const v=2+R()*4;g.bit(x[j]+pn()*.05,x[j+1]-R()*.25,x[j+2]+pn()*.05,Math.cos(a)*v+pn(),R()*2,-Math.sin(a)*v+pn(),.8+R()*1.2,.009+R()*.011,2,1)}break}}}
   // your torch is in the storm of it, wherever you stand
-  const p=this.pos,d=Math.hypot(p.x-f.x,p.z-f.z);if(d<3.2){X.gut=Math.max(X.gut,swept(p.x,p.z,.4)?.6:.22);const T=this.world.torch;if(T?.s){const a=Math.atan2(p.x-f.x,p.z-f.z);T.lv.x+=Math.cos(a)*5*w;T.lv.z-=Math.sin(a)*5*w}}
+  const p=this.pos,d=Math.hypot(p.x-f.x,p.z-f.z);if(d<3.2){X.gut=Math.max(X.gut,swept(p.x,p.z,.4)?.6:.22);if(X.torchAt()){const a=Math.atan2(p.x-f.x,p.z-f.z);X.shove('torch',Math.cos(a)*5*w,-Math.sin(a)*5*w)}}
   if(w>.05){const n=this.some('straw',w*7);if(n)this.chaff(n,1.2,0,0,.4)}X.cam.shake=Math.max(X.cam.shake,.42*hot*this.near())}
  // steel along stone or iron
  scrape(x,y,z,a,k){const g=this.fx.g,c=Math.cos(a),s=Math.sin(a);for(let i=0;i<34*k;i++){const v=3+R()*8,j=R()*.03;g.bit(x+c*v*j,y+pn()*.05,z-s*v*j,c*v-s*R()*2+pn()*.8,R()*3-.4,-s*v-c*R()*2+pn()*.8,.2+R()*R()*.8,.0026+R()*.002,1,1.35)}for(let i=0;i<5*k;i++)g.bit(x,y,z,c*R()*3+pn(),R()*1.5,-s*R()*3+pn(),.5+R()*.5,.006,2,1);
@@ -168,13 +168,10 @@ export class Mind extends Foe{
   // stuck he hauls and rattles the whole time, and the straw runs out of him
   else if(S==='stuck'){const k=1-ss(1.2,1.5,f.st);b.jar=Math.max(b.jar,.55*k);b.leanV+=(46+105*Math.sin(f.st*8.6))*dt*k;/* bent over his own stake, he throws himself back and forth */const n=this.some('leak',dt*46*k);if(n)this.chaff(n,1.25,0,0,.28,.6);if(R()<dt*16)this.splash(2,true)}
   else if(S==='wake'&&f.st<.75){const n=this.some('leak',dt*30);if(n)this.chaff(n,1.4,0,0,.25,.6)}}
- // the eye holds both of them, and where he is about to come down. Killed over the edge, it follows him into the crevasse
- gaze(t,d){const e=this.f,p=this.pos,T=this.body.fly;if(e.dead){if(!T)return[0,1.5,0];const q=T.p,k=cl(e.st*2),a=this.rig.g.yaw*Math.PI/180,gone=e.gone>=1&&e.under;if(e.under||T.deep){const m=gone?0:4.2*ss(0,6,p.y-q.y),n=gone?0:.55*k;t.set((q.x-p.x)*n+Math.sin(a)*m,0,(q.z-p.z)*n+Math.cos(a)*m);return[9,gone?1.4:4.6,gone?0:5*k]}const w=this.fx.frameBoth(t,{x:q.x,y:e.y,z:q.z,r:1.3,h:1.6},.45);return[12,4,w,3]}
-  if(this.F.fallen)return[0,1.5,0];const l=e.state==='leap'?e.goal:[e.x,e.z];if(e.state==='sleep'){/* a scarecrow, over there */const q=ss(17,12,d);t.set((e.x-p.x)*.16*q,0,(e.z-p.z)*.16*q);return[2.4,1.4,0]}t.set(0,.12,0);const w=this.fx.frameBoth(t,{x:mix(e.x,l[0],.5),y:e.y,z:mix(e.z,l[1],.5),r:1.6,h:2.7},.34);return[14,2.6,w,3]}
  bulk(){const f=this.f,b=this.body;return{parts:[{x:f.x,y:f.y+b.air,z:f.z,r:.46,h:2.5-b.sink}],alive:!f.dead,see:.92}}
- lamps(k){const f=this.f,b=this.body,l=this.lb,X=this.fx,L=look.crow,n=X.now,h=b.burning.heat,flick=.80+.13*Math.sin(n*7.3)*Math.sin(n*3.1)+.09*Math.sin(n*17.7+Math.sin(n*5))+.06*Math.sin(n*31),eye=f.dead?b.eye*(1-cl(h*4)):b.eye;for(let i=0;i<3;i++)l.color[i]=mix(L.eyes.color[i],L.burn.color[i],cl(h*2));l.up=eye*flick*L.eyes.full+h*(flick+.12)*L.burn.full;const on=l.up>.02&&f.y>-34&&b.at.y>-34;if(this.slot===undefined||l.slot>=0)this.slot=l.slot;l.slot=on?this.slot:-1;
+ lamps(){const f=this.f,b=this.body,l=this.lb,X=this.fx,L=look.crow,n=X.now,h=b.burning.heat,flick=.80+.13*Math.sin(n*7.3)*Math.sin(n*3.1)+.09*Math.sin(n*17.7+Math.sin(n*5))+.06*Math.sin(n*31),eye=f.dead?b.eye*(1-cl(h*4)):b.eye;for(let i=0;i<3;i++)l.color[i]=mix(L.eyes.color[i],L.burn.color[i],cl(h*2));l.up=eye*flick*L.eyes.full+h*(flick+.12)*L.burn.full;const on=l.up>.02&&f.y>-34&&b.at.y>-34;if(this.slot===undefined||l.slot>=0)this.slot=l.slot;l.slot=on?this.slot:-1;
   // stuck, he stands out against the night more than ever: that is the opening
-  const c=V(f.x,f.y+1.5-b.sink*.6+b.air,f.z);k.light({x:f.x,y:c.y-1.3,z:f.z,size:1,alive:!f.dead},c,this.rig.cam.position,X.fires());const want=f.state==='stuck'?1:0;this.bare=(this.bare||0)+(want-(this.bare||0))*(1-Math.exp(-(X.dt||0)*(want?9:5)));if(!f.dead){k.skin.strength*=1+.9*this.bare;for(const r of k.rims)r.strength*=1+.25*this.bare}return[l]}
+  return[l]}
 }
 
 /* ---- his sounds: straw, old wood, wet stone, dragged steel, wings. The takes, their loudness and pitch are what the painted game plays ---- */

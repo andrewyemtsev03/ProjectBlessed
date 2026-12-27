@@ -10,7 +10,7 @@ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=(
 // the painted game's numbers, metres and seconds. warn: five taps, quick: the second time in its rage, bolt: how much shorter below half health. shut + fly: from the closed eye to the landing. grab: how close to the landing it still has you
 export const HAND={hp:520,bite:10,crush:16,big:1.35,see:9.5,lose:20,leash:17,run:6.6,wake:.75,warn:.9,quick:.5,bolt:.84,shut:.14,fly:.34,reach:6.8,grab:1,hold:.62,behind:.72,back:7,stuck:1.1,soft:1.5,cool:.8,coolFury:.45};
 const W=HAND,HOME=[-6.7,-3.3,1.02]/* asleep on the landing before the shrine, facing the bridge: it opens its eye when you are half way over */,DEEP=15/* how things fall into the crevasse here */;
-export const look={hand:{color:[.30,.62,.075],full:8.5,range:8.5},rim:{lamp:3.4,range:3.6,skin:{base:1.6,perFire:.8,most:7}}};
+export const look={hand:{color:[.30,.62,.075],full:8.5,range:8.5}};
 
 /* ---- its body and the light in the bottle ---- */
 export async function cast({ctx}){const h=stage.enemy=await createBottledHand({assets:ctx.assets});stage.real.enemy=true;stage.size=1;clutch(h);const l=look.hand;return[{...h.lamp,color:[...l.color],power:1e-3,full:1,range:l.range,radius:.16,shadow:true,near:.05,each:1,air:true,fight:'foe'}]}
@@ -162,17 +162,13 @@ export class Mind extends Foe{
   if(S!=='shut'&&S!=='leap'&&S!=='sleep'){const c=b.sockets.bottle.getWorldPosition(V());for(let n=this.some('air',dt*26);n--;)X.g.bit(c.x+pn()*1.2,c.y+pn()*.7,c.z+pn()*1.2,pn()*.3,.2,pn()*.3,.5+R()*.6,.0034,0,1.2)}}
 
  /* ---- eye and light ---- */
- // it holds both of them. In the fist, it comes closer to him; killed, it goes with the bottle, over the edge too
- gaze(t,d){const e=this.f,p=this.pos,q=ss(17,12,d);if(e.dead){const k=cl(e.st*2),w=this.wetAt;if(e.over){const a=this.rig.g.yaw*Math.PI/180,gone=e.gone>=1,m=gone?0:4.2*ss(0,6,p.y-e.y),n=gone?0:.55*k;t.set((e.x-p.x)*n+Math.sin(a)*m,0,(e.z-p.z)*n+Math.cos(a)*m);return[9,gone?1.4:4.6,gone?0:5*k]}const x=w?mix(e.x,w.x,.5):e.x,z=w?mix(e.z,w.z,.5):e.z;return[9,3.4,this.fx.frameBoth(t,{x,y:e.y,z,r:1.3,h:1.4},.45),2.4]}
-  if(this.F.fallen)return[0,1.5,0];if(e.state==='sleep'){t.set((e.x-p.x)*.2*q,0,(e.z-p.z)*.2*q);return[2.4,1.4,0]}if(e.state==='grip'||e.state==='back'){t.set((e.x-p.x)*.4,.25,(e.z-p.z)*.4);return[3,4,0]}
-  void q;const g=e.state==='shut'||e.state==='leap'?e.aimed:[e.x,e.z];t.set(0,.12,0);const w=this.fx.frameBoth(t,{x:mix(e.x,g[0],.4),y:e.y,z:mix(e.z,g[1],.4),r:1.1,h:2.7},.34);return[14,2.6,w,3]}
  bulk(){const f=this.f;return{parts:[{x:f.x,y:f.y+(this.body.lift||0),z:f.z,r:.55,h:f.state==='stuck'?1.7:2.5}],alive:!f.dead,see:f.state==='grip'?.7:.92}}
- lamps(k){const f=this.f,b=this.body,l=this.lb,X=this.fx,L=look.hand,dt=X.dt||0,S=f.state,shut=S==='shut'||S==='leap',w=this.wetAt;
+ lamps(){const f=this.f,b=this.body,l=this.lb,X=this.fx,L=look.hand,dt=X.dt||0,S=f.state,shut=S==='shut'||S==='leap',w=this.wetAt;
   // open it glows, every beat and every squeeze lifts it; shut it is out, at once, everywhere; stuck it strains and burns; spilled it dies with the fluid
   const want=f.dead?f.over?1.7*Math.exp(-f.st*.75)*(1-f.gone):w?2.4*Math.exp(-w.t*.40)*(1-ss(6,9,w.t)):b.whole?.7:.4*(1-f.gone):shut?0:(b.shine||0)*(S==='sleep'?1.25:1)*(S==='stuck'?1.25+.22*Math.sin(X.now*23)*Math.sin(X.now*7.7):1),a=want<this.lum?(shut?55:9):24;this.lum+=(want-this.lum)*(1-Math.exp(-dt*a));l.up=(this.lum+(shut?0:this.beat*.85))*L.full;if(shut&&this.lum<.03)l.up=0;
   if(w){b.lampOn.position.set(w.x,(w.y??f.y)+.5,w.z);b.lampOn.parent.updateWorldMatrix(true,false);b.lampOn.parent.worldToLocal(b.lampOn.position);b.lampOn.updateMatrixWorld(true)}
   const on=l.up>.02&&f.y>-34;if(this.slot===undefined||l.slot>=0)this.slot=l.slot;l.slot=on?this.slot:-1;if(!on)l.up=0;
-  const c=V(f.x,f.y+1.5+(b.lift||0),f.z);k.light({x:f.x,y:f.y,z:f.z,size:1,alive:!f.dead},c,this.rig.cam.position,X.fires());const bare=S==='stuck'?1:0;this.bare=(this.bare||0)+(bare-(this.bare||0))*(1-Math.exp(-dt*(bare?9:5)));if(!f.dead){k.skin.strength*=1+.8*this.bare;for(const r of k.rims)r.strength*=1+.25*this.bare}return[l]}
+  return[l]}
  // steel meets old flesh, and in the end glass
  cut(p,o,crit,D){void D;const f=this.f,X=this.fx,g=X.g,l=Math.hypot(...o)||1,x=o[0]/l,z=o[1]/l,soft=f.state==='stuck';X.spark=crit?1:soft?.7:.35;stage.hitAt.position.set(p.x+(this.pos.x-p.x)*.35,p.y+.2,p.z+(this.pos.z-p.z)*.35);
   for(let i=0;i<(crit?34:20);i++){const v=1+R()*3.6;g.bit(p.x+pn()*.12,p.y+pn()*.18,p.z+pn()*.12,x*v+pn()*1.4,.5+R()*2.6,z*v+pn()*1.4,.4+R()*.5,.005+R()*.007,2,1)}
