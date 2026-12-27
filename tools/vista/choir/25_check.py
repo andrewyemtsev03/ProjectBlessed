@@ -44,7 +44,7 @@ for N in A['niches']:
     if abs(f)>.05 or top<2.1 or l<.40 or bk<.24 or fr<1:say(False,f"niche {N['id']}: floor {f*100:+.0f} cm, {top:.2f} high, {l:.2f} to the side, {bk:.2f} to the back, {fr:.1f} free in front")
 print('    ',len(A['niches']),'niches measured')
 # the walk mesh: under the hero from the head of the stair to the Lady, and everywhere on the disc
-J=json.load(open(W+'/paint/walk.json'))[0];b_=open(W+'/paint/walk.bin','rb').read();wv=np.frombuffer(b_,np.float32,J['nv']*3).reshape(-1,3);wf=np.frombuffer(b_,np.uint32,J['nf']*3,J['nv']*44).reshape(-1,3).astype(np.int32);ws=rs.EmbreeScene();TriangleMesh(ws,wv.copy(),wf.copy())
+J=json.load(open(W+'/paint/walk.json'))[0];b_=open(W+'/paint/walk.bin','rb').read();wv=np.frombuffer(b_,np.float32,J['nv']*3).reshape(-1,3);wf=np.frombuffer(b_,np.uint32,J['nf']*3,J['nv']*48).reshape(-1,3).astype(np.int32);ws=rs.EmbreeScene();TriangleMesh(ws,wv.copy(),wf.copy())
 def wc(q):r=ws.run(np.asarray(q,np.float32),np.broadcast_to(np.array([0,-1,0],np.float32),(len(q),3)).copy(),output=True);return r['tfar'],r['primID']
 q=np.c_[x,0*x+3,z];t,p=wc(q);say((p>=0).all() and abs(3-t).max()<.002,f'walk mesh covers the whole fight disc at y 0 (off by {abs(3-t[p>=0]).max()*1000:.1f} mm)')
 L=[np.array(A['hero_entry']['position'])*(1-k)+np.array([0,0,-8.8])*k+[0,3,0] for k in np.linspace(0,1,120)];t,p=wc(L);t2,_=cast(np.array(L),[0,-1,0]);gp=(np.array(L)[:,1]-t)-(np.array(L)[:,1]-t2);say((p>=0).all(),f'walk mesh runs from the hero\'s entry to the Lady; it lies {np.percentile(gp,2)*100:.1f} to {np.percentile(gp,98)*100:.1f} cm over the stone')
