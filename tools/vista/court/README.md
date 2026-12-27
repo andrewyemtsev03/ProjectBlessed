@@ -27,10 +27,11 @@ Done
 - Masonry sculpted: four arcade bays, two piers, gate front, corner tower, ruined room, gable, broken walls. `10_build.py` only makes roofs, ceilings and inner walls now.
 - Paving: five tones, cracked, tilted, sunken and missing stones, rubble, sand in the joints, ripples and small dunes.
 - Covered wagon, stall with goods, goods heap, great red rocks, talus, two sculpted cliffs.
+- Awnings and sail with painted, patched cloth, folds and torn edges (`awnings.glb`); carpets over the near and the left wall (`carpet.glb`).
+- Near left corner: high broken wall with carpet and vulture, greater rocks, fallen dressed blocks (`blocks_a.glb`); blind bays on the short ends of both buildings.
 
 Next
-- Awnings and sail with painted cloth and torn edges; carpet over the near wall.
-- Near left corner: high wall, rocks, vulture. Fallen blocks in place of the loose cubes.
+- Paving: less sand on the stones, less pink. Loose cubes outside the wall smaller and fewer.
 - Canyon: close the hole above the gate, stronger strata.
 - Bring the triangles down to about 2 million.
 
