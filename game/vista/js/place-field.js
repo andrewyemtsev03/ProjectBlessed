@@ -1,19 +1,14 @@
 /* THE BURNING FIELD. Where the Scythecrow hung: a trodden circle in dead wheat, his post, an overturned cart, and a low fire that creeps outward all round. Ground and wheat in assets/field/, dressing in assets/field/props/
    (dressing.json says what stands where), after design/approved/place-crow-burning-field.png.
    What a place is stands in place.js. This one has three things of its own, plain numbers which gpu/field.js turns into fire, wheat and light:
-   blaze    where it burns: spots a third of a metre apart along the line the fire has eaten to and down its five tongues, each with how hard it burns there; the same as a picture (map), for embers and smoke
+   fire     where it burns: spots a third of a metre apart along the line the fire has eaten to and down its five tongues, each with how hard it burns there, and hot(x,z) for whoever wants to know (js/field-ring.js)
+   blaze    the same as a picture (map), for embers and smoke
    wheat    the 44,000 clumps (wheat_stand.bin), the models they are made of and how to bend them
    disc     how big the moon looks, half of it, in degrees. Its light comes from the same side, but from higher up (sun), so that the shadow of the post lies as in the picture */
 import * as THREE from 'three';import {GLTFLoader} from '../lib/addons/loaders/GLTFLoader.js';import {MeshoptDecoder} from '../lib/addons/libs/meshopt_decoder.module.js';
-import {surface} from './material.js';import {n3} from './noise.js';import {Swing} from './life.js';
+import {surface} from './material.js';import {Swing} from './life.js';import {ring,SPAN} from './field-ring.js';
 import {texture,vec2,vec3,float,mix,smoothstep,attribute,dot,If} from 'three/tsl';
-const D='assets/field/',P=D+'props/',V=(...a)=>new THREE.Vector3(...a),SPAN=19.2;
-/* WHERE IT BURNS HARD, read off the approved picture: which way from the middle (degrees, 0 far, 90 right), how hard, how wide (degrees). Between them it only smoulders */
-const HEARTS=[[338,1.0,13],[4,.72,8],[22,.36,6],[41,.74,8],[58,.52,7],[76,.95,11],[95,1.0,8],[119,.82,10],[143,1.0,12],[163,.74,8],[187,.36,8],[212,.50,9],[236,.92,11],[262,1.0,10],[288,.86,10],[314,.66,9]],LOW=.17;
-const hard=b=>{let k=0;for(const [a,s,w] of HEARTS){const d=Math.abs(((b-a)%360+540)%360-180)/w;k=Math.max(k,s*Math.exp(-d*d*1.1))}return k};
-const blaze=A=>{const L=[],R=A.fire_ring,walk=(pts,k,ring,closed)=>{let rest=0;const n=pts.length-(closed?0:1);for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%pts.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let s=rest;s<l;s+=.33){const t=s/l,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t,q=(i+t)/n;L.push({x,z,k:Math.max(.05,k(x,z,q)),ring})}rest=(rest-l)%.33;if(rest<0)rest+=.33}};
- walk(R.eaten_to,(x,z)=>{const b=Math.atan2(x,-z)*180/Math.PI;/* it finds straw here and starves there */return LOW*(.35+1.3*n3(x*.55,z*.55,3,1))+(1-LOW)*hard(b)*(.62+.76*n3(x*.42,z*.42,8,2))},true,true);
- R.tongues.forEach((T,j)=>walk(T.line,(x,z,q)=>(.30+.62*q*q)*(.55+.9*n3(x*.6,z*.6,20+j,4)),false,false));return L};
+const D='assets/field/',P=D+'props/',V=(...a)=>new THREE.Vector3(...a);
 // red: the glowing seam, green: how hot it is about there, blue: where it only smoulders on, the way the fire has come
 const seam=L=>{const N=512,k=N/(2*SPAN),r=new Float32Array(N*N),g=new Float32Array(N*N);for(const q of L){const cx=(q.x+SPAN)*k,cz=(q.z+SPAN)*k,R=Math.ceil(2.6*k);for(let j=Math.max(0,cz-R|0);j<=Math.min(N-1,cz+R|0);j++)for(let i=Math.max(0,cx-R|0);i<=Math.min(N-1,cx+R|0);i++){const d=Math.hypot(i+.5-cx,j+.5-cz)/k,o=j*N+i;r[o]=Math.max(r[o],(.25+.75*q.k)*Math.exp(-((d/.34)**2)));g[o]=Math.max(g[o],q.k*Math.exp(-((d/1.15)**2)))}}
  const d=new Uint8Array(N*N*4);for(let i=0;i<N*N;i++){d[i*4]=Math.min(1,r[i])*255;d[i*4+1]=Math.min(1,g[i])*255;d[i*4+3]=255}const t=new THREE.DataTexture(d,N,N,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.LinearFilter;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.needsUpdate=true;return t};
@@ -29,7 +24,7 @@ const soil=(mask,burn)=>({al,ro,ao,em,P,N,flag,nz,sat,s})=>{/* a picture has its
  /* a crack is where the noise crosses its middle */const cr=float(1).sub(c.sub(.5).abs().mul(15)).clamp(0,1).toVar(),bed=smoothstep(.55,.85,n2.g.mul(.5).add(c.mul(.6))).toVar(),e=cr.mul(cr).mul(h.r.add(h.g.mul(.22))).add(bed.mul(h.r).mul(h.r).mul(.45)).mul(br.mul(1.4).add(.15)).toVar();em.addAssign(mix(vec3(1,.055,.004),vec3(1,.25,.035),e.clamp(0,1)).mul(e).mul(.85))})};
 export async function build({assets:Q}){
  const dry={snow:0,frost:0,glaze:0,film:0},wood={...dry,porous:.3,vary:.34,bump:1.15},hay={...dry,porous:0,vary:.18,foliage:.6,sway:true},[A,J,dress,walk,mask,snow]=await Promise.all([Q.json(D+'anchors.json'),Q.json(D+'wheat.json'),Q.json(P+'dressing.json'),Q.glb(D+'walk.glb'),Q.tex(D+'ground_mask.webp'),Q.set('snow_02')]);
- const list=blaze(A),burn=seam(list),/* cold earth: under so much fire a warm one would be orange */tone=[.54,.68,.92],earth={...dry,porous:.5,vary:.12,bump:1.25,tint:tone,paint:soil(mask,burn)},G=Object.fromEntries(['field_soil_nw','field_soil_ne','field_soil_sw','field_soil_se','field_soil'].map(k=>[k,earth]));
+ const fire=ring(A),list=fire.spots,burn=seam(list),/* cold earth: under so much fire a warm one would be orange */tone=[.54,.68,.92],earth={...dry,porous:.5,vary:.12,bump:1.25,tint:tone,paint:soil(mask,burn)},G=Object.fromEntries(['field_soil_nw','field_soil_ne','field_soil_sw','field_soil_se','field_soil'].map(k=>[k,earth]));
  const kinds=[...new Set(dress.items.map(q=>q.file))],light=/^(straw|stubble|sheaf|hay_heap)/,[ground,clumps,models,...files]=await Promise.all([Q.glb(D+'ground.glb',{...dry,porous:.4,vary:.25,tint:[.60,.58,.58]},{...G,field_straw:{...dry,porous:0,vary:.12,foliage:.6,tint:[.86,.80,.66]}}),
   fetch(new URL('../'+D+J.stand.file,import.meta.url)).then(r=>r.arrayBuffer()),new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL('../'+D+J.models.file,import.meta.url).href),...kinds.map(f=>Q.glb(P+f,light.test(f)?hay:wood))]);
  const root=new THREE.Group(),file=Object.fromEntries(kinds.map((k,i)=>[k,files[i]]));root.add(ground);for(const o of [walk,ground,...files])o.traverse(m=>m.isMesh&&plain(m.geometry));
@@ -53,7 +48,7 @@ export async function build({assets:Q}){
  const M=A.moon,lights=[[338,13.7],[76,14.9],[119,13.6],[143,13.4],[236,13.9],[262,14.2]].map(([b,r])=>{const a=b*Math.PI/180,x=Math.sin(a)*r,z=-Math.cos(a)*r,q=list.filter(l=>l.ring).sort((p,o)=>Math.hypot(p.x-x,p.z-z)-Math.hypot(o.x-x,o.z-z))[0];return{name:'fire '+b,pos:[q.x-Math.sin(a)*.25,.62,q.z+Math.cos(a)*.25],color:[1,.36,.085],power:11*q.k+2,radius:.30,range:13,kind:'fire',near:.08,shadow:true,air:false,wide:false,skip:[]}});
  const pic=A.camera.picture,game=(x,z,o)=>({game:[x,z],...o}),stand=[1.6,4.4,Math.PI+.3];
  return{id:'field',root,bounds:{min:[-17,-1,-17],max:[17,7,17]},room:{min:[-16.6,-.45,-16.6],max:[16.6,4.8,16.6]},walk:[walk],step:.5,solids,anchors:A,
-  blaze:{list,map:burn,span:SPAN},wheat:{at:clumps,info:J,scene:models.scene},disc:{size:2.15},
+  fire,blaze:{list,map:burn,span:SPAN},wheat:{at:clumps,info:J,scene:models.scene},disc:{size:2.15},
   // it blows without end across the field, and the gusts roll through the wheat as fronts
   wind:{dir:A.wind.toward,base:2.1,gust:5.4,roll:8.2,start:12},lights,flames:[],fires:[],heat:[],spill:[],slides:[],drips:[],clouds:{size:60,dark:0},
   belt:{color:[1,.40,.15],power:.6,radius:.03,range:3},torch:{color:[1,.40,.12],flame:2.4,power:21,radius:.055,range:12,body:[.296,.518,24,2,.62],sparks:120},hero:{hero_cloth:{cloth:.3,foliage:0,saturation:1.1,tint:[.80,.74,.72]},hero_halo:{rough:.58,tint:[2.0,1.75,1.5]}},
