@@ -19,8 +19,8 @@ export const EYE={soft:14,late:.05,deep:[6,4]};
 // N cross-sections of a strip from the newest to the oldest, two points each (grip, point): P where, A how old 0..1, which end 0 or 1, how strong. on: is there anything to see
 export class Blade{
  constructor(){const N=this.N=64;this.P=new Float32Array(N*2*3);this.A=new Float32Array(N*2*3);this.on=false;this.h=[]}
- add(b,t,k,T){this.h.unshift({b,t,k,T});if(this.h.length>40)this.h.pop()}
- step(now,life=.10){this.h=this.h.filter(q=>now-q.T<life*1.4);const H=this.h,n=H.length;if(n<3||!H.some(q=>q.k>.01)){this.on=false;return}const {P,A}=this,cr=(a,b,c,d,f,k)=>.5*(2*b[k]+(c[k]-a[k])*f+(2*a[k]-5*b[k]+4*c[k]-d[k])*f*f+(3*b[k]-a[k]-3*c[k]+d[k])*f*f*f);for(let i=0;i<this.N;i++){const x=i/(this.N-1)*(n-1),j=Math.min(n-2,x|0),f=x-j,q=[H[Math.max(0,j-1)],H[j],H[j+1],H[Math.min(n-1,j+2)]],T=q[1].T+(q[2].T-q[1].T)*f,K=q[1].k+(q[2].k-q[1].k)*f;for(let s=0;s<2;s++){const o=(i*2+s)*3,k=s?'t':'b';for(let e=0;e<3;e++)P[o+e]=cr(q[0][k],q[1][k],q[2][k],q[3][k],f,e);A[o]=cl((now-T)/life);A[o+1]=s;A[o+2]=K}}this.on=true}
+ add(b,t,k,T){this.h.unshift({b,t,k,T});if(this.h.length>(this.life?96:40))this.h.pop()}
+ step(now,life=this.life||.10){this.h=this.h.filter(q=>now-q.T<life*1.4);const H=this.h,n=H.length;if(n<3||!H.some(q=>q.k>.01)){this.on=false;return}const {P,A}=this,cr=(a,b,c,d,f,k)=>.5*(2*b[k]+(c[k]-a[k])*f+(2*a[k]-5*b[k]+4*c[k]-d[k])*f*f+(3*b[k]-a[k]-3*c[k]+d[k])*f*f*f);for(let i=0;i<this.N;i++){const x=i/(this.N-1)*(n-1),j=Math.min(n-2,x|0),f=x-j,q=[H[Math.max(0,j-1)],H[j],H[j+1],H[Math.min(n-1,j+2)]],T=q[1].T+(q[2].T-q[1].T)*f,K=q[1].k+(q[2].k-q[1].k)*f;for(let s=0;s<2;s++){const o=(i*2+s)*3,k=s?'t':'b';for(let e=0;e<3;e++)P[o+e]=cr(q[0][k],q[1][k],q[2][k],q[3][k],f,e);A[o]=cl((now-T)/life);A[o+1]=s;A[o+2]=K}}this.on=true}
 }
 
 export class Show{
