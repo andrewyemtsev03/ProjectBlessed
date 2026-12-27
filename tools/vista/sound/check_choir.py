@@ -1,0 +1,28 @@
+"""Measures the Choir's sounds against the shrine's habits. python check_choir.py <work> <repo> -> report-choir.md"""
+from check import *
+C = f'{ROOT}/game/vista/snd/choir'
+def ranks(y):
+    y = y[:, 0]; step = abs(y[0]-y[-1]); st = np.abs(np.diff(y)); full = np.concatenate([y, y[:SR]]); z = np.concatenate([y[-2*SR:], y[:2*SR]]); at = np.random.default_rng(1).integers(SR//2, len(y)-SR//2, 400); out = [step, st.max(), (st < step).mean()*100]
+    for n in (1024, 24000):
+        J = lambda q, i: abs(db(np.sqrt((q[i-n:i]**2).mean()))-db(np.sqrt((q[i:i+n]**2).mean()))); s = J(z, 2*SR); out += [s, np.mean([J(full, i) < s for i in at])*100]
+    return out
+def one(d):
+    x = mp3(f"{C}/{d['file']}"); loop = 'loop' in d
+    if loop: a, b = [int(round(t*SR)) for t in d['loop']]; x = x[a:b]
+    return dict(d, sec=len(x)/SR, ch=x.shape[1], peak=db(abs(x).max()), l=loud(x, loop), ends=max(abs(x[0]).max(), abs(x[-1]).max()), dc=abs(x.mean()), tone=tone(x.mean(1)), seam=ranks(x) if loop else None, kb=os.path.getsize(f"{C}/{d['file']}")/1024)
+def room():
+    y, _ = sf.read(f'{C}/room_ir.wav'); o = ['## The room (`room_ir.wav`, 4.4 s, stereo)', '', '| band Hz | decay time T30, s | first 80 ms against the rest, dB |', '|---|---|---|']
+    for f in (125, 250, 500, 1000, 2000, 4000, 8000):
+        b = signal.sosfiltfilt(signal.butter(3, [f/2**.5, f*2**.5], 'bp', fs=SR, output='sos'), y[:, 0]); e = np.cumsum(b[::-1]**2)[::-1]; e = 10*np.log10(e/e[0]+1e-12); i, j = np.argmax(e < -5), np.argmax(e < -35); o.append(f"| {f} | {(j-i)/SR*2:.1f} | {10*np.log10((b[:3840]**2).sum()/(b[3840:]**2).sum()):.0f} |")
+    t = tone(y.mean(1)); lr = np.corrcoef(y[4800:, 0], y[4800:, 1])[0, 1]; return o+['', f'Strongest narrow line {t[0]:.1f} dB over its octave (noise {tone(np.random.default_rng(0).standard_normal(SR*4))[0]:.1f}): the room holds no note. Left and right alike: {lr:.2f} (0 = wide, 1 = mono).', '']
+if __name__ == '__main__':
+    L = [d for d in json.load(open(f'{C}/sounds.json')) if not d.get('ir')]
+    with cf.ProcessPoolExecutor(2) as ex: R = list(ex.map(one, L, chunksize=6))
+    G = collections.OrderedDict(); [G.setdefault(r['group'], []).append(r) for r in R]; n = tone(np.random.default_rng(0).standard_normal(SR*30))
+    o = ['# Measured sounds of the Sunken Crypt Choir', '', 'Made by `check_choir.py` from the finished mp3 files, measured as in `report.md`. LUFS: loops over their whole length, single sounds at their loudest 0.4 s.', '']+room()+['## Loop seams', '', '"rank" = percent of 400 places inside the same loop that change less than the seam does; below about 95 nobody can point at it.', '', '| loop | step at seam / largest inside | step rank | level change 21 ms (rank) | level change 0.5 s (rank) |', '|---|---|---|---|---|']
+    for r in R:
+        if r['seam']: s = r['seam']; o.append(f"| {r['group']} | {s[0]:.4f} / {s[1]:.4f} | {s[2]:.0f} | {s[3]:.1f} dB ({s[4]:.0f}) | {s[5]:.1f} dB ({s[6]:.0f}) |")
+    o += ['', '## Groups', '', f'Line = dB by which the strongest narrow line stands over the octave around it, typical / worst moment. Plain noise {n[2]:.0f} / {n[3]:.0f}; short sounds read a few dB higher by themselves; a whistled tune reads 14 and up, all the time.', '', '| group | files | length s | ch | loudness | spread LU | peak dBFS | line |', '|---|---|---|---|---|---|---|---|']
+    for g, v in G.items(): l = [r['l'] for r in v]; o.append(f"| {g} | {len(v)} | {min(r['sec'] for r in v):.2f}-{max(r['sec'] for r in v):.2f} | {v[0]['ch']} | {np.mean(l):.1f} | {max(l)-min(l):.1f} | {max(r['peak'] for r in v):.1f} | {np.median([r['tone'][2] for r in v]):.0f} / {max(r['tone'][3] for r in v):.0f} |")
+    bad = [r['file'] for r in R if r['peak'] > -.1 or r['dc'] > .002 or (not r['seam'] and r['ends'] > .003)]; o += ['', f"{len(R)} sounds and the room, {sum(r['kb'] for r in R)/1024:.1f} MB + {os.path.getsize(C+'/room_ir.wav')/2**20:.1f} MB. Clipped, off-centre or with a click at an end: "+(', '.join(bad) or 'none')+'.']
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'report-choir.md'), 'w', encoding='utf8', newline='\n').write('\n'.join(o)+'\n')

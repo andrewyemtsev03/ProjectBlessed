@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {createBrokenWheel,WHEEL} from './brokenwheel.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),X1=V(1,0,0),Y1=V(0,1,0);
-const W=WHEEL,HOME=[-6.6,-3.3,1.03],G=38/* the painted game's weight of a thrown body */,DEEP=15/* and how things fall into the crevasse here */;
+const W=WHEEL,HOME=[-6.6,-3.3,1.03],STEP=.30/* the highest ledge he rolls over, as painted */,G=38/* the painted game's weight of a thrown body */,COOL=6/* how fast his iron goes out when he hunts on */,DEEP=15/* and how things fall into the crevasse here */;
 export const look={wheel:{lamp:{full:17,range:9,color:[1,.30,.05]}},rim:{lamp:4.6,skin:{base:3}}};
 
 /* ---- his body and his lamp ---- */
@@ -17,7 +17,7 @@ const free=w=>{const place=w.place.bind(w),m=new THREE.Matrix4(),n=new THREE.Qua
 
 export class Mind extends Foe{
  constructor(F){super(F);this.max=W.hp;this.words.over=['He is broken','Press R to fight him again'];for(const k of ['idle','roll','wind','charge','fall','down','rise','die'])this.E[k]=k;this.body.ground=(x,z)=>this.arena.y(x,z);this.body.onEvent(e=>this.heard(e));this.p={x:0,z:0}}
- reset(){const [x,z,face]=HOME,b=this.body;this.F.f={x,z,cx:x,cz:z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,dead:false,r:.6,sp:0,om:0,cool:0,brush:0,snag:0,away:0,seek:0,think:0,way:0,pace:1,keep:0,wedge:0,open:true,route:null,run:0,met:false,fury:false};b.thrown=null;this.fly=null;b.reset();b.root.position.set(x,this.f.y,z);b.root.rotation.set(0,face,0);this.act('idle');this.stance();this.snd.hum?.(0)}
+ reset(){const [x,z,face]=HOME,b=this.body;this.F.f={x,z,cx:x,cz:z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,dead:false,r:.6,sp:0,om:0,cool:0,brush:0,snag:0,away:0,seek:0,think:0,way:0,pace:1,keep:0,wedge:0,jam:0,loose:0,at:[x,z],open:true,route:null,run:0,met:false,fury:false};b.thrown=null;this.fly=null;b.reset();b.root.position.set(x,this.f.y,z);b.root.rotation.set(0,face,0);this.act('idle');this.stance();this.snd.hum?.(0)}
  // where a sword finds him: over the rim while he stands, over the spokes when he lies on his back
  stance(){const f=this.f,s=this.body.stance();f.x=s.x;f.z=s.z;f.r=s.r;f.mid=s.mid}
  mid(){return this.f.mid}open(){return false/* the painted game knows no weak moment of his for the dice; the strokes themselves are the reward */}shove(){}
@@ -30,7 +30,7 @@ export class Mind extends Foe{
   for(let n=0;n<12;n++){let a=0,b=0,air=0,c0=0;for(let i=0;i<16;i++){const c=Math.cos(i/16*TAU),s=Math.sin(i/16*TAU),X=p.x+c*r,Z=p.z+s*r,g=A.y(X,Z);if(g===null||Math.abs(g-y)>.9){a-=c;b-=s;c0++;if(g===null?A.air(X,Z,y)||A.top(X,Z)<y+.5&&A.air(X+c*.7,Z+s*.7,y)/* the curb, and then nothing */:g<y)air++}}const l=Math.hypot(a,b);if(!c0||l<.01)break;met??={x:p.x-a/l*r,z:p.z-b/l*r,r:0,k:air*2>c0?'edge':'rock'};p.x+=a/l*.035;p.z+=b/l*.035}return met}
  shut(x,z){return!this.arena.g[this.arena.id(x,z)]}
  // is the way free from him to there? Not asked of the last half metre at either end: close to a brink or a wall one stands on ground too narrow for his whole width, and that must be no refuge
- sees(ax,az,bx,bz){const l=Math.hypot(bx-ax,bz-az),n=Math.ceil(l/.2),A=this.arena;for(let i=1;i<=n;i++){const s=i/n*l,x=ax+(bx-ax)*i/n,z=az+(bz-az)*i/n;if(s<.6||s>l-.6?A.y(x,z)===null:!A.on(x,z,.14))return false}return true}
+ sees(ax,az,bx,bz){const l=Math.hypot(bx-ax,bz-az),n=Math.ceil(l/.2),A=this.arena;let was=A.y(ax,az)??this.f.y;for(let i=1;i<=n;i++){const s=i/n*l,x=ax+(bx-ax)*i/n,z=az+(bz-az)*i/n;if(s<.6||s>l-.6?A.y(x,z)===null:!A.on(x,z,.14))return false;/* nor over a ledge he cannot climb */const h=A.y(x,z);if(Math.abs(h-was)>STEP)return false;was=h}return true}
  // how far he can roll on, bending this hard, before he meets a wall. The strip he already stands in does not count: he may be leaning on it
  room(om,sp,len){const f=this.f,A=this.arena;let x=f.cx,z=f.cz,a=f.face,y=f.y,out=false;for(let s=.25;s<=len;s+=.25){a+=om/sp*.25;x+=Math.sin(a)*.25;z+=Math.cos(a)*.25;const h=A.y(x,z);if(h===null||Math.abs(h-y)>.3)return s;y=h;if(this.shut(x,z)){if(out||s>.9)return s}else out=true}return len}
 
@@ -44,23 +44,22 @@ export class Mind extends Foe{
  loosen(v,w,spin,g){const b=this.body,f=this.f;b.root.updateMatrixWorld(true);const p=V().setFromMatrixPosition(b.rim.matrixWorld),q=new THREE.Quaternion().setFromRotationMatrix(b.rim.matrixWorld);w.addScaledVector(X1.clone().applyQuaternion(q),spin);this.fly={p,q,v,w,g,land:0,rest:null,still:0,gone:0};b.play('die');b.fell=true;b.fellAt=-9;b.setGone(0);b.thrown=this.fly;b.root.rotation.set(0,0,0);f.r=.9;this.snd.hum(0)}
 
  /* ---- one moment ---- */
- step(dt,raw){void raw;const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;if(this.fly){this.drift(dt);b.update(dt,{wind:this.world.wind});this.embers();return}
+ step(dt,raw){void raw;const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;if(this.fly){this.drift(dt);b.update(dt,{wind:this.world.wind});this.embers(dt);return}
   const S=f.state,k=f.fury?W.fury:1,dx=p.x-f.cx,dz=p.z-f.cz,d=Math.hypot(dx,dz),low=this.low();f.cool=Math.max(0,f.cool-dt);f.brush=Math.max(0,f.brush-dt);
   // he aims at where you will be, not at where you are
   const lead=cl(d/Math.max(6,f.sp+2),0,.7),to=Math.atan2(dx+F.vel[0]*lead,dz+F.vel[1]*lead),off=turn(to,f.face),straight=Math.abs(turn(Math.atan2(dx,dz),f.face));let om=0,want=0,push=5,grip=9;
   if(S==='sleep'){if(!low&&d<W.see)this.wake()}
   // always moving, always bending your way. Too close to turn, he runs on past and comes round again
-  else if(S==='hunt'){want=W.hunt*k;const max=W.bend*k;f.away=low||d>W.lose?f.away+dt:0;
-   let o1=off;if((f.seek-=dt)<=0){f.seek=.35;f.open=low||this.sees(f.cx,f.cz,p.x,p.z);f.route=f.open?null:A.path(f.cx,f.cz,p.x,p.z)}if(!f.open&&f.route){o1=turn(Math.atan2(f.route[0]-f.cx,f.route[1]-f.cz),f.face);f.keep=0}
-   let aim=low?.9:cl(o1*3.2,-max,max);if(!low&&f.keep>0){f.keep-=dt;aim=cl(off*.4,-.5,.5);if(d>5.2)f.keep=0}else if(!low&&f.open&&d<3.4&&Math.abs(off)>.9)f.keep=1;
+  else if(S==='hunt'){want=W.hunt*k;const max=W.bend*k,gone=!!F.fallen;/* only a hero who lies there is let be: whoever is on another height is followed there, by the way that leads there. The painted field knows no heights */
+   let o1=off;if((f.seek-=dt)<=0){f.seek=.35;f.open=gone||this.sees(f.cx,f.cz,p.x,p.z);f.route=f.open?null:A.path(f.cx,f.cz,p.x,p.z,STEP)}if(!f.open&&f.route){o1=turn(Math.atan2(f.route[0]-f.cx,f.route[1]-f.cz),f.face);f.keep=0}
+   let aim=gone?.9:cl(o1*3.2,-max,max);if(!gone&&f.keep>0){f.keep-=dt;aim=cl(off*.4,-.5,.5);if(d>5.2)f.keep=0}else if(!gone&&f.open&&d<3.4&&Math.abs(off)>.9)f.keep=1;
    // what lies ahead decides how wide he may swing: he slows and turns on a coin before he ever stops
-   if((f.think-=dt)<=0){f.think=.07;f.way=aim;f.pace=1;if(this.room(aim,Math.max(3,f.sp),3)<3){f.keep=0;/* past you, with run-up enough, and no room here to swing round: then he brakes and turns on the spot. In the open field of the painted game there is always room */const back=!low&&d>4.8&&Math.abs(o1)>1?Math.sign(o1):0;let best=-1e9;for(const [pace,hard] of [[1,max*1.35],[.6,3.6],[.34,5.2]])for(let i=-5;i<=5;i++){const o=i/5*hard,c=this.room(o,Math.max(1.6,want*pace),3)*2-Math.abs(o-aim)*.35-(1-pace)*2.2+(back?cl(o*back/3.6)*5:0);if(c>best){best=c;f.way=o;f.pace=pace}}}}if(f.wedge>0){f.wedge-=dt;f.way=cl(o1*9,-5.2,5.2);f.pace=.3}want*=f.pace;om=f.way;
-   if(f.away>6&&d>28){this.reset();return}
-   if(!low&&f.cool<=0&&d>3&&d<9.5&&Math.abs(off)<.4&&!(F.safe>.4&&F.state==='hurt')&&this.sees(f.cx,f.cz,p.x,p.z)){this.go('wind');this.act('wind');f.hitYou=f.past=false;f.met=false}}
+   if((f.think-=dt)<=0){f.think=.07;f.way=aim;f.pace=1;if(this.room(aim,Math.max(3,f.sp),3)<3)if(!gone&&f.open&&f.cool<=0&&d>3.2&&d<9.3&&Math.abs(off)>.35){/* far enough for a charge, and no room to swing round into line as he would in a field: he turns to you where he is */f.keep=0;f.way=cl(off*9,-5.2,5.2);f.pace=.3}else{f.keep=0;/* past you, with run-up enough, and no room here to swing round: then he brakes and turns on the spot. In the open field of the painted game there is always room */const back=!gone&&(d>4.8||!f.open)&&Math.abs(o1)>1?Math.sign(o1):0;let best=-1e9;for(const [pace,hard] of [[1,max*1.35],[.6,3.6],[.34,5.2]])for(let i=-5;i<=5;i++){const o=i/5*hard,c=this.room(o,Math.max(1.6,want*pace),3)*2-Math.abs(o-aim)*.35-(1-pace)*2.2+(back?cl(o*back/3.6)*5:0);if(c>best){best=c;f.way=o;f.pace=pace}}}}/* and should he ever get nowhere for a moment and a half, caught on something no sum has foreseen, he is lifted over it, a hand's breadth at a time, back onto open stone */if(Math.hypot(f.cx-f.at[0],f.cz-f.at[1])>.45){f.at=[f.cx,f.cz];f.jam=0}else if((f.jam+=dt)>1.5){f.jam=0;f.loose=.8;this.note('jams',{x:+f.cx.toFixed(2),z:+f.cz.toFixed(2)})}if(f.wedge>0){f.wedge-=dt;f.way=cl(o1*9,-5.2,5.2);f.pace=.3}want*=f.pace;om=f.way;
+   if(!gone&&f.cool<=0&&d>3&&d<9.5&&Math.abs(off)<.4&&!(F.safe>.4&&F.state==='hurt')&&this.sees(f.cx,f.cz,p.x,p.z)){this.go('wind');this.act('wind');f.hitYou=f.past=false;f.met=false}}
   // he digs in: the rim starts to glow, the line he will take swings with you
   else if(S==='wind'){const q=cl(f.st*k/W.wind);want=2.6;push=9;om=cl(off*9,-4.2,4.2);this.dig(dt,q,Math.min(9,d+2.2));if(q>=1){this.go('charge');f.sp=Math.max(f.sp,5);this.act('charge');this.jolt(Math.sin(f.face),Math.cos(f.face),6);this.showStart()}}
   // and he comes, still bending toward you until he is past. A roll throws him off for as long as it lasts: too early and he has you again
-  else if(S==='charge'){want=W.rush*k;push=30;grip=14;if(!f.past&&straight>1.35){f.past=true;f.pastAt=f.st}if(!f.past&&!low&&F.state!=='dodge')om=cl(off*8,-W.home*k,W.home*k);if(f.past&&f.st-f.pastAt>.20||f.st>W.longest)this.topple()}
+  else if(S==='charge'){want=W.rush*k;push=30;grip=14;if(!f.past&&straight>1.35){f.past=true;f.pastAt=f.st}if(!f.past&&!F.fallen&&F.state!=='dodge')om=cl(off*8,-W.home*k,W.home*k);if(f.past&&f.st-f.pastAt>.20||f.st>W.longest)this.topple()}
   else if(S==='fall'){want=0;push=0;f.sp*=Math.exp(-dt*(b.fell?7:2.4));om=f.om0*Math.exp(-f.st*2);if(f.st>=f.len){this.go('down');f.len=this.act('down',{length:W.down/(f.fury?W.furyDown:1)})}}
   // on his back. He lies there; then he throws himself against the straps, twice, and drops
   else if(S==='down'){f.sp=0;if(f.st>f.len){const w=low?1.6:turn(to,f.face);this.go('rise');f.len=this.act('rise',{turn:Math.abs(w)<.9?w+(w<0?-1.2:1.2):w})}}
@@ -68,7 +67,8 @@ export class Mind extends Foe{
 
   /* rolling: only ever forward */
   if(want>f.sp)f.sp=Math.min(want,f.sp+push*dt);else if(push)f.sp=Math.max(want,f.sp-7*dt);f.om+=(om-f.om)*Math.min(1,dt*grip);if(S!=='rise')f.face+=f.om*dt;
-  if(f.sp>.02&&f.state!=='sleep'){const n=Math.ceil(f.sp*dt/.12)||1,h=f.sp*dt/n;let lost=0,met=null;for(let i=0;i<n;i++){const s=Math.sin(f.face),c=Math.cos(f.face),q={x:f.cx+s*h,z:f.cz+c*h};
+  if(f.loose>0&&f.state==='hunt'){f.loose-=dt;const q=f.open?[p.x,p.z]:f.route||A.path(f.cx,f.cz,p.x,p.z),x=q?q[0]-f.cx:0,z=q?q[1]-f.cz:0,l=Math.hypot(x,z);if(l>.05){const h=Math.min(l,1.8*dt),y=A.y(f.cx+x/l*h,f.cz+z/l*h);f.cx+=x/l*h;f.cz+=z/l*h;f.face+=cl(turn(Math.atan2(x,z),f.face),-5*dt,5*dt);if(y!==null)f.y+=(y-f.y)*Math.min(1,dt*14)}}
+  else if(f.sp>.02&&f.state!=='sleep'){const n=Math.ceil(f.sp*dt/.12)||1,h=f.sp*dt/n;let lost=0,met=null;for(let i=0;i<n;i++){const s=Math.sin(f.face),c=Math.cos(f.face),q={x:f.cx+s*h,z:f.cz+c*h};
     // half broken he does not see the brink
     if(f.fury&&(f.state==='charge'||f.state==='fall'&&!b.fell&&f.sp>3)&&A.y(q.x+s*.45,q.z+c*.45)===null&&[0,.3,-.3].some(a=>A.brink(q.x,q.z,Math.sin(f.face+a),Math.cos(f.face+a),f.y,1.7)!==null)&&A.on(q.x,q.z,.14))return this.leave();
     const ax=q.x,az=q.z,hit=this.off(q,.26,f.y,.34),y=A.y(q.x,q.z);if(hit)met=hit;if(y===null||Math.abs(y-(A.y(f.cx,f.cz)??f.y))>.3){lost+=h;met??={x:ax+s*.5,z:az+c*.5,r:0,k:'rock'};continue}lost+=Math.hypot(q.x-ax,q.z-az);f.cx=q.x;f.cz=q.z;this.touch(low)}
@@ -77,9 +77,9 @@ export class Mind extends Foe{
   if(b.tilt>.3&&f.state!=='rise'){const s=b.stance(),q={x:s.x,z:s.z};this.off(q,.95,f.y);const e=Math.min(1,dt*9);f.cx+=(q.x-s.x)*e;f.cz+=(q.z-s.z)*e}
   if(f.state==='rise'){b.update(dt,{wind:this.world.wind});f.cx=b.root.position.x;f.cz=b.root.position.z;f.y=b.root.position.y;f.face=b.root.rotation.y}
   else{f.y+=((A.y(f.cx,f.cz)??f.y)-f.y)*Math.min(1,dt*14);b.root.position.set(f.cx,f.y,f.cz);b.root.rotation.set(0,f.face,0);b.update(dt,{wind:this.world.wind})}
-  this.stance();this.embers();this.snd.hum(b.fell?0:f.sp,[f.x,f.z])}
+  this.stance();this.embers(dt);this.snd.hum(b.fell?0:f.sp,[f.x,f.z])}
  // white-hot iron is orange here, not pink: his own colour with less blue in it
- embers(){if(this.fly&&!this.fly.still)this.body.ember=Math.max(this.body.ember,.9);/* the blow has blown it to a blaze: he is to be seen for as long as he flies */else if(!this.fly&&this.body.fell&&this.f.state!=='rise')this.body.ember=Math.max(this.body.ember,.46);/* and as long as he lies there his iron does not go out: that is the opening, and on the dark bank it has to be seen from afar */for(const n of ['cleat','tyre'])for(const m of this.body.skins[n]||[]){const u=m.uniforms?.uEmit?.value;if(u){u.y*=.78;u.z*=.18}else if(m.emissive){m.emissive.g*=.78;m.emissive.b*=.18}}}
+ embers(dt){if(this.fly&&!this.fly.still)this.body.ember=Math.max(this.body.ember,.9);/* the blow has blown it to a blaze: he is to be seen for as long as he flies */else if(!this.fly&&this.body.fell&&this.f.state!=='rise')this.body.ember=Math.max(this.body.ember,.46);/* and as long as he lies there his iron does not go out: that is the opening, and on the dark bank it has to be seen from afar */const b=this.body,S=this.f.state;/* while he only hunts his iron is cold and dull, whatever it was before: red iron means one thing, he is about to come */if(S==='hunt'){b.heat=Math.min(b.heat,.03);b.ember=Math.min(b.ember,.6)*Math.exp(-dt*COOL)}const hot=S==='wind'?1.55:1;for(const n of ['cleat','tyre'])for(const m of this.body.skins[n]||[]){const u=m.uniforms?.uEmit?.value;if(u){u.x*=hot;u.y*=.78*hot;u.z*=.18*hot}else if(m.emissive){m.emissive.r*=hot;m.emissive.g*=.78*hot;m.emissive.b*=.18*hot}}}
  // whatever the rim meets goes under it
  touch(low){const f=this.f,F=this.F,p=this.pos,s=Math.sin(f.face),c=Math.cos(f.face),rush=f.state==='charge';if(f.sp<2||this.body.fell||low||(rush?f.hitYou:f.brush>0))return;const X=p.x-f.cx,Z=p.z-f.cz,u=X*c-Z*s,w=X*s+Z*c,r=.34;if(!(Math.abs(u)<.34+r&&w<.95+r&&w>-.6))return;if(F.state==='dodge'&&F.st<F.rule.ROLL.safe){if(rush&&!f.met){f.met=true;this.note('through')}return}
   const e=u<0?-1:1,a=rush?1:.5,x=s*a+c*e*.8,z=c*a-s*e*.8,l=Math.hypot(x,z);if(!F.wound(x/l,z/l,{big:rush?1.6:.9,dmg:rush?W.dmg:W.brush,again:f.touched,as:rush?'flung':''}))return;if(rush)f.hitYou=true;f.brush=1.3;f.touched=true;this.body.jar=1;this.snd.cue('thud',{g:rush?1:.6});this.note('hit',{rush,hp:F.hp})}
@@ -148,15 +148,17 @@ export class Mind extends Foe{
  // what the hot iron loses on its way through the air
  sparkle(dt){const F=this.fly,g=this.fx.g,h=this.body.heat+this.body.ember*.5;if(F.rest||F.still)return;this.acc.grit+=dt*(40+160*h);for(;this.acc.grit>1;this.acc.grit--){const a=V(0,Math.sin(R()*TAU),0);a.z=Math.cos(R()*TAU);a.setLength(1.35).applyQuaternion(F.q);g.bit(F.p.x+a.x,F.p.y+a.y,F.p.z+a.z,F.v.x*.5+pn(),F.v.y*.3+pn(),F.v.z*.5+pn(),.3+R()*.7,.0028,R()<.6?1:0,1)}}
  showAsh(dt){const F=this.fly,g=this.fx.g;this.acc.ash+=dt*150;for(;this.acc.ash>1;this.acc.ash--){const a=R()*TAU,r=1.4*Math.sqrt(R());if(R()<.8)g.bit(F.p.x+Math.sin(a)*r,F.p.y+.1+R()*.3,F.p.z+Math.cos(a)*r,pn()*.4,.5+R()*1.2,pn()*.4,1+R()*1.2,.004,R()<.25?1:2,.6);else g.puff(F.p.x+Math.sin(a)*r,F.p.y+.2,F.p.z+Math.cos(a)*r,pn()*.2,.4,pn()*.2,1.6,.2,.24,1)}}
- show(raw,dt){void raw;const f=this.f,b=this.body,S=f.state,g=this.fx.g,a=this.acc;if(this.fly||dt<=0)return;
+ show(raw,dt){void raw;const f=this.f,b=this.body,S=f.state,g=this.fx.g,a=this.acc;if(dt>0)this.fx.mark(this.lane());if(this.fly||dt<=0)return;
   if(S==='hunt'&&f.sp>1){this.plough(dt,26*f.sp/W.hunt);if(f.fury)this.grit(dt,26,.45)}
   if(S==='charge'){this.grit(dt,330);this.plough(dt,420*f.sp/W.rush);if((a.wind-=dt)<=0){a.wind=.11;this.wake2(f.cx,f.cz,.34,3.4)}const n=this.near();this.fx.cam.shake=Math.max(this.fx.cam.shake,.55*n)}
   if(S==='fall'&&!b.fell){this.grit(dt,f.sp*26,.9);this.plough(dt,f.sp*34)}
   // lying: the hot iron hisses in the snow
   if(S==='down'||S==='fall'&&b.fell){a.steam+=dt*(8+34*b.ember);for(;a.steam>1;a.steam--){const q=R()*TAU,x=f.x+Math.sin(q)*1.36,z=f.z+Math.cos(q)*1.36;g.puff(x,this.fx.y(x,z,f.y)+.12,z,pn()*.15,.7+R()*.7,pn()*.15,.9+R()*.9,.10+R()*.14,.20*(.3+b.ember));if(R()<.7)g.bit(x,this.fx.y(x,z,f.y)+.06,z,pn()*.5,.4+R()*1.2,pn()*.5,.4+R()*.5,.0028,1,.9)}}}
+ // the way he will take, on the ground: as wide as he strikes, from his rim to a little past you. It turns with him while he digs in, and burns out when he is past
+ lane(){const f=this.f,S=f.state,p=this.pos;if(this.fly||f.dead||S!=='wind'&&!(S==='charge'&&!f.past))return null;const d=Math.hypot(p.x-f.cx,p.z-f.cz);return{x:f.cx,y:(f.y+p.y)/2,z:f.cz,face:f.face,half:.68,r:.9,R:Math.min(9,d+2.2),p:S==='wind'?.3+.7*cl(f.st*(f.fury?W.fury:1)/W.wind):1,k:1.8}}
  // the eye goes further ahead to him than to one who walks: he comes from nine metres away
- gaze(t,d){const e=this.f,p=this.pos,F=this.fly;if(F){/* into the crevasse the eye follows him down */const k=cl(e.st*2),a=this.rig.g.yaw*Math.PI/180,q=F.gone?0:4.2*ss(0,6,p.y-F.p.y),n=F.gone?0:.55*k;t.set((F.p.x-p.x)*n+Math.sin(a)*q,0,(F.p.z-p.z)*n+Math.cos(a)*q);return[9,F.gone?1.4:4.6,F.gone?0:5*k]}if(e.state==='sleep'||this.F.fallen)return[0,1.5,0];/* he and you, always both: in the rush the eye goes to where he will be in a moment */const c=e.state==='charge'||e.state==='fall',L=c?e.sp*.28:0,low=this.body.fell,q=ss(20,15,d);t.set(0,.12,0);const w=this.fx.frameBoth(t,{x:e.x+Math.sin(e.face)*L,y:e.y,z:e.z+Math.cos(e.face)*L,r:1.45,h:low?.8:2.7},.36);t.x*=q;t.z*=q;return[14,c?5.5:3,w*q,c?5:2.4]}
- bulk(){const f=this.f,b=this.body,low=b.fell;return{parts:[{x:f.x,y:f.y,z:f.z,r:low?1.2:.62,h:low?.9:2.6}],alive:!f.dead}}
+ gaze(t,d){const e=this.f,p=this.pos,F=this.fly;if(F){/* into the crevasse the eye follows him down */const k=cl(e.st*2),a=this.rig.g.yaw*Math.PI/180,q=F.gone?0:4.2*ss(0,6,p.y-F.p.y),n=F.gone?0:.55*k;t.set((F.p.x-p.x)*n+Math.sin(a)*q,0,(F.p.z-p.z)*n+Math.cos(a)*q);return[9,F.gone?1.4:4.6,F.gone?0:5*k]}if(e.state==='sleep'||this.F.fallen)return[0,1.5,0];/* he and you, always both: in the rush the eye goes to where he will be in a moment */const c=e.state==='charge'||e.state==='fall',L=c?e.sp*.28:0,low=this.body.fell;t.set(0,.12,0);const w=this.fx.frameBoth(t,{x:e.x+Math.sin(e.face)*L,y:e.y,z:e.z+Math.cos(e.face)*L,r:1.45,h:low?.8:2.7},.36);return[18,c?5.5:3,w,c?5:3]}
+ bulk(){const f=this.f,b=this.body,low=b.fell;const s=Math.sin(f.face),c=Math.cos(f.face);return{parts:low?[{x:f.x,y:f.y,z:f.z,r:1.2,h:.9}]:[0,.95,-.95].map(u=>({x:f.x+s*u,y:f.y,z:f.z+c*u,r:.62,h:u?2:2.6})),alive:!f.dead,see:.92}}
  lamps(k){const f=this.f,b=this.body,l=this.lb,X=this.fx,h=Math.max(b.heat,b.ember*(b.fell?.8:.55)),burn=b.gone>0?.5*ss(0,.1,b.gone)*(1-ss(.55,1,b.gone)):0;l.up=(Math.max(h,this.fly&&!b.gone?.62:0)*1.1*(1-b.gone))**2*(1+.10*Math.sin(X.now*31)*Math.sin(X.now*17))+burn;const on=l.up>.01&&f.y>-34;if(this.slot===undefined||l.slot>=0)this.slot=l.slot;l.slot=on?this.slot:-1;
   const c=b.sockets.center.getWorldPosition(V());c.y+=b.fell?.2:.7;k.light({x:f.x,y:c.y-1.6,z:f.z,size:1,alive:!f.dead},c,this.rig.cam.position,X.fires());return[l]}
 }
