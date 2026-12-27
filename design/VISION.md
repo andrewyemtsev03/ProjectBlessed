@@ -14,7 +14,7 @@ Dark fantasy action RPG.
 - Weapons must be interesting dark fantasy weapons, not plain historical ones: the owner turned down an ordinary greatsword, maul, spear and flail ("I want an interesting dark fantasy weapon") and chose a blade of thorn-grown black iron.
 - Weapon handling must "feel impactful and strong": the owner called the first Thorn-iron blade hold and animations "cheap and stupid". Heavy weapons need a strong stance, big wind-ups, violent strikes, a moment of impact, weight in every transition.
 - The owner judges by playing, not by screenshots. Every result must be something they can walk around in or fight in. Nothing is "done" until the owner has played it and said so.
-- The owner also likes short videos of new places to see progress (often from the phone); rough videos are fine, do not polish them.
+- The owner also likes short videos of new places to see progress (often from the phone); rough videos are fine, do not polish them. Videos shown to the owner must lie in the Director's media folder, about 25 MB each.
 - Lighting matters most to them. Flat, even, directionless light is a failure even if materials are good.
 - A still scene is a dead scene. They love a strong storm: "those chains move like crazy, and I actually like that." Wind must visibly throw chains, cloth, snow, wheat, sand, fog and fire around.
 - CAMERA (owner, 2026-12-29): always centred on the hero. It must not drift to frame an enemy, a fallen bell, an edge or anything else, and must not change with movement or situation. A place may have its own fixed pitch and distance; the mouse wheel is the player's.
@@ -32,12 +32,15 @@ Dark fantasy action RPG.
 |---|---|---|---|
 | Bellwraith | Frozen mountain shrine, storm night | `design/approved/vista-frozen-shrine-*.png` | `assets/shrine/`: approved by the owner |
 | Our Lady of the Fallen Window | Sunken Crypt Choir | `design/approved/choir-sunken-crypt.png` | `assets/choir/`: first version; owner: NOT good yet, see below |
-| Scythecrow | Burning stubble field at night, tall dead wheat in the wind, a ring of creeping fire, red moon | `design/approved/place-crow-burning-field.png` | `assets/field/`: lit, with sound, fight moved there; waits for the owner's verdict; second pass on flames, smoke, speed under way |
+| A NEW BOSS (see below); the Scythecrow is fought there for now | Burning stubble field at night, tall dead wheat in the wind, a ring of creeping fire, red moon | `design/approved/place-crow-burning-field.png` | `assets/field/`: lit, with sound; the owner LOVES this place; second pass on flames, smoke, speed under way |
 | Bottled Hand | Reliquary ossuary: bones, glass reliquaries each with a withered hand and a lamp; dry, dusty, amber; must not feel like the Lady's crypt | `design/approved/place-hand-reliquary-ossuary.png` | `assets/ossuary/`: lit, with sound, fight moved there; waits for the owner's verdict; art quality pass (camera-side foreground) under way |
 | Last Door | Abandoned glassworks: three glowing kilns, carboys, shard heaps, rain through the broken roof; grimmer than the painting | `design/approved/place-door-glassworks.png` | `assets/glassworks/`: bare place and sound in; kilns, rain, wet floor and real glass on the renderer under way |
 | Broken Wheels (a pack) | Red canyon court in a sunny desert: the one bright place in the game, hard sun, black moving shadows, still grim. The owner chose the original picture and turned down combined versions. | `design/approved/place-wheel-red-canyon-court.png` | `assets/court/`: lit (moving sun), with sound, walkable with four harmless Wheels (`gpu.html?place=court&wheels=4`); art quality pass (masonry, paving, rock, foreground) under way; pack fight not built |
 
 The Lady's fight (owner, 2026-12-29): "nowhere near done, it looks not good": the crypt's visuals are "not quite there", and the Lady herself, her animation and her look are "not there". To be reworked AFTER the four new places are finished, not before.
+
+## DECIDED: the burning field becomes a boss fight (owner)
+"What I really love is Burning field. I actually wanna put a boss fight in there." The boss is cold and fire in one creature, and it has TWO HEADS (one of ice, one of fire); it may be a dragon but need not be. Concept pictures are being chosen. "Don't worry about Scythecrow for now": the focus is this place as a boss arena; the Scythecrow stays there only so the field is playable until the boss exists. Once a boss is approved, the field is tuned around that fight (size, fire ring, frost and fire spreading over wheat).
 
 ## DECIDED: the Broken Wheel is a pack (owner, 2026-12-29)
 Not one big Wheel: several, "much smaller than they currently are", each "relatively weak", about four "coming at you" at once. The small Wheel exists as a character (1.25 m, four looks, pack moves; `createBrokenWheel` with `size`, `look`); the pack's fight rules come next (for the court: `world.own.roll(wheel)`, `world.weather.burst`, `world.own.more`).
@@ -48,11 +51,13 @@ Not one big Wheel: several, "much smaller than they currently are", each "relati
 - Darkness follows a clock in the game (owner's wish, built): `world.clock`; N / Shift+N change the hour, T stops time. Each place has its own hours (shrine: storm dusk to grey first light, first visit 22:30; court: a real moving sun, first visit 10:30). "Never a sunny day" holds everywhere except the Wheels' desert.
 - Speed bar: 100+ fps at 1440p on an RTX 4070 in a fight. Field and ossuary sit only just at it and were never measured on a free graphics card.
 
-## DECIDED: weapons in two hands (owner, 2026-12-28)
-- The hero can pick up and hold a weapon in each hand. Left click uses the left-hand weapon, right click the right-hand weapon.
+## DECIDED: the hero's fighting system (owner, 2026-12-28, extended since)
+- A weapon in the left hand and a weapon in the right hand. Left click uses the left-hand weapon, right click the right-hand weapon.
 - Free flow: every click is that hand's next strike; alternating hands is quicker and more fluid than repeating one hand, so left-right-left becomes a natural rhythm. No memorised combo strings.
+- LEFT + RIGHT TOGETHER is a combined move, and what it is DEPENDS ON THE PAIR of weapons held: some pairs get a big joint attack, some a guard or parry, some a trick (for example torch + dagger might throw fire). Every pair of weapons should get its own. Not built yet.
 - The torch is a left-hand weapon like any other: left click swings it (fire, light). Laying it down means fighting darker, with only the belt lantern.
 - A two-handed weapon takes both hands, and left click and right click are two different sets of moves.
+- RELICS: the hero carries ONE relic at a time. Each relic gives one special skill, limited by a COOLDOWN (use it, wait some seconds, use it again). Choosing the relic is a big decision. Not built yet; relics need designs and concept art (interesting dark fantasy objects, like the weapons).
 - Built: longsword (his existing strikes), torch, dagger; rules in `js/weapons.js` + `js/weapons.json`, hero side in `js/hero.js` / `js/held.js`, try-out page `gpu-weapons.html` (Q / E take up with left / right hand, hold to lay down). Being wired into the real fights (Finn).
 - First real two-hander (approved 2026-12-29): the Thorn-iron blade, `design/approved/weapon-thorn-iron-blade.png`. Model from Tripo (`assets/weapons/thornblade.glb`), pitted iron with a thin ember-red seam; tip 1.70 m from the grip; second set of carry and strikes (heavy, `impact` events, own click memory) merged and waiting for the owner's verdict. Known weak: its swing streak is dim and the blade is hard to see at the moment of impact (renderer work under way); its new sounds exist in `snd/fight/` but are not wired (`snd/fight/WIRING.md`).
 - Open with the owner: any weapon in either hand (as built) or torch left / sword right only.
