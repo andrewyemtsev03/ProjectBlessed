@@ -3,11 +3,11 @@
 import * as THREE from 'three';import {frame} from './frame.js';
 const all=corners=>{let n=0;const at={};for(const [k,f] of corners){at[k]=[n/8,f.length/8];n+=f.length}const F=new Float32Array(n),B=new Uint8Array(F.buffer);n=0;for(const [,f] of corners){B.set(new Uint8Array(f.buffer),n*4);n+=f.length}return[F,at]};
 export class Glass{
- constructor(w,place,lamps){this.w=w;this.p=place;const g=this.g=w.g,[F,at]=all(place.corners);this.at=at;this.S=g.storage('glass corners',F);this.state=place.jars.map(j=>j.broken?'broken':'whole');let q=5;const rnd=()=>(q=q*16807%2147483647)/2147483647;
+ constructor(w,place,lamps,look='ossuary-glass',o={}){this.w=w;this.p=place;const g=this.g=w.g,[F,at]=all(place.corners);this.at=at;this.S=g.storage('glass corners',F);this.state=place.jars.map(j=>j.broken?'broken':'whole');let q=5;const rnd=()=>(q=q*16807%2147483647)/2147483647;
   // vessels: where each stands, which lamp burns in it. Room is kept for what is left of them when they break
   const N=this.N=place.panes.length+place.jars.length;this.f=new Float32Array(N*20);this.list=[];for(const p of place.panes)this.add({...p,on:true});this.J=g.storage('jars',this.f);
   const W=place.webs,wf=new Float32Array(W.length*20);W.sort((a,b)=>a.name<b.name?-1:1);this.webs=[];W.forEach((o,i)=>{wf.set(o.M.elements,i*20);wf[i*20+16]=rnd();const l=this.webs[this.webs.length-1];if(l?.name===o.name)l.n++;else this.webs.push({name:o.name,first:i,n:1})});this.W=g.storage('webs',wf);this.tW=W.tex;
-  this.kg=g.draw('jar glass',['ossuary-glass'],{targets:['rgba16float'],blend:'over'});this.kw=g.draw('cobwebs',['ossuary-web'],{targets:['rgba16float'],blend:'over'});this.v=new THREE.Vector3();this.ruins={}}
+  this.kg=g.draw('jar glass',[look],{targets:['rgba16float'],blend:'over',...o});if(W.length)this.kw=g.draw('cobwebs',['ossuary-web'],{targets:['rgba16float'],blend:'over'});this.v=new THREE.Vector3();this.ruins={}}
  add(p){const i=this.list.length,e=p.M.elements;if(i>=this.N)return;this.f.set(e,i*20);const j=this.p.jars[p.jar],loose=/shards|litter|shattered/.test(p.name);this.f.set([loose?-2:p.lamp??-1,(i*.618)%1,loose?.55:1,1/Math.max(.1,(j?.height||.5)/(j?.scale||1))],i*20+16);this.list.push({...p,c:new THREE.Vector3(e[12],e[13]+(loose?0:.3),e[14]),d:0});this.J&&this.g.d.queue.writeBuffer(this.J,i*80,this.f,i*20,20)}
  // the opaque parts are many copies of one (world.copies): one goes by having no size
  mesh(name){if(!this.by){this.by=new Map();this.p.root.traverse(m=>m.userData.piece&&m.userData.matA&&this.by.set(m.userData.piece,m))}return this.by.get(name)}
