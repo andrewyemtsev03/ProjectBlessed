@@ -71,7 +71,70 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 
 **Tuning.** Candle colour and strength, tints of the stone, water (`dark`, `window`: how bright the window lies in the mirror), her gaze in this room (`look.gaze`) and the pale fill (`look.glint`) stand in `js/place-choir.js`. After changing a tint or moving a piece: `node tools/vista/gpu/bake.mjs choir`.
 
-**Another place** needs a module like the two there are, a line in `main.js` that loads it, and a bake. Only if it has light or water of its own kind does it need an `own` class with `start()`, `step(dt,t)`, `before(e,dt)`, `resize(w,h)`, `tiles(e,t,w,h)`, and, if it wants them, `hours`, `gaze`, `static weather(w)`, `eye()`, `water(e,t,room,tD,prev)`, `res`.
+**Another place** needs a module like the three there are, a line in `main.js` that loads it, and a bake. Only if it has light or water of its own kind does it need an `own` class with `start()`, `step(dt,t)`, `before(e,dt)`, `resize(w,h)`, `tiles(e,t,w,h)`, and, if it wants them, `hours`, `gaze`, `grow(e,pipe)` (its own things into the G-buffer), `soil` (what the fight throws up is earth, not snow), `pool`, `static weather(w)`, `eye()`, `water(e,t,room,tD,prev)`, `res`.
+
+## The burning field
+
+`gpu.html?place=field` is the Scythecrow's field by itself, `gpu-fight.html?enemy=crow` his fight in it (`gpu:` in his line of `js/fight-foes.js` names a place for this renderer only; `fight.html` still fights him at the shrine). The place is described in `js/place-field.js`: ground, wheat and props from `assets/field/`, where and how hard it burns, camera, colours. Its `own` class is `Field` in `field.js`.
+
+| File | What it does |
+|---|---|
+| `field.js` | Puts it together. The clock (`NIGHT`), the moon: its disc, its light, and a shadow map in which whoever moves stands too (what stands still is drawn only when the moon has moved on). Hot air over the four nearest hearts of the fire. `prepare()` swaps four shader files for this place (`thru`, `wax-none`, `air`, `taa`), so the others do not pay for it |
+| `field-wheat.js`, `wgsl/wheat*.wgsl` | 44,000 clumps out of one buffer. The card finds out which are in view and in which of three shapes (full to 12 m, light to 31 m, far beyond; they dissolve into one another), and draws them in at most 44 calls into the G-buffer, near ones first. Bending: a slow sway, gusts that run over the field as waves (`gust()`, the same that lays over flames and smoke), and away from hero and enemy (`bodies`). They are in no shadow map and not in the ray buffer; stalks get darker toward the root instead |
+| `field-fire.js`, `wgsl/blaze*.wgsl` | `Blaze`: along the line the fire has eaten to stand some 130 small lights without shadow maps, each with a flicker of its own; for whatever is more than 3 m off four of them count as one. Six real lamps with shadows stand at the strongest hearts (`place-field.js`) and the small ones step back there. The flames are cards that reckon their own tongues, no picture and no gas simulation, so they stay sharp however near one stands |
+| `field-fire.js`, `wgsl/smoke*.wgsl`, `air-field.wgsl` | `Smoke`: 128 x 28 x 128 cells over 52 m, 25 steps a second, fed by the hearts, blown by the same wind. It hides what lies behind it, takes the light of ring and moon, and is thin over the circle where they fight. `air-field.wgsl` tears it into wisps |
+| `field-embers.js`, `wgsl/embers.wgsl` | In place of the storm: sparks, ash, straw in the wind, earth and embers under his boots |
+| `wgsl/taa-field.wgsl` | Smoothing that knows stalks move by themselves (else a gust smears the field), and lets blue go below nought where there is much red: `blaze-draw.wgsl` needs that, because the film turns a plain orange into peach |
+| `baked/field.bin` | As `baked/shrine.bin` |
+
+**The clock in the field.** It is always the night of the fire; the hours change who rules, moon or ring. Half past ten is the approved picture. The moon rises red at 19:12 and hangs over the farmhouse; at three it stands highest and palest and the fire is at its lowest; by day there is no sun but a brown sky behind the smoke, the smoke is thick and grey, and the ring carries the light. The table is `NIGHT` in `field.js`.
+
+**Tuning.** In `js/place-field.js`: `tone` (tint of the earth), `HEARTS` (where it burns hard), `sun.power`, `look`, `disc.size`. In `field.js`, constructor: `fire` (colour of the ring's light), `glow` (moon in the clouds), `pale` (how much paler than itself the moon lights the ground), `thick` (smoke). After a new tint or a moved piece: `node tools/vista/gpu/bake.mjs field`. **Lighter**: Q goes down to Medium and Low, which also shorten the reach of the full and the light wheat (`near` and `C` in `field-wheat.js`).
+
+## The red canyon court
+
+`gpu.html?place=court` is the Broken Wheels' place by itself, the one under the sun; `&wheels=4` lets small wheels roll round the hero (steered by `js/brokenwheel-pack.js`, nobody is hurt), `&time=17.5` is another hour. The place is described in `js/place-court.js`: stone from `assets/court/`, the dressing of `props/dressing.json`, what blocks the way. What only it has lies in `court*.js`; `main.js` loads that for the court alone. Approved look: `design/approved/place-wheel-red-canyon-court.png`; what stands now: `tools/vista/court/shots/lit_*.jpg`.
+
+| File | What it does |
+|---|---|
+| `court.js` | Puts it together. The way of the sun and of the moon (`WAY`, `NIGHT`) and the look at 13 hours of the day (`HOURS`), one smooth curve through each number. `prepare()` swaps six shader files for this place (`moon-tap`, `moon-soft`, `sight`, `thru`, `air`, `medium`), so the shrine and the crypt compile exactly what they always did |
+| `court-sun.js`, `wgsl/court-tap.wgsl`, `wgsl/court-soft.wgsl` | The shadows. One picture holds two maps: 4096 x 4096 over the court (`place.sunbox.near`, 1 cm a point) and 2048 x 2048 over the whole canyon (`sunbox.far`), whose rock throws the big shadow and sends light back. What stands still is drawn anew when the sun has gone on by .012 degrees (.9 ms, about 19 times a second), whoever moves is drawn over a copy each frame. The box lies still and does not follow the camera, so nothing crawls. The edge is as soft as the sun is wide: sharp at a pole's foot, half a metre under the canyon's rim |
+| `court-paint.js` | How sand lies on things (`sanded, dune, rock, rag`), a `paint` of `js/material.js`'s `surface()`. The alpha of the vertex colour says how far sand covers a slab |
+| `court-air.js`, `wgsl/court-sand.wgsl`, `wgsl/court-haze.wgsl`, `wgsl/court-medium.wgsl` | Everything that flies: sand off the ledges (`anchors.json > sand_falls`), what the gusts drive over the ground, motes, what feet and wheels throw up; and the dust in which the shafts stand |
+| `court-cloth.js`, `wgsl/court-cloth.wgsl` | Awnings, banners, canvas: about a thousand points in the wind on the processor (.9 ms), forty thousand corners hung on them by the card. Hero and wheels push them aside |
+| `court-birds.js`, `wgsl/court-bird.wgsl` | The vultures. They look about, shake themselves, hop; who comes within 3 m drives one up, it circles and comes back. Two more hang high above the canyon by day, only their shadows are seen |
+| `wgsl/court-heat.wgsl` | Hot air over the ground, only well behind the hero |
+
+**For the fight.** `world.own.roll(wheel)` once for each small wheel: from then on `wheel.dust` throws sand, leaves a track and moves cloth; it gives back a function that ends it. `world.weather.burst({x,y,z,r,k,dx,dz,up})` is a cloud of sand for a blow or a fall (k 1 a heavy one). `world.own.more=[{x,y,z,r,top}]` are other bodies that push cloth and scare birds. The fine shadow map reaches 12 m up.
+
+**The clock** is its own (`vista-clock-court`) and starts at 10:30, where the shadow lies as in the approved picture; it runs evenly, .7 hours a minute like the shrine's. The light in the shade needs some seconds to follow when an hour is jumped with N.
+
+**What a place may bring** (`world.own`, new with the court, each one optional): `map` its own shadow map for sun or moon, `eye()` the matrix that belongs to it, `tier(t)` when the quality changes, `late(e)` after everything that moves has its place, `hour(h)` the look at an hour instead of `hours.js`, `heat` its own hot air, `air` what `medium` and `air` need besides; `export const CLOCK` where its clock is kept.
+
+After anything has moved: `node tools/vista/gpu/bake.mjs court`.
+
+**What it costs.** High, 2560 x 1440, RTX 4070, hero and four small wheels: 7.6 to 8.4 ms for the whole picture on the card while little else draws (G-buffer 1.4, light .9, smoothing .6, air .55, `gi` .5), the page by itself 110 to 120 fps with other programs drawing beside it, 78 when they take most of the card. At rest .009 % of the pixels stir by more than 24 of 255 (the shrine's landing: .015); with the clock running only the edge of the shadow changes.
+
+## The Reliquary Ossuary
+
+`gpu.html?place=ossuary` is the hall by itself, `gpu-fight.html?enemy=hand` the Bottled Hand's fight in it (on this page alone: the line `gpu` in `js/fight-foes.js`; `fight.html` keeps the shrine). `js/place-ossuary.js` describes it: stone from `assets/ossuary/`, what `props/dressing.json` says stands where, every flame, every vessel. Its `own` class is `Ossuary` in `ossuary.js`. It borrows from the crypt how small lamps are listed and looked up (`wax-list`, `wax-tiles`, `wax-room`), nothing else: there is no water here.
+
+| File | What it does |
+|---|---|
+| `ossuary.js` | Puts it together, holds the clock (`DAY`), and has what the fight may call (below). `Lamps`: 131 flames (ten more never were lit), each a light of its own with a life of its own: a slow swell, a tremble, a tick when the wick spits; they duck when somebody runs past or a wave of the Hand's goes out |
+| `wgsl/ossuary-thru.wgsl` | Night falls in through ten holes in the roots, laid by hand (`HOLE`: where on the floor, how wide, how strong). `roofIn`: the same holes as pale patches in the polished slabs. `aglow`: the dust in the shafts sends their light sideways, on arches and piers no lamp reaches |
+| `wgsl/ossuary-wax.wgsl`, `-see`, `-shaft` | The lamps on every pixel, soft shadows of whoever stands before one, the cold mirror patches / how far a lamp sees from inside its jar / the shafts in the air |
+| `ossuary-glass.js`, `wgsl/ossuary-glass.wgsl`, `-web` | All glass is one list of corners, one draw a vessel, farthest first, on the lit picture before the air. The film of dirt catches the flame from within, more on the far wall than on the near one: that is what the hand stands dark against. Cobwebs the same way |
+| `ossuary-air.js`, `wgsl/ossuary-mote.wgsl` | In place of the storm: dust in shafts and round lamps, dry earth that runs from the roots, three moths. What can be heard of it goes to the sound when it is seen (`calls`, taken up by `js/ear.js`) |
+| `baked/ossuary.bin` | As `baked/shrine.bin` |
+
+**For the fight,** `world.own`: `jar(i,'broken' | 'gone' | 'whole')` one vessel with its hand, its lamps, its shadow and the sound of it; `lamp(i,on)` one flame (`on` null: the clock decides again); `near(x,z,r)` which vessels and lamps are within reach; `gust(x,z,k,r)` flames duck; `body({id,x,z,r,top,vx,vz})` every frame for anyone else who shall throw soft shadows (hero and enemy do already); `burning` how each flame burns just now. What a vessel is stands in `place.jars[i]`: `kind, at, height, lamps, group`. Broken forms there are for great, tall, crown, bell and small jars, eight of each kind at a time; other kinds simply go. The nine big soft lamps follow the flames of their bay: put those out and that side of the hall is dark.
+
+**The clock in the ossuary.** Nobody fills these lamps. At dusk all of them burn; from midnight on one after the other burns down, at three 79 are left of 131, by day 57 (those in the great jars last). The holes do the opposite: at three nearly nothing falls in, at first light a grey twice as strong as at night, and by day the pale storm stands in the hall in shafts. 22:30 is the approved picture.
+
+**What to look at:** `gpu.html?place=ossuary&view=` `picture middle entry far left right near jar jar_far shelf window shaft floor centre`. Pictures: `tools/vista/gpu/shots/ossuary-*.jpg`.
+
+**Tuning.** The order that makes the picture: jars brightest and most orange, walls behind them brown and darker, floor cold. Tints, big lamps, night (`sun`), floor (`floor$`) stand in `js/place-ossuary.js`; how strong and how far the small lamps are (`EACH`, `REACH`), how brightly the floor mirrors (`wx.n.w`) in `ossuary.js`. After changing a tint or moving a piece: `node tools/vista/gpu/bake.mjs ossuary`.
 
 ## Baking
 
@@ -159,13 +222,14 @@ High, 1920 x 1080, RTX 4070, a bot playing (`fight-perf.mjs`). fps: only the sec
 | Broken Wheel, rush | 109 | 10.0 | 8.4 |
 | Broken Wheel, crash | | 10.1 | 8.3 |
 | Scythecrow, scythes | 112 | 9.5 | 8.2 |
-| Scythecrow, burning | | 9.7 | 8.1 |
+| Scythecrow, burning (both at the shrine; in his field see below) | | 9.7 | 8.1 |
 | Last Door, waiting | 128 | | 8.1 |
 | Last Door, beam | 116 | | 8.9 |
 | Bottled Hand, waiting | 127 | | 7.9 |
 | Bottled Hand, taps and leaps | 114 | | 8.1 |
 | Bottled Hand, camera of the game (viewer, full size) | | | 9.0, close up 11.7 |
 | Lady, standing / her gaze (viewer, full size) | | | 10.4 / 11.1 |
+| Bottled Hand in its ossuary, 2560 x 1440: waiting / taps and leaps | 100 to 105 / 92 to 101 while others drew 12 to 33 % on the same card; at 1920 x 1080, card to itself, 127 in the fight | | 8.3 / 8.3 |
 | Lady in her crypt, standing | 124 | | 7.2 |
 | Lady in her crypt, a whole fight / looking, weeping, turning | 93 to 100 / 95 to 103 | | 7.9 to 8.2 |
 
@@ -173,7 +237,11 @@ Where it went, third of three tolls, ms before > now: light 2.26 > 1.47, G-buffe
 
 The script takes 6 to 8 ms of a picture with other programs at work beside it. What bending the bodies costs there, before > now: Bellwraith 1.9 > .04 ms, Broken Wheel 1.4 > .04, Scythecrow 1.3 > .14, Last Door .7 > .02, Bottled Hand .9 > .04, Lady 2.0 > .08.
 
+In the ossuary, 2560 x 1440, the Hand's leap, ms: light 1.68 (the 131 lamps in it .36, the nine big ones .7), G-buffer 1.25, its bottle .55, air .42, jars and cobwebs .15. Taken on a busy card: 160 pictures, the fastest 3 %.
+
 In the crypt, her gaze, ms: light 1.74 (all candle lamps in it), G-buffer .98, shadows .88, her glass .74, wet stone's mirrors .70, the room upside down for the water .58, water .26. Water and candle points at rest: .02 to .04 % of the pixels stir by more than 24 of 255 (the shrine: .05 to .23); with everything alive .01 to .04 % flash up for a single picture.
+
+In the field, at 2560 x 1440 (High, the Scythecrow fighting; other programs were at work on the card all day, so only bursts in moments when it was idle count): 9.0 to 9.9 ms while he waits, 9.5 to 9.7 with the scythes turning, 9.7 to 10.2 while he burns, that is 98 to 111 fps; Medium 8.8, Low 5.7. Walking there without him keeps step with a 144 Hz display. Where it goes, scythes, ms: wheat 2.0 (full shape .9, light .5, far .8), light 1.75 (the six fire lamps and the torch 1.2, the 130 small fires .4), G-buffer 1.24 (nearly all of it the soil), air and smoke .85, smoothing of the light .9, everything else together 2. **A fight in the field draws at .86 of the screen** instead of .9 (`prepare()` in `field.js`; `?full` draws every pixel).
 
 The clock, the clearer warnings and the steel scythes changed none of this: measured right after one another against the version before, each moment lies within .4 ms.
 

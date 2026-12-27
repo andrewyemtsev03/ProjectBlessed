@@ -1,0 +1,21 @@
+//#use toll
+//#use medium-at
+// The air of the canyon court, in the place of air.wgsl: dry and clear, with fine dust that only shows where the sun reaches it. So the rim of the rock, every arch and every torn cloth cut their shafts into it.
+// Where the gusts run and where sand falls off a ledge there is more of it. The lamps of the night light it as they do elsewhere.
+@bind var tD:texture_depth_2d;
+@bind var tM:texture_3d<f32>;// what stands in the air (medium.wgsl): r fine dust, g what the gusts drive along the ground
+@bind var oC:texture_storage_2d<rgba16float,write>;
+@bind var oZ:texture_storage_2d<r32float,write>;
+fn medium(uv:vec2f,t:f32)->vec4f{return textureSampleLevel(tM,sCla,vec3f(uv,mediumS(t)),0.);}
+fn hg(c:f32,g:f32)->f32{let g2=g*g;return (1.-g2)/(4.*PI*pow(1.+g2-2.*g*c,1.5));}
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let px=vec2i(id.xy);if(any(vec2f(px)>=F.uAirR)){return;}let uv=(vec2f(px)+.5)/F.uAirR;let d=textureLoad(tD,vec2i(uv*F.uRes),0);textureStore(oZ,px,vec4f(select(linZ(d),1e4,d>=1.),0.,0.,0.));
+ let E=worldAt(uv,min(d,.99999))-F.uCam;var len=length(E);let r=E/len;if(d>=1.){len=500.;}else{len=min(len,240.);}let st=i32(F.uQ2.z);
+ var T=exp(-tau(F.uCam,r,len));var S=mix(F.uFogC,F.uFogF,1.-exp(-len*.012))*(1.-T);
+ // dust in the sun: from where the look comes down into the court to where it ends
+ {let top=F.uShaft.w;let t0=select(0.,max((top-F.uCam.y)/r.y,0.),r.y<0.);var t1=min(len,t0+F.uShaft.x);if(r.y>0.&&F.uCam.y>top){t1=t0;}if(t1>t0){let j=blue(px,3);let n=st+7;let sp=(t1-t0)/f32(n);var s=vec3f(0.);var vt=0.;let c=dot(r,F.uMoonDir);let ph=mix(1.,hg(c,.60)*4.*PI,F.uShaft.y);
+  for(var k=0;k<n;k++){let t=t0+(f32(k)+j)*sp;let p=F.uCam+r*t;let me=medium(uv,t);let dn=me.r+me.g*smoothstep(1.5,8.,t);if(dn<1e-5){continue;}let tr=exp(-vt*sp)*me.a;/* the rays of the sun that pass where dust hangs, and what the sky and the hot rock give it in the shade */s+=(F.uFogM*moonTap(p)*ph+F.uFogC*3.*me.g/max(dn,1e-5))*dn*tr;vt+=me.g*.7;}
+  let ab=exp(-vt*sp);S=S*mix(1.,ab,.7)+s*sp;T*=ab;}}
+ for(var i=0;i<i32(F.uLA);i++){let lp=L[i].p.xyz+L[i].m.xyz;let rg=min(L[i].c.w,10.);let td=dot(lp-F.uCam,r);let cl=F.uCam+r*td;var D=length(cl-lp);if(D>rg||luma(L[i].c.rgb)<.05){continue;}let hw=sqrt(rg*rg-D*D);let t0=max(td-hw,0.);let t1=min(td+hw,len);if(t1<=t0){continue;}D=max(D,.03+L[i].p.w*.8);let a0=atan((t0-td)/D);let a1=atan((t1-td)/D);let j=blue(px,9+i);var s=0.;let n=select(st,max(st-3,3),D>4.5);
+  for(var k=0;k<n;k++){let an=mix(a0,a1,(f32(k)+j)/f32(n));let t=td+D*tan(an);let p=F.uCam+r*t;let dl=p-lp;let dd=length(dl);let x=dd/rg;let win=sat(1.-x*x*x*x);let ph=hg(dot(dl/dd,-r),F.uG)*.6+.4/(4.*PI);let me=medium(uv,t);s+=(me.r+me.g*F.uAmbK)*win*win*ph*me.a*shTap(i,p,.02);}
+  S+=L[i].c.rgb*L[i].m.w*s*(a1-a0)/(D*f32(n))*F.uAir;}
+ textureStore(oC,px,ok4(vec4f(min(S,vec3f(30.)),T)));}

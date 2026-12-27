@@ -60,6 +60,14 @@
 //   There state.lamps (0..1, or one number for each lamp, default 1) says how they burn. Nothing is wet: drip() does nothing. A fire listed in state.fires
 //   within .8 m of a lamp is taken as light only. footstep() takes 'tile' | 'dust' | 'bone' | 'glass'; anything else becomes the floor that lies there.
 //
+//   room, for 'court' (the red canyon court), all optional, spots as in the glassworks:
+//     falls            where sand runs off a ledge [{to, width}]: `to` is where it lands                     cloth   awnings and banners
+//     poles, wood      what creaks when cloth pulls at it; old wood that ticks in the heat                   rubble  heaps of broken stone (radius, default 1.6)
+//     birds            where the vultures sit                                 arcades  [[x1,z1,x2,z2]] walls and arches near the ground: beside them the echo is short and dry
+//     ground           {at:[x,z], step, rows:['sp.']}  the floor from above, a letter for each square: s deep sand, p sandy paving, . bare slab. Default: the court as it was painted
+//   There state.hour (0..24, default 16) is the time of day: noon is nearly silent, evening windy, night cold and wide with more of the far wall in it. Nothing is wet: drip() does
+//   nothing. footstep() takes 'sand' | 'paving' | 'slab' | 'rubble'; anything else becomes the ground that lies there. This echo is two: the far wall, and the arcades close by.
+//
 // Methods:
 //   start()            call inside a click or key handler. Returns a promise that resolves when everything is loaded. Safe to repeat.
 //   update(dt, state)  safe to call before start()
@@ -73,8 +81,11 @@
 //                                  in the field: 'creak' 'rope' (post) 'wheel' (cart) 'skitter' (loose straw) 'shutter' 'crow' 'flare' 'spit' (the fire ring)
 //                                  in the glassworks: 'shard' 'bottle' 'slate' 'pipes' 'tick' 'settle' (a kiln) 'sizzle' 'puff' (steam) 'thunder'
 //                                  in the ossuary: 'earth' 'grit' 'shift' (a bone) 'creak' (a root) 'tick' 'breath' (a lamp) 'glass' (a jar warms) 'moth'
+//                                  in the court: 'snap' 'flap' (cloth) 'creak' (a pole) 'tick' (hot wood) 'pebble' 'rock' (far off) 'grunt' 'hiss' 'shake' (a vulture)
 //   shatter(kind, {pos, weight})   things that break, only when the game says so. In the glassworks: 'flask' 'bottle' 'carboy' 'rack' 'scatter'
 //                                  in the ossuary: 'belljar' 'reliquary' (glass and thin metal) 'bones' (a stack comes down) 'splinters' (of bone) 'scatter' (of glass)
+//                                  in the court: 'jar' 'bigjar' 'sherds' (of clay) 'splinter' (a board is struck) 'wagon' (its side breaks) 'awning' 'stall' (each comes down)
+//   bird(what, pos)                in the court, when it is seen: 'up' (a vulture takes off: that perch is empty until) 'down' (it has landed again)
 //   setVolume(v)  mute(bool)  dispose()
 //   debug()            levels in dB per bus, live values, how often each group has played. For the test page.
 //   ready, context     whether all sounds are loaded; the AudioContext
@@ -203,6 +214,40 @@ const KIND = {
   bone_collapse: { bus: 'detail', lufs: -19, ref: 5,   far: 60, rate: .05, vary: 1,   wet: .35, gap: .2 },
   bone_scatter:  { bus: 'detail', lufs: -29, ref: 4,   far: 45, rate: .09, vary: 2,   wet: .3,  gap: .06 },
   glass_scatter: { bus: 'detail', lufs: -30, ref: 4,   far: 45, rate: .08, vary: 2,   wet: .3,  gap: .06 },
+  // the red canyon court
+  canyon_gust:    { bus: 'wind',   lufs: -25, rate: .07, vary: 1.5 },
+  sand_gust:      { bus: 'wind',   lufs: -39, ref: 3, far: 40, rate: .1, vary: 2.5, gap: .8 },
+  cloth_snap:     { bus: 'detail', lufs: -31, ref: 3, far: 45, rate: .1, vary: 3.5, wet: .16, gap: .12 },
+  cloth_flap:     { bus: 'detail', lufs: -32, ref: 3, far: 45, rate: .09, vary: 2.5, wet: .08, gap: .9 },
+  pole_creak:     { bus: 'detail', lufs: -36, ref: 3, far: 35, rate: .09, vary: 2.5, wet: .05, gap: 1.8 },
+  wood_tick:      { bus: 'detail', lufs: -42, ref: 2.5, far: 28, rate: .12, vary: 4, wet: .08, gap: .15 },
+  pebble_fall:    { bus: 'detail', lufs: -38, ref: 5, far: 70, rate: .1, vary: 3, wet: .4, gap: 3 },
+  rock_far:       { bus: 'detail', lufs: -39, ref: 30, far: 300, rate: .08, vary: 2, wet: .7, gap: 15 },
+  vulture_grunt:  { bus: 'detail', lufs: -37, ref: 3.5, far: 45, rate: .07, vary: 2.5, wet: .1, gap: 3 },
+  vulture_hiss:   { bus: 'detail', lufs: -34, ref: 3, far: 35, rate: .07, vary: 2, wet: .08, gap: 3.5 },
+  vulture_shake:  { bus: 'detail', lufs: -41, ref: 2.5, far: 25, rate: .08, vary: 3, wet: .04, gap: 2 },
+  vulture_up:     { bus: 'detail', lufs: -25, ref: 4, far: 60, rate: .05, vary: 1.5, wet: .16, gap: .1 },
+  vulture_land:   { bus: 'detail', lufs: -30, ref: 3.5, far: 45, rate: .05, vary: 1.5, wet: .1, gap: .1 },
+  step_drift:     { bus: 'feet',   lufs: -30, ref: 4, far: 30, rate: .06, vary: 1.5, wet: .01 },
+  step_paving:    { bus: 'feet',   lufs: -29, ref: 4, far: 30, rate: .06, vary: 1.5, wet: .04 },
+  step_slab:      { bus: 'feet',   lufs: -28, ref: 4, far: 30, rate: .06, vary: 1.5, wet: .06 },
+  step_rubble:    { bus: 'feet',   lufs: -29, ref: 4, far: 30, rate: .09, vary: 2.5, wet: .05 },
+  step_rubble_slip: { bus: 'feet',   lufs: -26, ref: 4, far: 30, rate: .08, vary: 1.5, wet: .08 },
+  roll_court:     { bus: 'feet',   lufs: -25, ref: 4, far: 40, rate: .05, vary: 1, wet: .08 },
+  slide_court:    { bus: 'feet',   lufs: -26, ref: 4, far: 40, rate: .05, vary: 1, wet: .07 },
+  fall_court:     { bus: 'feet',   lufs: -21, ref: 5, far: 50, rate: .05, vary: 1, wet: .14 },
+  roll_drift:     { bus: 'feet',   lufs: -26, ref: 4, far: 40, rate: .05, vary: 1, wet: .04 },
+  slide_drift:    { bus: 'feet',   lufs: -27, ref: 4, far: 40, rate: .05, vary: 1, wet: .03 },
+  fall_drift:     { bus: 'feet',   lufs: -22, ref: 5, far: 50, rate: .05, vary: 1, wet: .08 },
+  rise_court:     { bus: 'feet',   lufs: -30, ref: 4, far: 40, rate: .05, vary: 1, wet: .04 },
+  drag_court:     { bus: 'feet',   lufs: -42, ref: 3, far: 25, rate: .08, vary: 2 },
+  jar_small:      { bus: 'detail', lufs: -24, ref: 4, far: 70, rate: .07, vary: 1.5, wet: .22 },
+  jar_big:        { bus: 'detail', lufs: -20, ref: 5, far: 90, rate: .06, vary: 1.5, wet: .28 },
+  clay_scatter:   { bus: 'detail', lufs: -30, ref: 4, far: 45, rate: .09, vary: 2, wet: .08, gap: .06 },
+  wood_splinter:  { bus: 'detail', lufs: -24, ref: 4, far: 70, rate: .08, vary: 1.5, wet: .22 },
+  wagon_break:    { bus: 'detail', lufs: -17, ref: 6, far: 120, rate: .05, vary: 1, wet: .34, gap: .2 },
+  awning_fall:    { bus: 'detail', lufs: -21, ref: 5, far: 80, rate: .05, vary: 1, wet: .2, gap: .2 },
+  stall_break:    { bus: 'detail', lufs: -17, ref: 6, far: 120, rate: .05, vary: 1, wet: .32, gap: .2 },
 };
 const SURFACE = { snow: 'step_snow', deepsnow: 'step_deepsnow', wetstone: 'step_wetstone', stone: 'step_stone', water: 'step_water' };
 const SPLASH = { roll: 'roll_water', slide: 'slide_water', fall: 'fall_water', rise: 'rise_water', drag: 'drag_water' };
@@ -218,12 +263,22 @@ const TILES = { tile: 'step_tile', dust: 'step_dust', bone: 'step_bone', glass: 
 const TUMULT = { roll: 'roll_tile', slide: 'slide_tile', fall: 'fall_tile', rise: 'rise_tile', drag: 'drag_dry' };
 const TOMB = { earth: 'earth_settle', grit: 'grit_fall', shift: 'bone_shift', creak: 'root_creak', tick: 'lamp_tick', breath: 'lamp_breath', glass: 'glass_tick', moth: 'moth_jar' };
 const RELIC = { belljar: 'glass_belljar', reliquary: 'reliquary_break', bones: 'bone_collapse', splinters: 'bone_scatter', scatter: 'glass_scatter' };
+const SANDS = { sand: 'step_drift', paving: 'step_paving', slab: 'step_slab', rubble: 'step_rubble' };
+const SPRAWL = { roll: 'roll_court', slide: 'slide_court', fall: 'fall_court', rise: 'rise_court', drag: 'drag_court' };
+const SINK = { ...SPRAWL, roll: 'roll_drift', slide: 'slide_drift', fall: 'fall_drift' };
+const HEAT = { snap: 'cloth_snap', flap: 'cloth_flap', creak: 'pole_creak', tick: 'wood_tick', pebble: 'pebble_fall', rock: 'rock_far', grunt: 'vulture_grunt', hiss: 'vulture_hiss', shake: 'vulture_shake' };
+const WARES = { jar: 'jar_small', bigjar: 'jar_big', sherds: 'clay_scatter', splinter: 'wood_splinter', wagon: 'wagon_break', awning: 'awning_fall', stall: 'stall_break' };
+// The floor of the court from above, one letter a square metre, the first at x -15, z -15: s sand, p sandy paving, . slab. Read from the sand the court was built with.
+const COURT = 'spsssssssp.p.ppppppppppp.p..... ssssssssss.....pp.ppsss........ sssssssssppsssssssssssssssssp.. sssssppp....ppppsssp..pssssssss sss.p..ppss.....ppp..........ss sssppssssss..pppspp..........ss ssssssssssp...pppspp........pss sssssssssss..........ppppp..sss ssssssssssp..........pppppp.sss sssssssssp..pp.........ppppp.ss sssspppp..ppppppppp.........pss sp....p...ppppppppp........psss sp............pppp.........psss sp.........................psss ss.........................psss sssssp..............pppp...psss sssssssp............ppppp..psss sssssssspp......pp....pppp..sss ssssssssssp....pppppp........ss ssssssssssssp....pppp......ppss ssssspsssssssp.............ppss sssssp.psssssssp..........pppss sssssp..ssssssss..........pppsp sssssp....ppssssss.......pppppp pssssp........pppss......pppppp ppp...ppp...............ppppsss ssssspppsppppp......psppppsssss sssssspsssssssppsssssssspssssss ssssssssssspp..psssssssssssssss pppssssssssp...psssssssssssssss p.psssssssppp..psssssssssssssss'.split(' ');
+// What the hours do there. h: hour; wind: dB on the wind; tick: how busily wood ticks; night: 0 day, 1 night
+const HOURS = [[0, -5, .1, 1], [4.6, -7, .05, 1], [6.5, -5, .1, .6], [8, -3, .5, 0], [10.5, -4, 1, 0], [12.2, -9, 1.5, 0], [13.6, -9, 1.6, 0], [15.5, -2, 1.2, 0], [17.5, 2, .9, 0], [19, 2.5, 1.3, .25], [20.6, 0, 1.1, .8], [22.5, -4, .3, 1], [24, -5, .1, 1]];
 // Places that are not the shrine: which folder, which of the shrine's sounds they also use, and how much of those goes into their reverb.
 const PLACES = {
   choir: { dir: 'choir/', keep: ['fire', 'fire_roar', 'fire_pop', 'step_stone', 'step_wetstone'], wet: { step_stone: .45, step_wetstone: .45, fire_pop: .45 }, fire: .25 },
   field: { dir: 'field/', keep: ['fire', 'fire_roar', 'fire_pop', 'wings'], wet: { fire_pop: 0, wings: .1 }, open: true },   // open: no walls, so the echo of a far sound is as faint as the sound
   glassworks: { dir: 'glassworks/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .3 }, fire: .15 },
   ossuary: { dir: 'ossuary/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .25 }, fire: .15 },
+  court: { dir: 'court/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .02 }, fire: .02, open: true },
 };
 const MAX_VOICES = 30, FIRE_SLOTS = 4, SECTORS = 8;
 const LIFT = 4.5; // dB on everything: the one number to turn if the whole scene should be louder or quieter
@@ -239,7 +294,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   const field = where === 'field';
   const works = where === 'glassworks';
   const tomb = where === 'ossuary';
-  const pit = inside && (field ? ground : works ? hall : tomb ? vault : chamber)(room || {});
+  const court = where === 'court';
+  const pit = inside && (field ? ground : works ? hall : tomb ? vault : court ? yard : chamber)(room || {});
 
   let ctx = null, starting = null, ready = false, dead = false, muted = false;
   let master, limiter, busses, echo, taps;
@@ -286,6 +342,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     }
     const out = taps.out = ctx.createAnalyser(); out.fftSize = 8192; trim.connect(out);
 
+    if (court) { echo = gainNode(1, null); busses.echo.gain.value = 1; return; }      // two echoes behind one door, see start()
     if (inside) { echo = ctx.createConvolver(); echo.normalize = false; echo.connect(busses.echo); return; } // its room comes with the recordings, see start()
 
     // The gorge: a few late slaps off the far wall and a dark tail. Made of noise, so it has no note of its own.
@@ -394,6 +451,11 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       for (const [k, name, bus, wet] of [['air', 'tomb_air', 'wind', 0], ['flames', 'lamp_bed', 'fire', .15], ['near', 'lamp_near', 'fire', .15], ['sift', 'root_sift', 'detail', .2]]) layer[k] = loop(name, bus, 1, wet);
       ready = true; setMaster(1.2); return;
     }
+    if (court) {
+      for (const [k, name, bus, wet] of [['air', 'court_air', 'wind', 0], ['wind', 'canyon_wind', 'wind', 0], ['arches', 'arcade_wind', 'wind', 0], ['sand', 'sand_blown', 'wind', 0], ['fall', 'sand_fall', 'detail', .03], ['luff', 'cloth_luff', 'detail', .04]]) layer[k] = loop(name, bus, 1, wet);
+      layer.gusts = gainNode(0, busses.wind);
+      ready = true; setMaster(1.2); return;
+    }
     if (inside) {
       for (const [k, name, bus, wet] of [['air', 'room_air', 'wind', 0], ['storm', 'room_storm', 'wind', .45], ['lap', 'water_lap', 'detail', .5], ['trickle', 'water_trickle', 'detail', .75], ['flames', 'candle_bed', 'fire', .4], ['sift', 'snow_sift', 'detail', .45]]) layer[k] = loop(name, bus, 1, wet);
       ready = true; setMaster(1.2); return;
@@ -429,6 +491,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     return starting = files.then(list => Promise.all(list.filter(Boolean).map(async s => {
       try {
         const buffer = await ctx.decodeAudioData(s.bytes); s.bytes = null;
+        if (s.ir && court) { const c = ctx.createConvolver(); c.normalize = false; c.buffer = buffer; echo.connect(pit.echoes[s.group] = gainNode(0, c)); c.connect(gainNode(s.ir, busses.echo)); return; }
         if (s.ir) { echo.buffer = buffer; busses.echo.gain.value = s.ir; } // s.ir brings the room to unit gain between 250 and 4000 Hz, so `wet` is the true share of echo
         else if (s.loop) loops[s.group] = { buffer, start: s.loop[0], end: s.loop[1], trim: dB(-s.lufs) };
         else (groups[s.group] ||= []).push({ buffer, name: s.file, lufs: s.lufs });
@@ -474,7 +537,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     live.crevasse = 1 - smooth((Math.hypot(bridgeAt.x - ear.x, bridgeAt.z - ear.z) - bridgeR) / 14);
 
     sinceGust += dt;
-    if (inside) return (field ? meadow : works ? glassworks : tomb ? ossuary : choir)(dt, state, gust, across, fires);
+    if (inside) return (field ? meadow : works ? glassworks : tomb ? ossuary : court ? canyon : choir)(dt, state, gust, across, fires);
     if (gust < .18) armed = true;
     if (gust > .28 && (armed || (gust > .5 && sinceGust > 4.5))) {
       armed = false; sinceGust = 0;
@@ -837,6 +900,83 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     return on(pit.glass) ? 'glass' : on(pit.bones) ? 'bone' : on(pit.dust) ? 'dust' : 'tile';
   }
 
+  // ---- the red canyon court --------------------------------------------------------------------------------------------
+
+  function yard(o) {
+    const c = point(o.center) || { x: 0, y: 0, z: 0 }, spots = listed(c), g = o.ground || {}, line = l => Array.isArray(l) && l.length > 3 && l.slice(0, 4).every(Number.isFinite), lands = (Array.isArray(o.falls) ? o.falls : null)?.map(f => ({ pos: f?.to ?? f?.pos ?? f, radius: +f?.width || 1 }));
+    return {
+      c, falls: spots(lands, 1, [[-14.4, .6, -11.7], [-14.4, .4, -1.4], [14.4, .5, -3.9], [14.5, .5, -1], [-13.4, .4, -13.6]]), cloth: spots(o.cloth, 1, [[-14, 2.4, -2], [-14, 2.4, 1], [8, 2.4, -12.3], [2.5, 4, -12.9], [14.9, 4, -.5], [14.9, 4, 7], [-15.1, 4, -3.9]]),
+      poles: spots(o.poles, 1, [[-13.4, 1.6, -2], [-15, 1.4, 2.9], [8, 1.6, -11.8]]), wood: spots(o.wood, 1, [[14.3, .8, 3], [15, .8, -6], [12.8, 1, -13], [-14.4, .5, -2.8], [-8, .5, 12.2], [-14.8, 5, -8.6]]), rubble: spots(o.rubble, 1.6, [[-13.8, 0, -11.6], [-5.3, 0, -12.3], [14.6, 0, -13]]),
+      birds: spots(o.birds, 1, [[-15.8, 5.7, 2.3], [16.3, 9, -8.6], [-6, 10.2, -14.8], [-11.8, .1, 10.8]]).map(b => ({ ...b, away: false })), arcades: Array.isArray(o.arcades) ? o.arcades.filter(line) : [[-5, -13.4, 15, -13.4], [15.4, -12, 15.4, 7.7], [-15.6, -13.7, -15.6, 2]].map(l => [l[0] + c.x, l[1] + c.z, l[2] + c.x, l[3] + c.z]),
+      rows: Array.isArray(g.rows) && g.rows.every(r => typeof r === 'string') && g.rows.length ? g.rows : COURT, from: point([g.at?.[0], 0, g.at?.[1]]) || { x: c.x - 15, z: c.z - 15 }, step: +g.step > 0 ? +g.step : 1,
+      echoes: {}, wait: { sand: 1, creak: 3, tick: 1, pebble: rnd(8, 25), rock: rnd(30, 80), grunt: rnd(4, 14), shake: rnd(4, 12) }, flap: 0,
+    };
+  }
+
+  // What a list of hours says about this one. Midnight closes the ring.
+  function hours(h) { h = ((Number.isFinite(h) ? h : 16) % 24 + 24) % 24; const i = HOURS.findIndex(q => q[0] > h), a = HOURS[i - 1], b = HOURS[i], t = smooth((h - a[0]) / (b[0] - a[0])); return { hour: h, wind: mix(a[1], b[1], t), tick: mix(a[2], b[2], t), night: mix(a[3], b[3], t) }; }
+
+  // 1 beside or under the arcades, 0 out in the open.
+  function beside() {
+    let d = 99; for (const [x, z, X, Z] of pit.arcades) { const a = X - x, b = Z - z, t = clamp(((ear.x - x) * a + (ear.z - z) * b) / (a * a + b * b || 1)); d = Math.min(d, Math.hypot(x + a * t - ear.x, z + b * t - ear.z)); }
+    return 1 - smooth((d - 1.2) / 5);
+  }
+
+  function canyon(dt, state, gust, across, fires) {
+    const day = hours(state.hour), s = live.strength, g = live.gust, blown = dB(day.wind);
+    live.hour = day.hour; live.night = day.night;
+    if (gust < .18) armed = true;
+    if (gust > .28 && sinceGust > 4 && (armed || gust > .5)) { armed = false; sinceGust = 0; play('canyon_gust', { sweep: .6 * across, level: blown, into: layer.gusts }); }
+    if ((tick -= dt) <= 0) {
+      tick = .05;
+      const on = s > .001 || g > .01 ? 1 : 0, lee = live.arcade = beside(), falls = many(pit.falls, 1.7, 24), cloth = many(pit.cloth, 2.2, 26);
+      layer.air?.set(dB(mix(-45, -41, day.night)), mix(1500, 3000, day.night), 0, .8);
+      layer.wind?.set(on * blown * dB(mix(-43, -32, s) + 6 * g), mix(700, 3400, clamp(s * .4 + g * .7)) * mix(1, .7, day.night), -.12 * across);
+      layer.arches?.set(on * blown * dB(mix(-52, -41, s) + 8 * g) * mix(.4, 1.25, lee), mix(900, 2600, g), .1 * across, .3);
+      layer.sand?.set(on * Math.sqrt(blown) * dB(mix(-62, -53, s) + 13 * g) * smooth((s + g) * 3), mix(3400, 6200, g), .3 * across, .2);
+      layer.fall?.set(dB(-42 + 2 * g) * falls.gain, mix(2200, 7500, falls.near), falls.pan, .2);
+      layer.luff?.set(on * dB(-54 + 15 * g) * cloth.gain, mix(900, 3200, cloth.near), cloth.pan, .15);
+      glide(layer.gusts.gain, .2 + .8 * g, .12);
+      // The far wall answers in the open, and more so in the thin cold air of the night. Beside the arcades their own short answer covers it.
+      if (pit.echoes.canyon_ir) glide(pit.echoes.canyon_ir.gain, mix(1, .4, lee) * mix(1, 1.7, day.night), .4);
+      if (pit.echoes.arcade_ir) glide(pit.echoes.arcade_ir.gain, mix(.25, 2.2, lee), .3);
+      mixFires(fires);
+    }
+    burn(dt, fires, 0);
+
+    if (!auto) return;
+    const w = pit.wait, again = (least, mean) => least - Math.log(1 - Math.random()) * mean, stir = 1 + 6 * g * g, from = l => l[Math.floor(Math.random() * l.length)], at = (l, spread = .4) => { const p = from(l).pos; return { x: p.x + rnd(-spread, spread), y: p.y, z: p.z + rnd(-spread, spread) }; };
+    const due = (k, speed, least, mean) => !owned[k] && (w[k] -= dt * speed) <= 0 && ((w[k] = again(least, mean)), true);
+    // Most of what is small happens among the few that are closest: only those can be told apart.
+    const close = (l, n = 3) => { if (Math.random() < .35) return l; const d = q => Math.hypot(q.pos.x - ear.x, q.pos.z - ear.z); return [...l].sort((a, b) => d(a) - d(b)).slice(0, n); };
+    // Cloth is as loud as it moves: that is seen, so no hour takes it away. One that cracks once often cracks again.
+    if (pit.cloth.length && gust > .3) {
+      if (!owned.snap && chance(1.3 * (gust - .25) * (pit.flap > 0 ? 2.2 : 1), dt)) { play('cloth_snap', { pos: at(close(pit.cloth)), level: mix(.3, 1, gust) }); pit.flap = 1.2; }
+      if (!owned.flap && chance(.5 * (gust - .2), dt)) play('cloth_flap', { pos: at(close(pit.cloth)), level: mix(.4, 1, gust), rate: mix(.92, 1.06, gust) });
+    }
+    pit.flap -= dt;
+    if (g > .22 && due('sand', stir, .8, 4)) { const a = rnd(0, Math.PI * 2), d = rnd(1.5, 6); play('sand_gust', { pos: { x: ear.x + Math.cos(a) * d, y: ear.y, z: ear.z + Math.sin(a) * d }, level: mix(.35, 1, g), sweep: .5 * across }); }
+    if (pit.poles.length && due('creak', g > .2 ? stir : .1, 3, 9)) play('pole_creak', { pos: at(close(pit.poles), .2), level: mix(.4, 1, g) });
+    if (pit.wood.length && due('tick', day.tick, .5, 4.2)) { const p = at(close(pit.wood), .5); play('wood_tick', { pos: p, level: rnd(.35, 1) }); if (Math.random() < .25) play('wood_tick', { pos: p, delay: rnd(.18, .7), level: rnd(.25, .7) }); }
+    const wall = r => { const a = rnd(0, Math.PI * 2); return { x: pit.c.x + Math.cos(a) * r, y: pit.c.y + 2, z: pit.c.z + Math.sin(a) * r }; };
+    if (due('pebble', 1 + g + day.night, 18, 34)) play('pebble_fall', { pos: wall(rnd(17, 24)), level: rnd(.5, 1) });                 // the rock cools at night and lets go
+    if (due('rock', .6 + 1.2 * day.night, 60, 90)) play('rock_far', { pos: wall(60), level: rnd(.6, 1) });
+    const birds = pit.birds.filter(b => !b.away);
+    if (birds.length) {
+      if (due('grunt', mix(1, .25, day.night), 12, 24)) play('vulture_grunt', { pos: at(close(birds), .1), level: rnd(.5, 1) });
+      if (due('shake', mix(1, .4, day.night), 6, 12)) play('vulture_shake', { pos: at(close(birds), .1), level: rnd(.5, 1) });
+      // Before it goes up it says so.
+      if (!owned.hiss) for (const b of birds) if (Math.hypot(b.pos.x - ear.x, (b.pos.y - ear.y) * .6, b.pos.z - ear.z) < 5 && chance(.35, dt)) play('vulture_hiss', { pos: b.pos, level: rnd(.6, 1) });
+    }
+  }
+
+  function footing(surface, pos) {
+    if (SANDS[surface]) return surface;
+    const p = pos || ear; if (pit.rubble.some(s => Math.hypot(p.x - s.pos.x, p.z - s.pos.z) < s.r)) return 'rubble';
+    const c = pit.rows[Math.round((p.z - pit.from.z) / pit.step)]?.[Math.round((p.x - pit.from.x) / pit.step)];
+    return c === 's' ? 'sand' : c === '.' ? 'slab' : c === 'p' ? 'paving' : p.x > pit.c.x + 15 || p.z < pit.c.z - 15 ? 'paving' : 'sand';      // beyond the edge: sandy floor under the arches, else the canyon's sand
+  }
+
   // ---- what the game can call --------------------------------------------------------------------------------------
 
   return {
@@ -863,6 +1003,11 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         if (fresh && Math.random() < .5) play(on === 'bone' ? 'bone_scatter' : 'glass_scatter', { pos: p, delay: rnd(.06, .16), level: level * rnd(.2, .4) });
         else if (Math.random() < .2) play('drag_dry', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });
         return play(fresh ? (on === 'bone' ? 'step_bone_snap' : 'step_glass_crack') : TILES[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
+      }
+      if (court) {
+        const p = point(pos), fast = run ?? weight > 1.1, on = footing(surface, p), level = clamp(weight, 0, 1.5), slips = on === 'rubble' && breaks();
+        if (Math.random() < .18) play('drag_court', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });
+        return play(slips ? 'step_rubble_slip' : SANDS[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
       }
       if (surface === 'water') {
         const fast = run ?? weight > 1.1;
@@ -897,20 +1042,33 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         }
         return play(TUMULT[kind], { pos: p, level });
       }
+      if (court) {
+        const on = footing(surface, point(pos)), name = (on === 'sand' ? SINK : SPRAWL)[kind]; if (!name) return null;
+        const p = point(pos), level = clamp(weight, 0, 1.5), late = kind === 'rise' ? .4 : .01;
+        if (kind !== 'drag' && on === 'rubble') play('step_rubble_slip', { pos: p, level: level * (kind === 'fall' ? 1.2 : .8), delay: late, rate: .88 });
+        if (kind !== 'drag' && kind !== 'slide' && on === 'paving') play('step_paving', { pos: p, level: level * .9, delay: late, rate: .85 });
+        return play(name, { pos: p, level });
+      }
       return SPLASH[kind] ? play(SPLASH[kind], { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null;
     },
     detail(kind, pos) {
       if (field) { if (!LOOSE[kind]) return null; owned[kind] = true; return play(LOOSE[kind], { pos: point(pos) }); }
       if (works) { if (!RUIN[kind]) return null; owned[kind] = true; return play(RUIN[kind], { pos: point(pos) }); }
       if (tomb) { if (!TOMB[kind]) return null; owned[kind] = true; return play(TOMB[kind], { pos: point(pos) }); }
+      if (court) { if (!HEAT[kind]) return null; owned[kind] = true; return play(HEAT[kind], { pos: point(pos) }); }
       if (!DETAIL[kind]) return null; owned[kind] = true; return play(DETAIL[kind], { pos: point(pos) });
     },
-    shatter(kind, { pos, weight = 1 } = {}) { const name = (works ? GLASS : tomb ? RELIC : {})[kind]; return name ? play(name, { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null; },
-    drip(pos, how) { if (field || tomb) return null; if (works) { owned[{ glass: 'glass', kiln: 'sizzle' }[how?.onto] || 'drip'] = true; return fallen(point(pos), how); } owned.drip = true; if (inside) return drop(point(pos), how); return play('drip', { pos: point(pos) }); },
+    shatter(kind, { pos, weight = 1 } = {}) { const name = (works ? GLASS : tomb ? RELIC : court ? WARES : {})[kind]; return name ? play(name, { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null; },
+    drip(pos, how) { if (field || tomb || court) return null; if (works) { owned[{ glass: 'glass', kiln: 'sizzle' }[how?.onto] || 'drip'] = true; return fallen(point(pos), how); } owned.drip = true; if (inside) return drop(point(pos), how); return play('drip', { pos: point(pos) }); },
     snowslide(pos) { owned.snowslide = true; return play('snowslide', { pos: point(pos) }); },
     crack(pos) { owned.crack = true; return play('crack', { pos: point(pos) }); },
     crow(pos, { wings = false } = {}) { owned.crow = true; if (field) { play('far_crow', { pos: point(pos) }); if (wings) play('wings', { pos: point(pos) }); return; } crowAt(point(pos), wings); },
     wings(pos) { return play('wings', { pos: point(pos) }); },
+    bird(what, pos) {
+      if (!court) return null;
+      const p = point(pos), b = p && pit.birds.map(b => ({ b, d: Math.hypot(b.pos.x - p.x, b.pos.y - p.y, b.pos.z - p.z) })).sort((m, n) => m.d - n.d)[0]; if (b?.d < 2.5) b.b.away = what === 'up';
+      return what === 'up' ? play('vulture_up', { pos: p }) : what === 'down' ? play('vulture_land', { pos: p }) : null;
+    },
     setVolume(v) { volume = clamp(+v); setMaster(); },
     mute(on = true) { muted = !!on; setMaster(); },
     dispose() {
