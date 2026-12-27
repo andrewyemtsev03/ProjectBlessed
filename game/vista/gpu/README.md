@@ -112,6 +112,25 @@ With the field open, its outer belt, the lanes and the new torch (other programs
 
 **Tuning.** In `js/place-field.js`: `tone` (tint of the earth), `HEARTS` (where it burns hard), `sun.power`, `look`, `disc.size`. In `field.js`, constructor: `fire` (colour of the ring's light), `glow` (moon in the clouds), `pale` (how much paler than itself the moon lights the ground), `thick` (smoke). After a new tint or a moved piece: `node tools/vista/gpu/bake.mjs field`. **Lighter**: Q goes down to Medium and Low, which also shorten the reach of the full and the light wheat (`near` and `C` in `field-wheat.js`).
 
+### The two-headed serpent in the field
+
+`gpu.html?place=field` has her asleep in the ring (`js/place-serpent.js`; `?foe=none` leaves it empty). Her body, moves and mind are `js/serpent*.js` (rules in `tools/vista/serpent/README.md`); this is what the renderer adds. **It takes one line: `world.serpent = serpent`** after `serpent.enter(world)`, then the field dresses her by itself. The rest it hears from her own events. `js/place-serpent.js` is the pattern for a fight: `s.lamps` go first into `place.lights`, `s.blocks` into `world.free`, `s.hides` into `frame.uSee.y`, `s.shove` after `s.update`.
+
+| File | What it does |
+|---|---|
+| `js/serpent-air.js` | **What a fight asks**, plain numbers without a renderer, `serpent.air`: `cold(x,z)`, `burning(x,z)`, `steam(x,z)` 0 to 1, `blast(x,z)` {ice, fire} for a breath that blows through him this moment, `veil(ax,az,bx,bz)` for whether she can see him through the steam, `white`, `black`, `jet`, events `steam_bursts`, `wheat_catches`, `fog_reaches`. `clear()` after `serpent.reset()`. The head of the file explains each; `node tools/vista/serpent/air.mjs` checks it |
+| `foes/serpent-fx.js` | Puts it together: her lane (white at one end, burning at the other, pressed flat only where she lies on the ground), two lamps that go with her breaths, what each event of the waking, the fight and the death sets off, the camera |
+| `foes/serpent-gas.js`, `wgsl/serpent-*.wgsl` | Freezing fog, fire, steam, smoke and dust as one gas in 160 x 40 x 160 cells of 20 cm, a box that goes with the fight. Fog falls and creeps, fire rises, where they meet it steams. What lies on the ground comes from `serpent-air.js`, so what hurts is what one sees. `pop(x,y,z, r, k, kind)`: a burst of steam 0, dust 1, fire 2, fog 3 |
+| `foes/serpent-bits.js` | Sparks, splinters of ice, earth, molten drops, rime, ash: thrown once by the script, flown by the card, 6144 at most |
+| `foes/serpent-coat.js` | Laid over her own surfaces: clear ice on the rims and in the hollows, cracks deep in it; a wet middle; a glow that swells with her breath; what a head is about to breathe runs up its neck as light. Reads `o.mask` {cold, hot, ice, wet} from her paint, and works it out from the place along her if there is none |
+| `wgsl/shock.wgsl` | The cry: two rings running outwards at 27 m a second (`frame.uShock`, `uShockB`: x, z, radius, strength) that press wheat, flames, smoke and gas before them |
+
+**What a fight has to say.** `serpent.tell('struck', null, {x, y, z, k, nx, nz, power})` when a weapon lands on her: ice, sparks or stone fly, by where along her it was (`k` 0 ice to 1 fire, `serpent.near(x,z)` has it; `nx, nz` away from her hide; `power` 0 to 1.5).
+
+**The camera.** He stays in the middle, the wheel is his. `rig.lens(camera, target)` (one call in `js/camera.js`, one in `js/fight-show.js`) moves the eye back along its own line: a little and flatter while she wakes, so that both heads rise against the sky; in the fight only as far as both heads need (up to 1.48 times his distance; both are in view about 85 % of the time, at his own distance it was 58 %), out quickly, in slowly. `VIEW` in `serpent-fx.js`. The trembling of the ground is off with key B or `?shake=0`.
+
+**Looking at it.** `SERPENT.show(name)` in the console plays any of `SERPENT` moves: `wake`, `breath_ice`, `breath_fire`, `breath_both`, `hem`, `loop`, `chase`, `hunt`, `die`, `sleep`.
+
 ## The red canyon court
 
 `gpu.html?place=court` is the Broken Wheels' place by itself, the one under the sun; `&wheels=4` lets small wheels roll round the hero (steered by `js/brokenwheel-pack.js`, nobody is hurt), `&time=17.5` is another hour. The place is described in `js/place-court.js`: stone from `assets/court/`, the dressing of `props/dressing.json`, what blocks the way. What only it has lies in `court*.js`; `main.js` loads that for the court alone. Approved look: `design/approved/place-wheel-red-canyon-court.png`; what stands now: `tools/vista/court/shots/lit_*.jpg`.
