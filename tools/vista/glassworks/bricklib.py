@@ -19,7 +19,7 @@ IDX=np.arange(16).reshape(4,4)             # [t][s]
 _top=np.concatenate([[[IDX[j,i],IDX[j,i+1],IDX[j+1,i+1]],[IDX[j,i],IDX[j+1,i+1],IDX[j+1,i]]] for j in range(3) for i in range(3)])
 _ring=[IDX[0,0],IDX[0,1],IDX[0,2],IDX[0,3],IDX[1,3],IDX[2,3],IDX[3,3],IDX[3,2],IDX[3,1],IDX[3,0],IDX[2,0],IDX[1,0]]
 _skirt=np.array([q for i in range(12) for q in ([_ring[i],16+i,16+(i+1)%12],[_ring[i],16+(i+1)%12,_ring[(i+1)%12]])])
-def bricks(pile,obj,C,N,rng,joint=.014,bevel=.022,drop=.013,rough=.003,tilt=.008,lift=0.,chip=.018,skirt=None,depth=.08,tone=None,long=.44,mat='brick',vary=.16,bed=None,beddrop=.010,bedscale=1.6):
+def bricks(pile,obj,C,N,rng,joint=.014,bevel=.022,drop=.013,rough=.003,tilt=.008,lift=0.,chip=.018,skirt=None,depth=.08,tone=None,long=.44,mat='brick',vary=.16,bed=None,beddrop=.010,bedscale=1.6,lite=False):
     """C (n,4,3): corners u0v0 u1v0 u1v1 u0v1, counter-clockwise seen from outside; N (n,3); skirt: None, or which bricks stand free and need sides; bed: material of the mortar under them"""
     C=np.asarray(C,float);n=len(C)
     if not n:return
@@ -42,6 +42,10 @@ def bricks(pile,obj,C,N,rng,joint=.014,bevel=.022,drop=.013,rough=.003,tilt=.008
     # the photograph on it
     cell=rng.integers(0,96,n);fl=rng.random(n)<.5;fr=np.clip(Lu/long,.2,1);off=rng.random(n)*(1-fr);us=off[:,None]+fr[:,None]*s;vs=t.copy();us=np.where(fl[:,None],1-us,us);vs=np.where(fl[:,None],1-vs,vs);uv=np.stack([(cell%6)[:,None]+.025+.95*np.clip(us,0,1),(cell//6)[:,None]+.05+.90*np.clip(1-vs,0,1)],2)/[6,16]
     tn=tone*np.exp(rng.normal(0,vary,n))[:,None]*(1+rng.normal(0,.03,(n,3)));k=rng.random(n);tn=np.where((k<.05)[:,None],tn*[.52,.55,.62],np.where((k>.95)[:,None],tn*[1.28,1.18,1.08],tn))     # some burnt black in the firing, some pale
+    if lite:                                # 10 triangles instead of 18, for walls nobody stands before
+        q=np.array([0,3,15,12,5,6,10,9]);T=np.array([[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]]);e=~skirt;k=int(e.sum())
+        if k:pile.add(obj,mat,P[e][:,q].reshape(-1,3),(T[None]+np.arange(k)[:,None,None]*8).reshape(-1,3),uv[e][:,q].reshape(-1,2),np.repeat(tn[e],8,0),M[e][:,q].reshape(-1,3))
+        P,N,M,uv,tn,z,skirt=[v[skirt] for v in(P,N,M,uv,tn,z,skirt)]
     m=~skirt
     if m.any():pile.add(obj,mat,P[m].reshape(-1,3),(_top[None]+np.arange(m.sum())[:,None,None]*16).reshape(-1,3),uv[m].reshape(-1,2),np.repeat(tn[m],16,0),M[m].reshape(-1,3))
     if skirt.any():

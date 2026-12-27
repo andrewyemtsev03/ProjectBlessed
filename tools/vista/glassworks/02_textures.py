@@ -48,4 +48,8 @@ def dirt():
     s=2048;a=lin(im('brown_mud_dry','diff.jpg',s));b=lum(lin(im('burned_ground_01','diff.jpg',s)))[...,None];arm=im('brown_mud_dry','arm.jpg',s);save('dirt',np.clip(grade(a,.055,(1.03,1.0,.93),.45,.95)*(.55+.45*b/b.mean()),.006,.5),nrm('brown_mud_dry',s,1,1.2),arm[...,0],np.clip(arm[...,1]*.35+.6,.5,1))
 def stone():
     s=2048;a=lin(im('rock_surface','diff.jpg',s));arm=im('rock_surface','arm.jpg',s);save('stone',grade(a,.15,(1.0,1.0,.97),.35,.9),nrm('rock_surface',s,1,1.1),arm[...,0],np.clip(arm[...,1]*.4+.45,.35,1))
-{'brick':brick,'timber':timber,'iron':iron,'dirt':dirt,'stone':stone}[sys.argv[1]]()
+def sand():
+    s=1024;a=lin(im('brown_mud_dry','diff.jpg',s));arm=im('brown_mud_dry','arm.jpg',s);save('sand',grade(a,.20,(1.16,.98,.68),.45,.8),nrm('brown_mud_dry',s,1,.9),arm[...,0],np.clip(arm[...,1]*.2+.78,.6,1))
+def grime():                                # what lies on old broken glass: a white map with dust and mud on it, rough where the dust is. Multiplies the colour of the glass
+    s=1024;a=lum(lin(im('brown_mud_dry','diff.jpg',s)));b=lum(lin(im('rust_coarse_01','diff.jpg',s)));f=lambda v:(v-np.percentile(v,3))/(np.percentile(v,97)-np.percentile(v,3));d=np.clip(f(b)*.75+f(a)*.5-.32,0,1)**1.2;c=np.array([.95,1,.97])*(1-d[...,None])+np.array([.50,.46,.36])*d[...,None];g=nrm('rock_surface',s,2,.30);save('grime',c.astype(np.float32),g,np.ones_like(d),np.clip(.16+.70*d,0,1),None,512)
+{'sand':sand,'grime':grime,'brick':brick,'timber':timber,'iron':iron,'dirt':dirt,'stone':stone}[sys.argv[1]]()
