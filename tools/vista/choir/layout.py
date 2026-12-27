@@ -74,7 +74,7 @@ def anchors():
         n.append(dict(id=f'pier_{p}',kind='pier',position=q,rotationY=round(f,4),width=PIER_NICHE['w'],height=round(PIER_NICHE['apex']-PIER_NICHE['sill'],2),spring=round(PIER_NICHE['spring']-PIER_NICHE['sill'],2),depth=PIER_NICHE['depth'],fits='figure about 1.95 m tall, base within 0.90 x 0.56',bearing=p))
     s=STAIR;import layout_extra as X
     A=dict(units='metres, Y up, camera looks toward -Z. rotationY in radians, a piece with its front on +Z is turned by rotationY (three.js rotation.y)',
-     water=dict(level=WATER,note='flat, one surface. The stone under it: 0 inside the fight disc, 0 to -0.30 outside it. The outline runs a little inside the wall and under the first steps, so its edge is never seen',outline=X.outline()),
+     water=dict(level=WATER,note='flat, one surface. The stone under it: 0 inside the fight disc, 0 to -0.20 outside it. The outline runs a little inside the wall and under the first steps, so its edge is never seen',outline=X.outline()),
      fight=dict(centre=[0,0,0],radius=R,floor=0,home=[0,0,-8.8],home_rotationY=0,pillar_ring=dict(radius=5.3,covers=18,first_bearing=0,step=20,note='18 cover slabs lie on this ring, one every 20 degrees, first one at the far side. A pillar (r 0.82) comes up in the middle of a slab when a0 in ARENA.pillars is a multiple of 20 degrees; slabs are 1.84 x 1.85 m')),
      hero_entry=dict(position=P(s['az'],STAIR_R1+1.5,round(STAIR_TOP,3)),rotationY=face(s['az']),foot_of_stair=P(s['az'],s['r0']-.6,-.03),into_fight=P(s['az'],R-1.2,0),note='comes down the stair with the camera behind him, the Lady straight ahead across the water'),
      stair=dict(bearing=s['az'],width=s['w'],bottom=P(s['az'],s['r0'],s['y0']),top=P(s['az'],STAIR_R1,round(STAIR_TOP,3)),steps=s['n'],rise=s['rise'],tread=s['tread']),
@@ -86,10 +86,11 @@ def anchors():
      braziers=X.BRAZIERS,
      drips=[dict(position=P(a,r,y),falls_to=P(a,r,WATER),kind='vault') for a,r,y in DRIPS]+[dict(position=[x,14.,z],falls_to=[x,WATER,z],kind='open_crown',note='starts above the picture') for x,z in OPEN])
     return A
-if __name__=='__main__':
-    os.makedirs(OUT,exist_ok=True);sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));A=anchors()
-    def dump(o,ind=0):          # one line per entry of a list
+def write(A):                    # one line per entry of a list
+    def dump(o,ind=0):
         if isinstance(o,dict) and ind<2:return '{\n'+',\n'.join('  '*(ind+1)+json.dumps(k)+': '+dump(v,ind+1) for k,v in o.items())+'\n'+'  '*ind+'}'
         if isinstance(o,list) and o and isinstance(o[0],dict):return '[\n'+',\n'.join('  '*(ind+1)+json.dumps(v) for v in o)+'\n'+'  '*ind+']'
         return json.dumps(o)
-    open(OUT+'/anchors.json','w',newline='\n').write(dump(A)+'\n');print(len(A['niches']),'niches',len(A['candle_ledges']),'ledges')
+    open(OUT+'/anchors.json','w',newline='\n').write(dump(A)+'\n')
+if __name__=='__main__':
+    os.makedirs(OUT,exist_ok=True);sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));A=anchors();write(A);print(len(A['niches']),'niches',len(A['candle_ledges']),'ledges')
