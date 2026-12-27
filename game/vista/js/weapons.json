@@ -9,6 +9,8 @@
   "step": "the longest step into a strike: at somebody, running, standing",
   "damage": "from, to", "weight": "1 is a stroke of the longsword: how it pushes, how much it counts towards a stagger, how hard the camera takes it", "stop": "seconds the blow holds time still",
   "glint": "how bright the way of the blade in the air is at least, however dark it is there. 0 or left out: only as the lamps have it",
+  "shine": "the light a blade at rest in his hand catches where it is dark. 0 or left out: none",
+  "ground": "(above) the lamp of a torch that lies: how far over the flame's foot, how wide the flame is, metres, and how strong (up, 1 as in his hand). The wider, the less it burns out the snow beside it; farther off nothing changes",
   "burn": "each: harm a second, for: seconds. Struck again it starts anew, it does not add up",
   "element": "bless, chaos, fate or null; a move can have its own. Nothing here acts on it, it travels with every blow (TwoHands.change)",
   "moves": "clip, dir 1 from his right or -1 from his left, and of the seconds: step wind hit cut dodge move flow again end far. flow: from then on the OTHER hand may strike, again: the same hand, far: how long its next move is remembered (0: it begins anew)"
@@ -17,6 +19,7 @@
  "crit": {"plain": 0.12, "open": 0.34, "by": 1.8},
  "pick": {"reach": 1.7, "up": 1.2},
  "grace": 0.15,
+ "ground": {"at": [0, 0.2, 0], "radius": 0.28, "up": 0.85},
  "weapons": {
   "longsword": {
    "name": "Longsword", "hands": "one", "grip": "longsword_two", "thick": 0.17, "reach": 2.15, "stand": 0.95, "step": [1.7, 1.05, 0.6], "damage": [31, 42], "weight": 1, "stop": 0.095, "element": null, "sound": "sword",
@@ -31,7 +34,7 @@
     "r": [{"clip": "torch_r_1", "dir": 1}, {"clip": "torch_r_2", "dir": -1}, {"clip": "torch_r_3", "dir": 1, "damage": [24, 32], "weight": 1.2}]}
   },
   "dagger": {
-   "name": "Dagger", "hands": "one", "thick": 0.20, "stand": 0.56, "step": [2.0, 1.05, 0.5], "damage": [14, 19], "weight": 0.5, "stop": 0.045, "glint": 0.12, "element": null, "sound": "dagger",
+   "name": "Dagger", "hands": "one", "thick": 0.20, "stand": 0.56, "step": [2.0, 1.05, 0.5], "damage": [14, 19], "weight": 0.5, "stop": 0.045, "glint": 0.12, "shine": 0.14, "element": null, "sound": "dagger",
    "moves": {
     "l": [{"clip": "dagger_l_1", "dir": -1}, {"clip": "dagger_l_2", "dir": 1}, {"clip": "dagger_l_3", "dir": -1, "damage": [19, 26], "weight": 0.8}],
     "r": [{"clip": "dagger_r_1", "dir": 1}, {"clip": "dagger_r_2", "dir": -1}, {"clip": "dagger_r_3", "dir": 1, "damage": [19, 26], "weight": 0.8}]

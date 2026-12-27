@@ -2,7 +2,7 @@
 
 `cd game && npx --yes http-server . -p 8123 -c-1`, then http://127.0.0.1:8123/vista/gpu-weapons.html (needs WebGPU). `?enemy=wheel` or `crow`, `?dark=`, `?tier=` as in `gpu-fight.html`.
 
-Left click: the left hand's next strike. Right click: the right hand's. Q takes up with the left hand, E with the right, every weapon with either; if the hand is full, the two change places when the key is let go. Held down, Q or E lays down what that hand holds. F takes the longsword in both hands when the left is empty, and back. WASD, space, the wheel, N, M, C, H, R as in the fight; T changes the quality, because Q is taken. J is still the sword (the right hand), K the left. Two straw figures stand before the bridge and never fall; whoever was chosen sleeps beyond it.
+Left click: the left hand's next strike. Right click: the right hand's. Q takes up with the left hand, E with the right, every weapon with either; if the hand is full, the two change places when the key is let go. Held down, Q or E lays down what that hand holds. F takes the longsword in both hands when the left is empty, and back. WASD, space, the wheel, C, H, M, R, N and shift N (the hour), T (stops time) are those of `gpu-fight.html`; the quality is on X, because Q is taken, and F does not hide the pictures a second. J is still the sword (the right hand), K the left. Two straw figures stand before the bridge and never fall; whoever was chosen sleeps beyond it.
 
 | File in `game/vista/` | |
 |---|---|
@@ -40,13 +40,13 @@ Taking up: he runs to the thing if it is more than a step away, plays `pickup_l`
 
 Clips, their times and `reach` come from `hero.json` (`rules.mjs` checks the clips against its `weapons`); what stands in `weapons.json` wins. To keep a weapon out of a hand, take that hand's line out of its `moves`.
 
-For the renderer there are only numbers and calls it had already. A torch on the ground: `world.torch.take(A.lying)`, `{torch: Object3D where the flame is, torchModel, torchHeld: true}`, and `lamp.at`, .2 m higher so that it does not burn out the snow; taken up again it is `take(hero)`. There is one torch lamp, so one torch burns at a time. The dagger's `glint`: the way of the blade is handed to `fx.edge` stronger where `fx.fires()` says it is dark.
+For the renderer there are only numbers and calls it had already. A torch on the ground: `world.torch.take(A.lying)`, `{torch: Object3D where the flame is, torchModel, torchHeld: true}`, and `lamp.at` and `lamp.radius` from `ground` in `weapons.json` (a higher and wider flame burns out no snow, farther off it is as bright as before); taken up again it is `take(hero)`. There is one torch lamp, so one torch burns at a time. The dagger's `glint`: the way of the blade is handed to `fx.edge` stronger where `fx.fires()` says it is dark. Its `shine`: at rest in his hand the blade's own `uEmit` is set once a frame, from the same lamps and how its flat side is turned to the eye; 0 on the ground and in the light.
 
 A weapon for both hands: `"hands":"two"`, `moves.l` for the left button and `moves.r` for the right. `longsword_two` is a **stand-in** that proves it.
 
 ## Tests
 
-`node tools/vista/weapons/rules.mjs` (no browser, a second): clicks, memory, hands, the blade at 24, 60 and 144 pictures a second, and the table below. `test.mjs [--part rules] [--shots dir]`: real mouse and keys in a hidden browser. `fights.mjs [page] [enemy ...]`: the weapons in the real fights, every stroke against the old rule. One browser at a time.
+`node tools/vista/weapons/rules.mjs` (no browser, a second): clicks, memory, hands, the blade at 24, 60 and 144 pictures a second, and the table below. `test.mjs [--part rules|rhythm] [--shots dir]`: real mouse and keys in a hidden browser, also that every key of the page does one thing only; the two parts take a minute each. `fights.mjs [page] [enemy ...]`: the weapons in the real fights, every stroke against the old rule. One browser at a time.
 
 What a perfect player gets out of each pairing, one enemy, no critical strokes, the stop of each blow included:
 

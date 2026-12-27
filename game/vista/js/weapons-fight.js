@@ -34,7 +34,7 @@ export class Armed{
   const add=this.add=fx.edge.add.bind(fx.edge);fx.edge.add=(b,t,k,T)=>{const n=H.now;if(!n||this.native(n))add(b,t,k,T)};
   // light: a torch burns in his hand or where he laid it. Without any there is only the lantern on his belt
   const L=fx.setLamps.bind(fx);fx.setLamps=()=>{L();const w=F.world,T=w.torch,at=this.torch();if(at==='none')this.dark=this.dark<.01?0:this.dark*Math.exp(-(fx.dt||.016)*10);else this.dark=1;if(T&&at!=='none'){const s=at==='held'?F.hero:this.lying;if(T.s!==s||s.torchModel!==this.burns){this.burns=s.torchModel;T.take(s)}}
-   /* his roll and his fall blow on the one in his hand, not on the one that lies there */if(at==='ground')fx.lit=1;for(const l of w.lamps)if(l.kind==='torch'){/* so near the snow its light would burn a hole into the picture: it comes from the upper half of the flame, and a little weaker */l.at=at==='ground'?[0,.2,0]:this.at0??=l.at||[0,0,0];l.up=at==='ground'?.85*(1-.78*fx.gut):l.up*this.dark}}}
+   /* his roll and his fall blow on the one in his hand, not on the one that lies there */if(at==='ground')fx.lit=1;for(const l of w.lamps)if(l.kind==='torch'){/* so near the snow its light would burn a hole into the picture: it comes from the upper half of the flame, and from a wide one, which takes from it only close by */this.own??={at:l.at||[0,0,0],radius:l.radius};{const {at:a,radius}=at==='ground'?this.kit.ground:this.own;l.at=a;l.radius=radius}l.up=at==='ground'?this.kit.ground.up*(1-.78*fx.gut):l.up*this.dark}}}
  // 'held', 'ground' or 'none'
  torch(){for(const h of HANDS)if(this.hands.arms(h)?.light)return'held';const t=this.hands.things.find(t=>t.at&&this.kit.weapons[t.id].light),o=t&&this.items.get(t.uid);if(!o)return'none';this.lying.torchModel=o;return'ground'}
  native(n){return n.hand==='r'&&n.weapon==='longsword'||n.two}
@@ -51,7 +51,10 @@ export class Armed{
  /* ---- the blade meets something (fight.js: strike) ---- */
  way(h){const S=this.F.hero.sockets,at=n=>V().setFromMatrixPosition(S[n+h].matrixWorld).toArray();return{base:at('base_'),tip:at('tip_')}}
  // how much brighter than the lamps make it the way of this blade has to be drawn to reach its glint: from the lamps as plain data
- glint(n,p){if(!n.glint)return 1;let c=.014;for(const l of this.F.fx.fires()){const d2=(l.x-p[0])**2+(l.y-p[1])**2+(l.z-p[2])**2;if(d2<l.range*l.range)c+=l.light*.11/(d2+.10)*(1-d2/l.range**2)}return cl(n.glint/c,1,9)}
+ glint(n,p){if(!n.glint)return 1;return cl(n.glint/this.light(p),1,9)}
+ light(p){let c=.014;for(const l of this.F.fx.fires()){const d2=(l.x-p[0])**2+(l.y-p[1])**2+(l.z-p[2])**2;if(d2<l.range*l.range)c+=l.light*.11/(d2+.10)*(1-d2/l.range**2)}return c}
+ // a small blade at rest: a faint catch of light, so that it is found in his hand in the dark. Brightest when its flat side turns to the eye, nothing where the lamps show it anyway. One number into its own surface (uEmit)
+ shine(){const cam=this.F.rig.cam.position;for(const [uid,o] of this.items){const t=this.hands.things.find(t=>t.uid===uid),s=this.kit.weapons[t.id].shine;if(!s)continue;const m=o.userData.steel??=(()=>{/* the blade is the part that reaches farthest from the grip */let l=null,far=-9;o.traverse(q=>{if(!q.isMesh)return;q.geometry.boundingBox||q.geometry.computeBoundingBox();const y=q.geometry.boundingBox.max.y;if(y>far){far=y;l=q}});return l?.material.uniforms?.uEmit?[l.material]:[]})();let k=0;if(t.hand){const p=V(0,.2,0).applyMatrix4(o.matrixWorld),n=V(1,0,0).transformDirection(o.matrixWorld),e=V().subVectors(cam,p).normalize();e.y+=.6;e.normalize();k=s*(1-ss(.25,.9,this.light(p.toArray())))*(.4+.6*Math.abs(n.dot(e))**4)}for(const q of m)q.uniforms.uEmit.value.set(k*.80,k*.92,k)}}
  targets(){const F=this.F,T=[...this.marks];if(F.him.solid())T.push({id:'foe',x:F.f.x,y:F.f.y,z:F.f.z,r:F.him.reach(),h:Math.max(1.2,(F.foe.height||2)*.9),open:F.him.open()});return T}
  blade(dt){const F=this.F,H=this.hands,n=H.now;if(!n||F.state!=='slash')return;const h=n.two?'r':n.hand,own=this.native(n),W=F.hero.sweep,path=W.map(q=>{const s=own?q:q[h];return{base:s.base.toArray(),tip:s.tip.toArray()}});if(!path.length)return;const T=this.targets(),w=path[path.length-1];
   /* steel in the air */if(!own&&n.sound!=='torch'){const q=ss(n.wind-.03,n.wind+.03,F.st)*(1-ss(n.cut,n.cut+.07,F.st)),t=W[W.length-1].t;if(q>0){const k=q*this.glint(n,w.tip);path.forEach((a,i)=>this.add(a.base,a.tip,k,F.clock-Math.max(0,t-W[i].t)/n.rate))}}
@@ -63,7 +66,7 @@ export class Armed{
   if(b.burn)this.fire.light(b.target,b.burn);const x=Math.sin(F.face),z=Math.cos(F.face),D=s.dir;fx.jolt((z*D*.8+x*.6),(-x*D*.8+z*.6),13*(.4+.6*k));F.note('strike',{dmg:b.dmg,crit:b.crit,open:b.open,hand:s.hand,weapon:s.weapon,target:b.target,at:+F.st.toFixed(3),hp:b.target==='foe'?Math.max(0,f.hp):undefined});this.tell('hit',b)}
 
  // once a frame, after everything
- after(raw){const F=this.F,H=this.hands,A=this.ask;if(A){if((A.t-=raw)<0||F.fallen)this.ask=null;else if(this.free){this.ask=null;A.fn()}}if(!H.now||F.state!=='slash')this.old=null;
+ after(raw){const F=this.F,H=this.hands,A=this.ask;this.shine();if(A){if((A.t-=raw)<0||F.fallen)this.ask=null;else if(this.free){this.ask=null;A.fn()}}if(!H.now||F.state!=='slash')this.old=null;
   // he stands with both hands on it as long as nobody asks anything else of him
   const g=H.two&&this.kit.weapons[H.two].guard,h=F.hero,still=F.state==='free'&&!this.pick&&!F.want?.[0]&&!F.want?.[1];if(g&&still&&!h.playing&&h.clips.includes(g)){h.play(g,{loop:true,fade:.22});this.guard=true}else if(this.guard&&(!g||!still)){if(h.playing?.name===this.guardName(g))F.quiet(.16);this.guard=false}
   for(const q of this.fire.step(raw)){const m=q.target==='foe'?F.f:this.marks.find(m=>m.id===q.target);if(!m)continue;if(q.target==='foe'){if(!F.him.solid()){this.fire.clear('foe');continue}/* fire hurts, but the last stroke is steel's */m.hp=Math.max(1,m.hp-q.dmg)}else m.burn?.(q.dmg);this.tell('burn',q)}

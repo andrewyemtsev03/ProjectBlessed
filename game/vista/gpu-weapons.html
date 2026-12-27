@@ -26,11 +26,11 @@ html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#cdbf9f;
 .num{position:absolute;left:0;top:0;font:500 24px Grenze,Georgia,serif;color:#dccfae;text-shadow:0 1px 2px #000,0 0 8px #000}.num.crit{font-size:34px;color:#f0b35a}.num.fire{font-size:19px;color:#d8703a}
 .wood{position:absolute;left:0;top:0;width:96px;height:4px;margin-left:-48px;background:#0b0a09e0;box-shadow:0 0 0 1px #000,0 0 0 2px #4a413680;opacity:0;transition:opacity .5s}.wood i{position:absolute;inset:0;transform-origin:left;background:linear-gradient(#a8743a,#5d3a14)}
 #how{position:fixed;z-index:4;left:46px;bottom:78px;font:16px/1.75 Grenze,Georgia,serif;color:#a89c82;text-shadow:0 1px 2px #000,0 0 12px #000;pointer-events:none;transition:opacity 1.2s}#how b{color:#d8ccb0;font-weight:500}#pace{position:fixed;z-index:4;right:22px;bottom:104px;text-align:right;font:16px/1.4 Grenze,Georgia,serif;color:#a89c82;text-shadow:0 1px 2px #000,0 0 12px #000;pointer-events:none;opacity:0;transition:opacity .6s}#pace b{font-weight:500;color:#e6d8b6;font-size:20px}
-#panel #dark{position:static;opacity:1;background:none}#fight #say{top:66%}#panel{max-width:300px}#hands .slot{width:168px}#fight #keys{display:none}.bare #hands,.bare #tags,.bare #how,.bare #pace{display:none}
+#fight #say{top:66%}#panel{max-width:300px}#hands .slot{width:168px}#fight #keys{display:none}.bare #hands,.bare #tags,.bare #how,.bare #pace{display:none}
 </style></head><body>
 <canvas id="view" tabindex="0"></canvas>
-<div id="panel"><div>WebGPU. <b id="cam"></b> camera, <b id="tier"></b> quality<span class="f">, <b id="fps">0</b> fps</span>. Darkness <b id="dark"></b>. <b id="snd"></b></div>
-<div class="k"><b>T</b> quality <b>N</b> darkness <b>wheel</b> distance <b>M</b> sound <b>C</b> inspect <b>H</b> hide</div></div>
+<div id="panel"><div>WebGPU. <b id="cam"></b> camera, <b id="tier"></b> quality<span class="f">, <b id="fps">0</b> fps</span>. <b id="clock"></b>. <b id="snd"></b></div>
+<div class="k"><b>X</b> quality <b>N</b> hour <b>T</b> stop time <b>wheel</b> distance <b>M</b> sound <b>C</b> inspect <b>H</b> hide</div></div>
 <pre id="prof" hidden></pre>
 <nav id="foes"></nav>
 <div id="tags"></div>
