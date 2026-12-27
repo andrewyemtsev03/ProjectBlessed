@@ -9,7 +9,10 @@
 | `grabbed.mjs` | seized, held, thrown, knocked_flying, land_hard, rise, pulled, crushed: set by hand, moment by moment |
 | `strikes.mjs` | weapons in two hands: dagger and torch strikes, picking up, the left hand's way of carrying, and his own sword strikes in a mirror |
 | `weapons.mjs` | `assets/weapons/dagger.glb` and `longsword.glb`; run after `build.mjs` |
-| `hands.mjs` | checks that every old move is joint for joint what it was in a given commit, `hold()`, the sockets, and the rhythm from hand to hand (25 s) |
+| `twohand.mjs` | the Thorn-iron blade in both hands: how he carries it through every other clip (`two_*`), its six strikes, `pickup_two` |
+| `thorn.mjs`, `thornshots.mjs` | `assets/weapons/thornblade.glb`, built after the approved picture (17 s); stills of it beside that picture, by a fire and in the dark |
+| `both.mjs` | checks the blade: `hold()`, the left fist on the hilt and the point over the ground in every gait and move, the strikes, the bury, picking up |
+| `hands.mjs` | checks that every old move is joint for joint what it was in a given commit, `hold()`, the sockets, and the rhythm from hand to hand (25 s). `--from commit`, `--but clip,clip` for what was meant to change |
 | `pairs.mjs` | films strikes, left right left right, and picking up in the Vista from the game's camera |
 | `taken.mjs` | films him with the real Bottled Hand, Last Door and Broken Wheel in the Vista |
 | `cloth.mjs` | checks the cloth: every move, lull and gust, 15 to 144 frames a second; depth in the body, stretch, cost |
@@ -65,6 +68,25 @@ hero.play('thrown', {speed: 1.2, then: ['land_hard', {speed: 1.1}]});   // then:
 | `pickup_r` | 0.48 | takes 0.2 | 0.34 | 0.34 | - | - |
 
 `dagger_l_*`, `torch_r_*`, `pickup_l`, `attack_l`, `attack_back_l`, `thrust_l_*` are the mirrors, with the same seconds. `data.weapons` lists whose is which. Everything to call is written at the bottom of `js/hero.js`.
+
+## The Thorn-iron blade, for both hands
+
+| Clip | Seconds | Hits | Other button from | Same button from | Lunge, m | Reach, m |
+|---|---|---|---|---|---|---|
+| `thorn_1` | 1.1 | 0.345 | 0.52 | 0.68 | 0.85 | 1.82 |
+| `thorn_2` | 1.08 | 0.32 | 0.5 | 0.66 | 0.75 | 1.84 |
+| `thorn_3` | 1.34 | 0.43 | 0.66 | 0.86 | 1.1 | 1.89 |
+| `thorn_rip` | 1.32 | 0.44 | 0.68 | 0.86 | 0.8 | 1.84 |
+| `thorn_bury` | 1.62 | 0.475 | 1 | 1.1 | 0.9 | 2.02 |
+| `thorn_lunge` | 1.3 | 0.42 | 0.7 | 0.88 | 1.55 | 2.15 |
+
+Left button `thorn_1..3`, right button `thorn_rip`, `thorn_bury` (events `buries` 0.545, `frees` 0.95), `thorn_lunge`. `pickup_two`: 1.06 s, takes 0.34, free 0.8; its `at` is where the GRIP lies.
+
+- `two_*` are arms only and play over the clip of the same name while he holds the blade. Hero.js keeps the point over the ground and the left fist on the hilt.
+- Key `A` in a move sets the blade itself in the world: azimuth, height, roll. Its flat is what shows the branches; keep it towards the camera.
+- Glow: `item.glow` is the rules' (1 as it is), `item.swell` the clip's (record `flare`), `ITEMS.thornblade.glow` the look.
+
+## All strikes
 
 - A strike is a list of moments in `strikes.mjs`; the numbers are explained in `grabbed.mjs`. R, L, Rd, Ld are meant in the frame of the chest: the further he bends, the more they point down.
 - Strikes carry no way over the ground. Lunge is what the game moves him between `from` and `to`.
