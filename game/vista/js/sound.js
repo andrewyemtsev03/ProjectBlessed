@@ -36,6 +36,13 @@
 //     drips            [{pos, onto: 'water' | 'stone', height}]    where drops land and how far they fell; default anywhere
 //   In the choir state.wind is the storm outside, state.fires still are fires (a torch, a bowl) and state.candles (0..1, default 1) says
 //   how many of the candles burn. footstep() also takes surface 'water', walking or running (run: true, or a weight over 1.1).
+//   room, for 'field' (the burning wheat field), all optional:
+//     center           the middle of the trampled circle. Default [0,0,0]
+//     ring             [inner, outer] radius of the creeping fire. Default [12, 13.5]
+//     post, cart, farm the scarecrow's post, the cart's free wheel, the farmhouse with the loose shutter. Default [0,0,-1], [8,0,1], [32,0,-78]
+//   In the field state.wind bends the wheat, stirs the fire and moves everything that is loose. The ring needs no state.fires: a fire listed there
+//   that stands in the ring is taken as light only, others (his torch) sound as ever. state.ring (0..1, default 1) says how strongly the ring burns.
+//   footstep() takes 'earth' | 'stubble' | 'straw' | 'ash'; anything else becomes the ground that lies there: ash by the fire, else earth or stubble.
 //
 // Methods:
 //   start()            call inside a click or key handler. Returns a promise that resolves when everything is loaded. Safe to repeat.
@@ -44,8 +51,10 @@
 //   drip(pos)  snowslide(pos)  crack(pos)  crow(pos, {wings:false})  wings(pos)
 //   drip(pos, {onto, height})      in the choir
 //   splash(kind, {pos, weight})    the hero in water: 'roll' 'slide' 'fall' 'rise' 'drag'
+//                                  in the field the same five on dry ground; there also {surface}, as for footstep()
 //   detail(kind, pos)              'gutter' 'wax' 'drown' (a flame goes under) 'clump' (snow into water) 'grit' 'settle'; as with drip(), the first
 //                                  call takes that kind over from the module. 'drown' only ever happens when the game says so
+//                                  in the field: 'creak' 'rope' (post) 'wheel' (cart) 'skitter' (loose straw) 'shutter' 'crow' 'flare' 'spit' (the fire ring)
 //   setVolume(v)  mute(bool)  dispose()
 //   debug()            levels in dB per bus, live values, how often each group has played. For the test page.
 //   ready, context     whether all sounds are loaded; the AudioContext
@@ -101,15 +110,39 @@ const KIND = {
   fall_water:    { bus: 'feet',   lufs: -21, ref: 5,   far: 50, rate: .05, vary: 1,   wet: .6 },
   rise_water:    { bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .45 },
   drag_water:    { bus: 'feet',   lufs: -37, ref: 3,   far: 25, rate: .08, vary: 2,   wet: .4 },
+  // the burning field
+  field_gust:    { bus: 'wind',   lufs: -24, rate: .07, vary: 1.5 },
+  wheat_wave:    { bus: 'wind',   lufs: -28, rate: .08, vary: 1.5 },
+  stubble_spit:  { bus: 'fire',   lufs: -39, ref: 2.5, far: 40, rate: .15, vary: 4,   gap: .03 },
+  stubble_flare: { bus: 'fire',   lufs: -27, ref: 3,   far: 60, rate: .1,  vary: 2,   wet: .05, gap: .5 },
+  post_creak:    { bus: 'detail', lufs: -32, ref: 3,   far: 40, rate: .1,  vary: 2.5, wet: .04, gap: 1.6 },
+  rope_tap:      { bus: 'detail', lufs: -36, ref: 3,   far: 35, rate: .12, vary: 4,   wet: .04, gap: .14 },
+  wheel_turn:    { bus: 'detail', lufs: -33, ref: 3,   far: 45, rate: .07, vary: 2,   wet: .04, gap: 5 },
+  straw_skitter: { bus: 'detail', lufs: -38, ref: 3,   far: 25, rate: .1,  vary: 3,   gap: .5 },
+  shutter_bang:  { bus: 'detail', lufs: -34, ref: 40,  far: 400,rate: .08, vary: 2.5, wet: .3,  gap: 1.5 },
+  far_crow:      { bus: 'detail', lufs: -38, ref: 30,  far: 300,rate: .06, vary: 2.5, wet: .3,  gap: 2 },
+  step_earth:    { bus: 'feet',   lufs: -28, ref: 4,   far: 30, rate: .06, vary: 1.5 },
+  step_stubble:  { bus: 'feet',   lufs: -28, ref: 4,   far: 30, rate: .06, vary: 1.5 },
+  step_straw:    { bus: 'feet',   lufs: -29, ref: 4,   far: 30, rate: .06, vary: 1.5 },
+  step_ash:      { bus: 'feet',   lufs: -30, ref: 4,   far: 30, rate: .06, vary: 1.5 },
+  roll_earth:    { bus: 'feet',   lufs: -25, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .05 },
+  slide_earth:   { bus: 'feet',   lufs: -26, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .05 },
+  fall_earth:    { bus: 'feet',   lufs: -21, ref: 5,   far: 50, rate: .05, vary: 1,   wet: .1 },
+  rise_earth:    { bus: 'feet',   lufs: -30, ref: 4,   far: 40, rate: .05, vary: 1 },
+  drag_straw:    { bus: 'feet',   lufs: -39, ref: 3,   far: 25, rate: .08, vary: 2 },
 };
 const SURFACE = { snow: 'step_snow', deepsnow: 'step_deepsnow', wetstone: 'step_wetstone', stone: 'step_stone', water: 'step_water' };
 const SPLASH = { roll: 'roll_water', slide: 'slide_water', fall: 'fall_water', rise: 'rise_water', drag: 'drag_water' };
 const DETAIL = { gutter: 'candle_gutter', wax: 'wax_tick', drown: 'candle_drown', clump: 'snow_clump', grit: 'stone_grit', settle: 'stone_settle' };
+const SOIL = { earth: 'step_earth', stubble: 'step_stubble', straw: 'step_straw', ash: 'step_ash' };
+const TUMBLE = { roll: 'roll_earth', slide: 'slide_earth', fall: 'fall_earth', rise: 'rise_earth', drag: 'drag_straw' };
+const LOOSE = { creak: 'post_creak', rope: 'rope_tap', wheel: 'wheel_turn', skitter: 'straw_skitter', shutter: 'shutter_bang', crow: 'far_crow', flare: 'stubble_flare', spit: 'stubble_spit' };
 // Places that are not the shrine: which folder, which of the shrine's sounds they also use, and how much of those goes into their reverb.
 const PLACES = {
   choir: { dir: 'choir/', keep: ['fire', 'fire_roar', 'fire_pop', 'step_stone', 'step_wetstone'], wet: { step_stone: .45, step_wetstone: .45, fire_pop: .45 }, fire: .25 },
+  field: { dir: 'field/', keep: ['fire', 'fire_roar', 'fire_pop', 'wings'], wet: { fire_pop: 0, wings: .1 }, open: true },   // open: no walls, so the echo of a far sound is as faint as the sound
 };
-const MAX_VOICES = 30, FIRE_SLOTS = 4;
+const MAX_VOICES = 30, FIRE_SLOTS = 4, SECTORS = 8;
 const LIFT = 4.5; // dB on everything: the one number to turn if the whole scene should be louder or quieter
 
 export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, alcove, place: where = 'shrine', room } = {}) {
@@ -120,7 +153,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
 
   const inside = PLACES[where] || null;    // null: the shrine
   if (!inside && where !== 'shrine') console.warn('[sound] no such place:', where);
-  const pit = inside && chamber(room || {});
+  const field = where === 'field';
+  const pit = inside && (field ? ground : chamber)(room || {});
 
   let ctx = null, starting = null, ready = false, dead = false, muted = false;
   let master, limiter, busses, echo, taps;
@@ -233,7 +267,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     let send = null;
     const wet = inside ? inside.wet[name] ?? k.wet : k.wet;
     // Between walls the echo of a far sound is as loud as that of a near one, so there the send makes up for most of the distance.
-    if (wet) { send = gainNode(inside ? wet * Math.min(8, Math.pow(at.gain, -.65)) : wet); g.connect(send); send.connect(echo); }
+    if (wet) { send = gainNode(inside && !inside.open ? wet * Math.min(8, Math.pow(at.gain, -.65)) : wet); g.connect(send); send.connect(echo); }
     voices.add(src);
     src.onended = () => { voices.delete(src); for (const x of [src, lp, g, p, send]) x?.disconnect(); };
     src.start(now + delay);
@@ -257,6 +291,13 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   }
 
   function begin() {
+    if (field) {
+      for (const [k, name, bus] of [['wind', 'field_wind', 'wind'], ['rush', 'wheat_rush', 'wind'], ['rattle', 'wheat_rattle', 'wind']]) layer[k] = loop(name, bus);
+      // The line of fire is SECTORS arcs. Each sounds from its nearest point, so walking along the ring it stays beside him and slides past.
+      for (let i = 0; i < SECTORS; i++) pit.arcs.push({ from: i / SECTORS * Math.PI * 2, heat: rnd(.4, 1), aim: 1, until: 0, crackle: loop('stubble_fire', 'fire', rnd(.94, 1.06)), roar: i % 2 ? null : loop('stubble_roar', 'fire', rnd(.92, 1.06)) });
+      layer.gusts = gainNode(0, busses.wind);
+      ready = true; setMaster(1.2); return;
+    }
     if (inside) {
       for (const [k, name, bus, wet] of [['air', 'room_air', 'wind', 0], ['storm', 'room_storm', 'wind', .45], ['lap', 'water_lap', 'detail', .5], ['trickle', 'water_trickle', 'detail', .75], ['flames', 'candle_bed', 'fire', .4], ['sift', 'snow_sift', 'detail', .45]]) layer[k] = loop(name, bus, 1, wet);
       ready = true; setMaster(1.2); return;
@@ -337,7 +378,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     live.crevasse = 1 - smooth((Math.hypot(bridgeAt.x - ear.x, bridgeAt.z - ear.z) - bridgeR) / 14);
 
     sinceGust += dt;
-    if (inside) return choir(dt, state, gust, across, fires);
+    if (inside) return (field ? meadow : choir)(dt, state, gust, across, fires);
     if (gust < .18) armed = true;
     if (gust > .28 && (armed || (gust > .5 && sinceGust > 4.5))) {
       armed = false; sinceGust = 0;
@@ -474,12 +515,89 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     return play(onto === 'stone' ? 'drip_stone' : 'drip_water', { pos, level: mix(.5, 1.15, h), rate: mix(1.18, .86, h) });
   }
 
+  // ---- the burning field --------------------------------------------------------------------------------------------
+
+  function ground(o) {
+    const c = point(o.center) || { x: 0, y: 0, z: 0 }, at = (x, y, z) => ({ x: c.x + x, y: c.y + y, z: c.z + z }), ring = [+o.ring?.[0] || 12, +o.ring?.[1] || 13.5];
+    return { c, ring, r: (ring[0] + ring[1]) / 2, arcs: [], post: point(o.post) || at(0, 0, -1), cart: point(o.cart) || at(8, 0, 1), farm: point(o.farm) || at(32, 0, -78), wait: { spit: .2, creak: 3, rope: 2, wheel: rnd(6, 14), skitter: 2, shutter: rnd(8, 20), crow: rnd(12, 40) } };
+  }
+
+  const onRing = a => ({ x: pit.c.x + Math.cos(a) * pit.r, y: pit.c.y, z: pit.c.z + Math.sin(a) * pit.r });
+  const inRing = p => { const d = Math.hypot(p.x - pit.c.x, p.z - pit.c.z); return d > pit.ring[0] - 1.2 && d < pit.ring[1] + 1.2 && Math.abs(p.y - pit.c.y) < .9; };
+
+  function flare(i, level) {
+    const arc = pit.arcs[i]; arc.until = 1.6; const a = arc.from + rnd(0, Math.PI * 2 / SECTORS);
+    return play('stubble_flare', { pos: onRing(a), level });
+  }
+
+  function meadow(dt, state, gust, across, fires) {
+    const s = live.strength, g = live.gust, burnt = clamp(state.ring ?? 1);
+    if (gust < .18) armed = true;
+    if (gust > .28 && (armed || (gust > .5 && sinceGust > 5))) {        // the front arrives: first the air, then the wheat goes over
+      armed = false; sinceGust = 0;
+      play('field_gust', { sweep: .6 * across, into: layer.gusts });
+      play('wheat_wave', { sweep: .75 * across, delay: rnd(.15, .5), into: layer.gusts });
+    }
+
+    const TURN = Math.PI * 2, step = TURN / SECTORS, dx = ear.x - pit.c.x, dz = ear.z - pit.c.z, off = Math.hypot(dx, dz), mine = Math.atan2(dz, dx), open = fires.filter(f => !f.pos || !inRing(f.pos));
+    if ((tick -= dt) <= 0) {
+      tick = .05;
+      const edge = clamp(off / pit.r);        // the wheat stands behind the fire
+      layer.wind?.set(dB(mix(-42, -29, s) + 5 * g) * (s > .001 || g > .01 ? 1 : 0), mix(1800, 6500, clamp(s * .5 + g * .7)), -.12 * across);
+      layer.rush?.set(dB(mix(-52, -38, s) + 9 * g) * smooth((s + g) * 4) * mix(.75, 1.15, edge), mix(2400, 9000, clamp(s * .4 + g * .8)), .2 * across, .3);
+      layer.rattle?.set(dB(mix(-58, -46, s) + 12 * g) * smooth((s + g) * 4) * mix(.7, 1.2, edge), mix(4500, 12000, g), .3 * across, .2);
+      glide(layer.gusts.gain, .25 + .75 * g, .12);
+      live.fire = 0;
+      for (const arc of pit.arcs) {
+        let a = ((mine - arc.from) % TURN + TURN) % TURN; if (a > step) a = a < step / 2 + Math.PI ? step : 0;
+        const spot = onRing(arc.from + a), at = place(spot, 2, 60), pan = clamp(((spot.x - ear.x) * right.x + (spot.z - ear.z) * right.z) / (at.d + .7), -.85, .85);
+        if (chance(.35, .05)) arc.aim = rnd(.35, 1);                    // it creeps: here it finds straw, there it starves
+        arc.until -= .05; arc.heat += (Math.min(1.5, arc.aim * (1 + .4 * g) + (arc.until > 0 ? .6 : 0)) - arc.heat) * .12;
+        const on = burnt * Math.pow(arc.heat, .6) * at.gain, near = Math.exp(-Math.max(0, at.d - 1.6) / 6);
+        live.fire = Math.max(live.fire, on);
+        arc.crackle?.set(on * dB(-29 + g), mix(4200, 17000, near), pan, .12);
+        arc.roar?.set(on * dB(-30 + 5 * g), mix(260, 1100, clamp(near * .7 + g * .4)), pan * .7, .15);
+      }
+      live.edge = edge; mixFires(open);
+    }
+    burn(dt, open, 0);
+
+    if (!auto) return;
+    const w = pit.wait, again = (least, mean) => least - Math.log(1 - Math.random()) * mean, stir = 1 + 5 * g * g, somewhere = Math.random() * TURN;
+    const due = (k, speed, least, mean) => !owned[k] && (w[k] -= dt * speed) <= 0 && ((w[k] = again(least, mean)), true);
+    if (burnt > .05) {
+      // Half of the spits come from the stretch of fire he stands closest to: those are the ones he can tell apart.
+      if (due('spit', burnt * (1 + 2 * g), .04, .42)) play('stubble_spit', { pos: onRing(Math.random() < .5 ? mine + rnd(-.5, .5) : somewhere), level: rnd(.4, 1) });
+      if (!owned.flare && chance(burnt * (.03 + .5 * g * g), dt)) flare(Math.floor(Math.random() * SECTORS), mix(.45, 1, gust));
+    }
+    const up = (p, y) => ({ x: p.x, y: p.y + y, z: p.z });
+    if (due('creak', stir, 2.5, 9)) play('post_creak', { pos: up(pit.post, 1.4), level: mix(.4, 1, g) });
+    if (due('rope', stir, .3, 4.5)) play('rope_tap', { pos: up(pit.post, 1.8), level: mix(.35, 1, g) });
+    if (due('wheel', stir, 9, 20)) play('wheel_turn', { pos: up(pit.cart, .8), level: mix(.45, 1, g), rate: mix(.92, 1.06, g) });
+    if (due('skitter', stir, 1.5, 6)) { const d = rnd(1.5, 7); play('straw_skitter', { pos: { x: ear.x + Math.cos(somewhere) * d, y: pit.c.y, z: ear.z + Math.sin(somewhere) * d }, level: mix(.4, 1, g), sweep: .4 * across }); }
+    if (due('shutter', stir, 10, 28)) play('shutter_bang', { pos: up(pit.farm, 2), level: mix(.5, 1, g) });
+    if (due('crow', 1, 28, 45)) play('far_crow', { pos: { x: pit.c.x + Math.cos(somewhere) * rnd(45, 90), y: pit.c.y + 9, z: pit.c.z + Math.sin(somewhere) * rnd(45, 90) } });
+  }
+
+  // The ground under pos, when the game does not name one of the field's own.
+  function soil(surface, pos) {
+    if (SOIL[surface]) return surface;
+    const p = pos || ear, d = Math.hypot(p.x - pit.c.x, p.z - pit.c.z);
+    if (d > pit.ring[0] - 1.4) return 'ash';
+    return Math.sin(p.x * 1.3 + 2) + Math.sin(p.z * 1.1 + p.x * .4) > .35 ? 'stubble' : 'earth';                              // patches, the same ones every time
+  }
+
   // ---- what the game can call --------------------------------------------------------------------------------------
 
   return {
     start, update,
     footstep({ pos, surface = 'snow', weight = 1, run } = {}) {
       foot = -foot;
+      if (field) {
+        const fast = run ?? weight > 1.1, on = soil(surface, point(pos));
+        if (on !== 'ash' && Math.random() < (on === 'earth' ? .12 : .35)) play('drag_straw', { pos: point(pos), delay: rnd(.08, .2), level: rnd(.5, 1) });
+        return play(SOIL[on], { pos: point(pos), level: clamp(weight, 0, 1.5), rate: fast ? 1.07 : .97, pan: .05 * foot });
+      }
       if (surface === 'water') {
         const fast = run ?? weight > 1.1;
         if (Math.random() < .35) play('drag_water', { pos: point(pos), delay: rnd(.1, .22), level: rnd(.5, 1) }); // the hem of his coat
@@ -487,12 +605,23 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       }
       return play(SURFACE[surface] || 'step_snow', { pos: point(pos), level: clamp(weight, 0, 1.5), pan: .05 * foot });
     },
-    splash(kind, { pos, weight = 1 } = {}) { return SPLASH[kind] ? play(SPLASH[kind], { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null; },
-    detail(kind, pos) { if (!DETAIL[kind]) return null; owned[kind] = true; return play(DETAIL[kind], { pos: point(pos) }); },
-    drip(pos, how) { owned.drip = true; if (inside) return drop(point(pos), how); return play('drip', { pos: point(pos) }); },
+    splash(kind, { pos, weight = 1, surface } = {}) {
+      if (field) {
+        if (!TUMBLE[kind]) return null;
+        const p = point(pos), on = soil(surface, p), level = clamp(weight, 0, 1.5);
+        if (on !== 'earth' && kind !== 'drag') play(SOIL[on], { pos: p, level: level * (kind === 'fall' ? 1.2 : .9), delay: kind === 'rise' ? .35 : .01, rate: .85 });  // what he lands in, over the thud
+        return play(TUMBLE[kind], { pos: p, level });
+      }
+      return SPLASH[kind] ? play(SPLASH[kind], { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null;
+    },
+    detail(kind, pos) {
+      if (field) { if (!LOOSE[kind]) return null; owned[kind] = true; return play(LOOSE[kind], { pos: point(pos) }); }
+      if (!DETAIL[kind]) return null; owned[kind] = true; return play(DETAIL[kind], { pos: point(pos) });
+    },
+    drip(pos, how) { if (field) return null; owned.drip = true; if (inside) return drop(point(pos), how); return play('drip', { pos: point(pos) }); },
     snowslide(pos) { owned.snowslide = true; return play('snowslide', { pos: point(pos) }); },
     crack(pos) { owned.crack = true; return play('crack', { pos: point(pos) }); },
-    crow(pos, { wings = false } = {}) { owned.crow = true; crowAt(point(pos), wings); },
+    crow(pos, { wings = false } = {}) { owned.crow = true; if (field) { play('far_crow', { pos: point(pos) }); if (wings) play('wings', { pos: point(pos) }); return; } crowAt(point(pos), wings); },
     wings(pos) { return play('wings', { pos: point(pos) }); },
     setVolume(v) { volume = clamp(+v); setMaster(); },
     mute(on = true) { muted = !!on; setMaster(); },
