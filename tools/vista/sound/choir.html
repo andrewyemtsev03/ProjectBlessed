@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf8"><title>Sunken Crypt Choir: listening room</title>
+<!-- Serve the repository root:  npx --yes http-server . -p 8130 -c-1   then open http://127.0.0.1:8130/tools/vista/sound/choir.html -->
+<style>body{margin:0;background:#0c0f12;color:#c9ced3;font:14px/1.5 "Segoe UI",sans-serif}main{max-width:760px;margin:auto;padding:24px}h1{font-size:19px}h2{font-size:14px;color:#e0a868;margin:20px 0 6px}
+button{background:#1d242b;color:inherit;border:1px solid #39434d;padding:7px 12px;margin:0 6px 6px 0;font:inherit;cursor:pointer}button:hover{border-color:#d08a45}#go{font-size:16px;background:#8a4f1e}canvas{background:#10161b;cursor:crosshair}pre{color:#87929c;white-space:pre-wrap}label{margin-right:18px}</style>
+<main><h1>Sunken Crypt Choir</h1>
+<button id="go">Start</button><button id="demo">Demo: in from the stair, stand, run a circle</button> <span id="say">silent until you press a button</span>
+<h2>Click the water to walk there, hold Shift to run</h2><canvas id="map" width="380" height="380"></canvas>
+<p><label>Storm outside <input type="range" id="strength" min="0" max="1" step=".01" value=".6"></label><label>Gust <input type="range" id="gust" min="0" max="1" step=".01" value="0"></label><label>Candles <input type="range" id="candles" min="0" max="1" step=".01" value="1"></label></p>
+<h2>The hero</h2><div id="hero"></div><h2>The room (each press happens at a random place)</h2><div id="room"></div><pre id="log"></pre></main>
+<script type="module">
+import { createSound } from '../../../game/vista/js/sound.js';
+const $ = id => document.getElementById(id), sound = createSound({ base: '../../../game/vista/snd/', place: 'choir' }), ear = { x: 0, y: 0, z: 4 };
+let goal = null, run = false, stride = 0, demo = null, was = performance.now(), log = [];
+const any = () => { const a = Math.random() * 6.283, d = Math.random() * 10; return [Math.sin(a) * d, 0, Math.cos(a) * d]; };
+$('go').onclick = () => { $('say').textContent = 'loading'; return sound.start().then(() => $('say').textContent = 'playing'); };
+$('demo').onclick = async () => { ear.x = 0; ear.z = 19; await $('go').onclick(); demo = 0; };
+const button = (box, name, f) => { const b = document.createElement('button'); b.textContent = name; b.id = 'b-' + name.replace(/ /g, '-'); b.onclick = f; $(box).append(b); };
+for (const k of ['roll', 'slide', 'fall', 'rise', 'drag']) button('hero', k, () => sound.splash(k, { pos: ear }));
+for (const k of ['gutter', 'wax', 'drown', 'clump', 'grit', 'settle']) button('room', k, () => sound.detail(k, any()));
+button('room', 'drip on water', () => sound.drip(any(), { onto: 'water', height: 3 + Math.random() * 8 })); button('room', 'drip on stone', () => sound.drip(any(), { onto: 'stone', height: 3 + Math.random() * 8 }));
+$('map').onclick = e => { goal = [(e.offsetX - 190) / 16, (e.offsetY - 190) / 16]; run = e.shiftKey; };
+function move(dt) {
+  let v = 0, tx = ear.x, tz = ear.z, gust = +$('gust').value;
+  if (demo !== null) {           // 0-10 s in from the stair, 10-22 s standing, 22-31 s one circle at a run, then the room alone
+    const t = demo += dt; window.__demo = t; if (t > 13 && t < 17) gust = Math.sin((t - 13) / 4 * Math.PI) * .9;
+    if (t < 1) v = 0; else if (t < 10) { v = 1.75; tz = 0; } else if (t < 22) v = 0; else if (t < 22.9) { v = 4.6; tz = 6; tx = 0; } else if (t < 31.1) { const a = (t - 22.9) * 4.6 / 6; ear.x = Math.sin(a) * 6; ear.z = Math.cos(a) * 6; v = 4.6; tx = ear.x; tz = ear.z; } else if (t > 38) demo = null; run = v > 3;
+  } else if (goal) { [tx, tz] = goal; v = run ? 4.6 : 1.75; if (Math.hypot(tx - ear.x, tz - ear.z) < .1) { goal = null; v = 0; } }
+  const d = Math.hypot(tx - ear.x, tz - ear.z), s = Math.min(d, v * dt); if (d > 0) { ear.x += (tx - ear.x) / d * s; ear.z += (tz - ear.z) / d * s; }
+  if (v && (stride -= dt) <= 0) { stride = (v > 3 ? .33 : .56) * (.97 + Math.random() * .06); log.push(sound.footstep({ pos: { ...ear }, surface: Math.hypot(ear.x, ear.z) > 11 ? 'stone' : 'water', weight: v > 3 ? 1.25 : .95 })); } if (!v) stride = 0;
+  return gust;
+}
+function frame(now) { const dt = Math.min(.1, (now - was) / 1000); was = now; const gust = move(dt); sound.update(dt, { listener: ear, candles: +$('candles').value, wind: { strength: +$('strength').value, gust, direction: 0 }, fires: window.__fires || [] }); requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+setInterval(() => { const c = $('map').getContext('2d'); c.clearRect(0, 0, 380, 380); c.strokeStyle = '#39434d'; c.beginPath(); c.arc(190, 190, 176, 0, 7); c.stroke(); c.fillStyle = '#d08a45'; c.beginPath(); c.arc(190 + ear.x * 16, 190 + ear.z * 16, 5, 0, 7); c.fill(); if (sound.ready) { const d = sound.debug(); $('log').textContent = Object.entries(d.levels).map(([k, l]) => `${k} ${l.rms.toFixed(0)} dB`).join('   ') + '\n' + Object.entries(d.variations).map(([k, n]) => `${k} ${d.played[k] || 0} (${n})`).join('   '); } }, 200);
+window.__sound = sound; window.__ear = ear; window.__steps = log; window.__set = o => { for (const k in o) $(k).value = o[k]; };
+</script>
