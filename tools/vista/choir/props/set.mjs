@@ -1,5 +1,5 @@
 // What goes into which file, and the materials (t: texture set, f: colour factor, r: roughness factor, glass: transmission)
-export const FAMILIES={saints:['hooded','praying','book','lamp','key','bell','headless','bearer','weeper','fallen','feet'].map(n=>'saint_'+n),
+export const FAMILIES={saints:['hooded','praying','book','lamp','key','bell','headless','bearer','weeper','fallen','feet','hooded_b','praying_b','book_b','key_b'].map(n=>'saint_'+n),
  window:['window','glass_fall_a','glass_fall_b','glass_fall_c','glass_fall_d','tracery_fall_a','tracery_fall_b','tracery_fall_c'],
  remains:['stall_a','stall_b','lectern','candle_stand','candle_stand_up','bell','clapper','hymn_board_a','hymn_board_b','chain_hang','chain_heap','censer','book_open','bones_niche','bones_floor'],
  candles:['row_a','row_b','row_c','row_d','row_e','row_sill','row_end','cluster_a','cluster_b','votive_a','votive_b','votive_c','float_a','float_b','float_c','float_d','wax_curtain_a','wax_curtain_b','wax_pool_a','wax_pool_b']};
