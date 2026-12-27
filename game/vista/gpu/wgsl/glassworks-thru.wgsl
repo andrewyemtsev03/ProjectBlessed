@@ -1,7 +1,7 @@
 // The glassworks have no roof any more: the night looks in between the beams. Clouds pass before the moon, so that its light wanders over the wet floor in patches; what the beams cut out of it stands in the moon's own map.
 // Stands in for thru.wgsl (glassworks.js), so that every shader that asks for the moon, or for the sky in a puddle, gets this one
 fn veil(q:vec2f)->f32{let w=F.uWd.xy*F.uTime*.012;return noise(q*.019-w).r*.62+noise(q.yx*.053-w*1.7+.3).g*.38;}
-fn cloud(p:vec3f)->f32{let q=p.xz-F.uMoonDir.xz/F.uMoonDir.y*p.y;return .04+.15*smoothstep(.36,.60,veil(q));}
+fn cloud(p:vec3f)->f32{let q=p.xz-F.uMoonDir.xz/F.uMoonDir.y*p.y;return .20*smoothstep(.43,.66,veil(q));}/* under .01 light.wgsl asks for no shadow */
 fn moonHue(p:vec3f)->vec3f{return vec3f(1.);}
 // a storm sky at night: torn cloud, and a pale place in it where the moon stands behind
 fn sky(d:vec3f)->vec3f{let up=sat(d.y);let q=d.xz/(up+.22);let w=F.uWd.xy*F.uTime*.0035;let n=noise(q*.085-w).r*.58+noise(q*.23-w*2.1+.4).g*.30+noise(q*.61-w*3.1).b*.12;let m=sat(dot(d,F.uMoonDir));let g=mix(F.uSkyH,F.uSkyZ,sqrt(up))*smoothstep(-.30,.12,d.y);let e=smoothstep(.34,.66,n);
