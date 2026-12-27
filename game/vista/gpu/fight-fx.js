@@ -14,6 +14,8 @@ const NUM=(()=>{const mat=s=>({fragmentShader:s,uniforms:{},userData:{}}),a=mat(
 // things that open around the hero when he stands behind them; an enemy's surfaces open too and get a cold edge
 export const seeThrough=m=>{if(m?.again&&!m.userData.o.see)m.again({see:'props'})};
 export const prime=(w,root)=>root.traverse(m=>m.isMesh&&m.material.again&&m.material.userData.o.see!=='foe'&&m.material.again({see:'foe',skin:true}));
+// firelight lies thicker on the ground here than on WebGL: whoever stands on it needs his cold edge that much stronger, and less of his own light in the air before him
+const RIM=2.3,MIST={bellwraith:.3};
 // once, while the place is being made ready: everything the card needs for a fight, and what the rules read from the WebGL renderer
 export const ready=w=>{if(stage.enemy)w.bends(stage.enemy);w.dress();/* whoever brings a light of his own to draw */w.solid.traverse(o=>o.userData.shine&&w.shine.push(o.userData.shine(w)));const g=w.g,pool=(name,n)=>({n,S:g.storage(name,n*48),K:g.storage(name+' light',n*16),A:g.buf(name+' step',16,U.UNIFORM),f:new Float32Array(n*12),l:new Float32Array(n),at:0,born:0,live:0}),N=w.shadows.roofG.width,b=w.bounds,H=w.heights,go=g.tex('ground',Math.sqrt(H.length),Math.sqrt(H.length),'r32float');g.d.queue.writeTexture({texture:go},H,{bytesPerRow:go.width*4},[go.width,go.width]);
  w.fight={puffs:pool('clouds',1024),bits:pool('grains',9600),go,R:g.buf('ground at',new Float32Array([b.min.x,b.min.z,1/(b.max.x-b.min.x),1/(b.max.z-b.min.z),0,0,0,0]),U.UNIFORM),edge:g.storage('blade',new Float32Array(64*2*8)),blow:g.kernel('blow',['blow']),move:g.kernel('grains',['grain-move']),
@@ -40,10 +42,10 @@ class Grains{
 export class FX extends O.FX{
  constructor(f,stage){const w=f.V.world,pipe=f.V.pipe,none={add(){},children:[]},
   /* what the original sets up for WebGL ends in things nobody draws */world=Object.create(w,{weather:{value:{scene:none,u:{uOut:{value:null}}}},flame:{value:none}});super(Object.create(f,{V:{value:{world,pipe:{G:{},t:{},p:{haze:{to(){}}},mark(){}},rig:f.V.rig,ear:f.V.ear}}}),stage);
-  this.f=f;this.world=w;this.pipe=pipe;this.g=new Grains(w);w.foe=stage.enemy.root;w.fx=this;this.ef=new Float32Array(64*2*8);this.maps()}
+  this.f=f;this.world=w;for(const l of w.lamps)if(l.fight==='foe'&&MIST[stage.who])l.mist=MIST[stage.who];this.pipe=pipe;this.g=new Grains(w);w.foe=stage.enemy.root;w.fx=this;this.ef=new Float32Array(64*2*8);this.maps()}
  // numbers of js/fight-fx.js into the block all shaders read
  maps(){const u=this.blast.u,F=frame,E=F.uRing.value.elements,K=F.uRingK.value.elements,w=this.world,lf=w.g.lampF,lu=w.g.lampU;let n=0;for(let i=0;i<4;i++){u.uRing.value[i].toArray(E,i*4);u.uRingK.value[i].toArray(K,i*4);if(K[i*4]>0)n++;const t=w.tolls?.[i];if(t){t.live=K[i*4]>0&&!!t.tiles;t.p.set(E[i*4],E[i*4+1]+.75,E[i*4+2]);const o=t.i*24,T=t.tiles;lf[o]=t.p.x;lf[o+1]=t.p.y;lf[o+2]=t.p.z;lf[o+7]=t.range;if(T)lu.set([T[0],T[1],T[2],t.live?1:0],o+16);lf.set([t.near,t.range,T?T[3]:1,0],o+20)}}if(w.tolls)w.g.d.queue.writeBuffer(w.g.lampB,32*96,lf,32*24,48);
-  for(const k of ['uTell','uTellP','uBand','uBandK'])F[k].value.copy(u[k].value);F.uBlow.value.copy(u.uStun.value);F.uFx.value.set(u.uCeil.value,n,n&&w.tolls?w.tolls[0].i:-1,this.unit);const N=NUM,a=F.uSeeA.value.copy(N.a.value),b=F.uSeeB.value.copy(N.b.value);a.y=1-a.y;b.y=1-b.y;F.uSee.value.set(N.props.value,N.foe.value,N.flame.value,0);F.uRimC.value.copy(N.rim.value);F.uRimD.value.copy(N.from.value)}
+  for(const k of ['uTell','uTellP','uBand','uBandK','uMark','uMarkA','uMarkB','uEye','uEyeK','uPulseK','uSplit'])F[k].value.copy(u[k].value);F.uPulseA.value.copy(u.uPulse.value[0]);F.uPulseB.value.copy(u.uPulse.value[1]);F.uBlow.value.copy(u.uStun.value);F.uFx.value.set(u.uCeil.value,n,n&&w.tolls?w.tolls[0].i:-1,this.unit);const N=NUM,a=F.uSeeA.value.copy(N.a.value),b=F.uSeeB.value.copy(N.b.value);a.y=1-a.y;b.y=1-b.y;F.uSee.value.set(N.props.value,N.foe.value,N.flame.value,0);F.uRimC.value.copy(N.rim.value).multiplyScalar(RIM*(this.world.hours.now.rim??1));F.uRimD.value.copy(N.from.value)}
  // what counts as too bright on this picture against the WebGL one
  get unit(){return 1.7}
  before(dt){super.before(dt);const T=this.world.torch;if(T?.lv){T.shove.add(T.lv);T.lv.set(0,0,0)}}

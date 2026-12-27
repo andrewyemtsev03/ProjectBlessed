@@ -1,8 +1,26 @@
 # The shrine on WebGPU
 
-`game/vista/gpu.html` is the same shrine as `game/vista/index.html`, with a renderer of its own. Both stay playable, so that they can be compared. Needs a browser with WebGPU (current Chrome or Edge, Safari 26), from localhost or https; anything else gets a message in plain words. Keys as in the old version. `?tier=low|medium|high`, `?view=bridge` (names in `js/place-shrine.js`), `?shot` hides the panel, `?dpr=1`, `?live` ignores the baked file. G shows what each pass costs.
+This is **the** renderer of the game (decided in `design/VISION.md`). `game/vista/gpu.html` is the shrine on it, `gpu-fight.html` the fights, `gpu-view.html` the enemies one by one. The WebGL pages (`index.html`, `fight.html`) stay playable until everything runs here. Needs a browser with WebGPU (current Chrome or Edge, Safari 26), from localhost or https; anything else gets a message in plain words. Keys as in the old version. `?tier=low|medium|high`, `?view=bridge` (names in `js/place-shrine.js`), `?shot` hides the panel, `?dpr=1`, `?live` ignores the baked file. G shows what each pass costs.
 
-**Darkness**: N steps through five nights, from lighter (1) to darkest (5); 3 is the approved picture (`design/approved/vista-lighting-storm-night.png`) and the default. It is remembered; `?dark=4` sets it from the address. The five are one line each in `look.js` (`NIGHTS`). They change moon, sky, fog, exposure and how soon the film falls to black; what fire lights keeps its place.
+## The clock
+
+How dark it is follows a clock in the game, `world.clock` (`clock.js`; also `VISTA.clock`). It is plain data, nothing of the renderer is in it, and rules may read and set it at any time:
+
+| | |
+|---|---|
+| `hours` | 0 to 24, 22.5 is half past ten at night. This is the approved picture (`design/approved/vista-lighting-storm-night.png`) and where a first visit starts |
+| `rate` | minutes of the game for one real second. .7: from dusk at 17:00 to first light at 7:36 in 21 real minutes |
+| `paused`, `pause(yes)` | time stands still; `pause()` changes over |
+| `set(h)`, `step(n)` | at once; or n hours on or back, gliding there within about a second |
+| `on(h, fn)` | calls `fn(clock)` whenever the running clock passes that hour; gives back a function that takes the call away |
+| `dark`, `name`, `text` | 0 to 1 (1 at three at night), "the deepest hour", "03:00" |
+| `day`, `haste` | between 8:30 and 16:15 time runs six times as fast, so nobody waits for the night. `haste=1` makes it even |
+
+Keys on all three pages: **N** an hour on, **Shift+N** back, **T** stops time and lets it go on. Address: `?time=22.5`, `?rate=0` (the old `?dark=1..5` still works: an hour of that darkness, standing still). The hour is remembered between visits, unless the address gave it. The tools open the page with the clock standing at half past ten (`lib.mjs`), so that pictures can be compared; `keys.mjs`, `fight-perf.mjs` and `quiet.mjs` let it run as for a player.
+
+**The look at each hour** is one line in `look.js` (`HOURS`): how many times the approved picture's moon, sky, fog, snow in the air, exposure, how early the film falls to black, firelight, how far the air carries it, cold edge. `hours.js` lays one smooth curve through the lines, round the clock, and writes the result once a frame into numbers the shaders read anyway, so it costs the card nothing. It never gets sunny: by day it is the same storm, grey and full of snow. The later the darker, and the darker the stronger the fires.
+
+**Moon and shadows** wander with the hour (`MOON` in `look.js`: up at 16:00, down at 8:36, 112 degrees round). Its shadow map is drawn anew when it has gone .1 degree, about every two seconds; one redraw costs .23 ms in that one frame. The picture stirs no more with the clock running than with it standing (`stable.mjs`, 120 frames, share of pixels off by more than 24 of 255: bridge .067 / .068 %, landing .046 / .047, path .225 / .226). **Bounced light** needs nothing: the probes look round with rays all the time and take the moon and sky as they are, so they follow by themselves: even after a leap from 22:30 to 7:36 the picture is within a second as bright as if it had always been that hour. The baked file holds no light.
 
 ## How it is put together
 
@@ -10,7 +28,8 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 
 | File | What it does |
 |---|---|
-| `look.js` | **The place to tune the picture**: colours and strength of fires and moon, fog, mirrors, glare. Everything else comes from `js/place.js` |
+| `look.js` | **The place to tune the picture**: colours and strength of fires and moon, fog, mirrors, glare, and how all of it changes with the hour (`HOURS`, `MOON`). Everything else comes from `js/place.js` |
+| `clock.js`, `hours.js` | What time it is, and the look that follows it (above) |
 | `material.js` | Surfaces, in three's node language: snow, frost, wet stone, ice, footprints. Same call as `js/material.js` |
 | `world.js` | Takes what `place-shrine.js` describes and makes it run here. Counterpart of `js/world.js` |
 | `baked/shrine.bin`, `unbake.js` | What was worked out beforehand: simpler shapes, the light copy for rays with its tree, where the bounced-light points stand. Unpacked aside, in a worker. **Bake again after changing the place** (below) |
@@ -38,7 +57,7 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 
 ## Tools (`tools/vista/gpu/`, Node; no window, no sound)
 
-`shot.mjs` pictures, `strip.mjs` Unreal, old and new side by side, `film.mjs` a film while walking, `perf.mjs` speed, `stable.mjs` what flickers, `keys.mjs` presses every key, `quiet.mjs` frame rate per second next to what other programs draw, `storm.mjs` storm motion old against new, `soak.mjs` memory over time, `wgsl.mjs` compiles all shaders in seconds, `passes.mjs` what each pass costs whatever else the card is doing, `crowd.mjs` what one, two and three enemies cost, `bake.mjs` see above. `view.mjs` photographs an enemy in the viewer, plays his moves and says what each pass costs; `bend.mjs` holds every body bent on the card against the same body bent by the script, in mm. For the fight: `fight.mjs` runs code in it and takes pictures, `beside.mjs` puts WebGL and WebGPU next to each other, `fight-perf.mjs` frame rate while a bot fights, `fight-passes.mjs` what a toll, a rush and a turn of the scythes cost pass by pass, `fight-script.mjs` where the script's time goes, `versus.mjs` one shader (or number) against another in the very same moment of a fight: cost, and how far the pictures lie apart. The moments are in `moments.mjs`.
+`shot.mjs` pictures, `strip.mjs` Unreal, old and new side by side, `film.mjs` a film while walking, or of the night going by (`--time 17 --rate 38`), `hours.mjs` a sheet of places at hours (`hours.mjs out.jpg --hours 17,22.5,3 bridge landing`), `perf.mjs` speed, `stable.mjs` what flickers (`HOUR=20 TIME=.7`: while the clock runs), `keys.mjs` presses every key, `quiet.mjs` frame rate per second next to what other programs draw, `storm.mjs` storm motion old against new, `soak.mjs` memory over time, `wgsl.mjs` compiles all shaders in seconds, `passes.mjs` what each pass costs whatever else the card is doing, `crowd.mjs` what one, two and three enemies cost, `bake.mjs` see above. `view.mjs` photographs an enemy in the viewer, plays his moves and says what each pass costs; `bend.mjs` holds every body bent on the card against the same body bent by the script, in mm. For the fight: `fight.mjs` runs code in it and takes pictures, `beside.mjs` puts WebGL and WebGPU next to each other, `fight-perf.mjs` frame rate while a bot fights, `fight-passes.mjs` what a toll, a rush and a turn of the scythes cost pass by pass, `fight-script.mjs` where the script's time goes, `seen.mjs` whether the hero is to be seen while an enemy passes before him, `versus.mjs` one shader (or number) against another in the very same moment of a fight: cost, and how far the pictures lie apart. The moments are in `moments.mjs`.
 
 ## The enemies one by one
 
@@ -46,7 +65,7 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 
 ## The fight
 
-`game/vista/gpu-fight.html` is `fight.html` with this renderer: the hero against the Bellwraith, the Broken Wheel, the Scythecrow or the Last Door, chosen on the page or with `?enemy=wheel`. N changes the darkness as in `gpu.html`, everything else is as in `fight.html`. Rules, enemies, sounds, bars and camera are the very same files (`js/fight*.js`, `js/bellwraith.js`, `js/brokenwheel.js`, `js/scythecrow.js`, `js/lastdoor.js`), unchanged. The page's import map hands them the files here wherever they ask for something that draws:
+`game/vista/gpu-fight.html` is `fight.html` with this renderer: the hero against the Bellwraith, the Broken Wheel, the Scythecrow, the Last Door or the Bottled Hand, chosen on the page or with `?enemy=wheel`. The clock is the one of `gpu.html`, everything else is as in `fight.html`. Rules, enemies, sounds, bars and camera are the very same files (`js/fight*.js`, `js/bellwraith.js`, `js/brokenwheel.js`, `js/scythecrow.js`, `js/lastdoor.js`, `js/bottledhand.js`), unchanged. The page's import map hands them the files here wherever they ask for something that draws:
 
 | They ask for | They get | What it does |
 |---|---|---|
@@ -59,14 +78,16 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 | `js/lady-gl.js` | `foes/lady-gl.js` | Her window, gaze, tears, loose panes, pillars (`window`, `window-map`, `lady`, `skirt`, `panes`, `high`) |
 | `js/material.js`, `js/pipeline.js`, `js/shadows.js` | the ones here | as in `gpu.html`. The Broken Wheel needs nothing else |
 
-Hand and Lady have no fight yet; their lines are in the page already. What each still needs is under "Bringing the next ones in".
+The Lady has no fight here yet; her line is in the page already. Should an enemy fail to load, the page says so in plain words and the menu leads on to the others. What she still needs is under "Bringing the next ones in".
 
 What an effect is on this renderer:
 
 - **Toll** (`wgsl/toll.wgsl`): the ring is a hoop of light. `light.wgsl` lets it fall on stone, snow, bodies and the wet film, `air.wgsl` on fog and torn-up dust, `sprite.wgsl` on every flake. The last two rings have shadow maps of their own (`world.tolls`, two more places behind the 32 lamps), so posts and the hero throw shadows that turn as the ring passes. The enemy it came from throws none. `blow.wgsl` lays the sharp line of the front, the bent air, the warning before the blow, the marks on the ground and the stun over the finished picture; it only runs while one of them is there.
 - **Grains and clouds** (`grain-move.wgsl`, `grain.wgsl`): only births are sent, the card moves them, lets them land on the ground and stay there. Sparks light what they fly past. With every flake the rules ask for go two finer ones.
 - **The bell before the blow** (`gleam.wgsl`): light wells up under the rim and stands in the driven snow, driven by the same `glow` that heats the bronze.
-- **Blade** (`edge.wgsl`), **scythes** (`steel.wgsl`): triangle strips in the flames pass.
+- **Warnings on the ground** (`blow.wgsl`): the landing circle, the reach of a toll, the lane of a rush, the sector of a kick, the eye and the pulses of the Hand, split stone. The rules only give numbers (`uTell`, `uBand`, `uMark`, `uEye`, `uPulse`, `uSplit` in `js/fight-fx.js`, copied by `fight-fx.js`). A line has to be read in the brightest spot there is: it burns the brighter the brighter the ground is (`LIFT`), and a dark seam runs beside it (`seam`). Line against ground, WebGL > here: landing circle by the fire 4.7 > 5.3, on torch-lit snow 2.5 > 3.6; reach of the toll 3.1 > 4.2, its ring 2.8 > 3.1. **A new kind of mark in `js/fight-fx.js` needs its lines in `blow.wgsl`.**
+- **The enemies' cold edge**: `RIM` in `fight-fx.js`, times what the hour says. `MIST` there keeps the Bellwraith's own light out of the air in front of him.
+- **Blade** (`edge.wgsl`), **scythes** (`steel.wgsl`): triangle strips in the flames pass. The scythes leave seven thin threads of brushed steel, bright only where a fire, lamp or the moon really mirrors in them, a short smear right behind the blade, and driven snow; no surface that one could take for glass.
 - **The hole round the hero**: `surface({see:'props'|'foe'})`, grain by grain in the G-buffer; the big flame opens too.
 - **A burning body**: a third gas simulation, fed by up to 16 spots (`fires.add({points:16})`, `sim.fuel`).
 - **The Last Door** (`door.wgsl`): the doorway is a sheet of light of its own shape, not a lamp: surfaces get what of it they can see, past the leaves. His two lamps carry the shadows, so posts and hero throw long ones that swing with the leaves. The beam lights snow and stone as a line, stands in the fog as thick as the haze is there, and every flake that drifts through it lights up (`uRayA/B/C`, `rayAir` in `toll.wgsl`).
@@ -80,7 +101,7 @@ What an effect is on this renderer:
 ### Bringing the next ones in
 
 - **Last Door**: is in, with everything.
-- **Bottled Hand**: nothing on this side. The day `fight-foes.js` lists him he is on this page; his fight must put `hand.lamp` into `place.lights` and call `hand.enter(world)`, as for WebGL. If his fight writes GLSL of its own beside `bottledhand-gl.js`, that needs a counterpart.
+- **Bottled Hand**: is in, with everything.
 - **Lady**: the same: `lady.lamps` (two) into `place.lights`, `lady.enter(world)`, `pillar.enter(world)` for each pillar, `setArena`. She needs the camera further out (19 m in the viewer against 14.5).
 
 **A new enemy** needs nothing here if his surfaces come from `fromGLTF`/`surface` of `./material.js`, he changes them only through `material.uniforms` (`uEmit uAlpha uSnowK uTint uSat uMetal uRough uNS`), and he comes in through his own `enter(world)`: `world.dress()` gives stiff parts, bent bodies (`userData.own`, attribute `aPrev`) and chains (InstancedMesh with `aPrevM`) their shaders and shadows. GLSL of his own needs a file in `foes/` with the same exports and a line in the import map; `surface({paint})` is where such a surface puts its marks. Things that only shine set `root.userData.shine = world => (pass, depth) => draw`, or push such a function into `world.shine`.
@@ -99,7 +120,7 @@ These places in the shared files work here only because a file here pretends to 
 8. Sums that exist twice, once in a shared file and once in WGSL: the loop in every enemy's `Bend.run` and `bend.wgsl`; the cut of the Lady's skirt (`js/lady.js`) and `window.wgsl`; `SKIN` in `js/hero.js` and `skin.wgsl`. Nothing warns when only one is changed, but `bend.mjs` finds the first.
 9. `js/lady.js`, `Drops`: tears are wound inside out and their normals point inwards. Harmless while they only glow.
 10. `tools/vista/lady/stage.mjs` and `hand/stage.mjs` show neither hero nor torch, so pictures from there and from here differ in light.
-11. `tools/vista/fight/lib.mjs` opens `vista/fight.html` by name. With `process.env.FIGHT_PAGE||'fight.html'` there, all its tests, films and stills run on this page.
+11. `tools/vista/fight/bots.js`, `LEFT`: reads the hero's pixels out of the WebGL pipe, so the five `-seen` tests stop with an error on this page (`FIGHT_PAGE=gpu-fight.html`; all others run). `tools/vista/gpu/seen.mjs` asks the same here.
 
 ### What it costs
 
@@ -116,11 +137,15 @@ High, 1920 x 1080, RTX 4070, a bot playing (`fight-perf.mjs`). fps: only the sec
 | Scythecrow, burning | | 9.7 | 8.1 |
 | Last Door, waiting | 128 | | 8.1 |
 | Last Door, beam | 116 | | 8.9 |
+| Bottled Hand, waiting | 127 | | 7.9 |
+| Bottled Hand, taps and leaps | 114 | | 8.1 |
 | Bottled Hand, camera of the game (viewer, full size) | | | 9.0, close up 11.7 |
 | Lady, standing / her gaze (viewer, full size) | | | 10.4 / 11.1 |
 
 Where it went, third of three tolls, ms before > now: light 2.26 > 1.47, G-buffer 2.27 > 1.89, mirrors .86 > .59, air .72 > .57, probes .42 > .35, near light .31 > .26, smoothing .33 > .28, shadows .79 > .84. About half of it is less work in the shaders, the other half this: **in a fight High draws at .9 of the screen in each direction** and `taa.wgsl` adds the frames up to its full size (one line in `fight-fx.js`; `?full` in the address draws every pixel). In the same frozen moment the two pictures lie .6 of 255 apart, two pictures of the same size .2; pixels that stir while nothing moves go from .16 to .24 %. `gpu.html` and the viewer draw every pixel.
 
 The script takes 6 to 8 ms of a picture with other programs at work beside it. What bending the bodies costs there, before > now: Bellwraith 1.9 > .04 ms, Broken Wheel 1.4 > .04, Scythecrow 1.3 > .14, Last Door .7 > .02, Bottled Hand .9 > .04, Lady 2.0 > .08.
+
+The clock, the clearer warnings and the steel scythes changed none of this: measured right after one another against the version before, each moment lies within .4 ms.
 
 When another game runs on the same card, a picture takes two to three times as long.

@@ -1,7 +1,7 @@
 // Shadow maps, drawn straight on the device. Every lamp has six square tiles in one stack of depth pictures: big ones for fires, lanterns and the torch, small ones for candles.
 // Lamps that stand still are drawn once, from every triangle there is, into a stack of their own (still). Each frame that picture is copied to the stack the shaders read (live) and what moves
 // near the lamp is drawn over it. A lamp that moves itself (torch, swinging lanterns) is drawn anew from the light copy of the place (stone.js), box by box of its tree, only what each face can see.
-// One map for the moon, one from above (what the snow hits first), both drawn once.
+// One map for the moon, drawn anew when it has moved on by a tenth of a degree (hours.js), one from above (what the snow hits first), drawn once.
 import * as THREE from 'three';
 import {frame,WET} from './frame.js';import {gather,lighten,tree,sig,same,heaps} from './stone.js';
 export const RIB={value:null};// the picture the ribbons are bent along (js/life.js fills it)
@@ -42,11 +42,13 @@ export class Shadows{
  face(l,f){return this.eye({l:[l.p.x,l.p.y,l.p.z,f],k:[l.near||.03,l.range,1,0]})}
  full(p,groups){p.setVertexBuffer(0,this.fv);p.setIndexBuffer(this.fi,'uint32');for(const i of groups)if(this.part[i+1]>this.part[i])p.drawIndexed(this.part[i+1]-this.part[i],1,this.part[i]);}
  // once: lamps that stand still, the moon, the view from above
- once(world,moon,above){const g=this.g;this.begin();const jobs=new Map();for(const l of world.lamps)if(l.tiles&&!l.on)for(let f=0;f<6;f++){const k=this.layer(l,f);if(!jobs.has(k))jobs.set(k,[]);jobs.get(k).push([l,f,this.face(l,f)]);}const em=this.eye({m:moon}),ea=this.eye({m:above});this.flush();const enc=g.d.createCommandEncoder();
+ once(world,moon,above){const g=this.g;this.begin();const jobs=new Map();for(const l of world.lamps)if(l.tiles&&!l.on)for(let f=0;f<6;f++){const k=this.layer(l,f);if(!jobs.has(k))jobs.set(k,[]);jobs.get(k).push([l,f,this.face(l,f)]);}const ea=this.eye({m:above});this.flush();const enc=g.d.createCommandEncoder();
   for(const [k,q] of jobs){const p=g.pass(enc,'shadows once',[],{depth:this.sv0[k]});p.setPipeline(this.p.stone);for(const [l,f,e] of q){p.setBindGroup(0,this.eg,[e]);this.at(p,l,f);this.full(p,[0,1]);}p.end();}
-  {const p=g.pass(enc,'moon once',[],{depth:g.view(this.moonT)});p.setPipeline(this.p.stone);p.setBindGroup(0,this.eg,[em]);this.full(p,[0,1]);p.end();}
+  this.moon(enc,moon);
   if(!this.roofT){const U=GPUTextureUsage;this.roofG=g.tex('roof',1024,1024,'r32float',{usage:U.RENDER_ATTACHMENT|U.COPY_SRC|U.TEXTURE_BINDING});const z=g.tex('roof z',1024,1024,'depth32float',{usage:U.RENDER_ATTACHMENT}),p=g.pass(enc,'roof',[this.roofG],{clear:true,color:[-999,-999,-999,1],depth:g.view(z)});p.setPipeline(this.p.high);p.setBindGroup(0,this.eg,[ea]);this.full(p,[0,2]);p.end();const t=this.roofT=new THREE.ExternalTexture(this.roofG);t.format=THREE.RedFormat;t.type=THREE.FloatType;t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;WET.tRoof.value=t;}
   enc.copyTextureToTexture({texture:this.still},{texture:this.live},[this.S,this.S,this.n]);g.d.queue.submit([enc.finish()]);}
+ // the moon's map, whenever the moon has moved on. Its own numbers: the other eyes are written anew in every frame
+ moon(enc,m){const g=this.g;this.me??=g.buf('moon eye',new Float32Array(64),GPUBufferUsage.UNIFORM);this.mg??=g.d.createBindGroup({layout:this.e0,entries:[{binding:0,resource:{buffer:this.me,size:96}}]});g.d.queue.writeBuffer(this.me,0,new Float32Array(m.elements));const p=g.pass(enc,'moon map',[],{depth:g.view(this.moonT)});p.setPipeline(this.p.stone);p.setBindGroup(0,this.mg,[0]);this.full(p,[0,1]);p.end();}
  // a depth picture of some meshes from above, read back: where one may stand
  async heights(meshes,vp,N=1024){const g=this.g,U=GPUTextureUsage,sh=this.shape(meshes.map(m=>[m.geometry,m.matrixWorld])),c=g.tex('ground',N,N,'r32float',{usage:U.RENDER_ATTACHMENT|U.COPY_SRC}),z=g.tex('ground z',N,N,'depth32float',{usage:U.RENDER_ATTACHMENT}),b=g.d.createBuffer({size:N*N*4,usage:GPUBufferUsage.MAP_READ|GPUBufferUsage.COPY_DST});this.begin();const e=this.eye({m:vp});this.flush();
   const vb=g.d.createBuffer({size:sh.pos.size,usage:GPUBufferUsage.VERTEX|GPUBufferUsage.COPY_DST}),enc=g.d.createCommandEncoder();enc.copyBufferToBuffer(sh.pos,0,vb,0,sh.pos.size);const p=g.pass(enc,'ground',[c],{clear:true,color:[-999,-999,-999,1],depth:g.view(z)});p.setPipeline(this.p.high);p.setBindGroup(0,this.eg,[e]);p.setVertexBuffer(0,vb);p.setIndexBuffer(sh.ib,'uint32');p.drawIndexed(sh.count);p.end();enc.copyTextureToBuffer({texture:c},{buffer:b,bytesPerRow:N*4},[N,N]);g.d.queue.submit([enc.finish()]);await b.mapAsync(GPUMapMode.READ);const h=new Float32Array(b.getMappedRange()).slice();for(const x of [b,c,z,vb,sh.pos,sh.ib])x.destroy();return h}

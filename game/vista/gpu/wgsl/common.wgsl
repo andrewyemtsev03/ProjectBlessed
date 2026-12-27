@@ -1,6 +1,6 @@
 // What every pass knows. The struct Frame is written by gfx.js from the list in frame.js.
 struct Lamp{p:vec4f,c:vec4f,m:vec4f,b:vec4f,s:vec4u,n:vec4f}
-// p: place, radius of the source | c: colour times power just now, range | m: sway of the flame, how bright it is just now | b: what a mirror shows: half width, half height, brightness, 1 = a big flame
+// p: place, radius of the source | c: colour times power just now, range | m: sway of the flame, how much of it the air shows | b: what a mirror shows: half width, half height, brightness, 1 = a big flame
 // s: shadow tiles: first layer, log2 of the tiles in a row, first tile, 1 = casts shadows | n: near and far plane of its maps, pixels of a tile, 1 = lights the air
 @group(0)@binding(0) var<uniform> F:Frame;
 @group(0)@binding(1) var<uniform> L:array<Lamp,35>;// 32 lamps, two that only cast shadows (toll.wgsl), and one for a lamp whose bearer must not stand in its light (lady.wgsl)
