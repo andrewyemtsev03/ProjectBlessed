@@ -22,7 +22,7 @@ html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#cdbf9f;
 <div id="moves"><div id="btn"></div><pre id="log"></pre></div>
 <div id="load"><h1>The two-headed serpent</h1><i><span id="bar"></span></i><p>Lighting the fire</p></div>
 <script type="module">
-const $=s=>document.querySelector(s),KEY='1234567890-=[]UIOJKL;'.split(''),CODE={'-':'Minus','=':'Equal','[':'BracketLeft',']':'BracketRight',';':'Semicolon'};
+const $=s=>document.querySelector(s),KEY='1234567890-=[]UBIOJKL;'.split(''),CODE={'-':'Minus','=':'Equal','[':'BracketLeft',']':'BracketRight',';':'Semicolon'};
 const wait=setInterval(()=>{const V=window.VIEW;if(!V||!window.VISTA?.ready)return;clearInterval(wait);let i=0;for(const [n,t] of Object.entries(V.moves)){const b=document.createElement('button'),k=KEY[i++]||'';b.innerHTML='<i></i> ';b.firstChild.textContent=k;b.append(t);b.onclick=()=>{V.show(n);$('#view').focus()};$('#btn').append(b,document.createElement('br'));const c=CODE[k]||(/\d/.test(k)?'Digit':'Key')+k;if(k)addEventListener('keydown',e=>{if(e.code===c&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)V.show(n)})}},200);
 let slow=false;addEventListener('keydown',e=>{if(e.code==='KeyX'&&!e.repeat&&window.VIEW){slow=!slow;VIEW.slow=slow?.25:1}});
 </script>
