@@ -1,6 +1,6 @@
 // Weapons in two hands: the rules. Plain numbers in, plain numbers out: nothing here knows three.js, a renderer, a page or an enemy. What each weapon is stands in weapons.json.
 // Left button is the left hand's next strike, right button the right hand's. From `flow` on the OTHER hand may strike, only from `again` on the same one: going from hand to hand is quicker by itself, there is nothing to memorise.
-// A click made early is kept for a moment (rhythm.keep), up to two of them if they are for different hands: tapped left-right-left, all three come. Clicking one hand faster than it can strike gains nothing.
+// A click made early is kept for a moment (rhythm.keep, or a slow weapon's own keep), up to two of them if they are for different hands: tapped left-right-left, all three come. Clicking one hand faster than it can strike gains nothing.
 //   const kit=arsenal(json,hero.data.clips)          weapons with their moves, every number filled in
 //   const h=new TwoHands(kit)
 //   h.press('l'), h.release('l')                     the buttons. press gives back false if there is nothing in that hand
@@ -37,7 +37,7 @@ export class TwoHands{
 
  /* ---- buttons ---- */
  press(h){const s=this[h];s.down=true;s.held=0;s.at=++this.count;if(!this.arms(h))return false;this.want(h);return true}
- want(h){const keep=this.kit.rhythm.keep;/* clicked twice running: he insists on that hand, whatever else was meant is off */if(this.before===h)this.queue=this.queue.filter(q=>q.hand===h);this.before=h;const q=this.queue.find(q=>q.hand===h);if(q)q.t=keep;else{this.queue.push({hand:h,t:keep});if(this.queue.length>this.kit.rhythm.queue)this.queue.shift()}}
+ want(h){const keep=this.arms(h)?.keep??this.kit.rhythm.keep;/* clicked twice running: he insists on that hand, whatever else was meant is off */if(this.before===h)this.queue=this.queue.filter(q=>q.hand===h);this.before=h;const q=this.queue.find(q=>q.hand===h);if(q)q.t=keep;else{this.queue.push({hand:h,t:keep});if(this.queue.length>this.kit.rhythm.queue)this.queue.shift()}}
  release(h){this[h].down=false;this[h].held=0}
  // a roll asked for, a wound, a grip: what was meant before it is over
  drop(){this.queue=[];this.l.mem=this.r.mem=0}
