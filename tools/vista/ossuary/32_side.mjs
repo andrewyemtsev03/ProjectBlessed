@@ -1,0 +1,3 @@
+// The approved picture beside our stills, two by two: node 32_side.mjs <folder with stills> <out.jpg> [names, default game,far,game_lit]
+import {createRequire} from 'node:module';import {fileURLToPath} from 'node:url';const sharp=createRequire(process.env.W+'/node/x.js')('sharp'),[d,out,l='game,far,game_lit']=process.argv.slice(2),A=fileURLToPath(new URL('../../../design/approved/place-hand-reliquary-ossuary.png',import.meta.url)),w=1200,h=800,I=await Promise.all([A,...l.split(',').map(n=>`${d}/${n}.jpg`)].map(f=>sharp(f).resize(w,h,{fit:'cover'}).toBuffer()));
+await sharp({create:{width:w*2+8,height:(h+8)*Math.ceil(I.length/2)-8,channels:3,background:'#000'}}).composite(I.map((input,i)=>({input,left:(i%2)*(w+8),top:(i>>1)*(h+8)}))).jpeg({quality:86}).toFile(out);
