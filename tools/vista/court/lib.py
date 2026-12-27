@@ -1,0 +1,47 @@
+# Shared by the build scripts: the stone cutter of the crypt (tools/vista/choir/stonelib.py), and what this place needs besides
+import os,sys
+HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,os.path.normpath(HERE+'/../choir'));sys.path.insert(0,HERE)
+import stonelib as SL
+from stonelib import *
+import numpy as np,json,time
+W=os.environ['W'];SL.SCALE.update(ashlar=2.6,flag=3.2,plaster=3.4,broken=1.8,rock=9.0,sand=4.0,carved=1.68)
+SAND=np.array([.93,.80,.66])     # the tint that turns the stones' own picture into dusty stone
+def V3(*a):return np.array(a,float)
+def save(part,pile):
+    D={}
+    for (o,m),d in pile.get().items():
+        for k,v in d.items():D[f'{o}|{m}|{k}']=v
+    os.makedirs(W+'/raw',exist_ok=True);np.savez(f'{W}/raw/{part}.npz',**D);print(part,sum(len(v) for k,v in D.items() if k.endswith('|F')),'triangles',flush=True)
+def stone(p,obj,rng,size,at,rot=(0,0,0),tone=(1,1,1),kind=1,broken=.35,edge=.028,n=7,rough=.010,mat='ashlar',taper=None):
+    """one whole block, all six sides; at: its middle"""
+    q,F,t=block(rng,size,n,broken,edge,rough)
+    if taper is not None:q=taper(q)
+    loose(p,obj,rng,q,F,t,at,euler(*rot) if len(np.shape(rot))==1 else rot,tone,kind,mat)
+def blockwall(p,obj,rng,a,b,th,hgt,h0=.0,course=.42,length=.85,tone=(1,1,1),cut=None,jit=.03,n=6,broken=.4,fallen=.5,var=.10,rubble=True):
+    """a free wall of whole blocks from a to b (x,z), th thick. hgt(u): how high it still stands at u metres along it; cut(u,y): leave the stone out"""
+    a,b=np.asarray(a,float),np.asarray(b,float);L=np.linalg.norm(b-a);d=(b-a)/L;ang=math.atan2(-d[1],d[0]);y=h0;j=0;top=0
+    us=np.linspace(0,L,200);mx=max(hgt(u) for u in us)
+    while y<mx:
+        c=course*rng.uniform(.82,1.2);e=[-length*rng.uniform(.0,.6)]
+        while e[-1]<L:e.append(e[-1]+length*rng.uniform(.6,1.45))
+        for u0,u1 in zip(e[:-1],e[1:]):
+            u0,u1=max(u0,0),min(u1,L);um=(u0+u1)/2
+            if u1-u0<.16 or (cut and cut(um,y+c/2)):continue
+            h=hgt(um)
+            if y+c*.55>h:continue
+            nt=2 if th>.85 and rng.random()<.5 else 1
+            for k in range(nt):
+                off=(k-(nt-1)/2)*th/nt;q=a+d*um+np.array([-d[1],d[0]])*(off+rng.normal(0,jit*.5));last=y+c*1.6>h
+                t=np.array(tone)*(1+rng.normal(0,var))*(1+rng.normal(0,.02,3))
+                stone(p,obj,rng,(u1-u0-.012,c-.010,th/nt-.008),(q[0],y+c/2,q[1]),(rng.normal(0,.006),ang+rng.normal(0,.012+.05*last),rng.normal(0,.006+.03*last)),t,1,broken+(.8*fallen if last else 0),.03,n)
+        y+=c
+def scatter(p,obj,rng,pts,tone=(1,1,1),size=(.12,.6),mat='ashlar',ground=lambda x,z:0*x,sink=.25,n=5):
+    """fallen pieces lying about, half sunk"""
+    for x,z,k in pts:
+        s=size[0]+(size[1]-size[0])*k;w=s*np.array([rng.uniform(.8,1.5),rng.uniform(.5,.85),rng.uniform(.7,1.1)]);y=float(ground(np.array([x]),np.array([z]))[0])
+        stone(p,obj,rng,w,(x,y+w[1]*(.5-sink*rng.uniform(.4,1.2)),z),(rng.normal(0,.28),rng.uniform(0,TAU),rng.normal(0,.28)),np.array(tone)*(1+rng.normal(0,.13)),1,1.1,.05 if s>.2 else .03,n if s>.18 else 3,mat=mat)
+def quad(p,obj,mat,o,u,v,nu=1,nv=1,tone=(.5,.5,.5),kind=2,uv=3.):
+    """a plain sheet, for what stands behind the stones"""
+    o,u,v=map(lambda a:np.asarray(a,float),(o,u,v));a,b=np.meshgrid(np.linspace(0,1,nu+1),np.linspace(0,1,nv+1));P=o+a.ravel()[:,None]*u+b.ravel()[:,None]*v;I=np.arange(len(P)).reshape(nv+1,nu+1);f=np.c_[I[:-1,:-1].ravel(),I[:-1,1:].ravel(),I[1:,1:].ravel(),I[1:,:-1].ravel()]
+    p.add(obj,mat,P,np.r_[f[:,[0,1,2]],f[:,[0,2,3]]],np.c_[a.ravel()*np.linalg.norm(u),b.ravel()*np.linalg.norm(v)]/uv,tone,kind)
+def both(p,obj,mat,o,u,v,nu=1,nv=1,*a):quad(p,obj,mat,o,u,v,nu,nv,*a);quad(p,obj,mat,o,v,u,nv,nu,*a)          # seen from either side

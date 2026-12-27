@@ -1,0 +1,50 @@
+# The red canyon court: how it is made
+
+The fight place of the Broken Wheels, after `design/approved/place-wheel-red-canyon-court.png`: the courtyard of a ruined caravanserai at the bottom of a red canyon, one hard field of noon sun in deep shade. Nothing is baked in: no light, shadow, dust, heat or wind. Python and Node only, no Blender.
+
+`./build.sh final` makes floor, walls, canyon and walk mesh with their textures (under two minutes; `SKIP_TEX=1` keeps the textures). `env.sh` sets the work folder `$W` and Python `$PY`. Node packages go in `$W/node`: meshoptimizer, @gltf-transform/core, /extensions and /functions, sharp, gltf-validator, playwright-core, three. The CC0 photographs go in `$W/dl` (list in `game/vista/assets/court/CREDITS.md`), the painted pictures and the sculpted models as they came in `$W/ptex` and `$W/tri`. None of these are in the repository.
+
+| Step | Script | Does |
+|---|---|---|
+| 1 | `plan.py` | **the plan**: all measures, the outline of the shadow, writes `anchors.json` |
+| 2 | `02_textures.py` | tiling stones, sand, rock and the carved gate relief |
+| 3 | `10_build.py <part>` (uses `lib.py`, `sandfield.py`) | every stone, the sand, the canyon |
+| 4 | `15_paint.py <part>` | tint, sand and shelter as vertex colours |
+| 5 | `20_pack.mjs` | thins and packs |
+| props | `props/clean.mjs` (settings in `props/pieces.json`) | sculpted models to game pieces with a low version |
+| props | `props/textures.mjs`, `props/sewn.mjs cloth\|clay\|bits` (`NM=$W/node OUT=$W/kit`) | cloth, shards, sacks, carpets, grass, rope, boards, in code. Uses `tools/vista/field/props/kit.mjs` |
+| **placing** | `props/place.mjs` | the placement tool: every piece by hand in the list at its top; sets it on the sand (`heights.py`), writes `dressing.json` and `props.json`, fails if the fight, the entry or a way in is not open |
+
+**Checks:** `32_check.mjs` (how much of the hero the game camera sees from 276 places, and holes to the sky), `33_validate.mjs` (glTF validator and the budgets), `props/place.mjs`.
+**Looking, all hidden:** `31_shots.mjs <out> all 1600x900 dress=1` (one plain hard sun from the agreed direction), `props/stills.sh <out>`, `41_game.mjs` (the real WebGPU renderer; `40_place_test.js` is only a stand-in place). Stills in `shots/`.
+**Walking:** serve the repo root, open `/tools/vista/court/30_view.html?dress=1&walk=1`. WASD or arrows, Shift runs.
+
+## Measures
+Metres, Y up, camera looks toward -Z, screen right +X. Origin in the middle of the court, flagstones at y 0.
+
+| | |
+|---|---|
+| Open fight | 26 (X) x 22 (Z). Sand covers 38 % of it, .38 high at most; no other thing over .17 |
+| Left building | face at x -15.6, z -13.7 to 2.0, four arches, gallery at 5.15, upper wall set back to x -17.45, up to 9.9 high. Its bays are closed by one solid (`left_wall`): nobody goes in |
+| Hero enters | (0.6, 16.8), through the breach in the near wall |
+| Sun | travels (0.16, -0.866, 0.4737): 60 degrees high, from the back-left |
+| Shadow | made by the rim of the canyon (up to 60 m) and a rock bridge at 45 m. **The shadow camera must cover `anchors.json` > `sun.cast_box`**, or the hard edge is gone |
+| Ways in for the pack | gate, back-left; back arcade; passage on the right (`ways_in`) |
+| Blocks | `anchors.json` > `solids` and `dressing.json` > `solids`: hero and rolling wheel. `low`: a wheel or hero could be lifted over it. `slows`: thorns. A box is turned like three.js `rotation.y` |
+
+## For the renderer
+- `COLOR_0`: rgb tint, a = sand (0 bare, 1 buried .12 m or more). `COLOR_1` (the attribute `color_1` in three.js): r = where sand falls and piles, g = shelter from the sky.
+- Cloth, rope, grass and thorns: `TEXCOORD_1` x = how far a point can move (0 held, 1 free), y = its phase. Torn tails are nodes of their own, origin where they hang.
+- `anchors.json` > `sand_falls`: where sand trickles from ledges, from, to, width. `perches`: where birds can sit.
+- Low versions sit in the same file as a second scene: `gltf.scenes[1]`, node `<prop>_low`, same material. `gltf.scene` alone draws only the full one.
+- One glTF file holds several props in `cloth`, `clay` and `bits`: take the node with the prop's name.
+
+## Budgets
+| | MB | triangles |
+|---|---|---|
+| floor.glb | 14.3 | 283,993 |
+| walls.glb | 16.9 | 292,420 |
+| canyon.glb | 7.8 | 123,744 |
+| 28 prop files (47 props) | 24 | 125 placed pieces: 993,300; all low 456,596 |
+
+The placed place is about 1.69 million triangles, 1.16 million with every low version. All files 63 MB, 45 of them textures.
