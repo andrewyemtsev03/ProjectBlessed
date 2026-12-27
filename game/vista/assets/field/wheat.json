@@ -1,0 +1,128 @@
+{
+ "note": "Hand-drawn in tools/vista/field/plan.py. Pictures: north (-Z) is up, west (-X) left, data not colour (no sRGB, no premultiplied alpha)",
+ "extent": [
+  -64.0,
+  64.0
+ ],
+ "size": 1024,
+ "maps": {
+  "wheat.webp": {
+   "r": "how tall it stands, x 1.6 m; 0: none",
+   "g": "how flat it lies, 0 upright .. 1 on the ground",
+   "b": "burnt: above 0.5 ash, 0.1 to 0.5 the fringe that stands half eaten"
+  },
+  "wheat_lean.webp": {
+   "r": "which way it lies, x = r*2-1",
+   "g": "z = g*2-1",
+   "b": "mown: only stubble"
+  }
+ },
+ "stand": {
+  "file": "wheat_stand.bin",
+  "count": 43988,
+  "stride": 20,
+  "type": "int16 x 10, little endian",
+  "fields": [
+   "x /500 m",
+   "y /2000 m",
+   "z /500 m",
+   "rotationY /10000 rad",
+   "height scale /10000",
+   "width scale /10000 (x and z)",
+   "lean /10000 rad, towards its own +X, on top of the shape of the model",
+   "burnt /10000: 0 straw .. 1 charred",
+   "tone /10000: how light this clump is, 0.6 .. 1.2, in bands along the rows",
+   "a number of its own /10000, 0 .. 1"
+  ],
+  "order": "by kind, inside a kind from the middle outwards: to draw only what is near, draw the first n"
+ },
+ "kinds": [
+  {
+   "name": "wheat_a",
+   "first": 0,
+   "count": 12424,
+   "within_20m": 1323,
+   "within_35m": 5569
+  },
+  {
+   "name": "wheat_b",
+   "first": 12424,
+   "count": 17261,
+   "within_20m": 1828,
+   "within_35m": 7889
+  },
+  {
+   "name": "wheat_c",
+   "first": 29685,
+   "count": 4579,
+   "within_20m": 467,
+   "within_35m": 2048
+  },
+  {
+   "name": "wheat_d",
+   "first": 34264,
+   "count": 6968,
+   "within_20m": 751,
+   "within_35m": 3253
+  },
+  {
+   "name": "wheat_flat",
+   "first": 41232,
+   "count": 1422,
+   "within_20m": 235,
+   "within_35m": 959
+  },
+  {
+   "name": "wheat_burnt",
+   "first": 42654,
+   "count": 447,
+   "within_20m": 435,
+   "within_35m": 447
+  },
+  {
+   "name": "stubble_a",
+   "first": 43101,
+   "count": 122,
+   "within_20m": 66,
+   "within_35m": 122
+  },
+  {
+   "name": "stubble_b",
+   "first": 43223,
+   "count": 243,
+   "within_20m": 86,
+   "within_35m": 198
+  },
+  {
+   "name": "stubble_burnt_a",
+   "first": 43466,
+   "count": 360,
+   "within_20m": 356,
+   "within_35m": 360
+  },
+  {
+   "name": "stubble_burnt_b",
+   "first": 43826,
+   "count": 162,
+   "within_20m": 160,
+   "within_35m": 162
+  }
+ ],
+ "models": {
+  "file": "wheat.glb",
+  "levels": "<name>: close, <name>_low: the game camera, <name>_far: from about 30 m on (stubble has none)",
+  "origin": "middle of the clump on the soil",
+  "leans_to": "+X. The bend turns round the Z axis of the model",
+  "bend": {
+   "attribute": "_BEND vec4 (three.js: _bend)",
+   "channels": [
+    "root x",
+    "root z",
+    "t: 0 at the root, 1 at the tip of the ear",
+    "a number of its own for each stalk, 0..1, to shift time and stiffness"
+   ],
+   "formula": "q = position - (rootx,0,rootz); a = angle*t^1.6; turn q by a round the level axis across the wind; add the root again. Lengths stay true up to about 80 degrees; stubble carries t up to 0.12 only"
+  },
+  "material": "field_wheat: one picture for all, cut out at 0.42, seen from both sides"
+ }
+}
