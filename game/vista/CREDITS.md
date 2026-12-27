@@ -35,6 +35,9 @@ The Bottled Hand (`assets/hand/`, `js/bottledhand.js`): made by the studio, part
 
 Our Lady of the Fallen Window and her pillars (`assets/lady/`, `js/lady.js`): made by the studio, partly with Meshy and ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/lady/CREDITS.md`.
 
+## Glassworks
+The Last Door's glassworks (`assets/glassworks/`): made by the studio in code, partly with Tripo from pictures painted with ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/glassworks/CREDITS.md`.
+
 ## Sound
 Wind, fire, chains, cloth, steps, drips, snow slides and crows in `snd/`, played by `js/sound.js`. Sources and licences are in `snd/` (see the credits file there).
 
