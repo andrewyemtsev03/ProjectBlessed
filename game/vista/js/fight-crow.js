@@ -24,7 +24,7 @@ export class Mind extends Foe{
  get fury(){return this.f.hp<W.hp*W.fury}
  // on another height than he, or fallen: his steel does not reach there
  low(){return Math.abs(this.pos.y-this.f.y)>=1.3||!!this.F.fallen}
- // in a place without a fence the hero may run away from him: too far from his post, or the hero out of his sight, he gives up, hops home and sleeps
+ // in a place without a fence the hero may run away from him: too far from his post, or the hero out of his sight, he gives up, hops home and sleeps. And there he is whole again: a fight one stays in never heals him, one that is left starts over (fight-foe.js)
  lost(d,far){return this.off_=!!this.world.place.verge&&(this.off_?d>W.see||far>W.leash:d>W.lose||far>W.leash*1.6)}
  near(){const f=this.f,p=this.pos;return cl(1-Math.hypot(p.x-f.x,p.z-f.z)/18)**1.4}
  jolt(x,z,px){const l=Math.hypot(x,z)||1;this.fx.jolt(x/l,z/l,px*this.near())}
