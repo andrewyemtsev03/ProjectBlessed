@@ -9,11 +9,23 @@ Forty-seven metres, a head at each end, no tail: ice at end 0, fire at end 1. Af
 | `game/vista/js/serpent.js` | her: moves, temper, the waking, the death, what others ask her for. The interface stands at the top |
 | `js/serpent-hunt.js` | her own head for a fight: hem, strike, follow, give up. `new Hunt(s)`, then `h.step(dt, {x, z})` before `s.update`. A fight may use other rules |
 | `js/serpent-spine.js` | how she lies and bends. Plain numbers |
-| `js/serpent-body.js` | lays 113,000 triangles of armour along her out of two sculpted scales, hangs the icicles |
+| `js/serpent-body.js` | her hide: rows of broad keeled scales laid like tiles, belly shields, the crest; icicles, hoarfrost, molten drool, the living eyes and their lids. Everything is computed once, at the start (a tenth of a second) |
 | `gpu/foes/serpent-gl.js`, `gpu/wgsl/serpent.wgsl` | her surfaces, and the one pass on the card that bends all of it |
 | `gpu/foes/serpent-field.js` | the wheat she presses flat, singes and marks as frozen |
 | `js/serpent-stage.js`, `serpent.html` | only for looking at her |
-| `assets/serpent/serpent.glb` | two heads, one sheet of scales, 12.2 MB |
+| `assets/serpent/serpent.glb` | two heads, one sheet with four scales (frosted, wet, burnt, belly), 14.1 MB |
+
+## How big she is
+
+Her body is 2.0 m thick (`GIRTH` 1.0 is the radius; `girth(s)`: .87 at the necks, 1.08 in the middle) and lies pressed flat, 1.6 to 1.7 m high: taller than the back of a horse. Either head is sculpted from the snout 6 m back, where the scales of the body begin; the skulls alone are some 3 m long and 2.8 m wide over their horns. Whoever kept a number for how thick she is: read `s.body[i*4+3]` or `girth(s)` instead.
+
+## How her hide is made
+
+- **The lattice** (`serpent-body.js`): a row every `PITCH` .42 m, ten scales round her, every second row half a scale further, each scale 1.2 m long and nearly 1 m wide: every place is covered two to three times. The tips point away from the heads. At the middle the ice coat lies over the fire coat.
+- **She bends, they slide.** `wgsl/serpent.wgsl` holds a scale at its root and lays it along her as far as it is long. On the outside of a bend the rows draw apart, on the inside they run in under each other; nothing is stretched. How far they have drawn apart goes to the surface as the length of the normal.
+- **Shade and glow between scales** need no neighbour: the surface knows the lattice and works out how far it is to the rim of the scales on top, and to its own.
+- **Weight:** what lies on the ground is flat below and broad at the sides (`A.a.w`).
+- **The climate** (`Skin.climate`): one number wanders along her with noise in it, and everything reads it: frost and rime, clear ice, wet slate, coal, hair cracks, open seams. No border anywhere.
 
 ## For the fight
 
@@ -52,25 +64,29 @@ The owner's rule: she may stand in his way, and getting away may be hard, but th
 - **Out in the wheat** she runs him down and circles him. From 26 m from her ring she gets slower, at 46 m (`FAR`) she turns back, coils up and sleeps. Come within 18 m of her on her way and she turns on you again.
 - **Dead** her ring falls open: he never stands inside a corpse.
 
-Measured by `moves.mjs` in 180 fights (4.6 m/s, no roll, he starts to run after some seconds of fighting). One who looks for the hole is out after 2 to 16 s, mostly 3 to 5. One who runs one way whatever stands there, after 2 to 46 s, mostly 5 to 8. If she never strikes and only guards, 2 to 29 s, mostly 8. Longest without any way out at all: 4.2 s.
+Measured by `moves.mjs` in 210 fights (4.6 m/s, no roll, he starts to run after some seconds of fighting). One who looks for the hole is out after 1 to 11 s, mostly 3 to 5. One who runs one way whatever stands there (and picks another after ten seconds before a wall), after 1 to 32 s, mostly 4 to 6. If she never strikes and only guards, 2 to 42 s, mostly 4 to 10. Longest without any way out at all: 4.8 s.
+
+**Nobody stays inside her:** whoever two coils close on is thrown clear to the nearest free place by `s.shove`, within .13 s.
 
 **The place has to play along:** no bounds round the ring, and ground to walk on out to 50 m and more. On her page the field's own ground ends 56 m from the middle, and there he stops.
 
 **The waking** (`s.play('wake')`, 8.9 s): `tremble` 0, `ice_head_up` 1.7, `ice_eyes_open` 2.9, `fire_head_up` 3.9, `fire_eyes_open` 4.35, `both_see` 5.5, `scream` 6.35, `scream_ends` 8.1, `moving` 8.15 (from here `state` is `'fight'` and she hems him in).
 **The end** (12.5 s): `dying` 0, `turn_on_each_other` 1.5, `bite_each_other` 3.35, `freezes` and `burns` 3.5, `falls` 7.1 (her ring falls open until 9), `falls_still` 8.0, `dead` 12.5.
-**Other events:** `bite_winds/goes/hits`, `slam_winds/goes/hits`, `head_lies`, `head_rises`, `ground_hit {strength, r}`, `breath_winds/on/off`, `rears`, `hisses`, `recoils`, `stunned`, `head_falls`, `sweep_winds/goes/ends`, `loop_winds/goes/shuts/opens`, `swap_goes/ends`, `twin_winds`, `turns_round`, `tires`, `recovers`, `uncoils`, `sleeps`.
+**Other events:** `bite_winds/goes/hits`, `slam_winds/goes/hits`, `head_lies`, `head_rises`, `ground_hit {strength, r}`, `breath_winds/on/off`, `rears`, `hisses`, `recoils`, `stunned`, `head_falls`, `sweep_winds/goes/ends`, `loop_winds/goes/shuts/opens`, `swap_goes/ends`, `twin_winds`, `turns_round`, `tires`, `recovers`, `uncoils`, `sleeps`, `rattle {head}` (the scales of that neck begin to rattle: threat, scream, slam, the wind-up of bite and breath).
 **Pace:** he runs 4.6 m/s; she chases at 6.4 (4.0 far from home), circles at 4.6, hems him in at 5.2 and up to 8.2 when he runs for the hole, rushes at 12.5, goes home at 4.8.
 
 ## For whoever draws frost, fire, steam and breath
 
-`s.heads.x`: `mouth`, `fangs[2]`, `eyes[2]`, `dir`, `jaw`, `throat`, `breath {on, k, origin, dir, reach, half}`. `s.body` with `s.count` points `x y z radius`; place along her `k = i / (count - 1)`: up to .4 ice, .4 to .6 steams, from .6 fire. `s.speed[i]`, `s.shiver`, `s.breathing`, `s.press` (what she lies on and which way she goes). The wheat's clumps carry how frozen they are, 0..1, in the twelfth number of `world.own.wheat.I`: `wheat.wgsl` does not read it yet.
+`s.heads.x`: `mouth`, `fangs[2]`, `eyes[2]`, `dir`, `jaw`, `throat`, `breath {on, k, origin, dir, reach, half}`. `s.body` with `s.count` points `x y z radius`; place along her `k = i / (count - 1)`: up to .4 ice, .4 to .6 steams, from .6 fire. `s.speed[i]`, `s.shiver`, `s.breathing`, `s.press` (what she lies on and which way she goes), `h.lid`, `h.gaze`, `h.slit`, `h.rattle`.
+
+Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, needles of rime), `.cold` (icicles), `.drool`, `.eye`. Each `userData.o.paint` leaves `o.mask = {k, cold, hot, ice, glow, wet}` for whoever wraps it, all 0..1 at this place: `k` along her, `cold` how thick with frost, `hot` how much of her fire comes through, `ice` how much clear ice (1: icicle, fang, rime needle), `glow` how hot a crack or the drool is, `wet` a skin of water (the middle that steams, the inside of the mouths). `w.serpent` is she, once she has entered. The wheat's clumps carry how frozen they are, 0..1, in the twelfth number of `world.own.wheat.I`: `wheat.wgsl` does not read it yet.
 
 ## Tools
 
 | Command | Does |
 |---|---|
-| `node tools/vista/serpent/moves.mjs [move]` | plays every move without a picture and measures her: length, tightest bend, where bites land, when events come. Then 70 fights with somebody who wants to get away, and 24 deaths round him. Half a minute, its tests side by side. `moves.mjs out 300` plays other fights |
-| `bash tools/vista/serpent/shots.sh out [names]` | the stills and strips of `shots/`, out of sight, some minutes for all. `escape.jpg`: played with real keys, from the fire to the wheat |
+| `node tools/vista/serpent/moves.mjs [move]` | plays every move without a picture and measures her: length, tightest bend, where bites land, when events come. Then 70 fights with somebody who wants to get away, and 24 deaths round him. Half a minute, its tests side by side. `moves.mjs out 300` (`outeyes`, `outslow`, `outhem`, `outrun`) plays other fights |
+| `bash tools/vista/serpent/shots.sh out [names]` | the stills and strips of `shots/`, out of sight, some minutes for all. `beside_approved`, `heads_before_after`, `blend` (six places along her) and `bend` (her tightest bends on the ground) are put together from single stills of `see.mjs`. `escape.jpg`: played with real keys, from the fire to the wheat |
 | `node tools/vista/serpent/see.mjs name:js` | any picture of her page |
 | `heads.py`, `bake_head.py`, `scales.py`, `maps.py`, `pack.mjs` | from Tripo's files to `serpent.glb` |
 
@@ -78,13 +94,13 @@ Measured by `moves.mjs` in 180 fights (4.6 m/s, no roll, he starts to run after 
 
 | | Triangles |
 |---|---|
-| Armour, near / far | 113,832 / 14,688 |
-| Hide beneath, icicles | 5,400 + 4,935 |
-| Ice head, near / far / shadow | 43,590 / 14,999 / 10,370 |
-| Fire head, near / far / shadow | 43,927 / 15,000 / 5,063 |
-| All of her at her fullest / what throws shadows | about 212,000 / 22,057 |
+| Hide, near / far | 94,254 / 9,602 |
+| Tube beneath, icicles, rime, eyes and lids, drool | 5,400 + 14,351 + 348 + 1,720 + 1,482 |
+| Ice head, near / far | 46,659 / 15,000 |
+| Fire head, near / far | 46,057 / 15,000 |
+| All of her at her fullest / what throws shadows | about 210,000 / 18,778 |
 
-At 2560x1440, High, RTX 4070: she costs .1 to .6 ms on the card and .4 ms on the processor.
+Processor: .46 ms a picture (the slowest of a hundred 1.6). Graphics card, 2560x1440, High, RTX 4070, both heads threatening before the game's camera: 10.3 ms the whole picture with her, 10.0 without, so about .3 ms (the fastest quarter of 10 samples each; the card was not idle all the time).
 
 ## Done
 
@@ -99,5 +115,4 @@ At 2560x1440, High, RTX 4070: she costs .1 to .6 ms on the card and .4 ms on the
 - Breath, freezing mist, steam, flames on her flanks and molten drops: data is there, nothing is drawn
 - Frost on the wheat behind the ice end: the number is written, the wheat's shader has to read it
 - Wheat in front of her does not yet part before she touches it
-- When she crosses her own body quickly the crossing neck can hop up within one picture (seen in the sweep inside her lair)
 - Sound, and the rules of the fight
