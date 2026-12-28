@@ -35,7 +35,7 @@ export async function cast({ctx,place}){const s=stage.enemy=await createSerpent(
 export const enter=w=>stage.enemy.enter(w);
 
 export class Mind extends Foe{
- constructor(F){super(F);const s=this.s=this.body;this.max=W.hp.ice+W.hp.fire;this.words={over:['Neither fire nor frost','Press R to face her again'],dead:['She coils up again','Every soul comes back']};this.ground=airOf(s);this.ground.onEvent(e=>{if(e.name==='steam_bursts')this.note('steam',{x:+e.x.toFixed(1),z:+e.z.toFixed(1)})});this.voice=hear(s,F.V.ear,{out:()=>F.snd.out});this.run=F.rule.SPEED;this.next=[];this.lampUp=[0,0];this.hunt=new Hunt(s,{far:W.far});s.onEvent(e=>this.heard(e));this.bars()}
+ constructor(F){super(F);const s=this.s=this.body;this.max=W.hp.ice+W.hp.fire;this.words={over:['Neither fire nor frost','Press R to face her again'],dead:['She coils up again','Every soul comes back']};this.ground=airOf(s);this.ground.onEvent(e=>{if(e.name==='steam_bursts')this.note('steam',{x:+e.x.toFixed(1),z:+e.z.toFixed(1)})});this.voice=hear(s,F.V.ear,{out:()=>this.room(F.snd)});this.run=F.rule.SPEED;this.next=[];this.lampUp=[0,0];this.hunt=new Hunt(s,{far:W.far});s.onEvent(e=>this.heard(e));this.bars()}
  reset(){const s=this.s;s.sleep();this.ground.clear();this.turned=[0,0];this.lay=[0,0];this.climb=false;this.push=0;this.leave=0;this.rests=0;this.let=false;this.seen=new Set();this.through=new Set();this.used={};this.last='';this.phase=1;this.shown2=new Set();this.turning=false;this.wait=0;this.calm=false;this.chill=0;this.hop=0;this.tick={breath:0,ground:0,frost:0};this.lost=null;this.fresh=true;this.white=0;this.life={ice:{hp:W.hp.ice,down:0,broken:false},fire:{hp:W.hp.fire,down:0,broken:false}};this.F.rule.SPEED=this.run;
   this.F.f={x:0,y:0,z:5,face:0,hp:this.max,state:'sleep',st:0,dead:false,r:.8,hide:.9,head:null,part:'body',near:9};this.F.world.own?.lanes?.clear();this.aim()}
  get tempo(){return this.phase>1&&this.s.state==='fight'?W.tempo:1}
@@ -84,6 +84,9 @@ export class Mind extends Foe{
 
  // a head that runs brushes him to the side; it does not carry him along on its nose
  aside(dt){const s=this.s,p=this.pos;if(s.v<5&&!(s.act==='loop'&&!s.B?.shut))return false;const q=s.near(p.x,p.z),e=q.k<.5?0:1,run=s.act?s.B.e:s.drive.lead??s.way.lead;if(q.d>=.34||e!==run||(e?47-q.s:q.s)>10.6)return false;const N=s.necks[e],n=N.x.length-1,i=Math.max(1,Math.min(n,Math.round((e?q.s-36.5:10.5-q.s)/.5))),x=(N.x[i]-N.x[i-1]),z=(N.z[i]-N.z[i-1]),l=Math.hypot(x,z)||1,ux=z/l,uz=-x/l,c=(p.x-q.x)*ux+(p.z-q.z)*uz,w=this.F.want,mid=s.act==='loop'&&Math.abs(c)<.7*s.body[q.i*4+3],/* she throws a loop and meets him full on: who runs is thrown out of it, who stands there into it */out=mid?((p.x-s.B.p.x)*ux+(p.z-s.B.p.z)*uz>=0?1:-1)*(this.F.state==='dodge'||w&&(w[0]||w[1])?1:-1):c<0?-1:1,k=out*Math.min(dt*9,mid?1:.34-q.d+.1);p.x+=ux*k;p.z+=uz*k;return true}
+
+ // the storm goes out by a door of its own: her scream and its wind together went over full scale. Behind the fight's limiter there is a little room for it
+ room(d){if(d.out&&d.lim&&!d.door){const g=d.door=d.c.createGain();g.gain.value=.84;d.lim.disconnect();d.lim.connect(g);g.connect(d.c.destination)}return d.out}
 
  /* ---- what she does ---- */
  rouse(){const s=this.s;if(s.state!=='sleep')return;if(this.fresh){s.play('wake');this.wait=W.wake.rest;this.calm=true;this.note('wakes')}else this.again()}
