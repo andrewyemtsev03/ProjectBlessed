@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 const {Quaternion,Vector3}=THREE;
 
-const BRACE=.18, BEAT=.25, GROW=[0,.50,1.10,1.75], READY=3*BEAT, TOP=.30, CONTACT=.55, CLIP='thorn_cleave';
+const BRACE=.18, BEAT=.60, GROW=[0,.50,1.10,1.75], READY=3*BEAT, TOP=.30, CONTACT=.55, CLIP='thorn_cleave';
 const smooth=(a,b,t)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)};
 const turn=a=>Math.atan2(Math.sin(a),Math.cos(a));
 
@@ -202,7 +202,7 @@ export class ThornCleave{
    if(F.input.seen&&Math.hypot(dx,dz)>.25)F.turn+=Math.max(-dt*3,Math.min(dt*3,delta));
    F.face=F.turn;
    const age=n.age;
-   // Each short surge lands on the quarter second. Between them the
+   // Each short surge lands on its beat. Between them the
    // silhouette stays still, including an indefinite hold after beat three.
    const beat=Math.min(3,Math.floor((age+1e-6)/BEAT));
    if(beat>n.beat){
