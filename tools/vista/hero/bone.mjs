@@ -5,6 +5,7 @@
 //   size how grown the arm is at a time of the clip (wear.js: grow)
 import {grabbed} from './grabbed.mjs';
 // how far the point is from the fist, grown and his own (assets/relics/bone: extras.tip)
+const TT=.26,HB=.29,HF=.2,HK=.5;
 export const TIP=5.87,LEFT={torch:[3.52,.514],dagger:[2.67,.358]};
 const g=(x,y,z)=>[x,y,z,1],a=(az,el)=>[az,el,0,1],f=(x,z,y=.135)=>[x,y,z,1],cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)};
 const ARMS={dw:1,LD:1,Re:[-.35,-.35,-.6],Le:[.35,-.35,-.6]};
@@ -132,8 +133,8 @@ export const BONE={
  // and torn out of the ground, round to his other side: what is before him is swept away with fire
  bone_swing_l:{hand:'l',to:'U',len:2.0,wind:.06,hit:.66,cut:.76,flow:.92,again:.92,late:1.14,home:1.74,free:.50,power:.9,on:'body',lowL:.24,from:{T:[0,[[0,SMASHED]]]},keys:[
   [.22,{y:.66,x:.07,z:.02,r:[20,28,-3],s:[26,24,-4],h:[-24,-36,0],LH:g(1.32,.86,.72),B:b(52,-7),Le:[.5,-.3,-.3],RH:g(-.98,.98,1.08),A:a(-72,-3)}],
-  [.44,{y:.665,x:.11,z:-.03,r:[16,50,-4],s:[20,42,-6],h:[-18,-68,0],LH:g(1.16,1.02,-1.04),B:b(158,-1),Le:[.35,-.35,-.6],RH:g(-.52,1.10,1.36),A:a(-50,-1),RF:f(-.42,-.36,.18)}],
-  [.51,{y:.655,x:.08,z:.0,r:[18,34,-3],s:[20,42,-5],h:[-20,-56,0],LH:g(1.28,1.02,-.80),B:b(152,-1),RH:g(-.76,1.08,1.24),A:a(-60,-1.5),RF:f(-.44,-.30,.18)}],
+  [.44,{y:.665,x:.11,z:-.03,r:[16,50,-4],s:[20,42,-6],h:[-18,-68,0],LH:g(1.16,1.02,-1.04),B:b(158,-1),Le:[.35,-.35,-.6],RH:g(-.50,1.10,1.28),A:a(-50,-1),RF:f(-.42,-.36,.18)}],
+  [.51,{y:.655,x:.08,z:.0,r:[18,34,-3],s:[20,42,-5],h:[-20,-56,0],LH:g(1.28,1.02,-.80),B:b(152,-1),RH:g(-.73,1.08,1.19),A:a(-60,-1.5),RF:f(-.44,-.30,.18)}],
   [.57,{y:.64,x:.0,z:.04,r:[20,8,0],s:[20,30,-2],h:[-22,-30,0],LH:g(1.44,.98,.0),B:b(116,-1),RH:g(-1.24,1.03,.78),A:a(-82,-2),RF:f(-.44,-.38),rw:-40}],
   [.62,{y:.64,x:-.03,z:.10,r:[20,-12,1],s:[22,8,2],h:[-22,-2,0],LH:g(1.10,.97,.94),B:b(64,-1),RH:g(-1.42,1.04,.02),A:a(-106,-2)}],
   [.66,{y:.645,x:-.05,z:.12,r:[20,-24,2],s:[22,-8,3],h:[-22,14,0],LH:g(.44,.98,1.42),B:b(10,-1),RH:g(-1.34,1.06,-.42),A:a(-122,-2),Le:[.3,-.6,.5]}],
@@ -152,7 +153,7 @@ export const BONE={
    [.30,{_:1,LF:f(.42,.42)}],[.37,{_:1,LF:f(.39,.26,.20)}],[.44,{y:.82,x:.03,z:-.06,r:[-4,6,-2],s:[-8,4,-3],h:[-4,-4,0],RH:g(-.66,2.36,.24),A:a(-184,48),Re:[-1,.1,-.3],LH:g(1.12,2.0,-.36),B:b(-20,134),Le:[1,-.1,-.3],LF:f(.36,.10),lw:4,RF:f(-.44,-.38),rw:-40}]]],
   G:[.14,[[0,{...GROUND,A:a(-174,185.8),B:b(-81,140)}],[.24,{y:.68,x:0,z:.06,r:[18,-4,0],s:[24,-4,0],h:[-22,4,0],RH:g(-1.10,1.26,1.28),A:a(-175,152),LH:g(1.28,1.42,-.24),B:b(-62,132),RF:f(-.36,.08,.20),rw:-14}],[.38,{_:1,RF:f(-.44,-.38),rw:-40}],
    [.42,{_:1,LF:f(.34,-.34)}],[.48,{_:1,LF:f(.35,-.12,.20)}],[.55,{y:.82,x:0,z:-.06,r:[0,0,0],s:[-4,0,0],h:[-8,0,0],RH:g(-.92,2.36,.40),A:a(-178,92),Re:[-1,.1,-.3],LH:g(1.12,2.06,-.32),B:b(-25,132),Le:[1,-.1,-.3],LF:f(.36,.10),lw:4,RF:f(-.44,-.38),rw:-40}]]],
-  T:[.12,[[0,SMASHED],[.24,{LF:f(.36,.56),y:.68,x:.02,z:.08,r:[16,2,-1],s:[20,4,-1],h:[-22,-2,0],LH:g(1.06,1.40,1.18),B:b(0,42),RH:g(-1.38,1.20,-.46),A:a(-128,12)}],
+  T:[.12,[[0,SMASHED],[.24,{LF:f(.36,.56),y:.68,x:.02,z:.08,r:[16,2,-1],s:[20,4,-1],h:[-22,-2,0],LH:g(1.06,1.40,1.18),B:b(0,42),RH:g(-1.24,1.24,-.32),A:a(-128,12)}],
    [.36,{_:1,LF:f(.36,.34,.22)}],[.50,{LF:f(.36,.10),lw:4,y:.82,x:0,z:-.07,r:[-2,0,0],s:[-6,0,0],h:[-6,0,0],LH:g(.94,2.34,.28),B:b(0,96),Le:[1,-.1,-.3],RH:g(-1.06,2.12,-.40),A:a(-160,40),Re:[-1,-.1,-.3]}]]],
   U:[.14,[[0,SWUNG],[.24,{LF:f(.36,.56),y:.70,x:-.02,z:.06,r:[8,-18,2],s:[10,-14,2],h:[-14,18,0],LH:g(.0,1.72,1.24),B:b(-72,54),Le:[.7,-.4,.4],RH:g(-1.16,1.36,-.76),A:a(-154,14)}],
    [.36,{_:1,LF:f(.36,.34,.22)}],[.50,{LF:f(.36,.10),lw:4,y:.82,x:.0,z:-.07,r:[-2,-2,0],s:[-6,-2,0],h:[-6,2,0],LH:g(.92,2.32,.18),B:b(-20,98),Le:[1,-.1,-.3],RH:g(-1.04,2.14,-.40),A:a(-168,40),Re:[-1,-.1,-.3]}]]],
@@ -200,5 +201,10 @@ export const bone=(THREE,node,names,S,hold,idle,only,CLIPS,put,back)=>{let W=way
       if(pass)plan.arm(S_,k,c_,d,{},pole,1,null,N,i);else plan.ask(S_,k,c_,d,{},pole,1,null,N,i);}
      if(pass)l.push({h:p.h,q:names.map(n=>node[n].quaternion.clone()),sq:own});back();}
     if(!pass)plan.solve({[N]:{len:c.len,fps,loop:c.loop}});}
-   out[N]={at:t=>l[Math.min(F,Math.round(t/c.len*F))],len:c.len,fps,loop:c.loop,torch:0,only:ARM,own:[],frames:l,extra:{part:true}};}}
+   out[N]={at:t=>l[Math.min(F,Math.round(t/c.len*F))],len:c.len,fps,loop:c.loop,torch:0,only:ARM,own:[],frames:l,extra:{part:true}};}
+  // the roll. Out of a blow the arms have a long way to where he rolls between them: they turn from how it has left them (its own last picture), what lies on the far side comes over in front of him. At the end they begin to go home
+  const R=out.bone_roll;if(R){const all=q=>ARM.map(n=>node[n].getWorldQuaternion(new THREE.Quaternion())),seen=c=>{const p=c;put({...p,sq:null});const q=all();back();return q},of=(n,t)=>out[n]&&seen(out[n].at(t)),L={S:['bone_sweep_r'],G:['bone_slam_r_S'],T:['bone_smash_l'],U:['bone_swing_l_T'],W:['bone_both']};for(const k in L)L[k]=of(L[k][0],BONE[L[k][0].replace(/_[ST]$/,'')].flow+(k==='G'||k==='U'?.0:0));
+   const home=of('bone_idle',0),body=i=>CLIPS.roll.at(Math.min(i/(R.frames.length-1)*R.len,R.len-1e-4)),base=R.frames.map((p,i)=>{const b=body(i);put({...b,sq:null});ARM.forEach(n=>node[n].quaternion.copy(p.q[names.indexOf(n)]));node.Hips.updateWorldMatrix(true,true);const q=all();back();return q}),bend=(a,m,b,t)=>m?a.clone().slerp(m,t).slerp(m.clone().slerp(b,t),t):a.clone().slerp(b,t);
+   for(const k of ['',...Object.keys(L)]){const from=L[k],m=k==='S'?L.G&&[...L.G.slice(0,3),...home.slice(3)]:k==='U'?L.T&&[...home.slice(0,3),...L.T.slice(3)]:null;if(k&&(!from||(k==='S'||k==='U')&&!m))continue;const l=base.map((q,i)=>{const T=i/60,b=body(i);put({...b,sq:null});ARM.forEach((n,j)=>{let w=q[j].clone();if(from)w=bend(from[j],m?.[j],w,ss(T/((k==='U'?j<3:k==='S'&&j>2)?.15:TT)));w.slerp(home[j],HK*ss((T-HB)/HF));const o=node[n];o.quaternion.copy(o.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(w)).normalize();o.updateWorldMatrix(false,true)});const p={h:b.h,q:names.map(n=>node[n].quaternion.clone()),sq:own};back();return p});
+    out['bone_roll'+(k&&'_'+k)]={...R,at:t=>l[Math.min(l.length-1,Math.round(t*60))],frames:l}}}}
  return out};
