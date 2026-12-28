@@ -81,6 +81,21 @@ export const JAWS={
  // over and over: drawn half together by it, thrown open again
  air_tumble:{len:.8,loop:1,fade:.10,events:[],keys:T([0,{...O,s:[24,-10,-8],h:[28,0,0],R:[-.32,-.06,.42],Rd:[-.4,.3,.9],L:[.30,.02,.46],Ld:[.3,.6,.75],lf:[.10,-.52,.48],rf:[-.09,-.62,.36],lk:[.2,.1,1],rk:[-.2,.1,1],lp:25,rp:35}],
   [.26,{s:[-18,14,-10],h:[-16,10,0],R:[-.52,.16,-.06],Rd:[-.8,.5,-.3],L:[.50,.16,-.10],Ld:[.85,.45,-.3],lf:[.20,-.68,-.10],rf:[-.16,-.50,.44],lp:40,rp:20}],[.52,{s:[18,-14,10],h:[14,-12,0],R:[-.46,-.16,.24],Rd:[-.7,-.3,.6],L:[.42,.24,.20],lf:[.12,-.40,.46],rf:[-.16,-.70,-.06],lp:15,rp:45}],[.8,'first'])},
+ // he has it: both fists on her lip, everything he is made of goes straight, and he is out
+ jaw_torn:{len:.30,fade:.05,events:[],keys:T([0,{...HANG,s:[34,-10,4],h:[14,0,0],R:[-.16,-.36,.40],Rd:[-.5,.2,.85],L:[.18,-.34,.42],lf:[.12,-.26,.42],rf:[-.11,-.30,.40],lp:4,rp:6}],
+  [.10,{r:[-8,0,0],s:[40,-6,3],h:[20,0,0],lf:[.12,-.20,.38],rf:[-.11,-.22,.36]}],[.22,{r:[12,0,0],s:[-26,8,-4],h:[-40,6,0],R:[-.24,-.56,.10],Rd:[-.7,-.2,.65],L:[.26,-.55,.12],Ld:[.7,.1,.65],lf:[.13,-.80,.24],rf:[-.13,-.76,.34],lp:44,rp:36}],
+  [.30,{r:[8,0,0],s:[-18,4,0],h:[-22,0,0],R:[-.44,-.20,.20],L:[.46,-.12,.20]}])},
+ // out of her mouth and master of himself: chest up, knees before him, arms wide, his eyes on her
+ air_torn:{len:.9,loop:1,fade:.14,events:[],keys:T([0,{...O,s:[16,-8,0],h:[6,4,0],R:[-.52,.16,-.06],Rd:[-.75,.55,.1],Re:[-.5,-.6,-.4],L:[.50,.12,.10],Ld:[.6,.75,.2],Le:[.5,-.6,-.4],lf:[.13,-.44,.40],rf:[-.13,-.62,.20],lk:[.2,.1,1],rk:[-.2,.1,1],lp:16,rp:30}],
+  [.45,{s:[20,-4,2],h:[10,2,0],R:[-.52,.08,.02],L:[.50,.18,.04],lf:[.14,-.50,.34],rf:[-.13,-.56,.28]}],[.9,'first'])},
+ // on both feet, wide and low, and there he stays up: he slides back from her with the blade out behind him, and rises into his stand still looking at her
+ torn_land:{len:1.20,raise:[.55,1.0],torch:0,idle:.34,fade:.05,events:ev([0,'foot_down','left'],[.02,'foot_down','right'],[.05,'slides'],[.42,'stops']),timing:{free:.62,end:1.20},keys:T(
+  [0,{y:.88,x:0,z:-.06,down:0,r:[4,0,0],tw:0,s:[14,-8,0],h:[2,0,0],R:[-.52,.10,-.02],Rd:[-.75,.5,-.1],Re:[-.6,-.4,-.5],dw:0,L:[.48,.14,.16],Ld:[.6,.75,.2],Le:[.6,-.4,-.3],LD:0,LF:[.18,.15,.22,1],RF:[-.19,.17,-.10,1],lk:[.35,.1,1],rk:[-.45,.1,1],lp:0,rp:0}],
+  [.10,{y:.56,z:-.10,r:[26,0,0],s:[30,-14,0],h:[-26,10,0],R:[-.50,-.12,-.14],Rd:[-.7,.05,-.7],L:[.44,-.12,.36],Ld:[.45,.75,.5],LF:[.18,.135,.24,1],RF:[-.20,.14,-.22,1],rp:30}],
+  [.22,{y:.53,z:-.06,r:[30,-4,0],s:[30,-18,0],h:[-34,14,0],R:[-.50,-.06,-.22],Rd:[-.65,.2,-.75],L:[.40,-.20,.42]}],
+  [.42,{y:.58,z:-.05,r:[26,-4,0],s:[26,-14,0],h:[-30,12,0],R:[-.48,-.14,-.12],Rd:[-.6,-.1,-.6]}],
+  [.72,{y:.80,z:-.04,r:[14,-2,0],s:[14,-6,0],h:[-14,4,0],R:[-.30,-.36,.08],Rd:[-.35,-.5,.6],L:[.36,-.20,.32],Ld:[.2,.95,.15],LF:[.17,.135,.14,1],RF:[-.17,.135,-.08,1],rp:4}],
+  [1.20,{y:.98,z:0,r:[0,0,0],s:[2,0,0],h:[0,0,0],R:[-.14,-.48,.10],L:[.34,-.19,.33],Ld:[.17,.98,.1],LF:[.15,.135,.08,1],RF:[-.16,.135,-.02,1],lk:[.12,0,1],rk:[-.12,0,1],rp:0}])},
  // down on both feet out of the height: knees and back give, he goes on forward onto knee and fists, hangs there on all fours, gets a foot under him
  drop_land:{len:2.30,raise:[1.55,2.0],torch:0,idle:.34,fade:.05,events:ev([0,'foot_down','left'],[.02,'foot_down','right'],[.17,'knee_down'],[.24,'hand_down'],[1.52,'foot_down','right']),timing:{free:1.90,end:2.30},keys:T(
   [0,{y:.90,x:0,z:-.05,down:0,r:[6,0,0],tw:0,s:[12,0,0],h:[24,0,0],R:[-.48,.02,.20],Rd:[-.75,.35,.55],Re:[-.6,-.4,-.3],dw:0,L:[.48,.08,.18],Ld:[.7,.7,.2],Le:[.6,-.4,-.3],LD:0,LF:[.17,.135,.16,1],RF:[-.18,.135,-.08,1],lk:[.2,.1,1],rk:[-.2,.1,1],lp:0,rp:6}],
@@ -121,4 +136,4 @@ export const mirrorOf=m=>({...m,...(m.hand?{hand:'l'}:{}),keys:m.keys.map(([t,k]
 const BOTH=['jaw_seized','jaw_brace','jaw_twist','jaw_kick','jaw_heave','jaw_hack','jaw_stab','jaw_chop','jaw_fire','jaw_cold','ail_burn'];
 const UPPER=['Spine','Spine1','Spine2','Neck','Head','LeftShoulder','LeftArm','LeftForeArm','LeftHand','RightShoulder','RightArm','RightForeArm','RightHand'];
 export const jaws=(THREE,node,names,S,arm,idle)=>{const M={};for(const [n,m] of Object.entries(JAWS)){const loop=m.loop,k={...m,keys:m.keys.map(([t,q],i)=>[t,q])};M[n]=k;if(BOTH.includes(n))M[n+'_l']=mirrorOf(k)}
- const out=grabbed(THREE,node,names,S,arm,idle,M);for(const [n,c] of Object.entries(out)){const m=M[n];c.extra={part:true,...(m.hand?{by:m.hand,hits:m.hits,again:m.again}:{})};if(/^(drop|flung)/.test(n))delete c.extra;if(m.part)c.only=UPPER;}return out};
+ const out=grabbed(THREE,node,names,S,arm,idle,M);for(const [n,c] of Object.entries(out)){const m=M[n];c.extra={part:true,...(m.hand?{by:m.hand,hits:m.hits,again:m.again}:{})};if(/^(drop|flung|torn)/.test(n))delete c.extra;if(m.part)c.only=UPPER;}return out};
