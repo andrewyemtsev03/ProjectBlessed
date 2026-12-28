@@ -1,8 +1,8 @@
 # Project Blessed
 A grim, realistic, hand-crafted dark fantasy action RPG for players who want weighty combat, spectacle and freedom in a big open world. Owner judges by playing. Nothing is final until they play and approve. Quality first, fast iteration matters.
 
-## Owner scope limit
-Thorn-iron growth, hero back arc lighting and serpent victory are integrated. Only update Thorn-iron timing. Owner wants the blade to grow every 0.60 seconds, reaching 150%, 210%, 275% at 0.60, 1.20, 1.80 s of holding left click. Red intensifies with each surge. Retain size and red through impact and return to normal during recovery. Preserve the broken halo lighting and the victory celebration after the second head settles. Verify and stop. All other work stays paused.
+## Active work
+Owner resumed full development. Priorities are natural serpent motion, playable Hanged Man's Hand, Giant's Bone and Moth Lantern, then the grab and remaining roadmap. Preserve the latest integrated game. Thorn-iron grows and reddens to 150%, 210%, 275% after 0.60, 1.20, 1.80 s of holding left click, with matching reach through impact. Hero is 10% larger, broken halo lights shoulders. Gold victory after the second head settles, movement stays live. Stomp keeps grade, six seconds of stun with minimal drift. Simple 1.45s collapse, improved frost. All integrated and tested. Do not restore old versions.
 
 ## Latest playtest and decisions
 Owner rates serpent fight 7/10. Sprint and serpent are awesome, both heads and pale face approved. Preserve them. Stomp direction liked. Priorities for next playable sample:
