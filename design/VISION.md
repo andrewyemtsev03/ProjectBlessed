@@ -1,6 +1,9 @@
 # Project Blessed
 A grim, realistic, hand-crafted dark fantasy action RPG for players who want weighty combat, spectacle and freedom in a big open world. Owner judges by playing. Nothing is final until they play and approve. Quality first, fast iteration matters.
 
+## Hero model
+The owner wants a drastic improvement to match the shrine, judged on the snowy Bellwraith bridge in torchlight at medium quality. First sample by Ingrid uses hand-built hood, mask, armour and cloak detail on the current rig without spending Tripo credits. Keep the red silhouette, moving cloak, broken halo, 1.1 scale, controls and lighting. Check matching game-camera views and movement before expanding to the rest of the model.
+
 ## Ground items
 Owner wants every on-screen dropped weapon and relic labelled at all distances, even in combat. Hover a name for the matching card. Keep pickup prompts in range and preserve comparison and combat controls. This supersedes earlier relic-only scope.
 
