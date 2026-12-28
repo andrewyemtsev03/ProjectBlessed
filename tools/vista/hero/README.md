@@ -120,9 +120,18 @@ Left button `thorn_1..3`: wide sweeps, the third turns him once round. Right but
 | `thorn_step` | 0.8 | the same with the Thorn-iron blade | 0.19 | 0.6, 0.04 s, air |
 | `stagger_ring` | 1.05 | up, and down on both feet, arms flung wide | 0.27 | 1, 0.09 s, ground |
 | `thorn_ring` | 1.36 | the Thorn-iron blade slammed into the ground | 0.27 | 1, 0.09 s, ground |
+| `stomp` | 1.85 | the Stomp: he plants himself, the knee high, a held breath from .33 to .50, the right heel comes down; he sinks a second time at .83, as the ground does, stays low to 1.14 | 0.60 | 1, 0.09 s, ground |
+| `thorn_stomp` | 1.95 | the same, the iron over his shoulder and then far out behind him | 0.60 | 1, 0.09 s, ground |
+| `kneel` | 2.0 | the Hanged Man's Hand: the left fist up at .25, then left knee and fist down together; he strains on it until 1.30, rises | 0.42 (side left) | 1, 0.07 s, ground |
+| `thorn_kneel` | 2.1 | the same: the left hand lets go of the hilt and is back on it at 1.70 | 0.42 (side left) | 1, 0.07 s, ground |
 
 The first seven exist as `_r` and `_l`: the hand that holds the sword (cross, brand_sword, riposte_sword), the torch (brand_torch, gout) or the dagger (riposte_dagger). They are in `joint.mjs`, the ones with the Thorn-iron blade in `twohand.mjs`.
 
+- The Stomp: `STOMP.lift` (js/relic-stomp.js) and the event `stomp` in weapons.json stand at the `hits` of `stomp`/`thorn_stomp`. Move one, move all.
+- The kneel, for whoever calls it: `"clip":"kneel","clip_two":"thorn_kneel"`, the event at `t .42`, `"free":1.30`, `"end":1.62`. From .42 to 1.30 the fist does not move: .19 to his left, .46 ahead of him (metres), its middle 7 cm above the ground, in all pairs (`hero.b.hand_l`). What the left hand holds lies flat along the ground; he has no fingers of his own to spread, so the withered hand belongs under the fist.
+- The sprint: `sprint`, `two_sprint`, `carry_sprint` (gait.mjs: 7.5 m/s, 4.5 m a stride, both feet in the air for more than half of it). hero.js lets it in over the run between 4.6 and 7.5 m/s (`dash` 0..1), so it needs no call; `burst` is the push-off, and torch, blades and cape go behind him. The speed is `SPRINT.k` in js/fight.js: change it together with `v` of the two takes, or the steps no longer fit. T has to be a whole number of frames.
+- Out of the sprint into standing hero.js plays `skid_r` / `skid_l` (which foot is in front) or `thorn_skid` by itself (`skids`): only when he brakes straight on. Going on, a roll, a stroke or a relic ends it at once. The metre he slides is `SPRINT.skid`.
+- `movelook.mjs <folder> stomp-sword-game sprint-thorn-side kneel-daggers-near ...` films these moves in the real fight, or lays a sheet of pictures with `--strip n`.
 - `whole` in `hero.json`: both arms belong to the clip, hero.js gives none back to the walk or to the raised torch.
 - `gone` [from,to]: hero.js hides him between these seconds. `strike_hits` is only on blows that land with a blade; `impact` is on every one.
 - Bent forward or turned, directions in the frame of the chest dip with him: a weapon that has to stay level takes `dw:1` / `LD:1` (the world's frame).
@@ -161,3 +170,18 @@ T.state; T.free; T.pace; T.clear();
 - He lies across her mouth with his belly on the lower lip. Bitten from the front he is turned round in the first fifth of a second; that is hidden best when her head comes rolled over by 60 to 90 degrees.
 - The fight camera of the field looks from low (21 degrees): he is only seen when her mouth is turned towards it. From behind or above her own snout covers him.
 - While he is held or in the air `hero.p` is ours and goes up with him, so the camera follows. On the ground he slides by `hero.drive`, which is let go when he is up.
+
+## The Giant's Bone (bone.mjs)
+First piece: growing, standing, the right hand's sweep and slam. Still to come: crumbling, walk and run, the left hand, both together, the roll, the Thorn-iron blade.
+
+| Clip | Seconds | What | Hit | Next from | Roll out until |
+|---|---|---|---|---|---|
+| `bone_grow` | 1.20 | he braces, the arms tear out, the weight drags him down (lowest at .66), he heaves it up. In hand at .90 (`grown`). `grow` of the models goes evenly from 0 at .10 to 1 at .64 s (`clips.bone_grow.grow`) | | .90 | |
+| `bone_idle` | 3.40, loop | wide and low, the blade held out to his right, off the ground | | | |
+| `bone_sweep_r` | 2.15 | all the way round from behind his right to behind his left, breast-high; not followed up he brings it home before him | .645, body | .88 | .50 |
+| `bone_slam_r` | 1.85 | out of the sweep's swing: up, over his head, into the ground. Begins where the sweep is at .88: only play it from there | .685, ground | 1.04 | .54 |
+
+- `hero.giant=true` with `bone_grow`, false when it is over: he stands in `bone_idle` and his arms are the clips' alone. There is no way over the ground in the clips and none is asked for.
+- The arms are posed for the giant's lengths and fist (`hold.giant`), written on the turns of his own bones: hang the models on them as Rurik's `wear.js` does and they are where they were set. If a length or the `grip` changes, change it in hold.mjs, giant.mjs and build again.
+- `giant.mjs [regex] [--path]` measures blade, guard and arms against his body and each other, the point, the edge and the feet. `movelook.mjs <folder> bone-sword-near --bone <project with the models>` films it (near, game, side, front).
+- A key with `_:1` moves only what it names; everything else goes on its way past it.

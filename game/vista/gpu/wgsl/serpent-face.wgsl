@@ -1,8 +1,9 @@
 // The face of the two-headed serpent: flesh and bone of a head, moved by the numbers of js/serpent-face.js. It takes her rest list as it was made (from) and writes the one wgsl/serpent.wgsl bends along her spine (rest). At rest every corner comes out where it went in.
 // Everything here is a field over the skull, not a list of places on it: whatever sits in it (hide, teeth, eyes, frost, icicles) goes along and nothing tears. Hard things (teeth, eyes) are carried whole by the place they are rooted in.
 // Lengths in metres, in the frame of a skull: x to its right, y up, z outward to the snout. The jaw itself is turned by serpent.wgsl.
-struct Face{k:vec4u,fold:vec4f,lids:vec4f,eye0:vec4f,mouth:vec4f,bone:vec4f,flesh:vec4f,at:array<vec4f,4>}// k: corners | fold: how far the long teeth lie back, how far they are pressed flat, seat of the skull, which way it looks | lids: angles of the upper and the lower one, brow, squeeze | eye0: how far the lids are torn open (upper, lower), nostril, jaw 0..1 | mouth: gape, lip, hinge (y, z) | bone: spread, skew, muscle, slack | flesh: throat, swallow, how far the long teeth are raised by themselves | at: middle and turning axis of the two eyes
-@bind var<uniform> A:Face;
+struct Face{k:vec4u,fold:vec4f,lids:vec4f,eye0:vec4f,mouth:vec4f,bone:vec4f,flesh:vec4f,at:array<vec4f,4>}// one for the ice head, one for the fire head. k: corners | fold: how far the long teeth lie back, how far they are pressed flat, seat of the skull, which way it looks | lids: angles of the upper and the lower one, brow, squeeze | eye0: how far the lids are torn open (upper, lower), nostril, jaw 0..1 | mouth: gape, lip, hinge (y, z) | bone: spread, skew, muscle, slack | flesh: throat, swallow, how far the long teeth are raised by themselves | at: middle and turning axis of the two eyes
+@bind var<uniform> Both:array<Face,2>;
+var<private> A:Face;// that of the head this corner belongs to
 @bind var<storage,read> from_:array<vec4f>;
 @bind var<storage,read> how:array<vec4u>;
 @bind var<storage,read_write> rest:array<vec4f>;
@@ -34,7 +35,7 @@ fn act(p:vec3f,jaw:f32,lip:vec3f)->vec3f{let ax=abs(p.x);let sd=p.x/(ax+.12);let
  // wider than wide: the upper half of the skull goes up on the neck as well
  let a=A.mouth.x*.36*up*smoothstep(-.45,1.25,p.z);if(a>0.){let y=c.y-A.mouth.z;let z=c.z-A.mouth.w;c.y=A.mouth.z+y*cos(a)+z*sin(a);c.z=A.mouth.w+z*cos(a)-y*sin(a);}
  return c;}
-@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3u){let i=id.x;if(i>=A.k.x){return;}let X=how[i*2u];let kind=X.w&255u;if(kind==0u){return;}let Y=how[i*2u+1u];let a=from_[i*2u];let b=from_[i*2u+1u];let g=A.fold.w;let seat=A.fold.z;let W=unpack4x8unorm(bitcast<u32>(b.w));let k=f32((X.w>>8u)&255u)/255.;
+@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3u){let i=id.x;if(i>=Both[0].k.x){return;}let X=how[i*2u];let kind=X.w&255u;if(kind==0u){return;}A=Both[(X.w>>16u)&1u];let Y=how[i*2u+1u];let a=from_[i*2u];let b=from_[i*2u+1u];let g=A.fold.w;let seat=A.fold.z;let W=unpack4x8unorm(bitcast<u32>(b.w));let k=f32((X.w>>8u)&255u)/255.;
  var p=vec3f(a.x*g,a.y,(a.z-seat)*g);if(kind==8u&&p.y< -.205){/* the swollen gum round the roots of the teeth */p.y+=(-.205-p.y)*.92*max(A.fold.x,0.)/1.3;}var n=vec3f(b.x*g,b.y,b.z*g);let root=bitcast<vec3f>(X.xyz);let lip=vec3f(unpack2x16float(Y.x),unpack2x16float(Y.y).x);
  if(kind==1u||kind==8u){/* hide, bone, and the flesh between: three places side by side say how the surface turns, and how far it is drawn out (the length of the normal) */
   let n0=normalize(n+unpack4x8snorm(Y.z).xyz*A.mouth.y);let e=.008;let q=normalize(select(vec3f(0.,1.,0.),vec3f(1.,0.,0.),abs(n0.y)>.8)-n0*select(n0.y,n0.x,abs(n0.y)>.8));let t=cross(n0,q);let o=act(p,W.x,lip);let N=cross(act(p+q*e,W.x,lip)-o,act(p+t*e,W.x,lip)-o)/(e*e);let l=length(N);
