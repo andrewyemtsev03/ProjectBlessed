@@ -47,7 +47,7 @@ export class TwoHands{
  forget(){/* the rest of a move of both hands needs the weapons it was begun with: without them it is over */const n=this.now;if(n?.after){n.after=n.hold=null;n.dodge=n.move=n.flow=n.again=n.end=0;n.frees=n.buries=0;n.guard=null}this.before=null;this.answer=null;for(const h of HANDS){this[h].next=0;this[h].mem=0}/* a click made while something changes hands still counts */}
 
  /* ---- buttons ---- */
- press(h){const s=this[h],t=this.time?this.time():this.clock;s.down=true;s.held=0;s.at=++this.count;s.t=t;s.joined=false;if(!this.arms(h))return false;if(!this.join(h,t))this.want(h);return true}
+ press(h){const s=this[h],t=this.time?this.time():this.clock;s.down=true;s.once=h==='l'&&this.two===this.singleLeft;s.held=0;s.at=++this.count;s.t=t;s.joined=false;if(!this.arms(h))return false;if(!this.join(h,t))this.want(h);return true}
  // was this the second of two buttons pressed together? Within the window, and the first one still down: whoever only taps quickly from hand to hand has let go of it. (Two taps as short as rhythm.tap apart are one, down or not: no hand after hand is as quick as that.)
  join(h,t){const R=this.kit.rhythm,s=this[h],o=this[other(h)],gap=t-o.t;if(!(gap<=R.together)||o.joined||!(o.down||gap<=R.tap)||!this.pair())return false;s.joined=o.joined=true;
   /* the first one's strike: has it begun already? Then the move may take its place (turn). If not, it never comes */const n=this.now,turn=n&&n.press===o.at?n.id:null;this.before='both';this.phrase=null;this.queue=[{hand:'both',t:this.pair().keep??(this.two&&this.arms('l').keep)??R.keep,turn}];return true}
@@ -64,9 +64,10 @@ export class TwoHands{
   if(n&&state!=='slash'){/* he walked out of it: the next strike begins anew very soon */if(state==='free'&&was?.state==='slash'&&was.st+dt<n.end-.02)for(const h of HANDS)this[h].mem=Math.min(this[h].mem,.10);this.now=null;this.last=null}
   for(const h of HANDS){const s=this[h];if(s.mem>0)s.mem-=dt;if(s.down)s.held+=raw}
   /* the next stage of a move of both hands. One that holds (a guard) goes on for as long as both buttons are down, up to hold.most */if(n?.after&&state==='slash'&&st>=n.then&&(!n.hold||!(this.l.down&&this.r.down)||st>=n.hold.most))return this.stage(n.after,n.stage+1,n.by);
+  // A left hold reserved for a release attack stays consumed until mouseup, even after a swap.
   // a button held down goes on striking, at the pace of one hand. Both held: the one pressed last. Both pressed together and held: the pair's move again, but for a guard, which has to be meant each time
   const two=this.l.down&&this.r.down&&this.l.joined&&this.r.joined;if(two){if(!this.queue.length&&Math.min(this.l.held,this.r.held)>R.hold&&this.pair()&&this.pair().kind!=='guard'&&(state==='free'||state==='slash'&&n&&st>n.again))this.queue.push({hand:'both',t:R.keep,turn:null})}
-  else if(!this.queue.length){const h=HANDS.filter(h=>this[h].down&&this[h].held>R.hold&&this.arms(h)).sort((a,b)=>this[b].at-this[a].at)[0];if(h&&(state==='free'||state==='slash'&&this.now&&st>this.now.again))this.want(h)}
+  else if(!this.queue.length){const h=HANDS.filter(h=>this[h].down&&!(this[h].once||h==='l'&&this.two===this.singleLeft)&&this[h].held>R.hold&&this.arms(h)).sort((a,b)=>this[b].at-this[a].at)[0];if(h&&(state==='free'||state==='slash'&&this.now&&st>this.now.again))this.want(h)}
   /* while he rolls, takes something up or uses a relic, a click waits for him to be done */if(state!=='dodge'&&state!=='pick'&&state!=='skill')for(const q of this.queue)if(state!=='slash'||!q.phrase)q.t-=dt;this.queue=this.queue.filter(q=>q.t>=0);
   // in the order they were clicked. Whoever hammers both buttons blindly gets the slow repeats along with the quick changes; tapping left and right in turn too quickly costs nothing
   this.queue=this.queue.filter(q=>q.hand==='both'?this.pair():this.arms(q.hand));const q=this.queue[0];if(!q||!this.may(q.hand,state,st,q.turn))return null;this.queue.shift();if(q.hand==='both')return this.stage(this.pair(),0);const s=this.begin(q.hand,state);if(s)s.press=q.press;return s}

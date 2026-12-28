@@ -71,6 +71,19 @@ export class Hero{
    const q=new THREE.Mesh(h,m);q.name=name;if(name==='hero_sword')this.swordMesh=q;q.frustumCulled=false;q.userData={dynamic:true,own:true};this.root.add(q);}
   if(torch){torch.traverse(m=>{if(m.isMesh){m.userData.dynamic=true;m.frustumCulled=false;}});this.torchModel=torch;this.hand=this.b.hand_l;this.hand.add(torch);this.torch=new THREE.Object3D();this.torch.position.set(0,.62,-.007);torch.add(this.torch);}
   this.lantern=this.b.belt_lantern;this.arms(parts,o);
+  // Scale the rendered skin about ground level. Keep the rig, foot solver and attack sockets in gameplay metres.
+  if(r.isWebGPURenderer&&location.pathname.endsWith('/gpu-fight.html')){
+   this.modelScale=1.1;
+   for(const mesh of this.root.children)if(mesh.isMesh){mesh.scale.setScalar(this.modelScale);mesh.position.y=SINK*(1-this.modelScale);}
+   const halo=this.root.getObjectByName('hero_halo');
+   if(halo){
+    halo.material.userData.o.emissive=[12,6.3,1.65];
+    // Sample the two lower sides of the broken ring, just clear of the metal.
+    this.arc=new THREE.Object3D();this.b.halo.add(this.arc);
+    place.heroLights=[-1,1].map(s=>({kind:'steady',air:false,on:this.arc,at:[s*.19,-.095,-.025],pos:[0,-90,0],
+     color:[1,.59,.24],power:1.3,radius:.08,range:1.25,each:1,shadow:true,lc:2,near:.035}));
+   }
+  }
   // where a foot lands and leaves the ground, as parts of a stride, out of the clips' own records
   const st=k=>data.clips[k].stance||data.clips[k].plantedFrames.map(s=>{const n=s.length-1,l=s.slice(0,n);let a=0;while(!(l[a]==='1'&&l[(a+n-1)%n]==='0'))a++;let e=0;while(l[(a+e)%n]==='1')e++;return[a/n,e/n]});
   this.ways=Object.fromEntries(Object.entries({...GAITS,heavy:HEAVY,bones:BONES}).map(([k,g])=>{const w=data.clips[g.walk],r=data.clips[g.run],W=this.film[g.walk],R=this.film[g.run];return[k,{...g,w:g.walk,r:g.run,st:[st(g.walk),st(g.run)],speed:[w.speed,r.speed],stride:[w.speed*W.len,r.speed*R.len],long:[W.len,R.len],fresh:!!w.stance,...(g.sprint?(s=>({s:g.sprint,fast:{st:st(g.sprint),speed:s.speed,long:this.film[g.sprint].len,stride:s.speed*this.film[g.sprint].len}}))(data.clips[g.sprint]):{})}]}));this.heavy=this.ways.heavy;delete this.ways.heavy;this.bones=this.ways.bones;delete this.ways.bones;this.gait=o.gait||'stalk';
@@ -306,6 +319,13 @@ export class Hero{
   const want=Math.max(rest,need);this[tl]=this[tl]===undefined?want:this[tl]+(want-this[tl])*(1-Math.exp(-dt*(want>this[tl]?16:7)));const c=Math.cos(this[tl])/hl,d=V(hx*c,Math.sin(this[tl]),hz*c);A.set(0,1,0).applyQuaternion(at.getWorldQuaternion(q2));q0.setFromUnitVectors(A,d);if(k<1)q0.slerp(q1.identity(),1-k);this.rot(W>0?b.RightHand:b.LeftHand,q0);}
  skin(t){const M=this.bend.bones,m=M4();this.J.forEach((n,i)=>{if(!n.name.startsWith('cape_'))m.multiplyMatrices(n.matrixWorld,this.inv[i]).toArray(M,i*16)});for(const [i,c,r] of this.capeJ)this.cape.at(c,r,m).multiply(this.inv[i]).toArray(M,i*16);
   const T=this.tabard;for(let i=0;i<T.n;i++){T.at(i%TC,i/TC|0,m).multiply(T.back[i]).toArray(M,(this.tabAt+i)*16);}
+  // Apply the same dilation in the local coordinates of each attachment.
+  if(this.modelScale)for(const item of [this.holds.l,this.holds.r,this.arc]){
+   if(!item)continue;
+   item.scale.setScalar(this.modelScale);
+   item.position.set(0,SINK,0).applyMatrix4(this.root.matrixWorld).applyMatrix4(m.copy(item.parent.matrixWorld).invert()).multiplyScalar(1-this.modelScale);
+   item.updateMatrixWorld(true);
+  }
   this.bend.run(m.copy(this.root.matrixWorld).invert(),[this.gone,this.g],this.edge,this.mid);}
  // the figure as it stands, footprints under its boots
  stand(world){for(const f of this.feet)world.trail?.foot(f.lock.x-Math.sin(this.yaw)*.05,f.lock.z-Math.cos(this.yaw)*.05,this.yaw+.1*f.s,.9,f.s);}
