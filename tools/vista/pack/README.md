@@ -4,7 +4,7 @@ The rules are in `game/vista/js/fight-pack.js` (read the list at its top first),
 
 | | |
 |---|---|
-| `node tools/vista/pack/test.mjs [rolls fair runs struck ends]` | what is always so: who rolls in time is never hit, never more than two at once, no hit that could not have been rolled through, they give up and go home, they never heal or sleep while he is in their court, relic, parry, fire, the end, R. One minute, no pictures |
+| `node tools/vista/pack/test.mjs [rolls fair runs struck relics ends]` | what is always so: who rolls in time is never hit, never more than two at once, no hit that could not have been rolled through, they give up and go home, they never heal or sleep while he is in their court, both relics strike every one they reach, parry, fire, the end, R. One minute, no pictures |
 | `node tools/vista/pack/numbers.mjs --sets longsword --n 9` | how hard they are: four bots, from one who never rolls to one who is good at it. Sets: longsword and dagger (each with the torch), thornblade. One minute a set |
 | `node tools/vista/pack/play.mjs [--shots folder]` | the whole fight by the page's own clock with real keys and mouse |
 | `node tools/vista/pack/stills.mjs folder [--query time=21]` | the moments that count, from the game's camera |
@@ -14,5 +14,5 @@ The rules are in `game/vista/js/fight-pack.js` (read the list at its top first),
 
 All of them run hidden and without sound. `bots.js` is loaded into the page (`PACKBOT`).
 
-For sound: `FIGHT.him.on((name,{id,x,z,strength,...})=>...)`. The names are at the top of `fight-pack.js`.
+Sound: `OWN` and `class Sound` at the end of `fight-pack.js` say what each event plays (the big Wheel's recordings and the four small ones of `snd/fight/WIRING.md`). `node tools/vista/pack/sound.mjs` measures it, muted. Whoever wants to listen in as well: `FIGHT.him.on((name,{id,x,z,strength,...})=>...)`, the names are at the top of the file.
 Numbers to turn: `PACK` in `fight-pack.js`: `hp`, `dmg`, `warn` (how long the iron glows), `ring`, `leash`, `patience`.

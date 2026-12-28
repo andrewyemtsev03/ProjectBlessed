@@ -34,9 +34,10 @@ export function stride(p,yaw,e,can,targets,want=9){const s=Math.sin(yaw),c=Math.
 // Fire along the ground from a to b that goes on burning. step gives back whom it meets now for the first time (blow: true) and who still stands in it (every half second)
 export class Ground{
  constructor(){this.fires=[]}
- light(a,b,e){const f={a:{...a},b:{...b},e,left:e.for,met:new Map()};this.fires.push(f);return f}
+ // through: the ids of those he stepped through to lay it. They have the blow even if they are off the line before it burns
+ light(a,b,e,through=[]){const f={a:{...a},b:{...b},e,left:e.for,met:new Map(),through:new Set(through)};this.fires.push(f);return f}
  clear(){this.fires=[]}
- step(dt,targets){const out=[];for(const f of this.fires){f.left-=dt;const x=f.b.x-f.a.x,z=f.b.z-f.a.z,L=x*x+z*z||1e-6;for(const g of targets){const k=cl(((g.x-f.a.x)*x+(g.z-f.a.z)*z)/L),y=f.a.y+(f.b.y-f.a.y)*k;if(Math.hypot(g.x-f.a.x-x*k,g.z-f.a.z-z*k)>f.e.wide+g.r||Math.abs(g.y-y)>1.2)continue;const m=f.met.get(g.id);if(m===undefined){f.met.set(g.id,.5);out.push({fire:f,target:g,blow:true})}else if(m-dt<=0){f.met.set(g.id,.5);out.push({fire:f,target:g,blow:false})}else f.met.set(g.id,m-dt)}}
+ step(dt,targets){const out=[];for(const f of this.fires){f.left-=dt;const x=f.b.x-f.a.x,z=f.b.z-f.a.z,L=x*x+z*z||1e-6;for(const g of targets){const k=cl(((g.x-f.a.x)*x+(g.z-f.a.z)*z)/L),y=f.a.y+(f.b.y-f.a.y)*k;if(!f.through.delete(g.id)&&Math.hypot(g.x-f.a.x-x*k,g.z-f.a.z-z*k)>f.e.wide+g.r)continue;if(Math.abs(g.y-y)>1.2)continue;const m=f.met.get(g.id);if(m===undefined){f.met.set(g.id,.5);out.push({fire:f,target:g,blow:true})}else if(m-dt<=0){f.met.set(g.id,.5);out.push({fire:f,target:g,blow:false})}else f.met.set(g.id,m-dt)}}
   this.fires=this.fires.filter(f=>f.left>0);return out}
 }
 // A ring that runs outwards: each it reaches once
