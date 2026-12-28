@@ -13,7 +13,7 @@
 // hero.torch, colour and range of the torch's lamp. All of that is put back exactly as it was found. Things given to him or taken away meanwhile (hero.hold) are no trouble: name them in the next step.
 // To read, all in world metres as drawn (the tenth he is drawn larger is in them), and all of it reused in the next step: copy what is kept
 //   wear.active                 something of it is there
-//   wear.reach('l'|'r')         {a,b,r} the part of the weapon that strikes: from its guard to its point, r half its width. null without a grown weapon. The Thorn-iron blade answers for both hands
+//   wear.reach('l'|'r')         {a,b,r} the part of the weapon that strikes: from its guard to its point, r half its width. null as long as no grown weapon lies in that fist (grow .35). The Thorn-iron blade answers for both hands
 //   wear.fist('l'|'r')          the middle of that fist, or null
 //   wear.weapon('l'|'r')        Matrix4 of the weapon: its grip at the origin, the blade along +Y, or null
 //   wear.torch                  {at,r} the burning head of the torch and how thick it is, or null
@@ -82,7 +82,7 @@ class Arm{
   R[id.cap].copy(this.qS).multiply(HOME[this.s]).slerp(qU,.6);R[id.upper].copy(qU);part(id.fore1,.17);part(id.fore2,.5);part(id.fore3,.83);R[id.wrist].copy(qH);
   for(let i=0;i<R.length;i++){const u=this.up[i];if(i>id.wrist)R[i].copy(R[u]);if(u<0||i===id.upper)X[i].copy(this.pS);else/* the forearm is one straight bone: only its turning is shared out */X[i].lerpVectors(this.little[i],this.big[i],l).applyQuaternion(i===id.fore1?qU:i>=id.fore2&&i<=id.wrist?qF:R[u]).add(X[u]);
    const t=R[i];if(u>=0&&t.dot(R[u])<0)t.set(-t.x,-t.y,-t.z,-t.w);body.bone(i,t,X[i],v().lerpVectors(this.restLittle[i],this.restBig[i],l))}
-  body.show(c,g);this.fist.copy(this.f).applyMatrix4(this.w.larger)}
+  body.show(c,g);this.fist.copy(this.f).applyMatrix4(this.w.tenth)}
 }
 
 // A weapon in one of the fists
@@ -91,13 +91,13 @@ class Grown{
  at(k,s){return mix(this.shape.little[k],this.shape.big[k],ss(s))}
  // the point of the blade lies on the ground, not in it: how far its direction has to rise
  clears(f,d,s){const L=this.at(1,s),t=v().copy(f).addScaledVector(d,L),low=this.w.floor(t)+.05-t.y;if(low<=0)return d;const y=cl((t.y+low-f.y)/L,-1,1);return v(d.x,0,d.z).normalize().multiplyScalar(Math.sqrt(1-y*y)).setY(y)}
- lie(arm,s){const {way,matrix}=this,k=this.w.H.modelScale||1;this.size=s;this.turn.copy(arm.qH).multiply(arm.gripTurn);this.body.bone(0,this.turn,arm.f,v());this.body.show(s,s);matrix.compose(arm.f,this.turn,ONE).premultiply(this.w.larger);way.a.set(0,this.at(0,s),0).applyMatrix4(matrix);way.b.set(0,this.at(1,s),0).applyMatrix4(matrix);way.r=k*mix(this.shape.wide[1],this.shape.wide[0],ss(s))}
+ lie(arm,s){const {way,matrix}=this,k=this.w.H.modelScale||1;this.size=s;this.turn.copy(arm.qH).multiply(arm.gripTurn);this.body.bone(0,this.turn,arm.f,v());this.body.show(s,s);matrix.compose(arm.f,this.turn,ONE).premultiply(this.w.tenth);way.a.set(0,this.at(0,s),0).applyMatrix4(matrix);way.b.set(0,this.at(1,s),0).applyMatrix4(matrix);way.r=k*mix(this.shape.wide[1],this.shape.wide[0],ss(s))}
 }
 
 export class BoneWear{
  static async make(world,hero,assets){const g=world.g,load=n=>{const f='assets/relics/bone/'+n+'.glb';return assets.once('g'+f,()=>assets.g.loadAsync(new URL('../'+f,import.meta.url).href).then(o=>assets.fit(o)))},names=['arm-r','arm-l',...WEAPONS];
   const [files]=await Promise.all([Promise.all(names.map(load)),g.files['bone-skin']?0:g.load(['bone-skin'])]);const w=new BoneWear(world,hero,Object.fromEntries(names.map((n,i)=>[n,files[i]])));w.fire=await BoneTorch.make(world,w.shapes.torch.flame);await g.ready();await w.ahead();return w}
- constructor(world,hero,files){this.world=world;this.H=hero;this.g=world.g;this.grow=0;this.kernel=this.g.giant??=this.g.kernel('giant skin',['bone-skin']);this.root=new THREE.Group();this.root.name='giants bone';this.root.matrixAutoUpdate=false;this.larger=M4();this.held={l:null,r:null};this.age={l:9,r:9};this.hidden=new Set();
+ constructor(world,hero,files){this.world=world;this.H=hero;this.g=world.g;this.grow=0;this.kernel=this.g.giant??=this.g.kernel('giant skin',['bone-skin']);this.root=new THREE.Group();this.root.name='giants bone';this.root.matrixAutoUpdate=false;this.tenth=M4();this.figure=hero.root.children.find(m=>m.isMesh);this.held={l:null,r:null};this.age={l:9,r:9};this.hidden=new Set();
   this.shapes=Object.fromEntries(Object.entries(files).map(([n,o])=>[n,new Shape(this.g,n,o)]));const S=this.shapes;this.arms={r:new Arm(this,S['arm-r'],'r'),l:new Arm(this,S['arm-l'],'l')};this.things={r:{},l:{}};for(const n of WEAPONS)for(const s of n==='thornblade'?['r']:['r','l'])this.things[s][n]=new Grown(this,S[n],s);
   this.bodies=[...Object.values(this.arms),...Object.values(this.things).flatMap(o=>Object.values(o))].map(x=>x.body);world.join({root:this.root});const mine=new Set(this.bodies.map(b=>b.mesh));const l=this.lamp=world.lamps.find(l=>l.kind==='torch'),C=world.shadows.cast;if(l)for(const n of ['r','l'])this.things[n].torch.body.mesh.userData.lamp=l.i;
   /* the shadow maps look for a figure two metres round its middle, and this is ten metres across: a lamp that takes big things (his torch, a toll) draws it on every side, the others where he stands */this.casts=C.filter(o=>mine.has(o.m));for(const o of [...this.casts]){const all={...o,wide:true};if(l)o.src={userData:{lamp:l.i}};C.push(all);this.casts.push(all)}
@@ -105,18 +105,21 @@ export class BoneWear{
   /* his own forearms and hands are inside the giant's: while the bone holds him everything from the elbow down is drawn in to the elbow. Only for the drawing of his skin, his bones stay as they are */const me=this;this.skin=function(...a){const k=me.inside=me.thinned();if(k>=1)return me.skin0.apply(this,a);const L=[me.arms.r,me.arms.l];for(const x of L){const p=v().setFromMatrixPosition(x.b.ForeArm.matrixWorld);m1.makeScale(k,k,k).setPosition(p.x*(1-k),p.y*(1-k),p.z*(1-k));x.low.forEach((o,i)=>{x.kept[i].copy(o.matrixWorld);o.matrixWorld.premultiply(m1)})}try{return me.skin0.apply(this,a)}finally{for(const x of L)x.low.forEach((o,i)=>o.matrixWorld.copy(x.kept[i]))}}}
  // every shader before it is needed: the arms grow in half a second, and none of that is there to wait for one
  async ahead(){const r=this.g.r,c=new THREE.PerspectiveCamera();c.coordinateSystem=THREE.WebGPUCoordinateSystem;for(const b of this.bodies)b.mesh.visible=true;const was=r.getRenderTarget();r.setRenderTarget(this.world.pipe.g5);let p;try{p=r.compileAsync(this.root,c,this.world.solid)}finally{r.setRenderTarget(was);for(const b of this.bodies)b.mesh.visible=false}await p}
+ // He is drawn a tenth larger than his bones are (hero.js: modelScale), about the ground under his feet, and what he holds with him. So is all of this, here and nowhere else: the very matrix that lies between his bones and his skin.
+ // Never put it through hero.swell() as well
+ larger(){const R=this.H.root.matrixWorld,f=this.figure;return this.H.modelScale?this.tenth.compose(f.position,f.quaternion,f.scale).premultiply(R).multiply(m1.copy(R).invert()):this.tenth.identity()}
  thinned(){return 1-.97*ss((this.grow-.44)/.1)}
  floor(p){return this.world.ground?.(p.x,p.z)??this.H.p.y}
  get active(){return this.grow>0}
- reach(s){const t=this.held.two||this.held[s];return this.grow>0&&t?t.way:null}
- weapon(s){const t=this.held.two||this.held[s];return this.grow>0&&t?t.matrix:null}
+ lies(s){const t=this.held.two||this.held[s];return this.grow>0&&t?.body.mesh.visible?t:null}
+ reach(s){return this.lies(s)?.way??null}
+ weapon(s){return this.lies(s)?.matrix??null}
  fist(s){return this.grow>0?this.arms[s].fist:null}
  get torch(){return this.grow>0&&this.fire.active?{at:this.fire.source,r:this.fire.track[3]}:null}
 
  step(dt,{left=null,right=null,grow=0}={}){const G=cl(+grow||0);if(this.gone)return;if(!(G>0)){this.clear();return}nv=nq=0;dt=Math.max(0,+dt||0);const {H,world,arms,held}=this,p=H.p;
   if(!this.active)this.enter();const before=this.thinned();this.grow=G;const c=cl(G/.5),g=cl((G-.35)/.65),s=cl((G-.5)/.5),l=ss(g);
-  /* he is drawn a tenth larger than his bones are (hero.js: modelScale), about the ground under his feet, and what he holds with him. So is all of this, here and nowhere else: what is told from his feet goes through this one matrix */
-  const k=H.modelScale||1;this.larger.makeScale(k,k,k).setPosition(p.x*(1-k),p.y*(1-k),p.z*(1-k));if(this.root.position.distanceTo(p)>1.5)this.jump=true;this.root.position.copy(p);this.root.matrix.makeTranslation(p.x,p.y,p.z).premultiply(this.larger);this.root.updateMatrixWorld(true);if(this.jump)for(const b of this.bodies)b.mesh.userData.prevM.copy(b.mesh.matrixWorld);
+  this.larger();if(this.root.position.distanceTo(p)>1.5)this.jump=true;this.root.position.copy(p);this.root.matrix.makeTranslation(p.x,p.y,p.z).premultiply(this.tenth);this.root.updateMatrixWorld(true);if(this.jump)for(const b of this.bodies)b.mesh.userData.prevM.copy(b.mesh.matrixWorld);
   // what lies in the fists. A weapon that comes while he is a giant grows by itself
   const two=left==='thornblade'||right==='thornblade',want={r:two?'thornblade':right,l:two?null:left};for(const h of ['r','l']){const n=want[h],t=n?this.things[h][n]:null;if(n&&!t&&!this.told){this.told=true;console.warn('bone-wear: no grown '+n)}if(t!==held[h]){held[h]?.body.hide();held[h]=t;this.age[h]=g>0&&this.age[h]>=0?0:9}else this.age[h]+=dt}held.two=two?held.r:null;
   const size=h=>Math.min(s,cl(this.age[h]/.35)),{r,l:L}=arms;
