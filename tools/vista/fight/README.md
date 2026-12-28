@@ -85,6 +85,12 @@ Both buttons at once are the move of what he holds, and the relics work (`skills
 
 An enemy says with `see` in `bulk()` how far he opens as soon as any part of him comes between the eye and the hero.
 
+**Nothing solid lets him through.** `Arena.keep(p,r,was)` in `fight.js` keeps a body out of round things (`sol`) and out of walls and chests with four sides (`box`), and never lets it come further into anything than it was: a hand's breadth (`TIGHT`) between two things that stand close, no more. It holds for walking, rolls, throws and pushes alike; the relic's step asks its own `ground()`. A place only has to list its walls in `solids`. Edges are asked before it (`leaves`), so the bridge stays open. Tests `<bell|wheel|crow|door|hand|lady|pack|serpent>-walls` (some hundred spots along everything that stands there, two rolls, the ember step and a throw at each), `<door|pack|crow>-open` (every gate stays a gate).
+
+**She opens round him.** `bulk()` of an enemy may give a part `far`: how many metres before the hero it still counts (five without it); the Lady with her head held up needs eight. Her glass is laid on after everything else, so `skirt.wgsl` clears it by the same measure as the material does (`uSee.y`), and `lady.wgsl` the glow between him and the eye. Test `lady-gaze-seen` counts him in the finished picture.
+
+**Words.** `--ink` (a dark rim) and `--soot` (a stain without an edge) in `fight-hud.js` make every word readable on noon sand; whatever new words come take `text-shadow:var(--ink)`. Tests `pack-words`, `door-words` (4.5 to 1 at least). The row of names never breaks one: `door-row`. R pressed too early waits until it can be obeyed: `pack-again`.
+
 Hero and enemies: `node test.mjs <bell|wheel|crow|door|hand|lady>-stay -view -seen -bar` (in `faults.mjs`). `<crow|door|hand>-room` asks in his own closed room on the WebGPU page what `-place` and `-kill` ask at the shrine on the old one. For decisions about length and danger: `node numbers.mjs <enemy>` (a careful win at 1, 1.5 and 2 times his health) and `node numbers.mjs edge` (how often each blow throws him off the bridge).
 
 ## The Broken Wheel
