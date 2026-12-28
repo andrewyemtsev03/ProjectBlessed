@@ -12,7 +12,7 @@ window.SNAKE=(()=>{const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),R=Math.random
   const fresh=n=>{if(id!==n){id=n;skip=R()<miss;side=R()<.5?-1:1;t0=F.clock}return!skip},roll=(x,z)=>{if(F.cd<=0&&F.state!=='dodge'&&F.state!=='hurt'){F.input.queue('dodge');F.rolls=(F.rolls||0)+1}return[x,z]};
   const K=M.tempo;
   for(const h of s.heads){const N=s.necks[h.e],dx=p.x-N.x[0],dz=p.z-N.z[0],d=Math.hypot(dx,dz)||1;let sx=dz/d,sz=-dx/d;/* across, to the side with more room */const pick=()=>{if(s.near(p.x+sx*2.4,p.z+sz*2.4).d<s.near(p.x-sx*2.4,p.z-sz*2.4).d){sx=-sx;sz=-sz}return[sx,sz]};
-   if(h.act==='bite'&&h.t>1.13+late&&h.t<1.43&&fresh('b'+h.id)&&d<14)return roll(...pick());
+   if(h.act==='bite'&&h.t>.56+late&&h.t<.86&&fresh('b'+h.id)&&d<14)return roll(...pick());
    if(h.act==='slam'&&h.t>1.0+late&&h.t<1.33&&fresh('s'+h.id)&&d<11)return roll(...pick());
    if(h.act==='breath'&&h.t>.95&&h.t<4.25&&d<13){const b=h.breath,a=Math.atan2(p.x-b.origin.x,p.z-b.origin.z),c=Math.atan2(b.dir.x,b.dir.z),e=Math.atan2(Math.sin(a-c),Math.cos(a-c)),u=Math.sign(h.side)||1;/* it comes from one side: through it, the way it came from */if(Math.abs(e)<.42&&fresh('f'+h.id))return roll(-Math.cos(a)*u,Math.sin(a)*u);if(Math.sign(e)===u&&Math.abs(e)<.8)return go(F,p.x+Math.cos(a)*u*3,p.z-Math.sin(a)*u*3)}}
   if(s.act==='sweep'){for(const q of s.hits)if(q.kind==='sweep'){const X=q.x2-q.x,Z=q.z2-q.z,u=cl(((p.x-q.x)*X+(p.z-q.z)*Z)/(X*X+Z*Z||1)),x=q.x+X*u-p.x,z=q.z+Z*u-p.z,l=Math.hypot(x,z)||1;if(l<2.5&&fresh('w'+q.id))return roll(x/l,z/l)}const h=s.heads[s.B.e];if(s.bt<.85&&s.near(p.x,p.z).d<6)return go(F,p.x*2-h.pos.x,p.z*2-h.pos.z)}
