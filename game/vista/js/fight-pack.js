@@ -12,7 +12,7 @@ import * as THREE from 'three';
 import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {prime} from './fight-fx.js';import {createBrokenWheel} from './brokenwheel.js';import {SMALL,touching} from './brokenwheel-small.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // metres, seconds. The numbers of the bodies are SMALL's
-export const PACK={many:4,hp:155,dmg:28,
+export const PACK={many:4,hp:165,dmg:28,
  warn:.80,              // from the first turn of the rim in the sand until he comes
  near:2.5,far:7.6,      // from how far they come
  ring:5.1,              // how far off they go round him
@@ -40,7 +40,7 @@ export class Mind extends Foe{
  constructor(F){super(F);this.words={over:['The pack is broken','Press R to fight them again'],dead:['They roll over you','Every soul comes back']};this.ears=new Set();this.lb=[];
   this.all=bodies.map((b,i)=>{const M=this,q={i,id:'wheel'+(i+1),b,max:W.hp,home:W.homes[i],get x(){return this.at.x},get y(){return b.root.position.y},get z(){return this.at.z},get r(){return this.at.r},get h(){return b.fell?.55:SMALL.size*1.05},get open(){return b.fell||['skid','hop'].includes(b.state)},hurt(s){M.strikes(this,s)},burn(d){M.burns(this,d)},parried(sec){M.turned(this,sec)}};
    b.ground=(x,z)=>this.arena.y(x,z);b.open=(x,z)=>{const p=b.root.position;return this.free(x,z,p.y)&&this.free((x+p.x)/2,(z+p.z)/2,p.y)};b.onEvent(e=>this.heard(q,e));return q});this.max=W.hp*this.all.length;this.bars();
-  /* the ground that hangs together with their own: a nook that nobody can roll out of is none */const A=this.arena,g=A.gw,q=[A.id(...W.lair)];this.ok=new Uint8Array(A.g.length);this.ok[q[0]]=1;for(let k=0;k<q.length;k++)for(const o of [1,-1,g,-g]){const c=q[k]+o;if(A.g[c]&&!this.ok[c]&&Math.abs(A.hy[c]-A.hy[q[k]])<.3){this.ok[c]=1;q.push(c)}}}
+  /* their ground: what hangs together with their lair, without nooks nobody can roll out of, and only what the camera sees. Under the galleries they would fight him where the player sees neither */const A=this.arena,g=A.gw,q=[A.id(...W.lair)],up=Math.tan((this.world.place.camera?.pitch||44)*Math.PI/180);this.roofed=(x,z,y)=>{for(let s=.6;s<7;s+=.3)if(A.top(x,z+s)>y+.7+s*up)return true;return false};const dim=c=>this.roofed(A.b.min.x+(c%g+.5)*A.C,A.b.min.z+((c/g|0)+.5)*A.C,A.hy[c]);this.ok=new Uint8Array(A.g.length);this.ok[q[0]]=1;for(let k=0;k<q.length;k++)for(const o of [1,-1,g,-g]){const c=q[k]+o;if(A.g[c]&&!this.ok[c]&&Math.abs(A.hy[c]-A.hy[q[k]])<.3&&!dim(c)){this.ok[c]=1;q.push(c)}}}
  on(fn){this.ears.add(fn);return()=>this.ears.delete(fn)}
  say(name,q,o={}){const p=q?.b.root.position;for(const fn of this.ears)fn(name,{id:q?.id,x:p?.x,z:p?.z,...o})}
  get live(){return this.all.filter(q=>!q.dead)}
@@ -74,9 +74,9 @@ export class Mind extends Foe{
   for(const q of this.live)this.brain(q,dt);this.meet(dt);
   for(const q of this.all)if(!q.b.asleep||q.b.gone>0)q.b.update(dt,{wind:this.world.wind});for(const q of this.live)q.at=q.b.stance();this.body2(dt);this.sum(dt)}
  sum(){const f=this.f;let hp=0,b=null,D=1e9;for(const q of this.live){hp+=q.hp;const d=Math.hypot(q.x-this.pos.x,q.z-this.pos.z);if(d<D){D=d;b=q}}f.hp=hp;if(b){f.x=b.x;f.y=b.y;f.z=b.z;f.r=b.r}this.write()}
- wake(){this.mode='hunt';this.F.go('hunt');this.lost=0;this.next=1.7;this.crossing=3.5;const p=this.pos;[...this.live].sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z)).forEach((q,i)=>{q.late=.06+i*.24});this.say('wakes');if(!this.told.met){this.told.met=1;this.hud.caption('The Broken Wheels','When the iron glows, one is coming. Roll through him, and let him run into the wall, or into his own.',6.5)}}
+ wake(){this.mode='hunt';this.F.go('hunt');this.lost=0;this.next=1.7;this.crossing=3.5;const p=this.pos;[...this.live].sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z)).forEach((q,i)=>{q.late=.06+i*.24});this.say('wakes');if(!this.told.met){this.told.met=1;this.hud.caption('The Broken Wheels','When the iron glows, it is coming. Roll, and let it find the wall.',6.5)}}
  // he is far from their ground: they follow for a while and let him go. A hero who has fallen is let be as well
- leave(dt){const F=this.F,p=this.pos,out=F.fallen||Math.hypot(p.x-W.lair[0],p.z-W.lair[1])>W.leash;this.lost=out?this.lost+dt*(F.fallen?2:1):Math.max(0,this.lost-dt*2);if(this.lost<W.patience||this.live.some(q=>['wind','charge'].includes(q.b.state)))return;this.mode='home';this.F.go('home');for(const q of this.live)q.cross=null;this.say('gives_up')}
+ leave(dt){const F=this.F,p=this.pos,out=F.fallen||Math.hypot(p.x-W.lair[0],p.z-W.lair[1])>W.leash||this.roofed(p.x,p.z,p.y)/* where they do not go */;this.lost=out?this.lost+dt*(F.fallen?2:1):Math.max(0,this.lost-dt*2);if(this.lost<W.patience||this.live.some(q=>['wind','charge'].includes(q.b.state)))return;this.mode='home';this.F.go('home');for(const q of this.live)q.cross=null;this.say('gives_up')}
 
  /* ---- who comes, and when ---- */
  busy(){return this.live.filter(q=>q.b.state==='wind'||q.b.state==='charge'&&!q.past)}
@@ -174,7 +174,7 @@ export class Mind extends Foe{
  // the warning: the rim spins in the sand and throws it far behind, with sparks where the iron finds stone. It grows until he comes
  dig(q,dt){const b=q.b,o=b.root.position,f=b.root.rotation.y,s=Math.sin(f),c=Math.cos(f),k=cl(b.t/SMALL.wind),A=this.world.weather,g=this.fx.g;b.min=.25+.75*cl(k*1.35)/* red from the start, and full before he goes */;const jet=Math.floor(k*3.99);if(jet>q.jet){q.jet=jet;A?.burst?.({x:o.x-s*.35,y:o.y,z:o.z-c*.35,r:.20,k:.30+.14*jet,dx:-s*(2.4+jet*1.0),dz:-c*(2.4+jet*1.0),up:1.9+jet*.6})}q.grit=(q.grit||0)+dt*(30+130*k);for(;q.grit>1;q.grit--){const v=2+R()*5*k,u=pn()*.10,w=pn()*1.1;if(R()<.35)A?.puff?.(o.x-s*.3+c*u,o.y+.08,o.z-c*.3-s*u,-s*v*.6+c*w*.5,.5+R()*1.6*k,-c*v*.6-s*w*.5,.20+.24*R(),.8+R()*.8,.30);else if(R()<.5)A?.grain?.(o.x-s*.25+c*u,o.y+.04,o.z-c*.25-s*u,-s*v+c*w,1+R()*3.4*k,-c*v-s*w,.005+.007*R());else if(k>.35)g.bit(o.x-s*.25+c*u,o.y+.05,o.z-c*.25-s*u,-s*v*1.2+c*w,.6+R()*2.6*k,-c*v*1.2-s*w,.3+R()*.6,.006+R()*.006,1,2)}}
  start(q){const o=q.b.root.position,f=q.b.root.rotation.y;this.world.weather?.burst?.({x:o.x-Math.sin(f)*.4,y:o.y,z:o.z-Math.cos(f)*.4,r:.35,k:.55,dx:-Math.sin(f)*2.2,dz:-Math.cos(f)*2.2,up:.8})}
- heard(q,e){if(!this.f)return;const w=this.world.weather,o=q.b.root.position;if(e.name==='crashes'){w?.burst?.({x:e.x??o.x,y:o.y,z:e.z??o.z,r:.6,k:q.dead?1.2:.8});this.jolt(0,1,q.dead?7:5,o)}else if(e.name==='settles'&&this.ending)w?.burst?.({x:o.x,y:o.y,z:o.z,r:.75,k:1.6,up:2.6});else if(e.name==='breaks')this.splinters(V(o.x,o.y+.6,o.z),q.b.dirX||0,q.b.dirZ||0,30);
+ heard(q,e){if(!this.f)return;const w=this.world.weather,o=q.b.root.position;if(e.name==='crashes'){w?.burst?.({x:e.x??o.x,y:o.y,z:e.z??o.z,r:.6,k:q.dead?this.ending?.5:1.1:.8});this.jolt(0,1,q.dead?7:5,o)}else if(e.name==='settles'&&this.ending)w?.burst?.({x:o.x,y:o.y,z:o.z,r:.75,k:1.6,up:2.6});else if(e.name==='breaks')this.splinters(V(o.x,o.y+.6,o.z),q.b.dirX||0,q.b.dirZ||0,30);
   if(e.name==='crashes'&&q.homed){q.homed=false;this.lay(q);q.hp=q.max;this.say('home',q);if(this.live.every(a=>a.bed)){this.mode='sleep';this.F.go('sleep')}}for(const fn of this.ears)fn(e.name,{...e,id:q.id,x:e.x??o.x,z:e.z??o.z})}
  attach(X){this.lb=X.world.lamps.filter(l=>l.fight==='foe')}
  clear(){this.hot=null}

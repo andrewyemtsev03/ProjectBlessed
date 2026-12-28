@@ -1,0 +1,16 @@
+# The pack of Broken Wheels
+
+The rules are in `game/vista/js/fight-pack.js` (read the list at its top first), the bodies in `brokenwheel-small.js`. Play: `vista/gpu-fight.html?enemy=pack`, with `&pack=1..6` for another number of them and `&time=21` for the night.
+
+| | |
+|---|---|
+| `node tools/vista/pack/test.mjs [rolls fair runs struck ends]` | what is always so: who rolls in time is never hit, never more than two at once, no hit that could not have been rolled through, they give up and go home, relic, parry, fire, the end, R. One minute, no pictures |
+| `node tools/vista/pack/numbers.mjs --sets longsword --n 9` | how hard they are: four bots, from one who never rolls to one who is good at it. Sets: longsword and dagger (each with the torch), thornblade. One minute a set |
+| `node tools/vista/pack/play.mjs [--shots folder]` | the whole fight by the page's own clock with real keys and mouse |
+| `node tools/vista/pack/stills.mjs folder [--query time=21]` | the moments that count, from the game's camera |
+| `node tools/vista/pack/perf.mjs` | frame rate while they hunt, and how busy the card was with other things |
+
+All of them run hidden and without sound. `bots.js` is loaded into the page (`PACKBOT`).
+
+For sound: `FIGHT.him.on((name,{id,x,z,strength,...})=>...)`. The names are at the top of `fight-pack.js`.
+Numbers to turn: `PACK` in `fight-pack.js`: `hp`, `dmg`, `warn` (how long the iron glows), `ring`, `leash`, `patience`.
