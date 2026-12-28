@@ -11,15 +11,37 @@ _y=run(0,[(-.6,4.5),(-.285,6.5),(-.15,7.4)]);_y0=_y(-.341)
 def longsword(P):
  t=-P[:,2];x=P[:,1]-.1180;z=-P[:,0];wide=4.0-.7*ss(-.43,-.405,t)+3.2*ss(-.292,-.245,t)+.4*ss(-.15,-.02,t);thick=4.0-1.1*ss(-.43,-.405,t)+.9*ss(-.292,-.25,t);return np.stack([x*wide,_y(t)-_y0,z*thick],1)
 SWORD_FIT=dict(y=[-.67,-.30,.275,.63,1.03,5.82],his=[-.153,-.060,.135,.185,.265,1.118])
-# THE ARM. Raw: the shoulder at +z, the fingers to -z, the back of the hand to +x, the thumb down (-y): a left one. It leaves here as a right one, in the frame of his own arm bone: the shoulder joint at the origin, +Y down to the hand, +X the back of the hand, +Z the side of the thumb.
-# MID: where the middle of it runs (height z, x, y). ROLL: the generation has the point of the elbow on the back of the hand; his elbow bends toward (-.5,.86) in x,z, so the point belongs to (.5,-.86), and the knuckles belong in one line along z
-MID=np.array([(-.49,-.012,.121),(-.45,-.012,.1225),(-.39,-.004,.125),(-.33,.012,.1245),(-.27,.027,.1185),(-.21,.036,.1165),(-.15,.040,.1155),(-.09,.040,.1165),(-.03,.034,.1195),(.03,.031,.1225),(.09,.032,.1245),(.15,.029,.1265),(.21,.023,.1275),(.28,.031,.139),(.343,.040,.151),(.40,.042,.153),(.5,.042,.153)])
-_a=run(0,[(-.6,1.75),(-.36,2.0),(-.07,2.1),(.235,2.6)]);_a0=_a(-.40);height=lambda t:_a(t)-_a0
-def arm(P,mirror=True):
- t=-P[:,2];x=P[:,0]-_mid(t,1);z=-(P[:,1]-_mid(t,2));k=1.75+.65*ss(-.40,-.20,t)+.10*ss(-.10,.08,t)-.10*ss(.12,.20,t)+.20*ss(.215,.27,t);r=np.radians(-75+102*ss(-.02,.215,t));c,s=np.cos(r),np.sin(r);return np.stack([(x*c-z*s)*k,_a(t)-_a0,(x*s+z*c)*k],1)
+# THE OTHER THREE lie in their generations as the sword does: the far end to -z, the edges along y, the flat along x. A weapon is: where the middle of the grip lies, how long, how wide and how thick every piece becomes, and FIT: height in the grown one -> the same place on his own, with his half width and half thickness there (measured on assets/weapons and assets/shrine/props/torch.glb)
+def _weapon(mid,zero,long,wide,thick):
+ y=run(0,long);o=y(zero);w,k=(lambda t,K=np.array(K,float):np.interp(t,K[:,0],K[:,1]) for K in(wide,thick))
+ def f(P):t=-P[:,2];return np.stack([(P[:,1]-mid)*w(t),y(t)-o,-P[:,0]*k(t)],1)
+ return f,lambda t:float(y(t)-o)
+# the torch: a trunk of about 4 m, its grip as thick as every other one
+torch,torch_at=_weapon(.0927,-.316,[(-.6,3.4),(-.392,3.2),(-.246,4.45)],[(-.49,3.3),(-.40,3.05),(-.25,3.05),(-.19,3.9),(.5,3.95)],[(-.49,3.0),(-.40,2.85),(-.25,2.85),(-.19,3.9),(.5,3.95)])
+TORCH_FIT=dict(y=[torch_at(t) for t in(-.49,-.386,-.246,.168,.215,.43,.49)],his=[-.193,-.066,.062,.308,.33,.471,.514],hy=[-.193,-.115,.0,.135,.25,.29,.31,.335,.385,.435,.485,.514],hx=[.021,.020,.0225,.020,.022,.030,.045,.056,.056,.049,.040,.020],hz=[.018,.016,.0205,.020,.022,.034,.052,.058,.056,.054,.048,.028])
+# the dagger: about 3 m, a sword for anybody else
+dagger,dagger_at=_weapon(.1165,-.343,[(-.6,2.2),(-.431,2.45),(-.255,2.6),(-.143,3.42)],[(-.49,1.85),(-.27,1.85),(-.215,2.75),(-.15,2.9),(-.10,3.3),(.5,3.3)],[(-.49,1.80),(-.28,1.80),(-.22,2.3),(-.12,2.3),(-.06,2.9),(.5,2.9)])
+DAGGER_FIT=dict(y=[dagger_at(t) for t in(-.49,-.431,-.255,-.185,-.143,.49)],his=[-.0815,-.058,.045,.055,.064,.358],hy=[-.0815,-.07,-.055,.040,.050,.058,.066,.074,.20,.29,.325,.345,.358],hx=[.012,.018,.018,.018,.047,.048,.040,.0235,.0215,.019,.015,.008,.001],hz=[.010,.014,.015,.015,.015,.015,.010,.004,.005,.005,.005,.004,.001])
+# the Thorn-iron blade: about 7 m, a grip for two of the giant's fists: the right one at the origin under the guard, the left one LEFT below it
+thornblade,thorn_at=_weapon(.1118,-.3225,[(-.6,4.5),(-.431,6.2),(-.283,7.45)],[(-.49,4.9),(-.42,4.75),(-.30,4.6),(-.25,6.9),(.5,6.9)],[(-.49,4.8),(-.42,4.6),(-.30,4.5),(-.25,3.9),(-.10,3.4),(.5,3.3)])
+THORN_LEFT=.44
+THORN_FIT=dict(y=[thorn_at(t) for t in(-.49,-.431,-.283,-.20,.49)],his=[-.41,-.265,.10,.25,1.345],hy=[-.41,-.36,-.27,-.255,.06,.10,.16,.24,.34,.44,.54,.74,.94,1.04,1.14,1.24,1.345],hx=[.02,.062,.050,.024,.024,.20,.28,.318,.322,.30,.25,.247,.201,.194,.089,.040,.002],hz=[.02,.062,.050,.024,.024,.030,.048,.051,.054,.054,.054,.057,.049,.032,.024,.020,.002])
+FIT={'torch':TORCH_FIT,'dagger':DAGGER_FIT,'thornblade':THORN_FIT}
+# THE ARM. Raw: the shoulder at +z, the fingers to -z, the back of the hand to +x, the thumb down (-y): a left one. It leaves here as a right one, in the frame of his own arm bone: the shoulder joint at the origin, +Y down to the hand, +X the back of the hand, +Z the side of the thumb. The left arm is made of the same generation, with other proportions and another turn of the upper arm, and stays a right one until pack.py turns it over.
 from scipy.interpolate import PchipInterpolator as _P
-_mids=[None]+[_P(MID[:,0],MID[:,k]) for k in(1,2)];_mid=lambda t,k:_mids[k](np.clip(t,-.49,.5))
-# the joints of the hand, raw: root, middle, last joint, tip. The generation grew a sixth finger on the palm side of the little one: SIXTH, cut off by sculpt.py
-HAND=dict(thumb=[(.023,.105,-.245),(.042,.0644,-.3002),(.067,.0355,-.3291),(.079,.004,-.368)],index=[(.058,.1115,-.3415),(.070,.1049,-.4055),(.060,.0991,-.4418),(.055,.092,-.476)],middle=[(.048,.1504,-.3426),(.054,.1504,-.4152),(.043,.1474,-.4553),(.037,.142,-.492)],ring=[(.028,.1848,-.3357),(.0265,.1906,-.3974),(.009,.1867,-.436),(.0005,.176,-.472)],pinky=[(.0045,.2098,-.3195),(-.0017,.2264,-.3658),(-.020,.2311,-.4013),(-.038,.223,-.435)])
-SIXTH=[(-.030,.193,-.283),(-.047,.2071,-.3137),(-.0575,.2129,-.3369),(-.069,.2206,-.3600),(-.074,.2245,-.3831),(-.0845,.2233,-.4005),(-.090,.222,-.412)]
-SHAPES={'longsword':longsword,'arm':arm,'asis':lambda P:P}
+MID=np.array([(-.49,0,.150),(-.45,0,.153),(-.39,.004,.155),(-.33,.002,.143),(-.27,0,.141),(-.21,0,.143),(-.15,.001,.139),(-.097,.003,.135),(-.04,.004,.138),(.03,.003,.143),(.10,.002,.146),(.17,.001,.142),(.25,0,.146),(.5,0,.146)])
+# his shoulder joint, the point of the elbow and the wrist (behind the rope), raw
+ROOT,EL,WR=-.42,-.097,.231
+_a=run(0,[(-.6,1.15),(-.435,1.98),(-.097,2.0),(.222,2.45)]);_a0=_a(ROOT);height=lambda t:_a(t)-_a0
+# how much wider than raw: narrow where it comes out from under his coat, a ball at the shoulder, thin where bone lies bare, thick in the bellies
+WIDE={'r':[(-.49,.62),(-.462,1.08),(-.42,1.66),(-.385,1.88),(-.330,1.50),(-.265,1.96),(-.20,1.86),(-.14,1.60),(-.09,1.52),(-.045,1.94),(-.005,2.14),(.05,2.08),(.11,1.95),(.155,1.80),(.205,1.70),(.25,2.05),(.31,2.42),(.5,2.42)],'l':[(-.49,.62),(-.462,1.05),(-.42,1.60),(-.385,1.82),(-.322,1.46),(-.25,2.02),(-.20,1.95),(-.14,1.62),(-.09,1.52),(-.05,1.88),(.0,2.06),(.055,2.18),(.12,2.0),(.16,1.78),(.205,1.70),(.25,2.05),(.31,2.42),(.5,2.42)]}
+# how it is turned about its length (degrees): the point of the elbow lies on the back of the hand in the generation, but his elbow bends toward (-.5,.86) in x,z, so the point belongs to (.5,-.86); and the knuckles belong in one line along z
+TURN={'r':[(-.49,-48),(-.36,-52),(-.16,-78),(-.06,-78),(.05,-42),(.14,-6),(.21,7),(.5,7)],'l':[(-.49,-14),(-.36,-20),(-.17,-76),(-.06,-78),(.05,-42),(.14,-6),(.21,7),(.5,7)]}
+_f=lambda K:(lambda K:(lambda c:lambda t:c(np.clip(t,K[0,0],K[-1,0])))(_P(K[:,0],K[:,1])))(np.array(K,float));_mid=[_f(MID[:,[0,k]]) for k in(1,2)];_wide={k:_f(v) for k,v in WIDE.items()};_turn={k:_f(v) for k,v in TURN.items()}
+# the ball of the shoulder sits a little outside and on top of his own, not in his ribs
+_out=_f([(-.49,0),(-.46,.012),(-.40,.045),(-.30,.038),(-.17,.008),(-.10,.002),(.01,.024),(.09,.014),(.20,0),(.5,0)])
+def arm(P,side='r'):
+ t=-P[:,2];x=P[:,0]-_mid[0](t);z=-(P[:,1]-_mid[1](t));k=_wide[side](t);r=np.radians(_turn[side](t));c,s=np.cos(r),np.sin(r);return np.stack([(x*c-z*s)*k+_out(t),_a(t)-_a0,(x*s+z*c)*k],1)
+# the joints of the hand, raw: root, middle, last joint, tip
+HAND=dict(thumb=[(-.004,.1165,-.2452),(-.004,.0761,-.2808),(-.001,.0427,-.3160),(-.013,.0092,-.3581)],index=[(.014,.1187,-.3334),(.0149,.1078,-.4050),(-.0013,.1035,-.4428),(-.0166,.0978,-.4700)],middle=[(.011,.1569,-.3356),(.0131,.1577,-.4137),(-.0046,.1534,-.4558),(-.0196,.1491,-.4860)],ring=[(.0065,.1955,-.3264),(-.0054,.2033,-.3920),(-.0312,.2003,-.4333),(-.0486,.1934,-.4570)],pinky=[(.001,.2250,-.3017),(-.0116,.2437,-.3503),(-.0353,.2489,-.3885),(-.0628,.2446,-.4215)])
+SHAPES={'longsword':longsword,'torch':torch,'dagger':dagger,'thornblade':thornblade,'arm-r':arm,'arm-l':lambda P:arm(P,'l'),'asis':lambda P:P}

@@ -1,10 +1,12 @@
 # The bones of the arm. The generation holds its hand open; here the fingers are closed round the grip, joint by joint, until they touch it, and that fist is the pose the file rests in: so the pose one always sees is the one without any bending.
 import numpy as np,os,sys
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from shape import arm,height,HAND,ss
-GRIP=.074# how thick the grip of the grown longsword is, half of it
-BLADE=np.array([-.24,.29,.93]);BLADE/=np.linalg.norm(BLADE);EDGE=np.array([.072,.956,-.283]);EDGE-=BLADE*(EDGE@BLADE);EDGE/=np.linalg.norm(EDGE);FLAT=np.cross(EDGE,BLADE)# how a weapon lies in his own hand (hand_r in the frame of RightHand)
-ELBOW,WRIST=float(height(-.07)),float(height(.238));F=(WRIST-ELBOW)/3
-FINGERS=('thumb','index','middle','ring','pinky');J={f:arm(np.array(HAND[f])) for f in FINGERS}
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from shape import arm,height,HAND,ss,EL,WR
+GRIP=.074# how thick the grip of every grown weapon is, half of it
+SIDE='l' if 'arm-l' in sys.argv else 'r'# the left one is worked as a right one too, turned over about x; pack.py turns it back
+# how a weapon lies in his own hand (hand_r in the frame of RightHand, hand_l in that of LeftHand)
+BLADE,EDGE=(np.array(v) for v in {'r':([-.236,.292,.927],[.072,.956,-.283]),'l':([-.409,.286,.866],[.122,.958,-.258])}[SIDE]);BLADE/=np.linalg.norm(BLADE);EDGE-=BLADE*(EDGE@BLADE);EDGE/=np.linalg.norm(EDGE);FLAT=np.cross(EDGE,BLADE)
+ELBOW,WRIST=float(height(EL)),float(height(WR));F=(WRIST-ELBOW)/3
+FINGERS=('thumb','index','middle','ring','pinky');J={f:arm(np.array(HAND[f]),SIDE) for f in FINGERS}
 NAMES=['cap','upper','fore1','fore2','fore3','wrist']+[f+str(k) for f in FINGERS for k in(1,2,3)];ID={n:i for i,n in enumerate(NAMES)}
 PARENT={'cap':None,'upper':'cap','fore1':'upper','fore2':'fore1','fore3':'fore2','wrist':'fore3',**{f+'1':'wrist' for f in FINGERS},**{f+str(k):f+str(k-1) for f in FINGERS for k in(2,3)}}
 REST={'cap':np.zeros(3),'upper':np.zeros(3),'fore1':np.array([0,ELBOW,0]),'fore2':np.array([0,ELBOW+F,0]),'fore3':np.array([0,ELBOW+2*F,0]),'wrist':np.array([0,WRIST,0]),**{f+str(k+1):J[f][k] for f in FINGERS for k in range(3)}}
@@ -43,7 +45,7 @@ def close(P,W):
  M={n:np.eye(4) for n in NAMES};say=[]
  for f in FINGERS[1:]:
   q=[*J[f]];A=np.eye(4);d=q[1]-q[0];d/=np.linalg.norm(d);to=d-(d@BLADE)*BLADE*.85;to/=np.linalg.norm(to);x=np.cross(d,to);A=about(rot(x,np.arcsin(np.linalg.norm(x))),q[0]) if np.linalg.norm(x)>1e-6 else A;out=[]
-  for k,(rad,most) in enumerate(zip((.040,.036,.031),(100,112,78))):
+  for k,(rad,most) in enumerate(zip((.048,.043,.034),(100,112,78))):
    T=lambda v,X:X[:3,:3]@v+X[:3,3];o=T(q[k],A);best=0
    for g in np.arange(0,most+.1,1.):
     X=about(rot(BLADE,np.radians(g)),o)@A
@@ -59,12 +61,12 @@ def close(P,W):
  seg=lambda a,b,c,d:min(np.linalg.norm(a+(b-a)*s-(c+(d-c)*t)) for s in np.linspace(0,1,9) for t in np.linspace(0,1,9))
  def cost(v):
   A,B,C=pose(v);p=[q[0],T(q[1],A),T(q[2],B),T(q[3],C)];e=0
-  goal=c+BLADE*(max((v-c)@BLADE for v in ix)+.070)+(GRIP+.040)*(-.97*FLAT+.20*EDGE);e+=60*np.sum((p[3]-goal-np.array([0,0,0]))**2)
+  goal=c+BLADE*(max((v-c)@BLADE for v in ix)+.070)+(GRIP+.040)*(-.97*FLAT+.20*EDGE);e+=18*np.sum((p[3]-goal)**2)+700*max(0,np.linalg.norm((p[3]-c)-((p[3]-c)@BLADE)*BLADE)-GRIP-.030)**2
   for a,b,r in((p[1],p[2],.044),(p[2],p[3],.040)):
-   e+=900*max(0,GRIP+r*.85-axis_dist(a,b,c))**2+300*max(0,axis_dist(a,b,c)-GRIP-r)**2
+   e+=900*max(0,GRIP+r*.85-axis_dist(a,b,c))**2+700*max(0,axis_dist(a,b,c)-GRIP-r)**2
    for x,y,rr in((ix[0],ix[1],.040),(ix[1],ix[2],.036),(ix[2],ix[3],.032)):e+=900*max(0,(r+rr)*.86-seg(a,b,x,y))**2
-  return e+.004*np.sum(np.square(v))+sum(3*max(0,abs(v[k])-l)**2 for k,l in((0,.55),(1,.80),(2,.6)))+sum(6*max(0,-v[k])**2+3*max(0,v[k]-1.15)**2 for k in(3,4))
- best=min((minimize(cost,s,method='Nelder-Mead',options=dict(maxiter=900,xatol=1e-3,fatol=1e-6)) for s in([.1,-.6,.2,.4,.4],[.3,-.4,.4,.3,.6])),key=lambda r:r.fun);M['thumb1'],M['thumb2'],M['thumb3']=pose(best.x);say.append('thumb '+'/'.join(str(round(np.degrees(v))) for v in best.x)+' cost %.4f'%best.fun)
+  return e+.004*np.sum(np.square(v))+sum(3*max(0,abs(v[k])-l)**2 for k,l in((0,.55),(1,.80),(2,.6)))+sum(6*max(0,.15-v[k])**2+3*max(0,v[k]-1.25)**2 for k in(3,4))
+ best=min((minimize(cost,s,method='Nelder-Mead',options=dict(maxiter=900,xatol=1e-3,fatol=1e-6)) for s in([.1,-.6,.2,.4,.4],[.3,-.4,.4,.3,.6])),key=lambda r:r.fun);M['thumb1'],M['thumb2'],M['thumb3']=pose(best.x);say.append('thumb '+'/'.join(str(round(np.degrees(v))) for v in best.x)+' cost %.4f'%best.fun+', its tip %.3f from the middle of the grip'%(lambda q:np.linalg.norm(q-(q@BLADE)*BLADE))(pose(best.x)[2][:3,:3]@J['thumb'][3]+pose(best.x)[2][:3,3]-c))
  return c,M,say
 def press(P,c,deep=.004,soft=.05):
  """flesh gives way to the steel: whatever would lie inside the grip is pressed against it, and what lies close follows a little"""

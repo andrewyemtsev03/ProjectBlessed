@@ -1,7 +1,7 @@
-# The open hand of the bake becomes the fist the file rests in, and the light it takes from itself is worked out in that pose.   python fist.py bakefolder [size]  ->  fist.npz (p n w: 21 weights, rest: joints, turn: how each lies, grip), dark.png
+# The open hand of the bake becomes the fist the file rests in, and the light it takes from itself is worked out in that pose.   python fist.py arm-r|arm-l bakefolder [size]  ->  fist.npz (p n w: 21 weights, rest: joints, turn: how each lies, grip), dark.png
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from rig import *
-B=sys.argv[1];S=int(sys.argv[2]) if len(sys.argv)>2 else 2048;L=np.load(B+'/low.npz');P,N,I,V=L['p'].astype('f8'),L['n'].astype('f8'),L['i'].astype('i8'),L['same'];n=V.max()+1;one=np.zeros(n,int);one[V]=np.arange(len(V));p,q=P[one],V[I]
+B=sys.argv[2];S=int(sys.argv[3]) if len(sys.argv)>3 else 2048;L=np.load(B+'/low.npz');P,N,I,V=L['p'].astype('f8'),L['n'].astype('f8'),L['i'].astype('i8'),L['same'];n=V.max()+1;one=np.zeros(n,int);one[V]=np.arange(len(V));p,q=P[one],V[I]
 W=smooth(smooth(weights(p),q,n,2),q,n,16,web(p));c,M,say=close(p,W);print('grip',c.round(3),say,flush=True)
 # four bones to a corner are enough for the card
 k=np.argsort(-W,1)[:,4:];np.put_along_axis(W,k,0,1);W/=W.sum(1,keepdims=True);Q,X=bend(p,N[one],W,M);Q=press(Q,c);T=lambda v,A:A[:3,:3]@v+A[:3,3]

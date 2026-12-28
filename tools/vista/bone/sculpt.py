@@ -1,4 +1,4 @@
-# Works on the thick mesh of a generation (millions of triangles) at its true size: brings it into the frame of the game and cuts into it what a picture alone would not carry.   python sculpt.py longsword|arm plain.glb thick.glb
+# Works on the thick mesh of a generation (millions of triangles) at its true size: brings it into the frame of the game and cuts into it what a picture alone would not carry.   python sculpt.py longsword|arm-r|arm-l|torch|dagger|thornblade plain.glb thick.glb
 import sys,os,struct,json,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from shape import *;from noise import ns,fbm,cells;from look import glb
 name,f,out=sys.argv[1:4];j,acc,img=glb(f);pr=j['meshes'][0]['primitives'][0];A=pr['attributes'];node=next(n for n in j['nodes'] if 'mesh' in n)
@@ -57,32 +57,46 @@ def longsword(Q):
  return W,ck,bone
 def normals(W):
  fn=np.cross(W[T[:,1]]-W[T[:,0]],W[T[:,2]]-W[T[:,0]]);N=np.stack([sum(np.bincount(T[:,k],fn[:,c],n) for k in range(3)) for c in range(3)],1);return N/(np.linalg.norm(N,axis=1,keepdims=True)+1e-18)
-def way(P,L):
- """how far from a line of points, and how far along it"""
- L=np.array(L);best=np.full(len(P),9.);at=np.zeros(len(P));o=0
- for a,b in zip(L,L[1:]):
-  d=b-a;l=np.linalg.norm(d);t=np.clip((P-a)@d/l/l,0,1);q=np.linalg.norm(P-a-t[:,None]*d,axis=1);m=q<best;best[m]=q[m];at[m]=o+t[m]*l;o+=l
- return best,at
-def arm(Q):
- # THE SIXTH FINGER: its tube is drawn in to a low dome on the ball of the hand
- S=np.array(SIXTH);c0=S[0];d=S[2]-S[0];d/=np.linalg.norm(d);h=(Q-c0)@d;six,_=way(Q,S);five,_=way(Q,[(.014,.190,-.262)]+HAND['pinky']);m=(h>0)&(six<.034)&(six<five*1.02)
- hit=m.copy();ax=c0+d*h[:,None];r=Q-ax;k=1-np.exp(-h/.020);Q=Q.copy();Q[m]=(c0+d*(.0075*k)[:,None]+r*np.sqrt(np.maximum(1-k*k,.0004))[:,None])[m]
- # and what it leaves is smoothed on a coarse copy, cell by cell: on the thick mesh that would take thousands of turns
- z=ss(.052,.020,np.linalg.norm(Q-c0-d*.002,axis=1))*ss(.013,.022,five);L=np.where(z>.001)[0];_,c=np.unique(np.floor(Q[L]/.0022).astype(np.int64)@np.array([1,1<<20,1<<40]),return_inverse=True);c=c.ravel();N=c.max()+1;cnt=np.bincount(c);mean=lambda v:np.stack([np.bincount(c,v[:,k])/cnt for k in range(v.shape[1])],1);X=mean(Q[L]);w=mean(z[L][:,None]);of_=np.full(n,-1);of_[L]=c;e=of_[E];e=e[(e.min(1)>=0)&(e[:,0]!=e[:,1])];e=np.unique(np.sort(e,1),axis=0);g=np.bincount(e.ravel(),minlength=N)[:,None]+1e-9;Y=X.copy()
- for _ in range(260):M=np.stack([np.bincount(e[:,0],Y[e[:,1],k],N)+np.bincount(e[:,1],Y[e[:,0],k],N) for k in range(3)],1)/g;Y+=(M-Y)*w*.8
+def round_off(W,size,turns):
+ """the same shape with everything smaller than so many turns of so big a step taken off it: worked out on a coarse copy, cell by cell, on the thick mesh it would take thousands of turns"""
  from scipy.spatial import cKDTree
- dd,q=cKDTree(X).query(Q[L],k=8,workers=-1);v=1/(dd**2+1e-7);Q[L]+=((Y-X)[q]*v[:,:,None]).sum(1)/v.sum(1)[:,None];print('sixth finger:',hit.sum(),'corners drawn in,',N,'cells smoothed',flush=True)
- return SHAPES['arm'](Q),np.zeros(n),hit.astype(float)
-if name=='arm':T=T[:,::-1]# left has become right
-W,crack,kind=globals()[name](Q);N=normals(W);print('from',W.min(0).round(3),'to',W.max(0).round(3),flush=True)
-if name=='arm':
+ _,c=np.unique(np.floor(W/size).astype(np.int64)@np.array([1,1<<20,1<<40]),return_inverse=True);c=c.ravel();N=c.max()+1;cnt=np.bincount(c);X=np.stack([np.bincount(c,W[:,k])/cnt for k in range(3)],1);e=c[E];e=e[e[:,0]!=e[:,1]];e=np.unique(np.sort(e,1)@np.array([1<<32,1]));e=np.stack([e>>32,e&0xffffffff],1);g=np.bincount(e.ravel(),minlength=N)[:,None]+1e-9;Y=X.copy()
+ for _ in range(turns):Y+=.7*(np.stack([np.bincount(e[:,0],Y[e[:,1],k],N)+np.bincount(e[:,1],Y[e[:,0],k],N) for k in range(3)],1)/g-Y)
+ d,q=cKDTree(X).query(W,k=6,workers=-1);v=1/(d**2+1e-7);return W+((Y-X)[q]*v[:,:,None]).sum(1)/v.sum(1)[:,None]
+def arm(Q,side):
+ W=SHAPES['arm-'+side](Q);t=-Q[:,2];y=W[:,1]
+ # THE BELLIES. What is as big as a muscle stands out further and what lies between lies deeper; the single strands on it stay as they are, or it would be a bundle of ropes. Not on the rope, less on the hand and at the root
+ m=ss(-.45,-.40,t)*(1-ss(.13,.18,t))+.22*ss(.25,.30,t);S=round_off(W,.012,120);F=round_off(W,.009,20);B=F-S;l=np.linalg.norm(B,axis=1,keepdims=True);B*=np.minimum(1,.05/(l+1e-9));W=W+B*(1.25*m)[:,None]+(W-F)*(.18*m)[:,None]
+ # how far a place stands out of the whole, for the painter: the backs pale, the gaps black
+ global high;high=np.clip(((W-S)*normals(W)).sum(1)/.034,-1,1)
+ # no two arms are alike, and a dead one is not even: slow swellings
+ N=normals(W);o=0 if side=='r' else 40;W+=N*(m*(.012*(fbm(W+o,(5,4,5),81+o,2)-.5)*2+.0022*(ns(W+o,(70,16,70),83)-.5)*2))[:,None]
+ cloth=ss(1.75,2.2,near(col[:,0]/np.maximum(col[:,1],.02),2)[:,0]);return W,high,cloth
+def grown(Q):
+ """torch, dagger, Thorn-iron blade: what they are made of is told by their colour; each part gets the unevenness that its stuff has at this size"""
+ W=SHAPES[name](Q);y=W[:,1];c=near(col,2);warm=c[:,0]-c[:,2];lum=c@[.3,.6,.1];N=normals(W);n1=lambda f,s,k=1.:k*(ns(W,f,s)-.5)*2
+ if name=='torch':
+  bark=ss(-.02,.02,y-torch_at(-.20))*ss(.02,-.02,y-torch_at(.16));coal=ss(-.04,.04,y-torch_at(.20))*ss(.05,.02,abs(warm));S=round_off(W,.012,40);D=W-S;l=np.linalg.norm(D,axis=1,keepdims=True);D*=np.minimum(1,.05/(l+1e-9))
+  # a trunk is not turned on a lathe: it leans, and its bark is torn along the grain; the coal is cracked across
+  W=W+D*(.45*np.maximum(bark,coal))[:,None]+N*(bark*(n1((26,5,26),1,.0060)+n1((9,2.4,9),2,.012))+coal*(n1((20,48,20),3,.0050)+n1((70,30,70),4,.0022)))[:,None];up=ss(.3,2.6,y);W[:,0]+=.050*np.sin(y*1.55+.4)*up;W[:,2]+=.036*np.sin(y*1.9+2.)*up
+ elif name=='dagger':
+  steel=ss(.13,.09,warm)*ss(-.02,.05,y-dagger_at(-.12));tip=W[:,1].max();edge=np.abs(W[:,0])
+  # the steel was pulled: long shallow waves, a hammered face; the grip is leather wound by hand, not a pipe
+  leather=ss(.02,-.02,y-dagger_at(-.27));zs=np.sign(W[:,2]);d=steel*(n1((9,2.6,1),11,.0042)+n1((34,11,1),12,.0020))*ss(tip,tip-.25,y);W[:,2]+=zs*np.maximum(d,-.6*abs(W[:,2]));W+=N*(leather*(n1((8,17,8),13,.0050)+n1((40,70,40),14,.0016)))[:,None];W[:,0]+=.012*np.sin(y*2.3)*ss(.7,1.6,y)*ss(tip,tip-.4,y)
+ else:
+  iron=ss(.13,.08,warm)*ss(.0,.1,y);W=W+N*(iron*(n1((11,5,11),21,.0055)+n1((42,17,42),22,.0022)))[:,None]
+ return W,np.zeros(n),ss(.10,.15,warm)
+LIMB=name.startswith('arm')
+if LIMB:T=T[:,::-1]# left has become right
+W,crack,kind=arm(Q,name[-1]) if LIMB else longsword(Q) if name=='longsword' else grown(Q);N=normals(W);print('from',W.min(0).round(3),'to',W.max(0).round(3),flush=True)
+if LIMB:
  a=j['accessors'][pr['indices']];q=j['bufferViews'][a['bufferView']];IDX=(q.get('byteOffset',0)+a.get('byteOffset',0),{5125:'<u4',5123:'<u2'}[a['componentType']])
 # written back over the old places, everything else stays as it was
 b=bytearray(open(f,'rb').read());ln=struct.unpack('<I',b[12:16])[0];o=20+ln+8
 def put(i,v):
  a=j['accessors'][i];q=j['bufferViews'][a['bufferView']];s=q.get('byteStride',0) or 4*v.shape[1];p=o+q.get('byteOffset',0)+a.get('byteOffset',0);m=np.frombuffer(b,'u1',s*(len(v)-1)+4*v.shape[1],p);np.ndarray((len(v),v.shape[1]),'<f4',b,p,(s,4))[:]=v
  a['min'],a['max']=v.min(0).astype(float).tolist(),v.max(0).astype(float).tolist()
-if name=='arm':v=np.ndarray((len(I),3),IDX[1],b,o+IDX[0]);v[:]=I[:,::-1]
+if LIMB:v=np.ndarray((len(I),3),IDX[1],b,o+IDX[0]);v[:]=I[:,::-1]
 put(A['POSITION'],W[of].astype('f4'));put(A['NORMAL'],N[of].astype('f4'));J=json.dumps(j,separators=(',',':')).encode();J+=b' '*(-len(J)%4);body=b[20+ln:];open(out,'wb').write(b'glTF'+struct.pack('<II',2,12+8+len(J)+len(body))+struct.pack('<I',len(J))+b'JSON'+J+body)
-# what a corner is: how deep in a tear, how much bone. finish.py asks for it by place
+# what a corner is: how deep in a tear (on an arm: how far it stands out), how much bone (on an arm: cloth). paint.py asks for it by place
 np.savez(os.path.splitext(out)[0]+'.npz',p=W.astype('f4'),crack=crack.astype('f4'),kind=kind.astype('f4'))

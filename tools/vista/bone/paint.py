@@ -1,4 +1,4 @@
-# The surfaces. What the bake brought over is sorted into steel, bone, sinew, rope and dried flesh, and each gets the colour, roughness and small relief it has in the approved picture. Everything new is laid in space, so no seam shows.   python paint.py longsword|arm bakefolder thick.npz [size]  ->  g_base g_normal g_orm .png
+# The surfaces. What the bake brought over is sorted into steel, bone, sinew, rope and dried flesh, and each gets the colour, roughness and small relief it has in the approved picture. Everything new is laid in space, so no seam shows.   python paint.py longsword|arm-r|arm-l|torch|dagger|thornblade bakefolder thick.npz [size]  ->  g_base g_normal g_orm .png
 import sys,os,numpy as np
 from PIL import Image
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from noise import ns,fbm,cells;from look import raster;from shape import ss;from scipy.spatial import cKDTree;from scipy.ndimage import distance_transform_edt,gaussian_filter
@@ -32,18 +32,52 @@ if name=='longsword':
  # SINEW: dried cords round the grip and roots of it out over the steel, red-brown, a little shine on their backs
  cg=np.array([[.125,.066,.044]])*(hi**1.5*(.75+.5*ns(P,(40,60,40),43)))[:,None];cg=mix(cg,np.array([.020,.010,.007]),ss(.86,.30,AO)*.85);rg=.52-.08*b2+.1*ss(.8,.3,AO);Og=Ob
  col=cs*steel[:,None]+cb*bone[:,None]+cg*grip[:,None];ro=rs*steel+rb*bone+rg*grip;me=ms*steel;O=Os*steel[:,None]+Ob*bone[:,None]+Og*grip[:,None]
+elif name[:3]=='arm':
+ # THE ARM. The generation knows what is what (cloth red, rope yellow, bone pale, all else meat and tendon); what it does not know is how old it is
+ from shape import height
+ y=P[:,1];o=0 if name=='arm-r' else 60;PP=P+np.float32(o);blur=lambda v,s:gaussian_filter(np.bincount(use,v,S*S).reshape(S,S),s).ravel()[use]/np.maximum(gaussian_filter(np.bincount(use,minlength=S*S).astype('f4').reshape(S,S),s).ravel()[use],1e-3)
+ rg=C[:,0]/np.maximum(C[:,1],.004);chroma=(C[:,0]-C[:,2])/np.maximum(C[:,0],.01);cloth=ss(.35,.65,Q['kind'][q]);rope=ss(.655,.715,chroma)*ss(.105,.085,abs(y-height(.2045)))*(1-cloth);bone=ss(1.86,1.62,rg)*ss(.10,.22,blur(lum,1.5))*(1-rope)*(1-cloth);flesh=np.clip(1-cloth-rope-bone,0,1)
+ hi=np.clip(lum/(blur(lum,14)+2e-3),.35,1.9);g1=fbm(PP,(5,4,5),51);g2=ns(PP,(30,12,30),52);g3=ns(PP,(240,60,240),53);deep=np.clip(ss(.90,.34,AO),0,1);black=np.array([.016,.0085,.0062])
+ # MEAT AND TENDON: near black between the bellies, dark red-brown on their sides, ash and old ivory only along the backs of the tendons
+ cord=ss(2.22,1.78,blur(rg,1.))*ss(.050,.115,blur(lum,1.));up=np.clip(crack,0,1);dn=ss(-.05,-.75,crack);v=np.clip(lum*(.50+.50*hi)*(.70+.55*g1)*(1-.60*dn),0,.6);K=np.array([0,.012,.035,.075,.14,.25,.6]);R=lambda T:np.stack([np.interp(v,K,np.array(T)[:,k]) for k in range(3)],1)
+ meat=R([[.007,.004,.0038],[.018,.0072,.0062],[.050,.0165,.0135],[.092,.030,.024],[.138,.054,.042],[.185,.088,.068],[.23,.12,.09]])*(.74+.52*ss(.2,.8,ns(PP,(150,9,150),58)))[:,None];tend=R([[.010,.007,.006],[.030,.020,.015],[.095,.070,.052],[.195,.160,.120],[.300,.262,.205],[.395,.355,.285],[.47,.43,.35]])*(1+.18*up)[:,None]
+ cf=mix(meat,tend,cord);cf=mix(cf,cf*np.array([.72,.80,.90]),.5*ss(.50,.72,fbm(PP,(3.2,2.4,3.2),59)));cf=mix(cf,black,np.maximum(deep*.84,dn*.62))*(.84+.32*g2)[:,None];rf=np.clip(.58+.20*cord-.10*(hi-1)+.16*deep+.12*(g3-.5),.38,.95)
+ # BARE BONE
+ d1_,_,_=cells(PP,(150,95,150),35);por=ss(.32,.12,d1_)*ss(.45,.68,fbm(PP,(11,9,11),36));cb=mix(np.array([[.335,.285,.205]])*np.ones((len(P),1)),np.array([.455,.410,.320]),ss(.35,.7,g1))*(hi**1.5*(.74+.40*g2))[:,None];cb=mix(cb,np.array([.105,.055,.030]),.62*ss(.50,.72,fbm(PP,(9,7,9),45)));cb=mix(cb,black*1.6,np.clip(ss(.86,.30,AO)+.5*por+.35*dn,0,1)*.86);rb=np.clip(.66-.08*g2+.2*por,.42,.97)
+ # ROPE, and the rag of his own coat
+ cr=np.array([[.118,.074,.038]])*(hi**1.5*(.75+.5*g2))[:,None];cr=mix(cr,black,deep*.86);lc=np.clip(lum/.020,.25,2.2);cc=np.array([[.082,.0125,.0105]])*(lc**.9*(.72+.56*g1))[:,None];cc=mix(cc,black*.7,deep*.80)
+ hf=lambda V:.0010*ns(V,(240,60,240),53)+.0007*ns(V,(90,26,90),54);gf,_=H(hf);nb=unpack('normal');nb/=np.linalg.norm(nb,axis=1,keepdims=True)+1e-9;O=relief(nb,gf*(1-rope)[:,None])
+ col=cf*flesh[:,None]+cb*bone[:,None]+cr*rope[:,None]+cc*cloth[:,None];ro=rf*flesh+rb*bone+.90*rope+.93*cloth;me=0*ro;print('cloth %.2f rope %.2f bone %.2f'%(cloth.mean(),rope.mean(),bone.mean()))
 else:
- y=P[:,1];chroma=(C[:,0]-C[:,2])/np.maximum(C[:,0],.02);ao2=AO
- from rig import WRIST
- rope=ss(.40,.62,chroma)*(abs(y-WRIST+.005)<.13)*ss(.42,.30,lum);bone=ss(.36,.56,chroma)*ss(.16,.30,lum)*(1-rope);flesh=1-np.maximum(bone,rope)
- blur=lambda v,s:gaussian_filter(np.bincount(use,v,S*S).reshape(S,S),s).ravel()[use]/np.maximum(gaussian_filter(np.bincount(use,minlength=S*S).astype('f4').reshape(S,S),s).ravel()[use],1e-3);ls=np.clip(lum/(blur(lum,12)+1e-4),.45,1.7);g1=fbm(P,(5,4,5),51);g2=ns(P,(30,12,30),52);g3=ns(P,(240,60,240),53)
- # DRIED FLESH: brown meat gone hard, and over it the tendons, ash and ivory. Which is which goes by the run of the strands; down between them it is nearly black
- deep=np.clip(ss(.86,.30,AO),0,1);hi=np.clip(ls,.35,1.75);meat=ss(.40,.52,fbm(P,(5.5,1.7,5.5),57)*.8+.2*fbm(P,(24,5,24),58))*ss(1.60,1.12,hi)
- cf=mix(np.array([[.198,.178,.150]])*np.ones((len(P),1)),np.array([.268,.248,.214]),ss(.35,.70,g1));cf=mix(cf,np.array([.118,.066,.046]),meat*.85);cf=cf*(hi**1.45*(.80+.40*g2))[:,None];cf=mix(cf,np.array([.030,.015,.010]),deep*.86);rf=np.clip(.76-.12*(hi-1)-.10*meat+.12*deep+.10*(g3-.5),.40,.95)
- d1_,_,_=cells(P,(150,95,150),35);por=ss(.32,.12,d1_)*ss(.45,.68,fbm(P,(11,9,11),36));cb=mix(np.array([[.262,.230,.182]])*np.ones((len(P),1)),np.array([.365,.336,.282]),ss(.35,.7,g1))*(hi**1.35*(.76+.38*g2))[:,None];cb=mix(cb,np.array([.040,.020,.012]),np.clip(ss(.86,.30,AO)+.5*por,0,1)*.84);rb=np.clip(.72-.08*g2+.2*por,.45,.97)
- cr=np.array([[.125,.082,.046]])*(hi**1.3*(.8+.4*g2))[:,None];cr=mix(cr,np.array([.018,.011,.007]),deep*.8)
- hf=lambda V:.0009*ns(V,(240,60,240),53)+.0006*ns(V,(90,26,90),54);gf,_=H(hf);nb=unpack('normal');nb/=np.linalg.norm(nb,axis=1,keepdims=True)+1e-9;O=relief(nb,gf*(1-rope)[:,None])
- col=cf*flesh[:,None]+cb*bone[:,None]+cr*rope[:,None];ro=rf*flesh+rb*bone+.88*rope;me=0*ro
+ # TORCH, DAGGER, THORN-IRON BLADE. What a place is made of is told by the generation's colour and by where it lies; every stuff then gets its own colour, wear and grain
+ from shape import torch_at,dagger_at,thorn_at
+ y=P[:,1];x=abs(P[:,0]);n=len(P);blur=lambda v,s:gaussian_filter(np.bincount(use,v,S*S).reshape(S,S),s).ravel()[use]/np.maximum(gaussian_filter(np.bincount(use,minlength=S*S).astype('f4').reshape(S,S),s).ravel()[use],1e-3)
+ cs=np.stack([blur(C[:,k],1.3) for k in range(3)],1);rg=cs[:,0]/np.maximum(cs[:,1],.004);ch=(cs[:,0]-cs[:,2])/np.maximum(cs[:,0],.01);ls=cs@np.array([.3,.6,.1]);hi=np.clip(lum/(blur(lum,12)+2e-3),.35,1.8);deep=np.clip(ss(.88,.32,AO),0,1);black=np.array([.014,.009,.007]);flat=unpack('flat');flat/=np.linalg.norm(flat,axis=1,keepdims=True)+1e-9;nb=unpack('normal');nb/=np.linalg.norm(nb,axis=1,keepdims=True)+1e-9
+ g1=fbm(P,(6,3,6),31);g2=ns(P,(60,38,60),13);g3=ns(P,(190,150,190),14);b2=.35*ns(P,(26,7,26),33)+.65*fbm(P,(95,17,95),34,2);tint=lambda a,b,t:mix(np.tile(np.array(a,'f4'),(n,1)),np.array(b,'f4'),t);L=[]
+ def grain(N0,w,f,e=.0012):
+  """small relief of one stuff, worked out only where there is any of it"""
+  i=np.where(w>.02)[0];p_=P[i];h=f(p_);O=N0.copy();O[i]=N0[i]-TX[i]*((f(p_+(TX[i]*e).astype('f4'))-h)/e)[:,None]-BX[i]*((f(p_+(BX[i]*e).astype('f4'))-h)/e)[:,None];return O/(np.linalg.norm(O,axis=1,keepdims=True)+1e-9)
+ # old bone, yellowed, brown and black where it lies deep, full of pores; the same as on the longsword
+ def bone(w):
+  d1_,_,_=cells(P,(120,75,120),35);por=ss(.34,.12,d1_)*ss(.45,.70,fbm(P,(9,7,9),36));c=tint((.250,.208,.150),(.345,.304,.232),ss(.35,.7,g1))*(np.minimum(hi,1.30)**1.5*(.70+.50*b2))[:,None];c=mix(c,np.array([.105,.058,.034]),.55*ss(.52,.74,fbm(P,(4.5,3,4.5),45)));c=mix(c,np.array([.030,.016,.010]),np.clip(deep+.5*por,0,1)*.86);L.append((w,c,np.clip(.80-.10*b2+.12*deep,.55,.97),0,grain(nb,w,lambda V:-.0026*ss(.34,.12,cells(V,(120,75,120),35)[0])*ss(.45,.70,fbm(V,(9,7,9),36))+.0016*fbm(V,(95,17,95),34,2))))
+ def sinew(w):L.append((w,mix(tint((.118,.046,.032),(.165,.082,.056),g2)*(hi**1.5)[:,None],np.array([.020,.009,.007]),deep*.85),.50-.08*b2+.12*deep,0,nb))
+ def leather(w):L.append((w,mix(tint((.030,.019,.014),(.078,.050,.034),ss(.3,.8,.6*g1+.4*g2))*(hi**1.4)[:,None],black,deep*.85),.62+.16*(g2-.5)+.1*deep,0,grain(nb,w,lambda V:.0009*ns(V,(150,150,150),41)+.0007*ns(V,(60,240,60),42))))
+ def wood(w,pale):L.append((w,mix(mix(tint((.040,.027,.019),(.098,.070,.048),ss(.3,.75,g1))*(hi**1.7*(.72+.56*ns(P,(70,9,70),46)))[:,None],np.array([.215,.140,.082])*(hi**1.3*(.7+.5*ns(P,(120,7,120),47)))[:,None],pale),black*.8,deep*.90),.88-.10*pale,0,grain(nb,w,lambda V:.0024*ns(V,(90,10,90),46)+.0012*ns(V,(210,30,210),48))))
+ # iron that has lain in rain: black scale, rust in the hollows, a dull shine on what stands out
+ def iron(w,dark,shine,worn,rustc):
+  pit=ss(.60,.78,fbm(P,(85,60,85),15,2))*ss(.35,.65,g1);out=ss(.80,1,AO);wo=np.clip(worn*ss(1.04,1.42,hi)*out*(.35+.9*ss(.35,.68,g2*.6+g3*.4))*(1-.7*pit),0,1);ru=np.clip(ss(.52,.78,fbm(P,(5,3,5),17))*.62*(1-wo)+pit*.35+.25*deep,0,1)*rustc;c=np.array(dark)*(.55+.85*g1+.3*(g2-.5))[:,None]*(hi**.8)[:,None];c=mix(c,np.array([.092,.040,.021])*(.5+.95*g2)[:,None],ru);c=mix(c,black*.7,deep*.78);c=mix(c,np.array(shine),wo);L.append((w,c,np.clip(.50+.30*(fbm(P,(16,5,16),62)-.5)+.14*(g3-.5)+.30*ru-.18*wo,.30,.95),np.clip(.88*(1-.85*ru)+.2*wo,0,1),grain(nb*.75+flat*.25,w,lambda V:.0006*ns(V,(60,38,60),13)+.0003*ns(V,(190,150,190),14)-.0012*ss(.60,.78,fbm(V,(85,60,85),15,2)))))
+ if name=='dagger':
+  hilt=ss(dagger_at(-.262)+.02,dagger_at(-.262)-.02,y);st=ss(.33,.26,ch)*ss(.36,.42,y);fe=np.maximum(ss(dagger_at(-.428)+.012,dagger_at(-.428)-.012,y),ss(.62,.50,ch)*ss(.13,.17,x)*ss(.05,.03,abs(y-.40)-.06)*ss(.10,.07,ls)*(1-hilt));si=ss(1.95,2.3,rg)*(1-st)*(1-fe);le=hilt*(1-fe)*(1-si);bo=np.clip(1-st-fe-si-le,0,1);bone(bo);sinew(si);leather(le);iron(fe,(.050,.044,.040),(.20,.18,.16),.5,.9)
+  # THE BLADE, as on the longsword: black scale, torn open where it was drawn, bright only on the edges
+  tip=p[:,1].max();k=np.arange(.4,tip,.04);wide=np.array([np.quantile(abs(p[abs(p[:,1]-a)<.05,0]),.97) if (abs(p[:,1]-a)<.05).sum()>5 else .02 for a in k]);v=x/np.maximum(np.interp(y,k,wide),.01);edge=ss(.74,.96,v);pit=ss(.60,.78,fbm(P,(85,60,85),15,2))*ss(.35,.65,g1);line=lambda V:ss(.60,.86,ns(V,(210,2.6,210),18))*ss(.40,.62,ns(V,(9,1.4,9),19));scr=line(P);cut=np.clip(ss(.90,.55,AO)+ss(.72,.42,hi),0,1);worn=np.clip(np.maximum(edge*.85,.42*ss(.5,.75,g1)*ss(1.,1.3,hi))*(.25+1.1*ss(.35,.68,g2*.6+g3*.4))*(1-.7*pit)*(1-cut),0,1);tone=(.60+.80*g1+.25*(g2-.5))*hi**1.2*(1+.22*scr);rust=np.clip(ss(.55,.80,fbm(P,(4.2,2.2,4.2),17))*.55*(1-worn)+pit*.35+.5*cut,0,1);c=np.stack([.125*tone,.160*tone,.203*tone],1);c=mix(c,np.array([.088,.045,.026])*(.55+.9*g2)[:,None],rust*.45)*(1-.70*cut)[:,None];c=mix(c,np.array([.56,.62,.68]),worn);L.append((st,c,np.clip(.42+.40*(fbm(P,(16,5,16),62)-.5)+.12*(g3-.5)+.26*rust-.17*worn,.28,.95),np.clip(.90*(1-.8*rust)+.2*worn,0,1),grain(nb*.6+flat*.4,st,lambda V:.00045*ns(V,(60,38,60),13)+.00022*ns(V,(190,150,190),14)-.0011*ss(.60,.78,fbm(V,(85,60,85),15,2))-.0007*line(V))));grown=1-np.maximum.reduce([st,fe,le])
+ elif name=='torch':
+  a,r=torch_at(-.246),torch_at(.168);head=ss(r-.01,r+.03,y);co=head*ss(.30,.18,ch);fe=head*(1-co);hilt=ss(a+.02,a-.02,y)*ss(torch_at(-.386)-.02,torch_at(-.386)+.02,y);si=ss(1.85,2.2,rg)*(1-head);le=hilt*(1-si);foot=ss(torch_at(-.386)+.02,torch_at(-.386)-.02,y);bo=ss(.095,.17,ls)*ss(1.85,1.7,rg)*ss(1.75,1.45,y)*(1-hilt)*(1-head)*(1-foot)*(1-si)*ss(.40,.48,ch);wo=np.clip(1-co-fe-si-le-bo,0,1);bone(bo);sinew(si);leather(le);iron(fe,(.052,.044,.040),(.17,.15,.13),.45,1.);wood(wo,np.clip(ss(.12,.24,ls)*ss(1.3,1.6,y)+.55*foot*ss(.07,.2,ls),0,1))
+  ash=ss(1.05,1.5,hi)*ss(.45,.7,g1)*ss(.75,1,AO);c=mix(tint((.0085,.0082,.0084),(.021,.020,.020),g2)*(hi**1.2)[:,None],np.array([.115,.108,.100]),ash*.55);L.append((co,mix(c,np.array([.004,.0036,.0034]),deep*.8),.80-.22*ss(.55,.8,g2)*(1-ash),0,grain(nb,co,lambda V:.0022*ns(V,(60,75,60),49)+.0012*ns(V,(170,170,170),50))));grown=np.maximum(bo,si*(1-hilt))
+ else:
+  hilt=ss(thorn_at(-.283)+.02,thorn_at(-.283)-.03,y)*ss(thorn_at(-.431)-.02,thorn_at(-.431)+.02,y);he=ss(1.75,2.3,rg)*(1-hilt)*ss(thorn_at(-.20),thorn_at(-.15),y)+ss(1.9,2.4,rg)*ss(thorn_at(-.431)+.02,thorn_at(-.431)-.02,y);bo=ss(.36,.46,ch)*ss(2.9,2.4,y)*ss(thorn_at(-.431)-.02,thorn_at(-.431)+.02,y)*(1-hilt)*(1-he);pl=hilt*ss(.12,.20,ls);le=hilt*(1-pl);ir=np.clip(1-hilt-he-bo,0,1);bone(np.clip(bo+pl,0,1));leather(le);iron(ir,(.046,.050,.057),(.34,.36,.39),.95,.55)
+  # the heart, which lives in his own and is dead and dry in this one
+  L.append((he,mix(tint((.050,.0085,.008),(.092,.020,.015),g2)*(hi**1.4)[:,None],np.array([.012,.004,.004]),deep*.85),.55+.1*g2,0,nb));grown=bo
+ tot=sum(l[0] for l in L)+1e-6;col=sum(l[1]*l[0][:,None] for l in L)/tot[:,None];ro=sum(l[2]*l[0] for l in L)/tot;me=sum(l[3]*l[0] for l in L)/tot;O=sum(l[4]*l[0][:,None] for l in L)
 O/=np.linalg.norm(O,axis=1,keepdims=True)+1e-9;m=np.stack([(O*TX).sum(1),(O*BX).sum(1),np.maximum((O*N).sum(1),.12)],1);m/=np.linalg.norm(m,axis=1,keepdims=True)
 def out(k,v,empty):
  A=np.tile(np.array(empty,'f4'),(S*S,1));A[use]=v;idx=np.arange(S*S);idx[use]=use
@@ -51,7 +85,8 @@ def out(k,v,empty):
  d_,(iy,ix)=distance_transform_edt(~np.isin(idx,use,assume_unique=True).reshape(S,S),return_indices=True);A=A[(iy*S+ix).ravel()];Image.fromarray((np.clip(A,0,1)*255+.5).astype('u1').reshape(S,S,3)).save(f'{B}/g_{k}.png')
 out('base',srgb(np.clip(col,0,1)),(.2,.2,.2));out('normal',m*.5+.5,(.5,.5,1));out('orm',np.stack([AO,ro,me],1),(1,.7,0))
 # THE ORDER IN WHICH IT COMES, and goes: up the arm and out along the blade, in lumps, ragged at the front
-way=(P[:,1]+.67)/6.54 if name=='longsword' else (P[:,1]+.16)/2.12;_,_,lump=cells(P,(9,5,9) if name=='longsword' else (13,8,13),71);order=np.clip(.03+.74*way+.15*lump+.08*fbm(P,(40,14,40),72),.02,.97);
-if name=='longsword':order=np.where(steel>.5,.004,order)# his steel is there from the first moment, it only stretches; bone and sinew creep over it
+LIMB=name[:3]=='arm';lo,up=P[:,1].min(),P[:,1].max();way=(P[:,1]+.67)/6.54 if name=='longsword' else (P[:,1]+.10)/2.04 if LIMB else (P[:,1]-lo)/(up-lo);_,_,lump=cells(P,(13,8,13) if LIMB else (9,5,9),71);order=np.clip(.03+.74*way+.15*lump+.08*fbm(P,(40,14,40),72),.02,.97)
+# his weapon itself is there from the first moment, it only stretches; bone and sinew creep over it
+if not LIMB:order=np.where((steel if name=='longsword' else 1-grown)>.5,.004,order)
 A=np.full(S*S,.5,'f4');A[use]=1-order;d_,(iy,ix)=distance_transform_edt(~np.isin(np.arange(S*S),use,assume_unique=True).reshape(S,S),return_indices=True);Image.fromarray((A[(iy*S+ix).ravel()]*255+.5).astype('u1').reshape(S,S)).save(B+'/grow.png')
 print(name,'painted, mean colour',np.round(srgb(col.mean(0)),3))
