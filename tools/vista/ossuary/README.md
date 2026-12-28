@@ -19,7 +19,8 @@ The bare place of the Bottled Hand, after `design/approved/place-hand-reliquary-
 
 **Quality pass (one piece at a time, each finished before the next):**
 - done: 1 the camera side (balustrade, sunken walk, rocks, carved gate); 2 five great jars `jar_great_grip`, `_press`, `_nailed`, `_pray`, `_spider`, each with another hand, on `pedestal_hero` along the near rim (`back()` in `place.mjs`); 4 the broken reliquary (`centre2`: gold, dark red bed, lion feet) and 26 mm thick curved shards, clear on the broad sides and bright at the rims (`see` in `40_props.py`)
-- next: 6 the floor in the middle so dark that enemy and weapons on the ground are hard to read: lift the value of the tiles and calm the blue-black patches, less shard clutter near the fight's lines; 7 the lower corners and the gap in the side cliffs look empty and smeared: rock, roots and bones there instead of bare dark earth, a few lamps between the rocks
+- done: 6 the floor: warm worn paving instead of black slate, few cracks, bone dust in the joints, 14 shards close to the reliquary; the lamps reach in from the rim (`lights` in `js/place-ossuary.js`)
+- next: 7 near rocks as broken stone and earth with separate paler roots; 8 the black corners and gaps in the side cliffs
 - then: 3 thick lit roots with hair at the edge of the frame; 5 dressing of brick, shelves and near wall
 - Tripo models of this pass (19) are in the tables of `03_models.mjs`; the ones not used yet belong to the steps above. Look: `node tools/vista/gpu/bake.mjs ossuary`, then `node tools/vista/gpu/shot.mjs` with `QUERY=place=ossuary`.
 
@@ -48,7 +49,7 @@ Metres, Y up, the camera looks toward -Z. Bearing 0 is the far side, +90 right, 
 - The earth darkens to almost black beyond radius 19 in its vertex colour: that is the edge of the world, the only darkness that is painted.
 - Give the dressed stone `bump:1` like the crypt, if the loader adds relief.
 
-- **Three values that hold under any light** (linear reflectance, about): slate floor .014, cold (blue/red 1.6); stone and piers .05 to .06, grey-brown (.6); bone in its shaded stacks .15, ivory (.3); roots .03; earth under .01. `51_values.py` measures them. Change them in `02_textures.py`, `04_atlas.py` and the tones at the top of `10_build.py`, not in the renderer.
+- **Three values that hold under any light** (linear reflectance, about): paving about .07, warm grey (it is the ground everybody is seen against); stone and piers .05 to .06, grey-brown (.6); bone in its shaded stacks .15, ivory (.3); roots .03; earth under .01. `51_values.py` measures them. Change them in `02_textures.py`, `04_atlas.py` and the tones at the top of `10_build.py`, not in the renderer.
 - **The sheen of the floor** is in the roughness of `ossuary_flag` (.2 on the high places, .85 in the hollows) and is meant to be dulled by the dust: `roughness = mix(roughness, .95, clamp(COLOR_0.a * 1.5))`, as `30_view.html` does. The walked middle stays polished, the rim is dull. It wants something cold above the open middle to mirror.
 - `floor_stain` (`ossuary_stain`, blended, roughness .34) is the tiles' own skin once more, 3 mm higher: the pool, the throws and the drag of five fingers toward the far wall. No vertex colours. Draw it after the floor; hide it if the fight wants a clean floor.
 - Suggested dust colour where the renderer adds its own: about (.10,.095,.085) on the floor, (.16,.15,.13) on stone.

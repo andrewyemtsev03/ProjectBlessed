@@ -11,7 +11,7 @@ TB=(1.0,.95,.84)
 def pol(az,r,y=0.):a=rad(az);return np.array([r*math.sin(a),y,-r*math.cos(a)])
 wrap=lambda a:(a+180)%360-180
 def HT(az):az=wrap(np.asarray(az,float));q=np.ravel(az);return np.interp(az,HB,HY)+.34*fbm(np.c_[q*.23,0*q,0*q],77,3).reshape(np.shape(az))*np.clip(np.interp(az,HB,HY)-.8,0,1)
-STONE=(.290,.272,.246);DARK=(.15,.132,.112);TILE=(.076,.079,.084);EARTH=(.15,.128,.104)       # stone grey-brown, slate dark and cold (its picture is blue already), earth nearly black
+STONE=(.290,.272,.246);DARK=(.15,.132,.112);TILE=(.325,.292,.243);EARTH=(.15,.128,.104)       # stone grey-brown, the paving lighter and warm, so that whoever stands on it reads, earth nearly black
 def cyl(r):return lambda A:(np.c_[r*np.sin(A[:,0]/r),A[:,1],-r*np.cos(A[:,0]/r)],np.c_[-np.sin(A[:,0]/r),0*A[:,0],np.cos(A[:,0]/r)])
 def ring(prof,ref):M=revolve((0,0,0),prof,False,ref);f=lambda A:M(np.c_[math.pi*ref-A[:,0],A[:,1]]);f.L=M.L;f.s=M.s;return f      # profile from the back edge over the front and down again
 def run(p,obj,prof,a0,a1,rng,wid=.9,mat='ashlar',ref=None,cuts=None,**k):                                                      # a moulding between two bearings
@@ -54,19 +54,19 @@ def clip(m,y0,y1):              # the part of a model between two heights, cut c
 Y=lambda az:euler(0,-rad(az),0)
 # ==================================================================================== floor
 def arc(r0,r1,a0,a1):n=max(4,int((a1-a0)/2.2)+2);t=np.radians(np.linspace(a0,a1,n));o=np.c_[np.sin(t)*r1,-np.cos(t)*r1][::-1];return Polygon(np.r_[np.c_[np.sin(t)*r0,-np.cos(t)*r0],o] if r0>0 else np.r_[[[0,0]],o])
-CRACK=[(-8.5,-3.2,1.1,2.4),(3.9,6.2,7.2,4.0),(-6.0,5.4,-2.1,8.3),(5.0,-7.6,8.9,-4.1),(-9.6,3.0,-5.6,-1.4),(1.8,-9.8,-3.4,-6.2),(9.8,1.0,6.0,-1.8),(-1.5,10.2,3.2,7.1),(-3.0,-8.9,-8.8,-5.6)]   # long cracks that run through many tiles, by hand (x0 z0 x1 z1)
-BURST=[(8,4.6),(31,2.9),(52,5.6),(80,3.4),(103,4.4),(127,2.7),(149,5.2),(171,3.5),(196,4.9),(219,3.0),(243,5.8),(268,3.3),(290,4.1),(312,5.0),(338,3.2)]       # the floor burst where the Hand broke out: bearing and reach of every crack
+CRACK=[(-8.5,-3.2,-2.9,.6),(-6.0,5.4,-2.1,8.3),(5.0,-7.6,8.9,-4.1),(9.8,1.0,6.0,-1.8)]   # long cracks that run through many tiles, by hand (x0 z0 x1 z1)
+BURST=[(8,3.4),(62,2.6),(118,3.0),(171,2.3),(232,3.2),(304,2.7)]       # the floor burst where the Hand broke out: bearing and reach of every crack
 SUNK=[(2.6,5.2,1.5,.018),(-5.2,-4.6,1.9,.020),(6.8,-2.3,1.7,.018),(-7.6,3.8,1.6,.024),(0,0,2.4,.016),(-1.5,-8.4,1.5,.018),(7.4,6.0,1.4,.020)]     # where the ground gave a little under the tiles
-GONE=[(-66,12.4),(-71,12.35),(98,12.4),(37,12.5),(-128,12.45),(131,12.35),(149,12.4),(-24,12.4),(62,12.4),(-97,12.4),(-150,12.4),(-38,8.6),(54,6.9),(118,9.5),(-99,7.7),(163,8.7),(-152,5.2),(14,9.5),(-62,10.3),(86,10.3),(-128,10.3),(74,4.3)]   # tiles that broke up: earth shows, a few pieces are left (bearing, r)
+GONE=[(-66,12.4),(-71,12.35),(98,12.4),(37,12.5),(-128,12.45),(131,12.35),(149,12.4),(-24,12.4),(62,12.4),(-97,12.4),(-150,12.4),(-38,8.6),(118,9.5),(-62,10.3),(86,10.3)]   # tiles that broke up: earth shows, a few pieces are left (bearing, r)
 def warp(g):                    # by eye, not by compass: the rings run a little out of true
     def f(X):
         r=np.hypot(X[:,0],X[:,1]);a=np.arctan2(X[:,0],X[:,1]);k=sm(1.5,2.8,r)*(1-sm(9.7,10.6,r));q=np.c_[X[:,0]*.55,0*r,X[:,1]*.55];r2=r+k*.13*fbm(q,31,2);a2=a+k*.030*fbm(q,32,2);return np.c_[np.sin(a2)*r2,np.cos(a2)*r2]
     return shapely.transform(g,f)
 def floor(p):
-    rng=np.random.default_rng(21);L_=[LineString(jag(c[:2],c[2:],rng,.055,6)).buffer(.008) for c in CRACK]
+    rng=np.random.default_rng(21);L_=[LineString(jag(c[:2],c[2:],rng,.055,6)).buffer(.005) for c in CRACK]
     for a,l in BURST:
-        d=np.array([math.sin(rad(a)),-math.cos(rad(a))]);e=d*l+rng.normal(0,.25,2);L_.append(LineString(jag(d*1.0,e,rng,.09,5)).buffer(.011))
-        if l>3.2:m=d*l*.55;o=np.array([-d[1],d[0]])*rng.choice([-1,1]);L_.append(LineString(jag(m,m+d*l*.28+o*l*.22,rng,.07,5)).buffer(.007))
+        d=np.array([math.sin(rad(a)),-math.cos(rad(a))]);e=d*l+rng.normal(0,.25,2);L_.append(LineString(jag(d*1.0,e,rng,.09,5)).buffer(.006))
+        if l>3.2:m=d*l*.55;o=np.array([-d[1],d[0]])*rng.choice([-1,1]);L_.append(LineString(jag(m,m+d*l*.28+o*l*.22,rng,.07,5)).buffer(.004))
     cr=unary_union(L_)
     dish=lambda x,z:-sum(d*np.exp(-((x-a)**2+(z-b)**2)/w**2) for a,b,w,d in SUNK)
     off=0
@@ -81,14 +81,14 @@ def floor(p):
         for r0_,r1_,a0,a1 in T:
             rm=(r0_+r1_)/2;am=wrap((a0+a1)/2);q=warp(arc(r0_,r1_,a0,a1));c=q.centroid;gone=not edge and any(abs(wrap(am-g[0]))<max((a1-a0)*.55,2.2) and abs(rm-g[1])<.45 for g in GONE);near=rm<3.4
             parts=polys(q.difference(cr))
-            for _ in range(3 if gone else int(not edge and rng.random()<(.40 if outer else .55 if near else .21))):
+            for _ in range(3 if gone else int(not edge and rng.random()<(.34 if outer else .14 if near else .06))):
                 x0,y0,x1,y1=q.bounds;a=rng.uniform(0,math.pi);d=np.array([math.cos(a),math.sin(a)])*1.4;o=np.array([c.x,c.y])+rng.normal(0,.16,2);l=LineString(jag(o-d,o+d,rng,.05)).buffer(rng.uniform(.004,.011));parts=[g for t in parts for g in polys(t.difference(l))]
-            w=rng.normal(.004,.045);t=np.array(TILE if not edge else (.150,.149,.146))*float(np.clip(1+rng.normal(-.04,.24),.45,1.55))*[1+w,1,1-w*1.3];lifted=(not edge) and rm>3 and rng.random()<.085;tl=(.009 if lifted or near else .0028) if not outer else .015
+            w=rng.normal(.004,.026);t=np.array(TILE if not edge else (.255,.230,.194))*float(np.clip(1+rng.normal(0,.11 if rm<11.1 else .17),.6,1.35))*[1+w,1,1-w*1.3];lifted=(not edge) and rm>3 and rng.random()<.02;tl=(.004 if lifted else .0020) if not outer else .012
             for g in parts:
                 if g.area<.0015 or (gone and rng.random()<(.60 if g.area>.03 else .3)) or (outer and g.area<.05 and rng.random()<.4):continue
-                lift=-.005-abs(rng.normal(0,.0045))+(.019*rng.uniform(.4,1) if lifted else 0)-(rng.uniform(0,.05) if outer and rng.random()<.35 else 0)-(rng.uniform(.010,.034) if gone else rng.uniform(0,.014) if near else 0);cx=np.array([g.centroid.x,g.centroid.y])
-                cap(p,'floor_edge' if edge else 'floor_outer' if outer else 'floor_middle' if rm<5.5 else 'floor_ring','flag',g,floor_(dish),rng,h=.066,gap=.014 if edge else rng.uniform(.014,.028),lift=lift,edge=.022 if not outer else .028,rough=.005 if not outer else .008,rf=3.1,depth=.07,tilt=tl,chips=4.5,corner=.42,tone=t,wear=lambda A,P,cx=cx,s=rng.uniform(.002,.009):-s*np.exp(-((A-cx)**2).sum(1)/.14),maxh=.030 if not outer else None)
-    a=np.linspace(0,TAU,145);r=np.r_[.05,np.linspace(1,12.95,34)];sheet(p,'floor_bed','earth',lambda u,v:np.c_[np.sin(u)*v,-.052+.020*fbm(np.c_[np.sin(u)*v,0*u,np.cos(u)*v]*1.7,3,3)-.03*sm(11.3,12.3,v),-np.cos(u)*v],a,r,DARK,sc=1)
+                lift=-.005-abs(rng.normal(0,.0045))+(.019*rng.uniform(.4,1) if lifted else 0)-(rng.uniform(0,.05) if outer and rng.random()<.35 else 0)-(rng.uniform(.006,.016) if gone else rng.uniform(0,.004) if near else 0);cx=np.array([g.centroid.x,g.centroid.y])
+                cap(p,'floor_edge' if edge else 'floor_outer' if outer else 'floor_middle' if rm<5.5 else 'floor_ring','flag',g,floor_(dish),rng,h=.066,gap=.012 if edge else rng.uniform(.012,.022),lift=lift,edge=.022 if not outer else .028,rough=.005 if not outer else .008,rf=3.1,depth=.07,tilt=tl,chips=3.2,corner=.26,tone=t,wear=lambda A,P,cx=cx,s=rng.uniform(.002,.009):-s*np.exp(-((A-cx)**2).sum(1)/.14),maxh=.030 if not outer else None)
+    a=np.linspace(0,TAU,145);r=np.r_[.05,np.linspace(1,12.95,34)];sheet(p,'floor_bed','earth',lambda u,v:np.c_[np.sin(u)*v,dish(np.sin(u)*v,-np.cos(u)*v)-.0245+.003*fbm(np.c_[np.sin(u)*v,0*u,np.cos(u)*v]*1.7,3,3)-.045*sm(11.3,12.3,v),-np.cos(u)*v],a,r,(.92,.80,.63),sc=1)       # the bed stands high in the joints: a hundred years of bone dust
     for (o,m),l in p.d.items():
         if m=='earth':l[-1]=(l[-1][0],l[-1][1],(l[-1][0][:,[0,2]]/SCALE['earth']).astype(np.float32),*l[-1][3:])
 # ==================================================================================== the round wall
@@ -180,11 +180,11 @@ def near(p):
     for i in range(g['steps']):
         y=(i+1)*g['rise'];e=split(-w-.05,w+.05,.85,rng,.3);pr=lambda u,v,z=z,y=y,i=i:np.c_[u,np.where(v<.17,y-.17+v,y),np.where(v<.17,z+i*g['tread'],z+i*g['tread']+v-.17)]
         for j in range(len(e)-1):
-            cap(p,'near_stair','flag',box(e[j],0,e[j+1],.17+g['tread']+.01),smooth_step(z+i*g['tread'],y,g['tread']),rng,h=.05,edge=.02,rough=.005,depth=.05,chips=4,tone=np.array(TILE)*1.5,wear=lambda A,P:-.018*np.exp(-(A[:,0]/.55)**2)*sm(.05,.2,A[:,1]))
+            cap(p,'near_stair','flag',box(e[j],0,e[j+1],.17+g['tread']+.01),smooth_step(z+i*g['tread'],y,g['tread']),rng,h=.05,edge=.02,rough=.005,depth=.05,chips=4,tone=np.array(TILE)*.62,wear=lambda A,P:-.018*np.exp(-(A[:,0]/.55)**2)*sm(.05,.2,A[:,1]))
     z0=z+g['steps']*g['tread'];e=0
     for a,b in ((z0,z0+.75),(z0+.75,z0+1.5),(z0+1.5,z0+2.35),(z0+2.35,z0+3.1),(z0+3.1,z0+3.95),(z0+3.95,z0+4.75),(z0+4.75,z0+5.6)):
         e=split(-w-.05,w+.05,.95,rng,.35)
-        for j in range(len(e)-1):cap(p,'near_stair','flag',box(e[j],a,e[j+1],b),floor_(lambda x,q:0*x+GTOP),rng,h=.07,gap=.02,edge=.02,rough=.006,tilt=.006,depth=.07,chips=3,tone=np.array(TILE)*(1-.9*float(sm(17.6,20,a))))
+        for j in range(len(e)-1):cap(p,'near_stair','flag',box(e[j],a,e[j+1],b),floor_(lambda x,q:0*x+GTOP),rng,h=.07,gap=.02,edge=.02,rough=.006,tilt=.006,depth=.07,chips=3,tone=np.array(TILE)*.60*(1-.9*float(sm(17.6,20,a))))
     end=z0+5.4;TOP=lambda q:float(TOPZ(q))
     for sx in (-1,1):               # walls of the cutting
         M=plane((sx*w,0,0),(0,0,-1),(0,1,0)) if sx<0 else plane((sx*w,0,0),(0,0,1),(0,1,0))

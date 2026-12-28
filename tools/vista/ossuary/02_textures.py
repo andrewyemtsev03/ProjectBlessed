@@ -1,4 +1,4 @@
-# Five tiling surfaces out of CC0 photographs (Poly Haven), three values that never meet: cold dark slate (flag), grey-brown weathered stone (ashlar, broken), near-black earth and bark. python 02_textures.py ashlar|flag|broken|earth|bark
+# Five tiling surfaces out of CC0 photographs (Poly Haven), three values that never meet: worn warm paving (flag), grey-brown weathered stone (ashlar, broken), near-black earth and bark. python 02_textures.py ashlar|flag|broken|earth|bark
 # They are lighter than the room: the vertex colours pull them down to where they belong.
 import os,sys,numpy as np
 from PIL import Image
@@ -17,13 +17,13 @@ def save(name,c,mean,xy,ao,ro):
     c=np.clip(c/lum(c).mean()*mean,.012,.86);n=np.dstack([xy,np.ones(xy.shape[:2],np.float32)]);n/=np.linalg.norm(n,axis=2,keepdims=True)
     Image.fromarray((srgb(c)*255+.5).clip(0,255).astype(np.uint8)).save(f'{W}/tex/{name}_col.png');Image.fromarray(((n*.5+.5)*255+.5).astype(np.uint8)).save(f'{W}/tex/{name}_nor.png')
     Image.fromarray((np.dstack([ao,ro,np.zeros_like(ao)])*255).clip(0,255).astype(np.uint8)).resize((ao.shape[1]//2,)*2,Image.LANCZOS).save(f'{W}/tex/{name}_orm.png');print(name,c.shape,round(float(lum(c).mean()),3))
-WARM=(1.055,1.0,.905);SLATE=(.76,.98,1.34)
+WARM=(1.055,1.0,.905);SLATE=(1.09,1.0,.80)
 def ashlar():
     s=4096;a=lin(im('rock_2','diff.jpg',s,2));st=lum(lin(im('concrete_wall_003','diff.jpg',s)));st=np.clip(st/wide(st,500),.3,1.25)[...,None];arm=im('rock_2','arm.jpg',s,2)
     save('ashlar',grade(a,WARM,.35,.60)*st**.45,.36,nrm('rock_2',s,2,1.15)+nrm('concrete_wall_003',s,1,.7),arm[...,0]**.9,np.clip(arm[...,1]*.30+.55+.08*(1-st[...,0]),.45,1))
 def flag():
     s=4096;a=lin(im('worn_rock_natural_01','diff.jpg',s));b=lin(im('rock_surface','diff.jpg',s));h=im('worn_rock_natural_01','disp.png',s)[...,0];h=np.clip((h-wide(h,60))*9+.5,0,1)[...,None];arm=im('worn_rock_natural_01','arm.jpg',s)
-    save('flag',grade(a,SLATE,.16,.8)*(.45+.55*h*1.6)*(.4+.6*lum(b)/lum(b).mean())[...,None],.20,nrm('worn_rock_natural_01',s,1,.9)+nrm('rock_surface',s,1,.7),arm[...,0],np.clip(.20+.30*arm[...,1]+.34*(1-h[...,0]),.20,.85))        # polished on the high places, dull in the hollows; the dust in the vertex colours makes it dull at the edges
+    save('flag',grade(a,SLATE,.30,.55)*(.70+.42*h)*(.70+.30*lum(b)/lum(b).mean())[...,None],.27,nrm('worn_rock_natural_01',s,1,.62)+nrm('rock_surface',s,1,.38),arm[...,0]**.7,np.clip(.40+.26*arm[...,1]+.20*(1-h[...,0]),.42,.9))        # worn grey-brown stone, calm; a little smoother on the high places; the dust in the vertex colours makes it dull at the edges
 def broken():
     s=2048;a=lin(im('rock_face_03','diff.jpg',s));arm=im('rock_face_03','arm.jpg',s);h=im('rock_face_03','disp.png',s)[...,0]
     save('broken',grade(a,WARM,.28,.85)*np.clip(.7+(h-wide(h,40))*4,.35,1.3)[...,None],.27,nrm('rock_face_03',s),arm[...,0],np.clip(arm[...,1]*.30+.58,.5,1))
