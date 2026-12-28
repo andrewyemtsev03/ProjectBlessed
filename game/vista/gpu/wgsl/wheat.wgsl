@@ -1,4 +1,4 @@
-//#use common lane-map shock
+//#use common lane-map shock stomp-wheat
 // The wheat, straight into the five pictures of the G-buffer: 44,000 clumps, every stalk bent by the wind that everything else feels too. The fronts of the gusts can be seen running through it, and it gives way to whoever stands in it.
 @bind var<storage,read> I:array<vec4f>;
 @bind var<uniform> C:array<vec4f,2>;
@@ -19,10 +19,11 @@ fn stalk(v:Vin,a:vec4f,s:vec4f,own:f32,o:f32,t:f32,k:i32)->St{let sc=vec3f(s.y,s
  let an=(s.z+f.x*(1.-.5*s.w))*tt;let ca=cos(an);let sa=sin(an);var q=vec3f(q0.x*ca+q0.y*sa,-q0.x*sa+q0.y*ca,q0.z+f.y*tt*q0.y);var n=v.n.xyz;n=vec3f(n.x*ca+n.y*sa,-n.x*sa+n.y*ca,n.z);
  var e=vec3f(q.x*co+q.z*si,q.y,-q.x*si+q.z*co);n=vec3f(n.x*co+n.z*si,n.y,-n.x*si+n.z*co);
  /* where somebody has gone it lies, the way he went, a stalk here and there not quite; what burnt has fallen in on itself */if(lies>.01){let u=l.xy/lies;let g=lies*(1.18+.32*fract(me*5.3))*pow(t1,.38);let w=u+vec2f(-u.y,u.x)*(me-.5)*.9;e=over(e,w/length(w),g);e.y*=1.-.40*l.w*t1;}{let pu=length(ps.xy);if(pu>.01){e=over(e,ps.xy/pu,min(pu,1.)*1.15*pow(t1,.8));}}
- /* a cry goes through it like a hand */{let c=shock(rw,select(F.uDt,0.,k==0));let cl=length(c);if(cl>.01){e=over(e,c/cl,min(cl,1.)*1.22*pow(t1,.75)*(.8+.4*me)*(1.-.8*lies));}}
+ /* a cry goes through it like a hand */{let c=gale(rw,select(F.uDt,0.,k==0));let cl=length(c);if(cl>.01){e=over(e,c/cl,min(cl,1.)*1.22*pow(t1,.75)*(.8+.4*me)*(1.-.8*lies));}}
  /* whoever stands in it lays it over, away from himself */for(var i=0;i<2;i++){let b=W[k+i];let d=rw-b.xy;let l=length(d);if(b.w<=0.||l>b.z){continue;}let u=d/max(l,.05);let x=1.-l/b.z;e=over(e,u,b.w*x*x*(3.-2.*x)*pow(t1,.8));}
  /* the eye has to find the hero: what stands between leans out of the way to both sides, just as far as it would cover him */let H=W[4+k/2];if(H.w>0.){let c=F.uCam-H.xyz;let cl=max(length(c.xz),.5);let u=c.xz/cl;let d=rw-H.xz;let al=dot(d,u);let s=dot(d,vec2f(-u.y,u.x));if(al>-.4&&al<4.6&&abs(s)<H.w*1.5){let top=1.22*sc.y;let room=.20+max(al,0.)*c.y/cl*.86;let g=acos(clamp(room/top,0.,1.))*(1.-smoothstep(H.w*.55,H.w*1.5,abs(s)))*smoothstep(-.4,.15,al);if(g>0.){let sd=select(-1.,1.,s+(me-.5)*.35>0.);let w=vec2f(-u.y,u.x)*sd-u*.25;e=over(e,w/length(w),g*pow(t1,.32));}}}
- return St(vec3f(rw.x,a.y+r.y,rw.y)+e,normalize(n),l,ps.z);}
+ /* and where the ground is broken up it goes with its slab, if it is not torn out (stomp-wheat.wgsl) */let pt=pitAt(rw,me,k/2);var at=vec3f(rw.x,a.y+r.y,rw.y)+e*pt.y;if(pt.x>=0.){let up=pitRide(at+n*.5,pt.x,k/2);at=pitRide(at,pt.x,k/2);n=up-at;}
+ return St(at,normalize(n),l,ps.z);}
 @vertex fn vs(v:Vin)->O{let i=(v.i&0x3fffffffu)*3u;let l=v.i>>30u;let a=I[i];let s=I[i+1u];let m=I[i+2u];let A=stalk(v,a,s,m.y,F.uWo.y,F.uTime,0);let B=stalk(v,a,s,m.y,F.uWo.w,F.uTime-F.uDt,2);var o:O;o.p=F.uVP*vec4f(A.q,1.);o.uv=v.uv;o.n=A.n;o.w=A.q;o.a=F.uVPn*vec4f(A.q,1.);o.b=F.uPVPn*vec4f(B.q,1.);
  let d=distance(a.xyz+vec3f(0.,.55*s.x,0.),F.uCam);let w=C[0].w;var f=1.;/* below nought: the pixels the other one leaves */if(l==0u){f=1.-smoothstep(C[0].y,C[0].y+w,d);}else if(l==1u){let f0=smoothstep(C[0].y,C[0].y+w,d);let f1=1.-smoothstep(C[0].z-w,C[0].z+w,d);f=select(-f0,f1,f0>=1.);if(f1<1.){f=f1;}}else{f=-smoothstep(C[0].z-w,C[0].z+w,d);}
  o.k=vec4f(max(A.q.y-a.y,0.),s.w,f,m.y);o.fr=vec2f(A.l.z,A.z);o.k.y=max(o.k.y,A.l.w);o.far=select(select(0.,.8,m.z==4.),1.,l==2u);
