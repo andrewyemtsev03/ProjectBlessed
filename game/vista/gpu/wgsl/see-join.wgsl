@@ -1,0 +1,25 @@
+//#use common
+//#use see
+// join.wgsl for the pictures in which a place stands open (court-open.js). material.js cuts the opening grain by grain, so that wall and what lies behind it stand side by side in the picture; here, after the light, they are told apart again and laid over each other as if the wall were thinner there.
+// Without this the edge is a sieve while he walks, and a ring of dots while he stands
+@bind var tNow:texture_2d<f32>;
+@bind var tVol:texture_2d<f32>;
+@bindU var tZ:texture_2d<f32>;
+@bind var tD:texture_depth_2d;
+@bind var g3:texture_2d<f32>;
+@bind var oC:texture_storage_2d<rgba16float,write>;
+@bind var oD:texture_storage_2d<r32float,write>;// one clear distance for every spot of the edge (see-depth.wgsl); 0: leave it as it is
+fn plain(p:vec2i,z:f32,c:vec3f){textureStore(oC,p,vec4f(air(p,z,c),1.));textureStore(oD,p,vec4f(0.));}
+fn air(p:vec2i,z:f32,c:vec3f)->vec3f{let q=(vec2f(p)+.5)/F.uRes*F.uAirR-.5;let b=vec2i(floor(q));let f=fract(q);let mx=vec2i(F.uAirR)-1;var v=vec4f(0.);var w=0.;
+ for(var k=0;k<4;k++){let o=vec2i(k&1,k>>1);let t=clamp(b+o,vec2i(0),mx);var g=select(1.-f.x,f.x,o.x==1)*select(1.-f.y,f.y,o.y==1)+.002;g/=.02+abs(min(textureLoad(tZ,t,0).r,400.)-z)/z;v+=textureLoad(tVol,t,0)*g;w+=g;}v/=w;return c*v.a+v.rgb;}
+// the grain material.js cut with
+fn grain(p:vec2i)->f32{let b=textureLoad(tBlue,(p+vec2i(322,518))&vec2i(63),0).r;return fract(b+(F.uFrame+98.)*.61803399)*.98+.01;}
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let p=vec2i(id.xy);if(any(vec2f(p)>=F.uRes)){return;}let c=textureLoad(tNow,p,0).rgb;let z=min(linZ(textureLoad(tD,p,0)),400.);
+ let H=seeHoles((vec2f(p)+.5)/F.uRes);if(max(H.x,H.y)<.004){plain(p,z,c);return;}
+ let mx=vec2i(F.uRes)-1;var f=vec4f(0.);var b=vec4f(0.);var fz=0.;var bz=0.;var here=0.;var free:array<vec2f,25>;
+ for(var i=0;i<25;i++){let o=vec2i(i%5-2,i/5-2);let q=clamp(p+o,vec2i(0),mx);let zq=min(linZ(textureLoad(tD,q,0)),400.);let r=f32(dot(o,o));let w=exp(-r*.85);let k=exp(-r*.30);let a=vec4f(min(textureLoad(tNow,q,0).rgb,vec3f(60.)),1.)*w;
+  if(textureLoad(g3,q,0).w>1.5&&seeAt(H,zq)>.003){f+=a;fz+=zq*w;here+=k;free[i]=vec2f(0.);}else{b+=a;bz+=zq*w;free[i]=vec2f(k,grain(q));}}
+ if(f.a<=0.||b.a<=0.){plain(p,z,c);return;}fz/=f.a;bz/=b.a;
+ // how much of the spot the wall covers: it is there where it was let stand. Where it would have been let stand and is not, there is none
+ let h=seeAt(H,fz);var none=0.;for(var i=0;i<25;i++){none+=free[i].x*step(h+.02,free[i].y);}
+ let a=(1.-h)*here/(here+none);textureStore(oC,p,vec4f(mix(air(p,bz,b.rgb/b.a),air(p,fz,f.rgb/f.a),a),1.));textureStore(oD,p,vec4f((F.uFar-F.uNear*F.uFar/select(bz,fz,a>.5))/(F.uFar-F.uNear)));}
