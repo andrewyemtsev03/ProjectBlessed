@@ -2,7 +2,7 @@
 // Named in js/place-court.js. All of it is worked out where the surface lies in the world, so that stone and prop share one dust.
 import {Fn,If,attribute,texture,vec2,vec3,float,mix,smoothstep,normalize,dot,length,max,min,abs,sin,exp,select} from 'three/tsl';
 import {frame} from './frame.js';
-export const SAND=[.520,.315,.145];// what lies on stone and wood, as light the sand gives back (court_drift, measured)
+export const SAND=[.576,.311,.133];// what lies on stone and wood, as light the sand gives back (court_drift, measured)
 // the fourth colour number. three keeps one node for each name of an attribute, and material.js has asked for three numbers of 'color' already: under a name of its own it brings all four
 const buried=()=>{const a=attribute('color','vec4');a.getHash=()=>'color and sand';return a.w};
 const col=k=>vec3(SAND[0]*k,SAND[1]*k,SAND[2]*k);
