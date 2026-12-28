@@ -2,7 +2,7 @@
 // What is in this file: with what he begins, what lies about in each place, the keys Q and E, the two hands on the glass, and that a stroke asks for a list of enemies. No renderer in here.
 // Left click is his left hand, right click his right. Q takes up with the left, E with the right; with something in that hand already the two change places, and held down the key lays it down. What needs both hands takes both, whichever key asked for it.
 // What he has when he falls he has when he comes back, and what he laid down lies where he laid it.
-import {before} from './fight.js';import {stage} from './fight-cast.js';import {arm} from './weapons-fight.js';
+import {before} from './fight.js';import {stage} from './fight-cast.js';import {arm} from './weapons-fight.js';import {skills} from './weapons-skills.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),R=Math.random,pn=()=>R()*2-1;
 export const HOLDS={l:'torch',r:'longsword'};
 // where things lie, [x, z, which way they point]. small: the daggers, big: what takes both hands. A place may say it itself (place.arms, the same shape); one that says nothing gets them beside the spot where he comes back
@@ -53,4 +53,5 @@ class Wielding{
 
 before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his sword: he keeps the old rule */const A=await arm(F,{});
  for(const h of ['l','r'])A.give(h,HOLDS[h]);const at=lie(F),big=Object.values(A.kit.weapons).filter(w=>w.hands==='two');const L=[...at.small.map(p=>['dagger',p]),...at.big.slice(0,big.length).map((p,i)=>[big[i].id,p])];for(const [id,[x,z,yaw]] of L)await A.put(id,{x,z,yaw});
- A.wield=new Wielding(F,A);window.ARMS=A});
+ A.wield=new Wielding(F,A);
+ /* both buttons together: the move of what he holds (guards, the brand, the fire). The relics are ready as well, but nobody has given him one yet: A.skills.carry(name). A blow that does not say whose it was (F.wound: from) is the one enemy's, under the name he has in his list */const S=skills(A),c=S.caught.bind(S);S.caught=(g,x,z,w)=>c(g,x,z,{...w,from:w.from??'enemy'});window.ARMS=A});

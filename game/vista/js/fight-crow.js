@@ -84,10 +84,12 @@ export class Mind extends Foe{
  leapTo(d,low,rest){// he comes down beside you, so that where you stand is where the steel will pass
   void d;const f=this.f,p=this.pos,v=this.F.vel,px=p.x+v[0]*.3,pz=p.z+v[1]*.3;let best=null;for(let i=0;i<14||!best&&i<60/* painted: 14 tries, in the open. On the bridge most directions end in the air, so he looks longer */;i++){const a=R()*TAU,l=1.9+R()*.5,x=px+Math.sin(a)*l,z=pz+Math.cos(a)*l,m=Math.hypot(x-f.x,z-f.z);if(m>6||m<1.4||!this.firm(x,z)||!this.sees(px,pz,x,z))continue;const s=Math.abs(m-3.2);if(!best||s<best[2])best=[x,z,s]}
   f.from=[f.x,f.z];f.goal=low||!best?[f.x,f.z]:[best[0],best[1]];this.to('leap','leap',{rest});this.note('leap',{x:+f.goal[0].toFixed(2),z:+f.goal[1].toFixed(2),d:+Math.hypot(f.goal[0]-p.x,f.goal[1]-p.z).toFixed(2),place:!best});this.showLeap()}
- land(rest){const f=this.f,F=this.F,p=this.pos,d=Math.hypot(p.x-f.x,p.z-f.z);this.fx.tell(null);this.jolt(0,1,9);this.showLand();if(d<W.landRadius&&Math.abs(p.y-f.y)<1.3&&!(F.state==='dodge'&&F.st<F.rule.ROLL.safe)){const a=d>.05?Math.atan2(p.x-f.x,p.z-f.z):f.face;if(F.wound(Math.sin(a),Math.cos(a),{big:.8,dmg:W.land,again:f.touched})){f.touched=true;this.note('hit',{by:'land',hp:F.hp})}}this.plant(true,rest)}
+ land(rest){const f=this.f,F=this.F,p=this.pos,d=Math.hypot(p.x-f.x,p.z-f.z);this.fx.tell(null);this.jolt(0,1,9);this.showLand();if(d<W.landRadius&&Math.abs(p.y-f.y)<1.3&&!(F.state==='dodge'&&F.st<F.rule.ROLL.safe)){const a=d>.05?Math.atan2(p.x-f.x,p.z-f.z):f.face;if(F.wound(Math.sin(a),Math.cos(a),{big:.8,dmg:W.land,again:f.touched})){f.touched=true;this.note('hit',{by:'land',hp:F.hp})}}if(f.state!=='stuck')this.plant(true,rest)}
  // whoever a blade went over in this moment. Only the steel cuts, and once in a turn
  blades(low){const f=this.f,F=this.F,p=this.pos,b=this.body;if(!b.sweep)return;this.mow(b.sweep);if(f.cutYou||low||!b.over(p.x,p.z,.3))return;if(F.state==='dodge'&&F.st<F.rule.ROLL.safe){if(!f.through){f.through=true;this.note('through')}return}
   f.cutYou=true;const X=p.x-f.x,Z=p.z-f.z,l=Math.hypot(X,Z)||1;if(!F.wound(X/l*.6+Z/l*.8,Z/l*.6-X/l*.8,{big:1.25,dmg:W.dmg,again:f.touched}))return;f.touched=true;this.note('hit',{by:'blade',l:+l.toFixed(3),hp:F.hp})}
+ // the hero turned his steel aside: it throws him back on his pole, and that is stuck
+ parried(sec){void sec;const f=this.f,b=this.body;f.quick=f.lie=false;f.turns=0;this.fx.tell(null);this.to('stuck');b.leanV-=6.5;b.bendV+=3;b.hatV+=9;b.jar=1.4;this.snd.cue('crowhit');this.showStuck()}
 
  /* ---- thrown ---- */
  drift(dt){const f=this.f,b=this.body,T=b.fly;if(f.gone>=1&&f.under)return;if(T?.rest&&!f.under&&this.slip({x:T.p.x,z:T.p.z}))T.rest=false;b.update(dt,{wind:this.world.wind,seen:f.gone<1});if(!T)return;f.x=T.p.x;f.z=T.p.z;

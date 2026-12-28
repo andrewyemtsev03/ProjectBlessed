@@ -43,6 +43,8 @@ export class Mind extends Foe{
  knocked(){this.go('answer');this.f.met=true;this.act('answer');this.say('knock','The Last Door','You knocked. Something on the other side is knocking back.',3.2)}
  // his grip fails and both leaves fly open
  burst(){const f=this.f;f.poise=0;f.firm=W.firm;this.go('reel');this.act('reel');this.F.tow=null;this.say('open','His grip is broken','Both doors are open. Every blow you land now goes deeper.',3.6)}
+ // the hero turned his blow aside: that breaks it as well
+ parried(sec){void sec;this.burst()}
  say(k,a,b,t){if(this.told['door_'+k])return;this.told['door_'+k]=1;this.hud.caption(a,b,t)}
  kill(){const f=this.f,F=this.F;f.dead=true;f.hp=0;F.stop=.16;F.over=1e-3;F.tow=null;this.jolt(Math.sin(f.face),Math.cos(f.face),14);this.note('kill');this.go('die');
   const {way,by,over}=(!this.low()&&F.state!=='plunge'&&this.block(this.pos),this.falls()),back=way<0;f.way=way;f.lean=f.face+by;f.over=over;this.act('die',{back});if(f.over)this.body.wide=2.9;this.showKill();if(this.hud.left<9)this.hud.left=.01}

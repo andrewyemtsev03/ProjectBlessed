@@ -87,6 +87,8 @@ export class Mind extends Foe{
   const e=u<0?-1:1,a=rush?1:.5,x=s*a+c*e*.8,z=c*a-s*e*.8,l=Math.hypot(x,z);if(!F.wound(x/l,z/l,{big:rush?1.6:.9,dmg:rush?W.dmg:W.brush,again:f.touched,as:rush?'flung':''}))return;if(rush)f.hitYou=true;f.brush=1.3;f.touched=true;this.body.jar=1;this.snd.cue('thud',{g:rush?1:.6});this.note('hit',{rush,hp:F.hp})}
  // he cannot hold it: the rim slides out and he goes over on his back
  topple(){const f=this.f;f.om0=cl(f.om+(R()-.5),-2.4,2.4)*1.3;this.go('fall');f.len=this.act('fall')}
+ // the hero turned him aside: out of a charge he goes over, only brushing past it throws him back and takes his way from him
+ parried(sec){void sec;const f=this.f;this.body.play('stagger');this.snd.cue('crash',{g:.6});f.brush=1.3;if(f.state==='charge'){f.hitYou=true;f.sp*=.3;this.topple()}else f.sp*=.25}
  // over the brink, with all the way he has on
  leave(){const f=this.f,b=this.body,s=Math.sin(f.face),c=Math.cos(f.face),v=Math.min(f.sp,9.5);f.dead=true;f.hp=0;this.F.over=1e-3;this.note('kill',{by:'crevasse'});b.root.position.set(f.cx,f.y,f.cz);this.loosen(V(s*v,2.2,c*v),V(c*f.sp/1.4*.7,.5*pn(),-s*f.sp/1.4*.7),1.5*pn(),DEEP);this.go('plunge');this.snd.cue('strain',{g:1,pick:0});this.fx.over({x:f.cx,y:f.y,z:f.cz},[s*9,c*9],true);this.wake2(f.cx,f.cz,.8,7);this.jolt(s,c,12)}
 

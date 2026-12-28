@@ -1,6 +1,6 @@
 // Players made of a few lines each. A bot sees what the player sees and answers with the same two things: where to walk, and a queued click or roll.
 // a click: pressed and let go. A button that stays down goes on striking. FIGHT.input.queue('slash') is a click as well here, not a key held for ever
-window.TAP=h=>{const q=ARMS.press(h);ARMS.hands.release(h);return q};if(window.ARMS){const I=FIGHT.input,q=I.queue;I.queue=a=>{q.call(I,a);if(a==='slash')ARMS.hands.release('r')}}
+window.TAP=h=>{const q=ARMS.press(h);ARMS.hands.release(h);return q};if(window.ARMS){/* two clicks are as far apart as the fight's own clock says, not the wall's: the rules run faster here */ARMS.hands.time=null;const I=FIGHT.input,q=I.queue;I.queue=a=>{q.call(I,a);if(a==='slash')ARMS.hands.release('r')}}
 window.BOTS=(()=>{
  // his next stroke: with the right hand, as every test before the weapons had it, or as BOTS.way says: 'l' the left one, 'both' hand after hand, as quickly as the rhythm allows
  const stroke=F=>{const A=window.ARMS,w=BOTS.way;if(!A||!w||w==='r'){if(!F.input.act)F.input.queue('slash');return}const H=A.hands;if(H.queue.length)return;/* a slow weapon takes clicks as quick as `tap` for a phrase of three blows, and all three come: who is careful clicks once for each */const k=H.kit.weapons[H.two]?.tap;if(k){if(Math.abs(F.clock-(H.last2??-9))<k+.05)return;H.last2=F.clock}TAP(w==='l'?'l':(H.now?H.now.hand:H.last1)==='l'?H.last1='r':H.last1='l')};

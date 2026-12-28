@@ -101,6 +101,8 @@ export class Mind extends Foe{
   const slip=F.state==='dodge'&&F.st<F.rule.ROLL.safe;if(!low&&d<W.grab&&!slip&&F.state!=='plunge'&&F.wound(Math.sin(f.face),Math.cos(f.face),{big:0,dmg:W.bite,again:f.touched})){f.touched=true;this.note('hit',{by:'bite',hp:F.hp});if(!F.fallen&&F.seize(b.sockets.grip)){f.held=[p.x,p.z];f.from=[f.x,f.z];f.yaw=F.face;this.to('grip','grab',{len:W.hold,rest});return}}
   else if(!low&&d<W.grab&&slip)this.note('through');
   if(this.fury&&!f.twice&&!F.fallen){f.twice=true;this.note('again');this.tapOut(true,rest)}else{this.to('stuck','stuck',{len:W.stuck,rest});this.showStuck()}}
+ // the hero turned its bite aside: it is thrown back, and sits fast (land), in its rage too
+ parried(sec){void sec;const f=this.f,b=this.body;f.twice=true;b.flinch(-Math.sin(f.face),-Math.cos(f.face),1.7);b.jar=1.4;b.pitchV-=4;this.snd.cue('clink',{g:1});this.shards(5,.5,-Math.sin(f.face),-Math.cos(f.face))}
  // where he hangs: over the place it caught him, his face to what holds him
  grip(dt){const f=this.f;if(f.state!=='grip'||!f.held)return null;f.yaw+=turn(f.face+Math.PI,f.yaw)*Math.min(1,dt*18);const [x,z]=f.held;return{x,y:this.arena.y(x,z)??f.y,z,yaw:f.yaw}}
  // the way it leapt, a metre and a half, and it springs off him backwards, as far as there is stone behind it

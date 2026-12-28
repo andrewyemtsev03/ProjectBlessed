@@ -106,6 +106,8 @@ export class Mind extends Foe{
  /* ---- what she does ---- */
  enterState(s,clip=s,o={}){const f=this.f;this.F.go(s);f.passed=0;f.did=false;this.fx.tell(null);if(s!=='aim')this.fx.mark(null);f.T=this.act(clip,o);return f.T}
  reel(T){this.enterState('reel','reel',{T})}
+ // the hero turned her aside, whirling or charging: she reels, and is soft. Her light and her panes come from too far off for that
+ parried(sec){if(!['turn','waltz','rush'].includes(this.f.state))return;this.enterState('stagger','stagger',{T:Math.max(sec,1.2)});this.snd.cue('shat',{g:.8})}
  // for tests and films: the next things she does, by name
  next=[];
  choose(d){const f=this.f,P=f.phase;f.chain=f.chain0=P;f.long=false;let s=this.next.shift();if(!s){if(P<3&&++f.count>(f.saw?3:2)){f.count=0;f.saw=1;return this.toSeat()}
