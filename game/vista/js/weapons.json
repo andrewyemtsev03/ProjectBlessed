@@ -87,11 +87,11 @@
   ]}
  },
  "relics": {
-  "ember_step": {"name": "Ember step", "says": "a step through whoever stands there, and the way burns", "cooldown": 6, "clip": "ember_step", "clip_two": "thorn_step", "free": 0.30, "end": 0.40, "events": [
+  "ember_step": {"name": "Ember step", "says": "a step through whoever stands there, and the way burns", "cooldown": 6, "body": {"scale": 1.5, "lathe": [[0, 0], [0.055, 0.004], [0.062, 0.02], [0.045, 0.05], [0.058, 0.10], [0.050, 0.135], [0.020, 0.155], [0, 0.158]], "rings": [[0.066, 0.006, 0.05], [0.064, 0.006, 0.11], [0.078, 0.005, 0.08, 1], [0.078, 0.005, 0.08, 1, 1]]}, "clip": "ember_step", "clip_two": "thorn_step", "free": 0.30, "end": 0.40, "events": [
    {"t": 0.04, "do": "step", "far": 4.4, "least": 2.4, "for": 0.15, "safe": 0.40, "through": true},
    {"t": 0.20, "do": "fire", "wide": 0.40, "for": 2.8, "damage": [10, 14], "weight": 1, "stop": 0.03, "burn": {"each": 6, "for": 3}}
   ]},
-  "stagger_ring": {"name": "Stagger ring", "says": "a ring that staggers everything near", "cooldown": 9, "clip": "stagger_ring", "clip_two": "thorn_ring", "walking": "invoke", "free": 0.55, "end": 0.75, "events": [
+  "stagger_ring": {"name": "Stagger ring", "says": "a ring that staggers everything near", "cooldown": 9, "body": {"scale": 1.5, "rings": [[0.125, 0.017, 0.018], [0.085, 0.007, 0.02]], "studs": [4, 0.105, 0.02]}, "clip": "stagger_ring", "clip_two": "thorn_ring", "walking": "invoke", "free": 0.55, "end": 0.75, "events": [
    {"t": 0.27, "do": "ring", "reach": 3.8, "speed": 14, "damage": [6, 10], "weight": 5, "stop": 0.05}
   ]}
  }
