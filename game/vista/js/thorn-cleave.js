@@ -1,10 +1,34 @@
 // WebGPU fights only. The first part of a left swing is common to a tap and a hold.
 // Count time on the swing itself, so a click buffered behind another attack cannot charge for free.
-import {Quaternion,Vector3} from 'three';
+import * as THREE from 'three';
+const {Quaternion,Vector3}=THREE;
 
-const BRACE=.18, BEAT=.25, GROW=[0,.30,.65,1], READY=3*BEAT, TOP=.30, CONTACT=.55, CLIP='thorn_cleave';
+const BRACE=.18, BEAT=.25, GROW=[0,.50,1.10,1.75], READY=3*BEAT, TOP=.30, CONTACT=.55, CLIP='thorn_cleave';
 const smooth=(a,b,t)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)};
 const turn=a=>Math.atan2(Math.sin(a),Math.cos(a));
+
+// Heat follows the bevels into the flats. Keep the pitted iron and its
+// normal map underneath, and sample the grain in resting blade coordinates.
+function temper(item){
+ const {uniform,vec3,dot,smoothstep,mix,abs}=THREE.TSL;
+ const heat=uniform(0);
+ item.traverse(m=>{
+  const mat=m.material;
+  if(!m.isMesh||!mat.userData.o.edge)return;
+  mat.again({paint:({em,al,N,Vw,PN,n3,ao,sat})=>{
+   const y=PN.y.sub(item.userData.weapon.base),p=vec3(PN.x,y,PN.z).div(heat.mul(GROW[3]).add(1)).toVar();
+   const grain=n3(p.mul(13)).r.toVar(),edge=abs(dot(N,Vw)).oneMinus();
+   const bevel=edge.mul(.65).add(grain.mul(.42)).add(sat(al.r.mul(5)).mul(.35)).toVar();
+   const cover=smoothstep(.46,.79,bevel.add(heat.sqrt().mul(.33))).mul(smoothstep(.14,.26,PN.y));
+   const forge=ao.mul(.85).add(.15).mul(grain).mul(sat(al.r.mul(7)).mul(.83).add(.17));
+   const relief=smoothstep(.15,.65,bevel).mul(.90).add(.22);
+   const red=mix(vec3(.96,.001,.028),vec3(1,.003,.001),heat);
+   const strength=heat.mul(heat.oneMinus().pow(2).mul(5).add(3.4));
+   em.addAssign(red.mul(cover).mul(forge).mul(relief).mul(strength));
+  }});
+ });
+ return heat;
+}
 
 // The pommel, grip and blade share meshes. Give only this weapon its own
 // positions. Stretch the iron and its inlay together above the guard, keeping
@@ -17,10 +41,10 @@ function iron(item){
   if(src.boundingBox?.max.y<=base)return;
   const geometry=src.clone(),pos=geometry.attributes.position,delta=new Float32Array(p.array.length);
   for(let i=0;i<p.count;i++){
-   const y=p.getY(i),w=smooth(.12,.42,y);
-   delta[i*3]=p.getX(i)*w*.84;
+   const y=p.getY(i),w=smooth(.12,base,y);
+   delta[i*3]=p.getX(i)*w;
    delta[i*3+1]=Math.max(0,y-base);
-   delta[i*3+2]=p.getZ(i)*w*.72;
+   delta[i*3+2]=p.getZ(i)*w;
   }
   m.geometry=geometry;
   parts.push({pos,rest:p.array,delta});
@@ -59,7 +83,7 @@ function cleaveClip(h){
   if(t>=.51)break;
   // Draw the point from behind the shoulder up to a high, slightly canted
   // guard. Pull it further back on release before throwing it over the crown.
-  const rise=smooth(.035,.29,t),k=1-smooth(.38,.51,t),angle=.68+.42*rise-.55*smooth(.305,.405,t);
+  const rise=smooth(.035,.29,t),k=1-smooth(.38,.51,t),angle=.68+.28*rise-.41*smooth(.305,.405,t);
   const yaw=.42*(1-smooth(.32,.48,t)),s=Math.sin(angle),c=Math.cos(angle),x=Math.sin(yaw),z=Math.cos(yaw);
   const load=.055*Math.sin(Math.PI*smooth(.036,.107,t))+.045*Math.sin(Math.PI*smooth(.168,.24,t));
   const pose=[-.25+.17*rise,.77+.14*rise-load,.16+.08*rise,-x*s,-c,-z*s,-x*c,s,-z*c];
@@ -70,7 +94,9 @@ function cleaveClip(h){
 export class ThornCleave{
  constructor(A){
   this.A=A;A.hands.singleLeft='thornblade';
-  A.F.hero.onEvent((k,e)=>{if(k==='end'&&e.clip===CLIP)this.grow(0)});
+  const blade=[...A.items.values()].find(item=>item.userData.weapon?.name==='thornblade');
+  if(!blade)return;
+  this.heat=temper(blade);
   // A release outside play must never be taken as an order to strike on return.
   addEventListener('blur',()=>this.cancel(true));
   addEventListener('keydown',e=>{if(!e.repeat&&(e.code==='KeyP'||e.code==='KeyC'))this.cancel(true)});
@@ -94,13 +120,19 @@ export class ThornCleave{
   }
   // The solver uses the unscaled tip to clear the ground and bury the point.
   if(h.both===item)h.at_tip_r.position.y=tip+(tip-base)*k;
-  this.size=k;
+  this.size=k;this.heat.value=k/GROW[3];
  }
  // After the two-hand solver and the hero's display scale, before collision.
  posed(){
   if(!this.size)return;
   const A=this.A,F=A.F,h=F.hero,n=A.hands.now;
-  if(!n?.cleave||F.state!=='slash'||h.both!==this.iron.item)return this.grow(0);
+  if(h.both!==this.iron.item||F.state==='slash'&&!n?.cleave)return this.grow(0);
+  if(!n?.cleave||F.state!=='slash'){
+   // A cancelled stroke has no reach. Let the iron cool as the pose blends out.
+   this.cool??={from:this.size,t:0};
+   this.cool.t+=F.raw;
+   return this.grow(this.cool.from*(1-smooth(0,.12,this.cool.t)));
+  }
   if(n.bracing&&!n.flecks)return;
   const {item,base}=this.iron,tip=h.at_tip_r.position.y,M=item.matrixWorld;
   const b=new Vector3(0,base,0).applyMatrix4(M),p=new Vector3(0,tip,0).applyMatrix4(M);
@@ -132,6 +164,7 @@ export class ThornCleave{
   const A=this.A,H=A.hands,F=A.F,h=F.hero,n=H.now,l=H.l;
   if(!n||F.state!=='slash'||F.sw!==n)return;
   if(start&&n.hand==='l'&&n.weapon==='thornblade'&&!n.pair&&!h.giant&&l.down&&l.at===n.press&&!l.joined){
+   this.cool=null;
    n.bracing=true;n.age=0;n.beat=0;
    // Leave the feet under him until he chooses. A tap still hits on its original frame.
    n.advance=()=>0;
@@ -177,7 +210,7 @@ export class ThornCleave{
     F.snd.play('clink',{g:.40+.06*beat,r:.94-.10*beat,w:.04});
    }
    const k=smooth(BEAT-.06,BEAT,age-beat*BEAT);
-   this.grow(beat===3?1:GROW[beat]+(GROW[beat+1]-GROW[beat])*k);
+   this.grow(beat===3?GROW[3]:GROW[beat]+(GROW[beat+1]-GROW[beat])*k);
    n.charge=Math.min(1,(age-BRACE+1e-6)/(READY-BRACE));
    n.ready=beat===3;
    const target=.04+(TOP-.04)*n.charge+(n.ready?.011*Math.sin((age-READY)*4.8):0);
