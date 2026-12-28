@@ -1,6 +1,21 @@
 # Project Blessed
 A grim, realistic, hand-crafted dark fantasy action RPG for players who want weighty combat, spectacle and freedom in a big open world. Owner judges by playing. Nothing is final until they play and approve. Quality first, fast iteration matters.
 
+## Relic drops
+Owner approved Moth Lantern and likes existing relic UI art. Stop modelling physical relic items. Working interpretation of owner's wording: represent pickups with a tasteful original ground marker and readable name at the drop, inspired by PoE2 loot readability, plus G in range. Preserve approved cards, comparisons, equipped icons and real 3D skill effects. Keep existing assets saved. Review a relic-only sample before extending to other items. This supersedes earlier physical item guidance.
+
+## Player health and relic HUD
+Owner shortlisted The Last Watch (winged knight and blood orb) and requested further options expressing Blessed. Keep it as the comparison reference, no final HUD choice yet.
+Latest owner reference yours-1798481337051-1kly.png in Director media supersedes broad concepts. Large round deep blood-red life orb, imposing dimensional sculpted guardian integrated into one side, aged dark metal and worn gold. Original figure, preserve open glass face. No additional shield mechanic. Review guardian options before implementation.
+Owner explicitly rejected Sabine’s first HP orb despite the approval button. Keep it unmerged. Wants much stronger dark fantasy art direction. Compare original sculpted health concepts first. Separate relic icon and cooldown feedback is still open.
+Owner wants a better player health and equipped relic interface with Diablo as a health reference. For review, an original deep red liquid health orb in aged metal with a smaller relic icon and recharge beside it. Check low health and cooldown at a glance during real fights. Retain approved cards and comparison, combat controls and boss bars.
+
+## Thorn-iron charge revision
+Owner says the hold still feels weak. Make the hero visibly bear the growing weight and intensify physical effects through release. Damage must rise continuously while charging, including between growth beats. Proposed cap at full size after 1.80 seconds. Keep normal clicks and current growth schedule.
+
+## Disk cleanup requested
+At the next break after the current development batch, before starting another heavy batch, inventory and clear verified disposable project test caches and intermediate render files. Initial free space C 13.45 GiB, A 95.34 GiB. Preserve active files, artists' folders, source assets, owner files, final media, saved work and studio copies. Confirm uncertain deletions with owner. Measure and report actual reclaimed space.
+
 ## Active work
 Owner resumed full development. Priorities are natural serpent motion, playable Hanged Man's Hand, Giant's Bone and Moth Lantern, then the grab and remaining roadmap. Preserve the latest integrated game. Thorn-iron grows and reddens to 150%, 210%, 275% after 0.60, 1.20, 1.80 s of holding left click, with matching reach through impact. Hero is 10% larger, broken halo lights shoulders. Gold victory after the second head settles, movement stays live. Stomp keeps grade, six seconds of stun with minimal drift. Simple 1.45s collapse, improved frost. All integrated and tested. Do not restore old versions.
 
