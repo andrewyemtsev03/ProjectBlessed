@@ -177,7 +177,7 @@ Longsword right and torch left. Still to come: the dagger as a giant weapon (it 
 - `hero.giant=true` with `play('bone_grow')`; `hero.giant=false` with `play('bone_crumble')`. In between he stands (`bone_idle`), walks (`bone_walk`, 1.9 m/s) and runs (`bone_run`, 4.2 m/s) under the weight, without a sprint, and turns no faster than 4.4 radians a second (8 in a blow, 13 in a roll).
 - `hero.blow('r'|'l'|'both')` begins the next blow and gives its name, or null while he cannot yet: ask again. From `chain` to `late` it grows out of the one before, from `home` on it begins afresh.
 - `bone_grow` 1.20 s, in hand at .90 (`grown`); `bone_crumble` 1.00 s. How grown the models are goes evenly over `clips[name].grow` ([.10,.64] and [.68,.14]).
-- `hero.swell(group)`: the fight draws him 1.1 times as big from the ground up, his bones stay in metres. Whatever is drawn after his bones goes through the same: call it for the group of every arm and weapon, each step, before they are placed (movelook.mjs does).
+- The fight draws him 1.1 times as big from the ground up, his bones stay in metres. Rurik's `wear.js` does the same to arms and weapons (`larger`). Whatever does not go through that can use `hero.swell(group)` each step; never both.
 
 What a blow leaves (last column) decides how the next begins; the letter is the end of the clip's name, none = he stands. S: the sweep has thrown him round. G: the sword lies in the ground beside him. T: the torch does. U: the torch's swing has thrown him round the other way. W: both lie in the ground.
 

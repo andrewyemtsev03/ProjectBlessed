@@ -373,7 +373,7 @@ export {Hero as Subject};
 //   pickup_two                         event takes: call hold('r',it) now. at: where its GRIP should lie
 //   both.glow                          a number, 1 to begin with: how strongly the cracks shine. 0 dark, 3 flares. Yours to turn; he adds his own swell to it when he strikes (clips[name].flare)
 //   heavy_*, reap_* and rupture* are the painted game's two-handed moves for the longsword: hold('l',null) and the left hand goes to the hilt
-//   swell(group)                       puts a group whose children stand in the world after his bones through the same 1.1 as his skin (gpu-fight.html). Call it every step, before what is drawn there is placed
+//   swell(group)                       puts a group whose children stand in the world after his bones through the same 1.1 as his skin (gpu-fight.html). Call it every step, before what is drawn there is placed Not together with a wear.js that has larger(): that does it itself
 //   giant                              true while the Giant's Bone has him: set it with play('bone_grow'), take it away with play('bone_crumble'). He stands, walks and runs under its weight (no sprint), turns no faster than it lets him, and roll, hit, seized ... have arms of their own; all arms are made for the giant's lengths
 //   blow('r'|'l'|'both')               the next blow with it, by the button; gives its name, or null while he cannot yet. tools/vista/hero/README.md
 // A game that stops time for a blow gives step a smaller dt.
