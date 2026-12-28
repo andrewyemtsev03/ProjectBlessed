@@ -7,7 +7,7 @@
 //   settle          slabs sink into their beds, the last crumbs run
 //   heal            one after the other they go home, under dust. At `whole` every slab lies exactly where it was cut out, and the ground of the place takes over again: there is no difference to see
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},s5=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)},TAU=Math.PI*2;
-export const STOMP={lift:.45,hush:.11,reach:14,speed:26,deep:1.12,run:27/* metres a second: how fast the breaking runs outwards */,heal:4.6,whole:9.7,fade:.4,MAP:1024,SPAN:14.4};
+export const STOMP={lift:.45,hush:.17,reach:14,speed:26,deep:1.12,run:27/* metres a second: how fast the breaking runs outwards */,heal:4.6,whole:9.7,fade:.4,MAP:1024,SPAN:14.4};
 const dice=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const hash=(i,s)=>{let h=Math.imul(i^0x9E3779B9,0x85EBCA6B)^Math.imul(s+17,0xC2B2AE35);h=Math.imul(h^h>>>13,0x27D4EB2F);return((h^h>>>15)>>>0)/2147483648-1};
 const vn=(x,s)=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return hash(i,s)*(1-u)+hash(i+1,s)*u};
@@ -50,9 +50,9 @@ export class Crater{
  back(x,z){x-=this.at.x;z-=this.at.z;return[x*this.co+z*this.si,-x*this.si+z*this.co]}
  /* ---- where a slab is at the moment T ---- */
  lie(c,T,o={}){const a=c.a,k=c.k;let y=0,t=0,l=0,yaw=0,p=0;
-  if(T>0&&k<2){const d=ss(0,.05,T);y-=(k?.03:.13)*d*a;t+=(k?-.02:.02)*d}
+  if(T>0&&k<3){const d=ss(c.r*.012,c.r*.012+.045,T);y-=[.17,.055,.012][k]*d*a;t+=[.03,-.055,.022][k]*d;l+=(c.id%2?1:-1)*[.03,.03,.012][k]*d;p+=[0,.022,.03][k]*d}
   const s=T-c.t0;if(s>0){const f=Math.max(c.fly,.09),q=1-Math.exp(-s*(k?9:17)),u=cl(s/f),land=s>f?Math.exp(-(s-f)*8)*Math.cos((s-f)*c.w):0;
-   y=y*(1-q)+(c.y*q*(k?1:1+.10*Math.exp(-s*9)*Math.sin(s*30))+c.up*4*u*(1-u)-(s>f?.05*Math.exp(-(s-f)*10)*Math.sin((s-f)*c.w)*(k?1:0):0))*a;const e=ss(0,1,u*.92+.08);t=(t*(1-q)+(c.tilt*e+c.spin*Math.sin(Math.PI*u)+(s>f?c.tilt*.22*land:0)));l=c.lean*e+c.spin*.6*Math.sin(TAU*u)*(1-u)+(s>f?c.lean*.2*land:0);yaw=c.yaw*e;p=c.push*e;
+   y=y*(1-q)+(c.y*q*(k?1:1+.10*Math.exp(-s*9)*Math.sin(s*30))+c.up*4*u*(1-u)-(s>f?.05*Math.exp(-(s-f)*10)*Math.sin((s-f)*c.w)*(k?1:0):0))*a;const e=ss(0,1,u*.92+.08);t=(t*(1-q)+(c.tilt*e+c.spin*Math.sin(Math.PI*u)+(s>f?c.tilt*.22*land:0)));l=c.lean*e+c.spin*.6*Math.sin(TAU*u)*(1-u)+(s>f?c.lean*.2*land:0);yaw=c.yaw*e;p=Math.max(p*(1-q),c.push*e);
    /* the bed gives a little longer */const g=ss(.7,3.4,s);y-=.045*g*a*(k?1:0);t*=1-.10*g;l*=1-.10*g}
   const h=1-s5((T-c.home)/c.dur);o.y=y*h;o.t=t*a*h;o.l=l*a*h;o.yaw=yaw*a*h;o.p=p*a*h;o.open=cl((Math.abs(o.y)*3+Math.abs(o.t)*4+Math.abs(o.l)*4+o.p*6));return o}
  // its matrix, three rows of four, from the place it was cut out of (metres round his foot, height over the ground) into the world
@@ -71,7 +71,7 @@ export class Crater{
  // Two thousand of them are too much for one picture: each call works out `some` more, until it says so (done)
  clods(big=300,small=1700,some=1e9){if(!this.plan){this.set(0);this.plan={n:0,done:false,F:new Float32Array((big+small)*16),E:null}}const q=this.plan,R=this.R,n=big+small,F=q.F,first=!q.E,E=q.E??=new Float32Array(128*12),o={},C=this.co,S=this.si,g=9.81;if(first){for(const c of this.cells){this.lie(c,2.6,o);this.matrix(c,o,E,c.id*12)}E.set(this.now.subarray(127*12,128*12),127*12)}
   const high=(x,z)=>{const[u,v]=this.back(x,z),i=this.cell(u,v);return i===255?[this.at.y,127]:[this.top(i,u,v,E),i]};
-  const end=Math.min(n,q.n+some);for(let m=q.n;m<end;m++){const B=m<big,c=this.cells[Math.min(this.cells.length-1,R()**.85*this.cells.length|0)],P=c.P[R()*c.P.length|0],[x,z]=this.out(...P),r=Math.hypot(...P),a=Math.atan2(z-this.at.z,x-this.at.x)+(R()-.5)*1.1,foot=!B&&m%7===0,size=B?.03+.085*R()**2.6+(R()<.05?.05:0):.009+.026*R()**2,t0=(foot?.02:STOMP.hush+r/STOMP.run)+R()*.07,out=(1.2+R()*5.2)*(1-.25*r/6)*(B?1-size*1.8:1),up=(2.2+R()*(B?5.4:6.4))*(B?1-size*1.5:1)*(1-.05*r)*(c.a*.8+.2);
+  const end=Math.min(n,q.n+some);for(let m=q.n;m<end;m++){const B=m<big,c=this.cells[Math.min(this.cells.length-1,R()**.85*this.cells.length|0)],P=c.P[R()*c.P.length|0],[x,z]=this.out(...P),r=Math.hypot(...P),a=Math.atan2(z-this.at.z,x-this.at.x)+(R()-.5)*1.1,foot=!B&&m%5===0,late=foot&&m%3>0/* sprays from under his foot: a little at once, most of it with the weight */,size=B?.03+.085*R()**2.6+(R()<.05?.05:0):.009+.026*R()**2,t0=(foot?(late?STOMP.hush:.01):STOMP.hush+r/STOMP.run)+R()*.07,out=(1.2+R()*5.2)*(1-.25*r/6)*(B?1-size*1.8:1),up=(2.2+R()*(B?5.4:6.4))*(B?1-size*1.5:1)*(1-.05*r)*(c.a*.8+.2)*(foot&&!late?.55:1);
    const X=foot?this.at.x+(R()-.5)*.5:x,Z=foot?this.at.z+(R()-.5)*.5:z,Y=this.at.y-(foot?.1:.05+R()*.2),vx=Math.cos(a)*out,vz=Math.sin(a)*out;let y,t1=.2,t=up/g;/* when it meets the ground on the way down */for(t=Math.max(up/g*.9,.05);t<3;t+=.012){y=Y+up*t-g*t*t/2;if(y<=high(X+vx*t,Z+vz*t)[0]+size*.45&&t>up/g)break}t1=t;const x1=X+vx*t1,z1=Z+vz*t1,y1=Y+up*t1-g*t1*t1/2,v1=(g*t1-up)*(B?.24:.30),hx=vx*.42,hz=vz*.42;for(t=.03;t<1;t+=.012){y=y1+v1*t-g*t*t/2;if(y<=high(x1+hx*t,z1+hz*t)[0]+size*.4&&t>v1/g)break}
    const x2=x1+hx*t,z2=z1+hz*t,[h,id]=high(x2,z2),M=id*12,dx=x2-E[M+3],dy=h+size*(.18+.3*R())-E[M+7],dz=z2-E[M+11];/* seen from the slab: the matrix is a turn, so its rows are its way back */
    F.set([X,Y,Z,t0,vx,up,vz,size,t1,t1+t,id,R(),E[M]*dx+E[M+4]*dy+E[M+8]*dz,E[M+1]*dx+E[M+5]*dy+E[M+9]*dz,E[M+2]*dx+E[M+6]*dy+E[M+10]*dz,STOMP.heal+.4+R()*2.6],m*16)}

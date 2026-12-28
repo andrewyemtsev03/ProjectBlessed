@@ -1075,6 +1075,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     },
     setVolume(v) { volume = clamp(+v); setMaster(); },
     mute(on = true) { muted = !!on; setMaster(); },
+    // The whole place holds its breath for a moment, then it is back as it was (gpu/relic-stomp.js)
+    hush(sec = .2, left = .08) { if (!master || muted || document.hidden) return; const v = volume * volume * dB(LIFT), T = ctx.currentTime; master.gain.cancelScheduledValues(T); master.gain.setTargetAtTime(v * left, T, .012); master.gain.setTargetAtTime(v, T + sec, .09); },
     dispose() {
       if (dead) return; dead = true; ready = false;
       document.removeEventListener('visibilitychange', onHide);

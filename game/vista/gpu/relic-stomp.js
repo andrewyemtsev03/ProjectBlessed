@@ -80,7 +80,7 @@ export class Stomp{
  end(){this.on=false;this.c.stop();this.wear(false);this.dark(false);this.hooks();this.uf.turn.w=0;this.at0=null}
  numbers(){const c=this.c,T=c.T,f=this.mf,k=cl((STOMP.whole-T)/STOMP.fade),torn=ss(STOMP.hush,.5,T)*(1-ss(STOMP.heal+1.5,STOMP.whole-.7,T)),dust=ss(.4,2.6,T)*(1-ss(STOMP.heal+1,STOMP.whole-.6,T));for(let i=0;i<128;i++){const o=i*28;f.set(c.now.subarray(i*12,i*12+12),o);f.set(this.fresh?c.now.subarray(i*12,i*12+12):c.was.subarray(i*12,i*12+12),o+12);f[o+24]=i<c.cells.length?c.pose[i].open:0}this.g.d.queue.writeTexture({texture:this.tM},f,{bytesPerRow:7*16},[7,128]);const F=this.uf;F.at.set(c.at.x,c.at.y,c.at.z,T);F.turn.set(c.co,c.si,STOMP.SPAN,k);F.dirt.set(torn,dust,0,0);
   this.af.set([c.at.x,c.at.y,c.at.z,T,c.co,c.si,STOMP.SPAN,k,torn,dust,this.dt||0,0,...this.kind.tone]);this.g.d.queue.writeBuffer(this.A,0,this.af);this.lay();this.cast();this.fresh=false}
- step(dt){const q=this.dusty;if(q){q.t+=dt;q.dt=(q.dt||0)+dt;if(q.t>HANGS)this.dusty=null}if(!this.on){if(this.at0&&!this.c.plan?.done)this.c.clods(BIG,SMALL,110);return}this.dt=dt;this.c.step(dt);if(!this.c.on)return this.end();this.numbers()}
+ step(dt){const q=this.dusty;if(q){q.t+=dt;q.dt=(q.dt||0)+dt;if(q.t>HANGS)this.dusty=null}if(!this.on){if(this.at0&&!this.c.plan?.done)this.c.clods(BIG,SMALL,110);return}this.dt=dt;this.c.step(dt);while(this.talk?.length&&this.c.T>=this.talk[0].t){const q=this.talk.shift();this.F.snd.play(q.n,q.o)}if(!this.c.on)return this.end();this.numbers()}
  lift(x,z){return this.on?this.c.lift(x,z):0}
  // drawn after the wheat and before everything three draws: what it covers then costs nothing
  grow(e,pipe){if(!this.on)return;const g=this.g,res={A:this.A,tM:this.tM,tC:this.tC,tN:this.tN,tH:this.tH,tE:this.tE,tEn:this.tEn,tL:this.tL,tLn:this.tLn},p=g.pass(e,'stomp ground',[pipe.g0,pipe.g1,pipe.g2,pipe.g3,pipe.g4],{depth:g.view(pipe.gD),load:true});this.dS.use(p,res);p.setVertexBuffer(0,this.vb);p.setIndexBuffer(this.ib,'uint32');p.drawIndexed(this.ni);this.dB.use(p,res);p.setVertexBuffer(0,this.bv);p.setIndexBuffer(this.bi,'uint32');p.drawIndexed(this.bn);
@@ -93,19 +93,19 @@ export class Stomp{
  veil(p){if(!this.seen)return;this.dL.use(p,{tS:this.S,hz:this.w.pipe.t.hz,tD:this.w.pipe.gD});p.draw(3)}
  /* ---- in a fight ---- */
  // A: the arms of the fight (js/weapons-fight.js). weapons.json calls it: relics.stomp
- listen(A){const F=this.F=A.F,fx=F.fx,c=this.c;this.arms=A;A.on((k,d)=>{if(k==='relic'&&d.id==='stomp')this.lifts(d);else if(k==='does'&&d.n?.id==='stomp'&&d.e.do==='stomp')this.blow(d.at);else if(k==='spreads'&&d.ring.n?.id==='stomp')reached(d.ring,A.targets(),(t,b)=>this.throws(t,b))});
+ listen(A){const F=this.F=A.F,fx=F.fx,c=this.c;this.arms=A;A.bring('tread',2,'fight/serpent/slam','wav',0);A.bring('treadlow',3,'fight/serpent/thud','wav',0);A.bring('treadfall',2,'fight/serpent/crush','wav',0);A.on((k,d)=>{if(k==='relic'&&d.id==='stomp')this.lifts(d);else if(k==='does'&&d.n?.id==='stomp'&&d.e.do==='stomp')this.blow(d.at);else if(k==='spreads'&&d.ring.n?.id==='stomp')reached(d.ring,A.targets(),(t,b)=>this.throws(t,b))});
   const st=F.step.bind(F);F.step=(raw,...a)=>{this.lower();const go=raw>0&&!F.paused;if(go)this.step(raw);st(raw,...a);if(go)this.air(raw)};
   /* the hero: drawn on the slab he stands on, each foot on what is under it */const ps=F.pose.bind(F),gr=F.body.ground;F.body.ground=(x,z)=>gr(x,z)+(this.on?Math.max(this.Ls-.30,Math.min(this.Ls+.30,c.lift(x,z)))*this.stands:0);F.pose=(dt,t)=>{const p=F.pos,q=F.pos1,on=this.on&&!['held','plunge'].includes(F.state);this.stands=on?1:0;const to=on?c.rest(p.x,p.z,.17):0,L=this.Ls+=(to-this.Ls)*(1-Math.exp(-dt*(this.on&&c.T<.6?70:15)));if(Math.abs(L)<1e-4)return ps(dt,t);const y=p.y,y1=q.y;p.y+=L;q.y+=L;ps(dt,t);p.y=y;q.y=y1};
   const cam=fx.camera.bind(fx);fx.camera=dt=>{this.Lc+=(this.Ls-this.Lc)*(1-Math.exp(-dt*9));if(Math.abs(this.Lc)<1e-4)return cam(dt);const p=F.pos,y=p.y;p.y+=this.Lc;cam(dt);p.y=y};
   /* his enemies as well. The rules never hear of it: before their next step it is taken back */const be=fx.before.bind(fx);fx.before=dt=>{be(dt);this.raise()};const af=fx.after.bind(fx);fx.after=dt=>{af(dt);this.wave()};const se=fx.seen.bind(fx);fx.seen=e=>{se(e);this.look(e)};const cr=fx.clear.bind(fx);fx.clear=()=>{cr();this.clear()};
   /* the coat: the air that is pushed out of the hole */const W=()=>F.V.world.wind;Object.defineProperty(F.body,'wind',{configurable:true,get:()=>this.blast(W())})}
- clear(){if(this.on)this.end();this.dusty=null;this.seen=false;this.Ls=this.Lc=0;this.at0=null;this.shove=null;this.ring?.drop();this.ring=null}
+ clear(){if(this.on)this.end();this.dusty=null;this.seen=false;this.Ls=this.Lc=0;this.at0=null;this.shove=null;this.talk=null;this.ring?.drop();this.ring=null}
  bodies(){const m=this.F.him;return m.all?m.all.map(q=>q.b.root):this.w.serpent?[]:[this.F.foe.root]}
  raise(){if(!this.on||!this.F)return;for(const r of this.bodies()){if(!r?.visible)continue;const p=r.position,over=p.y-(this.F.arena.y(p.x,p.z)??p.y),L=this.c.rest(p.x,p.z,.45)*(1-ss(.35,1.4,over));if(!L)continue;this.up.push([p,L]);p.y+=L}}
  lower(){for(const [p,L] of this.up)p.y-=L;this.up.length=0}
  // his leg goes up: the ground is looked at now, so that nothing has to wait when he strikes
  lifts(){const F=this.F,p=F.pos;if(F.hero.act)F.hero.act.speed*=.27/STOMP.lift;this.ready({x:p.x,y:F.arena.y(p.x,p.z)??p.y,z:p.z})}
- blow(at){const F=this.F,fx=F.fx;if(F.hero.act)F.hero.act.speed=1;this.begin(at);this.Ls=this.Ls||0;this.shove={t:0,at:{...this.at0},yaw:F.face,told:0};if(SHAKE.on){fx.jolt(0,1,5);fx.cam.shake=Math.max(fx.cam.shake,.35)}F.snd.play('bury',{g:.7,r:1.25,w:.04});
+ blow(at){const F=this.F,fx=F.fx;if(F.hero.act)F.hero.act.speed=1;this.begin(at);this.Ls=this.Ls||0;this.shove={t:0,at:{...this.at0},yaw:F.face,told:0};if(SHAKE.on){fx.jolt(0,1,5);fx.cam.shake=Math.max(fx.cam.shake,.35)}F.snd.play('bury',{g:.8,r:1.3,w:.05});F.snd.ear.s.hush?.(STOMP.hush);
   /* the wheat goes down where the wave runs */const n=44,at0=this.at0;this.ring?.drop();this.ring=this.w.lanes({samples:Array.from({length:n},()=>[at0.x,at0.z,0,.5]),heavy:1,kind:false})}
  throws(t,b){const m=this.arms.find?.(t.id);(m?.thrown?m:this.F.him).thrown?.(b)}
  air(raw){const q=this.shove,F=this.F;if(!q)return;q.t+=raw;const s=q.t-STOMP.hush,at=q.at;if(s>=0&&!q.told){q.told=1;this.bursts(at)}
@@ -113,9 +113,10 @@ export class Stomp{
  // what the wave does to stalks, flames and smoke. The serpent's cry uses the same numbers; hers go first
  wave(){const q=this.shove,v=frame.uShockB.value;if(!q)return;const s=q.t-STOMP.hush;if(s<0)return;v.set(q.at.x,q.at.z,s*27,1.25*(1-ss(.55,2.4,s)))}
  blast(W){const q=this.shove;if(!q)return W;const s=q.t-STOMP.hush+.03,k=s<0?0:ss(0,.05,s)*Math.exp(-s*3.1);if(k<.02)return W;const x=-Math.sin(q.yaw),z=-Math.cos(q.yaw),v=11*k;return{...W,get t(){return W.t},x:W.x*(1-k)+x*k,z:W.z*(1-k)+z*k,speed:(a,b)=>W.speed(a,b)*(1-k)+v,gust:(a,b)=>Math.min(1,W.gust(a,b)+k)}}
- // everything the fight's own grains can add: earth that sprays from under his foot, straw, puffs along the front
- bursts(at){const F=this.F,fx=F.fx,g=fx.g,R=Math.random,pn=()=>R()*2-1;for(let i=0;i<520;i++){const a=R()*6.283,q=R(),r=.3+R()*5.2,v=2+R()*8;g.bit(at.x+Math.cos(a)*r,at.y+.05,at.z+Math.sin(a)*r,Math.cos(a)*v,1.5+q*q*8,Math.sin(a)*v,.6+R()*1.2,.004+R()*R()*.012,i%6?2:4,i%6?1:.5)}
-  for(let i=0;i<260;i++){const a=R()*6.283,v=1+R()*4;g.bit(at.x+pn()*.35,at.y-.1,at.z+pn()*.35,Math.cos(a)*v,3+R()*6.5,Math.sin(a)*v,.5+R()*.9,.004+R()*.009,2,1)}
-  if(SHAKE.on){const y=F.face;fx.jolt(-Math.sin(y),-Math.cos(y),20);fx.cam.shake=Math.max(fx.cam.shake,1.25);fx.cam.fv-=26}F.snd.play('bury',{g:1.5,r:.62,w:.16});F.snd.play('fallen',{g:.55,r:.8,w:.12})}
+ // everything the fight's own grains can add: straw
+ bursts(at){const F=this.F,fx=F.fx,g=fx.g,R=Math.random;/* straw only: these grains add light, and what is dark earth has to cover what is behind it. That the clods do */for(let i=0;i<150;i++){const a=R()*6.283,q=R(),r=.5+R()*5.4,v=2+R()*7;g.bit(at.x+Math.cos(a)*r,at.y+.05,at.z+Math.sin(a)*r,Math.cos(a)*v,1.2+q*q*6.5,Math.sin(a)*v,.9+R()*1.5,.003+R()*.004,4,.34)}
+  if(SHAKE.on){const y=F.face;fx.jolt(-Math.sin(y),-Math.cos(y),20);fx.cam.shake=Math.max(fx.cam.shake,1.25);fx.cam.fv-=26}this.said(at)}
+ // the weight, then the slabs come down, then the crumbs run; at the end the ground goes home. Recordings of falling earth and stone (snd/fight/serpent)
+ said(at){const S=this.F.snd,p=[at.x,at.z];S.play('tread',{g:1.35,r:.74,w:.16,vary:.02});S.play('treadlow',{g:1.1,r:.62,w:.1,vary:.02});const H=STOMP.hush;this.talk=[[H+.42,'treadfall',.62,.86],[H+1.05,'treadfall',.3,1.12],...[0,1,2,3].map(i=>[STOMP.heal+.35+i*.95+Math.random()*.3,'treadlow',.2-.02*i,.8+.07*i])].map(([t,n,g,r])=>({t,n,o:{at:p,g,r,w:.14}}))}
 }
 void force;void fract;

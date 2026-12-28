@@ -96,7 +96,7 @@
   ]},
   "stomp": {"name": "Giant's tread", "says": "he stamps, and the ground sinks under him", "cooldown": 45, "body": {"scale": 1.5, "rings": [[0.125, 0.026, 0.018], [0.075, 0.012, 0.03]], "studs": [6, 0.105, 0.03]}, "clip": "stagger_ring", "clip_two": "thorn_ring", "free": 1.05, "end": 1.35, "events": [
    {"t": 0.45, "do": "stomp", "own": true},
-   {"t": 0.56, "do": "ring", "own": true, "reach": 14, "speed": 26, "damage": [90, 120], "weight": 6, "stop": 0.04}
+   {"t": 0.62, "do": "ring", "own": true, "reach": 14, "speed": 26, "damage": [90, 120], "weight": 6, "stop": 0.04}
   ]}
  }
 }
