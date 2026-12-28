@@ -1,0 +1,38 @@
+// What stands on the card of a thing that lies there: a weapon or a relic. Words and pictures only; when it opens and where it stands is item-hover.js.
+//   weaponCard(A,id,{whose})   relicCard(A,thing,{whose,small})   HTML of one card.   weaponRow(A,id,whose): the same weapon small, its card beside its numbers
+//   carried(A,thing)            what he has that would be compared with it, HTML or ''
+// The numbers are those the fight reckons with (weapons.json through weapons.js: arsenal), nothing is written down twice but CHARGE.
+// A new weapon needs its picture: tools/vista/weapon-cards/make.mjs. A relic has the card that relic-cards.js knows (entry, pic); one without a picture gets the plate and its words.
+const HERE=new URL('../',import.meta.url),art=id=>new URL(`assets/weapons/cards/${id}.webp`,HERE).href;
+// held down, the left click of this one is another stroke (js/thorn-cleave.js: 64 + 124 to 82 + 144 at its full size after three times .60 s). tools/vista/fight/items.mjs strikes it and compares
+export const CHARGE={thornblade:{secs:1.8,damage:[188,226]}};
+
+export const CSS=`#itemcard{position:fixed;left:0;top:0;z-index:6;font-family:Grenze,Georgia,serif;text-shadow:0 1px 2px #000;display:flex;align-items:flex-end;gap:calc(var(--c)*.045);visibility:hidden;opacity:0;pointer-events:none;will-change:transform;--c:300px;--t:max(14px,calc(var(--c)*.049))}#itemcard.on{visibility:visible;opacity:1;transition:opacity .1s ease-out}
+#itemcard .ic{width:max(calc(var(--c)*2/3),calc(var(--t)*9.9));position:relative;text-align:center;flex:none;filter:drop-shadow(0 .5vh 1.2vh #000c)}#itemcard .ic.small{--c:calc(var(--k)*.84)}
+#itemcard .slab{position:relative;aspect-ratio:2/3;background:center/100% 100% no-repeat;box-shadow:0 0 0 1px #000}#itemcard .slab.plate{aspect-ratio:auto;height:calc(var(--c)*.158);background-position:50% 98.4%;background-size:100% auto}
+#itemcard .name{position:absolute;left:10%;right:10%;top:87%;height:9.6%;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-weight:500;font-size:calc(var(--c)*.066);letter-spacing:.01em;color:#e2d5b4;text-shadow:0 -1px 1px #000,0 1px 2px #000,0 0 6px #000}#itemcard .plate .name{top:18%;height:62%}
+#itemcard .whose{font-size:max(15px,calc(var(--c)*.054));line-height:1;padding:.32em 0 .36em;color:#f0e2bf;background:linear-gradient(#2a2622,#14110f);box-shadow:0 0 0 1px #000,inset 0 1px #6d604b}#itemcard .small .whose{color:#c6ba9d}
+#itemcard .words{font-size:var(--t);line-height:1.2;color:#e0d4b7;padding:.5em .6em .55em;background:linear-gradient(#17130f,#0c0a08);box-shadow:0 0 0 1px #000,inset 0 0 0 1px #4d4232}#itemcard .small .words{color:#c3b698}
+#itemcard p{margin:0;text-wrap:balance}#itemcard p+p,#itemcard dl+p{margin-top:.4em}#itemcard .soft{color:#b8ab8e}#itemcard .not{color:#d08c70}
+#itemcard dl{display:grid;grid-template-columns:auto auto;margin:0;text-align:left;row-gap:.12em;column-gap:.5em}#itemcard dt{color:#a99c80}#itemcard dd{margin:0;text-align:right;color:#f0e2bf}#itemcard .small dd,#itemcard .row dd{color:#d3c7aa}#itemcard dt,#itemcard dd{white-space:nowrap}
+#itemcard .his{display:flex;flex-direction:column;gap:calc(var(--c)*.03);flex:none}#itemcard .row{width:max-content;align-self:stretch}#itemcard .row .whose{color:#c6ba9d}#itemcard .row .words{display:flex;gap:.6em;align-items:center;color:#c3b698}#itemcard .mini{flex:none;width:calc(var(--t)*4.1);height:calc(var(--t)*6.15);background:center/100% 100% no-repeat;box-shadow:0 0 0 1px #000}#itemcard .row dl{flex:1}#itemcard.slim .mini,#itemcard.lone .ic:not(:last-child),#itemcard.lone .his{display:none}#itemcard.slim .row .words>div{flex:1}#itemcard .row p{color:#ddd0ae;text-align:left;font-size:1.08em;margin-bottom:.1em}
+.bare #itemcard{display:none!important}#fight [data-relic-uid].look{filter:brightness(1.35) drop-shadow(0 0 2px #f0d08c)}`;
+
+const one=v=>(Math.round(v*10)/10).toFixed(1),mean=a=>a.reduce((s,v)=>s+v,0)/a.length,span=L=>{const a=Math.round(Math.min(...L.map(m=>m.damage[0]))),b=Math.round(Math.max(...L.map(m=>m.damage[1])));return`${a} to ${b}`},table=L=>`<dl>${L.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+// what a weapon does, out of the moves it has: rows [what, how much]
+export function facts(kit,id,charge=false){const w=kit.weapons[id],two=w.hands==='two',l=w.moves.l||[],r=w.moves.r||[],all=[...l,...r],c=charge&&CHARGE[id],R=[];
+ if(two){R.push(['Left click',span(l)]);if(c)R.push([`Held ${one(c.secs)} s`,`${c.damage[0]} to ${c.damage[1]}`]);R.push(['Right click',span(r)])}else R.push(['Damage',span(all)]);
+ R.push(['Strikes every',one(mean(all.map(m=>m.again)))+' s'],['Reach',one(mean(all.map(m=>m.reach)))+' m']);const b=all.find(m=>m.burn)?.burn;if(b)R.push(['Burns on',`${b.each*b.for} in ${b.for} s`]);return R}
+// what both clicks together would be with this in one hand and what he holds in the other: [how, the move's name]
+export function pairs(H,id){const kit=H.kit,P=kit.pairs,w=kit.weapons[id],of=(a,b)=>P[a+'+'+b]||P[b+'+'+a]||P.any;if(w.hands==='two')return P[id]?[['Both clicks',P[id].name,P[id].says]]:[];if(H.two)return[];
+ const out=[];for(const [h,o] of [['l','r'],['r','l']]){const t=H[o].thing;if(!t||!w.moves[h])continue;const p=of(id,t.id);if(p&&!out.some(q=>q[3]===t.id))out.push([`Both clicks, with ${kit.weapons[t.id].name}`,p.name,p.says,t.id])}return out}
+
+const slab=(url,name,plain)=>`<div class="slab${plain?' plate':''}" style="background-image:url(${url})"><div class="name"><span>${name}</span></div></div>`,card=(cls,whose,top,words)=>`<div class="ic ${cls}">${whose?`<div class="whose">${whose}</div>`:''}${top}<div class="words">${words}</div></div>`;
+export function weaponCard(A,id,{whose=''}={}){const kit=A.kit,w=kit.weapons[id];return card('',whose,slab(art(id),w.name),`<p class="soft">${w.hands==='two'?'Needs both hands':'One hand'}</p>${table(facts(kit,id,!!A.thorn))}${pairs(A.hands,id).map(([a,b,c])=>`<p><span class="soft">${a}:</span> ${b}${w.hands==='two'?`, ${c}`:''}</p>`).join('')}`)}
+export const weaponRow=(A,id,whose)=>`<div class="ic row"><div class="whose">${whose}</div><div class="words"><div class="mini" style="background-image:url(${art(id)})"></div><div><p>${A.kit.weapons[id].name}</p>${table(facts(A.kit,id,!!A.thorn))}</div></div></div>`;
+export function relicCard(A,t,{whose='',small=false}={}){const C=A.bears.cards,r=C.entry(t.id),q=C.pic(t.id),n=Math.ceil(t.left);return card(small?'small':'',whose,q?slab(q.card,r.name):slab(art('longsword'),r.name,true),`<p>${r.card?.text||(r.says?r.says[0].toUpperCase()+r.says.slice(1)+'.':'')}</p>${n>0?`<p class="soft">Ready in ${n} s</p>`:r.cooldown?`<p class="soft">Ready again after ${r.cooldown} s</p>`:''}${C.usable(t.id)?'':'<p class="not">Not usable yet</p>'}`)}
+export const isRelic=(A,t)=>A.skills.relic.things.includes(t);
+export function carried(A,t){if(isRelic(A,t)){const h=A.skills.relic.held;return h?relicCard(A,h,{whose:'You carry',small:true}):''}
+ const H=A.hands,l=H.l.thing?.id,r=H.r.thing?.id,L=H.two?[[H.two,'In both hands']]:l&&l===r?[[l,'In each hand']]:[[l,'Left hand'],[r,'Right hand']],his=L.filter(([id])=>id&&id!==t.id).map(([id,whose])=>weaponRow(A,id,whose)).join('');return his&&`<div class="his">${his}</div>`}
+// all pictures are fetched before the first card opens
+export const fetchArt=A=>{const keep=Object.keys(A.kit.weapons).map(id=>{const i=new Image();i.src=art(id);i.decode().catch(()=>console.warn('item-cards: no picture of '+id));return i});return keep};
