@@ -1,4 +1,4 @@
-# Everything of her that has a shape, for the game: the ice head with its tongue, the hide as one skin along her, the rough crest on nape and neck. Plain lists for pack.mjs.
+# Everything of her that has a shape, for the game: the head with its tongue (either end has the same skull; what is burnt about the fire end is its skin, char.py), the hide as one skin along her, the rough crest on nape and neck. Plain lists for pack.mjs.
 #   python shape.py head coat out        head: head_shape.py, coat: compose.py  ->  out/*.bin, shape.json
 # The hide lies in her rest space: x to her right, y up, s along her from the ice snout (js/serpent-spine.js). Its corners stand as far off as the sculpture says; their normals are those of a plain round body, for the sheet of leanings was peeled off one.
 import sys,os,json
@@ -38,10 +38,8 @@ for e in(-1,1):rod(None,lambda a:(.016*(1-ss(FORK,L[-1]+.12,a))+.003,.012*(1-ss(
 tp,tn,tt=np.concatenate(tp),np.concatenate(tn),np.concatenate(tt);ti=np.array(ti);g=np.cross(tp[ti[:,1]]-tp[ti[:,0]],tp[ti[:,2]]-tp[ti[:,0]]);ti=np.where(((g*tn[ti[:,0]]).sum(1)<0)[:,None],ti[:,[0,2,1]],ti)
 o=len(P);P=np.r_[P,tp];N=np.r_[N,tn];uv=np.r_[uv,np.c_[np.zeros(len(tp)),tt]];I=np.r_[I,ti+o];one=np.ones(len(tp));jaw=np.r_[jaw,ss(.35,1.1,tp[:,2])];soft=np.r_[soft,np.zeros((len(tp),4))];fang=np.r_[fang,one*0];t=np.r_[t,tt]
 put('head_p',P);put('head_n',N);put('head_uv',uv);put('head_i',I,'u4');put('head_jaw',np.c_[jaw,t]);put('head_soft',soft);put('head_fang',fang);print('head',len(P),'corners',len(I),'triangles, tongue',len(ti),'long',L[-1].round(2),flush=True)
-# THE HIDE: rings along her, closer round back and flanks than below. The first lies under the rim of the head
-END1=END-2.75;s=np.r_[np.arange(S0+.05,S0+14,.065),np.linspace(S0+14,END1,int(round((END1-S0-14)/.085)))];a=np.r_[np.linspace(-np.pi,-2.30,9)[:-1],np.linspace(-2.30,2.30,81),np.linspace(2.30,np.pi,9)[1:]];A,S=np.meshgrid(a,s);r=off(A,S)
-# where the old neck of the fire head comes out of it the hide draws in
-r=r-ss(END1-.9,END1,S)*(r-.80)
+# THE HIDE: rings along her, closer round back and flanks than below. The first and the last lie under the rims of the heads. From TURN on it is the neck of the fire head: the same twelve metres, turned round
+TURN=LONG-S0-11.0;s=np.r_[np.arange(S0+.05,S0+14,.065),np.linspace(S0+14,LONG-S0-12,int(round((LONG-2*S0-26)/.085))),(LONG-S0-np.arange(.05,12,.072))[::-1]];a=np.r_[np.linspace(-np.pi,-2.30,9)[:-1],np.linspace(-2.30,2.30,81),np.linspace(2.30,np.pi,9)[1:]];A,S=np.meshgrid(a,s);k=ss(TURN-.8,TURN+.8,S);r=off(A,S)*(1-k)+off(-A,LONG-S)*k
 hp=np.stack([np.sin(A)*r,np.cos(A)*r,S],2).reshape(-1,3);hn=np.stack([np.sin(A),np.cos(A),0*A],2).reshape(-1,3);put('hide_p',hp);put('hide_n',hn);put('hide_uv',np.stack([A/(2*np.pi),S-S0],2).reshape(-1,2));print('hide',S.shape,'rings x corners,',(len(s)-1)*(len(a)-1)*2,'triangles',flush=True)
 # THE CREST: rough worn scales that stand up along back and nape, ragged, no two alike. Each keeps its shape and is held at its root
 bp,bn,bu,bb,bi=[],[],[],[],[]
@@ -79,4 +77,4 @@ low=np.arange(len(bi))%14>=0;up_=(g*bn[bi[:,0]]).sum(1)>0;q=0;fix=[]
 for j,f in enumerate(bi):
  u=f//3;under=len({int(v)%3 for v in f}&{1})==0;w=up_[j]!=under;fix.append(f if w else f[[0,2,1]])
 bi=np.array(fix);put('crest_p',bp);put('crest_n',bn);put('crest_uv',bu);put('crest_b',bb);put('crest_i',bi,'u4');print('crest',nb,'scales',len(bi),'triangles')
-json.dump({'from':S0,'long':J['long'],'mid':J['mid'],'rings':len(s),'across':len(a),'ends':END1,'hinge':h['hinge'].tolist(),'fangs':h['fangs'].tolist(),'eyes':h['eyes'].tolist()},open(out+'/shape.json','w'))
+json.dump({'from':S0,'long':J['long'],'mid':J['mid'],'rings':len(s),'across':len(a),'turn':TURN,'hinge':h['hinge'].tolist(),'fangs':h['fangs'].tolist(),'eyes':h['eyes'].tolist()},open(out+'/shape.json','w'))
