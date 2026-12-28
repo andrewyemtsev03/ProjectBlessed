@@ -120,9 +120,17 @@ Left button `thorn_1..3`: wide sweeps, the third turns him once round. Right but
 | `thorn_step` | 0.8 | the same with the Thorn-iron blade | 0.19 | 0.6, 0.04 s, air |
 | `stagger_ring` | 1.05 | up, and down on both feet, arms flung wide | 0.27 | 1, 0.09 s, ground |
 | `thorn_ring` | 1.36 | the Thorn-iron blade slammed into the ground | 0.27 | 1, 0.09 s, ground |
+| `stomp` | 1.85 | the Stomp: he plants himself, the knee high, a held breath from .33 to .50, the right heel comes down; he sinks a second time at .83, as the ground does, stays low to 1.14 | 0.60 | 1, 0.09 s, ground |
+| `thorn_stomp` | 1.95 | the same, the iron over his shoulder and then far out behind him | 0.60 | 1, 0.09 s, ground |
+| `kneel` | 2.0 | the Hanged Man's Hand: the left fist up at .25, then left knee and fist down together; he strains on it until 1.30, rises | 0.42 (side left) | 1, 0.07 s, ground |
+| `thorn_kneel` | 2.1 | the same: the left hand lets go of the hilt and is back on it at 1.70 | 0.42 (side left) | 1, 0.07 s, ground |
 
 The first seven exist as `_r` and `_l`: the hand that holds the sword (cross, brand_sword, riposte_sword), the torch (brand_torch, gout) or the dagger (riposte_dagger). They are in `joint.mjs`, the ones with the Thorn-iron blade in `twohand.mjs`.
 
+- The Stomp: `STOMP.lift` (js/relic-stomp.js) and the event `stomp` in weapons.json stand at the `hits` of `stomp`/`thorn_stomp`. Move one, move all.
+- The kneel, for whoever calls it: `"clip":"kneel","clip_two":"thorn_kneel"`, the event at `t .42`, `"free":1.30`, `"end":1.62`. From .42 to 1.30 the fist does not move: .19 to his left, .46 ahead of him (metres), its middle 7 cm above the ground, in all pairs (`hero.b.hand_l`). What the left hand holds lies flat along the ground; he has no fingers of his own to spread, so the withered hand belongs under the fist.
+- The sprint: `sprint`, `two_sprint`, `carry_sprint` (gait.mjs: 6.4 m/s). hero.js lets it in over the run between 4.6 and 6.4 m/s (`dash` 0..1), so it needs no call; torch and blades go behind him with it, and the air tears the cape out.
+- `movelook.mjs <folder> stomp-sword-game sprint-thorn-side kneel-daggers-near ...` films these moves in the real fight, or lays a sheet of pictures with `--strip n`.
 - `whole` in `hero.json`: both arms belong to the clip, hero.js gives none back to the walk or to the raised torch.
 - `gone` [from,to]: hero.js hides him between these seconds. `strike_hits` is only on blows that land with a blade; `impact` is on every one.
 - Bent forward or turned, directions in the frame of the chest dip with him: a weapon that has to stay level takes `dw:1` / `LD:1` (the world's frame).
