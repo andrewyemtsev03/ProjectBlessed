@@ -103,7 +103,7 @@ cut[o]=cut.copy();C2*=(1+cut*dry*.55)[:,None];say('scratches')
 # ---- 6. the mouth: painted flesh, its folds and veins, wet only in places; along the lip a dark band
 a=tile('gum',730);lum=a.mean(2);low=gaussian_filter(lum,3,mode='wrap');sl=slopes(low,1.);sl*=.30/sl.std();col=a**2.2;fr,fg,fb,L=three(np.dstack([col.transpose(1,0,2),sl[...,::-1].transpose(1,0,2)]),.95);F=np.stack([fr,fg,fb],1);blot=noise(P,.20)*.55+noise(P,.06,1)*.45;grade=np.array([.86,.80,.84],'f4')*(1+.30*blot.clip(-1.6,1.6))[:,None]
 true=ss(.35,.65,back(cP,[cfl],P)[0]);F=F*grade*(.34+.66*true)[:,None]*(.30+.70*ss(.25,.85,a2))[:,None];edge=ss(.30,.70,gum+.10*noise(P,.018,2))*(fang<.02);C2=C2*(1-.45*ss(.02,.45,gum)*(1-edge))[:,None];C2=C2*(1-edge)[:,None]+F*edge[:,None];D2=unit(D2*(1-edge*.25)[:,None]+G*(edge*.25)[:,None]-L*edge[:,None])
-wetm=ss(-.35,.95,noise(P,.085,1)*.7+noise(P,.30,2)*.5-(blot*.35))*(.25+.75*true);r2=ro*.55+.40;r2=np.clip(r2+g1/hh.std()*.05+rim2*.08-cut*.06,.5,.98);r2=r2*(1-edge)+(.66-.42*wetm)*edge;r2=np.where(fang>.01,ro,r2)
+wetm=ss(-.35,.95,noise(P,.085,1)*.7+noise(P,.30,2)*.5-(blot*.35))*(.10+.90*true);r2=ro*.55+.40;r2=np.clip(r2+g1/hh.std()*.05+rim2*.08-cut*.06,.5,.98);r2=r2*(1-edge)+(.74-.50*wetm)*edge;r2=np.where(fang>.01,ro,r2)
 C2*=(1-.80*ss(.03,.0,hol)*(1-edge))[:,None];a2=a2*(1-.75*ss(.045,.005,hol)*(1-edge))
 # ---- 7. out
 def sheet(v,name):
