@@ -67,7 +67,7 @@ for e in(0,1):
  for j in R.permutation(low):
   if len(got)>=5:break
   if any(np.linalg.norm(pp[j]-g)<.075 for g in got):continue
-  got.append(pp[j]);z=pp[j]-nn[j]*.022;hang.append((*z,.13+.22*R.random(),kf[j],e))
+  got.append(pp[j]);z=pp[j]-nn[j]*.034;hang.append((*z,.10+.36*R.random()**1.8,kf[j],e))
  info.append((ln,int(cover.sum())))
 # THE SMALL TEETH of the lower jaw: each a cap of rime with a few needles
 k=np.where((jaw>.9)&(P[:,2]>2.0)&(abs(P[:,0])<.62))[0];tree=KD(P[k]);small=[]
@@ -87,12 +87,12 @@ for z in small:
  give(np.array(np_),np.array(nn_),np.array(nb),np.zeros((len(np_),2)),np.zeros(len(np_)),nf,-1,1)
 # WHERE FLESH MEETS TOOTH AND LIP: how near a corner of the mouth is to the border
 arm=np.asarray(Image.open(A+'/arm.png').convert('RGB'))[...,2];q_=arm.shape[0];px=np.clip(np.c_[uv[:,0],1-uv[:,1]]*q_,0,q_-1).astype(int);flesh=arm[px[:,1],px[:,0]]/255
-inside=(flesh>.5)&(f<=0)&(P[:,2]>.55);skin=(flesh<.2)&(f<=0);d1=KD(P[skin]).query(P)[0];d2=KD(P[(f>0)&(f<.2)]).query(P)[0];d3=KD(np.array(small)[:,:3]).query(P)[0];gum=np.maximum.reduce([ss(.10,.015,d1)*.62*(jaw<.5)*ss(1.3,2.1,P[:,2]),ss(.24,.05,d2),ss(.11,.03,d3)*(jaw>.5),ss(.07,.01,d1)*.50*(jaw>.5)*ss(1.9,2.25,P[:,2])])*inside;put('head_gum',gum)
+inside=(flesh>.5)&(f<=0)&(P[:,2]>.55);skin=(flesh<.2)&(f<=0);d1=KD(P[skin]).query(P)[0];d2=KD(P[(f>0)&(f<.2)]).query(P)[0];d3=KD(np.array(small)[:,:3]).query(P)[0];gum=np.maximum.reduce([ss(.10,.015,d1)*.62*(jaw<.5)*ss(1.3,2.1,P[:,2]),ss(.24,.05,d2),ss(.11,.03,d3)*(jaw>.5),ss(.07,.01,d1)*.32*(jaw>.5)*ss(1.9,2.25,P[:,2])])*inside;put('head_gum',gum)
 # and icicles along the upper lip, between the fangs and beside them, longest near them
 n_=np.zeros_like(P);fn=np.cross(P[I[:,1]]-P[I[:,0]],P[I[:,2]]-P[I[:,0]]);[np.add.at(n_,I[:,k],fn) for k in range(3)];n_=unit(n_);cand=np.where((jaw<.05)&inside&(gum>.25)&(n_[:,1]<-.35)&(P[:,2]>1.05))[0];got=[]
 for j in R.permutation(cand):
  if len(got)>=52:break
  z=P[j];near=np.exp(-((z[2]-2.6)/.42)**2)
  if any(np.linalg.norm(z-g)<.042+.09*(1-near) for g in got):continue
- got.append(z);hang.append((z[0],z[1]+.012,z[2],(.09+.36*R.random()**1.9)*(.45+.75*near),0,-1))
+ got.append(z);hang.append((z[0],z[1]+.034,z[2],(.06+.50*R.random()**2.6)*(.45+.75*near),0,-1))
 ip,inn,ib,iu,ik,ii=map(np.concatenate,(ip,inn,ib,iu,ik,ii));put('teeth_p',ip);put('teeth_n',inn);put('teeth_b',ib);put('teeth_uv',iu);put('teeth_k',ik);put('teeth_i',ii,'u4');json.dump({'hang':[[round(float(v),4) for v in q] for q in hang]},open(out+'/teeth.json','w'));print('teeth: corners',len(ip),'triangles',len(ii),'icicles',len(hang),'lip',len(got),'small teeth',len(small),'gum corners',int((gum>.1).sum()),'flesh',int(inside.sum()),info)
