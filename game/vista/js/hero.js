@@ -318,6 +318,7 @@ export {Hero as Subject};
 // Weapons in two hands:
 //   hold(hand,item)                    'l' or 'r'. item: an Object3D (grip at the origin, blade along +Y), or the name 'longsword', 'dagger', 'torch' (he finds or loads it himself; await bring('dagger') beforehand and nothing is late), or null.
 //                                      Gives back what was in that hand, taken off him and visible: add it to the place to let it lie there. A thing held in the other hand changes hands. Works at any moment, also in the middle of a clip
+//   taken                              in the jaws of something enormous, and burning or half frozen afterwards: seize, hold, struggle, breath, release, afflict (hero-taken.js)
 //   holds                              {l,r}: what is in them. To begin with {l: his torch, r: his longsword}. kind('l'): its name or null
 //   weapon(as,name), enterItem(world,item)   (exported here, held.js) a weapon as an object of its own, and its way into a place that is already running, to lie there. hold does the second by itself
 //   item.userData.weapon               {name,base,tip}: where along +Y the striking part begins and ends. Without it the length is measured. An unknown weapon is carried like a blade

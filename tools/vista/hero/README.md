@@ -7,6 +7,9 @@
 | `record.mjs`, `hold.mjs` | runs the painted game's own hero without a browser and records its combos; puts the closed hands round the sword |
 | `gait.mjs` | the new walk and run, both takes, made from curves: numbers for speed, length, lean and height at the top |
 | `grabbed.mjs` | seized, held, thrown, knocked_flying, land_hard, rise, pulled, crushed: set by hand, moment by moment |
+| `jaws.mjs` | in the jaws: seized, five ways of hanging there, three blows, fire, cold, falling, tumbling, two landings, and the layers of burning and freezing |
+| `jawcheck.mjs` | checks all of that at 22, 60 and 144 frames a second with three sets of weapons: waist on the grip, no jumps, blows land, back on his feet (25 s) |
+| `jawlook.mjs` | films it on gpu-taken.html from the game camera and from near: `node tools/vista/hero/jawlook.mjs <folder> [sword\|thorn-fire\|cold-game\|near ...] [--strip]` (15 s each) |
 | `strikes.mjs` | weapons in two hands: dagger and torch strikes, picking up, the left hand's way of carrying, and his own sword strikes in a mirror |
 | `weapons.mjs` | `assets/weapons/dagger.glb` and `longsword.glb`; run after `build.mjs` |
 | `twohand.mjs` | the Thorn-iron blade in both hands: how he carries it through every other clip (`two_*`), its six strikes, `pickup_two` |
@@ -130,3 +133,25 @@ The first seven exist as `_r` and `_l`: the hand that holds the sword (cross, br
 - A strike is a list of moments in `strikes.mjs`; the numbers are explained in `grabbed.mjs`. R, L, Rd, Ld are meant in the frame of the chest: the further he bends, the more they point down.
 - Strikes carry no way over the ground. Lunge is what the game moves him between `from` and `to`.
 - A new weapon needs: a model in the same frame, a line in `ITEMS` of `js/held.js`, strikes in `strikes.mjs` and its line in `WEAPONS` of `build.mjs`.
+
+## In the jaws (hero-taken.js)
+
+`hero.taken` is there on every hero and does nothing until it is asked. Its calls are written at the top of `game/vista/js/hero-taken.js`; `js/taken-view.js` (page `gpu-taken.html`) uses all of them.
+
+```js
+const T=hero.taken;
+T.seize({p,q,v});                 // the jaws meet. p between her lips, .35 m behind the tip of the snout; q: +Z out of the mouth, +Y to the upper jaw, +X to her left
+T.hold({p,q,v});                  // every frame, before hero.step
+T.struggle('r');                  // a blow; seconds until it lands, 0 if it waits. hero.onEvent hears jaw_struck
+T.breath('fire',1,mouth);         // until breath('',0)
+T.release(v);                     // slower than 3.2 m/s over the ground he drops, else he is flung
+T.afflict('cold',.7);             // over walk and run, until 0
+T.state; T.free; T.pace; T.clear();
+```
+
+- His waist is hers: the point on his hips is set on `p` every frame, nothing is eased there after the first tenth of a second. Everything else is the pose from `jaws.mjs` pulled about by pendulums (`swing`): weight, what the head does (from how `p` moves), her breath, against his muscles. So the same clip never looks the same twice, and a shake of her head whips him.
+- What he does while he hangs is drawn by lot (`ACTS`), never the same twice running, at another speed each time.
+- The blow lands where `JAW` says (top of the snout, side, chin), in her frame; the hand is led there. If her head is another size: `T.jaw={...}`, the same names. `rolls` are the lips his limbs and his coat are kept out of.
+- He lies across her mouth with his belly on the lower lip. Bitten from the front he is turned round in the first fifth of a second; that is hidden best when her head comes rolled over by 60 to 90 degrees.
+- The fight camera of the field looks from low (21 degrees): he is only seen when her mouth is turned towards it. From behind or above her own snout covers him.
+- While he is held or in the air `hero.p` is ours and goes up with him, so the camera follows. On the ground he slides by `hero.drive`, which is let go when he is up.
