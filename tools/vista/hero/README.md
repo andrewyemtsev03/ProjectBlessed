@@ -170,3 +170,18 @@ T.state; T.free; T.pace; T.clear();
 - He lies across her mouth with his belly on the lower lip. Bitten from the front he is turned round in the first fifth of a second; that is hidden best when her head comes rolled over by 60 to 90 degrees.
 - The fight camera of the field looks from low (21 degrees): he is only seen when her mouth is turned towards it. From behind or above her own snout covers him.
 - While he is held or in the air `hero.p` is ours and goes up with him, so the camera follows. On the ground he slides by `hero.drive`, which is let go when he is up.
+
+## The Giant's Bone (bone.mjs)
+First piece: growing, standing, the right hand's sweep and slam. Still to come: crumbling, walk and run, the left hand, both together, the roll, the Thorn-iron blade.
+
+| Clip | Seconds | What | Hit | Next from | Roll out until |
+|---|---|---|---|---|---|
+| `bone_grow` | 1.20 | he braces, the arms tear out, the weight drags him down (lowest at .66), he heaves it up. In hand at .90 (`grown`). `grow` of the models goes evenly from 0 at .10 to 1 at .64 s (`clips.bone_grow.grow`) | | .90 | |
+| `bone_idle` | 3.40, loop | wide and low, the blade held out to his right, off the ground | | | |
+| `bone_sweep_r` | 2.15 | all the way round from behind his right to behind his left, breast-high; not followed up he brings it home before him | .645, body | .88 | .50 |
+| `bone_slam_r` | 1.85 | out of the sweep's swing: up, over his head, into the ground. Begins where the sweep is at .88: only play it from there | .685, ground | 1.04 | .54 |
+
+- `hero.giant=true` with `bone_grow`, false when it is over: he stands in `bone_idle` and his arms are the clips' alone. There is no way over the ground in the clips and none is asked for.
+- The arms are posed for the giant's lengths and fist (`hold.giant`), written on the turns of his own bones: hang the models on them as Rurik's `wear.js` does and they are where they were set. If a length or the `grip` changes, change it in hold.mjs, giant.mjs and build again.
+- `giant.mjs [regex] [--path]` measures blade, guard and arms against his body and each other, the point, the edge and the feet. `movelook.mjs <folder> bone-sword-near --bone <project with the models>` films it (near, game, side, front).
+- A key with `_:1` moves only what it names; everything else goes on its way past it.
