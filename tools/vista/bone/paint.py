@@ -38,10 +38,11 @@ else:
  from rig import WRIST
  rope=ss(.40,.62,chroma)*(abs(y-WRIST+.005)<.13)*ss(.42,.30,lum);bone=ss(.36,.56,chroma)*ss(.16,.30,lum)*(1-rope);flesh=1-np.maximum(bone,rope)
  blur=lambda v,s:gaussian_filter(np.bincount(use,v,S*S).reshape(S,S),s).ravel()[use]/np.maximum(gaussian_filter(np.bincount(use,minlength=S*S).astype('f4').reshape(S,S),s).ravel()[use],1e-3);ls=np.clip(lum/(blur(lum,12)+1e-4),.45,1.7);g1=fbm(P,(5,4,5),51);g2=ns(P,(30,12,30),52);g3=ns(P,(240,60,240),53)
- # DRIED FLESH: ash and ivory, brown only down between the strands; paler where a tendon stands out
- deep=np.clip(ss(.80,.22,AO),0,1);cf=mix(np.array([[.275,.232,.178]])*np.ones((len(P),1)),np.array([.40,.352,.275]),ss(.35,.70,g1));cf=cf*(ls**1.15*(.84+.32*g2))[:,None];cf=mix(cf,np.array([.120,.062,.036]),deep*.72+.18*ss(.56,.76,fbm(P,(3.1,2.2,3.1),55)));rf=np.clip(.64-.10*(ls-1)+.10*deep+.10*(g3-.5),.42,.92)
- d1_,_,_=cells(P,(150,95,150),35);por=ss(.32,.12,d1_)*ss(.45,.68,fbm(P,(11,9,11),36));cb=mix(np.array([[.455,.375,.245]])*np.ones((len(P),1)),np.array([.55,.475,.345]),ss(.35,.7,g1))*(ls**.9*(.80+.30*g2))[:,None];cb=mix(cb,np.array([.115,.062,.030]),np.clip(ss(.82,.25,AO)+.5*por,0,1)*.8);rb=np.clip(.60-.08*g2+.2*por,.4,.95)
- cr=np.array([[.200,.128,.066]])*(ls**1.1*(.8+.4*g2))[:,None];cr=mix(cr,np.array([.030,.018,.010]),deep*.8)
+ # DRIED FLESH: brown meat gone hard, and over it the tendons, ash and ivory. Which is which goes by the run of the strands; down between them it is nearly black
+ deep=np.clip(ss(.86,.30,AO),0,1);hi=np.clip(ls,.35,1.75);meat=ss(.40,.60,fbm(P,(8,2.6,8),57)*.75+.25*fbm(P,(24,5,24),58))*ss(1.30,1.02,hi)
+ cf=mix(np.array([[.215,.183,.142]])*np.ones((len(P),1)),np.array([.285,.250,.198]),ss(.35,.70,g1));cf=mix(cf,np.array([.118,.066,.046]),meat*.85);cf=cf*(hi**1.75*(.80+.40*g2))[:,None];cf=mix(cf,np.array([.030,.015,.010]),deep*.86);rf=np.clip(.66-.12*(hi-1)-.08*meat+.12*deep+.10*(g3-.5),.40,.95)
+ d1_,_,_=cells(P,(150,95,150),35);por=ss(.32,.12,d1_)*ss(.45,.68,fbm(P,(11,9,11),36));cb=mix(np.array([[.300,.245,.160]])*np.ones((len(P),1)),np.array([.385,.330,.240]),ss(.35,.7,g1))*(hi**1.35*(.76+.38*g2))[:,None];cb=mix(cb,np.array([.040,.020,.012]),np.clip(ss(.86,.30,AO)+.5*por,0,1)*.84);rb=np.clip(.60-.08*g2+.2*por,.4,.95)
+ cr=np.array([[.125,.082,.046]])*(hi**1.3*(.8+.4*g2))[:,None];cr=mix(cr,np.array([.018,.011,.007]),deep*.8)
  hf=lambda V:.0009*ns(V,(240,60,240),53)+.0006*ns(V,(90,26,90),54);gf,_=H(hf);nb=unpack('normal');nb/=np.linalg.norm(nb,axis=1,keepdims=True)+1e-9;O=relief(nb,gf*(1-rope)[:,None])
  col=cf*flesh[:,None]+cb*bone[:,None]+cr*rope[:,None];ro=rf*flesh+rb*bone+.88*rope;me=0*ro
 O/=np.linalg.norm(O,axis=1,keepdims=True)+1e-9;m=np.stack([(O*TX).sum(1),(O*BX).sum(1),np.maximum((O*N).sum(1),.12)],1);m/=np.linalg.norm(m,axis=1,keepdims=True)
