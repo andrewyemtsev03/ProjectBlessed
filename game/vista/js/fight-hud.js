@@ -1,4 +1,4 @@
-// Two thin bars, a name, a few words when they are needed. Everything else belongs to the picture.
+import {HealthOrb} from './fight-orb.js';
 const CSS=`@font-face{font-family:Grenze;font-weight:500;src:url(${new URL('../fonts/grenze-500.woff2',import.meta.url)}) format("woff2")}@font-face{font-family:Grenze;font-weight:700;src:url(${new URL('../fonts/grenze-700.woff2',import.meta.url)}) format("woff2")}
 #fight{position:fixed;inset:0;pointer-events:none;font-family:Grenze,Georgia,serif;color:#d8ccb0;--s:clamp(.8,100vh/1080px,1.5);text-shadow:var(--ink)}
 /* words over any ground, noon sand as well as night: a hard dark rim, and round it a breath of soot that ends before one sees a shape. Behind each block lies a stain of the same soot without an edge. On dark ground nobody sees any of it. The page's own words (gpu-fight.html: #panel, #foes) take the same */#keys:before,#hands:before,#relic:before,#say:before,#panel:before{content:"";position:absolute;z-index:-1;inset:-4px -14px;background:var(--soot);filter:blur(20px)}#hands:before{inset:0 56px -8px}:root{--soot:#0605048a;--ink:0 0 1px #000,0 1px 1px #000,0 0 2px #000,0 0 3px #000,0 0 5px #000d,0 0 9px #000b,0 0 18px #0008}
@@ -11,7 +11,8 @@ const CSS=`@font-face{font-family:Grenze;font-weight:500;src:url(${new URL('../f
 #dark{position:absolute;inset:0;background:#030303;opacity:0}#keys{position:absolute;left:46px;bottom:72px;font-size:17px;color:#bdb196;line-height:1.4;transition:opacity 1.5s}#keys b{font-weight:500;color:#d8ccb0}
 .bare #fight .bar,.bare #keys,.bare #say{display:none}`;
 export class Hud{
- constructor(name,marks=[.5]){const s=document.createElement('style');s.textContent=CSS;document.head.append(s);const r=this.r=document.createElement('div');r.id='fight';r.innerHTML=`<div id="dark"></div><div id="foe" class="bar"><b>${name}</b><i class="lag"></i><i class="now"></i>${marks.map(k=>`<u class="half" style="left:${k*100}%"></u>`).join('')}</div><div id="hp" class="bar"><i class="lag"></i><i class="now"></i></div><div id="keys">WASD move, <b>Shift</b> sprint, space roll<br><b>Left click</b> left hand, <b>right click</b> right hand<br><b>Both at once</b> their own move<br><b>Q E</b> take up or swap, hold to lay down<br><b>F</b> use your relic, <b>G</b> take one up or change it</div><div id="say"><b></b><span></span></div>`;document.body.append(r);const q=x=>r.querySelector(x);this.b={hp:[q('#hp .now'),q('#hp .lag'),1,1,0],foe:[q('#foe .now'),q('#foe .lag'),1,1,0]};this.foe=q('#foe');this.say=q('#say');this.dark=q('#dark');this.keys=q('#keys');this.left=0;this.shown=''}
+ constructor(name,marks=[.5]){const s=document.createElement('style');s.textContent=CSS;document.head.append(s);const r=this.r=document.createElement('div');r.id='fight';r.innerHTML=`<div id="dark"></div><div id="foe" class="bar"><b>${name}</b><i class="lag"></i><i class="now"></i>${marks.map(k=>`<u class="half" style="left:${k*100}%"></u>`).join('')}</div><div id="hp" class="bar"><i class="lag"></i><i class="now"></i></div><div id="keys">WASD move, <b>Shift</b> sprint, space roll<br><b>Left click</b> left hand, <b>right click</b> right hand<br><b>Both at once</b> their own move<br><b>Q E</b> take up or swap, hold to lay down<br><b>F</b> use your relic, <b>G</b> take one up or change it</div><div id="say"><b></b><span></span></div>`;document.body.append(r);const q=x=>r.querySelector(x);this.b={hp:[q('#hp .now'),q('#hp .lag'),1,1,0],foe:[q('#foe .now'),q('#foe .lag'),1,1,0]};this.foe=q('#foe');this.say=q('#say');this.dark=q('#dark');this.keys=q('#keys');this.left=0;this.shown='';
+  if(globalThis.VISTA_PLACE)this.orb=new HealthOrb(r)}
  bar(k,v,dt){const b=this.b[k];if(v<b[2])b[4]=.45;b[2]=v;b[4]-=dt;if(v>b[3])b[3]=v;else if(b[4]<=0)b[3]+=(v-b[3])*(1-Math.exp(-dt*7));b[0].style.transform=`scaleX(${v.toFixed(4)})`;b[1].style.transform=`scaleX(${b[3].toFixed(4)})`}
  // k 0..1: every blow now counts for more: his bar burns
  burn(k){k=k<.02?0:Math.round(k*20)/20;if(k===this.hot)return;this.hot=k;this.b.foe[0].style.filter=k?`brightness(${1+1.15*k})`:'';this.foe.style.boxShadow=k?`0 0 0 1px #000,0 0 0 2px rgba(255,190,96,${.35+.65*k}),0 0 ${10+26*k}px ${4*k}px rgba(255,140,40,${.75*k})`:''}
@@ -19,5 +20,8 @@ export class Hud{
  // where his bar lies in the picture, [left, top, right, bottom], pixels: with the name
  get lies(){const r=this.foe.getBoundingClientRect();return[r.left,r.top-34,r.right,r.bottom+4]}
  // under: his face is behind his own bar. Then the bar gives way until he has moved on
- step(dt,{hp,foe,on,dim,under}){this.bar('hp',hp,dt);this.bar('foe',foe,dt);this.foe.style.opacity=on?under?.16:1:0;this.dark.style.opacity=dim.toFixed(3);if(this.left>0&&(this.left-=dt)<=0){this.say.style.opacity=0;this.shown=''}if(on)this.keys.style.opacity=0}
+ step(dt,{hp,foe,on,dim,under}){
+  if(this.orb)this.orb.step(dt,hp,globalThis.FIGHT.rule.LIVES);
+  else this.bar('hp',hp,dt);
+  this.bar('foe',foe,dt);this.foe.style.opacity=on?under?.16:1:0;this.dark.style.opacity=dim.toFixed(3);if(this.left>0&&(this.left-=dt)<=0){this.say.style.opacity=0;this.shown=''}if(on)this.keys.style.opacity=0}
 }

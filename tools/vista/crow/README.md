@@ -9,6 +9,7 @@
 | `assemble.py` `check.mjs` | joints, weights, loose threads, the glb; glTF validator |
 | `test.mjs` | his lengths, events, reach and depth against the painted game; the band on the ground, the scythes of the fallen, the burning, and what a frame costs |
 | `play.mjs after` | what the player sees: the game camera at 17.3 m, the hero beside him, in every state, and one sheet (`shots/after/sheet.jpg`). `shots/before/` is round one, from the same places |
+| `trap.mjs` | the field trap in the serpent's field, see below |
 | `shot.mjs` `stills.mjs` `film.mjs` `plain.mjs` | stills and films of the viewer; him in an ordinary three.js scene. Run them from `tools/vista` |
 | `planted.mjs` | the planted ones in the real fight page (`--enemy crow`: the one in the field): where they stand, that nothing but a blow sets them off, when the steel is there, that Space gets him out. `keys`: with a real mouse and keyboard while the game runs |
 | `planted-film.mjs` `planted-stills.mjs` | the same blow stayed for and rolled away from, through the game camera; pictures in `shots/planted/` |
@@ -34,6 +35,16 @@ Lengths and instants in seconds, the painted game's own. Events come through `on
 | `die` | about 4 | `falls`, `knocks`.., `lies_still`, `burns` 1.7 later, `gone` 1.4 after that | `play('die', {x, z, away, lift})`. The length is returned. The scythes fall out to both sides and lie flat |
 | `hit` | .45 | | new. The painted game never stops him: `flinch(x, z, k)` is the painted answer to a blow, over any state |
 | `stagger` | .72 | `reels` 0, `foot_down` .30 | new, for a fight that wants it |
+
+## The field trap
+
+`createScythecrow({assets, birds: false, fieldTrap: true, seed})`: the same body as a dead thing on a planted stake. `enter(world)` joins a running world (then `await VISTA.g.ready()` before the next picture), `leave(world)` takes it out, `update(dt, {wind})` every frame.
+
+- `idle` and every other state is stillness. The root is yours and he never moves it. Wind moves cloth, straw and rope ends only, no joint. No lamp, no eyes, no arcs, no band on the ground.
+- `spin` is one level cut: exactly 360 degrees in `CROW.turn`, `strike_opens` 0, `strike_closes` .66, `over(x, z, r)` and `sweep` as for the boss. Steel passes 1.3 to 1.65 m above the ground, tips at 2.6 to 2.7 m. `over()` answers true from the first frame for whoever stands where a blade hangs: a warning before it is the rules' business. Afterwards he runs out and hangs still by himself, whether `idle` is played or not (about 2 s, the last centimetres 4 s).
+- `drill`, `drill_quick`, `feint` strain a little against the stake for their length: a creak to play before `spin`, if a warning is wanted.
+- What several share: file, straw, sorted points. What each has: joints, springs, buffers. `seed` makes them hang differently; without it they count themselves.
+- `node crow/trap.mjs name:js ..` (from `tools/vista`) plants five round the serpent in the real fight page, takes stills and films (`film-name:`); `--old 1` plants the boss's body instead. Pictures: `shots/trap/`.
 
 ## To be read from above
 

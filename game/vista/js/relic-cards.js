@@ -52,9 +52,16 @@ export class RelicCards{
   this.mark();return!!this.up}
 
  /* ---- the icon ---- */
- mark(){const R=this.R,h=R.held,q=h&&this.pic(h.id),K=this.icon,id=q?h.id:null;
-  if(id!==this.id){this.id=id;for(const e of[this.root,document.body])e.classList.toggle('socket',!!id);this.words?.classList.toggle('carried',!!id);K.className='';this.n=this.k=undefined;if(id){for(const i of[0,1])K.children[i].style.backgroundImage=`url(${q.icon})`;void K.offsetWidth;K.classList.add('new')}}
+ mark(){const R=this.R,h=R.held,q=h&&this.pic(h.id),K=this.icon,orb=this.F.hud.orb,id=q||orb&&h?h.id:null;
+  if(id!==this.id||q!==this.picture){
+   this.id=id;this.picture=q;this.n=this.k=undefined;
+   if(!orb)for(const e of[this.root,document.body])e.classList.toggle('socket',!!id);
+   this.words?.classList.toggle('carried',!!id);
+   K.className=orb&&!id?'empty':orb&&!q?'named':'';
+   if(orb){this.secs.textContent=id?'':'No relic';K.setAttribute('aria-label',R.relic?.name||'No relic')}
+   if(q){for(const i of[0,1])K.children[i].style.backgroundImage=`url(${q.icon})`;void K.offsetWidth;K.classList.add('new')}
+  }
   if(!id)return;const left=R.left,n=left>0?Math.ceil(left):0,k=left>0?R.part.toFixed(3):'1';if(k!==this.k)K.style.setProperty('--p',this.k=k);
-  if(n!==this.n){if(!n&&this.n){K.classList.remove('waits','new');K.classList.add('ready')}else if(n&&!this.n){K.classList.remove('ready','new');K.classList.add('waits')}this.n=n;this.secs.textContent=n||''}}
+  if(n!==this.n){if(!n&&this.n){K.classList.remove('waits','new');K.classList.add('ready')}else if(n&&!this.n){K.classList.remove('ready','new');K.classList.add('waits')}this.n=n;this.secs.textContent=orb?(n?n+'s':q?'':R.relic.name):n||''}}
  blink(){const K=this.icon;K.classList.add('no');clearTimeout(this.w);this.w=setTimeout(()=>K.classList.remove('no'),320)}
 }

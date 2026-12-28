@@ -1,11 +1,17 @@
 # Project Blessed
 A grim, realistic, hand-crafted dark fantasy action RPG for players who want weighty combat, spectacle and freedom in a big open world. Owner judges by playing. Nothing is final until they play and approve. Quality first, fast iteration matters.
 
+## Hero model
+The owner wants a drastic improvement to match the shrine, judged on the snowy Bellwraith bridge in torchlight at medium quality. First sample by Ingrid uses hand-built hood, mask, armour and cloak detail on the current rig without spending Tripo credits. Keep the red silhouette, moving cloak, broken halo, 1.1 scale, controls and lighting. Check matching game-camera views and movement before expanding to the rest of the model.
+
+## Ground items
+Owner wants every on-screen dropped weapon and relic labelled at all distances, even in combat. Hover a name for the matching card. Keep pickup prompts in range and preserve comparison and combat controls. This supersedes earlier relic-only scope.
+
 ## Relic drops
-Owner approved Moth Lantern and likes existing relic UI art. Stop modelling physical relic items. Working interpretation of owner's wording: represent pickups with a tasteful original ground marker and readable name at the drop, inspired by PoE2 loot readability, plus G in range. Preserve approved cards, comparisons, equipped icons and real 3D skill effects. Keep existing assets saved. Review a relic-only sample before extending to other items. This supersedes earlier physical item guidance.
+Owner removed Moth Lantern completely. No gameplay, display, pickups or previews for this relic. Keep source artwork archived. Stop modelling physical relic items. Working interpretation of owner's wording: represent pickups with a tasteful original ground marker and readable name at the drop, inspired by PoE2 loot readability, plus G in range. Preserve approved cards, comparisons, equipped icons and real 3D skill effects. Keep existing assets saved.  This supersedes earlier physical item guidance.
 
 ## Player health and relic HUD
-Owner chose The Benediction, “this one is perfect”. Use design/approved/health-orb-the-benediction.png directly. Preserve the angelic knight, blessing gesture, arch, feathers, bronze and gold frame and deep red glass. Animate blood inside with clear low health and exact HP. Adjacent matching relic icon shows F, readiness and cooldown. Preserve approved cards, comparison, combat controls and boss bars. No shield mechanic. Supersedes earlier health concepts.
+Owner chose The Benediction, “this one is perfect”. Use design/approved/health-orb-the-benediction.png directly. Preserve the angelic knight, blessing gesture, arch, feathers, bronze and gold frame and deep red glass. Animate blood inside with clear low health and exact HP. Anchor the visible art flush to the bottom-left screen corner on both edges. Owner wants to try a matching relic orb flush to the bottom-right corner instead of the attached socket. Keep the relic icon readable. Use Blessed pale gold inspired by the broken halo. On use drain it, then refill from the bottom with actual cooldown progress. Full means ready. Show F and remaining seconds. Keep it empty when unequipped. Keep both corners free of other text. Preserve approved cards, comparison, combat controls and boss bars. No shield mechanic. Supersedes earlier health concepts.
 
 ## Thorn-iron charge revision
 Owner says the hold still feels weak. Make the hero visibly bear the growing weight and intensify physical effects through release. Damage must rise continuously while charging, including between growth beats. Proposed cap at full size after 1.80 seconds. Keep normal clicks and current growth schedule.
@@ -17,7 +23,7 @@ At the next break after the current development batch, before starting another h
 Owner wants a few hand-placed Scythecrows spaced well apart in the outer wheat around the serpent. Start with five, keep normal fight and escape routes clear. Look like dead weathered farm effigies, no glow or signs of life. Never jump, chase or react to proximity. A player hit triggers a single immediate planted 360-degree scythe counter, then stillness. Immediate Space after the hit must reliably dodge it even with heavy attacks. Test against staying in reach. Preserve the field and serpent.
 
 ## Active work
-Owner resumed full development. Priorities are natural serpent motion, playable Hanged Man's Hand, Giant's Bone and Moth Lantern, then the grab and remaining roadmap. Preserve the latest integrated game. Thorn-iron grows and reddens to 150%, 210%, 275% after 0.60, 1.20, 1.80 s of holding left click, with matching reach through impact. Hero is 10% larger, broken halo lights shoulders. Gold victory after the second head settles, movement stays live. Stomp keeps grade, six seconds of stun with minimal drift. Simple 1.45s collapse, improved frost. All integrated and tested. Do not restore old versions.
+Owner resumed full development. Priorities are natural serpent motion, playable Hanged Man's Hand, Giant's Bone, then the grab and remaining roadmap. Preserve the latest integrated game. Thorn-iron grows and reddens to 150%, 210%, 275% after 0.60, 1.20, 1.80 s of holding left click, with matching reach through impact. Hero is 10% larger, broken halo lights shoulders. Gold victory after the second head settles, movement stays live. Stomp keeps grade, six seconds of stun with minimal drift. Simple 1.45s collapse, improved frost. All integrated and tested. Do not restore old versions.
 
 ## Latest playtest and decisions
 Owner rates serpent fight 7/10. Sprint and serpent are awesome, both heads and pale face approved. Preserve them. Stomp direction liked. Priorities for next playable sample:
@@ -48,8 +54,7 @@ One carried, G takes, F uses, one immense fight-changing skill with long cooldow
 1. hanged-hand, Hanged Man's Hand. Drive severed hand into ground. Shadow floods like black water, full ring of giant dead arms with gallows ropes holds enemy down with nearest head before hero about 4 s, cooldown 60 s. Keep hero and target visible. Arms and object built.
 2. giants-bone, Giant's Bone. Sinew and bone arms grow around human-sized hero's arms, both held weapons monstrous for about 10 s. Slow crushing clicks with huge reach.
 3. stomp, The Stomp. Own feet, no big boot. Stamp, crater detailing, slabs and wall of soil, throw enemies back except serpent as above. 45 s. Stronger damage, real stamp and violent field effects built. Other places pending.
-4. moth-lantern, Moth Lantern. Living moth storm blinds nearest head, increases damage on it, sparks on touching fire.
-5. dead-king, The Dead King. Giant smoke and rusted armour king behind hero copies swings a moment later with far greater reach.
+4. dead-king, The Dead King. Giant smoke and rusted armour king behind hero copies swings a moment later with far greater reach.
 Retire ember step and stagger ring when first real relics in. Iron reliquary 2:3 cards with name drawn by game on plate. Approach opens card, compare carried side by side. Icon by health darkens on use and refills. Rejected Ember Heart, Thorn Crown, Weeping Icon and bells.
 
 ## Places and technology
