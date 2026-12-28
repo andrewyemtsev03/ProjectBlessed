@@ -10,6 +10,6 @@
 | The sheet her frost grows from | the studio's own | painted with ChatGPT (`ref/rime.png`), made to go on into itself by `rime.py` |
 | The flesh of the ice mouth and the grain of the horn on her scales | the studio's own | painted with ChatGPT (`tools/vista/serpent/ref/gum.png`, `ref/horn.png`), laid onto the head by `face.py` |
 | Masks for what glows, the fangs, the worn rims and the inside of the mouths | the studio's own | worked out in code (`maps.py`, `head_bake.py`) |
-| The crest, her icicles, molten drool, eyes and lids, the soil and straw she lies in, how she moves, her surfaces, the frost and the cracks | the studio's own | written for this project |
+| The crest, her icicles, the ice on her teeth (`teeth.py`), molten drool, eyes and lids, the soil and straw she lies in, how she moves, her surfaces, the frost and the cracks | the studio's own | written for this project |
 
 Published techniques used: distance to the edge of a Voronoi cell (after Inigo Quilez, https://iquilezles.org/articles/voronoilines/), written anew for the cracks.
