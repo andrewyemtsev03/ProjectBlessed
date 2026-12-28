@@ -5,6 +5,7 @@ A grim, realistic, hand-crafted dark fantasy action RPG for players who want wei
 Owner approved Moth Lantern and likes existing relic UI art. Stop modelling physical relic items. Working interpretation of owner's wording: represent pickups with a tasteful original ground marker and readable name at the drop, inspired by PoE2 loot readability, plus G in range. Preserve approved cards, comparisons, equipped icons and real 3D skill effects. Keep existing assets saved. Review a relic-only sample before extending to other items. This supersedes earlier physical item guidance.
 
 ## Player health and relic HUD
+Owner explicitly rejected Sabine’s first HP orb despite the approval button. Keep it unmerged. Wants much stronger dark fantasy art direction. Compare original sculpted health concepts first. Separate relic icon and cooldown feedback is still open.
 Owner wants a better player health and equipped relic interface with Diablo as a health reference. For review, an original deep red liquid health orb in aged metal with a smaller relic icon and recharge beside it. Check low health and cooldown at a glance during real fights. Retain approved cards and comparison, combat controls and boss bars.
 
 ## Thorn-iron charge revision
