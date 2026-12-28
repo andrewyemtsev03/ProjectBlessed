@@ -21,7 +21,7 @@ SHRINE=dict(spring=2.60,apex=5.62)                 # the bay in the middle is hi
 CORBEL=[(-30,3.30),(-10,3.75),(10,3.95),(30,3.20),(50,3.60),(-50,3.85),(-70,3.10),(70,3.30),(90,3.75),(-90,3.60),(110,2.80),(-110,2.90),(-30,4.70),(30,4.55),(70,4.75),(-70,4.45)]     # carved brackets on the piers that carry a jar: bearing, top
 SHELF=[2.04,2.78,3.52]            # tops of the thin stone shelves in it
 PARA=dict(y=.98,front=12.80,back=13.50)           # the low wall on the camera side
-GATE=dict(az=180.,w=2.5,r=14.95,steps=5,rise=.17,tread=.36,r0=12.95,spring=1.20,apex=2.55)
+GATE=dict(az=180.,w=2.5,r=17.55,steps=5,rise=.17,tread=.36,r0=12.95,spring=1.20,apex=2.55)
 GTOP=GATE['steps']*GATE['rise']
 # what each bay holds, chosen by hand, left to right. low: the rows of the low tier (three compartments); rows: from the ledge up; S skulls, E ends of long bones with skulls on them, U standing long bones with skulls on them
 BAY={-120:dict(low='UEU',rows='S',kind='torn'),-100:dict(low='EUS',rows='EUES',kind='fallen'),-80:dict(low='UUE',rows='SEUS'),-60:dict(low='ESU',rows='UES',kind='root'),-40:dict(low='SUE',rows='EUSE'),-20:dict(low='USU',rows='SESE'),
@@ -44,9 +44,9 @@ def anchors(blockers=()):
     g=GATE;z0=g['r0']+g['tread']*g['steps']
     return dict(units='metres, Y up, camera looks toward -Z. rotationY in radians, a piece with its front on +Z is turned by rotationY (three.js rotation.y)',
       fight=dict(centre=[0,0,0],radius=R,floor=0,home=[0,0,-7.5],home_rotationY=0,centre_piece=dict(prop='reliquary_shattered',position=[0,0,0],radius=1.32,height=2.27,note='the shattered reliquary the Hand came from stands in the middle of the disc. It is a prop of its own: leave it as a thing to run round, or let the first blow scatter it'),note='flat and free to r 11; the hero can stand as far as r 12.35 where no pedestal is'),
-      hero_entry=dict(position=P(g['az'],z0+1.15,round(GTOP,3)),rotationY=face(g['az']),foot_of_stair=P(g['az'],g['r0']-.35),into_fight=P(g['az'],R-1.3),note='comes down five steps under the low arch, the camera behind him'),
+      hero_entry=dict(position=P(g['az'],z0+1.15,round(GTOP,3)),rotationY=face(g['az']),foot_of_stair=P(g['az'],g['r0']-.35),into_fight=P(g['az'],R-1.3),note='has come through the carved gate and goes down five steps, the camera behind him'),
       stair=dict(bearing=g['az'],width=g['w'],bottom=P(g['az'],g['r0']),top=P(g['az'],z0,round(GTOP,3)),steps=g['steps'],rise=g['rise'],tread=g['tread']),
-      arch=dict(position=P(g['az'],g['r'],round(GTOP,3)),width=g['w'],spring=g['spring'],apex=g['apex'],note='heights above the step it stands on'),
+      arch=dict(position=P(g['az'],g['r'],round(GTOP,3)),width=g['w'],spring=g['spring'],apex=g['apex'],note='the carved gate at the end of the passage; behind it the way has fallen in. Heights above the step it stands on'),
       camera=CAMERA,ledges=ledges(),
       piers=[dict(id=f'pier_{p}',bearing=p,position=P(p,PIER['r']),radius=round(PIER['w']/2,2),height=STUMP.get(p,PH(p))) for p in PIERS],
       wall=dict(low_front=FR,ledge=LEDGE,face=WR,recess=OPEN,shelves=SHELF,height=5.95,shrine_recess=SHRINE),

@@ -18,7 +18,7 @@ for f in sorted(glob.glob(W+'/raw/*.npz')):
 V=np.concatenate(V);F=np.concatenate(F);sc=rs.EmbreeScene();TriangleMesh(sc,V.astype(np.float32),F.astype(np.int32));del V,F
 # eyes: the fight camera over the whole disc and the stair, the picture's camera, a person standing in the room, a low camera near the walls
 cam=lambda x,z,p,d,y=1.:[x,y+d*math.sin(math.radians(p)),z+d*math.cos(math.radians(p))]
-EYES=[cam(x,z,p,d) for p,d in ((47,19),(62,15),(30,13)) for x,z in ((0,0),(-10.5,0),(10.5,0),(0,-10.5),(0,10.5),(-7.5,-7.5),(7.5,-7.5),(-7.5,7.5),(7.5,7.5),(-5,0),(5,0),(0,15.5))]+[[0,13.2,18.6],[-6,12,15],[6,12,15]]+[[r*math.sin(a),1.75,-r*math.cos(a)] for r,n in ((.1,1),(6,6),(11,14)) for a in np.linspace(0,math.tau,n,endpoint=False)]+[[0,3.0,16.5],[0,5,9],[-9,4,3],[9,4,3],[-8,4,-6],[8,4,-6]]
+EYES=[cam(x,z,p,d) for p,d in ((47,19),(38,20),(62,15),(30,13)) for x,z in ((0,0),(-10.5,0),(10.5,0),(0,-10.5),(0,10.5),(-7.5,-7.5),(7.5,-7.5),(-7.5,7.5),(7.5,7.5),(-5,0),(5,0),(0,15.5))]+[[0,13.2,18.6],[-6,12,15],[6,12,15]]+[[r*math.sin(a),1.75,-r*math.cos(a)] for r,n in ((.1,1),(6,6),(11,14)) for a in np.linspace(0,math.tau,n,endpoint=False)]+[[0,3.0,16.5],[0,5,9],[-9,4,3],[9,4,3],[-8,4,-6],[8,4,-6]]
 EYES=np.array(EYES,np.float64)
 def seen(P,F):
     t=P[F];c=t.mean(1);n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);l=np.linalg.norm(n,axis=1,keepdims=True);n/=np.maximum(l,1e-15);ok=np.zeros(len(F),bool)
@@ -61,7 +61,7 @@ for arg in sys.argv[1:]:
             A=smooth(ao(P,N),F,1);big=fbm(P*.35,1,4);mid=fbm(P*1.4,2,4);fine=fbm(P*4.3,3,3);up=np.clip(N[:,1],0,1);wall=1-np.abs(N[:,1])
             g=np.clip(1.22*A-.08,0,1)
             if K==20:C*=(.20+.80*g**1.15)[:,None];C=mix(C,C*[.80,.66,.50],sm(-.1,.6,fbm(P*3.1,12,3))*.55);C*=(1+.18*mid)[:,None];C*=np.clip(.70+.30*np.abs((y%.8)/.8),.8,1)[:,None]**.0
-            elif K in(21,22):C*=(.24+.76*g**1.2)[:,None];C*=(1+.18*big+.12*mid)[:,None]
+            elif K in(21,22,23):C*=(.24+.76*g**1.2)[:,None];C*=(1+.18*big+.12*mid)[:,None]
             else:
                 C*=(1+(.10 if fl else .20)*big+.18*mid+.10*fine)[:,None];C=mix(C,C*[.92,.98,1.05],sm(0,.5,fbm(P*.5,9,3))*.8);C=mix(C,C*[1.10,.95,.76],sm(.18,.6,fbm(P*[1.2,.5,1.2],11,3))*.7);C*=(.24+.76*g**1.25)[:,None]
                 if not fl and K==0:
@@ -74,8 +74,9 @@ for arg in sys.argv[1:]:
             u_=sm(.35,.92,N[:,1]);und=1.0 if not fl else np.clip(.05+.95*sm(8.2,12.3,r+1.3*big+.5*mid),0,1);du=u_*und*np.clip(.62+.55*mid+.35*big+.35*(1-A),0,1)
             if fl:du=np.maximum(du,.40*sm(.30,.85,1-A)*u_)
             if K in(5,):du*=.55
+            if part in('bank','rocks','roots','earthbones'):du*=1-.85*sm(14.8,19,r)*(z>4)          # what frames the picture stays dark: pale dust would lift it out of the shadow
             if K==6:du*=.8
-            fade=1 if K!=5 else np.clip(C.mean(1)/.11,0,1);C=mix(C,DUST['earth' if K==5 or m=='earth' else 'fl' if fl else 'bone' if K==20 else 'root' if K in(6,22) else 'st']*(.80+.20*fine)[:,None]*(.40+.60*g)[:,None],du*(.34 if fl else .40)*fade)
+            fade=1 if K!=5 else np.clip(C.mean(1)/.11,0,1);C=mix(C,DUST['earth' if K==5 or m=='earth' else 'fl' if fl else 'bone' if K==20 else 'root' if K in(6,22,23) else 'st']*(.80+.20*fine)[:,None]*(.40+.60*g)[:,None],du*(.34 if fl else .40)*fade)
             if part in('wall','piers','ribs'):C*=(1-(.82 if part=='wall' else .45)*sm(3.9,6.2,y+.5*big)*(r>12.4))[:,None]        # soot and damp: the stone goes dark where it leaves the lamps
             if K!=5:l=np.maximum(C@np.array([.2126,.7152,.0722]),1e-3);C*=(np.sqrt(l*l+(.018 if fl else .035)**2)/l)[:,None]
             C=np.c_[np.clip(C,.004,1),np.clip(du,0,1)]
