@@ -42,7 +42,9 @@ export class Crater{
    c.y=bed+[0,.02,.05,.10,.17][k]+n()*[.03,.10,.15,.17,.12][k]+(big?.26:0);/* outer edge up: +. The middle is a bowl, farther out they stand against the blow */c.tilt=[.05,.13,.03,-.15,-.24][k]+n()*[.05,.14,.21,.21,.17][k]-(big?.27:0);c.lean=n()*[.05,.13,.17,.19,.20][k];c.yaw=n()*[.01,.05,.08,.10,.10][k];c.push=[0,.03,.07,.11,.17][k]+R()*.05*k;
    c.up=[0,.10,.30,.52,.50][k]*(.55+R()*.95);c.fly=k?2*Math.sqrt(2*c.up/9.81):.1;c.spin=n()*.24;c.t0=STOMP.hush+c.r/STOMP.run+R()*.03;c.home=STOMP.heal+.2+R()*1.1+(1-c.r/6.4)*.9;c.dur=Math.min(2.5+R()*.8,STOMP.whole-STOMP.fade-.05-c.home);c.w=20+R()*9;c.a=1}}
  // begins. at: where his foot strikes, in the world. firm(x,z,r): 0 where the ground has to hold (a post stands there), 1 where it may break
- strike(at,yaw=0,firm=null,seed=Math.random()*1e6|0){this.at={x:at.x,y:at.y,z:at.z};this.co=Math.cos(yaw);this.si=Math.sin(yaw);this.roll(seed);if(firm)for(const c of this.cells){const[x,z]=this.out(...c.c);c.a=firm(x,z,c.size*.55)}this.T=0;this.on=true;this.set(0);this.was.set(this.now)}
+ // aim() is all of it that can be known while his leg is still up, strike() the blow itself
+ aim(at,yaw=0,firm=null,seed=Math.random()*1e6|0){this.at={x:at.x,y:at.y,z:at.z};this.co=Math.cos(yaw);this.si=Math.sin(yaw);this.roll(seed);if(firm)for(const c of this.cells){const[x,z]=this.out(...c.c);c.a=firm(x,z,c.size*.55)}this.plan=null}
+ strike(){this.T=0;this.on=true;this.set(0);this.was.set(this.now)}
  stop(){this.on=false;this.T=0}
  out(x,z){return[this.at.x+x*this.co-z*this.si,this.at.z+x*this.si+z*this.co]}
  back(x,z){x-=this.at.x;z-=this.at.z;return[x*this.co+z*this.si,-x*this.si+z*this.co]}
@@ -66,13 +68,14 @@ export class Crater{
  rest(x,z,r=.2){if(!this.on)return 0;let s=this.lift(x,z)*2;for(let i=0;i<6;i++)s+=this.lift(x+Math.cos(i*1.047)*r,z+Math.sin(i*1.047)*r);return s/8}
  /* ---- clods ---- */
  // where they start, fly to and stay lying. One list of plain numbers, sixteen for each: place and moment of the start | way, size | when it strikes first, when it lies, the slab it lies on (127: none), its own number | where it lies, as seen from that slab, and when it goes under
- clods(big=300,small=1700){const R=this.R,n=big+small,F=new Float32Array(n*16),E=new Float32Array(128*12),o={},C=this.co,S=this.si,g=9.81;for(const c of this.cells){this.lie(c,2.6,o);this.matrix(c,o,E,c.id*12)}E.set(this.now.subarray(127*12,128*12),127*12);
+ // Two thousand of them are too much for one picture: each call works out `some` more, until it says so (done)
+ clods(big=300,small=1700,some=1e9){if(!this.plan){this.set(0);this.plan={n:0,done:false,F:new Float32Array((big+small)*16),E:null}}const q=this.plan,R=this.R,n=big+small,F=q.F,first=!q.E,E=q.E??=new Float32Array(128*12),o={},C=this.co,S=this.si,g=9.81;if(first){for(const c of this.cells){this.lie(c,2.6,o);this.matrix(c,o,E,c.id*12)}E.set(this.now.subarray(127*12,128*12),127*12)}
   const high=(x,z)=>{const[u,v]=this.back(x,z),i=this.cell(u,v);return i===255?[this.at.y,127]:[this.top(i,u,v,E),i]};
-  for(let m=0;m<n;m++){const B=m<big,c=this.cells[Math.min(this.cells.length-1,R()**.85*this.cells.length|0)],P=c.P[R()*c.P.length|0],[x,z]=this.out(...P),r=Math.hypot(...P),a=Math.atan2(z-this.at.z,x-this.at.x)+(R()-.5)*1.1,foot=!B&&m%7===0,size=B?.03+.085*R()**2.6+(R()<.05?.05:0):.009+.026*R()**2,t0=(foot?.02:STOMP.hush+r/STOMP.run)+R()*.07,out=(1.2+R()*5.2)*(1-.25*r/6)*(B?1-size*1.8:1),up=(2.2+R()*(B?5.4:6.4))*(B?1-size*1.5:1)*(1-.05*r)*(c.a*.8+.2);
+  const end=Math.min(n,q.n+some);for(let m=q.n;m<end;m++){const B=m<big,c=this.cells[Math.min(this.cells.length-1,R()**.85*this.cells.length|0)],P=c.P[R()*c.P.length|0],[x,z]=this.out(...P),r=Math.hypot(...P),a=Math.atan2(z-this.at.z,x-this.at.x)+(R()-.5)*1.1,foot=!B&&m%7===0,size=B?.03+.085*R()**2.6+(R()<.05?.05:0):.009+.026*R()**2,t0=(foot?.02:STOMP.hush+r/STOMP.run)+R()*.07,out=(1.2+R()*5.2)*(1-.25*r/6)*(B?1-size*1.8:1),up=(2.2+R()*(B?5.4:6.4))*(B?1-size*1.5:1)*(1-.05*r)*(c.a*.8+.2);
    const X=foot?this.at.x+(R()-.5)*.5:x,Z=foot?this.at.z+(R()-.5)*.5:z,Y=this.at.y-(foot?.1:.05+R()*.2),vx=Math.cos(a)*out,vz=Math.sin(a)*out;let y,t1=.2,t=up/g;/* when it meets the ground on the way down */for(t=Math.max(up/g*.9,.05);t<3;t+=.012){y=Y+up*t-g*t*t/2;if(y<=high(X+vx*t,Z+vz*t)[0]+size*.45&&t>up/g)break}t1=t;const x1=X+vx*t1,z1=Z+vz*t1,y1=Y+up*t1-g*t1*t1/2,v1=(g*t1-up)*(B?.24:.30),hx=vx*.42,hz=vz*.42;for(t=.03;t<1;t+=.012){y=y1+v1*t-g*t*t/2;if(y<=high(x1+hx*t,z1+hz*t)[0]+size*.4&&t>v1/g)break}
    const x2=x1+hx*t,z2=z1+hz*t,[h,id]=high(x2,z2),M=id*12,dx=x2-E[M+3],dy=h+size*(.18+.3*R())-E[M+7],dz=z2-E[M+11];/* seen from the slab: the matrix is a turn, so its rows are its way back */
    F.set([X,Y,Z,t0,vx,up,vz,size,t1,t1+t,id,R(),E[M]*dx+E[M+4]*dy+E[M+8]*dz,E[M+1]*dx+E[M+5]*dy+E[M+9]*dz,E[M+2]*dx+E[M+6]*dy+E[M+10]*dz,STOMP.heal+.4+R()*2.6],m*16)}
-  void C;void S;return{F,n,big}}
+  void C;void S;q.n=end;q.done=end>=n;return q}
 }
 // THE RULES. Whom the wave has reached is told so once: enemy.thrown({from,k}). from: {x,y,z}, where the foot struck; k: how hard, 1 beside it, .34 at fourteen metres. What he does then is his own affair (fight-foe.js); harm and stagger come as with every blow from weapons.json
 export const reached=(ring,targets,find)=>{ring.told??=new Set();for(const t of targets){if(ring.told.has(t.id))continue;const d=Math.max(0,Math.hypot(t.x-ring.at.x,t.z-ring.at.z)-(t.r||0));if(d>ring.r)continue;ring.told.add(t.id);find(t,{from:{...ring.at},k:force(d)})}};
