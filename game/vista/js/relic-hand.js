@@ -6,14 +6,14 @@
 // WHAT IT ASKS OF AN ENEMY (its Mind, fight-foe.js), both optional:
 //   grips()             where one can take hold of it just now: [{id, name, x,y,z, nx,ny,nz, r, ax,ay,az, head}]. x,y,z: a point on its surface; n: which way that surface looks (length one); r: how round it is there, metres (a neck half a metre thick: .25);
 //                       a: which way the limb runs there, for a hand that has to lie across it (left out: it is round like a skull); head: true for what bites; id: whom of targets() a blow there meets. Asked every moment, so that the fingers stay on a body that moves. name stays the same as long as it is the same place
-//   hold({name,head,to,k,for})   the fingers are shut: be drawn to the point `to` {x,y,z} (where that grip should lie) with strength k (0 loose .. 1 pressed down). Said again every moment as long as it lasts; for: seconds that are left. Not said any more, it is free.
+//   seized({name,head,to,k,for}) the fingers are shut: be drawn to the point `to` {x,y,z} (where that grip should lie) with strength k (0 loose .. 1 pressed down). Said again every moment as long as it lasts; for: seconds that are left. Not said any more, it is free.
 //                       Gives back false if it cannot be held just now (in the middle of a leap): it is asked again. Else how hard it pulls against it, 0..1 (nothing: a middling way)
-// Who has no grips() is taken by the head of each of its targets(); who has no hold() is held for the eye alone and stands open to the blade.
+// Who has no grips() is taken by the head of each of its targets(); who has no seized() is held for the eye alone and stands open to the blade. (Not "hold": the serpent's Mind has a hold() of its own, which keeps the hero out of her body.) Whoever gets farther away than an arm reaches slips out of the fingers.
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k,hyp=Math.hypot;
 // seconds after the hand is in the ground
 export const TIME={run:1.15,/* the water has run all the way */first:.30,/* the first arm breaks out */rise:.40,reach:.30,shut:.15,press:.36,open:.42,sink:.72,back:1.0,/* and it has all run back */dry:2.6/* so long the ground stays wet */};
 // an arm: how far up its wrist is, the length of the hand from there to the middle of the palm, how near to it and how far from it the ground may break
-export const ARM={wrist:5.4,palm:1.0,near:2.2,far:4.5};
+export const ARM={wrist:5.4,palm:1.0,near:2.2,far:4.5,/* farther than this over the ground it does not reach */most:6.4};
 // how far the water has run after t seconds, 0..1: at first as fast as something that falls, then slower and slower
 export const run=t=>1-(1-cl(t/TIME.run))**2.3;
 
@@ -34,7 +34,7 @@ export class Hands{
    const sx=x-to.x,sz=z-to.z,across=Math.abs(-sx*uz+sz*ux)/l,behind=-(sx*ux+sz*uz)/l;/* its back to the way he strikes from */const face=(sx*-dx/d+sz*-dz/d)/l;const s=across*1.0+behind*.45-Math.max(0,face)*(side>2.4?.5:1.6)-hid(x,z)*.35+(g.ax!==undefined?.9*Math.abs((x-g.x)*g.az-(z-g.z)*g.ax)/(hyp(x-g.x,z-g.z)||1)/(hyp(g.ax,g.az)||1):0)-Math.abs(l-2.7)*.22-Math.max(0,far-3.6)*.8+(c.arms.some(b=>hyp(b.base.x-x,b.base.z-z)<1.6)?-9:0)+this.rnd()*.12;if(!best||s>best.s)best={s,x,y,z}}
   if(!best)return null;const a={id:i,kind:'abc'[i%3],seed:this.rnd(),base:{x:best.x,y:best.y,z:best.z},grip:{...g},name:g.name,air:!!g.air,to,at,phase:'under',q:0,since:0,out:0,close:0,k:0,pull:.5,slip:0,born:TIME.first+i*.13,held:0};/* which way the back of the hand comes from */return a}
  // the grip as it is this moment
- grip(a){if(a.air)return a.grip;const g=this.live?.find(g=>g.name===a.name);if(g)Object.assign(a.grip,g);else a.lost=true;return a.grip}
+ grip(a){if(a.air||a.lost)return a.grip;const g=this.live?.find(g=>g.name===a.name);if(g&&hyp(g.x-a.base.x,g.z-a.base.z)<ARM.most)Object.assign(a.grip,g);else{a.lost=true;if(g)this.tell('slips',{arm:a})}return a.grip}
  step(dt){const c=this.now;if(!c||!(dt>0))return;c.t+=dt;c.n++;this.live=this.grips();const e=c.e,T=TIME,t=c.t;c.left=Math.max(0,c.end-t);const go=(a,p)=>{a.phase=p;a.since=0;a.q=0};
   for(const a of c.arms){a.since+=dt;const g=this.grip(a),done=t>=c.end||a.lost&&!a.air;
    if(a.phase==='under'){if(t>=a.born){go(a,'rise');this.tell('breaks',{arm:a})}}

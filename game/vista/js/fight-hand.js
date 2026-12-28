@@ -60,7 +60,7 @@ export class Mind extends Foe{
  // they take it by the bottle
  grips(){const f=this.f;if(f.dead)return[];const p=this.body.sockets.bottle.getWorldPosition(this.gp??=V());return[{id:'enemy',name:'bottle',x:p.x,y:p.y+.50,z:p.z,nx:0,ny:1,nz:0,r:.52,head:true}]}
  // in the air it cannot be had. Else it sits under the fingers and tears at its nails, as when it is stuck
- hold({to,k}){const f=this.f;if(f.dead||f.state==='leap'||f.state==='back')return false;/* whoever hangs in its fist falls out of it (grip) */if(f.state!=='seized'){this.fx.eye(null);this.to('seized','stagger');f.from=[f.x,f.z];this.note('seized')}f.to=to;f.k=k;f.loose=.12;return cl(.3+this.body.jar*.7)}
+ seized({to,k}){const f=this.f;if(f.dead||f.state==='leap'||f.state==='back')return false;/* whoever hangs in its fist falls out of it (grip) */if(f.state!=='seized'){this.fx.eye(null);this.to('seized','stagger');f.from=[f.x,f.z];this.note('seized')}f.to=to;f.k=k;f.loose=.12;return cl(.3+this.body.jar*.7)}
 
  /* ---- one moment ---- */
  // the next state, begun as far in as the last frame ran over
@@ -80,7 +80,7 @@ export class Mind extends Foe{
   else if(S==='leap'){const q=cl(f.st/W.fly);f.x=mix(f.from[0],f.aimed[0],q);f.z=mix(f.from[1],f.aimed[1],q)}
   // it has him: he hangs in its fist, and it stands behind him, on the side it came from
   else if(S==='grip'){const q=cl(f.st/.07);f.x=mix(f.from[0],f.held[0]-Math.sin(f.face)*W.behind,q);f.z=mix(f.from[1],f.held[1]-Math.cos(f.face)*W.behind,q)}
-  /* a hand far greater than itself drags it over the stone and presses it down (hold) */else if(S==='seized'){f.loose-=dt;f.x=mix(f.from[0],f.to.x,f.k);f.z=mix(f.from[1],f.to.z,f.k);if(f.loose<0){this.to('creep','recover');f.cool=W.cool;f.goal=null;f.restT=0;f.twice=f.quick=false;f.vx=f.vz=0}else if(f.k>=1&&(b.name!=='stuck'||b.ended))this.act('stuck')}
+  /* a hand far greater than itself drags it over the stone and presses it down (seized) */else if(S==='seized'){f.loose-=dt;f.x=mix(f.from[0],f.to.x,f.k);f.z=mix(f.from[1],f.to.z,f.k);if(f.loose<0){this.to('creep','recover');f.cool=W.cool;f.goal=null;f.restT=0;f.twice=f.quick=false;f.vx=f.vz=0}else if(f.k>=1&&(b.name!=='stuck'||b.ended))this.act('stuck')}
   else if(S==='back'){const q=cl(f.st/f.len);f.x=mix(f.from[0],f.goal[0],q);f.z=mix(f.from[1],f.goal[1],q)}
   // it has a weight: its speed follows what it wants
   {const walks=S==='creep'||S==='wake',k=1-Math.exp(-dt*(walks?16:14));f.vx+=((walks?go[0]:0)-f.vx)*k;f.vz+=((walks?go[1]:0)-f.vz)*k;if(!['leap','grip','back'].includes(S)){const was={x:f.x,z:f.z},q={x:f.x+(walks?f.vx*dt:0),z:f.z+(walks?f.vz*dt:0)};if(S!=='sleep')A.keep(q,.55,was);const h=A.y(q.x,q.z);if(h!==null&&Math.abs(h-f.y)<.8){f.x=q.x;f.z=q.z}}}

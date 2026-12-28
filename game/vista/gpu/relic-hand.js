@@ -22,7 +22,7 @@ export class RelicHand{
  y(x,z,or){return this.w.ground(x,z)??or}
  quake(p,k){const fx=this.w.fx,s=this.w.subject?.p;if(!fx?.cam||!s)return;fx.cam.shake=Math.max(fx.cam.shake,k*cl(1.25-Math.hypot(p.x-s.x,p.z-s.z)/14))}
  // it breaks through: a crown of black water, clods that go up nearly straight and fall round about
- splash(x,y,z,r,water,v,earth){const B=this.bits,soil=this.w.own?.soil;for(let i=0;i<water;i++){const a=R()*TAU,q=r*(.75+.45*R()),s=Math.sin(a),c=Math.cos(a),k=R()**1.2,up=v*(.22+.70*k),o=v*(.10+.24*R())*(1.15-.5*k);B.throw(WATER,x+s*q,y+.05,z+c*q,s*o+pn()*.3,up,c*o+pn()*.3,.010+.044*R()**2.2,y)}
+ splash(x,y,z,r,water,v,earth){const B=this.bits,soil=this.w.own?.soil;for(let i=0;i<water;i++){const a=R()*TAU,q=r*(.75+.45*R()),s=Math.sin(a),c=Math.cos(a),k=R()**1.2,up=v*(.22+.70*k),o=v*(.10+.24*R())*(1.15-.5*k);B.throw(WATER,x+s*q,y+.05,z+c*q,s*o+pn()*.3,up,c*o+pn()*.3,.008+.030*R()**2.2,y)}
   for(let i=0;i<earth;i++){const a=R()*TAU,q=r*(.3+.9*R()),s=Math.sin(a),c=Math.cos(a),k=R()**1.3,up=v*(.22+.72*k),o=v*(.08+.26*R())*(1.2-.6*k),big=R()**3.2,straw=soil&&R()<.16;B.throw(straw?STRAW:EARTH,x+s*q,y+.1,z+c*q,s*o,up,c*o,straw?.012+.016*R():soil?.024+.15*big:.018+.10*big,y+.02,.12)}}
 
  // before each picture
@@ -37,7 +37,7 @@ export class RelicHand{
   if(q.age<.30)f.swell(i,b.x,b.z,.30*(1-q.age/.30)**2,.9+q.age*2);if(dt>0){const u=q.rippled=(q.rippled??0)-dt;if(u<0){q.rippled=.11+R()*.16;const k=a.phase==='rise'||a.phase==='sink'?1:.25+.5*pull;f.drop(b.x+pn()*.25,b.z+pn()*.25,.34,.020*k)}}
   // it comes out streaming and dries only slowly; the earth falls off it
   W.x=.42+.58*Math.exp(-q.age*.45);W.y=.35+1.5*Math.exp(-q.age*1.3);W.z=this.before(q,W.z,dt);
-  const g=this.y(b.x,b.z,b.y),fall=(kind,n,size)=>{for(q[kind]=(q[kind]??0)+n*dt;q[kind]>=1;q[kind]--){const u=R(),x=this.v;if(R()<.5)x.lerpVectors(q.elbow,q.wristAt,u);else x.set(b.x,b.y,b.z).lerp(q.elbow,.15+.85*u);if(x.y<g+.3)continue;const r=.42;f.on&&kind===WATER&&R()<.10&&f.drop(x.x,x.z,.10,.010);this.bits.throw(kind,x.x+pn()*r,x.y-.2-R()*.25,x.z+pn()*r,pn()*.35,-.2-R()*.6,pn()*.35,size*(.5+1.2*R()*R()),g,kind===EARTH?.12:0)}};fall(WATER,(a.phase==='sink'?90:34)+620*Math.exp(-q.age*1.9),.022);fall(EARTH,5*pull+190*Math.exp(-q.age*2.3),.055);
+  const g=this.y(b.x,b.z,b.y),fall=(kind,n,size)=>{for(q[kind]=(q[kind]??0)+n*dt;q[kind]>=1;q[kind]--){const u=R(),x=this.v;if(R()<.5)x.lerpVectors(q.elbow,q.wristAt,u);else x.set(b.x,b.y,b.z).lerp(q.elbow,.15+.85*u);if(x.y<g+.3)continue;const r=.42;f.on&&kind===WATER&&R()<.10&&f.drop(x.x,x.z,.10,.010);this.bits.throw(kind,x.x+pn()*r,x.y-.2-R()*.25,x.z+pn()*r,pn()*.35,-.2-R()*.6,pn()*.35,size*(.5+1.2*R()*R()),g,kind===EARTH?.12:0)}};fall(WATER,(a.phase==='sink'?90:34)+620*Math.exp(-q.age*1.9),.015);fall(EARTH,5*pull+190*Math.exp(-q.age*2.3),.055);
   // the torn ground round it
   const h=q.heap,k=a.phase==='sink'?1-ss(.35,1,a.q):ss(0,.10,q.age);h.visible=true;h.position.set(b.x,b.y-.34*(1-k)-.02,b.z);h.rotation.y=a.seed*TAU;h.scale.set(.75+.25*k,.35+.65*k,.75+.25*k);for(const m of h.children)m.userData.wet=W}
  // does it stand between the eye and him? Then it opens round him

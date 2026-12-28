@@ -289,6 +289,31 @@ What an effect is on this renderer:
 - Both lamps lie parked far below the ground when nothing burns and cost nothing then. Only places with a `fight:'hit'` lamp get them. While the thrown fire outshines it, whoever burns gets no lamp of his own.
 - At 2560 x 1440, High, his own passes in the vault: the gout at its peak .31 to .33 ms (light .08 to .10, shadows .08, fire .08, gas .05, glass .02, flames .01), a burning enemy .05 to .07 ms, the catch .17 to .2 ms for a fifth of a second.
 
+### The Hanged Man's Hand
+
+The relic whose skill runs out from him as black water with arms in it. FIRST PART: the water and one arm. `js/relic-hand.js` is the rules and the clock (plain numbers, no three.js); the rest only draws what it says.
+
+| | |
+|---|---|
+| `js/relic-hand.js` | `Hands`: how far the water has run, where the ground breaks, what each arm does (under, rise, reach, shut, hold, open, sink), and `aim(arm)`, where its palm wants to be. Seconds in `TIME`, lengths in `ARM`. The line in `weapons.json` says how many arms, how long, how far |
+| `relic-flood.js`, `wgsl/relic-at, relic-flood` | the water. Once, when it is called, the shortest way over this ground to every spot within 16 m is worked out (132 x 132 squares of 25 cm; a step higher than 42 cm stops it, a brink too), so that it runs round things and over small steps. Its waves are those of the crypt's water (`pool-*`) in a 512 map of its own. One pass over the lit picture: a film some six centimetres thick with a lip at its front; what lies below is swallowed after a finger's breadth; it mirrors the last finished picture along the ray, a ring of fire where the ray meets it (`place.fire`), lamps, moon, and whatever small lights the place has behind `wax-none` |
+| `relic-arm.js` | an arm: the elbow from two lengths, a round bend, the turn of the hand spread over the forearm, fingers that close joint by joint until each lies on a round thing of radius `r`, ropes as points on a string. Bent on the card like every soft body (`bend.js`) |
+| `relic-bits.js`, `wgsl/relic-bits` | water, clods and straw it throws up |
+| `relic-hand.js` | puts them together: `RelicHand.load(world)`, `follow(hands)` |
+
+**Models**: `assets/relics/hand/arm-a.glb, -b, -c`. When one lies there, write its letter into `THERE` at the top of `relic-arm.js`; until then a plain stand-in with the same bone names is built. What a model must bring stands at the top of that file.
+
+**What an enemy needs** (in his Mind, `fight-foe.js`; the Bottled Hand in `js/fight-hand.js` is the example, eleven lines):
+
+- `grips()` gives the places where one can take hold of him just now: `[{id, name, x,y,z, nx,ny,nz, r, ax,ay,az, head}]`. `x,y,z` a point on his skin, `n` which way the skin looks there, `r` how round it is (spikes and scales counted in, or the fingers sink into them), `a` which way the limb runs (left out: round like a skull), `head` what bites, `id` the one of his `targets()` a blow there meets, `name` always the same for the same place. Asked every moment: the fingers stay on a body that moves. Long bodies: one about every 1.5 m, heads first.
+- `seized({name, head, to, k, for})` is said every moment while the fingers are shut: this grip is to be drawn to `to` with strength `k` (0 loose, 1 pressed down). Not said any more, he is free. He gives back `false` if he cannot be held just now (he is asked again), or how hard he pulls against it, 0 to 1: the arm strains by it. It is not called `hold` because the serpent's Mind has a `hold(dt)` already.
+- Without `grips()` the arm takes the head of each of his `targets()`. Without `seized()` he stands open to the blade while it lasts, but nothing keeps him there: he walks on, and beyond 6.4 m he slips out of the fingers.
+
+- Arms never break out between him and the eye (`Hands.arm`). Should the camera turn so that one stands before him all the same, it opens round him as places do (`skin` in `relic-arm.js`, `before` in `relic-hand.js`).
+- Whoever draws over the lit picture before the glass and the flames can do as the water does: `world.flood = (encoder, pipeline, picture) => picture`; null: nothing happens.
+- At 2560 x 1440, High, in the field with the sleeping serpent: .4 ms more with the water and one arm (the water's pass .37). While no hand is called: nothing, no pass runs and no arm is bent.
+- To see it: `gpu-fight.html?enemy=hand`, G takes the relic up, F uses it. Rules without a browser: `node tools/vista/weapons/hands.mjs`. Stills: `tools/vista/weapons/shots/hanged-*.jpg`.
+
 ### Bringing the next ones in
 
 - **Last Door**: is in, with everything.
