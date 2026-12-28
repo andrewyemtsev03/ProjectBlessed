@@ -34,6 +34,7 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 | `world.js` | Takes what `place-shrine.js` describes and makes it run here. Counterpart of `js/world.js` |
 | `baked/shrine.bin`, `unbake.js` | What was worked out beforehand: simpler shapes, the light copy for rays with its tree, where the bounced-light points stand. Unpacked aside, in a worker. **Bake again after changing the place** (below) |
 | `stock.js` | Loading: pictures go to the card while others still arrive, instead of all at the end |
+| `press.js`, `wgsl/press.wgsl` | Every picture lies packed on the card, in a quarter of the room (Memory, below) |
 | `lod.js`, `wgsl/first.wgsl` | Which shape is drawn: full, 3.5 mm or 10 mm off, by how large that error would look (never more than 1.1 pixels). Still pieces far from the path are drawn as patches of 11 m. They are drawn as distance only first, so that nothing hidden is painted, and drifts can thin out over the stone below them |
 | `stone.js`, `bvh.js`, `wgsl/rays.wgsl` | A light copy of the place that rays can be traced through |
 | `probes.js`, `wgsl/probes*.wgsl`, `gi.wgsl` | Bounced light: a grid of points that look around with rays, a share of them every frame, plus near light from the screen |
@@ -150,8 +151,9 @@ Two savings since: while only small flames lick from her mouth (`fire` up to .5,
 |---|---|
 | `court.js` | Puts it together. The way of the sun and of the moon (`WAY`, `NIGHT`) and the look at 13 hours of the day (`HOURS`), one smooth curve through each number. `prepare()` swaps seven shader files for this place (`moon-tap`, `moon-soft`, `sight`, `thru`, `air`, `medium`, `wax-none`), so the shrine and the crypt compile exactly what they always did |
 | `court-sun.js`, `wgsl/court-tap.wgsl`, `wgsl/court-soft.wgsl` | The shadows. One picture holds two maps: 4096 x 4096 over the court (`place.sunbox.near`, 1 cm a point) and 2048 x 2048 over the whole canyon (`sunbox.far`), whose rock throws the big shadow and sends light back. What stands still is drawn anew when the sun has gone on by .012 degrees (.9 ms, about 19 times a second), whoever moves is drawn over a copy each frame. The box lies still and does not follow the camera, so nothing crawls. The edge is as soft as the sun is wide: sharp at a pole's foot, half a metre under the canyon's rim |
-| `court-paint.js` | How sand lies on things (`sanded, dune, rock, rag`), a `paint` of `js/material.js`'s `surface()`. The alpha of the vertex colour says how far sand covers a slab |
-| `court-air.js`, `wgsl/court-sand.wgsl`, `wgsl/court-haze.wgsl`, `wgsl/court-medium.wgsl` | Everything that flies: sand off the ledges (`anchors.json > sand_falls`), what the gusts drive over the ground, motes, what feet and wheels throw up; and the dust in which the shafts stand |
+| `court-paint.js` | How sand lies on things (`sanded, dune, rock, rag`), a `paint` of `js/material.js`'s `surface()`. The alpha of the vertex colour says how far sand covers a slab. `worn` makes old paving patchy, brown and plum, so that a floor in full sun is not one even colour |
+| `court-air.js`, `wgsl/court-sand.wgsl`, `wgsl/court-haze.wgsl`, `wgsl/court-medium.wgsl` | Everything that flies: sand off the ledges (`anchors.json > sand_falls`), what the gusts drive over the ground, motes, what feet and wheels throw up; and the dust in which the shafts stand. Veils of sand drift through the court (`veil` in `wgsl/court-thru.wgsl`): they stand in the light as haze and dim the sun on the ground below them, up to six tenths |
+| `court-iron.js` | The Wheels' iron while it glows, for a place where stone is as bright as a glow: black scale, cherry, orange, singed wood, smoke, orange splinters that cover the stone behind them (`court-air.js`, `ember`; a glowing spark turns white over sunlit stone), trembling air. And what announces a wheel that winds up below the picture's edge |
 | `court-cloth.js`, `wgsl/court-cloth.wgsl` | Awnings, banners, canvas: about a thousand points in the wind on the processor (.9 ms), forty thousand corners hung on them by the card. Hero and wheels push them aside |
 | `court-birds.js`, `wgsl/court-bird.wgsl` | The vultures. They look about, shake themselves, hop; who comes within 3 m drives one up: it crouches, turns to where the court is open, pushes off, climbs with heavy beats, circles, and some twenty seconds later, when nobody is near, comes in with its feet out, touches down and folds its wings. Three can be up at once. Sitting and flying are two models; they change places at the push and in the folding. Two more hang high above the canyon by day, only their shadows are seen |
 | `wgsl/court-fill.wgsl` | The light of the ground and the sky on whoever moves here, gathered finely: twelve ways out of every spot on him, so that he can be read in the shade. No outline: only sand that lies in the sun sends light. `FILL`, `RIM` in `court.js`; `Court.known(root, k)` marks who takes it (hero, wheels, vultures) |
@@ -164,7 +166,9 @@ The edge is thin, not dotted. The G-buffer still leaves out grains (it can hold 
 
 **For the fight.** `world.own.roll(wheel)` once for each small wheel: from then on `wheel.dust` throws sand, leaves a track and moves cloth; it gives back a function that ends it. `world.weather.burst({x,y,z,r,k,dx,dz,up})` is a cloud of sand for a blow or a fall (k 1 a heavy one). `world.own.more=[{x,y,z,r,top}]` are other bodies that push cloth and scare birds. The fine shadow map reaches 12 m up.
 
-**The clock** is its own (`vista-clock-court`) and starts at 10:30, where the shadow lies as in the approved picture; it runs evenly, .7 hours a minute like the shrine's. The light in the shade needs some seconds to follow when an hour is jumped with N.
+**The clock** is its own (`vista-clock-court`) and starts at 10:30, where the shadow lies as in the approved picture; it runs evenly, .7 hours a minute like the shrine's. When an hour is jumped with N the shade follows in about a second (`world.probes.haste`: so many times the usual share of the points looks around in each picture; `court.js` sets it while the clock is on its way and shortly after).
+
+**A warning from outside the picture** (`court-iron.js`, `reach`). The camera stands 14.5 m off and stays with the hero; the picture ends 6.2 m from him toward the camera and 10.9 m to the sides. A wheel begins to glow 2.5 to 7.6 m from him, so about one warning in a hundred begins below the lower edge (30 computed fights, 309 warnings: 0.6 % quite outside, 1.3 % less than half to be seen; a crossing rush less than half to be seen in 14 of 269). Then smoke rolls in over the edge after a quarter of a second, and after less than half a second there is a pool of its light and a fan of sparks where it will come in. `iron.lamp(wheel)` tells `js/fight-pack.js` where its lamp has to stand for that.
 
 **What a place may bring** (`world.own`, new with the court, each one optional): `map` its own shadow map for sun or moon, `eye()` the matrix that belongs to it, `tier(t)` when the quality changes, `late(e)` after everything that moves has its place, `hour(h)` the look at an hour instead of `hours.js`, `heat` its own hot air, `air` what `medium` and `air` need besides; `export const CLOCK` where its clock is kept.
 
@@ -223,6 +227,23 @@ Pictures: `tools/vista/gpu/shots/glassworks-*.jpg`.
 **Done:** three kilns, rain, drips, rings, wet floor, glass, shards, steam, trembling air, lightning, clock, sound calls, baking, the fight's place, things that can break and the splinters that fly.
 **Next:** the fight breaking glass and racks (`world.own.item`, fight-door.js); more racks that differ, sharper coals, big things close to the eye at the front edge (artist).
 
+## Memory
+
+The files stay small to load (webp, avif), but a card can only draw from points that lie open, and a picture of 4096 x 4096 then takes 85 MB. So the card packs every picture itself, the moment it arrives (`press.js`: BC7, all its smaller sizes too, about 8 ms for 2048 x 2048), and gives the open one back. Everything that is loaded with `assets.tex`, `set`, `glb` or `fit` goes through it, in every place and fight: nothing to do for a new one. A loader of your own: `.then(g=>assets.fit(g))`.
+
+| 1920 x 1080, High | on the card before | now |
+|---|---|---|
+| Court | 3.07 GB | 1.80 GB |
+| Shrine | 3.53 | 1.88 |
+| Choir | 2.73 | 1.92 |
+| Field | 2.96 | 1.79 |
+| Ossuary | 3.23 | 1.78 |
+| Glassworks | 3.29 | 1.70 |
+
+That is all the browser holds on the card (Windows' own counter for its process). The page itself holds 1.2 GB less in the computer's memory: of a picture from a model only 96 x 96 points stay behind, which is what `stone.js` reads. Loading takes up to half a second longer; painting the surfaces is a quarter faster.
+
+What it loses: `node tools/vista/gpu/press.mjs assets/court` compares every picture point by point (47 dB on the average; fine cloth and soil in the normal maps least, 27 to 31). From the game camera nothing of it is to be seen. `?press=0` loads without it, to compare. `needsUpdate` on a packed texture still brings a new tiling or filter, but never another picture: whoever wants to draw into one makes his own texture. A card that does not know BC7 (some phones) keeps the open pictures.
+
 ## Baking
 
 
@@ -230,7 +251,7 @@ Pictures: `tools/vista/gpu/shots/glassworks-*.jpg`.
 
 ## Tools (`tools/vista/gpu/`, Node; no window, no sound)
 
-`shot.mjs` pictures, `strip.mjs` Unreal, old and new side by side, `film.mjs` a film while walking, or of the night going by (`--time 17 --rate 38`), `hours.mjs` a sheet of places at hours (`hours.mjs out.jpg --hours 17,22.5,3 bridge landing`), `perf.mjs` speed, `stable.mjs` what flickers (`HOUR=20 TIME=.7`: while the clock runs), `keys.mjs` presses every key, `quiet.mjs` frame rate per second next to what other programs draw, `storm.mjs` storm motion old against new, `soak.mjs` memory over time, `wgsl.mjs` compiles all shaders in seconds, `passes.mjs` what each pass costs whatever else the card is doing, `crowd.mjs` what one, two and three enemies cost, `bake.mjs` see above. `view.mjs` photographs an enemy in the viewer, plays his moves and says what each pass costs; `bend.mjs` holds every body bent on the card against the same body bent by the script, in mm. For the fight: `fight.mjs` runs code in it and takes pictures, `beside.mjs` puts WebGL and WebGPU next to each other, `fight-perf.mjs` frame rate while a bot fights, `fight-passes.mjs` what a toll, a rush and a turn of the scythes cost pass by pass, `fight-script.mjs` where the script's time goes, `seen.mjs` whether the hero is to be seen while an enemy passes before him, `edges.mjs` whether he and the enemy beside him are to be seen along every walkable edge (`--step 1.5 --to .5`, then `--from .5`: half the place in 40 seconds each; `--whole`: with the glass standing), `versus.mjs` one shader (or number) against another in the very same moment of a fight: cost, and how far the pictures lie apart. The moments are in `moments.mjs`.
+`shot.mjs` pictures, `strip.mjs` Unreal, old and new side by side, `film.mjs` a film while walking, or of the night going by (`--time 17 --rate 38`), `hours.mjs` a sheet of places at hours (`hours.mjs out.jpg --hours 17,22.5,3 bridge landing`), `perf.mjs` speed, `stable.mjs` what flickers (`HOUR=20 TIME=.7`: while the clock runs), `keys.mjs` presses every key, `quiet.mjs` frame rate per second next to what other programs draw, `storm.mjs` storm motion old against new, `soak.mjs` memory over time, `wgsl.mjs` compiles all shaders in seconds, `press.mjs` what packing takes from a picture (Memory), `passes.mjs` what each pass costs whatever else the card is doing, `crowd.mjs` what one, two and three enemies cost, `bake.mjs` see above. `view.mjs` photographs an enemy in the viewer, plays his moves and says what each pass costs; `bend.mjs` holds every body bent on the card against the same body bent by the script, in mm. For the fight: `fight.mjs` runs code in it and takes pictures, `beside.mjs` puts WebGL and WebGPU next to each other, `fight-perf.mjs` frame rate while a bot fights, `fight-passes.mjs` what a toll, a rush and a turn of the scythes cost pass by pass, `fight-script.mjs` where the script's time goes, `seen.mjs` whether the hero is to be seen while an enemy passes before him, `edges.mjs` whether he and the enemy beside him are to be seen along every walkable edge (`--step 1.5 --to .5`, then `--from .5`: half the place in 40 seconds each; `--whole`: with the glass standing), `versus.mjs` one shader (or number) against another in the very same moment of a fight: cost, and how far the pictures lie apart. The moments are in `moments.mjs`.
 
 ## The enemies one by one
 

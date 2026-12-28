@@ -25,7 +25,7 @@ export const PACK={many:4,hp:165,dmg:28,
  down:1.25,             // how long he lies after a fall of his own making
  homes:[[-5.4,-3.4,.5],[-1.2,-6.4,2.2],[3.9,-5.2,3.9],[7.0,-1.4,5.2],[-3.4,.2,1.3],[1.2,-2.6,3.1]]};
 const W=PACK,HERO=.30,TOUCH=SMALL.size*.4+HERO;/* his middle that far before the hero's is a hit */
-export const look={pack:{lamp:{full:32,range:6.5,color:[1,.30,.05]}}};
+export const look={pack:{lamp:{full:32,range:6.5,color:[1,.21,.025]}}};
 // seconds until he has covered d metres in a rush, from v metres a second
 const eta=(d,v)=>{const a=SMALL.gain,m=SMALL.rush;d=Math.max(0,d);const t=(m-v)/a,s=(v+m)/2*t;return d<=s?(Math.sqrt(v*v+2*a*d)-v)/a:t+(d-s)/m};
 
@@ -187,7 +187,7 @@ export class Mind extends Foe{
  clear(){this.hot=null}
  show(){}
  // two lamps go with the two whose iron is hottest
- lamps(){const D=cl(this.world.clock?.dark||0);for(const q of this.all)q.b.shine=4.5-2.3*D;const L=[...this.all].filter(q=>Math.max(q.b.heat,q.b.ember*.8)>.12&&q.b.gone<=0).sort((a,b)=>Math.max(b.b.heat,b.b.ember)-Math.max(a.b.heat,a.b.ember));this.lb.forEach((l,i)=>{const q=L[i],o=glows[i];if(q){const p=q.b.root.position;o.position.set(p.x,p.y+(q.b.fell?.35:.75),p.z);l.up=Math.max(q.b.heat,q.b.ember*.7)*(1-.62*D)/* the sun swallows most of it, the night nothing */}else{o.position.y=-90;l.up=0}o.updateMatrixWorld()});return this.lb}
+ lamps(){const D=cl(this.world.clock?.dark||0);for(const q of this.all)q.b.shine=4.5-2.3*D;const L=[...this.all].filter(q=>Math.max(q.b.heat,q.b.ember*.8)>.12&&q.b.gone<=0).sort((a,b)=>Math.max(b.b.heat,b.b.ember)-Math.max(a.b.heat,a.b.ember));this.lb.forEach((l,i)=>{const q=L[i],o=glows[i];if(q){const p=q.b.root.position,e=this.world.own?.iron?.lamp(q.b)/* outside the picture its light stands at the edge of it (gpu/court-iron.js) */||{x:0,y:0,z:0,k:1};o.position.set(p.x+e.x,p.y+e.y+(q.b.fell?.35:.75),p.z+e.z);l.up=Math.max(q.b.heat,q.b.ember*.7)*(1-.62*D)*e.k/* the sun swallows most of it, the night nothing */}else{o.position.y=-90;l.up=0}o.updateMatrixWorld()});return this.lb}
 
  /* ---- one bar for all of them: a piece for each, so that one sees whom he has nearly down and how many are left ---- */
  bars(){const box=this.hud.foe;for(const e of box.querySelectorAll('i,u'))e.style.display='none';box.style.background='none';box.style.boxShadow='none';this.seg=this.all.map((q,i)=>{const n=this.all.length,s=document.createElement('s'),lag=document.createElement('em'),now=document.createElement('em');s.style.cssText=`position:absolute;top:0;bottom:0;left:calc(${i/n*100}% + ${i?5:0}px);right:calc(${(n-1-i)/n*100}% + ${i<n-1?5:0}px);background:linear-gradient(#0b0a09e6,#151210e6);box-shadow:0 0 0 1px #000,0 0 0 2px #4a4136,0 0 18px #000a;transition:opacity .6s`;for(const [e,c] of [[lag,'#c9b48a'],[now,'linear-gradient(#b07a34,#6d4416 60%,#3d2409)']]){e.style.cssText='position:absolute;inset:0;transform-origin:left;background:'+c;s.append(e)}box.append(s);return{s,lag,now,v:1,w:1,wait:0,n:-1,o:-1}})}
