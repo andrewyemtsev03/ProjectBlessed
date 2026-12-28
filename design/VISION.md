@@ -1,6 +1,9 @@
 # Project Blessed
 A grim, realistic, hand-crafted dark fantasy action RPG for players who want weighty combat, spectacle and freedom in a big open world. Owner judges by playing. Nothing is final until they play and approve. Quality first, fast iteration matters.
 
+## Owner scope limit
+Only finish frost breath, simple serpent death, reduced Stomp displacement and level footing, Thorn-iron charged attack, and a uniform 10% increase to the rendered hero model from its current size without changing gameplay or camera. Verify those changes then stop. All other work is paused until the owner explicitly resumes it.
+
 ## Latest playtest and decisions
 Owner rates serpent fight 7/10. Sprint and serpent are awesome, both heads and pale face approved. Preserve them. Stomp direction liked. Priorities for next playable sample:
 - Stomp must keep boots at surrounding ground level during and after, even across the rim. Keep violent earth and flying slabs without sinking the hero. Drop serpent heads near where struck, minimal horizontal travel even while circling, six seconds of safe free hits.
