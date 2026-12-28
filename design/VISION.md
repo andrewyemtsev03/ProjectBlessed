@@ -14,7 +14,9 @@ Dark fantasy action RPG.
 - Drama and spectacle win over safe and small.
 - Weapons and relics must be interesting dark fantasy objects, not plain historical ones.
 - Weapon handling must "feel impactful and strong": strong stance, big wind-ups, violent strikes, a moment of impact, weight in every transition.
-- CREATURES must look real and alive. The owner's verdict on the serpent (2026-12-28), after playing her: "very far from there": "he doesnt look real, he look cartoony", "doesnt fit this cool realistic looking world", "his textures are not there", "his heads are very bad animated, they dont look alive, look robotic or plastic", "the way he moves is buggy and not cinematic". This is the test for every creature: does it look like a living animal filmed in that place, in that light, with weight, breath, muscle under skin and small involuntary motion, even when it does nothing?
+- CREATURES must look real and alive. The owner's verdict on the first serpent, after playing her: "very far from there": "he doesnt look real, he look cartoony", "doesnt fit this cool realistic looking world", "his textures are not there", "his heads are very bad animated, they dont look alive, look robotic or plastic", "the way he moves is buggy and not cinematic". This is the test for every creature: does it look like a living animal filmed in that place, in that light, with weight, breath, muscle under skin and small involuntary motion, even when it does nothing?
+- What the owner DOES love in a creature (the serpent's new ice head: "this director is super right!!"): the skull of a real animal instead of a dragon's, heavy, dry, matte scales that vary in size, skin that folds, muted natural colour, lit only by the place. See `design/approved/serpent-ice-head-direction-*.jpg`.
+- When the owner criticises a creature, the place around it is not up for change. Ask before touching the look of a place they like.
 - The owner judges by playing, not by screenshots. Nothing is "done" until the owner has played it and said so.
 - The owner also likes short videos of new places (often from the phone); rough is fine. They must lie in the Director's media folder, about 25 MB each.
 - Lighting matters most to them. Flat, even, directionless light is a failure even if materials are good. Nothing may be brighter than the light that falls on it: no hidden fill that makes a thing stand out of its scene.
@@ -34,18 +36,21 @@ Every fight gets its own hand-made place, different from the others, not all sno
 |---|---|---|---|
 | Bellwraith | Frozen mountain shrine, storm night | `design/approved/vista-frozen-shrine-*.png` | `assets/shrine/`: approved by the owner |
 | Our Lady of the Fallen Window | Sunken Crypt Choir | `design/approved/choir-sunken-crypt.png` | `assets/choir/`: owner: NOT good yet, see below |
-| The two-headed serpent (the Scythecrow is fought there too for now) | Burning stubble field at night, tall dead wheat, creeping fire, red moon; open ground to run out into | `design/approved/place-crow-burning-field.png` | `assets/field/`: the owner LOVES this place |
-| Bottled Hand | Reliquary ossuary: bones, glass reliquaries each with a withered hand and a lamp; dry, dusty, amber; must not feel like the Lady's crypt | `design/approved/place-hand-reliquary-ossuary.png` | `assets/ossuary/`: playable, waits for verdict; floor, rocks and corners being improved |
-| Last Door | Abandoned glassworks: three glowing kilns, carboys, shard heaps, rain through the broken roof | `design/approved/place-door-glassworks.png` | `assets/glassworks/`: playable, glass breaks; waits for verdict |
+| The two-headed serpent (the Scythecrow is fought there too for now) | Burning stubble field at night, tall dead wheat, creeping fire, red moon; open ground to run out into | `design/approved/place-crow-burning-field.png` | `assets/field/`: the owner LOVES this place. Its look, light, clock and camera must NOT change: "dont change up how the place looks, it is good as of right now" |
+| Bottled Hand | Reliquary ossuary: bones, glass reliquaries each with a withered hand and a lamp; dry, dusty, amber; must not feel like the Lady's crypt | `design/approved/place-hand-reliquary-ossuary.png` | `assets/ossuary/`: playable, waits for verdict; floor readable now, but its light has become too even: a later pass brings back shafts and shadow |
+| Last Door | Abandoned glassworks: three glowing kilns, carboys, shard heaps, rain through the broken roof | `design/approved/place-door-glassworks.png` | `assets/glassworks/`: playable, glass breaks, timber opens around the hero; waits for verdict |
 | Broken Wheels (a pack) | Red canyon court in a sunny desert: the one bright place in the game, hard sun, black moving shadows, still grim. The owner chose the original picture and turned down combined versions. | `design/approved/place-wheel-red-canyon-court.png` | `assets/court/`: new art in, camera at 14.5 m, pack fight playable; waits for verdict; light and memory being improved |
 
 The Lady's fight (owner, 2026-12-29): "nowhere near done, it looks not good": the crypt's visuals are "not quite there", and the Lady herself, her animation and her look are "not there". To be reworked after the four new places and the serpent.
 
 ## DECIDED: the burning field's boss is the two-headed serpent (owner)
-- Approved picture: `design/approved/boss-serpent-two-heads.png` ("I love the snake so much!"): an enormous serpent with a head at EACH END and no tail; one end a pale ice head (frost-crusted scales, icicle fangs, freezing mist), the other a black burning head (ember eyes, fire dripping from the fangs); the body blends from frosted white through steaming grey to charred black with glowing cracks. Each head is larger than a horse. She has no name yet.
-- The CONCEPT, the place and the fight plan stand. What was built of her LOOK and MOTION was turned down on 2026-12-28 and is being redone: a real animal's skin (scales that lie close and vary in size, small on the face, skin and muscle between, dirt, wet, wear), lit only by the field; heads that are alive; movement like a real giant snake, filmed.
+- THE TARGET for the animal: `design/approved/boss-serpent-real-whole-body.png` ("this looks exactly what i want to achieve"). It replaces `boss-serpent-two-heads.png` for shape and surface. Only the animal is taken from it; the field stays as it is in the game.
+- An enormous serpent with a head at EACH END and no tail; one end pale with frost and freezing breath, the other charred black with ember eyes and thin glowing cracks; the body blends between them. She has no name yet.
+- APPROVED DIRECTION (owner, "super right!!"): the new ice head and neck, `design/approved/serpent-ice-head-direction-game.jpg` and `-close.jpg`. They were shown unfinished: more frost along the top of head and neck, a deeper wet eye, a real lip and mouth and finer scales are still owed. The fire head and the whole body follow the same animal.
+- No dragon crest, no armour plates, no fill light on her. Lit only by the field.
+- Movement is being redone: heads that are alive and not in step with each other, movement like a real giant snake, filmed. The owner sees a first film before all moves are rebuilt.
 - NOT an arena fight, no wall. She may circle the ring and put her moving body in his way, so that getting out is sometimes hard; it must always be possible, and nothing artificial stops him. She chases into the wheat and gives up when he is far (about 46 m), goes home, sleeps, heals.
-- Fight as built (`js/fight-serpent.js`): two health bars, a head lies open after a bite, longer when parried; freezing fog and fire breath, steam where they meet; faster second half with both heads; loop, sweep, slam; the heads turn on each other in death, the body freezes from one end and burns from the other.
+- Fight (`js/fight-serpent.js`): two health bars, and BOTH heads must be beaten; a beaten head takes no more damage for the other. A head lies open after a bite, longer when parried; freezing fog and fire breath, steam where they meet; a clearly noticeable second half, faster, with both heads; loop, sweep, slam. The ground hurts only where fire is visible. The heads turn on each other in death, the body freezes from one end and burns from the other.
 
 ## DECIDED: the Broken Wheel is a pack (owner, 2026-12-29)
 Several, "much smaller than they currently are", each "relatively weak", about four "coming at you" at once. Built (`js/fight-pack.js`); waits for the owner's verdict.
@@ -58,7 +63,7 @@ Several, "much smaller than they currently are", each "relatively weak", about f
 
 ## DECIDED: the hero's fighting system (owner, 2026-12-28, extended since)
 - A weapon in the left hand and one in the right. Left click uses the left, right click the right. Every click is that hand's next strike; alternating hands is quicker than repeating one. No memorised combo strings.
-- LEFT + RIGHT TOGETHER is a combined move that DEPENDS ON THE PAIR held: torch + sword a burning two-step; torch + dagger a thrown gout of fire; dagger + sword a cross-parry and riposte; two of a kind a double cut; Thorn-iron blade a planted guard and shove. Built, with real animations; effects being made real.
+- LEFT + RIGHT TOGETHER is a combined move that DEPENDS ON THE PAIR held: torch + sword a burning two-step; torch + dagger a thrown gout of fire; dagger + sword a cross-parry and riposte; two of a kind a double cut; Thorn-iron blade a planted guard and shove. Built, with real animations and real effects; waits for the owner's verdict.
 - The torch is a left-hand weapon like any other. Laying it down means fighting darker.
 - A two-handed weapon takes both hands; the two clicks are two different sets of moves.
 - RELICS: the hero carries ONE at a time (G takes up, F uses). Each gives one special skill with a COOLDOWN. Choosing it is a big decision. Two stand-ins work in all fights (ember step, stagger ring); the owner is choosing the real ones from concept art.
@@ -75,6 +80,7 @@ Several, "much smaller than they currently are", each "relatively weak", about f
 
 ## The look
 - Camera: from above, centred on the hero, in perspective and close enough that materials read. Each place has its own fixed pitch and distance (the field's is low to show the horizon and moon).
+- What hides the hero opens softly around him: `surface({see:'place'})`, see the renderer's README.
 - The bar is a modern game, not "good for a browser": physically based materials, dramatic convincing light, weather and particles that sit in the light, film-like grading, motion everywhere. No flat colours, no visible low-poly silhouettes, no repeating-tile look, no flicker. Everything must read from the game camera, not only close up.
 
 ## Shared measures and assets
@@ -87,5 +93,5 @@ Several, "much smaller than they currently are", each "relatively weak", about f
 - `node tools/check/check.mjs` must pass before anything is merged.
 - AI usage can run out: work in small finished steps, each committed in your copy.
 - For the Director: set reasoning effort on purpose for new jobs. Do not chain jobs with `after` on busy agents. For anything the owner will judge by eye, look at MOTION and at full-size game-camera pictures, not at shrunken sheets, and have a small piece approved by the owner before the whole is built.
-- Drive C: is tight, drive A: has room: heavy scratch files, caches, browser profiles and films go to `A:\ProjectBlessed\tmp\<name>`. Do not delete artists' folders there. The PC has 32 GB of memory and has run out before: one test browser per agent, closed when done. Films never go into a change; stills only.
+- Drive C: is tight, drive A: has room: heavy scratch files, caches, browser profiles and films go to `A:\ProjectBlessed\tmp\<name>`. Do not delete artists' folders there. The PC has 32 GB of memory and has run out before: one test browser per agent, closed when done. Films never go into a change; stills only. Pictures meant for the owner must lie in your copy of the project (the app cannot show files from tmp); films in the Director's media folder.
 - Prove what you claim with full-size pictures from the game camera and, for anything that moves, film of the running game, and say honestly what still looks weak.
