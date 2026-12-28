@@ -1,7 +1,7 @@
 // The wheat of the burning field: 44,000 clumps from one buffer. Which are in view and in what shape the card works out by itself (wgsl/wheat-cull.wgsl), then it draws them in at most 44 calls into the G-buffer, right after everything else that is solid (wgsl/wheat.wgsl).
 // It is no mesh of three's: as instances the ray buffer and the lists of the shadow maps would hold every stalk (298 MB, see tools/vista/field/README.md).
 import * as THREE from 'three';import {frame} from './frame.js';
-export const FILES=['wheat-cull','wheat'];
+export const FILES=['wheat-cull','wheat','stomp-wheat'];
 /* six lists for each kind: the full shape, the light one, and the far one in four rings. All that is near is drawn first, so that what stands behind it costs next to nothing */const LEVEL=['','_low','_far','_far','_far','_far'],SIX=LEVEL.length,U=globalThis.GPUBufferUsage,half=THREE.DataUtils.toHalfFloat;
 export class Wheat{
  constructor(w,P){const g=this.g=w.g;this.w=w;const J=P.info,/* the list as it was made, and what js/field-edge.js adds: by kind */L=P.rows,N=this.N=L.reduce((s,l)=>s+l.length,0),by={};P.scene.traverse(m=>{if(m.isMesh)by[m.name]=m});
@@ -17,6 +17,6 @@ export class Wheat{
  see(p){const b=this.b;b.copyWithin(20,16,20);if(p)b.set([p.x,p.y,p.z,.95],16);else b[19]=0}
  bodies(L){const b=this.b;b.copyWithin(8,0,8);for(let i=0;i<2;i++)b.set(L[i]||[0,0,1,0],i*4);if(!this.once){this.once=true;b.copyWithin(8,0,8)}}
  grow(e,pipe){const g=this.g,Q=g.d.queue,t=this.w.tier,/* lean, 0 to 1: a low eye looks into more of it at once than the game's own does (the waking of the serpent), and nobody looks at the wheat then */near=(this.near??(t.name==='High'?10:t.name==='Medium'?8:5))*(1-.35*(this.lean||0));this.c.set([this.N,near,t.name==='High'?31:t.name==='Medium'?25:19,1.6,t.name==='Low'?.72:1]);Q.writeBuffer(this.C,0,this.c);Q.writeBuffer(this.W,0,this.b);Q.writeBuffer(this.A,0,this.a0);
-  this.k.run(e,{I:this.I,M:this.M,A:this.A,O:this.O,C:this.C},this.N/64);const p=g.pass(e,'wheat',[pipe.g0,pipe.g1,pipe.g2,pipe.g3,pipe.g4],{depth:g.view(pipe.gD),load:true,clear:true,color:[0,0,0,1]});this.d.use(p,{I:this.I,C:this.C,W:this.W,...this.w.own.lanes.now,...this.tex});p.setVertexBuffer(0,this.vb);p.setIndexBuffer(this.ib,'uint32');for(const q of this.shapes){p.setVertexBuffer(1,this.O,q.at*4,q.n*4);p.drawIndexedIndirect(this.A,q.s*20)}p.end()}
+  this.k.run(e,{I:this.I,M:this.M,A:this.A,O:this.O,C:this.C},this.N/64);const p=g.pass(e,'wheat',[pipe.g0,pipe.g1,pipe.g2,pipe.g3,pipe.g4],{depth:g.view(pipe.gD),load:true,clear:true,color:[0,0,0,1]});this.d.use(p,{I:this.I,C:this.C,W:this.W,...this.w.own.lanes.now,...this.tex,.../* the ground may be broken up under it: relic-stomp.js */(this.w.pit?.under??(this.flat??={Pit:g.buf('wheat, whole ground',64,U.UNIFORM),tPitI:g.of(null),tPitM:g.of(null)}))});p.setVertexBuffer(0,this.vb);p.setIndexBuffer(this.ib,'uint32');for(const q of this.shapes){p.setVertexBuffer(1,this.O,q.at*4,q.n*4);p.drawIndexedIndirect(this.A,q.s*20)}p.end()}
 }
 void frame;
