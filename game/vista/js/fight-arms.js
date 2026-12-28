@@ -77,7 +77,7 @@ class Bearing{
  async put(id,[x,z,yaw=0]){const F=this.F,o=await relicBody(F.hero.o.as,this.R.kit[id].body);o.rotation.y=yaw;const t=this.R.put(id,{x,y:F.arena.y(x,z)??0,z});this.bodies.set(t.uid,o);this.rest(t,o);enterItem(F.world,o);this.cards.pic(id);return t}
  rest(t,o){o.visible=!!t.at;if(t.at){o.position.set(t.at.x,t.at.y,t.at.z);o.updateMatrixWorld(true)}}
  lies(){for(const t of this.R.things){const o=this.bodies.get(t.uid);if(o)this.rest(t,o)}}
- keys(){addEventListener('keydown',e=>{const c=e.code;if(c!=='KeyF'&&c!=='KeyG'||e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;e.stopImmediatePropagation();if(e.repeat||!this.F.input.live||this.F.paused||this.F.fallen)return;if(c==='KeyF')this.S.use();else if(!this.can||!this.S.take())this.flash('no')},true)}
+ keys(){addEventListener('keydown',e=>{const c=e.code;if(c!=='KeyF'&&c!=='KeyG'||e.shiftKey&&!this.F.sprints/* he sprints: then it is his relic, not the page's own key */||e.ctrlKey||e.metaKey||e.altKey)return;e.stopImmediatePropagation();if(e.repeat||!this.F.input.live||this.F.paused||this.F.fallen)return;if(c==='KeyF')this.S.use();else if(!this.can||!this.S.take())this.flash('no')},true)}
  // in the grip of an enemy, or falling, he picks nothing up
  get can(){return!['held','plunge'].includes(this.F.state)}
  write(){const q=this.R.relic;this.box.classList.toggle('none',!q);this.name.textContent=q?q.name:'No relic'}
