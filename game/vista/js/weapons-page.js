@@ -47,7 +47,7 @@ async function boot(){while(!window.FIGHT?.ready){if($('#load.bad'))return;await
 
  /* ---- the figures ---- */
  const cloth={...linen,scale:.42,normalScale:1.9,rough:.95,glaze:0,porous:.35,film:.2,vary:1.1,cloth:.4,detail:{map:linen.normal,scale:5,strength:.6}},mats={sack:surface({...cloth,tint:[.165,.118,.078],snow:.5}),hood:surface({...cloth,tint:[.115,.082,.060],snow:.55}),wood:surface({...rock,scale:.5,tint:[.20,.145,.11],saturation:.5,normalScale:1.1,rough:.95,snow:.6,glaze:.3,porous:.5,vary:.6}),rope:surface({...cloth,scale:.1,tint:[.12,.085,.055],snow:.35}),straw:surface({tint:[.30,.20,.085],rough:.85,snow:.1,glaze:0,porous:.2,film:0,vary:.7,doubleSided:true,foliage:.3}),iron:surface({...iron,scale:.2,tint:[.12,.10,.09],metal:.7,rough:.7,snow:.2,glaze:0})};
- for(const [i,[x,z]] of SPOT.figures.entries()){const f=new Figure('figure'+(i+1),x,z,y(x,z),Math.atan2(SPOT.hero[0]-x,SPOT.hero[1]-z)+(i?.25:-.2),mats);arms.marks.push(f);W.join(f);arena.sol.push([x,z,f.r])}
+ for(const [i,[x,z]] of SPOT.figures.entries()){const f=new Figure('figure'+(i+1),x,z,y(x,z),Math.atan2(SPOT.hero[0]-x,SPOT.hero[1]-z)+(i?.25:-.2),mats);f.made='wood';arms.marks.push(f);W.join(f);arena.sol.push([x,z,f.r])}
  /* ---- the things ---- */
  for(const [id,l] of Object.entries(SPOT.lie))for(const [x,z,yaw] of Array.isArray(l[0])?l:[l])await arms.put(id,{x,z,yaw});
 

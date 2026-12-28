@@ -84,7 +84,7 @@ export async function build({assets:Q}){
   for(const p of parts(q.file,q.prop)||[]){if(!pieces.has(p.name))pieces.set(p.name,{q:p,l:[],flat:/scatter/.test(q.prop)});pieces.get(p.name).l.push({M,jar:i})}}
  for(const [name,{q,l,flat}] of pieces){const m=new THREE.InstancedMesh(q.g,q.m,l.length);l.forEach((x,i)=>m.setMatrixAt(i,x.M));m.name=name;m.userData={piece:name,jars:l.map(x=>x.jar)};if(flat)m.userData.noShadow=true;m.frustumCulled=false;root.add(m)}
  // what is left of each kind when it breaks: the foot of it still standing, and the splinters round it
- for(const n of ['carboy_a','carboy_b','carboy_c','carboy_c@sea','carboy_d','bottle_a','bottle_b']){const k=n.replace('@sea','');pour(n+'_broken_glass',[...parts(VESSELS,k+'_broken'),...parts(VESSELS,k+'_broken_shards')],k===n?null:SEA)}
+ const ruins={};for(const n of ['carboy_a','carboy_b','carboy_c','carboy_c@sea','carboy_d','bottle_a','bottle_b']){ruins[n]=[]/* it has one, all of glass: ossuary-glass.js asks here before it draws it */;const k=n.replace('@sea','');pour(n+'_broken_glass',[...parts(VESSELS,k+'_broken'),...parts(VESSELS,k+'_broken_shards')],k===n?null:SEA)}
 
  // THE WAY IS BARRED. A box that is turned becomes a row of circles (as in place-field.js)
  const solids=[],bar=([x,z,hx,hz,turn=0])=>{if(!turn){solids.push([x-hx,z-hz,x+hx,z+hz]);return}const r=Math.min(hx,hz),L=Math.max(hx,hz),n=Math.max(1,Math.ceil((L-r)/(r*.8))),c=Math.cos(turn),s=Math.sin(turn);for(let i=-n;i<=n;i++){const u=i/n*(L-r),[a,b]=hx>hz?[u,0]:[0,u];solids.push([x+a*c+b*s,z-a*s+b*c,Math.max(r,.2)])}};
@@ -101,7 +101,7 @@ export async function build({assets:Q}){
  const under=(x,z)=>near(shards,x,z)?'shards':near(sand,x,z)?'sand':pools.some(p=>inside(p.outline,x,z))?'puddle':'brick';
  const entry=A.hero_entry,pic=A.camera.picture,game=(x,z,o)=>({game:[x,z],...o}),stand=[entry.into_fight[0],entry.into_fight[2],Math.PI];
  return{id:'glassworks',root,bounds:{min:[-17,-.8,-17.6],max:[17,9.4,17.4]},room:{min:[-13.8,-.25,-15.8],max:[13.8,6.6,13.6]},walk:[walk],under,step:.42,solids,anchors:A,home:[A.fight.home[0],A.fight.home[2],A.fight.home_rotationY],spots:{first:stand,again:[1.8,7.2,Math.PI+.15]},
-  kilns:A.kilns,jars,panes,corners,ruins:{},webs:[],drips,hiss:A.rain.hiss,puddles:pools,
+  kilns:A.kilns,jars,panes,corners,ruins,webs:[],drips,hiss:A.rain.hiss,puddles:pools,
   // the rain comes slanting in from the left, and in gusts
   wind:{dir:[.80,.60],base:.9,gust:3.2,roll:4.6,start:3},lights,flames:[],fires:[],heat:[],spill:[],slides:[],clouds:{size:60,dark:0},
   belt:{color:[1,.40,.15],power:1.2,radius:.03,range:4},torch:{color:[1,.40,.12],flame:2.4,power:22,radius:.055,range:12,body:[.296,.518,24,2,.62],sparks:90},hero:{hero_cloth:{cloth:.3,foliage:0,saturation:1.1,tint:[.74,.71,.73],emissive:[5.5,3.5,1.7]},hero_halo:{rough:.58,tint:[2.0,1.75,1.5]}},

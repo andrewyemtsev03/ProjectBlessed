@@ -43,7 +43,7 @@ export class Skills{
  strike(e,at,face,g,n){this.A.land(this.H.blast(e,at,face,g,n))}
  toward(){const F=this.F,p=F.pos;return F.input.seen||F.auto?Math.atan2(F.aim.x-p.x,F.aim.z-p.z):F.face}
  // where he can be: on stone, and not inside of anything but those he can strike
- ground(){const A=this.F.arena,M=this.A.marks;return(x,z)=>{const y=A.y(x,z);if(y===null)return null;for(const s of A.sol)if(Math.hypot(x-s[0],z-s[1])<s[2]+.30&&!M.some(m=>Math.hypot(m.x-s[0],m.z-s[1])<.05))return null;for(const s of A.box)if(x>s[0]-.3&&x<s[2]+.3&&z>s[1]-.3&&z<s[3]+.3)return null;return y}}
+ ground(){const A=this.F.arena,M=this.A.marks;return(x,z)=>{const y=A.y(x,z);if(y===null)return null;for(const s of A.sol)if(!s.glass/* he goes through it: fight-glass.js */&&Math.hypot(x-s[0],z-s[1])<s[2]+.30&&!M.some(m=>Math.hypot(m.x-s[0],m.z-s[1])<.05))return null;for(const s of A.box)if(x>s[0]-.3&&x<s[2]+.3&&z>s[1]-.3&&z<s[3]+.3)return null;return y}}
 
  /* ---- the relic ---- */
  carry(id){const t=this.relic.put(id,null),was=this.relic.held;this.relic.held=t;this.F.hero.relic=id;if(was)this.relic.things.splice(this.relic.things.indexOf(was),1);return t}
