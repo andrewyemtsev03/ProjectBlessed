@@ -18,7 +18,7 @@ export class Open{
  // after the temporal pass: what is drawn from now on asks clear distances
  settle(e,pipe){if(!this.join)return;const g=this.w.g,s=g.pass(e,'distance, a wall open',[],{depth:g.view(pipe.gD),load:true});this.tidy.use(s,{tC:this.far});s.draw(6,2);s.end()}
  // an enemy within a few steps: the middle of him, how high, half his width as the camera sees him
- other(p){const b=this.two&&this.w.fx?.f?.him?.bulk?.();if(!b?.alive||!b.parts.length)return null;const P=b.parts,E=frame.uV.value.elements,x=P.reduce((s,q)=>s+q.x,0)/P.length,z=P.reduce((s,q)=>s+q.z,0)/P.length,d=Math.hypot(x-p.x,z-p.z);if(d>7)return null;const y=Math.min(...P.map(q=>q.y)),h=Math.max(...P.map(q=>q.y+q.h))-y,r=Math.max(...P.map(q=>Math.abs((q.x-x)*E[0]+(q.z-z)*E[8])+q.r));return{x,y,z,h,r,near:cl((7-d)/1.5)}}
+ other(p){const b=this.two&&this.w.fx?.f?.him?.bulk?.();if(!b?.alive||!b.parts.length)return null;const P=b.parts,E=frame.uV.value.elements,x=P.reduce((s,q)=>s+q.x,0)/P.length,z=P.reduce((s,q)=>s+q.z,0)/P.length,d=Math.hypot(x-p.x,z-p.z);if(d>7)return null;const y=Math.min(...P.map(q=>q.y)),h=Math.max(...P.map(q=>q.y+q.h))-y,r=Math.max(...P.map(q=>Math.abs((q.x-x)*E[0]+(q.z-z)*E[8])+q.r));return{x,y,z,h,r,d,near:cl((7-d)/1.5)}}
  // once in every picture, before it is drawn
  before(e){const s=this.w.subject,q=this.back.find(q=>!q.busy);if(!s||!q)return;const p=s.p,a=this.a,E=frame.uV.value.elements;ON.forEach((y,i)=>a.set([p.x,p.y+y,p.z,1],i*4));if(this.broad>this.narrow)RING.forEach(([x,z],i)=>a.set([p.x+x,p.y+.5,p.z+z,1],12+i*4));else SIDE.forEach(([u,y],i)=>a.set([p.x+E[0]*u,p.y+y,p.z+E[8]*u,1],12+i*4));/* where he will be in a moment */a.set([p.x+this.go[0]*.25,p.y+.95,p.z+this.go[1]*.25,1],44);
   const f=this.other(p);[[0,.22],[0,.7],[-.6,.45],[.6,.45]].forEach(([u,v],i)=>f?a.set([f.x+E[0]*u*f.r,f.y+f.h*v,f.z+E[8]*u*f.r,1],48+i*4):a.fill(0,48+i*4,52+i*4));
@@ -32,7 +32,7 @@ export class Open{
   /* where he is on the screen. In a fight js/fight-show.js has already said so */const E=F.uP.value.elements,R=F.uV.value.elements,at=(x,y,z,q)=>{V.set(x,y,z).applyMatrix4(F.uVPn.value);q.x=V.x*.5+.5;q.y=.5-V.y*.5},deep=(x,y,z)=>-V.set(x,y,z).applyMatrix4(F.uV.value).z,tall=d=>E[5]*.5/Math.max(d,.5);/* picture heights in a metre at that distance */
   if(!w.fx){at(p.x,p.y+.1,p.z,A);at(p.x,p.y+1.72,p.z,B);A.w=deep(p.x,p.y+.55,p.z);A.z=E[5]/E[0];B.z=this.narrow*tall(A.w)}
   D.z=this.k;N.set(p.x*R[0]+p.y*R[4]+p.z*R[8],-(p.x*R[1]+p.y*R[5]+p.z*R[9]),1/tall(A.w),(this.narrow+(this.broad-this.narrow)*this.wide)*tall(A.w));
-  /* an enemy beside him, some of whom is hidden */const f=this.two?this.other(p):null;if(this.him>0)this.hheld=HOLD;else this.hheld=Math.max(0,this.hheld-dt);this.hk=ease(this.hk,f&&this.hheld>0?f.near:0);
-  if(f&&this.hk>0){at(f.x,f.y+f.h*.16,f.z,C);at(f.x,f.y+f.h*.78,f.z,D);C.w=deep(f.x,f.y+.55,f.z);C.z=Math.min(1.5,f.r*.55+.55)*tall(C.w)}D.w=this.hk;
+  /* an enemy beside him, some of whom is hidden */const f=this.two?this.other(p):null;if(this.him>0)this.hheld=HOLD;else this.hheld=Math.max(0,this.hheld-dt);/* right beside him the two are one: else the end of a beam would hang between them by itself */this.hk=ease(this.hk,f&&(this.hheld>0||to&&f.d<4)?f.near:0);
+  if(f&&this.hk>0){at(f.x,f.y+f.h*.16,f.z,C);at(f.x,f.y+f.h*.78,f.z,D);C.w=deep(f.x,f.y+.55,f.z);C.z=Math.min(1.5,f.r*.55+.55)*tall(C.w)}D.w=this.hk;F.uSeeG.value=f?this.k*this.hk*cl((4.6-f.d)/1.2):0;
   /* while nothing opens, walls hide what lies behind them from the painter as before (Lod.behind) */const on=!!this.join||S.x>0;if(on!==this.cut&&w.lod){this.cut=on;for(const q of w.lod.far){const o=q.f.material.userData.o;if(o.see){q.whole??=!(o.drift||o.cut||o.ice||o.sway||q.f.material.side!==THREE.FrontSide);if(q.whole)q.soft=on}}}}
 }
