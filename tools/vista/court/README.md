@@ -13,7 +13,9 @@ The fight place of the Broken Wheels, after `design/approved/place-wheel-red-can
 | 5 | `20_pack.mjs` | thins and packs |
 | props | `props/clean.mjs` (settings in `props/pieces.json`) | sculpted models to game pieces with a low version |
 | props | `props/textures.mjs`, `props/sewn.mjs cloth\|clay\|bits` (`NM=$W/node OUT=$W/kit`) | cloth, shards, sacks, carpets, grass, rope, boards, in code. Uses `tools/vista/field/props/kit.mjs` |
+| props | `props/holder.mjs` | gives every piece in a file of several its holder, so that its real size survives the placing in the game. `sewn.mjs` calls it |
 | **placing** | `props/place.mjs` | the placement tool: every piece by hand in the list at its top; sets it on the sand (`heights.py`), writes `dressing.json` and `props.json`, fails if the fight, the entry or a way in is not open |
+| sound | `34_soundmap.py [write]` | reads from the built floor where the feet meet sand, slab or both, one letter for every square metre, and writes the list `COURT` in `game/vista/js/sound.js`. Run it after every change of flags or sand |
 
 **Checks:** `32_check.mjs` (how much of the hero the game camera sees from 276 places, and holes to the sky), `33_validate.mjs` (glTF validator and the budgets), `props/place.mjs`.
 **Looking, all hidden:** `31_shots.mjs <out> all 1600x900 dress=1` (one plain hard sun from the agreed direction), `props/stills.sh <out>`, `41_game.mjs` (the real WebGPU renderer; `40_place_test.js` is only a stand-in place). Stills in `shots/`.
@@ -32,6 +34,9 @@ Done
 - Second look at the paving: stones lie free with sand in the joints, less pink; loose stones are broken pieces, not cubes.
 - High canyon: harder ledges, deeper beds, broken steps over the rim; hole above the gate closed. Heavy pieces thinned.
 - Stills: `shots/quality_beside_approved.jpg`, `quality_game_camera.jpg` (before and now), `quality_near.jpg`. The other stills in `shots/` show the court before this pass.
+- In the game: baked for the renderer, sound map read from the new ground, blocks of the gate pier (`gate_pier`), the blind bays (`back_blind`, `right_blind`) and `right_pier_5` fitted to what is seen.
+- The fighting ground is calmer than the rest: few and narrow cracks, joints filled higher, stones nearly level, tones close to `CALM` (`10_build.py`). The small Wheels are of the same tone in the sun, and dark cracks as wide as their spokes hid them. Outside the 26 x 22 m the floor is as broken as before.
+- Sacks, broken jars, dry grass and rope stood 1.5 to 3 times too big and the cloth over the ledges hung too high: `props/holder.mjs`.
 
 Next (not begun, nothing is half built)
 - Canyon over the rim is still plain when one looks straight up.

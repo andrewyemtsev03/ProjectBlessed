@@ -7,6 +7,7 @@ DUST=(.92,.84,.76);OLD=(.80,.72,.64)
 def floor_top(S,x,z):return S[0](x,z)+S[1](x,z)
 # ==================================================================================== floor
 TONES=[np.array(v) for v in ([1.0,.92,.82],[1.0,.84,.73],[.90,.68,.57],[1.12,1.05,.95],[.76,.68,.62])]     # tan, pink, rust red, pale, dark: no two neighbours of one tone
+CALM=np.array([1.0,.88,.77])     # the middle of them: the fighting ground keeps close to it, so that what moves on it is seen first
 def flags(p):
     import sandfield as SF;S=SF.load();rng=np.random.default_rng(11);A=math.radians(-7);rot=np.array([[math.cos(A),-math.sin(A)],[math.sin(A),math.cos(A)]])
     G=GATE;area=unary_union([box(LX+.1,-14.6,RX+.2,NZ-.1),box(-5.4,-17.7,RX+DEPTH+.1,-13),box(RX-.1,-17.7,RX+DEPTH+.1,RIGHT_Z[1]),box(G['x']-2.6,-21.5,G['x']+2.6,-14)]);fight=box(-FX,-FZ,FX,FZ)
@@ -33,14 +34,14 @@ def flags(p):
                     if q.contains(Point(a)):q_,F_,t_=chip(rng,(w*1.6,w*.6,w*1.15));loose(p,obj,rng,q_,F_,t_,(a[0],-.055+w*.12,a[1]),euler(rng.normal(0,.2),rng.uniform(0,TAU),rng.normal(0,.2)),np.array([.92,.82,.72])*(1+rng.normal(0,.1)),0,'flag')
                 continue
             parts=[q]
-            for _ in range(rng.choice([0,1,2,3,4],p=[.44,.26,.16,.09,.05])):      # cracked, some of them right through into pieces
+            for _ in range(rng.choice([0,1,2,3,4],p=[.80,.14,.05,.01,0] if inside else [.44,.26,.16,.09,.05])):      # cracked, some of them right through into pieces. Few where the fight is: dark cracks are as wide as the spokes of a small Wheel, and hid it in the sun
                 g=max(parts,key=lambda t:t.area)
                 if g.area<.18:break
-                a=rng.uniform(0,math.pi);d=np.array([math.cos(a),math.sin(a)])*1.6;o=np.array([g.centroid.x,g.centroid.y])+rng.normal(0,.14,2);l=LineString(jag(o-d,o+d,rng,.07)).buffer(rng.uniform(.004,.016));parts=[t for t in parts if t is not g]+polys(g.difference(l),.012)
-            deep=rng.random();sink=-abs(rng.normal(0,.010))-(rng.uniform(.018,.036) if deep<.17 else 0);t=TONES[rng.choice(5,p=[.40,.20,.06,.22,.12])]*(1+rng.normal(0,.07))*(1+rng.normal(0,.02,3))
+                a=rng.uniform(0,math.pi);d=np.array([math.cos(a),math.sin(a)])*1.6;o=np.array([g.centroid.x,g.centroid.y])+rng.normal(0,.14,2);l=LineString(jag(o-d,o+d,rng,.07)).buffer(rng.uniform(.003,.007) if inside else rng.uniform(.004,.016));parts=[t for t in parts if t is not g]+polys(g.difference(l),.012)
+            deep=rng.random();sink=(-abs(rng.normal(0,.004))-(rng.uniform(.008,.016) if deep<.12 else 0)) if inside else -abs(rng.normal(0,.010))-(rng.uniform(.018,.036) if deep<.17 else 0);t=TONES[rng.choice(5,p=[.40,.20,.06,.22,.12])];t=(CALM+(t-CALM)*.45 if inside else t)*(1+rng.normal(0,.035 if inside else .07))*(1+rng.normal(0,.02,3))
             for k_,g in enumerate(parts):
-                s=rng.uniform(.004,.014);c0=np.array([cx,cz]);c1=np.array([g.centroid.x,g.centroid.y]);tl=rng.normal(0,(.016 if inside else .026)*(1.3 if len(parts)>1 else 1),2);tl=np.clip(tl,-.03,.03);r_=max(.1,math.sqrt(g.area))
-                cap(p,obj,'flag',g,floor_(),rng,h=.075,gap=rng.uniform(.026,.050) if k_==0 else .024,lift=max(-.05,sink-rng.random()*.008-(rng.random()*.016 if len(parts)>1 else 0)),edge=.013,rough=.0065,rf=2.6,depth=.075,maxh=0.,tilt=.002,chips=7,corner=.62,tone=t*(1+rng.normal(0,.03)),kind=0,wear=lambda A,P,c0=c0,s=s,c1=c1,tl=tl:-s*np.exp(-((A-c0)**2).sum(1)/.16)-np.abs((A-c1)@tl)*.5+(A-c1)@tl*.5);n+=1
+                s=rng.uniform(.004,.014);c0=np.array([cx,cz]);c1=np.array([g.centroid.x,g.centroid.y]);tl=rng.normal(0,(.006 if inside else .026)*(1.3 if len(parts)>1 else 1),2);tl=np.clip(tl,-.03,.03);r_=max(.1,math.sqrt(g.area))
+                cap(p,obj,'flag',g,floor_(),rng,h=.075,gap=(rng.uniform(.018,.032) if inside else rng.uniform(.026,.050)) if k_==0 else .016 if inside else .024,lift=max(-.05,sink-rng.random()*(.003 if inside else .008)-(rng.random()*(.006 if inside else .016) if len(parts)>1 else 0)),edge=.013,rough=.0065,rf=2.6,depth=.075,maxh=0.,tilt=.002,chips=7,corner=.62,tone=t*(1+rng.normal(0,.03)),kind=0,wear=lambda A,P,c0=c0,s=s,c1=c1,tl=tl:-s*np.exp(-((A-c0)**2).sum(1)/.16)-np.abs((A-c1)@tl)*.5+(A-c1)@tl*.5);n+=1
     print('flags',n)
 def sheet(p,obj,mat,x,z,y,uv,tone,kind,drop=None):      # a grid of heights
     I=np.arange(x.size).reshape(x.shape);a,b,c,d=I[:-1,:-1].ravel(),I[:-1,1:].ravel(),I[1:,1:].ravel(),I[1:,:-1].ravel();F=np.r_[np.c_[a,d,c],np.c_[a,c,b]]
