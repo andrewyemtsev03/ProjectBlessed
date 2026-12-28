@@ -26,33 +26,58 @@ const CSS=`
 #relic-drops .near:before{background:linear-gradient(105deg,#e4b966,#ffdf95,#bb8754,#f3d299)}
 #fight #relic-drops .near kbd{display:block}`;
 
+// Collapse the many bone, cloth and weapon discs into a few horizontal
+// strips. Keep the space beside his boots even when his blade is huge.
+function silhouette(discs,boxes){
+ const bands=new Map(),step=16;
+ for(const [x,y,r] of discs){
+  for(let top=Math.floor((y-r)/step)*step;top<y+r;top+=step){
+   const b=bands.get(top);
+   if(b){b[0]=Math.min(b[0],x-r);b[2]=Math.max(b[2],x+r)}
+   else bands.set(top,[x-r,top,x+r,top+step])
+  }
+ }
+ boxes.push(...bands.values())
+}
+
 // Slide along the edge facing the pin before trying the other side. A little
 // slack keeps two adjacent plates apart even after rounding to whole pixels.
 function place(d,boxes,W,H){
- const {x,y,w,h}=d,gap=Math.ceil(h*.48),mid=Math.round(x-w/2);
+ const {x,y,w,h}=d,gap=Math.max(16,Math.ceil(h*.48)),mid=Math.round(x-w/2),reach=d.near?6:2;
  // Where a drop is at his toes, clear the boots. In a pile a second
  // row can sit just past the first, with a fine stem back to the pin.
- const rows=[y+gap,y-gap-h];
+ const rows=new Set([y+gap,y-gap-h]);
  for(const [,b,,e] of boxes){
-  if(e>y&&e<y+3*h)rows.push(Math.ceil(e+5));
-  if(b<y&&b>y-3*h)rows.push(Math.floor(b-5-h))
+  if(e>y&&e<y+reach*h)rows.add(Math.ceil(e+5));
+  if(b<y&&b>y-reach*h)rows.add(Math.floor(b-5-h))
  }
  const cost=top=>Math.abs(top+h/2-y)+(d.side&&d.side!==Math.sign(top-y)?h*.7:0);
  function put(left,top,dx,dy){
+  // The connector may touch its own pin, never a weapon label or the hero.
+  d.stem.hidden=d.pin.hidden||boxes.some(box=>box!==d.anchor&&
+   Math.max(x,x+dx)>box[0]&&Math.min(x,x+dx)<box[2]&&Math.max(y,y+dy)>box[1]&&Math.min(y,y+dy)<box[3]);
   boxes.push([left,top,left+w,top+h]);
   d.stem.style.transform=`rotate(${Math.atan2(-dx,dy)}rad)`;
   d.stem.style.height=Math.hypot(dx,dy)+'px';
   d.plate.style.transform=`translate(${left-x}px,${top-y}px)`;return true
  }
- for(const top of rows.sort((a,b)=>cost(a)-cost(b))){
+ let spare=null;
+ for(const top of [...rows].sort((a,b)=>cost(a)-cost(b))){
   const dy=top>=y?top-y:top+h-y;
-  if(top<8||top+h>H-8||Math.abs(dy)<gap||Math.abs(dy)>h*(d.near?3:2))continue;
+  if(top<8||top+h>H-8||Math.abs(dy)<gap||Math.abs(dy)>h*reach)continue;
   const spans=boxes.filter(([,b,,e])=>top+h+4>b&&top<e+4);
   const choices=[mid,6,W-w-6];
   for(const [a,,c] of spans)choices.push(Math.floor(a-w-5),Math.ceil(c+5));
   const left=choices.sort((a,b)=>Math.abs(a-mid)-Math.abs(b-mid)).find(x=>
-   Math.abs(x-mid)<=w*.42&&x>=6&&x+w<=W-6&&spans.every(([a,,c])=>x+w+5<=a||x>=c+5));
+   x>=6&&x+w<=W-6&&spans.every(([a,,c])=>x+w+5<=a||x>=c+5));
   if(left===undefined)continue;
+  // A comparison card can fill one side of a narrow screen. Keep the
+  // closest free spot for G even when it cannot sit directly on the pin.
+  if(Math.abs(left-mid)>w*.42||Math.abs(dy)>h*3){
+   const dx=Math.max(left+8,Math.min(x,left+w-8))-x,score=Math.hypot(dx,dy);
+   if(d.near&&(!spare||score<spare.score))spare={left,top,dx,dy,score};
+   continue
+  }
   d.side=Math.sign(dy);return put(left,top,0,dy)
  }
  // A weapon prompt or several other pins can block both rows.
@@ -61,7 +86,7 @@ function place(d,boxes,W,H){
   if(left<6||left+w>W-6||boxes.some(([a,b,c,e])=>top+h+4>b&&top<e+4&&left+w+5>a&&left<c+5))continue;
   return put(left,top,dx,top+Math.round(h/2)-y)
  }
- return false
+ return spare&&put(spare.left,spare.top,spare.dx,spare.dy)
 }
 
 const installed=new WeakSet();
@@ -77,7 +102,7 @@ export function groundLabels(B){
   const el=document.createElement('div');el.className='drop';
   el.innerHTML='<i class="stem"></i><i class="pin"></i><div class="plate"><kbd>G</kbd></div>';
   const plate=el.lastChild;plate.append(R.kit[t.id].name);root.append(el);
-  const d={el,plate,stem:el.firstChild};labels.set(t,d);return d
+  const d={el,plate,stem:el.firstChild,pin:el.children[1]};labels.set(t,d);return d
  }
  const resize=()=>{for(const d of labels.values())d.w=0};
  addEventListener('resize',resize);document.fonts.ready.then(resize);
@@ -101,28 +126,38 @@ export function groundLabels(B){
   const boxes=[[0,0,W,72],[0,H-108,W,H]];
   if(F.hud.shown)boxes.push([W/2-340,H-195,W/2+340,H]);
   if(F.hud.keys.style.opacity!=='0')boxes.push([0,H-196,335,H]);
-  // Wielding already knows the card, weapon and tag rectangles when a
-  // weapon is within reach. Otherwise only the cards reserve extra room.
-  if(A.wield.full)for(const [box] of A.wield.full)boxes.push(box);
-  else boxes.push(...cards.rooms);
-  for(const t of [p,...A.marks]){
-   const a=project(t),b=project(t,t===p?2.2:t.h||2);if(!a||!b)continue;
-   const r=Math.max(22,(a[1]-b[1])*(t===p ? .29 : (t.r||.6)/(t.h||2)));
+  // The camera and cards have moved since Wielding placed its tags.
+  // Refresh only its silhouette. room() would erase the weapon labels.
+  const wield=A.wield;
+  wield.body();
+  // Weight four is the previous card position. Use this frame's instead.
+  for(const [box,weight] of wield.full||[])if(weight!==4)boxes.push(box);
+  boxes.push(...cards.rooms);
+  for(const t of A.marks){
+   const a=project(t),b=project(t,t.h||2);if(!a||!b)continue;
+   const r=Math.max(22,(a[1]-b[1])*(t.r||.6)/(t.h||2));
    boxes.push([a[0]-r,b[1]-6,a[0]+r,a[1]+7]);
    // Don't pin a distant drop to a face when the camera lines them up.
    for(const d of active)if(!d.near&&Math.abs(d.x-a[0])<r&&d.y>b[1]-6&&d.y<a[1]-r)d.el.hidden=true
   }
+  active.sort((a,b)=>b.near-a.near);
   for(const d of active){
    if(d.el.hidden)continue;
-   boxes.push([d.x-10,d.y-7,d.x+10,d.y+7]);
+   // Test the small pin against the discs themselves so it can still
+   // sit in a gap between his cloak and a raised weapon.
+   d.pin.hidden=boxes.some(([a,b,c,e])=>d.x+12>a&&d.x-12<c&&d.y+12>b&&d.y-12<e)||
+    wield.him.some(([x,y,r])=>(d.x-x)**2+(d.y-y)**2<(r+15)**2);
+   if(!d.pin.hidden)boxes.push(d.anchor=[d.x-11,d.y-11,d.x+11,d.y+11]);
    if(d.show&&!d.w){d.w=d.plate.offsetWidth;d.h=d.plate.offsetHeight}
   }
-  active.sort((a,b)=>b.near-a.near);
+  silhouette(wield.him,boxes);
   // Later rows and their stems pass behind the first plate, especially G.
   for(const [i,d] of active.entries()){
    if(d.el.hidden)continue;
    d.el.style.zIndex=active.length-i;
-   d.stem.style.visibility=d.plate.style.visibility=d.show&&place(d,boxes,W,H)?'':'hidden'
+   const placed=d.show&&place(d,boxes,W,H);
+   d.plate.style.visibility=placed?'':'hidden';
+   if(!placed)d.stem.hidden=true
   }
  })
 }
