@@ -4,7 +4,7 @@
 // Run far enough and she lets him go, goes home and sleeps, and is whole again. As long as he stays she never heals.
 // Mind: rules. cast: her body. Her voice is js/serpent-sound.js; where fog, fire and steam are is js/serpent-air.js, and it is drawn from the same numbers. The interface is fight-foe.js. No shader and nothing of a renderer in here.
 // For the weapons she is three: 'ice' and 'fire', the heads with the neck behind them, and 'body'. A bite can be parried, and the head whose bite it was lies there for the longer; nothing else of hers can.
-import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {hear} from './serpent-sound.js';import {CELL,N as CELLS,airOf} from './serpent-air.js';import {Vector3} from 'three';import {createSerpent,DEATH} from './serpent.js';import {Hunt} from './serpent-hunt.js';
+import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {hear} from './serpent-sound.js';import {CELL,N as CELLS,airOf} from './serpent-air.js';import {Vector3} from 'three';import {createSerpent,DEATH} from './serpent.js';import {Hunt} from './serpent-hunt.js';import {SerpentGrips} from './serpent-grips.js';
 /* ALL HER NUMBERS. Metres, seconds, health; he has 100 and runs 4.6 m/s */
 export const RULES={
  hp:{ice:1150,fire:1150},
@@ -83,6 +83,9 @@ export class Mind extends Foe{
   if(this.cry){this.cry=null;s.tell('scream_ends');this.due=true}s.bristle=0;this.out={t:0,up:false};this.next=[];this.tried=0;this.let=false;this.leave=0;this.rests=0;s.puff=Math.max(s.puff,.5);this.turned=[0,0];s.move({mode:'still'});if(s.act&&s.act!=='open')s.uncoil();
   for(const h of s.heads){if(!this.alive(h.e))continue;h.act='idle';h.t=0;h.open=false;h.breath.on=false;s.play('hurt',{head:h.name});this.voice.play('hurt_'+h.name,{at:h.mouth,far:40,w:.35});h.act='idle';s.play('stun',{head:h.name});/* it comes down where it is: the neck lies at half this angle (serpent.js: stun), and would else swing all the way across while he walks up to it */const N=s.necks[h.e],q=Math.atan2(N.tip.x-N.x[0],N.tip.z-N.z[0])-N.base;h.a=cl(Math.atan2(Math.sin(q),Math.cos(q)),-1.35,1.35)*2}
   s.shiver=1;for(const u of [3,23,44])s.wave(u,{k:1.2*(.6+.4*k),v:26});this.fx.cam.shake=Math.max(this.fx.cam.shake,.9);this.F.stop=Math.max(this.F.stop||0,.09);this.note('stunned')}
+ /* THE HANGED MAN'S HAND (js/relic-hand.js says what is asked here): where one can take hold of her, but for a dead head; and as soon as a hand has shut on a head she goes down as under the Stomp and lies as long as it holds her. Gives back how hard she pulls */
+ grips(){const s=this.s;return this.f.dead||s.state==='die'||s.state==='dead'?[]:(this.holds??=new SerpentGrips(s)).list().filter(g=>!(g.e>=0)||this.alive(g.e))}
+ seized({name,head}){if(head){if(!this.out)this.thrown({k:.5});if(!this.out)return false;if(this.out.t>.6)this.out.t=W.stomp.lies-.15}return .25+.7*Math.max(0,Math.sin(this.F.clock*5.3+name.length*2.1))**3}
  lying(dt){const o=this.out,s=this.s;if(!o)return;o.t+=dt;this.calm=true;this.wait=W.stomp.rest;this.leave=0;const L=s.heads.filter(h=>this.alive(h.e));if(s.drive.mode!=='still')s.move({mode:'still'});
   if(o.t<W.stomp.lies){for(const h of L){if(h.act!=='stun'){h.act='idle';s.play('stun',{head:h.name});h.t=.6}if(h.t>2.6)h.t=2.6;if(o.t>.5)this.lay[h.e]=this.F.clock+.05}return}
   if(!o.up){o.up=true;this.lay=[0,0];this.note('rises')}if(L.some(h=>h.act==='stun'))return;/* she stands again */this.out=null;if(this.due){this.due=false;if(!this.last)return this.second()}for(const h of L)s.play('threat',{head:h.name})}

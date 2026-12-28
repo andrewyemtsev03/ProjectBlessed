@@ -9,9 +9,9 @@ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),M4=()=>new THREE.Matrix4(),Qn=()
 
 /* ---- the model ---- */
 // which of them lie in assets/relics/hand/ by now. The others are plain stand-ins (below)
-export const THERE=['a'];
+export const THERE=['a','b','c'];
 // {bones:[{name,p}], parts:[{P,N,J,W,I,uv,mat,rope}], elbow, curl}
-export async function model(as,kind,base='assets/relics/hand/'){if(!THERE.includes(kind))return standIn(kind);return read(await as.g.loadAsync(new URL('../'+base+'arm-'+kind+'.glb',import.meta.url).href))}
+export async function model(as,kind,base='assets/relics/hand/'){const m=THERE.includes(kind)?read(await as.g.loadAsync(new URL('../'+base+'arm-'+kind+'.glb',import.meta.url).href)):standIn(kind);m.kind=kind;return m}
 function read(g){const S=g.scene;S.updateMatrixWorld(true);const bones=[],id=new Map(),parts=[];let elbow=null;S.traverse(o=>{elbow??=o.userData?.elbow;if(o.isBone&&!id.has(o)){id.set(o,bones.length);bones.push({name:o.name.replace(/[_.]/g,''),p:o.getWorldPosition(V())})}});const X=g.parser?.json?.scenes?.[0]?.extras||{};elbow??=g.userData?.elbow??X.elbow;
  S.traverse(m=>{if(!m.isSkinnedMesh)return;const G=m.geometry,n=G.attributes.position.count,P=new Float32Array(n*3),N=new Float32Array(n*3),J=new Uint16Array(n*4),W=new Float32Array(n*4),ji=G.attributes.skinIndex,jw=G.attributes.skinWeight,B=m.skeleton.bones.map((b,i)=>M4().multiplyMatrices(b.matrixWorld,m.skeleton.boneInverses[i]).multiply(m.bindMatrix)),at=m.skeleton.bones.map(b=>id.get(b)),v=V(),w=V(),t=V(),nm=B.map(b=>new THREE.Matrix3().getNormalMatrix(b));
   /* laid out once as it stands at rest, whatever its bind pose was */for(let i=0;i<n;i++){v.set(0,0,0);w.set(0,0,0);let s=0;for(let k=0;k<4;k++)s+=jw.getComponent(i,k);for(let k=0;k<4;k++){const q=jw.getComponent(i,k)/(s||1),j=ji.getComponent(i,k);J[i*4+k]=at[j]??0;W[i*4+k]=q;if(!q)continue;v.addScaledVector(t.fromBufferAttribute(G.attributes.position,i).applyMatrix4(B[j]),q);w.addScaledVector(t.fromBufferAttribute(G.attributes.normal,i).applyMatrix3(nm[j]).normalize(),q)}v.toArray(P,i*3);w.normalize().toArray(N,i*3)}
