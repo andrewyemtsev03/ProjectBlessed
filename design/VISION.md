@@ -11,7 +11,7 @@ Dark fantasy action RPG.
 - "I want a quality product": quality comes before saving credits or time.
 - The long goal is a big open world game.
 - DO NOT LIMIT THE PLAYER (owner): "if he wants to run away from the boss, he can. Kind of like Elden Ring open world." Fights are not locked arenas: no walls of fire, coils or fog that pen the hero in for a whole fight. Bosses live in open places, chase, and give up when he is far away. A fight he stays in never heals the enemy; one he leaves starts over.
-- Drama and spectacle win over safe and small.
+- Drama and spectacle win over safe and small. "our small char suppose to win such big snake it should look epic."
 - Weapons and relics must be interesting dark fantasy objects, not plain historical ones.
 - Weapon handling must "feel impactful and strong": strong stance, big wind-ups, violent strikes, a moment of impact, weight in every transition.
 - CREATURES must look real and alive. The owner's verdict on the first serpent, after playing her: "very far from there": "he doesnt look real, he look cartoony", "doesnt fit this cool realistic looking world", "his textures are not there", "his heads are very bad animated, they dont look alive, look robotic or plastic", "the way he moves is buggy and not cinematic". This is the test for every creature: does it look like a living animal filmed in that place, in that light, with weight, breath, muscle under skin and small involuntary motion, even when it does nothing?
@@ -19,6 +19,7 @@ Dark fantasy action RPG.
 - When the owner criticises a creature, the place around it is not up for change. Ask before touching the look of a place they like.
 - The owner judges by playing, not by screenshots. Nothing is "done" until the owner has played it and said so.
 - The owner also likes short videos of new places (often from the phone); rough is fine. They must lie in the Director's media folder, about 25 MB each.
+- Pictures of things that will be seen in menus must be drawn as finished game interface from the start (owner): one object, centred, clear at a glance, no still life.
 - Lighting matters most to them. Flat, even, directionless light is a failure even if materials are good. Nothing may be brighter than the light that falls on it: no hidden fill that makes a thing stand out of its scene.
 - A still scene is a dead scene. They love a strong storm: "those chains move like crazy, and I actually like that."
 - CAMERA (owner, 2026-12-29): always centred on the hero. It must not drift to frame an enemy or anything else, and must not change with movement or situation (agreed exception: the slow pull-back while the serpent wakes, with control kept). A place may have its own fixed pitch and distance; the mouse wheel is the player's.
@@ -28,6 +29,20 @@ Dark fantasy action RPG.
 - The Bellwraith is 2.4 m. Striking his fallen bell after death is a feature the owner loves; keep it.
 - The owner does NOT want the Coffin Hound brought over. All their other enemies, yes.
 - Speed of development matters: Unreal felt "10 times slower" to them.
+
+## DECIDED: relics (owner)
+The hero carries ONE relic at a time (G takes up, F uses). Each gives one immense skill ("powerful as fuck and look so good") with a long cooldown: one use changes the fight. Choosing it is a big decision. No glow, no runes, no magic circles: real skin, bone, iron, earth, smoke, lit by the place. They work against every enemy and in every place. Five are chosen; the cards are approved ("looks good!") and the object in the game must be the object on its card.
+
+| Relic | Skill, approved picture | Card (= object) | How it plays (first numbers, tuned later) |
+|---|---|---|---|
+| Hanged Man's Hand | `design/approved/relic-hanged-hand-skill.png` | `relic-cards/hanged-hand.png` | He drives the hand into the ground, his shadow floods the field like black water, giant dead arms with gallows ropes seize the enemy and force the nearest head down before him; open for about 4 s. 60 s |
+| Giant's Bone | `relic-giants-bone-skill.png` ("looks amazing"; "you become mega strong and both ur weapons become so much bigger") | `giants-bone.png` | Giant arms of bone and sinew grow round his; both held weapons become monstrous for about 10 s; his clicks become slow crushing blows with huge reach. His body stays human-sized |
+| The Stomp | `relic-stomp-skill.png` (his own feet, NOT the big boot) | `stomp.png` | "he slams ground with his feet": crater, slabs of earth, a wall of soil racing outwards, everything thrown back. 45 s |
+| Moth Lantern | `relic-moth-lantern-skill.png` ("I love it") | `moth-lantern.png` | A living storm of moths wraps round the nearest head: it is blind, and blows on it hurt more for a while; moths that touch fire become sparks |
+| The Dead King | `relic-dead-king-skill.png` | `dead-king.png` | A giant king of smoke and rusted armour rises behind him and copies every swing a moment later, with far greater reach |
+
+Building order: Hand, Bone, Stomp, Lantern, King. The two old stand-ins (ember step, stagger ring) go when the first real ones are in.
+Cards: iron reliquary frame, tall 2:3, name on the iron plate written by the game. Walking up to a relic opens its card; if he carries one, both stand side by side. Turned down: Ember Heart, Thorn Crown, Weeping Icon, anything with a bell.
 
 ## DECIDED: a place for every fight (owner, 2026-12-29)
 Every fight gets its own hand-made place, different from the others, not all snowy, to the shrine's bar. Each place lives in `game/vista/assets/<place>/` (+ `props/`), delivered bare (`anchors.json`, `walk.glb`, `props.json`, `dressing.json`); the renderer adds light, weather and life (`js/place-<place>.js`, `gpu/<place>*.js`, one entry in the `OTHER` table in `gpu/main.js`, bake with `node tools/vista/gpu/bake.mjs <place>`); then sound (`createSound({place, room})`, `snd/<place>/`) and the fight (`gpu:` key on the enemy's line in `js/fight-foes.js`).
@@ -50,7 +65,8 @@ The Lady's fight (owner, 2026-12-29): "nowhere near done, it looks not good": th
 - No dragon crest, no armour plates, no fill light on her. Lit only by the field.
 - Movement is being redone: heads that are alive and not in step with each other, movement like a real giant snake, filmed. The owner sees a first film before all moves are rebuilt.
 - NOT an arena fight, no wall. She may circle the ring and put her moving body in his way, so that getting out is sometimes hard; it must always be possible, and nothing artificial stops him. She chases into the wheat and gives up when he is far (about 46 m), goes home, sleeps, heals.
-- Fight (`js/fight-serpent.js`): two health bars, and BOTH heads must be beaten; a beaten head takes no more damage for the other. A head lies open after a bite, longer when parried; freezing fog and fire breath, steam where they meet; a clearly noticeable second half, faster, with both heads; loop, sweep, slam. The ground hurts only where fire is visible. The heads turn on each other in death, the body freezes from one end and burns from the other.
+- Fight (`js/fight-serpent.js`): two health bars, and BOTH heads must be beaten; a dead head stays dead and is dragged along by the other, which goes mad. A head lies open after a bite, longer when parried; freezing fog and fire breath, steam where they meet; the second half opens with both heads screaming in steam; loop, sweep, slam. The ground hurts only where fire is visible. The heads turn on each other in death, the body freezes from one end and burns from the other.
+- THE GRAB (owner): "grabs my char with mouth other snake uses a spell (fire or cold vice versa) and then I am affected by this skill." One head seizes and lifts him, the other breathes on him, she flings him away. A long clear warning that can always be dodged; a miss leaves that head open. Once caught he can get out, "but it is very hard, u need to press space bar so many times that is basically impossible": about 28 presses of SPACE in 2.5 s. Afterwards fire keeps burning until he rolls it out; cold slows him for a few seconds and wears off. Taken at full health it does not kill by itself. The camera stays centred on him.
 
 ## DECIDED: the Broken Wheel is a pack (owner, 2026-12-29)
 Several, "much smaller than they currently are", each "relatively weak", about four "coming at you" at once. Built (`js/fight-pack.js`); waits for the owner's verdict.
@@ -66,7 +82,6 @@ Several, "much smaller than they currently are", each "relatively weak", about f
 - LEFT + RIGHT TOGETHER is a combined move that DEPENDS ON THE PAIR held: torch + sword a burning two-step; torch + dagger a thrown gout of fire; dagger + sword a cross-parry and riposte; two of a kind a double cut; Thorn-iron blade a planted guard and shove. Built, with real animations and real effects; waits for the owner's verdict.
 - The torch is a left-hand weapon like any other. Laying it down means fighting darker.
 - A two-handed weapon takes both hands; the two clicks are two different sets of moves.
-- RELICS: the hero carries ONE at a time (G takes up, F uses). Each gives one special skill with a COOLDOWN. Choosing it is a big decision. Two stand-ins work in all fights (ember step, stagger ring); the owner is choosing the real ones from concept art.
 - All of this works in every fight on `gpu-fight.html`. Q / E take up with left / right hand, hold to lay down.
 - First real two-hander: the Thorn-iron blade, `design/approved/weapon-thorn-iron-blade.png` (`assets/weapons/thornblade.glb`); its handling waits for the owner's verdict.
 - Open with the owner: any weapon in either hand (as built) or torch left / sword right only.
@@ -85,7 +100,7 @@ Several, "much smaller than they currently are", each "relatively weak", about f
 
 ## Shared measures and assets
 - Metres, Y up in glTF, camera looks toward -Z, screen right is +X. Places and props are delivered bare; the renderer adds snow, frost, ice, water, fire, dust and light.
-- Sound `game/vista/snd/<place>/`, hero `assets/hero/`, weapons `assets/weapons/`, enemies `assets/bell|wheel|crow|hand|door|lady|serpent/`.
+- Sound `game/vista/snd/<place>/`, hero `assets/hero/`, weapons `assets/weapons/`, relics `assets/relics/<relic>/`, enemies `assets/bell|wheel|crow|hand|door|lady|serpent/`.
 - Assets: hand-made here, CC0 scans (Poly Haven, ambientCG), or generated with Tripo from approved concept art. The owner upgraded Tripo to the Max plan (25,000 credits a month) and said NOT to limit credit use; report roughly how many generations were used. Meshy has 6 credits left: do not use it. Nothing sent to an outside service may contain the owner's name, e-mail or the project's name. Generated models are cleaned up to the bar. Credits files list every source. Nothing with an unclear licence. Nothing taken from another game.
 
 ## Working rules
