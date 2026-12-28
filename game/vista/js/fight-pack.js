@@ -12,12 +12,14 @@ import * as THREE from 'three';
 import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {prime} from './fight-fx.js';import {createBrokenWheel} from './brokenwheel.js';import {SMALL,touching} from './brokenwheel-small.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // metres, seconds. The numbers of the bodies are SMALL's
-export const PACK={many:4,hp:95,dmg:15,
+export const PACK={many:4,hp:140,dmg:22,
  warn:.80,              // from the first turn of the rim in the sand until he comes
- near:3.0,far:6.6,      // from how far they come
- ring:4.4,              // how far off they go round him
+ near:2.9,far:7.6,      // from how far they come
+ ring:5.1,              // how far off they go round him
  bend:1.5,              // how sharply a rush still turns after him, radians a second
- run:.30,               // how long he runs on once he is past
+ run:[.12,.26],on:4.6,  // how long he runs on once he is past; and how near a wall or another of them has to be for him to run on until he is in it
+ breath:.55,            // after a rush that met nothing he rolls slowly for so long: the time to strike him
+ near2:4.3,flee:6.3,legs:1.6,/* a hero who comes for one that waits: from so near on he gives way, so fast (the hero has 4.6), and so long before he is out of breath */
  apart:.80,together:.15,// two rushes: at least so far apart, or at most
  wake:8.5,lair:[1,-4.5],leash:14.5,patience:3.2,
  down:1.25,             // how long he lies after a fall of his own making
@@ -32,7 +34,7 @@ let bodies=[],glows=[];
 export async function cast({ctx,place}){const n=Math.round(cl(+new URLSearchParams(location.search).get('pack')||W.many,1,6)),e=place.anchors.hero_entry;stage.closed=true;stage.spots={first:[e.position[0],e.position[2]-6,Math.PI],again:[e.into_fight[0],e.into_fight[2]-1.2,Math.PI]};
  bodies=[];for(let i=0;i<n;i++)bodies.push(await createBrokenWheel({assets:ctx.assets},{size:SMALL.size,look:i%4,tone:i>3?.8:.35}));stage.enemy=bodies[0];stage.real.enemy=true;stage.size=1;const l=look.pack.lamp;
  glows=[0,1].map(()=>{const o=new THREE.Object3D();o.position.y=-90;place.root.add(o);return o});return glows.map(on=>({pos:[0,-90,0],on,color:[...l.color],power:1e-3,full:l.full,radius:.07,range:l.range,kind:'steady',near:.04,each:1,shadow:false,air:false,fight:'foe'}))}
-export const enter=w=>{for(const b of bodies){b.enter(w);b.live=null;w.bends?.(b);prime(w,b.root);b.shine=2.5/* under this sun the iron has to glow more to be seen glowing */;w.own?.roll?.(b)}if(w.own&&!w.own.soil)w.own.soil=true/* what the fight throws up is sand here, no snow (gpu/fight-fx.js) */};
+export const enter=w=>{for(const b of bodies){b.enter(w);b.live=null;w.bends?.(b);prime(w,b.root);b.shine=4.5/* under this sun the iron has to glow more to be seen glowing */;w.own?.roll?.(b)}if(w.own&&!w.own.soil)w.own.soil=true/* what the fight throws up is sand here, no snow (gpu/fight-fx.js) */};
 
 export class Mind extends Foe{
  constructor(F){super(F);this.words={over:['The pack is broken','Press R to fight them again'],dead:['They roll over you','Every soul comes back']};this.ears=new Set();this.lb=[];
@@ -42,7 +44,7 @@ export class Mind extends Foe{
  say(name,q,o={}){const p=q?.b.root.position;for(const fn of this.ears)fn(name,{id:q?.id,x:p?.x,z:p?.z,...o})}
  get live(){return this.all.filter(q=>!q.dead)}
 
- reset(){this.t=0;this.mode='sleep';this.next=0;this.crossing=3;this.way=R()<.5?1:-1;this.lost=0;this.rolled=-9;this.hits=[];this.ending=0;for(const q of this.all){Object.assign(q,{hp:q.max,dead:false,gone:0,v:0,om:0,cool:0,poise:0,think:0,steer:null,pace:1,cross:null,jam:0,late:0,last:-9,told:0,wait:0,past:0,met:false,hit:false,pair:null,shy:R()<.5,bed:true});this.lay(q,true)}this.F.f={x:W.lair[0],z:W.lair[1],y:0,r:.3,face:0,state:'sleep',st:0,dead:false,hp:this.max};this.sum(0)}
+ reset(){this.t=0;this.mode='sleep';this.next=0;this.crossing=3;this.way=R()<.5?1:-1;this.lost=0;this.both=0;this.passed=null;this.hits=[];this.ending=0;for(const q of this.all){Object.assign(q,{hp:q.max,dead:false,gone:0,v:0,om:0,cool:0,whirl:0,flung:false,poise:0,think:0,steer:null,slow:0,legs:W.legs,runs:0,pace:1,cross:null,jam:0,late:0,last:-9,told:0,wait:0,past:0,met:false,hit:false,pair:null,shy:R()<.4,bed:true});this.lay(q,true)}this.F.f={x:W.lair[0],z:W.lair[1],y:0,r:.3,face:0,state:'sleep',st:0,dead:false,hp:this.max};this.sum(0)}
  // he lies in the sand as if he had lain there for years: down, and so long that he never throws himself about
  lay(q,put){const b=q.b;if(put){b.reset();b.root.position.set(q.home[0],this.arena.y(q.home[0],q.home[1])??0,q.home[1]);b.root.rotation.set(0,q.home[2],0);b.setGone(0)}b.play('down',{length:1e9});b.ember=b.heat=0;q.v=q.om=0;q.bed=true;q.at=b.stance()}
 
@@ -66,7 +68,6 @@ export class Mind extends Foe{
 
  /* ---- one moment ---- */
  step(dt,raw){const F=this.F,p=this.pos;this.t+=dt;this.f.st+=dt;if(this.ending)this.ends(raw);
-  if(F.state==='dodge'&&F.st<.1)this.rolled=F.clock;
   if(this.mode==='sleep'){if(!F.fallen&&this.live.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<W.wake))this.wake()}
   else if(this.mode==='hunt'){this.leave(dt);if(this.mode==='hunt'&&!F.fallen)this.hunt(dt)}
   for(const q of this.live)this.brain(q,dt);this.meet(dt);
@@ -82,24 +83,24 @@ export class Mind extends Foe{
  // seconds until this one is upon him, if it came now or is on its way
  due(q){return eta(this.dist(q)-TOUCH,q.b.state==='charge'?q.v:3)}
  hunt(dt){const F=this.F,p=this.pos,L=this.live,n=L.length,busy=this.busy();
-  if((this.crossing-=dt)<=0){/* one of those who wait goes over to the other side, behind his back */const c=L.filter(q=>q.b.state==='circle'&&!q.cross&&this.dist(q)<7),back=F.face+Math.PI,side=q=>Math.abs(turn(Math.atan2(q.x-p.x,q.z-p.z),back));if(n>2&&c.length>1){const q=c.sort((a,b)=>Math.abs(side(a)-1.4)-Math.abs(side(b)-1.4))[0];q.cross={t:0,leg:0,s:Math.sign(turn(Math.atan2(q.x-p.x,q.z-p.z),back))||1};this.note('cross',{id:q.id})}this.crossing=2.2+R()*2}
+  if((this.crossing-=dt)<=0){/* one of those who wait goes over to the other side, behind his back */const c=L.filter(q=>q.b.state==='circle'&&!q.cross&&this.dist(q)<8),back=F.face+Math.PI,side=q=>Math.abs(turn(Math.atan2(q.x-p.x,q.z-p.z),back));if(n>2&&c.length>1){const q=c.sort((a,b)=>Math.abs(side(a)-1.4)-Math.abs(side(b)-1.4))[0];q.cross={t:0,leg:0,s:Math.sign(turn(Math.atan2(q.x-p.x,q.z-p.z),back))||1};this.note('cross',{id:q.id})}this.crossing=2.2+R()*2}
   if((this.next-=dt)>0)return;const ready=L.filter(q=>{const o=q.b.root.position,d=this.dist(q);return q.b.state==='circle'&&q.cool<=0&&!q.cross&&d>W.near&&d<W.far&&this.sees(o.x,o.z,p.x,p.z)});if(!ready.length){this.next=.12;return}
-  if(busy.length>1||busy.length&&(busy[0].pair||busy[0].b.state!=='charge'||n<3||F.safe>.2)){this.next=.1;return}
+  if(busy.length>1||busy.length&&(busy[0].pair||busy[0].b.state==='wind'&&busy[0].b.t<busy[0].b.len*.4||n<3&&!this.fury||F.safe>.2)){this.next=.1;return}
   const q=ready.sort((a,b)=>(a.last+a.bias||0)-(b.last+b.bias||0))[0],at=o=>Math.atan2(o.x-p.x,o.z-p.z);let mate=null;
-  /* two at once: from two sides and from nearly as far. Not before he has met them one by one */if(!busy.length&&this.t>12&&R()<(n<4?.45:.30))mate=ready.find(o=>o!==q&&Math.abs(turn(at(o),at(q)))>1.1&&Math.abs(this.dist(o)-this.dist(q))<1.2);
-  this.commit(q,mate);if(mate)this.commit(mate,q);else if(ready.length>1&&R()<.35){const o=ready.find(o=>o!==q&&this.dist(o)<5.6);if(o){o.b.play('feint');o.cool=.8;o.v=0}}this.say('commits',q,{two:!!mate});this.note('commits',{ids:[q.id,mate?.id].filter(Boolean)});
-  this.next=n===1?.35+R()*.3:busy.length?1.5+R()*.6:(R()<.45?.35:.95+R()*.7)}
- commit(q,mate=null){q.last=this.t;q.bias=R()*2.5;q.pair=mate;q.wait=0;q.met=q.hit=false;q.past=0;q.v=0;q.om=0;q.cross=null;q.warned=this.F.clock;q.b.play('wind',{speed:SMALL.wind/W.warn})}
+  /* two at once: from two sides and from nearly as far. Not before he has met them one by one */if(this.both&&n>1){mate=busy.length?null:ready.find(o=>o!==q&&Math.abs(turn(at(o),at(q)))>1.1&&Math.abs(this.dist(o)-this.dist(q))<2.6);if(!mate&&(this.both-=.1)>0){/* they wait until two of them stand right for it */this.next=.1;return}this.both=0}
+  this.commit(q,mate);if(mate)this.commit(mate,q);else if(this.t>8&&n>1&&R()<(n<4?.40:.28))this.both=1.6;if(mate);else if(ready.length>1&&R()<.35){const o=ready.find(o=>o!==q&&this.dist(o)<5.6);if(o){o.b.play('feint');o.cool=.8;o.v=0}}this.say('commits',q,{two:!!mate});this.note('commits',{ids:[q.id,mate?.id].filter(Boolean)});
+  this.next=n===1?.35+R()*.3:busy.length?.9+R()*.5:(R()<.6?.25:.5+R()*.6)}
+ commit(q,mate=null){q.last=this.t;q.bias=R()*2.5;q.pair=mate;q.wait=0;q.met=q.hit=false;q.past=q.runs=0;q.v=0;q.om=0;q.cross=null;q.warned=this.F.clock;q.jet=0;q.b.play('wind',{speed:SMALL.wind/W.warn})}
  // may he come now? Not at one who still smarts, and never so that it falls between another's rush and the hero's next roll
  may(q){const F=this.F,T=this.due(q);if(F.safe>T-.05||F.cd>T-.12&&F.state!=='dodge'||F.state==='dodge'&&F.cd>T-.12)return false;for(const o of this.live)if(o!==q&&o.b.state==='charge'&&!o.past&&!o.met&&!o.hit){const g=Math.abs(this.due(o)-T);if(g>W.together*.7&&g<W.apart+.05)return false}return true}
  // two on their way, the second neither with the first nor well after it; or the hero has just rolled through one and cannot roll again before the next: that one gives up its rush, and it hurts nobody
  spare(q){const F=this.F,T=this.due(q);if(T>.75)return false;let no=false;for(const o of this.live)if(o!==q&&o.b.state==='charge'&&!o.past&&!o.met&&!o.hit){const g=T-this.due(o);if(g>W.together&&g<W.apart)no=true}
   if(!no&&this.passed&&this.passed.id!==q.id&&F.clock-this.passed.t<.9){const safe=F.state==='dodge'&&F.st+T+.16<F.rule.ROLL.safe;if(!safe&&F.cd>T-.10)no=true}if(!no)return false;this.note('spares',{id:q.id,due:+T.toFixed(3)});this.say('spares',q);this.skid(q);return true}
- skid(q){const p=this.pos,o=q.b.root.position,s=turn(Math.atan2(p.x-o.x,p.z-o.z),q.b.root.rotation.y);q.b.play('skid',{turn:cl(s||1,-2.6,2.6)*.85});q.pair=null;q.cool=.7+R()*.8}
+ skid(q){const p=this.pos,o=q.b.root.position,s=turn(Math.atan2(p.x-o.x,p.z-o.z),q.b.root.rotation.y);q.b.play('skid',{turn:cl(s||1,-2.6,2.6)*.85});q.pair=null;q.cool=.4+R()*.7}
 
  /* ---- one of them ---- */
  brain(q,dt){const F=this.F,b=q.b,S=b.state,o=b.root.position,yaw=b.root.rotation.y,p=this.pos,dx=p.x-o.x,dz=p.z-o.z,d=Math.hypot(dx,dz),to=Math.atan2(dx,dz),off=turn(to,yaw);q.cool=Math.max(0,q.cool-dt);q.poise=Math.max(0,q.poise-dt*.9);b.watch=this.mode==='hunt'?p:null;
-  if(q.bed){if(this.mode==='hunt'&&(q.late-=dt)<=0){q.bed=false;b.play('rise',{turn:cl(off,-2.4,2.4)});q.cool=.6+R()*.6}return}
+  if(S!=='wind')b.min=0;if(q.bed){if(this.mode==='hunt'&&(q.late-=dt)<=0){q.bed=false;b.play('rise',{turn:cl(off,-2.4,2.4)});q.cool=.6+R()*.6}return}
   if(S==='wind'){b.root.rotation.y+=cl(off*10,-6,6)*dt;/* sand and sparks from under the rim */this.dig(q,dt);if(!b.ended)return;q.wait+=dt;const m=q.pair;
    if(F.fallen||q.wait>1.3){q.pair=null;b.play('circle');q.v=0;q.cool=.5;return}if(!this.sees(o.x,o.z,p.x,p.z))return;
    if(m){if(m.b.state!=='wind'&&m.b.state!=='charge'){q.pair=null;return}/* the farther one goes first, so that both are there at once */const g=this.due(q)-this.due(m);if(m.b.state==='wind'&&(!m.b.ended||g<-.03)||m.b.state==='charge'&&g<-.03)return;if(F.safe>this.due(q)-.05||F.cd>this.due(q)-.12)return}
@@ -107,19 +108,21 @@ export class Mind extends Foe{
   if(S==='charge'){if(!q.past&&(q.met||q.hit||Math.abs(off)>1.35||F.fallen))q.past=b.t;if(!q.past&&this.spare(q))return;
    const lead=Math.min(.35,this.due(q)),aim=turn(Math.atan2(dx+F.vel[0]*lead,dz+F.vel[1]*lead),yaw),om=q.past||F.state==='dodge'?0:cl(aim*6,-W.bend,W.bend),n=Math.max(1,Math.ceil(q.v*dt/.14));
    for(let i=0;i<n;i++){if(!this.go(q,dt/n,SMALL.rush,om,SMALL.gain))return this.crash(q,'wall');if(this.touch(q))return;if(this.ram(q))return}
-   if(q.past&&b.t-q.past>W.run||b.t>1.05&&!q.past)this.skid(q);return}
+   if(q.past){if(!q.runs){/* what lies before him? */const s=Math.sin(b.root.rotation.y),c=Math.cos(b.root.rotation.y),k=this.room(q,0,W.on),into=k<W.on-.2||this.live.some(a=>{if(a===q||a.bed||a.cross)return false;const x=a.b.root.position.x-o.x,z=a.b.root.position.z-o.z,on=x*s+z*c;return on>.3&&on<W.on&&Math.abs(x*c-z*s)<.55});q.runs=into?.62:W.run[0]+R()*(W.run[1]-W.run[0])}if(b.t-q.past>q.runs)this.skid(q)}else if(b.t>1.05)this.skid(q);return}
   if(S==='fall'){q.pair=null;if(b.ended)b.play('down',{length:W.down});return}
   if(S==='down'){if(b.ended){b.play('rise',{turn:cl(off,-1.6,1.6)*.8});q.cool=.9+R()*.6}return}
-  if(['skid','hop','knock','feint','rise'].includes(S)){if(b.ended){q.v=S==='skid'?1.2:0;q.om=0;b.play('circle')}return}
-  if(S==='idle')b.play('circle');
+  if(['skid','hop','knock','feint','rise'].includes(S)){if(b.ended||S==='knock'&&q.flung&&!b.over&&b.t>.27){q.v=S==='skid'?1.2:0;q.om=0;q.slow=S==="skid"||S==="rise"?W.breath:0;if(S==='knock'){/* off he goes, out of reach of the next blow */q.legs=W.legs;q.slow=0;if(q.flung){q.flung=false;q.whirl=.22;q.v=2.5}}b.play('circle')}return}
+  if(S==='idle')b.play('circle');if(q.whirl>0){/* flung, he comes round on the spot and is off */q.whirl-=dt;b.root.rotation.y+=cl(turn(to+Math.PI*.8*this.way,yaw)*9,-13,13)*dt}
   if(this.mode==='home')return this.back(q,dt);
   // going round him
-  let goal,want=SMALL.circle;const see=this.sees(o.x,o.z,p.x,p.z);
+  let goal,bend,want=SMALL.circle;const see=this.sees(o.x,o.z,p.x,p.z);
   if(F.fallen){goal=to+this.way*1.7;if(d>7)goal=to}
   else if(!see){const w=(q.think2=(q.think2||0)-dt)<=0?(q.think2=.3,q.route=this.arena.path(o.x,o.z,p.x,p.z,.45)):q.route;goal=w?Math.atan2(w[0]-o.x,w[1]-o.z):to;want=SMALL.roll*1.1;q.cross=null}
   else if(q.cross){const c=q.cross,fx=Math.sin(F.face),fz=Math.cos(F.face);c.t+=dt;/* first to a point close behind his back, then out on the other side */const g=c.leg?[p.x-fx*1.6-fz*c.s*-4.2,p.z-fz*1.6+fx*c.s*-4.2]:[p.x-fx*2.5,p.z-fz*2.5],l=Math.hypot(g[0]-o.x,g[1]-o.z);goal=Math.atan2(g[0]-o.x,g[1]-o.z);want=6.4;if(l<1.1){if(c.leg)q.cross=null;else c.leg=1}if(c.t>2.4)q.cross=null;if(d<1.7)goal=to+Math.sign(off||1)*-1.7}
-  else{const L=this.live,ring=W.ring+.45*Math.sin(q.i*2.4+this.t*.7)+(L.length===1?.4:0),side=this.way*(q.i===3?-1:1)/* the charred one goes the other way round */,k=cl((d-ring)*.8,-1,1);goal=to+side*(Math.PI/2)*(1-.85*k);let slow=1;/* spread out: who is close behind another holds back */for(const a of L)if(a!==q&&a.b.state==='circle'&&!a.cross&&(a.i===3)===(q.i===3)){const e=turn(Math.atan2(a.x-p.x,a.z-p.z),Math.atan2(-dx,-dz))*-side;if(e>0&&e<1.3)slow=Math.min(slow,.5+.5*e/1.3)}want=SMALL.circle*slow*(d>ring+1.5?1.5:1)}
-  this.roll(q,dt,goal,want)}
+  else{const L=this.live,ring=W.ring+.45*Math.sin(q.i*2.4+this.t*.7)+(L.length===1?.4:0),side=this.way*(q.i===3?-1:1)/* the charred one goes the other way round */,k=cl((d-ring)*.8,-1,1);goal=to+side*(Math.PI/2)*(1-.85*k);let slow=1;/* spread out: who is close behind another holds back */for(const a of L)if(a!==q&&a.b.state==='circle'&&!a.cross&&(a.i===3)===(q.i===3)){const e=turn(Math.atan2(a.x-p.x,a.z-p.z),Math.atan2(-dx,-dz))*-side;if(e>0&&e<1.3)slow=Math.min(slow,.5+.5*e/1.3)}want=SMALL.circle*slow*(d>ring+1.5?1.5:1);
+   /* he comes for this one: it gives way and draws him along, and the others have his back. The last one has nobody to do it for */const near=d<W.near2&&L.length>1&&F.vel[0]*-dx+F.vel[1]*-dz>d*1.2;if(near&&q.legs>0){q.legs-=dt;goal=to+side*2.3;want=W.flee;bend=9}else if(!near)q.legs=Math.min(W.legs,q.legs+dt*.45)}
+  if(q.slow>0){q.slow-=dt;want=Math.min(want,1.5)}
+  this.roll(q,dt,goal,want,bend)}
  // rolls the way he wants to, round what stands there and round the others
  roll(q,dt,goal,want,bend=SMALL.bend){const b=q.b,o=b.root.position,yaw=b.root.rotation.y;let om=cl(turn(goal,yaw)*4,-bend,bend);
   for(const a of this.live)if(a!==q){const e=a.b.root.position,dx=e.x-o.x,dz=e.z-o.z,d=Math.hypot(dx,dz);if(d<1.9){const s=turn(Math.atan2(dx,dz),yaw);if(Math.abs(s)<1.5){om-=Math.sign(s||1)*(1.9-d)*4.5;if(d<1.1&&Math.abs(s)<.7)want*=.55}}
@@ -137,9 +140,9 @@ export class Mind extends Foe{
   if(F.state==='dodge'&&F.st<F.rule.ROLL.safe){q.met=true;this.passed={id:q.id,t:F.clock};this.note('through',{id:q.id});this.say('through',q);return false}
   const s=Math.sin(b.root.rotation.y),c=Math.cos(b.root.rotation.y),e=(p.x-o.x)*c-(p.z-o.z)*s<0?-1:1,x=s+c*e*.6,z=c-s*e*.6,l=Math.hypot(x,z),due={cd:+Math.max(0,F.cd).toFixed(3),was:F.state,st:+F.st.toFixed(3)};q.met=true;
   if(!F.wound(x/l,z/l,{big:.95,dmg:W.dmg,again:false,from:q.id}))return b.state!=='charge';q.hit=true;q.cool=1.4+R();b.play('hop',{x:-s,z:-c});this.note('hit',{id:q.id,hp:F.hp,...due});this.say('wounds',q,{hp:F.hp});return true}
- // into one of his own: both lie there
+ // into one of his own: he lies there, and often enough the other as well
  ram(q){for(const a of this.live)if(a!==q&&!a.bed&&!['hop','knock'].includes(a.b.state)&&touching(q.b,a.b)){if(!q.past&&a.b.state==='charge'&&!a.past&&this.dist(q)<2.2)continue;const o=q.b.root.position,e=a.b.root.position,x=e.x-o.x,z=e.z-o.z,l=Math.hypot(x,z)||1,f=q.b.root.rotation.y;if((x*Math.sin(f)+z*Math.cos(f))/l<.2)continue;
-   const m=V((o.x+e.x)/2,o.y+.6,(o.z+e.z)/2);if(a.b.fell)a.b.flinch(x/l,z/l,1.2);else a.b.play('knock',{x:x/l,z:z/l,k:1.05,over:true});a.pair=null;this.harm(a,20,x/l,z/l);this.crash(q,'wheel',m,a);return true}return false}
+   const m=V((o.x+e.x)/2,o.y+.6,(o.z+e.z)/2);if(a.b.fell)a.b.flinch(x/l,z/l,1.2);else a.b.play('knock',{x:x/l,z:z/l,k:1.25,over:a.b.state==='charge'||a.b.state==='wind'||R()<.3});a.pair=null;this.harm(a,20,x/l,z/l);this.crash(q,'wheel',m,a);return true}return false}
  crash(q,into,m,other){const b=q.b,f=b.root.rotation.y,o=b.root.position,s=Math.sin(f),c=Math.cos(f);m??=V(o.x+s*.6,o.y+.6,o.z+c*.6);b.impact(m.x,m.z,1);b.vel.set(-s*2.2,0,-c*2.2);b.play('fall');q.v=0;q.pair=null;q.cool=1;this.note('crash',{id:q.id,into,with:other?.id});this.say('crash',q,{into,with:other?.id,x:m.x,z:m.z,strength:1});this.splinters(m,s,c,into==='wheel'?34:22);this.world.weather?.burst?.({x:m.x,y:o.y,z:m.z,r:.5,k:.9,dx:-s,dz:-c});this.jolt(s,c,into==='wheel'?9:7,m);this.harm(q,into==='wheel'?20:14,-s,-c)}
  // the others: nobody stands inside of another, and none in the hero
  meet(dt){const L=this.live;for(let i=0;i<L.length;i++)for(let j=0;j<i;j++)if(!L[i].bed&&!L[j].bed&&touching(L[i].b,L[j].b)){const a=L[i].b.root.position,b=L[j].b.root.position,x=b.x-a.x,z=b.z-a.z,l=Math.hypot(x,z)||1,e=dt*1.5;if(this.free(a.x-x/l*e,a.z-z/l*e,a.y)){a.x-=x/l*e;a.z-=z/l*e}if(this.free(b.x+x/l*e,b.z+z/l*e,b.y)){b.x+=x/l*e;b.z+=z/l*e}}}
@@ -147,8 +150,8 @@ export class Mind extends Foe{
 
  /* ---- being struck ---- */
  // b: the blow of a weapon (weapons.js): {dmg,way:[x,z],weight,p,crit,strike}
- strikes(q,s){if(q.dead)return;const b=q.b,[x,z]=s.way,k=s.weight;this.splinters(V(...s.p),x,z,10+16*k*(s.crit?1.5:1));this.say('struck',q,{dmg:s.dmg,crit:s.crit,weight:k,weapon:s.strike?.weapon,p:s.p});if(this.mode==='sleep'||q.bed)this.rouse(q);q.hp-=s.dmg;if(q.hp<=0)return this.kill(q,x,z,k);b.flinch(x,z,.6+.5*k);
-  /* a light cut only shakes him, a heavier one throws him off his line, a heavy one off his rim */q.poise+=k;if(b.fell||b.state==='rise')return;const over=k>=1.9||b.state==='charge'&&k>=.9;if(over||q.poise>=.95){q.poise=0;q.pair=null;q.v=0;q.cool=Math.max(q.cool,.6);b.play('knock',{x,z,k:cl(.55+.3*k,.6,1.25),over});if(over)this.note('toppled',{id:q.id})}}
+ strikes(q,s){if(q.dead)return;const b=q.b,[x,z]=s.way,k=s.weight;this.splinters(V(...s.p),x,z,10+16*k*(s.crit?1.5:1));this.say('struck',q,{dmg:s.dmg,crit:s.crit,weight:k,weapon:s.strike?.weapon,p:s.p});if(this.mode==='sleep'||q.bed)this.rouse(q);if(this.live.length>1)this.next=Math.min(this.next,.12)/* he is busy with one of them: that is when the others come */;q.hp-=s.dmg;if(q.hp<=0)return this.kill(q,x,z,k);b.flinch(x,z,.6+.5*k);
+  /* a light cut only shakes him, a heavier one shoves him and spoils what he was about to do, a heavy one throws him off his rim. What comes on top of it sends him rolling: he is light, and is back among the others before the third blow */q.poise+=k;if(b.fell||b.state==='rise')return;const over=k>=1.9||b.state==='charge'&&k>=.9,far=q.poise>=1.35;if(!(over||far||k>=.75||q.poise>=.95&&b.state==='wind'))return;q.pair=null;q.v=0;q.cool=Math.max(q.cool,.6);b.play('knock',{x,z,k:over?cl(.75+.45*k,.8,1.6):far?3.4:.7,over});if(over)this.note('toppled',{id:q.id});q.flung=far&&!over;if(over)q.poise=0;else if(far)q.poise=.95}
  rouse(q){if(this.mode==='sleep')this.wake();q.late=0}
  // harm of their own making: it never kills, the last blow is the hero's
  harm(q,d,x,z){if(q.dead)return;q.hp=Math.max(1,q.hp-d);q.b.flinch(x,z,1)}
@@ -168,7 +171,7 @@ export class Mind extends Foe{
  // wood as dry as this breaks into splinters, straw of the ropes and dust
  splinters(m,x,z,n){const g=this.fx.g,l=Math.hypot(x,z)||1;x/=l;z/=l;for(let i=0;i<n;i++){const v=1+R()*5,k=R();g.bit(m.x+pn()*.12,m.y+pn()*.25,m.z+pn()*.12,x*v+pn()*2,.8+R()*4,z*v+pn()*2,.6+R()*1.0,k<.55?.010+R()*.012:.008+R()*.005,k<.55?2:k<.85?4:1,1.2)}for(let i=0;i<n*.22;i++)g.puff(m.x+pn()*.15,m.y+pn()*.2,m.z+pn()*.15,x*(1+R()*2)+pn()*.8,.3+R()*.9,z*(1+R()*2)+pn()*.8,.6+R()*.6,.14+R()*.18,.34)}
  // the warning: the rim spins in the sand and throws it far behind, with sparks where the iron finds stone. It grows until he comes
- dig(q,dt){const b=q.b,o=b.root.position,f=b.root.rotation.y,s=Math.sin(f),c=Math.cos(f),k=cl(b.t/SMALL.wind),A=this.world.weather,g=this.fx.g;q.grit=(q.grit||0)+dt*(30+130*k);for(;q.grit>1;q.grit--){const v=2+R()*5*k,u=pn()*.10,w=pn()*1.1;if(R()<.35)A?.puff?.(o.x-s*.3+c*u,o.y+.08,o.z-c*.3-s*u,-s*v*.6+c*w*.5,.5+R()*1.6*k,-c*v*.6-s*w*.5,.20+.24*R(),.8+R()*.8,.30);else if(R()<.5)A?.grain?.(o.x-s*.25+c*u,o.y+.04,o.z-c*.25-s*u,-s*v+c*w,1+R()*3.4*k,-c*v-s*w,.005+.007*R());else if(k>.35)g.bit(o.x-s*.25+c*u,o.y+.05,o.z-c*.25-s*u,-s*v*1.2+c*w,.6+R()*2.6*k,-c*v*1.2-s*w,.25+R()*.5,.0035+R()*.003,1,1.6)}}
+ dig(q,dt){const b=q.b,o=b.root.position,f=b.root.rotation.y,s=Math.sin(f),c=Math.cos(f),k=cl(b.t/SMALL.wind),A=this.world.weather,g=this.fx.g;b.min=.25+.75*cl(k*1.35)/* red from the start, and full before he goes */;const jet=Math.floor(k*3.99);if(jet>q.jet){q.jet=jet;A?.burst?.({x:o.x-s*.35,y:o.y,z:o.z-c*.35,r:.16,k:.22+.10*jet,dx:-s*(1.6+jet*.7),dz:-c*(1.6+jet*.7),up:1.5+jet*.35})}q.grit=(q.grit||0)+dt*(30+130*k);for(;q.grit>1;q.grit--){const v=2+R()*5*k,u=pn()*.10,w=pn()*1.1;if(R()<.35)A?.puff?.(o.x-s*.3+c*u,o.y+.08,o.z-c*.3-s*u,-s*v*.6+c*w*.5,.5+R()*1.6*k,-c*v*.6-s*w*.5,.20+.24*R(),.8+R()*.8,.30);else if(R()<.5)A?.grain?.(o.x-s*.25+c*u,o.y+.04,o.z-c*.25-s*u,-s*v+c*w,1+R()*3.4*k,-c*v-s*w,.005+.007*R());else if(k>.35)g.bit(o.x-s*.25+c*u,o.y+.05,o.z-c*.25-s*u,-s*v*1.2+c*w,.6+R()*2.6*k,-c*v*1.2-s*w,.25+R()*.5,.0035+R()*.003,1,1.6)}}
  start(q){const o=q.b.root.position,f=q.b.root.rotation.y;this.world.weather?.burst?.({x:o.x-Math.sin(f)*.4,y:o.y,z:o.z-Math.cos(f)*.4,r:.35,k:.55,dx:-Math.sin(f)*2.2,dz:-Math.cos(f)*2.2,up:.8})}
  heard(q,e){if(!this.f)return;const w=this.world.weather,o=q.b.root.position;if(e.name==='crashes'){w?.burst?.({x:e.x??o.x,y:o.y,z:e.z??o.z,r:.6,k:q.dead?1.2:.8});this.jolt(0,1,q.dead?7:5,o)}else if(e.name==='breaks')this.splinters(V(o.x,o.y+.6,o.z),q.b.dirX||0,q.b.dirZ||0,30);
   if(e.name==='crashes'&&q.homed){q.homed=false;this.lay(q);q.hp=q.max;this.say('home',q);if(this.live.every(a=>a.bed)){this.mode='sleep';this.F.go('sleep')}}for(const fn of this.ears)fn(e.name,{...e,id:q.id,x:e.x??o.x,z:e.z??o.z})}
