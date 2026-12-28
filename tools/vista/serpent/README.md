@@ -100,7 +100,7 @@ Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, n
 | Fire head, near / far | 46,057 / 15,000 |
 | All of her at her fullest / what throws shadows | about 210,000 / 18,778 |
 
-Processor: .46 ms a picture (the slowest of a hundred 1.6). Graphics card: her second look is not measured yet, other programs kept the card busy that day; her first look cost .1 to .6 ms at 2560x1440, High, RTX 4070.
+Processor: .46 ms a picture (the slowest of a hundred 1.6). Graphics card, 2560x1440, High, RTX 4070, both heads threatening before the game's camera: 10.3 ms the whole picture with her, 10.0 without, so about .3 ms (the fastest quarter of 10 samples each; the card was not idle all the time).
 
 ## Done
 
