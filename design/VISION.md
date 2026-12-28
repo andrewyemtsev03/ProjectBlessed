@@ -1,8 +1,11 @@
 # Project Blessed
 A grim, realistic, hand-crafted dark fantasy action RPG for players who want weighty combat, spectacle and freedom in a big open world. Owner judges by playing. Nothing is final until they play and approve. Quality first, fast iteration matters.
 
+## Ground items
+Owner wants every on-screen dropped weapon and relic labelled at all distances, even in combat. Hover a name for the matching card. Keep pickup prompts in range and preserve comparison and combat controls. This supersedes earlier relic-only scope.
+
 ## Relic drops
-Owner approved Moth Lantern and likes existing relic UI art. Stop modelling physical relic items. Working interpretation of owner's wording: represent pickups with a tasteful original ground marker and readable name at the drop, inspired by PoE2 loot readability, plus G in range. Preserve approved cards, comparisons, equipped icons and real 3D skill effects. Keep existing assets saved. Review a relic-only sample before extending to other items. This supersedes earlier physical item guidance.
+Owner approved Moth Lantern and likes existing relic UI art. Stop modelling physical relic items. Working interpretation of owner's wording: represent pickups with a tasteful original ground marker and readable name at the drop, inspired by PoE2 loot readability, plus G in range. Preserve approved cards, comparisons, equipped icons and real 3D skill effects. Keep existing assets saved.  This supersedes earlier physical item guidance.
 
 ## Player health and relic HUD
 Owner chose The Benediction, “this one is perfect”. Use design/approved/health-orb-the-benediction.png directly. Preserve the angelic knight, blessing gesture, arch, feathers, bronze and gold frame and deep red glass. Animate blood inside with clear low health and exact HP. Adjacent matching relic icon shows F, readiness and cooldown. Preserve approved cards, comparison, combat controls and boss bars. No shield mechanic. Supersedes earlier health concepts.
