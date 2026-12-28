@@ -11,7 +11,7 @@ export class RelicHand{
   w.early.push(()=>this.step());w.shine.push((p,tD)=>this.bits.draw(p,tD))}
  follow(H){this.H=H;H.on((k,d)=>this.told(k,d))}
  // one of its arms for one of the rules'
- take(a){const free=fn=>this.arms.find(x=>!x.busy&&fn(x)),own=x=>x.md.kind===a.kind,big=x=>a.size<1.2||x.md.kind!=='far';let q=this.arms.find(x=>x.busy===a)||free(x=>own(x)&&!!x.md.left===a.left)||free(own)||free(big)||free(()=>true);if(q&&!q.busy){q.busy=a;q.age=0;q.first=true;q.more=undefined;q.held=false;q.lift=0;for(const r of q.ropes)r.live=false}return q}
+ take(a){const free=fn=>this.arms.find(x=>!x.busy&&fn(x)),own=x=>x.md.kind===a.kind,big=x=>a.size<1.2||x.md.kind!=='far';let q=this.arms.find(x=>x.busy===a)||free(x=>own(x)&&!!x.md.left===a.left)||free(own)||free(big)||free(()=>true);if(q&&!q.busy){q.busy=a;q.age=0;q.first=true;q.bent=undefined;q.held=false;q.lift=0;for(const r of q.ropes)r.live=false}return q}
  told(k,d){const f=this.flood,c=this.H.now,fx=this.w.fx;
   if(k==='flood'){f.begin(d.at,d.e.reach??14);const s=Math.sin(d.yaw),q=Math.cos(d.yaw),x=d.at.x+s*.45,z=d.at.z+q*.45,y=this.y(x,z,d.at.y);this.quake(d.at,.5);f.drop(x,z,.5,.10);this.splash(x,y,z,.35,46,2.6,18)}
   else if(k==='breaks'){const b=d.arm.base,q=this.take(d.arm);if(q)q.broke=0;const S=d.arm.size,n=this.H.now.arms.length>4?.62:1;this.quake(b,.75*Math.min(1,S));f.drop(b.x,b.z,.95*S,.16);f.drop(b.x,b.z,.45*S,.10);this.splash(b.x,b.y,b.z,.62*S,620*n*S,10.5*S**.5,560*n*S);for(let i=0;i<6*n;i++)fx?.g?.puff(b.x+pn()*.6*S,b.y+.2,b.z+pn()*.6*S,pn()*1.2,.8+R(),pn()*1.2,.7+R()*.6,(.3+R()*.25)*S,.25)}
@@ -38,10 +38,11 @@ export class RelicHand{
   c.arms.forEach((a,i)=>{const b=a.base;/* the water swells where one is coming */if(a.phase==='under'){const k=ss(a.born-.24,a.born,c.t);if(k>0&&c.front>f.way(b.x,b.z))f.swell(i,b.x,b.z,.42*k*k*a.size,(.55+.35*k)*a.size);return}if(a.phase==='gone')return;const q=this.take(a);if(!q)return;this.draw(q,a,c,i,t,dt)});this.bits.flush()}
  draw(q,a,c,i,t,dt){const f=this.flood,b=a.base,S=a.size,g0=a.grip,m=aim(a),hold=a.phase==='hold',W=q.wet;q.show(true);q.age+=dt;q.slip=a.loose||0;const pull=hold?a.pull:0;q.strain=(q.strain??0)+((hold?.45+.55*pull:a.phase==='open'?.2:.12)-(q.strain??0))*(1-Math.exp(-dt*8));
   q.pose(dt,{base:b,size:S,low:a.low,...m,out:a.out,close:a.close,r:g0.r,limb:g0.ax!==undefined,touch:a.air?null:g0.touch,strain:q.strain,slip:q.slip,t,seed:a.seed});
-  // the swell falls back as a wave, and as long as it stands there it stirs the water
-  if(q.age<.30)f.swell(i,b.x,b.z,.30*S*(1-q.age/.30)**2,(.9+q.age*2)*S);if(dt>0){const u=q.rippled=(q.rippled??0)-dt;if(u<0){q.rippled=.11+R()*.16;const k=a.phase==='rise'||a.phase==='sink'?1:.35+.65*pull;f.drop(b.x+pn()*.25*S,b.z+pn()*.25*S,.36*S,.030*k)}}
+  /* black water is drawn up along it as it comes out, hangs on it as long as it stands there, rises and falls as it strains, and goes down with it: nobody sees where the arm begins */{const k=a.phase==='sink'?1-ss(.25,1,a.q):1,w=ss(0,.25,q.age),y=(.50+.75*Math.exp(-q.age*2.2)+.10*Math.sin(t*2.3+a.seed*40)*(.4+pull))*w*k;f.swell(i,b.x+(q.elbow.x-b.x)*.10,b.z+(q.elbow.z-b.z)*.10,y*S,(.80+.10*Math.sin(t*1.7+a.seed*70))*S)}
+  // and as long as it stands there it stirs the water
+  if(dt>0){const u=q.rippled=(q.rippled??0)-dt;if(u<0){q.rippled=.11+R()*.16;const k=a.phase==='rise'||a.phase==='sink'?1:.35+.65*pull;f.drop(b.x+pn()*.25*S,b.z+pn()*.25*S,.36*S,.030*k)}}
   // it comes out streaming and dries only slowly; the earth falls off it
-  W.x=.42+.58*Math.exp(-q.age*.45);W.y=.35+1.5*Math.exp(-q.age*1.3);W.z=this.before(q,W.z,dt);
+  W.w=this.y(b.x,b.z,b.y)+f.thick;W.x=.42+.58*Math.exp(-q.age*.45);W.y=.35+1.5*Math.exp(-q.age*1.3);W.z=this.before(q,W.z,dt);
   const g=this.y(b.x,b.z,b.y),fall=(kind,n,size)=>{for(q[kind]=(q[kind]??0)+n*dt;q[kind]>=1;q[kind]--){const u=R(),x=this.v;if(R()<.5)x.lerpVectors(q.elbow,q.wristAt,u);else x.set(b.x,b.y,b.z).lerp(q.elbow,.15+.85*u);if(x.y<g+.3)continue;const r=.42*S;f.on&&kind===WATER&&R()<.10&&f.drop(x.x,x.z,.10,.010);this.bits.throw(kind,x.x+pn()*r,x.y-.2-R()*.25,x.z+pn()*r,pn()*.35,-.2-R()*.6,pn()*.35,size*(.5+1.2*R()*R()),g,kind===EARTH?.12:0)}};const less=S*(c.arms.length>4?.6:1);fall(WATER,less*((a.phase==='sink'?90:34)+620*Math.exp(-q.age*1.9)),.015);fall(EARTH,less*(5*pull+190*Math.exp(-q.age*2.3)),.055);
   // the torn ground round it
   const h=q.heap,k=a.phase==='sink'?1-ss(.35,1,a.q):ss(0,.10,q.age);h.visible=true;h.position.set(b.x,b.y-.34*(1-k)-.02,b.z);h.rotation.y=a.seed*TAU;h.scale.set((.75+.25*k)*S,(.35+.65*k)*S,(.75+.25*k)*S);for(const m of h.children)m.userData.wet=W}

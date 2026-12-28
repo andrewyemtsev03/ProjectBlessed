@@ -12,5 +12,6 @@ fn moonHue(p:vec3f)->vec3f{return vec3f(1.);}
 // all the fires together on something that no lamp counts for: bounced rays, flakes
 fn waxOn(p:vec3f,n:vec3f)->vec3f{return F.uWaxC.rgb*field(p+n*.4).r*(.55-.25*n.y);}
 fn waxIn(p:vec3f)->vec3f{return F.uWaxC.rgb*field(p).r;}
-// what the ring sends into the middle, from all sides and low: it stands on whatever stands upright, not on the ground
-fn aglow(p:vec3f,n:vec3f)->vec3f{return F.uWaxC.rgb*field(p+n*.3).r*F.uWaxC.w*(.16+.84*sqrt(sat(1.-n.y*n.y)));}
+// what the ring sends into the middle, from all sides and low: it stands on whatever stands upright, not on the ground. Over the roof of the volume (10.9 m) it goes on getting weaker as it does below it, instead of ending there: a giant's arm is taller than that
+fn overhead(p:vec3f)->f32{let r=F.uWaxO.y+1./F.uWaxS.y-.2;if(p.y<=r){return field(p).r;}return field(vec3f(p.x,r,p.z)).r*(144.+r*r)/(144.+p.y*p.y)*exp((r*r-p.y*p.y)*.0035);}
+fn aglow(p:vec3f,n:vec3f)->vec3f{return F.uWaxC.rgb*overhead(p+n*.3)*F.uWaxC.w*(.16+.84*sqrt(sat(1.-n.y*n.y)));}
