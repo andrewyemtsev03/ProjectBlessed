@@ -45,7 +45,7 @@ export class Crater{
  // thrown up by c.up metres and falling to where it will lie, as anything heavy does
  fling(c){c.Y=c.y*c.a;c.v=Math.sqrt(2*G*c.up*c.a);c.fly=c.k<2?.1:(c.v+Math.sqrt(Math.max(c.v*c.v-2*G*c.Y,1e-4)))/G}
  // what a heavy body lies on (or who must not be hidden behind it) does not fly: k(x,z,r) says how much of the throw is left
- hold(k){for(const c of this.cells){const[x,z]=this.out(...c.c),q=k(x,z,c.size*.6);if(q<1){c.up*=q;c.spin*=.3+.7*q;this.fling(c)}}}
+ hold(k,lain){for(const c of this.cells){const[x,z]=this.out(...c.c),q=k(x,z,c.size*.6);if(q<1){c.up*=q;c.spin*=.3+.7*q;if(lain){c.tilt*=.45;c.lean*=.45}this.fling(c)}}}
  // begins. at: where his foot strikes, in the world. firm(x,z,r): 0 where the ground has to hold (a post stands there), 1 where it may break
  // aim() is all of it that can be known while his leg is still up, strike() the blow itself
  aim(at,yaw=0,firm=null,seed=Math.random()*1e6|0){this.at={x:at.x,y:at.y,z:at.z};this.co=Math.cos(yaw);this.si=Math.sin(yaw);this.roll(seed);if(firm)for(const c of this.cells){const[x,z]=this.out(...c.c);c.a=firm(x,z,c.size*.55);this.fling(c)}this.plan=null}
@@ -72,6 +72,8 @@ export class Crater{
  top(i,u,v,M){const o=i*12,C=this.co,S=this.si,a=this.at,wx=a.x+u*C-v*S,wz=a.z+u*S+v*C;let p=u,q=v;for(let n=0;n<2;n++){const dx=wx-(M[o]*p+M[o+2]*q+M[o+3]),dz=wz-(M[o+8]*p+M[o+10]*q+M[o+11]);p+=dx*C+dz*S;q+=-dx*S+dz*C}return M[o+4]*p+M[o+6]*q+M[o+7]}
  // the same for a body as wide as r, without the steps
  rest(x,z,r=.2){if(!this.on)return 0;let s=this.lift(x,z)*2;for(let i=0;i<6;i++)s+=this.lift(x+Math.cos(i*1.047)*r,z+Math.sin(i*1.047)*r);return s/8}
+ // and for somebody so long that she lies over many slabs at once: the shape of the hole alone, without its steps
+ bowl(x,z){if(!this.on)return 0;const r=Math.hypot(x-this.at.x,z-this.at.z),D=STOMP.deep,T=this.T;if(r>8.3||T<=STOMP.hush)return 0;const X=[.6,1.65,2.95,4.4,5.8,7.05,8.3];let i=0;while(i<6&&r>X[i])i++;const v=i>=6?0:LEVEL[i],u=i?LEVEL[i-1]:v,y=i?u+(v-u)*(r-X[i-1])/(X[i]-X[i-1]):v,t=STOMP.hush+r/STOMP.run;return(y*D+.05*(1-ss(7,8.3,r)))*ss(t,t+.42,T)*(1-s5((T-STOMP.heal-.75-(1-r/8)*.9)/2.6))}
  /* ---- clods ---- */
  // where they start, fly to and stay lying. One list of plain numbers, sixteen for each: place and moment of the start | way, size | when it strikes first, when it lies, the slab it lies on (127: none), its own number | where it lies, as seen from that slab, and when it goes under
  // Two thousand of them are too much for one picture: each call works out `some` more, until it says so (done)
@@ -87,7 +89,7 @@ export class Crater{
  // Soil that goes up where the front runs, finger by finger; the lumps in it are worked out on the card (gpu/wgsl/stomp-crumb.wgsl). Sixteen numbers each: where its foot is, and when it starts | how high it goes (about a quarter of this in metres), how fast outwards, how wide, 1 | which way is outwards, -, - | -, its own number, what it is (0 soil, 1 frost, 2 ash, 3 a puff from something that comes down), how high its foot stands over where the ground was
  // see(x,z): 1, or less where it would hide him. ground(x,z): the rules' ground
  sprays(ground,see){const R=this.R,L=[],a=this.at,add=(x,z,t0,rise,out,wide,life,ex,ez,lean,torn,kind,up=0)=>L.push([x,(ground?.(x,z)??a.y)+up,z,t0,rise,out,wide,life,ex,ez,lean,0,torn,R(),kind,up]);
-  /* under his foot */for(let i=0;i<20;i++){const q=(i+R()*.6)/20*TAU*(i<8?2.5:1.667),ex=Math.cos(q),ez=Math.sin(q),late=i>7,r=.35+R()*.35,s=see?.(a.x+ex*1.4,a.z+ez*1.4)??1;if(s<.6&&late)continue;add(a.x+ex*r,a.z+ez*r,late?STOMP.hush+R()*.03:R()*.03,(late?6+R()*6:2.2+R()*2)*(.15+.85*s),late?3.4+R()*2.4:1.6+R(),late?1.2+R()*.7:.7+R()*.4,1,ex,ez,0,0,0,late?-.25:0)}
+  /* under his foot */for(let i=0;i<20;i++){const q=(i+R()*.6)/20*TAU*(i<8?2.5:1.667),ex=Math.cos(q),ez=Math.sin(q),late=i>7,r=.35+R()*.35,s=see?.(a.x+ex*1.4,a.z+ez*1.4)??1;if(s<.6&&late)continue;add(a.x+ex*r,a.z+ez*r,late?STOMP.hush+R()*.03:R()*.03,(late?9+R()*8:2.2+R()*2)*(.15+.85*s),late?6.5+R()*3:1.6+R(),late?1.2+R()*.7:.7+R()*.4,1,ex,ez,0,0,0,late?-.25:0)}
   /* what goes up between it and the edge falls back soon, so that one sees the hole */for(const r0 of [1.5,2.7,4.0]){const n=Math.round(TAU*r0/1.5),p=R();for(let i=0;i<n;i++){const q=(i+p+(R()-.5)*.6)/n*TAU,ex=Math.cos(q),ez=Math.sin(q),r=r0+(R()-.5)*.9,x=a.x+ex*r,z=a.z+ez*r,s=see?.(x,z)??1;add(x,z,when(r)+R()*.05,(3+R()*5)*(.2+.8*s),3+R()*3,1.1+R()*.8,1,ex,ez,0,0,0,-.2)}}
   /* THE CURTAIN: as when something heavy falls into water. All round the edge of the hole the ground stands up in a crown of tongues, tall ones and low ones, leans outwards and runs away from him, comes down again ten, twelve metres off. No tongue like its neighbour */const L1=[0,1,2,3,4].map(()=>R()*9),lump=q=>.5+.5*(.55*Math.sin(q*3+L1[0]+Math.sin(q*2+L1[1]))+.45*Math.sin(q*7+L1[2]+1.3*Math.sin(q*3+L1[3])));for(const [r0,h,n] of [[5.0,.80,46],[6.1,1,64],[7.1,.92,70]]){const p=R();for(let i=0;i<n;i++){const q=(i+p+(R()-.5)*.8)/n*TAU,ex=Math.cos(q),ez=Math.sin(q),r=r0+(R()-.5)*.8,x=a.x+ex*r,z=a.z+ez*r,s=see?.(x+ex*2,z+ez*2)??1,b=lump(q)*.65+R()*.35;if(s<.97&&i%2)continue;
    add(x,z,when(r)+R()*.05,(5.6+15.5*b*b+R()*2)*h*(.12+.88*s),6.2+R()*3.4+b*1.6,(.55+R()*.75+.35*b),1,ex,ez,0,0,0,-.1)}}
