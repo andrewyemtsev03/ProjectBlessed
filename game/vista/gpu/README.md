@@ -138,6 +138,8 @@ With the field open, its outer belt, the lanes and the new torch (other programs
 
 **What it costs.** 2560 x 1440, High, RTX 4070, bursts of 90 pictures one after the other as fast as they come. The card to itself (13 % and .7 GB before the page opened), with her first model: she hunts him 133 pictures a second, hems him in 114, both heads breathe 108. With her second model the card was never free again; other test browsers were open and still in that moment (4 to 14 % right after): asleep 107 to 130, hunting 91 to 114, hemmed in 92 to 108, both breathe 89 and 120. The waking 94 to 130 in one go while others drew, single bursts after a pause down to 77 (the low eye looks into much wheat at once: `lean` in `field-wheat.js` keeps less of it in its full shape meanwhile). While others really work the card: 60 to 105. Last run, with crown and sounds (0 % and 2.9 GB before the page opened, others came and went after that): both breathe 117, 120, 102, and 90 and 81 while others drew, hunting 100 to 119 with one 88, hemmed in 93 to 106, the waking 92 to 108, at the start 109 to 121. The script takes 3.5 to 5 ms of a picture. With her in it the field is worked out at .76 of the screen and sharpened up (`lives()` in `field.js`; `?full`: at 1).
 
+Two savings since: while only small flames lick from her mouth (`fire` up to .5, that is all the time she hems him in) her gas is worked out some 52 times a second and not in every picture, .40 > .20 ms in the middle; and seen from low down, as in the waking, less of the wheat stands in its full shape (`lean` in `field-wheat.js`), 2.08 > 1.86 ms.
+
 **Looking at it.** `SERPENT.show(name)` in the console plays any of `SERPENT` moves: `wake`, `breath_ice`, `breath_fire`, `breath_both`, `hem`, `loop`, `chase`, `hunt`, `die`, `sleep`.
 
 ## The red canyon court
@@ -276,7 +278,7 @@ What an effect is on this renderer:
 
 - They run on real time, not on the fight's: a blow that holds time (`stop`) holds the bodies, while sparks and fire fly on. Only the streak of the blade hangs with it (.2 of the pace).
 - A light as sudden as the catch left black squares on the ground: the history of `taa.wgsl` was held to colours it had never seen. `pipeline.sudden` (from `fx.sudden`) sets `uCut` to .4 for those pictures: tighter clamp, quicker blend. 1 is still a cut, 0 nothing.
-- Both lamps lie parked far below the ground when nothing burns and cost nothing then. Only places with a `fight:'hit'` lamp get them.
+- Both lamps lie parked far below the ground when nothing burns and cost nothing then. Only places with a `fight:'hit'` lamp get them. While the thrown fire outshines it, whoever burns gets no lamp of his own.
 - At 2560 x 1440, High, his own passes in the vault: the gout at its peak .44 ms (light .15, fire .11, shadows .09, gas .05, glass .02, flames .01), a burning enemy .05 to .07 ms, the catch .17 to .2 ms for a fifth of a second.
 
 ### Bringing the next ones in
