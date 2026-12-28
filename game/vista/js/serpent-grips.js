@@ -8,7 +8,7 @@ import {LONG,ROWS,SEAT as SITS,ROOT,HEAD,LINK,JOINTS} from './serpent-spine.js';
 /* as five() in serpent-spine.js: a turn between five of them */const five=(q,u)=>{const x=u*4,i=Math.min(3,Math.floor(x)),t=x-i,a=q[Math.max(0,i-1)],b=q[i],c=q[i+1],d=q[Math.min(4,i+2)];return .5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t)};
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),TAU=Math.PI*2,NF=72,DS=.10,NS=Math.ceil(LONG/DS)+1;
 /* a head: so far behind the snout the palm lies, how big the hand; the nape behind it */
-const CROWN={at:2.25,size:1.75,slant:.62},NAPE={at:5.5,size:1.22,slant:0},FROM=8.6,EACH=1.6;
+const CROWN={at:2.95,size:1.75,slant:.62},NAPE={at:5.5,size:1.22,slant:0},FROM=8.6,EACH=1.6;
 export class SerpentGrips{
  constructor(s){this.s=s;const k=s.skin,F=k.F,U=new Uint32Array(F.buffer,F.byteOffset,F.length),h=k.info.heads.ice.hinge,shut=[.45*.9,.45*.9],R=this.R=new Float32Array(NS*NF),put=(x,y,s)=>{const i=Math.round(s/DS),j=Math.round((Math.atan2(x,y)/TAU+1)*NF)%NF,r=Math.hypot(x,y);if(i>=0&&i<NS&&r>R[i*NF+j])R[i*NF+j]=r};
   /* how far out her skin stands, every five degrees round and every ten centimetres along, mouth shut. Without tongue, eyes, icicles and drool */for(let v=0;v<k.n;v++){const o=v*8,w=U[o+7],kind=w>>>24,x=F[o],y=F[o+1],s=F[o+2];if(kind>2)continue;let Y=y,S=s;const head=s<SEAT[0]+.35?0:s>SEAT[1]-.35?1:-1;if(kind>0&&head>=0){if((w>>>8&255)>2)continue;const q=(w&255)/255;if(q>.02){const g=head?1:-1,a=q*shut[head],c=Math.cos(a),n=Math.sin(a),y1=y-h[0],z1=(s-SEAT[head])*g-h[1];Y=h[0]+y1*c+z1*n;S=SEAT[head]+(h[1]+z1*c-y1*n)*g}}put(x,Y,S)}
