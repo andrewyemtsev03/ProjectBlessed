@@ -13,6 +13,9 @@ Owner says the hold still feels weak. Make the hero visibly bear the growing wei
 ## Disk cleanup requested
 At the next break after the current development batch, before starting another heavy batch, inventory and clear verified disposable project test caches and intermediate render files. Initial free space C 13.45 GiB, A 95.34 GiB. Preserve active files, artists' folders, source assets, owner files, final media, saved work and studio copies. Confirm uncertain deletions with owner. Measure and report actual reclaimed space.
 
+## Field scarecrows
+Owner wants a few hand-placed Scythecrows spaced well apart in the outer wheat around the serpent. Start with five, keep normal fight and escape routes clear. Look like dead weathered farm effigies, no glow or signs of life. Never jump, chase or react to proximity. A player hit triggers a single immediate planted 360-degree scythe counter, then stillness. Immediate Space after the hit must reliably dodge it even with heavy attacks. Test against staying in reach. Preserve the field and serpent.
+
 ## Active work
 Owner resumed full development. Priorities are natural serpent motion, playable Hanged Man's Hand, Giant's Bone and Moth Lantern, then the grab and remaining roadmap. Preserve the latest integrated game. Thorn-iron grows and reddens to 150%, 210%, 275% after 0.60, 1.20, 1.80 s of holding left click, with matching reach through impact. Hero is 10% larger, broken halo lights shoulders. Gold victory after the second head settles, movement stays live. Stomp keeps grade, six seconds of stun with minimal drift. Simple 1.45s collapse, improved frost. All integrated and tested. Do not restore old versions.
 
