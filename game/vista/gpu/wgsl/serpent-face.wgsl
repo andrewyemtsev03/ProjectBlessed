@@ -12,7 +12,7 @@ fn line(p:vec3f,a:vec3f,b:vec3f)->f32{let d=b-a;let q=p-a-d*clamp(dot(p-a,d)/dot
 fn act(p:vec3f,jaw:f32,lip:vec3f)->vec3f{let ax=abs(p.x);let sd=p.x/(ax+.12);let up=1.-jaw;let m=vec3f(ax,p.y,p.z);var d=lip*A.mouth.y;let g=vec3f(sign(p.x),1.,1.);
  if(p.z>.7){
   // the ridge over the eye: heavy scales, they sink as one piece
-  let b=min(line(m,vec3f(.77,.56,1.28),vec3f(.67,.53,1.75)),min(line(m,vec3f(.67,.53,1.75),vec3f(.57,.46,2.12)),line(m,vec3f(.57,.46,2.12),vec3f(.44,.33,2.42))));d+=A.lids.z*(exp(-b/.022)*vec3f(sd*.040,-.125,.035)+exp(-b/.13)*vec3f(0.,-.045,0.));
+  let b=min(line(m,vec3f(.77,.56,1.28),vec3f(.67,.53,1.75)),min(line(m,vec3f(.67,.53,1.75),vec3f(.57,.46,2.12)),line(m,vec3f(.57,.46,2.12),vec3f(.44,.33,2.42))));d+=A.lids.z*(exp(-b/.030)*vec3f(sd*.045,-.082,.030)+exp(-b/.16)*vec3f(0.,-.030,0.));
   // the flesh round the eye
   let r=m-vec3f(.512,.312,2.0);let n=vec3f(.925,.058,.375);let h=dot(r,n);let t=r-n*h;let l=length(t);let o=t/max(l,1e-4);let on=exp(-h*h/.05);
   d-=g*t*.42*A.lids.w*exp(-dot(r,r)/.075);d.y+=A.lids.w*.050*exp(-dot(r-vec3f(.03,-.20,-.02),r-vec3f(.03,-.20,-.02))/.030);
@@ -27,10 +27,10 @@ fn act(p:vec3f,jaw:f32,lip:vec3f)->vec3f{let ax=abs(p.x);let sd=p.x/(ax+.12);let
  // what it swallows, on its way down
  if(A.flesh.y>.001&&A.flesh.y<.999){let q=A.flesh.y;let k=smoothstep(0.,.10,q)*smoothstep(1.,.85,q);let a=(p.z-1.0+q*9.)/.56;let w=.27*k*exp(-a*a)*mix(1.,smoothstep(.05,-.55,p.y),smoothstep(-.35,.45,p.z));d+=vec3f(p.x*w,p.y*w*select(.75,1.25,p.y<0.),0.);}
  // one half of the jaw before the other; and when nothing holds it any more it hangs aside
- d+=vec3f(.04*jaw*A.bone.y,.05*sd*jaw*A.bone.y,sd*(jaw*.16+up*.03*smoothstep(.4,1.4,p.z))*A.bone.y);d+=A.bone.w*jaw*vec3f(.15*max(p.z-.3,0.)*.6,-.05-.10*p.x*.5,0.);d.y-=A.bone.w*.05*up*smoothstep(.45,.9,ax)*smoothstep(.45,-.1,p.y);
+ d+=vec3f(.11*jaw*A.bone.y*smoothstep(.2,1.6,p.z),.07*sd*jaw*A.bone.y,sd*(jaw*.21+up*.03*smoothstep(.4,1.4,p.z))*A.bone.y);d+=A.bone.w*jaw*vec3f(.17*max(p.z-.3,0.),-.05-.10*p.x*.5,0.);d.y-=A.bone.w*.05*up*smoothstep(.45,.9,ax)*smoothstep(.45,-.1,p.y);
  var c=p+d;
  // the bones that carry the jaw swing out: behind it grows broad and flat, and the neck close behind looks thin
- if(A.bone.x>0.){let a=(p.z-.52)/select(.62,1.02,p.z>.52);let w=exp(-a*a)*A.bone.x;let b=(p.z+1.45)/.78;let n=exp(-b*b)*A.bone.x;c.x+=sd*w*.44*smoothstep(.10,.85,ax);c.y*=1.-.13*w;c.x*=1.-.15*n;c.y*=1.-.07*n;}
+ if(A.bone.x>0.){let a=(p.z-.52)/select(.62,1.02,p.z>.52);let w=exp(-a*a)*A.bone.x;let b=(p.z+1.45)/.78;let n=exp(-b*b)*A.bone.x;c.x+=sd*w*.54*smoothstep(.10,.85,ax);c.y*=1.-.13*w;c.x*=1.-.15*n;c.y*=1.-.07*n;}
  // wider than wide: the upper half of the skull goes up on the neck as well
  let a=A.mouth.x*.36*up*smoothstep(-.45,1.25,p.z);if(a>0.){let y=c.y-A.mouth.z;let z=c.z-A.mouth.w;c.y=A.mouth.z+y*cos(a)+z*sin(a);c.z=A.mouth.w+z*cos(a)-y*sin(a);}
  return c;}

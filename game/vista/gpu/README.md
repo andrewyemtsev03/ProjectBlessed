@@ -143,6 +143,7 @@ With the field open, its outer belt, the lanes and the new torch (other programs
 | `pupil` | 0, .42, 1 | a thread before fire .. nearly round in the dark |
 | `gape` | 0, 0, 1 | wider than `jaw` 1: the jaw drops much further, the snout goes up |
 | `lip` | 0, 0, 1 | the lip drawn up and back off the teeth |
+| `fang` | 0, 0, 1 | the long teeth swing forward sooner than the jaw would let them |
 | `spread` | 0, 0, 1 | the bones of the jaw swing out, the head grows broad and flat behind |
 | `skew` | -1, 0, 1 | one half of the lower jaw walks before the other |
 | `nostril` | -1, 0, 1 | pinched .. flared |

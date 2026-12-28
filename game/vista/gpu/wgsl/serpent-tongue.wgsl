@@ -18,7 +18,7 @@ fn jaw(p:vec2f)->vec2f{let r=p-A.c.zw;let c=cos(A.a.w);let s=sin(A.a.w);return A
  else{/* free: it bends from the notch toward where it tastes; every flick runs down it to the tips */let d0=normalize(x-b);let from_=atan2(d0.x,d0.y);let L=s-way;let to=A.b.z*.75-.12;p=vec3f(0.,x);let n=14;let ds=L/f32(n);for(var j=0;j<n;j++){let h=(f32(j)+.5)*ds;let e=smoothstep(0.,.42,h);let w=h/OUT;let pitch=mix(from_,to,e)+(.42*sin(A.c.x)*smoothstep(0.,.7,h)-1.25*sin(A.c.x-1.15)*w*w)*(1.-A.c.y);let yaw=A.b.y*.85*smoothstep(0.,.6,h)+.10*sin(A.c.x*.5)*w*(1.-A.c.y);turn=yaw;T=vec3f(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch));T=normalize(T+down*A.c.y*3.2*smoothstep(0.,.35,h));p+=T*ds;}}
  let right=vec3f(cos(turn),0.,-sin(turn));let up=normalize(cross(T,right));
  // the two tips
- let f=max(t-.70,0.)/.30;let apart=split*(.017+(.03+.25*A.b.w)*pow(f,1.35));let thin=select(1.,0.,hid)*smoothstep(.0,.25,s);let c=p+right*(apart+S.y*thin)+up*S.z*thin;let n=normalize(right*S.y/.0016+up*S.z/.0005+right*1e-4);
+ let f=max(t-.70,0.)/.30;let apart=split*(.022+(.03+.30*A.b.w)*pow(f,1.35));let thin=select(1.,0.,hid)*smoothstep(.0,.25,s);let c=p+right*(apart+S.y*thin)+up*S.z*thin;let n=normalize(right*S.y/.0029+up*S.z/.0004+right*1e-4);
  var P=C.P.xyz+(R*c.x+U*c.y)*C.P.w+F*(c.z-2.4);let low=C.Y.w+.012;if(P.y<low){P.y=low+(S.z+.02)*.5;}
  let N=R*n.x+U*n.y+F*n.z;if(A.k.y==1u){oW[q]=P.x;oW[q+1u]=P.y;oW[q+2u]=P.z;}else{oW[q]=oP[q];oW[q+1u]=oP[q+1u];oW[q+2u]=oP[q+2u];}
  oP[q]=P.x;oP[q+1u]=P.y;oP[q+2u]=P.z;oN[q]=N.x;oN[q+1u]=N.y;oN[q+2u]=N.z;}
