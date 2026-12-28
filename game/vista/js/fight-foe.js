@@ -29,6 +29,8 @@ export class Foe{
  mid(){return 1.35}
  // a stroke of that much harm, driving him along x, z (not of length one)
  hurt(dmg,x,z){void dmg;void x;void z}
+ // the hero turned his blow aside (weapons-skills.js): for that many seconds he stands open to the answer, and here he is to show it. Comes out of the F.wound() he is just calling, which then gives back false
+ parried(sec){void sec}
  // what the stroke looks and sounds like. p: where steel meets him, o: its way, D: 1 from the right, -1 from the left
  cut(p,o,crit,D){void p;void o;void crit;void D}
  // something else of his that a stroke turns to, {x,z}, and the stroke on it: true if it was struck (his fallen bell)
