@@ -9,8 +9,10 @@ const col=k=>vec3(SAND[0]*k,SAND[1]*k,SAND[2]*k);
 // three sizes of patches, turned against each other, so that no tile of the noise shows
 const clumps=(P,n3)=>({a:n3(P.mul(vec3(.21,.13,.21))).g,b:n3(vec3(P.x.mul(.74).add(P.z.mul(.31)),P.y.mul(.6),P.z.mul(.74).sub(P.x.mul(.31))).add(.4)).g,f:n3(vec3(P.x.mul(1.31).sub(P.z.mul(1.77)),P.y.mul(1.3),P.z.mul(1.31).add(P.x.mul(1.77))).add(.7)).g.mul(.6).add(n3(vec3(P.x.mul(3.97).add(P.z.mul(.83)),P.y.mul(2.3),P.z.mul(3.97).sub(P.x.mul(.83)))).r.mul(.4))});
 // dust: how much lies on what looks up. mask: the artist's fourth colour number says where the sand has buried it. floor: the slabs, on which it drifts
-export const sanded=({dust=.5,mask=false,floor=false}={})=>({al,ro,me,ao,N,P,G,s,n3,sat})=>{
+// worn: slabs that thousands of feet, oil and fire have darkened: brown and plum in broad patches, pale only where the edge of a stone has been rubbed bare. Without it paving in full sun is one even sheet
+export const sanded=({dust=.5,mask=false,floor=false,worn=0}={})=>({al,ro,me,ao,N,P,G,s,n3,sat})=>{
  const low=dot(al,vec3(.2126,.7152,.0722)).toVar(),{a,b,f}=clumps(P,n3);
+ if(worn){const w=n3(vec3(P.x.mul(.115).add(P.z.mul(.05)),.31,P.z.mul(.115).sub(P.x.mul(.05)))).r,u2=n3(vec3(P.x.mul(.29).sub(P.z.mul(.13)),.73,P.z.mul(.29).add(P.x.mul(.13)))).r,t=smoothstep(.37,.60,w.mul(.50).add(u2.mul(.38)).add(b.mul(.12))).toVar(),r=low.div(.17).clamp(.35,1.9).toVar();al.mulAssign(mix(vec3(.43,.355,.36),vec3(1.0,.925,.84),t.mul(.86).add(smoothstep(.9,1.8,r).mul(.22)).clamp(0,1)).mul(r.pow(.22)).sub(1).mul(worn).add(1));low.assign(dot(al,vec3(.2126,.7152,.0722)))}
  const up=smoothstep(.45,.96,N.y.mul(.55).add(G.y.mul(.45)));
  let k=up.mul(smoothstep(.34,.66,a.mul(.5).add(b.mul(.3)).add(f.mul(.2)).add(float(.22).sub(low).mul(.5)))).mul(dust);
  if(mask){const m=buried();k=max(k,smoothstep(floor?.46:.14,floor?.80:.60,m.add(b.sub(.5).mul(.60)).add(f.sub(.5).mul(.45)).add(float(floor?.20:.25).sub(low).mul(floor?1.1:.4))).mul(up.mul(.75).add(.25)))}
