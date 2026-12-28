@@ -1,0 +1,9 @@
+// The two painted pictures of torn earth (art/stomp-*.png) as the game reads them: colour, and beside it a picture with the slope (r,g) and the height (b), worked out from light and dark. node tools/vista/gpu/stomp-tex.mjs
+import sharp from 'sharp';import {fileURLToPath} from 'node:url';
+const here=fileURLToPath(new URL('.',import.meta.url)),out=here+'../../../game/vista/assets/relics/stomp/',N=1024;
+const blur=(a,r)=>{const b=new Float32Array(a.length),k=[];let s=0;for(let i=-r*2;i<=r*2;i++){const w=Math.exp(-i*i/(r*r));k.push(w);s+=w}const pass=(src,dst,dx,dy)=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=0;for(let i=-r*2;i<=r*2;i++)v+=src[((y+i*dy+4*N)%N)*N+(x+i*dx+4*N)%N]*k[i+r*2];dst[y*N+x]=v/s}};pass(a,b,1,0);const c=new Float32Array(a.length);pass(b,c,0,1);return c};
+for(const [from,to] of [['stomp-earth-section','earth'],['stomp-loose-soil','loose']]){const img=sharp(here+'art/'+from+'.png').resize(N,N,{fit:'fill',kernel:'lanczos3'}).removeAlpha();await img.clone().webp({quality:86}).toFile(out+to+'.webp');
+ const p=await img.raw().toBuffer(),L=new Float32Array(N*N);for(let i=0;i<N*N;i++)L[i]=Math.sqrt((p[i*3]*.3+p[i*3+1]*.59+p[i*3+2]*.11)/255);
+ /* broad light and dark is the painter's, not the ground's */const a=blur(L,1),b=blur(L,7),c=blur(L,26),h=new Float32Array(N*N);let lo=9,hi=-9;for(let i=0;i<N*N;i++){h[i]=(b[i]-c[i])*1.5+(a[i]-b[i])*.8;lo=Math.min(lo,h[i]);hi=Math.max(hi,h[i])}
+ const o=Buffer.alloc(N*N*3),S=9;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const g=(i,j)=>h[((y+j+N)%N)*N+(x+i+N)%N],dx=(g(1,0)-g(-1,0))*S,dy=(g(0,1)-g(0,-1))*S,l=Math.hypot(dx,dy,1),i=(y*N+x)*3;o[i]=(-dx/l*.5+.5)*255+.5;o[i+1]=(-dy/l*.5+.5)*255+.5;o[i+2]=Math.max(0,Math.min(1,.5+h[y*N+x]*2.2))*255}
+ await sharp(o,{raw:{width:N,height:N,channels:3}}).webp({quality:88}).toFile(out+to+'_n.webp');console.log(to,lo.toFixed(3),hi.toFixed(3))}
