@@ -2,18 +2,43 @@
 
 Forty-seven metres, a head at each end, no tail: ice at end 0, fire at end 1. After `design/approved/boss-serpent-two-heads.png`.
 
-**Look at her:** serve `game/`, open `/vista/serpent.html` (WebGPU). You stand in the wheat before the ring and she sleeps in it. Walk over the line of fire (W, shift to run): she wakes and hunts you. Keys `1`..`=`, `[`, `]`, `U B I O J K L ;` and the buttons play every move, `X` quarter speed, `V` views, `C` free camera, `1` puts her back to sleep, `B` lets her only hem you in, `;` lets her hunt. The hero cannot be hurt there and cannot hit: the rules of the fight are not hers.
+**Look at her:** serve `game/`, open `/vista/serpent.html` (WebGPU). You stand in the wheat before the ring and she sleeps in it. Walk over the line of fire (W, shift to run): she wakes and hunts you. **`1` plays the piece**: twenty-six seconds without a cut in which she watches, glides across the ring, gathers, strikes with the ice head, lies open and rises. The buttons and the keys written on them play every move (since the piece came first every key is one further on), `X` quarter speed, `V` views, `C` free camera. The hero cannot be hurt there and cannot hit: the rules of the fight are not hers.
 
 | File | Is |
 |---|---|
 | `game/vista/js/serpent.js` | her: moves, temper, the waking, the death, what others ask her for. The interface stands at the top |
 | `js/serpent-hunt.js` | her own head for a fight: hem, strike, follow, give up. `new Hunt(s)`, then `h.step(dt, {x, z})` before `s.update`. A fight may use other rules |
-| `js/serpent-spine.js` | how she lies and bends. Plain numbers |
+| `js/serpent-spine.js` | how she lies and bends: `Way` (her way over the ground), `Neck` (the old necks, posed: sweep, loop, slam, breath, waking, death), `Flesh` (what runs through her lengthwise when she pushes, stops or is hit), `Spine` (all of it as 256 cross-sections). Plain numbers |
+| `js/serpent-neck.js` | the living neck: twenty metres of her as a chain with weight, the skull goes before and the neck follows. Everything while a head idles, glides or bites |
+| `js/serpent-life.js` | what makes each head an animal of its own: where it holds itself, what it looks at, breath, tongue, throat, temper, and the small things it does (`ACTS`). `s.heads.fire.life.cue('hiss')` makes it do one now |
 | `js/serpent-body.js` | her hide: rows of broad keeled scales laid like tiles, belly shields, the crest; icicles, hoarfrost, molten drool, the living eyes and their lids. Everything is computed once, at the start (a tenth of a second) |
 | `gpu/foes/serpent-gl.js`, `gpu/wgsl/serpent.wgsl` | her surfaces, and the one pass on the card that bends all of it |
 | `gpu/foes/serpent-field.js` | the wheat she presses flat, singes and marks as frozen |
 | `js/serpent-stage.js`, `serpent.html` | only for looking at her |
 | `assets/serpent/serpent.glb` | two heads, one sheet with four scales (frosted, wet, burnt, belly), 14.1 MB |
+
+## What her motion needs from a new head (for whoever sculpts it)
+
+Written by Vesna, who moves her. Everything is in the frame of the skull: metres, `+Z` toward the snout, `+Y` up, `X` to the side, **the origin is the seat**, the joint where the skull turns on the neck.
+
+| | Needed | Why (what the heads of 2026-12-28 cannot do) |
+|---|---|---|
+| **Seat, length** | skull from z 0 to the snout at about 3.0 (`HEAD` in `serpent-spine.js`; tell me if it changes, it is one number per head). The neck goes on behind it to z -3.5 at least and there is as thick as the hide (r .87) | the skull is stiff in front of z 0, everything behind it bends |
+| **The nape, z -1.6 to +.2** | a ring of points every .10 m or closer, evenly spread. No spike or plate longer than .35 m rooted here, none that crosses z 0 | the head turns on the neck by up to 60 degrees right here. Today's crown is long stiff plates: they fan apart like a hand of cards |
+| **Jaw hinge** | far back, under the temple: about y -.25, **z .30**. The corner of the mouth about z .85, so well in front of it | today the hinge is at z .75 / .55, in the middle of the mouth: the jaw flaps like a lid. A snake's jaw hangs from the very back of the skull |
+| **Sculpted pose** | mouth about 35 degrees open, face at rest, both sides alike | I shut it by 35 and open it to 95. Half open tears least either way |
+| **Weights** | `_JAW` as now: x how much a point goes with the lower jaw (0..1, soft from the hinge over cheek and throat, at least .6 m wide), y the tongue (0 root .. 1 tip). **New, `_SOFT`**, four numbers 0..1: x throat and the skin under the jaw (swells), y the jaw muscle behind the eye (bulges when it bites), z the upper jaw with the fangs in front of the eyes (tilts up when it gapes), w brow and the rim of the eye | without `_SOFT` I have to guess all of this from places in space |
+| **The two halves of the lower jaw** | joined at the chin by skin only, no bone or plate across it | they spread and walk by turns when she swallows or sets her jaw right again |
+| **Mouth** | five loops or more along the lips, running **round the corner of the mouth** and not into it; between upper and lower lip behind the corner a folded pleat of skin, .3 m of slack. Inside of cheeks and throat closed as far back as z -.5 | the skin has to come along when the jaw drops, not tear or stretch like rubber |
+| **Eye** | four loops round it, ball free in its socket, one middle and one axis for each (`EYE`), room for two lids. Slit pupil | lids, looking, the narrow look before a bite |
+| **Throat, z -2.5 to 1.2, underneath** | points .08 m apart, folds running lengthwise, soft skin between small scales | it swells with every breath, pumps when she hisses, a gulp runs down it |
+| **Fangs** | each a piece of its own with its root marked (place and axis), short enough to lie flat along the palate or to stand outside a shut mouth without going through the lower jaw | they swing forward when she strikes |
+| **Tongue** | its own piece from z -.2, a point every .06 m, forked, 1.6 m or longer, narrow enough to slip out between shut lips | a snake licks with its mouth shut |
+| **All levels of detail** | the same weights | |
+| **Nostrils** | an own ring of points round each, .12 m wide or more, and its two middles noted like the eyes' | they shall open with every breath and stand wide in a hiss. Today there is no nostril I could find in the mesh, so they do not move |
+| **On the neck** | scales as in the hide, lying close. Muscle, not armour, gives the shape | the wave of a strike and every breath have to be seen on it |
+| **The raised 12 m** (z -.2 to -12) | a row of points at least every .25 m, twenty round her or more; back, sides and belly shields all go by their place along her (the `s` they are held at), nothing stiff longer than .35 m except single plates | the ice end lifts 7.5 m of neck and 4.5 m of forebody. It bends round no less than 2.0 m within 8 m of the snout and 2.5 m further back, down to 1.4 m for a moment in the blow itself |
+| **How the flesh moves there** | by place along her, the same for skull mesh and hide (no step where one ends and the other begins, whatever `KIND` a piece has) | inside of a bend up to 13 % thicker, outside 5 % flatter; where the raised neck stands on her 19 % broader and 9 % lower; what is held up 5 % narrower; breath up to 5 % |
 
 ## How big she is
 
@@ -42,15 +67,19 @@ Her body is 2.0 m thick (`GIRTH` 1.0 is the radius; `girth(s)`: .87 at the necks
 | Move | Wind-up | Hurts | Afterwards | All of it | Hurts where |
 |---|---|---|---|---|---|
 | `threat` | rears .42, hisses | nothing | | 1.55 s | |
-| `bite` | .66 | .66 to .90, lands .86 | head lies open .90 to 2.71 | 3.51 s | snout to skull, r 1.15. Reaches 8.3 m, with a dash of the whole body 14 m |
+| `bite` | 1.30, the last .24 of it dead still | 1.30 to 1.46, lands 1.43 | head lies open 1.47 to 3.28 | 4.43 s | snout to skull, r 1.15, where the skull really is. Reaches 9 m, with a dash of the whole body 14 m |
 | `breath` | .95 | .95 to 4.25 | | 5.0 s | cone 11 m, 14 degrees to each side, sweeps 100 degrees |
 | `slam` | .92 + .16 hanging | 1.08 to 1.39, lands 1.33 | lies open 1.36 to 2.58 | 3.38 s | the whole neck, r 1.0 |
-| `twin` | as `bite`, the second .16 later | | both lie open | 3.67 s | as `bite` |
+| `twin` | as `bite`, the second .16 later | | both lie open | 4.59 s | as `bite` |
 | `shove` (no move: a running head) | she comes | while she goes faster than 3.8 m/s | | | the leading neck, r .95. A push more than a wound |
 | `sweep` | .85 | .85 to 1.66 | | 2.35 s | 16 m of neck and body, r 1.05. Low: he can roll over it |
 | `loop` | .55 | `rush` while she runs; `crush` once at `loop_shuts`, about 3.1 | springs open .65 after shutting | 4.9 s | the racing head r 1.0; everything within 2.2 m of where he stood at the start |
 | `swap` | none | nothing | the heads have changed sides | 2.6 s | |
 | `hurt` / `stun` | | | stunned: lies open .60 to 2.70 | .62 / 3.6 s | |
+
+**Changed on 2026-12-28 (sounds are cut to these):** `bite_goes` .66 to 1.30, `bite_hits` .86 to 1.43, `head_lies` .90 to 1.47, `head_rises` 2.71 to 3.28, all of it 3.51 to 4.43 s; `twin` 3.67 to 4.59 s. The opening is as long as it was (1.81 s). Every other move keeps its times.
+
+While one head hammers (`slam`) the other one gets up out of the way: the ground beside him stays free. While she dies she draws back from him.
 
 `loop` aims at where he stood when it began: whoever runs or rolls out in three seconds is free.
 
@@ -78,7 +107,7 @@ Measured by `moves.mjs` in 210 fights (4.6 m/s, no roll, he starts to run after 
 
 ## For whoever draws frost, fire, steam and breath
 
-`s.heads.x`: `mouth`, `fangs[2]`, `eyes[2]`, `dir`, `jaw`, `throat`, `breath {on, k, origin, dir, reach, half}`. `s.body` with `s.count` points `x y z radius`; place along her `k = i / (count - 1)`: up to .4 ice, .4 to .6 steams, from .6 fire. `s.speed[i]`, `s.shiver`, `s.breathing`, `s.press` (what she lies on and which way she goes), `h.lid`, `h.gaze`, `h.slit`, `h.rattle`.
+`s.heads.x`: `mouth`, `fangs[2]`, `eyes[2]`, `dir`, `jaw`, `throat`, `breath {on, k, origin, dir, reach, half}`. `s.body` with `s.count` points `x y z radius`; place along her `k = i / (count - 1)`: up to .4 ice, .4 to .6 steams, from .6 fire. `s.speed[i]`, `s.shiver`, `s.breathing`, `s.press` (what she lies on and which way she goes), `h.lid`, `h.gaze`, `h.slit`, `h.rattle`. Of the face besides: `h.clench` (the jaw muscles), `h.skew` (which half of the jaw walks ahead), `h.pouch` (the throat full of air); they go to the card in the fourth numbers of `A.eye` (0..3 ice, 4..7 fire: clench, skew, pouch, jaw).
 
 Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, needles of rime), `.cold` (icicles), `.drool`, `.eye`. Each `userData.o.paint` leaves `o.mask = {k, cold, hot, ice, glow, wet}` for whoever wraps it, all 0..1 at this place: `k` along her, `cold` how thick with frost, `hot` how much of her fire comes through, `ice` how much clear ice (1: icicle, fang, rime needle; up to .6 in the gaps between scales; rime does not count), `glow` how hot a crack or the drool is, `wet` a skin of water (the middle that steams, the inside of the mouths). `w.serpent` is she, once she has entered. The wheat's clumps carry how frozen they are, 0..1, in the twelfth number of `world.own.wheat.I`: `wheat.wgsl` does not read it yet.
 
@@ -87,6 +116,7 @@ Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, n
 | Command | Does |
 |---|---|
 | `node tools/vista/serpent/moves.mjs [move]` | plays every move without a picture and measures her: length, tightest bend, where bites land, when events come. Then 70 fights with somebody who wants to get away, and 24 deaths round him. Half a minute, its tests side by side. `moves.mjs out 300` (`outeyes`, `outslow`, `outhem`, `outrun`) plays other fights |
+| `node tools/vista/serpent/film.mjs out.mp4 [--show piece] [--cam game\|close\|js] [--secs 26] [--size 1920x1080] [--fps 60] [--mbps 7] [--sheet name --every .5]` | films a move out of sight, picture by picture at a fixed step, so that it runs in real time however busy the card is. Films do not go into a change |
 | `bash tools/vista/serpent/shots.sh out [names]` | the stills and strips of `shots/`, out of sight, some minutes for all. `beside_approved`, `heads_before_after`, `blend` (six places along her) and `bend` (her tightest bends on the ground) are put together from single stills of `see.mjs`. `escape.jpg`: played with real keys, from the fire to the wheat |
 | `node tools/vista/serpent/see.mjs name:js` | any picture of her page |
 | `heads.py`, `bake_head.py`, `scales.py`, `maps.py`, `pack.mjs` | from Tripo's files to `serpent.glb` |
@@ -101,7 +131,7 @@ Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, n
 | Fire head, near / far | 46,057 / 15,000 |
 | All of her at her fullest / what throws shadows | about 210,000 / 18,778 |
 
-Processor: .46 ms a picture (the slowest of a hundred 1.6). Graphics card, 2560x1440, High, RTX 4070, both heads threatening before the game's camera: 10.3 ms the whole picture with her, 10.0 without, so about .3 ms (the fastest quarter of 10 samples each; the card was not idle all the time). The white ice end against the one before, on an idle card, only the ice head threatening: she costs .45 ms instead of .39, and .70 instead of .57 with the ice head filling the picture.
+Processor: .6 to .9 ms a picture with the living necks (.46 before), single peaks 2 to 7. Graphics card, 2560x1440, High, RTX 4070, both heads threatening before the game's camera: 10.3 ms the whole picture with her, 10.0 without, so about .3 ms (the fastest quarter of 10 samples each; the card was not idle all the time). The white ice end against the one before, on an idle card, only the ice head threatening: she costs .45 ms instead of .39, and .70 instead of .57 with the ice head filling the picture.
 
 ## Done
 
@@ -111,7 +141,12 @@ Processor: .46 ms a picture (the slowest of a hundred 1.6). Graphics card, 2560x
 - She opens before the hero, stands in his way, and lets go of him
 - Hems him in inside the ring, always with a way past; gives up when he is far; her corpse never shuts him in
 
+- Living necks and heads (watching, gliding, gathering, bite, lying open, rising)
+
 ## Next
+
+- The other moves with the living neck: slam, breath, sweep, loop, swap, hurt, stunned, waking, death. They are still the old poses and only joined on softly. What the measurements found in them stays open until then: the sweep is a stiff bar, the dying coil goes through him, on waking the fire snout lies in the ice neck
+- `flinch` (from the torch) is there and nobody cues it yet
 
 - Breath, freezing mist, steam, flames on her flanks and molten drops: data is there, nothing is drawn
 - Frost on the wheat behind the ice end: the number is written, the wheat's shader has to read it
