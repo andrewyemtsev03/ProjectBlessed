@@ -170,6 +170,21 @@ export const THORN={
   [.62,{y:.64,x:-.01,z:-.02,r:[14,-4,0],s:[14,-6,0],h:[-18,8,0],RH:g(-.05,1.32,.30),A:a(-4,-75,4)}],
   [.78,{y:.80,x:-.03,z:-.04,r:[8,-18,0],s:[10,-18,2],h:[-14,30,0],RH:g(-.30,1.36,.12),A:a(-90,-70,10),LF:f(.24,.26),lw:8,rw:-34}],
   [.98,{y:.79,x:-.03,z:-.06,r:[13,-26,0],s:[24,-30,3],h:[-24,50,0],RH:g(-.36,.96,-.08),A:a(-150,-42,10),LF:f(.21,.30),RF:f(-.24,-.25,.17)}],[1.36,{...HOME}]]},
+ // THE STAMP with it: the iron goes up over his shoulder with the knee and stands there; as the heel comes down it falls past his right side and lies far out behind him along the ground
+ thorn_stomp:{relic:1,button:'r',step:0,len:1.95,low:.02,hit:.60,cut:.70,flow:1.20,again:1.20,surge:[.50,.60],hold:.09,power:1,ground:1,l:[[0,.42],[1.62,1.95]],r:[[0,.06],[.60,1.50],[1.72,1.95]],keys:[[0,{...HOME,y:.82}],
+  [.11,{y:.72,x:.04,z:-.06,r:[20,-26,-4],s:[24,-26,-2],h:[-22,46,0],RH:g(-.38,.72,-.16),A:a(-158,-24,10),LF:f(.15,.0),RF:f(-.20,.06,.16),rp:14,lw:14,rw:-20}],
+  [.23,{y:.93,x:.07,z:-.05,r:[-2,-18,-5],s:[-4,-18,-4],h:[4,32,0],RH:g(-.40,1.22,-.02),A:a(-150,20,16),LF:f(.14,-.02,.15),lp:8,RF:f(-.16,.26,.56),rp:16,rw:-8}],
+  [.33,{y:1.03,x:.07,z:-.06,r:[-12,-14,-6],s:[-14,-14,-5],h:[20,24,0],RH:g(-.30,1.62,.04),A:a(-146,58,16),LF:f(.14,-.02,.20),lp:28,RF:f(-.13,.34,.81),rp:-8}],
+  [.46,{y:1.06,x:.06,z:-.04,r:[-14,-16,-6],s:[-18,-17,-5],h:[30,28,0],RH:g(-.27,1.70,.02),A:a(-150,64,16),LF:f(.14,-.03,.215),lp:33,RF:f(-.13,.35,.87),rp:-16}],
+  [.545,{y:.95,x:.02,z:.02,r:[6,-8,0],s:[-6,-10,0],h:[12,16,0],RH:g(-.42,1.50,.10),A:a(-118,38,10),LF:f(.15,-.16,.21),lp:34,RF:f(-.13,.32,.52),rp:-10}],
+  [.60,{y:.67,x:-.01,z:.02,r:[24,-8,0],s:[16,-12,0],h:[-8,20,0],RH:g(-.52,.98,.08),A:a(-128,4,6),LF:f(.18,-.44,.17),lp:32,lw:20,RF:f(-.12,.24),rp:0,rw:-6}],
+  [.66,{y:.56,x:-.02,z:.02,r:[32,-14,0],s:[32,-22,0],h:[-14,36,0],RH:g(-.52,.64,-.06),A:a(-146,-12,6),LF:f(.19,-.52,.17),lp:36}],
+  [.74,{y:.59,x:-.02,z:.02,r:[30,-13,0],s:[28,-20,0],h:[-24,34,0],RH:g(-.52,.68,-.05),A:a(-146,-9,6)}],
+  [.84,{y:.50,x:-.02,z:.02,r:[33,-15,1],s:[35,-23,1],h:[-24,38,0],RH:g(-.52,.56,-.07),A:a(-148,-12,6)}],
+  [.97,{y:.545,x:-.02,z:.02,r:[30,-14,0],s:[30,-21,0],h:[-40,34,0],RH:g(-.51,.58,-.07),A:a(-148,-12,6)}],
+  [1.16,{y:.56,x:-.02,z:.02,r:[29,-15,0],s:[29,-22,0],h:[-42,36,0],RH:g(-.50,.58,-.08),A:a(-149,-13,7)}],
+  [1.42,{y:.74,x:-.02,z:-.01,r:[19,-21,0],s:[24,-26,2],h:[-30,44,0],RH:g(-.42,.70,-.12),A:a(-153,-24,9),LF:f(.20,-.10,.20),lp:18,lw:8}],
+  [1.66,{y:.80,x:-.02,z:-.04,r:[13,-25,0],s:[20,-29,3],h:[-22,49,0],RH:g(-.36,.75,-.12),A:a(-156,-31,10),LF:f(.21,.30),lp:0,lw:4,RF:f(-.20,.0,.17),rp:8,rw:-24}],[1.95,HOME]]},
  // ================ both hands under it, and a heave: the hilt comes up first, the point stays in the snow as long as it can
  pickup_two:{len:1.30,pick:.34,flow:.98,again:.98,at:[-.10,.42],keys:[
   [0,{...EL,y:.92,x:0,z:0,r:[6,0,0],s:[20,0,0],h:[-10,0,0],RH:g(-.16,.80,.26),A:a(-60,-30,10),LF:f(.17,.08),RF:f(-.18,-.02)}],
@@ -190,9 +205,9 @@ export const twohand=(THREE,node,names,S,arm,idle,put,CLIPS)=>{
  const B=wq('Spine2'),out={},take=(h,sq)=>({q:names.map(n=>node[n].quaternion.clone()),h:h.clone(),sq});
  // how he carries it. Standing: set by hand (STAND). Walking and running: the legs and the back of gait.mjs, and here the arms. The fists hang low behind his right hip and ride on his step, a little late, for it is heavy; the point runs behind him along the ground
  const M0=grabbed(THREE,node,names,S,arm,idle,Object.fromEntries(Object.entries(STAND).map(([n,m])=>[n,{...m,two:LEFT,long:TIP,fps:30}]))),I0=M0.two_idle,home=I0.frames[0];back();
- const carry={two_walk:ph=>{const u=Math.sin(ph*2*TAU-1.2),w=Math.sin(ph*TAU-.5);return[[-.36+.02*w,.75+.022*u,-.17+.035*w],[-160+5*w,-32+2.0*u,8]]},two_run:ph=>{const u=Math.sin(ph*2*TAU-1.3),w=Math.sin(ph*TAU-.6);return[[-.37+.025*w,.74+.034*u,-.20+.05*w],[-164+6*w,-30+3.4*u,8]]}},anchor=()=>wp('Spine2').lerp(wp('Hips'),.45);
+ const carry={two_walk:ph=>{const u=Math.sin(ph*2*TAU-1.2),w=Math.sin(ph*TAU-.5);return[[-.36+.02*w,.75+.022*u,-.17+.035*w],[-160+5*w,-32+2.0*u,8]]},two_run:ph=>{const u=Math.sin(ph*2*TAU-1.3),w=Math.sin(ph*TAU-.6);return[[-.37+.025*w,.74+.034*u,-.20+.05*w],[-164+6*w,-30+3.4*u,8]]},two_sprint:ph=>{const u=Math.sin(ph*2*TAU-1.3),w=Math.sin(ph*TAU-.6);return[[-.40+.03*w,.80+.036*u,-.22+.06*w],[-170+5*w,-20+3.6*u,8]]}},anchor=()=>wp('Spine2').lerp(wp('Hips'),.45);
  out.two_idle={at:t=>I0.frames[Math.round(t/I0.len*(I0.frames.length-1))],len:I0.len,fps:30,loop:1,torch:0,own:[],extra:{}};
- for(const n of ['two_walk','two_run']){const c=CLIPS[n],fps=c.fps,N=Math.round(c.len*fps),l=[],mem={},m0=V();for(let j=0;j<N;j++){put({...c.at(j/N*c.len),sq:null});m0.add(anchor())}m0.divideScalar(N);for(let j=-10;j<N;j++){const ph=((j/N)%1+1)%1,p=c.at(ph*c.len);put({...p,sq:null});const [o,d]=carry[n](ph),v=anchor().sub(m0).multiplyScalar(.7).add(V(...o)),sq=round(v,d,mem,n);if(j>=0)l.push(take(p.h,sq));back()}l.push(l[0]);
+ for(const n of ['two_walk','two_run','two_sprint']){const c=CLIPS[n],fps=c.fps,N=Math.round(c.len*fps),l=[],mem={},m0=V();for(let j=0;j<N;j++){put({...c.at(j/N*c.len),sq:null});m0.add(anchor())}m0.divideScalar(N);for(let j=-10;j<N;j++){const ph=((j/N)%1+1)%1,p=c.at(ph*c.len);put({...p,sq:null});const [o,d]=carry[n](ph),v=anchor().sub(m0).multiplyScalar(.7).add(V(...o)),sq=round(v,d,mem,n);if(j>=0)l.push(take(p.h,sq));back()}l.push(l[0]);
   out[n]={...c,at:t=>l[Math.round(t/c.len*N)],torch:0,extra:{}};}
  // his hands where he stands with it, for what begins or ends there
  const at0=()=>[V(...HOME.RH),HOME.A.slice(0,3)];
@@ -211,7 +226,7 @@ export const twohand=(THREE,node,names,S,arm,idle,put,CLIPS)=>{
  // the strikes. They begin and end as he stands
  const M=Object.fromEntries(Object.entries(THORN).map(([n,m])=>[n,{...m,two:LEFT,long:TIP,fps:120,events:[]}])),made=grabbed(THREE,node,names,S,arm,idle,M);
  for(const [n,m] of Object.entries(THORN)){const N=Math.round(m.len*120),d=.16,l=made[n].frames.map((p,i)=>{const w=ss(m.len-d,m.len-1/120,i/120);return{q:p.q.map((q,k)=>q.clone().slerp(home.q[k],w)),h:p.h.clone().lerp(home.h,w),sq:p.sq.clone().slerp(home.sq,w)}});
-  const az=t=>{const k=m.keys,i=Math.max(0,k.findIndex(x=>x[0]>=t)-1),a=k.slice(0,i+1).findLast(x=>x[1].A)[1].A,n=k.slice(i+1).find(x=>x[1].A),h=([z,e])=>Math.cos(e*D)<0?z+180:z;return Math.round(h(a)+(h(n[1].A)-h(a))*cl((t-k[i][0])/(n[0]-k[i][0])))},chest=t=>{const k=m.keys,v=k.map(x=>x[1]),y=(j,q)=>{for(;j>=0;j--)if(v[j][q])return v[j][q][1];return 0},i=Math.max(1,k.findIndex(x=>x[0]>=t)),u=cl((t-k[i-1][0])/(k[i][0]-k[i-1][0])),w=j=>y(j,'r')+y(j,'s');return Math.round(w(i-1)+(w(i)-w(i-1))*u)},hitat=m.ground?m.buries:m.hit;
+  const az=t=>{const k=m.keys,i=Math.max(0,k.findIndex(x=>x[0]>=t)-1),a=k.slice(0,i+1).findLast(x=>x[1].A)[1].A,n=k.slice(i+1).find(x=>x[1].A),h=([z,e])=>Math.cos(e*D)<0?z+180:z;return Math.round(h(a)+(h(n[1].A)-h(a))*cl((t-k[i][0])/(n[0]-k[i][0])))},chest=t=>{const k=m.keys,v=k.map(x=>x[1]),y=(j,q)=>{for(;j>=0;j--)if(v[j][q])return v[j][q][1];return 0},i=Math.max(1,k.findIndex(x=>x[0]>=t)),u=cl((t-k[i-1][0])/(k[i][0]-k[i-1][0])),w=j=>y(j,'r')+y(j,'s');return Math.round(w(i-1)+(w(i)-w(i-1))*u)},hitat=m.buries||m.hit;
   out[n]={at:t=>l[Math.round(t/m.len*N)],len:m.len,fps:120,torch:0,fade:m.pick?.10:m.guard?.05:.13,raise:[m.len-.10,m.len-.02],own:m.pick?[{t:m.pick,name:'takes',side:'right'}]:[...(m.guard||m.relic?[]:[{t:m.hit,name:'strike_hits',side:'right'}]),...[['left',m.l],['right',m.r]].flatMap(([side,q])=>q.filter(([t])=>t>0).map(([t])=>({t,name:'foot_down',side}))),{t:hitat,name:'impact',side:'right',strength:m.power,hold:m.hold,on:m.air?'air':m.ground?'ground':'body'},...(m.buries?[{t:m.buries,name:'buries',side:'right'},...(m.frees<m.len?[{t:m.frees,name:'frees',side:'right'}]:[])]:[])].sort((a,b)=>a.t-b.t),timing:m.pick?{takes:m.pick,free:m.flow,end:m.len}:{wind:m.surge?.[0]??.03,hit:m.hit,cut:m.cut,...(m.buries?{buries:m.buries,frees:m.frees}:{}),dodge:+((m.frees??m.cut)+.05).toFixed(3),move:+(m.again+.10).toFixed(3),chain:m.again,end:m.len},lunge:m.lunge&&{from:m.lunge[0],to:m.lunge[1],metres:m.lunge[2]},
    extra:{hand:'both',...(m.pick?{}:{flare:m.button==='r'?2.6:1.9,side:[az(.12),az(m.flow)],turned:[chest(.12),chest(m.flow)],...(m.gone?{gone:m.gone}:{}),surge:m.surge,plant:{l:m.l,r:m.r},impact:{t:hitat,hold:m.hold,strength:m.power,on:m.air?'air':m.ground?'ground':'body'}}),weapon:m.pick?null:'thornblade',...(m.pick?{at:m.at}:{button:m.button,step:m.step}),flow_from:m.flow,again_from:m.again}};}
  back();return out};

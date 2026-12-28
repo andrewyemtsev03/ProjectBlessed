@@ -8,6 +8,9 @@ export const TAKES={
   sword:{at:[-.33,.90,.02],swing:.085,rise:.018,dir:[-.36,-.66,.74]},torch:{at:[.52,1.37,.22]},shrug:3},
  run:{v:4.6,T:.61,on:.345,lead:.44,drop:.150,bob:[[0,-.004],[.30,-.022],[.62,.002],[.86,.018]],sway:.012,pYaw:13,pRoll:4,lean:32,hang:.40,nod:2,cYaw:12,cRoll:2,rock:1.5,head:[9,2],land:-3,flat:.06,heel:.42,push:58,fold:[[.22,92],[.5,58],[.78,8]],lift:[[.25,.20],[.5,.19],[.78,.08]],wide:.050,out:5,
   sword:{at:[-.36,.93,-.06],swing:.11,rise:.03,dir:[-.52,-.40,.76]},torch:{at:[.48,1.36,.32]},shrug:5},
+ // as fast as he can: he hangs in front of his own feet, throws his knees up and his heels to his seat, a long time in the air; both hands are carried back, the iron streams behind him
+ sprint:{v:6.4,T:.565,on:.235,lead:.40,drop:.115,bob:[[0,-.012],[.20,-.036],[.55,.020],[.82,.026]],sway:.010,pYaw:18,pRoll:5,lean:55,hang:.40,nod:2.5,cYaw:15,cRoll:2,rock:2,head:[14,2],land:4,flat:.05,heel:.30,push:64,fold:[[.20,112],[.48,84],[.78,14]],lift:[[.24,.36],[.50,.36],[.78,.13]],wide:.040,out:4,
+  sword:{at:[-.44,.95,-.40],swing:.17,rise:.05,dir:[-.40,-.10,-.92]},torch:{at:[.48,1.16,-.20]},shrug:-6},
  walk_trudge:{v:1.6,T:.93,on:.585,lead:.50,drop:.066,bob:[[0,-.010],[.16,-.026],[.55,.014],[.84,.004]],sway:.040,pYaw:8,pRoll:5.5,lean:14,hang:.30,nod:3.2,cYaw:8,cRoll:4,rock:4.5,head:[14,4],land:-15,flat:.10,heel:.60,push:44,fold:[[.16,52],[.45,24],[.78,-12]],lift:[[.22,.075],[.5,.07],[.8,.055]],wide:.098,out:11,
   sword:{at:[-.32,.88,.05],swing:.06,rise:.014,dir:[-.28,-.76,.66]},torch:{at:[.48,1.34,.27]},shrug:7},
  run_trudge:{v:3.9,T:.66,on:.355,lead:.45,drop:.138,bob:[[0,0],[.28,-.036],[.62,.006],[.86,.026]],sway:.026,pYaw:12,pRoll:6,lean:22,hang:.32,nod:4,cYaw:15,cRoll:4,rock:4,head:[13,4],land:-7,flat:.07,heel:.46,push:56,fold:[[.22,84],[.5,50],[.78,4]],lift:[[.25,.17],[.5,.16],[.78,.075]],wide:.075,out:9,
@@ -16,6 +19,8 @@ export const TAKES={
  two_walk:{v:2.7,T:.76,on:.53,lead:.50,drop:.175,bob:[[0,-.012],[.18,-.034],[.60,.016],[.85,.006]],sway:.040,pYaw:11,pRoll:5,lean:34,hang:.40,nod:5,cYaw:7,cRoll:3,rock:4.5,head:[12,5],land:-10,flat:.09,heel:.52,push:50,fold:[[.18,60],[.45,32],[.75,-6]],lift:[[.22,.085],[.5,.085],[.8,.05]],wide:.115,out:12,twist:-34,
   sword:{at:[-.33,.90,.02],swing:.0,rise:.0,dir:[-.36,-.66,.74]},torch:{at:[.52,1.37,.22]},shrug:5},
  two_run:{v:4.6,T:.64,on:.350,lead:.46,drop:.195,bob:[[0,-.006],[.28,-.048],[.62,.008],[.86,.030]],sway:.028,pYaw:15,pRoll:6,lean:47,hang:.42,nod:6,cYaw:9,cRoll:3,rock:5,head:[10,5],land:-5,flat:.07,heel:.46,push:60,fold:[[.22,92],[.5,56],[.78,6]],lift:[[.25,.19],[.5,.18],[.78,.08]],wide:.085,out:9,twist:-36,
+  sword:{at:[-.36,.93,-.06],swing:.0,rise:.0,dir:[-.52,-.40,.76]},torch:{at:[.48,1.36,.32]},shrug:8},
+ two_sprint:{v:6.4,T:.59,on:.245,lead:.41,drop:.150,bob:[[0,-.014],[.20,-.050],[.55,.020],[.82,.034]],sway:.020,pYaw:18,pRoll:6,lean:52,hang:.40,nod:5,cYaw:10,cRoll:3,rock:4,head:[10,4],land:2,flat:.05,heel:.32,push:64,fold:[[.20,106],[.48,78],[.78,12]],lift:[[.24,.33],[.50,.33],[.78,.12]],wide:.065,out:7,twist:-34,
   sword:{at:[-.36,.93,-.06],swing:.0,rise:.0,dir:[-.52,-.40,.76]},torch:{at:[.48,1.36,.32]},shrug:8}};
 // a closed curve through points [x,y], x 0..1, that never swings past them
 const ring=k=>{const n=k.length,X=i=>k[(i%n+n)%n][0]+Math.floor(i/n),Y=i=>k[(i%n+n)%n][1],m=k.map((_,i)=>{const a=(Y(i)-Y(i-1))/(X(i)-X(i-1)),b=(Y(i+1)-Y(i))/(X(i+1)-X(i));return a*b<=0?0:2*a*b/(a+b)});return x=>{x-=Math.floor(x);let i=n-1;while(i>=0&&X(i)>x)i--;const h=X(i+1)-X(i),t=(x-X(i))/h,M=j=>m[(j%n+n)%n];return Y(i)*(1+2*t)*(1-t)**2+M(i)*h*t*(1-t)**2+Y(i+1)*t*t*(3-2*t)+M(i+1)*h*t*t*(t-1)}};

@@ -104,8 +104,8 @@ export class Stomp{
  raise(){if(!this.on||!this.F)return;for(const r of this.bodies()){if(!r?.visible)continue;const p=r.position,over=p.y-(this.F.arena.y(p.x,p.z)??p.y),L=this.c.rest(p.x,p.z,.45)*(1-ss(.35,1.4,over));if(!L)continue;this.up.push([p,L]);p.y+=L}}
  lower(){for(const [p,L] of this.up)p.y-=L;this.up.length=0}
  // his leg goes up: the ground is looked at now, so that nothing has to wait when he strikes
- lifts(){const F=this.F,p=F.pos;if(F.hero.act)F.hero.act.speed*=.27/STOMP.lift;this.ready({x:p.x,y:F.arena.y(p.x,p.z)??p.y,z:p.z})}
- blow(at){const F=this.F,fx=F.fx;if(F.hero.act)F.hero.act.speed=1;this.begin(at);this.Ls=this.Ls||0;this.shove={t:0,at:{...this.at0},yaw:F.face,told:0};if(SHAKE.on){fx.jolt(0,1,5);fx.cam.shake=Math.max(fx.cam.shake,.35)}F.snd.play('bury',{g:.8,r:1.3,w:.05});F.snd.ear.s.hush?.(STOMP.hush);
+ lifts(){const F=this.F,p=F.pos;this.ready({x:p.x,y:F.arena.y(p.x,p.z)??p.y,z:p.z})}
+ blow(at){const F=this.F,fx=F.fx;this.begin(at);this.Ls=this.Ls||0;this.shove={t:0,at:{...this.at0},yaw:F.face,told:0};if(SHAKE.on){fx.jolt(0,1,5);fx.cam.shake=Math.max(fx.cam.shake,.35)}F.snd.play('bury',{g:.8,r:1.3,w:.05});F.snd.ear.s.hush?.(STOMP.hush);
   /* the wheat goes down where the wave runs */const n=44,at0=this.at0;this.ring?.drop();this.ring=this.w.lanes({samples:Array.from({length:n},()=>[at0.x,at0.z,0,.5]),heavy:1,kind:false})}
  throws(t,b){const m=this.arms.find?.(t.id);(m?.thrown?m:this.F.him).thrown?.(b)}
  air(raw){const q=this.shove,F=this.F;if(!q)return;q.t+=raw;const s=q.t-STOMP.hush,at=q.at;if(s>=0&&!q.told){q.told=1;this.bursts(at)}

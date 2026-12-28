@@ -7,7 +7,7 @@
 //   settle          slabs sink into their beds, the last crumbs run
 //   heal            one after the other they go home, under dust. At `whole` every slab lies exactly where it was cut out, and the ground of the place takes over again: there is no difference to see
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},s5=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)},TAU=Math.PI*2;
-export const STOMP={lift:.45,hush:.17,reach:14,speed:26,deep:1.12,run:27/* metres a second: how fast the breaking runs outwards */,heal:4.6,whole:9.7,fade:.4,MAP:1024,SPAN:14.4};
+export const STOMP={lift:.60/* `hits` of his clips stomp and thorn_stomp */,hush:.17,reach:14,speed:26,deep:1.12,run:27/* metres a second: how fast the breaking runs outwards */,heal:4.6,whole:9.7,fade:.4,MAP:1024,SPAN:14.4};
 const dice=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const hash=(i,s)=>{let h=Math.imul(i^0x9E3779B9,0x85EBCA6B)^Math.imul(s+17,0xC2B2AE35);h=Math.imul(h^h>>>13,0x27D4EB2F);return((h^h>>>15)>>>0)/2147483648-1};
 const vn=(x,s)=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return hash(i,s)*(1-u)+hash(i+1,s)*u};
