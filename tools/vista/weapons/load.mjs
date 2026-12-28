@@ -1,0 +1,2 @@
+// The busy computer: another hidden browser that draws a fight as large as it can until its time is over: node tools/vista/weapons/load.mjs SECONDS [size]. Run skills.mjs and test.mjs beside it
+import {open} from '../gpu/lib.mjs';const s=+process.argv[2]||60,g=await open({page:'gpu-fight.html',size:process.argv[3]||'2560x1440',clock:true});console.log('drawing');try{for(let i=0;i<s/2;i++){await g.p.waitForTimeout(2000);if(i%15===0)console.log(await g.p.evaluate(()=>Math.round(VISTA.fps)),'pictures a second')}}finally{await g.end();console.log('done')}
