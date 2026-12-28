@@ -45,8 +45,8 @@ r=r-ss(END1-.9,END1,S)*(r-.80)
 hp=np.stack([np.sin(A)*r,np.cos(A)*r,S],2).reshape(-1,3);hn=np.stack([np.sin(A),np.cos(A),0*A],2).reshape(-1,3);put('hide_p',hp);put('hide_n',hn);put('hide_uv',np.stack([A/(2*np.pi),S-S0],2).reshape(-1,2));print('hide',S.shape,'rings x corners,',(len(s)-1)*(len(a)-1)*2,'triangles',flush=True)
 # THE CREST: rough worn scales that stand up along back and nape, ragged, no two alike. Each keeps its shape and is held at its root
 bp,bn,bu,bb,bi=[],[],[],[],[]
-def blade(b,back,upw,side,le,wi,ra,yaw,root,uvb,skull,ds):# b: root, back: which way along her it points, ds: the same as metres of s
- o=len(bp);cr,sr=np.cos(ra),np.sin(ra);cyw,syw=np.cos(yaw),np.sin(yaw);A_=back*cyw+side*syw;B_=side*cyw-back*syw;rows=[(0,.62,.0),(.30,1,.55),(.62,.72,.85),(.86,.30,.6),(1,0,0)]
+def blade(b,back,upw,side,le,wi,ra,yaw,root,uvb,skull,ds,rows=[(0,.62,.0),(.30,1,.55),(.62,.72,.85),(.86,.30,.6),(1,0,0)]):# rows: how far out, how wide, how thick; b: root, back: which way along her it points, ds: the same as metres of s
+ o=len(bp);cr,sr=np.cos(ra),np.sin(ra);cyw,syw=np.cos(yaw),np.sin(yaw);A_=back*cyw+side*syw;B_=side*cyw-back*syw
  for v,w,k in rows:
   c=b+A_*(v*le*cr)+upw*(v*le*sr-.030*(1-v)+.035*le*np.sin(v*np.pi)-.10*le*v**3)
   for x in(-1,0,1):
@@ -54,11 +54,18 @@ def blade(b,back,upw,side,le,wi,ra,yaw,root,uvb,skull,ds):# b: root, back: which
  for j in range(4):
   for i in range(2):a_,b_=o+j*3+i,o+j*3+i+1;bi.append((a_,b_,a_+3));(j<3) and bi.append((b_,b_+3,a_+3))
   a_,b_=o+j*3,o+j*3+2;bi.append((a_,a_+3,b_));(j<3) and bi.append((b_,a_+3,b_+3))# what one sees of it from below
-nb=0;wav=lambda x:.5+.5*np.sin(x*2.1+1.3)*np.sin(x*.83+.4)+.35*np.sin(x*5.3)# they stand in torn groups, not in a row like a comb
-for s_ in np.arange(SEAT-.10,SEAT+8.5,.016):
- d=s_-SEAT;k=ss(8.5,2.,d);f=R.normal()*.42;z=.05+.95*k
- if abs(f)>1.15 or R.random()>(.18+.60*k)*np.clip(wav(d),.10,1.2):continue
- g=np.exp(-(f/.38)**2);thin=R.random()<.55;le=np.clip((.08+.17*R.random()**2.2*g)*(.5+.5*k),.05,.24);wi=le*(.30+.14*R.random() if thin else .42+.30*R.random());ra=.02+(.03+.20*R.random()**3)*g;r_=float(off(np.array([f]),np.array([s_]))[0])-.010;u_=np.array([np.sin(f),np.cos(f),0]);sd=np.array([np.cos(f),-np.sin(f),0]);blade(u_*r_+np.array([0,0,s_]),np.array([0,0,1.]),u_,sd,le,wi,ra,R.normal()*.30-np.sign(f)*.05,s_,(f/(2*np.pi),s_-S0),0,1);nb+=1
+nb=0;ridge=lambda d:.20*np.sin(d*.83+.6)+.12*np.sin(d*2.3+2.)# they stand in torn groups along a ridge that wanders, with bare hide between, and thin out down the neck. Most are short, one in three is broken off
+def spine(d,f,le,stands):
+ global nb
+ s_=SEAT+d;snap=R.random()<.36;wi=le*(.34+.24*R.random());r_=float(off(np.array([f]),np.array([s_]))[0])-.012;u_=np.array([np.sin(f),np.cos(f),0]);sd=np.array([np.cos(f),-np.sin(f),0]);kw={}
+ if snap:e=.42+.26*R.random();kw=dict(rows=[(0,.62,.0),(.26,1,.6),(e-.10,.92,1.),(e,.74+.2*R.random(),1.),(e+.05*R.random()+.02,.30,.5)])
+ blade(u_*r_+np.array([0,0,s_]),np.array([0,0,1.]),u_,sd,le*(1.25 if snap else 1),wi*(1.35 if snap else 1),stands,R.normal()*.34-np.sign(f)*.05,s_,(f/(2*np.pi),s_-S0),0,1,**kw);nb+=1
+d=-.05
+while d<11.2:
+ far=ss(12.,3.,d);n_g=1+int(R.integers(2,8)*(.45+.55*far));mid=ridge(d)+R.normal()*.13;tall=.75+.55*R.random()
+ for _ in range(n_g):g=R.normal()*.17;q=R.normal()*.17;spine(max(-.05,d+g),mid+q,np.clip((.065+.150*R.random()**2.)*tall*(.55+.45*far)*np.exp(-(q/.34)**2),.05,.27),.24+.52*R.random()**1.3*np.exp(-(q/.30)**2))
+ for _ in range(R.integers(2,6)):spine(max(-.05,d+R.random()*.7),ridge(d)+R.normal()*.42,.045+.05*R.random(),.05+.12*R.random())# and low worn ones about them
+ d+=(.30+.75*R.random()**1.6)*(1.25-.40*far)
 top=np.where((h['jaw']<.01)&(N[:len(h['jaw']),1]>.55)&(P[:len(h['jaw']),2]>.12)&(P[:len(h['jaw']),2]<1.75)&(np.abs(P[:len(h['jaw']),0])<.62)&(P[:len(h['jaw']),1]>.45))[0];used=[]
 for i in R.permutation(top):
  p=P[i];z=p[2]

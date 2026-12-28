@@ -89,6 +89,11 @@ MID=d.shape[0]/PX;print('one length of the middle',round(MID,3),'m',flush=True)
 o=int(.93*PX);s=join(a,b,o);print('neck begins at',round((a.shape[0]-o)/PX,2),end=' ');k=s.shape[0];o=int(1.25*PX);s=join(s,c,o);print('body at',round((k-o)/PX,2),flush=True)
 # its last metre goes over into the first of the next sheet
 o=int(1.1*PX);s=s[:ROWS];tail=d[-o:];s=np.concatenate([s[:-o],mix(s[-o:],tail,cut(s[-o:],tail))])
+# THE SCULPTOR'S FOLDS lay in three places of the neck for good, however she held it. A neck folds where it bends, and only on the inside: that is the game's business (gpu/foes/serpent-gl.js, hide). Here they are ironed out to faint creases; scales, tone and muscle stay
+def iron(p,k=.72):
+ n=p.shape[0];both=lambda L:near(n,L,.13,60)+near(n,[(1-u,v) for u,v in L],.13,60);m=np.clip(sum(both(L) for L in([(.15,.112),(.22,.150),(.31,.152),(.35,.128)],[(.18,.128),(.26,.160),(.33,.150)],[(.13,.262),(.21,.292),(.30,.302),(.35,.272)],[(.20,.300),(.28,.322),(.34,.300)],[(.09,.352),(.15,.395),(.24,.428),(.33,.392),(.42,.362),(.5,.352)],[(.12,.358),(.20,.398),(.28,.402),(.36,.366),(.5,.376)])),0,1);m=soft(m,14)[:,:,None]*k
+ a,b=soft(p,7),soft(p,60);q=p.copy();q[:,:,3:5]-=(a-b)[:,:,3:5]*m;q[:,:,7]-=(a-b)[:,:,7]*m[:,:,0];r=np.clip(b/np.maximum(a,1e-3),.6,2.4);w=[0,1,2,6];q[:,:,w]*=1+(r[:,:,w]-1)*m;return q
+s=iron(s)
 def save(p,n,rows):
  h=p[:,:,7];hp=np.clip((h-blur(h,26))*9+.5,0,1)# b of the third sheet: what stands out over its surroundings, a hand wide
  f=lambda a:Image.fromarray(np.clip(a*255+.5,0,255).astype('u1')).resize((W,rows),Image.BOX)

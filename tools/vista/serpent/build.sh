@@ -3,4 +3,6 @@
 # work/head: head_shape.py + head_bake.py, work/hide/{neck,body,body2}: unroll.py. Then rime.py (her frost), compose.py (the sheets), shape.py (everything that has a shape), pack.mjs (assets/serpent/serpent.glb)
 cd "$(dirname "$0")"; w=$1; set -e
 [ "$3" = shape ] || { $PY rime.py $w/coat; $PY compose.py $w/coat $w/head/neck $w/hide/neck $w/hide/body $w/hide/body2; }
-$PY shape.py $w/head $w/coat $w/shape && node pack.mjs $w/shape $w/head $w/coat $2
+$PY shape.py $w/head $w/coat $w/shape
+[ "$3" = shape ] || $PY face.py $w/head $w/shape $w/face
+node pack.mjs $w/shape $w/face $w/coat $2
