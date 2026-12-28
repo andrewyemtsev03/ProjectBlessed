@@ -4,7 +4,7 @@
 // o: narrow, wide  half its width in metres: behind a wagon, and under a roof, where one wants to see where he is going (the same number twice: it never widens)   foe  an enemy next to him gets an opening of his own when he is hidden
 import * as THREE from 'three';import {frame} from './frame.js';
 export const FILES=['court-seen','see','see-join','see-depth'];
-const V=new THREE.Vector3(),W=new THREE.Vector3(),IN=8,OUT=2.6,HOLD=.30;// how fast it opens and closes (1/s), and how long it waits before it closes: between two posts it stays open
+const V=new THREE.Vector3(),W=new THREE.Vector3(),IN=8,OUT=2.3,HOLD=.30;// how fast it opens and closes (1/s), and how long it waits before it closes: between two posts it stays open
 const ON=[.25,.95,1.6],RING=[...Array(8)].map((_,i)=>[Math.cos(i*Math.PI/4)*1.7,Math.sin(i*Math.PI/4)*1.7]);// where on him, how high; and round him
 const SIDE=[[-.30,.35],[.30,.35],[-.32,.85],[.32,.85],[-.28,1.3],[.28,1.3],[0,.60],[0,1.75]];// where no roof is asked for: across him, as the camera sees him, how high
 const cl=x=>Math.min(1,Math.max(0,x));
@@ -25,14 +25,14 @@ export class Open{
   const g=this.w.g;g.d.queue.writeBuffer(this.A,0,a);this.kern.run(e,{...this.w.probes.res,A:this.A,oA:this.o});e.copyBufferToBuffer(this.o,0,q.b,0,64);q.busy=true;
   /* read when the card is through with it */g.d.queue.onSubmittedWorkDone().then(()=>q.b.mapAsync(GPUMapMode.READ)).then(()=>{const r=new Float32Array(q.b.getMappedRange());const more=r.slice(3,11).reduce((a,b)=>a+b,0);this.me=(r[0]+r[1]+r[2])/3;if(this.broad>this.narrow)this.ring=more/8;else this.me=(this.me*3+more)/11;this.soon=r[11];this.him=(r[12]+r[13]+r[14]+r[15])/4;q.b.unmap();q.busy=false}).catch(()=>{})}
  veiled(p){const c=frame.uCam.value;let n=0;for(const y of ON){W.set(p.x,p.y+y,p.z);const l=V.copy(c).sub(W).length();this.ray.set(W,V.divideScalar(l));if(this.rags.some(b=>this.ray.intersectBox(b,V)&&V.distanceTo(W)<l))n++}return n/3}
- step(dt){const w=this.w,s=w.subject,F=frame,A=F.uSeeA.value,B=F.uSeeB.value,S=F.uSee.value,C=F.uSeeC.value,D=F.uSeeD.value,N=F.uSeeE.value;if(!s)return;const p=s.p,me=Math.max(this.me,this.veiled(p)),far=me>.5?cl((this.ring-.35)/.4):0;
+ step(dt){const w=this.w,s=w.subject,F=frame,A=F.uSeeA.value,B=F.uSeeB.value,C=F.uSeeC.value,D=F.uSeeD.value,N=F.uSeeE.value;if(!s)return;const p=s.p,me=Math.max(this.me,this.veiled(p)),far=me>.5?cl((this.ring-.35)/.4):0;
   if(dt>0){const l=this.last||p,q=Math.exp(-dt*10),j=Math.hypot(p.x-l.x,p.z-l.z)>.6;this.go=[p.x-l.x,p.z-l.z].map((d,i)=>j?0:this.go[i]*q+d/dt*(1-q));this.last={x:p.x,z:p.z}}
-  this.held=me>0?HOLD:Math.max(0,this.held-dt);const to=me>0||this.held>0||this.soon>0?1:0,ease=(k,to)=>{k+=(to-k)*(dt>0?1-Math.exp(-dt*(to>k?IN:OUT)):1);return Math.abs(to-k)<.01?to:k};
+  this.held=me>0?HOLD:Math.max(0,this.held-dt);const to=me>0||this.held>0||this.soon>0?1:0,ease=(k,to)=>{if(!(dt>0))return to;/* it aims a little past shut, so that it gets there: within a second */return to>k?(k=k+(to-k)*(1-Math.exp(-dt*IN)),to-k<.01?to:k):Math.max(to,k+(to-.12-k)*(1-Math.exp(-dt*OUT)))};
   this.k=ease(this.k,to);if(!this.k)this.wide=0;if(to)this.wide+=(far-this.wide)*(1-Math.exp(-dt*5));/* under a roof it is dark, and a torch is worth more there than beside the sun: court.js, hour */this.dim+=(cl((this.ring-.45)/.4)-this.dim)*(dt>0?1-Math.exp(-dt*2.4):1);
   /* where he is on the screen. In a fight js/fight-show.js has already said so */const E=F.uP.value.elements,R=F.uV.value.elements,at=(x,y,z,q)=>{V.set(x,y,z).applyMatrix4(F.uVPn.value);q.x=V.x*.5+.5;q.y=.5-V.y*.5},deep=(x,y,z)=>-V.set(x,y,z).applyMatrix4(F.uV.value).z,tall=d=>E[5]*.5/Math.max(d,.5);/* picture heights in a metre at that distance */
   if(!w.fx){at(p.x,p.y+.1,p.z,A);at(p.x,p.y+1.72,p.z,B);A.w=deep(p.x,p.y+.55,p.z);A.z=E[5]/E[0];B.z=this.narrow*tall(A.w)}
   D.z=this.k;N.set(p.x*R[0]+p.y*R[4]+p.z*R[8],-(p.x*R[1]+p.y*R[5]+p.z*R[9]),1/tall(A.w),(this.narrow+(this.broad-this.narrow)*this.wide)*tall(A.w));
   /* an enemy beside him, some of whom is hidden */const f=this.two?this.other(p):null;if(this.him>0)this.hheld=HOLD;else this.hheld=Math.max(0,this.hheld-dt);/* right beside him the two are one: else the end of a beam would hang between them by itself */this.hk=ease(this.hk,f&&(this.hheld>0||to&&f.d<4)?f.near:0);
   if(f&&this.hk>0){at(f.x,f.y+f.h*.16,f.z,C);at(f.x,f.y+f.h*.78,f.z,D);C.w=deep(f.x,f.y+.55,f.z);C.z=Math.min(1.5,f.r*.55+.55)*tall(C.w)}D.w=this.hk;F.uSeeG.value=f?this.k*this.hk*cl((4.6-f.d)/1.2):0;
-  /* while nothing opens, walls hide what lies behind them from the painter as before (Lod.behind) */const on=!!this.join||S.x>0;if(on!==this.cut&&w.lod){this.cut=on;for(const q of w.lod.far){const o=q.f.material.userData.o;if(o.see){q.whole??=!(o.drift||o.cut||o.ice||o.sway||q.f.material.side!==THREE.FrontSide);if(q.whole)q.soft=on}}}}
+  /* while nothing opens, walls hide what lies behind them from the painter as before (Lod.behind) */const on=!!this.join;if(on!==this.cut&&w.lod){this.cut=on;for(const q of w.lod.far){const o=q.f.material.userData.o;if(o.see==='place'){q.whole??=!(o.drift||o.cut||o.ice||o.sway||q.f.material.side!==THREE.FrontSide);if(q.whole)q.soft=on}}}}
 }
