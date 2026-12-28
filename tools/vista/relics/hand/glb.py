@@ -2,7 +2,7 @@
 import json,struct,io,numpy as np
 from PIL import Image
 def write(path,meshes,mats,joints=None,clips=None,extras=None,name='hand',q=90):
- """meshes: [{name,mat,P,N,U,F,J?,W?}]  mats: [{name,base,normal,orm,rough,metal,q?}] arrays of bytes  joints: [(name,parent index,place in the world)], all unturned  clips: {name:{joint index:quaternion}}"""
+ """meshes: [{name,mat,P,N,U,F,J?,W?}]  mats: [{name,base,normal,orm,rough,metal,q?}] arrays of bytes  extra: {'_NAME': floats}  joints: [(name,parent index,place in the world)], all unturned  clips: {name:{joint index:quaternion}}"""
  B=bytearray();V=[];A=[];I=[];T=[];M=[]
  def view(b,t=None):
   while len(B)%4:B.append(0)
@@ -21,6 +21,7 @@ def write(path,meshes,mats,joints=None,clips=None,extras=None,name='hand',q=90):
   if 'base' in m:o['pbrMetallicRoughness']['baseColorTexture']={'index':pic(m['base'])}
   if 'orm' in m:t=pic(m['orm']);o['pbrMetallicRoughness']['metallicRoughnessTexture']={'index':t};o['occlusionTexture']={'index':t}
   if 'normal' in m:o['normalTexture']={'index':pic(m['normal'],qq=93)}
+  if m.get('double'):o['doubleSided']=True
   M.append(o)
  nodes=[];ME=[];top=[]
  if joints:
@@ -32,6 +33,7 @@ def write(path,meshes,mats,joints=None,clips=None,extras=None,name='hand',q=90):
   ib=np.tile(np.eye(4,dtype='f4'),(len(joints),1,1));ib[:,3,:3]=-np.array([j[2] for j in joints]);ibm=acc(ib.reshape(-1,16),5126,'MAT4')
  for m in meshes:
   at={'POSITION':acc(m['P'].astype('f4'),5126,'VEC3',34962,True),'NORMAL':acc(m['N'].astype('f4'),5126,'VEC3',34962),'TEXCOORD_0':acc(m['U'].astype('f4'),5126,'VEC2',34962)}
+  for k,v in m.get('extra',{}).items():at[k]=acc(v.astype('f4'),5126,'VEC%d'%v.shape[1],34962)      # attributes of our own; three reads them in small letters
   if joints and 'J' in m:
    at['JOINTS_0']=acc(m['J'].astype('u1'),5121,'VEC4',34962);w=np.round(m['W']*65535).astype('i4');w[np.arange(len(w)),w.argmax(1)]+=65535-w.sum(1);at['WEIGHTS_0']=acc(w.astype('u2'),5123,'VEC4',34962,norm=True)
   ME.append({'name':m['name'],'primitives':[{'attributes':at,'indices':acc(m['F'].astype('u2' if len(m['P'])<65536 else 'u4').ravel(),5123 if len(m['P'])<65536 else 5125,'SCALAR',34963),'material':m['mat']}]});nodes.append({'name':m['name'],'mesh':len(ME)-1,**({'skin':0} if joints and 'J' in m else {})});top.append(len(nodes)-1)
