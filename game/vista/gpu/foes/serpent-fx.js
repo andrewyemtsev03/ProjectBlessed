@@ -66,7 +66,17 @@ export class SerpentFx{
   /* embers out of her cracks, more where she slides fast */const heat=s.heat*(s.front[2]??1);for(let i=this.rate('ember',(awake?46:7)*heat+170*(this.scorch||0),dt);i--;){const q=Math.floor((.62+.36*R())*s.count),j=q*4,v=s.speed[q]||0,a=R()*TAU,r=b[j+3],up=Math.abs(Math.sin(a));B.throw(SPARK,b[j]+Math.cos(a)*r,b[j+1]+up*r*.8,b[j+2]+pm()*r,pm()*.8,.8+1.6*R()+v*.15,pm()*.8,1.2+1.8*R(),.0035+.0045*R()*R(),s.ground(b[j],b[j+2]))}this.scorch=(this.scorch||0)*Math.exp(-dt*1.1);
   if(!die&&awake&&!s.skin?.bald)for(const f of s.heads.fire.fangs){const h=s.heads.fire,g=s.ground(f.x,f.z);for(let i=this.rate('drop'+(f===h.fangs[0]),(2.2+9*h.jaw+10*h.throat),dt);i--;)B.throw(DROP,f.x+pm()*.03,f.y,f.z+pm()*.03,pm()*.15,-.2,pm()*.15,.9+.8*R(),.012+.016*R()*R(),g)}
   const j=this.air.jet.fire;if(j.to>j.from+1)for(let i=this.rate('jet',150,dt);i--;){const l=j.from+(j.to-j.from)*R(),w=this.air.wide(j,l*Math.hypot(j.dx,j.dz)),x=j.x+j.dx*l+pm()*w*.8,z=j.z+j.dz*l+pm()*w*.8,y=Math.max(j.y+j.dy*l,j.g+.4)+pm()*.4;B.throw(SPARK,x,y,z,j.dx*(9+9*R())+pm()*3,1+4*R(),j.dz*(9+9*R())+pm()*3,.7+1.6*R(),.005+.006*R()*R(),j.g)}
-  const c=this.air.jet.ice;if(c.to>c.from+1)for(let i=this.rate('hail',90,dt);i--;){const l=c.from+(c.to-c.from)*R()*.7,y=Math.max(c.y+c.dy*l,c.g+.4);B.throw(R()<.2?ICE:RIME,c.x+c.dx*l+pm()*.6,y+pm()*.4,c.z+c.dz*l+pm()*.6,c.dx*(5+5*R())+pm(),.5*R(),c.dz*(5+5*R())+pm(),.9+R(),.006+.010*R()*R(),c.g)}}
+  const c=this.air.jet.ice;if(c.to>c.from+.4)this.hail(c,dt)}
+ // Fine facets follow the descending core, then fan out at the foot of the jet.
+ // Both kinds tumble and take their colour from the existing lights in serpent-bits.
+ hail(j,dt){const f=Math.hypot(j.dx,j.dz)||1,dx=j.dx/f,dz=j.dz/f,len=j.to-j.from;
+  for(let i=this.rate('hail',340*cl(len/4)*(j.on?j.k:.8),dt);i--;){
+   const l=(j.from+len*R()*.86)*f,w=this.air.wide(j,l),h=this.air.lies(j,l),land=ss(1.7,.42,h);
+   const across=pm()*.82,side=across*w,x=j.x+dx*l+dz*side,z=j.z+dz*l-dx*side,g=this.s.ground(x,z);
+   const y=g+h+pm()*Math.min(.58,w*.55)*(1-.54*land),speed=8+R()*3-4*land,fan=across*(1.6+land)+pm()*.55;
+   const vy=j.dy/f*speed*(1-land)+land*(.35+R()*1.3)+pm()*.55;
+   this.bits.throw(R()<.37?ICE:RIME,x,y,z,dx*speed+dz*fan,vy,dz*speed-dx*fan,.32+.43*R(),.006+.009*R()*R(),g)
+  }}
  // hot air trembles over her burning neck and head
  haze(L){const s=this.s,b=s.body;if(s.state==='dead')return;for(const k of s.state==='sleep'?[.80]:[.955,.84]){const j=Math.floor(k*(s.count-1))*4;L.push({pos:[b[j],b[j+1]+.2,b[j+2]],height:1.7*(.4+.6*cl(s.heat))})}}
  // the cry: two rings that run out over the field
