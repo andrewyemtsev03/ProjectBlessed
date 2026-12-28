@@ -242,7 +242,7 @@ The files stay small to load (webp, avif), but a card can only draw from points 
 
 That is all the browser holds on the card (Windows' own counter for its process). The page itself holds 1.2 GB less in the computer's memory: of a picture from a model only 96 x 96 points stay behind, which is what `stone.js` reads. Loading takes up to half a second longer; painting the surfaces is a quarter faster.
 
-What it loses: `node tools/vista/gpu/press.mjs assets/court` compares every picture point by point (47 dB on the average; fine cloth and soil in the normal maps least, 27 to 31). From the game camera nothing of it is to be seen. `?press=0` loads without it, to compare. A texture that was packed must not get `needsUpdate` again. A card that does not know BC7 (some phones) keeps the open pictures.
+What it loses: `node tools/vista/gpu/press.mjs assets/court` compares every picture point by point (47 dB on the average; fine cloth and soil in the normal maps least, 27 to 31). From the game camera nothing of it is to be seen. `?press=0` loads without it, to compare. `needsUpdate` on a packed texture still brings a new tiling or filter, but never another picture: whoever wants to draw into one makes his own texture. A card that does not know BC7 (some phones) keeps the open pictures.
 
 ## Baking
 
@@ -334,6 +334,12 @@ The relic whose skill runs out from him as black water with arms in it. FIRST PA
 - Whoever draws over the lit picture before the glass and the flames can do as the water does: `world.flood = (encoder, pipeline, picture) => picture`; null: nothing happens.
 - At 2560 x 1440, High, in the field with the sleeping serpent: .4 ms more with the water and one arm (the water's pass .37). While no hand is called: nothing, no pass runs and no arm is bent.
 - To see it: `gpu-fight.html?enemy=hand`, G takes the relic up, F uses it. Rules without a browser: `node tools/vista/weapons/hands.mjs`. Stills: `tools/vista/weapons/shots/hanged-*.jpg`.
+
+### The Stomp (a relic)
+
+`relic-stomp.js` draws it, `../js/relic-stomp.js` has the plain numbers (how the ground breaks, where each slab is at every moment, whom the wave has reached). The field only so far: a place without a line in `GROUND` does not get the relic at all (`fight-arms.js`). When his leg goes up, the ground under him is looked at once from above; 65 slabs wear that picture until every one lies where it was cut out. The rules' ground stays flat: hero and enemies are only drawn `world.stomp.lift(x, z)` higher or lower. Ground breaks inside the circle; in the wheat there is the wave and no crater. `world.pit.grow` draws the slabs before three's own pass, and materials that ride on them or are cut away take `pit` (`material.js`). The dust is laid over the settled picture, after the temporal pass, which would keep it for a second.
+
+`enemy.thrown({from, k})`: the wave has reached this enemy. `from` is where the foot struck, `k` how hard (1 beside it, .34 at 14 m). Optional; the Bellwraith shows one way (`fight-bellwraith.js`).
 
 ### Bringing the next ones in
 

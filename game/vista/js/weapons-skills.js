@@ -10,7 +10,7 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x
 /* look: what is to be seen and heard of it, a function (arms,skills) that listens. The one there is now is plain and stands in for the real effects */
 export const skills=(A,o={})=>new Skills(A,o);
 export class Skills{
- constructor(A,o){const F=this.F=A.F,H=this.H=A.hands;this.A=A;A.skills=this;this.relic=new Relics(A.kit.relics,A.kit.rhythm);this.fires=new Ground();this.rings=new Rings();this.bare=new Map();/* who stands open, and for how long: after his blow was caught */this.go=null;
+ constructor(A,o){const F=this.F=A.F,H=this.H=A.hands;this.A=A;A.skills=this;F.skills=this;this.relic=new Relics(A.kit.relics,A.kit.rhythm);this.fires=new Ground();this.rings=new Rings();this.bare=new Map();/* who stands open, and for how long: after his blow was caught */this.go=null;
   // the two presses are measured by when they happened, not by when a picture was drawn
   H.time=()=>(globalThis.event?.timeStamp||performance.now())/1000;
   // a relic used while he walks (weapons.json: walking): for his feet he is free, for the buttons he is not

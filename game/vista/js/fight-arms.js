@@ -77,7 +77,7 @@ class Bearing{
  async put(id,[x,z,yaw=0]){const F=this.F,o=await relicBody(F.hero.o.as,this.R.kit[id].body);o.rotation.y=yaw;const t=this.R.put(id,{x,y:F.arena.y(x,z)??0,z});this.bodies.set(t.uid,o);this.rest(t,o);enterItem(F.world,o);this.cards.pic(id);return t}
  rest(t,o){o.visible=!!t.at;if(t.at){o.position.set(t.at.x,t.at.y,t.at.z);o.updateMatrixWorld(true)}}
  lies(){for(const t of this.R.things){const o=this.bodies.get(t.uid);if(o)this.rest(t,o)}}
- keys(){addEventListener('keydown',e=>{const c=e.code;if(c!=='KeyF'&&c!=='KeyG'||e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;e.stopImmediatePropagation();if(e.repeat||!this.F.input.live||this.F.paused||this.F.fallen)return;if(c==='KeyF')this.S.use();else if(!this.can||!this.S.take())this.flash('no')},true)}
+ keys(){addEventListener('keydown',e=>{const c=e.code;if(c!=='KeyF'&&c!=='KeyG'||e.shiftKey&&!this.F.sprints/* he sprints: then it is his relic, not the page's own key */||e.ctrlKey||e.metaKey||e.altKey)return;e.stopImmediatePropagation();if(e.repeat||!this.F.input.live||this.F.paused||this.F.fallen)return;if(c==='KeyF')this.S.use();else if(!this.can||!this.S.take())this.flash('no')},true)}
  // in the grip of an enemy, or falling, he picks nothing up
  get can(){return!['held','plunge'].includes(this.F.state)}
  write(){const q=this.R.relic;this.box.classList.toggle('none',!q);this.name.textContent=q?q.name:'No relic'}
@@ -93,4 +93,4 @@ before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his 
  for(const h of ['l','r'])A.give(h,HOLDS[h]);const at=lie(F),big=Object.values(A.kit.weapons).filter(w=>w.hands==='two');const L=[...at.small.map(p=>['dagger',p]),...at.big.slice(0,big.length).map((p,i)=>[big[i].id,p])];for(const [id,[x,z,yaw]] of L)await A.put(id,{x,z,yaw});
  A.wield=new Wielding(F,A);
  /* both buttons together: the move of what he holds (guards, the brand, the fire). A blow that does not say whose it was (F.wound: from) is the one enemy's, under the name he has in his list */const S=skills(A),c=S.caught.bind(S);S.caught=(g,x,z,w)=>c(g,x,z,{...w,from:w.from??'enemy'});
- A.bears=new Bearing(F,A,S);await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).length,at));breaks(F,A);window.ARMS=A});
+ /* where its ground is not made yet, nobody finds this one (gpu/relic-stomp.js: GROUND) */if(!F.world?.stomp)delete A.kit.relics.stomp;A.bears=new Bearing(F,A,S);await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).length,at));breaks(F,A);window.ARMS=A});
