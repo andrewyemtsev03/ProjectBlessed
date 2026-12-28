@@ -76,7 +76,8 @@ for arg in sys.argv[1:]:
             u_=sm(.35,.92,N[:,1]);und=1.0 if not fl else np.clip(.05+.95*sm(8.2,12.3,r+1.3*big+.5*mid),0,1);du=u_*und*np.clip(.62+.55*mid+.35*big+.35*(1-A),0,1)
             if fl:du=np.maximum(du,.40*sm(.30,.85,1-A)*u_)
             if K in(5,):du*=.55
-            if part in('bank','rocks','roots','earthbones'):du*=1-.85*sm(14.8,19,r)*(z>4)          # what frames the picture stays dark: pale dust would lift it out of the shadow
+            if part in('bank','roots','earthbones'):du*=1-.85*sm(14.8,19,r)*(z>4)
+            if part=='rocks':du*=1.2 if o=='roots_creep' else 1-.45*sm(15,19,r)          # what frames the picture stays dark: pale dust would lift it out of the shadow
             if K==6:du*=.8
             fade=1 if K!=5 else np.clip(C.mean(1)/.11,0,1);C=mix(C,DUST['bed' if fl and m=='earth' else 'earth' if K==5 or m=='earth' else 'fl' if fl else 'bone' if K==20 else 'root' if K in(6,22,23) else 'st']*(.80+.20*fine)[:,None]*(.40+.60*g)[:,None],du*(.34 if fl else .40)*fade)
             if part in('wall','piers','ribs'):C*=(1-(.82 if part=='wall' else .45)*sm(3.9,6.2,y+.5*big)*(r>12.4))[:,None]        # soot and damp: the stone goes dark where it leaves the lamps

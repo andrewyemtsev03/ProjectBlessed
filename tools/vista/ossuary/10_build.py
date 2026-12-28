@@ -283,7 +283,7 @@ def bank(p):
     az=np.unique(np.r_[np.linspace(0,360,361),np.linspace(168,192,121)]);TOP=TOPZ;k=np.linspace(0,1,44)**1.6
     def f(u,v):y,rs=bankY(u,0*u);r=rs-.12+v*(30-rs);y,_=bankY(u,r);x,z=np.sin(np.radians(u))*r,-np.cos(np.radians(u))*r;q=np.c_[x,y*.6,z];n=fbm(q*.55,7,5);m=fbm(q*2.1,8,4);g=sm(0,.5,r-rs);y=y+(.42*n+.12*m)*(1+1.6*CLIFF(u))*LUMP(u,r)*g*sm(0,1.4,r-rs+.4);w=(1-sm(1.6,3.6,np.abs(x)))*(z>0)*(1-sm(20.2,22.5,z));y=y+(np.minimum(y,TOP(z)-.02)-y)*w;return np.c_[x,y,z]
     U,V=np.meshgrid(az,k,indexing='ij');P=f(U.ravel(),V.ravel());n=len(k);I=np.arange(len(P)).reshape(len(az),n);F=np.r_[np.c_[I[:-1,:-1].ravel(),I[1:,:-1].ravel(),I[1:,1:].ravel()],np.c_[I[:-1,:-1].ravel(),I[1:,1:].ravel(),I[:-1,1:].ravel()]]
-    c=P[F].mean(1);F=F[~((np.abs(c[:,0])<GATE['w']/2+.22)&(c[:,2]>0)&(c[:,2]<20.25))];t=P[F];nn=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);F[nn[:,1]<0]=F[nn[:,1]<0][:,::-1];r=np.hypot(P[:,0],P[:,2]);fade=((1-.93*sm(14.6,19.5,r))*(1-CLIFF(U.ravel())*(.45+.5*sm(7.5,11.5,P[:,1]))))[:,None];p.add('bank','earth',P,F,np.c_[U.ravel()/360*34,np.concatenate([np.r_[0,np.cumsum(np.linalg.norm(np.diff(l,axis=0),axis=1))] for l in P.reshape(len(az),n,3)])/SCALE['earth']],np.array(EARTH)*fade,5)
+    c=P[F].mean(1);F=F[~((np.abs(c[:,0])<GATE['w']/2+.22)&(c[:,2]>0)&(c[:,2]<20.25))];t=P[F];nn=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);F[nn[:,1]<0]=F[nn[:,1]<0][:,::-1];r=np.hypot(P[:,0],P[:,2]);fade=((1-(.90-.42*(1-CLIFF(U.ravel())))*sm(14.6,19.5,r))*(1-CLIFF(U.ravel())*(.26+.36*sm(8.5,12.5,P[:,1]))))[:,None];p.add('bank','earth',P,F,np.c_[U.ravel()/360*34,np.concatenate([np.r_[0,np.cumsum(np.linalg.norm(np.diff(l,axis=0),axis=1))] for l in P.reshape(len(az),n,3)])/SCALE['earth']],np.array(EARTH)*fade,5)
     U=np.linspace(-103,103,84);V=np.linspace(0,1,7)          # the lip of earth that the roots hang from: closes the room above the arches, outside r 12
     def lip(u,v,s):R_=15.7-(3.35+.35*fbm(np.c_[u*.09,0*u,0*u],5,2))*v*(1-sm(88,103,np.abs(u)))-.4*v;q=np.c_[np.sin(np.radians(u))*R_,0*u,-np.cos(np.radians(u))*R_];return q+np.c_[0*u,11.75-.55*v+s*(.10+.45*(1-v)**.7)+.5*fbm(q*.8,6,4)*(1-.2*s),0*u]
     for s_ in (-1,1):sheet(p,'bank','earth',lambda u,v,s_=s_:lip(u,v,s_),U,V,np.array(EARTH)*.16,(0,s_*60,0),um=.24)
@@ -293,7 +293,7 @@ def bank(p):
     for i in range(230):                # stones in the earth, thickest along the torn edge of the wall
         a=rng.uniform(-180,180);r=float(bankY(a,0)[1])+abs(rng.normal(0,1.0))+.08
         if abs(wrap(a-180))<9 and r<20.5:continue
-        y=float(bankY(a,r)[0]);s=rng.uniform(.14,.46)*(1.25 if abs(a)<115 else .85);v,F,t=block(rng,(s,s*rng.uniform(.5,.9),s*rng.uniform(.6,1.1)),6,1.0,.05,.03);loose(p,'bank_stones',rng,v,F,t,pol(a,r,y+s*.10),euler(rng.normal(0,.3),rng.uniform(0,TAU),rng.normal(0,.3)),np.array(STONE)*.8*(1-.94*sm(14.6,18,r))*(1-.72*float(CLIFF(a))))
+        y=float(bankY(a,r)[0]);s=rng.uniform(.14,.46)*(1.25 if abs(a)<115 else .85);v,F,t=block(rng,(s,s*rng.uniform(.5,.9),s*rng.uniform(.6,1.1)),6,1.0,.05,.03);loose(p,'bank_stones',rng,v,F,t,pol(a,r,y+s*.10),euler(rng.normal(0,.3),rng.uniform(0,TAU),rng.normal(0,.3)),np.array(STONE)*.8*(1-(.90-.42*(1-float(CLIFF(a))))*sm(14.6,18,r))*(1-.66*float(CLIFF(a))))
 # ==== bones that the earth gives back
 def earthbones(p):
     rng=np.random.default_rng(73);walkbones(p,np.random.default_rng(74));SK=['skull_a','skull_b','skull_c'];LB=['femur','tibia','humerus'];C=[(rng.uniform(-180,180),rng.uniform(.3,2.4)) for _ in range(34)]
@@ -313,14 +313,59 @@ def walkbones(p,rng):
             if rng.random()<.5:lay(p,'bank_bones',model(SK[rng.integers(3)],2),pol(a,r,y-rng.uniform(-.01,.07)),euler(rng.normal(-.12,.4),(math.pi if rng.random()<.6 else 0)+rng.normal(0,.8),rng.normal(0,.4)),1.22*rng.uniform(.9,1.08),t,20)
             else:lay(p,'bank_bones',model(LB[rng.integers(3)],2),pol(a,r,y+.035),euler(0,rng.uniform(0,TAU),0)@euler(0,0,math.pi/2+rng.normal(0,.16)),1.12,t,20)
 WALKB=[(141,14.7,1.6,.28,16,.16),(150,15.0,1.8,.35,18,.22),(159,14.9,1.5,.3,14,.14),(167,14.7,1.3,.35,12,.12),(-139,14.8,1.5,.3,14,.16),(-147,15.1,1.7,.3,18,.24),(-156,14.8,1.6,.35,15,.12),(-165,14.9,1.5,.35,14,.16),(154,14.0,8,.2,12,0),(-154,14.0,8,.2,12,0)]      # bearing, r, spread, spread, how many, how high
-# ==== the rock of the camera side (Tripo): ledges with roots and skulls, mounds of the dead, crags. x, z, model, width, turn, how deep it sits, how dark, stretched in height
-ROCK=[(-11.4,14.9,'rock_a',7.0,.75,1.25,.95,1.15),(-5.9,16.2,'rock_b',5.6,.25,.95,.92,.95),(-8.3,15.4,'rock_c',3.6,1.9,1.9,.70,.80),(-13.6,16.0,'rock_a',7.6,.45,.9,.55,1.35),(-9.6,18.0,'rock_b',6.4,-.35,1.0,.55,1.1),(-4.2,18.6,'rock_a',5.4,-.2,.65,.55,1.25),(-6.6,20.6,'rock_c',5.2,2.4,2.6,.34,.85),(-2.9,20.8,'rock_b',4.4,1.1,.8,.42,1),(-3.2,16.6,'rock_c',2.0,.6,.85,.75,.9),
-      (10.9,15.0,'rock_b',6.0,-.55,1.35,.95,1),(5.9,16.5,'rock_a',5.8,-.25,.60,.92,1.2),(8.1,15.9,'rock_c',3.4,.9,1.8,.66,.80),(13.8,15.6,'rock_a',7.8,-.6,.9,.52,1.35),(9.7,18.4,'rock_c',5.8,.9,2.7,.50,.85),(4.3,18.9,'rock_b',5.0,.5,.95,.52,.95),(6.9,20.9,'rock_a',7.0,.1,.9,.34,1.3),(2.9,20.9,'rock_a',4.4,1.4,.5,.42,1.2),(.1,21.4,'rock_a',5.4,-.2,.45,.36,1.3),(3.2,16.9,'rock_c',1.8,-.8,.75,.72,.9),
-      (-15.4,12.0,'rock_b',7.0,1.0,1.5,.50,.9),(15.4,12.2,'rock_a',7.4,-1.1,1.1,.50,1.2),(-16.2,8.4,'rock_a',7.0,1.3,1.2,.40,1.2),(16.2,8.6,'rock_b',7.0,-1.3,1.6,.40,.9)]
+# ==== the rock of the camera side (Tripo): bare broken stone with flat breaks. x, z, model, width, turn, how deep it sits, how light, stretched in height, and where its foot is if not on the ground
+ROCK=[(-9.9,14.7,'ledge_a',5.4,.55,.55,1,.85),(-5.5,16.7,'slabs',4.4,.25,.55,1,.85),(-13.0,15.3,'slabs',6.0,.80,.9,.85,1.0),(-8.6,17.9,'ledge_a',6.4,.30,.35,.85,1.0),(-4.4,19.4,'ledge_a',4.6,-.25,.45,.75,.95),(-8.4,20.8,'slabs',6.6,.15,.7,.65,.95),(-13.6,19.4,'cliff',6.4,.50,1.6,.65,.9),(-2.75,16.9,'slabs',1.9,1.2,.30,.95,.9),
+      (-12.6,10.4,'cliff',5.4,.80,1.0,1,1.0),(-16.2,13.7,'cliff',6.6,.66,1.8,.75,1.05),(-15.9,9.2,'slabs',5.6,1.0,.8,.70,.9),(-15.5,6.6,'cliff',5.2,1.10,0,1,.95,4.7),(-16.4,3.4,'ledge_a',6.2,1.38,0,.85,1.0,7.4),(-10.86,10.65,'cliff',2.7,.78,.2,1.1,1.55,0),(-12.5,12.4,'cliff',3.8,.95,.2,1,1.45,.5),(-14.7,4.5,'ledge_a',4.2,1.75,0,1.1,1.1,7.3),(-15.1,1.9,'slabs',3.6,1.5,0,1.1,.8,7.6),(-15.6,.2,'slabs',5.0,1.5,0,.8,.8,8.3),
+      (9.6,15.0,'slabs',5.2,-.50,.7,1,.85),(5.6,16.6,'ledge_a',4.8,-.20,.50,1,.85),(12.9,15.5,'ledge_a',6.4,-.75,.7,.85,1.05),(8.7,18.2,'slabs',6.2,-.35,.7,.85,.95),(4.5,19.5,'slabs',4.4,.35,.6,.75,.85),(8.6,21.0,'ledge_a',7.0,-.10,.5,.65,1.05),(13.8,19.2,'cliff',6.4,-.55,1.6,.65,.9),(2.8,17.0,'slabs',1.8,-.9,.28,.95,.9),
+      (12.7,10.6,'cliff',5.4,-.80,1.9,1,1.0),(16.3,13.8,'cliff',6.6,-.70,1.8,.75,1.05),(16.0,9.4,'ledge_a',5.8,-1.0,.8,.70,1.1),(15.5,6.7,'cliff',5.2,-1.12,0,1,.95,4.7),(16.4,3.5,'slabs',6.0,-1.40,0,.85,.9,7.4),(10.86,10.62,'cliff',2.7,2.36,.2,1.1,1.6,0),(12.5,12.4,'cliff',3.8,-.65,.2,1,1.5,.5),(14.7,4.5,'ledge_a',4.2,-1.9,0,1.1,1.1,7.3),(15.1,1.9,'slabs',3.6,-1.4,0,1.1,.8,7.6),(15.6,.3,'ledge_a',5.2,-1.6,0,.8,1.3,8.3),
+      (.1,21.5,'slabs',5.0,.1,.55,.60,.8,.85)]
+RT=(.262,.232,.194);BONE_=(.80,.69,.52);ROOT_=(1,.90,.74)          # the stone; bones; roots, clearly lighter than the stone they cling to
+# roots that creep over it, by hand: a line of points from far out toward the hall (x, z), how thick, how many side roots
+CREEP=[([(-15.5,17.5),(-13.2,15.6),(-11.4,14.6),(-9.9,13.9),(-8.9,13.6)],.17,4),([(-12.0,19.8),(-9.8,18.2),(-8.0,16.8),(-7.4,15.6)],.15,4),([(-7.6,21.0),(-6.2,18.8),(-5.2,17.2),(-5.0,15.6),(-5.4,14.8)],.14,4),([(-4.6,20.8),(-3.9,19.0),(-3.5,17.4),(-3.1,15.7)],.10,3),([(-16.8,13.2),(-14.2,12.4),(-12.2,12.0),(-10.8,12.2)],.16,4),([(-16.4,9.4),(-14.6,8.6),(-13.5,8.6),(-13.3,9.6)],.13,3),([(-17.0,5.4),(-15.2,5.2),(-14.4,5.8)],.12,3),
+       ([(15.8,17.8),(13.6,15.9),(11.6,14.9),(9.8,14.4),(8.6,13.9)],.16,4),([(11.6,20.4),(9.6,18.6),(8.0,17.2),(6.9,15.9)],.15,4),([(7.2,21.4),(6.0,19.2),(5.4,17.4),(4.6,15.8),(4.7,15.0)],.13,4),([(17.0,13.4),(14.4,12.6),(12.4,12.2),(10.9,12.4)],.17,4),([(16.6,9.6),(14.8,8.8),(13.6,8.8),(13.4,9.8)],.12,3),([(17.0,5.6),(15.2,5.3),(14.4,6.0)],.12,3),([(3.6,20.6),(3.2,18.6),(3.0,16.6),(3.3,15.4)],.09,3)]
 def rocks(p):
-    for x,z,n,w,ry,sink,t,sy in ROCK:
-        a=math.degrees(math.atan2(x,-z));r=math.hypot(x,z);y=float(ground(np.array([a]),np.array([r]))[0]) if abs(x)>1.8 else GTOP
-        m=model(n,1 if t>.6 else 2);lay(p,'rocks',m,(x,y-sink,z),euler(0,ry,0),(w,w*sy,w),np.array((.30,.275,.24))*t*1.15,23)
+    from embreex import rtcore_scene as rs
+    from embreex.mesh_construction import TriangleMesh
+    rng=np.random.default_rng(91);sc=rs.EmbreeScene()
+    for x,z,n,w,ry,sink,t,sy,*foot in ROCK:
+        a=math.degrees(math.atan2(x,-z));r=math.hypot(x,z);y=foot[0] if foot else float(ground(np.array([a]),np.array([r]))[0])
+        m=model(n,1 if t>.7 else 2);lay(p,'rocks',m,(x,y-sink,z),euler(0,ry,0),(w,w*sy,w),np.array(RT)*t,23);q=(m[0]*[w,w*sy,w])@euler(0,ry,0).T+[x,y-sink,z];TriangleMesh(sc,q.astype(np.float32),m[3].astype(np.int32))
+    def top(x,z):                       # what lies uppermost here: rock or earth, and how steep it is
+        x,z=np.atleast_1d(np.asarray(x,float)),np.atleast_1d(np.asarray(z,float));h=lambda x,z:np.maximum(16-sc.run(np.c_[x,0*x+16,z].astype(np.float32),np.tile(np.float32([0,-1,0]),(len(x),1)),query='DISTANCE',dists=np.full(len(x),40,np.float32)),ground(np.degrees(np.arctan2(x,-z)),np.hypot(x,z)));y=h(x,z);e=.10;return y,np.hypot(h(x+e,z)-h(x-e,z),h(x,z+e)-h(x,z-e))/(2*e)
+    def creep(line,r0,r1,kids):          # it follows the stone: lies on the flats, hangs over the breaks, a little sunk in
+        L=np.asarray(line,float);s=np.r_[0,np.cumsum(np.hypot(*np.diff(L,axis=0).T))];u=np.linspace(0,s[-1],max(6,int(s[-1]/.32)));from scipy.interpolate import CubicSpline
+        q=CubicSpline(s,L)(u);sd=int(rng.integers(1<<20));q=q+np.stack([fbm(np.c_[q*.9,0*u],sd+k,3) for k in range(2)],1)*.42*sm(0,.8,u)[:,None];y,_=top(q[:,0],q[:,1]);k=u/u[-1];r=r0+(r1-r0)*k**.8;y=np.maximum(y,np.convolve(np.pad(y,1,'edge'),[.3,.4,.3],'valid'))+r*.45;X=tube(p,'roots_creep',np.c_[q[:,0],y,q[:,1]],r0,r1,rng,10 if r0>.08 else 6,.11,np.array(ROOT_)*(1-.45*sm(17,21,np.hypot(*L[0]))),.04)
+        for _ in range(kids):
+            i=int(len(u)*rng.uniform(.12,.82));d=q[min(i+1,len(u)-1)]-q[i];d/=max(np.hypot(*d),1e-6);w=rng.choice([-1,1])*rng.uniform(.5,1.15);c,s_=math.cos(w),math.sin(w);d=np.array([c*d[0]-s_*d[1],s_*d[0]+c*d[1]]);l=rng.uniform(.9,2.4);e=q[i];b=[e,e+d*l*.5,e+d*l+rng.normal(0,.2,2)]
+            if min(abs(v[0]) for v in b)<1.95 or min(np.hypot(*v) for v in b)<13.75:continue
+            creep(b,r[i]*.55,.012,1 if r[i]>.10 else 0)
+    for l,r,k in CREEP:creep(l,r,.03,k)
+    SK=['skull_a','skull_b','skull_c'];LB=['femur','tibia','humerus'];n=0
+    for _ in range(4000):                 # what the earth gave back lies on the flats of the rock and in its steps, never on a slope
+        if n>230:break
+        a=rng.uniform(98,172)*rng.choice([-1,1]);r=rng.uniform(14.6,20.5);x,z=np.sin(rad(a))*r,-np.cos(rad(a))*r
+        if abs(x)<2.0:continue
+        y,g=top(x,z);y,g=float(y[0]),float(g[0]);f=float(fbm(np.array([[x*.5,0,z*.5]]),5,3)[0])
+        if g>.45 or f<.02:continue
+        n+=1;t=np.array(BONE_)*(1+rng.normal(0,.12))*(1-.45*sm(17,20.5,r))
+        if rng.random()<.42:lay(p,'rock_bones',model(SK[rng.integers(3)],2),(x,y-rng.uniform(0,.05),z),euler(rng.normal(-.1,.35),rng.normal(0,1.1),rng.normal(0,.35)),1.3*rng.uniform(.9,1.08),t,20)
+        else:lay(p,'rock_bones',model(LB[rng.integers(3)],2),(x,y+.03,z),euler(0,rng.uniform(0,TAU),0)@euler(0,0,math.pi/2+rng.normal(0,.12)),1.2,t,20)
+    n=0
+    for _ in range(3000):                 # splinters of the same stone at the foot of the breaks
+        if n>130:break
+        a=rng.uniform(118,171)*rng.choice([-1,1]);r=rng.uniform(14.7,19.5);x,z=np.sin(rad(a))*r,-np.cos(rad(a))*r
+        if abs(x)<2.0:continue
+        y,g=top(x,z);y,g=float(y[0]),float(g[0])
+        if g>.5:continue
+        n+=1;s_=rng.uniform(.10,.34);v,F,t=block(rng,(s_,s_*rng.uniform(.4,.8),s_*rng.uniform(.6,1.1)),5,1.0,.04,.02);loose(p,'rock_rubble',rng,v,F,t,(x,y+s_*.12,z),euler(rng.normal(0,.3),rng.uniform(0,TAU),rng.normal(0,.3)),np.array(STONE)*.62*(1-.45*sm(17,20,r)))
+    import json as J_                  # flat places for lamps, for whoever dresses it (place.mjs): only printed
+    if os.environ.get('SPOTS'):
+        for a in [*range(-172,-120,4),*range(-120,-91,2),*range(92,120,2),*range(120,174,4)]:
+            l=[]
+            for r in np.arange(14.4,20,.4):
+                x,z=np.sin(rad(a))*r,-np.cos(rad(a))*r;y,g=top([x,x+.12,x-.12,x,x],[z,z,z,z+.12,z-.12])
+                if np.ptp(y)<.08 and abs(x)>2.2:l.append(f'{r:.1f}:{y.mean():.2f}')
+            print(a,' '.join(l))
 # ==================================================================================== roots and what is left of the ribs
 def tube(p,obj,pts,r0,r1,rng,sides=9,step=.13,C=(1,1,1),wig=.07):       # a root along a line of points: knotty, oval, thinning
     pts=np.asarray(pts,float);s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))];from_=np.linspace(0,s[-1],max(5,int(s[-1]/step)))
@@ -370,7 +415,7 @@ def roots(p):
         for j in range(3):
             d=sd*(j*3.2-2)+rng.normal(0,1.2);l=[1,.72,.55][j];q=t*[1,.7,.5][j];tube(p,'roots_floor',[pol(az+d*.05,13.1,.42 if abs(az)<128 else .20),pol(az+d*.25,12.55,.07),pol(az+d*.6+sd,11.9,.012),pol(az+d*1.1-sd*.6,11.1,-.040-q*.3),pol(az+d*1.7+sd*.8,11.1-1.1*l,-.045-q*.15),pol(az+d*2.4,11.1-2.1*l,-.075)],q,.012,rng,7,.17,np.array(col)*1.1,.018)
     # camera side: sprawls (Tripo) that creep down over the bank to the low wall, every one bent to the ground it lies on (bearing and r of its knot, width, turn, mirrored)
-    for az,r,w,ry,sx in ((131,17.7,5.2,.25,1),(153,17.9,4.6,-.15,-1),(-131,17.8,5.4,-.20,-1),(-152,17.7,4.6,.20,1),(167,17.3,3.6,.45,1),(-168,17.3,3.6,-.45,-1)):
+    for az,r,w,ry,sx in ():          # none now: single roots creep over the rock instead (CREEP)
         P,N,U,F,a,z=model('root_sprawl',1);X=P*[sx*w,w,w];X[:,2]-=X[:,2].min()+.12*w;q=(X@euler(0,ry,0).T)@Y(az).T;c=pol(az,r);q[:,[0,2]]+=c[[0,2]];R_=np.hypot(q[:,0],q[:,2]);b=np.degrees(np.arctan2(q[:,0],-q[:,2]));rim=13.62;h=X[:,1]
         on=np.maximum(R_,rim);gy=ground(b,on);gy=np.where(R_<rim,np.maximum(np.where(R_>12.72,PARA['y'],.98-1.6*(12.72-R_)),0.),gy);e=.05;sl=(ground(b,on+e)-ground(b,on))/e;q[:,1]=gy+h-.045*w*.35;n=(N*[sx,1,1])@euler(0,ry,0).T@Y(az).T;k=np.where(R_<rim,0,sl);n=np.c_[n[:,0]-k*np.sin(np.radians(b))*n[:,1],n[:,1],n[:,2]+k*np.cos(np.radians(b))*n[:,1]];n/=np.linalg.norm(n,axis=1,keepdims=True)
         keep=(R_[F]>12.35).all(1)&(np.abs(np.abs(b[F])-180)>8.4).all(1);p.add('roots_near','root',q,(F if sx>0 else F[:,::-1])[keep],U,np.array((.30,.25,.205))*(1-.93*sm(14.4,17.6,R_))[:,None],22,n)
