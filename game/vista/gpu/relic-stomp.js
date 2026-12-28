@@ -85,7 +85,7 @@ export class Stomp{
  /* ---- the dust ---- */
  // moved on once for each picture, and looked at once it is known how far everything is
  look(e){this.seen=false;const q=this.dusty;if(!q)return;const g=this.g,f=this.bd,W=this.w.wind,s=q.t,r=front(s),{w,h}={w:this.w.pipe.half[0],h:this.w.pipe.half[1]},heal=ss(STOMP.heal,STOMP.heal+1.2,s)*(1-ss(STOMP.whole-1.6,STOMP.whole-.3,s)),gone=ss(STOMP.whole-1,HANGS,s);if(q.fresh)this.g.d.queue.writeTexture({texture:this.D[0]},this.zero??=new Uint8Array(256*256*8),{bytesPerRow:2048},[256,256]);q.fresh=false;const v=W.speed?.(q.at.x,q.at.z)??1;
-  f.set([q.at.x,q.at.y,q.at.z,WIDE,r,q.front,Math.min(q.dt||0,.05),s,1,heal*.22,.13+.55*gone,STOMP.reach+1,W.x*v*.55,W.z*v*.55,this.on?1-ss(STOMP.heal+1,STOMP.whole-.6,s):0,4.4]);g.d.queue.writeBuffer(this.B,0,f);if(q.dt>0){this.kG.run(e,{A:this.B,tD:this.D[0],oD:this.D[1]},32,32);this.D.reverse()}q.front=r;q.dt=0;if(s<STOMP.hush)return;
+  f.set([q.at.x,q.at.y,q.at.z,WIDE,r,q.front,Math.min(q.dt||0,.05),s,.085,heal*.085,.13+.55*gone,STOMP.reach+1,W.x*v*.55,W.z*v*.55,this.on?1-ss(STOMP.heal+1,STOMP.whole-.6,s):0,Math.min(4.2,2.4+1.3*s)]);g.d.queue.writeBuffer(this.B,0,f);if(q.dt>0){this.kG.run(e,{A:this.B,tD:this.D[0],oD:this.D[1]},32,32);this.D.reverse()}q.front=r;q.dt=0;if(s<STOMP.hush)return;
   if(!this.S||this.S.width!==w||this.S.height!==h){this.S?.destroy();this.S=g.tex('stomp dust seen',w,h,H)}this.kD.run(e,{A:this.B,tD:this.D[0],hz:this.w.pipe.t.hz,oC:this.S},w/8,h/8);this.seen=true}
  veil(p){if(!this.seen)return;this.dL.use(p,{tS:this.S,hz:this.w.pipe.t.hz,tD:this.w.pipe.gD});p.draw(3)}
  /* ---- in a fight ---- */
@@ -111,7 +111,7 @@ export class Stomp{
  wave(){const q=this.shove,v=frame.uShockB.value;if(!q)return;const s=q.t-STOMP.hush;if(s<0)return;v.set(q.at.x,q.at.z,s*27,1.25*(1-ss(.55,2.4,s)))}
  blast(W){const q=this.shove;if(!q)return W;const s=q.t-STOMP.hush+.03,k=s<0?0:ss(0,.05,s)*Math.exp(-s*3.1);if(k<.02)return W;const x=-Math.sin(q.yaw),z=-Math.cos(q.yaw),v=11*k;return{...W,get t(){return W.t},x:W.x*(1-k)+x*k,z:W.z*(1-k)+z*k,speed:(a,b)=>W.speed(a,b)*(1-k)+v,gust:(a,b)=>Math.min(1,W.gust(a,b)+k)}}
  // everything the fight's own grains can add: earth that sprays from under his foot, straw, puffs along the front
- bursts(at){const F=this.F,fx=F.fx,g=fx.g,R=Math.random,pn=()=>R()*2-1;for(let i=0;i<620;i++){const a=R()*6.283,q=R(),r=.3+R()*5.2,v=2+R()*8;g.bit(at.x+Math.cos(a)*r,at.y+.05,at.z+Math.sin(a)*r,Math.cos(a)*v,1.5+q*q*8,Math.sin(a)*v,.6+R()*1.2,.004+R()*R()*.012,i%4?2:4,1)}
+ bursts(at){const F=this.F,fx=F.fx,g=fx.g,R=Math.random,pn=()=>R()*2-1;for(let i=0;i<520;i++){const a=R()*6.283,q=R(),r=.3+R()*5.2,v=2+R()*8;g.bit(at.x+Math.cos(a)*r,at.y+.05,at.z+Math.sin(a)*r,Math.cos(a)*v,1.5+q*q*8,Math.sin(a)*v,.6+R()*1.2,.004+R()*R()*.012,i%6?2:4,i%6?1:.5)}
   for(let i=0;i<260;i++){const a=R()*6.283,v=1+R()*4;g.bit(at.x+pn()*.35,at.y-.1,at.z+pn()*.35,Math.cos(a)*v,3+R()*6.5,Math.sin(a)*v,.5+R()*.9,.004+R()*.009,2,1)}
   if(SHAKE.on){const y=F.face;fx.jolt(-Math.sin(y),-Math.cos(y),20);fx.cam.shake=Math.max(fx.cam.shake,1.25);fx.cam.fv-=26}F.snd.play('bury',{g:1.5,r:.62,w:.16});F.snd.play('fallen',{g:.55,r:.8,w:.12})}
 }
