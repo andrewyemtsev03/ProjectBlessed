@@ -36,7 +36,7 @@ export const mixed=(f,to,k)=>{for(const n of NAMES){const a=f[n]??FACE[n][1],b=t
      dying     all of it hangs, and the tongue out of it */
 export const STATES={
  watching:{jaw:.02,lid:.02,under:0,brow:.06,pupil:.46,nostril:0,fork:.55,rise:-.12, taste:3.4,quick:1,blink:6.5,slow:.95,air:.45,pant:.20},
- hunting:{jaw:.34,fang:.52,lid:.02,under:.22,brow:.62,pupil:.04,lip:.62,spread:.72,nostril:.55,muscle:.70,throat:.16,fork:.85,rise:-.02, taste:.18,quick:1.55,blink:30,slow:.3,air:.35,pant:.34},
+ hunting:{jaw:.40,fang:.42,lid:.02,under:.22,brow:.62,pupil:.04,lip:.62,spread:.72,nostril:.55,muscle:.70,throat:.16,fork:.85,rise:-.02, taste:.18,quick:1.55,blink:30,slow:.3,air:.35,pant:.34},
  threat:{jaw:.86,lid:.02,under:.10,brow:.55,pupil:.06,gape:.10,lip:1,spread:1,nostril:1,muscle:.25,throat:1,fork:.4,rise:0, taste:0,quick:1,blink:40,slow:.3,air:.30,pant:.9},
  strike:{jaw:1,lid:.10,under:.12,brow:.35,pupil:0,gape:1,lip:1,spread:.62,nostril:.8,muscle:0,throat:.12,fork:.4,rise:0, taste:0,quick:1,blink:0,slow:.2,air:0,pant:1},
  pain:{jaw:.80,fang:.3,lid:1,under:1,brow:.25,squeeze:1,pupil:.10,gape:.12,lip:.85,spread:.10,skew:1,nostril:.9,muscle:.55,throat:.10,fork:.2,rise:.1, taste:0,quick:1,blink:0,slow:.2,air:.5,pant:1.6},

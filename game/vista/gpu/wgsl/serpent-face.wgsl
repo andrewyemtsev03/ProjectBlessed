@@ -1,7 +1,7 @@
 // The face of the two-headed serpent: flesh and bone of a head, moved by the numbers of js/serpent-face.js. It takes her rest list as it was made (from) and writes the one wgsl/serpent.wgsl bends along her spine (rest). At rest every corner comes out where it went in.
 // Everything here is a field over the skull, not a list of places on it: whatever sits in it (hide, teeth, eyes, frost, icicles) goes along and nothing tears. Hard things (teeth, eyes) are carried whole by the place they are rooted in.
 // Lengths in metres, in the frame of a skull: x to its right, y up, z outward to the snout. The jaw itself is turned by serpent.wgsl.
-struct Face{k:vec4u,fold:vec4f,lids:vec4f,eye0:vec4f,mouth:vec4f,bone:vec4f,flesh:vec4f,at:array<vec4f,4>}// k: corners | fold: how far the long teeth lie back, how far they are pressed flat, seat of the skull, which way it looks | lids: angles of the upper and the lower one, brow, squeeze | eye0: how far the lids are torn open (upper, lower), nostril, jaw 0..1 | mouth: gape, lip, hinge (y, z) | bone: spread, skew, muscle, slack | flesh: throat, swallow | at: middle and turning axis of the two eyes
+struct Face{k:vec4u,fold:vec4f,lids:vec4f,eye0:vec4f,mouth:vec4f,bone:vec4f,flesh:vec4f,at:array<vec4f,4>}// k: corners | fold: how far the long teeth lie back, how far they are pressed flat, seat of the skull, which way it looks | lids: angles of the upper and the lower one, brow, squeeze | eye0: how far the lids are torn open (upper, lower), nostril, jaw 0..1 | mouth: gape, lip, hinge (y, z) | bone: spread, skew, muscle, slack | flesh: throat, swallow, how far the long teeth are raised by themselves | at: middle and turning axis of the two eyes
 @bind var<uniform> A:Face;
 @bind var<storage,read> from_:array<vec4f>;
 @bind var<storage,read> how:array<vec4u>;
@@ -42,7 +42,7 @@ fn act(p:vec3f,jaw:f32,lip:vec3f)->vec3f{let ax=abs(p.x);let sd=p.x/(ax+.12);let
  }else{
   if(kind==5u||kind==6u){/* a lid turns about its eye */let s=select(0u,2u,k>.5);let ce=A.at[s].xyz;let ax=A.at[s+1u].xyz;let w=select(-A.lids.y,A.lids.x,kind==5u);let r=p-ce;let cs=cos(w);let sn=sin(w);p=ce+r*cs+cross(ax,r)*sn+ax*dot(ax,r)*(1.-cs);n=n*cs+cross(ax,n)*sn+ax*dot(ax,n)*(1.-cs);}
   if(kind==2u||kind==3u||kind==4u){/* THE LONG TEETH fold: with the mouth shut they lie back along the palate, as it opens they swing down and forward. */
-   let w=A.fold.x;let cs=cos(w*k);let sn=sin(w*k);let y=p.y-root.y;let z=p.z-root.z;let back=max(w,0.);p.x*=1.-.16*k*back;var h=root.y+y*cs-z*sn+.07*k*back;if(h< -.205){h+=(-.205-h)*.92*back/1.3;}/* in the last of the closing the ice is pressed a little higher: shut, none of it shows */if(kind!=2u&&h< -.150){h+=(-.150-h)*A.fold.y;}p.y=h;p.z=root.z+z*cs+y*sn;
+   let w=A.fold.x;let cs=cos(w*k);let sn=sin(w*k);let y=p.y-root.y;let z=p.z-root.z;let back=max(w,0.);p.x*=1.+k*back*(.80*A.flesh.z-.16);var h=root.y+y*cs-z*sn+.07*k*back;if(h< -.205){h+=(-.205-h)*.92*smoothstep(.30,1.,back/1.3);}/* in the last of the closing the ice is pressed a little higher: shut, none of it shows */if(kind!=2u&&h< -.150){h+=(-.150-h)*A.fold.y;}p.y=h;p.z=root.z+z*cs+y*sn;
    if(kind==4u){n*=1.-.70*back;}else{n=vec3f(n.x,n.y*cs-n.z*sn,n.z*cs+n.y*sn);}}
   // hard things: carried whole
   let e=.02;let o=act(root,W.x,lip);let ex=normalize(act(root+vec3f(e,0.,0.),W.x,lip)-o);var ey=act(root+vec3f(0.,e,0.),W.x,lip)-o;ey=normalize(ey-ex*dot(ex,ey));let ez=cross(ex,ey);let r=p-root;p=o+ex*r.x+ey*r.y+ez*r.z;if(kind!=4u&&kind!=7u){n=ex*n.x+ey*n.y+ez*n.z;}}
