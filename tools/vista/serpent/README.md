@@ -17,7 +17,7 @@ Forty-seven metres, a head at each end, no tail: ice at end 0, fire at end 1. Af
 | `gpu/foes/serpent-bed.js`, `gpu/wgsl/serpent-bed.wgsl` | the soil she pushes up and the straw she crushes where she lies |
 | `gpu/foes/serpent-field.js` | the wheat she presses flat, singes and marks as frozen |
 | `js/serpent-stage.js`, `serpent.html` | only for looking at her |
-| `assets/serpent/serpent.glb` | the ice head, her hide in two sheets, the crest, the sheet of rime, the ice on the teeth, where the lips draw back to, the burnt sheets of the fire head and of its neck, 37.0 MB |
+| `assets/serpent/serpent.glb` | the ice head, her hide in two sheets, the crest, the sheet of rime, the ice on the teeth, where the lips draw back to, the burnt sheets of the fire head and of its neck, 36.7 MB |
 
 ## How big she is
 
