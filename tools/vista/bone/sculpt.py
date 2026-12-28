@@ -14,12 +14,12 @@ def near(v,k=1):
  for _ in range(k):v=np.stack([np.bincount(E[:,0],v[E[:,1],c],n)+np.bincount(E[:,1],v[E[:,0],c],n) for c in range(v.shape[1])],1)/deg
  return v
 def longsword(Q):
- W=SHAPES['longsword'](Q);x,y,z=W.T.copy();bone=ss(.05,.14,near(col[:,0]-col[:,2],3)[:,0]);steel=(1-bone)*ss(1.02,1.30,y)# the steel is grey, the bone is not
+ W=SHAPES['longsword'](Q);x,y,z=W.T.copy();bone=ss(.05,.14,near(col[:,0]-col[:,2],3)[:,0]);steel=(1-bone)*ss(1.10,1.34,y)# the steel is grey, the bone is not
  # THE BLADE. How far its edge is out at every height, without the steps of the generation but with the notches somebody hewed into it
  g=np.arange(.9,5.90,.02);b=np.digitize(y,g);m=steel>.6;raw=np.array([np.percentile(abs(x[(b==i)&m]),99.5) if ((b==i)&m).sum()>20 else np.nan for i in range(1,len(g))]);gc=(g[1:]+g[:-1])/2;ok=~np.isnan(raw);raw=np.interp(gc,gc[ok],raw[ok]);side=lambda s:np.array([np.percentile((x*s)[(b==i)&m&(x*s>0)],99.5) if ((b==i)&m&(x*s>0)).sum()>10 else 0 for i in range(1,len(g))])
  tip=y.max();rng=np.random.default_rng(5);o=x.copy();u=np.zeros(n);w=np.zeros(n)
  from scipy.ndimage import gaussian_filter1d,maximum_filter1d
- full=gaussian_filter1d(maximum_filter1d(raw,25),14);full=np.minimum(full,.62*np.sqrt(np.maximum(tip-gc,0))*.42+.004)
+ full=gaussian_filter1d(maximum_filter1d(raw,25),14);full=np.minimum(full,np.interp(tip-gc,[0,.12,.30,.55,.85,1.3],[.003,.030,.076,.128,.164,.30]))
  yy=np.arange(.9,5.9,.003);F=np.interp(yy,gc,full)
  # what is broken out of the edge: a few big ones that show from afar, small ones between. (height, how far to either side, how deep): one wall steep, the other drawn out
  big={1:[(1.86,.05,.13,.075),(2.98,.10,.045,.062),(3.72,.04,.10,.085),(4.62,.09,.04,.055)],-1:[(1.52,.04,.09,.050),(2.52,.12,.05,.088),(3.40,.045,.07,.048),(4.18,.05,.13,.080),(5.02,.05,.03,.040)]}
@@ -40,7 +40,7 @@ def longsword(Q):
   m=np.sign(x)==s;r=side(s);r=np.where(r>0,r,raw);R=np.interp(y,gc,np.maximum(gaussian_filter1d(r,.8),.002));wm=np.array([np.exp(-((k-gc)/.02)**2) for k in gc[:1]]);u[m]=np.clip(abs(x[m])/R[m],0,1);w[m]=np.interp(y[m],yy,np.maximum(F-chips[s]*ss(5.8,5.3,yy),.0015))
  full_=np.interp(y,yy,F);v=np.clip(u*w/np.maximum(full_,1e-4),0,1)# v: how far out toward the edge as it was before anything broke out of it
  # the section: a ridge down the middle that stands up, flanks slightly hollow, a bevel at the edge
- wob=.012*(ns(np.stack([y,0*y,0*y],1),(5,1,1),12)-.5)*2;thick=.066*ss(6.1,4.3,y)**.8*.62+.066*.38*ss(5.83,5.3,y);h=np.where(v<.17,1-.20*ss(.07,.17,v+wob),.80-.56*np.clip((v-.17)/.69,0,1)**.92);h=np.where(v>.86,.24*np.clip(1-(v-.86)/.14,0,1)**.85,h);nx=np.sign(x)*u*w;S=np.sign(z+1e-9);G=np.stack([nx,y,S*.7],1)
+ wob=.012*(ns(np.stack([y,0*y,0*y],1),(5,1,1),12)-.5)*2;thick=.066*ss(6.1,4.3,y)**.8*.62+.066*.38*ss(tip-.02,5.3,y);h=np.where(v<.17,1-.20*ss(.07,.17,v+wob),.80-.56*np.clip((v-.17)/.69,0,1)**.92);h=np.where(v>.86,.24*np.clip(1-(v-.86)/.14,0,1)**.85,h);nx=np.sign(x)*u*w;S=np.sign(z+1e-9);G=np.stack([nx,y,S*.7],1)
  c1,c2,cn=cells(np.stack([nx,y*.55,S*3.1],1),(10,10,1),61)# where the hammer fell: flats that meet in soft ridges
  d=(.0055*(cn-.5)*ss(.0,.22,c2-c1)+.0060*(fbm(G,(8,2.2,1),21,2)-.5)*2+.0030*(ns(G,(26,2.6,1),23)-.5)*2)*ss(1,.80,v)*ss(.02,.12,v)+.0022*(ns(G,(30,9,1),24)-.5)*2*ss(.12,.0,v)
  ck=np.zeros(n)
@@ -53,7 +53,7 @@ def longsword(Q):
  zn=S*np.maximum(thick*h+d*np.minimum(1,h*2.2+.12),.0012)*ss(1,.955,u)**.5;near_bone=ss(3.4,2.4,y);zn=np.where(abs(zn)>abs(z),zn*(1-near_bone)+z*near_bone,zn)
  st=near(steel,2)[:,0];W=np.stack([x+(nx-x)*st,y,z+(zn-z)*st],1);ck=ck*st
  # THE BONE AND THE SINEW: grown, not turned on a lathe. Swellings, and grooves that run the way it grew
- b=bone*ss(-.32,.30,y);N=normals(W);W+=N*(b*(.010*(fbm(W,(5,4,5),51,2)-.5)*2+.0035*(ns(W,(34,6,34),53)-.5)*2*ss(.9,1.3,y)))[:,None]
+ b=bone*ss(-.32,.30,y);N=normals(W);W+=N*(b*(.005*(fbm(W,(5,4,5),51,2)-.5)*2+.0035*(ns(W,(34,6,34),53)-.5)*2*ss(.9,1.3,y)))[:,None]
  return W,ck,bone
 def normals(W):
  fn=np.cross(W[T[:,1]]-W[T[:,0]],W[T[:,2]]-W[T[:,0]]);N=np.stack([sum(np.bincount(T[:,k],fn[:,c],n) for k in range(3)) for c in range(3)],1);return N/(np.linalg.norm(N,axis=1,keepdims=True)+1e-18)

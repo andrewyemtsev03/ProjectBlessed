@@ -6,12 +6,11 @@ def run(t,K):
  g=np.linspace(-.6,.6,4801);s=np.full(len(g),K[0][1],float);w=.014
  for (a,k),(b,l) in zip(K,K[1:]):s+=(l-k)*ss(b-w,b+w,g)
  Y=np.concatenate([[0],np.cumsum((s[1:]+s[:-1])/2*np.diff(g))]);return lambda x:np.interp(x,g,Y)
-# THE LONGSWORD. Raw: the point to -z, the guard along y, thin in x. The hilt is made for a fist of .42 m, the steel is drawn out more than it is widened. FIT: height in the grown sword -> the same place on his own (metres), and how wide and thick his own is there
-_y=run(0,[(-.6,5.2),(-.155,7.4)]);_y0=_y(-.355)
+# THE LONGSWORD. Raw: the point to -z, the guard along y (its middle at .118), thin in x. The hilt is made for a fist of .42 m, the steel is drawn out more than it is widened. FIT: height in the grown sword -> the same place on his own (metres)
+_y=run(0,[(-.6,4.5),(-.285,6.5),(-.15,7.4)]);_y0=_y(-.341)
 def longsword(P):
- t=-P[:,2];x=P[:,1]-.1324;z=-(P[:,0]-np.interp(t,[-.49,0,.49],[0,.0018,.002]));Y=_y(t)-_y0
- wide=4.4+.5*ss(-.32,-.28,t)+1.4*ss(-.15,-.02,t);thick=4.2-.3*ss(-.32,-.27,t)-1.15*ss(-.13,.02,t);return np.stack([x*wide,Y,z*thick],1)
-SWORD_FIT=dict(y=[-.70,-.262,.286,.70,1.04,5.82],his=[-.153,-.060,.135,.185,.265,1.118])
+ t=-P[:,2];x=P[:,1]-.1180;z=-P[:,0];wide=4.0-.7*ss(-.43,-.405,t)+3.2*ss(-.292,-.245,t)+.4*ss(-.15,-.02,t);thick=4.0-1.1*ss(-.43,-.405,t)+.9*ss(-.292,-.25,t);return np.stack([x*wide,_y(t)-_y0,z*thick],1)
+SWORD_FIT=dict(y=[-.67,-.30,.275,.63,1.03,5.82],his=[-.153,-.060,.135,.185,.265,1.118])
 # THE ARM. Raw: the shoulder at +z, the fingers to -z, the back of the hand to +x, the thumb down (-y): a left one. It leaves here as a right one, in the frame of his own arm bone: the shoulder joint at the origin, +Y down to the hand, +X the back of the hand, +Z the side of the thumb.
 # MID: where the middle of it runs (height z, x, y). ROLL: the generation has the point of the elbow on the back of the hand; his elbow bends toward (-.5,.86) in x,z, so the point belongs to (.5,-.86), and the knuckles belong in one line along z
 MID=np.array([(-.49,-.012,.121),(-.45,-.012,.1225),(-.39,-.004,.125),(-.33,.012,.1245),(-.27,.027,.1185),(-.21,.036,.1165),(-.15,.040,.1155),(-.09,.040,.1165),(-.03,.034,.1195),(.03,.031,.1225),(.09,.032,.1245),(.15,.029,.1265),(.21,.023,.1275),(.28,.031,.139),(.343,.040,.151),(.40,.042,.153),(.5,.042,.153)])

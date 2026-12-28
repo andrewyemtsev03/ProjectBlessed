@@ -25,9 +25,9 @@ else:
  from rig import NAMES,PARENT,WRIST,ELBOW,BLADE,EDGE,FLAT
  F=np.load(B+'/fist.npz');P,N,W,R,T,c=(F[k] for k in('p','n','w','rest','turn','grip'))
  # his own arm: upper .252, fore .246 long (assets/hero/hero.glb)
- HIS=dict(upper=.252,fore=.246);yy=[-.17,0,ELBOW,WRIST];hs=[-.05,0,HIS['upper'],HIS['upper']+HIS['fore']];hand=.26
+ HIS=dict(upper=.252,fore=.246);yy=[-.17,0,ELBOW,WRIST];hs=[-.05,0,HIS['upper'],HIS['upper']+HIS['fore']];hand=.31
  def small(v):
-  y=v[:,1];h=y>WRIST;ys=np.where(h,hs[3]+hand*(y-WRIST),np.interp(y,yy,hs));k=np.where(h,hand,np.interp(y,[-.17,.2,WRIST],[.22,.27,hand]));return np.stack([v[:,0]*k,ys,v[:,2]*k],1)
+  y=v[:,1];h=y>WRIST;ys=np.where(h,hs[3]+hand*(y-WRIST),np.interp(y,yy,hs));k=np.where(h,hand,np.interp(y,[-.17,.2,WRIST],[.32,.36,hand+.02]));return np.stack([v[:,0]*k,ys,v[:,2]*k],1)
  sm=small(P).astype('f4');Rs=small(R);k=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,k,1);w/=w.sum(1,keepdims=True);more=dict(JOINTS_0=acc(k.astype('u1'),'VEC4'),WEIGHTS_0=acc(w.astype('f4'),'VEC4'));small=sm
  # the joints: all of them rest without a turn of their own, so that a joint's place is all there is to know
  id={n:i+1 for i,n in enumerate(NAMES)};nodes=[dict(name=name,mesh=0,skin=0)]
