@@ -4,8 +4,9 @@ struct D{at:vec4f,f:vec4f,k:vec4f,w:vec4f}
 @bind var<uniform> A:D;
 @bind var tD:texture_2d<f32>;
 @bindU var hz:texture_2d<f32>;
+@bind var tW:texture_2d<f32>;// what was seen a picture ago
 @bind var oC:texture_storage_2d<rgba16float,write>;
-override STEPS:i32=26;
+override STEPS:i32=22;
 fn hg(c:f32,g:f32)->f32{let g2=g*g;return (1.-g2)/(4.*PI*pow(1.+g2-2.*g*c,1.5));}
 fn spot(p:vec2f)->vec4f{return textureSampleLevel(tD,sCla,(p-A.at.xz)/A.at.w+.5,0.);}
 fn floorAt(r:f32)->f32{return A.at.y-1.0*A.w.z*(1.-smoothstep(.6,5.2,r));}
@@ -13,7 +14,8 @@ fn floorAt(r:f32)->f32{return A.at.y-1.0*A.w.z*(1.-smoothstep(.6,5.2,r));}
  let top=A.at.y+A.w.w;let low=A.at.y-1.1;var t0=.3;var t1=min(len,90.);let ty=vec2f(top-F.uCam.y,low-F.uCam.y)/select(r.y,1e-4,abs(r.y)<1e-4);t0=max(t0,min(ty.x,ty.y));t1=min(t1,max(ty.x,ty.y));
  /* the round of ground that has any */{let o=F.uCam.xz-A.at.xz;let a=dot(r.xz,r.xz);let b=dot(o,r.xz);let R=min(A.f.x+4.,21.);let q=b*b-a*(dot(o,o)-R*R);if(q<=0.){textureStore(oC,px,vec4f(0.));return;}let s=sqrt(q);t0=max(t0,(-b-s)/a);t1=min(t1,(-b+s)/a);}
  if(t1<=t0){textureStore(oC,px,vec4f(0.));return;}
- let dt=(t1-t0)/f32(STEPS);let j=blue(px,17);var tr=1.;var S=vec3f(0.);let md=F.uMoonDir;let ph=.45+hg(dot(r,md),.5)*6.;let amb=F.uSkyA*1.1+F.uSkyH*.9;let al=vec3f(.31,.288,.265);
+ /* where on this way anything hangs at all: that is only a look at the map. The fine steps then go through nothing else */{let c=(t1-t0)/16.;var a=99.;var b=-1.;for(var i=0;i<=16;i++){let p=F.uCam+r*(t0+f32(i)*c);let d=spot(p.xz);if(d.x<.003){continue;}let y=p.y-floorAt(distance(p.xz,A.at.xz));if(y<max(d.y,.1)*2.+c*.5*abs(r.y)){a=min(a,f32(i));b=f32(i);}}if(b<0.){textureStore(oC,px,vec4f(0.));return;}t1=min(t1,t0+(b+1.)*c);t0=max(t0,t0+(a-1.)*c);}
+ let dt=(t1-t0)/f32(STEPS);let j=blue(px,17);var far=0.;var tr=1.;var S=vec3f(0.);let md=F.uMoonDir;let ph=.45+hg(dot(r,md),.5)*6.;let amb=F.uSkyA*1.1+F.uSkyH*.9;let al=vec3f(.31,.288,.265);
  /* he is not lost in it */let hc=F.uSubj.xyz+vec3f(0.,.9,0.)-F.uCam;let ht=dot(hc,r);var hd=r*ht-hc;hd.y-=clamp(hd.y,-.9,.9);let see=1.-smoothstep(.45,1.5,length(hd));
  for(var i=0;i<STEPS;i++){let t=t0+(f32(i)+j)*dt;let p=F.uCam+r*t;let d=spot(p.xz);if(d.x<.004){continue;}let rr=distance(p.xz,A.at.xz);let y=p.y-floorAt(rr);let H=max(d.y,.1);if(y>H*1.9||y<-.25){continue;}
   /* rolls with a firm skin: how much hangs here says how much of the air they fill, not how thin they are */let q=vec3f(p.x-d.z*.75,p.y-F.uTime*.10,p.z-d.w*.75);let b=cloud3(q*.16+.1);let n1=cloud3(q*.41+vec3f(b.r*.25,.2,b.g*.25));let n2=cloud3(q*1.17+n1.gr.xyx*.12);let n=b.r*.30+n1.g*.40+n2.r*.30;let k=max(y,0.)/(H*1.5);let fill=sat(d.x*3.2);let skin=n-mix(.70,.37,sqrt(fill))-.26*k*k;var den=smoothstep(0.,.10,skin)*(.55+3.2*fill)*(1.-smoothstep(.8,1.3,k));den*=1.-.9*see*step(t,ht+.5);if(den<.004){continue;}
@@ -21,5 +23,6 @@ fn floorAt(r:f32)->f32{return A.at.y-1.0*A.w.z*(1.-smoothstep(.6,5.2,r));}
   /* what lies between here and the moon */let l=md.xz/max(md.y,.25);let up1=spot(p.xz+l*.55);let up2=spot(p.xz+l*1.5);let sh=exp(-1.5*(up1.x*smoothstep(1.5,.1,(y+.55)/max(up1.y,.1))*.55+up2.x*smoothstep(1.5,.1,(y+1.5)/max(up2.y,.1)))-den*.25);
   var c=waxIn(p)*.105*low;let M=cloud(p);if(M>.02){c+=F.uMoonCol*M*moonTap(p)*ph*.075*sh*low;}c+=amb*low;
   for(var a=0;a<i32(F.uLA);a++){let D=L[a].p.xyz-p;let d2=dot(D,D);if(d2>L[a].c.w*L[a].c.w){continue;}let E1=L[a].c.rgb*atten(d2+.12,L[a].c.w);if(luma(E1)<.01){continue;}c+=E1*(.030+.05*hg(-dot(D/sqrt(d2),r),.45))*shTap(a,p,.04);}
-  let e=1.-exp(-den*dt);S+=tr*al*c*e;tr*=1.-e;if(tr<.02){tr=0.;break;}}
- textureStore(oC,px,ok4(vec4f(S,1.-tr)));}
+  let e=1.-exp(-den*dt);S+=tr*al*c*e;far+=tr*e*t;tr*=1.-e;if(tr<.02){tr=0.;break;}}
+ /* the wave itself is too fast for memory; what hangs afterwards settles over a few pictures */var o=vec4f(S,1.-tr);let P=F.uCam+r*min(select(len,far/max(1.-tr,1e-3),tr<.98),len);let v=uvOf(F.uPVPn*vec4f(P,1.));if(all(v>vec2f(0.))&&all(v<vec2f(1.))&&F.uCut<.5){o=mix(textureSampleLevel(tW,sCla,v,0.),o,mix(.55,.13,smoothstep(.5,1.4,A.f.w)));}
+ textureStore(oC,px,ok4(o));}
