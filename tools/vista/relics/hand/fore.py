@@ -43,15 +43,16 @@ S=lambda M:map_coordinates(M,[(Yg-Y0)/DY,(Ag*NA-.5)%NA],order=1,mode='grid-wrap'
 # the grain: height and colour of the skin below the wrist, 2.5 mm a point
 e0,e1=A['tip']-s+.10,A['wrist']-.12;ed=.0028;en=int((e1-e0)/ed);ea=int(2*np.pi*RH[(ys>e0)&(ys<e1),:,0].mean()/ed);E=spread(Q,C,CH,ed,ea,e0,en);hp=lambda x,r:x-G(x,[r/ed,r/ed],mode=['nearest','wrap'])
 lum=np.log(E[...,1:].mean(-1)+.004);eh=hp(E[...,0],.035)+hp(lum,.012)*.0035;lc=np.log(E[...,1:]+.004);el_=np.stack([hp(lc[...,c],.10) for c in range(3)],-1);mean=np.exp(lc.mean((0,1)));print('grain',E.shape,'mean colour',mean.round(3),'height',eh.std().round(5))
-X=np.concatenate([eh[...,None],el_],-1);X-=X.mean((0,1))
-def grow(u,v,cell,seed):   # patches of the sample laid over each other so that nothing repeats and nothing goes soft (Heitz and Neyret, the simple kind)
+X=np.concatenate([eh[...,None],el_],-1);X-=X.mean((0,1));np.savez(os.path.join(out,'skin.npz'),X=X,h=e1-e0);XG,XH=X,e1-e0
+if A.get('skin'):q=np.load(os.path.join(os.path.dirname(os.path.abspath(out)),A['skin'],'skin.npz'));XG,XH=q['X'],float(q['h'])      # the wrist of this one is all sinew: the skin further down comes from another arm
+def grow(u,v,cell,seed,X):   # patches of the sample laid over each other so that nothing repeats and nothing goes soft (Heitz and Neyret, the simple kind)
  rng=np.random.default_rng(seed);x=u/cell;y=v/cell*1.1547;a=x-y*.5;i=np.floor(a).astype(int);j=np.floor(y).astype(int);fa,fb=a-i,y-j;up=(fa+fb)>1
  V=[(np.where(up,i+1,i),np.where(up,j+1,j),np.where(up,fa+fb-1,1-fa-fb)),(np.where(up,i,i+1),np.where(up,j+1,j),np.where(up,1-fa,fa)),(np.where(up,i+1,i),np.where(up,j,j+1),np.where(up,1-fb,fb))];T=rng.random((64,64,2));O=0;W=0;n0,n1=X.shape[:2];r=int(cell*1.02/ed)
  for (p,q,w) in V:
   w=np.clip(w,0,1)**1.6;t=T[p%64,q%64];cy=(q/1.1547*cell);cx=(p+q*.5)*cell;gy=(u-cx)/ed+r+t[...,0]*max(1,n0-2*r-2);ga=((v-cy)/ed+t[...,1]*n1)%n1
   O=O+np.stack([map_coordinates(X[...,c],[gy,ga],order=1,mode='grid-wrap') for c in range(X.shape[-1])],-1)*w[...,None];W=W+w*w
  return O/np.sqrt(W)[...,None]
-rr=S(base);gr=grow(Yg,Ag*circ,min(.26,(e1-e0)/2.2),7);nz=S(ss(b0,b1,ys)[:,None]*np.ones((1,NA)))      # up at the join it is the hand's own skin
+rr=S(base);gr=grow(Yg,Ag*circ,min(.26,XH/2.2),7,XG);nz=S(ss(b0,b1,ys)[:,None]*np.ones((1,NA)))      # up at the join it is the hand's own skin
 own=np.stack([map_coordinates(X[...,c],[(np.clip(Yg,e0,e1)-e0)/ed,(Ag*ea-.5)%ea],order=1,mode='grid-wrap') for c in range(4)],-1);gr=gr*(1-nz[...,None])+own*nz[...,None]
 g0=gr[...,0];h=S(shape)-rr+(g0-(1-nz)*.62*G(g0,[.022/px,.022/px],mode=['nearest','wrap']))*1.25*(.60+.40*S(ss(A['elbow']-.9,A['elbow']+.1,ys)[:,None]*np.ones((1,NA))))
 # veins, laid by hand (arms.json): height and angle of their bends
