@@ -15,6 +15,7 @@ export class Probes{
  // all of them, a few rounds, so that the first picture is already lit
  warm(rounds=4){const g=this.g;for(let i=0;i<rounds;i++){this.at=0;frame.uFrame.value=i*17+3;g.F.set('uFrame',frame.uFrame.value);g.F.flush();this.par(null,i?1/(i+1):1);const e=g.d.createCommandEncoder();this.run(e,this.count);g.d.queue.submit([e.finish()]);}}
  run(e,n){const [oR,oG,oB,oD]=this.t;this.look.run(e,{...this.res,list:this.list,P0:this.P,sh:this.data},Math.min(n,this.count));this.write.run(e,{list:this.list,P0:this.P,sh:this.data,oR,oG,oB,oD},this.count/64);}
- step(e,n){this.par(e,.2);this.run(e,n);this.at=(this.at+n)%this.count;}
+ // haste: when the hour has jumped the light must follow at once (court.js): so many times the points a frame, and more of the new light
+ step(e,n){if(this.haste>1){n=Math.min(Math.round(n*this.haste),this.count)}this.par(e,this.haste>1?.5:.2);this.run(e,n);this.at=(this.at+n)%this.count;}
 }
 const gcd=(a,b)=>b?gcd(b,a%b):a;
