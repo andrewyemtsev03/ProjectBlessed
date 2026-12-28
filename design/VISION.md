@@ -2,7 +2,7 @@
 A grim, realistic, hand-crafted dark fantasy action RPG for players who want weighty combat, spectacle and freedom in a big open world. Owner judges by playing. Nothing is final until they play and approve. Quality first, fast iteration matters.
 
 ## Owner scope limit
-Only finish frost breath, simple serpent death, reduced Stomp displacement and level footing, Thorn-iron charged attack, and a uniform 10% increase to the rendered hero model from its current size without changing gameplay or camera. Verify those changes then stop. All other work is paused until the owner explicitly resumes it.
+The five changes through b638ee9 are integrated, including the 10% larger hero. Only resume Thorn-iron charged cleave. Owner wants three distinct increases in sword size at 0.25, 0.50 and 0.75 s of holding left click, visually striking and weighty. Keep the grip anchored, retain size through impact and return to normal during recovery. Verify and stop. All other work stays paused.
 
 ## Latest playtest and decisions
 Owner rates serpent fight 7/10. Sprint and serpent are awesome, both heads and pale face approved. Preserve them. Stomp direction liked. Priorities for next playable sample:
