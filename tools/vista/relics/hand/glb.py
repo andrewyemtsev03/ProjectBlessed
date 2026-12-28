@@ -57,4 +57,4 @@ def skin(m,joints,pose):
  R,X=world(joints,pose);r=np.array([j[2] for j in joints],float);P=0;N=0
  for k in range(4):
   j=m['J'][:,k];w=m['W'][:,k,None];P=P+w*(np.einsum('nij,nj->ni',R[j],m['P']-r[j])+X[j]);N=N+w*np.einsum('nij,nj->ni',R[j],m['N'])
- return P,N/np.linalg.norm(N,axis=1)[:,None]
+ return P,N/np.maximum(np.linalg.norm(N,axis=1),1e-9)[:,None]

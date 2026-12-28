@@ -63,12 +63,19 @@ me=bpy.data.meshes.new('low');me.from_pydata(bl(P).tolist(),[],F.tolist());me.po
 assert (np.asarray([p.vertices[:] for p in me.polygons])==vm[ix]).all()
 m=bpy.data.materials.new('low');m.use_nodes=True;me.materials.append(m);nt=m.node_tree;tn=nt.nodes.new('ShaderNodeTexImage');nt.nodes.active=tn;S.render.engine='CYCLES';S.cycles.use_denoising=False;S.render.use_persistent_data=True;q=bpy.context.preferences.addons['cycles'].preferences;q.compute_device_type='OPTIX';q.get_devices()
 for d in q.devices:d.use=True
-S.cycles.device='GPU';hn=HI.data.materials[0].node_tree;bs=next(n for n in hn.nodes if n.type=='BSDF_PRINCIPLED');om=next(n for n in hn.nodes if n.type=='OUTPUT_MATERIAL');em=hn.nodes.new('ShaderNodeEmission');tex=lambda w:next(n for n in hn.nodes if n.type=='TEX_IMAGE' and w in n.image.name)
+S.cycles.device='GPU';hn=HI.data.materials[0].node_tree;bs=next(n for n in hn.nodes if n.type=='BSDF_PRINCIPLED');om=next(n for n in hn.nodes if n.type=='OUTPUT_MATERIAL');em=hn.nodes.new('ShaderNodeEmission');
+def tex(w):      # by its name, or by what it is plugged into
+ for n in hn.nodes:
+  if n.type=='TEX_IMAGE' and w in n.image.name:return n
+ q=bs.inputs['Base Color' if w=='basecolor' else 'Roughness'].links[0].from_node
+ while q.type!='TEX_IMAGE':q=next(i for i in q.inputs if i.links).links[0].from_node
+ return q
 bpy.ops.object.select_all(action='DESELECT');HI.select_set(True);LO.select_set(True);bpy.context.view_layer.objects.active=LO
+RAY=A['hand'].get('ray',1)*A['hand']['scale']/3.5     # how far the skin may lie from the light mesh
 def bake(name,kind,src=None,spp=4,col=False):
  i=bpy.data.images.new(name,N,N,alpha=False);i.colorspace_settings.name='sRGB' if col else 'Non-Color';tn.image=i;S.cycles.samples=spp;hn.links.new((em if src else bs).outputs[0],om.inputs['Surface'])
  if src:hn.links.new(src,em.inputs[0])
- bpy.ops.object.bake(type=kind,use_selected_to_active=True,cage_extrusion=.05,max_ray_distance=.12,margin=10,margin_type='EXTEND',normal_g='POS_Y');i.filepath_raw=os.path.join(out,name+'.png');i.file_format='PNG';i.save();print('baked',name,flush=True)
+ bpy.ops.object.bake(type=kind,use_selected_to_active=True,cage_extrusion=.05*RAY,max_ray_distance=.12*RAY,margin=10,margin_type='EXTEND',normal_g='POS_Y');i.filepath_raw=os.path.join(out,name+'.png');i.file_format='PNG';i.save();print('baked',name,flush=True)
 bake('base','EMIT',tex('basecolor').outputs[0],col=True);bake('rm','EMIT',tex('_rm').outputs[0]);bake('normal','NORMAL')
 w=bpy.data.worlds.new('w');S.world=w;w.light_settings.distance=.30;bake('ao','AO',spp=32)
 np.savez(os.path.join(out,'hand.npz'),P=P[vm],N=NN[vm],U=UV,F=ix.astype('i4'),vm=vm,P0=P,F0=F,top=top)
