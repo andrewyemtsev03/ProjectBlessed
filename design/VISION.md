@@ -1,17 +1,26 @@
 # Project Blessed
 A grim, realistic, hand-crafted dark fantasy action RPG for players who want weighty combat, spectacle and freedom in a big open world. Owner judges by playing. Nothing is final until they play and approve. Quality first, fast iteration matters.
 
+## Hero model
+The owner wants a drastic improvement to match the shrine, judged on the snowy Bellwraith bridge in torchlight at medium quality. First sample by Ingrid uses hand-built hood, mask, armour and cloak detail on the current rig without spending Tripo credits. Keep the red silhouette, moving cloak, broken halo, 1.1 scale, controls and lighting. Check matching game-camera views and movement before expanding to the rest of the model.
+
+## Ground items
+Owner wants every on-screen dropped weapon and relic labelled at all distances, even in combat. Hover a name for the matching card. Keep pickup prompts in range and preserve comparison and combat controls. This supersedes earlier relic-only scope.
+
 ## Relic drops
-Owner approved Moth Lantern and likes existing relic UI art. Stop modelling physical relic items. Working interpretation of owner's wording: represent pickups with a tasteful original ground marker and readable name at the drop, inspired by PoE2 loot readability, plus G in range. Preserve approved cards, comparisons, equipped icons and real 3D skill effects. Keep existing assets saved. Review a relic-only sample before extending to other items. This supersedes earlier physical item guidance.
+Owner approved Moth Lantern and likes existing relic UI art. Stop modelling physical relic items. Working interpretation of owner's wording: represent pickups with a tasteful original ground marker and readable name at the drop, inspired by PoE2 loot readability, plus G in range. Preserve approved cards, comparisons, equipped icons and real 3D skill effects. Keep existing assets saved.  This supersedes earlier physical item guidance.
 
 ## Player health and relic HUD
-Owner wants a better player health and equipped relic interface with Diablo as a health reference. For review, an original deep red liquid health orb in aged metal with a smaller relic icon and recharge beside it. Check low health and cooldown at a glance during real fights. Retain approved cards and comparison, combat controls and boss bars.
+Owner chose The Benediction, “this one is perfect”. Use design/approved/health-orb-the-benediction.png directly. Preserve the angelic knight, blessing gesture, arch, feathers, bronze and gold frame and deep red glass. Animate blood inside with clear low health and exact HP. Adjacent matching relic icon shows F, readiness and cooldown. Preserve approved cards, comparison, combat controls and boss bars. No shield mechanic. Supersedes earlier health concepts.
 
 ## Thorn-iron charge revision
 Owner says the hold still feels weak. Make the hero visibly bear the growing weight and intensify physical effects through release. Damage must rise continuously while charging, including between growth beats. Proposed cap at full size after 1.80 seconds. Keep normal clicks and current growth schedule.
 
 ## Disk cleanup requested
 At the next break after the current development batch, before starting another heavy batch, inventory and clear verified disposable project test caches and intermediate render files. Initial free space C 13.45 GiB, A 95.34 GiB. Preserve active files, artists' folders, source assets, owner files, final media, saved work and studio copies. Confirm uncertain deletions with owner. Measure and report actual reclaimed space.
+
+## Field scarecrows
+Owner wants a few hand-placed Scythecrows spaced well apart in the outer wheat around the serpent. Start with five, keep normal fight and escape routes clear. Look like dead weathered farm effigies, no glow or signs of life. Never jump, chase or react to proximity. A player hit triggers a single immediate planted 360-degree scythe counter, then stillness. Immediate Space after the hit must reliably dodge it even with heavy attacks. Test against staying in reach. Preserve the field and serpent.
 
 ## Active work
 Owner resumed full development. Priorities are natural serpent motion, playable Hanged Man's Hand, Giant's Bone and Moth Lantern, then the grab and remaining roadmap. Preserve the latest integrated game. Thorn-iron grows and reddens to 150%, 210%, 275% after 0.60, 1.20, 1.80 s of holding left click, with matching reach through impact. Hero is 10% larger, broken halo lights shoulders. Gold victory after the second head settles, movement stays live. Stomp keeps grade, six seconds of stun with minimal drift. Simple 1.45s collapse, improved frost. All integrated and tested. Do not restore old versions.
