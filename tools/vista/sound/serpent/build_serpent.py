@@ -111,7 +111,7 @@ def hiss(e, i, rng):
 def rattle(e, i, rng):
     """the angry scales of a neck. A loop: it lasts as long as she shakes them"""
     T = 3.4; n = int(T*SR); g = lambda pool, *a: grains(pool, T, ramp((0, 34), (.7, 46), (1.5, 30), (2.3, 48), (T, 34)), rng, *a)
-    return pick(e, lambda: add((g(BONE(14)+NUT(), .035, (1.1, 1.7), 1300, 15000, 60), 0, 0), (g(SHERD(), .03, (.9, 1.3), 2200, 15000, 70), 0, -4)), lambda: add((g(COAL(), .05, (.65, 1.0), 200, 3200, 38), 0, 0), (g(COAL()[:6], .07, (.45, .6), 110, 1200, 28), 0, -3)))
+    return pick(e, lambda: hp(add((g(BONE(14)+NUT(), .035, (1.1, 1.7), 1300, 15000, 60), 0, 0), (g(SHERD(), .03, (.9, 1.3), 2200, 15000, 70), 0, -4)), 900, 4), lambda: add((g(COAL(), .05, (.65, 1.0), 200, 3200, 38), 0, 0), (g(COAL()[:6], .07, (.45, .6), 110, 1200, 28), 0, -3)))
 def brace(i, rng): T = .75; return cutto(shape(add((air('sr_leath', [7.1, 8.3][i], T, .35, 80, 1500), 0, 0), (soil(T, i, .55, 2200), 0, -2), (strike('sr_quake', onsets('sr_quake', 11, 33, 6, 200)[i+3], .5, .6, 60, 1800, 7), .05, -3)), [(0, -5), (.1, 0), (T, -18)]), T, .006, .2)
 # ---- strikes ----------------------------------------------------------------------------------------------------------------------------
 def lunge(e, i, rng):
