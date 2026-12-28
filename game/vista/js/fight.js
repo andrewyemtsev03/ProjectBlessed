@@ -9,7 +9,7 @@ export const RULE={LIVES:100,RING:20,WAVE:10.5,SPEED,R0:.42,REACH:2.15,ARC:1.5,L
  SWING:{slash:{dir:1,step:.16,wind:.13,hit:.2095,cut:.245,dodge:.27,move:.38,again:.44,end:.94,far:.70},back:{dir:-1,step:.17,wind:.115,hit:.1824,cut:.235,dodge:.26,move:.37,again:.42,end:.52,far:0}}};
 const L=RULE,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),TAU=Math.PI*2,rnd=Math.random;
 const START={shrine:{first:[11.4,12.2,3.3],again:[5.7,3.3,4.2]},'':{first:[6.6,5.6,3.7],again:[4.6,2.9,4.2]}};
-const TIGHT=.10,has=(c,n)=>Array.isArray(c)?c.includes(n):c instanceof Map||c instanceof Set?c.has(n):!!c&&n in c,pick=(c,l)=>l.find(n=>has(c,n))||l[0];
+const SPRINT={k:1.4,up:4.5,down:7},/* shift: so much quicker than his run, and how softly he comes to it and out of it */TIGHT=.10,has=(c,n)=>Array.isArray(c)?c.includes(n):c instanceof Map||c instanceof Set?c.has(n):!!c&&n in c,pick=(c,l)=>l.find(n=>has(c,n))||l[0];
 
 /* ---- where one may stand, and what lies beyond the edge ---- */
 class Arena{
@@ -86,10 +86,12 @@ export class Fight{
   // or toward what else there is of him
   const b=this.him.thing();if(b){const d=Math.hypot(b.x-p.x,b.z-p.z),to=Math.atan2(b.x-p.x,b.z-p.z);if(d<3.4&&(Math.abs(diff(to,a0))<.9||d<1.1||!this.input.seen)){t={x:b.x,z:b.z,r:0};a0=to}}
   const going=this.vel[0]*Math.sin(a0)+this.vel[1]*Math.cos(a0),gap=t?Math.hypot(t.x-p.x,t.z-p.z)-t.r-.95:9;this.lunge=Math.max(0,Math.min(gap,t?L.LUNGE.most:going>L.LUNGE.from?L.LUNGE.going:L.LUNGE.still));this.turn=a0;this.state='slash';this.st=0;this.did=this.whoosh=false;const back=this.far>0;this.sw=back?L.SWING.back:L.SWING.slash;this.far=this.sw.far;this.perform(back?'back':'slash',this.sw.end,back?.095:.07);this.fx.swing(this.sw,a0);this.note('swing',{back})}
- hero1(dt,ix,iz){const p=this.pos;let vx=0,vz=0;this.pos1.copy(p);
+ // shift held and a way to go. Only while his hands and feet are free: a stroke, a roll, a relic or a blow that finds him ends it at once. The camera's list of keys is emptied when the window loses the focus
+ get sprints(){const K=this.rig.keys,w=this.want;return this.state==='free'&&!this.tow&&!this.fallen&&!this.paused&&!!w&&Math.hypot(...w)>.05&&(this.shift??!!(K?.has('ShiftLeft')||K?.has('ShiftRight')))}
+ hero1(dt,ix,iz){{const on=this.sprints,to=on?SPRINT.k:1;this.quick=this.state==='free'?(this.quick||1)+(to-(this.quick||1))*(1-Math.exp(-dt*(on?SPRINT.up:SPRINT.down))):1}const p=this.pos;let vx=0,vz=0;this.pos1.copy(p);
   if(this.state==='plunge'){this.vy-=15*dt;p.x+=this.vel[0]*dt;p.z+=this.vel[1]*dt;p.y+=this.vy*dt;return}
   if(this.state==='held'){const h=this.him.grip(dt);if(this.state!=='held')return;if(h){p.set(h.x,h.y,h.z);if(h.yaw!==undefined)this.face=h.yaw;return}this.state='free';this.hero.carry=null;this.quiet(.2)}
-  if(this.state==='free'){vx=ix*L.SPEED;vz=iz*L.SPEED;if(Math.hypot(ix,iz)>.05){if(!this.tow)this.face+=diff(Math.atan2(ix,iz),this.face)*Math.min(1,dt*14);if(this.laid)this.quiet(.24)}}
+  if(this.state==='free'){vx=ix*L.SPEED*this.quick;vz=iz*L.SPEED*this.quick;if(Math.hypot(ix,iz)>.05){if(!this.tow)this.face+=diff(Math.atan2(ix,iz),this.face)*Math.min(1,dt*14);if(this.laid)this.quiet(.24)}}
   else if(this.state==='dodge'){const t=this.st/L.ROLL.len;if(t>=1){this.state='free';this.fx.rollEnd(p)}else{const v=L.ROLL.v*(1-t*t*.75);vx=this.dd[0]*v;vz=this.dd[1]*v}}
   else if(this.state==='slash'){const t=this.st,w=this.sw;if(t<w.wind+.03)this.face+=diff(this.turn,this.face)*Math.min(1,dt*34);if(t<w.step){const v=2*this.lunge/w.step*(1-t/w.step);vx=Math.sin(this.turn)*v;vz=Math.cos(this.turn)*v}if(!this.whoosh&&t>w.hit-.115){this.whoosh=true;this.snd.swing(w.dir)}if(!this.did&&t>=w.hit){this.did=true;this.strike()}if(t>=w.move&&Math.hypot(ix,iz)>.05){this.state='free';this.quiet(.16);this.far=Math.min(this.far,.10)}else if(t>=w.end)this.state='free'}
   else if(this.state==='hurt'){const k=Math.max(0,1-this.st/.3);vx=this.kb[0]*k;vz=this.kb[1]*k;this.face+=diff(Math.atan2(-this.kb[0],-this.kb[1]),this.face)*Math.min(1,dt*(this.laid?45:16));if(this.st>.42)this.state='free'}

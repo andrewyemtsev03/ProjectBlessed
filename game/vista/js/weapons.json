@@ -22,6 +22,8 @@
   "stages": "one strike after the other. with: whose blade, a weapon's name or a hand, l or r. use: made of that weapon's own move, counted from 0. clip: one name, or one for each hand it may be in, {l,r}. from: seconds into the clip where it begins, rate: how fast it goes, still: the second of the clip at which it stands as long as the stage lasts. then: when the next stage begins, seconds or the name of one of its moments. blade: false if steel is to meet nobody. The rest as in moves",
   "hold": "a stage goes on beyond then for as long as both buttons are down, at most to most",
   "guard": "from, to: when a blow is caught (without to: as long as the stage lasts), arc: how far to either side of his face, lets: how much of its harm comes through all the same. riposte: for: seconds the enemy stands open and the next strike of either hand is the answer, by: times its harm, weight: times its weight. With a next stage that one is the answer, and comes at once",
+  "card": "(relics) picture: <name>.webp the card and <name>-icon.webp the icon by his health bar (tools/vista/relic-cards/make.mjs), text: one or two plain sentences. Without it a relic has the plain small name only. How it is shown: js/relic-cards.js",
+  "coming": "(below) relics whose skill does not exist yet: they lie nowhere in the fights, gpu-weapons.html shows their cards. An id that stands in relics as well is one relic, and what stands there wins",
   "events": "what a stage or a relic does besides a blade: t seconds after it began, do: cone (reach, arc), ring (reach, and speed if it runs outwards), step (far, least, for: he goes that way in so long, through: whoever stands in it, safe: seconds nothing can hurt him), fire (along the way of the step: wide, for). Each with damage, weight, stop and burn as a move has them. say: any other name is only told, for sounds and effects"
  },
  "rhythm": {"keep": 0.46, "queue": 2, "hold": 0.38, "rest": 0.30, "after_roll": 0.36, "after_hurt": 0.30, "flow_weight": 0.85, "again_weight": 1, "together": 0.11, "tap": 0.07},
@@ -86,6 +88,12 @@
    {"with": "r", "clip": "torches_2", "lunge": [1, 0.5, 0.3]}
   ]}
  },
+ "coming": {
+  "hanged_hand": {"name": "Hanged Man's Hand", "cooldown": 60, "card": {"picture": "assets/relics/cards/hanged-hand", "text": "Giant dead arms rise out of your shadow and seize the enemy. They hold its head down before you for 4 seconds."}},
+  "giants_bone": {"name": "Giant's Bone", "card": {"picture": "assets/relics/cards/giants-bone", "text": "Giant arms of bone grow round your own, and both weapons turn monstrous. For 10 seconds every blow is slow, crushing and far-reaching."}},
+  "moth_lantern": {"name": "Moth Lantern", "card": {"picture": "assets/relics/cards/moth-lantern", "text": "A storm of moths wraps round the nearest head. It is blind, and your blows on it hurt more."}},
+  "dead_king": {"name": "The Dead King", "card": {"picture": "assets/relics/cards/dead-king", "text": "A giant king of smoke rises behind you. He repeats every swing of yours a moment later, with far greater reach."}}
+ },
  "relics": {
   "ember_step": {"name": "Ember step", "says": "a step through whoever stands there, and the way burns", "cooldown": 6, "body": {"scale": 1.5, "lathe": [[0, 0], [0.055, 0.004], [0.062, 0.02], [0.045, 0.05], [0.058, 0.10], [0.050, 0.135], [0.020, 0.155], [0, 0.158]], "rings": [[0.066, 0.006, 0.05], [0.064, 0.006, 0.11], [0.078, 0.005, 0.08, 1], [0.078, 0.005, 0.08, 1, 1]]}, "clip": "ember_step", "clip_two": "thorn_step", "free": 0.30, "end": 0.40, "events": [
    {"t": 0.04, "do": "step", "far": 4.4, "least": 2.4, "for": 0.15, "safe": 0.40, "through": true},
@@ -93,6 +101,10 @@
   ]},
   "stagger_ring": {"name": "Stagger ring", "says": "a ring that staggers everything near", "cooldown": 9, "body": {"scale": 1.5, "rings": [[0.125, 0.017, 0.018], [0.085, 0.007, 0.02]], "studs": [4, 0.105, 0.02]}, "clip": "stagger_ring", "clip_two": "thorn_ring", "walking": "invoke", "free": 0.55, "end": 0.75, "events": [
    {"t": 0.27, "do": "ring", "reach": 3.8, "speed": 14, "damage": [6, 10], "weight": 5, "stop": 0.05}
+  ]},
+  "stomp": {"name": "The Stomp", "says": "he stamps, and the ground sinks under him", "cooldown": 45, "card": {"picture": "assets/relics/cards/stomp", "text": "You stamp a crater into the ground. A wall of earth races outwards and strikes down everything around you."}, "body": {"scale": 1.5, "rings": [[0.125, 0.026, 0.018], [0.075, 0.012, 0.03]], "studs": [6, 0.105, 0.03]}, "clip": "stagger_ring", "clip_two": "thorn_ring", "free": 1.05, "end": 1.35, "events": [
+   {"t": 0.45, "do": "stomp", "own": true},
+   {"t": 0.62, "do": "ring", "own": true, "reach": 14, "speed": 26, "damage": [200, 240], "weight": 6, "stop": 0.04}
   ]}
  }
 }
