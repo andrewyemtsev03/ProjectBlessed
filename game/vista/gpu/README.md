@@ -242,7 +242,7 @@ The files stay small to load (webp, avif), but a card can only draw from points 
 
 That is all the browser holds on the card (Windows' own counter for its process). The page itself holds 1.2 GB less in the computer's memory: of a picture from a model only 96 x 96 points stay behind, which is what `stone.js` reads. Loading takes up to half a second longer; painting the surfaces is a quarter faster.
 
-What it loses: `node tools/vista/gpu/press.mjs assets/court` compares every picture point by point (47 dB on the average; fine cloth and soil in the normal maps least, 27 to 31). From the game camera nothing of it is to be seen. `?press=0` loads without it, to compare. A texture that was packed must not get `needsUpdate` again. A card that does not know BC7 (some phones) keeps the open pictures.
+What it loses: `node tools/vista/gpu/press.mjs assets/court` compares every picture point by point (47 dB on the average; fine cloth and soil in the normal maps least, 27 to 31). From the game camera nothing of it is to be seen. `?press=0` loads without it, to compare. `needsUpdate` on a packed texture still brings a new tiling or filter, but never another picture: whoever wants to draw into one makes his own texture. A card that does not know BC7 (some phones) keeps the open pictures.
 
 ## Baking
 
