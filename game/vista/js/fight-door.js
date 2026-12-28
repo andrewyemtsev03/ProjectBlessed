@@ -36,8 +36,9 @@ export class Mind extends Foe{
 
  /* ---- being hit ---- */
  hurt(dmg,x,z){const f=this.f,b=this.body;if(f.dead)return;const soft=b.open>.4,was=this.fury;if(soft)dmg+=Math.max(1,Math.round(dmg*.5));f.hp-=dmg;this.note('bite',{dmg,soft});f.poise+=soft?1.6:1;f.pcool=2.6;b.flinch(x,z,1);
-  if(f.hp<=0)return this.kill();if(!was&&this.fury){this.note('fury');this.showFury()}
+  if(f.hp<=0)return this.kill();if(!was&&this.fury)this.enrage();
   if(f.state==='sleep')this.knocked();else if(f.state==='home'){this.go('stalk');f.cool=.5}else if(f.poise>=W.grip&&!(f.firm>0)&&!['answer','wake','reel'].includes(f.state))this.burst()}
+ enrage(){this.note('fury');this.showFury()}
  // somebody knocked
  knocked(){this.go('answer');this.f.met=true;this.act('answer');this.say('knock','The Last Door','You knocked. Something on the other side is knocking back.',3.2)}
  // his grip fails and both leaves fly open
