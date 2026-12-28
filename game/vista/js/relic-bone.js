@@ -15,6 +15,7 @@ class Bone{
   const use=S.use.bind(S);S.use=()=>{if(r.held?.id!==ID||r.left>0||F.fallen)return use();const no=this.bars();if(no){A.tell('waits',{left:0,why:no});F.hud.caption(...no,2.6);F.note('bone',{barred:true});return}if(!this.wear){/* still on its way from the disk: he means it as soon as it is there */this.asked=2.5;this.load();return}use()};
   /* between the key and the moment it begins he may have changed hands */const go=r.step.bind(r);r.step=(raw,state,...a)=>{if(r.asked>0&&r.held?.id===ID&&(!this.wear||this.bars()))r.asked=0;return go(raw,state,...a)};
   const take=S.take.bind(S);S.take=()=>this.phase?null:take();const carry=S.carry.bind(S);S.carry=id=>{const t=carry(id);if(id===ID)this.load();return t};const soon=A.soon.bind(A);A.soon=fn=>{if(this.phase&&this.phase!=='back')return;soon(fn)};
+  /* and nothing offers itself to them */for(const [o,no] of [[H,()=>({l:null,r:null})],[r,()=>null]]){const near=o.near.bind(o);o.near=(...a)=>this.phase?no():near(...a)}
   A.on((k,d)=>{if(k==='relic took'&&d.took.id===ID)this.load();else if(k==='does'&&d.n.id===ID&&d.e.do==='bone')this.begins(d.e)});
   const begin=S.begin.bind(S);S.begin=(n,w)=>{if(n.id===ID){this.phase='grow';this.on=true;this.grow=0;F.hero.giant=true;H.drop();F.snd.play('thornheave',{g:.9,r:.72,w:.05});F.snd.play('thornfree',{g:.6,r:.6,wait:.28,w:.05})}begin(n,w)};
   /* ---- his hands ---- */
@@ -56,12 +57,15 @@ class Bone{
   if(q.wait>0||!(state==='free'||state==='slash'&&H.now))return null;const name=F.hero.blow(q.hand);if(!name)return null;H.queue=[];this.strike(q.hand,name);return null}
  strike(hand,name){const F=this.F,H=this.H,A=this.A,p=F.pos,D=F.hero.data.clips[name],T=D.timing,U=this.rule.blows,over=!/sweep|swing/.test(name),kind=hand==='both'?'both':over?hand==='r'?'slam':'smash':hand==='r'?'sweep':'swing',M=U[kind],dir=/sweep/.test(name)?1:-1;
   const s={id:++H.count,no:0,hand:hand==='l'?'l':'r',weapon:hand==='l'?NEEDS.l:NEEDS.r,clip:name,how:'giant',giant:kind,two:false,rate:1,dir,step:.3,wind:T.free/.6,hit:T.hit,cut:T.cut,dodge:T.dodge,move:T.home,flow:T.chain,again:T.chain,end:T.end,far:0,weight:2,sound:'thorn',events:[],done:0,struck:new Set()};
-  if(F.input.seen||F.auto)F.turn=Math.atan2(F.aim.x-p.x,F.aim.z-p.z);else F.turn=F.face;F.lunge=0;F.state='slash';F.st=0;F.did=F.whoosh=false;F.sw=H.now=s;F.lastClip=name;
+  this.free=T.free;this.turns();F.lunge=0;F.state='slash';F.st=0;F.did=F.whoosh=false;F.sw=H.now=s;F.lastClip=name;
   this.blows=(hand==='both'?['r','l']:[s.hand]).map(h=>({h,q:Object.assign(Object.create(H),{last:null,now:{...s,hand:h,weapon:NEEDS[h],hit:T.hit-(over?M.before:.05),cut:T.cut+(over?.02:.03),damage:this.rule.damage[h].map(v=>v*M.by),weight:M.weight,stop:M.stop,thick:M.thick,burn:h==='l'?this.rule.burn:null,sound:h==='l'?'torch':'thorn',struck:new Set()}}),met:new Set()}));this.ground=D.impact?.on==='ground'?D.impact.t:9;this.kind=M;
   F.note('swing',{hand:s.hand,weapon:hand==='both'?'both':s.weapon,clip:name,how:'giant'});A.tell('swing',s)}
 
+ // where the blow goes: to the cursor, and as long as he still lifts it he goes with that. It leans onto whoever is close to that way, a head before her body, as his ordinary strokes do (weapons-fight.js: begin)
+ turns(){const F=this.F,p=F.pos,a=F.input.seen||F.auto?Math.atan2(F.aim.x-p.x,F.aim.z-p.z):F.face,off=x=>Math.atan2(Math.sin(x),Math.cos(x));let to=a,best=this.rule.lean;for(const g of this.A.targets()){const d=Math.hypot(g.x-p.x,g.z-p.z);if(d-g.r>7.4)continue;const w=off(Math.atan2(g.x-p.x,g.z-p.z)-a),k=Math.abs(w)+(g.id==='body'?.2:0);if(k<best){best=k;to=a+w}}F.turn=to}
+
  /* ---- what they meet ---- */
- meets(dt){const F=this.F,A=this.A,H=this.H,n=H.now;if(!this.on||!n||F.state!=='slash'){this.old=null;return}const st=F.st,far=8.5,p=F.pos;let T=null;
+ meets(dt){const F=this.F,A=this.A,H=this.H,n=H.now;if(!this.on||!n||F.state!=='slash'){this.old=null;return}const st=F.st;if(st<this.free)this.turns();const far=8.5,p=F.pos;let T=null;
   for(const B of this.blows){const w=this.wear?.reach(B.h);if(!w)continue;const f=this.wear.fist?.(B.h)||w.a,path=[{base:f.toArray(),tip:w.b.toArray()}],m=B.q.now;
    if(st>m.hit-.2&&st<m.cut+.2){T||=[...A.marks,...(F.him.whole?.()||F.him.targets())].filter(g=>Math.hypot(g.x-p.x,g.z-p.z)<far+g.r)}
    /* one strike meets each of them once, whatever part of it comes first */for(const b of B.q.swept(st,path,T||[],F.face)){const g=(T||[]).find(g=>g.id===b.target),id=g.of||g.id;if(B.met.has(id))continue;B.met.add(id);this.lands(b,g,id)}
