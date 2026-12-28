@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),el=$
 const old=' The version in index.html runs on WebGL and needs none of this.';let tier=TIERS[Object.keys(TIERS).find(k=>k.toLowerCase()===(Q.get('tier')||localStorage.getItem('vista-tier')||'high').toLowerCase())]||TIERS.High;
 // which place: ?place=choir is the drowned crypt, ?place=field the burning field, ?place=court the red canyon court, ?place=ossuary the hall of jars, ?place=glassworks the kilns in the rain, and whoever is fought may live there (gpu-fight.html says so)
 const OTHER={choir:{own:()=>import('./crypt.js'),made:o=>o.Crypt,build:()=>import('../js/place-choir.js'),baked:'./baked/choir.bin',say:['Letting the water in','Lighting the candles']},
- field:{own:()=>import('./field.js'),made:o=>o.Field,build:()=>import('../js/place-field.js'),baked:'./baked/field.bin',say:['Raising the wind','Setting fire to the field']},
+ field:{own:()=>import('./field.js'),made:o=>o.Field,build:()=>import('../js/place-serpent.js'),baked:'./baked/field.bin',say:['Raising the wind','Setting fire to the field']},
  court:{own:()=>import('./court.js'),made:o=>o.Court,build:()=>import('../js/place-court.js'),baked:'./baked/court.bin',say:['Letting the sand run','Waiting for the sun']},
  ossuary:{own:()=>import('./ossuary.js'),made:o=>o.Ossuary,build:()=>import('../js/place-ossuary.js'),baked:'./baked/ossuary.bin',say:['Setting the jars on their shelves','Lighting the lamps']},
  glassworks:{own:()=>import('./glassworks.js'),made:o=>o.Glassworks,build:()=>import('../js/place-glassworks.js'),baked:'./baked/glassworks.bin',say:['Letting the rain in','Waking the kilns']}},PLACE=globalThis.VISTA_PLACE||Q.get('place'),THERE=Object.hasOwn(OTHER,PLACE||'')?OTHER[PLACE]:null;
