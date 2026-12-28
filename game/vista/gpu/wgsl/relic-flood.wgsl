@@ -34,4 +34,6 @@ fn mirror(S:vec3f,R:vec3f,px:vec2i)->vec3f{var c=vec3f(0.);var hit=99.;var t=.05
  let live=sat(length(lip+wv.xy)*5.+.22);for(var i=0;i<i32(F.uLN);i++){let D=L[i].p.xyz-S;let d2=dot(D,D);let rg=L[i].c.w;if(d2>rg*rg||D.y<.02){continue;}let l=D/sqrt(d2);let E=L[i].c.rgb*atten(d2+.05,rg);let nh=sat(dot(N,normalize(l+V)));let k=(D_GGX(nh,.09)*.10+D_GGX(nh,.28)*.12)*live;if(luma(E)*k<2e-4){continue;}g+=E*k*shTap(i,S+vec3f(0.,.03,0.),.05);}
  if(F.uMoonCol.x>0.&&F.uMoonDir.y>0.){let nh=sat(dot(N,normalize(F.uMoonDir+V)));let k=D_GGX(nh,.11)*.05*live;if(k>1e-3){g+=F.uMoonCol*moonHue(S)*moonTap(S+vec3f(0.,.03,0.))*cloud(S)*k;}}
  c=mix(c,g,f)+waxOn(S,vec3f(0.,1.,0.))*vec3f(.0030,.0026,.0024);
+ // the small lamps and candles of the place, and the holes in its roof: whatever stands behind wax-none here
+ if(A.d.z<.5){let x=waxes(px,S,N,V,max(nv,.05),vec3f(.045),.016,N,max(nv,.05),1.,.10,R,0.);c+=min(x.s*.42+x.c,vec3f(5.));}
  let edge=smoothstep(0.,.010,min(deep,c0.y));textureStore(oC,px,ok4(vec4f(mix(now.rgb*.42,c,edge),now.a)));}

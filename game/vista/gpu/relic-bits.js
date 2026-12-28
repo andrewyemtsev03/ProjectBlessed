@@ -1,7 +1,7 @@
-// What the arms of the Hanged Man's Hand throw up: black water, clods, straw. Thrown once, the card does the rest (wgsl/relic-bits.wgsl). A ring of four thousand, the oldest make room
+// What the arms of the Hanged Man's Hand throw up: black water, clods, straw. Thrown once, the card does the rest (wgsl/relic-bits.wgsl). A ring of eight thousand, the oldest make room
 import {frame} from './frame.js';
 export const FILES=['relic-bits'],WATER=0,EARTH=1,STRAW=2;
-const N=4096,R=Math.random;
+const N=8192,R=Math.random;
 export class Bits{
  constructor(w){this.w=w;const g=this.g=w.g;this.f=new Float32Array(N*12);this.b=g.storage('relic bits',this.f);this.k=g.draw('relic bits',FILES,{targets:['rgba16float'],blend:'over'});this.i=this.new=0;this.end=-1;this.land=[]}
  // it flies until it is down: when that is follows from here, with the ground as it is where it was thrown
