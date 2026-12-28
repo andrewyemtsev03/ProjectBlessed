@@ -67,9 +67,9 @@ Metres, Y up, camera looks toward -Z, screen right +X. Origin in the middle of t
 ## Budgets
 | | MB | triangles |
 |---|---|---|
-| floor.glb | 12.6 | 277,830 |
+| floor.glb | 12.0 | 262,997 |
 | walls.glb | 11.7 | 81,888 |
 | canyon.glb | 8.5 | 160,028 |
-| prop files (69 props) | 60 | 197 placed pieces: 2,291,807; all low 874,994 |
+| prop files (69 props) | 48 | 197 placed pieces: 2,291,807; all low 874,994 |
 
-With everything full the placed place is 2.81 million triangles, with every low version 1.39 million. The renderer makes its own lighter versions when it bakes and draws those far off. All files 93 MB, 70 of them textures.
+With everything full the placed place is 2.81 million triangles, with every low version 1.39 million. The renderer makes its own lighter versions when it bakes and draws those far off. All files 80 MB.
