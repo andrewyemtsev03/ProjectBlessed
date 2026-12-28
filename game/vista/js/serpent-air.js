@@ -11,7 +11,7 @@
    air.blast(x,z)     {ice, fire}: how hard a breath blows through a standing man there in this very moment. It leaves her mouth above his head and strikes the ground some four metres on: within half a metre of her chin he is safe
    air.jet.ice, .fire {on, from, to: the stretch of the cone in metres from her mouth that is full just now, x,y,z, dx,dy,dz, half}: a breath does not stand there at once, fog rolls out at 9 metres a second, fire at 24
    air.onEvent(e=>)   {name:'steam_bursts', x,z, r, strength 0..1}   {name:'wheat_catches', x,z}   {name:'fog_reaches', x,z}: it has come to where the hero stands
-   air.clear()        everything gone: after serpent.reset() */
+   air.clear()        everything gone. After serpent.reset() it does that by itself */
 export const CELL=.5,N=256,SIZE=N*CELL;
 const H=1/30,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},F=()=>new Float32Array(N*N);
 export const LAST={cold:6.2,steam:2.3,white:48},RUN={ice:9,fire:24};
@@ -38,7 +38,7 @@ export class Air{
  through(n,x,z){const j=this.jet[n];if(j.to<=j.from)return 0;const f=Math.hypot(j.dx,j.dz)||1,X=x-j.x,Z=z-j.z,l=(X*j.dx+Z*j.dz)/f;if(l<j.from*f||l>j.to*f)return 0;const w=this.wide(j,l),q=Math.abs(Z*j.dx-X*j.dz)/f/w;return q>1?0:(1-q*q*q)*ss(1.95,1.35,this.lies(j,l)-w*.75)*(j.on?j.k:.8)}
  blast(x,z){return{ice:this.through('ice',x,z),fire:this.through('fire',x,z)}}
  // ---- time
- step(){const s=this.s,d=s.t-this.t;this.t=s.t;if(!(d>0)||d>2){if(d<0||d>2)this.rest=0;return}this.rest+=d;let n=0;while(this.rest>=H&&n++<4){this.rest-=H;this.once(H)}if(n>4)this.rest=0}
+ step(){const s=this.s,d=s.t-this.t;this.t=s.t;/* put back to sleep from the middle of a fight: a new beginning, without the old frost and embers (whoever goes home by herself lets them die away) */if(s.state==='sleep'&&this.was&&this.was!=='sleep'&&this.was!=='home')this.clear();this.was=s.state;if(!(d>0)||d>2){if(d<0||d>2)this.rest=0;return}this.rest+=d;let n=0;while(this.rest>=H&&n++<4){this.rest-=H;this.once(H)}if(n>4)this.rest=0}
  reach(x,z,r){const i0=Math.floor((x-r)/CELL+N/2),i1=Math.ceil((x+r)/CELL+N/2),j0=Math.floor((z-r)/CELL+N/2),j1=Math.ceil((z+r)/CELL+N/2),b=this.box;this.box=b?[Math.min(b[0],i0),Math.min(b[1],j0),Math.max(b[2],i1),Math.max(b[3],j1)]:[i0,j0,i1,j1];return[Math.max(2,i0),Math.max(2,j0),Math.min(N-3,i1),Math.min(N-3,j1)]}
  // f(cell, x, z, how far into it 0..1) for every cell of a disc
  disc(x,z,r,f){const [i0,j0,i1,j1]=this.reach(x,z,r);for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const X=(i+.5-N/2)*CELL,Z=(j+.5-N/2)*CELL,q=1-Math.hypot(X-x,Z-z)/r;if(q>0)f(j*N+i,X,Z,q)}}

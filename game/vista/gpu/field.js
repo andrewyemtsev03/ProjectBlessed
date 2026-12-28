@@ -59,6 +59,8 @@ export class Field{
   if(!S.mg)return;g.d.queue.writeBuffer(S.me,0,new Float32Array(w.moonE.elements));if(this.due){this.due=false;const p=g.pass(e,'moon still',[],{depth:g.view(this.still)});p.setPipeline(S.p.stone);p.setBindGroup(0,S.mg,[0]);S.full(p,[0,1]);p.end()}
   e.copyTextureToTexture({texture:this.still},{texture:this.live},[n,n]);const p=g.pass(e,'moon movers',[],{depth:g.view(this.live),load:true});p.setBindGroup(0,S.mg,[0]);for(const o of S.cast){let on=true;for(let m=o.m;m;m=m.parent)if(!m.visible){on=false;break}if(!on)continue;p.setPipeline(o.kind==='strip'?S.p.strip:S.p.many);p.setBindGroup(1,S.bind(o));p.setIndexBuffer(o.ib,'uint32');p.drawIndexed(o.count,o.copies||1)}p.end();if(g.was?.moon!==this.live)g.share({moon:this.live})}
  grow(e,pipe){this.wheat.grow(e,pipe)}
+ // where her breath lies, for the rules of the fight: cold(x,z), burning(x,z), steam(x,z) .. (js/serpent-air.js)
+ get breath(){return this.her?.air}
  tiles(e,t){this.her?.look(e,t,...this.w.pipe.half)}
  get res(){return{bz:this.blaze.b,bg:this.blaze.G}}
 }
