@@ -91,7 +91,6 @@
  "coming": {
   "hanged_hand": {"name": "Hanged Man's Hand", "cooldown": 60, "card": {"picture": "assets/relics/cards/hanged-hand", "text": "Giant dead arms rise out of your shadow and seize the enemy. They hold its head down before you for 4 seconds."}},
   "giants_bone": {"name": "Giant's Bone", "card": {"picture": "assets/relics/cards/giants-bone", "text": "Giant arms of bone grow round your own, and both weapons turn monstrous. For 10 seconds every blow is slow, crushing and far-reaching."}},
-  "stomp": {"name": "The Stomp", "cooldown": 45, "card": {"picture": "assets/relics/cards/stomp", "text": "You stamp a crater into the ground. A wall of earth races outwards and throws back everything around you."}},
   "moth_lantern": {"name": "Moth Lantern", "card": {"picture": "assets/relics/cards/moth-lantern", "text": "A storm of moths wraps round the nearest head. It is blind, and your blows on it hurt more."}},
   "dead_king": {"name": "The Dead King", "card": {"picture": "assets/relics/cards/dead-king", "text": "A giant king of smoke rises behind you. He repeats every swing of yours a moment later, with far greater reach."}}
  },
@@ -103,7 +102,7 @@
   "stagger_ring": {"name": "Stagger ring", "says": "a ring that staggers everything near", "cooldown": 9, "body": {"scale": 1.5, "rings": [[0.125, 0.017, 0.018], [0.085, 0.007, 0.02]], "studs": [4, 0.105, 0.02]}, "clip": "stagger_ring", "clip_two": "thorn_ring", "walking": "invoke", "free": 0.55, "end": 0.75, "events": [
    {"t": 0.27, "do": "ring", "reach": 3.8, "speed": 14, "damage": [6, 10], "weight": 5, "stop": 0.05}
   ]},
-  "stomp": {"name": "Giant's tread", "says": "he stamps, and the ground sinks under him", "cooldown": 45, "body": {"scale": 1.5, "rings": [[0.125, 0.026, 0.018], [0.075, 0.012, 0.03]], "studs": [6, 0.105, 0.03]}, "clip": "stagger_ring", "clip_two": "thorn_ring", "free": 1.05, "end": 1.35, "events": [
+  "stomp": {"name": "The Stomp", "says": "he stamps, and the ground sinks under him", "cooldown": 45, "card": {"picture": "assets/relics/cards/stomp", "text": "You stamp a crater into the ground. A wall of earth races outwards and throws back everything around you."}, "body": {"scale": 1.5, "rings": [[0.125, 0.026, 0.018], [0.075, 0.012, 0.03]], "studs": [6, 0.105, 0.03]}, "clip": "stagger_ring", "clip_two": "thorn_ring", "free": 1.05, "end": 1.35, "events": [
    {"t": 0.45, "do": "stomp", "own": true},
    {"t": 0.62, "do": "ring", "own": true, "reach": 14, "speed": 26, "damage": [90, 120], "weight": 6, "stop": 0.04}
   ]}

@@ -93,4 +93,4 @@ before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his 
  for(const h of ['l','r'])A.give(h,HOLDS[h]);const at=lie(F),big=Object.values(A.kit.weapons).filter(w=>w.hands==='two');const L=[...at.small.map(p=>['dagger',p]),...at.big.slice(0,big.length).map((p,i)=>[big[i].id,p])];for(const [id,[x,z,yaw]] of L)await A.put(id,{x,z,yaw});
  A.wield=new Wielding(F,A);
  /* both buttons together: the move of what he holds (guards, the brand, the fire). A blow that does not say whose it was (F.wound: from) is the one enemy's, under the name he has in his list */const S=skills(A),c=S.caught.bind(S);S.caught=(g,x,z,w)=>c(g,x,z,{...w,from:w.from??'enemy'});
- A.bears=new Bearing(F,A,S);await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).length,at));breaks(F,A);window.ARMS=A});
+ /* where its ground is not made yet, nobody finds this one (gpu/relic-stomp.js: GROUND) */if(!F.world?.stomp)delete A.kit.relics.stomp;A.bears=new Bearing(F,A,S);await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).length,at));breaks(F,A);window.ARMS=A});

@@ -310,6 +310,12 @@ What an effect is on this renderer:
 - Both lamps lie parked far below the ground when nothing burns and cost nothing then. Only places with a `fight:'hit'` lamp get them. While the thrown fire outshines it, whoever burns gets no lamp of his own.
 - At 2560 x 1440, High, his own passes in the vault: the gout at its peak .31 to .33 ms (light .08 to .10, shadows .08, fire .08, gas .05, glass .02, flames .01), a burning enemy .05 to .07 ms, the catch .17 to .2 ms for a fifth of a second.
 
+### The Stomp (a relic)
+
+`relic-stomp.js` draws it, `../js/relic-stomp.js` has the plain numbers (how the ground breaks, where each slab is at every moment, whom the wave has reached). The field only so far: a place without a line in `GROUND` does not get the relic at all (`fight-arms.js`). When his leg goes up, the ground under him is looked at once from above; 65 slabs wear that picture until every one lies where it was cut out. The rules' ground stays flat: hero and enemies are only drawn `world.stomp.lift(x, z)` higher or lower. Ground breaks inside the circle; in the wheat there is the wave and no crater. `world.pit.grow` draws the slabs before three's own pass, and materials that ride on them or are cut away take `pit` (`material.js`). The dust is laid over the settled picture, after the temporal pass, which would keep it for a second.
+
+`enemy.thrown({from, k})`: the wave has reached this enemy. `from` is where the foot struck, `k` how hard (1 beside it, .34 at 14 m). Optional; the Bellwraith shows one way (`fight-bellwraith.js`).
+
 ### Bringing the next ones in
 
 - **Last Door**: is in, with everything.
