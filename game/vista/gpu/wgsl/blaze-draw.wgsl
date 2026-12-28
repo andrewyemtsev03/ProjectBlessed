@@ -25,4 +25,4 @@ fn ramp(t:f32)->vec3f{return mix(mix(vec3f(.30,.010,-.009),vec3f(1.05,.095,-.030
  /* the coals */if(sc>=t0-.01&&sc<=t1+.02){let p=F.uCam+r*sc-vec3f(0.,o.c.w,0.);if(p.y<.30){let m=fire(p.xz);if(m.x<1.2){let e=m.x/(.22+.42*m.y);let c1=noise(p.xz*.46+vec2f(now*.0021,-now*.0017)).b;let c2=noise(p.xz*1.37+vec2f(-now*.0031,now*.0024)).gb;let br=.35+1.0*noise(p.xz*.10+vec2f(-now*.055,now*.02)).g+.9*g;let co=smoothstep(.58,.90,c1*.42+c2.x*.40+c2.y*.28+.16*(1.-e*e)*m.y)*exp(-e*e*.75)*exp(-max(p.y,0.)*9.);S+=tr*mix(vec3f(.62,.016,-.014),vec3f(2.0,.33,-.034),co*co)*co*br*R.z*(.35+.9*m.y);}}}
  if(two){S=mix(S,S0,wn);tr=mix(tr,tr0,wn);/* what comes through straw comes redder */S*=mix(vec3f(1.),vec3f(1.,.66,.2),straw*wn);}
  if(tr>.997&&S.r<.0005){discard;}/* before the hero it thins out, so that he is not lost */var ho=1.;for(var i=0;i<2;i++){let b=select(F.uDraft,F.uDraftV,i>0);if(b.w<=0.){continue;}let c=b.xyz+vec3f(0.,.95,0.)-F.uCam;let t=dot(c,r);var d3=r*t-c;d3.y-=clamp(d3.y,-.85,.85);ho*=1.-.80*(1.-smoothstep(.62,1.35,length(d3)/b.w))*step(t0,t);}
- return vec4f(S,(1.-tr)*.86)*ho;}
+ return vec4f(S,(1.-tr)*.86)*ho*thru(o.p.xy,min(t0+.6,t1));}
