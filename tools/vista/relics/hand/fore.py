@@ -53,7 +53,7 @@ def grow(u,v,cell,seed):   # patches of the sample laid over each other so that 
  return O/np.sqrt(W)[...,None]
 rr=S(base);gr=grow(Yg,Ag*circ,min(.26,(e1-e0)/2.2),7);nz=S(ss(b0,b1,ys)[:,None]*np.ones((1,NA)))      # up at the join it is the hand's own skin
 own=np.stack([map_coordinates(X[...,c],[(np.clip(Yg,e0,e1)-e0)/ed,(Ag*ea-.5)%ea],order=1,mode='grid-wrap') for c in range(4)],-1);gr=gr*(1-nz[...,None])+own*nz[...,None]
-g0=gr[...,0];h=S(shape)-rr+(g0-(1-nz)*.62*G(g0,[.022/px,.022/px],mode=['nearest','wrap']))*1.25
+g0=gr[...,0];h=S(shape)-rr+(g0-(1-nz)*.62*G(g0,[.022/px,.022/px],mode=['nearest','wrap']))*1.25*(.60+.40*S(ss(A['elbow']-.9,A['elbow']+.1,ys)[:,None]*np.ones((1,NA))))
 # veins, laid by hand (arms.json): height and angle of their bends
 rng=np.random.default_rng(3);vein=np.zeros_like(h)
 from scipy.interpolate import CubicSpline

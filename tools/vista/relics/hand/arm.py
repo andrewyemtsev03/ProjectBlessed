@@ -130,7 +130,7 @@ rp=np.concatenate([RP.resample(p,.02)[0] for p,_ in lie]);rr=lie[0][1];d=cKDTree
 # grading: the generated skin is that of a living old person. The dead one is greyer, darker, unevenly so
 G_=A.get('grade',{});c=col[use];a_=ao[use];l=c@np.array([.25,.65,.10]);c=l[:,None]+(c-l[:,None])*G_.get('sat',.40);m=l[Q[:,1]>-.5].mean();c=c/m*G_.get('level',.125);c*=np.array(G_.get('tint',[1.0,.985,.955]));l=c.mean(1,keepdims=True);c=c*(np.maximum(l,1e-4)/G_.get('level',.125))**G_.get('contrast',.18)
 liv=ss(.50,.74,n1)[:,None]*G_.get('livor',.55);c*=1-liv*np.array([.26,.36,.27]);pale=ss(.55,.8,slow(1.7,31,5))[:,None];c*=1+.22*pale*np.array([.95,1,.98])
-dirt=np.clip(.75*ss(.75,.35,a_)+ss(.52,.80,n2*.55+n3*.45)*.55+ss(2.6,-.6,Q[:,1]+2.2*(n1-.5))*(.30+.55*ss(.25,.80,n4)+.25*(1-a_))+ss(TIP-1.3,TIP-.1,Q[:,1])*.38*ss(.35,.6,n3),0,1)*G_.get('dirt',.85);c=c*(1-dirt[:,None])+np.array([.026,.019,.013])*dirt[:,None]*(.7+.6*n3[:,None])
+dirt=np.clip(.75*ss(.75,.35,a_)+ss(.52,.80,n2*.55+n3*.45)*.55+ss(2.6,-.6,Q[:,1]+2.2*(n1-.5))*(.22+.42*ss(.25,.80,n4)+.20*(1-a_))+ss(TIP-1.3,TIP-.1,Q[:,1])*.38*ss(.35,.6,n3),0,1)*G_.get('dirt',.85);c=c*(1-dirt[:,None])+np.array([.026,.019,.013])*dirt[:,None]*(.7+.6*n3[:,None])
 c*=1-(chafe*.30)[:,None]*np.array([.55,1,1.05]);c*=(1-.72*under)[:,None];col[use]=c;ao[use]=a_*(1-.62*under)
 R_=.80+.10*dirt-.10*ss(.55,.8,n2)*(1-dirt)-.05*(a_>.93);R_=np.clip(R_,.62,.95);rough[use]=R_
 hole=~use;ii=distance_transform_edt(hole,return_distances=False,return_indices=True);col=col[ii[0],ii[1]];nor[hole]=[0,0,1];nor=unit(nor*[1,1,1]);b8=lambda x:(np.clip(x,0,1)*255+.5).astype('u1');print('colour',sr(col[use].mean(0)).round(3),flush=True)

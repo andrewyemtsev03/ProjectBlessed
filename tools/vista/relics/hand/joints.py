@@ -3,7 +3,7 @@ import sys,json,numpy as np
 def joints(A,P,fore):
  q=A['hand']['picture'];x0,y0,x1,y1=q['box'];s=A['hand']['scale'];lo,hi=P.min(0),P.max(0);sx=(hi[0]-lo[0])/(x1-x0);sy=s/(y1-y0);at=lambda p:(lo[0]+(p[0]-x0)*sx,A['tip']-(p[1]-y0)*sy)
  def deep(x,y,r):
-  k=np.hypot(P[:,0]-x,P[:,1]-y)<r;z=P[k,2];return (np.percentile(z,3)+np.percentile(z,97))/2 if k.sum()>3 else np.nan
+  d=np.hypot(P[:,0]-x,P[:,1]-y);r=max(r,np.sort(d)[min(9,len(d)-1)]);z=P[d<=r,2];return (np.percentile(z,3)+np.percentile(z,97))/2     # a light hand has few points: then the ten nearest
  J={'wrist':None};x,y=at(q['wrist']);J['wrist']=[[x,y,deep(x,y,.12)]]
  for n in('thumb','index','middle','ring','little'):
   L=[]

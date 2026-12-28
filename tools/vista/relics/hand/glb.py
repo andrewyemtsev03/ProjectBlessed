@@ -41,7 +41,7 @@ def write(path,meshes,mats,joints=None,clips=None,extras=None,name='hand',q=90):
  if clips:
   t=acc(np.array([0,1],'f4'),5126,'SCALAR',mm=True);g['animations']=[{'name':n,'samplers':[{'input':t,'output':acc(np.array([v,v],'f4'),5126,'VEC4'),'interpolation':'LINEAR'} for v in c.values()],'channels':[{'sampler':k,'target':{'node':int(j),'path':'rotation'}} for k,j in enumerate(c)]} for n,c in clips.items()]
  while len(B)%4:B.append(0)
- g['buffers']=[{'byteLength':len(B)}];j=json.dumps(g,separators=(',',':')).encode();j+=b' '*(-len(j)%4)
+ g['buffers']=[{'byteLength':len(B)}];j=json.dumps(g,separators=(',',':'),allow_nan=False).encode();j+=b' '*(-len(j)%4)
  open(path,'wb').write(struct.pack('<4sII',b'glTF',2,28+len(j)+len(B))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(B),b'BIN\0')+bytes(B));return 28+len(j)+len(B)
 def quat(ax,deg):a=np.radians(deg)/2;ax=np.array(ax,float);ax/=np.linalg.norm(ax);return np.r_[ax*np.sin(a),np.cos(a)]
 def mul(a,b):x,y,z,w=a;X,Y,Z,W=b;return np.array([w*X+x*W+y*Z-z*Y,w*Y-x*Z+y*W+z*X,w*Z+x*Y-y*X+z*W,w*W-x*X-y*Y-z*Z])
