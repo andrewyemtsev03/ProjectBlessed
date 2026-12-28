@@ -11,7 +11,7 @@ const VIEW={wake:[1.0,-10.5],die:[1.18,-4],far:25,min:1,max:1.48};
 export class SerpentFx{
  static async make(w,field,s){await w.g.load([...GAS,...BITS]);return new SerpentFx(w,field,s)}
  constructor(w,field,s){this.w=w;this.f=field;this.s=s;this.air=airOf(s,{wind:()=>w.wind});const n=Math.floor((s.count-1)/5)+1;this.lane=field.lanes.add({samples:Array.from({length:n},()=>[0,0,0,.5])});
-  /* where a breath strikes: a short lane of its own, from where it touches the ground to where it ends */this.strike=['ice','fire'].map(()=>field.lanes.add({samples:[0,1,2].map(()=>[0,0,0,.5]),heavy:.4}));
+  /* where a breath strikes: a short lane of its own, from where it touches the ground to where it ends */this.strike=['ice','fire'].map(()=>field.lanes.add({samples:[0,1,2].map(()=>[0,0,0,.5]),heavy:.4,soft:true}));
   const lamp=k=>{const l=w.lamps.find(l=>l.breath===k);if(l)l.on.position.y=-90;return{l,now:0,flash:0}};this.lamps={ice:lamp('ice'),fire:lamp('fire')};
   this.coat=new Coat(s);this.gas=new Gas(w,this);this.bits=new Bits(w);w.lays.push(p=>this.gas.drawVeil(p));w.shine.push((p,tD)=>{this.gas.drawFire(p,tD);this.bits.draw(p,tD)});
   this.t=0;this.flare=1;this.flash=0;this.shed=0;this.jolt=0;this.waves=[];this.woke=-1;this.zoom=1;this.tilt=0;this.debt={};
