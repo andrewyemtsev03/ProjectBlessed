@@ -44,7 +44,7 @@ export class SerpentFx{
  falls_still(){const s=this.s,b=s.body;for(const q of [.1,.35,.6,.88]){const j=Math.floor(q*s.count)*4;this.dust(b[j],b[j+2],3,.8,30)}this.wave(b[0],b[2],.4);this.jolt=1}
  recoils(e){if(e.head==='ice')this.sheds(26,.7)}
  // his weapon has landed on her
- struck(e){const k=e.k??.5,p=e.power??1,nx=e.nx||0,nz=e.nz||0,y=e.y??1.2,g=this.s.ground(e.x,e.z),ice=ss(.52,.36,k),hot=ss(.52,.66,k),b=this.bits;if(ice>0){b.burst(ICE,Math.round(90*p*ice),e.x,y,e.z,.16,5,nx*4.5,2.6,nz*4.5,1.6,.026,g);b.burst(RIME,Math.round(130*p*ice),e.x,y,e.z,.25,3,nx*2.5,1,nz*2.5,1.6,.013,g);this.gas.pop(e.x+nx*.4,y,e.z+nz*.4,1.1,.62*p*ice,3)}if(hot>0){b.burst(SPARK,Math.round(150*p*hot),e.x,y,e.z,.12,6,nx*6,3,nz*6,1.5,.0075,g);b.burst(DROP,Math.round(12*p*hot),e.x,y,e.z,.1,2.5,nx*2.5,2,nz*2.5,1.4,.020,g);this.gas.pop(e.x+nx*.3,y,e.z+nz*.3,.7,.34*p*hot,2);this.lamps.fire.flash=Math.max(this.lamps.fire.flash,0)}
+ struck(e){const k=e.k??.5,p=e.power??1,nx=e.nx||0,nz=e.nz||0,y=e.y??1.2,g=this.s.ground(e.x,e.z),ice=ss(.52,.36,k),hot=ss(.52,.66,k),b=this.bits;if(ice>0){b.burst(ICE,Math.round(120*p*ice),e.x,y,e.z,.16,5,nx*4.5,2.6,nz*4.5,1.6,.015,g);b.burst(RIME,Math.round(130*p*ice),e.x,y,e.z,.25,3,nx*2.5,1,nz*2.5,1.6,.013,g);this.gas.pop(e.x+nx*.4,y,e.z+nz*.4,1.1,.62*p*ice,3)}if(hot>0){b.burst(SPARK,Math.round(150*p*hot),e.x,y,e.z,.12,6,nx*6,3,nz*6,1.5,.0075,g);b.burst(DROP,Math.round(12*p*hot),e.x,y,e.z,.1,2.5,nx*2.5,2,nz*2.5,1.4,.020,g);this.gas.pop(e.x+nx*.3,y,e.z+nz*.3,.7,.34*p*hot,2);this.lamps.fire.flash=Math.max(this.lamps.fire.flash,0)}
   if(ice<.6&&hot<.6){b.burst(EARTH,Math.round(16*p),e.x,y,e.z,.12,3.5,nx*3,2,nz*3,1.2,.014,g);this.gas.pop(e.x+nx*.3,y,e.z+nz*.3,.8,.30*p,0)}}
 
  /* ---- time ---- */
