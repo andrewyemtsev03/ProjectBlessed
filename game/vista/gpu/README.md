@@ -125,7 +125,7 @@ With the field open, its outer belt, the lanes and the new torch (other programs
 | `foes/serpent-bits.js` | Sparks, splinters of clear ice (never darker than her white scales behind them), earth, molten drops, rime, ash, small flames: thrown once by the script, flown by the card, 6144 at most |
 | `foes/serpent-coat.js` | Laid over her own surfaces: clear ice on the rims and in the hollows, cracks deep in it; a wet middle; a glow that swells with her breath; what a head is about to breathe runs up its neck as light. Reads `o.mask` {cold, hot, ice, wet} from her paint, and works it out from the place along her if there is none |
 | `wgsl/serpent-fire.wgsl`, `before.wgsl`, `blaze-soft.wgsl`, `lane-soft.wgsl` | While she is there all the big fire (her breath, the wheat it lights: lanes that say `soft: true`, and the ring) is worked out on half the pixels each way (`SMALL` in `serpent-gas.js`; `serpent-jet.wgsl`, `blaze-soft.wgsl` and `lane-soft.wgsl` carry the same number) and laid back edge by edge. `before()` says how much of a fire comes through the fog and steam in front of it |
-| `wgsl/shock.wgsl` | The cry: two rings running outwards at 27 m a second (`frame.uShock`, `uShockB`: x, z, radius, strength) that press wheat, flames, smoke and gas before them |
+| `wgsl/shock.wgsl` | The cry: two rings running outwards at 27 m a second (`frame.uShock`, `uShockB`: x, z, radius, strength) that press wheat, flames, smoke and gas before them. A negative strength is the Stomp's: only wheat and flames hear it (`gale`) |
 
 **What a fight can ask of the world.** `world.own.breath` is `serpent.air`. Put back to sleep out of a fight she leaves no frost and no embers behind.
 
@@ -336,7 +336,30 @@ What an effect is on this renderer:
 
 ### The Stomp (a relic)
 
-`relic-stomp.js` draws it, `../js/relic-stomp.js` has the plain numbers (how the ground breaks, where each slab is at every moment, whom the wave has reached). The field only so far: a place without a line in `GROUND` does not get the relic at all (`fight-arms.js`). When his leg goes up, the ground under him is looked at once from above; 65 slabs wear that picture until every one lies where it was cut out. The rules' ground stays flat: hero and enemies are only drawn `world.stomp.lift(x, z)` higher or lower. Ground breaks inside the circle; in the wheat there is the wave and no crater. `world.pit.grow` draws the slabs before three's own pass, and materials that ride on them or are cut away take `pit` (`material.js`). The dust is laid over the settled picture, after the temporal pass, which would keep it for a second.
+`relic-stomp.js` draws it, `../js/relic-stomp.js` has the plain numbers (how the ground breaks, where each slab is at every moment, whom the wave has reached). The field only so far: a place without a line in `GROUND` does not get the relic at all (`fight-arms.js`). When his leg goes up, the ground under him is looked at once from above; 91 slabs in six rings wear that picture until every one lies where it was cut out. The rules' ground stays flat: hero and enemies are only drawn `world.stomp.lift(x, z)` higher or lower (down to 1.75 m, the innermost ring).
+
+Seconds, counted from the moment the foot strikes (T):
+
+| T | |
+|---|---|
+| -.60 (`STOMP.lift`) | the leg goes up |
+| 0 | THE MOMENT OF IMPACT. The plate under the foot cracks and gives a hand's breadth |
+| .17 (`hush`) | the weight: the middle falls, rings of slabs are flung up one after the other (`run` 24 m a second), the wave runs out to 14 m |
+| .7 to 1.1 | slabs and head-sized clods in the air, the curtain of soil at its highest; from here on he can be seen again |
+| 2.5 | the last clod lies |
+| 6.1 to 10.6 (`heal`, `whole`) | the ground closes |
+
+**For whoever animates the stamp (Hugo):** the moment of impact is yours: `STOMP.lift` is .60 s, the `hits` of your clips, and T 0 is the sole on the ground. `hush` is still .17 s; only `heal` and `whole` are later than in the first version. He sinks 1.7 m between T .17 and .55; his feet are set on the slabs by `F.body.ground`.
+
+What flies: clods, 64 of them as big as a head (`stomp-clod.wgsl`), thrown and falling by their weight, worked out beforehand so that none of the big ones crosses the line from the eye to him; soil in some 700 fingers of 200 lumps (`Crater.sprays`, `stomp-crumb.wgsl`), the tall ones in a crown round the edge of the hole. The dust comes .2 s behind it, thin between the eye and him, thicker behind him, and it is laid over the settled picture after the temporal pass, which would keep it for a second.
+
+A clod that flies before the sky uncovers smoke that nobody has looked at yet, one noisy look per point: it stood there as a cloud of dots beside every clod. While clods fly (T 0 to 3.2) `sky()` sets the third number of `pipe.u.b3`, and `blur.wgsl` then fills such places from what lies beside them. At all other times that pass does what it always did.
+
+In the wheat: every stalk rides on the slab its root is in, or is torn out and grows back while the ground closes (`stomp-wheat.wgsl`, taken in by `wheat.wgsl`; `world.pit.under` hands over the numbers). The ring of fire goes out over the hole and eats its way back along its own line until T 12.6: `own.blaze.smother(x, z, r)` in `field-fire.js`, r = 0 lights all of it again. The wave stands in `frame.uShockB` with a **negative** strength: `gale()` in `shock.wgsl` (stalks, flames) hears it, `shock()` (the serpent's mist, the smoke) does not, because there it stirred up a brown fog over the whole blow.
+
+On the serpent: only what she offers is used. `lain(s)` lets her body sink into the hole (`Crater.bowl`, a smooth one without steps) and keeps the slabs under her down; `meets()` breaks the wave against her side, five rows of her body at a time, with frost off the cold half and ash off the hot one; `falls(e)` answers her `ground_hit` with a ring of earth where a head comes down.
+
+What it costs (RTX 4070, 2560 x 1440, High, card at 3 % before the run, a still enemy; the whole picture takes 6.1 ms without it): +.7 ms at T .35, +1.1 while all of it flies (T .96 and 1.17), +.8 in the open crater; .9 to 1.7 ms of the processor; the slowest picture, at the blow, takes 13 ms. Nothing when it does not run.
 
 `enemy.thrown({from, k})`: the wave has reached this enemy. `from` is where the foot struck, `k` how hard (1 beside it, .34 at 14 m). Optional; the Bellwraith shows one way (`fight-bellwraith.js`).
 
