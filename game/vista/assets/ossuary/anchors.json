@@ -14,7 +14,7 @@
     "rotationY": -3.1416,
     "foot_of_stair": [0.0, 0.0, 12.6],
     "into_fight": [0.0, 0.0, 9.7],
-    "note": "comes down five steps under the low arch, the camera behind him"
+    "note": "has come through the carved gate and goes down five steps, the camera behind him"
   },
   "stair": {
     "bearing": 180.0,
@@ -26,11 +26,11 @@
     "tread": 0.36
   },
   "arch": {
-    "position": [0.0, 0.85, 14.95],
+    "position": [0.0, 0.85, 17.55],
     "width": 2.5,
     "spring": 1.2,
     "apex": 2.55,
-    "note": "heights above the step it stands on"
+    "note": "the carved gate at the end of the passage; behind it the way has fallen in. Heights above the step it stands on"
   },
   "camera": {
     "game": {"pitch": 47, "dist": 19, "fov": 46, "yaw": 0, "position": [0, 14.896, 12.958], "target": [0, 1.0, 0], "note": "recommended for the fight: follows the hero, 19 m back. Closer than the crypt (24 m): the room is tight. Wide enough that the jars on the far ledge stay in the picture from the middle of the floor"},

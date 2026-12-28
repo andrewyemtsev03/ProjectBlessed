@@ -17,7 +17,7 @@ class Arena{
   const C=.25,b=this.b,w=this.gw=Math.ceil((b.max.x-b.min.x)/C),h=this.gh=Math.ceil((b.max.z-b.min.z)/C);this.C=C;this.g=new Uint8Array(w*h);this.hy=new Float32Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=b.min.x+(i+.5)*C,z=b.min.z+(j+.5)*C;let ok=1;for(let a=0;a<8&&ok;a++)if(!this.on(x+Math.cos(a*.785)*.38,z+Math.sin(a*.785)*.38,.3))ok=0;this.g[j*w+i]=ok;this.hy[j*w+i]=ok?this.y(x,z):0}}
  y(x,z){return this.w.ground(x,z)}
  top(x,z){const b=this.b,N=this.N,i=(x-b.min.x)/(b.max.x-b.min.x)*N|0,j=(b.max.z-z)/(b.max.z-b.min.z)*N|0;return i<0||j<0||i>=N||j>=N?-99:this.h[j*N+i]}
- on(x,z,pad=0){if(this.y(x,z)===null)return false;for(const s of this.sol)if(Math.hypot(x-s[0],z-s[1])<s[2]+pad)return false;for(const s of this.box)if(x>s[0]-pad&&x<s[2]+pad&&z>s[1]-pad&&z<s[3]+pad)return false;return true}
+ on(x,z,pad=0){if(this.y(x,z)===null)return false;for(const s of this.sol){const a=x-s[0],b=z-s[1],r=s[2]+pad;if(a*a+b*b<r*r)return false}for(const s of this.box)if(x>s[0]-pad&&x<s[2]+pad&&z>s[1]-pad&&z<s[3]+pad)return false;return true}
  // open air: nothing under it for more than a man's height
  air(x,z,y){return this.y(x,z)===null&&this.top(x,z)<y-1.7}
  // metres from here until the stone ends in open air, going that way. null: it does not, or something stands there. The outermost stones are no place to walk, but one can roll across them
@@ -70,7 +70,9 @@ export class Fight{
   if(I.fresh){I.fresh=false;if(!this.fallen)I.queue('slash')}this.held=I.lmb?this.held+raw:0;if(this.held>.38&&!I.act&&(this.state==='free'||this.state==='slash'&&this.st>this.sw.again))I.queue('slash');
   this.want=[ix,iz];I.tick(dt);this.st+=dt;if(this.far>0)this.far-=dt;
   if(I.act){const a=I.act,s=this.st,can=this.state==='free'||(this.state==='slash'&&(a==='dodge'?s<this.sw.wind*.6||s>this.sw.dodge:s>this.sw.again))||(this.state==='dodge'&&s>.36&&a!=='dodge')||(this.state==='hurt'&&s>(a==='dodge'?.20:.30));if(can){I.take();this.begin(a)}}
-  this.hero1(dt,ix,iz);this.ripple(dt);this.him.step(dt,raw);this.pose(dt,t);this.fx.update(raw,dt);this.snd.step(p,this.rig);this.hud.step(raw,{hp:this.hp/L.LIVES,foe:this.f.hp/this.him.max,on:this.him.shown(),dim:this.dim});}
+  this.hero1(dt,ix,iz);this.ripple(dt);this.him.step(dt,raw);this.pose(dt,t);this.fx.update(raw,dt);this.snd.step(p,this.rig);this.hud.step(raw,{hp:this.hp/L.LIVES,foe:this.f.hp/this.him.max,on:this.him.shown(),dim:this.dim,under:this.covered()});}
+ // does his face stand behind his own health bar? A little earlier in than out, so that it does not flicker
+ covered(){if(!this.him.shown())return this.under=false;const c=this.him.crown(),C=this.rig.cam,[l,t,r,b]=this.box&&this.clock-this.boxed<1?this.box:(this.boxed=this.clock,this.box=this.hud.lies),k=this.under?14:4,at=y=>{const v=new THREE.Vector3(c.x,y,c.z).project(C);return[(v.x*.5+.5)*innerWidth,(.5-v.y*.5)*innerHeight]},[x,y0]=at(c.top),[,y1]=at(c.low),w=c.r*Math.abs(y1-y0)/Math.max(.1,c.top-c.low)*1.4;return this.under=x+w>l-k&&x-w<r+k&&y0<b+k&&y1>t-k}
  begin(a){const p=this.pos,f=this.f;if(a==='dodge'){if(this.cd>0)return;const d=this.want[0]||this.want[1]?Math.atan2(this.want[0],this.want[1]):this.face;this.face=d;this.state='dodge';this.st=0;this.far=0;this.cd=L.ROLL.cd;this.dd=[Math.sin(d),Math.cos(d)];this.over1=false;this.perform('roll',L.ROLL.len,.05);this.snd.dodge();this.fx.roll(p,this.dd);this.note('roll');return}
   // turn to the cursor, lean toward something worth hitting, and step just far enough to reach it
   let a0=Math.atan2(this.aim.x-p.x,this.aim.z-p.z),t=null;if(!this.input.seen&&!this.auto)a0=this.face;if(this.him.solid()){const d=Math.hypot(f.x-p.x,f.z-p.z),to=Math.atan2(f.x-p.x,f.z-p.z),o=Math.abs(diff(to,a0));if(d<3.4+this.him.reach()&&(o-.35<.55||d<1.5&&Math.hypot(f.x-this.aim.x,f.z-this.aim.z)<1.1||!this.input.seen)){t=f;a0=to}}
@@ -85,7 +87,7 @@ export class Fight{
   else if(this.state==='slash'){const t=this.st,w=this.sw;if(t<w.wind+.03)this.face+=diff(this.turn,this.face)*Math.min(1,dt*34);if(t<w.step){const v=2*this.lunge/w.step*(1-t/w.step);vx=Math.sin(this.turn)*v;vz=Math.cos(this.turn)*v}if(!this.whoosh&&t>w.hit-.115){this.whoosh=true;this.snd.swing(w.dir)}if(!this.did&&t>=w.hit){this.did=true;this.strike()}if(t>=w.move&&Math.hypot(ix,iz)>.05){this.state='free';this.quiet(.16);this.far=Math.min(this.far,.10)}else if(t>=w.end)this.state='free'}
   else if(this.state==='hurt'){const k=Math.max(0,1-this.st/.3);vx=this.kb[0]*k;vz=this.kb[1]*k;this.face+=diff(Math.atan2(-this.kb[0],-this.kb[1]),this.face)*Math.min(1,dt*(this.laid?45:16));if(this.st>.42)this.state='free'}
   else if(this.state==='fallen'){const k=Math.max(0,1-this.st/.4);vx=this.kb[0]*k;vz=this.kb[1]*k}
-  const ac=this.state==='free'?Math.min(1,dt*14):1;this.vel[0]+=(vx-this.vel[0])*ac;this.vel[1]+=(vz-this.vel[1])*ac;const n=Math.ceil(Math.hypot(...this.vel)*dt/.1)||1,f=this.f,loose=['dodge','hurt','fallen'].includes(this.state);
+  const ac=this.state==='free'?Math.min(1,dt*14):1;this.vel[0]+=(vx-this.vel[0])*ac;this.vel[1]+=(vz-this.vel[1])*ac;/* a place without a fence (place-field.js) holds him back where it ends */if(this.world.place.verge)this.vel=this.world.place.verge(p.x,p.z,...this.vel);const n=Math.ceil(Math.hypot(...this.vel)*dt/.1)||1,f=this.f,loose=['dodge','hurt','fallen'].includes(this.state);
   for(let i=0;i<n;i++){const was={x:p.x,z:p.z};p.x+=this.vel[0]*dt/n;p.z+=this.vel[1]*dt/n;if(loose&&this.leaves(p,was,this.vel,this.left()))return this.plunge();if(this.state!=='dodge'&&this.him.solid()){const dx=p.x-f.x,dz=p.z-f.z,q=Math.hypot(dx,dz)||.01,o=L.R0+f.r-q;if(o>0&&Math.abs(p.y-f.y)<2){p.x+=dx/q*o*.6;p.z+=dz/q*o*.6;this.him.shove(dx/q*o*.4,dz/q*o*.4)}}if(!this.out)this.arena.keep(p,L.R0,was);}
   if(this.out&&this.state!=='dodge'&&this.state!=='hurt'&&this.state!=='fallen')this.out=false;const gy=this.arena.y(p.x,p.z)??p.y;p.y+=(gy-p.y)*Math.min(1,dt*18);if(Math.abs(gy-p.y)>1.2)p.y=gy}
  // metres a roll or a throw still has in it
@@ -118,7 +120,9 @@ export class Fight{
   const y=down?now.y:h.p.y;h.p.copy(now);h.v.set(this.vel[0]*(free?1:.3),0,this.vel[1]*(free?1:.3));h.yaw=this.face;h.root.position.set(now.x,stage.real.hero&&!down?y-.022:now.y-.035,now.z);{// the blow bends him back over his heels while he slides
    const a=this.laid?0:this.state==='hurt'?.50*Math.sin(Math.min(1,this.st/.07)*1.57)*(1-cl((this.st-.14)/.28))**1.5:.46*(this.brace||0);h.root.rotation.set(-a,this.face,0,'YXZ')}h.root.updateMatrixWorld(true)}
 }
-const boot=async()=>{while(!window.VISTA?.ready){if(document.querySelector('#load.bad'))return;await new Promise(r=>setTimeout(r,60))}window.FIGHT=new Fight(VISTA);FIGHT.ready=true};
+// what has to be done to the fight before it counts as ready: async (Fight) => void (fight-arms.js puts the weapons into his hands)
+export const before=[];
+const boot=async()=>{await new Promise(r=>setTimeout(r));while(!window.VISTA?.ready){if(document.querySelector('#load.bad'))return;await new Promise(r=>setTimeout(r,60))}const F=window.FIGHT=new Fight(VISTA);if(before.length){F.input.live=false;for(const f of before)await f(F);F.input.live=true}F.ready=true};
 // B: the camera shakes, or it does not. Said in the corner of the page with the other keys
 const corner=document.querySelector('#panel .k');if(corner){const b=document.createElement('b'),s=document.createElement('span'),say=()=>s.textContent=' shake '+(SHAKE.on?'on':'off');b.textContent='B';corner.append(' ',b,s);say();addEventListener('keydown',e=>{if(e.code==='KeyB'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){SHAKE.flip();say()}})}
 boot().catch(e=>{console.error(e);const l=document.querySelector('#load');l.classList.remove('gone');l.classList.add('bad');l.querySelector('p').textContent='The fight could not start: '+e.message});

@@ -79,17 +79,51 @@ hero.play('thrown', {speed: 1.2, then: ['land_hard', {speed: 1.1}]});   // then:
 | `thorn_3` | 1.845 | 0.38 | 0.52 | 0.595 | 0.87 | 0.97 | 1, 0.06 s | 1.35 | 2.39 |
 | `thorn_rip` | 1.53 | 0.395 | 0.54 | 0.605 | 0.695 | 0.885 | 0.85, 0.045 s | 0.95 | 2.25 |
 | `thorn_bury` | 1.735 | 0.325 | 0.54 | 0.57 | 1 | 1.04 | 1, 0.115 s, ground | 1.25 | 2.46 |
-| `thorn_lunge` | 1.55 | 0.385 | 0.505 | 0.575 | 0.77 | 0.905 | 0.9, 0.065 s | 1.75 | 2.67 |
+| `thorn_lunge` | 1.55 | 0.335 | 0.54 | 0.61 | 0.79 | 0.925 | 0.9, 0.065 s | 1.75 | 2.72 |
 
-Left button `thorn_1..3`: wide sweeps, the third turns him once round. Right button `thorn_rip` (up out of the ground), `thorn_bury` (overhead; events `buries` 0.57, `frees` 0.99), `thorn_lunge`. `pickup_two`: 1.3 s, takes 0.34, free 0.98; its `at` is where the GRIP lies.
+Left button `thorn_1..3`: wide sweeps, the third turns him once round. Right button `thorn_rip` (up out of the ground), `thorn_bury` (overhead; events `buries` 0.57, `frees` 0.99), `thorn_lunge` (heaved up, falls level at his hip by 0.455, then goes straight out a knee off the ground). `pickup_two`: 1.3 s, takes 0.34, free 0.98; its `at` is where the GRIP lies.
 
 - `two_idle`, `two_walk`, `two_run` are whole clips, used by themselves while he holds the blade; the other `two_*` are arms only, over the clip of the same name. Hero.js keeps the point over the ground and the left fist on the hilt, lets the blade come round later than he does and draws its furrow.
-- Joints may be blended, a long blade at the end of them may not: it whirls round him. So hero.js reads where the fist and the blade are out of the clips (`track`), takes the blade from one clip's place to the next's by the short way (`passes`), never faster than `HAUL` (12.5 m/s) outside a strike, and the arms follow it (`wields`). He also turns with it as such a weight allows: `shown` is the way he is seen to face, `yaw` stays the game's. `whip.mjs` proves it: stops, starts, reversals, rolls, leaving a strike, a click behind him, chains, steps.
+- Joints may be blended, a long blade at the end of them may not: it whirls round him. So hero.js reads where the fist and the blade are out of the clips (`track`), takes the blade from one clip's place to the next's by the short way (`passes`), never faster than `HAUL` (12.5 m/s) outside a strike, and the arms follow it (`wields`). He also turns with it as such a weight allows: `shown` is the way he is seen to face, `yaw` stays the game's. `whip.mjs` proves it: stops, starts, reversals, rolls eight ways (`rolls`), rolls up and down ledges (`ledges`), leaving a strike, a click behind him, chains, steps.
+- What is seen of the point has a limit of its own, over the ground and in height: `POINT` (14.5 m/s) while he carries it and rolls, `WIND` (19.5) in a wind-up. The blade then takes the place nearest to where it should be that the point can reach in time, so when his fists drop off a ledge the point hangs back; at a wall higher than itself it climbs. In a roll to his left he turns no farther ahead of the blade than `AHEAD`, or it would come through his legs.
 - Size: the point is 1.70 m from the grip. The file is 1.335; `ITEMS.thornblade.grow` in held.js stretches it above the guard when it is loaded, the hilt keeps the size of his fists. `TIP` in twohand.mjs has to be the same number.
 - `surge` [from,to]: his body hangs back while he winds up and is there with the blow, whatever way the game pushes him; never more than `OFF` (0.25 m) from the game's place, so he stays in the middle of the picture. `plant` {l,r}: when a foot stands fast. Both are hero.js's business, p stays the game's.
 - `thornlook.mjs` films it on gpu-weapons.html by the real rules and lays before and after under each other (`shots/thorn-*-before-after.jpg`: old row, new row).
 - Key `A` in a move sets the blade itself in the world: azimuth, height, roll. Its flat is what shows the branches; keep it towards the camera.
 - Glow: `item.glow` is the rules' (1 as it is), `item.swell` the clip's (record `flare`), `ITEMS.thornblade.glow` the look.
+
+## Both hands together, and the relics
+
+| Clip | Seconds | What | Impact at | Strength, hold, on |
+|---|---|---|---|---|
+| `cross_parry` | 0.66 | dagger + longsword: both blades crossed hard before him; held while the guard lasts | 0.06 | 0.5, 0.03 s, air |
+| `cross_caught` | 0.8 | the caught blow runs through him, he holds, throws it aside | 0.02 | 1, 0.05 s, body |
+| `riposte_sword` | 0.92 | the answer of the sword | 0.165 | 1, 0.06 s, body |
+| `riposte_dagger` | 0.8 | the answer of the dagger | 0.135 | 0.9, 0.06 s, body |
+| `brand_torch` | 0.8 | the torch thrust into the face | 0.19 | 0.7, 0.05 s, body |
+| `brand_sword` | 1.1 | the sword after it, the whole body turning | 0.215 | 1, 0.08 s, body |
+| `gout` | 0.8 | the torch whipped past the dagger hand, the fire flies off it | 0.15 | 0.8, 0.05 s, air |
+| `shears_1` | 0.5 | two daggers: shut across each other | 0.085 | 0.6, 0.03 s, body |
+| `shears_2` | 0.76 | torn open | 0.095 | 0.8, 0.05 s, body |
+| `mill_1` | 0.8 | two swords: both the same way round | 0.145 | 0.8, 0.04 s, body |
+| `mill_2` | 1.02 | and back | 0.135 | 1, 0.07 s, body |
+| `torches_1` | 0.8 | the same with torches; any pair without a clip of its own | 0.145 | 0.8, 0.04 s, body |
+| `torches_2` | 1.02 | and back | 0.135 | 1, 0.07 s, body |
+| `thorn_guard` | 2 | Thorn-iron blade: point driven in, shoulder behind it; may be held up to `frees` | 0.15 | 0.7, 0.05 s, ground |
+| `thorn_shove` | 1.42 | the blade thrown forward | 0.27 | 0.9, 0.07 s, body |
+| `thorn_answer` | 1.52 | the same after a caught blow, which shudders through it first | 0.37 | 0.9, 0.07 s, body |
+| `invoke` | 0.72 | a relic held up in the left fist: back, head and left arm only, his feet go on | 0.2 | 0.8, 0.05 s, air |
+| `ember_step` | 0.7 | a low lunge, not there during `gone`, out of it skidding | 0.19 | 0.6, 0.04 s, air |
+| `thorn_step` | 0.8 | the same with the Thorn-iron blade | 0.19 | 0.6, 0.04 s, air |
+| `stagger_ring` | 1.05 | up, and down on both feet, arms flung wide | 0.27 | 1, 0.09 s, ground |
+| `thorn_ring` | 1.36 | the Thorn-iron blade slammed into the ground | 0.27 | 1, 0.09 s, ground |
+
+The first seven exist as `_r` and `_l`: the hand that holds the sword (cross, brand_sword, riposte_sword), the torch (brand_torch, gout) or the dagger (riposte_dagger). They are in `joint.mjs`, the ones with the Thorn-iron blade in `twohand.mjs`.
+
+- `whole` in `hero.json`: both arms belong to the clip, hero.js gives none back to the walk or to the raised torch.
+- `gone` [from,to]: hero.js hides him between these seconds. `strike_hits` is only on blows that land with a blade; `impact` is on every one.
+- Bent forward or turned, directions in the frame of the chest dip with him: a weapon that has to stay level takes `dw:1` / `LD:1` (the world's frame).
+- `jointlook.mjs shoot <dir> <take ...>` films them on gpu-weapons.html by the real rules, `strip` and `pair` lay the pictures side by side, before over after (`shots/joint-*.jpg`).
 
 ## All strikes
 

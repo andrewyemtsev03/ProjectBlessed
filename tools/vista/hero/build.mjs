@@ -3,7 +3,7 @@
 //   unreal/Source/hero/hero.glb       for Unreal: PNG textures, same skeleton and clips
 // node build.mjs [web] [unreal]     needs @gltf-transform/core, @gltf-transform/extensions, sharp, three (tools/vista/package.json); HERO_MODULES may name another folder that has them
 import './modules.mjs';import fs from 'node:fs';import {fileURLToPath} from 'node:url';import path from 'node:path';
-const {Document,NodeIO}=await import('@gltf-transform/core'),{EXTTextureWebP}=await import('@gltf-transform/extensions'),{default:sharp}=await import('sharp'),THREE=await import('three'),{Cape,LIMBS}=await import('../../../game/vista/js/cape.js'),{maps}=await import('./maps.mjs'),{Grip,renormal}=await import('./grip.mjs'),{recorder}=await import('./record.mjs'),{holder}=await import('./hold.mjs'),{gaits}=await import('./gait.mjs'),{grabbed}=await import('./grabbed.mjs'),{strikes}=await import('./strikes.mjs'),{twohand,TIP}=await import('./twohand.mjs');
+const {Document,NodeIO}=await import('@gltf-transform/core'),{EXTTextureWebP}=await import('@gltf-transform/extensions'),{default:sharp}=await import('sharp'),THREE=await import('three'),{Cape,LIMBS}=await import('../../../game/vista/js/cape.js'),{maps}=await import('./maps.mjs'),{Grip,renormal}=await import('./grip.mjs'),{recorder}=await import('./record.mjs'),{holder}=await import('./hold.mjs'),{gaits}=await import('./gait.mjs'),{grabbed}=await import('./grabbed.mjs'),{strikes}=await import('./strikes.mjs'),{joint:together}=await import('./joint.mjs'),{twohand,TIP}=await import('./twohand.mjs');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Qn=()=>new THREE.Quaternion(),M4=()=>new THREE.Matrix4(),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const D=JSON.parse(fs.readFileSync(path.join(root,'game/hero/hero.json'))),raw=s=>{const b=Buffer.from(s,'base64');return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)};
@@ -108,7 +108,9 @@ const back=()=>{for(const [b,p,q] of BIND){b.position.copy(p);b.quaternion.copy(
 // seized, thrown, struck away, pulled, crushed (grabbed.mjs). Set by hand, their height and their moments are their own
 Object.assign(CLIPS,grabbed(THREE,node,names,S,hold.arm,t=>{const p=pose('idle',t,true);p.h.y+=(()=>{const y=[];for(let i=0;i<=120;i++){put(pose('idle',i/30,true));y.push(Math.min(wp('LeftToeBase').y,wp('RightToeBase').y));}back();return wp('LeftToeBase').y-y.sort((a,b)=>a-b)[36]})()/S;return p}));back();
 // weapons in two hands (strikes.mjs): added beside his own strikes, which are only read
-const STAND=(()=>{const y=[];for(let i=0;i<=120;i++){put(pose('idle',i/30,true));y.push(Math.min(wp('LeftToeBase').y,wp('RightToeBase').y));}back();return(wp('LeftToeBase').y-y.sort((a,b)=>a-b)[36])/S})();Object.assign(CLIPS,strikes(THREE,node,names,S,hold.arm,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p},put,CLIPS));back();
+const STAND=(()=>{const y=[];for(let i=0;i<=120;i++){put(pose('idle',i/30,true));y.push(Math.min(wp('LeftToeBase').y,wp('RightToeBase').y));}back();return(wp('LeftToeBase').y-y.sort((a,b)=>a-b)[36])/S})();{const {mirrored,...made}=strikes(THREE,node,names,S,hold.arm,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p},put,CLIPS);Object.assign(CLIPS,made);back();
+// what both hands do together (joint.mjs)
+Object.assign(CLIPS,together(THREE,node,names,S,hold.arm,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p},put,CLIPS,{mirrored}));}back();
 // the weapon for both hands (twohand.mjs)
 Object.assign(CLIPS,twohand(THREE,node,names,S,hold.arm,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p},put,CLIPS));back();
 const FEET=[['LeftFoot','LeftToeBase'],['RightFoot','RightToeBase']],inv=n=>node[n].matrixWorld.clone().invert();node.root.traverse(b=>{b.userData.p=b.position.clone();b.userData.q=b.quaternion.clone()});

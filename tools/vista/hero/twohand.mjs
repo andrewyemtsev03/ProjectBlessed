@@ -11,6 +11,16 @@ const q=(d,x,y,z,z0)=>{const c=Math.cos(d*Math.PI/180),s=Math.sin(d*Math.PI/180)
 const EL={Re:[-.6,-.5,-.1],Le:[.6,-.5,-.1]};
 // where he stands with it: wide, sunk between his feet, the back bent, the shoulders turned away from the enemy to the weight that hangs from them. Every strike begins and ends here
 const HOME={...EL,y:0.822,x:-.02,z:-.06,r:[11,-26,0],s:[18,-30,3],h:[-17,50,0],RH:g(-.35,.76,-.12),A:a(-156,-32,10),LF:f(.21,.30),RF:f(-.23,-.27),lp:0,rp:0,lw:4,rw:-38};
+const SHOVE={button:'r',step:0,len:1.42,low:-.10,hit:.27,cut:.34,flow:.54,again:.66,lunge:[.03,.44,1.2],surge:[.14,.285],hold:.07,power:.9,l:[[0,.15],[.26,.70],[1.10,1.42]],r:[[0,.33],[.57,.86],[1.18,1.42]]};
+const SHOVED=d=>[[.135,{y:.60,x:.0,z:-.20,r:[14,20,0],s:[20,20,-7],h:[-24,-36,0],RH:g(-.10,1.22,.16),A:a(4,-61,8),LF:f(.20,.36),lp:0,RF:f(-.25,-.48,.16),rp:28}],
+  [.20,{y:.60,x:.0,z:.02,r:[28,8,0],s:[26,10,-3],h:[-40,-18,0],RH:g(-.08,1.10,.50),A:a(2,-47,6),LF:f(.19,.66,.18),lp:-12}],
+  [.27,{y:.62,x:.02,z:.28,r:[40,-14,2],s:[30,-12,2],h:[-48,18,0],RH:g(-.02,1.08,.90),A:a(-2,-33,2),LF:f(.19,.84),lp:0,RF:f(-.22,-.50,.24),rp:58}],
+  [.335,{y:.63,x:.03,z:.31,r:[41,-18,2],s:[28,-16,3],h:[-46,24,0],RH:g(.0,1.12,.94),A:a(-2,-28,0),RF:f(-.22,-.46,.26),rp:60}],
+  [.45,{Re:[-.8,-.1,-.3],Le:[.8,-.2,-.3],y:.66,x:.03,z:.30,r:[31,-6,1],s:[30,-6,0],h:[-40,10,0],RH:g(.0,.88,.90),A:a(2,-20,3),RF:f(-.23,.18,.30),rp:26}],
+  [.57,{y:.66,x:.01,z:.27,r:[25,4,0],s:[33,4,0],h:[-38,-6,0],RH:g(.0,.65,.80),A:a(3,-21,5),RF:f(-.24,.34),rp:0,rw:-14}],
+  [.72,{y:.72,z:.23,r:[18,-6,0],s:[28,-8,0],h:[-30,10,0],RH:g(-.06,.68,.67),A:a(-14,-26,8)}],
+  [.96,{y:.75,x:-.02,z:.08,r:[18,-18,0],s:[34,-24,2],h:[-32,40,0],RH:g(-.34,.70,.22),A:a(-86,-30,10),LF:f(.21,.52,.18)}],
+  [1.16,{y:.77,z:-.05,r:[16,-25,0],s:[29,-29,3],h:[-28,48,0],RH:g(-.36,.74,-.06),A:a(-142,-31,10),LF:f(.21,.30),RF:f(-.23,-.10,.17),rw:-38}],[1.42,HOME]].map(([t,k])=>[+(t+d).toFixed(3),k]);
 const STAND={two_idle:{len:3.6,loop:1,fade:.2,events:[],keys:[[0,HOME],
   [.95,{y:0.805,r:[12,-26,0],s:[21,-31,3],h:[-19,51,0],RH:g(-.352,.735,-.125)}],
   [1.9,{y:0.824,z:-.055,r:[11,-25,0],s:[17,-30,3],h:[-16,49,0],RH:g(-.35,.762,-.12)}],
@@ -103,20 +113,63 @@ export const THORN={
   [1.07,{y:.77,x:-.05,z:-.12,r:[-8,-22,-3],s:[-14,-26,5],h:[4,38,0],RH:g(-.28,1.24,.06),A:a(-40,26,62),LF:f(.24,.42,.22),RF:f(-.26,-.44,.20)}],
   [1.185,{y:.78,x:-.07,z:-.14,r:[2,-36,-3],s:[2,-36,6],h:[-6,62,0],RH:g(-.42,1.10,-.08),A:a(-120,6,36),LF:f(.21,.30),RF:f(-.23,-.30),rw:-38}],
   [1.35,{y:.71,x:-.04,z:-.08,r:[18,-32,0],s:[35,-33,3],h:[-30,56,0],RH:g(-.36,.70,-.15),A:a(-158,-28,14)}],[1.735,HOME]]},
- // he heaves it up behind his shoulder until it stands over him, folds up under it, and then all of him is one line: heel, back, arms, iron. It carries him on until the point finds the ground
- thorn_lunge:{button:'r',step:3,len:1.55,hit:.505,cut:.575,flow:.77,again:.905,lunge:[0,.65,1.75],surge:[.385,.53],hold:.065,power:.9,l:[[0,.37],[.5,.99],[1.26,1.55]],r:[[0,.595],[.81,1.17],[1.315,1.55]],keys:[
+ // he heaves it up behind his shoulder until it stands over him and folds up under it; it falls level at his hip while he sinks back, and from there all of him is one line: heel, back, arms, iron. The point goes out flat, a knee off the ground, and he slides on after it
+ thorn_lunge:{button:'r',step:3,len:1.55,hit:.54,cut:.61,flow:.79,again:.925,lunge:[0,.72,1.75],surge:[.335,.565],hold:.065,power:.9,l:[[0,.37],[.53,.99],[1.26,1.55]],r:[[0,.625],[.84,1.17],[1.315,1.55]],keys:[
   [0,{...HOME,A:a(24,212,190)}],
-  [.13,{y:.74,x:-.04,z:-.14,r:[8,-44,0],s:[14,-32,3],h:[-14,66,0],RH:g(-.42,.98,-.20),A:a(14,172,140)}],
-  [.27,{y:.67,x:-.05,z:-.22,r:[6,-60,0],s:[8,-40,4],h:[-8,90,0],RH:g(-.38,1.24,-.30),A:a(-8,122,96)}],
-  [.385,{y:.61,x:-.05,z:-.25,r:[12,-64,0],s:[16,-42,4],h:[-14,96,0],RH:g(-.36,1.20,-.36),A:a(-10,116,90),LF:f(.17,.14),lp:0}],
-  [.45,{y:.66,x:-.02,z:.04,r:[24,-28,0],s:[30,-28,0],h:[-32,54,0],RH:g(-.26,1.24,.20),A:a(-6,62,45),LF:f(.17,.74,.24),lp:-14}],
-  [.505,{y:.57,x:0,z:.32,r:[40,4,0],s:[36,8,0],h:[-52,-8,0],RH:g(-.04,.94,.96),A:a(0,0,0),LF:f(.17,.88),lp:0,rp:58,RF:f(-.20,-.42,.20)}],
-  [.565,{y:.565,z:.34,r:[41,6,0],s:[37,10,0],h:[-53,-12,0],RH:g(-.03,.92,.97),A:a(0,-1,0),RF:f(-.20,-.42,.22)}],
-  [.7,{y:.62,x:.02,z:.34,r:[34,14,1],s:[40,10,-1],h:[-46,-18,0],RH:g(.04,.76,.88),A:a(6,-16,4),RF:f(-.24,.06,.30),rp:34}],
-  [.83,{y:.67,x:.0,z:.24,r:[24,4,0],s:[32,4,0],h:[-36,-6,0],RH:g(.0,.66,.76),A:a(4,-23,6),RF:f(-.24,.22),rp:0,rw:-14}],
-  [.97,{y:.72,z:.22,r:[18,-6,0],s:[28,-8,0],h:[-30,10,0],RH:g(-.06,.68,.66),A:a(-14,-26,8)}],
+  [.12,{y:.74,x:-.04,z:-.14,r:[8,-44,0],s:[14,-32,3],h:[-14,66,0],RH:g(-.42,.98,-.20),A:a(14,172,140)}],
+  [.245,{y:.67,x:-.05,z:-.22,r:[6,-60,0],s:[8,-40,4],h:[-8,90,0],RH:g(-.38,1.24,-.30),A:a(-8,122,96)}],
+  [.335,{y:.62,x:-.05,z:-.26,r:[10,-64,0],s:[14,-42,4],h:[-12,96,0],RH:g(-.36,1.20,-.36),A:a(-10,114,90)}],
+  [.40,{y:.575,x:-.05,z:-.22,r:[16,-60,0],s:[20,-38,4],h:[-20,90,0],RH:g(-.38,1.04,-.24),A:a(-8,58,80),LF:f(.17,.14),lp:0}],
+  [.455,{y:.55,x:-.04,z:-.12,r:[22,-46,0],s:[28,-30,2],h:[-32,68,0],RH:g(-.34,.80,-.06),A:a(-3,7,60),LF:f(.17,.52,.17),lp:-14}],
+  [.50,{y:.55,x:-.02,z:.12,r:[32,-18,0],s:[36,-10,0],h:[-46,24,0],RH:g(-.18,.74,.50),A:a(-1,-1,28),LF:f(.17,.80,.12),lp:-10}],
+  [.54,{y:.53,x:0,z:.30,r:[45,6,0],s:[36,10,0],h:[-58,-12,0],RH:g(-.03,.70,1.0),A:a(0,-5,4),LF:f(.17,.90),lp:0,rp:58,RF:f(-.20,-.44,.20)}],
+  [.605,{y:.525,z:.31,r:[46,9,0],s:[37,12,0],h:[-59,-16,0],RH:g(-.02,.67,1.0),A:a(0,-7,0),RF:f(-.20,-.44,.22),rp:60}],
+  [.73,{y:.56,x:.02,z:.31,r:[40,14,1],s:[40,11,-1],h:[-52,-18,0],RH:g(.02,.61,.95),A:a(3,-13,3),RF:f(-.24,.04,.28),rp:34}],
+  [.86,{y:.65,x:.0,z:.25,r:[25,4,0],s:[33,4,0],h:[-38,-6,0],RH:g(.0,.63,.78),A:a(4,-22,6),RF:f(-.24,.22),rp:0,rw:-14}],
+  [.98,{y:.72,z:.22,r:[18,-6,0],s:[28,-8,0],h:[-30,10,0],RH:g(-.06,.68,.66),A:a(-14,-26,8)}],
   [1.17,{y:.75,x:-.02,z:.06,r:[18,-18,0],s:[34,-24,2],h:[-32,40,0],RH:g(-.34,.70,.22),A:a(-86,-30,10),LF:f(.21,.56,.18)}],
   [1.33,{y:.77,z:-.05,r:[16,-25,0],s:[29,-29,3],h:[-28,48,0],RH:g(-.36,.74,-.06),A:a(-142,-31,10),LF:f(.21,.30),RF:f(-.23,-.10),rw:-38}],[1.55,{...HOME,RF:f(-.23,-.27)}]]},
+ // ================ both buttons. He heaves the hilt over his head, the iron hangs down beside him, and he drives the point into the stone before his feet; then his shoulder is behind the slab and all of him behind the shoulder. It is held for as long as he likes, and nothing in it stands still: he leans, it gives, he leans again
+ thorn_guard:{guard:1,button:'r',step:0,len:2.0,low:-.24,hit:.15,cut:.17,buries:.15,frees:9,flow:1.75,again:1.75,lunge:[0,.2,0],surge:[.06,.15],hold:.05,power:.7,ground:1,l:[[0,.05],[.15,2]],r:[[0,.06],[.17,.86],[.96,2]],keys:[
+  [0,{...HOME,y:.84,z:-.02}],
+  [.05,{y:.92,x:-.02,z:-.02,r:[4,-24,0],s:[0,-20,2],h:[-6,36,0],RH:g(-.34,1.42,.04),A:a(-140,-62,10)}],
+  [.10,{y:.99,x:.0,z:.02,r:[-2,-6,0],s:[-12,-4,0],h:[-4,8,0],RH:g(-.16,1.66,.30),A:a(-30,-84,6),LF:f(.20,.34,.27),lp:10,RF:f(-.24,-.34,.19),rp:24}],
+  [.15,{y:.70,x:.02,z:.02,r:[20,8,0],s:[28,10,-3],h:[-30,-16,0],RH:g(-.06,1.38,.26),A:a(0,-67,4),LF:f(.20,.36),lp:0,RF:f(-.25,-.44,.16),rp:22,lw:10,rw:-30}],
+  [.21,{y:.665,x:.02,z:-.03,r:[18,12,0],s:[23,16,-5],h:[-26,-26,0],RH:g(-.06,1.33,.20),A:a(2,-65,5)}],
+  [.34,{y:.70,x:.02,z:-.02,r:[16,10,0],s:[20,14,-4],h:[-24,-22,0],RH:g(-.06,1.36,.22),A:a(2,-66,4),LF:f(.20,.36),RF:f(-.25,-.44,.16),lp:0,rp:22,lw:10,rw:-30}],
+  [.52,{y:.675,x:.03,z:.02,r:[19,13,1],s:[24,17,-6],h:[-26,-28,2],RH:g(-.05,1.345,.24),A:a(3,-67,2)}],
+  [.70,{y:.705,x:.015,z:-.03,r:[15,8,-1],s:[19,12,-3],h:[-24,-18,-1],RH:g(-.065,1.365,.205),A:a(1,-65,6)}],
+  [.90,{y:.67,x:.03,z:.025,r:[20,13,1],s:[25,17,-6],h:[-28,-28,2],RH:g(-.05,1.34,.245),A:a(3,-67.5,2),RF:f(-.26,-.42,.24),rp:26}],
+  [1.02,{y:.70,x:.02,z:-.01,r:[16,10,0],s:[21,14,-4],RH:g(-.06,1.36,.22),A:a(1.5,-66,4),RF:f(-.26,-.47,.16),rp:24}],
+  [1.22,{y:.67,x:.03,z:.02,r:[20,14,1],s:[25,18,-6],h:[-27,-30,2],RH:g(-.05,1.34,.24),A:a(3,-67.5,2)}],
+  [1.44,{y:.70,x:.015,z:-.03,r:[16,8,-1],s:[20,12,-3],h:[-24,-18,-1],RH:g(-.065,1.365,.205),A:a(1,-65,6)}],
+  [1.66,{y:.67,x:.03,z:.02,r:[20,13,1],s:[25,17,-6],h:[-27,-28,2],RH:g(-.05,1.34,.24),A:a(3,-67,2)}],
+  [1.80,{y:.70,x:.02,z:-.02,r:[16,10,0],s:[20,14,-4],h:[-24,-22,0],RH:g(-.06,1.36,.22),A:a(2,-66,4),LF:f(.20,.36),RF:f(-.25,-.44,.16),lp:0,rp:22,lw:10,rw:-30}],[2.0,HOME]]},
+ // out of the guard. He sinks under it once more, and then legs, back, shoulder and slab go forward as one: the iron ploughs through the snow and through whoever leans on it, and he runs after it until it lets him
+ thorn_shove:{...SHOVE,keys:[[0,{...EL,y:.70,x:.02,z:-.02,r:[16,10,0],s:[20,14,-4],h:[-24,-22,0],RH:g(-.06,1.36,.22),A:a(2,-66,4),LF:f(.20,.36),RF:f(-.25,-.44,.16),lp:0,rp:22,lw:10,rw:-30}],...SHOVED(0)]},
+ // the same after a blow that it has caught: that goes through iron, shoulder and back down to his heel, once, twice, and the third time he throws it all back
+ thorn_answer:{...SHOVE,len:SHOVE.len+.10,hit:SHOVE.hit+.10,cut:SHOVE.cut+.10,flow:SHOVE.flow+.10,again:SHOVE.again+.10,surge:SHOVE.surge.map(t=>t+.10),lunge:[.12,.54,1.2],l:SHOVE.l.map((q,i)=>[i?q[0]+.10:0,q[1]+.10]),r:SHOVE.r.map((q,i)=>[i?q[0]+.10:0,q[1]+.10]),keys:[[0,{...EL,y:.70,x:.02,z:-.02,r:[16,10,0],s:[20,14,-4],h:[-24,-22,0],RH:g(-.06,1.36,.22),A:a(2,-66,4),LF:f(.20,.36),RF:f(-.25,-.44,.16),lp:0,rp:22,lw:10,rw:-30}],
+  [.03,{y:.655,x:-.03,z:-.22,r:[-2,16,5],s:[-2,18,-10],h:[8,-30,-6],RH:g(-.12,1.33,.0),A:a(-3,-59,16),RF:f(-.26,-.56,.16)}],
+  [.065,{y:.70,x:.04,z:-.12,r:[16,6,-4],s:[20,8,3],h:[-22,-10,6],RH:g(-.02,1.37,.12),A:a(5,-65,-6)}],
+  [.10,{y:.655,x:-.01,z:-.19,r:[6,14,3],s:[10,17,-8],h:[-6,-28,-4],RH:g(-.10,1.32,.05),A:a(-1,-61,11)}],...SHOVED(.10)]},
+ // ================ relics. The ember step: down along the iron, which trails behind him, and gone
+ thorn_step:{relic:1,button:'r',step:0,len:.80,gone:[.075,.165],hit:.19,cut:.22,flow:.30,again:.30,hold:.04,power:.6,air:1,l:[[.17,.8]],r:[[.17,.8]],keys:[[0,{...HOME,y:.74,z:.04,r:[24,-16,0],s:[28,-18,2],h:[-40,34,0]}],
+  [.045,{y:.60,z:.12,r:[42,-10,0],s:[32,-14,0],h:[-56,24,0],RH:g(-.35,.64,.02),A:a(-172,-22,8),LF:f(.20,.60,.17),RF:f(-.22,-.50,.23),rp:52}],
+  [.08,{y:.56,z:.24,r:[54,-8,0],s:[28,-12,0],h:[-60,20,0],RH:g(-.33,.60,.18),A:a(-176,-18,6),LF:f(.20,.78,.16),RF:f(-.22,-.58,.27),rp:62}],
+  [.17,{y:.57,z:.08,r:[34,-20,0],s:[36,-22,2],h:[-48,42,0],RH:g(-.38,.68,-.06),A:a(-164,-24,10),LF:f(.21,.58),RF:f(-.24,-.44,.19),rp:46}],
+  [.22,{y:.54,z:.02,r:[27,-26,0],s:[30,-28,3],h:[-38,52,0],RH:g(-.38,.70,-.16),A:a(-156,-26,10),LF:f(.21,.50)}],
+  [.32,{y:.60,z:-.01,r:[24,-26,0],s:[28,-30,3],h:[-32,52,0]}],[.80,HOME]]},
+ // the stagger ring: the hilt over his head, up on his toes, and the point goes into the ground between his feet with all his weight hanging on it
+ thorn_ring:{relic:1,button:'r',step:0,len:1.36,low:-.24,hit:.27,cut:.28,buries:.27,frees:.72,flow:.80,again:.80,surge:[.10,.27],hold:.09,power:1,ground:1,l:[[0,.12],[.27,.76],[.98,1.36]],r:[[0,.12],[.27,.84],[1.10,1.36]],keys:[[0,{...HOME,y:.84}],
+  [.08,{y:.92,x:-.02,z:-.04,r:[6,-24,0],s:[6,-20,2],h:[-10,36,0],RH:g(-.34,1.36,.02),A:a(-140,-56,10)}],
+  [.17,{y:1.05,x:.0,z:.0,r:[-6,-4,0],s:[-18,-4,0],h:[8,6,0],RH:g(-.12,1.72,.24),A:a(-30,-85,6),LF:f(.22,.16,.30),lp:24,RF:f(-.24,-.12,.34),rp:36,rw:-20}],
+  [.225,{y:1.02,x:.0,z:.02,r:[2,0,0],s:[-4,0,0],h:[-6,0,0],RH:g(-.08,1.68,.30),A:a(0,-84,2),LF:f(.24,.18,.26),RF:f(-.26,-.12,.28)}],
+  [.27,{y:.60,x:.0,z:.02,r:[16,0,0],s:[14,0,0],h:[-14,0,0],RH:g(-.03,1.32,.34),A:a(0,-76,0),LF:f(.30,.20),RF:f(-.32,-.20),lp:0,rp:0,lw:22,rw:-30}],
+  [.32,{y:.555,x:.0,z:.0,r:[19,0,0],s:[20,0,0],h:[4,0,0],RH:g(-.03,1.26,.34),A:a(0,-74,0)}],
+  [.46,{y:.58,x:.0,z:.0,r:[17,0,0],s:[17,0,0],h:[-4,0,0],RH:g(-.03,1.28,.33),A:a(0,-75,0)}],
+  [.62,{y:.64,x:-.01,z:-.02,r:[14,-4,0],s:[14,-6,0],h:[-18,8,0],RH:g(-.05,1.32,.30),A:a(-4,-75,4)}],
+  [.78,{y:.80,x:-.03,z:-.04,r:[8,-18,0],s:[10,-18,2],h:[-14,30,0],RH:g(-.30,1.36,.12),A:a(-90,-70,10),LF:f(.24,.26),lw:8,rw:-34}],
+  [.98,{y:.79,x:-.03,z:-.06,r:[13,-26,0],s:[24,-30,3],h:[-24,50,0],RH:g(-.36,.96,-.08),A:a(-150,-42,10),LF:f(.21,.30),RF:f(-.24,-.25,.17)}],[1.36,{...HOME}]]},
  // ================ both hands under it, and a heave: the hilt comes up first, the point stays in the snow as long as it can
  pickup_two:{len:1.30,pick:.34,flow:.98,again:.98,at:[-.10,.42],keys:[
   [0,{...EL,y:.92,x:0,z:0,r:[6,0,0],s:[20,0,0],h:[-10,0,0],RH:g(-.16,.80,.26),A:a(-60,-30,10),LF:f(.17,.08),RF:f(-.18,-.02)}],
@@ -159,6 +212,6 @@ export const twohand=(THREE,node,names,S,arm,idle,put,CLIPS)=>{
  const M=Object.fromEntries(Object.entries(THORN).map(([n,m])=>[n,{...m,two:LEFT,long:TIP,fps:120,events:[]}])),made=grabbed(THREE,node,names,S,arm,idle,M);
  for(const [n,m] of Object.entries(THORN)){const N=Math.round(m.len*120),d=.16,l=made[n].frames.map((p,i)=>{const w=ss(m.len-d,m.len-1/120,i/120);return{q:p.q.map((q,k)=>q.clone().slerp(home.q[k],w)),h:p.h.clone().lerp(home.h,w),sq:p.sq.clone().slerp(home.sq,w)}});
   const az=t=>{const k=m.keys,i=Math.max(0,k.findIndex(x=>x[0]>=t)-1),a=k.slice(0,i+1).findLast(x=>x[1].A)[1].A,n=k.slice(i+1).find(x=>x[1].A),h=([z,e])=>Math.cos(e*D)<0?z+180:z;return Math.round(h(a)+(h(n[1].A)-h(a))*cl((t-k[i][0])/(n[0]-k[i][0])))},chest=t=>{const k=m.keys,v=k.map(x=>x[1]),y=(j,q)=>{for(;j>=0;j--)if(v[j][q])return v[j][q][1];return 0},i=Math.max(1,k.findIndex(x=>x[0]>=t)),u=cl((t-k[i-1][0])/(k[i][0]-k[i-1][0])),w=j=>y(j,'r')+y(j,'s');return Math.round(w(i-1)+(w(i)-w(i-1))*u)},hitat=m.ground?m.buries:m.hit;
-  out[n]={at:t=>l[Math.round(t/m.len*N)],len:m.len,fps:120,torch:0,fade:m.pick?.10:.13,raise:[m.len-.10,m.len-.02],own:m.pick?[{t:m.pick,name:'takes',side:'right'}]:[{t:m.hit,name:'strike_hits',side:'right'},...[['left',m.l],['right',m.r]].flatMap(([side,q])=>q.filter(([t])=>t>0).map(([t])=>({t,name:'foot_down',side}))),{t:hitat,name:'impact',side:'right',strength:m.power,hold:m.hold,on:m.ground?'ground':'body'},...(m.buries?[{t:m.buries,name:'buries',side:'right'},{t:m.frees,name:'frees',side:'right'}]:[])].sort((a,b)=>a.t-b.t),timing:m.pick?{takes:m.pick,free:m.flow,end:m.len}:{wind:m.surge[0],hit:m.hit,cut:m.cut,...(m.buries?{buries:m.buries,frees:m.frees}:{}),dodge:+((m.frees??m.cut)+.05).toFixed(3),move:+(m.again+.10).toFixed(3),chain:m.again,end:m.len},lunge:m.lunge&&{from:m.lunge[0],to:m.lunge[1],metres:m.lunge[2]},
-   extra:{hand:'both',...(m.pick?{}:{flare:m.button==='r'?2.6:1.9,side:[az(.12),az(m.flow)],turned:[chest(.12),chest(m.flow)],surge:m.surge,plant:{l:m.l,r:m.r},impact:{t:hitat,hold:m.hold,strength:m.power,on:m.ground?'ground':'body'}}),weapon:m.pick?null:'thornblade',...(m.pick?{at:m.at}:{button:m.button,step:m.step}),flow_from:m.flow,again_from:m.again}};}
+  out[n]={at:t=>l[Math.round(t/m.len*N)],len:m.len,fps:120,torch:0,fade:m.pick?.10:m.guard?.05:.13,raise:[m.len-.10,m.len-.02],own:m.pick?[{t:m.pick,name:'takes',side:'right'}]:[...(m.guard||m.relic?[]:[{t:m.hit,name:'strike_hits',side:'right'}]),...[['left',m.l],['right',m.r]].flatMap(([side,q])=>q.filter(([t])=>t>0).map(([t])=>({t,name:'foot_down',side}))),{t:hitat,name:'impact',side:'right',strength:m.power,hold:m.hold,on:m.air?'air':m.ground?'ground':'body'},...(m.buries?[{t:m.buries,name:'buries',side:'right'},...(m.frees<m.len?[{t:m.frees,name:'frees',side:'right'}]:[])]:[])].sort((a,b)=>a.t-b.t),timing:m.pick?{takes:m.pick,free:m.flow,end:m.len}:{wind:m.surge?.[0]??.03,hit:m.hit,cut:m.cut,...(m.buries?{buries:m.buries,frees:m.frees}:{}),dodge:+((m.frees??m.cut)+.05).toFixed(3),move:+(m.again+.10).toFixed(3),chain:m.again,end:m.len},lunge:m.lunge&&{from:m.lunge[0],to:m.lunge[1],metres:m.lunge[2]},
+   extra:{hand:'both',...(m.pick?{}:{flare:m.button==='r'?2.6:1.9,side:[az(.12),az(m.flow)],turned:[chest(.12),chest(m.flow)],...(m.gone?{gone:m.gone}:{}),surge:m.surge,plant:{l:m.l,r:m.r},impact:{t:hitat,hold:m.hold,strength:m.power,on:m.air?'air':m.ground?'ground':'body'}}),weapon:m.pick?null:'thornblade',...(m.pick?{at:m.at}:{button:m.button,step:m.step}),flow_from:m.flow,again_from:m.again}};}
  back();return out};

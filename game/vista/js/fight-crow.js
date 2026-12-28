@@ -20,10 +20,12 @@ export class Mind extends Foe{
  constructor(F){super(F);this.max=W.hp;this.words.over=['Only straw','Press R to fight him again'];this.first=false;const b=this.body;for(const k of b.clips)this.E[k]=k;b.ground=(x,z)=>this.floor(x,z);b.push=(p,r)=>this.off(p,r);b.onEvent(e=>this.heard(e));
   // thrown, he flies as his own code has it. Out over the crevasse he falls as things fall here, so that the eye can follow him down
   const fall=b.fall.bind(b);b.fall=(T,h)=>{this.high=T.p.y;fall(T,h);if(!T.deep&&T.v.y<2&&this.arena.air(T.p.x,T.p.z,this.f.y))T.deep=true;if(T.deep){T.v.y=Math.max(T.v.y+(34-DEEP)*h,-9.5);T.v.x*=1-2.4*h;T.v.z*=1-2.4*h}}}
- reset(){const [x,z,face]=HOME,b=this.body;this.F.f={x,z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,len:9,dead:false,r:.42,air:0,cool:0,hug:0,turns:0,lie:false,from:null,goal:null,cutYou:false,touched:false,gone:0};b.ring=null;b.reset();b.setGlow(0);b.root.position.set(x,this.f.y,z);b.root.rotation.set(0,face,0);this.act('sleep',{fade:0})}
+ reset(){const [x,z,face]=HOME,b=this.body;this.F.f={x,z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,len:9,dead:false,r:.42,air:0,cool:0,hug:0,turns:0,lie:false,from:null,goal:null,cutYou:false,touched:false,gone:0};this.off_=false;b.ring=null;b.reset();b.setGlow(0);b.root.position.set(x,this.f.y,z);b.root.rotation.set(0,face,0);this.act('sleep',{fade:0})}
  get fury(){return this.f.hp<W.hp*W.fury}
  // on another height than he, or fallen: his steel does not reach there
  low(){return Math.abs(this.pos.y-this.f.y)>=1.3||!!this.F.fallen}
+ // in a place without a fence the hero may run away from him: too far from his post, or the hero out of his sight, he gives up, hops home and sleeps. And there he is whole again: a fight one stays in never heals him, one that is left starts over (fight-foe.js)
+ lost(d,far){return this.off_=!!this.world.place.verge&&(this.off_?d>W.see||far>W.leash:d>W.lose||far>W.leash*1.6)}
  near(){const f=this.f,p=this.pos;return cl(1-Math.hypot(p.x-f.x,p.z-f.z)/18)**1.4}
  jolt(x,z,px){const l=Math.hypot(x,z)||1;this.fx.jolt(x/l,z/l,px*this.near())}
  mid(){const b=this.body;return cl(1.45-.5*b.sink+b.air,.7,2.4)}open(){return false/* the painted dice know no weak moment of his. Stuck, he takes half as much again */}
@@ -43,7 +45,8 @@ export class Mind extends Foe{
  slip(p){const A=this.arena,y=this.f.y-1.6,low=(x,z)=>A.top(x,z)<y,out=low(p.x,p.z),q=out?.9:.5;let a=0,b=0;for(let i=0;i<12;i++){const c=Math.cos(i/12*TAU),s=Math.sin(i/12*TAU);if(low(p.x+c*q,p.z+s*q)!==out){a+=out?-c:c;b+=out?-s:s}}const l=Math.hypot(a,b);if(l<.01)return false;p.x+=a/l*.022;p.z+=b/l*.022;return true}
 
  /* ---- being hit ---- */
- hurt(dmg,x,z){const f=this.f;if(f.dead)return;const was=this.fury,soft=f.state==='stuck';if(soft)dmg*=W.soft;f.hp-=dmg;this.note('bite',{dmg,soft});this.body.flinch(x,z,1);this.snd.cue('crowhit');if(f.hp<=0)return this.kill();if(f.state==='sleep')this.wake();if(!was&&this.fury){this.note('fury');this.body.setGlow(.55);this.showFury()}}
+ hurt(dmg,x,z){const f=this.f;if(f.dead)return;const was=this.fury,soft=f.state==='stuck';if(soft)dmg*=W.soft;f.hp-=dmg;this.note('bite',{dmg,soft});this.body.flinch(x,z,1);this.snd.cue('crowhit');if(f.hp<=0)return this.kill();if(f.state==='sleep')this.wake();if(!was&&this.fury)this.enrage()}
+ enrage(){this.note('fury');this.body.setGlow(.55);this.showFury()}
  wake(){const b=this.body;b.ring={x:this.f.x,y:this.f.y,z:this.f.z};this.to('wake');this.wind(.5,14);this.caw(.35);if(!this.told.met){this.told.met=1;this.hud.caption('Scythecrow','Only the ends of his arms cut. Step in under his hat before he turns, or stay well outside. If the hat drops, watch where the straw falls.',6.5)}}
  // the killing stroke throws him the way it was going, as it does every body in the painted game (items/impact.js, slash). The rest is his own: end over end, lying still, and the straw burns away. Half as far as in the painted field: on a road there he had room to land; here a throw of twelve metres would always end in the crevasse
  kill(){const f=this.f,F=this.F,b=this.body,a=Math.atan2(f.x-this.pos.x,f.z-this.pos.z),D=F.sw.dir;let x=Math.sin(a)*.22+Math.cos(a)*D,z=Math.cos(a)*.22-Math.sin(a)*D;const l=Math.hypot(x,z);x/=l;z/=l;f.dead=true;f.hp=0;F.stop=.16;F.over=1e-3;this.jolt(Math.sin(f.face),Math.cos(f.face),14);this.note('kill',{x,z});b.ring=null;this.high=f.y+1.45;this.go('die');f.len=this.act('die',{x,z,away:9,lift:9});this.showKill(x,z);if(this.hud.left<9)this.hud.left=.01}
@@ -52,7 +55,7 @@ export class Mind extends Foe{
  // the next state, begun as far in as the last frame ran over
  to(s,clip=s,{speed=1,rest=0}={}){const f=this.f;this.go(s);f.st=rest;f.len=this.act(clip,{speed,at:rest*speed})}
  step(dt,raw){void raw;const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;if(f.dead)return this.drift(dt);
-  const S=f.state,dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz),far=Math.hypot(HOME[0]-f.x,HOME[1]-f.z),to=Math.atan2(dx,dz),gone=!!F.fallen,low=this.low();f.cool=Math.max(0,f.cool-dt);f.hug=!low&&d<W.safe+.1?f.hug+dt:Math.max(0,f.hug-dt*2);
+  const S=f.state,dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz),far=Math.hypot(HOME[0]-f.x,HOME[1]-f.z),to=Math.atan2(dx,dz),gone=!!F.fallen||this.lost(d,far),low=this.low();f.cool=Math.max(0,f.cool-dt);f.hug=!low&&d<W.safe+.1?f.hug+dt:Math.max(0,f.hug-dt*2);
   if(S==='sleep'){if(!low&&d<W.see)this.wake()}
   // the head comes round first, then he pulls himself out of the ground
   else if(S==='wake')f.face+=turn(to,f.face)*Math.min(1,dt*3);
@@ -81,10 +84,12 @@ export class Mind extends Foe{
  leapTo(d,low,rest){// he comes down beside you, so that where you stand is where the steel will pass
   void d;const f=this.f,p=this.pos,v=this.F.vel,px=p.x+v[0]*.3,pz=p.z+v[1]*.3;let best=null;for(let i=0;i<14||!best&&i<60/* painted: 14 tries, in the open. On the bridge most directions end in the air, so he looks longer */;i++){const a=R()*TAU,l=1.9+R()*.5,x=px+Math.sin(a)*l,z=pz+Math.cos(a)*l,m=Math.hypot(x-f.x,z-f.z);if(m>6||m<1.4||!this.firm(x,z)||!this.sees(px,pz,x,z))continue;const s=Math.abs(m-3.2);if(!best||s<best[2])best=[x,z,s]}
   f.from=[f.x,f.z];f.goal=low||!best?[f.x,f.z]:[best[0],best[1]];this.to('leap','leap',{rest});this.note('leap',{x:+f.goal[0].toFixed(2),z:+f.goal[1].toFixed(2),d:+Math.hypot(f.goal[0]-p.x,f.goal[1]-p.z).toFixed(2),place:!best});this.showLeap()}
- land(rest){const f=this.f,F=this.F,p=this.pos,d=Math.hypot(p.x-f.x,p.z-f.z);this.fx.tell(null);this.jolt(0,1,9);this.showLand();if(d<W.landRadius&&Math.abs(p.y-f.y)<1.3&&!(F.state==='dodge'&&F.st<F.rule.ROLL.safe)){const a=d>.05?Math.atan2(p.x-f.x,p.z-f.z):f.face;if(F.wound(Math.sin(a),Math.cos(a),{big:.8,dmg:W.land,again:f.touched})){f.touched=true;this.note('hit',{by:'land',hp:F.hp})}}this.plant(true,rest)}
+ land(rest){const f=this.f,F=this.F,p=this.pos,d=Math.hypot(p.x-f.x,p.z-f.z);this.fx.tell(null);this.jolt(0,1,9);this.showLand();if(d<W.landRadius&&Math.abs(p.y-f.y)<1.3&&!(F.state==='dodge'&&F.st<F.rule.ROLL.safe)){const a=d>.05?Math.atan2(p.x-f.x,p.z-f.z):f.face;if(F.wound(Math.sin(a),Math.cos(a),{big:.8,dmg:W.land,again:f.touched})){f.touched=true;this.note('hit',{by:'land',hp:F.hp})}}if(f.state!=='stuck')this.plant(true,rest)}
  // whoever a blade went over in this moment. Only the steel cuts, and once in a turn
  blades(low){const f=this.f,F=this.F,p=this.pos,b=this.body;if(!b.sweep)return;this.mow(b.sweep);if(f.cutYou||low||!b.over(p.x,p.z,.3))return;if(F.state==='dodge'&&F.st<F.rule.ROLL.safe){if(!f.through){f.through=true;this.note('through')}return}
   f.cutYou=true;const X=p.x-f.x,Z=p.z-f.z,l=Math.hypot(X,Z)||1;if(!F.wound(X/l*.6+Z/l*.8,Z/l*.6-X/l*.8,{big:1.25,dmg:W.dmg,again:f.touched}))return;f.touched=true;this.note('hit',{by:'blade',l:+l.toFixed(3),hp:F.hp})}
+ // the hero turned his steel aside: it throws him back on his pole, and that is stuck
+ parried(sec){void sec;const f=this.f,b=this.body;f.quick=f.lie=false;f.turns=0;this.fx.tell(null);this.to('stuck');b.leanV-=6.5;b.bendV+=3;b.hatV+=9;b.jar=1.4;this.snd.cue('crowhit');this.showStuck()}
 
  /* ---- thrown ---- */
  drift(dt){const f=this.f,b=this.body,T=b.fly;if(f.gone>=1&&f.under)return;if(T?.rest&&!f.under&&this.slip({x:T.p.x,z:T.p.z}))T.rest=false;b.update(dt,{wind:this.world.wind,seen:f.gone<1});if(!T)return;f.x=T.p.x;f.z=T.p.z;

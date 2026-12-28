@@ -269,7 +269,7 @@ const SINK = { ...SPRAWL, roll: 'roll_drift', slide: 'slide_drift', fall: 'fall_
 const HEAT = { snap: 'cloth_snap', flap: 'cloth_flap', creak: 'pole_creak', tick: 'wood_tick', pebble: 'pebble_fall', rock: 'rock_far', grunt: 'vulture_grunt', hiss: 'vulture_hiss', shake: 'vulture_shake' };
 const WARES = { jar: 'jar_small', bigjar: 'jar_big', sherds: 'clay_scatter', splinter: 'wood_splinter', wagon: 'wagon_break', awning: 'awning_fall', stall: 'stall_break' };
 // The floor of the court from above, one letter a square metre, the first at x -15, z -15: s sand, p sandy paving, . slab. Read from the sand the court was built with.
-const COURT = 'spsssssssp.p.ppppppppppp.p..... ssssssssss.....pp.ppsss........ sssssssssppsssssssssssssssssp.. sssssppp....ppppsssp..pssssssss sss.p..ppss.....ppp..........ss sssppssssss..pppspp..........ss ssssssssssp...pppspp........pss sssssssssss..........ppppp..sss ssssssssssp..........pppppp.sss sssssssssp..pp.........ppppp.ss sssspppp..ppppppppp.........pss sp....p...ppppppppp........psss sp............pppp.........psss sp.........................psss ss.........................psss sssssp..............pppp...psss sssssssp............ppppp..psss sssssssspp......pp....pppp..sss ssssssssssp....pppppp........ss ssssssssssssp....pppp......ppss ssssspsssssssp.............ppss sssssp.psssssssp..........pppss sssssp..ssssssss..........pppsp sssssp....ppssssss.......pppppp pssssp........pppss......pppppp ppp...ppp...............ppppsss ssssspppsppppp......psppppsssss sssssspsssssssppsssssssspssssss ssssssssssspp..psssssssssssssss pppssssssssp...psssssssssssssss p.psssssssppp..psssssssssssssss'.split(' ');
+const COURT = 'ssssssssssp.pp.ssspssssssssppss ssssssssss.pssspsspssssspssppp. sssssssssssssssssssssssssssss.p sssssspsppspppsssssss.sssssssss sssssssspsp...pssspps.pp.pppsss sssssssssp.....ppsss........pss ssssssssp.p.p....pp.........pss ssssssssss...p....pp...pssp.sss sssssssssp..........p...psspsss ssssssssppssssp....ps...ppp.pss sssssssp..sspssp............pss sssspps..................pppsss sppp..p....................psss ss.........................psss ssp........................psss sssssp.....................ssss sssssss..........p........p.sss ssssssss.........p........sppss ssssssssspp...............p.pss sssssssssp...............psppss sssssssssssp.p.p.........pp.sss ssssspssssssp..psp.......pspsss ssssspsssssssssssp......ppsssss sssssp.sssssssp..p...pspsssssss sssssp.....pppp.pp...psssssssss ssppp..p.......psp......pssssss ssssssssssssss.pspppssspsssssss sssssssssssssssssssssssssssssss sssssssssssspppssssssssssssssss sssssssssssssssssssssssssssssss sssssssssssssssssssssssssssssss'.split(' ');
 // What the hours do there. h: hour; wind: dB on the wind; tick: how busily wood ticks; night: 0 day, 1 night
 const HOURS = [[0, -5, .1, 1], [4.6, -7, .05, 1], [6.5, -5, .1, .6], [8, -3, .5, 0], [10.5, -4, 1, 0], [12.2, -9, 1.5, 0], [13.6, -9, 1.6, 0], [15.5, -2, 1.2, 0], [17.5, 2, .9, 0], [19, 2.5, 1.3, .25], [20.6, 0, 1.1, .8], [22.5, -4, .3, 1], [24, -5, .1, 1]];
 // Places that are not the shrine: which folder, which of the shrine's sounds they also use, and how much of those goes into their reverb.
@@ -298,7 +298,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   const pit = inside && (field ? ground : works ? hall : tomb ? vault : court ? yard : chamber)(room || {});
 
   let ctx = null, starting = null, ready = false, dead = false, muted = false;
-  let master, limiter, busses, echo, taps;
+  let master, limiter, busses, echo, taps, door;
   const groups = {};             // name -> [{buffer, name}]
   const loops = {};              // name -> {buffer, start, end}
   const bags = {}, last = {}, played = {}, voices = new Set();
@@ -334,7 +334,11 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     limiter.threshold.value = -9; limiter.knee.value = 6; limiter.ratio.value = 20; limiter.attack.value = .004; limiter.release.value = .28;
     const trim = gainNode(dB(-5.2), null);
     master = gainNode(0, limiter);
-    limiter.connect(trim).connect(ctx.destination);
+    // The way out of the page, for the storm and for a fight's own player (fight-snd.js) alike: each has a limiter, but the two together can pass 1. Up to .8 nothing is changed, above it bends softly and never passes .98.
+    door = ctx.createWaveShaper(); const half = gainNode(.5, door), C = new Float32Array(8193);
+    for (let i = 0; i < C.length; i++) { const x = (i / 4096 - 1) * 2, a = Math.abs(x); C[i] = a < .8 ? x : Math.sign(x) * (.8 + .18 * Math.tanh((a - .8) / .18)); }
+    door.curve = C; door.connect(ctx.destination); door.into = half;
+    limiter.connect(trim).connect(half);
     busses = {}; taps = {};
     for (const [b, v] of Object.entries({ wind: 1, fire: 1, detail: 1, feet: 1, echo: .8 })) {
       busses[b] = gainNode(v, master);
@@ -1088,6 +1092,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     },
     get ready() { return ready; },
     get context() { return ctx; },
+    get out() { return door?.into || null; },
     get echo() { return echo || null; },
   };
 }

@@ -5,10 +5,16 @@
 export const FOES={
  bellwraith:{name:'Bellwraith',title:'The Bellwraith',file:'./fight-bellwraith.js'},
  wheel:{name:'The Broken Wheel',title:'The Broken Wheel',file:'./fight-wheel.js'},
+ // a pack of small ones, each struck and killed by himself (fight-pack.js: targets). Only the WebGPU page has their court
+ pack:{name:'The Broken Wheels',title:'The Broken Wheels',file:'./fight-pack.js',gpu:'./place-court.js'},
  crow:{name:'The Scythecrow',title:'The Scythecrow',file:'./fight-crow.js',gpu:'./place-field.js'},
- door:{name:'The Last Door',title:'The Last Door',file:'./fight-door.js'},
+ serpent:{name:'The Two-Headed Serpent',title:'The Two-Headed Serpent',file:'./fight-serpent.js',gpu:'./place-field.js'},
+ door:{name:'The Last Door',title:'The Last Door',file:'./fight-door.js',gpu:'./place-glassworks.js'},
  hand:{name:'The Bottled Hand',title:'The Bottled Hand',file:'./fight-hand.js',gpu:'./place-ossuary.js'},
- // she is fought in the Sunken Crypt Choir. gpu-fight.html puts place-choir.js in the place of fight-choir.js (its import map); the old renderer cannot draw the crypt and keeps the bare floor
+ // she is fought in the Sunken Crypt Choir. gpu-fight.html puts place-choir.js in the place of fight-choir.js (its import map); the old renderer cannot draw the crypt, so she is not offered there (below)
  lady:{name:'Our Lady of the Fallen Window',title:'Our Lady of the Fallen Window',file:'./fight-lady.js',place:'./fight-choir.js',marks:[1/3,2/3]}};
+/* only the WebGPU page can draw her */if(typeof location!=='undefined'&&!/gpu/.test(location.pathname))delete FOES.serpent;
+// a page without her crypt has only a bare floor to practise on: no link and no address leads to her there. The test tools ask for it by name (tools/vista/fight/lib.mjs)
+if(!import.meta.resolve('./fight-choir.js').endsWith('/place-choir.js')&&window.__fight!=='lady')delete FOES.lady;
 const q=new URLSearchParams(location.search).get('enemy');
 export const chosen=q&&Object.hasOwn(FOES,q)?q:'bellwraith';

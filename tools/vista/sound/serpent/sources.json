@@ -1,0 +1,246 @@
+{
+ "a_body": {
+  "item": "SSE_Library_SNOW",
+  "file": "IMPACT/SNOWImpt_Body falls in hard snow_CS_USC.wav"
+ },
+ "a_brk": {
+  "item": "Designers-Choice-Collection-Ice",
+  "file": "ICE/BREAK/ICEBrk-Samsung Galaxy Smartphone, CU_Breaking, X2_Nicholas Judy_TDC.wav"
+ },
+ "a_crackle": {
+  "item": "Designers-Choice-Collection-Ice",
+  "file": "ICE/FRICTION/ICEFric-Samsung Galaxy Smartphone, CU_Crackle, Creak_Nicholas Judy_TDC.wav"
+ },
+ "a_debris": {
+  "item": "SSE_Library_DIRT_SAND",
+  "file": "MOVEMENT/DIRTMvmt_Falling rock & dirt debris_CS_USC.wav"
+ },
+ "a_ice": {
+  "item": "SSE_Library_NATURAL_DISASTER",
+  "file": "AVALANCHE/NATDAval_Ice avalanche sliding & breaking up; weird_CS_USC.wav"
+ },
+ "a_stone": {
+  "item": "SSE_Library_ROCKS",
+  "file": "CRASH & DEBRIS/ROCKCrsh_Heavy stone falling onto stone_CS_USC.wav"
+ },
+ "c_brick": {
+  "item": "Designers-Choice-Collection-Ceramics",
+  "file": "CERAMICS/IMPACT/CERMImpt-Samsung Galaxy Smartphone, CU_Brick, Drop_Nicholas Judy_TDC.wav"
+ },
+ "c_pot": {
+  "item": "SSE_Library_CERAMICS",
+  "file": "CRASH & DEBRIS/CERMCrsh_Pottery fall and breaks; several takes_CS_USC.wav"
+ },
+ "f_flare": {
+  "item": "SSE_Library_FIRE",
+  "file": "WHOOSH/FIREWhsh_Flare whoosh_CS_USC.wav"
+ },
+ "f_torch": {
+  "item": "Red_Library_Fire",
+  "file": "R27-33-Torch Pulled Back and Forth.wav"
+ },
+ "fi_wood": {
+  "item": "Red_Library_Fire",
+  "file": "R30-09-Fires Burns Wood and Metal Crackling.wav"
+ },
+ "h_furn": {
+  "item": "Red_Library_Fire",
+  "file": "R09-60-Furnace Flame.wav"
+ },
+ "li_mud": {
+  "item": "Red_Library_Footsteps_4",
+  "file": "R25-21-Muddy Footsteps with Bridle Rattles.wav"
+ },
+ "mg_foley": {
+  "item": "SSE_Library_METAL",
+  "file": "IMPACT/METLImpt_Metal hits against metal; foley_CS_USC.wav"
+ },
+ "mg_shovel": {
+  "item": "SSE_Library_DIRT_SAND",
+  "file": "MISC/DIRTMisc_Digging with shovel; poking ground_CS_USC.wav"
+ },
+ "n_bones": {
+  "item": "designers-choice-complete",
+  "file": "CREATURES/HUMANOID/CREAHmn-Blue Snowball Microphone, CU_Skeleton, Bones Rattling, Movement_Nicholas Judy_TDC.wav"
+ },
+ "n_crunch": {
+  "item": "Red_Library_Foley_Props_4",
+  "file": "R04-38-Crackling and Crunching.wav"
+ },
+ "n_nuts": {
+  "item": "Red_Library_Foley_Props_4",
+  "file": "R21-39-Nut Shells Breaking.wav"
+ },
+ "n_snap": {
+  "item": "Red_Library_Foley_Props_4",
+  "file": "R27-09-Sticks or Bones Break.wav"
+ },
+ "q_bush": {
+  "item": "Designers-Choice-Collection-Vegetation",
+  "file": "VEGETATION/MISC/VEGEMisc-Samsung Galaxy Smartphone, CU_Bush, Rustle_The Designer's Choice_GNRL3.wav"
+ },
+ "q_corn": {
+  "item": "SSE_Library_FIRE",
+  "file": "BURNING/FIREBurn_Fire burning in cornfield_CS_USC.wav"
+ },
+ "q_crush": {
+  "item": "Red_Library_Foley_Props_3",
+  "file": "R22-38-Crush Leaves and Twigs.wav"
+ },
+ "q_mdirt": {
+  "item": "Red_Library_Foley_Props_3",
+  "file": "R23-18-Movement on Dirt.wav"
+ },
+ "q_straw": {
+  "item": "Red_Library_Foley_Props_2",
+  "file": "R18-06-Straw or Brush Rattles and Crackles.wav"
+ },
+ "q_strug": {
+  "item": "Red_Library_Foley_Props_1",
+  "file": "R09-55-Struggle in Dirt.wav"
+ },
+ "sr_bould": {
+  "item": "SSE_Library_NATURAL_DISASTER",
+  "file": "AVALANCHE/NATDAval_Boulders crashing down mountain [two speeds]_CS_USC.wav"
+ },
+ "sr_burst": {
+  "item": "SSE_Library_WATER",
+  "file": "STEAM/WATRStm_Large burst of steam_CS_USC.wav"
+ },
+ "sr_dragob": {
+  "item": "Red_Library_Foley_Props_2",
+  "file": "R17-28-Dragging Objects Through Room.wav"
+ },
+ "sr_elrun": {
+  "item": "SSE_Library_ANIMALS",
+  "file": "WILD/ANMLWild_Elephant running by in dirt_CS_USC.wav"
+ },
+ "sr_elsnort": {
+  "item": "Red_Library_Animals_Misc",
+  "file": "R01-33-Elephant Snort.wav"
+ },
+ "sr_exting": {
+  "item": "SSE_Library_AIR",
+  "file": "BURST/AIRBrst_Steam or fire extinguisher blasts_CS_USC.wav"
+ },
+ "sr_flutter": {
+  "item": "Red_Library_Foley_Props_5",
+  "file": "R27-32-Heavy Cloth Fluttering or Torch.wav"
+ },
+ "sr_furn": {
+  "item": "Red_Library_Ambience_3",
+  "file": "R22-40-Factory Ambience - Large Furnace.wav"
+ },
+ "sr_grass": {
+  "item": "Red_Library_Wagons",
+  "file": "R29-20-Wagon Moves Through Tall Gassy Field.wav"
+ },
+ "sr_gravdrag": {
+  "item": "Red_Library_Footsteps_4",
+  "file": "R17-25-Dragging and Sliding.wav"
+ },
+ "sr_hiss": {
+  "item": "Designers-Choice-Collection-Animals",
+  "file": "ANIMALS/REPTILE/ANMLRept-Blue Snowball Microphone_Snake Hiss, Simulated, Vocal_The Designer's Choice_GNRL1.wav"
+ },
+ "sr_iceav": {
+  "item": "SSE_Library_NATURAL_DISASTER",
+  "file": "AVALANCHE/NATDAval_Ice avalanche sliding & breaking up; weird_CS_USC.wav"
+ },
+ "sr_icelarge": {
+  "item": "SSE_Library_ICE",
+  "file": "CRASH & DEBRIS/ICECrsh_Dropping large piece of ice onto cement;_CS_USC.wav"
+ },
+ "sr_iceslab": {
+  "item": "SSE_Library_ICE",
+  "file": "CRASH & DEBRIS/ICECrsh_Cement slab falling onto ice; ice crash;_CS_USC.wav"
+ },
+ "sr_jets": {
+  "item": "SSE_Library_FIRE",
+  "file": "GAS/FIREGas_Igniting gas jets; trike and gas flame_CS_USC.wav"
+ },
+ "sr_land": {
+  "item": "SSE_Library_NATURAL_DISASTER",
+  "file": "AVALANCHE/NATDAval_Landslide_CS_USC.wav"
+ },
+ "sr_land2": {
+  "item": "SSE_Library_NATURAL_DISASTER",
+  "file": "AVALANCHE/NATDAval_Landslide starts and stops_CS_USC.wav"
+ },
+ "sr_leath": {
+  "item": "Red_Library_Foley_Props_1",
+  "file": "R10-12-Heavy Leather and Wood Foley.wav"
+ },
+ "sr_lion": {
+  "item": "SSE_Library_ANIMALS",
+  "file": "CAT WILD/ANMLWcat_Lion growls close up_CS_USC.wav"
+ },
+ "sr_mine": {
+  "item": "SSE_Library_DESTRUCTION",
+  "file": "COLLAPSE/DESTRClpse_Mine tunnel collapsing; wooden beams_CS_USC.wav"
+ },
+ "sr_quake": {
+  "item": "SSE_Library_DESTRUCTION",
+  "file": "CRASH & DEBRIS/DESTRCrsh_Misc crashes for earthquake; or general_CS_USC.wav"
+ },
+ "sr_resp": {
+  "item": "designers-choice-complete",
+  "file": "HUMAN/BREATH/HMNBrth-Blue Snowball Microphone, MCU_Thru Respirator_Nicholas Judy_TDC.wav"
+ },
+ "sr_rocks": {
+  "item": "SSE_Library_NATURAL_DISASTER",
+  "file": "AVALANCHE/NATDAval_Rocks falling_CS_USC.wav"
+ },
+ "sr_sizz": {
+  "item": "designers-choice-complete",
+  "file": "FOOD & DRINK/COOKING/FOODCook-Samsung Galaxy Smartphone_Meat, Dousing with Sizzles_Nicholas Judy_TDC.wav"
+ },
+ "sr_snarl": {
+  "item": "SSE_Library_ANIMALS",
+  "file": "CAT WILD/ANMLWcat_Lion growl & snarl_CS_USC.wav"
+ },
+ "sr_steam": {
+  "item": "SSE_Library_WATER",
+  "file": "STEAM/WATRStm_Steam or air hissing_CS_USC.wav"
+ },
+ "sr_thrower": {
+  "item": "SSE_Library_FIRE",
+  "file": "BURST/FIREBrst_Flame thrower_CS_USC.wav"
+ },
+ "sr_thumps": {
+  "item": "Red_Library_Impacts",
+  "file": "R28-55-Thumps on Large Hollow Wooden Surface.wav"
+ },
+ "sr_volc2": {
+  "item": "SSE_Library_NATURAL_DISASTER",
+  "file": "VOLCANO/NATDVolc_Volcano explosion with debris; lava rumble;_CS_USC.wav"
+ },
+ "t_lfe": {
+  "item": "Designers-Choice-Collection-Weather",
+  "file": "WEATHER/THUNDER/THUN-Samsung Galaxy Smartphone, CU_Thunder, Rumble, Muffled, LFE_Nicholas Judy_TDC.wav"
+ },
+ "v_gravel": {
+  "item": "Red_Library_Footsteps_3",
+  "file": "R11-03-Walking on Gravel.wav"
+ },
+ "w_dull": {
+  "item": "Red_Library_Nature_Wind",
+  "file": "R22-15-Noisy Dull Wind.wav"
+ },
+ "w_winter": {
+  "item": "Red_Library_Nature_Wind",
+  "file": "R27-28-Big Cold Winter Wind.wav"
+ },
+ "wo_axe": {
+  "item": "Red_Library_Impacts",
+  "file": "R27-18-Axe Hits Wood Door.wav"
+ },
+ "wo_chop": {
+  "item": "Red_Library_Foley_Props_2",
+  "file": "R22-32-Chop and Smash Wood Objects.wav"
+ },
+ "wo_vlarge": {
+  "item": "Red_Library_Creaks",
+  "file": "R26-05-Very Large Door Creaks.wav"
+ }
+}

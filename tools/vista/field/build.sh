@@ -5,4 +5,4 @@ at masks&&{ $PY layout.py;for i in 0 1 2 3 4 5;do $PY 02_masks.py $i & done;wait
 at soil&&{ $PY 04_mask.py;$PY 03_soil.py tiles;bash soil.sh; }
 at ground&&{ $PY 10_ground.py||exit 1; }
 at wheat&&{ $PY 11_wheat.py&&$PY 12_stand.py||exit 1; }
-at pack&&node 20_pack.mjs ${1:-final}
+at pack&&node 20_pack.mjs ${1:-final}&&node 22_walk.mjs 96
