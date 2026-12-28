@@ -26,6 +26,7 @@ Her body is 2.0 m thick (`GIRTH` 1.0 is the radius; `girth(s)`: .87 at the necks
 - **Shade and glow between scales** need no neighbour: the surface knows the lattice and works out how far it is to the rim of the scales on top, and to its own.
 - **Weight:** what lies on the ground is flat below and broad at the sides (`A.a.w`).
 - **The climate** (`Skin.climate`): one number wanders along her with noise in it, and everything reads it: frost and rime, clear ice, wet slate, coal, hair cracks, open seams. No border anywhere.
+- **White, not blue** (`Skin.pale`, `Skin.mirror`): rime is a nearly neutral white and lies on what looks up and on every rim; blue stands only in the gaps between scales. Rime scatters light, so in her own shadow it stays pale: a light that comes from above, weaker on side faces, none in the hollows, as strong as the moon at that hour (`u.sky`). Where the ice is wet, one spot after another catches the bright breaks in the smoke; icicles and fangs also mirror the ring of fire (`u.ring`, as high as the field's fires at that hour). Beside the approved picture, before and after: `shots/frost_game.jpg` (the game's camera), `shots/frost_close.jpg` (torch, burning field, moon, her own shadow).
 
 ## For the fight
 
@@ -79,7 +80,7 @@ Measured by `moves.mjs` in 210 fights (4.6 m/s, no roll, he starts to run after 
 
 `s.heads.x`: `mouth`, `fangs[2]`, `eyes[2]`, `dir`, `jaw`, `throat`, `breath {on, k, origin, dir, reach, half}`. `s.body` with `s.count` points `x y z radius`; place along her `k = i / (count - 1)`: up to .4 ice, .4 to .6 steams, from .6 fire. `s.speed[i]`, `s.shiver`, `s.breathing`, `s.press` (what she lies on and which way she goes), `h.lid`, `h.gaze`, `h.slit`, `h.rattle`.
 
-Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, needles of rime), `.cold` (icicles), `.drool`, `.eye`. Each `userData.o.paint` leaves `o.mask = {k, cold, hot, ice, glow, wet}` for whoever wraps it, all 0..1 at this place: `k` along her, `cold` how thick with frost, `hot` how much of her fire comes through, `ice` how much clear ice (1: icicle, fang, rime needle), `glow` how hot a crack or the drool is, `wet` a skin of water (the middle that steams, the inside of the mouths). `w.serpent` is she, once she has entered. The wheat's clumps carry how frozen they are, 0..1, in the twelfth number of `world.own.wheat.I`: `wheat.wgsl` does not read it yet.
+Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, needles of rime), `.cold` (icicles), `.drool`, `.eye`. Each `userData.o.paint` leaves `o.mask = {k, cold, hot, ice, glow, wet}` for whoever wraps it, all 0..1 at this place: `k` along her, `cold` how thick with frost, `hot` how much of her fire comes through, `ice` how much clear ice (1: icicle, fang, rime needle; up to .6 in the gaps between scales; rime does not count), `glow` how hot a crack or the drool is, `wet` a skin of water (the middle that steams, the inside of the mouths). `w.serpent` is she, once she has entered. The wheat's clumps carry how frozen they are, 0..1, in the twelfth number of `world.own.wheat.I`: `wheat.wgsl` does not read it yet.
 
 ## Tools
 
@@ -100,7 +101,7 @@ Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, n
 | Fire head, near / far | 46,057 / 15,000 |
 | All of her at her fullest / what throws shadows | about 210,000 / 18,778 |
 
-Processor: .46 ms a picture (the slowest of a hundred 1.6). Graphics card, 2560x1440, High, RTX 4070, both heads threatening before the game's camera: 10.3 ms the whole picture with her, 10.0 without, so about .3 ms (the fastest quarter of 10 samples each; the card was not idle all the time).
+Processor: .46 ms a picture (the slowest of a hundred 1.6). Graphics card, 2560x1440, High, RTX 4070, both heads threatening before the game's camera: 10.3 ms the whole picture with her, 10.0 without, so about .3 ms (the fastest quarter of 10 samples each; the card was not idle all the time). The white ice end against the one before, on an idle card, only the ice head threatening: she costs .43 ms instead of .39, and .65 instead of .57 with the ice head filling the picture.
 
 ## Done
 
