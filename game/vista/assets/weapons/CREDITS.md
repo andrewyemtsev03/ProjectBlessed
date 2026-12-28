@@ -9,3 +9,6 @@ Bare, as they are: no snow, no blood, no light in them. Metres, the middle of th
 | `thornblade.glb` | 1.75 m | .22, 1.345 | 33,970 | The Thorn-iron blade, for both hands: the left one .20 m below the right. Shape generated with Tripo (HD v3.5, 2026-12-27) from the studio's own picture, repainted from the approved `design/approved/weapon-thorn-iron-blade.png`; stood in his hands, made bolder, thinned out and its surfaces set by the studio (`tools/vista/weapons/tripo/`). Its material `thorn_heart` glows, in the cracks only. The one built by hand before it: `tools/vista/hero/src/thornblade-hand.glb` |
 
 The torch is `../shrine/props/torch.glb`. It already lies in the same frame: grip at the origin, head at y .30 to .51.
+
+
+`cards/<id>.webp`: the cards of the weapons. These models, drawn by the studio in the iron frame of its approved relic cards (`tools/vista/weapon-cards/make.mjs`); no new picture and no outside service.

@@ -1,7 +1,7 @@
 # The Giant's Bone: the arms and the grown weapons
 
 **State (2026-12-29).** `longsword.glb` is approved and unchanged. Both arms are made anew: separate bellies, black gaps, bare elbow, tendons as cords of their own. The torch, the dagger and the Thorn-iron blade are finished and looked at in the giant's fists. Names, frames, joints and nodes are fixed.
-Metres, no light in them, no glow. How it is worn: `tools/vista/bone/wear.js` (a working pattern of everything below, no rules and no effects in it). Pictures: `tools/vista/bone/shots/`.
+Metres, no light in them, no glow. **In the game: `game/vista/gpu/bone-wear.js`, which does all of this on the graphics card; how it is called stands at its top.** How it is worn: `tools/vista/bone/wear.js` (a working pattern of everything below, no rules and no effects in it). Pictures: `tools/vista/bone/shots/`.
 
 | File | Size | Triangles | Pictures |
 |---|---|---|---|
@@ -52,7 +52,7 @@ One `grow` drives it, as in `wear.js` (half a second for all of it):
 | 0 to .5 | the arm's `cover` 0 to 1: bone creeps over his arm, shoulder to knuckles, still as thin as it |
 | .35 to 1 | the arm's `size` 0 to 1: it swells and grows long |
 | .44 to .54 | his own forearm and hand are drawn in to the elbow |
-| .5 | his own sword goes, the grown one takes its place at the same size |
+| .5 (`bone-wear.js`: .35, so that it moves with the swelling fist; its grip is there at once) | his own sword goes, the grown one takes its place at the same size |
 | .5 to 1 | the sword's `size` and `cover` 0 to 1 |
 
 Backwards it crumbles: bone off the blade, sword and arm shrink, the bone falls off his arm from the hand up. Crumbs and dust are the skill's work, there are none in these files. Pictures: `tools/vista/bone/shots/growing.jpg`.
