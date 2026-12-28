@@ -16,7 +16,7 @@ export class Wheat{
  /* and the hero, whom the stalks between him and the eye have to give way for */
  see(p){const b=this.b;b.copyWithin(20,16,20);if(p)b.set([p.x,p.y,p.z,.95],16);else b[19]=0}
  bodies(L){const b=this.b;b.copyWithin(8,0,8);for(let i=0;i<2;i++)b.set(L[i]||[0,0,1,0],i*4);if(!this.once){this.once=true;b.copyWithin(8,0,8)}}
- grow(e,pipe){const g=this.g,Q=g.d.queue,t=this.w.tier,near=this.near??(t.name==='High'?10:t.name==='Medium'?8:5);this.c.set([this.N,near,t.name==='High'?31:t.name==='Medium'?25:19,1.6,t.name==='Low'?.72:1]);Q.writeBuffer(this.C,0,this.c);Q.writeBuffer(this.W,0,this.b);Q.writeBuffer(this.A,0,this.a0);
+ grow(e,pipe){const g=this.g,Q=g.d.queue,t=this.w.tier,/* lean, 0 to 1: a low eye looks into more of it at once than the game's own does (the waking of the serpent), and nobody looks at the wheat then */near=(this.near??(t.name==='High'?10:t.name==='Medium'?8:5))*(1-.2*(this.lean||0));this.c.set([this.N,near,t.name==='High'?31:t.name==='Medium'?25:19,1.6,t.name==='Low'?.72:1]);Q.writeBuffer(this.C,0,this.c);Q.writeBuffer(this.W,0,this.b);Q.writeBuffer(this.A,0,this.a0);
   this.k.run(e,{I:this.I,M:this.M,A:this.A,O:this.O,C:this.C},this.N/64);const p=g.pass(e,'wheat',[pipe.g0,pipe.g1,pipe.g2,pipe.g3,pipe.g4],{depth:g.view(pipe.gD),load:true,clear:true,color:[0,0,0,1]});this.d.use(p,{I:this.I,C:this.C,W:this.W,...this.w.own.lanes.now,...this.tex});p.setVertexBuffer(0,this.vb);p.setIndexBuffer(this.ib,'uint32');for(const q of this.shapes){p.setVertexBuffer(1,this.O,q.at*4,q.n*4);p.drawIndexedIndirect(this.A,q.s*20)}p.end()}
 }
 void frame;
