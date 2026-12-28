@@ -28,7 +28,7 @@ export class Pipeline{
   k.lit.run(e,{tD,g0,g1,g2,g3,g4,hz:t.hz,tAO:t.ao2,tS:t.sh,tC:t.shC,tRef:t.refH[c],tT:t.tile,tPrev:prev,tFlame:world.fires.look,oC:t.lit,...own?.res},w/8,h/8);
   /* water over the floor, if the place has any */const pic0=own?.water?.(e,t,room,tD,prev)||t.lit;
   {const s=g.pass(e,'glass',[pic0]);for(const f of world.lays)f(s);world.fx?.glow(s,tD,g0,g1);world.fires.glass(s,tD);s.end();}
-  k.join.run(e,{tNow:pic0,tVol:t.air1,tZ:t.airZ,tD,oC:t.joined},w/8,h/8);k.taa.run(e,{tNow:t.joined,tHis:prev,g2,tD,oC:now},this.w/8,this.h/8);
+  (/* a wall stands open: court-open.js */own?.open?.join||k.join).run(e,{tNow:pic0,tVol:t.air1,tZ:t.airZ,tD,g3,oC:t.joined,oD:own?.open?.join&&own.open.far},w/8,h/8);k.taa.run(e,{tNow:t.joined,tHis:prev,g2,tD,oC:now},this.w/8,this.h/8);own?.open?.settle(e,this);
   // hot air; then flames and snow, which never stand still and get every pixel of the screen
   {const f=new Float32Array(24),v=new THREE.Vector3(),a=new THREE.Vector3();let m=0;for(const z of world.haze){v.set(...z.pos);v.y+=z.height*1.15;const s=v.clone().applyMatrix4(frame.uV.value);if(s.z>-.3||m>3)continue;a.copy(v).applyMatrix4(frame.uVPn.value);const j=frame.uP.value.elements[5]*.5/-s.z;f.set([a.x*.5+.5,.5-a.y*.5,z.height*.62*j*this.h/this.w,z.height*1.15*j],4+4*m++);}f[0]=m;Q.writeBuffer(u.heat,0,f);const b=world.fx?.busy;(own?.heat||k.heat).run(e,{tNow:now,oC:b?t.dof:t.out,tD,tBase:now,A:u.heat},this.w/8,this.h/8);if(b)world.fight.blow.run(e,{tNow:t.dof,tD,g1,oC:t.out},this.w/8,this.h/8);}
   {const s=g.pass(e,'flames',[t.out]);world.fires.draw(s,tD);for(const f of world.shine)f(s,tD);world.fx?.blade(s,tD);s.end();}
