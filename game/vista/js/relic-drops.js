@@ -42,12 +42,20 @@ function silhouette(discs,boxes){
 
 // Slide along the edge facing the pin before trying the other side. A little
 // slack keeps two adjacent plates apart even after rounding to whole pixels.
-function place(d,boxes,W,H){
+function place(d,boxes,W,H,loose){
  const {x,y,w,h}=d,gap=Math.max(16,Math.ceil(h*.48)),mid=Math.round(x-w/2);
+ // The mouse is on this one: it stays where it is (item-hover.js: held).
+ if(d.held){
+  const [a,b,c,e]=d.held,left=Math.round((a+c-w)/2),top=Math.round((b+e-h)/2);
+  return put(left,top,Math.max(left,Math.min(x,left+w))-x,top>=y?top-y:top+h<=y?top+h-y:0)
+ }
  // Where a drop is at his toes, clear the boots. In a pile a second
  // row can sit just past the first, with a fine stem back to the pin.
  const rows=new Set([y+gap,y-gap-h,y-Math.round(h/2),8,H-h-8]);
- for(const [,b,,e] of boxes){
+ // Nothing free at all (she fills the window, say): then a name may cross
+ // her, him or a thing, but still no card, no HUD and no other name.
+ const taken=loose?boxes.filter(box=>!box.soft):boxes;
+ for(const [,b,,e] of taken){
   rows.add(Math.ceil(e+5));rows.add(Math.floor(b-5-h))
  }
  const cost=top=>Math.abs(top+h/2-y)+(d.side&&d.side!==Math.sign(top-y)?h*.7:0);
@@ -65,7 +73,7 @@ function place(d,boxes,W,H){
   if(top<8||top+h>H-8)continue;
   const dy=top>=y?top-y:top+h<=y?top+h-y:0;
   if(spare&&Math.abs(dy)>Math.max(h*2,spare.score))continue;
-  const spans=boxes.filter(([,b,,e])=>top+h+4>b&&top<e+4);
+  const spans=taken.filter(([,b,,e])=>top+h+4>b&&top<e+4);
   const choices=[mid,6,W-w-6];
   for(const [a,,c] of spans)choices.push(Math.floor(a-w-5),Math.ceil(c+5));
   const left=choices.sort((a,b)=>Math.abs(a-mid)-Math.abs(b-mid)).find(x=>
@@ -80,6 +88,7 @@ function place(d,boxes,W,H){
   if(!spare||score<spare.score)spare={left,top,dx,dy,score}
  }
  if(spare)return put(spare.left,spare.top,spare.dx,spare.dy)
+ if(!loose)return place(d,boxes,W,H,true);
  // A very small window may be completely reserved by the HUD.
  return put(Math.max(0,Math.min(W-w,mid)),Math.max(0,Math.min(H-h,y+gap)),0,gap)
 }
@@ -120,7 +129,7 @@ export function groundLabels(B){
    d.x=Math.round(point[0]);d.y=Math.round(point[1]);d.el.style.transform=`translate(${d.x}px,${d.y}px)`;
    const near=pickup===t;
    if(near!==d.near){d.plate.classList.toggle('near',near);d.near=near;d.w=0}
-   active.push(d)
+   d.held=A.hover?.held.get(t);active.push(d)
   }
   if(!active.length)return;
   const boxes=[[0,0,W,72]];
@@ -141,14 +150,15 @@ export function groundLabels(B){
   const wield=A.wield;
   wield.body();
   // Replace the broad hands estimate (2) and previous card position (4) with measured bounds.
-  for(const [box,weight] of wield.full||[])if(weight!==2&&weight!==4)boxes.push(box);
+  for(const [box,weight] of wield.full||[])if(weight!==2&&weight!==4&&weight!==6){box.soft=weight===2.5;boxes.push(box)}
   boxes.push(...cards.rooms);
+  const soft=boxes.length;
   for(const t of A.marks){
    const a=project(t),b=project(t,t.h||2);if(!a||!b)continue;
    const r=Math.max(22,(a[1]-b[1])*(t.r||.6)/(t.h||2));
    boxes.push([a[0]-r,b[1]-6,a[0]+r,a[1]+7]);
   }
-  active.sort((a,b)=>b.near-a.near);
+  active.sort((a,b)=>!!b.held-!!a.held||b.near-a.near);
   for(const d of active){
    // Test the small pin against the discs themselves so it can still
    // sit in a gap between his cloak and a raised weapon.
@@ -158,6 +168,7 @@ export function groundLabels(B){
    if(!d.w){d.w=d.plate.offsetWidth;d.h=d.plate.offsetHeight}
   }
   silhouette(wield.him,boxes);
+  for(let i=soft;i<boxes.length;i++)boxes[i].soft=true;
   // Later rows and their stems pass behind the first plate, especially G.
   for(const [i,d] of active.entries()){
    d.el.style.zIndex=active.length-i;
