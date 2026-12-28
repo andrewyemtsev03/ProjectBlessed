@@ -86,7 +86,7 @@ Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, n
 | Command | Does |
 |---|---|
 | `node tools/vista/serpent/moves.mjs [move]` | plays every move without a picture and measures her: length, tightest bend, where bites land, when events come. Then 70 fights with somebody who wants to get away, and 24 deaths round him. Half a minute, its tests side by side. `moves.mjs out 300` (`outeyes`, `outslow`, `outhem`, `outrun`) plays other fights |
-| `bash tools/vista/serpent/shots.sh out [names]` | the stills and strips of `shots/`, out of sight, some minutes for all. `escape.jpg`: played with real keys, from the fire to the wheat |
+| `bash tools/vista/serpent/shots.sh out [names]` | the stills and strips of `shots/`, out of sight, some minutes for all. `beside_approved`, `heads_before_after`, `blend` (six places along her) and `bend` (her tightest bends on the ground) are put together from single stills of `see.mjs`. `escape.jpg`: played with real keys, from the fire to the wheat |
 | `node tools/vista/serpent/see.mjs name:js` | any picture of her page |
 | `heads.py`, `bake_head.py`, `scales.py`, `maps.py`, `pack.mjs` | from Tripo's files to `serpent.glb` |
 
@@ -95,12 +95,12 @@ Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, n
 | | Triangles |
 |---|---|
 | Hide, near / far | 94,254 / 9,602 |
-| Tube beneath, icicles, rime, eyes and lids, drool | 5,400 + 5,740 + 348 + 1,720 + 1,482 |
+| Tube beneath, icicles, rime, eyes and lids, drool | 5,400 + 14,351 + 348 + 1,720 + 1,482 |
 | Ice head, near / far | 46,659 / 15,000 |
 | Fire head, near / far | 46,057 / 15,000 |
-| All of her at her fullest / what throws shadows | about 202,000 / 18,778 |
+| All of her at her fullest / what throws shadows | about 210,000 / 18,778 |
 
-At 2560x1440, High, RTX 4070: she costs .1 to .6 ms on the card and .4 ms on the processor.
+Processor: .46 ms a picture (the slowest of a hundred 1.6). Graphics card: her second look is not measured yet, other programs kept the card busy that day; her first look cost .1 to .6 ms at 2560x1440, High, RTX 4070.
 
 ## Done
 
@@ -115,5 +115,4 @@ At 2560x1440, High, RTX 4070: she costs .1 to .6 ms on the card and .4 ms on the
 - Breath, freezing mist, steam, flames on her flanks and molten drops: data is there, nothing is drawn
 - Frost on the wheat behind the ice end: the number is written, the wheat's shader has to read it
 - Wheat in front of her does not yet part before she touches it
-- When she crosses her own body quickly the crossing neck can hop up within one picture (seen in the sweep inside her lair)
 - Sound, and the rules of the fight
