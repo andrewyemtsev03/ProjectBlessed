@@ -5,6 +5,8 @@
 export const FOES={
  bellwraith:{name:'Bellwraith',title:'The Bellwraith',file:'./fight-bellwraith.js'},
  wheel:{name:'The Broken Wheel',title:'The Broken Wheel',file:'./fight-wheel.js'},
+ // a pack of small ones, each struck and killed by himself (fight-pack.js: targets). Only the WebGPU page has their court
+ pack:{name:'The Broken Wheels',title:'The Broken Wheels',file:'./fight-pack.js',gpu:'./place-court.js'},
  crow:{name:'The Scythecrow',title:'The Scythecrow',file:'./fight-crow.js',gpu:'./place-field.js'},
  serpent:{name:'The Two-Headed Serpent',title:'The Two-Headed Serpent',file:'./fight-serpent.js',gpu:'./place-field.js'},
  door:{name:'The Last Door',title:'The Last Door',file:'./fight-door.js',gpu:'./place-glassworks.js'},

@@ -47,7 +47,7 @@ async function boot(){while(!window.FIGHT?.ready){if($('#load.bad'))return;await
 
  /* ---- the figures ---- */
  const cloth={...linen,scale:.42,normalScale:1.9,rough:.95,glaze:0,porous:.35,film:.2,vary:1.1,cloth:.4,detail:{map:linen.normal,scale:5,strength:.6}},mats={sack:surface({...cloth,tint:[.165,.118,.078],snow:.5}),hood:surface({...cloth,tint:[.115,.082,.060],snow:.55}),wood:surface({...rock,scale:.5,tint:[.20,.145,.11],saturation:.5,normalScale:1.1,rough:.95,snow:.6,glaze:.3,porous:.5,vary:.6}),rope:surface({...cloth,scale:.1,tint:[.12,.085,.055],snow:.35}),straw:surface({tint:[.30,.20,.085],rough:.85,snow:.1,glaze:0,porous:.2,film:0,vary:.7,doubleSided:true,foliage:.3}),iron:surface({...iron,scale:.2,tint:[.12,.10,.09],metal:.7,rough:.7,snow:.2,glaze:0})};
- for(const [i,[x,z]] of SPOT.figures.entries()){const f=new Figure('figure'+(i+1),x,z,y(x,z),Math.atan2(SPOT.hero[0]-x,SPOT.hero[1]-z)+(i?.25:-.2),mats);arms.marks.push(f);W.join(f);arena.sol.push([x,z,f.r])}
+ for(const [i,[x,z]] of SPOT.figures.entries()){const f=new Figure('figure'+(i+1),x,z,y(x,z),Math.atan2(SPOT.hero[0]-x,SPOT.hero[1]-z)+(i?.25:-.2),mats);f.made='wood';arms.marks.push(f);W.join(f);arena.sol.push([x,z,f.r])}
  /* ---- the things ---- */
  for(const [id,l] of Object.entries(SPOT.lie))for(const [x,z,yaw] of Array.isArray(l[0])?l:[l])await arms.put(id,{x,z,yaw});
 
@@ -58,11 +58,11 @@ async function boot(){while(!window.FIGHT?.ready){if($('#load.bad'))return;await
 
  /* ---- straw and sacking under steel. The sounds are the wheel's oak, the sword's and the pole's ---- */
  arms.bring('oak',3,'fight/wheel/oak','wav',0);arms.bring('straw',3,'fight/crow/crowhit','wav',0);arms.bring('clink',9,'chain_clink_0','mp3');
- arms.on((k,b)=>{if(k==='hit'){number(b.target,b.dmg,b.crit?'crit':'',b.p);tally(b);if(b.target==='foe')return;const g=F.fx.g,[px,py,pz]=b.p,l=Math.hypot(...b.way)||1,x=b.way[0]/l,z=b.way[1]/l,w=b.weight,C=b.crit,cam=F.fx.cam;
+ arms.on((k,b)=>{if(k==='hit'){number(b.target,b.dmg,b.crit?'crit':'',b.p);tally(b);if(!arms.marks.some(f=>f.id===b.target))return;const g=F.fx.g,[px,py,pz]=b.p,l=Math.hypot(...b.way)||1,x=b.way[0]/l,z=b.way[1]/l,w=b.weight,C=b.crit,cam=F.fx.cam;
    for(let i=0;i<(C?52:26)*(.5+w*.5);i++){const v=.6+R()*4;g.bit(px+pn()*.12,py+pn()*.2,pz+pn()*.12,x*v+pn()*1.3,.4+R()*2.8,z*v+pn()*1.3,.7+R()*1.1,.007+R()*.005,4,1.1)}for(let i=0;i<8*w;i++)g.puff(px+pn()*.1,py+pn()*.15,pz+pn()*.1,x*(.8+R()*1.4)+pn()*.4,.2+R()*.5,z*(.8+R()*1.4)+pn()*.4,.5+R()*.4,.09+R()*.11,.26);for(let i=0;i<14;i++)g.bit(px+pn()*.2,py+.2+R()*.3,pz+pn()*.2,x*R()*2+pn(),.4+R()*1.4,z*R()*2+pn(),.6+R()*.6,.004+R()*.004,0,1);
    if(b.burn)for(let i=0;i<46;i++){const v=1+R()*4.5;g.bit(px+pn()*.08,py+pn()*.1,pz+pn()*.08,x*v+pn()*1.6,.4+R()*3.2,z*v+pn()*1.6,.3+R()*.8,.003+R()*.003,1,1.2)}
    F.fx.spark=Math.max(F.fx.spark,b.burn?1.1:C?.8:.35);stage.hitAt.position.set(px+(F.pos.x-px)*.35,py+.25,pz+(F.pos.z-pz)*.35);cam.shake=Math.max(cam.shake,(C?.58:.32)*(.45+.55*w));cam.fv-=(C?14:7)*(.4+.6*w);F.snd.play('straw',{w:.05,g:.55+.35*w,r:1.25-.25*w});F.snd.play('oak',{w:.08,g:.35+.5*w,r:1.18-.2*w+(b.strike.dir>0?.03:-.03)});if(C)F.snd.play('crit',{w:.10,g:.7})}
-  else if(k==='burn'){const m=q=>q==='foe'?[F.f.x,F.f.y+1.3,F.f.z]:(f=>[f.x,f.y+1.3,f.z])(arms.marks.find(f=>f.id===q));number(b.target,b.dmg,'fire',m(b.target));tally({...b,strike:null})}
+  else if(k==='burn'){const m=q=>(f=>[f.x,f.y+1.3,f.z])(arms.find(q));number(b.target,b.dmg,'fire',m(b.target));tally({...b,strike:null})}
   else if(k==='took'){F.snd.play(b.took.id==='torch'?'flare':'clink',{g:b.took.id==='torch'?.9:1.1,w:.05,r:b.took.id==='dagger'?1.25:b.took.id==='thornblade'?.62:.9});if(b.took.id==='torch'){const p=arms.way(b.hand).tip;for(let i=0;i<40;i++)F.fx.g.bit(p[0]+pn()*.06,p[1]+pn()*.06,p[2]+pn()*.06,pn()*1.3,.8+R()*2.6,pn()*1.3,.3+R()*.8,.003+R()*.003,1,1.1)}write()}
   else if(k==='laid'){if(b.thing.id==='torch'){F.snd.play('flare',{g:.6,w:.05,r:.8});const a=arms.lying.torch.position;for(let i=0;i<30;i++)F.fx.g.bit(a.x+pn()*.08,a.y-.15,a.z+pn()*.08,pn()*1.6,.4+R()*1.8,pn()*1.6,.3+R()*.7,.003+R()*.003,1,1.1)}else F.snd.play('clink',{g:.8,w:.05,r:.8});write()}
   else if(k==='empty')flash(b,'no');else if(k==='swing'){if(b.pair){flash('l','go');flash('r','go');if(b.how==='both'){called(b.name);/* the single stroke it took the place of never was */if(swings.length&&F.clock-swings.at(-1).t<.13&&swings.at(-1).turns)swings.pop()}}else flash(b.hand,'go');beat(b)}
