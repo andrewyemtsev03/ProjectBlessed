@@ -210,7 +210,7 @@ export class Mind extends Foe{
 
  /* ---- eye and light ---- */
  crown(){const h=this.body.headAt;return{x:h.x,z:h.z,top:h.y+1.6,low:h.y-.7,r:.8}}
- bulk(){const f=this.f;return{parts:[{x:f.x,y:f.y,z:f.z,r:1.25,h:3.4}],alive:!f.dead||f.st<4,see:.9}}
+ bulk(){const f=this.f,b=this.body,H=b.headAt,on=b.free<.02;/* with the head held up she is five metres tall and hides him from further off; let go of, it flies by itself */return{parts:[{x:f.x,y:f.y,z:f.z,r:1.25,h:on?Math.max(3.4,H.y-f.y+.5):3.4,far:8},{x:H.x,y:H.y-.6,z:H.z,r:.7,h:1.2,far:8}],alive:!f.dead||f.st<4,see:1}}
  lamps(){const f=this.f,b=this.body,l=this.lamp1,G=b.gaze;
   // the shadow of a pillar has to be dark as far as it keeps him safe. So the lamp of her look is let down until it is no higher than that
   if(l&&b.b?.eye){const want=G.strength>.02&&!G.detached?cl(G.strength*4):0;this.drop=(this.drop||0)+(want-(this.drop||0))*.3;const e=b.b.eye;e.updateWorldMatrix(true,false);const w=V(0,0,.10).applyMatrix4(e.matrixWorld),y=f.y+this.lampY();if(w.y>y)w.y+=(y-w.y)*this.drop;e.worldToLocal(w);l.at=[w.x,w.y,w.z]}

@@ -8,7 +8,7 @@ window.SNAKE=(()=>{const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),R=Math.random
  const out=F=>{const p=F.pos,s=F.him.s,h=s.heads[s.B.e],x=p.x-s.B.p.x+(p.x-h.pos.x)*.01,z=p.z-s.B.p.z+(p.z-h.pos.z)*.01,l=Math.hypot(x,z)||1;return go(F,p.x+x/l*6,p.z+z/l*6)};
  const rush=F=>{const p=F.pos;for(const q of F.him.s.hits)if(q.kind==='rush'){const X=q.x2-q.x,Z=q.z2-q.z,u=cl(((p.x-q.x)*X+(p.z-q.z)*Z)/(X*X+Z*Z||1)),x=q.x+X*u-p.x,z=q.z+Z*u-p.z,l=Math.hypot(x,z)||1;if(l<3.6)return[x/l,z/l]}return null};
  const hunter=(o={})=>{const miss=o.miss??.15,late=o.late??0;let id=null,skip=false,side=1,t0=0;return F=>{const M=F.him,s=M.s,p=F.pos,f=F.f;if(F.fallen||F.over)return[0,0];
-  if(s.state==='sleep')return go(F,0,3);if(s.state==='wake'){return go(F,p.x/ (Math.hypot(p.x,p.z)||1)*11,p.z/(Math.hypot(p.x,p.z)||1)*11)}if(s.state==='home')return go(F,s.heads.fire.pos.x,s.heads.fire.pos.z);
+  if(s.state==='sleep')return go(F,0,3);if(s.state==='wake'){return go(F,p.x/ (Math.hypot(p.x,p.z)||1)*11,p.z/(Math.hypot(p.x,p.z)||1)*11)}if(s.state==='home'){const h=s.heads.find(h=>M.alive(h.e)&&h.e)||s.heads[0];return go(F,h.pos.x,h.pos.z)}
   const fresh=n=>{if(id!==n){id=n;skip=R()<miss;side=R()<.5?-1:1;t0=F.clock}return!skip},roll=(x,z)=>{if(F.cd<=0&&F.state!=='dodge'&&F.state!=='hurt'){F.input.queue('dodge');F.rolls=(F.rolls||0)+1}return[x,z]};
   const K=M.tempo;
   for(const h of s.heads){const N=s.necks[h.e],dx=p.x-N.x[0],dz=p.z-N.z[0],d=Math.hypot(dx,dz)||1;let sx=dz/d,sz=-dx/d;/* across, to the side with more room */const pick=()=>{if(s.near(p.x+sx*2.4,p.z+sz*2.4).d<s.near(p.x-sx*2.4,p.z-sz*2.4).d){sx=-sx;sz=-sz}return[sx,sz]};
@@ -25,6 +25,6 @@ window.SNAKE=(()=>{const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),R=Math.random
  const lean=()=>{const F=FIGHT;LEAN();F.him.dust=()=>{};F.told.met=1;F.foe.skin.pose=()=>{}};
  // in the middle of a fight, nothing chosen: the head he is given stands before him
  const at=(x,z,o={})=>{const F=FIGHT,M=F.him,s=M.s;F.told.met=1;F.reset([x,z,Math.PI]);s.ready();s.move({mode:'still'});M.wait=99;M.hunt.ground=()=>{};if(o.settle!==false)for(let i=0;i<90;i++)s.update(1/60,{hero:{x,y:0,z}});F.pos.x=x;F.pos.z=z;M.seen.clear();F.log=[];return M};
- const play=(secs,done,each)=>{const F=FIGHT;let i=0;for(;i<secs*60;i++){F.step(1/60,F.clock,0,0);if(each?.(i/60)===true||done?.(F))break}return i/60};
- /* cold or burning ground, laid by hand */const lay=(x,z,r,fire)=>{const G=FIGHT.him.ground;G.disc(x,z,r,o=>{(fire?G.B:G.C)[o]=fire?1:1.6;if(fire)G.K[o]=-9})};
+ let EYE=null;const play=(secs,done,each)=>{const F=FIGHT;let i=0;const c=F.him.rig.cam.position,o=EYE??=[c.x-F.pos.x,c.y-F.pos.y,c.z-F.pos.z];for(;i<secs*60;i++){c.set(F.pos.x+o[0],F.pos.y+o[1],F.pos.z+o[2])/* the eye goes with him, though nothing is drawn */;F.step(1/60,F.clock,0,0);if(each?.(i/60)===true||done?.(F))break}return i/60};
+ /* cold or burning ground, laid by hand */const lay=(x,z,r,fire)=>{const G=FIGHT.him.ground;G.disc(x,z,r,o=>{(fire?G.B:G.C)[o]=fire?1:1.6;if(fire){G.K[o]=-9;FIGHT.him.lit[o]=1}})};
  return{lay,go,out,rush,hunter,runner,still,lean,at,play}})();

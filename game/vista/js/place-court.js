@@ -14,15 +14,15 @@ const blocks=l=>l.flatMap(b=>{const [x,z]=b.at;if(b.shape==='circle')return[[x,z
 export async function build({assets:Q}){
  // dry as bone: no snow, no frost, no water anywhere
  const dry={snow:0,frost:0,glaze:0,film:0,porous:0,ground:false},stone={...dry,tint:[.64,.62,.64],vary:.42,bump:1.5,paint:sanded({dust:.55,mask:true})},sand={...dry,tint:[.82,.78,.79],vary:.14,bump:1.35,paint:dune()},prop={...dry,vary:.14,bump:1.15,paint:sanded({dust:.42})},cloth={...dry,vary:.16,foliage:.62,doubleSided:true,paint:rag()};
- const mats={court_flag:{...stone,tint:[.66,.54,.515],vary:.6,bump:1.7,paint:sanded({dust:.18,mask:true,floor:true})},court_ashlar:stone,court_broken:stone,court_plaster:{...stone,vary:.42},court_carved:{...stone,bump:1.4,paint:sanded({dust:.25,mask:true})},court_drift:sand,court_sand:sand,court_rock:{...dry,vary:.18,bump:1.3,paint:rock()},
+ const mats={court_flag:{...stone,tint:[.66,.54,.515],vary:.6,bump:1.7,paint:sanded({dust:.18,mask:true,floor:true,worn:1})},court_ashlar:stone,court_broken:stone,court_plaster:{...stone,vary:.42},court_carved:{...stone,bump:1.4,paint:sanded({dust:.25,mask:true})},court_drift:sand,court_sand:sand,court_rock:{...dry,vary:.18,bump:1.3,paint:rock()},
   court_cloth_red:{...cloth,tint:[1.12,.90,.82],saturation:1.08},court_cloth_canvas:cloth,court_timber:prop,court_rope:{...prop,vary:.1},court_straw:{...dry,vary:.4,foliage:.5,doubleSided:true,sway:true},court_clay:prop,
   // the loose red blocks were cut from redder stone than the arcades; here they come from the same quarry
   red_boulder:{...prop,saturation:.72,tint:[1.02,1.02,1.0]},red_ledge:{...prop,saturation:.70,tint:[1.02,1.02,1.0]},wagon:{...prop,tint:[1.5,1.42,1.32]},wagon_wreck:{...prop,tint:[1.4,1.34,1.26]},cart:{...prop,tint:[1.35,1.28,1.2]},wheel:{...prop,tint:[1.35,1.28,1.2]},thorn_a:{...dry,vary:.4}};
  for(const k of ['perched','spread','drying','walking'])mats['vulture_'+k]={...dry,vary:.1,doubleSided:true};
  // walls and dressing open round him when they stand before him (gpu/court-open.js); the ground and the canyon never do
- const open=Object.fromEntries(Object.entries(mats).map(([k,o])=>[k,{...o,see:'props'}]));
- /* no snow lies here, but his own clothes ask for its picture */const [A,dress,walk,grit,floor,walls,canyon]=await Promise.all([Q.json(D+'anchors.json'),Q.json(P+'dressing.json'),Q.glb(D+'walk.glb'),Q.set('snow_02'),Q.glb(D+'floor.glb',stone,mats),Q.glb(D+'walls.glb',{...stone,see:'props'},open),Q.glb(D+'canyon.glb',stone,mats)]);
- const root=new THREE.Group(),F={};root.add(floor,walls,canyon);await Promise.all([...new Set(dress.items.map(i=>i.file))].map(async f=>{F[f]=await Q.glb(P+f,{...prop,see:'props'},open)}));for(const o of [walk,floor,walls,canyon,...Object.values(F)])o.traverse(m=>{if(!m.isMesh)return;const g=plain(m.geometry);if(m.material.userData.o?.sway)g.setAttribute('aSway',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count),1))});
+ const open=Object.fromEntries(Object.entries(mats).map(([k,o])=>[k,{...o,see:'place'}]));
+ /* no snow lies here, but his own clothes ask for its picture */const [A,dress,walk,grit,floor,walls,canyon]=await Promise.all([Q.json(D+'anchors.json'),Q.json(P+'dressing.json'),Q.glb(D+'walk.glb'),Q.set('snow_02'),Q.glb(D+'floor.glb',stone,mats),Q.glb(D+'walls.glb',{...stone,see:'place'},open),Q.glb(D+'canyon.glb',stone,mats)]);
+ const root=new THREE.Group(),F={};root.add(floor,walls,canyon);await Promise.all([...new Set(dress.items.map(i=>i.file))].map(async f=>{F[f]=await Q.glb(P+f,{...prop,see:'place'},open)}));for(const o of [walk,floor,walls,canyon,...Object.values(F)])o.traverse(m=>{if(!m.isMesh)return;const g=plain(m.geometry);if(m.material.userData.o?.sway)g.setAttribute('aSway',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count),1))});
 
  // THE DRESSING. What is cloth, and the birds, move: they are handed on as shapes. Everything else stands
  const cloths=[],birds=[];

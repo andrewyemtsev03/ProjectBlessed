@@ -9,7 +9,7 @@ export const RULE={LIVES:100,RING:20,WAVE:10.5,SPEED,R0:.42,REACH:2.15,ARC:1.5,L
  SWING:{slash:{dir:1,step:.16,wind:.13,hit:.2095,cut:.245,dodge:.27,move:.38,again:.44,end:.94,far:.70},back:{dir:-1,step:.17,wind:.115,hit:.1824,cut:.235,dodge:.26,move:.37,again:.42,end:.52,far:0}}};
 const L=RULE,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),TAU=Math.PI*2,rnd=Math.random;
 const START={shrine:{first:[11.4,12.2,3.3],again:[5.7,3.3,4.2]},'':{first:[6.6,5.6,3.7],again:[4.6,2.9,4.2]}};
-const has=(c,n)=>Array.isArray(c)?c.includes(n):c instanceof Map||c instanceof Set?c.has(n):!!c&&n in c,pick=(c,l)=>l.find(n=>has(c,n))||l[0];
+const TIGHT=.10,has=(c,n)=>Array.isArray(c)?c.includes(n):c instanceof Map||c instanceof Set?c.has(n):!!c&&n in c,pick=(c,l)=>l.find(n=>has(c,n))||l[0];
 
 /* ---- where one may stand, and what lies beyond the edge ---- */
 class Arena{
@@ -24,8 +24,15 @@ class Arena{
  brink(x,z,dx,dz,y,far=1.4){for(let s=0;s<=far;s+=.1){const X=x+dx*s,Z=z+dz*s;if(this.y(X,Z)!==null)continue;const t=this.top(X,Z);if(t>y+.55)return null;if(t<y-1.7)return s}return null}
  // direction in which the stone ends, or null
  rim(x,z,r=.35){let a=0,b=0;for(let i=0;i<16;i++){const c=Math.cos(i/16*TAU),s=Math.sin(i/16*TAU);if(this.y(x+c*r,z+s*r)===null){a+=c;b+=s}}const l=Math.hypot(a,b);return l>.01?[a/l,b/l]:null}
- // keeps a body on its feet
- keep(p,r,was){for(const s of this.sol){const dx=p.x-s[0],dz=p.z-s[1],d=Math.hypot(dx,dz)||.01,o=s[2]+r*.8-d;if(o>0){p.x+=dx/d*o;p.z+=dz/d*o}}for(let n=0;n<14;n++){let a=0,b=0;for(let i=0;i<16;i++){const c=Math.cos(i/16*TAU),s=Math.sin(i/16*TAU);if(this.y(p.x+c*r*.62,p.z+s*r*.62)===null){a-=c;b-=s}}const l=Math.hypot(a,b);if(!a&&!b)break;if(l<.01)break;p.x+=a/l*.035;p.z+=b/l*.035;}if(was&&this.y(p.x,p.z)===null){p.x=was.x;p.z=was.z}}
+ // out of whatever stands there: round things, and walls and chests, which have four sides
+ clear(p,R){for(const s of this.sol){const dx=p.x-s[0],dz=p.z-s[1],d=Math.hypot(dx,dz)||.01,o=s[2]+R-d;if(o>0){p.x+=dx/d*o;p.z+=dz/d*o}}
+  for(const s of this.box){if(p.x<=s[0]-R||p.x>=s[2]+R||p.z<=s[1]-R||p.z>=s[3]+R)continue;const dx=p.x-cl(p.x,s[0],s[2]),dz=p.z-cl(p.z,s[1],s[3]),d=Math.hypot(dx,dz);if(d>=R)continue;if(d>1e-6){p.x+=dx/d*(R-d);p.z+=dz/d*(R-d);continue}/* he is in it: out by the nearest side */const L=[p.x-s[0],s[2]-p.x,p.z-s[1],s[3]-p.z],i=L.indexOf(Math.min(...L));p[i<2?'x':'z']+=(i%2?1:-1)*(L[i]+R)}}
+ // is a body of that size pressed too far into something, and further than it was? Two things that stand close push him into each other: a hand's breadth (TIGHT) is let pass, more would let a roll through a row of them, step by step
+ deep(x,z,R,was){const o=(s,x,z)=>{if(s.length===3)return s[2]+R-Math.hypot(x-s[0],z-s[1]);const d=Math.hypot(x-cl(x,s[0],s[2]),z-cl(z,s[1],s[3]));return d>1e-6?R-d:R+Math.min(x-s[0],s[2]-x,z-s[1],s[3]-z)};for(const L of [this.sol,this.box])for(const s of L){const d=o(s,x,z);if(d>TIGHT&&(!was||d>o(s,was.x,was.z)+1e-6))return true}return false}
+ // keeps a body on its feet, and on the side of everything it came from
+ keep(p,r,was){const R=r*.8;this.clear(p,R);this.edge(p,r);if(!was)return;for(let n=0;n<4&&this.deep(p.x,p.z,R,was);n++)this.clear(p,R);if(this.y(p.x,p.z)===null||this.deep(p.x,p.z,R,was)||/* nor over the narrowest place between two of them in one stride */this.deep((p.x+was.x)/2,(p.z+was.z)/2,R,was)){p.x=was.x;p.z=was.z}}
+ // back from where the stone ends
+ edge(p,r){for(let n=0;n<14;n++){let a=0,b=0;for(let i=0;i<16;i++){const c=Math.cos(i/16*TAU),s=Math.sin(i/16*TAU);if(this.y(p.x+c*r*.62,p.z+s*r*.62)===null){a-=c;b-=s}}const l=Math.hypot(a,b);if(!a&&!b)break;if(l<.01)break;p.x+=a/l*.035;p.z+=b/l*.035;}}
  // step: how high a ledge (metres) the one who asks can take; without it every height will do, as the hero's feet do
  line(ax,az,bx,bz,step=9){const n=Math.ceil(Math.hypot(bx-ax,bz-az)/.2);let was=-1;for(let i=1;i<=n;i++){const c=this.id(ax+(bx-ax)*i/n,az+(bz-az)*i/n);if(!this.g[c]||was>=0&&Math.abs(this.hy[c]-this.hy[was])>step)return false;was=c}return true}
  id(x,z){return cl((z-this.b.min.z)/this.C|0,0,this.gh-1)*this.gw+cl((x-this.b.min.x)/this.C|0,0,this.gw-1)}
@@ -65,7 +72,7 @@ export class Fight{
  step(dt,t,ix,iz){const raw=dt,I=this.input,p=this.pos;if(!(dt>0)||this.paused)return;if(this.auto)[ix,iz]=this.auto(this,dt)||[0,0];this.clock+=dt;if(this.stop>0){this.stop-=dt;dt*=.03}
   const l=Math.hypot(ix,iz);if(l>1){ix/=l;iz/=l}if(this.fallen||this.over){if(this.fallen)ix=iz=0;if(this.fallen){I.act=null;I.fresh=false}}
   if(!this.auto){this.ray.setFromCamera(new THREE.Vector2(I.mx/innerWidth*2-1,1-I.my/innerHeight*2),this.rig.cam);const o=this.ray.ray,k=(p.y+.9-o.origin.y)/o.direction.y;if(k>0)this.aim.copy(o.direction).multiplyScalar(k).add(o.origin)}
-  if(this.fallen){this.fallen+=raw;if(this.fallen>3.5||(this.fallen>1.6&&I.again))this.rise()}if(this.over){this.over+=raw;this.hush=Math.max(0,(this.hush||0)-raw);if(this.over>5&&!this.told.over&&!this.hush){this.told.over=1;this.hud.caption(...this.him.words.over,9e9)}if(this.over>2.5&&I.again){this.told.over=0;this.hud.left=.01;this.rise()}}I.again=false;
+  if(this.fallen){this.fallen+=raw;if(this.fallen>3.5||(this.fallen>1.6&&I.again))this.rise()}if(this.over){this.over+=raw;this.hush=Math.max(0,(this.hush||0)-raw);if(this.over>5&&!this.told.over&&!this.hush){this.told.over=1;this.hud.caption(...this.him.words.over,9e9)}if(this.over>2.5&&I.again){this.told.over=0;this.hud.left=.01;this.rise()}}/* R pressed too early, while he falls or the enemy dies, waits until it can be obeyed; in the middle of a fight it means nothing */if(!this.fallen&&!this.over)I.again=false;
   this.dim=this.fallen?cl((this.fallen-2.1)/1.1):Math.max(0,(this.dim||0)-raw/.9);this.safe=Math.max(0,this.safe-dt);this.cd=Math.max(0,this.cd-dt);
   if(I.fresh){I.fresh=false;if(!this.fallen)I.queue('slash')}this.held=I.lmb?this.held+raw:0;if(this.held>.38&&!I.act&&(this.state==='free'||this.state==='slash'&&this.st>this.sw.again))I.queue('slash');
   this.want=[ix,iz];I.tick(dt);this.st+=dt;if(this.far>0)this.far-=dt;

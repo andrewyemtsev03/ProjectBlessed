@@ -86,7 +86,7 @@ export class Armed{
  // once a frame, after everything
  after(raw){const F=this.F,H=this.hands,A=this.ask;this.shine();this.cracks(raw);if(A){if((A.t-=raw)<0||F.fallen)this.ask=null;else if(this.free){this.ask=null;A.fn()}}if(!H.now||F.state!=='slash')this.old=null;
   for(const q of this.fire.step(raw)){const m=this.find(q.target);if(!m)continue;m.burn?.(q.dmg);this.tell('burn',q)}
-  for(const id of this.fire.on.keys()){const m=this.find(id);if(m)for(let i=0;i<2;i++){const a=R()*6.283,y=.5+R()*(m.h-.6);F.fx.g.bit(m.x+Math.sin(a)*m.r*.8,m.y+y,m.z+Math.cos(a)*m.r*.8,pn()*.3,.9+R()*1.5,pn()*.3,.3+R()*.6,.0032+R()*.0025,1,.9)}}}
+  if(!F.fx.pair?.A)/* else the renderer lays the fire on him itself (gpu/pair-fx.js) */for(const id of this.fire.on.keys()){const m=this.find(id);if(m)for(let i=0;i<2;i++){const a=R()*6.283,y=.5+R()*(m.h-.6);F.fx.g.bit(m.x+Math.sin(a)*m.r*.8,m.y+y,m.z+Math.cos(a)*m.r*.8,pn()*.3,.9+R()*1.5,pn()*.3,.3+R()*.6,.0032+R()*.0025,1,.9)}}}
 
  // more recordings for the fight's own player (fight-snd.js): files named from+1, from+2 ...
  bring(name,n,from,end,first=1){const S=this.F.snd;if(S.list[name])return;S.list[name]=n;for(let i=0;i<n;i++)fetch(new URL('../snd/'+from+(i+first)+'.'+end,import.meta.url)).then(r=>r.arrayBuffer()).then(b=>{S.raw[name+i]=b;if(S.c)S.dec(name+i)}).catch(()=>{})}

@@ -125,11 +125,12 @@ def flat(sh,nm,rng):                                # turns a shard so that it l
     l=sh.p.d[(nm,'glass')];P=np.concatenate([x[0] for x in l]).astype(float);n=np.linalg.svd(P-P.mean(0),full_matrices=False)[2][2];mid=P[np.argmin(((P-P.mean(0))**2).sum(1))];n=n if n@(mid-(P.min(0)+P.max(0))/2)<0 else -n;v=np.cross(n,[0,1.,0]);c=n[1];k=np.array([[0,-v[2],v[1]],[v[2],0,-v[0]],[-v[1],v[0],0]]);R_=np.eye(3)+k+k@k/(1+c) if c>-.999 else np.diag([1,-1.,-1]);R_=euler(0,rng.uniform(0,TAU),0)@R_
     for i,x in enumerate(l):l[i]=((x[0]@R_.T).astype(np.float32),*x[1:5],(x[5]@R_.T).astype(np.float32))
     return min(float(l_[0][:,1].min()) for l_ in l)
-LAID=[]
-for i,s in enumerate(sorted(S,key=lambda s:-max(s['size']))):
-    lo=flat(sh,s['name'],rng);R0=max(s['size'])*.42;best=None;inn=i%9==4          # a few fell back into the dish; the others lie where there is room, the big ones close by
+LAID=[];S=sorted(S,key=lambda s:-max(s['size']))
+for s in S[14:]:sh.p.d.pop((s['name'],'glass'),None);at.pop(s['name'],None)      # the fight needs a quiet floor: only the biggest pieces are left, close to the ring; the rest went with the boots of a hundred years
+for i,s in enumerate(S[:14]):
+    lo=flat(sh,s['name'],rng);R0=max(s['size'])*.42;best=None;inn=i%3==1          # a few fell back into the dish; the others lie where there is room, the big ones close by
     for _ in range(90):
-        a=rng.uniform(0,TAU);r=rng.uniform(.15,.55) if inn else 1.40+R0*1.1+abs(rng.normal(0,.35+.045*i));p=np.array([r*math.sin(a),r*math.cos(a)]);c=sum(max(0,(R0+q)*.92-np.hypot(*(p-w))) for w,q in LAID)+max(0,r-5.2)*2
+        a=rng.uniform(0,TAU);r=rng.uniform(.15,.55) if inn else 1.34+R0*1.05+abs(rng.normal(0,.18+.02*i));p=np.array([r*math.sin(a),r*math.cos(a)]);c=sum(max(0,(R0+q)*.92-np.hypot(*(p-w))) for w,q in LAID)+max(0,r-2.5)*2
         if best is None or c<best[0]:best=(c,p)
         if c==0:break
     p=best[1];LAID.append((p,R0))
@@ -143,7 +144,7 @@ def splinters(q,obj,n,rmin,rmax,rng,s0=.02,s1=.09):         # small bits of glas
         T=np.c_[p[:,0],-(p@up[[0,2]])/up[1],p[:,1]];T[:,1]-=T[:,1].min();X=np.r_[T+[0,t,0],T]+c;f=[(0,i+1,i) for i in range(1,k-1)];x=X[:k];x=x.mean(0)+(x-x.mean(0))
         F=[*f];N=np.tile(up,(k,1));addglass(q,obj,x,N,p*3,np.array(F) if np.cross(x[F[0][1]]-x[0],x[F[0][2]]-x[0])[1]>0 else np.array(F)[:,::-1],-.3,.3,5)
         i=np.arange(k);j=(i+1)%k;E=np.r_[X[i],X[j],X[k+j],X[k+i]];ef=np.r_[np.c_[i,i+k,i+2*k],np.c_[i,i+2*k,i+3*k]];en=np.cross(E[ef[:k,1]]-E[ef[:k,0]],E[ef[:k,2]]-E[ef[:k,0]]);o=((E[:k]+E[k:2*k])/2-X.mean(0));sg=np.sign((en*o).sum());nn=en*sg/np.maximum(np.linalg.norm(en,axis=1,keepdims=True),1e-12);addglass(q,obj,E,np.tile(nn,(4,1)),E[:,[0,2]]*3,ef if sg>0 else ef[:,::-1],-.3,.3,5)
-splinters(sh,sh.name+'_crumbs',150,1.25,5.6,rng,.018,.085);done(sh,(),kind='shards',of='reliquary_shattered',shards=fin,note='lies on the floor round the reliquary, laid flat by hand; every shard is a node of its own. On the floor nothing is taller than 0.4 m and nothing blocks; a few fell back into the dish')
+splinters(sh,sh.name+'_crumbs',46,1.25,2.7,rng,.014,.05);done(sh,(),kind='shards',of='reliquary_shattered',shards=fin,note='lies on the floor round the reliquary, laid flat by hand; every shard is a node of its own. On the floor nothing is taller than 0.4 m and nothing blocks; a few fell back into the dish')
 q=Piece('reliquaries','glass_litter');splinters(q,'glass_litter_glass',40,0,.85,np.random.default_rng(5),.012,.06);done(q,(),kind='shards',note='crumbs for the foot of any broken jar')
 # ---- stone ----------------------------------------------------------------------------------------------
 ST=(.335,.317,.288)
