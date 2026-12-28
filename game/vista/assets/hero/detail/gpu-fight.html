@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Project Blessed: the hero's new upper body, a sample</title><link rel="icon" href="data:,"></head><body style="background:#050608">
+<!-- A preview, nothing of the game knows of it: ../../../gpu-fight.html as it is, only that he is fetched from this folder (hero.glb) and not from the one above, and that wear.js says how his new cloth and iron take the weather. Same skeleton, same clips, same hero.js.
+     ?hero=old is him as he was. Everything else in the address goes through: ?enemy=bellwraith, ?enemy=serpent, tier=Medium.
+     The page keeps the name gpu-fight.html because js/hero.js gives him his size and the light of his halo by that name. -->
+<script>{const q=new URLSearchParams(location.search),old=q.get('hero')==='old';if(!q.has('enemy'))q.set('enemy','bellwraith');if(q.get('place')!=='shrine')q.set('place','shrine');history.replaceState(null,'','?'+q);
+const page=new URL('../../../gpu-fight.html',location.href).href,x=new XMLHttpRequest();x.open('GET',page,false);x.send();
+// his file and no other: js/hero.js and gpu/stock.js both ask three.js, and that asks fetch
+const real=window.fetch,mine=r=>{const u=typeof r==='string'?r:r?.url;return!old&&u&&/\/assets\/hero\/hero\.glb(\?|$)/.test(u)?u.replace('/assets/hero/hero.glb','/assets/hero/detail/hero.glb'):null};window.fetch=(r,o)=>{const u=mine(r);return real.call(window,u?(typeof r==='string'?u:new Request(u,r)):r,o)};
+// the row of names leads on within this page
+addEventListener('click',e=>{const a=e.target.closest?.('#foes a');if(a){e.preventDefault();location.assign(location.pathname+new URL(a.href).search)}},true);
+let html=x.responseText.replace('<head>','<head><base href="'+page+'">');if(!old)html=html.replace('"scopes":{','"scopes":{"./js/hero.js":{"./js/material.js":"./assets/hero/detail/wear.js"},');document.open();document.write(html);document.close()}</script>
+</body></html>
