@@ -146,7 +146,7 @@ Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, n
 | Soil and straw where she lies | 9,736 |
 | All of her at her fullest / what throws shadows | about 209,000 / 15,847 |
 
-Graphics card, 2560x1440, High, RTX 4070, the ice head threatening, the whole picture with her in it: 7.0 ms before the game's camera (7.3 with her old look), 6.8 ms with the head filling the picture (7.4). Each is the lowest of twelve samples over two pages, old and new by turns, the card quiet; other programs on it can double any of these. Soil and straw: .02 ms of processor a picture.
+Graphics card, 2560x1440, High, RTX 4070, the ice head threatening, the whole picture with her in it: 6.9 ms before the game's camera (7.6 with her old look), 7.7 ms with the head filling the picture (7.4). Each is the lowest of twelve samples over two pages, old and new by turns, the card quiet; other programs on it can double any of these. Soil and straw: .02 ms of processor a picture.
 
 ## Done
 
