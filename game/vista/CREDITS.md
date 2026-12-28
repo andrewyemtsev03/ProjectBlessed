@@ -48,6 +48,7 @@ The boss of the burning field (`assets/serpent/`): made by the studio, partly wi
 The Hanged Man's Hand (`assets/relics/hand/`): made by the studio, partly with Tripo from pictures painted with ChatGPT. Sources and licences are in `assets/relics/hand/CREDITS.md`.
 
 The Giant's Bone, giant arms and grown weapons (`assets/relics/bone/`): made by the studio, partly with Tripo from pictures painted with ChatGPT. Sources and licences are in `assets/relics/bone/CREDITS.md`.
+The Moth Lantern (`assets/relics/moth-lantern/`): made by the studio in code, with wings and bone surface from pictures painted with ChatGPT. Sources are in `assets/relics/moth-lantern/CREDITS.md`.
 
 ## Glassworks
 The Last Door's glassworks (`assets/glassworks/`): made by the studio in code, partly with Tripo from pictures painted with ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/glassworks/CREDITS.md`.
