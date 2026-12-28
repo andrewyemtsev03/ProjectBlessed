@@ -44,7 +44,7 @@ def fixa(c):
  for u,v in((.322,.06),(.685,.078),(.352,.584),(.66,.582),(.683,.92)):c=heal(c,[(u,v-.004),(u,v+.004)],.08,.07)
  return c
 # MANY SMALL SCALES. The sculptor gave her body too few, too big ones. Muscle, folds and mottling stay as he made them; what is finer than a hand is laid anew over back and flanks from his own pieces, made smaller: patches chosen so that each goes on from the last, cut along the gaps
-K=1.75;D0=.352# how much smaller; where back and flanks end, to either side of the back (the belly keeps its shields)
+K=2.25;D0=.352# how much smaller; where back and flanks end, to either side of the back (the belly keeps its shields)
 def fine(p):# colour as so many times the tone round it, all else as a difference
  l=soft(p,22);q=p-l;q[:,:,:3]=np.clip(p[:,:,:3]/np.maximum(l[:,:,:3],1e-3),.15,3.2)-1;return q
 def shrink(p):

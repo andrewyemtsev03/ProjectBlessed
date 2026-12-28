@@ -9,7 +9,12 @@ J=json.load(open(C+'/hide.json'));S0=SEAT+J['from'];hi=[np.load(f'{C}/high_{n}.n
 def tap(a,u,v):# u wraps, v in rows
  n,w=a.shape;x=(u%1)*w-.5;x0=np.floor(x).astype(int);fx=x-x0;y=np.clip(v*n-.5,0,n-1.001);y0=np.floor(y).astype(int);fy=y-y0;f=lambda i,j:a[np.minimum(i,n-1),j%w];return (f(y0,x0)*(1-fx)+f(y0,x0+1)*fx)*(1-fy)+(f(y0+1,x0)*(1-fx)+f(y0+1,x0+1)*fx)*fy
 def off(phi,s):# how far from her middle the hide stands there
- u=phi/(2*np.pi);d=s-S0;r=np.where(d<J['long'],tap(hi[0],u,np.clip(d/J['long'],0,1)),tap(hi[1],u,((d-J['long'])/J['mid'])%1));return r*girth(s)
+ u=phi/(2*np.pi);d=s-S0;r=np.where(d<J['long'],tap(hi[0],u,np.clip(d/J['long'],0,1)),tap(hi[1],u,((d-J['long'])/J['mid'])%1));return r*girth(s)*build(phi,s)
+# her build: slim behind the skull, broad where the neck carries, and never the same all round: ridges of muscle that run along her and slowly change sides
+def build(phi,s):
+ d=np.asarray(s,float)-SEAT;slim=ss(.25,1.3,d)*ss(6.5,2.4,d);broad=ss(4.5,8.5,d)*ss(16,10.5,d);low=.5-.5*np.cos(phi);k=ss(.3,1.5,d)*ss(END-SEAT-4.2,END-SEAT-5.5,d)
+ m=.022*np.sin(2*phi+.9*np.sin(d*.41+.6))+.016*np.sin(3*phi-1.1*np.sin(d*.63))+.020*np.sin(d*1.13+1.7*np.cos(phi))*np.cos(phi*.5)**2+.012*np.sin(5*phi+d*.8)
+ return 1-slim*(.125-.055*low)+broad*.045*(1-low)+m*k*(1-.75*low)
 # THE HEAD. Its rim sinks into the hide, that begins under it
 h=np.load(H+'/head.npz');P=h['p'].astype('f8');I=h['i'].astype('i8');uv=h['uv'].copy();uv[:,1]=1-uv[:,1];_,inv=np.unique(np.round(P*2e4).astype('i8'),axis=0,return_inverse=True);inv=inv.ravel();n=inv.max()+1
 N=np.zeros((n,3));T=P[I];fn=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]);fn/=np.maximum(np.linalg.norm(fn,axis=1),1e-14)[:,None]
@@ -53,12 +58,12 @@ nb=0;wav=lambda x:.5+.5*np.sin(x*2.1+1.3)*np.sin(x*.83+.4)+.35*np.sin(x*5.3)# th
 for s_ in np.arange(SEAT-.10,SEAT+8.5,.016):
  d=s_-SEAT;k=ss(8.5,2.,d);f=R.normal()*.42;z=.05+.95*k
  if abs(f)>1.15 or R.random()>(.18+.60*k)*np.clip(wav(d),.10,1.2):continue
- g=np.exp(-(f/.38)**2);thin=R.random()<.55;le=np.clip((.10+.26*R.random()**2.2*g)*(.5+.5*k),.06,.34);wi=le*(.13+.09*R.random() if thin else .34+.25*R.random());ra=.05+(.10+.30*R.random()**2)*g;r_=float(off(np.array([f]),np.array([s_]))[0])-.010;u_=np.array([np.sin(f),np.cos(f),0]);sd=np.array([np.cos(f),-np.sin(f),0]);blade(u_*r_+np.array([0,0,s_]),np.array([0,0,1.]),u_,sd,le,wi,ra,R.normal()*.30-np.sign(f)*.05,s_,(f/(2*np.pi),s_-S0),0,1);nb+=1
+ g=np.exp(-(f/.38)**2);thin=R.random()<.55;le=np.clip((.08+.17*R.random()**2.2*g)*(.5+.5*k),.05,.24);wi=le*(.13+.09*R.random() if thin else .34+.25*R.random());ra=.02+(.03+.20*R.random()**3)*g;r_=float(off(np.array([f]),np.array([s_]))[0])-.010;u_=np.array([np.sin(f),np.cos(f),0]);sd=np.array([np.cos(f),-np.sin(f),0]);blade(u_*r_+np.array([0,0,s_]),np.array([0,0,1.]),u_,sd,le,wi,ra,R.normal()*.30-np.sign(f)*.05,s_,(f/(2*np.pi),s_-S0),0,1);nb+=1
 top=np.where((h['jaw']<.01)&(N[:len(h['jaw']),1]>.55)&(P[:len(h['jaw']),2]>.12)&(P[:len(h['jaw']),2]<1.75)&(np.abs(P[:len(h['jaw']),0])<.62)&(P[:len(h['jaw']),1]>.45))[0];used=[]
 for i in R.permutation(top):
  p=P[i];z=p[2]
  if any(np.hypot(p[0]-q[0],z-q[2])<.105+.05*abs(p[0]) for q in used) or len(used)>=70:continue
- used.append(p);n_=N[i]*.6+np.array([0,.4,0]);n_/=np.linalg.norm(n_);bk=np.array([0,0,-1.]);bk-=n_*(bk@n_);bk/=np.linalg.norm(bk);sd=np.cross(bk,n_);le=min((.09+.19*R.random()**2)*(1-.45*ss(.8,1.75,z)),max(.06,z-.02));blade(p-n_*.012,bk,n_,sd,le,le*(.32+.3*R.random()),.06+.26*R.random()**2,R.normal()*.25,SEAT,(.5*np.arctan2(-p[0],p[1])/np.pi,.45+.5*R.random()),1,-1);nb+=1
+ used.append(p);n_=N[i]*.6+np.array([0,.4,0]);n_/=np.linalg.norm(n_);bk=np.array([0,0,-1.]);bk-=n_*(bk@n_);bk/=np.linalg.norm(bk);sd=np.cross(bk,n_);le=min((.07+.10*R.random()**2)*(1-.45*ss(.8,1.75,z)),max(.06,z-.02));blade(p-n_*.012,bk,n_,sd,le,le*(.32+.3*R.random()),.06+.26*R.random()**2,R.normal()*.25,SEAT,(.5*np.arctan2(-p[0],p[1])/np.pi,.45+.5*R.random()),1,-1);nb+=1
 bp=np.array(bp);bn=np.array(bn);bb=np.array(bb);bi=np.array(bi)
 # those on the skull are in its frame: over to her rest space (she looks toward smaller s: half a turn)
 k=bb[:,3]>.5;bp[k]=np.stack([-bp[k,0],bp[k,1],SEAT-bp[k,2]],1);bn[k]=np.stack([-bn[k,0],bn[k,1],-bn[k,2]],1)
