@@ -65,4 +65,58 @@ try{
  assert.equal(r.strike,96);
  assert.equal(r.target,'ice');
  assert.ok(r.open&&r.damage>=30);
+
+ // Independent bot replay. Keep the encounter resets in sequence so a pose
+ // carried over from a previous slam is visible in the next starting position.
+ const trials=await p.evaluate(()=>{
+  const F=FIGHT,M=F.him,s=M.s,h=s.heads.ice,N=s.necks[0],S=SNAKE;
+  const dt=1/60,a=26*Math.PI/180,step=Math.PI/4,results=[];
+  S.lean();
+  S.at(-.6,9);
+  const X=N.x[0]+6.5*Math.sin(N.base),Z=N.z[0]+6.5*Math.cos(N.base);
+  for(const mode of ['early','delay roll','delay sword'])for(let j=0;j<10;j++){
+   seed(175+j);
+   s.t=F.clock=10+j;
+   S.at(X,Z);
+   F.input.seen=true;
+   s.play('slam',{head:'ice'});
+   const start=F.clock,hp=M.life.ice.hp,rollAt=1+(mode==='delay roll'?dt:0);
+   const counterAt=1.36666+(mode==='delay sword'?dt:0);
+   let rolled=false,drift;
+   F.auto=()=>{
+    if(!rolled&&h.t>=rollAt){
+     rolled=true;
+     drift=Math.hypot(F.pos.x-X,F.pos.z-Z);
+     F.input.queue('dodge');
+     return [Math.sin(a),Math.cos(a)]
+    }
+    if(M.lies(h)&&h.t+1e-8>=counterAt){
+     const x=h.pos.x-F.pos.x,z=h.pos.z-F.pos.z;
+     F.aim.set(h.pos.x,F.pos.y,h.pos.z);
+     if(F.f.part==='open'&&Math.hypot(x,z)<3)F.input.queue('slash');
+     else{
+      const dir=a+Math.round((Math.atan2(x,z)-a)/step)*step;
+      return [Math.sin(dir),Math.cos(dir)]
+     }
+    }
+    return [0,0]
+   };
+   S.play(2.85);
+   const event=k=>F.log.find(l=>l.k===k),at=k=>Math.round((event(k)?.t-start)*60);
+   const hit=event('strike');
+   results.push({mode,j,drift,roll:at('roll'),swing:at('swing'),strike:at('strike'),
+    hp:F.hp,open:hit?.open,target:hit?.target,weapon:event('swing')?.weapon,damage:hp-M.life.ice.hp})
+  }
+  return {yaw:F.rig.g.yaw,left:ARMS.hands.things.find(t=>t.hand==='l')?.id,results}
+ });
+ assert.deepEqual(g.errors,[]);
+ assert.equal(trials.yaw,-19);
+ assert.equal(trials.left,'torch');
+ for(const t of trials.results){
+  const delay=t.mode==='early'?0:1,caseInfo=JSON.stringify(t);
+  assert.ok(t.drift<.001&&t.roll===(t.mode==='delay roll'?62:61),caseInfo);
+  assert.ok(t.hp===100&&t.swing===83+delay&&t.strike===96+delay,caseInfo);
+  assert.ok(t.weapon==='longsword'&&t.open&&t.target==='ice'&&t.damage>=30,caseInfo)
+ }
+ console.log(trials.results.length,'seeded counters passed');
 }finally{await g.close()}

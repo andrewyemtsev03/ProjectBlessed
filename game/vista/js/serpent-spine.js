@@ -68,9 +68,9 @@ export class Neck{
  // straight to where it should be, without the way there
  set(){this.seen.fill(NaN);this.yaw.set(this.ty);this.up.set(this.tu);this.vy.fill(0);this.vu.fill(0);this.roll=this.troll}
  /* one moment. from: where it leaves the ground {x,y,z}, way: outward there. floor(x,z): how high the ground (and whatever lies on it) stands; fat: how far above it her middle has to stay */
- step(dt,from,way,slope,floor,fat){const {yaw,up,vy,vu,ty,tu,w,z1}=this,n=JOINTS;
+ step(dt,from,way,slope,floor,fat,yawRate=1){const {yaw,up,vy,vu,ty,tu,w,z1}=this,n=JOINTS;
   /* the angles are kept near the way she lies, or a full turn would unwind through her neck */const by=this.base=this.base+wrap(way-this.base);
-  for(let i=1;i<=n;i++){const k=w*(1+.35*(i/n));if(z1<1){swing(yaw,vy,i,ty[i],k,z1,dt);swing(up,vu,i,tu[i],k,z1,dt)}else{spring(yaw,vy,i,ty[i],k,dt);spring(up,vu,i,tu[i],k,dt)}}const R=this.R??=[0],Rv=this.Rv??=[0];spring(R,Rv,0,this.troll,w,dt);this.roll=R[0];
+  for(let i=1;i<=n;i++){const k=w*(1+.35*(i/n));if(z1<1){swing(yaw,vy,i,ty[i],k*yawRate,z1,dt);swing(up,vu,i,tu[i],k,z1,dt)}else{spring(yaw,vy,i,ty[i],k*yawRate,dt);spring(up,vu,i,tu[i],k,dt)}}const R=this.R??=[0],Rv=this.Rv??=[0];spring(R,Rv,0,this.troll,w,dt);this.roll=R[0];
   yaw[0]=by;up[0]=slope;const o=this.tip,x0=o.x,z0=o.z;this.lay(from,floor,fat,dt); if(dt>0){const x=(o.x-x0)/dt,z=(o.z-z0)/dt,ok=this.moved&&Math.hypot(x,z)<90;this.v[0]=ok?x:0;this.v[1]=ok?z:0;this.moved=true}}
  /* how high the ground stands under a joint (or the chin, n+1). What flies over her own back sees it coming, and rises over it in good time instead of hopping when it is there. k: how fast that joint is, against the snout */
  sees(i,x,z,floor,dt,k){const V=this.v,S=this.seen;let h=floor(x,z,Math.min(i,JOINTS+3));if(Math.hypot(V[0],V[1])*k>5)for(const t of[.04,.08,.12])h=Math.max(h,floor(x+V[0]*k*t,z+V[1]*k*t,i));return S[i]=S[i]===S[i]?S[i]+cl(h-S[i],-7*dt,11*dt):h}
