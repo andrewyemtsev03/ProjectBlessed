@@ -1,5 +1,5 @@
-// WebGPU fights. Bearing owns the drops, G, and the cards. Project with the
-// unjittered camera once it has moved for this frame (World.early).
+// WebGPU fights. Bearing owns the drops, G, and the cards. The shared hover
+// test can read the page bounds of [data-relic-uid] without blocking the canvas.
 const CSS=`
 #fight.loot .tag.relic,.bare #relic-drops{display:none}
 #relic-drops{position:absolute;inset:0;overflow:hidden;isolation:isolate;pointer-events:none;font:500 clamp(18px,2vh,29px)/1.1 Grenze,Georgia,serif}
@@ -43,13 +43,12 @@ function silhouette(discs,boxes){
 // Slide along the edge facing the pin before trying the other side. A little
 // slack keeps two adjacent plates apart even after rounding to whole pixels.
 function place(d,boxes,W,H){
- const {x,y,w,h}=d,gap=Math.max(16,Math.ceil(h*.48)),mid=Math.round(x-w/2),reach=d.near?6:2;
+ const {x,y,w,h}=d,gap=Math.max(16,Math.ceil(h*.48)),mid=Math.round(x-w/2);
  // Where a drop is at his toes, clear the boots. In a pile a second
  // row can sit just past the first, with a fine stem back to the pin.
- const rows=new Set([y+gap,y-gap-h]);
+ const rows=new Set([y+gap,y-gap-h,y-Math.round(h/2),8,H-h-8]);
  for(const [,b,,e] of boxes){
-  if(e>y&&e<y+reach*h)rows.add(Math.ceil(e+5));
-  if(b<y&&b>y-reach*h)rows.add(Math.floor(b-5-h))
+  rows.add(Math.ceil(e+5));rows.add(Math.floor(b-5-h))
  }
  const cost=top=>Math.abs(top+h/2-y)+(d.side&&d.side!==Math.sign(top-y)?h*.7:0);
  function put(left,top,dx,dy){
@@ -63,30 +62,26 @@ function place(d,boxes,W,H){
  }
  let spare=null;
  for(const top of [...rows].sort((a,b)=>cost(a)-cost(b))){
-  const dy=top>=y?top-y:top+h-y;
-  if(top<8||top+h>H-8||Math.abs(dy)<gap||Math.abs(dy)>h*reach)continue;
+  if(top<8||top+h>H-8)continue;
+  const dy=top>=y?top-y:top+h<=y?top+h-y:0;
+  if(spare&&Math.abs(dy)>Math.max(h*2,spare.score))continue;
   const spans=boxes.filter(([,b,,e])=>top+h+4>b&&top<e+4);
   const choices=[mid,6,W-w-6];
   for(const [a,,c] of spans)choices.push(Math.floor(a-w-5),Math.ceil(c+5));
   const left=choices.sort((a,b)=>Math.abs(a-mid)-Math.abs(b-mid)).find(x=>
    x>=6&&x+w<=W-6&&spans.every(([a,,c])=>x+w+5<=a||x>=c+5));
   if(left===undefined)continue;
-  // A comparison card can fill one side of a narrow screen. Keep the
-  // closest free spot for G even when it cannot sit directly on the pin.
-  if(Math.abs(left-mid)>w*.42||Math.abs(dy)>h*3){
-   const dx=Math.max(left+8,Math.min(x,left+w-8))-x,score=Math.hypot(dx,dy);
-   if(d.near&&(!spare||score<spare.score))spare={left,top,dx,dy,score};
-   continue
+  if(Math.abs(left-mid)<=w*.42&&Math.abs(dy)>=gap&&Math.abs(dy)<=h*2){
+   d.side=Math.sign(dy);return put(left,top,0,dy)
   }
-  d.side=Math.sign(dy);return put(left,top,0,dy)
+  // At a viewport edge, beside a card or in a pile, keep the closest
+  // free spot anywhere on screen. Only the pin must stay on the drop.
+  const dx=Math.max(left,Math.min(x,left+w))-x,score=Math.hypot(dx,dy);
+  if(!spare||score<spare.score)spare={left,top,dx,dy,score}
  }
- // A weapon prompt or several other pins can block both rows.
- for(const top of [y-Math.round(h/2),y+gap,y-gap-h])for(const side of [x<W/2?-1:1,x<W/2?1:-1]){
-  const dx=side*gap,left=x+dx-(side<0?w:0);
-  if(left<6||left+w>W-6||boxes.some(([a,b,c,e])=>top+h+4>b&&top<e+4&&left+w+5>a&&left<c+5))continue;
-  return put(left,top,dx,top+Math.round(h/2)-y)
- }
- return spare&&put(spare.left,spare.top,spare.dx,spare.dy)
+ if(spare)return put(spare.left,spare.top,spare.dx,spare.dy)
+ // A very small window may be completely reserved by the HUD.
+ return put(Math.max(0,Math.min(W-w,mid)),Math.max(0,Math.min(H-h,y+gap)),0,gap)
 }
 
 const installed=new WeakSet();
@@ -96,36 +91,42 @@ export function groundLabels(B){
  style.textContent=CSS;document.head.append(style);root.id='relic-drops';F.hud.r.classList.add('loot');F.hud.r.prepend(root);
  const v=F.pos.clone(),project=({x,y,z},up=0)=>{
   v.set(x,y+up,z).project(F.rig.cam);
-  return v.z>=0&&v.z<1?[Math.round((1+v.x)*innerWidth/2),Math.round((1-v.y)*innerHeight/2)]:null
+  return v.z>=0&&v.z<1?[(1+v.x)*innerWidth/2,(1-v.y)*innerHeight/2]:null
  };
  function label(t){
   const el=document.createElement('div');el.className='drop';
   el.innerHTML='<i class="stem"></i><i class="pin"></i><div class="plate"><kbd>G</kbd></div>';
   const plate=el.lastChild;plate.append(R.kit[t.id].name);root.append(el);
-  const d={el,plate,stem:el.firstChild,pin:el.children[1]};labels.set(t,d);return d
+  const d={el,plate,stem:el.firstChild,pin:el.children[1]};labels.set(t.uid,d);return d
  }
- const resize=()=>{for(const d of labels.values())d.w=0};
+ let keys,orb;
+ const resize=()=>{keys=null;for(const d of labels.values())d.w=0};
  addEventListener('resize',resize);document.fonts.ready.then(resize);
  F.world.early.push(()=>{
-  const W=innerWidth,H=innerHeight,p=F.pos,active=[],hot=cards.hot>0||B.quiet>0;
-  root.hidden=!!F.fallen||F.rig.mode!=='game';if(root.hidden||document.body.classList.contains('bare'))return;
+  const W=innerWidth,H=innerHeight,active=[],bare=document.body.classList.contains('bare');
+  const pickup=!F.fallen&&B.can&&!A.pick&&R.near(F.pos);
+  for(const [uid,d] of labels)if(!R.things.some(t=>t.uid===uid)){d.el.remove();labels.delete(uid)}
   for(const t of R.things){
-   const d=labels.get(t)||label(t),a=t.at,dist=a?Math.hypot(a.x-p.x,a.z-p.z):Infinity;
-   const point=dist<9&&project(a);
-   if(!point||point[0]<16||point[0]>W-16||point[1]<76||point[1]>H-90){
-    if(!d.el.hidden)d.el.hidden=true;d.side=0;continue
+   const d=labels.get(t.uid)||label(t),point=!bare&&t.at&&project(t.at);
+   if(!point||point[0]<0||point[0]>=W||point[1]<0||point[1]>=H){
+    if(!d.el.hidden){d.el.hidden=true;delete d.plate.dataset.relicUid}
+    d.side=0;continue
    }
    if(d.el.hidden)d.el.hidden=false;
-   [d.x,d.y]=point;d.el.style.transform=`translate(${d.x}px,${d.y}px)`;
-   const near=B.near===t;
+   if(!d.plate.hasAttribute('data-relic-uid'))d.plate.dataset.relicUid=String(t.uid);
+   d.x=Math.round(point[0]);d.y=Math.round(point[1]);d.el.style.transform=`translate(${d.x}px,${d.y}px)`;
+   const near=pickup===t;
    if(near!==d.near){d.plate.classList.toggle('near',near);d.near=near;d.w=0}
-   d.el.style.opacity=Math.min(1,(9-dist)/2)*(hot&&!near ? .46 : 1);
-   d.show=near||!hot;active.push(d)
+   active.push(d)
   }
   if(!active.length)return;
   const boxes=[[0,0,W,72],[0,H-108,W,H]];
   if(F.hud.shown)boxes.push([W/2-340,H-195,W/2+340,H]);
-  if(F.hud.keys.style.opacity!=='0')boxes.push([0,H-196,335,H]);
+  if(!keys){
+   const k=F.hud.keys.getBoundingClientRect(),hp=F.hud.r.querySelector('#hp').getBoundingClientRect();
+   keys=[0,k.top-4,k.right+4,k.bottom+4];orb=[0,hp.top-20,Math.max(hp.right,cards.icon.getBoundingClientRect().right)+8,H]
+  }
+  boxes.push(orb);if(F.hud.keys.style.opacity!=='0')boxes.push(keys);
   // The camera and cards have moved since Wielding placed its tags.
   // Refresh only its silhouette. room() would erase the weapon labels.
   const wield=A.wield;
@@ -137,27 +138,21 @@ export function groundLabels(B){
    const a=project(t),b=project(t,t.h||2);if(!a||!b)continue;
    const r=Math.max(22,(a[1]-b[1])*(t.r||.6)/(t.h||2));
    boxes.push([a[0]-r,b[1]-6,a[0]+r,a[1]+7]);
-   // Don't pin a distant drop to a face when the camera lines them up.
-   for(const d of active)if(!d.near&&Math.abs(d.x-a[0])<r&&d.y>b[1]-6&&d.y<a[1]-r)d.el.hidden=true
   }
   active.sort((a,b)=>b.near-a.near);
   for(const d of active){
-   if(d.el.hidden)continue;
    // Test the small pin against the discs themselves so it can still
    // sit in a gap between his cloak and a raised weapon.
-   d.pin.hidden=boxes.some(([a,b,c,e])=>d.x+12>a&&d.x-12<c&&d.y+12>b&&d.y-12<e)||
+   d.pin.hidden=d.x<13||d.x>W-13||boxes.some(([a,b,c,e])=>d.x+12>a&&d.x-12<c&&d.y+12>b&&d.y-12<e)||
     wield.him.some(([x,y,r])=>(d.x-x)**2+(d.y-y)**2<(r+15)**2);
    if(!d.pin.hidden)boxes.push(d.anchor=[d.x-11,d.y-11,d.x+11,d.y+11]);
-   if(d.show&&!d.w){d.w=d.plate.offsetWidth;d.h=d.plate.offsetHeight}
+   if(!d.w){d.w=d.plate.offsetWidth;d.h=d.plate.offsetHeight}
   }
   silhouette(wield.him,boxes);
   // Later rows and their stems pass behind the first plate, especially G.
   for(const [i,d] of active.entries()){
-   if(d.el.hidden)continue;
    d.el.style.zIndex=active.length-i;
-   const placed=d.show&&place(d,boxes,W,H);
-   d.plate.style.visibility=placed?'':'hidden';
-   if(!placed)d.stem.hidden=true
+   place(d,boxes,W,H)
   }
  })
 }
