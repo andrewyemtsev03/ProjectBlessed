@@ -1,4 +1,4 @@
-// The cards of the relics and the icon by the health bar (js/relic-cards.js). Taken into test.mjs. Names: <crow|serpent|pack>-card (two sizes of window: a card, two side by side, an enemy close by), pack-card-words (they can be read over noon sand), pack-icon.
+// The cards of the relics and the equipped icon (js/relic-cards.js). Taken into test.mjs. Names: <crow|serpent|pack>-card (two sizes of window: a card, two side by side, an enemy close by), pack-card-words (they can be read over noon sand), pack-icon.
 // As if every relic's skill were there already: SKILL gives those that have none yet a stand-in that does nothing, for these tests alone.
 import sharp from 'sharp';const J=JSON.stringify,T={};export default T;
 const READY=async()=>{const F=FIGHT,A=ARMS,R=A.skills.relic;F.told.met=1;for(const k of ['regard','glance','crash'])F.told[k]=1;const out={kit:Object.keys(R.kit),lie:R.things.map(t=>t.id),coming:Object.entries(A.kit.coming).filter(([k])=>!R.kit[k]).map(([k,q])=>[k,q.card?.picture])};
@@ -22,7 +22,50 @@ for(const e of ['crow','serpent','pack'])T[e+'-card']=async(p,ok)=>{const k=awai
   ok(`${w}: nobody awake: the card stands`,r.before.on)}
  const f=await p.evaluate(async e=>{const F=FIGHT,M=F.him,R=ARMS.skills.relic,o={big:0,small:0,none:0};delete M.step;M.wake?.()||M.targets()[0]?.hurt({dmg:1,way:[1,0],weight:.1,p:[F.pos.x,1,F.pos.z],strike:{dir:1}});F.auto=()=>{F.hp=100;F.safe=9;const T=M.targets(),q=T.length?T.reduce((a,b)=>Math.hypot(a.x-F.pos.x,a.z-F.pos.z)<Math.hypot(b.x-F.pos.x,b.z-F.pos.z)?a:b):F.f,d=Math.hypot(q.x-F.pos.x,q.z-F.pos.z);return d>5?[(q.x-F.pos.x)/d,(q.z-F.pos.z)/d]:[0,0]};await RULES(20,()=>CARD.near()&&(M.shown()||M.s?.state==='fight'));F.auto=()=>{F.hp=100;F.safe=9;return[0,0]};
    for(let i=0;i<14;i++){LAY('hanged_hand',F.pos.x+.5,F.pos.z+.4);await PLAY(.3);const s=SEES();if(s.on)o.big++;else if(s.tags.join().startsWith(CARD.entry('hanged_hand').name)&&/G/.test(s.tags.join()))o.small++;else o.none++}/* he has beaten him */o.state=F.f.state;return o},e);ok('an enemy close by: never the card, only its small name with the key',!f.big&&f.small>11,J(f))};
-T['pack-icon']=async(p,ok)=>{await p.evaluate(READY);await p.setViewportSize({width:1280,height:720});const r=await p.evaluate(async()=>{const F=FIGHT,R=ARMS.skills.relic,o={};F.him.step=()=>{};F.auto=()=>[0,0];HAS(null);F.reset(F.spots.again);await PLAY(.2);o.none=SEES();HAS('hanged_hand');await PLAY(.2);o.has=SEES();return o});await p.keyboard.press('KeyF');const u=await p.evaluate(async()=>{const o={},R=ARMS.skills.relic;await PLAY(.3);o.used=SEES();return o});await p.keyboard.press('KeyF');const no=await p.evaluate(()=>document.querySelector('#socket').classList.contains('no'));const q=await p.evaluate(async()=>{const o={},R=ARMS.skills.relic;await PLAY(.4);R.held.left=30;await PLAY(.02);o.half=SEES();R.held.left=.1;let n=0,was='';new MutationObserver(()=>{const c=document.querySelector('#socket').classList.contains('ready');if(c&&!was)n++;was=c}).observe(document.querySelector('#socket'),{attributes:true});await PLAY(1.5);o.ready=SEES();o.flashes=n;HAS('stagger_ring');await PLAY(.2);o.old=SEES();return o});
+T['pack-icon']=async(p,ok)=>{
+ await p.evaluate(READY);await p.setViewportSize({width:1280,height:720});
+ const paired=await p.evaluate(()=>{
+  window.ICON=()=>{
+   const view=SEES();
+   if(!FIGHT.V.r.isWebGPURenderer)return view;
+   // Measure the actual liquid mask against the glass, independently of the cooldown variable.
+   const k=document.querySelector('#socket'),reading=k.querySelector('.reading'),lit=k.querySelector('.lit');
+   const glass=document.querySelector('#hp-glass path').getBBox(),level=k.querySelector('#relic-level path').getBBox();
+   const bottom=glass.y+glass.height,fill=level.y+level.height>=bottom?Math.min(1,(bottom-level.y)/glass.height):0;
+   const timer=k.querySelector('em'),cue=getComputedStyle(reading,'::after').content;
+   Object.assign(view.icon,{fill,label:k.getAttribute('aria-label'),key:reading.querySelector('kbd').checkVisibility()?reading.querySelector('kbd').innerText:'',
+    seconds:timer.checkVisibility()?timer.innerText:'',ready:reading.checkVisibility()&&cue==='"Ready"',
+    picture:lit.checkVisibility()?getComputedStyle(lit).backgroundImage:'',named:getComputedStyle(k,'::after').content});
+   return view
+  };
+  return !!FIGHT.V.r.isWebGPURenderer
+ });
+ const r=await p.evaluate(async()=>{const F=FIGHT;F.him.step=()=>{};F.auto=()=>[0,0];HAS(null);F.reset(F.spots.again);await PLAY(.2);
+  const none=ICON();HAS('hanged_hand');await PLAY(.2);return{none,has:ICON(),name:CARD.entry('hanged_hand').name,oldName:CARD.entry('stagger_ring').name}});
+ await p.keyboard.press('KeyF');const u=await p.evaluate(async()=>{await PLAY(.3);return{used:ICON()}});
+ await p.keyboard.press('KeyF');const no=await p.evaluate(()=>document.querySelector('#socket').classList.contains('no'));
+ const q=await p.evaluate(async()=>{
+  const R=ARMS.skills.relic;await PLAY(.4);R.held.left=30;await PLAY(.02);const half=ICON();R.held.left=.1;
+  let flashes=0,was=false;const k=document.querySelector('#socket'),watch=new MutationObserver(()=>{const c=k.classList.contains('ready');if(c&&!was)flashes++;was=c});
+  watch.observe(k,{attributes:true,attributeFilter:['class']});await PLAY(1.5);watch.disconnect();
+  const ready=ICON();HAS('stagger_ring');await PLAY(.2);return{half,ready,flashes,old:ICON()}
+ });
+ if(paired){
+  const {bar,W,H,icon:empty}=r.none,held=r.has.icon,used=u.used.icon,half=q.half.icon,ready=q.ready.icon,old=q.old.icon;
+  const edge=(a,b)=>Math.abs(a-b)<=5,full=k=>k.see&&k.key==='F'&&k.ready&&!k.seconds&&k.fill===1&&k.part===1;
+  ok('health and relic glass stay in opposite bottom corners',edge(bar[0],0)&&edge(bar[3],H)&&edge(empty.box[2],W)&&edge(empty.box[3],H)&&
+   J(bar)===J(r.has.bar)&&J(empty.box)===J(held.box)&&!over(bar,held.box)&&held.box[2]-held.box[0]>=64,J([bar,empty.box,held.box]));
+  ok('empty glass has no icon, key, countdown or ready cue',empty.see&&empty.cls==='empty'&&empty.label==='No relic'&&!empty.picture&&!empty.key&&!empty.ready&&!empty.seconds&&!empty.fill&&!r.none.words,J(empty));
+  ok('equipped glass shows the painted icon, F and Ready',full(held)&&held.label===r.name&&held.picture.includes('hanged-hand-icon.webp')&&!r.has.words,J(held));
+  const waiting=(k,n)=>k.see&&k.key==='F'&&k.seconds===n+'s'&&!k.ready&&/waits/.test(k.cls)&&Math.abs(k.fill-k.part)<.02;
+  ok('F drains the glass and starts the countdown',waiting(used,60)&&used.part<.02,J(used));
+  ok('F too soon: a red blink',no);
+  ok('half the cooldown fills half the glass',waiting(half,30)&&Math.abs(half.part-.5)<.01,J(half));
+  ok('one ready transition, full glass and no countdown',q.flashes===1&&/ready/.test(ready.cls)&&full(ready),J([q.flashes,ready]));
+  ok('a relic without a card shows its name in the glass',full(old)&&/named/.test(old.cls)&&old.label===r.oldName&&old.named===J(r.oldName)&&!old.picture&&!q.old.words,J(old));
+  return
+ }
+ // WebGL keeps the bar and the separate icon.
  ok('without a relic no icon, the bar where it always was',!r.none.icon.see&&r.none.words&&r.none.bar[0]===46,J([r.none.icon.see,r.none.bar]));ok('with one: at least 64 pixels, with its key, beside the bar and not over it, the words over his hands step back',r.has.icon.see&&r.has.icon.text==='F'&&r.has.icon.box[2]-r.has.icon.box[0]>=64&&!over(r.has.icon.box,r.has.bar)&&!r.has.words,J([r.has.icon,r.has.bar]));
  ok('used: dark, empty, the seconds',/waits/.test(u.used.icon.cls)&&u.used.icon.text.startsWith('60')&&u.used.icon.part<.02,J(u.used.icon));ok('F too soon: a red blink',no);ok('it fills from below',Math.abs(q.half.icon.part-.5)<.01&&q.half.icon.text.startsWith('30'),J(q.half.icon));ok('ready: one flash, no number',q.flashes===1&&/ready/.test(q.ready.icon.cls)&&q.ready.icon.text==='F'&&q.ready.icon.part===1,J([q.flashes,q.ready.icon]));ok('a relic without a card keeps the plain words',!q.old.icon.see&&q.old.words,J(q.old.icon))};
 // how much brighter the letters are than what lies right behind them, as in pack-words (faults.mjs): 4.5 is the common measure
