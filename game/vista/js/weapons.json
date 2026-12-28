@@ -104,9 +104,9 @@
   "hanged_hand": {"name": "Hanged Man's Hand", "says": "his shadow runs out like black water, and the hands in it hold whoever he faces", "cooldown": 60, "card": {"picture": "assets/relics/cards/hanged-hand", "text": "Giant dead arms rise out of your shadow and seize the enemy. They hold its head down before you for 4 seconds."}, "body": {"scale": 1.5, "lathe": [[0, 0], [0.030, 0.003], [0.026, 0.05], [0.021, 0.11], [0.027, 0.15], [0.040, 0.18], [0.038, 0.22], [0.016, 0.25], [0.010, 0.31], [0, 0.33]], "rings": [[0.030, 0.007, 0.105], [0.031, 0.007, 0.118], [0.030, 0.007, 0.131]]}, "clip": "stagger_ring", "clip_two": "thorn_ring", "free": 0.62, "end": 0.80, "events": [
    {"t": 0.27, "do": "hands", "reach": 14, "seize": 15, "arms": 12, "for": 4, "lay": 2.3, "drag": 3.4, "damage": [14, 20], "weight": 5, "stop": 0.07}
   ]},
-  "stomp": {"name": "The Stomp", "says": "he stamps, and the ground sinks under him", "cooldown": 45, "card": {"picture": "assets/relics/cards/stomp", "text": "You stamp a crater into the ground. A wall of earth races outwards and strikes down everything around you."}, "body": {"scale": 1.5, "rings": [[0.125, 0.026, 0.018], [0.075, 0.012, 0.03]], "studs": [6, 0.105, 0.03]}, "clip": "stagger_ring", "clip_two": "thorn_ring", "free": 1.05, "end": 1.35, "events": [
-   {"t": 0.45, "do": "stomp", "own": true},
-   {"t": 0.62, "do": "ring", "own": true, "reach": 14, "speed": 26, "damage": [200, 240], "weight": 6, "stop": 0.04}
+  "stomp": {"name": "The Stomp", "says": "he stamps, and the ground sinks under him", "cooldown": 45, "card": {"picture": "assets/relics/cards/stomp", "text": "You stamp a crater into the ground. A wall of earth races outwards and strikes down everything around you."}, "body": {"scale": 1.5, "rings": [[0.125, 0.026, 0.018], [0.075, 0.012, 0.03]], "studs": [6, 0.105, 0.03]}, "clip": "stomp", "clip_two": "thorn_stomp", "free": 1.20, "end": 1.50, "events": [
+   {"t": 0.60, "do": "stomp", "own": true},
+   {"t": 0.77, "do": "ring", "own": true, "reach": 14, "speed": 26, "damage": [200, 240], "weight": 6, "stop": 0.04}
   ]}
  }
 }
