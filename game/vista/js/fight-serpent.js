@@ -7,23 +7,24 @@
 import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {createSerpent,DEATH} from './serpent.js';import {Hunt} from './serpent-hunt.js';
 /* ALL HER NUMBERS. Metres, seconds, health; he has 100 and runs 4.6 m/s */
 export const RULES={
- hp:{ice:900,fire:900},
+ hp:{ice:1000,fire:1000},
  /* what a stroke counts for, by where it lands: a head that lies there, a head that does not, the neck behind it, her body */part:{open:1,skull:.4,neck:.22,body:.10},
  /* what a stroke on a head that is down does to the other one: they are one beast */share:.5,
  down:9,/* a head at nothing lies so long */broken:.6,/* and then does so much of its harm */
  turn:.45,/* either head below this share of its life: the second half begins */tempo:1.13,/* how much quicker she is from then on */
- dmg:{bite:22,slam:26,sweep:18,shove:10,rush:14,crush:24},throw:{bite:1.25,slam:1.1,sweep:1.35,shove:.9,rush:1.1,crush:.9},
+ dmg:{bite:21,slam:25,sweep:16,shove:9,rush:12,crush:22},throw:{bite:1.25,slam:1.1,sweep:1.35,shove:.9,rush:1.1,crush:.9},
+ loop:1.7,/* a loop only hurts from here on: what brushes him before, while she throws herself round, pushes him */
  body:.28,/* how wide he is for all of it */roll:.42,/* a roll goes through or over it that long */
- breath:{every:.25,ice:2,fire:5,from:1.2},
- ground:{cold:14,burn:[3.5,8],/* in the bare ring, in the wheat */every:.4,harm:4,ring:13},
+ breath:{every:.25,ice:2,fire:4,from:1.2},
+ ground:{cold:14,burn:[3.5,8],/* in the bare ring, in the wheat */every:.45,harm:3,ring:13},
  steam:{T:3,r:2.4,apart:1.7,blind:.35},
- chill:{breath:.95,ground:.42,off:.34,warm:1.6,slow:.42,every:.6,harm:3},/* so much frost a second on him, so much off again, how much slower he is when he is white, and what it then takes from him */
+ chill:{breath:.95,ground:.42,off:.34,warm:1.6,slow:.42,every:.8,harm:2},/* so much frost a second on him, so much off again, how much slower he is when he is white, and what it then takes from him */
  wake:{ring:13.2,rest:2.6,again:2.0},/* she looks at him so long before the first blow: woken from sleep, woken again */
  rest:[1.0,.55],/* between two blows: first half, second half */alone:2.2,/* and while one head lies there */
  heal:{after:20,a:.015},/* asleep so many seconds, then this share of her life a second */
  far:46,reach:14};
 /* what she chooses from: how likely, from where (metres from the nearer free head), how long until the same again. two: needs both heads. half: 2 only in the second */
-const MENU=[{n:'bite',w:4,d:[2.2,13.5]},{n:'breath',w:2.1,d:[3,11.5],again:7},{n:'slam',w:1.7,d:[2,10],again:5},{n:'sweep',w:2,near:4.6,again:6},{n:'loop',w:1.4,d:[3,13],again:15},{n:'twin',w:3,d:[2,12.5],two:12.5,half:2,again:6},{n:'cross',w:2.6,d:[3,11.5],two:12,half:2,again:11},{n:'swap',w:.7,d:[2,13],half:2,again:16}];
+const MENU=[{n:'bite',w:4,d:[2.2,13.5]},{n:'breath',w:2.1,d:[3,11.5],again:7},{n:'slam',w:1.7,d:[2,10],again:5},{n:'sweep',w:2,near:4.6,again:6},{n:'loop',w:1.4,d:[5,13],again:15},{n:'twin',w:3.4,d:[2,13.5],two:14.5,half:2,again:6},{n:'cross',w:3.2,d:[2.5,13.5],two:15,half:2,again:11},{n:'swap',w:.7,d:[2,13],half:2,again:16}];
 const R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},W=RULES,EL=['ice','fire'];
 
 /* ---- her body, her two lamps, where he comes in ---- */
@@ -40,15 +41,15 @@ class Ground{
  burning(x,z){const i=this.id(x,z);return i<0?0:1-ss(.6,1,(this.t-this.B[i])/this.burnT(x,z))}
  steam(x,z){let k=0;for(const s of this.S){const u=(this.t-s.t)/W.steam.T;k=Math.max(k,(1-ss(.6,1,Math.hypot(x-s.x,z-s.z)/W.steam.r))*ss(0,.08,u)*(1-ss(.7,1,u)))}return k}
  // one round place she breathes on. Gives back a new burst of steam, or nothing
- lay(x,z,r,fire){const c=this.c;let met=null;for(let a=-r;a<=r;a+=c)for(let b=-r;b<=r;b+=c){if(a*a+b*b>r*r)continue;const X=x+a,Z=z+b,i=this.id(X,Z);if(i<0)continue;const other=fire?this.cold(X,Z):this.burning(X,Z);if(other>.25){this.C[i]=this.B[i]=-99;met=[X,Z]}else(fire?this.B:this.C)[i]=this.t}
-  return met?this.burst(...met):null}
+ lay(x,z,r,fire){const c=this.c;let mx=0,mz=0,m=0;for(let a=-r;a<=r;a+=c)for(let b=-r;b<=r;b+=c){if(a*a+b*b>r*r)continue;const X=x+a,Z=z+b,i=this.id(X,Z);if(i<0)continue;const other=fire?this.cold(X,Z):this.burning(X,Z);if(other>.25){this.C[i]=this.B[i]=-99;mx+=X;mz+=Z;m++}else(fire?this.B:this.C)[i]=this.t}
+  return m?this.burst(mx/m,mz/m):null}
  burst(x,z){if(this.S.some(s=>this.t-s.t<1.2&&Math.hypot(s.x-x,s.z-z)<W.steam.apart))return null;const s={x,z,t:this.t};this.S.push(s);return s}
  step(dt){this.t+=dt;this.S=this.S.filter(s=>this.t-s.t<W.steam.T)}
 }
 
 export class Mind extends Foe{
  constructor(F){super(F);const s=this.s=this.body;this.max=W.hp.ice+W.hp.fire;this.words={over:['Neither fire nor frost','Press R to face her again'],dead:['She coils up again','Every soul comes back']};this.own=new Ground();this.run=F.rule.SPEED;this.next=[];this.lampUp=[0,0];this.hunt=new Hunt(s,{far:W.far});this.lane={samples:Array.from({length:43},()=>[0,0,0,.5]),heavy:1};s.root.userData.lane=this.lane;s.onEvent(e=>this.heard(e));this.bars()}
- reset(){const s=this.s;s.sleep();this.own.clear();this.seen=new Set();this.through=new Set();this.used={};this.last='';this.phase=1;this.turning=false;this.wait=0;this.slept=0;this.chill=0;this.hop=0;this.tick={breath:0,ground:0,frost:0};this.lost=null;this.fresh=true;this.white=0;this.life={ice:{hp:W.hp.ice,down:0,broken:false},fire:{hp:W.hp.fire,down:0,broken:false}};this.F.rule.SPEED=this.run;
+ reset(){const s=this.s;s.sleep();this.own.clear();this.seen=new Set();this.through=new Set();this.used={};this.last='';this.phase=1;this.turning=false;this.wait=0;this.calm=false;this.slept=0;this.chill=0;this.hop=0;this.tick={breath:0,ground:0,frost:0};this.lost=null;this.fresh=true;this.white=0;this.life={ice:{hp:W.hp.ice,down:0,broken:false},fire:{hp:W.hp.fire,down:0,broken:false}};this.F.rule.SPEED=this.run;
   this.F.f={x:0,y:0,z:5,face:0,hp:this.max,state:'sleep',st:0,dead:false,r:.8,head:null,part:'body',near:9};this.F.world.own?.lanes?.clear();this.aim()}
  get ground(){const w=this.world;return this.given??=[w.own?.breath,w.own,w].find(o=>typeof o?.cold==='function'&&typeof o.burning==='function')||this.own}
  get tempo(){return this.phase>1&&this.s.state==='fight'?W.tempo:1}
@@ -83,12 +84,15 @@ export class Mind extends Foe{
   s.update(dt*this.tempo,{hero:this.lost});this.lampUp=s.lamps.map(l=>l.up);if(!f.dead)this.set(s.state);if(dt>0){this.hold(dt);if(!f.dead&&!F.fallen){this.blows();this.breath(dt);this.earth(dt)}}this.tracks();this.aim()}
  // her hide holds him, and pushes him when she comes; but nothing he does by himself gets him through. Over a sweep he can roll
  hold(dt){const s=this.s,p=this.pos,F=this.F,o=F.pos1,over=this.slip&&s.act==='sweep';if(over){const q=s.near(p.x,p.z);if(q.d<.4){this.hop=Math.max(this.hop,q.y+.7-p.y);if(!this.through.has('sweep'+s.sid)){this.through.add('sweep'+s.sid);this.note('through',{by:'sweep'})}}return}
-  const x=p.x,z=p.z;let q=s.near(p.x,p.z);if(q.d<.30){const was=s.near(o.x,o.z),go=Math.hypot(p.x-o.x,p.z-o.z);if(q.d<was.d){const k=Math.min(.30-q.d,go);p.x+=q.nx*k;p.z+=q.nz*k}}if(s.shove(p,dt)&&Math.hypot(p.x-x,p.z-z)>dt*1.5&&!(this.pushed>this.clock))this.pushed=this.clock+1,this.note('shoved');if(p.x!==x||p.z!==z)this.arena.keep(p,F.rule.R0,{x,z})}
+  const x=p.x,z=p.z;let q=s.near(p.x,p.z);if(q.d<.30){const was=s.near(o.x,o.z),go=Math.hypot(p.x-o.x,p.z-o.z);if(q.d<was.d){const k=Math.min(.30-q.d,go);p.x+=q.nx*k;p.z+=q.nz*k}}if((this.aside(dt)||s.shove(p,dt))&&Math.hypot(p.x-x,p.z-z)>dt*1.5&&!(this.pushed>this.clock))this.pushed=this.clock+1,this.note('shoved');if(p.x!==x||p.z!==z)this.arena.keep(p,F.rule.R0,{x,z})}
+
+ // a head that runs brushes him to the side; it does not carry him along on its nose
+ aside(dt){const s=this.s,p=this.pos;if(s.v<5&&!(s.act==='loop'&&!s.B?.shut))return false;const q=s.near(p.x,p.z),e=q.k<.5?0:1,run=s.act?s.B.e:s.drive.lead??s.way.lead;if(q.d>=.34||e!==run||(e?47-q.s:q.s)>10.6)return false;const N=s.necks[e],n=N.x.length-1,i=Math.max(1,Math.min(n,Math.round((e?q.s-36.5:10.5-q.s)/.5))),x=(N.x[i]-N.x[i-1]),z=(N.z[i]-N.z[i-1]),l=Math.hypot(x,z)||1,ux=z/l,uz=-x/l,c=(p.x-q.x)*ux+(p.z-q.z)*uz,k=(c<0?-1:1)*Math.min(dt*9,.34-q.d+.1);p.x+=ux*k;p.z+=uz*k;return true}
 
  /* ---- what she does ---- */
- rouse(){const s=this.s;if(s.state!=='sleep')return;if(this.fresh){s.play('wake');this.wait=W.wake.rest;this.note('wakes')}else this.again()}
+ rouse(){const s=this.s;if(s.state!=='sleep')return;if(this.fresh){s.play('wake');this.wait=W.wake.rest;this.calm=true;this.note('wakes')}else this.again()}
  // she was here a moment ago and has not forgotten him: no slow waking
- again(){const s=this.s;if(s.state==='sleep')s.ready();s.state='fight';s.move({mode:'hem',lead:0});for(const h of s.heads)s.play('threat',{head:h.name});s.wave(23,{k:.8,v:26});s.shiver=1;this.wait=W.wake.again;this.slept=0;this.note('wakes',{again:true})}
+ again(){const s=this.s;if(s.state==='sleep')s.ready();s.state='fight';s.move({mode:'hem',lead:0});for(const h of s.heads)s.play('threat',{head:h.name});s.wave(23,{k:.8,v:26});s.shiver=1;this.wait=W.wake.again;this.calm=true;this.slept=0;this.note('wakes',{again:true})}
  mind(dt){const s=this.s,p=this.pos,F=this.F,L=s.lair,far=Math.hypot(p.x-L.x,p.z-L.z),gone=!!F.fallen;
   if(s.state==='sleep'){if(!gone&&far<W.wake.ring)return this.rouse();if(this.fresh)return;this.slept+=dt;if(this.slept>W.heal.after){let full=true;for(const e of EL){const q=this.life[e];q.down=0;q.hp=Math.min(W.hp[e],q.hp+W.hp[e]*W.heal.a*dt);if(q.hp>W.hp[e]*.5)q.broken=false;full&&=q.hp>=W.hp[e]}this.f.hp=this.life.ice.hp+this.life.fire.hp;if(this.phase>1&&EL.every(e=>this.life[e].hp>W.hp[e]*(W.turn+.2)))this.phase=1;if(full){this.fresh=true;this.note('healed')}}return}
   if(s.state==='wake')return;
@@ -96,18 +100,18 @@ export class Mind extends Foe{
   if(s.state==='home'){if(far<30&&Math.min(...s.heads.map(h=>s.dist(h,p)))<18){s.move({mode:'chase'});this.wait=1;this.note('turns back')}return}
   if(far>W.far){if(s.act)return;s.move({mode:'home'});this.hunt.in=null;this.slept=0;this.note('gives up',{far:+far.toFixed(1)});return}
   const [a,b]=s.heads,down=s.heads.some(h=>h.act==='stun');this.wait-=dt;if(!s.act){if(down)s.drive.mode==='still'||s.move({mode:'still'});else this.hunt.ground(this.lost,far,Math.min(s.dist(a,p),s.dist(b,p)))}
-  if(this.wait>0||s.act||s.spent||this.ground.steam(p.x,p.z)>=W.steam.blind&&R()>dt*.5)return;
+  if(this.wait<=0)this.calm=false;if(this.wait>0||s.act||s.spent||this.ground.steam(p.x,p.z)>=W.steam.blind&&R()>dt*.5)return;
   if(this.turning){if(!down&&s.free(a)&&s.free(b)&&s.play('swap')){this.turning=false;this.wait=2.8;this.note('turns')}return}
   if(s.heads.some(h=>!s.free(h)&&h.act!=='stun'))return;
   const n=this.next.length?this.next[0]:this.choose(down);if(!n)return;const T=this.strike(n);if(!T)return;if(this.next.length)this.next.shift();this.last=n;this.used[n]=MENU.find(m=>m.n===n)?.again||0;this.wait=T/this.tempo*(n==='loop'?.95:.82)+(down?W.alone:W.rest[this.phase-1]*(.8+.5*R()));this.note('does',{n})}
  // the nearer head that is free, but not always the same
  head(){const s=this.s,p=this.pos,L=s.heads.filter(h=>s.free(h));if(L.length>1&&s.dist(L[0],p)<12.5&&s.dist(L[1],p)<12.5){const far=this.turnOf===undefined?null:1-this.turnOf;return L.find(h=>h.e===far)||L[0]}return L.sort((a,b)=>s.dist(a,p)-s.dist(b,p))[0]}
- choose(down){const s=this.s,p=this.pos,h=this.head();if(!h)return null;const d=s.dist(h,p),near=s.near(p.x,p.z).d,broken=this.life[h.name].broken,L=[];let sum=0;for(const m of MENU){if((m.half||1)>this.phase||(this.used[m.n]||0)>0||m.n===this.last&&m.n!=='bite')continue;if(m.d&&(d<m.d[0]||d>m.d[1])||m.near&&near>m.near)continue;if(down&&!['bite','slam','breath'].includes(m.n)||broken&&m.n==='breath')continue;if(m.two&&s.heads.some(h=>s.dist(h,p)>m.two||m.n==='cross'&&this.life[h.name].broken))continue;/* never a coil round one who has just been in one */if(m.n==='loop'&&s.closed>.2)continue;sum+=m.w;L.push(m)}
+ choose(down){const s=this.s,p=this.pos,h=this.head();if(!h)return null;const d=s.dist(h,p),near=s.near(p.x,p.z).d,broken=this.life[h.name].broken,L=[];let sum=0;for(const m of MENU){if((m.half||1)>this.phase||(this.used[m.n]||0)>0||m.n===this.last&&m.n!=='bite')continue;if(m.d&&(d<m.d[0]||d>m.d[1])||m.near&&near>m.near)continue;if(down&&!['bite','slam','breath'].includes(m.n)||broken&&m.n==='breath')continue;if(m.two&&s.heads.some(h=>s.dist(h,p)>m.two))continue;/* never a coil round one who has just been in one */if(m.n==='loop'&&s.closed>.2)continue;sum+=m.w;L.push(m)}
   let r=R()*sum;for(const m of L)if((r-=m.w)<0)return m.n;return null}
  strike(n){const s=this.s;if(n==='cross'){const a=s.play('breath',{head:'ice',side:1});if(!a)return 0;s.play('breath',{head:'fire',side:1,wait:.35});return a+.35}if(n==='bite'||n==='slam'||n==='breath'){const h=this.head();if(!h)return 0;this.turnOf=h.e;return s.play(n,{head:h.name})}return s.play(n)}
 
  /* ---- what it does to him ---- */
- blows(){const s=this.s,p=this.pos,F=this.F;for(const q of s.hits){if(q.kind==='breath'||this.seen.has(q.id))continue;if(q.y-p.y>1.7)continue;const X=q.x2-q.x,Z=q.z2-q.z,u=cl(((p.x-q.x)*X+(p.z-q.z)*Z)/(X*X+Z*Z||1)),dx=p.x-q.x-X*u,dz=p.z-q.z-Z*u,d=Math.hypot(dx,dz)||.01;if(d>=q.r+W.body)continue;
+ blows(){const s=this.s,p=this.pos,F=this.F;/* just awake she pushes him aside, but that is all */if(this.calm)return;for(const q of s.hits){if(q.kind==='breath'||this.seen.has(q.id)||q.kind==='rush'&&s.bt<W.loop)continue;if(q.y-p.y>1.7)continue;/* a head that runs hurts with the skull; the neck behind it only pushes, or no roll would be long enough */const X=q.x2-q.x,Z=q.z2-q.z,u=cl(((p.x-q.x)*X+(p.z-q.z)*Z)/(X*X+Z*Z||1),q.kind==='rush'||q.kind==='shove'?.6:0),dx=p.x-q.x-X*u,dz=p.z-q.z-Z*u,d=Math.hypot(dx,dz)||.01;if(d>=q.r+W.body&&!(q.kind==='crush'&&s.ringed(p)))continue;
    if(this.slip){if(!this.through.has(q.id)){this.through.add(q.id);this.note('through',{by:q.kind})}continue}
    const L=this.life[q.head],dmg=Math.round(W.dmg[q.kind]*(L?.broken?W.broken:1)),k=q.kind==='sweep'||q.kind==='rush'||q.kind==='shove'?.8:.25;let x=dx/d*(1-k)+(q.dir[0]||0)*k,z=dz/d*(1-k)+(q.dir[1]||0)*k;const l=Math.hypot(x,z)||1;this.seen.add(q.id);if(F.wound(x/l,z/l,{big:W.throw[q.kind],dmg,again:false,as:{bite:'flung',sweep:'flung',slam:'crushed',crush:'crushed'}[q.kind]}))this.note('hit',{by:q.kind,head:q.head,hp:F.hp});return}}
  // harm that does not stop him; the last of it does
@@ -115,7 +119,7 @@ export class Mind extends Foe{
  // in the cone: a sector, from the mouth out
  inCone(b,x,z){const dx=x-b.origin.x,dz=z-b.origin.z,d=Math.hypot(dx,dz),l=Math.hypot(b.dir.x,b.dir.z)||1;return d>W.breath.from&&d<b.reach&&Math.abs(Math.atan2(dx*b.dir.z-dz*b.dir.x,dx*b.dir.x+dz*b.dir.z))<b.half+W.body/d&&l>0}
  breath(dt){const s=this.s,p=this.pos,G=this.ground;this.cone=null;this.tick.breath-=dt;for(const h of s.heads){const b=h.breath;if(!b.on||b.k<.35)continue;const fire=h.e===1,l=Math.hypot(b.dir.x,b.dir.z)||1,ux=b.dir.x/l,uz=b.dir.z/l;
-   /* what it leaves on the ground */if(G===this.own)for(let m=2.6;m<b.reach;m+=1.5){const q=G.lay(b.origin.x+ux*m,b.origin.z+uz*m,Math.max(.5,m*Math.tan(b.half)*.9),fire);if(q)this.steams(q)}
+   /* what it leaves on the ground */if(G===this.own)for(let m=2.6;m<b.reach;m+=1.5){const q=G.lay(b.origin.x+ux*m,b.origin.z+uz*m,Math.max(.5,m*Math.tan(b.half)*.9),fire);if(q){this.note('steam',{x:+q.x.toFixed(1),z:+q.z.toFixed(1)});this.steams(q)}}
    if(this.inCone(b,p.x,p.z)&&!this.slip){this.cone=h.name;if(!fire)this.chill=Math.min(1,this.chill+dt*W.chill.breath);if(this.tick.breath<=0){this.tick.breath=W.breath.every;this.scald(fire?W.breath.fire:W.breath.ice,'breath_'+h.name,ux,uz)}}}}
  // cold ground, burning ground, and the frost on him
  earth(dt){const p=this.pos,F=this.F,G=this.ground,T=this.tick,c=G.cold(p.x,p.z),b=G.burning(p.x,p.z);this.on={c,b};T.ground-=dt;T.frost-=dt;if(b>.3&&T.ground<=0){T.ground=W.ground.every;this.scald(W.ground.harm,'ground',0,1)}
@@ -129,7 +133,7 @@ export class Mind extends Foe{
   s.heads.forEach((h,e)=>{const m=this.marks?.[e],B=h.breath;if(!m)return;m.off=!B.on||B.k<.35||this.ground!==this.own;if(m.off)return;const l=Math.hypot(B.dir.x,B.dir.z)||1;m.samples.forEach((q,i)=>{const d=2.6+i*1.6;q[0]=B.origin.x+B.dir.x/l*d;q[1]=B.origin.z+B.dir.z/l*d;q[2]=Math.max(.5,d*Math.tan(B.half)*.85)})})}
  near(x,z,R0=20){const p=this.pos;return cl(1-Math.hypot(p.x-x,p.z-z)/R0)}
  dust(x,z,n,r,v=2){const g=this.fx.g,y=this.s.ground(x,z);for(let i=0;i<n;i++){const a=R()*TAU,q=r*(.4+.7*R());g.puff(x+Math.sin(a)*q,y+.12,z+Math.cos(a)*q,Math.sin(a)*v*R(),.3+R()*.9,Math.cos(a)*v*R(),.7+R()*.8,.25+R()*.4,.34,.3)}for(let i=0;i<n*4;i++){const a=R()*TAU,q=r*(.4+.7*R());g.bit(x+Math.sin(a)*q,y+.06,z+Math.cos(a)*q,Math.sin(a)*v*(.4+R()),1+R()*3.4,Math.cos(a)*v*(.4+R()),.5+R()*.7,.006+R()*.008,i%3?4:2,1)}}
- steams(q){const g=this.fx.g,y=this.s.ground(q.x,q.z);this.note('steam',{x:+q.x.toFixed(1),z:+q.z.toFixed(1)});this.snd.cue('crow/crowfold',{at:[q.x,q.z],r:.45,g:.8});for(let i=0;i<14;i++){const a=R()*TAU,r=R()*W.steam.r*.7;g.puff(q.x+Math.sin(a)*r,y+.3+R()*.9,q.z+Math.cos(a)*r,Math.sin(a)*1.3,.9+R()*1.2,Math.cos(a)*1.3,1.8+R()*1.4,.7+R()*.6,.62,.1)}}
+ steams(q){const g=this.fx.g,y=this.s.ground(q.x,q.z);this.snd.cue('crow/crowfold',{at:[q.x,q.z],r:.45,g:.8});for(let i=0;i<14;i++){const a=R()*TAU,r=R()*W.steam.r*.7;g.puff(q.x+Math.sin(a)*r,y+.3+R()*.9,q.z+Math.cos(a)*r,Math.sin(a)*1.3,.9+R()*1.2,Math.cos(a)*1.3,1.8+R()*1.4,.7+R()*.6,.62,.1)}}
  show(raw,dt){const s=this.s,g=this.fx.g,p=this.pos,H=this.F.hero;this.hudStep(raw);
   /* over the neck that sweeps by he goes with a leap */this.hop*=Math.exp(-raw*9);if(this.hop>.02){H.root.position.y+=Math.min(1.5,this.hop);H.root.updateMatrixWorld(true)}
   if(!(dt>0))return;
