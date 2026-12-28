@@ -342,20 +342,22 @@ Seconds, counted from the moment the foot strikes (T):
 
 | T | |
 |---|---|
-| -.45 (`STOMP.lift`) | the leg goes up |
+| -.60 (`STOMP.lift`) | the leg goes up |
 | 0 | THE MOMENT OF IMPACT. The plate under the foot cracks and gives a hand's breadth |
 | .17 (`hush`) | the weight: the middle falls, rings of slabs are flung up one after the other (`run` 24 m a second), the wave runs out to 14 m |
 | .7 to 1.1 | slabs and head-sized clods in the air, the curtain of soil at its highest; from here on he can be seen again |
 | 2.5 | the last clod lies |
 | 6.1 to 10.6 (`heal`, `whole`) | the ground closes |
 
-**For whoever animates the stamp (Hugo):** the moment of impact has not moved. `STOMP.lift` is still .45 s and `hush` still .17 s; only `heal` and `whole` are later than in the first version. He sinks 1.7 m between T .17 and .55; his feet are set on the slabs by `F.body.ground`.
+**For whoever animates the stamp (Hugo):** the moment of impact is yours: `STOMP.lift` is .60 s, the `hits` of your clips, and T 0 is the sole on the ground. `hush` is still .17 s; only `heal` and `whole` are later than in the first version. He sinks 1.7 m between T .17 and .55; his feet are set on the slabs by `F.body.ground`.
 
 What flies: clods, 64 of them as big as a head (`stomp-clod.wgsl`), thrown and falling by their weight, worked out beforehand so that none of the big ones crosses the line from the eye to him; soil in some 700 fingers of 200 lumps (`Crater.sprays`, `stomp-crumb.wgsl`), the tall ones in a crown round the edge of the hole. The dust comes .2 s behind it, thin between the eye and him, thicker behind him, and it is laid over the settled picture after the temporal pass, which would keep it for a second.
 
 In the wheat: every stalk rides on the slab its root is in, or is torn out and grows back while the ground closes (`stomp-wheat.wgsl`, taken in by `wheat.wgsl`; `world.pit.under` hands over the numbers). The ring of fire goes out over the hole and eats its way back along its own line until T 12.6: `own.blaze.smother(x, z, r)` in `field-fire.js`, r = 0 lights all of it again. The wave stands in `frame.uShockB` with a **negative** strength: `gale()` in `shock.wgsl` (stalks, flames) hears it, `shock()` (the serpent's mist, the smoke) does not, because there it stirred up a brown fog over the whole blow.
 
 On the serpent: only what she offers is used. `lain(s)` lets her body sink into the hole (`Crater.bowl`, a smooth one without steps) and keeps the slabs under her down; `meets()` breaks the wave against her side, five rows of her body at a time, with frost off the cold half and ash off the hot one; `falls(e)` answers her `ground_hit` with a ring of earth where a head comes down.
+
+What it costs (RTX 4070, 2560 x 1440, High, card at 3 % before the run, a still enemy; the whole picture takes 6.3 ms without it): +.5 ms at the blow, +1.0 at T .96, +1.16 at the worst (T 1.19), +.8 in the open crater; .8 to 2 ms of the processor; one picture of 19 ms at the blow. Nothing when it does not run.
 
 `enemy.thrown({from, k})`: the wave has reached this enemy. `from` is where the foot struck, `k` how hard (1 beside it, .34 at 14 m). Optional; the Bellwraith shows one way (`fight-bellwraith.js`).
 
