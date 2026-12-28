@@ -26,5 +26,10 @@ const $=s=>document.querySelector(s),KEY='1234567890-=[]UBIOJKL;'.split(''),CODE
 const wait=setInterval(()=>{const V=window.VIEW;if(!V||!window.VISTA?.ready)return;clearInterval(wait);let i=0;for(const [n,t] of Object.entries(V.moves)){const b=document.createElement('button'),k=KEY[i++]||'';b.innerHTML='<i></i> ';b.firstChild.textContent=k;b.append(t);b.onclick=()=>{V.show(n);$('#view').focus()};$('#btn').append(b,document.createElement('br'));const c=CODE[k]||(/\d/.test(k)?'Digit':'Key')+k;if(k)addEventListener('keydown',e=>{if(e.code===c&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)V.show(n)})}},200);
 let slow=false;addEventListener('keydown',e=>{if(e.code==='KeyX'&&!e.repeat&&window.VIEW){slow=!slow;VIEW.slow=slow?.25:1}});
 </script>
+<script type="module">
+// how she sounds: the one call the fight makes too
+import {hear} from './js/serpent-sound.js';
+const w=setInterval(()=>{if(window.VIEW?.s&&window.VISTA?.ready&&VISTA.ear){clearInterval(w);window.VOICE=hear(VIEW.s,VISTA.ear)}},100);
+</script>
 <script type="module" src="./gpu/main.js"></script>
 </body></html>
