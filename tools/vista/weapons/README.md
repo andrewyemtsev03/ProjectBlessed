@@ -11,7 +11,7 @@ Left click: the left hand's next strike. Right click: the right hand's. Q takes 
 | `js/weapons-fight.js` | puts them into a Fight (`fight.js`) from outside |
 | `js/relics.js` | the rules of the relics: one carried, its cooldown, the step, the burning way, the ring |
 | `js/weapons-skills.js` | puts both buttons together and the relics into an armed Fight: `skills(arms)` |
-| `js/weapons-plain.js` | stand-in: what is seen and heard of them until the real effects exist |
+| `js/weapons-plain.js` | what is heard of them, the jolts, and plain stand-ins for the eye. On WebGPU the combined moves have their real effects (`fx.pairs`, `gpu/pair-fx.js`) and the stand-ins for them stay away; the older WebGL page and the relics still show them |
 | `js/weapons-page.js`, `gpu-weapons.html` | the try-out page: things on the ground, figures, prompts, readout |
 
 ## Rhythm

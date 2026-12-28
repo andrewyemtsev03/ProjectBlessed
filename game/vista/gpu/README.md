@@ -263,6 +263,22 @@ What an effect is on this renderer:
 
 **Where a file of an enemy can hook in** (all lists on `world`): `early(encoder)` before the shadows; `lays(pass)` adds light onto the lit picture, before haze and smoothing; `shine(pass,depth)` adds onto the finished one; `clear {on(),draw(pass,depth,picture)}` for glass; `aside` shadow maps that leave somebody out (then `world.setTier(world.tier)`). `userData.noShadow`, `userData.lamp=i` (not in that lamp's map), `userData.shadowRoot` (falls on its own).
 
+### The combined moves
+
+`pair-fx.js` draws what the moves of both hands do. `weapons-plain.js` asks `fx.pairs(A,S)` once; from then on it only listens to the events of `weapons-skills.js` (`does`, `caught`, `burn`, `hit`, `swing`) and reads `A.fire.on` for whoever burns. No rule knows of it. Before and after: `tools/vista/weapons/shots/pair-*.jpg`.
+
+| | |
+|---|---|
+| torch and dagger | `wgsl/pair-gas, -move, -div, -jac, -fire`: one body of gas in 64 x 40 x 44 cells of 7 cm that stands where he threw it and lives 2.3 s. The serpent's fire made small, but open on every side except the ground: with her closed walls (`serpent-jac`) the throw piled up against the end of its box. It parts before whoever stands in it (`A.marks`, up to four) |
+| the catch | `tear()` and `wgsl/pair-torn`: torn sparks and one hard flash (lamp `fight:'pair'`, casts shadows). In their first .13 s the sparks show through up to .75 m of whatever leans over the blow |
+| whoever burns | `wgsl/pair-cling, -burn`: up to 24 flames for each body, 8 bodies. When one catches fire a kernel looks once at all of its skin and picks the places (`choose`); from then on every flame rides on its triangle, also where the card bends the body. Without a body it can read, a ring round the mark. All that burn share one lamp (`fight:'burns'`, no shadow) |
+| double cuts, shove | `wgsl/pair-cut`: the way of each blade as many fine smears of steel; dust by the weight of the weapon (`Grains.puff` kind .25: dry earth, at full strength) |
+
+- They run on real time, not on the fight's: a blow that holds time (`stop`) holds the bodies, while sparks and fire fly on. Only the streak of the blade hangs with it (.2 of the pace).
+- A light as sudden as the catch left black squares on the ground: the history of `taa.wgsl` was held to colours it had never seen. `pipeline.sudden` (from `fx.sudden`) sets `uCut` to .4 for those pictures: tighter clamp, quicker blend. 1 is still a cut, 0 nothing.
+- Both lamps lie parked far below the ground when nothing burns and cost nothing then. Only places with a `fight:'hit'` lamp get them.
+- At 2560 x 1440, High, his own passes in the vault: the gout at its peak .44 ms (light .15, fire .11, shadows .09, gas .05, glass .02, flames .01), a burning enemy .05 to .07 ms, the catch .17 to .2 ms for a fifth of a second.
+
 ### Bringing the next ones in
 
 - **Last Door**: is in, with everything.
