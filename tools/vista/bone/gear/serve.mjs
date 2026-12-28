@@ -1,0 +1,12 @@
+// The game's own fight page with one script more, for looking at game/vista/gpu/bone-wear.js by itself. Nothing in game/ is changed.
+//   OVER=<folder>, or --over <folder>: files that lie in there as game/... go before this copy's own (somebody's work that has not come here yet)
+//   node tools/vista/bone/gear/serve.mjs        prints an address. Space: stand still or go on, V: the other camera, 1..4: sword and torch, dagger and torch, two daggers, the Thorn-iron blade
+import {createServer} from 'node:http';import {readFileSync,createReadStream,statSync} from 'node:fs';import {extname,resolve,sep} from 'node:path';import {fileURLToPath} from 'node:url';
+const path=n=>fileURLToPath(new URL(n,import.meta.url)),game=path('../../../../game/'),own={'/gear.js':'./page.js','/wear.js':'../wear.js'};
+const mime={'.js':'text/javascript','.html':'text/html','.json':'application/json','.css':'text/css','.wasm':'application/wasm','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.avif':'image/avif','.woff2':'font/woff2'};
+export const PAGE='/vista/gpu-fight.html?enemy=serpent&shake=0&shot&rate=0&dpr=1&tier=Medium';
+export async function serve(){const s=createServer((req,res)=>{const n=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(n==='/')return res.writeHead(302,{Location:PAGE}).end();
+  let f=own[n]?path(own[n]):resolve(game,'.'+n);if(process.env.OVER&&!own[n]){const o=resolve(process.env.OVER,'game','.'+n);if(o.startsWith(resolve(process.env.OVER)+sep)&&statSync(o,{throwIfNoEntry:false})?.isFile())return res.setHeader('Content-Type',mime[extname(o)]||'application/octet-stream'),createReadStream(o).pipe(res)}if(!own[n]&&!f.startsWith(resolve(game)+sep))return res.writeHead(403).end();if(!statSync(f,{throwIfNoEntry:false})?.isFile())return res.writeHead(404).end();res.setHeader('Content-Type',mime[extname(f)]||'application/octet-stream');
+  if(n==='/vista/gpu-fight.html')return res.end(readFileSync(f,'utf8').replace('</body>','<script type="module" src="/gear.js"></script></body>'));createReadStream(f).on('error',()=>res.destroy()).pipe(res)});
+ await new Promise((ok,no)=>s.on('error',no).listen(0,'127.0.0.1',ok));return{url:'http://127.0.0.1:'+s.address().port,close(){s.closeAllConnections();s.close()}}}
+if(process.argv[1]===fileURLToPath(import.meta.url)){const i=process.argv.indexOf('--over');if(i>0)process.env.OVER=process.argv[i+1];console.log((await serve()).url)}
