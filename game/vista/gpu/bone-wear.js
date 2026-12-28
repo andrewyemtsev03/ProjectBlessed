@@ -136,8 +136,9 @@ export class BoneWear{
   if(there&&H.torch?.parent){this.home??=H.torch.position.clone();const at=v().fromArray(F.userData.small).lerp(F.position,k).applyMatrix4(t.matrix);H.torch.parent.updateWorldMatrix(true,false);H.torch.position.copy(at.applyMatrix4(m0.copy(H.torch.parent.matrixWorld).invert()));H.torch.position.y+=.21;H.torch.updateWorldMatrix(false,true)}else if(this.home){H.torch.position.copy(this.home);this.home=null}
   if(l){this.lamp0??={c:l.colU.value.clone(),range:l.range};const f=mix(1,FIRE.power,k);l.colU.value.copy(this.lamp0.c).multiplyScalar(f);l.range=this.lamp0.range*Math.sqrt(f);this.big=k}
   this.fire.step(dt,there?t.matrix:own?.matrixWorld||t.matrix,s,lit)}
- // the width of the flame goes straight into what the card gets: the rules set the lamp's own number anew in every picture (weapons-fight.js)
- wide(){const l=this.lamp,k=this.big,F=this.g.lampF;if(!l||!k)return;const o=l.i*24;F[o+3]=Math.max(F[o+3],FIRE.wide*k);this.g.d.queue.writeBuffer(this.g.lampB,o*4,F,o,4)}
+ // Two numbers go straight into what the card gets, because the rules set the lamp's own anew in every picture, after us: how wide the flame is (weapons-fight.js), and that his rolling and a roar, which blow a torch in his hand
+ // nearly out (fight-show.js), do little to a fire of this size four metres above him. Put out it is out
+ wide(){const l=this.lamp,k=this.big,F=this.g.lampF;if(!l||!k)return;const o=l.i*24,u=l.up??1,a=l.live.value.w;F[o+3]=Math.max(F[o+3],FIRE.wide*k);if(this.fire.active&&u>0&&u<1){const b=a*u**(-.85*k),m=b/a;F[o+4]*=m;F[o+5]*=m*(.9+.1*b)/(.9+.1*a);F[o+6]*=m*(.8+.2*b)/(.8+.2*a)}this.g.d.queue.writeBuffer(this.g.lampB,o*4,F,o,8)}
  unburn(){const H=this.H,l=this.lamp,T=this.world.torch;if(this.fire?.active){this.fire.clear();/* the small one's sparks do not fly in from where the big one was */if(T)T.n=0}if(this.home){H.torch.position.copy(this.home);H.torch.updateWorldMatrix(true,true);this.home=null}if(this.lamp0){l.colU.value.copy(this.lamp0.c);l.range=this.lamp0.range;this.lamp0=null}this.big=0}
  enter(){const H=this.H;this.jump=true;this.root.position.copy(H.p);this.age.l=this.age.r=-1;/* somebody else's change to it may still lie over ours from last time */if(!this.stuck){this.skin1=Object.hasOwn(H,'skin');this.skin0=H.skin;H.skin=this.skin}}
  // his skin once more, for this picture: his hands are back at once

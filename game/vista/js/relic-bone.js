@@ -66,7 +66,7 @@ class Bone{
 
  /* ---- what they meet ---- */
  meets(dt){const F=this.F,A=this.A,H=this.H,n=H.now;if(!this.on||!n||F.state!=='slash'){this.old=null;return}const st=F.st;if(st<this.free)this.turns();const far=8.5,p=F.pos;let T=null;
-  for(const B of this.blows){const w=this.wear?.reach(B.h);if(!w)continue;const f=this.wear.fist?.(B.h)||w.a,path=[{base:f.toArray(),tip:w.b.toArray()}],m=B.q.now;
+  for(const B of this.blows){const w=this.wear?.reach(B.h);if(!w)continue;const f=this.wear.fist?.(B.h)||w.a,/* the arm strikes as well: who stands inside of the fist is not spared */path=[{base:[p.x+(f.x-p.x)*.3,p.y+1.3+(f.y-p.y-1.3)*.3,p.z+(f.z-p.z)*.3],tip:w.b.toArray()}],m=B.q.now;
    if(st>m.hit-.2&&st<m.cut+.2){T||=[...A.marks,...(F.him.whole?.()||F.him.targets())].filter(g=>Math.hypot(g.x-p.x,g.z-p.z)<far+g.r)}
    /* one strike meets each of them once, whatever part of it comes first */for(const b of B.q.swept(st,path,T||[],F.face)){const g=(T||[]).find(g=>g.id===b.target),id=g.of||g.id;if(B.met.has(id))continue;B.met.add(id);this.lands(b,g,id)}
    if(!(F.stop>0)&&n.giant&&st>m.hit-.16&&st<m.cut+.06&&B.h==='r'&&!A.kit.mute)A.add(w.a.toArray(),w.b.toArray(),.30,F.clock-A.held)}
