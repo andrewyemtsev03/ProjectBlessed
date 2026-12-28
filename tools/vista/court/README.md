@@ -37,6 +37,7 @@ Done
 - In the game: baked for the renderer, sound map read from the new ground, blocks of the gate pier (`gate_pier`), the blind bays (`back_blind`, `right_blind`) and `right_pier_5` fitted to what is seen.
 - The fighting ground is calmer than the rest: few and narrow cracks, joints filled higher, stones nearly level, tones close to `CALM` (`10_build.py`). The small Wheels are of the same tone in the sun, and dark cracks as wide as their spokes hid them. Outside the 26 x 22 m the floor is as broken as before.
 - Sacks, broken jars, dry grass and rope stood 1.5 to 3 times too big and the cloth over the ledges hung too high: `props/holder.mjs`.
+- Pictures of 28 props halved (`px` in `props/pieces.json`): the game camera shows 1.6 cm per pixel at 1440p, and most held 3 to 30 times as much. The court takes 3.06 GB on the card instead of 4.07. Rule: no picture finer than about .5 cm per texel, except the ground.
 
 Next (not begun, nothing is half built)
 - Canyon over the rim is still plain when one looks straight up.
