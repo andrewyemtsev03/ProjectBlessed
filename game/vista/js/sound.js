@@ -298,7 +298,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   const pit = inside && (field ? ground : works ? hall : tomb ? vault : court ? yard : chamber)(room || {});
 
   let ctx = null, starting = null, ready = false, dead = false, muted = false;
-  let master, limiter, busses, echo, taps;
+  let master, limiter, busses, echo, taps, door;
   const groups = {};             // name -> [{buffer, name}]
   const loops = {};              // name -> {buffer, start, end}
   const bags = {}, last = {}, played = {}, voices = new Set();
@@ -334,7 +334,11 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     limiter.threshold.value = -9; limiter.knee.value = 6; limiter.ratio.value = 20; limiter.attack.value = .004; limiter.release.value = .28;
     const trim = gainNode(dB(-5.2), null);
     master = gainNode(0, limiter);
-    limiter.connect(trim).connect(ctx.destination);
+    // The way out of the page, for the storm and for a fight's own player (fight-snd.js) alike: each has a limiter, but the two together can pass 1. Up to .8 nothing is changed, above it bends softly and never passes .98.
+    door = ctx.createWaveShaper(); const half = gainNode(.5, door), C = new Float32Array(8193);
+    for (let i = 0; i < C.length; i++) { const x = (i / 4096 - 1) * 2, a = Math.abs(x); C[i] = a < .8 ? x : Math.sign(x) * (.8 + .18 * Math.tanh((a - .8) / .18)); }
+    door.curve = C; door.connect(ctx.destination); door.into = half;
+    limiter.connect(trim).connect(half);
     busses = {}; taps = {};
     for (const [b, v] of Object.entries({ wind: 1, fire: 1, detail: 1, feet: 1, echo: .8 })) {
       busses[b] = gainNode(v, master);
@@ -1088,6 +1092,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     },
     get ready() { return ready; },
     get context() { return ctx; },
+    get out() { return door?.into || null; },
     get echo() { return echo || null; },
   };
 }

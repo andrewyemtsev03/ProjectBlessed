@@ -200,7 +200,7 @@ After anything has moved: `node tools/vista/gpu/bake.mjs court`.
 | `glassworks-splinters.js`, `wgsl/glassworks-splinters.wgsl` | What flies when a vessel is smashed: 56 splinters each, reckoned from the clock alone, that bounce once and stay lying; the last twenty vessels' worth. Swept away when everything stands again |
 | `glassworks-steam.js`, `wgsl/glassworks-steam.wgsl` | Steam on the domes and at the mouths, wisps that lean with the wind |
 
-**For the fight,** `world.own`: `item(i,'whole'|'broken'|'gone',{dir:[x,z],hard})` one thing with all that stands on it, gives back the numbers of what went (`dir`, `hard` 0 to 4: which way the blow drives the splinters); `near(x,z,r)` the numbers of what stands round a spot; `surge(i,k)` a kiln flares up; `burning`. The numbers count `place.jars` ({kind, at, height, r, glass, on}).
+**For the fight,** `world.own`: `item(i,'whole'|'broken'|'gone',{dir:[x,z],hard})` one thing with all that stands on it, gives back the numbers of what went (`dir`, `hard` 0 to 4: which way the blow drives the splinters); `near(x,z,r)` the numbers of what stands round a spot; `surge(i,k)` a kiln flares up; `burning`. The numbers count `place.jars` ({kind, at, height, r, glass, on}). The Last Door's fight calls it from `js/fight-glass.js`.
 
 **What to look at:** `gpu.html?place=glassworks&view=` `picture middle entry far left right flasks near mouth mouth_left glass glass_near heap rack puddle moon dome roof wall`.
 
