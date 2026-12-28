@@ -13,4 +13,6 @@ The glassworks: `glassworks.html`, `build_glassworks.py <work> <repo> [group ...
 
 The reliquary ossuary: `ossuary.html`, `build_ossuary.py <work> <repo> [group ...]` (makes `game/vista/snd/ossuary/`; the echo is the group `tomb_ir`), `check_choir.py <work> <repo> ossuary` (writes `report-ossuary.md`) and `run-ossuary.mjs <folder with playwright-core installed> <out> [demo room hero glass files]`.
 
+The red canyon court: `court.html`, `build_court.py <work> <repo> [group ...]` (makes `game/vista/snd/court/`; the two echoes are the groups `canyon_ir` and `arcade_ir`), `check_choir.py <work> <repo> court` (writes `report-court.md`) and `run-court.mjs <folder with playwright-core installed> <out> [demo room hero ware files]`. Which square metre is sand is written in `COURT` in `sound.js`.
+
 Python needs numpy, scipy, soundfile, pyloudnorm and imageio-ffmpeg (which brings its own ffmpeg).

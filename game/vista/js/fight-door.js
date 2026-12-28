@@ -12,7 +12,7 @@ const W=DOOR,HOME=[-9.4,-5.2,.62]/* before the arch of the shrine, where its doo
 let light=null;
 // the night turned to day: what floods out of him also comes back from snow, rock and the falling snow all round. One wide soft lamp stands for that, his own two throw the shadows
 const day=new THREE.Object3D(),DAY={kind:'steady',pos:[0,-90,0],on:day,each:1,shadow:false,air:false,color:[1,.62,.30],power:1e-3,full:34,radius:.5,range:15,body:[0,0,0],fight:'foe'};
-export async function cast({ctx}){const [d,l]=await Promise.all([createLastDoor({assets:ctx.assets}),lightOf('door')]);light=l;stage.enemy=d;stage.real.enemy=true;stage.size=1;return[...d.lamps.map(q=>({...q,fight:'foe'})),DAY]/* he turns them up and down himself */}
+export async function cast({ctx,place}){if(place.home){Object.assign(HOME,place.home);stage.spots=place.spots;stage.closed=true}const [d,l]=await Promise.all([createLastDoor({assets:ctx.assets}),lightOf('door')]);light=l;stage.enemy=d;stage.real.enemy=true;stage.size=1;return[...d.lamps.map(q=>({...q,fight:'foe'})),DAY]/* he turns them up and down himself */}
 export const enter=w=>{const d=stage.enemy;d.enter(w);prime(w,d.root);w.solid.add(day);stage.shine=light(w,d)};
 
 export class Mind extends Foe{
@@ -36,12 +36,15 @@ export class Mind extends Foe{
 
  /* ---- being hit ---- */
  hurt(dmg,x,z){const f=this.f,b=this.body;if(f.dead)return;const soft=b.open>.4,was=this.fury;if(soft)dmg+=Math.max(1,Math.round(dmg*.5));f.hp-=dmg;this.note('bite',{dmg,soft});f.poise+=soft?1.6:1;f.pcool=2.6;b.flinch(x,z,1);
-  if(f.hp<=0)return this.kill();if(!was&&this.fury){this.note('fury');this.showFury()}
+  if(f.hp<=0)return this.kill();if(!was&&this.fury)this.enrage();
   if(f.state==='sleep')this.knocked();else if(f.state==='home'){this.go('stalk');f.cool=.5}else if(f.poise>=W.grip&&!(f.firm>0)&&!['answer','wake','reel'].includes(f.state))this.burst()}
+ enrage(){this.note('fury');this.showFury()}
  // somebody knocked
  knocked(){this.go('answer');this.f.met=true;this.act('answer');this.say('knock','The Last Door','You knocked. Something on the other side is knocking back.',3.2)}
  // his grip fails and both leaves fly open
  burst(){const f=this.f;f.poise=0;f.firm=W.firm;this.go('reel');this.act('reel');this.F.tow=null;this.say('open','His grip is broken','Both doors are open. Every blow you land now goes deeper.',3.6)}
+ // the hero turned his blow aside: that breaks it as well
+ parried(sec){void sec;this.burst()}
  say(k,a,b,t){if(this.told['door_'+k])return;this.told['door_'+k]=1;this.hud.caption(a,b,t)}
  kill(){const f=this.f,F=this.F;f.dead=true;f.hp=0;F.stop=.16;F.over=1e-3;F.tow=null;this.jolt(Math.sin(f.face),Math.cos(f.face),14);this.note('kill');this.go('die');
   const {way,by,over}=(!this.low()&&F.state!=='plunge'&&this.block(this.pos),this.falls()),back=way<0;f.way=way;f.lean=f.face+by;f.over=over;this.act('die',{back});if(f.over)this.body.wide=2.9;this.showKill();if(this.hud.left<9)this.hud.left=.01}

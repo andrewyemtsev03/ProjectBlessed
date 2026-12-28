@@ -35,7 +35,9 @@ export class Mind extends Foe{
  room(om,sp,len){const f=this.f,A=this.arena;let x=f.cx,z=f.cz,a=f.face,y=f.y,out=false;for(let s=.25;s<=len;s+=.25){a+=om/sp*.25;x+=Math.sin(a)*.25;z+=Math.cos(a)*.25;const h=A.y(x,z);if(h===null||Math.abs(h-y)>.3)return s;y=h;if(this.shut(x,z)){if(out||s>.9)return s}else out=true}return len}
 
  /* ---- being hit ---- */
- hurt(dmg,x,z){const f=this.f;if(f.dead)return;f.hp-=dmg;this.body.flinch(x,z,1);this.snd.cue('hit');if(f.hp<=0)return this.kill(x,z);if(f.state==='sleep')this.wake();if(!f.fury&&f.hp<W.hp*.5){f.fury=this.body.fury=true;this.note('fury');this.hud.caption('The Broken Wheel','Half broken, he no longer sees the edge.',4)}}
+ hurt(dmg,x,z){const f=this.f;if(f.dead)return;f.hp-=dmg;this.body.flinch(x,z,1);this.snd.cue('hit');if(f.hp<=0)return this.kill(x,z);if(f.state==='sleep')this.wake();this.half()}
+ afire(dmg){super.afire(dmg);this.half()}
+ half(){const f=this.f;if(!f.fury&&f.hp<W.hp*.5){f.fury=this.body.fury=true;this.note('fury');this.hud.caption('The Broken Wheel','Half broken, he no longer sees the edge.',4)}}
  wake(){const f=this.f;this.go('hunt');f.cool=1.4;this.act('roll',{wake:true});if(!this.told.met){this.told.met=1;this.hud.caption('The Broken Wheel','He never stops and he always turns to you. Roll through him when he charges. His own weight will throw him down.',6.5)}}
  // the killing stroke throws him the way it was going, as it does every body in the painted game (items/impact.js, slash)
  kill(){const f=this.f,F=this.F,a=Math.atan2(f.x-this.pos.x,f.z-this.pos.z),D=F.sw.dir;let x=Math.sin(a)*.22+Math.cos(a)*D,z=Math.cos(a)*.22-Math.sin(a)*D;const l=Math.hypot(x,z);x/=l;z/=l;f.dead=true;f.hp=0;F.stop=.16;F.over=1e-3;this.jolt(Math.sin(f.face),Math.cos(f.face),14);this.note('kill',{x,z});
@@ -85,6 +87,8 @@ export class Mind extends Foe{
   const e=u<0?-1:1,a=rush?1:.5,x=s*a+c*e*.8,z=c*a-s*e*.8,l=Math.hypot(x,z);if(!F.wound(x/l,z/l,{big:rush?1.6:.9,dmg:rush?W.dmg:W.brush,again:f.touched,as:rush?'flung':''}))return;if(rush)f.hitYou=true;f.brush=1.3;f.touched=true;this.body.jar=1;this.snd.cue('thud',{g:rush?1:.6});this.note('hit',{rush,hp:F.hp})}
  // he cannot hold it: the rim slides out and he goes over on his back
  topple(){const f=this.f;f.om0=cl(f.om+(R()-.5),-2.4,2.4)*1.3;this.go('fall');f.len=this.act('fall')}
+ // the hero turned him aside: out of a charge he goes over, only brushing past it throws him back and takes his way from him
+ parried(sec){void sec;const f=this.f;this.body.play('stagger');this.snd.cue('crash',{g:.6});f.brush=1.3;if(f.state==='charge'){f.hitYou=true;f.sp*=.3;this.topple()}else f.sp*=.25}
  // over the brink, with all the way he has on
  leave(){const f=this.f,b=this.body,s=Math.sin(f.face),c=Math.cos(f.face),v=Math.min(f.sp,9.5);f.dead=true;f.hp=0;this.F.over=1e-3;this.note('kill',{by:'crevasse'});b.root.position.set(f.cx,f.y,f.cz);this.loosen(V(s*v,2.2,c*v),V(c*f.sp/1.4*.7,.5*pn(),-s*f.sp/1.4*.7),1.5*pn(),DEEP);this.go('plunge');this.snd.cue('strain',{g:1,pick:0});this.fx.over({x:f.cx,y:f.y,z:f.cz},[s*9,c*9],true);this.wake2(f.cx,f.cz,.8,7);this.jolt(s,c,12)}
 
@@ -163,7 +167,7 @@ export class Mind extends Foe{
 
 /* ---- his sounds: iron, stone, a rusty strap, weight. The takes, their loudness and pitch are what the painted game plays ---- */
 export class Sound extends FightSound{
- constructor(ear){super(ear,{dir:'wheel/',list:{bed:1,stud:6,crash:2,thud:3,strain:3,hit:3,dig:1,oak:3}})}
+ constructor(ear,more={}/* what the small ones have besides: fight-pack.js */){super(ear,{dir:'wheel/',list:{bed:1,stud:6,crash:2,thud:3,strain:3,hit:3,dig:1,oak:3,...more}})}
  cue(n,o={}){const f=window.FIGHT?.f;return this.play(n,{at:f?[f.x,f.z]:null,w:.10,far:11,...o})}
  // one loop that follows his speed. Each moment only pays for the next quarter of a second, so when the game stands still it dies away by itself
  hum(v,at){const c=this.c;if(!c||!this.buf.bed0||!this.out)return;const T=c.currentTime;let u=this.bed;if(!u){const s=c.createBufferSource(),F=c.createBiquadFilter(),G0=c.createGain(),P=c.createStereoPanner(),S=c.createGain();s.buffer=this.buf.bed0;s.loop=true;F.type='lowpass';F.Q.value=.3;G0.gain.value=0;S.gain.value=.08;s.connect(F);F.connect(G0);G0.connect(P);P.connect(this.out);P.connect(S);S.connect(this.send);s.start(T,R()*6);u=this.bed={s,F,G:G0,P}}

@@ -19,8 +19,8 @@ export const EYE={soft:14,late:.05,deep:[6,4]};
 // N cross-sections of a strip from the newest to the oldest, two points each (grip, point): P where, A how old 0..1, which end 0 or 1, how strong. on: is there anything to see
 export class Blade{
  constructor(){const N=this.N=64;this.P=new Float32Array(N*2*3);this.A=new Float32Array(N*2*3);this.on=false;this.h=[]}
- add(b,t,k,T){this.h.unshift({b,t,k,T});if(this.h.length>40)this.h.pop()}
- step(now,life=.10){this.h=this.h.filter(q=>now-q.T<life*1.4);const H=this.h,n=H.length;if(n<3||!H.some(q=>q.k>.01)){this.on=false;return}const {P,A}=this,cr=(a,b,c,d,f,k)=>.5*(2*b[k]+(c[k]-a[k])*f+(2*a[k]-5*b[k]+4*c[k]-d[k])*f*f+(3*b[k]-a[k]-3*c[k]+d[k])*f*f*f);for(let i=0;i<this.N;i++){const x=i/(this.N-1)*(n-1),j=Math.min(n-2,x|0),f=x-j,q=[H[Math.max(0,j-1)],H[j],H[j+1],H[Math.min(n-1,j+2)]],T=q[1].T+(q[2].T-q[1].T)*f,K=q[1].k+(q[2].k-q[1].k)*f;for(let s=0;s<2;s++){const o=(i*2+s)*3,k=s?'t':'b';for(let e=0;e<3;e++)P[o+e]=cr(q[0][k],q[1][k],q[2][k],q[3][k],f,e);A[o]=cl((now-T)/life);A[o+1]=s;A[o+2]=K}}this.on=true}
+ add(b,t,k,T){this.h.unshift({b,t,k,T});if(this.h.length>(this.life?96:40))this.h.pop()}
+ step(now,life=this.life||.10){this.h=this.h.filter(q=>now-q.T<life*1.4);const H=this.h,n=H.length;if(n<3||!H.some(q=>q.k>.01)){this.on=false;return}const {P,A}=this,cr=(a,b,c,d,f,k)=>.5*(2*b[k]+(c[k]-a[k])*f+(2*a[k]-5*b[k]+4*c[k]-d[k])*f*f+(3*b[k]-a[k]-3*c[k]+d[k])*f*f*f);for(let i=0;i<this.N;i++){const x=i/(this.N-1)*(n-1),j=Math.min(n-2,x|0),f=x-j,q=[H[Math.max(0,j-1)],H[j],H[j+1],H[Math.min(n-1,j+2)]],T=q[1].T+(q[2].T-q[1].T)*f,K=q[1].k+(q[2].k-q[1].k)*f;for(let s=0;s<2;s++){const o=(i*2+s)*3,k=s?'t':'b';for(let e=0;e<3;e++)P[o+e]=cr(q[0][k],q[1][k],q[2][k],q[3][k],f,e);A[o]=cl((now-T)/life);A[o+1]=s;A[o+2]=K}}this.on=true}
 }
 
 export class Show{
@@ -80,7 +80,7 @@ export class Show{
  jolt(x,z,k){this.cam.v.x+=x*k*.055;this.cam.v.z+=z*k*.055}
  // The hero in the middle, always: same angle, same height, same place on the screen, whoever fights him, wherever he is thrown and however it ends. Nearer or further is the player's wheel alone (rig.gd). A place has its own angle, distance and lens (place.camera.game); what else a view asks for, a look aside or ahead, is not listened to in a fight
  camera(dt){const c=this.cam,rig=this.f.rig;if(rig.mode!=='game'||this.still)return;const g=rig.g,C=rig.cam,p=this.f.pos,y=p.y,Y=g.yaw*Math.PI/180,a0=g.pitch*Math.PI/180,[near,more]=EYE.deep,fell=this.brink===null?0:this.brink-y,t=V(p.x,y+g.lift+(fell>near?fell-near-more*(1-Math.exp(-(fell-near)/more)):0),p.z);
-  if(rig.cut||!c.at)c.at=t;else c.at.sub(t).multiplyScalar(Math.exp(-dt*EYE.soft)).clampLength(0,EYE.late*rig.gd/g.dist).add(t);C.position.set(Math.sin(Y)*Math.cos(a0),Math.sin(a0),Math.cos(Y)*Math.cos(a0)).multiplyScalar(rig.gd).add(c.at);C.lookAt(c.at);
+  if(rig.cut||!c.at)c.at=t;else c.at.sub(t).multiplyScalar(Math.exp(-dt*EYE.soft)).clampLength(0,EYE.late*rig.gd/g.dist).add(t);C.position.set(Math.sin(Y)*Math.cos(a0),Math.sin(a0),Math.cos(Y)*Math.cos(a0)).multiplyScalar(rig.gd).add(c.at);C.lookAt(c.at);rig.lens?.(C,c.at);
   if(SHAKE.on){const h=Math.min(dt,.033);for(let i=0;i<2;i++){c.v.addScaledVector(c.k,-420*h/2).multiplyScalar(Math.exp(-13*h/2));c.k.addScaledVector(c.v,h/2*12);c.fv+=(-c.fov*300-c.fv*20)*h/2;c.fov+=c.fv*h/2}c.shake*=Math.exp(-dt*5.2);const T=rig.time*31,s=c.shake*c.shake,q=(a,b)=>Math.sin(T*a+b)*.6+Math.sin(T*a*1.73+b*2.1)*.4;C.position.add(c.k);C.position.x+=q(1,1)*.07*s;C.position.y+=q(1.1,4)*.06*s;C.rotation.z+=q(.9,7)*.012*s;C.rotation.x+=q(1.2,2)*.006*s;if(Math.abs(c.fov)>.005){C.fov+=c.fov;C.updateProjectionMatrix()}}else{c.k.set(0,0,0);c.v.set(0,0,0);c.shake=c.fov=c.fv=0}
   // what stands between him and the eye opens round him
   const k=this.look;C.updateMatrixWorld();k.see(dt,{x:p.x,y,z:p.z},this.f.him.bulk(),{yaw:Y});

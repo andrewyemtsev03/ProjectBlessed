@@ -15,6 +15,7 @@ The place of the Scythecrow's fight, after `design/approved/place-crow-burning-f
 | `11_wheat.py` | the wheat stalk by stalk, three levels of each clump, and its one picture (ears and far clumps are photographed from the model itself) |
 | `12_stand.py` | the wheat maps, every clump along the drill rows, and the stubble and straw in the circle |
 | `20_pack.mjs` | thins the ground, writes the files |
+| `22_walk.mjs` | after the last: `node 22_walk.mjs 96` carries the sheet he walks on out over the open field (the pack writes only the circle). Reads the finished files, needs no work folder |
 | `27_validate.mjs` | glTF validator, packed and unpacked, and the budget table |
 | `30_view.html`, `31_shots.mjs` | a bare WebGL stage with plain warm and plain cold light: `node 31_shots.mjs <folder> game,game_warm,picture ..` (hidden) |
 | `40_place_test.js`, `41_game.mjs` | the same in the game's own renderer, hidden: `node 41_game.mjs <folder> mid,entry,top,right,picture,edge [1600x900]`. `LAMPS=26` puts plain warm lamps on the fire ring, `HOUR=22.5` sets the clock (it governs the light), `WARM=1` a warm plain light |
@@ -29,7 +30,7 @@ The place of the Scythecrow's fight, after `design/approved/place-crow-burning-f
 - **`ground_mask.webp`** the same two and the straw at 15 mm a pixel, for glow and embers: red ash (its edge is exactly the painted one), green wet, blue straw. Covers x and z from -15.36 to 15.36, north up. Not sRGB.
 - **`wheat.glb`** `wheat_a` (full), `wheat_b` (short, dense), `wheat_c` (thin, broken), `wheat_d` (tall, hanging ears), `wheat_flat` (trodden), `wheat_burnt` (half eaten); each also `_low` (for the game camera) and `_far` (two crossed pictures). `stubble_a/b`, `stubble_burnt_a/b` with `_low`. One material. Positions are plain metres with no transform on the nodes.
 - **`wheat.webp`, `wheat_lean.webp`** the hand-drawn map; **`wheat_stand.bin`** every clump by itself, made from it. **`wheat.json`** says how to read all three. A clump is 20 bytes: x, y, z, rotationY, height, width, lean, burnt, tone, own number, as ten int16 with the scales in the json. Inside a kind the clumps run from the middle outwards, so drawing the first n draws the nearest to the circle.
-- **`walk.glb`** walking only, r 12.0. `anchors.json` like the others.
+- **`walk.glb`** walking only. The circle (r 12.0) as it was, and since the field was opened the drawn ground without its single furrows out to r 96; how far he gets is `EDGE` in `game/vista/js/field-edge.js` (55 m), the rest carries the outer belt of wheat. `anchors.json` like the others.
 
 ### The bend
 Clumps lean to their own +X; `rotationY` in the list already turns that with the wind. Every point carries `_BEND` = root x, root z, t, own number. To bend by an angle:
@@ -54,7 +55,7 @@ position = q + (rootx, 0, rootz)
 | of that `terrain.glb` | 147,000 | 30.7 MB | |
 | `ground.glb` | 427,724 | 56.4 MB (51.3 of it textures) | 8 at 4096 (colour and normal of the four quarters), 5 at 2048 (their roughness maps, `field_soil`), the rest 1024 or less |
 | `wheat.glb`, all 26 models once | 49,348 | 2.0 MB | 1 set at 2048 |
-| `walk.glb` | 2,820 | 0.03 MB | |
+| `walk.glb` | 38,820 | 0.45 MB | for walking, never drawn |
 
 The four quarters are a quarter million triangles, straw and stubble in the circle 85,000 (they can be left out on weak cards: the soil has painted straw under them). For less memory, `20_pack.mjs draft` writes everything at 2048.
 

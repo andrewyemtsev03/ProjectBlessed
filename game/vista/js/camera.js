@@ -19,5 +19,5 @@ export class Rig{constructor(el,place,world,sub){this.el=el;this.p=place;this.w=
    c.position.set(Math.sin(q.yaw)*Math.cos(q.pitch),Math.sin(q.pitch),Math.cos(q.yaw)*Math.cos(q.pitch)).multiplyScalar(q.r).add(q.tar);c.lookAt(q.tar);c.fov=this.fov;this.focusD=this.focus||q.r;}
   else{const p=this.sub.p,v=this.sub.v,t=V([p.x+v.x*g.ahead,p.y+g.lift,p.z+v.z*g.ahead]);if(!this.look||this.cut)this.look=t.clone();else{const k=1-Math.exp(-dt*4.2);this.look.x+=(t.x-this.look.x)*k;this.look.z+=(t.z-this.look.z)*k;this.look.y+=(t.y-this.look.y)*(1-Math.exp(-dt*3));}
    this.gd+=(this.gdT-this.gd)*(1-Math.exp(-dt*8));const F=this.frame,a=(F?.pitch??g.pitch+(this.gd-g.dist)*.3)*Math.PI/180,y=g.yaw*Math.PI/180;const o=this.look.clone();const sh=F?.shift||g.shift;if(sh){o.x+=sh[0];o.z+=sh[1];}
-   c.position.set(Math.sin(y)*Math.cos(a),Math.sin(a),Math.cos(y)*Math.cos(a)).multiplyScalar(this.gd).add(o);c.lookAt(o);c.fov=g.fov;this.focusD=this.gd;}
+   c.position.set(Math.sin(y)*Math.cos(a),Math.sin(a),Math.cos(y)*Math.cos(a)).multiplyScalar(this.gd).add(o);c.lookAt(o);c.fov=g.fov;/* somebody very large may want more room (gpu/foes/serpent-fx.js) */this.lens?.(c,o);this.focusD=this.gd;}
   c.updateProjectionMatrix();}}
