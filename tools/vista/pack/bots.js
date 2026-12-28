@@ -3,7 +3,7 @@
 window.PACKBOT=(()=>{const diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),R=Math.random;
  const SETS={sword:[],longsword:['torch','longsword'],dagger:['torch','dagger'],thornblade:['thornblade']};
  async function arm(set){const F=FIGHT,l=SETS[set];if(!l)throw Error('no such weapons: '+set);if(!l.length)return;let A=window.ARMS;const load=f=>import(new URL('js/'+f,location.href).href);
-  if(!A){/* a page whose fights know nothing of the weapons yet: put on from outside, as fight-arms.js does it */A=await(await load('weapons-fight.js')).arm(F,{});const more=A.marks;Object.defineProperty(A,'marks',{get:()=>[...more,...F.him.targets()]});A.targets=()=>A.marks;const H=A.hands,one=H.reached.bind(H);H.reached=(at,T,face)=>{const n=H.now,out=[];if(!n)return out;const met=n.struck;for(const g of T)if(!met.has(g.id)){n.struck=new Set();const b=one(at,[g],face);if(b.length){out.push(...b);met.add(g.id)}}n.struck=met;return out};window.ARMS=A}
+  if(!A){/* a page whose fights know nothing of the weapons yet: put on from outside, as fight-arms.js does it */A=await(await load('weapons-fight.js')).arm(F,{});window.ARMS=A}
   if(!A.skills)(await load('weapons-skills.js')).skills(A);/* fights are played faster than they last: two clicks are measured by the clock of the fight */A.hands.time=()=>F.clock;const H=A.hands;if(l.length===1){if(H.two!==l[0])A.give('r',l[0])}else l.forEach((id,i)=>{const h='lr'[i];if(H.arms(h)?.id!==id)A.give(h,id)})}
  // o: {sees,slips,gap: he strikes only if nobody will be upon him that soon,seconds,greedy}
  function bot(o){const plan=new Map();let next=0,told=null,side=1,turnAt=0;const W=.80;
