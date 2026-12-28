@@ -34,7 +34,7 @@ That is all it takes; `fights.mjs` does exactly this to pages that know nothing 
 - An enemy is told of a blow through the calls he has (`hurt`, `cut`). His count towards a stagger (`f.poise`) goes up by the weight of the blow instead of by one.
 - Fire (`burn`) takes health directly and never the last point: killing is left to a blow, so that every enemy dies the way his file says.
 - `A.on((what,d)=>…)` tells of `swing`, `hit`, `burn`, `took`, `laid`, `empty`, and of `buries` and `frees` (`{p,weapon}`: the Thorn-iron blade goes into the ground at p, and he has it out again). `A.stuck` is true between the two.
-- `A.marks` are others he can strike besides the enemy: `{id,x,y,z,r,h,open,hurt(blow),burn(dmg)}`.
+- `A.marks` are others he can strike besides the enemy's own list (`him.targets()`, one or many; nobody has a fixed name): `{id,x,y,z,r,h,open,hurt(blow),burn(dmg)}`.
 
 - `await A.put('dagger',{x,z,yaw})` lays a thing into the world; `A.take(h)`, `A.lay(h)` are what Q and E do.
 
@@ -85,7 +85,7 @@ Every stage has a clip made for it, named in `clip` (one name, or `{"l":..,"r":.
 
 That is all. It wraps `hero1`, `wound`, `reset` of the Fight and `targets`, `after` of the Armed, from outside. While a relic is used `F.state` is `'skill'`.
 
-- A blow is turned in `F.wound(x,z,w)`: caught, it gives back false like a blow that missed. `w.guard:false` cannot be caught; rings along the ground and grips never are.
+- A blow is turned in `F.wound(x,z,w)`: caught, it gives back false like a blow that missed. `w.from` is the id of whoever struck, as in his `targets()`; it may be left out only where there is one enemy. `w.guard:false` cannot be caught; rings along the ground and grips never are.
 - The enemy whose blow was caught counts as open (`targets`) for the time of the answer. His Mind is told, `parried(seconds)` (`fight-foe.js`), out of the very `F.wound()` he is calling, and shows it with what he has: the Wheel goes over out of a charge and is thrown back when he only brushes past, the Scythecrow is stuck, the Bottled Hand sits fast (in its rage too), the Last Door's grip breaks, the Lady reels (whirling or charging; not for her light and her panes). The Bellwraith has only his ring, which no guard catches. Stills: `shots/27` to `32`, each caught, a third of a second on, most of a second on.
 - Effects and sounds: `A.on((what,d)=>…)`, words at the top of `weapons-skills.js`; `skills(A,{look:mine})` puts another function in the place of `weapons-plain.js`.
 

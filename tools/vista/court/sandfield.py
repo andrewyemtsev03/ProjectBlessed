@@ -12,14 +12,14 @@ def smax(a,b,k):return np.maximum(a,b)+np.clip(k-np.abs(a-b),0,None)**2/(4*k)
 def make():
     t=(np.arange(N)+.5)/N*SZ;x,z=np.meshgrid((X0+t).astype(np.float32),(Z0+t).astype(np.float32))
     wx,wz=smooth_noise(3.2,1,oct=2),smooth_noise(3.2,9,oct=2);fine=smooth_noise(.55,20,oct=3);broad=smooth_noise(7.,30,oct=3)
-    H=np.full((N,N),-.024,np.float32)+.012*fine+.030*broad+.010*wx
+    H=np.full((N,N),-.031,np.float32)+.007*fine+.017*broad+.004*wx
     for cx,cz,a,b,rot,h in PL.DUNES:
         w=min(1.,b/1.3);px,pz=x+(.75*wx+.16*fine)*w-cx,z+(.62*wz+.13*fine)*w-cz;c,s,sg=math.cos(rot),math.sin(rot),1. if rot>=0 else -1.;u=(px*c+pz*s)/a;v=(-px*s+pz*c)/b
-        v=v-.25*u*u*sg;q=np.clip(1-np.abs(u)**2.3-np.abs(v)**1.7,0,1);D=-.05+(h+.05)*q**.62*(1+.10*fine+.12*broad);H=np.where(q>0,smax(H,D,.05),H)
+        v=v-.25*u*u*sg;q=np.clip(1-np.abs(u)**2.3-np.abs(v)**1.7,0,1);D=-.080+(h+.080)*q**.62*(1+.10*fine+.12*broad);H=np.where(q>0,smax(H,D,.05),H)
     # sand banks up against whatever stands
     G=PL.GATE;dl=np.clip(x-(PL.LX+.35),0,9);db=np.clip(z-(PL.BZ-PL.DEPTH),0,20);dn=np.clip(PL.NZ-.3-z,0,9);dr=np.clip(PL.RX+PL.DEPTH-x,0,20)
     k=.7+.6*broad
-    H=np.maximum(H,.20*np.exp(-dl/.75)*k+.02*fine-.035);H=np.maximum(H,(.16*np.exp(-dn/.6)*k+.02*fine-.035));H=np.maximum(H,(.30*np.exp(-db/1.3)*k+.02*fine-.035)*np.clip((x+6.2)/1.4,0,1)+(-.05)*(1-np.clip((x+6.2)/1.4,0,1)));H=np.maximum(H,(.26*np.exp(-dr/1.2)*k+.02*fine-.035))
+    H=np.maximum(H,.20*np.exp(-dl/.75)*k+.012*fine-.080);H=np.maximum(H,(.16*np.exp(-dn/.6)*k+.012*fine-.080));H=np.maximum(H,(.30*np.exp(-db/1.3)*k+.012*fine-.080)*np.clip((x+6.2)/1.4,0,1)+(-.080)*(1-np.clip((x+6.2)/1.4,0,1)));H=np.maximum(H,(.26*np.exp(-dr/1.2)*k+.012*fine-.080))
     fall=np.zeros((N,N),np.float32)
     for f in PL.SAND_FALLS:
         if f['to'][1]>2:continue           # those that end on a roof
@@ -28,7 +28,7 @@ def make():
     # ripples, across the wind; they wander, fork and die out where the sand is thin
     s=x*.9326+z*.3610;wb=smooth_noise(2.4,40,oct=2);ph=s/.27+1.15*wb+.35*smooth_noise(.9,50)+.9*broad
     p=ph-np.floor(ph);rp=np.where(p<.66,.5-.5*np.cos(np.pi*p/.66),.5+.5*np.cos(np.pi*(p-.66)/.34)).astype(np.float32)
-    dep=np.clip(H+.012,0,1);am=np.clip(dep*.24,0,.026)*np.clip(.85+.55*smooth_noise(1.7,60,oct=2),.15,1.3)*(1-.85*fall)
+    dep=np.clip(H+.012,0,1);am=np.clip(dep*.30,0,.032)*np.clip(.85+.55*smooth_noise(1.7,60,oct=2),.15,1.3)*(1-.85*fall)
     return x,z,H,rp-.5,am,fall,fine,broad,ph
 def load():
     d=np.load(W+'/sand.npz');G=d['H'];R=d['R'];FL=d['F'];n=G.shape[0]

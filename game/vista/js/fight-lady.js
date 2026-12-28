@@ -51,7 +51,7 @@ export class Mind extends Foe{
  get slip(){return this.F.state==='dodge'&&this.F.st<SAFE}
  // the stair he comes down by (2.1 m) is no refuge from her light, her tears or her glass
  level(){return Math.abs(this.pos.y-this.f.y)<3}
- // she has no one before her. Only his death makes her forget: as long as he lives she neither sleeps nor heals, wherever he goes
+ // she has no one before her. A fight he stays in never heals her, one he leaves starts over (fight-foe.js). Out of her vault no way leads, so only his death makes her forget: as long as he lives she neither sleeps nor heals, wherever he goes
  low(){return!!this.F.fallen||this.F.state==='plunge'}
  near(){const f=this.f,p=this.pos;return cl(1-Math.hypot(p.x-f.x,p.z-f.z)/22)**1.2}
  jolt(x,z,px){const l=Math.hypot(x,z)||1;this.fx.jolt(x/l,z/l,px)}

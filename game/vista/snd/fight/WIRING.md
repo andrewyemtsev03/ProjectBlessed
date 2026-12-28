@@ -22,6 +22,8 @@ Nothing in the code plays these. Loudness is settled in the files: play them at 
 | `weapon/torchwood` | 3 | 0.42-0.50 s |  |
 | `weapon/torchglass` | 3 | 0.42 s |  |
 
+**Wired on 2026-12-28** (Finn). `js/weapons-fight.js` holds the lines below with these changes: `bury` stays loaded (the ring of a relic plays it, `weapons-plain.js`); the thorn blade's blows are played at 1.3 times their level; one stroke through several targets plays the first at full level, the others at half, 22 ms apart; the planted guard's shove plays `thornfree` as the point comes out of the stone; a caught blow plays what he holds up on what struck it (`turned`), both weapons if he holds two, instead of the old chain; the straw men of the try-out page sound of the weapon on wood. Relics keep the enemy's own "struck". Storm and fight leave the page through one soft ceiling (`sound.js`: `out`), so that they do not clip together. Tests: `node test.mjs <bell|wheel|crow|door|hand|lady>-blows` and `<bell|wheel|door|hand|lady>-level` in `tools/vista/fight`. What follows is how it was before.
+
 ### The lines
 
 For `js/weapons-fight.js` as it stands on 2026-12-27. `node tools/vista/sound/fight/run-fight.mjs <playwright folder> lines` puts exactly these into the browser's memory and fights the Bellwraith, the Wheel and the Hand with each weapon.

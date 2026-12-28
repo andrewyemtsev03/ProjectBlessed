@@ -1,0 +1,25 @@
+// Runs in the page. PACKBOT.arm(set) puts weapons into his hands, PACKBOT.fight(o) lets a bot fight by the clock of the rules (no picture is waited for) and says what happened.
+// The bots know only what a player sees: which of them glows and how long already, where they are, what he himself does. sees: how long after the glow begins he takes notice (seconds). Every one of them errs: slips is how often he does not roll although he should
+window.PACKBOT=(()=>{const diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),R=Math.random;
+ const SETS={sword:[],longsword:['torch','longsword'],dagger:['torch','dagger'],thornblade:['thornblade']};
+ async function arm(set){const F=FIGHT,l=SETS[set];if(!l)throw Error('no such weapons: '+set);if(!l.length)return;let A=window.ARMS;const load=f=>import(new URL('js/'+f,location.href).href);
+  if(!A){/* a page whose fights know nothing of the weapons yet: put on from outside, as fight-arms.js does it */A=await(await load('weapons-fight.js')).arm(F,{});window.ARMS=A}
+  if(!A.skills)(await load('weapons-skills.js')).skills(A);/* fights are played faster than they last: two clicks are measured by the clock of the fight */A.hands.time=()=>F.clock;const H=A.hands;if(l.length===1){if(H.two!==l[0])A.give('r',l[0])}else l.forEach((id,i)=>{const h='lr'[i];if(H.arms(h)?.id!==id)A.give(h,id)})}
+ // o: {sees,slips,gap: he strikes only if nobody will be upon him that soon,seconds,greedy}
+ function bot(o){const plan=new Map();let next=0,told=null,side=1,turnAt=0;const W=.80;
+  return(F,dt)=>{const M=F.him,p=F.pos,A=window.ARMS,H=A?.hands,L=M.live;if(!L.length||F.fallen)return[0,0];const n=F.clock;if(H?.l.down)H.release('l');if(H?.r.down)H.release('r');const d=q=>Math.hypot(q.x-p.x,q.z-p.z);let danger=9,who=null;
+   for(const q of L){const S=q.b.state;if(S!=='wind'&&S!=='charge'){plan.delete(q.id);continue}if(q.past||q.hit||q.met)continue;let m=plan.get(q.id);if(!m||n-m.t>3)plan.set(q.id,m={t:n,slip:R()<o.slips,err:(R()-.5)*2*(o.err??.07)});if(n-m.t<o.sees)continue;/* how long until he is there, as one feels it */const k=S==='charge'?Math.max(0,(d(q)-.8)/9.5):Math.max(0,W-(n-m.t))+Math.max(0,d(q)-.8)/8;if(k<danger&&!m.slip){danger=k;who={q,m,S}}}
+   if(who&&who.S==='charge'&&danger+who.m.err<.17&&F.cd<=0){/* through him, or to the side */const q=who.q,a=Math.atan2(q.x-p.x,q.z-p.z)+(R()<.5?.35:-.35)*(R()<.7?1:3);F.input.queue('dodge');who.m.slip=true;return[Math.sin(a),Math.cos(a)]}
+   // whom to strike: who lies or reels first, then the nearest that does not glow
+   const cost=q=>d(q)-(q.b.fell?3:q.open?1.5:0)+(['wind','charge'].includes(q.b.state)?1.2:0)-(1-q.hp/q.max)*1.2,q=[...L].sort((a,b)=>cost(a)-cost(b))[0],D=d(q),dx=(q.x-p.x)/D,dz=(q.z-p.z)/D;F.aim.set(q.x,p.y+.9,q.z);
+   const reach=1.75+q.r,can=F.state==='free'||F.state==='slash'&&F.st>.12;if(D<reach&&danger>o.gap&&can&&n>next){if(H){if(!H.queue.length&&(!H.now||F.st>.22&&H.now.id!==told)){told=H.now?.id;if(!A.hands.two&&o.pair&&R()<o.pair&&!H.now){H.press('l');H.press('r')}else H.press(H.two?'r':H.now?.hand==='l'?'r':H.now?'l':'r');next=n+(H.two?.35:.22)+R()*.10}}else F.input.queue('slash')}
+   if(danger<.5&&F.state==='free'){/* he waits for him with his feet ready */if(n>turnAt){side=-side;turnAt=n+1}return[dz*side*.6,-dx*side*.6]}
+   return D>reach-.45?[dx,dz]:[0,0]}}
+ // o.at: seconds a step. Gives {won,seconds,hp,hits,kills:[t..],log..}
+ function fight(o){const F=FIGHT,V=VISTA,h=o.dt||1/60;V.hold();F.told={met:1};F.reset(F.spots.again);F.log.length=0;F.him.t=0;F.hp=100;const w0=F.rule.LIVES;F.auto=o.auto||bot(o);const r={won:false,wounds:[],most:0,kills:[],crash:{wall:0,wheel:0},charges:0,through:0,spares:0,parried:0,pairs:0,jams:0,seconds:0};let T=0,seen=0,born=null;
+  const look=()=>{for(;seen<F.log.length;seen++){const l=F.log[seen];if(l.k==='foe'&&l.s==='hunt'&&born===null)born=l.t;if(l.k==='hit')r.wounds.push(l);else if(l.k==='kill')r.kills.push(+(l.t-born).toFixed(1));else if(l.k==='crash')r.crash[l.into]++;else if(l.k==='charge')r.charges++;else if(l.k==='through')r.through++;else if(l.k==='spares')r.spares++;else if(l.k==='parried')r.parried++;else if(l.k==='jams'){r.jams++;(r.stuck??=[]).push([l.x,l.z])}else if(l.k==='commits'&&l.ids.length>1)r.pairs++}if(F.log.length>300){F.log.length=0;seen=0}};
+  const max=o.seconds||120;let i=0;while(T<max&&!F.f.dead&&!F.fallen){F.step(h,0,0,0);T+=h;look();const b=F.him.busy().length;r.most=Math.max(r.most,b);o.each?.(F,r,T);if(++i%(o.draw||60)===0)V.frames?.(1)}
+  r.won=F.f.dead;r.fell=!!F.fallen;r.hp=F.hp;r.left=F.him.live.length;r.seconds=+(born===null?0:F.clock-born).toFixed(1);F.auto=null;void w0;return r}
+ // rolls when it has to and never strikes: by its own numbers of who will be there when, as good as anybody could be
+ const roller=(X=.5,Z=1)=>(F,dt)=>{const M=F.him,p=F.pos;let q=null,T=9;for(const a of M.live)if(a.b.state==='charge'&&!a.past&&!a.met&&!a.hit){const t=M.due(a);if(t<T){T=t;q=a}}if(q&&T<.10&&F.cd<=0){F.input.queue('dodge');const a=Math.atan2(q.x-p.x,q.z-p.z);return[Math.sin(a),Math.cos(a)]}const x=X-p.x,z=Z-p.z,d=Math.hypot(x,z);return d>2?[x/d*.5,z/d*.5]:[0,0]};
+ return{arm,bot,roller,fight,SETS}})();

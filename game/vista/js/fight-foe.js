@@ -13,6 +13,7 @@ export class Foe{
  get f(){return this.F.f}get pos(){return this.F.pos}get arena(){return this.F.arena}get world(){return this.F.world}get rig(){return this.F.rig}get fx(){return this.F.fx}get snd(){return this.F.snd}get hud(){return this.F.hud}get told(){return this.F.told}get clock(){return this.F.clock}
  go(s){this.F.go(s)}act(k,o){return this.F.act(k,o)}note(k,d){this.F.note(k,d)}
 
+ /* THE RULE (the owner's, for fights one can leave, as in an open world): a fight he stays in never heals the enemy, one he leaves starts over. As long as the hero is there, nobody sleeps and nobody gets a wound back, however long it takes and at whatever height he stands. If he runs far enough away, in a place without a fence, the enemy gives up, goes home, and is whole when he sleeps (fight-crow.js: lost). The hero's death is a fight left as well */
  /* ---- asked by the rules ---- */
  // sets F.f anew and puts the body where he waits. Runs at the start and at every R
  reset(){}
