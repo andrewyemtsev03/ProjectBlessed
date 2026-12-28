@@ -17,23 +17,26 @@ Forty-seven metres, a head at each end, no tail: ice at end 0, fire at end 1. Af
 | `gpu/foes/serpent-bed.js`, `gpu/wgsl/serpent-bed.wgsl` | the soil she pushes up and the straw she crushes where she lies |
 | `gpu/foes/serpent-field.js` | the wheat she presses flat, singes and marks as frozen |
 | `js/serpent-stage.js`, `serpent.html` | only for looking at her |
-| `assets/serpent/serpent.glb` | the ice head, her hide in two sheets, the crest, the sheet of rime, the ice on the teeth, where the lips draw back to, the old fire head, 30.0 MB |
+| `assets/serpent/serpent.glb` | the ice head, her hide in two sheets, the crest, the sheet of rime, the ice on the teeth, where the lips draw back to, the burnt sheets of the fire head and of its neck, 37.0 MB |
 
 ## How big she is
 
-Her body is 2.0 m thick (`GIRTH` 1.0 is the radius; `girth(s)`: .87 at the necks, 1.08 in the middle) and lies pressed flat, 1.6 to 1.7 m high: taller than the back of a horse. Either head is sculpted from the snout 6 m back, where the scales of the body begin; the skulls alone are some 3 m long and 2.8 m wide over their horns. Whoever kept a number for how thick she is: read `s.body[i*4+3]` or `girth(s)` instead.
+Her body is 2.0 m thick (`GIRTH` 1.0 is the radius; `girth(s)`: .87 at the necks, 1.08 in the middle) and lies pressed flat, 1.6 to 1.7 m high: taller than the back of a horse. Either head is sculpted from the snout 6 m back, where the scales of the body begin; the skulls alone are some 3 m long. Whoever kept a number for how thick she is: read `s.body[i*4+3]` or `girth(s)` instead.
 
 ## How she is made
 
-After `design/approved/boss-serpent-real-whole-body.png`. **New: the ice head and the hide of the whole body. Still old: the fire head.** It waits until the owner has approved the ice end.
+After `design/approved/boss-serpent-real-whole-body.png`. The ice head and the hide are approved. **New: the fire head**, bare: its cracks, drool and blend come after the owner has seen it.
 
 - **Sculpted, not laid in tiles.** Head, neck and two lengths of body were sculpted with Tripo from painted views (`ref/`). The body pieces are peeled off like bark (`peel.py`) into flat sheets with colour, lean, shade and height, and joined where the scales allow it (`compose.py`). Twelve metres from under the skull are nowhere repeated; then a length of 6.4 m goes on into itself.
-- **One skin** (`shape.py`): 504 rings of 97 corners, closer round back and flanks than below. The corners stand as far off as the sculpture says. The neck is slim behind the skull and broad where it carries (`build(phi, s)`), with ridges of muscle. In a tight bend it lies in folds, drawn out the skin shows between the scales.
+- **One skin** (`shape.py`): 564 rings of 97 corners, closer round back and flanks than below. The corners stand as far off as the sculpture says. The neck is slim behind the skull and broad where it carries (`build(phi, s)`), with ridges of muscle. In a tight bend it lies in folds, drawn out the skin shows between the scales.
 - **The skin of the head** (`face.py`): every texel of her sheets is worked out where it lies on the skull. The lumps inside the sculpted scales are taken out, some 500 small dry scales are laid over snout, brow and cheek (small in front, large behind), then horn grain, scratches, worn rims, a dark gum along the lips and painted flesh in the mouth. `arm.b` says where wet flesh is, `arm.g` how wet.
 - **The crest**: 239 rough scales along a wandering ridge from the nape to 11 m down her neck, in torn groups, mostly short, a third of them broken off. Under frost like the rest of her. When she is angry they lift a little, no more.
 - **What the years and the cold have laid on her** (`Skin.weather`, on head and hide alike): first mud and dust, then rime, last thin ice that thawed and set again. The rime grows from a painted sheet (`ref/rime.png`, `rime.py`), laid over her from above. It is one crust along the top of head, neck and back, thin and frayed where it ends, none on the flanks, less towards the middle of her, and a breath of it in the seams. It scatters light like snow and has no light of its own. `Skin.u.frost` 0 shows her bare.
 - **Colours**: dark slate on back and flanks, old bone below. The steep rims of the scales are dark, never bright. She makes no light of her own but for the cracks of the fire end. The lamp in the ice mouth is out (`lamp('ice', ..., 0, 1)` in `js/serpent.js`); one faint lamp is left, the breath in `light()` of `gpu/foes/serpent-fx.js` (`.16` and `.035` for ice), which shimmers bluish on gums and nostrils. There is no hidden fill light any more (`Skin.pale` and `Skin.mirror` are gone).
 - **The eyes of the ice head** (`Skin.eyeball`): the iris lies a third of the way down in the ball and shifts as one walks past, with a soft slit, a dark ring round it and the shadow of the brow over it. The one small light in each eye is a real flame: `Skin.sees` looks for the fire or torch whose light the ball would throw to the camera, and there is none if there is none.
+- **The fire head is the ice head, burnt** (`char.py`, `Skin.burnt`; the target is `ref/fire-head.png`). The same skull, scales, folds, sockets, jaw and tongue, the same corners in the file, so it takes all nineteen numbers of the face. Its own are three sheets: a crazed crust of charcoal on every scale (`ref/char.png`), worn grey where the edges burnt through, flakes come off, ash in the folds, flesh raw and dark, fangs like old bone, brown at the root. Matte black all over, some 2 % of the light comes back. Eight tears are set by hand (`W` in `char.py`: from, to, how wide, how hot), where such a face has to give way: they run along the gaps between the scales, and only the bottom of them glows, here and there. Drawn out they gape and glow more. No crest, no plates, no crown of flames, nothing molten: `Skin.bald` tells `serpent-fx.js` and `serpent-gas.js` so. The lamp in its mouth is out like that of the ice head; deep in the throat it smoulders by itself, and swells before she breathes (`u.throat.y`).
+- **Its neck** is the neck of the ice head turned round and burnt (`hide_fire`). It begins 13.7 m before the snout (`I.hide.turn`, rest place 33.3) and grows out of the coal of her middle over some two metres, ragged, no border.
+- **Its eye** is the same eye, with an iris like an ember that is going out. It gives almost no light.
 - **Folds** lie across her only where a bend presses her together, on its inside. How tight she may bend stands under "For whoever moves her".
 - **No flashing rims**: in `Skin.wear` a normal never turns further from the eye than some 70 degrees, in the mouth less. Otherwise every fire behind her shone along the edge of each scale.
 - **The mouth**: the long fangs and the gums round their roots fold back along the palate as it shuts (`serpent-face.wgsl`). Shut, the flesh between the lips is dark (`u.gape`).
@@ -68,7 +71,7 @@ She was two to three times too bright. Now crown, nape and flank are near the pa
 - **Frame**: that of the skull, as described for the motion. Snout at 3.05 m, seat at 3.08 m from the end, neck of the head piece to z .30, there it goes under the hide. The hinge of the jaw is y -.25, z .30.
 - **On every corner of the ice head**: `_JAW` x how far it goes with the lower jaw, y how far out on the tongue; `_SOFT` throat, jaw muscle, upper jaw, rim of the eye; `_FANG` how far out on a long fang. All three shapes of the head (near, far, shadow) share one list of corners.
 - **Shut** is a turn of .45 (`shut` in `Skin.pose`). The mouth is sculpted wide open.
-- **Her face**: send `face: [ice, fire]` to `Skin.pose`. Whatever bulges or stretches the skull itself is there already (`muscle`, `throat`, `skew`, `gape`, `spread`, `swallow`); doing it in `serpent.wgsl` as well does it twice. The fire head takes `lid`, `under`, `pupil`, `throat`, `tongue` until it is sculpted anew; the pass is written for either.
+- **Her face**: send `face: [ice, fire]` to `Skin.pose`. Whatever bulges or stretches the skull itself is there already (`muscle`, `throat`, `skew`, `gape`, `spread`, `swallow`); doing it in `serpent.wgsl` as well does it twice. Both heads take all of them.
 - **The first 2.6 m of hide behind the ice skull** hang on the skull (`KIND.ice`) and are let go bit by bit. Whatever `serpent.wgsl` does to the hide alone (`kind==0u`), such as a bulge of muscle, has to come in for `KIND.ice` behind z 0 as well, or there is a step at 2.6 m.
 - **How tight she may bend**, measured on the line through her middle: no tighter than 2.0 m within 8 m of a skull, 2.5 m further back. Her neck is .87 m thick to each side there, so below 2.0 m the inside of the bend is pressed to less than 55 of 100 and folds into itself like a hose. Today: threat and breath 1.4, hurt 1.3, bite 1.1 (4 m behind the snout), sweep 1.0, circling 1.2. She does not tear there, she only looks like a hose for that moment.
 - The folds of skin round the ice eyes are `KIND.ice`, not lids; the lids turn in front of them.
@@ -137,7 +140,7 @@ Measured by `moves.mjs` in 210 fights (4.6 m/s, no roll, he starts to run after 
 
 `s.heads.x`: `mouth`, `fangs[2]`, `eyes[2]`, `dir`, `jaw`, `throat`, `breath {on, k, origin, dir, reach, half}`. `s.body` with `s.count` points `x y z radius`; place along her `k = i / (count - 1)`: up to .4 ice, .4 to .6 steams, from .6 fire. `s.speed[i]`, `s.shiver`, `s.breathing`, `s.press` (what she lies on and which way she goes), `h.lid`, `h.gaze`, `h.slit`, `h.rattle`.
 
-Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, needles of rime), `.cold` (icicles), `.drool`, `.eye`. Each `userData.o.paint` leaves `o.mask = {k, cold, hot, ice, glow, wet}` for whoever wraps it, all 0..1 at this place: `k` along her, `cold` how thick with frost, `hot` how much of her fire comes through, `ice` how much clear ice (1: icicle, fang, rime needle; up to .6 in the gaps between scales; rime does not count), `glow` how hot a crack or the drool is, `wet` a skin of water (the middle that steams, the inside of the mouths). `w.serpent` is she, once she has entered. The wheat's clumps carry how frozen they are, 0..1, in the twelfth number of `world.own.wheat.I`: `wheat.wgsl` does not read it yet.
+Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, needles of rime), `.cold` (icicles), `.eye`. Each `userData.o.paint` leaves `o.mask = {k, cold, hot, ice, glow, wet}` for whoever wraps it, all 0..1 at this place: `k` along her, `cold` how thick with frost, `hot` how much of her fire comes through, `ice` how much clear ice (1: icicle, fang, rime needle; up to .6 in the gaps between scales; rime does not count), `glow` how hot a crack is, `wet` a skin of water (the middle that steams, the inside of the mouths). `w.serpent` is she, once she has entered. The wheat's clumps carry how frozen they are, 0..1, in the twelfth number of `world.own.wheat.I`: `wheat.wgsl` does not read it yet.
 
 ## Tools
 
@@ -150,30 +153,35 @@ Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, n
 | `face.py head shape out [try]` | the skin of the ice head, see above. `try` takes up the last run's places and is quicker |
 | `teeth.py head face shape` | the ice on the teeth and the frost on the gum, four seconds. After `face.py`, before `pack.mjs` |
 | `lips.py head face shape` | where each corner of the lips goes when they draw back, some seconds. After `face.py`, before `pack.mjs` |
-| `film.mjs out.mp4 [--strip sheet.jpg]` | films the six states of the face, from the game's camera and beside her head |
+| `char.py head face coat out [head\|hide]` | the burnt skin of the fire head and of its neck, a minute each, side by side. After `face.py` and `compose.py`, before `pack.mjs` |
+| `film.mjs out.mp4 [--head fire] [--strip sheet.jpg]` | films the six states of the face of either head, from the game's camera and beside her head |
 | `head_shape.py`, `head_bake.py` (`skull.py`, `peel.py`, `thin_head.mjs`) | from Tripo's sculpted ice head to the head and the hide of its neck |
 | `unroll.py` | from a sculpted straight length of her to a flat sheet |
-| `heads.py`, `bake_head.py`, `maps.py` | the old fire head, until it is made anew |
+| `heads.py`, `bake_head.py`, `maps.py` | the first fire head. Nothing uses it any more |
 | `scales.py` | the old sheet of single scales. Nothing uses it any more |
 
 ## Budget
 
 | | Triangles |
 |---|---|
-| Hide, near / far | 96,576 / 24,192 |
-| Crest, icicles, eyes with lids and folds, drool | 5,019 + 1,995 + 2,504 + 1,482 |
+| Hide, near / far | 108,096 / 27,072 |
+| Crest, icicles (those in the mouth too), eyes with lids and folds | 5,019 + 5,947 + 3,288 |
 | Ice head, near / far / for the shadow | 45,820 / 15,000 / 4,799 |
 | The ice on the teeth (icicles in the mouth not counted) | 9,356 |
-| Fire head, near / far | 46,057 / 15,000 |
+| Fire head, near / far / for the shadow | the same |
 | Soil and straw where she lies | 9,736 |
-| All of her at her fullest / what throws shadows | about 209,000 / 15,847 |
+| All of her at her fullest / what throws shadows | about 233,000 / 15,982 |
 
 Graphics card, 2560x1440, High, RTX 4070, the ice head threatening, the whole picture with her in it: 6.9 ms before the game's camera (7.6 with her old look), 7.7 ms with the head filling the picture (7.4). Each is the lowest of twelve samples over two pages, old and new by turns, the card quiet; other programs on it can double any of these. Soil and straw: .02 ms of processor a picture.
+
+The same card and size later, the ice head threatening, the passes of the whole picture added up (lowest of six bursts; load of the card before the page opened): with the ice on her teeth 6.7 ms in the game's view, 6.3 beside the head (3 %); with the face 6.8 and 6.3 (14 %); with the burnt head 6.7 and 6.3 (4 %), and with the burnt head threatening and filling the picture 6.9 and 5.6 (3 %).
+
+**Pictures of the burnt head** in `shots/`: `fire_head_close`, `fire_head_open`, `fire_head_game` (threatening), `fire_head_neck`, `fire_head_torch` (after a bite, beside the torch), `both_heads`, `fire_face_six_close`, `fire_face_six_game`. Older pictures there (`fire`, `both`, `heads`, `bite_fire`, `blend`, `burning` and others) still show the first fire head.
 
 ## Done
 
 - The ice head and the hide of the whole body, sculpted; frost, mud, eyes, folding fangs, the soil she lies in
-- The old fire head, icicles, opening jaws, tongues
+- The fire head, the same animal burnt, with the same face
 - Asleep, waking, idle and tracking, threat, bite, both at once, breath pose, slam, sweep, loop, swap, circling, chasing, going home, hurt, stunned, death
 - Lanes in the wheat, singed behind the fire end; earth and embers where she strikes
 - She opens before the hero, stands in his way, and lets go of him
@@ -181,7 +189,7 @@ Graphics card, 2560x1440, High, RTX 4070, the ice head threatening, the whole pi
 
 ## Next
 
-- The fire head and the last metres before it in the same manner, after the owner has approved the ice end
+- The fire head after the owner has seen it: where it is torn and how much of that glows, spit on the fangs, the place where her middle turns into the burnt neck
 - Breath, freezing mist, steam, flames on her flanks and molten drops: data is there, nothing is drawn
 - Frost on the wheat behind the ice end: the number is written, the wheat's shader has to read it
 - Wheat in front of her does not yet part before she touches it
