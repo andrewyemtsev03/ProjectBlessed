@@ -22,8 +22,8 @@ export class Relics{
  // when a roll may begin, a skill may: not in the middle of a blow, not while his blade is stuck
  may(state,st,n){const R=this.rhythm;return state==='free'||state==='slash'&&!!n&&(st<n.wind*.6||st>n.dodge)||state==='dodge'&&st>R.after_roll||state==='hurt'&&st>R.after_hurt}
  step(raw,state,st,n){for(const t of this.things)t.left=Math.max(0,t.left-raw);if(this.now&&state!=='skill')this.now=null;const go=this.asked>0&&this.held&&this.left<=0&&this.may(state,st,n);if(!go){this.asked=Math.max(0,this.asked-raw);return null}
-  const r=this.relic;this.asked=0;this.held.left=r.cooldown;return this.now={...r,id:this.held.id,done:0,hand:'r',weapon:'relic',dir:1,sound:'relic',two:false,struck:new Set()}}
- due(st){const n=this.now,out=[];while(n&&n.done<n.events.length&&n.events[n.done].t<=st)out.push(n.events[n.done++]);return out}
+  const r=this.relic;this.asked=0;/* an event with "spends" in weapons.json: only when that comes is it used up. Struck before it, he has lost nothing */if(!r.events.some(e=>e.spends))this.held.left=r.cooldown;return this.now={...r,thing:this.held,id:this.held.id,done:0,hand:'r',weapon:'relic',dir:1,sound:'relic',two:false,struck:new Set()}}
+ due(st){const n=this.now,out=[];while(n&&n.done<n.events.length&&n.events[n.done].t<=st){const e=n.events[n.done++];if(e.spends)n.thing.left=n.cooldown;out.push(e)}return out}
 }
 
 // Where a step ends that goes from p along yaw. can(x,z): the height of the ground if he can be there, null if there is none or something stands there that he cannot pass. targets: whom he may pass (e.through). He never stops inside of anybody: behind him if there is room, else before him. want: how far he would like to go. Gives back {x,z,far,met:[targets]}
