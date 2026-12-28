@@ -1,6 +1,6 @@
 // Small things that fly off the serpent: throw(kind, ...) and forget them, the card does the rest (wgsl/serpent-bits.wgsl). A ring of six thousand; the oldest make room
 import {frame} from '../frame.js';
-export const FILES=['serpent-bits'],SPARK=0,ICE=1,EARTH=2,DROP=3,RIME=4,ASH=5;
+export const FILES=['serpent-bits'],SPARK=0,ICE=1,EARTH=2,DROP=3,RIME=4,ASH=5,LICK=6;
 const N=6144,R=Math.random;
 export class Bits{
  constructor(w){this.w=w;const g=this.g=w.g;this.f=new Float32Array(N*12);for(let i=0;i<N;i++)this.f[i*12+7]=0;this.b=g.storage('serpent bits',this.f);this.k=g.draw('serpent bits',FILES,{targets:['rgba16float'],blend:'over'});this.i=0;this.from=0;this.new=0;this.end=0}
