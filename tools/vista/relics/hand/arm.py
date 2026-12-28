@@ -32,12 +32,12 @@ def along(y):          # weights of a point on the arm by its height: each bone 
 def four(W):j=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,j,1);w/=w.sum(1)[:,None];return np.where(w>0,j,0),w
 # ---- the tube
 Y=[A['bottom']]
-def go(to,step):n=max(1,int(round((to-Y[-1])/step)));Y.extend(np.linspace(Y[-1],to,n+1)[1:])
-go(float(f['yg']),.42);go(EL-.55,.21);go(EL+.55,.095);go(float(f['top']),.165);Y=np.array(Y);NS=A.get('sides',30);k=np.arange(NS+1)/NS;TH=f['c'].shape[0];TW=2048
+def go(to,step):n=max(1,int(round((to-Y[-1])/step/A.get('coarse',1))));Y.extend(np.linspace(Y[-1],to,n+1)[1:])
+go(float(f['yg']),.42);go(EL-.55,.21);go(EL+.55,.095);go(float(f['top']),.165);Y=np.array(Y);NS=A.get('sides',30);k=np.arange(NS+1)/NS;TH=f['c'].shape[0];TW=f['c'].shape[1]
 def skinpoint(y,a):    # a: 0..1 round
  i=(y-ys[0])/(ys[1]-ys[0]);r=map_coordinates(R,[i,(a*R.shape[1]-.5)%R.shape[1]],order=1,mode='grid-wrap');c=at(y);t=a*2*np.pi;return np.stack([c[...,0]+r*np.cos(t),y,c[...,1]+r*np.sin(t)],-1)
 yy,kk=np.meshgrid(Y,k,indexing='ij');P=skinpoint(yy,kk);e=.03;du=skinpoint(yy+e,kk)-skinpoint(yy-e,kk);dv=skinpoint(yy,kk+e/2.6)-skinpoint(yy,kk-e/2.6);N=unit(np.cross(du,dv));N*=np.sign((N*(P-np.stack([at(yy)[...,0],yy,at(yy)[...,1]],-1))).sum(-1,keepdims=True))
-yg,yb,Lm=float(f['yg']),float(f['yb']),float(f['Lm']);tt=np.where(yy<yg,(yy-yb)*.35,(yg-yb)*.35+(yy-yg));SZ=2048;PADT=8;U=np.stack([tt/Lm,(PADT+kk*TH)/SZ],-1);q=NS+1;i=(np.arange(len(Y)-1)[:,None]*q+np.arange(NS)[None]).ravel();F=np.stack([i,i+q,i+1,i+1,i+q,i+q+1],1).reshape(-1,3)
+yg,yb,Lm=float(f['yg']),float(f['yb']),float(f['Lm']);tt=np.where(yy<yg,(yy-yb)*.35,(yg-yb)*.35+(yy-yg));SZ=TW;PADT=8;U=np.stack([tt/Lm,(PADT+kk*TH)/SZ],-1);q=NS+1;i=(np.arange(len(Y)-1)[:,None]*q+np.arange(NS)[None]).ravel();F=np.stack([i,i+q,i+1,i+1,i+q,i+q+1],1).reshape(-1,3)
 P,N,U=P.reshape(-1,3),N.reshape(-1,3),U.reshape(-1,2);
 if (np.cross(P[F[:,1]]-P[F[:,0]],P[F[:,2]]-P[F[:,0]])*N[F[:,0]]).sum()<0:F=F[:,[0,2,1]]
 WT=along(P[:,1])
@@ -81,7 +81,7 @@ for ri,L in enumerate(RO['lines']):
   pass
  add(V,Nn,Uu,Ff,W);v0=ln/tile
  if tail:
-  T,tl=RP.resample(p[cut:],.105);nb=L['bones'];nm='rope'+'ABCD'[ri].replace('A','');sb=np.linspace(0,tl,nb+1)[:-1];cum=np.r_[0,np.cumsum(np.linalg.norm(np.diff(T,axis=0),axis=1))]
+  T,tl=RP.resample(p[cut:],.105 if SID>5 else .21);nb=L['bones'];nm='rope'+'ABCD'[ri].replace('A','');sb=np.linspace(0,tl,nb+1)[:-1];cum=np.r_[0,np.cumsum(np.linalg.norm(np.diff(T,axis=0),axis=1))]
   par=['fore%d'%(i+1) for i in range(nf)]+['wrist'];pa=par[int(along(T[:1,1])[0][fj].argmax())]
   for k_,s in enumerate(sb):bone(f'{nm}{k_+1}',pa if k_==0 else f'{nm}{k_}',[np.interp(s,cum,T[:,a]) for a in range(3)])
   def hang(s,anch=True):
@@ -98,8 +98,8 @@ for ri,L in enumerate(RO['lines']):
    for sg in (1,-1):   # the doubled strand beside the standing one, showing above and below the turns
     s=np.linspace(s0-.10,s1+.13,9);o,d=fr(s);a=unit(np.cross(d,[.3,0,1.]))*sg;p2=o+a*r*(1.02-.35*(np.abs(s-(s0+s1)/2)>(s1-s0)/2+.05))[:,None];V,Nn,Uu,Ff,wi=RP.tube(p2,r*.9,6,tile,v0=.3*sg);add(V,Nn,Uu,Ff,hang(s)[wi])
   else:                   # a cinch: three turns where it is tied off
-   p2,s=helix(.05,.05+2*r*2.7,2.7,1.85*r,r*.92,10,jit=.06);V,Nn,Uu,Ff,wi=RP.tube(p2,r*.92,6,tile);add(V,Nn,Uu,Ff,hang(s)[wi])
-  p2,s=helix(tl-fray-.02,tl-fray+.10,2.5,1.0*r,r*.4,8);V,Nn,Uu,Ff,wi=RP.tube(p2,r*.36,4,tile*.36);add(V,Nn,Uu,Ff,hang(s)[wi])   # whipping, or it would have come apart long ago
+   p2,s=helix(.05,.05+2*r*2.7,2.7,1.85*r,r*.92,10 if SID>5 else 5,jit=.06);V,Nn,Uu,Ff,wi=RP.tube(p2,r*.92,min(6,SID),tile);add(V,Nn,Uu,Ff,hang(s)[wi])
+  p2,s=helix(tl-fray-.02,tl-fray+.10,2.5 if SID>5 else 1.2,1.0*r,r*.4,8 if SID>5 else 4);V,Nn,Uu,Ff,wi=RP.tube(p2,r*.36,4,tile*.36);add(V,Nn,Uu,Ff,hang(s)[wi])   # whipping, or it would have come apart long ago
   o,d=fr(tl-fray+.05);a=unit(np.cross(d,[.3,0,1.]));b=np.cross(d,a);NY=L.get('yarns',16)
   for k_ in range(NY):     # the end has come apart into its yarns
    g=k_*2.39996;q0=np.sqrt((k_+.5)/NY);l=fray*rng.uniform(.65,1.25);s=np.linspace(0,1,5);sp=q0*rng.uniform(.9,2.1);cv=rng.normal(0,.35,2);rad=r*.8*q0+r*sp*1.1*s**1.4+.0*s;ang=g+s*rng.uniform(.6,1.6);p2=o+d*(s*l)[:,None]+a*(rad*np.cos(ang)+cv[0]*r*s**2*1.6)[:,None]+b*(rad*np.sin(ang)+cv[1]*r*s**2*1.6)[:,None]
@@ -123,17 +123,19 @@ for t in range(len(uv)):      # where in space every pixel of the hand lies
  if m.any():p3=H[h['F'][t]];pp=p3[0]+v[...,None]*(p3[1]-p3[0])+w[...,None]*(p3[2]-p3[0]);S=pos[y0:y0+m.shape[0],x0:x0+m.shape[1]];inn=(v>=0)&(w>=0)&(v+w<=1);g=m&(inn|np.isnan(S[...,0]));S[g]=pp[g]
 use=np.isfinite(pos[...,0])
 from noise3 import fbm
-Q=pos[use];n1=fbm(Q*1.1,1);n2=fbm(Q*4.2+9,2);n3=fbm(Q*[13,9,13]+3,3);n4=fbm(Q*[3.1,2.3,3.1]+5,4)
+Q=pos[use];half=np.zeros((SZ,SZ),bool);half[::2,::2]=True;hu=half&use;hi=np.full((SZ//2+1,SZ//2+1),0);hi[:SZ//2,:SZ//2][hu[::2,::2]]=np.arange(hu.sum());ii=distance_transform_edt(~hu[::2,::2],return_distances=False,return_indices=True);yx=np.nonzero(use);pick=hi[ii[0][yx[0]//2,yx[1]//2],ii[1][yx[0]//2,yx[1]//2]];Qh=pos[hu];slow=lambda m,o,s:fbm(Qh*m+o,s)[pick]      # the soft ones at half the fineness
+n1=slow(1.1,0,1);n2=slow(4.2,9,2);n3=fbm(Q*[13,9,13]+3,3);n4=slow([3.1,2.3,3.1],5,4)
 # rope: dark where it lies on the skin, a red-brown burn beside it
 rp=np.concatenate([RP.resample(p,.02)[0] for p,_ in lie]);rr=lie[0][1];d=cKDTree(rp).query(Q,distance_upper_bound=.5,workers=4)[0];d=np.where(np.isfinite(d),d,9);under=1-ss(rr*.9,rr*2.9,d);chafe=(1-ss(rr*2,rr*4.5,d))*(.4+.9*n2)
 # grading: the generated skin is that of a living old person. The dead one is greyer, darker, unevenly so
 G_=A.get('grade',{});c=col[use];a_=ao[use];l=c@np.array([.25,.65,.10]);c=l[:,None]+(c-l[:,None])*G_.get('sat',.40);m=l[Q[:,1]>-.5].mean();c=c/m*G_.get('level',.125);c*=np.array(G_.get('tint',[1.0,.985,.955]));l=c.mean(1,keepdims=True);c=c*(np.maximum(l,1e-4)/G_.get('level',.125))**G_.get('contrast',.18)
-liv=ss(.50,.74,n1)[:,None]*G_.get('livor',.55);c*=1-liv*np.array([.26,.36,.27]);pale=ss(.55,.8,fbm(Q*1.7+31,5))[:,None];c*=1+.22*pale*np.array([.95,1,.98])
+liv=ss(.50,.74,n1)[:,None]*G_.get('livor',.55);c*=1-liv*np.array([.26,.36,.27]);pale=ss(.55,.8,slow(1.7,31,5))[:,None];c*=1+.22*pale*np.array([.95,1,.98])
 dirt=np.clip(.75*ss(.75,.35,a_)+ss(.52,.80,n2*.55+n3*.45)*.55+ss(2.6,-.6,Q[:,1]+2.2*(n1-.5))*(.30+.55*ss(.25,.80,n4)+.25*(1-a_))+ss(TIP-1.3,TIP-.1,Q[:,1])*.38*ss(.35,.6,n3),0,1)*G_.get('dirt',.85);c=c*(1-dirt[:,None])+np.array([.026,.019,.013])*dirt[:,None]*(.7+.6*n3[:,None])
 c*=1-(chafe*.30)[:,None]*np.array([.55,1,1.05]);c*=(1-.72*under)[:,None];col[use]=c;ao[use]=a_*(1-.62*under)
 R_=.80+.10*dirt-.10*ss(.55,.8,n2)*(1-dirt)-.05*(a_>.93);R_=np.clip(R_,.62,.95);rough[use]=R_
 hole=~use;ii=distance_transform_edt(hole,return_distances=False,return_indices=True);col=col[ii[0],ii[1]];nor[hole]=[0,0,1];nor=unit(nor*[1,1,1]);b8=lambda x:(np.clip(x,0,1)*255+.5).astype('u1');print('colour',sr(col[use].mean(0)).round(3),flush=True)
-sk={'name':'skin','base':b8(sr(col)),'normal':b8(nor*.5+.5),'orm':b8(np.stack([ao,rough,np.zeros_like(ao)],-1))};im2=lambda n:np.asarray(Image.open(f'{rd}/rope_{n}.png').convert('RGB'));rb=lin(im2('base')/255.);l=rb.mean(-1,keepdims=True);rb=(l+(rb-l)*RO.get('sat',.85))*RO.get('level',.9);ro={'name':'rope','base':b8(sr(rb)),'normal':im2('normal'),'orm':im2('orm')}
+SH=A.get('shrink',1);less=lambda a,k:np.asarray(Image.fromarray(a).resize((a.shape[1]//k,a.shape[0]//k),Image.BOX)) if k>1 else a
+sk={'name':'skin','base':less(b8(sr(col)),SH),'normal':less(b8(nor*.5+.5),SH),'orm':np.asarray(Image.fromarray(b8(np.stack([ao,rough,np.zeros_like(ao)],-1))).resize((SZ//2//SH,SZ//2//SH),Image.BOX))};im2=lambda n:np.asarray(Image.open(f'{rd}/rope_{n}.png').convert('RGB'));rb=lin(im2('base')/255.);l=rb.mean(-1,keepdims=True);rb=(l+(rb-l)*RO.get('sat',.85))*RO.get('level',.9);ro={'name':'rope','base':less(b8(sr(rb)),2*SH if SH>1 else 1),'normal':less(im2('normal'),2*SH if SH>1 else 1),'orm':less(im2('orm'),2*SH)}
 # ---- poses
 Qn=lambda n,d:glb.quat(curl[n],d);X=lambda d:glb.quat([1,0,0],d);Zq=lambda d:glb.quat([0,0,1],d);CY=A['clench'];OUT={'index':6,'middle':1.5,'ring':-5,'little':-11}
 def pose(c1,c2,c3,th=(0,0,0),wr=0,fan=1.,uneven=None):
@@ -151,6 +153,7 @@ def clench(r,push=.015):     # closes joint by joint until the skin lies on a ro
     p[ix[f'{n}{k_+1}']]=glb.mul(Zq(OUT.get(n,0)*.35),Qn(f'{n}{k_+1}',d)) if k_==0 and n!='thumb' else Qn(f'{n}{k_+1}',d);x=glb.skin(sub,B,p)[0]
     if (np.hypot(x[:,1]-cy,x[:,2]-cz)<r-push).sum()>2:break
     best=d
+    if n=='little' and k_==2 and d>=24:break      # a stub of a finger may never reach it
    p[ix[f'{n}{k_+1}']]=glb.mul(Zq(OUT.get(n,0)*.35),Qn(f'{n}{k_+1}',best)) if k_==0 and n!='thumb' else Qn(f'{n}{k_+1}',best);print(n,k_+1,best,end='  ')
  print('body at',round(cy,2),round(cz,2));return p,(cy,cz)
 clips={'open':pose(-8,4,3,(-10,2,2),10,1.0),'reach':pose(14,34,26,(-6,14,20),16,1.25,{'index':.8,'middle':1.05,'ring':1.15,'little':.9})};clips['clenched'],body=clench(1.25);clips['fist']=pose(78,85,62,(34,30,42),0,-.35)
