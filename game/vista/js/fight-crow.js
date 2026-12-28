@@ -24,7 +24,7 @@ export class Mind extends Foe{
  get fury(){return this.f.hp<W.hp*W.fury}
  // on another height than he, or fallen: his steel does not reach there
  low(){return Math.abs(this.pos.y-this.f.y)>=1.3||!!this.F.fallen}
- // in a place without a fence the hero may run away from him: too far from his post, or the hero out of his sight, he gives up, hops home and sleeps
+ // in a place without a fence the hero may run away from him: too far from his post, or the hero out of his sight, he gives up, hops home and sleeps. And there he is whole again: a fight one stays in never heals him, one that is left starts over (fight-foe.js)
  lost(d,far){return this.off_=!!this.world.place.verge&&(this.off_?d>W.see||far>W.leash:d>W.lose||far>W.leash*1.6)}
  near(){const f=this.f,p=this.pos;return cl(1-Math.hypot(p.x-f.x,p.z-f.z)/18)**1.4}
  jolt(x,z,px){const l=Math.hypot(x,z)||1;this.fx.jolt(x/l,z/l,px*this.near())}
@@ -45,7 +45,8 @@ export class Mind extends Foe{
  slip(p){const A=this.arena,y=this.f.y-1.6,low=(x,z)=>A.top(x,z)<y,out=low(p.x,p.z),q=out?.9:.5;let a=0,b=0;for(let i=0;i<12;i++){const c=Math.cos(i/12*TAU),s=Math.sin(i/12*TAU);if(low(p.x+c*q,p.z+s*q)!==out){a+=out?-c:c;b+=out?-s:s}}const l=Math.hypot(a,b);if(l<.01)return false;p.x+=a/l*.022;p.z+=b/l*.022;return true}
 
  /* ---- being hit ---- */
- hurt(dmg,x,z){const f=this.f;if(f.dead)return;const was=this.fury,soft=f.state==='stuck';if(soft)dmg*=W.soft;f.hp-=dmg;this.note('bite',{dmg,soft});this.body.flinch(x,z,1);this.snd.cue('crowhit');if(f.hp<=0)return this.kill();if(f.state==='sleep')this.wake();if(!was&&this.fury){this.note('fury');this.body.setGlow(.55);this.showFury()}}
+ hurt(dmg,x,z){const f=this.f;if(f.dead)return;const was=this.fury,soft=f.state==='stuck';if(soft)dmg*=W.soft;f.hp-=dmg;this.note('bite',{dmg,soft});this.body.flinch(x,z,1);this.snd.cue('crowhit');if(f.hp<=0)return this.kill();if(f.state==='sleep')this.wake();if(!was&&this.fury)this.enrage()}
+ enrage(){this.note('fury');this.body.setGlow(.55);this.showFury()}
  wake(){const b=this.body;b.ring={x:this.f.x,y:this.f.y,z:this.f.z};this.to('wake');this.wind(.5,14);this.caw(.35);if(!this.told.met){this.told.met=1;this.hud.caption('Scythecrow','Only the ends of his arms cut. Step in under his hat before he turns, or stay well outside. If the hat drops, watch where the straw falls.',6.5)}}
  // the killing stroke throws him the way it was going, as it does every body in the painted game (items/impact.js, slash). The rest is his own: end over end, lying still, and the straw burns away. Half as far as in the painted field: on a road there he had room to land; here a throw of twelve metres would always end in the crevasse
  kill(){const f=this.f,F=this.F,b=this.body,a=Math.atan2(f.x-this.pos.x,f.z-this.pos.z),D=F.sw.dir;let x=Math.sin(a)*.22+Math.cos(a)*D,z=Math.cos(a)*.22-Math.sin(a)*D;const l=Math.hypot(x,z);x/=l;z/=l;f.dead=true;f.hp=0;F.stop=.16;F.over=1e-3;this.jolt(Math.sin(f.face),Math.cos(f.face),14);this.note('kill',{x,z});b.ring=null;this.high=f.y+1.45;this.go('die');f.len=this.act('die',{x,z,away:9,lift:9});this.showKill(x,z);if(this.hud.left<9)this.hud.left=.01}

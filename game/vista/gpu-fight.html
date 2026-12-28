@@ -17,19 +17,20 @@ html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#cdbf9f;
 #panel b{color:#eadcb8;font-weight:400}#panel .k{color:#8d8672}#panel .k b{margin-left:12px}
 #panel.nofps .f{display:none}#prof{position:fixed;right:20px;top:16px;margin:0;font:12px/1.45 Consolas,monospace;color:#b9ae92;background:#0009;padding:10px 14px}
 .bare #panel,.bare #prof,.bare #foes{display:none}
-#foes{position:fixed;z-index:6;left:0;right:0;top:26px;text-align:center;font-size:17px;transition:opacity .8s;text-shadow:0 1px 3px #000,0 0 12px #000}#foes a{color:#8d8672;text-decoration:none;margin:0 16px;padding:4px 2px;border-bottom:1px solid transparent}#foes a:hover{color:#eadcb8}#foes a.now{color:#d9c79c;border-color:#c98f3c}#foes.off{opacity:0;pointer-events:none}
+#foes{position:fixed;z-index:6;left:0;right:0;top:26px;text-align:center;font-size:17px;transition:opacity .8s .4s;text-shadow:0 1px 3px #000,0 0 12px #000}#foes a{color:#8d8672;text-decoration:none;margin:0 16px;padding:4px 2px;border-bottom:1px solid transparent}#foes a:hover{color:#eadcb8}#foes a.now{color:#d9c79c;border-color:#c98f3c}/* his name and his bar stand in the same place: the row is gone the moment they come, and comes when they have faded */#foes.off{opacity:0;visibility:hidden;transition:none}
 #load{position:fixed;inset:0;z-index:5;background:#050608;display:grid;place-content:center;gap:14px;text-align:center;transition:opacity 1.2s}#load.gone{opacity:0;pointer-events:none}
 #load h1{font-weight:400;letter-spacing:.06em;font-size:26px;margin:0;color:#d9c79c}#load p{margin:0;color:#837b68;max-width:460px}#load i{display:block;width:260px;height:1px;background:#2b2619;margin:0 auto}#bar{display:block;height:1px;background:#c98f3c;transform:scaleX(0);transform-origin:left;transition:transform .3s}#load.bad i{display:none}
 </style></head><body>
 <canvas id="view" tabindex="0"></canvas>
 <div id="panel"><div>WebGPU. <b id="cam"></b> camera, <b id="tier"></b> quality<span class="f">, <b id="fps">0</b> fps</span>. <b id="clock"></b>. <b id="snd"></b></div>
-<div class="k"><b>Q</b> quality <b>N</b> hour <b>T</b> stop time <b>wheel</b> distance <b>M</b> sound <b>C</b> inspect <b>H</b> hide</div></div>
+<div class="k"><b>X</b> quality <b>N</b> hour <b>T</b> stop time <b>wheel</b> distance <b>M</b> sound <b>C</b> inspect <b>H</b> hide</div></div>
 <pre id="prof" hidden></pre>
 <nav id="foes"></nav>
 <div id="load"><h1></h1><i><span id="bar"></span></i><p>Lighting the fire</p></div>
 <!-- whom to fight: ?enemy= in the address, or one of these, as long as he has not woken and again when it is over -->
 <script type="module">import {FOES,chosen} from './js/fight-foes.js';document.querySelector('#load h1').textContent=FOES[chosen].title;/* places only this renderer can draw */for(const f of Object.values(FOES))if(f.gpu)f.place=f.gpu;/* gpu/main.js asks which place it is */globalThis.VISTA_PLACE=(/choir|field|ossuary|glassworks/.exec(FOES[chosen].place)||['shrine'])[0];const n=document.querySelector('#foes');for(const k in FOES){const a=document.createElement('a'),q=new URLSearchParams(location.search);q.set('enemy',k);a.href='?'+q;a.textContent=FOES[k].name;if(k===chosen)a.className='now';n.append(a)}
-const look=()=>{const F=window.FIGHT;n.classList.toggle('off',!!F?.ready&&!(F.f.state==='sleep'||F.over>2.5))};setInterval(look,250);n.addEventListener('pointerdown',e=>e.stopPropagation())</script>
+const look=()=>{requestAnimationFrame(look);const F=window.FIGHT;n.classList.toggle('off',!!F?.ready&&(F.him.shown()||!(F.f.state==='sleep'||F.over>2.5)))};look();n.addEventListener('pointerdown',e=>e.stopPropagation())</script>
 <script type="module" src="./gpu/main.js"></script>
-<script type="module" src="./js/fight.js"></script>
+<!-- the fight, with the weapons in his two hands -->
+<script type="module" src="./js/fight-arms.js"></script>
 </body></html>
