@@ -2,60 +2,61 @@
 // design/approved/health-orb-the-benediction.png. All coordinates are at source size.
 const art=new URL('../assets/hud/benediction.png',import.meta.url);
 const empty=new URL('../assets/hud/benediction-glass.png',import.meta.url);
-const arch=new URL('../assets/hud/benediction-arch.png',import.meta.url);
 const CSS=`
-#fight.vitals{--orb:clamp(166px,min(23.5vh,17vw),322px);--case:calc(var(--orb)*.306);--pad:clamp(10px,1.28vw,36px);--foot:clamp(9px,1.8vh,35px)}
-#fight.vitals #hp{position:absolute;left:var(--pad);bottom:var(--foot);width:var(--orb);height:calc(var(--orb)*1176/1254);font-size:var(--orb);box-shadow:none!important}
-#hp svg{position:absolute;inset:0;display:block;width:100%;height:100%;filter:drop-shadow(0 2px 3px #000c)}
-#hp .reading{position:absolute;bottom:99%;left:59.8%;transform:translateX(-50%);display:flex;align-items:baseline;justify-content:center;gap:.22em;color:#fff2d7;font-weight:500;font-size:max(20px,.11em);line-height:1;white-space:nowrap}
-#hp .reading:before{content:'';position:absolute;z-index:-1;inset:-.3em -1.2em -.08em;background:radial-gradient(ellipse,#110c09ce,transparent 72%)}
+/* Source alpha starts at x=17 and ends on row 1170. Tuck the transparent
+   margins under the viewport so the stone and the outer feathers meet it. */
+body:has(#fight.vitals){--orb:clamp(166px,min(23.5vh,17vw),322px)}
+#fight.vitals{--outer:calc(var(--orb)*-17/1254)}
+#fight.vitals :is(#hp,#socket){display:block;position:absolute;bottom:calc(var(--orb)*-6/1254);width:var(--orb);height:calc(var(--orb)*1176/1254);font-size:var(--orb);box-shadow:none!important;animation:none}
+#fight.vitals #hp{left:var(--outer)}
+#fight.vitals #socket{left:auto;right:var(--outer)}
+#fight.vitals :is(#hp,#socket) svg{position:absolute;inset:0;display:block;width:100%;height:100%;filter:drop-shadow(0 2px 3px #000c)}
+#socket svg{transform:scaleX(-1)}
+#hp .reading,#socket .reading{position:absolute;bottom:99%;left:59.8%;transform:translateX(-50%);display:flex;align-items:baseline;justify-content:center;gap:.22em;color:#fff2d7;font-weight:500;font-size:max(20px,.11em);line-height:1;white-space:nowrap}
+#hp .reading:before,#socket .reading:before{content:'';position:absolute;z-index:-1;inset:-.3em -1.2em -.08em;background:radial-gradient(ellipse,#110c09ce,transparent 72%)}
 #hp .reading small{font-size:.78em;color:#efdabc}
 #hp .reading span{font-size:.75em;color:#d2ab7b}
 #hp.cold .reading{color:#c5eaff;text-shadow:var(--ink),0 0 6px #92cbfe}
 #hp.critical .reading strong{color:#ff9279}
 #hp.critical .reading:after{content:'LOW';align-self:center;font-size:.57em;letter-spacing:.08em;color:#ffa38c}
-#fight.vitals #keys{left:calc(var(--pad) + var(--orb)*.06);bottom:calc(var(--foot) + var(--orb)*1.07 + 10px);font-size:clamp(15px,1.65vh,23px)}
+#fight.vitals #keys{left:clamp(14px,1.8vw,42px);bottom:calc(var(--orb)*1.07 + 10px);font-size:clamp(15px,1.65vh,23px)}
 .bare #fight.vitals #hp,#fight.vitals #relic{display:none}
-#fight.vitals #socket{display:block;left:calc(var(--pad) + var(--orb)*1.055);bottom:calc(var(--foot) + var(--case)*.53);width:var(--case);height:var(--case);background:#090707;box-shadow:0 3px 9px #000}
-#fight.vitals #socket:before{content:'';position:absolute;left:-19.7%;width:139.4%;height:169%;top:-39.4%;background:center/100% 100% no-repeat url(${arch});filter:drop-shadow(0 2px 2px #000);z-index:1}
-#fight.vitals #socket .lit{box-shadow:inset 0 0 0 1px #cb9e5a,inset 0 0 8px #8c50163b}
-#fight.vitals #socket .edge:before{height:2px;background:linear-gradient(90deg,#94643e,#ffe09a,#94643e);box-shadow:0 1px 2px #000}
-#fight.vitals #socket .rim{filter:brightness(1.24)}
-#fight.vitals #socket.waits .rim,#fight.vitals #socket.empty .rim{filter:brightness(.76)}
-#fight.vitals #socket em{font-size:max(23px,calc(var(--case)*.39));text-shadow:var(--ink)}
-#fight.vitals #socket.waits em{inset:9%;background:radial-gradient(ellipse 60% 36%,#090606d9 22%,transparent)}
-#fight.vitals #socket kbd{z-index:2;bottom:auto;top:112%;height:1.23em;font-size:max(15px,calc(var(--case)*.24));line-height:1.15;padding:0 .34em;white-space:nowrap;border-color:#987854;background:linear-gradient(#33281d,#100e0d 65%);box-shadow:0 1px 2px 1px #080605;color:#ffe6b0}
-#fight.vitals #socket kbd:after{content:'Ready';margin-left:.38em;padding-left:.38em;border-left:1px solid #836346;font-size:.93em}
-#fight.vitals #socket.waits kbd:after,#fight.vitals #socket.empty kbd{display:none}
-#fight.vitals #socket.waits kbd{color:#b4a590;border-color:#514435}
+#fight.vitals #socket i,#socket.empty .reading,#socket:not(.waits) em{display:none}
+#fight.vitals #socket:not(.empty,.named) .lit{display:block;z-index:1;inset:44% auto auto 40%;width:41%;height:43.72%;transform:translate(-50%,-50%);background-color:transparent;clip-path:none;filter:url(#relic-cut) drop-shadow(0 2px 2px #110700);animation:none}
+#fight.vitals #socket.waits .lit{filter:url(#relic-cut) brightness(.87) drop-shadow(0 2px 2px #110700)}
+#socket .reading{left:40.2%;align-items:center;gap:.38em}
+#fight.vitals #socket kbd{position:static;transform:none;margin:0;font-size:.72em;line-height:1.1;padding:0 .32em;border-color:#987854;background:linear-gradient(#33281d,#100e0d 65%);box-shadow:0 1px 2px #080605;color:#ffe6b0}
+#fight.vitals #socket em{position:static;font-size:1em;text-shadow:var(--ink)}
+#socket:not(.waits) .reading:after{content:'Ready';font-size:.91em;color:#ffe6af}
 #fight.vitals #socket.no kbd,#fight.vitals #socket.no em{color:#ff947d}
-#fight.vitals #socket.empty .lit,#fight.vitals #socket.empty .dim,#fight.vitals #socket.named .lit,#fight.vitals #socket.named .dim{background-image:none!important}
-#fight.vitals #socket.empty .lit{box-shadow:inset 0 0 14px #000;background:radial-gradient(ellipse,#231f1b,#0b0a09)}
-#fight.vitals #socket.empty em,#fight.vitals #socket.named:not(.waits) em{inset:6%;text-align:center;font-size:max(14px,calc(var(--case)*.225));font-weight:500}
-#fight.vitals #socket.empty em{color:#ab9b83}
-@media(max-width:1380px){
- body:has(#fight.vitals) #panel{max-width:calc(50vw - 165px);right:10px;bottom:7px;font-size:11px}
+#socket.named:after{content:attr(aria-label);position:absolute;left:40%;top:44%;transform:translate(-50%,-50%);font-size:max(14px,.105em);text-align:center;line-height:1.05;color:#ffedca;width:42%}
+body:has(#fight.vitals) #panel{right:calc(var(--orb) + 12px);max-width:calc(50vw - var(--orb) - 176px);bottom:12px}
+#fight.vitals #say{max-width:min(680px,100vw - 2*var(--orb) - 18px)}
+/* As with the tutorial, give the pickup text priority on its side. */
+@media(min-aspect-ratio:1/1){
+ #fight.vitals:has(#cards.on.right) #socket,#fight.vitals:has(#cards.on.left) #hp{opacity:.12}
 }
-@media(max-width:1050px){
- #fight.vitals #say{max-width:50vw}
+@media(max-width:1150px){
+ body:has(#fight.vitals) #panel{font-size:11px;line-height:1.12}
+ body:has(#fight.vitals) #panel .k b{margin-left:5px}
 }
 @media(max-width:850px),(max-height:540px){
- #fight.vitals{--orb:136px;--case:48px;--pad:8px;--foot:9px}
+ body:has(#fight.vitals){--orb:min(136px,32vw)}
  #fight.vitals #keys{font-size:14px;line-height:1.2}
- #fight.vitals #say{bottom:157px}
+ #fight.vitals #say{bottom:156px;max-width:84vw}
  #fight.vitals #say b{font-size:26px}
  #fight.vitals #say span{font-size:16px}
 }
-@media(max-width:760px){
- #fight.vitals #hands{left:calc(50% + 102px);bottom:68px;gap:7px}
- #fight.vitals #hands .slot{font-size:16px;width:min(23vw,125px);white-space:normal}
- body:has(#fight.vitals) #panel{max-width:calc(100vw - 225px);line-height:1.1}
- #fight.vitals #say{max-width:88vw}
+@media(max-width:930px){
+ body:has(#fight.vitals) #panel{left:calc(var(--orb) + 6px);right:calc(var(--orb) + 6px);max-width:none;text-align:center;bottom:6px}
+ #fight.vitals #hands{bottom:68px;gap:9px}
+ #fight.vitals #hands .slot{width:min(19vw,138px);font-size:17px;white-space:normal}
 }
-@media(max-width:480px){
- #fight.vitals #hands{bottom:96px}
- #fight.vitals #hands .slot{width:calc(50vw - 128px);font-size:14px}
- #fight.vitals #say{bottom:170px}
+@media(max-width:600px){
+ body:has(#fight.vitals) #panel{left:9px;right:9px;top:100px;bottom:auto;font-size:11px}
+ #fight.vitals #hands{bottom:16px;gap:4px}
+ #fight.vitals #hands .slot{width:calc(50vw - var(--orb) - 13px);font-size:13px}
+ #fight.vitals #keys{bottom:calc(var(--orb)*1.11 + 12px)}
 }
 `;
 
@@ -96,6 +97,62 @@ const glass=`
 </svg>
 <div class="reading"><strong></strong><span>/</span><small></small></div>`;
 
+
+// Keep the approved card icon upright. Only the sculpture and glass are
+// reflected. The gold uses the same veins and specular marks as the blood.
+const reliquary=`
+<svg viewBox="0 0 1254 1176" aria-hidden="true">
+ <defs>
+  <filter id="relic-cut" color-interpolation-filters="sRGB">
+   <!-- Drop the black cloth around the relic, including through open links. -->
+   <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  12 -1 -2 0 -1.15"/>
+  </filter>
+  <filter id="relic-gilt" color-interpolation-filters="sRGB">
+   <feColorMatrix values="1.47 .24 0 0 .035  1.13 .66 0 0 .012  .54 .72 .13 0 0  0 0 0 1 0"/>
+  </filter>
+  <radialGradient id="relic-light" cx=".55" cy=".56" r=".47">
+   <stop stop-color="#ffffdc" stop-opacity=".66"/><stop offset=".66" stop-color="#ffe99d" stop-opacity=".4"/>
+   <stop offset="1" stop-color="#e5af55" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="relic-rim">
+   <stop stop-color="#a26c20"/><stop offset=".28" stop-color="#fffed8"/><stop offset=".61" stop-color="#ffe49d"/>
+   <stop offset=".78" stop-color="#ffffea"/><stop offset="1" stop-color="#996023"/>
+  </linearGradient>
+  <clipPath id="relic-level"><path/></clipPath>
+ </defs>
+ <image href="${art}" width="1254" height="1176"/>
+ <g clip-path="url(#hp-glass)">
+  <image href="${empty}" x="380" y="80" width="790" height="870"/>
+  <g clip-path="url(#relic-level)">
+   <image href="${art}" width="1254" height="1176" filter="url(#relic-gilt)"/>
+   <rect x="350" y="88" width="810" height="856" fill="url(#relic-light)"/>
+  </g>
+  <path class="tide" stroke="url(#relic-rim)" stroke-width="11" fill="none"/>
+ </g>
+</svg>`;
+
+class RelicOrb{
+ constructor(socket){
+  // RelicCards still owns the icon, timer, key and their states.
+  socket.insertAdjacentHTML('beforeend',reliquary+'<div class="reading"></div>');
+  socket.querySelector('.reading').append(socket.querySelector('kbd'),socket.querySelector('em'));
+  this.fill=socket.querySelector('#relic-level path');
+  this.tide=socket.querySelector('.tide');
+ }
+ step(relic,t){
+  const part=relic.held?relic.part:0;
+  if(part===this.part&&(part===0||part===1))return;
+  this.part=part;
+  // Measure height from the foot of the glass. No interpolation across
+  // casts, swaps or resets. Taper the ripple at both ends of the fill.
+  const y=943-855*part,amp=Math.min(1,part*24,(1-part)*24);
+  const a=Math.sin(t*2.2)*amp*12,b=Math.sin(t*3.3)*amp*7;
+  const wave=`M350 ${(y-a).toFixed(1)} Q506 ${(y+a).toFixed(1)} 750 ${(y+b).toFixed(1)} T1170 ${(y-a).toFixed(1)}`;
+  this.fill.setAttribute('d',part===0?'':part===1?'M350 70H1170V960H350Z':wave+'V960H350Z');
+  this.tide.setAttribute('d',part>0&&part<1?wave:'');
+ }
+}
+
 export class HealthOrb{
  constructor(root){
   root.classList.add('vitals');
@@ -109,6 +166,11 @@ export class HealthOrb{
  }
  step(dt,hp,max){
   this.time+=dt;
+  const relic=globalThis.FIGHT.skills?.relic;
+  if(relic){
+   this.reliquary??=new RelicOrb(this.el.parentElement.querySelector('#socket'));
+   this.reliquary.step(relic,this.still.matches?0:this.time);
+  }
   if(hp!==this.hp||this.total!==max){
    if(hp<this.hp){this.hold=.38;this.kick=Math.min(35,this.kick+180*(this.hp-hp))}
    if(hp===1){this.level=this.lag=1;this.kick=this.hold=0;this.last=null}
