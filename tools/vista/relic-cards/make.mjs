@@ -1,13 +1,13 @@
 // The relic cards for the web: node tools/vista/relic-cards/make.mjs
 // From the approved pictures (design/approved/relic-cards/<name>.png, 1024 x 1536, all in the same iron frame) to game/vista/assets/relics/cards/: <name>.webp the card, 512 x 768; <name>-icon.webp the object alone, 192 x 192, cut out of the window of the frame; rim.webp the iron round every icon, made of the iron of the cards' own frame.
-// A new relic: its picture into design/approved/relic-cards/, a line in ICON (the middle and the width of the square that is cut out, and how much light it gets; without one the whole window is taken), run this.
+// A new relic: its picture into design/approved/relic-cards/, a line in ICON (the middle and the width of the square that is cut out, and how much light it gets), run this.
 import sharp from 'sharp';import fs from 'node:fs';import {fileURLToPath as P} from 'node:url';
 const FROM=P(new URL('../../../design/approved/relic-cards/',import.meta.url)),TO=P(new URL('../../../game/vista/assets/relics/cards/',import.meta.url));fs.mkdirSync(TO,{recursive:true});
-const ICON={'hanged-hand':[470,570,980],'giants-bone':[492,610,960],stomp:[490,570,840,1.6],'moth-lantern':[505,760,1010],'dead-king':[500,560,900]};
+const ICON={'hanged-hand':[470,570,980],'giants-bone':[492,610,960],stomp:[490,570,840,1.6],'dead-king':[500,560,900]};
 /* the window of the frame, a little inside its golden edge */const WINDOW='M512,104 C 350,170 150,330 108,590 L100,1115 C 112,1200 200,1278 305,1290 L719,1290 C 824,1278 912,1200 924,1115 L918,590 C 874,330 674,170 512,104Z';
 const svg=(w,h,s)=>Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${s}</svg>`),SIZE=192;let sum=0;const put=async(s,n)=>{const i=await s.toFile(TO+n);sum+=i.size;console.log(n,i.width+'x'+i.height,(i.size/1000).toFixed(0)+' kB')};
-for(const f of fs.readdirSync(FROM).filter(f=>f.endsWith('.png'))){const n=f.slice(0,-4),src=fs.readFileSync(FROM+f);await put(sharp(src).resize(512,768,{kernel:'lanczos3'}).sharpen({sigma:.6,m1:.5,m2:1.2}).webp({quality:80,smartSubsample:true}),n+'.webp');
- const [x,y,w,light=1.25]=ICON[n]||[512,690,1240],cut=await sharp(src).ensureAlpha().composite([{input:svg(1024,1536,`<filter id="b"><feGaussianBlur stdDeviation="7"/></filter><path filter="url(#b)" d="${WINDOW}" fill="#fff"/>`),blend:'dest-in'}]).png().toBuffer();
+for(const [n,crop] of Object.entries(ICON)){const src=fs.readFileSync(FROM+n+'.png');await put(sharp(src).resize(512,768,{kernel:'lanczos3'}).sharpen({sigma:.6,m1:.5,m2:1.2}).webp({quality:80,smartSubsample:true}),n+'.webp');
+ const [x,y,w,light=1.25]=crop,cut=await sharp(src).ensureAlpha().composite([{input:svg(1024,1536,`<filter id="b"><feGaussianBlur stdDeviation="7"/></filter><path filter="url(#b)" d="${WINDOW}" fill="#fff"/>`),blend:'dest-in'}]).png().toBuffer();
  /* on the near black of the cloth behind it */const wide=await sharp({create:{width:2048,height:2560,channels:3,background:'#070508'}}).composite([{input:cut,left:512,top:512}]).png().toBuffer();
  /* a little more light and contrast than on the card: it has to be known at 64 pixels */await put(sharp(wide).extract({left:512+x-w/2,top:512+y-w/2,width:w,height:w}).resize(SIZE,SIZE,{kernel:'lanczos3'}).linear(light,-6).sharpen({sigma:.8,m1:.6,m2:1.6}).webp({quality:84,smartSubsample:true}),n+'-icon.webp')}
 // the rim: a square of the frame's iron, its middle open, light from above on its edges, a stud from the cards in every corner
