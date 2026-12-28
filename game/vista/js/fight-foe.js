@@ -6,13 +6,14 @@
 //  look                      his own numbers laid over LOOK (fight-look.js). Optional
 // The Fight (fight.js) keeps the hero, the clock, the edge of the stone and the blade, and asks the Mind only through what is written out below. Anything here can be left as it is.
 // F.f is his state, plain numbers: x y z face (where the rules have him), hp, state, st (seconds in it), r (his girth now), dead. The body only follows it.
-import {stage} from './fight-cast.js';
+import {Vector3} from 'three';import {stage} from './fight-cast.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export class Foe{
  constructor(F){this.F=F;this.body=stage.enemy;this.max=100;this.E={};/* the name of the clip for each word act() knows */this.words={over:['It is over','Press R to fight again'],dead:['The bell calls you back','Every soul comes back']}}
  get f(){return this.F.f}get pos(){return this.F.pos}get arena(){return this.F.arena}get world(){return this.F.world}get rig(){return this.F.rig}get fx(){return this.F.fx}get snd(){return this.F.snd}get hud(){return this.F.hud}get told(){return this.F.told}get clock(){return this.F.clock}
  go(s){this.F.go(s)}act(k,o){return this.F.act(k,o)}note(k,d){this.F.note(k,d)}
 
+ /* THE RULE (the owner's, for fights one can leave, as in an open world): a fight he stays in never heals the enemy, one he leaves starts over. As long as the hero is there, nobody sleeps and nobody gets a wound back, however long it takes and at whatever height he stands. If he runs far enough away, in a place without a fence, the enemy gives up, goes home, and is whole when he sleeps (fight-crow.js: lost). The hero's death is a fight left as well */
  /* ---- asked by the rules ---- */
  // sets F.f anew and puts the body where he waits. Runs at the start and at every R
  reset(){}
@@ -29,6 +30,17 @@ export class Foe{
  mid(){return 1.35}
  // a stroke of that much harm, driving him along x, z (not of length one)
  hurt(dmg,x,z){void dmg;void x;void z}
+ // whoever of his a stroke of a weapon can meet, always a list: one enemy is a list of one, a pack gives one for each of them. {id,x,y,z,r,h,open,hp} are upright cylinders, hurt(blow) and burn(dmg) what happens to that one. A stroke meets each id once (weapons.js), and the hero leans toward the best of them
+ targets(){return this.solid()?[this.target()]:[]}
+ target(){const f=this.f;return{id:'enemy',x:f.x,y:f.y,z:f.z,hp:Math.max(0,f.hp),r:this.reach(),h:Math.max(1.2,(this.body.height||2)*.9),open:this.open(),hurt:b=>this.suffer(b),burn:d=>this.afire(d),parried:s=>this.parried(s)}}
+ // the blow of a weapon: {dmg,way:[x,z],weight,p,crit,strike}. A light one counts for less towards a stagger (poise counts strokes) and pushes less
+ suffer(b){const f=this.f,F=this.F,k=b.weight,q=.45+.55*k,[x,z]=b.way;if(f.poise!==undefined)f.poise+=k-1;this.hurt(b.dmg,x*q,z*q);this.cut(new Vector3(b.p[0],F.pos.y+this.mid(),b.p[2]),b.way,b.crit,b.strike.dir)}
+ // fire that burns on him, a little at a time, and never the last of him: the last stroke is steel's. It counts for his halves like every other harm; it does not push, wake or stagger him
+ // fury: a getter, is he past the point where he changes. enrage(): what he does in that moment
+ afire(dmg){const f=this.f,was=this.fury;if(f.dead||f.state==='sleep')return;f.hp=Math.max(1,f.hp-dmg);if(was===false&&this.fury)this.enrage()}
+ enrage(){}
+ // the hero turned his blow aside (weapons-skills.js): for that many seconds he stands open to the answer, and here he is to show it. Comes out of the F.wound() he is just calling, which then gives back false
+ parried(sec){void sec}
  // what the stroke looks and sounds like. p: where steel meets him, o: its way, D: 1 from the right, -1 from the left
  cut(p,o,crit,D){void p;void o;void crit;void D}
  // something else of his that a stroke turns to, {x,z}, and the stroke on it: true if it was struck (his fallen bell)
@@ -46,6 +58,8 @@ export class Foe{
  clear(){}
  // every frame, after rings, marks and blade
  show(raw,dt){void raw;void dt}
+ // his face and shoulders, where his health bar may not lie over him: {x,z,top,low,r}, heights in the world. fight.js, covered()
+ crown(){const f=this.f,h=this.body.height||2;return{x:f.x,z:f.z,top:f.y+h,low:f.y+h*.6,r:.55}}
  // upright cylinders that can hide the hero, {x,y,z,r,h}, and whether they still do
  bulk(){const f=this.f,b=this.body,h=(b.height||2)*.8;return{parts:[{x:f.x,y:f.y,z:f.z,r:(b.radius||.5),h}],alive:this.solid()}}
  // sets the strength of his own lamps, up, and gives them back. k: the Look
