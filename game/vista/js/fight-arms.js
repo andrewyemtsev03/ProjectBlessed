@@ -4,6 +4,7 @@
 // A relic that has a card (js/relic-cards.js) shows it beside him while he stands at it, and its icon by his health bar once it is his; near an awake enemy only its small name.
 // F uses the relic he carries, G takes up the one at his feet and lays the other in its place. (Shift+F and shift+G are the page's own: gpu/main.js.) Every relic of weapons.json lies there; what each is called, does and looks like stands in that file, and none is named here.
 // What he has when he falls he has when he comes back, and what he laid down lies where he laid it. A relic that he has used is ready again then.
+import {ThornCleave} from './thorn-cleave.js';
 import {before} from './fight.js';import {stage} from './fight-cast.js';import {arm} from './weapons-fight.js';import {skills} from './weapons-skills.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {breaks} from './fight-glass.js';import {RelicCards} from './relic-cards.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),R=Math.random,pn=()=>R()*2-1;
 export const HOLDS={l:'torch',r:'longsword'};
@@ -59,7 +60,7 @@ class Wielding{
  // what a name has to leave free
  room(){const F=this.F,A=this.A,p=F.pos,L=this.full=[[[innerWidth/2-300,innerHeight-125,innerWidth/2+300,innerHeight],2]],a=this.at(p.x,p.y+1.8,p.z),b=this.at(p.x,p.y,p.z);for(const r of A.bears?.cards.rooms||[])L.push([r,4]);if(a&&b){const k=(b[1]-a[1])*.2;L.push([[b[0]-k,a[1],b[0]+k,b[1]],1])}for(const [T,I] of [[A.hands.things,A.items],[A.bears?.R.things||[],A.bears?.bodies]])for(const t of T)if(t.at&&Math.hypot(t.at.x-p.x,t.at.z-p.z)<5){const q=this.lies(t,I.get(t.uid));if(q)L.push([q,3])}}
  after(raw){const F=this.F,A=this.A,H=A.hands,kit=H.kit.weapons;this.fresh=Math.max(0,(this.fresh||0)-raw);const calm=!F.him.shown()||this.fresh>0;if(calm!==this.calm){this.calm=calm;this.box.style.opacity=calm?1:.85}
-  for(const h of ['l','r']){const d=this.down;if(d[h]){d[h]+=raw;if(d[h]>.40){d[h]=0;A.soon(()=>A.lay(h))}}const k=d[h]?cl((d[h]-.08)/.32):0;if(k!==this.slot[h].k)this.slot[h].lastChild.style.transform=`scaleX(${this.slot[h].k=k})`}
+  for(const h of ['l','r']){const d=this.down;if(d[h]){d[h]+=raw;if(d[h]>.40){d[h]=0;A.soon(()=>A.lay(h))}}const k=d[h]?cl((d[h]-.08)/.32):h==='l'?H.now?.charge||0:0;if(k!==this.slot[h].k)this.slot[h].lastChild.style.transform=`scaleX(${this.slot[h].k=k})`}
   // what he would take up now, and only that, is said beside the thing. All the others show themselves
   const near=F.fallen||A.pick?{l:null,r:null}:H.near(F.pos),R=A.bears;this.full=null;if(near.l||near.r||R?.near)this.room();
   for(const t of H.things){let g=this.tags.get(t.uid);const L=near.l===t,E=near.r===t,on=!!t.at&&(L||E);if(!g&&!on)continue;if(!g){g=document.createElement('div');g.className='tag';F.hud.r.insertBefore(g,F.hud.dark.nextSibling);this.tags.set(t.uid,g)}if(g.on!==on){g.classList.toggle('on',g.on=on);g.side=null}if(!on)continue;
@@ -91,6 +92,7 @@ class Bearing{
 
 before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his sword: he keeps the old rule */const A=await arm(F,{});
  for(const h of ['l','r'])A.give(h,HOLDS[h]);const at=lie(F),big=Object.values(A.kit.weapons).filter(w=>w.hands==='two');const L=[...at.small.map(p=>['dagger',p]),...at.big.slice(0,big.length).map((p,i)=>[big[i].id,p])];for(const [id,[x,z,yaw]] of L)await A.put(id,{x,z,yaw});
+ if(F.V.r.isWebGPURenderer)A.thorn=new ThornCleave(A);
  A.wield=new Wielding(F,A);
  /* both buttons together: the move of what he holds (guards, the brand, the fire). A blow that does not say whose it was (F.wound: from) is the one enemy's, under the name he has in his list */const S=skills(A),c=S.caught.bind(S);S.caught=(g,x,z,w)=>c(g,x,z,{...w,from:w.from??'enemy'});
  /* where its ground is not made yet, nobody finds this one (gpu/relic-stomp.js: GROUND) */if(!F.world?.stomp)delete A.kit.relics.stomp;A.bears=new Bearing(F,A,S);await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).length,at));breaks(F,A);window.ARMS=A});

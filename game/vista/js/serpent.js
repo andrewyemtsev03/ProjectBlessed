@@ -34,7 +34,8 @@ export const MOVES={
 // of the body, and of both together
 export const BODY={sweep:{wind:.85,go:.95,after:.55,T:2.35,turn:2.05,back:.85,events:[E(0,'sweep_winds'),E(.85,'sweep_goes'),E(1.8,'sweep_ends')]},loop:{wind:.55,shut:3.1,hold:.65,open:1.15,T:4.9,r:[4.7,3.0],events:[E(0,'loop_winds'),E(.55,'loop_goes')]},swap:{T:2.6},open:{T:1.15,events:[E(0,'uncoils')]}};
 export const WAKE={T:8.9,events:[E(0,'tremble'),E(1.7,'ice_head_up'),E(2.9,'ice_eyes_open'),E(3.9,'fire_head_up'),E(4.35,'fire_eyes_open'),E(5.5,'both_see'),E(6.35,'scream'),E(8.1,'scream_ends'),E(8.15,'moving')]};
-export const DEATH={T:12.5,events:[E(0,'dying'),E(1.5,'turn_on_each_other'),E(3.35,'bite_each_other'),E(3.5,'freezes'),E(3.5,'burns'),E(7.1,'falls'),E(8.0,'falls_still'),E(12.5,'dead')]};
+const SETTLED=1.45;
+export const DEATH={T:SETTLED,events:[E(SETTLED,'dead')]};
 export const PACE={slither:3.2,chase:6.4,circle:4.6,rush:12.5,home:4.8,push:9,turn:.30,wave:11.5,swing:.50,surge:8.2,mercy:2.0,leash:[26,46]};
 /* how she hems him in: she goes round the ring of fire, between him and the wheat. r: how far from the middle, further when he stands near the edge himself. She is 47 m long and the way round is 68: what is left open lies between her two heads and travels with her.
    When he makes for it the nearer head comes to shut it, at PACE.surge; but so long a thing has to brake before it can go the other way (turn), and that is his chance. And it takes her breath: every second of running, every second he races her along the ring and every time she throws herself round costs some of it. When it is gone she sags, pants and crawls until she has got enough back; while she is on guard hardly any comes back ('tires', 'recovers', s.spent): nobody guards a hole for ever */
@@ -53,7 +54,7 @@ export async function createSerpent({assets}={},o={}){const {Skin,FILE}=await im
 export class Serpent{
  constructor(skin,o={}){this.skin=skin;this.root=skin?.root;this.o=o;this.way=new Way();this.necks=[new Neck(0),new Neck(1)];this.spine=new Spine();this.count=ROWS;this.body=this.spine.mid;this.speed=new Float32Array(ROWS);this.L=[];this.t=0;this.lair={...LAIR,...(o.lair||{})};this.ground=(x,z)=>0;this.solids=[];this.waves=[];this.hits=[];this.press=[];
   this.heads=EL.map((name,e)=>({name,e,act:'idle',t:0,a:0,p:0,o:{},pos:V(),mouth:V(),snout:V(),dir:V(),eyes:[V(),V()],fangs:[V(),V()],jaw:0,eye:1,throat:0,tongue:0,low:0,open:false,lid:[.9,.6],squint:0,gaze:[[0,0],[0,0]],look:[0,0],held:0,dart:[0,0],blink:2+R()*4,slit:.5,rattle:0,flick:R()*3,beat:R()*9,seed:e*2.1,to:{jaw:0,eye:1,throat:0,lid:0,rattle:0},breath:{on:false,k:0,origin:V(),dir:V(),reach:MOVES.breath.reach,half:MOVES.breath.half}}));this.heads.ice=this.heads[0];this.heads.fire=this.heads[1];
-  const lamp=(name,color,power,range)=>({name:'serpent '+name,kind:'steady',on:skin?new skin.root.constructor():null,each:1,pos:[0,-90,0],color,power,radius:.16,range,shadow:false,air:false,up:0});this.lamps=[lamp('ice',[.55,.72,.86],0,1),lamp('fire',[1,.34,.07],14,11)];
+  const lamp=(name,color,power,range)=>({name:'serpent '+name,kind:'steady',on:skin?new skin.root.constructor():null,each:1,pos:[0,-90,0],color,power,radius:.16,range,shadow:false,air:false,up:0});this.lamps=[lamp('ice',[.55,.72,.86],0,1),lamp('fire',[1,.34,.07],0,1)];
   this.hero={x:0,y:0,z:9};this.run={x:0,z:0};this.closed=0;this.puff=1;this.spent=false;this.anger=0;this.breathing=0;this.shiver=0;this.heat=1;this.front=[-2,LONG+2,1,0];this.act='';this.bt=0;this.v=0;this.drive={mode:'still'};this.reset()}
  onEvent(f){this.L.push(f);return()=>{this.L=this.L.filter(q=>q!==f)}}
  tell(name,h,o){const e={name,t:this.t,...(h?{head:h.name,x:h.mouth.x,y:h.mouth.y,z:h.mouth.z}:{}),...o};for(const f of this.L)f(e)}
@@ -62,7 +63,7 @@ export class Serpent{
  enter(w){this.w=w;w.serpent=this;/* the field dresses her by itself: breath, mist, steam (gpu/place-field.js) */const far=this.far=heights(w),walk=w.ground;/* as it was before anybody widened it */this.ground=this.o.ground||((x,z)=>{const y=walk(x,z);return y==null||y<-50?far(x,z):y});this.solids=(w.place.solids||[]).filter(s=>s.length===3);this.skin?.enter(w);/* the World keeps copies of the lamps it was given: those burn */this.lamps=this.lamps.map(l=>w.lamps.find(q=>q.on&&q.on===l.on)||l);this.reset()}
  // coiled in her lair
  coil(){const {x,z,r,turn,from}=this.lair,L=[];let a=0;const n=700,k=LONG/(turn*(r[0]+r[1])/2);for(let i=0;i<=n;i++){a=i/n*turn*1.16-turn*.05;const q=mix(r[0],r[1],a/turn)*k,f=from-a;/* not a circle: nobody lies like a drawn line */const w=1+.035*Math.sin(a*2.3+1)+.02*Math.sin(a*5.1);L.push([x+Math.sin(f)*q*w*1.02,z+Math.cos(f)*q*w])}return L}
- reset(){this.way.lie(this.coil());this.state='sleep';this.act='';this.bt=0;this.v=0;this.drive={mode:'still'};this.front=[-2,LONG+2,1,0];this.heat=.35;this.anger=0;this.waves.length=0;this.hits.length=0;this.dead=0;this.closed=0;this.puff=1;this.spent=false;this.was=null;this.run.x=this.run.z=0;for(const h of this.heads){Object.assign(h,{act:'asleep',t:0,a:0,jaw:0,eye:0,throat:0,tongue:0,open:false});h.breath.on=false;h.breath.k=0;const N=this.necks[h.e];N.base=this.way.out(h.e);N.w=3;N.z1=1;this.trail(h,N,POSE.asleep);N.set()}this.fresh=true;for(let i=0;i<30;i++)this.way.pile(.1);this.update(0);this.fresh=true}
+ reset(){this.down=null;this.bristle=this.shiver=0;this.way.lie(this.coil());this.state='sleep';this.act='';this.bt=0;this.v=0;this.drive={mode:'still'};this.front=[-2,LONG+2,1,0];this.heat=.35;this.anger=0;this.waves.length=0;this.hits.length=0;this.dead=0;this.closed=0;this.puff=1;this.spent=false;this.was=null;this.run.x=this.run.z=0;for(const h of this.heads){Object.assign(h,{act:'asleep',t:0,a:0,jaw:0,eye:0,throat:0,tongue:0,open:false});h.breath.on=false;h.breath.k=0;const N=this.necks[h.e];N.base=this.way.out(h.e);N.w=3;N.z1=1;this.trail(h,N,POSE.asleep);N.set()}this.fresh=true;for(let i=0;i<30;i++)this.way.pile(.1);this.update(0);this.fresh=true}
  sleep(){this.reset()}
  // stands ready to fight at once, without the waking
  ready(){this.state='fight';this.anger=1;this.heat=1;for(const h of this.heads){h.act='idle';h.eye=1;h.t=0}}
@@ -75,7 +76,8 @@ export class Serpent{
  free(h){return h.act==='idle'||h.act==='threat'||h.act==='hurt'}
  play(n,o={}){if(n==='sleep'){this.reset();return 0}if(this.state==='die'||this.state==='dead')return 0;
   if(n==='wake'){if(this.state!=='sleep')this.reset();this.state='wake';this.bt=0;for(const h of this.heads){h.act='wake';h.t=0}return WAKE.T}
-  if(n==='die'){this.state='die';this.bt=0;this.act='';this.drive={mode:'still'};for(const h of this.heads){h.act='die';h.t=0;h.open=false;h.breath.on=false}return DEATH.T}
+  if(n==='die'){this.drop(true);this.state='die';this.spent=false;this.waves.length=0;this.shiver=0;this.warm=this.heat;
+   for(const h of this.heads){h.act='die';h.t=0;h.open=false;h.breath.on=false;h.breath.k=0}return DEATH.T}
   if(this.state==='sleep'||this.state==='wake')return 0;
   if(n==='twin'){const [a,b]=this.heads;if(!this.free(a)||!this.free(b))return 0;this.begin(a,'bite',{...o,wait:0});this.begin(b,'bite',{...o,wait:.16});this.tell('twin_winds');return MOVES.bite.T+.16}
   if(BODY[n]){if(this.act)return 0;/* he has been in there long enough: first she lets go */if(this.closed>PACE.mercy&&n!=='open')return 0;if(this.heads.some(h=>h.act==='stun'))return 0;const e=o.head!==undefined?this.pick(o).e:n==='sweep'?this.sweeper():n==='loop'?(this.dist(this.heads[0])<this.dist(this.heads[1])?0:1):this.way.lead;if(n==='open'){this.uncoil();return BODY.open.T}this.act=n;this.bt=0;this.B={e,o,p:{...(o.to||this.hero)}};if(n==='loop')this.loopFrom(e);if(n==='sweep')this.sweepFrom(e);return BODY[n].T}
@@ -85,16 +87,17 @@ export class Serpent{
  move(o){if(this.state!=='fight'&&this.state!=='home')return;this.state=o.mode==='home'?'home':'fight';this.drive={...o};if(o.lead!==undefined)this.drive.lead=this.pick({head:o.lead}).e;if(o.mode==='home')this.drive.laid=null}
 
  /* ---- one moment ---- */
- update(dt,o={}){if(o.hero)this.hero=o.hero;dt=Math.min(dt,.05);this.dt=dt;this.t+=dt;if(dt>0){const h=this.hero,q=this.was??={x:h.x,z:h.z},k=1-Math.exp(-dt*7),V=this.run,x=(h.x-q.x)/dt,z=(h.z-q.z)/dt,far=Math.hypot(x,z)>14;V.x+=((far?0:x)-V.x)*k;V.z+=((far?0:z)-V.z)*k;q.x=h.x;q.z=h.z;this.closed=(this.state==='fight'||this.state==='home')&&this.act!=='loop'&&this.act!=='open'?Math.max(0,this.closed+(this.ringed()||this.pinched()?dt:-dt*.4)):0;/* a neck that sways aside for a moment is no way out */if(this.closed>PACE.mercy&&this.act==='')this.uncoil();/* her breath */this.puff=cl(this.puff+dt*(this.drive.mode==='hem'&&this.act===''&&this.v>HEM.pace+.6?-HEM.run:this.drive.mode==='hem'&&!this.spent?Math.hypot(h.x-this.lair.x,h.z-this.lair.z)>7&&Math.hypot(V.x,V.z)>3?-HEM.race:HEM.on:HEM.back));if(this.spent?this.puff>HEM.again||this.state!=='fight':this.state==='fight'&&this.puff<.03){this.spent=!this.spent;this.tell(this.spent?'tires':'recovers',this.heads[this.way.lead])}}const w=this.way,S=this.state;this.bt+=dt;this.shiver=Math.max(0,this.shiver-dt*2.2);if(dt>0)this.hits.length=0;
-  if(S==='wake')this.waking(dt);else if(S==='die'||S==='dead')this.dying(dt);
-  if(this.act)this[this.act](dt);else if(S==='fight'||S==='home')this.crawl(dt);if(dt>0)w.pile(dt);
+ update(dt,o={}){if(o.hero)this.hero=o.hero;dt=Math.min(dt,.05);this.dt=dt;this.t+=dt;if(this.state==='dead')return;if(dt>0){const h=this.hero,q=this.was??={x:h.x,z:h.z},k=1-Math.exp(-dt*7),V=this.run,x=(h.x-q.x)/dt,z=(h.z-q.z)/dt,far=Math.hypot(x,z)>14;V.x+=((far?0:x)-V.x)*k;V.z+=((far?0:z)-V.z)*k;q.x=h.x;q.z=h.z;this.closed=!this.down&&(this.state==='fight'||this.state==='home')&&this.act!=='loop'&&this.act!=='open'?Math.max(0,this.closed+(this.ringed()||this.pinched()?dt:-dt*.4)):0;/* a neck that sways aside for a moment is no way out */if(this.closed>PACE.mercy&&this.act==='')this.uncoil();/* her breath */this.puff=cl(this.puff+dt*(this.drive.mode==='hem'&&this.act===''&&this.v>HEM.pace+.6?-HEM.run:this.drive.mode==='hem'&&!this.spent?Math.hypot(h.x-this.lair.x,h.z-this.lair.z)>7&&Math.hypot(V.x,V.z)>3?-HEM.race:HEM.on:HEM.back));if(this.spent?this.puff>HEM.again||this.state!=='fight':this.state==='fight'&&this.puff<.03){this.spent=!this.spent;this.tell(this.spent?'tires':'recovers',this.heads[this.way.lead])}}const w=this.way,S=this.state;this.bt+=dt;this.shiver=Math.max(0,this.shiver-dt*2.2);if(dt>0)this.hits.length=0;
+  if(S==='wake')this.waking(dt);
+  if(this.act)this[this.act](dt);else if(!this.down&&(S==='fight'||S==='home'))this.crawl(dt);if(dt>0)w.pile(dt);
   // breath and temper
-  const asleep=S==='sleep',pace=asleep?.55:S==='dead'?0:1.5+this.anger*.9+(this.spent?3.2:0);this.lung=(this.lung||0)+dt*pace;this.breathing=S==='dead'?0:Math.sin(this.lung)*(asleep?1:.7);const want=S==='fight'?1:S==='wake'?ss(.5,6.5,this.bt):asleep?0:S==='home'?.35:.6;this.anger+=(want-this.anger)*(1-Math.exp(-dt*1.6));if(S!=='die'&&S!=='dead'){const q=asleep?.38+.16*this.breathing:mix(.6,1.05,this.anger)+.16*this.breathing;this.heat+=(q-this.heat)*(1-Math.exp(-dt*2.5))}
+  const asleep=S==='sleep',life=S==='die'?1-ss(0,DEATH.T,this.bt):1,pace=asleep?.55:1.5+this.anger*.9+(this.spent?3.2:0);this.lung=(this.lung||0)+dt*pace*life;this.breathing=life*Math.sin(this.lung)*(asleep?1:.7);const want=S==='fight'?1:S==='wake'?ss(.5,6.5,this.bt):asleep?0:S==='home'?.35:0;this.anger+=(want-this.anger)*(1-Math.exp(-dt*1.6));if(S==='die')this.heat=this.warm*life;else{const q=asleep?.38+.16*this.breathing:mix(.6,1.05,this.anger)+.16*this.breathing;this.heat+=(q-this.heat)*(1-Math.exp(-dt*2.5))}
   for(const q of this.waves)q.t+=dt;this.waves=this.waves.filter(q=>q.t<q.T);
-  const thick=this.thick=s=>{const k=Math.min(s-SEAT[0],SEAT[1]-s);return 1+(asleep?.030:.014)*Math.sin(this.lung-Math.abs(s-LONG/2)*.10)*ss(1,6,k)+.05*this.bump(s)};for(const h of this.heads)this.head(h,dt);
+  const thick=this.thick=s=>{const k=Math.min(s-SEAT[0],SEAT[1]-s);return 1+life*(asleep?.030:.014)*Math.sin(this.lung-Math.abs(s-LONG/2)*.10)*ss(1,6,k)+.05*this.bump(s)};for(const h of this.heads)this.head(h,dt);
   const j=this.jitter=this.shiver,t=this.t,ang=this.anger,br=this.breathing;this.spine.build(w,this.necks,{ground:this.ground,floor:(x,z,e,d)=>this.floor(x,z,e,d),
    thick,stand:s=>.035*ang+.09*this.flare(s)+.02*Math.max(0,br),lift:s=>.12*this.bump(s),shake:s=>{const a=j*.035;return[Math.sin(t*47+s*.9)*a,(.5+.5*Math.sin(t*39+s*1.1))*a*1.3,Math.sin(t*31+s*.7)*a*.5]}});
-  this.after(dt)}
+  const still=S==='die'&&this.bt>=DEATH.T;if(still){this.state='dead';for(const h of this.heads)h.eye=h.throat=h.rattle=h.breath.k=0}this.after(dt);
+  if(still){this.speed.fill(0);for(const p of this.press)p.dx=p.dz=0;this.tell('dead')}}
  // a blow runs through her: how much of it is at s just now
  wave(s,o={}){this.waves.push({s,t:0,T:1.6,v:17,k:1,...o})}
  bump(s){let k=0;for(const q of this.waves){const d=Math.abs(s-q.s)-q.v*q.t;k+=q.k*Math.exp(-d*d*.42)*(1-q.t/q.T)}return k}
@@ -116,8 +119,9 @@ export class Serpent{
  head(h,dt){const N=this.necks[h.e],w=this.way,e=h.e;const M=MOVES[h.act],t0=h.t;h.t+=dt;const t=h.t,lead=this.way.lead===e,to=h.to;to.jaw=.04;to.eye=1;to.throat=0;to.tongue=0;to.lid=.14;to.rattle=0;h.fl=0;let slope=0,wq=6,z1=1,qj=9;
   if(M&&t0>=0||M&&t>=0)for(const v of M.events)if(v.t<=t&&(v.t>t0||t0<=0&&v.t===0&&t>0&&!h.told)){if(v.t===0)h.told=true;this.beat(h,v.name)}if(M&&t>=M.T){h.act='idle';h.t=0;h.told=false;h.open=false}
   const moving=this.v>.6,far=this.dist(h)>19,A=h.act;
-  if(A==='asleep'){this.trail(h,N,POSE.asleep);wq=2;to.eye=0;to.lid=1;to.jaw=.02+.02*Math.max(0,this.breathing)}
-  else if(A==='wake'||A==='die'){const q=this.scene(h,N,dt);wq=q.w;z1=q.z||1;qj=q.qj||qj;to.lid=A==='wake'?(to.eye<.5?1:.22):1-.72*to.eye;to.rattle=h.fl>.8?.9:0}
+  if(A==='die'){to.eye=0;to.lid=1;to.jaw=this.down[e].jaw;to.tongue=this.down[e].tongue;qj=5}
+  else if(A==='asleep'){this.trail(h,N,POSE.asleep);wq=2;to.eye=0;to.lid=1;to.jaw=.02+.02*Math.max(0,this.breathing)}
+  else if(A==='wake'){const q=this.scene(h,N,dt);wq=q.w;z1=q.z||1;qj=q.qj||qj;to.lid=to.eye<.5?1:.22;to.rattle=h.fl>.8?.9:0}
   else if(A==='idle'){this.aim(h,this.hero);const back=moving&&!lead;
    if(this.act==='loop'&&this.B.e===e||this.act==='swap'&&lead){this.want(N,POSE.creep,0,{seed:h.seed});this.lean(N,1);wq=5.5;to.jaw=.5;h.fl=.7}
    else if(this.act==='sweep'&&this.B.e===e){const q=this.bt,W=BODY.sweep.wind;/* gathers itself, head up and looking at him over its own back; then all of it comes down and goes round */this.trail(h,N,q<W*.86?POSE.coil:POSE.low);if(q<W*.86)for(let i=6;i<=JOINTS;i++)N.ty[i]+=cl(wrap(N.base+h.a-N.ty[i]),-1.5,1.5)*ss(5,JOINTS,i);const c=this.B.lag||0;for(let i=0;i<=JOINTS;i++){N.ty[i]+=c*(i/JOINTS)**1.5}wq=q<W*.86?6:13;to.jaw=q<W?.5:.25}
@@ -138,13 +142,14 @@ export class Serpent{
   else if(A==='slam'){const p=h.o.to||this.hero,a=M.wind+M.hang;if(t<a){this.aim(h,p);this.want(N,POSE.hammer,h.a,{turn:[0,.45,.9,1,1]});wq=t<M.wind?6.5:12;to.jaw=.65;h.fl=1;to.rattle=.8;to.lid=.38;h.aimed={x:p.x,y:p.y||0,z:p.z};h.shot=null}else if(t<a+M.go+M.lie){if(!h.shot){/* the whole neck falls as a beam, from the root to the chin */let b=wrap(Math.atan2(h.aimed.x-N.x[0],h.aimed.z-N.z[0])-N.base);if(Math.abs(b)>2.5)b=Math.sign(h.a)*2.5;h.shot={a:cl(b,-2.5,2.5)}}this.want(N,[.10,.02,-.04,-.04,-.02],h.shot.a,{turn:[0,.80,1,1,1]});const u=t-a;wq=u<M.go?17:10;for(let i=1;i<=JOINTS&&u<M.go;i++)N.vu[i]-=dt*46*(i/JOINTS);if(u<M.go+.06)this.danger(h,'slam',1.0);to.jaw=u<M.go?.5:.08+.1*Math.abs(Math.sin(u*4));to.eye=.8}
    else{this.want(N,POSE.up,h.a,{sway:.4,seed:h.seed});this.aim(h,this.hero);wq=4;to.jaw=.2}}
   else if(A==='hurt'){this.aim(h,this.hero);const s=h.o.side||h.side||1;if(!h.hit){/* the blow goes through the neck: the skull is thrown up and aside, the rest whips after it */h.hit=true;for(let i=3;i<=JOINTS;i++){const u=(i/JOINTS)**1.6;N.vy[i]+=s*7.5*u;N.vu[i]+=6.5*u}this.wave(e?LONG-3:3,{k:.7,v:20});this.shiver=Math.max(this.shiver,.55)}this.want(N,POSE.back,h.a+s*.85*(1-ss(.12,.55,t)),{tilt:.8*(1-ss(.08,.45,t))});for(let i=5;i<=JOINTS;i++)N.ty[i]+=Math.sin(t*38+i*.9)*.045*(i/JOINTS)*(1-ss(.1,.45,t));wq=12;z1=.55;to.jaw=t<.4?.85:.2;h.fl=.5;to.eye=.7;to.lid=t<.35?.95:.3}
-  else if(A==='stun'){if(t<M.fall){this.want(N,POSE.limp,h.a*.5,{seed:h.seed});wq=5+t*9}else if(t<M.T-M.rise){this.want(N,[.10,.06,-.05,-.04,0],h.a*.5);N.ty[JOINTS]+=Math.sin(t*2.2)*.10;N.ty[JOINTS-4]+=Math.sin(t*1.5+1)*.12;wq=6;to.jaw=.42+.05*Math.sin(t*3);to.tongue=.8}else{this.aim(h,this.hero);this.want(N,POSE.up,h.a,{sway:.5,seed:h.seed});N.tu[JOINTS]+=Math.sin(t*14)*.10*(1-ss(M.T-M.rise,M.T,t));wq=4;to.jaw=.3}to.eye=t<M.T-M.rise?.12+.10*Math.max(0,Math.sin(t*19)*Math.sin(t*7.3)):1;to.lid=t<M.T-M.rise?.72+.2*Math.sin(t*5.1):.2}
+  else if(A==='stun'){if(this.down&&t<M.T-M.rise){to.jaw=.36+.045*Math.sin(this.t*3+e);to.tongue=.7}else if(t<M.fall){this.want(N,POSE.limp,h.a*.5,{seed:h.seed});wq=5+t*9}else if(t<M.T-M.rise){this.want(N,[.10,.06,-.05,-.04,0],h.a*.5);N.ty[JOINTS]+=Math.sin(t*2.2)*.10;N.ty[JOINTS-4]+=Math.sin(t*1.5+1)*.12;wq=6;to.jaw=.42+.05*Math.sin(t*3);to.tongue=.8}else{this.aim(h,this.hero);this.want(N,POSE.up,h.a,{sway:.5,seed:h.seed});N.tu[JOINTS]+=Math.sin(t*14)*.10*(1-ss(M.T-M.rise,M.T,t));wq=4;to.jaw=.3}to.eye=t<M.T-M.rise?.12+.10*Math.max(0,Math.sin(t*19)*Math.sin(t*7.3)):1;to.lid=t<M.T-M.rise?.72+.2*Math.sin(t*5.1):.2}
   /* where the neck leaves the ground, now that a lunge has moved it */const p=w.at(w.root(e),{}),g=this.ground(p.x,p.z),from={x:p.x,y:g+p.l+girth(ROOT[e])*this.thick(ROOT[e])*SIT,z:p.z},way=w.out(e);N.w=wq;N.z1=z1;{const q=w.at(w.root(e)+(e?2:-2),{}),g2=this.ground(q.x,q.z)+q.l;slope=Math.atan2(g2-g-p.l,2*STEP)*.6}
   if(this.fresh){N.base=way;if(A==='asleep')this.trail(h,N,POSE.asleep);N.set();N.yaw[0]=way}
+  if(this.down)this.slacken(N,this.down[e],from,dt);
   N.step(dt,from,way,cl(slope,-.4,.6),(x,z,i,bare)=>this.floor(x,z,e,i,bare),u=>mix(girth(ROOT[e])*SIT,.78,u));
   /* in a mouth that stands wide open the tongue lies, it does not hide */to.tongue=Math.max(to.tongue,.55*ss(.45,.85,to.jaw));this.ease(h,'jaw',to.jaw,dt,qj);this.ease(h,'eye',to.eye,dt,A==='wake'?5:7);this.ease(h,'throat',to.throat,dt,5);this.ease(h,'tongue',to.tongue,dt,13);h.flare=(h.flare||0)+((h.fl||0)-(h.flare||0))*(1-Math.exp(-dt*7));h.beat+=dt*(8+6*h.tongue);const rattle=h.rattle;h.rattle+=(to.rattle-h.rattle)*(1-Math.exp(-dt*(to.rattle>h.rattle?9:3.5)));if(rattle<.25&&h.rattle>=.25)this.tell('rattle',h);this.see(h,dt)}
  /* her eyes. Each looks at him by itself, as far as it can turn; they hold a place and jump to the next like a living thing's. The lids: sleep, blinks, and the narrow look before a bite */
- see(h,dt){const S=this.spine,e=h.e,g=e?1:-1,to=h.to,awake=h.act!=='asleep'&&this.state!=='dead'&&this.state!=='sleep';h.held-=dt;if(h.held<0){h.held=.35+R()*1.3;h.dart=[(R()-.5)*.16,(R()-.5)*.10]}h.blink-=dt;if(h.blink<0)h.blink=2.4+R()*5;const wink=h.blink<.16?Math.sin(h.blink/.16*Math.PI):0,q=mix(0,1,1-Math.exp(-dt*20));
+ see(h,dt){const S=this.spine,e=h.e,g=e?1:-1,to=h.to,awake=h.act!=='asleep'&&h.act!=='die'&&this.state!=='dead'&&this.state!=='sleep';h.held-=dt;if(h.held<0){h.held=.35+R()*1.3;h.dart=[(R()-.5)*.16,(R()-.5)*.10]}h.blink-=dt;if(h.blink<0)h.blink=2.4+R()*5;const wink=h.blink<.16?Math.sin(h.blink/.16*Math.PI):0,q=mix(0,1,1-Math.exp(-dt*20));
   const A=this.L0??={},B=this.L1??={};S.point(SEAT[e],0,0,A);const ax=k=>{const o=k===0?S.point(SEAT[e],g,0,B):k===1?S.point(SEAT[e],0,1,B):S.point(SEAT[e]+g,0,0,B);return[o.x-A.x,o.y-A.y,o.z-A.z]},X=ax(0),Y=ax(1),Z=ax(2),t=[this.hero.x-A.x,(this.hero.y||0)+1.25-A.y,this.hero.z-A.z],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],p=[dot(t,X),dot(t,Y),dot(t,Z)];
   for(let i=0;i<2;i++){const F=FRAME[e][i],v=[p[0]-F.c[0],p[1]-F.c[1],p[2]-F.c[2]],l=Math.hypot(...v)||1,x=dot(v,F.a)/l,y=dot(v,F.b)/l,z=dot(v,F.n)/l;let a=awake?cl(Math.atan2(x,Math.max(z,.05)),-.45,.62)+h.dart[0]:.1,b=awake?cl(Math.asin(cl(y,-1,1)),-.38,.24)+h.dart[1]*.6:-.15;h.gaze[i][0]+=(a-h.gaze[i][0])*q;h.gaze[i][1]+=(b-h.gaze[i][1])*q}
   h.squint+=(to.lid-h.squint)*(1-Math.exp(-dt*(to.lid>.9?2.2:10)));const c=Math.max(cl(h.squint),awake?wink:0);h.lid[0]=c*1.02;h.lid[1]=c*.66;h.slit+=((h.act==='bite'||h.act==='threat'||h.throat>.4?.10:h.act==='stun'?.9:.42)-h.slit)*(1-Math.exp(-dt*8))}
@@ -212,26 +217,50 @@ export class Serpent{
  swap(dt){const B=this.B,t=this.bt,w=this.way,h=this.hero,e=B.e;if(t-dt<=0){this.tell('swap_goes',this.heads[e]);w.led=w.led&&w.lead===e}const D=B.d??={side:B.o.side};const s=this.sideOf(D,e),r=8.6;this.v+=cl(PACE.rush*.86*(1-ss(BODY.swap.T-.7,BODY.swap.T,t))-this.v,-20*dt,26*dt);w.slide(e,this.v*dt,this.steer((x,z)=>{const dx=x-h.x,dz=z-h.z,q=Math.hypot(dx,dz)||1;return Math.atan2(dx,dz)+s*(Math.PI/2)+s*cl((q-r)*.22,-1,1.2)},{wave:.22,gain:1,most:.36}));this.bristle=.4;if(t>=BODY.swap.T){this.act='';this.bristle=0;this.tell('swap_ends',this.heads[e])}}
  stage(Q,a,t,h){for(const v of Q.events)if(v.t<=t&&(v.t>a||v.t===0&&a<=0&&!this.B['e'+v.name])){this.B['e'+v.name]=1;this.tell(v.name,h)}}
 
- /* ---- the two scenes ---- */
+ /* ---- waking ---- */
  waking(dt){const t=this.bt,a=t-dt,W=WAKE;for(const v of W.events)if(v.t<=t&&(v.t>a||v.t===0&&a<=0)){this.tell(v.name,v.name.startsWith('ice')?this.heads[0]:v.name.startsWith('fire')?this.heads[1]:null);if(v.name==='fire_head_up'){this.wave(LONG-6,{k:1.2});this.shiver=1}if(v.name==='ice_head_up')this.wave(6,{k:.6,v:8});if(v.name==='scream'){this.wave(LONG/2,{k:.8,v:26})}
     if(v.name==='moving'){this.state='fight';for(const h of this.heads){h.act='idle';h.t=0}this.anger=1;this.move({mode:'hem',lead:0})}}
   this.shiver=Math.max(this.shiver,t<1.7?.15+.55*ss(0,1.4,t):t<4.6?.35:t>6.35&&t<8.1?.75:.12);this.bristle=Math.max(.9*ss(.1,.6,t)*(1-ss(1.2,1.9,t)),ss(6.2,6.5,t)*(1-ss(7.6,8.6,t)));
   /* before she lifts anything her coils draw together, once, like a fist */const k=Math.sin(cl(t/1.7)*Math.PI);if(t<1.7&&dt>0)this.way.bend(1,13,m=>-.00005*k*dt*60*(m<8?1:0))}
- scene(h,N,dt){const t=this.bt,e=h.e,to=h.to;if(h.act==='wake'){const up=e?3.9:1.7,see=5.5,cry=6.35,end=8.15;this.aim(h,this.hero);if(t<up){this.trail(h,N,POSE.asleep);to.eye=0;to.jaw=.03;return{w:2}}
+ scene(h,N,dt){const t=this.bt,e=h.e,to=h.to;const up=e?3.9:1.7,see=5.5,cry=6.35,end=8.15;this.aim(h,this.hero);if(t<up){this.trail(h,N,POSE.asleep);to.eye=0;to.jaw=.03;return{w:2}}
     if(t<see){const u=t-up;if(e){/* tears itself out of the ground: up in one heave, too far, back */this.want(N,POSE.high,cl(h.a*.35,-.5,.5),{sway:.4,seed:1,tilt:.25});to.eye=t<4.35?0:1;to.jaw=u<.35?.2:u<1.1?.85:.25;to.throat=ss(.2,.7,u)*.6;h.fl=ss(0,.3,u);return{w:7.5,z:.42,qj:7}}
      /* slow, heavy, link by link, the skull last */const q=ss(0,1.0,u),rise=POSE.high.map((v,i)=>v*ss(i*.10,1.0+i*.24,u)-(i===4?.55*(1-ss(1.2,2.4,u)):0));this.want(N,rise,h.a*.25*ss(1,2.6,u),{sway:.35*q,seed:0});to.eye=t<2.9?0:1;to.jaw=.04+.25*ss(2.0,2.8,u);to.throat=.3*ss(1.2,2.4,u);h.fl=.35*q;return{w:3.1}}
     if(t<cry){this.want(N,POSE.up,h.a,{tilt:cl(h.p+.42,-.7,.6)*.8});to.jaw=.14;h.fl=.2;to.throat=.4;return{w:9,z:.8}}
     if(t<end-.05){const u=t-cry;this.want(N,u<.28?POSE.back:POSE.scream,h.a,{tilt:cl(h.p+.1,-.5,.3)*.5});for(let i=4;i<=JOINTS;i++){N.ty[i]+=Math.sin(t*43+i*.8+e)*.022*(i/JOINTS);N.tu[i]+=Math.sin(t*37+i+e*2)*.016}to.jaw=u<.22?.3:1;to.tongue=u>.3?1:0;to.throat=1;h.fl=1;return{w:u<.28?10:12,qj:16}}
     return{w:6}}
-  // the end: up in pain, then each at the other's throat, and what each is kills the other
-  const T=DEATH,o=this.heads[1-e],Q=this.necks[1-e];if(t<1.5){this.want(N,POSE.scream,(h.a||0)+Math.sin(t*7+e*2)*.7,{});for(let i=3;i<=JOINTS;i++)N.ty[i]+=Math.sin(t*23+i*.7+e)*.06;to.jaw=1;to.tongue=1;to.throat=.9;h.fl=1;return{w:8,z:.6,qj:14}}
-  if(t<7.1){const hold=t>=3.35,j=6+e,g={x:Q.x[j],y:Q.y[j]-1.1+.35,z:Q.z[j]};this.aim(h,g,2.6);const near=Math.hypot(g.x-N.x[0],g.z-N.z[0]);if(t<3.05){this.want(N,POSE.drawn,h.a,{});to.jaw=1;h.fl=1;to.throat=.7;return{w:7}}
-   if(!hold||!h.shot||(h.shot.at??0)<t-.09){h.shot=this.shoot(h,{x:Q.x[j],y:Q.y[j]-.4,z:Q.z[j]},0);h.shot.at=t}void near;const die=ss(5.2,7.0,t);this.want(N,h.shot.up,h.shot.a,{turn:h.shot.turn});const s=(1-die)*(hold?1:0);for(let i=3;i<=JOINTS;i++){N.ty[i]+=Math.sin(t*11+i*.5+e*1.7)*.09*s;N.tu[i]+=Math.sin(t*8.3+i*.4+e)*.06*s}to.jaw=hold?.30:1;to.eye=1-.55*die;to.throat=.5*(1-die);h.fl=.8*(1-die);return{w:hold?9:20,qj:20}}
-  this.trail2(h,N,t-7.1);to.jaw=.34;to.eye=1-ss(0,1.6,t-7.3);to.tongue=.6;return{w:t<8?2.4+(t-7.1)*4:4}}
- trail2(h,N,u){this.want(N,[.10*(1-ss(.4,1.2,u)),.05*(1-ss(.4,1.2,u)),-.06,-.04,0],(h.shot?.a||0)*.8,{turn:[0,.5,.9,1,1]})}
- dying(dt){const t=this.bt,a=t-dt;for(const v of DEATH.events)if(v.t<=t&&(v.t>a||v.t===0&&a<=0)){this.tell(v.name);if(v.name==='bite_each_other'){this.wave(0,{k:.5});this.wave(LONG,{k:.5});this.shiver=1}if(v.name==='falls_still'){this.wave(3,{k:1.2});this.wave(LONG-3,{k:1.2});this.shiver=1;for(const h of this.heads)this.tell('ground_hit',h,{strength:.9,r:2.4})}if(v.name==='dead')this.state='dead'}
-  if(this.state==='dead'){this.v=0;return}if(t<9.4){/* she draws into a ring, throwing herself about. When the heads let go of each other the strength goes out of her and the ring falls open: he must never be left standing inside a dead one */const w=this.way,k=w.mean(),s=this.B2??=(k>=0?1:-1),q=1-ss(4.5,7.5,t);const slack=ss(6.7,8.2,t),bent=s/mix(6.4,12.5,slack);w.curl(u=>bent+Math.sin(u*.42+t*3.1)*.13*q,1-Math.exp(-dt*(mix(.7,1.9,ss(.3,2,t))+1.6*slack)*(1-ss(8.6,9.4,t))));this.shiver=Math.max(this.shiver,.45*q)}
-  this.bristle=.7*(1-ss(4,8,t));const f=ss(3.5,9.2,t);this.front=[mix(-2,LONG*.52,f),mix(LONG+2,LONG*.50,f),1-ss(6,11.5,t),1];this.heat=mix(1.25,.0,ss(4.5,11,t))}
+
+ /* Stomp and the last blow both stop the travelling body. Take the pose on
+    contact, including a lunge halfway through its dash, before changing acts. */
+ drop(final=false){this.act='';this.v=this.bt=this.closed=this.bristle=0;this.drive={mode:'still'};this.clear=null;this.hits.length=0;
+  this.down=this.heads.map(h=>{const N=this.necks[h.e],x=h.pos.x-N.x[0],z=h.pos.z-N.z[0];
+   N.vy.fill(0);N.vu.fill(0);N.v.fill(0);
+   const resting=final&&(h.act==='asleep'&&h.low<.8||this.down&&h.act==='stun'&&h.t>=MOVES.stun.fall),r=Math.hypot(x,z);
+   return{x:h.pos.x,z:h.pos.z,up:N.up.slice(),resting,jaw:h.act==='asleep'?h.jaw:cl(h.jaw,.14,.34),tongue:h.act==='asleep'?h.tongue:.12,
+    arch:.48*ss(8.4,5.6,r)*ss(.25,1.4,h.low),weight:ss(.4,2,h.low)}})}
+ // A straightened neck would put the skull several metres past the blow.
+ // Fold the spare length into the bend instead. Each joint turns the whole
+ // length beyond it, so its horizontal lever arm gives both derivatives.
+ slacken(N,D,from,dt){const n=JOINTS,a=N.ty,p=N.tu,t=this.bt,T=this.state==='die'?.83:MOVES.stun.fall;
+  a.set(N.yaw);if(D.resting){p.set(D.up);N.up.set(p);return}
+  const f=cl(t/T)**1.7,settle=.026*D.weight*Math.sin(Math.PI*ss(T,T+.21,t));
+  // The impact may have lowered the ground under the chin since the blow.
+  const slope=cl((this.ground(D.x,D.z)+.76-from.y)/(NECK+1.3),-.24,.16);
+  for(let i=0;i<=n;i++)p[i]=mix(D.up[i],D.arch*Math.sin(TAU*i/n)+slope,f)+settle*i/n;
+  if(dt>0&&t<T+dt){const X=N.x,Z=N.z;
+   // Damped least squares in the ground plane. Scratch space is reused
+   // until Neck.step lays the joints on the terrain immediately below.
+   for(let pass=0;pass<8;pass++){
+    let x=from.x,z=from.z;
+    for(let i=1;i<=n;i++){const b=(a[i-1]+a[i])/2,l=LINK*Math.cos((p[i-1]+p[i])/2),dx=l*Math.sin(b),dz=l*Math.cos(b);X[i]=x+dx*.5;Z[i]=z+dz*.5;x+=dx;z+=dz}
+    const l=1.3*Math.cos(p[n])-.1*Math.sin(p[n]);x+=l*Math.sin(a[n]);z+=l*Math.cos(a[n]);
+    const ex=D.x-x,ez=D.z-z;if(Math.hypot(ex,ez)<.01)break;
+    let xx=1,xz=0,zz=1;
+    for(let i=1;i<=n;i++){const u=z-Z[i],v=X[i]-x;xx+=u*u;xz+=u*v;zz+=v*v}
+    const det=xx*zz-xz*xz,u=(zz*ex-xz*ez)/det,v=(xx*ez-xz*ex)/det;
+    for(let i=n;i>0;i--){const k=cl((z-Z[i])*u+(X[i]-x)*v,-.035,.035);a[i]=cl(a[i]-a[i-1]+k,-LINK/2,LINK/2)}
+    for(let i=1;i<=n;i++)a[i]+=a[i-1]
+   }}
+  N.yaw.set(a);N.up.set(p)}
 
  /* ---- what the others ask for ---- */
  after(dt){const S=this.spine,b=this.body,o=S.old,n=JOINTS;if(dt>0&&!this.fresh)for(let i=0;i<ROWS;i++){const v=Math.hypot(b[i*4]-o[i*4],b[i*4+1]-o[i*4+1],b[i*4+2]-o[i*4+2])/dt;this.speed[i]+=(v-this.speed[i])*.5}else if(this.fresh)this.speed.fill(0);this.fresh=false;
@@ -249,8 +278,8 @@ export class Serpent{
   for(const [e,from] of[[i0,0],[i1,W]])for(let i=i0;i<=i1;i++)if(Math.abs(A[i]-from)>Math.PI*1.2&&Math.hypot(b[i*4]-b[e*4],b[i*4+2]-b[e*4+2])-b[i*4+3]-b[e*4+3]<.75)return true;return false}
  // is he wedged between two of her coils?
  pinched(p=this.hero){const q=this.near(p.x,p.z);if(q.d>.5)return false;const b=this.body,S=this.spine.S;for(let i=0;i<ROWS;i++){const j=i*4;if(b[j+1]-b[j+3]-S[i*12+11]>1.7)continue;const x=p.x-b[j],z=p.z-b[j+2],l=Math.hypot(x,z)||1;if(l-b[j+3]<.5&&(x*q.nx+z*q.nz)/l<-.35)return true}return false}
- blocks(x,z,p){const a=this.near(x,z).d;return a<=.30&&(!p||a<=this.near(p.x,p.z).d+.0005)}
- shove(p,dt){if(this.state==='dead')return false;const d=this.near(p.x,p.z).d;if(d>=.05)this.clear=null;if(d>=.34)return false;/* out of one coil and not into the next: a few small rounds. As quick as she comes, or she would go through him */if(!this.clear)for(let n=0;n<4;n++){const q=this.near(p.x,p.z);if(q.d>=.34)break;const k=Math.min(.34-q.d,dt*Math.max(7,this.speed[q.i]*1.15+1,-q.d*26)*(n?.5:1));p.x+=q.nx*k;p.z+=q.nz*k}
+ blocks(x,z,p){if(this.state==='die'||this.state==='dead')return false;const a=this.near(x,z).d;return a<=.30&&(!p||a<=this.near(p.x,p.z).d+.0005)}
+ shove(p,dt){if(this.state==='die'||this.state==='dead')return false;const d=this.near(p.x,p.z).d;if(d>=.05)this.clear=null;if(d>=.34)return false;/* out of one coil and not into the next: a few small rounds. As quick as she comes, or she would go through him */if(!this.clear)for(let n=0;n<4;n++){const q=this.near(p.x,p.z);if(q.d>=.34)break;const k=Math.min(.34-q.d,dt*Math.max(7,this.speed[q.i]*1.15+1,-q.d*26)*(n?.5:1));p.x+=q.nx*k;p.z+=q.nz*k}
   /* still in her: two coils have closed on him from both sides, and each would only push him into the other. Then he is thrown clear, to the nearest place that is free */if(dt>0&&(this.clear||this.near(p.x,p.z).d<-.10)){if(!this.clear||this.near(this.clear.x,this.clear.z).d<.10){this.clear=null;for(let r=.5;r<4&&!this.clear;r+=.5)for(let i=0,b=.2;i<14;i++){const a=i/14*TAU+r,x=p.x+Math.sin(a)*r,z=p.z+Math.cos(a)*r,d=this.near(x,z).d;if(d>b){b=d;this.clear={x,z}}}}const c=this.clear;if(c){const x=c.x-p.x,z=c.z-p.z,l=Math.hypot(x,z)||1,k=Math.min(1,dt*Math.max(14,l*10)/l);p.x+=x*k;p.z+=z*k}}return true}
  near(x,z){const b=this.body;let d=1e9,q=0;for(let i=0;i<ROWS;i++){const y=b[i*4+1]-b[i*4+3]-this.spine.S[i*12+11];if(y>1.7)continue;const l=Math.hypot(b[i*4]-x,b[i*4+2]-z)-b[i*4+3];if(l<d){d=l;q=i}}const s=q*this.spine.ds,nx=x-b[q*4],nz=z-b[q*4+2],l=Math.hypot(nx,nz)||1;return{d,s,i:q,k:s/LONG,part:s<SEAT[0]+.6?'ice':s>SEAT[1]-.6?'fire':'body',x:b[q*4],y:b[q*4+1],z:b[q*4+2],nx:nx/l,nz:nz/l}}
 }
