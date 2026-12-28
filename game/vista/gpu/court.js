@@ -44,7 +44,7 @@ export class Court{
  get map(){return this.sun.map}
  get air(){return this.w.weather.res}
  eye(){this.sun.fit();return this.sun.A}
- start(){this.cloth.start();if(this.w.subject)this.known(this.w.subject.root)}
+ start(){this.cloth.start();if(this.w.subject)this.known(this.w.subject.root);for(const b of [...this.birds.sit,...this.birds.fly])this.known(b.m,.8)/* up there the grid of points ends, they would be black */}
  // whoever walks or rolls about here is told to the light by a mark on his surfaces (k: how much of it he takes): hero, wheels, anyone else who comes to fight
  known(root,k=1){root.traverse(m=>{const M=m.material;if(!m.isMesh||!M?.again||M.userData.known)return;M.userData.known=true;const p=M.userData.o.paint;M.again({paint:c=>{p?.(c);c.cover.assign(k)}})})}
  step(dt,t){const B=this.bodies,s=this.w.subject;B.length=0;if(s)B.push({x:s.p.x,y:s.p.y,z:s.p.z,r:.26,top:s.p.y+1.85});{const q=this.was??={x:s?.p.x||0,z:s?.p.z||0};if(s&&dt>0){let vx=(s.p.x-q.x)/dt,vz=(s.p.z-q.z)/dt;if(Math.hypot(vx,vz)>14)vx=vz=0;const k=1-Math.exp(-dt*16);this.vx+=(vx-this.vx)*k;this.vz+=(vz-this.vz)*k;this.speed=Math.hypot(this.vx,this.vz);q.x=s.p.x;q.z=s.p.z}}
