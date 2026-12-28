@@ -25,7 +25,7 @@ const toward=(az,el)=>V(Math.sin(az*R)*Math.cos(el*R),Math.sin(el*R),-Math.cos(a
 export class Field{
  static weather(w){return new Embers(w)}
  constructor(w){this.w=w;const P=this.p=w.place,g=w.g,F=frame;this.hours=TABLE;this.lanes=new Lanes(w);if(P.lane){[P.lane.lies.value,P.lane.now.value]=this.lanes.maps}this.wheat=new Wheat(w,P.wheat);this.blaze=new Blaze(w,P.blaze,P.fire);this.smoke=new Smoke(w,P.blaze,this.blaze);this.disc=g.draw('moon',['moon-disc'],{targets:['rgba16float'],blend:'over'});this.vx=this.vz=0;this.drift=[.13,.41];F.uFlake.value.set(.0016,.0016,.0020);
-  w.lays.push(p=>{this.disc.use(p,{tD:w.pipe.gD});p.draw(6)});w.shine.push((p,tD)=>{this.blaze.draw(p,tD);this.lanes.draw(p,tD)});this.power=P.sun.power;this.color=P.sun.color;this.fire=[5.0,2.1,.74];this.glow=[1,.15,.07];this.pale=[.92,.84,.84,.42];this.thick=.5;const me=this;let her=null;Object.defineProperty(w,'serpent',{get:()=>her,set(s){if(s===her)return;her=s;me.lives(s)}})}
+  w.lays.push(p=>{this.disc.use(p,{tD:w.pipe.gD});p.draw(6)});w.shine.push((p,tD)=>{if(!this.blaze.small)this.blaze.draw(p,tD);this.lanes.draw(p,tD)});this.power=P.sun.power;this.color=P.sun.color;this.fire=[5.0,2.1,.74];this.glow=[1,.15,.07];this.pale=[.92,.84,.84,.42];this.thick=.5;const me=this;let her=null;Object.defineProperty(w,'serpent',{get:()=>her,set(s){if(s===her)return;her=s;me.lives(s)}})}
  /* somebody very long lives here: world.serpent = serpent, and she is dressed (foes/serpent-fx.js) */lives(s){(this.w.wait??=[]).push(import('./foes/serpent-fx.js').then(m=>m.SerpentFx.make(this.w,this,s)).then(h=>{this.her=h}))}
  get soil(){return true}get dull(){return true}/* what the fight throws up is earth and straw, no snow (fight-fx.js) */
  resize(){}
