@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Blessed: The Vista, in the jaws</title>
+<link rel="icon" href="data:,">
+<!-- The hero seized, held, breathed on and let go, in the empty burning field, by two plain heads that only move (js/taken-view.js). A test view of his body (js/hero-taken.js): no serpent, no rules. The import map is the one of gpu.html: if that changes, change this one too -->
+<script type="importmap">{"imports":{"three":"./gpu/three.js","three/webgpu":"./gpu/lib/three.webgpu.js","three/tsl":"./gpu/lib/three.tsl.js","./js/pipeline.js":"./gpu/pipeline.js","./js/material.js":"./gpu/material.js","./js/shadows.js":"./gpu/shadows.js"}}</script>
+<script>{const q=new URLSearchParams(location.search);if(q.get('place')!=='field'||q.get('foe')!=='none'){q.set('place','field');q.set('foe','none');history.replaceState(null,'','?'+q)}}</script>
+<style>
+html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#cdbf9f;font:14px/1.5 Georgia,"Times New Roman",serif}
+#view{display:block;width:100vw;height:100vh;touch-action:none;outline:0}
+#panel{position:fixed;left:22px;bottom:18px;text-shadow:0 1px 3px #000,0 0 12px #000;pointer-events:none;opacity:.6;font-size:12px}#panel b{color:#eadcb8;font-weight:400}#panel.nofps .f{display:none}#prof{position:fixed;right:20px;top:16px;margin:0;font:12px/1.45 Consolas,monospace;color:#b9ae92;background:#0009;padding:10px 14px}
+#how{position:fixed;left:22px;top:18px;font-size:16px;line-height:1.75;color:#a89c82;text-shadow:0 1px 2px #000,0 0 12px #000;pointer-events:none}#how b{color:#eadcb8;font-weight:400;display:inline-block;min-width:3.4em}
+.bare #panel,.bare #prof,.bare #how{display:none}
+#load{position:fixed;inset:0;background:#050608;display:grid;place-content:center;gap:14px;text-align:center;transition:opacity 1.2s}#load.gone{opacity:0;pointer-events:none}
+#load h1{font-weight:400;letter-spacing:.06em;font-size:26px;margin:0;color:#d9c79c}#load p{margin:0;color:#837b68;max-width:460px}#load i{display:block;width:260px;height:1px;background:#2b2619;margin:0 auto}#bar{display:block;height:1px;background:#c98f3c;transform:scaleX(0);transform-origin:left;transition:transform .3s}#load.bad i{display:none}#load.bad p{color:#b3a686}
+</style></head><body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="how"><b>1</b> everything, with fire<br><b>2</b> everything, with cold<br><b>E</b> seize him<br><b>J</b> <b>K</b> strike at the mouth, left and right<br><b>3</b> <b>4</b> fire, cold on him (again: stops)<br><b>5</b> drop him<br><b>6</b> fling him<br><b>7</b> <b>8</b> he burns, he is half frozen (again: less, then none)<br><b>B</b> Thorn-iron blade<br><b>WASD</b> walk, <b>shift</b> run</div>
+<div id="panel"><div>WebGPU. <b id="cam"></b> camera, <b id="tier"></b> quality<span class="f">, <b id="fps">0</b> fps</span>. <b id="clock"></b>. <b id="snd"></b></div><div><b>C</b> camera <b>Q</b> quality <b>N</b> hour <b>T</b> stop time <b>M</b> sound <b>H</b> hide</div></div>
+<pre id="prof" hidden></pre>
+<div id="load"><h1>In the jaws</h1><i><span id="bar"></span></i><p>Carrying the stones up</p></div>
+<script type="module" src="./gpu/main.js"></script>
+<script type="module" src="./js/taken-view.js"></script>
+</body></html>
