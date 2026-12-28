@@ -123,7 +123,10 @@ With the field open, its outer belt, the lanes and the new torch (other programs
 | `foes/serpent-gas.js`, `wgsl/serpent-*.wgsl` | Freezing fog, fire, steam, smoke and dust as one gas in 160 x 40 x 160 cells of 20 cm, a box that goes with the fight. Fog falls and creeps, fire rises, where they meet it steams. What lies on the ground comes from `serpent-air.js`, so what hurts is what one sees. `pop(x,y,z, r, k, kind)`: a burst of steam 0, dust 1, fire 2, fog 3 |
 | `foes/serpent-bits.js` | Sparks, splinters of ice, earth, molten drops, rime, ash: thrown once by the script, flown by the card, 6144 at most |
 | `foes/serpent-coat.js` | Laid over her own surfaces: clear ice on the rims and in the hollows, cracks deep in it; a wet middle; a glow that swells with her breath; what a head is about to breathe runs up its neck as light. Reads `o.mask` {cold, hot, ice, wet} from her paint, and works it out from the place along her if there is none |
+| `wgsl/serpent-fire.wgsl`, `before.wgsl`, `blaze-soft.wgsl`, `lane-soft.wgsl` | While she is there all the big fire (her breath, the wheat it lights: lanes that say `soft: true`, and the ring) is worked out on half the pixels each way (`SMALL` in `serpent-gas.js`; `serpent-jet.wgsl`, `blaze-soft.wgsl` and `lane-soft.wgsl` carry the same number) and laid back edge by edge. `before()` says how much of a fire comes through the fog and steam in front of it |
 | `wgsl/shock.wgsl` | The cry: two rings running outwards at 27 m a second (`frame.uShock`, `uShockB`: x, z, radius, strength) that press wheat, flames, smoke and gas before them |
+
+**What a fight can ask of the world.** `world.own.breath` is `serpent.air`. Put back to sleep out of a fight she leaves no frost and no embers behind.
 
 **What a fight has to say.** `serpent.tell('struck', null, {x, y, z, k, nx, nz, power})` when a weapon lands on her: ice, sparks or stone fly, by where along her it was (`k` 0 ice to 1 fire, `serpent.near(x,z)` has it; `nx, nz` away from her hide; `power` 0 to 1.5).
 
