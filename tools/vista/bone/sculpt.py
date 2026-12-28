@@ -65,12 +65,12 @@ def round_off(W,size,turns):
  d,q=cKDTree(X).query(W,k=6,workers=-1);v=1/(d**2+1e-7);return W+((Y-X)[q]*v[:,:,None]).sum(1)/v.sum(1)[:,None]
 def arm(Q,side):
  W=SHAPES['arm-'+side](Q);t=-Q[:,2];y=W[:,1]
- # THE BELLIES. What is as big as a muscle stands out further and what lies between lies deeper; the single strands on it stay as they are, or it would be a bundle of ropes. Not on the rope, less on the hand and at the root
- m=ss(-.45,-.40,t)*(1-ss(.13,.18,t))+.22*ss(.25,.30,t);S=round_off(W,.012,120);F=round_off(W,.009,20);B=F-S;l=np.linalg.norm(B,axis=1,keepdims=True);B*=np.minimum(1,.05/(l+1e-9));W=W+B*(1.25*m)[:,None]+(W-F)*(.18*m)[:,None]
+ # THE GAPS. The bellies stand where flesh.py puts them; here what is as big as a strand of muscle comes out a little further and what lies between lies deeper. Not on the rope, less on the hand and at the root
+ m=ss(-.45,-.40,t)*(1-ss(.13,.18,t))+.22*ss(.25,.30,t);S=round_off(W,.012,120);F=round_off(W,.009,20);B=F-S;l=np.linalg.norm(B,axis=1,keepdims=True);B*=np.minimum(1,.05/(l+1e-9));W=W+B*(.30*m)[:,None]+(W-F)*(.22*m)[:,None]
  # how far a place stands out of the whole, for the painter: the backs pale, the gaps black
  global high;high=np.clip(((W-S)*normals(W)).sum(1)/.034,-1,1)
  # no two arms are alike, and a dead one is not even: slow swellings
- N=normals(W);o=0 if side=='r' else 40;W+=N*(m*(.012*(fbm(W+o,(5,4,5),81+o,2)-.5)*2+.0022*(ns(W+o,(70,16,70),83)-.5)*2))[:,None]
+ N=normals(W);o=0 if side=='r' else 40;W+=N*(m*(.007*(fbm(W+o,(5,4,5),81+o,2)-.5)*2+.0018*(ns(W+o,(70,16,70),83)-.5)*2))[:,None]
  cloth=ss(1.75,2.2,near(col[:,0]/np.maximum(col[:,1],.02),2)[:,0]);return W,high,cloth
 def grown(Q):
  """torch, dagger, Thorn-iron blade: what they are made of is told by their colour; each part gets the unevenness that its stuff has at this size"""
@@ -97,6 +97,15 @@ def put(i,v):
  a=j['accessors'][i];q=j['bufferViews'][a['bufferView']];s=q.get('byteStride',0) or 4*v.shape[1];p=o+q.get('byteOffset',0)+a.get('byteOffset',0);m=np.frombuffer(b,'u1',s*(len(v)-1)+4*v.shape[1],p);np.ndarray((len(v),v.shape[1]),'<f4',b,p,(s,4))[:]=v
  a['min'],a['max']=v.min(0).astype(float).tolist(),v.max(0).astype(float).tolist()
 if LIMB:v=np.ndarray((len(I),3),IDX[1],b,o+IDX[0]);v[:]=I[:,::-1]
-put(A['POSITION'],W[of].astype('f4'));put(A['NORMAL'],N[of].astype('f4'));J=json.dumps(j,separators=(',',':')).encode();J+=b' '*(-len(J)%4);body=b[20+ln:];open(out,'wb').write(b'glTF'+struct.pack('<II',2,12+8+len(J)+len(body))+struct.pack('<I',len(J))+b'JSON'+J+body)
+put(A['POSITION'],W[of].astype('f4'));put(A['NORMAL'],N[of].astype('f4'));cord=np.zeros(n)
+if LIMB:
+ # the tendons that run over it: a second piece of the same mesh, its colour a small patch of the generation's own dry tendon (paint.py gives it its fibres)
+ from flesh import cords;from shape import middle
+ V,K,Z=cords(W,name[-1],middle);fn=np.cross(V[K[:,1]]-V[K[:,0]],V[K[:,2]]-V[K[:,0]]);M=np.stack([sum(np.bincount(K[:,k],fn[:,c],len(V)) for k in range(3)) for c in range(3)],1);M/=np.linalg.norm(M,axis=1,keepdims=True)+1e-18;t=-P[:,2];lum=C@np.array([.3,.6,.1]);q=(t>.10)&(t<.17)&(lum>np.quantile(lum[(t>.10)&(t<.17)],.86));u0=U[np.where(q)[0][q.sum()//2]];X=np.random.default_rng(3).random((len(V),2))*0+np.stack([np.arange(len(V))%36/36,np.arange(len(V))//36%420/420],1);tail=bytearray()
+ def more(v,typ,t):
+  while (len(b)-o+len(tail))%4:tail.append(0)
+  j['bufferViews'].append(dict(buffer=0,byteOffset=len(b)-o+len(tail),byteLength=v.nbytes));tail.extend(v.tobytes());j['accessors'].append(dict(bufferView=len(j['bufferViews'])-1,componentType=t,count=len(v) if v.ndim>1 else v.size,type=typ,**(dict(min=v.min(0).astype(float).tolist(),max=v.max(0).astype(float).tolist()) if typ=='VEC3' else {})));return len(j['accessors'])-1
+ j['meshes'][0]['primitives'].append(dict(attributes=dict(POSITION=more(V.astype('<f4'),'VEC3',5126),NORMAL=more(M.astype('<f4'),'VEC3',5126),TEXCOORD_0=more((u0+X*.003).astype('<f4'),'VEC2',5126)),indices=more(K.ravel().astype('<u4'),'SCALAR',5125),material=pr['material']));b.extend(tail);b.extend(b'\0'*(-(len(b)-o)%4));j['buffers'][0]['byteLength']=len(b)-o;b[o-8:o-4]=struct.pack('<I',len(b)-o);W=np.concatenate([W,V]);crack=np.concatenate([crack,np.full(len(V),.6)]);kind=np.concatenate([kind,np.zeros(len(V))]);cord=np.concatenate([cord,1+Z]);print(len(K),'triangles of tendon, patch',u0.round(3),flush=True)
+J=json.dumps(j,separators=(',',':')).encode();J+=b' '*(-len(J)%4);body=b[20+ln:];open(out,'wb').write(b'glTF'+struct.pack('<II',2,12+8+len(J)+len(body))+struct.pack('<I',len(J))+b'JSON'+J+body)
 # what a corner is: how deep in a tear (on an arm: how far it stands out), how much bone (on an arm: cloth). paint.py asks for it by place
-np.savez(os.path.splitext(out)[0]+'.npz',p=W.astype('f4'),crack=crack.astype('f4'),kind=kind.astype('f4'))
+np.savez(os.path.splitext(out)[0]+'.npz',p=W.astype('f4'),crack=crack.astype('f4'),kind=kind.astype('f4'),cord=cord.astype('f4'))

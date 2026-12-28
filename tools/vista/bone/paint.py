@@ -36,17 +36,21 @@ elif name[:3]=='arm':
  # THE ARM. The generation knows what is what (cloth red, rope yellow, bone pale, all else meat and tendon); what it does not know is how old it is
  from shape import height
  y=P[:,1];o=0 if name=='arm-r' else 60;PP=P+np.float32(o);blur=lambda v,s:gaussian_filter(np.bincount(use,v,S*S).reshape(S,S),s).ravel()[use]/np.maximum(gaussian_filter(np.bincount(use,minlength=S*S).astype('f4').reshape(S,S),s).ravel()[use],1e-3)
- rg=C[:,0]/np.maximum(C[:,1],.004);chroma=(C[:,0]-C[:,2])/np.maximum(C[:,0],.01);cloth=ss(.35,.65,Q['kind'][q]);rope=ss(.655,.715,chroma)*ss(.105,.085,abs(y-height(.2045)))*(1-cloth);bone=ss(1.86,1.62,rg)*ss(.10,.22,blur(lum,1.5))*(1-rope)*(1-cloth);flesh=np.clip(1-cloth-rope-bone,0,1)
+ rg=C[:,0]/np.maximum(C[:,1],.004);chroma=(C[:,0]-C[:,2])/np.maximum(C[:,0],.01);cloth=ss(.35,.65,Q['kind'][q]);rope=ss(.655,.715,chroma)*ss(.105,.085,abs(y-height(.2045)))*(1-cloth);bone=ss(1.86,1.62,rg)*ss(.10,.22,blur(lum,1.5))*(1-rope)*(1-cloth);bone=bone*(Q['cord'][q]<.5);rope=rope*(Q['cord'][q]<.5);flesh=np.clip(1-cloth-rope-bone,0,1)
  hi=np.clip(lum/(blur(lum,14)+2e-3),.35,1.9);g1=fbm(PP,(5,4,5),51);g2=ns(PP,(30,12,30),52);g3=ns(PP,(240,60,240),53);deep=np.clip(ss(.90,.34,AO),0,1);black=np.array([.016,.0085,.0062])
- # MEAT AND TENDON: near black between the bellies, dark red-brown on their sides, ash and old ivory only along the backs of the tendons
- cord=ss(2.22,1.78,blur(rg,1.))*ss(.050,.115,blur(lum,1.));up=np.clip(crack,0,1);dn=ss(-.05,-.75,crack);v=np.clip(lum*(.50+.50*hi)*(.70+.55*g1)*(1-.60*dn),0,.6);K=np.array([0,.012,.035,.075,.14,.25,.6]);R=lambda T:np.stack([np.interp(v,K,np.array(T)[:,k]) for k in range(3)],1)
- meat=R([[.007,.004,.0038],[.018,.0072,.0062],[.050,.0165,.0135],[.092,.030,.024],[.138,.054,.042],[.185,.088,.068],[.23,.12,.09]])*(.74+.52*ss(.2,.8,ns(PP,(150,9,150),58)))[:,None];tend=R([[.010,.007,.006],[.030,.020,.015],[.095,.070,.052],[.195,.160,.120],[.300,.262,.205],[.395,.355,.285],[.47,.43,.35]])*(1+.18*up)[:,None]
- cf=mix(meat,tend,cord);cf=mix(cf,cf*np.array([.72,.80,.90]),.5*ss(.50,.72,fbm(PP,(3.2,2.4,3.2),59)));cf=mix(cf,black,np.maximum(deep*.84,dn*.62))*(.84+.32*g2)[:,None];rf=np.clip(.58+.20*cord-.10*(hi-1)+.16*deep+.12*(g3-.5),.38,.95)
+ # MEAT AND TENDON. The generation's own colour, made old: grey-brown instead of pink, black where it lies between the bellies, dry and pale only along what stands out. The cords that run over it are its driest and hardest part
+ band=gaussian_filter(np.bincount(use,Q['cord'][q]>0,S*S).reshape(S,S),1.).ravel()[use]/np.maximum(gaussian_filter(np.bincount(use,minlength=S*S).astype('f4').reshape(S,S),1.).ravel()[use],1e-3);flat=unpack('flat');flat/=np.linalg.norm(flat,axis=1,keepdims=True)+1e-9
+ up=np.clip(crack,0,1);dn=ss(-.05,-.75,crack);f1=ns(PP,(150,9,150),58);f2=ns(PP,(300,22,300),57);pale=ss(2.15,1.70,blur(rg,1.))*ss(.055,.16,blur(lum,1.))
+ cf=mix(C*np.array([.98,.80,.74]),lum[:,None]*np.array([1.22,.96,.72]),.24+.46*pale)*(np.minimum(np.clip(hi,.5,1.35)**.42,1.12)*(.60+.40*g1+.08*up+.26*pale))[:,None]*(.80+.26*f1+.16*f2)[:,None]
+ # old blood gone black, and places where it has dried to ash
+ cf=mix(cf,cf*np.array([.46,.40,.40]),.85*ss(.50,.70,fbm(PP,(4.2,2.2,4.2),59)));cf=mix(cf,lum[:,None]*np.array([.98,.90,.80])*1.05,.45*ss(.56,.72,fbm(PP,(7,3,7),60)))
+ k=(.34+.80*f1+.62*f2)*(.55+.70*ss(.40,.98,AO))*(.70+.55*g1);ct=np.array([[.222,.150,.086]])*k[:,None];ct=mix(ct,np.array([.330,.262,.172]),.50*ss(.80,1.02,AO)*ss(.50,.80,f1*.6+g2*.4));ct=mix(ct,np.array([.070,.026,.016]),.72*ss(.46,.68,fbm(PP,(9,5,9),61)));cf=mix(cf,ct,band)
+ cf=mix(cf,black,np.maximum(deep*.90,dn*.50*(1-band)))*(.84+.32*g2)[:,None];rf=np.clip(.62+.10*band-.12*(hi-1)*(1-band)+.14*deep+.16*(g3-.5)-.10*ss(.5,.8,f1)*(1-pale),.36,.95)
  # BARE BONE
  d1_,_,_=cells(PP,(150,95,150),35);por=ss(.32,.12,d1_)*ss(.45,.68,fbm(PP,(11,9,11),36));cb=mix(np.array([[.335,.285,.205]])*np.ones((len(P),1)),np.array([.455,.410,.320]),ss(.35,.7,g1))*(hi**1.5*(.74+.40*g2))[:,None];cb=mix(cb,np.array([.105,.055,.030]),.62*ss(.50,.72,fbm(PP,(9,7,9),45)));cb=mix(cb,black*1.6,np.clip(ss(.86,.30,AO)+.5*por+.35*dn,0,1)*.86);rb=np.clip(.66-.08*g2+.2*por,.42,.97)
  # ROPE, and the rag of his own coat
- cr=np.array([[.118,.074,.038]])*(hi**1.5*(.75+.5*g2))[:,None];cr=mix(cr,black,deep*.86);lc=np.clip(lum/.020,.25,2.2);cc=np.array([[.082,.0125,.0105]])*(lc**.9*(.72+.56*g1))[:,None];cc=mix(cc,black*.7,deep*.80)
- hf=lambda V:.0010*ns(V,(240,60,240),53)+.0007*ns(V,(90,26,90),54);gf,_=H(hf);nb=unpack('normal');nb/=np.linalg.norm(nb,axis=1,keepdims=True)+1e-9;O=relief(nb,gf*(1-rope)[:,None])
+ cr=np.array([[.118,.074,.038]])*(hi**1.5*(.75+.5*g2))[:,None];cr=mix(cr,black,deep*.86);lc=np.clip(lum/.020,.25,2.2);cc=np.array([[.190,.0155,.0140]])*(np.clip(lc,.45,1.6)**.8*(.72+.56*g1))[:,None];cc=mix(cc,black*.7,deep*.62)
+ hf=lambda V:.0011*ns(V,(240,60,240),53)+.0008*ns(V,(90,26,90),54)+.0016*ns(V,(150,9,150),58)+.0009*ns(V,(300,22,300),57);gf,_=H(hf);nb=unpack('normal');nb/=np.linalg.norm(nb,axis=1,keepdims=True)+1e-9;nb=mix(nb,flat,band);O=relief(nb,gf*((1-rope)*(1-.75*bone)*(1+.5*band))[:,None])
  col=cf*flesh[:,None]+cb*bone[:,None]+cr*rope[:,None]+cc*cloth[:,None];ro=rf*flesh+rb*bone+.90*rope+.93*cloth;me=0*ro;print('cloth %.2f rope %.2f bone %.2f'%(cloth.mean(),rope.mean(),bone.mean()))
 else:
  # TORCH, DAGGER, THORN-IRON BLADE. What a place is made of is told by the generation's colour and by where it lies; every stuff then gets its own colour, wear and grain

@@ -1,18 +1,23 @@
 # The Giant's Bone: the arms and the grown weapons
 
-First delivery: the right arm and the longsword. The left arm, the dagger, the torch and the Thorn-iron blade follow after the Director's answer.
-Metres, no light in them, no glow. Two pictures of how it is worn: `tools/vista/bone/wear.js` (a working pattern of everything below, no rules and no effects in it) and `tools/vista/bone/shots/`.
+**State (2026-12-29).** `longsword.glb` is approved and unchanged. `arm-r.glb` is made anew: separate bellies, black gaps, bare elbow, tendons as cords of their own. `arm-l.glb` comes out of the same scripts. `torch.glb`, `dagger.glb` and `thornblade.glb` are saved working states, not yet looked at in motion: names, frames and nodes are fixed, their surfaces are not.
+Metres, no light in them, no glow. How it is worn: `tools/vista/bone/wear.js` (a working pattern of everything below, no rules and no effects in it). Pictures: `tools/vista/bone/shots/`.
 
 | File | Size | Triangles | Pictures |
 |---|---|---|---|
-| `arm-r.glb` | shoulder to elbow .650, elbow to wrist .649, shoulder to knuckles 1.74, about .35 thick | 23,870 | 2048: colour (alpha = order of growing), normal, ORM |
+| `arm-r.glb`, `arm-l.glb` | shoulder to elbow .640, elbow to wrist .660, shoulder to knuckles 1.73 | ARM_R, ARM_L | 2048: colour (alpha = order of growing), normal, ORM |
 | `longsword.glb` | 6.5: pommel -.67, grip -.30 to .27, guard 1.54 across, striking part of the blade 1.15 to 5.87 | 24,827 | the same |
+| `torch.glb` | about 4: burning end at 3.52; node `flame` | TORCH_ | the same |
+| `dagger.glb` | about 3: point at 2.67 | DAGGER_ | the same |
+| `thornblade.glb` | about 6.9: point at 6.00; node `left` for the second fist | THORN_ | the same |
 
 ## The weapon
 Frame like his own weapons in `../../weapons/`: the middle of the grip at the origin, blade along +Y, its flat to +Z. The node's `extras`: `base`, `tip` (where the blade strikes, grown), `was` (the same two on his own sword), `grip` (half the thickness of the grip, made for the giant's fist). It hangs at 0,0,0 without a turn on the node `grip` of the arm.
+- `torch.glb`: the node `flame` is the middle of the burning coal (`extras`: `small` = its place at size 0, `radius`, `height`). His `H.torch` belongs .21 above it; `wear.js` also makes the fire itself larger.
+- `thornblade.glb`: `extras.two`; the right fist at the origin, the left one at the node `left`, .44 below it.
 
 ## The arm
-Drawn in the frame of his bone `RightArm`: the shoulder joint at the origin, +Y down the arm, +X the back of the hand, +Z the side of the thumb. No joint has a turn of its own at rest, so the frames of all of them are the same. **It rests in a closed fist** round a grip of .074 (the fingers were closed joint by joint until they touched): for holding, no finger needs to be moved.
+Drawn in the frame of his bone `RightArm` (`LeftArm`; the left arm is the mirror image of this frame, +X stays the back of the hand turned over: see the node `grip`, which already lies right): the shoulder joint at the origin, +Y down the arm, +X the back of the hand, +Z the side of the thumb. No joint has a turn of its own at rest, so the frames of all of them are the same. **It rests in a closed fist** round a grip of .074 (the fingers were closed joint by joint until they touched): for holding, no finger needs to be moved.
 
 How each bone follows his (all turns in the world, `qX` = the turn of his bone X):
 
@@ -25,10 +30,13 @@ How each bone follows his (all turns in the world, `qX` = the turn of his bone X
 | `thumb1-3`, `index1-3`, `middle1-3`, `ring1-3`, `pinky1-3` | rigid with `wrist` | rigid with `wrist` (rest = the fist) |
 | `grip` (a node, no bone) | in the fist, child of `wrist` | lies as his `hand_r` lies in `RightHand` |
 
-Three things whoever builds the skill has to do on the hero (`wear.js` does them for the pictures, without touching his files):
+Skin the arm with **dual quaternions** (`wear.js`: `skin()`), not with blended matrices: his elbow bends past a right angle, and matrices would pinch the giant's to a thread there. The arms are two meshes of about 20,000 corners, bent once a picture.
+
+Four things whoever builds the skill has to do on the hero (`wear.js` does them for the pictures, without touching his files):
 1. **His own forearm, hand and sword must not be drawn** while the arm is grown: his elbow is only a third of the way down the giant's upper arm. `wear.js` draws everything from `RightForeArm` down in to the elbow (scale to .03 there, in the matrices of the skin only) and hides `swordMesh`.
-2. **The fist would go through the ground** when his hand hangs: the arm is 1.7 long and he is 1.9 tall. `wear.js` lifts the whole arm outward until the fist is .33 above the ground, and turns the wrist until the point of the blade lies on the ground.
-3. Reach: measure hits with `base`/`tip` of the grown sword on `grip`, not with his `sword_tip`.
+2. **The fist would go through the ground** when his hand hangs: the arm is 1.7 long and he is 1.9 tall. `wear.js` lifts the whole arm outward until the fist is .36 above the ground, and turns the wrist until the point of the blade lies on the ground.
+3. **In the fight he is drawn a tenth larger than his bones are** (`hero.js`: `modelScale`), about the ground under his feet, and what he holds with him. Draw the arms and the grown weapons through the same dilation (`wear.js`: `larger()`), or his shoulders stand out of them.
+4. Reach: measure hits with `base`/`tip` of the grown sword on `grip`, not with his `sword_tip`.
 
 ## Growing: `grow` from 0 to 1, and back
 Two things, both in the file:
