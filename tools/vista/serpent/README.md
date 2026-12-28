@@ -101,7 +101,7 @@ Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, n
 | Fire head, near / far | 46,057 / 15,000 |
 | All of her at her fullest / what throws shadows | about 210,000 / 18,778 |
 
-Processor: .46 ms a picture (the slowest of a hundred 1.6). Graphics card, 2560x1440, High, RTX 4070, both heads threatening before the game's camera: 10.3 ms the whole picture with her, 10.0 without, so about .3 ms (the fastest quarter of 10 samples each; the card was not idle all the time). The white ice end against the one before, on an idle card, only the ice head threatening: she costs .43 ms instead of .39, and .65 instead of .57 with the ice head filling the picture.
+Processor: .46 ms a picture (the slowest of a hundred 1.6). Graphics card, 2560x1440, High, RTX 4070, both heads threatening before the game's camera: 10.3 ms the whole picture with her, 10.0 without, so about .3 ms (the fastest quarter of 10 samples each; the card was not idle all the time). The white ice end against the one before, on an idle card, only the ice head threatening: she costs .45 ms instead of .39, and .70 instead of .57 with the ice head filling the picture.
 
 ## Done
 
