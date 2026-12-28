@@ -76,7 +76,7 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 
 ## The burning field
 
-`gpu.html?place=field` is the Scythecrow's field by itself, `gpu-fight.html?enemy=crow` his fight in it (`gpu:` in his line of `js/fight-foes.js` names a place for this renderer only; `fight.html` still fights him at the shrine). The place is described in `js/place-field.js`: ground, wheat and props from `assets/field/`, where and how hard it burns, camera, colours. Its `own` class is `Field` in `field.js`.
+`gpu.html?place=field` is the Scythecrow's field by itself, `gpu-fight.html?enemy=crow` his fight in it (`gpu:` in his line of `js/fight-foes.js` names a place for this renderer only; `fight.html` still fights him at the shrine; here he is planted, and five like him stand round the serpent, `js/field-crows.js`). The place is described in `js/place-field.js`: ground, wheat and props from `assets/field/`, where and how hard it burns, camera, colours. Its `own` class is `Field` in `field.js`.
 
 | File | What it does |
 |---|---|
