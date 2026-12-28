@@ -99,9 +99,12 @@ export function groundLabels(B){
   const plate=el.lastChild;plate.append(R.kit[t.id].name);root.append(el);
   const d={el,plate,stem:el.firstChild,pin:el.children[1]};labels.set(t.uid,d);return d
  }
- let keys,orb;
+ let keys,hud;
  const resize=()=>{keys=null;for(const d of labels.values())d.w=0};
  addEventListener('resize',resize);document.fonts.ready.then(resize);
+ const controls=[A.wield.box,document.getElementById('panel')];
+ const observer=new ResizeObserver(()=>{keys=null});
+ for(const el of controls)observer.observe(el);
  F.world.early.push(()=>{
   const W=innerWidth,H=innerHeight,active=[],bare=document.body.classList.contains('bare');
   const pickup=!F.fallen&&B.can&&!A.pick&&R.near(F.pos);
@@ -120,19 +123,25 @@ export function groundLabels(B){
    active.push(d)
   }
   if(!active.length)return;
-  const boxes=[[0,0,W,72],[0,H-108,W,H]];
+  const boxes=[[0,0,W,72]];
   if(F.hud.shown)boxes.push([W/2-340,H-195,W/2+340,H]);
   if(!keys){
-   const k=F.hud.keys.getBoundingClientRect(),hp=F.hud.r.querySelector('#hp').getBoundingClientRect();
-   keys=[0,k.top-4,k.right+4,k.bottom+4];orb=[0,hp.top-20,Math.max(hp.right,cards.icon.getBoundingClientRect().right)+8,H]
+   const k=F.hud.keys.getBoundingClientRect(),hp=F.hud.r.querySelector('#hp'),socket=cards.icon.getBoundingClientRect();
+   // The two readings sit at the same height, even when the empty socket hides its own.
+   const top=hp.querySelector('.reading').getBoundingClientRect().top-4;
+   keys=[0,k.top-4,k.right+4,k.bottom+4];
+   hud=[[0,top,hp.getBoundingClientRect().right+4,H],[socket.left-4,top,W,H]];
+   for(const el of controls){
+    const r=el.getBoundingClientRect();hud.push([r.left,r.top,r.right,r.bottom])
+   }
   }
-  boxes.push(orb);if(F.hud.keys.style.opacity!=='0')boxes.push(keys);
+  boxes.push(...hud);if(F.hud.keys.style.opacity!=='0')boxes.push(keys);
   // The camera and cards have moved since Wielding placed its tags.
   // Refresh only its silhouette. room() would erase the weapon labels.
   const wield=A.wield;
   wield.body();
-  // Weight four is the previous card position. Use this frame's instead.
-  for(const [box,weight] of wield.full||[])if(weight!==4)boxes.push(box);
+  // Replace the broad hands estimate (2) and previous card position (4) with measured bounds.
+  for(const [box,weight] of wield.full||[])if(weight!==2&&weight!==4)boxes.push(box);
   boxes.push(...cards.rooms);
   for(const t of A.marks){
    const a=project(t),b=project(t,t.h||2);if(!a||!b)continue;
