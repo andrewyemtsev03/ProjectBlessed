@@ -11,6 +11,8 @@
 | `play.mjs after` | what the player sees: the game camera at 17.3 m, the hero beside him, in every state, and one sheet (`shots/after/sheet.jpg`). `shots/before/` is round one, from the same places |
 | `trap.mjs` | the field trap in the serpent's field, see below |
 | `shot.mjs` `stills.mjs` `film.mjs` `plain.mjs` | stills and films of the viewer; him in an ordinary three.js scene. Run them from `tools/vista` |
+| `planted.mjs` | the planted ones in the real fight page (`--enemy crow`: the one in the field): where they stand, that nothing but a blow sets them off, when the steel is there, that Space gets him out. `keys`: with a real mouse and keyboard while the game runs |
+| `planted-film.mjs` `planted-stills.mjs` | the same blow stayed for and rolled away from, through the game camera; pictures in `shots/planted/` |
 
 ## States
 
