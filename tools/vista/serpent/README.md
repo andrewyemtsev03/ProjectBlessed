@@ -67,6 +67,18 @@ She was two to three times too bright. Now crown, nape and flank are near the pa
 - **How tight she may bend**, measured on the line through her middle: no tighter than 2.0 m within 8 m of a skull, 2.5 m further back. Her neck is .87 m thick to each side there, so below 2.0 m the inside of the bend is pressed to less than 55 of 100 and folds into itself like a hose. Today: threat and breath 1.4, hurt 1.3, bite 1.1 (4 m behind the snout), sweep 1.0, circling 1.2. She does not tear there, she only looks like a hose for that moment.
 - The folds of skin round the ice eyes are `KIND.ice`, not lids; the lids turn in front of them.
 
+## Wanted by the fight
+
+`js/fight-serpent.js` makes do with what there is. Better would be, from her motion:
+
+- **A limp head that is dragged.** One head is beaten long before the other. Wanted: `s.play('limp', {head})`, which stays until `reset()`: it drops, eyes shut, jaw slack, tongue out, slides behind on the ground wherever the other pulls, never climbs over her own coils, does no breath, no look, no hiss. Until then the fight plays `stun` for 2.2 s, then sets `h.act = 'asleep'` (her sleeping pose) and caps `s.floor` for that neck at .5 m, so where it crosses her own coils it can cut into them.
+- **The living end leads and heaves.** With one head dead: `s.drive.lead` stays with the living one (the fight sets it every step) and one should see the weight.
+- **A death with one head long dead.** `die` is made for two living heads that turn on each other. The fight keeps the dead one lying (act `asleep`), so the other bites a head that is long dead. Wanted: `s.play('die', {only: 'ice' | 'fire'})`, in which only the living one dies.
+- **A low neck before the eye.** Heads that wait close to the camera must not stand between it and the hero. Wanted: `s.update(dt, {hero, eye})` and necks that bow and swing aside by themselves. Until then the fight wraps `s.want`.
+- **A scream of both heads** as a move of its own (rear, jaws wide, 2.3 s). Until then: `threat` held at its height.
+
+What the fight reaches into, so please keep it or tell us: `s.want`, `s.hides`, `s.floor(x, z, e)`, `s.necks[e].base`, `.x/.z`, `h.act`, `h.t`, `h.a`, the acts `idle threat bite slam breath stun asleep`, `s.bristle`, `s.drive.lead`, `s.uncoil`, `s.body`, `s.spine.S[i*12+11]` (the floor under a row), `s.press`.
+
 ## For the fight
 
 `createSerpent({assets})`, `s.enter(world)`, then every frame `s.update(dt, {hero})`. Put `s.lamps` into `place.lights` before the World is made. She renders nobody hurt, she only says what hits:
