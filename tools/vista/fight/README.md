@@ -1,21 +1,22 @@
 # The fight in the Vista
 
 `cd game && npx --yes http-server . -p 8123 -c-1`, then http://127.0.0.1:8123/vista/fight.html
-Six enemies so far: `?enemy=bellwraith` (as without it), `?enemy=wheel`, the Broken Wheel, `?enemy=crow`, the Scythecrow, `?enemy=door`, the Last Door, `?enemy=hand`, the Bottled Hand, and `?enemy=lady`, Our Lady of the Fallen Window; the same choice stands on the page until he wakes, and again after a victory.
-WASD move, left click strike (hold to go on), space roll, R rise or fight again, P pause. `?speed=` how fast the hero runs in metres a second (4.6; his roll and lunge follow, their timing does not), `?foe=` how tall the Bellwraith is in metres (2.4), `?standins` plays it without hero.js and bellwraith.js, `?place=` picks the older place.
+Six enemies so far: `?enemy=bellwraith` (as without it), `?enemy=wheel`, the Broken Wheel, `?enemy=crow`, the Scythecrow, `?enemy=door`, the Last Door, `?enemy=hand`, the Bottled Hand, and, only on `gpu-fight.html`, `?enemy=lady`, Our Lady of the Fallen Window; the same choice stands on the page until he wakes, and again after a victory.
+WASD move, space roll. Left click strikes with what is in his left hand, right click with what is in his right (hold to go on); he begins with the torch and the longsword. Q takes up with the left hand, E with the right (a full hand changes with what lies there), held down they lay down. X is the quality (it was Q), R rise or fight again, P pause. `?speed=` how fast the hero runs in metres a second (4.6; his roll and lunge follow, their timing does not), `?foe=` how tall the Bellwraith is in metres (2.4), `?standins` plays it without hero.js and bellwraith.js, `?place=` picks the older place.
 When he is dead his bell stays on the ground. Strike it: it rings, hops and rolls, for as long as you like; it cannot leave the stone. Knocked over the edge he fights for his footing, goes over backwards (Greta's `teeter` and `fall`), and his bell strikes the rock twice on the way down; that bell is gone.
 
 | File in `game/vista/` | |
 |---|---|
 | `fight.html` | the page. Its import map hands main.js the fight's place and hero; no other file is changed |
 | `js/fight.js` | hero, blade, ground, clock; asks the enemy only through `fight-foe.js` |
+| `js/fight-arms.js` | the weapons in these fights: with what he begins, what lies where, Q and E, the two hands on the glass. The weapons themselves are Wren's `weapons.js`, `weapons-fight.js`, `weapons.json` (`tools/vista/weapons/README.md`) |
 | `js/fight-foes.js`, `js/fight-foe.js` | the list of enemies; what an enemy is (the interface, written out at the top) |
 | `js/fight-bellwraith.js` | everything of the Bellwraith: rules, mind, bell, ring, sounds, stand-in |
 | `js/fight-wheel.js`, `snd/fight/wheel/` | everything of the Broken Wheel |
 | `js/fight-crow.js`, `snd/fight/crow/` | everything of the Scythecrow |
 | `js/fight-door.js`, `snd/fight/door/` | everything of the Last Door (his beam in the air is drawn by `js/lastdoor-light.js`) |
 | `js/fight-hand.js`, `snd/fight/hand/` | everything of the Bottled Hand |
-| `js/fight-lady.js`, `snd/fight/lady/` | everything of Our Lady: rules, mind, sounds, and the list of what she tells a renderer. `js/fight-lady-fx.js`: simple stand-ins for that on this page. `js/fight-choir.js`: a bare floor until the crypt stands |
+| `js/fight-lady.js`, `snd/fight/lady/` | everything of Our Lady: rules, mind, sounds, and the list of what she tells a renderer. `js/fight-lady-fx.js`: simple stand-ins for that on this page. `js/fight-choir.js`: the bare floor her rules are tested on without a crypt; no player is sent there |
 | `js/fight-show.js` | what the fight does to the place, as plain numbers, the same on every page: rings, warnings, snow, sparks, blade, lamps, chains, flames, camera (`Show`) |
 | `js/fight-fx.js` | how the old WebGL page draws that: all GLSL of the fight, `class FX extends Show`. On the WebGPU page `gpu/fight-fx.js` stands in its place |
 | `js/fight-cast.js` | place, hero, enemy and his size (`sized`: he moves in the size of his file and is drawn smaller, so iron still meets bronze and soles stone); the stand-ins; dresses the bare terrain with chains and lanterns |
@@ -24,6 +25,36 @@ When he is dead his bell stays on the ground. Strike it: it rings, hops and roll
 ## One more enemy
 
 One file `js/fight-<name>.js` and one line in `js/fight-foes.js`. The file exports `cast` (makes the body, gives back its lamps), `Mind extends Foe` (rules, and what he does to the place) and, if he has them, `enter`, `Sound`, `look`. Every hook of `Foe` can be left out. For one that seizes the hero: `F.seize(object)` hangs him at that object (`hero.carry`; the object has to be up to date before the hero is posed), then `grip(dt)` says each moment where the ground under him is, `{x,y,z,yaw}`; without an object `y` is his height; `null` lets go, `F.wound(dx,dz,{big,dmg})` throws him, over the edge too (test `held`).
+
+## The weapons
+
+Both pages load `fight-arms.js`, which loads `fight.js`, waits in its list `before` and calls `arm(F)` once, before `FIGHT.ready`. From then on every stroke is a weapon's; `window.ARMS` is what `arm` gave. The longsword's strokes are number for number what they were (`same.mjs check`). `strike()` and `SWING` in `fight.js` are only used by the stand-in hero (`?standins`), who can hold nothing.
+
+**What lies where**: `LIE` in `fight-arms.js`, or the place says it itself: `place.arms={small:[[x,z,yaw],[x,z,yaw]],big:[[x,z,yaw]]}`, small for the daggers, big for what takes both hands. A place that says nothing gets them round the spot where he comes back. Every weapon of `weapons.json` with `"hands":"two"` lies at the next `big` spot by itself. What he holds and what he laid down stay as they are when he falls.
+
+**Whom a stroke meets** is a list: `him.targets()` (`Foe`), one entry for one enemy, `{id,x,y,z,r,h,open,hp,hurt(blow),burn(dmg)}`. A stroke meets each `id` once, a wide cut meets everybody in its way, and he leans toward the best of them. A pack only has to give one entry for each of its members (test `many`).
+
+**What an enemy is asked**: nothing new for a blow: `suffer(blow)` of `Foe` calls his `hurt` and `cut`. A stroke counts for `weight` towards a stagger instead of for one (`f.poise`). Fire goes through `afire(dmg)`: never the last point of him, never past the end of one of the Lady's phases, nothing while he sleeps or she changes; if it brings his second half, `enrage()` runs as after a blow. An enemy with a `fury` getter puts what he does in that moment into `enrage()`.
+
+`node numbers.mjs pairs [enemies]`: how long the same careful player needs with each pair.
+
+Both buttons at once are the move of what he holds, and the relics work (`skills()` of `weapons-skills.js`, called in `fight-arms.js`); no relic lies about yet, a test gives him one with `ARMS.skills.carry(name)`. A caught blow opens the enemy it came from: `F.wound(x,z,{..,from:id})` says who that was, without it it is `enemy`, the one there is; a pack has to say it. Targets are plain objects, new ones each time. `node test.mjs <enemy>-parry`: caught, shown, answered, and both relics.
+
+**What still knows exactly one enemy** (for the pack; whom a stroke, a lean and a fire meet is a list already, and the camera asks nobody):
+
+| Where | What |
+|---|---|
+| `fight.js` constructor, `reset`, `step` | one `him`, one `foe` (`stage.enemy`), one state `f`; one `him.reset()` and one `him.step()` a moment |
+| `fight.js` `act`, `go`, `E` | play a clip on the one body, set the one state |
+| `fight.js` `hero1`, the line with `him.shove` | he bumps into `f` alone |
+| `fight.js` `step`, `rise`, `wound` | victory is one `over`, `f.dead`, one set of `words`; `wound` does not know who struck. `safe` (1.15 s after a wound) holds against everybody, `byRing` is one flag for all |
+| `fight.js` `hud.step`, `covered`, `fight-hud.js` | one bar, one name, one `crown()` |
+| `fight.js` `seize`, `grip`, `tow` | one who holds or drags him |
+| `fight.js` `begin`, `strike` | the old sword, only for `?standins`; `him.thing()` and `him.struck()`, the one fallen bell |
+| `weapons-fight.js` `begin` | leans toward `F.f` as well while `him.solid()`; a pack answers `solid()` with false and gives its list in `targets()` |
+| `fight-show.js` | one lane on the ground (`mark`), one `band`, one `eye`; one `him.show()`, `him.lamps()` and `him.bulk()` (its `parts` is a list already) |
+| `fight-cast.js`, `gpu/fight-fx.js` | `stage.enemy` is one body: `sized`, `w.bends(stage.enemy)`, `w.foe=stage.enemy.root` |
+| `bots.js` | the players look at `F.f` |
 
 ## Heavy blows
 
@@ -39,11 +70,13 @@ A fight that has begun goes on for as long as the hero lives: nobody sleeps, nob
 
 **The shaking** is laid on in the same place and nowhere else: whoever wants some calls `fx.jolt(x,z,k)` or raises `fx.cam.shake` / `fx.cam.fv`. Key B turns all of it off (`SHAKE`), the corner says so, the next visit remembers it (`vista-shake`), `?shake=0` or `1` goes before that.
 
+**An enemy's bar gives way to his face.** Up in the picture he can stand behind his own health bar. `crown()` of `Foe` says where his face and shoulders are (`{x,z,top,low,r}`, metres); where they meet the bar (`covered()` in `fight.js`) it goes down to a shadow of itself (.16) and comes back once he is clear of it. Never moved, so it is always in its place. Tests `<name>-bar`.
+
 **No enemy is outlined or lit by the fight**: only his own lamps, the flash of a blow and the lamps of the place fall on him.
 
 An enemy says with `see` in `bulk()` how far he opens as soon as any part of him comes between the eye and the hero.
 
-Hero and enemies: `node test.mjs <bell|wheel|crow|door|hand>-stay -view -seen` (in `faults.mjs`). For decisions about length and danger: `node numbers.mjs <enemy>` (a careful win at 1, 1.5 and 2 times his health) and `node numbers.mjs edge` (how often each blow throws him off the bridge).
+Hero and enemies: `node test.mjs <bell|wheel|crow|door|hand|lady>-stay -view -seen -bar` (in `faults.mjs`). `<crow|door|hand>-room` asks in his own closed room on the WebGPU page what `-place` and `-kill` ask at the shrine on the old one. For decisions about length and danger: `node numbers.mjs <enemy>` (a careful win at 1, 1.5 and 2 times his health) and `node numbers.mjs edge` (how often each blow throws him off the bridge).
 
 ## The Broken Wheel
 
@@ -79,7 +112,7 @@ New for a renderer (plain numbers in `SIGNS`, `fight-show.js`, all drawn in `BLA
 
 ## Our Lady of the Fallen Window
 
-**On the page** since her crypt stands. `gpu-fight.html` puts `js/place-choir.js`, the lit Sunken Crypt Choir, in the place of `js/fight-choir.js` (its import map); `fight.html` cannot draw it and keeps the bare floor.
+**On the page** since her crypt stands. `gpu-fight.html` puts `js/place-choir.js`, the lit Sunken Crypt Choir, in the place of `js/fight-choir.js` (its import map). `fight.html` cannot draw it, so she is not offered there and `?enemy=lady` brings the Bellwraith; the tests still call her onto the bare floor of that page (`window.__fight='lady'`, `lib.mjs`).
 
 Rules and times are the painted game's; the numbers live once, in `RULES` and `ARENA` of Greta's `js/lady.js`. 3,600 health in three phases, and no blow skips one. Turn 22 within 3.8 m; charge 24 at 17 m/s (1, 2, 3 in a row by phase); tears 15 and the pool 4 every .4 s; panes 12; glance 16; waltz 15 a beat; the glass of a phase's end 14 within 5 m; her look 5 every .25 s for 3.6 s (4.6 in the second phase), wherever no pillar stands between. A pillar falls after 6.2 s of her look on whoever hides behind it, never the last one. Charge or waltz into a pillar: 3.3 s, half as much harm again.
 

@@ -65,6 +65,8 @@ export class Mind extends Foe{
 
  /* ---- pillars ---- */
  standing(){return this.stones.filter(p=>!p.go)}
+ // a pillar that comes up under her shoulders her aside, and a charge that ended on the rim does not begin the next one there
+ aside(dt){const P=this.body.root.position,[cx,cz]=this.O.C,m=5*dt;let x=P.x-cx,z=P.z-cz;const l=Math.hypot(x,z),o=Math.min(m,l-(ARENA.R-.6));if(o>0){x-=x/l*o;z-=z/l*o}for(const p of this.stones)if(p.up>0&&!p.go){const a=cx+x-p.x,b=cz+z-p.z,q=Math.hypot(a,b)||.01,k=Math.min(m,p.r+1.5-q);if(k>0){x+=a/q*k;z+=b/q*k}}P.x=cx+x;P.z=cz+z}
  // what stands in his way: a pillar as soon as it comes out of the floor, until it breaks or sinks
  wall(){const A=this.arena,L=this.still.slice();for(const p of this.stones)if(p.up>0&&!p.go)L.push([p.x,p.z,p.r+.1]);A.sol=L}
  raise(a0=R()*TAU){const [cx,cz]=this.O.C,T=this.O.turn;if(T)a0=T[0]+Math.round((a0-T[0])/T[1])*T[1];for(const p of this.stones)p.sinkAway();const free=stage.stones.filter(p=>p.state==='down').concat(stage.stones.filter(p=>p.state==='rubble').sort((a,b)=>b.t-a.t),stage.stones.filter(p=>p.state==='sink').sort((a,b)=>a.up-b.up));ARENA.pillars(a0).forEach((q,i)=>{const p=free[i];this.stones=this.stones.filter(o=>o!==p);p.place(cx+q.x,this.arena.y(cx+q.x,cz+q.z)??this.f.y,cz+q.z,R()*TAU);p.rise(q.wait);p.worn=p.tick=0;this.stones.push(p)});this.snd.cue('grind',{at:[cx,cz],g:1.1,far:20});this.note('raise')}
@@ -84,6 +86,8 @@ export class Mind extends Foe{
   if((was/W.hp*30|0)!==(Math.max(0,f.hp)/W.hp*30|0)){b.chip(7,x*2,z*2,1.4,3);b.tremble=1.6;this.snd.cue('shat',{g:.5,r:1.25})}
   if(f.hp<=floor){f.hp=floor;if(f.phase<3){this.fx.mark(null);this.hush();this.enterState('break');this.snd.cue('wind',{r:.8});this.snd.cue('open',{g:.8,r:.85,far:22})}else return this.kill()}
   b.setHealth(cl((f.hp-floor)/(W.hp/3)));void F}
+ // fire ends no phase either: that takes a blow
+ afire(dmg){const f=this.f;if(f.dead||['sleep','wake','break','release'].includes(f.state))return;const floor=f.phase<3?W.hp*(1-f.phase/3):0;f.hp=Math.max(Math.min(f.hp,floor+1),f.hp-dmg);this.body.setHealth(cl((f.hp-floor)/(W.hp/3)))}
  wake(){const f=this.f;this.enterState('wake');this.snd.cue('grind',{g:1.1,pick:0});this.raise(.5+R());f.mid1=false;if(!this.told.met){this.told.met=1;this.hud.caption('Our Lady of the Fallen Window','The saint of the Drowned Choir',4.2)}}
  kill(){const f=this.f,F=this.F,X=this.fx;f.dead=true;f.hp=0;this.hush();X.tell(null);X.mark(null);this.enterState('die');F.over=1e-3;this.note('kill');this.snd.cue('fall',{g:1.3,far:24});this.snd.cue('out',{g:1.1,far:24});X.ripple({x:f.x,z:f.z,r:1,R:12,v:16,k:1.4});for(const p of this.stones)p.sinkAway();this.wall();if(this.hud.left<9)this.hud.left=.01}
  strike(dmg,x,z,big,o={}){const F=this.F;if(this.slip){this.f.passed||(this.f.passed=1,this.note('through',{by:this.f.state}));return false}if(F.safe>0||F.fallen||!this.level())return false;const l=Math.hypot(x,z)||1;this.f.did=true;const s=F.wound(x/l,z/l,{big,dmg,...o});if(s)this.note('hit',{by:o.by||this.f.state,hp:F.hp});return s}
@@ -114,15 +118,15 @@ export class Mind extends Foe{
  toSeat(){const p=this.pos,L=this.O.seats.slice().sort((a,b)=>Math.hypot(b[0]-p.x,b[1]-p.z)-Math.hypot(a[0]-p.x,a[1]-p.z)),to=L[R()*2|0];if(this.standing().length<2)this.raise();this.enterState('seat','seat',{to})}
  aim(){const f=this.f;this.enterState('aim','aim',{chained:f.chain<f.chain0})}
  // how far a charge that way goes before the rim ends it. (The painted game gives her 2.5 m at least; from the rim outward that would carry her into the wall.)
- reach(a,want){const f=this.f,x=f.x-this.O.C[0],z=f.z-this.O.C[1],s=Math.sin(a),c=Math.cos(a),b=x*s+z*c,m=ARENA.R-.4,q=b*b-(x*x+z*z-m*m);return Math.min(want,Math.max(.5,-b+Math.sqrt(Math.max(0,q))))}
+ wayOut(a,want){const f=this.f,x=f.x-this.O.C[0],z=f.z-this.O.C[1],s=Math.sin(a),c=Math.cos(a),b=x*s+z*c,m=ARENA.R-.4,q=b*b-(x*x+z*z-m*m);return Math.min(want,Math.max(.5,-b+Math.sqrt(Math.max(0,q))))}
 
  /* ---- one moment ---- */
  step(dt,raw){const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena,P=b.root.position;f.st+=dt;this.at.set(p.x,p.y+1.1,p.z);b.lookAt(this.at);if(f.dead)return this.drift(dt);
   const S=f.state,low=this.low();let d=Math.hypot(p.x-f.x,p.z-f.z);const x0=P.x,z0=P.z;this.crashed=null;
   if(S==='sleep'){if(!low&&d<W.wake)this.wake()}
   else if(S==='stand'){const go=d>4.4;if(go!==(b.name==='walk'))this.act(go?'walk':'stand',{to:true})}
-  else if(S==='aim'&&f.st/f.T<.62){const a=b.beamYaw;f.far=this.reach(a,d+4.5)}
-  b.update(dt,{viewer:this.rig.cam});if(this.f!==f||f.dead)return;
+  else if(S==='aim'&&f.st/f.T<.62){const a=b.beamYaw;f.far=this.wayOut(a,d+4.5)}
+  b.update(dt,{viewer:this.rig.cam});if(this.f!==f||f.dead)return;if(S!=='sleep'&&S!=='rush')this.aside(dt);
   f.x=P.x;f.z=P.z;f.y=A.y(P.x,P.z)??f.y;f.face=b.root.rotation.y;const moved=Math.hypot(f.x-x0,f.z-z0),dx=p.x-f.x,dz=p.z-f.z;d=Math.hypot(dx,dz);const D=d||1,q=f.st/f.T,over=f.st>=f.T-EPS;
   if(S==='rush')this.ram(x0,z0,dt);
   if(this.crashed){this.crash(this.crashed);this.after(dt,moved);return}
@@ -205,6 +209,7 @@ export class Mind extends Foe{
  cut(p,o,crit,D){void D;const f=this.f,X=this.fx,l=Math.hypot(...o)||1,x=o[0]/l,z=o[1]/l,soft=f.state==='stagger'||f.state==='spent',u=this.pos.x-f.x,w=this.pos.z-f.z,m=Math.hypot(u,w)||1;X.spark=crit?1:soft?.7:.4;stage.hitAt.position.set(p.x+u/m*.35,p.y+.2,p.z+w/m*.35);X.sparks({x:p.x,y:p.y,z:p.z,dx:u/m*2+x*1.5,dy:.4,dz:w/m*2+z*1.5,n:crit?22:12,v:1.6,up:2.4,T:.35});X.cam.shake=Math.max(X.cam.shake,crit?.6:soft?.5:.28);X.cam.fv-=crit?14:soft?11:6;if(crit)this.snd.play('crit',{at:[f.x,f.z],w:.12,far:14})}
 
  /* ---- eye and light ---- */
+ crown(){const h=this.body.headAt;return{x:h.x,z:h.z,top:h.y+1.6,low:h.y-.7,r:.8}}
  bulk(){const f=this.f;return{parts:[{x:f.x,y:f.y,z:f.z,r:1.25,h:3.4}],alive:!f.dead||f.st<4,see:.9}}
  lamps(){const f=this.f,b=this.body,l=this.lamp1,G=b.gaze;
   // the shadow of a pillar has to be dark as far as it keeps him safe. So the lamp of her look is let down until it is no higher than that
