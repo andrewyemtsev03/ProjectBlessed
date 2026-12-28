@@ -133,6 +133,30 @@ With the field open, its outer belt, the lanes and the new torch (other programs
 
 **Her burning crown.** From the front and from behind one sees little of the fire head but its crown. `glows(dt)` in `serpent-fx.js` says how much it burns, `stir` 0 to 1: it smoulders while she is awake, stands in flames before and while she strikes or cries, and goes out as she dies. From that follow the coals between its scales (`serpent-coat.js`, stronger from afar, where her own cracks are too fine to see), flames and sparks off it (`crown(kind, n, hard)`, also for `rattle`: sparks from one head, rime and splinters from the other) and the light in her open mouth. It costs .06 ms. `serpent-fx.js` hands every event to its method of the same name, so a method that is no answer to an event must not be called like one.
 
+**Her face.** Either head has a face that acts: names and ranges are `FACE` in `js/serpent-face.js`, the shaping is `wgsl/serpent-face.wgsl` (a pass of its own over her rest list, before `wgsl/serpent.wgsl` bends her: neither knows of the other). `js/serpent.js` drives it with one object a head: `skin.pose(spine, {..., face: [ice, fire]})`. What is left out is at rest, and at rest is the approved head. `jaw`, `gaze`, `beat` and `rattle` go along as they always did; with a `face`, its `lid`, `under`, `pupil`, `throat` and `tongue` stand in for the old `lid`, `slit`, `gulp`, `tongue` and `curl`.
+
+| Number | Least, at rest, most | What it does |
+|---|---|---|
+| `lid`, `under` | -1, 0, 1 | upper and lower lid: torn wide open, at rest, shut |
+| `brow` | 0, 0, 1 | the scales over the eye sink down and forward across it |
+| `squeeze` | 0, 0, 1 | the flesh round the eye bunches up: a flinch |
+| `pupil` | 0, .42, 1 | a thread before fire .. nearly round in the dark |
+| `gape` | 0, 0, 1 | wider than `jaw` 1: the jaw drops much further, the snout goes up |
+| `lip` | 0, 0, 1 | the lip drawn up and back off the teeth |
+| `fang` | 0, 0, 1 | the long teeth swing forward sooner than the jaw would let them |
+| `spread` | 0, 0, 1 | the bones of the jaw swing out, the head grows broad and flat behind |
+| `skew` | -1, 0, 1 | one half of the lower jaw walks before the other |
+| `nostril` | -1, 0, 1 | pinched .. flared |
+| `muscle` | 0, 0, 1 | the jaw muscles stand out hard behind the eye |
+| `throat` | 0, 0, 1 | the skin under the jaw fills and hangs |
+| `swallow` | 0, 0, 1 | a lump on its way from the gullet down eight metres of neck; at 0 and 1 there is none |
+| `tongue` | 0, 0, 1 | how far out; it goes through the notch of the lip, the mouth may be shut |
+| `side`, `rise` | -1, 0, 1 | where it tastes: her left .. right, down .. up |
+| `fork` | 0, .35, 1 | how far its two tips stand apart |
+| `slack` | 0, 0, 1 | no life in it: jaw to one side, skin hangs, lids half down |
+
+Six states are made of them (`STATES`): `watching`, `hunting`, `threat`, `strike`, `pain`, `dying`. Ease into one with `mixed(face, STATES.hunting, k)`, or let a `new Face()` a head do it: `F.to('hunting')`, then `F.step(dt, toward(h, hero))` a frame gives the object, with breath, slow blinks and a tongue that tastes toward him. `jaw` in a state is how far open the mouth belongs to it. `gape` only works above `jaw` .6. Until `js/serpent.js` sends a face, the skin guesses one from the old numbers (`Skin.guess`). The fire head takes `lid`, `under`, `pupil`, `throat` and `tongue` now, the rest with its new skull. **To look at it:** `serpent.html`, key E (or `?face`); in the console `FACES.to('hunting')`, `FACES.run()`, `FACES.near(true)`, `FACES.hold.brow = 1`, `FACES.off()`.
+
 **How she sounds.** `js/place-serpent.js` starts `hear(serpent, ear)` (`js/serpent-sound.js`) here as well. It takes `steam_bursts`, `wheat_catches` and `fog_reaches` from `serpent.air` by itself: keep those names, with `x`, `z` and on the steam `strength`.
 
 **The camera.** He stays in the middle, the wheel is his. `rig.lens(camera, target)` (one call in `js/camera.js`, one in `js/fight-show.js`) moves the eye back along its own line: a little and flatter while she wakes, so that both heads rise against the sky; in the fight only as far as both heads need (up to 1.48 times his distance; both are in view about 85 % of the time, at his own distance it was 58 %), out quickly, in slowly. `VIEW` in `serpent-fx.js`. The trembling of the ground is off with key B or `?shake=0`.
