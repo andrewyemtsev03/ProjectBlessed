@@ -108,7 +108,7 @@ class Bearing{
    const html=`<b>${R.kit[t.id].name}</b><span><kbd>G</kbd><em>${R.held?'change relic':'take up'}</em></span>`;if(g.html!==html){g.innerHTML=g.html=html;g.w=g.h=undefined}if(!A.wield.full)A.wield.room();const q=A.wield.lies(t,this.bodies.get(t.uid));if(q)A.wield.stand(g,q,['left','below','right'],A.hover?.thing===t)}}
 }
 
-before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his sword: he keeps the old rule */const A=await arm(F,{});
+before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his sword: he keeps the old rule */const A=await arm(F,{});stage.planted?.arm(F,A);
  for(const h of ['l','r'])A.give(h,HOLDS[h]);const at=lie(F),big=Object.values(A.kit.weapons).filter(w=>w.hands==='two');const L=[...at.small.map(p=>['dagger',p]),...at.big.slice(0,big.length).map((p,i)=>[big[i].id,p])];for(const [id,[x,z,yaw]] of L)await A.put(id,{x,z,yaw});
  if(F.V.r.isWebGPURenderer)A.thorn=new ThornCleave(A);
  A.wield=new Wielding(F,A);
