@@ -47,13 +47,25 @@ T.second=async(p,ok)=>{const r=await run(p,`const o={};for(const k of ['bite','s
  S.at(-.6,9);delete M.hunt.ground;M.wait=0;Object.assign(M.f,{head:s.heads.ice,part:'open'});M.hurt(W.hp.ice*.6,1,0);F.auto=S.hunter({miss:0});const queue=F.input.queue;F.input.queue=()=>{};S.play(60,()=>false,()=>{F.hp=100});F.input.queue=queue/* as bots.js left it: it lets go of the button */;const does={};for(const l of F.log)if(l.k==='does')does[l.n]=(does[l.n]||0)+1;return{...o,does}`);
  for(const k of ['bite','sweep']){const q=r[k];ok('out of a '+k+': both heads rear and scream at once, more than a second long',q.scream<.6&&q.both>1&&q.up.every(v=>v>3)&&q.ends>2,J(q));ok('steam bursts out of her',q.steam>.6&&q.bursts>=3,J([q.steam,q.bursts]));ok('he walks about in it and nothing hurts him',q.hp===100&&q.walked>4&&q.free!=='hurt',J([q.hp,q.walked,q.free]));ok('then both breaths cross',q.cross!==null&&q.cross<5.5,q.cross+' s');ok('and she is quicker from then on',J(q.a)==='[1,1]'&&q.b[0]===2&&q.b[1]>1.1,J([q.a,q.b]))}ok('both strike at once and both breaths cross again',r.does.twin>0&&r.does.cross>0,J(r.does))};
 
-T.death=async(p,ok)=>{const r=await run(p,`const o=[];for(const [X,Z,e,stun] of [[-.6,9,0],[0,3,1],[4,-3,0],[-6,2,1],[2,5.5,0],[-.6,8,1,true],[3,7,0,true],[-5,-2,1,true],[-.6,9,0,true]]){
+T.death=async(p,ok)=>{const result=await run(p,`const o=[];for(const [X,Z,e,stun] of [[-.6,9,0],[0,3,1],[4,-3,0],[-6,2,1],[2,5.5,0],[-.6,8,1,true],[3,7,0,true],[-5,-2,1,true],[-.6,9,0,true]]){
  S.at(X,Z);F.auto=()=>[0,0];const kill=h=>{Object.assign(M.f,{head:h,part:'open'});M.hurt(99999,1,0)};
- if(stun){M.thrown();S.play(1)}kill(s.heads[e]);S.play(stun?.7:2.5);const h=s.heads[1-e],start={...h.pos},ev=[],x=p.x,z=p.z,hp=F.hp,off=s.onEvent(v=>ev.push(v.name));
- kill(h);const q={at:s.state,over:F.over>0};let moved=0,rise=0,still=null;S.play(2,()=>false,()=>{moved=Math.max(moved,Math.hypot(p.x-x,p.z-z));rise=Math.max(rise,h.pos.y-start.y);if(s.state==='dead')still??=s.body.slice()});off();
- Object.assign(q,{end:s.state,ev:ev.join(' '),safe:F.hp===hp&&moved<.001,rise:+rise.toFixed(2),cap:F.hud.shown});F.auto=()=>[0,1];S.play(3);q.free=p.z-z>8;q.still=still&&still.every((v,i)=>s.body[i]===v);o.push(q)
- }F.auto=()=>[0,0];F.input.again=true;S.play(.3);o.push([s.state,M.life.ice.hp,M.life.fire.hp,F.f.dead,M.phase,F.hp]);return o`);const e=r.pop();
- ok('both orders, standing and stunned: won and still within two seconds',r.every(q=>q.at==='die'&&q.over&&q.end==='dead'&&q.still),J(r.map(q=>[q.end,q.still])));ok('no rearing or staged events',r.every(q=>q.rise<.25&&q.ev==='dead'),J(r.map(q=>[q.ev,q.rise])));ok('no harm or forced movement, and he can walk over her',r.every(q=>q.free&&q.safe),J(r.map(q=>[q.safe,q.free])));ok('the words come when she lies still',r.every(q=>q.cap==='Neither fire nor frost'),r[0].cap);ok('R brings her back asleep and whole',J(e)==='["sleep",1150,1150,false,1,100]',J(e))};
+ // S.play steps synchronously. Drain mutations between steps to catch even a replaced banner.
+ const watch=new MutationObserver(()=>{}),wins=[];
+ watch.observe(F.hud.r,{childList:true});
+ const collect=()=>{for(const change of watch.takeRecords())for(const node of change.addedNodes)if(node.id==='serpent-victory')wins.push(s.state)};
+ if(stun){M.thrown();S.play(1)}kill(s.heads[e]);S.play(stun?.7:2.5);collect();const first=wins.length;
+ const h=s.heads[1-e],start={...h.pos},ev=[],x=p.x,z=p.z,hp=F.hp,off=s.onEvent(v=>ev.push(v.name));
+ kill(h);collect();const q={first,wins,at:s.state,over:F.over>0};let moved=0,rise=0,still=null;S.play(2,()=>false,()=>{collect();moved=Math.max(moved,Math.hypot(p.x-x,p.z-z));rise=Math.max(rise,h.pos.y-start.y);if(s.state==='dead')still??=s.body.slice()});off();
+ const banner=F.hud.r.querySelector('#serpent-victory');
+ const words=tag=>banner?.querySelector(tag)?.textContent;
+ Object.assign(q,{end:s.state,ev:ev.join(' '),safe:F.hp===hp&&moved<.001,rise:+rise.toFixed(2),title:words('strong'),subtitle:words('span'),retry:words('small')});F.auto=()=>[0,1];S.play(3);collect();watch.disconnect();q.free=p.z-z>8;q.still=still&&still.every((v,i)=>s.body[i]===v);o.push(q)
+ }F.auto=()=>[0,0];F.input.again=true;S.play(.3);const cleared=!document.querySelector('#serpent-victory');o.push([s.state,M.life.ice.hp,M.life.fire.hp,F.f.dead,M.phase,F.hp]);return {o,cleared}`);const {o:r,cleared}=result,e=r.pop();
+ ok('both orders, standing and stunned: won and still within two seconds',r.every(q=>q.at==='die'&&q.over&&q.end==='dead'&&q.still),J(r.map(q=>[q.end,q.still])));ok('no rearing or staged events',r.every(q=>q.rise<.25&&q.ev==='dead'),J(r.map(q=>[q.ev,q.rise])));ok('no harm or forced movement, and he can walk over her',r.every(q=>q.free&&q.safe),J(r.map(q=>[q.safe,q.free])));
+ ok('no victory for the first head',r.every(q=>q.first===0),J(r.map(q=>q.first)));
+ ok('one victory only after the last head settles',r.every(q=>q.wins.length===1&&q.wins[0]==='dead'),J(r.map(q=>q.wins)));
+ ok('the victory names the serpent and offers a restart',r.every(q=>q.title==='VICTORY'&&q.subtitle==='You slew the Two-Headed Serpent'&&q.retry==='Press R to face her again'),J(r.map(q=>[q.title,q.subtitle,q.retry])));
+ ok('R clears the victory and restart prompt',cleared);
+ ok('R brings her back asleep and whole',J(e)==='["sleep",1150,1150,false,1,100]',J(e))};
 
 T.stomp=async(p,ok)=>{const r=await run(p,`const o=[];for(const [move,t] of [['circle',1.2],['circle',2.2],['circle',3.6],['bite',.68],['bite',.78],['bite',.87],['loop',1.5],['sweep',1.1]]){
  S.at(-.6,9);F.auto=()=>[0,0];if(move==='circle')s.move({mode:move,lead:0});else s.play(move,{head:'ice'});for(let i=0;i<t*60;i++)s.update(DT);
