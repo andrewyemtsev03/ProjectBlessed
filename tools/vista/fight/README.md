@@ -38,6 +38,8 @@ Both pages load `fight-arms.js`, which loads `fight.js`, waits in its list `befo
 
 `node numbers.mjs pairs [enemies]`: how long the same careful player needs with each pair.
 
+Both buttons at once are the move of what he holds, and the relics work (`skills()` of `weapons-skills.js`, called in `fight-arms.js`); no relic lies about yet, a test gives him one with `ARMS.skills.carry(name)`. A caught blow opens the enemy it came from: `F.wound(x,z,{..,from:id})` says who that was, without it it is `enemy`, the one there is; a pack has to say it. Targets are plain objects, new ones each time. `node test.mjs <enemy>-parry`: caught, shown, answered, and both relics.
+
 **What still knows exactly one enemy** (for the pack; whom a stroke, a lean and a fire meet is a list already, and the camera asks nobody):
 
 | Where | What |

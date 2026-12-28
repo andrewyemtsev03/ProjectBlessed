@@ -14,6 +14,7 @@ const CSS=`#hands{position:absolute;left:50%;bottom:30px;transform:translateX(-5
 #hands .slot i{position:absolute;bottom:0;left:0;right:0;height:2px;background:#c98f3c;transform:scaleX(0);transform-origin:left}#hands .l i{transform-origin:right}
 #hands .mouse{width:20px;height:29px;border:1.5px solid #7d6c50;border-radius:10px;position:relative;margin-bottom:6px;background:#0b0a09a0;overflow:hidden;box-shadow:0 0 0 1px #000}#hands u{position:absolute;top:0;width:50%;height:12px;background:#3a3329;transition:background .18s}#hands u.a{left:0;border-right:1px solid #000}#hands u.b{right:0}#hands u.go{background:#c98f3c;transition:none}
 #fight .tag{position:absolute;left:0;top:0;opacity:0;transition:opacity .18s;text-align:center;white-space:nowrap;padding:5px 14px 6px;background:radial-gradient(ellipse at center,#060504e0,#06050490 60%,#06050400 100%)}#fight .tag.on{opacity:1}#fight .tag.on.far{opacity:.62}#fight .tag.far b{font-size:17px}#fight .tag b{display:block;font-weight:500;font-size:20px;line-height:1.1;color:#e6d8b6}#fight .tag span{font-size:15px;color:#a89c82}#fight kbd{font:500 15px Grenze,Georgia,serif;color:#f0dfb4;border:1px solid #7d6c50;border-radius:2px;padding:0 6px;margin:0 5px 0 0;background:#14110ccc}#fight .tag kbd+em{margin-right:10px}#fight .tag em{font-style:normal}
+/* two lines of words end above his hands */#fight #say{top:72%}
 .bare #hands,.bare #fight .tag{display:none}`;
 
 class Wielding{
