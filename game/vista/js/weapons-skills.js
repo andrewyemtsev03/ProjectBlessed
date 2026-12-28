@@ -30,15 +30,15 @@ export class Skills{
  /* ---- the pair's move ---- */
  // still: his clip waits at that second of it for as long as the stage lasts
  stand(n){const a=this.F.hero.act;if(n.still===undefined||!a||a.name!==n.clip)return;if(a.t>=n.still){a.t=n.still;a.speed=0}}
- caught(g,x,z,w){const F=this.F,n=this.H.now,id=w.from??'foe',T=g.riposte?.for??1,l=Math.hypot(x,z)||1,p=[F.pos.x-x/l*.55,F.pos.y+1.25,F.pos.z-z/l*.55];F.safe=Math.max(F.safe,.35);this.bare.set(id,T);F.stop=Math.max(F.stop,.09);F.snd.hold?.(.085);
-  if(g.lets)F.hp=Math.max(1,F.hp-Math.round((w.dmg??F.rule.RING)*g.lets));if(id==='foe')F.him.parried?.(T);else this.A.marks.find(m=>m.id===id)?.parried?.(T);/* a guard can have a clip for the blow it catches (guard.clip, one name or {l,r}): he goes through it unless he answers or walks */const c=typeof g.clip==='object'?g.clip[n.hand]:g.clip;if(c&&!n.after){n.clip=F.lastClip=c;n.still=undefined;n.end=F.st+F.hero.data.clips[c].timing.end;F.hero.play(c,{loop:false})}F.note('caught',{by:id,pair:n.pair,at:+F.st.toFixed(3)});this.A.tell('caught',{n,guard:g,from:id,way:[x/l,z/l],p})}
+ caught(g,x,z,w){const F=this.F,n=this.H.now,of=F.him.targets(),/* whose blow it was. Who does not say it is the only one there is; one of several has to */id=w.from??(of.length===1?of[0].id:undefined),T=g.riposte?.for??1,l=Math.hypot(x,z)||1,p=[F.pos.x-x/l*.55,F.pos.y+1.25,F.pos.z-z/l*.55];F.safe=Math.max(F.safe,.35);if(id!==undefined)this.bare.set(id,T);F.stop=Math.max(F.stop,.09);F.snd.hold?.(.085);
+  if(g.lets)F.hp=Math.max(1,F.hp-Math.round((w.dmg??F.rule.RING)*g.lets));const m=this.A.find(id);m?m.parried?.(T):F.him.parried?.(T);/* a guard can have a clip for the blow it catches (guard.clip, one name or {l,r}): he goes through it unless he answers or walks */const c=typeof g.clip==='object'?g.clip[n.hand]:g.clip;if(c&&!n.after){n.clip=F.lastClip=c;n.still=undefined;n.end=F.st+F.hero.data.clips[c].timing.end;F.hero.play(c,{loop:false})}F.note('caught',{by:id,pair:n.pair,at:+F.st.toFixed(3)});this.A.tell('caught',{n,guard:g,from:id,way:[x/l,z/l],p})}
 
  /* ---- what a stage or a relic does ---- */
  does(e,n){const F=this.F,A=this.A,p=F.pos,at={x:p.x,y:p.y,z:p.z},face=F.face,d={e,n,at,face};
   if(e.do==='cone')for(const g of reaches(e,at,face,A.targets()))this.strike(e,at,face,g,n);
   else if(e.do==='ring')d.ring=this.rings.cast(at,e),d.ring.n=n;
   else if(e.do==='step'){const yaw=this.toward(),to=stride(at,yaw,e,this.ground(),A.targets(),F.input.seen||F.auto?Math.hypot(F.aim.x-p.x,F.aim.z-p.z):9);F.face=F.turn=yaw;this.go={e,n,from:at,to,t:0,yaw};this.way={a:at,b:{x:to.x,y:this.F.arena.y(to.x,to.z)??at.y,z:to.z},met:to.met};F.safe=Math.max(F.safe,e.safe||0);d.face=yaw;d.to=to}
-  else if(e.do==='fire'){const w=this.way;if(!w||Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z)<.3)return;d.fire=this.fires.light(w.a,w.b,e);d.fire.n=n;d.fire.face=face}
+  else if(e.do==='fire'){const w=this.way;if(!w||Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z)<.3)return;d.fire=this.fires.light(w.a,w.b,e,w.met.map(m=>m.id));d.fire.n=n;d.fire.face=face}
   F.note('does',{what:e.do||e.say,by:n.pair||n.id});A.tell('does',d)}
  strike(e,at,face,g,n){this.A.land(this.H.blast(e,at,face,g,n))}
  toward(){const F=this.F,p=F.pos;return F.input.seen||F.auto?Math.atan2(F.aim.x-p.x,F.aim.z-p.z):F.face}

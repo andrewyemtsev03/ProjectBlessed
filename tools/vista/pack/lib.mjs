@@ -1,0 +1,4 @@
+// What the scripts of the pack share: a page with the four small Wheels in the court, the hero with the weapons asked for in his hands, and the bots that fight for him.
+import {open} from '../gpu/lib.mjs';import {fileURLToPath as F} from 'node:url';import {readFileSync} from 'node:fs';
+export const out=n=>F(new URL('shots/'+n,import.meta.url));
+export async function pack(o={}){const g=await open({page:'gpu-fight.html',size:o.size||'640x360',tier:o.tier||'Low',query:'enemy=pack'+(o.query?'&'+o.query:''),free:o.free,clock:o.clock,before:o.before});try{const {p}=g;await p.waitForFunction(()=>window.FIGHT?.ready,null,{timeout:60000});await p.addScriptTag({content:readFileSync(new URL('bots.js',import.meta.url),'utf8')});await p.evaluate(a=>PACKBOT.arm(a),o.arms||'longsword');return g}catch(e){await g.end();throw e}}
