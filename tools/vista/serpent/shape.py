@@ -28,8 +28,8 @@ def rod(at,wide,ls,x0):
   y,z=cy(a),cz(a);g=np.array([0,cy(a,1),cz(a,1)]);g/=np.linalg.norm(g);up=np.array([0,g[2],-g[1]]);w,hh=wide(a);c=np.array([x0(a),y,z]);f=np.arange(Q)/Q*2*np.pi;tp.append(c+np.cos(f)[:,None]*np.array([w,0,0])+np.sin(f)[:,None]*up*hh);m=np.cos(f)[:,None]*np.array([1/w,0,0])+np.sin(f)[:,None]*up/hh;tn.append(m/np.linalg.norm(m,axis=1)[:,None]);tt.append(np.full(Q,np.clip((a-.75)/(L[-1]-.75),0.001,1)))
  for j in range(len(ls)-1):
   for i in range(Q):a,b=o+j*Q+i,o+j*Q+(i+1)%Q;ti.extend([(a,a+Q,b),(b,a+Q,b+Q)])
-body=np.arange(0,FORK+.03,.06);rod(None,lambda a:(.105-.062*ss(.6,3.2,a),.050-.024*ss(.6,3.2,a)),body,lambda a:0.)
-for e in(-1,1):rod(None,lambda a:(.023*(1-ss(FORK,L[-1]+.12,a))+.004,.018*(1-ss(FORK,L[-1]+.12,a))+.004),np.arange(FORK-.06,L[-1]+.001,.06),lambda a:e*(.014+.20*ss(FORK-.05,L[-1]+.1,a)**1.3))
+body=np.arange(0,FORK+.03,.06);rod(None,lambda a:(.085-.056*ss(.5,2.9,a),.034-.016*ss(.5,2.9,a)),body,lambda a:0.)
+for e in(-1,1):rod(None,lambda a:(.016*(1-ss(FORK,L[-1]+.12,a))+.003,.012*(1-ss(FORK,L[-1]+.12,a))+.003),np.arange(FORK-.06,L[-1]+.001,.06),lambda a:e*(.014+.20*ss(FORK-.05,L[-1]+.1,a)**1.3))
 tp,tn,tt=np.concatenate(tp),np.concatenate(tn),np.concatenate(tt);ti=np.array(ti);g=np.cross(tp[ti[:,1]]-tp[ti[:,0]],tp[ti[:,2]]-tp[ti[:,0]]);ti=np.where(((g*tn[ti[:,0]]).sum(1)<0)[:,None],ti[:,[0,2,1]],ti)
 o=len(P);P=np.r_[P,tp];N=np.r_[N,tn];uv=np.r_[uv,np.c_[np.zeros(len(tp)),tt]];I=np.r_[I,ti+o];one=np.ones(len(tp));jaw=np.r_[jaw,ss(.35,1.1,tp[:,2])];soft=np.r_[soft,np.zeros((len(tp),4))];fang=np.r_[fang,one*0];t=np.r_[t,tt]
 put('head_p',P);put('head_n',N);put('head_uv',uv);put('head_i',I,'u4');put('head_jaw',np.c_[jaw,t]);put('head_soft',soft);put('head_fang',fang);print('head',len(P),'corners',len(I),'triangles, tongue',len(ti),'long',L[-1].round(2),flush=True)
@@ -49,16 +49,16 @@ def blade(b,back,upw,side,le,wi,ra,yaw,root,uvb,skull,ds):# b: root, back: which
  for j in range(4):
   for i in range(2):a_,b_=o+j*3+i,o+j*3+i+1;bi.append((a_,b_,a_+3));(j<3) and bi.append((b_,b_+3,a_+3))
   a_,b_=o+j*3,o+j*3+2;bi.append((a_,a_+3,b_));(j<3) and bi.append((b_,a_+3,b_+3))# what one sees of it from below
-nb=0
-for s_ in np.arange(SEAT-.12,SEAT+9.5,.020):
- d=s_-SEAT;k=ss(9.5,3.,d);f=R.normal()*.34*(1+.25*(d>3));z=.05+.95*k
- if abs(f)>1.0 or R.random()>.35+.65*k:continue
- thin=R.random()<.45;le=np.clip((.12+.24*R.random()**1.6)*(.45+.55*k)*(1-.55*min(1,abs(f)/.8)),.07,.34);wi=le*(.22+.12*R.random() if thin else .42+.25*R.random());ra=(.16+.42*R.random()**1.5)*(1-.45*min(1,abs(f)));r_=float(off(np.array([f]),np.array([s_]))[0])-.012;u_=np.array([np.sin(f),np.cos(f),0]);sd=np.array([np.cos(f),-np.sin(f),0]);blade(u_*r_+np.array([0,0,s_]),np.array([0,0,1.]),u_,sd,le,wi,ra,R.normal()*.22-np.sign(f)*.05,s_,(f/(2*np.pi),s_-S0),0,1);nb+=1
+nb=0;wav=lambda x:.5+.5*np.sin(x*2.1+1.3)*np.sin(x*.83+.4)+.35*np.sin(x*5.3)# they stand in torn groups, not in a row like a comb
+for s_ in np.arange(SEAT-.10,SEAT+8.5,.016):
+ d=s_-SEAT;k=ss(8.5,2.,d);f=R.normal()*.42;z=.05+.95*k
+ if abs(f)>1.15 or R.random()>(.18+.60*k)*np.clip(wav(d),.10,1.2):continue
+ g=np.exp(-(f/.38)**2);thin=R.random()<.55;le=np.clip((.10+.26*R.random()**2.2*g)*(.5+.5*k),.06,.34);wi=le*(.13+.09*R.random() if thin else .34+.25*R.random());ra=.05+(.10+.30*R.random()**2)*g;r_=float(off(np.array([f]),np.array([s_]))[0])-.010;u_=np.array([np.sin(f),np.cos(f),0]);sd=np.array([np.cos(f),-np.sin(f),0]);blade(u_*r_+np.array([0,0,s_]),np.array([0,0,1.]),u_,sd,le,wi,ra,R.normal()*.30-np.sign(f)*.05,s_,(f/(2*np.pi),s_-S0),0,1);nb+=1
 top=np.where((h['jaw']<.01)&(N[:len(h['jaw']),1]>.55)&(P[:len(h['jaw']),2]>.12)&(P[:len(h['jaw']),2]<1.75)&(np.abs(P[:len(h['jaw']),0])<.62)&(P[:len(h['jaw']),1]>.45))[0];used=[]
 for i in R.permutation(top):
  p=P[i];z=p[2]
  if any(np.hypot(p[0]-q[0],z-q[2])<.105+.05*abs(p[0]) for q in used) or len(used)>=70:continue
- used.append(p);n_=N[i]*.6+np.array([0,.4,0]);n_/=np.linalg.norm(n_);bk=np.array([0,0,-1.]);bk-=n_*(bk@n_);bk/=np.linalg.norm(bk);sd=np.cross(bk,n_);le=min((.10+.20*R.random()**1.5)*(1-.45*ss(.8,1.75,z)),max(.06,z-.02));blade(p-n_*.012,bk,n_,sd,le,le*(.32+.3*R.random()),.14+.30*R.random()**1.5,R.normal()*.2,SEAT,(.5*np.arctan2(-p[0],p[1])/np.pi,.45+.5*R.random()),1,-1);nb+=1
+ used.append(p);n_=N[i]*.6+np.array([0,.4,0]);n_/=np.linalg.norm(n_);bk=np.array([0,0,-1.]);bk-=n_*(bk@n_);bk/=np.linalg.norm(bk);sd=np.cross(bk,n_);le=min((.09+.19*R.random()**2)*(1-.45*ss(.8,1.75,z)),max(.06,z-.02));blade(p-n_*.012,bk,n_,sd,le,le*(.32+.3*R.random()),.06+.26*R.random()**2,R.normal()*.25,SEAT,(.5*np.arctan2(-p[0],p[1])/np.pi,.45+.5*R.random()),1,-1);nb+=1
 bp=np.array(bp);bn=np.array(bn);bb=np.array(bb);bi=np.array(bi)
 # those on the skull are in its frame: over to her rest space (she looks toward smaller s: half a turn)
 k=bb[:,3]>.5;bp[k]=np.stack([-bp[k,0],bp[k,1],SEAT-bp[k,2]],1);bn[k]=np.stack([-bn[k,0],bn[k,1],-bn[k,2]],1)

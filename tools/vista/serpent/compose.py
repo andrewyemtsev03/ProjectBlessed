@@ -43,9 +43,48 @@ def fixa(c):
  c=heal(c,[(.236,.215),(.225,.33),(.190,.46),(.150,.55),(.138,.68)],.09,-.075);
  for u,v in((.322,.06),(.685,.078),(.352,.584),(.66,.582),(.683,.92)):c=heal(c,[(u,v-.004),(u,v+.004)],.08,.07)
  return c
+# MANY SMALL SCALES. The sculptor gave her body too few, too big ones. Muscle, folds and mottling stay as he made them; what is finer than a hand is laid anew over back and flanks from his own pieces, made smaller: patches chosen so that each goes on from the last, cut along the gaps
+K=1.75;D0=.352# how much smaller; where back and flanks end, to either side of the back (the belly keeps its shields)
+def fine(p):# colour as so many times the tone round it, all else as a difference
+ l=soft(p,22);q=p-l;q[:,:,:3]=np.clip(p[:,:,:3]/np.maximum(l[:,:,:3],1e-3),.15,3.2)-1;return q
+def shrink(p):
+ c=np.roll(p,W//2,1);a,b=int((.5-D0)*W)+8,int((.5+D0)*W)-8;q=fine(c)[:,a:b];n,w=q.shape[:2];f=lambda x:np.asarray(Image.fromarray(np.ascontiguousarray(x)).resize((int(w/K),int(n/K)),Image.LANCZOS),'f4');q=np.dstack([f(q[:,:,k]) for k in range(8)]);q[:,:,7]/=K;return q
+def path(c):# cheapest way down through c (rows, overlap): 1 from there on to the right
+ n,o=c.shape;E=c.copy()
+ for y in range(1,n):p=E[y-1];E[y]+=np.minimum(p,np.minimum(np.r_[9e9,p[:-1]],np.r_[p[1:],9e9]))
+ r=np.zeros(n,int);r[-1]=E[-1].argmin()
+ for y in range(n-2,-1,-1):l=max(0,r[y+1]-1);r[y]=l+E[y,l:r[y+1]+2].argmin()
+ return (np.arange(o)[None]>=r[:,None]).astype('f4')
+def quilt(src,rows,cols,seed,P=250,O=84):
+ R=np.random.default_rng(seed);w8=np.array([1.2,1.2,1.2,1,1,.0,1.6,14.],'f4');lo=[(s[::4,::4]*w8) for s in src];out=np.zeros((rows+P,cols+P,8),'f4');low=np.zeros(((rows+P)//4+1,(cols+P)//4+1,8),'f4');S=(P-O)//4*4;p4=P//4;o4=O//4
+ for y in range(0,rows,S):
+  for x in range(0,cols,S):
+   Y,X=y//4,x//4;best=None;t=low[Y:Y+p4,X:X+p4];m=np.zeros((p4,p4,1),'f4')
+   if y:m[:o4]=1
+   if x:m[:,:o4]=1
+   for _ in range(70):
+    k=R.integers(len(src));L=lo[k];i,j=R.integers(L.shape[0]-p4-1),R.integers(L.shape[1]-p4-1)
+    e=float((((L[i:i+p4,j:j+p4]-t)**2)*m).sum()) if (x or y) else 0.
+    if best is None or e<best[0]:best=(e,k,i*4,j*4)
+   _,k,i,j=best;q=src[k][i:i+P,j:j+P];old=out[y:y+P,x:x+P];M=np.ones((P,P),'f4');d=(((q-old)*w8)**2).sum(2)
+   if x:M[:,:O]=np.minimum(M[:,:O],path(d[:,:O]))
+   if y:M[:O]=np.minimum(M[:O],path(d[:O].T).T)
+   M=G(M,.8) if (x or y) else M;M[O:,O:]=1;out[y:y+P,x:x+P]=old+(q-old)*M[:,:,None];low[Y:Y+p4,X:X+p4]=(out[y:y+P,x:x+P][::4,::4]*w8)[:p4,:p4]
+ return out[:rows,:cols]
+def small(p,src,seed,keep=None):# keep: 1 where the sculptor's own fine work stays
+ n=p.shape[0];a=int((.5-D0)*W);cols=W-2*a;q=quilt(src,n,cols,seed);full=np.zeros_like(p);full[:,a:a+cols]=q;yy=np.arange(n);R=np.random.default_rng(seed+9);wob=G1(R.normal(size=(2,n)),26,1,mode='wrap')*90;x=np.arange(W)[None];m=((x>a+14+wob[0][:,None])&(x<W-a-14-wob[1][:,None])).astype('f4');full=np.roll(full,-(W//2),1);m=np.roll(m,-(W//2),1)
+ if keep is not None:m=m*(1-keep)
+ m=blur(m,2.2)[:,:,None];low=soft(p,22);full[:,:,:3]*=low[:,:,:3];return low+(p-low)*(1-m)+full*m
+def near(n,line,wide,edge=30):# 1 along a line of points u, v
+ yy,xx=np.mgrid[0:n,0:W].astype('f4');best=np.full((n,W),9e9,'f4');L=np.array(line,float)
+ for (u0,v0),(u1,v1) in zip(L[:-1],L[1:]):ax,ay,bx,by=u0*W,v0*n,u1*W,v1*n;dx,dy=bx-ax,by-ay;t=np.clip(((xx-ax)*dx+(yy-ay)*dy)/(dx*dx+dy*dy+1e-9),0,1);best=np.minimum(best,np.hypot(xx-ax-t*dx,yy-ay-t*dy))
+ return np.clip((wide*PX+edge-best)/edge,0,1).astype('f4')
 def loop(d):
- d=heal(d,[(.143,.68),(.143,.692)],.09,.06);o=int(1.0*PX);return np.concatenate([mix(d[-o:],d[:o],cut(d[-o:],d[:o])),d[o:-o]])# goes on into itself
-with T(3) as ex:b,c,d=[f.result() for f in(ex.submit(fixneck,b),ex.submit(fixa,c),ex.submit(loop,d))]
+ o=int(1.0*PX);return np.concatenate([mix(d[-o:],d[:o],cut(d[-o:],d[:o])),d[o:-o]])# goes on into itself
+with T(3) as ex:b,c,d=[f.result() for f in(ex.submit(fixneck,b),ex.submit(fixa,c),ex.submit(heal,d,[(.143,.68),(.143,.692)],.09,.06))]
+src=[shrink(c),shrink(d)];nc=c.shape[0];folds=np.maximum.reduce([near(nc,[(u,v),(u2,v2)],.10) for u,v,u2,v2 in((.17,.17,.38,.175),(.17,.195,.38,.20),(.17,.22,.38,.22),(.62,.17,.83,.17),(.62,.195,.83,.195),(.62,.22,.83,.225),(.10,.80,.38,.80),(.62,.80,.90,.80),(.13,.835,.38,.835),(.62,.83,.88,.83))]+[near(nc,[(.761,.24),(.807,.42),(.851,.56),(.857,.63)],.07)])
+with T(2) as ex:c,d=[f.result() for f in(ex.submit(small,c,src,3,folds),ex.submit(small,d,src,4))]
+d=loop(d)
 MID=d.shape[0]/PX;print('one length of the middle',round(MID,3),'m',flush=True)
 o=int(.93*PX);s=join(a,b,o);print('neck begins at',round((a.shape[0]-o)/PX,2),end=' ');k=s.shape[0];o=int(1.25*PX);s=join(s,c,o);print('body at',round((k-o)/PX,2),flush=True)
 # its last metre goes over into the first of the next sheet
