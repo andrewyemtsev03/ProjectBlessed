@@ -28,6 +28,18 @@ Her body is 2.0 m thick (`GIRTH` 1.0 is the radius; `girth(s)`: .87 at the necks
 - **The climate** (`Skin.climate`): one number wanders along her with noise in it, and everything reads it: frost and rime, clear ice, wet slate, coal, hair cracks, open seams. No border anywhere.
 - **White, not blue** (`Skin.pale`, `Skin.mirror`): rime is a nearly neutral white and lies on what looks up and on every rim; blue stands only in the gaps between scales. Rime scatters light, so in her own shadow it stays pale: a light that comes from above, weaker on side faces, none in the hollows, as strong as the moon at that hour (`u.sky`). Where the ice is wet, one spot after another catches the bright breaks in the smoke; icicles and fangs also mirror the ring of fire (`u.ring`, as high as the field's fires at that hour). Beside the approved picture, before and after: `shots/frost_game.jpg` (the game's camera), `shots/frost_close.jpg` (torch, burning field, moon, her own shadow).
 
+## Wanted by the fight
+
+`js/fight-serpent.js` makes do with what there is. Better would be, from her motion:
+
+- **A limp head that is dragged.** One head is beaten long before the other. Wanted: `s.play('limp', {head})`, which stays until `reset()`: it drops, eyes shut, jaw slack, tongue out, slides behind on the ground wherever the other pulls, never climbs over her own coils, does no breath, no look, no hiss. Until then the fight plays `stun` for 2.2 s, then sets `h.act = 'asleep'` (her sleeping pose) and caps `s.floor` for that neck at .5 m, so where it crosses her own coils it can cut into them.
+- **The living end leads and heaves.** With one head dead: `s.drive.lead` stays with the living one (the fight sets it every step) and one should see the weight.
+- **A death with one head long dead.** `die` is made for two living heads that turn on each other. The fight keeps the dead one lying (act `asleep`), so the other bites a head that is long dead. Wanted: `s.play('die', {only: 'ice' | 'fire'})`, in which only the living one dies.
+- **A low neck before the eye.** Heads that wait close to the camera must not stand between it and the hero. Wanted: `s.update(dt, {hero, eye})` and necks that bow and swing aside by themselves. Until then the fight wraps `s.want`.
+- **A scream of both heads** as a move of its own (rear, jaws wide, 2.3 s). Until then: `threat` held at its height.
+
+What the fight reaches into, so please keep it or tell us: `s.want`, `s.hides`, `s.floor(x, z, e)`, `s.necks[e].base`, `.x/.z`, `h.act`, `h.t`, `h.a`, the acts `idle threat bite slam breath stun asleep`, `s.bristle`, `s.drive.lead`, `s.uncoil`, `s.body`, `s.spine.S[i*12+11]` (the floor under a row), `s.press`.
+
 ## For the fight
 
 `createSerpent({assets})`, `s.enter(world)`, then every frame `s.update(dt, {hero})`. Put `s.lamps` into `place.lights` before the World is made. She renders nobody hurt, she only says what hits:
