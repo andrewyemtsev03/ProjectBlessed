@@ -16,6 +16,7 @@ When he is dead his bell stays on the ground. Strike it: it rings, hops and roll
 | `js/fight-door.js`, `snd/fight/door/` | everything of the Last Door (his beam in the air is drawn by `js/lastdoor-light.js`) |
 | `js/fight-hand.js`, `snd/fight/hand/` | everything of the Bottled Hand |
 | `js/fight-lady.js`, `snd/fight/lady/` | everything of Our Lady: rules, mind, sounds, and the list of what she tells a renderer. `js/fight-lady-fx.js`: simple stand-ins for that on this page. `js/fight-choir.js`: a bare floor until the crypt stands |
+| `js/fight-serpent.js` | everything of the Two-Headed Serpent (`gpu-fight.html?enemy=serpent` only): `RULES` and `MENU` at the top hold every number |
 | `js/fight-show.js` | what the fight does to the place, as plain numbers, the same on every page: rings, warnings, snow, sparks, blade, lamps, chains, flames, camera (`Show`) |
 | `js/fight-fx.js` | how the old WebGL page draws that: all GLSL of the fight, `class FX extends Show`. On the WebGPU page `gpu/fight-fx.js` stands in its place |
 | `js/fight-cast.js` | place, hero, enemy and his size (`sized`: he moves in the size of his file and is drawn smaller, so iron still meets bronze and soles stone); the stand-ins; dresses the bare terrain with chains and lanterns |
@@ -99,3 +100,8 @@ Tools here, all headless and muted, all from this folder (`npm i` in `tools/vist
 **What a renderer brings.** The file that stands for `js/fight-fx.js` exports `FX` (extends `Show`), `heights(world)` (gives `{N,h}`: how high everything stands seen from above, N x N over `world.bounds`, first row the farthest; read once by `Arena`), `seeThrough`, `prime`, `ready` and `lightOf`. `Show` asks its FX for four things: `draws(f)` once, makes `this.g` (the grains: `puff bit clear step`) and `this.edge` (a `Blade`, or one that extends it: `P`, `A`, `on`); `sway(vx,vz)`, a push to the torch; `burn()` every frame, where `this.flames` (`lx lz low hot`, one for each of `place.fires`) and `this.brand` (`low hot seen`, the torch) go onto what is drawn. What its shaders read stands in `SIGNS`, `SEE` and `SKIN` of `fight-show.js`. Whoever wants to push a flame calls `fx.shove(flame|'torch',vx,vz,p)`; `fx.flames` and `fx.torchAt()` say where they are. No enemy file knows a renderer's cards or uniforms of fire any more.
 
 `-seen` runs on both pages: `await LEFT()` in `bots.js` counts the hero in the picture of whichever renderer is there (`HIS`: how many pixels he has without the enemy).
+
+## The Two-Headed Serpent
+
+`gpu-fight.html?enemy=serpent`. She moves by `serpent.js` and `serpent-hunt.js`; `fight-serpent.js` decides what she does and what hurts, and keeps a record of its own of cold, burning and steaming ground until the renderer offers `cold(x,z)`, `burning(x,z)` and `steam(x,z)`. Cross the fire ring and she wakes; nothing hurts until the waking and a short rest are over. Strike the heads while they lie. A head at nothing lies nine seconds, then rises broken; both at nothing and she dies. Run 46 m and she lets go, sleeps, keeps her wounds for twenty seconds, then heals.
+`node serpent.mjs [wake bite slam breath steam sweep loop spent down second death lost shove flee trapped fights] [--n 12]` checks the rules with the bots of `serpent-bot.js`; `node serpent-look.mjs [names]` takes stills.
