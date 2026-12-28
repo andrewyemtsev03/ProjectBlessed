@@ -4,7 +4,7 @@
 @bind var<storage,read> D:array<vec4f>;// thrown grains: place, when | which way and how fast, how big
 @bind var<storage,read> U:array<vec4f>;// puffs: place, when | which way, how big | how long, how thick, seed, -
 @bind var<uniform> Q:array<vec4f,16>;// where sand falls (court-medium.wgsl)
-const SANDC=vec3f(.92,.545,.250);
+const SANDC=vec3f(1.02,.520,.205);
 struct O{@builtin(position) p:vec4f,@location(0) u:vec2f,@location(1) c:vec3f,@location(2) a:f32,@location(3) @interpolate(flat) z:f32,@location(4) @interpolate(flat) k:vec4f}
 fn none(q:vec2f)->O{return O(OFF,q,vec3f(0.),0.,1.,vec4f(0.));}
 // the light on sand in the air. f: how much of it is let through towards the eye
