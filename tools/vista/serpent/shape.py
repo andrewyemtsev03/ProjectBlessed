@@ -58,7 +58,7 @@ nb=0;wav=lambda x:.5+.5*np.sin(x*2.1+1.3)*np.sin(x*.83+.4)+.35*np.sin(x*5.3)# th
 for s_ in np.arange(SEAT-.10,SEAT+8.5,.016):
  d=s_-SEAT;k=ss(8.5,2.,d);f=R.normal()*.42;z=.05+.95*k
  if abs(f)>1.15 or R.random()>(.18+.60*k)*np.clip(wav(d),.10,1.2):continue
- g=np.exp(-(f/.38)**2);thin=R.random()<.55;le=np.clip((.08+.17*R.random()**2.2*g)*(.5+.5*k),.05,.24);wi=le*(.13+.09*R.random() if thin else .34+.25*R.random());ra=.02+(.03+.20*R.random()**3)*g;r_=float(off(np.array([f]),np.array([s_]))[0])-.010;u_=np.array([np.sin(f),np.cos(f),0]);sd=np.array([np.cos(f),-np.sin(f),0]);blade(u_*r_+np.array([0,0,s_]),np.array([0,0,1.]),u_,sd,le,wi,ra,R.normal()*.30-np.sign(f)*.05,s_,(f/(2*np.pi),s_-S0),0,1);nb+=1
+ g=np.exp(-(f/.38)**2);thin=R.random()<.55;le=np.clip((.08+.17*R.random()**2.2*g)*(.5+.5*k),.05,.24);wi=le*(.30+.14*R.random() if thin else .42+.30*R.random());ra=.02+(.03+.20*R.random()**3)*g;r_=float(off(np.array([f]),np.array([s_]))[0])-.010;u_=np.array([np.sin(f),np.cos(f),0]);sd=np.array([np.cos(f),-np.sin(f),0]);blade(u_*r_+np.array([0,0,s_]),np.array([0,0,1.]),u_,sd,le,wi,ra,R.normal()*.30-np.sign(f)*.05,s_,(f/(2*np.pi),s_-S0),0,1);nb+=1
 top=np.where((h['jaw']<.01)&(N[:len(h['jaw']),1]>.55)&(P[:len(h['jaw']),2]>.12)&(P[:len(h['jaw']),2]<1.75)&(np.abs(P[:len(h['jaw']),0])<.62)&(P[:len(h['jaw']),1]>.45))[0];used=[]
 for i in R.permutation(top):
  p=P[i];z=p[2]
