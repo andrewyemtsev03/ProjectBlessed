@@ -26,7 +26,7 @@ export class Mind extends Foe{
  low(){return Math.abs(this.pos.y-this.f.y)>=1.3||!!this.F.fallen}
  near(){const f=this.f,p=this.pos;return cl(1-Math.hypot(p.x-f.x,p.z-f.z)/18)**1.4}
  jolt(x,z,px){const l=Math.hypot(x,z)||1;this.fx.jolt(x/l,z/l,px*this.near())}
- mid(){return this.f.state==='stuck'?1.05:.95}open(){return false/* the painted dice know no weak moment of its. Stuck, it takes half as much again */}
+ mid(){return this.f.state==='stuck'||this.f.state==='seized'?1.05:.95}open(){return false/* the painted dice know no weak moment of its. Stuck, it takes half as much again */}
  // leaning on it moves it while it stands loose. Its nails in the stone hold
  shove(x,z){const f=this.f;if(f.state==='creep'||f.state==='tap'){f.x-=x;f.z-=z}}
  out(x,z,q=this.f){const s=Math.sin(q.face),c=Math.cos(q.face);return[q.x+x*c+z*s,q.z-x*s+z*c]}
@@ -44,7 +44,7 @@ export class Mind extends Foe{
  landing(){const f=this.f,[x,z]=f.seen,dx=x-f.x,dz=z-f.z,l=Math.hypot(dx,dz)||1;for(let q=Math.min(l,W.reach+1);q>.4;q-=.3){const X=f.x+dx/l*q,Z=f.z+dz/l*q;if(this.room(X,Z,.4)&&this.way(f.x,f.z,X,Z))return[X,Z]}return[f.x,f.z]}
 
  /* ---- being hit ---- */
- hurt(dmg,x,z){const f=this.f,b=this.body;if(f.dead)return;const was=this.fury,soft=f.state==='stuck',crack=cl(1-f.hp/W.hp)*.9;if(soft)dmg*=W.soft;f.hp-=dmg;this.note('bite',{dmg,soft});b.flinch(x,z,1);const now=cl(1-f.hp/W.hp)*.9;b.setCracks(now);this.snd.cue('hit');this.snd.cue('clink',{g:.55+now*.7});if(now-crack>.04)this.shards(5,.5,x,z);if(f.hp<=0)return this.kill(x,z);if(f.state==='sleep')this.wake();
+ hurt(dmg,x,z){const f=this.f,b=this.body;if(f.dead)return;const was=this.fury,soft=f.state==='stuck'||f.state==='seized',crack=cl(1-f.hp/W.hp)*.9;if(soft)dmg*=W.soft;f.hp-=dmg;this.note('bite',{dmg,soft});b.flinch(x,z,1);const now=cl(1-f.hp/W.hp)*.9;b.setCracks(now);this.snd.cue('hit');this.snd.cue('clink',{g:.55+now*.7});if(now-crack>.04)this.shards(5,.5,x,z);if(f.hp<=0)return this.kill(x,z);if(f.state==='sleep')this.wake();
   if(!was&&this.fury)this.enrage()}
  enrage(){const f=this.f,b=this.body;this.note('fury');this.beat=1.6;this.wind(.35,9);/* its taps grow quicker at once, in the middle of them too */if(f.state==='tap'){const T=f.len*W.bolt;b.speed=Math.max(.05,W.warn-b.t)/Math.max(.02,T-f.st);f.len=T}}
  wake(){this.to('wake');this.snd.cue('slosh',{g:.9});this.wind(.25,8);if(!this.told.met){this.told.met=1;this.hud.caption('The Bottled Hand','It leaps at the last place it saw you. Five taps, then the eye shuts: move then, not before. When it misses, its nails are stuck. Break the bottle.',6.5)}}
@@ -55,6 +55,12 @@ export class Mind extends Foe{
 
  // how hard it must be thrown to be clear of the lip: it is in the air for a third of a second
  far(a){const f=this.f,s=Math.sin(a),c=Math.cos(a);let l=.4;while(l<2.5&&!this.arena.air(f.x+s*l,f.z+c*l,f.y))l+=.1;return cl((l+.95)/.27,6,14)}
+
+ /* ---- seized by the hands out of the ground (js/relic-hand.js says what is asked here) ---- */
+ // they take it by the bottle
+ grips(){const f=this.f;if(f.dead)return[];const p=this.body.sockets.bottle.getWorldPosition(this.gp??=V());return[{id:'enemy',name:'bottle',x:p.x,y:p.y+.50,z:p.z,nx:0,ny:1,nz:0,r:.52,head:true}]}
+ // in the air it cannot be had. Else it sits under the fingers and tears at its nails, as when it is stuck
+ hold({to,k}){const f=this.f;if(f.dead||f.state==='leap'||f.state==='back')return false;/* whoever hangs in its fist falls out of it (grip) */if(f.state!=='seized'){this.fx.eye(null);this.to('seized','stagger');f.from=[f.x,f.z];this.note('seized')}f.to=to;f.k=k;f.loose=.12;return cl(.3+this.body.jar*.7)}
 
  /* ---- one moment ---- */
  // the next state, begun as far in as the last frame ran over
@@ -74,6 +80,7 @@ export class Mind extends Foe{
   else if(S==='leap'){const q=cl(f.st/W.fly);f.x=mix(f.from[0],f.aimed[0],q);f.z=mix(f.from[1],f.aimed[1],q)}
   // it has him: he hangs in its fist, and it stands behind him, on the side it came from
   else if(S==='grip'){const q=cl(f.st/.07);f.x=mix(f.from[0],f.held[0]-Math.sin(f.face)*W.behind,q);f.z=mix(f.from[1],f.held[1]-Math.cos(f.face)*W.behind,q)}
+  /* a hand far greater than itself drags it over the stone and presses it down (hold) */else if(S==='seized'){f.loose-=dt;f.x=mix(f.from[0],f.to.x,f.k);f.z=mix(f.from[1],f.to.z,f.k);if(f.loose<0){this.to('creep','recover');f.cool=W.cool;f.goal=null;f.restT=0;f.twice=f.quick=false;f.vx=f.vz=0}else if(f.k>=1&&(b.name!=='stuck'||b.ended))this.act('stuck')}
   else if(S==='back'){const q=cl(f.st/f.len);f.x=mix(f.from[0],f.goal[0],q);f.z=mix(f.from[1],f.goal[1],q)}
   // it has a weight: its speed follows what it wants
   {const walks=S==='creep'||S==='wake',k=1-Math.exp(-dt*(walks?16:14));f.vx+=((walks?go[0]:0)-f.vx)*k;f.vz+=((walks?go[1]:0)-f.vz)*k;if(!['leap','grip','back'].includes(S)){const was={x:f.x,z:f.z},q={x:f.x+(walks?f.vx*dt:0),z:f.z+(walks?f.vz*dt:0)};if(S!=='sleep')A.keep(q,.55,was);const h=A.y(q.x,q.z);if(h!==null&&Math.abs(h-f.y)<.8){f.x=q.x;f.z=q.z}}}

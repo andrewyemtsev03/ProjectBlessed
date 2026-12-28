@@ -93,6 +93,9 @@
   ]},
   "stagger_ring": {"name": "Stagger ring", "says": "a ring that staggers everything near", "cooldown": 9, "body": {"scale": 1.5, "rings": [[0.125, 0.017, 0.018], [0.085, 0.007, 0.02]], "studs": [4, 0.105, 0.02]}, "clip": "stagger_ring", "clip_two": "thorn_ring", "walking": "invoke", "free": 0.55, "end": 0.75, "events": [
    {"t": 0.27, "do": "ring", "reach": 3.8, "speed": 14, "damage": [6, 10], "weight": 5, "stop": 0.05}
+  ]},
+  "hanged_hand": {"name": "Hanged man's hand", "says": "his shadow runs out like black water, and the hands in it hold whoever he faces", "cooldown": 60, "body": {"scale": 1.5, "lathe": [[0, 0], [0.030, 0.003], [0.026, 0.05], [0.021, 0.11], [0.027, 0.15], [0.040, 0.18], [0.038, 0.22], [0.016, 0.25], [0.010, 0.31], [0, 0.33]], "rings": [[0.030, 0.007, 0.105], [0.031, 0.007, 0.118], [0.030, 0.007, 0.131]]}, "clip": "stagger_ring", "clip_two": "thorn_ring", "free": 0.62, "end": 0.80, "events": [
+   {"t": 0.27, "do": "hands", "reach": 14, "seize": 12.5, "arms": 1, "for": 4, "lay": 2.3, "drag": 3.4, "damage": [14, 20], "weight": 5, "stop": 0.07}
   ]}
  }
 }

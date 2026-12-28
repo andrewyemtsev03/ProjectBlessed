@@ -3,7 +3,7 @@
 //  grains  clouds, snow, sparks, straw: born by the rules, moved and lit on the card (grain-move.wgsl); sparks light what they fly past
 //  blade   the strip that Edge works out, drawn here
 // gpu-fight.html hands this file to everybody who asks for js/fight-fx.js, and hands that one only to us.
-import * as THREE from 'three';import * as O from '../js/fight-fx.js';import {frame,TIERS} from './frame.js';import {stage} from '../js/fight-cast.js';import {wet} from './lady-fx.js';import {Pairs,make} from './pair-fx.js';
+import * as THREE from 'three';import * as O from '../js/fight-fx.js';import {frame,TIERS} from './frame.js';import {stage} from '../js/fight-cast.js';import {wet} from './lady-fx.js';import {Pairs,make} from './pair-fx.js';import {RelicHand} from './relic-hand.js';
 export * from '../js/fight-fx.js';/* whatever stands there and not here goes through as it is */
 const T='rgba16float',U=globalThis.GPUBufferUsage,V3=(...a)=>new THREE.Vector3(...a),V4=(...a)=>new THREE.Vector4(...a);
 // In a fight High draws at nine tenths of the screen and the frames are added up to its full size (wgsl/taa.wgsl): the same picture for a tenth less on the card. ?full draws every pixel. gpu.html and the viewer always do
@@ -19,7 +19,8 @@ export const ready=w=>{if(stage.enemy)w.bends(stage.enemy);w.dress();/* whoever 
   puff:g.draw('clouds',['grain'],{vs:'vPuff',fs:'fPuff',targets:[T],blend:'over'}),bit:g.draw('grains',['grain'],{vs:'vBit',fs:'fBit',targets:[T],blend:'add'}),glow:g.draw('spark light',['grain'],{vs:'vGlow',fs:'fGlow',targets:[T],blend:'add'}),blade:g.draw('blade',['edge'],{targets:[T],blend:'over'})};
  // how high everything stands, seen from above. The rules (fight.js, Arena) read it from the renderer, rows from far to near and four numbers a point
  const m=g.d.createBuffer({size:N*N*4,usage:U.MAP_READ|U.COPY_DST}),e=g.d.createCommandEncoder();e.copyTextureToBuffer({texture:w.shadows.roofG},{buffer:m,bytesPerRow:N*4},[N,N]);g.d.queue.submit([e.finish()]);
- (w.wait??=[]).push(m.mapAsync(GPUMapMode.READ).then(()=>{const h=new Float32Array(m.getMappedRange()).slice();m.destroy();w.shadows.roof={width:N};w.r={readRenderTargetPixels(t,x,y,W,h2,d){for(let j=0;j<N;j++)for(let i=0;i<N;i++)d[(j*N+i)*4]=h[(N-1-j)*N+i]}}}));
+ /* the arms of the Hanged Man's Hand: loaded now, so that nothing comes late */(w.wait??=[]).push(RelicHand.load(w).then(h=>{w.relicHand=h}));
+ w.wait.push(m.mapAsync(GPUMapMode.READ).then(()=>{const h=new Float32Array(m.getMappedRange()).slice();m.destroy();w.shadows.roof={width:N};w.r={readRenderTargetPixels(t,x,y,W,h2,d){for(let j=0;j<N;j++)for(let i=0;i<N;i++)d[(j*N+i)*4]=h[(N-1-j)*N+i]}}}));
  // the fires as js/fight-fx.js pushes them about: it writes into the uniforms of the painted flames. What it wrote is carried over to the simulated ones in after()
  const u=()=>({uLean:{value:V3()},uAt:{value:V4(0,0,0,1)},uPow:{value:1}});w.cards=(w.place.fires||[]).slice(0,1).map(f=>[u(),f]);if(w.torch)Object.assign(w.torch,{lv:V3(),meshes:[],card:{material:{uniforms:u()}},shove:V3()})};
 
@@ -42,6 +43,8 @@ class Show extends O.FX{
   this.f=f;this.world=w;for(const l of w.lamps)if(l.fight==='foe'&&MIST[stage.who])l.mist=MIST[stage.who];this.pipe=pipe;this.g=new Grains(w);w.foe=stage.enemy.root;w.fx=this;this.ef=new Float32Array(64*2*8);this.edge.arc=null;/* weapons.json: glow.arc, set by whoever swings (weapons-fight.js) */this.pair=new Pairs(this);this.maps()}
  // js/weapons-plain.js asks: is there a picture for the moves of both his hands? Then it makes only their sounds
  pairs(A){if(A.F!==this.f)return false;this.pair.listen(A);return true}
+ // js/weapons-skills.js: the rules of the relic whose hands come out of the ground (js/relic-hand.js)
+ hands(H){this.world.relicHand?.follow(H)}
  update(raw,dt){super.update(raw,dt);this.pair.step(raw,dt)}
  setLamps(){super.setLamps();this.pair?.lamps()}
  clear(){super.clear();this.pair?.clear()}

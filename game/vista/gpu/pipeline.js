@@ -26,7 +26,7 @@ export class Pipeline{
   world.probes.step(e,q.probes);k.acc.run(e,{tNow:t.ao,tHis:t.aoH[p],tHisZ:t.aoZ[p],tZ:t.hz,g2,oC:t.aoH[c],oZ:t.aoZ[c],A:u.giA,tRay:t.rayR},hw/8,hh/8);if(!dull)k.res.run(e,{hz:t.hz,tD,g1,g4,tC:t.rayC,tR:t.rayR,oC:t.ref},w/8,h/8);k.acc.run(e,{tNow:t.air,tHis:t.airH[p],tHisZ:t.airY[p],tZ:t.airZ,g2,oC:t.airH[c],oZ:t.airY[c],A:u.airA,tRay:t.rayR},vw/8,vh/8);
   k.blur.run(e,{tNow:t.aoH[c],tZ:t.hz,tN:t.hn,tAge:t.aoZ[c],oC:t.ao1,A:u.b1},hw/8,hh/8);if(!dull)k.acc.run(e,{tNow:t.ref,tHis:t.refH[p],tHisZ:t.refZ[p],tZ:t.hz,g2,oC:t.refH[c],oZ:t.refZ[c],A:u.refA,tRay:t.rayR},w/8,h/8);k.blur.run(e,{tNow:t.airH[c],tZ:t.airZ,tN:t.airH[c],tAge:t.airY[c],oC:t.air1,A:u.b3},vw/8,vh/8);k.blur.run(e,{tNow:t.ao1,tZ:t.hz,tN:t.hn,tAge:t.aoZ[c],oC:t.ao2,A:u.b2},hw/8,hh/8);
   k.lit.run(e,{tD,g0,g1,g2,g3,g4,hz:t.hz,tAO:t.ao2,tS:t.sh,tC:t.shC,tRef:t.refH[c],tT:t.tile,tPrev:prev,tFlame:world.fires.look,oC:t.lit,...own?.res},w/8,h/8);
-  /* water over the floor, if the place has any */const pic0=own?.water?.(e,t,room,tD,prev)||t.lit;
+  /* water over the floor, if the place has any */let pic0=own?.water?.(e,t,room,tD,prev)||t.lit;/* black water that is not the place's (relic-flood.js) */pic0=world.flood?.(e,this,pic0)||pic0;
   {const s=g.pass(e,'glass',[pic0]);for(const f of world.lays)f(s);world.fx?.glow(s,tD,g0,g1);world.fires.glass(s,tD);s.end();}
   (/* a wall stands open: court-open.js */own?.open?.join||k.join).run(e,{tNow:pic0,tVol:t.air1,tZ:t.airZ,tD,g3,oC:t.joined,oD:own?.open?.join&&own.open.far},w/8,h/8);k.taa.run(e,{tNow:t.joined,tHis:prev,g2,tD,oC:now},this.w/8,this.h/8);own?.open?.settle(e,this);
   // hot air; then flames and snow, which never stand still and get every pixel of the screen
