@@ -20,11 +20,11 @@ export async function build(ctx){const own1=FOES[chosen].place,place=await(own1?
  if(!own1&&(Q.get('place')==='shrine'||!Original.build)&&!place.parts?.hung)await dress(ctx,place);
  // listed almost dark (power), so that baked light and reflections do not count on them; fight-fx.js turns them up to so many times full.
  // he and the blows light the place like any lamp. on: they follow these points
- const foe=stage.foe=await import(FOES[chosen].file);stage.who=chosen;stage.listed=FOES[chosen];stage.real={hero:false,enemy:false};own(foe.look);const his=await foe.cast({ctx,place,stage}),hit=stage.hitAt=new THREE.Object3D();place.root.add(hit);
+ const foe=stage.foe=await import(FOES[chosen].file);stage.who=chosen;stage.listed=FOES[chosen];stage.real={hero:false,enemy:false};own(foe.look);const his=await foe.cast({ctx,place,stage});if(place.id==='field'&&chosen==='serpent')/* effigies in the wheat round her */stage.planted=await(await import('./field-crows.js')).Crows.make(ctx,place);const hit=stage.hitAt=new THREE.Object3D();place.root.add(hit);
  // tall props dissolve around the hero when he stands behind them
  place.root.traverse(m=>{if(m.isMesh&&!m.userData.dynamic&&/^(post|waymarker|lantern_bracket|brazier|coals?)(_|$)/.test(m.name||(m.parent?.children[0]?.name==='brazier'?'coals':'')))seeThrough(m.material)});
  place.lights=[...place.lights.slice(0,MAXL-3-his.length),...his,{pos:[0,-90,0],on:hit,color:[1,.45,.14],power:1e-3,full:9,radius:.05,range:6,kind:'steady',near:.04,each:1,shadow:false,fight:'hit'}];
- const st=place.start;place.start=w=>{st?.(w);foe.enter?.(w,stage);ready(w)};return place}
+ const st=place.start;place.start=w=>{st?.(w);foe.enter?.(w,stage);stage.planted?.enter(w);ready(w)};return place}
 
 // The real terrain comes bare. Until its place brings chains of its own (parts.hung), the rest of the artists' rock, posts, frozen chains, ribbons and lanterns are set here by anchors.json
 async function dress({assets:A},place){const D='assets/shrine/',rock={},rag=DRESS.ribbon_a;const [j,cliffs,rocks,ice,post,rust,lj,...p]=await Promise.all([A.json(D+'anchors.json'),A.glb(D+'cliffs.glb',rock),A.glb(D+'rocks.glb',rock),A.glb(D+'snow_ice.glb'),A.glb(D+'props/post.glb',PROPS.post),A.set('rust_coarse_01'),A.json(D+'props/lantern.json'),...['ribbon_a','ribbon_b','ribbon_c'].map(k=>A.glb(D+`props/${k}.glb`,rag)),A.glb(D+'props/lantern.glb',DRESS.lantern,DRESS.lantern.mats),A.glb(D+'props/lantern_bracket.glb',DRESS.lantern_bracket)]);
