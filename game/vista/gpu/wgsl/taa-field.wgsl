@@ -23,5 +23,5 @@ fn cat(uv:vec2f)->vec3f{let sz=F.uOut;let p=uv*sz;let c=floor(p-.5)+.5;let f=p-c
  var own=0.;if(dm<1.){let W=vec4f(worldAt((vec2f(dp)+.5)/F.uRes,dm),1.);own=step(.08,length((v-(uvOf(F.uVPn*W)-uvOf(F.uPVPn*W)))*F.uOut));}// moves by itself
  let pv=uv-v;if(F.uCut>.5||any(pv<vec2f(0.))||any(pv>vec2f(1.))){textureStore(oC,p,ok4(vec4f(itm(low(IY(s))),own)));return;}
  if(own<.5&&textureLoad(tHis,vec2i(pv*F.uOut),0).a>.5){textureStore(oC,p,ok4(vec4f(itm(low(IY(s))),0.)));return;}
- var h=Y(cat(pv));let mv=length(v*F.uOut);let g=mix(mix(2.6,1.05,sat(mv*.6)),.95,own);let e=sd*g+1e-4;let q=h-m;let u=abs(q/e);let mu=max(u.x,max(u.y,u.z));if(mu>1.){h=m+q/mu;}
- let a=mix(mix(.035,.11,sat(mv*.12)),.20,own)*mix(.35,1.,best);textureStore(oC,p,ok4(vec4f(itm(cap(IY(mix(h,s,a)),top)),own)));}
+ var h=Y(cat(pv));let mv=length(v*F.uOut);let g=mix(mix(2.6,1.05,sat(mv*.6)),.95,own);let e=sd*mix(g,.7,F.uCut*2.5)+1e-4;let q=h-m;let u=abs(q/e);let mu=max(u.x,max(u.y,u.z));if(mu>1.){h=m+q/mu;}/* a light that is suddenly there (uCut below a half): what is kept from the dark would stand in it as black squares */let quick=F.uCut*2.5*sat(mu*2.-.6);
+ let a=mix(mix(mix(.035,.11,sat(mv*.12)),.20,own)*mix(.35,1.,best),.6,quick);textureStore(oC,p,ok4(vec4f(itm(cap(IY(mix(h,s,a)),top)),own)));}

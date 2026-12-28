@@ -1,8 +1,8 @@
 // What the red canyon court (js/place-court.js) has and no other place: the sun (court-sun.js) and hours of its own, sand in the air and off the ledges (court-air.js), cloth in the wind (court-cloth.js), vultures (court-birds.js), hot ground.
 // main.js loads this file for the court alone and hands it to the world: prepare(g) before the first shader, then the world calls hour, start, step, before and late.
-import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './court-sun.js';import {Air,FILES as AIR} from './court-air.js';import {Cloths} from './court-cloth.js';import {Birds} from './court-birds.js';import {Open} from './court-open.js';
+import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './court-sun.js';import {Air,FILES as AIR} from './court-air.js';import {Cloths} from './court-cloth.js';import {Birds} from './court-birds.js';import {Open,FILES as OPEN} from './court-open.js';
 export const CLOCK='vista-clock-court';// where its clock was left: it is another day here than in the shrine
-export const FILES=['court-tap','court-soft','court-sight','court-thru','court-haze','court-medium','court-heat','court-cloth','court-bird','court-fill','court-seen',...AIR];
+export const FILES=['court-tap','court-soft','court-sight','court-thru','court-haze','court-medium','court-heat','court-cloth','court-bird','court-fill',...OPEN,...AIR];
 export const prepare=async g=>{g.alias={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'court-thru',air:'court-haze',medium:'court-medium','wax-none':'court-fill'};frame.uGridC.value=.9;await g.load(FILES)};
 // THE DAY. Two lights take turns; both go the way that leads over the walls into the court: in at the gate's left corner, over the zenith, out over the open side at the right, where the canyon lets the last sun in.
 // az: degrees from the gate (-z) to the right, el: above the ground. At half past ten the shadow lies as in design/approved/place-wheel-red-canyon-court.png, and there the clock stands on a first visit

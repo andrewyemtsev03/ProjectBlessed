@@ -1,8 +1,8 @@
 // What the abandoned glassworks (js/place-glassworks.js) have and no other place: three kilns that breathe (Kilns), rain through a roof that is gone (glassworks-rain.js), steam where the two meet (glassworks-steam.js), and glass one looks through (glassworks-glass.js).
 // main.js loads this file for the glassworks alone and hands it to the world, as crypt.js for the crypt: prepare(g) before the first shader, then the world calls start, step and before, the renderer water.
 // For the fight, world.own:  item(i,'whole' | 'broken' | 'gone') one vessel, rack, crate, bucket, with what stands on it; gives back the numbers of all that went    near(x,z,r) the numbers of what stands round a spot    surge(i,k) a kiln flares up    burning: how each kiln burns just now
-import * as THREE from 'three';import {frame} from './frame.js';import {n3} from '../js/noise.js';import {LIVE} from '../js/place-glassworks.js';import {HOURS} from './look.js';import {Vessels} from './glassworks-glass.js';import {Rain} from './glassworks-rain.js';import {Steam} from './glassworks-steam.js';import {Splinters} from './glassworks-splinters.js';
-export const FILES=['glassworks-kilns','glassworks-thru','glassworks-wax','glassworks-shaft','glassworks-flame','glassworks-glass','glassworks-rain','glassworks-steam','glassworks-splinters'];
+import * as THREE from 'three';import {frame} from './frame.js';import {n3} from '../js/noise.js';import {LIVE} from '../js/place-glassworks.js';import {HOURS} from './look.js';import {Vessels} from './glassworks-glass.js';import {Rain} from './glassworks-rain.js';import {Steam} from './glassworks-steam.js';import {Splinters} from './glassworks-splinters.js';import {Open,FILES as OPEN} from './court-open.js';
+export const FILES=['glassworks-kilns','glassworks-thru','glassworks-wax','glassworks-shaft','glassworks-flame','glassworks-glass','glassworks-rain','glassworks-steam','glassworks-splinters',...OPEN];
 export const prepare=async g=>{g.alias={thru:'glassworks-thru','wax-none':'glassworks-wax','shaft-none':'glassworks-shaft'};await g.load(FILES)};
 // The clock. The kilns burn at every hour; what changes is what looks in through the roof: moon behind torn cloud, nearly nothing in the deepest hour, grey rain by day.
 //  h: [moonlight (by day the light of the clouds), how grey it is, light from the whole sky, haze, exposure, strength of the fire against it]
@@ -23,7 +23,7 @@ class Kilns{
 }
 export class Glassworks{
  static weather(w){return new Rain(w,w.place)}
- constructor(world){this.w=world;const p=this.p=world.place;this.hours=TABLE;this.kilns=new Kilns(world,p);this.glass=new Vessels(world,p);this.steam=new Steam(world,p);this.bits=new Splinters(world,p);world.lays.push(s=>{this.bits.draw(s);this.glass.draw(s)});this.flash=0;this.next=24;frame.uDraftV.value.set(0,0,1,.0066);frame.uFlake.value.set(...(p.weather.sky||[.0030,.0042,.0060]))}
+ constructor(world){this.w=world;const p=this.p=world.place;this.hours=TABLE;this.kilns=new Kilns(world,p);this.glass=new Vessels(world,p);this.steam=new Steam(world,p);this.bits=new Splinters(world,p);this.open=new Open(world,[],{narrow:1.0,wide:1.0,foe:true});world.lays.push(s=>{this.bits.draw(s);this.glass.draw(s)});this.flash=0;this.next=24;frame.uDraftV.value.set(0,0,1,.0066);frame.uFlake.value.set(...(p.weather.sky||[.0030,.0042,.0060]))}
  get soil(){return true}/* what the fight throws up is wet dirt, no snow (fight-fx.js) */
  get burning(){return this.kilns.k}
  start(){this.kilns.warm()}
@@ -32,8 +32,8 @@ export class Glassworks{
  near(x,z,r){return this.p.jars.map((j,i)=>i).filter(i=>this.glass.state[i]==='whole'&&Math.hypot(this.p.jars[i].at[0]-x,this.p.jars[i].at[2]-z)<r)}
  surge(i,k){this.kilns.surge(i,k)}
  step(dt,t){const c=frame.uMoonCol.value;if(dt>0){this.kilns.step(dt,t);/* far off there is lightning now and then: the night in the roof goes white, twice, and what follows is heard later the farther away it was */if((this.next-=dt)<0){this.next=38+60*Math.random();const far=.35+.65*Math.random();this.bolt={t:0,k:1.1-far*.6};this.later=1.2+far*4.5}const b=this.bolt;if(b){b.t+=dt;const p=x=>x<0?0:Math.exp(-x*9)*Math.min(1,x*60);this.flash=b.k*(p(b.t)*2.0+p(b.t-.16)*3.4+p(b.t-.34)*1.3);if(b.t>1.4){this.bolt=null;this.flash=0}}if(this.later!==undefined&&(this.later-=dt)<0){this.later=undefined;this.w.weather.calls.push(['detail','thunder',[-12+24*Math.random(),14,-26]])}}
-  c.copy(this.w.hours.full||c).multiplyScalar(1+this.flash*(1.6-this.w.hours.now.grey));LIVE.night.copy(c);this.w.weather.step(dt,t);this.glass.step(dt,t);this.steam.step(dt,t)}
- before(e,dt){this.kilns.sim(e,dt)}
+  c.copy(this.w.hours.full||c).multiplyScalar(1+this.flash*(1.6-this.w.hours.now.grey));LIVE.night.copy(c);this.w.weather.step(dt,t);this.glass.step(dt,t);this.steam.step(dt,t);this.open.step(dt)}
+ before(e,dt){this.kilns.sim(e,dt);this.open.before(e)}
  tiles(){}
  get res(){return{}}
  // on the lit picture, before haze and film: the fire in the mouths and the steam. What the glass bends at its rim is taken from the picture before this one (back): nobody sees that it is a moment old, and it saves a copy of the whole screen

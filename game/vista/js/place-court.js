@@ -20,9 +20,9 @@ export async function build({assets:Q}){
   red_boulder:{...prop,saturation:.72,tint:[1.02,1.02,1.0]},red_ledge:{...prop,saturation:.70,tint:[1.02,1.02,1.0]},wagon:{...prop,tint:[1.5,1.42,1.32]},wagon_wreck:{...prop,tint:[1.4,1.34,1.26]},cart:{...prop,tint:[1.35,1.28,1.2]},wheel:{...prop,tint:[1.35,1.28,1.2]},thorn_a:{...dry,vary:.4}};
  for(const k of ['perched','spread','drying','walking'])mats['vulture_'+k]={...dry,vary:.1,doubleSided:true};
  // walls and dressing open round him when they stand before him (gpu/court-open.js); the ground and the canyon never do
- const open=Object.fromEntries(Object.entries(mats).map(([k,o])=>[k,{...o,see:'props'}]));
- /* no snow lies here, but his own clothes ask for its picture */const [A,dress,walk,grit,floor,walls,canyon]=await Promise.all([Q.json(D+'anchors.json'),Q.json(P+'dressing.json'),Q.glb(D+'walk.glb'),Q.set('snow_02'),Q.glb(D+'floor.glb',stone,mats),Q.glb(D+'walls.glb',{...stone,see:'props'},open),Q.glb(D+'canyon.glb',stone,mats)]);
- const root=new THREE.Group(),F={};root.add(floor,walls,canyon);await Promise.all([...new Set(dress.items.map(i=>i.file))].map(async f=>{F[f]=await Q.glb(P+f,{...prop,see:'props'},open)}));for(const o of [walk,floor,walls,canyon,...Object.values(F)])o.traverse(m=>{if(!m.isMesh)return;const g=plain(m.geometry);if(m.material.userData.o?.sway)g.setAttribute('aSway',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count),1))});
+ const open=Object.fromEntries(Object.entries(mats).map(([k,o])=>[k,{...o,see:'place'}]));
+ /* no snow lies here, but his own clothes ask for its picture */const [A,dress,walk,grit,floor,walls,canyon]=await Promise.all([Q.json(D+'anchors.json'),Q.json(P+'dressing.json'),Q.glb(D+'walk.glb'),Q.set('snow_02'),Q.glb(D+'floor.glb',stone,mats),Q.glb(D+'walls.glb',{...stone,see:'place'},open),Q.glb(D+'canyon.glb',stone,mats)]);
+ const root=new THREE.Group(),F={};root.add(floor,walls,canyon);await Promise.all([...new Set(dress.items.map(i=>i.file))].map(async f=>{F[f]=await Q.glb(P+f,{...prop,see:'place'},open)}));for(const o of [walk,floor,walls,canyon,...Object.values(F)])o.traverse(m=>{if(!m.isMesh)return;const g=plain(m.geometry);if(m.material.userData.o?.sway)g.setAttribute('aSway',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count),1))});
 
  // THE DRESSING. What is cloth, and the birds, move: they are handed on as shapes. Everything else stands
  const cloths=[],birds=[];
