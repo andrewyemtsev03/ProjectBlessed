@@ -21,7 +21,7 @@ const meshes=o=>{const l=[];o.traverse(m=>m.isMesh&&l.push(m));return l};
 const MARKS={body_down:['Spine2',.34,4],knee_down:['RightLeg',.13,2],hand_down:['LeftHand',.09,1],lift_off:['Hips',.20,2],skids:['LeftToeBase',.12,2]};
 const BOTH=['RightArm','RightForeArm','RightHand','LeftArm','LeftForeArm','LeftHand'];
 const CLEAR=1.22;// how high his hips hang at least while he is carried
-const LET=.2;const AHEAD=.35,POINT=14.5,WIND=19.5;const HAUL=12.5;// how fast the point of a blade for both hands goes at most while he only carries it: metres per second, against his own way
+const LET=.2,TREAD=9;const AHEAD=.35,POINT=14.5,WIND=19.5;const HAUL=12.5;// how fast the point of a blade for both hands goes at most while he only carries it: metres per second, against his own way
 const OFF=.25;// how far his hips may be from the place the game has him at, in a heavy strike: metres
 // lifts a blade's point by e, on the way it shows
 const tips=(o,e)=>{if(Math.abs(e)<1e-5)return o;const h=Math.hypot(o.y.x,o.y.z)||1,n=V(-o.y.z/h,0,o.y.x/h);o.y.applyAxisAngle(n,e);o.x.applyAxisAngle(n,e);return o};
@@ -272,7 +272,7 @@ export class Hero{
  // feet: held where they land until the stride lifts them. Standing, he takes small steps until he stands well
  walk(dt,world,want,go,mix,calm,run,to){const L=this.sole-SINK,still=want<.25;let drop=0;const H=this.feet.map(f=>{const w=this.G.st[0][f.i],r=this.G.st[1][f.i],q=this.dash>.002&&this.G.fast?.st[f.i],a0=w[0]+(r[0]-w[0])*mix,e0=w[1]+(r[1]-w[1])*mix,a=q?a0+(q[0]-a0)*this.dash:a0,e=q?e0+(q[1]-e0)*this.dash:e0;return{in:((this.phase-a)%1+1)%1<e}});
   // the stride as long as his speed asks, and along the way he goes
-  const wx=Math.sin(this.yaw),wz=Math.cos(this.yaw),k=this.warp*this.back,dx=Math.sin(this.yaw+this.way)*k-wx,dz=Math.cos(this.yaw+this.way)*k-wz,fresh=this.G.fresh&&go>.01,hipz=this.G.fresh?V().setFromMatrixPosition(this.b.Hips.matrixWorld):null;
+  const wx=Math.sin(this.yaw),wz=Math.cos(this.yaw),k=this.warp*this.back,to_=this.stepsTo||=V(),goes=to_.lerp(A.set(Math.sin(this.yaw+this.way),0,Math.cos(this.yaw+this.way)),/* under the giant's weight he does not throw his stride about: he comes round in short steps */this.giant_&&go>.05?1-Math.exp(-dt*TREAD):1),dx=goes.x*k-wx,dz=goes.z*k-wz,fresh=this.G.fresh&&go>.01,hipz=this.G.fresh?V().setFromMatrixPosition(this.b.Hips.matrixWorld):null;
   for(const f of this.feet){const ball=V().setFromMatrixPosition(f.toe.matrixWorld),ank=V().setFromMatrixPosition(f.ankle.matrixWorld),other=this.feet[1-f.i],here=(x,z)=>world.ground(x,z)??this.y??0;f.ankle.getWorldQuaternion(f.q||=Qn());if(fresh){const l=((ball.x-hipz.x)*wx+(ball.z-hipz.z)*wz)*go;ball.x+=dx*l;ball.z+=dz*l;ank.x+=dx*l;ank.z+=dz*l;}if(f.fresh){f.fresh=false;f.down=still||H[f.i].in||!this.G.fresh;f.off.set(0,0,0);f.done=false;f.step=-1;f.lock.copy(ball);/* out of a strike: the foot stays where it was seen */if(f.err&&f.err.lengthSq()>1e-6){f.lock.x+=f.err.x;f.lock.z+=f.err.z;f.off.set(f.err.x,0,f.err.z);f.err.set(0,0,0);}f.lockY=here(ball.x,ball.z);f.y=f.lockY-this.p.y;f.yaw=this.yaw;f.twist=0;}
    const land=soft=>{f.down=true;f.lock.copy(ball).add(f.off);f.lockY=here(f.lock.x,f.lock.z);f.y=f.lockY-this.p.y;f.yaw=this.yaw;this.foot(f,world,run,soft)};
    if(still){// on the spot
