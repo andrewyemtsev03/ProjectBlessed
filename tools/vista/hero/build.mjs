@@ -3,7 +3,7 @@
 //   unreal/Source/hero/hero.glb       for Unreal: PNG textures, same skeleton and clips
 // node build.mjs [web] [unreal]     needs @gltf-transform/core, @gltf-transform/extensions, sharp, three (tools/vista/package.json); HERO_MODULES may name another folder that has them
 import './modules.mjs';import fs from 'node:fs';import {fileURLToPath} from 'node:url';import path from 'node:path';
-const {Document,NodeIO}=await import('@gltf-transform/core'),{EXTTextureWebP}=await import('@gltf-transform/extensions'),{default:sharp}=await import('sharp'),THREE=await import('three'),{Cape,LIMBS}=await import('../../../game/vista/js/cape.js'),{maps}=await import('./maps.mjs'),{Grip,renormal}=await import('./grip.mjs'),{recorder}=await import('./record.mjs'),{holder}=await import('./hold.mjs'),{gaits}=await import('./gait.mjs'),{grabbed}=await import('./grabbed.mjs'),{jaws}=await import('./jaws.mjs'),{strikes}=await import('./strikes.mjs'),{joint:together}=await import('./joint.mjs'),{twohand,TIP}=await import('./twohand.mjs');
+const {Document,NodeIO}=await import('@gltf-transform/core'),{EXTTextureWebP}=await import('@gltf-transform/extensions'),{default:sharp}=await import('sharp'),THREE=await import('three'),{Cape,LIMBS}=await import('../../../game/vista/js/cape.js'),{maps}=await import('./maps.mjs'),{Grip,renormal}=await import('./grip.mjs'),{recorder}=await import('./record.mjs'),{holder}=await import('./hold.mjs'),{gaits}=await import('./gait.mjs'),{grabbed}=await import('./grabbed.mjs'),{jaws}=await import('./jaws.mjs'),{strikes}=await import('./strikes.mjs'),{joint:together}=await import('./joint.mjs'),{twohand,TIP}=await import('./twohand.mjs'),{bone:giants}=await import('./bone.mjs');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Qn=()=>new THREE.Quaternion(),M4=()=>new THREE.Matrix4(),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const D=JSON.parse(fs.readFileSync(path.join(root,'game/hero/hero.json'))),raw=s=>{const b=Buffer.from(s,'base64');return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)};
@@ -113,6 +113,8 @@ const STAND=(()=>{const y=[];for(let i=0;i<=120;i++){put(pose('idle',i/30,true))
 Object.assign(CLIPS,together(THREE,node,names,S,hold.arm,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p},put,CLIPS,{mirrored}));}back();
 // in the jaws of something enormous, and how he goes on burning or half frozen (jaws.mjs)
 Object.assign(CLIPS,jaws(THREE,node,names,S,hold.arm,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p}));back();
+// the Giant's Bone (bone.mjs)
+Object.assign(CLIPS,giants(THREE,node,names,S,hold,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p}));back();
 // the weapon for both hands (twohand.mjs)
 Object.assign(CLIPS,twohand(THREE,node,names,S,hold.arm,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p},put,CLIPS));back();
 const FEET=[['LeftFoot','LeftToeBase'],['RightFoot','RightToeBase']],inv=n=>node[n].matrixWorld.clone().invert();node.root.traverse(b=>{b.userData.p=b.position.clone();b.userData.q=b.quaternion.clone()});
