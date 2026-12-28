@@ -97,7 +97,13 @@ export class Serpent{
   const asleep=S==='sleep',life=S==='die'?1-ss(0,DEATH.T,this.bt):1,pace=asleep?.55:1.5+this.anger*.9+(this.spent?3.2:0);this.lung=(this.lung||0)+dt*pace*life;this.breathing=life*Math.sin(this.lung)*(asleep?1:.7);const want=S==='fight'?1:S==='wake'?ss(.5,6.5,this.bt):asleep?0:S==='home'?.35:0;this.anger+=(want-this.anger)*(1-Math.exp(-dt*1.6));if(S==='die')this.heat=this.warm*life;else{const q=asleep?.38+.16*this.breathing:mix(.6,1.05,this.anger)+.16*this.breathing;this.heat+=(q-this.heat)*(1-Math.exp(-dt*2.5))}
   for(const q of this.waves)q.t+=dt;this.waves=this.waves.filter(q=>q.t<q.T);
   this.work(dt);
-  const thick=this.thick=s=>{const k=Math.min(s-SEAT[0],SEAT[1]-s);/* in a waking serpent each end breathes for itself: one sees it in her flanks behind the neck; and where she pushes herself off, her sides are hard */const h=this.heads[s<LONG/2?0:1],br=h.rod.on?.085*(h.life.vol-.42)*ss(2.5,7,k)*ss(21,11,k)+.018*Math.sin(this.lung):(asleep?.030:.014)*Math.sin(this.lung-Math.abs(s-LONG/2)*.10)*ss(1,6,k);return 1+life*br+.022*ss(.4,3,this.v)*Math.sin((w.lead?-1:1)*s*1.05+w.laid*1.05)*ss(4,9,k)+.05*this.bump(s)-.62*this.flesh.tense(s)};for(const h of this.heads)this.head(h,dt);this.weigh(dt);
+  const thick=this.thick=s=>{const k=Math.min(s-SEAT[0],SEAT[1]-s);/* in a waking serpent each end breathes for itself: one sees it in her flanks behind the neck; and where she pushes herself off, her sides are hard */const h=this.heads[s<LONG/2?0:1],br=h.rod.on?.085*(h.life.vol-.42)*ss(2.5,7,k)*ss(21,11,k)+.018*Math.sin(this.lung):(asleep?.030:.014)*Math.sin(this.lung-Math.abs(s-LONG/2)*.10)*ss(1,6,k);const scale=1+life*br+.022*ss(.4,3,this.v)*Math.sin((w.lead?-1:1)*s*1.05+w.laid*1.05)*ss(4,9,k)+.05*this.bump(s)-.62*this.flesh.tense(s);
+   // Brace through the fall. Breathing may expand the loaded neck but should
+   // not pull the hide inside its resting girth as it displaces someone.
+   if(h.act!=='slam'||k>=NECK||scale>=1)return scale;
+   const m=MOVES.slam,go=m.wind+m.hang,land=go+m.go;
+   return mix(scale,1,ss(m.wind,go,h.t)*ss(land+m.hang,land,h.t)*ss(NECK,NECK-1,k))
+  };for(const h of this.heads)this.head(h,dt);this.weigh(dt);
   const j=this.jitter=this.shiver,t=this.t,ang=this.anger,br=this.breathing;this.spine.build(w,this.necks,{rods:this.rods,flesh:this.flesh,ground:this.ground,floor:(x,z,e,d)=>this.floor(x,z,e,d),
    thick,stand:s=>.035*ang+.09*this.flare(s)+.02*Math.max(0,br),lift:s=>.12*this.bump(s,false),shake:s=>{const a=j*.035;return[Math.sin(t*47+s*.9)*a,(.5+.5*Math.sin(t*39+s*1.1))*a*1.3,Math.sin(t*31+s*.7)*a*.5]}});
   const still=S==='die'&&this.bt>=DEATH.T;if(still){this.state='dead';for(const h of this.heads)h.eye=h.throat=h.rattle=h.breath.k=0}this.after(dt);
@@ -148,7 +154,11 @@ export class Serpent{
   else if(A==='breath'){const p=this.hero,H=M.hold;this.aim(h,p);const u=t-M.wind;if(u<0){this.want(N,POSE.back,h.a*.94,{tilt:.35,seed:h.seed});wq=8;to.rattle=.6*ss(.1,.6,t);to.lid=.30;to.jaw=t<.5?.25:.9;to.throat=ss(.1,.95,t);h.fl=ss(.2,.8,t);h.side=h.o.side||(R()<.5?-1:1);h.mid=h.a;h.pit=h.p}
    else if(u<H){/* it sweeps from one side of where he stood to the other, and follows him only slowly */const k=u/H,s=(-.5+ss(.06,.94,k))*M.arc*h.side;h.mid+=cl(wrap(h.a-h.mid),-.35,.35)*dt*1.4;h.pit+=(h.p-h.pit)*dt*1.5;this.want(N,[.34,1.02,.98,.16,cl(h.pit+.10,-.42,.15)],h.mid+s,{turn:[0,.24,.62,.92,1]});N.tu[JOINTS]+=Math.sin(t*37)*.012;wq=9;to.jaw=1;to.throat=1;h.fl=.8;h.breath.on=true}
    else{this.want(N,POSE.up,h.a,{sway:.4,seed:h.seed,tilt:-.25});wq=4;to.jaw=.3;to.throat=.25;h.breath.on=false}}
-  else if(A==='slam'){const p=h.o.to||this.hero,a=M.wind+M.hang;if(t<a){this.aim(h,p);this.want(N,POSE.hammer,h.a,{turn:[0,.45,.9,1,1]});wq=t<M.wind?6.5:12;to.jaw=.65;h.fl=1;to.rattle=.8;to.lid=.38;h.aimed={x:p.x,y:p.y||0,z:p.z};h.shot=null}else if(t<a+M.go+M.lie){if(!h.shot){/* the whole neck falls as a beam, from the root to the chin */let b=wrap(Math.atan2(h.aimed.x-N.x[0],h.aimed.z-N.z[0])-N.base);if(Math.abs(b)>2.5)b=Math.sign(h.a)*2.5;h.shot={a:cl(b,-2.5,2.5)}}this.want(N,[.10,.02,-.04,-.04,-.02],h.shot.a,{turn:[0,.80,1,1,1]});const u=t-a;wq=u<M.go?17:10;for(let i=1;i<=JOINTS&&u<M.go;i++)N.vu[i]-=dt*46*(i/JOINTS);if(u<M.go+.06)h.due=['slam',1.0];to.jaw=u<M.go?.5:.08+.1*Math.abs(Math.sin(u*4));to.eye=.8}
+  else if(A==='slam'){const p=h.o.to||this.hero,a=M.wind+M.hang;if(t<a){this.aim(h,p);this.want(N,POSE.hammer,h.a,{turn:[0,.45,.9,1,1]});wq=t<M.wind?6.5:12;to.jaw=.65;h.fl=1;to.rattle=.8;to.lid=.38;h.aimed={x:p.x,y:p.y||0,z:p.z};h.shot=null}else if(t<a+M.go+M.lie){if(!h.shot){/* the whole neck falls as a beam, from the root to the chin */
+    // Aim from the pivot used by N.step. N.x[0] still holds the loaded,
+    // displaced root of the raised neck from the previous mass step.
+    const pivot=w.at(w.root(e),{});
+    let b=wrap(Math.atan2(h.aimed.x-pivot.x,h.aimed.z-pivot.z)-N.base);if(Math.abs(b)>2.5)b=Math.sign(h.a)*2.5;h.shot={a:cl(b,-2.5,2.5)}}this.want(N,[.10,.02,-.04,-.04,-.02],h.shot.a,{turn:[0,.80,1,1,1]});const u=t-a;wq=u<M.go?17:10;for(let i=1;i<=JOINTS&&u<M.go;i++)N.vu[i]-=dt*46*(i/JOINTS);if(u<M.go+.06)h.due=['slam',1.0];to.jaw=u<M.go?.5:.08+.1*Math.abs(Math.sin(u*4));to.eye=.8}
    else{this.want(N,POSE.up,h.a,{sway:.4,seed:h.seed});this.aim(h,this.hero);wq=4;to.jaw=.2}}
   else if(A==='hurt'){this.aim(h,this.hero);const s=h.o.side||h.side||1;if(!h.hit){/* the blow goes through the neck: the skull is thrown up and aside, the rest whips after it */h.hit=true;for(let i=3;i<=JOINTS;i++){const u=(i/JOINTS)**1.6;N.vy[i]+=s*7.5*u;N.vu[i]+=6.5*u}this.wave(e?LONG-3:3,{k:.7,v:20});this.shiver=Math.max(this.shiver,.55)}this.want(N,POSE.back,h.a+s*.85*(1-ss(.12,.55,t)),{tilt:.8*(1-ss(.08,.45,t))});for(let i=5;i<=JOINTS;i++)N.ty[i]+=Math.sin(t*38+i*.9)*.045*(i/JOINTS)*(1-ss(.1,.45,t));wq=12;z1=.55;to.jaw=t<.4?.85:.2;h.fl=.5;to.eye=.7;to.lid=t<.35?.95:.3}
   else if(A==='stun'){if(t<M.fall){this.want(N,POSE.limp,h.a*.5,{seed:h.seed});wq=5+t*9}else if(t<M.T-M.rise){this.want(N,[.10,.06,-.05,-.04,0],h.a*.5);N.ty[JOINTS]+=Math.sin(t*2.2)*.10;N.ty[JOINTS-4]+=Math.sin(t*1.5+1)*.12;wq=6;to.jaw=.42+.05*Math.sin(t*3);to.tongue=.8}else{this.aim(h,this.hero);this.want(N,POSE.up,h.a,{sway:.5,seed:h.seed});N.tu[JOINTS]+=Math.sin(t*14)*.10*(1-ss(M.T-M.rise,M.T,t));wq=4;to.jaw=.3}to.eye=t<M.T-M.rise?.12+.10*Math.max(0,Math.sin(t*19)*Math.sin(t*7.3)):1;to.lid=t<M.T-M.rise?.72+.2*Math.sin(t*5.1):.2}
@@ -170,7 +180,17 @@ export class Serpent{
  whips(h){return this.act==='sweep'&&this.B.e===h.e&&h.act==='idle'&&this.state==='fight'}
  /* the other moves still set the joints of the neck one by one: that is only their wish as well, and her body carries it out (js/serpent-mass.js) */
  carry(h,dt,wq){const R=h.rod,N=this.necks[h.e],n=JOINTS,q=R.q,c=Math.cos(N.up[n]);this.bed(h);const quick=ss(9,16,wq),soft=this.state!=='fight';for(let j=1;j<=n;j++){const k=BACK+j,i=k*3;q[i]=N.x[j];q[i+1]=N.y[j];q[i+2]=N.z[j];R.w[k]=mix(soft?9:13,22,quick);R.g[k]=R.lies[k]=0;R.ff[k]=1;R.im[k]=1;R.cap[k]=mix(soft?40:75,700,quick);R.top[k]=mix(soft?5:8,60,quick)+1.3*this.v}
-  R.Q.x=Math.sin(N.yaw[n])*c;R.Q.y=Math.sin(N.up[n]);R.Q.z=Math.cos(N.yaw[n])*c;R.turn.w=mix(9,24,quick);R.turn.most=mix(3.5,16,quick);R.turn.look=.34;R.rise=99;R.roll=N.roll;R.twist??=0}
+  R.Q.x=Math.sin(N.yaw[n])*c;R.Q.y=Math.sin(N.up[n]);R.Q.z=Math.cos(N.yaw[n])*c;R.turn.w=mix(9,24,quick);R.turn.most=mix(3.5,16,quick);R.turn.look=.34;R.rise=99;R.roll=N.roll;R.twist??=0;
+  // The whole neck falls as a beam. At the ordinary acceleration limit the skull
+  // trails the neck by a metre and meets a moving body late, at a different angle.
+  if(h.act==='slam'){
+   const m=MOVES.slam,start=m.wind+m.hang;
+   if(h.t>=start&&h.t<start+m.go){
+    for(let k=BACK+1;k<=KS;k++){R.w[k]=90;R.cap[k]=1600}
+    R.turn.w=90
+   }
+  }
+ }
  // the part of a half that lies on her way, and the ground under all of it
  bed(h,bow=0,last=BACK){const R=h.rod,e=h.e,busy=this.act?1:0;R.lay(this.way,this.ground,k=>this.thick(e?SEAT[1]-(KS-k)*LINK:SEAT[0]+(KS-k)*LINK),bow);for(let j=0;j<=BACK;j++){R.lies[j]=ss(BACK+.5,BACK-2.5,j);R.w[j]=16;R.g[j]=1.15*R.lies[j];R.ff[j]=1;R.im[j]=1;R.cap[j]=busy?260:55;R.top[j]=(busy?26:3.5)+1.5*this.v}for(let j=0;j<=KS;j++){const i=j*3,g=this.ground(R.x[i],R.x[i+2]),k=e?SEAT[1]-(KS-j)*LINK:SEAT[0]+(KS-j)*LINK;R.F[j]=j<=BACK?Math.min(g+girth(k)*SIT*.98,R.q[i+1]):g+mix(girth(ROOT[e])*SIT,.70,(j-BACK)/JOINTS)}}
  /* thrown down, or dead: nothing holds the neck up and nothing tells it where to lie. It falls, and it stays where it has fallen; whoever drags her drags it along */
