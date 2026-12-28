@@ -104,7 +104,7 @@ const CLIPS={idle:{at:t=>pose('idle',t,true),len:len('idle'),loop:1,torch:1},wal
  cast:{...film(REC.cast(.2).map(p=>({q:p.q,h:p.h})),38/60),fps:60,torch:0,only:['LeftShoulder','LeftArm','LeftForeArm','LeftHand']},combo:{at:t=>pose('combo',t),len:len('combo'),torch:1,raw:1}};
 for(const [b,p,q] of BIND){b.position.copy(p);b.quaternion.copy(q);}node.root.updateMatrixWorld(true);
 // the new ways of moving; the owner's own recordings stay as walk_old and run_old
-const back=()=>{for(const [b,p,q] of BIND){b.position.copy(p);b.quaternion.copy(q);}node.root.updateMatrixWorld(true)},GAIT=gaits(THREE,node,hold.arm);for(const [n,g] of Object.entries(GAIT)){const N=Math.round(g.len*60),l=[];for(let i=-N;i<=N;i++){g.pose(i/N*g.len);if(i>=0)l.push({q:names.map(n=>node[n].quaternion.clone()),h:node.Hips.position.clone().divideScalar(S)});}l[N]=l[0];CLIPS[n]={at:t=>l[Math.round(t/g.len*N)],len:g.len,loop:1,torch:1,fps:60,speed:g.speed,stance:g.stance};console.log(g.report());}back();
+const back=()=>{for(const [b,p,q] of BIND){b.position.copy(p);b.quaternion.copy(q);}node.root.updateMatrixWorld(true)},GAIT=gaits(THREE,node,hold.arm,hold.giant);for(const [n,g] of Object.entries(GAIT)){const N=Math.round(g.len*60),l=[];for(let i=-N;i<=N;i++){g.pose(i/N*g.len);if(i>=0)l.push({q:names.map(n=>node[n].quaternion.clone()),h:node.Hips.position.clone().divideScalar(S)});}l[N]=l[0];CLIPS[n]={at:t=>l[Math.round(t/g.len*N)],len:g.len,loop:1,torch:1,fps:60,speed:g.speed,stance:g.stance};console.log(g.report());}back();
 // seized, thrown, struck away, pulled, crushed (grabbed.mjs). Set by hand, their height and their moments are their own
 Object.assign(CLIPS,grabbed(THREE,node,names,S,hold.arm,t=>{const p=pose('idle',t,true);p.h.y+=(()=>{const y=[];for(let i=0;i<=120;i++){put(pose('idle',i/30,true));y.push(Math.min(wp('LeftToeBase').y,wp('RightToeBase').y));}back();return wp('LeftToeBase').y-y.sort((a,b)=>a-b)[36]})()/S;return p}));back();
 // weapons in two hands (strikes.mjs): added beside his own strikes, which are only read
@@ -113,8 +113,8 @@ const STAND=(()=>{const y=[];for(let i=0;i<=120;i++){put(pose('idle',i/30,true))
 Object.assign(CLIPS,together(THREE,node,names,S,hold.arm,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p},put,CLIPS,{mirrored}));}back();
 // in the jaws of something enormous, and how he goes on burning or half frozen (jaws.mjs)
 Object.assign(CLIPS,jaws(THREE,node,names,S,hold.arm,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p}));back();
-// the Giant's Bone (bone.mjs)
-Object.assign(CLIPS,giants(THREE,node,names,S,hold,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p}));back();
+// the Giant's Bone (bone.mjs). HERO_DRAFT=file: only its poses, for giant.mjs to measure while they are being made
+{const made=giants(THREE,node,names,S,hold,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p},process.env.HERO_DRAFT_OF,CLIPS,put,back);if(process.env.HERO_DRAFT){fs.writeFileSync(process.env.HERO_DRAFT,JSON.stringify({names,clips:Object.fromEntries(Object.entries(made).map(([n,c])=>[n,{seconds:c.len,fps:c.fps,loop:!!c.loop,timing:c.timing,...c.extra,frames:c.frames.map(p=>[p.h.toArray().map(v=>+v.toFixed(5)),p.q.flatMap(q=>q.toArray().map(v=>+v.toFixed(5)))])}]))}));process.exit()}Object.assign(CLIPS,made)}back();
 // the weapon for both hands (twohand.mjs)
 Object.assign(CLIPS,twohand(THREE,node,names,S,hold.arm,t=>{const p=pose('idle',t,true);p.h.y+=STAND;return p},put,CLIPS));back();
 const FEET=[['LeftFoot','LeftToeBase'],['RightFoot','RightToeBase']],inv=n=>node[n].matrixWorld.clone().invert();node.root.traverse(b=>{b.userData.p=b.position.clone();b.userData.q=b.quaternion.clone()});
