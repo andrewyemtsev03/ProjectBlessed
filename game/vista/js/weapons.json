@@ -17,14 +17,14 @@
   "keep": "a weapon's own rhythm.keep: seconds an early click is remembered, for one too slow for the common value",
   "tap": "for a slow one: only the newest click waits, and no longer than keep (the moment a landed blow holds the picture does not count). But up to three clicks within so many seconds, the first out of a stand, are one phrase: they come in order, however long the strokes before them last",
   "moves": "clip, dir 1 from his right or -1 from his left, and of the seconds: step wind hit cut dodge move flow again end far. flow: from then on the OTHER hand may strike, again: the same hand, far: how long its next move is remembered (0: it begins anew)",
-  "together": "(rhythm) both buttons pressed within this many seconds of each other, the first still down, are the pair's move. tap: two presses this close are one even if the first was let go. turn: until so many seconds into it a strike that has already begun may still turn into the pair's move",
+  "together": "(rhythm) both buttons pressed within this many seconds of each other, the first still down, are the pair's move. tap: two presses this close are one even if the first was let go. Measured by when the mouse sent them, not by the picture they were heard in",
   "pairs": "(below) what LEFT and RIGHT together do. The key is the pair, left+right; if only the other order stands here it counts for both; a weapon for both hands is its own name; any: every pair without an entry. kind: attack, guard or trick. stand_in: true as long as it is put together from clips made for something else: whoever makes the real clip writes its name into clip and takes use, rate, from, still and the seconds out again (hero.json has them), and stand_in too",
   "stages": "one strike after the other. with: whose blade, a weapon's name or a hand, l or r. use: made of that weapon's own move, counted from 0. clip: one name, or one for each hand it may be in, {l,r}. from: seconds into the clip where it begins, rate: how fast it goes, still: the second of the clip at which it stands as long as the stage lasts. then: when the next stage begins, seconds or the name of one of its moments. blade: false if steel is to meet nobody. The rest as in moves",
   "hold": "a stage goes on beyond then for as long as both buttons are down, at most to most",
   "guard": "from, to: when a blow is caught (without to: as long as the stage lasts), arc: how far to either side of his face, lets: how much of its harm comes through all the same. riposte: for: seconds the enemy stands open and the next strike of either hand is the answer, by: times its harm, weight: times its weight. With a next stage that one is the answer, and comes at once",
   "events": "what a stage or a relic does besides a blade: t seconds after it began, do: cone (reach, arc), ring (reach, and speed if it runs outwards), step (far, least, for: he goes that way in so long, through: whoever stands in it, safe: seconds nothing can hurt him), fire (along the way of the step: wide, for). Each with damage, weight, stop and burn as a move has them. say: any other name is only told, for sounds and effects"
  },
- "rhythm": {"keep": 0.46, "queue": 2, "hold": 0.38, "rest": 0.30, "after_roll": 0.36, "after_hurt": 0.30, "flow_weight": 0.85, "again_weight": 1, "together": 0.075, "tap": 0.03, "turn": 0.11},
+ "rhythm": {"keep": 0.46, "queue": 2, "hold": 0.38, "rest": 0.30, "after_roll": 0.36, "after_hurt": 0.30, "flow_weight": 0.85, "again_weight": 1, "together": 0.11, "tap": 0.07},
  "crit": {"plain": 0.12, "open": 0.34, "by": 1.8},
  "pick": {"reach": 1.7, "up": 1.2, "lies": -1.22},
  "grace": 0.15,
@@ -67,7 +67,7 @@
    {"with": "torch", "clip": {"l": "gout_l", "r": "gout_r"}, "blade": false, "lunge": [0, 0, 0], "events": [{"t": 0.15, "do": "cone", "reach": 3.3, "arc": 0.40, "damage": [8, 12], "weight": 0.8, "stop": 0.03, "burn": {"each": 5, "for": 3}}]}
   ]},
   "dagger+longsword": {"name": "Cross-parry", "kind": "guard", "says": "a parry; caught, strike back with either hand", "stages": [
-   {"with": "longsword", "clip": {"l": "cross_parry_l", "r": "cross_parry_r"}, "blade": false, "lunge": [0, 0, 0], "move": 0.48, "guard": {"from": 0.03, "to": 0.28, "arc": 1.3, "lets": 0, "clip": {"l": "cross_caught_l", "r": "cross_caught_r"}, "riposte": {"for": 1.3, "by": 1.9, "weight": 2.4, "clips": {"longsword": {"l": "riposte_sword_l", "r": "riposte_sword_r"}, "dagger": {"l": "riposte_dagger_l", "r": "riposte_dagger_r"}}}}}
+   {"with": "longsword", "clip": {"l": "cross_parry_l", "r": "cross_parry_r"}, "blade": false, "lunge": [0, 0, 0], "rate": 0.9, "dodge": 0.42, "move": 0.56, "again": 0.60, "guard": {"from": 0, "to": 0.36, "arc": 1.3, "lets": 0, "clip": {"l": "cross_caught_l", "r": "cross_caught_r"}, "riposte": {"for": 1.3, "by": 1.9, "weight": 2.4, "clips": {"longsword": {"l": "riposte_sword_l", "r": "riposte_sword_r"}, "dagger": {"l": "riposte_dagger_l", "r": "riposte_dagger_r"}}}}}
   ]},
   "dagger+dagger": {"name": "Double cut", "kind": "attack", "says": "both daggers, one cut upon the other", "stages": [
    {"with": "l", "clip": "shears_1", "damage": [17, 22], "weight": 0.7, "then": "cut"},
@@ -91,7 +91,7 @@
    {"t": 0.04, "do": "step", "far": 4.4, "least": 2.4, "for": 0.15, "safe": 0.40, "through": true},
    {"t": 0.20, "do": "fire", "wide": 0.40, "for": 2.8, "damage": [10, 14], "weight": 1, "stop": 0.03, "burn": {"each": 6, "for": 3}}
   ]},
-  "stagger_ring": {"name": "Stagger ring", "says": "a ring that staggers everything near", "cooldown": 9, "clip": "stagger_ring", "clip_two": "thorn_ring", "free": 0.55, "end": 0.75, "events": [
+  "stagger_ring": {"name": "Stagger ring", "says": "a ring that staggers everything near", "cooldown": 9, "clip": "stagger_ring", "clip_two": "thorn_ring", "walking": "invoke", "free": 0.55, "end": 0.75, "events": [
    {"t": 0.27, "do": "ring", "reach": 3.8, "speed": 14, "damage": [6, 10], "weight": 5, "stop": 0.05}
   ]}
  }
