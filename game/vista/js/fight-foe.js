@@ -39,6 +39,8 @@ export class Foe{
  // fury: a getter, is he past the point where he changes. enrage(): what he does in that moment
  afire(dmg){const f=this.f,was=this.fury;if(f.dead||f.state==='sleep')return;f.hp=Math.max(1,f.hp-dmg);if(was===false&&this.fury)this.enrage()}
  enrage(){}
+ // The ground is stamped away under him (relic-stomp.js) and the wave throws him back. from: {x,y,z}, where the foot struck; k: how hard, 1 beside it, .34 at the end of the wave (14 m). Called once for each blow, in the step the wave reaches him; the harm has come through hurt() like any other. What that does to him is his own affair (fight-bellwraith.js shows one way); who leaves it as it is only takes the harm. How far the ground he is drawn on lies above or below the rules' ground says world.pit?.lift(x,z), metres; his root is moved by it already (relic-stomp.js: raise)
+ thrown(b){void b}
  // the hero turned his blow aside (weapons-skills.js): for that many seconds he stands open to the answer, and here he is to show it. Comes out of the F.wound() he is just calling, which then gives back false
  parried(sec){void sec}
  // what the stroke looks and sounds like. p: where steel meets him, o: its way, D: 1 from the right, -1 from the left

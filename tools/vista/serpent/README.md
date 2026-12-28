@@ -16,7 +16,7 @@ Forty-seven metres, a head at each end, no tail: ice at end 0, fire at end 1. Af
 | `gpu/foes/serpent-bed.js`, `gpu/wgsl/serpent-bed.wgsl` | the soil she pushes up and the straw she crushes where she lies |
 | `gpu/foes/serpent-field.js` | the wheat she presses flat, singes and marks as frozen |
 | `js/serpent-stage.js`, `serpent.html` | only for looking at her |
-| `assets/serpent/serpent.glb` | the ice head, her hide in two sheets, the crest, the sheet of rime, the old fire head, 28.3 MB |
+| `assets/serpent/serpent.glb` | the ice head, her hide in two sheets, the crest, the sheet of rime, the ice on the teeth, the old fire head, 29.0 MB |
 
 ## What her motion needs from a new head (for whoever sculpts it)
 
@@ -59,6 +59,7 @@ After `design/approved/boss-serpent-real-whole-body.png`. **New: the ice head an
 - **Folds** lie across her only where a bend presses her together, on its inside. How tight she may bend stands under "For whoever moves her".
 - **No flashing rims**: in `Skin.wear` a normal never turns further from the eye than some 70 degrees, in the mouth less. Otherwise every fire behind her shone along the edge of each scale.
 - **The mouth**: the long fangs and the gums round their roots fold back along the palate as it shuts (`Skin.fold`, on the processor, only while the jaw moves). Shut, the flesh between the lips is dark (`u.gape`).
+- **The ice on her teeth** (`teeth.py`, mesh `teeth`, material `Skin.rimed`): a sheath round either fang, a crust of rime from the gum down that frays out, clear ice below it and past the tip, needles of hoar frost, five caps on the small lower teeth, and 62 icicles from fangs and lip (`icicles(.., alone)`, places in `heads.ice.hang`). `_HOLD` on its corners says how far each folds and with which fang, so the ice goes along in `Skin.fold`; the icicles draw in, and in the last of the closing the sheath is pressed flat behind the lip. `_GUM` on the head says how much frost lies where flesh meets tooth and lip; it goes as the mouth shuts. No light of its own.
 - **Where she lies** (`serpent-bed.js`): soil stands up along both flanks and 620 crushed straws stay where they are while she slides over them. Both sink away where she lifts herself.
 - **Weight:** what lies on the ground is flat below and broad at the sides (`A.a.w`).
 - **The climate** (`Skin.climate`): one number wanders along her with noise in it, and everything reads it: frost, wet slate, coal, cracks. No border anywhere.
@@ -170,8 +171,9 @@ Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, n
 | `node tools/vista/serpent/film.mjs out.mp4 [--show piece] [--cam game\|close\|js] [--secs 26] [--size 1920x1080] [--fps 60] [--mbps 7] [--sheet name --every .5]` | films a move out of sight, picture by picture at a fixed step, so that it runs in real time however busy the card is. Films do not go into a change |
 | `bash tools/vista/serpent/shots.sh out [names]` | the stills and strips of `shots/`, out of sight, some minutes for all. `beside_approved`, `heads_before_after`, `blend` (six places along her) and `bend` (her tightest bends on the ground) are put together from single stills of `see.mjs`. `escape.jpg`: played with real keys, from the fire to the wheat |
 | `node tools/vista/serpent/see.mjs name:js` | any picture of her page |
-| `build.sh` | from the peeled pieces to `serpent.glb`, two minutes: `rime.py`, `compose.py`, `shape.py`, `face.py`, `pack.mjs` |
+| `build.sh` | from the peeled pieces to `serpent.glb`, two minutes: `rime.py`, `compose.py`, `shape.py`, `face.py`, `teeth.py`, `pack.mjs` |
 | `face.py head shape out [try]` | the skin of the ice head, see above. `try` takes up the last run's places and is quicker |
+| `teeth.py head face shape` | the ice on the teeth and the frost on the gum, four seconds. After `face.py`, before `pack.mjs` |
 | `head_shape.py`, `head_bake.py` (`skull.py`, `peel.py`, `thin_head.mjs`) | from Tripo's sculpted ice head to the head and the hide of its neck |
 | `unroll.py` | from a sculpted straight length of her to a flat sheet |
 | `heads.py`, `bake_head.py`, `maps.py` | the old fire head, until it is made anew |
@@ -184,6 +186,7 @@ Her materials: `s.skin.mat.ice` and `.fire` (the heads), `.plate` (hide, lids, n
 | Hide, near / far | 96,576 / 24,192 |
 | Crest, icicles, eyes with lids and folds, drool | 5,019 + 1,995 + 2,504 + 1,482 |
 | Ice head, near / far / for the shadow | 45,820 / 15,000 / 4,799 |
+| The ice on the teeth (icicles in the mouth not counted) | 9,356 |
 | Fire head, near / far | 46,057 / 15,000 |
 | Soil and straw where she lies | 9,736 |
 | All of her at her fullest / what throws shadows | about 209,000 / 15,847 |
