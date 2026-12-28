@@ -33,7 +33,7 @@ def four(W):j=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,j,1);w/=w.sum(1)[:,N
 # ---- the tube
 Y=[A['bottom']]
 def go(to,step):n=max(1,int(round((to-Y[-1])/step/A.get('coarse',1))));Y.extend(np.linspace(Y[-1],to,n+1)[1:])
-go(float(f['yg']),.42);go(EL-.55,.21);go(EL+.55,.095);go(float(f['top']),.165);Y=np.array(Y);NS=A.get('sides',30);k=np.arange(NS+1)/NS;TH=f['c'].shape[0];TW=f['c'].shape[1]
+EB=A['body'].get('elbow',EL);go(float(f['yg']),.42);go(EB-1.15,.2);go(EB+1.15,.115);go(float(f['top']),.165);Y=np.array(Y);NS=A.get('sides',30);k=np.arange(NS+1)/NS;TH=f['c'].shape[0];TW=f['c'].shape[1]
 def skinpoint(y,a):    # a: 0..1 round
  i=(y-ys[0])/(ys[1]-ys[0]);r=map_coordinates(R,[i,(a*R.shape[1]-.5)%R.shape[1]],order=1,mode='grid-wrap');c=at(y);t=a*2*np.pi;return np.stack([c[...,0]+r*np.cos(t),y,c[...,1]+r*np.sin(t)],-1)
 yy,kk=np.meshgrid(Y,k,indexing='ij');P=skinpoint(yy,kk);e=.03;du=skinpoint(yy+e,kk)-skinpoint(yy-e,kk);dv=skinpoint(yy,kk+e/2.6)-skinpoint(yy,kk-e/2.6);N=unit(np.cross(du,dv));N*=np.sign((N*(P-np.stack([at(yy)[...,0],yy,at(yy)[...,1]],-1))).sum(-1,keepdims=True))
@@ -129,10 +129,14 @@ n1=slow(1.1,0,1);n2=slow(4.2,9,2);n3=fbm(Q*[13,9,13]+3,3);n4=slow([3.1,2.3,3.1],
 rp=np.concatenate([RP.resample(p,.02)[0] for p,_ in lie]);rr=lie[0][1];d=cKDTree(rp).query(Q,distance_upper_bound=.5,workers=4)[0];d=np.where(np.isfinite(d),d,9);under=1-ss(rr*.9,rr*2.9,d);chafe=(1-ss(rr*2,rr*4.5,d))*(.4+.9*n2)
 # grading: the generated skin is that of a living old person. The dead one is greyer, darker, unevenly so
 G_=A.get('grade',{});c=col[use];a_=ao[use];l=c@np.array([.25,.65,.10]);c=l[:,None]+(c-l[:,None])*G_.get('sat',.40);m=l[Q[:,1]>-.5].mean();c=c/m*G_.get('level',.125);c*=np.array(G_.get('tint',[1.0,.985,.955]));l=c.mean(1,keepdims=True);c=c*(np.maximum(l,1e-4)/G_.get('level',.125))**G_.get('contrast',.18)
-liv=ss(.50,.74,n1)[:,None]*G_.get('livor',.55);c*=1-liv*np.array([.26,.36,.27]);pale=ss(.55,.8,slow(1.7,31,5))[:,None];c*=1+.22*pale*np.array([.95,1,.98])
-dirt=np.clip(.75*ss(.75,.35,a_)+ss(.52,.80,n2*.55+n3*.45)*.55+ss(2.6,-.6,Q[:,1]+2.2*(n1-.5))*(.22+.42*ss(.25,.80,n4)+.20*(1-a_))+ss(TIP-1.3,TIP-.1,Q[:,1])*.38*ss(.35,.6,n3),0,1)*G_.get('dirt',.85);c=c*(1-dirt[:,None])+np.array([.026,.019,.013])*dirt[:,None]*(.7+.6*n3[:,None])
+liv=ss(.50,.74,n1)[:,None]*G_.get('livor',.55);c*=1-liv*np.array([.44,.36,.27]);pale=ss(.55,.8,slow(1.7,31,5))[:,None];c*=1+.22*pale*np.array([.95,1,.98])
+i=(Q[:,1]-ys[0])/(ys[1]-ys[0]);ca=at(Q[:,1]);ag=(np.arctan2(Q[:,2]-ca[:,1],Q[:,0]-ca[:,0])/(2*np.pi))%1;hol=map_coordinates(f['hollow'],[i,(ag*f['hollow'].shape[1]-.5)%f['hollow'].shape[1]],order=1,mode='grid-wrap')*(1-ss(JO-.5,JO,Q[:,1]));c*=np.exp(np.clip(hol*3.6,-.30,.16))[:,None]      # muscle and hollow, as the light of a whole sky would leave them
+dirt=np.clip(.75*ss(.75,.35,a_)+ss(.52,.80,n2*.55+n3*.45)*.45+ss(TIP-1.3,TIP-.1,Q[:,1])*.38*ss(.35,.6,n3),0,1)*G_.get('dirt',.8);c=c*(1-dirt[:,None])+np.array([.021,.018,.015])*dirt[:,None]*(.7+.6*n3[:,None])
+# mud and black water: what stood in it is black and wet, with runs coming down from above and splashes over the edge
+strk=fbm(np.stack([np.cos(ag*2*np.pi)*2.4,Q[:,1]*.5,np.sin(ag*2*np.pi)*2.4],1),41);ML=A.get('mud',2.0);line=ML+.9*(strk-.5)+.6*(n2-.5);mud=ss(line+.16,line-.10,Q[:,1]);spl=ss(.60,.70,fbm(Q*[5,3.6,5],42)*.75+n3*.25)*ss(ML+1.3,ML-.2,Q[:,1]);mud=np.maximum(mud,.9*spl);damp=ss(line+1.15,line-.1,Q[:,1]+.8*(.5-strk))
+c*=(1-.42*damp)[:,None];thick=ss(.35,.65,n4*.5+n3*.5);c=c*(1-mud[:,None])+np.array([.0070,.0072,.0080])*mud[:,None]*(.7+.6*thick[:,None])
 c*=1-(chafe*.30)[:,None]*np.array([.55,1,1.05]);c*=(1-.72*under)[:,None];col[use]=c;ao[use]=a_*(1-.62*under)
-R_=.80+.10*dirt-.10*ss(.55,.8,n2)*(1-dirt)-.05*(a_>.93);R_=np.clip(R_,.62,.95);rough[use]=R_
+R_=.76+.12*dirt-.14*ss(.50,.8,n2)*(1-dirt)-.05*(a_>.93);R_=R_*(1-.38*damp*(.4+.6*ss(.4,.65,strk)));R_=R_*(1-mud)+(.40+.42*np.maximum(thick*ss(.35,.65,n3),ss(.8,.55,a_)))*mud;R_=np.clip(R_,.22,.95);rough[use]=R_
 hole=~use;ii=distance_transform_edt(hole,return_distances=False,return_indices=True);col=col[ii[0],ii[1]];nor[hole]=[0,0,1];nor=unit(nor*[1,1,1]);b8=lambda x:(np.clip(x,0,1)*255+.5).astype('u1');print('colour',sr(col[use].mean(0)).round(3),flush=True)
 SH=A.get('shrink',1);less=lambda a,k:np.asarray(Image.fromarray(a).resize((a.shape[1]//k,a.shape[0]//k),Image.BOX)) if k>1 else a
 sk={'name':'skin','base':less(b8(sr(col)),SH),'normal':less(b8(nor*.5+.5),SH),'orm':np.asarray(Image.fromarray(b8(np.stack([ao,rough,np.zeros_like(ao)],-1))).resize((SZ//2//SH,SZ//2//SH),Image.BOX))};im2=lambda n:np.asarray(Image.open(f'{rd}/rope_{n}.png').convert('RGB'));rb=lin(im2('base')/255.);l=rb.mean(-1,keepdims=True);rb=(l+(rb-l)*RO.get('sat',.85))*RO.get('level',.9);ro={'name':'rope','base':less(b8(sr(rb)),2*SH if SH>1 else 1),'normal':less(im2('normal'),2*SH if SH>1 else 1),'orm':less(im2('orm'),2*SH)}
@@ -157,10 +161,10 @@ def clench(r,push=.015):     # closes joint by joint until the skin lies on a ro
    p[ix[f'{n}{k_+1}']]=glb.mul(Zq(OUT.get(n,0)*.35),Qn(f'{n}{k_+1}',best)) if k_==0 and n!='thumb' else Qn(f'{n}{k_+1}',best);print(n,k_+1,best,end='  ')
  print('body at',round(cy,2),round(cz,2));return p,(cy,cz)
 clips={'open':pose(-8,4,3,(-10,2,2),10,1.0),'reach':pose(14,34,26,(-6,14,20),16,1.25,{'index':.8,'middle':1.05,'ring':1.15,'little':.9})};clips['clenched'],body=clench(1.25);clips['fist']=pose(78,85,62,(34,30,42),0,-.35)
-big=max(1,1);ex={'elbow':elbow,'curl':{n:[round(float(x),4) for x in v] for n,v in curl.items()},'body':{'radius':1.25,'y':round(float(body[0]),3),'z':round(float(body[1]),3)},'wrap':'clenched holds a body of this radius that lies along X before the palm'}
+big=max(1,1);ex={'elbow':elbow,'bend':A['body']['bend'],'curl':{n:[round(float(x),4) for x in v] for n,v in curl.items()},'body':{'radius':1.25,'y':round(float(body[0]),3),'z':round(float(body[1]),3)},'wrap':'clenched holds a body of this radius that lies along X before the palm'}
 meshes=[skinm,ropem];print(os.path.basename(out),glb.write(out,meshes,[sk,ro],B,clips,ex,'arm-'+key)//1024,'kB','box',np.concatenate([m['P'] for m in meshes]).min(0).round(2),np.concatenate([m['P'] for m in meshes]).max(0).round(2))
 if posed:
- os.makedirs(posed,exist_ok=True);el=ix[elbow];tw=[ix[f'fore{i}'] for i in range(int(elbow[4:])+1,nf+1)]+[ix['wrist']];e_=int(elbow[4:]);bent={ix[f'fore{e_-1}']:X(-18),el:X(-50),ix[f'fore{e_+1}']:X(-18)}
+ os.makedirs(posed,exist_ok=True);el=ix[elbow];tw=[ix[f'fore{i}'] for i in range(int(elbow[4:])+1,nf+1)]+[ix['wrist']];bent={ix[n]:X(-86*v) for n,v in A['body']['bend'].items()}
  for t in tw:bent[t]=glb.mul(bent.get(t,np.array([0,0,0,1.])),glb.quat([0,1,0],90/len(tw)))
  clips['rest']={};clips['bent']={**clips['reach'],**bent};clips['bent'][ix['wrist']]=glb.mul(glb.quat([0,1,0],90/len(tw)),X(-45))
  for n,p in clips.items():
