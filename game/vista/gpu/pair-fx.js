@@ -5,14 +5,14 @@
 //  double cuts, shove  the way of each blade (wgsl/pair-cut), and what its weight throws up from the ground
 // Two lamps of the place are kept for this: lamps(). Everything rests, and costs nothing, while nothing of it is to be seen.
 import * as THREE from 'three';import {frame} from './frame.js';import {Blade} from '../js/fight-show.js';
-export const FILES=['pair-gas','pair-move','pair-div','pair-fire','pair-cling','pair-burn','pair-torn','pair-cut','serpent-jac','serpent-push','serpent-fire'];
+export const FILES=['pair-gas','pair-move','pair-div','pair-jac','pair-fire','pair-cling','pair-burn','pair-torn','pair-cut','serpent-push','serpent-fire'];
 const H='rgba16float',N=[64,40,44],CELL=.07,ROUNDS=8,SMALL=.5,PINS=24,BODIES=8,TORN=512,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},R=Math.random,pn=()=>R()*2-1,V=(...a)=>new THREE.Vector3(...a);
 /* parts of a body that do not burn: light, glass, what is painted on the air or flies off, birds that only sit there, lanterns that hang there */const NOT=/mouth|eye|puddle|shade|crack|glass|shard|drop|panes|^crow_|^wing_|^lantern_|^post_/;
 // the thrown fire's light and the flash of a caught blow (never both at once, and with shadows); the light of whoever burns
 export const lamps=place=>(place.lights||[]).some(l=>l.fight==='hit')?[{on:new THREE.Object3D(),color:[1,.45,.14],power:1e-3,radius:.12,range:9,kind:'steady',near:.05,each:1,lc:1,skip:[2],air:false,fight:'pair'},{on:new THREE.Object3D(),color:[1,.36,.09],power:1e-3,radius:.20,range:5.5,kind:'steady',near:.05,each:1,shadow:false,air:false,fight:'burns'}].map(l=>({...l,pos:[0,-90,0]})):[];
 // everything the card needs, while the place is being made ready
 export const make=w=>{const g=w.g,U=GPUBufferUsage.UNIFORM,two=(n,f)=>[0,1].map(i=>g.tex('pair '+n+i,N[0],N[1],f,{dim:'3d',d:N[2]})),k=(n,f=n)=>g.kernel('pair '+n,[f]);
- return{V:two('goes',H),G:two('gas',H),P:two('press','r32float'),D:g.tex('pair crowd',N[0],N[1],'r32float',{dim:'3d',d:N[2]}),A:g.buf('pair gas',160,U),move:k('move','pair-move'),div:k('div','pair-div'),jac:k('jac','serpent-jac'),push:k('push','serpent-push'),fire:g.draw('pair fire',['pair-fire'],{targets:[H],cull:'front'}),over:g.draw('pair fire laid over',['serpent-fire'],{targets:[H],blend:'over'}),
+ return{V:two('goes',H),G:two('gas',H),P:two('press','r32float'),D:g.tex('pair crowd',N[0],N[1],'r32float',{dim:'3d',d:N[2]}),A:g.buf('pair gas',160,U),move:k('move','pair-move'),div:k('div','pair-div'),jac:k('jac','pair-jac'),push:k('push','serpent-push'),fire:g.draw('pair fire',['pair-fire'],{targets:[H],cull:'front'}),over:g.draw('pair fire laid over',['serpent-fire'],{targets:[H],blend:'over'}),
   cling:k('cling','pair-cling'),I:g.storage('pair pins',PINS*BODIES*32),S:g.storage('pair flames',PINS*BODIES*32),none:g.storage('pair no list',16),burn:g.draw('pair burn',['pair-burn'],{targets:[H],blend:'over'}),ember:g.draw('pair embers',['pair-burn'],{vs:'vsE',fs:'fsE',targets:[H],blend:'add'}),char:g.draw('pair char',['pair-burn'],{vs:'vsL',fs:'fsL',targets:[H],blend:'over'}),
   torn:g.draw('pair torn',['pair-torn'],{targets:[H],blend:'add'}),T:g.storage('pair sparks',TORN*48),AT:g.buf('pair now',16,U),cut:g.draw('pair cut',['pair-cut'],{targets:[H],blend:'over'}),C:g.storage('pair ways',2*256*16)}};
 
