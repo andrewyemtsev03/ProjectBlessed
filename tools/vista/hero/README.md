@@ -172,16 +172,42 @@ T.state; T.free; T.pace; T.clear();
 - While he is held or in the air `hero.p` is ours and goes up with him, so the camera follows. On the ground he slides by `hero.drive`, which is let go when he is up.
 
 ## The Giant's Bone (bone.mjs)
-First piece: growing, standing, the right hand's sweep and slam. Still to come: crumbling, walk and run, the left hand, both together, the roll, the Thorn-iron blade.
+Longsword right and torch left. Still to come: the dagger as a giant weapon (it would move like the torch now), the Thorn-iron blade in both hands.
 
-| Clip | Seconds | What | Hit | Next from | Roll out until |
-|---|---|---|---|---|---|
-| `bone_grow` | 1.20 | he braces, the arms tear out, the weight drags him down (lowest at .66), he heaves it up. In hand at .90 (`grown`). `grow` of the models goes evenly from 0 at .10 to 1 at .64 s (`clips.bone_grow.grow`) | | .90 | |
-| `bone_idle` | 3.40, loop | wide and low, the blade held out to his right, off the ground | | | |
-| `bone_sweep_r` | 2.15 | all the way round from behind his right to behind his left, breast-high; not followed up he brings it home before him | .645, body | .88 | .50 |
-| `bone_slam_r` | 1.85 | out of the sweep's swing: up, over his head, into the ground. Begins where the sweep is at .88: only play it from there | .685, ground | 1.04 | .54 |
+- `hero.giant=true` with `play('bone_grow')`; `hero.giant=false` with `play('bone_crumble')`. In between he stands (`bone_idle`), walks (`bone_walk`, 1.9 m/s) and runs (`bone_run`, 4.2 m/s) under the weight, without a sprint, and turns no faster than 4.4 radians a second (8 in a blow, 13 in a roll).
+- `hero.blow('r'|'l'|'both')` begins the next blow and gives its name, or null while he cannot yet: ask again. From `chain` to `late` it grows out of the one before, from `home` on it begins afresh.
+- `bone_grow` 1.20 s, in hand at .90 (`grown`); `bone_crumble` 1.00 s. How grown the models are goes evenly over `clips[name].grow` ([.10,.64] and [.68,.14]).
+- The fight draws him 1.1 times as big from the ground up, his bones stay in metres. Rurik's `wear.js` does the same to arms and weapons (`larger`). Whatever does not go through that can use `hero.swell(group)` each step; never both.
 
-- `hero.giant=true` with `bone_grow`, false when it is over: he stands in `bone_idle` and his arms are the clips' alone. There is no way over the ground in the clips and none is asked for.
+What a blow leaves (last column) decides how the next begins; the letter is the end of the clip's name, none = he stands. S: the sweep has thrown him round. G: the sword lies in the ground beside him. T: the torch does. U: the torch's swing has thrown him round the other way. W: both lie in the ground.
+
+| Clip | Seconds | Can still be left until | Hit | Roll from | Next blow from | Afresh from | Leaves |
+|---|---|---|---|---|---|---|---|
+| `bone_sweep_r` | 2.15 | 0.5 | 0.645 | 1 | 0.88 to 1.16 | 1.86 | S |
+| `bone_slam_r_S` | 1.95 | 0.54 | 0.685 | 1.04 | 1.04 to 1.24 | 1.66 | G |
+| `bone_sweep_r_G` | 2.32 | 0.67 | 0.815 | 1.17 | 1.05 to 1.33 | 2.03 | S |
+| `bone_smash_l` | 1.75 | 0.46 | 0.6 | 0.96 | 0.96 to 1.14 | 1.5 | T |
+| `bone_sweep_r_T` | 2.25 | 0.6 | 0.745 | 1.1 | 0.98 to 1.26 | 1.96 | S |
+| `bone_swing_l_T` | 2 | 0.5 | 0.66 | 0.92 | 0.92 to 1.14 | 1.74 | U |
+| `bone_sweep_r_U` | 2.21 | 0.56 | 0.705 | 1.06 | 0.94 to 1.22 | 1.92 | S |
+| `bone_both` | 2.25 | 0.66 | 0.8 | 1.2 | 1.2 to 1.4 | 1.95 | W |
+| `bone_sweep_r_W` | 2.32 | 0.67 | 0.815 | 1.17 | 1.05 to 1.33 | 2.03 | S |
+| `bone_smash_l_S` | 2.07 | 0.78 | 0.92 | 1.28 | 1.28 to 1.46 | 1.82 | T |
+| `bone_smash_l_G` | 1.91 | 0.62 | 0.76 | 1.12 | 1.12 to 1.3 | 1.66 | T |
+| `bone_smash_l_U` | 1.93 | 0.64 | 0.78 | 1.14 | 1.14 to 1.32 | 1.68 | T |
+| `bone_smash_l_W` | 1.93 | 0.64 | 0.78 | 1.14 | 1.14 to 1.32 | 1.68 | T |
+| `bone_both_S` | 2.27 | 0.68 | 0.82 | 1.22 | 1.22 to 1.42 | 1.97 | W |
+| `bone_both_G` | 2.39 | 0.8 | 0.94 | 1.34 | 1.34 to 1.54 | 2.09 | W |
+| `bone_both_T` | 2.37 | 0.78 | 0.92 | 1.32 | 1.32 to 1.52 | 2.07 | W |
+| `bone_both_U` | 2.39 | 0.8 | 0.94 | 1.34 | 1.34 to 1.54 | 2.09 | W |
+| `bone_both_W` | 2.39 | 0.8 | 0.94 | 1.34 | 1.34 to 1.54 | 2.09 | W |
+
+- Right button: sweep, slam, sweep, ... without an end. Left: smash, swing, smash, ... Both: everything over his head and down.
+- `bone_roll`, `bone_hit`, `bone_seized` ... are arms only, laid over his own clips by `pose`. Out of a blow it is `bone_roll_<what it leaves>`: the arms turn from where that has left them.
 - The arms are posed for the giant's lengths and fist (`hold.giant`), written on the turns of his own bones: hang the models on them as Rurik's `wear.js` does and they are where they were set. If a length or the `grip` changes, change it in hold.mjs, giant.mjs and build again.
-- `giant.mjs [regex] [--path]` measures blade, guard and arms against his body and each other, the point, the edge and the feet. `movelook.mjs <folder> bone-sword-near --bone <project with the models>` films it (near, game, side, front).
+- Elbow and forearm are planned over the whole move (`planned`), never from picture to picture. Walk, run and idle must keep nearly the same turn (the build prints `giant arm`), else the arm folds when they are mixed.
 - A key with `_:1` moves only what it names; everything else goes on its way past it.
+- `giant.mjs [regex] [--path]` measures the clips: blade, guard and arms against his body and each other, the point, the edge, the feet. `HERO_DRAFT=<file> HERO_DRAFT_OF=<regex>` for build.mjs and giant.mjs does a few clips in seconds and leaves hero.glb alone.
+- `giantgame.mjs --bone <project with the models> "grow,r,r,at:1.04,roll:0:-1,done" ...` measures the seams between moves in the running fight. `movelook.mjs <folder> bone-sword-near --bone <...> --do <the same words>` films them (near, game, side, front; `--foe pack`: the court, open ground).
+- **A blow broken off** (struck, or a roll out of the wind-up): `lets()` and `lower()` in hero.js. Every joint of both arms turns about the upright, always round the front of him, and only what is left is mixed; the farther the blade has to come, the longer it takes (.2 to .4 s). Mixed joint by joint the blade took the short way, 4 m under the ground. While it comes home he turns more slowly, and the lean the fight gives him under a blow (fight.js, `pose`) is not taken on (`upright()`).
+- `giantgame.mjs --bone <...> --suite wound | hurt | roll [--part 1/2] [--hz 30,60,120] [--raise 0,1]` breaks every blow off at 56 moments and measures the points themselves, once a picture: how far they go, how low they get. `wound` is the fight's own blow (knock, stop, turn), `hurt` only the clip, `--raise 1` with the ground correction of wear.js. It ends with 1 if a point goes more than .25 m under the ground or faster than 150 m/s (230 in a roll). `--trace 1` prints where the points are. `--steps 1` prints how far the point goes from picture to picture. Run `--part 1/4` to `4/4` one after the other, never in the background of a shell that may end first: a killed run leaves the browser lock behind. After `--limit` seconds (40) it closes by itself and names what it has not measured. Stills of a sweep broken off at .88 s: `shots/bone-interrupted-*.jpg`.
