@@ -6,12 +6,14 @@ from scipy.ndimage import gaussian_filter,maximum_filter
 from noise import ns,fbm
 ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x)-a)/(b-a),0,1))
 # (height of its thickest place, where round the arm, how far out, how long toward the shoulder, how long toward the hand, how broad: the higher the narrower)
+MORE=1.42# the big ones, all at once: it has to look like the arm that lifts seven metres of steel
 BELLY={'r':[(.075,20,.078,.080,.120,1.1),(.415,122,.056,.120,.105,1.6),(.300,292,.046,.130,.150,1.5),(.350,205,.020,.110,.120,2.),(.745,62,.050,.095,.170,1.7),(.800,196,.046,.105,.170,1.5),(.770,318,.024,.080,.180,2.),(.640,302,.040,.050,.055,3.),(.625,28,.016,.045,.05,4.),(.625,206,.018,.045,.05,4.)],
  'l':[(.080,28,.076,.085,.120,1.1),(.395,116,.060,.115,.115,1.6),(.320,298,.044,.140,.140,1.5),(.330,210,.022,.110,.120,2.),(.760,54,.046,.100,.180,1.7),(.790,202,.050,.105,.160,1.5),(.780,322,.022,.080,.170,2.),(.640,300,.042,.050,.055,3.),(.625,30,.018,.045,.05,4.),(.625,210,.016,.045,.05,4.)]}
 def bellies(W,side,out,end):
  """W: corners; out(y): where the middle of the arm lies there; end: from here on nothing is touched (the hand)"""
  y=W[:,1];x=W[:,0]-out(y);z=W[:,2];r=np.hypot(x,z)+1e-9;d=np.zeros(len(W))
  for y0,a,k,u,v,p in BELLY[side]:
+  k*=MORE if y0>.2 and abs(y0-.63)>.03 else 1.08
   a=np.radians(a);c=np.clip((x*np.cos(a)+z*np.sin(a))/r,0,1);h=y-y0;d+=k*c**p*np.exp(-(h/np.where(h<0,u,v))**2)
  # what lies deep moves with what lies over it
  k=d*np.minimum(r/.09,1.15)*ss(end,end-.10,y);return W+np.stack([x/r*k,0*k,z/r*k],1)

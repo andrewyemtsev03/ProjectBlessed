@@ -1,19 +1,21 @@
 # The Giant's Bone: the arms and the grown weapons
 
-**State (2026-12-29).** `longsword.glb` is approved and unchanged. `arm-r.glb` is made anew: separate bellies, black gaps, bare elbow, tendons as cords of their own. `arm-l.glb` comes out of the same scripts. `torch.glb`, `dagger.glb` and `thornblade.glb` are saved working states, not yet looked at in motion: names, frames and nodes are fixed, their surfaces are not.
+**State (2026-12-29).** `longsword.glb` is approved and unchanged. Both arms are made anew: separate bellies, black gaps, bare elbow, tendons as cords of their own. The torch, the dagger and the Thorn-iron blade are finished and looked at in the giant's fists. Names, frames, joints and nodes are fixed.
 Metres, no light in them, no glow. How it is worn: `tools/vista/bone/wear.js` (a working pattern of everything below, no rules and no effects in it). Pictures: `tools/vista/bone/shots/`.
 
 | File | Size | Triangles | Pictures |
 |---|---|---|---|
-| `arm-r.glb`, `arm-l.glb` | shoulder to elbow .640, elbow to wrist .660, shoulder to knuckles 1.73 | ARM_R, ARM_L | 2048: colour (alpha = order of growing), normal, ORM |
+| `arm-r.glb`, `arm-l.glb` | shoulder to elbow .640, elbow to wrist .660, shoulder to knuckles 1.73 | 22,917 and 22,814 | 2048: colour (alpha = order of growing), normal, ORM |
 | `longsword.glb` | 6.5: pommel -.67, grip -.30 to .27, guard 1.54 across, striking part of the blade 1.15 to 5.87 | 24,827 | the same |
-| `torch.glb` | about 4: burning end at 3.52; node `flame` | TORCH_ | the same |
-| `dagger.glb` | about 3: point at 2.67 | DAGGER_ | the same |
-| `thornblade.glb` | about 6.9: point at 6.00; node `left` for the second fist | THORN_ | the same |
+| `torch.glb` | about 4: burning end at 3.52; node `flame` | 23,633 | the same |
+| `dagger.glb` | about 3: point at 2.67 | 14,580 | the same |
+| `thornblade.glb` | about 6.9: point at 6.00; node `left` for the second fist | 39,489 | the same |
+
+On screen together: both arms, longsword and torch 94,191 triangles; both arms and the Thorn-iron blade 85,220 (limit 120,000).
 
 ## The weapon
 Frame like his own weapons in `../../weapons/`: the middle of the grip at the origin, blade along +Y, its flat to +Z. The node's `extras`: `base`, `tip` (where the blade strikes, grown), `was` (the same two on his own sword), `grip` (half the thickness of the grip, made for the giant's fist). It hangs at 0,0,0 without a turn on the node `grip` of the arm.
-- `torch.glb`: the node `flame` is the middle of the burning coal (`extras`: `small` = its place at size 0, `radius`, `height`). His `H.torch` belongs .21 above it; `wear.js` also makes the fire itself larger.
+- `torch.glb`: the node `flame` is the middle of the burning coal (`extras`: `small` = its place at size 0, `radius`, `height`). His `H.torch` belongs .21 above it; `wear.js` also makes the fire itself 3.6 times as large and the torch's lamp 3 times as strong (range x 1.7): the flame is four metres from the arms, with his small torch's light they stand in the dark.
 - `thornblade.glb`: `extras.two`; the right fist at the origin, the left one at the node `left`, .44 below it.
 
 ## The arm
@@ -23,7 +25,7 @@ How each bone follows his (all turns in the world, `qX` = the turn of his bone X
 
 | Bone | Its place | Its turn |
 |---|---|---|
-| `cap` (what lies over the shoulder) | his `RightArm` | 60 % of the way from `q(RightShoulder)` x rest turn of `RightArm` to `q(RightArm)` |
+| `cap` (what lies over the shoulder) | his `RightArm` | 60 % of the way from `q(RightShoulder)` x rest turn of `RightArm` (`HOME` in `wear.js`, for both sides) to `q(RightArm)` |
 | `upper` | his `RightArm` | `q(RightArm)` |
 | `fore1`, `fore2`, `fore3` | end of the bone before it (own lengths, not his) | `q(RightForeArm)` and then .17, .50, .83 of the turn of his hand about the length of the forearm (the twist part of `q(RightForeArm)^-1 q(RightHand)` about Y). That is what keeps it from wringing |
 | `wrist` | end of `fore3`, along `q(RightForeArm)` | `q(RightHand)` |

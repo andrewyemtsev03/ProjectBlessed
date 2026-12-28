@@ -42,9 +42,11 @@ elif name[:3]=='arm':
  band=gaussian_filter(np.bincount(use,Q['cord'][q]>0,S*S).reshape(S,S),1.).ravel()[use]/np.maximum(gaussian_filter(np.bincount(use,minlength=S*S).astype('f4').reshape(S,S),1.).ravel()[use],1e-3);flat=unpack('flat');flat/=np.linalg.norm(flat,axis=1,keepdims=True)+1e-9
  up=np.clip(crack,0,1);dn=ss(-.05,-.75,crack);f1=ns(PP,(150,9,150),58);f2=ns(PP,(300,22,300),57);pale=ss(2.15,1.70,blur(rg,1.))*ss(.055,.16,blur(lum,1.))
  cf=mix(C*np.array([.98,.80,.74]),lum[:,None]*np.array([1.22,.96,.72]),.24+.46*pale)*(np.minimum(np.clip(hi,.5,1.35)**.42,1.12)*(.60+.40*g1+.08*up+.26*pale))[:,None]*(.80+.26*f1+.16*f2)[:,None]
+ # it has to stand out from burnt ground at night: what is raised is lighter than the generation had it, the gaps are not
+ cf=cf*(1.14+.62*ss(-.35,.45,crack)*(1-deep))[:,None]
  # old blood gone black, and places where it has dried to ash
  cf=mix(cf,cf*np.array([.46,.40,.40]),.85*ss(.50,.70,fbm(PP,(4.2,2.2,4.2),59)));cf=mix(cf,lum[:,None]*np.array([.98,.90,.80])*1.05,.45*ss(.56,.72,fbm(PP,(7,3,7),60)))
- k=(.34+.80*f1+.62*f2)*(.55+.70*ss(.40,.98,AO))*(.70+.55*g1);ct=np.array([[.222,.150,.086]])*k[:,None];ct=mix(ct,np.array([.330,.262,.172]),.50*ss(.80,1.02,AO)*ss(.50,.80,f1*.6+g2*.4));ct=mix(ct,np.array([.070,.026,.016]),.72*ss(.46,.68,fbm(PP,(9,5,9),61)));cf=mix(cf,ct,band)
+ k=(.34+.80*f1+.62*f2)*(.55+.70*ss(.40,.98,AO))*(.70+.55*g1);ct=np.array([[.300,.220,.138]])*k[:,None];ct=mix(ct,np.array([.330,.262,.172]),.50*ss(.80,1.02,AO)*ss(.50,.80,f1*.6+g2*.4));ct=mix(ct,np.array([.070,.026,.016]),.72*ss(.46,.68,fbm(PP,(9,5,9),61)));cf=mix(cf,ct,band)
  cf=mix(cf,black,np.maximum(deep*.90,dn*.50*(1-band)))*(.84+.32*g2)[:,None];rf=np.clip(.62+.10*band-.12*(hi-1)*(1-band)+.14*deep+.16*(g3-.5)-.10*ss(.5,.8,f1)*(1-pale),.36,.95)
  # BARE BONE
  d1_,_,_=cells(PP,(150,95,150),35);por=ss(.32,.12,d1_)*ss(.45,.68,fbm(PP,(11,9,11),36));cb=mix(np.array([[.335,.285,.205]])*np.ones((len(P),1)),np.array([.455,.410,.320]),ss(.35,.7,g1))*(hi**1.5*(.74+.40*g2))[:,None];cb=mix(cb,np.array([.105,.055,.030]),.62*ss(.50,.72,fbm(PP,(9,7,9),45)));cb=mix(cb,black*1.6,np.clip(ss(.86,.30,AO)+.5*por+.35*dn,0,1)*.86);rb=np.clip(.66-.08*g2+.2*por,.42,.97)
