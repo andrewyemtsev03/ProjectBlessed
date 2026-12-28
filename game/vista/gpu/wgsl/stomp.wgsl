@@ -17,10 +17,10 @@ fn rest(p:vec2f)->vec2f{return vec2f(p.x*A[1].x-p.y*A[1].y,p.x*A[1].y+p.y*A[1].x
 fn high(u:vec2f)->f32{let s=vec2f(textureDimensions(tH));let q=clamp(u*s-.5,vec2f(0.),s-2.);let b=vec2i(q);let f=fract(q);let h=vec4f(textureLoad(tH,b,0).r,textureLoad(tH,b+vec2i(1,0),0).r,textureLoad(tH,b+vec2i(0,1),0).r,textureLoad(tH,b+vec2i(1,1),0).r);return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);}
 @vertex fn vs(v:Vin)->O{var o:O;let id=i32(v.q.x+.5);let nb=i32(v.q.y+.5);let m=row(id,0);let m0=row(id,3);let open=textureLoad(tM,vec2i(6,id),0).x;let near=textureLoad(tM,vec2i(6,nb),0).x;var p=v.p;let rim=(v.q.z<.001&&v.n.w<.5)||(v.n.w>.5&&v.p.y>-.02);
  let u=rest(p.xz)/A[1].z+.5;let h=high(u);/* closed, the pieces lie a finger's breadth over each other; torn open their edge has crumbled away */let g=max(open,near*.8);if(rim){let c=noise(p.xz*1.7).r*.6+noise(p.zx*4.3).g*.4;p+=vec3f(v.n.x,0.,v.n.z)*select(1.,-1.,id==127)*mix(.012,-.075*smoothstep(.25,.75,c)-.004,min(g*1.6,1.));p.y-=g*.055*smoothstep(.3,.8,c);}
- p.y+=h*exp(min(p.y,0.)*3.);let w=at(m,p);let wb=at(m0,p);let y1=at(row(nb,0),vec3f(p.x,h,p.z)).y;
+ p.y+=h;let w=at(m,p);let wb=at(m0,p);let y1=at(row(nb,0),vec3f(p.x,h,p.z)).y;
  o.p=F.uVP*vec4f(w,1.);o.a=F.uVPn*vec4f(w,1.);o.b=F.uPVPn*vec4f(wb,1.);o.w=w;o.r=vec3f(u,-v.p.y);o.e=vec4f(v.q.z,v.q.w,g,select(1.,w.y-y1,v.n.w>.5));o.n=turn(m,vec3f(v.n.x,0.,v.n.z));o.k=vec2f(v.n.w,f32(id));return o;}
-// the bed: worked out on the processor, for it only follows the slabs roughly
-@vertex fn vsB(@location(0) p:vec4f,@location(1) q:vec4f)->O{var o:O;let w=p.xyz;o.p=F.uVP*vec4f(w,1.);o.a=F.uVPn*vec4f(w,1.);o.b=F.uPVPn*vec4f(w.x,p.w,w.z,1.);o.w=w;o.r=vec3f(0.,0.,1.);o.e=vec4f(1.,q.xy,1.);o.n=vec3f(0.,1.,0.);o.k=vec2f(2.,0.);return o;}
+// Keep the bed below the same slope as the slabs, including on the downhill side of the rim.
+@vertex fn vsB(@location(0) p:vec4f,@location(1) q:vec4f)->O{var o:O;let h=high((p.xz-A[0].xz)/A[1].z+.5);let w=p.xyz+vec3f(0.,h,0.);o.p=F.uVP*vec4f(w,1.);o.a=F.uVPn*vec4f(w,1.);o.b=F.uPVPn*vec4f(w.x,p.w+h,w.z,1.);o.w=w;o.r=vec3f(0.,0.,1.);o.e=vec4f(1.,q.xy,1.);o.n=vec3f(0.,1.,0.);o.k=vec2f(2.,0.);return o;}
 struct G{@location(0) a:vec4f,@location(1) b:vec4f,@location(2) c:vec4f,@location(3) d:vec4f,@location(4) e:vec4f}
 // a normal out of a picture laid over any surface
 fn bump(N:vec3f,e1:vec3f,e2:vec3f,u1:vec2f,u2:vec2f,t:vec2f)->vec3f{let r1=cross(e2,N);let r2=cross(N,e1);let T=r1*u1.x+r2*u2.x;let B=r1*u1.y+r2*u2.y;let iv=inverseSqrt(max(max(dot(T,T),dot(B,B)),1e-20));return normalize(N+(T*t.x+B*t.y)*iv);}
