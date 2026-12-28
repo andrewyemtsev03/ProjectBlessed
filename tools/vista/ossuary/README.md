@@ -17,6 +17,12 @@ The bare place of the Bottled Hand, after `design/approved/place-hand-reliquary-
 | 5 | `40_props.py`, `41_webs.py`, `42_props_pack.mjs` | reliquaries, glass and shards, stone feet, bones, cobwebs; writes `props/props.json` |
 | 6 | `place.mjs` | **the dressing, by hand**: edit positions here, run it again. Writes `props/dressing.json` and the blockers, and refuses jars that touch, reach into the disc or cover more than the legs of a hero at the edge of the disc |
 
+**Quality pass (one piece at a time, each finished before the next):**
+- done: 1 the camera side (balustrade, sunken walk, rocks, carved gate); 2 five great jars `jar_great_grip`, `_press`, `_nailed`, `_pray`, `_spider`, each with another hand, on `pedestal_hero` along the near rim (`back()` in `place.mjs`); 4 the broken reliquary (`centre2`: gold, dark red bed, lion feet) and 26 mm thick curved shards, clear on the broad sides and bright at the rims (`see` in `40_props.py`)
+- next: 6 the floor in the middle so dark that enemy and weapons on the ground are hard to read: lift the value of the tiles and calm the blue-black patches, less shard clutter near the fight's lines; 7 the lower corners and the gap in the side cliffs look empty and smeared: rock, roots and bones there instead of bare dark earth, a few lamps between the rocks
+- then: 3 thick lit roots with hair at the edge of the frame; 5 dressing of brick, shelves and near wall
+- Tripo models of this pass (19) are in the tables of `03_models.mjs`; the ones not used yet belong to the steps above. Look: `node tools/vista/gpu/bake.mjs ossuary`, then `node tools/vista/gpu/shot.mjs` with `QUERY=place=ossuary`.
+
 **Check:** `50_check.mjs` (glTF validator packed and unpacked, disc flat and free, names, holes seen by the fight camera from 24 places, and from the same places how much of the hero is in sight with every glass counted as solid). `count.mjs` lists what stands in the room and its cost.
 **Look, all hidden:** `31_shots.mjs <out> all 1600x900`, `32_side.mjs` (the approved picture beside three stills), `sheet.mjs` (single pieces). Stills in `shots/`. `30_view.html?walk` through any static server at the root of the repository: walk through it with WASD, L changes the light. That page is a plain test light, not the game's renderer.
 
@@ -29,9 +35,9 @@ Metres, Y up, the camera looks toward -Z. Bearing 0 is the far side, +90 right, 
 | Low bone shelves | front at radius 12.75, ledge top y 1.28, 0.95 deep |
 | Piers | 14, every 20 degrees from -130 to 130, radius 13.18, 1.0 wide, 6.6 high on the far half (`TALL` in `layout.py`), 5.2 at +-110; the outer two are stumps. Carved brackets for a jar: `CORBEL` in `layout.py`, `corbels` in `anchors.json` (`place.mjs` refuses a jar without its bracket) |
 | Bays | 13 between them: recess 3.44 wide, springing 3.30, apex 5.35, thin shelves at 2.04, 2.78, 3.52; wall to about 6. Above it, on the far half, free wall arches from pier to pier (`ARCH`, apex 8.6), some broken, and broken ribs that lean in to radius 11.4. 0 is the shrine with the great window, its recess is higher (`SHRINE`: springing 2.60, apex 5.62), 80 a niche, -60 broken open by a root, -100 and +-120 fallen |
-| Camera side | wall 0.98 high from bearing 131 round to 229, earth behind it; nothing there hides more than the hero's legs |
+| Camera side | balustrade 0.98 high from bearing 131 round to 229 (carved panels with quatrefoils, posts every 10 degrees), behind it a sunken walk with bones (floor y 0.03, radius 13.3 to 14.8), then rocks with roots and skulls (`ROCK` in `10_build.py`), nearly black beyond radius 19; nothing there hides more than the hero's legs from the game's camera (pitch 38, 20 m) |
 | Top | behind the arches a cliff of nearly black earth up to y 12, a lip of earth at y 11.2 from bearing -103 to 103, outside radius 12; roots hang from it down to y 4.6. Nothing over the disc, open sky in the middle |
-| Way in | bearing 180, 2.5 wide, 5 steps of 0.17 to y 0.85, low arch at radius 14.95, a cutting that has lost its roof so the hero is seen from the start |
+| Way in | bearing 180, 2.5 wide, 5 steps of 0.17 to y 0.85, carved gate at z 17.55 (4.5 high, opening 2.5), the cutting ends in a fall of rock at z 20.5 |
 
 ## For the renderer
 - `floor.glb` `walls.glb` `rim.glb` (earth, roots, broken ribs) are drawn; `walk.glb` is for walking only.
@@ -49,6 +55,6 @@ Metres, Y up, the camera looks toward -Z. Bearing 0 is the far side, +90 right, 
 
 ## The lists
 - `props/props.json`: one entry per piece, name = node name in `file`. `size`, `min`, `triangles`, `low` (name of the light version), `flames` `[{name,pos,candleRadius,flameHeight}]` (pos: end of the wick; also an empty node of that name), `blocks.radius` (only where it stands on the floor), `top` (what a pedestal carries), `kind`, `parts`.
-- `props/dressing.json`: `items` `[{prop,file,position,rotation,scale,group,at,unlit}]`, `lights` `[{at,position,flames}]`: the 131 burning lamps gathered into 18 lights.
+- `props/dressing.json`: `items` `[{prop,file,position,rotation,scale,group,at,unlit}]`, `lights` `[{at,position,flames}]`: the 133 burning lamps gathered into 18 lights.
 - **To smash a jar:** `jar_great`, `jar_tall`, `jar_crown`, `jar_bell`, `jar_small` have `<jar>_broken` (foot, hand and jagged stump) and `<jar>_shards`: every shard and the lid is a node of its own with its origin in its own middle, sitting where it was in the whole glass. Swap the jar for both and throw the shards; there is no jump.
 - **The middle:** `reliquary_shattered` (2.45 m across, blocks radius 1.32) and `reliquary_shattered_shards` (lies flat, blocks nothing), group `centre` in the dressing, `fight.centre_piece` in `anchors.json`. Leave them out if the first blow scatters them.
