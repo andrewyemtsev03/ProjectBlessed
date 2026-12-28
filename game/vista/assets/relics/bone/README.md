@@ -32,7 +32,7 @@ How each bone follows his (all turns in the world, `qX` = the turn of his bone X
 | `thumb1-3`, `index1-3`, `middle1-3`, `ring1-3`, `pinky1-3` | rigid with `wrist` | rigid with `wrist` (rest = the fist) |
 | `grip` (a node, no bone) | in the fist, child of `wrist` | lies as his `hand_r` lies in `RightHand` |
 
-Skin the arm with **dual quaternions** (`wear.js`: `skin()`), not with blended matrices: his elbow bends past a right angle, and matrices would pinch the giant's to a thread there. The arms are two meshes of about 20,000 corners, bent once a picture.
+Skin the arm with **dual quaternions** (`wear.js`: `skin()`), not with blended matrices: his elbow bends past a right angle, and matrices would pinch the giant's to a thread there. The arms are two meshes of about 20,000 corners, bent once a picture: 2 ms of the processor for both in `wear.js` (measured on a busy computer). In the skill that belongs on the graphics card: 21 joints an arm, two vec4 each.
 
 Four things whoever builds the skill has to do on the hero (`wear.js` does them for the pictures, without touching his files):
 1. **His own forearm, hand and sword must not be drawn** while the arm is grown: his elbow is only a third of the way down the giant's upper arm. `wear.js` draws everything from `RightForeArm` down in to the elbow (scale to .03 there, in the matrices of the skin only) and hides `swordMesh`.
