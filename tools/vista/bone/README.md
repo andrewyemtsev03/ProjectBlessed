@@ -12,3 +12,5 @@ No window, no Blender app: Python with `bpy`, `xatlas`, `numpy`, `scipy` and Nod
 8. `python pack.py <name> $W/bake`: writes `game/vista/assets/relics/bone/`. The left arm is worked as a right one until here and turned over.
 
 Looking: `look.py` (a file from any side, no browser), `see.mjs` with `wear.js` (on the hero in the burning field, out of sight), `show.py` (a thing with several materials, as a reference to paint after). In motion, with his swings: `../hero/movelook.mjs <folder> bone-sword-game --bone <this project>`.
+
+`shots/`: `beside-approved` (the approved picture and the same stance in the game), `pair-*` (both arms, longsword, torch; his own clip `bone_idle`), `dagger*`, `thorn-*` (one sword in both fists), `growing` (grow 0, .42, .6, .72, .84, 1), `picture-pose-*`, `overhead` and `stance` (the right arm alone with the longsword). The bakes need about 5 GB: one at a time.
