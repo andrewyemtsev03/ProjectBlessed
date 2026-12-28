@@ -157,6 +157,50 @@ export const JOINT={
   [.27,{y:.53,z:.04,r:[26,-16,0],s:[28,-18,2],h:[-38,28,0],R:[-.52,.0,-.04],Rd:[-.88,.18,-.25],L:[.52,.08,.04],Ld:[.80,.50,-.05]}],
   [.42,{y:.78,z:.05,r:[14,-6,0],s:[18,-8,0],h:[-20,12,0],R:[-.38,-.22,.10],Rd:[-.55,.0,.75],L:[.40,-.14,.16],Ld:[.45,.50,.65],LF:f(.18,.36),RF:f(-.20,-.20,.20),rp:16}],
   [.70,REST]]},
+ // THE STAMP (js/relic-stomp.js: STOMP.lift is `hits` here). He sinks onto his left leg, then all of him goes up: heel off the ground, knee before his chest, what he holds flung high and wide. There he hangs, and still draws himself up a finger's breadth. Then the heel, and hips, shoulders and arms one after the other behind it; he ends low over the bent knee, the other leg long behind him.
+ // At .77 the ground sinks away under him: he drops into his knees once more, holds, and stands up out of it
+ stomp:{one:1,hand:'r',with:null,len:1.85,wind:.47,hits:.60,hold:.09,power:1,on:'ground',cut:.66,flow:1.20,again:1.20,raise:[1.48,1.80],fade:.09,keys:[
+  [0,{...G,y:.90,r:[8,4,0],s:[12,4,0],h:[-14,-4,0],R:[-.34,-.36,.12],Rd:[-.55,-.10,.80],Re:[-.8,-.3,-.3],L:[.34,-.34,.14],Ld:[.50,.15,.80],Le:[.8,-.3,-.3],LF:f(.13,.02),RF:f(-.18,.02),lk:[.30,0,1],rk:[-.16,0,1]}],
+  [.11,{y:.74,x:.05,z:-.05,r:[24,10,-4],s:[26,12,-4],h:[-22,-16,0],R:[-.40,-.32,-.12],Rd:[-.80,-.20,-.40],L:[.42,-.32,-.08],Ld:[.80,.05,-.35],LF:f(.13,-.02),lp:0,lw:16,RF:f(-.18,.10,.16),rp:14}],
+  [.23,{y:.95,x:.07,z:-.05,r:[-4,-4,-5],s:[-8,-8,-5],h:[6,8,0],R:[-.56,.20,-.06],Rd:[-.80,.62,-.25],Re:[-.8,-.2,-.4],L:[.54,.16,-.04],Ld:[.70,.72,-.20],Le:[.8,-.2,-.4],LF:f(.13,-.02,.15),lp:8,RF:f(-.15,.26,.56),rp:16}],
+  [.33,{y:1.04,x:.07,z:-.06,r:[-14,-12,-6],s:[-18,-18,-5],h:[24,20,0],R:[-.50,.44,-.10],Rd:[-.62,.90,-.35],L:[.50,.38,-.06],Ld:[.55,.95,-.25],LF:f(.13,-.02,.20),lp:28,RF:f(-.13,.34,.82),rp:-8}],
+  [.46,{y:1.07,x:.06,z:-.04,r:[-16,-15,-6],s:[-22,-22,-5],h:[34,26,0],R:[-.47,.50,-.14],Rd:[-.55,.92,-.45],L:[.47,.44,-.10],Ld:[.48,.98,-.35],LF:f(.13,-.03,.215),lp:33,RF:f(-.13,.35,.88),rp:-16}],
+  [.545,{y:.96,x:.02,z:.02,r:[6,2,0],s:[-10,-8,0],h:[14,8,0],R:[-.52,.44,-.06],Rd:[-.70,.80,-.20],L:[.52,.38,-.02],Ld:[.62,.85,-.12],LF:f(.14,-.16,.21),lp:34,RF:f(-.13,.32,.52),rp:-10}],
+  [.60,{y:.66,x:-.01,z:.02,r:[24,12,0],s:[14,8,0],h:[-6,-10,0],R:[-.60,.22,.10],Rd:[-.92,.42,.10],L:[.60,.20,.10],Ld:[.88,.52,.10],LF:f(.17,-.46,.17),lp:32,lw:20,RF:f(-.12,.24),rp:0,rw:-6}],
+  [.65,{y:.545,x:-.02,z:.02,r:[34,16,0],s:[34,16,0],h:[-10,-20,0],R:[-.60,-.02,-.12],Rd:[-.92,.12,-.35],L:[.60,-.02,-.10],Ld:[.90,.24,-.32],LF:f(.18,-.54,.17),lp:36}],
+  [.73,{y:.575,x:-.02,z:.02,r:[31,14,0],s:[29,14,0],h:[-22,-18,0],R:[-.60,.05,-.08],Rd:[-.92,.20,-.28],L:[.60,.05,-.06],Ld:[.88,.32,-.25]}],
+  [.83,{y:.49,x:-.02,z:.02,r:[34,17,2],s:[37,18,2],h:[-20,-22,0],R:[-.58,-.10,.0],Rd:[-.90,.05,-.30],L:[.60,-.02,-.02],Ld:[.88,.30,-.28]}],
+  [.96,{y:.535,x:-.02,z:.02,r:[31,14,0],s:[31,15,0],h:[-38,-18,0],R:[-.58,-.08,-.04],Rd:[-.90,.06,-.34],L:[.59,-.04,-.04],Ld:[.88,.26,-.30]}],
+  [1.14,{y:.55,x:-.02,z:.02,r:[30,12,0],s:[30,12,0],h:[-42,-14,0],R:[-.56,-.12,-.06],Rd:[-.88,.0,-.36],L:[.57,-.08,-.04],Ld:[.86,.22,-.30]}],
+  [1.38,{y:.76,x:-.01,z:.02,r:[18,6,0],s:[22,6,0],h:[-30,-6,0],R:[-.40,-.34,.08],Rd:[-.62,-.20,.50],L:[.42,-.28,.12],Ld:[.62,.12,.50],LF:f(.17,-.34,.20),lp:22,lw:10}],
+  [1.60,{y:.92,x:0,z:.02,r:[7,2,0],s:[10,2,0],h:[-12,0,0],R:[-.22,-.44,.14],Rd:[-.34,-.30,.85],L:[.28,-.30,.22],Ld:[.32,.05,.92],LF:f(.16,.0,.17),lp:4,lw:0,RF:f(-.15,.18),rw:0}],
+  [1.85,REST]]},
+ // out of a sprint he cannot simply stand: he throws a foot out before him, sits back against it and skids; then it tips him forward over that foot and he catches himself. The way over the ground is the fight's (fight.js: SPRINT.skid). hero.js plays it by itself (skids), _r with the left foot in front, _l with the right one
+ skid:{hand:'r',with:null,mute:1,len:.66,wind:.0,hits:.10,hold:0,power:.3,on:'ground',cut:.12,flow:.12,again:.12,raise:[.34,.62],fade:.07,keys:[
+  [0,{...G,y:.80,z:.0,r:[20,0,0],s:[20,0,0],h:[-30,0,0],R:[-.44,-.24,.02],Rd:[-.60,-.15,-.60],Re:[-.8,-.2,-.4],L:[.44,-.24,.02],Ld:[.62,.40,-.45],Le:[.8,-.2,-.4],LF:f(.13,.40,.20),lp:-20,RF:f(-.15,-.34,.24),rp:40,lk:[.16,0,1],rk:[-.16,0,1]}],
+  [.09,{y:.70,z:-.20,r:[-12,10,2],s:[-2,12,2],h:[2,-16,0],R:[-.52,-.04,.12],Rd:[-.92,-.22,.10],L:[.50,.10,.20],Ld:[.70,.70,.20],LF:f(.15,.42,.15),lp:-16,lw:6,RF:f(-.19,-.22,.18),rp:24,rw:-20}],
+  [.19,{y:.635,z:-.20,r:[-10,14,2],s:[12,16,2],h:[-10,-22,0],R:[-.54,.02,.10],Rd:[-.94,-.10,.05],L:[.52,.12,.18],Ld:[.76,.64,.16],LF:f(.15,.43,.145),lp:-10,RF:f(-.20,-.20,.17),rp:18}],
+  [.30,{y:.69,z:-.08,r:[8,8,0],s:[22,8,0],h:[-26,-12,0],R:[-.48,-.14,.14],Rd:[-.80,-.05,.50],L:[.46,-.08,.18],Ld:[.60,.50,.55],LF:f(.15,.40),lp:0,RF:f(-.19,-.20,.18),rp:24}],
+  [.42,{y:.84,z:.08,r:[13,2,0],s:[17,2,0],h:[-26,-4,0],R:[-.32,-.36,.14],Rd:[-.50,-.25,.75],L:[.34,-.26,.22],Ld:[.40,.15,.85],LF:f(.15,.30),lw:0,RF:f(-.18,.02,.21),rp:14,rw:0}],
+  [.66,REST]]},
+ // THE KNEEL (the Hanged Man's Hand): the left fist goes up with what he drives into the ground, he hangs over it for a breath, and drops: the left knee and the fist arrive together. He stays on it with his whole weight while the water runs out from under it, it pulls at him, then he pushes himself up. What the left fist holds lies flat along the ground
+ // the fist is on the ground from .42 to 1.30, at [.19,.09,.46] before him (metres: his left, up, forward)
+ kneel:{one:1,hand:'l',with:null,len:2.0,wind:.31,hits:.42,hold:.07,power:1,on:'ground',cut:.50,flow:1.30,again:1.30,raise:[1.62,1.95],fade:.09,keys:[
+  [0,{...G,y:.91,r:[8,0,0],s:[12,0,0],h:[-14,0,0],R:[-.34,-.38,.06],Rd:[-.50,-.10,.70],Re:[-.8,-.3,-.3],L:[.32,-.30,.20],Ld:[.60,.40,.60],Le:[.8,-.2,-.3],LF:f(.14,.02),RF:f(-.17,.06),lk:[.16,0,1],rk:[-.16,0,1]}],
+  [.13,{y:.94,x:-.02,z:-.03,r:[2,8,2],s:[-4,14,3],h:[2,-14,0],R:[-.42,-.28,-.06],Rd:[-.75,-.10,.20],L:[.40,.22,.06],Ld:[.82,.58,.0],LF:f(.14,-.10,.15),lp:10,RF:f(-.17,.16,.20),rp:-4}],
+  [.25,{y:.99,x:-.02,z:.0,r:[-6,14,3],s:[-16,22,5],h:[16,-24,0],R:[-.50,-.12,-.14],Rd:[-.90,.10,-.20],L:[.34,.52,.02],Ld:[.70,.70,-.20],LF:f(.15,-.24,.19),lp:28,RF:f(-.17,.32,.21),rp:-10}],
+  [.31,{y:1.0,x:-.02,z:.03,r:[-6,14,3],s:[-18,24,5],h:[18,-26,0],R:[-.50,-.08,-.16],Rd:[-.90,.14,-.26],L:[.33,.54,.03],Ld:[.70,.70,-.22],LF:f(.15,-.30,.21),lp:36,RF:f(-.17,.36,.17),rp:-6}],
+  [.37,{y:.76,x:.0,z:.02,r:[20,0,0],s:[14,0,0],h:[-6,-4,0],R:[-.52,.10,-.12],Rd:[-.85,.30,-.42],L:[.24,.30,.40],Ld:[.92,.25,.10],LF:f(.15,-.50,.19),lp:48,RF:f(-.17,.36),rp:0}],
+  [.42,{y:.42,x:.03,z:.05,r:[38,-14,0],s:[40,-16,0],h:[-30,18,0],R:[-.46,-.14,-.10],Rd:[-.62,.22,-.76],dw:1,LH:[.19,.09,.46,1],Ld:[.92,.03,.32],LD:1,LF:f(.15,-.68,.16),lp:62,rw:-8}],
+  [.47,{y:.385,x:.03,z:.06,r:[41,-16,0],s:[46,-18,0],h:[-36,20,0],R:[-.44,-.30,-.02],Rd:[-.56,.06,-.84]}],
+  [.56,{y:.415,x:.03,z:.05,r:[39,-14,0],s:[41,-16,0],h:[-56,18,0],R:[-.45,-.26,-.06],Rd:[-.56,.12,-.82]}],
+  [.74,{y:.40,x:.035,z:.06,r:[40,-15,1],s:[44,-18,1],h:[-62,18,0],R:[-.44,-.29,-.03],Rd:[-.55,.08,-.84]}],
+  [.94,{y:.415,x:.03,z:.05,r:[39,-14,0],s:[41,-15,0],h:[-66,16,0],R:[-.45,-.27,-.06],Rd:[-.56,.12,-.82]}],
+  [1.14,{y:.40,x:.03,z:.06,r:[40,-15,1],s:[43,-17,1],h:[-66,17,0],R:[-.44,-.29,-.04],Rd:[-.55,.08,-.84]}],
+  [1.30,{y:.43,x:.02,z:.05,r:[37,-12,0],s:[40,-13,0],h:[-62,14,0],R:[-.44,-.30,-.02],Rd:[-.58,.02,-.78],LH:[.19,.09,.46,1]}],
+  [1.46,{y:.66,x:.0,z:.04,r:[26,-6,0],s:[32,-6,0],h:[-38,8,0],R:[-.42,-.32,.02],Rd:[-.80,-.16,-.20],LH:[.20,.34,.46,0],L:[.32,-.30,.28],Ld:[.70,.20,.60],LD:0,LF:f(.15,-.56,.19),lp:48}],
+  [1.66,{y:.88,x:.0,z:.06,r:[11,0,0],s:[14,0,0],h:[-17,0,0],R:[-.26,-.42,.12],Rd:[-.42,-.36,.76],dw:0,L:[.29,-.30,.24],Ld:[.36,.05,.90],LF:f(.15,-.04,.17),lp:8,RF:f(-.17,.30),rw:0}],
+  [2.0,REST]]},
  // the stagger ring: up on his toes, everything he holds over his head, and down: heel, fists and all his weight arrive at once, he sits on it as wide as he is long, and the ring goes out from under him
  stagger_ring:{one:1,hand:'r',with:null,len:1.05,wind:.10,hits:.27,hold:.09,power:1,on:'ground',cut:.30,flow:.55,again:.55,raise:[.76,1.02],fade:.06,keys:[
   [0,{...G,y:.88,z:-.02,r:[10,0,0],s:[18,0,0],h:[-16,0,0],R:[-.32,-.38,.14],Rd:[-.50,-.10,.80],Re:[-.8,-.3,-.3],L:[.32,-.38,.14],Ld:[.50,.10,.80],Le:[.8,-.3,-.3],LF:f(.17,.10),RF:f(-.18,-.04)}],
@@ -174,6 +218,6 @@ export const JOINT={
 JOINT.torches_1={...JOINT.mill_1,with:'torch',fist:'torch'};JOINT.torches_2={...JOINT.mill_2,with:'torch',fist:'torch'};
 export const joint=(THREE,node,names,S,arm,idle,put,CLIPS,{mirrored})=>{const M=Object.fromEntries(Object.entries(JOINT).map(([n,m])=>[n,{...m,fps:120,events:[]}])),made=grabbed(THREE,node,names,S,arm,idle,M),out={},z=idle(0),ss=w=>{w=Math.max(0,Math.min(1,w));return w*w*(3-2*w)},other=h=>h==='l'?'r':'l',side={l:'left',r:'right'};
  for(const [n,m] of Object.entries(JOINT)){const own=m.hand||'r',frames=made[n].frames,d=m.raise?m.len-m.raise[0]:0;for(const h of m.one?[own]:[own,other(own)]){const l=(h===own?frames:mirrored(frames)).map((p,i)=>{const w=d?ss((i/120-(m.len-d))/(d-1/120)):0;return{q:p.q.map((q,k)=>q.clone().slerp(z.q[k],w)),h:p.h.clone().lerp(z.h,w)}}),N=l.length-1;
-   out[m.one?n:n+'_'+h]={...(m.part?{only:m.part}:{}),at:t=>l[Math.min(N,Math.round(t/m.len*N))],len:m.len,fps:120,torch:0,fade:m.fade,raise:m.raise,own:[...(m.blade===false||m.on!=='body'||n==='cross_caught'?[]:[{t:m.hits,name:'strike_hits',side:side[h]}]),{t:m.hits,name:'impact',side:side[h],strength:m.power,hold:m.hold,on:m.on}],timing:{wind:m.wind,hit:m.hits,cut:m.cut,dodge:m.dodge??m.flow,chain:m.again,end:m.len},lunge:m.lunge&&{from:m.lunge[0],to:m.lunge[1],metres:m.lunge[2]},
-    extra:{hand:h,whole:true,...(m.part?{part:false}:{}),...(m.gone?{gone:m.gone}:{}),weapon:m.with||undefined,fist:m.fist,flow_from:m.flow,again_from:m.again,impact:{t:m.hits,hold:m.hold,strength:m.power,on:m.on}}};}}
+   out[m.one?n:n+'_'+h]={...(m.part?{only:m.part}:{}),at:t=>l[Math.min(N,Math.round(t/m.len*N))],len:m.len,fps:120,torch:0,fade:m.fade,raise:m.raise,own:m.mute?[]:[...(m.blade===false||m.on!=='body'||n==='cross_caught'?[]:[{t:m.hits,name:'strike_hits',side:side[h]}]),{t:m.hits,name:'impact',side:side[h],strength:m.power,hold:m.hold,on:m.on}],timing:{wind:m.wind,hit:m.hits,cut:m.cut,dodge:m.dodge??m.flow,chain:m.again,end:m.len},lunge:m.lunge&&{from:m.lunge[0],to:m.lunge[1],metres:m.lunge[2]},
+    extra:{hand:h,whole:true,...(m.part?{part:false}:{}),...(m.gone?{gone:m.gone}:{}),weapon:m.with||undefined,fist:m.fist,flow_from:m.flow,again_from:m.again,...(m.mute?{}:{impact:{t:m.hits,hold:m.hold,strength:m.power,on:m.on}})}};}}
  return out};
