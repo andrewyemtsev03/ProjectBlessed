@@ -14,6 +14,7 @@ When he is dead his bell stays on the ground. Strike it: it rings, hops and roll
 | `js/fight-bellwraith.js` | everything of the Bellwraith: rules, mind, bell, ring, sounds, stand-in |
 | `js/fight-wheel.js`, `snd/fight/wheel/` | everything of the Broken Wheel |
 | `js/fight-crow.js`, `snd/fight/crow/` | everything of the Scythecrow |
+| `js/field-crows.js` | the planted Scythecrow: the five round the serpent, and what the one in the field does |
 | `js/fight-door.js`, `snd/fight/door/` | everything of the Last Door (his beam in the air is drawn by `js/lastdoor-light.js`) |
 | `js/fight-hand.js`, `snd/fight/hand/` | everything of the Bottled Hand |
 | `js/fight-lady.js`, `snd/fight/lady/` | everything of Our Lady: rules, mind, sounds, and the list of what she tells a renderer. `js/fight-lady-fx.js`: simple stand-ins for that on this page. `js/fight-choir.js`: the bare floor her rules are tested on without a crypt; no player is sent there |
@@ -104,6 +105,16 @@ Rules and times are the painted game's (`WHEEL` in `brokenwheel.js`). Added for 
 Rules and times are the painted game's (`CROW` in `crow.js`): 820 health, drill 1 s, turn .66 s, steel between 1.42 and 2.85 m and nothing inside, stuck 1.5 s and half as much damage again; below half .9, .65 and .6 s, and every other turn is followed by a leap. The two pale lines on the stone (`fx.band`) lie at exactly 1.42 and 2.85 m. As in the painted game the hero has a girth of .3, so his middle is cut from 1.35 to 2.97 m.
 
 Added for this place. He stands on one point, so he only ever sets it down on firm stone with half a metre around it: he never leaps or hops over the edge, and nothing can push him off while he lives. The edge is the hero's danger: the cut throws him, and that may be over it, and so may his own roll. The killing stroke throws the Scythecrow (more gently than in the painted game, 9/9 instead of 19/11, or he would always end in the crevasse); if his middle comes down with less than half a metre of stone around it he slides over the lip and burns on his way down. On the narrow bridge he looks for a landing place up to 60 times instead of 14, or he would hop on the spot every third time. The first drill of a fight is never a lie.
+
+**Planted, on `gpu-fight.html`** (`js/field-crows.js`). All of the above holds at the shrine of `fight.html`. In the field he is a dead effigy on a stake that never hops, leaps, follows or begins: `Rooted` in `fight-crow.js` (820 health, his bar from the first blow on, whole again once he is left beyond 20 m), and five more stand in the wheat round the serpent (`SITES`, `Crows`; no bar, cannot be killed, no part of her targets, bar or victory).
+
+- Only a weapon's own stroke, or the gout at the end of a torch's, sets him off (`byHand`). Relics, rings and burning move his cloth and no more. One blow, one turn, one cut at most; blows during the turn neither start it again nor wait their turn. With the blow he strains against his stake at once, for .18 s, and it creaks (`TRAP.strain`, Otto's `drill_quick` run through in that time); then he is let go. He can be struck into motion again 1.10 s after the blow (`TRAP.again`).
+- The steel is where one sees it: the two blade tips are asked every moment, from the stake out to the tip, so nothing is quiet under his hat: from .5 to 2.7 m all are cut (`over()` of his body, which spares the ring inside 1.42 m, is not asked). It is at whoever struck him .50 to .54 s after the blow on the fight's clock, from every side (the stake is wound back or helped along while it gathers way), 26 damage. In real time, with the hit stop of the blow: dagger .57 s, longsword .62, Thorn-iron .65, charged .67 to .73. The crossed longsword and dagger turn it if they are raised .25 to .45 s after the blow.
+- **The roll.** From the blow until the steel has passed, `F.slips` lets the hero leave any stroke for a roll (one condition in `fight.js`: `can`) and his breath for one is there. A roll begun after the blow has answered that turn, whichever way it goes. None of the hero's own times is changed, and everywhere else a heavy stroke binds him as before.
+- When the serpent's body comes over a stake it is bent down under her and slowly rises again (`press`). That never sets it off.
+- His target says `planted: true`: whatever looks for an enemy can pass him over.
+
+Tests and films: `tools/vista/crow/planted.mjs`, `planted-film.mjs`, `planted-stills.mjs`.
 
 ## The Last Door
 

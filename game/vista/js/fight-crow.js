@@ -3,20 +3,20 @@
 // New here is only what the place asks for: the edge of the stone. He needs firm ground for his stake, so no hop and no leap of his ever ends beside it: he will not throw himself off, and he cannot be pushed off. The cut can throw YOU over. The killing blow throws him, and that may be over the edge too; then he burns on his way down.
 // Mind: rules, and what the place does about them, all through fight-fx.js with plain numbers. cast: his body (Otto's scythecrow.js, unchanged). Sound: his own recordings. The interface is fight-foe.js. No shader and nothing of WebGL in here.
 import * as THREE from 'three';
-import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {createScythecrow,CROW} from './scythecrow.js';
+import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {createScythecrow,CROW} from './scythecrow.js';import {Planted,effigy} from './field-crows.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),mix=(a,b,k)=>a+(b-a)*k;
-const W=CROW,DEEP=15/* how things fall into the crevasse here */;let HOME=[-3.6,-2.0,1.05]/* at the shrine's end of the bridge, facing whoever comes over it. A place of his own says itself where he sleeps (home), where the hero stands (spots), and has no edge to fall from */;
+const W=CROW,DEEP=15/* how things fall into the crevasse here */;let HOME=[-3.6,-2.0,1.05]/* at the shrine's end of the bridge, facing whoever comes over it. A place of his own says itself where he sleeps (home), where the hero stands (spots), and has no edge to fall from */,rooted=false;
 export const look={crow:{eyes:{full:3.4,color:[1,.20,.018]},burn:{full:15,color:[1,.36,.07]},range:9}};
 
 /* ---- his body, his lamp, his crows ---- */
-export async function cast({ctx,place}){if(place.home){HOME=place.home;stage.spots=place.spots;stage.closed=true}const c=stage.enemy=await createScythecrow({assets:ctx.assets});stage.real.enemy=true;stage.size=1;tame(c);const l=look.crow;return[{...c.lamp,color:[...l.eyes.color],power:1e-3,full:1,range:l.range,wide:true,fight:'foe'}]}
+export async function cast({ctx,place}){rooted=place.id==='field'/* there he is a dead effigy on his stake: Rooted, below */;if(place.home){HOME=place.home;stage.spots=place.spots;stage.closed=true}const c=stage.enemy=await(rooted?effigy(ctx):createScythecrow({assets:ctx.assets}));stage.real.enemy=true;stage.size=1;if(!rooted)tame(c);const l=look.crow;return[{...c.lamp,color:[...l.eyes.color],power:1e-3,full:1,range:l.range,wide:true,fight:'foe'}]}
 export const enter=w=>{stage.enemy.enter(w);stage.enemy.live=null;/* his lamp is turned up and down by lamps() below */for(const n of stage.enemy.root.children)if(n!==stage.enemy.roost)prime(w,n)/* his crows stay black */};
 // His own two crows fly off and are gone. For the fight they stay: as long as c.ring {x,y,z} is set they wheel around it, and burst apart when c.scare() is called. His own code goes on flapping their wings
 const tame=c=>{const own=c.fowl.bind(c);c.ring=null;c.scare=()=>{for(const b of c.crows)if(b.c){b.t=0;const l=Math.hypot(b.c.p.x-c.ring.x,b.c.p.z-c.ring.z)||1;b.c.v.x+=(b.c.p.x-c.ring.x)/l*3.5+pn();b.c.v.z+=(b.c.p.z-c.ring.z)/l*3.5+pn();b.c.v.y+=2.6;b.c.hot=1}};
  c.fowl=dt=>{const O=c.ring;for(const b of c.crows)if(!O||b.mode!=='fly')b.c=null;else{b.c??={p:b.p.clone(),v:b.v.clone(),dir:b.i?1:-1,hot:1,bank:0};b.t=Math.min(b.t,5)}own(dt);if(!O)return;for(const b of c.crows){const q=b.c;if(!q)continue;q.hot*=Math.exp(-dt*.9);const X=q.p.x-O.x,Z=q.p.z-O.z,a=Math.atan2(X,Z)+q.dir*.75,r=4.6+b.i*1.3+1.6*q.hot,t=c.clock,tx=O.x+Math.sin(a)*r-q.p.x,ty=O.y+3.3+b.i*.7+.7*Math.sin(t*.9+b.i*2)+1.2*q.hot-q.p.y,tz=O.z+Math.cos(a)*r-q.p.z,l=Math.hypot(tx,ty,tz)||1,sp=5.4+3.4*q.hot,k=1-Math.exp(-dt*(b.t<.6?1.2:2.8));
   q.v.x+=(tx/l*sp+c.wx*.25-q.v.x)*k;q.v.y+=(ty/l*sp-q.v.y)*k;q.v.z+=(tz/l*sp+c.wz*.25-q.v.z)*k;q.p.addScaledVector(q.v,dt);const y=Math.atan2(q.v.x,q.v.z),e=turn(y,b.yaw);b.yaw+=e*(1-Math.exp(-dt*9));q.bank+=(cl(-e*5,-.9,.9)-q.bank)*(1-Math.exp(-dt*5));b.p.copy(q.p);b.v.copy(q.v);b.roll=q.bank;b.pitch=-Math.atan2(q.v.y,Math.hypot(q.v.x,q.v.z))*.55;b.g.position.copy(q.p);b.g.rotation.set(b.pitch,b.yaw,b.roll)}}};
 
-export class Mind extends Foe{
+class Hopper extends Foe{
  constructor(F){super(F);this.max=W.hp;this.words.over=['Only straw','Press R to fight him again'];this.first=false;const b=this.body;for(const k of b.clips)this.E[k]=k;b.ground=(x,z)=>this.floor(x,z);b.push=(p,r)=>this.off(p,r);b.onEvent(e=>this.heard(e));
   // thrown, he flies as his own code has it. Out over the crevasse he falls as things fall here, so that the eye can follow him down
   const fall=b.fall.bind(b);b.fall=(T,h)=>{this.high=T.p.y;fall(T,h);if(!T.deep&&T.v.y<2&&this.arena.air(T.p.x,T.p.z,this.f.y))T.deep=true;if(T.deep){T.v.y=Math.max(T.v.y+(34-DEEP)*h,-9.5);T.v.x*=1-2.4*h;T.v.z*=1-2.4*h}}}
@@ -178,6 +178,28 @@ export class Mind extends Foe{
   // stuck, he stands out against the night more than ever: that is the opening
   return[l]}
 }
+
+/* ---- planted in the burning field (WebGPU page only): he never leaves his stake and never begins. A stroke of a weapon into him is answered by one turn (field-crows.js: Planted, the same as the five round the serpent), and then he stands still. He has his 820, and the last stroke throws him as before ---- */
+class Rooted extends Hopper{
+ constructor(F){super(F);const [x,z,face]=HOME,b=this.body,g=b.ground;this.stake=new Planted(F,b,{x,z,face,id:'enemy'},{struck:()=>this.go('spin'),still:()=>this.go('stand')});b.ground=g}
+ reset(){const [x,z,face]=HOME;this.F.f={x,z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,len:9,dead:false,r:.42,gone:0,cool:0};this.stake?.reset()}
+ get fury(){return false}open(){return false}shove(){}
+ mid(){return 1.35}
+ // struck from close by or far off, by whatever: the harm is his to bear, and what follows from it the stake's
+ target(){return{...super.target(),made:'wood',planted:true}}
+ suffer(b){const f=this.f;if(f.dead)return;f.hp-=b.dmg;this.note('bite',{dmg:b.dmg,soft:false});if(f.state==='sleep')this.meet();if(f.hp<=0){this.cut(new THREE.Vector3(b.p[0],this.F.pos.y+this.mid(),b.p[2]),b.way,b.crit,b.strike.dir);this.stake.free();this.stake.t=null;return this.kill()}this.stake.struck(b)}
+ heard(e){if(this.f?.dead)super.heard(e)/* standing, the stake tells of itself */}
+ wake(){this.meet()}
+ meet(){this.go('stand');if(!this.told.met){this.told.met=1;this.hud.caption('Scythecrow','Strike him and the whole stake turns once. Roll the moment your blow lands.',6)}}
+ afire(dmg){const f=this.f;if(f.dead||f.state==='sleep')return;f.hp=Math.max(1,f.hp-dmg)}
+ parried(){this.stake.parried()}
+ // a fight one leaves starts over: he is whole again when the hero has gone or fallen
+ step(dt){const f=this.f,p=this.pos;f.st+=dt;if(f.dead)return this.drift(dt);if(f.state!=='sleep'&&!this.stake.turning&&(this.F.fallen||Math.hypot(p.x-f.x,p.z-f.z)>W.lose)){this.note('home');this.reset();return}this.stake.step(dt)}
+ show(raw,dt){if(this.f.dead)super.show(raw,dt)}
+ bulk(){return{...super.bulk(),see:undefined}}
+ lamps(){const l=this.lb,X=this.fx,L=look.crow,b=this.body,h=b.burning.heat,n=X.now;l.color.splice(0,3,...L.burn.color);l.up=h*(.92+.13*Math.sin(n*7.3)*Math.sin(n*3.1)+.09*Math.sin(n*17.7))*L.burn.full;if(this.slot===undefined||l.slot>=0)this.slot=l.slot;l.slot=l.up>.02?this.slot:-1;return[l]}
+}
+export const Mind=function(F){return rooted?new Rooted(F):new Hopper(F)};
 
 /* ---- his sounds: straw, old wood, wet stone, dragged steel, wings. The takes, their loudness and pitch are what the painted game plays ---- */
 export class Sound extends FightSound{
