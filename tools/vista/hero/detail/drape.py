@@ -42,6 +42,9 @@ def fall(P,F,pin,over,frames=60,**o):
         h=c.vertex_groups.new(name='stiff');[h.add([int(i)],float(v),'REPLACE') for i,v in enumerate(o['stiff']) if v>0]
     q=c.modifiers.new('Cloth','CLOTH');s=q.settings;s.quality=o.get('quality',5);s.mass=o.get('mass',.0004*1000*.001*0+.25);s.air_damping=o.get('air',1.5);s.tension_stiffness=s.compression_stiffness=o.get('tension',18);s.shear_stiffness=o.get('shear',6);s.bending_stiffness=o.get('bend',.6);s.tension_damping=s.compression_damping=6;s.shear_damping=4;s.bending_damping=.6;s.vertex_group_mass='pin';s.pin_stiffness=1
     s.shrink_min=o.get('shrink',0)
+    if o.get('air_in'):s.use_pressure=True;s.uniform_pressure_force=o['air_in']# stiff leather does not fall flat on the calf
+    if o.get('rest') is not None:# cut larger one way than the other: the shape it would have lying flat
+        c.shape_key_add(name='as hung');z=c.shape_key_add(name='as cut');z.value=0;z.data.foreach_set('co',B(np.asarray(o['rest'],float)).astype(np.float32).ravel());s.rest_shape_key=z
     if o.get('stiff') is not None:s.vertex_group_bending='stiff';s.bending_stiffness_max=o.get('bend',.6)*o.get('hem',12)
     k=q.collision_settings;k.distance_min=o.get('gap',.004);k.collision_quality=o.get('cq',2);k.use_self_collision=o.get('self',True);k.self_distance_min=o.get('selfgap',.0045);k.self_friction=6;q.point_cache.frame_end=frames+2
     dg=None
@@ -109,13 +112,13 @@ def hung(name,R,C,c0,c1,r0,ends,seed,folds,deep,over,frames,lift=0,torn=0,**o):
     k=2*np.pi*folds*(u+.045*np.sin(u*11+seed)+.022*np.sin(u*27+1.3*seed)+.020*np.sin(r*.45+u*9+seed)*ss(1,7,r));A=deep*(.35+.65*ss(0,5,r-r0))*(.55+.45*np.sin(u*17+seed*2.1)**2+.35*np.sin(u*7+seed));c=c+(.16*np.sin(2*k+.6)*ss(0,3,r-r0));wave=np.sin(k+.35*np.sin(r*.8+u*7))*(.75+.25*np.sin(u*31+seed))
     P=sheet(np.clip(c,0,12),r);q=1e-2;n=np.cross(sheet(np.clip(c+q,0,12),r)-sheet(np.clip(c-q,0,12),r),sheet(np.clip(c,0,12),r+q)-sheet(np.clip(c,0,12),r-q));n/=np.linalg.norm(n,axis=-1)[...,None]+1e-9;n*=np.sign((n*[0,0,-1]).sum(-1).mean());P=P+n*(wave*A+lift+A*.4)[...,None]
     P=outside(P,.010);pin=np.zeros((R,C));pin[r<=r0+.35]=1;F=net(R,C);uv=along(P);uv[...,0]=along(P*[1,0,1])[...,0];Q=fall(P.reshape(-1,3),F,pin.ravel(),over,frames,name=name,**o);save(name,soften(Q,F),F,(R,C),uv,cr=np.stack([c,r],-1).reshape(-1,2).astype(np.float32))
-def cape():hung('cape',96,170,-.1,12.1,-.55,lambda u:11.0+.55*np.sin(u*np.pi*3+3.4)-.3*np.cos(u*np.pi*2)+.45*np.cos(u*np.pi*9+1),5,8,.040,[dummy(arms=0)],40,bend=3,self=False,torn=1.)
+def cape():hung('cape',96,170,-.1,12.1,-.55,lambda u:11.0+.55*np.sin(u*np.pi*3+3.4)-.3*np.cos(u*np.pi*2)+.45*np.cos(u*np.pi*9+1),5,6.2,.062,[dummy(arms=0)],40,bend=4,self=False,torn=1.)
 def tier():# a second, shorter cloth over the cape. It sinks into the folds under it, a little less deep than they are
     from scipy.ndimage import maximum_filter,gaussian_filter,map_coordinates as M;d=np.load(f'{OUT}/cape.npz');R0,C0=d['G'];X=d['P'].reshape(R0,C0,3).astype(float);cr=d['cr'].reshape(R0,C0,2);S=sheet(np.clip(cr[...,0],0,12),cr[...,1])
     from scipy.interpolate import griddata;g=np.stack(np.meshgrid(np.linspace(-.5,9,120),np.linspace(0,12,240),indexing='ij'),-1);q=1e-2;c,r=g[...,1],g[...,0];n=np.cross(sheet(np.clip(c+q,0,12),r)-sheet(np.clip(c-q,0,12),r),sheet(c,r+q)-sheet(c,r-q));n/=np.linalg.norm(n,axis=-1)[...,None]+1e-9;n=np.stack([gaussian_filter(n[...,a],(3,8)) for a in range(3)],-1);n*=np.sign((n*[0,0,-1]).sum(-1).mean())
     off=np.stack([griddata(cr.reshape(-1,2)[:,::-1],(X-S)[...,a].ravel(),g.reshape(-1,2),'nearest').reshape(g.shape[:2]) for a in range(3)],-1);out=(off*n).sum(-1);env=gaussian_filter(maximum_filter(out,(7,11)),(3,4))+.004;low=gaussian_filter(out,(3,2));out=np.maximum(env*.30+low*.70,out+.006)
     R,C=46,150;u=np.linspace(0,1,C);c=.35+11.3*u;e=5.0+1.5*np.sin(u*np.pi*2+2.4)+.9*np.cos(u*np.pi*5)+rough(u*13,23,1)*.6+rough(u*37,24,1)*.42+rough(u*90,25,1)*.2-1.6*np.clip(rough(u*21,26,1)-.4,0,1);t=np.linspace(0,1,R)[:,None];r=-.5+(e+.5)*t;c=np.broadcast_to(c,(R,C))
-    at=np.stack([(r+.5)/9.5*119,c/12*239]).reshape(2,-1);h=M(gaussian_filter(out,(1,1.5)),at,order=1).reshape(R,C)+.011*(1+np.sin(2*np.pi*5.4*(u+.03*np.sin(u*13+1)+.018*np.sin(r*.6+u*8))))*(.5+.5*np.sin(u*9+2)**2)*ss(-.3,3.5,r)+.012*ss(2.5,6,r);N=np.stack([M(n[...,a],at,order=1).reshape(R,C) for a in range(3)],-1);P=sheet(c,r)+N*h[...,None];F=net(R,C);save('tier',soften(P.reshape(-1,3),F,3),F,(R,C),along(P),cr=np.stack([c,r],-1).reshape(-1,2).astype(np.float32))
+    at=np.stack([(r+.5)/9.5*119,c/12*239]).reshape(2,-1);h=M(gaussian_filter(out,(1,1.5)),at,order=1).reshape(R,C)+.017*(1+np.sin(2*np.pi*4.3*(u+.03*np.sin(u*13+1)+.018*np.sin(r*.6+u*8))))*(.5+.5*np.sin(u*9+2)**2)*ss(-.3,3.5,r)+.012*ss(2.5,6,r);N=np.stack([M(n[...,a],at,order=1).reshape(R,C) for a in range(3)],-1);P=sheet(c,r)+N*h[...,None];F=net(R,C);save('tier',soften(P.reshape(-1,3),F,3),F,(R,C),along(P),cr=np.stack([c,r],-1).reshape(-1,2).astype(np.float32))
 if __name__=='__main__':
     for n in sys.argv[2:]:
         if n=='dummy':P,F=dummy();save('dummy',P,F,(0,0),np.zeros((len(P),2)))

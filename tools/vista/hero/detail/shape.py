@@ -1,10 +1,11 @@
 # The pieces themselves: cloth with hems, threads and weights, what is under it, iron and bone, and how much light gets in between them. Read by build.py.
 # ---- cloth
-rng=np.random.default_rng(4)
+rng=np.random.default_rng(4);TUBES={'jerkin','sleeve_l','sleeve_r','breech_l','breech_r','shaft_l','shaft_r','cuff_l','cuff_r','bracer_l','bracer_r','gaunt_l','gaunt_r'}
 def cloth(name,sheet,edges,ring=False,threads=0,thick=.0034,tl=(.006,.024)):
     d=np.load(f'{IN}/{name}.npz');P=d['P'].astype(float);F=d['F'];R,Q=d['G'];uv=d['uv'].astype(float).reshape(R,Q,2)
     kn=name.split('.')[0];P=thumb(P.reshape(R,Q,3),kn,ring).reshape(-1,3)if kn in THUMB else P
     N=normals(P,F);out=(N*np.stack([P[:,0],0*P[:,0],P[:,2]-.02],1)).sum(1).mean()+(N[:,1].mean()*.05)
+    if ring and kn in TUBES:M=P.reshape(R,Q,3).mean(1,keepdims=True);out=(N.reshape(R,Q,3)*(P.reshape(R,Q,3)-M)).sum(-1).mean()
     if out<0:F=F[:,::-1];N=-N
     if kn in CREASE:
         co=np.tile(np.arange(Q)/(Q-1),R);v=uv[...,1].ravel()-uv[...,1].min();c=crease(kn,co,v);ro_=np.repeat(np.arange(R),Q);keep_=ss(0,5,np.minimum(ro_,R-1-ro_))*(ss(0,.03,np.minimum(co,1-co))if not ring else ss(0,.03,np.minimum(co,1-co)));P=P+N*(c-(.35 if kn in('hood','cape')else .0))[:,None]*(CREASE[kn][3]*keep_)[:,None]+N*((kn=='hood')*.0062*np.exp(-((v-.011)/.0085)**2))[:,None];N=normals(P,F)
@@ -64,19 +65,4 @@ for k in np.unique(pt):
     else:piece('rivet%d'%k if kind==23 else 'strap'if k==30 else 'boss','c',P,f,t[:,3:5]if kind!=23 else (P-P.mean(0))[:,[2,1]]*.6,np.repeat(w,len(P),0)if k!=30 else near(P,body['P'][np.r_[OB,bv]],WB[np.r_[OB,bv]],30),None,0,None,lip=t[:,0],end=0,ridge=t[:,2],x=t[:,3],y=t[:,4],kind=kind,no=k)
 import xatlas;d=np.load(f'{IN}/mask.npz');P,F,t=d['P'],d['F'],d['t'];vm,ix,uv=xatlas.parametrize(P,F.astype(np.uint32),normals(P.astype(float),F).astype(np.float32));P2=P[vm];e=np.linalg.norm(P2[ix[:,1]]-P2[ix[:,0]],axis=1).sum()/np.linalg.norm(uv[ix[:,1]]-uv[ix[:,0]],axis=1).sum();W=np.zeros((len(vm),NJ),np.float32);W[:,ji['Head']]=1
 piece('mask','c',P2,ix.astype(np.int64),uv*e,W,None,0,normals(P.astype(float),F)[vm],lip=t[vm,0],end=t[vm,1],ridge=t[vm,2],x=t[vm,3],y=0,kind=30,no=50);say('pieces',[(p['name'],len(p['F']))for p in L if len(p['F'])>900],sum(len(p['F'])for p in L))
-# ---- light that does not get in between the folds: forty rays from every point
-import bpy;from mathutils.bvhtree import BVHTree
-def tree(names):
-    V=[];F=[];n=0
-    for p in L:
-        if p['name'].rstrip('0123')in names or p['name'][:5]in names:k=p['a'].get('thread',np.zeros(len(p['P'])))>0;f=p['F'][~k[p['F'][:,0]]];V.append(p['P']);F.append(f+n);n+=len(p['P'])
-    return BVHTree.FromPolygons(np.concatenate(V).tolist(),np.concatenate(F).tolist())
-q=rng.normal(size=(400,3));q=unit(q)[:44];ALL=tree({'hood','mantle','over','cowl','under','cape','tier','plate','back','boss','strap','mask'});CAPE=tree({'cape','tier','mantle','over'})
-for p in L:
-    B=CAPE if p['sheet']=='b' else ALL;n=p['N'];P=p['P']+n*.0012;R=unit(q[None]+n[:,None]*1.02);far=.085 if p['sheet']!='c' else .05;h=np.empty((len(P),len(q)),np.float32);cast=B.ray_cast
-    for i in range(len(P)):
-        o=P[i];h[i]=[1. if(d:=cast(o,r,far)[3])is None else d/far for r in R[i]]
-    p['a']['ao']=np.sqrt(h).mean(1);F=p['F'];m=p['a'].get('thread',np.zeros(len(P)))>0
-    # rounded outward or inward here: what rubs and what gathers dirt
-    e=np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]);dv=p['P'][e[:,1]]-p['P'][e[:,0]];l2=(dv**2).sum(1)+1e-9;k=((n[e[:,1]]-n[e[:,0]])*dv).sum(1)/l2;c=np.zeros(len(P));w=np.zeros(len(P));[(np.add.at(c,e[:,j],k),np.add.at(w,e[:,j],1))for j in(0,1)];p['a']['bend']=np.clip(spread(F,len(P),(c/np.maximum(w,1))[:,None],2)[:,0],-200,200)
-say('shade')
+if ALL_:exec(open(os.path.join(HERE,'below.py'),encoding='utf-8').read())

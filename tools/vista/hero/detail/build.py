@@ -13,13 +13,13 @@ def noise(P,f,seed):
             for c in(0,1):o=o+r[(i[...,0]+a)%32,(i[...,1]+b)%32,(i[...,2]+c)%32]*(t[...,0]if a else 1-t[...,0])*(t[...,1]if b else 1-t[...,1])*(t[...,2]if c else 1-t[...,2])
     return o
 def normals(P,F):n=np.zeros_like(P);c=np.cross(P[F[:,1]]-P[F[:,0]],P[F[:,2]]-P[F[:,0]]);[np.add.at(n,F[:,k],c)for k in range(3)];return unit(n)
-# ---- what stays of the old body: everything but hood, mantle, plates, boss, mask
+# ---- the old body lends his weights, and nothing of it stays: what is below the hood and the shoulders comes from tailor.py and cobbler.py
 body=OLD[0];lin=lambda c:np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 import io;im=g.j['images'][0];v=g.j['bufferViews'][im['bufferView']];tex=np.asarray(Image.open(io.BytesIO(g.bin[v.get('byteOffset',0):v.get('byteOffset',0)+v['byteLength']])).convert('RGB'))/255.
 C=body['P'][body['I']].mean(1);u=body['U'][body['I']].mean(1)%1;col=tex[(u[:,1]*2047).astype(int),(u[:,0]*2047).astype(int)];red=(col[:,0]>1.7*col[:,1])&(col[:,0]>.13);x,y,z=C.T
 A=np.array([.19,1.455,.029]);D=unit(np.array([.303,1.226,.027])-A);al=(C-A)@D;ra=np.linalg.norm(C-A-al[:,None]*D,axis=1)# along his left upper arm, and how far off it
 gone=(red&(y>1.215)&(np.abs(x)<.30))|(y>1.475)|((x>.055)&(y>1.235)&((ra>.066)|(y>1.44))&~((x<.135)&(y<1.372)))|((np.hypot(x-.098,y-1.415)<.056)&(z>.09))
-keep=body['I'][~gone];say('old body keeps',len(keep),'of',len(body['I']))
+ALL_=os.path.exists(f'{IN}/tabard.npz');keep=body['I'][~gone]if not ALL_ else body['I'][:0];say('old body keeps',len(keep),'of',len(body['I']))
 WB=dense(body);rv=np.unique(body['I'][red&(y>1.2)]);bv=np.unique(body['I'][~red&(x>.1)&(y>1.2)&(ra>.06)]);HOOD=rv[body['P'][rv,1]>1.46];MANT=rv[body['P'][rv,1]<1.60]
 def near(P,src,W,k=10):d,i=cKDTree(src).query(P,k);w=1/(d+.004)**2;w/=w.sum(1,keepdims=True);return (W[i]*w[...,None]).sum(1)
 REST=np.array(json.load(open(os.path.join(ROOT,'game/vista/assets/hero/hero.json')))['cape']['rest']).reshape(13,13,3)
@@ -40,10 +40,11 @@ def gentle(P,F,s,K):# from fast to free only so quickly that no thread is overst
         if np.abs(o-s).max()<1e-4:break
     return s
 # creases pressed into the wool by hand: where they run (across the cloth, down the cloth), how wide, how deep in metres. The simulation gives the big folds, these the ones a real cloak keeps
-CREASE={'hood':(9,3.2,.36,.0070),'cape':(26,1.9,.34,.0080),'tier':(24,2.2,.34,.0060),'mantle':(26,3.2,.30,.0034),'over':(24,3.2,.30,.0034)};# what the sculptor's thumb does afterwards: crumples smaller than (cells) are rubbed out, folds of a hand's breadth are pressed deeper by so much (or, below nothing, flattened)
-THUMB={'hood':(1.15,5,-.35),'mantle':(1.25,4.5,.75),'over':(1.25,4.5,.75),'cowl':(1.1,3.6,.55),'cape':(.9,5,.45),'tier':(.8,5,.30)}
-def thumb(X,k,ring):from scipy.ndimage import gaussian_filter as G;a,b,m=THUMB[k];md=['nearest','wrap'if ring else'nearest'];f=lambda s:np.stack([G(X[...,i],(s*.8,s),mode=md)for i in range(3)],-1);A=f(a);return A+m*(A-f(b))
-KIND=dict(hood=0,mantle=1,over=2,cape=4,tier=5)
+CREASE={'skirt':(30,2.6,.30,.0030),'coat':(26,3.0,.30,.0034),'scarlet':(8,4,.28,.0026),'tabard':(7,4,.28,.0030),'hood':(9,3.2,.36,.0070),'cape':(26,1.9,.34,.0080),'tier':(24,2.2,.34,.0060),'mantle':(26,3.2,.30,.0034),'over':(24,3.2,.30,.0034)};# what the sculptor's thumb does afterwards: crumples smaller than (cells) are rubbed out, folds of a hand's breadth are pressed deeper by so much (or, below nothing, flattened)
+THUMB={'jerkin':(.9,4,.35),'sleeve_l':(.8,4,.45),'sleeve_r':(.8,4,.45),'breech_l':(.8,4,.45),'breech_r':(.8,4,.45),'shaft_l':(.9,4.5,1.0),'shaft_r':(.9,4.5,1.0),'skirt':(1.0,5,.35),'coat':(1.0,5,.35),'scarlet':(.9,4,.30),'tabard':(.9,4,.35),'hood':(1.15,5,-.35),'mantle':(1.25,4.5,.75),'over':(1.25,4.5,.75),'cowl':(1.1,3.6,.55),'cape':(.9,5,.75),'tier':(.8,5,.60)}
+BACK={'mantle':1.7,'over':1.7}# at his back the folds of the shoulder cloth are pressed so much deeper: the game sees him from behind and from above
+def thumb(X,k,ring):from scipy.ndimage import gaussian_filter as G;a,b,m=THUMB[k];md=['nearest','wrap'if ring else'nearest'];f=lambda s:np.stack([G(X[...,i],(s*.8,s),mode=md)for i in range(3)],-1);A=f(a);m=m*(1+BACK.get(k,0)*ss(.0,-.07,X[...,2:3]));return A+m*(A-f(b))
+SHEETS='abcdel'if ALL_ else'abc';KIND=dict(hood=0,mantle=1,over=2,cape=4,tier=5,skirt=10,coat=11,scarlet=12,tabard=13)
 def crease(name,col,v,fine=1.):
     a,b,w,d=CREASE[name];k=KIND[name];c=col+.018*noise(np.stack([col*7,v*9,0*v+k],-1),1,61);n=noise(np.stack([c*a*fine,v*b*fine**.5,0*v+k*3.1],-1),1,62+int(fine*3));return np.exp(-(n/w)**2)*ss(-.45,.55,noise(np.stack([col*a*.6*fine,v*b*1.7,0*v+k*1.7],-1),1,63))
 L=[]# the finished pieces
@@ -52,15 +53,18 @@ def piece(name,sheet,P,F,uv,W,sway=None,group=0,N=None,**a):
     if sway is not None:U1[:,0]=group+np.clip(sway,0,.98)*(sway>.004);U1[:,1]=(P@np.array([.5,.7,.3]))
     L.append(dict(name=name,sheet=sheet,P=P.astype(np.float32),F=F.astype(np.int64),N=(normals(P,F)if N is None else N).astype(np.float32),uv=np.asarray(uv,np.float32),W=W.astype(np.float32),U1=U1,a={k:np.broadcast_to(np.asarray(v,np.float32),(n,)).copy()for k,v in a.items()}))
 # ---- the pieces (shape.py). What did not change since last time is not made again; every sheet of pictures is painted by a program of its own
-import pickle,hashlib,glob,subprocess
-key=hashlib.sha1(b''.join(open(os.path.join(HERE,f),'rb').read()for f in('build.py','shape.py','glb.py'))+repr([(f,os.path.getmtime(f))for f in sorted(glob.glob(f'{IN}/*.npz'))if'.cut.'not in f]).encode()).hexdigest();CACHE=f'{OUT}/shape.pkl';SHEET=os.environ.get('SHEET')
+import pickle,hashlib,glob,subprocess,re
+key=hashlib.sha1(b''.join(open(os.path.join(HERE,f),'rb').read()for f in('build.py','shape.py','below.py','shade.py','glb.py'))+repr([(f,os.path.getmtime(f))for f in sorted(glob.glob(f'{IN}/*.npz'))if'.cut.'not in f]).encode()).hexdigest();CACHE=f'{OUT}/shape.pkl';SHEET=os.environ.get('SHEET')
 old_=pickle.load(open(CACHE,'rb'))if os.path.exists(CACHE)else{}
 if SHEET or old_.get('key')==key:L=old_['L']
-else:exec(open(os.path.join(HERE,'shape.py'),encoding='utf-8').read());pickle.dump(dict(key=key,L=L),open(CACHE,'wb'),protocol=4)
+else:
+    if os.environ.get('SHADE'):L=pickle.load(open(f'{OUT}/raw.pkl','rb'));rng=np.random.default_rng(4)
+    else:exec(open(os.path.join(HERE,'shape.py'),encoding='utf-8').read())
+    exec(open(os.path.join(HERE,'shade.py'),encoding='utf-8').read());pickle.dump(dict(key=key,L=L),open(CACHE,'wb'),protocol=4)
 # ---- every sheet of pictures: where the pieces lie on it
-DENS={'mask':2.6,'boss':2.6,'strap':1.4,'plate':1.5,'back':1,'rivet':1,'under':1}
+DENS={'foot_l':1.5,'foot_r':1.5,'glove_l':1.7,'glove_r':1.7,'shaft_l':1.15,'shaft_r':1.15,'cuff_l':1.15,'cuff_r':1.15,'hoop':1.2,'cage':1.6,'band':1.2,'pouch':1.4,'tabard':1.5,'scarlet':1.15,'jerkin':1.05,'skirt':.9,'coat':1.05,'breech_l':.9,'breech_r':.9,'mask':2.6,'boss':2.6,'strap':1.4,'plate':1.5,'back':1,'rivet':1,'under':1}
 def pack(ps):
-    B=[];[B.append((p,DENS.get(p['name'].rstrip('0123456789'),1)))for p in ps]
+    B=[];[B.append((p,DENS.get(p['name'],DENS.get(re.match('[a-z]+',p['name'])[0],1))))for p in ps]
     box=[((p['uv'].max(0)-p['uv'].min(0))*k,p,k)for p,k in B];box.sort(key=lambda b:-b[0][1]);lo,hi=.3,4.
     def fit(size,put=False):
         g_=.011*size;sky=[(0.,0.,size)]
@@ -113,15 +117,15 @@ def finish(sheet,H,col,h,ro,me,px,ns=1.):# px: pixels to a metre at every texel.
     w('color',srgb(f(np.clip(col,0,1))));w('normal',n*.5+.5);w('orm',np.stack([f(np.clip(H['ao'],0,1)),np.clip(f(ro),.05,1),np.clip(f(me),0,1)],-1))
 if SHEET:
     exec(open(os.path.join(HERE,'paint.py'),encoding='utf-8').read());pickle.dump({p['name']:p['at']for p in L if p['sheet']==SHEET},open(f'{OUT}/{SHEET}.at','wb'));sys.exit()
-runs=[subprocess.Popen([sys.executable]+sys.argv,env={**os.environ,'SHEET':s})for s in'abc']
+runs=[subprocess.Popen([sys.executable]+sys.argv,env={**os.environ,'SHEET':s})for s in SHEETS]
 if any([r.wait()for r in runs]):sys.exit('a sheet of pictures failed')
-for s in'abc':
+for s in SHEETS:
     at=pickle.load(open(f'{OUT}/{s}.at','rb'))
     for p in L:
         if p['name']in at:p['at']=at[p['name']]
 def top4(W):j=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,j,1);w=np.where(w<.004,0,w);w/=w.sum(1,keepdims=True);return np.where(w>0,j,0).astype(np.uint8),w.astype(np.float32)
 blob=bytearray();meta={'parts':[],'keep':None}
 def put(a):o=len(blob);blob.extend(a.tobytes());blob.extend(b'\0'*(-len(blob)%4));return[o,a.dtype.name,list(a.shape)]
-for s in'abc':
+for s in SHEETS:
     ps=[p for p in L if p['sheet']==s];P=np.concatenate([p['P']for p in ps]);n=np.cumsum([0]+[len(p['P'])for p in ps]);F=np.concatenate([p['F']+o for p,o in zip(ps,n)]);J,W=top4(np.concatenate([p['W']for p in ps]));meta['parts'].append(dict(sheet=s,P=put(P),N=put(unit(np.concatenate([p['N']for p in ps])).astype(np.float32)),U=put(np.concatenate([p['at']for p in ps]).astype(np.float32)),H=put(np.concatenate([p['U1']for p in ps])),J=put(J),W=put(W),I=put(F.astype(np.uint32).ravel()),n=len(P),t=len(F)))
 meta['keep']=put(keep.astype(np.uint32).ravel());open(f'{OUT}/parts.bin','wb').write(blob);json.dump(meta,open(f'{OUT}/parts.json','w'));say('done',[(p['sheet'],p['n'],p['t'])for p in meta['parts']])
