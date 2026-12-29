@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {arsenal,TwoHands} from '../../../game/vista/js/weapons.js';
-import {discharge,sees} from '../../../game/vista/js/scattergun.js';
+import {discharge,sees,fan} from '../../../game/vista/js/scattergun.js';
 import {CHAOS,affords} from '../../../game/vista/js/chaos-weapon.js';
 const data=JSON.parse(readFileSync(new URL('../../../game/vista/js/weapons.json',import.meta.url)));
 const kit=arsenal(data),p={x:0,y:0,z:0},target=(id,x,z)=>({id,x,z,y:0,h:1.8,r:.25});
@@ -63,6 +63,18 @@ function setup(h='r',foes=[]){
  assert.ok(sees(arena([[0,2.5,.12]]),p,{...g,r:.4}),'past a thin post');assert.ok(sees(arena([],(x,z)=>z>1&&z<3),p,g),'across a chasm');
  const hill={...arena(),y:(x,z)=>z>2&&z<3?2.2:0,top:(x,z)=>z>2&&z<3?2.2:0};assert.ok(!sees(hill,p,g),'not through a rise');assert.ok(sees({...arena(),top:()=>6},p,g),'under a roof');
 }
+for(const head of ['ice','fire']){ // the serpent: what he aims at takes the shot, not what lies closer to the side. One hit, whatever it is
+ const w=kit.weapons.pistol,part=(id,x,z,r=.5,o={})=>({id,x,z,y:0,h:1.4,r,open:id!=='body',...o}),open=part(head,0,2.5),coil=part('body',1.48,1.76,.7),her={},shot=(L,{face=0,at=arena(),him=her}={})=>fan(w,p,face,L,at,him),ids=h=>h.map(q=>q.g.of||q.g.id);
+ for(const L of [[open,coil],[coil,open]]){const h=shot(L);assert.deepEqual(ids(h),[head],'the head he aims at');assert.equal(h[0].scale,1);assert.deepEqual(ids(shot(L,{face:Math.atan2(1.48,1.76)})),['body'],'aimed at the coil')}
+ assert.deepEqual(ids(shot([part(head,-1.5,1.6),part('body',0,3.5,.7)])),['body'],'no snapping to an open head aside, even a nearer one');
+ assert.deepEqual(ids(shot([open,part('body',0,1.3,.4)])),['body'],'a coil across the line takes it');
+ assert.deepEqual(ids(shot([open,coil],{at:arena([[0,1.3,.6]])})),['body'],'the head behind a pillar: what is free');assert.deepEqual(shot([open],{at:arena([[0,1.3,.6]])}),[]);
+ assert.deepEqual(ids(shot([part(head,-1.2,3),part('body',1.3,1.8,.6)])),['body'],'aimed past all of her: the nearest');assert.deepEqual(shot([part(head,0,7)]),[],'out of range');
+ assert.deepEqual(ids(shot([open,coil,target('crow',.4,3)])),[head,'crow'],'others beside her as ever');
+ // her neck is the nearest of that name, the head itself lies on the line: whole() knows it, and it is that place that is struck
+ const neck=part(head,1.2,1.5,.5,{open:false}),far=part(head+3,0,2.6,.5,{of:head}),him={whole:()=>[far,part('body9',2,2,.6,{of:'body'})]};assert.equal(shot([neck,coil],{him})[0].g,far);
+ const {A,F,start,fire,log}=setup('r',[neck,coil]);F.arena=arena();F.him=him;const struck=[],own=A.find=id=>A.targets().find(g=>g.id===id);A.land=b=>{log.push(b);struck.push(A.find(b.target))};start();fire();assert.deepEqual(log.map(b=>[b.target,b.open]),[[head,true]]);assert.deepEqual(struck,[far]);assert.equal(A.find,own);assert.equal(F.hp,95);
+}
 { // Chaos: twice the harm, five health once a shot, whoever it meets or nobody
  const raw=data.weapons.pistol.damage;for(const foes of [[],[target('a',0,1)],[target('a',0,1),target('b',.6,1.4),target('c',-.6,1.4)]]){const {F,start,fire,log}=setup('r',foes);start();fire();fire();assert.equal(F.hp,100-CHAOS.hpCost);assert.equal(log.length,foes.length);for(const b of log)assert.ok(b.dmg>=raw[0]*2&&b.dmg<=raw[1]*2,'doubled once: '+b.dmg)}
  assert.deepEqual([CHAOS.damageMultiplier,CHAOS.hpCost,kit.chaos],[2,5,CHAOS]);
@@ -81,4 +93,4 @@ for(const hp of [5,3,1]){ // no blood for it: no strike, no reload, no word to t
 { // the way of every other weapon is untouched by low health
  const H=new TwoHands(kit);H.refuses=w=>!affords(w,1);H.take('r',p,H.put('longsword',p));assert.equal(H.press('r'),true);assert.equal(H.step(.01,.01,'free',0).weapon,'longsword');
 }
-console.log('Scattergun fan, cover, bosses, reload, switches, rolls adjacent hands, sight and the price of Chaos passed.');
+console.log('Scattergun fan, cover, bosses, the aimed part of the serpent, reload, switches, rolls adjacent hands, sight and the price of Chaos passed.');
