@@ -8,7 +8,7 @@ import numpy as np, soundfile as sf, pyloudnorm, imageio_ffmpeg
 from scipy import signal
 W, ROOT = sys.argv[1], sys.argv[2]
 SR = 48000; PAD = .4; FF = imageio_ffmpeg.get_ffmpeg_exe()
-OGG = f'{ROOT}/game/vista/snd'; WAV = f'{ROOT}/unreal/Source/shrine/snd'
+OGG = f'{ROOT}/game/vista/snd'
 db = lambda v: 20*np.log10(max(float(v), 1e-9)); lin = lambda d: 10**(d/20); rms = lambda x: float(np.sqrt(np.mean(x**2)+1e-20))
 _c = {}
 def src(k):
@@ -216,7 +216,6 @@ def make(i):
         if not loop:
             for _ in range(3): x = squash(x); x = x*lin(-24+G-loud(x, loop))
         x = np.clip(x, -.98, .98); stem = f'{name}_loop' if loop else f'{name}_{j+1:02d}'; T = len(x)/SR
-        sf.write(f'{WAV}/{stem}.wav', x, SR, subtype='PCM_16')
         # Loops carry a little of their own other end on both sides, so whatever padding an mp3 decoder adds, the loop points sit in clean sound.
         y = np.concatenate([x[-int(PAD*SR):], x, x[:int(PAD*SR)]]) if loop else x
         tmp = f'{W}/{stem}.tmp.wav'; sf.write(tmp, y, SR, subtype='PCM_24')
@@ -226,11 +225,11 @@ def make(i):
         info.append(d)
     return info
 if __name__ == '__main__':
-    os.makedirs(OGG, exist_ok=True); os.makedirs(WAV, exist_ok=True); J = f'{OGG}/sounds.json'
+    os.makedirs(OGG, exist_ok=True); J = f'{OGG}/sounds.json'
     names = [f.__name__ for f in LOOPS+SHOTS]; todo = sys.argv[3:] or names                    # or only the groups named after the folders
     old = json.load(open(J)) if os.path.exists(J) else []
     for g in todo:
-        for f in glob.glob(f'{OGG}/{g}_*')+glob.glob(f'{WAV}/{g}_*'):
+        for f in glob.glob(f'{OGG}/{g}_*'):
             if os.path.basename(f)[len(g)+1:].split('.')[0].replace('loop', '0').isdigit(): os.remove(f)
     with cf.ProcessPoolExecutor(2) as ex: new = [d for l in ex.map(make, [names.index(g) for g in todo]) for d in l]
     r = sorted([d for d in old if d['group'] not in todo]+new, key=lambda d: (names.index(d['group']), d['file']))

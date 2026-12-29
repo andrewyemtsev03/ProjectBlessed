@@ -1,5 +1,0 @@
-{
- "pivot": "centre of the knot loop; the chain runs through it along X",
- "length": 1,
- "wind": "TEXCOORD_1: x = 0 at the knot to 1 at the tip (threads slightly above 1), y = phase of the strip"
-}

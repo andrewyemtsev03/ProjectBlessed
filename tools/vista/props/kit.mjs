@@ -1,6 +1,6 @@
 // Modelling kit for the small dressing: signed-distance carving, swept bars, sheets. Every shape returns {p,n,u,c,i,w} (w: wind data, two per vertex).
 import {fbm,noise,mix,cl,ss,rng} from './stone.mjs';export {fbm,noise,mix,cl,ss,rng};
-let MS;export const setSimplifier=m=>MS=m;export const FULL=!!process.env.FULL;const CELL=FULL?.55:1,ERR=FULL?.18:1;
+let MS;export const setSimplifier=m=>MS=m;const CELL=1,ERR=1;
 export const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(a[0],a[1],a[2]),nz=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]},lerp=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
 export const smin=(a,b,k)=>{const h=cl(.5+.5*(b-a)/k);return mix(b,a,h)-k*h*(1-h)},smax=(a,b,k)=>-smin(-a,-b,k);
 export const cap=(p,a,b,ra,rb=ra)=>{const x=p[0]-a[0],y=p[1]-a[1],z=p[2]-a[2],u=b[0]-a[0],v=b[1]-a[1],w=b[2]-a[2],t=cl((x*u+y*v+z*w)/(u*u+v*v+w*w));return Math.hypot(x-u*t,y-v*t,z-w*t)-mix(ra,rb,t)};
