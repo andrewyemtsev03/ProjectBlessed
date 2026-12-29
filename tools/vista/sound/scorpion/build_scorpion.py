@@ -1,6 +1,6 @@
-"""Makes the sounds of the great scorpion (game/vista/snd/scorpion/) from CC0 recordings. Kit: ../serpent/build_serpent.py and what that borrows.
-   python build_scorpion.py <work folder with dl/> <repo root> [group ...]      dl/<key>.wav: sources.json (key -> archive.org item and file)
-   It is DRY: shell, bone, sherds, stone, sand and pressed air. It has no voice and no throat; what it says it says with its plates, its mouthparts and its breathing slits. Nothing is synthesised, nothing may hold a note (untune), metal is only the rub of the shear and is choked at once.
+"""Makes the sounds of the sting-tailed beast (game/vista/snd/scorpion/): a starved, eyeless, seven metre predator on four padded paws, with the tail of a scorpion. Kit: ../serpent/build_serpent.py and what that borrows.
+   python build_scorpion.py <work folder with dl/> <repo root> [group ...]      dl/<key>.wav: sources.json (key -> archive.org item and file), all CC0
+   Its VOICE is dogs, lions, a porcupine and a horse, slowed until they are as big as it is, dry and hoarse: more air and rattle than tone. Its TAIL is shell: bones, nuts, sherds. Its GROUND is stone and sand. Nothing is synthesised and nothing may hold a note (untune).
    Writes sounds.json: file, group, secs, loop, wind (the seconds of the wind-up a warning was made for)."""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'serpent'))
 from build_serpent import *
@@ -18,63 +18,111 @@ def sand(T, i=0, r=.8, lo=250, hi=9000): return add((air('v_slide', [3, 9, 15, 2
 def pour(T, i=0): return add((air('a_debris', [2.0, 5.9, 11.0][i % 3], T, .9, 700, 12000, 5), 0, 0), (sand(T, i+1, 1.05, 900, 13000), 0, -1))            # sand running off something
 def stone(i, L=.5, r=.6, hi=6000): c = COAL(); return add((strike(*c[i % len(c)], L, r, 55, hi, 8, 4), 0, 0), (strike('a_stone', [.6, 5.1][i % 2], L, r, 60, hi, 9, 4), .001, -1), (strike('sr_quake', onsets('sr_quake', 11, 33, 6, 200)[i % 6], L, .75, 60, hi, 9), .002, -4))
 def chips(T, rng, a=40): return grains(COAL()+SHERD(), T, ramp((0, a), (T, 4)), rng, .035, (1., 1.7), 900, 14000, 50, lambda t: -14*t/T, 9)
-# ---- legs -------------------------------------------------------------------------------------------------------------------
+# ---- its voice ---------------------------------------------------------------------------------------------------------------
+def voice(k, a, L, r=.7, lo=110, hi=5200, tune=4., dep=6, rng=None):
+    """L seconds of an animal from second a on, slowed; what sings in it is pressed down, and the throat rattles unevenly"""
+    x = speed(untune(cut(k, a, a+L*r+.03), tune), r); x = fit(x, int(L*SR)); x = hp(x, lo); x = lp(x, hi) if hi < 15000 else x; return even(x*rough(len(x), rng, 17, 41, dep) if rng is not None else x)
+GROWL = [('be_vic', 22.45), ('sr_snarl', 8.2), ('be_vic', 26.8), ('sr_snarl', 11.4), ('be_aggr2', 28.2), ('be_vic', 11.2)]       # from deep in the throat, mouth shut
+SNARL = [('sr_snarl', 12.55), ('sr_snarl', 5.75), ('sr_roar3', 4.65), ('sr_snarl', 14.2), ('sr_lion', 7.95), ('be_lion1', 16.6), ('sr_snarl', 30.05)]
+PORC = [14.32, 4.82, 12.05, .05]                                                       # a porcupine that huffs and shakes its quills: the dry rattle in the snarl
+def growl_(i, L, rng, r=.62): k, a = GROWL[i % 6]; return voice(k, a, L, r, 70, 3200, 6.5, 6, rng)
+def snarl_(i, L, rng, r=.7): k, a = SNARL[i % 7]; return add((voice(k, a, L, r, 120, 6000, 6.5, 6, rng), 0, 0), (voice('v_porc', PORC[i % 4], L, .8, 500, 13000, 6, 5, rng), 0, -5), (slits(L, rng, i, .62, 900), 0, -13))
+def rasp(i, L, r, lo=350): a = loudest('sr_horse', 1.2, 5, 3, 31)[i % 5]; b = loudest('sr_deep', 1., 2, 0, 3)[i % 2]; return add((air('sr_horse', a, L, r, lo, 7000), 0, 0), (air('sr_deep', b, L, r*.9, lo, 6000), 0, -4), (air('sr_hiss', [14.4, 27.1, 21., 33.][i % 4], L, .5, 900, 8000), 0, -11))
+def claws(n, rng, spread=.05, r=(.8, 1.2)): b = NUT()+BONE(12); return [(strike(*pieces(b, rng), .035, rng.uniform(*r), 1300, 14000, 60, 4), .004+rng.uniform(0, spread), -rng.uniform(0, 6)) for _ in range(n)]
+def pad(i, L=.28, r=.6, hi=1500): return add((strike('a_body', [5.07, 10.65, 22.42][i % 3], L, r, 40, hi, 11), 0, 0), (strike('sr_thumps', [.52, 2.68, 3.4, 12.1][i % 4], L, r*1.1, 38, 700, 12), 0, -3))
+# ---- paws ------------------------------------------------------------------------------------------------------------------
 def step_stone(i, rng):
-    """a leg as thick as a man comes down on its point: a hard dry peck, the weight behind it, a grain or two"""
-    return cutto(add((plate(i, .2, [.62, .56, .68, .6, .72, .54, .65, .58][i], 22), 0, 0), (stone(i, .22, .8, 5000), .001, -3), (earth(.26, i, .8), .006, -4), (strike('mg_shovel', SHOV[i % 6], .08, .8, 400, 9000, 34), 0, -8), (chips(.2, rng, 26), .02, -14)), .3, .0008, .12)
+    """a paw as wide as a shield is laid on stone: soft and heavy, and then the claws, two or three clicks, never together"""
+    return cutto(add((pad(i, .26), 0, 0), (strike('q_mdirt', onsets('q_mdirt', 1, 20, 10, 300)[i], .16, .8, 200, 3500, 20), .003, -9), *[(x, t+.012, g-1) for x, t, g in claws([3, 2, 4, 3, 2, 3, 4, 2][i], rng)], (shape(rubs('st_shoe', 2+i*1.7, 2.3+i*1.7, .9, 900, 9000)[:int(.14*SR)], [(0, -6), (.03, 0), (.14, -20)]), .05, -15)), .32, .0015, .12)
 def step_sand(i, rng):
-    """the same point goes into sand: a stab, a crunch, sand runs back into the hole"""
-    return cutto(add((strike('q_sand', [6.41, 7.12, 7.73, 8.78, 11.2, 6.41, 8.78, 7.12][i], .28, [.8, .75, .85, .7, .8, .68, .9, .72][i], 50, 5000, 12), 0, 0), (strike('v_gravel', onsets('v_gravel', 1, 20, 12, 300)[i], .24, .8, 160, 9000, 14), .004, -2), (earth(.26, i+1, .75), .004, -5), (plate(i, .1, .75, 34), 0, -11), (shape(pour(.32, i), [(0, -10), (.06, 0), (.32, -24)]), .03, -11)), .4, .001, .18)
-# ---- at rest ---------------------------------------------------------------------------------------------------------------
-def creak(i, rng):
-    """plates as thick as a door shift on each other: sticks and gives, dry"""
-    T = [.9, 1.1, .75, 1.25, .95][i]; n = int(T*SR); a = warp(rubs('sr_leath', [7.1, 7.9, 3.0, 11.2, 6.4][i], [8.4, 9.2, 4.3, 12.5, 7.7][i], 1, 120, 5000, 4), [.45, .75, .4, .6, .35], rng)
-    return cutto(shape(add((fit(a, n)*jolt(n, rng, 11, 13, .035), 0, 0), (fit(rubs('n_crunch', [1., 3.2, 5.0, 7.4, 8.8][i], [1.9, 4.1, 5.9, 8.3, 9.7][i], .6, 250, 6000, 4), n)*jolt(n, rng, 9, 15, .03), 0, -4), (grains(SHELL(), T, ramp((0, 5), (T*.5, 14), (T, 4)), rng, .06, (.45, .7), 220, 5500, 30), 0, -3)), [(0, -9), (T*.35, 0), (T*.7, -4), (T, -22)]), T, .02, .25)
-def click(i, rng):
-    """mouthparts: a few quick dry clicks, a stop, one or two more. Two hands of hard shell picking at each other"""
-    p = []; t = 0.; b = NUT()+BONE(10)
-    for j in range([5, 7, 4, 6, 8, 5][i]):
-        k = pieces(b, rng); p += [(strike(*k, .05, rng.uniform(.6, .85), 500, 13000, 48, 4), t, -rng.uniform(0, 7)), (strike(*pieces(b, rng), .03, rng.uniform(1., 1.4), 1500, 15000, 80, 4), t+rng.uniform(.012, .028), -5-rng.uniform(0, 5))]; t += rng.uniform(.045, .1) if rng.random() < .75 else rng.uniform(.18, .3)
-    return cutto(add(*p), t+.08, .0006, .05)
+    """the same paw goes in to the wrist, sand runs back between the toes"""
+    return cutto(add((pad(i+1, .28, .55, 900), 0, 0), (strike('q_sand', [6.41, 7.12, 7.73, 8.78, 11.2, 6.41, 8.78, 7.12][i], .3, [.72, .68, .76, .65, .72, .62, .8, .66][i], 60, 4500, 11), .002, 0), (strike('v_gravel', onsets('v_gravel', 1, 20, 12, 300)[i], .24, .75, 250, 8000, 13), .008, -5), (shape(pour(.36, i), [(0, -10), (.07, 0), (.36, -24)]), .04, -9)), .44, .002, .2)
+# ---- it hunts with its nose and its ears -----------------------------------------------------------------------------------------
+def breath(i, rng):
+    """a dry rasp in through the teeth and out again, ribs working: too long for how thin it is"""
+    a, b = [(.7, .95), (.62, .85), (.8, 1.05), (.55, .8), (.7, .9)][i]; return cutto(add((shape(rasp(i, a, .5, 600), [(0, -18), (a*.7, 0), (a, -16)]), 0, -4), (shape(rasp(i+1, b, .42, 260), [(0, -12), (.12, 0), (b*.5, -6), (b, -28)]), a+.06, 0), (shape(growl_(i, b, rng, .5), [(0, -10), (.15, 0), (b, -24)]), a+.06, -13)), a+b+.1, .06, .3)
+SN = [(.03, .19), (.27, .16), (1.13, .13), (1.28, .14), (1.7, .4), (2.5, .42)]
+def sniff(i, rng):
+    """the nose close over the ground: short ones, then a long one, and it has him"""
+    p = []; t = 0.
+    for j in [[0, 1, 4], [2, 3, 1, 5], [1, 0, 2, 3, 4], [4, 5], [3, 2, 0, 5]][i]: a, L = SN[j]; x = speed(untune(cut('be_sniff', a, a+L), 5), rng.uniform(.6, .72)); p.append((even(fade(hp(x, 260), .012, .05)), t, -rng.uniform(0, 4))); t += len(x)/SR+rng.uniform(.03, .11)
+    return cutto(add(*p), t, .004, .06)
+def growl(i, rng):
+    """low, from far back in the throat, not yet meant"""
+    T = [1.5, 1.9, 1.3][i]; return cutto(add((shape(growl_(i, T, rng, .55), [(0, -16), (.35, 0), (T*.6, -3), (T, -26)]), 0, 0), (shape(rasp(i, T, .4, 500), [(0, -20), (T*.5, 0), (T, -24)]), 0, -12)), T, .06, .5)
+def tail(i, rng):
+    """at rest: the segments settle against each other, one after another down the tail"""
+    T = [.8, .6, 1., .7][i]; return cutto(add(*[(plate(i*3+j, .14, .5+.05*j, 26, 6500), j*rng.uniform(.06, .12), -rng.uniform(0, 8)) for j in range([6, 4, 7, 5][i])], (shape(quills(T, rng, 26, 8), [(0, -4), (T, -18)]), .02, -8)), T, .001, .2)
 def wake(i, rng):
-    """it stands up out of the sand: plate after plate comes free, sand runs off its back, the slits open"""
-    T = 2.2; return cutto(add((earth(1.1, 0, .5), 0, -4), (shape(pour(T, 0), [(0, -10), (.4, 0), (1.2, -7), (T, -28)]), 0, -4), (shape(grains(SHELL(), 1.7, ramp((0, 10), (.7, 36), (1.7, 10)), rng, .07, (.45, .75), 180, 7000, 26), [(0, -4), (.6, 0), (1.7, -10)]), .05, -1), (creak(3, rng), .25, -4), (shape(slits(1.3, rng, 1, .55, 800), [(0, -22), (.5, 0), (1.3, -24)]), .75, -3), (shape(quills(1., rng, 20, 60), [(0, -14), (.5, 0), (1., -18)]), .95, -2)), T, .006, .5)
-# ---- warnings: the rattling hiss, each with something of its own that says which limb it is ------------------------------------
-def warn(T, rng, i, own, a=26, b=90):
-    n = T+.04; return cutto(shape(add((quills(n, rng, a, b), 0, 0), (shape(slits(n, rng, i), [(0, -9), (n*.7, 0), (n, -2)]), 0, -4), *own), [(0, -4), (.05, -1), (n*.45, -4), (n*.85, 0), (n, -12)]), n, .003, .05)
+    """it lay under a skin of sand: a long sniff, it stands up, sand runs off, the tail unrolls, and it snarls"""
+    T = 2.5; return cutto(add((sniff(3, rng), 0, -5), (shape(pour(2., 0), [(0, -14), (.5, 0), (1.2, -7), (2., -28)]), .2, -6), (pad(0, .4), .62, -4), (pad(1, .4), .78, -4), (tail(2, rng), .75, -2), (shape(growl_(1, 1.2, rng, .6), [(0, -22), (.7, -4), (1.2, 0)]), .5, -5), (shape(snarl_(0, .95, rng, .66), [(0, -10), (.12, 0), (.5, -2), (.95, -26)]), 1.5, 0)), T, .01, .5)
+# ---- warnings: a low growl that breaks open into a starved rattling snarl, each with something of its own that says what comes ------------------
+def warn(T, rng, i, own, r=.7, deep=0, open_=.45):
+    """the growl is there from the first moment; the lips come off the teeth at open_ of the way, and it is loudest just before the blow"""
+    n = T+.04; return cutto(shape(add((shape(growl_(i, n, rng, r*.9), [(0, 0), (n*open_, -2), (n, -8)]), 0, deep-1), (shape(snarl_(i, n, rng, r), [(0, -11), (n*open_, -4), (n*.8, 0), (n, -2)]), 0, 0), *own), [(0, -4), (.05, -1), (n*.4, -4), (n*.85, 0), (n, -12)]), n, .004, .05)
+def teeth(T, rng, a, b): return grains(BONE(10), T, ramp((0, a), (T, b)), rng, .04, (.6, .85), 450, 9000, 45, lambda t: 0, 6)
 def warn_snap(i, rng):
-    """.72 s: the pincer opens. Two hard clacks of the hinge over the rattle"""
-    return warn(.72, rng, i, [(plate(i, .2, .75, 20, 9000), 0, 1), (plate(i+2, .2, .68, 20, 9000), .3, 0), (creak(2, rng), .03, -5)])
+    """.8 s: jaws. The teeth chatter against each other"""
+    return warn(.8, rng, i, [(teeth(.8, rng, 10, 26), 0, 0)], .74)
 def warn_again(i, rng):
-    """.47 s: the other one comes right after"""
-    return warn(.47, rng, i+1, [(plate(i+4, .18, .85, 22, 10000), 0, 1)], 50, 100)
-def warn_sweep(i, rng):
-    """.95 s: the pincer is laid on the ground and drawn back: a long low rub under the rattle"""
-    T = .95; n = int(T*SR); return warn(T, rng, i+2, [(shape(grind(T, rng, i, .8, 2400), [(0, -8), (.6, 0), (T, -6)]), 0, 2), (plate(i+1, .25, .5, 14, 5000), .02, -1)])
+    """.72 s: they come a second time, and the snarl is there at once"""
+    return warn(.72, rng, i+2, [(teeth(.72, rng, 22, 34), 0, 0)], .82, -3, .15)
+def warn_rake(i, rng):
+    """.95 s: the paw goes back over the ground, four claws drag"""
+    T = .95; return warn(T, rng, i+1, [(shape(drag(T, i, rng, .7), [(0, -10), (.12, -2), (.6, 0), (T, -8)]), 0, 1), (pad(i, .3), .03, -3)], .66)
+def warn_swipe(i, rng):
+    """.9 s: the other paw, straight after"""
+    T = .9; return warn(T, rng, i+3, [(shape(drag(T, i+2, rng, .9), [(0, -4), (.1, 0), (T, -6)]), 0, 1)], .78, -3, .15)
+def warn_lash(i, rng):
+    """1.05 s: he stands behind it. It blows, the tail is drawn over the ground to one side, segment on segment"""
+    T = 1.05; return cutto(shape(add((shape(quills(T+.04, rng, 40, 80), [(0, -8), (.5, 0), (T, -3)]), 0, -2), (shape(drag(T+.04, i+1, rng, .55), [(0, -14), (.3, 0), (.8, -2), (T, -12)]), 0, 0), (shape(growl_(i, T+.04, rng, .7), [(0, 0), (T, -4)]), 0, -1), (shape(voice('v_porc', PORC[i], .5, .8, 400, 12000, 4.5), [(0, 0), (.5, -20)]), 0, 0), *[(plate(i*2+j, .18, .48+.03*j, 20, 6000), t, 0) for j, t in enumerate((.12, .34, .55, .74))]), [(0, -2), (.4, -3), (.85, 0), (T, -12)]), T+.04, .003, .05)
 def warn_sting(i, rng):
-    """1.05 s: the tail goes up joint by joint, five clacks that come closer together"""
-    return warn(1.05, rng, i, [(plate(i+j, .16, .55+.07*j, 22, 8000), t, -1) for j, t in enumerate((.0, .29, .51, .68, .8))], 18, 110)
+    """1.1 s: little voice. The tail goes up segment by segment, clacks that come closer together over a rattle that grows"""
+    T = 1.1; return cutto(shape(add((quills(T+.04, rng, 22, 110), 0, 0), (shape(snarl_(i+3, T+.04, rng, .6), [(0, -8), (.8, 0), (T, 0)]), 0, -6), *[(plate(i+j, .16, .55+.06*j, 22, 8000), t, 1) for j, t in enumerate((.0, .27, .47, .62, .73, .81))]), [(0, -3), (.05, -1), (.45, -4), (.9, 0), (T, -12)]), T+.04, .002, .05)
+def warn_pounce(i, rng):
+    """1 s: it goes down on its forelegs, the growl sinks with it, the claws look for a hold, twice"""
+    T = 1.; return warn(T, rng, i+4, [(shape(drag(.2, i, rng, 1.1), [(0, 0), (.2, -14)]), .22, 0), (shape(drag(.16, i+1, rng, 1.25), [(0, 0), (.16, -14)]), .58, 0), (pad(i+1, .3), .2, -2), (pad(i+2, .3), .56, -2)], .58, 3, .6)
 def warn_charge(i, rng):
-    """.95 s: it sinks on its legs and stamps: eight points in the ground"""
-    return warn(.95, rng, i+3, [(add((stone(j+i, .16, .8, 4000), 0, 0), (earth(.18, j, .8), 0, 0)), t+rng.uniform(-.012, .012), -5) for j, t in enumerate((.0, .12, .3, .39, .52, .61, .7, .77))])
-# ---- pincers --------------------------------------------------------------------------------------------------------------------
-def snap(i, rng):
-    """a shear as long as a man: the edges rub past each other for .05 s, then it is shut, hard, with the whole arm behind it"""
-    t = .05; rub = shape(rubs('mg_slide', [1.2, 6.2, 9.4, 13.6][i], [1.5, 6.5, 9.7, 13.9][i], 1.5, 900, 11000, 3)[:int(.07*SR)], [(0, -14), (.05, 0), (.07, -20)])
-    return cutto(add((rub, 0, -7), (plate(i*2, .3, .8, 16, 13000), t, 0), (strike('n_snap', [2.17, 5.0, 2.26, 5.0][i], .22, [.6, .52, .7, .64][i], 160, 14000, 14, 5), t, 0), (strike('wo_knife', [4.52, 8.63, 15.52, 12.33][i], .14, .8, 250, 12000, 26, 4), t, -4), (strike('mg_shovel', SHOV[(i+2) % 6], .1, .7, 250, 9000, 30, 4), t+.001, -5), (earth(.3, i, .85), t+.001, -5), (plate(i+5, .14, 1.1, 30, 12000), t+.055, -10), (tick(.25, rng, 40, 6), t+.05, -15)), .48, .001, .2)
-def scrape_(i, rng, on):
-    """.36 s across, close over the ground, loudest in the middle, and what it threw up comes down"""
-    T = .95; n = int(T*SR); sh = [(0, -12), (.1, -2), (.18, 0), (.33, -4), (.5, -17), (T, -34)]
-    low = add((air('f_torch', [12.4, 9.7, 15.5][i], T, .75, 60, 1500), 0, -6), (grains(SHELL(), T, ramp((0, 40), (.36, 70), (T, 4)), rng, .05, (.5, .85), 300, 8000, 34), 0, -5))
-    if on == 'stone': x = add((grind(T, rng, i, 1.05, 5200), 0, 0), (air('st_slide', [27.9, 10.2, 5.0][i], T, .8, 300, 8000)*jolt(n, rng, 26, 9, .02), 0, 0), (chips(T, rng, 70), 0, -5), (low, 0, 0))
-    else: x = add((sand(T, i, 1.15, 200, 10000), 0, 0), (soil(T, i, .95, 7000), 0, -2), (low, 0, -1), (shape(pour(T, i), [(0, -30), (.3, -8), (.45, 0), (T, -14)]), 0, 1))
-    return cutto(shape(x, sh), T, .004, .35)
-def scrape_stone(i, rng): return scrape_(i, rng, 'stone')
-def scrape_sand(i, rng): return scrape_(i, rng, 'sand')
+    """1 s: it stamps with one paw, sand and claws, and the snarl has no growl before it"""
+    T = 1.; return warn(T, rng, i+5, [(add((pad(i, .24), 0, 0), (shape(drag(.14, i, rng, 1.), [(0, 0), (.14, -14)]), .03, -4)), t, 0) for t in (.04, .36, .66)], .86, -4, .25)
+# ---- jaws, claws, leap ----------------------------------------------------------------------------------------------------------------
+def drag(T, i, rng, r=.9):
+    """four claws as long as knives over stone: dry, gritty, it catches and lets go; never a squeal"""
+    n = int(T*SR); return add((air('st_slide', [27.9, 10.2, 5.0, 31.][i % 4], T, r, 500, 9000, 3.5)*jolt(n, rng, 30, 10, .016), 0, 0), (air('sr_gravdrag', [19.2, 28.0, 33.0, 23.2][i % 4], T, r, 600, 9000, 4)*jolt(n, rng, 24, 9, .02), 0, -2), (grains(NUT()+COAL(), T, lambda t: 60, rng, .025, (.8, 1.3), 900, 11000, 60), 0, -4), (air('st_shoe', [3.1, 7.2, 11.4, 14.][i % 4], T, r*.8, 700, 8000, 3.5)*jolt(n, rng, 18, 9, .02), 0, -5))
+def jaws(i, rng):
+    """a mouth as long as an arm shuts at .04 s: teeth on teeth, dry bone, the air driven out behind them"""
+    t = .04; return cutto(add((shape(voice('sr_snarl', [12.75, 5.85, 19.25, 30.1][i], .16, .85, 160, 6000, 4), [(0, -8), (.04, 0), (.16, -20)]), 0, -5), (strike(*BONE(14)[i*3], .16, .62, 300, 13000, 24, 5), t, 0), (strike('n_snap', [2.17, 5.0, 2.26, 5.0][i], .2, [.66, .58, .75, .7][i], 180, 13000, 17, 5), t, 0), (strike(*BONE(14)[(i*3+5) % 14], .1, .75, 500, 13000, 34, 5), t+.009, -3), (strike('wo_chop', [7.0, 16.15, 21.3, 7.0][i], .16, .75, 110, 3500, 22, 4), t, -3), (pad(i, .18, .8, 2200), t, -7), *[(x, t+.02+q*1.6, g-9) for x, q, g in claws(4, rng)], (shape(voice('v_porc', PORC[i], .3, .9, 500, 12000, 4.5), [(0, 0), (.3, -26)]), t+.01, -10)), .44, .001, .2)
+def rake_(i, rng, on):
+    """the paw goes across in .36 s: loudest in the middle"""
+    T = .9; sh = [(0, -11), (.08, -2), (.17, 0), (.32, -3), (.45, -17), (T, -36)]; wind_ = (air('f_torch', [12.4, 9.7, 15.5][i], T, .85, 70, 2000), 0, -6)
+    x = add((drag(T, i, rng, 1.05), 0, 0), (grind(T, rng, i, 1.05, 4200), 0, -6), (chips(T, rng, 60), 0, -6), wind_) if on == 'stone' else add((sand(T, i, 1.1, 220, 10000), 0, 0), (soil(T, i, .95, 7000), 0, -2), (shape(pour(T, i), [(0, -30), (.3, -8), (.45, 0), (T, -12)]), 0, 1), wind_)
+    return cutto(add((shape(x, sh), 0, 0), (shape(voice('sr_snarl', [19.2, 22.1, 14.3][i], .5, .72, 130, 5000, 4, 6, rng), [(0, -6), (.08, 0), (.5, -24)]), 0, -7)), T, .003, .3)
+def rake_stone(i, rng): return rake_(i, rng, 'stone')
+def rake_sand(i, rng): return rake_(i, rng, 'sand')
+def rush(i, rng):
+    """.7 s at a gallop: pairs of paws, claws, breath in time with them, and what is left of the run"""
+    T = 1.25; p = [(add((pad(j, .2, .72, 2200), 0, 0), *[(x, t, g-3) for x, t, g in claws(3, rng, .03)], (shape(drag(.09, j, rng, 1.2), [(0, 0), (.09, -16)]), .015, -5)), t+rng.uniform(-.008, .008), g) for j, (t, g) in enumerate([(.01, 0), (.07, -2), (.21, 0), (.28, -2), (.41, 0), (.47, -2), (.6, 0), (.67, -3), (.84, -8), (.98, -12)])]
+    return cutto(shape(add(*p, (voice('v_porc', PORC[i], .75, .85, 400, 11000, 4.5, 8, rng), 0, -5), (voice('sr_snarl', [8.4, 11.6][i], .75, .75, 90, 3500, 4, 8, rng), 0, -4), (tail(2, rng), .1, -7), (soil(T, i, 1., 6000), 0, -9)), [(0, -3), (.1, 0), (.68, 0), (.85, -7), (T, -26)]), T, .002, .3)
+def leap(i, rng):
+    """the hind legs throw it: claws tear out of the ground, a short hoarse bark of breath, the hide goes through the air"""
+    T = .8; return cutto(add((pad(i, .3, .7), 0, 0), (shape(drag(.22, i, rng, 1.3), [(0, 0), (.05, -1), (.22, -22)]), 0, 0), (shape(voice('sr_snarl', [5.8, 30.1][i], .5, .78, 130, 5500, 4, 6, rng), [(0, -6), (.05, 0), (.22, -4), (.5, -26)]), .01, 1), (shape(air('f_torch', [12.4, 9.9][i], .7, .7, 60, 1800), [(0, -16), (.2, 0), (.7, -24)]), .04, -3), (tail(i, rng), .1, -7)), T, .001, .3)
+def land_(i, rng, on):
+    """four paws and all its bones come down"""
+    T = 1.1; p = [(pad(i, .5, .48), 0, 0), (earth(.7, i, .6), 0, 1), (pad(i+1, .4, .52), .055, -2), (shape(voice('v_porc', PORC[i+1], .5, .75, 300, 9000, 4.5), [(0, 0), (.5, -26)]), .02, -8), (tail(i+1, rng), .06, -7)]
+    p += [(shape(drag(.4, i, rng, .95), [(0, -2), (.06, 0), (.4, -24)]), .012, -1), (chips(.8, rng, 50), .02, -8), *[(x, t+.01, g-4) for x, t, g in claws(8, rng, .09)]] if on == 'stone' else [(strike('q_sand', [7.12, 6.41][i], .5, .55, 45, 4000, 7), 0, 0), (shape(sand(.9, i, .9, 200, 10000), [(0, 0), (.15, -4), (.9, -28)]), .005, 0), (shape(pour(1., i), [(0, -8), (.1, 0), (1., -28)]), .06, -5)]
+    return cutto(add(*p), T, .001, .45)
+def land_stone(i, rng): return land_(i, rng, 'stone')
+def land_sand(i, rng): return land_(i, rng, 'sand')
+def crash(i, rng):
+    """something stood in the way: ribs on stone"""
+    T = 1.4; return cutto(add((pad(i, .6, .45), 0, 0), (earth(1.1, i, .5), 0, 0), (stone(i+3, .8, .55, 6000), .002, -2), (strike('n_crunch', [4.95, 9.1][i], .3, .7, 200, 9000, 10), .004, -6), (shape(voice('sr_roar3', [4.7, 10.1][i], .6, .75, 130, 5000, 4, 7, rng), [(0, -5), (.05, 0), (.6, -26)]), .03, -2), (tail(i, rng), .05, -5), (chips(1.2, rng, 60), .03, -8)), T, .001, .55)
 # ---- tail -------------------------------------------------------------------------------------------------------------------------
 def whip(i, rng):
     """six metres of tail come over in a tenth of a second: the air tears, the joints run out one after another"""
     T = .34; sh = [(0, -12), (.07, 0), (.11, -3), (.2, -18), (T, -36)]; return cutto(shape(add((air('f_torch', [12.4, 9.9, 15.5][i], T, 1.0, 90, 3800), 0, 0), (air('sr_flutter', [28.3, 11.2, 17.1][i], T, 1.1, 70, 1800), 0, -3), (strike('sw_whip', onsets('sw_whip', 0, 20, 6, 1500)[i], .07, .6, 500, 9000, 40, 4), .06, -7), (grains(SHELL(), .16, lambda t: 70, rng, .035, (.7, 1.1), 500, 10000, 50), 0, -7)), sh), T, .002, .12)
+def lash(i, rng):
+    """.44 s: the whole tail goes round behind it, flat over the ground: air, segments, and what it takes with it"""
+    T = 1.; return cutto(shape(add((air('f_torch', [12.4, 9.7, 15.5][i], T, .72, 55, 2400), 0, 0), (air('sr_flutter', [28.3, 11.2, 17.1][i], T, .8, 50, 1200), 0, -3), (grains(SHELL(), T, ramp((0, 50), (.44, 80), (T, 4)), rng, .05, (.5, .85), 280, 8000, 34), 0, -2), (drag(T, i, rng, .8), 0, -6), (sand(T, i, 1., 300, 9000), 0, -5), (shape(pour(T, i), [(0, -30), (.35, -8), (.55, 0), (T, -14)]), 0, -2)), [(0, -12), (.12, -2), (.24, 0), (.4, -4), (.56, -17), (T, -34)]), T, .003, .3)
 def sting_stone(i, rng):
     """the sting goes into the pavement and stays there"""
     T = 1.0; return cutto(add((stone(i+1, .7, .62, 9000), 0, 0), (strike('sr_quake', onsets('sr_quake', 11, 33, 6, 200)[i*2], .7, .7, 50, 8000, 7), 0, -1), (strike('a_slab', onsets('a_slab', 0, 3, 2, 200)[i % 2], .5, .8, 80, 9000, 9, 4), .001, -3), (earth(.7, i, .6), 0, -1), (plate(i+3, .2, .7, 20, 9000), 0, -3), (chips(.85, rng, 80), .02, -6), (shape(pour(.8, i), [(0, -4), (.1, 0), (.8, -26)]), .05, -12)), T, .0008, .4)
@@ -83,61 +131,45 @@ def sting_sand(i, rng):
 def pull(i, rng):
     """.45 s: it works the sting loose and tears it out"""
     T = .8; n = int(T*SR); return cutto(add((shape(grind(.45, rng, i, .9, 4200)*jolt(int(.45*SR), rng, 16, 14, .03), [(0, -9), (.36, 0), (.45, -14)]), 0, 0), (stone(i+2, .3, .95, 9000), .38, 0), (plate(i, .2, .8, 20), .38, -2), (chips(.4, rng, 60), .39, -5)), T, .004, .25)
-# ---- the run ----------------------------------------------------------------------------------------------------------------------
-def rush(i, rng):
-    """.6 s and what is left of it: eight legs at a gallop, all of its armour shaking"""
-    T = 1.15; p = [(add((stone(j+i, .16, .85, 5000), 0, 0), (earth(.2, j, .85), 0, 0), (plate(j, .1, .7, 30), 0, -2)), max(0, .02+j*.05+rng.uniform(-.014, .014)), -rng.uniform(0, 5)) for j in range(13)]
-    return cutto(shape(add(*p, (grains(SHELL(), T, ramp((0, 60), (.6, 80), (T, 5)), rng, .05, (.55, .95), 300, 9000, 34), 0, -3), (soil(T, i, 1., 7000), 0, -4), (sand(T, i, 1.1), 0, -6)), [(0, -4), (.25, 0), (.62, -1), (.8, -11), (T, -30)]), T, .003, .35)
-def crash(i, rng):
-    """something stood in the way"""
-    T = 1.5; return cutto(add((earth(1.1, i, .5), 0, 0), (stone(i+3, .9, .5, 7000), 0, 0), (strike('sr_quake', onsets('sr_quake', 11, 33, 6, 200)[i+1], 1., .6, 45, 7000, 5), .004, -1), (plate(i+2, .3, .5, 12), 0, -2), (plate(i+5, .3, .55, 14), .06, -5), (chips(1.3, rng, 70), .03, -6), (pour(1.2, i)*np.linspace(1, .03, int(1.2*SR)), .1, -11)), T, .001, .6)
-# ---- under the sand ------------------------------------------------------------------------------------------------------------------
-def dive(i, rng):
-    """.95 s: legs shovel, it goes down head first, and the sand closes over it"""
-    T = 2.0; p = [(add((strike('v_gravel', q, .3, .6, 90, 8000, 9), 0, 0), (strike('q_sand', [6.41, 7.12, 7.73, 8.78, 11.2][j % 5], .3, .7, 50, 4000, 10), 0, 0)), .02+j*.13+rng.uniform(-.02, .02), -3+.3*j) for j, q in enumerate(onsets('v_gravel', 1, 20, 12, 300)[:7])]
-    return cutto(add(*p, (shape(sand(T, i, .85, 160, 9000), [(0, -12), (.5, -1), (.95, 0), (1.3, -9), (T, -30)]), 0, 0), (shape(pour(T, i), [(0, -16), (.8, -1), (1.1, 0), (T, -20)]), 0, -3), (shape(grains(SHELL(), 1., ramp((0, 34), (1., 8)), rng, .06, (.5, .8), 200, 7000, 28), [(0, 0), (1., -16)]), 0, -5), (earth(.9, i, .5), .82, -3)), T, .006, .6)
-def dig(i, rng):
-    """a loop: it comes, a deep uneven grinding under the feet and the sand running over it"""
-    t = 8.8; n = int(t*SR); return add((air('sr_land2', 18, t, .6, 32, 900)*rough(n, rng, 5, 14, 7), 0, 0), (air('sr_bould', 13, t, .55, 40, 1100)*jolt(n, rng, 7, 9, .07), 0, 0), (air('sr_dragob', 14, t, .7, 80, 3200)*jolt(n, rng, 10, 9, .05), 0, -2), (sand(t, 0, .7, 300, 7000), 0, -4), (grains(COAL(), t, lambda q: 11, rng, .07, (.45, .75), 120, 4500, 26), 0, -5))
-def swell(i, rng):
-    """.95 s: the ridge stops and the ground comes up. Deep, nearer and nearer, the rattle already in it"""
-    T = .99; n = int(T*SR); return cutto(shape(add((air('sr_land2', 30+i*4, T, .6, 34, 1000)*rough(n, rng, 9, 20, 7), 0, 0), (grind(T, rng, i, .8, 2600), 0, -1), (grains(COAL(), T, ramp((0, 16), (T, 70)), rng, .05, (.7, 1.2), 300, 8000, 35), 0, -3), (sand(T, i, .9, 300, 11000), 0, -1), (quills(T, rng, 14, 90), 0, -5)), [(0, -14), (.4, -6), (.9, 0), (T, -8)]), T, .006, .04)
-def erupt(i, rng):
-    """it breaks out: one blow from below, a wall of sand goes up, stands, and rains down"""
-    T = 2.9; return cutto(add((earth(1.4, i, .42), 0, 0), (strike('sr_volc2', 7.45, 1.2, .9, 34, 1600, 4, 5), 0, 0), (strike('sr_quake', onsets('sr_quake', 11, 33, 6, 200)[i*2+1], 1., .65, 45, 8000, 5), .003, 0), (shape(sand(1.4, i, .8, 140, 11000), [(0, -2), (.1, 0), (.5, -9), (1.4, -32)]), 0, 1), (shape(grains(SHELL(), .8, ramp((0, 70), (.8, 8)), rng, .06, (.5, .9), 200, 9000, 28), [(0, 0), (.8, -14)]), .02, -3), (shape(quills(.8, rng, 90, 30), [(0, -6), (.15, 0), (.8, -22)]), .1, -4), (shape(pour(2.5, i), [(0, -26), (.35, -7), (.75, 0), (1.3, -5), (2.5, -30)]), .3, -4), (shape(chips(1.4, rng, 34), [(0, -8), (.3, 0), (1.4, -8)]), .6, -11)), T, .001, .9)
 # ---- struck --------------------------------------------------------------------------------------------------------------------------
 def hit(i, rng):
-    """steel on a plate as thick as a hand: it bites and glances off"""
-    return cutto(add((plate(i*2+1, .22, .85, 18, 12000), 0, 0), (strike('mg_foley', [5.14, 10.42, 12.83, 2.88][i], .1, .85, 400, 11000, 36, 4), 0, -6), (strike('mg_shovel', SHOV[i+1], .12, .8, 250, 9000, 26, 4), 0, -3), (strike(*COAL()[i], .16, .9, 120, 6000, 22, 4), 0, -3), (tick(.28, rng, 60, 8), .008, -8)), .4, .0006, .16)
-def crack(i, rng):
-    """while it lies open: the blade goes through the shell into what is under it"""
-    return cutto(add((strike('n_snap', [2.17, 5.0, 2.26][i], .22, [.72, .6, .8][i], 160, 14000, 13, 5), 0, 0), (strike('wo_axe', [1.25, 11.58, 19.8][i], .3, .85, 60, 8000, 13), 0, -2), (strike('n_crunch', [4.95, 5.05, 9.1][i], .3, .75, 200, 12000, 10), .004, -1), (plate(i+6, .25, .65, 15), 0, -2), (strike('li_mud', [23.0, 28.35, 29.0][i], .25, .6, 90, 2200, 12, 4), .02, -8), (grains(SHELL(), .4, ramp((0, 80), (.4, 8)), rng, .04, (.8, 1.3), 700, 14000, 45), .02, -7)), .6, .0008, .24)
+    """steel into hide that is stretched over ribs: a dry slap, bone under it"""
+    return cutto(add((strike('mg_hits', onsets('mg_hits', 1, 16, 8, 300)[i*2], .2, .8, 90, 8000, 18, 5), 0, 0), (strike('wo_knife', [4.52, 8.63, 15.52, 12.33][i], .16, .85, 200, 11000, 22, 4), 0, -2), (strike(*BONE(14)[i*2+1], .14, .7, 250, 9000, 26, 4), .002, -3), (pad(i, .2, .75, 1800), 0, -3), (strike('li_mud', [23.0, 28.35, 29.0, 23.0][i], .16, .65, 120, 2500, 18, 4), .008, -9)), .36, .0006, .15)
+def hit_tail(i, rng):
+    """steel on the tail: shell as thick as a hand"""
+    return cutto(add((plate(i*2+1, .22, .85, 18, 12000), 0, 0), (strike('mg_foley', [5.14, 10.42, 12.83][i], .1, .85, 400, 11000, 36, 4), 0, -6), (strike('mg_shovel', SHOV[i+1], .12, .8, 250, 9000, 26, 4), 0, -3), (strike(*COAL()[i], .16, .9, 120, 6000, 22, 4), 0, -3), (tick(.28, rng, 60, 8), .008, -8)), .4, .0006, .16)
+def wound(i, rng):
+    """while it lies open: the blade goes in, and it gives a short dry cough"""
+    return cutto(add((strike('wo_axe', [1.25, 11.58, 19.8][i], .3, .85, 60, 8000, 13), 0, 0), (strike('n_crunch', [4.95, 5.05, 9.1][i], .3, .75, 200, 11000, 11), .003, -1), (strike('mg_hits', onsets('mg_hits', 1, 16, 8, 300)[i*2+1], .2, .75, 80, 7000, 16, 5), 0, -1), (strike('li_mud', [23.0, 28.35, 29.0][i], .25, .6, 90, 2200, 12, 4), .015, -5), (shape(voice('v_porc', PORC[i], .4, .7, 250, 9000, 4.5), [(0, -10), (.05, 0), (.4, -24)]), .05, -5)), .6, .0008, .24)
+PAIN = [('sr_roar3', 4.68), ('sr_lion', 8.62), ('be_big', 2.1), ('sr_roar3', 10.08)]
+def pain(i, L, rng, r=.86): k, a = PAIN[i % 4]; return add((voice(k, a, L, r, 170, 6500, 6, 7, rng), 0, 0), (voice('v_porc', PORC[i % 4], L, .7, 350, 11000, 6, 6, rng), 0, -6), (rasp(i, L, .7, 700), 0, -7))
 def hurt(i, rng):
-    """it is thrown off its legs' beat: a plate splits, the air is driven out of its slits"""
-    T = 1.25; return cutto(add((crack(i, rng), 0, 0), (shape(slits(1., rng, i, .8, 900), [(0, -16), (.07, 0), (.4, -7), (1., -30)]), .03, 0), (shape(quills(.9, rng, 95, 20), [(0, -4), (.12, 0), (.9, -20)]), .05, 0), (step_stone(i, rng), .19, -4), (step_stone(i+3, rng), .31, -5), (step_stone(i+4, rng), .4, -7), (creak([2, 0, 4][i], rng), .35, -7)), T, .001, .4)
+    """it staggers: the breath is knocked out of it as a hoarse broken cry, and the paws hunt for the ground"""
+    T = 1.35; return cutto(add((wound(i, rng), 0, -2), (shape(pain(i, 1., rng, [.9, .84, .95][i]), [(0, -12), (.05, 0), (.3, -2), (.5, -9), (1., -30)]), .03, 0), (step_stone(i, rng), .3, -5), (step_stone(i+3, rng), .43, -6), (tail(i, rng), .35, -5), (shape(rasp(i+1, .7, .5, 400), [(0, -18), (.3, 0), (.7, -20)]), .62, -8)), T, .001, .4)
 def fury(i, rng):
-    """half of it is gone: everything it has shakes at once, both pincers clack"""
-    T = 1.7; return cutto(shape(add((quills(T, rng, 60, 130), 0, 0), (slits(T, rng, 1, .6, 800), 0, -1), (plate(2, .3, .6, 14), .12, 1), (plate(5, .3, .66, 14), .3, 1), (plate(1, .3, .6, 14), .62, 0), (plate(7, .3, .7, 14), .76, 0), (creak(1, rng), .1, -4)), [(0, -12), (.15, 0), (1., -1), (T, -28)]), T, .01, .5)
+    """half of it is gone: it shakes itself from the skull to the sting, and all of its hunger comes out"""
+    T = 2.; return cutto(shape(add((snarl_(2, T, rng, .72), 0, 0), (growl_(0, T, rng, .7), 0, -1), (quills(T, rng, 50, 120), 0, -4), (teeth(T, rng, 20, 12), 0, -4)), [(0, -12), (.2, 0), (1.2, -1), (T, -28)]), T, .01, .5)
 def die(i, rng):
-    """the killing blow, the last air, and legs that beat the ground without it"""
-    T = 3.6; ts = (.42, .55, .63, .8, .9, 1.12, 1.24, 1.5, 1.85, 2.4); return cutto(add((crack(0, rng), 0, 0), (crack(1, rng), .05, -3), (shape(slits(2.6, rng, 1, .5, 700), [(0, -12), (.1, 0), (.9, -4), (2.6, -34)]), .04, 0), (shape(quills(2.8, rng, 120, 8), [(0, -3), (.2, 0), (1.4, -9), (2.8, -24)]), .04, 0), *[(step_stone(j % 8, rng), t, -5-1.0*j) for j, t in enumerate(ts)], (creak(3, rng), .7, -5), (creak(1, rng), 1.7, -9), (click(4, rng), 2.5, -17)), T, .001, .8)
+    """the killing blow, a cry that breaks, paws that run lying down, three breaths, each less, and then none"""
+    T = 4.6; ts = (.75, .9, 1.02, 1.3, 1.45, 1.8, 2.3); return cutto(add((wound(0, rng), 0, 0), (wound(1, rng), .04, -3), (shape(pain(0, 1.6, rng, .78), [(0, -10), (.06, 0), (.5, -1), (.9, -8), (1.6, -30)]), .03, 1), (shape(pain(2, 1., rng, .7), [(0, -14), (.1, 0), (1., -28)]), 1.05, -6), *[(step_stone(j % 8, rng), t, -7-j) for j, t in enumerate(ts)], (tail(2, rng), .9, -6), *[(shape(rasp(j, .8, .42-.03*j, 260), [(0, -14), (.12, 0), (.8, -28)]), t, g) for j, (t, g) in enumerate([(2., -7), (2.85, -11), (3.75, -15)])]), T, .001, .7)
 def fall(i, rng):
-    """nine metres of shell lie down for good"""
-    T = 2.4; p = [(earth(1.3, i+1, .45), 0, 0), (strike('sr_quake', onsets('sr_quake', 11, 33, 6, 200)[3], 1., .6, 45, 7000, 4), .003, -1), (stone(2, .9, .5, 6000), 0, -1), (earth(.9, 0, .55), .34, -5), (plate(3, .3, .5, 12), .35, -5)]
-    for j in range(9): p.append((plate(int(rng.integers(0, 14)), .25, rng.uniform(.42, .62), 16, 6000), .012+j*rng.uniform(.025, .05), -4-j*.9))
-    return cutto(add(*p, (shape(pour(2.1, i), [(0, -3), (.2, 0), (.9, -9), (2.1, -30)]), .05, -7), (shape(grains(SHELL(), 1.8, ramp((0, 40), (1.8, 2)), rng, .05, (.5, .9), 250, 8000, 32), [(0, 0), (1.8, -18)]), .1, -8)), T, .001, .8)
+    """nothing but hide and bones lies down, and the tail after it"""
+    T = 2.3; p = [(pad(0, .7, .42), 0, 0), (earth(1.1, i+1, .5), 0, 0), (strike('a_body', 10.65, .6, .5, 45, 3500, 6), .12, -3), (strike('n_crunch', 5.05, .3, .6, 150, 6000, 9), .01, -9)]
+    for j in range(8): p.append((plate(j*3, .22, .46+.02*j, 17, 6500), .42+j*.055, -3-abs(j-3)*1.3))
+    return cutto(add(*p, (earth(.7, 0, .6), .55, -4), (shape(pour(1.8, i), [(0, -4), (.2, 0), (.9, -9), (1.8, -30)]), .06, -8), (shape(rasp(1, .9, .4, 260), [(0, -4), (.1, 0), (.9, -28)]), .05, -7)), T, .001, .8)
 def leaves(i, rng):
-    """he is out of reach: a last hiss that sinks, and plates settling"""
-    T = 1.9; return cutto(add((shape(slits(1.6, rng, 2, .5, 800), [(0, -14), (.15, 0), (.7, -7), (1.6, -30)]), 0, 0), (shape(quills(1.4, rng, 70, 8), [(0, -5), (.1, 0), (1.4, -22)]), 0, -2), (creak(4, rng), .7, -4)), T, .01, .5)
+    """he is out of reach: it blows through its nose, growls after him and turns"""
+    T = 2.1; return cutto(add((shape(rasp(2, .7, .55, 300), [(0, -4), (.06, 0), (.7, -26)]), 0, 0), (shape(growl_(3, 1.5, rng, .55), [(0, -14), (.4, 0), (1.5, -26)]), .45, -2), (tail(1, rng), 1.1, -7)), T, .004, .5)
 # ---- the list: recipe, how many, loudness (loudest 50 ms through the ear's filter; the loop: the same, typical), and for a warning the wind-up it was made for --------
-L_ = [(step_stone, 8, -20), (step_sand, 8, -20.5), (creak, 5, -23), (click, 6, -24), (wake, 1, -14), (warn_snap, 3, -12.5), (warn_again, 2, -12.5), (warn_sweep, 2, -12.5), (warn_sting, 2, -12.5), (warn_charge, 2, -12.5), (snap, 4, -11), (scrape_stone, 3, -13), (scrape_sand, 3, -13.5), (whip, 3, -16), (sting_stone, 3, -11), (sting_sand, 3, -12.5), (pull, 2, -16), (rush, 2, -13.5), (crash, 2, -11), (dive, 2, -14.5), (swell, 2, -12.5), (erupt, 2, -10.5), (hit, 4, -16), (crack, 3, -14), (hurt, 3, -13.5), (fury, 1, -13), (die, 1, -11.5), (fall, 1, -11), (leaves, 1, -16)]
-WIND = {'warn_snap': .72, 'warn_again': .47, 'warn_sweep': .95, 'warn_sting': 1.05, 'warn_charge': .95, 'swell': .95}
-G = {f.__name__: (one(f, n), l) for f, n, l in L_}; G['dig'] = (one(dig, 1), -17, 'loop')
-LONG = ('dig', 'wake', 'erupt', 'dive', 'die', 'fall', 'leaves', 'fury')                  # mp3; everything that has to be there on the instant is wav
+L_ = [(step_stone, 8, -21), (step_sand, 8, -21.5), (breath, 5, -23.5), (sniff, 5, -22), (growl, 3, -21), (tail, 4, -24), (wake, 1, -13.5), (warn_snap, 3, -12.5), (warn_again, 2, -12.5), (warn_rake, 2, -12.5), (warn_swipe, 2, -12.5), (warn_lash, 2, -12.5), (warn_sting, 2, -12.5), (warn_pounce, 2, -12.5), (warn_charge, 2, -12.5), (jaws, 4, -11.5), (rake_stone, 3, -13), (rake_sand, 3, -13.5), (lash, 3, -13), (rush, 2, -13.5), (leap, 2, -14), (land_stone, 2, -11), (land_sand, 2, -12), (whip, 3, -16), (sting_stone, 3, -11), (sting_sand, 3, -12.5), (pull, 2, -16), (crash, 2, -11.5), (hit, 4, -16), (hit_tail, 3, -16), (wound, 3, -14), (hurt, 3, -13), (fury, 1, -12.5), (die, 1, -11.5), (fall, 1, -12), (leaves, 1, -16)]
+WIND = {'warn_snap': .8, 'warn_again': .72, 'warn_rake': .95, 'warn_swipe': .9, 'warn_lash': 1.05, 'warn_sting': 1.1, 'warn_pounce': 1., 'warn_charge': 1.}
+G = {f.__name__: (one(f, n), l) for f, n, l in L_}
+LONG = ('wake', 'die', 'fall', 'leaves', 'fury', 'breath', 'growl')                  # mp3; everything that has to be there on the instant is wav
+SANG = ('wake', 'warn_sting', 'hurt', 'fury')                                          # where the layers together still held a line: once more over the whole
 def make(name):
     fn, want, *k = G[name]; loop = bool(k); out = []
     for i, x in enumerate(fn()):
-        x = hp(x, 30)
+        x = hp(untune(x, 6) if name in SANG else x, 30)
         if loop: x, L = seam(x); c = env50(sf_k(x)); x = x*lin(want-db(np.percentile(c[2400:-2400], 75))); x = np.clip(squash(x, .92), -.95, .95)
         else:
             x = x*lin(want-loud(x))
@@ -151,5 +183,5 @@ def make(name):
 TMP = os.environ.get('SCORPION_TMP', W)
 if __name__ == '__main__':
     todo = [n for n in G if not sys.argv[3:] or n in sys.argv[3:]]; p = f'{OUT}/sounds.json'; old_ = json.load(open(p)) if os.path.exists(p) else []
-    with cf.ProcessPoolExecutor(8) as ex: new = [l for r in ex.map(make, todo) for l in r]
+    with cf.ProcessPoolExecutor(14) as ex: new = [l for r in ex.map(make, todo) for l in r]
     keep = [l for l in old_ if l['group'] in G and l['group'] not in todo]; order = list(G); L = sorted(keep+new, key=lambda l: (order.index(l['group']), l['file'])); open(p, 'w', newline='\n').write('[\n'+',\n'.join(' '+json.dumps(l) for l in L)+'\n]\n'); print(len(new), 'files made,', len(L), 'in the list')
