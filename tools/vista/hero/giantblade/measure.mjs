@@ -1,6 +1,6 @@
-// What the cut does to his joints, without a browser.  node measure.mjs <rig.json> [step]     (rig.json: {bones:[{n,up,p,bind:{q}}]}, from the running page: rigOf in cut.js)
-import '../modules.mjs';import fs from 'node:fs';const THREE=await import('three'),{Cut,T,GAP}=await import('./cut.js');
-const rig=JSON.parse(fs.readFileSync(process.argv[2])),hull=JSON.parse(fs.readFileSync(new URL('hull.json',import.meta.url))),c=new Cut(THREE,rig.bones||rig,hull),step=+process.argv[3]||.1;
+// What the cut does to his joints, without a browser.  node measure.mjs <rig.json> [quick|middle|heavy] [step]     (rig.json: {bones:[{n,up,p,bind:{q}}]}, from the running page: rigOf in cut.js)
+import '../modules.mjs';import fs from 'node:fs';const THREE=await import('three'),{Cut,GAP}=await import('./cut.js');
+const rig=JSON.parse(fs.readFileSync(process.argv[2])),hull=JSON.parse(fs.readFileSync(new URL('hull.json',import.meta.url))),c=new Cut(THREE,rig.bones||rig,hull),step=+process.argv[4]||.05;c.beat=process.argv[3]||'middle';const T=c.T;
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),seg=(a,b,c,d)=>{/* the least way between two stretches */let m=9;for(let i=0;i<=16;i++){const p=a.clone().lerp(b,i/16),u=d.clone().sub(c),k=Math.max(0,Math.min(1,p.clone().sub(c).dot(u)/(u.lengthSq()||1)));m=Math.min(m,p.distanceTo(c.clone().addScaledVector(u,k)))}return m};
 const f=(v,n=2,w=6)=>v.toFixed(n).padStart(w);console.log('    t | wrist r/l | twist r/l | reach miss | elbow r/l | feet | low blade  tip y | trunk-arms head-arms arm-arm | blade-head blade-trunk blade-leg | fists-legs');const W={};const worst=(k,v,t,less)=>{if(!W[k]||(less?v<W[k][0]:v>W[k][0]))W[k]=[v,t]};
 for(let t=0;t<=T.end+1e-6;t+=step){const o=c.pose(t),P=c.p,{R,L,F,b}=o,tip=F.clone().addScaledVector(b,6),pom=F.clone().addScaledVector(b,-.9);
