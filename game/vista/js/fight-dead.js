@@ -3,7 +3,7 @@
 //  What is always so (tools/vista/dead/test.mjs asks for every one of these):
 //   many    never more than `field` on their feet, `all` in all
 //   round   each group gets up on the side where fewest of them are, never right beside him, and a side stays open wherever there is room for one. They cannot hold him: he pushes through them, and a roll goes through all of them
-//   warned  a swipe is drawn back for .72 s before it reaches him, and never more than two of them (three towards the end) swipe at once
+//   warned  a swipe is drawn back for .87 s before it reaches him, and never more than two of them (three towards the end) swipe at once
 //   weak    every hit kills, whatever it was. A light blow, a flame, one of their own thrown at them
 //   open    nobody is penned in. Who goes far enough is let go: they sink where they stand, and with the last of them gone it starts over, all of them whole
 //  Sound: the class at the end of this file, which hears everything by on(fn), fn(name,{id,x,z,..}): wakes, rises, stands, draws, swipes, wounds, struck {share,metres}, bowled {by}, lands {v}, wall {v}, breaks {v}, rests, sinks, gives_up, won
@@ -16,7 +16,7 @@ export const DEAD={all:ask('dead',1,60,30),field:ask('field',1,12,11),hp:6,/* ol
  group:[2,4],first:[3,3,2],next:[.6,1.3],// how many get up together; the first groups; how long until the next group, once there is room for it
  rise:[3.0,7.2],                          // so far from him they get up
  lair:[-1.6,-1.0],wake:8.2,leash:15.2,patience:3.5,
- pace:[1.1,1.6],turns:2.6,               // how fast they come and how fast they turn. The hero runs 4.6
+ pace:[.80,1.20],turns:2.6,              // how fast they come and how fast they turn. The hero runs 4.6
  ring:[2.1,3.5],near:1.66,apart:.74,      // where those wait who do not swipe; from so near they swipe; how far apart they keep
  busy:[2,3],last:16,gap:[.42,.85],        // so many may swipe at once: two, and three when no more than `last` are left; and so long between the beginnings of two swipes
  rest:[1.1,2.3],                          // before the same one swipes again
@@ -85,12 +85,12 @@ export class Mind extends Foe{
  /* ---- one of them ---- */
  walks(q,dt){const F=this.F,p=this.pos,A=this.arena,b=q.b;q.t+=dt;q.cool=Math.max(0,q.cool-dt);let vx=0,vz=0,look=null,want=0;const dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz)||.01,to=Math.atan2(dx,dz);
   if(q.state==='wait'){if(q.t<q.wait)return;this.go(q,'rise',{fade:0});b.speed=1;this.stirs(q,1);this.say('rises',q)}
-  if(q.state==='rise'){q.stands=q.t>1.0;look=to;q.crumbs=(q.crumbs||0)+dt;if(q.crumbs>.16&&q.t<1.5){q.crumbs=0;this.stirs(q,.35)}if(q.t>=CLIPS.rise.len){this.go(q,this.mode==='home'?'sink':'walk',{fade:.25,from:R()*1.4});this.say('stands',q)}}
+  if(q.state==='rise'){q.stands=q.t>1.1;look=to;q.crumbs=(q.crumbs||0)+dt;if(q.crumbs>.16&&q.t<1.7){q.crumbs=0;this.stirs(q,.35)}if(q.t>=CLIPS.rise.len){this.go(q,this.mode==='home'?'sink':'walk',{fade:.25,from:R()*1.4});this.say('stands',q)}}
   else if(q.state==='sink'){q.stands=q.t<.35;if(q.t>.5&&!q.under){q.under=true;this.stirs(q,.8);this.say('sinks',q)}if(q.t>=CLIPS.sink.len)q.done=true}
   else if(q.state==='swipe'){const H=CLIPS.swipe.hit;look=q.t<H-.16?to:null;const k=ss(H-.20,H,q.t);if(d>.75){const s=(k-q.gone)*W.step;vx=Math.sin(q.face)*s/dt;vz=Math.cos(q.face)*s/dt}q.gone=k;if(q.t>H-.10&&!q.air){q.air=true;this.say('swipes',q)}if(q.t>=H&&!q.done1){q.done1=true;this.claws(q,d,to)}if(q.t>=CLIPS.swipe.len){q.air=false;q.cool=W.rest[0]+R()*(W.rest[1]-W.rest[0]);this.go(q,'walk',{fade:.25})}}
   else if(q.state==='flinch'){if(q.t>=CLIPS.flinch.len)this.go(q,'walk',{fade:.15})}
   else{/* walks or waits *//* on another level (the steps beside the bridge): near him as the crow flies, and still he has to walk round and up */const off=Math.abs(q.y-p.y)>.6&&!A.line(q.x,q.z,p.x,p.z,.45),come=!F.fallen&&this.comes(q);let gx=p.x,gz=p.z,stop=off?.2:W.near*.92;if(F.fallen)stop=q.ring;else if(!come&&!off){/* each has a side of his own in the ring, and drifts along it */q.seat+=dt*.05*(q.n%2?1:-1);const a=Math.atan2(-dx,-dz)+turn(q.seat,Math.atan2(-dx,-dz))*.25;gx=p.x+Math.sin(a)*q.ring;gz=p.z+Math.cos(a)*q.ring;if(!A.on(gx,gz,.3)){gx=p.x;gz=p.z;stop=q.ring}else stop=.30}
-   const ex=gx-q.x,ez=gz-q.z,e=Math.hypot(ex,ez);look=to;if(e>stop+(q.v>.1?0:.25)){want=q.pace*(e>4.5?1.18:1)*cl((e-stop)/.5+.35,.4,1);if((q.think-=dt)<=0){q.think=.35+R()*.2;const w=A.line(q.x,q.z,gx,gz,.45)?null:A.path(q.x,q.z,gx,gz,.45);q.way=w}const w=q.way,a=w?Math.atan2(w[0]-q.x,w[1]-q.z):Math.atan2(ex,ez);look=e>1.2||w?a:to;want*=Math.max(.15,Math.cos(turn(a,q.face)));vx=Math.sin(q.face)*want;vz=Math.cos(q.face)*want}
+   const ex=gx-q.x,ez=gz-q.z,e=Math.hypot(ex,ez);look=to;if(e>stop+(q.v>.1?0:.25)){want=q.pace*cl((e-stop)/.5+.35,.4,1);if((q.think-=dt)<=0){q.think=.35+R()*.2;const w=A.line(q.x,q.z,gx,gz,.45)?null:A.path(q.x,q.z,gx,gz,.45);q.way=w}const w=q.way,a=w?Math.atan2(w[0]-q.x,w[1]-q.z):Math.atan2(ex,ez);look=e>1.2||w?a:to;want*=Math.max(.15,Math.cos(turn(a,q.face)));vx=Math.sin(q.face)*want;vz=Math.cos(q.face)*want}
    const s=want>.12?'walk':'idle';if(s!==q.state&&(s==='walk'||q.t>.3)){q.state=s;q.t=0;b.play(s==='walk'?'shamble':'idle',{fade:.28,from:R()})}if(q.state==='walk')b.pace(Math.max(.35,want)/(CLIPS.shamble.goes/CLIPS.shamble.len)/q.size)}
   if(look!==null)q.face+=cl(turn(look,q.face),-W.turns*dt,W.turns*dt)*(q.state==='rise'?.35:1);q.v=Math.hypot(vx,vz);
   if(q.state!=='sink'&&q.state!=='rise'){/* the others: nobody stands inside another */for(const o of this.up)if(o!==q){const x=q.x-o.x,z=q.z-o.z,l=Math.hypot(x,z);if(l<W.apart&&l>1e-3){const k=(W.apart-l)*2.4;vx+=x/l*k;vz+=z/l*k}}const was={x:q.x,z:q.z},at={x:q.x+vx*dt,z:q.z+vz*dt};A.keep(at,.34,was);const y=A.y(at.x,at.z);if(y!==null&&Math.abs(y-q.y)<.6){q.x=at.x;q.z=at.z}}
@@ -99,7 +99,7 @@ export class Mind extends Foe{
  // old claws cost him blood and never stop a blow he is in the middle of, not even one he takes a long time to draw back for (the thorn-iron), nor a relic. A guard of two crossed blades still turns them (weapons-skills.js: caught)
  grazes(q,x,z){const F=this.F,H=globalThis.ARMS?.hands;if(F.state!=='slash'&&F.state!=='skill'||F.hp<=W.dmg||F.over||F.fallen||H?.turns?.([x,z],F.st,F.face))return false;if(F.safe>0)return true;F.hp-=W.dmg;F.safe=W.graze;F.fx.wound(F.pos,[x,z],false);F.fx.stun=.35;F.fx.dark=.25;F.snd.wound();this.note('hit',{id:q.id,hp:F.hp,graze:true});this.say('wounds',q,{graze:true});return true}
  // his swipe was turned aside: he reels, and stands open
- turned(q){q.done1=true;q.cool=1.6;this.go(q,'flinch',{fade:.05,speed:.6});q.t=-.3}
+ turned(q){q.done1=true;q.cool=1.6;this.go(q,'flinch',{fade:.05})}
  // he walks into them, and they give way: old bones do not hold anybody
  meet(dt){const F=this.F,p=this.pos;if(['plunge','held'].includes(F.state))return;for(const q of this.up){const x=q.x-p.x,z=q.z-p.z,l=Math.hypot(x,z)||.01,o=HERO+.20-l;if(o<=0||Math.abs(q.y-p.y)>1.2)continue;const k=Math.min(1,dt*(F.state==='dodge'?6:16)),was={x:q.x,z:q.z},at={x:q.x+x/l*o*k,z:q.z+z/l*o*k};this.arena.keep(at,.34,was);q.x=at.x;q.z=at.z;if(F.state==='free'&&q.state!=='rise'){const s=.12*k,w={x:p.x,z:p.z};p.x-=x/l*o*s;p.z-=z/l*o*s;this.arena.keep(p,F.rule.R0,w)}}}
 
@@ -127,7 +127,7 @@ export class Mind extends Foe{
  chips(x,y,z,w,n,k){const g=this.fx.g;for(let i=0;i<n;i++){const v=(1+R()*5)*k;g.bit(x+pn()*.10,y+pn()*.18,z+pn()*.10,w[0]*v+pn()*1.6,.6+R()*3.2,w[1]*v+pn()*1.6,.5+R()*.8,.005+R()*R()*.013,R()<.8?4:2,1.5)}for(let i=0;i<4;i++)g.puff(x+pn()*.1,y+pn()*.15,z+pn()*.1,w[0]*(1+R()*2)*k,.3+R()*.5,w[1]*(1+R()*2)*k,.4+R()*.4,.10+R()*.12,.20)}
  snow(x,y,z,k,dx=0,dz=0){const A=this.world.weather,g=this.fx.g;if(A?.burst){A.burst({x,y,z,r:.18+.25*k,k:.25+.6*k,dx,dz,up:.6+1.1*k});return}for(let i=0;i<4+10*k;i++){const a=R()*TAU,v=.4+R()*1.4*k;g.puff(x+Math.sin(a)*.12,y+.05,z+Math.cos(a)*.12,Math.sin(a)*v+dx*.5,.3+R()*1.1*k,Math.cos(a)*v+dz*.5,.4+R()*.6,.10+R()*.20*k,.34)}for(let i=0;i<10+44*k;i++){const a=R()*TAU,v=.5+R()*2.4*k;g.bit(x+pn()*.1,y+.04,z+pn()*.1,Math.sin(a)*v+dx,.7+R()*2.8*k,Math.cos(a)*v+dz,.4+R()*.6,.004+R()*.006,0,1.15)}}
  // the snow opens over him
- stirs(q,k){const a=R()*TAU,r=k<1?.24:0;this.snow(q.x+Math.sin(a)*r,q.y,q.z+Math.cos(a)*r,k);if(k>=.8)this.world.trail?.press(q.x,q.z,.42,.85)}
+ stirs(q,k){/* he lies along the way he looks, hands in front */const a=q.face,r=k<1?pn()*.6:.1,s=k<1?pn()*.25:0;this.snow(q.x+Math.sin(a)*r+Math.cos(a)*s,q.y,q.z+Math.cos(a)*r-Math.sin(a)*s,k);if(k>=.8)this.world.trail?.press(q.x,q.z,.42,.85)}
  falls(what,d){const id=d.body.id,v=d.v||0;if(what==='lands'||what==='wall'){const k=cl((v-1.5)/9),y=d.y;if(k>.03)this.snow(d.x,y,d.z,k*.9,d.body.v[0]*.10,d.body.v[2]*.10);if(what==='lands'&&v>2)this.world.trail?.press(d.x,d.z,.16+.2*k,.45+.4*k);if(what==='wall'&&v>5)this.chips(d.x,y,d.z,[-d.body.v[0]*.1,-d.body.v[2]*.1],10,.8)}else if(what==='breaks')this.chips(d.x,d.y+.15,d.z,[d.body.v[0]*.12,d.body.v[2]*.12],9,.8);this.say(what,{id,x:d.x,z:d.z},{v})}
  clear(){}
  show(){}
