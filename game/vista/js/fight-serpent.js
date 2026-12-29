@@ -4,9 +4,9 @@
 // Run far enough and she lets him go, goes home and sleeps, and is whole again. As long as he stays she never heals.
 // Mind: rules. cast: her body. Her voice is js/serpent-sound.js; where fog, fire and steam are is js/serpent-air.js, and it is drawn from the same numbers. The interface is fight-foe.js. No shader and nothing of a renderer in here.
 // For the weapons she is three: 'ice' and 'fire', the heads with the neck behind them, and 'body'. A bite can be parried, and the head whose bite it was lies there for the longer; nothing else of hers can.
-import {elements,clear,touch,weather,signs,slowSwing} from './serpent-elements.js';
 import {serpentVictory} from './serpent-victory.js';
 import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {hear} from './serpent-sound.js';import {CELL,N as CELLS,airOf} from './serpent-air.js';import {Vector3} from 'three';import {createSerpent,MOVES} from './serpent.js';import {Hunt} from './serpent-hunt.js';import {SerpentGrips} from './serpent-grips.js';
+import {elements,clear,touch,weather,signs,slowSwing} from './serpent-elements.js';
 /* on her back while the hands hold her: how high a step he takes on the way, how fast he gets up (m/s), how fast he slides off when they let go (shed: at most, when she rises quickly under him), higher than this he does not get up, so far behind her there has to be free ground, so far from the snout she is still a head to strike; legs: how fast they go while he gets up; hand: so far along her from the middle of a giant hand he passes it, and so fast he makes for the gap */const BACK={step:.35,climb:4,slide:3.4,high:2.4,far:5,neck:6.5,g:15,legs:2.4,hand:.78,aside:2,shed:7};
 /* ALL HER NUMBERS. Metres, seconds, health; he has 100 and runs 4.6 m/s */
 export const RULES={
