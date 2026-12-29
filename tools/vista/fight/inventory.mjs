@@ -67,6 +67,12 @@ console.log('Fight starters');{
  const field=hero().b;field.start(gallery.store());
  ok('field unlocks the same items without duplicates',clean(field)&&J(field.store())===J(b.store())&&field.can(7,'relic')===null);
 }
+console.log('What chests have given');{
+ const start=(save,rewards)=>{const h=hero();h.H.kit.weapons.pistol={...h.H.kit.weapons.dagger,id:'pistol'};h.b.names={weapons:h.H.kit.weapons,relics:json.relics};h.b.start(save,rewards);return h.b},n=b=>[...b.store().bag,b.store().l,b.store().r,...b.store().over].filter(k=>k==='pistol').length;
+ ok('it is no starter',n(start(null))===0);const b=start(null,['pistol']);ok('claimed but left lying: it is his again, once',n(b)===1&&sound(b));ok('and once only, however often he comes back',n(start(start(b.store(),['pistol']).store(),['pistol']))===1);
+ const c=start(b.store(),['pistol']);c.equip(c.cells().findIndex(i=>i?.id==='pistol'),'r');ok('in his hand it counts as well',n(start(c.store(),['pistol']))===1&&start(c.store(),['pistol']).store().r==='pistol');
+ const f=start({l:'torch',r:'longsword',bag:Array(CELLS).fill('dagger')},['pistol']);ok('a full bag: it waits, it is not lost',n(f)===1&&f.store().over.includes('pistol'));
+}
 console.log('Ten thousand changes at random');{const all=hero();for(const id of ['dagger','dagger','thornblade'])all.H.put(id,O);for(const id in json.relics)all.R.put(id,{x:.5,y:0,z:0});const {b,H,R}=all,n=H.things.length+R.things.length;let s=7,wrong=0,did=0;const r=k=>(s=(s*16807)%2147483647)%k;b.feet=()=>({x:r(9)/10,y:0,z:0,yaw:0});for(let i=0;i<10000;i++){const c=r(CELLS),h=['l','r','relic'][r(3)],can=[b.can(c,h),b.canStow(h),b.canDrop(c)],k=r(6),q=k===0?b.equip(c,h):k===1?b.stow(h):k===2?b.move(c,r(CELLS)):k===3?b.drop(c):k===4?b.pick(O):(t=>t?(b.keep(t.laid),{ok:true}):{ok:false})(H.take(['l','r'][r(2)],O));if(k<2&&(can[k]===null)!==q.ok||k===3&&(can[2]===null)!==q.ok||!sound(b,n))wrong++;did+=q.ok}ok('nothing twice, nothing lost, never a pair that cannot be',!wrong&&did>1000,[wrong,did])}
 
 /* ---- in the real page ---- */

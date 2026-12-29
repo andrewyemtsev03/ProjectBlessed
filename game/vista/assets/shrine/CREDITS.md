@@ -28,3 +28,5 @@ Changed for this scene: scans reduced and their normals baked again, colours gra
 ## Made for this project
 
 Layout, ground shapes, all stair treads, flagstones and masonry blocks, cliff cores, drifts, ice, `walk.glb` and `anchors.json`. Sources: `tools/vista/shrine/`.
+
+`chest.glb`, the Pilgrim's Coffer: modelled in code after `design/approved/shrine-pilgrims-coffer.png`, with a texture sheet made for it (`tools/vista/chest/materials.png`). Sources: `tools/vista/chest/`.
