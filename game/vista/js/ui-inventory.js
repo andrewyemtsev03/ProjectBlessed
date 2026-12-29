@@ -3,7 +3,7 @@
 //   window.SHEET       the sheet: open(), close(), on (is it open), say(words), box (#inventory), at(slot) and cell(i): the elements
 //   body.sheet         while it is open. --sheet: how much of the right side it takes, in pixels
 // The picture is assets/ui/inventory-panel.webp (design/approved/inventory-panel-empty.png). Every number in SLOT, COLS, ROWS was measured in that picture, in its pixels, and becomes a part of the whole: in whatever size the sheet is drawn, all of it stays in place. The pictures: tools/vista/ui/make.mjs and hero.mjs. The test: tools/vista/fight/inventory-ui.mjs
-import {CSS as CARDS,weaponCard,relicCard,carried} from './item-cards.js';import {CELLS} from './inventory.js';
+import {CSS as CARDS,rarityColor,tierLabel,weaponCard,relicCard,carried} from './item-cards.js';import {CELLS} from './inventory.js';
 
 /* ==== THE BAG ==== all that is asked of the rules (js/inventory.js, js/inventory-fight.js), and the only place that knows their names. As long as there is no ARMS.bag the cells are empty and nothing can be put away.
    equip, stow, move and drop give back {ok:true} or {ok:false,why:'words to show'}. can says why not, or null, and does nothing. slots: 'l' 'r' 'relic' 'head' 'chest' 'hands' 'legs' 'boots' */
@@ -36,6 +36,7 @@ const pc=(v,of)=>(v/of*100).toFixed(3)+'%',box=([l,u,r,d])=>`left:${pc(l,W)};top
 
 const CSS=CARDS.replaceAll('#itemcard','#sheetcard')/* the cards of js/item-cards.js, word for word, for a box of our own: #itemcard belongs to the names on the ground */+`
 #sheetcard{z-index:9}
+body.sheet:has(#sheetcard.on) :is(#keys,#cards,#hands){visibility:hidden}
 #inventory{position:fixed;right:0;top:0;z-index:8;width:calc(var(--q)*${W});height:calc(var(--q)*${H});--q:.7px;margin-right:calc(var(--q)*-${W-EDGE[1]});font-family:Grenze,Georgia,serif;font-weight:500;color:#d8ccb0;text-shadow:0 1px 2px #000,0 0 3px #000;visibility:hidden;opacity:0;transform:translateX(${q(26)});transition:opacity .12s ease-in,transform .12s ease-in,visibility 0s .12s;pointer-events:none;user-select:none;-webkit-user-select:none;cursor:default}
 #inventory.on{visibility:visible;opacity:1;transform:none;transition:opacity .14s ease-out,transform .16s ease-out}
 #inventory .iron{position:absolute;inset:0;background:url(${art('inventory-panel')}) 0 0/100% 100% no-repeat;filter:drop-shadow(${q(-6)} ${q(4)} ${q(14)} #000a)}
@@ -43,6 +44,7 @@ const CSS=CARDS.replaceAll('#itemcard','#sheetcard')/* the cards of js/item-card
 #inventory h2{position:absolute;margin:0;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:${q(29)};line-height:1;letter-spacing:.03em;color:#e6d8b6;transition:opacity .15s}#inventory h2 span{transform:translateY(-6%)}
 #inventory .hero{position:absolute;clip-path:polygon(50% 0,64% 13%,79% 23%,90% 34%,98% 50%,99% 98%,93% 97%,84% 92%,74.5% 88.2%,63.5% 86%,50% 85.5%,38% 86%,27.5% 88.2%,17% 91.8%,7.5% 97%,1.5% 98%,2% 50%,10% 34%,21% 23%,36% 13%);background:radial-gradient(ellipse at 50% 42%,#33281e66,transparent 58%)}
 #inventory .hero i{position:absolute;background:50% 0/100% auto no-repeat;-webkit-mask:linear-gradient(#000 66%,#0009 88%);mask:linear-gradient(#000 66%,#0009 88%)}
+#inventory .at.ranked:before{content:"";position:absolute;top:4%;left:32%;width:36%;height:max(2px,${q(4)});background:var(--tier);box-shadow:0 1px 2px #000;z-index:1;pointer-events:none}
 #inventory .at{position:absolute;border-radius:${q(2)}}#inventory .at.relic,#inventory .relic i{border-radius:50%}
 #inventory .at i{position:absolute;inset:4%;background:center/contain no-repeat;pointer-events:none}#inventory .hand i{inset:3% 5% 3%}
 #inventory .at .thing{filter:drop-shadow(${q(3)} ${q(5)} ${q(4)} #000c)}#inventory .at .cloth{mix-blend-mode:lighten;filter:none}
@@ -93,7 +95,14 @@ class Sheet{
  write(){const A=this.A,H=A.hands,R=A.skills.relic,E=this.slots,pic=R.held&&this.icon({kind:'relic',id:R.held.id}),key=[H.l.thing?.uid,H.r.thing?.uid,H.two,R.held?.uid,!!pic].join();
   if(key!==this.key){this.key=key;this.face();for(const h of ['l','r']){const o=this.has(E[h]),second=o&&H.two&&h==='r';this.put(E[h],o?`<i class="thing${second?' second':''}" style="background-image:url(${art('weapon-'+o.id+'-tall')})"></i>`:'');E[h].setAttribute('aria-label',NAME[h]+': '+(o?o.name:'empty'))}
    const e=E.relic;e.classList.toggle('none',!R.held);this.put(e,R.held?`<i class="gold"></i>${pic?`<i class="pic" style="background-image:url(${pic})"></i><i class="pic lit" style="background-image:url(${pic})"></i>`:/* one that has no painted card */`<s>${R.relic.name}</s>`}<i class="line"></i><em></em><kbd>F</kbd>`:'');e.setAttribute('aria-label','Relic: '+(R.held?R.relic.name:'empty'));this.part=this.secs=null;
-   this.held=BAG.cells(A);let waits=false;this.bag.forEach((c,i)=>{const o=this.held[i],p=o&&this.icon(o);if(o?.kind==='relic'&&!p&&A.bears.cards.entry(o.id)?.card)waits=true;const html=p?`<i class="thing${o.kind==='relic'?' cloth':''}${o.usable===false?' away':''}" style="background-image:url(${p})"></i>`:o?`<b>${o.name}</b>`:'';if(c.html!==html)c.innerHTML=c.html=html;c.setAttribute('aria-label',o?o.name:'empty')});if(waits)this.key=null/* its picture is still on its way */;
+   this.held=BAG.cells(A);
+   for(const el of [E.l,E.r,E.relic,...this.bag]){
+    const o=this.has(el);
+    el.classList.toggle('ranked',!!o);
+    if(o)el.style.setProperty('--tier',rarityColor(o.kind,o.id,o.thing));
+    else el.style.removeProperty('--tier');
+   }
+   let waits=false;this.bag.forEach((c,i)=>{const o=this.held[i],p=o&&this.icon(o);if(o?.kind==='relic'&&!p&&A.bears.cards.entry(o.id)?.card)waits=true;const html=p?`<i class="thing${o.kind==='relic'?' cloth':''}${o.usable===false?' away':''}" style="background-image:url(${p})"></i>`:o?`<b>${o.name}</b>`:'';if(c.html!==html)c.innerHTML=c.html=html;c.setAttribute('aria-label',o?o.name:'empty')});if(waits)this.key=null/* its picture is still on its way */;
    if(this.now)this.over(this.now,true)}
   const n=R.held?Math.ceil(R.left):0,p=R.held?R.part.toFixed(3):0;if(p!==this.part){this.part=p;E.relic.style.setProperty('--dry',((1-p)*100).toFixed(1)+'%')}if(n!==this.secs){this.secs=n;E.relic.classList.toggle('waits',n>0);const em=E.relic.querySelector('em');if(em)em.textContent=n||'';if(this.now&&this.has(this.now)?.kind==='relic')this.over(this.now,true)}}
  // the picture in the niche, by what he wears
@@ -104,8 +113,8 @@ class Sheet{
  /* ---- the card beside the sheet ---- */
  over(e,again=false){if(e===this.now&&!again)return;this.now?.classList.remove('look');this.now=e;const b=this.card;if(!e||!this.on||this.drag){if(e)e.classList.add('look');b.classList.remove('on');return}e.classList.add('look');const html=this.words(e);if(!html){b.classList.remove('on');b.html='';return}if(html!==b.html||!b.classList.contains('on')){b.innerHTML=b.html=html;this.place(e)}}
  words(e){const A=this.A,o=this.has(e),k=e.dataset.slot;if(!o){if(!k)return'';/* in the slots for armour there is nothing yet, whatever he does */return`<div class="ic note"><div class="whose">${NAME[k]}</div><div class="words"><p>${ARMOUR.includes(k)?'Nothing yet':k==='relic'?'No relic':'Empty hand'}</p></div></div>`}
-  if(k){if(o.kind==='relic')return relicCard(A,o.thing,{whose:'You carry'});const H=A.hands,one=k==='l'?{l:{thing:null},r:H.r}:{l:H.l,r:{thing:null}};/* with himself he makes no pair */return weaponCard(Object.create(A,{hands:{value:{kit:H.kit,two:H.two,...one}}}),o.id,{whose:H.two?'In both hands':'In your '+NAME[k].toLowerCase()})}
-  /* a thing this fight does not know still has its name, and why */const plain=()=>`<div class="ic note"><div class="whose">In your bag</div><div class="words"><p>${o.name}</p></div></div>`,C=A.bears.cards;let c=plain();if(o.kind==='relic'?C.entry(o.id):A.kit.weapons[o.id])c=o.kind==='relic'?relicCard(A,o.thing,{whose:'In your bag'}):weaponCard(A,o.id,{whose:'In your bag'});if(o.usable===false)return c.replace(/<\/div><\/div>$/,`<p class="not">${o.why||''}</p></div></div>`);return carried(A,o.thing)+c}
+  if(k){if(o.kind==='relic')return relicCard(A,o.thing,{whose:'You carry'});const H=A.hands,one=k==='l'?{l:{thing:null},r:H.r}:{l:H.l,r:{thing:null}};/* with himself he makes no pair */return weaponCard(Object.create(A,{hands:{value:{kit:H.kit,two:H.two,...one}}}),o.id,{thing:o.thing,whose:H.two?'In both hands':'In your '+NAME[k].toLowerCase()})}
+  /* a thing this fight does not know still has its name, and why */const plain=()=>`<div class="ic note"><div class="whose">In your bag</div><div class="words">${tierLabel(o.kind,o.id,o.thing)}<p>${o.name}</p></div></div>`,C=A.bears.cards;let c=plain();if(o.kind==='relic'?C.entry(o.id):A.kit.weapons[o.id])c=o.kind==='relic'?relicCard(A,o.thing,{whose:'In your bag'}):weaponCard(A,o.id,{thing:o.thing,whose:'In your bag'});if(o.usable===false)return c.replace(/<\/div><\/div>$/,`<p class="not">${o.why||''}</p></div></div>`);return carried(A,o.thing)+c}
  scale(c,slim){const b=this.card;for(const k of ['slim','plain','lone'])b.classList.toggle(k,slim===k);b.style.setProperty('--c',c.toFixed(1)+'px');b.style.setProperty('--k',c.toFixed(1)+'px');for(const n of b.querySelectorAll('.name')){n.style.fontSize='';const w=n.firstChild.offsetWidth;if(w>n.clientWidth)n.style.fontSize=`calc(var(--c)*${(.065*n.clientWidth/w).toFixed(4)})`}return[b.offsetWidth,b.offsetHeight]}
  // where he stands in the picture, with some air
  him(){const w=innerWidth/2,h=innerHeight/2,W=this.A.wield,p=this.F.pos,a=W.at(p.x,p.y+2.15,p.z),b=W.at(p.x,p.y,p.z);if(!a||!b)return[w-60,h-110,w+60,h+60];const k=(b[1]-a[1])*.45;W.body();const B=W.bound;/* his cloak and what he holds, as they are now */return[Math.min(b[0]-k,B[0]-10),Math.min(a[1]-4,B[1]-8),Math.max(b[0]+k,B[2]+10),Math.max(b[1]+8,B[3]+8)]}
