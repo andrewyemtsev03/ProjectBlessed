@@ -18,3 +18,5 @@ A trial for the longsword in his right hand. `gpu-fight.html?enemy=dead&moves=1`
 | `look.mjs` | `<folder> [sprint\|roll\|turning] [--near] [--film]`: sheets of pictures or films from the shrine's bridge |
 
 All want `HERO_MODULES` (see `../modules.mjs`). His legs are the stride's (`sword-footwork.js`); its one line for the turning cut is `whirl`, set only from here.
+
+What is seen and heard of them (second half of `hero-moves.js`): each has its own way of the blade in the air (`TRY.*.trail`; the fight's own strip, drawn broader by `broad()` in `gpu/wgsl/edge.wgsl`), snow or dust off the ground (`stirs`, the fight's own grains), a pull on the cloak (`flies`) and its whooshes (`TRY.*.sound`, the fight's own recordings). None of it touches a rule.
