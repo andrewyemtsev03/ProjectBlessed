@@ -1,11 +1,11 @@
 // Puts the weapons (weapons.js) into the hands of a Fight (fight.js) without changing a line of it: arm(FIGHT,{arsenal,assets}). Each piece says which line of fight.js it takes the place of, so that it can be moved there.
 // Everything else stays the Fight's: his roll, his wounds, the edge, the enemy, the light, the pictures. A strike of a weapon has the same fields as RULE.SWING and simply stands in F.sw.
 import * as THREE from 'three';
-import {arsenal,TwoHands,Burning,HANDS} from './weapons.js';import {weapon,enterItem,ITEMS} from './held.js';
-import {discharge} from './scattergun.js';import {affords} from './chaos-weapon.js';import {bang} from './scattergun-fx.js';
+import {arsenal,TwoHands,Burning,HANDS} from './weapons.js';import {weapon,enterItem} from './held.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),R=Math.random,pn=()=>R()*2-1;
 export async function arm(F,o={}){const json=o.json||await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json());const kit=arsenal(json,F.hero.data.clips);/* loaded now, so that none comes late into his hand */await Promise.all(Object.keys(kit.weapons).filter(id=>!kit.weapons[id].scatter||ITEMS[id]).map(id=>F.hero.bring(id).catch(e=>{/* a gun whose model is not there yet stops nobody else's fight */if(!kit.weapons[id].scatter)throw e;console.warn('weapons: no model for '+id)})));return new Armed(F,kit,o)}
 
+import {ITEMS} from './held.js';import {discharge} from './scattergun.js';import {affords} from './chaos-weapon.js';import {bang} from './scattergun-fx.js';
 const MET={dent:'bell','wheel/oak':'wood',oak:'wood','hand/handhit':'glass'};
 export class Armed{
  constructor(F,kit,o){this.F=F;this.kit=kit;this.hands=new TwoHands(kit,o.rnd);this.fire=new Burning();this.marks=[];/* others he can strike besides the enemy's own (him.targets()): {id,x,y,z,r,h,open,hurt(blow),burn(dmg)} */this.heard=new Set();this.dark=1;this.items=new Map();/* what each thing of the rules looks like: uid to an Object3D of held.js, in his hand or lying in the world */
@@ -32,7 +32,7 @@ export class Armed{
   const rs=F.reset.bind(F);F.reset=s=>{rs(s);H.drop();H.now=null;for(const t of H.things){delete t.readyAt;delete t.loading}this.gun.clear();this.pick=null;this.ember=0;this.fire.clear()};
   // the sound of each weapon going through the air
   /* and into whoever is struck: his own "struck" (MET) turns into the weapon's sound on what he is made of (snd/fight/WIRING.md). The longsword on the bell is the bell's own dent; a relic has none and leaves him his. One stroke through several of them: the first is heard, the others stand behind it, each a moment later */
-  const pl=F.snd.play.bind(F.snd);F.snd.play=(n,o={})=>{if(!this.meets||!MET[n])return pl(n,o);const k=this.meets+MET[n],q=this.nth?{...o,g:(o.g??1)*.5,wait:(o.wait||0)+.022*Math.min(4,this.nth)}:o;return F.snd.list[k]?pl(k,{...q,r:1,g:(q.g??1)*(this.meets==='thorn'?1.3:1)/* the weight of it */}):pl(n,q)};
+  const pl=F.snd.play.bind(F.snd);F.snd.play=(n,o={})=>{if(!this.meets||!MET[n])return pl(n,o);const gun=this.meets==='pistol';/* one shot is one blow to the ear, however many it meets, and iron on them as heavy as the thorn-iron's */if(gun&&this.nth)return null;const k=(gun?'thorn':this.meets)+MET[n],q=this.nth?{...o,g:(o.g??1)*.5,wait:(o.wait||0)+.022*Math.min(4,this.nth)}:o;return F.snd.list[k]?pl(k,{...q,r:1,g:(q.g??1)*(this.meets==='thorn'?1.3:1)/* the weight of it */}):pl(n,q)};
   const ld=this.land.bind(this);this.land=b=>{const s=b.strike;if(this.lays!==s){this.lays=s;this.nth=0}else this.nth++;this.meets=s.sound;ld(b);this.meets=null};
   const sw=F.snd.swing.bind(F.snd);F.snd.swing=d=>this.whoosh(d,sw);
   // the way of the blade in the air: steel leaves one, whichever hand it is in. The sword's own comes from the hero in finer steps

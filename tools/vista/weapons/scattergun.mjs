@@ -12,18 +12,18 @@ function setup(h='r',foes=[]){
  const H=new TwoHands(kit,()=>.5),gun=H.put('pistol',p),log=[],shots=[];
  H.take(h,p,gun);
  const F={pos:p,turn:0,him:{},hp:100,note(){},arena:arena([[1,1.5,.3]])};H.refuses=w=>!affords(w,F.hp);
- const A={F,hands:H,land:b=>log.push(b),targets:()=>foes,tell:k=>shots.push(k)};
+ const A={F,hands:H,land:b=>log.push(b),targets:()=>foes,tell:(k,d)=>{shots.push(k);A.word=d},gun:{mouth:()=>({p:{toArray:()=>[.4,1.3,.5]},grip:{toArray:()=>[.3,1.2,.1]}})}};
  function start(hand=h){H.press(hand);F.sw=H.step(.01,.01,'free',0);return F.sw}
- return {H,gun,F,start,fire:()=>discharge(A),log,shots}
+ return {A,H,gun,F,start,fire:()=>discharge(A),log,shots}
 }
 {
  const near=target('near',0,2),group=[near,near,target('side',-2,3),target('far',0,6.25),
   target('wall',2,3),target('outside',-3,1),target('behind',0,-.2),target('distant',0,6.26),{...near,id:'above',y:4}];
- const {H,start,fire,log,shots}=setup('l',group);
+ const {A,H,start,fire,log,shots}=setup('l',group);
  const s=start();assert.equal(s.hand,'l');
- const path=[{base:[0,1,1],tip:[0,1,2]},{base:[0,1,2],tip:[0,1,3]}];
- assert.deepEqual(H.swept(s.hit,path,group),[]);assert.deepEqual(H.reached(p,group),[]);
- fire();fire();assert.deepEqual(shots,['shot']);
+ assert.deepEqual(H.reached(p,group),[]);
+ fire();fire();assert.deepEqual(shots,['chaosBlast']);{const w=A.word;assert.deepEqual([w.hand,w.muzzle,w.grip,w.face,w.range],['l',[.4,1.3,.5],[.3,1.2,.1],0,6]);assert.ok(Math.abs(w.half*2*180/Math.PI-72)<1e-9)}
+ for(const b of log){assert.equal(b.goes,undefined,'no way of a blade');assert.ok(b.event&&b.way[1]>0,'forward, from the shot')}
  assert.deepEqual(log.map(b=>b.target),['near','side','far']);
  assert.ok(log[0].dmg>log[1].dmg&&log[1].dmg>log[2].dmg);
  assert.ok(log[1].way[0]<0&&log[1].way[1]>0);
