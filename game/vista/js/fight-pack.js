@@ -41,7 +41,7 @@ export const enter=w=>{for(const b of bodies){b.enter(w);b.live=null;w.bends?.(b
 
 export class Mind extends Foe{
  constructor(F){super(F);this.words={over:['The pack is broken','Press R to fight them again'],dead:['They roll over you','Every soul comes back']};this.ears=new Set([(n,e)=>this.snd.hear?.(n,e)]);this.lb=[];
-  this.all=bodies.map((b,i)=>{const M=this,q={i,id:'wheel'+(i+1),b,max:W.hp,home:W.homes[i],get x(){return this.at.x},get y(){return b.root.position.y},get z(){return this.at.z},get r(){return this.at.r},get h(){return b.fell?.55:SMALL.size*1.05},get open(){return b.fell||['skid','hop'].includes(b.state)},hurt(s){M.strikes(this,s)},burn(d){M.burns(this,d)},parried(sec){M.turned(this,sec)}};
+  this.all=bodies.map((b,i)=>{const M=this,q={i,id:'wheel'+(i+1),b,max:W.hp,home:W.homes[i],get x(){return this.at.x},get y(){return b.root.position.y},get z(){return this.at.z},get r(){return this.at.r},get h(){return b.fell?.55:SMALL.size*1.05},get open(){return b.fell||['skid','hop'].includes(b.state)},hurt(s){if(this.iced)M.chips(this,s);else M.strikes(this,s)},burn(d){M.burns(this,d)},parried(sec){if(!this.iced)M.turned(this,sec)}};
    b.ground=(x,z)=>this.arena.y(x,z);b.open=(x,z)=>{const p=b.root.position,f=(a,c)=>this.free(a,c,p.y);return f(x,z)&&f((x+p.x)/2,(z+p.z)/2)&&(b.state!=='thrown'||/* never into a nook he cannot roll out of again */f(x+1.15,z)&&f(x-1.15,z)&&f(x,z+1.15)&&f(x,z-1.15)||!(f(p.x+1.15,p.z)&&f(p.x-1.15,p.z)&&f(p.x,p.z+1.15)&&f(p.x,p.z-1.15)))};b.onEvent(e=>this.heard(q,e));return q});this.max=W.hp*this.all.length;this.bars();
   this.grounds()}
  /* their ground: what hangs together with their lair, without nooks nobody can roll out of, and only what the camera sees. Under the galleries they would fight him where the player sees neither */
@@ -77,8 +77,8 @@ export class Mind extends Foe{
  step(dt,raw){const F=this.F,p=this.pos;this.t+=dt;this.f.st+=dt;if(this.ending)this.ends(raw);
   if(this.mode==='sleep'){if(!F.fallen&&this.live.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<W.wake))this.wake()}
   else if(this.mode==='hunt'){this.leave(dt);if(this.mode==='hunt'&&!F.fallen)this.hunt(dt)}
-  for(const q of this.all)if(q.mend)this.mends(q,dt);for(const q of this.live)this.brain(q,dt);for(const q of this.all)this.flies(q,dt);this.meet(dt);
-  for(const q of this.all)if(!q.b.asleep||q.b.gone>0)q.b.update(dt,{wind:this.world.wind});for(const q of this.live)q.at=q.b.stance();this.body2(dt);this.sum(dt);this.rolls()}
+  for(const q of this.all)if(q.mend)this.mends(q,dt);for(const q of this.live)if(!q.iced)this.brain(q,dt);for(const q of this.all)if(!q.iced)this.flies(q,dt);this.meet(dt);
+  for(const q of this.all)if(!q.iced&&(!q.b.asleep||q.b.gone>0))q.b.update(dt,{wind:this.world.wind});for(const q of this.live)q.at=q.b.stance();this.body2(dt);this.stands(dt);this.sum(dt);this.rolls()}
  sum(){const f=this.f;let hp=0,b=null,D=1e9;for(const q of this.live){hp+=q.hp;const d=Math.hypot(q.x-this.pos.x,q.z-this.pos.z);if(d<D){D=d;b=q}}f.hp=hp;if(b){f.x=b.x;f.y=b.y;f.z=b.z;f.r=b.r}this.write()}
  // one loop for all that roll: the one that is loudest where he stands
  rolls(){let at=null,v=0,most=0;for(const q of this.live)if(!q.bed&&!q.b.fell){const k=q.v/(1+(this.dist(q)/9)**1.8);if(k>most){most=k;v=q.v;at=[q.x,q.z]}}this.snd.hum?.(v*1.3,at)}
@@ -92,7 +92,7 @@ export class Mind extends Foe{
  mends(q,dt){const t=q.mend;q.mend=t+dt;if(q.dead){q.gone=cl(t);q.b.setGone(q.gone);if(q.mend<1)return;this.lay(q,true);Object.assign(q,{dead:false,hp:q.max,late:.3,gone:1});q.b.setGone(1);return}q.gone=cl(2-t);q.b.setGone(q.gone);if(!q.gone)q.mend=0}
 
  /* ---- who comes, and when ---- */
- busy(){return this.live.filter(q=>q.b.state==='wind'||q.b.state==='charge'&&!q.past)}
+ busy(){return this.live.filter(q=>!q.iced&&(q.b.state==='wind'||q.b.state==='charge'&&!q.past))}
  dist(q){const o=q.b.root.position;return Math.hypot(o.x-this.pos.x,o.z-this.pos.z)}
  // seconds until this one is upon him, if it came now or is on its way
  due(q){return eta(this.dist(q)-TOUCH,q.b.state==='charge'?q.v:3)}
@@ -156,6 +156,18 @@ export class Mind extends Foe{
  // home, and down into the sand. Whoever comes near on the way has them all again
  back(q,dt){const o=q.b.root.position,[x,z]=q.home,d=Math.hypot(x-o.x,z-o.z);if(!this.F.fallen&&Math.hypot(this.pos.x-W.lair[0],this.pos.z-W.lair[1])<W.leash-2.5&&this.dist(q)<W.wake*.8){this.mode='hunt';this.F.go('hunt');this.lost=0;this.next=1;this.say('wakes',q);return}
   if(d<.8){q.b.play('fall');q.homed=true;return}const see=this.sees(o.x,o.z,x,z),w=see?[x,z]:(q.think2=(q.think2||0)-dt)<=0||!q.route?(q.think2=.3,q.route=this.arena.path(o.x,o.z,x,z,.45)||[x,z]):q.route;this.roll(q,dt,Math.atan2(w[0]-o.x,w[1]-o.z),Math.min(SMALL.roll,1.4+d*1.6))}
+
+
+ /* ---- frozen (fight-foe.js): each by himself, the others hunt on. Nothing they do to him moves him either ---- */
+ who(id){return this.all.find(q=>q.id===id)}
+ frame(id){return this.who(id)?.b}
+ ices(id){const q=this.who(id),b=q.b,p=b.root.position;if(q.pair)q.pair.pair=null;q.ice={x:p.x,y:p.y,z:p.z,a:b.root.rotation.y,cool:q.cool,up:b.hop,v:0,down:0};Object.assign(q,{iced:true,woke:false,pair:null,cross:null,shoved:null,v:0,om:0,cool:Infinity/* nobody sends him */});if(b.state==='charge')q.past||=b.t||1e-3;b.dust.on=false;b.play=b.flinch=()=>0}
+ // where he was, whatever has pushed at him. In the air he comes down as he is
+ stands(dt){for(const q of this.live)if(q.iced){const i=q.ice,r=q.b.root;if(i.down<i.up){i.v+=14*dt;i.down=Math.min(i.up,i.down+i.v*dt)}r.position.set(i.x,i.y-i.down,i.z);r.rotation.y=i.a;r.updateMatrixWorld(true);q.at=q.b.stance()}}
+ // a blow on the ice: what it takes, and splinters. The last one frees him, and he flies and breaks as ever
+ chips(q,s){if(q.dead)return;if(s.dmg>=q.hp){this.melts(q.id);return this.strikes(q,s)}const [x,z]=s.way,k=s.weight;q.hp-=s.dmg;q.woke=true;this.splinters(V(...s.p),x,z,10+16*k*(s.crit?1.5:1));this.say('struck',q,{dmg:s.dmg,crit:s.crit,weight:k,weapon:s.strike?.weapon,p:s.p})}
+ melts(id){const q=this.who(id);if(!q?.iced)return;const b=q.b,i=q.ice;delete b.play;delete b.flinch;q.iced=false;q.cool=i.cool;b.root.position.y=i.y;if(i.up){/* he is on the ground now, and lands */b.hop=0;if(b.state==='thrown')b.t=Math.max(b.t,b.flight.T);else if(b.state==='hop')b.t=Math.max(b.t,.27)}}
+ thaws(id){const q=this.who(id);this.melts(id);if(q.b.state==='wind'||q.b.state==='charge'){q.b.play('circle');q.past=q.runs=0;q.cool=Math.max(q.cool,.8)}if(q.woke&&(this.mode==='sleep'||q.bed))this.rouse(q)}
 
  /* ---- what they run into ---- */
  touch(q){const F=this.F,b=q.b,p=this.pos,o=b.root.position;if(q.hit||q.met||F.fallen||Math.abs(p.y-o.y)>1.3||!b.under(p.x,p.z,HERO))return false;

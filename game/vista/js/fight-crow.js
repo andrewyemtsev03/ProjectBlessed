@@ -45,7 +45,7 @@ class Hopper extends Foe{
  slip(p){const A=this.arena,y=this.f.y-1.6,low=(x,z)=>A.top(x,z)<y,out=low(p.x,p.z),q=out?.9:.5;let a=0,b=0;for(let i=0;i<12;i++){const c=Math.cos(i/12*TAU),s=Math.sin(i/12*TAU);if(low(p.x+c*q,p.z+s*q)!==out){a+=out?-c:c;b+=out?-s:s}}const l=Math.hypot(a,b);if(l<.01)return false;p.x+=a/l*.022;p.z+=b/l*.022;return true}
 
  /* ---- being hit ---- */
- hurt(dmg,x,z){const f=this.f;if(f.dead)return;const was=this.fury,soft=f.state==='stuck';if(soft)dmg*=W.soft;f.hp-=dmg;this.note('bite',{dmg,soft});this.body.flinch(x,z,1);this.snd.cue('crowhit');if(f.hp<=0)return this.kill();if(f.state==='sleep')this.wake();if(!was&&this.fury)this.enrage()}
+ hurt(dmg,x,z){const f=this.f;if(f.dead)return;const was=this.fury,soft=f.state==='stuck';if(soft)dmg*=W.soft;f.hp-=dmg;this.note('bite',{dmg,soft});if(this.iced){if(f.hp>0){this.woke=true;this.snd.cue('crowhit');return}this.iced=false}this.body.flinch(x,z,1);this.snd.cue('crowhit');if(f.hp<=0)return this.kill();if(f.state==='sleep')this.wake();if(!was&&this.fury)this.enrage()}
  enrage(){this.note('fury');this.body.setGlow(.55);this.showFury()}
  wake(){const b=this.body;b.ring={x:this.f.x,y:this.f.y,z:this.f.z};this.to('wake');this.wind(.5,14);this.caw(.35);if(!this.told.met){this.told.met=1;this.hud.caption('Scythecrow','Only the ends of his arms cut. Step in under his hat before he turns, or stay well outside. If the hat drops, watch where the straw falls.',6.5)}}
  // the killing stroke throws him the way it was going, as it does every body in the painted game (items/impact.js, slash). The rest is his own: end over end, lying still, and the straw burns away. Half as far as in the painted field: on a road there he had room to land; here a throw of twelve metres would always end in the crevasse
@@ -54,7 +54,7 @@ class Hopper extends Foe{
  /* ---- one moment ---- */
  // the next state, begun as far in as the last frame ran over
  to(s,clip=s,{speed=1,rest=0}={}){const f=this.f;this.go(s);f.st=rest;f.len=this.act(clip,{speed,at:rest*speed})}
- step(dt,raw){void raw;const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;if(f.dead)return this.drift(dt);
+ step(dt,raw){if(this.iced)return this.icy(dt,raw);const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;if(f.dead)return this.drift(dt);
   const S=f.state,dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz),far=Math.hypot(HOME[0]-f.x,HOME[1]-f.z),to=Math.atan2(dx,dz),gone=!!F.fallen||this.lost(d,far),low=this.low();f.cool=Math.max(0,f.cool-dt);f.hug=!low&&d<W.safe+.1?f.hug+dt:Math.max(0,f.hug-dt*2);
   if(S==='sleep'){if(!low&&d<W.see)this.wake()}
   // the head comes round first, then he pulls himself out of the ground
@@ -90,6 +90,13 @@ class Hopper extends Foe{
   f.cutYou=true;const X=p.x-f.x,Z=p.z-f.z,l=Math.hypot(X,Z)||1;if(!F.wound(X/l*.6+Z/l*.8,Z/l*.6-X/l*.8,{big:1.25,dmg:W.dmg,again:f.touched}))return;f.touched=true;this.note('hit',{by:'blade',l:+l.toFixed(3),hp:F.hp})}
  // the hero turned his steel aside: it throws him back on his pole, and that is stuck
  parried(sec){void sec;const f=this.f,b=this.body;f.quick=f.lie=false;f.turns=0;this.fx.tell(null);this.to('stuck');b.leanV-=6.5;b.bendV+=3;b.hatV+=9;b.jar=1.4;this.snd.cue('crowhit');this.showStuck()}
+
+
+ /* ---- frozen (fight-foe.js). In the air he drops onto his stake; over a brink he finishes the hop back to where he came from. The crows round him are the place's, and fly on ---- */
+ aloft(){return this.body.air||0}
+ ices(id){super.ices(id);this.spot=null;this.mad=this.fury}
+ icy(dt,raw){const d=super.icy(dt,raw);this.f.air=this.up;this.body.fowl?.(dt);return d}
+ thaws(id){super.thaws(id);const f=this.f,S=f.state;f.lie=f.quick=false;if(['drill','spin','leap','hop'].includes(S)){f.turns=0;f.air=0;f.cool=Math.max(f.cool,.55);if(f.from&&!this.firm(f.x,f.z)){f.goal=f.from;f.from=[f.x,f.z];this.to('hop')}else this.to('stand','idle')}else if(S==='sleep'&&this.woke)this.wake();if(!this.mad&&this.fury)this.enrage()}
 
  /* ---- thrown ---- */
  drift(dt){const f=this.f,b=this.body,T=b.fly;if(f.gone>=1&&f.under)return;if(T?.rest&&!f.under&&this.slip({x:T.p.x,z:T.p.z}))T.rest=false;b.update(dt,{wind:this.world.wind,seen:f.gone<1});if(!T)return;f.x=T.p.x;f.z=T.p.z;
@@ -168,7 +175,7 @@ class Hopper extends Foe{
   for(let n=this.some('ember',dt*150*B.heat);n--;){const q=at();if(q)g.bit(q.x+pn()*.18,q.y+R()*.4,q.z+pn()*.18,pn()*.9,1.4+R()*3,pn()*.9,.6+R()*1.4,.0026+R()*.002,1,1.1)}
   if(this.f.under)return;for(let n=this.some('ash',dt*34*B.heat);n--;){const q=at(),y=q&&this.fx.y(q.x,q.z);if(q&&y!==null)g.bit(q.x+pn()*.35,y+.025,q.z+pn()*.35,0,0,0,1.6+R()*3.4,.009+R()*.012,3,.4)}
   for(let n=this.some('melt',dt*24*B.heat);n--;){const q=at();if(q)this.world.trail?.press(q.x+pn()*.2,q.z+pn()*.2,.26+R()*.16,.35)}}
- show(raw,dt){void raw;const f=this.f,b=this.body,S=f.state,g=this.fx.g;if(dt<=0)return;if(f.dead){this.blaze(dt);const T=b.fly;if(T&&!T.rest&&!f.under)for(let n=this.some('straw',dt*70);n--;)g.bit(T.p.x+pn()*.5,T.p.y+pn()*.6,T.p.z+pn()*.5,T.v.x*.35+pn(),T.v.y*.2+pn(),T.v.z*.35+pn(),.8+R()*1.1,.009,4,1.1);return}
+ show(raw,dt){if(this.iced)return;const f=this.f,b=this.body,S=f.state,g=this.fx.g;if(dt<=0)return;if(f.dead){this.blaze(dt);const T=b.fly;if(T&&!T.rest&&!f.under)for(let n=this.some('straw',dt*70);n--;)g.bit(T.p.x+pn()*.5,T.p.y+pn()*.6,T.p.z+pn()*.5,T.v.x*.35+pn(),T.v.y*.2+pn(),T.v.z*.35+pn(),.8+R()*1.1,.009,4,1.1);return}
   if(S!=='leap')this.fx.tell(null);this.fx.band(S==='drill'?{x:f.x,y:f.y,z:f.z,r:W.safe,R:W.edge,p:cl(f.st/(f.lie?f.len/W.feintAt:f.len))}:S==='spin'?{x:f.x,y:f.y,z:f.z,r:W.safe,R:W.edge,p:1}:null);if(S==='drill')this.bore(dt,cl(f.st/(f.lie?f.len/W.feintAt:f.len)));else if(S==='leap')this.fallstraw(dt,cl(f.st/f.len));
   // stuck he hauls and rattles the whole time, and the straw runs out of him
   else if(S==='stuck'){const k=1-ss(1.2,1.5,f.st);b.jar=Math.max(b.jar,.55*k);b.leanV+=(46+105*Math.sin(f.st*8.6))*dt*k;/* bent over his own stake, he throws himself back and forth */const n=this.some('leak',dt*46*k);if(n)this.chaff(n,1.25,0,0,.28,.6);if(R()<dt*16)this.splash(2,true)}
@@ -186,15 +193,17 @@ class Rooted extends Hopper{
  get fury(){return false}open(){return false}shove(){}
  mid(){return 1.35}
  // struck from close by or far off, by whatever: the harm is his to bear, and what follows from it the stake's
- target(){return{...super.target(),made:'wood',planted:true}}
- suffer(b){const f=this.f;if(f.dead)return;f.hp-=b.dmg;this.note('bite',{dmg:b.dmg,soft:false});if(f.state==='sleep')this.meet();if(f.hp<=0){this.cut(new THREE.Vector3(b.p[0],this.F.pos.y+this.mid(),b.p[2]),b.way,b.crit,b.strike.dir);this.stake.free();this.stake.t=null;return this.kill()}this.stake.struck(b)}
+ target(){return{...super.target(),made:'wood',planted:true,who:this}}
+ suffer(b){const f=this.f;if(f.dead)return;f.hp-=b.dmg;this.note('bite',{dmg:b.dmg,soft:false});if(this.iced){if(f.hp>0){this.woke=true;this.snd.cue('crowhit');return this.cut(new THREE.Vector3(b.p[0],this.F.pos.y+this.mid(),b.p[2]),b.way,b.crit,b.strike.dir)}this.iced=false}if(f.state==='sleep')this.meet();if(f.hp<=0){this.cut(new THREE.Vector3(b.p[0],this.F.pos.y+this.mid(),b.p[2]),b.way,b.crit,b.strike.dir);this.stake.free();this.stake.t=null;return this.kill()}this.stake.struck(b)}
  heard(e){if(this.f?.dead)super.heard(e)/* standing, the stake tells of itself */}
  wake(){this.meet()}
  meet(){this.go('stand');if(!this.told.met){this.told.met=1;this.hud.caption('Scythecrow','Strike him and the whole stake turns once. Roll the moment your blow lands.',6)}}
  afire(dmg){const f=this.f;if(f.dead||f.state==='sleep')return;f.hp=Math.max(1,f.hp-dmg)}
  parried(){this.stake.parried()}
+ // a blow in the ice sets nothing going, and a turn it stopped is over (field-crows.js: ends)
+ thaws(id){this.melts(id);if(this.stake.t!==null){this.stake.ends();this.go('stand')}else if(this.woke&&this.f.state==='sleep')this.meet()}
  // a fight one leaves starts over: he is whole again when the hero has gone or fallen
- step(dt){const f=this.f,p=this.pos;f.st+=dt;if(f.dead)return this.drift(dt);if(f.state!=='sleep'&&!this.stake.turning&&(this.F.fallen||Math.hypot(p.x-f.x,p.z-f.z)>W.lose)){this.note('home');this.reset();return}this.stake.step(dt)}
+ step(dt){if(this.iced)return this.icy(dt);const f=this.f,p=this.pos;f.st+=dt;if(f.dead)return this.drift(dt);if(f.state!=='sleep'&&!this.stake.turning&&(this.F.fallen||Math.hypot(p.x-f.x,p.z-f.z)>W.lose)){this.note('home');this.reset();return}this.stake.step(dt)}
  show(raw,dt){if(this.f.dead)super.show(raw,dt)}
  bulk(){return{...super.bulk(),see:undefined}}
  lamps(){const l=this.lb,X=this.fx,L=look.crow,b=this.body,h=b.burning.heat,n=X.now;l.color.splice(0,3,...L.burn.color);l.up=h*(.92+.13*Math.sin(n*7.3)*Math.sin(n*3.1)+.09*Math.sin(n*17.7))*L.burn.full;if(this.slot===undefined||l.slot>=0)this.slot=l.slot;l.slot=l.up>.02?this.slot:-1;return[l]}

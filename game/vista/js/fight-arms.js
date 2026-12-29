@@ -7,6 +7,7 @@
 // What he has when he falls he has when he comes back, and what he laid down lies where he laid it. A relic that he has used is ready again then.
 import {groundLabels} from './relic-drops.js';
 import {ThornCleave} from './thorn-cleave.js';
+import {Frost} from './frost-bind.js';
 import {before} from './fight.js';import {stage} from './fight-cast.js';import {arm} from './weapons-fight.js';import {skills} from './weapons-skills.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {breaks} from './fight-glass.js';import {RelicCards} from './relic-cards.js';import {giantsBone} from './relic-bone.js';import {ItemHover} from './item-hover.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),R=Math.random,pn=()=>R()*2-1;
 export const HOLDS={l:'torch',r:'longsword'};
@@ -88,7 +89,7 @@ class Bearing{
   /* a relic he used is ready when he stands up again */const rs=F.reset.bind(F);F.reset=s=>{rs(s);this.quiet=0;for(const t of this.R.things)t.left=0};
   const st=F.step;F.step=(raw,...a)=>{st.call(F,raw,...a);if(raw>0&&!F.paused)this.after(raw)};this.write()}
  // every relic there is, in the order of the data, one to a spot
- async strew(spots){const ids=Object.keys(this.R.kit);for(const [i,s] of spots.entries())await this.put(ids[i],s)}
+ async strew(spots){const ids=Object.keys(this.R.kit).filter(id=>id!=='frost_bind');for(const [i,s] of spots.entries())await this.put(ids[i],s)}
  async put(id,[x,z,yaw=0]){const F=this.F,o=await relicBody(F.hero.o.as,this.R.kit[id].body);o.rotation.y=yaw;const t=this.R.put(id,{x,y:F.arena.y(x,z)??0,z});this.bodies.set(t.uid,o);this.rest(t,o);enterItem(F.world,o);this.cards.pic(id);return t}
  rest(t,o){o.visible=!!t.at;if(t.at){o.position.set(t.at.x,t.at.y,t.at.z);o.updateMatrixWorld(true)}}
  lies(){for(const t of this.R.things){const o=this.bodies.get(t.uid);if(o)this.rest(t,o)}}
@@ -109,4 +110,5 @@ before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his 
  if(F.V.r.isWebGPURenderer)A.thorn=new ThornCleave(A);
  A.wield=new Wielding(F,A);
  /* both buttons together: the move of what he holds (guards, the brand, the fire). A blow that does not say whose it was (F.wound: from) is the one enemy's, under the name he has in his list */const S=skills(A),c=S.caught.bind(S);S.caught=(g,x,z,w)=>c(g,x,z,{...w,from:w.from??'enemy'});
- /* where its ground is not made yet, nobody finds this one (gpu/relic-stomp.js: GROUND) */if(!F.world?.stomp)delete A.kit.relics.stomp;/* so far only the serpent's fight on the new renderer knows it */if(F.V.r.isWebGPURenderer&&F.him.reels)giantsBone(A);else delete A.kit.relics.giants_bone;/* its water and its arms are drawn by the new renderer only (gpu/relic-hand.js) */if(!F.V.r.isWebGPURenderer)delete A.kit.relics.hanged_hand;A.bears=new Bearing(F,A,S);groundLabels(A.bears);if(ground)await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).length,at));breaks(F,A);A.hover=new ItemHover(F,A);window.ARMS=A});
+ /* the new renderer alone draws its ice (gpu/frost-bind.js). It never lies on the ground: he has it in his bag */if(F.V.r.isWebGPURenderer)F.frost=new Frost(F,A);else delete A.kit.relics.frost_bind;
+ /* where its ground is not made yet, nobody finds this one (gpu/relic-stomp.js: GROUND) */if(!F.world?.stomp)delete A.kit.relics.stomp;/* so far only the serpent's fight on the new renderer knows it */if(F.V.r.isWebGPURenderer&&F.him.reels)giantsBone(A);else delete A.kit.relics.giants_bone;/* its water and its arms are drawn by the new renderer only (gpu/relic-hand.js) */if(!F.V.r.isWebGPURenderer)delete A.kit.relics.hanged_hand;A.bears=new Bearing(F,A,S);groundLabels(A.bears);if(ground)await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).filter(id=>id!=='frost_bind').length,at));breaks(F,A);A.hover=new ItemHover(F,A);window.ARMS=A});
