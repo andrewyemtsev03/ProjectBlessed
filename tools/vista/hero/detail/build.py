@@ -4,7 +4,8 @@ import sys,os,json,time,numpy as np;HERE=os.path.dirname(os.path.abspath(__file_
 from glb import Glb;from PIL import Image;from scipy.spatial import cKDTree;from scipy.ndimage import gaussian_filter as G2,distance_transform_edt,map_coordinates
 IN,OUT=sys.argv[1:3];SZ=int(sys.argv[3])if len(sys.argv)>3 else 2048;os.makedirs(OUT,exist_ok=True);T0=time.time();say=lambda*a:print(round(time.time()-T0,1),*a,flush=True)
 ROOT=os.path.join(HERE,'../../../..');S=1.8/1.9;ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x,np.float32)-a)/(b-a),0,1));unit=lambda v:v/(np.linalg.norm(v,axis=-1,keepdims=True)+1e-12);mix=lambda a,b,t:a+(b-a)*t
-g=Glb(os.path.join(ROOT,'game/vista/assets/hero/hero.glb'));OLD=g.parts();names,_=g.joints();ji={n:i for i,n in enumerate(names)};NJ=len(names)
+g=Glb(os.path.join(ROOT,'game/vista/assets/hero/hero-old.glb'));OLD=g.parts();names,_=g.joints();ji={n:i for i,n in enumerate(names)};NJ=len(names)
+assert[p['name']for p in OLD[:3]]==['hero_cloth','hero_sleeves','hero_cloth'],'hero-old.glb is not the painted game\'s hero (body, sleeve, cape), the one ../build.mjs writes'
 def dense(q):W=np.zeros((len(q['P']),NJ),np.float32);np.add.at(W,(np.arange(len(q['P']))[:,None],q['J']),q['W']);return W
 def noise(P,f,seed):
     r=np.random.default_rng(seed).normal(size=(32,32,32)).astype(np.float32);Q=np.asarray(P,np.float32)*f+100;i=np.floor(Q).astype(int);t=Q-i;t=t*t*(3-2*t);o=0
