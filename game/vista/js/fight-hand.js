@@ -44,7 +44,7 @@ export class Mind extends Foe{
  landing(){const f=this.f,[x,z]=f.seen,dx=x-f.x,dz=z-f.z,l=Math.hypot(dx,dz)||1;for(let q=Math.min(l,W.reach+1);q>.4;q-=.3){const X=f.x+dx/l*q,Z=f.z+dz/l*q;if(this.room(X,Z,.4)&&this.way(f.x,f.z,X,Z))return[X,Z]}return[f.x,f.z]}
 
  /* ---- being hit ---- */
- hurt(dmg,x,z){const f=this.f,b=this.body;if(f.dead)return;const was=this.fury,soft=f.state==='stuck'||f.state==='seized',crack=cl(1-f.hp/W.hp)*.9;if(soft)dmg*=W.soft;f.hp-=dmg;this.note('bite',{dmg,soft});b.flinch(x,z,1);const now=cl(1-f.hp/W.hp)*.9;b.setCracks(now);this.snd.cue('hit');this.snd.cue('clink',{g:.55+now*.7});if(now-crack>.04)this.shards(5,.5,x,z);if(f.hp<=0)return this.kill(x,z);if(f.state==='sleep')this.wake();
+ hurt(dmg,x,z){const f=this.f,b=this.body;if(f.dead)return;const was=this.fury,soft=f.state==='stuck'||f.state==='seized',crack=cl(1-f.hp/W.hp)*.9;if(soft)dmg*=W.soft;f.hp-=dmg;this.note('bite',{dmg,soft});if(this.iced){if(f.hp>0){this.woke=true;b.setCracks(cl(1-f.hp/W.hp)*.9);this.snd.cue('hit');return}this.iced=false}b.flinch(x,z,1);const now=cl(1-f.hp/W.hp)*.9;b.setCracks(now);this.snd.cue('hit');this.snd.cue('clink',{g:.55+now*.7});if(now-crack>.04)this.shards(5,.5,x,z);if(f.hp<=0)return this.kill(x,z);if(f.state==='sleep')this.wake();
   if(!was&&this.fury)this.enrage()}
  enrage(){const f=this.f,b=this.body;this.note('fury');this.beat=1.6;this.wind(.35,9);/* its taps grow quicker at once, in the middle of them too */if(f.state==='tap'){const T=f.len*W.bolt;b.speed=Math.max(.05,W.warn-b.t)/Math.max(.02,T-f.st);f.len=T}}
  wake(){this.to('wake');this.snd.cue('slosh',{g:.9});this.wind(.25,8);if(!this.told.met){this.told.met=1;this.hud.caption('The Bottled Hand','It leaps at the last place it saw you. Five taps, then the eye shuts: move then, not before. When it misses, its nails are stuck. Break the bottle.',6.5)}}
@@ -65,7 +65,7 @@ export class Mind extends Foe{
  /* ---- one moment ---- */
  // the next state, begun as far in as the last frame ran over
  to(s,clip=s,{len=9e9,rest=0,speed=1,...o}={}){const f=this.f;this.go(s);f.st=rest;f.len=len;this.act(clip,{speed,at:rest*speed,...o})}
- step(dt,raw){void raw;const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;if(f.dead)return this.drift(dt);
+ step(dt,raw){if(this.iced)return this.icy(dt,raw);const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;if(f.dead)return this.drift(dt);
   const S=f.state,dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz),far=Math.hypot(HOME[0]-f.x,HOME[1]-f.z),to=Math.atan2(dx,dz),gone=!!F.fallen/* only then it goes home: here there is one road and one fight, and it follows you along all of it, wherever it has thrown you */,low=this.low();let go=[0,0],strike=false,look=gone?null:p;f.cool=Math.max(0,f.cool-dt);f.hug=!low&&d<1.7?f.hug+dt:Math.max(0,f.hug-dt*2);
   if(S==='sleep'){look=null;if(!low&&d<W.see)this.wake()}
   else if(S==='wake')f.face+=turn(to,f.face)*Math.min(1,dt*7);
@@ -111,9 +111,15 @@ export class Mind extends Foe{
  // the hero turned its bite aside: it is thrown back, and sits fast (land), in its rage too
  parried(sec){void sec;const f=this.f,b=this.body;f.twice=true;b.flinch(-Math.sin(f.face),-Math.cos(f.face),1.7);b.jar=1.4;b.pitchV-=4;this.snd.cue('clink',{g:1});this.shards(5,.5,-Math.sin(f.face),-Math.cos(f.face))}
  // where he hangs: over the place it caught him, his face to what holds him
- grip(dt){const f=this.f;if(f.state!=='grip'||!f.held)return null;f.yaw+=turn(f.face+Math.PI,f.yaw)*Math.min(1,dt*18);const [x,z]=f.held;return{x,y:this.arena.y(x,z)??f.y,z,yaw:f.yaw}}
+ grip(dt){const f=this.f;if(this.iced||f.state!=='grip'||!f.held)return null;f.yaw+=turn(f.face+Math.PI,f.yaw)*Math.min(1,dt*18);const [x,z]=f.held;return{x,y:this.arena.y(x,z)??f.y,z,yaw:f.yaw}}
  // the way it leapt, a metre and a half, and it springs off him backwards, as far as there is stone behind it
  throwHim(rest){const f=this.f,F=this.F,s=Math.sin(f.face),c=Math.cos(f.face);F.wound(s,c,{big:W.big,dmg:W.crush,again:true});this.note('hit',{by:'throw',hp:F.hp});this.snd.cue('leap');const T=CLIPS.throw.duration;let L=0;while(L<W.back*T-.01){const l=Math.min(W.back*T,L+.15);if(!this.room(f.x-s*l,f.z-c*l))break;L=l}f.from=[f.x,f.z];f.goal=[f.x-s*L,f.z-c*L];this.to('back','throw',{len:T,rest});f.cool=W.cool+.5;this.showThrow(s,c)}
+
+
+ /* ---- frozen (fight-foe.js). In the air it drops where it is; over a brink it springs back to where it leapt from. Whom it holds falls out of it (grip). Its nails stay stuck for as long as they would have been ---- */
+ aloft(){return Math.max(0,this.body.lift||0)}
+ ices(id){super.ices(id);this.mad=this.fury}
+ thaws(id){super.thaws(id);const f=this.f,S=f.state,p={x:f.x,z:f.z};if(['tap','shut','leap','grip','back','seized'].includes(S)){f.held=f.goal=null;f.restT=0;f.twice=f.quick=false;f.vx=f.vz=0;f.cool=Math.max(f.cool,W.cool);if(f.from&&!this.room(p.x,p.z,.4)&&this.room(f.from[0],f.from[1],.4)){f.goal=f.from;f.from=[p.x,p.z];this.to('back','throw',{len:CLIPS.throw.duration})}else this.to('creep','recover')}else if(S==='sleep'&&this.woke)this.wake();if(!this.mad&&this.fury)this.enrage()}
 
  /* ---- killed ---- */
  // the thrown body and the eye keep to the stone, unless it goes over
@@ -165,7 +171,7 @@ export class Mind extends Foe{
  // what the spilled fluid does: it eats its way outward through the snow and steams, and its light dies with it
  spill(dt){const w=this.wetAt,X=this.fx;if(!w)return;w.t+=dt;if(w.t>9)return;const r=1.15*(1-Math.exp(-w.t*3.2)),k=Math.exp(-w.t*.42);for(let n=this.some('mark',dt*(w.t<1.2?60:6));n--;){const a=R()*TAU,l=r*Math.sqrt(R());if(X.y(w.x+Math.sin(a)*l,w.z+Math.cos(a)*l)!==null)this.world.trail?.press(w.x+Math.sin(a)*l,w.z+Math.cos(a)*l,.22,.8)}
   for(let n=this.some('steam',dt*62*k);n--;){const a=R()*TAU,l=r*(.25+.8*Math.sqrt(R())),x=w.x+Math.sin(a)*l,z=w.z+Math.cos(a)*l,y=X.y(x,z);if(y!==null)X.g.puff(x,y+.08,z,pn()*.25,1.1+R()*1.5,pn()*.25,1+R()*1.3,.13+R()*.24,.13)}for(let n=this.some('drop',dt*40*k);n--;){const a=R()*TAU,l=r*Math.sqrt(R()),x=w.x+Math.sin(a)*l,z=w.z+Math.cos(a)*l,y=X.y(x,z);if(y!==null)X.g.bit(x,y+.03,z,pn()*.4,.7+R()*1.5,pn()*.4,.3+R()*.3,.004+R()*.003,0,1.6)}}
- show(raw,dt){const f=this.f,b=this.body,S=f.state,X=this.fx;this.beat*=Math.exp(-(raw||0)*9);this.hud.burn(f.dead?0:S==='stuck'?1-ss(W.stuck-.18,W.stuck,f.st):0);
+ show(raw,dt){if(this.iced)return;const f=this.f,b=this.body,S=f.state,X=this.fx;this.beat*=Math.exp(-(raw||0)*9);this.hud.burn(f.dead?0:S==='stuck'?1-ss(W.stuck-.18,W.stuck,f.st):0);
   if(f.dead||!['tap','shut','leap'].includes(S))X.eye(null);else{const [x,z]=S==='tap'?this.landing():f.aimed;X.eye({x,y:this.arena.y(x,z)??f.y,z,R:W.grab,beats:S==='tap'?cl(f.st/f.len)*5.15+.02:5,shut:S==='tap'?0:1,face:f.face})}
   if(dt<=0)return;if(f.dead){this.spill(dt);if(f.gone>0&&f.gone<1&&!f.under)for(let n=this.some('ash',dt*70*Math.sin(Math.PI*f.gone));n--;){const q=b.b.Palm.getWorldPosition(V());X.g.bit(q.x+pn()*.5,q.y+pn()*.25,q.z+pn()*.5,pn()*.5,.3+R(),pn()*.5,.7+R()*.8,.005+R()*.006,2,1)}return}
   // what falls through its light: motes round the bottle, so that the green stands in the air

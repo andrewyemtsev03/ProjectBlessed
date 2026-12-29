@@ -1,19 +1,24 @@
 // Puts the weapons (weapons.js) into the hands of a Fight (fight.js) without changing a line of it: arm(FIGHT,{arsenal,assets}). Each piece says which line of fight.js it takes the place of, so that it can be moved there.
 // Everything else stays the Fight's: his roll, his wounds, the edge, the enemy, the light, the pictures. A strike of a weapon has the same fields as RULE.SWING and simply stands in F.sw.
 import * as THREE from 'three';
-import {arsenal,TwoHands,Burning,HANDS} from './weapons.js';import {weapon,enterItem} from './held.js';import {measure} from './hit-force.js';
+import {arsenal,TwoHands,Burning,HANDS} from './weapons.js';import {blank,enterItem} from './held.js';import {measure} from './hit-force.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),R=Math.random,pn=()=>R()*2-1;
-export async function arm(F,o={}){const json=o.json||await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json());const kit=arsenal(json,F.hero.data.clips);/* loaded now, so that none comes late into his hand */await Promise.all(Object.keys(kit.weapons).filter(id=>!kit.weapons[id].scatter||ITEMS[id]).map(id=>F.hero.bring(id).catch(e=>{/* a gun whose model is not there yet stops nobody else's fight */if(!kit.weapons[id].scatter)throw e;console.warn('weapons: no model for '+id)})));return new Armed(F,kit,o)}
+export async function arm(F,o={}){const json=o.json||await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json());const kit=arsenal(json,F.hero.data.clips);/* loaded now, so that none comes late into his hand */const lost=[];await Promise.all(Object.keys(kit.weapons).filter(id=>!kit.weapons[id].scatter||ITEMS[id]).map(id=>F.hero.bring(id).then(o=>{/* a spare whose model does not come stops nobody's fight. His torch is no spare */if(o)return;if(id==='torch')throw Error('weapons: no model for '+id);lost.push(id)})));const A=new Armed(F,kit,o);for(const id of lost)A.miss(id);return A}
 
 import {ITEMS} from './held.js';import {discharge} from './scattergun.js';import {affords} from './chaos-weapon.js';import {bang} from './scattergun-fx.js';
 const MET={dent:'bell','wheel/oak':'wood',oak:'wood','hand/handhit':'glass'};
 export class Armed{
- constructor(F,kit,o){this.F=F;this.kit=kit;this.hands=new TwoHands(kit,o.rnd);this.fire=new Burning();this.marks=[];/* others he can strike besides the enemy's own (him.targets()): {id,x,y,z,r,h,open,hurt(blow),burn(dmg)} */this.heard=new Set();this.dark=1;this.items=new Map();/* what each thing of the rules looks like: uid to an Object3D of held.js, in his hand or lying in the world */
+ constructor(F,kit,o){this.F=F;this.kit=kit;this.hands=new TwoHands(kit,o.rnd);this.fire=new Burning();this.marks=[];/* others he can strike besides the enemy's own (him.targets()): {id,x,y,z,r,h,open,hurt(blow),burn(dmg)} */this.heard=new Set();this.missing=new Set();/* weapons whose model did not come: they are his and strike as ever, only not to be seen */this.dark=1;this.items=new Map();/* what each thing of the rules looks like: uid to an Object3D of held.js, in his hand or lying in the world */
   // a torch on the ground, as the renderer wants a torch: where its flame is, which object it is, and that it burns
   this.lying={torch:new THREE.Object3D(),torchModel:null,torchHeld:true};this.ember=0;F.hero.onEvent((n,e)=>{if(n==='takes'&&this.pick?.on)this.takes();else if(n==='buries'||n==='frees')this.ground(n,e.p)});
   this.bring('flare',6,'fire_flare_0','mp3');this.bring('bury',3,'fight/door/pound','wav',0)/* the ring of a relic (weapons-plain.js) */;for(const [k,n] of Object.entries({thornswing:6,thornheave:3,thornbury:3,thornfree:3,thornbell:3,thornwood:3,thornglass:3,swordwood:3,swordglass:3,daggerbell:3,daggerwood:3,daggerglass:3,torchbell:3,torchwood:3,torchglass:3}))this.bring(k,n,'fight/weapon/'+k,'wav',0);this.on((k,d)=>{if(k==='caught')this.turned(d)});this.keys(F.V.r.domElement);this.wrap();this.hands.refuses=w=>!affords(w,F.hp);this.gun=bang(this)}
  on(fn){this.heard.add(fn);return()=>this.heard.delete(fn)}
  tell(k,d){for(const f of this.heard)f(k,d)}
+
+ // the model of that weapon did not come: he is told in a few words, as soon as the fight is there to be seen
+ miss(id){const F=this.F;this.missing.add(id);if(this.telling)return;this.telling=true;const say=()=>{if(!F.ready){/* a fight that could not start (fight.js: boot) never will be: nobody waits for it */if(!document.querySelector('#load.bad'))setTimeout(say,100);return}this.telling=false;const n=[...this.missing].map(id=>this.kit.weapons[id].name);if(n.length)F.hud.caption(this.told=n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0],n.length>1?'Unseen, but safe and still working. Equip one again to reload it':'Unseen, but safe and still working. Equip it again to reload it',6)};setTimeout(say)}
+ // it came after all: those words are no longer true
+ found(id){const h=this.F.hud;if(this.missing.delete(id)&&this.told&&h.shown===this.told)h.left=.01}
 
  /* ---- buttons (fight.js: Input) ---- */
  // mouse events, not pointer events: with one button down already, pressing the other sends no pointerdown
@@ -47,8 +52,8 @@ export class Armed{
 
  /* ---- a strike begins (fight.js: begin) ---- */
  // turns to the cursor, leans toward something worth hitting, steps just far enough for this weapon to reach it
- begin(s){this.F.him.adjustSwing?.(s);const F=this.F,p=F.pos,I=F.input,free=!I.seen,U=F.rule.LUNGE;let a0=Math.atan2(F.aim.x-p.x,F.aim.z-p.z),t=null,best=9;if(free&&!F.auto)a0=F.face;const from=a0;
-  const look=(x,z,r,far,wide)=>{const d=Math.hypot(x-p.x,z-p.z),to=Math.atan2(x-p.x,z-p.z),o=Math.abs(diff(to,from));if(d<far&&(o-.35<wide||d<1.5&&Math.hypot(x-F.aim.x,z-F.aim.z)<1.1||free)){const k=o+d*.25;if(k<best){best=k;t={x,z,r};a0=to}}};
+ begin(s){this.F.him.adjustSwing?.(s);const F=this.F,p=F.pos,I=F.input,free=!I.seen,U=F.rule.LUNGE,/* walking he has no lunge to come to anybody with: he turns only to whom the blade reaches from here */only=Math.hypot(...(F.want||[0,0]))>.05&&F.walkable(s)?s.reach:9;let a0=Math.atan2(F.aim.x-p.x,F.aim.z-p.z),t=null,best=9;if(free&&!F.auto)a0=F.face;const from=a0;
+  const look=(x,z,r,far,wide)=>{const d=Math.hypot(x-p.x,z-p.z),to=Math.atan2(x-p.x,z-p.z),o=Math.abs(diff(to,from));if(d<Math.min(far,only+r)&&(o-.35<wide||d<1.5&&Math.hypot(x-F.aim.x,z-F.aim.z)<1.1||free)){const k=o+d*.25;if(k<best){best=k;t={x,z,r};a0=to}}};
   if(!s.gun){for(const m of this.targets())look(m.x,m.z,m.r,3.4+m.r,.55);const b=F.him.thing();if(b)look(b.x,b.z,0,3.4,.55)}
   const going=F.vel[0]*Math.sin(a0)+F.vel[1]*Math.cos(a0),gap=t?Math.hypot(t.x-p.x,t.z-p.z)-t.r-s.stand:9,[most,run,still]=s.steps,P=U.most/1.7;
   F.lunge=Math.max(0,Math.min(gap,(t?most:going>U.from?run:still)*P));F.turn=a0;F.state='slash';F.st=0;F.did=false;F.whoosh=!!s.gun;F.sw=s;F.lastClip=s.clip;let fade=s.fade;if(F.laid&&fade<.12)fade=.12;if(s.gun&&(!s.known||s.clip==='idle'))F.quiet(fade);else F.hero.play(s.clip,{fade,speed:s.rate,loop:false});if(!s.gun)F.fx.swing(s,a0);
@@ -75,7 +80,7 @@ export class Armed{
  // whom a stroke, a lean and a fire can meet: what stands about, and the enemy's own list (fight-foe.js: targets), one or many. Nobody has a name of his own here
  targets(){return[...this.marks,...this.F.him.targets()]}
  find(id){return this.targets().find(m=>m.id===id)}
- blade(dt){const F=this.F,H=this.hands,n=H.now;if(!n||n.gun||F.state!=='slash')return;const h=n.two?'r':n.hand,own=this.native(n),W=F.hero.sweep,path=W.map(q=>{const s=own?q:q[h];return{base:s.base.toArray(),tip:s.tip.toArray()}});if(!path.length)return;const T=this.targets(),w=path[path.length-1];
+ blade(dt){const F=this.F,H=this.hands,n=H.now;if(!n||n.gun||F.state!=='slash')return;const h=n.two?'r':n.hand,own=this.native(n),W=F.hero.sweep,by=F.hero.walkSword?[(F.pos.x-F.pos1.x)/W.length,0,(F.pos.z-F.pos1.z)/W.length]:null/* so far he himself walked under each stretch of it: no part of the swing */,path=W.map(q=>{const s=own?q:q[h];return{base:s.base.toArray(),tip:s.tip.toArray(),by}});if(!path.length)return;const T=this.targets(),w=path[path.length-1];
   /* steel in the air */if(!own&&n.sound!=='torch'){const q=ss(n.wind-.03,n.wind+.03,F.st)*(1-ss(n.cut,n.cut+.07,F.st)),t=W[W.length-1].t;if(q>0){const k=q*this.glint(n,w.tip);path.forEach((a,i)=>this.add(a.base,a.tip,k,F.clock-this.held-Math.max(0,t-W[i].t)/n.rate))}}
   if(n.sound==='torch'&&F.st>n.wind-.03&&F.st<n.cut+.06){const a=this.old||w,v=w.tip.map((x,i)=>cl((x-a.tip[i])/Math.max(dt,.004),-9,9));for(let i=0;i<5;i++){const k=R();F.fx.g.bit(a.tip[0]+(w.tip[0]-a.tip[0])*k+pn()*.05,a.tip[1]+(w.tip[1]-a.tip[1])*k+pn()*.05,a.tip[2]+(w.tip[2]-a.tip[2])*k+pn()*.05,v[0]*.35+pn()*.8,v[1]*.2+.6+R(),v[2]*.35+pn()*.8,.25+R()*.55,.0034+R()*.003,1,1)}}
   /* so long and so heavy that it drags: what lies where its point goes by is thrown up */if(n.two&&this.old&&F.st>n.wind&&F.st<n.cut+.10){const a=this.old.tip,b=w.tip,L=Math.hypot(b[0]-a[0],b[2]-a[2]),m=Math.min(14,Math.ceil(L/.10));for(let i=1;i<=m;i++){const k=i/m,x=a[0]+(b[0]-a[0])*k,y=a[1]+(b[1]-a[1])*k,z=a[2]+(b[2]-a[2])*k,G=F.arena.y(x,z);if(G===null||y-G>.42)continue;const u=(b[0]-a[0])/(L||1),v=(b[2]-a[2])/(L||1),q=1-Math.max(0,y-G)/.42;if(y-G<.16)F.world.trail?.press(x,z,.10,.5);for(let j=0;j<5*q;j++)F.fx.g.bit(x+pn()*.06,G+.03,z+pn()*.06,u*(1+R()*3)+pn()*.8,.6+R()*2.2,v*(1+R()*3)+pn()*.8,.4+R()*.5,.0036+R()*.004,0,1.15);if(R()<.35*q)F.fx.g.puff(x,G+.06,z,u*(.6+R()*1.4),.2+R()*.5,v*(.6+R()*1.4),.4+R()*.4,.09+R()*.11,.26)}}
@@ -105,7 +110,7 @@ export class Armed{
  give(h,id){const H=this.hands,p=this.F.pos,b=this.F.hero;if(this.kit.weapons[id].hands==='two')h='r';const t=H.put(id,{x:p.x,y:p.y,z:p.z,yaw:0});H.take(h,p,t);if(b.kind(h)!==id||this.used(b.holds[h]))b.hold(h,id);/* the hero knows only the ground of a fight, not its place: a thing that was never on that ground has to be made ready for it here, or it is drawn black */enterItem(this.F.world,b.holds[h]);this.items.set(t.uid,b.holds[h]);this.dress()}
  used(o){for(const q of this.items.values())if(q===o)return true;return false}
  // a thing that lies in the world: put('dagger',{x,z,yaw}). What he carries himself and the rules do not know of yet is taken first
- async put(id,at){const F=this.F,b=F.hero,h=HANDS.find(h=>b.kind(h)===id&&!this.used(b.holds[h])),o=h?b.hold(h,null):await weapon(b.o.as,id),t=this.hands.put(id,{...at,y:at.y??F.arena.y(at.x,at.z)??0});this.items.set(t.uid,o);this.rest(t);return t}
+ async put(id,at){const F=this.F,b=F.hero,h=HANDS.find(h=>b.kind(h)===id&&!this.used(b.holds[h])),o=h?b.hold(h,null):blank(b.o.as,id,!this.missing.has(id));if(!h&&!await o.userData.ready)this.miss(id);const t=this.hands.put(id,{...at,y:at.y??F.arena.y(at.x,at.z)??0});this.items.set(t.uid,o);this.rest(t);return t}
  // asked for in the middle of a strike it is done as soon as he can
  soon(fn){this.thorn?.cancel();if(this.free)return fn();this.ask={fn,t:.8}}
  // takes up what is nearest (or lays down what that hand holds): he goes to it, bends down, and at the moment his hand closes (his clip says when) it changes places
