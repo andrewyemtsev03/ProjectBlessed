@@ -60,7 +60,7 @@ def hand(wrist,way,seed):
         return D,np.stack([back,np.clip(crease,0,1),np.clip(seam,0,1),(Q-w.astype(np.float32))@d.astype(np.float32),pad*back],-1)
     return f
 def frames():
-    from glb import Glb;g=Glb(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../../game/vista/assets/hero/hero.glb'));return g.bind()
+    from glb import Glb;g=Glb(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../../game/vista/assets/hero/hero-old.glb'));return g.bind()
 def gloves():
     b=frames()
     for n,s,k in(('glove_l','Left',1),('glove_r','Right',-1)):

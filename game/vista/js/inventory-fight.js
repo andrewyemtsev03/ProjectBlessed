@@ -36,12 +36,30 @@ class Bag extends Inventory{
  clink(){this.F.snd.play('clink',{g:.8,r:1.1,w:.05})}
 
  /* ---- from one fight to the next ---- */
- write(){if(off||!this.restored)return;try{localStorage.setItem(KEY,JSON.stringify({v:1,...this.store()}))}catch{/* no room or not allowed: then he has it for this fight */}}
+ // Reserved for later: ARMS.bag.grantWeapon(id,chestId). Stage the item, pass
+ // the complete updated claim field to write(extra), undo the item on false.
+ // One synchronous replacement of the whole record. No cross-tab locking.
+ write(extra={}){
+  if(off||!this.restored)return false;
+  try{
+   const raw=localStorage.getItem(KEY);
+   let previous;
+   try{previous=JSON.parse(raw)}catch{/* same as read(): discard malformed JSON */}
+   const next={v:1,...previous,...extra,...this.store()};
+   localStorage.setItem(KEY,JSON.stringify(next));
+   return true;
+  }catch{return false}
+ }
  read(){if(off)return null;try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}}
- back(){const A=this.A,q=this.restore(this.read());if(q){for(const t of q.made)this.make(t);A.dress();this.relic_();if(this.relics.held)A.bears.cards?.pic(this.relics.held.id);if(this.relics.held?.id==='giants_bone')A.bone?.load();A.wield?.write()}this.restored=true;A.tell('bag',{what:'restored',ok:true})}
+ async back(){const A=this.A;if(!off){
+   const q=this.start(this.read());
+   // With a full save even a default hand item may have gone into overflow.
+   for(const [uid,o] of A.items)if(!this.hands.things.some(t=>t.uid===uid)){o.removeFromParent();o.visible=false;A.items.delete(uid)}
+   await Promise.all(q.made.map(t=>this.make(t)));
+   A.dress();if(A.torch()==='none')A.dark=0;this.relic_();if(this.relics.held)A.bears.cards?.pic(this.relics.held.id);if(this.relics.held?.id==='giants_bone')A.bone?.load();A.wield?.write()}this.restored=true;A.tell('bag',{what:'restored',ok:true})}
  // how a thing looks that this fight had none of
- make(t){const A=this.A,F=this.F,w=F.world;if(this.kind(t.id)==='weapon'){const o=blank(F.hero.o.as,t.id);A.items.set(t.uid,o);o.userData.ready.then(()=>{if(t.at)A.rest(t);else enterItem(w,o);this.hide();/* it reads the blade once, when it is made (thorn-cleave.js) */if(t.id==='thornblade'&&A.thorn&&!A.thorn.heat)A.thorn=new A.thorn.constructor(A)});return}
-  const B=A.bears;relicBody(F.hero.o.as,this.relics.kit[t.id].body).then(o=>{B.bodies.set(t.uid,o);B.rest(t,o);enterItem(w,o);B.cards.pic(t.id)})}
+ make(t){const A=this.A,F=this.F,w=F.world;if(this.kind(t.id)==='weapon'){const o=blank(F.hero.o.as,t.id);A.items.set(t.uid,o);return o.userData.ready.then(()=>{if(t.at)A.rest(t);else enterItem(w,o);this.hide();/* it reads the blade once, when it is made (thorn-cleave.js) */if(t.id==='thornblade'&&A.thorn&&!A.thorn.heat)A.thorn=new A.thorn.constructor(A)})}
+  const B=A.bears;return relicBody(F.hero.o.as,this.relics.kit[t.id].body).then(o=>{B.bodies.set(t.uid,o);B.rest(t,o);enterItem(w,o);B.cards.pic(t.id)})}
 }
 before.push(async F=>{const A=window.ARMS;if(!A)return;/* the stand-in hero has no hands for it */const json=await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json()),B=A.bag=new Bag(A,{weapons:json.weapons,relics:json.relics});
- /* once the fight is ready, before he has taken a step */const go=()=>{if(!F.ready)return setTimeout(go);try{B.back()}catch(e){B.restored=true;console.error('the bag: '+(e?.stack||e))}};setTimeout(go)});
+ await B.back()});

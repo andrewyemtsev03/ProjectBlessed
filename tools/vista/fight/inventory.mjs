@@ -44,9 +44,90 @@ console.log('Written down and read again');{const A=hero();A.add('dagger',4);A.a
  const M=hero();M.b.restore({l:'moth_lantern',r:'longsword',relic:'moth_lantern',bag:['moth_lantern','no such thing','toString',null,7,{},'dagger'],over:'x'});ok('no Moth Lantern, and nothing that nobody knows',has(M.b)===',longsword,,'&&ids(M.b)==='dagger'&&!/moth/.test(J(M.b.store()))&&sound(M.b));for(const x of [null,undefined,7,'x',{},{bag:3}])if(M.b.restore(x)!==null)ok('nonsense is nothing',false,x);ok('nonsense changes nothing',ids(M.b)==='dagger');
  const F=hero({not:['stomp']});F.b.restore({l:'thornblade',r:'dagger',relic:'stomp',bag:Array(CELLS).fill('dagger')});ok('too much for the bag, and a pair that cannot be: nothing is lost',has(F.b)==='thornblade,thornblade,thornblade,'&&F.b.store().over.sort().join()==='dagger,stomp'&&sound(F.b),F.b.store().over);const Z=F.b.store();Z.bag[0]=Z.bag[1]=null;const Y=hero();Y.b.restore(Z);ok('and is there when there is room',!Y.b.store().over.length&&ids(Y.b).includes('stomp')&&sound(Y.b))}
 
+console.log('Fight starters');{
+ const fresh=hero(),b=fresh.b;
+ fresh.H.kit.weapons.future={...fresh.H.kit.weapons.thornblade,id:'future'};
+ fresh.R.kit.future_relic=fresh.R.kit.stomp;
+ b.names={weapons:fresh.H.kit.weapons,relics:fresh.R.kit};
+ b.start(null);
+ const clean=b=>sound(b)&&![...b.hands.things,...b.relics.things].some(t=>t.at);
+ ok('both daggers and every loose item, no ground',ids(b)==='dagger,dagger,thornblade,ember_step,stagger_ring,hanged_hand,stomp,giants_bone'&&clean(b));
+ const old=hero(),save={l:'dagger',r:null,relic:'stomp',bag:[null,'moth_lantern','torch','dagger']};
+ old.b.start(save);const next=hero();next.b.start(old.b.store());
+ ok('old cells and empty hand survive, missing starters filled once',has(old.b)==='dagger,,,stomp'&&old.b.cells()[3].id==='dagger'&&clean(old.b)&&sound(old.b,10)&&J(next.b.store())===J(old.b.store()));
+ const full=hero(),again=hero();full.b.start({l:'thornblade',r:'thornblade',bag:Array(36).fill('dagger'),over:['stomp']});
+ const q=full.b.store();again.b.start(q);
+ ok('overflow is stable, no ground and one two-hander',clean(full.b)&&q.over.length===7&&J(q)===J(again.b.store()),q);
+ q.bag[4]=null;const room=hero();room.b.start(q);
+ ok('old overflow has priority when space opens',room.b.cells()[4].id==='stomp'&&room.b.over.length===6&&clean(room.b));
+ const other=hero({not:['stomp','giants_bone']});other.b.start(old.b.store());
+ ok('restricted relics retained once',clean(other.b)&&other.b.cells().filter(c=>c&&!c.usable).length===2);
+ const gallery=hero({not:['stomp','giants_bone']}).b;gallery.start(null);
+ ok('fresh restricted start owns the whole kit',clean(gallery)&&J(gallery.store())===J(b.store())&&gallery.can(7,'relic')===NO.place&&gallery.canDrop(7)===NO.place);
+ const field=hero().b;field.start(gallery.store());
+ ok('field unlocks the same items without duplicates',clean(field)&&J(field.store())===J(b.store())&&field.can(7,'relic')===null);
+}
 console.log('Ten thousand changes at random');{const all=hero();for(const id of ['dagger','dagger','thornblade'])all.H.put(id,O);for(const id in json.relics)all.R.put(id,{x:.5,y:0,z:0});const {b,H,R}=all,n=H.things.length+R.things.length;let s=7,wrong=0,did=0;const r=k=>(s=(s*16807)%2147483647)%k;b.feet=()=>({x:r(9)/10,y:0,z:0,yaw:0});for(let i=0;i<10000;i++){const c=r(CELLS),h=['l','r','relic'][r(3)],can=[b.can(c,h),b.canStow(h),b.canDrop(c)],k=r(6),q=k===0?b.equip(c,h):k===1?b.stow(h):k===2?b.move(c,r(CELLS)):k===3?b.drop(c):k===4?b.pick(O):(t=>t?(b.keep(t.laid),{ok:true}):{ok:false})(H.take(['l','r'][r(2)],O));if(k<2&&(can[k]===null)!==q.ok||k===3&&(can[2]===null)!==q.ok||!sound(b,n))wrong++;did+=q.ok}ok('nothing twice, nothing lost, never a pair that cannot be',!wrong&&did>1000,[wrong,did])}
 
 /* ---- in the real page ---- */
+// node tools/vista/fight/inventory.mjs gallery
+if(process.argv.includes('gallery')){
+ process.env.FIGHT_PAGE='gpu-fight.html';
+ const {open}=await import('./lib.mjs'),g=await open({tier:'Low',size:'960x540',query:'enemy=bellwraith&bag=1'}),p=g.p;
+ try{
+  const inspect=async(label,restricted)=>{
+   const s=await p.evaluate(()=>{
+    VISTA.frames(3);
+    const A=ARMS,B=A.bag,R=A.skills.relic,H=A.hands,i=B.cells().findIndex(t=>t?.id==='giants_bone');
+    return {ids:B.store().bag.filter(Boolean).join(),can:B.can(i,'relic'),drop:B.canDrop(i),torch:A.torch(),
+     total:H.things.length+R.things.length+B.away.length+B.over.length,
+     clear:H.things.every(t=>!t.at&&(t.hand||!A.items.get(t.uid).visible))&&R.things.every(t=>!t.at&&!A.bears.bodies.get(t.uid).visible)&&
+      !A.wield.tags.size&&!document.querySelector('[data-relic-uid]')};
+   });
+   ok(label,s.ids==='dagger,dagger,thornblade,ember_step,stagger_ring,hanged_hand,stomp,giants_bone'&&s.total===10&&s.clear&&s.torch==='held'&&s.can===(restricted?NO.place:null)&&s.drop===s.can,s);
+  };
+  await inspect('gallery first, all starters including disabled bone',true);
+  await p.keyboard.press('KeyI');
+  await p.waitForFunction(()=>window.SHEET?.on&&SHEET.bag[7].getAttribute('aria-label')!=='empty',null,{timeout:4000});
+  if(process.argv.includes('--capture')&&process.env.FIGHT_OUT)await p.screenshot({path:process.env.FIGHT_OUT+'/gallery.png'});
+  await p.keyboard.press('KeyI');
+  ok('deliberate drop appears and can be recovered',await p.evaluate(async()=>{
+   const A=ARMS,B=A.bag,t=B.drop(0).thing;await PLAY(.25);
+   const visible=t?.at&&A.items.get(t.uid).visible&&A.wield.tags.has(t.uid);
+   return !!visible&&B.pick('weapon',t).ok&&!!localStorage.getItem('vista-bag');
+  }));
+  for(const enemy of ['serpent','serpent','bellwraith']){
+   const url=p.url().replace(/enemy=\w+/,'enemy='+enemy);
+   if(url===p.url())await p.reload();else await p.goto(url);
+   await p.waitForFunction(()=>window.FIGHT?.ready,null,{timeout:60000});
+   await p.evaluate(()=>VISTA.hold());
+   await inspect(enemy+' with saved gear',enemy==='bellwraith');
+  }
+  ok('no page errors',!g.errors.length,g.errors);
+ }finally{await g.close()}
+}
+if(process.argv.includes('save')){
+ process.env.FIGHT_PAGE='gpu-fight.html';
+ const {open}=await import('./lib.mjs'),g=await open({tier:'Low',size:'800x450',query:'enemy=serpent&bag=1'});
+ try{
+  const result=await g.p.evaluate(()=>{
+   const B=ARMS.bag,key='vista-bag',get=()=>localStorage.getItem(key);
+   localStorage.setItem(key,JSON.stringify({...B.store(),v:2,other:{ids:[7]}}));
+   const success=B.write({flags:{one:true}}),moved=B.move(0,35).ok;
+   const before=get(),record=JSON.parse(before),original=Storage.prototype.setItem;
+   let failed;
+   try{
+    Storage.prototype.setItem=()=>{throw new DOMException('Full','QuotaExceededError')};
+    failed=B.write({flags:{two:true}});
+   }finally{Storage.prototype.setItem=original}
+   return {success,moved,record,failed,unchanged:get()===before};
+  });
+  const {success,moved,record,failed,unchanged}=result;
+  ok('save returns true and a normal move preserves additional fields',success===true&&moved&&record.v===2&&record.other?.ids[0]===7&&record.flags?.one&&record.bag[35]==='dagger',result);
+  ok('failed replacement returns false and leaves the previous record intact',failed===false&&unchanged,result);
+  ok('no page errors',!g.errors.length,g.errors);
+ }finally{await g.close()}
+}
 if(process.argv.includes('page')){process.env.FIGHT_PAGE='gpu-fight.html';const {open,args}=await import('./lib.mjs'),[o]=args();
  const g=await open({quiet:true,size:o.size||'640x360',tier:o.tier||'Low',query:'enemy=serpent&shake=0&bag=1',hold:true}),p=g.p,K=p.keyboard,q=(f,a)=>p.evaluate(f,a),run=t=>q(t=>PLAY(t),t),shot=async n=>{if(o.shots){fs.mkdirSync(o.shots,{recursive:true});await run(.05);await p.screenshot({path:o.shots+'/'+n+'.png'})}};
  // he stands still, nobody strikes him; what he is said to have, what his body has, and which weapons throw a shadow
@@ -55,21 +136,27 @@ if(process.argv.includes('page')){process.env.FIGHT_PAGE='gpu-fight.html';const 
    /* names on the ground (relic-drops.js): of what is his, there may be none; of what lies near him, there is one */const name=(t,w)=>w?A.wield.tags.get(t.uid):document.querySelector('[data-relic-uid="'+t.uid+'"]'),named=[...H.things.map(t=>[t,true]),...R.things.map(t=>[t,false])];
    return{ghostNames:named.filter(([t,w])=>!t.at&&name(t,w)).map(q=>q[0].id),named:named.filter(([t,w])=>t.at&&name(t,w)).map(q=>q[0].id),l:H.l.thing?.id||null,r:H.r.thing?.id||null,body:[h.kind('l'),h.kind('r')].join(),relic:R.held?.id||null,mine:h.relic||null,left:+R.left.toFixed(2),bag:A.bag.cells().map(c=>c&&c.id+(c.usable?'':'!')).filter(Boolean).join(),lie:H.things.filter(t=>t.at).map(t=>t.id).sort().join(),torch:A.torch(),ghosts,dark,slots:[...document.querySelectorAll('#hands .slot span')].map(e=>e.textContent).join(),orb:document.querySelector('#socket')?.getAttribute('aria-label')??null,state:F.state,saved:JSON.parse(localStorage.getItem('vista-bag'))}};
   window.TO=t=>{F.pos.set(t.at.x+.3,t.at.y,t.at.z+.2)};window.CELL=id=>A.bag.cells().findIndex(c=>c?.id===id)}),see=()=>q(()=>SEE()),ready=async(e,bag='bag=1')=>{await p.goto(p.url().replace(/\?.*/,'?tier='+(o.tier||'Low')+'&dpr=1&shake=0&enemy='+e+'&'+bag));await p.waitForFunction(()=>window.FIGHT?.ready&&window.ARMS?.bag?.restored,null,{timeout:120000});await p.addStyleTag({content:'#load{display:none!important}#panel{display:none}'});await p.addScriptTag({path:P(new URL('bots.js',import.meta.url))});await q(()=>VISTA.hold());await calm();await run(.2)};
- try{console.log('In the serpent\'s field');await p.waitForFunction(()=>ARMS.bag?.restored);await calm();await run(.3);let s=await see();ok('he begins as ever, the bag is empty',s.body==='torch,longsword'&&!s.bag&&!s.ghosts.length&&!s.dark.length,s);
-  /* Q for a dagger: the torch goes into the bag */await q(()=>TO(ARMS.hands.things.find(t=>t.at&&t.id==='dagger')));await run(.2);await K.press('KeyQ');await run(1.6);s=await see();ok('Q for a dagger: the torch goes into the bag, not to the ground',s.body==='dagger,longsword'&&s.bag==='torch'&&!s.lie.includes('torch')&&s.torch==='none',s);ok('no name of it on the ground, nor of the dagger he took; the other things have theirs',!s.ghostNames.length&&!s.named.includes('torch')&&s.named.includes('thornblade'),[s.ghostNames,s.named]);ok('its model has left the picture and throws no shadow',!s.ghosts.length&&!s.dark.length,[s.ghosts,s.dark]);ok('(left to be seen it would still throw one, so this can be measured)',await q(()=>{const o=ARMS.items.get(ARMS.hands.things.find(t=>t.id==='torch').uid);o.visible=true;const g=SEE().ghosts.join();o.visible=false;return g})==='torch');ok('everybody heard of it, and it is written down',await q(()=>HEARD.join()==='took,bag:took')&&s.saved.l==='dagger'&&s.saved.bag[0]==='torch',[await q(()=>HEARD),s.saved]);await run(1);ok('it is dark: the light of the torch is out',await q(()=>VISTA.world.lamps.find(l=>l.kind==='torch').up<.02),await q(()=>VISTA.world.lamps.find(l=>l.kind==='torch').up));await shot('1-torch-in-the-bag');
-  /* out of the bag into his hand */await q(()=>{HEARD.length=0});let r=await q(()=>{const q=ARMS.bag.equip(CELL('torch'),'l');return[q.ok,q.why]});await run(.8);s=await see();ok('equip: the torch burns in his hand again, the dagger is in the bag',r[0]&&s.body==='torch,longsword'&&s.bag==='dagger'&&s.torch==='held'&&!s.ghosts.length&&!s.dark.length&&s.slots==='Torch,Longsword'&&await q(()=>HEARD.join()==='took,bag:equip'&&VISTA.world.lamps.find(l=>l.kind==='torch').up>.5),[r,s,await q(()=>[HEARD,VISTA.world.lamps.find(l=>l.kind==='torch').up])]);await shot('2-torch-again');
-  /* Q held: always the ground */await q(()=>{const t=ARMS.hands.near(FIGHT.pos);window.OLD=t.l?.id});await K.down('KeyQ');await run(.6);await K.up('KeyQ');await run(1.6);s=await see();ok('Q held lays the torch on the ground, as before, and it burns there',s.l===null&&s.lie.includes('torch')&&s.torch==='ground'&&s.bag==='dagger'&&s.named.includes('torch'),s);
-  r=await q(()=>{const t=ARMS.hands.things.find(t=>t.id==='torch');TO(t);const q=ARMS.bag.pick('weapon',t);return[q.ok,q.why]});await run(.3);s=await see();ok('pick: it goes straight into the bag, out of the picture',r[0]&&s.bag==='dagger,torch'&&s.torch==='none'&&!s.ghosts.length&&!s.named.includes('torch')&&!s.ghostNames.length,[r,s]);await q(()=>{HEARD.length=0;ARMS.bag.equip(CELL('torch'),'l')});await run(.5);
+ try{console.log('In the serpent\'s field');await p.waitForFunction(()=>ARMS.bag?.restored);await calm();await run(.3);const idsForField='dagger,dagger,thornblade,ember_step,stagger_ring,hanged_hand,stomp,giants_bone';
+  await K.press('KeyI');await run(.2);ok('I shows the bag',await q(()=>SHEET.on&&SHEET.bag.length===36));await p.locator('.cell[data-cell="0"]').hover();await run(.2);
+  ok('the spare dagger compares with the equipped gear',await q(()=>document.querySelectorAll('#sheetcard .whose').length>1));
+  await shot('0-start');await K.press('KeyI');
+  let s=await see();ok('starts with all spares and no drops',s.body==='torch,longsword'&&s.bag===idsForField&&!s.lie&&!s.named.length&&!s.ghostNames.length&&await q(()=>ARMS.skills.relic.things.every(t=>!t.at&&!ARMS.bears.bodies.get(t.uid).visible))&&!s.ghosts.length&&!s.dark.length,s);
+  /* Q for a dagger: the torch goes into the bag */await q(()=>{ARMS.bag.drop(CELL('dagger'));HEARD.length=0});await run(.2);await K.press('KeyQ');await run(1.6);s=await see();ok('Q for a dagger: the torch goes into the bag, not to the ground',s.body==='dagger,longsword'&&s.bag===idsForField.replace('dagger','torch')&&!s.lie.includes('torch')&&s.torch==='none',s);ok('no name of it on the ground, nor of the dagger he took; no stray names',!s.ghostNames.length&&!s.named.includes('torch')&&!s.named.length,[s.ghostNames,s.named]);ok('its model has left the picture and throws no shadow',!s.ghosts.length&&!s.dark.length,[s.ghosts,s.dark]);ok('(left to be seen it would still throw one, so this can be measured)',await q(()=>{const o=ARMS.items.get(ARMS.hands.things.find(t=>t.id==='torch').uid);o.visible=true;const g=SEE().ghosts.join();o.visible=false;return g})==='torch');ok('everybody heard of it, and it is written down',await q(()=>HEARD.join()==='took,bag:took')&&s.saved.l==='dagger'&&s.saved.bag[0]==='torch',[await q(()=>HEARD),s.saved]);await run(1);ok('it is dark: the light of the torch is out',await q(()=>VISTA.world.lamps.find(l=>l.kind==='torch').up<.02),await q(()=>VISTA.world.lamps.find(l=>l.kind==='torch').up));await shot('1-torch-in-the-bag');
+  /* out of the bag into his hand */await q(()=>{HEARD.length=0});let r=await q(()=>{const q=ARMS.bag.equip(CELL('torch'),'l');return[q.ok,q.why]});await run(.8);s=await see();ok('equip: the torch burns in his hand again, the dagger is in the bag',r[0]&&s.body==='torch,longsword'&&s.bag===idsForField&&s.torch==='held'&&!s.ghosts.length&&!s.dark.length&&s.slots==='Torch,Longsword'&&await q(()=>HEARD.join()==='took,bag:equip'&&VISTA.world.lamps.find(l=>l.kind==='torch').up>.5),[r,s,await q(()=>[HEARD,VISTA.world.lamps.find(l=>l.kind==='torch').up])]);await shot('2-torch-again');
+  /* Q held: always the ground */await q(()=>{const t=ARMS.hands.near(FIGHT.pos);window.OLD=t.l?.id});await K.down('KeyQ');await run(.6);await K.up('KeyQ');await run(1.6);s=await see();ok('Q held lays the torch on the ground, as before, and it burns there',s.l===null&&s.lie.includes('torch')&&s.torch==='ground'&&s.bag===idsForField&&s.named.includes('torch'),s);
+  r=await q(()=>{const t=ARMS.hands.things.find(t=>t.id==='torch');TO(t);const q=ARMS.bag.pick('weapon',t);return[q.ok,q.why]});await run(.3);s=await see();ok('pick: it goes straight into the bag, out of the picture',r[0]&&s.bag===idsForField+',torch'&&s.torch==='none'&&!s.ghosts.length&&!s.named.includes('torch')&&!s.ghostNames.length,[r,s]);await q(()=>{HEARD.length=0;ARMS.bag.equip(CELL('torch'),'l')});await run(.5);
   /* mid-swing */r=await q(async()=>{const H=ARMS.hands;H.press('r');H.release('r');for(let i=0;i<30&&FIGHT.state!=='slash';i++)await PLAY(1/60);const a=ARMS.bag.equip(CELL('dagger'),'r'),st=FIGHT.state;await PLAY(2);const b=ARMS.bag.equip(CELL('dagger'),'r');return[st,a.why,b.ok]});s=await see();ok('not in the middle of a stroke, but after it',r[0]==='slash'&&r[1]===NO.busy&&r[2]&&s.r==='dagger',r);
   r=await q(async()=>{const H=ARMS.hands,out=[];H.press('l');H.release('l');for(let i=0;i<200;i++){await PLAY(1/60);if(FIGHT.state==='slash'&&ARMS.free){out.push(ARMS.bag.equip(CELL('longsword'),'r').ok,FIGHT.state);break}}await PLAY(.6);H.press('r');H.release('r');await PLAY(.1);out.push(H.now?.weapon);await PLAY(1.5);return out});ok('in the end of a stroke he could walk out of, he may; and the next one is the new weapon\'s',r.join()==='true,free,longsword',r);
-  /* both hands */await q(()=>TO(ARMS.hands.things.find(t=>t.id==='thornblade')));await run(.2);await K.press('KeyE');await run(2);s=await see();ok('E for the Thorn-iron: both hands, what they held is in the bag',s.l==='thornblade'&&s.r==='thornblade'&&s.body===',thornblade'&&['torch','longsword','dagger'].every(k=>s.bag.includes(k))&&!s.ghosts.length&&!s.dark.length&&s.slots==='Both hands,Thorn-iron blade'&&!s.ghostNames.length&&!s.named.includes('longsword'),s);await shot('3-thorn-iron');
+  /* both hands */await q(()=>ARMS.bag.drop(CELL('thornblade')).ok);await run(.2);await K.press('KeyE');await run(2);s=await see();ok('E for the Thorn-iron: both hands, what they held is in the bag',s.l==='thornblade'&&s.r==='thornblade'&&s.body===',thornblade'&&['torch','longsword','dagger'].every(k=>s.bag.includes(k))&&!s.ghosts.length&&!s.dark.length&&s.slots==='Both hands,Thorn-iron blade'&&!s.ghostNames.length&&!s.named.includes('longsword'),s);await shot('3-thorn-iron');
   await q(()=>ARMS.bag.equip(CELL('longsword'),'r'));await run(.5);s=await see();ok('one hand for it: the great blade is in the bag and out of the picture',s.body===',longsword'&&s.l===null&&s.bag.includes('thornblade')&&!s.ghosts.length&&!s.dark.length,s);await q(()=>ARMS.bag.equip(CELL('torch'),'l'));await run(.3);
-  r=await q(()=>{const c=CELL('thornblade'),q=ARMS.bag.drop(c),a=q.thing.at;return[q.ok,Math.hypot(a.x-FIGHT.pos.x,a.z-FIGHT.pos.z)]});await run(.3);s=await see();ok('drop: it lies at his feet, and has its name again',r[0]&&r[1]<1.1&&s.named.includes('thornblade')&&!s.ghostNames.length&&s.lie.includes('thornblade')&&!s.dark.length,[r,s]);await shot('4-dropped');
-  /* relics */const relic=async id=>{await q(id=>{const t=ARMS.skills.relic.things.find(t=>t.id===id&&t.at);TO(t)},id);await run(.3);await K.press('KeyG');await run(.8)};await relic('ember_step');await K.press('KeyF');await run(1.5);const l0=(await see()).left;await relic('stomp');s=await see();ok('G for another relic: the first is in the bag, without a name on the ground',!s.ghostNames.length&&!s.named.includes('ember_step')&&s.relic==='stomp'&&s.mine==='stomp'&&s.bag.includes('ember_step')&&l0>2,[l0,s]);r=await q(async()=>{const a=ARMS.bag.cells()[CELL('ember_step')].left;await PLAY(1);const b=ARMS.bag.cells()[CELL('ember_step')].left,e=ARMS.bag.equip(CELL('ember_step'),'relic');return[a,b,e.ok,ARMS.skills.relic.left]});s=await see();ok('it goes on waiting in the bag, and has the rest left on his belt',Math.abs(r[0]-r[1]-1)<.05&&r[2]&&r[3]===r[1]&&s.relic==='ember_step'&&s.mine==='ember_step',[r,s]);
+  r=await q(()=>{const c=CELL('thornblade'),q=ARMS.bag.drop(c),a=q.thing.at;return[q.ok,Math.hypot(a.x-FIGHT.pos.x,a.z-FIGHT.pos.z)]});await run(.3);s=await see();ok('drop: it lies at his feet, and has its name again',r[0]&&r[1]<1.1&&s.named.includes('thornblade')&&!s.ghostNames.length&&s.lie.includes('thornblade')&&!s.dark.length,[r,s]);await shot('4-dropped');await q(()=>ARMS.bag.pick('weapon').ok);
+  /* relics */const relic=async id=>{await q(id=>{ARMS.bag.drop(CELL(id))},id);await run(.3);await K.press('KeyG');await run(.8)};await relic('ember_step');await K.press('KeyF');await run(1.5);const l0=(await see()).left;await relic('stomp');s=await see();ok('G for another relic: the first is in the bag, without a name on the ground',!s.ghostNames.length&&!s.named.includes('ember_step')&&s.relic==='stomp'&&s.mine==='stomp'&&s.bag.includes('ember_step')&&l0>2,[l0,s]);r=await q(async()=>{const a=ARMS.bag.cells()[CELL('ember_step')].left;await PLAY(1);const b=ARMS.bag.cells()[CELL('ember_step')].left,e=ARMS.bag.equip(CELL('ember_step'),'relic');return[a,b,e.ok,ARMS.skills.relic.left]});s=await see();ok('it goes on waiting in the bag, and has the rest left on his belt',Math.abs(r[0]-r[1]-1)<.05&&r[2]&&r[3]===r[1]&&s.relic==='ember_step'&&s.mine==='ember_step',[r,s]);
   await q(()=>ARMS.bag.stow('relic'));await run(.2);s=await see();ok('stowed: the orb is empty',s.relic===null&&s.mine===null&&s.orb==='No relic',s);
   /* the giant's arms */await relic('giants_bone');await q(()=>ARMS.bone.load());await K.press('KeyF');await run(.4);r=await q(async()=>{for(let i=0;i<120&&ARMS.bone.phase!=='on';i++)await PLAY(1/60);const n=JSON.stringify(ARMS.bag.store()),L=[ARMS.bag.equip(CELL('dagger'),'l'),ARMS.bag.stow('relic'),ARMS.bag.stow('r'),ARMS.bag.move(0,20)];return[ARMS.bone.phase,L.map(q=>q.why),n===JSON.stringify(ARMS.bag.store())]});ok('while the giant\'s arms are on him nothing changes',r[0]==='on'&&r[1].every(w=>w===NO.bone)&&r[2],r);await shot('5-giant');r=await q(async()=>{await PLAY(16,()=>!ARMS.bone.phase&&FIGHT.state==='free');return[ARMS.bone.phase,ARMS.bag.can(CELL('dagger'),'l')]});ok('and then it does again',r[0]===''&&r[1]===null,r);
   await q(()=>{ARMS.bag.equip(CELL('dagger'),'r')});await run(.3);const was=await see();ok('he goes with the bone on his belt',was.relic==='giants_bone'&&was.body==='torch,dagger',was);
   console.log('The same page again');await ready('serpent');s=await see();const same=(a,b)=>a.body===b.body&&a.relic===b.relic&&J(a.saved)===J(b.saved)&&a.bag===b.bag;ok('all of it is his again',same(s,was)&&s.mine==='giants_bone'&&s.torch==='held'&&!s.ghosts.length&&!s.dark.length,[s,was]);ok('nothing is there twice',await q(()=>{const n=k=>ARMS.hands.things.filter(t=>t.id===k).length;return n('torch')===1&&n('longsword')===1&&n('dagger')===2&&n('thornblade')===1&&new Set(ARMS.skills.relic.things.map(t=>t.id)).size===ARMS.skills.relic.things.length}));await shot('6-reload');
+  await q(()=>{FIGHT.fallen=2});await K.press('KeyR');await run(.3);
+  ok('retry keeps the loadout without respawning gear',same(await see(),s)&&await q(()=>!FIGHT.fallen&&![...ARMS.hands.things,...ARMS.skills.relic.things].some(t=>t.at)));
   console.log('Another enemy');await ready('bellwraith');s=await see();ok('hands and bag are the same; the bone is not for this place: in the bag, and it says so',s.body==='torch,dagger'&&s.relic===null&&s.bag.includes('giants_bone!')&&s.bag.includes('longsword')&&!s.ghosts.length&&!s.dark.length,s);r=await q(()=>[ARMS.bag.can(CELL('giants_bone'),'relic'),ARMS.bag.drop(CELL('giants_bone')).why]);ok('it can neither be worn nor dropped there',r.every(w=>w===NO.place),r);ok('nothing is written before he changes something',s.saved.relic==='giants_bone',s.saved);await shot('7-shrine');await q(()=>ARMS.bag.equip(CELL('longsword'),'r'));await run(.3);
   await ready('serpent');s=await see();ok('back at the serpent: the sword is in his hand, the bone can be used again',s.body==='torch,longsword'&&s.bag.includes('giants_bone')&&!s.bag.includes('!'),s);
   console.log('Without the bag');await ready('serpent','bag=0');s=await see();ok('?bag=0: he begins as ever',s.body==='torch,longsword'&&!s.bag&&s.relic===null,s);await q(()=>TO(ARMS.hands.things.find(t=>t.at&&t.id==='dagger')));await run(.2);await K.press('KeyE');await run(1.6);const z=await see();ok('and what he changes lies on the ground, nothing is written',z.r==='dagger'&&z.lie.includes('longsword')&&!z.bag&&J(z.saved)===J(s.saved),z);
