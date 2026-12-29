@@ -167,7 +167,7 @@ export class Serpent{
   // down and up. Keep driving its joints through the mass solver. Only an
   // unsupported head (Stomp, death, or a point grip) falls limp.
   const guided=A==='stun'&&h.o?.lie?.P;
-  if(!guided)h.drawn=null;
+  if(!guided)h.drawn=h.fromGrip=null;
   // Only a fully prescribed upright pose replaces the ASK angles.
   // A partial camera duck still has the large ASK values in it.
   // A forced rear may outlast the threat animation. Respect it until
@@ -258,11 +258,17 @@ export class Serpent{
    const pull=alone?cl(d-4.6,0,6):0;
    const f=ss(.25,.75,(a*dx+b*dz)/(l*d))*mix(.65,.42,ss(9.5,12,d));
    h.drag=[mix(dx/d,a/l,f)*pull,mix(dz/d,b/l,f)*pull]
+   // A reared head can already be a long way from the chosen cheek
+   // position even when the other head is alive and neither is dragged.
+   const sweep=Math.hypot(x+h.drag[0]-h.pos.x,z+h.drag[1]-h.pos.z);
+   h.crossing=ss(2,7,sweep)*ss(1,3,P[0][2]-this.ground(P[0][0],P[0][1]));
+   h.travel=Math.max(ss(1,4,Math.hypot(...h.drag)),h.crossing);
+   h.fromGrip=R.x.slice()
   }
   const [dx,dz]=h.drag;
   // Finish the longer sideways pulls above the ground. Otherwise the
   // jaw sweeps across the approach after it has come within sword reach.
-  const travel=ss(1,4,Math.hypot(dx,dz)),down=ss(.32+.44*travel,.74+.36*travel,t)*ss(3.15,2.68,t);
+  const travel=h.travel,down=ss(.32+.44*travel,.74+.36*travel,t)*ss(3.15,2.68,t);
   // The grip is over the cheek. As the skull turns, compensate at
   // the seat of the skull so its cheek stays over the same spot.
   const seat=P[JOINTS],cx=x-seat[0]-1.3*R.D.x,cz=z-seat[1]-1.3*R.D.z;
@@ -271,8 +277,11 @@ export class Serpent{
    if(j<=BACK){R.q[i]+=dx*u;R.q[i+2]+=dz*u;continue}
    const a=P[j-BACK];
    const cheek=travel*k*ss(KS-5,KS,j);
-   R.q[i]=mix(R.q[i],a[0],k)+dx*u+cx*cheek;
-   R.q[i+2]=mix(R.q[i+2],a[1],k)+dz*u+cz*cheek;
+   // The neck is still turning out of the rear. Pull across from
+   // the captured pose, so that swing cannot take it past the grip.
+   const from=h.crossing*ss(.6,.2,t);
+   R.q[i]=mix(mix(R.q[i],h.fromGrip[i],from),a[0],k)+dx*u+cx*cheek;
+   R.q[i+2]=mix(mix(R.q[i+2],h.fromGrip[i+2],from),a[1],k)+dz*u+cz*cheek;
    const floor=this.ground(R.q[i],R.q[i+2])+.74;
    R.q[i+1]=mix(R.q[i+1],floor+2*(1-down),ss(KS-7,KS,j)*k);
    R.im[j]=mix(1,.06,ss(KS-4,KS,j)*k);
