@@ -26,71 +26,60 @@ const CSS=`
 #relic-drops .near:before{background:linear-gradient(105deg,#e4b966,#ffdf95,#bb8754,#f3d299)}
 #fight #relic-drops .near kbd{display:block}`;
 
-// Collapse the many bone, cloth and weapon discs into a few horizontal
-// strips. Keep the space beside his boots even when his blade is huge.
-function silhouette(discs,boxes){
- const bands=new Map(),step=16;
- for(const [x,y,r] of discs){
-  for(let top=Math.floor((y-r)/step)*step;top<y+r;top+=step){
-   const b=bands.get(top);
-   if(b){b[0]=Math.min(b[0],x-r);b[2]=Math.max(b[2],x+r)}
-   else bands.set(top,[x-r,top,x+r,top+step])
+// The camera moves a name with its pin. Slide along an obstacle if needed,
+// keeping the previous side of a pile. No timer, aim direction or hover state.
+function place(d,boxes,reserved,W,H){
+ const {plate,x,y,w,h}=d,mid=x-w/2,below=y+d.gap;
+ const prev=plate.anchor,travel=prev?Math.hypot(x-prev.x,y-prev.y):Infinity;
+ const was=travel<Math.max(40,H*.08)?prev:null;
+ let tx=mid,ty=below;
+ if(was){
+  // Bring a displaced name back only as far as the item moved on screen.
+  const dx=was.left+was.w/2-was.x,dy=was.top-was.y-d.gap;
+  const distance=Math.hypot(dx,dy),slack=Math.max(w*.32,h*1.6);
+  const k=distance<=slack?1:1-Math.min(distance-slack,travel*.5,2)/distance;
+  tx+=dx*k;ty+=dy*k
+ }
+ // Keep space for the rest of this stack when a pickup prompt grows.
+ // In motion a ground pin may pass behind a plate instead of forcing a jump.
+ const hard=boxes.filter(b=>!b.soft);
+ const stack=hard.concat(reserved);
+ const tight=d.pin?hard.filter(b=>!b.margin):hard;
+ const attempts=[boxes.concat(reserved),stack,stack,tight.concat(reserved),tight];
+ let best;
+ for(const [pass,taken] of attempts.entries()){
+  // Use the spare pixels between plates before changing rows.
+  const pad=pass<2?4:1,gap=pad+1;
+  const rows=new Set([ty,8,H-h-8]);
+  if(was)rows.add(was.top+y-was.y);
+  for(const [,b,,e] of taken)rows.add(e+gap).add(b-h-gap);
+  for(const top of rows){
+   if(top<8||top+h>H-8||best&&Math.abs(top-ty)>best.cost)continue;
+   const spans=taken.filter(([,b,,e])=>top+h+pad>b&&top<e+pad);
+   const xs=[tx,6,W-w-6];
+   if(was)xs.push(was.left+x-was.x);
+   for(const [l,,r] of spans)xs.push(l-w-gap,r+gap);
+   for(const left of xs){
+    const cost=Math.hypot(left-tx,top-ty);
+    if(best&&cost>=best.cost||left<6||left+w>W-6)continue;
+    if(spans.every(([a,,c])=>left+w+pad<=a||left>=c+pad))best={left,top,cost}
+   }
+   if(best?.cost===0)break
   }
+  if(best&&(!was||was.w!==w||best.cost<=(pass===0?0:pass===1?3:6)))break
  }
- boxes.push(...bands.values())
-}
-
-// Slide along the edge facing the pin before trying the other side. A little
-// slack keeps two adjacent plates apart even after rounding to whole pixels.
-function place(d,boxes,W,H,loose){
- const {x,y,w,h}=d,gap=Math.max(16,Math.ceil(h*.48)),mid=Math.round(x-w/2);
- // The mouse is on this one: it stays where it is (item-hover.js: held).
- if(d.held){
-  const [a,b,c,e]=d.held,left=Math.round((a+c-w)/2),top=Math.round((b+e-h)/2);
-  return put(left,top,Math.max(left,Math.min(x,left+w))-x,top>=y?top-y:top+h<=y?top+h-y:0)
- }
- // Where a drop is at his toes, clear the boots. In a pile a second
- // row can sit just past the first, with a fine stem back to the pin.
- const rows=new Set([y+gap,y-gap-h,y-Math.round(h/2),8,H-h-8]);
- // Nothing free at all (she fills the window, say): then a name may cross
- // her, him or a thing, but still no card, no HUD and no other name.
- const taken=loose?boxes.filter(box=>!box.soft):boxes;
- for(const [,b,,e] of taken){
-  rows.add(Math.ceil(e+5));rows.add(Math.floor(b-5-h))
- }
- const cost=top=>Math.abs(top+h/2-y)+(d.side&&d.side!==Math.sign(top-y)?h*.7:0);
- function put(left,top,dx,dy){
-  // The connector may touch its own pin, never a weapon label or the hero.
+ const {left,top}=best||{left:Math.max(0,Math.min(W-w,mid)),top:Math.max(0,Math.min(H-h,below))};
+ plate.anchor={left,top,w,h,x,y};
+ const rect=plate.rect=[left,top,left+w,top+h];
+ if(d.pin){
+  const dx=Math.max(left,Math.min(x,left+w))-x,dy=Math.max(top,Math.min(y,top+h))-y;
   d.stem.hidden=d.pin.hidden||boxes.some(box=>box!==d.anchor&&
    Math.max(x,x+dx)>box[0]&&Math.min(x,x+dx)<box[2]&&Math.max(y,y+dy)>box[1]&&Math.min(y,y+dy)<box[3]);
-  boxes.push([left,top,left+w,top+h]);
-  d.stem.style.transform=`rotate(${Math.atan2(-dx,dy)}rad)`;
+  d.stem.style.transform='rotate('+Math.atan2(-dx,dy)+'rad)';
   d.stem.style.height=Math.hypot(dx,dy)+'px';
-  d.plate.style.transform=`translate(${left-x}px,${top-y}px)`;return true
- }
- let spare=null;
- for(const top of [...rows].sort((a,b)=>cost(a)-cost(b))){
-  if(top<8||top+h>H-8)continue;
-  const dy=top>=y?top-y:top+h<=y?top+h-y:0;
-  if(spare&&Math.abs(dy)>Math.max(h*2,spare.score))continue;
-  const spans=taken.filter(([,b,,e])=>top+h+4>b&&top<e+4);
-  const choices=[mid,6,W-w-6];
-  for(const [a,,c] of spans)choices.push(Math.floor(a-w-5),Math.ceil(c+5));
-  const left=choices.sort((a,b)=>Math.abs(a-mid)-Math.abs(b-mid)).find(x=>
-   x>=6&&x+w<=W-6&&spans.every(([a,,c])=>x+w+5<=a||x>=c+5));
-  if(left===undefined)continue;
-  if(Math.abs(left-mid)<=w*.42&&Math.abs(dy)>=gap&&Math.abs(dy)<=h*2){
-   d.side=Math.sign(dy);return put(left,top,0,dy)
-  }
-  // At a viewport edge, beside a card or in a pile, keep the closest
-  // free spot anywhere on screen. Only the pin must stay on the drop.
-  const dx=Math.max(left,Math.min(x,left+w))-x,score=Math.hypot(dx,dy);
-  if(!spare||score<spare.score)spare={left,top,dx,dy,score}
- }
- if(spare)return put(spare.left,spare.top,spare.dx,spare.dy)
- if(!loose)return place(d,boxes,W,H,true);
- // A very small window may be completely reserved by the HUD.
- return put(Math.max(0,Math.min(W-w,mid)),Math.max(0,Math.min(H-h,y+gap)),0,gap)
+  plate.style.transform='translate('+(left-x)+'px,'+(top-y)+'px)'
+ }else plate.style.transform='translate('+left+'px,'+top+'px)';
+ boxes.push(rect)
 }
 
 const installed=new WeakSet();
@@ -106,15 +95,15 @@ export function groundLabels(B){
   const el=document.createElement('div');el.className='drop';
   el.innerHTML='<i class="stem"></i><i class="pin"></i><div class="plate"><kbd>G</kbd></div>';
   const plate=el.lastChild;plate.append(R.kit[t.id].name);root.append(el);
-  const d={el,plate,stem:el.firstChild,pin:el.children[1]};labels.set(t.uid,d);return d
+  const d={uid:t.uid,el,plate,stem:el.firstChild,pin:el.children[1]};labels.set(t.uid,d);return d
  }
- let keys,hud;
- const resize=()=>{keys=null;for(const d of labels.values())d.w=0};
+ let keys,hud,last;
+ const resize=()=>{last=keys=null;for(const d of labels.values()){d.w=0;d.plate.anchor=null}for(const g of A.wield.tags.values())g.w=g.h=g.anchor=undefined};
  addEventListener('resize',resize);document.fonts.ready.then(resize);
  const controls=[A.wield.box,document.getElementById('panel')];
  const observer=new ResizeObserver(()=>{keys=null});
  for(const el of controls)observer.observe(el);
- F.world.early.push(()=>{
+ B.layout=weapons=>{
   const W=innerWidth,H=innerHeight,active=[],bare=document.body.classList.contains('bare');
   const pickup=!F.fallen&&B.can&&!A.pick&&R.near(F.pos);
   for(const [uid,d] of labels)if(!R.things.some(t=>t.uid===uid)){d.el.remove();labels.delete(uid)}
@@ -122,17 +111,17 @@ export function groundLabels(B){
    const d=labels.get(t.uid)||label(t),point=!bare&&t.at&&project(t.at);
    if(!point||point[0]<0||point[0]>=W||point[1]<0||point[1]>=H){
     if(!d.el.hidden){d.el.hidden=true;delete d.plate.dataset.relicUid}
-    d.side=0;continue
+    d.plate.anchor=null;continue
    }
    if(d.el.hidden)d.el.hidden=false;
    if(!d.plate.hasAttribute('data-relic-uid'))d.plate.dataset.relicUid=String(t.uid);
-   d.x=Math.round(point[0]);d.y=Math.round(point[1]);d.el.style.transform=`translate(${d.x}px,${d.y}px)`;
+   [d.x,d.y]=point;d.el.style.transform=`translate(${d.x}px,${d.y}px)`;
    const near=pickup===t;
    if(near!==d.near){d.plate.classList.toggle('near',near);d.near=near;d.w=0}
-   d.held=A.hover?.held.get(t);active.push(d)
+   active.push(d)
   }
-  if(!active.length)return;
-  const boxes=[[0,0,W,72]];
+  if(bare||!active.length&&!weapons.length){last=null;return}
+  const boxes=[[0,0,W,Math.max(72,H*.08)]];
   if(!keys){
    const k=F.hud.keys.getBoundingClientRect(),hp=F.hud.r.querySelector('#hp'),socket=cards.icon.getBoundingClientRect();
    // The two readings sit at the same height, even when the empty socket hides its own.
@@ -143,36 +132,63 @@ export function groundLabels(B){
     const r=el.getBoundingClientRect();hud.push([r.left,r.top,r.right,r.bottom])
    }
   }
-  boxes.push(...hud);if(F.hud.keys.style.opacity!=='0')boxes.push(keys);
-  // The camera and cards have moved since Wielding placed its tags.
-  // Refresh only its silhouette. room() would erase the weapon labels.
-  const wield=A.wield;
-  wield.body();
-  // The words the fight says come with it, as they are measured (3.5).
-  // Replace the broad hands estimate (2) and previous card position (4) with measured bounds.
-  for(const [box,weight] of wield.full||[])if(weight!==2&&weight!==4&&weight!==6){box.soft=weight===2.5;boxes.push(box)}
-  boxes.push(...cards.rooms);
+  boxes.push(...hud,keys);
+  // Keep the approach card's slot when a hover card temporarily replaces it.
+  // Reserve its footprint from the pickup and viewport, never animated bounds.
+  if(pickup&&cards.entry(pickup.id)?.card){
+   const two=R.held&&cards.entry(R.held.id)?.card;
+   if(W<1180||H<640||W<1.55*H){
+    const half=two&&W>=600?395:195;
+    boxes.push([W/2-half,0,W/2+half,Math.max(245,110+Math.min(144,H*.16))])
+   }else{
+    const side=Math.max(28,W*.03)+H*(two?.66:.38);
+    boxes.push([W-side,0,W,H*.91])
+   }
+  }
+  // A fixed clearance around his feet and shoulders. Turning towards the
+  // mouse moves his bones, cloak, weapons and torch within this space.
+  const p=project(F.pos),head=project(F.pos,2.5);
+  if(p&&head){
+   const r=(p[1]-head[1])*.64;
+   // In a tight moving stack use the space beside the boots before
+   // sending a label around the whole pile.
+   boxes.push([p[0]-r*.46,head[1],p[0]+r*.46,p[1]+r*.22]);
+   boxes.push(Object.assign([p[0]-r*.77,head[1]-r*.12,p[0]+r*.77,p[1]+r*.42],{margin:true}));
+   boxes.push(Object.assign([p[0]-r,head[1]-r*.25,p[0]+r,p[1]+r*.55],{soft:true}))
+  }
   const soft=boxes.length;
-  for(const t of A.marks){
-   const a=project(t),b=project(t,t.h||2);if(!a||!b)continue;
-   const r=Math.max(22,(a[1]-b[1])*(t.r||.6)/(t.h||2));
-   boxes.push([a[0]-r,b[1]-6,a[0]+r,a[1]+7]);
-  }
-  active.sort((a,b)=>!!b.held-!!a.held||b.near-a.near);
-  for(const d of active){
-   // Test the small pin against the discs themselves so it can still
-   // sit in a gap between his cloak and a raised weapon.
-   d.pin.hidden=d.x<13||d.x>W-13||boxes.some(([a,b,c,e])=>d.x+12>a&&d.x-12<c&&d.y+12>b&&d.y-12<e)||
-    wield.him.some(([x,y,r])=>(d.x-x)**2+(d.y-y)**2<(r+15)**2);
-   if(!d.pin.hidden)boxes.push(d.anchor=[d.x-11,d.y-11,d.x+11,d.y+11]);
-   if(!d.w){d.w=d.plate.offsetWidth;d.h=d.plate.offsetHeight}
-  }
-  silhouette(wield.him,boxes);
-  for(let i=soft;i<boxes.length;i++)boxes[i].soft=true;
-  // Later rows and their stems pass behind the first plate, especially G.
+  for(const {q} of weapons)boxes.push(q);
+  active.sort((a,b)=>a.uid-b.uid);
   for(const [i,d] of active.entries()){
    d.el.style.zIndex=active.length-i;
-   place(d,boxes,W,H)
+   d.pin.hidden=d.x<13||d.x>W-13||boxes.some(([a,b,c,e])=>d.x+12>a&&d.x-12<c&&d.y+12>b&&d.y-12<e);
+   if(!d.pin.hidden)boxes.push(d.anchor=[d.x-11,d.y-11,d.x+11,d.y+11]);
+   if(!d.w){d.w=d.plate.offsetWidth;d.h=d.plate.offsetHeight}
+   d.gap=Math.max(16,Math.ceil(d.h*.48))
   }
- })
+  for(let i=soft;i<boxes.length;i++)boxes[i].soft=true;
+  // Stable order within each family (the two uid ranges overlap).
+  const order=[];
+  for(const {g,q:[l,u,r,b]} of weapons.sort((a,b)=>a.t.uid-b.t.uid)){
+   const w=g.w??=g.offsetWidth,h=g.h??=g.offsetHeight;
+   order.push({plate:g,x:(l+r)/2,y:(u+b)/2,gap:(b-u)/2+7,w,h})
+  }
+  order.push(...active);
+  // The same projected items and prompt sizes have the same solution.
+  // In particular, opening or closing a card never starts another pass.
+  if(last?.length===order.length&&order.every(({plate,x,y,w,h},i)=>{
+   const a=plate.anchor;
+   return last[i]===plate&&a&&a.x===x&&a.y===y&&a.w===w&&a.h===h
+  }))return;
+  last=order.map(d=>d.plate);
+  const slots=order.map(({plate,x,y})=>{
+   const a=plate.anchor;
+   if(!a||Math.hypot(x-a.x,y-a.y)>=Math.max(40,H*.08))return null;
+   // Move the whole stack with the camera before testing for collisions.
+   // Allow a pixel for perspective changes between neighbouring pins.
+   const left=a.left+(x-a.x),top=a.top+(y-a.y);
+   return [left+1,top+1,left+a.w-1,top+a.h-1]
+  });
+  for(const [i,d] of order.entries())place(d,boxes,slots.slice(i+1).filter(Boolean),W,H)
+ }
 }
