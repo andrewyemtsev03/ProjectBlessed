@@ -3,7 +3,7 @@
 // Left click is his left hand, right click his right. Q takes up with the left, E with the right; with something in that hand already the two change places, and held down the key lays it down. What needs both hands takes both, whichever key asked for it.
 // Every weapon that lies in the picture has its name beside it, however far off and also in a fight; Q and E stand there only for what he can reach. With the mouse on a name its card opens (js/item-hover.js).
 // A relic that has a card (js/relic-cards.js) shows it beside him while he stands at it and the mouse is on no name; its icon stands by his health once it is his. Both pages share the ground labels in relic-drops.js.
-// F uses the relic he carries, G takes up the one at his feet and lays the other in its place. (Shift+F and shift+G are the page's own: gpu/main.js.) Every relic of weapons.json lies there; what each is called, does and looks like stands in that file, and none is named here.
+// F uses the relic he carries, G takes up the one at his feet and lays the other in its place. (Shift+F and shift+G are the page's own: gpu/main.js.) Only WebGL and the bag=0 test fixture scatter starter equipment. Definitions live in weapons.json.
 // What he has when he falls he has when he comes back, and what he laid down lies where he laid it. A relic that he has used is ready again then.
 import {groundLabels} from './relic-drops.js';
 import {ThornCleave} from './thorn-cleave.js';
@@ -102,8 +102,11 @@ class Bearing{
 }
 
 before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his sword: he keeps the old rule */const A=await arm(F,{});stage.planted?.arm(F,A);
- for(const h of ['l','r'])A.give(h,HOLDS[h]);const at=lie(F),big=Object.values(A.kit.weapons).filter(w=>w.hands==='two');const L=[...at.small.map(p=>['dagger',p]),...at.big.slice(0,big.length).map((p,i)=>[big[i].id,p])];for(const [id,[x,z,yaw]] of L)await A.put(id,{x,z,yaw});
+ for(const h of ['l','r'])A.give(h,HOLDS[h]);
+ // Normal GPU fights create their spares directly in inventory-fight.js, before input goes live.
+ const ground=!F.V.r.isWebGPURenderer||new URLSearchParams(location.search).get('bag')==='0',at=ground&&lie(F);
+ if(ground){const big=Object.values(A.kit.weapons).filter(w=>w.hands==='two');const L=[...at.small.map(p=>['dagger',p]),...at.big.slice(0,big.length).map((p,i)=>[big[i].id,p])];for(const [id,[x,z,yaw]] of L)await A.put(id,{x,z,yaw})}
  if(F.V.r.isWebGPURenderer)A.thorn=new ThornCleave(A);
  A.wield=new Wielding(F,A);
  /* both buttons together: the move of what he holds (guards, the brand, the fire). A blow that does not say whose it was (F.wound: from) is the one enemy's, under the name he has in his list */const S=skills(A),c=S.caught.bind(S);S.caught=(g,x,z,w)=>c(g,x,z,{...w,from:w.from??'enemy'});
- /* where its ground is not made yet, nobody finds this one (gpu/relic-stomp.js: GROUND) */if(!F.world?.stomp)delete A.kit.relics.stomp;/* so far only the serpent's fight on the new renderer knows it */if(F.V.r.isWebGPURenderer&&F.him.reels)giantsBone(A);else delete A.kit.relics.giants_bone;/* its water and its arms are drawn by the new renderer only (gpu/relic-hand.js) */if(!F.V.r.isWebGPURenderer)delete A.kit.relics.hanged_hand;A.bears=new Bearing(F,A,S);groundLabels(A.bears);await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).length,at));breaks(F,A);A.hover=new ItemHover(F,A);window.ARMS=A});
+ /* where its ground is not made yet, nobody finds this one (gpu/relic-stomp.js: GROUND) */if(!F.world?.stomp)delete A.kit.relics.stomp;/* so far only the serpent's fight on the new renderer knows it */if(F.V.r.isWebGPURenderer&&F.him.reels)giantsBone(A);else delete A.kit.relics.giants_bone;/* its water and its arms are drawn by the new renderer only (gpu/relic-hand.js) */if(!F.V.r.isWebGPURenderer)delete A.kit.relics.hanged_hand;A.bears=new Bearing(F,A,S);groundLabels(A.bears);if(ground)await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).length,at));breaks(F,A);A.hover=new ItemHover(F,A);window.ARMS=A});

@@ -66,6 +66,27 @@ export class Inventory{
  keep(things){return things.filter(t=>{if(!t?.at||!this.room||!this.kind(t.id))return false;this.put(t);return true})}
 
  /* ---- written down and read again ---- */
+ // At boot only. The two daggers are distinct. Count a two-handed grip once.
+ // A future unique chest reward can use grantMissing(save,[id]) before restore
+ // on an unopened chest. Persist the chest's opened flag with the updated save
+ // so dropping the reward later cannot reopen the chest.
+ grantMissing(save,ids){
+  const {l,r,relic,bag}=save,over=Array.isArray(save.over)?[...save.over]:[];
+  const owned=new Map();
+  for(const id of [l,r===l&&this.names.weapons[l]?.hands==='two'?null:r,relic,...bag,...over])
+   owned.set(id,(owned.get(id)||0)+1);
+  for(const id of ids)if(this.kind(id)){
+   if(owned.get(id))owned.set(id,owned.get(id)-1);
+   else over.push(id);
+  }
+  // restore fills gaps from over in order, keeping any excess for the next load.
+  return{...save,over};
+ }
+ start(saved){
+  const initial=this.store(),save=Array.isArray(saved?.bag)?{...initial,...saved}:initial;
+  const loose=['dagger','dagger','thornblade','ember_step','stagger_ring','hanged_hand','stomp','giants_bone'];
+  return this.restore(this.grantMissing(save,[initial.l,initial.r,initial.relic,...loose.filter(id=>this.allowed(id))]));
+ }
  // {l,r,relic,bag:[id or null,..],over:[id,..]}: ids only, a uid means nothing in another fight
  store(){const id=t=>t&&this.kind(t.id)?t.id:null;return{l:id(this.hands.l.thing),r:id(this.hands.r.thing),relic:id(this.relics.held),bag:this.bag.map(c=>id(this.thing(c))),over:[...this.over]}}
  // He has what is written there. A thing of that name that he was given or that lies about in this fight is the one he has, so nothing is there twice; only if there is none is it made. What he was given and has no more by what is written lies at his feet.
