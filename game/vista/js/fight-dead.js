@@ -110,7 +110,7 @@ export class Mind extends Foe{
 
  /* ---- they fall ---- */
  // b: a blow of the weapons (weapons.js), measured already (hit-force.js: b.push)
- hit(q,b){if(!q.lives)return;const h=b.push?.v?b.push:push(b,{health:W.hp,kills:true,light:true,at:q,from:this.pos}),n=this.names(b);this.note('thrown',{id:q.id,...n,share:+h.share.toFixed(2),metres:+h.metres.toFixed(1),from:[+q.x.toFixed(2),+q.z.toFixed(2)]});this.say('struck',q,{share:h.share,metres:h.metres,weapon:b.strike.weapon,p:b.p});this.chips(b.p[0],b.p[1],b.p[2],h.way,10+Math.min(26,h.metres*.8),cl(h.speed/12,.5,1.6));this.kill(q,h);this.beside(q,h,n)}
+ hit(q,b){if(!q.lives)return;const h=b.push?.v?b.push:push(b,{health:W.hp,kills:true,light:true,at:q,from:this.pos}),n=this.names(b);this.note('thrown',{id:q.id,...n,share:+h.share.toFixed(2),metres:+h.metres.toFixed(1),from:[+q.x.toFixed(2),+q.z.toFixed(2)]});this.say('struck',q,{share:h.share,metres:h.metres,weapon:b.strike.weapon,p:b.p});this.chips(b.p[0],b.p[1],b.p[2],h.way,10+Math.min(26,h.metres*.8),cl(h.speed/12,.5,1.6));this.kill(q,h);if(!b.event?.alone)this.beside(q,h,n)}
  names(b){return{weapon:b.event?b.strike.id||b.strike.weapon:b.strike.weapon,how:b.strike.how||(b.strike.cleave?'cleave':undefined)}}
  // so many times his health, and the way it goes
  flung(share,way){const metres=Math.max(metresFor(share,true),KNOCKBACK.bowled*KNOCKBACK.everything);return{share,metres,way,...launch(metres,way)}}

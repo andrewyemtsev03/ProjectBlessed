@@ -164,3 +164,9 @@ Made by Marek for Project Blessed from the recordings below, all CC0 1.0 (public
 | R27-18-Axe Hits Wood Door | serpent/snap_ice, serpent/snap_fire, serpent/wound_ice, serpent/wound_fire | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Impacts |
 | R22-32-Chop and Smash Wood Objects | serpent/snap_ice | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Foley_Props_2 |
 | R26-05-Very Large Door Creaks | serpent/freeze | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/Red_Library_Creaks |
+| GUNAntq_Flintlock fire_CS_USC | weapon/pistol | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_GUNS |
+| GUNCano_6 inch navel cannon fired up close_CS_USC | weapon/pistol | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_GUNS |
+| EXPLMisc_Black powder explosion; slow; 3 versions_CHS_USC | weapon/pistol | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_EXPLOSIONS |
+| GUNMech_38 colt; pistol pulling back hammer; open_CS_USC | weapon/pistolset | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_GUNS |
+
+`weapon/pistol0-2` (the Cinder Maw fires) and `weapon/pistolset0-2` (it is loaded again) are mixed by `tools/vista/weapons/pistol-sound.mjs`; both items carry the CC0 mark (licence field read 2026-12-29).
