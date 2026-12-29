@@ -19,9 +19,9 @@ const BAG={
  armour:A=>Object.fromEntries((A.bag?.slots?.()||[]).filter(s=>s.armour).map(s=>[s.slot,s.item])),   // {head:item or null,..}. An item of armour says which set it is of: set:'<id>'
 };
 /* ==== THE PORTRAIT ==== which picture stands in the niche: the id of the armour set he wears -> its picture in assets/ui/ and how it stands there. The set is that of his breastplate, which is most of what is seen; without one, or without a picture of it: default.
-   wide: how wide the picture is, in widths of the niche, x and top: where its middle and its upper edge are, in parts of the niche. What reaches past the niche stands behind its columns. tone: a CSS filter, if it needs one; painted pictures do not */
+   wide: how wide the picture is, in widths of the niche, x and top: where its middle and its upper edge are, in parts of the niche. What reaches past the niche stands behind its columns. tone: a CSS filter, if it needs one: a painting at most a little darker, to sit in the frame */
 const PORTRAIT={
- default:{art:'hero',wide:1.32,x:.45,top:.03,tone:'brightness(.84) saturate(.78)'},       // the still of the model, until the painted one is chosen (tools/vista/ui/make.mjs portraits: portrait-default)
+ default:{art:'portrait-default',wide:1.29,x:.47,top:.08,tone:'brightness(.88)'},       // the painting the owner chose (tools/vista/ui/make.mjs portraits). As large as it goes with the whole hood under the arch and the tip of the beak above the ring
 };
 const portrait=A=>{const set=BAG.armour(A).chest?.set;return Object.hasOwn(PORTRAIT,set||'')?set:'default'};
 
@@ -41,7 +41,7 @@ const CSS=CARDS.replaceAll('#itemcard','#sheetcard')/* the cards of js/item-card
 #inventory .iron{position:absolute;inset:0;background:url(${art('inventory-panel')}) 0 0/100% 100% no-repeat;filter:drop-shadow(${q(-6)} ${q(4)} ${q(14)} #000a)}
 #inventory .rim{position:absolute;inset:0;clip-path:polygon(${RIM.map(([x,y])=>pc(x,W)+' '+pc(y,H)).join(',')})}#inventory.on .rim,#inventory.on .at{pointer-events:auto}
 #inventory h2{position:absolute;margin:0;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:${q(29)};line-height:1;letter-spacing:.03em;color:#e6d8b6;transition:opacity .15s}#inventory h2 span{transform:translateY(-6%)}
-#inventory .hero{position:absolute;clip-path:polygon(50% 0,64% 13%,79% 23%,90% 34%,98% 50%,99% 100%,82% 93%,66% 88%,50% 87%,34% 88%,18% 93%,1% 100%,2% 50%,10% 34%,21% 23%,36% 13%);background:radial-gradient(ellipse at 50% 42%,#33281e66,transparent 58%)}
+#inventory .hero{position:absolute;clip-path:polygon(50% 0,64% 13%,79% 23%,90% 34%,98% 50%,99% 98%,93% 97%,84% 92%,74.5% 88.2%,63.5% 86%,50% 85.5%,38% 86%,27.5% 88.2%,17% 91.8%,7.5% 97%,1.5% 98%,2% 50%,10% 34%,21% 23%,36% 13%);background:radial-gradient(ellipse at 50% 42%,#33281e66,transparent 58%)}
 #inventory .hero i{position:absolute;background:50% 0/100% auto no-repeat;-webkit-mask:linear-gradient(#000 66%,#0009 88%);mask:linear-gradient(#000 66%,#0009 88%)}
 #inventory .at{position:absolute;border-radius:${q(2)}}#inventory .at.relic,#inventory .relic i{border-radius:50%}
 #inventory .at i{position:absolute;inset:4%;background:center/contain no-repeat;pointer-events:none}#inventory .hand i{inset:3% 5% 3%}
