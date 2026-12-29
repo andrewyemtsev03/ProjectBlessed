@@ -11,7 +11,7 @@ A sample for review: all of him on the rig the game has. Hood, scarf, shoulder c
 | `hero=old` | he as the game has him |
 | `torch=off` | without the torch, for the field: `enemy=serpent&torch=off` |
 
-None of the three wears the broken halo (`detail/hero.js` asks js/hero.js for `halo:false`; where js/hero.js leaves it out by itself, it changes nothing).
+None of the three wears the broken halo or its lights: the page runs the game's own `js/hero.js`, which leaves out a mesh called `hero_halo` unless it is asked for (`o.halo===true`) and makes no lights for it. The new file does not even contain that mesh, so it cannot come back; the joint `halo` is there.
 
 ## How it is made
 

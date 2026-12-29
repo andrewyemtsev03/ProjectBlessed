@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Project Blessed: the hero, refined, a sample</title><link rel="icon" href="data:,"></head><body style="background:#050608">
-<!-- A preview, nothing of the game knows of it: ../../../gpu-fight.html as it is, only that he is fetched from this folder (hero.glb) and not from the one above, that wear.js says how his cloth, leather and iron take the weather, and that the broken halo stays away (hero.js beside this page, halo:false). Same skeleton, same clips, same js/hero.js.
+<!-- A preview, nothing of the game knows of it: ../../../gpu-fight.html as it is, only that he is fetched from this folder (hero.glb) and not from the one above, and that wear.js says how his cloth, leather and iron take the weather. Same skeleton, same clips, the game's own js/hero.js, which leaves out the broken halo and its lights by itself.
      ?hero=accepted is him as the owner approved him, only the upper body new (hero-accepted.glb). ?hero=old is him as the game has him. None of the three wears the halo. ?torch=off takes the torch out of his hand.
      Everything else in the address goes through: ?enemy=bellwraith, ?enemy=serpent, tier=Medium.
      The page keeps the name gpu-fight.html because js/hero.js gives him his size by that name. -->
@@ -12,7 +12,6 @@ const real=window.fetch,mine=r=>{const u=typeof r==='string'?r:r?.url;return!old
 addEventListener('click',e=>{const a=e.target.closest?.('#foes a');if(a){e.preventDefault();location.assign(location.pathname+new URL(a.href).search)}},true);
 let html=x.responseText.replace('<head>','<head><base href="'+page+'">');const put=(a,b)=>{if(!html.includes(a))console.error('the page has changed, not found: '+a);html=html.replace(a,b)},own='./assets/hero/detail/';
 if(!old)put('"scopes":{','"scopes":{"./js/hero.js":{"./js/material.js":"'+own+'wear.js"},');
-put('"./js/hero.js":"./js/hero.js"}','"./js/hero.js":"'+own+'hero.js"}');put('"scopes":{','"scopes":{"'+own+'hero.js":{"./js/hero.js":"./js/hero.js"},');
 if(q.get('torch')==='off'){const t=setInterval(()=>{if(window.FIGHT?.ready){clearInterval(t);FIGHT.hero.hold('l',null)}},50)}
 document.open();document.write(html);document.close()}</script>
 </body></html>
