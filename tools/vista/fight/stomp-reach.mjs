@@ -1,0 +1,93 @@
+// FIGHT_OUT points to scratch space. Run with node tools/vista/fight/stomp-reach.mjs.
+// Begin from a stationary reared pose, then use F, movement and the sword via Playwright.
+// Distances are to skull centres. The shot starts after moving to a free bearing, before her wind-up reaction.
+import fs from 'node:fs';
+import {open,OUT} from './lib.mjs';
+process.env.FIGHT_PAGE='gpu-fight.html';
+const g=await open({size:'512x288',query:'enemy=serpent&shake=0'}),p=g.p,K=p.keyboard;
+const results=[];
+try{
+await p.evaluate(()=>{
+const F=FIGHT,M=F.him,s=M.s,V=VISTA,D=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z);
+window.aimPoint=h=>{const p=F.pos,d=D(p,h),a=p.clone().set(p.x+3*(h.x-p.x)/d,p.y+.9,p.z+3*(h.z-p.z)/d).project(F.rig.cam);return [(1+a.x)*innerWidth/2,(1-a.y)*innerHeight/2]};
+window.setup=(dead,angle,d)=>{
+ F.reset([-.6,14,Math.PI]);F.told.met=1;F.auto=null;M.fresh=false;s.t=s.lung=0;s.ready();M.wait=99;M.hunt.ground=()=>{};s.move({mode:'still'});if(dead){M.f.head=s.heads.fire;M.f.part='open';M.hurt(9999,1,0);M.wait=99}
+ for(let i=0;i<140;i++){M.dead(1/60);s.update(1/60,{hero:{x:-2,y:0,z:13}})}
+ const valid=s.heads.filter(h=>M.alive(h.e));let choice=null;
+ outer:for(let i=0;i<=45;i++)for(const h of valid)for(const sign of [-1,1]){
+  const a=h.yaw+(angle===0?0:angle===1?(h.e?1:-1)*Math.PI/2:Math.PI)+sign*i*Math.PI/180;
+  const x=h.pos.x+d*Math.sin(a),z=h.pos.z+d*Math.cos(a);
+  if(valid.some(k=>k!==h&&D(k.pos,{x,z})<d-.001)||!F.arena.on(x,z,.45)||s.near(x,z).d<.44)continue;
+  choice={x,z,a,e:h.e,off:sign*i};break outer
+ }
+ if(!choice)return null;
+ const {x,z,a,e,off}=choice;F.pos.set(x,F.arena.y(x,z),z);F.pos1.copy(F.pos);F.face=F.turn=a+Math.PI;F.rig.cut=true;F.hero.on=false;F.hp=100;
+ const R=ARMS.skills.relic;if(R.held?.id!=='stomp')ARMS.skills.carry('stomp');R.held.left=0;
+ V.frames(1,.0001);V.frames(1,.0001);F.log=[];
+ window.rec={dead,angle,d,e,off,initial:D(s.heads[e].pos,F.pos),at:{x,z},t:0,foot:0,drift:0,tight:0,sep:99,settled:99,skip:0,hit:[],hits:0,hp:100};
+ return aimPoint(s.heads[e].pos)
+};
+window.step=async(num,until=false)=>{
+ const r=rec;
+ for(let i=0;i<num;i++){
+  const dt=1/30,prev=s.heads.map(h=>({...h.pos}));V.frames(1,dt);r.t+=dt;
+  r.foot=Math.max(r.foot,Math.abs(F.body.ground(F.pos.x,F.pos.z)-F.arena.y(F.pos.x,F.pos.z)));
+  if(i%5===4)await V.g.d.queue.onSubmittedWorkDone();
+  const o=M.out;
+  if(!o){if(r.land||r.t>3)break;continue}
+  r.hp=Math.min(r.hp,F.hp);
+  if(!r.shock){r.shock=r.t;r.cast=F.face;r.planned=o.land;r.was=s.heads.map(h=>D(h.pos,F.pos));r.from={x:F.pos.x,z:F.pos.z}}
+  if(o.up){r.up=r.t;r.open=o.t-(o.land||0);break}
+  r.skip=Math.max(r.skip,...s.heads.map((h,j)=>D(h.pos,prev[j])));
+  if(!r.land||o.t<(o.land||.55)+.3){
+   const b=s.body;let m=99;
+   for(let a=0;a<s.count;a+=3)for(let j=a+18;j<s.count;j+=3){if(a>58&&j<s.count-59)continue;const x=b[a*4]-b[j*4],y=b[a*4+1]-b[j*4+1],z=b[a*4+2]-b[j*4+2];m=Math.min(m,Math.sqrt(x*x+y*y+z*z)-b[a*4+3]-b[j*4+3])}
+   r.pre??=m;r.sep=Math.min(r.sep,m);if(o.t>=(o.land||.55))r.settled=Math.min(r.settled,m)
+  }
+  if(!r.land&&o.t>=(o.land||.55)){
+   r.land=r.t;r.shift=D(F.pos,r.at);r.face=F.face;r.heads=s.heads.map(h=>{const {x,z}=h.pos,dx=x-F.pos.x,dz=z-F.pos.z;return {x,z,d:D(h.pos,F.pos),f:dx*Math.sin(r.cast)+dz*Math.cos(r.cast),l:dx*Math.cos(r.cast)-dz*Math.sin(r.cast),low:h.low,hp:M.life[h.name].hp}});
+   r.target=s.heads.filter(h=>M.alive(h.e)).sort((a,b)=>D(a.pos,F.pos)-D(b.pos,F.pos))[0].e;r.start=F.log.length;
+   if(until)break;
+  }
+  if(r.land){
+   for(const h of s.heads)if(M.alive(h.e))r.drift=Math.max(r.drift,D(h.pos,r.heads[h.e]));
+   for(const N of s.necks)for(let j=1;j<=15;j++)r.tight=Math.max(r.tight,Math.hypot(N.up[j]-N.up[j-1],N.yaw[j]-N.yaw[j-1])*(j<=6?2.5:2)/.5);
+   for(const entry of F.log.slice(r.start))if(entry.k==='bite'&&entry.part==='open'&&entry.dmg>0){r.first??=r.t;r.hits++;r.hit.push([r.t,entry.dmg,entry.head])}
+   r.start=F.log.length
+  }
+ }
+ if(!r.land||r.up||!M.out)return null;
+ const h=s.heads[r.target],a=Math.atan2(h.pos.x-F.pos.x,h.pos.z-F.pos.z)-F.rig.g.yaw*Math.PI/180;
+ const keys=[],d=D(h.pos,F.pos);
+ if(d>2.35&&(d>3.32||s.near(F.pos.x,F.pos.z).d>.45)){if(Math.abs(Math.sin(a))>.39)keys.push(Math.sin(a)>0?'KeyD':'KeyA');if(Math.abs(Math.cos(a))>.39)keys.push(Math.cos(a)>0?'KeyS':'KeyW')}
+ return {keys,xy:aimPoint(h.pos),d,blocked:d>3.32&&s.near(F.pos.x,F.pos.z).d<.5}
+};
+});
+for(const dead of [false,true])for(const angle of [0,1,2])for(const d of (!dead&&!angle?[2,5,9,10,11,12,13,14]:[2,5,9,14])){
+ const aim=await p.evaluate(a=>setup(...a),[dead,angle,d]);
+ if(!aim)throw Error('No free starting position at '+d+' m');
+ await p.mouse.move(...aim);await K.press('KeyF');
+ let q=await p.evaluate(()=>step(95,true)),keys=[],down=false,rolled=false;
+ for(let i=0;q&&i<60;i++){
+  const wanted=down?[]:q.keys;
+  for(const k of keys)if(!wanted.includes(k))await K.up(k);
+  for(const k of wanted)if(!keys.includes(k))await K.down(k);
+  keys=wanted;await p.mouse.move(...q.xy);
+  if(q.blocked&&!rolled){await K.press('Space');rolled=true}
+  if(!down&&!keys.length){await p.mouse.down({button:'right'});down=true}
+  q=await p.evaluate(n=>step(n),down?12:3)
+ }
+ for(const k of keys)await K.up(k);if(down)await p.mouse.up({button:'right'});
+ const r=await p.evaluate(()=>rec);results.push(r);
+ const distances=r.heads?.map(h=>h.hp?h.d.toFixed(2):'dead').join(' ')||'miss';
+ console.log(dead?'ice':'both',['front','side','rear'][angle],d,distances,r.first?.toFixed(2),r.hits);
+}
+}finally{await g.close()}
+fs.writeFileSync(OUT+'/stomp-reach.json',JSON.stringify(results));
+for(const r of results){
+ const bad=r.land?!(r.open>=6&&r.open<6.04&&r.hp===100&&r.hits&&r.drift<.10&&r.tight<=1&&r.settled>=0):r.d<=9;
+ if(bad||r.foot>.001||Math.abs(r.initial-r.d)>.01||r.d<=9&&r.heads[r.target].d>4.1){
+  console.error('Failed',r.dead,r.angle,r.d);process.exitCode=1
+ }
+}
+if(g.errors.length)throw Error(g.errors.join('\n'));
