@@ -39,6 +39,7 @@ export class Skills{
   else if(e.do==='ring')d.ring=this.rings.cast(at,e),d.ring.n=n;
   else if(e.do==='step'){const yaw=this.toward(),to=stride(at,yaw,e,this.ground(),A.targets(),F.input.seen||F.auto?Math.hypot(F.aim.x-p.x,F.aim.z-p.z):9);F.face=F.turn=yaw;this.go={e,n,from:at,to,t:0,yaw};this.way={a:at,b:{x:to.x,y:this.F.arena.y(to.x,to.z)??at.y,z:to.z},met:to.met};F.safe=Math.max(F.safe,e.safe||0);d.face=yaw;d.to=to}
   else if(e.do==='hands')d.hands=this.hands.cast(at,this.toward(),{...e,n});
+  else if(e.do==='frost')d.frost=F.frost?.cast(at,face,e);/* frost-bind.js */
   else if(e.do==='fire'){const w=this.way;if(!w||Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z)<.3)return;d.fire=this.fires.light(w.a,w.b,e,w.met.map(m=>m.id));d.fire.n=n;d.fire.face=face}
   F.note('does',{what:e.do||e.say,by:n.pair||n.id});A.tell('does',d)}
  /* hands out of the ground (relic-hand.js). Whom they hold stands open to the blade; what holding does to him is his own affair (grips, seized: written there) */

@@ -35,8 +35,8 @@ export class Mind extends Foe{
  room(om,sp,len){const f=this.f,A=this.arena;let x=f.cx,z=f.cz,a=f.face,y=f.y,out=false;for(let s=.25;s<=len;s+=.25){a+=om/sp*.25;x+=Math.sin(a)*.25;z+=Math.cos(a)*.25;const h=A.y(x,z);if(h===null||Math.abs(h-y)>.3)return s;y=h;if(this.shut(x,z)){if(out||s>.9)return s}else out=true}return len}
 
  /* ---- being hit ---- */
- hurt(dmg,x,z){const f=this.f;if(f.dead)return;f.hp-=dmg;this.body.flinch(x,z,1);this.snd.cue('hit');if(f.hp<=0)return this.kill(x,z);if(f.state==='sleep')this.wake();this.half()}
- afire(dmg){super.afire(dmg);this.half()}
+ hurt(dmg,x,z){const f=this.f;if(f.dead)return;f.hp-=dmg;if(this.iced){if(f.hp>0){this.woke=true;this.snd.cue('hit');return}this.iced=false}this.body.flinch(x,z,1);this.snd.cue('hit');if(f.hp<=0)return this.kill(x,z);if(f.state==='sleep')this.wake();this.half()}
+ afire(dmg){super.afire(dmg);if(!this.iced)this.half()}
  half(){const f=this.f;if(!f.fury&&f.hp<W.hp*.5){f.fury=this.body.fury=true;this.note('fury');this.hud.caption('The Broken Wheel','Half broken, he no longer sees the edge.',4)}}
  wake(){const f=this.f;this.go('hunt');f.cool=1.4;this.act('roll',{wake:true});if(!this.told.met){this.told.met=1;this.hud.caption('The Broken Wheel','He never stops and he always turns to you. Roll through him when he charges. His own weight will throw him down.',6.5)}}
  // the killing stroke throws him the way it was going, as it does every body in the painted game (items/impact.js, slash)
@@ -46,7 +46,7 @@ export class Mind extends Foe{
  loosen(v,w,spin,g){const b=this.body,f=this.f;b.root.updateMatrixWorld(true);const p=V().setFromMatrixPosition(b.rim.matrixWorld),q=new THREE.Quaternion().setFromRotationMatrix(b.rim.matrixWorld);w.addScaledVector(X1.clone().applyQuaternion(q),spin);this.fly={p,q,v,w,g,land:0,rest:null,still:0,gone:0};b.play('die');b.fell=true;b.fellAt=-9;b.setGone(0);b.thrown=this.fly;b.root.rotation.set(0,0,0);f.r=.9;this.snd.hum(0)}
 
  /* ---- one moment ---- */
- step(dt,raw){void raw;const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;if(this.fly){this.drift(dt);b.update(dt,{wind:this.world.wind});this.embers(dt);return}
+ step(dt,raw){if(this.iced)return this.icy(dt,raw);const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;if(this.fly){this.drift(dt);b.update(dt,{wind:this.world.wind});this.embers(dt);return}
   const S=f.state,k=f.fury?W.fury:1,dx=p.x-f.cx,dz=p.z-f.cz,d=Math.hypot(dx,dz),low=this.low();f.cool=Math.max(0,f.cool-dt);f.brush=Math.max(0,f.brush-dt);
   // he aims at where you will be, not at where you are
   const lead=cl(d/Math.max(6,f.sp+2),0,.7),to=Math.atan2(dx+F.vel[0]*lead,dz+F.vel[1]*lead),off=turn(to,f.face),straight=Math.abs(turn(Math.atan2(dx,dz),f.face));let om=0,want=0,push=5,grip=9;
@@ -91,6 +91,11 @@ export class Mind extends Foe{
  parried(sec){void sec;const f=this.f;this.body.play('stagger');this.snd.cue('crash',{g:.6});f.brush=1.3;if(f.state==='charge'){f.hitYou=true;f.sp*=.3;this.topple()}else f.sp*=.25}
  // over the brink, with all the way he has on
  leave(){const f=this.f,b=this.body,s=Math.sin(f.face),c=Math.cos(f.face),v=Math.min(f.sp,9.5);f.dead=true;f.hp=0;this.F.over=1e-3;this.note('kill',{by:'crevasse'});b.root.position.set(f.cx,f.y,f.cz);this.loosen(V(s*v,2.2,c*v),V(c*f.sp/1.4*.7,.5*pn(),-s*f.sp/1.4*.7),1.5*pn(),DEEP);this.go('plunge');this.snd.cue('strain',{g:1,pick:0});this.fx.over({x:f.cx,y:f.y,z:f.cz},[s*9,c*9],true);this.wake2(f.cx,f.cz,.8,7);this.jolt(s,c,12)}
+
+
+ /* ---- frozen (fight-foe.js): he comes to rest at once, and has to dig in anew. Whoever leans against him then is not run down for it. Lying or falling he goes on where he was ---- */
+ ices(id){super.ices(id);const f=this.f;f.sp=f.om=0;this.snd.hum?.(0)}
+ thaws(id){super.thaws(id);const f=this.f;if(f.state==='wind'||f.state==='charge'||f.state==='hunt'){if(f.state!=='hunt'){this.go('hunt');this.act('roll')}f.cool=Math.max(f.cool,1.1);f.brush=1.3;f.keep=0}else if(f.state==='sleep'&&this.woke)this.wake();this.half()}
 
  /* ---- thrown ---- */
  // how high his middle has to be so that no part of him is in the ground. n: his axle
@@ -152,7 +157,7 @@ export class Mind extends Foe{
  // what the hot iron loses on its way through the air
  sparkle(dt){const F=this.fly,g=this.fx.g,h=this.body.heat+this.body.ember*.5;if(F.rest||F.still)return;this.acc.grit+=dt*(40+160*h);for(;this.acc.grit>1;this.acc.grit--){const a=V(0,Math.sin(R()*TAU),0);a.z=Math.cos(R()*TAU);a.setLength(1.35).applyQuaternion(F.q);g.bit(F.p.x+a.x,F.p.y+a.y,F.p.z+a.z,F.v.x*.5+pn(),F.v.y*.3+pn(),F.v.z*.5+pn(),.3+R()*.7,.0028,R()<.6?1:0,1)}}
  showAsh(dt){const F=this.fly,g=this.fx.g;this.acc.ash+=dt*150;for(;this.acc.ash>1;this.acc.ash--){const a=R()*TAU,r=1.4*Math.sqrt(R());if(R()<.8)g.bit(F.p.x+Math.sin(a)*r,F.p.y+.1+R()*.3,F.p.z+Math.cos(a)*r,pn()*.4,.5+R()*1.2,pn()*.4,1+R()*1.2,.004,R()<.25?1:2,.6);else g.puff(F.p.x+Math.sin(a)*r,F.p.y+.2,F.p.z+Math.cos(a)*r,pn()*.2,.4,pn()*.2,1.6,.2,.24,1)}}
- show(raw,dt){void raw;const f=this.f,b=this.body,S=f.state,g=this.fx.g,a=this.acc;if(dt>0)this.fx.mark(this.lane());if(this.fly||dt<=0)return;
+ show(raw,dt){if(this.iced)return;const f=this.f,b=this.body,S=f.state,g=this.fx.g,a=this.acc;if(dt>0)this.fx.mark(this.lane());if(this.fly||dt<=0)return;
   if(S==='hunt'&&f.sp>1){this.plough(dt,26*f.sp/W.hunt);if(f.fury)this.grit(dt,26,.45)}
   if(S==='charge'){this.grit(dt,330);this.plough(dt,420*f.sp/W.rush);if((a.wind-=dt)<=0){a.wind=.11;this.wake2(f.cx,f.cz,.34,3.4)}const n=this.near();this.fx.cam.shake=Math.max(this.fx.cam.shake,.55*n)}
   if(S==='fall'&&!b.fell){this.grit(dt,f.sp*26,.9);this.plough(dt,f.sp*34)}
