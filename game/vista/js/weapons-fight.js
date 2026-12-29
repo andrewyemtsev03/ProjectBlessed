@@ -3,14 +3,15 @@
 import * as THREE from 'three';
 import {arsenal,TwoHands,Burning,HANDS} from './weapons.js';import {weapon,enterItem} from './held.js';import {measure} from './hit-force.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),R=Math.random,pn=()=>R()*2-1;
-export async function arm(F,o={}){const json=o.json||await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json());const kit=arsenal(json,F.hero.data.clips);/* loaded now, so that none comes late into his hand */await Promise.all(Object.keys(kit.weapons).map(id=>F.hero.bring(id)));return new Armed(F,kit,o)}
+export async function arm(F,o={}){const json=o.json||await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json());const kit=arsenal(json,F.hero.data.clips);/* loaded now, so that none comes late into his hand */await Promise.all(Object.keys(kit.weapons).filter(id=>!kit.weapons[id].scatter||ITEMS[id]).map(id=>F.hero.bring(id).catch(e=>{/* a gun whose model is not there yet stops nobody else's fight */if(!kit.weapons[id].scatter)throw e;console.warn('weapons: no model for '+id)})));return new Armed(F,kit,o)}
 
+import {ITEMS} from './held.js';import {discharge} from './scattergun.js';import {affords} from './chaos-weapon.js';import {bang} from './scattergun-fx.js';
 const MET={dent:'bell','wheel/oak':'wood',oak:'wood','hand/handhit':'glass'};
 export class Armed{
  constructor(F,kit,o){this.F=F;this.kit=kit;this.hands=new TwoHands(kit,o.rnd);this.fire=new Burning();this.marks=[];/* others he can strike besides the enemy's own (him.targets()): {id,x,y,z,r,h,open,hurt(blow),burn(dmg)} */this.heard=new Set();this.dark=1;this.items=new Map();/* what each thing of the rules looks like: uid to an Object3D of held.js, in his hand or lying in the world */
   // a torch on the ground, as the renderer wants a torch: where its flame is, which object it is, and that it burns
   this.lying={torch:new THREE.Object3D(),torchModel:null,torchHeld:true};this.ember=0;F.hero.onEvent((n,e)=>{if(n==='takes'&&this.pick?.on)this.takes();else if(n==='buries'||n==='frees')this.ground(n,e.p)});
-  this.bring('flare',6,'fire_flare_0','mp3');this.bring('bury',3,'fight/door/pound','wav',0)/* the ring of a relic (weapons-plain.js) */;for(const [k,n] of Object.entries({thornswing:6,thornheave:3,thornbury:3,thornfree:3,thornbell:3,thornwood:3,thornglass:3,swordwood:3,swordglass:3,daggerbell:3,daggerwood:3,daggerglass:3,torchbell:3,torchwood:3,torchglass:3}))this.bring(k,n,'fight/weapon/'+k,'wav',0);this.on((k,d)=>{if(k==='caught')this.turned(d)});this.keys(F.V.r.domElement);this.wrap()}
+  this.bring('flare',6,'fire_flare_0','mp3');this.bring('bury',3,'fight/door/pound','wav',0)/* the ring of a relic (weapons-plain.js) */;for(const [k,n] of Object.entries({thornswing:6,thornheave:3,thornbury:3,thornfree:3,thornbell:3,thornwood:3,thornglass:3,swordwood:3,swordglass:3,daggerbell:3,daggerwood:3,daggerglass:3,torchbell:3,torchwood:3,torchglass:3}))this.bring(k,n,'fight/weapon/'+k,'wav',0);this.on((k,d)=>{if(k==='caught')this.turned(d)});this.keys(F.V.r.domElement);this.wrap();this.hands.refuses=w=>!affords(w,F.hp);this.gun=bang(this)}
  on(fn){this.heard.add(fn);return()=>this.heard.delete(fn)}
  tell(k,d){for(const f of this.heard)f(k,d)}
 
@@ -26,12 +27,12 @@ export class Armed{
   const go=F.hero1.bind(F);F.hero1=(dt,ix,iz)=>{if(F.fallen)H.drop();else{const to=this.reaching(dt),s=H.step(dt,F.raw??dt,this.pick?'pick':F.state,F.st);if(s)this.begin(s);this.thorn?.step(dt,s);if(to){[ix,iz]=to.way;go(dt,ix,iz);if(to.slide){/* the last half metre, while he bends down */const p=F.pos,was={x:p.x,z:p.z};p.x+=to.slide[0];p.z+=to.slide[1];F.arena.keep(p,F.rule.R0,was)}return}/* he has it and walks on */if(Math.hypot(ix,iz)>.05&&F.state==='free'&&/^pickup_/.test(F.hero.playing?.name))F.quiet(.16)}go(dt,ix,iz)};
   const st=F.step;F.step=(raw,...a)=>{F.raw=raw;st.call(F,raw,...a);if(raw>0&&!F.paused)this.after(raw)};
   // strike(): the fallen bell, and whoever stands within reach, by the old rule. The blade itself (below) meets whoever else it passes through
-  F.strike=()=>{const D=F.sw.dir,x=Math.sin(F.face),z=Math.cos(F.face);this.meets=F.sw.sound;this.nth=0;const lay=F.him.struck();this.meets=null;if(lay)return;fx.jolt(z*D+x,-x*D+z,3.5*(F.sw.weight??1));for(const b of H.reached(F.pos,this.targets(),F.face))this.land(b)};
+  F.strike=()=>{if(F.sw.gun)return discharge(this);const D=F.sw.dir,x=Math.sin(F.face),z=Math.cos(F.face);this.meets=F.sw.sound;this.nth=0;const lay=F.him.struck();this.meets=null;if(lay)return;fx.jolt(z*D+x,-x*D+z,3.5*(F.sw.weight??1));for(const b of H.reached(F.pos,this.targets(),F.face))this.land(b)};
   const ps=F.pose.bind(F);F.pose=(dt,t)=>{ps(dt,t);this.thorn?.posed();this.blade(dt)};
-  const rs=F.reset.bind(F);F.reset=s=>{rs(s);H.drop();H.now=null;this.pick=null;this.ember=0;this.fire.clear()};
+  const rs=F.reset.bind(F);F.reset=s=>{rs(s);H.drop();H.now=null;for(const t of H.things){delete t.readyAt;delete t.loading}this.gun.clear();this.pick=null;this.ember=0;this.fire.clear()};
   // the sound of each weapon going through the air
   /* and into whoever is struck: his own "struck" (MET) turns into the weapon's sound on what he is made of (snd/fight/WIRING.md). The longsword on the bell is the bell's own dent; a relic has none and leaves him his. One stroke through several of them: the first is heard, the others stand behind it, each a moment later */
-  const pl=F.snd.play.bind(F.snd);F.snd.play=(n,o={})=>{if(!this.meets||!MET[n])return pl(n,o);const k=this.meets+MET[n],q=this.nth?{...o,g:(o.g??1)*.5,wait:(o.wait||0)+.022*Math.min(4,this.nth)}:o;return F.snd.list[k]?pl(k,{...q,r:1,g:(q.g??1)*(this.meets==='thorn'?1.3:1)/* the weight of it */}):pl(n,q)};
+  const pl=F.snd.play.bind(F.snd);F.snd.play=(n,o={})=>{if(!this.meets||!MET[n])return pl(n,o);const gun=this.meets==='pistol';/* one shot is one blow to the ear, however many it meets, and iron on them as heavy as the thorn-iron's */if(gun&&this.nth)return null;const k=(gun?'thorn':this.meets)+MET[n],q=this.nth?{...o,g:(o.g??1)*.5,wait:(o.wait||0)+.022*Math.min(4,this.nth)}:o;return F.snd.list[k]?pl(k,{...q,r:1,g:(q.g??1)*(this.meets==='thorn'?1.3:1)/* the weight of it */}):pl(n,q)};
   const ld=this.land.bind(this);this.land=b=>{const s=b.strike;if(this.lays!==s){this.lays=s;this.nth=0}else this.nth++;this.meets=s.sound;ld(b);this.meets=null};
   const sw=F.snd.swing.bind(F.snd);F.snd.swing=d=>this.whoosh(d,sw);
   // the way of the blade in the air: steel leaves one, whichever hand it is in. The sword's own comes from the hero in finer steps
@@ -48,9 +49,9 @@ export class Armed{
  // turns to the cursor, leans toward something worth hitting, steps just far enough for this weapon to reach it
  begin(s){this.F.him.adjustSwing?.(s);const F=this.F,p=F.pos,I=F.input,free=!I.seen,U=F.rule.LUNGE;let a0=Math.atan2(F.aim.x-p.x,F.aim.z-p.z),t=null,best=9;if(free&&!F.auto)a0=F.face;const from=a0;
   const look=(x,z,r,far,wide)=>{const d=Math.hypot(x-p.x,z-p.z),to=Math.atan2(x-p.x,z-p.z),o=Math.abs(diff(to,from));if(d<far&&(o-.35<wide||d<1.5&&Math.hypot(x-F.aim.x,z-F.aim.z)<1.1||free)){const k=o+d*.25;if(k<best){best=k;t={x,z,r};a0=to}}};
-  for(const m of this.targets())look(m.x,m.z,m.r,3.4+m.r,.55);const b=F.him.thing();if(b)look(b.x,b.z,0,3.4,.55);
+  if(!s.gun){for(const m of this.targets())look(m.x,m.z,m.r,3.4+m.r,.55);const b=F.him.thing();if(b)look(b.x,b.z,0,3.4,.55)}
   const going=F.vel[0]*Math.sin(a0)+F.vel[1]*Math.cos(a0),gap=t?Math.hypot(t.x-p.x,t.z-p.z)-t.r-s.stand:9,[most,run,still]=s.steps,P=U.most/1.7;
-  F.lunge=Math.max(0,Math.min(gap,(t?most:going>U.from?run:still)*P));F.turn=a0;F.state='slash';F.st=0;F.did=F.whoosh=false;F.sw=s;F.lastClip=s.clip;let fade=s.fade;if(F.laid&&fade<.12)fade=.12;F.hero.play(s.clip,{fade,speed:s.rate,loop:false});F.fx.swing(s,a0);
+  F.lunge=Math.max(0,Math.min(gap,(t?most:going>U.from?run:still)*P));F.turn=a0;F.state='slash';F.st=0;F.did=false;F.whoosh=!!s.gun;F.sw=s;F.lastClip=s.clip;let fade=s.fade;if(F.laid&&fade<.12)fade=.12;if(s.gun&&(!s.known||s.clip==='idle'))F.quiet(fade);else F.hero.play(s.clip,{fade,speed:s.rate,loop:false});if(!s.gun)F.fx.swing(s,a0);
   F.note('swing',{hand:s.hand,weapon:s.weapon,clip:s.clip,how:s.how,back:s.dir<0});/* he gets the weight moving */if(s.sound==='thorn'){F.snd.play('thornheave',{w:.04});/* the planted guard ends in a shove: the point comes out of the stone as that begins */if(this.sunk&&s.how==='stage')F.snd.play('thornfree',{g:.7,w:.06})}this.sunk=false;this.tell('swing',s)}
 
  /* ---- the blade meets something (fight.js: strike) ---- */
@@ -74,7 +75,7 @@ export class Armed{
  // whom a stroke, a lean and a fire can meet: what stands about, and the enemy's own list (fight-foe.js: targets), one or many. Nobody has a name of his own here
  targets(){return[...this.marks,...this.F.him.targets()]}
  find(id){return this.targets().find(m=>m.id===id)}
- blade(dt){const F=this.F,H=this.hands,n=H.now;if(!n||F.state!=='slash')return;const h=n.two?'r':n.hand,own=this.native(n),W=F.hero.sweep,path=W.map(q=>{const s=own?q:q[h];return{base:s.base.toArray(),tip:s.tip.toArray()}});if(!path.length)return;const T=this.targets(),w=path[path.length-1];
+ blade(dt){const F=this.F,H=this.hands,n=H.now;if(!n||n.gun||F.state!=='slash')return;const h=n.two?'r':n.hand,own=this.native(n),W=F.hero.sweep,path=W.map(q=>{const s=own?q:q[h];return{base:s.base.toArray(),tip:s.tip.toArray()}});if(!path.length)return;const T=this.targets(),w=path[path.length-1];
   /* steel in the air */if(!own&&n.sound!=='torch'){const q=ss(n.wind-.03,n.wind+.03,F.st)*(1-ss(n.cut,n.cut+.07,F.st)),t=W[W.length-1].t;if(q>0){const k=q*this.glint(n,w.tip);path.forEach((a,i)=>this.add(a.base,a.tip,k,F.clock-this.held-Math.max(0,t-W[i].t)/n.rate))}}
   if(n.sound==='torch'&&F.st>n.wind-.03&&F.st<n.cut+.06){const a=this.old||w,v=w.tip.map((x,i)=>cl((x-a.tip[i])/Math.max(dt,.004),-9,9));for(let i=0;i<5;i++){const k=R();F.fx.g.bit(a.tip[0]+(w.tip[0]-a.tip[0])*k+pn()*.05,a.tip[1]+(w.tip[1]-a.tip[1])*k+pn()*.05,a.tip[2]+(w.tip[2]-a.tip[2])*k+pn()*.05,v[0]*.35+pn()*.8,v[1]*.2+.6+R(),v[2]*.35+pn()*.8,.25+R()*.55,.0034+R()*.003,1,1)}}
   /* so long and so heavy that it drags: what lies where its point goes by is thrown up */if(n.two&&this.old&&F.st>n.wind&&F.st<n.cut+.10){const a=this.old.tip,b=w.tip,L=Math.hypot(b[0]-a[0],b[2]-a[2]),m=Math.min(14,Math.ceil(L/.10));for(let i=1;i<=m;i++){const k=i/m,x=a[0]+(b[0]-a[0])*k,y=a[1]+(b[1]-a[1])*k,z=a[2]+(b[2]-a[2])*k,G=F.arena.y(x,z);if(G===null||y-G>.42)continue;const u=(b[0]-a[0])/(L||1),v=(b[2]-a[2])/(L||1),q=1-Math.max(0,y-G)/.42;if(y-G<.16)F.world.trail?.press(x,z,.10,.5);for(let j=0;j<5*q;j++)F.fx.g.bit(x+pn()*.06,G+.03,z+pn()*.06,u*(1+R()*3)+pn()*.8,.6+R()*2.2,v*(1+R()*3)+pn()*.8,.4+R()*.5,.0036+R()*.004,0,1.15);if(R()<.35*q)F.fx.g.puff(x,G+.06,z,u*(.6+R()*1.4),.2+R()*.5,v*(.6+R()*1.4),.4+R()*.4,.09+R()*.11,.26)}}
@@ -86,7 +87,7 @@ export class Armed{
   if(b.burn)this.fire.light(b.target,b.burn);if(s.two&&!s.cleave)this.ember=1;const x=Math.sin(F.face),z=Math.cos(F.face),D=s.dir;fx.jolt((z*D*.8+x*.6),(-x*D*.8+z*.6),13*(.4+.6*k));F.note('strike',{dmg:b.dmg,crit:b.crit,open:b.open,hand:s.hand,weapon:s.weapon,target:b.target,at:+F.st.toFixed(3),hp:this.find(b.target)?.hp??0});this.tell('hit',b);fx.g.coals=false}
 
  // once a frame, after everything
- after(raw){const F=this.F,H=this.hands,A=this.ask;this.shine();this.cracks(raw);if(A){if((A.t-=raw)<0||F.fallen)this.ask=null;else if(this.free){this.ask=null;A.fn()}}if(!H.now||F.state!=='slash')this.old=null;
+ after(raw){const F=this.F,H=this.hands,A=this.ask;this.gun.step(raw);this.shine();this.cracks(raw);if(A){if((A.t-=raw)<0||F.fallen)this.ask=null;else if(this.free){this.ask=null;A.fn()}}if(!H.now||F.state!=='slash')this.old=null;
   for(const q of this.fire.step(raw)){const m=this.find(q.target);if(!m)continue;m.burn?.(q.dmg);this.tell('burn',q)}
   if(!F.fx.pair?.A)/* else the renderer lays the fire on him itself (gpu/pair-fx.js) */for(const id of this.fire.on.keys()){const m=this.find(id);if(m)for(let i=0;i<2;i++){const a=R()*6.283,y=.5+R()*(m.h-.6);F.fx.g.bit(m.x+Math.sin(a)*m.r*.8,m.y+y,m.z+Math.cos(a)*m.r*.8,pn()*.3,.9+R()*1.5,pn()*.3,.3+R()*.6,.0032+R()*.0025,1,.9)}}}
 
@@ -122,6 +123,6 @@ export class Armed{
  dress(){this.thorn?.cancel();const H=this.hands,b=this.F.hero;for(const h of ['r','l']){const t=H[h].thing,o=t&&!(h==='l'&&H.r.thing===t)?this.items.get(t.uid)||null:null;if(b.holds[h]!==o)b.hold(h,o)}for(const t of H.things)if(t.at&&this.items.get(t.uid)?.userData.rests!==t.at)this.rest(t)}
  // it lies along the ground under both its ends, its flat side up
  rest(t){const o=this.items.get(t.uid),A=this.F.arena,a=t.at;if(!o)return;const w=o.userData.weapon,lo=w.name==='longsword'?-.22:w.name==='torch'?-.20:w.two?-w.left-.12:-.10,L=w.tip-lo,/* at is the middle of a thing, but the grip of one for both hands: there his hands go */mid=(w.tip+lo)/2,m=w.two?0:mid,o0=mid-m,dx=Math.sin(a.yaw||0),dz=Math.cos(a.yaw||0),g=k=>A.y(a.x+dx*k,a.z+dz*k)??a.y,ya=g(o0-L*.45),yb=g(o0+L*.45),d=V(dx*L*.9,cl(yb-ya,-.5,.5),dz*L*.9).normalize(),q=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d),n=V(1,0,0).applyQuaternion(q),s=V().crossVectors(d,V(0,1,0)).normalize();
-  q.premultiply(new THREE.Quaternion().setFromAxisAngle(d,Math.atan2(V().crossVectors(n,s).dot(d),n.dot(s))));o.userData.rests=a;o.removeFromParent();o.visible=true;enterItem(this.F.world,o);o.scale.setScalar(1);o.quaternion.copy(q);o.position.set(a.x-d.x*m,(ya+yb)/2+(w.name==='torch'?.045:w.two?.05:.02)-d.y*mid,a.z-d.z*m);o.updateMatrixWorld(true);o.traverse(q=>q.userData.prev?.copy(q.matrixWorld));
+  q.premultiply(new THREE.Quaternion().setFromAxisAngle(d,Math.atan2(V().crossVectors(n,s).dot(d),n.dot(s))));o.userData.rests=a;o.removeFromParent();o.visible=true;enterItem(this.F.world,o);o.scale.setScalar(1);o.quaternion.copy(q);o.position.set(a.x-d.x*m,(ya+yb)/2+(w.lies??(w.name==='torch'?.045:w.two?.05:.02))-d.y*mid,a.z-d.z*m);o.updateMatrixWorld(true);o.traverse(q=>q.userData.prev?.copy(q.matrixWorld));
   if(this.kit.weapons[t.id].light){const f=this.lying.torch;f.position.set(0,.46,0).applyMatrix4(o.matrixWorld);f.position.y+=.22;f.updateMatrixWorld(true)}}
 }
