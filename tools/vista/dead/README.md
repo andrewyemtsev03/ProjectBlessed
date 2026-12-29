@@ -40,6 +40,8 @@ Every blow goes through `Armed.land` in `js/weapons-fight.js`; one line there (`
 ## Tools
 
     node tools/vista/force/test.mjs            the rule and the flight, in Node, one second
+    node tools/vista/dead/remains.mjs         a bone that falls off the bridge does not take the rest of him away. In Node, some seconds
+    node tools/vista/dead/rocks.mjs           rock does not throw up who came down on it: the worst throws of the real fight again, on its real ground. In Node, some seconds
     node tools/vista/dead/test.mjs [part ..]   what is always so about the horde: fights still leaves ends
     node tools/vista/dead/play.mjs [throws|fight] [--shots folder]   with real keys and buttons; throws prints the table of distances
     node tools/vista/dead/swings.mjs [start|ways|fight] [--shots folder]   the three on the bridge as the page opens and after R; which way and how far real strokes throw

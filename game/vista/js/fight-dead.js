@@ -10,7 +10,7 @@
 //  Sound: the class at the end of this file, which hears everything by on(fn), fn(name,{id,x,z,..}): wakes, rises, stands, draws, swipes, wounds, struck {share,metres}, bowled {by}, lands {v}, wall {v}, breaks {v}, rests, sinks, gives_up, won
 //  Address: ?dead=1..60 how many in all (30)   ?field=1..12 how many at once (11)
 import * as THREE from 'three';
-import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {loadSkeleton,Crowd} from './skeleton.js';import {CLIPS,RIG} from './skeleton-rig.js';import {Thrown} from './thrown.js';import {KNOCKBACK,metresFor,launch,push} from './hit-force.js';
+import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {loadSkeleton,Crowd} from './skeleton.js';import {CLIPS,RIG} from './skeleton-rig.js';import {Thrown,BODY} from './thrown.js';import {KNOCKBACK,metresFor,launch,push} from './hit-force.js';
 const TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),ask=(k,a,b,d)=>{const v=+new URLSearchParams(location.search).get(k);return v?Math.round(cl(v,a,b)):d};
 // metres, seconds
 export const DEAD={all:ask('dead',1,60,30),field:ask('field',1,12,11),hp:6,/* old bones: the lightest hit there is (a dagger's 14, the Stagger ring's 6) is all of it and more, so every one of them kills and throws him very far */
@@ -130,10 +130,19 @@ export class Mind extends Foe{
  burns(q){if(!q.lives)return;this.note('burned',{id:q.id});this.kill(q,launch(.4,[Math.sin(q.face+Math.PI),Math.cos(q.face+Math.PI)]))}
  kill(q,h){const F=this.F;if(this.mode==='sleep')this.wake();if(!q.b.seen){q.b.place(q.x,q.y,q.z,q.face);q.b.step(0)}const x=q.b.points();q.lives=q.stands=false;q.state='flies';q.t=0;q.from=[q.x,q.z];q.B=this.W.throw({rig:RIG,points:x,v:h.v,spin:h.spin,seed:q.n,id:q.id});q.b.fall(x);this.up=this.up.filter(o=>o!==q);q.stay=W.lies[0]+R()*(W.lies[1]-W.lies[0]);this.left--;
   if(!this.left){this.f.dead=true;this.mode='dead';this.ending=1e-3;F.over=1e-3;F.go('die');F.stop=Math.max(F.stop,.16);this.say('won',q);if(this.hud.left<9)this.hud.left=.01}else this.next=Math.max(this.next,.35)}
+ // A piece that broke off him and fell into the deep, while his hips are still over ground: from here on it is no part of his body any more. Weighed in with the rest it drew his middle down until thrown.js held all of him for fallen, and he was gone from the snow he lay on. Whose hips fall falls as he is
+ sheds(q){const B=q.B,D=BODY.deep,{x,m,rig}=B,S=rig.seg;let low=false,X=0,Y=0,Z=0,M=0;for(let i=0;i<B.n;i++){low||=x[i*3+1]<D;if(S[i]===0){X+=x[i*3]*m[i];Y+=x[i*3+1]*m[i];Z+=x[i*3+2]*m[i];M+=m[i]}}if(!low)return;const g=this.under(X/M,Z/M);if(g<=D||Y/M<g-.5)return;
+  /* what still hangs on something that lies higher stays */const off=new Set(S);for(let i=0;i<B.n;i++)if(x[i*3+1]>=D)off.delete(S[i]);for(let n=-1;n!==off.size;){n=off.size;for(const j of B.joints)if(j.on&&off.has(S[j.a])!==off.has(S[j.b])){off.delete(S[j.a]);off.delete(S[j.b])}}if(!off.size)return;
+  const K=[],to=[];for(let i=0;i<B.n;i++)if(!off.has(S[i])){to[i]=K.length;K.push(i)}const has=l=>to[l[0]]!==undefined&&to[l[1]]!==undefined,pick=v=>Float64Array.from(K.flatMap(i=>[v[i*3],v[i*3+1],v[i*3+2]])),of=v=>K.map(i=>v[i]),move=l=>[to[l[0]],to[l[1]],l[2]],keep=rig.keep||[];
+  /* for the picture: where every point of him is, those that are gone at their last place */if(!q.whole){q.whole=x.slice();q.at=K}else q.at=K.map(i=>q.at[i]);
+  B.len=B.len.filter((_,i)=>has(rig.sticks[i]));B.near=B.near.filter((_,i)=>has(keep[i]));B.rig={...rig,r:of(rig.r),m:of(m),seg:of(S),sticks:rig.sticks.filter(has).map(move),keep:keep.filter(has).map(move)};/* the joints keep their numbers: the dice go by them (thrown.js: crack) */B.joints=B.joints.map(j=>{const a=to[j.a],b=to[j.b];return a===undefined||b===undefined?{...j,a:0,b:0,on:false}:{...j,a,b}});
+  for(const k of ['x','o','was','vin','nrm'])B[k]=pick(B[k]);if(B.wedge)B.wedge.at=pick(B.wedge.at);B.touch=Uint8Array.from(of(B.touch));B.under=of(B.under);B.w=of(B.w);B.m=of(m);B.n=K.length;B.M=B.m.reduce((a,b)=>a+b,0);for(let k=0;k<3;k++)B.c[k]=K.reduce((a,_,i)=>a+B.x[i*3+k]*B.m[i],0)/B.M;B.gone=false}
+ // where his points are for the picture
+ points(q){this.W.read(q.B,this.buf);if(!q.whole)return this.buf;q.at.forEach((i,n)=>{for(let k=0;k<3;k++)q.whole[i*3+k]=this.buf[n*3+k]});return q.whole}
  // thrown, lying, going under
- lies(q,dt){const B=q.B;q.t+=dt;if(B.gone){q.done=true;this.note('gone',{id:q.id,metres:+Math.hypot(B.c[0]-q.from[0],B.c[2]-q.from[1]).toFixed(1)});return}this.W.read(B,this.buf);if(B.asleep){q.lay=(q.lay||0)+dt;if(!q.told){q.told=true;q.x=B.c[0];q.z=B.c[2];this.note('lies',{id:q.id,metres:+Math.hypot(q.x-q.from[0],q.z-q.from[1]).toFixed(1),y:+B.c[1].toFixed(1),pieces:B.loose+1})}
+ lies(q,dt){const B=q.B;q.t+=dt;if(!B.asleep)this.sheds(q);if(B.gone){q.done=true;this.note('gone',{id:q.id,metres:+Math.hypot(B.c[0]-q.from[0],B.c[2]-q.from[1]).toFixed(1)});return}const at=this.points(q);if(B.asleep){q.lay=(q.lay||0)+dt;if(!q.told){q.told=true;q.x=B.c[0];q.z=B.c[2];this.note('lies',{id:q.id,metres:+Math.hypot(q.x-q.from[0],q.z-q.from[1]).toFixed(1),y:+B.c[1].toFixed(1),pieces:B.loose+1})}
    /* room for those who still want to get up: the oldest go first */const full=this.to>0&&this.all.length>crowd.all.length-4&&!this.all.some(o=>o.sink>0);if(!q.sink&&(q.lay>q.stay||full&&q===this.all.find(o=>!o.lives&&o.lay))){q.sink=1e-6;this.say('sinks',q)}if(q.sink){q.sink+=dt/W.sinks;if(q.sink>=1){q.done=true;return}}}
-  if(q.still&&!q.sink)return;q.b.fly(this.buf,q.sink?.45*q.sink*q.sink:0);q.still=B.asleep}
+  if(q.still&&!q.sink)return;q.b.fly(at,q.sink?.45*q.sink*q.sink:0);q.still=B.asleep}
 
  /* ---- the picture ---- */
  // chips of old bone
