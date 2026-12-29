@@ -3,7 +3,7 @@
 //   F.frost.onCast   ({x,y,z,face,range,half,clip}) the breath leaves him, half the angle in radians. clip: how far it gets before something stands in its way, metres, evenly from -half to +half. Called before anybody is in the list
 //   F.frost.onEnd    ({entry,died}) one is gone from the list: his time is over, or he died in the ice. Not for a fight that begins anew
 //   F.frost.cast(at,face,e)   e: the event in weapons.json, {range,wide (degrees, all of it),for (seconds)}. Gives back the entries
-// WHAT IT DOES. No harm. Whom it holds neither moves, thinks, warns nor strikes, and what he was about to do is not done afterwards either. Blows meet him as ever, for as much as ever; they neither end the ice nor make it last. One that kills him ends it, and he dies his own death.
+// WHAT IT DOES. No harm. Whom it holds neither moves, thinks, warns nor strikes, and what he was about to do is not done afterwards either. Blows meet him as ever, for as much as ever; they neither end the ice nor make it last. One that kills him ends it, and he dies his own death. One creature with several lives (the serpent: both heads and her body) is ended by the last of them.
 // The hero, the place and every other enemy go on. What "frozen" is to each of them stands in his own file (fight-foe.js: ices, icy, thaws, melts). The time is the player's: a blow that holds the picture does not lengthen it, a pause does.
 import {sees,free} from './scattergun.js';
 const RAYS=25,LOW=.6,HIGH=1.8,hyp=Math.hypot,turn=a=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -33,7 +33,7 @@ export class Frost{
  lives(who,g){return g.hp>0&&(who.lives?.(g.id)??true)}
  cast(at,face,e){const F=this.F,p={x:at.x,y:at.y,z:at.z},range=e.range,half=e.wide*Math.PI/360,T=e.for,L=this.posts(p),met=this.meets(p,face,half,range);
   this.onCast?.({...p,face,range,half,clip:Array.from({length:RAYS},(_,i)=>{const a=face-half+2*half*i/(RAYS-1);return against(p,Math.sin(a),Math.cos(a),free(F.arena,p,a,range),L)})});this.sound?.cast(p);
-  const out=[],done=new Set();for(const {g,who} of met){const had=this.active.find(q=>q.id===g.id);if(had){had.left=T;had.duration=T;had.fresh=true;out.push(had);continue}
+  const out=[],done=new Set();for(const {g,who} of met){const had=this.active.find(q=>q.id===g.id);if(had){for(const q of this.active)if(q.key===had.key){q.left=q.duration=T;q.fresh=true}out.push(had);continue}
    const kin=who.kin?.(g.id)||[g.id],key=kin.length>1?'one '+kin.join(' '):g.id;if(!done.has(key)){done.add(key);who.ices(g.id);this.sound?.freeze({id:key,x:g.x,z:g.z,big:kin.length>1||g.id==='enemy'&&(g.h>2.2||g.r>.8)})}
    const b=who.frame?.(g.id),q={id:g.id,x:g.x,y:g.y,z:g.z,r:g.r,h:g.h,left:T,duration:T,root:b?.root??null,foe:g,died:false};Object.defineProperties(q,{who:{value:who},key:{value:key},body:{value:b},fresh:{value:true,writable:true}});this.active.push(q);out.push(q);if(b)this.hold(b)}
   F.note('frost',{ids:out.map(q=>q.id),for:T});return out}
@@ -42,8 +42,8 @@ export class Frost{
  before(raw){if(!this.active.length)return;this.dead();for(const q of this.active)if(q.fresh)q.fresh=false;else q.left=Math.max(0,q.left-raw);
   const over=this.active.filter(q=>q.left<=1e-6);if(!over.length)return;this.active=this.active.filter(q=>q.left>1e-6);const done=new Set();for(const q of over){if(!done.has(q.key)){done.add(q.key);q.who.thaws(q.id);this.sound?.thaw({id:q.key,x:q.x,z:q.z})}this.ends(q,false)}}
  after(){if(!this.active.length)return;this.dead();for(const q of this.active){q.y=q.foe.y;if(q.body&&this.active.find(o=>o.body===q.body)===q)this.stays(q.body)}}
- // who died in it
- dead(){const T=this.A.targets(),gone=this.active.filter(q=>!T.some(g=>g.id===q.id)||q.foe.hp<=0||q.who.lives?.(q.id)===false);if(!gone.length)return;this.active=this.active.filter(q=>!gone.includes(q));for(const q of gone){q.died=true;/* one of hers may die while the rest is held */if(!this.active.some(o=>o.key===q.key))q.who.melts(q.id);this.sound?.shatter({id:q.key,x:q.x,z:q.z,big:q.key!==q.id||q.id==='enemy'&&(q.h>2.2||q.r>.8)});this.ends(q,true)}}
+ // who died in it. Those that froze together are one (the serpent): while any of her lives the ice stays on all of her, on a dead head too, and nothing is told. It bursts once, when the last of her dies, or thaws from all of her at once
+ dead(){const T=this.A.targets(),lost=q=>q.who.lives?.(q.id)===false||q.key===q.id&&(!T.some(g=>g.id===q.id)||q.foe.hp<=0),held=new Set(this.active.filter(q=>!lost(q)).map(q=>q.key)),gone=this.active.filter(q=>!held.has(q.key));if(!gone.length)return;this.active=this.active.filter(q=>held.has(q.key));const done=new Set();for(const q of gone){q.died=true;if(!done.has(q.key)){done.add(q.key);q.who.melts(q.id);this.sound?.shatter({id:q.key,x:q.x,z:q.z,big:q.key!==q.id||q.id==='enemy'&&(q.h>2.2||q.r>.8)})}this.ends(q,true)}}
  ends(q,died){q.died=died;this.F.note('thaw',{id:q.id,died});this.onEnd?.({entry:q,died})}
  clear(){for(const q of this.active)q.who.melts(q.id);this.active=[];this.held.clear();this.sound?.clear()}
 
