@@ -16,7 +16,7 @@
 // The bag holds uids, the things themselves stay in hands.things and relics.things with hand and at null: near() passes them by, and a relic goes on cooling down by itself, so nothing is gained by changing it for another and back.
 // What a fight does not allow has no thing there. It is kept here (away), can be moved in the bag, and is written down like the rest.
 import {HANDS} from './weapons.js';
-export const CELLS=24,ARMOUR=['head','chest','hands','legs','boots'],SLOTS=[...HANDS,'relic',...ARMOUR];
+export const CELLS=36/* 6 x 6, as the sheet has it (ui-inventory.js) */,ARMOUR=['head','chest','hands','legs','boots'],SLOTS=[...HANDS,'relic',...ARMOUR];
 export const NAMES={l:'Left hand',r:'Right hand',relic:'Relic',head:'Head',chest:'Chest',hands:'Hands',legs:'Legs',boots:'Boots'};
 export const NO={full:'The bag is full',empty:'Nothing is there',place:'It cannot be used in this place',relic:'Only a relic goes there',hand:'A relic is not held in the hand',left:'It is not made for the left hand',right:'It is not made for the right hand',armour:'There is no armour yet',taken:'Something is there already',cell:'The bag has no such place',far:'Nothing lies within reach',fallen:'He has fallen',held:'He is held fast',bone:'Not while the giant\'s arms are on him',busy:'Not in the middle of a move',paused:'Not while time stands still',yet:'Not yet'};
 const BANNED=new Set(['moth_lantern','moth-lantern']);/* the owner took it out of the game: never shown, never written down */
