@@ -14,6 +14,8 @@ export const BODY={turns:7,        // how often the distances are set right in e
  breaks:[7.2,6.5],                 // it comes down so fast (m/s): the first joint may give; and so much faster: all of them
  apart:[.5,1.3],                   // how the pieces leave each other, m/s
  ledge:.34,                        // what stands higher than that before a point is a wall, not ground
+ climb:.005,                      // what got under the edge of a stone comes up onto it by so much each time it is looked at (three times a step): never at once, that threw him metres high
+ wedged:[.03,1],                   // who hangs between stones and has not moved farther than that for so many seconds lies as well
  deep:-11,                         // below that nobody sees it any more
  bowl:[3.2,.42]};                  // so fast it still knocks somebody down, and so wide it is
 const B0=BODY,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -44,7 +46,7 @@ export class Thrown{
   hard/=h;if(hard>1.6){const p=at*3;b.hits++;if(b.t-(b.said??-1)>.07||hard>(b.loud||0)*1.3){b.said=b.t;b.loud=hard;this.say(touch[at]>1?'wall':'lands',b,x[p],x[p+1],x[p+2],hard)}}
   if(hard>B0.breaks[0])this.crack(b,hard,at);
   if(b.c[1]<B0.deep){b.gone=true;this.say('gone',b,...b.c,0);return}
-  b.rest=fast<(B0.still*h)**2?b.rest+h:0;if(b.rest>B0.for||b.t>B0.most&&b.c[1]>B0.deep&&Math.hypot(...b.v)<1.5){b.asleep=true;b.was.set(x);this.say('rests',b,...b.c,0);return}
+  b.rest=fast<(B0.still*h)**2?b.rest+h:0;if(b.rest>B0.for||this.stuck(b)||b.t>B0.most&&b.c[1]>B0.deep&&Math.hypot(...b.v)<1.5){b.asleep=true;b.was.set(x);this.say('rests',b,...b.c,0);return}
   this.bowl(b)}
  hold(b,i,j,len){const x=b.x,w=b.w,p=i*3,q=j*3,a=x[q]-x[p],c=x[q+1]-x[p+1],d=x[q+2]-x[p+2],W=w[i]+w[j];if(len===0){const u=w[i]/W,v=w[j]/W;x[p]+=a*u;x[p+1]+=c*u;x[p+2]+=d*u;x[q]-=a*v;x[q+1]-=c*v;x[q+2]-=d*v;return}const l=Math.sqrt(a*a+c*c+d*d);if(l<1e-9)return;const k=(l-len)/l/W,u=k*w[i],v=k*w[j];x[p]+=a*u;x[p+1]+=c*u;x[p+2]+=d*u;x[q]-=a*v;x[q+1]-=c*v;x[q+2]-=d*v}
  apart(b,i,j,len){const x=b.x,p=i*3,q=j*3,a=x[q]-x[p],c=x[q+1]-x[p+1],d=x[q+2]-x[p+2];if(a*a+c*c+d*d<len*len)this.hold(b,i,j,len)}
@@ -52,9 +54,13 @@ export class Thrown{
  meet(b,i){const x=b.x,o=b.o,p=i*3,r=b.rig.r[i];let g=this.ground(x[p],x[p+2]);
   if(b.under[i]){if(x[p+1]-r<g-.02&&b.t<.8){x[p+1]+=.005;o[p+1]+=.005;return}b.under[i]=false}
   if(g-x[p+1]>B0.ledge){/* it went into the side of something: back to where it was, and off it */const X=x[p],Z=x[p+2],a=this.ground(X,o[p+2])-x[p+1]>B0.ledge,c=this.ground(o[p],Z)-x[p+1]>B0.ledge,both=a===c;let nx=0,nz=0;if(a||both){x[p]=o[p];nx=X>o[p]?-1:1}if(c||both){x[p+2]=o[p+2];nz=Z>o[p+2]?-1:1}if(both){const dx=o[p]-X,dz=o[p+2]-Z,l=Math.hypot(dx,dz)||1;nx=dx/l;nz=dz/l}
-   g=this.ground(x[p],x[p+2]);if(g-x[p+1]>B0.ledge){/* it was in there already: slowly up and out */x[p+1]+=.012;nx=nz=0}this.lean(b,i,nx,0,nz,2);if(!(g-x[p+1]>B0.ledge)&&x[p+1]-r<g)x[p+1]=g+r;return}
-  if(x[p+1]-r<g){x[p+1]=g+r;const e=.07,a=this.ground(x[p]+e,x[p+2]),c=this.ground(x[p],x[p+2]+e),dx=Math.abs(a-g)<e*1.2?(a-g)/e:0,dz=Math.abs(c-g)<e*1.2?(c-g)/e:0,l=Math.hypot(dx,1,dz);this.lean(b,i,-dx/l,1/l,-dz/l,1)}
+   g=this.ground(x[p],x[p+2]);if(g-x[p+1]>B0.ledge){/* it was in there already: slowly up and out */this.lift(b,p,g+r);nx=nz=0}this.lean(b,i,nx,0,nz,2);if(!(g-x[p+1]>B0.ledge)&&x[p+1]-r<g)this.lift(b,p,g+r);return}
+  if(x[p+1]-r<g){this.lift(b,p,g+r);const e=.07,a=this.ground(x[p]+e,x[p+2]),c=this.ground(x[p],x[p+2]+e),dx=Math.abs(a-g)<e*1.2?(a-g)/e:0,dz=Math.abs(c-g)<e*1.2?(c-g)/e:0,l=Math.hypot(dx,1,dz);this.lean(b,i,-dx/l,1/l,-dz/l,1)}
   for(const s of this.solids){const dx=x[p]-s[0],dz=x[p+2]-s[1],R=s[2]+r,d2=dx*dx+dz*dz;if(d2>=R*R||x[p+1]>(s[3]??1e9))continue;const d=Math.sqrt(d2)||1e-6;x[p]=s[0]+dx/d*R;x[p+2]=s[1]+dz/d*R;this.lean(b,i,dx/d,0,dz/d,2)}}
+ // up to the height y of the ground there. What he came down in this step is given back at once. Where the ground itself is higher than he was (a stone's edge, a third of a metre at most) he is raised little by little, and being raised is no speed: o goes with him. In one go it was forty metres a second for that point, and for whatever hangs on it
+ lift(b,p,y){const {x,o}=b,from=Math.max(x[p+1],Math.min(y,o[p+1]));if(from>=y){x[p+1]=y;return}b.wedge??={at:x.slice(),t:0};x[p+1]=o[p+1]=Math.min(y,from+B0.climb)}
+ // he trembles between stones and gets nowhere
+ stuck(b){const w=b.wedge,[far,long]=B0.wedged;if(!w)return false;const x=b.x,a=w.at;for(let i=0;i<x.length;i++)if(Math.abs(x[i]-a[i])>far&&x[i-i%3+1]>B0.deep/* a bone that is down there is none of his any more */){a.set(x);w.t=0;return false}w.t+=TICK;return w.t>long}
  lean(b,i,x,y,z,k){if(b.touch[i]>k||x===0&&y===0&&z===0)return;const p=i*3;b.touch[i]=k;b.nrm[p]=x;b.nrm[p+1]=y;b.nrm[p+2]=z}
  // it came down hard: joints give, the weak ones first, and what they held goes its own way
  crack(b,v,at){const [from,span]=B0.breaks,k=cl((v-from)/span)*.85+.1,R=(j,q)=>dice(b.seed,j*5+q,b.hits),S=b.rig.seg,J=b.joints;let n=0;J.forEach((j,i)=>{if(!j.on||R(i,0)>k/j.hold)return;j.on=false;n++;if(!S)return;const s=S[j.b],a=R(i,1)*6.2832,u=(B0.apart[0]+B0.apart[1]*R(i,2))*TICK*Math.min(1.6,v/8),up=u*(.25+.6*R(i,3)),X=Math.cos(a)*u,Z=Math.sin(a)*u;for(let p=0;p<b.n;p++)if(S[p]===s){const f=.4+1.2*dice(b.seed,p,i);b.o[p*3]-=X*f;b.o[p*3+1]-=up*f;b.o[p*3+2]-=Z*f}});if(n){b.loose+=n;b.rest=0;const p=at*3;this.say('breaks',b,b.x[p],b.x[p+1],b.x[p+2],v)}}
