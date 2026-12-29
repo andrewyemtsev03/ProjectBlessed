@@ -55,6 +55,9 @@ The Moth Lantern (`assets/relics/moth-lantern/`): made by the studio in code, wi
 ## Glassworks
 The Last Door's glassworks (`assets/glassworks/`): made by the studio in code, partly with Tripo from pictures painted with ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/glassworks/CREDITS.md`.
 
+## Ringers' gallery
+The Bellwraith's ringing chamber (`assets/ringers/`): made by the studio in code, with Poly Haven textures (CC0). Sources and licences are in `assets/ringers/CREDITS.md`.
+
 ## Sound
 Wind, fire, chains, cloth, steps, drips, snow slides and crows in `snd/`, played by `js/sound.js`. Sources and licences are in `snd/` (see the credits file there).
 
