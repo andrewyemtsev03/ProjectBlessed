@@ -75,6 +75,9 @@ for(const head of ['ice','fire']){ // the serpent: what he aims at takes the sho
  const neck=part(head,1.2,1.5,.5,{open:false}),far=part(head+3,0,2.6,.5,{of:head}),him={whole:()=>[far,part('body9',2,2,.6,{of:'body'})]};assert.equal(shot([neck,coil],{him})[0].g,far);
  const {A,F,start,fire,log}=setup('r',[neck,coil]);F.arena=arena();F.him=him;const struck=[],own=A.find=id=>A.targets().find(g=>g.id===id);A.land=b=>{log.push(b);struck.push(A.find(b.target))};start();fire();assert.deepEqual(log.map(b=>[b.target,b.open]),[[head,true]]);assert.deepEqual(struck,[far]);assert.equal(A.find,own);assert.equal(F.hp,95);
 }
+for(const hand of ['l','r'])for(const whole of [false,true,undefined,1]){ // the Bellwraith says with `whole` that one clip holds his reeling too: a yes or no, no geometry
+ const {A,F,H,gun,start,fire,log,shots}=setup(hand,[target('enemy',0,1.6),target('crow',.5,2)]);F.him={whole};F.f={kx:0,kz:0};A.find=()=>null;start();fire();fire();assert.deepEqual(log.map(b=>b.target),['enemy','crow'],'whole: '+whole);assert.ok(log[0].dmg>50);assert.deepEqual(log[0].way,[0,0]);assert.equal(F.hp,95);assert.deepEqual(shots,['chaosBlast']);assert.ok(gun.readyAt>H.clock);
+}
 { // Chaos: twice the harm, five health once a shot, whoever it meets or nobody
  const raw=data.weapons.pistol.damage;for(const foes of [[],[target('a',0,1)],[target('a',0,1),target('b',.6,1.4),target('c',-.6,1.4)]]){const {F,start,fire,log}=setup('r',foes);start();fire();fire();assert.equal(F.hp,100-CHAOS.hpCost);assert.equal(log.length,foes.length);for(const b of log)assert.ok(b.dmg>=raw[0]*2&&b.dmg<=raw[1]*2,'doubled once: '+b.dmg)}
  assert.deepEqual([CHAOS.damageMultiplier,CHAOS.hpCost,kit.chaos],[2,5,CHAOS]);
