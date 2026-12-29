@@ -53,14 +53,15 @@ function pin(d,placed){
 export function groundLabels(B){
  if(B.layout)return;
  const {F,A,R}=B,W=A.wield,H=A.hands,labels=new Map();
- const root=document.createElement('div'),style=document.createElement('style');
+ const root=document.createElement('div'),marks=document.createElement('div'),style=document.createElement('style');
  style.textContent=CSS;document.head.append(style);root.id='relic-drops';
+ marks.style.cssText='position:absolute;inset:0';root.append(marks);
  F.hud.r.classList.add('loot');F.hud.r.prepend(root);
  function create(t,relic){
   const mark=document.createElement('div'),plate=document.createElement('div');
   mark.className='drop';mark.innerHTML='<i class="stem"></i><i class="pin"></i>';
   // Pins and stems paint behind every name. The whole layer precedes the HUD.
-  root.prepend(mark);root.append(plate);
+  marks.prepend(mark);root.append(plate);
   if(relic){
    plate.className='plate';plate.innerHTML='<kbd>G</kbd>';plate.append(R.kit[t.id].name)
   }else{
@@ -113,9 +114,11 @@ export function groundLabels(B){
   // On small screens the bottom edge belongs to the page's own key panel.
   if(off||innerWidth<=930){
    if(tucked){box.classList.remove('tucked');tucked=false;W.look_=0}
+   if(marks.style.clipPath){marks.style.clipPath='';home=null}
    return
   }
-  if(!home||sheet!==side){
+  const changed=!home||sheet!==side;
+  if(changed){
    box.classList.remove('tucked');tucked=false;sheet=side;
    home=box.getBoundingClientRect();W.look_=0
   }
@@ -125,7 +128,13 @@ export function groundLabels(B){
    const [l,t,r,b]=d.plate.rect;
    if(l-d.extra<home.right+gap&&r>home.left-gap&&t<home.bottom+gap&&b>home.top-gap){hit=true;break}
   }
+  if(!changed&&hit===tucked)return;
   if(hit!==tucked){box.classList.toggle('tucked',tucked=hit);W.look_=0}
+  // Cut a notch only in the decoration. The plates, anchors and hit areas
+  // stay in the same coordinates even when a diamond runs under the HUD.
+  const row=tucked?box.getBoundingClientRect():home;
+  const l=row.left-6+'px',r=row.right+6+'px',y=row.top-6+'px';
+  marks.style.clipPath=`polygon(0 0,100% 0,100% 100%,${r} 100%,${r} ${y},${l} ${y},${l} 100%,0 100%)`
  }
  const measure=()=>{home=null;for(const d of labels.values())d.w=0};
  addEventListener('resize',measure);document.fonts.ready.then(measure);

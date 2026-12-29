@@ -5,6 +5,7 @@ import {chromium} from 'playwright-core';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import sharp from 'sharp';
 const vista=new URL('../../../game/vista/',import.meta.url);
 const browser=await chromium.launch({channel:'msedge',headless:true,args:['--mute-audio','--use-angle=d3d11','--disable-gpu','--disable-webgpu','--disable-webgl']});
 try{
@@ -65,8 +66,10 @@ try{
    for(let z=y;z>=y-220;z--){
     weapon.at.z=relic.at.z=Math.min(z,y-.1);near=z===y-40||z===y;
     const now=check();
+    const marks=Array.from(hud.r.querySelectorAll('.drop'),rect);
     for(let i=0;i<2;i++){
      const a=[weapon,relic][i].at;
+     if(!marks.some(([px,py])=>px===a.x&&py===z))throw Error('pin moved relative to item');
      if(now[i][0]-a.x!==offsets[i][0]||now[i][1]-z!==offsets[i][1])throw Error('label moved relative to pin')
     }
     if(near&&document.querySelectorAll('#relic-drops :is(.reach,.near) kbd').length!==3)throw Error('missing pickup keys')
@@ -109,6 +112,23 @@ try{
   });
   console.log(width+'x'+height,result);
   if(process.argv.includes('--shots'))await page.screenshot({path:fileURLToPath(new URL('../raw/controls-'+height+'.png',import.meta.url)),animations:'disabled'});
+  // A pin's box is just its 2px shoulders. Count the actual painted pixels of
+  // the rotated diamond, outline and stem above each control, after clipping.
+  const top=await page.locator('#hands').evaluate(e=>e.getBoundingClientRect().top);
+  const clip={x:width/2-180,y:height-96,width:360,height:96};
+  const pixels=await sharp(await page.screenshot({clip,style:`
+   body{background:black!important}body *{visibility:hidden!important}
+   #relic-drops .drop,#relic-drops .drop *{visibility:visible!important}
+  `})).removeAlpha().raw().toBuffer();
+  for(const dx of [-52,95]){
+   let last=-1;
+   for(let y=0;y<clip.height;y++)for(let x=180+dx-24;x<=180+dx+24;x++){
+    if(pixels[(y*clip.width+x)*3]>12)last=y
+   }
+   const gap=top-clip.y-last-1;
+   console.log('marker',dx,'clearance',gap,'px');
+   if(last<0||gap<5)errors.push(height+'p marker '+dx+': '+(last<0?'missing':gap+'px gap'))
+  }
   if(result.collisions)errors.push(height+'p: '+result.collisions+' overlaps')
   await page.setViewportSize({width:width===1280?2560:1280,height:height===720?1440:720});
   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>r())));
