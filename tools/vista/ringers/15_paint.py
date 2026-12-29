@@ -12,9 +12,9 @@ def raw(f):
     for k in z.files:o,m,a=k.split('|');D.setdefault((o,m),{})[a]=z[k]
     return D
 V=[];F=[];o=0
-for f in ('floor','walls','roof','stair'):
+for f in ('floor','walls','roof','stair','loft'):
     for k,d in raw(f'{R}/raw/{f}.npz').items():
-        if k[0] in('night','floor_nails'):continue
+        if k[0] in('night','floor_nails','cut_posts'):continue
         V.append(d['P']);F.append(d['F']+o);o+=len(d['P'])
 V=np.concatenate(V);F=np.concatenate(F);sc=rs.EmbreeScene();TriangleMesh(sc,V.astype(np.float32),F.astype(np.int32));del V,F
 def ao(P,N,D=1.3,n=RAYS):
@@ -23,7 +23,7 @@ def ao(P,N,D=1.3,n=RAYS):
         u=(i+.5)/n;s=math.sqrt(u);c=math.sqrt(1-u);p=(ph+i*.618034)*TAU;d=(T*(np.cos(p)*s)[:,None]+B*(np.sin(p)*s)[:,None]+N*c).astype(np.float32);t=sc.run(O,d,query='DISTANCE',dists=np.full(len(P),D,np.float32));r+=np.clip(t/D,0,1)
     return r/n
 # where feet went: from the door round the ring of ropes, to the clock, to the benches
-WAYS=[[(-10.5,0),(-5,.6),(0,1.2),(5.6,1.0)],[(-7,-2),(-6.1,-7.2),(-1,-7.6),(1.4,-8.4)],[(1.4,-8.2),(6.6,-6.4),(7.7,1),(5.6,6.8),(-.4,7.6),(-6.4,6.4),(-8.4,1.4)],[(-9.8,-1),(-6,-3),(1.4,-7.9)]]
+WAYS=[[(-10.5,0),(-5,.6),(0,1.2),(5.6,1.0)],[(-7,-1.4),(-4.6,-5.2),(-1,-7.0),(1.4,-8.4)],[(1.4,-8.2),(4.4,-4.6),(6.0,1.2),(3.0,4.6),(-3.7,3.8),(-7.1,-1.2)],[(-9.8,-1),(-6,-3),(1.4,-7.9)]]
 def trod(x,z):
     s=0*x;q=np.c_[x,0*x,z];wx=x+.5*fbm(q*.6,95,3);wz=z+.5*fbm(q*.6,96,3)
     for T in WAYS:
@@ -43,6 +43,7 @@ for part in sys.argv[1:]:
             w=trod(x,z);edge=np.min([(x-q['c'][0])*q['n'][0]+(z-q['c'][1])*q['n'][1] for q in L.WALLS.values()],0);C*=(1+.20*big+.22*mid+.12*fine)[:,None]*(.35+.65*shade)[:,None]
             C=mix(C,C*[.42,.40,.42],sm(-.05,.5,fbm(P*[.5,1,.9],41,4)+.10*big)*.62*(1-w));C=mix(C,C*[1.42,1.32,1.20],w*.60);dust=np.clip(sm(1.7,.15,edge+.9*mid)*(1-w)*.9+.22*sm(0,.5,big)*(1-w),0,1)
             stain=sm(.26,.42,fbm(P*[1.1,1,1.1],43,3));C=mix(C,C*[.36,.34,.36],stain*.5)
+        elif part=='loft':C*=(1+.24*big+.20*mid+.10*fine)[:,None]*(.3+.7*shade)[:,None];dust=np.clip(up**2*(.45+.8*mid+.3*big),0,.8)*(0 if m=='rope' else 1)
         else:
             C*=(1+.16*big+.14*mid+.08*fine)[:,None]*shade[:,None];foot=1-sm(.0,.7,y-np.where(x<L.SX+.2,L.LOW,0)+.35*mid);C=mix(C,C*[.55,.52,.50],foot*.55);so=0*x
             for f in FL:                     # smoke of a hundred winters stands on the wall over every lantern

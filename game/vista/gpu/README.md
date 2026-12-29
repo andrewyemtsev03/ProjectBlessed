@@ -263,11 +263,13 @@ Pictures: `tools/vista/gpu/shots/glassworks-*.jpg`.
 | `wgsl/ringers-thru.wgsl`, `-shaft` | The moon through the gaps in the shutters, worked out (no shadow map: the shutters throw none) / its blades in the dust, each a thin sheet a look crosses once: no steps, no noise |
 | `ringers-air.js`, `wgsl/ringers-mote.wgsl` | Dust in the blades and round the lanterns, in place of the storm |
 
-**The doll's house.** The camera stands above the ceiling, and in the near half behind the wall. `over()` in `place-ringers.js` takes away all above 6.75 m and every wall the eye is behind down to its panelled foot; `overStair()` does the same for the stair and keeps it dark while the camera is well inside the room. Lamps and shadows know nothing of it. A lantern on a wall that is gone keeps its light, its flame and its glow go (`Ringers.hide`). The numbers of the walls stand twice: `python tools/vista/ringers/25_check.py` compares.
+**The doll's house.** The camera stands above the ceiling, and in the near half behind the wall. `over()` in `place-ringers.js` takes away all above 6.75 m and every wall the eye is behind (east and west: comes near to) down to its panelled foot; `overStair()` does the same for the stair. What is seen over a cut wall is built too (`loft.glb`): the stone in the wall, a store with a floor of boards and three lanterns, the outer wall; its stone has a very faint shade of its own (`rg_stone` in `loftM`), or a cut face would be black. The walls that open throw no shadow, so the lanterns of the room shine out there. A lantern on a wall that is gone keeps its light, its flame and its glow go (`Ringers.hide`). The numbers of the walls stand twice: `python tools/vista/ringers/25_check.py` compares.
 
-**Told to the sound** (`['detail', name, position]`, iron, wood and hemp only; none of them has a sound yet, and `sound.js` does not know the place `ringers`): `clock_tick`, `clock_tock`, `clock_ratchet`, `rope_creak`, `body_brushed`, `body_struck`, `body_knocks`.
+**Light.** One big lantern on a chain (`middle` in `anchors.json`, 4.25 m up) throws the shadows of the six outwards over the boards; the small ones on the walls only make pools, or they would wash those shadows out. Strengths: `K` in `place-ringers.js`.
 
-**What to look at:** `gpu.html?place=ringers&view=` `picture middle north east south west south_east under door landing stair passage room ceiling arch shutters clock floor steps dead dead2 dead3 dead4`.
+**Told to the sound** (`['detail', name, position]`, iron, wood and hemp only; none of them has a sound yet. `sound.js` knows the place, but only the torch and the stone of the stair are heard): `clock_tick`, `clock_tock`, `clock_ratchet`, `rope_creak`, `body_brushed`, `body_struck`, `body_knocks`.
+
+**What to look at:** `gpu.html?place=ringers&view=` `picture middle north east south west south_east under door landing stair passage room ceiling arch shutters clock floor steps dead dead2 dead3 dead4 dead5 fight`.
 
 ## Memory
 

@@ -10,7 +10,7 @@ for q in L.windows():
 same('windows',[v for t in sorted(a) for v in t],[v for t in sorted(b) for v in t])
 c=lambda n:float(re.search(rf'const {n}=(-?[\d.]+)',s).group(1));same('wall, sill, head, half a window',[c(n) for n in('WALL','SILL','HEAD','HALF')],[L.H,L.WIN['sill'],L.WIN['head'],L.WIN['w']/2])
 p=rd('js/place-ringers.js');n=num(re.search(r'NEAR=\[(.*?)\]\];',p).group(1)+']');want=[]
-for k in('s','se','sw','w'):q=L.WALLS[k];want+=[q['n'][0],q['n'][1],-(q['c'][0]*q['n'][0]+q['c'][1]*q['n'][1])]
+for k,near in(('s',0),('se',0),('sw',0),('w',3.6),('e',3.6)):q=L.WALLS[k];want+=[q['n'][0],q['n'][1],-(q['c'][0]*q['n'][0]+q['c'][1]*q['n'][1]),near]
 same('walls that open',n,want,.01);same('height of what stays',[float(re.search(r'FOOT=([\d.]+)',p).group(1))],[L.DADO],.03)
 A=json.load(open(G+'assets/ringers/anchors.json'));J=json.load(open(G+'assets/ringers/props/dressing.json'));P=json.load(open(G+'assets/ringers/props/props.json'));same('ropes',[v for i in J['items'] if i['group']=='ringers' for v in i['rope']],[v for r in A['ringers'] for v in r['hole']])
 same('soles over the boards',[i['position'][1]+P[i['prop']]['min'][1] for i in J['items'] if i['group']=='ringers'],[r['sole'] for r in L.RINGERS],.01);same('lanterns',[v for i in J['items'] if i['group']=='lanterns' for v in i['position']],[v for l in A['lanterns'] for v in l['flame']])
