@@ -1,0 +1,6 @@
+# python 3.12.16: what the sounds were built with
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+pyloudnorm==0.2.0
+imageio-ffmpeg==0.8.2
