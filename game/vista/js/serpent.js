@@ -325,6 +325,7 @@ export class Serpent{
   /* thrown down by the Stomp, or for good: the skull goes straight down on the place it was over, and it is the neck that folds under it */const S0=this.down?.[e],to0=!D&&h.o.to;if(S0&&!to0){M.fallen[e]=true;const k=KS*3,pitch=-.10-.50*ss(.35,1.7,x[k+1]-R.F[KS]),c=Math.cos(pitch);/* wherever it is turned by its neck, it is the skull that keeps its place */R.q[k]=S0.x-(h.pos.x-x[k]);R.q[k+2]=S0.z-(h.pos.z-x[k+2]);R.q[k+1]=R.F[KS];R.w[KS]=42;R.lies[KS]=0;R.cap[KS]=780;R.top[KS]=15;R.ff[KS]=0;R.im[KS]=.06;R.Q.x=S0.X*c;R.Q.z=S0.Z*c;R.Q.y=Math.sin(pitch);/* and an arch of dead weight does not stand: it tips over to the side it leans to, all of it */{const a=(BACK-REAR)*3,dx=x[k]-x[a],dz=x[k+2]-x[a+2],l=Math.hypot(dx,dz)||1,nx=dz/l,nz=-dx/l;if(S0.lean===undefined){let c=0;for(let j=BACK-REAR+1;j<KS;j++)c+=((x[j*3]-x[a])*nx+(x[j*3+2]-x[a+2])*nz)*Math.max(.2,x[j*3+1]-R.F[j]);S0.lean=Math.abs(c)>1?Math.sign(c):Math.sign(h.spin)||1}for(let j=BACK-REAR+1;j<KS-1;j++){const up=x[j*3+1]-R.F[j]-.35;if(up>0){/* it topples, it does not roll on like a wheel */const p=(e?42+j:40-j)*3,f=S0.lean*(up<1?12*up:12+5*Math.min(up-1,4))*ss(.12,.6,t)*dt*cl(1.4-S0.lean*(M.v[p]*nx+M.v[p+2]*nz)/2.2);M.v[p]+=nx*f;M.v[p+2]+=nz*f}}}/* Carry the weight down the nape too. A vertical loop can otherwise balance on its bend while the skull is being pulled off its perch. */
   for(let j=KS-9;j<KS;j++)R.g[j]+=ss(KS-9,KS-2,j)*ss(.2,1.5,x[j*3+1]-R.F[j])*4;
   R.turn.w=8;R.turn.most=3;R.turn.look=.40}else R.im[KS]=1;
+  if(S0&&this.down.stomp)this.down.stomp.aim(h);
   /* somebody holds this head down (js/relic-hanged.js): h.o.to {x, z} is where the middle of its skull is pressed to the ground, h.o.held 0..1 how firmly. It bucks against it, and is pushed down again; what lies behind strains and does not get away */
   const to_=!dead&&to0,held=to_?h.o.held??1:0;if(to_){const c=Math.hypot(R.D.x,R.D.z)||1,m=1.25,b=h.buck??={t:.5,k:0,s:0,t0:0},k0=KS*3;b.t-=dt;if(held>.5&&b.t<0){b.t=.75+.6*R0();b.k=.6+.4*R0();b.s=R0()<.5?-1:1;this.flesh.kick(e?SEAT[1]-12:SEAT[0]+12,4,(e?1:-1)*1.1*b.k);this.shiver=Math.max(this.shiver,.12)}const v=b.k?Math.max(0,.36-(b.t0+=dt)):0;if(b.t0>.36){b.k=0;b.t0=0}for(let j=BACK-2;j<KS-3;j++){const a=Math.sin(Math.PI*cl((j-BACK+2)/(KS-3-BACK+2)));if(v>.18)R.jolt[j]+=a*b.k*19*dt;R.side[j]+=a*b.k*b.s*(v>0?9:0)*dt}
    R.q[k0]=to_.x-R.D.x/c*m;R.q[k0+2]=to_.z-R.D.z/c*m;R.q[k0+1]=this.ground(R.q[k0],R.q[k0+2])+.72;R.w[KS]=22;R.cap[KS]=700;R.top[KS]=34;R.lies[KS]=0;R.im[KS]=.2;for(let j=1;j<4;j++){R.top[KS-j]=34;R.cap[KS-j]=500}R.Q.x=R.D.x/c;R.Q.z=R.D.z/c;R.Q.y=-.04;R.turn.w=9}else h.buck=null;
@@ -342,8 +343,8 @@ export class Serpent{
   // Give the place where the pull began room. Keep it fixed so a
   // fighter approaching either jaw cannot tow the body along.
   const held=this.heads.some(h=>h.act==='stun'&&h.o?.lie?.P||h.forcedRear);
-  if(!held)M.gripped=null;
-  else M.gripped??={x:this.hero.x,y:this.hero.y||0,z:this.hero.z,body:M.x.slice(),start:this.t};
+  if(!held)M.gripped=this.down?.stomp?.at||null;
+  else if(!M.gripped||M.gripped.stomp)M.gripped={x:this.hero.x,y:this.hero.y||0,z:this.hero.z,body:M.x.slice(),start:this.t};
   for(const R of this.rods)R.give(M);for(let c=0;c<3;c++)M.q[i+c]=a.B[c];M.w[MIDDLE]=16;M.g[MIDDLE]=1.15;M.lies[MIDDLE]=1;M.im[MIDDLE]=1;M.ff[MIDDLE]=1;M.cap[MIDDLE]=a.cap[0];M.top[MIDDLE]=a.top[0];M.F[MIDDLE]=this.ground(a.B[0],a.B[2])+.8;
   // When caught halfway through a loop, the trail is still ahead of
   // the moving flank. Brake against the flank's actual foothold, then

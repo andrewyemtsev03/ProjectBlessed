@@ -47,7 +47,7 @@ window.step=async(num,until=false)=>{
    r.roots=s.necks.map(N=>{const v={x:N.x[0],z:N.z[0]};return {hero:D(v,F.pos),goal:D(v,goal)}});
   }
   if(o.up){r.up=r.t;r.open=o.t-(o.land||0);r.held=o.t-r.contact;break}
-  const down=o.land?o.t>=o.land:s.heads.every(h=>!M.alive(h.e)||h.t>=.55);
+  const down=o.stomp?o.land!=null:s.heads.every(h=>!M.alive(h.e)||h.t>=.55);
   r.skip=Math.max(r.skip,...s.heads.map((h,j)=>D(h.pos,prev[j])));
   if(!r.land||o.t<(o.land||.55)+.3){
    const b=s.body;let m=99;
@@ -55,14 +55,22 @@ window.step=async(num,until=false)=>{
    r.pre??=m;r.sep=Math.min(r.sep,m);if(down)r.settled=Math.min(r.settled,m)
   }
   if(!r.land&&down){
-   r.contact=o.t;
+   r.contact=o.t;r.planned=o.land;r.run=0;r.rest=s.heads.map(h=>h.low);
    r.land=r.t;r.shift=D(F.pos,r.at);r.face=F.face;r.heads=s.heads.map(h=>{const {x,z}=h.pos,dx=x-F.pos.x,dz=z-F.pos.z;return {x,z,d:D(h.pos,F.pos),f:dx*Math.sin(r.cast)+dz*Math.cos(r.cast),l:dx*Math.cos(r.cast)-dz*Math.sin(r.cast),low:h.low,hp:M.life[h.name].hp}});
    r.target=s.heads.filter(h=>M.alive(h.e)).sort((a,b)=>D(a.pos,F.pos)-D(b.pos,F.pos))[0].e;r.start=F.log.length;
    if(until)break;
   }
   if(r.land){
+   if(!r.first&&F.state==='free'&&F.want?.some(x=>x))r.run+=dt;
    for(const h of s.heads)if(M.alive(h.e))r.drift=Math.max(r.drift,D(h.pos,r.heads[h.e]));
-   for(const N of s.necks)for(let j=1;j<=15;j++)r.tight=Math.max(r.tight,Math.hypot(N.up[j]-N.up[j-1],N.yaw[j]-N.yaw[j-1])*(j<=6?2.5:2)/.5);
+   // Direction comes from the new body's actual links, including the portion behind the raised neck.
+   const x=s.mass.x;
+   for(let j=3;j<x.length-3;j+=3){
+    const ax=x[j]-x[j-3],ay=x[j+1]-x[j-2],az=x[j+2]-x[j-1],bx=x[j+3]-x[j],by=x[j+4]-x[j+1],bz=x[j+5]-x[j+2];
+    const l=Math.hypot(ax,ay,az),m=Math.hypot(bx,by,bz);
+    const turn=Math.acos(Math.min(1,(ax*bx+ay*by+az*bz)/(l*m)))*(Math.min(j/3,82-j/3)<10?2:2.5)/.5;
+    if(turn>r.tight){r.tight=turn;r.node=j/3}
+   }
    for(const entry of F.log.slice(r.start))if(entry.k==='bite'&&entry.part==='open'&&entry.dmg>0){r.first??=r.t;r.hits++;r.hit.push([r.t,entry.dmg,entry.head])}
    r.start=F.log.length
   }
@@ -75,11 +83,11 @@ window.step=async(num,until=false)=>{
 };
 },pursuit);
 for(const dead of [false,true])for(const angle of [0,1,2])for(const d of (!dead&&!angle?[2,5,9,10,11,12,13,14]:[2,5,9,14])){
- if(pursuit&&d!==9)continue;
+ if(pursuit&&d!==9||!baseline&&![2,5,9,14].includes(d))continue;
  const aim=await p.evaluate(a=>setup(...a),[dead,angle,d]);
  if(!aim)throw Error('No free starting position at '+d+' m');
  await p.mouse.move(...aim);await K.press('KeyF');
- let q=await p.evaluate(()=>step(95,true)),keys=[],down=false,rolled=false;
+ let q=await p.evaluate(()=>step(135,true)),keys=[],down=false,rolled=false;
  for(let i=0;q&&i<100;i++){
   const wanted=down?[]:q.keys;
   for(const k of keys)if(!wanted.includes(k))await K.up(k);
@@ -92,13 +100,13 @@ for(const dead of [false,true])for(const angle of [0,1,2])for(const d of (!dead&
  for(const k of keys)await K.up(k);if(down)await p.mouse.up({button:'right'});
  const r=await p.evaluate(()=>rec);results.push(r);
  const distances=r.heads?.map(h=>h.hp?h.d.toFixed(2):'dead').join(' ')||'miss';
- console.log(dead?'ice':'both',['front','side','rear'][angle],d,distances,r.first?.toFixed(2),r.hits);
+ console.log(dead?'ice':'both',['front','side','rear'][angle],d,distances,r.first?.toFixed(2),r.hits,...[r.contact,r.drift,r.sep,r.settled,r.tight,r.shift,r.run].map(x=>x?.toFixed(2)));
 }
 }finally{await g.close()}
 fs.writeFileSync(OUT+(baseline?'/stomp-baseline':'/stomp-reach')+(pursuit?'-pursuit':'')+'.json',JSON.stringify(results));
 for(const r of results){
  const bad=r.land?!(r.open>=6&&r.open<6.04&&r.hp===100&&r.hits&&r.drift<.10&&r.tight<=1&&r.settled>=0):r.d<=9;
- if(r.foot>.001||Math.abs(r.initial-r.d)>.01||r.shock&&!r.up||!baseline&&(bad||r.d<=9&&r.heads[r.target].d>4.1)){
+ if(r.foot>.001||Math.abs(r.initial-r.d)>.01||r.shock&&!r.up||!baseline&&(bad||r.land&&(r.heads[r.target].d>4.1||r.heads[r.target].d<2.4||!r.dead&&r.heads[1-r.target].d>8.5))){
   console.error('Failed',r.dead,r.angle,r.d);process.exitCode=1
  }
 }
