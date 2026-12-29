@@ -92,10 +92,11 @@ try{
     if(A.hover.thing!==t||A.hover.panels.length<2)throw Error('missing comparison for '+t.id)
    }
    A.hover.clear();A.hover.over=false;
-   // The sheet centres the hands in the remaining space. The names stay put.
+   // The belt takes the place of the hands readout and hides it while it is open (ui-inventory.js). The names stay put.
    F.ready=true;window.ARMS=A;await import('/js/ui-inventory.js');
-   if(!SHEET.open()||String(check())!==String(fixed))throw Error('inventory displaced labels');
-   if(rect(W.box)[0]>=controls[0])throw Error('inventory did not shift the readout');
+   if(!SHEET.open())throw Error('inventory did not open');W.names();
+   if(String(plates().map(rect))!==String(fixed))throw Error('inventory displaced labels');
+   if(getComputedStyle(W.box).visibility!=='hidden')throw Error('readout still behind the inventory');
    SHEET.close();check();
    if(String(rect(W.box))!==String(controls))throw Error('readout did not return after inventory');
    weapon.at=relic.at=null;W.names();
