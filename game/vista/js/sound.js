@@ -278,6 +278,7 @@ const PLACES = {
   field: { dir: 'field/', keep: ['fire', 'fire_roar', 'fire_pop', 'wings'], wet: { fire_pop: 0, wings: .1 }, open: true },   // open: no walls, so the echo of a far sound is as faint as the sound
   glassworks: { dir: 'glassworks/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .3 }, fire: .15 },
   ossuary: { dir: 'ossuary/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .25 }, fire: .15 },
+  ringers: { keep: ['fire', 'fire_roar', 'fire_pop', 'step_stone'], wet: {}, fire: 0 },   // a dry timber room. No recordings of its own yet: only the torch, and stone on the stair
   court: { dir: 'court/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .02 }, fire: .02, open: true },
 };
 const MAX_VOICES = 30, FIRE_SLOTS = 4, SECTORS = 8;
@@ -314,7 +315,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     if (!r.ok) throw new Error('sounds.json ' + r.status);
     return r.json();
   });
-  const wanted = !inside ? list('') : Promise.all([list(''), list(inside.dir)]).then(([a, b]) => [...a.filter(s => inside.keep.includes(s.group)), ...b.map(s => ({ ...s, file: inside.dir + s.file }))]);
+  const wanted = !inside ? list('') : Promise.all([list(''), inside.dir ? list(inside.dir) : []]).then(([a, b]) => [...a.filter(s => inside.keep.includes(s.group)), ...b.map(s => ({ ...s, file: inside.dir + s.file }))]);
   const files = wanted.then(list => Promise.all(list.map(async s => {
     try {
       const r = await fetch(root + s.file);

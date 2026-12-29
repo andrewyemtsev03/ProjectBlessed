@@ -42,25 +42,30 @@ def ground(x,z):
     if x<=SX:return LOW
     return -STEP['rise']*min(STEP['n'],math.floor((LAND['x0']-x)/STEP['run'])+1)
 # lanterns on brackets: name, where the flame burns, which way the bracket sticks out. The two of the near side vanish with their wall when the camera stands behind it, their light stays
-LY=2.72;LD=.74
+LY=3.15;LD=.74
 def lan(n,w,u,**o):p=at(w,u,LD,LY);return dict(id=n,flame=[round(v,4) for v in p],wall=w,rotationY=yaw(w),**o)
 LANTERNS=[lan('door_s','w',-BAY),lan('door_n','w',BAY),lan('north','n',-BAY),lan('clock','n',C-.34),lan("north_west","nw",SHORT/2-.42),lan('east','e',-BAY),lan('east_near','e',C-.45),lan('west_near','w',.45-C)]
-LANTERNS+=[lan('south_west','s',BAY),lan('south_east','s',-BAY)]
+LANTERNS+=[lan('south_east','s',-BAY)]          # only one here: the shadows of the two who hang before this wall have the rest of it
 LANTERNS+=[dict(id='landing',flame=[-13.4,2.55,LAND['z0']+LD],wall='landing',rotationY=0.),dict(id='passage',flame=[PASS['x0']+LD,LOW+2.45,-4.6],wall='passage',rotationY=math.pi/2)]
-LANTERNS+=[dict(id='keeper',flame=[-.35,.605,-8.45],wall='floor',rotationY=.5)]          # the clock keeper's own, left on his stool: it lights the works from below
-# the dead: where the rope goes through the ceiling, how high the soles hang, which way they look, who
-RINGERS=[dict(id='ringer_1',at=[-6.15,-8.05],sole=.20,yaw=.55,who='habit_hood'),dict(id='ringer_2',at=[-1.05,-8.55],sole=.27,yaw=-.35,who='work_a'),dict(id='ringer_3',at=[7.35,-7.15],sole=.16,yaw=-.95,who='habit_bare'),dict(id='ringer_4',at=[8.55,1.15],sole=.24,yaw=-1.75,who='work_b'),dict(id='ringer_5',at=[5.75,7.65],sole=.18,yaw=-2.5,who='habit_hood'),dict(id='ringer_6',at=[-7.05,7.15],sole=.22,yaw=2.35,who='habit_bare')]
+LANTERNS+=[dict(id='middle',flame=[.3,4.25,-.5],wall='ceiling',rotationY=.3)]                  # the big one on its chain over the ringers' floor: it throws the shadow of every one of them outwards, long over the boards
+LANTERNS+=[dict(id='store_east',flame=[13.05,1.0,.1],wall='store',rotationY=.4),dict(id='store_corner',flame=[12.5,1.0,10.4],wall='store',rotationY=.1),dict(id='store_south',flame=[2.6,1.0,14.5],wall='store',rotationY=.9)]     # behind the panelling, each on a cask: seen when a wall opens for the camera
+LANTERNS+=[dict(id='keeper',flame=[3.52,2.36,-8.28],wall='floor',rotationY=.5)]          # the clock keeper's own, on an iron stand before the works: dial, wheels and weights stand in front of the lanterns on the wall, this is the one that shines on their faces
+# the dead hang in the room, round the floor the ringers stood on: a loose ring, no two as high, none under a great beam. 1 and 2 hang where the moon comes through the shutters
+# where the rope goes through the ceiling, how high the soles hang, which way they look, who
+RINGERS=[dict(id='ringer_1',at=[-7.0,-1.32],sole=.24,yaw=.75,who='habit_bare'),dict(id='ringer_2',at=[-1.05,-6.95],sole=.42,yaw=-.45,who='work_a'),dict(id='ringer_3',at=[4.45,-4.25],sole=.86,yaw=.25,who='habit_hood'),dict(id='ringer_4',at=[5.85,1.35],sole=.62,yaw=-1.0,who='habit_bare'),dict(id='ringer_5',at=[2.95,4.55],sole=.50,yaw=.55,who='work_b'),dict(id='ringer_6',at=[-3.7,3.75],sole=.30,yaw=-.35,who='work_a')]
 # benches: wall, u, length
 BENCHES=[('nw',-.55,3.0),('n',-4.33,3.0),('e',-4.33,3.0),('e',4.2,2.7),('s',0.,3.0),('sw',-.4,2.7),('w',-4.35,3.0),('ne',.3,2.7)]
 BD=.44;BH=.47
 # the clock: an iron frame on oak sleepers. x: its middle, z0: its back, z1: its front
-CLOCK=dict(x=1.45,w=3.7,z0=-H+.16,z1=-H+1.12,y0=.34,y1=3.55,dial=[1.45,3.72,.98])
-WEIGHTS=[dict(x=4.10,y=1.55,r=.150,h=.92),dict(x=4.62,y=2.65,r=.150,h=.92),dict(x=5.14,y=.85,r=.125,h=.72),dict(x=5.62,y=2.05,r=.170,h=1.05)];WZ=-H+.62
+CLOCK=dict(x=1.45,w=3.7,z0=-H+.16,z1=-H+1.12,y0=.34,y1=3.55,dial=[1.45,4.22,1.32])
+WEIGHTS=[dict(x=4.12,y=1.72,r=.205,h=1.16),dict(x=4.68,y=2.95,r=.205,h=1.16),dict(x=5.24,y=1.18,r=.185,h=1.00),dict(x=5.80,y=2.42,r=.225,h=1.28)];WZ=-H+.62
+# what lies behind the panelling. The camera follows the hero to the very wall and then looks over it: a core of rough stone, cut off at the height of the panelled foot, a store of boards round the tower, and the outer wall
+CORE=(.27,.98);OUT=dict(x0=-27.,x1=17.4,z0=-10.6,z1=16.2,t=1.9);CUT=1.06
 def wall_d(x,z):return min((x-w['c'][0])*w['n'][0]+(z-w['c'][1])*w['n'][1] for w in WALLS.values())
 def blockers():
     B=[];c=[]
     k=CLOCK;B.append(dict(id='clock',box=[k['x']+.08,(k['z0']+k['z1'])/2+.08,k['w']/2+.20,(k['z1']-k['z0'])/2+.18,0]))
-    B.append(dict(id='weights',box=[4.86,WZ-.05,1.02,.32,0]))
+    B.append(dict(id='weights',box=[4.96,WZ-.02,1.12,.36,0]))
     for i,(w,u,l) in enumerate(BENCHES):p=at(w,u,BD/2+.12);B.append(dict(id=f'bench_{i}',box=[p[0],p[2],l/2,BD/2,yaw(w)]))
     for w,u in POSTS:p=at(w,u,POST[1]/2);B.append(dict(id=f'post_{w}_{u:+.0f}',box=[p[0],p[2],POST[0]/2,POST[1]/2,yaw(w)]))
     c.append([LANTERNS[-1]['flame'][0],LANTERNS[-1]['flame'][2],.22])
@@ -77,7 +82,7 @@ def anchors():
     B,c=blockers();r=lambda v:[round(x,4) for x in v]
     cam=dict(pitch=41,dist=19.5,fov=45);a=math.radians(41);f=cam['dist']
     return{'units':'metres, Y up, camera looks toward -Z. rotationY in radians: a piece with its front on +Z is turned by it (three.js rotation.y)',
-     'fight':{'centre':[0,0,0],'min':[-8,0,-8],'max':[8,0,8],'radius':8.0,'home':[0,0,-4.2],'home_rotationY':0,'outline':[[C,H],[H,C],[H,-C],[C,-H],[-C,-H],[-H,-C],[-H,C],[-C,H]],'note':'16 by 16 m of bare boards; only the ringers\' feet reach in at its rim. The room itself is 21 by 21 with its corners cut off'},
+     'fight':{'centre':[0,0,0],'min':[-8,0,-8],'max':[8,0,8],'radius':8.0,'home':[0,0,-4.2],'home_rotationY':0,'outline':[[C,H],[H,C],[H,-C],[C,-H],[-C,-H],[-H,-C],[-H,C],[-C,H]],'note':'16 by 16 m of bare boards. The six ringers hang over it, 4.5 to 7 m from the middle: they swing aside and stop nobody. The room itself is 21 by 21 with its corners cut off'},
      'hall':{'half':H,'corner':K,'ceiling':CEIL,'dado':DADO,'walls':[{'id':w['id'],'middle':r(w['c']),'normal':r(w['n'])} for w in WALLS.values()]},
      'hero_entry':{'position':[-13.2,0,0],'rotationY':math.pi/2,'through':[-H,0,0],'into_fight':[-4.6,0,1.2],'note':'up the stair, over the landing, through the arch in the west wall'},
      'way_out':{'door':{'position':[-H,0,0],'width':DOOR['w'],'apex':DOOR['apex']},'landing':LAND,'stair':{'from':[LAND['x0'],0],'to':[round(SX,3),round(LOW,3)],**STEP},'lower':HALL,'passage':PASS,'far_end':[-20.5,round(LOW,3),-9.6],'length_from_centre':round(H+DOOR['deep']+(LAND['x1']-LAND['x0'])+(LAND['x0']-SX)+(SX+20.5)+9.6,1)},
@@ -89,6 +94,7 @@ if __name__=='__main__':
     R=os.environ['R'];A=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../game/vista/assets/ringers/');os.makedirs(A+'props',exist_ok=True);J=anchors();json.dump(J,open(A+'anchors.json','w'),indent=1);P,F=walk();json.dump(dict(P=P,F=F),open(R+'/walk.json','w'))
     for q in RINGERS:print(q['id'],'to the wall',round(wall_d(*q['at']),2),'from the middle',round(max(map(abs,q['at'])),2))
     for i,a in enumerate(RINGERS):
-        for b in RINGERS[:i]:d=math.dist(a['at'],b['at']);assert d>4.5,(a['id'],b['id'],d)
+        for b in RINGERS[:i]:d=math.dist(a['at'],b['at']);assert d>4.2,(a['id'],b['id'],d)
+        r=math.hypot(*a['at']);assert 4.5<r<7.2 and min(abs(abs(v)-b) for v in a['at'] for b in(BAY,C))>.37,(a['id'],'too near the middle or the wall, or a great beam in the way of the rope',r)
     for b in J['blockers']['boxes']:x,z,hx,hz,t=b['box'];r=max(abs(x)-math.hypot(hx,hz)*.0-abs(hx*math.cos(t))-abs(hz*math.sin(t)),abs(z)-abs(hx*math.sin(t))-abs(hz*math.cos(t)));assert r>8.0 or abs(x)+abs(z)>16,(b,r)
     print('way out',J['way_out']['length_from_centre'],'m, stair foot',round(SX,2),round(LOW,2))
