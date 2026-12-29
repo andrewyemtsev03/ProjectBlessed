@@ -1,4 +1,4 @@
-// node serpent.mjs [wake bite elements slam slamWide grip coil stomp breath steam sweep loop spent dead second death flames eye lost flee trapped leave over away arms parry moves heard shove fights]   The rules of the two-headed serpent, checked with bots (serpent-bot.js). Without names: all. Only the WebGPU page can draw her, so it asks for that page itself
+// node serpent.mjs [wake bite elements slam slamWide grip coil stomp breath ground steam sweep loop spent dead second death flames eye lost flee trapped leave over away arms parry moves heard shove fights]   The rules of the two-headed serpent, checked with bots (serpent-bot.js). Without names: all. Only the WebGPU page can draw her, so it asks for that page itself
 import {open,args} from './lib.mjs';import {fileURLToPath as P} from 'node:url';
 process.env.FIGHT_PAGE='gpu-fight.html';const J=JSON.stringify,T={},[o,names]=args({});let failed=0;
 // what everybody uses in the page
@@ -30,8 +30,28 @@ T.breath=async(p,ok)=>{const r=await run(p,`const o={};for(const e of ['ice','fi
    q.other=M.ground[e==='ice'?'burning':'cold'](p.x,p.z);
    /* rolls through it, against the way it comes */S.at(X,Z);s.play('breath',{head:e,side:1});F.auto=S.hunter({miss:0});S.play(4.4);q.roll=F.log.filter(l=>l.by==='breath_'+e).length;
    /* and is gone after a while */S.play(16);q.gone=M.ground[e==='ice'?'cold':'burning'](X,Z)}
-   S.at(0,9);S.lay(0,9,3,false);F.auto=()=>[0,0];S.play(3);F.auto=()=>[Math.cos(F.clock*2)>0?1:-1,0];let far=0,l=p.x;S.play(1,null,()=>{far+=Math.abs(p.x-l);l=p.x});o.walk=+far.toFixed(2);S.at(0,18);S.lay(0,18,2,true);F.auto=()=>[0,0];S.play(3);o.burnt=burns('ground');M.ground.clear();M.chill=0;S.play(6);o.speed=F.rule.SPEED;return o`);
- ok('the fog takes a little and covers him with frost: he gets slow',r.ice.lost>=2&&r.ice.lost<=20&&r.ice.chill>.3&&r.ice.slow<4.4,J(r.ice));ok('the fire takes more',r.fire.lost>r.ice.lost/2&&r.fire.lost>=8&&r.fire.lost<=45,J(r.fire));ok('white ground under the one, burning ground under the other',r.ice.ground>.4&&r.fire.ground>.25&&r.ice.other<.2&&r.fire.other<.2,J(r));ok('through either he can roll with a scratch at most',r.ice.roll<=1&&r.fire.roll<=1,r.ice.roll+' '+r.fire.roll);ok('the ground gets over it',r.ice.gone<.1&&r.fire.gone<.1);ok('on cold ground he covers less than on dry',r.walk<3.9,r.walk+' m in a second');ok('burning ground takes 3 about every half second',r.burnt>=5&&r.burnt<=8,r.burnt+' times in 3 s');ok('and he is as quick as ever once it is off him',r.speed===4.6,''+r.speed)};
+   S.at(0,9);S.lay(0,9,3,false);F.auto=()=>[0,0];S.play(3);F.auto=()=>[Math.cos(F.clock*2)>0?1:-1,0];let far=0,l=p.x;S.play(1,null,()=>{far+=Math.abs(p.x-l);l=p.x});o.walk=+far.toFixed(2);F.auto=()=>[0,0];M.ground.clear();S.play(6);o.speed=F.rule.SPEED;return o`);
+ ok('the fog takes a little and covers him with frost: he gets slow',r.ice.lost>=2&&r.ice.lost<=20&&r.ice.chill>.3&&r.ice.slow<4.4,J(r.ice));ok('the fire takes more',r.fire.lost>r.ice.lost/2&&r.fire.lost>=8&&r.fire.lost<=45,J(r.fire));ok('white ground under the one, burning ground under the other',r.ice.ground>.4&&r.fire.ground>.25&&r.ice.other<.2&&r.fire.other<.2,J(r));ok('through either he can roll with a scratch at most',r.ice.roll<=1&&r.fire.roll<=1,r.ice.roll+' '+r.fire.roll);ok('the ground gets over it',r.ice.gone<.1&&r.fire.gone<.1);ok('on cold ground he covers less than on dry',r.walk<3.9,r.walk+' m in a second');ok('and he is as quick as ever once it is off him',r.speed===4.6,''+r.speed)};
+
+// Keep the timer test independent of wheat lifetime. Only the first case stops the air simulation.
+T.ground=async(p,ok)=>{const r=await run(p,`const A=M.ground,g=W.ground,stand=(z=18,r=2)=>{S.at(0,z);S.lay(0,z,r,true);F.auto=()=>[0,0]},stats=()=>({ground:burns('ground'),personal:burns('burn'),loss:100-F.hp});
+ stand();const frames=[];for(let i=0;i<180;i++){const hp=F.hp;M.earth(DT);if(hp!==F.hp)frames.push(i)}
+ const cadence={...stats(),frames,used:A.black(0,18),regular:frames.every((f,i)=>i===0?f===0:Math.abs((f-frames[i-1])*DT-g.every)<=DT+1e-6)&&F.log.filter(l=>l.by==='ground').every(l=>l.amount===3)};
+ stand();const wheat={initial:A.black(0,18),hotAfter:0,late:0,miss:0,ticks:[]};let prev=F.hp;
+ S.play(8,null,t=>{const x=p.x,z=p.z,out=A.black(x,z)>A.fuel(x,z)*g.out;
+  if(out){wheat.cut??=+t.toFixed(3);if(A.burning(x,z)>g.from)wheat.hotAfter++}
+  if(prev!==F.hp){wheat.ticks.push(+t.toFixed(3));if(out)wheat.late++;if(!M.flames(x,z))wheat.miss++;prev=F.hp}});
+ Object.assign(wheat,stats(),{used:A.black(0,18),heat:A.burning(0,18)});
+ const off={};for(const [name,z,r] of [['ring',9,2],['rim',18,.4],['unlit',18,2]]){
+  stand(z,r);if(name==='unlit')M.lit.fill(0);
+  const heat=A.burning(p.x,p.z);S.play(.8);off[name]={...stats(),heat}}
+ S.at(0,18);F.auto=()=>[0,0];const {touch}=await import('/vista/js/serpent-elements.js');touch(M,'fire');S.play(4.25);
+ return {cadence,wheat,off,coat:{...stats(),left:M.burn}}`);
+ const {cadence:c,wheat:w,off,coat}=r;
+ ok('fixed fire, damage timer only, 3 HP per tick over 3 s',c.used===0&&c.regular&&c.ground===7&&c.loss===21&&!c.personal,J(c));
+ ok('fresh wheat burns down naturally, then residual heat cannot hurt',w.initial===0&&w.used>.97&&w.heat<.05&&w.hotAfter>60&&!w.late&&!w.miss&&w.ground===4&&w.loss===12&&!w.personal,J(w));
+ ok('bare earth, a narrow rim and heat without a lit lane do no harm',Object.values(off).every(a=>a.heat>.3&&!a.ground&&!a.personal&&!a.loss),J(off));
+ ok('a mouth burn can tick on its own without ground damage',!coat.ground&&coat.personal===8&&coat.loss===12&&!coat.left,J(coat))};
 
 T.steam=async(p,ok)=>{const r=await run(p,`S.at(-.6,9);M.strike('cross');F.auto=()=>[0,0];let k=0;S.play(6,null,()=>{F.hp=100;k=Math.max(k,M.ground.steam(p.x,p.z))});const n=F.log.filter(l=>l.k==='steam').length;/* fire over frost, by itself */S.at(-.6,9);S.lay(5,5,2,false);const a=M.ground.cold(5,5);S.lay(5,5,2,true);S.play(.5);const st=M.ground.steam(5,5);M.ground.clear();M.ground.disc(p.x,p.z,5,o=>{M.ground.S[o]=3});S.play(.2);F.auto=()=>[1,0];S.play(.35);const sees=Math.hypot(M.lost.x-p.x,M.lost.z-p.z);return{n,a,st,sees}`);
  ok('both breaths at once make steam',r.n>=2,r.n+' bursts');ok('fire on frost: steam stands there',r.a>.8&&r.st>.3,J(r));ok('in it she looks where he was, not where he is',r.sees>.8,r.sees.toFixed(2)+' m')};
@@ -112,9 +132,41 @@ T.stomp=async(p,ok)=>{const r=await run(p,`const o=[];for(const [move,t] of [['c
 // harm on burning ground only while there are flames: against the picture of the fire on the card (field-lane.js), for one breath in the ring and one in the wheat
 T.flames=async(p,ok)=>{const r=await run(p,`const W0=VISTA.world,dev=W0.g.d,L=W0.own.lanes,A=M.ground,N=256,hf=v=>{const e=v>>10&31,f=v&1023;return(v>>15?-1:1)*(e?2**(e-15)*(1+f/1024):f/1024/16384)},o={};
  const read=async()=>{const b=dev.createBuffer({size:8192*1024,usage:9}),e=dev.createCommandEncoder();e.copyTextureToBuffer({texture:L.Q[1]},{buffer:b,bytesPerRow:8192},[1024,1024]);dev.queue.submit([e.finish()]);await b.mapAsync(1);const u=new Uint16Array(b.getMappedRange().slice(0));b.destroy();return u};
- for(const [n,X,Z] of [['ring',-.6,8],['wheat',-1,25]]){S.at(-.6,8);if(n==='wheat'){F.reset([X,Z,Math.PI]);M.told.met=1;s.ready();M.wait=99;s.move({mode:'chase'});M.hunt.ground=()=>{};F.auto=G=>{G.hp=100;G.safe=9;return[0,0]};S.play(14,()=>s.dist(s.heads.fire)<9)}s.move({mode:'still'});F.auto=G=>{G.hp=100;G.safe=9;return[0,0]};A.clear();L.clear();await PLAY(.1);s.play('breath',{head:'fire'});const q=o[n]={harm:0,bare:0,old:0,oldbare:0,last:0,late:0};const t0=s.t;
-  for(let k=0;k<36;k++){await PLAY(.25);const g=await read();for(let j=0;j<N;j++)for(let i=0;i<N;i++){const c=j*N+i;if(A.B[c]<.25)continue;const x=(i+.5-128)*.5,z=(j+.5-128)*.5,now=M.flames(x,z)>0,was=A.burning(x,z)>.3;if(!now&&!was)continue;if(was&&Math.hypot(x,z)<11.9){q.bareold=(q.bareold||0)+1;if(now)q.earth=(q.earth||0)+1}let m=0;for(let v=-5;v<6;v+=2)for(let u=-5;u<6;u+=2){const a=Math.round((x+64)*8+u),b=Math.round((z+64)*8+v);if(a>=0&&b>=0&&a<1024&&b<1024)m=Math.max(m,hf(g[(b*1024+a)*4+2]))}/* drawn like that: lane-fire.wgsl */{const t=Math.max(0,Math.min(1,(Math.hypot(x,z)+.6-11.9)/1.8));m*=t*t*(3-2*t)}const bare=m<.26&&A.blast(x,z).fire<.05;if(now){q.harm++;if(bare)q.bare++;q.last=Math.max(q.last,s.t-t0)}if(was){q.old++;if(bare)q.oldbare++}}}}return o`);
- ok('on the bare earth of the ring nothing burns him when the breath is over',!r.ring.earth&&!r.wheat.earth&&r.wheat.bareold>100,J(r));{const q={};for(const k in r.ring)q[k]=r.ring[k]+(r.wheat[k]||0);ok('in the wheat: where burning ground hurts there are flames ('+(100-100*q.bare/q.harm).toFixed(0)+' in 100; before this rule '+(100-100*q.oldbare/q.old).toFixed(0)+')',q.harm>100&&q.bare/q.harm<.05,J(q))}};
+ // Compare with the flame shader's ground heat (tPass.z), not the airborne jet or the coat.
+ const heat=(g,x,z)=>{let best=0;for(let b=Math.floor((z+64)*8)-5;b<=Math.floor((z+64)*8)+5;b++)for(let a=Math.floor((x+64)*8)-5;a<=Math.floor((x+64)*8)+5;a++){
+  const X=(a+.5)/8-64,Z=(b+.5)/8-64;if(Math.hypot(X-x,Z-z)>.6||a<0||b<0||a>=1024||b>=1024)continue;
+  const t=Math.max(0,Math.min(1,(Math.hypot(X,Z)-11.9)/1.8));best=Math.max(best,hf(g[(b*1024+a)*4+2])*t*t*(3-2*t))
+ }return best};
+ for(const [n,X,Z] of [['ring',-.6,8],['wheat',5.22,12.33]]){
+  S.at(X,Z);F.auto=()=>[0,0];A.clear();L.clear();await PLAY(.1);s.play('breath',{head:'fire',side:1});
+  const q=o[n]={harm:0,bare:0,jetOnly:0,ringHeat:0,earth:0,ticks:[],late:0,personal:0,alone:0,jet:0};
+  for(let k=1;k<=540;k++){
+   const start=F.log.length;VISTA.frames(1,DT);
+   let hit=false;for(const l of F.log.slice(start))if(l.k==='burn'){
+    if(l.by==='ground')hit=true;
+    if(l.by==='breath_fire')q.jet++;
+    if(l.by==='burn'){q.personal++;if(!M.flames(p.x,p.z)&&!A.blast(p.x,p.z).fire)q.alone++}
+   }
+   if(!hit&&k%15)continue;const g=await read();
+   if(hit){const x=p.x,z=p.z,hot=L.hot.get(Math.floor(x/1.2)+','+Math.floor(z/1.2));
+    q.ticks.push({t:+(k*DT).toFixed(3),heat:heat(g,x,z),active:hot?.now>=.05});
+    if(A.black(x,z)>A.fuel(x,z)*W.ground.out)q.late++
+   }
+   if(k%15)continue;
+   for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+    if(A.B[j*N+i]<.25)continue;
+    const x=(i+.5-128)*.5,z=(j+.5-128)*.5,now=M.flames(x,z)>0;
+    if(Math.hypot(x,z)<11.9&&A.burning(x,z)>.3){q.ringHeat++;if(now)q.earth++}
+    // New ignition can precede the rising lane flame while the damaging jet is still there. Count it separately, never as proof for a tick.
+    if(now){q.harm++;if(heat(g,x,z)<.26){if(A.blast(x,z).fire>=W.breath.from)q.jetOnly++;else q.bare++}}
+   }
+  }
+ }return o`);
+ const {ring:a,wheat:b}=r;
+ ok('a real breath crosses bare earth without ground damage',a.ringHeat>100&&!a.earth&&!b.earth&&!a.ticks.length,J(a));
+ ok('each wheat tick has an active flame at his feet and stops before burnout',b.ticks.length>0&&b.ticks.every(t=>t.active&&t.heat>=.26)&&!b.late,J(b));
+ ok('personal burn continues after both jet and ground danger pass',b.jet>0&&b.alone>0,J(b));
+ ok('outside the damaging jet every dangerous cell overlaps ground flame heat',a.harm+b.harm-a.jetOnly-b.jetOnly>100&&!a.bare&&!b.bare,J(r))};
 
 // the camera stays, so her heads have to: none hangs between the eye and him for long. And in whole fights he is never inside her
 T.eye=async(p,ok)=>{const r=await run(p,`const cam=M.rig.cam,H2=Math.tan(cam.fov*Math.PI/360),/* how much of the picture this head and its neck cover */share=h=>{const c=cam.position,B=s.body,n=s.count,d=[p.x-c.x,p.y+1-c.y,p.z-c.z],l=Math.hypot(...d);let a=0;for(let k=0;k<60;k+=4){const j=(h.e?n-1-k:k)*4,z=((B[j]-c.x)*d[0]+(B[j+1]-c.y)*d[1]+(B[j+2]-c.z)*d[2])/l;if(z>.8)a+=(B[j+3]*1.35/z/H2)**2*.35}return a/1.78};const L=[];let secs=0,inn=0,most=0,cur=[0,0],big=[0,0],from=['',''];for(let k=0;k<${o.n||4};k++){F.reset([-.6,15,Math.PI]);F.log=[];F.auto=S.hunter({miss:.15});cur=[0,0];secs+=S.play(300,()=>F.fallen||F.over,()=>{for(const h of s.heads){/* a head that lies there for his blade is no harm, nor a small far one: one that takes a fifth of the picture is (lower than that, her hide opens round him) */const a=M.before(h)&&!M.lies(h)?share(h):0;if(a>.2){if(!cur[h.e]){from[h.e]=h.act;big[h.e]=0}cur[h.e]+=DT;big[h.e]=Math.max(big[h.e],a)}else if(cur[h.e]){L.push([+cur[h.e].toFixed(2),from[h.e],+big[h.e].toFixed(2)]);cur[h.e]=0}}const d=deep();if(d>.15)inn++;most=Math.max(most,d)});await new Promise(r=>setTimeout(r))}L.sort((a,b)=>b[0]-a[0]);return{secs:Math.round(secs),long:L.filter(l=>l[0]>.6).length,L:L.slice(0,6),inn,most:+most.toFixed(2)}`);
@@ -160,5 +212,5 @@ T.shove=async(p,ok)=>{const r=await run(p,`const o={in:0,n:0,moved:0};S.at(-.6,9
 
 T.fights=async(p,ok)=>{const r=await run(p,`const o=[];for(let i=0;i<${o.n||6};i++){F.reset([-.6,15,Math.PI]);F.log=[];const c=F.clock,kinds=new Set();F.auto=S.hunter({miss:i&1?.12:0});S.play(400,()=>F.fallen||F.over,()=>{const l=F.log[F.log.length-1];if(l?.k==='does')kinds.add(l.n)});o.push([F.over?'won':F.fallen?'lost':'time',Math.round(F.clock-c),Math.round(M.f.hp),F.hp,[...kinds].length]);await new Promise(r=>setTimeout(r))}return o`);ok('every fight comes to an end',r.every(q=>q[0]!=='time'),J(r));ok('she can be beaten',r.some(q=>q[0]==='won'));ok('a won fight takes minutes, not moments',r.filter(q=>q[0]==='won').every(q=>q[1]>75),J(r.filter(q=>q[0]==='won').map(q=>q[1])));ok('she does more than one thing',r.some(q=>q[4]>=6))};
 
-const L=names.length?names:Object.keys(T),g=await open({quiet:true,size:'320x180',query:'enemy=serpent'});try{await g.p.addScriptTag({path:P(new URL('serpent-bot.js',import.meta.url))});await g.p.evaluate(()=>SNAKE.lean());for(const n of L){const t=Date.now(),out=[],ok=(w,y,m='')=>{if(!y)failed++;out.push(`  ${y?'ok  ':'FAIL'} ${w}${m?' ('+m+')':''}`)};try{await T[n](g.p,ok)}catch(e){ok('ran through',false,e.message.slice(0,500))}console.log(`${n} ${((Date.now()-t)/1e3).toFixed(0)} s\n`+out.join('\n'))}}finally{await g.close()}
+const L=names.length?names:Object.keys(T),g=await open({quiet:true,size:'320x180',query:'enemy=serpent'});try{await g.p.addScriptTag({path:P(new URL('serpent-bot.js',import.meta.url))});if(!L.every(n=>n==='flames'))await g.p.evaluate(()=>SNAKE.lean());for(const n of L){const t=Date.now(),out=[],ok=(w,y,m='')=>{if(!y)failed++;out.push(`  ${y?'ok  ':'FAIL'} ${w}${m?' ('+m+')':''}`)};try{await T[n](g.p,ok)}catch(e){ok('ran through',false,e.message.slice(0,500))}console.log(`${n} ${((Date.now()-t)/1e3).toFixed(0)} s\n`+out.join('\n'))}}finally{await g.close()}
 const e=g.errors.filter(e=>!/404/.test(e));if(e.length){failed++;console.log('FAIL no errors in the browser: '+e[0])}console.log(failed?failed+' FAILED':'all passed');process.exit(failed?1:0);

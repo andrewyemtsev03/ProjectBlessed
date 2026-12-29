@@ -28,5 +28,5 @@ window.SNAKE=(()=>{const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),R=Math.random
  // in the middle of a fight, nothing chosen: the head he is given stands before him
  const at=(x,z,o={})=>{const F=FIGHT,M=F.him,s=M.s;F.told.met=1;F.reset([x,z,Math.PI]);s.ready();s.move({mode:'still'});M.wait=99;M.hunt.ground=()=>{};if(o.settle!==false)for(let i=0;i<90;i++)s.update(1/60,{hero:{x,y:0,z}});F.pos.x=x;F.pos.z=z;M.seen.clear();F.log=[];return M};
  let EYE=null;const play=(secs,done,each)=>{const F=FIGHT;let i=0;const c=F.him.rig.cam.position,o=EYE??=[c.x-F.pos.x,c.y-F.pos.y,c.z-F.pos.z];for(;i<secs*60;i++){c.set(F.pos.x+o[0],F.pos.y+o[1],F.pos.z+o[2])/* the eye goes with him, though nothing is drawn */;F.step(1/60,F.clock,0,0);if(each?.(i/60)===true||done?.(F))break}return i/60};
- /* cold or burning ground, laid by hand */const lay=(x,z,r,fire)=>{const G=FIGHT.him.ground;G.disc(x,z,r,o=>{(fire?G.B:G.C)[o]=fire?1:1.6;if(fire){G.K[o]=-9;FIGHT.him.lit[o]=1}})};
+ /* cold or burning ground, laid by hand */const lay=(x,z,r,fire)=>{const G=FIGHT.him.ground;G.disc(x,z,r,o=>{(fire?G.B:G.C)[o]=fire?1:1.6;if(fire)FIGHT.him.lit[o]=1})};
  return{lay,go,out,rush,hunter,runner,still,lean,at,play}})();
