@@ -5,7 +5,7 @@ const JS=path.resolve(process.argv[2]||fileURLToPath(new URL('../../../game/vist
 const STUB={'./fight.js':'export const before=globalThis.BEFORE;','./held.js':'export const blank=(a,id)=>globalThis.BLANK(id);export const enterItem=()=>{};','./relic-bodies.js':'export const relicBody=async()=>({visible:true,removeFromParent(){}});'};
 register('data:text/javascript,'+encodeURIComponent(`const S=${JSON.stringify(STUB)};export async function resolve(s,c,n){return c.parentURL?.includes('inventory-fight.js')&&S[s]?{url:'data:text/javascript,'+encodeURIComponent(S[s]),shortCircuit:true}:n(s,c)}export async function load(u,c,n){return n(u,u.startsWith('file:')?{...c,format:'module'}:c)}`));
 /* the same dice every time */let dice=7;Math.random=()=>(dice=dice*16807%2147483647)/2147483647;
-const {validGunAffixes:valid}=await import(at('gun-affixes.js'));
+const {validGunAffixes:valid,gunStats}=await import(at('gun-affixes.js'));
 const json=JSON.parse(fs.readFileSync(path.join(JS,'weapons.json'),'utf8'));
 const {arsenal,TwoHands}=await import(at('weapons.js')),{Relics}=await import(at('relics.js'));
 
@@ -90,6 +90,9 @@ for(const [w,f] of [['in his bag',s=>s],['in his hand',s=>{s.r=GUN;s.bag[5]='lon
 {const s=structuredClone(OLD);s.claimed=[7];put(s);const A=await tab();ok('no claim to be read: no bonuses yet',roll(A)===undefined);ok('  the chest writes it down again and the gun has its own',!pay(A)&&count(A)===1&&valid(roll(A))&&J(rolls()[C])===J(roll(A)))}
 {put();const A=await tab();pay(A);const s=save(),q=J(s.gunRolls);s.claimed=[7];put(s);const B=await tab();pay(B);ok('the claim is lost, the bonuses are not: the same again',J(rolls())===q&&J({[C]:roll(B)})===q)}
 {put();const A=await tab();ok('a dagger from a chest has none',pay(A,'dagger','test-chest')&&!('gunRolls' in save())&&gunOf(A).length===0)}
+part('He shoots with the plain gun and its bonuses, once');
+for(const [w,s] of [['from the chest',null],['from before there were bonuses',OLD]]){put(s??undefined);let A=await tab();if(!s)pay(A);const q=J(roll(A)),plain=J(json.weapons.pistol);let good=true,kit=true,fixed=true;for(let i=0;i<6;i++){const H=A.hands,base=H.kit.weapons.pistol,b=J(base),hand=i%2?'l':'r';A.equip(cell(A),hand);A.write();const want=J(gunStats(base,JSON.parse(q)));good&&=J(H.arms(hand))===want&&want!==b&&H.arms(hand)!==base;kit&&=J(base)===b&&J(A.names.weapons.pistol)===plain;const a=roll(A);for(const f of [()=>a.push({id:'range',value:20}),()=>{a[0].value++},()=>{a.length=0}])try{f();fixed=false}catch{}A.stow(hand);A.write();fixed&&=J(roll(A))===q&&J(rolls()[C])===q;A=await tab()}
+ ok(w+': six fights, either hand, always the plain gun with this one roll',good);ok('  the plain gun stays plain',kit);ok('  a roll cannot be changed by anybody, on the gun or in the save',fixed&&J(rolls()[C])===q)}
 part('Bonuses this page cannot read');
 for(const [w,g] of [['a value beyond the known ones',{[C]:[{id:'damage',value:999},{id:'range',value:5}]}],['a kind it does not know',{[C]:[{id:'echo',value:3},{id:'range',value:5}]}],['another form',{[C]:{v:2,list:[1]}}],['none in the list',{[C]:[]}],['not even a list of chests',[7]]]){
  const s=structuredClone(OLD);s.gunRolls=g;put(s);const was=raw(),q=J(g),A=await tab();ok(w+': a plain gun, one, nothing written at the load',count(A)===1&&roll(A)===undefined&&raw()===was);stir(A);A.equip(cell(A),'r');A.stow('r');A.drop(cell(A));A.write({gunRolls:{}});const N=await tab();stir(N);ok('  it is left as it is, whatever he does',J(rolls())===q&&count(N)===1&&roll(N)===undefined&&!pay(N),save())}

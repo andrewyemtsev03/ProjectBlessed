@@ -65,10 +65,10 @@ class Bag extends Inventory{
  rolled(claims,was){const there=was?.gunRolls??{};if(!plain(there))return there;const out={...there};for(const [c,id] of Object.entries(claims))if(this.gun(id)){out[c]??=this.rolls[c]??rollGunAffixes();if(validGunAffixes(out[c]))this.rolls[c]=out[c]}return out}
  guns(){return[...this.hands.things,...this.away].filter(t=>this.gun(t.id))}
  from(){const q={};for(const t of this.guns())if(t.chest){const c=this.where(t),at=t.hand||(c<0?null:c);if(at!==null)q[t.chest]=at}return q}
- // each gun has its chest (thing.chest) and the bonuses of it: first by where it was written to be, the rest one after the other. He has what is written and nothing else; an array that says the same is left as it is
+ // each gun has its chest (thing.chest) and the bonuses of it: first by where it was written to be, the rest one after the other. He has what is written and nothing else; an array that says the same is left as it is. Nobody can change what is in it
  link(rolls,from){const L=this.guns(),open=Object.entries(this.claims).filter(([c,id])=>this.gun(id)&&!L.some(t=>t.chest===c)),at=p=>p==='l'||p==='r'?this.hands[p].thing:this.thing(this.bag[p]);
   for(const near of [true,false])for(const [c,id] of open){if(L.some(t=>t.chest===c))continue;const t=near?at(plain(from)?.[c]):L.find(t=>!t.chest&&t.id===id);if(t&&!t.chest&&t.id===id)t.chest=c}
-  for(const t of L){const q=rolls[t.chest];if(!validGunAffixes(q))delete t.gunAffixes;else if(JSON.stringify(q)!==JSON.stringify(t.gunAffixes))t.gunAffixes=q}}
+  for(const t of L){const q=rolls[t.chest];if(!validGunAffixes(q))delete t.gunAffixes;else if(JSON.stringify(q)!==JSON.stringify(t.gunAffixes))t.gunAffixes=Object.freeze(q.map(Object.freeze))}}
  // a gun from before there were bonuses is given its own when the fight is loaded. Only they are written, the rest of the record is not touched. If that fails he has none yet, and the next write tries again
  settle(){try{const was=saved();if(!was||this.blind)return;const rolls=this.rolled(claimsIn(was),was);if(JSON.stringify(rolls)!==JSON.stringify(was.gunRolls??{}))localStorage.setItem(KEY,JSON.stringify({...was,gunRolls:rolls}));this.link(rolls)}catch{}}
  // Has this chest given what was in it?
