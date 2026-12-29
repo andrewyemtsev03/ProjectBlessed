@@ -98,9 +98,9 @@ class Bag extends Inventory{
  make(t){const A=this.A,F=this.F,w=F.world;if(this.kind(t.id)==='weapon'){/* what did not come a moment ago is not waited for a second time before the fight begins */const o=blank(F.hero.o.as,t.id,this.restored||!A.missing?.has(t.id));A.items.set(t.uid,o);return this.comes(t,o)}
   const B=A.bears;return relicBody(F.hero.o.as,this.relics.kit[t.id].body).then(o=>{B.bodies.set(t.uid,o);B.rest(t,o);enterItem(w,o);B.cards.pic(t.id)})}
  // its model is in, or it does not come: then the thing is his all the same, nothing that is written down knows of it
- comes(t,o){const A=this.A;return Promise.resolve(o.userData.ready).then(o=>{if(o)A.missing?.delete(t.id)}).catch(e=>A.miss?.(t.id,e)).then(()=>{if(A.items.get(t.uid)!==o)return;if(t.at)A.rest(t);else enterItem(this.F.world,o);this.hide();if(t.id==='thornblade')A.thorn?.fit?.()})}
+ comes(t,o){const A=this.A;return Promise.resolve(o.userData.ready).then(w=>{if(w)A.found?.(t.id);else A.miss?.(t.id);if(A.items.get(t.uid)!==o)return;if(t.at)A.rest(t);else enterItem(this.F.world,o);this.hide();if(t.id==='thornblade')A.thorn?.fit?.()})}
  // he takes up something that has no body: it is asked for again, for every one of that name, while he goes on
- mend(t){const A=this.A,L=A.hands.things.filter(q=>q.id===t.id).map(q=>[q,A.items.get(q.uid)]).filter(([,o])=>o?.userData.load&&!o.userData.full&&!o.userData.busy);for(const [q,o] of L){o.userData.load();this.comes(q,o)}}
+ mend(t){if(!t)return;const A=this.A,L=A.hands.things.filter(q=>q.id===t.id).map(q=>[q,A.items.get(q.uid)]).filter(([,o])=>o?.userData.load&&!o.userData.full&&!o.userData.busy);for(const [q,o] of L){o.userData.load();this.comes(q,o)}}
 }
 before.push(async F=>{const A=window.ARMS;if(!A)return;/* the stand-in hero has no hands for it */const json=await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json()),B=A.bag=new Bag(A,{weapons:json.weapons,relics:json.relics});
  await B.back()});

@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {arsenal,TwoHands,Burning,HANDS} from './weapons.js';import {blank,enterItem} from './held.js';import {measure} from './hit-force.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),R=Math.random,pn=()=>R()*2-1;
-export async function arm(F,o={}){const json=o.json||await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json());const kit=arsenal(json,F.hero.data.clips);/* loaded now, so that none comes late into his hand */const lost=[];await Promise.all(Object.keys(kit.weapons).filter(id=>!kit.weapons[id].scatter||ITEMS[id]).map(id=>F.hero.bring(id).catch(e=>{/* a spare whose model does not come stops nobody's fight. His torch is no spare */if(id==='torch')throw e;lost.push([id,e])})));const A=new Armed(F,kit,o);for(const q of lost)A.miss(...q);return A}
+export async function arm(F,o={}){const json=o.json||await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json());const kit=arsenal(json,F.hero.data.clips);/* loaded now, so that none comes late into his hand */const lost=[];await Promise.all(Object.keys(kit.weapons).filter(id=>!kit.weapons[id].scatter||ITEMS[id]).map(id=>F.hero.bring(id).then(o=>{/* a spare whose model does not come stops nobody's fight. His torch is no spare */if(o)return;if(id==='torch')throw Error('weapons: no model for '+id);lost.push(id)})));const A=new Armed(F,kit,o);for(const id of lost)A.miss(id);return A}
 
 import {ITEMS} from './held.js';import {discharge} from './scattergun.js';import {affords} from './chaos-weapon.js';import {bang} from './scattergun-fx.js';
 const MET={dent:'bell','wheel/oak':'wood',oak:'wood','hand/handhit':'glass'};
@@ -16,7 +16,9 @@ export class Armed{
  tell(k,d){for(const f of this.heard)f(k,d)}
 
  // the model of that weapon did not come: he is told in a few words, as soon as the fight is there to be seen
- miss(id,e){const F=this.F;this.missing.add(id);console.warn('weapons: no model for '+id+(e?.message?', '+e.message:''));if(this.telling)return;this.telling=true;const say=()=>{if(!F.ready)return setTimeout(say,100);this.telling=false;const n=[...this.missing].map(id=>this.kit.weapons[id].name);if(n.length)F.hud.caption(n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0],n.length>1?'They cannot be seen, their models did not load. They are safe and still work. Equip one again to retry':'It cannot be seen, its model did not load. It is safe and still works. Equip it again to retry',7)};setTimeout(say)}
+ miss(id){const F=this.F;this.missing.add(id);if(this.telling)return;this.telling=true;const say=()=>{if(!F.ready)return setTimeout(say,100);this.telling=false;const n=[...this.missing].map(id=>this.kit.weapons[id].name);if(n.length)F.hud.caption(this.told=n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0],n.length>1?'Unseen, but safe and still working. Equip one again to reload it':'Unseen, but safe and still working. Equip it again to reload it',6)};setTimeout(say)}
+ // it came after all: those words are no longer true
+ found(id){const h=this.F.hud;if(this.missing.delete(id)&&this.told&&h.shown===this.told)h.left=.01}
 
  /* ---- buttons (fight.js: Input) ---- */
  // mouse events, not pointer events: with one button down already, pressing the other sends no pointerdown
@@ -108,7 +110,7 @@ export class Armed{
  give(h,id){const H=this.hands,p=this.F.pos,b=this.F.hero;if(this.kit.weapons[id].hands==='two')h='r';const t=H.put(id,{x:p.x,y:p.y,z:p.z,yaw:0});H.take(h,p,t);if(b.kind(h)!==id||this.used(b.holds[h]))b.hold(h,id);/* the hero knows only the ground of a fight, not its place: a thing that was never on that ground has to be made ready for it here, or it is drawn black */enterItem(this.F.world,b.holds[h]);this.items.set(t.uid,b.holds[h]);this.dress()}
  used(o){for(const q of this.items.values())if(q===o)return true;return false}
  // a thing that lies in the world: put('dagger',{x,z,yaw}). What he carries himself and the rules do not know of yet is taken first
- async put(id,at){const F=this.F,b=F.hero,h=HANDS.find(h=>b.kind(h)===id&&!this.used(b.holds[h])),o=h?b.hold(h,null):blank(b.o.as,id,!this.missing.has(id));if(!h)await o.userData.ready?.catch(e=>this.miss(id,e));const t=this.hands.put(id,{...at,y:at.y??F.arena.y(at.x,at.z)??0});this.items.set(t.uid,o);this.rest(t);return t}
+ async put(id,at){const F=this.F,b=F.hero,h=HANDS.find(h=>b.kind(h)===id&&!this.used(b.holds[h])),o=h?b.hold(h,null):blank(b.o.as,id,!this.missing.has(id));if(!h&&!await o.userData.ready)this.miss(id);const t=this.hands.put(id,{...at,y:at.y??F.arena.y(at.x,at.z)??0});this.items.set(t.uid,o);this.rest(t);return t}
  // asked for in the middle of a strike it is done as soon as he can
  soon(fn){this.thorn?.cancel();if(this.free)return fn();this.ask={fn,t:.8}}
  // takes up what is nearest (or lays down what that hand holds): he goes to it, bends down, and at the moment his hand closes (his clip says when) it changes places
