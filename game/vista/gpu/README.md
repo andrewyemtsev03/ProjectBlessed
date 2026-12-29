@@ -39,6 +39,7 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 | `stone.js`, `bvh.js`, `wgsl/rays.wgsl` | A light copy of the place that rays can be traced through |
 | `probes.js`, `wgsl/probes*.wgsl`, `gi.wgsl` | Bounced light: a grid of points that look around with rays, a share of them every frame, plus near light from the screen |
 | `shadows.js`, `wgsl/shadow.wgsl` | Shadow maps in all directions for every lamp; still things are drawn once, moving things every frame. A swinging lantern draws only the boxes of the place each of its six faces can see |
+| `casters.js` | Which pieces of a moving thing (one link, one bone, one ribbon, one limb of the hero) a face of a lamp can see; only those are drawn into it. The maps come out the same, point by point |
 | `wgsl/light.wgsl` | All light on all surfaces |
 | `wgsl/mirror.wgsl`, `resolve.wgsl` | Reflections: over the screen first, through the traced copy where the screen ends |
 | `wgsl/medium.wgsl`, `medium-at.wgsl` | How thick haze, smoke and dust stand, worked out once per frame for a grid of 160 x 90 x 56 boxes |
@@ -49,6 +50,8 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 | `bend.js`, `wgsl/bend.wgsl` | The enemies' bodies, bent on the card (below) |
 | `view.js` | The stage of `gpu-view.html` (below) |
 | `foes/`, and the shaders named there | What an enemy needs of his own (below) |
+
+**What nobody can see is not worked out** (`Pipeline.spare()`, asked for by the shrine alone, main.js). `THIN` (mirror.wgsl): a film that would throw back less than 1.6 % of what it mirrors gets no ray, the soft light in the room stands in. `FAINT` (air.wgsl): a fire that hardly lights the air along a look is asked for at two places instead of seven. Another place may ask for it once its picture has been compared with and without.
 
 `gpu.html` maps `js/pipeline.js`, `js/material.js` and `js/shadows.js` to the files here. All other modules of `js/` are shared and must not use WebGL. `wgsl/skin.wgsl` does what `SKIN` in `js/hero.js` does: change both together.
 
