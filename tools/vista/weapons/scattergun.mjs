@@ -23,7 +23,7 @@ function setup(h='r',foes=[]){
  const s=start();assert.equal(s.hand,'l');
  assert.deepEqual(H.reached(p,group),[]);
  fire();fire();assert.deepEqual(shots,['chaosBlast']);{const w=A.word;assert.deepEqual([w.hand,w.muzzle,w.grip,w.face,w.range],['l',[.4,1.3,.5],[.3,1.2,.1],0,6]);assert.ok(Math.abs(w.half*2*180/Math.PI-72)<1e-9)}
- for(const b of log){assert.equal(b.goes,undefined,'no way of a blade');assert.ok(b.event&&b.way[1]>0,'forward, from the shot')}
+ for(const b of log){assert.equal(b.strike,log[0].strike,'one strike');assert.equal(b.event.alone,true);assert.equal(b.goes,undefined,'no way of a blade');assert.ok(b.event&&b.way[1]>0,'forward, from the shot')}
  assert.deepEqual(log.map(b=>b.target),['near','side','far']);
  assert.ok(log[0].dmg>log[1].dmg&&log[1].dmg>log[2].dmg);
  assert.ok(log[1].way[0]<0&&log[1].way[1]>0);
