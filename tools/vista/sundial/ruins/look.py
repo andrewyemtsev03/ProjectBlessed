@@ -1,0 +1,15 @@
+# Hidden still of high pieces, on the processor: look.py out.png w h camx,y,z tx,ty,tz fov piece[@x,y,z,turn]..  (sun low from the back left, as in the arena)
+import bpy,sys,os,math,numpy as np
+W=os.environ['W'];out,w,h,c,t,fov,*L=sys.argv[1:];w,h=int(w),int(h);c=[*map(float,c.split(','))];t=[*map(float,t.split(','))]
+bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=int(os.environ.get('SPP',12));S.cycles.use_denoising=True;S.render.threads_mode='FIXED';S.render.threads=int(os.environ.get('THR',8));S.render.resolution_x=w;S.render.resolution_y=h;S.view_settings.view_transform='AgX'
+bl=lambda p:(p[0],-p[2],p[1])
+m=bpy.data.materials.new('s');m.use_nodes=True;N=m.node_tree.nodes;b=N['Principled BSDF'];b.inputs['Roughness'].default_value=.9;v=N.new('ShaderNodeVertexColor');v.layer_name='Col';x=N.new('ShaderNodeMixRGB');x.blend_type='MULTIPLY';x.inputs[0].default_value=1;x.inputs[2].default_value=(.36,.29,.21,1);m.node_tree.links.new(v.outputs[0],x.inputs[1]);m.node_tree.links.new(x.outputs[0],b.inputs['Base Color'])
+for q in L:
+    n,_,a=q.partition('@');a=([*map(float,a.split(','))] if a else [])+[0]*5;d=np.load(f'{W}/high/{n}.npz');V,F,C=d['V'],d['F'],d['C'];P=np.c_[V[:,0],-V[:,2],V[:,1]]
+    me=bpy.data.meshes.new(n);me.vertices.add(len(P));me.vertices.foreach_set('co',P.ravel());me.loops.add(F.size);me.loops.foreach_set('vertex_index',F.ravel());me.polygons.add(len(F));me.polygons.foreach_set('loop_start',np.arange(0,F.size,3,dtype=np.int32));me.update();me.polygons.foreach_set('use_smooth',np.ones(len(F),bool))
+    k=me.color_attributes.new('Col','FLOAT_COLOR','POINT');k.data.foreach_set('color',np.c_[C,np.ones(len(C))].astype(np.float32).ravel());me.materials.append(m);o=bpy.data.objects.new(n,me);S.collection.objects.link(o);o.location=bl(a[:3]);o.rotation_euler=(math.radians(a[4]) ,0,math.radians(a[3]))
+bpy.ops.mesh.primitive_plane_add(size=400);g=bpy.context.object;s=bpy.data.materials.new('g');s.use_nodes=True;s.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.45,.27,.12,1);s.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=1;g.data.materials.append(s)
+from mathutils import Vector
+l=bpy.data.lights.new('sun','SUN');l.energy=6;l.color=(1,.78,.52);l.angle=.01;lo=bpy.data.objects.new('sun',l);S.collection.objects.link(lo);lo.rotation_euler=Vector(bl([float(v) for v in os.environ.get('SUN','.45,-.55,.7').split(',')])).to_track_quat('-Z','Y').to_euler()
+wd=bpy.data.worlds.new('w');S.world=wd;wd.use_nodes=True;wd.node_tree.nodes['Background'].inputs[0].default_value=(.55,.48,.42,1);wd.node_tree.nodes['Background'].inputs[1].default_value=.55
+cd=bpy.data.cameras.new('c');cd.sensor_fit='VERTICAL';cd.angle=math.radians(float(fov));co=bpy.data.objects.new('c',cd);S.collection.objects.link(co);co.location=bl(c);co.rotation_euler=(Vector(bl(t))-Vector(bl(c))).to_track_quat('-Z','Y').to_euler();S.camera=co;S.render.filepath=os.path.abspath(out);S.render.image_settings.file_format='JPEG' if out.endswith('jpg') else 'PNG';bpy.ops.render.render(write_still=True)
