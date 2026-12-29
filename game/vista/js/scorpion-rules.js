@@ -15,7 +15,7 @@ export const SCORPION={hp:1500,see:9.5,walk:3.1,turn:1.9,near:4.7/* so far from 
  snap:{to:5.8,off:.55,reach:5.9,from:1.6,half:.22,go:1.5/* it lunges */,wind:.80,lock:.30,out:.14,rest:.85,dmg:22,push:1,again:.72},
  rake:{to:5.2,off:.95,reach:5,near:1.2,from:1.05,wind:.95,lock:.38,out:.30,rest:.95,dmg:18,push:1,wide:.3/* radians of it that hurt at once */,again:.9/* never sooner than he can roll again */},
  lash:{to:5.2,off:1.15,reach:5.2,near:.9,from:1.95/* to either side of straight behind */,wind:1.05,lock:.42,out:.36,rest:1.05,dmg:22,push:1.4,wide:.3},
- sting:{from:2.2,to:7.2,side:.8,r:1.05,wind:1.1,lock:.38,out:.1,stuck:1.8,free:.7/* in sand */,pull:.45,dmg:14,push:.45},
+ sting:{from:2.2,to:7.2,side:.8,off:4.6,step:3.2/* m/s: that far from him it wants to stand */,most:5.3/* farther its tail does not reach */,r:1.05,wind:1.1,lock:.38,out:.1,stuck:1.8,free:.7/* in sand */,pull:.45,dmg:14,push:.45},
  venom:{last:4,every:.5,steps:[2,1]},/* the numbers of the serpent's burn: 12 in 4 seconds */
  pounce:{from:6,to:11.5,off:.6,every:6,wind:1,lock:.42,fly:.44,high:1.5,r:2.3,least:1.5,most:9,rest:1.15,dmg:26,push:1.6},
  charge:{from:6.3,to:12,off:.35,len:9,half:1.3,front:3.7,wind:1,lock:.42,speed:13,rest:1.15,dmg:26,push:1.7},
@@ -81,7 +81,7 @@ export class Scorpion{
   else if(S==='lashing'){this.across(h,W.lash,'lash');if(f.st>=W.lash.out){this.off();this.go('lashed')}}
   else if(S==='lashed'){if(f.st>=W.lash.rest)this.over()}
   /* the sting */
-  else if(S==='sting'){const A=W.sting,T=A.wind*w,locked=f.st>=T-A.lock;if(!locked){face=to;rate=1.8;const m=cl(d,A.from,A.to),a=f.face+cl(turn(to,f.face),-A.side,A.side);this.spot={x:f.x+Math.sin(a)*m,z:f.z+Math.cos(a)*m,r:A.r}}Object.assign(this.spot,{p:cl(f.st/T),locked});if(f.st>=T)this.strikes('stab')}
+  else if(S==='sting'){const A=W.sting,T=A.wind*w,locked=f.st>=T-A.lock;if(!locked){face=to;rate=1.8;const m=cl(d,A.from,A.most),a=f.face+cl(turn(to,f.face),-A.side,A.side);this.spot={x:f.x+Math.sin(a)*m,z:f.z+Math.cos(a)*m,r:A.r};/* it steps to where its tail reaches him over its own head */const o=d-A.off;if(Math.abs(o)>.1){const was={x:f.x,z:f.z},s=cl(o,-1,1)*A.step*dt;f.x+=dx/(d||1)*s;f.z+=dz/(d||1)*s;H.keep(f,f.r,was)}}Object.assign(this.spot,{p:cl(f.st/T),locked});if(f.st>=T)this.strikes('stab')}
   else if(S==='stab'){const A=W.sting,P=this.spot;if(f.st>=A.out){const stone=H.stone(P.x,P.z);if(!h.out&&hyp(h.x-P.x,h.z-P.z)<P.r+.2){if(h.dodge>=0)H.tell('through',{by:'sting'});else{const l=hyp(h.x-f.x,h.z-f.z)||1;if(H.wound((h.x-f.x)/l,(h.z-f.z)/l,{dmg:A.dmg,big:A.push,by:'sting',guard:false})){H.tell('hit',{by:'sting'});if(!H.hero().out)this.poisons()}}}this.spot=null;this.stuck={x:P.x,z:P.z,stone};this.len=stone?A.stuck:A.free;H.tell('struck',{x:P.x,z:P.z,stone});this.go('stuck',{stone})}}
   else if(S==='stuck'){if(this.stuck&&f.st>=this.len)this.stuck=null;if(f.st>=this.len+W.sting.pull)this.over()}
   /* the pounce: its forepaws come down on the place */
