@@ -24,7 +24,7 @@ const BANNED=new Set(['moth_lantern','moth-lantern']);/* the owner took it out o
 export const blocked=q=>!q.live?NO.yet:q.fallen?NO.fallen:q.state==='held'||q.state==='plunge'?NO.held:q.paused?NO.paused:q.phase?NO.bone:!q.free?NO.busy:null;
 
 // what everybody starts with beside the torch and the longsword in his hands
-const LOOSE=['dagger','dagger','thornblade','ember_step','stagger_ring','hanged_hand','stomp','giants_bone'];
+const LOOSE=['dagger','dagger','thornblade','ember_step','stagger_ring','hanged_hand','stomp','giants_bone','frost_bind'];
 export const STARTERS=['torch','longsword',...LOOSE];
 export class Inventory{
  constructor({hands,relics,names,refuse=()=>null,feet=()=>({x:0,y:0,z:0,yaw:0}),cells=CELLS}){Object.assign(this,{hands,relics,names,refuse,feet});this.bag=Array(cells).fill(null);/* each {kind,uid} */this.away=[];/* things this fight does not allow */this.over=[];/* ids there was no room for when they were read: written down again */this.n=0}

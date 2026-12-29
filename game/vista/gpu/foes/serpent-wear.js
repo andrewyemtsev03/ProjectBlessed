@@ -45,9 +45,11 @@ export class Wear{
   const sn=Math.sin(H.shown??H.yaw),cs=Math.cos(H.shown??H.yaw),at=bone=>this.p.setFromMatrixPosition(bone.matrixWorld).sub(H.p).multiplyScalar(H.modelScale||1).add(H.p);
   if(a.ice>.06){
    const p=at(H.b.Head),beat=(t%1.36)/1.36;
-   for(let i=fx.rate('exhale',beat<.39?48*a.ice:0,dt);i--;){
-    const v=1.75+R()*.85;
-    B.throw(MIST,p.x+.18*sn,p.y+.045,p.z+.18*cs,H.v.x*.38+sn*v+R()*.45-.225,.18+R()*.36,H.v.z*.38+cs*v+R()*.45-.225,.52+.24*R(),.22+.10*R())
+   // A thin stream out of the beak, strongest at first. It leaves low, so that
+   // it clears the mask when he looks into the camera, and opens as it slows.
+   for(let i=fx.rate('exhale',beat<.39?(16+26*a.ice)*(1.25-1.9*beat):0,dt);i--;){
+    const v=.7+R()*2.1-.9*beat;
+    B.throw(MIST,p.x+.24*sn,p.y+.01,p.z+.24*cs,H.v.x*.38+sn*v+R()*.6-.3,-.42+R()*.42,H.v.z*.38+cs*v+R()*.6-.3,.72+.50*R(),.17+.10*R())
    }
   }
   if(a.fire>0){
