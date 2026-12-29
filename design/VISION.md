@@ -9,7 +9,7 @@ The owner approved Ingrid’s detailed upper body on the snowy Bellwraith bridge
 
 ## Starting equipment and snowy shrine loot
 Owner wants every existing starting weapon and relic formerly scattered on the ground in every location to be in the hero's inventory. Keep the equipped loadout and saved items intact. No duplicate items on restart or switching locations. Keep intentional player drops and pickups functional. This overrides earlier starting item placements.
-Owner wants a hand-placed loot chest at the snowy shrine and a new original gothic hunting gun. Chest contents and firing behavior pending owner choice. Preserve the shrine, combat controls and visual style.
+Owner wants a hand-placed loot chest at the snowy shrine and a new original gothic hunting gun. The approved Pilgrim’s Coffer (design/approved/shrine-pilgrims-coffer.png) awards a diabolical one-handed gun, id pistol. Short-range crowd blast, automatic reload, no starter grant. U opens the chest when close and grants the gun directly to the bag once. Preserve claim state between fights, leave closed on grant failure. Five item rarities in order: Common, Uncommon, Rare, Mythic, Unique. Tier mechanics and gun tier awaiting owner. Preserve the shrine, combat controls and visual style.
 Owner likes the skeletons' appearance and behavior. Remove bell-like sounds on their kills. Aim for dry bone cracks, scatter and dull impacts. Preserve the Bellwraith's actual bell.
 
 ## Ground items
