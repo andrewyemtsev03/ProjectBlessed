@@ -1,5 +1,5 @@
 // The numbers behind the scorpion's warnings, without a browser:   node tools/vista/scorpion/tells.mjs
-import {Tells,JOINTS,HITS,OPS,TILES,TILE,SIDE,VENOM,CRATER,SCRAPE} from '../../../game/vista/js/scorpion-tells.js';import {readFileSync} from 'node:fs';
+import {Tells,JOINTS,HITS,OPS,TILES,TILE,SIDE,VENOM,CRATER,SCRAPE,PRINT} from '../../../game/vista/js/scorpion-tells.js';import {readFileSync} from 'node:fs';
 let bad=0;const ok=(s,v)=>{console.log((v?'ok   ':'FAIL ')+s);if(!v)bad++},near=(a,b,e=1e-5)=>Math.abs(a-b)<e,D=1/60,wgsl=readFileSync(new URL('../../../game/vista/gpu/wgsl/scorpion-at.wgsl',import.meta.url),'utf8');
 const sun={x:-.476,y:.438,z:-.763},T=new Tells({sun:()=>sun}),run=(n,f)=>{for(let i=0;i<n;i++){f?.(i);T.step(D)}},foot=p=>[p.x-sun.x/sun.y*p.y,p.z-sun.z/sun.y*p.y];
 ok('nothing to show at first',!T.any);
@@ -14,9 +14,11 @@ T.charge({x:2,z:2,yaw:Math.PI/2,half:1.35,len:9.9,p:1});ok('lane',T.inside(11,3.
 T.clear();T.lash({x:0,z:0,yaw:0,half:1.9,r0:.9,r1:5.2,p:1});ok('lash: flanks and rear, not in front',T.inside(0,4)&&T.inside(4,-1)&&T.inside(-4,-1)&&!T.inside(0,-4)&&!T.inside(0,.5));
 T.lash(null);T.pounce({x:3,z:4,r:2.4,p:1});ok('pounce: all round the spot, as far as it hurts',[0,1,2,3,4,5].every(a=>T.inside(3+2.3*Math.sin(a),4+2.3*Math.cos(a))&&!T.inside(3+2.5*Math.sin(a),4+2.5*Math.cos(a))));run(30,()=>T.pounce({x:3,z:4,r:2.4,p:1,locked:true}));ok('and stays while it flies',T.zone?.on);T.land({x:3,z:4,r:2.4,stone:true});ok('landing breaks slabs and ends the warning',T.hits.length===1&&!T.zone.on);T.clear();T.land({x:3,z:20,r:2.4});ok('in the dunes it only throws sand',T.hits.length===0&&T.ops.length===1);
 T.clear();run(22,i=>T.scrape({x:0,z:0,yaw:-1.35+i*.123,r0:1,r1:5,dir:1}));ok('scratches reach from step to step',T.ops.every(o=>o[3]!==SCRAPE||o[6]>=.123*3.8/2-.01));ok('never more work than the shader takes',T.ops.length<=OPS&&T.numbers()[3]<=OPS);
-T.clear();run(60,i=>T.burrow({x:-6+i*.105,z:3,yaw:Math.PI/2,speed:6.3,k:1}));ok('the ridge leaves its squares behind',T.tiles.size>=8&&T.tiles.size<40);
+T.clear();run(60,i=>T.wake({x:-6+i*.2167,z:3,yaw:Math.PI/2,speed:13,half:1.3}));ok('the wake leaves its squares behind',T.tiles.size>=8&&T.tiles.size<60);
+T.wake(null);T.clear();{const at=p=>foot({x:p[0],y:p[1],z:p[2]}),q=(p,locked)=>T.pounce({x:3,z:4,r:2.4,p,locked,bx:0,bz:-4});run(20,()=>q(.3,false));ok('leap: no shadow before the place is settled',!T.tail);const big=()=>Math.hypot(at(T.tail[9])[0]-at(T.tail[3])[0],at(T.tail[9])[1]-at(T.tail[3])[1]);q(.6,true);T.step(D);const a=big();run(26,()=>q(.9,true));const b=big();run(26,()=>q(1,true));const c=big(),m=at(T.tail[7]);ok('then it grows to her size, on the spot',a<b&&b<c&&c>3&&Math.hypot(m[0]-3,m[1]-4)<1.8);T.pounce(null);T.step(D);ok('and goes when she is down',!T.tail)}
+T.clear();T.foot({x:1,z:2,yaw:.4,k:.6});ok('a step leaves a print',T.ops.at(-1)[3]===PRINT&&!T.tiles.size);
 {const t=T.t,o=T.owed;T.step(0);T.step(NaN);ok('nothing moves in a pause',T.t===t&&T.owed===o)}
-T.taken();T.burrow(null);run(60*11);ok('all sand is gone in the end',!T.any&&!T.tiles.size);
-T.sting({x:NaN,z:undefined,p:3,r:-1});T.sweep({});T.swell({x:1,z:1,p:.5});T.wake({x:0,z:0,yaw:NaN});T.step(D);ok('odd numbers do not reach the card',T.numbers().every(Number.isFinite));
+T.taken();run(60*16);ok('all sand is gone in the end',!T.any&&!T.tiles.size);
+T.sting({x:NaN,z:undefined,p:3,r:-1});T.sweep({});T.foot({});T.pounce({x:NaN,locked:true});T.wake({x:0,z:0,yaw:NaN});T.step(D);ok('odd numbers do not reach the card',T.numbers().every(Number.isFinite));
 for(let i=0;i<12;i++)T.hits.length<9&&T.struck({x:i,z:0});ok('at most '+HITS+' cracks',T.hits.length===HITS);T.clear();ok('reset leaves nothing, and wipes the map',!T.any&&T.numbers()[2]===1&&T.numbers()[23]===0);
 console.log(bad?bad+' failed':'all well');process.exit(bad?1:0);
