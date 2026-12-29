@@ -267,7 +267,7 @@ Pictures: `tools/vista/gpu/shots/glassworks-*.jpg`.
 
 **Light.** One big lantern on a chain (`middle` in `anchors.json`, 4.25 m up) throws the shadows of the six outwards over the boards; the small ones on the walls only make pools, or they would wash those shadows out. Strengths: `K` in `place-ringers.js`.
 
-**Told to the sound** (`['detail', name, position]`, iron, wood and hemp only; none of them has a sound yet. `sound.js` knows the place, but only the torch and the stone of the stair are heard): `clock_tick`, `clock_tock`, `clock_ratchet`, `rope_creak`, `body_brushed`, `body_struck`, `body_knocks`.
+**Told to the sound** (`['detail', name, position]`, iron, wood and hemp only; their sounds are in `snd/ringers/`, played by `sound.js`, and the main thing in there is the clock): `clock_tick`, `clock_tock`, `clock_ratchet`, `rope_creak`, `body_brushed`, `body_struck`, `body_knocks`.
 
 **What to look at:** `gpu.html?place=ringers&view=` `picture middle north east south west south_east under door landing stair passage room ceiling arch shutters clock floor steps dead dead2 dead3 dead4 dead5 fight`.
 

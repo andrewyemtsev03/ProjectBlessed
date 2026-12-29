@@ -15,7 +15,7 @@ def untune(x, over=5., n=2048, wide=41, slow=5):
     """nothing in it may hold a note: whatever stands more than `over` dB above the octave around it for longer than a moment is pressed down to that, frame by frame, so sliding squeaks go too"""
     h = n//4; w = np.sqrt(np.hanning(n+1)[:n]); y = np.pad(x, (n, n+h)); F = np.fft.rfft(np.lib.stride_tricks.sliding_window_view(y, n)[::h]*w, axis=1); P = 20*np.log10(np.abs(F)+1e-9)
     for _ in range(2):
-        S = 10*np.log10(uniform_filter1d(10**(P/10), slow, axis=0)+1e-12); f = np.arange(F.shape[1]); m = median_filter(S, size=(1, wide), mode='nearest')
+        S = 10*np.log10(uniform_filter1d(10**(P/10), slow, axis=0).clip(0)+1e-12); f = np.arange(F.shape[1]); m = median_filter(S, size=(1, wide), mode='nearest')
         low = np.array([np.median(S[:, max(0, i-max(2, i//3)):i+max(3, i//2)+1], 1) for i in range(1, 40)]).T; m[:, 1:40] = low; cutdb = (S-m-over).clip(0); P = P-cutdb; F = F*10**(-cutdb/20)
     o = np.zeros(len(y)); q = np.fft.irfft(F, n, axis=1)*w
     for i, r in enumerate(q): o[i*h:i*h+n] += r
