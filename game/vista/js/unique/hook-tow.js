@@ -9,13 +9,14 @@ const pa=new THREE.Vector3(),pb=new THREE.Vector3(),sa=new THREE.Vector3(),qa=ne
 export const towing=F=>F.him.W?.throw&&F.him.kill&&F.him.walks?new Tow(F):null;
 class Tow{
  constructor(F){this.F=F;const M=this.M=F.him,W=M.W;this.all=new Set();this.on=null;this.buf=new Float64Array(300);const T=this;
-  const walks=M.walks.bind(M),meet=M.meet.bind(M),kill=M.kill.bind(M),go=M.go.bind(M),bowled=M.bowled.bind(M),reset=M.reset.bind(M),step=W.step.bind(W),move=W.move.bind(W);
+  const walks=M.walks.bind(M),meet=M.meet.bind(M),kill=M.kill.bind(M),go=M.go.bind(M),bowled=M.bowled.bind(M),reset=M.reset.bind(M),falls=M.falls.bind(M),step=W.step.bind(W),move=W.move.bind(W);
   M.walks=(q,dt)=>{if(q.tow)return;walks(q,dt);if(q.wakes)T.gathers(q,dt)};
   M.meet=dt=>{const up=M.up;M.up=up.filter(q=>!q.tow);meet(dt);M.up=up};
   M.go=(q,s,o)=>{if(!q.tow)go(q,s,o)};
   M.bowled=(q,h)=>{if(!q?.tow)bowled(q,h)};
   M.kill=(q,h)=>{const t=q.tow;q.wakes=null;if(t){T.all.delete(q);q.tow=null;W.drop(t.B);T.plain(q)}kill(q,h);if(t)T.on?.('lost',q)};
   M.reset=()=>{T.all.clear();reset()};
+  /* a dragged one strikes the ground with every bone, over and over: one small burst of snow or sand when he lies at the hero's feet and none on the way, or in full sun nobody sees him lie there */M.falls=(what,d)=>{const q=[...T.all].find(q=>q.tow.B===d.body);if(!q)return falls(what,d);const t=q.tow,own=Object.hasOwn(M,'snow'),snow=M.snow;M.snow=(x,y,z,k,dx=0,dz=0)=>{if(t.dust||t.mode!=='down')return;t.dust=true;snow.call(M,x,y,z,k*.2,dx,dz)};try{falls(what,d)}finally{if(own)M.snow=snow;else delete M.snow}};
   W.move=b=>{if(b.pull)b.pull(b);move(b)};
   W.step=dt=>{step(dt);for(const q of [...T.all])T.lies(q,dt)}}
  who(g){const q=g?.q;return q&&q.lives&&q.stands&&!q.iced&&!q.tow&&q.state!=='sink'?q:null}
@@ -26,12 +27,12 @@ class Tow{
  middle(B,P=TRUNK){let x=0,y=0,z=0;for(let i=P.at;i<P.at+P.n;i++){x+=B.x[i*3];y+=B.x[i*3+1];z+=B.x[i*3+2]}return[x/P.n,y/P.n,z/P.n]}
  mid(q){return q.tow?this.middle(q.tow.B):[q.x,q.y+1.2,q.z]}
  low(q){const x=q.tow.B.x;let y=1e9;for(let i=1;i<x.length;i+=3)y=Math.min(y,x[i]);return y}
- haul(q,to,sec){const t=q.tow;if(!t||t.mode!=='strung')return;const c=this.middle(t.B);Object.assign(t,{mode:'haul',t:0,sec,from:c,to:[to[0],(this.F.arena.y(to[0],to[1])??q.y)+.46,to[1]],metres:Math.hypot(to[0]-c[0],to[1]-c[2])})}
+ haul(q,to,sec,via=null){const t=q.tow;if(!t||t.mode!=='strung')return;const c=this.middle(t.B);Object.assign(t,{mode:'haul',t:0,sec,from:c,to:[to[0],(this.F.arena.y(to[0],to[1])??q.y)+.46,to[1]],metres:Math.hypot(to[0]-c[0],to[1]-c[2]),via,turn:via?(a=>a/(a+Math.hypot(to[0]-via[0],to[1]-via[1])))(Math.hypot(via[0]-c[0],via[1]-c[2])):0})}
  drop(q,open=.5){const t=q.tow;if(!t||t.mode==='down')return;t.mode='down';t.t=0;t.open=open}
  // every small step of thrown.js: his chest goes where the chain has it, everything else of him only hangs on it
  pull(q,t,b){t.t+=TICK;const c=this.middle(b);let P,V,k=.5;
   if(t.mode==='strung'){/* swept along a little, then he hangs over the chain */const e=1-Math.exp(-t.t*7);P=[t.from[0]+t.way[0]*.55*e,t.y+mix(1.25,.92,e),t.from[2]+t.way[1]*.55*e];V=[t.way[0]*3.85*(1-e),0,t.way[1]*3.85*(1-e)];k=.22;if(t.t>1.2)this.drop(q)}
-  else if(t.mode==='haul'){const u=t.t/t.sec,s=haul(u),s1=haul(u+TICK/t.sec),at=s=>[mix(t.from[0],t.to[0],s),mix(t.from[1],t.to[1],s*s)+Math.min(.42,.10*t.metres)*4*s*(1-s)*.8,mix(t.from[2],t.to[2],s)];P=at(s);const n=at(s1);V=n.map((v,i)=>(v-P[i])/TICK);if(u>=1){/* he is there: what is left of his way he slides out */const x=b.x,o=b.o;for(let i=0;i<b.n*3;i+=3)for(const a of [0,2])o[i+a]=x[i+a]-(x[i+a]-o[i+a])*.22;t.mode='down';t.t=0;t.open=HOOK.open;this.on?.('lands',q);return}}
+  else if(t.mode==='haul'){const u=t.t/t.sec,s=haul(u),s1=haul(u+TICK/t.sec),on=(i,j,s)=>!t.via?mix(t.from[i],t.to[i],s):s<t.turn?mix(t.from[i],t.via[j],s/t.turn):mix(t.via[j],t.to[i],(s-t.turn)/(1-t.turn)),at=s=>[on(0,0,s),mix(t.from[1],t.to[1],s*s)+Math.min(.42,.10*t.metres)*4*s*(1-s)*.8,on(2,1,s)];P=at(s);const n=at(s1);V=n.map((v,i)=>(v-P[i])/TICK);if(u>=1){/* he is there: what is left of his way he slides out */const x=b.x,o=b.o;for(let i=0;i<b.n*3;i+=3)for(const a of [0,2])o[i+a]=x[i+a]-(x[i+a]-o[i+a])*.22;t.mode='down';t.t=0;t.open=HOOK.open;this.on?.('lands',q);return}}
   else{/* not into the hero */const p=this.F.pos,x=b.x,o=b.o;for(let i=0;i<b.n;i++){const a=i*3,dx=x[a]-p.x,dz=x[a+2]-p.z,d=Math.hypot(dx,dz)||1e-6;if(d<.62&&x[a+1]<p.y+1){const m=(.62-d)*.06;x[a]+=dx/d*m;x[a+2]+=dz/d*m;o[a]+=(x[a]-o[a])*.12;o[a+2]+=(x[a+2]-o[a+2])*.12}}return}
   const x=b.x,o=b.o,set=(R,k)=>{for(let i=R.at;i<R.at+R.n;i++)for(let a=0;a<3;a++){const j=i*3+a,v=(V[a]+(P[a]-c[a])*22)*TICK;o[j]=x[j]-((x[j]-o[j])*(1-k)+v*k)}};set(TRUNK,k);set(HIPS,k*.4)}
  // once a picture, after the bodies have moved

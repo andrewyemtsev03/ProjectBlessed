@@ -25,6 +25,11 @@
 | `same.mjs` | compares the clips of two `hero.glb` key by key |
 | `test.html` | him alone under one warm light, every clip and the live hero. `npx --yes http-server . -p 8131 -c-1` in the repository, then http://127.0.0.1:8131/tools/vista/hero/test.html |
 | `feet.mjs` | checks that standing feet stand still, fails when they slide or the browser warns |
+| `walksword.mjs` | the legs under a longsword cut struck while he walks (`js/sword-footwork.js`, `hero.walkSword`): every way against every aim, chains, turns, stops, a stair; fails when a foot slides, a leg jumps or the blade leaves its path. `node tools/vista/hero/walksword.mjs [part of a name] [--trace]` (2 s, no browser) |
+| `walkswordsteps.mjs` | the steps heard under those cuts against the steps he really takes, at 60 and 30 pictures a second: fails on a silent step, a step heard twice or without a boot on the ground, or when sound, print and snow do not go together. `node tools/vista/hero/walkswordsteps.mjs [part of a name] [--trace] [--show]` (2 s, no browser) |
+| `nopicture.mjs` | runs `js/hero.js` in plain Node, without browser or graphics card, for the two above; `HERO_JS=<file>` tries another hero.js |
+| `walkswordlook.mjs` | strips, comparisons and a film of the same in the real fight: `node tools/vista/hero/walkswordlook.mjs <folder> [part ...] [--near] [--before] [--film]` (15 s each) |
+| `moves/` | sprint cut, roll cut and turning cut (`?moves=1`): their poses, the maker of their clips, checks and films: [moves/README.md](moves/README.md) |
 | `moves.mjs` | checks the moves: lengths, events once and in time at 22 to 144 frames a second, no jumps when chained |
 | `shot.mjs`, `film.mjs` | pictures of the test page or the Vista, film of the Vista, headless |
 
