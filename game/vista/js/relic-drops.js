@@ -27,9 +27,14 @@ const CSS=`
 #fight #relic-drops .near kbd{display:block}
 #relic-drops .plate{transition:opacity .14s}
 #fight #relic-drops .behind{opacity:.24}
-#fight #relic-drops .tag span{position:absolute;right:100%;top:-1px;margin:0;padding:4px 2px 4px 6px;background:#151210f5;border:1px solid #85704e}
+#fight #relic-drops .tag span{position:absolute;right:100%;bottom:-1px;margin:0;padding:4px 2px 4px 6px;background:#151210f5;border:1px solid #85704e}
 #fight #relic-drops [hidden]{display:none}
-#fight #relic-drops .stem{bottom:0}`;
+#fight #relic-drops .stem{bottom:0}
+/* The last 16px below the plates are always free, even at the nearest edge. */
+#fight.loot #hands.tucked{bottom:0;height:16px;align-items:center;background:linear-gradient(90deg,transparent,#100d09ed 24% 76%,transparent)}
+#fight.loot #hands.tucked .slot{font-size:16px;line-height:12px;padding-bottom:4px}
+#fight.loot #hands.tucked .mouse{width:11px;height:13px;margin-bottom:1px}
+#fight.loot #hands.tucked u{height:6px}`;
 
 // Only a new drop chooses a row. Work upwards from its pin, leaving
 // the other drops in their original rows even if one is later picked up.
@@ -71,18 +76,23 @@ export function groundLabels(B){
  }
  function prompt(d,near,pickup){
   const {t,plate}=d;
-  if(d.relic){plate.classList.toggle('near',pickup===t);d.extra=pickup===t?23:0;return}
+  if(d.relic){
+   plate.classList.toggle('near',pickup===t);
+   if(pickup!==t)d.extra=0;else if(!d.extra||!d.w)d.extra=plate.firstChild.offsetWidth;
+   return
+  }
   const l=near?.l===t,r=near?.r===t,two=H.kit.weapons[t.id].hands==='two';
   const key=(code,text)=>'<kbd>'+code+'</kbd><em>'+text+'</em>';
   const html=!l&&!r?'':two?key('E','both hands'):
    (l?key('Q',H.l.thing?'swap left':'left hand'):'')+(r?key('E',H.r.thing?'swap right':'right hand'):'');
-  if(plate.keys===html)return;
+  if(plate.keys===html){if(html&&!d.w)d.extra=plate.lastChild.offsetWidth;return}
   plate.keys=html;plate.classList.toggle('reach',!!html);plate.querySelector('span')?.remove();
   if(html){const span=document.createElement('span');span.innerHTML=html;plate.append(span)}
   d.extra=html?plate.lastChild.offsetWidth:0
  }
  function draw(d,placed){
-  if(!d.w){const rect=d.plate.getBoundingClientRect();d.w=rect.width;d.h=rect.height}
+  // When the font scales with the viewport, keep the bottom attached to its stem.
+  if(!d.w){const rect=d.plate.getBoundingClientRect();d.dy+=Math.ceil(d.h)-Math.ceil(rect.height);d.w=rect.width;d.h=rect.height}
   const {x,y,plate,mark}=d,left=x+d.dx,top=y+d.dy,right=left+d.w,bottom=top+d.h;
   mark.style.transform='translate('+x+'px,'+y+'px)';
   plate.style.transform='translate('+left+'px,'+top+'px)';
@@ -95,7 +105,29 @@ export function groundLabels(B){
   }
   plate.classList.toggle('behind',behind);mark.style.opacity=behind?.24:1
  }
- const measure=()=>{for(const d of labels.values())d.w=0};
+ // Test against the normal row, never its displaced bounds. Leave a little
+ // extra room on return so camera shake at the edge can't toggle it every frame.
+ let home,sheet,tucked=false;
+ function controls(off){
+  const box=W.box,side=document.body.classList.contains('sheet');
+  // On small screens the bottom edge belongs to the page's own key panel.
+  if(off||innerWidth<=930){
+   if(tucked){box.classList.remove('tucked');tucked=false;W.look_=0}
+   return
+  }
+  if(!home||sheet!==side){
+   box.classList.remove('tucked');tucked=false;sheet=side;
+   home=box.getBoundingClientRect();W.look_=0
+  }
+  const gap=tucked?12:4;
+  let hit=false;
+  for(const d of labels.values())if(d.plate.on){
+   const [l,t,r,b]=d.plate.rect;
+   if(l-d.extra<home.right+gap&&r>home.left-gap&&t<home.bottom+gap&&b>home.top-gap){hit=true;break}
+  }
+  if(hit!==tucked){box.classList.toggle('tucked',tucked=hit);W.look_=0}
+ }
+ const measure=()=>{home=null;for(const d of labels.values())d.w=0};
  addEventListener('resize',measure);document.fonts.ready.then(measure);
  B.layout=()=>{
   const off=F.fallen||F.rig.mode!=='game'||document.body.classList.contains('bare');
@@ -121,5 +153,6 @@ export function groundLabels(B){
   // The lowest pin takes the bottom row. Uids break ties in each family.
   fresh.sort((a,b)=>b.y-a.y||a.relic-b.relic||a.t.uid-b.t.uid);
   for(const d of fresh){pin(d,placed);draw(d,placed)}
+  controls(off)
  }
 }
