@@ -52,7 +52,7 @@ export class Armed{
 
  /* ---- a strike begins (fight.js: begin) ---- */
  // turns to the cursor, leans toward something worth hitting, steps just far enough for this weapon to reach it
- begin(s){this.F.him.adjustSwing?.(s);const F=this.F,p=F.pos,I=F.input,free=!I.seen,U=F.rule.LUNGE,/* walking he has no lunge to come to anybody with: he turns only to whom the blade reaches from here */only=Math.hypot(...(F.want||[0,0]))>.05&&F.walkable(s)?s.reach:9;let a0=Math.atan2(F.aim.x-p.x,F.aim.z-p.z),t=null,best=9;if(free&&!F.auto)a0=F.face;const from=a0;
+ begin(s){this.F.him.adjustSwing?.(s);const F=this.F,/* the stages of a pair's move are one move: steered once, no lunge of a later one either */on=s.how==='stage'&&!!F.sw?.steered&&F.walkable(s)&&(s.steered=true),p=F.pos,I=F.input,free=!I.seen,U=F.rule.LUNGE,/* walking he has no lunge to come to anybody with: he turns only to whom the blade reaches from here */only=on||Math.hypot(...(F.want||[0,0]))>.05&&F.walkable(s)?s.reach:9;let a0=Math.atan2(F.aim.x-p.x,F.aim.z-p.z),t=null,best=9;if(free&&!F.auto)a0=F.face;const from=a0;
   const look=(x,z,r,far,wide)=>{const d=Math.hypot(x-p.x,z-p.z),to=Math.atan2(x-p.x,z-p.z),o=Math.abs(diff(to,from));if(d<Math.min(far,only+r)&&(o-.35<wide||d<1.5&&Math.hypot(x-F.aim.x,z-F.aim.z)<1.1||free)){const k=o+d*.25;if(k<best){best=k;t={x,z,r};a0=to}}};
   if(!s.gun){for(const m of this.targets())look(m.x,m.z,m.r,3.4+m.r,.55);const b=F.him.thing();if(b)look(b.x,b.z,0,3.4,.55)}
   const going=F.vel[0]*Math.sin(a0)+F.vel[1]*Math.cos(a0),gap=t?Math.hypot(t.x-p.x,t.z-p.z)-t.r-s.stand:9,[most,run,still]=s.steps,P=U.most/1.7;
