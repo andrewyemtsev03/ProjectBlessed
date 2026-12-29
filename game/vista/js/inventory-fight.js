@@ -46,7 +46,7 @@ class Bag extends Inventory{
  // One synchronous replacement of the whole record, so the bag and what chests have given are written together or not at all.
  // Another window may have written since this one read: its bag is replaced by this one, but what is written of chests is never taken back, whoever writes and whatever extra says. A weapon that is missing from the bag for it comes back at the next load (start).
  // No cross-tab locking: two windows that write in the very same moment are not kept apart.
- // rolls: {chest id: the bonuses of the gun it gave}, beside the claims and in the same moment. What is written there stands; only a gun without any (given before there were such) is given some. from: {chest id: where its gun is, 'l', 'r' or the cell}, so that two guns of one name do not change their bonuses
+ // gunRolls: {chest id: the bonuses of the gun it gave}, beside the claims (never in them: an older page knows only names there) and in the same moment. What is written there stands, also what this page cannot read (a later or a damaged one): that is left as it is, and the gun is a plain one. Only a gun with nothing there (given before there were bonuses) is given some. gunFrom: {chest id: where its gun is, 'l', 'r' or the cell}, so that two guns of one name do not change their bonuses
  // extra: fields to be written along with it. claimed: {chest id: weapon id}, added to those there. True if it is written. False, and nothing is touched, if what is there cannot be looked at
  write(extra={}){
   if(off||!this.restored)return false;
@@ -54,7 +54,7 @@ class Bag extends Inventory{
    const was=saved(),there=claimsIn(was);this.claims={...this.claims,...there};
    // he plays with the bare kit because his save could not be read: it is there after all, and worth more than this
    if(this.blind&&was)return false;
-   const claimed={...plain(was?.claimed),...this.claims,...claimsIn(extra),...there},rolls=this.rolled(claimsIn({claimed}),was),next={v:1,...was,...extra,...this.store(),claimed,...(Object.keys(rolls).length?{rolls,from:this.from()}:{})};
+   const claimed={...plain(was?.claimed),...this.claims,...claimsIn(extra),...there},rolls=this.rolled(claimsIn({claimed}),was),next={v:1,...was,...extra,...this.store(),claimed,...(Object.keys(rolls).length?{gunRolls:rolls,gunFrom:this.from()}:{})};
    localStorage.setItem(KEY,JSON.stringify(next));
    this.blind=false;this.claims=claimsIn(next);this.link(rolls);
    return true;
@@ -62,15 +62,15 @@ class Bag extends Inventory{
  }
  gun(id){return!!this.names.weapons[id]?.scatter}
  // the bonuses of all that chests have given: as they are written, else as this window knows them, else new ones. Nobody has them yet: link, when they are written down
- rolled(claims,was){const out={...plain(was?.rolls)};for(const [c,id] of Object.entries(claims))if(this.gun(id)){if(!validGunAffixes(out[c]))out[c]=validGunAffixes(this.rolls[c])?this.rolls[c]:rollGunAffixes();this.rolls[c]=out[c]}return out}
+ rolled(claims,was){const there=was?.gunRolls??{};if(!plain(there))return there;const out={...there};for(const [c,id] of Object.entries(claims))if(this.gun(id)){out[c]??=this.rolls[c]??rollGunAffixes();if(validGunAffixes(out[c]))this.rolls[c]=out[c]}return out}
  guns(){return[...this.hands.things,...this.away].filter(t=>this.gun(t.id))}
  from(){const q={};for(const t of this.guns())if(t.chest){const c=this.where(t),at=t.hand||(c<0?null:c);if(at!==null)q[t.chest]=at}return q}
- // each gun has its chest (thing.chest) and the bonuses of it: first by where it was written to be, the rest one after the other. An array that says the same is left as it is
+ // each gun has its chest (thing.chest) and the bonuses of it: first by where it was written to be, the rest one after the other. He has what is written and nothing else; an array that says the same is left as it is
  link(rolls,from){const L=this.guns(),open=Object.entries(this.claims).filter(([c,id])=>this.gun(id)&&!L.some(t=>t.chest===c)),at=p=>p==='l'||p==='r'?this.hands[p].thing:this.thing(this.bag[p]);
   for(const near of [true,false])for(const [c,id] of open){if(L.some(t=>t.chest===c))continue;const t=near?at(plain(from)?.[c]):L.find(t=>!t.chest&&t.id===id);if(t&&!t.chest&&t.id===id)t.chest=c}
-  for(const t of L){const q=rolls[t.chest];if(validGunAffixes(q)&&JSON.stringify(q)!==JSON.stringify(t.gunAffixes))t.gunAffixes=q}}
+  for(const t of L){const q=rolls[t.chest];if(!validGunAffixes(q))delete t.gunAffixes;else if(JSON.stringify(q)!==JSON.stringify(t.gunAffixes))t.gunAffixes=q}}
  // a gun from before there were bonuses is given its own when the fight is loaded. Only they are written, the rest of the record is not touched. If that fails he has none yet, and the next write tries again
- settle(){try{const was=saved();if(!was||this.blind)return;const rolls=this.rolled(claimsIn(was),was);if(JSON.stringify(rolls)!==JSON.stringify(was.rolls??{}))localStorage.setItem(KEY,JSON.stringify({...was,rolls}));this.link(rolls)}catch{}}
+ settle(){try{const was=saved();if(!was||this.blind)return;const rolls=this.rolled(claimsIn(was),was);if(JSON.stringify(rolls)!==JSON.stringify(was.gunRolls??{}))localStorage.setItem(KEY,JSON.stringify({...was,gunRolls:rolls}));this.link(rolls)}catch{}}
  // Has this chest given what was in it?
  claimed(chest){return Object.hasOwn(this.claims,chest)}
  // A chest's weapon straight into the bag, once for ever. True only when bag and claim are both saved. On false nothing at all has changed, and the chest stays shut.
@@ -89,7 +89,7 @@ class Bag extends Inventory{
   const here=n([...this.hands.things,...this.away].map(t=>t.id))+n(this.over),there=n([l,r===l&&this.names.weapons[id]?.hands==='two'?null:r,...list(bag),...list(over)]);return Math.max(here,there)>n(Object.values(this.claims))}
  read(){if(off)return null;try{return saved()}catch{return null}}
  async back(){const A=this.A;if(!off){
-   let was=null;try{was=saved()}catch{this.blind=true}this.claims=claimsIn(was);const q=this.start(was,Object.values(this.claims));this.link(plain(was?.rolls)||{},was?.from);
+   let was=null;try{was=saved()}catch{this.blind=true}this.claims=claimsIn(was);const q=this.start(was,Object.values(this.claims));this.link(was?.gunRolls??{},was?.gunFrom);
    // With a full save even a default hand item may have gone into overflow.
    for(const [uid,o] of A.items)if(!this.hands.things.some(t=>t.uid===uid)){o.removeFromParent();o.visible=false;A.items.delete(uid)}
    await Promise.all(q.made.map(t=>this.make(t)));
