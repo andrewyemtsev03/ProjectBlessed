@@ -7,7 +7,7 @@
 //  dust     clouds with a sunny and a shaded side (scorpion-dust.wgsl), and the coarse grains that fly out of them
 // No light is added anywhere. The renderer is not changed: the two passes over the G-buffer hang themselves behind frost.coat of this one world. While there is nothing to show no pass runs.
 import * as THREE from 'three';import {float,mix,normalize,smoothstep,vec3} from 'three/tsl';import {frame} from '../frame.js';import {surface} from '../material.js';import {Tells,SIDE,TILE,TILES,DIAL,num,ss} from '../../js/scorpion-tells.js';
-export const FILES=['scorpion-at','scorpion-map','scorpion-sand','scorpion-floor','scorpion-shade','scorpion-dust'];
+export const FILES=['scorpion-at','scorpion-map','scorpion-sand','scorpion-floor','scorpion-shade','sundial-lit','scorpion-dust'];
 const N=1024,MANY=160/* squares of sand at once */,H='rgba16float',R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2,PUFFS=8192,SLABS=24,CHIPS=40,some=n=>{const m=n|0;return m+(R()<n-m?1:0)};
 // a broken piece of paving: a crooked slab, thinner to one side, flat underneath, its broken edge rough
 const piece=(q,flat,torn=.06)=>{const rnd=()=>(q=(q*16807)%2147483647)/2147483647,P=[],top=[],low=[],L=.42+.16*rnd(),W=.28+.14*rnd(),C=.12+.22*rnd();/* cut square once, one corner gone, the edges bitten */const O=[[-L,-W],[L*(1-C*2),-W],[L*(1-C*.5),-W*(1-C*2)],[L,W*.1],[L*.94,W],[0,W*(.9+.2*rnd())],[-L*(.92+.1*rnd()),W],[-L,0]],n=O.length;for(let i=0;i<n;i++){const x=O[i][0]+torn*(rnd()-.5),z=O[i][1]+torn*(rnd()-.5),h=flat*(.85+.3*rnd());top.push([x*.97,h/2,z*.97]);low.push([x*(.80+.22*rnd()),-h/2,z*(.80+.22*rnd())])}

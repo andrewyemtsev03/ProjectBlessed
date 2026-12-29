@@ -1,5 +1,5 @@
 //#use sprite
-//#use scorpion-at
+//#use scorpion-at sundial-lit
 // Clouds of dust. Each is a ball of torn sand with a sunny and a shaded side: against the sun it stands dark with a bright rim on top, as dust does, and never shines by itself. It is exactly as bright as sand of its colour in the same sun
 @bind var<storage,read> U:array<vec4f>;// place, born | way, size | life, how thick, a random number, 1 = a single coarse grain, 2 = a drop of venom
 struct ScD{@builtin(position) p:vec4f,@location(0) u:vec2f,@location(1) @interpolate(flat) k:vec4f,@location(2) @interpolate(flat) l:vec4f}
@@ -7,4 +7,4 @@ struct ScD{@builtin(position) p:vec4f,@location(0) u:vec2f,@location(1) @interpo
  o.p=P;o.u=q;o.k=vec4f(c.z,r,u,P.w);o.l=vec4f(moonTap(p+vec3f(0.,.1,0.)),thin*c.y*pow(1.-u,1.3)*smoothstep(0.,.07,u),0.,0.);return o;}
 @fragment fn fDust(o:ScD)->@location(0) vec4f{let d=length(o.u);if(d>=1.){discard;}if(o.l.z>.5){let a=o.l.y*smoothstep(1.,.45,d);if(behind(o.p)<o.k.w){discard;}return vec4f(select(SC_SAND*(.6+.7*o.k.x),vec3f(.050,.052,.012),o.l.z>1.5)*F.uMoonCol/PI*(.10+.40*o.l.x)*a,a);}let s=o.k.x*6.28+o.k.z*(o.k.x-.5)*2.;let w=vec2f(o.u.x*cos(s)-o.u.y*sin(s),o.u.x*sin(s)+o.u.y*cos(s));let c1=cloud3(vec3f(w*.21+o.k.x*3.,o.k.x*5.+o.k.z*.16));let c2=cloud3(vec3f(w*.58+o.k.x*7.,o.k.x*2.+o.k.z*.28));let n=c1.r*.6+c2.g*.4;
  let f=smoothstep(.14+.34*o.k.z,.72,n+(1.-d)*.55-.16)*smoothstep(1.,.40,d);let a=o.l.y*f*sat((behind(o.p)-o.k.w)/(o.k.y*.8+.02));if(a<.003){discard;}
- let N=normalize(right()*(o.u.x+(c1.g-.5)*1.3)+upw()*(o.u.y+(c2.r-.5)*1.3)-fwd()*sqrt(max(0.,1.-d*d)));let sun=F.uMoonCol/PI*(.13+.74*sat(dot(N,F.uMoonDir)*.62+.30))*mix(.25,1.,o.l.x);let sky=F.uMoonCol*vec3f(.022,.020,.022);return vec4f(vec3f(.58,.36,.18)*(sun+sky)*(.85+.3*n)*a,a);}
+ return vec4f(dustLit(o.u,vec2f(c1.g,c2.r),o.l.x)*(.85+.3*n)*a,a);}
