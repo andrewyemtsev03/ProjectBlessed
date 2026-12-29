@@ -57,7 +57,7 @@
     10.5
    ]
   ],
-  "note": "16 by 16 m of bare boards. The six ringers hang over it, 4.5 to 7 m from the middle: they swing aside and stop nobody. The room itself is 21 by 21 with its corners cut off"
+  "note": "16 by 16 m of bare boards. Ten ringers hang over it, three of them within 4.8 m of the middle: they swing aside and stop nobody. The room itself is 21 by 21 with its corners cut off"
  },
  "hall": {
   "half": 10.5,
@@ -327,14 +327,14 @@
    "rotationY": 1.5707963267948966
   },
   {
-   "id": "south_east",
+   "id": "south",
    "flame": [
-    2.17,
-    3.15,
-    9.76
+    -0.95,
+    2.36,
+    8.75
    ],
-   "wall": "s",
-   "rotationY": 3.141592653589793
+   "wall": "floor",
+   "rotationY": -0.35
   },
   {
    "id": "landing",
@@ -367,41 +367,21 @@
    "rotationY": 0.3
   },
   {
-   "id": "store_east",
+   "id": "works",
    "flame": [
-    13.05,
-    1.0,
-    0.1
+    -0.62,
+    2.36,
+    -8.62
    ],
-   "wall": "store",
-   "rotationY": 0.4
-  },
-  {
-   "id": "store_corner",
-   "flame": [
-    12.5,
-    1.0,
-    10.4
-   ],
-   "wall": "store",
-   "rotationY": 0.1
-  },
-  {
-   "id": "store_south",
-   "flame": [
-    2.6,
-    1.0,
-    14.5
-   ],
-   "wall": "store",
-   "rotationY": 0.9
+   "wall": "floor",
+   "rotationY": 0.2
   },
   {
    "id": "keeper",
    "flame": [
-    3.52,
+    4.72,
     2.36,
-    -8.28
+    -8.42
    ],
    "wall": "floor",
    "rotationY": 0.5
@@ -461,7 +441,8 @@
    ],
    "sole": 0.62,
    "yaw": -1.0,
-   "who": "habit_bare",
+   "who": "habit_old",
+   "scale": 0.97,
    "hole": [
     5.85,
     7.6,
@@ -491,11 +472,75 @@
    ],
    "sole": 0.3,
    "yaw": -0.35,
-   "who": "work_a",
+   "who": "work_e",
    "hole": [
     -3.7,
     7.6,
     3.75
+   ]
+  },
+  {
+   "id": "ringer_7",
+   "at": [
+    -3.25,
+    -3.5
+   ],
+   "sole": 0.72,
+   "yaw": 0.95,
+   "who": "habit_dark",
+   "scale": 1.05,
+   "hole": [
+    -3.25,
+    7.6,
+    -3.5
+   ]
+  },
+  {
+   "id": "ringer_8",
+   "at": [
+    2.85,
+    -1.05
+   ],
+   "sole": 0.36,
+   "yaw": -0.7,
+   "who": "work_c",
+   "scale": 1.03,
+   "hole": [
+    2.85,
+    7.6,
+    -1.05
+   ]
+  },
+  {
+   "id": "ringer_9",
+   "at": [
+    -2.8,
+    0.3
+   ],
+   "sole": 0.95,
+   "yaw": 0.1,
+   "who": "habit_torn",
+   "scale": 0.95,
+   "hole": [
+    -2.8,
+    7.6,
+    0.3
+   ]
+  },
+  {
+   "id": "ringer_10",
+   "at": [
+    6.95,
+    5.75
+   ],
+   "sole": 0.44,
+   "yaw": -0.6,
+   "who": "work_d",
+   "scale": 0.97,
+   "hole": [
+    6.95,
+    7.6,
+    5.75
    ]
   }
  ],
@@ -712,31 +757,31 @@
   ],
   "weights": [
    {
-    "x": 4.12,
-    "y": 1.72,
+    "x": 4.42,
+    "y": 1.42,
+    "r": 0.215,
+    "h": 1.3,
+    "z": -9.88
+   },
+   {
+    "x": 4.96,
+    "y": 2.4,
     "r": 0.205,
-    "h": 1.16,
+    "h": 1.2,
     "z": -9.88
    },
    {
-    "x": 4.68,
-    "y": 2.95,
-    "r": 0.205,
-    "h": 1.16,
+    "x": 5.46,
+    "y": 0.98,
+    "r": 0.19,
+    "h": 1.1,
     "z": -9.88
    },
    {
-    "x": 5.24,
-    "y": 1.18,
-    "r": 0.185,
-    "h": 1.0,
-    "z": -9.88
-   },
-   {
-    "x": 5.8,
-    "y": 2.42,
+    "x": 6.0,
+    "y": 1.86,
     "r": 0.225,
-    "h": 1.28,
+    "h": 1.36,
     "z": -9.88
    }
   ]
@@ -756,10 +801,20 @@
    {
     "id": "weights",
     "box": [
-     4.96,
+     5.21,
      -9.9,
-     1.12,
+     1.1,
      0.36,
+     0
+    ]
+   },
+   {
+    "id": "pendulum",
+    "box": [
+     3.62,
+     -9.3,
+     0.6,
+     0.22,
      0
     ]
    },
@@ -916,8 +971,18 @@
   ],
   "circles": [
    [
-    3.52,
-    -8.28,
+    -0.95,
+    8.75,
+    0.22
+   ],
+   [
+    -0.62,
+    -8.62,
+    0.22
+   ],
+   [
+    4.72,
+    -8.42,
     0.22
    ],
    [

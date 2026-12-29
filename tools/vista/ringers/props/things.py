@@ -65,16 +65,19 @@ def clock():
     W.append(dict(part='drum',at=[xc+.006,dy,zc],axis='x',r=.42,teeth=42,by='lower_l',pinion=12))
     for x in(xc+.006+1.58,xc-.045):b((x,dy,zc),(.022,.055,.045));b((x,(dy+.42)/2,zc),(.016,(dy-.42)/2,.022));b((x,.42,(zb+zf)/2),(.02,.026,(zf-zb)/2-.02))
     # the escapement, and the pendulum before the right post
-    ex,ey,ez=2.012,3.047,1.215;wheel(p,'escape','brass',.24,12,.016,4,.024,.040,m=.034,sharp=True);lathe(p,'escape','iron',(0,0,0),Z,[(.013,zg-ez-.05),(.013,.045),(0,.05)],(.9,.88,.86),10);pinion(p,'escape','iron',.24,24,zg-ez-.02,zg-ez+.02,(.7,.68,.66));W.append(dict(part='escape',at=[ex,ey,ez],axis='z',r=.24,teeth=24,by=None,beat=12))
-    py=ey+.335;t=[];a0=A([[-.205,-.150],[-.168,-.152],[-.150,-.070],[-.06,-.012],[0,0],[.06,-.012],[.150,-.070],[.168,-.152],[.205,-.150],[.190,-.045],[.08,.032],[0,.045],[-.08,.032],[-.190,-.045]]);plate(p,'pendulum','iron',[a0],-.010,.010,(.85,.83,.82));lathe(p,'pendulum','brass',(0,0,-.03),Z,[(0,0),(.028,0),(.030,.004),(.030,.056),(.028,.06),(0,.06)],(1,1,1),16)
-    PL=1.86;rod(p,'pendulum','iron',(0,-.01,.038),(0,-PL,.038),.010,(.9,.88,.86),8);lathe(p,'pendulum','brass',(0,-PL,.038-.034),Z,[(0,0),(.05,.002),(.105,.012),(.142,.026),(.150,.034),(.142,.042),(.105,.056),(.05,.066),(0,.068)],(1.05,1.05,1.05),34);lathe(p,'pendulum','brass',(0,-PL-.15,.038),(0,-1,0),[(.012,-.01),(.02,0),(.02,.015),(.009,.03),(.009,.055),(0,.06)],(1,1,1),12);W.append(dict(part='pendulum',at=[ex,py,ez],axis='z',length=PL,swing=.082))
-    b((ex,py+.0,(ez+zf)/2-.02),(.020,.045,(ez-zf)/2+.05));b((ex,py+.02,zf+.035),(.05,.12,.010),DARK)
+    ex,ey,ez=2.012,3.047,1.230;wheel(p,'escape','brass',.37,12,.022,4,.034,.050,(1.15,)*3,m=.054,sharp=True);lathe(p,'escape','iron',(0,0,0),Z,[(.013,zg-ez-.05),(.013,.045),(0,.05)],(.9,.88,.86),10);pinion(p,'escape','iron',.24,24,zg-ez-.02,zg-ez+.02,(.7,.68,.66));W.append(dict(part='escape',at=[ex,ey,ez],axis='z',r=.24,teeth=24,by=None,beat=12))
+    py=ey+.52;t=[];a0=1.55*A([[-.205,-.150],[-.168,-.152],[-.150,-.070],[-.06,-.012],[0,0],[.06,-.012],[.150,-.070],[.168,-.152],[.205,-.150],[.190,-.045],[.08,.032],[0,.045],[-.08,.032],[-.190,-.045]]);plate(p,'pendulum','iron',[a0],-.014,.014,(1.5,1.48,1.45));lathe(p,'pendulum','brass',(0,0,-.03),Z,[(0,0),(.028,0),(.030,.004),(.030,.056),(.028,.06),(0,.06)],(1,1,1),16)
+    PL=2.62;br=.355
+    for s in(-1,1):rod(p,'pendulum','brass',(s*.034,-.05,.055),(s*.034,-PL+.05,.055),.013,(1.1,1.1,1.1),8)
+    for y in(.55,1.15,1.75):box(p,'pendulum','iron',(0,-y,.055),(.058,.016,.012),bv=.004,scale=.7,tone=IRON)
+    lathe(p,'pendulum','brass',(0,-PL,.010),Z,[(0,0),(.10,.004),(.22,.020),(.325,.040),(br,.052),(br,.066),(.338,.076),(.316,.078),(.306,.070),(.21,.092),(.09,.104),(.062,.106),(.056,.118),(.030,.122),(0,.122)],(1.25,1.25,1.25),48);lathe(p,'pendulum','brass',(0,-PL-br,.066),(0,-1,0),[(.016,-.02),(.030,0),(.030,.020),(.013,.045),(.013,.085),(0,.095)],(1,1,1),12);W.append(dict(part='pendulum',at=[ex,py,ez],axis='z',length=PL,swing=.145))
+    b((ex,py+.0,(ez+zf)/2-.02),(.020,.045,(ez-zf)/2+.05));b((ex,py-.04,zf-.026),(.045,.18,.012),DARK)
     # the dial: black iron, brass strokes, nothing written
-    dx,dyy,dz=0,L.CLOCK['dial'][1],1.165;S=L.CLOCK['dial'][2]/.985;sc=lambda q:[(r*S,z) for r,z in q];lathe(p,'dial','iron',(0,0,0),Z,sc([(0,-.030),(.93,-.030),(.93,-.012),(.92,0),(0,0)]),(.085,.082,.088),72);lathe(p,'dial','brass',(0,0,0),Z,sc([(.905,-.036),(.97,-.036),(.985,-.022),(.985,.012),(.965,.034),(.925,.034),(.905,.010)]),(1.0,1.0,1.0),80,hard=.7);lathe(p,'dial','brass',(0,0,0),Z,sc([(.60,-.002),(.60,.005),(.615,.005),(.615,-.002)]),(.9,.9,.9),72)
-    for k in range(12):a=k/12*TAU;q=A(math.sin(a),math.cos(a),0);l=.17 if k%3 else .24;box(p,'dial','brass',q*(.865-l/2)*S,(.034 if k%3 else .056,l/2*S,.010),R=[(math.cos(a),-math.sin(a),0),q,Z],bv=.003,scale=.7,tone=(1.5,1.5,1.5))
+    dx,dyy,dz=0,L.CLOCK['dial'][1],1.165;S=L.CLOCK['dial'][2]/.985;sc=lambda q:[(r*S,z) for r,z in q];lathe(p,'dial','iron',(0,0,0),Z,sc([(0,-.030),(.93,-.030),(.93,-.012),(.92,0),(0,0)]),(.17,.162,.165),72);lathe(p,'dial','brass',(0,0,0),Z,sc([(.905,-.036),(.97,-.036),(.985,-.022),(.985,.012),(.965,.034),(.925,.034),(.905,.010)]),(1.0,1.0,1.0),80,hard=.7);lathe(p,'dial','brass',(0,0,0),Z,sc([(.60,-.002),(.60,.005),(.615,.005),(.615,-.002)]),(.9,.9,.9),72)
+    for k in range(12):a=k/12*TAU;q=A(math.sin(a),math.cos(a),0);l=.17 if k%3 else .24;box(p,'dial','brass',q*(.865-l/2)*S,(.044 if k%3 else .070,l/2*S,.012),R=[(math.cos(a),-math.sin(a),0),q,Z],bv=.003,scale=.7,tone=(1.5,1.5,1.5))
     W.append(dict(part='dial',at=[dx,dyy,dz],axis='z',still=True))
     hand=lambda l,w,s:[[-w*.55,-s],[w*.55,-s],[w*.35,0],[w*.42,l*.55],[w*1.15,l*.72],[w*.40,l*.86],[0,l],[-w*.40,l*.86],[-w*1.15,l*.72],[-w*.42,l*.55],[-w*.35,0]]
-    plate(p,'hand_hour','brass',[hand(.66,.098,.20)],.024,.034,(1.55,1.55,1.55));plate(p,'hand_minute','brass',[hand(1.02,.070,.28)],.044,.053,(1.55,1.55,1.55));lathe(p,'hand_minute','brass',(0,0,0),Z,[(.0,.080),(.040,.076),(.066,.056),(.066,.0),(.0,.0)],(1.1,1.1,1.1),18)
+    plate(p,'hand_hour','brass',[hand(.66,.125,.20)],.024,.034,(1.55,1.55,1.55));plate(p,'hand_minute','brass',[hand(1.04,.092,.30)],.044,.053,(1.55,1.55,1.55));lathe(p,'hand_minute','brass',(0,0,0),Z,[(.0,.080),(.040,.076),(.066,.056),(.066,.0),(.0,.0)],(1.1,1.1,1.1),18)
     for n in('hand_hour','hand_minute'):W.append(dict(part=n,at=[dx,dyy,dz],axis='z',hand=True))
     for s in(-1,1):b((s*.60,3.45,zf+.012),(.022,.05,.03));rod(p,o,'iron',(s*.60,3.45,zf),(s*.86,dyy+.30,.10),.018,DARK,8);rod(p,o,'iron',(s*.60,3.45,zf+.02),(s*.55,3.60,dz-.03),.018,DARK,8)
     for s in(-1,1):rod(p,o,'iron',(s*.78,dyy+.34,dz-.03),(s*.78,dyy+.34,.02),.018,DARK,8);box(p,o,'iron',(s*.78,dyy+.34,.012),(.06,.06,.012),rng,tone=DARK)
@@ -88,11 +91,11 @@ def clock():
         top=w['y']+w['h']/2-yy+.02;r,h=w['r'],w['h'];n=max(2,round((-top-.17)/.078));s=(-top-.17)/n
         for k in range(n):
             c=A(0,-.10-(k+.5)*s,0);sd=A(X) if k%2 else A(Z);l=s*.5+.011;wd=.019;th=np.linspace(0,TAU,11);pt=np.array([c+sd*math.sin(a)*wd+A(Y)*(math.cos(a)*l) for a in th]);sweep(p,q,'iron',pt,ring(.0062,5),np.cross(sd,Y),(.8,.78,.76),.7,closed=True,round_=True,caps=False,hard=False)
-        c=(0,top,0);lathe(p,q,'iron',(0,top-h,0),Y,[(0,0),(r*.93,0),(r,.016),(r,.05),(r*1.012,.055),(r*1.012,.085),(r,.09),(r,h-.10),(r*1.012,h-.095),(r*1.012,h-.065),(r,h-.06),(r,h-.03),(r*.90,h-.004),(r*.45,h+.018),(.030,h+.024),(.022,h+.055),(0,h+.058)],(2.9,3.3,3.7),32);th=np.linspace(-.2,math.pi+.2,9);sweep(p,q,'iron',np.array([[math.cos(a)*.036,top+.045+math.sin(a)*.05,0] for a in th]),ring(.009,6),Z,IRON,.7,round_=True,hard=False);W.append(dict(part=q,at=[x,yy,zz],axis='swing',length=round(-top+h/2,3)))
+        c=(0,top,0);lathe(p,q,'iron',(0,top-h,0),Y,[(0,0),(r*.93,0),(r,.016),(r,.05),(r*1.012,.055),(r*1.012,.085),(r,.09),(r,h-.10),(r*1.012,h-.095),(r*1.012,h-.065),(r,h-.06),(r,h-.03),(r*.90,h-.004),(r*.45,h+.018),(.030,h+.024),(.022,h+.055),(0,h+.058)],(1.9,2.1,2.3),32);th=np.linspace(-.2,math.pi+.2,9);sweep(p,q,'iron',np.array([[math.cos(a)*.036,top+.045+math.sin(a)*.05,0] for a in th]),ring(.009,6),Z,IRON,.7,round_=True,hard=False);W.append(dict(part=q,at=[x,yy,zz],axis='swing',length=round(-top+h/2,3)))
     p.save(R+'/raw/prop_clock.npz');json.dump(W,open(R+'/works.json','w'))
 def lantern():
     p=Pile();rng=np.random.default_rng(8)
-    for n,wz in(('lantern_post',-L.LD+L.POST[1]),('lantern_wall',-L.LD),('lantern_low',0),('lantern_sit',0)):
+    for n,wz in(('lantern_post',-L.LD+L.POST[1]),('lantern_wall',-L.LD),('lantern_low',0)):
         hx=lambda r,y,c=(0,0,0):(r,y);T=(.40,.385,.38);l=lambda pr,t=T,k=6,**o:lathe(p,n,'iron',(0,0,0),Y,pr,t,k,.7,side=(math.sin(math.pi/6),0,math.cos(math.pi/6)),**o)
         l([(0,-.175),(.045,-.17),(.055,-.155),(.098,-.150),(.126,-.142),(.126,-.128),(.108,-.120),(0,-.120)]);l([(.0,.150),(.108,.150),(.132,.156),(.136,.168),(.128,.176),(.070,.245),(.052,.255),(.052,.285),(.062,.290),(.058,.302),(.020,.330),(.0,.334)])
         for k in range(6):
