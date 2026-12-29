@@ -133,7 +133,6 @@ export function groundLabels(B){
   }
   if(!active.length)return;
   const boxes=[[0,0,W,72]];
-  if(F.hud.shown)boxes.push([W/2-340,H-195,W/2+340,H]);
   if(!keys){
    const k=F.hud.keys.getBoundingClientRect(),hp=F.hud.r.querySelector('#hp'),socket=cards.icon.getBoundingClientRect();
    // The two readings sit at the same height, even when the empty socket hides its own.
@@ -149,6 +148,7 @@ export function groundLabels(B){
   // Refresh only its silhouette. room() would erase the weapon labels.
   const wield=A.wield;
   wield.body();
+  // The words the fight says come with it, as they are measured (3.5).
   // Replace the broad hands estimate (2) and previous card position (4) with measured bounds.
   for(const [box,weight] of wield.full||[])if(weight!==2&&weight!==4&&weight!==6){box.soft=weight===2.5;boxes.push(box)}
   boxes.push(...cards.rooms);
