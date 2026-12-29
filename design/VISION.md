@@ -20,6 +20,7 @@ Owner chose The Benediction, “this one is perfect”. Use design/approved/heal
 Hold left click: grows and reddens, damage rises continuously, cap at full size after 1.80 s. A playtest found charging gives less damage per second than taps; the owner said leave it as it is.
 
 ## Giant's Bone two-handed cut
+Owner correction after playing Upright: BOTH hands stay on the two-handed sword grip throughout idle, movement, turns, attack and recovery. No free arm. Keep the blade upright, stance relaxed and stride at full speed.
 Owner played the first giant Thorn-iron cut (blow at 1.98 s, 4.11 s total) and said it feels "waaaay too heavy". Giant's Bone swings must feel powerful but responsive: weight comes from the impact, not from waiting. Three timings are playable to pick from (keys 1/2/3: blow at 0.55, 0.85, 1.2 s) in tools/vista/hero/giantblade/. Owner picks, then the rest of the two-handed moves follow that timing.
 
 ## Hit force (knockback)
