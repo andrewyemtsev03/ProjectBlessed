@@ -67,9 +67,7 @@ export class Inventory{
 
  /* ---- written down and read again ---- */
  // At boot only. The two daggers are distinct. Count a two-handed grip once.
- // A future unique chest reward can use grantMissing(save,[id]) before restore
- // on an unopened chest. Persist the chest's opened flag with the updated save
- // so dropping the reward later cannot reopen the chest.
+ // Only for starter quantities. Keep later rewards out of the starter list.
  grantMissing(save,ids){
   const {l,r,relic,bag}=save,over=Array.isArray(save.over)?[...save.over]:[];
   const owned=new Map();

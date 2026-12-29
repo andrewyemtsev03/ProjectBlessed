@@ -45,7 +45,11 @@ console.log('Written down and read again');{const A=hero();A.add('dagger',4);A.a
  const F=hero({not:['stomp']});F.b.restore({l:'thornblade',r:'dagger',relic:'stomp',bag:Array(CELLS).fill('dagger')});ok('too much for the bag, and a pair that cannot be: nothing is lost',has(F.b)==='thornblade,thornblade,thornblade,'&&F.b.store().over.sort().join()==='dagger,stomp'&&sound(F.b),F.b.store().over);const Z=F.b.store();Z.bag[0]=Z.bag[1]=null;const Y=hero();Y.b.restore(Z);ok('and is there when there is room',!Y.b.store().over.length&&ids(Y.b).includes('stomp')&&sound(Y.b))}
 
 console.log('Fight starters');{
- const fresh=hero(),b=fresh.b;b.start(null);
+ const fresh=hero(),b=fresh.b;
+ fresh.H.kit.weapons.future={...fresh.H.kit.weapons.thornblade,id:'future'};
+ fresh.R.kit.future_relic=fresh.R.kit.stomp;
+ b.names={weapons:fresh.H.kit.weapons,relics:fresh.R.kit};
+ b.start(null);
  const clean=b=>sound(b)&&![...b.hands.things,...b.relics.things].some(t=>t.at);
  ok('both daggers and every loose item, no ground',ids(b)==='dagger,dagger,thornblade,ember_step,stagger_ring,hanged_hand,stomp,giants_bone'&&clean(b));
  const old=hero(),save={l:'dagger',r:null,relic:'stomp',bag:[null,'moth_lantern','torch','dagger']};
@@ -62,6 +66,28 @@ console.log('Fight starters');{
 console.log('Ten thousand changes at random');{const all=hero();for(const id of ['dagger','dagger','thornblade'])all.H.put(id,O);for(const id in json.relics)all.R.put(id,{x:.5,y:0,z:0});const {b,H,R}=all,n=H.things.length+R.things.length;let s=7,wrong=0,did=0;const r=k=>(s=(s*16807)%2147483647)%k;b.feet=()=>({x:r(9)/10,y:0,z:0,yaw:0});for(let i=0;i<10000;i++){const c=r(CELLS),h=['l','r','relic'][r(3)],can=[b.can(c,h),b.canStow(h),b.canDrop(c)],k=r(6),q=k===0?b.equip(c,h):k===1?b.stow(h):k===2?b.move(c,r(CELLS)):k===3?b.drop(c):k===4?b.pick(O):(t=>t?(b.keep(t.laid),{ok:true}):{ok:false})(H.take(['l','r'][r(2)],O));if(k<2&&(can[k]===null)!==q.ok||k===3&&(can[2]===null)!==q.ok||!sound(b,n))wrong++;did+=q.ok}ok('nothing twice, nothing lost, never a pair that cannot be',!wrong&&did>1000,[wrong,did])}
 
 /* ---- in the real page ---- */
+if(process.argv.includes('save')){
+ process.env.FIGHT_PAGE='gpu-fight.html';
+ const {open}=await import('./lib.mjs'),g=await open({tier:'Low',size:'800x450',query:'enemy=serpent&bag=1'});
+ try{
+  const result=await g.p.evaluate(()=>{
+   const B=ARMS.bag,key='vista-bag',get=()=>localStorage.getItem(key);
+   localStorage.setItem(key,JSON.stringify({...B.store(),v:2,other:{ids:[7]}}));
+   const success=B.write({flags:{one:true}}),moved=B.move(0,35).ok;
+   const before=get(),record=JSON.parse(before),original=Storage.prototype.setItem;
+   let failed;
+   try{
+    Storage.prototype.setItem=()=>{throw new DOMException('Full','QuotaExceededError')};
+    failed=B.write({flags:{two:true}});
+   }finally{Storage.prototype.setItem=original}
+   return {success,moved,record,failed,unchanged:get()===before};
+  });
+  const {success,moved,record,failed,unchanged}=result;
+  ok('save returns true and a normal move preserves additional fields',success===true&&moved&&record.v===2&&record.other?.ids[0]===7&&record.flags?.one&&record.bag[35]==='dagger',result);
+  ok('failed replacement returns false and leaves the previous record intact',failed===false&&unchanged,result);
+  ok('no page errors',!g.errors.length,g.errors);
+ }finally{await g.close()}
+}
 if(process.argv.includes('page')){process.env.FIGHT_PAGE='gpu-fight.html';const {open,args}=await import('./lib.mjs'),[o]=args();
  const g=await open({quiet:true,size:o.size||'640x360',tier:o.tier||'Low',query:'enemy=serpent&shake=0&bag=1',hold:true}),p=g.p,K=p.keyboard,q=(f,a)=>p.evaluate(f,a),run=t=>q(t=>PLAY(t),t),shot=async n=>{if(o.shots){fs.mkdirSync(o.shots,{recursive:true});await run(.05);await p.screenshot({path:o.shots+'/'+n+'.png'})}};
  // he stands still, nobody strikes him; what he is said to have, what his body has, and which weapons throw a shadow

@@ -36,7 +36,20 @@ class Bag extends Inventory{
  clink(){this.F.snd.play('clink',{g:.8,r:1.1,w:.05})}
 
  /* ---- from one fight to the next ---- */
- write(){if(off||!this.restored)return;try{localStorage.setItem(KEY,JSON.stringify({v:1,...this.store()}))}catch{/* no room or not allowed: then he has it for this fight */}}
+ // Reserved for later: ARMS.bag.grantWeapon(id,chestId). Stage the item, pass
+ // the complete updated claim field to write(extra), undo the item on false.
+ // One synchronous replacement of the whole record. No cross-tab locking.
+ write(extra={}){
+  if(off||!this.restored)return false;
+  try{
+   const raw=localStorage.getItem(KEY);
+   let previous;
+   try{previous=JSON.parse(raw)}catch{/* same as read(): discard malformed JSON */}
+   const next={v:1,...previous,...extra,...this.store()};
+   localStorage.setItem(KEY,JSON.stringify(next));
+   return true;
+  }catch{return false}
+ }
  read(){if(off)return null;try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}}
  async back(){const A=this.A;if(!off){
    const q=this.start(this.read());
