@@ -2,7 +2,7 @@
 
 | File | |
 |---|---|
-| `build.mjs` | `game/hero/` to `game/vista/assets/hero/hero.glb` and `unreal/Source/hero/hero.glb` (11 s) |
+| `build.mjs` | `game/hero/` to `game/vista/assets/hero/hero.glb` and `game/vista/assets/hero/hero.json` (11 s) |
 | `grip.mjs`, `maps.mjs` | closes the open hands; makes the physically based textures |
 | `record.mjs`, `hold.mjs` | runs the painted game's own hero without a browser and records its combos; puts the closed hands round the sword |
 | `gait.mjs` | the new walk and run, both takes, made from curves: numbers for speed, length, lean and height at the top |

@@ -1,7 +1,7 @@
 /* THE SHRINE. A frozen mountain shrine on the artists' terrain in assets/shrine/. The only file that knows what stands where (what a place is: place.js).
    terrain, cliffs, rocks   bare stone       snow_ice   drift_* is snow, ice_* is ice       walk   where one may walk       anchors.json   posts, waymarkers, braziers
    props/<name>.glb  the carved pieces and the dressing. Snow, frost, melt water come from the material layer. bounce.bin is the light thrown back by rock and snow (tools/vista/bounce.mjs):
-   bake it again after a lamp or anything big has moved. Lamps, candles and posts stand where they stand in the Unreal version, so that the two can be laid side by side. */
+   bake it again after a lamp or anything big has moved. */
 import * as THREE from 'three';
 import {surface} from './material.js';import {Hanging,Swing,Crows} from './life.js';import {Batch,lathe,at,smooth,n3,rng} from './kit.js';
 import {atmosphere,kindle,PROPS,DRESS} from './place.js';
@@ -83,7 +83,7 @@ export async function build({assets:Q}){
   drips:[{a:ofA(.3,3.25,.85),b:ofA(1.9,3.05,.9)}],dripFloor:.05,dripRate:3,
   trail:{depth:.09,old:.65,paths:[[[11.5,13.3],[11.2,10.4],[10.4,7.6],[8.7,5.0],[6.6,3.6],[4.2,2.4],[.5,.3],[-3.2,-2.0],[-6.2,-3.3]],[[-6.2,-3.3],[-8.4,-3.5],[-10.2,-4.6],[-11.8,-4.2]]]},
   probe:[-5.6,1.7,-3.0],probeLamps:0,
-  // the game camera is the one of the Unreal version: 17.3 m away, 50 degrees down, the figure right of the middle
+  // game camera: 17.3 m away, 50 degrees down, the figure right of the middle
   camera:{game:{start,yaw:6.0,pitch:50,dist:17.3,fov:36,lift:.95,shift:[-3.07,-.17]},inspect:{pos:[-3.2,1.6,-1.2],target:[-8.2,1.0,-5.6],fov:46}},
   views:{layout:game(3.0,1.9,{dist:25,pitch:48,shift:[-1.6,-1.3]}),path:game(...start,{yaw:3.9}),bridge:game(.6,.3),landing:game(-6.2,-3.3),
    shrine:{pos:[-7.6,2.1,.4],target:[-8.78,1.49,-5.0],fov:26.2,stand},wet:{pos:[-3.3,.75,-2.5],target:[-7.27,.44,-4.52],fov:32.6,stand},fire:{pos:[-5.2,1.9,-2.9],target:[-7.06,.72,-6.1],fov:29.4,stand},

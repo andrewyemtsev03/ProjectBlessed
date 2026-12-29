@@ -30,7 +30,7 @@ export class Mass{
     /* on the ground: broad scales hold sideways, and let her slide lengthwise. What her muscles move on purpose they move */if(touch[k]){const a=Math.max(0,k-1)*3,b=Math.min(n-1,k+1)*3,X=x[b]-x[a],Z=x[b+2]-x[a+2],l=Math.hypot(X,Z)||1,tx=X/l,tz=Z/l,al=v[i]*tx+v[i+2]*tz,ac=v[i]*tz-v[i+2]*tx,f=touch[k]*(W>0?1-ss(2,8,W):1);if(f>0){const da=cl(al,-3.2*h*f,3.2*h*f),dc=cl(ac,-13*h*f,13*h*f);v[i]-=da*tx+dc*tz;v[i+2]-=da*tz-dc*tx}}
     x[i]+=v[i]*h;x[i+1]+=v[i+1]*h;x[i+2]+=v[i+2]*h}
    this.look(h);if(!this.gripped)this.meet(h);
-   for(let it=0;it<7;it++){for(let m=0;m<SPAN.length;m++)this.wide(m);if(it&1)for(let k=0;k<n-1;k++)this.link(k);else for(let k=n-2;k>=0;k--)this.link(k);
+   for(let it=0;it<(this.gripped?.stomp?15:7);it++){for(let m=0;m<SPAN.length;m++)this.wide(m);if(it&1)for(let k=0;k<n-1;k++)this.link(k);else for(let k=n-2;k>=0;k--)this.link(k);
     /* no bend sharper than her hide bears */for(let m=0;m<n;m++)this.bend(it&1?m:n-1-m);
     if(this.gripped&&(it===2||it===5))this.part(h);
     for(let k=0;k<n;k++){const i=k*3+1;if(x[i]<F[k])x[i]=F[k]}}
@@ -44,7 +44,7 @@ export class Mass{
   o.set(q)}
  wide(m){const {x,im}=this,s=SPAN[m],A=WIDE[m];for(let k=0;k+s<n;k++){const a=k*3,b=(k+s)*3,dx=x[b]-x[a],dy=x[b+1]-x[a+1],dz=x[b+2]-x[a+2],d=dx*dx+dy*dy+dz*dz,A0=A[k];if(d>=A0*A0)continue;const l=Math.sqrt(d)||1e-6,f=(A0-l)/l*.8/(im[k]+im[k+s]),fa=f*im[k],fb=f*im[k+s];x[a]-=dx*fa;x[a+1]-=dy*fa;x[a+2]-=dz*fa;x[b]+=dx*fb;x[b+1]+=dy*fb;x[b+2]+=dz*fb}}
  link(k){const {x,im}=this,a=k*3,b=a+3,dx=x[b]-x[a],dy=x[b+1]-x[a+1],dz=x[b+2]-x[a+2],l=Math.hypot(dx,dy,dz)||1e-6,f=(l-L)/l/(im[k]+im[k+1]),fa=f*im[k],fb=f*im[k+1];x[a]+=dx*fa;x[a+1]+=dy*fa;x[a+2]+=dz*fa;x[b]-=dx*fb;x[b+1]-=dy*fb;x[b+2]-=dz*fb}
- bend(k){const {x,im,D}=this,b=k*3,ea=k===0,eb=k===n-1,a=ea?0:b-3,c=eb?0:b+3,s=ea?D[0]:eb?D[1]:null,ax=ea?x[b]+s.x*L:x[a],ay=ea?x[b+1]+s.y*L:x[a+1],az=ea?x[b+2]+s.z*L:x[a+2],cx=eb?x[b]+s.x*L:x[c],cy=eb?x[b+1]+s.y*L:x[c+1],cz=eb?x[b+2]+s.z*L:x[c+2],hang=s&&this.limp[k]?0:1,/* a limp skull hangs on its neck and does not steer it: where it looks would push the neck along the ground for ever */X=((ax+cx)/2-x[b])*hang,Y=(ay+cy)/2-x[b+1],Z=((az+cz)/2-x[b+2])*hang,l=Math.hypot(X,Y,Z);if(l<1e-7)return;const lim=s?FL[k]*.5:FL[k],W=l>lim?(l-lim)/l*.8+.012:.012,ia=ea?0:im[k-1],ib=im[k],ic=eb?0:im[k+1],f=W/(ib+.25*(ia+ic));x[b]+=X*f*ib;x[b+1]+=Y*f*ib;x[b+2]+=Z*f*ib;if(!ea){x[a]-=X*f*.5*ia;x[a+1]-=Y*f*.5*ia;x[a+2]-=Z*f*.5*ia}if(!eb){x[c]-=X*f*.5*ic;x[c+1]-=Y*f*.5*ic;x[c+2]-=Z*f*.5*ic}}
+ bend(k){const {x,im,D}=this,b=k*3,ea=k===0,eb=k===n-1,a=ea?0:b-3,c=eb?0:b+3,s=ea?D[0]:eb?D[1]:null,ax=ea?x[b]+s.x*L:x[a],ay=ea?x[b+1]+s.y*L:x[a+1],az=ea?x[b+2]+s.z*L:x[a+2],cx=eb?x[b]+s.x*L:x[c],cy=eb?x[b+1]+s.y*L:x[c+1],cz=eb?x[b+2]+s.z*L:x[c+2],hang=s&&this.limp[k]?0:1,/* a limp skull hangs on its neck and does not steer it: where it looks would push the neck along the ground for ever */X=((ax+cx)/2-x[b])*hang,Y=(ay+cy)/2-x[b+1],Z=((az+cz)/2-x[b+2])*hang,l=Math.hypot(X,Y,Z);if(l<1e-7)return;const lim=(s?FL[k]*.5:FL[k])*(this.gripped?.stomp?.bend[k]??1),W=l>lim?(l-lim)/l*.8+.012:.012,ia=ea?0:im[k-1],ib=im[k],ic=eb?0:im[k+1],f=W/(ib+.25*(ia+ic));x[b]+=X*f*ib;x[b+1]+=Y*f*ib;x[b+2]+=Z*f*ib;if(!ea){x[a]-=X*f*.5*ia;x[a+1]-=Y*f*.5*ia;x[a+2]-=Z*f*.5*ia}if(!eb){x[c]-=X*f*.5*ic;x[c+1]-=Y*f*.5*ic;x[c+2]-=Z*f*.5*ic}}
  /* ---- she lies on herself, never in herself ---- */
  // which pieces are or will soon be near each other, and which of the two is on top: that is settled when they meet, and stays so until they have parted
  pairs(dt){const {x,v,q,on,vote}=this,P=this.near;P.length=0;for(let i=0;i<n-8;i++)for(let j=i+8;j<n;j++){const a=i*3,b=j*3,dx=x[b]-x[a],dz=x[b+2]-x[a+2],r=(FAT[i]+FAT[j])*.86,k=i*n+j;let d=dx*dx+dz*dz;const d0=d;if(d>40){on[k]=0;continue}/* a tenth of a second on */const T=.10,ex=dx+(v[b]-v[a])*T,ez=dz+(v[b+2]-v[a+2])*T;d=Math.min(d,ex*ex+ez*ez);const R=r*1.25;if(d>R*R*1.2){on[k]=0;continue}const dy=x[b+1]-x[a+1];const far=d0>r*r*.75,qx=q[b]-q[a],qz=q[b+2]-q[a+2],dq=q[b+1]-q[a+1],says=qx*qx+qz*qz<r*r*2.6&&Math.abs(dq)>.4;/* as long as they do not touch she still chooses, and whoever moves her knows how they are to lie; once they do, it is as it is */let s=cl(dy/r*2,-1,1)*(far?.8:2)+on[k]*(far?.5:1)+(says&&far?2.2*Math.sign(dq):0);if(!on[k]&&!says&&Math.abs(dy)<.3){s+=/* the one that comes climbs over the one that lies */Math.hypot(v[b],v[b+2])>Math.hypot(v[a],v[a+2])?.6:-.6}vote[k]=s;P.push(i,j)}
@@ -56,26 +56,36 @@ export class Mass{
  // the previous position too, so separation cannot become a launch.
  part(h){
   const {near,x,p,D}=this;
-  const at=this.gripped,clear=(i,X,Y,Z,r)=>{
+  const at=this.gripped,pad=at.stomp,clear=(i,X,Y,Z,r)=>{
+   if(pad)r+=.24;
    const dx=X-at.x,dz=Z-at.z,d=dx*dx+dz*dz;
    if(d>=r*r||d<1e-8||Y>at.y+3.3)return;
-   const l=Math.sqrt(d),f=Math.min(h*4,.28*(r-l))*ss(3.3,2.6,Y-at.y)/l;
+   const l=Math.sqrt(d),f=Math.min(h*(pad?14:4),.28*(r-l))*ss(3.3,2.6,Y-at.y)/l;
    x[i]+=dx*f;p[i]+=dx*f;x[i+2]+=dz*f;p[i+2]+=dz*f
   };
-  for(let k=0;k<n;k++)clear(k*3,x[k*3],x[k*3+1],x[k*3+2],FAT[k]+.6);
+  for(let k=0;k<n;k++)clear(k*3,x[k*3],x[k*3+1],x[k*3+2],FAT[k]+(pad?.78:.6));
   const separate=(a,b,dx,dy,dz,r)=>{
    const d=dx*dx+dy*dy+dz*dz;
    if(d>=r*r||d<1e-9)return;
    const l=Math.sqrt(d),f=Math.min(5*h,.20*(r-l))/l;
-   const t=cl(this.im[a/3]/(this.im[a/3]+this.im[b/3]),.23,.77);
+   // Let a passing coil give way to a planted jaw for the whole opening.
+   const A=pad?.rest[a/3],B=pad?.rest[b/3];
+   const t=A===B?cl(this.im[a/3]/(this.im[a/3]+this.im[b/3]),.23,.77):A?0:1;
    for(let c=0;c<3;c++){
     const delta=(c===0?dx:c===1?dy:dz)*f;
-    x[a+c]+=delta*2*t;p[a+c]+=delta*2*t;x[b+c]-=delta*2*(1-t);p[b+c]-=delta*2*(1-t)
+    x[a+c]+=delta*2*t;p[a+c]+=delta*2*t;x[b+c]-=delta*2*(1-t);p[b+c]-=delta*2*(1-t);
+    // A flank draped across a jaw bears the load on several links.
+    if(pad&&(a===0||a===(n-1)*3)&&b>=9&&b<(n-3)*3){
+     for(let j=-3;j<=3;j++)if(j){
+      const i=b+3*j+c,d=delta*2*(1-t)*(1-j*j/14);
+      x[i]-=d;p[i]-=d
+     }
+    }
    }
   };
   for(let m=0;m<near.length;m+=2){
    const i=near[m],j=near[m+1],a=i*3,b=j*3;
-   separate(a,b,x[a]-x[b],x[a+1]-x[b+1],x[a+2]-x[b+2],(FAT[i]+FAT[j])*.83)
+   separate(a,b,x[a]-x[b],x[a+1]-x[b+1],x[a+2]-x[b+2],(FAT[i]+FAT[j])*(pad?1.12:.83))
   }
   for(const e of [0,1]){
    const a=e?(n-1)*3:0,u=D[e],v=D[1-e];
@@ -84,11 +94,11 @@ export class Mass{
     clear(a,X,Y,Z,r+.68);
     for(let i=e?0:9;i<(e?n-9:n);i++){
      const b=i*3;
-     separate(a,b,X-x[b],Y-x[b+1],Z-x[b+2],(r+FAT[i])*.9)
+     separate(a,b,X-x[b],Y-x[b+1],Z-x[b+2],pad?FAT[i]+1.10:(r+FAT[i])*.9)
     }
     if(!e)for(const [t,g] of JAW[1]){
      const b=(n-1)*3;
-     separate(a,b,X-x[b]-v.x*t,Y-x[b+1]-v.y*t,Z-x[b+2]-v.z*t,r+g)
+     separate(a,b,X-x[b]-v.x*t,Y-x[b+1]-v.y*t,Z-x[b+2]-v.z*t,pad?2:r+g)
     }
    }
   }
