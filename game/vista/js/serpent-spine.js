@@ -47,7 +47,7 @@ export class Way{
   for(const e of[0,1]){const a=e?P[n-2]:P[1],b=e?P[n-1]:P[0];this.th[e]=Math.atan2(b.x-a.x,b.z-a.z);this.k[e]=0}}
  // where she lies on herself, what came later is on top. Lifts and sinks in its own time
  pile(dt,wide=GIRTH*1.86){const P=this.P,n=P.length,w2=wide*wide,far=Math.ceil(3.2/STEP),T=this.T??=[];for(let i=0;i<n;i++)T[i]=0;
-  for(let i=0;i<n;i+=2)for(let j=i+far;j<n;j+=2){const dx=P[i].x-P[j].x,dz=P[i].z-P[j].z,d=dx*dx+dz*dz;if(d<w2){const h=Math.sqrt(1-d/w2)*wide*.86,k=P[i].t>P[j].t?i:P[i].t<P[j].t?j:(this.lead?j:i),o=k===i?j:i,v=h+P[o].l*.9;T[k]=Math.max(T[k],v)}}
+  for(let i=0;i<n;i+=2)for(let j=i+far;j<n;j+=2){const dx=P[i].x-P[j].x,dz=P[i].z-P[j].z,d=dx*dx+dz*dz;if(d<w2){const h=Math.sqrt(1-d/w2)*wide*.86,k=P[i].t>P[j].t?i:P[i].t<P[j].t?j:(this.lead?j:i),o=k===i?j:i,v=h+Math.min(P[o].l,3)*.9/* which one lies on top may change on the way round a tight coil: without an end to it both would lift each other for ever */;T[k]=Math.max(T[k],v)}}
   for(let i=1;i<n;i++)T[i]=Math.max(T[i],T[i-1]-.155);for(let i=n-2;i>=0;i--)T[i]=Math.max(T[i],T[i+1]-.155);const up=1-Math.exp(-dt*14),down=1-Math.exp(-dt*6);for(let i=0;i<n;i++){const p=P[i];p.l+=(T[i]-p.l)*(T[i]>p.l?up:down)}
   // no edge where a lifted piece begins
   for(let k=0;k<5;k++){let a=P[0].l;for(let i=1;i<n-1;i++){const b=P[i].l;P[i].l=(a+2*b+P[i+1].l)/4;a=b}}}
