@@ -6,6 +6,7 @@
 @bind var tM:texture_3d<f32>;// what stands in the air (medium.wgsl)
 @bind var oC:texture_storage_2d<rgba16float,write>;
 @bind var oZ:texture_storage_2d<r32float,write>;
+override FAINT:f32=0.;// a fire whose glow in the air is fainter than this along a look is asked for at two places instead of seven (pipeline.js, spare)
 fn medium(uv:vec2f,t:f32)->vec4f{return textureSampleLevel(tM,sCla,vec3f(uv,mediumS(t)),0.);}
 fn dens0(p:vec3f)->f32{return F.uFog.x*exp(-max(p.y,0.)/F.uFog.y)+F.uFog.z;}
 fn hg(c:f32,g:f32)->f32{let g2=g*g;return (1.-g2)/(4.*PI*pow(1.+g2-2.*g*c,1.5));}
@@ -23,7 +24,7 @@ fn hg(c:f32,g:f32)->f32{let g2=g*g;return (1.-g2)/(4.*PI*pow(1.+g2-2.*g*c,1.5));
   for(var k=0;k<n;k++){let t=t0+(f32(k)+j)*sp;let p=F.uCam+r*t;let me=medium(uv,t);let ve=me.g*smoothstep(1.5,8.,t);let m=moonTap(p)*me.b;let tr=exp(-vt*sp)*me.a;s+=(F.uFogF*3.+F.uFogM*m*ph*.75)*ve*tr;s+=F.uFogM*.5*m*ph*me.r*tr;vt+=ve;}
   S=S*mix(1.,exp(-vt*sp),.7)+s*sp;T*=exp(-vt*sp);}}
  // every fire lights the air about it
- for(var i=0;i<i32(F.uLA);i++){let lp=L[i].p.xyz+L[i].m.xyz;let rg=min(L[i].c.w,10.);let td=dot(lp-F.uCam,r);let cl=F.uCam+r*td;var D=length(cl-lp);if(D>rg){continue;}let hw=sqrt(rg*rg-D*D);let t0=max(td-hw,0.);let t1=min(td+hw,len);if(t1<=t0){continue;}D=max(D,.03+L[i].p.w*.8);let a0=atan((t0-td)/D);let a1=atan((t1-td)/D);let j=blue(px,9+i);var s=0.;let n=select(st,max(st-3,3),D>4.5);/* far from the ray the light changes little along it */
+ for(var i=0;i<i32(F.uLA);i++){let lp=L[i].p.xyz+L[i].m.xyz;let rg=min(L[i].c.w,10.);let td=dot(lp-F.uCam,r);let cl=F.uCam+r*td;var D=length(cl-lp);if(D>rg){continue;}var few=false;if(FAINT>0.){let x=D/rg;let w=1.-x*x*x*x;let e=luma(L[i].c.rgb)*L[i].m.w*F.uAir*F.uFog.x*w*w*.785/max(D,.1);if(e<FAINT*.005){continue;}few=e<FAINT;}let hw=sqrt(rg*rg-D*D);let t0=max(td-hw,0.);let t1=min(td+hw,len);if(t1<=t0){continue;}D=max(D,.03+L[i].p.w*.8);let a0=atan((t0-td)/D);let a1=atan((t1-td)/D);let j=blue(px,9+i);var s=0.;let n=select(select(st,max(st-3,3),D>4.5),2,few);/* far from the ray the light changes little along it */
   for(var k=0;k<n;k++){let an=mix(a0,a1,(f32(k)+j)/f32(n));let t=td+D*tan(an);let p=F.uCam+r*t;let dl=p-lp;let dd=length(dl);let x=dd/rg;let win=sat(1.-x*x*x*x);let ph=hg(dot(dl/dd,-r),F.uG)*.6+.4/(4.*PI);let me=medium(uv,t);s+=(me.r+me.g*F.uAmbK)*win*win*ph*me.a*shTap(i,p,.02);}
   S+=L[i].c.rgb*L[i].m.w*s*(a1-a0)/(D*f32(n))*F.uAir;}
  if(F.uFx.y>0.){for(var i=0;i<4;i++){let k=F.uRingK[i];if(k.x<=0.){continue;}let q=F.uRing[i];/* the piece of the look that lies in the layer of air the front runs through */let ya=(q.y-.3-F.uCam.y)/r.y;let yb=(q.y+2.6-F.uCam.y)/r.y;var t0=max(min(ya,yb),0.);var t1=min(max(ya,yb),len);let cq=q.xz-F.uCam.xz;let rl=max(length(r.xz),1e-3);let tm=dot(cq,r.xz)/(rl*rl);let hw=(q.w+2.5)/rl;t0=max(t0,tm-hw);t1=min(t1,tm+hw);if(t1<=t0){continue;}

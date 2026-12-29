@@ -8,10 +8,11 @@
 @bind var tPrev:texture_2d<f32>;
 @bind var oC:texture_storage_2d<rgba16float,write>;// light, 1/probability
 @bind var oR:texture_storage_2d<rgba16float,write>;// direction, length of the way, roughness
+override THIN:f32=0.;// a film that throws back less than this share of what it mirrors gets no ray: the soft light in the room stands in, as for rough things (pipeline.js, spare)
 fn vndf(V:vec3f,a:f32,u:vec2f)->vec3f{let Vh=normalize(vec3f(a*V.x,a*V.y,V.z));let ph=6.2831853*u.x;let z=(1.-u.y)*(1.+Vh.z)-Vh.z;let s=sqrt(sat(1.-z*z));let c=vec3f(s*cos(ph),s*sin(ph),z)+Vh;return normalize(vec3f(a*c.x,a*c.y,max(c.z,1e-4)));}/* Dupuy, Benyoub 2023 */
 @compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let px=vec2i(id.xy);if(any(vec2f(px)>=F.uHalf)){return;}let z=textureLoad(hz,px,0).r;let s=textureLoad(hc,px,0);
  if(z>9e3||s.z>.52||s.w<.04){textureStore(oC,px,vec4f(0.));textureStore(oR,px,vec4f(0.,0.,0.,1.));return;}
- let uv=(vec2f(px)+.5)/F.uHalf;let P=(F.uIV*vec4f(viewZ(uv,z),1.)).xyz;if(P.y<F.uWater.x-.004){/* under water: pool.wgsl mirrors for it */textureStore(oC,px,vec4f(0.));textureStore(oR,px,vec4f(0.,0.,0.,1.));return;}let V=normalize(F.uCam-P);let N=octD(s.xy);let G=octD(textureLoad(hn,px,0).xy);let a=max(s.z*s.z,.0008);
+ let uv=(vec2f(px)+.5)/F.uHalf;let P=(F.uIV*vec4f(viewZ(uv,z),1.)).xyz;if(P.y<F.uWater.x-.004){/* under water: pool.wgsl mirrors for it */textureStore(oC,px,vec4f(0.));textureStore(oR,px,vec4f(0.,0.,0.,1.));return;}let V=normalize(F.uCam-P);let N=octD(s.xy);let G=octD(textureLoad(hn,px,0).xy);if(THIN>0.&&s.w<.999&&(.05+.95*pow(1.-max(dot(N,V),.03),5.))*s.w<THIN){textureStore(oC,px,vec4f(0.));textureStore(oR,px,vec4f(0.,0.,0.,1.));return;}let a=max(s.z*s.z,.0008);
  let B=basis(N);let vl=vec3f(dot(V,B.t),dot(V,B.b),max(dot(V,N),.02));var u=vec2f(blue(px,3),blue(px,9)*.88);var H=vec3f(0.,0.,1.);if(s.z>.07){H=vndf(vl,a,u);}let hw=normalize(B.t*H.x+B.b*H.y+N*H.z);var R=reflect(-V,hw);if(dot(R,G)<.01){R=normalize(R+G*(.02-dot(R,G)));}
  let nh=max(H.z,1e-3);let pdf=max(D_GGX(nh,a)/(4.*max(vl.z*2.,.1)),1e-3);
  var c=vec3f(0.);var t=40.;var hit=false;
