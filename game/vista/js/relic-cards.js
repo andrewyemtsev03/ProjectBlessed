@@ -6,8 +6,9 @@
 //   "name", "cooldown" (seconds; left out, the card says nothing about it), "card": {"picture": "assets/relics/cards/<name>", "text": "One or two plain sentences."}
 // <name>.webp is the card, <name>-icon.webp the icon: tools/vista/relic-cards/make.mjs makes both from the approved picture. An entry without "card" gets the plain small name only.
 // A relic whose skill does not exist yet stands under "coming" instead of "relics": it lies nowhere in the fights and its card says so. Once the skill is there its entry goes to "relics"; as long as the id stands in both they are one, and what "relics" says wins.
+import {tierLabel,tierCSS} from './item-cards.js';
 const HERE=new URL('../',import.meta.url),NEAR=11/* metres: an enemy that is awake so close leaves no room for a card */,CALM=1.4/* seconds until there is again */;
-const CSS=`:root{--u:clamp(64px,6.9vh,100px)}
+const CSS=tierCSS("#cards")+`:root{--u:clamp(64px,6.9vh,100px)}
 #cards{position:absolute;top:13vh;right:max(28px,3vw);display:flex;gap:2.4vh;--c:min(55vh,60vw);opacity:0;transform:translateY(1vh);transition:opacity .13s ease-in,transform .13s ease-in}#cards.left{right:auto;left:max(28px,3vw)}#cards.two{--c:min(47vh,35vw)}#cards.on{opacity:1;transform:none;transition:none}
 #cards .rc{width:calc(var(--c)*2/3);position:relative;text-align:center}
 /* a slab of iron: it falls the last hand's breadth, faster and faster, and stands. Where it stops the light runs once over it */#cards .slab{position:relative;height:var(--c);background:center/100% 100% no-repeat;box-shadow:0 0 0 1px #000,0 1.2vh 3.4vh #000c;animation:slab .2s cubic-bezier(.5,.05,.9,.7) both,struck .34s .19s ease-out}
@@ -16,7 +17,7 @@ const CSS=`:root{--u:clamp(64px,6.9vh,100px)}
 /* on the plate of the frame: cut into the iron */#cards .name{position:absolute;left:10%;right:10%;top:87%;height:9.6%;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-weight:500;font-size:calc(var(--c)*.066);letter-spacing:.01em;color:#dccfae;text-shadow:0 -1px 1px #000,0 1px 2px #000,0 0 6px #000}
 #cards .whose{position:absolute;left:0;right:0;bottom:calc(100% + .8vh);font-size:clamp(17px,2.5vh,38px);line-height:1;color:#f0e2bf;animation:words .16s .17s ease-out both}#cards .whose:before{content:"";position:absolute;z-index:-1;inset:-.9vh 16%;background:#060504a8;filter:blur(1.2vh)}#cards .his .whose{color:#c6ba9d}
 #cards .words{position:relative;margin:1.5vh -.6vh 0;font-size:clamp(16px,2.4vh,38px);line-height:1.18;color:#e0d4b7;animation:words .16s .17s ease-out both}#cards .words:before{content:"";position:absolute;z-index:-1;inset:-1.4vh -1.2vh -1.2vh;background:#060504b8;filter:blur(1.5vh)}@keyframes words{from{opacity:0}to{opacity:1}}
-#cards p{margin:0 0 .7vh;text-wrap:balance}#cards .waits{color:#bfb294}#cards .not{color:#d08c70}#cards .his .words{color:#c6ba9d}#cards .key{color:#f0dfb4;font-size:1.08em}#fight #cards kbd,#fight #socket kbd{font:500 .95em Grenze,Georgia,serif;color:#f0dfb4;border:1px solid #7d6c50;border-radius:2px;padding:0 .4em;margin:0 .4em 0 0;background:#14110ccc}
+#cards p{margin:0 0 .7vh;text-wrap:balance}#cards .head{justify-content:center;flex-wrap:wrap;gap:0 .8em;margin-bottom:.7vh}#cards .head .waits{margin:0}#cards .waits{color:#bfb294}#cards .not{color:#d08c70}#cards .his .words{color:#c6ba9d}#cards .key{color:#f0dfb4;font-size:1.08em}#fight #cards kbd,#fight #socket kbd{font:500 .95em Grenze,Georgia,serif;color:#f0dfb4;border:1px solid #7d6c50;border-radius:2px;padding:0 .4em;margin:0 .4em 0 0;background:#14110ccc}
 /* Below the fight menu on smaller screens, put the painting beside the
    words and reuse the brass nameplate across the top of the text. */
 #cards.compact{left:0;right:0;top:var(--roof);justify-content:center;gap:10px;transform:none;transition:none}
@@ -52,7 +53,7 @@ export class RelicCards{
   /* what he laid down for another lies at his feet now: its card waits until he has gone a step */A.on((k,d)=>{if(k==='relic took')this.sent=d.laid;else if(k==='waits')this.blink()});
   /* what may be needed is fetched before he comes to it */for(const t of this.R.things)this.pic(t.id)}
  get R(){return this.A.skills.relic}
- entry(id){const a=this.A.kit.coming?.[id],b=this.R.kit[id];return a||b?{...a,...b}:null}
+ /* one that this fight does not allow is out of its list: the bag still knows what it is (inventory.js: names) */entry(id){const a=this.A.kit.coming?.[id],b=this.R.kit[id]||this.A.bag?.names.relics[id];return a||b?{...a,...b}:null}
  usable(id){return!!this.R.kit[id]?.events?.length}
  // the two pictures of a relic, null as long as they are on their way, and for whoever has none
  pic(id){const p=this.entry(id)?.card?.picture;if(!p)return null;let q=this.pics.get(p);if(!q){q={card:new URL(p+'.webp',HERE).href,icon:new URL(p+'-icon.webp',HERE).href,there:false};this.pics.set(p,q);Promise.all([q.card,q.icon].map(u=>{const i=new Image();i.src=u;(q.keep??=[]).push(i);return i.decode()})).then(()=>q.there=true,()=>console.warn('relic-cards: no picture '+p))}return q.there?q:null}
@@ -62,7 +63,7 @@ export class RelicCards{
  // the side of the picture where no enemy stands, asleep or not
  side(){const F=this.F,p=F.pos,v=this.v??=p.clone();let L=0,Q=0;for(const t of F.him.targets().concat(this.A.marks)){if(Math.hypot(t.x-p.x,t.z-p.z)>34)continue;v.set(t.x,t.y+1,t.z).project(F.rig.cam);if(v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05)v.x>0?Q++:L++}return Q>L?'left':'right'}
 
- html(t,q,whose,key){const r=this.entry(t.id),no=!this.usable(t.id);return`<div class="rc ${whose}" style="--art:url(${q.card})"><div class="slab" style="background-image:var(--art)"><div class="name"><span>${r.name}</span></div></div>${whose?`<div class="whose">${whose==='his'?'You carry':'You would get'}</div>`:''}<div class="words"><p>${r.card.text}</p><p class="waits"></p>${no?'<p class="not">Not usable yet</p>':''}${key?`<p class="key"><kbd>G</kbd>${whose?'change relic':'take up'}</p>`:''}</div></div>`}
+ html(t,q,whose,key){const r=this.entry(t.id),no=!this.usable(t.id);return`<div class="rc ${whose}" style="--art:url(${q.card})"><div class="slab" style="background-image:var(--art)"><div class="name"><span>${r.name}</span></div></div>${whose?`<div class="whose">${whose==='his'?'You carry':'You would get'}</div>`:''}<div class="words">${tierLabel("relic",t.id,t,null,'<p class="waits"></p>')/* on one line: the card reaches no farther down over the glass of the relic */}<p>${r.card.text}</p>${no?'<p class="not">Not usable yet</p>':''}${key?`<p class="key"><kbd>G</kbd>${whose?'change relic':'take up'}</p>`:''}</div></div>`}
  // what of the picture the cards take, for the small names beside things
  get rooms(){
   if(!this.up)return[];

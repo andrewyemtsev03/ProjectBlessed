@@ -32,7 +32,7 @@ export class ItemHover{
 
  // the cards themselves: written again only when something on them has changed. How large they are in each scale is asked once then, and not while they move
  write(){const A=this.A,H=A.hands,t=this.thing,R=A.skills.relic,rel=isRelic(A,t),fight=this.small,key=[t.uid,fight,innerWidth,innerHeight,...(rel?[Math.ceil(t.left),R.held?.uid,Math.ceil(R.left),!!A.bears.cards.pic(t.id),!!(R.held&&A.bears.cards.pic(R.held.id))]:[H.l.thing?.uid,H.r.thing?.uid])].join();if(key===this.key)return;this.key=key;
-  const his=carried(A,t),b=this.box;b.innerHTML=his+(rel?relicCard(A,t,{whose:'On the ground'}):weaponCard(A,t.id,{whose:'On the ground'}));
+  const his=carried(A,t),b=this.box;b.innerHTML=his+(rel?relicCard(A,t,{whose:'On the ground'}):weaponCard(A,t.id,{thing:t,whose:'On the ground'}));
   /* smaller in a fight: there he has to see more */const c=Math.min(Math.max(innerHeight*(fight?.31:.38),fight?270:310),560);this.sizes=SCALES.map(([k,slim])=>{this.scale(c*k,slim);this.names();const o=b.getBoundingClientRect();return[b.offsetWidth,b.offsetHeight,c*k,slim,[...b.querySelectorAll('.ic')].map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-o.left,r.top-o.top,r.right-o.left,r.bottom-o.top])]});this.side=this.is=null}
  scale(c,slim){for(const c of ['slim','plain','lone'])this.box.classList.toggle(c,slim===c);this.box.style.setProperty('--c',c.toFixed(1)+'px');this.box.style.setProperty('--k',c.toFixed(1)+'px')}
  // a name longer than its plate
