@@ -2,7 +2,7 @@
 //  Plain numbers and nothing else (no three.js, no page): tools/vista/force/test.mjs runs it in Node. A body is points that weigh something, held at their distances (sticks) and hung together at its joints; a joint can break.
 //  Time goes on in steps of TICK, whatever the pictures do: the same throw ends in the same spot at 30, 60 and 120 pictures a second. Nothing here throws dice but by the body's own number.
 //   const W=new Thrown({ground:(x,z)=>height or -Infinity, solids:[[x,z,radius,top],..]});
-//   const B=W.throw({rig,points:[x,y,z,..],v,spin,seed,strength});     W.step(dt);     W.read(B,out)     B.asleep, B.gone (it fell into the deep), B.loose (it came apart)
+//   const B=W.throw({rig,points:[x,y,z,..],v,spin,seed});     W.step(dt);     W.read(B,out)     B.asleep, B.gone (it fell into the deep), B.loose (it came apart)
 //   rig: {r:[radius of each point], m:[its weight], sticks:[[a,b],..], joints:[[a,b,hold],..] (points that lie on each other; hold: how well), keep:[[a,b,metres],..] (never nearer than that), seg:[which bone each point belongs to]}
 //   W.standing=()=>[{id,x,y,z,r,h},..]   whoever still stands and is light enough to be bowled over        W.bowls=(who,{way,speed,by})=>  is told when a body flies into him
 //   W.on=(what,{body,x,y,z,v})=>         'lands' v m/s, 'wall', 'breaks', 'rests', 'gone'
@@ -22,10 +22,10 @@ export const dice=(a,b=0,c=0)=>{let h=Math.imul(a+1|0,0x9E3779B1)^Math.imul(b+7|
 export class Thrown{
  constructor({ground,solids=[]}={}){this.ground=ground;this.solids=solids;this.all=[];this.left=0;this.ticks=0;this.on=null;this.standing=null;this.bowls=null}
  say(what,b,x,y,z,v){this.on?.(what,{body:b,x,y,z,v})}
- throw({rig,points,v=[0,0,0],spin=[0,0,0],seed=0,strength=1,id=null}){const n=rig.r.length,x=Float64Array.from(points),o=new Float64Array(n*3),m=rig.m||new Array(n).fill(1),h=TICK;let M=0,cx=0,cy=0,cz=0;for(let i=0;i<n;i++){M+=m[i];cx+=x[i*3]*m[i];cy+=x[i*3+1]*m[i];cz+=x[i*3+2]*m[i]}cx/=M;cy/=M;cz/=M;
+ throw({rig,points,v=[0,0,0],spin=[0,0,0],seed=0,id=null}){const n=rig.r.length,x=Float64Array.from(points),o=new Float64Array(n*3),m=rig.m||new Array(n).fill(1),h=TICK;let M=0,cx=0,cy=0,cz=0;for(let i=0;i<n;i++){M+=m[i];cx+=x[i*3]*m[i];cy+=x[i*3+1]*m[i];cz+=x[i*3+2]*m[i]}cx/=M;cy/=M;cz/=M;
   for(let i=0;i<n;i++){const a=x[i*3]-cx,b=x[i*3+1]-cy,c=x[i*3+2]-cz;o[i*3]=x[i*3]-(v[0]+spin[1]*c-spin[2]*b)*h;o[i*3+1]=x[i*3+1]-(v[1]+spin[2]*a-spin[0]*c)*h;o[i*3+2]=x[i*3+2]-(v[2]+spin[0]*b-spin[1]*a)*h}
   const far=([a,b])=>Math.hypot(x[a*3]-x[b*3],x[a*3+1]-x[b*3+1],x[a*3+2]-x[b*3+2]);
-  const b={id,seed,strength,rig,n,x,o,was:x.slice(),m,w:m.map(q=>1/q),M,len:rig.sticks.map(far),
+  const b={id,seed,rig,n,x,o,was:x.slice(),m,w:m.map(q=>1/q),M,len:rig.sticks.map(far),
    /* what is nearer than it should be at the start is let come apart in its own time: nothing jumps */near:(rig.keep||[]).map(k=>Math.min(k[2],far(k))),joints:rig.joints.map(j=>({a:j[0],b:j[1],hold:j[2]??1,on:true})),vin:new Float64Array(n*3),c:[cx,cy,cz],v:[...v],t:0,rest:0,hits:0,asleep:false,gone:false,loose:0,met:new Set(id===null?[]:[id]),/* what is still in the snow when he is struck comes up out of it bit by bit */under:Array.from({length:n},(_,i)=>{const g=this.ground(x[i*3],x[i*3+2])-(x[i*3+1]-rig.r[i]);return g>.04&&g<1.6}),touch:new Uint8Array(n),nrm:new Float64Array(n*3)};this.all.push(b);return b}
  drop(b){const i=this.all.indexOf(b);if(i>=0)this.all.splice(i,1)}
  clear(){this.all.length=0;this.left=0}

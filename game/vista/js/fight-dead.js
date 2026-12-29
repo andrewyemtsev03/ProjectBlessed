@@ -1,18 +1,18 @@
 // THE FROZEN DEAD: the horde at the shrine. Old bones that get up out of the snow, many and weak. Everything of the fight that is theirs is in this file; the interface is fight-foe.js, their bodies are skeleton.js, how hard a hit throws them is hit-force.js, how they fly and lie is thrown.js.
-//  How it goes. He comes near, and the first of them get up. They shamble towards him, stand about him, and now and then one swipes. Whatever hits one of them kills him and throws him, the stronger the hit the farther, and whoever he flies into goes down as well. When enough lie there the next few get up, somewhere else round him, until all thirty are down.
+//  How it goes. He comes near, and the first of them get up. They shamble towards him, stand about him, and now and then one swipes. Whatever hits one of them kills him and throws him, the more it is above his little health the farther (hit-force.js), and whoever he flies into goes down as well. When enough lie there the next few get up, somewhere else round him, until all thirty are down.
 //  What is always so (tools/vista/dead/test.mjs asks for every one of these):
 //   many    never more than `field` on their feet, `all` in all
 //   round   each group gets up on the side where fewest of them are, never right beside him, and a side stays open wherever there is room for one. They cannot hold him: he pushes through them, and a roll goes through all of them
 //   warned  a swipe is drawn back for .72 s before it reaches him, and never more than two of them (three towards the end) swipe at once
 //   weak    every hit kills, whatever it was. A light blow, a flame, one of their own thrown at them
 //   open    nobody is penned in. Who goes far enough is let go: they sink where they stand, and with the last of them gone it starts over, all of them whole
-//  Sound: the class at the end of this file, which hears everything by on(fn), fn(name,{id,x,z,..}): wakes, rises, stands, draws, swipes, wounds, struck {strength,metres}, bowled {by}, lands {v}, wall {v}, breaks {v}, rests, sinks, gives_up, won
+//  Sound: the class at the end of this file, which hears everything by on(fn), fn(name,{id,x,z,..}): wakes, rises, stands, draws, swipes, wounds, struck {share,metres}, bowled {by}, lands {v}, wall {v}, breaks {v}, rests, sinks, gives_up, won
 //  Address: ?dead=1..60 how many in all (30)   ?field=1..12 how many at once (11)
 import * as THREE from 'three';
-import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {loadSkeleton,Crowd} from './skeleton.js';import {CLIPS,RIG} from './skeleton-rig.js';import {Thrown} from './thrown.js';import {ENEMIES,STRENGTH,contest,launch} from './hit-force.js';
+import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {loadSkeleton,Crowd} from './skeleton.js';import {CLIPS,RIG} from './skeleton-rig.js';import {Thrown} from './thrown.js';import {KNOCKBACK,metresFor,launch,push} from './hit-force.js';
 const TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),ask=(k,a,b,d)=>{const v=+new URLSearchParams(location.search).get(k);return v?Math.round(cl(v,a,b)):d};
 // metres, seconds
-export const DEAD={all:ask('dead',1,60,30),field:ask('field',1,12,11),strength:ENEMIES.dead,
+export const DEAD={all:ask('dead',1,60,30),field:ask('field',1,12,11),hp:6,/* old bones: the lightest hit there is (a dagger's 14, the Stagger ring's 6) is all of it and more, so every one of them kills and throws him very far */
  group:[2,4],first:[3,3,2],next:[.6,1.3],// how many get up together; the first groups; how long until the next group, once there is room for it
  rise:[3.0,7.2],                          // so far from him they get up
  lair:[-1.6,-1.0],wake:8.2,leash:15.2,patience:3.5,
@@ -30,7 +30,7 @@ export async function cast({ctx,place}){const K=await loadSkeleton({assets:ctx.a
 export const enter=w=>prime(w,crowd.root);
 
 export class Mind extends Foe{
- constructor(F){super(F);this.max=W.all;this.strength=W.strength;this.words={over:['The dead lie still','Press R to wake them again'],dead:['They pull you down among them','Every soul comes back']};this.first=false;this.ears=new Set([(n,e)=>this.snd.hear?.(n,e)]);const A=this.arena;
+ constructor(F){super(F);this.max=W.all;this.words={over:['The dead lie still','Press R to wake them again'],dead:['They pull you down among them','Every soul comes back']};this.first=false;this.ears=new Set([(n,e)=>this.snd.hear?.(n,e)]);const A=this.arena;
   // what a thrown body meets: the ground where one can walk, else whatever stands there, else nothing
   const deep=-1e6,ground=(x,z)=>{const y=A.y(x,z);if(y!==null)return y;const t=A.top(x,z);return t<-50?deep:t};this.under=ground;
   this.W=new Thrown({ground,solids:A.sol.map(s=>[s[0],s[1],s[2]*(s[2]<.3?.75:.95),(A.y(s[0]+s[2]+.3,s[1])??A.y(s[0]-s[2]-.3,s[1])??0)+(s[2]<.3?1.25:s[2]<.7?1.0:3.4)])});this.W.standing=()=>this.up.map(q=>q.target);this.W.bowls=(t,h)=>this.bowled(t.q,h);this.W.on=(what,d)=>this.falls(what,d);this.buf=new Float64Array(300);this.up=[];
@@ -74,7 +74,7 @@ export class Mind extends Foe{
    const out=[c];for(const e of [...L].sort((a,b)=>Math.hypot(a.s[0]-c.s[0],a.s[1]-c.s[1])-Math.hypot(b.s[0]-c.s[0],b.s[1]-c.s[1]))){if(out.length>=n)break;if(Math.hypot(e.s[0]-c.s[0],e.s[1]-c.s[1])>2.6)break;if(out.every(o=>Math.hypot(o.s[0]-e.s[0],o.s[1]-e.s[1])>1.05))out.push(e)}return out.map(o=>[o.s[0]+pn()*.16,o.s[1]+pn()*.16])}return[]}
  gap(a){if(a.length<2)return TAU;const s=[...a].sort((x,y)=>x-y);let g=s[0]+TAU-s.at(-1);for(let i=1;i<s.length;i++)g=Math.max(g,s[i]-s[i-1]);return g}
  rises(x,z,wait){const b=crowd.all.find(b=>!this.all.some(q=>q.b===b));if(!b)return;const M=this,p=this.pos,id='dead'+(++this.count),y=this.arena.y(x,z)??0,q={id,n:this.count,b,x,y,z,face:Math.atan2(p.x-x,p.z-z)+pn()*.5,lives:true,stands:false,state:'wait',t:0,wait,v:0,pace:W.pace[0]+R()*(W.pace[1]-W.pace[0]),cool:.1+R()*.7,seat:R()*TAU,ring:W.ring[0]+R()*(W.ring[1]-W.ring[0]),think:0,way:null,kx:0,kz:0,size:.95+R()*.09};b.size=q.size;b.hide();
-  q.target={q,get x(){return q.x},get y(){return q.y},get z(){return q.z},id,r:GIRTH,get h(){return q.state==='rise'?1.25:1.68*q.size},hp:1,open:false,strength:W.strength,hurt:s=>M.hit(q,s),burn:()=>M.burns(q),parried:t=>M.turned(q,t)};this.to--;this.all.push(q)}
+  q.target={q,get x(){return q.x},get y(){return q.y},get z(){return q.z},id,r:GIRTH,get h(){return q.state==='rise'?1.25:1.68*q.size},hp:W.hp,max:W.hp,open:false,hurt:s=>M.hit(q,s),burn:()=>M.burns(q),parried:t=>M.turned(q,t)};this.to--;this.all.push(q)}
  go(q,s,o={}){q.state=s;q.t=0;q.b.play(s==='walk'?'shamble':s,o)}
 
  /* ---- who swipes ---- */
@@ -96,7 +96,7 @@ export class Mind extends Foe{
   if(q.state!=='sink'&&q.state!=='rise'){/* the others: nobody stands inside another */for(const o of this.up)if(o!==q){const x=q.x-o.x,z=q.z-o.z,l=Math.hypot(x,z);if(l<W.apart&&l>1e-3){const k=(W.apart-l)*2.4;vx+=x/l*k;vz+=z/l*k}}const was={x:q.x,z:q.z},at={x:q.x+vx*dt,z:q.z+vz*dt};A.keep(at,.34,was);const y=A.y(at.x,at.z);if(y!==null&&Math.abs(y-q.y)<.6){q.x=at.x;q.z=at.z}}
   const y=A.y(q.x,q.z)??q.y;q.y+=(y-q.y)*(1-Math.exp(-dt*12));b.place(q.x,q.y,q.z,q.face);b.step(dt);if(q.state==='walk'&&(q.foot=(q.foot||R())+dt*b.speed/CLIPS.shamble.len*2)>1){q.foot-=1;this.world.trail?.press(q.x+pn()*.08,q.z+pn()*.08,.12,.5);this.say('steps',q)}}
  claws(q,d,to){const F=this.F,p=this.pos;if(F.fallen||d>W.reach+HERO*.5||Math.abs(p.y-q.y)>1||Math.abs(turn(to,q.face))>W.arc)return;if(F.state==='dodge'&&F.st<F.rule.ROLL.safe){this.note('through',{id:q.id});return}const x=Math.sin(to),z=Math.cos(to);if(this.grazes(q,x,z))return;if(F.wound(x,z,{big:W.big,dmg:W.dmg,from:q.id,again:false})){this.note('hit',{id:q.id,hp:F.hp});this.say('wounds',q)}}
- // strength against strength the other way round: old claws cost him blood and never stop a blow he is in the middle of, not even one he takes a long time to draw back for (the thorn-iron), nor a relic. A guard of two crossed blades still turns them (weapons-skills.js: caught)
+ // old claws cost him blood and never stop a blow he is in the middle of, not even one he takes a long time to draw back for (the thorn-iron), nor a relic. A guard of two crossed blades still turns them (weapons-skills.js: caught)
  grazes(q,x,z){const F=this.F,H=globalThis.ARMS?.hands;if(F.state!=='slash'&&F.state!=='skill'||F.hp<=W.dmg||F.over||F.fallen||H?.turns?.([x,z],F.st,F.face))return false;if(F.safe>0)return true;F.hp-=W.dmg;F.safe=W.graze;F.fx.wound(F.pos,[x,z],false);F.fx.stun=.35;F.fx.dark=.25;F.snd.wound();this.note('hit',{id:q.id,hp:F.hp,graze:true});this.say('wounds',q,{graze:true});return true}
  // his swipe was turned aside: he reels, and stands open
  turned(q){q.done1=true;q.cool=1.6;this.go(q,'flinch',{fade:.05,speed:.6});q.t=-.3}
@@ -105,14 +105,17 @@ export class Mind extends Foe{
 
  /* ---- they fall ---- */
  // b: a blow of the weapons (weapons.js), measured already (hit-force.js: b.push)
- hit(q,b){if(!q.lives)return;const h=b.push?.v?b.push:{...contest(b.dmg,W.strength),strength:b.dmg,way:[...b.way],...launch(1.5,b.way)};this.note('thrown',{id:q.id,weapon:b.event?b.strike.id||b.strike.weapon:b.strike.weapon,how:b.strike.how,strength:+h.strength.toFixed(0),metres:+h.metres.toFixed(1),from:[+q.x.toFixed(2),+q.z.toFixed(2)]});this.say('struck',q,{strength:h.strength,metres:h.metres,weapon:b.strike.weapon,p:b.p});this.chips(b.p[0],b.p[1],b.p[2],h.way,10+Math.min(26,h.metres),cl(h.speed/9,.5,1.8));this.kill(q,h);this.beside(q,h,b)}
- // a blow as strong as this needs no second one: whoever stands right beside goes with him, the farther off the less (hit-force.js: STRENGTH.beside)
- beside(q,h,b){const N=STRENGTH.beside;if(h.strength<N.from)return;const [x0,z0]=[q.x,q.z];for(const o of [...this.up]){const x=o.x-x0,z=o.z-z0,d=Math.hypot(x,z);if(d>N.r||Math.abs(o.y-q.y)>1)continue;const s=h.strength*N.part*(1-.6*d/N.r),c=contest(s,W.strength),l=d||1,wx=h.way[0]+x/l*.7,wz=h.way[1]+z/l*.7,L=Math.hypot(wx,wz)||1,way=[wx/L,wz/L],u=launch(c.metres,way);this.note('thrown',{id:o.id,weapon:b.event?b.strike.id||b.strike.weapon:b.strike.weapon,how:'beside',strength:+s.toFixed(0),metres:+c.metres.toFixed(1),from:[+o.x.toFixed(2),+o.z.toFixed(2)]});this.say('bowled',o,{by:q.id,strength:s});this.chips(o.x,o.y+1.1,o.z,way,9,1);this.kill(o,{...c,...u,way})}}
+ hit(q,b){if(!q.lives)return;const h=b.push?.v?b.push:push(b,{health:W.hp,kills:true,at:q,from:this.pos}),n=this.names(b);this.note('thrown',{id:q.id,...n,share:+h.share.toFixed(2),metres:+h.metres.toFixed(1),from:[+q.x.toFixed(2),+q.z.toFixed(2)]});this.say('struck',q,{share:h.share,metres:h.metres,weapon:b.strike.weapon,p:b.p});this.chips(b.p[0],b.p[1],b.p[2],h.way,10+Math.min(26,h.metres*.8),cl(h.speed/12,.5,1.6));this.kill(q,h);this.beside(q,h,n)}
+ names(b){return{weapon:b.event?b.strike.id||b.strike.weapon:b.strike.weapon,how:b.strike.how||(b.strike.cleave?'cleave':undefined)}}
+ // so many times his health, and the way it goes
+ flung(share,way){const metres=Math.max(metresFor(share),KNOCKBACK.finish);return{share,metres,way,...launch(metres,way)}}
+ // a blow of so many times his health needs no second one: whoever stands right beside goes with him, the farther off the less (hit-force.js: KNOCKBACK.beside)
+ beside(q,h,n){const N=KNOCKBACK.beside;if(h.share<N.share)return;const x0=q.x,z0=q.z;for(const o of [...this.up]){const x=o.x-x0,z=o.z-z0,d=Math.hypot(x,z);if(d>N.within||Math.abs(o.y-q.y)>1)continue;const l=d||1,wx=h.way[0]+x/l*.7,wz=h.way[1]+z/l*.7,k=Math.hypot(wx,wz)||1,u=this.flung(h.share*N.part*(1-.6*d/N.within),[wx/k,wz/k]);this.note('thrown',{id:o.id,...n,how:'beside',share:+u.share.toFixed(2),metres:+u.metres.toFixed(1),from:[+o.x.toFixed(2),+o.z.toFixed(2)]});this.say('bowled',o,{by:q.id,share:u.share});this.chips(o.x,o.y+1.1,o.z,u.way,9,1);this.kill(o,u)}}
  // one of their own flew into him
- bowled(q,h){if(!q?.lives)return;const s=STRENGTH.body*h.by.strength*h.speed,c=contest(s,W.strength);if(c.kind!=='thrown')return;const l=launch(c.metres,h.way);this.note('bowled',{id:q.id,by:h.by.id,strength:+s.toFixed(0),metres:+c.metres.toFixed(1),from:[+q.x.toFixed(2),+q.z.toFixed(2)]});this.say('bowled',q,{by:h.by.id,strength:s});this.chips(q.x,q.y+1.1,q.z,h.way,8,.7);this.kill(q,{...c,...l,way:h.way})}
+ bowled(q,h){if(!q?.lives)return;const u=this.flung(KNOCKBACK.bowls*h.speed/W.hp,h.way);this.note('bowled',{id:q.id,by:h.by.id,share:+u.share.toFixed(2),metres:+u.metres.toFixed(1),from:[+q.x.toFixed(2),+q.z.toFixed(2)]});this.say('bowled',q,{by:h.by.id,share:u.share});this.chips(q.x,q.y+1.1,q.z,u.way,8,.7);this.kill(q,u)}
  // the fire has him: his bones let go of each other where he stands
  burns(q){if(!q.lives)return;this.note('burned',{id:q.id});this.kill(q,launch(.4,[Math.sin(q.face+Math.PI),Math.cos(q.face+Math.PI)]))}
- kill(q,h){const F=this.F;if(!q.b.seen){q.b.place(q.x,q.y,q.z,q.face);q.b.step(0)}const x=q.b.points();q.lives=q.stands=false;q.state='flies';q.t=0;q.from=[q.x,q.z];q.B=this.W.throw({rig:RIG,points:x,v:h.v,spin:h.spin,seed:q.n,strength:W.strength,id:q.id});q.b.fall(x);this.up=this.up.filter(o=>o!==q);q.stay=W.lies[0]+R()*(W.lies[1]-W.lies[0]);this.left--;
+ kill(q,h){const F=this.F;if(!q.b.seen){q.b.place(q.x,q.y,q.z,q.face);q.b.step(0)}const x=q.b.points();q.lives=q.stands=false;q.state='flies';q.t=0;q.from=[q.x,q.z];q.B=this.W.throw({rig:RIG,points:x,v:h.v,spin:h.spin,seed:q.n,id:q.id});q.b.fall(x);this.up=this.up.filter(o=>o!==q);q.stay=W.lies[0]+R()*(W.lies[1]-W.lies[0]);this.left--;
   if(!this.left){this.f.dead=true;this.mode='dead';this.ending=1e-3;F.over=1e-3;F.go('die');F.stop=Math.max(F.stop,.16);this.say('won',q);if(this.hud.left<9)this.hud.left=.01}else this.next=Math.max(this.next,.35)}
  // thrown, lying, going under
  lies(q,dt){const B=q.B;q.t+=dt;if(B.gone){q.done=true;this.note('gone',{id:q.id,metres:+Math.hypot(B.c[0]-q.from[0],B.c[2]-q.from[1]).toFixed(1)});return}this.W.read(B,this.buf);if(B.asleep){q.lay=(q.lay||0)+dt;if(!q.told){q.told=true;q.x=B.c[0];q.z=B.c[2];this.note('lies',{id:q.id,metres:+Math.hypot(q.x-q.from[0],q.z-q.from[1]).toFixed(1),y:+B.c[1].toFixed(1),pieces:B.loose+1})}

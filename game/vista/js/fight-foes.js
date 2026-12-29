@@ -7,7 +7,7 @@ export const FOES={
  wheel:{name:'The Broken Wheel',title:'The Broken Wheel',file:'./fight-wheel.js'},
  // a pack of small ones, each struck and killed by himself (fight-pack.js: targets). Only the WebGPU page has their court
  pack:{name:'The Broken Wheels',title:'The Broken Wheels',file:'./fight-pack.js',gpu:'./place-court.js'},
- // many weak ones, thrown by the strength of the hit (hit-force.js). At the shrine, on the WebGPU page alone
+ // many weak ones: every hit kills and throws them (hit-force.js). At the shrine, on the WebGPU page alone
  dead:{name:'The Frozen Dead',title:'The Frozen Dead',file:'./fight-dead.js',marks:[]},
  crow:{name:'The Scythecrow',title:'The Scythecrow',file:'./fight-crow.js',gpu:'./place-field.js'},
  serpent:{name:'The Two-Headed Serpent',title:'The Two-Headed Serpent',file:'./fight-serpent.js',gpu:'./place-field.js'},
