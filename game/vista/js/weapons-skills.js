@@ -5,7 +5,7 @@
 // 'relic' (n) one is used, 'arrives' {at,met} the step is over, 'waits' {left} it was asked for too soon, 'relic took' {took,laid}
 // An enemy whose blow was turned is told so: parried(seconds) in his Mind (fight-foe.js), and there he reels. Whatever he does then, he stands open to the answer for that long (targets).
 // A blow that no guard can turn says so: F.wound(x,z,{..,guard:false}). A ring that runs along the ground (F.waves) never is.
-import {Relics,Ground,Rings,stride} from './relics.js';import {reaches} from './weapons.js';import {plain} from './weapons-plain.js';
+import {Relics,Ground,Rings,stride} from './relics.js';import {reaches} from './weapons.js';import {plain} from './weapons-plain.js';import {Hands} from './relic-hand.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)};
 /* look: what is to be seen and heard of it, a function (arms,skills) that listens. The one there is now is plain and stands in for the real effects */
 export const skills=(A,o={})=>new Skills(A,o);
@@ -25,7 +25,7 @@ export class Skills{
   // fight.js wound(): the first thing asked is whether he turned it
   const wd=F.wound.bind(F);F.wound=(x,z,w)=>{const g=w&&!w.R&&w.guard!==false&&!(F.safe>0&&!w.again)&&!F.fallen&&!F.over&&F.state==='slash'&&H.turns([x,z],F.st,F.face);if(!g)return this.go?false:wd(x,z,w);this.caught(g,x,z,w);return false};
   const rs=F.reset.bind(F);F.reset=s=>{rs(s);this.relic.drop();this.fires.clear();this.rings.clear();this.bare.clear();this.go=null};
-  const af=A.after.bind(A);A.after=raw=>{af(raw);this.after(raw)};(o.look??plain)?.(A,this)}
+  const af=A.after.bind(A);A.after=raw=>{af(raw);this.after(raw)};(o.look??plain)?.(A,this);this.reach()}
 
  /* ---- the pair's move ---- */
  // still: his clip waits at that second of it for as long as the stage lasts
@@ -38,8 +38,11 @@ export class Skills{
   if(e.do==='cone')for(const g of reaches(e,at,face,A.targets()))this.strike(e,at,face,g,n);
   else if(e.do==='ring')d.ring=this.rings.cast(at,e),d.ring.n=n;
   else if(e.do==='step'){const yaw=this.toward(),to=stride(at,yaw,e,this.ground(),A.targets(),F.input.seen||F.auto?Math.hypot(F.aim.x-p.x,F.aim.z-p.z):9);F.face=F.turn=yaw;this.go={e,n,from:at,to,t:0,yaw};this.way={a:at,b:{x:to.x,y:this.F.arena.y(to.x,to.z)??at.y,z:to.z},met:to.met};F.safe=Math.max(F.safe,e.safe||0);d.face=yaw;d.to=to}
+  else if(e.do==='hands')d.hands=this.hands.cast(at,this.toward(),{...e,n});
   else if(e.do==='fire'){const w=this.way;if(!w||Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z)<.3)return;d.fire=this.fires.light(w.a,w.b,e,w.met.map(m=>m.id));d.fire.n=n;d.fire.face=face}
   F.note('does',{what:e.do||e.say,by:n.pair||n.id});A.tell('does',d)}
+ /* hands out of the ground (relic-hand.js). Whom they hold stands open to the blade; what holding does to him is his own affair (grips, seized: written there) */
+ reach(){const F=this.F,A=this.A,H=this.hands=new Hands({ground:(x,z)=>F.arena.y(x,z),free:(x,z,r)=>F.arena.on(x,z,r),eye:()=>F.rig.cam.position,hero:()=>F.pos,grips:()=>F.him.grips?.()??A.targets().map(g=>({id:g.id,name:g.id,x:g.x,y:g.y+g.h*.85,z:g.z,nx:0,ny:1,nz:0,r:Math.min(.6,g.r)})),mire:t=>F.him.mired?.(t),hold:o=>{const r=F.him.seized?.(o),g=H.live?.find(g=>g.name===o.name);if(r!==false&&g?.id!==undefined)this.bare.set(g.id,.12);return r},blow:a=>{const c=H.now,g=A.find(a.grip.id);if(g&&c.e.damage)this.strike(c.e,c.at,c.yaw,g,c.e.n)}});F.fx.hands?.(H);const rs=F.reset.bind(F);F.reset=s=>{rs(s);H.clear()}}
  strike(e,at,face,g,n){this.A.land(this.H.blast(e,at,face,g,n))}
  toward(){const F=this.F,p=F.pos;return F.input.seen||F.auto?Math.atan2(F.aim.x-p.x,F.aim.z-p.z):F.face}
  // where he can be: on stone, and not inside of anything but those he can strike
@@ -55,7 +58,7 @@ export class Skills{
  moves(p){const g=this.go,F=this.F;if(!g)return;const k=cl((F.st-g.e.t)/g.e.for),q=ss(k),x=g.from.x+(g.to.x-g.from.x)*q,z=g.from.z+(g.to.z-g.from.z)*q;p.x=x;p.z=z;p.y=F.arena.y(x,z)??p.y;F.vel=[0,0];g.k=k;if(k>=1){this.go=null;/* and he looks back at whom he went through */const m=g.to.met.at(-1);if(m&&g.n.back!==false)F.face=F.turn=Math.atan2(m.x-p.x,m.z-p.z);this.A.tell('arrives',{n:g.n,at:{x:p.x,y:p.y,z:p.z},met:g.to.met})}}
 
  /* ---- once a frame ---- */
- after(raw){const F=this.F,A=this.A,dt=F.stop>0?raw*.03:raw;for(const [id,t] of this.bare)t-raw>0?this.bare.set(id,t-raw):this.bare.delete(id);if(!this.fires.fires.length&&!this.rings.all.length)return;const T=A.targets();
+ after(raw){const F=this.F,A=this.A,dt=F.stop>0?raw*.03:raw;for(const [id,t] of this.bare)t-raw>0?this.bare.set(id,t-raw):this.bare.delete(id);this.hands.step(dt);if(!this.fires.fires.length&&!this.rings.all.length)return;const T=A.targets();
   for(const w of this.rings.all)A.tell('spreads',{ring:w,raw});for(const {ring:w,target:g} of this.rings.step(dt,T))this.strike(w.e,w.at,F.face,g,w.n);
   for(const f of this.fires.fires)A.tell('flame',{fire:f,raw});for(const {fire:f,target:g,blow} of this.fires.step(dt,T)){if(blow){const k=cl(((g.x-f.a.x)*(f.b.x-f.a.x)+(g.z-f.a.z)*(f.b.z-f.a.z))/((f.b.x-f.a.x)**2+(f.b.z-f.a.z)**2||1));this.strike(f.e,{x:f.a.x+(f.b.x-f.a.x)*k,y:f.a.y,z:f.a.z+(f.b.z-f.a.z)*k},f.face,g,f.n)}else A.fire.light(g.id,f.e.burn)}}
 }

@@ -17,6 +17,29 @@ const CSS=`:root{--u:clamp(64px,6.9vh,100px)}
 #cards .whose{position:absolute;left:0;right:0;bottom:calc(100% + .8vh);font-size:clamp(17px,2.5vh,38px);line-height:1;color:#f0e2bf;animation:words .16s .17s ease-out both}#cards .whose:before{content:"";position:absolute;z-index:-1;inset:-.9vh 16%;background:#060504a8;filter:blur(1.2vh)}#cards .his .whose{color:#c6ba9d}
 #cards .words{position:relative;margin:1.5vh -.6vh 0;font-size:clamp(16px,2.4vh,38px);line-height:1.18;color:#e0d4b7;animation:words .16s .17s ease-out both}#cards .words:before{content:"";position:absolute;z-index:-1;inset:-1.4vh -1.2vh -1.2vh;background:#060504b8;filter:blur(1.5vh)}@keyframes words{from{opacity:0}to{opacity:1}}
 #cards p{margin:0 0 .7vh;text-wrap:balance}#cards .waits{color:#bfb294}#cards .not{color:#d08c70}#cards .his .words{color:#c6ba9d}#cards .key{color:#f0dfb4;font-size:1.08em}#fight #cards kbd,#fight #socket kbd{font:500 .95em Grenze,Georgia,serif;color:#f0dfb4;border:1px solid #7d6c50;border-radius:2px;padding:0 .4em;margin:0 .4em 0 0;background:#14110ccc}
+/* Below the fight menu on smaller screens, put the painting beside the
+   words and reuse the brass nameplate across the top of the text. */
+#cards.compact{left:0;right:0;top:var(--roof);justify-content:center;gap:10px;transform:none;transition:none}
+#cards.compact .rc{--pic:clamp(84px,12vh,112px);width:min(390px,100vw - 20px);display:grid;grid-template-columns:var(--pic) 1fr;grid-template-rows:auto 1fr;
+ background:linear-gradient(115deg,#271f18,#120f0c 62%,#1e1812);box-shadow:0 0 0 1px #070504,inset 0 0 0 1px #796044,0 4px 12px #0009}
+#cards.compact.two .rc{width:min(390px,50vw - 15px)}
+#cards.compact .rc:before{content:'';grid-area:1/1/3/2;background:var(--art) center top/100% auto no-repeat;height:calc(var(--pic)*1.28);align-self:center}
+#cards.compact .slab{grid-column:2;height:30px;background-size:100% auto;background-position:50% 98.4%;animation:none}
+#cards.compact .name{top:0;height:100%;font-size:17px}
+#cards.compact .whose{bottom:0;width:var(--pic);padding:4px 0;background:#15110ff2;box-shadow:inset 0 1px #68553e;font-size:14px;animation:none}
+#cards.compact .words{grid-column:2;align-self:center;margin:5px 8px 7px;font-size:clamp(14px,1.8vh,16px);line-height:1.12;animation:none}
+#cards.compact .words:before,#cards.compact .whose:before{display:none}
+#cards.compact p{margin:0}#cards.compact p+p{margin-top:4px}
+@media(max-width:599px),(max-height:600px){
+ #cards.compact .rc{--pic:80px}
+ #cards.compact .words{margin:3px 6px 5px;font-size:14px}
+ #cards.compact .words .waits,#cards.compact .key{display:inline-block;vertical-align:middle}
+ #cards.compact .key{margin-left:9px;font-size:1em}
+}
+@media(max-width:599px){
+ #cards.compact.two .his,#cards.compact .whose{display:none}
+ #cards.compact.two .rc{width:min(390px,100vw - 20px)}
+}
 /* the one he carries, at the foot of his health bar, which makes room for it */#socket{position:absolute;left:38px;bottom:22px;width:var(--u);height:var(--u);display:none}.socket #socket{display:block}#fight.socket #hp{left:calc(38px + var(--u) + 16px);bottom:calc(18px + var(--u)/2)}#fight.socket #keys{left:calc(38px + var(--u) + 14px);bottom:calc(38px + var(--u)/2)}
 #socket.new{animation:slab .2s cubic-bezier(.5,.05,.9,.7) both}#socket i{position:absolute;inset:6%;background:#070508 center/100% 100%}#socket .dim{filter:brightness(.3) saturate(.3)}#socket .lit{clip-path:inset(calc(100% - var(--p,1)*100%) 0 0 0)}#socket .edge{display:none;inset:6%;background:none}#socket.waits .edge{display:block}#socket .edge:before{content:"";position:absolute;left:0;right:0;bottom:calc(var(--p,1)*100%);height:1.5px;background:#8d8578}#socket .rim{inset:0;background-color:transparent;filter:brightness(1.05)}#socket.waits .rim{filter:brightness(.62)}
 #socket em{position:absolute;inset:0;display:grid;place-content:center;font-style:normal;font-weight:700;font-size:calc(var(--u)*.4);line-height:1;color:#efe3c4}#fight #socket kbd{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);margin:0;font-size:clamp(14px,1.7vh,24px);line-height:1.12;background:#14110c}#fight #socket.waits kbd{color:#9d927a;border-color:#55493a}
@@ -39,22 +62,56 @@ export class RelicCards{
  // the side of the picture where no enemy stands, asleep or not
  side(){const F=this.F,p=F.pos,v=this.v??=p.clone();let L=0,Q=0;for(const t of F.him.targets().concat(this.A.marks)){if(Math.hypot(t.x-p.x,t.z-p.z)>34)continue;v.set(t.x,t.y+1,t.z).project(F.rig.cam);if(v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05)v.x>0?Q++:L++}return Q>L?'left':'right'}
 
- html(t,q,whose,key){const r=this.entry(t.id),no=!this.usable(t.id);return`<div class="rc ${whose}"><div class="slab" style="background-image:url(${q.card})"><div class="name"><span>${r.name}</span></div></div>${whose?`<div class="whose">${whose==='his'?'You carry':'You would get'}</div>`:''}<div class="words"><p>${r.card.text}</p><p class="waits"></p>${no?'<p class="not">Not usable yet</p>':''}${key?`<p class="key"><kbd>G</kbd>${whose?'change relic':'take up'}</p>`:''}</div></div>`}
+ html(t,q,whose,key){const r=this.entry(t.id),no=!this.usable(t.id);return`<div class="rc ${whose}" style="--art:url(${q.card})"><div class="slab" style="background-image:var(--art)"><div class="name"><span>${r.name}</span></div></div>${whose?`<div class="whose">${whose==='his'?'You carry':'You would get'}</div>`:''}<div class="words"><p>${r.card.text}</p><p class="waits"></p>${no?'<p class="not">Not usable yet</p>':''}${key?`<p class="key"><kbd>G</kbd>${whose?'change relic':'take up'}</p>`:''}</div></div>`}
  // what of the picture the cards take, for the small names beside things
- get rooms(){return this.up?[...this.box.children].flatMap(c=>[...c.children]).map(e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]}):[]}
- raise(t,q){const h=this.R.held,b=h&&this.pic(h.id),two=!!b;this.up=t;this.had=h;this.box.innerHTML=(two?this.html(h,b,'his',false):'')+this.html(t,q,two?'new':'',true);const s=this.side();this.box.className=(two?'two ':'')+s+' on';document.body.classList.toggle('cardsleft',s==='left');
-  this.shows=[...(two?[h]:[]),t].map((t,i)=>({t,e:this.box.children[i].querySelector('.waits'),n:null}));/* a name longer than the plate */for(const n of this.box.querySelectorAll('.name')){const w=n.firstChild.offsetWidth;if(w>n.clientWidth)n.style.fontSize=`calc(var(--c)*${(.065*n.clientWidth/w).toFixed(4)})`}}
+ get rooms(){
+  if(!this.up)return[];
+  const cards=[...this.box.children],parts=this.compact?cards:cards.flatMap(c=>[...c.children]);
+  return parts.map(e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]}).filter(r=>r[2]>r[0])
+ }
+ layout(){
+  const W=innerWidth,H=innerHeight,k=W+','+H;
+  if(k!==this.size){
+   this.size=k;this.compact=!!this.F.hud.orb&&(W<1180||H<640||W<1.55*H);
+   this.box.className=(this.shows.length===2?'two ':'')+(this.compact?'compact':this.edge)+' on';
+   document.body.classList.toggle('cardsleft',!this.compact&&this.edge==='left');
+   /* a name longer than the plate */
+   for(const n of this.box.querySelectorAll('.name')){
+    n.style.fontSize='';const w=n.firstChild.offsetWidth;
+    if(w>n.clientWidth)n.style.fontSize=parseFloat(getComputedStyle(n).fontSize)*n.clientWidth/w*.98+'px'
+   }
+  }
+  if(this.compact){
+   // Wielding.top() bounds include the caps of both serpent bars. The debug text
+   // also sits at the top on phones, outside the fight root.
+   const top=this.A.wield.top();
+   if(top===this.crown)return;
+   this.crown=top;
+   const panel=W<=600?document.getElementById('panel').getBoundingClientRect().bottom:0;
+   const y=Math.ceil(Math.max(panel,0,...top.map(r=>r[3])))+8;
+   this.box.style.setProperty('--roof',y+'px')
+  }
+ }
+ raise(t,q){const h=this.R.held,b=h&&this.pic(h.id),two=!!b;this.up=t;this.had=h;this.box.innerHTML=(two?this.html(h,b,'his',false):'')+this.html(t,q,two?'new':'',true);this.edge=this.side();this.size=null;
+  this.shows=[...(two?[h]:[]),t].map((t,i)=>({t,e:this.box.children[i].querySelector('.waits'),n:null}));this.layout()}
  fall(){this.up=null;this.box.classList.remove('on');document.body.classList.remove('cardsleft')}
  step(raw,near,calm=true){const F=this.F,p=F.pos;if(this.near())this.hot=CALM;else this.hot=Math.max(0,this.hot-raw);
   if(this.sent&&(!this.sent.at||Math.hypot(this.sent.at.x-p.x,this.sent.at.z-p.z)>1.5))this.sent=null;const q=near&&this.pic(near.id),h=this.R.held,own=!h||!this.entry(h.id)?.card||this.pic(h.id),want=q&&own&&calm&&!this.hot&&near!==this.sent?near:null;
-  if(this.up&&(want!==this.up||this.had!==this.R.held))this.fall();if(want&&!this.up)this.raise(want,q);
+  if(this.up&&(want!==this.up||this.had!==this.R.held))this.fall();if(want&&!this.up)this.raise(want,q);else if(this.up)this.layout();
   if(this.up)for(const s of this.shows){const n=Math.ceil(s.t.left);if(n===s.n)continue;s.n=n;const c=this.entry(s.t.id).cooldown;s.e.textContent=n>0?`Ready in ${n} s`:c?`Ready again after ${c} s`:'';s.e.style.display=s.e.textContent?'':'none'}
   this.mark();return!!this.up}
 
  /* ---- the icon ---- */
- mark(){const R=this.R,h=R.held,q=h&&this.pic(h.id),K=this.icon,id=q?h.id:null;
-  if(id!==this.id){this.id=id;for(const e of[this.root,document.body])e.classList.toggle('socket',!!id);this.words?.classList.toggle('carried',!!id);K.className='';this.n=this.k=undefined;if(id){for(const i of[0,1])K.children[i].style.backgroundImage=`url(${q.icon})`;void K.offsetWidth;K.classList.add('new')}}
+ mark(){const R=this.R,h=R.held,q=h&&this.pic(h.id),K=this.icon,orb=this.F.hud.orb,id=q||orb&&h?h.id:null;
+  if(id!==this.id||q!==this.picture){
+   this.id=id;this.picture=q;this.n=this.k=undefined;
+   if(!orb)for(const e of[this.root,document.body])e.classList.toggle('socket',!!id);
+   this.words?.classList.toggle('carried',!!id);
+   K.className=orb&&!id?'empty':orb&&!q?'named':'';
+   if(orb){this.secs.textContent=id?'':'No relic';K.setAttribute('aria-label',R.relic?.name||'No relic')}
+   if(q){for(const i of[0,1])K.children[i].style.backgroundImage=`url(${q.icon})`;void K.offsetWidth;K.classList.add('new')}
+  }
   if(!id)return;const left=R.left,n=left>0?Math.ceil(left):0,k=left>0?R.part.toFixed(3):'1';if(k!==this.k)K.style.setProperty('--p',this.k=k);
-  if(n!==this.n){if(!n&&this.n){K.classList.remove('waits','new');K.classList.add('ready')}else if(n&&!this.n){K.classList.remove('ready','new');K.classList.add('waits')}this.n=n;this.secs.textContent=n||''}}
+  if(n!==this.n){if(!n&&this.n){K.classList.remove('waits','new');K.classList.add('ready')}else if(n&&!this.n){K.classList.remove('ready','new');K.classList.add('waits')}this.n=n;this.secs.textContent=orb?(n?n+'s':q?'':R.relic.name):n||''}}
  blink(){const K=this.icon;K.classList.add('no');clearTimeout(this.w);this.w=setTimeout(()=>K.classList.remove('no'),320)}
 }
