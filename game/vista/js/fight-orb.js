@@ -47,6 +47,15 @@ body:has(#fight.vitals) #panel{right:calc(var(--orb) + 12px);max-width:calc(50vw
  #fight.vitals #say b{font-size:26px}
  #fight.vitals #say span{font-size:16px}
 }
+/* While the tutorial is up, keep the caption centred until it reaches
+   the five lines of controls (14px inset, 213px of text at this size). */
+@media(min-width:360px) and (max-width:850px){
+ #fight.vitals #keys:not([style*="opacity: 0"]) ~ #say{
+  transform:translateX(max(-50%,250px - 50vw));max-width:calc(100vw - 264px);text-wrap:balance}
+}
+@media(width < 360px){
+ #fight.vitals #keys:not([style*="opacity: 0"]) ~ #say{bottom:calc(var(--orb)*1.11 + 112px)}
+}
 @media(max-width:930px){
  body:has(#fight.vitals) #panel{left:calc(var(--orb) + 6px);right:calc(var(--orb) + 6px);max-width:none;text-align:center;bottom:6px}
  #fight.vitals #hands{bottom:68px;gap:9px}
