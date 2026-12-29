@@ -1,0 +1,4 @@
+// What the scripts of the Frozen Dead share: a page with the horde at the shrine, the hero with the weapons asked for in his hands, and the bots (bots.js)
+import {open} from '../gpu/lib.mjs';import {fileURLToPath as F} from 'node:url';import {readFileSync} from 'node:fs';
+export const out=n=>F(new URL('shots/'+n,import.meta.url));
+export async function dead(o={}){const g=await open({page:'gpu-fight.html',size:o.size||'640x360',tier:o.tier||'Low',query:'bag=0&enemy='+(o.enemy||'dead')+(o.query?'&'+o.query:''),free:o.free,clock:o.clock,before:o.before});try{const {p}=g;await p.waitForFunction(()=>window.FIGHT?.ready&&window.ARMS,null,{timeout:60000});await p.addScriptTag({content:readFileSync(new URL('bots.js',import.meta.url),'utf8')});if(o.arms)await p.evaluate(a=>DEADBOT.arm(a),o.arms);return g}catch(e){await g.end();throw e}}
