@@ -2,6 +2,7 @@
 // What frost, fire and steam do to the ground is worked out in js/serpent-air.js, for the fight as well as for the picture. Everything else follows from her own data and events.
 //   serpent.tell('struck',null,{x,y,z, k, nx,nz, power})   the one thing a fight has to say itself: his weapon landed on her there. k: her place along herself (serpent.near(x,z) gives all of it), nx,nz: away from her hide, power 0..1.5
 // The camera: the field widens the view a little while she is near (both heads belong into the picture), and much more while she wakes; he stays in its middle, and the wheel is his. rig.lens is where that happens (js/camera.js, js/fight-show.js)
+import {Wear} from './serpent-wear.js';
 import {frame} from '../frame.js';import {Gas,FILES as GAS} from './serpent-gas.js';import {Bits,FILES as BITS,SPARK,ICE,EARTH,DROP,RIME,ASH,LICK} from './serpent-bits.js';import {LONG} from '../../js/serpent-spine.js';import {Coat} from './serpent-coat.js';import {airOf} from '../../js/serpent-air.js';
 const R=Math.random,TAU=6.2832,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},pm=()=>R()*2-1;
 // her place along herself, 0 ice .. 1 fire, in the numbers a lane understands (field-lane.js): 0 leaves frost, .5 only lies there, 1 sets it alight
@@ -85,7 +86,7 @@ export class SerpentFx{
  cry(dt){const W=this.waves=this.waves.filter(w=>(w.r+=27*dt)<58);for(const w of this.waves)if(!w.told&&w.r>=0&&w.k>.7){w.told=true;const n=70;for(let i=0;i<n;i++){const a=i/n*TAU+R()*.1,x=w.x+Math.sin(a)*3,z=w.z+Math.cos(a)*3,g=this.s.ground(x,z);this.bits.throw(R()<.5?EARTH:ASH,x,g+.1,z,Math.sin(a)*(9+9*R()),1.5+3*R(),Math.cos(a)*(9+9*R()),1.4+R(),.012+.012*R(),g)}}const L=W.filter(w=>w.r>0).slice(-2);[frame.uShock,frame.uShockB].forEach((u,i)=>{const w=L[i];if(w)u.value.set(w.x,w.z,w.r,w.k*ss(58,34,w.r));else u.value.set(0,0,0,0)});
   /* the flames of the ring rear up when it reaches them */let up=0;for(const w of W){const d=Math.hypot(w.x,w.z),b=w.r-13.5;if(b>-2-d)up=Math.max(up,w.k*Math.exp(-Math.max(b,0)*.045))}this.flash*=Math.exp(-dt*.55);const S=this.s.state,to=(S==='dead'?.72:1)+1.0*Math.max(this.flash*.75,up*.8)+(S==='sleep'||S==='dead'?0:.10*this.s.anger);this.flare+=(to-this.flare)*(1-Math.exp(-dt*(to>this.flare?6:1.6)))}
  /* once the field knows its bodies */
- after(dt,t){this.cry(dt);this.loses(dt);this.bits.flush();this.eye(dt)}
+ after(dt,t){this.cry(dt);this.loses(dt);if(this.w.subject&&this.s.affliction)(this.wear??=new Wear(this.w.subject)).step(this,dt,t);this.bits.flush();this.eye(dt)}
  step(dt,t){const s=this.s,b=s.body,A=this.air,h=s.hero,d=q=>Math.hypot(q.pos.x-h.x,q.pos.z-h.z),n=d(s.heads.ice)<d(s.heads.fire)?s.heads.ice:s.heads.fire;A.step();this.coat.u.crown.value=this.stir;this.coat.step(dt);this.at={x:n.pos.x,y:s.ground(n.pos.x,n.pos.z),z:n.pos.z};const m=(s.count>>1)*4;this.at0=[b[m],b[m+2]];this.light(dt);if(this.woke>=0)this.woke+=dt;
   this.jolt*=Math.exp(-dt*2.6);this.gas.dust=cl(s.shiver*.9+(this.loud||0)*.3)*(s.state==='wake'||s.state==='die'?1:.35);
   // A short outward push along the fallen neck. Neutral lane, no frost or embers.

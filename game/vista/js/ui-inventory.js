@@ -3,7 +3,7 @@
 //   window.SHEET       the sheet: open(), close(), on (is it open), say(words), box (#inventory), at(slot) and cell(i): the elements
 //   body.sheet         while it is open. --sheet: how much of the right side it takes, in pixels
 // The picture is assets/ui/inventory-panel.webp (design/approved/inventory-panel-empty.png). Every number in SLOT, COLS, ROWS was measured in that picture, in its pixels, and becomes a part of the whole: in whatever size the sheet is drawn, all of it stays in place. The pictures: tools/vista/ui/make.mjs and hero.mjs. The test: tools/vista/fight/inventory-ui.mjs
-import {CSS as CARDS,weaponCard,relicCard,carried} from './item-cards.js';
+import {CSS as CARDS,weaponCard,relicCard,carried} from './item-cards.js';import {CELLS} from './inventory.js';
 
 /* ==== THE BAG ==== all that is asked of the rules (js/inventory.js, js/inventory-fight.js), and the only place that knows their names. As long as there is no ARMS.bag the cells are empty and nothing can be put away.
    equip, stow, move and drop give back {ok:true} or {ok:false,why:'words to show'}. can says why not, or null, and does nothing. slots: 'l' 'r' 'relic' 'head' 'chest' 'hands' 'legs' 'boots' */
@@ -16,12 +16,19 @@ const BAG={
  stow:(A,slot,cell)=>A.bag?A.bag.stow(slot,cell):nay(),       // without a cell: the first that is free
  move:(A,from,to)=>A.bag?A.bag.move(from,to):nay(),
  drop:(A,cell)=>A.bag?A.bag.drop(cell):nay(),
+ armour:A=>Object.fromEntries((A.bag?.slots?.()||[]).filter(s=>s.armour).map(s=>[s.slot,s.item])),   // {head:item or null,..}. An item of armour says which set it is of: set:'<id>'
 };
+/* ==== THE PORTRAIT ==== which picture stands in the niche: the id of the armour set he wears -> its picture in assets/ui/ and how it stands there. The set is that of his breastplate, which is most of what is seen; without one, or without a picture of it: default.
+   wide: how wide the picture is, in widths of the niche, x and top: where its middle and its upper edge are, in parts of the niche. What reaches past the niche stands behind its columns. tone: a CSS filter, if it needs one: a painting at most a little darker, to sit in the frame */
+const PORTRAIT={
+ default:{art:'portrait-default',wide:1.29,x:.47,top:.08,tone:'brightness(.88)'},       // the painting the owner chose (tools/vista/ui/make.mjs portraits). As large as it goes with the whole hood under the arch and the tip of the beak above the ring
+};
+const portrait=A=>{const set=BAG.armour(A).chest?.set;return Object.hasOwn(PORTRAIT,set||'')?set:'default'};
 
 const HERE=new URL('../assets/ui/',import.meta.url),art=n=>new URL(n+'.webp',HERE).href;
 const W=1122,H=1402,EDGE=[45,1077]/* where the iron begins and ends, left and right */;
 const SLOT={l:[186,219,300,506],r:[822,219,936,506],head:[331,182,436,302],chest:[331,338,436,456],hands:[687,176,789,270],legs:[687,295,789,390],boots:[687,414,789,510],relic:[492,389,630,526]},NAME={l:'Left hand',r:'Right hand',relic:'Relic',head:'Head',chest:'Chest',hands:'Hands',legs:'Legs',boots:'Boots'},ARMOUR=['head','chest','hands','legs','boots'];
-const COLS=[[224,331],[336,445],[450,558],[563,671],[676,786],[791,896]],ROWS=[[629,733],[738,843],[847,951],[956,1061],[1066,1170],[1173,1279]],CELLS=36;
+const COLS=[[224,331],[336,445],[450,558],[563,671],[676,786],[791,896]],ROWS=[[629,733],[738,843],[847,951],[956,1061],[1066,1170],[1173,1279]];
 const PLATE=[[457,125,666,158],[457,566,666,601]],NICHE=[482,184,640,392];
 // the outline of the iron: what is clicked outside of it is the world behind
 const RIM=[[561,0],[700,38],[860,78],[1010,150],[1040,74],[1072,150],[1078,900],[1068,1200],[1052,1330],[1048,1386],[590,1386],[561,1402],[530,1386],[76,1386],[72,1310],[52,1130],[44,860],[50,150],[80,74],[112,150],[262,78],[422,38]];
@@ -34,8 +41,8 @@ const CSS=CARDS.replaceAll('#itemcard','#sheetcard')/* the cards of js/item-card
 #inventory .iron{position:absolute;inset:0;background:url(${art('inventory-panel')}) 0 0/100% 100% no-repeat;filter:drop-shadow(${q(-6)} ${q(4)} ${q(14)} #000a)}
 #inventory .rim{position:absolute;inset:0;clip-path:polygon(${RIM.map(([x,y])=>pc(x,W)+' '+pc(y,H)).join(',')})}#inventory.on .rim,#inventory.on .at{pointer-events:auto}
 #inventory h2{position:absolute;margin:0;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:${q(29)};line-height:1;letter-spacing:.03em;color:#e6d8b6;transition:opacity .15s}#inventory h2 span{transform:translateY(-6%)}
-#inventory .hero{position:absolute;clip-path:polygon(50% 0,64% 13%,79% 23%,90% 34%,98% 50%,99% 100%,82% 93%,66% 88%,50% 87%,34% 88%,18% 93%,1% 100%,2% 50%,10% 34%,21% 23%,36% 13%);background:radial-gradient(ellipse at 50% 42%,#3a2d2099,transparent 72%)}
-#inventory .hero i{position:absolute;inset:7% -7% 4%;background:url(${art('hero')}) 50% 0/cover no-repeat;filter:brightness(.95) saturate(.82);-webkit-mask:linear-gradient(#000 62%,#0008 92%);mask:linear-gradient(#000 62%,#0008 92%)}
+#inventory .hero{position:absolute;clip-path:polygon(50% 0,64% 13%,79% 23%,90% 34%,98% 50%,99% 98%,93% 97%,84% 92%,74.5% 88.2%,63.5% 86%,50% 85.5%,38% 86%,27.5% 88.2%,17% 91.8%,7.5% 97%,1.5% 98%,2% 50%,10% 34%,21% 23%,36% 13%);background:radial-gradient(ellipse at 50% 42%,#33281e66,transparent 58%)}
+#inventory .hero i{position:absolute;background:50% 0/100% auto no-repeat;-webkit-mask:linear-gradient(#000 66%,#0009 88%);mask:linear-gradient(#000 66%,#0009 88%)}
 #inventory .at{position:absolute;border-radius:${q(2)}}#inventory .at.relic,#inventory .relic i{border-radius:50%}
 #inventory .at i{position:absolute;inset:4%;background:center/contain no-repeat;pointer-events:none}#inventory .hand i{inset:3% 5% 3%}
 #inventory .at .thing{filter:drop-shadow(${q(3)} ${q(5)} ${q(4)} #000c)}#inventory .at .cloth{mix-blend-mode:lighten;filter:none}
@@ -44,7 +51,7 @@ const CSS=CARDS.replaceAll('#itemcard','#sheetcard')/* the cards of js/item-card
 /* pointed at, or something is being carried over it: the inner edge of the frame catches the light */#inventory .at:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 max(1px,${q(2)}) #c98f3c,inset 0 0 ${q(16)} #c98f3c2e;opacity:0;transition:opacity .1s}#inventory .at.look:after,#inventory .at.may:after{opacity:.85}#inventory .at.may:not(.look):after{opacity:.3}#inventory .at.from i{opacity:.25}
 #inventory .at b{position:absolute;left:-30%;right:-30%;bottom:0;text-align:center;font-weight:500;font-size:max(11px,${q(19)});line-height:1.1;color:#b9ad92;pointer-events:none;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 4px #000,0 0 6px #000}#inventory .hand b{top:calc(100% + ${q(9)});bottom:auto;font-size:max(12px,${q(23)});color:#d8ccb0}
 /* the relic: dark while it waits, and the gold comes up from below with the time that is over */
-#inventory .relic i{inset:0}#inventory .relic .pic{inset:11%;border-radius:0;mix-blend-mode:lighten}#inventory .relic .gold{background:linear-gradient(#8d6a35,#57401f 60%,#3a2a15);opacity:.62;clip-path:inset(var(--dry,0%) 0 0 0)}#inventory .relic .gold+.pic{filter:grayscale(.7) brightness(.45)}#inventory .relic .lit{clip-path:inset(calc((var(--dry,0%) - 11%)/.78) -20% -20% -20%)}
+#inventory .relic i{inset:0}#inventory .relic .pic{inset:11%;border-radius:0;mix-blend-mode:lighten}#inventory .relic .gold{background:linear-gradient(#8d6a35,#57401f 60%,#3a2a15);opacity:.46;clip-path:inset(var(--dry,0%) 0 0 0)}#inventory .relic .gold+.pic{filter:grayscale(.7) brightness(.45)}#inventory .relic .lit{clip-path:inset(calc((var(--dry,0%) - 11%)/.78) -20% -20% -20%)}
 #inventory .relic .line{inset:auto 0 auto 0;top:var(--dry,0%);height:max(1px,${q(2.5)});border-radius:0;background:linear-gradient(90deg,transparent,#e2be7a 30% 70%,transparent);clip-path:circle(200% at 50% 50%);display:none}#inventory .relic.waits .line{display:block}#inventory .relic s,#inventory .cell b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;text-decoration:none;font-size:max(11px,${q(21)});line-height:1.05;color:#e0d4b7;padding:0 8%;pointer-events:none}#inventory .relic.waits s{opacity:.35}#inventory .relic em{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-style:normal;font-size:max(17px,${q(50)});line-height:1;color:#fff2d7;text-shadow:0 0 2px #000,0 2px 4px #000,0 0 10px #000,0 0 14px #000;pointer-events:none}#inventory .relic.waits em{display:flex}
 #inventory .relic kbd{position:absolute;left:50%;bottom:${q(-9)};transform:translateX(-50%);font:500 max(12px,${q(21)})/1.15 Grenze,Georgia,serif;padding:0 .4em;color:#ffe6b0;border:1px solid #987854;border-radius:2px;background:linear-gradient(#33281d,#100e0d 65%);box-shadow:0 1px 2px #080605;text-shadow:none;pointer-events:none}#inventory .relic.none kbd{display:none}#inventory .relic:not(.none) b{display:none}#inventory .relic.none b{bottom:40%;color:#8f846d}
 /* why not, over the name of the bag */#inventory .why{position:absolute;left:50%;top:${pc(583,H)};transform:translate(-50%,-50%);width:max-content;max-width:78%;padding:.22em .9em .34em;font-size:max(14px,${q(29)});line-height:1.1;text-align:center;color:#e59a80;background:linear-gradient(#2c2219,#14100d);box-shadow:0 0 0 1px #050404,inset 0 0 0 1px #7f6a45,0 2px 6px #000a;opacity:0;transition:opacity .25s;pointer-events:none}#inventory .why.on{opacity:1;transition:none}
@@ -61,7 +68,7 @@ class Sheet{
    +Array.from({length:CELLS},(_,i)=>{const [l,r]=COLS[i%6],[u,d]=ROWS[i/6|0];return`<div class="at cell" data-cell="${i}" style="${box([l,u,r,d])}"></div>`}).join('')+'<div class="why" role="status"></div>';document.body.append(e);
   this.why=e.querySelector('.why');this.slots=Object.fromEntries([...e.querySelectorAll('[data-slot]')].map(n=>[n.dataset.slot,n]));this.bag=[...e.querySelectorAll('.cell')];
   this.card=document.createElement('div');this.card.id='sheetcard';this.ghost=document.createElement('div');this.ghost.id='sheetdrag';document.body.append(this.card,this.ghost);
-  /* fetched before it is asked for */this.keep=['inventory-panel','hero',...ARMOUR.map(k=>'hint-'+k),...Object.keys(A.kit.weapons).flatMap(id=>['weapon-'+id,`weapon-${id}-tall`])].map(n=>{const i=new Image();i.src=art(n);i.decode().catch(()=>console.warn('ui-inventory: no picture '+n));return i});
+  /* fetched before it is asked for */this.keep=['inventory-panel',...Object.values(PORTRAIT).map(p=>p.art),...ARMOUR.map(k=>'hint-'+k),...Object.keys(A.kit.weapons).flatMap(id=>['weapon-'+id,`weapon-${id}-tall`])].map(n=>{const i=new Image();i.src=art(n);i.decode().catch(()=>console.warn('ui-inventory: no picture '+n));return i});
   A.on(k=>{if(k==='bag'||k==='took'||k==='laid'||k==='relic took'){this.key=null;/* at once, not a picture later: the next click may come before that. (In the middle of a change only the bag's own word, the last, is waited for) */if(this.on&&(k==='bag'||!BAG.there(A)))this.write()}});this.keys();this.mouse();addEventListener('resize',()=>{if(this.on){this.size();this.over(null)}})}
  at(slot){return this.slots[slot]}
  cell(i){return this.bag[i]}
@@ -84,11 +91,13 @@ class Sheet{
  // the picture of it, HTML. The icons of the relics lie on black cloth (relic-cards.js), those of the weapons are cut out
  icon(o){return o.kind==='relic'?this.A.bears?.cards.pic(o.id)?.icon||null:art('weapon-'+o.id)}
  write(){const A=this.A,H=A.hands,R=A.skills.relic,E=this.slots,pic=R.held&&this.icon({kind:'relic',id:R.held.id}),key=[H.l.thing?.uid,H.r.thing?.uid,H.two,R.held?.uid,!!pic].join();
-  if(key!==this.key){this.key=key;for(const h of ['l','r']){const o=this.has(E[h]),second=o&&H.two&&h==='r';this.put(E[h],o?`<i class="thing${second?' second':''}" style="background-image:url(${art('weapon-'+o.id+'-tall')})"></i>`:'');E[h].setAttribute('aria-label',NAME[h]+': '+(o?o.name:'empty'))}
+  if(key!==this.key){this.key=key;this.face();for(const h of ['l','r']){const o=this.has(E[h]),second=o&&H.two&&h==='r';this.put(E[h],o?`<i class="thing${second?' second':''}" style="background-image:url(${art('weapon-'+o.id+'-tall')})"></i>`:'');E[h].setAttribute('aria-label',NAME[h]+': '+(o?o.name:'empty'))}
    const e=E.relic;e.classList.toggle('none',!R.held);this.put(e,R.held?`<i class="gold"></i>${pic?`<i class="pic" style="background-image:url(${pic})"></i><i class="pic lit" style="background-image:url(${pic})"></i>`:/* one that has no painted card */`<s>${R.relic.name}</s>`}<i class="line"></i><em></em><kbd>F</kbd>`:'');e.setAttribute('aria-label','Relic: '+(R.held?R.relic.name:'empty'));this.part=this.secs=null;
    this.held=BAG.cells(A);let waits=false;this.bag.forEach((c,i)=>{const o=this.held[i],p=o&&this.icon(o);if(o?.kind==='relic'&&!p&&A.bears.cards.entry(o.id)?.card)waits=true;const html=p?`<i class="thing${o.kind==='relic'?' cloth':''}${o.usable===false?' away':''}" style="background-image:url(${p})"></i>`:o?`<b>${o.name}</b>`:'';if(c.html!==html)c.innerHTML=c.html=html;c.setAttribute('aria-label',o?o.name:'empty')});if(waits)this.key=null/* its picture is still on its way */;
    if(this.now)this.over(this.now,true)}
   const n=R.held?Math.ceil(R.left):0,p=R.held?R.part.toFixed(3):0;if(p!==this.part){this.part=p;E.relic.style.setProperty('--dry',((1-p)*100).toFixed(1)+'%')}if(n!==this.secs){this.secs=n;E.relic.classList.toggle('waits',n>0);const em=E.relic.querySelector('em');if(em)em.textContent=n||'';if(this.now&&this.has(this.now)?.kind==='relic')this.over(this.now,true)}}
+ // the picture in the niche, by what he wears
+ face(){const k=portrait(this.A);if(k===this.wears)return;this.wears=k;const p=PORTRAIT[k],i=this.box.querySelector('.hero i');i.style.cssText=`background-image:url(${art(p.art)});left:${pc(p.x-p.wide/2,1)};width:${pc(p.wide,1)};top:${pc(p.top,1)};bottom:0;filter:${p.tone||'none'}`;this.box.dataset.armour=k}
  // everything in a slot but its name and its hint
  put(e,html){for(const n of [...e.children])if(n.tagName!=='B')n.remove();e.insertAdjacentHTML('afterbegin',html)}
 

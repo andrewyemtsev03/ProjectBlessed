@@ -3,9 +3,9 @@
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const lin=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4},srgb=v=>255*(v<=.0031308?v*12.92:1.055*cl(v)**(1/2.4)-.055);
 const LIN=Float32Array.from({length:256},(_,i)=>lin(i));
-export async function maps(sharp,H,glass,web){
+export async function maps(sharp,H,glass){
  const load=async(f,k)=>{let s=sharp(H+f).removeAlpha();const m=await sharp(H+f).metadata();if(k!==1)s=s.resize(m.width*k,m.height*k,{kernel:'lanczos3'});return{d:await s.raw().toBuffer(),w:m.width*k,h:m.height*k}};
- const enc=(d,w,h,q)=>{const s=sharp(Buffer.from(d.buffer),{raw:{width:w,height:h,channels:3}});return web?s.webp({quality:q,effort:5}).toBuffer():s.png({compressionLevel:9}).toBuffer()};
+ const enc=(d,w,h,q)=>{const s=sharp(Buffer.from(d.buffer),{raw:{width:w,height:h,channels:3}});return s.webp({quality:q,effort:5}).toBuffer()};
  const blur=async(a,w,h,s)=>{const b=await sharp(Buffer.from(Uint8Array.from(a,v=>cl(v)*255).buffer),{raw:{width:w,height:h,channels:1}}).blur(s).extractChannel(0).raw().toBuffer();return Float32Array.from(b,v=>v/255)};
  const out={};
  for(const [name,k,relief,kind] of [['body',1,.65,'body'],['sleeve',1,.5,'sleeve'],['sword',1,.5,'sword']]){const c=await load(name+'_c.webp',k),n=await load(name+'_n.webp',k),{w,h}=c,N=w*h,C=new Uint8Array(N*3),NM=new Uint8Array(N*3),O=new Uint8Array(N*3),G=kind==='body'?new Uint8Array(N*3):null,L=new Float32Array(N);

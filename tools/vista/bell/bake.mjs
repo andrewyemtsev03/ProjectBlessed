@@ -1,5 +1,5 @@
 // node bake.mjs   Plays every clip through the browser's own module, live bell, clapper and mallet arm included, and writes down all bones -> raw/bell/live.json
-// So the file for Unreal (and any viewer) shows the same blows on the same spot as the browser does.
+// So the baked file in any viewer shows the same blows on the same spot as the browser does.
 import fs from 'node:fs';import {spawn,gltf} from './run.mjs';import {ROOT} from './source.mjs';void gltf;
 const out={};for(const name of ['idle','sleep','walk','wake','toll','triple_toll','reel','stagger','hit','die','teeter','fall']){const b=await spawn(),c=b.data[name],n=Math.max(...c.T.map(t=>t.F)),dt=c.duration/(n-1);
  // what comes before: a loop turns until the bell has found its beat, the others start out of standing (waking: out of sleep)

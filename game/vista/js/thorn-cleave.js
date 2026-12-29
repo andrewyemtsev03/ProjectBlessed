@@ -270,11 +270,11 @@ export class ThornCleave{
    return;
   }
   if(H.two!=='thornblade'||h.giant||!F.input.live||F.rig.mode!=='game'||h.act?.name!==(n.lifting?CLIP:n.clip))return this.cancel();
-  const down=l.down&&l.at===n.press&&!l.joined,t=F.st;
-  if(down)n.age+=dt;
+  const down=l.down&&l.at===n.press&&!l.joined,t=F.st,rate=n.coldRate??1;
+  if(down)n.age+=dt*rate;
   if(!n.cleave){
    if(!down){
-    if(n.lifting){h.play(n.clip,{fade:.12,loop:false});h.act.t=t}
+    if(n.lifting){h.play(n.clip,{fade:.12,loop:false,speed:rate});h.act.t=t*rate}
     n.bracing=false;
     const from=t-dt;
     n.advance=u=>1-(1-Math.min(1,(u-from)/(n.step-from)))**2;
@@ -285,7 +285,7 @@ export class ThornCleave{
    if(!n.lifting&&n.age>=H.kit.rhythm.together){
     if(!h.film[CLIP])cleaveClip(h);
     h.film[CLIP].load(0);
-    h.play(CLIP,{fade:.16,loop:false,speed:.5});n.lifting=true;
+    h.play(CLIP,{fade:.16,loop:false,speed:.5*rate});n.lifting=true;
    }
    if(n.age+1e-6<BRACE)return;
    Object.assign(n,{clip:CLIP,cleave:true,hit:Infinity,cut:0,move:Infinity,again:Infinity,flow:Infinity,end:Infinity,dodge:0});
@@ -322,8 +322,9 @@ export class ThornCleave{
    wind:T.wind-from,hit:T.hit-from-1e-6,cut:T.cut-from,buries:T.buries-from,frees:T.frees-from,
    dodge:T.dodge-from,move:T.move-from,again:T.chain-from,flow:T.chain-from,end:T.end-from,
    reach:n.growth?0:2.68,arc:.48,damage:[64+124*power,82+144*power],weight:2+3.2*power,stop:.13+.06*power,
-   advance:u=>smooth(.33,.53,from+u)});
-  a.speed=1;F.st=dt;F.face=F.turn;F.lunge=.68;
+   advance:u=>smooth(.33,.53,from+u*rate)});
+  if(rate!==1)for(const key of ['wind','hit','cut','buries','frees','dodge','move','again','flow','end'])n[key]/=rate;
+  a.speed=rate;F.st=dt;F.face=F.turn;F.lunge=.68;
   for(const m of A.targets()){
    const x=m.x-p.x,z=m.z-p.z;
    if(Math.abs(turn(Math.atan2(x,z)-F.turn))<.75)F.lunge=Math.min(F.lunge,Math.max(0,Math.hypot(x,z)-m.r-.95));
