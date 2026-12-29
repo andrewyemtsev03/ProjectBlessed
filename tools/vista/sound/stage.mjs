@@ -1,11 +1,11 @@
 // What run-choir.mjs and run-field.mjs share: a server, one hidden, muted browser, and the measuring instruments inside the page.
-//   node run-<place>.mjs <folder with node_modules/playwright-core> <out folder> [job]
-import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+//   node run-<place>.mjs <folder with node_modules/playwright-core> <out folder> [job]     TEST_LIMIT=90 before it: closed after so many seconds whatever happens (gpu/limit.mjs)
+import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { keep } from '../gpu/limit.mjs';
 const { chromium } = createRequire(path.resolve(process.argv[2]) + '/')('playwright-core'), out_ = path.resolve(process.argv[3]), only = process.argv[4];
 const root = path.resolve(fileURLToPath(import.meta.url), '../../../..'), type = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.mp3': 'audio/mpeg', '.wav': 'audio/wav' };
 const server = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.writeHead(404).end(); r.writeHead(200, { 'content-type': type[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise(r => server.listen(0, '127.0.0.1', r)); const home = `http://127.0.0.1:${server.address().port}/tools/vista/sound/`;
-const browser = await chromium.launch({ headless: true, channel: 'msedge', args: ['--mute-audio', '--use-angle=d3d11'] }); let failed = 0;
+const K = keep({ after: () => { server.closeAllConnections(); server.close(); } }), browser = await K.start(() => chromium.launch({ headless: true, channel: 'msedge', args: ['--mute-audio', '--use-angle=d3d11'] })); let failed = 0;
 export const ok = (n, good, seen) => { if (!good) failed++; console.log(`${good ? 'ok  ' : 'FAIL'} ${n}: ${seen}`); }, f = x => x.toFixed(1);
 export async function open(name) {
   const page = await browser.newPage({ viewport: { width: 800, height: 900 } }), errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => /error|warning/.test(m.type()) && !/ScriptProcessor|favicon|404/.test(m.text()) && errors.push(m.text())); page.on('response', r => r.status() >= 400 && !/favicon/.test(r.url()) && errors.push(r.status() + ' ' + r.url()));
@@ -22,6 +22,6 @@ export const save = (name, raw, rate) => { const pcm = Buffer.from(raw, 'base64'
 export const out = out_;
 // Runs the jobs at once in the one browser, or only the one named on the command line.
 export async function run(jobs) {
-  try { await Promise.all(Object.entries(jobs).filter(([k]) => !only || only === k).map(([k, j]) => j().catch(e => { failed++; console.log('FAIL', k, 'stopped:', e.message.split('\n')[0]); }))); } finally { await browser.close(); server.close(); }
+  try { await Promise.all(Object.entries(jobs).filter(([k]) => !only || only === k).map(([k, j]) => j().catch(e => { failed++; console.log('FAIL', k, 'stopped:', e.message.split('\n')[0]); }))); } finally { await K.end(); }
   console.log(failed ? failed + ' FAILED' : 'all passed'); process.exit(failed ? 1 : 0);
 }
