@@ -2,8 +2,9 @@
 //   ARMS.bag                  the Inventory, with these on top of its rules:
 //   ARMS.bag.equip(cell,slot) stow(slot,cell) move(a,b) drop(cell) pick(kind,thing)     as in inventory.js, and it is done: the model is in his hand, on the ground or gone. pick needs no place, it is where he stands
 //   ARMS.bag.swaps            what Q, E and G change for something on the ground goes into the bag (SWAP_TO_BAG below)
+//   ARMS.bag.grantWeapon(id,chest) claimed(chest)     what a chest gives, once (shrine-chest.js): true when it is in the bag and written down
 //   ARMS.bag.restored         what was written down is his again: true from the first moment after FIGHT.ready, also if there was nothing
-//   ARMS.on((k,d)=>..)        'bag' {what,..} after every change of what he has, whoever made it: 'equip','stow','move','drop','pick' with what the call gave back, 'took','laid','relic took' (Q, E, G), 'restored'.
+//   ARMS.on((k,d)=>..)        'bag' {what,..} after every change of what he has, whoever made it: 'equip','stow','move','drop','pick' with what the call gave back, 'took','laid','relic took' (Q, E, G), 'grant' {thing,cell,chest}, 'restored'.
 //                             Before it come the events there were: 'took' {hand,took,laid,bagged}, 'laid' {hand,thing} (hand null: out of the bag; thing.at null: into it), 'relic took' {took,laid,bagged}. laid is what lies on the ground now, bagged what went into the bag
 // What he has is written down by name at every change (localStorage, KEY) and is his in the next fight. ?bag=0: nothing is read, nothing is written, and what he changes lies on the ground as it did before there was a bag, for tests.
 import {before} from './fight.js';import {blank} from './held.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {Inventory,blocked} from './inventory.js';
@@ -13,8 +14,10 @@ export const SWAP_TO_BAG=true;
 
 export const KEY='vista-bag';
 const off=new URLSearchParams(location.search).get('bag')==='0';
+// what chests have given, as it was written down. Anything else there counts as nothing
+const claimsIn=q=>{const c=q?.claimed;return c&&typeof c==='object'&&!Array.isArray(c)?Object.fromEntries(Object.entries(c).filter(e=>typeof e[1]==='string')):{}};
 class Bag extends Inventory{
- constructor(A,names){const F=A.F;super({hands:A.hands,relics:A.skills.relic,names,refuse:()=>blocked({live:F.ready&&F.input.live,paused:F.paused,fallen:F.fallen,state:F.state,phase:A.bone?.phase,free:A.free}),feet:()=>this.spot()});this.A=A;this.F=F;this.swaps=SWAP_TO_BAG&&!off;this.restored=false;this.own=false;
+ constructor(A,names){const F=A.F;super({hands:A.hands,relics:A.skills.relic,names,refuse:()=>blocked({live:F.ready&&F.input.live,paused:F.paused,fallen:F.fallen,state:F.state,phase:A.bone?.phase,free:A.free}),feet:()=>this.spot()});this.A=A;this.F=F;this.swaps=SWAP_TO_BAG&&!off;this.restored=false;this.own=false;this.claims={};
   /* what lay down in its place for something else is taken up from there before anybody has drawn it */const H=A.hands,R=this.relics,tw=H.take.bind(H),tr=R.take.bind(R);H.take=(...a)=>{const q=tw(...a);if(!q||!this.swaps)return q;const bagged=this.keep(q.laid);return{...q,laid:q.laid.filter(t=>!bagged.includes(t)),bagged}};R.take=(...a)=>{const q=tr(...a);if(!q||!this.swaps)return q;const bagged=this.keep([q.laid]);return{...q,laid:bagged.length?null:q.laid,bagged}};
   /* a model that is in no hand and nowhere in the world still threw the shadow of where it was last: gpu/shadows.js asks only whether it is to be seen. held.js and rest() show it again */const ds=A.dress.bind(A);A.dress=()=>{ds();this.hide()};
   /* behind everybody who hears of that itself */const tl=A.tell.bind(A);A.tell=(k,d)=>{tl(k,d);if(!this.own&&(k==='took'||k==='laid'||k==='relic took'))this.changed(k,d)}}
@@ -36,23 +39,30 @@ class Bag extends Inventory{
  clink(){this.F.snd.play('clink',{g:.8,r:1.1,w:.05})}
 
  /* ---- from one fight to the next ---- */
- // Reserved for later: ARMS.bag.grantWeapon(id,chestId). Stage the item, pass
- // the complete updated claim field to write(extra), undo the item on false.
- // One synchronous replacement of the whole record. No cross-tab locking.
- write(extra={}){
+ // One synchronous replacement of the whole record, so the bag and what chests have given are written together or not at all. No cross-tab locking.
+ // claims: {chest id: weapon id}
+ write(claims=this.claims){
   if(off||!this.restored)return false;
   try{
-   const raw=localStorage.getItem(KEY);
-   let previous;
-   try{previous=JSON.parse(raw)}catch{/* same as read(): discard malformed JSON */}
-   const next={v:1,...previous,...extra,...this.store()};
+   const next={v:1,...this.read(),...this.store(),claimed:claims};
    localStorage.setItem(KEY,JSON.stringify(next));
    return true;
   }catch{return false}
  }
+ // Has this chest given what was in it?
+ claimed(chest){return Object.hasOwn(this.claims,chest)}
+ // A chest's weapon straight into the bag, once for ever. True only when bag and claim are both saved. On false nothing at all has changed, and the chest stays shut.
+ grantWeapon(id,chest){
+  if(off||!this.restored||typeof chest!=='string'||!chest||this.refuse()||!this.room||this.kind(id)!=='weapon'||!this.allowed(id))return false;
+  /* another window may have been here first */this.claims={...claimsIn(this.read()),...this.claims};if(this.claimed(chest))return false;
+  const H=this.hands,t=H.put(id,null),cell=this.put(t),claims={...this.claims,[chest]:id};
+  if(!this.write(claims)){this.bag[cell]=null;H.things.splice(H.things.indexOf(t),1);return false}
+  this.claims=claims;
+  this.make(t).catch(e=>console.warn('no model for '+id,e));this.hide();
+  this.A.tell('bag',{what:'grant',ok:true,thing:t,cell,chest});return true}
  read(){if(off)return null;try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}}
  async back(){const A=this.A;if(!off){
-   const q=this.start(this.read());
+   const saved=this.read();this.claims=claimsIn(saved);const q=this.start(saved,Object.values(this.claims));
    // With a full save even a default hand item may have gone into overflow.
    for(const [uid,o] of A.items)if(!this.hands.things.some(t=>t.uid===uid)){o.removeFromParent();o.visible=false;A.items.delete(uid)}
    await Promise.all(q.made.map(t=>this.make(t)));

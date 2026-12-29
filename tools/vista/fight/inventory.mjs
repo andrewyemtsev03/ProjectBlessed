@@ -67,6 +67,12 @@ console.log('Fight starters');{
  const field=hero().b;field.start(gallery.store());
  ok('field unlocks the same items without duplicates',clean(field)&&J(field.store())===J(b.store())&&field.can(7,'relic')===null);
 }
+console.log('What chests have given');{
+ const start=(save,rewards)=>{const h=hero();h.H.kit.weapons.pistol={...h.H.kit.weapons.dagger,id:'pistol'};h.b.names={weapons:h.H.kit.weapons,relics:json.relics};h.b.start(save,rewards);return h.b},n=b=>[...b.store().bag,b.store().l,b.store().r,...b.store().over].filter(k=>k==='pistol').length;
+ ok('it is no starter',n(start(null))===0);const b=start(null,['pistol']);ok('claimed but left lying: it is his again, once',n(b)===1&&sound(b));ok('and once only, however often he comes back',n(start(start(b.store(),['pistol']).store(),['pistol']))===1);
+ const c=start(b.store(),['pistol']);c.equip(c.cells().findIndex(i=>i?.id==='pistol'),'r');ok('in his hand it counts as well',n(start(c.store(),['pistol']))===1&&start(c.store(),['pistol']).store().r==='pistol');
+ const f=start({l:'torch',r:'longsword',bag:Array(CELLS).fill('dagger')},['pistol']);ok('a full bag: it waits, it is not lost',n(f)===1&&f.store().over.includes('pistol'));
+}
 console.log('Ten thousand changes at random');{const all=hero();for(const id of ['dagger','dagger','thornblade'])all.H.put(id,O);for(const id in json.relics)all.R.put(id,{x:.5,y:0,z:0});const {b,H,R}=all,n=H.things.length+R.things.length;let s=7,wrong=0,did=0;const r=k=>(s=(s*16807)%2147483647)%k;b.feet=()=>({x:r(9)/10,y:0,z:0,yaw:0});for(let i=0;i<10000;i++){const c=r(CELLS),h=['l','r','relic'][r(3)],can=[b.can(c,h),b.canStow(h),b.canDrop(c)],k=r(6),q=k===0?b.equip(c,h):k===1?b.stow(h):k===2?b.move(c,r(CELLS)):k===3?b.drop(c):k===4?b.pick(O):(t=>t?(b.keep(t.laid),{ok:true}):{ok:false})(H.take(['l','r'][r(2)],O));if(k<2&&(can[k]===null)!==q.ok||k===3&&(can[2]===null)!==q.ok||!sound(b,n))wrong++;did+=q.ok}ok('nothing twice, nothing lost, never a pair that cannot be',!wrong&&did>1000,[wrong,did])}
 
 /* ---- in the real page ---- */
@@ -113,17 +119,17 @@ if(process.argv.includes('save')){
   const result=await g.p.evaluate(()=>{
    const B=ARMS.bag,key='vista-bag',get=()=>localStorage.getItem(key);
    localStorage.setItem(key,JSON.stringify({...B.store(),v:2,other:{ids:[7]}}));
-   const success=B.write({flags:{one:true}}),moved=B.move(0,35).ok;
+   const success=B.write({one:'dagger'}),moved=B.move(0,35).ok;
    const before=get(),record=JSON.parse(before),original=Storage.prototype.setItem;
    let failed;
    try{
     Storage.prototype.setItem=()=>{throw new DOMException('Full','QuotaExceededError')};
-    failed=B.write({flags:{two:true}});
+    failed=B.write({one:'dagger',two:'dagger'});
    }finally{Storage.prototype.setItem=original}
    return {success,moved,record,failed,unchanged:get()===before};
   });
   const {success,moved,record,failed,unchanged}=result;
-  ok('save returns true and a normal move preserves additional fields',success===true&&moved&&record.v===2&&record.other?.ids[0]===7&&record.flags?.one&&record.bag[35]==='dagger',result);
+  ok('save returns true and a normal move preserves additional fields',success===true&&moved&&record.v===2&&record.other?.ids[0]===7&&record.claimed&&!Array.isArray(record.claimed)&&record.bag[35]==='dagger',result);
   ok('failed replacement returns false and leaves the previous record intact',failed===false&&unchanged,result);
   ok('no page errors',!g.errors.length,g.errors);
  }finally{await g.close()}
