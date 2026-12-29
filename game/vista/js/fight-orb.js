@@ -2,6 +2,8 @@
 // design/approved/health-orb-the-benediction.png. All coordinates are at source size.
 const art=new URL('../assets/hud/benediction.png',import.meta.url);
 const empty=new URL('../assets/hud/benediction-glass.png',import.meta.url);
+const woman=new URL('../assets/hud/relic-orb.png',import.meta.url);
+const bowl=new URL('../assets/hud/relic-orb-glass.png',import.meta.url);
 const CSS=`
 /* Source alpha starts at x=17 and ends on row 1170. Tuck the transparent
    margins under the viewport so the stone and the outer feathers meet it. */
@@ -11,7 +13,6 @@ body:has(#fight.vitals){--orb:clamp(166px,min(23.5vh,17vw),322px)}
 #fight.vitals #hp{left:var(--outer)}
 #fight.vitals #socket{left:auto;right:var(--outer)}
 #fight.vitals :is(#hp,#socket) svg{position:absolute;inset:0;display:block;width:100%;height:100%;filter:drop-shadow(0 2px 3px #000c)}
-#socket svg{transform:scaleX(-1)}
 #hp .reading,#socket .reading{position:absolute;bottom:99%;left:59.8%;transform:translateX(-50%);display:flex;align-items:baseline;justify-content:center;gap:.22em;color:#fff2d7;font-weight:500;font-size:max(20px,.11em);line-height:1;white-space:nowrap}
 #hp .reading:before,#socket .reading:before{content:'';position:absolute;z-index:-1;inset:-.3em -1.2em -.08em;background:radial-gradient(ellipse,#110c09ce,transparent 72%)}
 #hp .reading small{font-size:.78em;color:#efdabc}
@@ -107,8 +108,9 @@ const glass=`
 <div class="reading"><strong></strong><span>/</span><small></small></div>`;
 
 
-// Keep the approved card icon upright. Only the sculpture and glass are
-// reflected. The gold uses the same veins and specular marks as the blood.
+// The Praying Woman has a transparent opening from y=88 to 943. Her frame
+// sits over her own empty glass. Reflect only the liquid, sampling just
+// inside the old glass so the knight and his brass point never show through.
 const reliquary=`
 <svg viewBox="0 0 1254 1176" aria-hidden="true">
  <defs>
@@ -128,16 +130,17 @@ const reliquary=`
    <stop offset=".78" stop-color="#ffffea"/><stop offset="1" stop-color="#996023"/>
   </linearGradient>
   <clipPath id="relic-level"><path/></clipPath>
+  <clipPath id="relic-bowl"><ellipse cx="750" cy="515.5" rx="416" ry="436"/></clipPath>
  </defs>
- <image href="${art}" width="1254" height="1176"/>
- <g clip-path="url(#hp-glass)">
-  <image href="${empty}" x="380" y="80" width="790" height="870"/>
+ <image href="${bowl}" x="90" y="80" width="790" height="870"/>
+ <g transform="translate(1254 0) scale(-1 1)" clip-path="url(#relic-bowl)">
   <g clip-path="url(#relic-level)">
-   <image href="${art}" width="1254" height="1176" filter="url(#relic-gilt)"/>
+   <image href="${art}" width="1254" height="1176" transform="translate(-76 -15) scale(1.08 1.05)" filter="url(#relic-gilt)"/>
    <rect x="350" y="88" width="810" height="856" fill="url(#relic-light)"/>
   </g>
   <path class="tide" stroke="url(#relic-rim)" stroke-width="11" fill="none"/>
  </g>
+ <image href="${woman}" width="1254" height="1176"/>
 </svg>`;
 
 class RelicOrb{

@@ -23,7 +23,7 @@ html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#cdbf9f;
 </style></head><body>
 <canvas id="view" tabindex="0"></canvas>
 <div id="panel"><div>WebGPU. <b id="cam"></b> camera, <b id="tier"></b> quality<span class="f">, <b id="fps">0</b> fps</span>. <b id="clock"></b>. <b id="snd"></b></div>
-<div class="k"><b>X</b> quality <b>N</b> hour <b>T</b> stop time <b>wheel</b> distance <b>M</b> sound <b>C</b> inspect <b>H</b> hide</div></div>
+<div class="k"><b>X</b> quality <b>N</b> hour <b>T</b> stop the hour <b>P</b> pause <b>I</b> inventory <b>wheel</b> distance <b>M</b> sound <b>C</b> inspect <b>H</b> hide</div></div>
 <pre id="prof" hidden></pre>
 <nav id="foes"></nav>
 <div id="load"><h1></h1><i><span id="bar"></span></i><p>Lighting the fire</p></div>
@@ -33,5 +33,10 @@ const look=()=>{requestAnimationFrame(look);const F=window.FIGHT;n.classList.tog
 <script type="module" src="./gpu/main.js"></script>
 <!-- the fight, with the weapons in his two hands -->
 <script type="module" src="./js/fight-arms.js"></script>
+<<<<<<< HEAD
 <script type="module" src="./js/inventory-fight.js"></script>
+=======
+<!-- what he holds and carries, on I -->
+<script type="module" src="./js/ui-inventory.js"></script>
+>>>>>>> main
 </body></html>
