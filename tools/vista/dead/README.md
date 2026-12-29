@@ -12,6 +12,19 @@ The owner's rule: **if one hit kills it, it is thrown very far. If it takes two,
 | 2 | twice what he has | 22 m |
 | 6 / 15 / 40 | far too much | 26.5 / 31 / 37 m, and never more |
 
+**The skeletons have a table of their own** (`light`), because every blow is many times their 6 health and the table above threw them out of the picture. Harder still throws farther:
+
+| Hit | Share | Asked | Comes to lie, with the slide (level ground) |
+|---|---|---|---|
+| Dagger, torch | 2.8, 3.5 | 4.3, 4.5 m | 5.1, 5.6 m |
+| Longsword, critical | 6, 11 | 5.3, 6.4 m | 6.4, 7.5 m |
+| Thorn-iron, tap to bury | 12 to 23 | 6.6 to 8.4 m | 7.7 to 9 m |
+| Full charge, the Stomp | 34 and more | 9.5 m, never more | 10.7 m |
+
+Whoever is knocked over by a flying one goes at least 3 m (`bowled`). They are thrown **the way the blade really goes** as it meets them (`b.goes`, written by `js/weapons.js` from the blade itself), with a little of it away from the hero (`aside`). A cut from above and a thrust throw straight away from him. An enemy asks for both with `light:true` on its targets; the Wheels do not, and are thrown as before.
+
+Three of the horde stand on the bridge from the first moment and after every restart (`DEAD.bridge`: metres along and across it). They belong to the thirty.
+
 Every hit moves him by its own share, not only the last one. A last blow throws at least 4 m (`finish`). To tune it: `KNOCKBACK` at the top of `js/hit-force.js`. `table` is the list above, `everything` one factor on all of it.
 
 | File | What it is |
@@ -29,6 +42,7 @@ Every blow goes through `Armed.land` in `js/weapons-fight.js`; one line there (`
     node tools/vista/force/test.mjs            the rule and the flight, in Node, one second
     node tools/vista/dead/test.mjs [part ..]   what is always so about the horde: fights still leaves ends
     node tools/vista/dead/play.mjs [throws|fight] [--shots folder]   with real keys and buttons; throws prints the table of distances
+    node tools/vista/dead/swings.mjs [start|ways|fight] [--shots folder]   the three on the bridge as the page opens and after R; which way and how far real strokes throw
     node tools/vista/dead/stills.mjs [folder] [name ..]
     node tools/vista/dead/film.mjs out.mp4 [--strip sheet.jpg]
     (the tests open the page with `bag=0`: with the bag, a weapon given by hand from a script is taken out of his hand again)

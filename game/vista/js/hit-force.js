@@ -18,6 +18,14 @@ export const KNOCKBACK={
   {share:6,metres:26.5},
   {share:15,metres:31},
   {share:40,metres:37}],         //  no hit throws farther than this
+ light:[                         // the same for those who are nothing but old bones (light in their targets: the frozen dead). Every hit is many times their health, and by the table above they flew out of the picture. Harder still throws farther
+  {share:.10,metres:0},{share:.33,metres:1.5},{share:1,metres:3},
+  {share:2.3,metres:4},          //  a dagger
+  {share:6,metres:5.2},          //  the longsword
+  {share:12,metres:6.6},         //  the thorn-iron, or a sword that struck well
+  {share:34,metres:9.5}],        //  its full charge, the Giant's Bone, the Stomp: the farthest there is
+ aside:.3,                       // they go the way the blade went, and so much of it leads away from the hero besides
+ bowled:3,                       // whom one of them knocks over in flight goes at least so far
  finish:4,                       // whoever dies of a hit flies at least so far, however little it took
  thrown:1.9,                     // from so many metres on he is off his feet; below he staggers and keeps them
  beside:{share:14,within:1.6,part:.5},// a hit of so many times his health also takes who stands within so many metres of him, with that part of it, less the farther off
@@ -30,16 +38,18 @@ export const GROUND={g:9.81,rub:.72,bounce:.16,drag:.50,mid:.92,lies:.16};// wha
 
 export const shareOf=(damage,health)=>health>0?damage/health:0;
 // share -> metres: the table, evenly between its lines (from one half of a share to the double of it is as long a way everywhere)
-export const metresFor=share=>{const T=KNOCKBACK.table,n=T.length;if(!(share>T[0].share))return 0;let i=1;while(i<n-1&&share>T[i].share)i++;const a=T[i-1],b=T[i],k=cl(Math.log(share/a.share)/Math.log(b.share/a.share));return(a.metres+(b.metres-a.metres)*k)*KNOCKBACK.everything};
+export const metresFor=(share,light=false)=>{const T=light?KNOCKBACK.light:KNOCKBACK.table,n=T.length;if(!(share>T[0].share))return 0;let i=1;while(i<n-1&&share>T[i].share)i++;const a=T[i-1],b=T[i],k=cl(Math.log(share/a.share)/Math.log(b.share/a.share));return(a.metres+(b.metres-a.metres)*k)*KNOCKBACK.everything};
 export const kindOf=metres=>metres<=0?'none':metres<KNOCKBACK.thrown?'stagger':'thrown';
 
 const lands=(v,a)=>{const G=GROUND,x=v*Math.cos(a),y=v*Math.sin(a),down=Math.sqrt(y*y+2*G.g*(G.mid-G.lies)),t=(y+down)/G.g,left=Math.max(0,x-G.drag*(1+G.bounce)*down);return x*t+left*left/(2*G.drag*G.g)};
 export const speedFor=metres=>{const [a0,a1,m0,m1]=KNOCKBACK.rise,rise=(a0+(a1-a0)*ss(m0,m1,metres))*Math.PI/180;let a=0,b=45;for(let i=0;i<24;i++){const v=(a+b)/2;if(lands(v,rise)<metres)a=v;else b=v}return{speed:(a+b)/2,rise}};
 export const wayOf=(b,from,at)=>{const w=b.way||[0,0],l=Math.hypot(w[0],w[1])||1,wx=w[0]/l,wz=w[1]/l;let x=at.x-from.x,z=at.z-from.z;const d=Math.hypot(x,z);if(d<.05)return[wx,wz];x/=d;z/=d;const on=wx*x+wz*z,sx=wx-on*x,sz=wz-on*z,X=x+sx*KNOCKBACK.side,Z=z+sz*KNOCKBACK.side,L=Math.hypot(X,Z)||1;return[X/L,Z/L]};
+// the way the blade really went as it met him (b.goes, weapons.js: x,y,z, of length 1), level with the ground. A cut from above and a thrust have hardly any way to the side: then straight away from the hero. Never back towards him
+export const alongOf=(b,from,at)=>{const g=b.goes;if(!g||b.event)return wayOf(b,from,at);let x=at.x-from.x,z=at.z-from.z;const d=Math.hypot(x,z),h=Math.hypot(g[0],g[2]);if(d<.05){if(h<.05)return wayOf(b,from,at);x=g[0]/h;z=g[2]/h}else{x/=d;z/=d}const by=(g[0]*z-g[2]*x),on=Math.max(0,g[0]*x+g[2]*z),l=Math.hypot(by,on)||1,k=ss(.25,.55,Math.hypot(by,on)),B=by/l*k,O=on/l*k+(1-k)+KNOCKBACK.aside*k,X=x*O+z*B,Z=z*O-x*B,L=Math.hypot(X,Z)||1;return[X/L,Z/L]};
 export const launch=(metres,way,turn=0)=>{const {speed,rise}=speedFor(metres),h=speed*Math.cos(rise),k=Math.min(KNOCKBACK.spin[2],KNOCKBACK.spin[0]+KNOCKBACK.spin[1]*speed);return{speed,rise,v:[way[0]*h,speed*Math.sin(rise),way[1]*h],spin:[way[1]*k,turn*k*.45,-way[0]*k]}};
-// damage: of this hit. health: his full health. kills: he dies of it. from, at: the hero and he. b: the blow, for the way its stroke went
-export function push(b,{damage=b.dmg,health=Infinity,kills=false,from={x:0,z:0},at={x:0,z:1}}={}){const share=shareOf(damage,health);let metres=metresFor(share);if(kills)metres=Math.max(metres,KNOCKBACK.finish*KNOCKBACK.everything);const way=wayOf(b,from,at),out={share,metres,kind:kindOf(metres),kills,way};return metres>0?Object.assign(out,launch(metres,way,-(b.strike?.dir||0))):out}
+// light: by the table for light ones, and the way of the blade. damage: of this hit. health: his full health. kills: he dies of it. from, at: the hero and he. b: the blow, for the way its stroke went
+export function push(b,{damage=b.dmg,health=Infinity,kills=false,from={x:0,z:0},at={x:0,z:1},light=false}={}){const share=shareOf(damage,health);let metres=metresFor(share,light);if(kills)metres=Math.max(metres,KNOCKBACK.finish*KNOCKBACK.everything);const way=(light?alongOf:wayOf)(b,from,at),out={share,metres,kind:kindOf(metres),kills,way};return metres>0?Object.assign(out,launch(metres,way,-(b.strike?.dir||0))):out}
 // for one who keeps his feet: how far along his step he is after t seconds, 0..1. Fast at first, then he catches himself
 export const step=t=>{const k=cl(t/KNOCKBACK.step);return 1-(1-k)*(1-k)};
 // THE LINE IN weapons-fight.js. g: whom it met (fight-foe.js: targets). Who does not say his full health (max) is not moved
-export const measure=(b,g,from)=>{if(g?.max>0)b.push=push(b,{health:g.max,kills:b.dmg>=g.hp,from,at:g});return b};
+export const measure=(b,g,from)=>{if(g?.max>0)b.push=push(b,{health:g.max,kills:b.dmg>=g.hp,from,at:g,light:!!g.light});return b};
