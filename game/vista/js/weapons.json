@@ -16,6 +16,9 @@
   "burn": "each: harm a second, for: seconds. Struck again it starts anew, it does not add up",
   "keep": "a weapon's own rhythm.keep: seconds an early click is remembered, for one too slow for the common value",
   "tap": "for a slow one: only the newest click waits, and no longer than keep (the moment a landed blow holds the picture does not count). But up to three clicks within so many seconds, the first out of a stand, are one phrase: they come in order, however long the strokes before them last",
+  "scatter": "a gun: no blade, one fan at the moment hit (js/scattergun.js). range: metres to the surface of whoever it still meets, full: up to there with all of its harm, edge: how much of it is left at the end of the range, halfDegrees: how far to either side. It never repeats while the button is held",
+  "cooldown": "a gun: seconds it takes to load itself again, counted from the shot",
+  "infusion": "Chaos: its harm is multiplied and every use takes health from him, by js/chaos-weapon.js. damage here is what it does without that",
   "moves": "clip, dir 1 from his right or -1 from his left, and of the seconds: step wind hit cut dodge move flow again end far. flow: from then on the OTHER hand may strike, again: the same hand, far: how long its next move is remembered (0: it begins anew)",
   "together": "(rhythm) both buttons pressed within this many seconds of each other, the first still down, are the pair's move. tap: two presses this close are one even if the first was let go. Measured by when the mouse sent them, not by the picture they were heard in",
   "pairs": "(below) what LEFT and RIGHT together do. The key is the pair, left+right; if only the other order stands here it counts for both; a weapon for both hands is its own name; any: every pair without an entry. kind: attack, guard or trick. stand_in: true as long as it is put together from clips made for something else: whoever makes the real clip writes its name into clip and takes use, rate, from, still and the seconds out again (hero.json has them), and stand_in too",
@@ -32,6 +35,15 @@
  "grace": 0.15,
  "ground": {"at": [0, 0.2, 0], "radius": 0.28, "up": 0.85},
  "weapons": {
+  "pistol": {
+   "name": "Cinder Maw", "hands": "one", "infusion": "Chaos", "sound": "pistol", "cooldown": 1.35,
+   "scatter": {"range": 6, "full": 2, "edge": 0.32, "halfDegrees": 36},
+   "damage": [42, 49], "weight": 1, "stop": 0.06, "reach": 0, "glow": {"rest": 0.45, "lit": 0.6, "lies": 1.2, "strike": 1, "hit": 6, "cools": 1.5, "sparks": true}, "stand": 0, "step": [0, 0, 0],
+   "moves": {
+    "l": [{"clip": "pistol_l", "dir": -1, "wind": 0.09, "hit": 0.12, "cut": 0.15, "dodge": 0.15, "flow": 0.22, "move": 0.26, "again": 0.4, "end": 0.55}],
+    "r": [{"clip": "pistol_r", "dir": 1, "wind": 0.09, "hit": 0.12, "cut": 0.15, "dodge": 0.15, "flow": 0.22, "move": 0.26, "again": 0.4, "end": 0.55}]
+   }
+  },
   "longsword": {
    "name": "Longsword", "hands": "one", "thick": 0.17, "reach": 2.15, "stand": 0.95, "step": [1.7, 1.05, 0.6], "damage": [31, 42], "weight": 1, "stop": 0.095, "sound": "sword",
    "moves": {"l": [{"clip": "attack_l", "dir": -1, "far": 0.70}, {"clip": "attack_back_l", "dir": 1}], "r": [
