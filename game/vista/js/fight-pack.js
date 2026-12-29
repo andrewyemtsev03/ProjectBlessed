@@ -25,7 +25,7 @@ export const PACK={many:4,hp:165,dmg:28,
  wake:8.5,lair:[1,-4.5],leash:14.5,patience:3.2,
  down:1.25,             // how long he lies after a fall of his own making
  thrown:2.4,breather:.65,// how long he lies after a throw: he is out of reach of the next blow, so he is out of the hunt for longer instead. And so long at least until another comes
- sooner:.13,            // and by so much less for every metre beyond three: flying there and rolling back takes him long enough
+ sooner:0,              // and by so much less for every metre beyond three. 0: as it was. .13 would shorten the fights with the thorn-iron, but how hard they are then has not been measured
  homes:[[-5.4,-3.4,.5],[-1.2,-6.4,2.2],[3.9,-5.2,3.9],[7.0,-1.4,5.2],[-3.4,.2,1.3],[1.2,-2.6,3.1]]};
 const W=PACK,HERO=.30,TOUCH=SMALL.size*.4+HERO;/* his middle that far before the hero's is a hit */
 export const look={pack:{lamp:{full:32,range:6.5,color:[1,.21,.025]}}};
