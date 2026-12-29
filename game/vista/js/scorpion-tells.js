@@ -8,13 +8,14 @@
 export const SIDE=64/* metres the map of the sand is wide: the hero walks to 24 m all round and to 35 m toward +z */,TILE=2,TILES=SIDE/TILE,DIAL=13/* the pavement */,PAVED=12.2/* beyond it dunes lie on it: slabs break only inside */,JOINTS=18/* a body from above in a leap */,TAIL=9/* of them for the sting */,HITS=6,OPS=12,CRACK=9/* s until sand has filled a crack */,WET=2.6/* s venom shines */,STAIN=16/* s until its stain is gone */;
 export const CRATER=1,VENOM=2,SCRAPE=3,WAKE=4,PRINT=5;
 export const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,num=(v,d=0)=>Number.isFinite(v)?v:d,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+export const RAKES=3,CLAWS=[.24,.42,.60,.78]/* the four cuts, metres inside of r1. Her paw, heel to claw tips, lies .17 to .87 inside of it (measured on her skin). The same four stand in scorpion-floor.wgsl */,CUT=6.5/* s until sand has filled them */;
 const FADE=.14;
 // how much of what comes down at x,z with radius r meets pavement: 1 all, 0 only sand
 export const paved=(x,z,r=.1)=>cl((PAVED-Math.hypot(x,z))/r);
 export class Tells{
  // sun: () => {x,y,z}, the way to the light, of length one
- constructor({x=0,z=6,sun=()=>({x:-.476,y:.438,z:-.763})}={}){this.at=[x,z];this.sun=sun;this.f=new Float32Array((6+JOINTS+HITS+OPS*2)*4);this.tiles=new Map();this.clear()}
- clear(){this.t=0;this.S={};this.zone=null;this.zk=0;this.hits=[];this.ops=[];this.owed=0;this.left=0;this.wipe=true;this.tail=null;this.sway=0;this.clawAt=null;this.air=0;this.swipe=null;this.tiles.clear();this.f.fill(0)}
+ constructor({x=0,z=6,sun=()=>({x:-.476,y:.438,z:-.763})}={}){this.at=[x,z];this.sun=sun;this.f=new Float32Array((6+JOINTS+HITS+OPS*2+RAKES*2)*4);this.tiles=new Map();this.clear()}
+ clear(){this.t=0;this.S={};this.zone=null;this.zk=0;this.hits=[];this.rakes=[];this.ops=[];this.owed=0;this.left=0;this.wipe=true;this.tail=null;this.sway=0;this.clawAt=null;this.air=0;this.swipe=null;this.tiles.clear();this.f.fill(0)}
  set(k,q,o){this.S[k]=q?{...q,x:num(q.x),z:num(q.z),yaw:num(q.yaw),p:cl(num(q.p)),r:Math.max(.05,num(q.r,1)),...o}:null}
  sting(q){this.set('sting',q);if(q)this.from=[num(q.bx,q.x),num(q.bz,q.z-1)];this.area('sting',q&&{...q,yaw:0},q&&[1,9,0,num(q.r,1)]/* sand gathers there in sun and shade: in the hand's shade no shadow of a sting can be seen */)} venom(q){this.set('venom',q)}
  lash(q){this.area('lash',q,q&&[1,num(q.half,1.9),num(q.r0),num(q.r1,5)])} pounce(q){this.set('pounce',q);this.area('pounce',q&&{...q,yaw:0},q&&[1,9/* all round */,0,num(q.r,2.4)])}
@@ -40,12 +41,14 @@ export class Tells{
  foot(q){/* her ankle is told, the paw lies before it */const a=num(q.yaw),r=num(q.r,.44);this.op(PRINT,num(q.x)+Math.sin(a)*.16,num(q.z)+Math.cos(a)*.16,r,a,0,cl(num(q.k,.7)*1.25,.6,1))}
  snapped(q){const a=num(q.yaw),r=num(q.r,2.4);this.op(SCRAPE,num(q.x)+Math.sin(a)*r*.5,num(q.z)+Math.cos(a)*r*.5,.16,a+1.571,.35,1);for(const s of [-.4,.4])this.op(SCRAPE,num(q.x)+Math.sin(a+s)*r*.72,num(q.z)+Math.cos(a+s)*r*.72,.11,a-s,.55,1)}
  step(dt){if(!(dt>0))return;this.t+=dt;this.owed=Math.min(.1,this.owed+dt);this.left=Math.max(0,this.left-dt);const {sting,pounce,scrape:c,wake:k}=this.S;if(!pounce)this.air=0;this.tail=sting?this.joint(sting,dt):pounce?this.fall(pounce,dt):null;
-  if(k)this.op(WAKE,k.x,k.z,k.half,k.yaw,.9,Math.min(1,k.speed/5));if(c){/* a claw is fast: each scratch is as long as the way since the last step */const from=this.clawAt??c.yaw,turn=Math.atan2(Math.sin(c.yaw-from),Math.cos(c.yaw-from)),a=c.yaw-turn/2;/* four claws side by side; a tail does not touch the floor: it only sweeps sand aside */const L=this.swipe==='lash'?[[.4,.34,.34],[1.5,.30,.28]]:/* where her real paw passes, not the end of what it hits */[[.62,.12,1],[1.06,.16,1],[1.54,.16,1],[2.0,.12,1]];for(const [o,wd,kk] of L){const r=c.r1-o;this.op(SCRAPE,c.x+Math.sin(a)*r,c.z+Math.cos(a)*r,wd,a+Math.PI/2,Math.min(1.2,Math.abs(turn)*r/2)+.16,kk)}this.clawAt=c.yaw}else this.clawAt=null
-  if(this.zone&&!this.zone.on&&(this.zk-=dt/FADE)<=0){this.zone=null;this.zk=0}for(const h of this.hits)h.age+=dt;this.hits=this.hits.filter(h=>h.age<CRACK);for(const [i,t] of this.tiles)if(t<this.t)this.tiles.delete(i)}
- get any(){return!!(this.tail||this.zone||this.hits.length||this.left>0)}
+  if(k)this.op(WAKE,k.x,k.z,k.half,k.yaw,.9,Math.min(1,k.speed/5));if(c){/* a claw is fast: each scratch is as long as the way since the last step */const from=this.clawAt??c.yaw,turn=Math.atan2(Math.sin(c.yaw-from),Math.cos(c.yaw-from)),a=c.yaw-turn/2;/* the four cuts of a claw are drawn as they are, along the way of the paw (rakes): the map (6 cm) cannot hold them apart. On it lies only the pale dust between them. A tail does not touch the floor: it only sweeps sand aside */const tail=this.swipe==='lash',L=tail?[[.4,.34,.34],[1.5,.30,.28]]:[[.52,.15,.36]];if(!tail){let K=this.rakes[0];if(this.clawAt===null){this.rakes.unshift(K={x:c.x,z:c.z,y0:c.yaw,at:0,P:[],age:0});this.rakes.length=Math.min(RAKES,this.rakes.length)}K.at+=turn;K.P.push([K.at,c.r1])}for(const [o,wd,kk] of L){const r=c.r1-o;this.op(SCRAPE,c.x+Math.sin(a)*r,c.z+Math.cos(a)*r,wd,a+Math.PI/2,Math.min(1.2,Math.abs(turn)*r/2)+.16,kk)}this.clawAt=c.yaw}else this.clawAt=null
+  if(this.zone&&!this.zone.on&&(this.zk-=dt/FADE)<=0){this.zone=null;this.zk=0}for(const h of this.hits)h.age+=dt;this.hits=this.hits.filter(h=>h.age<CRACK);for(const h of this.rakes)h.age+=dt;this.rakes=this.rakes.filter(h=>h.age<CUT);for(const [i,t] of this.tiles)if(t<this.t)this.tiles.delete(i)}
+ get any(){return!!(this.tail||this.zone||this.hits.length||this.rakes.length||this.left>0)}
  // struct Scorpion in gpu/wgsl/scorpion-at.wgsl
  numbers(){const f=this.f.fill(0),Z=this.zone,n=Math.min(OPS,this.ops.length);f.set([this.t,this.owed,this.wipe?1:0,n, this.at[0]-SIDE/2,this.at[1]-SIDE/2,1/SIDE,this.tiles.size?1:0]);
-  if(Z)f.set([Z.x,Z.z,Z.kind,Z.p, Z.yaw,Z.half,Z.r0,Z.r1, this.zk,Z.locked?1:0,Z.k==='sting'?1:0],8);f.set([this.tail?.length||0,0,0,0],20);this.tail?.forEach((j,i)=>f.set(j,24+i*4));for(let i=0;i<HITS;i++){const h=this.hits[i];f.set(h?[h.x,h.z,h.r,h.age]:[0,0,0,99],(6+JOINTS+i)*4)}for(let i=0;i<n;i++)f.set(this.ops[i],(6+JOINTS+HITS+i*2)*4);return f}
+  if(Z)f.set([Z.x,Z.z,Z.kind,Z.p, Z.yaw,Z.half,Z.r0,Z.r1, this.zk,Z.locked?1:0,Z.k==='sting'?1:0],8);f.set([this.tail?.length||0,0,0,0],20);this.tail?.forEach((j,i)=>f.set(j,24+i*4));for(let i=0;i<HITS;i++){const h=this.hits[i];f.set(h?[h.x,h.z,h.r,h.age]:[0,0,0,99],(6+JOINTS+i)*4)}for(let i=0;i<n;i++)f.set(this.ops[i],(6+JOINTS+HITS+i*2)*4);for(let i=0;i<RAKES;i++)f.set(this.groove(this.rakes[i]),(6+JOINTS+HITS+OPS*2+i*2)*4);return f}
+ // the way of a paw round its shoulder: pivot, yaw where it began, how far it turned | how far out it reached, as a + b t + c t t over that way, how long ago
+ groove(K){const P=K?.P,n=P?.length||0;if(n<3)return[0,0,0,0,0,0,0,99];const A=P[0],B=P[n-1],M=P[n>>1],s=B[0]-A[0];if(Math.abs(s)<.02)return[0,0,0,0,0,0,0,99];const m=(M[0]-A[0])/s,y=M[1]-A[1],z=B[1]-A[1],c=m>.01&&m<.99?(y-z*m)/(m*m-m):0;return[K.x,K.z,K.y0+A[0],s,A[1],z-c,c,K.age]}
  // the map has taken them in
  taken(){this.ops.length=0;this.owed=0;this.wipe=false}
 }
