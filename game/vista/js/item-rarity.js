@@ -19,15 +19,9 @@ export function validMetadata({rarity,affixes=[],infusion=null,uniqueMoves=[]}={
  return !uniqueMoves.length&&affixes.length>=rule.minAffixes&&affixes.length<=rule.maxAffixes;
 }
 
-// Only Cinder Maw is confirmed. Leave items without authored affixes or infusions
-// out of Uncommon and Mythic until those properties exist.
-const common={rarity:'Common'},rare={rarity:'Rare'};
-const defaults={
- weapon:{torch:common,longsword:common,dagger:common,thornblade:rare,pistol:{rarity:'Mythic',infusion:'Chaos'}},
- relic:{ember_step:common,stagger_ring:common,stomp:rare,giants_bone:rare,
-  hanged_hand:{rarity:'Unique',uniqueMoves:['Seize the enemy']},
-  dead_king:{rarity:'Unique',uniqueMoves:['Echo your swings']}}
-};
+// The owner's ranks: every relic and starter weapon is Common but these. Thorn-iron has no affixes yet.
+const common={rarity:'Common'};
+const defaults={weapon:{thornblade:{rarity:'Rare'},pistol:{rarity:'Mythic',infusion:'Chaos'}},relic:{}};
 
 export function metadataFor(kind,id,instance){
  const items=Object.hasOwn(defaults,kind)&&defaults[kind];

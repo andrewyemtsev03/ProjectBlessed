@@ -4,7 +4,7 @@ import {arsenal} from '../../../game/vista/js/weapons.js';
 import {RARITIES,rarityFor,metadataFor,validMetadata} from '../../../game/vista/js/item-rarity.js';
 import {tierLabel,carried,weaponCard,weaponRow} from '../../../game/vista/js/item-cards.js';
 assert.deepEqual(RARITIES,['Common','Uncommon','Rare','Mythic','Unique']);
-for(const [kind,id,expected] of [['weapon','torch','Common'],['weapon','dagger','Common'],['weapon','thornblade','Rare'],['relic','giants_bone','Rare'],['relic','hanged_hand','Unique'],['relic','constructor','Common'],['weapon','missing','Common']]){
+for(const [kind,id,expected] of [['weapon','torch','Common'],['weapon','dagger','Common'],['weapon','thornblade','Rare'],['relic','giants_bone','Common'],['relic','hanged_hand','Common'],['relic','constructor','Common'],['weapon','missing','Common']]){
  assert.equal(rarityFor(kind,id),expected);
  assert.equal(rarityFor(kind,id,{rarity:'invalid'}),expected);
  assert.match(tierLabel(kind,id),new RegExp('>'+expected+'<'));
@@ -43,7 +43,11 @@ const other={...gunKit,chaos:{damageMultiplier:3,hpCost:7}};
 assert.match(weaponCard({kit:other,hands:{kit:other,l:{},r:{}}},'pistol'),/&times;3.*costs 7 HP.*more than 7 HP.*126 to 147/s);
 
 // The game's own weapons and the tier data say the same of every infusion, and whatever has Chaos has its numbers.
+// The owner's ranks: everything Common but Thorn-iron and Cinder Maw, and nothing has affixes or special moves of its own yet.
 const json=JSON.parse(readFileSync(new URL('../../../game/vista/js/weapons.json',import.meta.url),'utf8')),real=arsenal(json);
+for(const [kind,ids] of [['weapon',Object.keys(json.weapons)],['relic',[...Object.keys(json.relics),...Object.keys(json.coming||{})]]])for(const id of ids){
+ const m=metadataFor(kind,id);assert.equal(m.rarity,{thornblade:'Rare',pistol:'Mythic'}[id]??'Common',id);assert.deepEqual([m.affixes,m.uniqueMoves],[[],[]],id);
+}
 for(const [id,w] of Object.entries(real.weapons)){
  assert.equal(metadataFor('weapon',id).infusion,w.infusion??null,id+': infusion in weapons.json and item-rarity.js');
  if(w.infusion==='Chaos'){assert.ok(real.chaos,'arsenal() gives no chaos');assert.match(weaponCard({kit:real,hands:{kit:real,l:{},r:{}}},id),new RegExp('costs '+real.chaos.hpCost+' HP'))}
@@ -96,7 +100,7 @@ try{
  await p.locator(await cell('hanged_hand')).click({timeout:2500});await play(.1);
  const bone=await cell('giants_bone');
  await p.setViewportSize({width:2560,height:1440});await play(.1);
- await hover(bone);await shot('relic');await check('#sheetcard',['Unique','Rare']);
+ await hover(bone);await shot('relic');await check('#sheetcard',['Common','Common']);
  await p.setViewportSize({width:1280,height:720});await play(.1);
  async function drop(sel,id,expected){
   await hover(sel);await p.mouse.down();await p.mouse.move(480,360,{steps:5});await p.mouse.up();await play(.1);
@@ -105,7 +109,7 @@ try{
   if(id==='giants_bone'){
    // A dropped relic waits for the hero to leave and return.
    for(const k of ['a','d']){await p.keyboard.down(k);await play(.55);await p.keyboard.up(k);await play(.25)}
-   await p.waitForTimeout(400);await shot('near');await check('#cards',['Unique','Rare'])}
+   await p.waitForTimeout(400);await shot('near');await check('#cards',['Common','Common'])}
   await p.keyboard.down('a');await play(.68);await p.keyboard.up('a');await play(.25);
   const plates=await p.evaluate(()=>ARMS.hover.plates().map(([t,,r])=>[t.id,r]));
   console.log(plates);
@@ -113,7 +117,7 @@ try{
   await p.mouse.move((x+X)/2,(y+Y)/2);await play(.38);await p.waitForTimeout(160);
   await shot(id);await check('#itemcard',expected);
  }
- await drop(bone,'giants_bone',['Unique','Rare']);
+ await drop(bone,'giants_bone',['Common','Common']);
  await key('i');await play(.1);
  await drop(dagger,'dagger',['Common','Common','Common']);
  await p.mouse.down({button:'right'});await play(.08);await p.mouse.up({button:'right'});
