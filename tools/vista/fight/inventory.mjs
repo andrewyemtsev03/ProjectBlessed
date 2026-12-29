@@ -62,10 +62,50 @@ console.log('Fight starters');{
  ok('old overflow has priority when space opens',room.b.cells()[4].id==='stomp'&&room.b.over.length===6&&clean(room.b));
  const other=hero({not:['stomp','giants_bone']});other.b.start(old.b.store());
  ok('restricted relics retained once',clean(other.b)&&other.b.cells().filter(c=>c&&!c.usable).length===2);
+ const gallery=hero({not:['stomp','giants_bone']}).b;gallery.start(null);
+ ok('fresh restricted start owns the whole kit',clean(gallery)&&J(gallery.store())===J(b.store())&&gallery.can(7,'relic')===NO.place&&gallery.canDrop(7)===NO.place);
+ const field=hero().b;field.start(gallery.store());
+ ok('field unlocks the same items without duplicates',clean(field)&&J(field.store())===J(b.store())&&field.can(7,'relic')===null);
 }
 console.log('Ten thousand changes at random');{const all=hero();for(const id of ['dagger','dagger','thornblade'])all.H.put(id,O);for(const id in json.relics)all.R.put(id,{x:.5,y:0,z:0});const {b,H,R}=all,n=H.things.length+R.things.length;let s=7,wrong=0,did=0;const r=k=>(s=(s*16807)%2147483647)%k;b.feet=()=>({x:r(9)/10,y:0,z:0,yaw:0});for(let i=0;i<10000;i++){const c=r(CELLS),h=['l','r','relic'][r(3)],can=[b.can(c,h),b.canStow(h),b.canDrop(c)],k=r(6),q=k===0?b.equip(c,h):k===1?b.stow(h):k===2?b.move(c,r(CELLS)):k===3?b.drop(c):k===4?b.pick(O):(t=>t?(b.keep(t.laid),{ok:true}):{ok:false})(H.take(['l','r'][r(2)],O));if(k<2&&(can[k]===null)!==q.ok||k===3&&(can[2]===null)!==q.ok||!sound(b,n))wrong++;did+=q.ok}ok('nothing twice, nothing lost, never a pair that cannot be',!wrong&&did>1000,[wrong,did])}
 
 /* ---- in the real page ---- */
+// node tools/vista/fight/inventory.mjs gallery
+if(process.argv.includes('gallery')){
+ process.env.FIGHT_PAGE='gpu-fight.html';
+ const {open}=await import('./lib.mjs'),g=await open({tier:'Low',size:'960x540',query:'enemy=bellwraith&bag=1'}),p=g.p;
+ try{
+  const inspect=async(label,restricted)=>{
+   const s=await p.evaluate(()=>{
+    VISTA.frames(3);
+    const A=ARMS,B=A.bag,R=A.skills.relic,H=A.hands,i=B.cells().findIndex(t=>t?.id==='giants_bone');
+    return {ids:B.store().bag.filter(Boolean).join(),can:B.can(i,'relic'),drop:B.canDrop(i),torch:A.torch(),
+     total:H.things.length+R.things.length+B.away.length+B.over.length,
+     clear:H.things.every(t=>!t.at&&(t.hand||!A.items.get(t.uid).visible))&&R.things.every(t=>!t.at&&!A.bears.bodies.get(t.uid).visible)&&
+      !A.wield.tags.size&&!document.querySelector('[data-relic-uid]')};
+   });
+   ok(label,s.ids==='dagger,dagger,thornblade,ember_step,stagger_ring,hanged_hand,stomp,giants_bone'&&s.total===10&&s.clear&&s.torch==='held'&&s.can===(restricted?NO.place:null)&&s.drop===s.can,s);
+  };
+  await inspect('gallery first, all starters including disabled bone',true);
+  await p.keyboard.press('KeyI');
+  await p.waitForFunction(()=>window.SHEET?.on&&SHEET.bag[7].getAttribute('aria-label')!=='empty',null,{timeout:4000});
+  if(process.argv.includes('--capture')&&process.env.FIGHT_OUT)await p.screenshot({path:process.env.FIGHT_OUT+'/gallery.png'});
+  await p.keyboard.press('KeyI');
+  ok('deliberate drop appears and can be recovered',await p.evaluate(async()=>{
+   const A=ARMS,B=A.bag,t=B.drop(0).thing;await PLAY(.25);
+   const visible=t?.at&&A.items.get(t.uid).visible&&A.wield.tags.has(t.uid);
+   return !!visible&&B.pick('weapon',t).ok&&!!localStorage.getItem('vista-bag');
+  }));
+  for(const enemy of ['serpent','serpent','bellwraith']){
+   const url=p.url().replace(/enemy=\w+/,'enemy='+enemy);
+   if(url===p.url())await p.reload();else await p.goto(url);
+   await p.waitForFunction(()=>window.FIGHT?.ready,null,{timeout:60000});
+   await p.evaluate(()=>VISTA.hold());
+   await inspect(enemy+' with saved gear',enemy==='bellwraith');
+  }
+  ok('no page errors',!g.errors.length,g.errors);
+ }finally{await g.close()}
+}
 if(process.argv.includes('save')){
  process.env.FIGHT_PAGE='gpu-fight.html';
  const {open}=await import('./lib.mjs'),g=await open({tier:'Low',size:'800x450',query:'enemy=serpent&bag=1'});
