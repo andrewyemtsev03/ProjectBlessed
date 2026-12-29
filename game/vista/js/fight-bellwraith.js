@@ -44,7 +44,7 @@ export class Mind extends Foe{
   const h=this.pos,dx=h.x-p.x,dz=h.z-p.z,d=Math.hypot(dx,dz)||.01,o=R+.24-d;if(o>0&&this.F.state!=='dodge'&&!this.F.fallen&&b.y-h.y<.7){const was={x:h.x,z:h.z};h.x+=dx/d*o;h.z+=dz/d*o;A.keep(h,this.F.rule.R0,was)}this.bellAt=p}
 
  /* ---- blows ---- */
- hurt(dmg,sx,sz){const f=this.f;f.hp-=dmg;f.poise++;f.pcool=1.6;const push=f.state==='wind'?.5:1.7;f.kx+=sx*push;f.kz+=sz*push;f.shiver=1;this.body.flinch?.(sx,sz,1);if(f.hp<=0)return this.kill();if(f.state==='sleep'||f.state==='home'){this.go('alert');f.st=.35;this.act('wake',{fade:.1});this.meet()}else if(f.poise>=5&&!(f.firm>0)&&f.state!=='wind'&&f.state!=='stagger'&&f.state!=='dizzy'){f.poise=0;f.firm=6;this.go('stagger');this.act('stagger',{fade:.06})}}
+ hurt(dmg,sx,sz){const f=this.f;f.hp-=dmg;if(this.iced){if(f.hp>0){this.woke=true;return}this.iced=false}f.poise++;f.pcool=1.6;const push=f.state==='wind'?.5:1.7;f.kx+=sx*push;f.kz+=sz*push;f.shiver=1;this.body.flinch?.(sx,sz,1);if(f.hp<=0)return this.kill();if(f.state==='sleep'||f.state==='home'){this.go('alert');f.st=.35;this.act('wake',{fade:.1});this.meet()}else if(f.poise>=5&&!(f.firm>0)&&f.state!=='wind'&&f.state!=='stagger'&&f.state!=='dizzy'){f.poise=0;f.firm=6;this.go('stagger');this.act('stagger',{fade:.06})}}
  // stamped off his feet: up and back, his bell over him; he lands on his back, slides, and reels long enough for one to reach him. Flying backwards he sees no edge either
  thrown({from,k}){const f=this.f;if(f.dead||f.state==='plunge')return;const x=f.x-from.x,z=f.z-from.z,l=Math.hypot(x,z)||1,v=2.6+5.4*k;this.meet();f.tolls=null;this.fx.tell(null);f.poise=0;f.firm=4;f.fling={x:x/l*v,z:z/l*v,v:2.3+2.6*k,up:0,tip:0,k,down:0};f.vx=f.vz=0;this.go('thrown');this.act('stagger',{fade:.05});f.shiver=1;f.glow=1.2;this.body.flinch?.(x/l,z/l,1.6);this.snd.clank(1,[f.x,f.z])}
  kill(){const f=this.f;f.dead=true;f.hp=0;this.go('die');f.tolls=null;this.fx.tell(null);this.act('die',{fade:.14});this.F.stop=.16;this.snd.drop();this.snd.dying([f.x,f.z]);this.showKill(f);this.F.over=1e-3;this.note('kill')}
@@ -52,8 +52,15 @@ export class Mind extends Foe{
  left(dt,d){const far=stage.place.leave,f=this.f,h=Math.hypot(this.pos.x-HOME[0],this.pos.z-HOME[1]);if(!far)return false;if(f.gone)return f.gone=h>far-2;f.out=h>far&&d>6?(f.out||0)+dt:0;if(f.out>2.5){f.out=0;f.gone=true;this.note('gives up',{far:+d.toFixed(1),hp:f.hp})}return!!f.gone}
  meet(){if(this.told.met)return;this.told.met=1;this.hud.caption('Bellwraith','He strikes his own bell. Get outside the ring, or roll through it.',4.5)}
 
+
+ /* ---- frozen (fight-foe.js) ---- */
+ aloft(){return Math.max(0,this.f.fling?.up||0)}
+ // the ring that runs from his bell stops with him
+ ices(id){super.ices(id);const F=this.F;for(const w of F.waves)w.age=9;F.waves.length=0;F.snd.drop()}
+ thaws(id){super.thaws(id);const f=this.f,q=f.fling;f.vx=f.vz=f.kx=f.kz=0;if(q){q.up=0;q.v=-1;q.x=q.z=0}if(f.state==='wind'){f.tolls=null;this.go('chase');f.cool=Math.max(f.cool,.55)}else if(this.woke&&(f.state==='sleep'||f.state==='home')){this.go('alert');f.st=.35;this.act('wake',{fade:.1});this.meet()}}
+
  /* ---- his mind ---- */
- step(dt,raw){const f=this.f,p=this.pos,A=this.arena;f.st+=dt;const d=Math.hypot(p.x-f.x,p.z-f.z),away=Math.abs(p.y-f.y)>1.3||!!this.F.fallen,to=Math.atan2(p.x-f.x,p.z-f.z),fury=f.hp<L.HP*.5,S=f.state;f.cool=Math.max(0,f.cool-dt);if(f.pcool>0&&(f.pcool-=dt)<=0)f.poise=0;f.firm=Math.max(0,f.firm-dt);let vx=0,vz=0,look=null;
+ step(dt,raw){if(this.iced)return this.icy(dt,raw);const f=this.f,p=this.pos,A=this.arena;f.st+=dt;const d=Math.hypot(p.x-f.x,p.z-f.z),away=Math.abs(p.y-f.y)>1.3||!!this.F.fallen,to=Math.atan2(p.x-f.x,p.z-f.z),fury=f.hp<L.HP*.5,S=f.state;f.cool=Math.max(0,f.cool-dt);if(f.pcool>0&&(f.pcool-=dt)<=0)f.poise=0;f.firm=Math.max(0,f.firm-dt);let vx=0,vz=0,look=null;
   const walk=(x,z,sp)=>{f.pt-=dt;if(f.pt<=0||!f.to){f.pt=.35+rnd()*.2;f.to=A.line(f.x,f.z,x,z)?[x,z]:A.path(f.x,f.z,x,z)||[x,z]}const a=Math.atan2(f.to[0]-f.x,f.to[1]-f.z),al=Math.max(0,Math.cos(diff(a,f.face)));look=a;vx=Math.sin(f.face)*sp*al;vz=Math.cos(f.face)*sp*al};
   if(S==='plunge'){const g=f.slip;
    // first the blow slides him to the lip, his back to the drop, and he fights for his footing on the spot; then he goes
@@ -108,7 +115,7 @@ export class Mind extends Foe{
  // his body meets the ground
  showDrop(f){const a=f.face,Z=stage.size,x=f.x+Math.sin(a)*.6*Z,z=f.z+Math.cos(a)*.6*Z,y=this.fx.y(x,z,f.y);for(let i=0;i<26;i++){const b=R()*TAU,v=1+R()*2.6;this.fx.g.puff(x+Math.sin(b)*.5,y+.08,z+Math.cos(b)*.5,Math.sin(b)*v,.2+R()*.7,Math.cos(b)*v,.7+R()*.9,.18+R()*.24,.26)}for(let i=0;i<120;i++){const b=R()*TAU,v=1+R()*3.4;this.fx.g.bit(x+Math.sin(b)*.5,y+.05,z+Math.cos(b)*.5,Math.sin(b)*v,.8+R()*2.6,Math.cos(b)*v,.6+R()*.8,.0045)}this.fx.cam.shake=Math.max(this.fx.cam.shake,.8);this.fx.booms.push({x,y,z,r:.2,k:.45,R:14});for(let i=0;i<14;i++)this.world.trail?.press(x+pn()*.8,z+pn()*.8,.3+R()*.3,.45)}
  showLands(d){const v=d?.v??.5;if(d?.x===undefined)return;/* knocked about by the hero it throws up less, and away from itself: it has to be seen */const m=this.F.rung?.3:1;for(let i=0;i<(4+v*22)*m;i++){const b=R()*TAU,s=(m<1?1.3:.5)+R()*2.6*v,o=m<1?.26:0;this.fx.g.puff(d.x+Math.sin(b)*o,d.y+.06*m,d.z+Math.cos(b)*o,Math.sin(b)*s,(.2+R()*.5)*m,Math.cos(b)*s,.6+R()*.7,(.12+R()*.2)*(m<1?.7:1),m<1?.17:.38)}for(let i=0;i<v*60;i++){const b=R()*TAU,s=.5+R()*4*v;this.fx.g.bit(d.x,d.y+.05,d.z,Math.sin(b)*s,.6+R()*3*v,Math.cos(b)*s,.5+R()*.5,.0045)}for(let i=0;i<v*26;i++)this.fx.g.bit(d.x,d.y+.05,d.z,pn()*3,R()*3,pn()*3,.3+R()*.5,.0026,1,.8);this.world.trail?.press(d.x,d.z,.30,.4+.5*v);if(v>.3){this.fx.cam.shake=Math.max(this.fx.cam.shake,v*.6);this.fx.flash=Math.max(this.fx.flash,v*.35*m)}}
- show(raw,dt){const Z=stage.size,e=this.body,g=this.fx.g,E=this.f;void raw;
+ show(raw,dt){if(this.iced)return;const Z=stage.size,e=this.body,g=this.fx.g,E=this.f;void raw;
   // reeling: sparks and rust run out of the bell, it swings, light spills with it: the opening
   if(E.state==='dizzy'){this.dz=(this.dz||0)+dt*95;const b=e.sockets.bell_center.getWorldPosition(V());while(this.dz>1){this.dz--;const a=R()*TAU;g.bit(b.x+Math.sin(a)*.28*Z*R(),b.y-.18*Z,b.z+Math.cos(a)*.28*Z*R(),pn()*.5,-.4-R()*.6,pn()*.5,.55+R()*.6,.003+R()*.003,1,1.2)}if(R()<dt*5)g.puff(b.x,b.y-.1,b.z,pn()*.3,.5,pn()*.3,1.3,.12,.22,1);if(!e.setGone&&(this.ck=(this.ck||0)-dt)<0){this.ck=.36+R()*.12;this.snd.clank(.35+.3*R(),[E.x,E.z])}}
   if(E.state==='alert'&&R()<dt*30)g.bit(E.x+pn()*.5,E.y+(1.4+R()*1.5)*Z,E.z+pn()*.5,pn()*.6,.3,pn()*.6,.8+R()*.5,.005,0);

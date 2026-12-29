@@ -28,9 +28,12 @@ export class Planted{
  note(k,d){this.F.note('planted',{id:this.id,what:k,...d})}
  reset(){const b=this.body;this.free();this.t=this.t0=null;this.coil=0;this.spent=false;this.bent=0;this.push=[0,1];b.reset();b.root.position.set(this.x,this.y,this.z);b.root.rotation.set(0,this.face,0);b.play('idle',{fade:0});b.update(1/60,{wind:this.F.world?.wind})}
  free(){if(this.F.slips===this)this.F.slips=null}
+ // frozen (frost-bind.js), one of these is like any enemy: still for so long, and the turn it stopped does not go on. A blow meanwhile sets nothing going
+ ices(){this.iced=true;this.free()}melts(){this.iced=false}thaws(){this.iced=false;if(this.t!==null)this.ends()}frame(){return this.body}
+ ends(){const b=this.body;if(this.t0!==null)b.spin+=this.lean(this.t);/* his stake stands as it was planted: what it was wound by, he keeps, and swings back himself */this.free();this.spent=true;this.t=this.t0=null;this.coil=0;b.play('idle');this.note('still')}
 
  // a blow has landed on him. Gives back whether it set him going
- struck(b){const F=this.F,k=b.weight??1,[x,z]=b.way,hand=byHand(b);this.body.flinch(x,z,cl(.35+.65*k,.4,1.6));this.cue('crowhit',{g:hand?1:.6});if(hand&&b.p)this.hurts(b);if(!hand||this.t!==null)return false;
+ struck(b){const F=this.F,k=b.weight??1,[x,z]=b.way,hand=byHand(b);if(this.iced){this.cue('crowhit',{g:hand?1:.6});if(hand&&b.p)this.hurts(b);return false}this.body.flinch(x,z,cl(.35+.65*k,.4,1.6));this.cue('crowhit',{g:hand?1:.6});if(hand&&b.p)this.hurts(b);if(!hand||this.t!==null)return false;
   const p=F.pos,d=Math.hypot(p.x-this.x,p.z-this.z);this.at=[Math.atan2(p.x-this.x,p.z-this.z),this.pad(d)];/* where the blow came from. Nobody is followed */
   this.t=0;this.t0=null;this.coil=0;this.spent=false;this.safe=F.safe;this.last=null;F.slips=this;F.cd=0;this.body.play('drill_quick',{speed:CROW.drillQuick/TRAP.strain});this.cue('crowtug',{g:.9,r:1.15});this.note('struck',{d:+d.toFixed(2),hp:F.hp});this.own?.struck?.();this.earth(16);return true}
  pad(d){return Math.asin(cl(TRAP.wide/Math.max(d,.01)))}
@@ -39,7 +42,7 @@ export class Planted{
  lean(t){return this.coil*(t<TRAP.meets?ss((t-this.t0)/(TRAP.meets-this.t0)):1-ss((t-TRAP.meets)/(TRAP.eased-TRAP.meets)))}
 
  // one moment, on the fight's clock. seen: false leaves out what only the eye asks for
- step(dt,seen=true){const F=this.F,b=this.body;if(this.t===null){if(seen||this.bent>0){this.stand(this.face);b.update(dt,{wind:F.world.wind})}return}
+ step(dt,seen=true){if(this.iced)return;const F=this.F,b=this.body;if(this.t===null){if(seen||this.bent>0){this.stand(this.face);b.update(dt,{wind:F.world.wind})}return}
   const was=this.t;this.t+=dt;if(this.t0===null&&this.t>=TRAP.strain)this.loose(was);const end=this.t0===null?1/0:this.t0+CROW.turn;if(was<end&&this.t>=end&&b.name==='spin')b.play('idle');this.stand(this.face+this.lean(this.t));b.update(dt,{wind:F.world.wind});
   /* a roll begun since the blow */if(!this.spent&&F.state==='dodge'&&F.st<=this.t+1e-6){this.spent=true;this.free();this.note('dodged',{at:+this.t.toFixed(3),hp:F.hp});this.own?.dodged?.()}
   if(this.t0!==null&&was<end)this.steel(dt);if(this.t>=end)this.free();
@@ -47,7 +50,7 @@ export class Planted{
 
  stand(yaw){const r=this.body.root;r.rotation.set(0,yaw,0);if(this.bent>0)r.quaternion.premultiply(Q.setFromAxisAngle(AXIS.set(this.push[1],0,-this.push[0]),this.bent))}
  // something heavy leans on the pole and bends it over: k 0..1, away along x, z. It never sets him off, and when it is gone the pole comes up again
- press(dt,k,x,z){const to=k*1.3,b=this.bent;if(!(to>0||b>0))return;if(to>0){if(b<.05)this.push=[x,z];else{const q=1-Math.exp(-dt*6),[a,c]=this.push,X=a+(x-a)*q,Z=c+(z-c)*q,l=Math.hypot(X,Z)||1;this.push=[X/l,Z/l]}}this.bent=b+(to-b)*(1-Math.exp(-dt*(to>b?12:1.6)));if(to<=0&&this.bent<.004)this.bent=0}
+ press(dt,k,x,z){if(this.iced)return;const to=k*1.3,b=this.bent;if(!(to>0||b>0))return;if(to>0){if(b<.05)this.push=[x,z];else{const q=1-Math.exp(-dt*6),[a,c]=this.push,X=a+(x-a)*q,Z=c+(z-c)*q,l=Math.hypot(X,Z)||1;this.push=[X/l,Z/l]}}this.bent=b+(to-b)*(1-Math.exp(-dt*(to>b?12:1.6)));if(to<=0&&this.bent<.004)this.bent=0}
 
  // where the blades went in this moment, and who stood there
  steel(dt){const F=this.F,b=this.body,p=F.pos,now=['blade_tip_left','blade_tip_right'].map((n,i)=>{const q=b.sockets[n].getWorldPosition(this.p[i]);return{a:Math.atan2(q.x-this.x,q.z-this.z),r:Math.hypot(q.x-this.x,q.z-this.z),y:q.y}}),old=this.last;this.last=now;if(!old||!(dt>0))return;
@@ -59,7 +62,7 @@ export class Planted{
  parried(){const b=this.body;this.spent=true;this.free();b.leanV-=5;b.bendV+=3;b.jar=1.4;this.cue('crowhit',{g:.8})}
 
  // what a weapon's rules see of him (weapons-fight.js: marks). planted: he is no enemy, and what looks for one can pass him over
- target(){return{id:this.id,x:this.x,y:this.y,z:this.z,r:.42,h:2.4,hp:1,open:false,made:this.made,planted:true,hurt:b=>this.struck(b),burn:()=>{},parried:()=>this.parried()}}
+ target(){return{id:this.id,x:this.x,y:this.y,z:this.z,r:.42,h:2.4,hp:1,open:false,made:this.made,planted:true,who:this,hurt:b=>this.struck(b),burn:()=>{},parried:()=>this.parried()}}
 
  /* ---- straw, dust and splinters ---- */
  get g(){return this.F.fx.g}
