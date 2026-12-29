@@ -22,6 +22,16 @@ A strike meets whoever the blade passes through between `hit` and `cut`, and, as
 
 The longsword's two strikes are `RULE.SWING`, `RULE.REACH`, `RULE.ARC` and `RULE.DMG` of `fight.js` number for number; `rules.mjs` fails if either side changes.
 
+## Walking while he strikes
+
+He walks on under every strike of a weapon of one hand (`"walk": true` in `weapons.json`), in either hand; `?walkSword=0` has him stand to all of them, to compare. A key pressed at any moment of the strike takes over his legs (`F.sw.steered`): no step into the strike any more, not even if it is let go, 4.6 m/s at most, chill slows him as ever. Which way he strikes is settled as the strike begins. Keys down, he turns only to whom the blade reaches from where he is. Without a key everything is as it was.
+
+A pair's move says for each stage whether he may walk (`walk`). He walks under torch and sword, two daggers, two swords, two torches (cuts: the blade meets what it passes through, wherever he goes) and under the thrown fire (a cone from where he is). He stands to the cross-parry and its answer, where the stance is the guard, and to everything of the Thorn-iron blade and the Giant's Bone.
+
+Dagger and torch are short, and without the step they whiffed at whoever stood just beyond them. So his own way bends toward the one he strikes at, if that one is no more than `close` (0.6 m) beyond the weapon's reach (`Fight.closes`; `bend`: how much). It is no lunge: he walks no faster for it, it does nothing while he stands or steers away, and ends where the next blow can follow. The longsword reaches far enough and has none. Round somebody at 0.8 to 1.6 m the dagger meets with 65 of 100 cuts (38 before), the torch with 85 (61): `node tools/vista/weapons/walk-reach.mjs [--close 0] [--map]` (no browser, 20 s), on the page `walk-play.mjs reach`.
+
+`Fight.walkable(sw)` decides, `hero.walkSword` tells the hero before each step, `js/sword-footwork.js` has his legs. Tests: `walk-sword.mjs` (parts, weapons and rates in its first lines), `walk-play.mjs` (the longsword from outside), `../hero/walksword.mjs` and `walkswordsteps.mjs` (feet and steps, no browser), `../dead/walk-force.mjs` (which way he throws), `../hero/walkswordlook.mjs` (strips and films).
+
 ## Into the real fights
 
     import {arm} from './weapons-fight.js';
