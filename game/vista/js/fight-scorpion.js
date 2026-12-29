@@ -67,7 +67,7 @@ export class Mind extends Foe{
  // what no clip can know: where the claw or the tail is, where the sting has to be, how high it flies
  guides(dt){const m=this.m,f=this.f,S=f.state,P=m.spot||m.stuck,at=(x,z)=>this.arena.y(x,z)??f.y;if(m.sector)this.claw=m.sector.lead;
   if(P){const y=at(P.x,P.z);if(S==='sting'){const o=this.Q?.over?.(P.x,P.z,P.p),q=.72;this.sting={x:o?.x??f.x+(P.x-f.x)*q,y:o?.y??y+3.6,z:o?.z??f.z+(P.z-f.z)*q,k:.85*cl(P.p*2.2)};this.high={...this.sting}}else if(S==='stab'){const k=cl(f.st/W.sting.out)**1.6,h=this.high||{x:P.x,y:y+3,z:P.z};this.sting={x:h.x+(P.x-h.x)*k,y:h.y+(y-.1-h.y)*k,z:h.z+(P.z-h.z)*k,k:1}}else this.sting={x:P.x,y:y-.12,z:P.z,k:1}}else if(this.sting&&(this.sting.k-=dt*3)<=0)this.sting=null;
-  const h=this.pos,look=S==='sleep'||f.dead?0:cl(turn(Math.atan2(h.x-f.x,h.z-f.z),f.face),-1.15,1.15);this.body.guide?.({side:m.side,claw:this.claw,sting:this.sting,at:P?{x:P.x,y:at(P.x,P.z),z:P.z}:null,look,air:f.air||0})}
+  const h=this.pos,look=S==='sleep'||f.dead?0:cl(turn(Math.atan2(h.x-f.x,h.z-f.z),f.face),-1.15,1.15);this.body.guide?.({side:m.side,claw:this.claw,sting:this.sting,at:P?{x:P.x,y:at(P.x,P.z),z:P.z}:null,look,to:{x:h.x,z:h.z},air:f.air||0})}
  // what the player is warned by. scorpion-fx.js draws it in sand, shadow and light; what it does not have is marked on the ground as with every other enemy
  signs(){const m=this.m,X=this.fx,Q=this.Q,f=this.f,S=f.state,q=m.sector,L=m.lane,P=m.spot,B=m.land;let mark=null,spot=null;
   const sect=q&&{x:q.x,z:q.z,yaw:q.face+(q.a+q.b)/2,half:(q.b-q.a)/2,r0:q.r,r1:q.R,p:q.p,locked:q.locked},own={snap:'snap',rake:'sweep',lash:Q?.lash?'lash':'sweep'}[S];
@@ -92,7 +92,7 @@ export class Mind extends Foe{
   else if(k==='venom'){cue('venom',{x:p.x,z:p.z});if(!this.told.venom){this.told.venom=1;this.hud.caption('Poison','A roll shakes it off.',3)}}
   else if(k==='fury')cue('fury')
   else if(k==='dies'){F.stop=.16;F.over=1e-3;cue('die');if(!this.iced)this.signs();shake(.9,30);if(this.hud.left<9)this.hud.left=.01}}
- heard(n,d){if(!this.f||!this.fx)return;const q=d?.x!==undefined?d:this.f;if(n==='foot_down'){this.Q?.foot?.({x:q.x,z:q.z,yaw:d?.yaw??this.f.face,k:d?.v});this.fx.world.trail?.press(q.x,q.z,.12,.6);this.snd.cue?.('step',{x:q.x,z:q.z,k:d?.v??.4,stone:stone(q.x,q.z)})}else if(n==='body_down'){this.snd.cue?.('fall',{x:q.x,z:q.z,k:1});this.dust(q.x,q.z,1.2,26)}}
+ heard(n,d){if(!this.f||!this.fx)return;const q=d?.x!==undefined?d:this.f;if(n==='foot_down'){this.Q?.foot?.({x:q.x,z:q.z,yaw:d?.yaw??this.f.face,k:d?.v});this.fx.world.trail?.press(q.x,q.z,.12,.6);this.snd.cue?.('step',{x:q.x,z:q.z,k:d?.v??.4,stone:stone(q.x,q.z)})}else if(n==='tail_down'){/* the last of it: k is how heavy */this.Q?.tail_down?.(d);this.snd.cue?.('fall',{x:q.x,z:q.z,k:.45});if(!this.Q?.tail_down)this.dust(q.x,q.z,.4,10)}else if(n==='body_down'){this.Q?.body_down?.({...q,yaw:this.f.face});this.snd.cue?.('fall',{x:q.x,z:q.z,k:1});this.dust(q.x,q.z,1.2,26)}}
  dust(x,z,r,n){const g=this.fx.g,y=this.arena.y(x,z)??this.f.y;for(let i=0;i<n;i++){const a=i/n*TAU+pn()*.2,s=Math.sin(a),c=Math.cos(a),v=1.4+R()*3.2;g.puff(x+s*r,y+.08+R()*.15,z+c*r,s*v,.25+R()*.9,c*v,.6+R()*.8,.16+R()*.22,.30);for(let j=0;j<3;j++)g.bit(x+s*r,y+.05,z+c*r,s*v*1.3+pn(),.8+R()*2.8,c*v*1.3+pn(),.4+R()*.6,.004+R()*.006,2,.9)}}
  show(raw,dt){void raw;this.Q?.step(dt)}
  clear(){this.Q?.clear()}
