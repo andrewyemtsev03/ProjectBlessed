@@ -7,10 +7,12 @@ import {LOOK} from './fight-look.js';import {surface} from './material.js';impor
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,rnd=R,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},es=x=>ss(0,1,x),diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),tip=new THREE.Quaternion(),axis=new THREE.Vector3();
 const has=(c,n)=>Array.isArray(c)?c.includes(n):c instanceof Map||c instanceof Set?c.has(n):!!c&&n in c,pick=(c,l)=>l.find(n=>has(c,n))||l[0];
 const L={HP:360,/* times his size */WALK:1.95,BODY:.55,/* his bell, once it has fallen: how a stroke throws it (across, ahead, up, in metres a second), how much it tumbles, its girth */BELL:{side:3,on:2,up:2.6,spin:6,r:.34},SEE:8.5,SLAM:.10,
- TOLL:[{wind:.95,R:4.1}],FURY:[{wind:.80,R:3.2},{wind:.56,R:4.3},{wind:.74,R:5.6}]},HOME=[-7.0,-3.75,1.03];
+ TOLL:[{wind:.95,R:4.1}],FURY:[{wind:.80,R:3.2},{wind:.56,R:4.3},{wind:.74,R:5.6}]};
+// where he waits: at the shrine, or where a place of his own says it (place.home; place.leave: so many metres from there the hero has left the fight)
+let HOME=[-7.0,-3.75,1.03];
 
 /* ---- his body and his lamp ---- */
-export async function cast({ctx,place}){const bell=stage.bellAt=new THREE.Object3D(),B=LOOK.bell;place.root.add(bell);
+export async function cast({ctx,place}){if(place.home&&place.leave){HOME=place.home;stage.spots=place.spots;stage.closed=true}const bell=stage.bellAt=new THREE.Object3D(),B=LOOK.bell;place.root.add(bell);
  if(await there('./bellwraith.js')){const m=await import('./bellwraith.js');stage.enemy=await make(m,['createBellwraith','default'],{assets:ctx.assets});stage.real.enemy=true;const e=stage.enemy;stage.toWorld=sized(e,cl(+new URLSearchParams(location.search).get('foe')||LOOK.tall,1.8,3.2)/e.height);
   // burned to ash he no longer pushes his bell away
   const tumble=e.tumble?.bind(e);if(tumble)e.tumble=dt=>{if(e.U.uGone.value>=1){const h=e.b.Hips;h.position.y+=40;h.updateWorldMatrix(false,true)}tumble(dt)}}else stage.enemy=new StandInWraith();
@@ -46,6 +48,8 @@ export class Mind extends Foe{
  // stamped off his feet: up and back, his bell over him; he lands on his back, slides, and reels long enough for one to reach him. Flying backwards he sees no edge either
  thrown({from,k}){const f=this.f;if(f.dead||f.state==='plunge')return;const x=f.x-from.x,z=f.z-from.z,l=Math.hypot(x,z)||1,v=2.6+5.4*k;this.meet();f.tolls=null;this.fx.tell(null);f.poise=0;f.firm=4;f.fling={x:x/l*v,z:z/l*v,v:2.3+2.6*k,up:0,tip:0,k,down:0};f.vx=f.vz=0;this.go('thrown');this.act('stagger',{fade:.05});f.shiver=1;f.glow=1.2;this.body.flinch?.(x/l,z/l,1.6);this.snd.clank(1,[f.x,f.z])}
  kill(){const f=this.f;f.dead=true;f.hp=0;this.go('die');f.tolls=null;this.fx.tell(null);this.act('die',{fade:.14});this.F.stop=.16;this.snd.drop();this.snd.dying([f.x,f.z]);this.showKill(f);this.F.over=1e-3;this.note('kill')}
+ // A place one can walk out of (place.leave): he comes after the hero, through the door and down the stair. Whoever is out of the place and well ahead of him for a while has left the fight; coming back in is staying in it (fight-foe.js: THE RULE)
+ left(dt,d){const far=stage.place.leave,f=this.f,h=Math.hypot(this.pos.x-HOME[0],this.pos.z-HOME[1]);if(!far)return false;if(f.gone)return f.gone=h>far-2;f.out=h>far&&d>6?(f.out||0)+dt:0;if(f.out>2.5){f.out=0;f.gone=true;this.note('gives up',{far:+d.toFixed(1),hp:f.hp})}return!!f.gone}
  meet(){if(this.told.met)return;this.told.met=1;this.hud.caption('Bellwraith','He strikes his own bell. Get outside the ring, or roll through it.',4.5)}
 
  /* ---- his mind ---- */
@@ -57,8 +61,8 @@ export class Mind extends Foe{
    else{if(f.off||(f.off=A.air(f.x,f.z,f.y))){f.vy=Math.max(-9,f.vy-15*dt)/* no faster: both knocks of his bell are to be seen */;f.y+=f.vy*dt}f.x+=f.vx*dt;f.z+=f.vz*dt;if(!g&&!f.boom&&f.st>1.9){f.boom=1;this.snd.knell([this.pos.x,this.pos.z]);this.fx.deep()}}if(f.st>5)this.body.root.visible=false}
   else if(S==='sleep'){if(!away&&d<L.SEE){this.go('alert');this.act('wake',{fade:.2});this.meet()}}
   else if(S==='alert'){look=to;if(f.st>.95)this.go('chase')}
-  else if(S==='chase'){if(this.F.fallen)/* never while you live: far off he still comes after you. In the painted world he turned back after 17 m */this.go('home');else if(!away&&d<(fury?3.3:2.9)&&f.cool<=0&&(d<2.4||A.line(f.x,f.z,p.x,p.z))){this.go('wind');f.tolls=fury?L.FURY:L.TOLL;f.ti=0;f.fury=fury;this.raise(true)}else if(d>1.75||away)walk(p.x,p.z,L.WALK*stage.size*(fury?1.25:1));else look=to}
-  else if(S==='home'){const [hx,hz,hf]=HOME,q=Math.hypot(hx-f.x,hz-f.z);if(!away&&d<L.SEE*.8)this.go('chase');else if(q>.5)walk(hx,hz,L.WALK*stage.size*.8);else{look=hf;f.hp=Math.min(L.HP,f.hp+dt*60);if(f.st>1&&f.hp>=L.HP){this.go('sleep');this.act('sleep',{loop:true,fade:.8})}}}
+  else if(S==='chase'){if(this.F.fallen)/* never while you live: far off he still comes after you. In the painted world he turned back after 17 m */this.go('home');else if(this.left(dt,d))this.go('home');else if(!away&&d<(fury?3.3:2.9)&&f.cool<=0&&(d<2.4||A.line(f.x,f.z,p.x,p.z))){this.go('wind');f.tolls=fury?L.FURY:L.TOLL;f.ti=0;f.fury=fury;this.raise(true)}else if(d>1.75||away)walk(p.x,p.z,L.WALK*stage.size*(fury?1.25:1));else look=to}
+  else if(S==='home'){const [hx,hz,hf]=HOME,q=Math.hypot(hx-f.x,hz-f.z);if(stage.place.leave?!this.F.fallen&&!this.left(dt,d):!away&&d<L.SEE*.8)this.go('chase');else if(q>.5)walk(hx,hz,L.WALK*stage.size*.8);else{look=hf;f.hp=Math.min(L.HP,f.hp+dt*60);if(f.st>1&&f.hp>=L.HP){this.go('sleep');this.act('sleep',{loop:true,fade:.8})}}}
   else if(S==='wind'){const w=f.tolls[f.ti];if(f.st<w.wind*.6)look=to;this.fx.tell({x:f.x,y:f.y,z:f.z,R:w.R,p:cl(f.st/w.wind)});if(f.st>=w.wind){this.toll(w);if(++f.ti>=f.tolls.length){this.fx.tell(null);this.go('dizzy');f.spin=f.tolls===L.FURY?2.5:1.75;f.reel=false}else{f.st=0;this.raise(false)}}}
   else if(S==='dizzy'){if(!f.reel&&f.st>.16){f.reel=true;if(!this.whole)this.act('dizzy',{fade:.2});else f.clip='dizzy'}if(f.st>f.spin){this.go('chase');f.cool=fury?.3:.55}}
   else if(S==='thrown'){const q=f.fling;if(!q.down){f.face+=diff(Math.atan2(-q.x,-q.z),f.face)*Math.min(1,dt*14);q.v-=12.5*dt;q.up+=q.v*dt;q.tip+=(.30+.42*q.k-q.tip)*(1-Math.exp(-dt*9));f.kx=q.x;f.kz=q.z;if(q.up<=0&&q.v<0){q.up=0;q.down=f.st;f.kx=q.x*.7;f.kz=q.z*.7;const at=[f.x,f.z];this.snd.thud(.6+.4*q.k,at);this.snd.dent(1,at,true);this.body.flinch?.(-q.x,-q.z,1.2);this.showLands({x:f.x,y:f.y,z:f.z,v:.35+.4*q.k})}}else if(f.st-q.down>.42){this.go('dizzy');f.spin=1.4+.8*q.k;f.reel=false}}
