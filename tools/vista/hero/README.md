@@ -27,7 +27,8 @@
 | `feet.mjs` | checks that standing feet stand still, fails when they slide or the browser warns |
 | `walksword.mjs` | the legs under a longsword cut struck while he walks (`js/sword-footwork.js`, `hero.walkSword`): every way against every aim, chains, turns, stops, a stair; fails when a foot slides, a leg jumps or the blade leaves its path. `node tools/vista/hero/walksword.mjs [part of a name] [--trace]` (2 s, no browser) |
 | `walkswordsteps.mjs` | the steps heard under those cuts against the steps he really takes, at 60 and 30 pictures a second: fails on a silent step, a step heard twice or without a boot on the ground, or when sound, print and snow do not go together. `node tools/vista/hero/walkswordsteps.mjs [part of a name] [--trace] [--show]` (2 s, no browser) |
-| `nopicture.mjs` | runs `js/hero.js` in plain Node, without browser or graphics card, for the two above; `HERO_JS=<file>` tries another hero.js |
+| `firststeps.mjs` | the first steps as he walks off after a standing cut, a roll, a wound or a throw, at 30, 60 and 144 pictures a second: fails on a step heard twice, a silent one, one heard with the boot still up, or when sound, print and event do not go together. `node tools/vista/hero/firststeps.mjs [part of a name] [--trace] [--show]` (13 s, no browser) |
+| `nopicture.mjs` | runs `js/hero.js` in plain Node, without browser or graphics card, for the three above; `HERO_JS=<file>` tries another hero.js |
 | `walkswordlook.mjs` | strips, comparisons and a film of the same in the real fight: `node tools/vista/hero/walkswordlook.mjs <folder> [part ...] [--near] [--before] [--film]` (15 s each) |
 | `moves.mjs` | checks the moves: lengths, events once and in time at 22 to 144 frames a second, no jumps when chained |
 | `shot.mjs`, `film.mjs` | pictures of the test page or the Vista, film of the Vista, headless |
