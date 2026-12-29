@@ -67,7 +67,7 @@ export class Mind extends Foe{
  nearest(){const p=this.pos;let b=null,d=1e9;for(const q of this.up){const e=Math.hypot(q.x-p.x,q.z-p.z);if(e<d){d=e;b=q}}return b}
  wake(){this.mode='hunt';this.F.go('hunt');this.lost=0;this.next=.05;this.swiped=this.t;this.left=W.all;this.to=W.all-this.live.length;this.groups=0;this.say('wakes');if(!this.told.met){this.told.met=1;this.hud.caption('The Frozen Dead','Old bones, and many of them. Any blow will do.',5)}}
  // he is far away, or lies there: they follow for a while and let him go, each back into the snow where he stands
- leave(dt){const F=this.F,p=this.pos,out=F.fallen||Math.hypot(p.x-W.lair[0],p.z-W.lair[1])>W.leash;this.lost=out?this.lost+dt*(F.fallen?1.6:1):Math.max(0,this.lost-dt*2);if(this.lost<W.patience)return;this.mode='home';this.F.go('home');this.quiet=this.t+1;this.say('gives_up');for(const q of this.live)if(q.state!=='sink')this.go(q,'sink',{fade:.3})}
+ leave(dt){const F=this.F,p=this.pos,out=F.fallen||Math.hypot(p.x-W.lair[0],p.z-W.lair[1])>W.leash;this.lost=out?this.lost+dt*(F.fallen?1.6:1):Math.max(0,this.lost-dt*2);if(this.lost<W.patience)return;this.mode='home';this.F.go('home');this.quiet=this.t+1;this.say('gives_up');for(const q of this.live)if(q.state!=='sink'&&!q.iced)this.go(q,'sink',{fade:.3})}
 
  /* ---- they get up ---- */
  rouse(dt){if((this.next-=dt)>0||!this.to)return;const live=this.live.length,room=W.field-live;let n=this.groups<W.first.length?W.first[this.groups]:W.group[0]+(R()*(W.group[1]-W.group[0]+1)|0);n=Math.min(n,room,this.to,crowd.all.length-this.all.length);if(n<1||room<Math.min(2,this.to)){this.next=.25;return}
@@ -82,12 +82,12 @@ export class Mind extends Foe{
  go(q,s,o={}){q.state=s;q.t=0;q.b.play(s==='walk'?'shamble':s==='guard'?'idle':s,o)}
 
  /* ---- who swipes ---- */
- choose(dt){void dt;const F=this.F,p=this.pos,busy=this.up.filter(q=>q.state==='swipe'&&q.t<CLIPS.swipe.hit+.1).length,most=this.left<=W.last?W.busy[1]:W.busy[0];if(busy>=most||this.t<this.swiped||F.state==='held')return;let b=null,D=1e9;for(const q of this.up){if(q.state!=='walk'&&q.state!=='idle'||q.cool>0)continue;const d=Math.hypot(q.x-p.x,q.z-p.z);if(d>W.near+.1||Math.abs(q.y-p.y)>.8||Math.abs(turn(Math.atan2(p.x-q.x,p.z-q.z),q.face))>.6)continue;if(d<D){D=d;b=q}}if(!b)return;this.swiped=this.t+W.gap[0]+R()*(W.gap[1]-W.gap[0]);b.done1=false;b.gone=0;this.go(b,'swipe',{fade:.14});this.note('swipe',{id:b.id,busy:busy+1});this.say('draws',b)}
+ choose(dt){void dt;const F=this.F,p=this.pos,busy=this.up.filter(q=>q.state==='swipe'&&!q.iced&&q.t<CLIPS.swipe.hit+.1).length,most=this.left<=W.last?W.busy[1]:W.busy[0];if(busy>=most||this.t<this.swiped||F.state==='held')return;let b=null,D=1e9;for(const q of this.up){if(q.state!=='walk'&&q.state!=='idle'||q.iced||q.cool>0)continue;const d=Math.hypot(q.x-p.x,q.z-p.z);if(d>W.near+.1||Math.abs(q.y-p.y)>.8||Math.abs(turn(Math.atan2(p.x-q.x,p.z-q.z),q.face))>.6)continue;if(d<D){D=d;b=q}}if(!b)return;this.swiped=this.t+W.gap[0]+R()*(W.gap[1]-W.gap[0]);b.done1=false;b.gone=0;this.go(b,'swipe',{fade:.14});this.note('swipe',{id:b.id,busy:busy+1});this.say('draws',b)}
  // those nearest to him come right up to him, as many as may swipe and one more. The others keep a step away and wait
  comes(q){let n=0;const p=this.pos,d=Math.hypot(q.x-p.x,q.z-p.z)+(q.cool>0?.5:0);for(const o of this.up)if(o!==q&&Math.hypot(o.x-p.x,o.z-p.z)+(o.cool>0?.5:0)<d)n++;return n<=(this.left<=W.last?W.busy[1]:W.busy[0])}
 
  /* ---- one of them ---- */
- walks(q,dt){const F=this.F,p=this.pos,A=this.arena,b=q.b;q.t+=dt;q.cool=Math.max(0,q.cool-dt);let vx=0,vz=0,look=null,want=0;const dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz)||.01,to=Math.atan2(dx,dz);
+ walks(q,dt){if(q.iced)return;const F=this.F,p=this.pos,A=this.arena,b=q.b;q.t+=dt;q.cool=Math.max(0,q.cool-dt);let vx=0,vz=0,look=null,want=0;const dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz)||.01,to=Math.atan2(dx,dz);
   if(q.state==='wait'){if(q.t<q.wait)return;this.go(q,'rise',{fade:0});b.speed=1;this.stirs(q,1);this.say('rises',q)}
   if(q.state==='rise'){q.stands=q.t>1.1;look=to;q.crumbs=(q.crumbs||0)+dt;if(q.crumbs>.16&&q.t<1.7){q.crumbs=0;this.stirs(q,.35)}if(q.t>=CLIPS.rise.len){this.go(q,this.mode==='home'?'sink':this.mode==='sleep'?'guard':'walk',{fade:.25,from:R()*1.4});this.say('stands',q)}}
   else if(q.state==='guard'){/* he looks up when somebody comes near, and goes for him as soon as they hunt */if(d<11)look=to;if(this.mode==='hunt'&&(q.slack-=dt)<0)this.go(q,'walk',{fade:.3})}
@@ -106,7 +106,15 @@ export class Mind extends Foe{
  // his swipe was turned aside: he reels, and stands open
  turned(q){q.done1=true;q.cool=1.6;this.go(q,'flinch',{fade:.05})}
  // he walks into them, and they give way: old bones do not hold anybody
- meet(dt){const F=this.F,p=this.pos;if(['plunge','held'].includes(F.state))return;for(const q of this.up){const x=q.x-p.x,z=q.z-p.z,l=Math.hypot(x,z)||.01,o=HERO+.20-l;if(o<=0||Math.abs(q.y-p.y)>1.2)continue;const k=Math.min(1,dt*(F.state==='dodge'?6:16)),was={x:q.x,z:q.z},at={x:q.x+x/l*o*k,z:q.z+z/l*o*k};this.arena.keep(at,.34,was);q.x=at.x;q.z=at.z;if(F.state==='free'&&q.state!=='rise'){const s=.12*k,w={x:p.x,z:p.z};p.x-=x/l*o*s;p.z-=z/l*o*s;this.arena.keep(p,F.rule.R0,w)}}}
+ meet(dt){const F=this.F,p=this.pos;if(['plunge','held'].includes(F.state))return;for(const q of this.up){const x=q.x-p.x,z=q.z-p.z,l=Math.hypot(x,z)||.01,o=HERO+.20-l;if(o<=0||Math.abs(q.y-p.y)>1.2)continue;if(q.iced){/* ice does not give way: he does, and a roll still goes through */if(F.state!=='dodge'){const w={x:p.x,z:p.z},k=Math.min(o,dt*5);p.x-=x/l*k;p.z-=z/l*k;this.arena.keep(p,F.rule.R0,w)}continue}const k=Math.min(1,dt*(F.state==='dodge'?6:16)),was={x:q.x,z:q.z},at={x:q.x+x/l*o*k,z:q.z+z/l*o*k};this.arena.keep(at,.34,was);q.x=at.x;q.z=at.z;if(F.state==='free'&&q.state!=='rise'){const s=.12*k,w={x:p.x,z:p.z};p.x-=x/l*o*s;p.z-=z/l*o*s;this.arena.keep(p,F.rule.R0,w)}}}
+
+
+ /* ---- frozen (fight-foe.js): each by himself, the others go on ---- */
+ who(id){return this.all.find(q=>q.id===id)}
+ ices(id){const q=this.who(id);q.iced=true;q.v=0}
+ icy(){}frame(){return null/* bones of the crowd, which keeps their last place itself (skeleton.js: lay) */}
+ melts(id){const q=this.who(id);if(q)q.iced=false}
+ thaws(id){const q=this.who(id);q.iced=false;if(this.mode==='home')this.go(q,'sink',{fade:.3});else if(q.state==='swipe'){q.done1=true;q.air=false;q.cool=W.rest[0]+R()*(W.rest[1]-W.rest[0]);this.go(q,'walk',{fade:.25})}}
 
  /* ---- they fall ---- */
  // b: a blow of the weapons (weapons.js), measured already (hit-force.js: b.push)
