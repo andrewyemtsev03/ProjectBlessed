@@ -26,6 +26,7 @@ Owner played the first giant Thorn-iron cut (blow at 1.98 s, 4.11 s total) and s
 Owner's rule: how far an enemy is thrown depends on your hit against the enemy's strength. One-shot an enemy and it is thrown very far; kill it in two hits and it is thrown far; and so on down. Working numbers: share = hit damage / enemy maximum health; 1 or more about 18 m (up to about 30 m with overkill), 0.5 about 8 m, 0.33 about 3 m, 0.2 a stagger, under 0.1 nothing. Every hit applies it, bosses are unmoved by rule, one global multiplier, data-driven table.
 
 ## Skeletons, "The Frozen Dead"
+After playing, the owner wants three skeletons already standing on the bridge at the start. The previous throws sent skeletons too far. For skeletons the old distance table above is superseded. Keep the relative hit-force rule, try 5–7 m for an ordinary sword kill and about 10 m for the strongest blows, then judge in play. Launch along the actual swing at contact, including reverse cuts. Use forward travel for vertical strikes.
 Owner wants skeleton enemies, for the snowy shrine rather than the serpent's field. Many weak ones: bare, unarmed, plain human skeletons (design/approved/enemy-skeleton-plain.png, enemy-skeleton-sheet-front.png and -back.png; costumed versions were rejected as "very general skeleton"). The hero one-shots them and they fly away from the force of the blow. Model by Tripo from the approved art into game/vista/assets/skeleton/. The Bellwraith leaves the shrine for his own place (below).
 
 ## Field scarecrows
