@@ -67,7 +67,12 @@ export class Hero{
   for(const p of parts){const G=p.geometry,n=G.attributes.position.count,name=p.material.name,h=new THREE.BufferGeometry(),K=metres(G);if(name==='hero_halo'&&o.halo!==true){at+=n;continue;}for(const k in this.bend.attr)h.setAttribute(k,this.bend.attr[k]);
    const uv=new Float32Array(this.bend.n*2),a=G.attributes.uv,ix=G.index,I=new Uint32Array(ix.count);for(let i=0;i<n;i++){uv[(at+i)*2]=a.getX(i)*K;uv[(at+i)*2+1]=a.getY(i)*K;}h.setAttribute('uv',new THREE.BufferAttribute(uv,2));for(let i=0;i<I.length;i++)I[i]=ix.getX(i)+at;h.setIndex(new THREE.BufferAttribute(I,1));h.boundingSphere=new THREE.Sphere(V(0,1,0),2);at+=n;
    for(const t of ['map','normalMap','roughnessMap','emissiveMap'])if(p.material[t])p.material[t].anisotropy=16;
-   const m=o.material?o.material(p.material,K):fromGLTF(p.material,{own:true,scale:K,ground:false,glaze:0,...({hero_cloth:{doubleSided:true,snow:.36,porous:.45,film:.2,vary:.32,foliage:.10,bump:1.25,emissive:[2.4,1.7,1.0],detail:{...wv,scale:K*7}},hero_sleeves:{snow:.22,porous:.4,film:.3,vary:.3,bump:.8},hero_sword:{snow:.10,porous:0,film:0,vary:.12,bump:1},hero_halo:{snow:.30,porous:0,film:0,vary:.3}}[name]||{})});
+   const m=o.material?o.material(p.material,K):fromGLTF(p.material,{own:true,scale:K,ground:false,glaze:0,...({hero_cloth:{doubleSided:true,snow:.36,porous:.45,film:.2,vary:.32,foliage:.10,bump:1.25,emissive:[2.4,1.7,1.0],detail:{...wv,scale:K*7}},hero_sleeves:{snow:.22,porous:.4,film:.3,vary:.3,bump:.8},hero_sword:{snow:.10,porous:0,film:0,vary:.12,bump:1},hero_halo:{snow:.30,porous:0,film:0,vary:.3},
+    hero_weave:{doubleSided:true,snow:.20,porous:.45,film:0,rough:1.2,tint:[.86,.42,.42],vary:.16,cloth:.35,foliage:0,bump:1.15,detail:{...wv,strength:.30,scale:K*7}},
+    hero_cape:{doubleSided:true,snow:.20,hang:true,porous:.45,film:0,rough:1.2,tint:[.86,.42,.42],vary:.16,cloth:.35,foliage:0,bump:1.15,detail:{...wv,strength:.30,scale:K*7}},
+    hero_forged:{snow:.16,porous:0,film:0,vary:.12,bump:1.1},
+    hero_linen:{doubleSided:true,snow:.16,hang:true,porous:.45,film:0,rough:1.2,vary:.16,cloth:.35,foliage:0,bump:1.15,detail:{...wv,strength:.30,scale:K*7}},
+    hero_leather:{snow:.14,hang:true,porous:.25,film:.25,vary:.12,bump:1.1}}[name]||{})});
    const q=new THREE.Mesh(h,m);q.name=name;if(name==='hero_sword')this.swordMesh=q;q.frustumCulled=false;q.userData={dynamic:true,own:true};this.root.add(q);}
   if(torch){torch.traverse(m=>{if(m.isMesh){m.userData.dynamic=true;m.frustumCulled=false;}});this.torchModel=torch;this.hand=this.b.hand_l;this.hand.add(torch);this.torch=new THREE.Object3D();this.torch.position.set(0,.62,-.007);torch.add(this.torch);}
   this.lantern=this.b.belt_lantern;this.arms(parts,o);
