@@ -1,0 +1,22 @@
+// Looks at him in the real fight, out of sight, as he was and with his new upper body: the same moment, the same weather, the same place.
+//   node tools/vista/hero/detail/look.mjs <folder> [take ...] [--hero old,accepted,new] [--torch off] [--foe bellwraith] [--tier Medium] [--size 2560x1290] [--turn 1,2: only these] [--crop w,h round him] [--js "..."]
+// take: marked (the owner's picture), front, rear, left, right (the game's camera drawn close, he turns), wide-marked, wide-front ... (the camera as the game starts), near-rear, near-front, near-left, near-right, near-mark (beside him), face, and the field's own with --foe serpent.  name:js runs js first (F the fight, V the Vista, h him)
+import '../modules.mjs';import fs from 'node:fs';import path from 'node:path';const {open}=await import('../../gpu/lib.mjs'),{default:sharp}=await import('sharp');
+const a=process.argv.slice(2),o={hero:'old,accepted,new',torch:'',foe:'bellwraith',tier:'Medium',size:'2560x1290',crop:''},L=[];for(let i=0;i<a.length;i++)a[i].startsWith('--')?o[a[i].slice(2)]=a[++i]:L.push(a[i]);const MAIN=/look\.mjs$/.test(process.argv[1]),dir=L.shift()||'.';if(MAIN)fs.mkdirSync(dir,{recursive:true});if(!L.length)L.push('marked','front','rear');
+export const SPOT={bellwraith:[2.0,.95],serpent:[1.6,8.6]},MARK=3.95;// where he stands, and how he is turned in the owner's picture
+export const HELP=({spot,mark})=>{const V=VISTA,F=FIGHT,h=F.hero,rig=V.rig,q=V.g.d.queue;V.hold();F.auto=()=>[0,0];F.shift=false;F.told.met=1;const cam=(V.world.place.camera.game.yaw||0)*Math.PI/180;/* the way from him to the camera */
+ const YAW={marked:mark,front:cam,rear:cam+Math.PI,left:cam-Math.PI/2,right:cam+Math.PI/2};
+ Object.assign(window,{YAW,go:async(n,dt=1/60)=>{for(let i=0;i<n;i++){V.frames(1,dt);if(i%4===3)await q.onSubmittedWorkDone()}await q.onSubmittedWorkDone()},
+  stand:async(yaw,at=spot)=>{F.reset([...at,yaw]);F.him.wait=99;h.yaw=yaw;F.face=yaw;rig.cut=true;await go(3);F.him.wait=99},
+  // beside him: how far, from which side of the world he is seen (yaw of the way to the camera), how steep, and at what height
+  beside:(d,y,pitch=.35,up=1.45,fov=30)=>{rig.lens=c=>{const p=h.p,s=1.1;c.position.set(p.x+Math.sin(y)*Math.cos(pitch)*d,p.y+up*s+Math.sin(pitch)*d,p.z+Math.cos(y)*Math.cos(pitch)*d);c.lookAt(p.x,p.y+up*s,p.z);c.fov=fov}},
+  far:dist=>{rig.lens=null;rig.gd=rig.gdT=dist||rig.g.dist},
+  // the same gust, the same breath, whoever stands there
+  same:(at=40)=>{const W=V.world.wind;if(W&&'t'in W)W.t=at;h.t=at;h.phase=0},
+  // where he is on the screen, in pixels
+  spotOf:()=>{const c=rig.cam,v=h.p.clone();v.y+=1;v.project(c);return[(v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight]}});
+ window.take=async n=>{const [w,...r]=n.split('-');if(w==='near'||w==='face'){const k=r[0]||'front';await stand(YAW.marked);const back=YAW.marked;beside(w==='face'?1.5:3.1,back+({front:.35,rear:Math.PI+.35,left:Math.PI/2,right:-Math.PI/2,mark:cam-YAW.marked,top:Math.PI}[k]??0),k==='top'?1.0:w==='face'?.12:.38,w==='face'?1.62:1.32,30)}else{far(w==='wide'?0:8);await stand(YAW[w==='wide'?r[0]:w]??YAW.marked)}same();await go(46)}};
+if(MAIN){for(const who of o.hero.split(',')){process.emit('director:test-active');const x=await open({page:'assets/hero/detail/gpu-fight.html',query:`hero=${who}&enemy=${o.foe}&place=shrine&shake=0${o.torch==='off'?'&torch=off':''}`,size:o.size,tier:o.tier,wait:90000}).catch(e=>console.log(who,'FAILED',e.message.slice(0,600)));if(!x){process.exitCode=1;continue}
+ try{await x.p.waitForFunction(()=>window.FIGHT?.ready,null,{timeout:40000});await x.p.evaluate(HELP,{spot:SPOT[o.foe]||[0,0],mark:o.mark?+o.mark:MARK});await x.p.addStyleTag({content:'#panel,#foes,#prof{display:none!important}'});
+  for(const t of L){process.emit('director:test-active');const i=t.indexOf(':'),n=i<0?t:t.slice(0,i),js=i<0?'':t.slice(i+1),r=await x.p.evaluate(`(async()=>{const V=VISTA,F=FIGHT,h=F.hero;${js?js:`await take(${JSON.stringify(n)})`}})()`);if(r!==undefined)console.log(n,JSON.stringify(r).slice(0,1500));const f=path.join(dir,`${n}-${who}.png`);
+   if(o.crop){const [w,hh]=o.crop.split(',').map(Number),[W,H]=o.size.split('x').map(Number),[cx,cy]=await x.p.evaluate(()=>spotOf());await x.p.screenshot({path:f,clip:{x:Math.max(0,Math.min(W-w,Math.round(cx-w/2))),y:Math.max(0,Math.min(H-hh,Math.round(cy-hh/2))),width:w,height:hh}})}else await x.p.screenshot({path:f});}console.log(who,x.said.length?x.said.length+' messages':'console clean')}catch(e){console.log(who,'FAILED',e.message.slice(0,900));process.exitCode=1}finally{await x.end()}}}

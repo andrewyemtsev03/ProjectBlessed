@@ -1,15 +1,23 @@
-// The art of the inventory sheet for the web: node tools/vista/ui/make.mjs [panel weapons armour]     (the hero in the niche: hero.mjs beside this)
-//   panel    design/approved/inventory-panel-empty.png, untouched but for its weight. Out: game/vista/assets/ui/inventory-panel.webp. js/ui-inventory.js has its slots in the pixels of the source (1122 x 1402): the same picture in another size needs no new numbers
+// The art of the inventory sheet for the web: node tools/vista/ui/make.mjs [panel weapons armour portraits]     (the hero in the niche: hero.mjs beside this)
+//   panel    design/approved/inventory-panel-empty.png, in the colours of the health orb's frame (grade.mjs beside this). Out: game/vista/assets/ui/inventory-panel.webp. js/ui-inventory.js has its slots in the pixels of the source (1122 x 1402): the same picture in another size needs no new numbers
 //   weapons  our own models under the lamps of the approved cards (tools/vista/weapon-cards/make.mjs: the same room, key and rim), without cloth and frame, twice each: weapon-<id>.webp, 224 x 224, laid across for a cell of the bag, and weapon-<id>-tall.webp, 232 x 580, for the slot of a hand
 //   armour   what goes into the five empty slots, faintly: source/armour-hints.png (painted for this, see CREDITS.md) cut in five, its darkness made to nothing. Out: hint-<slot>.webp, 192 x 192
+//   portraits  design/approved/inventory-hero-portrait.png, transparent, its edge cleaned. Out: portrait-default.webp, 760 high. One for another armour: a line in PAINTED here and one in PORTRAIT there
 // A new weapon: a line in LOOK, run this with weapons.
-import sharp from 'sharp';import fs from 'node:fs';import http from 'node:http';import {fileURLToPath as P} from 'node:url';import {chromium} from 'playwright-core';
+import sharp from 'sharp';import fs from 'node:fs';import http from 'node:http';import {fileURLToPath as P} from 'node:url';import {chromium} from 'playwright-core';import {grade} from './grade.mjs';
 const ROOT=P(new URL('../../../',import.meta.url)),GAME=ROOT+'game/vista/',TO=GAME+'assets/ui/',HERE=P(new URL('./',import.meta.url));fs.mkdirSync(TO,{recursive:true});
 const what=process.argv.slice(2),does=k=>!what.length||what.includes(k),say=(f,i)=>console.log(f,i.width+'x'+i.height,(i.size/1000).toFixed(0)+' kB');
 /* turn: about its own length, light: how much of it (both as on its card). flip: the model points downward */
 const LOOK={longsword:{model:'assets/weapons/longsword.glb',flip:true,turn:.35,light:2.9},dagger:{model:'assets/weapons/dagger.glb',flip:true,turn:.45,light:1.35},torch:{model:'assets/shrine/props/torch.glb',turn:.6,light:2.3,ember:'cloth_pitch'},thornblade:{model:'assets/weapons/thornblade.glb',turn:.25,light:4}};
 
-if(does('panel'))say('inventory-panel',await sharp(ROOT+'design/approved/inventory-panel-empty.png').webp({quality:88,alphaQuality:95,smartSubsample:true,effort:6}).toFile(TO+'inventory-panel.webp'));
+if(does('panel'))say('inventory-panel',await grade().then(g=>sharp(g.data,{raw:{width:g.width,height:g.height,channels:4}})).then(i=>i.webp({quality:88,alphaQuality:95,smartSubsample:true,effort:6}).toFile(TO+'inventory-panel.webp')));
+
+/* the painting itself stays; only its edge is cleaned. What is left of the backdrop it was cut from is a haze of next to no alpha in loud reds and greens: that goes, and what is half there takes the colour of the nearest paint that is whole */
+const clean=async f=>{const {data:d,info:{width:w,height:h}}=await sharp(f).ensureAlpha().raw().toBuffer({resolveWithObject:true}),N=w*h,from=new Int32Array(N).fill(-1);let q=[];for(let k=0;k<N;k++)if(d[k*4+3]>=250){from[k]=k;q.push(k)}
+ for(let r=0;r<12&&q.length;r++){const next=[];for(const k of q){const x=k%w;for(const j of [x?k-1:-1,x<w-1?k+1:-1,k-w,k+w])if(j>=0&&j<N&&from[j]<0){from[j]=from[k];next.push(j)}}q=next}
+ for(let k=0;k<N;k++){const a=d[k*4+3],s=from[k];if(a>=250)continue;d[k*4+3]=s<0?0:Math.max(0,Math.min(255,(a-24)*255/(250-24)));if(s>=0)d.copyWithin(k*4,s*4,s*4+3);else d.fill(0,k*4,k*4+3)}return sharp(d,{raw:{width:w,height:h,channels:4}})};
+/* the painted portraits for the niche, trimmed to what is painted: name -> source. js/ui-inventory.js: PORTRAIT says which armour shows which */const PAINTED={default:process.env.PORTRAIT||ROOT+'design/approved/inventory-hero-portrait.png'};
+if(does('portraits'))for(const [n,f] of Object.entries(PAINTED)){if(!fs.existsSync(f)){console.log('portrait-'+n+': not there yet, '+f);continue}say('portrait-'+n,await sharp(await (await clean(f)).trim({background:'#0000',threshold:12}).png().toBuffer()).resize({height:760,withoutEnlargement:true,kernel:'lanczos3'}).webp({quality:88,alphaQuality:95,smartSubsample:true}).toFile((process.env.UI_OUT||TO)+`portrait-${n}.webp`))}
 
 if(does('armour')){const src=HERE+'source/armour-hints.png',{width:w,height:h}=await sharp(src).metadata(),names=['head','chest','hands','legs','boots'],c=Math.floor(w/5);
  for(const [i,n] of names.entries()){const {data,info}=await sharp(src).extract({left:i*c,top:0,width:c,height:h}).removeAlpha().raw().toBuffer({resolveWithObject:true}),N=info.width*info.height,out=Buffer.alloc(N*4);let b=[1e9,1e9,0,0];
