@@ -119,17 +119,17 @@ if(process.argv.includes('save')){
   const result=await g.p.evaluate(()=>{
    const B=ARMS.bag,key='vista-bag',get=()=>localStorage.getItem(key);
    localStorage.setItem(key,JSON.stringify({...B.store(),v:2,other:{ids:[7]}}));
-   const success=B.write({one:'dagger'}),moved=B.move(0,35).ok;
+   const success=B.write({flags:{one:true}}),moved=B.move(0,35).ok;
    const before=get(),record=JSON.parse(before),original=Storage.prototype.setItem;
    let failed;
    try{
     Storage.prototype.setItem=()=>{throw new DOMException('Full','QuotaExceededError')};
-    failed=B.write({one:'dagger',two:'dagger'});
+    failed=B.write({flags:{two:true}});
    }finally{Storage.prototype.setItem=original}
    return {success,moved,record,failed,unchanged:get()===before};
   });
   const {success,moved,record,failed,unchanged}=result;
-  ok('save returns true and a normal move preserves additional fields',success===true&&moved&&record.v===2&&record.other?.ids[0]===7&&record.claimed&&!Array.isArray(record.claimed)&&record.bag[35]==='dagger',result);
+  ok('save returns true and a normal move preserves additional fields',success===true&&moved&&record.v===2&&record.other?.ids[0]===7&&record.flags?.one&&record.bag[35]==='dagger',result);
   ok('failed replacement returns false and leaves the previous record intact',failed===false&&unchanged,result);
   ok('no page errors',!g.errors.length,g.errors);
  }finally{await g.close()}

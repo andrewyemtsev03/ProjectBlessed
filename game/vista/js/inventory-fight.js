@@ -40,11 +40,11 @@ class Bag extends Inventory{
 
  /* ---- from one fight to the next ---- */
  // One synchronous replacement of the whole record, so the bag and what chests have given are written together or not at all. No cross-tab locking.
- // claims: {chest id: weapon id}
- write(claims=this.claims){
+ // extra: fields to be written along with it. claimed: {chest id: weapon id}. True if it is written
+ write(extra={}){
   if(off||!this.restored)return false;
   try{
-   const next={v:1,...this.read(),...this.store(),claimed:claims};
+   const next={v:1,...this.read(),claimed:this.claims,...extra,...this.store()};
    localStorage.setItem(KEY,JSON.stringify(next));
    return true;
   }catch{return false}
@@ -56,7 +56,7 @@ class Bag extends Inventory{
   if(off||!this.restored||typeof chest!=='string'||!chest||this.refuse()||!this.room||this.kind(id)!=='weapon'||!this.allowed(id))return false;
   /* another window may have been here first */this.claims={...claimsIn(this.read()),...this.claims};if(this.claimed(chest))return false;
   const H=this.hands,t=H.put(id,null),cell=this.put(t),claims={...this.claims,[chest]:id};
-  if(!this.write(claims)){this.bag[cell]=null;H.things.splice(H.things.indexOf(t),1);return false}
+  if(!this.write({claimed:claims})){this.bag[cell]=null;H.things.splice(H.things.indexOf(t),1);return false}
   this.claims=claims;
   this.make(t).catch(e=>console.warn('no model for '+id,e));this.hide();
   this.A.tell('bag',{what:'grant',ok:true,thing:t,cell,chest});return true}

@@ -1,10 +1,10 @@
 // The Pilgrim's Coffer beside the path at the snowy shrine: U opens it, and what is in it goes straight into his bag, once for ever. Mounted by fight-cast.js on gpu-fight.html alone.
 // Whether it has given already, and whether the gift was saved, only the bag knows (inventory-fight.js: grantWeapon, claimed). If that says no, the lid stays shut and says why.
-// Local +Z points from the rear hinge to the latch. Negative X rotation lifts the lid; tools/vista/chest/check.mjs holds lid and coffer clear of each other as far as 2.01.
+// Local +Z points from the rear hinge to the latch. Negative X rotation lifts the lid; tools/vista/chest/check.mjs holds lid and coffer clear of each other as far as 1.82.
 const REWARD='pistol',ID='shrine-path-01';
-// Where it stands, metres: at the foot of the path between the cold brazier and the bridge, in sight from where the dead are met. Its face to the camera, and tilted as the snow lies there: the flattest spot, where no stone of the ground comes up through its floor (0.06 above its foot)
-const X=10.24,Y=-2.535,Z=5.89,YAW=.1,TILT=[.207,-.08],REACH=1.85;
-const OPEN=-1.94,DURATION=.94;
+// Where it stands, metres: on the path below the shrine, just behind where the Bellwraith's fight begins. Its face to the camera
+const X=11.25,Y=-5.225,Z=15.6,YAW=0,TILT=[0,0],REACH=1.85;
+const OPEN=-1.75,DURATION=.94;
 
 export async function mountChest(assets,place){
  let root;

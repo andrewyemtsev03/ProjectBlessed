@@ -2,20 +2,17 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {MeshBVH} from 'three-mesh-bvh';
-// The pins turn inside their leaves and knuckles: that contact is meant, so nothing within PIN of the hinge axis is asked. OPEN is past the furthest js/shrine-chest.js lets the lid go.
-const PIN=.047,OPEN=2.01;
+// Every triangle of the lid against every one of the coffer, the hinge as well. OPEN is a hair past the furthest js/shrine-chest.js lets the lid go.
+const OPEN=1.82;
 const glb=readFileSync(new URL('../../../game/vista/assets/shrine/chest.glb',import.meta.url));
 const len=glb.readUInt32LE(12),doc=JSON.parse(glb.subarray(20,20+len));
 const get=(i,Type)=>{
  const {byteOffset,byteLength}=doc.bufferViews[doc.accessors[i].bufferView];
  return new Type(glb.buffer,glb.byteOffset+28+len+byteOffset,byteLength/Type.BYTES_PER_ELEMENT);
 };
-const [base,lid]=doc.meshes.map((m,which)=>m.primitives.map(p=>{
+const [base,lid]=doc.meshes.map(m=>m.primitives.map(p=>{
  const g=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(get(p.attributes.POSITION,Float32Array),3));
- const q=g.attributes.position,I=get(p.indices,Uint16Array),off=which?[0,0]:doc.nodes[1].translation.slice(1);
- const near=i=>Math.hypot(q.getY(i)-off[0],q.getZ(i)-off[1])<PIN,keep=[];
- for(let i=0;i<I.length;i+=3)if(!(near(I[i])&&near(I[i+1])&&near(I[i+2])))keep.push(I[i],I[i+1],I[i+2]);
- g.setIndex(keep);
+ g.setIndex(new T.BufferAttribute(get(p.indices,Uint16Array),1));
  return {name:doc.materials[p.material].name,bvh:g.boundsTree=new MeshBVH(g),g};
 }));
 assert.equal(doc.nodes[1].name,'lid');

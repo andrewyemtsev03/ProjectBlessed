@@ -17,9 +17,9 @@ function add(mat,g,uv){
   b.uv.push(s/scale+u,-t/scale+v);
   if(part===lid)p.sub(new V(...pivot));
   // Centre on the full span including the hinge backs and clasp.
-  else p.z-=4.5;
-  p.z*=700/691;
-  n.z*=691/700;
+  else p.z-=6.5;
+  p.z*=700/687;
+  n.z*=687/700;
   n.normalize();
   b.p.push(...p.multiplyScalar(.001));b.n.push(...n);
  }
@@ -97,7 +97,7 @@ for(const s of [-1,1]){
  loop('steel',s*548,310,0,15,22,7);
  loop('iron',s*561,223,0,74,81,14,true);
  for(const t of [-1,1]){
-  box('hide',s*283,225,t*313,59,442,11,3);
+  /* behind, the strap ends under the hinge leaf: the pin turns there */const top=t<0?386:446;box('hide',s*283,(4+top)/2,t*313,59,top-4,11,3);
   box('hide',s*283,10,0,59,14,626);
  }
  const x=283*s;
@@ -110,8 +110,8 @@ for(const s of [-1,1]){
   rod('thread',[x+t,y,327],[x+t,y+8,327],.9,.9,5);
  // Fixed hinge leaf and outer knuckles.
  box('iron',x,400,-307,67,87,13);
- for(const t of [-1,1])rod('steel',[x+t*36,448,-326],[x+t*56,448,-326],15);
- box('iron',x,429,-316,110,22,14);
+ for(const t of [-1,1]){rod('steel',[x+t*36,448,-326],[x+t*56,448,-326],11);box('iron',x+t*46,435,-325,17,13,12,1)}
+ box('iron',x,423,-316,110,22,14);
 }
 plate('iron',[[-65,438],[65,438],[65,319],[0,303],[-65,319]],311,10);
 for(const x of [-50,50])for(const y of [330,421])stud(x,y,323,[0,0,1],8);
@@ -175,7 +175,7 @@ for(const s of [-1,1]){
   stitch(-21+j*7,476+t*21,-16+j*7,476+t*21);
   stitch(t*21,455+j*7,t*21,460+j*7);
  }
- rod('steel',[x-34,448,-326],[x+34,448,-326],15);
+ rod('steel',[x-34,448,-326],[x+34,448,-326],11);
  box('iron',x,473,-320,62,40,13);
 }
 for(const x of [-507,0,507]){
@@ -212,7 +212,7 @@ for(const s of [-1,1])for(let j=0;j<3;j++){
  const x=s*(504+12*j);
  rod('ice',[x,465,327],[x+2,438-rand()*40,329],6,.6,7);
 }
-pivot[2]=(pivot[2]-4.5)*700/691;
+pivot[2]=(pivot[2]-6.5)*700/687;
 await pack(body,lid,pivot);
 
 
