@@ -6,7 +6,7 @@
 import {metadataFor,rarityFor} from './item-rarity.js';import {gunStats,gunAffixLines} from './gun-affixes.js';
 // The bonuses of a gun belong to the thing (t.gunAffixes), never to its id: whoever draws a card passes the thing itself. bonuses(kit,id,t): what the card says of them; a weapon the kit does not know (away) speaks for itself
 const bonuses=(kit,id,t)=>kit?.weapons[id]&&!kit.weapons[id].scatter?[]:gunAffixLines(t?.gunAffixes);
-const colors={Common:'#ded5be',Uncommon:'#9ac69a',Rare:'#93bdea',Mythic:'#c7a5e7',Unique:'#e3b968'};
+/* worn grey, moss, steel, deep violet, blood-gold: a rim on leather and a word on a card */const colors={Common:'#a39b8d',Uncommon:'#84994f',Rare:'#6a94bb',Mythic:'#9777c4',Unique:'#cb8236'};
 export const rarityColor=(kind,id,t)=>colors[rarityFor(kind,id,t)];
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 // What Chaos does with a weapon stands in the kit of the fight (weapons.js: arsenal, kit.chaos out of js/chaos-weapon.js). weapons.json has its damage without that
