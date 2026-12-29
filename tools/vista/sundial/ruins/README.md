@@ -12,3 +12,7 @@ The buried hand, columns, frieze stones and bones of the sun arena. Python and N
 | `$BPY look.py`, `$BPY scene.py` | hidden stills of one fine piece, or of the whole ring (after check.mjs) in plain sun. Not the game's renderer |
 
 Where a piece stands is the hand-written `LIST` in `game/vista/js/sundial-ruins.js`. Run `check.mjs` after every change there. What blocks the way is `ON` in the same file.
+
+Low kerbs do not block: they stand in `OVER`, not in `ON`, and `R.walk` gives ramps over them for `place.walk`.
+
+Stills in `shots/` come from the game's own renderer (the arena's `tools/vista/sundial/shot.mjs`); only `carving.jpg` is a plain still of the bare stones before they are sunk into the sand. After a change of shape or place the arena must be baked again: `node tools/vista/gpu/bake.mjs sundial`.

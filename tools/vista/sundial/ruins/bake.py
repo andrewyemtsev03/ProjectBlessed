@@ -2,7 +2,7 @@
 import bpy,sys,os,time,math,numpy as np
 W=os.environ['W'];os.makedirs(W+'/low',exist_ok=True)
 #          triangles, picture, reach of the bake in metres
-Q={'hand':(72000,4096,.10),'finger_end':(7000,1024,.05),'column_tall':(26000,2048,.07),'column_stub_a':(15000,2048,.06),'column_stub_b':(12000,2048,.06),'drum_great':(24000,2048,.07),'kerb_a':(7000,1024,.04),'kerb_b':(5000,1024,.04),'kerb_c':(6000,1024,.04),'wall_a':(12000,2048,.05),'wall_b':(8000,1024,.05),'rock_a':(4500,1024,.05),'rock_b':(3000,512,.04),'rock_c':(1500,512,.03),'ribcage':(30000,2048,.018),'tailbones':(12000,1024,.015),'ribs_loose':(4000,512,.015),'skull':(11000,1024,.03)}
+Q={'hand':(100000,4096,.12),'finger_end':(9000,1024,.06),'column_tall':(26000,2048,.07),'column_stub_a':(15000,2048,.06),'column_stub_b':(12000,2048,.06),'drum_great':(24000,2048,.07),'kerb_a':(7000,1024,.04),'kerb_b':(5000,1024,.04),'kerb_c':(6000,1024,.04),'wall_a':(12000,2048,.05),'wall_b':(8000,1024,.05),'rock_a':(4500,1024,.05),'rock_b':(3000,512,.04),'rock_c':(1500,512,.03),'ribcage':(30000,2048,.018),'limb_bones':(9000,1024,.02),'ribs_loose':(4000,512,.015),'skull':(22000,2048,.02)}
 TINT={'stone':(.372,.282,.188),'bone':(.52,.435,.315)}
 def mesh(n,P,F,C=None):
     me=bpy.data.meshes.new(n);me.vertices.add(len(P));me.vertices.foreach_set('co',P.astype(np.float32).ravel());me.loops.add(F.size);me.loops.foreach_set('vertex_index',F.ravel());me.polygons.add(len(F));me.polygons.foreach_set('loop_start',np.arange(0,F.size,3,dtype=np.int32));me.update();me.polygons.foreach_set('use_smooth',np.ones(len(F),bool))

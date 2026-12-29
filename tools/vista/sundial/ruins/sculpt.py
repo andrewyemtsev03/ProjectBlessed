@@ -4,9 +4,11 @@ import sys,os,time
 from sdf import *
 from PIL import Image
 W=os.environ['W'];HERE=os.path.dirname(os.path.abspath(__file__));os.makedirs(W+'/high',exist_ok=True)
-a=np.asarray(Image.open(HERE+'/src/frieze_height.png').convert('L'),np.float64)/255;a=a[:,363:1088]
 from scipy.ndimage import gaussian_filter
-FR=np.clip(gaussian_filter(a,2.2),0,1)**.75
+# the frieze: sun, two who run, the beast with the arched sting, an open hand, the hours, a sun. The painter gave the beast eyes: it has none, they are filled. The empty strip under the feet goes
+a=np.asarray(Image.open(HERE+'/src/frieze_height.png').convert('L'),np.float64)/255
+y,x=np.mgrid[0:a.shape[0],0:a.shape[1]];k=np.clip(1.6-np.hypot((x-818)/27,(y-249)/19),0,1)[...];a=a*(1-np.minimum(1,k*1.8))+.88*np.minimum(1,k*1.8)
+a=np.concatenate([a[:46],a[46:602],a[680:]]);FR=np.clip(gaussian_filter(a,3.2,mode=('nearest','wrap')),0,1)**.7;ASP=a.shape[1]/a.shape[0]
 TAU=math.tau
 
 # ---------------------------------------------------------------- the hand
@@ -54,8 +56,11 @@ def flesh(x,y,z,B,n):
         if u>0:d+=.15*r*math.exp(-((n8-1.06)/.09)**2)*(1-.7*ss(.3,1.,c))-(.05*r*ss(1.,.9,n8) if n8<1 else 0.)
 
     return d
+BIG=1.5                                # the colossus: bones are written at two thirds, wear and cracks at true size
 @njit(**FM)
-def f_hand(x,y,z,B,T):
+def f_hand(x,y,z,B,T):return BIG*hand0(x/BIG,y/BIG,z/BIG,B,T)*.82+.82*(worn(x,y,z,3,1.75,1.2-.55*ss(.9,2.7,x))+.35*worn(x*1.7+4,y*1.7,z*1.7,23,1.2,.6))
+@njit(**FM)
+def hand0(x,y,z,B,T):
     d=9.
     for n in range(len(B)):
         e=flesh(x,y,z,B,n);k=B[n,9]
@@ -71,17 +76,17 @@ def f_hand(x,y,z,B,T):
         for c in (-.78,.78):
             q=(l-c)/.15
             if abs(q)<1:rope=max(rope,(.13+.03*math.sin(an*34+q*2.2))*math.sqrt(1-q*q))
-        fr=(.035+.085*pic(T,an/TAU*9,(l+.58)/1.16)) if abs(l)<.60 else 0.
+        fr=(.03+.050*pic(T,-an/TAU*3+.3,(l+.58)/1.16)) if abs(l)<.60 else 0.
         d-=g*max(rope,fr)
     # broken: the end of the little finger, a slab off the back of the hand, the edge of the wrist
     c=.88*(x-2.95)-.80*(y-3.45)+.10*(z+2.9);d=smax(d,(c/1.19+.09*fbm(x*3,y*3,z*3,5,4)) if z<-1.9 and x>1.6 else -9.,.03)
     c=(x+2.2)*-.10+(y-5.02)*.92+(z+1.2)*-.38;d=max(d,min(.30,c+.10*fbm(x*1.3,y*1.3,z*1.3,8,4)))
-    return (d+worn(x,y,z,3,1.35,.95-.42*ss(.6,1.8,x))+.3*worn(x*1.7+4,y*1.7,z*1.7,23,1.2,.6))*.82
+    return d
 @njit(**FM)
 def f_fend(x,y,z,B,T):                 # the fallen end of the little finger, lying on its side
-    d=flesh(x,y,z,B,0)
-    if d>.6:return d
-    d=max(d,-(x+.05)+.10*fbm(x*3,y*3,z*3,5,4));return (d+worn(x,y,z,63,.9,.8))*.85
+    X=x/BIG;Y=y/BIG;Z=z/BIG;d=flesh(X,Y,Z,B,0)
+    if d>.6:return d*BIG
+    d=max(d,-(X+.05)+.10*fbm(X*3,Y*3,Z*3,5,4))*BIG;return (d+worn(x,y,z,63,1.1,.95))*.85
 
 # ---------------------------------------------------------------- columns
 @njit(**FM)
@@ -137,7 +142,7 @@ def f_drum(x,y,z,B,T):                 # the great fallen one: axis along y, nec
     if y>3.02:
         an=math.atan2(z,x);R=1.20;d=r-R
         v=(y-3.26)/.62
-        if 0<v<1:d-=.085*pic(T,an/TAU*11,v)
+        if 0<v<1:d-=(.052*pic(T,-an/TAU*4,v)-.012)*(.35+.65*ss(-.32,.05,fbm(x*1.3,y*1.3,z*1.3,151,3)))
         for c in (3.13,4.02):
             q=(y-c)/.11
             if abs(q)<1:d=min(d,r-R-(.12+.02*math.sin(an*44+q*2.))*math.sqrt(1-q*q))
@@ -150,12 +155,12 @@ def f_drum(x,y,z,B,T):                 # the great fallen one: axis along y, nec
 # ---------------------------------------------------------------- the frieze stones round the pavement. Face with the carving: +z
 @njit(**FM)
 def f_block(x,y,z,B,T):                # B[0]: half length, height, half depth, seed, turns of frieze, what is broken, cornice
-    a,h,c,sd,rep,br,cor,_=B[0];sd=int(sd);d=box(x,y-h/2,z,a,h/2,c,.022)
+    a,h,c,sd,shift,br,cor,asp=B[0];sd=int(sd);d=box(x,y-h/2,z,a,h/2,c,.022)
     if abs(d)>.9:return d
     v=(y-h*.20)/(h*.60)
     if z>0 and abs(x)<a-.05:
         g=ss(-.30,.05,fbm(x*1.1,y*1.1,sd*.7,sd+7,3)+.06)
-        if 0<v<1:d=max(d,z-c+.075*(1-pic(T,x/(h*.60)+.5,v))*(.45+.55*g)*ss(a-.05,a-.08,abs(x)))
+        if 0<v<1:d=max(d,z-c+.050*(1-pic(T,x/(h*.60*asp)+shift,v))*(.30+.70*g)*ss(a-.05,a-.08,abs(x)))
     if cor>0:                                                                             # a ledge with a row of teeth under it
         q=y-h+.02;e=box(x,q-.15,z-.06,a+.02,.15,c+.13,.03)
         t=x/.22;tt=abs(t-math.floor(t)-.5);e=min(e,max(box(x,q+.06,z,a,.08,c+.07,.01),(.27-tt)*.22 if z>c else -9.));d=min(d,e)
@@ -166,7 +171,7 @@ def f_block(x,y,z,B,T):                # B[0]: half length, height, half depth, 
         if br>1:d=max(d,.93*x+.36*(y-h*.5)-.05+n*1.4)
     s=.62
     return (d+worn(x+sd,y,z,sd,s,.62)+.35*(.03*fbm(x*.9,y*.9,z*.9,sd+3,3)))*.85
-def stoneblock(a,h,c,sd,br=1,cor=0):return np.array([[a,h,c,sd,1,br,cor,0]],float)
+def stoneblock(a,h,c,sd,br=1,cor=0,shift=.5):return np.array([[a,h,c,sd,shift,br,cor,ASP]],float)
 @njit(**FM)
 def f_rock(x,y,z,B,T):                 # broken lumps: flat cuts
     a,h,c,sd=B[0,0],B[0,1],B[0,2],int(B[0,3]);d=-9.
@@ -189,18 +194,18 @@ CAGE=cage()
 def boneskin(x,y,z,s):
     n=fbm(x*1.6+z*.7,y*1.7,z*1.6-x*.7,s,3);return .005*n+.006*ss(.16,.20,n)+.0008*noise(x*31+z*17,y*11,z*31-x*17,s+5)+.004*ss(.72,.80,noise(x*17+y*9,y*17-z*9,z*17,s+6))
 @njit(**FM)
-def spine(x,y,z,x0,x1,step,r0,r1,sd):  # a string of vertebrae along x, fins to +y
+def spine(x,y,z,x0,x1,step,r0,r1,sd,turn,tall):  # vertebrae along x, thorns turned by turn from +y, tall over the shoulders
     q=(x-x0)/step;n=round((x1-x0)/step);i=min(max(math.floor(q),0),n-1);d=9.
     for j in range(int(max(i-1,0)),int(min(i+2,n))):
-        t=j/max(n-1,1);r=r0+(r1-r0)*t;X=x-x0-(j+.5)*step;jy=.05*(hsh(j,3,1,sd)-.5);jz=.09*(hsh(j,4,1,sd)-.5);Y=y-jy;Z=z-jz;c=hsh(j,5,1,sd)*.5-.25;Y,Z=Y*math.cos(c)-Z*math.sin(c),Y*math.sin(c)+Z*math.cos(c)
+        t=j/max(n-1,1);r=r0+(r1-r0)*t;X=x-x0-(j+.5)*step;jy=.05*(hsh(j,3,1,sd)-.5);jz=.09*(hsh(j,4,1,sd)-.5);Y=y-jy;Z=z-jz;c=turn+hsh(j,5,1,sd)*.3-.15;Y,Z=Y*math.cos(c)-Z*math.sin(c),Y*math.sin(c)+Z*math.cos(c)
         L=step*.46;p=math.hypot(Y,Z);b=max(p-r*(.80+.30*(X/L)**2),abs(X)-L)
-        b=smin(b,ell(X+.25*r,Y-r*1.75,Z,r*.62,r*1.35,r*.16),.05)
+        H=1+tall*math.exp(-((t-.80)/.17)**2);b=smin(b,ell(X+.25*r*H,Y-r*(.4+1.35*H),Z,r*.62,r*1.35*H,r*.18),.05)
         b=smin(b,ell(X,Y-r*.45,abs(Z)-r*1.35,r*.42,r*.22,r*.85),.05)
         d=min(d,b)
     return d
 @njit(**FM)
 def f_cage(x,y,z,B,T):
-    d=spine(x,y-.24,z+1.18,-2.95,2.95,.42,.185,.15,5)
+    d=spine(x,y-.24,z+1.18,-2.95,2.95,.42,.20,.17,5,1.05,1.3)
     for n in range(len(B)):
         x0,s,sw,end,cut,tw,w,_=B[n]
         if x<x0-.5 or x>x0+1.6:continue
@@ -215,8 +220,18 @@ def f_cage(x,y,z,B,T):
         d=smin(d,e*.62,.03)
     return (d+boneskin(x,y,z,7))*.8
 @njit(**FM)
-def f_tail(x,y,z,B,T):
-    zz=z-.38*math.sin(x*.85)+.12*math.sin(x*2.1);return (spine(x,y-.10,zz,-1.9,1.9,.27,.135,.055,15)+boneskin(x,y,z,17))*.8
+def seg(x,y,z,ax,ay,az,bx,by,bz,ra,rb):
+    tx=bx-ax;ty=by-ay;tz=bz-az;L=math.sqrt(tx*tx+ty*ty+tz*tz);tx/=L;ty/=L;tz/=L;X=x-ax;Y=y-ay;Z=z-az;l=X*tx+Y*ty+Z*tz;return rcone(l,math.sqrt(max(X*X+Y*Y+Z*Z-l*l,0)),L,ra,rb)
+@njit(**FM)
+def f_limb(x,y,z,B,T):                 # a thigh, a shin and a shoulder blade of a heavy draught beast, fallen apart
+    b=.05*math.sin((x+1.1)*1.5);d=seg(x,y-.02,z-b,-.95,0,-.50,.45,.04,-.30,.135,.125)          # thigh
+    d=smin(d,ell(x+1.03,y+.01,z+.66,.25,.10,.13),.16);d=smin(d,ell(x+.98,y-.06,z+.27,.11,.105,.11),.07);d=smin(d,ell(x+.55,y-.02,z+.60,.16,.06,.07),.10)
+    d=smin(d,ell(x-.44,y-.03,z+.37,.24,.15,.105),.13);d=smin(d,ell(x-.46,y-.02,z+.18,.24,.14,.10),.13);d=smax(d,-ell(x-.66,y-.10,z+.27,.22,.17,.040),.05)
+    e=seg(x,y,z,-.75,.02,.42,.30,-.02,.95,.125,.085);e=smin(e,ell(x+.80,y-.01,z-.38,.13,.12,.22),.17);e=smin(e,ell(x-.34,y+.02,z-.97,.13,.085,.12),.10);e=smax(e,-ell(x-.44,y-.02,z-1.03,.05,.12,.03),.03);d=min(d,e)   # shin
+    u=(x-.62)*.80+(z-.35)*.60;v=-(x-.62)*.60+(z-.35)*.80                                       # shoulder blade: neck at u 0, wide at u 1.1
+    w=.10+.36*ss(-.05,1.05,u);t=.030+.05*math.exp(-(u/.16)**2);e=math.hypot(max(abs(v)-w,0),max(max(u-1.05-.05*math.sin(v*9),-u-.08),0));y0=.05+.10*u+.10*v*v;e=max(e-.02,abs(y-y0)-t);e=smin(e,ell(u+.06,y-.05,v,.13,.12,.15),.07)
+    e=smin(e,max(abs(v+.10)-.016-.02*ss(.2,-.1,y-y0),abs(y-y0-.07)-.10*ss(0,.35,u)*ss(1.1,.8,u)-.005,abs(u-.52)-.50),.05);d=min(d,e*.75)
+    return (d+boneskin(x,y,z,17))*.8
 @njit(**FM)
 def f_ribs(x,y,z,B,T):                 # three loose ribs
     d=9.
@@ -225,48 +240,64 @@ def f_ribs(x,y,z,B,T):                 # three loose ribs
         dy=Y-R*math.sin(a);dz=Z-R*math.cos(a);d=min(d,(math.sqrt((X/1.5)**2+dy*dy+dz*dz)-.045)*.8)
     return (d+boneskin(x,y,z,27))*.8
 @njit(**FM)
-def f_skull(x,y,z,B,T):                # long skull of some great beast, snout to +x; lies on its upper teeth, 1.7 m
-    Z=abs(z);d=ell(x+.50,y-.40,z,.40,.25,.23)                                             # brain case
-    d=smin(d,rcone(x+.28,math.hypot((y-.38+.13*(x+.3))*1.05,z*1.06),1.08,.235,.125),.14)  # snout
-    d=smin(d,ell(x-.80,y-.21,z,.17,.11,.155),.07)
-    d=smin(d,ell(x+.70,y-.58,z,.34,.13,.035),.09);d=smin(d,ell(x+.86,y-.42,z,.07,.20,.24),.06)   # crest, back of the head
-    d=smin(d,ell(x+.06,y-.47,z,.34,.115,.27),.12)                                          # the flat brow
-    a=math.atan2(y-.42,x+.03);q=math.hypot(x+.03-.150*math.cos(a),y-.42-.115*math.sin(a));up=.5+.5*math.sin(a);d=smin(d,(math.hypot(q,(Z-.215-.035*up+.03*math.cos(a))*.8)-.026-.016*up)*.85,.11)   # rim of the eye, heavy above
-    t=min(max((-.16-x)/.60,0),1);d=smin(d,math.sqrt((x+.16+.60*t)**2+((y-.29-.05*math.sin(t*3.1))*.8)**2+(Z-.33-.07*math.sin(t*3.1)+.09*t*t)**2)-.042,.06)   # cheek arch
-    d=smax(d,-ell(x+.03,y-.41,Z-.30,.128,.088,.215),.03)                                     # eye
-    d=smax(d,-ell(x+.42,y-.44,Z-.30,.17,.15,.10),.04)                                       # temple
-    d=smax(d,-ell(x-.68,y-.37,Z-.050,.22,.10,.040),.02)                                      # nose
-    d=smax(d,-ell(x-.42,y-.24,Z-.235,.20,.05,.05),.05)
-    d=smax(d,-ell(x-.15,y-.03,z,.80,.13,.085),.04);d=smax(d,-(y-.12),.03)
-    t=(x+.10)/.092;i=math.floor(t)
-    if -1<=i<8:
-        wz=.185-.06*(x+.3)/1.02
-        if hsh(int(i)+1,2,int(z>0),4)>.15:d=smin(d,ell((t-i-.5)*.092,y-.13,Z-wz,.044,.085,.040),.015)
-    d=smin(d,ell(x-.84,y-.10,Z-.085,.045,.17,.04),.02)                                      # fang
-    e=worley(x*2.2,y*2.2,z*2.2,3);d+=.012*math.exp(-(e/.035)**2)*ss(-.1,.2,noise(x*2,y*2,z*2,9))
-    return (d+boneskin(x,y,z,37)*.9)*.75
+def way(v,X,Y):
+    if v<=X[0]:return Y[0]
+    for i in range(1,len(X)):
+        if v<X[i]:t=(v-X[i-1])/(X[i]-X[i-1]);t=t*t*(3-2*t)*.5+t*.5;return Y[i-1]+(Y[i]-Y[i-1])*t
+    return Y[-1]
+SX=(-.72,-.50,-.22,.06,.36,.66,.90);SW=(.25,.315,.315,.215,.165,.150,.105);ST=(.60,.675,.625,.52,.42,.315,.20);SB=(.27,.20,.17,.135,.12,.11,.09)
+@njit(**FM)
+def f_skull(x,y,z,B,T):                # a draught ox of a size nobody has bred since: muzzle to +x, broad brow, horns to the sides. One horn has snapped
+    Z=abs(z);w=way(x,SX,SW);t=way(x,SX,ST);b=way(x,SX,SB);m=(t+b)/2;h=(t-b)/2
+    r=min(w,h)*.62;q=w*(1-.22*ss(m,b,y));qy=abs(y-m)-h+r;qz=Z-q+r;e=math.hypot(max(qy,0),max(qz,0))+min(max(qy,qz),0)-r;ex=max(-.74-x,x-.90);d=(smax(e,ex,.09))*.8
+    d+=.022*math.exp(-(z/.05)**2)*ss(.45,.60,y)*ss(.15,-.1,x)-.018*ss(.2,.0,abs(x+.44))*ss(.24,.05,Z)*ss(.55,.62,y)      # furrow down the brow, boss between the horns
+    a=math.atan2(y-.455,x+.17);k=math.hypot(x+.17-.128*math.cos(a),y-.455-.112*math.sin(a));d=smin(d,(math.hypot(k,Z-.272-.02*math.sin(a))-.044)*.9,.08)                 # the eye stands out to the side
+    d=smin(d,ell(x-.02,y-.29,Z-.215,.30,.055,.060),.07);d=smin(d,seg(x,y,Z,-.12,.31,.30,-.62,.36,.315,.045,.038),.05)       # cheek bone, back to the ear
+    d=smax(d,-ell(x+.17,y-.455,Z-.38,.100,.086,.235),.025)                                      # eye
+    d=smax(d,-ell(x+.47,y-.465,Z-.335,.165,.085,.135),.035)                                      # temple
+    d=smax(d,-ell(x-.80,y-.33,Z-.050,.31,.115,.060),.025)                                        # nose, open in front
+    d=smin(d,seg(x,y,Z,.18,.485,.045,.60,.388,.030,.048,.018),.03)                               # the two nose bones reach over it
+    d=smin(d,seg(x,y,Z,.50,.185,.118,1.00,.125,.078,.062,.050),.06)                               # and the two prongs in front
+    d=smax(d,-ell(x-.20,y-.10,z,.95,.115,.098),.04);d=smax(d,-ell(x+.80,y-.36,z,.16,.09,.085),.03)
+    d=smax(d,-ell(x-.42,y-.255,Z-.185,.17,.035,.035),.04)
+    u=(x+.16)/.088;i=math.floor(u)
+    if -1<=i<=6:                                                                                  # grinding teeth
+        for j in range(int(max(i-0,0)),int(min(i+2,6))):
+            X=x+.16-(j+.5)*.088
+            g=box(X,y-.10,Z-.142+.004*j,.0425,.075,.046,.016)+.007*math.cos(X*150)*ss(.06,.03,y)+.006*math.cos(X*75+1.5)*ss(.10,.14,Z);d=smin(d,g*.8,.012)
+    d+=.010*ss(.14,.0,abs(x-.18+.05*math.sin(z*30)))*math.exp(-((x-.17-.012*math.sin(z*70))/.010)**2)+.009*math.exp(-((z-.006*math.sin(x*60))/.007)**2)*ss(.4,.5,y)*ss(-.05,.1,x)        # seams between the plates
+    if Z>.16:
+        o=9.;H=((-.55,.60,.20,.135),(-.63,.635,.52,.118),(-.60,.70,.86,.092),(-.44,.84,1.12,.060),(-.20,1.02,1.24,.016));n=2 if z<0 else 4
+        for j in range(n):A=H[j];C=H[j+1];o=smin(o,seg(x,y,Z,A[0],A[1],A[2],C[0],C[1],C[2],A[3],C[3]),.07)
+        o+=.0035*math.cos(Z*70+3*noise(x*4,y*4,z*4,8))*ss(1.05,.5,Z)+.010*noise(x*3+Z*2,y*20,Z*2.5,61)
+        if z<0:o=smax(o,Z-.70+.09*fbm(x*9,y*9,z*9,71,4),.01)
+        d=smin(d,o*.85,.05)+0.
+        d-=.016*math.exp(-((Z-.335)/.035)**2)*ss(.05,.0,o)                                       # the burr where the horn begins
+    c=worley(x*2.6+.3*noise(x*6,y*6,z*6,5),y*2.6,z*2.6,3);d+=.016*math.exp(-(c/.030)**2)*ss(-.05,.25,noise(x*2.2,y*2.2,z*2.2,9))
+    d+=.014*ss(.16,.20,fbm(x*3.1,y*3.1,z*3.1,83,4))*ss(.42,.55,y)                                # the outer skin of the bone has scaled off
+    return (d+boneskin(x,y,z,37))*.8
 
 O=np.zeros((1,1))
 FE=np.array([[0,0,0,1.75,0,0,.60,.44,1.05,.26,3,.10]],float)
 P={ # what: volume, from, to, fineness, numbers, stuff
- 'hand':(f_hand,(-11.6,-.9,-4.4),(6.8,7.4,5.8),.021,HAND,'stone'),
- 'finger_end':(f_fend,(-.5,-.8,-.8),(2.5,.8,.8),.011,FE,'stone'),
+ 'hand':(f_hand,(-17.4,-1.3,-5.9),(9.6,10.4,8.1),.029,HAND,'stone'),
+ 'finger_end':(f_fend,(-.6,-1.1,-1.1),(3.6,1.2,1.2),.0155,FE,'stone'),
  'column_tall':(f_tall,(-1.25,-1.2,-1.25),(1.25,7.95,1.25),.0125,O,'stone'),
  'column_stub_a':(f_stub_a,(-.95,-1.2,-.95),(.95,4.3,.95),.0105,O,'stone'),
  'column_stub_b':(f_stub_b,(-.8,-1.1,-.8),(.8,3.2,.8),.0095,O,'stone'),
  'drum_great':(f_drum,(-1.5,-.3,-1.5),(1.5,4.5,1.5),.0125,O,'stone'),
- 'kerb_a':(f_block,(-1.15,-.1,-.5),(1.15,.95,.55),.0075,stoneblock(1.0,.80,.38,211),'stone'),
- 'kerb_b':(f_block,(-1.15,-.1,-.5),(1.15,.95,.55),.0075,stoneblock(.92,.76,.38,235,1.6),'stone'),
- 'kerb_c':(f_block,(-1.0,-.1,-.5),(1.0,.8,.55),.0075,stoneblock(.80,.66,.40,257,.7),'stone'),
- 'wall_a':(f_block,(-1.55,-.1,-.75),(1.55,1.75,.75),.0095,stoneblock(1.35,1.22,.45,271,.8,1),'stone'),
- 'wall_b':(f_block,(-1.55,-.1,-.75),(1.55,1.75,.75),.0095,stoneblock(1.35,1.22,.45,307,1.5,1),'stone'),
+ 'kerb_a':(f_block,(-1.15,-.1,-.5),(1.15,.95,.55),.0075,stoneblock(1.0,.80,.38,211,shift=.47),'stone'),
+ 'kerb_b':(f_block,(-1.15,-.1,-.5),(1.15,.95,.55),.0075,stoneblock(.92,.76,.38,235,1.6,shift=1.12),'stone'),
+ 'kerb_c':(f_block,(-1.0,-.1,-.5),(1.0,.8,.55),.0075,stoneblock(.80,.66,.40,257,.7,shift=.16),'stone'),
+ 'wall_a':(f_block,(-1.55,-.1,-.75),(1.55,1.75,.75),.0095,stoneblock(1.35,1.22,.45,271,.8,1,.49),'stone'),
+ 'wall_b':(f_block,(-1.55,-.1,-.75),(1.55,1.75,.75),.0095,stoneblock(1.35,1.22,.45,307,1.5,1,.72),'stone'),
  'rock_a':(f_rock,(-1.1,-.8,-.9),(1.1,.8,.9),.0095,np.array([[.9,.55,.7,401]],float),'stone'),
  'rock_b':(f_rock,(-.8,-.55,-.7),(.8,.55,.7),.008,np.array([[.6,.36,.5,433]],float),'stone'),
  'rock_c':(f_rock,(-.45,-.35,-.4),(.45,.35,.4),.006,np.array([[.32,.22,.27,457]],float),'stone'),
- 'ribcage':(f_cage,(-3.2,-.35,-1.65),(3.9,1.95,1.6),.0105,CAGE,'bone'),
- 'tailbones':(f_tail,(-2.1,-.25,-.9),(2.1,.65,.9),.0085,O,'bone'),
+ 'ribcage':(f_cage,(-3.2,-.35,-2.4),(3.9,1.95,1.6),.0105,CAGE,'bone'),
+ 'limb_bones':(f_limb,(-1.35,-.3,-.9),(1.75,.5,1.45),.0085,O,'bone'),
  'ribs_loose':(f_ribs,(-1.4,-.4,-1.2),(1.4,.75,1.2),.0085,O,'bone'),
- 'skull':(f_skull,(-1.15,-.3,-.65),(1.15,.95,.65),.0075,O,'bone')}
+ 'skull':(f_skull,(-.95,-.1,-.95),(1.12,1.12,1.32),.0072,O,'bone')}
 def colour(V,G,cav,stuff,h):
     c1=cav(max(.035,h*2.2));c2=cav(.16);n=fbms(V*.55,801,4);m=fbms(V*2.3,811,4);col=np.ones((len(V),3))
     if stuff=='stone':
