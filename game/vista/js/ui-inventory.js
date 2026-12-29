@@ -48,7 +48,7 @@ body.sheet:has(#sheetcard.on) :is(#keys,#cards,#hands){visibility:hidden}
 #inventory .at{position:absolute;border-radius:${q(2)}}#inventory .at.relic,#inventory .relic i{border-radius:50%}
 #inventory .at i{position:absolute;inset:4%;background:center/contain no-repeat;pointer-events:none}#inventory .hand i{inset:3% 5% 3%}
 #inventory .at .thing{filter:drop-shadow(${q(3)} ${q(5)} ${q(4)} #000c)}#inventory .at .cloth{mix-blend-mode:lighten;filter:none}
-#inventory .at .second{filter:grayscale(.75) brightness(.55);opacity:.5}#inventory .at .away{filter:grayscale(.85) brightness(.6)}
+#inventory .at .second{filter:grayscale(.75) brightness(.55);opacity:.5}/* not to be used in this place: its picture, or its name, and its tier alike */#inventory .at.barred :is(.thing,b),#inventory .at.barred:before{filter:grayscale(.85) brightness(.6)}
 #inventory .at .hint{inset:7% 7% 15%;opacity:.5;filter:grayscale(.8) sepia(.3) brightness(.85)}#inventory .hand .hint{background:none}
 /* pointed at, or something is being carried over it: the inner edge of the frame catches the light */#inventory .at:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 max(1px,${q(2)}) #c98f3c,inset 0 0 ${q(16)} #c98f3c2e;opacity:0;transition:opacity .1s}#inventory .at.look:after,#inventory .at.may:after{opacity:.85}#inventory .at.may:not(.look):after{opacity:.3}#inventory .at.from i{opacity:.25}
 #inventory .at b{position:absolute;left:-30%;right:-30%;bottom:0;text-align:center;font-weight:500;font-size:max(11px,${q(19)});line-height:1.1;color:#b9ad92;pointer-events:none;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 4px #000,0 0 6px #000}#inventory .hand b{top:calc(100% + ${q(9)});bottom:auto;font-size:max(12px,${q(23)});color:#d8ccb0}
@@ -98,11 +98,11 @@ class Sheet{
    this.held=BAG.cells(A);
    for(const el of [E.l,E.r,E.relic,...this.bag]){
     const o=this.has(el);
-    el.classList.toggle('ranked',!!o);
+    el.classList.toggle('ranked',!!o);el.classList.toggle('barred',o?.usable===false);
     if(o)el.style.setProperty('--tier',rarityColor(o.kind,o.id,o.thing));
     else el.style.removeProperty('--tier');
    }
-   let waits=false;this.bag.forEach((c,i)=>{const o=this.held[i],p=o&&this.icon(o);if(o?.kind==='relic'&&!p&&A.bears.cards.entry(o.id)?.card)waits=true;const html=p?`<i class="thing${o.kind==='relic'?' cloth':''}${o.usable===false?' away':''}" style="background-image:url(${p})"></i>`:o?`<b>${o.name}</b>`:'';if(c.html!==html)c.innerHTML=c.html=html;c.setAttribute('aria-label',o?o.name:'empty')});if(waits)this.key=null/* its picture is still on its way */;
+   let waits=false;this.bag.forEach((c,i)=>{const o=this.held[i],p=o&&this.icon(o);if(o?.kind==='relic'&&!p&&A.bears.cards.entry(o.id)?.card)waits=true;const html=p?`<i class="thing${o.kind==='relic'?' cloth':''}" style="background-image:url(${p})"></i>`:o?`<b>${o.name}</b>`:'';if(c.html!==html)c.innerHTML=c.html=html;c.setAttribute('aria-label',o?o.name:'empty')});if(waits)this.key=null/* its picture is still on its way */;
    if(this.now)this.over(this.now,true)}
   const n=R.held?Math.ceil(R.left):0,p=R.held?R.part.toFixed(3):0;if(p!==this.part){this.part=p;E.relic.style.setProperty('--dry',((1-p)*100).toFixed(1)+'%')}if(n!==this.secs){this.secs=n;E.relic.classList.toggle('waits',n>0);const em=E.relic.querySelector('em');if(em)em.textContent=n||'';if(this.now&&this.has(this.now)?.kind==='relic')this.over(this.now,true)}}
  // the picture in the niche, by what he wears

@@ -53,7 +53,7 @@ export class RelicCards{
   /* what he laid down for another lies at his feet now: its card waits until he has gone a step */A.on((k,d)=>{if(k==='relic took')this.sent=d.laid;else if(k==='waits')this.blink()});
   /* what may be needed is fetched before he comes to it */for(const t of this.R.things)this.pic(t.id)}
  get R(){return this.A.skills.relic}
- entry(id){const a=this.A.kit.coming?.[id],b=this.R.kit[id];return a||b?{...a,...b}:null}
+ /* one that this fight does not allow is out of its list: the bag still knows what it is (inventory.js: names) */entry(id){const a=this.A.kit.coming?.[id],b=this.R.kit[id]||this.A.bag?.names.relics[id];return a||b?{...a,...b}:null}
  usable(id){return!!this.R.kit[id]?.events?.length}
  // the two pictures of a relic, null as long as they are on their way, and for whoever has none
  pic(id){const p=this.entry(id)?.card?.picture;if(!p)return null;let q=this.pics.get(p);if(!q){q={card:new URL(p+'.webp',HERE).href,icon:new URL(p+'-icon.webp',HERE).href,there:false};this.pics.set(p,q);Promise.all([q.card,q.icon].map(u=>{const i=new Image();i.src=u;(q.keep??=[]).push(i);return i.decode()})).then(()=>q.there=true,()=>console.warn('relic-cards: no picture '+p))}return q.there?q:null}
