@@ -32,7 +32,7 @@ Modelled by the studio in code (`tools/vista/props/build-dress.mjs`). Metres, Y 
 | `crow_flying` | 1.19 x 0.17 x 0.63 | -0.077 to 0.095 | 13,670 | 0.73 | centre of the body | Circling above. Nodes `crow_body`, `wing_left` (+X side), `wing_right`, wing pivots at the shoulders. Beak +Z |
 
 - Every piece has a small `<name>.json` beside it. Candles, lantern and torch: `flames: [{pos, candleRadius, flameHeight}]` (torch: `radius` instead of `candleRadius`), metres from the pivot, `pos` is where the flame starts on the wick. Both brackets: `hang`. Flying crow: `wings`.
-- Wind data is in the second UV set (`TEXCOORD_1`, three.js `uv1`): x = how far that point bends, 0 at root or knot, 1 at the tip (loose threads up to 1.12); y = a phase per strip, branch or blade. Move by `wind * x * x`. Glb v is not flipped, but Unreal's glTF import may show it as 1 - v; only the phase is affected.
+- Wind data is in the second UV set (`TEXCOORD_1`, three.js `uv1`): x = how far that point bends, 0 at root or knot, 1 at the tip (loose threads up to 1.12); y = a phase per strip, branch or blade. Move by `wind * x * x`. Glb v is not flipped.
 - Vertex colour holds joint shading and tone (white where nothing happens): multiply it into the base colour. three.js does this by itself.
 - Crow flap: turn `wing_left` about Z by +a and `wing_right` by -a to raise both, about -25 to +45 degrees. The flying crow's `TEXCOORD_1.x` lets the feather tips lag.
 - Ribbon tails hang along -Y; the chain runs through the knot along X. Cloth, grass and feathers are two-sided materials.

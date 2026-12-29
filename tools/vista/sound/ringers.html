@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf8"><title>The ringers' gallery: listening room</title>
+<!-- Serve the repository root:  npx --yes http-server . -p 8130 -c-1   then open http://127.0.0.1:8130/tools/vista/sound/ringers.html -->
+<style>body{margin:0;background:#0f0d0b;color:#cfc8c0;font:14px/1.5 "Segoe UI",sans-serif}main{max-width:760px;margin:auto;padding:24px}h1{font-size:19px}h2{font-size:14px;color:#d8a368;margin:20px 0 6px}
+button{background:#2a211b;color:inherit;border:1px solid #4d4036;padding:7px 12px;margin:0 6px 6px 0;font:inherit;cursor:pointer}button:hover{border-color:#d08a45}#go{font-size:16px;background:#8a4f1e}canvas{background:#17120f;cursor:crosshair}pre{color:#9c9187;white-space:pre-wrap}label{margin-right:18px}</style>
+<main><h1>The ringers' gallery</h1>
+<button id="go">Start</button><button id="demo">Demo: up the stair, to the clock, through the dead, back to the south wall</button> <span id="say">silent until you press a button</span>
+<h2>Click to walk there, hold Shift to run</h2><canvas id="map" width="510" height="360"></canvas>
+<p><label><input type="checkbox" id="clock" checked> the clock goes</label><label>Night wind outside <input type="range" id="gust" min="0" max="1" step=".01" value=".1"></label></p>
+<h2>What the game tells the sound</h2><div id="room"></div><pre id="log"></pre></main>
+<script type="module">
+import { createSound } from '../../../game/vista/js/sound.js';
+const $ = id => document.getElementById(id), sound = createSound({ base: '../../../game/vista/snd/', place: 'ringers' }), ear = { x: -4, y: 0, z: 0 }, M = 15, OX = 340, OZ = 180;
+// where things stand in the game (js/place-ringers.js), and its pendulum: 1.86 m, so a beat every 1.368 s
+const CLOCK = [3.46, 3.05, -9.29], BEAT = Math.PI / Math.sqrt(9.81 / 1.86), HOLES = [[-7, -1.32], [-1.05, -6.95], [4.45, -4.25], [5.85, 1.35], [2.95, 4.55], [-3.7, 3.75]];
+// [x, z, metres a second, seconds to stand there]
+const ROUTE = [[-20.5, -6, 1.9, 3], [-20.5, 0, 1.9, 0], [-13, .2, 1.9, 0], [-9, .2, 1.9, 1], [-1.05, -6.9, 1.9, 0], [3.4, -7.8, 1.9, 8], [4.45, -4.3, 4.6, 0], [5.85, 1.3, 4.6, 0], [2.95, 4.5, 4.6, 0], [0, 9.6, 1.9, 9]];
+let goal = null, run = false, stride = 0, demo = null, was = performance.now(), ph = 0, beats = 0, log = [];
+$('go').onclick = () => { $('say').textContent = 'loading'; return sound.start().then(() => $('say').textContent = 'playing'); };
+$('demo').onclick = async () => { ear.x = -20.5; ear.z = -9; await $('go').onclick(); demo = { t: 0, leg: 0, still: 0, met: new Set() }; };
+const near = () => { const h = HOLES.reduce((a, b) => Math.hypot(a[0] - ear.x, a[1] - ear.z) < Math.hypot(b[0] - ear.x, b[1] - ear.z) ? a : b); return h; };
+for (const k of ['clock_tick', 'clock_tock', 'clock_ratchet', 'rope_creak', 'body_brushed', 'body_struck', 'body_knocks', 'settle']) { const b = document.createElement('button'); b.textContent = k; b.onclick = () => { const h = near(); log.push(sound.detail(k, /clock/.test(k) ? CLOCK : [h[0], /rope|settle/.test(k) ? 7.6 : 1.2, h[1]])); }; $('room').append(b); }
+$('map').onclick = e => { goal = [(e.offsetX - OX) / M, (e.offsetY - OZ) / M]; run = e.shiftKey; };
+function move(dt) {
+  let v = 0, tx = ear.x, tz = ear.z;
+  if (demo) {
+    demo.t += dt; window.__demo = demo.t; const w = ROUTE[demo.leg];
+    for (const h of HOLES) if (!demo.met.has(h) && Math.hypot(h[0] - ear.x, h[1] - ear.z) < .5) { demo.met.add(h); log.push(sound.detail(run ? 'body_struck' : 'body_brushed', [h[0], 1.2, h[1]])); setTimeout(() => sound.detail('rope_creak', [h[0], 7.6, h[1]]), 900); setTimeout(() => sound.detail('rope_creak', [h[0], 7.6, h[1]]), 3300); }
+    if (!w) { demo = null; window.__done = true; } else { [tx, tz, v] = w; run = v > 3; if (Math.hypot(tx - ear.x, tz - ear.z) < .05) { v = 0; if ((demo.still += dt) >= w[3]) { demo.still = 0; demo.leg++; } } }
+  } else if (goal) { [tx, tz] = goal; v = run ? 4.6 : 1.9; if (Math.hypot(tx - ear.x, tz - ear.z) < .1) { goal = null; v = 0; } }
+  const d = Math.hypot(tx - ear.x, tz - ear.z), s = Math.min(d, v * dt); if (d > 0) { ear.x += (tx - ear.x) / d * s; ear.z += (tz - ear.z) / d * s; }
+  if (v && (stride -= dt) <= 0) { stride = (v > 3 ? .33 : .54) * (.97 + Math.random() * .06); log.push(sound.footstep({ pos: { ...ear }, surface: ear.x < -10.5 ? 'stone' : 'wood', weight: v > 3 ? 1.25 : .95 })); } if (!v) stride = 0;
+  if ($('clock').checked && (ph += dt) > BEAT) { ph -= BEAT; beats++; sound.detail(beats % 2 ? 'clock_tick' : 'clock_tock', CLOCK); if (beats % 24 === 0) sound.detail('clock_ratchet', CLOCK); }
+}
+function frame(now) { const dt = Math.min(.1, (now - was) / 1000); was = now; move(dt); sound.update(dt, { listener: ear, wind: { strength: .2, gust: +$('gust').value, direction: { x: .6, z: .8 } } }); requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+setInterval(() => { const c = $('map').getContext('2d'), X = x => OX + x * M, Z = z => OZ + z * M; c.clearRect(0, 0, 510, 360); c.strokeStyle = '#6b5a48'; c.strokeRect(X(-10.5), Z(-10.5), 21 * M, 21 * M); c.strokeRect(X(-22), Z(-10.6), 3 * M, 12 * M); c.strokeRect(X(-19), Z(-1.4), 8.5 * M, 2.8 * M); c.fillStyle = '#a8742c'; c.fillRect(X(.6), Z(-10.4), 6 * M, 1.4 * M); c.fillStyle = '#7d7466'; for (const [x, z] of HOLES) { c.beginPath(); c.arc(X(x), Z(z), 5, 0, 7); c.fill(); } c.fillStyle = '#e8d9c4'; c.beginPath(); c.arc(X(ear.x), Z(ear.z), 5, 0, 7); c.fill(); if (sound.ready) { const d = sound.debug(); $('log').textContent = Object.entries(d.levels).map(([k, v]) => `${k} ${v.rms.toFixed(0)}`).join('   ') + '\n' + JSON.stringify(d.played); } }, 120);
+window.__sound = sound; window.__ear = ear; window.__steps = log; window.__set = o => { for (const k in o) typeof o[k] === 'boolean' ? $(k).checked = o[k] : $(k).value = o[k]; }; window.__clock = CLOCK;
+</script>

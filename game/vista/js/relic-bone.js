@@ -67,6 +67,7 @@ class Bone{
   const s={id:++H.count,no:0,hand:hand==='l'?'l':'r',weapon:hand==='l'?NEEDS.l:NEEDS.r,clip:name,how:'giant',giant:kind,two:false,rate:1,dir,step:.3,wind:T.free/.6,hit:T.hit,cut:T.cut,dodge:T.dodge,move:T.home,flow:T.chain,again:T.chain,end:T.end,far:0,weight:2,sound:'thorn',events:[],done:0,struck:new Set()};
   this.free=T.free;this.turns();F.lunge=0;F.state='slash';F.st=0;F.did=F.whoosh=false;F.sw=H.now=s;F.lastClip=name;
   this.blows=(hand==='both'?['r','l']:[s.hand]).map(h=>({h,q:Object.assign(Object.create(H),{last:null,now:{...s,hand:h,weapon:NEEDS[h],hit:T.hit-(over?M.before:.05),cut:T.cut+(over?.02:.03),damage:this.rule.damage[h].map(v=>v*M.by),weight:M.weight,stop:M.stop,thick:M.thick,burn:h==='l'?this.rule.burn:null,sound:h==='l'?'torch':'thorn',struck:new Set()}}),met:new Set()}));this.ground=D.impact?.on==='ground'?D.impact.t:9;this.kind=M;
+  F.him.adjustSwing?.(s);if(s.rate!==1){F.hero.act.speed=s.rate;this.free/=s.rate;this.ground/=s.rate;for(const {q} of this.blows){q.now.hit/=s.rate;q.now.cut/=s.rate}}
   F.note('swing',{hand:s.hand,weapon:hand==='both'?'both':s.weapon,clip:name,how:'giant'});A.tell('swing',s)}
 
  // where the blow goes: to the cursor, and as long as he still lifts it he goes with that. It leans onto whoever is close to that way, a head before her body, as his ordinary strokes do (weapons-fight.js: begin)

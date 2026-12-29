@@ -23,7 +23,8 @@ export class Air{
   const jet=()=>({on:false,k:0,from:0,to:0,x:0,y:0,z:0,g:0,dx:0,dy:0,dz:1,half:.24,reach:11});this.jet={ice:jet(),fire:jet()};this.box=null;this.stamp=0;this.wait={steam:0,wheat:0,fog:0}}
  onEvent(f){this.L.push(f);return()=>{this.L=this.L.filter(q=>q!==f)}}
  tell(name,o){for(const f of this.L)f({name,t:this.t,...o})}
- clear(){for(const k of ['C','U','V','S','B','K','W'])this[k].fill(0);this.box=null;for(const j of [this.jet.ice,this.jet.fire])j.from=j.to=j.k=0,j.on=false;this.stamp++}
+ clear(){for(const k of ['C','U','V','S','B','K','W'])this[k].fill(0);this.box=null;this.stopJets();this.stamp++}
+ stopJets(){for(const j of [this.jet.ice,this.jet.fire])j.from=j.to=j.k=0,j.on=false}
  // ---- asking
  look(A,x,z){const u=x/CELL+N/2-.5,v=z/CELL+N/2-.5,i=Math.floor(u),j=Math.floor(v);if(i<0||j<0||i>=N-1||j>=N-1)return 0;const f=u-i,g=v-j,o=j*N+i;return(A[o]*(1-f)+A[o+1]*f)*(1-g)+(A[o+N]*(1-f)+A[o+N+1]*f)*g}
  cold(x,z){return 1-Math.exp(-1.5*this.look(this.C,x,z))}
@@ -42,7 +43,7 @@ export class Air{
  reach(x,z,r){const i0=Math.floor((x-r)/CELL+N/2),i1=Math.ceil((x+r)/CELL+N/2),j0=Math.floor((z-r)/CELL+N/2),j1=Math.ceil((z+r)/CELL+N/2),b=this.box;this.box=b?[Math.min(b[0],i0),Math.min(b[1],j0),Math.max(b[2],i1),Math.max(b[3],j1)]:[i0,j0,i1,j1];return[Math.max(2,i0),Math.max(2,j0),Math.min(N-3,i1),Math.min(N-3,j1)]}
  // f(cell, x, z, how far into it 0..1) for every cell of a disc
  disc(x,z,r,f){const [i0,j0,i1,j1]=this.reach(x,z,r);for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const X=(i+.5-N/2)*CELL,Z=(j+.5-N/2)*CELL,q=1-Math.hypot(X-x,Z-z)/r;if(q>0)f(j*N+i,X,Z,q)}}
- once(dt){const s=this.s,{C,U,V,S,B,K,W}=this;let hx=0,hz=0,hk=0,fx=0,fz=0,fk=0;/* where it bursts into steam, where wheat catches */for(const k in this.wait)this.wait[k]-=dt;const burst=(x,z,q)=>{hx+=x*q;hz+=z*q;hk+=q};
+ once(dt){const s=this.s,{C,U,V,S,B,K,W}=this;if(s.state==='die'||s.state==='dead'){this.stopJets();this.flow(dt,true);this.stamp++;return}let hx=0,hz=0,hk=0,fx=0,fz=0,fk=0;/* where it bursts into steam, where wheat catches */for(const k in this.wait)this.wait[k]-=dt;const burst=(x,z,q)=>{hx+=x*q;hz+=z*q;hk+=q};
   for(const n of ['ice','fire']){const h=s.heads[n],b=h.breath,j=this.jet[n],v=RUN[n];
    if(b.on&&!j.on&&j.to<=j.from)j.from=j.to=0;j.on=!!b.on;j.k=b.k;if(b.on||j.to>j.from){/* the last of it still flies the way it was sent */if(b.on){j.x=b.origin.x;j.y=b.origin.y;j.z=b.origin.z;j.dx=b.dir.x;j.dy=b.dir.y;j.dz=b.dir.z;j.reach=b.reach;j.half=b.half}j.to=Math.min(j.reach,j.to+v*dt);if(!b.on)j.from+=v*dt;if(j.from>=j.to){j.from=j.to=0;continue}}else continue;
    const l0=Math.hypot(j.dx,j.dz)||1,dx=j.dx/l0,dz=j.dz/l0,a=Math.max(j.from,.6)*l0,e=j.to*l0,mid=(a+e)/2,wide=this.wide(j,e)+.3;j.g=s.ground?.(j.x,j.z)??0;if(e<=a)continue;const ice=n==='ice',str=b.on?.35+.65*b.k:.7;
@@ -56,10 +57,10 @@ export class Air{
  // it catches: K says how much of what was there is gone
  light(o,x,z,k,dt,told){const f=this.fuel(x,z)-this.K[o];if(f<=.02)return;const b=this.B[o],to=Math.min(1,k*1.5)*cl(.35+f);if(to>b){const n=b+(to-b)*(1-Math.exp(-dt*9));if(told&&f>.5&&b<.35&&n>=.35)told(1);this.B[o]=n}}
  // fog runs like water, only slower; steam swells and goes with the wind; fire eats what there is
- flow(dt){let b=this.box;if(!b)return;b=[Math.max(2,b[0]-1),Math.max(2,b[1]-1),Math.min(N-3,b[2]+1),Math.min(N-3,b[3]+1)];const {C,U,V,S,B,K,W,a,c,d,e}=this,A=this.b,w=this.wind()||{x:0,z:0},kc=Math.exp(-dt/LAST.cold),ks=Math.exp(-dt/LAST.steam),kw=Math.exp(-dt/LAST.white),drag=Math.exp(-dt*1.05),D=dt/CELL;let i0=N,j0=N,i1=0,j1=0;
+ flow(dt,ending=false){let b=this.box;if(!b)return;b=[Math.max(2,b[0]-1),Math.max(2,b[1]-1),Math.min(N-3,b[2]+1),Math.min(N-3,b[3]+1)];const {C,U,V,S,B,K,W,a,c,d,e}=this,A=this.b,w=this.wind()||{x:0,z:0},kc=Math.exp(-dt/(ending?.32:LAST.cold)),ks=ending?kc:Math.exp(-dt/LAST.steam),kw=Math.exp(-dt/LAST.white),drag=Math.exp(-dt*1.05),D=dt/CELL;let i0=N,j0=N,i1=0,j1=0;
   for(let j=b[1];j<=b[3];j++)for(let i=b[0];i<=b[2];i++){const o=j*N+i;/* down its own slope, and steam from where it is thick */U[o]=(U[o]-(C[o+1]-C[o-1])*dt*3.4-(S[o+1]-S[o-1])*dt*7)*drag+w.x*dt*.16;V[o]=(V[o]-(C[o+N]-C[o-N])*dt*3.4-(S[o+N]-S[o-N])*dt*7)*drag+w.z*dt*.16}
   for(let j=b[1];j<=b[3];j++)for(let i=b[0];i<=b[2];i++){const o=j*N+i,x=cl(i-U[o]*D,1,N-3),y=cl(j-V[o]*D,1,N-3),p=Math.floor(x),q=Math.floor(y),f=x-p,g=y-q,s=q*N+p,m=(1-f)*(1-g),n=f*(1-g),r=(1-f)*g,t=f*g,v=1-cl((U[o+1]-U[o-1]+V[o+N]-V[o-N])*.5*D,-.4,.4);a[o]=(C[s]*m+C[s+1]*n+C[s+N]*r+C[s+N+1]*t)*v;A[o]=(S[s]*m+S[s+1]*n+S[s+N]*r+S[s+N+1]*t)*v;c[o]=U[s]*m+U[s+1]*n+U[s+N]*r+U[s+N+1]*t;d[o]=V[s]*m+V[s+1]*n+V[s+N]*r+V[s+N+1]*t}
-  for(let j=b[1];j<=b[3];j++)for(let i=b[0];i<=b[2];i++){const o=j*N+i;let x=a[o]*kc-dt*.012,y=A[o]*ks-dt*.02;C[o]=x>0?x:0;S[o]=y>0?y:0;U[o]=c[o];V[o]=d[o];W[o]*=kw;let h=B[o];if(h>0){const X=(i+.5-N/2)*CELL,Z=(j+.5-N/2)*CELL,f=this.fuel(X,Z);K[o]=Math.min(1,K[o]+h*dt*.24);const left=f-K[o];/* it flares up, and then goes out from what is left */h=left>.02?h+(Math.min(1,.35+left)*Math.min(1,h*1.6)-h)*(1-Math.exp(-dt*1.6)):h*Math.exp(-dt*1.5)-dt*.03;/* fog that lies on it puts it out */if(C[o]>.05){const r=Math.min(C[o],h*dt*1.4);C[o]-=r;S[o]+=r*2.4;h-=r*1.2}B[o]=h>.004?h:0}
+  for(let j=b[1];j<=b[3];j++)for(let i=b[0];i<=b[2];i++){const o=j*N+i;let x=a[o]*kc-dt*.012,y=A[o]*ks-dt*.02;C[o]=x>0?x:0;S[o]=y>0?y:0;U[o]=c[o];V[o]=d[o];W[o]*=kw;let h=B[o];if(h>0){const X=(i+.5-N/2)*CELL,Z=(j+.5-N/2)*CELL,f=this.fuel(X,Z);K[o]=Math.min(1,K[o]+h*dt*.24);const left=f-K[o];/* it flares up, and then goes out from what is left */h=left>.02?h+(Math.min(1,.35+left)*Math.min(1,h*1.6)-h)*(1-Math.exp(-dt*1.6)):h*Math.exp(-dt*1.5)-dt*.03;/* fog that lies on it puts it out */if(C[o]>.05){const r=Math.min(C[o],h*dt*1.4);C[o]-=r;if(!ending)S[o]+=r*2.4;h-=r*1.2}B[o]=h>.004?h:0}
    if(C[o]>.003||S[o]>.003||B[o]>0||W[o]>.03){if(i<i0)i0=i;if(i>i1)i1=i;if(j<j0)j0=j;if(j>j1)j1=j}else U[o]=V[o]=0}
   this.box=i1>=i0?[i0,j0,i1,j1]:null}
  // for the card: fog, how hard it burns, steam, one byte each; the fourth stays as it is. Gives back the cells that changed: from i, j to i, j
