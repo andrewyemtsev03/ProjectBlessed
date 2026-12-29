@@ -15,4 +15,6 @@ The reliquary ossuary: `ossuary.html`, `build_ossuary.py <work> <repo> [group ..
 
 The red canyon court: `court.html`, `build_court.py <work> <repo> [group ...]` (makes `game/vista/snd/court/`; the two echoes are the groups `canyon_ir` and `arcade_ir`), `check_choir.py <work> <repo> court` (writes `report-court.md`) and `run-court.mjs <folder with playwright-core installed> <out> [demo room hero ware files]`. Which square metre is sand is written in `COURT` in `sound.js`.
 
+The ringers' gallery: `ringers.html`, `build_ringers.py <work> <repo> [group ...]` (makes `game/vista/snd/ringers/` from `sources_ringers.json`; the echo is the group `gallery_ir`), `check_choir.py <work> <repo> ringers` (writes `report-ringers.md`) and `run-ringers.mjs <folder with playwright-core installed> <out> [demo room told hero files]`. `play-ringers.mjs <folder ...> <out> [sync | levels | film | replay]` tries it in the game itself: the beats against the pendulum for a minute with every hook and the sound it started, the room's level beside the field's and the shrine's, and a film whose sound is played afterwards by the real `sound.js` from what the picture told it.
+
 Python needs numpy, scipy, soundfile, pyloudnorm and imageio-ffmpeg (which brings its own ffmpeg).

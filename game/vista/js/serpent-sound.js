@@ -18,8 +18,7 @@ const SAYS={
  sweep_goes:[['sweep',{at:'body',far:26,w:.2}]],sweep_ends:[['brace',{at:'body',g:.8}]],loop_goes:[['rush',{far:28,w:.2}]],swap_goes:[['rush',{far:28,w:.2}]],swap_ends:[['brace',{at:'body',g:.8}]],loop_shuts:[['crush',{far:30,w:.3}]],loop_opens:[['uncoil',{at:'body'}]],uncoils:[['uncoil',{at:'body'}]],turns_round:[['turn',{at:'body'}]],
  tires:[['tire_ice',{at:'ice'}],['tire_fire',{at:'fire',wait:.3}]],recovers:[['recover_ice',{at:'ice'}],['recover_fire',{at:'fire',wait:.12}]],recoils:[['hurt__',{far:28,w:.2,cut:1}]],stunned:[['stun__',{far:28,w:.2,cut:1}]],
  gives_up:[['giveup',{at:'body',far:28,w:.2}]],sleeps:[['sleeps',{at:'body'}]],
- dying:[['die_ice',{at:'ice',far:40,w:.35}],['die_fire',{at:'fire',far:40,w:.35,wait:.14}]],turn_on_each_other:[['draw_ice',{at:'ice',g:1.4}],['draw_fire',{at:'fire',g:1.4,wait:.1}],['brace',{at:'body',wait:.2}]],bite_each_other:[['snap_ice',{at:'ice',far:30,w:.25}],['snap_fire',{at:'fire',far:30,w:.25,wait:.06}]],
- freezes:[['freeze',{at:'ice',far:34,w:.3}]],burns:[['burnout',{at:'fire',far:34,w:.3}]],falls:[['falls',{at:'body',far:34,w:.3}]],dead:[['last',{at:'body'}]]};
+ head_dies:[['die__',{far:40,w:.35,cut:1}]],falls:[['falls',{far:34,w:.3}]],dead:[['last',{at:'body'}]]};
 export const EVENTS=Object.keys(SAYS).concat('ground_hit','struck');
 export function hear(serpent,ear,{out=null}={}){return new Voice(serpent,ear,out)}
 class Voice{
@@ -41,8 +40,7 @@ class Voice{
   const h={n,head,stop:(t=.04)=>{G.gain.cancelScheduledValues(c.currentTime);G.gain.setTargetAtTime(0,c.currentTime,t);try{q.stop(c.currentTime+t*6)}catch{}}};this.live.add(h);q.onended=()=>{this.live.delete(h);for(const x of [f,G,P,S])x.disconnect()};q.start(T);
   if(warn){if(head)this.warns[head]=h;/* her body holds its noise while a head announces itself */const B=this.bed.gain,L=T+b.duration;B.cancelScheduledValues(c.currentTime);B.setTargetAtTime(.32,T,.03);B.setTargetAtTime(1,L,.18)}return h}
  heard(e){const n=e.name;if(n==='ground_hit'){const long=e.x2!==undefined;this.play(long?'slam':'thud',{at:long?{x:(e.x+e.x2)/2,z:(e.z+e.z2)/2}:e,g:long?1:.45+.6*e.strength,far:32,w:.3});return}if(n==='struck')return this.struck(e);
-  if(n==='sleeps')this.quiet=true;for(const [k,o] of SAYS[n]||[]){if(k.endsWith('__')&&!e.head)continue;if(o.cut)this.unwarn(e.head);this.play(k.replace('__','_'+e.head),{...o,head:e.head,at:this.spot(o.at,e)})}
-  if(n==='dying')for(const h of ['ice','fire'])this.unwarn(h)}
+  if(n==='sleeps')this.quiet=true;for(const [k,o] of SAYS[n]||[]){if(k.endsWith('__')&&!e.head)continue;if(o.cut)this.unwarn(e.head);this.play(k.replace('__','_'+e.head),{...o,head:e.head,at:this.spot(o.at,e)})}}
  unwarn(h){this.warns[h]?.stop(.03);this.warns[h]=null}
  struck(e){const s=this.s,H=[s.heads.ice,s.heads.fire],d=h=>Math.min(Math.hypot(h.mouth.x-e.x,h.mouth.z-e.z),Math.hypot(h.pos.x-e.x,h.pos.z-e.z)),k=e.k!==undefined?+(e.k>=.5):+(d(H[1])<d(H[0])),h=e.head||['ice','fire'][k],o=e.open??(s.heads[h].open&&d(s.heads[h])<2.6);this.play((o?'wound_':'hide_')+h,{at:e,g:cl(.75+.3*(e.power??.8),.6,1.25)})}
  steam({x,z,strength=.7}){const t=this.s.t;if(Math.abs(t-this.steamed)<.35)return;this.steamed=t;this.play('steam',{at:{x,z},g:.4+.65*cl(strength),far:24,w:.25})}
@@ -65,6 +63,6 @@ class Voice{
   /* the piece of her that is near and quick is the piece one hears: weigh every sixth point by both */let W=0,x=0,z=0,V=0,wheat=0,best=0;for(let i=0;i<s.count;i+=6){const v=Math.min(16,s.speed[i]);if(v<.12)continue;const X=b[i*4],Z=b[i*4+2],d=Math.hypot(X-this.px,Z-this.pz),q=v/(1+(d/7)**2);W+=q;x+=X*q;z+=Z*q;V+=v*q;best=Math.max(best,v/(1+(d/FAR)**1.8));if(under&&under(X,Z)==='straw')wheat+=q}
   const at=W?{x:x/W,z:z/W}:this.spot('body'),v=W?V/W:0,f=W?wheat/W:0,near=cl(best/(v||1)),far=1e3;/* distance is in `near` already */
   this.loop('slide_slow',on*near*1.1*ss(.12,2.2,v)*(1-.6*ss(4.5,9,v)),at,{r:.82+.035*v,far});this.loop('slide_fast',on*near*ss(2.6,10.5,v),at,{r:.8+.02*v,far,w:.16});this.loop('slide_wheat',on*near*f*1.1*ss(.2,6,v),at,{r:.86+.022*v,far});
-  for(const h of [H.ice,H.fire]){const n=h.name,gone=S==='dead'?0:S==='die'?1-ss(3,8,s.bt):1;this.loop('skin_'+n,k*gone*(S==='sleep'?.4:.8),h.mouth,{far:6,w:.05});const q=h.rattle||0;this.loop('rattle_'+n,k*1.5*ss(.08,.85,q),h.pos,{r:.9+.16*q,far:18,w:.12});
+  for(const h of [H.ice,H.fire]){const n=h.name,gone=S==='dead'?0:S==='die'?1-ss(.6,1.4,s.bt):1;this.loop('skin_'+n,k*gone*(S==='sleep'?.4:.8),h.mouth,{far:6,w:.05});const q=h.rattle||0;this.loop('rattle_'+n,k*1.5*ss(.08,.85,q),h.pos,{r:.9+.16*q,far:18,w:.12});
    /* the breath is a beam: it is as near as its nearest part */const B=h.breath;let a=h.mouth;if(B?.on){const l=cl((this.px-B.origin.x)*B.dir.x+(this.pz-B.origin.z)*B.dir.z,0,B.reach);a={x:B.origin.x+B.dir.x*l,z:B.origin.z+B.dir.z*l}}this.loop('breath_'+n,k*(B?.on?Math.min(1,.25+(B.k??1)):0),a,{far:20,w:.2,bed:false})}}
 }
