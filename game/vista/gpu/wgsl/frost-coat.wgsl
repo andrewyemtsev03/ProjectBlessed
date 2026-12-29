@@ -20,7 +20,7 @@ fn piece(x:vec3f)->Cell{let b=floor(x);let f=x-b;var d1=9.;var g1=vec3f(0.);var 
  let a0=textureLoad(c0,px,0);let a1=textureLoad(c1,px,0);let a4=textureLoad(c4,px,0);let N=octD(a1.xy);let V=normalize(F.uCam-P);var al=a0.rgb*a0.rgb;
  let n1=cloud3(L*.42+.17);let n2=cloud3(L*1.35+.6);let n3=cloud3(L*4.1);let n=n1.g*.42+n2.g*.36+n3.r*.22;
  let far=(f.t.y-delay(i,P)-.04*n2.r)/.07;if(far<=0.){discard;}var on=sat(far);let W=piece(L*mix(9.5,6.,sat(f.at.w*.8))+(n3.rgr-.5)*.35);
- /* it lets go */let rel=f.t.z;if(rel>=0.){if(f.t.w>1.5){if(rel>.01+.15*W.id){discard;}}else{/* nobody died: it melts off him, thin places first */let k=smoothstep(rel*3.6-.35,rel*3.6,n*.9+.12);if(k<=.004){discard;}on*=k;}}
+ /* it lets go */let rel=f.t.z;if(rel>=0.){if(f.t.w>1.5){if(rel>select(.01+.15*W.id,.012+.05*W.id,f.b.w>.5)){discard;}}else{/* nobody died: it melts off him, thin places first */let k=smoothstep(rel*3.6-.35,rel*3.6,n*.9+.12);if(k<=.004){discard;}on*=k;}}
  let up=N.y;let wind=dot(N.xz,f.d.xy);let low=smoothstep(.55,.0,(P.y-f.at.y)/max(f.t.x,.5));let old=luma(al);
  let r0=n+.16*max(up,0.)+.13*wind+.15*low+.07*smoothstep(.02,.16,old)-.05*smoothstep(.35,.9,(P.y-f.at.y)/max(f.t.x,.5));let R=smoothstep(.455,.60,r0)*on;let thin=smoothstep(.36,.52,r0)*on;
  /* what is below the clear ice */let grey=vec3f(old)*vec3f(.80,.96,1.10);let sunny=1.+.55*A.k.w;var c=mix(al,mix(al,grey,.62)*vec3f(.76,.92,1.12)+vec3f(.018,.028,.038),on*.85);c=mix(c,vec3f(.13,.22,.38),thin*.46*sunny);
