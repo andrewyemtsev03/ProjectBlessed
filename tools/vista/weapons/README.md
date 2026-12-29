@@ -95,7 +95,7 @@ A weapon with `scatter` in `weapons.json` has no blade: at `hit` it fires one fa
 
 A Mythic gun can carry two to six bonuses (`js/gun-affixes.js`): the raw roll is `thing.gunAffixes`, `TwoHands.arms(hand)` gives back the weapon with it, and `kit.weapons` stays the plain one. A new roll is a new array. `gun-affixes.mjs` (no browser): dice, limits, falloff, shots. `gun-affixes-game.mjs [--out folder]` (hidden browser, a quarter of a minute): a plain and a rolled gun in a real fight.
 
-`scattergun.mjs` (no browser): the rules. `pistol-game.mjs <foe> [--hand l] [--out folder] [--page fight.html]` (hidden browser, a quarter of a minute): the same in a real fight, with stills. `pistol-sound.mjs`: how its sounds were mixed. `pistol-bore.mjs`: where the bore points in either hand when it goes off, without a browser. `pistol-dead.mjs`: one blast into the Frozen Dead: who is thrown, which way, and what is heard.
+`scattergun.mjs` (no browser): the rules. `pistol-game.mjs <foe> [--hand l] [--out folder] [--page fight.html]` (hidden browser, a quarter of a minute): the same in a real fight, with stills. `pistol-sound.mjs`: how its sounds were mixed. `pistol-bore.mjs`: where the bore points in either hand when it goes off, without a browser. `pistol-serpent.mjs`: the serpent, aimed at either open head, at her body, and with a coil in the way. `pistol-dead.mjs`: one blast into the Frozen Dead: who is thrown, which way, and what is heard.
 
 ## Tests
 
