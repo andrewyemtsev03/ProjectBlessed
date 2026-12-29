@@ -1,0 +1,15 @@
+// Pictures of the sundial out of the running game:  node tools/vista/sundial/shot.mjs <out dir> <view> ..   the views stand in js/place-sundial.js. NODE needs playwright-core and http-server (tools/vista/package.json)
+//   HOUR=17.5  SIZE=1600x900  TIER=High  FRAMES=110  EVAL="js before the pictures"  PROF=1 what each pass costs  PAGE=gpu.html  QUERY=...  WALK=1 walks out over the dunes and says how it went instead
+// Until gpu/main.js knows the place it is told on the way to the browser; the file itself stays as it is.
+import {open} from '../gpu/lib.mjs';import {mkdirSync,readFileSync} from 'node:fs';import {fileURLToPath as F} from 'node:url';
+export const LINE=" sundial:{own:()=>import('./sundial.js'),made:o=>o.Sundial,build:()=>import('../js/place-sundial.js'),baked:'./baked/sundial.bin',say:['Letting the sand run','Waiting for the sun']}";
+/* RUINS=<a folder like game/vista>: the neighbour's hand and columns out of there, as long as they are not in this copy */
+export const tell=async p=>{if(process.env.RUINS)for(const g of ['**/js/sundial-ruins.js','**/assets/sundial/ruins/**'])await p.route(g,r=>r.fulfill({path:process.env.RUINS+new URL(r.request().url()).pathname.replace(/^\/vista/,'')}));const m=readFileSync(F(new URL('../../../game/vista/gpu/main.js',import.meta.url)),'utf8');if(!/\bsundial:\{/.test(m))await p.route('**/gpu/main.js',r=>r.fulfill({contentType:'text/javascript',body:m.replace(/(say:\['Winding the clock','Lighting the lanterns'\]\})\}/,(_,a)=>a+',\n'+LINE+'}')}))};
+const alive=()=>process.emit('director:test-active');
+if(process.argv[1]===F(import.meta.url)){const [out,...views]=process.argv.slice(2),E=process.env;mkdirSync(out,{recursive:true});
+ const x=await open({tier:E.TIER,size:E.SIZE||'1600x900',wait:100000,page:E.PAGE,query:'place=sundial'+(E.LIVE?'&live':'')+(E.HOUR?'&time='+E.HOUR:'')+(E.QUERY?'&'+E.QUERY:''),before:tell}).catch(e=>{console.log('FAILED',e.message);process.exit(1)});
+  const late=setTimeout(async()=>{console.log('FAILED took too long');await x.end();process.exit(1)},75000);
+ try{const {p}=x;alive();await p.evaluate(()=>VISTA.hold());if(E.EVAL)console.log(await p.evaluate(E.EVAL));if(E.PROF)await p.evaluate(()=>{VISTA.g.profile=true});
+  for(const v of views){await p.evaluate(v=>VISTA.go(v),v);const n=+E.FRAMES||110;for(let i=0;i<n;i+=10){alive();await p.evaluate(async()=>{for(let i=0;i<10;i++){VISTA.frames(1);await new Promise(r=>requestAnimationFrame(r))}await VISTA.g.d.queue.onSubmittedWorkDone()})}await p.waitForTimeout(60);await p.screenshot({path:`${out}/${v}.jpg`,quality:92,type:'jpeg'})}
+  if(E.PROF)console.log(await p.evaluate(()=>JSON.stringify(Object.fromEntries(Object.entries(VISTA.g.ms).filter(([,v])=>v>.03).map(([k,v])=>[k,+v.toFixed(2)])))));
+  console.log(await p.evaluate(()=>JSON.stringify({hour:VISTA.clock.text,probes:VISTA.world.probes.count,cpu:+VISTA.cpu.toFixed(1)})))}catch(e){console.log('FAILED',e.message.slice(0,900));process.exitCode=1}finally{clearTimeout(late);await x.end()}}
