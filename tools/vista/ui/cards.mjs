@@ -1,0 +1,18 @@
+// The iron of the item cards (js/item-cards.js), cut into pieces that fit any size of card: node tools/vista/ui/cards.mjs
+//   in    design/approved/item-card/plate.png, an empty plate painted for the project after design/approved/item-card-iron-plate.png
+//   out   game/vista/assets/ui/card/   frame: rim and rivets, nine parts (border-image, SLICE pixels at each corner), its sides go on and are not drawn out. iron: the plate inside, a tile. haze: smoke without a colour, only alpha: the card gives it that of the rank
+import sharp from 'sharp';import fs from 'node:fs';import {fileURLToPath as P} from 'node:url';
+const ROOT=P(new URL('../../../',import.meta.url)),TO=ROOT+'game/vista/assets/ui/card/',BOX=[12,15,975,1578],CORNER=92,SLICE=60;fs.mkdirSync(TO,{recursive:true});
+const {data:d,info:{width:W}}=await sharp(ROOT+'design/approved/item-card/plate.png').ensureAlpha().raw().toBuffer({resolveWithObject:true});
+const cut=([l,t,r,b])=>{const w=r-l,h=b-t,o=Buffer.alloc(w*h*4);for(let y=0;y<h;y++)d.copy(o,y*w*4,((y+t)*W+l)*4,((y+t)*W+r)*4);return{d:o,w,h}},img=q=>sharp(q.d,{raw:{width:q.w,height:q.h,channels:4}}),save=async(n,i)=>{const o=await i.webp({quality:90,alphaQuality:95,smartSubsample:true,effort:6}).toFile(TO+n+'.webp');console.log(n,o.width+'x'+o.height,(o.size/1000).toFixed(1)+' kB')};
+// the rim: what the cut left half clear round it goes, and takes the colour of the iron beside it
+const f=cut(BOX);for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){const k=(y*f.w+x)*4,a=f.d[k+3];if(a>=236)continue;/* towards the middle until there is iron */let u=x,v=y,s=k;for(let n=0;n<14&&f.d[s+3]<236;n++){u+=Math.sign(f.w/2-u);v+=Math.sign(f.h/2-v);s=(v*f.w+u)*4}for(let c=0;c<3;c++)f.d[k+c]=f.d[s+c];f.d[k+3]=Math.max(0,Math.min(255,(a-90)*255/146))}
+/* inside the rim it runs out into the plate, but round the rivets */const out=(v,a,b)=>{const t=Math.max(0,Math.min(1,(b-v)/(b-a)));return t*t*(3-2*t)};for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){const u=Math.min(x,f.w-1-x),v=Math.min(y,f.h-1-y);f.d[(y*f.w+x)*4+3]*=Math.max(out(Math.min(u,v),33,52),out(Math.hypot(u-40,v-40),41,51))}
+const z=SLICE/CORNER;await save('frame',img(f).resize(Math.round(f.w*z),Math.round(f.h*z),{fit:'fill',kernel:'lanczos3'}));
+// the plate: each end fades into the other, across and down. A little more of the hammer in it than was painted: on a card it is seen small
+const round=(q,n)=>{const w=q.w-n,o=Buffer.alloc(w*q.h*4);for(let y=0;y<q.h;y++)for(let x=0;x<w;x++)for(let c=0;c<4;c++){const a=q.d[(y*q.w+x)*4+c],b=q.d[(y*q.w+x+w)*4+c],k=x<n?x/n:1;o[(y*w+x)*4+c]=a*k+b*(1-k)}return{d:o,w,h:q.h}},turn=q=>{const o=Buffer.alloc(q.d.length);for(let y=0;y<q.h;y++)for(let x=0;x<q.w;x++)q.d.copy(o,(x*q.h+y)*4,(y*q.w+x)*4,(y*q.w+x)*4+4);return{d:o,w:q.h,h:q.w}};
+const iron=turn(round(turn(round(cut([110,180,880,950]),130)),130));for(let k=0;k<iron.d.length;k+=4)for(const [c,m,to] of [[0,18,21],[1,18,18],[2,17,17]])iron.d[k+c]=Math.max(0,Math.min(255,(iron.d[k+c]-m)*1.9+to));await save('iron',img(iron).resize(420).removeAlpha());
+// the smoke behind the thing: noise in five sizes, always the same
+const N=256,rnd=(x,y,s)=>{const v=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return v-Math.floor(v)},soft=t=>t*t*(3-2*t),noise=(x,y,s)=>{const X=Math.floor(x),Y=Math.floor(y),u=soft(x-X),v=soft(y-Y);return(rnd(X,Y,s)*(1-u)+rnd(X+1,Y,s)*u)*(1-v)+(rnd(X,Y+1,s)*(1-u)+rnd(X+1,Y+1,s)*u)*v},h=Buffer.alloc(N*N*4,255);
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){let n=0,a=.5;for(let o=0,k=3.2;o<5;o++,k*=2.07,a*=.55)n+=noise(x/N*k+o*7,y/N*k*1.25+o*3,o)*a;const r=Math.hypot((x-N*.5)/(N*.5),(y-N*.5)/(N*.5)),e=soft(Math.max(0,Math.min(1,(1-r)/.72)));h[(y*N+x)*4+3]=255*Math.max(0,Math.min(1,e*(.16+2.5*Math.max(0,n-.36))))}
+await save('haze',img({d:h,w:N,h:N}));

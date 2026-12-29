@@ -33,14 +33,24 @@ const gunKit={pairs:{any:{name:'Any',says:'any'}},chaos:{damageMultiplier:2,hpCo
  dagger:{name:'Dagger',hands:'one',moves:{l:[{damage:[1,2],again:1,reach:1}],r:[{damage:[1,2],again:1,reach:1}]}}}};
 const gun={kit:gunKit,hands:{kit:gunKit,l:{thing:{id:'dagger'}},r:{}}};
 for(const html of [weaponCard(gun,'pistol'),weaponRow(gun,'pistol','Left hand')]){
- assert.match(html,/Mythic.*Chaos infused.*&times;2 damage, included below.*Each shot costs 5 HP.*Needs more than 5 HP.*84 to 98.*At 6 m.*27 to 31.*Reloads in.*1\.35 s/s);
- assert.doesNotMatch(html,/Unique|Special move|42 to 49|168|Reach|Strikes every|Both clicks/);
+ assert.match(html,/Mythic.*One hand.*Chaos<.*Damage.*84\u201398.*Full up to.*2 m.*Reloads in.*1\.35 s.*At 6 m.*27\u201331.*&times;2 damage from Chaos, included.*class="warn".*Each shot costs 5 HP.*Needs more than 5 HP/s);
+ assert.doesNotMatch(html,/Unique|Special move|42\u201349|168|Reach|Strikes every|Both clicks/);
  assert.equal(html.match(/&times;2/g).length,1);
+}
+// Arrows stand only on what differs from the thing it is compared with: up or down is the number, good whether that is better.
+{
+ const s=(damage,again,reach)=>({name:'A',hands:'one',moves:{l:[{damage,again,reach}],r:[]}}),kit={pairs:{},weapons:{a:s([10,20],.4,2),b:s([12,20],.6,2)}},B={kit,hands:{kit,l:{},r:{}}};
+ const seen=(id,than)=>[...weaponRow(B,id,'In your left hand',{id},{id:than}).matchAll(/<dt>([^<]*)<\/dt> <dd>[^<]*(?:<i class="([a-z ]+)")?/g)].map(m=>[m[1],m[2]]);
+ assert.deepEqual(seen('b','a'),[['Damage','up good'],['Strikes every','up'],['Reach',undefined]]);
+ assert.deepEqual(seen('a','b'),[['Damage','down'],['Strikes every','down good'],['Reach',undefined]]);
+ const roll=v=>['reload','range','spread'].map((id,i)=>({id,value:v[i]})),gunOf=v=>({id:'pistol',gunAffixes:roll(v)}),K=arsenal(JSON.parse(readFileSync(new URL('../../../game/vista/js/weapons.json',import.meta.url),'utf8'))),guns=weaponRow({kit:K,hands:{kit:K,l:{},r:{}}},'pistol','',gunOf([15,5,12]),gunOf([5,20,4]));
+ assert.match(guns,/Reloads in<\/dt> <dd>[^<]*<i class="down good"/);assert.match(guns,/Spread<\/dt> <dd>[^<]*<i class="up"/);assert.match(guns,/At [\d.]+ m<i class="down"/);assert.doesNotMatch(guns,/(Damage|Full up to)<\/dt> <dd>[^<]*<i/);
+ assert.doesNotMatch(weaponCard(B,'a'),/<i class="(up|down)/);
 }
 assert.doesNotMatch(weaponCard({kit:gunKit,hands:{kit:gunKit,l:{thing:{id:'pistol'}},r:{}}},'dagger'),/HP|&times;|Both clicks/);
 // The card follows the fight's numbers.
 const other={...gunKit,chaos:{damageMultiplier:3,hpCost:7}};
-assert.match(weaponCard({kit:other,hands:{kit:other,l:{},r:{}}},'pistol'),/&times;3.*costs 7 HP.*more than 7 HP.*126 to 147/s);
+assert.match(weaponCard({kit:other,hands:{kit:other,l:{},r:{}}},'pistol'),/126\u2013147.*&times;3.*costs 7 HP.*more than 7 HP/s);
 
 // The game's own weapons and the tier data say the same of every infusion, and whatever has Chaos has its numbers.
 // The owner's ranks: a rank promises no bonus: nothing has affixes or special moves of its own yet.

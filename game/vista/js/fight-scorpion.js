@@ -72,10 +72,10 @@ export class Mind extends Foe{
  signs(){const m=this.m,X=this.fx,Q=this.Q,f=this.f,S=f.state,q=m.sector,L=m.lane,P=m.spot,B=m.land;let mark=null,spot=null;
   const sect=q&&{x:q.x,z:q.z,yaw:q.face+(q.a+q.b)/2,half:(q.b-q.a)/2,r0:q.r,r1:q.R,p:q.p,locked:q.locked},own={snap:'snap',rake:'sweep',lash:Q?.lash?'lash':'sweep'}[S];
   for(const n of ['snap','sweep','lash'])Q?.[n]?.(n===own&&sect?sect:null);if(own&&q&&!Q?.[own])mark={x:q.x,y:f.y,z:q.z,face:q.face,a:q.a,b:q.b,r:q.r,R:q.R,lead:q.lead,p:q.p};
-  Q?.scrape?.((S==='raking'||S==='lashing')&&q?{x:q.x,z:q.z,yaw:q.face+q.lead,r0:q.r,r1:q.R,dir:-m.side}:null);
+  Q?.scrape?.((S==='raking'||S==='lashing')&&q?{x:q.x,z:q.z,yaw:q.face+q.lead,r0:q.r,r1:S==='raking'?3.12-.35*q.lead**2/* so that the outer grooves lie under its paw, scorpion-pose.js raked() */:q.R,dir:-m.side}:null);
   if(Q?.charge)Q.charge(S==='brace'&&L?{x:L.x,z:L.z,yaw:L.face,half:L.half,len:L.R,p:L.p,locked:L.locked}:null);else if(L)mark={x:L.x,y:f.y,z:L.z,face:L.face,half:L.half,r:0,R:L.R,p:L.p};
   Q?.wake?.(S==='rush'?{x:f.x,z:f.z,yaw:f.face,speed:W.charge.speed,half:W.charge.half}:null);
-  if(Q?.sting)Q.sting(S==='sting'&&P?{...P,bx:f.x,bz:f.z,joints:this.body.joints?.()}:null);else if(P)spot={x:P.x,z:P.z,R:P.r,p:P.p??1};
+  if(Q?.sting)Q.sting(S==='sting'&&P?{...P,bx:f.x,bz:f.z}:null);else if(P)spot={x:P.x,z:P.z,R:P.r,p:P.p??1};
   if(Q?.pounce)Q.pounce(B?{...B,bx:f.x,bz:f.z}:null);else if(B)spot={x:B.x,z:B.z,R:B.r,p:B.p};
   X.mark(mark);X.tell(spot&&{...spot,y:this.arena.y(spot.x,spot.z)??f.y});this.tellsVenom()}
  tellsVenom(){const p=this.pos,v=this.m.venom;this.Q?.venom?.(v>0?{x:p.x,y:p.y,z:p.z,k:v/W.venom.last}:null)}
@@ -92,7 +92,7 @@ export class Mind extends Foe{
   else if(k==='venom'){cue('venom',{x:p.x,z:p.z});if(!this.told.venom){this.told.venom=1;this.hud.caption('Poison','A roll shakes it off.',3)}}
   else if(k==='fury')cue('fury')
   else if(k==='dies'){F.stop=.16;F.over=1e-3;cue('die');if(!this.iced)this.signs();shake(.9,30);if(this.hud.left<9)this.hud.left=.01}}
- heard(n,d){if(!this.f||!this.fx)return;const q=d?.x!==undefined?d:this.f;if(n==='foot_down'){this.Q?.foot?.({x:q.x,z:q.z,yaw:d?.yaw??this.f.face,k:d?.v});this.fx.world.trail?.press(q.x,q.z,.12,.6);this.snd.cue?.('step',{x:q.x,z:q.z,k:d?.v??.4,stone:stone(q.x,q.z)})}else if(n==='tail_down'){/* the last of it: k is how heavy */this.Q?.tail_down?.(d);this.snd.cue?.('fall',{x:q.x,z:q.z,k:.45});if(!this.Q?.tail_down)this.dust(q.x,q.z,.4,10)}else if(n==='body_down'){this.Q?.body_down?.({...q,yaw:this.f.face});this.snd.cue?.('fall',{x:q.x,z:q.z,k:1});this.dust(q.x,q.z,1.2,26)}}
+ heard(n,d){if(!this.f||!this.fx)return;const q=d?.x!==undefined?d:this.f;if(n==='foot_down'){this.Q?.foot?.({x:q.x,z:q.z,yaw:d?.yaw??this.f.face,k:d?.v});this.fx.world.trail?.press(q.x,q.z,.12,.6);this.snd.cue?.('step',{x:q.x,z:q.z,k:d?.v??.4,stone:stone(q.x,q.z)})}else if(n==='tail_down'){/* the last of it: k is how heavy */this.Q?.tail_down?.(d);this.snd.cue?.('fall',{x:q.x,z:q.z,k:.45})}else if(n==='body_down'){this.Q?.body_down?.({...q,yaw:this.f.face});this.snd.cue?.('fall',{x:q.x,z:q.z,k:1})}}
  dust(x,z,r,n){const g=this.fx.g,y=this.arena.y(x,z)??this.f.y;for(let i=0;i<n;i++){const a=i/n*TAU+pn()*.2,s=Math.sin(a),c=Math.cos(a),v=1.4+R()*3.2;g.puff(x+s*r,y+.08+R()*.15,z+c*r,s*v,.25+R()*.9,c*v,.6+R()*.8,.16+R()*.22,.30);for(let j=0;j<3;j++)g.bit(x+s*r,y+.05,z+c*r,s*v*1.3+pn(),.8+R()*2.8,c*v*1.3+pn(),.4+R()*.6,.004+R()*.006,2,.9)}}
  show(raw,dt){void raw;this.Q?.step(dt)}
  clear(){this.Q?.clear()}
