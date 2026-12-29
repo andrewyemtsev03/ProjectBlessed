@@ -53,7 +53,7 @@ console.log('\nthrown off and along the real bridge and path');
  const fault=T.filter(r=>r.end==='gone'&&r.on),was=T.filter(r=>r.ref.end==='gone'&&r.ref.on),fell=T.filter(r=>r.end==='gone'&&!r.on),kept=T.filter(r=>r.end==='lies'&&r.lost),whole=T.filter(r=>r.end==='lies'&&!r.lost);
  if(ROWS)for(const r of T)console.log('   ',r.i,r.end,r.on?'on land':'fallen',r.t?.toFixed(2),r.metres,'lost',r.lost,'| alone',r.ref.end,r.ref.on?'on land':'fallen',r.ref.t.toFixed(2),r.ref.metres);
  console.log(`        ${T.length} throws: ${fell.length} fell, ${whole.length} lie whole, ${kept.length} lie and lost something to the deep. thrown.js alone would have taken ${was.length} away from the ground they lay on`);
- say(was.length>=5,'the throws show it',was.length);say(!fault.length,'nobody whose hips lie on the path is taken away as fallen',fault.length+' were');
+ say(kept.length+fault.length>=5,'the throws show it',kept.length+fault.length);say(!fault.length,'nobody whose hips lie on the path is taken away as fallen',fault.length+' were');
  say(T.every(r=>r.end&&r.away&&r.hid)&&!n,'everyone ends, is taken away and makes room',`the slowest after ${Math.max(...T.map(r=>r.took??99)).toFixed(1)} s, at most ${most} bodies`);
  const plain=fell.filter(r=>r.lost===0);if(fell.length>plain.length)console.log('        '+(fell.length-plain.length)+' more lost a piece first and fell after it');say(plain.length>50&&plain.every(r=>r.ref.end==='gone'&&r.t===r.ref.t&&r.metres===r.ref.metres),'who falls, falls as before: the same moment, the same metres',plain.length);
  say(whole.length>10&&whole.every(r=>r.ref.end==='lies'&&r.t===r.ref.t&&r.x_.every((v,i)=>v===r.ref.x[i])),'who loses nothing lies to the last digit as before',whole.length);

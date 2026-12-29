@@ -128,7 +128,7 @@ export class Mind extends Foe{
   const K=[],to=[];for(let i=0;i<B.n;i++)if(!off.has(S[i])){to[i]=K.length;K.push(i)}const has=l=>to[l[0]]!==undefined&&to[l[1]]!==undefined,pick=v=>Float64Array.from(K.flatMap(i=>[v[i*3],v[i*3+1],v[i*3+2]])),of=v=>K.map(i=>v[i]),move=l=>[to[l[0]],to[l[1]],l[2]],keep=rig.keep||[];
   /* for the picture: where every point of him is, those that are gone at their last place */if(!q.whole){q.whole=x.slice();q.at=K}else q.at=K.map(i=>q.at[i]);
   B.len=B.len.filter((_,i)=>has(rig.sticks[i]));B.near=B.near.filter((_,i)=>has(keep[i]));B.rig={...rig,r:of(rig.r),m:of(m),seg:of(S),sticks:rig.sticks.filter(has).map(move),keep:keep.filter(has).map(move)};/* the joints keep their numbers: the dice go by them (thrown.js: crack) */B.joints=B.joints.map(j=>{const a=to[j.a],b=to[j.b];return a===undefined||b===undefined?{...j,a:0,b:0,on:false}:{...j,a,b}});
-  for(const k of ['x','o','was','vin','nrm'])B[k]=pick(B[k]);B.touch=Uint8Array.from(of(B.touch));B.under=of(B.under);B.w=of(B.w);B.m=of(m);B.n=K.length;B.M=B.m.reduce((a,b)=>a+b,0);for(let k=0;k<3;k++)B.c[k]=K.reduce((a,_,i)=>a+B.x[i*3+k]*B.m[i],0)/B.M;B.gone=false}
+  for(const k of ['x','o','was','vin','nrm'])B[k]=pick(B[k]);if(B.wedge)B.wedge.at=pick(B.wedge.at);B.touch=Uint8Array.from(of(B.touch));B.under=of(B.under);B.w=of(B.w);B.m=of(m);B.n=K.length;B.M=B.m.reduce((a,b)=>a+b,0);for(let k=0;k<3;k++)B.c[k]=K.reduce((a,_,i)=>a+B.x[i*3+k]*B.m[i],0)/B.M;B.gone=false}
  // where his points are for the picture
  points(q){this.W.read(q.B,this.buf);if(!q.whole)return this.buf;q.at.forEach((i,n)=>{for(let k=0;k<3;k++)q.whole[i*3+k]=this.buf[n*3+k]});return q.whole}
  // thrown, lying, going under
