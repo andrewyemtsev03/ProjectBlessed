@@ -1,5 +1,5 @@
 // The game's own fight page (WebGPU, the serpent's field, the game's camera) with the giant's cut on top. Nothing in game/ is changed.
-//   node tools/vista/hero/giantblade/serve.mjs        prints an address. Click or Space: the cut, toward the cursor. W A S D: walk. V: from near by. T: a quarter of the speed
+//   node tools/vista/hero/giantblade/serve.mjs        prints an address. Click or Space: the cut, toward the cursor. 1 2 3: quick, middle, heavy. W A S D: walk. V: from near by. T: a quarter of the speed
 import {createServer} from 'node:http';import {readFileSync,createReadStream,statSync} from 'node:fs';import {extname,resolve,sep} from 'node:path';import {fileURLToPath} from 'node:url';
 const path=n=>fileURLToPath(new URL(n,import.meta.url)),game=path('../../../../game/'),own={'/blade/page.js':'page.js','/blade/cut.js':'cut.js','/blade/hull.json':'hull.json'};
 const mime={'.js':'text/javascript','.html':'text/html','.json':'application/json','.css':'text/css','.wasm':'application/wasm','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.avif':'image/avif','.woff2':'font/woff2'};
