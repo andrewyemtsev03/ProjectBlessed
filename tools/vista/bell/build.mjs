@@ -2,6 +2,7 @@
 // Order from nothing: record.mjs, build.mjs raw, bake.mjs, build.mjs web. (all.sh does it)
 import {Document,NodeIO,VertexLayout} from '@gltf-transform/core';import {EXTTextureWebP} from '@gltf-transform/extensions';import sharp from 'sharp';import fs from 'node:fs';import * as T from 'three';
 import {J,BIG,ROOT,part} from './source.mjs';import * as S from './shape.mjs';import * as P from './paint.mjs';
+import {dress,tailor} from './ropebound.mjs';
 const what=process.argv[2]||'web';
 if(!['raw','web','all'].includes(what)||process.argv.length>3)throw Error('Usage: node build.mjs [raw|web|all]');
 const RAW=ROOT+'tools/vista/raw/bell/',moves=JSON.parse(fs.readFileSync(RAW+'moves.json')),live=what==='raw'?null:JSON.parse(fs.readFileSync(RAW+'live.json')),V=(...a)=>new T.Vector3(...a),Q=()=>new T.Quaternion(),r5=x=>+x.toFixed(6);
@@ -21,6 +22,7 @@ for(const [n,c] of Object.entries(moves.clips)){about.clips[n]={duration:r5(c.du
 // ---- the parts
 const scaled=g=>({...g,P:g.P.map?Float32Array.from(g.P,x=>x*BIG):g.P}),rigid=(g,b)=>({...g,rig:b}),inHand=g=>{const m=new T.Matrix4().compose(V(...gp),gq,V(1,1,1)),v=V(),P=[],N=[];for(let i=0;i<g.P.length;i+=3){P.push(...v.fromArray(g.P,i).applyMatrix4(m).toArray());N.push(...v.fromArray(g.N,i).applyQuaternion(gq).toArray())}return{...g,P,N}};
 const parts=()=>{const st=S.stock();const body=(()=>{const b=part('body'),y=st.yoke,n=b.n;for(let i=0;i<n;i++)if(b.P[i*3+1]>1.5)b.L[i]=0;/* the tips of the axle are no rags */const cat=(A,B,T)=>{const o=new T(A.length+B.length);o.set(A);o.set(B,A.length);return o};const j=new Uint8Array(y.n*4),w=new Uint8Array(y.n*4);for(let i=0;i<y.n;i++){j[i*4]=3;w[i*4]=255}return{n:n+y.n,P:cat(b.P,y.P,Float32Array),N:cat(b.N,y.N,Float32Array),U:cat(b.U,y.U,Float32Array),L:cat(b.L,new Float32Array(y.n),Float32Array),J:cat(b.J,j,Uint8Array),W:cat(b.W,w,Uint8Array),I:cat(b.I,y.I.map(i=>i+n),Uint32Array)}})();const b=S.round(body,{ang:17,min:.012}),k=S.round(st.g,{ang:16,min:.008});
+ dress(b,k);
  return{body:[['body',b]],bell:[['bronze',rigid(S.cup(104),'Bell')],['body',rigid(k,'Bell')],['iron',rigid(S.axle(st.r),'Bell')]],clapper:[['iron',rigid(S.clapper(),'Clapper')]],mallet:[['iron',rigid(inHand(S.mallet()),'Mallet')]]}};
 const tangents=(P,N,U,I)=>{const n=P.length/3,A=new Float64Array(n*3),B=new Float64Array(n*3),o=new Float32Array(n*4);for(let t=0;t<I.length;t+=3){const [a,b,c]=[I[t],I[t+1],I[t+2]],e=[0,1,2].map(k=>P[b*3+k]-P[a*3+k]),f=[0,1,2].map(k=>P[c*3+k]-P[a*3+k]),u1=U[b*2]-U[a*2],v1=U[b*2+1]-U[a*2+1],u2=U[c*2]-U[a*2],v2=U[c*2+1]-U[a*2+1],d=u1*v2-u2*v1;if(Math.abs(d)<1e-14)continue;for(const i of [a,b,c])for(let k=0;k<3;k++){A[i*3+k]+=(e[k]*v2-f[k]*v1)*Math.sign(d);B[i*3+k]-=(f[k]*u1-e[k]*u2)*Math.sign(d)}}
  const t=V(),m=V(),b=V();for(let i=0;i<n;i++){m.fromArray(N,i*3);t.fromArray(A,i*3);t.addScaledVector(m,-t.dot(m));if(t.lengthSq()<1e-18)t.set(Math.abs(m.x)<.9?1:0,Math.abs(m.x)<.9?0:1,0).addScaledVector(m,-(Math.abs(m.x)<.9?m.x:m.y));t.normalize();b.crossVectors(m,t);o.set([t.x,t.y,t.z,b.dot(V().fromArray(B,i*3))<0?-1:1],i*4)}return o};
@@ -28,6 +30,7 @@ async function make(kind){const D=new Document(),buf=D.createBuffer(),raw=kind==
  const acc=(a,t,norm)=>{const o=D.createAccessor().setBuffer(buf).setType(t).setArray(a);if(norm)o.setNormalized(true);return o},M={};
  if(!raw){D.createExtension(EXTTextureWebP).setRequired(true);
   const big=2048,[bz,cr,ir,bd]=[await P.bronze(2048),await P.cracks(2048),await P.iron(1024),await P.body(big)];
+  await tailor(bd);
   const pic=async(n,o,q)=>{const s=sharp(o.data,o.info);const b=await s.webp({quality:q,smartSubsample:true,effort:6}).toBuffer();return D.createTexture(n).setImage(b).setMimeType('image/webp')};
   const mat=async(n,o)=>M[n]=D.createMaterial('bellwraith_'+n).setBaseColorTexture(await pic(n+'_color',o.color,90)).setNormalTexture(await pic(n+'_normal',o.normal,92)).setMetallicRoughnessTexture(await pic(n+'_orm',o.orm,88)).setOcclusionTexture(null).setRoughnessFactor(1).setMetallicFactor(1);
   for(const [n,o] of [['body',bd],['bronze',bz],['iron',ir]]){const m=await mat(n,o);m.setOcclusionTexture(m.getMetallicRoughnessTexture())}M.body.setDoubleSided(true);
