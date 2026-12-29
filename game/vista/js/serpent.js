@@ -97,6 +97,24 @@ export class Serpent{
 
  /* ---- one moment ---- */
  update(dt,o={}){if(o.hero)this.hero=o.hero;dt=Math.min(dt,.05);this.dt=dt;this.t+=dt;if(this.state==='dead')return;if(dt>0){const h=this.hero,q=this.was??={x:h.x,z:h.z},k=1-Math.exp(-dt*7),V=this.run,x=(h.x-q.x)/dt,z=(h.z-q.z)/dt,far=Math.hypot(x,z)>14;V.x+=((far?0:x)-V.x)*k;V.z+=((far?0:z)-V.z)*k;q.x=h.x;q.z=h.z;this.closed=!this.down&&(this.state==='fight'||this.state==='home')&&this.act!=='loop'&&this.act!=='open'?Math.max(0,this.closed+((this.rung=this.ringed()||this.pinched()?.5:Math.max(0,(this.rung||0)-dt))>0/* a gap that opens for a moment and closes again is none */?dt:-dt*(this.near(h.x,h.z).d<.6?.04:.4))):0;/* a neck that sways aside for a moment is no way out */if(this.closed>PACE.mercy&&this.act==='')this.uncoil();/* her breath */this.puff=cl(this.puff+dt*(this.drive.mode==='hem'&&this.act===''&&this.v>HEM.pace+.6?-HEM.run:this.drive.mode==='hem'&&!this.spent?Math.hypot(h.x-this.lair.x,h.z-this.lair.z)>7&&Math.hypot(V.x,V.z)>3?-HEM.race:HEM.on:HEM.back));if(this.spent?this.puff>HEM.again||this.state!=='fight':this.state==='fight'&&this.puff<.03){this.spent=!this.spent;this.tell(this.spent?'tires':'recovers',this.heads[this.way.lead])}}const w=this.way,S=this.state;this.bt+=dt;this.shiver=Math.max(0,this.shiver-dt*2.2);if(dt>0)this.hits.length=0;
+  // Replacing the entire trail lays a new body. Its old momentum and
+  // over/under contacts belong to the discarded trail.
+  if(this.trailPoints!==w.P){
+   this.trailPoints=w.P;
+   if(!this.fresh)for(const h of this.heads){
+    const R=h.rod,N=this.necks[h.e],a=N.base=w.out(h.e),p=w.at(w.root(h.e));
+    h.loose=R.on=false;N.yaw.fill(a);N.up.fill(0);
+    // A dead end has no muscles to bring it to the new root.
+    if(h.act!=='asleep')continue;
+    Object.assign(R.D,{x:Math.sin(a),y:0,z:Math.cos(a)});
+    for(let j=BACK-REAR-2;j<=KS;j++){
+     const i=j*3,d=(j-BACK)*LINK;
+     R.x[i]=p.x+Math.sin(a)*d;R.x[i+2]=p.z+Math.cos(a)*d;
+     R.x[i+1]=this.ground(R.x[i],R.x[i+2])+.78;
+    }
+   }
+   this.fresh=true
+  }
   if(S==='wake')this.waking(dt);
   if(this.act)this[this.act](dt);else if(!this.down&&(S==='fight'||S==='home'))this.crawl(dt);if(dt>0)w.pile(dt);
   // breath and temper
@@ -133,7 +151,7 @@ export class Serpent{
  // where a head should look: [turn against the way its neck leaves the ground, pitch]
  aim(h,p,most=2.35,pivot=null){const N=this.necks[h.e],n=JOINTS,x=pivot?.x??N.x[n],z=pivot?.z??N.z[n],far=Math.hypot(p.x-x,p.z-z);let a=wrap(Math.atan2(p.x-x,p.z-z)-N.base);/* close under its chin it does not spin */if(!pivot&&far<1.2)a=wrap(Math.atan2(p.x-N.x[0],p.z-N.z[0])-N.base);/* behind her: it stays on the side it is on */if(Math.abs(a)>2.7&&Math.sign(a)!==Math.sign(h.a||a))a=-Math.sign(a)*2.7;/* and it never whips about faster than so heavy a thing can */a=cl(a,-most,most);h.a+=cl(a-h.a,-this.dt*5.2,this.dt*5.2);h.p=Math.atan2((p.y||0)+1.1-N.y[n],Math.max(1.5,far-1));return h}
  // sets the angles a neck wants. up: pitch, five places from root to skull; a: turn of the skull; o: sway, how it shares the turn
- want(N,up,a,o={}){if(o.ask){/* only asked, nothing is posed: what has the fight laid over it? */o.ask.bow=cl(1-up[0]/ASK[0]);o.ask.aside=a;return}const n=JOINTS,t=this.t,sw=o.sway||0,q=o.seed||0,S=o.turn||TURN;for(let i=0;i<=n;i++){const u=i/n;N.ty[i]=N.base+a*five(S,u)+sw*Math.sin(t*.95+q-u*2.4)*.34*u*(1-.35*u);N.tu[i]=five(up,u)+sw*(Math.sin(t*.71+q*1.7-u*1.6)*.10*u+this.breathing*.02)+(o.tilt||0)*ss(.55,1,u)}}
+ want(N,up,a,o={}){if(o.ask){/* only asked, nothing is posed: what has the fight laid over it? */o.ask.forcedRear=o.tilt===0&&up[0]>.5&&up[1]<Math.PI;o.ask.bow=cl(1-up[0]/ASK[0]);o.ask.aside=a;return}const n=JOINTS,t=this.t,sw=o.sway||0,q=o.seed||0,S=o.turn||TURN;for(let i=0;i<=n;i++){const u=i/n;N.ty[i]=N.base+a*five(S,u)+sw*Math.sin(t*.95+q-u*2.4)*.34*u*(1-.35*u);N.tu[i]=five(up,u)+sw*(Math.sin(t*.71+q*1.7-u*1.6)*.10*u+this.breathing*.02)+(o.tilt||0)*ss(.55,1,u)}}
  // lies along the way she came: the end that is not leading, and everybody asleep
  trail(h,N,up,raise=1){const w=this.way,e=h.e,g=e?1:-1,r=w.root(e),n=JOINTS;let last=N.base;for(let i=0;i<=n;i++){const u=r+g*i*LINK/STEP,has=u>1.2&&u<w.P.length-2.2,a=has?w.yaw(u)+(e?0:Math.PI):null;last=a===null?last:last+wrap(a-last);N.ty[i]=last;N.tu[i]=five(up,i/n)*raise}}
  // a neck that goes before leans into the bend she is going round
@@ -143,8 +161,21 @@ export class Serpent{
  head(h,dt){const N=this.necks[h.e],w=this.way,e=h.e;const M=MOVES[h.act],t0=h.t;h.t+=dt;const t=h.t,lead=this.way.lead===e,to=h.to;to.jaw=.04;to.eye=1;to.throat=0;to.pouch=0;to.tongue=0;to.lid=.14;to.rattle=0;h.fl=0;let slope=0,wq=6,z1=1,qj=9;h.want.skew=h.want.clench=0;h.want.wide=.42;h.focus=null;
   if(M&&t0>=0||M&&t>=0)for(const v of M.events)if(v.t<=t&&(v.t>t0||t0<=0&&v.t===0&&t>0&&!h.told)){if(v.t===0)h.told=true;this.beat(h,v.name)}if(M&&t>=M.T){h.act='idle';h.t=0;h.told=false;h.open=false}
   const moving=this.v>.6,far=this.dist(h)>19,A=h.act;
-  if(!h.loose&&!this.act&&dt>0&&!this.limp(h)&&(h.act!=='bite'||h.t>MOVES.bite.wind+MOVES.bite.go+MOVES.bite.lie)&&this.state==='fight')w.ease(e,BACK*LINK+2,.36,1-Math.exp(-dt*(.7+.25*this.v)));
-  const living=this.lives(h),slack=!living&&this.limp(h),whips=!living&&!slack&&this.whips(h);if(!living&&h.rod.on){this.lies(h);h.rod.on=false}if(!slack&&h.fell){h.buck=null;h.fell=false;this.lies(h);h.tall=.4}
+  // Easing a loaded turn unwinds its neighbours under the raised necks.
+  if(!h.loose&&!this.act&&dt>0&&!this.limp(h)&&(h.act!=='bite'||h.t>MOVES.bite.wind+MOVES.bite.go+MOVES.bite.lie)&&this.state==='fight'&&!w.P.some(p=>p.l>GIRTH))w.ease(e,BACK*LINK+2,.36,1-Math.exp(-dt*(.7+.25*this.v)));
+  // A planned hold supplies a pose for the entire neck, including the way
+  // down and up. Keep driving its joints through the mass solver. Only an
+  // unsupported head (Stomp, death, or a point grip) falls limp.
+  const guided=A==='stun'&&h.o?.lie?.P;
+  if(!guided)h.drawn=null;
+  // Only a fully prescribed upright pose replaces the ASK angles.
+  // A partial camera duck still has the large ASK values in it.
+  // A forced rear may outlast the threat animation. Respect it until
+  // the imposed pose ends, without returning to the hunting posture.
+  h.forcedRear=false;
+  if((A==='idle'||A==='threat')&&this.want!==Serpent.prototype.want)this.want(N,ASK,0,{ask:h});
+  const rear=A==='idle'&&h.forcedRear;
+  const living=!guided&&!rear&&this.lives(h),slack=!guided&&!living&&this.limp(h),whips=!living&&!slack&&this.whips(h);if(!living&&h.rod.on){this.lies(h);h.rod.on=false}if(!slack&&h.fell){h.buck=null;h.fell=false;this.lies(h);h.tall=.4}
   if(living)qj=this.alive(h,dt);
   else if(slack){this.slack(h,dt);this.N_(h,w.out(e))}
   else if(whips)qj=this.whip(h,dt);
@@ -158,6 +189,7 @@ export class Serpent{
    else if(this.state==='home'){this.trail(h,N,POSE.creep,.6);wq=4;to.eye=.7}
    else{const near=ss(4,9,this.dist(h));this.want(N,POSE.up.map((v,i)=>mix(POSE.back[i],v,near)),h.a,{sway:1,seed:h.seed,tilt:cl(h.p+.58,-.35,.6)*.6});wq=5.2;to.jaw=.10+.06*this.breathing;h.fl=.12}
    /* the tongue */h.flick-=dt;if(h.flick<0){h.flick=1.1+R()*2.6}if(h.flick<.62&&this.state==='fight')to.tongue=1;if(to.tongue)to.jaw=Math.max(to.jaw,.20)}
+  else if(rear){this.aim(h,this.hero);this.want(N,POSE.up,h.a);wq=7}
   else if(A==='threat'){this.aim(h,this.hero);const u=t/M.T;/* up and back like a drawn bow, then the open mouth is thrust at him and stays there, shaking */const go=t>.42&&u<.84;this.want(N,t<.42?POSE.rear:go?POSE.thrust:POSE.up,h.a,{sway:go?0:.4,seed:h.seed,tilt:go?cl(h.p+.12,-.5,.3)*.5:0});if(go)for(let i=5;i<=JOINTS;i++){N.ty[i]+=Math.sin(t*41+i*.8)*.020*(i/JOINTS);N.tu[i]+=Math.sin(t*35+i)*.014}wq=t<.42?8.5:t<.7?15:6;qj=14;to.jaw=t<.36?.12:u<.84?1:.25;to.tongue=t>.4&&u<.8?1:0;to.throat=.35;h.fl=ss(0,.35,t)*(1-ss(.8,1,u));to.rattle=h.fl;to.lid=.34}
   else if(A==='breath'){const p=this.hero,H=M.hold;this.aim(h,p);const u=t-M.wind;if(u<0){this.want(N,POSE.back,h.a*.94,{tilt:.35,seed:h.seed});wq=8;to.rattle=.6*ss(.1,.6,t);to.lid=.30;to.jaw=t<.5?.25:.9;to.throat=ss(.1,.95,t);h.fl=ss(.2,.8,t);h.side=h.o.side||(R()<.5?-1:1);h.mid=h.a;h.pit=h.p}
    else if(u<H){/* it sweeps from one side of where he stood to the other, and follows him only slowly */const k=u/H,s=(-.5+ss(.06,.94,k))*M.arc*h.side;h.mid+=cl(wrap(h.a-h.mid),-.35,.35)*dt*1.4;h.pit+=(h.p-h.pit)*dt*1.5;this.want(N,[.34,1.02,.98,.16,cl(h.pit+.10,-.42,.15)],h.mid+s,{turn:[0,.24,.62,.92,1]});N.tu[JOINTS]+=Math.sin(t*37)*.012;wq=9;to.jaw=1;to.throat=1;h.fl=.8;h.breath.on=true}
@@ -176,7 +208,28 @@ export class Serpent{
   // contact. Otherwise it sweeps sideways as it finishes falling.
   const falling=A==='slam'&&t>=M.wind+M.hang&&t<M.wind+M.hang+M.go;
   N.step(dt,from,way,cl(slope,-.4,.6),(x,z,i,bare)=>this.floor(x,z,e,i,bare),u=>mix(girth(ROOT[e])*SIT,.78,u),falling?2:1);h.ti={...N.tip};
-  this.carry(h,dt,wq,falling)}
+  this.carry(h,dt,wq,falling);
+    if(guided||h.forcedRear){
+     const R=h.rod;
+     for(let j=BACK+1;j<=KS;j++){
+      R.w[j]=guided?21:15;R.cap[j]=guided?175:100;R.top[j]=guided?15:12;R.ff[j]=.05
+     }
+     R.turn.w=12;R.turn.most=4;
+     // The trail continues under the necks beyond the real belly.
+     // While pinned, only the ground or another turn can support it.
+     for(let j=0;j<=BACK;j++){R.lies[j]=1;R.g[j]=1.4}
+     if(h.forcedRear&&w.P.some(p=>p.l>2*GIRTH)){
+      // Over a high turn the skull can rear away from the
+      // pull entirely. Lean into it before the grip closes.
+      const i=KS*3,dx=this.hero.x-R.q[i],dz=this.hero.z-R.q[i+2],d=Math.hypot(dx,dz)||1;
+      const lean=cl(d-6.5,0,5)/d;
+      for(let j=BACK-5;j<=KS;j++){
+       const u=lean*ss(BACK-5,KS,j);
+       R.q[j*3]+=dx*u;R.q[j*3+2]+=dz*u
+      }
+     }
+     if(guided)this.drawDown(h)
+    }}
   /* in a mouth that stands wide open the tongue lies, it does not hide */to.tongue=Math.max(to.tongue,.55*ss(.45,.85,to.jaw));this.ease(h,'jaw',to.jaw,dt,qj);this.ease(h,'clench',h.want.clench,dt,14);this.ease(h,'skew',h.want.skew,dt,10);this.ease(h,'eye',to.eye,dt,A==='wake'?5:7);this.ease(h,'throat',to.throat,dt,5);this.ease(h,'pouch',to.pouch,dt,16);this.ease(h,'tongue',to.tongue,dt,13);h.flare=(h.flare||0)+((h.fl||0)-(h.flare||0))*(1-Math.exp(-dt*7));h.beat+=dt*(8+6*h.tongue);const rattle=h.rattle;h.rattle+=(to.rattle-h.rattle)*(1-Math.exp(-dt*(to.rattle>h.rattle?9:3.5)));if(rattle<.25&&h.rattle>=.25)this.tell('rattle',h);this.see(h,dt)}
  /* her eyes. Each looks at him by itself, as far as it can turn; they hold a place and jump to the next like a living thing's. The lids: sleep, blinks, and the narrow look before a bite */
  see(h,dt){const S=this.spine,e=h.e,g=e?1:-1,to=h.to,awake=h.act!=='asleep'&&h.act!=='die'&&this.state!=='dead'&&this.state!=='sleep';h.held-=dt;if(h.held<0){h.held=.35+R()*1.3;h.dart=[(R()-.5)*.16,(R()-.5)*.10]}/* an animal in no hurry blinks slowly, one that is about to strike hardly at all, and quickly */h.blink-=dt*(h.wink>0||h.act==='bite'&&h.t<1.3?0:h.wants?.45:1);if(h.blink<0){h.blink=(e?2.4:4.6)+R()*(e?4:7);h.wink=1e-6;h.winks=(h.wants||h.act!=='idle'?.26:e?.50:.95)*(.85+.3*R())}if(h.wink>0){h.wink+=dt;if(h.wink>h.winks)h.wink=0}const wt=h.wink>0?h.wink/h.winks:0,wink=ss(0,.38,wt)*(1-ss(.52,1,wt)),q=mix(0,1,1-Math.exp(-dt*20));
@@ -190,6 +243,42 @@ export class Serpent{
  // the end that sweeps
  whips(h){return this.act==='sweep'&&this.B.e===h.e&&h.act==='idle'&&this.state==='fight'}
  /* the other moves still set the joints of the neck one by one: that is only their wish as well, and her body carries it out (js/serpent-mass.js) */
+ // A grip leads with the skull, drawing the base of the neck with it.
+ // Save the line of pull once. A fighter running round to the cheek
+ // must not drag the head away from his own stroke.
+ drawDown(h){
+  const R=h.rod,P=h.o.lie.P;
+  const [x,z]=P[JOINTS+1],t=h.t,k=ss(.02,.54,t)*ss(3.56,2.71,t);
+  if(h.drawn!==h.o){
+   h.drawn=h.o;
+   const dx=this.hero.x-x,dz=this.hero.z-z,d=Math.hypot(dx,dz)||1;
+   const alone=this.heads[1-h.e].act==='asleep';
+   // Slide along the outstretched neck, clear of the turn beside it.
+   const a=x-P[JOINTS][0],b=z-P[JOINTS][1],l=Math.hypot(a,b)||1;
+   const pull=alone?cl(d-4.6,0,6):0;
+   const f=ss(.25,.75,(a*dx+b*dz)/(l*d))*mix(.65,.42,ss(9.5,12,d));
+   h.drag=[mix(dx/d,a/l,f)*pull,mix(dz/d,b/l,f)*pull]
+  }
+  const [dx,dz]=h.drag;
+  // Finish the longer sideways pulls above the ground. Otherwise the
+  // jaw sweeps across the approach after it has come within sword reach.
+  const travel=ss(1,4,Math.hypot(dx,dz)),down=ss(.32+.44*travel,.74+.36*travel,t)*ss(3.15,2.68,t);
+  // The grip is over the cheek. As the skull turns, compensate at
+  // the seat of the skull so its cheek stays over the same spot.
+  const seat=P[JOINTS],cx=x-seat[0]-1.3*R.D.x,cz=z-seat[1]-1.3*R.D.z;
+  for(let j=BACK-6;j<=KS;j++){
+   const i=j*3,u=ss(BACK-6,KS-3,j)*k;
+   if(j<=BACK){R.q[i]+=dx*u;R.q[i+2]+=dz*u;continue}
+   const a=P[j-BACK];
+   const cheek=travel*k*ss(KS-5,KS,j);
+   R.q[i]=mix(R.q[i],a[0],k)+dx*u+cx*cheek;
+   R.q[i+2]=mix(R.q[i+2],a[1],k)+dz*u+cz*cheek;
+   const floor=this.ground(R.q[i],R.q[i+2])+.74;
+   R.q[i+1]=mix(R.q[i+1],floor+2*(1-down),ss(KS-7,KS,j)*k);
+   R.im[j]=mix(1,.06,ss(KS-4,KS,j)*k);
+   R.w[j]+=18*ss(KS-4,KS,j)*down;R.cap[j]+=100*down
+  }
+ }
  carry(h,dt,wq,falling){const R=h.rod,N=this.necks[h.e],n=JOINTS,q=R.q,c=Math.cos(N.up[n]);this.bed(h);const quick=ss(9,16,wq),soft=this.state!=='fight';for(let j=1;j<=n;j++){const k=BACK+j,i=k*3;q[i]=N.x[j];q[i+1]=N.y[j];q[i+2]=N.z[j];R.w[k]=mix(soft?9:13,22,quick);R.g[k]=R.lies[k]=0;R.ff[k]=1;R.im[k]=1;R.cap[k]=mix(soft?40:75,700,quick);R.top[k]=mix(soft?5:8,60,quick)+1.3*this.v}
   R.Q.x=Math.sin(N.yaw[n])*c;R.Q.y=Math.sin(N.up[n]);R.Q.z=Math.cos(N.yaw[n])*c;R.turn.w=mix(9,24,quick);R.turn.most=mix(3.5,16,quick);R.turn.look=.34;R.rise=99;R.roll=N.roll;R.twist??=0;
   // The whole neck falls as a beam. At the ordinary acceleration limit the skull
@@ -221,7 +310,35 @@ export class Serpent{
  // the words of the old neck, for whoever reads them while it is the body that moves
  N_(h,a0){const N=this.necks[h.e];N.base=N.base+wrap(a0-N.base);h.rod.tells=true}
  /* what both ends want goes into the one body, and what has become of it is where she is */
- weigh(dt){const M=this.mass,[a]=this.rods,i=MIDDLE*3;if(this.fresh)M.fresh=true;for(const R of this.rods)R.give(M);for(let c=0;c<3;c++)M.q[i+c]=a.B[c];M.w[MIDDLE]=16;M.g[MIDDLE]=1.15;M.lies[MIDDLE]=1;M.im[MIDDLE]=1;M.ff[MIDDLE]=1;M.cap[MIDDLE]=a.cap[0];M.top[MIDDLE]=a.top[0];M.F[MIDDLE]=this.ground(a.B[0],a.B[2])+.8;
+ weigh(dt){const M=this.mass,[a]=this.rods,i=MIDDLE*3;if(this.fresh)M.fresh=true;
+  // Give the place where the pull began room. Keep it fixed so a
+  // fighter approaching either jaw cannot tow the body along.
+  const held=this.heads.some(h=>h.act==='stun'&&h.o?.lie?.P||h.forcedRear);
+  if(!held)M.gripped=null;
+  else M.gripped??={x:this.hero.x,y:this.hero.y||0,z:this.hero.z,body:M.x.slice(),start:this.t};
+  for(const R of this.rods)R.give(M);for(let c=0;c<3;c++)M.q[i+c]=a.B[c];M.w[MIDDLE]=16;M.g[MIDDLE]=1.15;M.lies[MIDDLE]=1;M.im[MIDDLE]=1;M.ff[MIDDLE]=1;M.cap[MIDDLE]=a.cap[0];M.top[MIDDLE]=a.top[0];M.F[MIDDLE]=this.ground(a.B[0],a.B[2])+.8;
+  // When caught halfway through a loop, the trail is still ahead of
+  // the moving flank. Brake against the flank's actual foothold, then
+  // ease it back to the trail as the necks rise.
+  if(held){
+   const {x,z,body,start}=M.gripped;
+   const rising=ss(.4,.06,this.t-start);
+   let pin=1;
+   for(const h of this.heads)if(h.act==='stun')pin=Math.min(pin,ss(MOVES.stun.T,2.7,h.t));
+   for(let k=0;k<=2*MIDDLE;k++){
+    const j=k*3,neck=ss(JOINTS,JOINTS-4,Math.min(k,2*MIDDLE-k));
+    const f=mix(pin,rising,neck)*ss(5,2,Math.hypot(body[j]-x,body[j+2]-z));
+    if(!f)continue;
+    // A bite breaks upwards before turning, clear of his shoulders.
+    if(neck&&rising){
+     const brake=Math.exp(-dt*32*f);
+     M.v[j]*=brake;M.v[j+2]*=brake;
+     M.q[j+1]=Math.max(M.q[j+1],M.F[k]+3*f*neck)
+    }
+    M.q[j]=mix(M.q[j],body[j],f);M.q[j+2]=mix(M.q[j+2],body[j+2],f);
+    M.ff[k]*=1-f;M.cap[k]+=160*f;M.w[k]+=12*f
+   }
+  }
   /* the last of it runs out before she is dead for good */M.calm=this.state==='die'?ss(.8,DEATH.T-.08,this.bt):0;M.step(dt,this.ground);M.fallen.fill(false);M.stays.fill(0);M.limp.fill(0);for(const h of this.heads){const R=h.rod,N=this.necks[h.e];R.take(M);if(R.on||R.tells){R.tells=false;R.tell(N,dt);h.ti={...N.tip};const o=this.way.at(this.way.root(h.e),{});N.x[0]=o.x;N.z[0]=o.z;N.y[0]=this.ground(o.x,o.z)+o.l+girth(ROOT[h.e])*SIT}else R.mark(N);if(h.due){this.danger(h,...h.due);h.due=null}}}
  // her way is where she lies: after a loop has been laid or pulled straight
  lies(h,soft=false){const R=h.rod;if(!h.loose||this.fresh)return;const o=ROW;this.way.commit(h.e,BACK*LINK,(m,p)=>{R.row(m,o);p.x=o.P[0];p.z=o.P[2]});/* soft: she still lies there, nothing may tug at her; the loops open later by themselves */if(!soft)this.way.ease(h.e,BACK*LINK+2,.6,1);R.o.set(R.x);h.loose=false}
@@ -230,7 +347,7 @@ export class Serpent{
  // it goes on from where the skull really is just now, as fast as it goes
  seat(h){const R=h.rod,N=this.necks[h.e],o=h.off;if(!o)return;for(let i=0;i<3;i++){o.p[i]=R.x[KS*3+i];o.s[i]=R.v[KS*3+i]}o.p[3]=N.yaw[JOINTS]+wrap(Math.atan2(R.D.x,R.D.z)-N.yaw[JOINTS]);o.p[4]=Math.asin(cl(R.D.y,-1,1));o.s[3]=o.s[4]=0;o.k='seat'}
  alive(h,dt){const R=h.rod,L=h.life,e=h.e,g=e?1:-1,w=this.way,p=this.hero,N=this.necks[e],to=h.to,M=MOVES.bite,t=h.t,bite=h.act==='bite',K=L.k,q=R.q,b0=BACK*3,seatS=k=>e?SEAT[1]-(KS-k)*LINK:SEAT[0]+(KS-k)*LINK,fat=k=>this.thick(seatS(k)),pm=()=>R0()*2-1;
-  const spent=this.spent&&!bite&&this.act!=='loop'&&this.act!=='swap',races=(this.act==='loop'&&this.B.e===e||this.act==='swap'&&w.lead===e);soft(h,'sag',spent?1:0,spent?2.4:1.6,dt);/* the fight bends the posed necks down and aside when they would hide him (it wraps want()): a living head asks the same want() how much */if(this.want!==Serpent.prototype.want)this.want(N,ASK,0,{ask:h});/* it would hang before the eye (h.bow, h.aside: the fight): it does not duck and come up again like a puppet. It goes down on its belly, heavily, and stays there for a while and stalks him from below */h.crouch=(h.bow||0)>.5?3.4:Math.max(0,(h.crouch||0)-dt);soft(h,'duck',h.crouch>0?1:0,h.crouch>0?4.2:.9,dt);soft(h,'gives',h.aside||0,Math.abs(h.aside||0)>.05?2.6:.8,dt);const lead=w.lead===e,go=this.v>.12,sis=this.heads[1-e];if(!R.on){R.on=true;h.off=null;h.gY=undefined;h.dY=N.yaw[JOINTS]+wrap(Math.atan2(R.D.x,R.D.z)-N.yaw[JOINTS]);h.dP=Math.asin(cl(R.D.y,-1,1));h.dYv=h.dPv=0;if(!this.fresh){this.over(h,'taken',{x:R.x[KS*3],y:R.x[KS*3+1],z:R.x[KS*3+2]},h.dY,h.dP,0);const s=h.off.s;for(let i=0;i<3;i++)s[i]=R.v[KS*3+i];s[3]=s[4]=0}h.B=null;h.b=h.b_=0;h.face=undefined;R.lay_=null;h.pull=h.pull_=0;h.first=h.first_=lead?1:0;h.run=h.run_=this.v}
+  const spent=this.spent&&!bite&&this.act!=='loop'&&this.act!=='swap',races=(this.act==='loop'&&this.B.e===e||this.act==='swap'&&w.lead===e);soft(h,'sag',spent?1:0,spent?2.4:1.6,dt);/* the fight bends the posed necks down and aside when they would hide him (it wraps want()): a living head asks the same want() how much */if(h.act!=='idle'&&this.want!==Serpent.prototype.want)this.want(N,ASK,0,{ask:h});/* it would hang before the eye (h.bow, h.aside: the fight): it does not duck and come up again like a puppet. It goes down on its belly, heavily, and stays there for a while and stalks him from below */h.crouch=(h.bow||0)>.5?3.4:Math.max(0,(h.crouch||0)-dt);soft(h,'duck',h.crouch>0?1:0,h.crouch>0?4.2:.9,dt);soft(h,'gives',h.aside||0,Math.abs(h.aside||0)>.05?2.6:.8,dt);const lead=w.lead===e,go=this.v>.12,sis=this.heads[1-e];if(!R.on){R.on=true;h.off=null;h.gY=undefined;h.dY=N.yaw[JOINTS]+wrap(Math.atan2(R.D.x,R.D.z)-N.yaw[JOINTS]);h.dP=Math.asin(cl(R.D.y,-1,1));h.dYv=h.dPv=0;if(!this.fresh){this.over(h,'taken',{x:R.x[KS*3],y:R.x[KS*3+1],z:R.x[KS*3+2]},h.dY,h.dP,0);const s=h.off.s;for(let i=0;i<3;i++)s[i]=R.v[KS*3+i];s[3]=s[4]=0}h.B=null;h.b=h.b_=0;h.face=undefined;R.lay_=null;h.pull=h.pull_=0;h.first=h.first_=lead?1:0;h.run=h.run_=this.v}
   if(bite&&!h.B){/* one blow, and none like the other */const k=wrap(w.yaw(w.root(e))-w.yaw(w.root(e)-g*8));h.B={sgn:(Math.abs(k)>.08?-Math.sign(k*g):pm()<0?-1:1),bow:0,adv:0,at:null,roll:pm(),heave:[.62+.25*R0(),1.18+.30*R0()],rise:R0()<.5?'yawn':R0()<.5?'shake':'hiss',drag:.6+.8*R0(),lift:pm(),seed:R0()*99};L.act='';if(h.b>.001)this.seat(h);h.b=h.b_=0}
   const B=bite?h.B:null,hit=M.wind+M.go,u=t-hit,down=B&&u>=0,rest=B?ss(M.wind*.15,M.wind-M.still,t):0,calm=!B?.7*(h.room||0):t<M.wind-M.still?.55*rest+.35:u<M.lie+.35?1:.5,near=Math.hypot(p.x-R.x[KS*3],p.z-R.x[KS*3+2]);
   soft(h,'guard',!B&&(sis.open||sis.act==='stun')?1:0,2.4,dt);L.step(dt,{calm,near,guard:h.guard,anger:this.anger,pant:h.sag>.3?1:down?1-.6*ss(M.lie,M.lie+M.rise,u):B?0:.25*this.anger*e});for(const n of L.told){if(n==='gulp')h.gulp_=0;if(n==='gulp')this.wave(e?LONG-1.5:1.5,{k:1.1,v:3.4,T:3.2,wide:.9,slow:true})}
@@ -301,7 +418,10 @@ export class Serpent{
   else if(D.mode==='home'){const L=this.lair;if(e!==1){D.lead=1;return}if(D.laid==null){want=(x,z)=>{/* she comes in along the outer turn */const dx=x-L.x,dz=z-L.z,q=Math.hypot(dx,dz),a=Math.atan2(dx,dz);if(q<L.r[0]+.5)return a-Math.PI/2;return Math.atan2(-dx,-dz)+Math.asin(cl(L.r[0]/q,-1,1))};v=PACE.home;o={wave:PACE.swing*ss(10,20,d),gain:.8};if(d<L.r[0]+.7)D.laid=0}
    else{const u=cl(D.laid/LONG),r=mix(L.r[0],L.r[1],u);want=(x,z)=>{const dx=x-L.x,dz=z-L.z,q=Math.hypot(dx,dz)||1;return Math.atan2(dx,dz)-Math.PI/2-cl((q-r)*.6,-.8,.8)};v=PACE.home*mix(.9,.35,u);o={wave:0,gain:1.1,most:.36};D.laid+=this.v*dt;if(D.laid>LONG*.97){this.settle();return}}}
   if(busy)v=this.heads[e].act==='bite'||this.heads[e].act==='slam'||this.heads[e].act==='stun'?0:v*.35;const other=this.heads[1-e].act;if(other==='stun')v*=.25;/* she does not crawl off while one of her heads strikes or lies there: it would be torn along by its neck */if(other==='bite')v=0;
-  this.v+=cl(v-this.v,-PACE.brake*dt,PACE.push*Math.min(1,.25+this.v*.3)*dt);const S=this.last=this.steer(want,o);if(this.v>.02)w.slide(e,this.v*dt*(1+.13*Math.sin(w.laid/PACE.wave*2*TAU)*ss(.5,2,this.v)),S,this.ahead(e));
+  // A loaded spiral has to feed the lower turn out before it can
+  // accelerate. Otherwise the trail runs away from the pinned root.
+  const load=!busy&&w.P.some(p=>p.l>2*GIRTH)?ss(TAU,1.4*TAU,Math.abs(w.mean())*BELLY):0;
+  this.v+=cl(v-this.v,-PACE.brake*dt,PACE.push*Math.min(1,.25+this.v*.3)*dt*(1-.35*load));const S=this.last=this.steer(want,o);if(this.v>.02)w.slide(e,this.v*dt*(1+.13*Math.sin(w.laid/PACE.wave*2*TAU)*ss(.5,2,this.v)),S,this.ahead(e));
   /* whoever stands before a running head is run over */if(this.v>3.8&&!busy){const N=this.necks[e];this.hits.push({id:'shove'+Math.floor(this.t/1.3),kind:'shove',head:EL[e],x:N.x[2],z:N.z[2],x2:N.tip.x,z2:N.tip.z,y:N.tip.y,r:.95,dir:[Math.sin(N.yaw[JOINTS]),Math.cos(N.yaw[JOINTS])]})}}
  hem(D,e,dt){const c=D.at||this.lair,h=this.hero,w=this.way,at=(x,z)=>Math.atan2(x-c.x,z-c.z),up=a=>((a%TAU)+TAU)%TAU,tip=e=>{const t=this.necks[e].tip;return at(t.x,t.z)};if(D.is!==e){D.is=e;const p=w.at(w.root(e),{});D.way=Math.sin(w.out(e)-at(p.x,p.z))>=0?1:-1}
   const s=D.way,rh=Math.hypot(h.x-c.x,h.z-c.z),R=D.r||cl(rh+HEM.off,...HEM.r),t=at(h.x+this.run.x*.7,h.z+this.run.z*.7),gap=up(s*(tip(1-e)-tip(e))),on=up(s*(t-tip(e))),back=gap-on,open=on<gap;D.gap=gap;D.open=open;D.turn=(D.turn??0)-dt;

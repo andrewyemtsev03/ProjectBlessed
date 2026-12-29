@@ -10,6 +10,9 @@ const G=10,L=LINK,n=PIECES,FAT=new Float64Array(n),FL=new Float64Array(n);for(le
 const SPAN=[3,6],WIDE=SPAN.map(s=>{const A=new Float64Array(n);for(let k=0;k+s<n;k++){let a=0;for(let i=k;i<k+s;i++)a+=(FL[i]+FL[i+1])/L;/* the turn over these pieces, half of it */A[k]=s*L*Math.sin(a/2)/(a/2)}return A});
 /* the skull as three round things in front of its seat: how far, how thick */
 const BONE=[[.95,.80],[1.9,.66],[2.7,.45]];
+// A pinned neck can slide past the end of the other jaw while it lies
+// dead on the ground. Include the nose beyond the last skull contact.
+const JAW=HEAD.map(length=>[...BONE,[length,.58]]);
 const rot=(D,x,y,z,a)=>{const l=Math.hypot(x,y,z);if(l<1e-9||!a)return;x/=l;y/=l;z/=l;const c=Math.cos(a),s=Math.sin(a),d=(x*D.x+y*D.y+z*D.z)*(1-c),X=D.x*c+(y*D.z-z*D.y)*s+x*d,Y=D.y*c+(z*D.x-x*D.z)*s+y*d,Z=D.z*c+(x*D.y-y*D.x)*s+z*d,m=Math.hypot(X,Y,Z)||1;D.x=X/m;D.y=Y/m;D.z=Z/m};
 export class Mass{
  constructor(){const F=(m=1,v=0)=>new Float64Array(n*m).fill(v);this.x=F(3);this.v=F(3);this.p=F(3);this.u=F(3);this.q=F(3);this.o=F(3);this.r=F(3);this.w=F(1,8);this.g=F();this.F=F(1,-9);this.cap=F(1,60);this.top=F(1,6);this.ff=F(1,1);this.im=F(1,1);this.rise=F(1,99);/* 1: it lies, nothing but her weight and what is under it says how high */this.lies=F();this.on=new Int8Array(n*n);this.vote=new Float32Array(n*n);/* the same for a skull and every piece of her: 1 the skull is above */this.sk=new Int8Array(2*n);this.sv=new Float32Array(2*n);this.near=[];this.touch=F();this.up=F();this.aside=F();/* 1: it has come to rest and stays where it is, on the ground or on herself */this.stays=F();this.fallen=[false,false];/* 1: nothing holds this piece up, it climbs on nothing */this.limp=F();this.fresh=true;
@@ -26,9 +29,10 @@ export class Mass{
     if(g[k])v[i+1]-=G*g[k]*h;if(W<1.5&&g[k]){/* limp flesh swallows every swing */const f=Math.exp(-h*(2.2+9*this.stays[k]*(x[i+1]-F[k]<.5?1:0)));v[i]*=f;v[i+2]*=f}
     /* on the ground: broad scales hold sideways, and let her slide lengthwise. What her muscles move on purpose they move */if(touch[k]){const a=Math.max(0,k-1)*3,b=Math.min(n-1,k+1)*3,X=x[b]-x[a],Z=x[b+2]-x[a+2],l=Math.hypot(X,Z)||1,tx=X/l,tz=Z/l,al=v[i]*tx+v[i+2]*tz,ac=v[i]*tz-v[i+2]*tx,f=touch[k]*(W>0?1-ss(2,8,W):1);if(f>0){const da=cl(al,-3.2*h*f,3.2*h*f),dc=cl(ac,-13*h*f,13*h*f);v[i]-=da*tx+dc*tz;v[i+2]-=da*tz-dc*tx}}
     x[i]+=v[i]*h;x[i+1]+=v[i+1]*h;x[i+2]+=v[i+2]*h}
-   this.look(h);this.meet(h);
+   this.look(h);if(!this.gripped)this.meet(h);
    for(let it=0;it<7;it++){for(let m=0;m<SPAN.length;m++)this.wide(m);if(it&1)for(let k=0;k<n-1;k++)this.link(k);else for(let k=n-2;k>=0;k--)this.link(k);
     /* no bend sharper than her hide bears */for(let m=0;m<n;m++)this.bend(it&1?m:n-1-m);
+    if(this.gripped&&(it===2||it===5))this.part(h);
     for(let k=0;k<n;k++){const i=k*3+1;if(x[i]<F[k])x[i]=F[k]}}
    for(let k=0;k<n;k++){const i=k*3,down=x[i+1]<=F[k]+1e-6;touch[k]=down?1:Math.max(0,touch[k]-h*8);let X=(x[i]-p[i])/h,Y=(x[i+1]-p[i+1])/h,Z=(x[i+2]-p[i+2])/h;if(Y>rise[k])Y=rise[k];
     /* and whatever pulls at it: more than so much no piece of her is jerked. The ground alone stops it at once */const a=X-u[i],b=Y-u[i+1],c=Z-u[i+2],b1=down&&b>0?0:b,m=Math.hypot(a,b1,c),C=(cap[k]*9+3000)*h;if(m>C){const f=C/m;X=u[i]+a*f;Z=u[i+2]+c*f;if(b1)Y=u[i+1]+b*f}
@@ -47,6 +51,48 @@ export class Mass{
   /* two stretches of her that lie at each other are one over the other all along there: pieces next to each other agree, or each half would climb over the other half for ever */const W=3;for(let m=0;m<P.length;m+=2){const i=P[m],j=P[m+1];let s=0;for(let a=Math.max(0,i-W);a<=Math.min(n-1,i+W);a++)for(let b=Math.max(a+8,j-W);b<=Math.min(n-1,j+W);b++)s+=vote[a*n+b];on[i*n+j]=s>=0?1:-1}for(let m=0;m<P.length;m+=2)vote[P[m]*n+P[m+1]]=0;
   const {sk,sv}=this;for(const e of[0,1]){const D=this.D[e],Q=this.Q[e],s0=e?n-1:0,a=s0*3,T=.10,lo=e?0:9,hi=e?n-9:n;for(let k=lo;k<hi;k++){const i=k*3,c=e*n+k,r=(FAT[k]+.70)*.86;let d=99,m=0,now=99;for(const [f] of BONE){const dx=x[a]+D.x*f-x[i],dz=x[a+2]+D.z*f-x[i+2],q0=dx*dx+dz*dz,ex=dx+(v[a]-v[i])*T,ez=dz+(v[a+2]-v[i+2])*T,q=Math.min(q0,ex*ex+ez*ez);now=Math.min(now,q0);if(q<d){d=q;m=f}}if(d>r*r*1.9){sk[c]=0;sv[c]=0;continue}const dy=x[a+1]+D.y*m-x[i+1],far=now>r*r*.75,qx=q[a]+Q.x*m-q[i],qz=q[a+2]+Q.z*m-q[i+2],dq=q[a+1]+Q.y*m-q[i+1],says=qx*qx+qz*qz<r*r*2.6&&Math.abs(dq)>.4,o=s0<k?-on[s0*n+k]:on[k*n+s0];sv[c]=cl(dy/r*2,-1,1)*(far?.8:2)+sk[c]*(far?.5:1)+(says&&far?2.2*Math.sign(dq):0)+o*.8+.05}
    for(let k=lo;k<hi;k++){const c=e*n+k;if(!sv[c]){sk[c]=0;continue}let s=0;for(let b=Math.max(lo,k-3);b<=Math.min(hi-1,k+3);b++)s+=sv[e*n+b];sk[c]=s>=0?1:-1}}}
+ // Two necks pulled in different directions can meet side-on.
+ // Separate along the contact normal before solving link lengths. Move
+ // the previous position too, so separation cannot become a launch.
+ part(h){
+  const {near,x,p,D}=this;
+  const at=this.gripped,clear=(i,X,Y,Z,r)=>{
+   const dx=X-at.x,dz=Z-at.z,d=dx*dx+dz*dz;
+   if(d>=r*r||d<1e-8||Y>at.y+3.3)return;
+   const l=Math.sqrt(d),f=Math.min(h*4,.28*(r-l))*ss(3.3,2.6,Y-at.y)/l;
+   x[i]+=dx*f;p[i]+=dx*f;x[i+2]+=dz*f;p[i+2]+=dz*f
+  };
+  for(let k=0;k<n;k++)clear(k*3,x[k*3],x[k*3+1],x[k*3+2],FAT[k]+.6);
+  const separate=(a,b,dx,dy,dz,r)=>{
+   const d=dx*dx+dy*dy+dz*dz;
+   if(d>=r*r||d<1e-9)return;
+   const l=Math.sqrt(d),f=Math.min(5*h,.20*(r-l))/l;
+   const t=cl(this.im[a/3]/(this.im[a/3]+this.im[b/3]),.23,.77);
+   for(let c=0;c<3;c++){
+    const delta=(c===0?dx:c===1?dy:dz)*f;
+    x[a+c]+=delta*2*t;p[a+c]+=delta*2*t;x[b+c]-=delta*2*(1-t);p[b+c]-=delta*2*(1-t)
+   }
+  };
+  for(let m=0;m<near.length;m+=2){
+   const i=near[m],j=near[m+1],a=i*3,b=j*3;
+   separate(a,b,x[a]-x[b],x[a+1]-x[b+1],x[a+2]-x[b+2],(FAT[i]+FAT[j])*.83)
+  }
+  for(const e of [0,1]){
+   const a=e?(n-1)*3:0,u=D[e],v=D[1-e];
+   for(const [m,r] of JAW[e]){
+    const X=x[a]+u.x*m,Y=x[a+1]+u.y*m,Z=x[a+2]+u.z*m;
+    clear(a,X,Y,Z,r+.68);
+    for(let i=e?0:9;i<(e?n-9:n);i++){
+     const b=i*3;
+     separate(a,b,X-x[b],Y-x[b+1],Z-x[b+2],(r+FAT[i])*.9)
+    }
+    if(!e)for(const [t,g] of JAW[1]){
+     const b=(n-1)*3;
+     separate(a,b,X-x[b]-v.x*t,Y-x[b+1]-v.y*t,Z-x[b+2]-v.z*t,r+g)
+    }
+   }
+  }
+ }
  meet(h){const {x,v,p,F,on,near:P}=this;/* what is pushed out of the way is not thrown: it is put there and gains no speed by it, it only stops coming nearer. And however many pieces of her lie under one, together they lift it no faster than one would */const up_=this.up.fill(0),as=this.aside.fill(0);for(let m=0;m<P.length;m+=2){const i=P[m],j=P[m+1],s=on[i*n+j],t=(s>0?j:i)*3,b=(s>0?i:j)*3,r=(FAT[i]+FAT[j])*.86;let dx=x[t]-x[b],dz=x[t+2]-x[b+2];const vx=v[t]-v[b],vz=v[t+2]-v[b+2],fx=dx+vx*.10,fz=dz+vz*.10,d0=dx*dx+dz*dz,d=Math.min(d0,fx*fx+fz*fz),R2=r*r*1.5625;if(d>=R2)continue;/* so much higher it has to lie: a dome, not a wall, so that it begins to climb before they touch */const need=r*(1-d/R2)-(x[t+1]-x[b+1]);if(need<=-.08)continue;/* nothing holds it up there: it slides off to the side it hangs over */if(this.w[t/3]<1.5&&d0<r*r){const l=Math.sqrt(d0)||1,y=this.stays[t/3],a=5*h/l*(1-y),k=1-Math.exp(-h*(7+20*y));/* and hide rubs on hide */v[t]+=dx*a-vx*k;v[t+2]+=dz*a-vz*k}if(need<=0)continue;/* two of her lie on the third at the most */const T=t/3,over=x[t+1]-F[T];if(over>(this.limp[T]?1.9/* nothing limp climbs */:this.lies[T]>.5?3.9:7))continue;const B=b/3,go=(3.2+.9*Math.min(14,Math.hypot(vx,vz))+2.5*need)*h*(1-.9*this.stays[T])-up_[T],up=Math.max(0,Math.min(need,go)),low=x[b+1]-F[B],dn=low>.02?Math.min(up*.4,low):0;x[t+1]+=up-dn;x[b+1]-=dn;up_[T]+=up-dn;const stop=Math.min(up-dn,Math.max(0,v[b+1]-v[t+1])*h);p[t+1]+=up-dn-stop;p[b+1]-=dn;/* and what is not high enough yet is held back */if(d0<r*r&&need>.3*r){const l=Math.sqrt(d0)||1,f=Math.max(0,Math.min((need-.3*r)*.25,(1.5+.5*Math.min(14,Math.hypot(vx,vz)))*h-Math.max(as[T],as[B])))/l,X=dx*f,Z=dz*f;as[T]+=f*l;as[B]+=f*l;x[t]+=X*.6;x[t+2]+=Z*.6;x[b]-=X*.4;x[b+2]-=Z*.4;/* what still comes nearer is stopped */const n=(vx*dx+vz*dz)/l,c=n<0?Math.min(f*l,-n*h)/l:0;p[t]+=(X-dx*c)*.6;p[t+2]+=(Z-dz*c)*.6;p[b]-=(X-dx*c)*.4;p[b+2]-=(Z-dz*c)*.4}}
   /* the skulls: over what lies there, or off it to the side */for(const e of[0,1]){const D=this.D[e],k0=e?n-1:0,a=k0*3,most=(4+.8*Math.min(14,Math.hypot(v[a],v[a+2])))*h;let UP=0,AS=0;for(const [m,fat] of BONE){const X=x[a]+D.x*m,Y=x[a+1]+D.y*m,Z=x[a+2]+D.z*m;let up=0,sx=0,sz=0;for(let k=e?0:9;k<(e?n-9:n);k++){const i=k*3,dx=X-x[i],dz=Z-x[i+2],r=(FAT[k]+fat)*.86,d=dx*dx+dz*dz,R2=r*r*1.4;if(d>=R2)continue;if(this.sk[e*n+k]<0){/* it lies over the skull: that piece goes up, and the skull is pressed down */const need=r*(1-d/R2)-(x[i+1]-Y);if(need<=0||x[i+1]-F[k]>3.9)continue;const go=Math.max(0,Math.min(need*.6,(4+2.5*need)*h-up_[k]));up_[k]+=go;x[i+1]+=go;p[i+1]+=go-Math.min(go,Math.max(0,v[a+1]-v[i+1])*h);if(d<r*r&&need>.4*r){const l=Math.sqrt(d)||1,f=Math.min((need-.4*r)*.2,3*h)/l;sx+=dx*f;sz+=dz*f}continue}const need=r*(1-d/R2)-(Y-x[i+1]);if(need<=-.08)continue;if(this.w[k0]<1.5&&d<r*r){const l=Math.sqrt(d)||1,y=this.stays[k0],q=5*h/l*(1-y),f=1-Math.exp(-h*(7+20*y));v[a]+=dx*q-(v[a]-v[i])*f;v[a+2]+=dz*q-(v[a+2]-v[i+2])*f}if(need<=0||this.limp[k0]&&Y-F[k0]>1.9)continue;up=Math.max(up,need);if(this.fallen[e]&&d<r*r){
        /* The skull bears down on the coil. Let the coil roll aside under it, sharing the correction across contacts. */
