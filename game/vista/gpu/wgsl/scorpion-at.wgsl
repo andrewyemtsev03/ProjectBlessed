@@ -2,7 +2,7 @@
 // The scorpion on the ground: the numbers of js/scorpion-tells.js (numbers()), and what its passes share
 struct Scorpion{a:vec4f,/* her seconds, seconds since the last map, 1 = wipe it, how many ops */m:vec4f,/* the map: x,z, 1/width, 1 = sand stands up somewhere */
  z:vec4f,/* the warned floor: x,z, 1 a sector 2 a lane, 0..1 until the blow */y:vec4f,/* its yaw, half, from, to */k:vec4f,/* how much of it is left, 1 = it stays where it is, 1 = only where no sun falls */n:vec4f,/* joints of the tail */
- j:array<vec4f,18>,/* x,y,z, how thick; less than 0: nothing joins it to the one before */h:array<vec4f,6>,/* cracks: x,z, radius, seconds ago */o:array<vec4f,24>/* what works on the sand now: x,z,radius,kind | way x,z, length, how much */}
+ j:array<vec4f,18>,/* x,y,z, how thick; less than 0: nothing joins it to the one before */h:array<vec4f,6>,/* cracks: x,z, radius, seconds ago */o:array<vec4f,24>,/* what works on the sand now: x,z,radius,kind | way x,z, length, how much */r:array<vec4f,6>/* where a paw raked: pivot x,z, yaw it began at, how far it turned | its reach a + b t + c t t, seconds ago */}
 @bind var<uniform> M:Scorpion;
 @bindU var tGo:texture_2d<f32>;
 @bind var<uniform> R:array<vec4f,2>;
