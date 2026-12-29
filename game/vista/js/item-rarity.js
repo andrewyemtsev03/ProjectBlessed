@@ -19,9 +19,9 @@ export function validMetadata({rarity,affixes=[],infusion=null,uniqueMoves=[]}={
  return !uniqueMoves.length&&affixes.length>=rule.minAffixes&&affixes.length<=rule.maxAffixes;
 }
 
-// The owner's ranks: every relic and starter weapon is Common but these. Thorn-iron has no affixes yet.
+// The ranks, the one place for them; what is not named is Common. Set by the Director for the owner. For now a rank is only shown: none of these has a bonus or a special move of its own, though TIER_RULES would give an Uncommon one its one (that rolling is a feature of its own). A rank here is taken as it stands, only what a thing brings along itself has to keep the rules.
 const common={rarity:'Common'};
-const defaults={weapon:{thornblade:{rarity:'Rare'},pistol:{rarity:'Mythic',infusion:'Chaos'}},relic:{}};
+const defaults={weapon:{longsword:{rarity:'Uncommon'},thornblade:{rarity:'Rare'},pistol:{rarity:'Mythic',infusion:'Chaos'}},relic:{stomp:{rarity:'Uncommon'},hanged_hand:{rarity:'Rare'},frost_bind:{rarity:'Rare'},giants_bone:{rarity:'Mythic'},dead_king:{rarity:'Unique'}}};
 
 export function metadataFor(kind,id,instance){
  const items=Object.hasOwn(defaults,kind)&&defaults[kind];
