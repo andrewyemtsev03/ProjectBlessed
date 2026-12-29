@@ -1,15 +1,15 @@
-// The six ropes of the ringers' gallery and the dead on them. Every one is two weights on threads: from the hole in the ceiling to the knot, from the knot to his middle; whoever walks into him pushes him aside and he swings back, slower and slower. Nothing here stops anybody.
+// The ten ropes of the ringers' gallery and the dead on them. Every one is two weights on threads: from the hole in the ceiling to the knot, from the knot to his middle; whoever walks into him pushes him aside and he swings back, slower and slower. Nothing here stops anybody.
 // The rope itself trembles like a string when it is struck (three waves), the legs and the hem come after the body (uBend, bend() in js/place-ringers.js).
 //   strike(x, z, dx, dz, k, y)  a blow at x z in the direction dx dz, k metres a second for whoever hangs there: the hero's sword, the chains of the Bellwraith. Returns how many it met
 import * as THREE from 'three';
 const G=9.81,SUB=1/240,MID=.86,MK=6,MB=48,MOST=1.9/* metres a second: a swing of a metre and a half */,V=(...a)=>new THREE.Vector3(...a);
 export class Ropes{
- constructor(hung,rope,calls,A){this.walls=A.hall.walls.map(w=>[w.middle[0],w.middle[2],w.normal[0],w.normal[2]]);this.boxes=A.blockers.boxes.filter(b=>b.id==='clock').map(b=>b.box);this.calls=calls;this.rope=rope;this.acc=0;this.t=0;this.q=[V(),V(),V(),V()];
-  this.L=hung.map((h,i)=>{const o=h.rope,k=h.knot;return{h,o,R:o[1]-k[1],K:V(k[0],k[1],k[2]),B:V(k[0],k[1]-MID,k[2]),vk:V(),vb:V(),tw:0,wt:0,yaw:h.yaw,b:[0,0],bv:[0,0],a:[[0,0],[0,0],[0,0]],av:[[0,0],[0,0],[0,0]],ph:i*2.4,was:0,quiet:0,n:0}});
+ constructor(hung,rope,calls,A){this.walls=A.hall.walls.map(w=>[...w.middle,...w.normal]);this.boxes=A.blockers.boxes.filter(b=>b.id==='clock').map(b=>b.box);this.calls=calls;this.rope=rope;this.acc=0;this.t=0;this.q=[V(),V(),V(),V()];
+  this.L=hung.map((h,i)=>{const o=h.rope,k=h.knot;return{h,o,R:o[1]-k[1],K:V(k[0],k[1],k[2]),B:V(k[0],k[1]-MID,k[2]),vk:V(),vb:V(),tw:0,wt:0,yaw:h.yaw,b:[0,0],bv:[0,0],a:[[0,0],[0,0],[0,0]],av:[[0,0],[0,0],[0,0]],ph:i*2.4,was:0,quiet:0,still:0,n:0}});
   let n=0;this.seg=.24;for(const r of this.L){r.at=n;r.n=Math.ceil((r.R-.16)/this.seg);n+=r.n}this.n=n;this.last=new Map();this.pose(0);this.pose(0)}
  strike(x,z,dx,dz,k=2,y=1.2){let n=0;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;for(const r of this.L){const X=r.B.x-x,Z=r.B.z-z,d=Math.hypot(X,Z);if(d>1.15)continue;const w=k*(1-Math.max(0,d-.35)/.8);if(w<=0)continue;n++;r.vb.x+=dx*w;r.vb.z+=dz*w;/* he is heavy: many blows do not add up without end */const v=Math.hypot(r.vb.x,r.vb.z);if(v>MOST){r.vb.x*=MOST/v;r.vb.z*=MOST/v}r.wt+=(X*dz-Z*dx)*w*2.2;this.pluck(r,dx,dz,w*.05);this.say(r,'body_struck',.2)}return n}
  pluck(r,dx,dz,k){const s=.8;for(let i=0;i<3;i++){const w=k*Math.sin((i+1)*Math.PI*s)/(i+1)*30;r.av[i][0]+=dx*w;r.av[i][1]+=dz*w}}
- say(r,name,gap){if(r.quiet>0)return;r.quiet=gap;this.calls.push(['detail',name,name==='rope_creak'?r.o.slice():[r.B.x,r.B.y,r.B.z]])}
+ /* a knock is always heard, whatever his rope has just said */say(r,name,gap){const q=name==='body_knocks'?'still':'quiet';if(r[q]>0)return;r[q]=gap;this.calls.push(['detail',name,name==='rope_creak'?r.o.slice():[r.B.x,r.B.y,r.B.z]])}
  /* somebody stands here or walks through: at p, r wide, as tall as h, with his own speed. Nobody carries a hanging man along: whoever runs into him turns him aside, off the line he is going, and gives him only a slow swing. What stays behind falls back over that place by itself */
  shove(r,p,rad,vx,vz,h){const dx=r.B.x-p.x,dz=r.B.z-p.z,d=Math.hypot(dx,dz)||1e-4,m=rad+.20;if(d>=m||p.y+h<r.B.y-.7)return;const nx=dx/d,nz=dz/d,e=m-d,sp=Math.hypot(vx,vz),go=Math.min(1,sp/2);let x=nx,z=nz;
   if(sp>.4){const a=vx/sp,b=vz/sp,f=nx*a+nz*b,k=nx*-b+nz*a>=0?1:-1;if(f>0){const q=f*.9*go;x=nx*(1-q)-b*k*q;z=nz*(1-q)+a*k*q;const l=Math.hypot(x,z)||1;x/=l;z/=l}}
@@ -31,7 +31,7 @@ export class Ropes{
  // who: [{p, r, h}], the hero and whoever fights him
  step(dt,t,who){if(dt>0){this.t=t;const S=[];for(const w of who){const q=this.last.get(w.id)??w.p.clone();let vx=(w.p.x-q.x)/dt,vz=(w.p.z-q.z)/dt;const v=Math.hypot(vx,vz);if(v>14){const k=v>40?0:14/v;vx*=k;vz*=k}S.push({...w,vx,vz});this.last.set(w.id,w.p.clone())}
    this.acc=Math.min(this.acc+dt,.05);while(this.acc>=SUB){this.acc-=SUB;for(const r of this.L)for(const w of S)this.shove(r,w.p,w.r,w.vx,w.vz,w.h);for(const r of this.L)this.wall(r);this.one(SUB)}
-   for(const r of this.L){r.quiet-=dt;/* at the end of a wide swing the rope works in its hole */const X=r.K.x-r.o[0],Z=r.K.z-r.o[2],d=Math.hypot(X,Z),v=(X*r.vk.x+Z*r.vk.z);if(r.was>0&&v<=0&&d>.16)this.say(r,'rope_creak',2.2);r.was=v}}this.pose(dt)}
+   for(const r of this.L){r.quiet-=dt;r.still-=dt;/* at the end of a wide swing the rope works in its hole */const X=r.K.x-r.o[0],Z=r.K.z-r.o[2],d=Math.hypot(X,Z),v=(X*r.vk.x+Z*r.vk.z);if(r.was>0&&v<=0&&d>.16)this.say(r,'rope_creak',2.2);r.was=v}}this.pose(dt)}
  pose(dt){const [u,x,z,p]=this.q,m=new THREE.Matrix4(),M=this.rope,A=M.instanceMatrix.array,Q=M.geometry.attributes.aPrevM;Q.array.set(A);Q.needsUpdate=true;M.instanceMatrix.needsUpdate=true;let k=0;
   for(const r of this.L){const g=r.h.body,c=r.yaw+r.tw;g.position.copy(r.K);u.subVectors(r.K,r.B).normalize();x.set(Math.cos(c),0,-Math.sin(c));z.crossVectors(x,u).normalize();x.crossVectors(u,z);m.makeBasis(x,u,z);g.quaternion.setFromRotationMatrix(m);r.h.bend[0]=r.b[0];r.h.bend[1]=r.b[1];
    // the rope: from the knot up through its hole, a little farther than one sees

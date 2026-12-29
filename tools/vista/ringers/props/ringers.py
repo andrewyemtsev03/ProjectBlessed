@@ -1,4 +1,4 @@
-# THE DEAD. Four men who hang from the ropes they used to pull: thin bodies out of simple rounded forms, and real clothes on them: every garment is cut wide, put on with the arms spread, and falls by its own weight (small points on threads, pushed out of the body, a rope drawn tight round the waist).
+# THE DEAD. Ten men who hang from the ropes they used to pull: thin bodies out of simple rounded forms, and real clothes on them: every garment is cut wide, put on with the arms spread, and falls by its own weight (small points on threads, pushed out of the body, a rope drawn tight round the waist).
 # python props/ringers.py [who ..] -> R/raw/ringer_<who>.npz; with no name: joins them into R/raw/prop_ringers.npz. The origin is the knot; the rope goes up from it. They look along +Z
 import sys,os,math,json;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
@@ -257,7 +257,13 @@ def habit_bare(p,o):m=Man(7,pitch=.86,roll=-.42,yaw=-.15);flesh(p,o,m,cap=fringe
 def shirt(p,o,m,seed,tone,hem,deep,hole,sl=(.066,.066,.072)):f,k,l=tube(m,hem-.02,w=(.178,.185,.215),flat=.82,sl=sl,end=-.01,neck=.088);X,F,x=garment(m,f,k,(-.70,hem-.06,-.32),(.70,-.05,.32),.0140,seed,belt=(-.60,.126,.098),pad=.009);wear(p,o,X,F,x,l,tone,seed,hem,deep,hole);return X,x
 def work_a(p,o):m=Man(12,pitch=.92,roll=.36,yaw=.2);flesh(p,o,m,shoe=True,cap=fringe);hair(p,o,m,np.random.default_rng(8),130,.10);breeches(p,o,m,31,A(.20,.165,.130));[wraps(p,o,m,k,A(.50,.43,.33),33+k) for k in(-1,1)];X,x=shirt(p,o,m,32,A(.56,.47,.35),-.94,.10,.34);girdle(p,o,x,X,-.60,(.75,.6,.45),.20);noose(p,o,m)
 def work_b(p,o):m=Man(19,pitch=.98,roll=-.24,yaw=.12);flesh(p,o,m,shoe=True,cap=fringe);hair(p,o,m,np.random.default_rng(9),60,.06);breeches(p,o,m,41,A(.145,.125,.105));[wraps(p,o,m,k,A(.36,.31,.25),43+k) for k in(-1,1)];X,x=shirt(p,o,m,42,A(.33,.27,.20),-1.00,.16,.28);girdle(p,o,x,X,-.60,(.75,.6,.45),.24);cowl(p,o,m,44,A(.150,.135,.125),low=-.46,up=-.02,rag_=.13,wide=.30);noose(p,o,m)
-WHO=['habit_hood','habit_bare','work_a','work_b']
+def habit_old(p,o):m=Man(23,pitch=1.08,roll=.10,yaw=.28,fat=1.17);flesh(p,o,m);hair(p,o,m,np.random.default_rng(14),190,.15,(.34,.32,.29));t=A(.180,.172,.165);X,F,x,l=habit(p,o,m,51,t,hem=-1.36);wear(p,o,X,F,x,l,t,51,-1.31,.09,.40);girdle(p,o,x,X,-.60,(.9,.85,.75),.40);noose(p,o,m)
+def habit_dark(p,o):m=Man(41,pitch=1.05,roll=-.18,yaw=-.2);flesh(p,o,m);t=A(.118,.102,.092);X,F,x,l=habit(p,o,m,61,t);wear(p,o,X,F,x,l,t,61,-1.38,.10,.42);girdle(p,o,x,X,-.60,(.6,.5,.4),.36);hood(p,o,m,62,t*.85,low=-.42);noose(p,o,m)
+def habit_torn(p,o):m=Man(31,pitch=.80,roll=.46,yaw=-.2,fat=.90);flesh(p,o,m,cap=fringe);hair(p,o,m,np.random.default_rng(17),90,.05);breeches(p,o,m,73,A(.150,.130,.110));t=A(.290,.225,.150);X,F,x,l=habit(p,o,m,71,t,hem=-1.22);wear(p,o,X,F,x,l,t,71,-1.10,.34,.24);girdle(p,o,x,X,-.60,(.8,.7,.55),.30);noose(p,o,m)
+def work_c(p,o):m=Man(27,pitch=.90,roll=-.40,yaw=.15,fat=1.12);flesh(p,o,m);hair(p,o,m,np.random.default_rng(18),170,.14,(.15,.10,.06));breeches(p,o,m,81,A(.165,.150,.140));X,x=shirt(p,o,m,82,A(.42,.33,.24),-1.10,.14,.30);girdle(p,o,x,X,-.60,(.6,.5,.4),.26);noose(p,o,m)
+def work_d(p,o):m=Man(37,pitch=1.0,roll=.26,yaw=-.22,fat=.94);flesh(p,o,m,shoe=True);breeches(p,o,m,91,A(.225,.180,.130));[wraps(p,o,m,k,A(.30,.27,.23),93+k) for k in(-1,1)];X,x=shirt(p,o,m,92,A(.205,.188,.180),-.98,.12,.32);girdle(p,o,x,X,-.60,(.75,.6,.45),.22);hood(p,o,m,94,A(.27,.205,.150),low=-.40);noose(p,o,m)
+def work_e(p,o):m=Man(45,pitch=.84,roll=.12,yaw=.32);flesh(p,o,m,shoe=True,cap=fringe);hair(p,o,m,np.random.default_rng(21),110,.08);breeches(p,o,m,101,A(.155,.125,.100));[wraps(p,o,m,k,A(.52,.47,.38),103+k) for k in(-1,1)];X,x=shirt(p,o,m,102,A(.50,.455,.385),-.90,.13,.30);girdle(p,o,x,X,-.60,(.7,.6,.45),.20);cowl(p,o,m,104,A(.225,.165,.110),low=-.42);noose(p,o,m)
+WHO=['habit_hood','habit_bare','habit_old','habit_dark','habit_torn','work_a','work_b','work_c','work_d','work_e']
 if __name__=='__main__':
     if len(sys.argv)>1:
         for n in sys.argv[1:]:p=Pile();globals()[n](p,n);p.save(f'{R}/raw/ringer_{n}.npz')
