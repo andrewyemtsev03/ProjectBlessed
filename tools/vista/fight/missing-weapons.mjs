@@ -18,7 +18,20 @@ async function loading(){
  for(const k of ['s503','net','torn','silent','half','drip']){q=await go(k);ok(k+' for good: two tries, an end, nothing kept',q.got.every(g=>typeof g==='string')&&q.n===2&&!q.kept&&q.t<8000,[q.got,q.n,q.kept,q.t]);globalThis.fetch=says.good;ok('  asked again later it comes',await q.try_()===true&&q.A.c.has('gw.glb'))}
  q=await go('s404');ok('404: one try, nothing kept',q.n===1&&!q.kept&&typeof q.got[0]==='string',q.n);
  q=await go('slow');ok('slow but coming is waited for: one try',q.n===1&&q.got[0]===true&&q.t>400,[q.got,q.n,q.t]);
- await new Promise(r=>setTimeout(r,60));ok('no stray rejection',!stray)}
+ await new Promise(r=>setTimeout(r,60));ok('no stray rejection',!stray);await words()}
+
+// what he is told of it (js/weapons-fight.js: miss), with a clock of our own: it waits for the fight to begin, and no longer than there is one to wait for. How a start fails is taken from fight.js itself
+async function words(){
+ const {Armed}=await import(url(V+'js/weapons-fight.js').href),end=/boot\(\)\.catch\((e=>\{.*\})\);/.exec(fs.readFileSync(V+'js/fight.js','utf8'))?.[1],real=globalThis.setTimeout;
+ const scene=()=>{const said=[],load={is:new Set(['gone']),classList:{add:c=>load.is.add(c),remove:c=>load.is.delete(c)},querySelector:()=>({})};globalThis.document={querySelector:q=>q==='#load'||q==='#load.bad'&&load.is.has('bad')?load:null};
+  const A=Object.assign(Object.create(Armed.prototype),{F:{ready:false,hud:{shown:'',caption(...a){said.push(a);this.shown=a[0]}}},missing:new Set(),kit:{weapons:{pistol:{name:'Cinder Maw'},dagger:{name:'Dagger'}}}});let due=[];globalThis.setTimeout=(f,t)=>due.push(f);
+  return{A,said,load,due:()=>due.length,tick(n=1){for(;n--;){const d=due;due=[];for(const f of d)f()}},fails(){const e=console.error;console.error=()=>{};try{Function('return '+end)()(Error('broken'))}finally{console.error=e}}}};
+ try{
+  let s=scene();s.A.miss('pistol');s.A.miss('dagger');s.tick(50);ok('while the fight loads: one clock for both, nothing said yet',s.due()===1&&!s.said.length,[s.due(),s.said]);s.A.F.ready=true;s.tick();ok('it begins: said once, both named, the clock stands',s.said.length===1&&s.said[0][0]==='Cinder Maw and Dagger'&&/still working/.test(s.said[0][1])&&!s.due(),[s.said,s.due()]);
+  s.A.found('pistol');s.A.miss('dagger');s.tick();ok('missing again later: said again',s.said.length===2&&s.said[1][0]==='Dagger'&&!s.due(),s.said);
+  s=scene();s.A.miss('pistol');s.tick(5);s.fails();ok('fight.js marks a start that failed',s.load.is.has('bad'));s.tick();ok('the start fails: the clock stands, nothing is said',!s.due()&&!s.said.length,[s.due(),s.said]);s.A.miss('dagger');s.tick(3);ok('and nothing sets it going again',!s.due()&&!s.said.length,[s.due(),s.said]);
+  s=scene();s.fails();s.A.miss('pistol');s.tick();ok('it had failed before the first word: the same',!s.due()&&!s.said.length,s.due());
+ }finally{globalThis.setTimeout=real;delete globalThis.document}}
 
 async function game(out){
  const {open}=await import('../gpu/lib.mjs');if(out)fs.mkdirSync(out,{recursive:true});

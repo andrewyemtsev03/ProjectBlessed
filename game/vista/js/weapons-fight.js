@@ -16,7 +16,7 @@ export class Armed{
  tell(k,d){for(const f of this.heard)f(k,d)}
 
  // the model of that weapon did not come: he is told in a few words, as soon as the fight is there to be seen
- miss(id){const F=this.F;this.missing.add(id);if(this.telling)return;this.telling=true;const say=()=>{if(!F.ready)return setTimeout(say,100);this.telling=false;const n=[...this.missing].map(id=>this.kit.weapons[id].name);if(n.length)F.hud.caption(this.told=n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0],n.length>1?'Unseen, but safe and still working. Equip one again to reload it':'Unseen, but safe and still working. Equip it again to reload it',6)};setTimeout(say)}
+ miss(id){const F=this.F;this.missing.add(id);if(this.telling)return;this.telling=true;const say=()=>{if(!F.ready){/* a fight that could not start (fight.js: boot) never will be: nobody waits for it */if(!document.querySelector('#load.bad'))setTimeout(say,100);return}this.telling=false;const n=[...this.missing].map(id=>this.kit.weapons[id].name);if(n.length)F.hud.caption(this.told=n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0],n.length>1?'Unseen, but safe and still working. Equip one again to reload it':'Unseen, but safe and still working. Equip it again to reload it',6)};setTimeout(say)}
  // it came after all: those words are no longer true
  found(id){const h=this.F.hud;if(this.missing.delete(id)&&this.told&&h.shown===this.told)h.left=.01}
 
