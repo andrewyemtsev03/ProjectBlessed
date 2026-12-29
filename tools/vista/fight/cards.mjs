@@ -8,7 +8,36 @@ const READY=async()=>{const F=FIGHT,A=ARMS,R=A.skills.relic;F.told.met=1;for(con
  window.HAS=id=>{const h=R.held;if(h&&!A.bears.bodies.has(h.uid))R.things.splice(R.things.indexOf(h),1);else if(h)h.at={x:560,y:0,z:0};R.held=null;F.hero.relic=null;if(id)A.skills.carry(id)};
  window.SEES=()=>{const b=e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom].map(Math.round)},c=document.querySelector('#cards'),on=c.classList.contains('on'),q=F.pos,a=A.wield.at(q.x,q.y+1.8,q.z),d=A.wield.at(q.x,q.y,q.z),k=(d[1]-a[1])*.25;return{on,loot:document.querySelector('#fight').classList.contains('loot'),cls:c.className,W:innerWidth,H:innerHeight,names:[...document.querySelectorAll('#fight .tag.on')].map(t=>{const r=b(t);return r}),cards:on?[...c.children].map(r=>({slab:b(r.querySelector('.slab')),words:b(r.querySelector('.words')),name:r.querySelector('.name').innerText,fits:r.querySelector('.name span').offsetWidth<=r.querySelector('.name').clientWidth+1,whose:r.querySelector('.whose')?.innerText||'',text:r.querySelector('.words').innerText.replace(/\s+/g,' '),px:parseFloat(getComputedStyle(r.querySelector('.words')).fontSize)})):[],hero:[d[0]-k,a[1],d[0]+k,d[1]],tags:[...document.querySelectorAll('#fight .tag.relic.on')].map(t=>t.innerText.replace(/\s+/g,' ').trim()).concat(/* or the names of relic-drops.js: the one in reach has G before it */[...document.querySelectorAll('#fight [data-relic-uid]:not(.tag)')].filter(e=>e.checkVisibility()&&e.querySelector('kbd')?.checkVisibility()).map(e=>e.lastChild.textContent.trim()+' '+e.querySelector('kbd').textContent)),icon:(s=>({see:getComputedStyle(s).display!=='none',cls:s.className,text:s.innerText.replace(/\s+/g,' ').trim(),box:b(s),part:+s.style.getPropertyValue('--p')}))(document.querySelector('#socket')),bar:b(document.querySelector('#hp')),words:getComputedStyle(document.querySelector('#relic')).display!=='none'}};out.name=CARD.entry('hanged_hand').name;return out};
 const over=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
-for(const e of ['crow','serpent','pack'])T[e+'-card']=async(p,ok)=>{const k=await p.evaluate(READY);ok('only relics whose skill exists lie about',J([...k.kit].sort())===J([...k.lie].sort())&&k.coming.every(([id,pic])=>!k.lie.includes(id)&&pic),J(k));await p.addStyleTag({content:'#cards *,#socket{animation:none!important}'});
+// fight.html excludes the serpent and selects Bellwraith instead (fight-foes.js).
+// Use its actual drops before READY can add any test relics.
+const legacyCards=async(p,ok,e)=>{
+ const expected={ember_step:'Ember step',stagger_ring:'Stagger ring'},ids=Object.keys(expected).sort();
+ const s=await p.evaluate(()=>{
+  const F=FIGHT,R=ARMS.skills.relic;F.told.met=1;F.him.step=()=>{};F.auto=()=>[0,0];
+  return {gl:!!F.V.r.isWebGLRenderer,foe:new URL(document.querySelector('#foes a.now').href).searchParams.get('enemy'),
+   kit:Object.keys(R.kit).sort(),drops:R.things.filter(t=>t.at).map(t=>t.id).sort()}
+ });
+ ok('WebGL fight selected',s.gl&&s.foe===(e==='serpent'?'bellwraith':e),s.foe);
+ ok('only Ember step and Stagger ring are available and each lies there once',J(s.kit)===J(ids)&&J(s.drops)===J(ids),J(s));
+ const see=()=>p.evaluate(async()=>{
+  await PLAY(.4);
+  const tag=document.querySelector('#fight .tag.relic.on'),words=document.querySelector('#relic');
+  return {tag:tag?.checkVisibility()?tag.innerText.replace(/\s+/g,' '):'',held:ARMS.skills.relic.held?.id,
+   name:words.checkVisibility()?words.querySelector('b').innerText:'',card:!!document.querySelector('#cards.on'),icon:document.querySelector('#socket').checkVisibility(),pics:[...ARMS.bears.cards.pics.keys()]}
+ });
+ const plain=r=>!r.card&&!r.icon&&!r.pics.length;
+ for(const [id,name] of Object.entries(expected)){
+  if(!s.drops.includes(id))continue; // already reported above
+  await p.evaluate(id=>{const {x,z}=ARMS.skills.relic.things.find(t=>t.id===id).at;FIGHT.reset([x+.3,z+.2,Math.PI])},id);
+  const near=await see();
+  ok(name+' in reach has its name and G without a card',near.tag.startsWith(name)&&/G/.test(near.tag)&&near.tag.includes(near.held?'change relic':'take up')&&plain(near),J(near));
+  await p.keyboard.press('KeyG');const took=await see();
+  ok(name+' taken with G keeps its plain name without a card or icon',took.held===id&&took.name===name&&plain(took),J(took))
+ }
+};
+for(const e of ['crow','serpent','pack'])T[e+'-card']=async(p,ok)=>{
+ if(new URL(p.url()).pathname.endsWith('/fight.html'))return legacyCards(p,ok,e);
+ const k=await p.evaluate(READY);ok('only relics whose skill exists lie about',J([...k.kit].sort())===J([...k.lie].sort())&&k.coming.every(([id,pic])=>!k.lie.includes(id)&&pic),J(k));await p.addStyleTag({content:'#cards *,#socket{animation:none!important}'});
  for(const [w,h] of [[1280,720],[2560,1440]]){await p.setViewportSize({width:w,height:h});const r=await p.evaluate(async()=>{const F=FIGHT,M=F.him,R=ARMS.skills.relic,o={};M.step=()=>{};F.auto=()=>[0,0];HAS(null);F.reset(F.spots.again);const [x,z]=F.spots.again;LAY('hanged_hand',x+4,z);await PLAY(.5);o.far=SEES();LAY('hanged_hand',x+.5,z+.4);await PLAY(.8);o.one=SEES();o.pic=getComputedStyle(document.querySelector('#cards .slab')).backgroundImage;HAS('stomp');await PLAY(.5);o.two=SEES();R.held.left=20.2;await PLAY(.1);o.waits=SEES();HAS('stomp');LAY('newcomer',x+.5,z+.4);await PLAY(.5);o.newer=SEES();ARMS.skills.take();await PLAY(.5);o.took=SEES();o.held=R.held.id;const y=F.pos.x;F.pos.x+=2.2;await PLAY(.3);F.pos.x=y;await PLAY(.5);o.again=SEES();
    /* he wakes, close by */HAS(null);LAY('hanged_hand',x+.5,z+.4);await PLAY(.4);o.before=SEES();return o});
   const one=r.one.cards[0],two=r.two.cards,inside=(q,s)=>q.slab[0]>=0&&q.slab[1]>=0&&q.slab[2]<=s.W&&q.words[3]<=s.H-20;

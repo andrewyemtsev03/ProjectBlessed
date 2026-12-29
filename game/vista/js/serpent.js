@@ -280,6 +280,10 @@ export class Serpent{
    h.travel=Math.max(ss(1,4,Math.hypot(...h.drag)),h.crossing);
    h.fromGrip=R.x.slice()
   }
+  // Lead a long sideways pull so the jaw clears the passing coil
+  // before it bears down. A lone head follows its own sliding path.
+  const lead=this.heads[1-h.e].act==='asleep'?0:h.crossing;
+  const across=ss(.02,.54-.13*lead,t)*ss(3.56,2.71,t);
   const [dx,dz]=h.drag;
   // Finish the longer sideways pulls above the ground. Otherwise the
   // jaw sweeps across the approach after it has come within sword reach.
@@ -291,12 +295,12 @@ export class Serpent{
    const i=j*3,u=ss(BACK-6,KS-3,j)*k;
    if(j<=BACK){R.q[i]+=dx*u;R.q[i+2]+=dz*u;continue}
    const a=P[j-BACK];
-   const cheek=travel*k*ss(KS-5,KS,j);
+   const cheek=travel*across*ss(KS-5,KS,j);
    // The neck is still turning out of the rear. Pull across from
    // the captured pose, so that swing cannot take it past the grip.
    const from=h.crossing*ss(.6,.2,t);
-   R.q[i]=mix(mix(R.q[i],h.fromGrip[i],from),a[0],k)+dx*u+cx*cheek;
-   R.q[i+2]=mix(mix(R.q[i+2],h.fromGrip[i+2],from),a[1],k)+dz*u+cz*cheek;
+   R.q[i]=mix(mix(R.q[i],h.fromGrip[i],from),a[0],across)+dx*u+cx*cheek;
+   R.q[i+2]=mix(mix(R.q[i+2],h.fromGrip[i+2],from),a[1],across)+dz*u+cz*cheek;
    const floor=this.ground(R.q[i],R.q[i+2])+.74;
    R.q[i+1]=mix(R.q[i+1],floor+2*(1-down),ss(KS-7,KS,j)*k);
    R.im[j]=mix(1,.06,ss(KS-4,KS,j)*k);
