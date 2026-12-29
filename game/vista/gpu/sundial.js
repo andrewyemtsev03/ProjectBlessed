@@ -2,7 +2,7 @@
 // main.js loads this file for the sundial alone: prepare(g) before the first shader, then the world calls hour, start, step, before and late.
 import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './court-sun.js';import {Air as Dust,FILES as AIR} from './court-air.js';import {Open,FILES as OPEN} from './court-open.js';
 export const CLOCK='vista-clock-sundial';
-export const FILES=['court-tap','court-soft','court-sight','sundial-thru','court-haze','court-medium','court-heat','court-fill',...OPEN,...AIR];
+export const FILES=['court-tap','court-soft','court-sight','sundial-thru','court-haze','court-medium','court-heat','court-fill','sundial-lit','sundial-puff',...OPEN,...AIR];
 export const prepare=async g=>{g.alias={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'sundial-thru',air:'court-haze',medium:'court-medium','wax-none':'court-fill'};frame.uGridC.value=1.15;await g.load(FILES)};
 const START=17.5,CREEP=.05;// the hour of the picture; each visit begins there, and a minute of play takes three from the day. N still turns the hour
 // THE WAY OF THE SUN, degrees from the back (-z) to the right, and above the ground. At half past five its light falls past the stone hand on to the pavement
@@ -29,7 +29,7 @@ const way=W=>{const x=W.map(q=>q[0]);return{from:x[0],to:x[x.length-1],az:curve(
 const to=(v,az,el)=>v.set(Math.sin(az*R)*Math.cos(el*R),Math.sin(el*R),-Math.cos(az*R)*Math.cos(el*R)),DUST=new THREE.Vector3(1,.76,.46),FILL=2.3,RIM=2.0;
 const PUFFS=640,GRAINS=2048;// as many as court-air.js keeps
 // the court's sand in the air, but nothing falls off a ledge here
-class Air extends Dust{constructor(w,p){super(w,{...p,falls:[{top:[0,-60,0],to:[0,-61,0],width:.1}]});this.falls=[];this.f.fill(0)}
+class Air extends Dust{constructor(w,p){super(w,{...p,falls:[{top:[0,-60,0],to:[0,-61,0],width:.1}]});this.falls=[];this.f.fill(0);/* lit as sand is in this low sun: wgsl/sundial-puff.wgsl */for(const [k,n] of [['puff','Puff'],['grain','Grain']])this.k[k]=w.g.draw('sundial '+k,['sundial-puff'],{vs:'v'+n,fs:'f'+n,targets:['rgba16float'],blend:'over'})}
  draw(pass,tD){const k=this.k,r={tD,S:this.s,D:this.db,U:this.ub,Q:this.q},go=(p,n)=>{if(!(n>=1))return;p.use(pass,r);pass.draw(6,Math.round(n))};go(k.mote,1500*this.t);go(k.blow,2400*this.t);if(frame.uTime.value-this.live<3.2){go(k.puff,PUFFS);go(k.grain,GRAINS)}}}
 export class Sundial{
  static weather(w){return new Air(w,w.place)}
