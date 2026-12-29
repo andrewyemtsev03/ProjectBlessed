@@ -8,6 +8,7 @@
      skid    .42  MOVES  slides on in the way he was going while he comes round by {turn} radians. Straight into roll, wind or charge afterwards
      hop     .38  MOVES  thrown back by {x,z} (a direction), {k} 1 is 1.3 m, .44 m high: off a hit, off a shield, off you
      knock   .56  MOVES  struck from the side along {x,z}: nearly over, and up again. {over: true} he does not catch himself: goes on into fall
+     thrown  as long as it takes  MOVES  {x,z: which way, metres: so far, rise: how steeply, radians} struck off the ground: he flies, turning over flat like a plate, comes down on his side, slides out and lies. down or die afterwards
      fall    about .4 to the ground, .25 more  MOVES       down  1.10  {length} lies and thrashes       rise  .70  MOVES  {turn}
      die     .85  MOVES  {x,z} where the blow drives him: he breaks, whirls like a dropped plate and lies. The wreck stays (w.dead) and costs almost nothing. setGone(0..1) crumbles it
      hit .20, stagger .42   play over whatever he is doing
@@ -20,9 +21,11 @@ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),M4=()=>new THREE.Matrix4(),Qn=()
 const m0=M4(),m1=M4(),q0=Qn(),q1=Qn(),v0=V(),v1=V(),Y1=V(0,1,0),X1=V(1,0,0),RIM=1.397,ONE=V(1,1,1);
 // metres, seconds, metres a second. hp and dmg are a first guess for the fight, nothing in here uses them
 export const SMALL={size:1.25,hp:110,dmg:12,brush:5,roll:5.2,circle:4.4,bend:4.2,wind:.46,rush:10.5,gain:42,longest:.80,home:3.6,feint:.62,skid:.42,hop:.38,knock:.56,lie:.25,down:1.10,rise:.70,die:.85};
-const LEN={idle:4.4,roll:4.4,circle:4.4,wind:SMALL.wind,charge:SMALL.longest,feint:SMALL.feint,skid:SMALL.skid,hop:SMALL.hop,knock:SMALL.knock,fall:.65,down:SMALL.down,rise:SMALL.rise,die:SMALL.die,hit:.20,stagger:.42},OVER={hit:1,stagger:1},LOOP={idle:1,roll:1,circle:1},DOWN={fall:1,down:1,rise:1,die:1};
+const LEN={idle:4.4,roll:4.4,circle:4.4,wind:SMALL.wind,charge:SMALL.longest,feint:SMALL.feint,skid:SMALL.skid,hop:SMALL.hop,knock:SMALL.knock,fall:.65,down:SMALL.down,rise:SMALL.rise,die:SMALL.die,thrown:9,hit:.20,stagger:.42},OVER={hit:1,stagger:1},LOOP={idle:1,roll:1,circle:1},DOWN={fall:1,down:1,rise:1,die:1,thrown:1};
 // what his body does meanwhile, in the words of the big one
-const AS={circle:'roll',feint:'wind',skid:'roll',hop:'fall',knock:'fall'};
+const AS={circle:'roll',feint:'wind',skid:'roll',hop:'fall',knock:'fall',thrown:'fall'};
+// a throw: what of his speed is left when he has come down, and how fast the ground takes that
+const SLIDE={left:.5,by:4},G=9.81;
 export const LOOKS=['red','chain','bent','maw'];
 const TINT=[{wood:[1.55,1.08,.74],iron:[1.7,1.35,1.12],man:[1.15,1.15,1.15]},{wood:[1.35,1.05,.78],iron:[2.5,1.18,.66],man:[1.15,1.15,1.15]},{wood:[3.7,3.2,2.72],iron:[2.9,2.5,2.15],man:[1.25,1.25,1.25]},{wood:[.72,.62,.55],iron:[1.35,1.2,1.1],man:[1.15,1.15,1.15]}];
 // x and distance from the hub of all that can touch the ground when he leans
@@ -62,7 +65,7 @@ export class SmallWheel extends BrokenWheel{
  get face(){return this.root.rotation.y+(this.F<0?Math.PI:0)}
 
  /* ---- what the fight calls ---- */
- play(name,{length,speed=1,loop,turn:to=0,x=0,z=0,k=1,over,at}={}){if(!(name in LEN))throw Error('brokenwheel: no state '+name);if(this.dead)return 0;
+ play(name,{length,speed=1,loop,turn:to=0,x=0,z=0,k=1,over,at,metres=4,rise=.3}={}){if(!(name in LEN))throw Error('brokenwheel: no state '+name);if(this.dead)return 0;
   if(OVER[name]){this.jar=Math.max(this.jar,name==='hit'?1.1:1.8);if(name==='stagger'){this.whV.z+=7;this.whV.y+=rnd()*5;this.reel=0;this.reelV=speed}else this.whV.z+=2;return LEN[name]/speed}
   const was=this.state;this.state=name;this.t=0;this.speed=speed;this.loop=loop??!!LOOP[name];this.ended=false;this.len=(name==='down'||name==='charge')&&length||LEN[name];this.told=0;if(at)this.watch=at;const l=Math.hypot(x,z),a=this.root.rotation.y;
   this.v.copy(this.vel);if(l>.001){this.dirX=x/l;this.dirZ=z/l}else{this.dirX=-Math.sin(a);this.dirZ=-Math.cos(a)}this.power=k;/* on which side of him the blow lies */this.side=-Math.sign(this.dirX*Math.cos(a)-this.dirZ*Math.sin(a))||1;this.swing=to;this.swung=0;if(!DOWN[name]){this.fell=false}
@@ -72,9 +75,10 @@ export class SmallWheel extends BrokenWheel{
   if(name==='hop'){this.v.set(this.dirX,0,this.dirZ).multiplyScalar(1.1*k/.27);this.jar=1.2;this.kick=-Math.sign(this.spinV||1)*13;this.emit('bounces',{cue:'thud',g:.6,r:1.3,strength:cl(k)})}
   if(name==='knock'){this.v.set(this.dirX,0,this.dirZ).multiplyScalar(4.6*k);this.over=over;this.jar=1.5;this.emit('knocked',{cue:'crash',g:.35,r:1.4,strength:cl(k)})}
   if(name==='fall'){this.fell=false;this.tiltV=1.7;this.tilt=Math.max(0,this.bank);this.bank=Math.min(0,this.bank);this.len=this.fallTime()+SMALL.lie;this.emit('topples',{cue:'strain',g:.3,r:1.3,pick:2})}
+  if(name==='thrown'){/* so fast that flight and slide together are as far as was asked */const u=Math.max(.12,rise),a=Math.sin(2*u)/G,b=Math.cos(u)*SLIDE.left/SLIDE.by,v=(-b+Math.sqrt(b*b+4*a*Math.max(.3,metres)))/(2*a),up=v*Math.sin(u),h=this.hop;this.v.set(this.dirX,0,this.dirZ).multiplyScalar(v*Math.cos(u));this.flight={up,h,T:(up+Math.sqrt(up*up+2*G*h))/G,tilt:Math.max(0,this.tilt+this.bank),round:(this.side||1)*(5+Math.min(6,v*.35))};this.len=this.flight.T+.55;this.fell=false;this.bank=0;this.jar=1.8;this.emit('knocked',{cue:'crash',g:.5,r:1.3,strength:1})}
   if(name==='down'){this.fell=true;this.tilt=UP}
   if(name==='rise'){this.fell=true;this.stood=false;this.emit('strains',{cue:'strain',g:.5,r:1.35,pick:0})}
-  if(name==='die'){this.dead=true;this.fell=was==='down'||was==='fall'&&this.tilt>1.3;this.tilt=this.fell?UP:Math.max(0,this.bank+this.tilt);this.bank=0;this.tiltV=5.5;this.v.set(this.dirX,0,this.dirZ).multiplyScalar(3.4*k).addScaledVector(this.vel,.35);this.whirl=(Math.abs(this.om)>.4?Math.sign(this.om):Math.random()<.5?-1:1)*(12+3*Math.random());this.lie0=this.fell?0:null;/* he goes over the way the blow drives him */this.aim=Math.atan2(this.dirZ,-this.dirX)+(this.F<0?Math.PI:0);this.jar=2;this.emit('dies',{cue:'crash',g:.6,r:1.25})}
+  if(name==='die'){this.dead=true;this.fell=was==='down'||(was==='fall'||was==='thrown')&&this.tilt>1.3;this.tilt=this.fell?UP:Math.max(0,this.bank+this.tilt);this.bank=0;this.tiltV=5.5;this.v.set(this.dirX,0,this.dirZ).multiplyScalar(3.4*k).addScaledVector(this.vel,.35);this.whirl=(Math.abs(this.om)>.4?Math.sign(this.om):Math.random()<.5?-1:1)*(12+3*Math.random());this.lie0=this.fell?0:null;/* he goes over the way the blow drives him */this.aim=Math.atan2(this.dirZ,-this.dirX)+(this.F<0?Math.PI:0);this.jar=2;this.emit('dies',{cue:'crash',g:.6,r:1.25})}
   return this.len/speed}
  skids(sp){const l=Math.hypot(this.v.x,this.v.z)||1,p=this.root.position;this.emit('skids',{cue:'dig',g:.35+.05*sp,r:1.2,x:p.x,z:p.z,yaw:this.root.rotation.y,dx:this.v.x/l,dz:this.v.z/l,speed:sp,strength:cl(sp/9)})}
  flinch(x,z,k=1){if(!this.dead)super.flinch(x,z,k*1.2)}
@@ -99,6 +103,7 @@ export class SmallWheel extends BrokenWheel{
   else if(S==='skid'){const q=cl(t/.32),y=this.swing*(1-(1-q)**2.2);r.rotation.y+=y-this.swung;this.swung=y;this.v.multiplyScalar(Math.exp(-dt*5.2));slide();this.lock=t<.30?1:0;at(1,.32,'grips',{cue:'stud',g:.5,r:1.1})}
   else if(S==='hop'){const s=t/.27;if(s<1)hop=.44*Math.sqrt(this.power)*4*s*(1-s);else{const u=(t-.27)/.09;hop=u<1?.05*4*u*(1-u):0;this.v.multiplyScalar(Math.exp(-dt*16))}slide();this.lock=s<1?1:0;if(s<1)this.spin+=this.F*this.kick*dt;at(1,.27,'lands',{cue:'thud',g:.45,r:1.45,strength:.5})}
   else if(S==='knock'){this.v.multiplyScalar(Math.exp(-dt*6.5));const [dx,dz]=slide();go=dx*sx+dz*sz;const y=1.5*this.side*this.power*(1-(1-cl(t/.4))**2);r.rotation.y+=y-this.swung;this.swung=y;at(2,.44,'steadies',{cue:'stud',g:.5,r:1})}
+  else if(S==='thrown'){/* where he is follows from the time alone, so it is the same however many pictures there are */const A=this.flight,T=A.T,far=s=>s<T?s:T+SLIDE.left*(1-Math.exp(-SLIDE.by*(s-T)))/SLIDE.by,d=far(t)-far(Math.max(0,t-dt));this.lock=1;this.carry(this.v.x*d,this.v.z*d);if(t<T){hop=Math.max(0,A.h+A.up*t-G/2*t*t);this.hold(()=>{this.tilt=A.tilt+(UP-A.tilt)*ease(t/T*1.15)+.30*Math.sin(t*9)*Math.sin(Math.PI*t/T);r.rotation.y+=A.round*dt});this.spin+=this.F*9*dt}else if(!this.fell)this.hold(()=>this.crash(1.1));else{const s=t-T;this.hold(()=>{this.tilt=UP-.22*Math.exp(-s*8)*Math.abs(Math.sin(s*17));r.rotation.y+=A.round*Math.exp(-s*6)*dt})}}
   else if(S==='fall'){this.v.multiplyScalar(Math.exp(-dt*(this.fell?10:3.4)));slide();this.hold(()=>r.rotation.y+=this.om0*dt*Math.exp(-t*4))}
   else if(S==='down'){/* stranded: he throws himself round on his hub */const T=this.len,n=[.18,.50,.76];let y=0,w=0;this.pull=0;n.forEach((a,i)=>{const q=(t-a*T)/.26;if(q>-.4&&q<1)this.pull=q<0?-.6*ease((q+.4)/.4):1-ease(q);if(q>0&&q<1){y=Math.max(y,(.20+i*.10)*Math.sin(Math.PI*q));w=(i%2?-1:1)*7*(1-q)}if(this.told===i&&q>0){this.told=i+1;this.emit('strains',{cue:'strain',g:.35+.1*i,r:1.35,pick:i})}});this.hold(()=>{this.tilt=UP-y;r.rotation.y+=w*dt})}
   else if(S==='rise'){const q=cl(t/W.rise),a=cl((q-.05)/.62),up=a*a*(1.9-.9*a),wob=q>.67?Math.exp(-(q-.67)*8)*Math.sin((q-.67)*24):0;this.pull=q<.12?-.7*ease(q/.12):1-ease((q-.6)/.3);this.hold(()=>{this.tilt=UP*(1-up)+.10*Math.sin(a*12)*(1-a)*a*2-.34*wob;const y=this.swing*ease(a)**.9;r.rotation.y+=y-this.swung;this.spin-=(y-this.swung)*Math.max(0,Math.sin(this.tilt));this.swung=y});if(q>.67&&!this.stood){this.stood=true;this.jar=1.1;this.fell=false;this.emit('stands',{cue:'thud',g:.45,r:1.4,strength:.5})}}
