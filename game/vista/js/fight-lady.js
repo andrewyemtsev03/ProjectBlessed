@@ -81,11 +81,12 @@ export class Mind extends Foe{
   if(f.phase===3&&!f.dead&&this.standing().length<2){f.lonely+=dt;if(f.lonely>5){f.lonely=0;this.raise()}}else f.lonely=0;this.wall()}
 
  /* ---- being hit ---- */
- hurt(dmg,x,z){const f=this.f,b=this.body,F=this.F;if(f.dead)return;if(f.state==='sleep')return this.wake();if(['wake','break','release'].includes(f.state)){this.snd.cue('crack',{g:.5});this.note('bite',{dmg:0});return}
-  const soft=f.state==='stagger'?W.soft.stagger:f.state==='spent'?W.soft.spent:1,was=f.hp,floor=f.phase<3?W.hp*(1-f.phase/3):0;f.hp-=dmg*soft;b.flinch(x,z,1);this.snd.cue('crack',{far:16,g:.9});this.note('bite',{dmg:dmg*soft,soft});
+ hurt(dmg,x,z){const f=this.f,b=this.body,F=this.F;if(f.dead)return;if(this.iced&&f.state==='sleep'){this.woke=true;return}if(f.state==='sleep')return this.wake();if(['wake','break','release'].includes(f.state)){this.snd.cue('crack',{g:.5});this.note('bite',{dmg:0});return}
+  const soft=f.state==='stagger'?W.soft.stagger:f.state==='spent'?W.soft.spent:1,was=f.hp,floor=f.phase<3?W.hp*(1-f.phase/3):0;f.hp-=dmg*soft;if(this.iced){if(f.hp>floor||f.phase<3){/* a phase ends when the ice does */f.hp=Math.max(f.hp,floor);this.woke=true;this.snd.cue('crack',{far:16,g:.9});this.note('bite',{dmg:dmg*soft,soft});b.setHealth(cl((f.hp-floor)/(W.hp/3)));return}this.iced=false}b.flinch(x,z,1);this.snd.cue('crack',{far:16,g:.9});this.note('bite',{dmg:dmg*soft,soft});
   if((was/W.hp*30|0)!==(Math.max(0,f.hp)/W.hp*30|0)){b.chip(7,x*2,z*2,1.4,3);b.tremble=1.6;this.snd.cue('shat',{g:.5,r:1.25})}
-  if(f.hp<=floor){f.hp=floor;if(f.phase<3){this.fx.mark(null);this.hush();this.enterState('break');this.snd.cue('wind',{r:.8});this.snd.cue('open',{g:.8,r:.85,far:22})}else return this.kill()}
+  if(f.hp<=floor){f.hp=floor;if(f.phase<3)this.breaks();else return this.kill()}
   b.setHealth(cl((f.hp-floor)/(W.hp/3)));void F}
+ breaks(){this.fx.mark(null);this.hush();this.enterState('break');this.snd.cue('wind',{r:.8});this.snd.cue('open',{g:.8,r:.85,far:22})}
  // fire ends no phase either: that takes a blow
  afire(dmg){const f=this.f;if(f.dead||['sleep','wake','break','release'].includes(f.state))return;const floor=f.phase<3?W.hp*(1-f.phase/3):0;f.hp=Math.max(Math.min(f.hp,floor+1),f.hp-dmg);this.body.setHealth(cl((f.hp-floor)/(W.hp/3)))}
  wake(){const f=this.f;this.enterState('wake');this.snd.cue('grind',{g:1.1,pick:0});this.raise(.5+R());f.mid1=false;if(!this.told.met){this.told.met=1;this.hud.caption('Our Lady of the Fallen Window','The saint of the Drowned Choir',4.2)}}
@@ -121,7 +122,7 @@ export class Mind extends Foe{
  wayOut(a,want){const f=this.f,x=f.x-this.O.C[0],z=f.z-this.O.C[1],s=Math.sin(a),c=Math.cos(a),b=x*s+z*c,m=ARENA.R-.4,q=b*b-(x*x+z*z-m*m);return Math.min(want,Math.max(.5,-b+Math.sqrt(Math.max(0,q))))}
 
  /* ---- one moment ---- */
- step(dt,raw){const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena,P=b.root.position;f.st+=dt;this.at.set(p.x,p.y+1.1,p.z);b.lookAt(this.at);if(f.dead)return this.drift(dt);
+ step(dt,raw){if(this.iced)return this.icy(dt,raw);const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena,P=b.root.position;f.st+=dt;this.at.set(p.x,p.y+1.1,p.z);b.lookAt(this.at);if(f.dead)return this.drift(dt);
   const S=f.state,low=this.low();let d=Math.hypot(p.x-f.x,p.z-f.z);const x0=P.x,z0=P.z;this.crashed=null;
   if(S==='sleep'){if(!low&&d<W.wake)this.wake()}
   else if(S==='stand'){const go=d>4.4;if(go!==(b.name==='walk'))this.act(go?'walk':'stand',{to:true})}
@@ -165,6 +166,13 @@ export class Mind extends Foe{
  // into stone. The one great opening of the fight
  crash({pillar:p,dir}){const f=this.f,F=this.F,X=this.fx,{x:s,z:c}=dir;F.go('stagger');f.clip='stagger';f.T=W.rush.crash;X.tell(null);X.mark(null);this.note('crash');this.fell(p,s,c,3.4);this.snd.cue('shat',{g:1.2,far:20});X.ripple({x:p.x,z:p.z,r:.8,R:8,v:15,k:1.4});X.sparks({x:p.x-s*.8,y:f.y+1.6,z:p.z-c*.8,n:30,v:6,up:4,T:.5});X.booms.push({x:p.x,y:f.y,z:p.z,r:.2,k:.8,R:18});this.punch(1.3);F.stop=Math.max(F.stop,.09);this.jolt(s,c,20);if(!this.told.crash){this.told.crash=1;this.hud.caption('She reels','Strike now. But there is one shadow less.',3.5)}}
 
+
+ /* ---- frozen (fight-foe.js): her light goes out, her tears and panes are gone or fall as broken glass. The pillars are the place's: they rise and sink meanwhile ---- */
+ ices(id){super.ices(id);const f=this.f,b=this.body,G=b.gaze;this.hush();f.seen=false;b.lit=b.warn=G.strength=G.warn=0;b.spinV=b.lampV=0;b.vel.fill(0);for(const s of [...b.shards])b.breakPane(s);b.tears.length=0}
+ // what is loose already falls on
+ icy(dt){const b=this.body,m=(this.inv??=new THREE.Matrix4()).copy(b.frame.matrixWorld).invert();b.loose.run(b,dt,m);b.bitsL.visible=b.bitsG.visible=b.loose.on;b.drops.run(b,dt,m);b.gold.visible=b.drops.on;this.stir(dt);return 0}
+ thaws(id){super.thaws(id);const f=this.f,S=f.state,floor=f.phase<3?W.hp*(1-f.phase/3):0;f.burnT=.6;f.volley=0;if(f.phase<3&&f.hp<=floor&&S!=='break')this.breaks();else if(['seat','raise','blaze','weep','coil','turn','waltz','glint','glance','aim','rush','loosen'].includes(S)){this.reel(.7)}else if(S==='sleep'&&this.woke)this.wake()}
+
  /* ---- the end of her ---- */
  drift(dt){const f=this.f,b=this.body,F=this.F;b.update(dt,{viewer:this.rig.cam});if(this.f!==f)return;f.x=b.root.position.x;f.z=b.root.position.z;f.y=this.arena.y(f.x,f.z)??f.y;if(f.st<1.6)this.jolt(pn(),pn(),5*f.st/1.6*this.near()*dt*30);if(f.st>3.3&&!(f.told2&1)){f.told2|=1;this.snd.cue('pour',{g:1.2,far:24})}if(f.st>3.4&&!(f.told2&2)){f.told2|=2;F.told.over=1;this.hud.caption(...this.words.over,9e9)}this.stir(dt)}
 
@@ -189,7 +197,7 @@ export class Mind extends Foe{
  attach(X){install(X);/* her pillars are props he can stand behind, seen from the camera: they open round him like any other (fight-look.js: blocks) */this.blocks=stage.stones.map(()=>({x:0,z:0,y:-90,r:1,h:0}));X.look?.blocks.push(...this.blocks);this.lamp1=this.body.live?.[1]}
  clear(){this.steps=0;if(this.fx?.calls)forget(this.fx)}
  // what is said anew every frame
- show(raw,dt){const f=this.f,b=this.body,X=this.fx,S=f.state,G=b.gaze,p=this.pos,F=this.F;X.runRings(dt);stage.stones.forEach((q,i)=>Object.assign(this.blocks[i],{x:q.x,z:q.z,r:q.r,y:q.up>0&&!q.go?q.y??f.y:-90,h:q.height*q.up}));this.hud.burn(f.dead?0:S==='stagger'?1-ease((f.st-3.05)/.25):S==='spent'?.45*(1-ease((f.st-2.45)/.25)):0);
+ show(raw,dt){const f=this.f,b=this.body,X=this.fx,S=this.iced?'':f.state,G=b.gaze,p=this.pos,F=this.F;X.runRings(dt);stage.stones.forEach((q,i)=>Object.assign(this.blocks[i],{x:q.x,z:q.z,r:q.r,y:q.up>0&&!q.go?q.y??f.y:-90,h:q.height*q.up}));this.hud.burn(f.dead?0:S==='stagger'?1-ease((f.st-3.05)/.25):S==='spent'?.45*(1-ease((f.st-2.45)/.25)):0);
   const at={x:f.x,y:f.y,z:f.z};X.tell(f.dead?null:S==='coil'?{...at,R:f.long?W.waltz.r:W.turn.r,p:cl(f.st/f.T)}:S==='waltz'?{...at,R:W.waltz.r,p:1}:S==='break'&&f.st<1.5?{...at,R:5,p:f.st/1.5}:null);
   X.mark(S==='aim'&&!f.dead?{...at,face:b.beamYaw,half:W.rush.w,r:0,R:f.far,p:cl(f.st/f.T)}:null);
   X.gaze(G.strength>.01||G.warn>.03?{x:G.origin.x,y:G.origin.y,z:G.origin.z,yaw:G.yaw,half:G.half,near:G.near,bx:f.x,bz:f.z,range:G.range,strength:G.strength,warn:G.warn,fan:G.fan,detached:G.detached,colour:G.colour,hits:!!f.seen,shades:this.shades()}:null);
