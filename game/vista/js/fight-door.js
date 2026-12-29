@@ -35,7 +35,7 @@ export class Mind extends Foe{
  wound(x,z,big,dmg,by,as){const f=this.f,F=this.F;if(!F.wound(x,z,{big,dmg,again:f.touched,as}))return false;f.touched=true;F.tow=null;this.note('hit',{by,hp:F.hp});return true}
 
  /* ---- being hit ---- */
- hurt(dmg,x,z){const f=this.f,b=this.body;if(f.dead)return;const soft=b.open>.4,was=this.fury;if(soft)dmg+=Math.max(1,Math.round(dmg*.5));f.hp-=dmg;this.note('bite',{dmg,soft});f.poise+=soft?1.6:1;f.pcool=2.6;b.flinch(x,z,1);
+ hurt(dmg,x,z){const f=this.f,b=this.body;if(f.dead)return;const soft=b.open>.4,was=this.fury;if(soft)dmg+=Math.max(1,Math.round(dmg*.5));f.hp-=dmg;this.note('bite',{dmg,soft});if(this.iced){if(f.hp>0){this.woke=true;return}this.iced=false}f.poise+=soft?1.6:1;f.pcool=2.6;b.flinch(x,z,1);
   if(f.hp<=0)return this.kill();if(!was&&this.fury)this.enrage();
   if(f.state==='sleep')this.knocked();else if(f.state==='home'){this.go('stalk');f.cool=.5}else if(f.poise>=W.grip&&!(f.firm>0)&&!['answer','wake','reel'].includes(f.state))this.burst()}
  enrage(){this.note('fury');this.showFury()}
@@ -62,7 +62,7 @@ export class Mind extends Foe{
 
  /* ---- one moment ---- */
  rest(t){this.go('stalk');this.f.cool=t+R()*.35}
- step(dt,raw){void raw;const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;F.tow=null;if(f.dead)return this.drift(dt);
+ step(dt,raw){if(this.iced)return this.icy(dt,raw);const f=this.f,F=this.F,p=this.pos,b=this.body,A=this.arena;f.st+=dt;F.tow=null;if(f.dead)return this.drift(dt);
   const S=f.state,c=b.ct,dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz),to=Math.atan2(dx,dz),off=turn(to,f.face),low=this.low(),fury=this.fury;f.cool=Math.max(0,f.cool-dt);f.firm=Math.max(0,f.firm-dt);if(f.pcool>0&&(f.pcool-=dt)<=0)f.poise=0;
   // his pace changes the moment he is furious, in the middle of a move too
   if(b.fury!==fury){const r=b.rush();b.fury=fury;if(Number.isFinite(b.len))b.len=b.t+(b.len-b.t)*r/b.rush()}
@@ -103,6 +103,12 @@ export class Mind extends Foe{
  thud(){const f=this.f,p=this.pos,x=p.x-f.x,z=p.z-f.z,d=Math.hypot(x,z)||1;if(d>W.stampR+.1||this.low())return;if(this.slip()){this.through();return}this.wound(x/d,z/d,1.3,W.stamp,'stamp','flung')}
  through(){const f=this.f;if(f.through)return;f.through=true;this.note('through')}
  block(p){const f=this.f,F=this.F,[HW,HD]=W.block,r=.36,[x,z]=this.local(p.x,p.z),qx=cl(x,-HW,HW),qz=cl(z,-HD,HD),ox=x-qx,oz=z-qz,d=Math.hypot(ox,oz);if(d>=r)return;let nx=x,nz=z;if(d<1e-4)nz=(z>=0?1:-1)*(HD+r);else{nx=qx+ox/d*r;nz=qz+oz/d*r}const was={x:p.x,z:p.z},[X,Z]=this.out(nx,nz);p.x=X;p.z=Z;if(!F.out)this.arena.keep(p,F.rule.R0,was);void f}
+
+
+ /* ---- frozen (fight-foe.js): the draught lets go, the light goes out. He is as solid as ever ---- */
+ ices(id){super.ices(id);const f=this.f,b=this.body;this.F.tow=null;f.caught=false;b.beam.on=false;b.beam.strength=0;if(b.live?.[1])b.live[1].up=0;this.mad=this.fury}
+ icy(){this.F.tow=null;if(!this.low()&&this.F.state!=='plunge')this.block(this.pos);return 0}
+ thaws(id){super.thaws(id);const f=this.f,S=f.state;if(['pull','kick','stamp','beam'].includes(S)){f.struck=f.through=false;this.go('stalk');f.cool=Math.max(f.cool,.6);this.act('idle')}else if(this.woke&&S==='sleep')this.knocked();else if(this.woke&&S==='home'){this.go('stalk');f.cool=.5}if(!this.mad&&this.fury)this.enrage()}
 
  /* ---- killed ---- */
  drift(dt){const f=this.f,b=this.body;if(f.over&&f.gone>=1)return;
@@ -203,7 +209,7 @@ export class Mind extends Foe{
  blaze(dt){const f=this.f,g=this.fx.g,k=f.gone;if(!(k>0&&k<1))return;const h=Math.sin(Math.PI*Math.min(1,k*1.15)),b=this.body,c=V(),at=()=>{c.set(pn()*1.2,.2+R()*3.7,pn()*.35).applyMatrix4(b.tip.matrixWorld);return c};
   for(let n=this.some('smoke',dt*46*h);n--;){const q=at();g.puff(q.x,q.y+.3,q.z,pn()*.3,1.1+R()*1.3,pn()*.3,1.3+R()*1.3,.28+R()*.38,.30,1)}for(let n=this.some('ember',dt*420*h);n--;){const q=at();g.bit(q.x,q.y,q.z,pn()*.9,1.2+R()*3.2,pn()*.9,.6+R()*1.4,.0028+R()*.0024,1,1.2)}
   if(!f.under)for(let n=this.some('ash',dt*50*h);n--;){const q=at(),y=this.fx.y(q.x,q.z);if(y!==null){g.bit(q.x,y+.025,q.z,0,0,0,1.6+R()*3.4,.010+R()*.014,3,.4);if(R()<.4)this.world.trail?.press(q.x,q.z,.28,.3)}}}
- show(raw,dt){const f=this.f,b=this.body,S=f.state,X=this.fx,c=b.ct;stage.shine?.step(raw>0?dt:0);this.hud.burn(f.dead?0:cl((b.open-.4)*8));if(dt<=0)return;if(f.dead){X.tell(null);X.mark(null);this.smoulder(dt);return this.blaze(dt)}
+ show(raw,dt){const f=this.f,b=this.body,S=f.state,X=this.fx,c=b.ct;stage.shine?.step(raw>0?dt:0);if(this.iced)return;this.hud.burn(f.dead?0:cl((b.open-.4)*8));if(dt<=0)return;if(f.dead){X.tell(null);X.mark(null);this.smoulder(dt);return this.blaze(dt)}
   X.tell(S==='stamp'&&c<.92?{x:f.x,y:f.y,z:f.z,R:W.stampR,p:cl(c/.92)}:null);const at={x:f.x,y:f.y,z:f.z,face:f.face};
   // where it will strike, on every stone: exactly the shapes of the rules
   /* a kick is short, and the one after it shorter still: its half of the floor is bright from the first moment, and while he sets his foot down it already shows where he would kick next */const leaf=(side,p)=>({...at,a:side<0?-1.2:-.16,b:side<0?.16:1.2,r:.45,R:W.kickR,p,k:1.9,lead:side*mix(-.16,1.2,cl(p*1.3-.3))}),then=S==='kick'&&c>=1.15?this.next():0;if(S==='kick'&&c<1.15)this.glint(dt,f.side,cl(c/.8));else if(then)this.glint(dt,then,.15);
