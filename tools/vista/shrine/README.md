@@ -21,17 +21,6 @@ Everything in `game/vista/assets/shrine/` comes from these scripts. Blender runs
 - The grey boxes are in the collection `placeholders` and are never exported.
 - Run at most two heavy Blender jobs at once, or memory runs out.
 
-## High-detail version for Unreal
+For close views of the browser meshes, run `"$BL" -b -P verify_mesh.py -- @terrain+rocks cliff tread`. Omit the @ filter to check all four visible mesh files against the anchors.
 
-`hi/` writes `unreal/Source/shrine/`. It needs steps 1 to 6 above, because it takes every placement from the finished browser scene.
-
-| Order | Command | Does |
-|---|---|---|
-| 1 | `$PY hi/20_textures.py $W <scans>,tiles` | textures, and height maps from the scans' normal maps. 8K sources go in `$W/dl8/<scan>/` |
-| 2 | `"$BL" -b -P hi/21_scans.py -- <scan> <levels> <near> <far>` | dense scans with that relief in the mesh |
-| 3 | `$PY hi/22_ground_core.py $W ground`, then `core` | finer ground, mountain cores with carved strata |
-| 4 | `"$BL" -b -P hi/23_stones.py`, then `$PY hi/20_textures.py $W stones` | full stone sculpts and their two 4K sets |
-| 5 | `"$BL" -b -P hi/24_export.py` | the `.gltf` files |
-| 6 | `"$BL" -b -P hi/25_verify.py -- hi @path+rocks start` | check and proof pictures. Without `@...` it loads everything and needs about 23 GB of memory |
-
-Scan settings used (levels, near, far): mountainside `2 1400000 600000`, namaqualand_cliff_02 `2 1450000 600000`, coastal_cliff_02 `0 1 950000`, rock_face_01 and rock_face_02 `2 420000 0`, boulder_01, namaqualand_boulder_03 and namaqualand_boulder_04 `1 210000 0`, rock_moss_set_01 `1 330000 0`, rock_moss_set_02 `1 310000 0`, namaqualand_stones_01 and namaqualand_rocks_01 `0 1000000 0`.
+[Archived prototype credits and licences](archived-credits.md)

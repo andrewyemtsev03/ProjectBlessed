@@ -1,8 +1,8 @@
 # Sound workshop of the Vista
 
 - `test.html` listening room with sliders. From the repository root: `npx --yes http-server . -p 8130 -c-1`, then http://127.0.0.1:8130/tools/vista/sound/test.html
-- `build.py` makes all files in `game/vista/snd/` and `unreal/Source/shrine/snd/` from the recordings in `sources.json` (archive.org item and file; save each as `<work>/dl/<key>.wav`). `python build.py <work> <repo> [group ...]`
-- `check.py` measures the finished files and writes `report.md`.
+- `build.py` makes all files in `game/vista/snd/` from the recordings in `sources.json` (archive.org item and file; save each as `<work>/dl/<key>.wav`). `python build.py <work> <repo> [group ...]`
+- `python check.py <work> <repo>` measures the browser MP3 files (including loop seams) and writes `report.md`.
 - `run-test.mjs` drives the listening room in a hidden, muted browser. `node run-test.mjs <folder with playwright-core installed> <out> [state fire events mix misuse]`
 
 The Sunken Crypt Choir has the same four: `choir.html` (listening room and demo), `build_choir.py <work> <repo> [group ...]` (makes `game/vista/snd/choir/`; the reverb is the group `room_ir`), `check_choir.py <work> <repo>` (writes `report-choir.md`) and `run-choir.mjs <folder with playwright-core installed> <out> [demo room]` (records `choir-demo.wav` and tests the room).
