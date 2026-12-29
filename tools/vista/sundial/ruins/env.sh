@@ -1,0 +1,3 @@
+# The work folder (raw meshes, bakes, previews) is never committed. PY: Python with numpy numba scikit-image pillow. BPY: Python with bpy 4.5. NM: node modules (gltf-transform, meshoptimizer, sharp). DL: CC0 photographs, list in game/vista/assets/sundial/ruins/CREDITS.md
+export W="${W:-A:/ProjectBlessed/tmp/agent127}" PY="${PY:-A:/ProjectBlessed/tmp/corin/venv/Scripts/python.exe}" BPY="${BPY:-A:/ProjectBlessed/tmp/ingrid/venv/Scripts/python.exe}" NM="${NM:-A:/ProjectBlessed/tmp/naima/node}" DL="${DL:-A:/ProjectBlessed/tmp/naima/dl}"
+export TEMP=$W TMP=$W TMPDIR=$W NUMBA_NUM_THREADS=10 OMP_NUM_THREADS=6 NUMBA_CACHE_DIR=$W/numba PYTHONDONTWRITEBYTECODE=1

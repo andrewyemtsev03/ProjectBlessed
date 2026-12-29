@@ -53,6 +53,22 @@ export class Foe{
  // is his bar to be seen
  shown(){const f=this.f;return!['sleep','home'].includes(f.state)&&!(f.dead&&f.st>1.4)}
 
+
+ /* ---- frozen solid (frost-bind.js), for as long as weapons.json says. id: which of his targets; most have one alone ---- */
+ // From ices to thaws his step() and show() give way: nothing of him moves, thinks, warns or strikes, and what was on its way to the hero is gone. A blow takes what it takes and nothing else (hurt); one that kills him melts him first, and he dies as ever.
+ // woke: he was struck meanwhile. thaws: what he was about to do is off, he begins anew, and the first of it warns like any other
+ ices(id){void id;this.iced=true;this.woke=false;this.poised=this.f.poise;this.up=this.aloft();this.drops=0;const X=this.fx;X.tell(null);X.mark(null);X.band(null);X.eye(null);this.hud.burn(0)}
+ // one moment in the ice. In the air he comes down as he is, like a stone
+ icy(dt,raw){void raw;const r=this.body.root;if(!(this.up>0))return 0;this.drops+=14*dt;const d=Math.min(this.up,this.drops*dt);this.up-=d;r.position.y-=d;r.updateMatrixWorld(true);return d}
+ thaws(id){this.melts(id);if(this.poised!==undefined)this.f.poise=this.poised}
+ // out of the ice and nothing more: he dies, or everything begins again
+ melts(id){void id;this.iced=false}
+ // how high over the ground he is just now, metres
+ aloft(){return 0}
+ // the body of that one, and which of the names freeze and thaw together
+ frame(id){void id;return this.body}
+ kin(id){return[id]}
+
  /* ---- asked by the show (fight-fx.js) ---- */
  // the show has been set up: find lamps, mark meshes
  attach(X){void X}
