@@ -43,6 +43,7 @@ Every blow goes through `Armed.land` in `js/weapons-fight.js`; one line there (`
     node tools/vista/dead/test.mjs [part ..]   what is always so about the horde: fights still leaves ends
     node tools/vista/dead/play.mjs [throws|fight] [--shots folder]   with real keys and buttons; throws prints the table of distances
     node tools/vista/dead/swings.mjs [start|ways|fight] [--shots folder]   the three on the bridge as the page opens and after R; which way and how far real strokes throw
+    node tools/vista/dead/sound.mjs [--out folder]   every recording that starts when one is struck and lands, and how much each of them rings
     node tools/vista/dead/stills.mjs [folder] [name ..]
     node tools/vista/dead/film.mjs out.mp4 [--strip sheet.jpg]
     (the tests open the page with `bag=0`: with the bag, a weapon given by hand from a script is taken out of his hand again)
