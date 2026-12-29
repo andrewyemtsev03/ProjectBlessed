@@ -18,7 +18,7 @@
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),other=h=>h==='l'?'r':'l',mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),unit=v=>{const l=Math.hypot(...v)||1;return v.map(c=>c/l)};
 export const HANDS=['l','r'];
 const SECONDS=['step','wind','hit','cut','dodge','move','flow','again','end'];
-import {CHAOS} from './chaos-weapon.js';
+import {CHAOS} from './chaos-weapon.js';import {gunStats} from './gun-affixes.js';
 // one move: what weapons.json says, and for the rest what the hero knows about the clip
 export function move(m,w,clip,last,grace=0){const d=clip||{},t=d.timing||{},rate=m.rate||1,/* the clip begun in its middle: everything comes that much sooner */from=m.from||0,hit=t.hit??d.events?.find(e=>e.name==='strike_hits')?.t??.2,dodge=t.dodge??hit+.06,s={step:d.lunge?.to??hit*.8,wind:t.wind??hit*.6,hit,cut:t.cut??hit+.045,dodge,move:t.move??dodge+.11,flow:d.flow_from??Math.max(dodge,hit+.09),again:d.again_from??t.chain??dodge+.17,end:t.end??d.seconds??.6};
  for(const k of SECONDS)s[k]=m[k]??Math.max(0,s[k]-from)/rate;return{...s,rate,from,clip:m.clip,known:!!clip,dir:m.dir??1,far:m.far??(last?0:s.again+.26),fade:m.fade??d.fade??(m.dir<0?.095:.07),damage:m.damage??w.damage,weight:m.weight??w.weight,stop:m.stop??w.stop,/* it sticks in the ground from the one moment to the other: nothing can follow before he has it out */buries:t.buries?(t.buries-from)/rate:0,frees:t.frees?(t.frees-from)/rate:0,burn:m.burn??w.burn??null,thick:m.thick??w.thick,glint:m.glint??w.glint??0,stand:m.stand??w.stand,steps:m.lunge??w.step,reach:m.reach??w.reach??(d.reach?d.reach+(w.grace??grace):0),arc:m.arc??w.arc??1.5}}
@@ -32,13 +32,15 @@ export function arsenal(json,clips={}){const W={};for(const [id,w] of Object.ent
 export function reaches(e,at,face,targets){const out=[];for(const g of targets){const dx=g.x-at.x,dz=g.z-at.z,d=Math.hypot(dx,dz),r=e.r??e.reach;if(d-g.r>r||g.y+g.h<at.y-.6||g.y>at.y+(e.up??1.8))continue;if(e.do==='cone'&&d>g.r+.35){const o=Math.atan2(dx,dz)-face;if(Math.abs(Math.atan2(Math.sin(o),Math.cos(o)))>e.arc+Math.asin(Math.min(1,g.r/d)))continue}out.push(g)}return out}
 
 export class TwoHands{
- constructor(kit,rnd=Math.random){this.kit=kit;this.rnd=rnd;this.things=[];this.n=0;this.l=this.hand();this.r=this.hand();this.two=null;this.queue=[];this.now=null;this.count=0;this.clock=0;this.time=null;this.refuses=null;/* (weapon) => may he not fire it now? Set by whoever knows his blood (weapons-fight.js) */this.answer=null;/* after a blow was caught: {left,by,weight} for the next strike */this.phrase=null;/* the clicks tapped at once out of a stand: {at,n} */}
+ constructor(kit,rnd=Math.random){this.kit=kit;this.rnd=rnd;this.things=[];this.n=0;this.stats=new WeakMap();this.l=this.hand();this.r=this.hand();this.two=null;this.queue=[];this.now=null;this.count=0;this.clock=0;this.time=null;this.refuses=null;/* (weapon) => may he not fire it now? Set by whoever knows his blood (weapons-fight.js) */this.answer=null;/* after a blow was caught: {left,by,weight} for the next strike */this.phrase=null;/* the clicks tapped at once out of a stand: {at,n} */}
  hand(){return{thing:null,next:0,mem:0,down:false,held:0,at:0,/* pressed when, and was that press half of a pair's move */t:-9,joined:false}}
 
  /* ---- what he holds, and what lies about ---- */
  put(id,at){if(!this.kit.weapons[id])throw Error('weapons: there is no '+id);const t={uid:++this.n,id,hand:null,at:{...at}};this.things.push(t);return t}
- // what that button strikes with: a weapon of the kit, or null
- arms(h){return this.two?this.kit.weapons[this.two]:this[h].thing?this.kit.weapons[this[h].thing.id]:null}
+ // what that button strikes with: a weapon of the kit, or null. A gun with bonuses of its own (thing.gunAffixes) is that weapon with them
+ arms(h){return this.two?this.kit.weapons[this.two]:this[h].thing?this.rolled(this[h].thing):null}
+ // reckoned once for each roll, and kept outside the thing: only the roll itself is ever saved
+ rolled(t){const w=this.kit.weapons[t.id],a=t.gunAffixes;if(!a||!w.scatter)return w;let q=this.stats.get(t);if(q?.a!==a)this.stats.set(t,q={a,w:gunStats(w,a)});return q.w}
  // the move of both hands: the pair as it is held (left+right), the other way round, or what any pair can do. Nothing with an empty hand
  pair(){const a=this.arms('l'),b=this.arms('r'),P=this.kit.pairs;if(!a||!b)return null;
   if(a.scatter||b.scatter)return{key:'independent',name:'Independent hands',kind:'independent',says:'Each hand acts separately.',stages:[]};

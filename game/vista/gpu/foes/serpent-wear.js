@@ -11,15 +11,18 @@ export class Wear{
    const m=mesh.material;
    if(!mesh.isMesh||!mesh.userData.own||!m?.again||mesh.name==='hero_sword')continue;
    const paint=m.userData.o.paint;
-   m.again({paint:q=>{paint?.(q);this.stains(q)}})
+   const wool=mesh.name==='hero_cape'||mesh.name==='hero_weave';
+   m.again({paint:q=>{paint?.(q);this.stains(q,wool)}})
   }
  }
- stains({al,ro,me,PN,N,n3}){
+ // wool: his red cloth, chosen while the shader is built. There the frost keeps
+ // to the folds even at full chill, so that the red never goes under.
+ stains({al,ro,me,PN,N,n3},wool){
   const grain=n3(PN.mul(5.4)).r.toVar(),fold=n3(PN.mul(.89)).g.toVar();
   const soot=smoothstep(.32,.68,fold.add(grain.sub(.5).mul(.5))).mul(this.char).toVar();
   al.mulAssign(soot.mul(-.84).add(1));ro.assign(mix(ro,float(.94),soot));
-  const ridge=grain.mul(.44).add(fold.mul(.56)).add(N.y.mul(.11)).toVar();
-  const rime=smoothstep(.84,1.09,ridge.add(this.ice.mul(.55))).mul(smoothstep(0,.35,this.ice)).toVar();
+  const ridge=grain.mul(wool?.25:.44).add(fold.mul(wool?.75:.56)).add(N.y.mul(.11)).toVar();
+  const rime=(wool?smoothstep(.86,.96,ridge.add(this.ice.mul(.18))):smoothstep(.84,1.09,ridge.add(this.ice.mul(.55)))).mul(smoothstep(0,.35,this.ice)).toVar();
   al.assign(mix(al,vec3(.30,.51,.67).mul(grain.mul(.65).add(.49)),rime.mul(.88)));
   ro.assign(mix(ro,float(.73),rime));me.mulAssign(rime.oneMinus())
  }
@@ -42,9 +45,11 @@ export class Wear{
   const sn=Math.sin(H.shown??H.yaw),cs=Math.cos(H.shown??H.yaw),at=bone=>this.p.setFromMatrixPosition(bone.matrixWorld).sub(H.p).multiplyScalar(H.modelScale||1).add(H.p);
   if(a.ice>.06){
    const p=at(H.b.Head),beat=(t%1.36)/1.36;
-   for(let i=fx.rate('exhale',beat<.39?48*a.ice:0,dt);i--;){
-    const v=1.75+R()*.85;
-    B.throw(MIST,p.x+.18*sn,p.y+.045,p.z+.18*cs,H.v.x*.38+sn*v+R()*.45-.225,.18+R()*.36,H.v.z*.38+cs*v+R()*.45-.225,.52+.24*R(),.22+.10*R())
+   // A thin stream out of the beak, strongest at first. It leaves low, so that
+   // it clears the mask when he looks into the camera, and opens as it slows.
+   for(let i=fx.rate('exhale',beat<.39?(16+26*a.ice)*(1.25-1.9*beat):0,dt);i--;){
+    const v=.7+R()*2.1-.9*beat;
+    B.throw(MIST,p.x+.24*sn,p.y+.01,p.z+.24*cs,H.v.x*.38+sn*v+R()*.6-.3,-.42+R()*.42,H.v.z*.38+cs*v+R()*.6-.3,.72+.50*R(),.17+.10*R())
    }
   }
   if(a.fire>0){

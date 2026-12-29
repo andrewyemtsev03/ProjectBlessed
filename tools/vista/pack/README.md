@@ -6,6 +6,7 @@ The rules are in `game/vista/js/fight-pack.js` (read the list at its top first),
 |---|---|
 | `node tools/vista/pack/jams.mjs [seed] [rounds]` | whether a thrown Wheel always rolls out again of where it came down: 800 throws all over the court, in Node, without the graphics card, a few seconds |
 | `node tools/vista/pack/test.mjs [rolls fair runs struck relics ends]` | what is always so: who rolls in time is never hit, never more than two at once, no hit that could not have been rolled through, they give up and go home, they never heal or sleep while he is in their court, both relics strike every one they reach, parry, fire, the end, R. One minute, no pictures |
+| `node tools/vista/pack/hand.mjs [seed] [--shots folder]` | the Hanged Man's Hand, out of the starter bag and with F: whom an arm holds lies still for about four seconds and hurts nobody, takes blows, gets up and warns again; one that dies, one that no arm took, R. Half a minute. `OLD=<a fight-pack.js>` plays another one's rules (`shots/hand-held.jpg`) |
 | `node tools/vista/pack/numbers.mjs --sets longsword --n 9` | how hard they are: four bots, from one who never rolls to one who is good at it. Sets: longsword and dagger (each with the torch), thornblade. One minute a set |
 | `node tools/vista/pack/play.mjs [--shots folder]` | the whole fight by the page's own clock with real keys and mouse |
 | `node tools/vista/pack/stills.mjs folder [--query time=21]` | the moments that count, from the game's camera |
