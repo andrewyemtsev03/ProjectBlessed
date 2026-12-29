@@ -227,6 +227,21 @@ export class Serpent{
        const u=lean*ss(BACK-5,KS,j);
        R.q[j*3]+=dx*u;R.q[j*3+2]+=dz*u
       }
+      // With both ends planted a skull looking back can tip over its
+      // root on the way down. Bow out along the root tangent while
+      // she rears, keeping room to turn over the coils.
+      // A lone head slides along the neck instead (drawDown).
+      if(this.heads[1-e].act!=='asleep'){
+       const a=N.base,back=Math.abs(wrap(a-Math.atan2(R.D.x,R.D.z)));
+       // Leave the space above the coil clear for the other neck
+       // when both have to descend from upper turns.
+       const room=1-ss(.5*GIRTH,2*GIRTH,Math.min(w.at(w.root(0),{}).l,w.at(w.root(1),{}).l));
+       const bow=4.5*room*ss(1.1,2.2,back),dx=Math.sin(a)*bow,dz=Math.cos(a)*bow;
+       for(let j=BACK+1;j<=KS;j++){
+        const u=ss(BACK,KS,j);
+        R.q[j*3]+=dx*u;R.q[j*3+2]+=dz*u
+       }
+      }
      }
      if(guided)this.drawDown(h)
     }}
