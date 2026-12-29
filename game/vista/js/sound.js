@@ -256,15 +256,15 @@ const KIND = {
   awning_fall:    { bus: 'detail', lufs: -21, ref: 5, far: 80, rate: .05, vary: 1, wet: .2, gap: .2 },
   stall_break:    { bus: 'detail', lufs: -17, ref: 6, far: 120, rate: .05, vary: 1, wet: .32, gap: .2 },
   // the ringers' gallery. The clock hardly varies: a machine does not
-  clock_tick:    { bus: 'detail', lufs: -26.5, ref: 6.5, far: 90, rate: .006, vary: .6, wet: .28 },
-  clock_tock:    { bus: 'detail', lufs: -26, ref: 6.5, far: 90, rate: .006, vary: .6, wet: .28 },
+  clock_tick:    { bus: 'detail', lufs: -24.5, ref: 6.5, far: 90, rate: .006, vary: .6, wet: .28 },
+  clock_tock:    { bus: 'detail', lufs: -24, ref: 6.5, far: 90, rate: .006, vary: .6, wet: .28 },
   clock_ratchet: { bus: 'detail', lufs: -25, ref: 6.5, far: 90, rate: .03, vary: 1,  wet: .28 },
   rope_creak:    { bus: 'detail', lufs: -33, ref: 5,   far: 50, rate: .08, vary: 2.5, wet: .25, gap: .42 },
   body_brushed:  { bus: 'detail', lufs: -33, ref: 3,   far: 35, rate: .08, vary: 2,   wet: .15, gap: .25 },
   body_struck:   { bus: 'detail', lufs: -25, ref: 4,   far: 45, rate: .06, vary: 1.5, wet: .2,  gap: .1 },
   body_knocks:   { bus: 'detail', lufs: -28, ref: 4,   far: 50, rate: .07, vary: 2,   wet: .28, gap: .2 },
   timber_settle: { bus: 'detail', lufs: -40, ref: 6,   far: 60, rate: .08, vary: 2.5, wet: .45, gap: 5 },
-  step_plank:    { bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .05, vary: 1.5, wet: .14 },
+  step_plank:    { bus: 'feet',   lufs: -26, ref: 4,   far: 40, rate: .05, vary: 1.5, wet: .14 },
   plank_creak:   { bus: 'feet',   lufs: -38, ref: 4,   far: 30, rate: .08, vary: 2.5, wet: .14, gap: 1.4 },
 };
 const SURFACE = { snow: 'step_snow', deepsnow: 'step_deepsnow', wetstone: 'step_wetstone', stone: 'step_stone', water: 'step_water' };
