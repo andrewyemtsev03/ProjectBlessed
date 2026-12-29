@@ -84,6 +84,13 @@ export async function body(S){const T=2048,src=await sharp(ROOT+'game/bell/body_
      const m=.10+l*.92,red=ss(.10,.24,r-g);r=m*mix(1.0,1.06,red);g=m*.90;b=m*mix(.80,.76,red);const br=ss(.55,.75,n)*.35;r*=1-br*.42;g*=1-br*.50;b*=1-br*.30;ro=.60+.2*(1-l)+(n2-.5)*.1}
    else{// cloth: old linen where it was pink, dried blood where it was red, leather and soot where it was dark
      const maroon=ss(.05,.13,(r-g)-(g-b)*.45)*ss(.46,.26,l),m=.022+l*.86;const R=m*1.05,G=m*.905,B=m*.745;r=mix(R,m*1.36+.012,maroon*.85);g=mix(G,m*.60,maroon*.85);b=mix(B,m*.52,maroon*.85);const di=ss(.42,.70,n);r*=1-di*.24;g*=1-di*.27;b*=1-di*.30;ro=mix(.66,.94,ss(.10,.30,l))+(n2-.5)*.1;if(k===5){const q=1-.80*ss(.10,.34,l);r*=q*(.8+.5*n);g*=q*(.7+.4*n);b*=q*(.7+.3*n);ro=.9}}
+   if(k===0){
+     // Smoke and wear have taken most of the dye out of his outer coat.
+     const light=.30*r+.59*g+.11*b,flax=.060+.54*light+.08*(n-.5)+.09*(n2-.5);
+     const wear=ss(.04,.25,light);
+     r=mix(r,flax*1.09,.85*wear);g=mix(g,flax*.96,.86*wear);b=mix(b,flax*.82,.86*wear);
+     ro=Math.max(ro,.79+.09*n2);
+   }
    C[i*3]=cl(r)*255;C[i*3+1]=cl(g)*255;C[i*3+2]=cl(b)*255;O[i*3]=ao*255;O[i*3+1]=cl(ro)*255;O[i*3+2]=me*255;}
  const up=async b=>S===T?b:sharp(b,{raw:{width:T,height:T,channels:3}}).resize(S,S,{kernel:'lanczos3'}).raw().toBuffer();const c=Buffer.from(await up(C)),o=Buffer.from(await up(O)),n0=await up(nor);
  // the normal picture is soft; what the colour knows of threads, cracks and stitches is raised out of it

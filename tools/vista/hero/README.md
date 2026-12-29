@@ -13,6 +13,7 @@
 | `strikes.mjs` | weapons in two hands: dagger and torch strikes, picking up, the left hand's way of carrying, and his own sword strikes in a mirror |
 | `weapons.mjs` | `assets/weapons/dagger.glb` and `longsword.glb`; run after `build.mjs` |
 | `twohand.mjs` | the Thorn-iron blade in both hands: how he carries it through every other clip (`two_*`), its six strikes, `pickup_two` |
+| `pistol.mjs` | Cinder Maw, one shot from either hand: `pistol_r`, `pistol_l` |
 | `thorn.mjs`, `thornshots.mjs` | `assets/weapons/thornblade.glb`, built after the approved picture (17 s); stills of it beside that picture, by a fire and in the dark |
 | `whip.mjs` | the blade between its strikes, from the game's own page: how fast its point goes, how far round him, whether it sinks into the ground or jumps, how far he leaves the middle of the picture (parts by name, a minute each half) |
 | `both.mjs` | checks the blade: `hold()`, the left fist on the hilt and the point over the ground in every gait and move, the strikes, the bury, picking up |
@@ -94,6 +95,14 @@ Left button `thorn_1..3`: wide sweeps, the third turns him once round. Right but
 - `thornlook.mjs` films it on gpu-weapons.html by the real rules and lays before and after under each other (`shots/thorn-*-before-after.jpg`: old row, new row).
 - Key `A` in a move sets the blade itself in the world: azimuth, height, roll. Its flat is what shows the branches; keep it towards the camera.
 - Glow: `item.glow` is the rules' (1 as it is), `item.swell` the clip's (record `flare`), `ITEMS.thornblade.glow` the look.
+
+## Cinder Maw, one shot
+
+`pistol_r` and `pistol_l`, 0.55 s. Level from .10 to .135, `strike_hits` (side right or left) at .12, highest at .19 (38 degrees up), back at his side by .5. Roll from .15, other hand from .22, walk from .26, same hand from .40. No lunge, no reach: a gun meets nothing with a point. The other hand keeps what it holds and only sways with the kick.
+
+- In the fist, the same in both hands: +Y of the socket up the grip, the bore towards +X, looking `RAKE` (25) degrees up from it, because the painted handle is raked. The item has to be turned by that about its own Z (`ITEMS.pistol` in held.js); without it he shoots 25 degrees into the ground. Change one, change both.
+- The aim is held a little past the shot: at 60 pictures a second the event is heard at .133, and the flash must still leave a level muzzle. `moves.mjs` checks that in both hands, standing and running, at 30, 60 and 144.
+- `shots/pistol-*.jpg` (with a stand-in for the gun): from the game's camera drawn close, running, a dagger in the left; from the front, the torch in the right.
 
 ## Both hands together, and the relics
 
