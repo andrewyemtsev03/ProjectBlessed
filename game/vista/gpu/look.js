@@ -1,5 +1,5 @@
 // How this version wants to be lit. place.js holds the numbers of the WebGL version; what differs here, and why, stands in this one file.
-// The light is worked out differently here: bounced light is traced (no gain needed), water is a layer of its own, the film curve bends bright fire toward gold. The picture to come near is unreal/Shots.
+// The light is worked out differently here: bounced light is traced (no gain needed), water is a layer of its own, the film curve bends bright fire toward gold.
 // body: how a flame looks in a mirror: half width, half height, brightness (what gives its light over its size), 1 = picture of the brazier's fire, 2 = of the torch, middle above the lamp in half heights
 // On the bridge the torch he carries has to win, or he throws no shadow there; at the graves and along the path the candles make the pools
 const bridge=([x,y])=>y>0&&x>-5.6&&x<5.6;
@@ -9,7 +9,7 @@ export function look(P){if(P.own)return{...P};const fire=[1,.40,.12],F=P.fires?.
   belt:P.belt&&{...P.belt,power:.35,range:1.6},
   torch:P.torch&&{...P.torch,power:38,color:[1,.40,.12],body:[.296,.518,24,2,.62],sparks:120},
   fires:(P.fires||[]).map(f=>({...f,embers:300})),
-  // the moon stands where Unreal has it: left of the camera and behind it, so that the rocks facing us get a cold side and a black one
+  // the moon stands left of the camera and behind it, so that the rocks facing us get a cold side and a black one
   sun:{...P.sun,dir:P.look.moonDir||[-.35,.62,.55],color:[.34,.62,1.0],power:1.0,soft:.05},clouds:{...P.clouds,dark:.60},
   fog:{...P.fog,color:[.0016,.0028,.0045],far:[.0009,.0020,.0032],bank:{...P.fog.bank,top:-5.6,soft:2.8,density:.62,size:9.5,color:[.0068,.0118,.0161],deep:[.0002,.0004,.0007],moon:.0052}},
   snow:{...P.snow,amount:.50,color:[.60,.625,.655]},

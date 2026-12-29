@@ -2,6 +2,7 @@
 // What frost, fire and steam do to the ground is worked out in js/serpent-air.js, for the fight as well as for the picture. Everything else follows from her own data and events.
 //   serpent.tell('struck',null,{x,y,z, k, nx,nz, power})   the one thing a fight has to say itself: his weapon landed on her there. k: her place along herself (serpent.near(x,z) gives all of it), nx,nz: away from her hide, power 0..1.5
 // The camera: the field widens the view a little while she is near (both heads belong into the picture), and much more while she wakes; he stays in its middle, and the wheel is his. rig.lens is where that happens (js/camera.js, js/fight-show.js)
+import {Wear} from './serpent-wear.js';
 import {frame} from '../frame.js';import {Gas,FILES as GAS} from './serpent-gas.js';import {Bits,FILES as BITS,SPARK,ICE,EARTH,DROP,RIME,ASH,LICK} from './serpent-bits.js';import {LONG} from '../../js/serpent-spine.js';import {Coat} from './serpent-coat.js';import {airOf} from '../../js/serpent-air.js';
 const R=Math.random,TAU=6.2832,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},pm=()=>R()*2-1;
 // her place along herself, 0 ice .. 1 fire, in the numbers a lane understands (field-lane.js): 0 leaves frost, .5 only lies there, 1 sets it alight
@@ -40,7 +41,9 @@ export class SerpentFx{
  dies(dt){const s=this.s;if(s.state!=='die')return;const b=s.body,[ice,fire]=s.front,at=z=>{const j=cl(Math.round(z/LONG*(s.count-1)),0,s.count-1)*4;return[b[j],b[j+1],b[j+2],b[j+3]]},B=this.bits,gone=ss(9.5,7.5,s.bt);
   if(ice>.2&&ice<LONG){const [x,y,z,r]=at(ice),g=s.ground(x,z);for(let i=this.rate('rimes',240*gone,dt);i--;){const a=R()*TAU;B.throw(R()<.25?ICE:RIME,x+Math.cos(a)*r+pm()*.3,y+Math.abs(Math.sin(a))*r,z+Math.sin(a)*r+pm()*.3,Math.cos(a)*(1+2*R()),.6+2*R(),Math.sin(a)*(1+2*R()),1.2+R(),.007+.016*R()*R(),g)}for(let i=this.rate('chill',4*gone,dt);i--;)this.gas.pop(x,y+.3,z,1.5,.42,3)}
   if(fire<LONG-.2&&fire>0){const [x,y,z,r]=at(fire),g=s.ground(x,z);for(let i=this.rate('burns',420*gone,dt);i--;){const a=R()*TAU;B.throw(R()<.1?ASH:SPARK,x+Math.cos(a)*r+pm()*.4,y+Math.abs(Math.sin(a))*r,z+Math.sin(a)*r+pm()*.4,Math.cos(a)*2*R()+pm(),1.5+3.5*R(),Math.sin(a)*2*R()+pm(),1.4+1.8*R(),.005+.008*R()*R(),g)}for(let i=this.rate('flares',7*gone,dt);i--;)this.gas.pop(x+pm()*.5,y+r*.6,z+pm()*.5,1.2+.5*R(),.75,2)}}
- falls(){this.jolt=Math.max(this.jolt,.7)}
+ falls({line,strength}){this.impact?.drop();
+  this.impact=this.f.lanes.add({samples:line.map(p=>[p.x,p.z,1,.5]),heavy:strength,t:0});
+  for(const p of line)this.dust(p.x,p.z,2.3,strength,Math.round(24*strength))}
  falls_still(){const s=this.s,b=s.body;for(const q of [.1,.35,.6,.88]){const j=Math.floor(q*s.count)*4;this.dust(b[j],b[j+2],3,.8,30)}this.wave(b[0],b[2],.4);this.jolt=1}
  recoils(e){if(e.head==='ice')this.sheds(26,.7);else this.crown(SPARK,120,1)}
  // she shakes her crown, scale on scale: rime and splinters fly out of the one, sparks out of the other
@@ -83,9 +86,12 @@ export class SerpentFx{
  cry(dt){const W=this.waves=this.waves.filter(w=>(w.r+=27*dt)<58);for(const w of this.waves)if(!w.told&&w.r>=0&&w.k>.7){w.told=true;const n=70;for(let i=0;i<n;i++){const a=i/n*TAU+R()*.1,x=w.x+Math.sin(a)*3,z=w.z+Math.cos(a)*3,g=this.s.ground(x,z);this.bits.throw(R()<.5?EARTH:ASH,x,g+.1,z,Math.sin(a)*(9+9*R()),1.5+3*R(),Math.cos(a)*(9+9*R()),1.4+R(),.012+.012*R(),g)}}const L=W.filter(w=>w.r>0).slice(-2);[frame.uShock,frame.uShockB].forEach((u,i)=>{const w=L[i];if(w)u.value.set(w.x,w.z,w.r,w.k*ss(58,34,w.r));else u.value.set(0,0,0,0)});
   /* the flames of the ring rear up when it reaches them */let up=0;for(const w of W){const d=Math.hypot(w.x,w.z),b=w.r-13.5;if(b>-2-d)up=Math.max(up,w.k*Math.exp(-Math.max(b,0)*.045))}this.flash*=Math.exp(-dt*.55);const S=this.s.state,to=(S==='dead'?.72:1)+1.0*Math.max(this.flash*.75,up*.8)+(S==='sleep'||S==='dead'?0:.10*this.s.anger);this.flare+=(to-this.flare)*(1-Math.exp(-dt*(to>this.flare?6:1.6)))}
  /* once the field knows its bodies */
- after(dt,t){this.cry(dt);this.loses(dt);this.bits.flush();this.eye(dt)}
+ after(dt,t){this.cry(dt);this.loses(dt);if(this.w.subject&&this.s.affliction)(this.wear??=new Wear(this.w.subject)).step(this,dt,t);this.bits.flush();this.eye(dt)}
  step(dt,t){const s=this.s,b=s.body,A=this.air,h=s.hero,d=q=>Math.hypot(q.pos.x-h.x,q.pos.z-h.z),n=d(s.heads.ice)<d(s.heads.fire)?s.heads.ice:s.heads.fire;A.step();this.coat.u.crown.value=this.stir;this.coat.step(dt);this.at={x:n.pos.x,y:s.ground(n.pos.x,n.pos.z),z:n.pos.z};const m=(s.count>>1)*4;this.at0=[b[m],b[m+2]];this.light(dt);if(this.woke>=0)this.woke+=dt;
   this.jolt*=Math.exp(-dt*2.6);this.gas.dust=cl(s.shiver*.9+(this.loud||0)*.3)*(s.state==='wake'||s.state==='die'?1:.35);
+  // A short outward push along the fallen neck. Neutral lane, no frost or embers.
+  const I=this.impact;if(I){I.t+=dt;if(I.t>.35||s.state!=='die'&&s.state!=='dead'){I.drop();this.impact=null}
+   else for(const q of I.samples)q[2]=1+1.6*I.heavy*ss(0,.22,I.t)}
   /* she is as heavy as she is: what lies on the ground presses the wheat flat, what is raised leaves it standing */this.lane.samples.forEach((q,i)=>{const j=Math.min(s.count-1,i*5),x=b[j*4],z=b[j*4+2],r=b[j*4+3],g=s.ground(x,z),k=j/(s.count-1),low=b[j*4+1]-r-g<.5&&j>3&&j<s.count-4;q[0]=x;q[1]=z;q[2]=low?r*1.06:0;const v=mark(k);q[3]=s.state==='sleep'?Math.min(v,.62):v});this.lane.off=!s.root.visible;
   this.strike.forEach((L,e)=>{const n=e?'fire':'ice',j=A.jet[n];L.off=!(j.to>j.from+.5);if(L.off)return;const f=Math.hypot(j.dx,j.dz)||1,dx=j.dx/f,dz=j.dz/f,hit=j.dy<0?(j.y-j.g-.9)/-j.dy*f:99,a=Math.max(j.from*f,hit),z=j.to*f;L.samples.forEach((q,i)=>{const l=a+(z-a)*(.12+.80*i/2);q[0]=j.x+dx*l;q[1]=j.z+dz*l;q[2]=z>a+.8?A.wide(j,l)*.72:0;q[3]=e})})}
 

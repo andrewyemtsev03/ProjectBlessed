@@ -1,4 +1,4 @@
-// node serpent.mjs [wake bite slam slamWide grip coil stomp breath steam sweep loop spent dead second death flames eye lost flee trapped leave over away arms parry moves heard shove fights]   The rules of the two-headed serpent, checked with bots (serpent-bot.js). Without names: all. Only the WebGPU page can draw her, so it asks for that page itself
+// node serpent.mjs [wake bite elements slam slamWide grip coil stomp breath ground steam sweep loop spent dead second death flames eye lost flee trapped leave over away arms parry moves heard shove fights]   The rules of the two-headed serpent, checked with bots (serpent-bot.js). Without names: all. Only the WebGPU page can draw her, so it asks for that page itself
 import {open,args} from './lib.mjs';import {fileURLToPath as P} from 'node:url';
 process.env.FIGHT_PAGE='gpu-fight.html';const J=JSON.stringify,T={},[o,names]=args({});let failed=0;
 // what everybody uses in the page
@@ -11,22 +11,56 @@ const run=(p,body)=>p.evaluate(`(async()=>{${HEAD}${body}})()`);
 T.wake=async(p,ok)=>{const r=await run(p,`F.reset([-.6,15.5,Math.PI]);F.log=[];F.auto=()=>[0,0];S.play(2);const o={still:s.state};let x=0;F.auto=()=>p.z>8?[0,-1]:[Math.sin(F.clock),0];const c=F.clock;let woke=null,where=0,fight=null,moved=0,l=p.z;const ev=[];const off=s.onEvent(e=>ev.push(e.name));S.play(20,()=>F.log.some(l=>l.k==='does'),()=>{F.hp=100-(100-F.hp);if(s.state==='wake'){if(woke===null){woke=F.clock;where=Math.hypot(p.x,p.z)}moved+=Math.abs(p.z-l)}l=p.z;if(s.state==='fight'&&fight===null)fight=F.clock});off();return{...o,where:+where.toFixed(1),wakes:+(fight-woke).toFixed(1),rest:+(F.clock-fight).toFixed(1),hp:F.hp,moved:+moved.toFixed(1),ev:ev.filter(e=>/up|open|scream$|moving|tremble/.test(e))}`);
  ok('she sleeps as long as he stays outside, and wakes when he crosses the ring',r.still==='sleep'&&r.where>12.6&&r.where<13.4,J(r));ok('the waking takes nine seconds, he walks about in it, and nothing hurts him before she has looked at him for two more',r.wakes>8&&r.wakes<9.5&&r.moved>2&&r.rest>2&&r.hp===100,J(r));ok('its beats come in order',r.ev.join()==='tremble,ice_head_up,ice_eyes_open,fire_head_up,fire_eyes_open,scream,moving',r.ev.join())};
 
-const headed=async(p,ok,n,lands,dmg,range,openFor,wide=true)=>{const r=await run(p,`const o={};for(const e of ['ice','fire']){const q=o[e]={},at=()=>{const h=s.heads[e],N=s.necks[h.e];return[N.x[0],N.z[0]]};S.at(-.6,9);const [hx,hz]=at(),b=s.necks[s.heads[e].e].base,X=hx+Math.sin(b)*${range},Z=hz+Math.cos(b)*${range},go=[ '${n}',{head:e}];q.d=+Math.hypot(X-hx,Z-hz).toFixed(1);const side=[Math.cos(b),-Math.sin(b)];q.stand=blow(go,X,Z);q.roll=[1,-1].map(k=>blow(go,X,Z,()=>s.heads[e].t>${lands-.2}&&s.heads[e].t<${lands}&&s.heads[e].act==='${n}'?roll(side[0]*k,side[1]*k):[0,0]).lost);
+const headed=async(p,ok,n,lands,dmg,range,openFor,wide=true)=>{const r=await run(p,`const o={};for(const e of ['ice','fire']){const q=o[e]={},at=()=>{const h=s.heads[e],N=s.necks[h.e];return[N.x[0],N.z[0]]};S.at(-.6,9);const [hx,hz]=at(),b=s.necks[s.heads[e].e].base,X=hx+Math.sin(b)*${range},Z=hz+Math.cos(b)*${range},go=[ '${n}',{head:e}];q.d=+Math.hypot(X-hx,Z-hz).toFixed(1);const side=[Math.cos(b),-Math.sin(b)];q.stand=blow(go,X,Z,undefined,4.5,${n==='bite'?1:0});q.roll=[1,-1].map(k=>blow(go,X,Z,()=>s.heads[e].t>${lands-.2}&&s.heads[e].t<${lands}&&s.heads[e].act==='${n}'?roll(side[0]*k,side[1]*k):[0,0]).lost);
    /* the opening */S.at(X,Z);s.play(...go);let t0=null,t1=null;F.auto=()=>s.heads[e].t>${lands-.2}&&s.heads[e].t<${lands}&&s.heads[e].act==='${n}'?roll(side[0],side[1]):[0,0];S.play(4.5,null,()=>{if(s.heads[e].open){t0??=F.clock;t1=F.clock}});q.open=+(t1-t0).toFixed(2);
    /* he rolls aside and strikes the head that lies there */for(let i=0;i<${wide?10:4}&&!(q.cuts>=${n==='bite'?2:1});i++){/* he may have rolled to the worse side: then he stands a step further over */S.at(X${wide?'+[0,.6,-.6][i%3]':''},Z);s.play(...go);const hp=M.life[e].hp;F.auto=S.hunter({miss:0});S.play(${lands}+${openFor}+.3);q.cuts=F.log.filter(l=>l.k==='bite'&&l.part==='open').length;q.took=Math.round(hp-M.life[e].hp);q.tries=i+1}}return o`);
- for(const e of ['ice','fire']){const q=r[e];ok(`${e}: who stands there takes ${dmg}, once`,q.stand.by.join()===n&&q.stand.lost===dmg,J(q));ok(`${e}: a roll to either side gets him out of it`,q.roll.every(v=>v===0),J(q.roll));ok(`${e}: then the head lies there for ${openFor} s`,Math.abs(q.open-openFor)<.15,q.open+' s');ok(`${e}: and he gets ${n==='bite'?'two strokes or more':'a stroke'} into it`,q.cuts>=(n==='bite'?2:1)&&q.took>=30,q.cuts+' strokes, '+q.took)}};
-T.bite=(p,ok)=>headed(p,ok,'bite',1.10,21,7,1.81);T.slam=(p,ok)=>headed(p,ok,'slam',1.33,25,6.5,1.22,false);
+ for(const e of ['ice','fire']){const q=r[e],amount=dmg[e]??dmg;ok(`${e}: who stands there takes ${amount}, once`,q.stand.by.join()===n&&q.stand.lost===amount,J(q));ok(`${e}: a roll to either side gets him out of it`,q.roll.every(v=>v===0),J(q.roll));ok(`${e}: then the head lies there for ${openFor} s`,Math.abs(q.open-openFor)<.15,q.open+' s');ok(`${e}: and he gets ${n==='bite'?'two strokes or more':'a stroke'} into it`,q.cuts>=(n==='bite'?2:1)&&q.took>=30,q.cuts+' strokes, '+q.took)}};
+T.bite=(p,ok)=>headed(p,ok,'bite',1.10,{ice:19,fire:16},7,1.81);T.slam=(p,ok)=>headed(p,ok,'slam',1.33,25,6.5,1.22,false);
 T.slamWide=(p,ok)=>headed(p,ok,'slam',1.33,25,6.5,1.22);
+
+T.elements=async(p,ok)=>{const r=await run(p,`const bite=(e,x,z)=>{S.at(x,z);s.play('bite',{head:e});F.auto=()=>[0,0];S.play(2.3)};
+ bite('ice',-.6,10);const speed=F.rule.SPEED;F.auto=()=>[1,0];const start=p.x;S.play(.32);const moved=p.x-start;F.input.queue('slash');S.play(.06);const rate=F.sw?.rate;S.play(3.4);const thaw=F.rule.SPEED;
+ bite('fire',0,6);const lit=M.burn;F.input.queue('dodge');S.play(.06);const out=F.state==='dodge'&&!M.burn,hp=F.hp;S.play(3);const saved=F.hp===hp;
+ bite('fire',0,6);S.play(3);return {speed,moved,rate,thaw,lit,roll:out,saved,ticks:burns('burn'),burn:M.burn,hp:F.hp}`);
+ ok('a cold bite slows running and swinging, then thaws',r.speed>3.2&&r.speed<3.3&&r.moved>.6&&r.rate===.7&&r.thaw===4.6,J(r));
+ ok('rolling extinguishes a fire bite and prevents further ticks',r.lit>0&&r.roll&&r.saved,J(r));
+ ok('an unattended burn ticks and expires',r.ticks===8&&!r.burn&&r.hp===74,J(r))};
 
 T.breath=async(p,ok)=>{const r=await run(p,`const o={};for(const e of ['ice','fire']){const q=o[e]={};S.at(-.6,9);const N=s.necks[s.heads[e].e],b=N.base,X=N.x[0]+Math.sin(b)*11.5,Z=N.z[0]+Math.cos(b)*11.5;S.at(X,Z);s.play('breath',{head:e,side:1});F.auto=()=>[0,0];let chill=0,slow=9,ground=0;S.play(5,null,()=>{chill=Math.max(chill,M.chill);slow=Math.min(slow,F.rule.SPEED);ground=Math.max(ground,M.ground[e==='ice'?'cold':'burning'](p.x,p.z))});Object.assign(q,{lost:100-F.hp,chill:+chill.toFixed(2),slow:+slow.toFixed(2),ground:+ground.toFixed(2)});
    q.other=M.ground[e==='ice'?'burning':'cold'](p.x,p.z);
    /* rolls through it, against the way it comes */S.at(X,Z);s.play('breath',{head:e,side:1});F.auto=S.hunter({miss:0});S.play(4.4);q.roll=F.log.filter(l=>l.by==='breath_'+e).length;
    /* and is gone after a while */S.play(16);q.gone=M.ground[e==='ice'?'cold':'burning'](X,Z)}
-   S.at(0,9);S.lay(0,9,3,false);F.auto=()=>[0,0];S.play(3);F.auto=()=>[Math.cos(F.clock*2)>0?1:-1,0];let far=0,l=p.x;S.play(1,null,()=>{far+=Math.abs(p.x-l);l=p.x});o.walk=+far.toFixed(2);S.at(0,18);S.lay(0,18,2,true);F.auto=()=>[0,0];S.play(3);o.burnt=burns('ground');M.ground.clear();M.chill=0;S.play(6);o.speed=F.rule.SPEED;return o`);
- ok('the fog takes a little and covers him with frost: he gets slow',r.ice.lost>=2&&r.ice.lost<=20&&r.ice.chill>.3&&r.ice.slow<4.4,J(r.ice));ok('the fire takes more',r.fire.lost>r.ice.lost/2&&r.fire.lost>=8&&r.fire.lost<=45,J(r.fire));ok('white ground under the one, burning ground under the other',r.ice.ground>.4&&r.fire.ground>.25&&r.ice.other<.2&&r.fire.other<.2,J(r));ok('through either he can roll with a scratch at most',r.ice.roll<=1&&r.fire.roll<=1,r.ice.roll+' '+r.fire.roll);ok('the ground gets over it',r.ice.gone<.1&&r.fire.gone<.1);ok('on cold ground he covers less than on dry',r.walk<3.9,r.walk+' m in a second');ok('burning ground takes 3 about every half second',r.burnt>=5&&r.burnt<=8,r.burnt+' times in 3 s');ok('and he is as quick as ever once it is off him',r.speed===4.6,''+r.speed)};
+   S.at(0,9);S.lay(0,9,3,false);F.auto=()=>[0,0];S.play(3);F.auto=()=>[Math.cos(F.clock*2)>0?1:-1,0];let far=0,l=p.x;S.play(1,null,()=>{far+=Math.abs(p.x-l);l=p.x});o.walk=+far.toFixed(2);F.auto=()=>[0,0];M.ground.clear();S.play(6);o.speed=F.rule.SPEED;return o`);
+ ok('the fog takes a little and covers him with frost: he gets slow',r.ice.lost>=2&&r.ice.lost<=20&&r.ice.chill>.3&&r.ice.slow<4.4,J(r.ice));ok('the fire takes more',r.fire.lost>r.ice.lost/2&&r.fire.lost>=8&&r.fire.lost<=45,J(r.fire));ok('white ground under the one, burning ground under the other',r.ice.ground>.4&&r.fire.ground>.25&&r.ice.other<.2&&r.fire.other<.2,J(r));ok('through either he can roll with a scratch at most',r.ice.roll<=1&&r.fire.roll<=1,r.ice.roll+' '+r.fire.roll);ok('the ground gets over it',r.ice.gone<.1&&r.fire.gone<.1);ok('on cold ground he covers less than on dry',r.walk<3.9,r.walk+' m in a second');ok('and he is as quick as ever once it is off him',r.speed===4.6,''+r.speed)};
+
+// Keep the timer test independent of wheat lifetime. Only the first case stops the air simulation.
+T.ground=async(p,ok)=>{const r=await run(p,`const A=M.ground,g=W.ground,stand=(z=18,r=2)=>{S.at(0,z);S.lay(0,z,r,true);F.auto=()=>[0,0]},stats=()=>({ground:burns('ground'),personal:burns('burn'),loss:100-F.hp});
+ stand();const frames=[];for(let i=0;i<180;i++){const hp=F.hp;M.earth(DT);if(hp!==F.hp)frames.push(i)}
+ const cadence={...stats(),frames,used:A.black(0,18),regular:frames.every((f,i)=>i===0?f===0:Math.abs((f-frames[i-1])*DT-g.every)<=DT+1e-6)&&F.log.filter(l=>l.by==='ground').every(l=>l.amount===3)};
+ stand();const wheat={initial:A.black(0,18),hotAfter:0,late:0,miss:0,ticks:[]};let prev=F.hp;
+ S.play(8,null,t=>{const x=p.x,z=p.z,out=A.black(x,z)>A.fuel(x,z)*g.out;
+  if(out){wheat.cut??=+t.toFixed(3);if(A.burning(x,z)>g.from)wheat.hotAfter++}
+  if(prev!==F.hp){wheat.ticks.push(+t.toFixed(3));if(out)wheat.late++;if(!M.flames(x,z))wheat.miss++;prev=F.hp}});
+ Object.assign(wheat,stats(),{used:A.black(0,18),heat:A.burning(0,18)});
+ const off={};for(const [name,z,r] of [['ring',9,2],['rim',18,.4],['unlit',18,2]]){
+  stand(z,r);if(name==='unlit')M.lit.fill(0);
+  const heat=A.burning(p.x,p.z);S.play(.8);off[name]={...stats(),heat}}
+ S.at(0,18);F.auto=()=>[0,0];const {touch}=await import('/vista/js/serpent-elements.js');touch(M,'fire');S.play(4.25);
+ return {cadence,wheat,off,coat:{...stats(),left:M.burn}}`);
+ const {cadence:c,wheat:w,off,coat}=r;
+ ok('fixed fire, damage timer only, 3 HP per tick over 3 s',c.used===0&&c.regular&&c.ground===7&&c.loss===21&&!c.personal,J(c));
+ ok('fresh wheat burns down naturally, then residual heat cannot hurt',w.initial===0&&w.used>.97&&w.heat<.05&&w.hotAfter>60&&!w.late&&!w.miss&&w.ground===4&&w.loss===12&&!w.personal,J(w));
+ ok('bare earth, a narrow rim and heat without a lit lane do no harm',Object.values(off).every(a=>a.heat>.3&&!a.ground&&!a.personal&&!a.loss),J(off));
+ ok('a mouth burn can tick on its own without ground damage',!coat.ground&&coat.personal===8&&coat.loss===12&&!coat.left,J(coat))};
 
 T.steam=async(p,ok)=>{const r=await run(p,`S.at(-.6,9);M.strike('cross');F.auto=()=>[0,0];let k=0;S.play(6,null,()=>{F.hp=100;k=Math.max(k,M.ground.steam(p.x,p.z))});const n=F.log.filter(l=>l.k==='steam').length;/* fire over frost, by itself */S.at(-.6,9);S.lay(5,5,2,false);const a=M.ground.cold(5,5);S.lay(5,5,2,true);S.play(.5);const st=M.ground.steam(5,5);M.ground.clear();M.ground.disc(p.x,p.z,5,o=>{M.ground.S[o]=3});S.play(.2);F.auto=()=>[1,0];S.play(.35);const sees=Math.hypot(M.lost.x-p.x,M.lost.z-p.z);return{n,a,st,sees}`);
- ok('both breaths at once make steam',r.n>=2,r.n+' bursts');ok('fire on frost: steam stands there',r.a>.8&&r.st>.3,J(r));ok('in it she looks where he was, not where he is',r.sees>.8,r.sees.toFixed(2)+' m')};
+ ok('both breaths at once make steam',r.n>=2,r.n+' bursts');ok('fire on frost: steam stands there',r.a>.8&&r.st>.3,J(r));ok('in it she looks where he was, not where he is',r.sees>.8,r.sees.toFixed(2)+' m');
+ const end=await run(p,`S.at(-.6,9);F.auto=()=>[0,0];const A=M.ground,kill=h=>{Object.assign(M.f,{head:h,part:'open'});M.hurt(99999,1,0)};
+ kill(s.heads.fire);M.wait=99;S.play(2.5);s.play('breath',{head:'ice'});S.play(4,()=>A.jet.ice.to>5);
+ const jet=A.jet.ice.to;A.disc(p.x,p.z,4,o=>{A.S[o]=3});kill(s.heads.ice);
+ const left=A.jet.ice.to;S.play(.5);const mid=A.steam(p.x,p.z);S.play(1.5);
+ return {jet,left,mid,steam:A.S.reduce((a,b)=>Math.max(a,b)),cold:A.C.reduce((a,b)=>Math.max(a,b))}`);
+ ok('last hit cuts the jet and the cloud fades over two seconds',end.jet>5&&!end.left&&end.mid>0&&end.mid<.95&&end.steam<.03&&end.cold<.03,J(end))};
 
 T.sweep=async(p,ok)=>{const r=await run(p,`const o={stand:[],roll:[],run:[]};for(let i=0;i<8;i++){const a=i/8*6.283,X=Math.sin(a)*4,Z=Math.cos(a)*4+6;const q=blow(['sweep'],X,Z);if(!q.by.length)continue;o.stand.push(q.lost);o.roll.push(blow(['sweep'],X,Z,S.hunter({miss:0}),2.3).by.filter(b=>b==='sweep').length)}return o`);ok('who stands in the way of it takes 16, once',r.stand.length>=2&&r.stand.every(v=>v===16),J(r.stand));ok('who rolls against it goes over her, seven times in eight',r.roll.filter(v=>v).length<=1,J(r.roll))};
 
@@ -48,20 +82,24 @@ T.second=async(p,ok)=>{const r=await run(p,`const o={};for(const k of ['bite','s
  S.at(-.6,9);delete M.hunt.ground;M.wait=0;Object.assign(M.f,{head:s.heads.ice,part:'open'});M.hurt(W.hp.ice*.6,1,0);F.auto=S.hunter({miss:0});const queue=F.input.queue;F.input.queue=()=>{};S.play(60,()=>false,()=>{F.hp=100});F.input.queue=queue/* as bots.js left it: it lets go of the button */;const does={};for(const l of F.log)if(l.k==='does')does[l.n]=(does[l.n]||0)+1;return{...o,does}`);
  for(const k of ['bite','sweep']){const q=r[k];ok('out of a '+k+': both heads rear and scream at once, more than a second long',q.scream<.6&&q.both>1&&q.up.every(v=>v>3)&&q.ends>2,J(q));ok('steam bursts out of her',q.steam>.6&&q.bursts>=3,J([q.steam,q.bursts]));ok('he walks about in it and nothing hurts him',q.hp===100&&q.walked>4&&q.free!=='hurt',J([q.hp,q.walked,q.free]));ok('then both breaths cross',q.cross!==null&&q.cross<5.5,q.cross+' s');ok('and she is quicker from then on',J(q.a)==='[1,1]'&&q.b[0]===2&&q.b[1]>1.1,J([q.a,q.b]))}ok('both strike at once and both breaths cross again',r.does.twin>0&&r.does.cross>0,J(r.does))};
 
-T.death=async(p,ok)=>{const result=await run(p,`const o=[];for(const [X,Z,e,stun] of [[-.6,9,0],[0,3,1],[4,-3,0],[-6,2,1],[2,5.5,0],[-.6,8,1,true],[3,7,0,true],[-5,-2,1,true],[-.6,9,0,true]]){
+T.death=async(p,ok)=>{const result=await run(p,`const o=[];for(const [X,Z,e,stun] of [[-.6,9,0],[0,3,1],[4,-3,0],[-6,2,1],[2,5.5,0],[-.6,8,1,true],[3,7,0,true],[-5,-2,1,true],[-.6,9,0,true],[3,9.8,0,'late'],[-3,9.8,1,'late'],[-.6,9,1,'grip'],[1,8,0,'grip'],[-.6,9,1,'bite'],[2,9,0,'slam'],[-4,7,1,'sweep'],[3,8,0,'sweep']]){
  S.at(X,Z);F.auto=()=>[0,0];const kill=h=>{Object.assign(M.f,{head:h,part:'open'});M.hurt(99999,1,0)};
  // S.play steps synchronously. Drain mutations between steps to catch even a replaced banner.
  const watch=new MutationObserver(()=>{}),wins=[];
  watch.observe(F.hud.r,{childList:true});
  const collect=()=>{for(const change of watch.takeRecords())for(const node of change.addedNodes)if(node.id==='serpent-victory')wins.push(s.state)};
- if(stun){M.thrown();S.play(1)}kill(s.heads[e]);S.play(stun?.7:2.5);collect();const first=wins.length;
+ if(stun===true){M.thrown();S.play(1)}kill(s.heads[e]);M.wait=99;S.play(stun===true?.7:2.5);
+ if(stun==='late'){M.thrown();S.play(1.1)}
+ if(stun==='grip'){M.thrown();s.down=null;const h=s.heads[1-e];Object.assign(h.o,{to:{x:h.pos.x,z:h.pos.z},held:1});S.play(1.5)}
+ if(['bite','slam','sweep'].includes(stun)){const h=s.heads[1-e];s.play(stun,{head:h.name});S.play(stun==='bite'?1.04/M.tempo:stun==='slam'?.82:1.35);if(h.act!==stun&&s.act!==stun)throw Error('missed '+stun)}
+ collect();const first=wins.length;
  const h=s.heads[1-e],start={...h.pos},ev=[],x=p.x,z=p.z,hp=F.hp,off=s.onEvent(v=>ev.push(v.name));
  kill(h);collect();const q={first,wins,at:s.state,over:F.over>0};let moved=0,rise=0,still=null;S.play(2,()=>false,()=>{collect();moved=Math.max(moved,Math.hypot(p.x-x,p.z-z));rise=Math.max(rise,h.pos.y-start.y);if(s.state==='dead')still??=s.body.slice()});off();
  const banner=F.hud.r.querySelector('#serpent-victory');
  const words=tag=>banner?.querySelector(tag)?.textContent;
  Object.assign(q,{end:s.state,ev:ev.join(' '),safe:F.hp===hp&&moved<.001,rise:+rise.toFixed(2),title:words('strong'),subtitle:words('span'),retry:words('small')});F.auto=()=>[0,1];S.play(3);collect();watch.disconnect();q.free=p.z-z>8;q.still=still&&still.every((v,i)=>s.body[i]===v);o.push(q)
  }F.auto=()=>[0,0];F.input.again=true;S.play(.3);const cleared=!document.querySelector('#serpent-victory');o.push([s.state,M.life.ice.hp,M.life.fire.hp,F.f.dead,M.phase,F.hp]);return {o,cleared}`);const {o:r,cleared}=result,e=r.pop();
- ok('both orders, standing and stunned: won and still within two seconds',r.every(q=>q.at==='die'&&q.over&&q.end==='dead'&&q.still),J(r.map(q=>[q.end,q.still])));ok('no rearing or staged events',r.every(q=>q.rise<.25&&q.ev==='dead'),J(r.map(q=>[q.ev,q.rise])));ok('no harm or forced movement, and he can walk over her',r.every(q=>q.free&&q.safe),J(r.map(q=>[q.safe,q.free])));
+ ok('both orders, standing and stunned: won and still within two seconds',r.every(q=>q.at==='die'&&q.over&&q.end==='dead'&&q.still),J(r.map(q=>[q.end,q.still])));ok('no rearing or staged events',r.every(q=>q.rise<.25&&q.ev==='head_dies falls dead'),J(r.map(q=>[q.ev,q.rise])));ok('no harm or forced movement, and he can walk over her',r.every(q=>q.free&&q.safe),J(r.map(q=>[q.safe,q.free])));
  ok('no victory for the first head',r.every(q=>q.first===0),J(r.map(q=>q.first)));
  ok('one victory only after the last head settles',r.every(q=>q.wins.length===1&&q.wins[0]==='dead'),J(r.map(q=>q.wins)));
  ok('the victory names the serpent and offers a restart',r.every(q=>q.title==='VICTORY'&&q.subtitle==='You slew the Two-Headed Serpent'&&q.retry==='Press R to face her again'),J(r.map(q=>[q.title,q.subtitle,q.retry])));
@@ -104,9 +142,41 @@ T.stomp=async(p,ok)=>{const r=await run(p,`const o=[];for(const [move,t] of [['c
 // harm on burning ground only while there are flames: against the picture of the fire on the card (field-lane.js), for one breath in the ring and one in the wheat
 T.flames=async(p,ok)=>{const r=await run(p,`const W0=VISTA.world,dev=W0.g.d,L=W0.own.lanes,A=M.ground,N=256,hf=v=>{const e=v>>10&31,f=v&1023;return(v>>15?-1:1)*(e?2**(e-15)*(1+f/1024):f/1024/16384)},o={};
  const read=async()=>{const b=dev.createBuffer({size:8192*1024,usage:9}),e=dev.createCommandEncoder();e.copyTextureToBuffer({texture:L.Q[1]},{buffer:b,bytesPerRow:8192},[1024,1024]);dev.queue.submit([e.finish()]);await b.mapAsync(1);const u=new Uint16Array(b.getMappedRange().slice(0));b.destroy();return u};
- for(const [n,X,Z] of [['ring',-.6,8],['wheat',-1,25]]){S.at(-.6,8);if(n==='wheat'){F.reset([X,Z,Math.PI]);M.told.met=1;s.ready();M.wait=99;s.move({mode:'chase'});M.hunt.ground=()=>{};F.auto=G=>{G.hp=100;G.safe=9;return[0,0]};S.play(14,()=>s.dist(s.heads.fire)<9)}s.move({mode:'still'});F.auto=G=>{G.hp=100;G.safe=9;return[0,0]};A.clear();L.clear();await PLAY(.1);s.play('breath',{head:'fire'});const q=o[n]={harm:0,bare:0,old:0,oldbare:0,last:0,late:0};const t0=s.t;
-  for(let k=0;k<36;k++){await PLAY(.25);const g=await read();for(let j=0;j<N;j++)for(let i=0;i<N;i++){const c=j*N+i;if(A.B[c]<.25)continue;const x=(i+.5-128)*.5,z=(j+.5-128)*.5,now=M.flames(x,z)>0,was=A.burning(x,z)>.3;if(!now&&!was)continue;if(was&&Math.hypot(x,z)<11.9){q.bareold=(q.bareold||0)+1;if(now)q.earth=(q.earth||0)+1}let m=0;for(let v=-5;v<6;v+=2)for(let u=-5;u<6;u+=2){const a=Math.round((x+64)*8+u),b=Math.round((z+64)*8+v);if(a>=0&&b>=0&&a<1024&&b<1024)m=Math.max(m,hf(g[(b*1024+a)*4+2]))}/* drawn like that: lane-fire.wgsl */{const t=Math.max(0,Math.min(1,(Math.hypot(x,z)+.6-11.9)/1.8));m*=t*t*(3-2*t)}const bare=m<.26&&A.blast(x,z).fire<.05;if(now){q.harm++;if(bare)q.bare++;q.last=Math.max(q.last,s.t-t0)}if(was){q.old++;if(bare)q.oldbare++}}}}return o`);
- ok('on the bare earth of the ring nothing burns him when the breath is over',!r.ring.earth&&!r.wheat.earth&&r.wheat.bareold>100,J(r));{const q={};for(const k in r.ring)q[k]=r.ring[k]+(r.wheat[k]||0);ok('in the wheat: where burning ground hurts there are flames ('+(100-100*q.bare/q.harm).toFixed(0)+' in 100; before this rule '+(100-100*q.oldbare/q.old).toFixed(0)+')',q.harm>100&&q.bare/q.harm<.05,J(q))}};
+ // Compare with the flame shader's ground heat (tPass.z), not the airborne jet or the coat.
+ const heat=(g,x,z)=>{let best=0;for(let b=Math.floor((z+64)*8)-5;b<=Math.floor((z+64)*8)+5;b++)for(let a=Math.floor((x+64)*8)-5;a<=Math.floor((x+64)*8)+5;a++){
+  const X=(a+.5)/8-64,Z=(b+.5)/8-64;if(Math.hypot(X-x,Z-z)>.6||a<0||b<0||a>=1024||b>=1024)continue;
+  const t=Math.max(0,Math.min(1,(Math.hypot(X,Z)-11.9)/1.8));best=Math.max(best,hf(g[(b*1024+a)*4+2])*t*t*(3-2*t))
+ }return best};
+ for(const [n,X,Z] of [['ring',-.6,8],['wheat',5.22,12.33]]){
+  S.at(X,Z);F.auto=()=>[0,0];A.clear();L.clear();await PLAY(.1);s.play('breath',{head:'fire',side:1});
+  const q=o[n]={harm:0,bare:0,jetOnly:0,ringHeat:0,earth:0,ticks:[],late:0,personal:0,alone:0,jet:0};
+  for(let k=1;k<=540;k++){
+   const start=F.log.length;VISTA.frames(1,DT);
+   let hit=false;for(const l of F.log.slice(start))if(l.k==='burn'){
+    if(l.by==='ground')hit=true;
+    if(l.by==='breath_fire')q.jet++;
+    if(l.by==='burn'){q.personal++;if(!M.flames(p.x,p.z)&&!A.blast(p.x,p.z).fire)q.alone++}
+   }
+   if(!hit&&k%15)continue;const g=await read();
+   if(hit){const x=p.x,z=p.z,hot=L.hot.get(Math.floor(x/1.2)+','+Math.floor(z/1.2));
+    q.ticks.push({t:+(k*DT).toFixed(3),heat:heat(g,x,z),active:hot?.now>=.05});
+    if(A.black(x,z)>A.fuel(x,z)*W.ground.out)q.late++
+   }
+   if(k%15)continue;
+   for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+    if(A.B[j*N+i]<.25)continue;
+    const x=(i+.5-128)*.5,z=(j+.5-128)*.5,now=M.flames(x,z)>0;
+    if(Math.hypot(x,z)<11.9&&A.burning(x,z)>.3){q.ringHeat++;if(now)q.earth++}
+    // New ignition can precede the rising lane flame while the damaging jet is still there. Count it separately, never as proof for a tick.
+    if(now){q.harm++;if(heat(g,x,z)<.26){if(A.blast(x,z).fire>=W.breath.from)q.jetOnly++;else q.bare++}}
+   }
+  }
+ }return o`);
+ const {ring:a,wheat:b}=r;
+ ok('a real breath crosses bare earth without ground damage',a.ringHeat>100&&!a.earth&&!b.earth&&!a.ticks.length,J(a));
+ ok('each wheat tick has an active flame at his feet and stops before burnout',b.ticks.length>0&&b.ticks.every(t=>t.active&&t.heat>=.26)&&!b.late,J(b));
+ ok('personal burn continues after both jet and ground danger pass',b.jet>0&&b.alone>0,J(b));
+ ok('outside the damaging jet every dangerous cell overlaps ground flame heat',a.harm+b.harm-a.jetOnly-b.jetOnly>100&&!a.bare&&!b.bare,J(r))};
 
 // the camera stays, so her heads have to: none hangs between the eye and him for long. And in whole fights he is never inside her
 T.eye=async(p,ok)=>{const r=await run(p,`const cam=M.rig.cam,H2=Math.tan(cam.fov*Math.PI/360),/* how much of the picture this head and its neck cover */share=h=>{const c=cam.position,B=s.body,n=s.count,d=[p.x-c.x,p.y+1-c.y,p.z-c.z],l=Math.hypot(...d);let a=0;for(let k=0;k<60;k+=4){const j=(h.e?n-1-k:k)*4,z=((B[j]-c.x)*d[0]+(B[j+1]-c.y)*d[1]+(B[j+2]-c.z)*d[2])/l;if(z>.8)a+=(B[j+3]*1.35/z/H2)**2*.35}return a/1.78};const L=[];let secs=0,inn=0,most=0,cur=[0,0],big=[0,0],from=['',''];for(let k=0;k<${o.n||4};k++){F.reset([-.6,15,Math.PI]);F.log=[];F.auto=S.hunter({miss:.15});cur=[0,0];secs+=S.play(300,()=>F.fallen||F.over,()=>{for(const h of s.heads){/* a head that lies there for his blade is no harm, nor a small far one: one that takes a fifth of the picture is (lower than that, her hide opens round him) */const a=M.before(h)&&!M.lies(h)?share(h):0;if(a>.2){if(!cur[h.e]){from[h.e]=h.act;big[h.e]=0}cur[h.e]+=DT;big[h.e]=Math.max(big[h.e],a)}else if(cur[h.e]){L.push([+cur[h.e].toFixed(2),from[h.e],+big[h.e].toFixed(2)]);cur[h.e]=0}}const d=deep();if(d>.15)inn++;most=Math.max(most,d)});await new Promise(r=>setTimeout(r))}L.sort((a,b)=>b[0]-a[0]);return{secs:Math.round(secs),long:L.filter(l=>l[0]>.6).length,L:L.slice(0,6),inn,most:+most.toFixed(2)}`);
@@ -146,11 +216,24 @@ T.moves=async(p,ok)=>{const r=await p.evaluate(`(async()=>{${HEAD}const o={};con
 // one stroke that meets her is one sound: her own (serpent-sound.js), and no "struck" of the fight beside it. Not counted: the torch through the air (flare) and the accent of a critical blow that every enemy has (crit)
 T.heard=async(p,ok)=>{/* the click that wakes the sound falls on the picture of the fight, below the row of the enemies' names: in a small window that row covers the top of it, and a click there opens another fight. Playwright refuses if anything lies over the canvas at that spot */const here=()=>p.evaluate(()=>({url:location.href,same:window.HEARD===1,enemy:new URLSearchParams(location.search).get('enemy'),heads:['ice','fire'].filter(k=>window.FIGHT?.him?.s?.heads?.[k]).length,sound:!!(window.FIGHT?.snd.c&&FIGHT.him.voice?.c)})),at=await p.evaluate(()=>{window.HEARD=1;const c=document.querySelector('#view').getBoundingClientRect(),n=document.querySelector('#foes').getBoundingClientRect();return{x:Math.round(c.width/2),y:Math.round((Math.max(n.bottom,c.top)+c.bottom)/2-c.top)}}),was=await here();await p.locator('#view').click({position:at});await p.waitForFunction(()=>window.HEARD!==1/* another page: said below */||FIGHT.snd.c&&FIGHT.him.voice.c||(VISTA.frames(1,1/60),false),null,{timeout:15000});const still=q=>q.same&&q.url===was.url&&q.enemy==='serpent'&&q.heads===2&&q.sound,now=await here();ok('the click wakes the sound and the serpent’s fight stays',still(now),J([at,now]));if(!still(now))return;const r=await p.evaluate(`(async()=>{${HEAD}const o={},vp=M.voice.play,sp=F.snd.play;let on=null;M.voice.play=function(n,...a){if(on&&/^(wound|hide)_/.test(n))on.hers++;return vp.call(this,n,...a)};F.snd.play=function(n,...a){if(on&&!/swing|swish|heave|step|tread|roll|breath|grunt|cloth|flare|crit|^thorn(bury|free)/.test(n))on.more[n]=(on.more[n]||0)+1;return sp.call(this,n,...a)};
  for(const [k,[l,w]] of Object.entries(${J({...PAIRS,torches:['torch','torch']})})){EQUIP(l,w);const q=o[k]={met:0,hers:0,more:{}};for(const part of ['open','skull']){S.at(-.6,10);const h=s.heads.fire;if(part==='open'){M.life.fire.hp=1e5;s.play('bite',{head:'fire'});S.play(1.64);M.turned[1]=7}F.log=[];BOTS.way='both';F.auto=G=>{G.hp=100;const f=G.f;if(f.near>.85+f.hide)return S.go(G,f.x,f.z);BOTS.hit(G);return[0,0]};on=q;S.play(6);on=null;q.met+=F.log.filter(l=>l.k==='strike').length}await new Promise(r=>setTimeout(r))}
- M.voice.play=vp;F.snd.play=sp;BOTS.way='r';EQUIP('torch','longsword');return o})()`);for(const k in r)ok(k+': every stroke that meets her is heard once',r[k].met>2&&r[k].hers===r[k].met&&!Object.keys(r[k].more).length,J(r[k]));const end=await here();ok('and she is still the enemy at the end',still(end),J(end))};
+ M.voice.play=vp;F.snd.play=sp;BOTS.way='r';EQUIP('torch','longsword');return o})()`);for(const k in r)ok(k+': every stroke that meets her is heard once',r[k].met>2&&r[k].hers===r[k].met&&!Object.keys(r[k].more).length,J(r[k]));
+ const deaths=await run(p,`const out=[];for(const first of [0,1]){
+  S.at(-.6,10);F.auto=()=>[0,0];const V=M.voice,h=s.heads[1-first],kill=h=>{Object.assign(M.f,{head:h,part:'open'});M.hurt(99999,1,0)};
+  const t=s.t;V.log.length=0;kill(s.heads[first]);M.wait=99;S.play(2.5);
+  const final=s.t;let low,land,win;const off=s.onEvent(e=>{if(e.name==='falls'){low=h.low;land=s.t}});
+  kill(h);S.play(3,()=>false,()=>{if(M.victory)win??=s.t});off();
+  const a=V.log.filter(q=>/^(die_|falls$|last$)/.test(q[1]));
+  out.push({order:a.map(q=>q[1]).join(' '),onHit:Math.abs(a[0]?.[0]-t)<.001&&Math.abs(a[1]?.[0]-final)<.001,
+   low,contact:land-final,fall:a[2]?.[0]-final,victory:win-final})
+ }return out`);
+ for(const [i,d] of deaths.entries()){
+  ok('one cry per head on its own killing blow, one landing and one last breath',d.order===(i?'die_fire die_ice':'die_ice die_fire')+' falls last'&&d.onHit,J(d));
+  ok('fall at chin contact, dust falling before victory',d.low<.38&&d.contact>.4&&Math.abs(d.contact-d.fall)<.001&&d.victory-d.contact>=.45,J(d))}
+ const end=await here();ok('and she is still the enemy at the end',still(end),J(end))};
 
 T.shove=async(p,ok)=>{const r=await run(p,`const o={in:0,n:0,moved:0};S.at(-.6,9);delete M.hunt.ground;M.wait=.5;F.auto=G=>{G.hp=100;/* leans against her */const q=s.near(p.x,p.z),k=(G.clock%3)<2?-1:1;if(F.cd<=0&&Math.random()<.05)F.input.queue('dodge');return[q.nx*k,q.nz*k]};let side=null;S.play(40,null,()=>{const q=s.near(p.x,p.z);o.n++;if(q.d<-.12&&s.act!=='sweep'&&F.state!=='dodge'&&!M.climb&&!s.spent/* over her back he may */)o.in++;if(!(Math.abs(p.x)<60))o.nan=1});return{...o,shoved:F.log.filter(l=>l.k==='shoved').length}`);ok('he does not get into her, however he leans and rolls',r.in/r.n<.03&&!r.nan,J(r));ok('and she pushes him aside when she comes',r.shoved>2,r.shoved+' times')};
 
 T.fights=async(p,ok)=>{const r=await run(p,`const o=[];for(let i=0;i<${o.n||6};i++){F.reset([-.6,15,Math.PI]);F.log=[];const c=F.clock,kinds=new Set();F.auto=S.hunter({miss:i&1?.12:0});S.play(400,()=>F.fallen||F.over,()=>{const l=F.log[F.log.length-1];if(l?.k==='does')kinds.add(l.n)});o.push([F.over?'won':F.fallen?'lost':'time',Math.round(F.clock-c),Math.round(M.f.hp),F.hp,[...kinds].length]);await new Promise(r=>setTimeout(r))}return o`);ok('every fight comes to an end',r.every(q=>q[0]!=='time'),J(r));ok('she can be beaten',r.some(q=>q[0]==='won'));ok('a won fight takes minutes, not moments',r.filter(q=>q[0]==='won').every(q=>q[1]>75),J(r.filter(q=>q[0]==='won').map(q=>q[1])));ok('she does more than one thing',r.some(q=>q[4]>=6))};
 
-const L=names.length?names:Object.keys(T),g=await open({quiet:true,size:'320x180',query:'enemy=serpent'});try{await g.p.addScriptTag({path:P(new URL('serpent-bot.js',import.meta.url))});await g.p.evaluate(()=>SNAKE.lean());for(const n of L){const t=Date.now(),out=[],ok=(w,y,m='')=>{if(!y)failed++;out.push(`  ${y?'ok  ':'FAIL'} ${w}${m?' ('+m+')':''}`)};try{await T[n](g.p,ok)}catch(e){ok('ran through',false,e.message.slice(0,500))}console.log(`${n} ${((Date.now()-t)/1e3).toFixed(0)} s\n`+out.join('\n'))}}finally{await g.close()}
+const L=names.length?names:Object.keys(T),g=await open({quiet:true,size:'320x180',query:'enemy=serpent'});try{await g.p.addScriptTag({path:P(new URL('serpent-bot.js',import.meta.url))});if(!L.every(n=>n==='flames'))await g.p.evaluate(()=>SNAKE.lean());for(const n of L){const t=Date.now(),out=[],ok=(w,y,m='')=>{if(!y)failed++;out.push(`  ${y?'ok  ':'FAIL'} ${w}${m?' ('+m+')':''}`)};try{await T[n](g.p,ok)}catch(e){ok('ran through',false,e.message.slice(0,500))}console.log(`${n} ${((Date.now()-t)/1e3).toFixed(0)} s\n`+out.join('\n'))}}finally{await g.close()}
 const e=g.errors.filter(e=>!/404/.test(e));if(e.length){failed++;console.log('FAIL no errors in the browser: '+e[0])}console.log(failed?failed+' FAILED':'all passed');process.exit(failed?1:0);

@@ -68,6 +68,12 @@
 //   There state.hour (0..24, default 16) is the time of day: noon is nearly silent, evening windy, night cold and wide with more of the far wall in it. Nothing is wet: drip() does
 //   nothing. footstep() takes 'sand' | 'paving' | 'slab' | 'rubble'; anything else becomes the ground that lies there. This echo is two: the far wall, and the arcades close by.
 //
+//   room, for 'ringers' (the ringers' gallery), all optional, positions as above:
+//     center, radius   the middle of the planks and how far they reach. Default [0,0,0] and 10        height   where the ropes go through the ceiling. Default 7.6
+//     shutters         [pos] the shut windows, the only way the wind is heard. Default two north, two east, two west
+//     arch, passage    [x] west of the first is the landing and the stair, west of the second the passage: the room is heard from outside there. Default -10.5 and -18.5
+//   There state.wind is the night outside, nothing is wet and drip() does nothing. The clock and the dead only sound when the game says so. footstep() takes 'wood'; anything else is the stone of the stair.
+//
 // Methods:
 //   start()            call inside a click or key handler. Returns a promise that resolves when everything is loaded. Safe to repeat.
 //   update(dt, state)  safe to call before start()
@@ -82,6 +88,7 @@
 //                                  in the glassworks: 'shard' 'bottle' 'slate' 'pipes' 'tick' 'settle' (a kiln) 'sizzle' 'puff' (steam) 'thunder'
 //                                  in the ossuary: 'earth' 'grit' 'shift' (a bone) 'creak' (a root) 'tick' 'breath' (a lamp) 'glass' (a jar warms) 'moth'
 //                                  in the court: 'snap' 'flap' (cloth) 'creak' (a pole) 'tick' (hot wood) 'pebble' 'rock' (far off) 'grunt' 'hiss' 'shake' (a vulture)
+//                                  in the ringers' gallery: 'clock_tick' 'clock_tock' 'clock_ratchet' 'rope_creak' 'body_brushed' 'body_struck' 'body_knocks', and 'settle' (old timber)
 //   shatter(kind, {pos, weight})   things that break, only when the game says so. In the glassworks: 'flask' 'bottle' 'carboy' 'rack' 'scatter'
 //                                  in the ossuary: 'belljar' 'reliquary' (glass and thin metal) 'bones' (a stack comes down) 'splinters' (of bone) 'scatter' (of glass)
 //                                  in the court: 'jar' 'bigjar' 'sherds' (of clay) 'splinter' (a board is struck) 'wagon' (its side breaks) 'awning' 'stall' (each comes down)
@@ -248,6 +255,17 @@ const KIND = {
   wagon_break:    { bus: 'detail', lufs: -17, ref: 6, far: 120, rate: .05, vary: 1, wet: .34, gap: .2 },
   awning_fall:    { bus: 'detail', lufs: -21, ref: 5, far: 80, rate: .05, vary: 1, wet: .2, gap: .2 },
   stall_break:    { bus: 'detail', lufs: -17, ref: 6, far: 120, rate: .05, vary: 1, wet: .32, gap: .2 },
+  // the ringers' gallery. The clock hardly varies: a machine does not
+  clock_tick:    { bus: 'detail', lufs: -26.5, ref: 6.5, far: 90, rate: .006, vary: .6, wet: .28 },
+  clock_tock:    { bus: 'detail', lufs: -26, ref: 6.5, far: 90, rate: .006, vary: .6, wet: .28 },
+  clock_ratchet: { bus: 'detail', lufs: -25, ref: 6.5, far: 90, rate: .03, vary: 1,  wet: .28 },
+  rope_creak:    { bus: 'detail', lufs: -33, ref: 5,   far: 50, rate: .08, vary: 2.5, wet: .25, gap: .42 },
+  body_brushed:  { bus: 'detail', lufs: -33, ref: 3,   far: 35, rate: .08, vary: 2,   wet: .15, gap: .25 },
+  body_struck:   { bus: 'detail', lufs: -25, ref: 4,   far: 45, rate: .06, vary: 1.5, wet: .2,  gap: .1 },
+  body_knocks:   { bus: 'detail', lufs: -28, ref: 4,   far: 50, rate: .07, vary: 2,   wet: .28, gap: .2 },
+  timber_settle: { bus: 'detail', lufs: -40, ref: 6,   far: 60, rate: .08, vary: 2.5, wet: .45, gap: 5 },
+  step_plank:    { bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .05, vary: 1.5, wet: .14 },
+  plank_creak:   { bus: 'feet',   lufs: -38, ref: 4,   far: 30, rate: .08, vary: 2.5, wet: .14, gap: 1.4 },
 };
 const SURFACE = { snow: 'step_snow', deepsnow: 'step_deepsnow', wetstone: 'step_wetstone', stone: 'step_stone', water: 'step_water' };
 const SPLASH = { roll: 'roll_water', slide: 'slide_water', fall: 'fall_water', rise: 'rise_water', drag: 'drag_water' };
@@ -268,6 +286,7 @@ const SPRAWL = { roll: 'roll_court', slide: 'slide_court', fall: 'fall_court', r
 const SINK = { ...SPRAWL, roll: 'roll_drift', slide: 'slide_drift', fall: 'fall_drift' };
 const HEAT = { snap: 'cloth_snap', flap: 'cloth_flap', creak: 'pole_creak', tick: 'wood_tick', pebble: 'pebble_fall', rock: 'rock_far', grunt: 'vulture_grunt', hiss: 'vulture_hiss', shake: 'vulture_shake' };
 const WARES = { jar: 'jar_small', bigjar: 'jar_big', sherds: 'clay_scatter', splinter: 'wood_splinter', wagon: 'wagon_break', awning: 'awning_fall', stall: 'stall_break' };
+const TOWER = { clock_tick: 'clock_tick', clock_tock: 'clock_tock', clock_ratchet: 'clock_ratchet', rope_creak: 'rope_creak', body_brushed: 'body_brushed', body_struck: 'body_struck', body_knocks: 'body_knocks', settle: 'timber_settle' };
 // The floor of the court from above, one letter a square metre, the first at x -15, z -15: s sand, p sandy paving, . slab. Read from the sand the court was built with.
 const COURT = 'ssssssssssp.pp.ssspssssssssppss ssssssssss.pssspsspssssspssppp. sssssssssssssssssssssssssssss.p sssssspsppspppsssssss.sssssssss sssssssspsp...pssspps.pp.pppsss sssssssssp.....ppsss........pss ssssssssp.p.p....pp.........pss ssssssssss...p....pp...pssp.sss sssssssssp..........p...psspsss ssssssssppssssp....ps...ppp.pss sssssssp..sspssp............pss sssspps..................pppsss sppp..p....................psss ss.........................psss ssp........................psss sssssp.....................ssss sssssss..........p........p.sss ssssssss.........p........sppss ssssssssspp...............p.pss sssssssssp...............psppss sssssssssssp.p.p.........pp.sss ssssspssssssp..psp.......pspsss ssssspsssssssssssp......ppsssss sssssp.sssssssp..p...pspsssssss sssssp.....pppp.pp...psssssssss ssppp..p.......psp......pssssss ssssssssssssss.pspppssspsssssss sssssssssssssssssssssssssssssss sssssssssssspppssssssssssssssss sssssssssssssssssssssssssssssss sssssssssssssssssssssssssssssss'.split(' ');
 // What the hours do there. h: hour; wind: dB on the wind; tick: how busily wood ticks; night: 0 day, 1 night
@@ -278,7 +297,7 @@ const PLACES = {
   field: { dir: 'field/', keep: ['fire', 'fire_roar', 'fire_pop', 'wings'], wet: { fire_pop: 0, wings: .1 }, open: true },   // open: no walls, so the echo of a far sound is as faint as the sound
   glassworks: { dir: 'glassworks/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .3 }, fire: .15 },
   ossuary: { dir: 'ossuary/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .25 }, fire: .15 },
-  ringers: { keep: ['fire', 'fire_roar', 'fire_pop', 'step_stone'], wet: {}, fire: 0 },   // a dry timber room. No recordings of its own yet: only the torch, and stone on the stair
+  ringers: { dir: 'ringers/', keep: ['fire', 'fire_roar', 'fire_pop', 'step_stone'], wet: { fire_pop: .14, step_stone: .2 }, fire: .08 },
   court: { dir: 'court/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .02 }, fire: .02, open: true },
 };
 const MAX_VOICES = 30, FIRE_SLOTS = 4, SECTORS = 8;
@@ -296,7 +315,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   const works = where === 'glassworks';
   const tomb = where === 'ossuary';
   const court = where === 'court';
-  const pit = inside && (field ? ground : works ? hall : tomb ? vault : court ? yard : chamber)(room || {});
+  const loft = where === 'ringers';
+  const pit = inside && (field ? ground : works ? hall : tomb ? vault : court ? yard : loft ? gallery : chamber)(room || {});
 
   let ctx = null, starting = null, ready = false, dead = false, muted = false;
   let master, limiter, busses, echo, taps, door;
@@ -371,10 +391,10 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     if (!pos) return { d: 0, gain: 1, cut: 20000, pan: 0 };
     const dx = pos.x - ear.x, dy = pos.y - ear.y, dz = pos.z - ear.z, d = Math.hypot(dx, dy, dz);
     const past = Math.max(0, d - ref);
-    const side = dx * right.x + dz * right.z;
+    const side = dx * right.x + dz * right.z, veil = loft ? behind(pos) : 1;      // veil: how much a wall between leaves of it
     return {
-      d, gain: ref / (ref + past) * (1 - smooth((d - far * .6) / (far * .4))),
-      cut: Math.max(700, 20000 * Math.exp(-past / 16)),      // air takes the top off first
+      d, veil, gain: veil * ref / (ref + past) * (1 - smooth((d - far * .6) / (far * .4))),
+      cut: Math.max(700, 20000 * veil * veil * Math.exp(-past / 16)),      // air takes the top off first
       pan: clamp(side / (Math.hypot(dx, dz) + 3), -1, 1) * .85, // never hard left or right, and centred when close
     };
   }
@@ -414,7 +434,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     let send = null;
     const wet = inside ? inside.wet[name] ?? k.wet : k.wet;
     // Between walls the echo of a far sound is as loud as that of a near one, so there the send makes up for most of the distance.
-    if (wet) { send = gainNode(inside && !inside.open ? wet * Math.min(8, Math.pow(at.gain, -.65)) : wet); g.connect(send); send.connect(echo); }
+    if (wet) { send = gainNode(inside && !inside.open ? wet * Math.min(8, Math.pow(at.gain / (at.veil || 1), -.65)) : wet); g.connect(send); send.connect(echo); }
     voices.add(src);
     src.onended = () => { voices.delete(src); for (const x of [src, lp, g, p, send]) x?.disconnect(); };
     src.start(now + delay);
@@ -459,6 +479,10 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     if (court) {
       for (const [k, name, bus, wet] of [['air', 'court_air', 'wind', 0], ['wind', 'canyon_wind', 'wind', 0], ['arches', 'arcade_wind', 'wind', 0], ['sand', 'sand_blown', 'wind', 0], ['fall', 'sand_fall', 'detail', .03], ['luff', 'cloth_luff', 'detail', .04]]) layer[k] = loop(name, bus, 1, wet);
       layer.gusts = gainNode(0, busses.wind);
+      ready = true; setMaster(1.2); return;
+    }
+    if (loft) {
+      for (const [k, name, bus] of [['air', 'gallery_air', 'wind'], ['shutters', 'shutter_wind', 'wind']]) layer[k] = loop(name, bus);
       ready = true; setMaster(1.2); return;
     }
     if (inside) {
@@ -542,7 +566,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     live.crevasse = 1 - smooth((Math.hypot(bridgeAt.x - ear.x, bridgeAt.z - ear.z) - bridgeR) / 14);
 
     sinceGust += dt;
-    if (inside) return (field ? meadow : works ? glassworks : tomb ? ossuary : court ? canyon : choir)(dt, state, gust, across, fires);
+    if (inside) return (field ? meadow : works ? glassworks : tomb ? ossuary : court ? canyon : loft ? belfry : choir)(dt, state, gust, across, fires);
     if (gust < .18) armed = true;
     if (gust > .28 && (armed || (gust > .5 && sinceGust > 4.5))) {
       armed = false; sinceGust = 0;
@@ -593,8 +617,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     mixFires(fires);
   }
 
-  function mixFires(fires) {
-    const g = live.gust;
+  function mixFires(fires, g = live.gust, held = 1) {      // g: how much wind gets at them, held: how high they burn
     live.fire = 0;
     for (let i = 0; i < Math.min(FIRE_SLOTS, fires.length); i++) {
       const f = fires[i], at = f.pos && place(f.pos, 1.6, 30);
@@ -604,8 +627,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       live.fire = Math.max(live.fire, on);
       // Close by it is bright and crackling; far off only the low part is left.
       const near = at ? Math.exp(-Math.max(0, at.d - 1.6) / 5) : 0;
-      slot.crackle?.set(on * dB(-25 + 2 * g), mix(1100, 17000, near), at?.pan || 0, .15);
-      slot.roar?.set(on * dB(-29 + 9 * g), mix(260, 1500, clamp(near * .6 + g * .5)), (at?.pan || 0) * .6, .15);
+      slot.crackle?.set(on * held * dB(-25 + 2 * g), mix(1100, 17000, near), at?.pan || 0, .15);
+      slot.roar?.set(on * held * dB(-29 + 9 * g), mix(260, 1500, clamp(near * .6 + g * .5)), (at?.pan || 0) * .6, .15);
     }
     for (let i = fires.length; i < fireSlots.length; i++) { fireSlots[i]?.crackle?.set(0, 1000, 0); fireSlots[i]?.roar?.set(0, 300, 0); }
   }
@@ -982,6 +1005,32 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     return c === 's' ? 'sand' : c === '.' ? 'slab' : c === 'p' ? 'paving' : p.x > pit.c.x + 15 || p.z < pit.c.z - 15 ? 'paving' : 'sand';      // beyond the edge: sandy floor under the arches, else the canyon's sand
   }
 
+  // ---- the ringers' gallery ---------------------------------------------------------------------------------------------
+
+  function gallery(o) {
+    const c = point(o.center) || { x: 0, y: 0, z: 0 }, spots = listed(c);
+    return { c, radius: +o.radius || 10, height: +o.height || 7.6, arch: +(o.arch ?? c.x - 10.5), passage: +(o.passage ?? c.x - 18.5), shutters: spots(o.shutters, 1, [[-5.1, 3.1, -10.5], [-3.6, 3.1, -10.5], [10.5, 3.1, -.8], [10.5, 3.1, .8], [-10.5, 3.1, -3.6], [-10.5, 3.1, -5.1]]), wait: { settle: rnd(5, 14) } };
+  }
+
+  // What is left of a sound in the room for someone on the stair (through the arch, about half) or in the passage (round the corner and through the wall, a third).
+  function behind(pos) { return pos.x < pit.arch ? 1 : dB(-5 * smooth((pit.arch - ear.x) / 2.5) - 5 * smooth((pit.passage + .5 - ear.x) / 2)); }
+
+  // The clock, the ropes and the bodies come from the game, each at its place. Here is only what is always there: next to nothing.
+  function belfry(dt, state, gust, across, fires) {
+    if ((tick -= dt) <= 0) {
+      tick = .05;
+      const s = live.strength, g = live.gust, out = behind(pit.c), near = many(pit.shutters, 2.5, 40);
+      layer.air?.set(dB(-47) * mix(.7, 1, out), mix(500, 1200, out), 0, .6);
+      layer.shutters?.set(dB(mix(-48, -42, s) + 5 * g) * near.gain, mix(600, 1700, clamp(near.near + .4 * g)) * out, near.pan * .7, .5);
+      mixFires(fires, 0, .5);      // no wind in here: his torch burns low and steady, and the clock is heard over it
+    }
+    burn(dt, fires, 0);
+    if (auto && !owned.settle && (pit.wait.settle -= dt) <= 0) {      // up in the beams, or in a wall
+      pit.wait.settle = 9 - Math.log(1 - Math.random()) * 13; const a = rnd(0, Math.PI * 2), r = Math.random() < .6 ? rnd(2, pit.radius) : pit.radius;
+      play('timber_settle', { pos: { x: pit.c.x + Math.cos(a) * r, y: pit.c.y + (r < pit.radius ? pit.height : rnd(1, pit.height)), z: pit.c.z + Math.sin(a) * r }, level: rnd(.4, 1) });
+    }
+  }
+
   // ---- what the game can call --------------------------------------------------------------------------------------
 
   return {
@@ -1013,6 +1062,11 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         const p = point(pos), fast = run ?? weight > 1.1, on = footing(surface, p), level = clamp(weight, 0, 1.5), slips = on === 'rubble' && breaks();
         if (Math.random() < .18) play('drag_court', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });
         return play(slips ? 'step_rubble_slip' : SANDS[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
+      }
+      if (loft) {
+        const p = point(pos), fast = run ?? weight > 1.1, wood = surface === 'wood', level = clamp(weight, 0, 1.5);
+        if (wood && Math.random() < .14) play('plank_creak', { pos: p, delay: rnd(.06, .2), level: level * rnd(.4, 1) });      // now and then a board gives under him
+        return play(wood ? 'step_plank' : 'step_stone', { pos: p, level, rate: fast ? 1.05 : .97, pan: .05 * foot });
       }
       if (surface === 'water') {
         const fast = run ?? weight > 1.1;
@@ -1061,10 +1115,11 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       if (works) { if (!RUIN[kind]) return null; owned[kind] = true; return play(RUIN[kind], { pos: point(pos) }); }
       if (tomb) { if (!TOMB[kind]) return null; owned[kind] = true; return play(TOMB[kind], { pos: point(pos) }); }
       if (court) { if (!HEAT[kind]) return null; owned[kind] = true; return play(HEAT[kind], { pos: point(pos) }); }
+      if (loft) { if (!TOWER[kind]) return null; owned[kind] = true; const rope = kind === 'rope_creak'; if (rope && ready && Math.random() > .05 + (ctx.currentTime - (last.rope_creak ?? -9)) / 6) return null; return play(TOWER[kind], { pos: point(pos), level: rope ? rnd(.3, 1) : 1 }); }      // of many ropes that swing at once only a few complain
       if (!DETAIL[kind]) return null; owned[kind] = true; return play(DETAIL[kind], { pos: point(pos) });
     },
     shatter(kind, { pos, weight = 1 } = {}) { const name = (works ? GLASS : tomb ? RELIC : court ? WARES : {})[kind]; return name ? play(name, { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null; },
-    drip(pos, how) { if (field || tomb || court) return null; if (works) { owned[{ glass: 'glass', kiln: 'sizzle' }[how?.onto] || 'drip'] = true; return fallen(point(pos), how); } owned.drip = true; if (inside) return drop(point(pos), how); return play('drip', { pos: point(pos) }); },
+    drip(pos, how) { if (field || tomb || court || loft) return null; if (works) { owned[{ glass: 'glass', kiln: 'sizzle' }[how?.onto] || 'drip'] = true; return fallen(point(pos), how); } owned.drip = true; if (inside) return drop(point(pos), how); return play('drip', { pos: point(pos) }); },
     snowslide(pos) { owned.snowslide = true; return play('snowslide', { pos: point(pos) }); },
     crack(pos) { owned.crack = true; return play('crack', { pos: point(pos) }); },
     crow(pos, { wings = false } = {}) { owned.crow = true; if (field) { play('far_crow', { pos: point(pos) }); if (wings) play('wings', { pos: point(pos) }); return; } crowAt(point(pos), wings); },

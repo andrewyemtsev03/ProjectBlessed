@@ -1,12 +1,12 @@
-// Textures for the small dressing: node dress-textures.mjs <node_modules> <4K Poly Haven scans> <out folder>   (FULL=1: 4K JPEG/PNG, else 1K WebP)
+// Textures for the small dressing: node dress-textures.mjs <node_modules> <4K Poly Haven scans> <out folder>   (1K WebP)
 import {createRequire} from 'module';import path from 'path';import fs from 'fs';const [nm,src,out]=process.argv.slice(2);const sharp=createRequire(path.resolve(nm,'x.js'))('sharp');fs.mkdirSync(out,{recursive:true});
-const FULL=process.env.FULL,N=FULL?4096:1024,X=FULL?'jpg':'webp';
+const N=1024,X='webp';
 const H=(x,y,s)=>{let n=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(s,1274126177)|0;n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967296};
 // periodic noise with separate periods along u and v
 const vn=(u,v,p,s,q=p)=>{const x=u*p,y=v*q,i=Math.floor(x),j=Math.floor(y),f=t=>t*t*(3-2*t),a=f(x-i),b=f(y-j),m=(k,n)=>((k%n)+n)%n,g=(I,J)=>H(m(I,p),m(J,q),s);return(g(i,j)*(1-a)+g(i+1,j)*a)*(1-b)+(g(i,j+1)*(1-a)+g(i+1,j+1)*a)*b};
 const fb=(u,v,p,s)=>vn(u,v,p,s)*.5+vn(u,v,p*2,s+1)*.26+vn(u,v,p*4,s+2)*.15+vn(u,v,p*8,s+3)*.09,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
 const scan=async(n,w=N)=>sharp(path.join(src,fs.readdirSync(src).find(f=>f.startsWith(n)))).resize(w,w).removeAlpha().raw().toBuffer();
-const save=async(b,f,w,h,ch=3,q=84)=>{let i=sharp(b,{raw:{width:w,height:h,channels:ch}});if(!FULL&&/^(iron|blade|cloth)_/.test(f))i=sharp(await i.resize(w/2,h/2).raw().toBuffer(),{raw:{width:w/2,height:h/2,channels:ch}});return(ch==4?(FULL?i.png():i.webp({quality:90})):FULL?i.jpeg({quality:97,chromaSubsampling:'4:4:4'}):i.webp({quality:q,smartSubsample:true})).toFile(path.join(out,f+'.'+(ch==4&&FULL?'png':X)))};
+const save=async(b,f,w,h,ch=3,q=84)=>{let i=sharp(b,{raw:{width:w,height:h,channels:ch}});if(/^(iron|blade|cloth)_/.test(f))i=sharp(await i.resize(w/2,h/2).raw().toBuffer(),{raw:{width:w/2,height:h/2,channels:ch}});return(ch==4?i.webp({quality:90}):i.webp({quality:q,smartSubsample:true})).toFile(path.join(out,f+'.'+X))};
 // px(u,v,i) -> {c:[r,g,b,(a)], h: height, r: rough, m: metal, ao}, nor: optional scan normal; k: normal strength in height units of "pixels at 1K"
 async function make(name,w,h,px,{nor,k=1,ch=3,wrap=true,nk=1}={}){const n=w*h,B=Buffer.alloc(n*ch),O=Buffer.alloc(n*3),M=Buffer.alloc(n*3),Z=new Float32Array(n);
  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){const p=px((x+.5)/w,(y+.5)/h,i);for(let a=0;a<ch;a++)B[i*ch+a]=cl(p.c[a],0,255);O[i*3]=cl(p.ao??1)*255;O[i*3+1]=cl(p.r)*255;O[i*3+2]=cl(p.m||0)*255;Z[i]=p.h||0}
