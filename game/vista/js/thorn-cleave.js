@@ -146,12 +146,20 @@ function cleaveClip(h){
 export class ThornCleave{
  constructor(A){
   this.A=A;A.hands.singleLeft='thornblade';
-  const blade=[...A.items.values()].find(item=>item.userData.weapon?.name==='thornblade');
-  if(!blade)return;
-  this.heat=temper(blade);
+  this.fit();
   // A release outside play must never be taken as an order to strike on return.
   addEventListener('blur',()=>this.cancel(true));
   addEventListener('keydown',e=>{if(!e.repeat&&(e.code==='KeyP'||e.code==='KeyC'))this.cancel(true)});
+ }
+ // The blade's surfaces, once its model is there. Until then a charge has its
+ // reach and force, with nothing to stretch or heat. It may come in mid-charge:
+ // the next step grows the real iron.
+ fit(){
+  if(this.heat)return;
+  const blade=[...this.A.items.values()].find(item=>item.userData.weapon?.name==='thornblade'&&item.children.length);
+  if(!blade)return;
+  this.grow(0);this.iron=null;
+  this.heat=temper(blade);
  }
  cancel(interrupt=false){
   const A=this.A,F=A.F,n=A.hands.now;
@@ -172,7 +180,7 @@ export class ThornCleave{
   }
   // The solver uses the unscaled tip to clear the ground and bury the point.
   if(h.both===item)h.at_tip_r.position.y=tip+(tip-base)*k;
-  this.size=k;this.heat.value=k/GROW[3];
+  this.size=k;if(this.heat)this.heat.value=k/GROW[3];
  }
  // After the two-hand solver and the hero's display scale, before collision.
  posed(){

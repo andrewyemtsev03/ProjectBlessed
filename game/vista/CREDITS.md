@@ -43,6 +43,8 @@ Our Lady of the Fallen Window and her pillars (`assets/lady/`, `js/lady.js`): ma
 
 The plain skeleton (`assets/skeleton/`): made by the studio, partly with Tripo from pictures painted with ChatGPT. Sources and licences are in `assets/skeleton/CREDITS.md`.
 
+The Sting-Tailed Beast (`assets/scorpion/`): made by the studio, partly with Tripo from pictures painted with ChatGPT. Sources and licences are in `assets/scorpion/CREDITS.md`.
+
 ## The two-headed serpent
 The boss of the burning field (`assets/serpent/`): made by the studio, partly with Tripo from pictures painted with ChatGPT. Sources and licences are in `assets/serpent/CREDITS.md`.
 
