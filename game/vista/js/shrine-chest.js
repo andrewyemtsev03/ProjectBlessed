@@ -2,8 +2,9 @@
 // Whether it has given already, and whether the gift was saved, only the bag knows (inventory-fight.js: grantWeapon, claimed). If that says no, the lid stays shut and says why.
 // Local +Z points from the rear hinge to the latch. Negative X rotation lifts the lid; tools/vista/chest/check.mjs holds lid and coffer clear of each other as far as 1.82.
 const REWARD='pistol',ID='shrine-path-01';
-// Where it stands, metres: on the path below the shrine, just behind where the Bellwraith's fight begins. Its face to the camera
-const X=11.25,Y=-5.225,Z=15.6,YAW=0,TILT=[0,0],REACH=1.85;
+// Where it stands, metres: on the shoulder between the cold brazier and the bridge, in sight from where the Frozen Dead are met, with a way round it on both sides. Its face to the camera, tilted as the snow lies there.
+// It is 13.7 from the middle of the dead (fight-dead.js: lair), and they let go of whoever is more than 15.2 away (leash): whoever is near enough to open it is still theirs
+const X=10.24,Y=-2.535,Z=5.89,YAW=.1,TILT=[.207,-.08],REACH=1.45;
 const OPEN=-1.75,DURATION=.94;
 
 export async function mountChest(assets,place){
