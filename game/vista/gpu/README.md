@@ -295,6 +295,19 @@ What it loses: `node tools/vista/gpu/press.mjs assets/court` compares every pict
 
 `node tools/vista/gpu/bake.mjs` (half a minute; needs `npm i meshoptimizer` in `tools/vista`) writes `baked/shrine.bin`. Do it after anything in the place has moved, been added, tinted or modelled anew, and after changing how much snow lies or its colour in `look.js`. Lamps, fires and all other numbers in `look.js` do not need it. If it is forgotten nothing breaks: the game notices, says so in the console, works everything out while loading (10 seconds instead of 5) and draws the full shapes.
 
+## Ice on the frozen (frost_bind)
+
+`frost-bind.js`, `wgsl/frost*.wgsl`. The fight says who is frozen (`F.frost.active`, `F.frost.onCast`, list at the top of the file); this only draws it and needs no line in any enemy. While nobody is frozen no pass runs.
+
+| | |
+|---|---|
+| `frost-mask` | the frozen bodies once more from the eye, with the shapes their shadows are drawn with: whose pixel is it. Meshes marked `noShadow` are added by themselves |
+| `frost-coat` | rime and clear ice laid over those pixels in the G-buffer (`world.frost.coat`, one call in `pipeline.js`, before any light falls on it). It covers in about .2 s from the side of the breath. In the last .3 of the time cracks run through it. Survivors: it melts off. `entry.died`: it comes away in pieces |
+| `frost-seed`, `frost-shard` | icicles, shards and the crust round the feet: 224 for each of up to 16, found on what is seen of him, real shapes in the G-buffer. Afterwards the same ones fall, tumble, lie and melt |
+| `frost-map`, `frost-air` | the breath: where the cold air lies over the ground, stopped by `clip`, and a walk through it on half the pixels, lit by the place's own light. 7 m in about a third of a second |
+
+`node tools/vista/relics/frost.mjs --out dir --enemy dead --near 3.2` takes pictures with numbers of its own instead of the fight's; `frost-check.mjs` asks that nothing runs or stays when nobody is frozen.  `frost-play.mjs --enemy dead` plays it with the real rules: F, held for a second, thaw, a deadly blow in the ice, begun anew.
+
 ## Tools (`tools/vista/gpu/`, Node; no window, no sound)
 
 `shot.mjs` pictures, `strip.mjs` WebGL and WebGPU side by side, `film.mjs` a film while walking, or of the night going by (`--time 17 --rate 38`), `hours.mjs` a sheet of places at hours (`hours.mjs out.jpg --hours 17,22.5,3 bridge landing`), `perf.mjs` speed, `stable.mjs` what flickers (`HOUR=20 TIME=.7`: while the clock runs), `keys.mjs` presses every key, `quiet.mjs` frame rate per second next to what other programs draw, `storm.mjs` storm motion old against new, `soak.mjs` memory over time, `wgsl.mjs` compiles all shaders in seconds, `press.mjs` what packing takes from a picture (Memory), `passes.mjs` what each pass costs whatever else the card is doing, `crowd.mjs` what one, two and three enemies cost, `bake.mjs` see above. `view.mjs` photographs an enemy in the viewer, plays his moves and says what each pass costs; `bend.mjs` holds every body bent on the card against the same body bent by the script, in mm. For the fight: `fight.mjs` runs code in it and takes pictures, `beside.mjs` puts WebGL and WebGPU next to each other, `fight-perf.mjs` frame rate while a bot fights, `fight-passes.mjs` what a toll, a rush and a turn of the scythes cost pass by pass, `fight-script.mjs` where the script's time goes, `seen.mjs` whether the hero is to be seen while an enemy passes before him, `edges.mjs` whether he and the enemy beside him are to be seen along every walkable edge (`--step 1.5 --to .5`, then `--from .5`: half the place in 40 seconds each; `--whole`: with the glass standing), `versus.mjs` one shader (or number) against another in the very same moment of a fight: cost, and how far the pictures lie apart. The moments are in `moments.mjs`.
