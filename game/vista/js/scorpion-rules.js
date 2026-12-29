@@ -13,9 +13,9 @@ export const SHAPE={r:1.15/* its girth in the middle, for bumping into it */,bum
  paw:1.75/* so far ahead its forepaws stand */,nose:3.8,tail:{stuck:1.5/* so much counts a blow on it while the sting is in the ground */,back:.9/* the lowest place of it lies so far before the sting, towards its body */,r:.6,h:1.7}};
 export const SCORPION={hp:1500,see:9.5,walk:3.1,turn:1.75/* rad/s. Who runs round it close by at 4.6 m/s is as fast: when he has kept to its flank for so long (s), it whips round after him */,flank:{off:1.1,after:.9,turn:2.5,lash:.5/* so long by its tail, and that comes */},near:4.7/* so far from him it stops: his blade reaches its head from there */,wake:1.5,cool:1.6,fury:{from:.5,cool:.9,wind:.86,walk:1.2},
  snap:{to:5.8,off:.55,reach:5.4/* when it lunges as far as it can */,from:1.4,half:.13,go:1.5/* it lunges */,wind:.80,lock:.30,out:.14,rest:.85,dmg:22,push:1,again:.72},
- rake:{to:5.2,off:.95,ahead:1.5/* its claw turns round its shoulders */,reach:2.85,near:.2,from:1.0,stand:4,step:2.2/* m/s: so near it steps while it lifts the claw */,wind:.95,lock:.38,out:.30,rest:.95,dmg:18,push:1,wide:.3/* radians of it that hurt at once */,again:.9/* never sooner than he can roll again */},
+ rake:{to:5.2,off:.95,ahead:1.5/* its claw turns round its shoulders */,reach:2.85,near:.7,from:1.0,stand:4,step:2.2/* m/s: so near it steps while it lifts the claw */,wind:.95,lock:.38,out:.30,rest:.95,dmg:18,push:1,wide:.3/* radians of it that hurt at once */,again:.9/* never sooner than he can roll again */},
  lash:{back:2.35/* the root of its tail lies so far behind its middle: the tail turns round that */,reach:5.1,near:1.2,from:1.55/* to either side of straight behind */,wind:1.05,lock:.42,out:.36,rest:1.05,dmg:22,push:1.4,wide:.3},
- sting:{from:2.2,to:7.2,side:.8,off:4.2,step:3.2/* m/s: that far from him it wants to stand */,most:4.9/* farther its tail does not reach */,r:1.05,wind:1.1,lock:.38,out:.1,stuck:1.8,free:.7/* in sand */,pull:.45,dmg:14,push:.45},
+ sting:{from:2.2,to:7.2,side:.8,off:4.2,step:3.2/* m/s: that far from him it wants to stand */,most:4.9/* farther its tail does not reach */,r:.6/* the ring in which the ground bursts, scorpion-fx.js struck(): not all that cracks */,wind:1.1,lock:.38,out:.1,stuck:1.8,free:.7/* in sand */,pull:.45,dmg:14,push:.45},
  venom:{last:4,every:.5,steps:[2,1]},/* the numbers of the serpent's burn: 12 in 4 seconds */
  pounce:{from:6,to:11.5,off:.6,every:6,wind:1,lock:.42,fly:.44,high:1.5,r:1.6,least:1.5,most:9,rest:1.15,dmg:26,push:1.6},
  charge:{from:6.3,to:12,off:.35,len:9,half:1.1,front:3.6,wind:1,lock:.42,speed:13,rest:1.15,dmg:26,push:1.7},
@@ -111,7 +111,7 @@ export class Scorpion{
  across(h,A,by){const c=this.side*A.from*(1-2*cl(this.f.st/A.out));this.sector.lead=c;this.meets(h,this.now(A),A,by)}
  now(A){const c=this.sector.lead;return{...this.sector,a:Math.max(-A.from,c-A.wide),b:Math.min(A.from,c+A.wide)}}
  // does it hurt who stands there, at this very moment
- hurts(x,z){const f=this.f,S=f.state;if(S==='snapping')return!!this.sector&&inside(this.sector,x,z);if(S==='raking'||S==='lashing')return!!this.sector&&inside(this.now(W[S==='raking'?'rake':'lash']),x,z);if(S==='rush')return this.under(x,z);if(S==='landed')return f.st<1e-6&&!!this.came&&hyp(x-this.came.x,z-this.came.z)<W.pounce.r+.1;return false}
+ hurts(x,z){const f=this.f,S=f.state;if(S==='snapping')return!!this.sector&&inside(this.sector,x,z);if(S==='raking'||S==='lashing')return!!this.sector&&inside(this.now(W[S==='raking'?'rake':'lash']),x,z);if(S==='rush')return this.under(x,z);if(S==='stuck')return f.st<1e-6&&!!this.stuck&&hyp(x-this.stuck.x,z-this.stuck.z)<W.sting.r+.2;if(S==='landed')return f.st<1e-6&&!!this.came&&hyp(x-this.came.x,z-this.came.z)<W.pounce.r+.1;return false}
  // before the charge: as wide as its shoulders, and narrower toward the nose
  under(x,z){const A=W.charge,f=this.f,a=this.lane?.face??f.face,X=x-f.x,Z=z-f.z,s=Math.sin(a),c=Math.cos(a),u=X*s+Z*c,v=X*c-Z*s;return u>.6&&u<A.front+.2&&Math.abs(v)<A.half*(1-.75*cl((u-1.6)/(A.front-1.6)))+.2}
  // does a sector meet him now
