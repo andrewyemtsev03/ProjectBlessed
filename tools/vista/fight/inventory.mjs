@@ -70,7 +70,7 @@ console.log('Fight starters');{
 console.log('Ten thousand changes at random');{const all=hero();for(const id of ['dagger','dagger','thornblade'])all.H.put(id,O);for(const id in json.relics)all.R.put(id,{x:.5,y:0,z:0});const {b,H,R}=all,n=H.things.length+R.things.length;let s=7,wrong=0,did=0;const r=k=>(s=(s*16807)%2147483647)%k;b.feet=()=>({x:r(9)/10,y:0,z:0,yaw:0});for(let i=0;i<10000;i++){const c=r(CELLS),h=['l','r','relic'][r(3)],can=[b.can(c,h),b.canStow(h),b.canDrop(c)],k=r(6),q=k===0?b.equip(c,h):k===1?b.stow(h):k===2?b.move(c,r(CELLS)):k===3?b.drop(c):k===4?b.pick(O):(t=>t?(b.keep(t.laid),{ok:true}):{ok:false})(H.take(['l','r'][r(2)],O));if(k<2&&(can[k]===null)!==q.ok||k===3&&(can[2]===null)!==q.ok||!sound(b,n))wrong++;did+=q.ok}ok('nothing twice, nothing lost, never a pair that cannot be',!wrong&&did>1000,[wrong,did])}
 
 /* ---- in the real page ---- */
-// node tools/vista/fight/inventory.mjs gallery
+// node tools/vista/fight/inventory.mjs gallery [dead|pack] [--capture, with FIGHT_OUT]     the gallery and the field, then the bridge (dead) and the court (pack)
 if(process.argv.includes('gallery')){
  process.env.FIGHT_PAGE='gpu-fight.html';
  const {open}=await import('./lib.mjs'),g=await open({tier:'Low',size:'960x540',query:'enemy=bellwraith&bag=1'}),p=g.p;
@@ -103,6 +103,76 @@ if(process.argv.includes('gallery')){
    await p.evaluate(()=>VISTA.hold());
    await inspect(enemy+' with saved gear',enemy==='bellwraith');
   }
+  // The bridge and the court, with keys and clicks on the sheet. Which relics a place refuses: the Stomp has ground of its own only in the field, the Giant's Bone wants an enemy with reels()
+  const START='dagger,dagger,thornblade,ember_step,stagger_ring,hanged_hand,stomp,giants_bone',LEFT={dead:['stomp'],pack:['stomp','giants_bone'],bellwraith:['stomp','giants_bone'],serpent:[]};
+  const go=async(enemy,fresh)=>{
+   if(fresh)await p.evaluate(()=>localStorage.removeItem('vista-bag'));
+   const url=p.url().replace(/enemy=\w+/,'enemy='+enemy);
+   if(url===p.url())await p.reload();else await p.goto(url);
+   await p.waitForFunction(()=>window.FIGHT?.ready&&window.ARMS?.bag?.restored&&window.SHEET,null,{timeout:120000});
+   await p.addStyleTag({content:'#load{display:none!important}#panel{display:none}'});
+   await p.evaluate(()=>VISTA.hold());
+  };
+  const see=()=>p.evaluate(()=>{
+   VISTA.frames(3);
+   const A=ARMS,B=A.bag,R=A.skills.relic,H=A.hands,h=FIGHT.hero,q=B.store(),held=[...new Set([H.l.thing,H.r.thing])].filter(Boolean);
+   return {l:q.l,r:q.r,relic:R.held?.id||null,two:H.two||null,body:h.kind('l')+','+h.kind('r'),bag:q.bag.map(x=>x||'-').join().replace(/(,-)+$/,''),torch:A.torch(),state:FIGHT.state,fallen:FIGHT.fallen,
+    barred:B.cells().filter(x=>x&&!x.usable).map(x=>x.id).sort().join(),
+    all:[...held.map(t=>t.id),R.held?.id,...q.bag,...(q.over||[])].filter(Boolean).sort().join(),
+    total:H.things.length+R.things.length+B.away.length+B.over.length,
+    ground:[...H.things,...R.things].filter(t=>t.at).map(t=>t.id).join(),
+    seen:[...H.things.filter(t=>!t.hand&&A.items.get(t.uid)?.visible),...R.things.filter(t=>A.bears.bodies.get(t.uid)?.visible)].map(t=>t.id).join(),
+    names:A.wield.tags.size+document.querySelectorAll('[data-relic-uid]').length};
+  });
+  const ALL=[...START.split(','),'torch','longsword'].sort().join();
+  // everything once, nothing on the ground, in the picture or named there, and only what this place refuses is refused
+  const whole=(s,enemy)=>s.all===ALL&&s.total===10&&!s.ground&&!s.seen&&!s.names&&s.barred===LEFT[enemy].filter(id=>s.bag.split(',').includes(id)).sort().join()&&!s.fallen;
+  const cell=id=>p.evaluate(id=>ARMS.bag.cells().findIndex(c=>c?.id===id),id),at=i=>p.locator('.cell[data-cell="'+i+'"]');
+  const click=async(id,button='left')=>{await at(await cell(id)).click({button});return see()};
+  const sheet=async on=>{await p.keyboard.press('KeyI');await see();return await p.evaluate(()=>SHEET.on)===on};
+  const has=(s,l,r,relic,bag)=>s.l===l&&s.r===r&&s.relic===relic&&s.bag===bag,shot=async n=>{if(process.argv.includes('--capture')&&process.env.FIGHT_OUT)await p.screenshot({path:process.env.FIGHT_OUT+'/'+n+'.png'})};
+  const only=['dead','pack'].filter(e=>process.argv.includes(e));
+  for(const enemy of only.length?only:['dead','pack']){
+   console.log(enemy==='dead'?'On the bridge (dead)':'In the court (pack)');
+   await go(enemy,true);let s=await see();
+   ok(enemy+': fresh start, eight spares in the bag and nothing on the ground',has(s,'torch','longsword',null,START)&&s.body==='torch,longsword'&&s.torch==='held'&&whole(s,enemy),s);
+   ok(enemy+': I opens the sheet',await sheet(true));
+   await p.waitForFunction(()=>[0,1,2,5,6,7].every(i=>SHEET.bag[i].querySelector('i.thing')),null,{timeout:4000}).catch(()=>{});
+   const shown=await p.evaluate(()=>SHEET.bag.map(c=>{const i=c.querySelector('i.thing');return{name:c.getAttribute('aria-label'),text:c.textContent,pic:!!i,filter:i&&getComputedStyle(i).filter}}));
+   /* Ember step and Stagger ring have no art: their names stand there */ok(enemy+': eight spares are shown, 28 cells are empty',shown.slice(0,8).every(c=>c.name!=='empty'&&(c.pic||c.text===c.name))&&[0,1,2,5,7].every(i=>shown[i].pic)&&shown.slice(8).length===28&&shown.slice(8).every(c=>!c.pic&&c.name==='empty'),shown.slice(0,9));
+   await shot(enemy+'-fresh');
+   for(const id of ['stomp','giants_bone']){
+    const i=await cell(id),no=LEFT[enemy].includes(id);
+    ok(enemy+': '+id+(no?' looks disabled':' looks ready'),/grayscale/.test(shown[i].filter||'')===no,shown[i]);
+    await at(i).hover();await see();
+    const card=await p.evaluate(()=>({on:SHEET.card.classList.contains('on'),why:[...SHEET.card.querySelectorAll('.not')].map(e=>e.textContent)}));
+    ok(enemy+': the card of '+id+(no?' says why not':' has no refusal'),card.on&&(no?card.why.includes(NO.place):!card.why.length),card);
+    await shot(enemy+'-'+id);
+    if(!no)continue;
+    s=await click(id);const why=await p.evaluate(()=>SHEET.why.classList.contains('on')&&SHEET.why.textContent);
+    ok(enemy+': '+id+' cannot be worn, and the sheet says so',has(s,'torch','longsword',null,START)&&why===NO.place,[why,s]);
+    const b=await at(i).boundingBox();await p.mouse.move(b.x+b.width/2,b.y+b.height/2);await p.mouse.down();await p.mouse.move(300,270,{steps:6});await p.mouse.up();s=await see();
+    ok(enemy+': '+id+' cannot be dragged onto the ground',has(s,'torch','longsword',null,START)&&whole(s,enemy),s);
+   }
+   s=await click('dagger');ok(enemy+': left click, dagger and torch change places',has(s,'dagger','longsword',null,START.replace('dagger','torch'))&&s.body==='dagger,longsword'&&s.torch==='none'&&s.state==='free'&&whole(s,enemy),s);
+   s=await click('torch');ok(enemy+': and back, the torch is held',has(s,'torch','longsword',null,START)&&s.torch==='held'&&whole(s,enemy),s);
+   s=await click('dagger','right');ok(enemy+': right click, the dagger is in the right hand',has(s,'torch','dagger',null,START.replace('dagger','longsword'))&&s.body==='torch,dagger'&&whole(s,enemy),s);
+   s=await click('longsword','right');ok(enemy+': and the longsword again',has(s,'torch','longsword',null,START)&&whole(s,enemy),s);
+   s=await click('thornblade');ok(enemy+': the Thorn-iron takes both hands, both weapons are in the bag',s.two==='thornblade'&&s.l==='thornblade'&&['torch','longsword'].every(id=>s.bag.split(',').includes(id))&&whole(s,enemy),s);
+   await click('torch');s=await click('longsword','right');ok(enemy+': one hand each again',has(s,'torch','longsword',null,START)&&s.body==='torch,longsword'&&!s.two&&whole(s,enemy),s);
+   s=await click('ember_step');ok(enemy+': a relic is worn',s.relic==='ember_step'&&s.bag===START.replace('ember_step','-')&&whole(s,enemy),s);
+   s=await click('hanged_hand');ok(enemy+': another takes its place',s.relic==='hanged_hand'&&s.bag===START.replace('ember_step','-').replace('hanged_hand','ember_step')&&whole(s,enemy),s);
+   const mine=await click('dagger');ok(enemy+': I closes the sheet',await sheet(false));
+   // his choice goes with him through every place and home again
+   for(const next of [enemy==='dead'?'pack':'dead','bellwraith','serpent',enemy,enemy]){
+    await go(next);s=await see();
+    ok(enemy+' to '+next+': same hands, relic and cells, nothing twice',has(s,mine.l,mine.r,mine.relic,mine.bag)&&s.l==='dagger'&&s.relic==='hanged_hand'&&s.body===mine.body&&whole(s,next),s);
+   }
+  }
+  console.log('A relic the next place refuses');
+  await go('dead',true);await sheet(true);let s=await click('giants_bone');ok('the bone is worn on the bridge',s.relic==='giants_bone'&&whole(s,'dead'),s);
+  await go('pack');s=await see();ok('in the court it is in the bag and refused, not lost',!s.relic&&s.bag.split(',').includes('giants_bone')&&whole(s,'pack'),s);
+  await go('dead');s=await see();ok('back on the bridge it is worn again',s.relic==='giants_bone'&&whole(s,'dead'),s);
   ok('no page errors',!g.errors.length,g.errors);
  }finally{await g.close()}
 }
