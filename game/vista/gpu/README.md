@@ -251,6 +251,24 @@ Pictures: `tools/vista/gpu/shots/glassworks-*.jpg`.
 **Done:** three kilns, rain, drips, rings, wet floor, glass, shards, steam, trembling air, lightning, clock, sound calls, baking, the fight's place, things that can break and the splinters that fly.
 **Next:** the fight breaking glass and racks (`world.own.item`, fight-door.js); more racks that differ, sharper coals, big things close to the eye at the front edge (artist).
 
+## The ringers' gallery
+
+`gpu.html?place=ringers` is the ringing chamber of a cathedral, indoors, at eleven at night: the Bellwraith's place (his fight does not stand here yet). `js/place-ringers.js` describes it: room and props from `assets/ringers/`, paints for waxed floor, dust and lantern panes, lamps, what opens for the camera. How the models are made: `tools/vista/ringers/README.md`.
+
+| File | What |
+|---|---|
+| `ringers.js` | Puts it together. The clock of the world stands at 23:00 and it is night at every hour (`?time=` or `?rate=` lets it go). `strike(x, z, dx, dz, k)`: a blow, k metres a second, for what hangs there; returns how many it met |
+| `ringers-ropes.js` | Six ropes and the dead on them: two weights on threads each, pushed aside by the hero and by `world.foe`, a rope that trembles, legs and hem that come after. Nothing here stops anybody; walls and the clock stop them |
+| `ringers-clock.js` | The tower clock. The pendulum lets the escape wheel go twice in 2.7 s, and the wheels hang on each other by their teeth (`props.json`, `clock_frame.works`). `push`: its weights swing too |
+| `wgsl/ringers-thru.wgsl`, `-shaft` | The moon through the gaps in the shutters, worked out (no shadow map: the shutters throw none) / its blades in the dust, each a thin sheet a look crosses once: no steps, no noise |
+| `ringers-air.js`, `wgsl/ringers-mote.wgsl` | Dust in the blades and round the lanterns, in place of the storm |
+
+**The doll's house.** The camera stands above the ceiling, and in the near half behind the wall. `over()` in `place-ringers.js` takes away all above 6.75 m and every wall the eye is behind down to its panelled foot; `overStair()` does the same for the stair and keeps it dark while the camera is well inside the room. Lamps and shadows know nothing of it. A lantern on a wall that is gone keeps its light, its flame and its glow go (`Ringers.hide`). The numbers of the walls stand twice: `python tools/vista/ringers/25_check.py` compares.
+
+**Told to the sound** (`['detail', name, position]`, iron, wood and hemp only; none of them has a sound yet, and `sound.js` does not know the place `ringers`): `clock_tick`, `clock_tock`, `clock_ratchet`, `rope_creak`, `body_brushed`, `body_struck`, `body_knocks`.
+
+**What to look at:** `gpu.html?place=ringers&view=` `picture middle north east south west south_east under door landing stair passage room ceiling arch shutters clock floor steps dead dead2 dead3 dead4`.
+
 ## Memory
 
 The files stay small to load (webp, avif), but a card can only draw from points that lie open, and a picture of 4096 x 4096 then takes 85 MB. So the card packs every picture itself, the moment it arrives (`press.js`: BC7, all its smaller sizes too, about 8 ms for 2048 x 2048), and gives the open one back. Everything that is loaded with `assets.tex`, `set`, `glb` or `fit` goes through it, in every place and fight: nothing to do for a new one. A loader of your own: `.then(g=>assets.fit(g))`.
