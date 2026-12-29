@@ -29,7 +29,7 @@ export const tierCSS=scope=>`${scope} .property{display:block;overflow-wrap:anyw
 ${scope} .row .property{max-width:12em}
 ${scope} .tier{display:flex;align-items:center;justify-content:center;gap:.45em;font-weight:500;letter-spacing:.06em;line-height:1.15;margin-bottom:.2em}
 ${scope} .tier:before,${scope} .tier:after{content:"";width:1.25em;height:1px;background:currentColor;opacity:.55}
-${scope} .head{display:flex;justify-content:space-between;align-items:baseline;gap:.7em;white-space:nowrap}${scope} .head .tier{margin:0}${scope} .head .tier:before,${scope} .head .tier:after{display:none}${scope} .row .whose{display:flex;justify-content:space-between;align-items:baseline;gap:.4em;padding-left:.45em;padding-right:.45em}${scope} .row .tier{margin:0;font-size:.86em;letter-spacing:0}${scope} .row .tier:before,${scope} .row .tier:after{display:none}`;
+${scope} .head{display:flex;justify-content:space-between;align-items:baseline;gap:.7em;white-space:nowrap}${scope} .head .tier{margin:0}${scope} .head .tier:before,${scope} .head .tier:after{display:none}${scope} .row .whose{display:flex;justify-content:space-between;align-items:baseline;gap:.4em;padding-left:.45em;padding-right:.45em}${scope} .row .tier{margin:0;font-size:max(14px,.86em);letter-spacing:0}${scope} .row .tier:before,${scope} .row .tier:after{display:none}`;
 const HERE=new URL('../',import.meta.url),art=id=>new URL(`assets/weapons/cards/${id}.webp`,HERE).href;
 // held down, the left click of this one is another stroke (js/thorn-cleave.js: 64 + 124 to 82 + 144 at its full size after three times .60 s). tools/vista/fight/items.mjs strikes it and compares
 export const CHARGE={thornblade:{secs:1.8,damage:[188,226]}};
