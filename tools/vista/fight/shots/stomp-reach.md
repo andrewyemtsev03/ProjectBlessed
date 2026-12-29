@@ -1,4 +1,6 @@
-# The Stomp against the serpent
+# Archived Stomp trial on the old movement
+
+These results and the five accompanying stills are from the earlier experimental placement. That prototype was removed ahead of the approved movement merge. See [the project baseline](stomp-baseline.md) for the original fall.
 
 At 9 m the first sword hit came **0.37–0.67 seconds after landing**. All six casts at this distance landed 12 or 13 damaging swings in the six-second opening. In the full grid, 22 waves connected and 21 put a living skull within 4 m. Six of the 11 two-head stuns put both within 8 m.
 

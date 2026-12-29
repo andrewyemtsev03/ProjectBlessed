@@ -241,7 +241,6 @@ export class Serpent{
  // Fold the spare length into the bend instead. Each joint turns the whole
  // length beyond it, so its horizontal lever arm gives both derivatives.
  slacken(N,D,from,dt){const n=JOINTS,a=N.ty,p=N.tu,t=this.bt,T=this.state==='die'?.83:MOVES.stun.fall;
-  if(D.stomp)return D.stomp();
   a.set(N.yaw);if(D.resting){p.set(D.up);N.up.set(p);return}
   const f=cl(t/T)**1.7,settle=.026*D.weight*Math.sin(Math.PI*ss(T,T+.21,t));
   // The impact may have lowered the ground under the chin since the blow.
