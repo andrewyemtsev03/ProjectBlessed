@@ -2,7 +2,7 @@
 # python props/ringers.py [who ..] -> R/raw/ringer_<who>.npz; with no name: joins them into R/raw/prop_ringers.npz. The origin is the knot; the rope goes up from it. They look along +Z
 import sys,os,math,json;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
-from things import strands,ring
+from things import strands,ring,ROPE,PITCH
 import numba as nb
 from skimage.measure import marching_cubes
 R=os.environ['R'];rot=lambda x,y,z:(lambda a,b,c:c@b@a)(np.array([[1,0,0],[0,math.cos(x),-math.sin(x)],[0,math.sin(x),math.cos(x)]]),np.array([[math.cos(y),0,math.sin(y)],[0,1,0],[-math.sin(y),0,math.cos(y)]]),np.array([[math.cos(z),-math.sin(z),0],[math.sin(z),math.cos(z),0],[0,0,1]]))
@@ -193,8 +193,8 @@ def hair(p,obj,m,rng,n,long=.11,tone=(.10,.085,.07)):         # what is left of 
 def noose(p,obj,m):                            # round the neck and up behind it, the knot wound five times
     c=(m.nape*.52+m.base*.48)+A(0,.0,0);ax=nrmz(m.base-m.nape);k=A(0,-.022,-.004);s=nrmz(np.cross(ax,k-c));f=np.cross(s,ax);f=f*np.sign(f@(k-c));L=[]
     for a in np.linspace(.42,TAU-.42,40):q=c+(f*math.cos(a)+s*math.sin(a))*.0625-ax*.012*(1-math.cos(a));L.append(q)
-    L=A(L);L=np.r_[bez(k+s*.010,(k+L[0])/2+f*.012,L[0],6)[:-1],L,bez(L[-1],(k+L[-1])/2+f*.012,k-s*.010,6)[1:]];strands(p,obj,L,nrmz(ax),.74,(1.,.9,.8));strands(p,obj,np.c_[0*np.arange(9.),np.linspace(-.03,.21,9),0*np.arange(9.)],(0,0,1),1.,turn0=-(.03)/.18*TAU*-1)
-    t=np.linspace(0,1,86);P=np.c_[np.cos(t*TAU*5.2)*.0315,-.026+t*.128,np.sin(t*TAU*5.2)*.0315];strands(p,obj,P,(0,1,0),.74,(1.05,.95,.82),sides=5)
+    L=A(L);L=np.r_[bez(k+s*.010,(k+L[0])/2+f*.012,L[0],6)[:-1],L,bez(L[-1],(k+L[-1])/2+f*.012,k-s*.010,6)[1:]];strands(p,obj,L,nrmz(ax),.92,(1.,.9,.8));strands(p,obj,np.c_[0*np.arange(9.),np.linspace(-.03,.21,9),0*np.arange(9.)],(0,0,1),ROPE,turn0=.03/(PITCH*ROPE)*TAU)
+    t=np.linspace(0,1,86);P=np.c_[np.cos(t*TAU*5.2)*.0425,-.034+t*.150,np.sin(t*TAU*5.2)*.0425];strands(p,obj,P,(0,1,0),.92,(1.05,.95,.82),sides=5)
 def girdle(p,obj,x,X,yb,tone=(1,1,1),end=.42,rng=None,k=.62):      # the rope he is girt with, along the cloth as it lies
     b=np.abs(X[:,1]-yb)<.03;q=x[b];q=q[np.abs(q[:,0])<.21];y=np.median(q[:,1]);a=np.linspace(0,TAU,61);an=np.arctan2(q[:,0],q[:,2]);rr=np.hypot(q[:,0],q[:,2]);o=[]
     for t in a[:-1]:d=np.abs((an-t+math.pi)%TAU-math.pi)<.13;o.append(np.percentile(rr[d],88) if d.any() else .12)
@@ -252,7 +252,7 @@ def flesh(p,o,m,feet=True,shoe=False,cap=None,face=True):
         lo=np.minimum(m.wr[k],m.ha[k])-A(.06,.10,.07);hi=np.maximum(m.wr[k],m.ha[k])+A(.06,.09,.07);skinned(p,o,lambda q:hand(m,k,q),lo,hi,.0048,A(SK)*.95)
         lo=np.minimum(m.ank[k],m.toe[k])-A(.08,.07,.09);hi=np.maximum(m.ank[k],m.toe[k])+A(.08,.03 if shoe else .26,.09);skinned(p,o,lambda q:foot(m,k,q,shoe),lo,hi,.0056,(.36,.30,.25) if shoe else A(SK)*.80)
 fringe=lambda q:sm(.030,-.004,q[:,1]-.045-.20*np.abs(q[:,0]))*sm(.052,.020,q[:,2])*sm(-.052,-.030,q[:,1]+.35*q[:,2]*0)*sm(-.12,.05,fbm(q*46,9,3)+.10)          # the ring of hair round a bald crown
-def habit_hood(p,o):m=Man(3,pitch=1.02,roll=.20);flesh(p,o,m);t=A(.150,.132,.118);X,F,x,l=habit(p,o,m,11,t);wear(p,o,X,F,x,l,t,11,-1.36,.13);girdle(p,o,x,X,-.60);hood(p,o,m,12,t*.92);noose(p,o,m)
+def habit_hood(p,o):m=Man(3,pitch=1.02,roll=.20);flesh(p,o,m);t=A(.215,.190,.168);X,F,x,l=habit(p,o,m,11,t);wear(p,o,X,F,x,l,t,11,-1.36,.13);girdle(p,o,x,X,-.60);hood(p,o,m,12,t*.92);noose(p,o,m)
 def habit_bare(p,o):m=Man(7,pitch=.86,roll=-.42,yaw=-.15);flesh(p,o,m,cap=fringe);hair(p,o,m,np.random.default_rng(4),70,.055);t=A(.235,.190,.150);X,F,x,l=habit(p,o,m,21,t,hem=-1.34);wear(p,o,X,F,x,l,t,21,-1.28,.22,.30);girdle(p,o,x,X,-.60,end=.50);cowl(p,o,m,22,t*.88);noose(p,o,m)
 def shirt(p,o,m,seed,tone,hem,deep,hole,sl=(.066,.066,.072)):f,k,l=tube(m,hem-.02,w=(.178,.185,.215),flat=.82,sl=sl,end=-.01,neck=.088);X,F,x=garment(m,f,k,(-.70,hem-.06,-.32),(.70,-.05,.32),.0140,seed,belt=(-.60,.126,.098),pad=.009);wear(p,o,X,F,x,l,tone,seed,hem,deep,hole);return X,x
 def work_a(p,o):m=Man(12,pitch=.92,roll=.36,yaw=.2);flesh(p,o,m,shoe=True,cap=fringe);hair(p,o,m,np.random.default_rng(8),130,.10);breeches(p,o,m,31,A(.20,.165,.130));[wraps(p,o,m,k,A(.50,.43,.33),33+k) for k in(-1,1)];X,x=shirt(p,o,m,32,A(.56,.47,.35),-.94,.10,.34);girdle(p,o,x,X,-.60,(.75,.6,.45),.20);noose(p,o,m)
