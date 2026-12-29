@@ -71,6 +71,8 @@ class Wielding{
   this.bodyCount=L.length;
   for(const s of ['l','r']){const o=h.holds[s],w=o?.userData.weapon;if(!w||s==='l'&&o===h.holds.r)continue;const M=o.matrixWorld.elements,[a,b]=HELD[w.name]||[-.15,.15],t=h['at_tip_'+s].position.y,r=b*(1+(w.two&&this.A.thorn?.size||0)),n=Math.ceil((t-a)/r*2);for(let i=0;i<=n;i++){const y=a+(t-a)*i/n;dot(M[12]+M[4]*y,M[13]+M[5]*y,M[14]+M[6]*y,r,1)}
    /* the flame over the torch */if(w.name==='torch')for(const [y,r] of [[.12,.15],[.32,.12]])dot(M[12]+M[4]*t-F.vel[0]*y*.1,M[13]+M[5]*t+y,M[14]+M[6]*t-F.vel[1]*y*.1,r,1)}
+  const B=this.bound=[Infinity,Infinity,-Infinity,-Infinity];
+  for(const [x,y,r] of L){B[0]=Math.min(B[0],x-r);B[1]=Math.min(B[1],y-r);B[2]=Math.max(B[2],x+r);B[3]=Math.max(B[3],y+r)}
  }
  after(raw){const F=this.F,A=this.A,H=A.hands,kit=H.kit.weapons;this.fresh=Math.max(0,(this.fresh||0)-raw);const calm=!F.him.shown()||this.fresh>0;if(calm!==this.calm){this.calm=calm;this.box.style.opacity=calm?1:.85}
   for(const h of ['l','r']){const d=this.down;if(d[h]){d[h]+=raw;if(d[h]>.40){d[h]=0;A.soon(()=>A.lay(h))}}const k=d[h]?cl((d[h]-.08)/.32):h==='l'?H.now?.charge||0:0;if(k!==this.slot[h].k)this.slot[h].lastChild.style.transform=`scaleX(${this.slot[h].k=k})`}}
