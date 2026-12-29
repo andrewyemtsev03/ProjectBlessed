@@ -3,7 +3,7 @@ All of it is our own; nothing from outside.
 
 | File | From |
 |---|---|
-| `inventory-panel.webp` | `design/approved/inventory-panel-empty.png`, only compressed |
+| `inventory-panel.webp` | `design/approved/inventory-panel-empty.png`, regraded to the metal of the health orb (`tools/vista/ui/grade.mjs`) |
 | `weapon-<id>.webp`, `weapon-<id>-tall.webp` | drawn from the game's own models (`assets/weapons/`, `assets/shrine/props/torch.glb`) under the lamps of the approved weapon cards; credits of the models stand beside them |
 | `hint-<slot>.webp` | cut from `tools/vista/ui/source/armour-hints.png`, painted for the project (ChatGPT) after the approved concept |
 | `hero.webp` | the game's own hero, `assets/hero/hero.glb` |
