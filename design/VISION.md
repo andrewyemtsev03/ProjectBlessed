@@ -7,6 +7,11 @@ Owner wants a character inventory sheet opened with I. Decisions: it holds equip
 ## Hero model
 The owner approved Ingrid’s detailed upper body on the snowy Bellwraith bridge and wants further refinement. The broken halo behind the hero’s head and its attached lights are removed everywhere he appears in Vista (done, keep it gone). Keep the approved hood, bird-skull mask, layered iron armour, red silhouette, wind-blown cloak, 1.1 scale, rig and controls. Improve rear-view fabric, tabard, legs and boots to match the upper body. Preserve torch and scene lighting with no artificial fill. Judge at normal game distance in motion on the Medium shrine bridge and in the burning field with and without a torch. Keep HUD artwork intact.
 
+## Starting equipment and snowy shrine loot
+Owner wants every existing starting weapon and relic formerly scattered on the ground in every location to be in the hero's inventory. Keep the equipped loadout and saved items intact. No duplicate items on restart or switching locations. Keep intentional player drops and pickups functional. This overrides earlier starting item placements.
+Owner wants a hand-placed loot chest at the snowy shrine and a new original gothic hunting gun. The approved Pilgrim’s Coffer (design/approved/shrine-pilgrims-coffer.png) awards a diabolical one-handed gun, id pistol. Short-range crowd blast, automatic reload, no starter grant. U opens the chest when close and grants the gun directly to the bag once. Preserve claim state between fights, leave closed on grant failure. Five item rarities in order: Common, Uncommon, Rare, Mythic, Unique. Tier mechanics and gun tier awaiting owner. Preserve the shrine, combat controls and visual style.
+Owner likes the skeletons' appearance and behavior. Remove bell-like sounds on their kills. Aim for dry bone cracks, scatter and dull impacts. Preserve the Bellwraith's actual bell.
+
 ## Ground items
 Owner wants every on-screen dropped weapon and relic labelled at all distances, even in combat. Hover a name for the matching card. Keep pickup prompts in range and preserve comparison and combat controls. Names are nailed to their item: one fixed offset, never moved by the mouse, hover cards, the hero walking or other names; where a name would cover the hero it fades instead of moving (built, awaiting owner's verdict).
 

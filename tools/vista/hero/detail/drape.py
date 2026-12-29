@@ -1,6 +1,6 @@
 # The cloth of his upper body, cut by hand as flat pieces and hung on him: Blender's cloth (bpy, no window) lets it fall over a tailor's dummy of his shape, so that every fold is one real cloth would make.
 #   python drape.py <folder for the pieces> hood | mantle | over | cowl | cape | dummy        cowl needs hood and mantle, over needs mantle
-# Everything is in metres in the bind pose of hero.glb: Y up, he faces +Z, his left is +X. A piece is saved as <name>.npz: P points, F triangles, G [rows, columns], uv in metres along the cloth, cr the place in the cape's sheet (cape only).
+# Everything is in metres in the bind pose of hero-old.glb: Y up, he faces +Z, his left is +X. A piece is saved as <name>.npz: P points, F triangles, G [rows, columns], uv in metres along the cloth, cr the place in the cape's sheet (cape only).
 import sys,os,time,numpy as np,bpy;T0=time.time()
 OUT=sys.argv[1];os.makedirs(OUT,exist_ok=True);rng=np.random.default_rng(7)
 ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x,float)-a)/(b-a),0,1));mix=lambda a,b,t:a+(b-a)*t
