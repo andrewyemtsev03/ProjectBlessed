@@ -92,7 +92,7 @@ export class RelicCards{
    this.box.style.setProperty('--roof',y+'px')
   }
  }
- raise(t,q){const h=this.R.held,b=h&&this.pic(h.id),two=!!b;this.up=t;this.had=h;this.box.innerHTML=(two?this.html(h,b,'his',false):'')+this.html(t,q,two?'new':'',true);this.edge=this.side();this.size=null;
+ raise(t,q){const h=this.R.held,b=h&&this.pic(h.id),two=!!b;this.up=t;this.had=h;this.box.innerHTML=(two?this.html(h,b,'his',false):'')+this.html(t,q,two?'new':'',true);this.edge=this.A.bears?.layout?'right':this.side();this.size=null;
   this.shows=[...(two?[h]:[]),t].map((t,i)=>({t,e:this.box.children[i].querySelector('.waits'),n:null}));this.layout()}
  fall(){this.up=null;this.box.classList.remove('on');document.body.classList.remove('cardsleft')}
  step(raw,near,calm=true){const F=this.F,p=F.pos;if(this.near())this.hot=CALM;else this.hot=Math.max(0,this.hot-raw);
