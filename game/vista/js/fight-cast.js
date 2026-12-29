@@ -18,6 +18,7 @@ const own=(b,a=LOOK)=>{for(const k in b||{})if(b[k]&&typeof b[k]==='object'&&!Ar
 /* ---- the place ---- */
 export async function build(ctx){const own1=FOES[chosen].place,place=await(own1?await import(own1):Q.get('place')==='shrine'||!Original.build?await import('./place-shrine.js'):Original).build(ctx);stage.place=place;stage.ctx=ctx;
  if(!own1&&(Q.get('place')==='shrine'||!Original.build)&&!place.parts?.hung)await dress(ctx,place);
+ if(globalThis.VISTA_PLACE==='shrine'&&location.pathname.endsWith('/gpu-fight.html'))await (await import('./shrine-chest.js')).mountChest(ctx.assets,place);
  // listed almost dark (power), so that baked light and reflections do not count on them; fight-fx.js turns them up to so many times full.
  // he and the blows light the place like any lamp. on: they follow these points
  const foe=stage.foe=await import(FOES[chosen].file);stage.who=chosen;stage.listed=FOES[chosen];stage.real={hero:false,enemy:false};own(foe.look);const his=await foe.cast({ctx,place,stage});if(place.id==='field'&&chosen==='serpent')/* effigies in the wheat round her */stage.planted=await(await import('./field-crows.js')).Crows.make(ctx,place);const hit=stage.hitAt=new THREE.Object3D();place.root.add(hit);
