@@ -1,11 +1,14 @@
 # Project Blessed
 A grim, realistic, hand-crafted dark fantasy action RPG for players who want weighty combat, spectacle and freedom in a big open world. Owner judges by playing. Nothing is final until they play and approve. Quality first, fast iteration matters.
 
+## Character inventory (I)
+Owner wants a character inventory sheet opened with I. Decisions: it holds equipped gear plus a bag of spare weapons and relics; armour becomes real equipment (plan slots for head, chest, hands, legs, boots; armour items that drop and change look and numbers come later as their own feature); the game keeps running while it is open, so it is a side panel with the hero visible and in danger, never a pause screen. Slots: left hand, right hand, relic, five armour. Still one relic equipped and usable with F; spares live in the bag. Two-handers fill both hand slots. Look must match the Benediction orb and iron reliquary cards (aged bronze, dull gold, blackened iron, no glow or runes). Reuse approved cards for hover and comparison. Must not cover the two corner orbs or boss bars, and combat keys keep working while open. Layout concept to be approved by owner before building. Working order: layout concept, then weapons/relic slots and bag working with existing items, then armour slots shown empty, then real armour.
+
 ## Hero model
-The owner approved Ingrid’s detailed upper body on the snowy Bellwraith bridge and wants further refinement. Remove the broken halo behind the hero’s head and its attached lights everywhere he appears in Vista. Keep the approved hood, bird-skull mask, layered iron armour, red silhouette, wind-blown cloak, 1.1 scale, rig and controls. Improve rear-view fabric, tabard, legs and boots to match the upper body. Preserve torch and scene lighting with no artificial fill. Judge at normal game distance in motion on the Medium shrine bridge and in the burning field with and without a torch. Keep HUD artwork intact.
+The owner approved Ingrid’s detailed upper body on the snowy Bellwraith bridge and wants further refinement. The broken halo behind the hero’s head and its attached lights are removed everywhere he appears in Vista (done, keep it gone). Keep the approved hood, bird-skull mask, layered iron armour, red silhouette, wind-blown cloak, 1.1 scale, rig and controls. Improve rear-view fabric, tabard, legs and boots to match the upper body. Preserve torch and scene lighting with no artificial fill. Judge at normal game distance in motion on the Medium shrine bridge and in the burning field with and without a torch. Keep HUD artwork intact.
 
 ## Ground items
-Owner wants every on-screen dropped weapon and relic labelled at all distances, even in combat. Hover a name for the matching card. Keep pickup prompts in range and preserve comparison and combat controls. This supersedes earlier relic-only scope.
+Owner wants every on-screen dropped weapon and relic labelled at all distances, even in combat. Hover a name for the matching card. Keep pickup prompts in range and preserve comparison and combat controls. This supersedes earlier relic-only scope. Owner dislikes that labels move when the mouse moves: labels must sit steady at their item, moved only by camera or item, never by the cursor or by hover cards.
 
 ## Relic drops
 Owner removed Moth Lantern completely. No gameplay, display, pickups or previews for this relic. Keep source artwork archived. Stop modelling physical relic items. Working interpretation of owner's wording: represent pickups with a tasteful original ground marker and readable name at the drop, inspired by PoE2 loot readability, plus G in range. Preserve approved cards, comparisons, equipped icons and real 3D skill effects. Keep existing assets saved.  This supersedes earlier physical item guidance.
@@ -15,6 +18,9 @@ Owner chose The Benediction, “this one is perfect”. Use design/approved/heal
 
 ## Thorn-iron charge revision
 Owner says the hold still feels weak. Make the hero visibly bear the growing weight and intensify physical effects through release. Damage must rise continuously while charging, including between growth beats. Proposed cap at full size after 1.80 seconds. Keep normal clicks and current growth schedule.
+
+## Giant's Bone two-handed cut
+Owner played the first giant Thorn-iron cut (blow at 1.98 s, 4.11 s total) and said it feels "waaaay too heavy". Giant's Bone swings must feel powerful but responsive: weight comes from the impact, not from waiting. Hugo is building three timings to pick from live (blow at about 0.55, 0.85, 1.2 s). Owner picks, then the rest of the two-handed moves follow that timing.
 
 ## Disk cleanup requested
 At the next break after the current development batch, before starting another heavy batch, inventory and clear verified disposable project test caches and intermediate render files. Initial free space C 13.45 GiB, A 95.34 GiB. Preserve active files, artists' folders, source assets, owner files, final media, saved work and studio copies. Confirm uncertain deletions with owner. Measure and report actual reclaimed space.
@@ -38,7 +44,7 @@ Never cute, cartoony, plastic or robotic. No element system, no candles theme. N
 - No artificial barriers trapping player in fights. Bosses pursue, give up at distance, reset only after leaving, never heal during a fight. Tiny hero defeating huge serpent should look epic.
 - Creatures must look like living animals filmed there, with weight, breath, muscle, involuntary motion. Real skulls, matte dry varied scales, skin folds, muted colour. No pops, sliding or self-intersection. Simpler clean movement beats buggy complexity.
 - Perspective from above always centred on hero with fixed pitch and distance per place. No drift, zoom by situation or movement except slow pull-back during serpent wake with control retained. Mouse wheel belongs to player. Shake toggle B and ?shake=0. Occluders open softly via surface({see:'place'}).
-- Weapons and relics are interesting dark fantasy objects. Strong stance, huge windup, violent strikes, weight through transitions. Menu art is finished interface with one clear centred object.
+- Weapons and relics are interesting dark fantasy objects. Strong stance, huge windup, violent strikes, weight through transitions, but never sluggish to play. Menu art is finished interface with one clear centred object.
 - Hero painted moves and controls retained with approved extensions. Run 4.6 m/s, Shift sprint 7.5 m/s with distinct long strides, lean and streaming coat, no stamina. Strike, roll or relic ends sprint. Keep torch and storm-blown coat.
 
 ## Combat
@@ -50,9 +56,9 @@ Animal target design/approved/boss-serpent-real-whole-body.png supersedes boss-s
 - Grab planned. Long dodgeable warning, miss leaves head open. One mouth lifts hero, other breathes then fling. Very difficult escape about 28 Space presses in 2.5 s. Fire burns until roll, cold slows briefly. Survive from full health. Keep camera centred. js/hero-taken.js built.
 
 ## Relics
-One carried, G takes, F uses, one immense fight-changing skill with long cooldown. Control enemies and open them for blows. Real skin, bone, iron, earth and smoke. No glow, runes or magic circles. All enemies and places. Approved design/approved/relic-<slug>-skill.png and design/approved/relic-cards/<slug>.png must match objects. Build order:
+One equipped (spares in the bag once the inventory exists), G takes, F uses, one immense fight-changing skill with long cooldown. Control enemies and open them for blows. Real skin, bone, iron, earth and smoke. No glow, runes or magic circles. All enemies and places. Approved design/approved/relic-<slug>-skill.png and design/approved/relic-cards/<slug>.png must match objects. Build order:
 1. hanged-hand, Hanged Man's Hand. Drive severed hand into ground. Shadow floods like black water, full ring of giant dead arms with gallows ropes holds enemy down with nearest head before hero about 4 s, cooldown 60 s. Keep hero and target visible. Arms and object built.
-2. giants-bone, Giant's Bone. Sinew and bone arms grow around human-sized hero's arms, both held weapons monstrous for about 10 s. Slow crushing clicks with huge reach.
+2. giants-bone, Giant's Bone. Sinew and bone arms grow around human-sized hero's arms, both held weapons monstrous for about 10 s. Crushing clicks with huge reach, responsive timing (see Giant's Bone two-handed cut).
 3. stomp, The Stomp. Own feet, no big boot. Stamp, crater detailing, slabs and wall of soil, throw enemies back except serpent as above. 45 s. Stronger damage, real stamp and violent field effects built. Other places pending.
 4. dead-king, The Dead King. Giant smoke and rusted armour king behind hero copies swings a moment later with far greater reach.
 Retire ember step and stagger ring when first real relics in. Iron reliquary 2:3 cards with name drawn by game on plate. Approach opens card, compare carried side by side. Icon by health darkens on use and refills. Rejected Ember Heart, Thorn Crown, Weeping Icon and bells.
