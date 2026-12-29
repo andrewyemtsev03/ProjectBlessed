@@ -45,7 +45,7 @@ def ground(x,z):
 LY=3.15;LD=.74
 def lan(n,w,u,**o):p=at(w,u,LD,LY);return dict(id=n,flame=[round(v,4) for v in p],wall=w,rotationY=yaw(w),**o)
 LANTERNS=[lan('door_s','w',-BAY),lan('door_n','w',BAY),lan('north','n',-BAY),lan('clock','n',C-.34),lan("north_west","nw",SHORT/2-.42),lan('east','e',-BAY),lan('east_near','e',C-.45),lan('west_near','w',.45-C)]
-LANTERNS+=[lan('south_east','s',-BAY)]          # only one here: the shadows of the two who hang before this wall have the rest of it
+LANTERNS+=[dict(id='south',flame=[-.95,2.36,8.75],wall='floor',rotationY=-.35)]          # on an iron stand before the bench: the big lantern hangs behind the two in front, this is the one that shines on their heads and hands
 LANTERNS+=[dict(id='landing',flame=[-13.4,2.55,LAND['z0']+LD],wall='landing',rotationY=0.),dict(id='passage',flame=[PASS['x0']+LD,LOW+2.45,-4.6],wall='passage',rotationY=math.pi/2)]
 LANTERNS+=[dict(id='middle',flame=[.3,4.25,-.5],wall='ceiling',rotationY=.3)]                  # the big one on its chain over the ringers' floor: it throws the shadow of every one of them outwards, long over the boards
 LANTERNS+=[dict(id='store_east',flame=[13.05,1.0,.1],wall='store',rotationY=.4),dict(id='store_corner',flame=[12.5,1.0,10.4],wall='store',rotationY=.1),dict(id='store_south',flame=[2.6,1.0,14.5],wall='store',rotationY=.9)]     # behind the panelling, each on a cask: seen when a wall opens for the camera
@@ -68,7 +68,8 @@ def blockers():
     B.append(dict(id='weights',box=[4.96,WZ-.02,1.12,.36,0]))
     for i,(w,u,l) in enumerate(BENCHES):p=at(w,u,BD/2+.12);B.append(dict(id=f'bench_{i}',box=[p[0],p[2],l/2,BD/2,yaw(w)]))
     for w,u in POSTS:p=at(w,u,POST[1]/2);B.append(dict(id=f'post_{w}_{u:+.0f}',box=[p[0],p[2],POST[0]/2,POST[1]/2,yaw(w)]))
-    c.append([LANTERNS[-1]['flame'][0],LANTERNS[-1]['flame'][2],.22])
+    for l in LANTERNS:
+        if l['wall']=='floor':c.append([l['flame'][0],l['flame'][2],.22])
     for x,z in CORNERS:r=math.hypot(x,z);c.append([x*(1-.08/r),z*(1-.08/r),.30])
     return B,c
 def walk():                                  # where the hero may stand: the room, the threshold, stair and passage. He is .24 wide on every side (world.js)

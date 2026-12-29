@@ -253,7 +253,7 @@ Pictures: `tools/vista/gpu/shots/glassworks-*.jpg`.
 
 ## The ringers' gallery
 
-`gpu.html?place=ringers` is the ringing chamber of a cathedral, indoors, at eleven at night: the Bellwraith's place (his fight does not stand here yet). `js/place-ringers.js` describes it: room and props from `assets/ringers/`, paints for waxed floor, dust and lantern panes, lamps, what opens for the camera. How the models are made: `tools/vista/ringers/README.md`.
+`gpu.html?place=ringers` is the ringing chamber of a cathedral, indoors, at eleven at night: the Bellwraith's place: his fight is `gpu-fight.html?enemy=bellwraith` (his old one in the snow is still there as `?enemy=bellshrine`, and on `fight.html`). `js/place-ringers.js` describes it: room and props from `assets/ringers/`, paints for waxed floor, dust and lantern panes, lamps, what opens for the camera. How the models are made: `tools/vista/ringers/README.md`.
 
 | File | What |
 |---|---|
@@ -265,7 +265,9 @@ Pictures: `tools/vista/gpu/shots/glassworks-*.jpg`.
 
 **The doll's house.** The camera stands above the ceiling, and in the near half behind the wall. `over()` in `place-ringers.js` takes away all above 6.75 m and every wall the eye is behind (east and west: comes near to) down to its panelled foot; `overStair()` does the same for the stair. What is seen over a cut wall is built too (`loft.glb`): the stone in the wall, a store with a floor of boards and three lanterns, the outer wall; its stone has a very faint shade of its own (`rg_stone` in `loftM`), or a cut face would be black. The walls that open throw no shadow, so the lanterns of the room shine out there. A lantern on a wall that is gone keeps its light, its flame and its glow go (`Ringers.hide`). The numbers of the walls stand twice: `python tools/vista/ringers/25_check.py` compares.
 
-**Light.** One big lantern on a chain (`middle` in `anchors.json`, 4.25 m up) throws the shadows of the six outwards over the boards; the small ones on the walls only make pools, or they would wash those shadows out. Strengths: `K` in `place-ringers.js`.
+**Light.** One big lantern on a chain (`middle` in `anchors.json`, 4.25 m up) throws the shadows of the six outwards over the boards; one on an iron stand before the south bench (`south`) lights the two front men from the side the camera sees; the small ones on the walls only make pools, or they would wash those shadows out. Strengths: `K` in `place-ringers.js`.
+
+**The fight in it.** He sleeps at (0, 0, -4.2) and wakes when the hero comes near, not at the door. `leave` in `place-ringers.js` (16.5 m from his home, and 6 m from him, for 2.5 s) is when he gives the hero up, on the stair or beyond; he turns round if the hero comes back, wounds and all, and is whole again only at home. A place without `leave` keeps the old rule. `fight()` in `ringers.js` lets every ring of his run on through the room at 13 m/s and push the six and the clock's weights, and hands the hero's strokes to `strike()`; his body pushes too, dead it does not. Nobody carries a hanged man along: he is turned aside off the runner's line and swings back (`shove`, at most 1.9 m/s). Tests: `node tools/vista/ringers/95_fight.mjs`.
 
 **Told to the sound** (`['detail', name, position]`, iron, wood and hemp only; none of them has a sound yet. `sound.js` knows the place, but only the torch and the stone of the stair are heard): `clock_tick`, `clock_tock`, `clock_ratchet`, `rope_creak`, `body_brushed`, `body_struck`, `body_knocks`.
 

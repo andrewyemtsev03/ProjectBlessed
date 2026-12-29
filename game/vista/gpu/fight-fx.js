@@ -13,7 +13,7 @@ if(!/[?&]full\b/.test(location.search))TIERS.High.scale=.9;
 export const seeThrough=m=>{if(m?.again&&!m.userData.o.see)m.again({see:'props'})};
 export const prime=(w,root)=>root.traverse(m=>m.isMesh&&m.material.again&&m.material.userData.o.see!=='foe'&&m.material.again({see:'foe'}));
 // firelight lies thicker on the ground here than on WebGL: whoever stands on it needs less of his own light in the air before him
-const MIST={bellwraith:.3};
+const MIST={bellwraith:.3,bellshrine:.3};
 // once, while the place is being made ready: everything the card needs for a fight, and what the rules read from the WebGL renderer
 export const ready=w=>{if(stage.enemy)w.bends(stage.enemy);w.dress();/* whoever brings a light of his own to draw */w.solid.traverse(o=>o.userData.shine&&w.shine.push(o.userData.shine(w)));const g=w.g,pool=(name,n)=>({n,S:g.storage(name,n*48),K:g.storage(name+' light',n*16),A:g.buf(name+' step',16,U.UNIFORM),f:new Float32Array(n*12),l:new Float32Array(n),at:0,born:0,live:0}),N=w.shadows.roofG.width,b=w.bounds,H=w.heights,go=g.tex('ground',Math.sqrt(H.length),Math.sqrt(H.length),'r32float');g.d.queue.writeTexture({texture:go},H,{bytesPerRow:go.width*4},[go.width,go.width]);
  w.fight={pair:make(w),puffs:pool('clouds',1024),bits:pool('grains',9600),go,R:g.buf('ground at',new Float32Array([b.min.x,b.min.z,1/(b.max.x-b.min.x),1/(b.max.z-b.min.z),0,0,0,0]),U.UNIFORM),edge:g.storage('blade',new Float32Array(64*2*8)),blow:g.kernel('blow',['blow']),...(w.own?.pool?{marks:g.draw('marks on the water',['lady-marks'],{targets:[T],blend:'over'})}:{}),move:g.kernel('grains',['grain-move']),

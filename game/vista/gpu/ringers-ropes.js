@@ -2,16 +2,21 @@
 // The rope itself trembles like a string when it is struck (three waves), the legs and the hem come after the body (uBend, bend() in js/place-ringers.js).
 //   strike(x, z, dx, dz, k, y)  a blow at x z in the direction dx dz, k metres a second for whoever hangs there: the hero's sword, the chains of the Bellwraith. Returns how many it met
 import * as THREE from 'three';
-const G=9.81,SUB=1/240,MID=.86,MK=6,MB=48,V=(...a)=>new THREE.Vector3(...a);
+const G=9.81,SUB=1/240,MID=.86,MK=6,MB=48,MOST=1.9/* metres a second: a swing of a metre and a half */,V=(...a)=>new THREE.Vector3(...a);
 export class Ropes{
  constructor(hung,rope,calls,A){this.walls=A.hall.walls.map(w=>[w.middle[0],w.middle[2],w.normal[0],w.normal[2]]);this.boxes=A.blockers.boxes.filter(b=>b.id==='clock').map(b=>b.box);this.calls=calls;this.rope=rope;this.acc=0;this.t=0;this.q=[V(),V(),V(),V()];
   this.L=hung.map((h,i)=>{const o=h.rope,k=h.knot;return{h,o,R:o[1]-k[1],K:V(k[0],k[1],k[2]),B:V(k[0],k[1]-MID,k[2]),vk:V(),vb:V(),tw:0,wt:0,yaw:h.yaw,b:[0,0],bv:[0,0],a:[[0,0],[0,0],[0,0]],av:[[0,0],[0,0],[0,0]],ph:i*2.4,was:0,quiet:0,n:0}});
   let n=0;this.seg=.24;for(const r of this.L){r.at=n;r.n=Math.ceil((r.R-.16)/this.seg);n+=r.n}this.n=n;this.last=new Map();this.pose(0);this.pose(0)}
- strike(x,z,dx,dz,k=2,y=1.2){let n=0;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;for(const r of this.L){const X=r.B.x-x,Z=r.B.z-z,d=Math.hypot(X,Z);if(d>1.15)continue;const w=k*(1-Math.max(0,d-.35)/.8);if(w<=0)continue;n++;r.vb.x+=dx*w;r.vb.z+=dz*w;r.wt+=(X*dz-Z*dx)*w*2.2;this.pluck(r,dx,dz,w*.05);this.say(r,'body_struck',.2)}return n}
+ strike(x,z,dx,dz,k=2,y=1.2){let n=0;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;for(const r of this.L){const X=r.B.x-x,Z=r.B.z-z,d=Math.hypot(X,Z);if(d>1.15)continue;const w=k*(1-Math.max(0,d-.35)/.8);if(w<=0)continue;n++;r.vb.x+=dx*w;r.vb.z+=dz*w;/* he is heavy: many blows do not add up without end */const v=Math.hypot(r.vb.x,r.vb.z);if(v>MOST){r.vb.x*=MOST/v;r.vb.z*=MOST/v}r.wt+=(X*dz-Z*dx)*w*2.2;this.pluck(r,dx,dz,w*.05);this.say(r,'body_struck',.2)}return n}
  pluck(r,dx,dz,k){const s=.8;for(let i=0;i<3;i++){const w=k*Math.sin((i+1)*Math.PI*s)/(i+1)*30;r.av[i][0]+=dx*w;r.av[i][1]+=dz*w}}
  say(r,name,gap){if(r.quiet>0)return;r.quiet=gap;this.calls.push(['detail',name,name==='rope_creak'?r.o.slice():[r.B.x,r.B.y,r.B.z]])}
- // somebody stands here: at p, r wide, as tall as h. He has his own speed; what he touches takes some of it
- shove(r,p,rad,vx,vz,h){const dx=r.B.x-p.x,dz=r.B.z-p.z,d=Math.hypot(dx,dz)||1e-4,m=rad+.20;if(d>=m||p.y+h<r.B.y-.7)return;const nx=dx/d,nz=dz/d,e=m-d,into=(vx-r.vb.x)*nx+(vz-r.vb.z)*nz,/* the farther out he hangs already, the sooner he slips off: nobody carries him through the room */X=r.B.x-r.o[0],Z=r.B.z-r.o[2],go=X*nx+Z*nz>0?Math.max(0,1-Math.hypot(X,Z)/1.9):1;r.B.x+=nx*e*.35*go;r.B.z+=nz*e*.35*go;if(into>0){/* only some of his speed: he is heavy, and slips off sideways */const v=Math.min(into,2.6)*.035*go;r.vb.x+=nx*v;r.vb.z+=nz*v;/* he is brushed past, and turns */r.wt+=(vx*nz-vz*nx)*-.35;if(into>1.2){this.pluck(r,nx,nz,into*.018);this.say(r,'body_brushed',.6)}}const f=Math.max(0,1-(r.vb.x*nx+r.vb.z*nz)/1.6);r.vb.x+=nx*e*5*f*go;r.vb.z+=nz*e*5*f*go}
+ /* somebody stands here or walks through: at p, r wide, as tall as h, with his own speed. Nobody carries a hanging man along: whoever runs into him turns him aside, off the line he is going, and gives him only a slow swing. What stays behind falls back over that place by itself */
+ shove(r,p,rad,vx,vz,h){const dx=r.B.x-p.x,dz=r.B.z-p.z,d=Math.hypot(dx,dz)||1e-4,m=rad+.20;if(d>=m||p.y+h<r.B.y-.7)return;const nx=dx/d,nz=dz/d,e=m-d,sp=Math.hypot(vx,vz),go=Math.min(1,sp/2);let x=nx,z=nz;
+  if(sp>.4){const a=vx/sp,b=vz/sp,f=nx*a+nz*b,k=nx*-b+nz*a>=0?1:-1;if(f>0){const q=f*.9*go;x=nx*(1-q)-b*k*q;z=nz*(1-q)+a*k*q;const l=Math.hypot(x,z)||1;x/=l;z/=l}}
+  const s=Math.min(e*.35,(1+go*1.5)*SUB);r.B.x+=x*s;r.B.z+=z*s;const most=.35+.75*go,v=r.vb.x*x+r.vb.z*z;if(v<most){const g=Math.min(most-v,e*.16+.012);r.vb.x+=x*g;r.vb.z+=z*g}
+  const into=(vx-r.vb.x)*nx+(vz-r.vb.z)*nz;if(into>0){r.wt+=(vx*nz-vz*nx)*-.35*SUB*24;if(into>1.2){this.pluck(r,nx,nz,into*.018);this.say(r,'body_brushed',.6)}}}
+ // the front of a blow that runs out over the floor (the toll of a bell): all who hang in the ring between r0 and r1 are pushed outward, and their ropes tremble
+ front(x,z,r0,r1,k){for(const r of this.L){const X=r.B.x-x,Z=r.B.z-z,d=Math.hypot(X,Z)||1e-3;if(d<r0||d>=r1)continue;const v=(r.vb.x*X+r.vb.z*Z)/d,g=Math.max(0,Math.min(k,MOST-v));r.vb.x+=X/d*g;r.vb.z+=Z/d*g;r.wt+=(r.ph%2-1)*k*.5;this.pluck(r,X/d,Z/d,k*.05);if(k>.35)this.say(r,'rope_creak',1.6)}}
  // walls, and the frame of the clock, stop him with a dull knock
  wall(r){const B=r.B,v=r.vb,hit=(nx,nz,e)=>{B.x+=nx*e;B.z+=nz*e;const k=v.x*nx+v.z*nz;if(k<0){v.x-=nx*k*1.25;v.z-=nz*k*1.25;r.wt+=k*.4;if(k<-.5)this.say(r,'body_knocks',.5)}};for(const w of this.walls){const e=.34-(B.x-w[0])*w[2]-(B.z-w[1])*w[3];if(e>0)hit(w[2],w[3],e)}
   for(const [x,z,a,b] of this.boxes){const X=B.x-x,Z=B.z-z,p=a+.24-Math.abs(X),q=b+.24-Math.abs(Z);if(p>0&&q>0)p<q?hit(Math.sign(X),0,p):hit(0,Math.sign(Z),q)}}
