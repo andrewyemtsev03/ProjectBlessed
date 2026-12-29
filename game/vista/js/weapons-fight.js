@@ -1,7 +1,7 @@
 // Puts the weapons (weapons.js) into the hands of a Fight (fight.js) without changing a line of it: arm(FIGHT,{arsenal,assets}). Each piece says which line of fight.js it takes the place of, so that it can be moved there.
 // Everything else stays the Fight's: his roll, his wounds, the edge, the enemy, the light, the pictures. A strike of a weapon has the same fields as RULE.SWING and simply stands in F.sw.
 import * as THREE from 'three';
-import {arsenal,TwoHands,Burning,HANDS} from './weapons.js';import {weapon,enterItem} from './held.js';
+import {arsenal,TwoHands,Burning,HANDS} from './weapons.js';import {weapon,enterItem} from './held.js';import {measure} from './hit-force.js';import {chosen} from './fight-foes.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),R=Math.random,pn=()=>R()*2-1;
 export async function arm(F,o={}){const json=o.json||await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json());const kit=arsenal(json,F.hero.data.clips);/* loaded now, so that none comes late into his hand */await Promise.all(Object.keys(kit.weapons).map(id=>F.hero.bring(id)));return new Armed(F,kit,o)}
 
@@ -81,6 +81,7 @@ export class Armed{
   this.old=w;const targets=n.growth?T.filter(m=>Math.hypot(m.x-F.pos.x,m.z-F.pos.z)<n.limit+m.r):T;
   for(const b of H.swept(F.st,path,targets,F.face))this.land(b)}
  land(b){const F=this.F,fx=F.fx,[ox,oz]=b.way,s=b.strike,k=b.weight;F.stop=Math.max(F.stop,b.stop);F.snd.hold(b.stop*.97);fx.g.coals=!s.cleave&&!!this.kit.weapons[s.weapon]?.glow?.sparks;/* what flies off whoever is struck: embers, or as ever. A relic strikes without a weapon */
+  measure(b,this.find(b.target),F.pos,chosen);/* how strong it is, and how far it moves whom it met (hit-force.js). Only who reads b.push is moved */
   this.find(b.target)?.hurt(b);
   if(b.burn)this.fire.light(b.target,b.burn);if(s.two&&!s.cleave)this.ember=1;const x=Math.sin(F.face),z=Math.cos(F.face),D=s.dir;fx.jolt((z*D*.8+x*.6),(-x*D*.8+z*.6),13*(.4+.6*k));F.note('strike',{dmg:b.dmg,crit:b.crit,open:b.open,hand:s.hand,weapon:s.weapon,target:b.target,at:+F.st.toFixed(3),hp:this.find(b.target)?.hp??0});this.tell('hit',b);fx.g.coals=false}
 
