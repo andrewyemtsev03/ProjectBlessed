@@ -6,7 +6,7 @@
 //   "name", "cooldown" (seconds; left out, the card says nothing about it), "card": {"picture": "assets/relics/cards/<name>", "text": "One or two plain sentences."}
 // <name>.webp is the card, <name>-icon.webp the icon: tools/vista/relic-cards/make.mjs makes both from the approved picture. An entry without "card" gets the plain small name only.
 // A relic whose skill does not exist yet stands under "coming" instead of "relics": it lies nowhere in the fights and its card says so. Once the skill is there its entry goes to "relics"; as long as the id stands in both they are one, and what "relics" says wins.
-import {tierLabel,tierCSS} from './item-cards.js';
+import {tierLabel,tierCSS} from './item-cards.js';import {ITEMS} from '../assets/ui/items/index.js';
 const HERE=new URL('../',import.meta.url),NEAR=11/* metres: an enemy that is awake so close leaves no room for a card */,CALM=1.4/* seconds until there is again */;
 const CSS=tierCSS("#cards")+`:root{--u:clamp(64px,6.9vh,100px)}
 #cards{position:absolute;top:13vh;right:max(28px,3vw);display:flex;gap:2.4vh;--c:min(55vh,60vw);opacity:0;transform:translateY(1vh);transition:opacity .13s ease-in,transform .13s ease-in}#cards.left{right:auto;left:max(28px,3vw)}#cards.two{--c:min(47vh,35vw)}#cards.on{opacity:1;transform:none;transition:none}
@@ -105,12 +105,12 @@ export class RelicCards{
  /* ---- the icon ---- */
  mark(){const R=this.R,h=R.held,q=h&&this.pic(h.id),K=this.icon,orb=this.F.hud.orb,id=q||orb&&h?h.id:null;
   if(id!==this.id||q!==this.picture){
-   this.id=id;this.picture=q;this.n=this.k=undefined;K.dataset.relic=id||''/* fight-orb.js */;
+   this.id=id;this.picture=q;this.n=this.k=undefined;K.dataset.relic=id||'';K.dataset.cut=ITEMS.includes(id)?'1':''/* fight-orb.js: painted without a ground, or on black cloth */;
    if(!orb)for(const e of[this.root,document.body])e.classList.toggle('socket',!!id);
    this.words?.classList.toggle('carried',!!id);
    K.className=orb&&!id?'empty':orb&&!q?'named':'';
    if(orb){this.secs.textContent=id?'':'No relic';K.setAttribute('aria-label',R.relic?.name||'No relic')}
-   if(q){for(const i of[0,1])K.children[i].style.backgroundImage=`url(${q.icon})`;void K.offsetWidth;K.classList.add('new')}
+   if(q){for(const i of[0,1])K.children[i].style.backgroundImage=`url(${ITEMS.includes(h.id)?new URL('assets/ui/items/'+h.id+'.webp',HERE):q.icon})`;void K.offsetWidth;K.classList.add('new')}
   }
   if(!id)return;const left=R.left,n=left>0?Math.ceil(left):0,k=left>0?R.part.toFixed(3):'1';if(k!==this.k)K.style.setProperty('--p',this.k=k);
   if(n!==this.n){if(!n&&this.n){K.classList.remove('waits','new');K.classList.add('ready')}else if(n&&!this.n){K.classList.remove('ready','new');K.classList.add('waits')}this.n=n;this.secs.textContent=orb?(n?n+'s':q?'':R.relic.name):n||''}}

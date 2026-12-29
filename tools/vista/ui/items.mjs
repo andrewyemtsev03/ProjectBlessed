@@ -1,11 +1,12 @@
 // The painted pictures of the things he can carry, as icons for the inventory: node tools/vista/ui/items.mjs [id ..]
 //   in    design/approved/items/<id>.png   painted for the project, cut from its backdrop. <id> is the id of the game (weapons.json: longsword, pistol, frost_bind, ..), its underscores may be hyphens. A new picture under its id needs no line here
 //   out   game/vista/assets/ui/items/<id>-<size>.webp, square, in the smaller sizes of SIZES, and <id>.webp, the largest: js/ui-inventory.js takes the one that fits the cell, so the browser hardly has to scale it
+//         <id>-card.webp, as large as the cards want it (js/item-cards.js), and without air: its longer side is CARD
 //         game/vista/assets/ui/items/index.js: which ids there are. What is not in it keeps its old picture
 // Only the edge is cleaned, the painting stays: the cut left a haze of next to no alpha in loud reds, yellows and blues round it, and a shadow on a floor that is not there.
 import sharp from 'sharp';import fs from 'node:fs';import {fileURLToPath as P} from 'node:url';
 const ROOT=P(new URL('../../../',import.meta.url)),FROM=process.env.ITEMS_FROM||ROOT+'design/approved/items/',TO=process.env.ITEMS_OUT||ROOT+'game/vista/assets/ui/items/';fs.mkdirSync(TO,{recursive:true});
-const SIZES=[32,48,64,96,192],AIR=.04/* free on every side, in parts of the square */;
+const SIZES=[32,48,64,96,192],CARD=560,AIR=.04/* free on every side, in parts of the square */;
 /* only for what is not simply its own picture. soft: how far, in pixels, something half transparent may reach from what is solid (flames). flip: mirrored. turn: degrees. All long things lie from the lower left, where the hand is, to the upper right */
 const ODD={torch:{soft:90}};
 
@@ -24,6 +25,7 @@ for(const id of ids){const q=ODD[id]||{};let img=sharp(FROM+files[id]);
  if(q.flip)img=img.flop();const c=await clean(img,q.soft),way=lies(c);let png=sharp(c.o,{raw:{width:c.w,height:c.h,channels:4}});if(q.turn)png=sharp(await png.png().toBuffer()).rotate(q.turn,{background:'#0000'});
  const cut=await sharp(await png.png().toBuffer()).trim({background:'#0000',threshold:20}).png().toBuffer();
  for(const s of SIZES){const pad=Math.max(1,Math.round(s*AIR)),in_=s-2*pad,out=await sharp(cut).resize(in_,in_,{fit:'contain',background:'#0000',kernel:'lanczos3'}).extend({top:pad,bottom:pad,left:pad,right:pad,background:'#0000'}).webp({quality:92,alphaQuality:100,smartSubsample:true,effort:6}).toBuffer();fs.writeFileSync(TO+(s===SIZES.at(-1)?id:id+"-"+s)+".webp",out)}
+ fs.writeFileSync(TO+id+'-card.webp',await sharp(cut).resize(CARD,CARD,{fit:'inside',kernel:'lanczos3'}).webp({quality:88,alphaQuality:95,smartSubsample:true,effort:6}).toBuffer());
  console.log(id,way<-.3?'LIES THE WRONG WAY: flip it in ODD':way>.3?'lies as it should':'upright')}
 const all=[...new Set(fs.readdirSync(TO).filter(f=>/^[a-z_]+\.webp$/.test(f)).map(f=>f.slice(0,-5)))].sort();
 fs.writeFileSync(TO+'index.js',`// written by tools/vista/ui/items.mjs: the things that have a painted icon here, and the sizes of it\nexport const ITEMS=${JSON.stringify(all)},SIZES=${JSON.stringify(SIZES)};\n`);console.log(all.length+' icons');
