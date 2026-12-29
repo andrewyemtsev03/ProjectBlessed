@@ -52,7 +52,7 @@ class Bend{
 }
 
 export class Hero{
- // o.material(glTF material, name): other surfaces than the Vista's (the test page). o.halo: false leaves the broken halo away
+ // o.material(glTF material, name): other surfaces than the Vista's (the test page). Skip the halo by default, keeping its joint and vertex range for the rig.
  static async make(as,place,o={}){const base=new URL('../assets/hero/',import.meta.url).href,[g,data,torch,weave]=await Promise.all([as.once('ghero',()=>as.g.loadAsync(base+'hero.glb').then(g=>as.fit?as.fit(g):g)),fetch(base+'hero.json').then(r=>r.json()),place.torch?as.glb('assets/shrine/props/torch.glb',{snow:0,glaze:0,film:0,ground:false},{cloth_pitch:{emissive:[2.6,.55,.07],ember:true}}):null,o.material?null:as.set('rough_linen')]);return new Hero(as.r,g,data,place,torch,weave,{...o,as})}
  constructor(r,g,data,place,torch,weave,o){this.root=new THREE.Group();this.root.name='hero';this.o=o;const c=place.camera?.game||{},s=c.start||[0,0];this.p=V(s[0],0,s[1]);this.yaw=c.yaw??Math.PI;this.v=V();this.wind=V();this.g=0;this.t=0;this.phase=0;this.mix=0;this.go=0;this.data=data;this.act=null;this.low=0;this.taken=new Taken(this);
   const parts=[];g.scene.updateMatrixWorld(true);g.scene.traverse(m=>{if(m.isSkinnedMesh)parts.push(m)});const sk=parts[0].skeleton;this.inv=sk.boneInverses;
@@ -64,7 +64,7 @@ export class Hero{
   this.moved=[...new Set(Object.values(this.film).flatMap(c=>c.T.map(t=>t.b)))].map(b=>({b,q:Qn(),p:b.name==='hand_r'?b.position.clone():null}));this.slot=new Map(this.moved.map(m=>[m.b,m]));this.hip=V();
   // meshes
   this.bend=new Bend(r,parts,this.J.length+TC*TR,this.sheet);let at=0;const wv=weave&&{map:weave.normal,strength:.55};
-  for(const p of parts){const G=p.geometry,n=G.attributes.position.count,name=p.material.name,h=new THREE.BufferGeometry(),K=metres(G);if(name==='hero_halo'&&o.halo===false){at+=n;continue;}for(const k in this.bend.attr)h.setAttribute(k,this.bend.attr[k]);
+  for(const p of parts){const G=p.geometry,n=G.attributes.position.count,name=p.material.name,h=new THREE.BufferGeometry(),K=metres(G);if(name==='hero_halo'&&o.halo!==true){at+=n;continue;}for(const k in this.bend.attr)h.setAttribute(k,this.bend.attr[k]);
    const uv=new Float32Array(this.bend.n*2),a=G.attributes.uv,ix=G.index,I=new Uint32Array(ix.count);for(let i=0;i<n;i++){uv[(at+i)*2]=a.getX(i)*K;uv[(at+i)*2+1]=a.getY(i)*K;}h.setAttribute('uv',new THREE.BufferAttribute(uv,2));for(let i=0;i<I.length;i++)I[i]=ix.getX(i)+at;h.setIndex(new THREE.BufferAttribute(I,1));h.boundingSphere=new THREE.Sphere(V(0,1,0),2);at+=n;
    for(const t of ['map','normalMap','roughnessMap','emissiveMap'])if(p.material[t])p.material[t].anisotropy=16;
    const m=o.material?o.material(p.material,K):fromGLTF(p.material,{own:true,scale:K,ground:false,glaze:0,...({hero_cloth:{doubleSided:true,snow:.36,porous:.45,film:.2,vary:.32,foliage:.10,bump:1.25,emissive:[2.4,1.7,1.0],detail:{...wv,scale:K*7}},hero_sleeves:{snow:.22,porous:.4,film:.3,vary:.3,bump:.8},hero_sword:{snow:.10,porous:0,film:0,vary:.12,bump:1},hero_halo:{snow:.30,porous:0,film:0,vary:.3}}[name]||{})});
@@ -75,14 +75,6 @@ export class Hero{
   if(r.isWebGPURenderer&&location.pathname.endsWith('/gpu-fight.html')){
    this.modelScale=1.1;
    for(const mesh of this.root.children)if(mesh.isMesh){mesh.scale.setScalar(this.modelScale);mesh.position.y=SINK*(1-this.modelScale);}
-   const halo=this.root.getObjectByName('hero_halo');
-   if(halo){
-    halo.material.userData.o.emissive=[12,6.3,1.65];
-    // Sample the two lower sides of the broken ring, just clear of the metal.
-    this.arc=new THREE.Object3D();this.b.halo.add(this.arc);
-    place.heroLights=[-1,1].map(s=>({kind:'steady',air:false,on:this.arc,at:[s*.19,-.095,-.025],pos:[0,-90,0],
-     color:[1,.59,.24],power:1.3,radius:.08,range:1.25,each:1,shadow:true,lc:2,near:.035}));
-   }
   }
   // where a foot lands and leaves the ground, as parts of a stride, out of the clips' own records
   const st=k=>data.clips[k].stance||data.clips[k].plantedFrames.map(s=>{const n=s.length-1,l=s.slice(0,n);let a=0;while(!(l[a]==='1'&&l[(a+n-1)%n]==='0'))a++;let e=0;while(l[(a+e)%n]==='1')e++;return[a/n,e/n]});
@@ -93,7 +85,7 @@ export class Hero{
  // ---- a weapon in each hand
  // what he comes with: the longsword is part of his own mesh and stays that as long as it is in his right hand; anywhere else it is a thing by itself, made of the same points
  arms(parts,o){const p=parts.find(p=>p.material.name==='hero_sword'),G=p.geometry,g=new THREE.BufferGeometry(),K=metres(G),I=this.inv[this.b.hand_r.userData.i],P=G.attributes.position,N=G.attributes.normal,n=P.count,a=new Float32Array(n*3),c=new Float32Array(n*3),u=new Float32Array(n*2);for(let i=0;i<n;i++){A.fromBufferAttribute(P,i).applyMatrix4(I).toArray(a,i*3);A.fromBufferAttribute(N,i).transformDirection(I).toArray(c,i*3);u[i*2]=G.attributes.uv.getX(i)*K;u[i*2+1]=G.attributes.uv.getY(i)*K;}
-  g.setAttribute('position',new THREE.BufferAttribute(a,3));g.setAttribute('normal',new THREE.BufferAttribute(c,3));g.setAttribute('uv',new THREE.BufferAttribute(u,2));g.setIndex(G.index.clone());const m=new THREE.Mesh(g,o.material?o.material(p.material,K):fromGLTF(p.material,{scale:K,ground:false,glaze:0,snow:.10,porous:0,film:0,vary:.12,bump:1}));m.name='longsword';m.frustumCulled=false;m.userData.dynamic=true;
+  g.setAttribute('position',new THREE.BufferAttribute(a,3));g.setAttribute('normal',new THREE.BufferAttribute(c,3));g.setAttribute('uv',new THREE.BufferAttribute(u,2));g.setIndex(G.index.clone());const m=new THREE.Mesh(g,o.material?o.material(p.material,K):fromGLTF(p.material,{scale:K,ground:false,glaze:0,snow:.10,porous:0,film:0,vary:.12,bump:1}));m.name='longsword';m.userData.shadowRoot=true;m.frustumCulled=false;m.userData.dynamic=true;
   this.longsword=new THREE.Group();this.longsword.name='longsword';this.longsword.add(m);this.longsword.userData.weapon={name:'longsword',base:this.b.sword_base.position.y,tip:this.b.sword_tip.position.y};m.visible=false;this.b.hand_r.add(this.longsword);
   if(this.torchModel){this.torchModel.userData.weapon={name:'torch',base:.30,tip:.51};}
   this.own={longsword:this.longsword,torch:this.torchModel};this.spare={};this.holds={l:this.torchModel||null,r:this.longsword};this.given=false;this.both=null;this.freed=[];this.gripL=1;this.lift=0;for(const h of ['l','r'])for(const k of ['tip','base']){const q=new THREE.Object3D();q.name=k+'_'+h;this.b['hand_'+h].add(q);this['at_'+q.name]=this.sockets[q.name]=q;}{const n=this.sockets.torch_tip=new THREE.Object3D();n.name='torch_tip';n.position.set(0,.50,-.007);(this.torchModel||this.b.hand_l).add(n);}this.measure();}
@@ -330,7 +322,7 @@ export class Hero{
  skin(t){const M=this.bend.bones,m=M4();this.J.forEach((n,i)=>{if(!n.name.startsWith('cape_'))m.multiplyMatrices(n.matrixWorld,this.inv[i]).toArray(M,i*16)});for(const [i,c,r] of this.capeJ)this.cape.at(c,r,m).multiply(this.inv[i]).toArray(M,i*16);
   const T=this.tabard;for(let i=0;i<T.n;i++){T.at(i%TC,i/TC|0,m).multiply(T.back[i]).toArray(M,(this.tabAt+i)*16);}
   // Apply the same dilation in the local coordinates of each attachment.
-  if(this.modelScale)for(const item of [this.holds.l,this.holds.r,this.arc]){
+  if(this.modelScale)for(const item of [this.holds.l,this.holds.r]){
    if(!item)continue;
    item.scale.setScalar(this.modelScale);
    item.position.set(0,SINK,0).applyMatrix4(this.root.matrixWorld).applyMatrix4(m.copy(item.parent.matrixWorld).invert()).multiplyScalar(1-this.modelScale);

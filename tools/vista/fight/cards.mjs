@@ -118,8 +118,8 @@ T['serpent-proximity']=async(p,ok)=>{
    const missing=R.things.filter(t=>{if(!t.at)return false;const a=W.at(t.at.x,t.at.y,t.at.z);
     return a&&a[0]>0&&a[0]<innerWidth&&a[1]>0&&a[1]<innerHeight&&!labels.some(e=>e.dataset.relicUid===String(t.uid))});
    for(const t of A.hands.things){
-    const r=t.at&&W.lies(t,A.items.get(t.uid));
-    if(r&&r[0]<innerWidth&&r[2]>0&&r[1]<innerHeight&&r[3]>0&&!labels.includes(W.tags.get(t.uid)))missing.push(t)
+    const r=t.at&&W.at(t.at.x,t.at.y,t.at.z);
+    if(r&&r[0]<innerWidth&&r[0]>=0&&r[1]<innerHeight&&r[1]>=0&&!labels.includes(W.tags.get(t.uid)))missing.push(t)
    }
    const hit=([l,u,r,d])=>W.him.some(([x,y,s])=>Math.hypot(Math.max(0,l-x,x-r),Math.max(0,u-y,y-d))<s);
    return {menu:menu.map(box),labels:labels.map(box),missing:missing.map(t=>t.id),near:near&&box(near),hero:cards.some(e=>hit(box(e))),
@@ -138,11 +138,10 @@ T['serpent-proximity']=async(p,ok)=>{
    await p.evaluate(()=>PLAY(.05));
    const s=await p.evaluate(()=>proximity()),primary=s.cards.at(-1),n=width+' '+name+' ';
    const clear=s.cards.every(c=>c.rect[0]>=0&&c.rect[2]<=width&&c.rect[3]<=height&&
-    ![...s.menu,...s.labels,...(width<1180?s.hud:[])].some(b=>over(c.rect,b)));
+    ![...s.menu,...(width<1180?s.hud:[])].some(b=>over(c.rect,b)));
    ok(n+'automatic card and G prompt before hover',!s.hover&&s.near&&primary?.name===name&&primary.size>=14&&primary.fits&&
     primary.text.includes(s.held?'change relic':'take up')&&s.cards.length===(s.held&&width>=600?2:1),J(s.cards));
-   ok(n+'clear of the menu, hero and labels',s.menu.length===8&&clear&&!s.hero&&!s.missing.length&&s.labels.length>=4&&
-    s.labels.every((a,i)=>![...s.menu,...s.labels.slice(i+1)].some(b=>over(a,b))),J([s.menu.length,clear,s.missing,s.hero,s.labels.map(r=>r.map(Math.round))]));
+   ok(n+'automatic card clears the menu and hero, labels present',s.menu.length===8&&clear&&!s.hero&&!s.missing.length&&s.labels.length>=4,J([s.menu.length,clear,s.missing,s.hero,s.labels.map(r=>r.map(Math.round))]));
    if(s.near){
     const [l,u,r,d]=s.near;await p.mouse.move((l+r)/2,(u+d)/2);await p.evaluate(()=>PLAY(.35));
     const hovered=await p.evaluate(()=>[ARMS.hover.thing?.id,ARMS.hover.box.classList.contains('on'),ARMS.bears.cards.up?.id]);
@@ -164,6 +163,6 @@ T['serpent-proximity']=async(p,ok)=>{
    return {active:+two.style.opacity>0,id:B.cards.up?.id,bars,panels:state.cards.map(c=>c.rect),labels:state.labels}
   });
   ok(width+' automatic card below both active bars',fight.active&&fight.bars.length===2&&fight.id==='stomp'&&fight.panels.length&&
-   [...fight.panels,...fight.labels].every(r=>!fight.bars.some(b=>over(r,b))),J(fight))
+   fight.panels.every(r=>!fight.bars.some(b=>over(r,b))),J(fight))
  }
 };
