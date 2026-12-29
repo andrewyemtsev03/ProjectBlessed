@@ -4,6 +4,7 @@ const art=new URL('../assets/hud/benediction.png',import.meta.url);
 const empty=new URL('../assets/hud/benediction-glass.png',import.meta.url);
 const woman=new URL('../assets/hud/relic-orb.png',import.meta.url);
 const bowl=new URL('../assets/hud/relic-orb-glass.png',import.meta.url);
+const heart=new URL('../assets/relics/cards/still-heart-cut.webp',import.meta.url);
 const CSS=`
 /* Source alpha starts at x=17 and ends on row 1170. Tuck the transparent
    margins under the viewport so the stone and the outer feathers meet it. */
@@ -25,6 +26,9 @@ body:has(#fight.vitals){--orb:clamp(166px,min(23.5vh,17vw),322px)}
 #fight.vitals #socket i,#socket.empty .reading,#socket:not(.waits) em{display:none}
 #fight.vitals #socket:not(.empty,.named) .lit{display:block;z-index:1;inset:44% auto auto 40%;width:41%;height:43.72%;transform:translate(-50%,-50%);background-color:transparent;clip-path:none;filter:url(#relic-cut) drop-shadow(0 2px 2px #110700);animation:none}
 #fight.vitals #socket.waits .lit{filter:url(#relic-cut) brightness(.87) drop-shadow(0 2px 2px #110700)}
+/* What is blue would be dropped with the cloth: the Still Heart comes already cut out (tools/vista/relic-cards/make.mjs). */
+#fight.vitals #socket[data-relic=frost_bind]:not(.empty,.named) .lit{background-image:url(${heart})!important;filter:drop-shadow(0 2px 2px #110700)}
+#fight.vitals #socket[data-relic=frost_bind].waits .lit{filter:brightness(.87) drop-shadow(0 2px 2px #110700)}
 #socket .reading{left:40.2%;align-items:center;gap:.38em}
 #fight.vitals #socket kbd{position:static;transform:none;margin:0;font-size:.72em;line-height:1.1;padding:0 .32em;border-color:#987854;background:linear-gradient(#33281d,#100e0d 65%);box-shadow:0 1px 2px #080605;color:#ffe6b0}
 #fight.vitals #socket em{position:static;font-size:1em;text-shadow:var(--ink)}
