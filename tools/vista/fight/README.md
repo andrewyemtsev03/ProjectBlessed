@@ -10,6 +10,7 @@ When he is dead his bell stays on the ground. Strike it: it rings, hops and roll
 | `fight.html` | the page. Its import map hands main.js the fight's place and hero; no other file is changed |
 | `js/fight.js` | hero, blade, ground, clock; asks the enemy only through `fight-foe.js` |
 | `js/fight-arms.js` | the weapons in these fights: with what he begins, what lies where, Q and E, the two hands on the glass. The weapons themselves are Wren's `weapons.js`, `weapons-fight.js`, `weapons.json` (`tools/vista/weapons/README.md`) |
+| `js/inventory.js`, `js/inventory-fight.js` | his bag, on the WebGPU page only: the rules, and what ties them to the running fight (`ARMS.bag`, the event `bag`, `SWAP_TO_BAG`, what is kept from one fight to the next). `node inventory.mjs` tests the rules, `node inventory.mjs page` the fights. `?bag=0` leaves it out; `lib.mjs` says so by itself unless a test names `bag=` |
 | `js/fight-foes.js`, `js/fight-foe.js` | the list of enemies; what an enemy is (the interface, written out at the top) |
 | `js/fight-bellwraith.js` | everything of the Bellwraith: rules, mind, bell, ring, sounds, stand-in |
 | `js/fight-wheel.js`, `snd/fight/wheel/` | everything of the Broken Wheel |
