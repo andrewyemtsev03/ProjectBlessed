@@ -15,7 +15,7 @@ None of the three wears the broken halo or its lights: the page runs the game's 
 
 ## How it is made
 
-Python with `numpy scipy pillow xatlas bpy==4.5.*`; for the `.mjs` files `HERO_MODULES` as in `../README.md`. `P` is any folder for the pieces, `O` one for the pictures.
+Python 3.11 with `numpy==1.26.4 scipy==1.17.1 pillow==13.0.0 scikit-image==0.26.0 xatlas==0.0.11 bpy==4.5.4`; for the `.mjs` files `HERO_MODULES` as in `../README.md`. `P` is any folder for the pieces, `O` one for the pictures.
 
 | step | what |
 |---|---|
@@ -30,6 +30,8 @@ Python with `numpy scipy pillow xatlas bpy==4.5.*`; for the `.mjs` files `HERO_M
 | `node look.mjs <folder> marked front rear near-front --hero old,accepted,new [--foe serpent --torch off]` | side by side in the real fight: same place, same gust, same breath |
 | `node film.mjs out.mp4 --strip strip.jpg [--only sprint,swing,roll]` | standing, sprint, strike, roll, turning, as the game sees him and beside him |
 | `DIRECTOR_BENCHMARK=1 node time.mjs` | what he costs, one after the other |
+
+With these versions, and `@gltf-transform` 4.5.1, `meshoptimizer` 1.3.0, `sharp` 0.35.6, every step gave the same again on the machine he was made on: every number of every piece, every pixel, the same `parts.bin`, and after `pack.mjs O 92` and `clips.mjs` byte for byte the `hero.glb` that is in git. So `git status` tells whether anything about him changed. The order counts, every step reads what the ones before it wrote. `build.py` lays its flat patterns (`*.cut.npz`) into `P`; the old body it takes weights from is `hero-old.glb`, never the worn `hero.glb`.
 
 `build.py` makes only the upper body when `P` has no pieces from `tailor.py` (so the approved one was made).
 
