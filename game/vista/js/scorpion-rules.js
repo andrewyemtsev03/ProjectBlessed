@@ -11,7 +11,7 @@ export const SHAPE={r:1.15/* its girth in the middle, for bumping into it */,bum
  // where a blow finds it: {ahead, side, up, r, h, takes: how much of a blow counts there}. All of them share one health
  zones:{body:{ahead:1,side:0,up:0,r:1.1,h:2.4,takes:1},haunch:{ahead:-1.1,side:0,up:0,r:1.1,h:2.3,takes:1},head:{ahead:3.05,side:0,up:.55,r:.6,h:1.5,takes:1.2},tail:{ahead:-2.6,side:0,up:1.6/* who steps through it or burns the ground passes below */,r:.6,h:1.8,takes:.8/* chitin */}},
  paw:1.75/* so far ahead its forepaws stand */,nose:3.8,tail:{stuck:1.5/* so much counts a blow on it while the sting is in the ground */,back:.9/* the lowest place of it lies so far before the sting, towards its body */,r:.6,h:1.7}};
-export const SCORPION={hp:1500,see:9.5,walk:3.1,turn:1.75/* rad/s. Who runs round it close by at 4.6 m/s is as fast: when he has kept to its flank for so long (s), it whips round after him */,flank:{off:1.1,after:.9,turn:2.5},near:4.7/* so far from him it stops: his blade reaches its head from there */,wake:1.5,cool:1.6,fury:{from:.5,cool:.9,wind:.86,walk:1.2},
+export const SCORPION={hp:1500,see:9.5,walk:3.1,turn:1.75/* rad/s. Who runs round it close by at 4.6 m/s is as fast: when he has kept to its flank for so long (s), it whips round after him */,flank:{off:1.1,after:.9,turn:2.5,lash:.5/* so long by its tail, and that comes */},near:4.7/* so far from him it stops: his blade reaches its head from there */,wake:1.5,cool:1.6,fury:{from:.5,cool:.9,wind:.86,walk:1.2},
  snap:{to:5.8,off:.55,reach:5.9,from:1.6,half:.22,go:1.5/* it lunges */,wind:.80,lock:.30,out:.14,rest:.85,dmg:22,push:1,again:.72},
  rake:{to:5.2,off:.95,reach:5.1,near:1.2,from:1.55,wind:.95,lock:.38,out:.30,rest:.95,dmg:18,push:1,wide:.3/* radians of it that hurt at once */,again:.9/* never sooner than he can roll again */},
  lash:{back:2.35/* the root of its tail lies so far behind its middle: the tail turns round that */,reach:5.1,near:1.2,from:1.55/* to either side of straight behind */,wind:1.05,lock:.42,out:.36,rest:1.05,dmg:22,push:1.4,wide:.3},
@@ -28,7 +28,7 @@ export class Scorpion{
  //  wound(x,z,{dmg,big,as,by}) true if it took, harm(n) a little of his health and nothing else, tell(what,data), rnd()
  constructor(H,home=[0,-2,0]){this.H=H;this.home=home;this.f={};this.reset()}
  reset(){const [x,z,face]=this.home;Object.assign(this.f,{x,z,y:this.H.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,dead:false,r:SHAPE.r,cool:0,poise:0,pcool:0,firm:0,vx:0,vz:0,kx:0,kz:0,pt:0,to:null,out:0,gone:false,air:0});this.clear()}
- clear(){this.off();this.last='';this.hung=0;this.times=0;this.leapt=W.pounce.every;this.pulled=null;this.mire=0;this.len=1;this.venom=0;this.beat=0;this.next=0;this.side=this.way=1}
+ clear(){this.off();this.last='';this.hung=this.rear=this.w=0;this.times=0;this.leapt=W.pounce.every;this.pulled=null;this.mire=0;this.len=1;this.venom=0;this.beat=0;this.next=0;this.side=this.way=1}
  // what warns of a blow. sector {x,z,face,a,b,r,R,lead,p,locked}, lane {x,z,face,half,R,p,locked}, spot {x,z,r,p,locked}: the sting's; land the same: where it will come down; stuck {x,z,stone}: the sting is in the ground
  off(){this.sector=this.lane=this.spot=this.land=this.stuck=null;this.f.air=0;this.more=this.second=false;this.touched=this.passed=false}
  get fury(){return this.f.hp<W.hp*W.fury.from}
@@ -66,7 +66,7 @@ export class Scorpion{
   let face=null,rate=W.turn*(q?1.15:1),go=null,sp=W.walk*(q?W.fury.walk:1);const S=f.state;
   if(S==='sleep'){if(!h.out&&d<W.see)this.wakes()}
   else if(S==='wake'){face=to;rate=1.2;if(f.st>=W.wake){this.go('stalk');f.cool=.3}}
-  else if(S==='stalk'){if(h.out||this.left(dt,h,d))this.go('home');else{face=to;const P=W.prowl;if(f.cool>P.till&&d<W.near+P.out){/* round him, its flank toward him; the other way round where there is no room */const a=to-this.way*(d<W.near?P.close:P.off),x=Math.sin(a),z=Math.cos(a);if(!H.stands(f.x+x*2.2,f.z+z*2.2,SHAPE.r*.75))this.way=-this.way;go=[f.x+x*3,f.z+z*3];f.pt=0;this.round=true;face=a;rate=1.9;sp*=P.speed}else{if(this.round){this.round=false;f.to=null}if(f.cool>0)rate=1.95;if(d>W.near)go=[h.x,h.z]}/* he hangs on its flank */const K=W.flank;this.hung=d<6&&Math.abs(turn(to,f.face))>K.off?(this.hung||0)+dt:Math.max(0,(this.hung||0)-dt*2);if(this.hung>K.after&&!this.round)rate=K.turn;if(f.cool<=0&&this.mire<=0)this.choose(h,d,to)}}
+  else if(S==='stalk'){if(h.out||this.left(dt,h,d))this.go('home');else{face=to;const P=W.prowl;if(f.cool>P.till&&d<W.near+P.out){/* round him, its flank toward him; the other way round where there is no room */const a=to-this.way*(d<W.near?P.close:P.off),x=Math.sin(a),z=Math.cos(a);if(!H.stands(f.x+x*2.2,f.z+z*2.2,SHAPE.r*.75))this.way=-this.way;go=[f.x+x*3,f.z+z*3];f.pt=0;this.round=true;face=a;rate=1.9;sp*=P.speed}else{if(this.round){this.round=false;f.to=null}if(f.cool>0)rate=1.95;if(d>W.near)go=[h.x,h.z]}/* he hangs on its flank */const K=W.flank;this.hung=d<6&&Math.abs(turn(to,f.face))>K.off?(this.hung||0)+dt:Math.max(0,(this.hung||0)-dt*2);if(this.hung>K.after&&!this.round)rate=K.turn;/* and who stays by its tail does not wait for its next blow */this.rear=this.tails(h,to)?this.rear+dt:0;if(f.cool>0&&this.rear>K.lash&&f.st>K.lash)this.choose(h,d,to,true);if(f.state!=='stalk')return;if(f.cool<=0&&this.mire<=0)this.choose(h,d,to)}}
   else if(S==='home'){const [x,z,a]=this.home,r=hyp(x-f.x,z-f.z);if(!h.out&&!this.away(h)&&d<W.see*1.25){f.gone=false;this.go('stalk');f.cool=.5}else if(r>.5){go=[x,z];face=Math.atan2(x-f.x,z-f.z)}else{face=a;if(f.st>1&&Math.abs(turn(a,f.face))<.1){f.hp=W.hp;f.gone=false;f.poise=0;this.clear();this.go('sleep');H.tell('healed')}}}
   /* the jaws: straight ahead, and it goes with them */
   else if(S==='snap'){const A=W.snap,T=(this.second?A.again:A.wind)*w,locked=f.st>=T-A.lock;if(!locked){face=to;rate=2.1}this.sector={x:f.x,z:f.z,face:f.face,a:-A.half,b:A.half,r:A.from,R:A.reach,lead:0,p:cl(f.st/T),locked};if(f.st>=T){f.X=f.x;f.Z=f.z;this.far=this.room(f.face,cl(d-SHAPE.nose+.4,.3,A.go));this.strikes('snapping')}}
@@ -77,7 +77,7 @@ export class Scorpion{
   else if(S==='raking'){this.across(h,W.rake,'rake');if(f.st>=W.rake.out)this.again('rake','raked')}
   else if(S==='raked'){if(f.st>=W.rake.rest)this.over()}
   /* the tail, behind it and beside it */
-  else if(S==='lash'){const A=W.lash,T=A.wind*w,locked=f.st>=T-A.lock;const [x,z]=this.tail();this.sector={x,z,face:turn(f.face+Math.PI,0),a:-A.from,b:A.from,r:A.near,R:A.reach,lead:this.side*A.from,p:cl(f.st/T),locked};if(f.st>=T)this.strikes('lashing')}
+  else if(S==='lash'){const A=W.lash,T=A.wind*w,locked=f.st>=T-A.lock;/* it puts its hips toward him first */if(!locked){const o=this.behind(h);if(Math.abs(o)>1.1){face=f.face+o-Math.sign(o)*1.1;rate=1.9}}const [x,z]=this.tail();this.sector={x,z,face:turn(f.face+Math.PI,0),a:-A.from,b:A.from,r:A.near,R:A.reach,lead:this.side*A.from,p:cl(f.st/T),locked};if(f.st>=T)this.strikes('lashing')}
   else if(S==='lashing'){this.across(h,W.lash,'lash');if(f.st>=W.lash.out){this.off();this.go('lashed')}}
   else if(S==='lashed'){if(f.st>=W.lash.rest)this.over()}
   /* the sting */
@@ -96,7 +96,7 @@ export class Scorpion{
   else if(S==='seized'){const p=this.pulled;p.left-=dt;f.x=p.x+(p.X-p.x)*p.k;f.z=p.z+(p.Z-p.z)*p.k;if(p.left<0){this.pulled=null;this.over(.9)}}
   // its legs
   let vx=0,vz=0,a=0;if(go){f.pt-=dt;if(f.pt<=0||!f.to){f.pt=.4;f.to=H.route(f.x,f.z,go[0],go[1])||go}a=Math.atan2(f.to[0]-f.x,f.to[1]-f.z);/* round something: it looks where it goes */if(S==='home'||Math.abs(turn(a,to))>.5)face=a}
-  if(face!==null){const m=rate*dt;f.face+=cl(turn(face,f.face),-m,m)}
+  /* it has weight: it gathers way in a turn and slows down before it is there */if(face!==null){const o=turn(face,f.face),calm=S==='stalk'||S==='home',w=cl(o*(calm?8:20),-rate,rate),m=16*dt;this.w+=cl(w-this.w,-m,m);const g=this.w*dt;f.face+=Math.abs(g)>Math.abs(o)&&g*o>0?o:g}else this.w=0
   if(go){const al=Math.max(0,Math.cos(turn(a,f.face)));vx=Math.sin(f.face)*sp*al;vz=Math.cos(f.face)*sp*al}
   const ac=Math.min(1,dt*6),kd=Math.exp(-dt*6);f.vx+=(vx-f.vx)*ac;f.vz+=(vz-f.vz)*ac;f.kx*=kd;f.kz*=kd;
   if(!['rush','leap','snapping','die','sleep'].includes(f.state)){const was={x:f.x,z:f.z},gait=['stalk','home'].includes(f.state)?1:0;f.x+=(f.vx*gait+f.kx)*dt;f.z+=(f.vz*gait+f.kz)*dt;if(hyp(f.x-was.x,f.z-was.z)>1e-7||f.state==='seized')H.keep(f,f.r,was)}
@@ -111,12 +111,15 @@ export class Scorpion{
  meets(h,q,A,by){if(this.touched||h.out)return;const x=h.x-q.x,z=h.z-q.z,d=hyp(x,z),o=turn(Math.atan2(x,z),q.face),pad=.2/Math.max(d,.5);if(d>q.R+.2||o<q.a-pad||o>q.b+pad)return;if(h.dodge>=0){if(!this.passed)this.H.tell('through',{by});this.passed=true;return}
   this.touched=true;/* jaws drive him off, claws and tail take him along */const s=by==='snap'?0:-this.side,r=d||1,X=x/r+z/r*s*.9,Z=z/r-x/r*s*.9,l=hyp(X,Z)||1;if(this.H.wound(X/l,Z/l,{dmg:A.dmg,big:A.push,by}))this.H.tell('hit',{by});else this.more=false}
  tail(){return this.at({ahead:-W.lash.back})}
+ // how far round from straight behind he stands, seen from the root of the tail; and whether that can reach him, its hips turned a little
+ behind(h){const [x,z]=this.tail();return turn(Math.atan2(h.x-x,h.z-z),this.f.face+Math.PI)}
+ tails(h,to){const [x,z]=this.tail();return!h.out&&Math.abs(turn(to,this.f.face))>W.flank.off&&hyp(h.x-x,h.z-z)<W.lash.reach-.2&&Math.abs(this.behind(h))<W.lash.from+.6}
  room(a,most){for(let m=.4;m<=most;m+=.3)if(!this.H.stands(this.f.x+Math.sin(a)*m,this.f.z+Math.cos(a)*m,SHAPE.r*.75))return Math.max(0,m-.4);return most}
  away(h){return hyp(h.x-this.home[0],h.z-this.home[1])>W.leave}
  left(dt,h,d){const f=this.f;f.out=this.away(h)&&d>7?f.out+dt:0;if(f.out<W.patience)return false;f.out=0;f.gone=true;this.H.tell('gives up',{far:d});return true}
  // what it does next: by how far he is and where, never the same three times running
- choose(h,d,to){const f=this.f,off=Math.abs(turn(to,f.face)),L=[],may=(n,w)=>{if(!(this.last===n&&this.times>=2))L.push([n,w])},P=W.pounce,C=W.charge;
-  if(d<W.snap.to&&off<W.snap.off)may('snap',3);if(d<W.rake.to&&off<W.rake.off)may('rake',2.4);{const [x,z]=this.tail(),X=h.x-x,Z=h.z-z;if(hyp(X,Z)<W.lash.reach-.2&&Math.abs(turn(Math.atan2(X,Z),f.face+Math.PI))<W.lash.from-.1)may('lash',4)}if(d>W.sting.from&&d<W.sting.to&&off<W.sting.side)may('sting',2.4);
+ choose(h,d,to,tail){const f=this.f,off=Math.abs(turn(to,f.face)),L=[],may=(n,w)=>{if(!(this.last===n&&this.times>=2))L.push([n,w])},P=W.pounce,C=W.charge;
+  if(this.tails(h,to))may('lash',4);if(tail){if(L.length)this.begin('lash');return}if(d<W.snap.to&&off<W.snap.off)may('snap',3);if(d<W.rake.to&&off<W.rake.off)may('rake',2.4);if(d>W.sting.from&&d<W.sting.to&&off<W.sting.side)may('sting',2.4);
   if(this.leapt>P.every&&d>P.from&&d<P.to&&off<P.off&&this.room(to,d-SHAPE.paw)>=d-SHAPE.paw-.5)may('crouch',3);if(d>C.from&&d<C.to&&off<C.off&&this.room(to,d-SHAPE.nose)>=d-SHAPE.nose-.5)may('brace',2.2);
   if(!L.length)return;let r=this.H.rnd()*L.reduce((s,q)=>s+q[1],0),n=L[0][0];for(const q of L){n=q[0];if((r-=q[1])<0)break}this.begin(n)}
  begin(n){this.times=this.last===n?this.times+1:1;this.last=n;this.off();const f=this.f,h=this.H.hero(),o=turn(Math.atan2(h.x-f.x,h.z-f.z),f.face);if(n==='rake'){/* the paw on his side first */this.side=Math.abs(o)>.2?Math.sign(o):this.H.rnd()<.5?1:-1;this.more=true}if(n==='lash')this.side=this.H.rnd()<.5?1:-1;if(n==='snap')this.more=this.fury;if(n==='crouch')this.leapt=0;this.go(n)}
