@@ -3,6 +3,8 @@ All of it is our own; nothing from outside.
 
 | File | From |
 |---|---|
+| `items/<id>.webp`, `items/<id>-<size>.webp` | `design/approved/items/`, painted for the project (ChatGPT) and approved by the owner; trimmed and the edge cleaned by `tools/vista/ui/items.mjs`. |
+| `belt/*.webp` | cut from `design/approved/inventory-belt/empty-belt.png` and `parts.png`, painted for the project (ChatGPT) and approved by the owner (`tools/vista/ui/belt.mjs`) |
 | `inventory-panel.webp` | `design/approved/inventory-panel-empty.png`, regraded to the metal of the health orb (`tools/vista/ui/grade.mjs`) |
 | `weapon-<id>.webp`, `weapon-<id>-tall.webp` | drawn from the game's own models (`assets/weapons/`, `assets/shrine/props/torch.glb`) under the lamps of the approved weapon cards; credits of the models stand beside them |
 | `weapon-pistol.webp`, `weapon-pistol-tall.webp` | cut from `design/approved/weapon-cinder-maw.png` (`tools/vista/weapons/cinder-maw/art.mjs`) |
@@ -12,3 +14,5 @@ All of it is our own; nothing from outside.
 | `hero.webp` | the game's own hero, `assets/hero/hero.glb` |
 
 Made by `node tools/vista/ui/make.mjs` and `node tools/vista/ui/hero.mjs`. The relics' icons are those of `assets/relics/cards/`.
+
+Since the inventory is a band along the foot of the window, `inventory-panel.webp`, `portrait-default.webp`, `hero.webp`, the `-tall` pictures and those `weapon-<id>.webp` that have a painted one in `items/` are kept but not shown.

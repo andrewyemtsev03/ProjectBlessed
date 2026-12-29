@@ -18,7 +18,10 @@ export class Chain{
   for(let k=0;k<3;k++){x[z+k]=H[k];if(E)x[k]=E[k]}
   /* it does not hang inside him */const B=this.body;if(B)for(let i=E?1:0;i<n-2;i++){const p=i*3,dx=x[p]-B.x,dz=x[p+2]-B.z,d=Math.hypot(dx,dz)||1e-6;if(d<B.r&&x[p+1]>B.y0&&x[p+1]<B.y1){const k=(B.r-d)*.25;x[p]+=dx/d*k;x[p+2]+=dz/d*k}}
   /* the ground holds what lies on it */for(let i=E?1:0;i<n-1;i++){const p=i*3,y=this.ground(x[p],x[p+2]);if(y===null)continue;const lo=y+(i?.022:.05);if(x[p+1]<lo&&x[p+1]>lo-1.2){x[p+1]=lo;o[p+1]=lo;o[p]+=(x[p]-o[p])*.10;o[p+2]+=(x[p+2]-o[p+2])*.10}}}
- // the joints from the hand to the hook, as lists
- get points(){const L=[];for(let i=this.n-1;i>=0;i--)L.push(this.at(i));return L}
+ // what one sees of it: the same way, but every link as far from the next as any other. When it snaps straight, or runs into the fist, the solver is a picture or two behind and single joints stand open; iron does not. Counted from the hook; e: the places, m: how many
+ even(){const {x,n}=this,e=this.e??=new Float64Array(this.max*3+6);let S=0;const s=this.s??=new Float64Array(this.max+2);s[0]=0;for(let i=1;i<n;i++){const p=i*3;s[i]=S+=Math.hypot(x[p]-x[p-3],x[p+1]-x[p-2],x[p+2]-x[p-1])}if(n<2||S<1e-6){e.set(x.subarray(0,n*3));return this.m=n}
+  /* as many links as there are, unless they would have to be drawn apart or lie in each other */let k=n-1;const q=S/k/PITCH;if(q>1.06||q<.80)k=Math.max(1,Math.min(this.max-1,Math.ceil(S/PITCH-.05)));for(let i=0,j=1;i<=k;i++){const d=S*i/k;while(j<n-1&&s[j]<d)j++;const u=(d-s[j-1])/(s[j]-s[j-1]||1e-9),a=(j-1)*3;for(let c=0;c<3;c++)e[i*3+c]=x[a+c]+(x[a+3+c]-x[a+c])*u}return this.m=k+1}
+ // the joints from the hand to the hook, as lists, as they are seen
+ get points(){const L=[],m=this.even(),e=this.e;for(let i=m-1;i>=0;i--)L.push([e[i*3],e[i*3+1],e[i*3+2]]);return L}
 }
 export const cum=P=>{const S=[0];for(let i=1;i<P.length;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]));return S};
