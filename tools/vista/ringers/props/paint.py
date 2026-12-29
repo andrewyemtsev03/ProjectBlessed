@@ -24,7 +24,7 @@ for f in sys.argv[1:]:
     for (o,m),d in D.items():
         P,F=d['P'].astype(float),d['F'].astype(np.int64);N=nrmz(d['N'].astype(float));C=d['C'].astype(float).copy();Q=P+(at.get(o,0) if o in still else 0);a=ao(SC[o],Q,N,.30 if f!='ringers' else .22,64 if f=='ringers' else 40);s=(hash(o)%97)*0+sum(map(ord,o))*.37;S=P+s;big=fbm(S*1.7,3,3);mid=fbm(S*6.5,4,3);fine=fbm(S*23,5,2);sh=.20+.80*np.clip(1.2*a-.12,0,1)**1.3;dust=np.clip(N[:,1],0,1)**2*(.55+.5*mid)
         if m=='brass':C*=(1+.22*big+.22*mid)[:,None];C=mix(C,C*[.40,.42,.36],np.clip(1-sh+.35*sm(.05,.45,mid),0,1)*.85);C=mix(C,C*1.25,sm(.86,1,a)*.35);dust*=.6
-        elif m=='iron':C*=(1+.20*big+.18*mid+.1*fine)[:,None];C=mix(C,C*[1.55,1.02,.66],sm(.12,.5,mid+.3*fine)*.55)
+        elif m=='iron':C*=(1+.20*big+.18*mid+.1*fine)[:,None];C=mix(C,C*[1.55,1.02,.66],sm(.12,.5,mid+.3*fine)*(.55 if not o.startswith('weight') else .06))
         elif m in('oak','beam'):C*=(1+.12*big+.14*mid)[:,None];C=mix(C,C*[1.45,1.34,1.18],(sm(.4,.47,P[:,1])*sm(.95,1,N[:,1])*(1-np.clip(np.abs(P[:,2])/.24,0,1)**2)*.55) if f=='bench' else 0*a);C=mix(C,C*[.5,.47,.45],1-sm(0,.16,P[:,1]))
         elif m=='cloth':C*=(1+.20*big+.22*mid+.12*fine)[:,None];dust*=.75
         elif m=='rope':C*=(1+.10*mid+.10*fine)[:,None];dust*=.2

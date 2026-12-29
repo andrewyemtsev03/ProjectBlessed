@@ -3,7 +3,7 @@
 //   window.SHEET       the sheet: open(), close(), on (is it open), say(words), box (#inventory), at(slot) and cell(i): the elements
 //   body.sheet         while it is open. --sheet: how much of the right side it takes, in pixels
 // The picture is assets/ui/inventory-panel.webp (design/approved/inventory-panel-empty.png). Every number in SLOT, COLS, ROWS was measured in that picture, in its pixels, and becomes a part of the whole: in whatever size the sheet is drawn, all of it stays in place. The pictures: tools/vista/ui/make.mjs and hero.mjs. The test: tools/vista/fight/inventory-ui.mjs
-import {CSS as CARDS,weaponCard,relicCard,carried} from './item-cards.js';
+import {CSS as CARDS,weaponCard,relicCard,carried} from './item-cards.js';import {CELLS} from './inventory.js';
 
 /* ==== THE BAG ==== all that is asked of the rules (js/inventory.js, js/inventory-fight.js), and the only place that knows their names. As long as there is no ARMS.bag the cells are empty and nothing can be put away.
    equip, stow, move and drop give back {ok:true} or {ok:false,why:'words to show'}. can says why not, or null, and does nothing. slots: 'l' 'r' 'relic' 'head' 'chest' 'hands' 'legs' 'boots' */
@@ -28,7 +28,7 @@ const portrait=A=>{const set=BAG.armour(A).chest?.set;return Object.hasOwn(PORTR
 const HERE=new URL('../assets/ui/',import.meta.url),art=n=>new URL(n+'.webp',HERE).href;
 const W=1122,H=1402,EDGE=[45,1077]/* where the iron begins and ends, left and right */;
 const SLOT={l:[186,219,300,506],r:[822,219,936,506],head:[331,182,436,302],chest:[331,338,436,456],hands:[687,176,789,270],legs:[687,295,789,390],boots:[687,414,789,510],relic:[492,389,630,526]},NAME={l:'Left hand',r:'Right hand',relic:'Relic',head:'Head',chest:'Chest',hands:'Hands',legs:'Legs',boots:'Boots'},ARMOUR=['head','chest','hands','legs','boots'];
-const COLS=[[224,331],[336,445],[450,558],[563,671],[676,786],[791,896]],ROWS=[[629,733],[738,843],[847,951],[956,1061],[1066,1170],[1173,1279]],CELLS=36;
+const COLS=[[224,331],[336,445],[450,558],[563,671],[676,786],[791,896]],ROWS=[[629,733],[738,843],[847,951],[956,1061],[1066,1170],[1173,1279]];
 const PLATE=[[457,125,666,158],[457,566,666,601]],NICHE=[482,184,640,392];
 // the outline of the iron: what is clicked outside of it is the world behind
 const RIM=[[561,0],[700,38],[860,78],[1010,150],[1040,74],[1072,150],[1078,900],[1068,1200],[1052,1330],[1048,1386],[590,1386],[561,1402],[530,1386],[76,1386],[72,1310],[52,1130],[44,860],[50,150],[80,74],[112,150],[262,78],[422,38]];
