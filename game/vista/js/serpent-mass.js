@@ -68,7 +68,9 @@ export class Mass{
    const d=dx*dx+dy*dy+dz*dz;
    if(d>=r*r||d<1e-9)return;
    const l=Math.sqrt(d),f=Math.min(5*h,.20*(r-l))/l;
-   const t=cl(this.im[a/3]/(this.im[a/3]+this.im[b/3]),.23,.77);
+   // Let a passing coil give way to a planted jaw for the whole opening.
+   const A=pad?.rest[a/3],B=pad?.rest[b/3];
+   const t=A===B?cl(this.im[a/3]/(this.im[a/3]+this.im[b/3]),.23,.77):A?0:1;
    for(let c=0;c<3;c++){
     const delta=(c===0?dx:c===1?dy:dz)*f;
     x[a+c]+=delta*2*t;p[a+c]+=delta*2*t;x[b+c]-=delta*2*(1-t);p[b+c]-=delta*2*(1-t);

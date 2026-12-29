@@ -1,5 +1,22 @@
 # The Stomp on the weighted serpent
 
+## Revision after the lethal-wave and rear pursuit reports
+
+Run `node tools/vista/fight/stomp-reach.mjs --access` for the five additional checks. The bot starts 9 m away, uses F and attacks only the specified jaw with the sword. The lethal trials set the nearer head to 1 HP before F. The rear trials allow pursuit and start from the bearing of the earlier high landing. The exact pose varies as she moves. Times are game seconds for the opening and fixed-step seconds from landing to the first damaging cut. Hits count only the selected living jaw.
+
+| Trial | Target | Target before, m | Target after, m | Jaw height after, m | Opening, s | First cut, s | Hits |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Wave kills ice | Fire | 7.39 | 3.44 | 0.16 | 6.003 | 0.57 | 12 |
+| Wave kills fire | Ice | 6.81 | 3.15 | 0.14 | 6.003 | 0.57 | 12 |
+| Rear pursuit | Ice | 3.26 | 3.26 | 0.15 | 6.006 | 0.37 | 13 |
+| Rear pursuit | Fire | 6.78 | 6.77 | 0.13 | 6.033 | 1.17 | 11 |
+
+The fifth trial gives both heads 1 HP. A single wave produced one kill event, zero remaining HP, no active stun and the final dead state. The earlier rear fire jaw rested 2.44 m up. The revised six-case pursuit rerun put it 0.15 m up. All 24 baseline casts also passed again, with a living jaw at 3.09–3.50 m and the other living jaw within 7.40 m. Maximum drift during the opening was 0.04 m across the three runs.
+
+A safety timer bounds the wait for a trapped end at 3.5 seconds. The solver continues steering any raised jaw after that time. None of these trials reached the timer. The tests check sampled body clearance and bend during settlement and the hold. They cannot exclude every transient contact in other poses.
+
+## Original trial before the revision
+
 In the 24 casts below, the nearer living skull settled **3.10–3.62 m** from the hero. The other living skull settled **5.41–7.39 m** away. Each opening lasted 6.003–6.006 game seconds before recovery began. The hero kept full health and landed 12 or 13 sword hits in each opening.
 
 At a 9 m start the bot spent **0.20–0.30 s** running and hit **0.47–0.57 s** after landing. The [earlier baseline](stomp-baseline.md) measured 7–10 successful swings and a nearest skull 5.33–9.80 m away at the same starting distances. Both movement and Stomp have changed since that baseline.
