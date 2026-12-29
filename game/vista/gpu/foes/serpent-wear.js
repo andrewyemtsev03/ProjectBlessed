@@ -2,8 +2,8 @@
 // simulation. The existing surface pass still supplies all light and shadows.
 import {Vector3} from 'three';
 import {uniform,vec3,mix,smoothstep,float} from 'three/tsl';
-import {LICK,SPARK,RIME} from './serpent-bits.js';
-const MIST=7,SMOKE=8,R=Math.random;
+import {SPARK,RIME} from './serpent-bits.js';
+const MIST=7,SMOKE=8,FLAME=9,R=Math.random;
 export class Wear{
  constructor(hero){
   this.hero=hero;this.ice=uniform(0);this.char=uniform(0);this.p=new Vector3();
@@ -19,27 +19,39 @@ export class Wear{
   const soot=smoothstep(.32,.68,fold.add(grain.sub(.5).mul(.5))).mul(this.char).toVar();
   al.mulAssign(soot.mul(-.84).add(1));ro.assign(mix(ro,float(.94),soot));
   const ridge=grain.mul(.44).add(fold.mul(.56)).add(N.y.mul(.11)).toVar();
-  const rime=smoothstep(.84,1.09,ridge.add(this.ice.mul(.49))).mul(smoothstep(0,.35,this.ice)).toVar();
-  al.assign(mix(al,vec3(.27,.44,.56).mul(grain.mul(.65).add(.49)),rime.mul(.79)));
+  const rime=smoothstep(.84,1.09,ridge.add(this.ice.mul(.55))).mul(smoothstep(0,.35,this.ice)).toVar();
+  al.assign(mix(al,vec3(.30,.51,.67).mul(grain.mul(.65).add(.49)),rime.mul(.88)));
   ro.assign(mix(ro,float(.73),rime));me.mulAssign(rime.oneMinus())
  }
  step(fx,dt,t){
   const H=this.hero,a=fx.s.affliction,B=fx.bits;
   this.ice.value=a?.ice||0;this.char.value=a?.scorch||0;
+  // The hero's existing unshadowed belt source follows his hips. Broaden
+  // it to the burning cloak and restore its exact settings on dousing.
+  const lamp=this.lamp??=fx.w.lamps.find(l=>l.kind==='belt');
+  if(lamp){
+   if(a?.fire){
+    this.base??={on:lamp.on,range:lamp.range,up:lamp.up,radius:lamp.radius,color:lamp.colU.value.clone()};
+    lamp.on=H.b.Hips;lamp.range=4.2;lamp.up=a.fire*(1+.13*Math.sin(t*23)+.56*a.flare);lamp.radius=.56;
+    lamp.colU.value.set(10,2.42,.39)
+   }else if(this.base){
+    lamp.on=this.base.on;lamp.range=this.base.range;lamp.up=this.base.up;lamp.radius=this.base.radius;lamp.colU.value.copy(this.base.color);this.base=null
+   }
+  }
   if(!a||!(dt>0)||!H.b?.Head||!H.root.visible)return;
   const sn=Math.sin(H.shown??H.yaw),cs=Math.cos(H.shown??H.yaw),at=bone=>this.p.setFromMatrixPosition(bone.matrixWorld).sub(H.p).multiplyScalar(H.modelScale||1).add(H.p);
   if(a.ice>.06){
    const p=at(H.b.Head),beat=(t%1.36)/1.36;
-   for(let i=fx.rate('exhale',beat<.33?43*a.ice:0,dt);i--;){
-    const v=1.3+R()*.7;
-    B.throw(MIST,p.x+.18*sn,p.y+.045,p.z+.18*cs,H.v.x*.38+sn*v+R()*.45-.225,.18+R()*.36,H.v.z*.38+cs*v+R()*.45-.225,.44+.22*R(),.17+.08*R())
+   for(let i=fx.rate('exhale',beat<.39?48*a.ice:0,dt);i--;){
+    const v=1.75+R()*.85;
+    B.throw(MIST,p.x+.18*sn,p.y+.045,p.z+.18*cs,H.v.x*.38+sn*v+R()*.45-.225,.18+R()*.36,H.v.z*.38+cs*v+R()*.45-.225,.52+.24*R(),.22+.10*R())
    }
   }
   if(a.fire>0){
-   for(let i=fx.rate('coatFire',168*a.fire,dt);i--;){
-    const high=R()<.55,p=at(high?H.b.Spine2:H.b.Hips),x=(R()<.5?-1:1)*(.16+.18*R()),z=R()*.26-.35;
-    const r=R(),kind=r<.23?SMOKE:r<.30?SPARK:LICK;
-    B.throw(kind,p.x+cs*x+sn*z,p.y+(high?.16:-.18)+R()*.16,p.z-sn*x+cs*z,H.v.x*.66,.48+R()*.72,H.v.z*.66,kind===LICK?.21+R()*.11:.5+R()*.3,kind===LICK?(.19+.155*R())*a.fire:kind===SMOKE?.34:.005)
+   for(let i=fx.rate('coatFire',(193+105*a.flare)*a.fire,dt);i--;){
+    const high=R()<.55,p=at(high?H.b.Spine2:H.b.Hips),x=(R()<.5?-1:1)*(.12+.22*R()),z=R()*.28-(high?.32:.45);
+    const r=R(),kind=r<.29?SMOKE:r<.32?SPARK:FLAME;
+    B.throw(kind,p.x+cs*x+sn*z,p.y+(high?.16:-.18)+R()*.16,p.z-sn*x+cs*z,H.v.x*.66,.48+R()*.72,H.v.z*.66,kind===FLAME?.26+R()*.10:.65+R()*.32,kind===FLAME?(.26+.16*R())*a.fire*(1+.35*a.flare):kind===SMOKE?.45:.005)
    }
   }
   // The last intake pulls flecks in through the open jaws.
