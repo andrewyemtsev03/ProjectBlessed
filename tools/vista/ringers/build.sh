@@ -1,6 +1,6 @@
 #!/bin/bash
-# The gallery from the plan to the files of the game: ./build.sh [part ..] (floor walls roof stair | props | ringers). The shade needs all four parts of the room, so build everything once before painting one. Afterwards: node ../gpu/bake.mjs ringers
-cd "$(dirname "$0")";source env.sh;A="${@:-floor walls roof stair props ringers}";P=$(for t in $A;do case $t in floor|walls|roof|stair)echo $t;;esac;done)
+# The gallery from the plan to the files of the game: ./build.sh [part ..] (floor walls roof stair loft | props | ringers). The shade needs all five parts of the room, so build everything once before painting one. Afterwards: node ../gpu/bake.mjs ringers
+cd "$(dirname "$0")";source env.sh;A="${@:-floor walls roof stair loft props ringers}";P=$(for t in $A;do case $t in floor|walls|roof|stair|loft)echo $t;;esac;done)
 $PY layout.py >/dev/null;if [ -n "$P" ];then for t in $P;do $PY 10_build.py $t >/dev/null & done;wait
 for t in $P;do $PY 15_paint.py $t & done;wait
 for t in $P walk;do node 20_pack.mjs $t & done;wait;fi
