@@ -1,4 +1,4 @@
-# The bare room out of the plan: python 10_build.py floor|walls|roof|stair|loft -> R/raw/<part>.npz
+# The bare room out of the plan: python 10_build.py floor|walls|roof|stair|rim -> R/raw/<part>.npz
 import os,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
@@ -21,7 +21,7 @@ def floor():
                         for q in(-.3,.3):lathe(p,'floor_nails','iron',(e+s*.045,y-.0015,zm+q*w+rng.normal(0,.006)),(0,1,0),[(.0088,.0005),(.006,.0024),(0,.0028)],(.55,.5,.48),6)
             x+=l
         z+=w
-    g=L.H+.3;p.add('floor_bed','dirt',[[-g,-.045,-g],[-g,-.045,g],[g,-.045,g],[g,-.045,-g]],[[0,1,2],[0,2,3]],[[0,0],[0,9],[9,9],[9,0]],(1,1,1),np.tile([0,1.,0],(4,1)))
+    g=L.H+.2;c=L.K+.2*math.sqrt(2)-g;q=A([[0,0],[c,-g],[g,-c],[g,c],[c,g],[-c,g],[-g,c],[-g,-c],[-c,-g]]);p.add('floor_bed','dirt',np.c_[q[:,0],0*q[:,0]-.045,q[:,1]],[[0,(i+1)%8+1,i+1] for i in range(8)],q/2.3,(1,1,1),np.tile([0,1.,0],(9,1)))
     p.save(R+'/raw/floor.npz')
 # ================================================================ walls
 def vboards(p,o,w,a,b,y0,y1,rng,d=0.,mat='oak',tone=(1,1,1),cut=None,wid=(.17,.25),t=.03):       # upright boards edge to edge. cut(u0,u1): list of (from,to) in height that stay
@@ -112,7 +112,7 @@ def walls():
     for i,(x,z) in enumerate(L.CORNERS):
         near=min(L.WALLS.values(),key=lambda w:(abs((x-w['c'][0])*w['n'][0]+(z-w['c'][1])*w['n'][1])+(0 if w['id'] in 'nesw' else 5)));n=A(near['n']);m=nrmz(n+[-np.sign(x)*S2,-np.sign(z)*S2]);side='n' if z<-9 else 's' if z>9 else 'e' if x>0 else 'w';post(p,'post_'+side,(x+m[0]*.02,z+m[1]*.02),math.atan2(m[0],m[1]),rng,T*.95,[(n,1.95)])
     p.save(R+'/raw/walls.npz')
-# ================================================================ roof: an ordinary ceiling. Great beams both ways, joists, boards, and six small holes for the ropes
+# ================================================================ roof: an ordinary ceiling. Great beams both ways, joists, boards, and a small hole for every rope
 def roof():
     rng=np.random.default_rng(31);p=Pile();yb=L.CEIL-.16-L.BEAM/2;ext=lambda v:min(L.H,L.K-abs(v))+.05;T=A(1,1,1.)
     for i,v in enumerate((-L.C,-L.BAY,L.BAY,L.C)):
@@ -202,9 +202,9 @@ def stair():
     for x in(xs[0],xs[2]-.03):y=r(x);lathe(p,'stair_rail','oak',(x,y,zr),(0,1,0),[(.062,0),(.062,.28),(.046,.31),(.056,.36),(.040,.44),(.048,.78),(.062,.84),(.062,1.02),(.074,1.04),(.074,1.07),(.045,1.10),(.050,1.15),(.038,1.20),(0,1.22)],(1,1,1),14,scale=1.6)
     for x in np.arange(xs[0]-.26,xs[2]+.1,-.24):y=r(x);lathe(p,'stair_rail','oak',(x,y-.03,zr),(0,1,0),[(.022,0),(.022,.14),(.015,.17),(.026,.30),(.030,.38),(.016,.55),(.020,.80),(.020,.94)],(1,1,1),9,scale=1.6)
     p.save(R+'/raw/stair.npz')
-# ================================================================ loft: what the camera sees over a wall that is cut down: the stone in the wall, sawn posts, a store with a floor of boards, the outer wall
-def loft():
-    rng=np.random.default_rng(57);p=Pile();a,b=L.CORE;O=L.OUT;H=L.H;K=L.K;q=lambda d:(H+d,K+d*math.sqrt(2)-(H+d))          # an octagon d behind the boards: half its width, and where its corner starts
+# ================================================================ rim: what the camera sees of a wall that is cut down: the stone in it and the sawn posts. Nothing stands beyond
+def rim():
+    rng=np.random.default_rng(57);p=Pile();a,b=L.CORE;H=L.H;K=L.K;zn=-L.H-.1;q=lambda d:(H+d,K+d*math.sqrt(2)-(H+d))          # an octagon d behind the boards: half its width, and where its corner starts
     def oct(d):h,c=q(d);return [A(h,-c),A(h,c),A(c,h),A(-c,h),A(-h,c)]
     def cut(obj,P0,P1,y,rng,rows=2,tone=(.78,.74,.68),big=1.):       # the top of a wall that is taken down: blocks right and left, mortar and rubble between
         P0,P1=A(P0),A(P1);Q=[]
@@ -213,62 +213,25 @@ def loft():
             for r in range(rows):
                 u=0.
                 while u<1-1e-6:
-                    v=min(1,u+rng.uniform(.34,.78)*big/l);v=1 if (1-v)*l<.25 else v;jt=rng.uniform(-.05,.05)*(0<r)
+                    v=min(1,u+rng.uniform(.34,.78)*big/l);v=1 if (1-v)*l<.25 else v
                     g=lambda t,s:(P0[i]*(1-t)+P0[i+1]*t)*(1-s)+(P1[i]*(1-t)+P1[i+1]*t)*s
                     w=[g(u,e[r]),g(v,e[r]),g(v,e[r+1]),g(u,e[r+1])];Q.append([[k[0],y,k[1]] for k in w]);u=v
         Q=A(Q);n=np.tile(A(0,1.,0),(len(Q),1));f=(np.cross(Q[:,1]-Q[:,0],Q[:,3]-Q[:,0])*n).sum(1)<0;Q[f]=Q[f][:,[1,0,3,2]];stones(p,obj,Q,n,rng,tone=tone,lite=False,drop=.05,tilt=.03,rough=.010,chip=.03,joint=.018,vary=.22)
         for i in range(len(P0)-1):q_=A([[*P0[i],0],[*P0[i+1],0],[*P1[i+1],0],[*P1[i],0]])[:,[0,2,1]]+[0,y-.045,0];nn=np.tile([0,1.,0],(4,1));p.add(obj,'dirt',q_,orient(q_,np.array([[0,1,2],[0,2,3]]),nn),q_[:,[0,2]]/1.3,(.6,.56,.50),nn)
-    def face(obj,P,y0,y1,out,tone=(.70,.66,.60)):             # upright faces along a line of points
-        for (x0,z0),(x1,z1) in zip(P[:-1],P[1:]):
-            Q,n=wallq(x0,z0,x1,z1,y0,y1,rng);m=A((x0+x1)/2,0,(z0+z1)/2);n=n if n@(A(out(m))-m)>0 else -n;lay(p,obj,Q,n,rng,tone)
     # the wall round the room, east round to the west door
-    i,o=oct(a),oct(b);i[0]=A(i[0][0],O['z0']);o[0]=A(o[0][0],O['z0']);i.append(A(-H-a,L.DOOR['w']/2+.9));o.append(A(-H-L.DOOR['deep']-.02,L.DOOR['w']/2+.9));cut('loft_core',i,o,L.CUT,rng);face('loft_core',o,0,L.CUT-.02,lambda m:m*3)
-    # beside the stair: its south wall, and where the steps go down the store has an edge
+    i,o=oct(a),oct(b);i[0]=A(i[0][0],zn);o[0]=A(o[0][0],zn);i.append(A(-H-a,L.DOOR['w']/2+.9));o.append(A(-H-L.DOOR['deep']-.02,L.DOOR['w']/2+.9));cut('rim_core',i,o,L.CUT,rng)
+    for (x0,z0),(x1,z1) in zip(o[:-1],o[1:]):          # its outer face, dark: one does not look under the stone
+        Q=A([[x0,-.2,z0],[x1,-.2,z1],[x1,L.CUT-.02,z1],[x0,L.CUT-.02,z0]]);n=nrmz(A(z1-z0,0,x0-x1));n=n*np.sign(n@A((x0+x1)/2,0,(z0+z1)/2));nn=np.tile(n,(4,1));p.add('rim_core','dirt',Q,orient(Q,A([[0,1,2],[0,2,3]]).astype(int),nn),Q[:,[0,1]],(.05,.05,.05),nn)
+    # the south wall of the stair, lower where the steps go down
     zs=L.LAND['z1'];lv=lambda x:.03 if x<L.LAND['x0']-1.6 else .46 if x<L.LAND['x0']-.5 else .90
     e=[L.HALL['x0'],L.LAND['x0']-1.6,L.LAND['x0']-.5,-H-L.DOOR['deep']-.05]
-    for x0,x1 in zip(e[:-1],e[1:]):
-        y=lv((x0+x1)/2);cut('loft_core',[A(x0,zs+.02),A(x1,zs+.02)],[A(x0,zs+.80),A(x1,zs+.80)],y,rng,rows=2)
-        if y>.1:face('loft_core',[(x0,zs+.80),(x1,zs+.80)],0,y-.02,lambda m:m+[0,0,9])
-    # the floor of the store: wide boards nobody planed
-    z=O['z0'];rr=np.random.default_rng(58)
-    def row(x0,x1,z,w):
-        x=x0-rr.random()*3
-        while x<x1:
-            l=rr.uniform(3.0,5.6);u,v=max(x,x0),min(x+l,x1);x+=l
-            if v-u>.15:board(p,'loft_floor','plank',(u+.003,-.012+rr.normal(0,.003),z),(v-.003,-.012+rr.normal(0,.003),z),w-.012,.04,(0,1,rr.normal(0,.008)),rr,tone=(.80,.76,.72),bevel=.009,seg=1.1,cup=.004,wave=.003,cols=3,vary=.24)
-    while z<O['z1']:
-        w=rr.uniform(.27,.38);zm=z+w/2;h,c=q(b-.05);xi=h if zm<c else max(0,K+(b-.05)*math.sqrt(2)-zm) if zm<h else 0.
-        if xi>0:row(xi,O['x1'],zm,w);zm>zs+.85 and row(O['x0'],-(xi if zm>zs+.9 else 0),zm,w)
-        else:row(O['x0'],O['x1'],zm,w)
-        z+=w
-    for x0,x1,z0,z1 in((H+b-.1,O['x1'],O['z0'],O['z1']),(O['x0'],H+b,K-H,O['z1']),(O['x0'],-H-b,zs+.8,K-H)):q_=A([[x0,-.06,z0],[x0,-.06,z1],[x1,-.06,z1],[x1,-.06,z0]]);nn=np.tile([0,1.,0],(4,1));p.add('loft_floor','dirt',q_,[[0,1,2],[0,2,3]],q_[:,[0,2]]/2,(.7,.7,.7),nn)
-    # north of the stair the tower is solid
-    for z1,z0 in((-2.30,-4.9),(-4.9,-7.6),(-7.6,-10.7)):cut('loft_core',[A(-18.75,z0),A(-10.93,z0)],[A(-18.75,z1),A(-10.93,z1)],L.CUT,rng,rows=4,big=1.4)
-    for x0,x1,z0,z1 in((-29.,-22.25,-10.7,-6.),(-29.,-22.25,-6.,-1.5),(-29.,-22.25,-1.5,3.0),(-31.,-10.93,-15.4,-10.75),(-31.,-10.93,-21.,-15.4),(9.,27.,-15.4,-10.75),(9.,27.,-21.,-15.4)):cut('loft_core',[A(x0,z0),A(x1,z0)],[A(x0,z1),A(x1,z1)],L.CUT,rng,rows=6,big=1.8)
-    # the outer wall of the tower
-    P0=[A(O['x1'],O['z0']),A(O['x1'],O['z1']),A(O['x0'],O['z1'])];t=O['t'];P1=[A(O['x1']+t,O['z0']),A(O['x1']+t,O['z1']+t),A(O['x0'],O['z1']+t)];cut('loft_wall',P0,P1,L.CUT,rng,rows=3);cut('loft_wall',P1[:2],[A(27.,O['z0']),A(27.,O['z1']+t)],L.CUT,rng,rows=9,big=1.8);face('loft_wall',P0,0,L.CUT-.02,lambda m:m*.2)
-    # posts, sawn off as the walls are
-    def stump(x,z,w,d,y,obj='loft_posts',yaw=0.):c,s=math.cos(yaw),math.sin(yaw);box(p,obj,'beam',(x,y/2,z),(w/2,y/2,d/2),rng,R=[(c,0,-s),(0,1,0),(s,0,c)],tone=(.80,.76,.70),bv=.012,scale=1.7)
-    for x,z in((-23.,9.2),(-17.2,9.2),(-11.8,13.4),(-6.,13.6),(0.,13.7),(6.,13.6),(12.6,12.8),(14.4,6.6),(14.4,.8),(14.4,-5.2)):stump(x,z,.36,.36,1.12)
+    for x0,x1 in zip(e[:-1],e[1:]):y=lv((x0+x1)/2);cut('rim_stair',[A(x0,zs+.02),A(x1,zs+.02)],[A(x0,zs+.62),A(x1,zs+.62)],y,rng,rows=2)
     # the posts of the room are hollow: whoever looks at one from above sees its grain
+    def stump(x,z,w,d,y,obj,yaw=0.):c,s=math.cos(yaw),math.sin(yaw);box(p,obj,'beam',(x,y/2,z),(w/2,y/2,d/2),rng,R=[(c,0,-s),(0,1,0),(s,0,c)],tone=(.80,.76,.70),bv=.012,scale=1.7)
     for w,u in L.POSTS:
         if w in 'esw':r=L.at(w,u,L.POST[1]/2-.03);stump(r[0],r[2],L.POST[0]-.03,L.POST[1]-.03,1.111,'cut_posts',L.yaw(w))
     for x,z in L.CORNERS:
         if z>-9 or x>0:near=min(L.WALLS.values(),key=lambda w:(abs((x-w['c'][0])*w['n'][0]+(z-w['c'][1])*w['n'][1])+(0 if w['id'] in 'nesw' else 5)));n=A(near['n']);m=nrmz(n+[-np.sign(x)*S2,-np.sign(z)*S2]);h=L.POST[1]/2-.01;stump(x+m[0]*h,z+m[1]*h,L.POST[0]-.03,L.POST[1]-.03,1.111,'cut_posts',math.atan2(m[0],m[1]))
-    # what is kept here: beams for a new hanger, planks, casks with tallow, rope
-    def pile(x,z,yaw,n,l,w):
-        d=A(math.cos(yaw),0,-math.sin(yaw));s=A(d[2],0,-d[0])
-        for y,c in enumerate(n):
-            for k in range(c):m=A(x,0,z)+s*((k-(c-1)/2)*(w+.03)+rng.normal(0,.02))+d*rng.normal(0,.16)+[0,w/2+y*w+.01,0];beam(p,'loft_things',m-d*l/2,m+d*l/2,w,w-.02,rng,tone=(.85,.80,.74),rough=.7)
-    pile(-3.1,14.9,.03,(4,3,1),4.6,.24);pile(8.9,14.4,-.10,(3,2),3.6,.26);pile(14.9,3.6,1.52,(3,2,1),3.8,.24);pile(-15.2,11.9,.12,(4,2),4.4,.22)
-    def cask(x,z,h=.82,r=.30,y=0.):
-        pr=[(0,h-.05),(r*.80,h-.05),(r*.80,h),(r*.86,h),(r*.97,h*.72),(r,h*.5),(r*.97,h*.28),(r*.86,0),(0,0)];lathe(p,'loft_things','oak',(x,y,z),(0,1,0),pr[::-1],(.80,.74,.66),22,scale=1.6)
-        for f,k in((.10,.905),(.26,.975),(.74,.975),(.90,.905)):lathe(p,'loft_things','iron',(x,y,z),(0,1,0),[(r*k,h*f-.022),(r*k+.008,h*f-.02),(r*k+.008,h*f+.02),(r*k,h*f+.022)],(.6,.55,.5),22)
-    for c in((2.6,14.5),(12.5,10.4),(11.9,11.0,.70,.26),(13.05,.1),(3.72,14.9,.70,.26),(3.3,15.45),(13.2,-2.6),(13.9,-2.9,.72,.27),(-9.0,14.9),(-19.6,7.4)):cask(*c)
-    ring=lambda r,n:np.c_[np.cos(np.arange(n)/n*TAU),np.sin(np.arange(n)/n*TAU)]*r
-    def coil(x,z,r,n,y=.03):
-        for k in range(n):a_=np.linspace(0,TAU,25);rk=r*(1+rng.normal(0,.03));c=A(x+rng.normal(0,.012),y+k*.055,z+rng.normal(0,.012));sweep(p,'loft_things','rope',np.c_[c[0]+np.cos(a_)*rk,c[1]+.012*np.sin(a_*2+k),c[2]+np.sin(a_)*rk],ring(.030,6),(0,1,0),(1.,.9,.72),.4,closed=True,round_=True,caps=False,hard=False)
-    for c in((1.5,14.2,.42,6),(6.3,15.1,.36,4),(13.5,1.3,.40,5),(-6.6,15.0,.38,4),(-13.4,8.2,.40,5)):coil(*c)
-    p.save(R+'/raw/loft.npz')
+    p.save(R+'/raw/rim.npz')
 if __name__=='__main__':
-    for n in sys.argv[1:] or ['floor','walls','roof','stair','loft']:globals()[n]()
+    for n in sys.argv[1:] or ['floor','walls','roof','stair','rim']:globals()[n]()
