@@ -1,0 +1,47 @@
+// The bag in a running fight: the rules (inventory.js) get his real hands and his real relic, and whoever draws, sounds or writes hears of every change. No interface and no key in here. Loaded by gpu-fight.html after fight-arms.js.
+//   ARMS.bag                  the Inventory, with these on top of its rules:
+//   ARMS.bag.equip(cell,slot) stow(slot,cell) move(a,b) drop(cell) pick(kind,thing)     as in inventory.js, and it is done: the model is in his hand, on the ground or gone. pick needs no place, it is where he stands
+//   ARMS.bag.swaps            what Q, E and G change for something on the ground goes into the bag (SWAP_TO_BAG below)
+//   ARMS.bag.restored         what was written down is his again: true from the first moment after FIGHT.ready, also if there was nothing
+//   ARMS.on((k,d)=>..)        'bag' {what,..} after every change of what he has, whoever made it: 'equip','stow','move','drop','pick' with what the call gave back, 'took','laid','relic took' (Q, E, G), 'restored'.
+//                             Before it come the events there were: 'took' {hand,took,laid,bagged}, 'laid' {hand,thing} (hand null: out of the bag; thing.at null: into it), 'relic took' {took,laid,bagged}. laid is what lies on the ground now, bagged what went into the bag
+// What he has is written down by name at every change (localStorage, KEY) and is his in the next fight. ?bag=0: nothing is read, nothing is written, and what he changes lies on the ground as it did before there was a bag, for tests.
+import {before} from './fight.js';import {blank} from './held.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {Inventory,blocked} from './inventory.js';
+
+/* ==== THE SWITCH ==== Q, E or G on something that lies there while he holds something: true, what he held goes into the bag if there is room, else to the ground. false: always to the ground, as before. Laying down (Q or E held) is always to the ground */
+export const SWAP_TO_BAG=true;
+
+export const KEY='vista-bag';
+const off=new URLSearchParams(location.search).get('bag')==='0';
+class Bag extends Inventory{
+ constructor(A,names){const F=A.F;super({hands:A.hands,relics:A.skills.relic,names,refuse:()=>blocked({live:F.ready&&F.input.live,paused:F.paused,fallen:F.fallen,state:F.state,phase:A.bone?.phase,free:A.free}),feet:()=>this.spot()});this.A=A;this.F=F;this.swaps=SWAP_TO_BAG&&!off;this.restored=false;this.own=false;
+  /* what lay down in its place for something else is taken up from there before anybody has drawn it */const H=A.hands,R=this.relics,tw=H.take.bind(H),tr=R.take.bind(R);H.take=(...a)=>{const q=tw(...a);if(!q||!this.swaps)return q;const bagged=this.keep(q.laid);return{...q,laid:q.laid.filter(t=>!bagged.includes(t)),bagged}};R.take=(...a)=>{const q=tr(...a);if(!q||!this.swaps)return q;const bagged=this.keep([q.laid]);return{...q,laid:bagged.length?null:q.laid,bagged}};
+  /* a model that is in no hand and nowhere in the world still threw the shadow of where it was last: gpu/shadows.js asks only whether it is to be seen. held.js and rest() show it again */const ds=A.dress.bind(A);A.dress=()=>{ds();this.hide()};
+  /* behind everybody who hears of that itself */const tl=A.tell.bind(A);A.tell=(k,d)=>{tl(k,d);if(!this.own&&(k==='took'||k==='laid'||k==='relic took'))this.changed(k,d)}}
+ hide(){for(const t of this.hands.things)if(!t.at&&!t.hand){const o=this.A.items.get(t.uid);if(o){o.removeFromParent();o.visible=false}}}
+ // a free place at his feet: where he stands, else round him, clear of what lies there
+ spot(){const F=this.F,p=F.pos,A=F.arena,lies=[...this.hands.things,...this.relics.things].filter(t=>t.at),good=(x,z)=>A.on(x,z,.1)&&Math.abs((A.y(x,z)??99)-p.y)<.6&&lies.every(t=>Math.hypot(t.at.x-x,t.at.z-z)>.4);let at=[p.x,p.z];if(!good(...at))find:for(const r of [.5,.9])for(let i=0;i<8;i++){const a=F.face+i*Math.PI/4,x=p.x+Math.sin(a)*r,z=p.z+Math.cos(a)*r;if(good(x,z)){at=[x,z];break find}}return{x:at[0],y:A.y(...at)??p.y,z:at[1],yaw:F.face+.9}}
+
+ /* ---- the same rules, and everybody hears of it ---- */
+ did(what,q,fn){if(!q.ok)return q;this.own=true;try{fn?.()}finally{this.own=false}this.changed(what,q);return q}
+ changed(what,d){this.write();this.A.tell('bag',{...d,what})}
+ // his hands are other than they were: the end of a stroke he could already walk out of is over (as in bend), and the models follow
+ hands_(){const F=this.F;if(F.state==='slash'){F.state='free';F.lunge=0;F.quiet(.16)}this.A.dress()}
+ relic_(){const R=this.relics,B=this.A.bears;this.F.hero.relic=R.held?.id??null;B.lies();B.write()}
+ equip(cell,slot){const A=this.A,q=super.equip(cell,slot);return this.did('equip',q,()=>{if(slot==='relic'){this.relic_();A.tell('relic took',{took:q.took,laid:null,bagged:q.back})}else{this.hands_();A.tell('took',{hand:slot,took:q.took,laid:[],bagged:q.back})}})}
+ stow(slot,cell){const A=this.A,/* where its flame goes out */tip=slot!=='relic'&&this.worn(slot)&&A.way(slot).tip,q=super.stow(slot,cell);return this.did('stow',q,()=>{if(slot==='relic')return this.relic_(),this.clink();this.hands_();if(A.kit.weapons[q.thing.id].light)A.lying.torch.position.set(...tip);A.tell('laid',{hand:slot,thing:q.thing})})}
+ move(a,b){return this.did('move',super.move(a,b))}
+ drop(cell){const A=this.A,q=super.drop(cell);return this.did('drop',q,()=>{if(A.items.has(q.thing.uid)&&this.hands.things.includes(q.thing)){A.dress();A.tell('laid',{hand:null,thing:q.thing})}else{A.bears.lies();/* its card waits until he has gone a step, as when he changes it for another */if(A.bears.cards)A.bears.cards.sent=q.thing;this.clink()}})}
+ pick(kind,thing){const q=super.pick(this.F.pos,kind,thing);return this.did('pick',q,()=>{this.A.dress();this.A.bears.lies();this.clink()})}
+ clink(){this.F.snd.play('clink',{g:.8,r:1.1,w:.05})}
+
+ /* ---- from one fight to the next ---- */
+ write(){if(off||!this.restored)return;try{localStorage.setItem(KEY,JSON.stringify({v:1,...this.store()}))}catch{/* no room or not allowed: then he has it for this fight */}}
+ read(){if(off)return null;try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}}
+ back(){const A=this.A,q=this.restore(this.read());if(q){for(const t of q.made)this.make(t);A.dress();this.relic_();if(this.relics.held)A.bears.cards?.pic(this.relics.held.id);if(this.relics.held?.id==='giants_bone')A.bone?.load();A.wield?.write()}this.restored=true;A.tell('bag',{what:'restored',ok:true})}
+ // how a thing looks that this fight had none of
+ make(t){const A=this.A,F=this.F,w=F.world;if(this.kind(t.id)==='weapon'){const o=blank(F.hero.o.as,t.id);A.items.set(t.uid,o);o.userData.ready.then(()=>{if(t.at)A.rest(t);else enterItem(w,o);this.hide();/* it reads the blade once, when it is made (thorn-cleave.js) */if(t.id==='thornblade'&&A.thorn&&!A.thorn.heat)A.thorn=new A.thorn.constructor(A)});return}
+  const B=A.bears;relicBody(F.hero.o.as,this.relics.kit[t.id].body).then(o=>{B.bodies.set(t.uid,o);B.rest(t,o);enterItem(w,o);B.cards.pic(t.id)})}
+}
+before.push(async F=>{const A=window.ARMS;if(!A)return;/* the stand-in hero has no hands for it */const json=await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json()),B=A.bag=new Bag(A,{weapons:json.weapons,relics:json.relics});
+ /* once the fight is ready, before he has taken a step */const go=()=>{if(!F.ready)return setTimeout(go);try{B.back()}catch(e){B.restored=true;console.error('the bag: '+(e?.stack||e))}};setTimeout(go)});
