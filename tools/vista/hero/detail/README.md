@@ -1,14 +1,14 @@
 # The hero, made by hand
 
-A sample for review: all of him on the rig the game has. Hood, scarf, shoulder cloth, cape, shoulder iron, clasp and mask were approved first; now jerkin, sleeves, gloves, bracers, belts, lantern, tabard, coat, skirts, breeches and boots are of the same make, and the cape hangs in broader folds. Only his sword is still the old one. The game itself is untouched.
+He is the hero of the game: `game/vista/assets/hero/hero.glb`. Hood, scarf, shoulder cloth, cape, shoulder iron, clasp and mask were approved first; now jerkin, sleeves, gloves, bracers, belts, lantern, tabard, coat, skirts, breeches and boots are of the same make, and the cape hangs in broader folds. Only his sword is still the old one. The model before him is kept as `hero-old.glb`.
 
-**See it:** `game/vista/assets/hero/detail/gpu-fight.html?enemy=bellwraith&place=shrine&tier=Medium`. Everything `gpu-fight.html` understands works here, and besides:
+**Compare him:** `game/vista/assets/hero/detail/gpu-fight.html?enemy=bellwraith&place=shrine&tier=Medium`. Everything `gpu-fight.html` understands works here, and besides:
 
 | in the address | who stands there |
 |---|---|
-| nothing | he as he is now: `detail/hero.glb` |
+| nothing | the game's own hero: `hero.glb` |
 | `hero=accepted` | the approved upper body over the old legs, point for point: `detail/hero-accepted.glb` |
-| `hero=old` | he as the game has him |
+| `hero=old` | the model before him: `hero-old.glb` |
 | `torch=off` | without the torch, for the field: `enemy=serpent&torch=off` |
 
 None of the three wears the broken halo or its lights: the page runs the game's own `js/hero.js`, which leaves out a mesh called `hero_halo` unless it is asked for (`o.halo===true`) and makes no lights for it. The new file does not even contain that mesh, so it cannot come back; the joint `halo` is there.
@@ -25,7 +25,8 @@ Python with `numpy scipy pillow xatlas bpy==4.5.*`; for the `.mjs` files `HERO_M
 | `python tailor.py P skirt`, then `coat`, `scarlet`, `tabard` | what hangs from the belt, every layer over the one before |
 | `python cobbler.py P feet gloves cuffs harness lantern` | boots, gloves closed round the grip (the same for sword, torch and Thorn-iron), bracers, belts with buckles, pouch, lantern. Needs what `tailor.py` made |
 | `python build.py P O 2048` | presses creases, turns hems in, sews on threads, gives every point its weight on his own bones (`shape.py`, `below.py`), works out where light does not reach (`shade.py`), paints (`paint.py`). About 60 s |
-| `node pack.mjs O 92` | the base `../../../../game/vista/assets/hero/hero.glb` + the new pieces - the old body = `detail/hero.glb` |
+| `node pack.mjs O 92` | `hero-old.glb` + the new pieces - the old body = `hero.glb`, both in `game/vista/assets/hero/` |
+| `node clips.mjs` | the clips of `hero-old.glb` into `hero.glb`. `../build.mjs` does this by itself: what it writes becomes `hero-old.glb` |
 | `node look.mjs <folder> marked front rear near-front --hero old,accepted,new [--foe serpent --torch off]` | side by side in the real fight: same place, same gust, same breath |
 | `node film.mjs out.mp4 --strip strip.jpg [--only sprint,swing,roll]` | standing, sprint, strike, roll, turning, as the game sees him and beside him |
 | `DIRECTOR_BENCHMARK=1 node time.mjs` | what he costs, one after the other |
@@ -38,18 +39,8 @@ The game's camera sees four to five millimetres to a pixel. What carries there i
 
 **Beside the torch** red wool goes pale, because so much light bleaches on the film, and what little green and blue is in the dye bleaches with it. Hence no water on the wool (`film:0`), all of it rough (`rough:1.2`), less green and blue in the red (`tint`), and gloves and bracers half as light as the other leather. Measured on twelve pictures of a sprint with the flame right against the cape: twice as much of it stays deep red (12 % instead of 7 %), the pale part is hardly smaller (15 % instead of 16 %). A cape dyed black still shows the flame there, and a cloth that mirrors nothing at flat angles (tried in light.wgsl, not kept) looks the same: the rest is the torch's own strength at arm's length and the haze round it, not his materials.
 
-## Putting it into the game
+## In the game
 
-1. In `js/hero.js`, the table of materials in the constructor (`hero_cloth:{...},hero_sleeves:{...}`), add five lines. The numbers are those of `detail/wear.js`:
-
-       hero_weave:{doubleSided:true,snow:.20,porous:.45,film:0,rough:1.2,tint:[.86,.42,.42],vary:.16,cloth:.35,foliage:0,bump:1.15,detail:{...wv,strength:.30,scale:K*7}},
-       hero_cape:{doubleSided:true,snow:.20,hang:true,porous:.45,film:0,rough:1.2,tint:[.86,.42,.42],vary:.16,cloth:.35,foliage:0,bump:1.15,detail:{...wv,strength:.30,scale:K*7}},
-       hero_forged:{snow:.16,porous:0,film:0,vary:.12,bump:1.1},
-       hero_linen:{doubleSided:true,snow:.16,hang:true,porous:.45,film:0,rough:1.2,vary:.16,cloth:.35,foliage:0,bump:1.15,detail:{...wv,strength:.30,scale:K*7}},
-       hero_leather:{snow:.14,hang:true,porous:.25,film:.25,vary:.12,bump:1.1}
-
-   `hero_cloth` stays in the table: the panes of the lantern carry that name, so the glow every place sets for it (`place.hero`) goes on working.
-2. Keep the present `hero.glb` as the base (say `tools/vista/hero/src/hero-base.glb`, and let `pack.mjs` read it from there), then put `detail/hero.glb` in its place. `hero.json` stays. After every new run of `../build.mjs` (new clips) run `pack.mjs` again on that new base: it takes the old body out by itself, so it needs the plain one.
-3. Delete `game/vista/assets/hero/detail/`.
+How his cloth, leather and iron take the weather are five lines in the table of materials in `js/hero.js` (`hero_weave`, `hero_cape`, `hero_forged`, `hero_linen`, `hero_leather`). `hero_cloth` is now only the panes of the lantern, so the glow every place sets for it (`place.hero`) goes on working. `detail/hero-accepted.glb` and `detail/wear.js` are only there for `hero=accepted`; both can go with that word.
 
 What is the same to the last number: 84 joints with their names, parents, rest and bind pose, the joint `halo` on the head, all 197 clips, `hero.json`, the sword (`node ../same.mjs old.glb new.glb`). What is not there any more: the meshes `hero_sleeves` and `hero_halo` and the old body; nothing in `game/` asks for the first two by name except the line in js/hero.js that hides the halo, and that one asks whether it is there.
