@@ -8,7 +8,36 @@ const READY=async()=>{const F=FIGHT,A=ARMS,R=A.skills.relic;F.told.met=1;for(con
  window.HAS=id=>{const h=R.held;if(h&&!A.bears.bodies.has(h.uid))R.things.splice(R.things.indexOf(h),1);else if(h)h.at={x:560,y:0,z:0};R.held=null;F.hero.relic=null;if(id)A.skills.carry(id)};
  window.SEES=()=>{const b=e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom].map(Math.round)},c=document.querySelector('#cards'),on=c.classList.contains('on'),q=F.pos,a=A.wield.at(q.x,q.y+1.8,q.z),d=A.wield.at(q.x,q.y,q.z),k=(d[1]-a[1])*.25;return{on,loot:document.querySelector('#fight').classList.contains('loot'),cls:c.className,W:innerWidth,H:innerHeight,names:[...document.querySelectorAll('#fight .tag.on')].map(t=>{const r=b(t);return r}),cards:on?[...c.children].map(r=>({slab:b(r.querySelector('.slab')),words:b(r.querySelector('.words')),name:r.querySelector('.name').innerText,fits:r.querySelector('.name span').offsetWidth<=r.querySelector('.name').clientWidth+1,whose:r.querySelector('.whose')?.innerText||'',text:r.querySelector('.words').innerText.replace(/\s+/g,' '),px:parseFloat(getComputedStyle(r.querySelector('.words')).fontSize)})):[],hero:[d[0]-k,a[1],d[0]+k,d[1]],tags:[...document.querySelectorAll('#fight .tag.relic.on')].map(t=>t.innerText.replace(/\s+/g,' ').trim()).concat(/* or the names of relic-drops.js: the one in reach has G before it */[...document.querySelectorAll('#fight [data-relic-uid]:not(.tag)')].filter(e=>e.checkVisibility()&&e.querySelector('kbd')?.checkVisibility()).map(e=>e.lastChild.textContent.trim()+' '+e.querySelector('kbd').textContent)),icon:(s=>({see:getComputedStyle(s).display!=='none',cls:s.className,text:s.innerText.replace(/\s+/g,' ').trim(),box:b(s),part:+s.style.getPropertyValue('--p')}))(document.querySelector('#socket')),bar:b(document.querySelector('#hp')),words:getComputedStyle(document.querySelector('#relic')).display!=='none'}};out.name=CARD.entry('hanged_hand').name;return out};
 const over=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
-for(const e of ['crow','serpent','pack'])T[e+'-card']=async(p,ok)=>{const k=await p.evaluate(READY);ok('only relics whose skill exists lie about',J([...k.kit].sort())===J([...k.lie].sort())&&k.coming.every(([id,pic])=>!k.lie.includes(id)&&pic),J(k));await p.addStyleTag({content:'#cards *,#socket{animation:none!important}'});
+// fight.html excludes the serpent and selects Bellwraith instead (fight-foes.js).
+// Use its actual drops before READY can add any test relics.
+const legacyCards=async(p,ok,e)=>{
+ const expected={ember_step:'Ember step',stagger_ring:'Stagger ring'},ids=Object.keys(expected).sort();
+ const s=await p.evaluate(()=>{
+  const F=FIGHT,R=ARMS.skills.relic;F.told.met=1;F.him.step=()=>{};F.auto=()=>[0,0];
+  return {gl:!!F.V.r.isWebGLRenderer,foe:new URL(document.querySelector('#foes a.now').href).searchParams.get('enemy'),
+   kit:Object.keys(R.kit).sort(),drops:R.things.filter(t=>t.at).map(t=>t.id).sort()}
+ });
+ ok('WebGL fight selected',s.gl&&s.foe===(e==='serpent'?'bellwraith':e),s.foe);
+ ok('only Ember step and Stagger ring are available and each lies there once',J(s.kit)===J(ids)&&J(s.drops)===J(ids),J(s));
+ const see=()=>p.evaluate(async()=>{
+  await PLAY(.4);
+  const tag=document.querySelector('#fight .tag.relic.on'),words=document.querySelector('#relic');
+  return {tag:tag?.checkVisibility()?tag.innerText.replace(/\s+/g,' '):'',held:ARMS.skills.relic.held?.id,
+   name:words.checkVisibility()?words.querySelector('b').innerText:'',card:!!document.querySelector('#cards.on'),icon:document.querySelector('#socket').checkVisibility(),pics:[...ARMS.bears.cards.pics.keys()]}
+ });
+ const plain=r=>!r.card&&!r.icon&&!r.pics.length;
+ for(const [id,name] of Object.entries(expected)){
+  if(!s.drops.includes(id))continue; // already reported above
+  await p.evaluate(id=>{const {x,z}=ARMS.skills.relic.things.find(t=>t.id===id).at;FIGHT.reset([x+.3,z+.2,Math.PI])},id);
+  const near=await see();
+  ok(name+' in reach has its name and G without a card',near.tag.startsWith(name)&&/G/.test(near.tag)&&near.tag.includes(near.held?'change relic':'take up')&&plain(near),J(near));
+  await p.keyboard.press('KeyG');const took=await see();
+  ok(name+' taken with G keeps its plain name without a card or icon',took.held===id&&took.name===name&&plain(took),J(took))
+ }
+};
+for(const e of ['crow','serpent','pack'])T[e+'-card']=async(p,ok)=>{
+ if(new URL(p.url()).pathname.endsWith('/fight.html'))return legacyCards(p,ok,e);
+ const k=await p.evaluate(READY);ok('only relics whose skill exists lie about',J([...k.kit].sort())===J([...k.lie].sort())&&k.coming.every(([id,pic])=>!k.lie.includes(id)&&pic),J(k));await p.addStyleTag({content:'#cards *,#socket{animation:none!important}'});
  for(const [w,h] of [[1280,720],[2560,1440]]){await p.setViewportSize({width:w,height:h});const r=await p.evaluate(async()=>{const F=FIGHT,M=F.him,R=ARMS.skills.relic,o={};M.step=()=>{};F.auto=()=>[0,0];HAS(null);F.reset(F.spots.again);const [x,z]=F.spots.again;LAY('hanged_hand',x+4,z);await PLAY(.5);o.far=SEES();LAY('hanged_hand',x+.5,z+.4);await PLAY(.8);o.one=SEES();o.pic=getComputedStyle(document.querySelector('#cards .slab')).backgroundImage;HAS('stomp');await PLAY(.5);o.two=SEES();R.held.left=20.2;await PLAY(.1);o.waits=SEES();HAS('stomp');LAY('newcomer',x+.5,z+.4);await PLAY(.5);o.newer=SEES();ARMS.skills.take();await PLAY(.5);o.took=SEES();o.held=R.held.id;const y=F.pos.x;F.pos.x+=2.2;await PLAY(.3);F.pos.x=y;await PLAY(.5);o.again=SEES();
    /* he wakes, close by */HAS(null);LAY('hanged_hand',x+.5,z+.4);await PLAY(.4);o.before=SEES();return o});
   const one=r.one.cards[0],two=r.two.cards,inside=(q,s)=>q.slab[0]>=0&&q.slab[1]>=0&&q.slab[2]<=s.W&&q.words[3]<=s.H-20;
@@ -73,3 +102,68 @@ T['pack-card-words']=async(p,ok)=>{await p.evaluate(READY);await p.addStyleTag({
   const a=await sharp(await p.screenshot()).removeAlpha().raw().toBuffer(),css=await p.addStyleTag({content:'#cards *,#socket *{color:transparent!important;border-color:transparent!important}'}),b=await sharp(await p.screenshot()).removeAlpha().raw().toBuffer();await css.evaluate(n=>n.remove());const lin=v=>{v/=255;return v<.04045?v/12.92:((v+.055)/1.055)**2.4},L=(d,i)=>.2126*lin(d[i])+.7152*lin(d[i+1])+.0722*lin(d[i+2])+.05;
   for(const [q,l,t,r,u] of at){if(r-l<2||u-t<2)continue;const v=[];for(let y=Math.max(0,t);y<Math.min(H,u);y++)for(let x=Math.max(0,l);x<Math.min(W,r);x++){const i=(y*W+x)*3,d=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);if(d>20)v.push([d,L(a,i)/L(b,i)])}v.sort((x,y)=>y[0]-x[0]);const c=v.slice(0,Math.ceil(v.length*.4)).map(x=>x[1]).sort((x,y)=>x-y);low.push([q,W,c.length?+c[c.length*.2|0].toFixed(1):0])}}}
  low.sort((x,y)=>x[2]-y[2]);ok('every word on and under the cards stands out at least 4.5 to 1 over noon sand',low.length>40&&low[0][2]>=4.5,low.length+' '+J(low.slice(0,6)))};
+
+// The automatic WebGPU card has to leave the names reachable before the first hover.
+T['serpent-proximity']=async(p,ok)=>{
+ await p.evaluate(async()=>{
+  const F=FIGHT,A=ARMS,R=A.skills.relic,W=A.wield;
+  F.auto=()=>[0,0];F.told.met=1;
+  window.approach=async id=>{
+   const t=R.things.find(t=>t.id===id),{x,z}=t.at;
+   F.reset([x+3,z,0]);await PLAY(.1);F.reset([x+.3,z+.25,0]);await PLAY(.45)
+  };
+  window.proximity=()=>{
+   const box=e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]},visible=s=>[...document.querySelectorAll(s)].filter(e=>e.checkVisibility({opacityProperty:true}));
+   const labels=visible('#fight .tag.on,#relic-drops [data-relic-uid]'),menu=visible('#foes a'),cards=visible('#cards.on .rc'),near=visible('#relic-drops .near')[0];
+   const missing=R.things.filter(t=>{if(!t.at)return false;const a=W.at(t.at.x,t.at.y,t.at.z);
+    return a&&a[0]>0&&a[0]<innerWidth&&a[1]>0&&a[1]<innerHeight&&!labels.some(e=>e.dataset.relicUid===String(t.uid))});
+   for(const t of A.hands.things){
+    const r=t.at&&W.lies(t,A.items.get(t.uid));
+    if(r&&r[0]<innerWidth&&r[2]>0&&r[1]<innerHeight&&r[3]>0&&!labels.includes(W.tags.get(t.uid)))missing.push(t)
+   }
+   const hit=([l,u,r,d])=>W.him.some(([x,y,s])=>Math.hypot(Math.max(0,l-x,x-r),Math.max(0,u-y,y-d))<s);
+   return {menu:menu.map(box),labels:labels.map(box),missing:missing.map(t=>t.id),near:near&&box(near),hero:cards.some(e=>hit(box(e))),
+    hud:visible('#hp,#socket,#keys,#hands,.reading').map(box),held:R.held?.id,hover:A.hover.thing?.id,
+    cards:cards.map(e=>{const title=e.querySelector('.name'),words=e.querySelector('.words');
+     return {name:title.innerText,text:words.innerText,rect:box(e),size:parseFloat(getComputedStyle(words).fontSize),
+      fits:title.firstChild.offsetWidth<=title.clientWidth+1&&[...words.children].every(p=>p.scrollWidth<=p.clientWidth+1)}})}
+  }
+ });
+ for(const [width,height] of [[360,800],[640,900],[960,540],[1920,1080]]){
+  await p.setViewportSize({width,height});const off=()=>p.mouse.move(width/2,2);await off();
+  for(const [id,name] of [['hanged_hand',"Hanged Man's Hand"],['giants_bone',"Giant's Bone"]]){
+   await p.evaluate(id=>approach(id),id);
+   // The menu fades back in on the browser clock after a restart.
+   await p.waitForFunction(()=>+getComputedStyle(document.querySelector('#foes')).opacity>.95,null,{timeout:5000});
+   await p.evaluate(()=>PLAY(.05));
+   const s=await p.evaluate(()=>proximity()),primary=s.cards.at(-1),n=width+' '+name+' ';
+   const clear=s.cards.every(c=>c.rect[0]>=0&&c.rect[2]<=width&&c.rect[3]<=height&&
+    ![...s.menu,...s.labels,...(width<1180?s.hud:[])].some(b=>over(c.rect,b)));
+   ok(n+'automatic card and G prompt before hover',!s.hover&&s.near&&primary?.name===name&&primary.size>=14&&primary.fits&&
+    primary.text.includes(s.held?'change relic':'take up')&&s.cards.length===(s.held&&width>=600?2:1),J(s.cards));
+   ok(n+'clear of the menu, hero and labels',s.menu.length===8&&clear&&!s.hero&&!s.missing.length&&s.labels.length>=4&&
+    s.labels.every((a,i)=>![...s.menu,...s.labels.slice(i+1)].some(b=>over(a,b))),J([s.menu.length,clear,s.missing,s.hero,s.labels.map(r=>r.map(Math.round))]));
+   if(s.near){
+    const [l,u,r,d]=s.near;await p.mouse.move((l+r)/2,(u+d)/2);await p.evaluate(()=>PLAY(.35));
+    const hovered=await p.evaluate(()=>[ARMS.hover.thing?.id,ARMS.hover.box.classList.contains('on'),ARMS.bears.cards.up?.id]);
+    await off();await p.evaluate(()=>PLAY(.4));
+    ok(n+'hover replaces it and leaving restores it',hovered[0]===id&&hovered[1]&&!hovered[2]&&await p.evaluate(id=>ARMS.bears.cards.up?.id===id,id),J(hovered))
+   }
+   await p.keyboard.press('KeyG');await p.evaluate(()=>PLAY(.25));
+   ok(n+'G takes or swaps and closes the card',await p.evaluate(id=>ARMS.skills.relic.held?.id===id&&!ARMS.bears.cards.up,id))
+  }
+
+  // Awake but still distant, so the automatic card can stand under the two live bars.
+  const fight=await p.evaluate(async()=>{
+   const F=FIGHT,B=ARMS.bears,t=B.R.things.find(t=>t.id==='stomp'),home=t.at;
+   F.reset([0,39,Math.PI]);t.at={x:.2,y:F.arena.y(0,39),z:39.2};B.lies();F.him.again();
+   await PLAY(.55);await new Promise(requestAnimationFrame);await PLAY(.1);
+   const state=proximity(),two=document.querySelector('#two');
+   const bars=[...two.querySelectorAll('.bar')].map(e=>{const r=e.getBoundingClientRect();return [r.left-9,r.top-4,r.right+9,r.bottom+4]});
+   t.at=home;B.lies();
+   return {active:+two.style.opacity>0,id:B.cards.up?.id,bars,panels:state.cards.map(c=>c.rect),labels:state.labels}
+  });
+  ok(width+' automatic card below both active bars',fight.active&&fight.bars.length===2&&fight.id==='stomp'&&fight.panels.length&&
+   [...fight.panels,...fight.labels].every(r=>!fight.bars.some(b=>over(r,b))),J(fight))
+ }
+};
