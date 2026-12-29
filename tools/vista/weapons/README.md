@@ -116,3 +116,7 @@ What a perfect player gets out of each pairing, one enemy, no critical strokes, 
     thorn-iron blade, left and right in turn   1.11 strikes/s   0.903 s apart   100 harm/s   2.7 stagger/s
 
 Stagger is the weight of the blows: the enemies count it.
+
+## The Widow's Hook (trial, only with `?arsenal=1`)
+
+`hook-game.mjs` page, loadout, save and words; `hook-crowd.mjs` a crowd that comes by itself, real mouse buttons, pictures with `--shots`; `widowhook/cases.mjs dead|bell|serpent|pack` the rules in the fight; `widowhook/test.mjs` the rules without a browser; `widows-hook/art.mjs` its card and bag pictures.
