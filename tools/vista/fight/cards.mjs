@@ -85,7 +85,7 @@ T['pack-icon']=async(p,ok)=>{
   ok('health and relic glass stay in opposite bottom corners',edge(bar[0],0)&&edge(bar[3],H)&&edge(empty.box[2],W)&&edge(empty.box[3],H)&&
    J(bar)===J(r.has.bar)&&J(empty.box)===J(held.box)&&!over(bar,held.box)&&held.box[2]-held.box[0]>=64,J([bar,empty.box,held.box]));
   ok('empty glass has no icon, key, countdown or ready cue',empty.see&&empty.cls==='empty'&&empty.label==='No relic'&&!empty.picture&&!empty.key&&!empty.ready&&!empty.seconds&&!empty.fill&&!r.none.words,J(empty));
-  ok('equipped glass shows the painted icon, F and Ready',full(held)&&held.label===r.name&&held.picture.includes('hanged-hand-icon.webp')&&!r.has.words,J(held));
+  ok('equipped glass shows the painted icon, F and Ready',full(held)&&held.label===r.name&&held.picture.includes('items/hanged_hand.webp')&&!r.has.words,J(held));
   const waiting=(k,n)=>k.see&&k.key==='F'&&k.seconds===n+'s'&&!k.ready&&/waits/.test(k.cls)&&Math.abs(k.fill-k.part)<.02;
   ok('F drains the glass and starts the countdown',waiting(used,60)&&used.part<.02,J(used));
   ok('F too soon: a red blink',no);
@@ -106,7 +106,7 @@ T['pack-card-words']=async(p,ok)=>{await p.evaluate(READY);await p.addStyleTag({
 // The automatic WebGPU card has to leave the names reachable before the first hover.
 T['serpent-proximity']=async(p,ok)=>{
  // every fight there is stands in the menu, however many there will be
- const fights=await p.evaluate(async()=>Object.keys((await import(new URL('js/fight-foes.js',location.href))).FOES).length);
+ const fights=await p.evaluate(async()=>Object.values((await import(new URL('js/fight-foes.js',location.href))).FOES).filter(f=>!f.aside).length);
  await p.evaluate(async()=>{
   const F=FIGHT,A=ARMS,R=A.skills.relic,W=A.wield;
   F.auto=()=>[0,0];F.told.met=1;
