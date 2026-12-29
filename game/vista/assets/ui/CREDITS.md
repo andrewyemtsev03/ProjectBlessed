@@ -5,6 +5,7 @@ All of it is our own; nothing from outside.
 |---|---|
 | `inventory-panel.webp` | `design/approved/inventory-panel-empty.png`, regraded to the metal of the health orb (`tools/vista/ui/grade.mjs`) |
 | `weapon-<id>.webp`, `weapon-<id>-tall.webp` | drawn from the game's own models (`assets/weapons/`, `assets/shrine/props/torch.glb`) under the lamps of the approved weapon cards; credits of the models stand beside them |
+| `weapon-pistol.webp`, `weapon-pistol-tall.webp` | cut from `design/approved/weapon-cinder-maw.png` (`tools/vista/weapons/cinder-maw/art.mjs`) |
 | `hint-<slot>.webp` | cut from `tools/vista/ui/source/armour-hints.png`, painted for the project (ChatGPT) after the approved concept |
 | `portrait-default.webp` | `design/approved/inventory-hero-portrait.png`, painted for the project (ChatGPT) and chosen by the owner; only its edge is cleaned |
 | `hero.webp` | the game's own hero, `assets/hero/hero.glb` |
