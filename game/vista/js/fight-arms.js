@@ -7,7 +7,7 @@
 // What he has when he falls he has when he comes back, and what he laid down lies where he laid it. A relic that he has used is ready again then.
 import {groundLabels} from './relic-drops.js';
 import {ThornCleave} from './thorn-cleave.js';
-import {before} from './fight.js';import {stage} from './fight-cast.js';import {arm} from './weapons-fight.js';import {skills} from './weapons-skills.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {breaks} from './fight-glass.js';import {RelicCards} from './relic-cards.js';import {giantsBone} from './relic-bone.js';import {ItemHover} from './item-hover.js';
+import {before} from './fight.js';import {stage} from './fight-cast.js';import {arm} from './weapons-fight.js';import {skills} from './weapons-skills.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {breaks} from './fight-glass.js';import {RelicCards} from './relic-cards.js';import {giantsBone} from './relic-bone.js';import {ItemHover} from './item-hover.js';import {ARSENAL,HOLDS as TRIAL,recruit,prepare,equip} from './unique/arsenal.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),R=Math.random,pn=()=>R()*2-1;
 export const HOLDS={l:'torch',r:'longsword'};
 // where things lie, [x, z, which way they point]. small: the daggers, big: what takes both hands. A place may say it itself (place.arms, the same shape); one that says nothing gets them beside the spot where he comes back. relics: one spot for each relic, clearly apart from the weapons; a place says it itself in place.relics, [[x,z,yaw],..], and where there are fewer spots than relics the rest is found
@@ -101,12 +101,12 @@ class Bearing{
   if(F.state==='slash'||F.state==='skill')this.quiet=1.2;else this.quiet-=raw;const at=F.fallen||A.pick||!this.can?null:R.near(F.pos),calm=this.quiet<=0,near=this.near=calm||at&&this.cards.pic(at.id)?at:null;this.cards.step(raw,A.hover?.thing?null:near,calm)}
 }
 
-before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his sword: he keeps the old rule */const A=await arm(F,{});stage.planted?.arm(F,A);
- for(const h of ['l','r'])A.give(h,HOLDS[h]);
+before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his sword: he keeps the old rule */if(ARSENAL)await prepare(F);const A=await arm(F,ARSENAL?{json:recruit(await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json()))}:{});stage.planted?.arm(F,A);
+ for(const h of ['l','r'])A.give(h,(ARSENAL?TRIAL:HOLDS)[h]);
  // Normal GPU fights create their spares directly in inventory-fight.js, before input goes live.
  const ground=!F.V.r.isWebGPURenderer||new URLSearchParams(location.search).get('bag')==='0',at=ground&&lie(F);
  if(ground){const big=Object.values(A.kit.weapons).filter(w=>w.hands==='two');const L=[...at.small.map(p=>['dagger',p]),...at.big.slice(0,big.length).map((p,i)=>[big[i].id,p])];for(const [id,[x,z,yaw]] of L)await A.put(id,{x,z,yaw})}
  if(F.V.r.isWebGPURenderer)A.thorn=new ThornCleave(A);
  A.wield=new Wielding(F,A);
  /* both buttons together: the move of what he holds (guards, the brand, the fire). A blow that does not say whose it was (F.wound: from) is the one enemy's, under the name he has in his list */const S=skills(A),c=S.caught.bind(S);S.caught=(g,x,z,w)=>c(g,x,z,{...w,from:w.from??'enemy'});
- /* where its ground is not made yet, nobody finds this one (gpu/relic-stomp.js: GROUND) */if(!F.world?.stomp)delete A.kit.relics.stomp;/* so far only the serpent's fight on the new renderer knows it */if(F.V.r.isWebGPURenderer&&F.him.reels)giantsBone(A);else delete A.kit.relics.giants_bone;/* its water and its arms are drawn by the new renderer only (gpu/relic-hand.js) */if(!F.V.r.isWebGPURenderer)delete A.kit.relics.hanged_hand;A.bears=new Bearing(F,A,S);groundLabels(A.bears);if(ground)await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).length,at));breaks(F,A);A.hover=new ItemHover(F,A);window.ARMS=A});
+ /* where its ground is not made yet, nobody finds this one (gpu/relic-stomp.js: GROUND) */if(!F.world?.stomp)delete A.kit.relics.stomp;/* so far only the serpent's fight on the new renderer knows it */if(F.V.r.isWebGPURenderer&&F.him.reels)giantsBone(A);else delete A.kit.relics.giants_bone;/* its water and its arms are drawn by the new renderer only (gpu/relic-hand.js) */if(!F.V.r.isWebGPURenderer)delete A.kit.relics.hanged_hand;A.bears=new Bearing(F,A,S);groundLabels(A.bears);if(ground)await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).length,at));breaks(F,A);A.hover=new ItemHover(F,A);if(ARSENAL)await equip(A);window.ARMS=A});

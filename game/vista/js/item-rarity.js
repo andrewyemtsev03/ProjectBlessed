@@ -21,7 +21,7 @@ export function validMetadata({rarity,affixes=[],infusion=null,uniqueMoves=[]}={
 
 // The owner's ranks: every relic and starter weapon is Common but these. Thorn-iron has no affixes yet.
 const common={rarity:'Common'};
-const defaults={weapon:{thornblade:{rarity:'Rare'},pistol:{rarity:'Mythic',infusion:'Chaos'}},relic:{}};
+const defaults={weapon:{thornblade:{rarity:'Rare'},pistol:{rarity:'Mythic',infusion:'Chaos'},widowhook:{rarity:'Unique',uniqueMoves:['the chain hauls in everyone it catches']}},relic:{}};
 
 export function metadataFor(kind,id,instance){
  const items=Object.hasOwn(defaults,kind)&&defaults[kind];

@@ -14,4 +14,4 @@ Bare, as they are: no snow, no blood, no light in them. Metres, the middle of th
 The torch is `../shrine/props/torch.glb`. It already lies in the same frame: grip at the origin, head at y .30 to .51.
 
 
-`cards/<id>.webp`: the cards of the weapons. These models, drawn by the studio in the iron frame of its approved relic cards (`tools/vista/weapon-cards/make.mjs`); no new picture and no outside service. `cards/pistol.webp` is the approved painting itself, cut out, in the same frame (`tools/vista/weapons/cinder-maw/art.mjs`).
+`cards/<id>.webp`: the cards of the weapons. These models, drawn by the studio in the iron frame of its approved relic cards (`tools/vista/weapon-cards/make.mjs`); no new picture and no outside service. `cards/pistol.webp` is the approved painting itself, cut out, in the same frame (`tools/vista/weapons/cinder-maw/art.mjs`). `cards/widowhook.webp` is `design/widows-hook/hook-item.png` (painted for the project with ChatGPT) in the same frame (`tools/vista/weapons/widows-hook/art.mjs`).

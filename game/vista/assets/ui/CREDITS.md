@@ -8,6 +8,7 @@ All of it is our own; nothing from outside.
 | `weapon-pistol.webp`, `weapon-pistol-tall.webp` | cut from `design/approved/weapon-cinder-maw.png` (`tools/vista/weapons/cinder-maw/art.mjs`) |
 | `hint-<slot>.webp` | cut from `tools/vista/ui/source/armour-hints.png`, painted for the project (ChatGPT) after the approved concept |
 | `portrait-default.webp` | `design/approved/inventory-hero-portrait.png`, painted for the project (ChatGPT) and chosen by the owner; only its edge is cleaned |
+| `weapon-widowhook.webp`, `weapon-widowhook-tall.webp` | `design/widows-hook/hook-item.png`, painted for the project (ChatGPT) after the picture the owner chose; edge cleaned by `tools/vista/weapons/widows-hook/art.mjs` |
 | `hero.webp` | the game's own hero, `assets/hero/hero.glb` |
 
 Made by `node tools/vista/ui/make.mjs` and `node tools/vista/ui/hero.mjs`. The relics' icons are those of `assets/relics/cards/`.

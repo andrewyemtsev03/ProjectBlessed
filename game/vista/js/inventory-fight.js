@@ -8,7 +8,7 @@
 //   ARMS.on((k,d)=>..)        'bag' {what,..} after every change of what he has, whoever made it: 'equip','stow','move','drop','pick' with what the call gave back, 'took','laid','relic took' (Q, E, G), 'grant' {thing,cell,chest}, 'restored'.
 //                             Before it come the events there were: 'took' {hand,took,laid,bagged}, 'laid' {hand,thing} (hand null: out of the bag; thing.at null: into it), 'relic took' {took,laid,bagged}. laid is what lies on the ground now, bagged what went into the bag
 // What he has is written down by name at every change (localStorage, KEY) and is his in the next fight. ?bag=0: nothing is read, nothing is written, and what he changes lies on the ground as it did before there was a bag, for tests.
-import {before} from './fight.js';import {blank} from './held.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {Inventory,blocked,STARTERS} from './inventory.js';import {rollGunAffixes,validGunAffixes} from './gun-affixes.js';
+import {before} from './fight.js';import {blank} from './held.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {Inventory,blocked,STARTERS} from './inventory.js';import {rollGunAffixes,validGunAffixes} from './gun-affixes.js';import {ARSENAL,box,recruit} from './unique/arsenal.js';
 
 /* ==== THE SWITCH ==== Q, E or G on something that lies there while he holds something: true, what he held goes into the bag if there is room, else to the ground. false: always to the ground, as before. Laying down (Q or E held) is always to the ground */
 export const SWAP_TO_BAG=true;
@@ -17,7 +17,7 @@ export const KEY='vista-bag';
 const off=new URLSearchParams(location.search).get('bag')==='0';
 const plain=q=>q&&typeof q==='object'&&!Array.isArray(q)?q:null;
 // what is written, or null if there is nothing that can be made out. Throws if the browser does not let us look: that is not the same as nothing
-const saved=()=>{const t=localStorage.getItem(KEY);try{return plain(JSON.parse(t))}catch{return null}};
+const saved=()=>{const t=box.getItem(KEY);try{return plain(JSON.parse(t))}catch{return null}};
 // what chests have given, as it was written down. Anything else there counts as nothing
 const claimsIn=q=>Object.fromEntries(Object.entries(plain(q?.claimed)||{}).filter(e=>typeof e[1]==='string'));
 class Bag extends Inventory{
@@ -55,7 +55,7 @@ class Bag extends Inventory{
    // he plays with the bare kit because his save could not be read: it is there after all, and worth more than this
    if(this.blind&&was)return false;
    const claimed={...plain(was?.claimed),...this.claims,...claimsIn(extra),...there},rolls=this.rolled(claimsIn({claimed}),was),next={v:1,...was,...extra,...this.store(),claimed,...(Object.keys(rolls).length?{gunRolls:rolls,gunFrom:this.from()}:{})};
-   localStorage.setItem(KEY,JSON.stringify(next));
+   box.setItem(KEY,JSON.stringify(next));
    this.blind=false;this.claims=claimsIn(next);this.link(rolls);
    return true;
   }catch{return false}
@@ -70,7 +70,7 @@ class Bag extends Inventory{
   for(const near of [true,false])for(const [c,id] of open){if(L.some(t=>t.chest===c))continue;const t=near?at(plain(from)?.[c]):L.find(t=>!t.chest&&t.id===id);if(t&&!t.chest&&t.id===id)t.chest=c}
   for(const t of L){const q=rolls[t.chest];if(!validGunAffixes(q))delete t.gunAffixes;else if(JSON.stringify(q)!==JSON.stringify(t.gunAffixes))t.gunAffixes=Object.freeze(q.map(Object.freeze))}}
  // a gun from before there were bonuses is given its own when the fight is loaded. Only they are written, the rest of the record is not touched. If that fails he has none yet, and the next write tries again
- settle(){try{const was=saved();if(!was||this.blind)return;const rolls=this.rolled(claimsIn(was),was);if(JSON.stringify(rolls)!==JSON.stringify(was.gunRolls??{}))localStorage.setItem(KEY,JSON.stringify({...was,gunRolls:rolls}));this.link(rolls)}catch{}}
+ settle(){try{const was=saved();if(!was||this.blind)return;const rolls=this.rolled(claimsIn(was),was);if(JSON.stringify(rolls)!==JSON.stringify(was.gunRolls??{}))box.setItem(KEY,JSON.stringify({...was,gunRolls:rolls}));this.link(rolls)}catch{}}
  // Has this chest given what was in it?
  claimed(chest){return Object.hasOwn(this.claims,chest)}
  // A chest's weapon straight into the bag, once for ever. True only when bag and claim are both saved. On false nothing at all has changed, and the chest stays shut.
@@ -89,7 +89,7 @@ class Bag extends Inventory{
   const here=n([...this.hands.things,...this.away].map(t=>t.id))+n(this.over),there=n([l,r===l&&this.names.weapons[id]?.hands==='two'?null:r,...list(bag),...list(over)]);return Math.max(here,there)>n(Object.values(this.claims))}
  read(){if(off)return null;try{return saved()}catch{return null}}
  async back(){const A=this.A;if(!off){
-   let was=null;try{was=saved()}catch{this.blind=true}this.claims=claimsIn(was);const q=this.start(was,Object.values(this.claims));this.link(was?.gunRolls??{},was?.gunFrom);
+   let was=null;try{was=saved()}catch{this.blind=true}this.claims=claimsIn(was);const q=this.start(was,[...(ARSENAL?['torch']:[]),...Object.values(this.claims)]);this.link(was?.gunRolls??{},was?.gunFrom);
    // With a full save even a default hand item may have gone into overflow.
    for(const [uid,o] of A.items)if(!this.hands.things.some(t=>t.uid===uid)){o.removeFromParent();o.visible=false;A.items.delete(uid)}
    await Promise.all(q.made.map(t=>this.make(t)));
@@ -98,5 +98,5 @@ class Bag extends Inventory{
  make(t){const A=this.A,F=this.F,w=F.world;if(this.kind(t.id)==='weapon'){const o=blank(F.hero.o.as,t.id);A.items.set(t.uid,o);return o.userData.ready.then(()=>{if(t.at)A.rest(t);else enterItem(w,o);this.hide();/* it reads the blade once, when it is made (thorn-cleave.js) */if(t.id==='thornblade'&&A.thorn&&!A.thorn.heat)A.thorn=new A.thorn.constructor(A)})}
   const B=A.bears;return relicBody(F.hero.o.as,this.relics.kit[t.id].body).then(o=>{B.bodies.set(t.uid,o);B.rest(t,o);enterItem(w,o);B.cards.pic(t.id)})}
 }
-before.push(async F=>{const A=window.ARMS;if(!A)return;/* the stand-in hero has no hands for it */const json=await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json()),B=A.bag=new Bag(A,{weapons:json.weapons,relics:json.relics});
+before.push(async F=>{const A=window.ARMS;if(!A)return;/* the stand-in hero has no hands for it */const json=recruit(await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json())),B=A.bag=new Bag(A,{weapons:json.weapons,relics:json.relics});
  await B.back()});

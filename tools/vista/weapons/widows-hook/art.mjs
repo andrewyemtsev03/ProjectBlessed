@@ -1,0 +1,16 @@
+// The pictures of the Widow's Hook for its card and the bag: node tools/vista/weapons/widows-hook/art.mjs
+// From design/widows-hook/hook-item.png, painted for the project (ChatGPT) after the hook of the owner's chosen picture. The empty frame is made as in cinder-maw/art.mjs: what the approved relic cards agree on.
+import sharp from 'sharp';import fs from 'node:fs';import {fileURLToPath} from 'node:url';
+const ROOT=fileURLToPath(new URL('../../../../',import.meta.url)),GAME=ROOT+'game/vista/',FROM=ROOT+'design/approved/relic-cards/';
+// its edge was cut with a red and grey fringe: what is nearly clear goes, and what is redder there than leather can be
+const {data,info}=await sharp(ROOT+'design/widows-hook/hook-item.png').ensureAlpha().raw().toBuffer({resolveWithObject:true}),{width:w,height:h}=info,a0=Buffer.alloc(w*h);for(let i=0;i<w*h;i++)a0[i]=data[i*4+3];
+const clear=(x,y)=>x<0||y<0||x>=w||y>=h||a0[y*w+x]<200;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=(y*w+x)*4,[r,g,b]=data.subarray(o,o+3);let edge=false;for(let j=-6;j<7&&!edge;j+=3)for(let i=-6;i<7&&!edge;i+=3)edge=clear(x+i,y+j);const odd=edge&&(r>g*2.1&&r>90||g>b*2.2&&g>r*.8&&g>60);data[o+3]=odd?0:Math.max(0,Math.min(255,(a0[y*w+x]-150)*2.6))}
+const cut=await sharp(data,{raw:{width:w,height:h,channels:4}}).png().toBuffer();
+const place=async(W,H,angle)=>sharp(await sharp(await sharp(cut).rotate(angle,{background:'#0000'}).png().toBuffer()).trim({threshold:2}).png().toBuffer()).resize(W,H,{fit:'contain',background:'#0000'}).sharpen({sigma:.6}).png().toBuffer();
+for(const [suffix,W,H,angle] of [['',224,224,0],['-tall',232,580,-38]])await sharp(await place(W-12,H-12,angle)).extend({top:6,bottom:6,left:6,right:6,background:'#0000'}).webp({quality:92,alphaQuality:98}).toFile(GAME+'assets/ui/weapon-widowhook'+suffix+'.webp');
+const W=1024,H=1536,WINDOW='M512,104 C 350,170 150,330 108,590 L100,1115 C 112,1200 200,1278 305,1290 L719,1290 C 824,1278 912,1200 924,1115 L918,590 C 874,330 674,170 512,104Z',svg=s=>Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>`);
+const raw=await Promise.all(fs.readdirSync(FROM).filter(f=>f.endsWith('.png')).map(f=>sharp(FROM+f).resize(W,H).removeAlpha().raw().toBuffer())),n=raw.length,frame=Buffer.alloc(W*H*3),v=new Array(n);for(let i=0;i<frame.length;i++){for(let k=0;k<n;k++)v[k]=raw[k][i];v.sort((a,b)=>a-b);frame[i]=v[n>>1]}
+const cloth=Buffer.alloc(frame.length),FOLD=[9,7,9];for(let i=0;i<cloth.length;i++){let m=FOLD[i%3];for(let k=0;k<n;k++)m=Math.min(m,raw[k][i]);cloth[i]=m}
+const soft=await sharp(cloth,{raw:{width:W,height:H,channels:3}}).blur(9).linear(1.5,2).ensureAlpha().composite([{input:svg(`<filter id="b"><feGaussianBlur stdDeviation="5"/></filter><path filter="url(#b)" d="${WINDOW}" fill="#fff"/>`),blend:'dest-in'}]).png().toBuffer(),empty=await sharp(frame,{raw:{width:W,height:H,channels:3}}).composite([{input:soft}]).png().toBuffer();
+const hook=await place(700,960,-20),shadow=await sharp(hook).tint('#000').linear(.01,0).blur(12).png().toBuffer();
+await sharp(await sharp(empty).composite([{input:shadow,left:169,top:281},{input:hook,left:162,top:260}]).png().toBuffer()).resize(512,768).webp({quality:88}).toFile(GAME+'assets/weapons/cards/widowhook.webp');
