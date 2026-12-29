@@ -1,14 +1,14 @@
-// Small dressing for the shrine: node build-dress.mjs <node_modules> <texture folder> <out folder> [names]   (FULL=1: dense meshes for Unreal)
+// Small dressing for the shrine: node build-dress.mjs <node_modules> <texture folder> <out folder> [names]
 import {createRequire} from 'module';import path from 'path';import fs from 'fs';import {pathToFileURL} from 'url';import * as K from './kit.mjs';import {stone,setSimplifier as ss1,box as planes} from './stone.mjs';
 const [nm,texd,out,...want]=process.argv.slice(2);const rq=createRequire(path.resolve(nm,'x.js')),im=n=>import(pathToFileURL(rq.resolve(n)));
 const {MeshoptSimplifier}=await im('meshoptimizer');await MeshoptSimplifier.ready;K.setSimplifier(MeshoptSimplifier);ss1(MeshoptSimplifier);const {Document,NodeIO}=await im('@gltf-transform/core');const {EXTTextureWebP}=await im('@gltf-transform/extensions');fs.mkdirSync(out,{recursive:true});
-const {fbm,noise,mix,cl,ss,rng,FULL,add,sub,mul,dot,cross,len,nz,lerp,smin,smax,cap,bx,ell,tor,join,rot,xf,mirrorX,tint,crv,sdf,tube,sheet,lathe}=K,D=FULL?3:1,PI=Math.PI;
+const {fbm,noise,mix,cl,ss,rng,add,sub,mul,dot,cross,len,nz,lerp,smin,smax,cap,bx,ell,tor,join,rot,xf,mirrorX,tint,crv,sdf,tube,sheet,lathe}=K,PI=Math.PI;
 const MAT={iron:{},blade:{},wax:{},cloth_red:{t:'cloth',f:[.125,.021,.020],two:1},cloth_rot:{t:'cloth',f:[.105,.082,.060],two:1},cloth_pitch:{t:'cloth',f:[.021,.016,.013],r:.58,two:1},leather:{},brass:{},bark:{},wood:{},stone:{},straw:{two:1},feather:{two:1},horn:{},wick:{t:'horn',f:[.8,.7,.6]},glass:{alpha:1}};
 const sum=[];
 /* nodes: [{name, t:[x,y,z], parts:[[material, geometry]...]}]; children hang under one root called like the file */
-async function save(name,nodes,json){const d=new Document(),b=d.createBuffer(),X=FULL?'jpg':'webp';if(!FULL)d.createExtension(EXTTextureWebP).setRequired(true);const M={},I={};let tris=0;
- const tx=(s,k,ext=X)=>I[s+k]??=d.createTexture(s+'_'+k).setImage(fs.readFileSync(path.join(texd,`${s}_${k}.${ext}`))).setMimeType(ext=='jpg'?'image/jpeg':'image/'+ext);
- const mat=m=>M[m]??=(()=>{const o=MAT[m],s=o.t||m,q=tx(s,'orm'),r=d.createMaterial(m).setBaseColorTexture(tx(s,'base',o.alpha&&FULL?'png':X)).setNormalTexture(tx(s,'normal')).setMetallicRoughnessTexture(q).setRoughnessFactor(o.r||1).setMetallicFactor(1).setDoubleSided(!!o.two);if(o.f)r.setBaseColorFactor([...o.f,1]);if(o.alpha)r.setAlphaMode('BLEND');return r})();
+async function save(name,nodes,json){const d=new Document(),b=d.createBuffer();d.createExtension(EXTTextureWebP).setRequired(true);const M={},I={};let tris=0;
+ const tx=(s,k)=>I[s+k]??=d.createTexture(s+'_'+k).setImage(fs.readFileSync(path.join(texd,`${s}_${k}.webp`))).setMimeType('image/webp');
+ const mat=m=>M[m]??=(()=>{const o=MAT[m],s=o.t||m,q=tx(s,'orm'),r=d.createMaterial(m).setBaseColorTexture(tx(s,'base')).setNormalTexture(tx(s,'normal')).setMetallicRoughnessTexture(q).setRoughnessFactor(o.r||1).setMetallicFactor(1).setDoubleSided(!!o.two);if(o.f)r.setBaseColorFactor([...o.f,1]);if(o.alpha)r.setAlphaMode('BLEND');return r})();
  const acc=(t,a)=>d.createAccessor().setType(t).setArray(a).setBuffer(b),root=d.createNode(name);
  for(const nd of nodes){const mesh=d.createMesh(nd.name),by=new Map();for(const [m,g] of nd.parts)by.set(m,[...(by.get(m)||[]),g]);
   for(const [m,L] of by){const g=join(L);for(let t=0;t<g.i.length;t+=3){const [a,q,c]=[0,1,2].map(k=>g.p.slice(g.i[t+k]*3,g.i[t+k]*3+3)),n=[0,1,2].map(k=>g.n[g.i[t]*3+k]+g.n[g.i[t+1]*3+k]+g.n[g.i[t+2]*3+k]);if(dot(cross(sub(q,a),sub(c,a)),n)<0)[g.i[t+1],g.i[t+2]]=[g.i[t+2],g.i[t+1]]}tris+=g.i.length/3;
@@ -27,9 +27,9 @@ function candle(R,c,r,h,o={}){const sd=R()*50,nd=o.drips??(3+Math.floor(R()*5)),
   let d=smax(q-r*(1+.05*noise(X*60+sd,y*26,Z*60)+.32*Math.exp(-Math.max(0,y-c[1])/.012)),y-rim,.004);d=Math.max(d,c[1]-.012-y);const dish=ell(X,y-(rim+.002),Z,r*.80,.011+r*.18,r*.80);d=smax(d,-dish,.003);
   for(const i of dr){const A=i.a,t=cl((rim-y)/i.L),px=Math.cos(A+i.k*t)*(r+.0006),pz=Math.sin(A+i.k*t)*(r+.0006),y0=rim-i.L,yy=cl(y,y0,rim-.002),w=i.w*(1+.55*ss(.72,1,t));d=smin(d,Math.hypot(X-px,y-yy,Z-pz)-w,.0032)}return d};
  const wy=top-.009-r*.1,b=at(top),wl=.013+R()*.006,k=[(R()-.5)*.009,(R()-.5)*.009],W=[[b[0],wy-.004,b[1]],[b[0]+k[0]*.2,wy+wl*.5,b[1]+k[1]*.2],[b[0]+k[0],wy+wl,b[1]+k[1]]];
- return{f,wick:tube(crv(W,FULL?10:4),{r:t=>.0011*(1-.35*t),seg:FULL?8:5,T:.05}),flame:{pos:r4([W[2][0],W[2][1]-.003,W[2][2]]),candleRadius:+r.toFixed(4),flameHeight:+(.022+r*.55).toFixed(3)}}}
-function lantern(){const R=rng(5),ap=.0615,parts=[],BY=-.452,seg=FULL?14:7;
- const links=[];for(let i=0;i<4;i++){const y=-.0165-.0285*i,P=[];const n=FULL?28:14;for(let k=0;k<=n;k++){const a=k/n*2*PI,s=Math.sin(a),c=Math.cos(a);P.push([c*.0088,y+s*.0098+Math.sign(s)*.0072*ss(0,.35,Math.abs(s)),0])}links.push(xf(tube(P,{r:.0027,seg,ends:false,T:.35,up:[0,0,1],bump:.0004}),{r:[0,i%2?PI/2:.0,0]}))}
+ return{f,wick:tube(crv(W,4),{r:t=>.0011*(1-.35*t),seg:5,T:.05}),flame:{pos:r4([W[2][0],W[2][1]-.003,W[2][2]]),candleRadius:+r.toFixed(4),flameHeight:+(.022+r*.55).toFixed(3)}}}
+function lantern(){const R=rng(5),ap=.0615,parts=[],BY=-.452,seg=7;
+ const links=[];for(let i=0;i<4;i++){const y=-.0165-.0285*i,P=[];const n=14;for(let k=0;k<=n;k++){const a=k/n*2*PI,s=Math.sin(a),c=Math.cos(a);P.push([c*.0088,y+s*.0098+Math.sign(s)*.0072*ss(0,.35,Math.abs(s)),0])}links.push(xf(tube(P,{r:.0027,seg,ends:false,T:.35,up:[0,0,1],bump:.0004}),{r:[0,i%2?PI/2:.0,0]}))}
  const roofA=y=>{const t=cl((y+.226)/.062);return .084*Math.pow(1-t,1.35)+.021};
  const f=(x,y,z)=>{const h=hexd(x,z),q=Math.hypot(x,z);let d=smax(h-.0755+.0025*Math.abs(y+.445)/.008,Math.abs(y+.4445)-.0075,.004);d=smin(d,smax(h-.0685,Math.abs(y+.433)-.0055,.003),.002);
   d=Math.min(d,smax(h-.0705,Math.abs(y+.2285)-.0065,.003));// plate under the roof
@@ -45,50 +45,50 @@ function lantern(){const R=rng(5),ap=.0615,parts=[],BY=-.452,seg=FULL?14:7;
   for(const s of[1,-1])glass.push(xf(sheet((u,v)=>[mix(-hw,hw,u),mix(top(u),Yb,v),ap-.0022+s*.0009],bite?24:2,2,{flip:s<0,uv:(u,v,p)=>[u,(Yt-p[1])/(Yt-Yb)]}),{r:[0,a+0,0]}))}
  const c=candle(R,[0,-.429,0],.0185,.082,{drips:7,lean:0});const wax=sdf((x,y,z)=>smin(c.f(x,y,z),ell(x-.004,y+.4285,z+.003,.036,.007,.033)+noise(x*70,1,z*70)*.0015,.006),[-.045,-.431,-.045],[.045,-.33,.045],{h:.0017,err:.00028,tex:.25,ao:.012,keep:p=>p[1]>-.4295});
  return save('lantern',[{name:'lantern_iron',parts},{name:'lantern_glass',parts:glass.map(g=>['glass',g])},{name:'lantern_candle',parts:[['wax',wax]]},{name:'lantern_wick',parts:[['wick',c.wick]]}],{pivot:'top of the chain, inside the first link',flames:[c.flame],light:{pos:[0,-.325,0]}})}
-function bracket(){const parts=[],n=k=>k*(FULL?3:1),sq={seg:FULL?24:12,sq:.85,T:.35,bump:.0008};
+function bracket(){const parts=[],sq={seg:12,sq:.85,T:.35,bump:.0008};
  const pl=(x,y,z)=>{let d=smax(smax(bx(x,y,z-.0045,.034,.098,.0045,.0015),-(z),.0005),-(Math.hypot(Math.abs(x)-.05,Math.abs(y)-.098)-.026),.003);// hammered back plate with nipped corners
   for(const s of[1,-1]){d=smin(d,ell(x-.001,y-s*.071,z-.0085,.0125,.0125,.0085),.0012)}d=smin(d,bx(x,y-.030,z-.012,.013,.016,.010,.003),.003);d=smin(d,bx(x,y+.040,z-.012,.011,.013,.010,.003),.003);return d+fbm(x*50,y*50,z*50)*.0009};
  parts.push(['iron',sdf(pl,[-.045,-.105,-.001],[.045,.105,.028],{h:.0021,err:.0004,tex:.35,ao:.02})]);
  const HZ=.345,HY=.012;// where the lantern hangs
  const spiral=(cy,cz,r0,r1,a0,turns,m)=>{const P=[];for(let i=0;i<=m;i++){const t=i/m,a=a0+turns*2*PI*t,r=mix(r0,r1,t);P.push([0,cy+Math.sin(a)*r,cz+Math.cos(a)*r])}return P};
- const arm=[...crv([[0,.030,.012],[0,.034,.09],[0,.036,.2],[0,.040,.30],[0,.043,.365]],n(30)),...spiral(.075,.365,.032,.009,-PI/2,1.35,n(26)).slice(1)];
+ const arm=[...crv([[0,.030,.012],[0,.034,.09],[0,.036,.2],[0,.040,.30],[0,.043,.365]],30),...spiral(.075,.365,.032,.009,-PI/2,1.35,26).slice(1)];
  const twist=t=>ss(.10,.46,t)*2.5;parts.push(['iron',tube(arm,{...sq,r:t=>mix(.0088,.0046,ss(.55,1,t)),twist,up:[1,0,0]})]);
- const br=[...spiral(-.028,.058,.008,.022,PI*1.1,-.95,n(18)).reverse()];// lower scroll against the plate, S-curve up to the arm
- parts.push(['iron',tube(crv([[0,-.040,.014],[0,-.052,.045],[0,-.048,.10],[0,-.018,.165],[0,.012,.205],[0,.026,.245]],n(26)),{...sq,r:t=>.0072-.0012*t,up:[1,0,0]})]);
- parts.push(['iron',tube(crv([[0,-.049,.085],[0,-.022,.092],[0,-.004,.075],[0,-.014,.055],[0,-.028,.066],[0,-.022,.076]],n(20)),{...sq,r:t=>.0054*(1-.35*t),up:[1,0,0]})]);
- parts.push(['iron',tube(crv([[0,-.006,.180],[0,.004,.150],[0,.020,.142],[0,.024,.160],[0,.013,.166]],n(16)),{...sq,r:t=>.005*(1-.35*t),up:[1,0,0]})]);
+ const br=[...spiral(-.028,.058,.008,.022,PI*1.1,-.95,18).reverse()];// lower scroll against the plate, S-curve up to the arm
+ parts.push(['iron',tube(crv([[0,-.040,.014],[0,-.052,.045],[0,-.048,.10],[0,-.018,.165],[0,.012,.205],[0,.026,.245]],26),{...sq,r:t=>.0072-.0012*t,up:[1,0,0]})]);
+ parts.push(['iron',tube(crv([[0,-.049,.085],[0,-.022,.092],[0,-.004,.075],[0,-.014,.055],[0,-.028,.066],[0,-.022,.076]],20),{...sq,r:t=>.0054*(1-.35*t),up:[1,0,0]})]);
+ parts.push(['iron',tube(crv([[0,-.006,.180],[0,.004,.150],[0,.020,.142],[0,.024,.160],[0,.013,.166]],16),{...sq,r:t=>.005*(1-.35*t),up:[1,0,0]})]);
  for(const [y,z,ty] of[[.0355,.175,0],[.031,.236,.1]])parts.push(['iron',tube([[0,y,z-.007],[0,y,z],[0,y+ty*.01,z+.007]],{...sq,r:.0135,up:[1,0,0]})]);// collars
- parts.push(['iron',tube(crv([[0,.052,HZ-.003],[.0125,.044,HZ-.001],[.0125,.028,HZ],[.007,.0125,HZ],[0,.0085,HZ],[-.007,.0125,HZ],[-.0125,.028,HZ],[-.0125,.044,HZ-.001],[0,.052,HZ-.003]],n(26)),{r:.0034,seg:FULL?14:8,T:.35,ends:false})]);
+ parts.push(['iron',tube(crv([[0,.052,HZ-.003],[.0125,.044,HZ-.001],[.0125,.028,HZ],[.007,.0125,HZ],[0,.0085,HZ],[-.007,.0125,HZ],[-.0125,.028,HZ],[-.0125,.044,HZ-.001],[0,.052,HZ-.003]],26),{r:.0034,seg:8,T:.35,ends:false})]);
  return save('lantern_bracket_wall',[{name:'lantern_bracket_wall',parts}],{pivot:'centre of the back plate; the plate lies on the wall plane z=0, the arm reaches out along +Z',hang:[0,HY,HZ],lanternPivotAt:[0,HY,HZ]})}
 
 /* the tall crook: stands on the ground beside a chain post, or is bolted to it (the post is on the -Z side) */
-function crook(){const parts=[],clamps=[],n=k=>k*(FULL?3:1),sq={seg:FULL?24:12,sq:.85,T:.35,up:[1,0,0]},HY=2.4,HZ=.60,PZ=-.33,PLZ=PZ+.169;
+function crook(){const parts=[],clamps=[],sq={seg:12,sq:.85,T:.35,up:[1,0,0]},HY=2.4,HZ=.60,PZ=-.33,PLZ=PZ+.169;
  const spiral=(cy,cz,r0,r1,a0,turns,m)=>{const P=[];for(let i=0;i<=m;i++){const t=i/m,a=a0+turns*2*PI*t,r=mix(r0,r1,t);P.push([0,cy+Math.sin(a)*r,cz+Math.cos(a)*r])}return P};
  const bar=(P,o)=>parts.push(['iron',tube(P,{...sq,...o})]);
  // pole: spike in the ground, square bar with a twisted length
- bar([...Array(n(44)+1)].map((_,i)=>{const y=mix(-.25,1.92,i/n(44));return[.0025*noise(y*3,1,5),y,.0025*noise(y*3,7,2)]}),{r:t=>.0205*mix(.3,1,ss(0,.09,t))*(1-.06*t),bump:.0014,twist:t=>ss(.60,.86,t)*3});
+ bar([...Array(44+1)].map((_,i)=>{const y=mix(-.25,1.92,i/44);return[.0025*noise(y*3,1,5),y,.0025*noise(y*3,7,2)]}),{r:t=>.0205*mix(.3,1,ss(0,.09,t))*(1-.06*t),bump:.0014,twist:t=>ss(.60,.86,t)*3});
  // crook: springs from the pole, over and down to the hook, ending in a curl
- const arch=crv([[0,1.90,0],[0,2.08,.004],[0,2.25,.045],[0,2.39,.145],[0,2.468,.29],[0,2.480,.43],[0,2.447,.555],[0,2.436,.625]],n(34));
- bar([...arch,...spiral(2.489,.632,.053,.013,-PI/2,1.3,n(24)).slice(1)],{r:t=>mix(.0192,.0062,ss(.35,1,t)),bump:.0011});
+ const arch=crv([[0,1.90,0],[0,2.08,.004],[0,2.25,.045],[0,2.39,.145],[0,2.468,.29],[0,2.480,.43],[0,2.447,.555],[0,2.436,.625]],34);
+ bar([...arch,...spiral(2.489,.632,.053,.013,-PI/2,1.3,24).slice(1)],{r:t=>mix(.0192,.0062,ss(.35,1,t)),bump:.0011});
  // scrollwork under the arch: a long S and two small leaves of it
- bar([...spiral(1.80,.078,.013,.047,-2.2*PI,1.1,n(20)),...crv([[0,1.80,.125],[0,1.94,.127],[0,2.09,.146],[0,2.235,.192],[0,2.355,.255],[0,2.425,.312],[0,2.452,.365]],n(20)).slice(1),...spiral(2.405,.365,.047,.012,PI/2,-1.3,n(20)).slice(1)],{r:t=>.0098*(1-.45*Math.abs(t*2-1)**3),bump:.0008});
- bar([...crv([[0,2.02,.018],[0,2.07,.035],[0,2.11,.085]],n(8)),...spiral(2.135,.085,.027,.008,-PI/2,1.2,n(16)).slice(1)],{r:t=>.0078*(1-.4*t),bump:.0006});
+ bar([...spiral(1.80,.078,.013,.047,-2.2*PI,1.1,20),...crv([[0,1.80,.125],[0,1.94,.127],[0,2.09,.146],[0,2.235,.192],[0,2.355,.255],[0,2.425,.312],[0,2.452,.365]],20).slice(1),...spiral(2.405,.365,.047,.012,PI/2,-1.3,20).slice(1)],{r:t=>.0098*(1-.45*Math.abs(t*2-1)**3),bump:.0008});
+ bar([...crv([[0,2.02,.018],[0,2.07,.035],[0,2.11,.085]],8),...spiral(2.135,.085,.027,.008,-PI/2,1.2,16).slice(1)],{r:t=>.0078*(1-.4*t),bump:.0006});
  // forged collars and knops
  const band=(P,r)=>bar(P,{r:t=>r*(1-.10*Math.abs(t*2-1)**2),bump:.0009});for(const y of[1.06,1.70,1.885])band([[0,y-.016,0],[0,y,0],[0,y+.016,0]],.0265);
- const kn=(y,r)=>parts.push(['iron',xf(lathe([[.012,-r],[r*.72,-r*.72],[r,0],[r*.72,r*.72],[.012,r]].flatMap((p,i,a)=>i<a.length-1&&FULL?[p,lerp([...p,0],[...a[i+1],0],.5).slice(0,2)]:[p]),FULL?28:14,{T:.35}),{t:[0,y,0]})]);kn(1.095,.032);kn(1.665,.032);
+ const kn=(y,r)=>parts.push(['iron',xf(lathe([[.012,-r],[r*.72,-r*.72],[r,0],[r*.72,r*.72],[.012,r]],14,{T:.35}),{t:[0,y,0]})]);kn(1.095,.032);kn(1.665,.032);
  band([[0,2.462,.333],[0,2.4645,.362]],.0275);band([[0,2.449,.545],[0,2.444,.570]],.0165);
  // foot: hammered plate with four nails, socket around the pole
  const foot=(x,y,z)=>{const q=Math.hypot(x,z);let d=smax(bx(x,y-.007,z,.095,.0075,.095,.003),-(Math.hypot(Math.abs(x)-.112,Math.abs(z)-.112)-.045),.004);d=smin(d,smax(bx(x,y-.035,z,.030-.12*(y-.03)*.5,.032,.030-.12*(y-.03)*.5,.004),-1,.001),.010);d=smin(d,ell(Math.abs(x)-.074,y-.015,Math.abs(z)*1-.0,.0125,.008,.0125),.0015);d=smin(d,ell(x,y-.015,Math.abs(z)-.074,.0125,.008,.0125),.0015);return d+fbm(x*40,y*40,z*40)*.0016+(q>.12?0:0)};
  parts.push(['iron',sdf(foot,[-.1,-.004,-.1],[.1,.075,.1],{h:.0034,err:.0006,tex:.35,ao:.03})]);
  // hook ring; the lantern's first link sits in its bottom
- const yb=HY-.0047;bar(crv([[0,yb+.058,HZ-.003],[.019,yb+.048,HZ-.001],[.0195,yb+.026,HZ],[.011,yb+.006,HZ],[0,yb,HZ],[-.011,yb+.006,HZ],[-.0195,yb+.026,HZ],[-.019,yb+.048,HZ-.001],[0,yb+.058,HZ-.003]],n(28)),{r:.0046,seg:FULL?16:8,sq:0,ends:false});
+ const yb=HY-.0047;bar(crv([[0,yb+.058,HZ-.003],[.019,yb+.048,HZ-.001],[.0195,yb+.026,HZ],[.011,yb+.006,HZ],[0,yb,HZ],[-.011,yb+.006,HZ],[-.0195,yb+.026,HZ],[-.019,yb+.048,HZ-.001],[0,yb+.058,HZ-.003]],28),{r:.0046,seg:8,sq:0,ends:false});
  // two stand-offs to the post: strap round the pole, bar, bolted plate on the stone
  for(const y0 of[.50,.80]){const f=(x,y,z)=>{const Y=y-y0;let d=smax(bx(x,Y,z,.030,.019,.030,.004),-bx(x,Y,z,.0185,1,.0185,.002),.001);d=smin(d,bx(x,Y,z+.09,.0105,.0095,.071,.002),.006);d=smin(d,smax(bx(x,Y,z-PLZ-.004,.052,.040,.0055,.002),-(Math.hypot(Math.abs(x)-.064,Math.abs(Y)-.052)-.022),.002),.005);d=smin(d,ell(Math.abs(x)-.034,Y,z-PLZ-.011,.0095,.0095,.0065),.0012);d=smin(d,ell(Math.abs(x)-.031,Y,z,.0060,.0085,.0085),.0012);return d+fbm(x*50,y*50,z*50)*.0010};
   clamps.push(['iron',sdf(f,[-.056,y0-.044,PLZ-.004],[.056,y0+.044,.034],{h:.0027,err:.0005,tex:.35,ao:.02,seed:y0*10})])}
  return save('lantern_bracket',[{name:'lantern_bracket',parts},{name:'lantern_bracket_clamps',parts:clamps}],{pivot:'centre of the pole at ground level; the foot plate lies on y=0, a spike goes 0.25 m below; the crook reaches out along +Z',hang:[0,HY,HZ],lanternPivotAt:[0,HY,HZ],postPivotAt:[0,0,PZ],postYawDegrees:180,note:'post.glb with its pivot at postPivotAt and turned 180 degrees (plain back toward the pole) touches the two clamp plates; with the cross side toward the pole use z = -0.31; hide the node lantern_bracket_clamps when the crook stands free'})}
 
 // ---------- hand-held torch: shaft along Y, pivot where the hand holds it
-function torch(){const n=k=>k*(FULL?3:1),Y0=-.19,YT=.515,HB=.335,wood=[],iron=[],rag=[];
+function torch(){const Y0=-.19,YT=.515,HB=.335,wood=[],iron=[],rag=[];
  const ax=y=>[.006*Math.sin(y*7+.4)-.0023,.004*Math.sin(y*9+2)-.0036],sh=(x,y,z)=>{const [a,b]=ax(y),X=x-a,Z=z-b,q=Math.hypot(X,Z),A=Math.atan2(Z,X),t=(y-Y0)/(HB-Y0);let r=mix(.0145,.0172,t)+.0012*noise(Math.cos(A)*1.6,Math.sin(A)*1.6,y*22)+.0006*Math.sin(A*5+noise(y*16,1,2)*3);r+=.0035*Math.exp(-(((y-.205)/.012)**2))*ss(.2,1,Math.cos(A-1));return smax(q-r,Math.max(y-HB-.06,Y0+.004*noise(X*160,Z*160,3)-y),.004)*.8};
  wood.push(['wood',sdf(sh,[-.03,Y0-.006,-.03],[.03,HB+.02,.03],{h:.0022,err:.00035,tex:.22,ao:.012,seed:3,tone:.62})]);
  // grip: leather cord wound round the shaft
@@ -100,11 +100,11 @@ function torch(){const n=k=>k*(FULL?3:1),Y0=-.19,YT=.515,HB=.335,wood=[],iron=[]
  const saw=(p)=>{const f=p-Math.floor(p);return f*ss(1,.90,f)};
  const head=(x,y,z)=>{const X=x-cx,Z=z-cz,q=Math.hypot(X,Z),A=Math.atan2(Z,X)/(2*PI),w=.22*noise(X*22,y*14,Z*22);const s1=saw(y/.027+A+w),s2=(p=>{const f=p-Math.floor(p);return ss(0,.07,f)*ss(.42,.35,f)})(y/.075-A*2+w+.3);let r=prof(y)+  .0052*Math.max(s1,s2*1.2)+.0005*noise(X*60,y*60,Z*60)+.0004*Math.sin((y/.027+A)*2*PI*4+noise(X*40,y*40,Z*40)*4);return smax(q-r,Math.max(y-YT+.004+.16*q*q/.04+.004*noise(X*70,2,Z*70),HB-.012-y),.012)*.62};
  rag.push(['cloth_pitch',sdf(head,[cx-.054,HB-.02,cz-.054],[cx+.054,YT+.004,cz+.054],{h:.0019,err:.00034,tex:.13,ao:.012,seed:6})]);
- const R=rng(12);for(const [a,y,L,w] of[[.7,HB+.035,.075,.017],[2.9,HB+.05,.055,.014],[4.6,HB+.02,.060,.015]]){const dx=Math.cos(a),dz=Math.sin(a),sd=R()*9;rag.push(['cloth_pitch',sheet((u,v)=>{const s=(u-.5)*w*(1-.35*v*Math.abs(noise(v*6,sd,1))),r=prof(y-v*.004)+.0035+.016*Math.sin(Math.min(1,v*1.4)*PI/2)+.004*noise(v*4,sd,2)*v,yy=y-L*v*(1-.12*Math.abs(noise(u*7,sd,3))*ss(.8,1,v))+.003*Math.sin(u*PI);return[cx+dx*r-dz*s,yy,cz+dz*r+dx*s]},FULL?10:3,n(7),{uv:(u,v)=>[sd+u*w/.13,v*L/.13],wind:(u,v)=>[v,sd/9]})])}
+ const R=rng(12);for(const [a,y,L,w] of[[.7,HB+.035,.075,.017],[2.9,HB+.05,.055,.014],[4.6,HB+.02,.060,.015]]){const dx=Math.cos(a),dz=Math.sin(a),sd=R()*9;rag.push(['cloth_pitch',sheet((u,v)=>{const s=(u-.5)*w*(1-.35*v*Math.abs(noise(v*6,sd,1))),r=prof(y-v*.004)+.0035+.016*Math.sin(Math.min(1,v*1.4)*PI/2)+.004*noise(v*4,sd,2)*v,yy=y-L*v*(1-.12*Math.abs(noise(u*7,sd,3))*ss(.8,1,v))+.003*Math.sin(u*PI);return[cx+dx*r-dz*s,yy,cz+dz*r+dx*s]},3,7,{uv:(u,v)=>[sd+u*w/.13,v*L/.13],wind:(u,v)=>[v,sd/9]})])}
  // iron collar with a rolled edge, a pin through it and four prongs up the rag
  const col=(x,y,z)=>{const X=x-cx,Z=z-cz,q=Math.hypot(X,Z),Y=y-HB+.004;let d=smax(Math.abs(q-.0222-.10*Math.max(0,Y))-.0024,Math.abs(Y)-.021,.0015);d=smin(d,Math.hypot(q-.0228,Y+.019)-.0034,.0015);d=smin(d,Math.hypot(q-.0258,Y-.019)-.0036,.0015);d=smin(d,cap([X,Y,Z],[-.0285,-.002,0],[.0285,-.002,0],.0042),.0012);return d+fbm(x*60,y*60,z*60)*.0009};
  iron.push(['iron',sdf(col,[cx-.034,HB-.030,cz-.034],[cx+.034,HB+.022,cz+.034],{h:.0019,err:.00035,tex:.35,ao:.008})]);
- for(let i=0;i<4;i++){const a=i*PI/2+.5,D0=[Math.cos(a),0,Math.sin(a)],P=[...Array(n(12)+1)].map((_,k)=>{const t=k/n(12),y=mix(HB+.008,HB+.135-.018*(i%2),t),r=Math.max(.0262,prof(y)+.0056)+.004*ss(.86,1,t);return[cx+D0[0]*r,y,cz+D0[2]*r]});iron.push(['iron',tube(P,{r:t=>.0046*(1-.45*ss(.6,1,t)),seg:FULL?14:7,sq:.7,T:.35,up:D0,flat:[.55,1.1],bump:.0005})])}
+ for(let i=0;i<4;i++){const a=i*PI/2+.5,D0=[Math.cos(a),0,Math.sin(a)],P=[...Array(12+1)].map((_,k)=>{const t=k/12,y=mix(HB+.008,HB+.135-.018*(i%2),t),r=Math.max(.0262,prof(y)+.0056)+.004*ss(.86,1,t);return[cx+D0[0]*r,y,cz+D0[2]*r]});iron.push(['iron',tube(P,{r:t=>.0046*(1-.45*ss(.6,1,t)),seg:7,sq:.7,T:.35,up:D0,flat:[.55,1.1],bump:.0005})])}
  let top=-9;for(let y=YT+.01;y>HB;y-=.0002)if(head(cx,y,cz)<0){top=y;break}
  return save('torch',[{name:'torch_shaft',parts:[...wood,...iron]},{name:'torch_rag',parts:rag}],{pivot:'middle of the grip, shaft along +Y',length:+(top-Y0).toFixed(3),grip:{from:-.063,to:.061,radius:.02},flames:[{pos:r4([cx,top-.001,cz]),radius:.042,flameHeight:.28}],burn:{fromY:+(HB+.03).toFixed(3),toY:+top.toFixed(3),note:'the fire wraps the rag between these heights and rises from flames[0].pos'},light:{pos:r4([cx,top+.09,cz])},wind:'TEXCOORD_1: x = bend of the three loose rag ends 0..1, y = phase'})}
 
@@ -112,7 +112,7 @@ function torch(){const n=k=>k*(FULL?3:1),Y0=-.19,YT=.515,HB=.335,wood=[],iron=[]
 function candles(name,seed,W,L,o={}){const R=rng(seed),T=.045,cs=L.map(([x,z,r,h])=>candle(R,[x,T,z],r,h));
  // broken slab: a box with a few slanted corners
  const P=planes(-W[0]/2,W[0]/2,0,T,-W[1]/2,W[1]/2);for(let i=0;i<5;i++){const a=(i+.2+R()*.6)/5*2*PI,n=[Math.cos(a),.1*R(),Math.sin(a)],l=len(n),s=Math.hypot(W[0]/2*Math.cos(a),W[1]/2*Math.sin(a))*(1.03+R()*.12);P.push([mul(n,1/l),s])}
- const base=stone({planes:P,lo:[-W[0]/2,0,-W[1]/2],hi:[W[0]/2,T,W[1]/2],h:.0062*(FULL?.55:1),err:FULL?.0002:.0011,seed:seed+4,r:.007,chip:.012,rough:.004,hide:[2],tex:1,tone:.82});
+ const base=stone({planes:P,lo:[-W[0]/2,0,-W[1]/2],hi:[W[0]/2,T,W[1]/2],h:.0062,err:.0011,seed:seed+4,r:.007,chip:.012,rough:.004,hide:[2],tex:1,tone:.82});
  const inside=(x,z)=>P.reduce((m,p)=>Math.max(m,p[0][0]*x+p[0][2]*z-p[1]),-9);// distance to the slab's edge seen from above
  const runs=[];for(let i=0;i<(o.runs||6);i++){const c=L[Math.floor(R()*L.length)],a=Math.atan2(c[1],c[0]*.6)+(R()-.5)*.9;let q=0;while(inside(Math.cos(a)*q,Math.sin(a)*q)<-.001&&q<1)q+=.002;runs.push({a:[c[0],T+.004,c[1]],e:[Math.cos(a)*q,T+.0005,Math.sin(a)*q],l:.012+R()*.03,w:.0045+R()*.003})}
  const f=(x,y,z)=>{let d=1e9;for(const c of cs){const q=c.f(x,y,z);d=d>.5?q:Math.min(d,smin(d,q,.004))}if(y<T+.03){let p=1e9;L.forEach(([cx,cz,r,h],i)=>{const k=(o.pool||1)*(1.55+.5*noise(i*3.1,seed,1));p=smin(p,ell(x-cx,y-T,z-cz,r*k+.012,.0085+h*.02,r*k+.010),.018)});const e=inside(x,z);
@@ -125,7 +125,7 @@ const CL={a:[[.62,.25],[[-.245,.01,.021,.062],[-.195,-.055,.026,.135],[-.18,.052
 
 // ---------- prayer ribbons
 function ribbon(name,seed,o){const R=rng(seed),parts=[],Tx=.2;
- o.tails.forEach((t,ti)=>{const {len:LN,w:W}=t,rows=FULL?160:t.rows||34,cols=FULL?26:8,sd=R()*90,ph=ti*.5+.1,split=t.split??2;
+ o.tails.forEach((t,ti)=>{const {len:LN,w:W}=t,rows=t.rows||34,cols=8,sd=R()*90,ph=ti*.5+.1,split=t.split??2;
   const cen=v=>[t.x*v+.014*Math.sin(v*5+sd)*v,-v*LN,(t.z||0)*v+.02*Math.sin(v*7.3+sd*2)*v];
   const wd=v=>W*mix(.30,1,ss(0,.16,v))*(1-.12*v+.10*noise(v*5+sd,1,2));
   const tear=(v,s)=>{const q=noise(v*LN*30+sd,s*7,3),b=noise(v*LN*9,s*5,sd);return W*(.05*Math.abs(q)+.26*ss(.42,.72,b)+.02*noise(v*LN*120,s,sd))};
@@ -136,16 +136,16 @@ function ribbon(name,seed,o){const R=rng(seed),parts=[],Tx=.2;
     const g=sheet(P,split<1?Math.ceil(cols/2):cols,rows,{uv:(u,v,p)=>[(p[0]-cen(v)[0])/Tx+sd,v*LN/Tx],wind:(u,v)=>[v,ph],col:(u,v)=>{const k=mix(.98,.62,ss(.55,1,v))*(1-.22*Math.abs(noise(v*6,sd,2)))*mix(.55,1,ss(0,.05,v));return[k,k*mix(1,1.25,ss(.2,.8,v)*.4),k*mix(1,1.2,ss(.2,.8,v)*.4)]}});return{g,P}};
   const H=split<1?[half(0),half(1)]:[half(0)];for(const {g} of H)parts.push(['cloth_red',g]);
   // loose threads: along the torn bottom, a few from the sides
-  const th=(p,dir,L,V)=>{const m=FULL?10:4,q=[R()*9,R()*9],a=(FULL?.0005:.00085),e=(u,v)=>{const f=v*L;return[p[0]+dir[0]*f+.006*Math.sin(v*4+q[0])*v+(u-.5)*2*a*(1-.5*v),p[1]+dir[1]*f,p[2]+dir[2]*f+.006*Math.sin(v*5+q[1])*v]};parts.push(['cloth_red',tint(sheet(e,1,m,{uv:(u,v)=>[u*.004+q[0],v*L/Tx],wind:(u,v)=>[Math.min(1.12,V+v*L/LN),ph]}),()=>.72)])};
-  for(const {P} of H){const n=Math.round((FULL?60:26)/H.length);for(let i=0;i<n;i++){const u=(i+.5*R())/n,p=P(u,1);th(p,[(R()-.5)*.35,-1,(R()-.5)*.3],.015+R()*R()*.075,1)}}
-  for(let i=0;i<(FULL?14:4);i++){const v=.2+R()*.75,s=R()<.5?0:1,h=H[H.length>1?s:0],p=h.P(s,v);th(p,[(s?1:-1)*(.12+R()*.25),-1,(R()-.5)*.3],.010+R()*.028,v)}});
+  const th=(p,dir,L,V)=>{const m=4,q=[R()*9,R()*9],a=(.00085),e=(u,v)=>{const f=v*L;return[p[0]+dir[0]*f+.006*Math.sin(v*4+q[0])*v+(u-.5)*2*a*(1-.5*v),p[1]+dir[1]*f,p[2]+dir[2]*f+.006*Math.sin(v*5+q[1])*v]};parts.push(['cloth_red',tint(sheet(e,1,m,{uv:(u,v)=>[u*.004+q[0],v*L/Tx],wind:(u,v)=>[Math.min(1.12,V+v*L/LN),ph]}),()=>.72)])};
+  for(const {P} of H){const n=Math.round((26)/H.length);for(let i=0;i<n;i++){const u=(i+.5*R())/n,p=P(u,1);th(p,[(R()-.5)*.35,-1,(R()-.5)*.3],.015+R()*R()*.075,1)}}
+  for(let i=0;i<(4);i++){const v=.2+R()*.75,s=R()<.5?0:1,h=H[H.length>1?s:0],p=h.P(s,v);th(p,[(s?1:-1)*(.12+R()*.25),-1,(R()-.5)*.3],.010+R()*.028,v)}});
  // the knot: a loop around the chain (which runs along X) and a crossed wrap pulled tight in front of it
  const k=(x,y,z)=>{const w=x+.004*noise(y*60,z*60,seed);let d=Math.hypot(Math.hypot(y-.004,z)-.0145,w*.40)-.0058;d=smin(d,ell(x,y+.017,z-.004,.0165,.0135,.0125),.004);const a=x*.8+(y+.016)*.6;d=smin(d,Math.hypot(Math.hypot((x*.6-(y+.016)*.8),z-.004)-.0135,a*.45)-.0036,.0025);return d+.0011*Math.sin(x*520+y*260)*ss(-.002,.004,.006-Math.abs(d))+.0014*fbm(x*90,y*90,z*90)};
  parts.push(['cloth_red',sdf(k,[-.027,-.04,-.027],[.027,.03,.027],{h:.0013,err:.0003,tex:.2,ao:.01,tone:.95})]);
  return save(name,[{name,parts}],{pivot:'centre of the knot loop; the chain runs through it along X',length:Math.max(...o.tails.map(t=>t.len)),wind:'TEXCOORD_1: x = 0 at the knot to 1 at the tip (threads slightly above 1), y = phase of the strip'})}
 
 // ---------- swords
-function bladeG(o){const R=rng(o.seed),{y0,y1,w0,w1,th,ful=.3,tip=.09,seed}=o,rows=FULL?520:o.rows||88,cs=[-1,-.93,-.78,-ful-.1,-ful+.03,0,ful-.03,ful+.1,.78,.93,1],cols=cs.length-1,C=FULL?cols*4:cols,T=.33,ux=R();
+function bladeG(o){const R=rng(o.seed),{y0,y1,w0,w1,th,ful=.3,tip=.09,seed}=o,rows=o.rows||88,cs=[-1,-.93,-.78,-ful-.1,-ful+.03,0,ful-.03,ful+.1,.78,.93,1],cols=cs.length-1,C=cols,T=.33,ux=R();
  const xs=u=>{const f=u*cols,i=Math.min(cols-1,Math.floor(f));return mix(cs[i],cs[i+1],f-i)};const jag=u=>o.broken?.030*Math.abs(u-.35)*2+.013*noise(u*9,seed,1)+.01*noise(u*23,seed,4):0;
  const P=s=>(u,v)=>{const x=xs(u),Y1=y1-jag(u),y=mix(y0,Y1,v),t=cl((y-o.tipY)/(o.guardY-o.tipY)),pt=cl((y-o.tipY)/tip);let w=mix(w1,w0,t)/2*Math.pow(pt,.62);const sd=Math.sign(x)||1,e=Math.abs(x);
    const bite=(  .0034*ss(.5,.85,noise(y*31,sd*9,seed))+.0011*Math.abs(noise(y*75,sd*3,seed))+.0011*Math.abs(noise(y*190,sd,seed)))*cl(pt*3);w=Math.max(.0004,w-bite*ss(.6,1,e));
@@ -160,7 +160,7 @@ function hilt(o){// y=0 at the guard's lower face, grip upward
  const gy=.014,pr=o.wraps||16,grip=(x,y,z)=>{const t=(y-gy)/G,a=Math.atan2(z,x),el=Math.hypot(x,z*1.32),worn=ss(.34,.52,noise(a*.9+o.seed,t*4,3)+o.worn);const rr=mix(gr*(1+.14*Math.sin(t*PI)-.06*t)+.0009*Math.abs(Math.sin((t*pr+a/(2*PI))*PI))-.0005,gr*.70,worn);return Math.max(el-rr,Math.abs(y-gy-G/2)-G/2)*.8};
  parts.push(['leather',sdf(grip,[-gr*1.4,gy-.002,-gr*1.4],[gr*1.4,gy+G+.002,gr*1.4],{h:.0015,err:.00028,tex:.16,ao:.006,seed:o.seed})]);
  if(o.worn>0)parts.push(['iron',tube([[0,gy,0],[0,gy+G,0]],{r:gr*.62,seg:8,T:.35,flat:[1.05,.62],up:[1,0,0]})]);
- for(const y of[gy+.003,gy+G-.003])parts.push(['iron',tube([[0,y-.0035,0],[0,y,0],[0,y+.0035,0]],{r:t=>gr*1.13,seg:FULL?24:12,T:.35,flat:[1,.78],up:[1,0,0]})]);
+ for(const y of[gy+.003,gy+G-.003])parts.push(['iron',tube([[0,y-.0035,0],[0,y,0],[0,y+.0035,0]],{r:t=>gr*1.13,seg:12,T:.35,flat:[1,.78],up:[1,0,0]})]);
  const py=gy+G+o.pr*.86,pom={wheel:(x,y,z)=>{const q=Math.hypot(x,y-py);let d=smax(q-o.pr,Math.abs(z)-.0115+.004*ss(.4,1,q/o.pr),.003);d=smin(d,smax(q-o.pr*.62,Math.abs(z)-.0135,.002),.002);const X=Math.abs(x),Y=Math.abs(y-py),c=Math.max(Math.min(Math.max(X-.0016-.10*Y,Y-o.pr*.5),Math.max(Y-.0016-.10*X,X-o.pr*.5)),.0112-Math.abs(z));return smax(d,-c,.0006)},
   tea:(x,y,z)=>{const Y=y-py;return smax(ell(x,Y,z,o.pr*1.15,o.pr,.0165),-(Y+o.pr*.8),.003)+(.0016*Math.max(0,Math.cos(Math.atan2(Y+o.pr,x)*9)))},
   lobes:(x,y,z)=>{const Y=y-py;let d=bx(x,Y+.012,z,.024,.0065,.0105,.003);for(const [a,b,r] of[[0,.006,.0165],[-.0175,.001,.0125],[.0175,.001,.0125]])d=smin(d,ell(x-a,Y-b,z,r,r*1.05,.0115),.002);return d}}[o.pom];
@@ -194,27 +194,27 @@ function offerings(){const parts=[],R=rng(61);
  for(let i=0;i<12;i++){const a=R()*6.3,q=Math.sqrt(R())*.047;put(-.155+Math.cos(a)*q,.0165+.0021*i*.55+.016*(q/.05)**2,.045+Math.sin(a)*q,(R()-.5)*.6,(R()-.5)*.6)}
  for(const [x,z] of[[-.055,.135],[-.03,.118],[-.085,.158],[.0,.165],[.045,.135],[-.215,.150],[-.262,.095],[-.018,.142],[.092,.168]])put(x,.0016,z,(R()-.5)*.08,(R()-.5)*.08);put(-.032,.0042,.124,.16,.05);put(.052,.0040,.131,-.12,.1);
  // iron beads on a cord, ending in a small cross
- const path3=crv([[-.01,.004,.085],[.045,.004,.098],[.10,.004,.125],[.165,.004,.150],[.225,.004,.150],[.262,.004,.112],[.245,.004,.190],[.18,.004,.215],[.10,.004,.205],[.045,.004,.192],[-.01,.004,.205],[-.055,.004,.212]],240);const bead=lathe([...Array(FULL?17:6)].map((_,i,a)=>{const t=-PI/2+PI*i/(a.length-1);return[Math.cos(t)*.0053+(i&&i<a.length-1?0:.0006),Math.sin(t)*.0050]}),FULL?20:8,{T:.35});let acc=0,k=0;for(let i=1;i<path3.length;i++){acc+=len(sub(path3[i],path3[i-1]));const big=k%11==10,step=big?.0165:.0125;if(acc>step){acc=0;k++;parts.push(['iron',xf(bead,{r:[PI/2*(R()<.5?1:.6),R()*6,R()*3],t:[path3[i][0],big?.0075:.0052,path3[i][2]],s:big?1.5:1})])}}
- parts.push(['iron',tube(path3.filter((_,i)=>i%(FULL?1:4)==0).map(p=>[p[0],.0048,p[2]]),{r:.0011,seg:5,T:.2})]);
+ const path3=crv([[-.01,.004,.085],[.045,.004,.098],[.10,.004,.125],[.165,.004,.150],[.225,.004,.150],[.262,.004,.112],[.245,.004,.190],[.18,.004,.215],[.10,.004,.205],[.045,.004,.192],[-.01,.004,.205],[-.055,.004,.212]],240);const bead=lathe([...Array(6)].map((_,i,a)=>{const t=-PI/2+PI*i/(a.length-1);return[Math.cos(t)*.0053+(i&&i<a.length-1?0:.0006),Math.sin(t)*.0050]}),8,{T:.35});let acc=0,k=0;for(let i=1;i<path3.length;i++){acc+=len(sub(path3[i],path3[i-1]));const big=k%11==10,step=big?.0165:.0125;if(acc>step){acc=0;k++;parts.push(['iron',xf(bead,{r:[PI/2*(R()<.5?1:.6),R()*6,R()*3],t:[path3[i][0],big?.0075:.0052,path3[i][2]],s:big?1.5:1})])}}
+ parts.push(['iron',tube(path3.filter((_,i)=>i%(4)==0).map(p=>[p[0],.0048,p[2]]),{r:.0011,seg:5,T:.2})]);
  const cr=(x,y,z)=>{const X=Math.abs(x);let d=Math.min(bx(x,y,z,.0042,.0021,.024,.0012),bx(x,y,z+.0085,.0155,.0021,.0040,.0012));for(const [a,b] of[[0,.024],[0,-.024],[.0155,-.0085]])d=smin(d,ell(X-a,y,z-b,.0058,.0025,.0058),.0015);return smin(d,Math.hypot(Math.hypot(x,z+.032)-.0045,y)-.0012,.001)+.0006*fbm(x*90,y*90,z*90)};parts.push(['iron',xf(sdf(cr,[-.024,-.004,-.040],[.024,.004,.032],{h:.0011,err:.00022,tex:.3,ao:.005}),{r:[0,1.25,.03],t:[-.088,.0040,.222]})]);
  return save('offerings',[{name:'offerings',parts}],{pivot:'bottom centre, lies on flat ground',front:'+Z'})}
 
 // ---------- plants. TEXCOORD_1: x = how far it bends (0 root, 1 tips), y = phase
-function shrub(){const R=rng(91),G=[];const seg=[FULL?14:6,FULL?10:4,FULL?7:3,FULL?5:3],rn=[FULL?30:8,FULL?22:5,FULL?14:3,FULL?9:2];const H=1.0;
+function shrub(){const R=rng(91),G=[];const seg=[6,4,3,3],rn=[8,5,3,2];const H=1.0;
  const grow=(p,d,L,r,lv,ph)=>{const n=rn[lv],P=[p];let q=nz(d),c=p,m=rng(Math.floor(R()*1e9));const cv=[m()*2-1,m()*.9,m()*2-1];for(let i=1;i<=n;i++){q=nz(add(q,mul([cv[0]*.9+(m()-.5)*(5-lv),cv[1]*.75+(m()-.5)*2.4,cv[2]*.9+(m()-.5)*(5-lv)],.30/Math.sqrt(n)*(lv?1:.8)*Math.sqrt(6/n))));c=add(c,mul(q,L/n));if(c[1]<.015)c[1]=.015+.01*m();P.push(c)}
   const fx=a=>cl(Math.pow(len(a)/H,1.6)*(.55+.17*lv));G.push(tint(tube(P,{r:t=>r*(1-.62*t)*(1+(lv<2?.10*noise(t*14,ph,r*900):0)),seg:seg[lv],T:.28,uw:1,uo:R(),vo:R(),wind:t=>[fx(P[Math.round(t*n)]),ph],ends:lv<2?undefined:false}),()=>[.95,.78,.72,.62][lv]*(.85+.3*m())));
   if(lv<3){const kids=[6,5,4][lv]+Math.floor(R()*[2,3,2][lv]);for(let k=0;k<kids;k++){const t=.22+.78*(k+R()*.8)/kids,i=Math.min(n,Math.max(1,Math.round(t*n))),a=P[i],td=nz(sub(P[i],P[i-1])),s=nz(cross(td,[R()-.5,R()-.5,R()-.5])),an=.5+R()*.55;grow(a,add(mul(td,Math.cos(an)),mul(s,Math.sin(an))),L*(.36+R()*.26)*(1.1-t*.35),r*(1-.62*t)*.62,lv+1,ph+(lv==0?k*.13:.03*k))}}};
  for(let i=0;i<8;i++){const a=i/8*2*PI+R()*.6,o=.25+R()*.65;grow([Math.cos(a)*.022,-.05,Math.sin(a)*.022],[Math.cos(a)*o,1,Math.sin(a)*o],.60+R()*.30,.0105+R()*.0045,0,R())}
  return save('shrub',[{name:'shrub',parts:G.map(g=>['bark',g])}],{pivot:'root at ground level; stems start 5 cm below it',wind:'TEXCOORD_1: x = bend 0..1, y = phase per branch'})}
-function grass(name,seed,o){const R=rng(seed),G=[],rows=FULL?18:6;for(let i=0;i<o.n*(FULL?2:1);i++){const a=R()*2*PI,q=Math.sqrt(R())*o.rad,p=[Math.cos(a)*q,-.02,Math.sin(a)*q],L=o.len[0]+(o.len[1]-o.len[0])*Math.pow(R(),.8),lean=(o.lean+(R()-.5)*.35)*(.4+q/o.rad),da=a+(R()-.5)*1.7,w=(o.w||.0026)*(.7+R()*.6),ph=R(),dr=o.droop*(.5+R()),kink=R()<.22?.35+R()*.4:9,ka=(R()-.5)*1.8,face=R()*PI*2;
+function grass(name,seed,o){const R=rng(seed),G=[],rows=6;for(let i=0;i<o.n;i++){const a=R()*2*PI,q=Math.sqrt(R())*o.rad,p=[Math.cos(a)*q,-.02,Math.sin(a)*q],L=o.len[0]+(o.len[1]-o.len[0])*Math.pow(R(),.8),lean=(o.lean+(R()-.5)*.35)*(.4+q/o.rad),da=a+(R()-.5)*1.7,w=(o.w||.0026)*(.7+R()*.6),ph=R(),dr=o.droop*(.5+R()),kink=R()<.22?.35+R()*.4:9,ka=(R()-.5)*1.8,face=R()*PI*2;
    const dir=[Math.cos(da),0,Math.sin(da)],wind=o.sweep||[0,0];const spine=v=>{let ang=lean+dr*v*v+(v>kink?1.1:0),s=0;const st=8;let x=0,y=0;for(let k=0;k<st;k++){const t=v*(k+.5)/st,A=Math.min(2.5,lean+dr*t*t*1.2+(t>kink?1.0:0));x+=Math.sin(A)*L*v/st;y+=Math.cos(A)*L*v/st}return[p[0]+dir[0]*x+wind[0]*v*v*L,Math.max(p[1]+y,-.02+.004*i/o.n),p[2]+dir[2]*x+wind[1]*v*v*L]};
    const sd=nz([-dir[2]+Math.cos(face)*.5,0,dir[0]+Math.sin(face)*.5]);const k=.62+R()*.5,g=sheet((u,v)=>{const c=spine(v),W=w*(1-Math.pow(v,2.2)*.93)*(v<.15?mix(.7,1,v/.15):1);return add(add(c,mul(sd,(u-.5)*2*W)),mul(dir,-Math.abs(u-.5)*W*1.1))},2,rows,{uv:(u,v)=>[u*.5+(i%2)*.5,v*L*2.2+ph*5],wind:(u,v)=>[v*v,ph],col:(u,v)=>{const b=k*mix(.38,1,ss(0,.35,v));return[b,b*.97,b*.92]}});G.push(g);
-   if(o.seeds&&R()<o.seeds){for(let j=0;j<(FULL?16:8);j++){const v=.80+.2*j/8*(FULL?.5:1),c=spine(Math.min(1,v)),t=[(R()-.5)*1.4,.9,(R()-.5)*1.4];G.push(sheet((u,q)=>add(c,add(mul(nz(t),q*.017),mul(sd,(u-.5)*.0042*Math.sin(PI*(.12+.85*q))))),1,2,{uv:(u,q)=>[u*.3,q*.1+ph],wind:()=>[v*v,ph],col:()=>[k*.85,k*.72,k*.55]}))}}}
+   if(o.seeds&&R()<o.seeds){for(let j=0;j<(8);j++){const v=.80+.2*j/8,c=spine(Math.min(1,v)),t=[(R()-.5)*1.4,.9,(R()-.5)*1.4];G.push(sheet((u,q)=>add(c,add(mul(nz(t),q*.017),mul(sd,(u-.5)*.0042*Math.sin(PI*(.12+.85*q))))),1,2,{uv:(u,q)=>[u*.3,q*.1+ph],wind:()=>[v*v,ph],col:()=>[k*.85,k*.72,k*.55]}))}}}
  return save(name,[{name,parts:G.map(g=>['straw',g])}],{pivot:'root at ground level; blades start 2 cm below it',wind:'TEXCOORD_1: x = bend 0..1, y = phase per blade'})}
 
 // ---------- crow. Built lying along +Z; the perched one is tilted up
 /* one feather: root, direction, up (its outer face), length, width, droop towards the inside */
-function feather(p,d,up,L,W,o={}){d=nz(d);up=nz(sub(up,mul(d,dot(up,d))));const s=cross(d,up),cols=FULL?6:o.cols||2,rows=FULL?14:o.rows||4,as=o.as||0;
+function feather(p,d,up,L,W,o={}){d=nz(d);up=nz(sub(up,mul(d,dot(up,d))));const s=cross(d,up),cols=o.cols||2,rows=o.rows||4,as=o.as||0;
  const tp=o.tip||.72,w=v=>v<.12?mix(.35,.86,v/.12):v<tp?mix(.86,1,ss(.12,.6,v)):Math.pow(Math.max(0,1-Math.pow((v-tp)/(1-tp),2.1)),.55);const k=.8+.35*Math.abs(noise(p[0]*300,p[1]*300,p[2]*300)),tk=o.k||1;
  return sheet((u,v)=>{const a=(u-.5)*2,W2=W/2*Math.max(.05,w(v))*(a<0?1-as:1+as);return add(p,add(mul(d,v*L),add(mul(s,a*W2+(o.sweep||0)*v*v*L),mul(up,-(o.droop||0)*v*v*L-(o.camber??.16)*a*a*W2+(o.lift||0)*v*L))))},cols,rows,{uv:(u,v)=>[.5+(u-.5)*.96*Math.max(.3,w(v)),v*.985+.005],wind:(u,v)=>[(o.flex||0)*v*v,0],col:()=>[k*tk,k*tk,k*tk]})}
 const HP={sit:{c:[0,.066,.160],d:[.10,-.50,.86]},fly:{c:[0,.026,.196],d:[0,-.10,1]}};
@@ -232,7 +232,7 @@ function crowBody(h,fly){const hd=nz(h.d),c=h.c,bk=add(c,mul(hd,.026)),tip=add(a
  return{parts:g,skin}}
 function tail(spread,dz=0){const g=[],n=12;for(let i=0;i<n;i++){const k=i-(n-1)/2,s=Math.sign(k),a=Math.abs(k)/((n-1)/2),an=k/((n-1)/2)*spread;g.push(['feather',feather([k*.0036,.010-a*.004+dz,-.135],[Math.sin(an),-.05,-Math.cos(an)],[0,1,0],.205-.030*a*a,.036,{as:.15*s,droop:.03,rows:6,flex:.3})])}for(let i=0;i<9;i++){const k=(i-4)/4;g.push(['feather',feather([k*.020,.021-.008*k*k,-.105],[k*.22,-.12,-1],[k*.4,1,0],.085,.034,{rows:4})]);g.push(['feather',feather([k*.018,-.014+.005*k*k,-.095],[k*.2,.06,-1],[k*.4,-1,0],.095,.034,{rows:4})])}return g}
 function leg(s,a,b,R,grip){// a: hip end, b: foot
- const g=[tube(crv([a,lerp(a,b,.5),b],FULL?14:5),{r:t=>.0050-.0006*t+.0008*ss(.85,1,t),seg:FULL?12:7,T:.05,bump:.0006})];for(const [an,L] of[[0,.040],[.62,.034],[-.62,.032],[PI,.030]]){const d=[Math.sin(an+s*.12),0,Math.cos(an+s*.12)],q=t=>add(b,mul(d,L*t));g.push(tube(crv([add(b,[0,.001,0]),add(q(.35),[0,.0035,0]),add(q(.72),[0,.0012,0]),add(q(1),[0,.0022,0]),add(q(1.16),[0,-.0015,0])],FULL?20:9),{r:t=>t>.78?.0021*(1-(t-.78)/.23*.85):.0032-.0009*t+.0005*Math.abs(Math.sin(t*14)),seg:FULL?10:6,T:.05}))}return g.map(x=>['horn',x])}
+ const g=[tube(crv([a,lerp(a,b,.5),b],5),{r:t=>.0050-.0006*t+.0008*ss(.85,1,t),seg:7,T:.05,bump:.0006})];for(const [an,L] of[[0,.040],[.62,.034],[-.62,.032],[PI,.030]]){const d=[Math.sin(an+s*.12),0,Math.cos(an+s*.12)],q=t=>add(b,mul(d,L*t));g.push(tube(crv([add(b,[0,.001,0]),add(q(.35),[0,.0035,0]),add(q(.72),[0,.0012,0]),add(q(1),[0,.0022,0]),add(q(1.16),[0,-.0015,0])],9),{r:t=>t>.78?.0021*(1-(t-.78)/.23*.85):.0032-.0009*t+.0005*Math.abs(Math.sin(t*14)),seg:6,T:.05}))}return g.map(x=>['horn',x])}
 function crowSit(){const R=rng(7),{parts}=crowBody(HP.sit,false),A=[...parts,...tail(.10)];
  for(const s of[1,-1]){// folded wing: three long layers over a tucked arm
   const W=[];const arm=(x,y,z)=>ell(x-.046-.10*(z<0?z*.12:0),y-.016,z-.012,.021,.040,.105)+.0;W.push(tint(sdf(arm,[.01,-.04,-.11],[.08,.07,.13],{h:.0045,err:.0009,tex:.14}),()=>.8));

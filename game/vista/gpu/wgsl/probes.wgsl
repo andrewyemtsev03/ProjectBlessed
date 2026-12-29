@@ -1,6 +1,6 @@
 //#use rays sight
 // The light in the room. Points on a grid that lie near a surface look around with 64 rays each, a share of them every frame, and remember what comes from where: every bounce of every lamp,
-// the torch in his hand included, and all of it alive. Unreal calls its version of this Lumen.
+// the torch in his hand included, and all of it alive.
 @bind var<storage,read> list:array<vec4u>;// grid cell, which point
 @bind var<uniform> P0:vec4f;// first of the list, how many points there are, how much of the new light is taken, kind of run
 @bind var<storage,read_write> sh:array<vec4f>;// 4 per point: r, g, b (by direction, all), distance
