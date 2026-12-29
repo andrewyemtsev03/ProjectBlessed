@@ -2,15 +2,15 @@
 //  breath   cold vapour that runs low over the ground, a wedge widening from his feet, stopped where something stands in the way (frost-map: where it lies, frost-air: a walk through it on half the pixels), lit by the place's own moon and lamps
 //  coat     rime and clear ice laid over the bodies in the G-buffer before any light falls on it (frost-mask: whose pixel, frost-coat). No material of an enemy knows of it, so it takes every one of them, and the light, shadows and mirrors on it are the place's
 //  shards   icicles, shards and a crust round the feet, found on what is seen of them (frost-seed), real shapes in the G-buffer (frost-shard); when the ice lets go they break off, fall and melt
-//   F.frost.active  [{id,x,y,z,r,h,left,duration,root}] what is frozen now, y the ground under it. An entry that is gone: its ice melts and slips off him, or bursts if he died in it (entry.died)
+//   F.frost.active  [{id,x,y,z,r,h,left,duration,root}] what is frozen now, y the ground under it. An entry that is gone: its ice melts and slips off him, or bursts if he died in it (entry.died). Who is thrown by the blow that killed him (entry.blow, the frozen dead) is small and gone in a moment: off him it comes in plates the size of a hand, all at once and along the blow, with a cloud of its dust, and his bones fly on bare
 //   F.frost.onCast({x,y,z,face,range,half,clip})  the breath leaves. clip: how far each ray gets, evenly from -half to +half. Set here
 // While nobody is frozen and no breath hangs in the air no pass runs and nothing is drawn.
 import * as THREE from 'three';import {frame} from './frame.js';
 export const FILES=['frost','frost-mask','frost-coat','frost-seed','frost-shard','frost-map','frost-air','stomp-lay'];
-const H='rgba16float',U=globalThis.GPUBufferUsage,MANY=16,EACH=224,FEET=40,HANGS=4.2/* seconds until the last of the breath is gone */,FALLS=2.6/* and of the shards */,WIDE=20,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,R=Math.random,pn=()=>R()*2-1;
+const H='rgba16float',U=globalThis.GPUBufferUsage,MANY=16,EACH=320,FEET=40,HANGS=4.2/* seconds until the last of the breath is gone */,FALLS=2.6/* and of the shards */,WIDE=20,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,R=Math.random,pn=()=>R()*2-1;
 /* parts of a body that take no ice: light, glass, what is painted on the air (as in pair-fx.js) */const NOT=/mouth|eye|puddle|shade|crack|glass|panes|flame|light|glow|trail/;
 export class FrostBind{
- constructor(w){this.w=w;this.g=w.g;this.at=[];this.wave=null;this.f=new Float32Array(12+32+MANY*20);this.t=0;this.v=new THREE.Vector3()}
+ constructor(w){this.w=w;this.g=w.g;this.at=[];this.wave=null;this.f=new Float32Array(12+32+MANY*24);this.t=0;this.v=new THREE.Vector3()}
  async load(){const w=this.w,g=this.g;await g.load(FILES.filter(f=>!g.files[f]));const d=g.d,S=w.shadows,T=['rgba8unorm',H,H,H,'rgba8unorm'];this.A=g.buf('frost',this.f.byteLength,U.UNIFORM);this.B=g.storage('frost shards',new Float32Array(MANY*EACH*12));this.none=new Float32Array(EACH*12);
   this.E=g.buf('frost eyes',MANY*256,U.UNIFORM);this.ef=new Float32Array(MANY*64);this.eg=d.createBindGroup({layout:S.e0,entries:[{binding:0,resource:{buffer:this.E,size:96}}]});const m=g.module('frost mask',['frost-mask']).m;
   g.jobs.push(d.createRenderPipelineAsync({label:'frost mask',layout:d.createPipelineLayout({bindGroupLayouts:[S.e0,S.o0]}),vertex:{module:m,entryPoint:'vMask'},fragment:{module:m,entryPoint:'fMask',targets:[{format:'rg32float'}]},primitive:{topology:'triangle-list',cullMode:'none'},depthStencil:{format:'depth32float',depthWriteEnabled:true,depthCompare:'less'}}).then(p=>this.pm=p));
@@ -32,9 +32,11 @@ export class FrostBind{
   /* the crust that holds his feet */const f=this.none.fill(0),y=w.ground(a.x,a.z);if(y!==null&&Math.abs(y-a.y)<.6)for(let j=0;j<FEET;j++){const u=R()*6.283,s=Math.sin(u),c=Math.cos(u),k=cl(a.r,.2,1.1)*(.35+.85*R()),X=a.x+s*k,Z=a.z+c*k,g=w.ground(X,Z);if(g===null)continue;const up=.35+1.1*R();f.set([X-a.x,g-a.y-.015,Z-a.z,q.t0+.03+.10*R(),...new THREE.Vector3(s,up,c).normalize().toArray(),(.045+.13*R()*R())*q.size,3,R(),i,.05*R()],j*12)}this.g.d.queue.writeBuffer(this.B,i*EACH*48,f)}
  step(){const w=this.w,t=w.t,Q=this.hear();this.dt=Math.max(0,t-this.t);this.t=t;if(!this.ok)return;const L=Q?.active||[];
   for(const a of L){const q=this.at.find(q=>q&&q.gone<0&&q.id===a.id);if(!q){this.take(a);continue}q.x=a.x;q.y=a.y;q.z=a.z;q.e=a;q.strain=cl(1-a.left/(.3*(a.duration||1)))}
-  this.at.forEach((q,i)=>{if(!q)return;if(q.gone<0&&!L.some(a=>a.id===q.id)){q.gone=t;q.dies=!!q.e.died}if(q.gone>=0&&t-q.gone>FALLS)this.at[i]=null});if(this.wave&&t-this.wave.t0>HANGS)this.wave=null;if(!this.on&&!this.wave){this.hung=false;return}this.numbers()}
+  this.at.forEach((q,i)=>{if(!q)return;if(q.gone<0&&!L.some(a=>a.id===q.id)){q.gone=t;q.dies=!!q.e.died;q.blow=q.dies&&q.e.blow||null}if(q.gone>=0&&t-q.gone>FALLS)this.at[i]=null});if(this.wave&&t-this.wave.t0>HANGS)this.wave=null;if(!this.on&&!this.wave){this.hung=false;return}this.numbers()}
  numbers(){const f=this.f.fill(0),W=this.wave,t=this.t,b=this.at.find(q=>q);const o=W||(this.last??={x:b.x,y:b.y,z:b.z,face:0,range:7,half:.785,C:null});if(W)this.last=W;f.set([o.x,o.y,o.z,o.face,W?t-W.t0:99,o.range,o.half,W?1:0,t,this.dt,WIDE,this.w.place.id==='court'?1:0]);if(o.C)f.set(o.C,12);
-  this.at.forEach((q,i)=>{if(q)f.set([q.x,q.y,q.z,q.r,q.h,t-q.t0,q.gone<0?-1:t-q.gone,q.gone<0?q.strain:q.dies?2:1,q.dx,q.dz,q.group,1,...this.box(q),q.x-q.x0,q.y-q.y0,q.z-q.z0,q.size],44+i*20)})}
+  this.at.forEach((q,i)=>{if(q)f.set([q.x,q.y,q.z,q.r,q.h,t-q.t0,q.gone<0?-1:t-q.gone,q.gone<0?q.strain:q.dies?2:1,q.dx,q.dz,q.group,1,...this.box(q),q.x-q.x0,q.y-q.y0,q.z-q.z0,q.size,...this.way(q)],44+i*24)})}
+ // the blow that broke his ice: which way (x, z, of length 1), how hard, 1: there was one
+ way(q){if(!q.blow)return[0,0,0,0];const [x,,z]=q.blow,l=Math.hypot(x,z);return l>.1?[x/l,z/l,cl(l/7,.6,1.5),1]:[q.dx,q.dz,.6,1]}
  // where he is on the screen
  box(q){const F=frame,v=this.v,w=F.uRes.value.x,h=F.uRes.value.y;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<8;i++){v.set(q.x+(i&1?1:-1)*(q.r+.9),q.y+(i&2?q.h+.7:-.3),q.z+(i&4?1:-1)*(q.r+.9)).applyMatrix4(F.uVPn.value);if(v.z>1||v.z<0)return[0,0,w,h];const x=(v.x*.5+.5)*w,y=(.5-v.y*.5)*h;a=Math.min(a,x);c=Math.max(c,x);b=Math.min(b,y);d=Math.max(d,y)}return[cl(a,0,w),cl(b,0,h),cl(c,0,w),cl(d,0,h)]}
  /* ---- in the picture ---- */

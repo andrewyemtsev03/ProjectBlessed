@@ -5,6 +5,7 @@
   "thick": "how far beside the blade it still counts",
   "reach": "who stands nearer than this to him, surface to body, is met at the moment hit even if the blade passes just short. Left out it is the clip's own reach (hero.json) and grace on top. The longsword's is RULE.REACH. arc: how far to the side of him, 1.5 (RULE.ARC) if left out",
   "stand": "how far from the surface of the enemy the step into the strike ends",
+  "close": "walking, for a short weapon: from so many metres beyond its reach on his own way bends toward whom he strikes at, until the next blow can follow; bend: how much (1: as much toward him as his own way). Never faster than he walks, and not if he steers away from him. Left out: not at all",
   "grace": "(above, or a weapon's own) metres on top of a clip's reach",
   "step": "the longest step into a strike: at somebody, running, standing. A move can have its own: lunge",
   "damage": "from, to", "weight": "1 is a stroke of the longsword: how it pushes, how much it counts towards a stagger, how hard the camera takes it", "stop": "seconds the blow holds time still",
@@ -53,12 +54,12 @@
    ]}
   },
   "torch": {
-   "name": "Torch", "hands": "one", "walk": true, "light": true, "thick": 0.24, "stand": 0.80, "step": [1.7, 1.05, 0.6], "damage": [18, 24], "weight": 0.8, "stop": 0.07, "burn": {"each": 5, "for": 3}, "sound": "torch",
+   "name": "Torch", "hands": "one", "walk": true, "close": 0.6, "bend": 1.3, "light": true, "thick": 0.24, "stand": 0.80, "step": [1.7, 1.05, 0.6], "damage": [18, 24], "weight": 0.8, "stop": 0.07, "burn": {"each": 5, "for": 3}, "sound": "torch",
    "moves": {"l": [{"clip": "torch_1", "dir": -1}, {"clip": "torch_2", "dir": 1}, {"clip": "torch_3", "dir": -1, "damage": [24, 32], "weight": 1.2}],
     "r": [{"clip": "torch_r_1", "dir": 1}, {"clip": "torch_r_2", "dir": -1}, {"clip": "torch_r_3", "dir": 1, "damage": [24, 32], "weight": 1.2}]}
   },
   "dagger": {
-   "name": "Dagger", "hands": "one", "walk": true, "thick": 0.20, "stand": 0.56, "step": [2.0, 1.05, 0.5], "damage": [14, 19], "weight": 0.5, "stop": 0.045, "glint": 0.12, "shine": 0.14, "sound": "dagger",
+   "name": "Dagger", "hands": "one", "walk": true, "close": 0.6, "bend": 1.3, "thick": 0.20, "stand": 0.56, "step": [2.0, 1.05, 0.5], "damage": [14, 19], "weight": 0.5, "stop": 0.045, "glint": 0.12, "shine": 0.14, "sound": "dagger",
    "moves": {
     "l": [{"clip": "dagger_l_1", "dir": -1}, {"clip": "dagger_l_2", "dir": 1}, {"clip": "dagger_l_3", "dir": -1, "damage": [19, 26], "weight": 0.8}],
     "r": [{"clip": "dagger_r_1", "dir": 1}, {"clip": "dagger_r_2", "dir": -1}, {"clip": "dagger_r_3", "dir": 1, "damage": [19, 26], "weight": 0.8}]

@@ -1,5 +1,5 @@
 // The Sting-Tailed Beast on the sundial (design/approved/boss-sting-tailed-beast.png; id: scorpion): everything of the fight that is its alone. WebGPU page only, ?enemy=scorpion.
-// Its rules are scorpion-rules.js, plain numbers, and there stands SHAPE, all they know of its body. Here: how they meet the fight (fight-foe.js), and who plays it: its body js/scorpion.js (until there is one the plain stand-in, scorpion-plain.js, which also says what a body has to bring), its sounds js/scorpion-sound.js, what sand and sun do about it gpu/foes/scorpion-fx.js. Without the last two it can be fought all the same: the serpent's thuds and the warnings every enemy has (fight-show.js) stand in their place.
+// Its rules are scorpion-rules.js, plain numbers, and there stands SHAPE, all they know of its body. Here: how they meet the fight (fight-foe.js), and who plays it: its body js/scorpion.js, moved by scorpion-pose.js (if its model cannot be loaded the plain stand-in, scorpion-plain.js, which also says what a body has to bring), its sounds js/scorpion-sound.js, what sand and sun do about it gpu/foes/scorpion-fx.js. Without the last two it can be fought all the same: the serpent's thuds and the warnings every enemy has (fight-show.js) stand in their place.
 // cast, enter, Mind, Sound: as in fight-foe.js.
 import * as THREE from 'three';
 import {Foe,there} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {Scorpion,SCORPION as W,SHAPE} from './scorpion-rules.js';
@@ -10,7 +10,7 @@ let HOME=[0,-2,0],stone=(x,z)=>Math.hypot(x,z)<13;
 export let Sound;
 export async function cast({ctx,place}){HOME=place.home||HOME;stage.spots=place.spots||{first:[0,10,Math.PI],again:[0,10,Math.PI]};stage.closed=true;if(place.leave)W.leave=place.leave;if(place.stone)stone=place.stone;
  const [body,sound]=await Promise.all([own('./scorpion.js').then(m=>m||import('./scorpion-plain.js')),own('./scorpion-sound.js')]);Sound=sound?.ScorpionSound||Voice;
- const b=stage.enemy=await body.createScorpion({assets:ctx.assets});stage.real.enemy=true;stage.size=1;if(!b.root.parent)place.root.add(b.root);b.root.traverse(m=>{if(m.isMesh){m.userData.dynamic=true;m.frustumCulled=false}});return[]}
+ const b=stage.enemy=await body.createScorpion({assets:ctx.assets});stage.real.enemy=true;stage.size=1;if(!b.enter&&!b.root.parent)place.root.add(b.root);b.root.traverse(m=>{if(m.isMesh){m.userData.dynamic=true;m.frustumCulled=false}});return[]}
 export const enter=w=>{const b=stage.enemy;b.enter?.(w);prime(w,b.root);(w.wait??=[]).push(own('../gpu/foes/scorpion-fx.js').then(m=>{if(!m)return;w.scorpionFx=new m.ScorpionFX(w);return w.scorpionFx.load()}))};
 
 // the clip for each state of the rules, and how many seconds of it the rules want (0: as it is; a function: of the rules)
@@ -36,10 +36,10 @@ export class Mind extends Foe{
  mid(){return 1.2}
  shove(x,z){if(this.iced||['rush','leap','snapping'].includes(this.f.state))return;this.f.x-=x*.12;this.f.z-=z*.12}
  // body, haunches, head, tail: each where it is now, and one health behind them (scorpion-rules.js: SHAPE). None says how much health it has in full (max), so no blow throws it: hit-force.js
- targets(){const f=this.f;return this.m.zones().map(q=>({id:q.id==='body'?'enemy':q.id,x:q.x,y:q.y,z:q.z,r:q.r,h:q.h,hp:f.hp,open:q.open,hurt:b=>this.met(b,q),burn:d=>this.afire(d,q.id),parried:s=>this.parried(s)}))}
+ targets(){const f=this.f;const A=this.body.at;return this.m.zones().map(q=>{/* where the real body has it now. Stuck, the tail lies open by the sting */const a=A?.[q.id];if(a&&!(q.id==='tail'&&this.m.stuck)){q.x=a[0];q.z=a[2];if(q.id==='head'||q.id==='tail')q.y=Math.max(f.y,a[1]-(q.id==='head'?.85:1.3))}return q}).map(q=>({id:q.id==='body'?'enemy':q.id,x:q.x,y:q.y,z:q.z,r:q.r,h:q.h,hp:f.hp,open:q.open,hurt:b=>this.met(b,q),burn:d=>this.afire(d,q.id),parried:s=>this.parried(s)}))}
  // one stroke through several parts is one blow, for as much as the best of them counts
  met(b,q){const s=this.stroke,same=s&&b.strike&&s.of===b.strike&&this.clock-s.t<.5;if(same){if(q.takes>s.takes){const more=Math.round(s.dmg*(q.takes-s.takes));s.takes=q.takes;this.note('part',{id:q.id,takes:q.takes,more});if(more>0&&!this.f.dead)this.m.hurt(more,0,0,true)}return}this.stroke={of:b.strike,t:this.clock,takes:q.takes,dmg:b.dmg};this.spot=q;this.note('part',{id:q.id,takes:q.takes});this.suffer({...b,dmg:Math.max(1,Math.round(b.dmg*q.takes))})}
- hurt(dmg,x,z){if(this.f.dead)return;this.woke=true;if(!this.iced)this.body.flinch?.(x,z,1);this.m.hurt(dmg,x,z,!!this.iced)}
+ hurt(dmg,x,z){if(this.f.dead)return;this.woke=true;if(!this.iced)this.body.flinch?.(x,z,1,this.spot?.id);this.m.hurt(dmg,x,z,!!this.iced)}
  // fire on two parts of it burns it once
  afire(dmg,id='body'){const b=this.burner;if(b&&b.id!==id&&this.clock-b.t<1.1)return;this.burner={id,t:this.clock};this.m.burn(dmg)}
  thrown({k}){if(!this.iced)this.m.shaken(k)}
@@ -58,7 +58,7 @@ export class Mind extends Foe{
  mired(t){this.m.mire=Math.max(this.m.mire,t)}
 
  /* ---- one moment ---- */
- step(dt){const m=this.m,b=this.body;m.poison(dt);if(this.iced){this.place();this.apart();this.tellsVenom();return}
+ step(dt){const m=this.m,b=this.body;m.poison(dt);if(this.iced){this.place();b.still?.();this.apart();this.tellsVenom();return}
   m.step(dt);this.snd.beds?.(m,dt);this.plays();this.place();this.apart();this.guides(dt);b.update(dt,{wind:this.world.wind});this.signs();this.trails()}
  plays(){const f=this.f,S=f.state;if(S==='stalk'||S==='home'){const v=Math.hypot(f.vx,f.vz),k=v>.35?'walk':Math.abs(turn(f.face,this.was??f.face))>.008?'turn':'idle';this.was=f.face;/* not to and fro between two of them */if(k!==this.gait){this.gait=k;this.gaitN=0}this.gaitN++;if(this.now!==k&&(this.gaitN>7||!['walk','turn','idle'].includes(this.now)))this.act(k,0,.22,true);this.ran=S;return}
   const key=S+(this.m.second?2:'');if(key===this.ran)return;this.ran=key;const c=CLIP[S];if(c)this.act(c[0],typeof c[1]==='function'?c[1](this.m):c[1],c[2],!!c[3])}
@@ -67,7 +67,7 @@ export class Mind extends Foe{
  // what no clip can know: where the claw or the tail is, where the sting has to be, how high it flies
  guides(dt){const m=this.m,f=this.f,S=f.state,P=m.spot||m.stuck,at=(x,z)=>this.arena.y(x,z)??f.y;if(m.sector)this.claw=m.sector.lead;
   if(P){const y=at(P.x,P.z);if(S==='sting'){const o=this.Q?.over?.(P.x,P.z,P.p),q=.72;this.sting={x:o?.x??f.x+(P.x-f.x)*q,y:o?.y??y+3.6,z:o?.z??f.z+(P.z-f.z)*q,k:.85*cl(P.p*2.2)};this.high={...this.sting}}else if(S==='stab'){const k=cl(f.st/W.sting.out)**1.6,h=this.high||{x:P.x,y:y+3,z:P.z};this.sting={x:h.x+(P.x-h.x)*k,y:h.y+(y-.1-h.y)*k,z:h.z+(P.z-h.z)*k,k:1}}else this.sting={x:P.x,y:y-.12,z:P.z,k:1}}else if(this.sting&&(this.sting.k-=dt*3)<=0)this.sting=null;
-  const h=this.pos,look=S==='sleep'||f.dead?0:cl(turn(Math.atan2(h.x-f.x,h.z-f.z),f.face),-.6,.6);this.body.guide?.({side:m.side,claw:this.claw,sting:this.sting,look,air:f.air||0})}
+  const h=this.pos,look=S==='sleep'||f.dead?0:cl(turn(Math.atan2(h.x-f.x,h.z-f.z),f.face),-1.15,1.15);this.body.guide?.({side:m.side,claw:this.claw,sting:this.sting,at:P?{x:P.x,y:at(P.x,P.z),z:P.z}:null,look,to:{x:h.x,z:h.z},air:f.air||0})}
  // what the player is warned by. scorpion-fx.js draws it in sand, shadow and light; what it does not have is marked on the ground as with every other enemy
  signs(){const m=this.m,X=this.fx,Q=this.Q,f=this.f,S=f.state,q=m.sector,L=m.lane,P=m.spot,B=m.land;let mark=null,spot=null;
   const sect=q&&{x:q.x,z:q.z,yaw:q.face+(q.a+q.b)/2,half:(q.b-q.a)/2,r0:q.r,r1:q.R,p:q.p,locked:q.locked},own={snap:'snap',rake:'sweep',lash:Q?.lash?'lash':'sweep'}[S];
@@ -86,13 +86,13 @@ export class Mind extends Foe{
  hears(k,d={}){const f=this.f,F=this.F,X=this.fx,p=this.pos,Q=this.Q;if(!f||!X)return;/* a sound of its own follows the rules by itself */this.snd.told?.(k,d,this.m,W);const cue=(n,o)=>{if(!this.snd.told)this.snd.cue?.(n,{x:f.x,z:f.z,k:1,...o})},shake=(v,r=16)=>{X.cam.shake=Math.max(X.cam.shake,v*this.near(r))};if(k==='state')F.note('foe',d);else F.note(k,{hp:f.hp,...d});
   if(k==='state'){const c={snap:'snap_wind',snapping:'snap',rake:'rake_wind',raking:'rake',lash:'rake_wind',lashing:'rake',sting:'sting_wind',stab:'sting',crouch:'pounce_wind',leap:'charge',brace:'charge_wind',rush:'charge',stagger:'stagger'}[d.s];if(c)cue(c);if(d.s==='snapped'||d.s==='snap'&&d.again){const e=SHAPE.nose;Q?.snapped?.({x:f.x+Math.sin(f.face)*e,z:f.z+Math.cos(f.face)*e,yaw:f.face,r:.7});shake(.4,9)}if(d.s==='lashed')shake(.4,10);if(d.s==='spent'){shake(d.wall?.9:.4);if(d.wall)this.dust(f.x+Math.sin(f.face)*3.6,f.z+Math.cos(f.face)*3.6,.8,24)}}
   else if(k==='wake'){cue('wake');if(!this.told.met){this.told.met=1;this.hud.caption('The Sting-Tailed Beast','It has no eyes. Roll as it strikes, and cut the tail while the sting is stuck in the stone.',5.5)}}
-  else if(k==='land'){cue('erupt',{x:d.x,z:d.z});const w={...d,power:1};if(Q?.land)Q.land(w);else Q?.hit?.(w);this.dust(d.x,d.z,d.r*.45,d.stone?18:46);shake(1);X.jolt(0,1,10*this.near(13));X.booms.push({x:d.x,y:f.y,z:d.z,r:.3,k:.4,R:9})}
+  else if(k==='land'){cue('erupt',{x:d.x,z:d.z});const w={...d,power:1};if(Q?.land)Q.land(w);else Q?.hit?.(w);if(!Q?.land)this.dust(d.x,d.z,d.r*.45,d.stone?18:46);shake(1);X.jolt(0,1,10*this.near(13));X.booms.push({x:d.x,y:f.y,z:d.z,r:.3,k:.4,R:9})}
   else if(k==='struck'){cue(d.stone?'struck_stone':'struck_sand',{x:d.x,z:d.z});Q?.struck?.(d);if(!Q?.struck)this.dust(d.x,d.z,.3,d.stone?10:20);if(d.stone)for(let i=0;i<26;i++)X.g.bit(d.x+pn()*.1,f.y+.05,d.z+pn()*.1,pn()*2.6,1+R()*3,pn()*2.6,.4+R()*.5,.006+R()*.01,2,.9);shake(.6,12)}
   else if(k==='hit')cue('hits',{x:p.x,z:p.z})
   else if(k==='venom'){cue('venom',{x:p.x,z:p.z});if(!this.told.venom){this.told.venom=1;this.hud.caption('Poison','A roll shakes it off.',3)}}
   else if(k==='fury')cue('fury')
   else if(k==='dies'){F.stop=.16;F.over=1e-3;cue('die');if(!this.iced)this.signs();shake(.9,30);if(this.hud.left<9)this.hud.left=.01}}
- heard(n,d){if(!this.f||!this.fx)return;const q=d?.x!==undefined?d:this.f;if(n==='foot_down'){const y=q.y??this.f.y;for(let i=0;i<2;i++)this.fx.g.puff(q.x+pn()*.1,y+.05,q.z+pn()*.1,pn()*.7,.15+R()*.3,pn()*.7,.35+R()*.3,.07+R()*.07,.2);this.fx.world.trail?.press(q.x,q.z,.12,.6);this.snd.cue?.('step',{x:q.x,z:q.z,k:d?.v??.4,stone:stone(q.x,q.z)})}else if(n==='body_down'){this.snd.cue?.('fall',{x:q.x,z:q.z,k:1});this.dust(q.x,q.z,1.2,26)}}
+ heard(n,d){if(!this.f||!this.fx)return;const q=d?.x!==undefined?d:this.f;if(n==='foot_down'){this.Q?.foot?.({x:q.x,z:q.z,yaw:d?.yaw??this.f.face,k:d?.v});this.fx.world.trail?.press(q.x,q.z,.12,.6);this.snd.cue?.('step',{x:q.x,z:q.z,k:d?.v??.4,stone:stone(q.x,q.z)})}else if(n==='tail_down'){/* the last of it: k is how heavy */this.Q?.tail_down?.(d);this.snd.cue?.('fall',{x:q.x,z:q.z,k:.45});if(!this.Q?.tail_down)this.dust(q.x,q.z,.4,10)}else if(n==='body_down'){this.Q?.body_down?.({...q,yaw:this.f.face});this.snd.cue?.('fall',{x:q.x,z:q.z,k:1});this.dust(q.x,q.z,1.2,26)}}
  dust(x,z,r,n){const g=this.fx.g,y=this.arena.y(x,z)??this.f.y;for(let i=0;i<n;i++){const a=i/n*TAU+pn()*.2,s=Math.sin(a),c=Math.cos(a),v=1.4+R()*3.2;g.puff(x+s*r,y+.08+R()*.15,z+c*r,s*v,.25+R()*.9,c*v,.6+R()*.8,.16+R()*.22,.30);for(let j=0;j<3;j++)g.bit(x+s*r,y+.05,z+c*r,s*v*1.3+pn(),.8+R()*2.8,c*v*1.3+pn(),.4+R()*.6,.004+R()*.006,2,.9)}}
  show(raw,dt){void raw;this.Q?.step(dt)}
  clear(){this.Q?.clear()}

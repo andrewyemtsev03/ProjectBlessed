@@ -28,6 +28,8 @@ He walks on under every strike of a weapon of one hand (`"walk": true` in `weapo
 
 A pair's move says for each stage whether he may walk (`walk`). He walks under torch and sword, two daggers, two swords, two torches (cuts: the blade meets what it passes through, wherever he goes) and under the thrown fire (a cone from where he is). He stands to the cross-parry and its answer, where the stance is the guard, and to everything of the Thorn-iron blade and the Giant's Bone.
 
+Dagger and torch are short, and without the step they whiffed at whoever stood just beyond them. So his own way bends toward the one he strikes at, if that one is no more than `close` (0.6 m) beyond the weapon's reach (`Fight.closes`; `bend`: how much). It is no lunge: he walks no faster for it, it does nothing while he stands or steers away, and ends where the next blow can follow. The longsword reaches far enough and has none. Round somebody at 0.8 to 1.6 m the dagger meets with 65 of 100 cuts (38 before), the torch with 85 (61): `node tools/vista/weapons/walk-reach.mjs [--close 0] [--map]` (no browser, 20 s), on the page `walk-play.mjs reach`.
+
 `Fight.walkable(sw)` decides, `hero.walkSword` tells the hero before each step, `js/sword-footwork.js` has his legs. Tests: `walk-sword.mjs` (parts, weapons and rates in its first lines), `walk-play.mjs` (the longsword from outside), `../hero/walksword.mjs` and `walkswordsteps.mjs` (feet and steps, no browser), `../dead/walk-force.mjs` (which way he throws), `../hero/walkswordlook.mjs` (strips and films).
 
 ## Into the real fights
@@ -124,3 +126,7 @@ What a perfect player gets out of each pairing, one enemy, no critical strokes, 
     thorn-iron blade, left and right in turn   1.11 strikes/s   0.903 s apart   100 harm/s   2.7 stagger/s
 
 Stagger is the weight of the blows: the enemies count it.
+
+## The Widow's Hook (trial, only with `?arsenal=1`)
+
+`hook-game.mjs` page, loadout, save and words; `hook-crowd.mjs` a crowd that comes by itself, real mouse buttons, pictures with `--shots`; `widowhook/cases.mjs dead|bell|serpent|pack` the rules in the fight; `widowhook/test.mjs` the rules without a browser; `widows-hook/art.mjs` its card and bag pictures.
