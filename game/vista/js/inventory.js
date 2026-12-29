@@ -23,6 +23,9 @@ const BANNED=new Set(['moth_lantern','moth-lantern']);/* the owner took it out o
 // why he can change nothing now, or null. All of it plain: live (the fight has begun), paused, fallen, state (fight.js), phase (relic-bone.js), free (weapons-fight.js: free)
 export const blocked=q=>!q.live?NO.yet:q.fallen?NO.fallen:q.state==='held'||q.state==='plunge'?NO.held:q.paused?NO.paused:q.phase?NO.bone:!q.free?NO.busy:null;
 
+// what everybody starts with beside the torch and the longsword in his hands
+const LOOSE=['dagger','dagger','thornblade','ember_step','stagger_ring','hanged_hand','stomp','giants_bone'];
+export const STARTERS=['torch','longsword',...LOOSE];
 export class Inventory{
  constructor({hands,relics,names,refuse=()=>null,feet=()=>({x:0,y:0,z:0,yaw:0}),cells=CELLS}){Object.assign(this,{hands,relics,names,refuse,feet});this.bag=Array(cells).fill(null);/* each {kind,uid} */this.away=[];/* things this fight does not allow */this.over=[];/* ids there was no room for when they were read: written down again */this.n=0}
 
@@ -80,11 +83,11 @@ export class Inventory{
   // restore fills gaps from over in order, keeping any excess for the next load.
   return{...save,over};
  }
- start(saved){
+ // rewards: weapons his chests have given. One he left lying in the last fight comes back like the starters do, never a second one
+ start(saved,rewards=[]){
   const initial=this.store(),save=Array.isArray(saved?.bag)?{...initial,...saved}:initial;
-  const loose=['dagger','dagger','thornblade','ember_step','stagger_ring','hanged_hand','stomp','giants_bone'];
   // Ownership is the same everywhere. restore marks local restrictions as away.
-  return this.restore(this.grantMissing(save,[initial.l,initial.r,initial.relic,...loose]));
+  return this.restore(this.grantMissing(save,[initial.l,initial.r,initial.relic,...LOOSE,...rewards]));
  }
  // {l,r,relic,bag:[id or null,..],over:[id,..]}: ids only, a uid means nothing in another fight
  store(){const id=t=>t&&this.kind(t.id)?t.id:null;return{l:id(this.hands.l.thing),r:id(this.hands.r.thing),relic:id(this.relics.held),bag:this.bag.map(c=>id(this.thing(c))),over:[...this.over]}}
