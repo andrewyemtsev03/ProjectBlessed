@@ -3,11 +3,12 @@
 //   ARMS.bag.equip(cell,slot) stow(slot,cell) move(a,b) drop(cell) pick(kind,thing)     as in inventory.js, and it is done: the model is in his hand, on the ground or gone. pick needs no place, it is where he stands
 //   ARMS.bag.swaps            what Q, E and G change for something on the ground goes into the bag (SWAP_TO_BAG below)
 //   ARMS.bag.grantWeapon(id,chest) claimed(chest)     what a chest gives, once (shrine-chest.js): true when it is in the bag and written down
+//                             a gun is given its bonuses with it (gun-affixes.js), once for ever: they stand on the thing, thing.gunAffixes, as soon as they are written down, and not before
 //   ARMS.bag.restored         what was written down is his again: true from the first moment after FIGHT.ready, also if there was nothing
 //   ARMS.on((k,d)=>..)        'bag' {what,..} after every change of what he has, whoever made it: 'equip','stow','move','drop','pick' with what the call gave back, 'took','laid','relic took' (Q, E, G), 'grant' {thing,cell,chest}, 'restored'.
 //                             Before it come the events there were: 'took' {hand,took,laid,bagged}, 'laid' {hand,thing} (hand null: out of the bag; thing.at null: into it), 'relic took' {took,laid,bagged}. laid is what lies on the ground now, bagged what went into the bag
 // What he has is written down by name at every change (localStorage, KEY) and is his in the next fight. ?bag=0: nothing is read, nothing is written, and what he changes lies on the ground as it did before there was a bag, for tests.
-import {before} from './fight.js';import {blank} from './held.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {Inventory,blocked,STARTERS} from './inventory.js';
+import {before} from './fight.js';import {blank} from './held.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {Inventory,blocked,STARTERS} from './inventory.js';import {rollGunAffixes,validGunAffixes} from './gun-affixes.js';
 
 /* ==== THE SWITCH ==== Q, E or G on something that lies there while he holds something: true, what he held goes into the bag if there is room, else to the ground. false: always to the ground, as before. Laying down (Q or E held) is always to the ground */
 export const SWAP_TO_BAG=true;
@@ -20,7 +21,7 @@ const saved=()=>{const t=localStorage.getItem(KEY);try{return plain(JSON.parse(t
 // what chests have given, as it was written down. Anything else there counts as nothing
 const claimsIn=q=>Object.fromEntries(Object.entries(plain(q?.claimed)||{}).filter(e=>typeof e[1]==='string'));
 class Bag extends Inventory{
- constructor(A,names){const F=A.F;super({hands:A.hands,relics:A.skills.relic,names,refuse:()=>blocked({live:F.ready&&F.input.live,paused:F.paused,fallen:F.fallen,state:F.state,phase:A.bone?.phase,free:A.free}),feet:()=>this.spot()});this.A=A;this.F=F;this.swaps=SWAP_TO_BAG&&!off;this.restored=false;this.own=false;this.claims={};this.blind=false;
+ constructor(A,names){const F=A.F;super({hands:A.hands,relics:A.skills.relic,names,refuse:()=>blocked({live:F.ready&&F.input.live,paused:F.paused,fallen:F.fallen,state:F.state,phase:A.bone?.phase,free:A.free}),feet:()=>this.spot()});this.A=A;this.F=F;this.swaps=SWAP_TO_BAG&&!off;this.restored=false;this.own=false;this.claims={};this.rolls={}/* {chest id: the bonuses of its gun}, also such as could not be written yet: the next try takes the same */;this.blind=false;
   /* what lay down in its place for something else is taken up from there before anybody has drawn it */const H=A.hands,R=this.relics,tw=H.take.bind(H),tr=R.take.bind(R);H.take=(...a)=>{const q=tw(...a);if(!q||!this.swaps)return q;const bagged=this.keep(q.laid);return{...q,laid:q.laid.filter(t=>!bagged.includes(t)),bagged}};R.take=(...a)=>{const q=tr(...a);if(!q||!this.swaps)return q;const bagged=this.keep([q.laid]);return{...q,laid:bagged.length?null:q.laid,bagged}};
   /* a model that is in no hand and nowhere in the world still threw the shadow of where it was last: gpu/shadows.js asks only whether it is to be seen. held.js and rest() show it again */const ds=A.dress.bind(A);A.dress=()=>{ds();this.hide()};
   /* behind everybody who hears of that itself */const tl=A.tell.bind(A);A.tell=(k,d)=>{tl(k,d);if(!this.own&&(k==='took'||k==='laid'||k==='relic took'))this.changed(k,d)}}
@@ -45,6 +46,7 @@ class Bag extends Inventory{
  // One synchronous replacement of the whole record, so the bag and what chests have given are written together or not at all.
  // Another window may have written since this one read: its bag is replaced by this one, but what is written of chests is never taken back, whoever writes and whatever extra says. A weapon that is missing from the bag for it comes back at the next load (start).
  // No cross-tab locking: two windows that write in the very same moment are not kept apart.
+ // rolls: {chest id: the bonuses of the gun it gave}, beside the claims and in the same moment. What is written there stands; only a gun without any (given before there were such) is given some. from: {chest id: where its gun is, 'l', 'r' or the cell}, so that two guns of one name do not change their bonuses
  // extra: fields to be written along with it. claimed: {chest id: weapon id}, added to those there. True if it is written. False, and nothing is touched, if what is there cannot be looked at
  write(extra={}){
   if(off||!this.restored)return false;
@@ -52,12 +54,23 @@ class Bag extends Inventory{
    const was=saved(),there=claimsIn(was);this.claims={...this.claims,...there};
    // he plays with the bare kit because his save could not be read: it is there after all, and worth more than this
    if(this.blind&&was)return false;
-   const claimed={...plain(was?.claimed),...this.claims,...claimsIn(extra),...there},next={v:1,...was,...extra,...this.store(),claimed};
+   const claimed={...plain(was?.claimed),...this.claims,...claimsIn(extra),...there},rolls=this.rolled(claimsIn({claimed}),was),next={v:1,...was,...extra,...this.store(),claimed,...(Object.keys(rolls).length?{rolls,from:this.from()}:{})};
    localStorage.setItem(KEY,JSON.stringify(next));
-   this.blind=false;this.claims=claimsIn(next);
+   this.blind=false;this.claims=claimsIn(next);this.link(rolls);
    return true;
   }catch{return false}
  }
+ gun(id){return!!this.names.weapons[id]?.scatter}
+ // the bonuses of all that chests have given: as they are written, else as this window knows them, else new ones. Nobody has them yet: link, when they are written down
+ rolled(claims,was){const out={...plain(was?.rolls)};for(const [c,id] of Object.entries(claims))if(this.gun(id)){if(!validGunAffixes(out[c]))out[c]=validGunAffixes(this.rolls[c])?this.rolls[c]:rollGunAffixes();this.rolls[c]=out[c]}return out}
+ guns(){return[...this.hands.things,...this.away].filter(t=>this.gun(t.id))}
+ from(){const q={};for(const t of this.guns())if(t.chest){const c=this.where(t),at=t.hand||(c<0?null:c);if(at!==null)q[t.chest]=at}return q}
+ // each gun has its chest (thing.chest) and the bonuses of it: first by where it was written to be, the rest one after the other. An array that says the same is left as it is
+ link(rolls,from){const L=this.guns(),open=Object.entries(this.claims).filter(([c,id])=>this.gun(id)&&!L.some(t=>t.chest===c)),at=p=>p==='l'||p==='r'?this.hands[p].thing:this.thing(this.bag[p]);
+  for(const near of [true,false])for(const [c,id] of open){if(L.some(t=>t.chest===c))continue;const t=near?at(plain(from)?.[c]):L.find(t=>!t.chest&&t.id===id);if(t&&!t.chest&&t.id===id)t.chest=c}
+  for(const t of L){const q=rolls[t.chest];if(validGunAffixes(q)&&JSON.stringify(q)!==JSON.stringify(t.gunAffixes))t.gunAffixes=q}}
+ // a gun from before there were bonuses is given its own when the fight is loaded. Only they are written, the rest of the record is not touched. If that fails he has none yet, and the next write tries again
+ settle(){try{const was=saved();if(!was||this.blind)return;const rolls=this.rolled(claimsIn(was),was);if(JSON.stringify(rolls)!==JSON.stringify(was.rolls??{}))localStorage.setItem(KEY,JSON.stringify({...was,rolls}));this.link(rolls)}catch{}}
  // Has this chest given what was in it?
  claimed(chest){return Object.hasOwn(this.claims,chest)}
  // A chest's weapon straight into the bag, once for ever. True only when bag and claim are both saved. On false nothing at all has changed, and the chest stays shut.
@@ -67,7 +80,7 @@ class Bag extends Inventory{
   /* another window may have been here first */this.claims={...this.claims,...claimsIn(was)};if(this.claimed(chest))return false;
   // he has one that no chest is written down for: the claim was lost, not the weapon. It is written down again and he gets no second one
   if(this.unclaimed(id,was)){this.write({claimed:{[chest]:id}});return false}
-  const H=this.hands,t=H.put(id,null),cell=this.put(t);
+  const H=this.hands,t=H.put(id,null),cell=this.put(t);t.chest=chest;
   if(!this.write({claimed:{[chest]:id}})){this.bag[cell]=null;H.things.splice(H.things.indexOf(t),1);return false}
   this.make(t).catch(e=>console.warn('no model for '+id,e));this.hide();
   this.A.tell('bag',{what:'grant',ok:true,thing:t,cell,chest});return true}
@@ -76,11 +89,11 @@ class Bag extends Inventory{
   const here=n([...this.hands.things,...this.away].map(t=>t.id))+n(this.over),there=n([l,r===l&&this.names.weapons[id]?.hands==='two'?null:r,...list(bag),...list(over)]);return Math.max(here,there)>n(Object.values(this.claims))}
  read(){if(off)return null;try{return saved()}catch{return null}}
  async back(){const A=this.A;if(!off){
-   let was=null;try{was=saved()}catch{this.blind=true}this.claims=claimsIn(was);const q=this.start(was,Object.values(this.claims));
+   let was=null;try{was=saved()}catch{this.blind=true}this.claims=claimsIn(was);const q=this.start(was,Object.values(this.claims));this.link(plain(was?.rolls)||{},was?.from);
    // With a full save even a default hand item may have gone into overflow.
    for(const [uid,o] of A.items)if(!this.hands.things.some(t=>t.uid===uid)){o.removeFromParent();o.visible=false;A.items.delete(uid)}
    await Promise.all(q.made.map(t=>this.make(t)));
-   A.dress();if(A.torch()==='none')A.dark=0;this.relic_();if(this.relics.held)A.bears.cards?.pic(this.relics.held.id);if(this.relics.held?.id==='giants_bone')A.bone?.load();A.wield?.write();/* a chest may have been opened in another window meanwhile */this.claims={...this.claims,...claimsIn(this.read())}}this.restored=true;A.tell('bag',{what:'restored',ok:true})}
+   A.dress();if(A.torch()==='none')A.dark=0;this.relic_();if(this.relics.held)A.bears.cards?.pic(this.relics.held.id);if(this.relics.held?.id==='giants_bone')A.bone?.load();A.wield?.write();/* a chest may have been opened in another window meanwhile */this.claims={...this.claims,...claimsIn(this.read())};this.settle()}this.restored=true;A.tell('bag',{what:'restored',ok:true})}
  // how a thing looks that this fight had none of
  make(t){const A=this.A,F=this.F,w=F.world;if(this.kind(t.id)==='weapon'){const o=blank(F.hero.o.as,t.id);A.items.set(t.uid,o);return o.userData.ready.then(()=>{if(t.at)A.rest(t);else enterItem(w,o);this.hide();/* it reads the blade once, when it is made (thorn-cleave.js) */if(t.id==='thornblade'&&A.thorn&&!A.thorn.heat)A.thorn=new A.thorn.constructor(A)})}
   const B=A.bears;return relicBody(F.hero.o.as,this.relics.kit[t.id].body).then(o=>{B.bodies.set(t.uid,o);B.rest(t,o);enterItem(w,o);B.cards.pic(t.id)})}
