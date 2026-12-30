@@ -182,3 +182,5 @@ Made by Marek for Project Blessed from the recordings below, all CC0 1.0 (public
 | OBJCoin_Large, Drop, Spin | chest | Nicholas Judy, Designers Choice Collection | https://archive.org/details/Designers-Choice-Collection-Objects |
 
 Latch, lid, slam, gust, coins and spill are mixed by `tools/vista/sound/chest/build_chest.py` from these three CC0 recordings and from CC0 recordings already used by the fight (listed in `tools/vista/sound/fight/sources.json`).
+
+Gear, knee, plant, hands, strain and frost (the hero as he opens it, `js/hero-open.js`) are mixed by `tools/vista/sound/chest/build_hero.py` only from CC0 recordings already used by the game (`tools/vista/sound/fight/sources.json`, for the ice `tools/vista/sound/serpent/sources.json`).

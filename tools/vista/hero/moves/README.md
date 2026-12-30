@@ -26,3 +26,14 @@ In the left hand each is the mirrored clip, `<name>_l`, solved for the left arm 
 All want `HERO_MODULES` (see `../modules.mjs`). His legs are the stride's (`sword-footwork.js`); its one line for the full turns is `whirl` (`spin` in keys.mjs: from, to, and -1 for the other way round), set only from here.
 
 What is seen and heard of them (second half of `hero-moves.js`): each has its own way of the blade in the air (`TRY.*.trail`; the fight's own strip, drawn by `broad()` in `gpu/wgsl/edge.wgsl`, with `dark` for an edge that stands against lit snow, `full` for one that begins dark low over it, and `line` for the straight way of a point, `thrust()`) or of the torch's flame (`torn()` there, in the colours of the torch's own flame; it lights nothing, the light is the torch's), snow or dust off the ground (`stirs`), embers (`burns`), a pull on the cloak (`flies`) and its whooshes (`TRY.*.sound`, the fight's own recordings). The grains are the fight's own. None of it touches a rule: the torch burns whom it burns by the weapon's own rule.
+
+# Hand into hand (in the game; ?combo=0 leaves it away)
+
+A blow that comes right after one of the other hand is that weapon's follow-up, not its plain blow. Rules and numbers: `game/vista/js/hero-combo.js` (`COMBO` at the top), clips `game/vista/assets/hero/combo.json`. How the first blow's clip has turned his chest decides between two: `_in` (the striking shoulder is behind) and `_out` (it is in front). Only the clip and its times are changed: harm, weight, reach, place in the chain, lunge or walk are the plain blow's. Cinder Maw's two are made at the start of the fight out of its own clip (`pistol_r`, `pistol_l`), so whoever changes that one changes these. Two-handed weapons and Widow's Hook's own throw stay as they are.
+
+| File | What |
+|---|---|
+| `combo-keys.mjs` | the poses, seen for the right hand; `make.mjs --combo` writes `combo.json`, `make.mjs --combo --say` lists wrist, edge, speed |
+| `combo-check.mjs` | `[part of a case's name]`: every pairing in both orders, broken off at every moment, without a browser. Quickest as parts side by side: `"torch+dagger l"` and so on |
+| `combo-real.mjs` | the same pairings with the browser's own mouse and keys; `--off` with ?combo=0 |
+| `combo-look.mjs` | sheets and films from the shrine's bridge |

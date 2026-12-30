@@ -136,3 +136,5 @@ Stagger is the weight of the blows: the enemies count it.
 `hook-game.mjs` page, loadout, save and words; `hook-crowd.mjs` a crowd that comes by itself, real mouse buttons, pictures with `--shots`; `widowhook/cases.mjs dead|bell|serpent|pack` the rules in the fight; `widowhook/test.mjs` the rules without a browser; `widows-hook/art.mjs` its card and bag pictures.
 
 To try the Cinder Maw by hand: `gpu-fight.html?enemy=dead&moves=1&bag=0&hold=pistol` (or `enemy=pack`) starts with it in his right hand. Without a bag nothing saved is read or written.
+
+Its colours are chaos: dark purple. All of them stand in one place, `CHAOS` in `js/maw-fx.js` (linear light), and go to its shaders as `CH` (`chaosColours()`); the lamp takes `CHAOS.light`. Another Chaos effect takes them from there. Its sparks are its own (`maw-spark.wgsl`), because the fight's grains can only be orange.

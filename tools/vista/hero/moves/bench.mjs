@@ -1,4 +1,4 @@
-// The real fight in plain Node, without a browser or a graphics card: rules, weapons, relic, frost, skeletons and hero are the game's own; only drawing, sound and glass are empty. Env: CAND another copy of the project, MOVES=1 as ?moves=1, WALK=1 or 0 as ?walkSword=, HERO_MODULES as in ../modules.mjs
+// The real fight in plain Node, without a browser or a graphics card: rules, weapons, relic, frost, skeletons and hero are the game's own; only drawing, sound and glass are empty. Env: CAND another copy of the project, MOVES=1 as ?moves=1, COMBO=1 for the second blows (js/hero-combo.js), WALK=1 or 0 as ?walkSword=, HERO_MODULES as in ../modules.mjs
 import '../modules.mjs';import fs from 'node:fs';import {base} from '../modules.mjs';import {registerHooks} from 'node:module';import {pathToFileURL,fileURLToPath} from 'node:url';
 const from=pathToFileURL(base+'/x.js').href,CAND=process.env.CAND||fileURLToPath(new URL('../../../..',import.meta.url)).replace(/[\\/]$/,''),V=pathToFileURL(CAND+'/game/vista/').href;
 const EMPTY={'fight-fx.js':`export const heights=()=>({N:2,h:[0,0,0,0]});export class FX{constructor(){return globalThis.nil()}};export const prime=()=>{},seeThrough=()=>{},ready=()=>{},SEE={},SIGNS={};`,'fight-hud.js':'export class Hud{constructor(){return globalThis.nil()}}','fight-snd.js':'export class FightSound{constructor(){const n=globalThis.nil();n.list={};n.raw={};n.play=()=>null;n.swing=()=>{};n.hold=()=>{};n.body=()=>{};return n}}','fight-cast.js':'export const stage=globalThis.STAGE;','fight-foes.js':"export const FOES={dead:{name:'x',marks:[]}};",'scattergun-fx.js':'export const bang=()=>globalThis.nil();','frost-sound.js':'export class FrostSound{constructor(){return globalThis.nil()}}','fight-show.js':'export const SHAKE={on:false};'};
@@ -24,6 +24,7 @@ const el={addEventListener(){}},view={world,ear:{},r:{domElement:el,isWebGPURend
 export const F=new Fight(view),A=await arm(F,{}),S=skills(A);F.input.live=true;F.input.seen=true;
 if(fs.existsSync(new URL('js/frost-bind.js',V))){const {Frost}=await import(J+'frost-bind.js');F.frost=new Frost(F,A)}
 A.targets=()=>F.him.targets();{const tg=A.targets;A.targets=()=>{const T=tg();return T.map(g=>S.bare.has(g.id)&&!g.open?Object.assign(Object.create(g),{open:true}):g)}}
+if(process.env.COMBO==='1'){const {combos}=await import(J+'hero-combo.js');await combos(F,A)}
 if(process.env.MOVES==='1'){const {moves}=await import(J+'hero-moves.js');await moves(F,A)}
 A.hands.time=()=>clock.t;export {hero,world,THREE,wind};
 let way=[0,0];F.auto=()=>way;export const go=(x,z)=>{way=[x,z]};
