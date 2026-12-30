@@ -1,6 +1,6 @@
 """Makes the sounds of The Still Heart (game/vista/snd/frost/) from CC0 recordings of real ice, snow and air. Kit: ../serpent/build_serpent.py and what that borrows.
-   python build_frost.py <work folder with dl/> <repo root> [name ...]      dl/<key>.wav: ../serpent/sources.json (key -> archive.org item and file)
-   Nothing is synthesised and nothing may hold a note (untune). No glass, pottery or metal: they ring. Every sound but `rush` starts on its attack."""
+   python build_frost.py <work folder with dl/> <repo root> [name ...]      dl/<key>.wav: ../serpent/sources.json, and ../scorpion/sources.json for the breath (key -> archive.org item and file)
+   Nothing is synthesised and nothing may hold a note (untune). No glass, pottery or metal: they ring. Every sound but `draw` and `rush` starts on its attack."""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'serpent'))
 from build_serpent import *
 OUT = f'{ROOT}/game/vista/snd/frost'
@@ -9,13 +9,20 @@ SHARD = lambda: [('a_brk', t) for t in onsets('a_brk', 0, 2.1, 6, 1500, .1)]+[('
 def ticks(T, rng, *p, lo=1400, r=(.8, 1.3)): return grains(TICK(), T, ramp(*p), rng, .035, r, lo, 15000, 60, fall=11)
 def fall(T, rng, *p, r=(.7, 1.15), lo=700): return grains(SHARD(), T, ramp(*p), rng, .07, r, lo, 15000, 34, fall=12)
 
+def draw(i, rng):
+    """he draws the cold in through the mask, .28 s of it: a man's own breath, quick and deep, that rises, brightens and is shut off; snow ticks against the bone"""
+    T = .33; a = [.22, .50][i]
+    return cutto(add((shape(air('sr_deep', a, T, [1.35, 1.25][i], 500, 9000), [(0, -20), (.10, -8), (.22, -1), (.27, 0), (.30, -14), (T, -40)]), 0, 0),
+        (shape(air('sr_horse', [6.86, 8.62][i], T, .8, 180, 2600), [(0, -24), (.20, -3), (.27, 0), (.30, -16), (T, -40)]), 0, -8),
+        (shape(air('w_dull', [9, 22][i], T, 1.8, 90, 900), [(0, -24), (.25, 0), (.29, -14), (T, -36)]), 0, -7), (shape(ticks(.26, rng, (0, 10), (.26, 50)), [(0, -12), (.26, 0)]), 0, -14)), T, .03, .04)
 def rush(i, rng):
-    """the cold leaves his hand: a dull shove of air, a hiss that opens and runs out ahead, frost creeping after it"""
-    T = 1.0; a = [21.2, 23.4][i]
-    return cutto(add((shape(air('sr_exting', a, T, .8, 700, 9000), [(0, -26), (.05, -8), (.13, 0), (.26, -4), (.55, -17), (T, -40)]), 0, 0),
-        (shape(air('w_dull', [6, 19][i], T, 1.6, 50, 700), [(0, -20), (.06, -3), (.14, 0), (.32, -8), (T, -36)]), 0, 0),
-        (strike('a_body', [5.07, 10.65][i], .4, .7, 45, 1200, 8), .03, -5),
-        (shape(ticks(.8, rng, (0, 10), (.15, 55), (.8, 8)), [(0, -14), (.15, 0), (.8, -20)]), .08, -9)), T, .012, .3)
+    """and blows it out, half a second at full force: the same breath, long and hoarse, with a freezing hiss on it and a dull shove of air under it; ice crackles where it lands and goes on crackling after him"""
+    T = 1.45; hold = [(0, -9), (.035, 0), (.40, -2), (.50, -9), (.75, -21), (T, -46)]; a = [21.2, 23.4][i]
+    return cutto(add((shape(even(air('sr_deep', [1.62, 1.66][i], .95, [.74, .68][i], 260, 9000)), [(0, -6), (.05, 0), (.42, 0), (.56, -9), (.95, -32)]), 0, 0),
+        (shape(air('sr_horse', [15.33, 17.22][i], .7, .55, 120, 2400), [(0, -4), (.05, 0), (.42, -4), (.7, -26)]), 0, -4),
+        (shape(air('sr_exting', a, T, .8, 900, 9500), hold), 0, -4), (shape(air('w_dull', [6, 19][i], T, 1.6, 50, 700), hold), 0, -2),
+        (strike('a_body', [5.07, 10.65][i], .4, .7, 45, 1200, 8), .01, -5),
+        (shape(ticks(1.35, rng, (0, 8), (.12, 75), (.5, 60), (1.35, 5)), [(0, -14), (.12, 0), (.5, -3), (1.35, -20)]), .04, -6)), T, .006, .35)
 def freeze(i, rng):
     """he stands still: one hard dry crack, and the ice settling on him"""
     k, q, r = [('a_brk', 1.42, 1.0), ('sr_iceslab', .04, 1.25), ('a_brk', .04, 1.1), ('sr_icelarge', .4, 1.3)][i]
@@ -40,7 +47,7 @@ def thaw(i, rng):
     return cutto(add((shape(air('a_body', [5.2, 10.8, 22.6][i], .34, .8, 300, 3500), [(0, -14), (.07, 0), (.34, -24)]), 0, 0), (ticks(.24, rng, (0, 14), (.24, 6), lo=900, r=(.6, .85)), .02, -7)), .36, .02, .16)
 
 # recipe, how many, loudest 50 ms through the ear's filter
-SET = {'rush': (rush, 2, -15), 'freeze': (freeze, 4, -17), 'shatter': (shatter, 4, -12.5), 'many': (many, 2, -11), 'shard': (shard, 4, -18), 'thaw': (thaw, 3, -36)}
+SET = {'draw': (draw, 2, -22), 'rush': (rush, 2, -14), 'freeze': (freeze, 4, -17), 'shatter': (shatter, 4, -12.5), 'many': (many, 2, -11), 'shard': (shard, 4, -18), 'thaw': (thaw, 3, -36)}
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for name, (fn, n, want) in SET.items():
