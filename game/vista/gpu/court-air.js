@@ -3,7 +3,7 @@
 //  roll(d, dt)       a wheel is on the sand: d is its dust, as js/brokenwheel-small.js describes it. Every frame
 //  burst({x,y,z,r,k,dx,dz,up})   something falls or strikes: k 1 is a wheel that tips over
 import {frame} from './frame.js';import {n3} from '../js/noise.js';
-export const FILES=['court-sand'];
+export const FILES=['court-sand','sundial-lit'];
 const GR=2048,PU=640,R=Math.random,pn=()=>R()+R()-1;
 export class Air{
  constructor(w,place){this.w=w;const g=this.g=w.g;let q=11;const rnd=()=>(q=(q*1664525+1013904223)>>>0)/2**32,S=new Float32Array(4*40000);for(let i=0;i<S.length;i++)S[i]=rnd();this.s=g.storage('sand random',S);
