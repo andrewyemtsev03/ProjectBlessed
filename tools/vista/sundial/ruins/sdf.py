@@ -100,7 +100,8 @@ def skin(f,lo,hi,h,B=np.zeros((1,1)),T=np.zeros((2,2))):
         L=label(D<0,connectivity=1);c=np.bincount(L.ravel());c[0]=0;D[(L>0)&(L!=c.argmax())&(c[L]<.02*c.max())]=h
     V,F,_,_=marching_cubes(D,0.,gradient_direction='ascent');V=V*h+lo;e=h*.8
     G=np.stack([at(V+e*np.eye(3)[i],B,T)-at(V-e*np.eye(3)[i],B,T) for i in range(3)],1);G/=np.maximum(np.linalg.norm(G,axis=1,keepdims=True),1e-9)
-    cav=lambda r:np.clip(1-at(V+G*r,B,T)/r,-1,1.5)
+    def cav(r):return np.clip(1-at(V+G*r,B,T)/r,-1,1.5)
+    cav.at=lambda P:at(P,B,T)
     a,b,c=V[F[:,0]],V[F[:,1]],V[F[:,2]]
     if ((np.cross(b-a,c-a)*G[F[:,0]]).sum(1)).mean()<0:F=F[:,[0,2,1]]
     return V,F.astype(np.int32),G,cav
