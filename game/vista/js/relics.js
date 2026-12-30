@@ -37,7 +37,7 @@ export class Ground{
  // through: the ids of those he stepped through to lay it. They have the blow even if they are off the line before it burns
  light(a,b,e,through=[]){const f={a:{...a},b:{...b},e,left:e.for,met:new Map(),through:new Set(through)};this.fires.push(f);return f}
  clear(){this.fires=[]}
- step(dt,targets){const out=[];for(const f of this.fires){f.left-=dt;const x=f.b.x-f.a.x,z=f.b.z-f.a.z,L=x*x+z*z||1e-6,off=g=>{const k=cl(((g.x-f.a.x)*x+(g.z-f.a.z)*z)/L);return Math.hypot(g.x-f.a.x-x*k,g.z-f.a.z-z*k)-g.r};for(const g of single(targets,off)){const id=g.one||g.id,k=cl(((g.x-f.a.x)*x+(g.z-f.a.z)*z)/L),y=f.a.y+(f.b.y-f.a.y)*k;if(!f.through.delete(id)&&Math.hypot(g.x-f.a.x-x*k,g.z-f.a.z-z*k)>f.e.wide+g.r)continue;if(Math.abs(g.y-y)>1.2)continue;const m=f.met.get(id);if(m===undefined){f.met.set(id,.5);out.push({fire:f,target:g,blow:true})}else if(m-dt<=0){f.met.set(id,.5);out.push({fire:f,target:g,blow:false})}else f.met.set(id,m-dt)}}
+ step(dt,targets){const out=[];for(const f of this.fires){f.left-=dt;const x=f.b.x-f.a.x,z=f.b.z-f.a.z,L=x*x+z*z||1e-6,on=g=>cl(((g.x-f.a.x)*x+(g.z-f.a.z)*z)/L),off=g=>{const k=on(g);return Math.hypot(g.x-f.a.x-x*k,g.z-f.a.z-z*k)-g.r};/* first whom it can burn at all (a tail held high it passes below), then the best placed of each body */for(const g of single(targets.filter(g=>(f.through.delete(g.id)||off(g)<=f.e.wide)&&Math.abs(g.y-f.a.y-(f.b.y-f.a.y)*on(g))<=1.2),off)){const id=g.one||g.id,m=f.met.get(id);if(m===undefined){f.met.set(id,.5);out.push({fire:f,target:g,blow:true})}else if(m-dt<=0){f.met.set(id,.5);out.push({fire:f,target:g,blow:false})}else f.met.set(id,m-dt)}}
   this.fires=this.fires.filter(f=>f.left>0);return out}
 }
 // A ring that runs outwards: each it reaches once
