@@ -10,9 +10,9 @@ C=[]
 def cap(k,a,b_,r):C.append((K[k],np.array(a,'f8'),np.array(b_,'f8'),r))
 J=lambda k:B[k][1]
 cap('Hips',(0,2.75,-1.75),(0,2.72,-2.4),.34);cap('Hips',(0,2.3,-1.75),(0,2.35,-2.3),.22);cap('Spine',(0,2.6,-.9),(0,2.62,-1.4),.32);cap('Spine1',(0,2.35,-.05),(0,2.45,-.65),.5);cap('Spine1',(0,2.95,-.05),(0,2.85,-.65),.1);cap('Spine2',(0,2.3,.15),(0,2.3,1.05),.5);cap('Spine2',(0,3.0,.1),(0,3.1,1.15),.15)
-cap('Neck',(0,2.52,1.42),(0,2.45,1.72),.33);cap('Neck1',(0,2.44,1.9),(0,2.38,2.18),.3);cap('Neck2',(0,2.36,2.33),(0,2.36,2.6),.28);cap('Head',(0,2.33,2.78),(0,2.0,3.8),.25)
+cap('Spine2',(0,1.85,.35),(0,1.85,1.25),.42);cap('Spine1',(0,1.95,-.1),(0,2.15,-.65),.45);cap('Neck',(0,2.1,1.5),(0,2.1,1.72),.36);cap('Neck',(0,2.52,1.42),(0,2.45,1.72),.33);cap('Neck1',(0,2.44,1.9),(0,2.38,2.18),.3);cap('Neck2',(0,2.36,2.33),(0,2.36,2.6),.28);cap('Head',(0,2.33,2.78),(0,2.05,3.8),.28)
 for s,k in(('Left',1),('Right',-1)):
- e=J(s+'Ear');cap(s+'Ear',e+np.array([.05*k,.12,-.08]),(.38*k,2.84,2.46),.05)
+ e=J(s+'Ear');cap(s+'Ear',e+np.array([.18*k,.04,-.10]),(.66*k,2.74,2.40),.06)
  a,f,h=J(s+'Arm'),J(s+'ForeArm'),J(s+'Hand');cap(s+'Shoulder',J(s+'Shoulder')+[.04*k,-.08,.03],a+(J(s+'Shoulder')-a)*.35,.17);cap(s+'Arm',a+(f-a)*.2,a+(f-a)*.75,.24);cap(s+'ForeArm',f+(h-f)*.12,f+(h-f)*.9,.2);cap(s+'Hand',h+[0,-.08,.04],(.56*k,.2,1.68),.17)
  u,l,o,g=(J(s+q) for q in('UpLeg','Leg','Foot','ToeBase'));cap(s+'UpLeg',u+(l-u)*.12,u+(l-u)*.85,.34);cap(s+'Leg',l+(o-l)*.22,l+(o-l)*.88,.17);cap(s+'Foot',o+(g-o)*.12,o+(g-o)*.85,.13);cap(s+'ToeBase',g+[0,-.12,.04],g+[0,-.18,.12],.17)
  for w_ in('Finger','Toe'):
@@ -33,14 +33,11 @@ for k,i in K.items():
  elif 'Hand' in k or 'ToeBase' in k or k.endswith('Foot') or 'Ear' in k:MAR[i]=.07
 sure=(gap[:,1]-gap[:,0])>np.minimum(MAR[o[:,0]],np.maximum(MAR[o[:,1]],.045));fix[sure]=o[sure,0]
 # ---- jaw: what lies under the lower lip is jaw, over the upper lip head; teeth and gums hang on what they grow from
-def line(a,b_):return a[1]+(z-a[0])*(b_[1]-a[1])/(b_[0]-a[0])
-m=(y>1.75)&(z>1.45)&(z<=2.78)&((abs(x)<.36)|(z>1.75))&(fix!=K['LeftEar'])&(fix!=K['RightEar'])&~((z>2.4)&(y>2.5)&(abs(x)>.17));u=z+.2*(y-2.4);fix[m&(y<3.3)]=-1
+m=(y>1.45)&(z>1.45)&(z<=2.78)&((abs(x)<.30)|((z>1.75)&(abs(x)<.45))|(z>2.05))&(fix!=K['LeftEar'])&(fix!=K['RightEar'])&~((y>2.36)&(abs(x)>.40));u=z+.2*(y-2.4);fix[m&(y<3.3)]=-1
 for k,a,b_ in(('Neck',1.52,1.70),('Neck1',1.92,2.13),('Neck2',2.36,2.56)):fix[m&(y<3.3)&(u>a)&(u<b_)]=K[k]
-m=(z>2.78)&(y<2.8);fix[m&(fix!=K['LeftEar'])&(fix!=K['RightEar'])]=-1;up=line((3.2,1.99),(4.0,1.685));lo=line((3.22,1.80),(3.8,1.47))
-fix[m&(z<=3.15)&(y>2.26)&(fix==-1)]=K['Head'];fix[m&(z>3.15)&(y>up)]=K['Head'];fix[(z>3.18)&(y<lo)]=K['Jaw'];fix[(z>3.36)&(y<lo+.055)&(abs(x)>.06)]=K['Jaw'];fix[(z>3.80)&(z<3.89)&(y<1.55)]=K['Jaw'];fix[(z>3.0)&(z<=3.18)&(y<1.83-(3.18-z)*.15)]=K['Jaw']
-top=np.interp(z,[3.357,3.447,3.546,3.665,3.795],[1.894,1.805,1.715,1.646,1.556]);ton=(abs(x)<.055)&(abs(y-top)<.03)&(z>3.36)&(z<3.82);fix[ton&(z<3.48)]=K['Tongue'];fix[(abs(x)>.05)&(z>3.52)&(z<3.89)&(y<1.60+(3.72-z)*.5)]=K['Jaw'];fix[(abs(x)<.040)&(z>3.655)&(z<3.775)&(y<top+.03)&(y>top-.045)]=K['Tongue1']
-# the sculpted tongue is grown to the jaw at its tip: its free strip is taken out in the first pass (--cut), what is left lies still, and 5_skin.py lays a tongue of its own over it
-if '--cut' not in sys.argv:fix[(fix==K['Tongue'])|(fix==K['Tongue1'])]=K['Jaw']
+m=(z>2.78)&(y<2.8);fix[m&(fix!=K['LeftEar'])&(fix!=K['RightEar'])]=-1;up=np.interp(z,[3.15,3.4,3.8,4.0],[1.96,1.90,1.80,1.76]);lo=np.interp(z,[3.0,3.15,3.62,3.8],[1.72,1.66,1.36,1.33])
+# the mouth stands open in the sculpture: over the upper gums is head, under the lower gums jaw. The teeth stand free and hang on what they grow from, the corner of the mouth stretches
+fix[m&(z<=3.15)&(y>2.26)&(fix==-1)]=K['Head'];fix[m&(z>3.15)&(y>up)]=K['Head'];fix[(z>3.0)&(z<4.2)&(y<lo)&(y>1.1)&(abs(x)<.45)]=K['Jaw']
 # ---- tail: ring by ring
 tail=np.zeros(n,bool);seg=np.full(n,-1);near=np.full(n,9.);q=np.stack([z,y],1);side=[]
 def sd(g):# distance to the groove, positive on the side of the sting
@@ -52,7 +49,7 @@ S=[sd(g) for g in GROOVE];flip=[]
 for i,g in enumerate(GROOVE):# which side is outward: look where the next ring is
  nx=np.array(GROOVE[i+1]).mean(0) if i<10 else np.array([2.2,3.8]);j=np.hypot(*(q-nx).T).argmin();flip.append(np.sign(S[i][j]));S[i]=S[i]*flip[-1]
 zone=((z<-2.3)&(y>2.0))|(y>3.55)|((z>1.3)&(z<3)&(y>np.interp(z,[1.3,2.2,2.6,2.86],[3.7,3.5,2.95,2.8])))
-zone&=~((z>-2.36)&(y<3.5));zone&=~((y<3.7)&(z<1.6)&(z>-2.2));cur=np.zeros(n,int)
+zone&=~((dark<.35)&(y<2.95)&(z>-2.95));zone&=~((z>-2.36)&(y<3.5));zone&=~((y<3.7)&(z<1.6)&(z>-2.2));cur=np.zeros(n,int)
 order=np.full(n,-1)
 # walk along the bow: the middle line cut at the grooves tells which grooves are near; a corner is judged only by those
 mid=np.array([J('Hips' if 0 else f'Tail{i+1}')[[2,1]] for i in range(10)]+[J('Sting')[[2,1]],J('StingTip')[[2,1]],[2.82,2.88]]);cent=(mid[:-1]+mid[1:])/2;cent[0]=(-2.75,2.8);cent[2]=(-3.45,3.45);cent[3]=(-3.6,3.85)
@@ -70,21 +67,10 @@ print('fixed',(fix>=0).mean().round(3),{k:int((fix==i).sum()) for k,i in K.items
 e=np.concatenate([t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]]);w=1/np.maximum(np.linalg.norm(p[e[:,0]]-p[e[:,1]],axis=1),1e-3);w*=1+39*np.minimum(dark[e[:,0]],dark[e[:,1]])*(~(zone[e[:,0]]))
 A=coo_matrix((np.r_[w,w],(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),shape=(n,n)).tocsr();L=(diags(np.asarray(A.sum(1)).ravel())-A).tocsr();F=np.where(fix<0)[0];R=np.where(fix>=0)[0];G=np.zeros((len(R),len(NAMES)));G[np.arange(len(R)),fix[R]]=1
 lu=splu((L[F][:,F]+diags(np.full(len(F),1e-5))).tocsc());M=np.zeros((n,len(NAMES)));M[R]=G;rhs=-(L[F][:,R]@G);M[F]=np.stack([lu.solve(rhs[:,k]) if abs(rhs[:,k]).any() else np.zeros(len(F)) for k in range(len(NAMES))],1);M=np.clip(M,0,1);M/=M.sum(1,keepdims=True)
-# where a tooth of the upper jaw is grown together with the lower one: cut it there, close both stumps, and begin again
-if '--cut' in sys.argv:
- j=M[:,[K['Jaw'],K['Tongue'],K['Tongue1']]].sum(1);tz=z[t].mean(1);bad=((j[t]>.5).any(1)&(j[t]<=.5).any(1))&(tz>3.40)&(tz<4.05)&(y[t].mean(1)<2.2);tg=M[:,[K['Tongue'],K['Tongue1']]].sum(1);bad|=(tg[t]>.45).any(1)&(tz>3.60)&(tz<3.9);print('cut through',bad.sum(),'triangles at',np.unique(p[t[bad]].mean(1).round(1),axis=0).tolist())
- for _ in range(1):# one more row, so that the hole has a clean rim
-  v=np.unique(t[bad]);bad|=np.isin(t,v).any(1)&(tz>3.3)
- T=t[~bad];ed=np.concatenate([T[:,[0,1]],T[:,[1,2]],T[:,[2,0]]]);have=set(map(tuple,ed.tolist()));rim=[(b_,a) for a,b_ in have if (b_,a) not in have];nxt={};[nxt.setdefault(a,[]).append(b_) for a,b_ in rim];new=[];pn=[p];nn=n
- while nxt:
-  s0=next(iter(nxt));loop=[s0];c_=nxt[s0].pop();
-  if not nxt[s0]:del nxt[s0]
-  while c_!=s0:
-   loop.append(c_);d_=nxt[c_].pop()
-   if not nxt[c_]:del nxt[c_]
-   c_=d_
-  pn.append(p[loop].mean(0)[None]);new+=[(loop[i],loop[(i+1)%len(loop)],nn) for i in range(len(loop))];nn+=1;print('closed a stump of',len(loop),'corners at',pn[-1].round(2).tolist())
- T=np.concatenate([T,np.array(new,'i8')]);p=np.concatenate(pn);use=np.unique(T);to=np.full(nn,-1);to[use]=np.arange(len(use));p[use].astype('f4').tofile(W+'mid_p.bin');to[T].astype('u4').tofile(W+'mid_i.bin');os.execv(sys.executable,[sys.executable,__file__,sys.argv[1]]) if os.name!='nt' else sys.exit(__import__('subprocess').call([sys.executable,__file__,sys.argv[1]]))
+# nowhere from one bone to the next within a finger's breadth, but in the mouth, between the toes and in the grooves of the tail
+soft=np.clip((3.02-z)/.1,0,1)*np.clip((y-.30)/.15,0,1)*np.where(zone&(ring>=0),.15,1)
+Q=diags(1/np.asarray(A.sum(1)).ravel())@A
+for _ in range(22):M+=(.6*soft)[:,None]*(Q@M-M)
 # ease in and out of a joint instead of straight across it
 M=M**1.35;M/=M.sum(1,keepdims=True)
 # breath: the flanks between spine and breastbone can be pushed out by one bone (scale it), nothing on the back

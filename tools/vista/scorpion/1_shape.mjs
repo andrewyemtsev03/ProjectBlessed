@@ -6,4 +6,4 @@ const p=d.getRoot().listMeshes()[0].listPrimitives()[0],P=new Float32Array(p.get
 const SCALE=8.285;let low=1e9;for(let i=0;i<n;i++)low=Math.min(low,P[i*3+1]);for(let i=0;i<n;i++){const [x,y,z]=[P[i*3],P[i*3+1],P[i*3+2]];P[i*3]=-z*SCALE;P[i*3+1]=(y-low)*SCALE;P[i*3+2]=x*SCALE}
 const w=(k,a)=>fs.writeFileSync(`${W}/${k}.bin`,Buffer.from(a.buffer,a.byteOffset,a.byteLength));w('high_p',P);w('high_uv',U);w('high_i',I);
 console.log('corners',n,'triangles',I.length/3);
-for(const t of d.getRoot().listTextures())await sharp(t.getImage(),{limitInputPixels:false}).png({compressionLevel:1}).toFile(`${W}/${t.getName().split('_')[0].toLowerCase()}.png`);
+const M=p.getMaterial();for(const [k,t] of [['color',M.getBaseColorTexture()],['orm',M.getMetallicRoughnessTexture()],['normalgl',M.getNormalTexture()]]){console.log(k,t?.getName(),t?.getSize());if(t)await sharp(t.getImage(),{limitInputPixels:false}).png({compressionLevel:1}).toFile(`${W}/${k}.png`)}
