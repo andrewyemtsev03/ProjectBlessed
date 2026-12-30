@@ -10,4 +10,4 @@ struct O{@builtin(position) p:vec4f,@location(0) u:vec2f,@location(1) @interpola
 @fragment fn fs(o:O)->@location(0) vec4f{let t=o.k.x;let sd=o.k.y;let T=F.uTime;let x=o.u.x;let y=o.u.y;let soft=sat((behind(o.p)-o.w)*2.+1.);
  let n=noise(vec2f(x*.17+sd*3.1,y*.20-T*.62+sd)).r*.55+noise(vec2f(x*.41+sd*7.,y*.46-T*1.15)).g*.45;let wide=1.-abs(x+(noise(vec2f(sd,y*.3-T*.5)).b-.5)*.9*y);
  let f=wide*1.35*(1.-y*.75)+(n-.5)*1.7-.22-.65*smoothstep(.45,1.,t)-.35*y;let body=smoothstep(0.,.35,f);let hot=smoothstep(.22,.62,f)*(1.-y*.5);let core=smoothstep(.52,1.0,f)*pow(1.-t,1.5)*(1.-y);
- let c=mix(CH[3].rgb*1.5,CH[2].rgb*.75,body)*body+CH[1].rgb*hot*.20+CH[0].rgb*core*.10;let al=body*.80;return vec4f(c,al)*soft*smoothstep(1.,.80,abs(x))*smoothstep(1.,.75,y)*smoothstep(.0,.22,y);}
+ let c=mix(CH[3].rgb*1.5,CH[2].rgb*.62,body)*body+CH[1].rgb*hot*.11+CH[0].rgb*core*.06;let al=body*.80;return vec4f(c,al)*soft*smoothstep(1.,.80,abs(x))*smoothstep(1.,.75,y)*smoothstep(.0,.22,y);}
