@@ -1,11 +1,17 @@
 //#use common
 // The Still Heart (frost_bind): who is frozen, how far the ice on him has grown, and the breath that ran over the ground. Written every frame by frost-bind.js
-struct Foe{at:vec4f,t:vec4f,d:vec4f,s:vec4f,m:vec4f,b:vec4f}// where he stands x, base y, z, radius | height, seconds since the breath reached him, seconds since the ice let go (-1: it holds), how near it is to letting go, 2: he died in it and it bursts | which way the breath came from x,z, body he shares with others, busy | where he is on the screen in pixels | how far he has moved since he froze, size of what grows on him | the blow that broke the ice: which way x,z, how hard, 1: he was thrown by one
-struct Frost{w:vec4f,v:vec4f,k:vec4f,c:array<vec4f,8>,f:array<Foe,16>}// the breath: from x,y,z, which way | its age, how far it reaches, half its angle, 1: there is one | time, step, width of the map, 1: under the sun | how far each of 32 rays gets
+struct Foe{at:vec4f,t:vec4f,d:vec4f,s:vec4f,m:vec4f,b:vec4f,h:vec4f}// where he stands x, base y, z, radius | height, seconds since the breath reached him, seconds since the ice let go (-1: it holds), how near it is to letting go, 2: he died in it and it bursts | which way the breath came from x,z, body he shares with others, busy | where he is on the screen, in pixels of the finished picture | how far he has moved since he froze, size of what grows on him | the blow that broke the ice: which way x,z, how hard, 1: he died in it | where it met him, how thick his ice is in metres
+struct Frost{w:vec4f,v:vec4f,k:vec4f,c:array<vec4f,8>,o:vec4f,f:array<Foe,16>}// the breath: from x,y,z, which way | its age, how far it reaches, half its angle, 1: there is one | time, step, width of the map, 1: under the sun | how far each of 32 rays gets | the piece of the picture that has ice in it: from x,y to x,y
 @bind var<uniform> A:Frost;
-const EACH=320u;// shards kept for each (frost-bind.js)
+const EACH=720u;// shards kept for each (frost-bind.js), of them
+const DUST=440u;// from here on ice dust
+const HOLD=.055;// so long the ice stands cracked before it flies apart (frost-bind.js, fight-dead.js)
 fn h31(p:vec3f)->f32{var q=fract(p*vec3f(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.x+q.y)*q.z);}
 fn h33(p:vec3f)->vec3f{var q=fract(p*vec3f(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yxx)*q.zyx);}
 fn h4(n:f32)->vec4f{var q=fract(vec4f(n)*vec4f(.1031,.1030,.0973,.1099));q+=dot(q,q.wzxy+33.33);return fract((q.xxyz+q.yzzw)*q.zywx);}
 // it takes him from the side the breath comes from, and climbs
 fn delay(i:i32,P:vec3f)->f32{let f=A.f[i];let q=P-f.at.xyz;let c=dot(normalize(q.xz+vec2f(1e-4)),f.d.xy);return (1.-c)*.035+sat(q.y/max(f.t.x,.3))*.06+min(length(q.xz)*.02,.15);}
+// a point of the finished picture, so many metres off along the axis of the view: in the world. The finished picture does not tremble (uVPn)
+// how far off the middle of one of them is. The skin of ice is kept against this: twenty metres off, the numbers of its picture would be steps of 15 mm
+fn midZ(i:i32)->f32{let f=A.f[i];return dot(vec4f(F.uVPn[0].w,F.uVPn[1].w,F.uVPn[2].w,F.uVPn[3].w),vec4f(f.at.xyz+vec3f(0.,f.t.x*.5,0.),1.));}
+fn spotAt(p:vec2f,w:f32)->vec3f{let c=F.uVPn;/* two rows of it: x and y of the screen, times w */let n=vec2f(p.x/F.uOut.x*2.-1.,1.-p.y/F.uOut.y*2.);let a=F.uIVPn*vec4f(n,.5,1.);let r=a.xyz/a.w-F.uCam;return F.uCam+r*(w/dot(vec4f(c[0].w,c[1].w,c[2].w,0.).xyz,r));}

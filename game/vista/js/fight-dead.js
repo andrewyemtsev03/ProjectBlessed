@@ -10,7 +10,7 @@
 //  Sound: the class at the end of this file, which hears everything by on(fn), fn(name,{id,x,z,..}): wakes, rises, stands, draws, swipes, wounds, struck {share,metres}, bowled {by}, lands {v}, wall {v}, breaks {v}, rests, sinks, gives_up, won
 //  Address: ?dead=1..60 how many in all (30)   ?field=1..12 how many at once (11)
 import * as THREE from 'three';
-import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {loadSkeleton,Crowd} from './skeleton.js';import {CLIPS,RIG} from './skeleton-rig.js';import {Thrown,BODY} from './thrown.js';import {Ice,ICE,ask as breaks} from './frost-break.js';import {KNOCKBACK,metresFor,launch,push} from './hit-force.js';
+import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {loadSkeleton,Crowd} from './skeleton.js';import {CLIPS,RIG} from './skeleton-rig.js';import {Thrown,BODY} from './thrown.js';import {KNOCKBACK,metresFor,launch,push} from './hit-force.js';
 const TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),ask=(k,a,b,d)=>{const v=+new URLSearchParams(location.search).get(k);return v?Math.round(cl(v,a,b)):d};
 // metres, seconds
 export const DEAD={all:ask('dead',1,60,30),field:ask('field',1,12,11),hp:6,/* old bones: the lightest hit there is (a dagger's 14, the Stagger ring's 6) is all of it and more, so every one of them kills and throws him very far */
@@ -24,7 +24,7 @@ export const DEAD={all:ask('dead',1,60,30),field:ask('field',1,12,11),hp:6,/* ol
  rest:[1.1,2.3],                          // before the same one swipes again
  reach:1.30,arc:.75,step:.68,dmg:7,big:.30,graze:.7,// how far a swipe goes and how wide; how far he comes along with it; what it takes from a hero who has 100; how far it pushes him; how long nothing else touches him after a scratch he took in the middle of a blow
  slots:26,lies:[8,13],sinks:2.6};         // bodies there can be at a time, standing and lying; how long they lie, and how long the snow takes to have them
-const W=DEAD,HERO=.42,GIRTH=.27;
+const W=DEAD,HERO=.42,GIRTH=.27,HOLD=.055;/* so long a frozen one stands cracked before nothing is left of him (gpu/wgsl/frost.wgsl) */
 export const look={};
 
 let crowd=null;
@@ -35,7 +35,7 @@ export class Mind extends Foe{
  constructor(F){super(F);this.max=W.all;this.words={over:['The dead lie still','Press R to wake them again'],dead:['They pull you down among them','Every soul comes back']};this.first=false;this.ears=new Set([(n,e)=>this.snd.hear?.(n,e)]);const A=this.arena;
   // what a thrown body meets: the ground where one can walk, else whatever stands there, else nothing
   const deep=-1e6,ground=(x,z)=>{const y=A.y(x,z);if(y!==null)return y;const t=A.top(x,z);return t<-50?deep:t};this.under=ground;
-  this.W=new Thrown({ground,solids:A.sol.map(s=>[s[0],s[1],s[2]*(s[2]<.3?.75:.95),(A.y(s[0]+s[2]+.3,s[1])??A.y(s[0]-s[2]-.3,s[1])??0)+(s[2]<.3?1.25:s[2]<.7?1.0:3.4)])});this.W.standing=()=>this.up.map(q=>q.target);this.W.bowls=(t,h)=>this.bowled(t.q,h);this.W.on=(what,d)=>this.falls(what,d);this.buf=new Float64Array(900);this.up=[];
+  this.W=new Thrown({ground,solids:A.sol.map(s=>[s[0],s[1],s[2]*(s[2]<.3?.75:.95),(A.y(s[0]+s[2]+.3,s[1])??A.y(s[0]-s[2]-.3,s[1])??0)+(s[2]<.3?1.25:s[2]<.7?1.0:3.4)])});this.W.standing=()=>this.up.map(q=>q.target);this.W.bowls=(t,h)=>this.bowled(t.q,h);this.W.on=(what,d)=>this.falls(what,d);this.buf=new Float64Array(300);this.up=[];
   // where they can get up: ground he can walk to, with a good step of it all round
   this.spots=[];for(let i=0;i<A.g.length;i+=1){if(!A.g[i])continue;const cx=i%A.gw,cz=i/A.gw|0;if(cx%3||cz%3)continue;const x=A.b.min.x+(cx+.5)*A.C,z=A.b.min.z+(cz+.5)*A.C;let ok=true;for(let a=0;a<8&&ok;a++)ok=A.on(x+Math.cos(a*.785)*.8,z+Math.sin(a*.785)*.8,.1);if(ok&&Math.hypot(x-W.lair[0],z-W.lair[1])<W.leash+2)this.spots.push([x,z,A.hy[i]])}}
  on(fn){this.ears.add(fn);return()=>this.ears.delete(fn)}
@@ -60,8 +60,8 @@ export class Mind extends Foe{
  step(dt,raw){const F=this.F;this.t+=dt;this.f.st+=dt;const p=this.pos;if(this.ending)this.ending+=raw;
   if(this.mode==='sleep'){if(!F.fallen&&Math.hypot(p.x-W.lair[0],p.z-W.lair[1])<W.wake)this.wake()}
   else if(this.mode==='hunt'){this.leave(dt);if(this.mode==='hunt'&&!F.fallen){this.rouse(dt);this.choose(dt)}}
-  for(const q of this.all)if(q.lives)this.walks(q,dt);this.meet(dt);this.up=this.all.filter(q=>q.lives&&q.stands);this.W.step(dt);for(const q of this.all)if(!q.lives)this.lies(q,dt);
-  if(this.all.some(q=>q.done)){for(const q of this.all)if(q.done){if(q.ice)q.ice.mode='gone';q.b.hide();if(q.B)this.W.drop(q.B)}this.all=this.all.filter(q=>!q.done);this.up=this.up.filter(q=>q.lives)}
+  for(const q of this.all)if(q.lives)this.walks(q,dt);this.meet(dt);this.up=this.all.filter(q=>q.lives&&q.stands);this.W.step(dt);for(const q of this.all)if(!q.lives)if(q.broke)this.shatters(q,raw);else this.lies(q,dt);
+  if(this.all.some(q=>q.done)){for(const q of this.all)if(q.done){q.b.hide();if(q.B)this.W.drop(q.B)}this.all=this.all.filter(q=>!q.done);this.up=this.up.filter(q=>q.lives)}
   if(this.mode==='home'&&!this.live.length&&this.t>this.quiet){this.mode='sleep';this.F.go('sleep');if(!F.fallen){this.left=this.to=W.all;this.groups=0;this.guard(true)}}
   crowd.lay();const f=this.f;f.hp=this.left;const n=this.nearest();if(n){f.x=n.x;f.y=n.y;f.z=n.z}}
  nearest(){const p=this.pos;let b=null,d=1e9;for(const q of this.up){const e=Math.hypot(q.x-p.x,q.z-p.z);if(e<d){d=e;b=q}}return b}
@@ -87,7 +87,7 @@ export class Mind extends Foe{
  comes(q){let n=0;const p=this.pos,d=Math.hypot(q.x-p.x,q.z-p.z)+(q.cool>0?.5:0);for(const o of this.up)if(o!==q&&Math.hypot(o.x-p.x,o.z-p.z)+(o.cool>0?.5:0)<d)n++;return n<=(this.left<=W.last?W.busy[1]:W.busy[0])}
 
  /* ---- one of them ---- */
- walks(q,dt){if(q.iced)return;if(q.ice)this.sheets(q,dt);const F=this.F,p=this.pos,A=this.arena,b=q.b;q.t+=dt;q.cool=Math.max(0,q.cool-dt);let vx=0,vz=0,look=null,want=0;const dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz)||.01,to=Math.atan2(dx,dz);
+ walks(q,dt){if(q.iced)return;const F=this.F,p=this.pos,A=this.arena,b=q.b;q.t+=dt;q.cool=Math.max(0,q.cool-dt);let vx=0,vz=0,look=null,want=0;const dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz)||.01,to=Math.atan2(dx,dz);
   if(q.state==='wait'){if(q.t<q.wait)return;this.go(q,'rise',{fade:0});b.speed=1;this.stirs(q,1);this.say('rises',q)}
   if(q.state==='rise'){q.stands=q.t>1.1;look=to;q.crumbs=(q.crumbs||0)+dt;if(q.crumbs>.16&&q.t<1.7){q.crumbs=0;this.stirs(q,.35)}if(q.t>=CLIPS.rise.len){this.go(q,this.mode==='home'?'sink':this.mode==='sleep'?'guard':'walk',{fade:.25,from:R()*1.4});this.say('stands',q)}}
   else if(q.state==='guard'){/* he looks up when somebody comes near, and goes for him as soon as they hunt */if(d<11)look=to;if(this.mode==='hunt'&&(q.slack-=dt)<0)this.go(q,'walk',{fade:.3})}
@@ -111,12 +111,10 @@ export class Mind extends Foe{
 
  /* ---- frozen (fight-foe.js): each by himself, the others go on ---- */
  who(id){return this.all.find(q=>q.id===id)}
- ices(id){const q=this.who(id);q.iced=true;q.v=0;/* he stands in one piece of ice, and it is known before the blow where that will break (frost-break.js) */if(!q.b.seen){q.b.place(q.x,q.y,q.z,q.face);q.b.step(0)}const o=q.lump={at:[q.x,q.y,q.z],clouds:q.b.clouds(),seed:q.n};q.ice=null;breaks(o,i=>{if(q.lump===o&&q.lives&&q.iced)q.ice=i})}
+ ices(id){const q=this.who(id);q.iced=true;q.v=0;if(!q.b.seen){q.b.place(q.x,q.y,q.z,q.face);q.b.step(0)}}
  icy(){}frame(){return null/* bones of the crowd, which keeps their last place itself (skeleton.js: lay) */}
- melts(id){const q=this.who(id);if(!q)return;q.iced=false;if(q.lives)q.ice=q.lump=null}
- thaws(id){const q=this.who(id);q.iced=false;q.lump=null;if(q.ice){q.ice.mode='thaws';q.ice.t=0;q.b.lock(q.ice.at)}if(this.mode==='home')this.go(q,'sink',{fade:.3});else if(q.state==='swipe'){q.done1=true;q.air=false;q.cool=W.rest[0]+R()*(W.rest[1]-W.rest[0]);this.go(q,'walk',{fade:.25})}}
- // who lives on: the ice lets go of him, thins on his bones as he moves, and is gone
- sheets(q,dt){const I=q.ice;if((I.t+=dt)>ICE.thaws){I.mode='gone';q.ice=null;return}I.follows((b,m)=>{const M=q.b.M[b].elements,H=q.b.inv;const A=H[b].elements;for(let r=0;r<3;r++)for(let c=0;c<4;c++)m[r*4+c]=M[r]*A[c*4]+M[r+4]*A[c*4+1]+M[r+8]*A[c*4+2]+M[r+12]*A[c*4+3]});I.s.fill(1-.5*I.t/ICE.thaws)}
+ melts(id){const q=this.who(id);if(q)q.iced=false}
+ thaws(id){const q=this.who(id);q.iced=false;if(this.mode==='home')this.go(q,'sink',{fade:.3});else if(q.state==='swipe'){q.done1=true;q.air=false;q.cool=W.rest[0]+R()*(W.rest[1]-W.rest[0]);this.go(q,'walk',{fade:.25})}}
 
  /* ---- they fall ---- */
  // b: a blow of the weapons (weapons.js), measured already (hit-force.js: b.push)
@@ -130,11 +128,14 @@ export class Mind extends Foe{
  bowled(q,h){if(!q?.lives)return;const u=this.flung(KNOCKBACK.bowls*h.speed/W.hp,h.way);this.note('bowled',{id:q.id,by:h.by.id,share:+u.share.toFixed(2),metres:+u.metres.toFixed(1),from:[+q.x.toFixed(2),+q.z.toFixed(2)]});this.say('bowled',q,{by:h.by.id,share:u.share});this.chips(q.x,q.y+1.1,q.z,u.way,8,.7);this.kill(q,u)}
  // the fire has him: his bones let go of each other where he stands
  burns(q){if(!q.lives)return;this.note('burned',{id:q.id});this.kill(q,launch(.4,[Math.sin(q.face+Math.PI),Math.cos(q.face+Math.PI)]))}
- kill(q,h){const F=this.F;if(this.mode==='sleep')this.wake();if(!q.b.seen){q.b.place(q.x,q.y,q.z,q.face);q.b.step(0)}const x=q.b.points();q.lives=q.stands=false;q.state='flies';q.t=0;q.from=[q.x,q.z];if(q.iced){/* frozen solid: he does not fly, he breaks */const [a,c,d]=q.struck||[q.x,q.y+1.2,q.z],l=Math.hypot(h.v[0],h.v[2])||1,w=[h.v[0]/l,h.v[2]/l],g=this.fx.g;this.grains(a,c,d,[w[0]*1.6,w[1]*1.6],34,1.5);this.grains(q.x,q.y+.7,q.z,w,14,1);/* ice dust, gone in a moment */for(let i=0;i<7;i++){const u=i/6;g.puff(a+(q.x-a)*u+pn()*.16,c+(q.y+.35-c)*u+pn()*.1,d+(q.z-d)*u+pn()*.16,w[0]*(.6+2.4*R())*(1-u*.7)+pn()*.7,.2+R()*.7,w[1]*(.6+2.4*R())*(1-u*.7)+pn()*.7,.2+R()*.2,.07+R()*.09,.12)}const I=q.ice??=new Ice(q.lump);q.B=I.shatter(this.W,{hit:q.struck,v:h.v,seed:q.n,id:q.id});q.b.lock(q.ice.at)}else{q.ice=null;q.B=this.W.throw({rig:RIG,points:x,v:h.v,spin:h.spin,seed:q.n,id:q.id});q.b.fall(x)}this.up=this.up.filter(o=>o!==q);q.stay=W.lies[0]+R()*(W.lies[1]-W.lies[0])+(q.ice?ICE.melt[0]+ICE.melt[1]-6:0);this.left--;
+ kill(q,h){const F=this.F;if(this.mode==='sleep')this.wake();if(!q.b.seen){q.b.place(q.x,q.y,q.z,q.face);q.b.step(0)}q.lives=q.stands=false;q.t=0;q.from=[q.x,q.z];if(q.iced)this.crumbles(q,h);else{const x=q.b.points();q.state='flies';q.B=this.W.throw({rig:RIG,points:x,v:h.v,spin:h.spin,seed:q.n,id:q.id});q.b.fall(x)}this.up=this.up.filter(o=>o!==q);q.stay=W.lies[0]+R()*(W.lies[1]-W.lies[0]);this.left--;
   if(!this.left){this.f.dead=true;this.mode='dead';this.ending=1e-3;F.over=1e-3;F.go('die');F.stop=Math.max(F.stop,.16);this.say('won',q);if(this.hud.left<9)this.hud.left=.01}else this.next=Math.max(this.next,.35)}
+ // frozen solid he does not fly: he goes to pieces with the ice, and nothing is left of him, no bone and no body. gpu/frost-bind.js shows it. The blow bites for a moment, and the ground shakes a little: more for several at once
+ crumbles(q,h){const F=this.F,c=this.fx.cam;q.state='breaks';q.broke={v:[...h.v],at:q.struck?[...q.struck]:[q.x,q.y+1.15,q.z],t:0};F.stop=Math.max(F.stop,.085);if(c){c.shake=Math.min(1.05,Math.max(c.shake,.62)+.10);c.fv-=5}this.note('broke',{id:q.id})}
+ shatters(q,raw){if((q.broke.t+=raw)<HOLD)return;q.done=true;this.note('gone',{id:q.id,metres:0,ice:true})}
  // A piece that broke off him and fell into the deep, while his hips are still over ground: from here on it is no part of his body any more. Weighed in with the rest it drew his middle down until thrown.js held all of him for fallen, and he was gone from the snow he lay on. Whose hips fall falls as he is
- sheds(q){const B=q.B,D=BODY.deep,{x,m,rig}=B,S=rig.seg;let low=false,X=0,Y=0,Z=0,M=0;for(let i=0;i<B.n;i++){low||=x[i*3+1]<D;if(S[i]===0){X+=x[i*3]*m[i];Y+=x[i*3+1]*m[i];Z+=x[i*3+2]*m[i];M+=m[i]}}if(!low)return;/* blocks of ice hang together no more: each falls or lies by itself, the hips as well */if(!rig.ice){const g=this.under(X/M,Z/M);if(g<=D||Y/M<g-.5)return}
-  /* what still hangs on something that lies higher stays */const off=new Set(S);for(let i=0;i<B.n;i++)if(x[i*3+1]>=D)off.delete(S[i]);for(let n=-1;n!==off.size;){n=off.size;for(const j of B.joints)if(j.on&&off.has(S[j.a])!==off.has(S[j.b])){off.delete(S[j.a]);off.delete(S[j.b])}}if(!off.size||off.size===new Set(S).size)return;
+ sheds(q){const B=q.B,D=BODY.deep,{x,m,rig}=B,S=rig.seg;let low=false,X=0,Y=0,Z=0,M=0;for(let i=0;i<B.n;i++){low||=x[i*3+1]<D;if(S[i]===0){X+=x[i*3]*m[i];Y+=x[i*3+1]*m[i];Z+=x[i*3+2]*m[i];M+=m[i]}}if(!low)return;const g=this.under(X/M,Z/M);if(g<=D||Y/M<g-.5)return;
+  /* what still hangs on something that lies higher stays */const off=new Set(S);for(let i=0;i<B.n;i++)if(x[i*3+1]>=D)off.delete(S[i]);for(let n=-1;n!==off.size;){n=off.size;for(const j of B.joints)if(j.on&&off.has(S[j.a])!==off.has(S[j.b])){off.delete(S[j.a]);off.delete(S[j.b])}}if(!off.size)return;
   const K=[],to=[];for(let i=0;i<B.n;i++)if(!off.has(S[i])){to[i]=K.length;K.push(i)}const has=l=>to[l[0]]!==undefined&&to[l[1]]!==undefined,pick=v=>Float64Array.from(K.flatMap(i=>[v[i*3],v[i*3+1],v[i*3+2]])),of=v=>K.map(i=>v[i]),move=l=>[to[l[0]],to[l[1]],l[2]],keep=rig.keep||[];
   /* for the picture: where every point of him is, those that are gone at their last place */if(!q.whole){q.whole=x.slice();q.at=K}else q.at=K.map(i=>q.at[i]);
   B.len=B.len.filter((_,i)=>has(rig.sticks[i]));B.near=B.near.filter((_,i)=>has(keep[i]));B.rig={...rig,r:of(rig.r),m:of(m),seg:of(S),sticks:rig.sticks.filter(has).map(move),keep:keep.filter(has).map(move)};/* the joints keep their numbers: the dice go by them (thrown.js: crack) */B.joints=B.joints.map(j=>{const a=to[j.a],b=to[j.b];return a===undefined||b===undefined?{...j,a:0,b:0,on:false}:{...j,a,b}});
@@ -144,9 +145,7 @@ export class Mind extends Foe{
  // thrown, lying, going under
  lies(q,dt){const B=q.B;q.t+=dt;if(!B.asleep)this.sheds(q);if(B.gone){q.done=true;this.note('gone',{id:q.id,metres:+Math.hypot(B.c[0]-q.from[0],B.c[2]-q.from[1]).toFixed(1)});return}const at=this.points(q);if(B.asleep){q.lay=(q.lay||0)+dt;if(!q.told){q.told=true;q.x=B.c[0];q.z=B.c[2];this.note('lies',{id:q.id,metres:+Math.hypot(q.x-q.from[0],q.z-q.from[1]).toFixed(1),y:+B.c[1].toFixed(1),pieces:B.loose+1})}
    /* room for those who still want to get up: the oldest go first */const full=this.to>0&&this.all.length>crowd.all.length-4&&!this.all.some(o=>o.sink>0);if(!q.sink&&(q.lay>q.stay||full&&q===this.all.find(o=>!o.lives&&o.lay))){q.sink=1e-6;this.say('sinks',q)}if(q.sink){q.sink+=dt/W.sinks;if(q.sink>=1){q.done=true;return}}}
-  if(q.ice)return this.blocks(q,at);if(q.still&&!q.sink)return;q.b.fly(at,q.sink?.45*q.sink*q.sink:0);q.still=B.asleep}
- // the same for one who lies in pieces of ice: they melt before he goes under, and leave his bones on the ground
- blocks(q,at){const I=q.ice,down=q.sink?.45*q.sink*q.sink:0;I.sunk=down;if(!q.B.asleep){I.moves(at);I.still=false}else{if(!I.last){I.moves(at);I.last=true}I.still=q.lay<ICE.melt[0]*.4&&!q.sink;if(I.still)return;if(I.mode!=='gone')I.melts(q.lay,this.under);else if(!down)return}q.b.ride(I,down)}
+  if(q.still&&!q.sink)return;q.b.fly(at,q.sink?.45*q.sink*q.sink:0);q.still=B.asleep}
 
  /* ---- the picture ---- */
  // chips of old bone
@@ -154,9 +153,7 @@ export class Mind extends Foe{
  snow(x,y,z,k,dx=0,dz=0){const A=this.world.weather,g=this.fx.g;if(A?.burst){A.burst({x,y,z,r:.18+.25*k,k:.25+.6*k,dx,dz,up:.6+1.1*k});return}for(let i=0;i<4+10*k;i++){const a=R()*TAU,v=.4+R()*1.4*k;g.puff(x+Math.sin(a)*.12,y+.05,z+Math.cos(a)*.12,Math.sin(a)*v+dx*.5,.3+R()*1.1*k,Math.cos(a)*v+dz*.5,.4+R()*.6,.10+R()*.20*k,.34)}for(let i=0;i<10+44*k;i++){const a=R()*TAU,v=.5+R()*2.4*k;g.bit(x+pn()*.1,y+.04,z+pn()*.1,Math.sin(a)*v+dx,.7+R()*2.8*k,Math.cos(a)*v+dz,.4+R()*.6,.004+R()*.006,0,1.15)}}
  // the snow opens over him
  stirs(q,k){/* he lies along the way he looks, hands in front */const a=q.face,r=k<1?pn()*.6:.1,s=k<1?pn()*.25:0;this.snow(q.x+Math.sin(a)*r+Math.cos(a)*s,q.y,q.z+Math.cos(a)*r-Math.sin(a)*s,k);if(k>=.8)this.world.trail?.press(q.x,q.z,.42,.85)}
- falls(what,d){const id=d.body.id,v=d.v||0;if(d.body.rig.ice)return this.cracks(what,d);if(what==='lands'||what==='wall'){const k=cl((v-1.5)/9),y=d.y;if(k>.03)this.snow(d.x,y,d.z,k*.9,d.body.v[0]*.10,d.body.v[2]*.10);if(what==='lands'&&v>2)this.world.trail?.press(d.x,d.z,.16+.2*k,.45+.4*k);if(what==='wall'&&v>5)this.chips(d.x,y,d.z,[-d.body.v[0]*.1,-d.body.v[2]*.1],10,.8)}else if(what==='breaks')this.chips(d.x,d.y+.15,d.z,[d.body.v[0]*.12,d.body.v[2]*.12],9,.8);this.say(what,{id,x:d.x,z:d.z},{v})} // a block of ice comes down: it knocks snow up, not bones, and splinters where it breaks again
- cracks(what,d){const v=d.v||0,k=cl((v-1.2)/7),B=d.body,w=[B.v[0]*.12,B.v[2]*.12];if(what==='breaks')this.grains(d.x,d.y+.05,d.z,w,16,.9);else if(what==='lands'||what==='wall'){if(k>.05)this.snow(d.x,d.y,d.z,k*.32,w[0],w[1]);if(v>2)this.grains(d.x,d.y+.04,d.z,w,4+10*k,.4+.5*k);if(what==='lands'&&v>2)this.world.trail?.press(d.x,d.z,.10+.10*k,.4+.4*k)}if(v>1.6)this.F.frost?.sound?.lump({x:d.x,z:d.z},v,what==='breaks');this.say(what,{id:B.id,x:d.x,z:d.z},{v,ice:true})}
- grains(x,y,z,w,n,k){const g=this.fx.g;for(let i=0;i<n;i++){const a=R()*TAU,v=(.4+R()*1.9)*k;g.bit(x+pn()*.06,y+R()*.05,z+pn()*.06,w[0]*(1+R())+Math.sin(a)*v,.3+R()*1.7*k,w[1]*(1+R())+Math.cos(a)*v,.5+R()*.6,.003+R()*R()*.007,0,1.3)}}
+ falls(what,d){const id=d.body.id,v=d.v||0;if(what==='lands'||what==='wall'){const k=cl((v-1.5)/9),y=d.y;if(k>.03)this.snow(d.x,y,d.z,k*.9,d.body.v[0]*.10,d.body.v[2]*.10);if(what==='lands'&&v>2)this.world.trail?.press(d.x,d.z,.16+.2*k,.45+.4*k);if(what==='wall'&&v>5)this.chips(d.x,y,d.z,[-d.body.v[0]*.1,-d.body.v[2]*.1],10,.8)}else if(what==='breaks')this.chips(d.x,d.y+.15,d.z,[d.body.v[0]*.12,d.body.v[2]*.12],9,.8);this.say(what,{id,x:d.x,z:d.z},{v})}
  clear(){}
  show(){}
 }
@@ -167,7 +164,7 @@ export class Sound extends FightSound{
  constructor(ear){super(ear);for(const [n,c] of Object.entries(DRY)){this.list[n]=c;for(let i=0;i<c;i++)fetch(new URL(`../snd/ossuary/${n}_${String(i+1).padStart(2,'0')}.mp3`,import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){this.raw[n+i]=b;if(this.c)this.dec(n+i)}}).catch(()=>{})}this.when={}}
  // the same kind of sound not twice within so many milliseconds: ten who land at once are not ten times as loud
  one(n,ms,o){const t=performance.now();if(t-(this.when[n]??-1e9)<ms)return;this.when[n]=t;this.play(n,{far:10,w:.10,...o})}
- hear(name,e){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0;if(e.ice)return;/* ice, not bone: frost-sound.js */
+ hear(name,e){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0;
   if(name==='struck'){this.play('oak',{at,g:.55,r:1.25})/* the weapon's own sound on something hard and dry (weapons-fight.js: MET) */;this.one('step_bone_snap',30,{at,g:.8+Math.min(.5,e.metres/40)});this.one('bone_scatter',50,{at,g:.6})}
   else if(name==='bowled')this.one('bone_scatter',60,{at,g:.7});else if(name==='breaks')this.one('bone_collapse',160,{at,g:.45+.05*Math.min(10,v)});else if(name==='wall')this.one('step_bone_snap',90,{at,g:.3+.07*Math.min(10,v)});else if(name==='lands'&&v>2.6)this.one('bone_scatter',110,{at,g:.18+.05*Math.min(10,v)})/* bones alone: the hero's own fall (thud) lies under everybody else's landing and rings like a bell */
   else if(name==='rises'){this.one('grit_fall',120,{at,g:.7});this.one('drag_dry',200,{at,g:.5,r:.9})}else if(name==='stands'||name==='draws')this.one('bone_shift',120,{at,g:name==='draws'?.65:.5});else if(name==='steps'&&R()<.3)this.one('bone_shift',260,{at,g:.22,far:7});else if(name==='swipes')this.one('swing',80,{at,g:.34,r:1.25});else if(name==='sinks')this.one('grit_fall',300,{at,g:.35})}
