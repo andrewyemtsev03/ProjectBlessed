@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {arsenal,TwoHands} from '../../../game/vista/js/weapons.js';
-import {discharge,sees,fan} from '../../../game/vista/js/scattergun.js';
+import {discharge,sees,fan,aimed} from '../../../game/vista/js/scattergun.js';
 import {CHAOS,affords} from '../../../game/vista/js/chaos-weapon.js';
 const data=JSON.parse(readFileSync(new URL('../../../game/vista/js/weapons.json',import.meta.url)));
 const kit=arsenal(data),p={x:0,y:0,z:0},target=(id,x,z)=>({id,x,z,y:0,h:1.8,r:.25});
@@ -75,6 +75,15 @@ for(const head of ['ice','fire']){ // the serpent: what he aims at takes the sho
  const neck=part(head,1.2,1.5,.5,{open:false}),far=part(head+3,0,2.6,.5,{of:head}),him={whole:()=>[far,part('body9',2,2,.6,{of:'body'})]};assert.equal(shot([neck,coil],{him})[0].g,far);
  const {A,F,start,fire,log}=setup('r',[neck,coil]);F.arena=arena();F.him=him;const struck=[],own=A.find=id=>A.targets().find(g=>g.id===id);A.land=b=>{log.push(b);struck.push(A.find(b.target))};start();fire();assert.deepEqual(log.map(b=>[b.target,b.open]),[[head,true]]);assert.deepEqual(struck,[far]);assert.equal(A.find,own);assert.equal(F.hp,95);
 }
+{ // held over him, or beside the line: only if the shot meets nobody else
+ const w=kit.weapons.pistol,g=(id,x,y,z,o={})=>({id,x,y,z,r:.5,h:.9,...o}),ids=(L,him=null,face=0)=>fan(w,p,face,L,arena(),him).map(q=>q.g.id);
+ assert.deepEqual(ids([g('ice',0,2.3,1.5)]),['ice'],'a head right over the fire');assert.deepEqual(ids([g('ice',0,3.2,1.5)]),[],'far over it');assert.deepEqual(ids([g('ice',0,3.1,3)]),[],'over the top of the fire');assert.deepEqual(ids([g('ice',0,2.3,5)]),[],'high, and farther than the fire goes');
+ assert.deepEqual(ids([g('tail',0,2.3,1.5),g('enemy',0,0,3)]),['enemy'],'who stands in it goes before');assert.deepEqual(ids([g('a',.3,2.3,1.6),g('b',0,2.3,1.5)]),['b'],'one of them, the nearest');
+ assert.deepEqual(ids([],{whole:()=>[g('ice4',.9,0,1.6,{of:'ice'})]}),['ice4'],'a place of hers beside the line');
+ // the cursor on a raised head: from an eye above and behind him the ground under it lies far off to the other side
+ const eye={x:0,y:9,z:-9},on=(x,y,z)=>{const d=[x-eye.x,y-eye.y,z-eye.z],l=Math.hypot(...d);return{origin:eye,direction:{x:d[0]/l,y:d[1]/l,z:d[2]/l}}},turn=(foes,c,o={})=>{const t=(.9-eye.y)/c.direction.y,face=Math.atan2(eye.x+c.direction.x*t,eye.z+c.direction.z*t),{A,H}=setup('r',foes);A.F.arena=arena();A.F.ray={ray:c};A.F.input={seen:true};Object.assign(A.F,o);H.press('r');return[aimed(A,H.step(.01,.01,'free',0),face),face]};
+ const head=g('head',0,1.5,-1),[to,was]=turn([head],on(0,2.2,-1));assert.ok(Math.abs(was)<.01&&Math.abs(Math.abs(to)-Math.PI)<.01,'turns round to it');{const [a,b]=turn([head,g('other',0,0,2)],on(0,2.2,-1));assert.equal(a,b,'somebody stands there: as ever')}{const [a,b]=turn([head],on(3,0,-1));assert.equal(a,b,'the cursor beside it: as ever')}{const [a,b]=turn([head],on(0,2.2,-1),{auto:()=>0});assert.equal(a,b)}
+}
 for(const hand of ['l','r'])for(const whole of [false,true,undefined,1]){ // the Bellwraith says with `whole` that one clip holds his reeling too: a yes or no, no geometry
  const {A,F,H,gun,start,fire,log,shots}=setup(hand,[target('enemy',0,1.6),target('crow',.5,2)]);F.him={whole};F.f={kx:0,kz:0};A.find=()=>null;start();fire();fire();assert.deepEqual(log.map(b=>b.target),['enemy','crow'],'whole: '+whole);assert.ok(log[0].dmg>50);assert.deepEqual(log[0].way,[0,0]);assert.equal(F.hp,95);assert.deepEqual(shots,['chaosBlast']);assert.ok(gun.readyAt>H.clock);
 }
@@ -96,4 +105,4 @@ for(const hp of [5,3,1]){ // no blood for it: no strike, no reload, no word to t
 { // the way of every other weapon is untouched by low health
  const H=new TwoHands(kit);H.refuses=w=>!affords(w,1);H.take('r',p,H.put('longsword',p));assert.equal(H.press('r'),true);assert.equal(H.step(.01,.01,'free',0).weapon,'longsword');
 }
-console.log('Scattergun fan, cover, bosses, the aimed part of the serpent, reload, switches, rolls adjacent hands, sight and the price of Chaos passed.');
+console.log('Scattergun fan, cover, bosses, the aimed part of the serpent, what is held high, the cursor on it, reload, switches, rolls adjacent hands, sight and the price of Chaos passed.');
