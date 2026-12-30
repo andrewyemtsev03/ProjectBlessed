@@ -1,0 +1,38 @@
+// The streaks of smoke that Death sheds, and out of which he is made: from many places of him (hood, shoulders, sleeves, hem, the head of the scythe) smoke comes away all the time and is then left to the air, so it hangs back, whips and curls when he moves. While he is only coming, those places are still on the hero's three blades and run from there into him; when he goes they run back.
+//   const W=new Wisps()     W.step(dt,D,from,up)  every picture: D the Death (harvester-spirit.js), from(k,u) a point on the hero's blade k=0..2, u=0..1 along it, or null; up: he is coming or here     W.fill(eye)  how many pieces there are to draw; W.f the points, W.i the pieces from far to near (gpu/wgsl/harvest-wisp.wgsl)     W.clear()
+import * as THREE from 'three';
+const LONG=40,EV=.030,FAR=.16,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+// where they come from, in his own measure (height 1), which way they leave (metres a second in his own directions), half their width in metres where they begin and where they end, how much they rise, how long they last
+const FROM=[];{const add=(n,f)=>{for(let i=0;i<n;i++)FROM.push({...f((i+.5)/n,i),s:FROM.length})};
+ /* the peak and the back of the hood */add(9,(u,i)=>{const a=(u-.5)*3.6;return{on:'hood',p:[Math.sin(a)*.085,.17+.09*Math.cos(a*.8)+pn()*.02,-.075-.05*Math.cos(a)],v:[Math.sin(a)*1.6,1.8,-3.4],w:[.15,.62],up:1.0,T:1.0}});
+ /* its rim */add(4,u=>({on:'hood',p:[(u-.5)*.17,.20-.9*Math.abs(u-.5)*.13,.085],v:[(u-.5)*.8,1.3,-.5],w:[.07,.26],up:1.1,T:.7}));
+ /* over the shoulders */add(16,(u,i)=>{const s=i%2?1:-1,k=.09+.15*(i>>1)/7;return{on:'body',p:[s*k,.80-.35*k+pn()*.02,-.05+pn()*.05],v:[s*2.2,1.2,-2.6],w:[.15,.62],up:.8,T:.95}});
+ /* down his back and sides */add(16,u=>{const a=Math.PI+(u-.5)*4.4,y=.24+.44*((u*7.3)%1);return{on:'body',p:[Math.sin(a)*(.15+.05*(1-y)),y,Math.cos(a)*.13],v:[Math.sin(a)*2.9,.3,Math.cos(a)*2.9],w:[.15,.60],up:.4,T:.9}});
+ /* hanging from the sleeves */add(16,(u,i)=>({on:i%2?'sl':'sr',u:.15+.85*(i>>1)/7,p:[pn()*.03,-.07-.06*(i>>1)/7,pn()*.03],v:[pn()*.3,-.9,-.3],w:[.11,.46],up:-.5,T:.8}));
+ /* out over the ground */add(12,u=>{const a=u*6.283+pn()*.2;return{on:'foot',p:[Math.sin(a)*(.10+R()*.06),.03+R()*.07,Math.cos(a)*(.10+R()*.06)],v:[Math.sin(a)*2.3,-.1,Math.cos(a)*2.3],w:[.18,.70],up:.1,T:1.15}});
+ /* and off the head of his scythe, thin */add(8,u=>({on:'edge',u:(u*3.7)%1,k:u,p:[pn()*.01,pn()*.01,pn()*.01],v:[0,.3,0],w:[.05,.26],up:.6,T:.5}))}
+export class Wisps{
+ constructor(){const n=FROM.length*LONG;this.f=new Float32Array(n*8);this.i=new Uint32Array(n*2);this.key=new Float64Array(n);this.L=FROM.map(()=>({q:[],own:0,run:R()*9}));this.t=0;this.n=0;this.a=new THREE.Vector3();this.b=new THREE.Vector3()}
+ clear(){for(const l of this.L)l.q.length=0;this.n=0}
+ // the air: great slow eddies and small quick ones. Not exactly a curl, but nothing gathers in it
+ air(p,t,s,o){const a=p[0]*1.15+s*.9,b=p[1]*1.05-t*1.1,c=p[2]*1.15+s*1.3,d=p[0]*2.9-t*1.9,e=p[1]*2.7-t*2.4,f=p[2]*2.9+t*1.6;o[0]=.95*Math.sin(b*1.7+c)+.60*Math.sin(e+f*.7+s);o[1]=.45*Math.sin(a*1.3+c*1.1+t)+.35*Math.sin(d+f);o[2]=.95*Math.cos(b*1.6+a)+.60*Math.cos(e-d*.6+s);return o}
+ // the place where one of them begins just now
+ at(e,D){const v=this.a.set(...e.p),{org,Q,S}=D.where;if(e.on==='body')return v.applyQuaternion(Q).multiplyScalar(S).add(org);
+  if(e.on==='hood'){const c=Math.cos(-D.raise),s=Math.sin(-D.raise),y=v.y*c-v.z*s,z=v.y*s+v.z*c,a=D.nod,C=Math.cos(a),N=Math.sin(a);return v.set(v.x*C+z*N,y+.80+D.neck,-v.x*N+z*C+D.neck*.5).applyQuaternion(Q).multiplyScalar(S).add(org)}
+  if(e.on==='foot')return v.multiplyScalar(S).add(D.foot).setY(D.foot.y+e.p[1]*S);
+  if(e.on==='edge'){const k=D.blade;return v.set(k.inner[0]+(k.outer[0]-k.inner[0])*e.u+D.back.x*(e.k-.5)*.9,k.inner[1]+(k.outer[1]-k.inner[1])*e.u+D.back.y*(e.k-.5)*.9,k.inner[2]+(k.outer[2]-k.inner[2])*e.u+D.back.z*(e.k-.5)*.9)}
+  const g=e.on[1],w=D.at,A=w['e'+g],B=w['h'+g];v.multiplyScalar(S);const x=v.x,y=v.y,z=v.z;return v.lerpVectors(A,B,e.u).add(this.b.set(x,y,z))}
+ step(dt,D,from,up){this.t+=dt;const f=D.form,on=f>.01&&D.where,o=[0,0,0],low=D.foot.y+.05,fast=up?1:3.2;let any=0;
+  for(let n=0;n<this.L.length;n++){const l=this.L[n],e=FROM[n],q=l.q;
+   for(const p of q){if(p===q.at(-1)&&on)continue;p.age+=dt*fast/e.T;this.air(p.p,this.t,e.s*.61,o);const k=1-Math.exp(-dt*2.9);p.v[0]+=(o[0]-p.v[0])*k;p.v[1]+=(o[1]+e.up-p.v[1])*k;p.v[2]+=(o[2]-p.v[2])*k;for(let i=0;i<3;i++)p.p[i]+=p.v[i]*dt;if(p.p[1]<low){p.p[1]=low;p.v[1]=Math.abs(p.v[1])*.2}}
+   /* it spreads and loses its corners */{const k=(1-Math.exp(-dt*14))*.5;for(let i=1;i<q.length-1;i++){const p=q[i].p,g=q[i-1].p,r=q[i+1].p;for(let j=0;j<3;j++)p[j]+=((g[j]+r[j])*.5-p[j])*k}}
+   while(q.length&&(q[0].age>=1||q.length>=LONG))q.shift();
+   if(on){/* each on its own way there: those that go to the hood last */const a=this.at(e,D),j=(n*.618)%1,k=ss(.02+.36*j,.42+.58*j,f),h=k<1?from(n%3,.15+.85*((n*.381)%1)):null;if(h){const m=Math.sin(k*Math.PI)*.55,x=h[0]+(a.x-h[0])*k+Math.sin(n*2.4+k*5)*m,y=h[1]+(a.y-h[1])*k+m*.5,z=h[2]+(a.z-h[2])*k+Math.cos(n*2.4+k*5)*m;a.set(x,y,z)}
+    const was=l.last,vx=was&&dt>0?(a.x-was[0])/dt:0,vy=was&&dt>0?(a.y-was[1])/dt:0,vz=was&&dt>0?(a.z-was[2])/dt:0,jump=vx*vx+vy*vy+vz*vz>3600;if(jump)q.length=0;l.last=[a.x,a.y,a.z];
+    if(was&&!jump)l.run+=Math.hypot(vx,vy,vz)*dt*.8+dt*.9;let t=q.at(-1);l.own+=dt;const steps=!t?1:l.own>EV||q.length>1&&Math.hypot(a.x-q.at(-2).p[0],a.y-q.at(-2).p[1],a.z-q.at(-2).p[2])>FAR?1:0;/* a third of what he moves at is left in it */const V=this.b.set(...e.v).applyQuaternion(D.where.Q),K=.26,c=cl(9/(Math.hypot(vx,vy,vz)*K+1e-3));
+    if(steps){l.own=0;/* a long way in one picture: points between, on a bow */const B=q.at(-1),C_=q.at(-2),L=B?Math.hypot(a.x-B.p[0],a.y-B.p[1],a.z-B.p[2]):0,m=Math.min(6,Math.floor(L/FAR));if(C_&&m>0){const P=[a.x,a.y,a.z];for(let j=1;j<=m;j++){const u=j/(m+1);q.push({p:P.map((g,i)=>{const c=B.p[i],b=C_.p[i];return c+(g-c)*u+(c-b)*u*(1-u)*.35}),v:[...B.v],age:0,len:B.len+(l.run-B.len)*u,k:B.k})}}t={p:[a.x,a.y,a.z],v:[0,0,0],age:0,len:l.run,k:1};q.push(t);while(q.length>LONG)q.shift()}t.p[0]=a.x;t.p[1]=a.y;t.p[2]=a.z;t.len=l.run;t.v[0]=V.x+vx*K*c;t.v[1]=(e.on==='foot'?e.v[1]:V.y)+vy*K*c;t.v[2]=V.z+vz*K*c;t.k=(e.on==='foot'?.55:e.on==='body'?.8:1)*(k<1?.15+.85*ss(0,.6,k):1)*(up?1:.9)}
+   else l.last=null;
+   any+=q.length}this.live=any>0}
+ fill(eye){let n=0,m=0;const f=this.f,K=this.key,B=this.bits??=new Uint8Array(FROM.length*LONG);for(let s=0;s<this.L.length;s++){const q=this.L[s].q,e=FROM[s],N=q.length;for(let i=0;i<N;i++){const p=q[i],o=n*8,a=cl(p.age);f[o]=p.p[0];f[o+1]=p.p[1];f[o+2]=p.p[2];{/* where it bends hard it is narrow, or it would lie over itself */const g=q[i-1]?.p,r=q[i+1]?.p;let c=0;if(g&&r){const ax=p.p[0]-g[0],ay=p.p[1]-g[1],az=p.p[2]-g[2],bx=r[0]-p.p[0],by=r[1]-p.p[1],bz=r[2]-p.p[2],la=Math.hypot(ax,ay,az)+1e-4,lb=Math.hypot(bx,by,bz)+1e-4;c=Math.acos(cl((ax*bx+ay*by+az*bz)/(la*lb),-1,1))*2/(la+lb)}const w=e.w[0]+(e.w[1]-e.w[0])*Math.sqrt(a);f[o+3]=w/(1+w*c*1.3)}f[o+4]=a;/* both ends run out thin *//* drawn out long there is less of it in every place */const h=q[i-1]?.p||q[i+1]?.p||p.p,L=Math.hypot(p.p[0]-h[0],p.p[1]-h[1],p.p[2]-h[2]);f[o+5]=p.k*ss(0,.12,1-a)*(i===0?0:1)*Math.min(1,.55+.12/(L+.05));f[o+6]=p.len;f[o+7]=s;if(i<N-1){const r=q[i+1].p,dx=(p.p[0]+r[0])*.5-eye.x,dy=(p.p[1]+r[1])*.5-eye.y,dz=(p.p[2]+r[2])*.5-eye.z;B[n]=(i===0?1:0)|(i===N-2?2:0);K[m++]=Math.floor((1e4-Math.sqrt(dx*dx+dy*dy+dz*dz))*256)*4096+n}n++}}
+  K.subarray(0,m).sort();for(let i=0;i<m;i++){const k=K[i]%4096;this.i[i*2]=k;this.i[i*2+1]=B[k]}this.points=n;return this.n=m}
+}
