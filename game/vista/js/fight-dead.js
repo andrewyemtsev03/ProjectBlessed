@@ -10,7 +10,7 @@
 //  Sound: the class at the end of this file, which hears everything by on(fn), fn(name,{id,x,z,..}): wakes, rises, stands, draws, swipes, wounds, struck {share,metres,dies}, bowled {by,dies}, ticks (a splinter) {v}, lands {v}, wall {v}, breaks {v}, rests, sinks, gives_up, won
 //  Address: ?dead=1..60 how many in all (30)   ?field=1..12 how many at once (11)
 import * as THREE from 'three';
-import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {loadSkeleton,Crowd} from './skeleton.js';import {CLIPS,RIG} from './skeleton-rig.js';import {Thrown,BODY} from './thrown.js';import {boneHits,bring} from './bone-hits.js';
+import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {loadSkeleton,Crowd} from './skeleton.js';import {CLIPS,RIG,SIZE} from './skeleton-rig.js';import {Thrown,BODY} from './thrown.js';import {boneHits,bring} from './bone-hits.js';
 const TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),ask=(k,a,b,d)=>{const v=+new URLSearchParams(location.search).get(k);return v?Math.round(cl(v,a,b)):d};
 // metres, seconds
 export const DEAD={all:ask('dead',1,60,30),field:ask('field',1,12,11),hp:50,/* THE NUMBER for how many blows he takes. The longsword does 31 to 42: more than 42 and no more than 62, and he always takes two of them. A passive that brings its lowest to 50 makes it one again. (Critical, from 56: one already) */
@@ -19,16 +19,16 @@ export const DEAD={all:ask('dead',1,60,30),field:ask('field',1,12,11),hp:50,/* T
  rise:[3.0,7.2],                          // so far from him they get up
  lair:[-1.6,-1.0],wake:8.2,leash:15.2,patience:3.5,
  pace:[.80,1.20],turns:2.6,              // how fast they come and how fast they turn. The hero runs 4.6
- ring:[2.1,3.5],near:1.66,apart:.74,      // where those wait who do not swipe; from so near they swipe; how far apart they keep
+ ring:[2.1,3.5],near:1.83,apart:.81,      // where those wait who do not swipe; from so near they swipe; how far apart they keep
  busy:[2,3],last:16,gap:[.42,.85],        // so many may swipe at once: two, and three when no more than `last` are left; and so long between the beginnings of two swipes
  rest:[1.1,2.3],                          // before the same one swipes again
- reach:1.30,arc:.75,step:.68,dmg:7,big:.30,graze:.7,// how far a swipe goes and how wide; how far he comes along with it; what it takes from a hero who has 100; how far it pushes him; how long nothing else touches him after a scratch he took in the middle of a blow
+ reach:1.43,arc:.75,step:.75,dmg:7,big:.30,graze:.7,// how far a swipe goes and how wide; how far he comes along with it; what it takes from a hero who has 100; how far it pushes him; how long nothing else touches him after a scratch he took in the middle of a blow
  slots:26,lies:[8,13],sinks:2.6};         // bodies there can be at a time, standing and lying; how long they lie, and how long the snow takes to have them
-const W=DEAD,HERO=.42,GIRTH=.27,HOLD=.055;/* so long a frozen one stands cracked before nothing is left of him (gpu/wgsl/frost.wgsl) */
+const W=DEAD,HERO=.42,GIRTH=.27*SIZE,HOLD=.055;/* so long a frozen one stands cracked before nothing is left of him (gpu/wgsl/frost.wgsl) */
 export const look={};
 
 let crowd=null;
-export async function cast({ctx,place}){const K=await loadSkeleton({assets:ctx.assets});crowd=new Crowd(K,W.slots);place.root.add(crowd.root,bring(K).root);stage.enemy={root:crowd.root,radius:.3,height:1.75,clips:Object.keys(CLIPS),play(){return 1},update(){},onEvent(){}};stage.real.enemy=true;stage.size=1;/* he starts so near that he sees the three on the bridge at once, and far enough that they have not seen him */stage.spots={first:[7.0,4.6,4.0],again:[5.7,3.3,4.2]};return[]}
+export async function cast({ctx,place}){const K=await loadSkeleton({assets:ctx.assets});crowd=new Crowd(K,W.slots);place.root.add(crowd.root,bring(K).root);stage.enemy={root:crowd.root,radius:.3*SIZE,height:1.75*SIZE,clips:Object.keys(CLIPS),play(){return 1},update(){},onEvent(){}};stage.real.enemy=true;stage.size=1;/* he starts so near that he sees the three on the bridge at once, and far enough that they have not seen him */stage.spots={first:[7.0,4.6,4.0],again:[5.7,3.3,4.2]};return[]}
 export const enter=w=>prime(w,crowd.root);
 
 export class Mind extends Foe{
@@ -47,11 +47,11 @@ export class Mind extends Foe{
  reset(){this.W?.clear();for(const b of crowd.all)b.hide();this.all=[];this.up=[];this.mode='sleep';this.t=0;this.left=W.all;/* not dead yet */this.to=W.all;/* not up yet */this.count=0;this.next=0;this.groups=0;this.swiped=0;this.lost=0;this.ending=0;this.quiet=0;this.F.f={x:W.lair[0],z:W.lair[1],y:0,r:.3,face:0,state:'sleep',st:0,dead:false,hp:W.all};this.guard();crowd.lay()}
 
  /* ---- what the Fight and the weapons ask ---- */
- solid(){return false}reach(){return .3}open(){return false}mid(){return 1.1}shove(){}
+ solid(){return false}reach(){return .3}open(){return false}mid(){return 1.1*SIZE}shove(){}
  targets(){return this.up.map(q=>q.target)}
  shown(){return this.mode==='hunt'||this.ending>0&&this.ending<2.4}
- bulk(){return{parts:this.up.map(q=>({x:q.x,y:q.y,z:q.z,r:.26,h:1.6})),alive:true}}
- crown(){const q=this.up.reduce((a,b)=>!a||b.z<a.z?b:a,null)||this.f;return{x:q.x,z:q.z,top:(q.y||0)+1.8,low:(q.y||0)+1.2,r:.35}}
+ bulk(){return{parts:this.up.map(q=>({x:q.x,y:q.y,z:q.z,r:.26*SIZE,h:1.6*SIZE})),alive:true}}
+ crown(){const q=this.up.reduce((a,b)=>!a||b.z<a.z?b:a,null)||this.f;return{x:q.x,z:q.z,top:(q.y||0)+1.8*SIZE,low:(q.y||0)+1.2*SIZE,r:.35*SIZE}}
  // the giant's arms (relic-bone.js) lie only where somebody can reel from them. These do not reel: they are gone already
  reels(){}
  thing(){return null}struck(){return false}
@@ -77,8 +77,8 @@ export class Mind extends Foe{
   L.sort((a,b)=>b.k-a.k);for(let i=0;i<Math.min(14,L.length);i++){const c=L[i];if(!A.line(c.s[0],c.s[1],p.x,p.z,.45)&&!A.path(c.s[0],c.s[1],p.x,p.z,.45))continue;/* the open side: how wide would the widest gap round him still be? */if(others.length>=3&&this.gap([...dirs,c.a])<1.15&&this.gap(dirs)>=1.15&&i<9)continue;
    const out=[c];for(const e of [...L].sort((a,b)=>Math.hypot(a.s[0]-c.s[0],a.s[1]-c.s[1])-Math.hypot(b.s[0]-c.s[0],b.s[1]-c.s[1]))){if(out.length>=n)break;if(Math.hypot(e.s[0]-c.s[0],e.s[1]-c.s[1])>2.6)break;if(out.every(o=>Math.hypot(o.s[0]-e.s[0],o.s[1]-e.s[1])>1.05))out.push(e)}return out.map(o=>[o.s[0]+pn()*.16,o.s[1]+pn()*.16])}return[]}
  gap(a){if(a.length<2)return TAU;const s=[...a].sort((x,y)=>x-y);let g=s[0]+TAU-s.at(-1);for(let i=1;i<s.length;i++)g=Math.max(g,s[i]-s[i-1]);return g}
- rises(x,z,wait){const b=crowd.all.find(b=>!this.all.some(q=>q.b===b));if(!b)return;const M=this,p=this.pos,id='dead'+(++this.count),y=this.arena.y(x,z)??0,q={id,n:this.count,b,x,y,z,face:Math.atan2(p.x-x,p.z-z)+pn()*.5,lives:true,stands:false,state:'wait',t:0,wait,v:0,pace:W.pace[0]+R()*(W.pace[1]-W.pace[0]),cool:.1+R()*.7,seat:R()*TAU,ring:W.ring[0]+R()*(W.ring[1]-W.ring[0]),think:0,way:null,kx:0,kz:0,hp:W.hp,size:.95+R()*.09};b.size=q.size;b.hide();
-  q.target={q,get x(){return q.x},get y(){return q.y},get z(){return q.z},id,r:GIRTH,get h(){return q.state==='rise'?1.25:1.68*q.size},get hp(){return Math.max(0,q.hp)},max:W.hp,light:true/* hit-force.js: thrown the way the blade goes, and not out of the picture */,open:false,hurt:s=>M.hit(q,s),burn:d=>M.burns(q,d),parried:t=>M.turned(q,t)};this.to--;this.all.push(q)}
+ rises(x,z,wait){const b=crowd.all.find(b=>!this.all.some(q=>q.b===b));if(!b)return;const M=this,p=this.pos,id='dead'+(++this.count),y=this.arena.y(x,z)??0,q={id,n:this.count,b,x,y,z,face:Math.atan2(p.x-x,p.z-z)+pn()*.5,lives:true,stands:false,state:'wait',t:0,wait,v:0,pace:W.pace[0]+R()*(W.pace[1]-W.pace[0]),cool:.1+R()*.7,seat:R()*TAU,ring:W.ring[0]+R()*(W.ring[1]-W.ring[0]),think:0,way:null,kx:0,kz:0,hp:W.hp,size:SIZE*(.95+R()*.09)};b.size=q.size;b.hide();
+  q.target={q,get x(){return q.x},get y(){return q.y},get z(){return q.z},id,r:GIRTH,get h(){return q.state==='rise'?1.25*SIZE:1.68*q.size},get hp(){return Math.max(0,q.hp)},max:W.hp,light:true/* hit-force.js: thrown the way the blade goes, and not out of the picture */,open:false,hurt:s=>M.hit(q,s),burn:d=>M.burns(q,d),parried:t=>M.turned(q,t)};this.to--;this.all.push(q)}
  go(q,s,o={}){q.state=s;q.t=0;q.b.play(s==='walk'?'shamble':s==='guard'?'idle':s==='swipe'&&q.b.gone.has('RightHand')?'swipe_l':s,o)}
 
  /* ---- who swipes ---- */
@@ -100,14 +100,14 @@ export class Mind extends Foe{
    const s=want>.12?'walk':'idle';if(s!==q.state&&(s==='walk'||q.t>.3)){q.state=s;q.t=0;b.play(s==='walk'?'shamble':'idle',{fade:.28,from:R()})}if(q.state==='walk')b.pace(Math.max(.35,want)/(CLIPS.shamble.goes/CLIPS.shamble.len)/q.size)}
   if(look!==null)q.face+=cl(turn(look,q.face),-W.turns*dt,W.turns*dt)*(q.state==='rise'||q.state==='guard'?.35:1);q.v=Math.hypot(vx,vz);
   if(q.state!=='sink'&&q.state!=='rise'){/* the others: nobody stands inside another */for(const o of this.up)if(o!==q){const x=q.x-o.x,z=q.z-o.z,l=Math.hypot(x,z);if(l<W.apart&&l>1e-3){const k=(W.apart-l)*2.4;vx+=x/l*k;vz+=z/l*k}}const was={x:q.x,z:q.z},at={x:q.x+vx*dt,z:q.z+vz*dt};A.keep(at,.34,was);const y=A.y(at.x,at.z);if(y!==null&&Math.abs(y-q.y)<.6){q.x=at.x;q.z=at.z}}
-  const y=A.y(q.x,q.z)??q.y;q.y+=(y-q.y)*(1-Math.exp(-dt*12));b.place(q.x,q.y,q.z,q.face);b.step(dt);if(q.state==='walk'&&(q.foot=(q.foot||R())+dt*b.speed/CLIPS.shamble.len*2)>1){q.foot-=1;this.world.trail?.press(q.x+pn()*.08,q.z+pn()*.08,.12,.5);this.say('steps',q)}}
+  const y=A.y(q.x,q.z)??q.y;q.y+=(y-q.y)*(1-Math.exp(-dt*12));b.place(q.x,q.y,q.z,q.face);b.step(dt);if(q.state==='walk'&&(q.foot=(q.foot||R())+dt*b.speed/CLIPS.shamble.len*2)>1){q.foot-=1;this.world.trail?.press(q.x+pn()*.08,q.z+pn()*.08,.12*SIZE,.5);this.say('steps',q)}}
  claws(q,d,to){const F=this.F,p=this.pos;if(F.fallen||d>W.reach+HERO*.5||Math.abs(p.y-q.y)>1||Math.abs(turn(to,q.face))>W.arc)return;if(F.state==='dodge'&&F.st<F.rule.ROLL.safe){this.note('through',{id:q.id});return}const x=Math.sin(to),z=Math.cos(to);if(this.grazes(q,x,z))return;if(F.wound(x,z,{big:W.big,dmg:W.dmg,from:q.id,again:false})){this.note('hit',{id:q.id,hp:F.hp});this.say('wounds',q)}}
  // old claws cost him blood and never stop a blow he is in the middle of, not even one he takes a long time to draw back for (the thorn-iron), nor a relic. A guard of two crossed blades still turns them (weapons-skills.js: caught)
  grazes(q,x,z){const F=this.F,H=globalThis.ARMS?.hands;if(F.state!=='slash'&&F.state!=='skill'||F.hp<=W.dmg||F.over||F.fallen||H?.turns?.([x,z],F.st,F.face))return false;if(F.safe>0)return true;F.hp-=W.dmg;F.safe=W.graze;F.fx.wound(F.pos,[x,z],false);F.fx.stun=.35;F.fx.dark=.25;F.snd.wound();this.note('hit',{id:q.id,hp:F.hp,graze:true});this.say('wounds',q,{graze:true});return true}
  // his swipe was turned aside: he reels, and stands open
  turned(q){q.done1=true;q.cool=1.6;this.go(q,'flinch',{fade:.05})}
  // he walks into them, and they give way: old bones do not hold anybody
- meet(dt){const F=this.F,p=this.pos;if(['plunge','held'].includes(F.state))return;for(const q of this.up){const x=q.x-p.x,z=q.z-p.z,l=Math.hypot(x,z)||.01,o=HERO+.20-l;if(o<=0||Math.abs(q.y-p.y)>1.2)continue;if(q.iced){/* ice does not give way: he does, and a roll still goes through */if(F.state!=='dodge'){const w={x:p.x,z:p.z},k=Math.min(o,dt*5);p.x-=x/l*k;p.z-=z/l*k;this.arena.keep(p,F.rule.R0,w)}continue}const k=Math.min(1,dt*(F.state==='dodge'?6:16)),was={x:q.x,z:q.z},at={x:q.x+x/l*o*k,z:q.z+z/l*o*k};this.arena.keep(at,.34,was);q.x=at.x;q.z=at.z;if(F.state==='free'&&q.state!=='rise'){const s=.12*k,w={x:p.x,z:p.z};p.x-=x/l*o*s;p.z-=z/l*o*s;this.arena.keep(p,F.rule.R0,w)}}}
+ meet(dt){const F=this.F,p=this.pos;if(['plunge','held'].includes(F.state))return;for(const q of this.up){const x=q.x-p.x,z=q.z-p.z,l=Math.hypot(x,z)||.01,o=HERO+.22-l;if(o<=0||Math.abs(q.y-p.y)>1.2)continue;if(q.iced){/* ice does not give way: he does, and a roll still goes through */if(F.state!=='dodge'){const w={x:p.x,z:p.z},k=Math.min(o,dt*5);p.x-=x/l*k;p.z-=z/l*k;this.arena.keep(p,F.rule.R0,w)}continue}const k=Math.min(1,dt*(F.state==='dodge'?6:16)),was={x:q.x,z:q.z},at={x:q.x+x/l*o*k,z:q.z+z/l*o*k};this.arena.keep(at,.34,was);q.x=at.x;q.z=at.z;if(F.state==='free'&&q.state!=='rise'){const s=.12*k,w={x:p.x,z:p.z};p.x-=x/l*o*s;p.z-=z/l*o*s;this.arena.keep(p,F.rule.R0,w)}}}
 
 
  /* ---- frozen (fight-foe.js): each by himself, the others go on ---- */
@@ -122,7 +122,7 @@ export class Mind extends Foe{
  kill(q,h){const F=this.F;if(this.mode==='sleep')this.wake();if(!q.b.seen){q.b.place(q.x,q.y,q.z,q.face);q.b.step(0)}q.lives=q.stands=false;q.t=0;q.from=[q.x,q.z];if(q.iced)this.crumbles(q,h);else{const x=q.b.points();q.state='flies';q.B=this.W.throw({rig:RIG,points:x,v:h.v,spin:h.spin,seed:q.n,id:q.id});q.b.fall(x)}this.up=this.up.filter(o=>o!==q);q.stay=W.lies[0]+R()*(W.lies[1]-W.lies[0]);this.left--;
   if(!this.left){this.f.dead=true;this.mode='dead';this.ending=1e-3;F.over=1e-3;F.go('die');F.stop=Math.max(F.stop,.16);this.say('won',q);if(this.hud.left<9)this.hud.left=.01}else this.next=Math.max(this.next,.35)}
  // frozen solid he does not fly: he goes to pieces with the ice, and nothing is left of him, no bone and no body. gpu/frost-bind.js shows it. The blow bites for a moment, and the ground shakes a little: more for several at once
- crumbles(q,h){const F=this.F,c=this.fx.cam;q.state='breaks';q.broke={v:[...h.v],at:q.struck?[...q.struck]:[q.x,q.y+1.15,q.z],t:0};F.stop=Math.max(F.stop,.085);if(c){c.shake=Math.min(1.05,Math.max(c.shake,.62)+.10);c.fv-=5}this.note('broke',{id:q.id})}
+ crumbles(q,h){const F=this.F,c=this.fx.cam;q.state='breaks';q.broke={v:[...h.v],at:q.struck?[...q.struck]:[q.x,q.y+1.15*q.size,q.z],t:0};F.stop=Math.max(F.stop,.085);if(c){c.shake=Math.min(1.05,Math.max(c.shake,.62)+.10);c.fv-=5}this.note('broke',{id:q.id})}
  shatters(q,raw){if((q.broke.t+=raw)<HOLD)return;q.done=true;this.note('gone',{id:q.id,metres:0,ice:true})}
  // A piece that broke off him and fell into the deep, while his hips are still over ground: from here on it is no part of his body any more. Weighed in with the rest it drew his middle down until thrown.js held all of him for fallen, and he was gone from the snow he lay on. Whose hips fall falls as he is
  sheds(q){const B=q.B,D=BODY.deep,{x,m,rig}=B,S=rig.seg;let low=false,X=0,Y=0,Z=0,M=0;for(let i=0;i<B.n;i++){low||=x[i*3+1]<D;if(S[i]===0){X+=x[i*3]*m[i];Y+=x[i*3+1]*m[i];Z+=x[i*3+2]*m[i];M+=m[i]}}if(!low)return;const g=this.under(X/M,Z/M);if(g<=D||Y/M<g-.5)return;
@@ -136,7 +136,7 @@ export class Mind extends Foe{
  // thrown, lying, going under
  lies(q,dt){const B=q.B;q.t+=dt;if(!B.asleep)this.sheds(q);if(B.gone){q.done=true;this.note('gone',{id:q.id,metres:+Math.hypot(B.c[0]-q.from[0],B.c[2]-q.from[1]).toFixed(1)});return}const at=this.points(q);if(B.asleep){q.lay=(q.lay||0)+dt;if(!q.told){q.told=true;q.x=B.c[0];q.z=B.c[2];this.note('lies',{id:q.id,metres:+Math.hypot(q.x-q.from[0],q.z-q.from[1]).toFixed(1),y:+B.c[1].toFixed(1),pieces:B.loose+1})}
    /* room for those who still want to get up: the oldest go first */const full=this.to>0&&this.all.length>crowd.all.length-4&&!this.all.some(o=>o.sink>0);if(!q.sink&&(q.lay>q.stay||full&&q===this.all.find(o=>!o.lives&&o.lay))){q.sink=1e-6;this.say('sinks',q)}if(q.sink){q.sink+=dt/W.sinks;if(q.sink>=1){q.done=true;return}}}
-  if(q.still&&!q.sink)return;q.b.fly(at,q.sink?.45*q.sink*q.sink:0);q.still=B.asleep}
+  if(q.still&&!q.sink)return;q.b.fly(at,q.sink?.5*q.sink*q.sink:0);q.still=B.asleep}
 
  /* ---- the picture ---- */
  snow(x,y,z,k,dx=0,dz=0){const A=this.world.weather,g=this.fx.g;if(A?.burst){A.burst({x,y,z,r:.18+.25*k,k:.25+.6*k,dx,dz,up:.6+1.1*k});return}for(let i=0;i<4+10*k;i++){const a=R()*TAU,v=.4+R()*1.4*k;g.puff(x+Math.sin(a)*.12,y+.05,z+Math.cos(a)*.12,Math.sin(a)*v+dx*.5,.3+R()*1.1*k,Math.cos(a)*v+dz*.5,.4+R()*.6,.10+R()*.20*k,.34)}for(let i=0;i<10+44*k;i++){const a=R()*TAU,v=.5+R()*2.4*k;g.bit(x+pn()*.1,y+.04,z+pn()*.1,Math.sin(a)*v+dx,.7+R()*2.8*k,Math.cos(a)*v+dz,.4+R()*.6,.004+R()*.006,0,1.15)}}

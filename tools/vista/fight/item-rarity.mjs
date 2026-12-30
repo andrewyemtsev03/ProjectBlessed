@@ -1,3 +1,4 @@
+import {inventory} from '../controls.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {arsenal} from '../../../game/vista/js/weapons.js';
@@ -109,7 +110,7 @@ try{
   },box);
   console.log(box,labels);assert.deepEqual(labels,expected);
  };
- await key('i');await play(.1);
+ await inventory(p);await play(.1);
  const hover=async sel=>{await p.locator(sel).hover({timeout:2500});await p.waitForTimeout(180)};
  await hover('[data-slot=l]');await check('#sheetcard',['Common']);
  const dagger=await cell('dagger');
@@ -121,7 +122,7 @@ try{
  await p.setViewportSize({width:1280,height:720});await play(.1);
  async function drop(sel,id,expected){
   await hover(sel);await p.mouse.down();await p.mouse.move(480,360,{steps:5});await p.mouse.up();await play(.1);
-  await key('i');await play(.25);
+  await inventory(p);await play(.25);
   assert.equal(await p.evaluate(()=>SHEET.on),false);
   if(id==='giants_bone'){
    // A dropped relic waits for the hero to leave and return.
@@ -135,7 +136,7 @@ try{
   await shot(id);await check('#itemcard',expected);
  }
  await drop(bone,'giants_bone',['Rare','Mythic']);
- await key('i');await play(.1);
+ await inventory(p);await play(.1);
  await drop(dagger,'dagger',['Common','Uncommon','Common']);
  await p.mouse.down({button:'right'});await play(.08);await p.mouse.up({button:'right'});
  assert.equal(await p.evaluate(()=>FIGHT.state),'slash');

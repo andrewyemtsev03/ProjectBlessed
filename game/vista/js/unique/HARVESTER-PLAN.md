@@ -32,3 +32,10 @@ Each submitted ONCE, HD v3.5, detailed geometry, 4K texture, PBR, delight. Do no
 
 ## Tools (tools/vista/weapons/harvester/)
 `test.mjs` the rules in the real fight (`without`: nothing of it without the flag); `look.mjs`, `film.mjs` pictures from the game camera; `clips.mjs` the hero's four moves; `sounds.py` the sounds; `bake.py`, `finish.mjs` the models.
+
+## The polish (after the owner's first play)
+- Death rises BEHIND the hero, never between him and the eye (`place` in harvester-death.js), out of a pool of smoke; whatever of him or of the smoke would cover the hero is thinned out. Black shroud, lilac edges, pale skull and arms. 5.3 m tall, his scythe 4.5 times the hero's.
+- Right button held: he waits from .64 s into the blow, full after 1.1 s more: Death 1.27 times as large, 1.35 times the reach, 1.6 times the damage (`MORE`). A roll calls it off.
+- The sweep leaves a burnt furrow (6.5 s, 8 s for the full turn), the third blow a glowing split (9.5 s). Hit-stop .095 s, .15 s for the two big ones.
+- Carrying: own stand, walk, run and sprint over the shoulder, in moves.json, laid over the hero's two_ clips while he holds it.
+- `boss.mjs <enemy>`: Death against a boss in its real fight. `look.mjs --hold s`, `film.mjs` plan `r@.4~1.75` keep the button down.
