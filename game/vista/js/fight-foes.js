@@ -11,7 +11,7 @@ export const FOES={
  dead:{name:'The Frozen Dead',title:'The Frozen Dead',file:'./fight-dead.js',marks:[]},
  crow:{name:'The Scythecrow',title:'The Scythecrow',file:'./fight-crow.js',gpu:'./place-field.js'},
  serpent:{name:'The Two-Headed Serpent',title:'The Two-Headed Serpent',file:'./fight-serpent.js',gpu:'./place-field.js'},
- door:{name:'The Last Door',title:'The Last Door',file:'./fight-door.js',gpu:'./place-glassworks.js'},
+ door:{name:'The Last Door',title:'The Last Door',file:'./fight-door.js',gpu:'./place-glassworks.js',marks:[.66,.33]},
  hand:{name:'The Bottled Hand',title:'The Bottled Hand',file:'./fight-hand.js',gpu:'./place-ossuary.js'},
  // on its sundial in the desert, on the WebGPU page alone. aside: not in the row of names, only the address leads to it (?enemy=scorpion)
  scorpion:{name:'The Sting-Tailed Beast',title:'The Sting-Tailed Beast',file:'./fight-scorpion.js',gpu:'./place-sundial.js',marks:[.6,.25],aside:true},
