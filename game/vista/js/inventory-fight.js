@@ -8,7 +8,7 @@
 //   ARMS.on((k,d)=>..)        'bag' {what,..} after every change of what he has, whoever made it: 'equip','stow','move','drop','pick' with what the call gave back, 'took','laid','relic took' (Q, E, G), 'grant' {thing,cell,chest}, 'restored'.
 //                             Before it come the events there were: 'took' {hand,took,laid,bagged}, 'laid' {hand,thing} (hand null: out of the bag; thing.at null: into it), 'relic took' {took,laid,bagged}. laid is what lies on the ground now, bagged what went into the bag
 // What he has is written down by name at every change (localStorage, KEY) and is his in the next fight. ?bag=0: nothing is read, nothing is written, and what he changes lies on the ground as it did before there was a bag, for tests.
-import {before} from './fight.js';import {blank} from './held.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {Inventory,blocked,STARTERS} from './inventory.js';import {rollGunAffixes,validGunAffixes} from './gun-affixes.js';import {ARSENAL,box,recruit} from './unique/arsenal.js';
+import {before} from './fight.js';import {blank} from './held.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {Inventory,blocked,STARTERS} from './inventory.js';import {rollGunAffixes,validGunAffixes} from './gun-affixes.js';import {ARSENAL,box,recruit} from './unique/arsenal.js';import {Armoured} from './armour.js';
 
 /* ==== THE SWITCH ==== Q, E or G on something that lies there while he holds something: true, what he held goes into the bag if there is room, else to the ground. false: always to the ground, as before. Laying down (Q or E held) is always to the ground */
 export const SWAP_TO_BAG=true;
@@ -102,5 +102,5 @@ class Bag extends Inventory{
  // he takes up something that has no body: it is asked for again, for every one of that name, while he goes on
  mend(t){if(!t)return;const A=this.A,L=A.hands.things.filter(q=>q.id===t.id).map(q=>[q,A.items.get(q.uid)]).filter(([,o])=>o?.userData.load&&!o.userData.full&&!o.userData.busy);for(const [q,o] of L){o.userData.load();this.comes(q,o)}}
 }
-before.push(async F=>{const A=window.ARMS;if(!A)return;/* the stand-in hero has no hands for it */const json=recruit(await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json())),B=A.bag=new Bag(A,{weapons:json.weapons,relics:json.relics});
+before.push(async F=>{const A=window.ARMS;if(!A)return;/* the stand-in hero has no hands for it */const json=recruit(await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json())),B=A.bag=new (Armoured(Bag))(A,{weapons:json.weapons,relics:json.relics});
  await B.back()});
