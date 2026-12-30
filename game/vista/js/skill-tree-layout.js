@@ -4,6 +4,8 @@
 //   ROADS  [from, to, bend, sort]   from and to: lines of NODES. bend: how far the middle of the road is off the straight line, in parts of its length, to the left of the way there. sort: 0 a path, 1 a rail, 2 a rung or approach, 3 a bridge
 // How large a node is grows with its distance from the start: skill-tree.js, size()
 export const REACH=8000;
+// where the name of each branch stands: clear leather, no road or node under it (tree-check.mjs: words)
+export const WORDS=[[-2280,2000],[-280,4120],[2640,2280]];
 export const NODES=[
 [0,1,0,0,0,0,0],
 [1,2,72,108,1,0,1],
