@@ -58,7 +58,7 @@ export class Mind extends Foe{
  /* ---- what the Fight and the weapons ask ---- */
  // there is no one body here for fight.js to bump into and strike at: each of them is met by himself (targets)
  solid(){return false}reach(){return .3}open(){return false}mid(){return .6}shove(){}
- targets(){return this.live.map(q=>({id:q.id,x:q.x,y:q.y,z:q.z,r:q.r,h:q.h,open:q.open,hp:q.hp,max:q.max,hurt:s=>q.hurt(s),burn:d=>q.burn(d),parried:t=>q.parried(t)}))}
+ targets(){return this.live.map(q=>({id:q.id,small:true/* no boss: frost-bind.js */,x:q.x,y:q.y,z:q.z,r:q.r,h:q.h,open:q.open,hp:q.hp,max:q.max,hurt:s=>q.hurt(s),burn:d=>q.burn(d),parried:t=>q.parried(t)}))}
  shown(){return this.mode==='hunt'||this.mode==='home'||this.ending>0&&this.ending<2.6}
  bulk(){return{parts:this.live.map(q=>({x:q.x,y:q.y,z:q.z,r:.35,h:q.h})),alive:true}}
  crown(){const q=this.live.sort((a,b)=>a.z-b.z)[0]||this.all[0];return{x:q.x,z:q.z,top:q.y+SMALL.size,low:q.y+.4,r:.4}}

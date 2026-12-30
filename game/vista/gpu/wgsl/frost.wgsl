@@ -7,6 +7,8 @@ const EACH=720u;// shards kept for each (frost-bind.js), of them
 const DUST=440u;// from here on ice dust
 const HANG=48u;// icicles for each (frost-bind.js)
 const HOLD=.055;// so long the ice stands cracked before it flies apart (frost-bind.js, fight-dead.js)
+// frost is white, and what makes it look cold is the lamp it stands in: orange light turns white frost to the colour of bone. So its own colour is as much bluer as the place is lit by fire. In a white sun (F.uMoonCol: sun or moon, whichever is up) it is nearly white, in a red one not. b: for the firelight
+fn pale(b:vec3f)->vec3f{let sun=smoothstep(1.2,4.,F.uMoonCol.r)*smoothstep(.75,1.0,F.uMoonCol.r/max(F.uMoonCol.b,1e-3))*smoothstep(5.,2.5,F.uMoonCol.r/max(F.uMoonCol.b,1e-3));return mix(b,mix(b,vec3f(b.b),.72)*vec3f(.86,.95,1.),sun);}
 fn h31(p:vec3f)->f32{var q=fract(p*vec3f(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.x+q.y)*q.z);}
 fn h33(p:vec3f)->vec3f{var q=fract(p*vec3f(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yxx)*q.zyx);}
 fn h4(n:f32)->vec4f{var q=fract(vec4f(n)*vec4f(.1031,.1030,.0973,.1099));q+=dot(q,q.wzxy+33.33);return fract((q.xxyz+q.yzzw)*q.zywx);}
