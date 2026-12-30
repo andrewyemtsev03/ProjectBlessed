@@ -26,7 +26,7 @@ const CSS=CARDS.replaceAll('#itemcard','#lootcard')+`
 class Loot{
  constructor(F,A,S){this.F=F;this.A=A;this.S=S;this.on=false;this.still=null;const s=document.createElement('style');s.textContent=CSS;document.head.append(s);const b=this.box=document.createElement('div');b.id='lootcard';b.setAttribute('role','status');document.body.append(b);
   this.calm=matchMedia('(prefers-reduced-motion:reduce)');for(const n of ['belt/plate','card/frame'])new Image().src=ui(n).slice(4,-1);
-  /* heard, not taken: the fight gets every one of them as well */addEventListener('keydown',e=>{if(this.on&&!e.repeat)this.skip(e.code==='Space')},true);addEventListener('pointerdown',e=>{if(e.button===0||e.button===2)this.skip(true)},true);A.on(k=>{if(k==='swing')this.skip(true)});addEventListener('resize',()=>{if(this.on&&this.leaves===null){this.stand();this.draw()}})}
+  /* heard, not taken: the fight gets every one of them as well */addEventListener('keydown',e=>{if(this.on&&!e.repeat)this.skip(e.code==='Space')},true);addEventListener('pointerdown',e=>{if(e.button===0||e.button===2)this.skip(true);else if(e.button===1&&this.on)this.skip()/* the inventory: it flies there */},true);A.on(k=>{if(k==='swing')this.skip(true)});addEventListener('resize',()=>{if(this.on&&this.leaves===null){this.stand();this.draw()}})}
  get may(){const F=this.F;return!!F.ready&&F.rig.mode==='game'&&!F.fallen&&F.hp>0&&!document.body.classList.contains('bare')}
  // where it is: {o: what stands there, e: its pocket}
  find({kind,id,uid}){const S=this.S;S.held=this.A.bag?.cells()||[];const L=[...S.bag,S.slots.l,S.slots.r,S.slots.relic].map(e=>({e,o:S.has(e)})).filter(q=>q.o&&q.o.kind===kind&&q.o.id===id);return uid===undefined?L.sort((a,b)=>(b.o.uid??0)-(a.o.uid??0))[0]:L.find(q=>q.o.uid===uid)}
