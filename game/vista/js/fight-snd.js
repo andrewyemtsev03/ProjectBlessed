@@ -1,6 +1,7 @@
 // The fight's own sounds, the painted game's recordings (snd/fight/), played in the same audio context as the storm (sound.js by way of ear.js).
 // Here are the hero's and what everyone needs; an enemy brings his own list and lays his class over this one (fight-foe.js). Nothing here is musical. Rules of loudness and distance as in game/js/audio.js.
-const LIST={swing:6,crit:3,tread:6,roll:3,fall:3,wound:2,fallen:1},SLOW=new Set(['knell','fallen']),R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+// Whoever has sounds of his own under one of these names gets both mixed. So nothing that rings may stand here: "fall" is a struck bell and the Bellwraith's alone (fight-bellwraith.js: list). Test: tools/vista/fight/death-sounds.mjs
+const LIST={swing:6,crit:3,tread:6,roll:3,wound:2,fallen:1},SLOW=new Set(['knell','fallen']),R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export class FightSound{
  constructor(ear,{dir='',list={}}={}){this.list={...LIST,...list};this.ear=ear;this.raw={};this.buf={};this.last={};this.rises=[];this.live=0;this.n={};for(const [k,c] of Object.entries(this.list))for(let i=0;i<c;i++){const f=`${k in LIST?'':dir}${k}${i}.${SLOW.has(k)?'mp3':'wav'}`;fetch(new URL('../snd/fight/'+f,import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){this.raw[k+i]=b;if(this.c)this.dec(k+i)}}).catch(()=>{});}}
  dec(k){const b=this.raw[k];delete this.raw[k];this.c.decodeAudioData(b).then(x=>this.buf[k]=x).catch(()=>{})}
@@ -24,6 +25,7 @@ export class FightSound{
  hold(sec){if(!this.c)return;const T=this.c.currentTime;this.rises=this.rises.filter(o=>{const left=o.left-(T-o.t)*o.r;if(left<=.004)return false;o.r=left/(left/o.r+sec);o.left=left;o.t=T;o.q.playbackRate.setValueAtTime(o.r,T);return true})}
  drop(){for(const o of this.rises)o.q.vol.setTargetAtTime(0,this.c.currentTime,.03);this.rises=[]}
  swing(d){this.sw=((this.sw||0)+1+(R()*2|0))%3;this.play('swing',{pick:(d>0?0:3)+this.sw,w:.05})}
+ // a heavy body comes down: his own "fall". Silent for whoever brings none
  thud(v,at){const T=performance.now()/1e3;if(v<.16||T-(this.ft||0)<.12)return;this.ft=T;if(this.wet)return this.wade('fall',.3+v,at);this.play('fall',{at,g:.2+v*.9,w:.16,far:10,vary:.02})}
  tread(at){this.play('tread',{at,w:.06,far:7.5,vary:.05})}dodge(){this.wet?this.wade('roll'):this.play('roll',{w:.05})}wound(){this.play('wound',{w:.06})}fallen(){this.play('fallen',{w:.15,vary:0})}
 }
