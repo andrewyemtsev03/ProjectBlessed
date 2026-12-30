@@ -1,7 +1,7 @@
 // How the sting-tailed beast sounds (id scorpion): a starved, eyeless hound of seven metres that hunts by nose and ear, with a tail of shell. Three calls, for fight-scorpion.js (whose rules, scorpion-rules.js, are read here by their own words):
 //   told(k, d, m, W)   everything the rules tell, 'state' too ({s, ...}). m: the rules' beast, W: SCORPION. A warning is played as fast as its wind-up is long, so the numbers may change
 //   beds(m, dt)        once a step after m.step(): breath, sniffing, a low growl and the tail between blows; the sting being torn out. Not called while paused or frozen
-//   cue(name, {x, z, k, stone, open, tail})   what only the body or the fight knows: 'step' a paw comes down, 'hit' steel on it (k 1: a crit, open: it lies open, tail: on the shell), 'fall' the body is down
+//   cue(name, {x, z, k, stone, open, tail})   what only the body or the fight knows: 'step' a paw comes down, 'hit' steel on it (k 1: a crit, open: it lies open, tail: on the shell), 'fall' the body is down, 'snarl' it bares its teeth for T seconds
 //   drop()             everything of its own stops
 // Files: snd/scorpion/ (sounds.json is the list), made by tools/vista/sound/scorpion/. Loudness is settled in the files.
 import {FightSound} from './fight-snd.js';
@@ -24,7 +24,8 @@ export class ScorpionSound extends FightSound{
   else if(k==='wake'){this.still();S('wake',{far:28,vary:0})}else if(k==='land'){const x=d.x??f.x,z=d.z??f.z;S(d.stone??m.H.stone(x,z)?'land_stone':'land_sand',{at:[x,z],far:32,w:.16})}else if(k==='struck'){S(d.stone?'sting_stone':'sting_sand',{at:[d.x,d.z],far:28,w:.14});this.sting=d}else if(k==='fury')S('fury',{far:30,wait:.12});else if(k==='dies'){this.unwarn();this.still();S('die',{far:34,w:.14,vary:0})}else if(k==='gives up')S('leaves',{far:28});else if(k==='hit'&&d.by==='charge')S('crash',{far:22,g:.5})}
  // the paw goes over the ground some way before it: is that stone or sand?
  claws(m,g){const f=m.f,x=f.x+Math.sin(f.face)*3.6,z=f.z+Math.cos(f.face)*3.6;this.say(m.H.stone(x,z)?'rake_stone':'rake_sand',{at:[x,z],g,far:24,w:.1})}
- cue(n,{x,z,k=1,stone=true,open=false,tail=false}={}){const at=x===undefined?null:[x,z];if(n==='step'){const T=this.c?.currentTime??0;/* two paws in one moment are one */if(T-(this.trod??-1)<.04)return;this.trod=T;this.say(stone?'step_stone':'step_sand',{at,g:.45+.6*cl(k),w:.06,far:15,vary:.06})}
+ cue(n,{x,z,k=1,stone=true,open=false,tail=false,T=1}={}){const at=x===undefined?null:[x,z];if(n==='step'){const T=this.c?.currentTime??0;/* two paws in one moment are one */if(T-(this.trod??-1)<.04)return;this.trod=T;this.say(stone?'step_stone':'step_sand',{at,g:.45+.6*cl(k),w:.06,far:15,vary:.06})}
+  /* it bares its teeth between two blows, for T seconds: one of its two hound's growls, from where they are loud already, a little higher and nearer than those it hunts with. One throat: the sniffing stops, and the next blow silences it */else if(n==='snarl'){this.still();const q=this.idle=this.say('growl',{at,g:1.1,r:1.15,off:.18,far:22,w:.09,pick:this.lip=this.lip?0:2});if(q&&this.c){q.vol.setTargetAtTime(0,this.c.currentTime+T,.09);this.rest=Math.max(this.rest,T+.45)}}
   else if(n==='hit')this.say(tail?'hit_tail':open?'wound':'hit',{at,g:.8+.25*k,w:.07,far:14});else if(n==='fall')this.say('fall',{at,g:cl(k,.4,1),w:.16,far:30,vary:0})}
  beds(m,dt){const f=m.f,s=f.state,at=[f.x,f.z];if(!(dt>0))return;
   /* the sting is worked loose: loudest at the end, when it is free */if(s==='stuck'&&this.sting&&!m.stuck){this.say('pull',{at:[this.sting.x,this.sting.z],far:22});this.sting=null}else if(s!=='stuck')this.sting=null;
