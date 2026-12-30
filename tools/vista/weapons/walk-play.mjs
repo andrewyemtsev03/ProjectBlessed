@@ -13,6 +13,7 @@
 // Ends with 0 all good, 1 something failed, 3 the switch does nothing in that copy (then only the baseline was looked at).
 //
 // Setup that no player does: weapons are handed over (ARMS.give), the dead are sent away and straw targets stand in him.targets(), damage is the middle roll, never a critical one. All that is judged comes from keys and mouse.
+import {RELIC} from '../controls.mjs';
 import '../hero/modules.mjs';import fs from 'node:fs';import path from 'node:path';
 const argv=process.argv.slice(2),opt={take:[]},cases=[];for(let i=0;i<argv.length;i++){const a=argv[i];if(a==='--off')opt.off=true;else if(a==='--take')opt.take.push(argv[++i]);else if(a.startsWith('--'))opt[a.slice(2)]=argv[++i];else cases.push(a)}
 const ALL=['stand','release','walk','turn','aim','range','reach','cadence','roll','sprint','others','riposte','rates','cold','straw','camera','bridge','terrain','horde'],odd=cases.filter(c=>!ALL.includes(c));if(odd.length){console.error('no such case: '+odd+'. There are: '+ALL.join(' '));process.exit(2)}
@@ -98,7 +99,7 @@ const PLAY={
 // another page: the burning field, for cold legs and for the giant's arms
 const COLD=async(g,o)=>{for(const [n,c] of [['warm',0],['cold',1]])for(const h of ['r','l']){await g.p.evaluate(c=>{const M=FIGHT.him;if(!M.held_){M.held_=true;const s=M.step.bind(M);WALK.cold=true;M.step=(...a)=>{M.chill=M.cold_;M.holdCold=M.cold_*3;s(...a)}}M.cold_=c},c);await g.sword(h);await g.keys('KeyA');await g.run(25);await g.click(h);o[h+' '+n]=await g.run(100)}
  await g.p.evaluate(()=>{FIGHT.him.cold_=1});await g.sword('r');await g.keys('KeyA','ShiftLeft');await g.run(40);await g.click('r');o.sprint=await g.run(40);await g.keys()
- await g.p.evaluate(()=>{FIGHT.him.cold_=0;});await g.sword('r');o.arms=await g.p.evaluate(()=>{const S=ARMS.skills;if(!ARMS.kit.relics.giants_bone)return false;S.carry('giants_bone');S.relic.held.left=0;return true});if(o.arms){await g.tap('KeyF');for(let i=0;i<40&&!await g.p.evaluate(()=>FIGHT.state==='free'&&!!FIGHT.hero.giant);i++)await g.run(6);o.grown=await g.p.evaluate(()=>!!FIGHT.hero.giant);await g.keys('KeyA');await g.click('r');o.giant=await g.run(60)}};
+ await g.p.evaluate(()=>{FIGHT.him.cold_=0;});await g.sword('r');o.arms=await g.p.evaluate(()=>{const S=ARMS.skills;if(!ARMS.kit.relics.giants_bone)return false;S.carry('giants_bone');S.relic.held.left=0;return true});if(o.arms){await g.tap(RELIC);for(let i=0;i<40&&!await g.p.evaluate(()=>FIGHT.state==='free'&&!!FIGHT.hero.giant);i++)await g.run(6);o.grown=await g.p.evaluate(()=>!!FIGHT.hero.giant);await g.keys('KeyA');await g.click('r');o.giant=await g.run(60)}};
 
 /* ---- both pages, one after the other: never two browsers ---- */
 const SHRINE=['camera','bridge','terrain','horde'];let has=!opt.off;const quiet=[];for(const on of opt.off?[false]:BASE?[true]:[false,true]){const B=book[on?'on':'off'];

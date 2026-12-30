@@ -4,6 +4,7 @@
 // --access checks both lethal-wave survivors, each jaw under pursuit, and a killing wave.
 // Begin from a stationary reared pose, then use F, movement and the sword via Playwright.
 // Distances are to skull centres. The shot starts after moving to a free bearing, before her wind-up reaction.
+import {RELIC} from '../controls.mjs';
 import fs from 'node:fs';
 import {open,OUT} from './lib.mjs';
 process.env.FIGHT_PAGE='gpu-fight.html';
@@ -114,7 +115,7 @@ if(access){
 for(const [dead,angle,d,probe] of cases){
  const aim=await p.evaluate(a=>setup(...a),[dead,angle,d,probe]);
  if(!aim)throw Error('No free starting position at '+d+' m');
- await p.mouse.move(...aim);await K.press('KeyF');
+ await p.mouse.move(...aim);await K.press(RELIC);
  if(probe.final){
   const end=await p.evaluate(async()=>{
    const M=FIGHT.him,s=M.s;

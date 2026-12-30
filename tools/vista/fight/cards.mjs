@@ -1,5 +1,6 @@
 // The cards of the relics and the equipped icon (js/relic-cards.js). Taken into test.mjs. Names: <crow|serpent|pack>-card (two sizes of window: a card, two side by side, an enemy close by), pack-card-words (they can be read over noon sand), pack-icon.
 // As if every relic's skill were there already: SKILL gives those that have none yet a stand-in that does nothing, for these tests alone.
+import {RELIC,INTERACT} from '../controls.mjs';
 import sharp from 'sharp';const J=JSON.stringify,T={};export default T;
 const READY=async()=>{const F=FIGHT,A=ARMS,R=A.skills.relic;F.told.met=1;for(const k of ['regard','glance','crash'])F.told[k]=1;const out={kit:Object.keys(R.kit),lie:R.things.map(t=>t.id),coming:Object.entries(A.kit.coming).filter(([k])=>!R.kit[k]).map(([k,q])=>[k,q.card?.picture])};
  /* where its ground is not made (fight-arms.js) the Stomp is taken out of the list: it is only shown here */const soon={...A.kit.coming};if(!R.kit.stomp)soon.stomp=(await fetch(new URL('js/weapons.json',location.href)).then(r=>r.json())).relics.stomp;for(const [k,q] of Object.entries(soon))if(!R.kit[k])R.kit[k]={...q,cooldown:q.cooldown??50,events:[{t:9,do:'none'}],free:.1,end:.2,clip:'stagger_ring'};/* a relic nobody has heard of: only an entry */R.kit.newcomer={name:'A Very Long Name For So Small A Plate',cooldown:20,events:[{t:9,do:'none'}],free:.1,end:.2,clip:'stagger_ring',card:{picture:'assets/relics/cards/dead-king',text:'It is only an entry in the list.'}};
@@ -30,8 +31,8 @@ const legacyCards=async(p,ok,e)=>{
   if(!s.drops.includes(id))continue; // already reported above
   await p.evaluate(id=>{const {x,z}=ARMS.skills.relic.things.find(t=>t.id===id).at;FIGHT.reset([x+.3,z+.2,Math.PI])},id);
   const near=await see();
-  ok(name+' in reach has its name and G without a card',near.tag.startsWith(name)&&/G/.test(near.tag)&&near.tag.includes(near.held?'change relic':'take up')&&plain(near),J(near));
-  await p.keyboard.press('KeyG');const took=await see();
+  ok(name+' in reach has its name and G without a card',near.tag.startsWith(name)&&/E$|E /.test(near.tag)&&near.tag.includes(near.held?'change relic':'take up')&&plain(near),J(near));
+  await p.keyboard.press(INTERACT);const took=await see();
   ok(name+' taken with G keeps its plain name without a card or icon',took.held===id&&took.name===name&&plain(took),J(took))
  }
 };
@@ -43,14 +44,14 @@ for(const e of ['crow','serpent','pack'])T[e+'-card']=async(p,ok)=>{
   const one=r.one.cards[0],two=r.two.cards,inside=(q,s)=>q.slab[0]>=0&&q.slab[1]>=0&&q.slab[2]<=s.W&&q.words[3]<=s.H-20;
   ok(`${w}: far off no card, beside it one`,!r.far.on&&r.one.on&&r.one.cards.length===1&&/hanged-hand\.webp/.test(r.pic)&&one.name===k.name&&(r.one.loot/* every relic keeps its name on the ground, beside its card too */||!r.one.tags.length),J([r.far.cls,r.one.cls,r.one.tags]));
   ok(`${w}: 55 parts of a hundred high, two to three, whole in the picture, clear of him`,Math.abs((one.slab[3]-one.slab[1])/h-.55)<.02&&Math.abs((one.slab[2]-one.slab[0])/(one.slab[3]-one.slab[1])-2/3)<.01&&inside(one,r.one)&&!over(one.slab,r.one.hero)&&!over(one.words,r.one.hero),J([one.slab,one.words,r.one.hero]));
-  ok(`${w}: what it does, how long it waits, and the key`,/Ready again after 60 s.*seize the enemy.*G ?take up/.test(one.text)&&Math.abs(one.px-h*.024)<1.5,one.px+' '+one.text);
-  ok(`${w}: with one in his possession two side by side, each marked, clear of him`,two.length===2&&two[0].whose==='You carry'&&two[0].name==='The Stomp'&&two[1].whose==='You would get'&&!/G/.test(two[0].text)&&/G ?change relic/.test(two[1].text)&&!over(two[0].slab,two[1].slab)&&two.every(q=>inside(q,r.two)&&!over(q.slab,r.two.hero)&&!r.two.names.some(n=>over(n,q.slab)||over(n,q.words))),J([r.two.names,two.map(q=>[q.whose,q.name,q.slab,q.words])]));
+  ok(`${w}: what it does, how long it waits, and the key`,/Ready again after 60 s.*seize the enemy.*E ?take up/.test(one.text)&&Math.abs(one.px-h*.024)<1.5,one.px+' '+one.text);
+  ok(`${w}: with one in his possession two side by side, each marked, clear of him`,two.length===2&&two[0].whose==='You carry'&&two[0].name==='The Stomp'&&two[1].whose==='You would get'&&!/E ?(take|change)/.test(two[0].text)&&/E ?change relic/.test(two[1].text)&&!over(two[0].slab,two[1].slab)&&two.every(q=>inside(q,r.two)&&!over(q.slab,r.two.hero)&&!r.two.names.some(n=>over(n,q.slab)||over(n,q.words))),J([r.two.names,two.map(q=>[q.whose,q.name,q.slab,q.words])]));
   ok(`${w}: the one that still waits says so`,/Ready in 21 s/.test(r.waits.cards[0].text),r.waits.cards[0].text);
   ok(`${w}: a new relic is only an entry, and its name fits the plate`,r.newer.cards[1]?.name.startsWith('A Very Long')&&r.newer.cards.every(q=>q.fits),J(r.newer.cards.map(q=>[q.name,q.fits])));
-  ok(`${w}: taken: the card goes, the other lies there with its small name, and opens when he comes back`,r.held==='newcomer'&&!r.took.on&&/The Stomp.*G/.test(r.took.tags.join())&&r.again.on&&r.again.cards[1].name==='The Stomp',J([r.took.cls,r.took.tags,r.again.cls]));
+  ok(`${w}: taken: the card goes, the other lies there with its small name, and opens when he comes back`,r.held==='newcomer'&&!r.took.on&&/The Stomp.*E/.test(r.took.tags.join())&&r.again.on&&r.again.cards[1].name==='The Stomp',J([r.took.cls,r.took.tags,r.again.cls]));
   ok(`${w}: nobody awake: the card stands`,r.before.on)}
  const f=await p.evaluate(async e=>{const F=FIGHT,M=F.him,R=ARMS.skills.relic,o={big:0,small:0,none:0};delete M.step;M.wake?.()||M.targets()[0]?.hurt({dmg:1,way:[1,0],weight:.1,p:[F.pos.x,1,F.pos.z],strike:{dir:1}});F.auto=()=>{F.hp=100;F.safe=9;const T=M.targets(),q=T.length?T.reduce((a,b)=>Math.hypot(a.x-F.pos.x,a.z-F.pos.z)<Math.hypot(b.x-F.pos.x,b.z-F.pos.z)?a:b):F.f,d=Math.hypot(q.x-F.pos.x,q.z-F.pos.z);return d>5?[(q.x-F.pos.x)/d,(q.z-F.pos.z)/d]:[0,0]};await RULES(20,()=>CARD.near()&&(M.shown()||M.s?.state==='fight'));F.auto=()=>{F.hp=100;F.safe=9;return[0,0]};
-   for(let i=0;i<14;i++){LAY('hanged_hand',F.pos.x+.5,F.pos.z+.4);await PLAY(.3);const s=SEES();if(s.on)o.big++;else if(s.tags.join().startsWith(CARD.entry('hanged_hand').name)&&/G/.test(s.tags.join()))o.small++;else o.none++}/* he has beaten him */o.state=F.f.state;return o},e);ok('an enemy close by: never the card, only its small name with the key',!f.big&&f.small>11,J(f))};
+   for(let i=0;i<14;i++){LAY('hanged_hand',F.pos.x+.5,F.pos.z+.4);await PLAY(.3);const s=SEES();if(s.on)o.big++;else if(s.tags.join().startsWith(CARD.entry('hanged_hand').name)&&/E/.test(s.tags.join()))o.small++;else o.none++}/* he has beaten him */o.state=F.f.state;return o},e);ok('an enemy close by: never the card, only its small name with the key',!f.big&&f.small>11,J(f))};
 T['pack-icon']=async(p,ok)=>{
  await p.evaluate(READY);await p.setViewportSize({width:1280,height:720});
  const paired=await p.evaluate(()=>{
@@ -71,8 +72,8 @@ T['pack-icon']=async(p,ok)=>{
  });
  const r=await p.evaluate(async()=>{const F=FIGHT;F.him.step=()=>{};F.auto=()=>[0,0];HAS(null);F.reset(F.spots.again);await PLAY(.2);
   const none=ICON();HAS('hanged_hand');await PLAY(.2);return{none,has:ICON(),name:CARD.entry('hanged_hand').name,oldName:CARD.entry('stagger_ring').name}});
- /* the hand is spent only when it comes out of the ground (weapons.json: "spends") */await p.keyboard.press('KeyF');const u=await p.evaluate(async()=>{const R=ARMS.skills.relic,e=R.kit.hanged_hand.events.find(e=>e.spends);await PLAY((e?.t||0)+.1);return{used:ICON()}});
- await p.keyboard.press('KeyF');const no=await p.evaluate(()=>document.querySelector('#socket').classList.contains('no'));
+ /* the hand is spent only when it comes out of the ground (weapons.json: "spends") */await p.keyboard.press(RELIC);const u=await p.evaluate(async()=>{const R=ARMS.skills.relic,e=R.kit.hanged_hand.events.find(e=>e.spends);await PLAY((e?.t||0)+.1);return{used:ICON()}});
+ await p.keyboard.press(RELIC);const no=await p.evaluate(()=>document.querySelector('#socket').classList.contains('no'));
  const q=await p.evaluate(async()=>{
   const R=ARMS.skills.relic;await PLAY(.4);R.held.left=30;await PLAY(.02);const half=ICON();R.held.left=.1;
   let flashes=0,was=false;const k=document.querySelector('#socket'),watch=new MutationObserver(()=>{const c=k.classList.contains('ready');if(c&&!was)flashes++;was=c});
@@ -81,22 +82,22 @@ T['pack-icon']=async(p,ok)=>{
  });
  if(paired){
   const {bar,W,H,icon:empty}=r.none,held=r.has.icon,used=u.used.icon,half=q.half.icon,ready=q.ready.icon,old=q.old.icon;
-  const edge=(a,b)=>Math.abs(a-b)<=5,full=k=>k.see&&k.key==='F'&&k.ready&&!k.seconds&&k.fill===1&&k.part===1;
+  const edge=(a,b)=>Math.abs(a-b)<=5,full=k=>k.see&&k.key==='Q'&&k.ready&&!k.seconds&&k.fill===1&&k.part===1;
   ok('health and relic glass stay in opposite bottom corners',edge(bar[0],0)&&edge(bar[3],H)&&edge(empty.box[2],W)&&edge(empty.box[3],H)&&
    J(bar)===J(r.has.bar)&&J(empty.box)===J(held.box)&&!over(bar,held.box)&&held.box[2]-held.box[0]>=64,J([bar,empty.box,held.box]));
   ok('empty glass has no icon, key, countdown or ready cue',empty.see&&empty.cls==='empty'&&empty.label==='No relic'&&!empty.picture&&!empty.key&&!empty.ready&&!empty.seconds&&!empty.fill&&!r.none.words,J(empty));
   ok('equipped glass shows the painted icon, F and Ready',full(held)&&held.label===r.name&&held.picture.includes('items/hanged_hand.webp')&&!r.has.words,J(held));
-  const waiting=(k,n)=>k.see&&k.key==='F'&&k.seconds===n+'s'&&!k.ready&&/waits/.test(k.cls)&&Math.abs(k.fill-k.part)<.02;
-  ok('F drains the glass and starts the countdown',waiting(used,60)&&used.part<.02,J(used));
-  ok('F too soon: a red blink',no);
+  const waiting=(k,n)=>k.see&&k.key==='Q'&&k.seconds===n+'s'&&!k.ready&&/waits/.test(k.cls)&&Math.abs(k.fill-k.part)<.02;
+  ok('Q drains the glass and starts the countdown',waiting(used,60)&&used.part<.02,J(used));
+  ok('Q too soon: a red blink',no);
   ok('half the cooldown fills half the glass',waiting(half,30)&&Math.abs(half.part-.5)<.01,J(half));
   ok('one ready transition, full glass and no countdown',q.flashes===1&&/ready/.test(ready.cls)&&full(ready),J([q.flashes,ready]));
   ok('a relic without a card shows its name in the glass',full(old)&&/named/.test(old.cls)&&old.label===r.oldName&&old.named===J(r.oldName)&&!old.picture&&!q.old.words,J(old));
   return
  }
  // WebGL keeps the bar and the separate icon.
- ok('without a relic no icon, the bar where it always was',!r.none.icon.see&&r.none.words&&r.none.bar[0]===46,J([r.none.icon.see,r.none.bar]));ok('with one: at least 64 pixels, with its key, beside the bar and not over it, the words over his hands step back',r.has.icon.see&&r.has.icon.text==='F'&&r.has.icon.box[2]-r.has.icon.box[0]>=64&&!over(r.has.icon.box,r.has.bar)&&!r.has.words,J([r.has.icon,r.has.bar]));
- ok('used: dark, empty, the seconds',/waits/.test(u.used.icon.cls)&&u.used.icon.text.startsWith('60')&&u.used.icon.part<.02,J(u.used.icon));ok('F too soon: a red blink',no);ok('it fills from below',Math.abs(q.half.icon.part-.5)<.01&&q.half.icon.text.startsWith('30'),J(q.half.icon));ok('ready: one flash, no number',q.flashes===1&&/ready/.test(q.ready.icon.cls)&&q.ready.icon.text==='F'&&q.ready.icon.part===1,J([q.flashes,q.ready.icon]));ok('a relic without a card keeps the plain words',!q.old.icon.see&&q.old.words,J(q.old.icon))};
+ ok('without a relic no icon, the bar where it always was',!r.none.icon.see&&r.none.words&&r.none.bar[0]===46,J([r.none.icon.see,r.none.bar]));ok('with one: at least 64 pixels, with its key, beside the bar and not over it, the words over his hands step back',r.has.icon.see&&r.has.icon.text==='Q'&&r.has.icon.box[2]-r.has.icon.box[0]>=64&&!over(r.has.icon.box,r.has.bar)&&!r.has.words,J([r.has.icon,r.has.bar]));
+ ok('used: dark, empty, the seconds',/waits/.test(u.used.icon.cls)&&u.used.icon.text.startsWith('60')&&u.used.icon.part<.02,J(u.used.icon));ok('Q too soon: a red blink',no);ok('it fills from below',Math.abs(q.half.icon.part-.5)<.01&&q.half.icon.text.startsWith('30'),J(q.half.icon));ok('ready: one flash, no number',q.flashes===1&&/ready/.test(q.ready.icon.cls)&&q.ready.icon.text==='Q'&&q.ready.icon.part===1,J([q.flashes,q.ready.icon]));ok('a relic without a card keeps the plain words',!q.old.icon.see&&q.old.words,J(q.old.icon))};
 // how much brighter the letters are than what lies right behind them, as in pack-words (faults.mjs): 4.5 is the common measure
 T['pack-card-words']=async(p,ok)=>{await p.evaluate(READY);await p.addStyleTag({content:'*{transition:none!important;animation:none!important}'});const low=[];for(const [W,H] of [[1280,720],[2560,1440]]){await p.setViewportSize({width:W,height:H});for(const [s,card] of [[[-6,6,3.14],1],[[-9,1,3.14],1],[null,1],[[-6,6,3.14],0],[[-9,1,3.14],0],[null,0]])for(const own of card?['stomp',null]:['stomp']/* no card: the seconds in the glass alone */){const at=await p.evaluate(async([s,own,card])=>{const F=FIGHT;F.him.step=()=>{};F.auto=()=>[0,0];HAS(own);F.reset(s||F.spots.again);LAY('hanged_hand',F.pos.x+(card?.4:500),F.pos.z+.3);await PLAY(.8);if(own){ARMS.skills.relic.held.left=20;await PLAY(.02)}return[...document.querySelectorAll('#cards .whose,#cards .name,#cards .tier,#cards p,#socket em')].filter(e=>e.tagName!=='EM'?card:+getComputedStyle(e.closest('#socket')).opacity===1/* a card on its side fades the glass on purpose (fight-orb.js) */).map(e=>{const r=e.getBoundingClientRect();return[(e.closest('.his')?'his ':'')+(e.className||e.tagName),r.left,r.top,r.right,r.bottom].map((v,i)=>i?Math.round(v):v)})},[s,own,card]);
   const a=await sharp(await p.screenshot()).removeAlpha().raw().toBuffer(),css=await p.addStyleTag({content:'#cards *,#socket *{color:transparent!important;border-color:transparent!important}'}),b=await sharp(await p.screenshot()).removeAlpha().raw().toBuffer();await css.evaluate(n=>n.remove());const lin=v=>{v/=255;return v<.04045?v/12.92:((v+.055)/1.055)**2.4},L=(d,i)=>.2126*lin(d[i])+.7152*lin(d[i+1])+.0722*lin(d[i+2])+.05;
@@ -150,8 +151,8 @@ T['serpent-proximity']=async(p,ok)=>{
     await off();await p.evaluate(()=>PLAY(.4));
     ok(n+'hover replaces it and leaving restores it',hovered[0]===id&&hovered[1]&&!hovered[2]&&await p.evaluate(id=>ARMS.bears.cards.up?.id===id,id),J(hovered))
    }
-   await p.keyboard.press('KeyG');await p.evaluate(()=>PLAY(.25));
-   ok(n+'G takes or swaps and closes the card',await p.evaluate(id=>ARMS.skills.relic.held?.id===id&&!ARMS.bears.cards.up,id))
+   await p.keyboard.press(INTERACT);await p.evaluate(()=>PLAY(.25));
+   ok(n+'E takes or swaps and closes the card',await p.evaluate(id=>ARMS.skills.relic.held?.id===id&&!ARMS.bears.cards.up,id))
   }
 
   // Awake but still distant, so the automatic card can stand under the two live bars.

@@ -9,7 +9,7 @@ import {Vector3} from 'three';
 export const ID='giants_bone';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),R=Math.random,pn=()=>R()*2-1,NEEDS={l:'torch',r:'longsword'};
 // F before the arms are there from the disk: he is told so until they are. ASKED seconds long they begin by themselves when they come; after that he is told that they are ready, and has to ask again
-const ASKED=2.5,WAITS=['The bone is waking','The giant\'s arms are still loading'],READY=['The bone is awake','Press F to use it'],STRUCK=['You lost hold of the bone','You were struck before it woke. Press F again'],FAILED=['The bone does not wake','Its files did not load. Press F to try again'];
+const ASKED=2.5,WAITS=['The bone is waking','The giant\'s arms are still loading'],READY=['The bone is awake','Press Q to use it'],STRUCK=['You lost hold of the bone','You were struck before it woke. Press Q again'],FAILED=['The bone does not wake','Its files did not load. Press Q to try again'];
 export const giantsBone=A=>new Bone(A);
 class Bone{
  constructor(A){const F=this.F=A.F,H=A.hands,S=A.skills,r=S.relic;Object.assign(this,{A,H,S,phase:'',left:0,grow:0,wear:null,loading:null,blows:[],on:false,asked:0,waits:0});A.bone=this;this.rule=A.kit.relics[ID];
@@ -33,7 +33,7 @@ class Bone{
  load(){return this.loading||=import('../gpu/bone-wear.js').then(m=>m.BoneWear.make(this.F.world,this.F.hero,this.F.hero.o.as)).then(w=>{this.wear=w}).catch(e=>{console.error('the Giant\'s Bone: '+(e?.stack||e));this.loading=null;/* what did not come is asked for again the next time (assets.js keeps every answer) */const c=this.F.hero.o.as.c;for(const [k,p] of c)if(k.startsWith('gassets/relics/bone/'))p.catch(()=>c.delete(k));if(this.waits)this.forget(FAILED)})}
  // he does not wait for it any more. why: what he is told
  forget(why){const h=this.F.hud;this.asked=this.waits=0;if(why)h.caption(...why,3.2);else if([WAITS,READY,STRUCK,FAILED].some(w=>w[0]===h.shown))h.left=1e-3}
- // he has pressed F and it is not there yet. Another relic, other weapons, a wound or his death: then he does not mean it any more, and nothing begins by itself
+ // he has pressed Q and it is not there yet. Another relic, other weapons, a wound or his death: then he does not mean it any more, and nothing begins by itself
  waiting(dt){const F=this.F,h=F.hud,r=this.S.relic;if(!this.waits)return;if(r.held?.id!==ID||F.fallen)return this.forget();const no=this.bars();if(no)return this.forget(no);
   this.waits+=dt;this.asked=Math.max(0,this.asked-dt);if(!this.wear){if(h.shown===WAITS[0])h.left=.4;else if((!h.shown||h.left<=1e-3)&&this.waits>.15)h.caption(...WAITS,.4);return}
   /* it is there. In a stroke or a roll it waits for the end of that, as long as he still means it */if(this.asked>0)this.S.use();else{r.asked=0;this.forget(READY)}}
