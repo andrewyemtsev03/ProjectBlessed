@@ -24,7 +24,7 @@ export async function build({assets:Q}){
  root.add(mesh(rings(steps(.02,PAVE,.9),96,()=>0),pave,'pavement'));
  /* the sand: finer where he walks. Cut into rings, so that what is far may be drawn coarser */for(const [a,b,s,g,n,k] of [[12,18,.20,1.02,384,4],[18,30,.26,1.02,512,8],[30,62,.42,1.022,768,12],[62,140,.60,1.012,768,12],[140,410,1.3,1.0125,768,16]])for(const q of slices(rings(steps(a,b,s,g),n,sand),n,k)){const m=mesh(q,dune,'sand '+a);if(a>=140)m.userData.noShadow=true;root.add(m)}
  const walk=mesh(rings([.02,...steps(12.8,45,.28)],512,ground),pave,'walk');
- const R=await ruinsOf({assets:Q,ground,paint:sanded({dust:.45,mask:true})});if(R)root.add(R.root);
+ const R=await ruinsOf({assets:Q,ground,sand:dune,paint:sanded({dust:.45,mask:true})});if(R)root.add(R.root);
  const near={min:[-27,-.6,-27],max:[27,8,38]};if(R?.sunbox)for(let i=0;i<3;i++){near.min[i]=Math.min(near.min[i],R.sunbox.min[i]);near.max[i]=Math.max(near.max[i],R.sunbox.max[i])}
  const game=(x,z,o)=>({game:[x,z],...o}),start=[0,10],stand=[0,10,Math.PI];
  return{id:'sundial',root,storm,sunbox:{near,far:{min:[-150,-3,-150],max:[150,14,150]}},bounds:{min:[-41,-1,-41],max:[41,8,43]},/* the points of light: their second layer must clear the sand all along the edge, or the hollows beyond it go dark in squares. At .55 none of them lies in the pocket under the palm, where it would glow */room:{min:[-26,.55,-26],max:[26,7.4,36]},walk:[walk,...(R?.walk||[])],step:.6,solids:[...(R?.solids||[])],low:R?.low||[],slows:R?.slows||[],
