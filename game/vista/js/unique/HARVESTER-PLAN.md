@@ -1,5 +1,5 @@
 # Chaos Harvester: plan (id `harvester`)
-Status: PLAN. Nothing below is built until it is ticked.
+Status: BUILT and playable (30 Dec 2026): `gpu-fight.html?enemy=dead&arsenal=1&hold=harvester`. The numbers are in `harvester.js` (REAP, ENTRY), not here. The right button winds up by itself for .7 s; it is not held.
 
 Owner: a scythe whose attacks summon a big Death who strikes as well; he reaches far wider than the hero. Pictures: design/approved/weapon-chaos-harvester-{look,death,steps}.png. Death is SMALLER than painted: 2.5 to 3 times the hero.
 
@@ -30,18 +30,5 @@ Each submitted ONCE, HD v3.5, detailed geometry, 4K texture, PBR, delight. Do no
 - Scythe, from design/harvester/scythe-ref.png: key harvester-scythe-a1, task 01a2c656-2a59-703f-a074-f0975f1fb206
 - Death, from design/harvester/death-ref.png: key harvester-death-a1, task 01a2c656-2f38-758e-ae49-5bb12096b4b7
 
-## Where this stopped (30 Dec 2026, about 16:47)
-Built: nothing playable. Exists: this plan, the two reference pictures in design/harvester/, two Tripo jobs submitted (their results not yet seen).
-
-Next, in order:
-1. tripo_get_model_task on both task ids above; when finished, tripo_export_model (glb, 4096), tripo_get_model_export, save at once outside C:.
-2. Reduce them the way tools/vista/weapons/tripo/README.md does (plain.mjs, thin.mjs, bake.py). Scythe: grip at the origin, haft along +Y. Write game/vista/assets/harvester/scythe.glb.
-3. Holding it, read in the code but not tried: ITEMS entry in the style of `thornblade` (js/held.js: two:true, left:.20), added at run time as arsenal.js does for the hook; a weapon with hands:'two' in recruit() fills both hands by itself (weapons.js: TwoHands.take).
-4. &hold=<id> (js/hero-moves.js:155) equips only what lies in the bag, and only where that file runs: the harvester has to be put into the bag first (inventory-fight.js:92 gives the torch that way).
-5. For the FIRST look only, the thorn_1, thorn_2, thorn_3 clips can carry the hero; the finished weapon needs clips of its own.
-6. Death's hit: weapons.js reaches() and TwoHands.blast() already give area hits with their own damage.
-7. Send harvester-first.jpg before polishing.
-
-Both Tripo jobs have since SUCCEEDED (not yet viewed, exported or downloaded), so step 1 starts at the export:
-- Scythe: model 01a2c657-2de5-7e24-98aa-01dc3a17ebaf
-- Death: model 01a2c657-9a80-76bd-af3b-ae04e09bf975
+## Tools (tools/vista/weapons/harvester/)
+`test.mjs` the rules in the real fight (`without`: nothing of it without the flag); `look.mjs`, `film.mjs` pictures from the game camera; `clips.mjs` the hero's four moves; `sounds.py` the sounds; `bake.py`, `finish.mjs` the models.
