@@ -26,4 +26,6 @@ Shared, a few lines each: js/unique/arsenal.js (being reworked by the Widow's Ho
 Preview: gpu-fight.html?enemy=dead&arsenal=1&hold=harvester
 
 ## Tripo log
-(none yet)
+Each submitted ONCE, HD v3.5, detailed geometry, 4K texture, PBR, delight. Do not submit again: look the task up (tripo_get_model_task).
+- Scythe, from design/harvester/scythe-ref.png: key harvester-scythe-a1, task 01a2c656-2a59-703f-a074-f0975f1fb206
+- Death, from design/harvester/death-ref.png: key harvester-death-a1, task 01a2c656-2f38-758e-ae49-5bb12096b4b7
