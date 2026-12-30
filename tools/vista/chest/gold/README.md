@@ -4,6 +4,8 @@
 
 It stands at `X=10.38, Z=5.62`, square, 14 cm to the right and 27 cm further back than the old coffer: there the left angel would shut the way along the edge (`node ways.mjs` shows it, without a browser). Its back is to the boulder: one goes past in front, no longer behind. Do not turn or push it further back without looking, the boulder is close to the open lid. The lamp that stays in it hangs 0.2 m above the rim (`MODEL.rest`), so that all the coins are lit.
 
+**How it reads as gold at night** is not in the model but in `gpu/chest-gold.js`: the metal mirrors the lanterns and one wandering flame, most of the powder snow on the lid is blown off, the three lid straps are gilded with only a line of hide left, and the coins glow and flash with the lamp in the chest (`heat`, set by the show). It leans with the slope (`TILT`, `Y` in `js/shrine-chest.js`); the ground falls away under its right front foot, so `bank()` in the model file lays a low bank of snow round the foot.
+
 | Part | Triangles near | far |
 |---|---|---|
 | coffer (body, angels, lock, ribbon) | 38,347 | 9,203 |
