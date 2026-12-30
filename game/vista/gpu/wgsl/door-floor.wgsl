@@ -1,0 +1,28 @@
+//#use door-at
+// What he does to the floor itself, in the G-buffer before any light falls on it: broken brick, soot, brick that glows, the water burnt off it. And the floor he is about to strike.
+// The warning is his own: a door stands ajar under the whole works. Where he will strike, fire comes up through the joints of the brick and stands along the border as light stands under a shut door. It grows until the blow, and from the moment the place is final its border is white-hot. Where the roof will come down the floor shows what falls: cold light, broken up as glass breaks it, drawing together
+@bind var tD:texture_depth_2d;
+@bind var c0:texture_2d<f32>;
+@bind var c1:texture_2d<f32>;
+@bind var c3:texture_2d<f32>;/* what shines there by itself */
+@bind var tH:texture_2d<f32>;
+struct DoG{@location(0) a:vec4f,@location(1) b:vec4f,@location(2) c:vec4f}
+@vertex fn vs(@builtin(vertex_index) v:u32)->@builtin(position) vec4f{return vec4f(f32((v<<1u)&2u)*2.-1.,f32(v&2u)*2.-1.,0.,1.);}
+fn lumAt(p:vec2i)->f32{let a=textureLoad(c0,clamp(p,vec2i(0),vec2i(F.uRes)-1),0).rgb;return luma(a);}
+@fragment fn fs(@builtin(position) q:vec4f)->DoG{let px=vec2i(q.xy);let d=textureLoad(tD,px,0);if(d>=1.){discard;}let P=worldAt((vec2f(px)+.5)/F.uRes,d);let h=P.y-M.m.w;if(abs(h)>.17){discard;}let x=P.xz;let uv=(x-M.m.xy)*M.m.z;if(any(uv<vec2f(0.))||any(uv>=vec2f(1.))){discard;}
+ let him=length(x-F.uSubj.xz);let fl=smoothstep(.17,.11,abs(h))*select(1.,smoothstep(.05,.025,h),him<.62);let v=textureSampleLevel(tH,sCla,uv,0.);
+ var near=-9.;let n=i32(M.n.x);var Z:array<vec3f,24>;for(var i=0;i<n;i++){let z=d_shape(i,x);Z[i]=z;near=max(near,z.x);}if((dot(v,vec4f(1.))<.01&&near<-.35)||fl<=0.){discard;}
+ let a0=textureLoad(c0,px,0);let a1=textureLoad(c1,px,0);var N=octD(a1.xy);if(N.y<.3){discard;}var al=a0.rgb*a0.rgb;var ro=a1.z;var me=a0.a;var em=textureLoad(c3,px,0).rgb;let n1=noise(x*.19);let n2=noise(x*.77+.3);let n3=noise(x*2.7);let t=M.a.x;
+ /* the joints of this very floor: darker than what lies round them, a brick's width away */let foot=length(P-F.uCam)*2./(F.uP[1].y*F.uRes.y);let e=max(1.,.034/foot);let l0=luma(a0.rgb);let e1=i32(e);let e2=i32(e*2.);let mean=(lumAt(px+vec2i(e1,0))+lumAt(px-vec2i(e1,0))+lumAt(px+vec2i(0,e1))+lumAt(px-vec2i(0,e1))+lumAt(px+vec2i(e2,e1))+lumAt(px-vec2i(e2,e1)))/6.;let joint=smoothstep(.02,.24,(mean-l0)/max(mean,.02));
+ // ---- burnt, broken, dry
+ let wet=1.-v.w;ro=mix(ro,max(ro,.86),v.w*.9);let soot=v.x*(.55+.6*n2.g)*smoothstep(.0,.35,v.x+.5*(n3.r-.5));al*=1.-.86*sat(soot);
+ if(v.z>.01){let w=d_plate(x*3.4+(n2.rg-.5)*.9);let k=smoothstep(.10,.55,v.z+.35*(n1.b-.5));let crack=smoothstep(.05+.10*v.z,.015,w.x)*k;let gone=smoothstep(.62,.95,v.z+.3*(w.y-.5))*step(.45,w.y);let raw=mix(vec3f(.13,.042,.025),vec3f(.27,.115,.070),n3.g)*(.6+.7*n3.r);al=mix(al*mix(1.,.62,k),raw,k*(.25+.5*step(.45,w.y))*fl);al=mix(al,vec3f(.010,.007,.006),max(crack,gone*.8)*fl);ro=mix(ro,.95,k);let tl=(hash22(vec2f(w.y*91.,w.y*37.))-.5)*.75*k;N=normalize(N+vec3f(tl.x,0.,tl.y)+vec3f(n3.g-.5,0.,n3.b-.5)*.6*k);}
+ // ---- it glows: first the whole brick, then only what lies deep
+ if(v.y>.01){let vein=smoothstep(.28,.60,n2.r*.45+n3.b*.55);let k=v.y*(.30+.55*vein+.75*joint)*(.90+.10*sin(t*7.+n2.g*19.));em+=d_heat(k*1.05)*k*1.5*fl;}
+ // ---- where he will strike
+ for(var i=0;i<n;i++){let z=Z[i];if(z.x<-.35){continue;}let A=M.z[i*3];let C=M.z[i*3+2];let p=C.x;let k=C.y*fl;let rag=(n2.g-.5)*.10+(n3.r-.5)*.05;let inn=smoothstep(-.02,.05,z.x+rag*.6);
+  if(C.z<.5){/* fire under the floor. It wanders in the joints, more of them the nearer the blow */let run=d_val(vec2f(z.y*1.6-t*1.7,z.z*select(2.2,3.4,A.w>1.5)+f32(i)*3.7))*.6+n2.b*.4;let on=smoothstep(.78-.62*p,.98-.62*p,run+.25*(n3.g-.5));let lock=C.w;/* the border: no drawn line but a seam of fire that wanders with the brick and has gaps until the place is final */let gap=smoothstep(.62-.5*max(p*.55,lock),.86-.5*max(p*.55,lock),n2.r*.5+n3.g*.5+.42*joint);let line=smoothstep(.085,.010,abs(z.x-.045+rag*1.3))*gap;let soft=exp(-max(z.x,0.)*4.2)*inn;let beat=.88+.12*sin(t*(9.+16.*p));
+   em+=(d_heat(.38+.45*p)*joint*on*inn*(.35+1.9*p)+vec3f(1.,.26,.035)*inn*(.018+.085*p*p)*(.6+.8*n2.r)+mix(vec3f(1.,.30,.045)*(.30+.9*p),vec3f(1.,.52,.18)*2.1,lock)*line*(.5+.9*n3.b)+vec3f(1.,.28,.045)*soft*(.06+.26*p+.20*lock)*(.6+.8*n3.r)+d_heat(.5+.4*lock)*joint*soft*(.4+1.6*p))*k*beat;al*=1.-.30*inn*p*k;}
+  else if(C.z<1.5){/* what falls out of the roof throws its light before it: cold, broken, drawing together */let l=z.y;let a2=x*(2.1+1.6*p)+vec2f(t*.35,-t*.28);let w=d_plate(a2);let w2=d_plate(a2*1.7+vec2f(-t*.5,t*.4)+9.);let ca=smoothstep(.16,.0,w.x)*.55+smoothstep(.13,.0,w2.x)*.45;let line=smoothstep(.065,.010,abs(z.x-.025+rag*.4));let core=smoothstep(.0,.6,z.x)*.5+.5;em+=(vec3f(.34,.82,.70)*ca*core*inn*(.10+.75*p*p)+vec3f(.55,1.,.90)*line*(.30+1.25*p)+vec3f(.20,.52,.46)*inn*(.02+.07*p))*k;al*=1.-.35*inn*p*k;ro=mix(ro,.12,inn*.5*k);}
+  else{/* the draught: whatever lies there runs toward him in streaks, faster and faster */let sp=t*(2.+7.*p);let w=vec2f(z.z*9.+(n1.r-.5)*3.,z.y*.75+sp);let st=smoothstep(.66,.90,d_val(w)*.62+d_val(w*vec2f(2.3,1.9)+7.)*.38+.12*p);let line=smoothstep(.07,.012,abs(z.x-.03+rag*.5));let soft=exp(-max(z.x,0.)*4.5)*inn;em+=(vec3f(1.,.42,.10)*st*inn*(.10+.75*p)+d_heat(.35+.4*p)*joint*inn*smoothstep(.9-.7*p,1.,n2.b+.3)*(.2+.8*p)+mix(vec3f(1.,.34,.055)*(.30+1.0*p),vec3f(1.,.70,.36)*2.6,C.w)*line*(.72+.5*n3.b)+vec3f(1.,.30,.05)*soft*(.04+.16*p))*k;}}
+ let V=normalize(F.uCam-P);if(dot(N,V)<.03){N=normalize(N+V*(.03-dot(N,V)));}return DoG(vec4f(sqrt(clamp(al,vec3f(0.),vec3f(1.))),me),vec4f(octE(N),ro,a1.w),vec4f(em,textureLoad(c3,px,0).a));}
