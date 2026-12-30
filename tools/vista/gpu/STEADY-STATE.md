@@ -84,3 +84,25 @@ A visible trade, not made: High at .8 instead of .9 (2048x1152): 105.2 standing,
 Nothing to win: no shadow face to speak of is out of sight (1 of 32 standing, 0 of 31 in the fight); at most .26 ms of the G-buffer is overdraw; lamps in two rounds are slower; gathering instead of nine reads in temporal.wgsl is no faster.
 
 The 194 ms picture seen once with two swords did not come back in five more runs of that fight (longest once the blows began: 32, 30, 31, 34, and 44 ms with the old files). Cause unknown.
+
+## Every fight of the row, 31 December 2026
+
+1440p, `?demo=1`, torch and longsword, one run each, before the changes below. Card 0 to 4 % and processor 5 to 27 % busy before the start. Standing / fighting, card ms in brackets.
+
+| fight | High | Medium |
+|---|---|---|
+| Lady, crypt | 91.9 (10.77) / 74.0 (12.89) | 108.0 (8.65) / 92.2 (10.13) |
+| Serpent, field | 120.4 (7.73) / 111.1 (8.37) | 118.0 (7.72) / 109.2 (8.84) |
+| Scythecrow, field | 109.7 (8.70) / 119.0 (7.70) | 112.7 (8.44) / 121.9 (7.42) |
+| Hand, ossuary | 108.4 (8.22) / 107.2 (8.88) | 114.8 (6.84) / 115.6 (7.20) |
+| Last Door, glassworks | 103.7 (8.70) / 95.7 (10.47) | 115.6 (7.05) / 102.2 (8.98) |
+| Bellwraith, gallery | 137.7 (6.38) / 109.3 (8.31) | 132.4 (5.36) / 117.6 (6.78) |
+| Broken Wheels, court | 122.2 (6.78) / 121.3 (6.98) | 143.6 (5.37) / 140.0 (5.51) |
+| Beast, sun arena | 129.1 (6.11) / 122.4 (6.22) | 135.3 (4.79) / 134.2 (5.27) |
+| Broken Wheel, shrine | 97.4 (10.20) / 95.9 (10.14) | 106.1 (8.76) / 106.2 (8.86) |
+| Bellwraith, shrine | 96.1 (10.43) / 91.7 (10.84) | 104.2 (9.13) / 104.1 (9.39) |
+| Frozen Dead, shrine | 97.8 (10.06) / 97.4 (10.09) | 108.8 (8.46) / 110.2 (8.19) |
+
+**Crypt and glassworks now ask for `Pipeline.spare()` too.** Proof: one held moment in one page, old and new in turns, standing and at four moments of the fight, on High. Pixels more than 2 of 255 apart: glassworks .08 to .10 %, crypt .10 to .11 % and once 2.6 %; another throw of the noise alone gives 3.9 to 5.9 % and .7 to 4.6 %. Two runs of a fight may take different courses, so stills of two runs prove nothing. Not compared on Medium yet, and the frame rate afterwards is not measured on a quiet card yet.
+
+**The .2 s picture in the Lady's fight** was her first pillar: what is hidden while the place loads had its surfaces made when it was first shown (rising, cracking, falling apart). `userData.soon` on a hidden body has `World.shaders()` make them ready. With all six pillars: 203, 284 and 78 ms became 99, 31 and 28, but loading took 2 to 5 s longer; now only the first is prepared, the others are made of the same, and that version has not been timed. The cracks in the Bottled Hand had the same fault: 74 ms became 29.
