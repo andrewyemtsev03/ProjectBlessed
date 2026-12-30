@@ -47,5 +47,8 @@ There is no switch any more. Order of drawing: ground bank and body into a pictu
 - harvest-death.wgsl: a ray walks through his shape on every pixel. `shape` is the figure (hood, mantle, robe, sleeves, claws, skull), `dense` cuts strands out of it that run down him and along his arms. Violet outline: `haze`. Fire in the creases: `vein`. Eyes and maw: `burns`. `fp` is the bank on the ground.
 - harvester-wisps.js, harvest-wisp.wgsl: 81 streaks that leave him all the time and are then carried by the air. While he comes and goes their roots run from and to the hero's three blades.
 - `neck`: when his arms go up his hood rises above them, or they would hide his face.
+- His face is a carved skull: how far each place is from skull.glb, baked by `skull-far.py` into assets/harvester/skull.bin and cut by the same ray (`skull`, `face`). Ash lit by the cold sky, the hood's smoke rolls over its edges, only sockets and throat burn. His jaw drops as he strikes.
+- From behind: pointed cowl, a cape over the shoulders, a spine of smoke that parts into two tails.
+- harvest-front.wgsl: depth with him in it, so that the dust of the fight goes behind him (`fx.draw` is wrapped in harvester-fx.js).
 - Parked, loaded by nothing: assets/harvester/skull.glb (Tripo Nexus v2.0, model 01a2c734-6801-79b4-bdf1-95b6913c316d, made by skull.mjs) and death.glb (the cloth body; its joints are kept as numbers in harvester-spirit.js).
 - `portrait.mjs`: him standing, from the game's camera and near.
