@@ -14,21 +14,22 @@ const GREEN=vec3f(.36,1.,.09);
 const WARN=vec3f(1.,.60,.25);
 const LIFT=3.;
 fn seam(d:f32,w:f32)->f32{return smoothstep(w,w*.28,abs(d));}
-@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let p=vec2i(id.xy);if(any(vec2f(p)>=F.uOut)){return;}let v=(vec2f(p)+.5)/F.uOut;let px=vec2i(v*F.uRes);let d=textureLoad(tD,px,0);var add=vec3f(0.);var shade=1.;var dark=0.;var bend=vec2f(0.);
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let p=vec2i(id.xy);if(any(vec2f(p)>=F.uOut)){return;}let v=(vec2f(p)+.5)/F.uOut;let px=vec2i(v*F.uRes);let d=textureLoad(tD,px,0);var add=vec3f(0.);var shade=1.;var dark=0.;var bend=vec2f(0.);var glow=vec3f(0.);/* light on what is there: the grain of the boards stays in it */
  // air pressed together bends what is behind it: where the look goes through the front, not where it ends, so that nothing tears at an edge and the front runs on over the abyss
  if(F.uFx.y>0.){let r=normalize(worldAt(v,.9999)-F.uCam);let len=select(distance(worldAt(v,d),F.uCam),1e4,d>=1.);for(var i=0;i<4;i++){let q=F.uRing[i];let k=F.uRingK[i];if(k.x<=0.||r.y>-.05){continue;}let t=(q.y+.35-F.uCam.y)/r.y;let P=F.uCam+r*t;let e=P.xz-q.xz;let l=length(e);let s=l-q.w;if(abs(s)>1.6){continue;}let n=e/max(l,1e-3);
    let A=F.uVPn*vec4f(P,1.);let B=F.uVPn*vec4f(P+vec3f(n.x,0.,n.y)*.12,1.);let w=e2(s*3.162)*sin(s*9.+.6)+.35*e2((s+.7)*2.887)*sin(s*12.);bend+=(B.xy/B.w-A.xy/A.w)*vec2f(1.,-1.)*w*k.y*.42*sat((len-t)*.8+1.);}}
  if(d<1.){let P=worldAt(v+F.uJit/F.uRes,d);let N=octD(textureLoad(g1,px,0).xy);
   if(F.uFx.y>0.){for(var i=0;i<4;i++){let q=F.uRing[i];let k=F.uRingK[i];if(k.x<=0.){continue;}let e=P.xz-q.xz;let l=length(e);let s=l-q.w;let h=P.y-q.y;if(abs(s)>4.5||h<-3.||h>5.){continue;}let n=e/max(l,1e-3);
    /* the air behind the front is thin and dark */shade*=1.-.34*k.y*smoothstep(-2.6,-.25,s)*smoothstep(.02,-.2,s)*smoothstep(1.8,.4,abs(h));let an=atan2(e.y,e.x);let rag=noise(vec2f(an*.79577,k.z*.35+k.w)).r-.5;let fine=noise(vec2f(an*4.77465,k.w+k.z*.8)).b;let sr=s+rag*.08;
-   // the front itself, where it presses on the ground: the exact line of the danger, white-hot, torn into streaks behind and sharp in front
-   let up=smoothstep(.30,.75,N.y)*smoothstep(.55,.25,abs(h));let wd=select(.022,.03+.10*fine*fine,sr<0.);let ln=e2(sr/wd)*(.30+.95*smoothstep(.25,.75,fine));var tail=0.;if(s<0.){tail=exp(s*2.6)*(.12+1.5*smoothstep(.42,.80,noise(vec2f(an*5.09296,l*.10-k.z*.9+k.w)).b));}
-   add+=k.x*up*(vec3f(1.,.60,.24)*ln*1.7+GOLD*tail*.26);dark=max(dark,.5*k.y*up*smoothstep(.34,.05,s)*smoothstep(-.02,.03,s));
+   // the front itself, where it presses on the ground: the exact line of the danger, white-hot, sharp in front, uneven like metal that rings. Behind it the floor goes on sounding: a few finer rings run after the first, as on a struck plate, in light that lies in patches
+   let up=smoothstep(.30,.75,N.y)*smoothstep(.55,.25,abs(h));let lump=noise(P.xz*.31+k.w).r;let wd=select(.014,.020+.030*lump,sr<0.);let ln=e2(sr/wd)*(.30+1.0*smoothstep(.25,.75,noise(vec2f(an*1.59155,k.w+k.z*.5)).r)*(.6+.5*fine));var tail=0.;if(s<0.){let w=.5+.5*sin((s+rag*.30)*(12.+1.5*s));tail=exp(s*1.5)*(.35+.9*lump)+exp(s*1.25)*w*w*w*(1.1+1.2*lump);}
+   add+=k.x*up*vec3f(1.,.56,.21)*ln*1.45;glow+=k.x*up*GOLD*(tail*2.3+exp(-abs(sr)*7.)*1.9);dark=max(dark,.5*k.y*up*smoothstep(.34,.05,s)*smoothstep(-.02,.03,s));
   }}
   /* angles are multiplied by whole turns of the noise: no seam where the circle closes */// before the blow: the loose snow under him begins to tremble and gathers in rings, as sand does on a struck plate; the outermost is how far this toll will reach
   if(F.uTellP.y>0.){let e=P.xz-F.uTell.xz;let l=length(e);let h=abs(P.y-F.uTell.y);let R0=F.uTell.w;if(l<R0+.8&&h<1.2&&N.y>.25){let up=smoothstep(.25,.6,N.y)*smoothstep(1.2,.5,h)*F.uTellP.y;let q=F.uTellP.x;let an=atan2(e.y,e.x);let n=noise(P.xz*.33).r-.5;let rn=noise(vec2f(an*1.90986,2.3)).b;
     let b=l*13.+n*1.6;let wv=sin(b)*(.6+.4*sin(F.uTime*61.+b*2.));shade+=wv*.20*q*up*smoothstep(R0,R0-.3,l)*smoothstep(.2,.9,l);
-    let ed=l-R0+n*.07;dark=max(dark,up*seam(ed,.46)*(.22+.46*q));add+=up*(WARN*exp(-ed*ed/.0034)*(.16+1.45*q*q)*(.80+.40*rn)+GOLD*exp(-abs(ed)*select(3.4,9.,ed>0.))*.13*q*q)*(.86+.14*sin(F.uTime*47.));}}
+    let ed=l-R0+n*.05;/* how far: a thin line that kindles, unevenly, as the blow comes near. It has to be found at once, so it begins as a pale thread */let lit=smoothstep(.30,.72,noise(vec2f(an*1.27324,F.uTime*.22)).b);let come=smoothstep(0.,.10,q);/* on black rock the same light would be a strip of paint */let on=mix(.40,1.,smoothstep(.015,.16,luma(S(v))));dark=max(dark,up*come*seam(ed,.24)*(.34+.28*q));add+=up*come*on*WARN*exp(-ed*ed/mix(.0007,.0009,q))*(.46+.75*q*q)*(.45+.30*rn+.65*lit);glow+=up*come*GOLD*exp(-abs(ed)*select(3.2,9.,ed>0.))*(.5+3.2*q*q)*(.6+.6*lit);
+    /* and when: the air is drawn in. A crest of dust and light leaves that line and closes on him; when it is at his feet, he strikes */let Rg=mix(R0,.25,pow(q,1.35));let c=l-Rg+n*.16;let pull=noise(P.xz*.35+e/max(l,.01)*F.uTime*.35).r;let w3=.5+.5*sin(c*15.);let crest=select(exp(c*-1.9)*(.35+.9*w3*w3),e2(c/.09),c<0.)*smoothstep(R0,R0-.25,l);glow+=up*come*GOLD*crest*(1.1+2.1*q)*(.35+1.1*pull);add+=up*come*GOLD*e2(c/.035)*(.02+.07*q)*(.3+1.2*pull)*smoothstep(R0,R0-.25,l);shade*=1.-.30*up*come*select(0.,e2((c+.34)/.26),c<0.);}}
   // steel is about to pass here, from this far out to that far: the snow between the two lines is drawn off the stone and the ground goes dark
   if(F.uBandK.z>0.){let e=P.xz-F.uBand.xz;let l=length(e);let h=abs(P.y-F.uBand.y);let a=F.uBandK.x;let b=F.uBandK.y;if(l>a-.4&&l<b+.4&&h<1.1&&N.y>.3){let up=smoothstep(.3,.7,N.y)*smoothstep(1.1,.6,h)*F.uBandK.z;let q=F.uBand.w;let an=atan2(e.y,e.x);let F0=mix(a,b,smoothstep(0.,.9,q));let fi=noise(vec2f(an*3.1831,l*.10+F.uTime*.13)).r;let ra=noise(vec2f(an*.95493+F.uTime*.05,l*.55)).b;
     let in1=smoothstep(a-.012,a+.012,l)*smoothstep(b+.012,b-.012,l)*smoothstep(F0+.10,F0-.10,l);shade*=1.-in1*up*(.26+.34*q)*(.55+.75*ra);
@@ -51,6 +52,6 @@ fn seam(d:f32,w:f32)->f32{return smoothstep(w,w*.28,abs(d));}
     shade*=1.-.88*k0*smoothstep(.12,.3,l)*F.uSplit.w*smoothstep(.4,.8,N.y);}}}
  let uv=v+clamp(bend,vec2f(-.03),vec2f(.03));var c=select(S(uv),textureLoad(tNow,p,0).rgb,all(uv==v));
  let B=F.uBlow;if(B.z>0.){let a=vec2f(B.x,-B.y)*B.z;c=c*.4+(S(uv+a)+S(uv-a*.6)+S(uv+a*.45))*.2;let l=luma(c);c=mix(c,vec3f(l)*vec3f(.92,.98,1.08),B.z*.5)*(1.-.22*B.z);}
- let q=v*2.-1.;c*=1.-B.w*(.35+.65*smoothstep(.1,1.5,dot(q,q)));c=max(c*shade*(1.-dark),vec3f(0.))+add*(1.+LIFT*min(luma(c),1.4));
+ let q=v*2.-1.;c*=1.-B.w*(.35+.65*smoothstep(.1,1.5,dot(q,q)));c=max(c*shade*(1.-dark)*(1.+glow),vec3f(0.))+add*(1.+LIFT*min(luma(c),1.4));
  /* snow under a toll burns bronze, never white: what is brighter than that is held, and keeps its colour */if(F.uFx.x>0.){let m=max(c.r,max(c.g,c.b));let t=.34*F.uFx.w;if(m>t){let n=t+(m-t)/(1.+(m-t)/(.55*F.uFx.w));let h=c*n/m*mix(vec3f(1.),vec3f(1.10,.88,.62),smoothstep(t,1.6*F.uFx.w,m));c=mix(c,h,F.uFx.x);}}
  textureStore(oC,p,ok4(vec4f(c,1.)));}
