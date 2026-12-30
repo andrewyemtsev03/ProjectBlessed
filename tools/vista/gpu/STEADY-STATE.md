@@ -7,10 +7,15 @@
 - Test: `TEST_LIMIT=90 node tools/vista/gpu/steady.mjs plain file baked`, then `shader gone`, then `adapter once`.
 - If it is seen again: the console says `[loading] nothing has come for 20 s .. Awaited: ..`, `LOADING()` tells the same, and the launcher prints it when a page is not ready in time.
 
-## Shrine frame rate: UNMEASURED
-The card was never quiet. Known without a measurement: between 121c098b and d2670726 no shared part of the picture was changed (light, shadows, mirror, air, snow, gbuffer), only files of single effects.
+## Shrine frame rate: one run each, without the Harvester; no comparison with 121c098b yet, the Hook unmeasured
+2560x1440, no limit on pictures, with b866caf, 60 dead in the fight. Medium (load before 4 %, the owner's browser 9 % and the Director's window 14 % meanwhile): stands among them 108.5 frames a second, sword fight 101.8, frozen 103.5, frozen ones break 103.1, sword then gun 94.2.
+High:
+```
+NOT MEASURED (9 %, 1 spoilt): node shrine.mjs now High play
+```
+Known without a measurement: between 121c098b and d2670726 no shared part of the picture was changed (light, shadows, mirror, air, snow, gbuffer), only files of single effects.
 Next step: in a quiet window, from `A:/ProjectBlessed/tmp/bastian`:
-`WAIT=420 bash bench.sh "node shrine.mjs now Medium play" "node shrine.mjs was Medium play" "node shrine.mjs now High play" "node shrine.mjs was High play" "node shrine.mjs now Medium hook" "node shrine.mjs now High hook"`
+`WAIT=420 bash bench.sh "node shrine.mjs was Medium play" "node shrine.mjs now High play" "node shrine.mjs was High play" "node shrine.mjs now Medium hook" "node shrine.mjs now High hook"`
 (`now`: this copy; `was`: 121c098b laid over it from `was/`. Bring main in first, Greer's new frost skin is b866caf, and make `was/` anew from `git diff --name-only 121c098b HEAD -- game`.) It prints frames a second, card time and longest picture for: standing among them, sword fight, frozen, frozen ones break, sword then gun, and the hook. Passes one by one: `m/shrine.jsonl`.
 
 ## First freeze and first wound stutter (110 to 180 ms): not begun
