@@ -19,13 +19,15 @@ const ON={wall_a:row(-.90,.90,5,.5,.04,.53),wall_b:row(-.90,-.22,3,.5,.04,.53),c
  ribcage:row(-2.7,2.85,9,.3,-.05,1.12),skull:[[-.45,.3,0,.40],[.05,.3,0,.34],[.6,.3,0,.26],[-.6,.6,.62,.24],[-.6,.6,-.5,.22]],
  // everything under the fingers as well: nobody gets caught beneath the palm
  hand:[[5.05,.6,2.5,.72],[5.4,2,.75,.66],[4.65,.6,-1.25,.72],[5.0,1,1.65,.55],[5.0,1,-.3,.6],[3.5,3,1.9,1.1],[3.5,3,.2,1.2],[3.2,3,-1.6,1.1],[2.4,.8,4.4,.72],[1.2,1.8,4.1,.95],[1.6,3,2.4,1.2],[1.6,3,0,1.5],[1.6,3,-2.1,1.1],[-.6,3,2.4,1.5],[-.6,3,0,1.8],[-.6,3,-1.6,1.3],[-2.8,2.6,1.1,1.7],[-2.8,2.6,-.4,1.6],[-4.8,2.6,0,1.75],[-6.6,2.1,-.2,1.95],[-8.4,1.4,-.2,1.95],[-10.1,.5,-.2,1.6]].map(q=>q.map(v=>v*1.5)),finger_end:[[.45,0,0,.9],[1.5,0,0,.87],[2.5,0,0,.75]]};
+// the hero stands right beside the hand and the fallen fingertip, and the shorter lists of gpu/lod.js left small dark holes in them. It looks for a list by name; under this one there is none, so they keep their true shape
+const CLOSE=/hand|finger/;
 const HIGH=/hand|column|drum|wall/;// the rest does not reach over the hip
 const SINK={kerb_a:.34,kerb_b:.30,kerb_c:.21};// half a metre is left to see of the kerb
 const kerb=(p,deg,o={})=>({p,at:ring(deg,o.r??13.98),turn:deg+180+(o.askew||0),sink:SINK[p],...o});// the carving looks at the middle
 const lean=(bearing,deg)=>[Math.sin(bearing*R)*Math.sin(deg*R),Math.cos(deg*R),Math.cos(bearing*R)*Math.sin(deg*R)];
 export const LIST=[
  {p:'hand',at:[-16.35,-15.67],turn:-36,y:-.45},
- {p:'finger_end',at:[-10.1,-17.2],turn:-12,sink:-.30,spin:200},
+ {p:'finger_end',at:[-10.1,-17.2],turn:-12,sink:-.30,spin:48},
  // the back: the best kept stretch of the old rim
  kerb('kerb_a',191.4,{sink:.33,askew:-3}),kerb('wall_a',181.8,{r:14.06,sink:.12}),kerb('wall_b',170.8,{r:14.1,sink:.24,askew:3,up:lean(170,-5)}),
  kerb('kerb_c',126.6,{askew:5,up:lean(30,4)}),kerb('wall_a',135.6,{r:14.08,sink:.30,askew:-2,up:lean(135,4)}),kerb('kerb_a',145.6,{askew:3}),
@@ -66,7 +68,7 @@ export function banks(M,ground){const P=[],N=[],U=[],I=[];for(const [fx,fz,r,h] 
 export async function ruins({assets,sand=null,ground=()=>0,paint=null,see='place'}){
  const dry={snow:0,frost:0,glaze:0,film:0,porous:0,ground:false,vertexColors:true,see,...(paint?{paint}:{})},mats={sundial_stone:{...dry,vary:.16,bump:1.15},sundial_bone:{...dry,vary:.10,bump:1.0}},root=new THREE.Group(),F={};root.name='sundial ruins';
  await Promise.all(FILES.map(async f=>{F[f]=await assets.glb(DIR+f+'.glb',dry,mats);F[f].traverse(m=>{if(m.isMesh)for(const [k,n] of [['position',3],['normal',3],['uv',2]])plain(m.geometry,k,n)})}));
- for(const q of LIST){const h=stand(q,ground),g=F[q.p].clone(true);h.name=q.p;h.add(g);h.updateMatrixWorld(true);g.traverse(m=>{if(!m.isMesh)return;const G=new THREE.BufferGeometry();for(const k of ['position','normal','uv'])G.setAttribute(k,m.geometry.attributes[k]);G.setIndex(m.geometry.index);G.userData.mask=true;G.setAttribute('color',bury(G,m.matrixWorld,ground,m.geometry.attributes.color));m.geometry=G});root.add(h)}
+ for(const q of LIST){const h=stand(q,ground),g=F[q.p].clone(true);h.name=q.p;h.add(g);h.updateMatrixWorld(true);g.traverse(m=>{if(!m.isMesh)return;const G=new THREE.BufferGeometry();for(const k of ['position','normal','uv'])G.setAttribute(k,m.geometry.attributes[k]);G.setIndex(m.geometry.index);G.userData.mask=true;if(CLOSE.test(q.p))G.userData.key='true shape of '+q.p;G.setAttribute('color',bury(G,m.matrixWorld,ground,m.geometry.attributes.color));m.geometry=G});root.add(h)}
  let bank=null;if(sand){const m=bank=new THREE.Mesh(banks(root.children.find(h=>h.name==='hand').matrixWorld,ground),sand);m.name='banks';root.add(m)}
  const b=new THREE.Box3().setFromObject(root),{solids,low}=blocks(ground),at=(re,y)=>LIST.filter(q=>re.test(q.p)).map(q=>[q.at[0],ground(...q.at)+y,q.at[1]]);
  return{root,solids,low,walk:[...steps(ground),...(bank?[bank]:[])],sunbox:{min:b.min.toArray(),max:b.max.toArray()},hear:{stone:at(/hand|column|wall/,2),bones:at(/ribcage|skull/,.6)}}}

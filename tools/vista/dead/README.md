@@ -16,10 +16,10 @@ The owner's rule: **if one hit kills it, it is thrown very far. If it takes two,
 
 | Last blow | Share | Asked | Comes to lie, with the slide (level ground) |
 |---|---|---|---|
-| Dagger, torch | .34, .42 | 4.3, 4.5 m | 5.1, 5.6 m |
-| Longsword, critical | .74, 1.3 | 5.3, 6.4 m | 6.4, 7.5 m |
-| Thorn-iron, tap to bury | 1.5 to 2.8 | 6.6 to 8.4 m | 7.7 to 9 m |
-| Full charge | 4.1 and more | 9.5 m, never more | 10.7 m |
+| Dagger, torch | .34, .42 | 4.7, 5.0 m | 5.9, 6.1 m |
+| Longsword, critical | .74, 1.3 | 5.8, 7.1 m | 7.0, 7.8 m |
+| Thorn-iron, tap to bury | 1.5 to 2.8 | 7.3 to 9 m | 8.2 to 9.9 m |
+| Full charge | 4.1 and more | 10 m, never more | 10.8 m |
 
 ## How many blows he takes
 
@@ -35,11 +35,17 @@ The owner's rule: **if one hit kills it, it is thrown very far. If it takes two,
 | Both buttons: Brand; two longswords; two daggers | 2 hits of one move; 2 hits of one move; 3 / 2 hits |
 | Gout of fire | 3 (at the least harm its fire ends him) |
 | Ember step; Hanged Hand; Stagger ring | 2 and its fire; 4 / 3; 9 / 5 |
+| Specials of two presses: sword then gun, the gun from above; gun then sword, the lunge | 1 (126 and more; 53 and more) |
+| two swords, the round cut | 1 or 2 (43 to 59) |
+| Widow's Hook (`?arsenal=1`): swung; slammed; hauled in | 2 / 2; 1; none: he is dragged unharmed, and gets up without what he had lost |
+| Chaos Harvester: he and Death together; Death alone, farther out; the full circle | 2 hits of one move; 1; 1, close by at the least harm 2 hits of one move |
 | In the ice (Still Heart) | 1, whatever strikes him |
 
-**The first blow** breaks what it meets off him for good (ribs, forearm, jaw), and he is driven back, steps and catches himself, never twice running the same way. **The last** takes him apart from where he was struck. All of it, with its numbers (`HITS`), is `js/bone-hits.js`.
+**The first blow** breaks what it meets off him for good. A heavy one (`weight` .75 and more, and two fifths of his health) always takes the ribs of one side in one piece, mostly the forearm with its hand too, now and then the jaw: they go up out of the dust, over and over, and are clear of him already while the picture holds (`lead` in `loses`). A light one takes a rib, a hand or nothing. So one sees from the game's camera what is gone; and he is driven back, steps and catches himself, never twice running the same way. **The last** takes him apart from where he was struck. All of it, with its numbers (`HITS`), is `js/bone-hits.js`.
 
-A body that flies into another does 20 to him (`HITS.bowl`): it breaks a whole one and ends one who is broken already. They are thrown **the way the blade really goes** as it meets them (`b.goes`, written by `js/weapons.js` from the blade itself), with a little of it away from the hero (`aside`). A cut from above and a thrust throw straight away from him. An enemy asks for both with `light:true` on its targets; the Wheels do not, and are thrown as before.
+A body that flies into another does 20 to him (`HITS.bowl`): it breaks a whole one and ends one who is broken already. They are thrown **the way the blade really goes** as it meets them (`b.goes`, written by `js/weapons.js` from the blade itself), with a little of it away from the hero (`aside`). A cut from above and a thrust throw straight away from him. An enemy asks for both with `light:true` on its targets (what bursts up and out of a point, like the Hook's slam, throws each away from that point, also towards the hero); the Wheels do not, and are thrown as before.
+
+**How big they are** is one number, `SIZE` in `js/skeleton-rig.js` (1.1). The body, broken bones, how thick they are to the ground, where and how high he is met follow it by themselves. In metres beside it, to be changed with it: `near`, `apart`, `reach`, `step` in `DEAD`, `back` in `HITS`, `light` in `KNOCKBACK` (its last line stays at 10 m, or he leaves the picture).
 
 Three of the horde stand on the bridge from the first moment and after every restart (`DEAD.bridge`: metres along and across it). They belong to the thirty.
 
@@ -63,8 +69,8 @@ Every blow goes through `Armed.land` in `js/weapons-fight.js`; one line there (`
     node tools/vista/dead/remains.mjs         a bone that falls off the bridge does not take the rest of him away. In Node, some seconds
     node tools/vista/dead/rocks.mjs           rock does not throw up who came down on it: the worst throws of the real fight again, on its real ground; and he lies still about a second after his fall. In Node, some seconds
     node tools/vista/dead/test.mjs [part ..]   what is always so about the horde: fights still leaves ends
-    node tools/vista/dead/blows.mjs [sword|table]   how many blows he takes: the longsword at every harm with either hand, and every weapon
-    node tools/vista/dead/hits.mjs --only along,three --strip|--film --out folder [--dist 6]   the two blows looked at, scene by scene; --join makes one film of them
+    node tools/vista/dead/blows.mjs [sword|table|chain|trial]   how many blows he takes: the longsword at every harm with either hand, and every weapon; chain: the specials of sword and gun; trial: Widow's Hook and Chaos Harvester. The last two also measure which way his bones go
+    node tools/vista/dead/hits.mjs --only along,three --strip|--film --out folder [--dist 6]   the two blows looked at, scene by scene, with every weapon, relic and fire (the Hook: --query arsenal=1, the Harvester: --query "arsenal=1&hold=harvester"); --join makes one film of them
     node tools/vista/dead/play.mjs [throws|fight] [--shots folder]   with real keys and buttons; throws prints the table of distances
     node tools/vista/dead/swings.mjs [start|ways|fight] [--shots folder]   the three on the bridge as the page opens and after R; which way and how far real strokes throw
     node tools/vista/dead/sound.mjs [--out folder]   every recording that starts when one is struck and lands, and how much each of them rings

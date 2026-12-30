@@ -30,7 +30,7 @@ const F=each((b,s)=>thrown(b,s)),walks=J.blows.filter(b=>b.walked);
 say(J.blows.length===18&&walks.length===16&&walks.every(b=>b.walked>4),'eighteen real blows: either hand, standing and running eight ways',`${Math.min(...walks.map(b=>b.walked))} m/s`);
 say(F.every(r=>!r.gone&&!r.open&&r.where==='walkway'&&r.below===0&&r.ground===r.all),'who lies on the walkway has fallen no metre: all of his way is throw',show(F.filter(r=>r.where!=='walkway')));
 for(const h of ['r','l'])for(const w of [0,1]){const l=F.filter(r=>r.b.hand===h&&!!r.b.walked===!!w);console.log(`        ${h==='r'?'right':'left '} hand, ${w?'walking ':'standing'}  pelvis comes to rest at ${span(l.map(r=>r.ground))}, first down at ${span(l.map(r=>r.land.d))}`)}
-say(F.every(r=>r.ground>4&&r.ground<7.5),'an ordinary cut throws 5 to 7 m, give or take the dice',span(F.map(r=>r.ground)));
+say(F.every(r=>r.ground>4.4&&r.ground<8.25)/* a tenth farther since they are a tenth bigger */,'an ordinary cut throws 5.5 to 7.7 m, give or take the dice',span(F.map(r=>r.ground)));
 
 console.log('\nover an edge into nothing');
 const twin=new Map(F.map(r=>[r.b.hand+r.b.name+r.seed,r])),OUT=[1.5,2.5,3.3,4.2],E=OUT.flatMap(o=>each((b,s)=>{let x=null;const r=thrown(b,s,edge(b,o),(B,M,p,a)=>{if(x===null&&p[0]*b.dir>o)x={t:B.t,d:Math.hypot(p[0]-a[0],p[2]-a[2])}});return{...r,out:o,x,flat:twin.get(b.hand+b.name+s)}})),over=E.filter(r=>r.where==='below'),flew=over.filter(r=>r.off==='flew'),slid=over.filter(r=>r.off==='slid');
