@@ -15,22 +15,22 @@
 // Metres, seconds, radians, +y up; face as everywhere atan2(x,z); angles grow toward his east side (+x of his own).
 export const SIZE=1.6;
 export const SHAPE={half:2.02,deep:.64/* the frame: half its width and depth */,high:6.4,girth:.95,parts:[-1.25,0,1.25]/* where blows find him, across */,r:.85,h:5.4,lies:6.3/* so far his head comes when he lies on his face */};
-export const DOOR={hp:5850,phases:[{from:1,cool:1.1,wind:1,walk:3.0,turn:2.0,link:0,kicks:1},{from:.66,cool:.85,wind:.95,walk:3.7,turn:2.25,link:.55,kicks:2},{from:.33,cool:.6,wind:.90,walk:4.3,turn:2.45,link:.85,kicks:3}],
+export const DOOR={hp:5200,phases:[{from:1,cool:1.1,wind:1,walk:3.0,turn:2.0,link:0,kicks:1},{from:.66,cool:.85,wind:.95,walk:3.7,turn:2.25,link:.55,kicks:2},{from:.33,cool:.6,wind:.90,walk:4.3,turn:2.45,link:.85,kicks:3}],
  shut:.75/* oak and iron: so much of a blow counts while he is shut */,soft:1.5/* open, every blow counts half as much again */,wide:1.75/* his grip broken */,grip:17,forget:3.6,firm:20,linked:.45/* so much of his rest is left between two blows of a chain */,after:.5,greed:{most:5,hurry:.10},
  see:0,lose:17,patience:4,leash:12.4,home:3,turnWide:3.4,near:2.9/* so far off he stops */,answer:1.85,wake:3.2,
- pull:{to:8.6,off:.32,half:1.12,lane:8.6,wind:1.2,lock:.40,draw:.85,speed:12.5,aside:2.4,bite:{half:1.6,R:2.55},rest:1.05,dmg:32,push:1.5},
- glass:{n:4,late:.25,step:.16,half:.42,len:8.5,speed:12,tail:.9,dmg:12,push:.5},
- kick:{to:4.3,off:1.15,a:-.16,b:1.2,R:3.85,wind:.95,again:.78,lock:.34,out:.26,wide:.30,rest:1.0,step:1.6,dmg:36,push:1.35},
- stamp:{to:4.8,R:4.7,wind:1.1,lock:.34,rest:1.15,dmg:26,push:1.3},
- ring:{speed:8.6,len:10.5,band:.5,dmg:18,push:.9},
- rain:{r:1.0,fall:1.2/* s the place shines before it comes */,step:.09,dmg:9,push:.4,spread:5.4,room:2.5},
- clap:{to:4.9,off:.6,half:.80,R:4.5,wind:1.2,lock:.38,rest:1.3,dmg:34,push:1.6,step:2},
- splinters:{half:.62,len:10,speed:15,tail:1.2,dmg:18,push:.9,fan:.52},
- fall:{from:2.4,to:6.7,off:.35,half:2.05,R:6.4,wind:1.35,lock:.46,lies:1.9,rise:1.25,dmg:36,push:1.4,every:8},
- beam:{to:10.4,off:.45,R:10.6,r:.9,half:.34,sweep:.66,wind:1.75,lock:.45,out:1.35,turn:.6/* s it stands still before it comes back */,great:1.5,greatOut:2.3,rest:1.15,dmg:30,push:1.1},
- reap:{to:5.6,off:1.5,from:1.80,r:1.1,R:5.5,wind:1.15,again:.88,lock:.36,out:.42,wide:.30,rest:1.45,dmg:22,push:1.6,step:1.8},
+ pull:{to:8.6,off:.32,half:1.12,lane:8.6,wind:1.2,lock:.40,draw:.85,speed:12.5,aside:2.4,bite:{half:1.6,R:2.55},rest:1.05,dmg:38,push:1.5},
+ glass:{n:4,late:.25,step:.16,half:.42,len:8.5,speed:12,tail:.9,dmg:14,push:.5},
+ kick:{to:4.3,off:1.15,a:-.16,b:1.2,R:3.85,wind:.95,again:.78,lock:.34,out:.26,wide:.30,rest:1.0,step:1.6,dmg:42,push:1.35},
+ stamp:{to:4.8,R:4.7,wind:1.1,lock:.34,rest:1.15,dmg:30,push:1.3},
+ ring:{speed:8.6,len:10.5,band:.5,dmg:21,push:.9},
+ rain:{r:1.0,fall:1.2/* s the place shines before it comes */,step:.09,dmg:10,push:.4,spread:5.4,room:2.5},
+ clap:{to:4.9,off:.6,half:.80,R:4.5,wind:1.2,lock:.38,rest:1.3,dmg:40,push:1.6,step:2},
+ splinters:{half:.62,len:10,speed:15,tail:1.2,dmg:21,push:.9,fan:.52},
+ fall:{from:2.4,to:6.7,off:.35,half:2.05,R:6.4,wind:1.35,lock:.46,lies:1.9,rise:1.25,dmg:42,push:1.4,every:8},
+ beam:{to:10.4,off:.45,R:10.6,r:.9,half:.34,sweep:.66,wind:1.75,lock:.45,out:1.35,turn:.6/* s it stands still before it comes back */,great:1.5,greatOut:2.3,rest:1.15,dmg:35,push:1.1},
+ reap:{to:5.6,off:1.5,from:1.80,r:1.1,R:5.5,wind:1.15,again:.88,lock:.36,out:.42,wide:.30,rest:1.45,dmg:26,push:1.6,step:1.8},
  knock:{beats:[.80,1.25,1.70],n:[2,3,4],rest:1.1,every:12},
- brace:{to:10,wind:1.35,lock:.42,gap:1.1,n:5,fan:.60,half:.46,r:.9,R:10.5,last:.34,run:26,rest:2.3,dmg:11,push:.8,volleys:2,shown:.62/* + .22 s: so long the next one is seen before it comes */,every:18},
+ brace:{to:10,wind:1.35,lock:.42,gap:1.1,n:5,fan:.60,half:.46,r:.9,R:10.5,last:.34,run:26,rest:2.3,dmg:13,push:.8,volleys:2,shown:.62/* + .22 s: so long the next one is seen before it comes */,every:18},
  reel:{len:5.6,first:.45},tear:{len:2.7,at:1.1},rage:{len:2.5,at:.95},lie:2.4,ash:1.6};
 const TAU=Math.PI*2,W=DOOR,hyp=Math.hypot,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=k=>{k=cl(k);return k*k*(3-2*k)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),PAD=.2/* so much of the hero himself */;
 
