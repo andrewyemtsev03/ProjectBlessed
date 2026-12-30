@@ -1,0 +1,53 @@
+What js/hero-chain.js had for them (as in commit e3a7fb42, where they ran and were tested), in the order it stood there: numbers in MOVES, the gun's kick in hero1, who is met by a blow into the ground (strike), fire(), shot() with the long blast, splits() and falls(), what flies (stirs)
+
+sword_rend:{by:2.3,weight:3,stop:.17,walk:[0,.5],leap:{least:.9,most:3.0,from:.12,to:.42,stand:1.15},earth:{reach:2.75,arc:.9},trail:{life:.66,glow:1.7,beyond:.24,from:.35,to:.55},shake:1.05},
+
+----
+
+sword_fall:{by:2.3,weight:3.2,stop:.17,walk:[.2,.5],leap:{least:.7,most:2.0,from:.14,to:.43,stand:1.2},earth:{reach:2.9,arc:.8},trail:{life:.60,glow:1.5,broad:1.6,dark:1.6,beyond:.2,from:.30,to:.50},shake:1.1},
+
+----
+
+gun_maw:{by:2.1,weight:3.4,stop:.15,walk:[0,.5],kick:[1.25,.34],fan:{range:1.45,full:2.4,wider:-9,edge:.7},shake:1.1}};
+
+----
+
+if(M.kick&&t>s.hit&&t<s.hit+M.kick[1]&&firm(a+Math.PI,.55)){const x=(t-s.hit)/M.kick[1],v=2*M.kick[0]/M.kick[1]*(1-x);vx-=Math.sin(a)*v;vz-=Math.cos(a)*v}
+
+----
+
+if(M.earth){falls(s);if(lay)return;/* everybody of a crowd, and one place of whoever is one */const p=F.pos,near=[],T=A.targets().filter(m=>!s.struck.has(m.id)).map(m=>{const X=m.x-p.x,Z=m.z-p.z,d=Math.hypot(X,Z);return{m,d,gap:d-m.r,off:Math.abs(diff(Math.atan2(X,Z),F.face)),X,Z}}).filter(q=>q.gap<M.earth.reach&&(q.d<.9||q.off<M.earth.arc+Math.asin(Math.min(1,q.m.r/q.d)))&&Math.abs(q.m.y-p.y)<2).sort((a,b)=>a.gap-b.gap);let one=[...s.struck].some(id=>!(A.find(id)?.max>0));for(const q of T)if(q.m.max>0)near.push(q);else if(!one){one=true;near.push(q)}
+   for(const {m,X,Z,d} of near){s.struck.add(m.id);const l=d||1;A.land(H.blow(s,m,[m.x-X/l*m.r,p.y+.8,m.z-Z/l*m.r],m.r,F.face))}}
+
+----
+
+// the gun has gone off: his own weight behind it
+ const fire=(s,x,y,z,o)=>{const m=burns(s);if(m?.shot)m.shot({muzzle:[x,y,z],feet:V(x,F.arena.y(x,z)??y,z),walls:Array(8).fill(9),far:9,ground:(a,b)=>F.arena.y(a,b),...o})};
+
+----
+
+const shot=s=>{if(s.chain==='gun_drop')return drops(s);const p=F.pos,x=Math.sin(F.turn),z=Math.cos(F.turn),big=s.chain==='gun_maw',q=A.gun?.mouth(s.hand)?.p;fx.cam.shake=Math.max(fx.cam.shake,big?1.05:.75);fx.jolt(-x,-z,big?24:12);fx.cam.fv+=big?13:6;
+  /* the ground is swept bare before him, and the snow jumps off it round his boots */ring(big?52:30,big?5.2:3.6,big?3.4:2.4,big?1.5:1.2,big?1.0:1.25,F.turn);ring(big?26:16,2.2,1.8,1.1);world().press?.(p.x,p.z,.40,.85);if(big)for(const a of [-.34,0,.34])W_.push({x:p.x+x*.7,z:p.z+z*.7,y:p.y,a:F.turn+a,r:0,far:a?3.2:4.6,v:22,wide:a?.13:.2,up:a?.7:1,hot:fiery(s)});
+  if(q)for(let i=0;i<(big?120:60);i++){const a=F.turn+pn()*(big?.7:1),v=2+R()*(big?13:9);coal(q.x,q.y,q.z,Math.sin(a)*v,-.6+R()*3.4,Math.cos(a)*v,.4+R()*1,.0036+R()*.005)}
+  play('pistol',{g:big?1.2:.8,r:big?.66:.8,wait:.012});play('thornbury',{g:big?1.2:.6,r:big?.8:1.05,wait:.02});if(big)play('bury',{g:.9,r:.7,wait:.03})};
+  // two blades side by side into the stones: two furrows open ahead of them
+ const splits=s=>{const p=F.pos,x=Math.sin(F.face),z=Math.cos(F.face),y=F.arena.y(p.x+x*1.5,p.z+z*1.5)??p.y,cx=p.x+x*1.5,cz=p.z+z*1.5;world().press?.(cx,cz,.55,1);blast('thud',s,{at:[cx,y,cz],far:2.2,life:1.3});if(fiery(s))blast('drop',s,{at:[cx,y,cz],high:.5,far:2.0,life:1.4});scorch(s,{at:[cx,y,cz],far:1.5,stays:12,k:fiery(s)?1:.75});
+  ring(46,5.4,5,1.5,1.2,F.face,{x:cx,z:cz});for(const e of [1,-1]){const X=cx+z*e*.22,Z=cz-x*e*.22;chips(X,Z,x*5+z*e*2,z*5-x*e*2,8,44,.5);W_.push({x:X,z:Z,y,a:F.face+e*.05,r:0,far:4.6,v:21,wide:.17,up:1.15,hot:fiery(s)});if(fx.pair?.A)fx.pair.tear([X,y+.12,Z],[x*.8+z*e*.3,.9,z*.8-x*e*.3],{n:80,hot:1.15,speed:15,wide:.5,thick:2.6,life:.5,forks:22,shut:.022})}
+  if(fx.pair?.A)fx.pair.light([cx,y+.8,cz],fiery(s)?pale(s):[1,.74,.46],8,.12,.03);fx.cam.shake=Math.max(fx.cam.shake,1.05);fx.jolt(x*.3,z*.3+1,24);fx.cam.fv-=12;play('thornbury',{g:1.4,r:.85});play('bury',{g:1.1,r:.75,wait:.01});play('thornswing',{g:.8,r:.75})};
+ // the blade tears out of the ground, and the fire that was in the furrow runs on ahead
+ const falls=s=>{if(s.chain==='sword_fall')return splits(s);const p=F.pos,x=Math.sin(F.face),z=Math.cos(F.face),cx=p.x+x*1.1,cz=p.z+z*1.1,y=F.arena.y(cx,cz)??p.y,at=[cx+x*.3,y+.35,cz+z*.3],m=burns(s);world().press?.(cx,cz,.45,1);
+  ring(40,5,5.6,1.5,.9,F.face,{x:cx,z:cz});chips(cx,cz,x*4,z*4,8,54,.35);for(let i=0;i<12;i++){const q=1+R()*3;g.puff(cx+pn()*.3,y+.1,cz+pn()*.3,x*q+pn()*.6,1.6+R()*3.4,z*q+pn()*.6,.5+R()*.5,.18+R()*.24,.38,dry())}
+  for(const a of [0,.30,-.30])W_.push({x:cx,z:cz,y,a:F.face+a,r:0,far:a?3.0:4.8,v:21,wide:a?.13:.22,up:a?.8:1.25,hot:fiery(s)});
+  fire(s,cx-x*.2,y+.30,cz-z*.2,{face:F.face,half:.40,full:2.4,range:4.3});
+  if(fx.pair?.A){const d=[x*.7,1,z*.7];fx.pair.tear(at,d,{n:80,hot:1.1,speed:15,wide:.45,thick:2.8,life:.55,forks:22,shut:.022});if(m?.tear)m.tear(at,d,{n:150,hot:1.1,speed:13,wide:.40,thick:2.6,life:.9});fx.pair.light([at[0],y+.8,at[2]],pale(s),22,.14,.03)}
+  fx.cam.shake=Math.max(fx.cam.shake,1.05);fx.jolt(x*.4,z*.4-1,22);fx.cam.fv-=11;play('thornbury',{g:1.3,r:.95});play('bury',{g:1,r:.85,wait:.01});play('thornswing',{g:1,r:.8})};
+
+----
+
+else if(n==='sword_fall'){if(t>.02&&once(s,'gather'))play('thornheave',{g:1,r:.95});if(t>.30&&once(s,'swings')){play('swing',{r:.6,g:1.4,pick:R()*3|0});play('swing',{r:.7,g:1.2,wait:.03,pick:3+(R()*3|0)});play('thornswing',{g:.9,r:.85})}}
+  else if(n==='sword_rend'){if(t>.02&&once(s,'gather'))play('thornheave',{g:1,r:1.1});if(t>.13&&once(s,'runs')){ring(24,2.6,2.2,1.15,1.1,F.turn+Math.PI);play('thornfree',{g:.8,r:1.1});play('swing',{r:.75,g:.7,pick:R()*3|0})}if(t>.36&&once(s,'up')){play('swing',{r:.66,g:1.25,pick:R()*3|0});play('thornswing',{g:1.1,r:1})}
+   /* the point ploughs: a furrow, snow and sparks off it to both sides, and what glows of the gun runs along in it */if(t>.10&&t<s.hit)for(let i=1;i<=5;i++){const X=P.x+(T.x-P.x)*i/5,Z=P.z+(T.z-P.z)*i/5,Y=F.arena.y(X,Z);if(Y===null||T.y-Y>.45)continue;world().press?.(X,Z,.13,.95);throws(X,Z,-u/l*1.2+pn()*1.6,-v/l*1.2+pn()*1.6,3.4,7*c,.9*c,.07,1.25);chips(X,Z,-u/l*3,-v/l*3,3.2,2.2*c,.5);for(let j=0;j<8*c;j++)coal(X+pn()*.06,Y+.03,Z+pn()*.06,pn()*.9,j<3?0:.8+R()*3,pn()*.9,j<3?.9+R()*1.1:.35+R()*.6,.005+R()*.006)}
+   if(t>s.hit-.06&&t<s.cut+.03)for(let i=0;i<16*c;i++){const k=R();coal(P.x+(T.x-P.x)*k,P.y+(T.y-P.y)*k,P.z+(T.z-P.z)*k,u*.16+pn()*.6,(T.y-P.y)/dt*.16+R()*1.2,v*.16+pn()*.6,.4+R()*.7,.0045+R()*.005)}}
+  else if(n==='gun_maw'){const q=A.gun?.mouth(s.hand);if(t>.10&&once(s,'set')){ring(24,2.4,1.9,1.15);world().press?.(p.x,p.z,.42,.9);play('mawbreak',{g:.6,r:.8});play('thornheave',{g:.8,r:.85})}
+   /* it draws breath: what glows runs back into the bell, and lights him from below */if(q&&t>.12&&t<s.hit-.02){const k=ss(.12,s.hit,t);for(let i=0;i<16*c*k+4;i++){const a=R()*TAU,e=pn()*1.2,d=.55+R()*1.0,T_=.13+R()*.12,X=q.p.x+q.d.x*.12,Y=q.p.y,Z=q.p.z+q.d.z*.12,ox=Math.sin(a)*Math.cos(e)*d,oy=Math.sin(e)*d,oz=Math.cos(a)*Math.cos(e)*d;coal(X+ox,Y+oy,Z+oz,-ox/T_,-oy/T_,-oz/T_,T_,.0050+R()*.0055)}if(fx.pair?.A&&once(s,'l'+(t*30|0)))fx.pair.light([q.p.x+x*.1,q.p.y+.06,q.p.z+z*.1],glow(s).light,1+5*k,.06,.03)}
+   /* and his heels tear two furrows */if(t>s.hit&&t<s.hit+.36){const sx=z,sz=-x,k=1-ss(s.hit+.1,s.hit+.36,t);for(const e of [1,-1]){const X=p.x+sx*e*.19,Z=p.z+sz*e*.19;world().press?.(X,Z,.13,.9);throws(X-x*.15,Z-z*.15,-x*3.2+sx*e*1.1,-z*3.2+sz*e*1.1,2.8,8*c*k,.9*c*k,.07,1.25)}}}
