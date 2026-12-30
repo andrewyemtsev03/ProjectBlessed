@@ -39,8 +39,9 @@ export class Tells{
  op(kind,x,z,r,yaw=0,len=0,k=1){if(this.ops.length>=OPS)this.ops.shift();this.ops.push([x,z,r,kind,Math.sin(yaw),Math.cos(yaw),len,k]);this.left=Math.max(this.left,kind===VENOM?STAIN+1:kind===SCRAPE?6:kind===PRINT?15:9);if(kind===CRATER||kind===WAKE)this.touch(x,z,r+len+.6)}
  // squares of the floor on which sand stands up, and until when
  touch(x,z,r){const [ax,az]=this.at,to=v=>Math.floor((v+SIDE/2)/TILE);for(let j=Math.max(0,to(z-az-r));j<=Math.min(TILES-1,to(z-az+r));j++)for(let i=Math.max(0,to(x-ax-r));i<=Math.min(TILES-1,to(x-ax+r));i++)this.tiles.set(j*TILES+i,this.t+9)}
- struck(q){const x=num(q.x),z=num(q.z),stone=(q.stone??true)&&paved(x,z)>0,a=q.dx||q.dz?Math.atan2(num(q.dx),num(q.dz)):Math.atan2(x-(this.from?.[0]??x),z-(this.from?.[1]??z-1));this.way=[Math.sin(a),Math.cos(a)];if(stone)this.crack(x,z,4.4);else this.op(CRATER,x,z,1.25,0,0,1);this.op(VENOM,x+Math.sin(a)*.35,z+Math.cos(a)*.35,1.35,a,2.5,1)}
- crack(x,z,r){this.hits.unshift({x,z,r,age:0});this.hits.length=Math.min(HITS,this.hits.length)}
+ struck(q){const x=num(q.x),z=num(q.z),stone=(q.stone??true)&&paved(x,z)>0,a=q.dx||q.dz?Math.atan2(num(q.dx),num(q.dz)):Math.atan2(x-(this.from?.[0]??x),z-(this.from?.[1]??z-1));this.way=[Math.sin(a),Math.cos(a)];if(stone)this.crack(x,z,q.great?7:q.quick?4.8:6,true);else this.op(CRATER,x,z,1.25,0,0,1);this.op(VENOM,x+Math.sin(a)*.35,z+Math.cos(a)*.35,1.35,a,2.5,1)}
+ // sick: the sting made it, there is poison in it
+ crack(x,z,r,sick=false){this.hits.unshift({x,z,r,sick,age:0});this.hits.length=Math.min(HITS,this.hits.length)}
  // heavy paws: slabs crack, sand is thrown out
  land(q){const x=num(q.x),z=num(q.z),r=num(q.r,2.4),k=q.stone===false?0:paved(x,z,r);if(this.zone?.k==='pounce')this.zone.on=false;if(k>.1)this.crack(x,z,r*2.2);this.op(CRATER,x,z,r*1.05,0,0,1.3-.88*k)}
  foot(q){/* her ankle is told, the paw lies before it */const a=num(q.yaw),r=num(q.r,.44);this.op(PRINT,num(q.x)+Math.sin(a)*.16,num(q.z)+Math.cos(a)*.16,r,a,0,cl(num(q.k,.7)*1.25,.6,1))}
@@ -51,7 +52,7 @@ export class Tells{
  get any(){return!!(this.tail||this.zone||this.hits.length||this.rakes.length||this.veins.length||this.S.veil||this.left>0)}
  // struct Scorpion in gpu/wgsl/scorpion-at.wgsl
  numbers(){const f=this.f.fill(0),Z=this.zone,n=Math.min(OPS,this.ops.length);f.set([this.t,this.owed,this.wipe?1:0,n, this.at[0]-SIDE/2,this.at[1]-SIDE/2,1/SIDE,this.tiles.size?1:0]);
-  if(Z)f.set([Z.x,Z.z,Z.kind,Z.p, Z.yaw,Z.half,Z.r0,Z.r1, this.zk,Z.locked?1:0,Z.k==='sting'||Z.k==='quake'?1:0,Z.fan||0],8);f.set([this.tail?.length||0,0,0,0],20);this.tail?.forEach((j,i)=>f.set(j,24+i*4));for(let i=0;i<HITS;i++){const h=this.hits[i];f.set(h?[h.x,h.z,h.r,h.age]:[0,0,0,99],(6+JOINTS+i)*4)}for(let i=0;i<n;i++)f.set(this.ops[i],(6+JOINTS+HITS+i*2)*4);for(let i=0;i<RAKES;i++)f.set(this.groove(this.rakes[i]),(6+JOINTS+HITS+OPS*2+i*2)*4);for(let i=0;i<VEINS;i++){const v=this.veins[i];if(v)f.set([v.x,v.z,v.yaw,v.at,v.kind==='quake'?2:1,v.age,v.R,v.seed],(6+JOINTS+HITS+OPS*2+RAKES*2+i*2)*4)}return f}
+  if(Z)f.set([Z.x,Z.z,Z.kind,Z.p, Z.yaw,Z.half,Z.r0,Z.r1, this.zk,Z.locked?1:0,Z.k==='sting'||Z.k==='quake'?1:0,Z.fan||0],8);f.set([this.tail?.length||0,0,0,0],20);this.tail?.forEach((j,i)=>f.set(j,24+i*4));for(let i=0;i<HITS;i++){const h=this.hits[i];f.set(h?[h.x,h.z,h.sick?-h.r:h.r,h.age]:[0,0,0,99],(6+JOINTS+i)*4)}for(let i=0;i<n;i++)f.set(this.ops[i],(6+JOINTS+HITS+i*2)*4);for(let i=0;i<RAKES;i++)f.set(this.groove(this.rakes[i]),(6+JOINTS+HITS+OPS*2+i*2)*4);for(let i=0;i<VEINS;i++){const v=this.veins[i];if(v)f.set([v.x,v.z,v.yaw,v.at,v.kind==='quake'?2:1,v.age,v.R,v.seed],(6+JOINTS+HITS+OPS*2+RAKES*2+i*2)*4)}return f}
  // the way of a paw round its shoulder: pivot, yaw where it began, how far it turned | how far out it reached, as a + b t + c t t over that way, how long ago
  groove(K){const P=K?.P,n=P?.length||0;if(n<3)return[0,0,0,0,0,0,0,99];const A=P[0],B=P[n-1],M=P[n>>1],s=B[0]-A[0];if(Math.abs(s)<.02)return[0,0,0,0,0,0,0,99];const m=(M[0]-A[0])/s,y=M[1]-A[1],z=B[1]-A[1],c=m>.01&&m<.99?(y-z*m)/(m*m-m):0;return[K.x,K.z,K.y0+A[0],s,A[1],z-c,c,K.age]}
  // the map has taken them in

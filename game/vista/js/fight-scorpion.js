@@ -76,7 +76,7 @@ export class Mind extends Foe{
  signs(){const m=this.m,X=this.fx,Q=this.Q,f=this.f,S=f.state,q=m.sector,L=m.lane,P=m.spot,B=m.land;let mark=null,spot=null;
   const sect=q&&S!=='gape'&&S!=='coil'&&{x:q.x,z:q.z,yaw:q.face+(q.a+q.b)/2,half:(q.b-q.a)/2,r0:q.r,r1:q.R,p:q.p,locked:q.locked},own={snap:'snap',rake:'sweep',lash:Q?.lash?'lash':'sweep'}[S];
   for(const n of ['snap','sweep','lash'])Q?.[n]?.(n===own&&sect?sect:null);/* the grab warns like the bite, and wider */if(Q&&S==='gape'&&q)Q.snap({x:q.x,z:q.z,yaw:q.face,half:q.b,r0:q.r,r1:q.R,p:q.p,locked:q.locked});Q?.whirl?.(S==='coil'&&q?{x:q.x,z:q.z,yaw:0,r0:q.r,r1:q.R,p:q.p,locked:q.locked}:null);const great=S==='rear'||S==='slam';Q?.fissure?.(great&&m.kind==='fissure'&&L?{x:L.x,z:L.z,yaw:L.face,half:L.half,len:L.R,fan:L.fan,p:L.p,locked:L.locked}:null);Q?.quake?.(great&&m.kind==='quake'&&P?{x:P.x,z:P.z,r:P.r+.4,R:W.quake.len,p:P.p,locked:P.locked}:null);
-  Q?.bursts?.(m.waves.filter(v=>v.t>0).map(v=>({id:v.id,kind:v.kind,x:v.x,z:v.z,yaw:v.face||0,at:v.at,R:v.R})));{const v=m.veil;Q?.veil?.(v?{x:v.x,z:v.z,r:v.r,k:Math.min(1,v.t/1.2)}:null)}if(own&&q&&!Q?.[own])mark={x:q.x,y:f.y,z:q.z,face:q.face,a:q.a,b:q.b,r:q.r,R:q.R,lead:q.lead,p:q.p};
+  Q?.bursts?.(m.waves.length?m.waves.filter(v=>v.t>0).map(v=>({id:v.id,kind:v.kind,x:v.x,z:v.z,yaw:v.face||0,at:v.at,R:v.R})):m.waves);{const v=m.veil;Q?.veil?.(v?{x:v.x,z:v.z,r:v.r,k:Math.min(1,v.t/1.2)}:null)}if(own&&q&&!Q?.[own])mark={x:q.x,y:f.y,z:q.z,face:q.face,a:q.a,b:q.b,r:q.r,R:q.R,lead:q.lead,p:q.p};
   Q?.scrape?.(S==='whirl'&&q?{x:q.x,z:q.z,yaw:q.face+q.lead,r0:q.r,r1:q.R,dir:m.side}:(S==='raking'||S==='lashing')&&q?{x:q.x,z:q.z,yaw:q.face+q.lead,r0:q.r,r1:S==='raking'?3.12-.35*q.lead**2/* so that the outer grooves lie under its paw, scorpion-pose.js raked() */:q.R,dir:-m.side}:null);
   if(Q?.charge)Q.charge(S==='brace'&&L?{x:L.x,z:L.z,yaw:L.face,half:L.half,len:L.R,p:L.p,locked:L.locked}:null);else if(L)mark={x:L.x,y:f.y,z:L.z,face:L.face,half:L.half,r:0,R:L.R,p:L.p};
   Q?.wake?.(S==='rush'?{x:f.x,z:f.z,yaw:f.face,speed:m.run.speed,half:m.run.half}:null);
@@ -97,7 +97,7 @@ export class Mind extends Foe{
   else if(k==='settles'){Q?.settles?.(d);shake(.7,16)}
   else if(k==='bursts'){Q?.burst?.(d);X.cam.shake=Math.max(X.cam.shake,1.15*Math.max(.45,this.near(22)));X.cam.fv-=8;X.jolt(0,1,12*this.near(16))}
   else if(k==='shakes'){Q?.shakes?.({x:f.x+Math.sin(f.face)*3,z:f.z+Math.cos(f.face)*3,yaw:f.face,side:d.n%2?1:-1});X.cam.shake=Math.max(X.cam.shake,.55);X.jolt(Math.cos(f.face)*(d.n%2?1:-1),-Math.sin(f.face)*(d.n%2?1:-1),9)}
-  else if(k==='struck'){cue(d.stone?'struck_stone':'struck_sand',{x:d.x,z:d.z});Q?.struck?.(d);if(!Q?.struck)this.dust(d.x,d.z,.3,d.stone?10:20);if(d.stone)for(let i=0;i<26;i++)X.g.bit(d.x+pn()*.1,f.y+.05,d.z+pn()*.1,pn()*2.6,1+R()*3,pn()*2.6,.4+R()*.5,.006+R()*.01,2,.9);shake(d.quick?.45:.6,12)}
+  else if(k==='struck'){cue(d.stone?'struck_stone':'struck_sand',{x:d.x,z:d.z});Q?.struck?.(d);if(!Q?.struck)this.dust(d.x,d.z,.3,d.stone?10:20);if(d.stone)for(let i=0;i<26;i++)X.g.bit(d.x+pn()*.1,f.y+.05,d.z+pn()*.1,pn()*2.6,1+R()*3,pn()*2.6,.4+R()*.5,.006+R()*.01,2,.9);shake(d.quick?.85:1,14);X.cam.fv-=d.quick?3:5;X.jolt(0,1,(d.quick?7:9)*this.near(12));X.booms.push({x:d.x,y:f.y,z:d.z,r:.3,k:d.quick?.45:.6,R:d.great?14:8})}
   else if(k==='hit')cue('hits',{x:p.x,z:p.z})
   else if(k==='venom'){cue('venom',{x:p.x,z:p.z});if(!this.told.venom){this.told.venom=1;this.hud.caption('Poison','A roll shakes it off.',3)}}
   else if(k==='fury')cue('fury')
