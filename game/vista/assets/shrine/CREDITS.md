@@ -30,3 +30,5 @@ Changed for this scene: scans reduced and their normals baked again, colours gra
 Layout, ground shapes, all stair treads, flagstones and masonry blocks, cliff cores, drifts, ice, `walk.glb` and `anchors.json`. Sources: `tools/vista/shrine/`.
 
 `chest.glb`, the Pilgrim's Coffer: modelled in code after `design/approved/shrine-pilgrims-coffer.png`, with a texture sheet made for it (`tools/vista/chest/materials.png`). Sources: `tools/vista/chest/`.
+
+`chest-gold.glb`, the gold chest: built by hand in code after `design/approved/shrine-chest-gold-sheet-*.png`. Only the angel comes from a generator: one Tripo HD v3.5 model made from a picture painted for this project (`tools/vista/chest/gold/ref/angel-front.png`), thinned out and painted again here. Its materials and reliefs are laid on from pictures painted for this project with ChatGPT (`tools/vista/chest/gold/ref/`). Sources: `tools/vista/chest/gold/`.
