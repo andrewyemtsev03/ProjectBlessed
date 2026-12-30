@@ -87,7 +87,8 @@ console.log('What chests have given');{
 }
 console.log('Ten thousand changes at random');{const all=hero();for(const id of ['dagger','dagger','thornblade'])all.H.put(id,O);for(const id in json.relics)all.R.put(id,{x:.5,y:0,z:0});const {b,H,R}=all,n=H.things.length+R.things.length;let s=7,wrong=0,did=0;const r=k=>(s=(s*16807)%2147483647)%k;b.feet=()=>({x:r(9)/10,y:0,z:0,yaw:0});for(let i=0;i<10000;i++){const c=r(CELLS),h=['l','r','relic'][r(3)],can=[b.can(c,h),b.canStow(h),b.canDrop(c)],k=r(6),q=k===0?b.equip(c,h):k===1?b.stow(h):k===2?b.move(c,r(CELLS)):k===3?b.drop(c):k===4?b.pick(O):(t=>t?(b.keep(t.laid),{ok:true}):{ok:false})(H.take(['l','r'][r(2)],O));if(k<2&&(can[k]===null)!==q.ok||k===3&&(can[2]===null)!==q.ok||!sound(b,n))wrong++;did+=q.ok}ok('nothing twice, nothing lost, never a pair that cannot be',!wrong&&did>1000,[wrong,did])}
 
-/* ---- in the real page ---- */
+/* ---- in the real page ---- */ // there he has the five pieces of armour as well (js/armour.js)
+const STARTS=[...SPARES,...Object.keys((await import('../../../game/vista/js/armour.js')).PIECES)];
 // node tools/vista/fight/inventory.mjs gallery [dead|pack] [--capture, with FIGHT_OUT]     the gallery and the field, then the bridge (dead) and the court (pack)
 if(process.argv.includes('gallery')){
  process.env.FIGHT_PAGE='gpu-fight.html';
@@ -102,7 +103,7 @@ if(process.argv.includes('gallery')){
      clear:H.things.every(t=>!t.at&&(t.hand||!A.items.get(t.uid).visible))&&R.things.every(t=>!t.at&&!A.bears.bodies.get(t.uid).visible)&&
       !A.wield.tags.size&&!document.querySelector('[data-relic-uid]')};
    });
-   ok(label,s.ids===SPARES.join()&&s.total===ALLOF&&s.clear&&s.torch==='held'&&s.can===(restricted?NO.place:null)&&s.drop===s.can,s);
+   ok(label,s.ids===STARTS.join()&&s.total===ALLOF&&s.clear&&s.torch==='held'&&s.can===(restricted?NO.place:null)&&s.drop===s.can,s);
   };
   await inspect('gallery first, all starters including disabled bone',true);
   await p.keyboard.press('KeyI');
@@ -122,7 +123,7 @@ if(process.argv.includes('gallery')){
    await inspect(enemy+' with saved gear',enemy==='bellwraith');
   }
   // The bridge and the court, with keys and clicks on the sheet. Which relics a place refuses: the Stomp has ground of its own only in the field, the Giant's Bone wants an enemy with reels()
-  const START=SPARES.join(),LEFT={dead:['stomp'],pack:['stomp','giants_bone'],bellwraith:['stomp','giants_bone'],serpent:[]};
+  const START=STARTS.join(),LEFT={dead:['stomp'],pack:['stomp','giants_bone'],bellwraith:['stomp','giants_bone'],serpent:[]};
   const go=async(enemy,fresh)=>{
    if(fresh)await p.evaluate(()=>localStorage.removeItem('vista-bag'));
    const url=p.url().replace(/enemy=\w+/,'enemy='+enemy);
@@ -155,9 +156,9 @@ if(process.argv.includes('gallery')){
    await go(enemy,true);let s=await see();
    ok(enemy+': fresh start, every spare in the bag and nothing on the ground',has(s,'torch','longsword',null,START)&&s.body==='torch,longsword'&&s.torch==='held'&&whole(s,enemy),s);
    ok(enemy+': I opens the sheet',await sheet(true));
-   await p.waitForFunction(L=>L.every((id,i)=>/ember_step|stagger_ring/.test(id)||SHEET.bag[i].querySelector('i.thing')),SPARES,{timeout:4000}).catch(()=>{});
+   await p.waitForFunction(L=>L.every((id,i)=>/ember_step|stagger_ring/.test(id)||SHEET.bag[i].querySelector('i.thing')),STARTS,{timeout:4000}).catch(()=>{});
    const shown=await p.evaluate(()=>SHEET.bag.map(c=>{const i=c.querySelector('i.thing');return{name:c.getAttribute('aria-label'),text:c.textContent,pic:!!i,filter:i&&getComputedStyle(i).filter}}));
-   /* Ember step and Stagger ring have no art: their names stand there */ok(enemy+': every spare is shown, the other cells are empty',shown.slice(0,SPARES.length).every(c=>c.name!=='empty'&&(c.pic||c.text===c.name))&&SPARES.every((id,i)=>/ember_step|stagger_ring/.test(id)||shown[i].pic)&&shown.length===CELLS&&shown.slice(SPARES.length).every(c=>!c.pic&&c.name==='empty'),shown.slice(0,SPARES.length+1));
+   /* Ember step and Stagger ring have no art: their names stand there */ok(enemy+': every spare is shown, the other cells are empty',shown.slice(0,STARTS.length).every(c=>c.name!=='empty'&&(c.pic||c.text===c.name))&&STARTS.every((id,i)=>/ember_step|stagger_ring/.test(id)||shown[i].pic)&&shown.length===CELLS&&shown.slice(STARTS.length).every(c=>!c.pic&&c.name==='empty'),shown.slice(0,STARTS.length+1));
    await shot(enemy+'-fresh');
    for(const id of ['stomp','giants_bone']){
     const i=await cell(id),no=LEFT[enemy].includes(id);
@@ -224,7 +225,7 @@ if(process.argv.includes('page')){process.env.FIGHT_PAGE='gpu-fight.html';const 
    /* names on the ground (relic-drops.js): of what is his, there may be none; of what lies near him, there is one */const name=(t,w)=>w?A.wield.tags.get(t.uid):document.querySelector('[data-relic-uid="'+t.uid+'"]'),named=[...H.things.map(t=>[t,true]),...R.things.map(t=>[t,false])];
    return{ghostNames:named.filter(([t,w])=>!t.at&&name(t,w)).map(q=>q[0].id),named:named.filter(([t,w])=>t.at&&name(t,w)).map(q=>q[0].id),l:H.l.thing?.id||null,r:H.r.thing?.id||null,body:[h.kind('l'),h.kind('r')].join(),relic:R.held?.id||null,mine:h.relic||null,left:+R.left.toFixed(2),bag:A.bag.cells().map(c=>c&&c.id+(c.usable?'':'!')).filter(Boolean).join(),lie:H.things.filter(t=>t.at).map(t=>t.id).sort().join(),torch:A.torch(),ghosts,dark,slots:[...document.querySelectorAll('#hands .slot span')].map(e=>e.textContent).join(),orb:document.querySelector('#socket')?.getAttribute('aria-label')??null,state:F.state,saved:JSON.parse(localStorage.getItem('vista-bag'))}};
   window.TO=t=>{F.pos.set(t.at.x+.3,t.at.y,t.at.z+.2)};window.CELL=id=>A.bag.cells().findIndex(c=>c?.id===id)}),see=()=>q(()=>SEE()),ready=async(e,bag='bag=1')=>{await p.goto(p.url().replace(/\?.*/,'?tier='+(o.tier||'Low')+'&dpr=1&shake=0&enemy='+e+'&'+bag));await p.waitForFunction(()=>window.FIGHT?.ready&&window.ARMS?.bag?.restored,null,{timeout:120000});await p.addStyleTag({content:'#load{display:none!important}#panel{display:none}'});await p.addScriptTag({path:P(new URL('bots.js',import.meta.url))});await q(()=>VISTA.hold());await calm();await run(.2)};
- try{console.log('In the serpent\'s field');await p.waitForFunction(()=>ARMS.bag?.restored);await calm();await run(.3);const idsForField=SPARES.join();
+ try{console.log('In the serpent\'s field');await p.waitForFunction(()=>ARMS.bag?.restored);await calm();await run(.3);const idsForField=STARTS.join();
   await K.press('KeyI');await run(.2);ok('I shows the bag',await q(()=>SHEET.on&&SHEET.bag.length===36));await p.locator('.cell[data-cell="0"]').hover();await run(.2);
   ok('the spare dagger compares with the equipped gear',await q(()=>document.querySelectorAll('#sheetcard .whose').length>1));
   await shot('0-start');await K.press('KeyI');
