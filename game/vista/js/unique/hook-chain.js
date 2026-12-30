@@ -8,6 +8,8 @@ export const TICK=1/240,PITCH=LINK.pitch;
 export class Chain{
  constructor({ground=()=>null,max=300}={}){this.ground=ground;this.max=max;this.x=new Float64Array(max*3);this.o=new Float64Array(max*3);this.n=0;this.left=0;this.length=0;this.hand=[0,0,0];this.head=null;this.t=0;this.snap=0}
  hang(hand,length){this.n=Math.min(this.max,Math.ceil(length/PITCH)+1);this.length=length;this.hand=[...hand];this.head=null;this.left=0;this.snap=0;for(let i=0;i<this.n;i++){const p=i*3,d=Math.max(0,length-i*PITCH);this.x[p]=hand[0];this.x[p+1]=hand[1]-d;this.x[p+2]=hand[2]}this.o.set(this.x)}
+ // straight from the hand to where the iron is: at rest nothing of it swings by itself
+ lay(hand,head){const l=Math.hypot(hand[0]-head[0],hand[1]-head[1],hand[2]-head[2]);this.hang(hand,l);const n=this.n-1;for(let i=0;i<=n;i++)for(let k=0;k<3;k++)this.x[i*3+k]=head[k]+(hand[k]-head[k])*i/n;this.o.set(this.x)}
  step(dt,{hand,head=null,length=this.length,guide=null,heavy=22}){const h0=this.hand,e0=this.head||(head?this.at(0):null),l0=this.length,N=Math.min(24,Math.floor((this.left+dt)/TICK+1e-9));this.left=Math.max(0,this.left+dt-N*TICK);if(this.left>TICK*2)this.left=0;if(!N)return;
   for(let s=1;s<=N;s++){const k=s/N,H=h0.map((v,i)=>v+(hand[i]-v)*k),E=head&&head.map((v,i)=>e0[i]+(v-e0[i])*k);this.tick(H,E,l0+(length-l0)*k,guide,heavy)}this.hand=[...hand];this.head=head&&[...head];this.length=length}
  at(i){const p=Math.min(this.n-1,i)*3;return[this.x[p],this.x[p+1],this.x[p+2]]}
