@@ -5,7 +5,7 @@ export const BONES=['Hips','Spine','Spine1','Spine2','Neck','Head','Jaw',...LR('
 // what the fight calls his clips, and how each is made of one in the file. file: its name there. fast: so much faster. to: ends at this second of the file's. back: played from there to its beginning
 //  len    how long it then lasts, seconds     goes  metres in one round of it     hit  the moment his hand is farthest out
 const clip=(file,all,{fast=1,to=all,...o}={})=>({file,fast,to,len:to/fast,...o});
-export const CLIPS={idle:clip('idle',4.80,{loop:true}),shamble:clip('walk',1.8333,{loop:true,goes:.474*1.8333}),rise:clip('rise',4.3667,{fast:1.5,to:3.75}),swipe:clip('claw',2.3667,{fast:1.35,to:2.10,hit:1.17/1.35}),flinch:clip('flinch',.90),
+export const CLIPS={idle:clip('idle',4.80,{loop:true}),shamble:clip('walk',1.8333,{loop:true,goes:.474*1.8333}),rise:clip('rise',4.3667,{fast:1.5,to:3.75}),swipe:clip('claw',2.3667,{fast:1.35,to:2.10,hit:1.17/1.35}),swipe_l:clip('claw',2.3667,{fast:1.35,to:2.10,hit:1.17/1.35,mirror:true}),flinch:clip('flinch',.90),
  sink:clip('rise',4.3667,{fast:2.1,to:3.5,back:true})};// the way back down is the way up
 export const TALL=1.75;
 const both=(o,L)=>{for(const [n,[x,y,z]] of Object.entries(L)){o['Left'+n]=[x,y,z];o['Right'+n]=[-x,y,z]}return o};
