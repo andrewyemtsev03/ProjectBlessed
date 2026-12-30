@@ -1,24 +1,27 @@
-# Nine moves out of movement (?moves=1)
+# Twelve moves out of movement (?moves=1)
 
-A trial for the one-handed weapons in either hand. `gpu-fight.html?enemy=dead&moves=1`; without `moves=1` nothing of it is loaded. The click is the one of the hand that holds the weapon. The rules are `game/vista/js/hero-moves.js` (its numbers stand at the top, `TRY`; which weapon has which move, `OWN`), the clips `game/vista/assets/hero/moves.json`. hero.glb and hero.json are untouched. Two-handers, Cinder Maw and the moves of both clicks stay as they are.
+A trial for the one-handed weapons in either hand and the Thorn-iron blade in both. `gpu-fight.html?enemy=dead&moves=1`; without `moves=1` nothing of it is loaded. The click is the one of the hand that holds the weapon. The rules are `game/vista/js/hero-moves.js` (its numbers stand at the top, `TRY`; which weapon has which move, `OWN`), the clips `game/vista/assets/hero/moves.json`. hero.glb and hero.json are untouched. Cinder Maw, the Giant's Bone and the moves of both clicks stay as they are. `&hold=thornblade` (any weapon in his bag) puts that one in his hand as the fight begins.
 
 | | hold Shift and a direction until he sprints, click | Space, click before the roll is over | walk away from the cursor, click |
 |---|---|---|---|
 | Longsword | `sprint_cut`: one flat cut from behind his hip round to the other side, at the full 7.5 m/s | `roll_cut`: up out of the roll from low to high, the way he rolled | `turning_cut`: once round on his way; the blade meets everybody about him |
 | Dagger | `dagger_lunge`: flat out through them behind his own point, which draws one straight line; they are left behind him | `dagger_low`: a flat slash at the shins, still down from the roll | `dagger_back`: he drops and whips once round over his other shoulder than with the sword, the back of the hand first; the steel climbs round him from the snow to over his head |
 | Torch | `torch_sweep`: the fire low over the ground from one side to the other, running | `torch_rise`: the fire up off the ground, a shower of sparks at the top | `torch_ring`: once round; the fire closes a ring for an instant |
+| Thorn-iron blade, either button | `thorn_drag`: he runs with the point ploughing behind him and tears it up out of the ground, through them and over his head | `thorn_reap`: still low, flat round from behind him to his other side | `thorn_whirl`: once round, leaning out against the weight |
 
 In the left hand each is the mirrored clip, `<name>_l`, solved for the left arm and its own grip.
+
+**Walking with the Thorn-iron blade** (`HEAVY` in hero-moves.js): with a key held he goes on through its six plain swings at 2.7 m/s, what the stride of `two_walk` is made for; 2 m/s while he hauls it back, 3 as it comes round. While the blade sticks in the ground (`thorn_bury`) he stands. In the held charge he creeps, 1.25 m/s down to 0.8 as it grows. The guard and shove, the answer to a caught blow and the released charge stay planted. The clips are his own, made ready when the fight begins (`walked()`: `thorn_1_w` and so on): no leap and no lunge of the hips, and the full turn of `thorn_3` is the fight's, so that his legs go round with him.
 
 | File | What |
 |---|---|
 | `keys.mjs` | the poses: hips, chest, head, arms, blade, by the second |
 | `solve.mjs` | finds elbow, wrist and grip for them: the wrist as straight as it can be, the edge first; `mirror` for the other hand |
 | `make.mjs` | writes `moves.json`; `--say [part of a name]` lists wrist, edge, speed and way of the blade |
-| `check.mjs` | `[part of a case [weapon]] [--show]`: 5,940 cases of the real fight without a browser: every move in either hand broken off by frost cast, roll, wound, throw, grip and death at every moment. Quickest as parts side by side: `"sprint_cut "`, `"torch_ring_l "` and so on |
+| `check.mjs` | `[part of a case [weapon]] [--show]`: 14,748 cases of the real fight without a browser: every move in either hand, and the walked swings and charge of the Thorn-iron blade, broken off by frost cast, roll, wound, throw, grip and death at every moment. Quickest as parts side by side: `"sprint_cut "`, `"torch_ring_l "` and so on |
 | `off.mjs` | the game without `moves=1`, joint for joint: run it as it is and with `CAND=<another copy>` and compare the lists |
 | `bench.mjs` | the fight in plain Node that both stand on |
-| `look.mjs` | `<folder> [run\|roll\|away] [--with longsword\|dagger\|torch] [--hand r\|l] [--near] [--film] [--set "roll_cut.trail.dark=0"]`: sheets of pictures or films from the shrine's bridge |
+| `look.mjs` | `<folder> [run\|roll\|away\|left\|right\|charge] [--with longsword\|dagger\|torch\|thornblade] [--hand r\|l] [--near [--other]] [--film] [--set "roll_cut.trail.dark=0"]`: sheets of pictures or films from the shrine's bridge |
 
 All want `HERO_MODULES` (see `../modules.mjs`). His legs are the stride's (`sword-footwork.js`); its one line for the full turns is `whirl` (`spin` in keys.mjs: from, to, and -1 for the other way round), set only from here.
 
