@@ -35,8 +35,12 @@ A blow that comes right after one of the other hand is that weapon's follow-up, 
 
 | | special | finisher |
 |---|---|---|
-| sword, gun, sword | `gun_cross`: tears the blade back across, fires from the hip under that arm; wide and short, x1.45 | `sword_fell`: leaps and cleaves down into the ground, the fire goes off in it; everybody within 2.75 m ahead, x2.3 |
-| gun, sword, gun | `sword_wheel`: rides the kick once round, all around him, x1.6; the gun is loaded again .45 s after it begins | `gun_maw`: over the other forearm, draws breath, a long narrow shot that throws him back, x2.1 |
+| sword, gun, sword | `gun_drop`: leaps over them, higher than their heads, and fires straight down; the fire runs out to all sides, x1.5 | `sword_rend`: runs in low, the point ploughing a burning furrow, and tears it up through them; everybody within 2.75 m ahead, x2.3 |
+| gun, sword, gun | `sword_wheel`: the kick takes him off his feet and once round in the air, all around him, x1.6; the gun is loaded again .45 s after it begins | `gun_maw`: over the other forearm, draws breath, a long narrow shot that throws him back, x2.1 |
+
+They belong to the ordered pair of weapon **types** (`TYPES`, `typeOf`; a weapon may say `"type"` itself in weapons.json), never to one weapon; what takes both hands has no part in it. `ELEMENTS` has the colours of Chaos, Bless and Fate, `F.combo.chain.elementOf(strike)` says which one a move has: put another function there to give a single sword one.
+
+A clip with `air: [from, to]` and `lands` leaves the ground: there his legs are the clip's (`L`, `R` in the keys), he only travels in the air, and stands still from landing until the next blow may come.
 
 A new pair is a line in `MOVES`, one each in `NEXT` and `LAST`, its keys in `combo-keys.mjs` (`gun: true` the striker is a gun, `gun2` the other hand holds one) and what flies in `stirs()`. These pairs no longer use `_in` and `_out`. What glows takes its colour from `CHAOS` in `maw-fx.js`.
 
