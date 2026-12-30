@@ -35,7 +35,8 @@ The owner's rule: **if one hit kills it, it is thrown very far. If it takes two,
 | Both buttons: Brand; two longswords; two daggers | 2 hits of one move; 2 hits of one move; 3 / 2 hits |
 | Gout of fire | 3 (at the least harm its fire ends him) |
 | Ember step; Hanged Hand; Stagger ring | 2 and its fire; 4 / 3; 9 / 5 |
-| Sword and gun in turn: the gun from above; the last cut; the round cut; both barrels | 1 each (126, 71, 50, 176 and more) |
+| Specials of two presses: sword then gun, the gun from above; gun then sword, the lunge | 1 (126 and more; 53 and more) |
+| two swords, the round cut | 1 or 2 (43 to 59) |
 | Widow's Hook (`?arsenal=1`): swung; slammed; hauled in | 2 / 2; 1; none: he is dragged unharmed, and gets up without what he had lost |
 | Chaos Harvester: he and Death together; Death alone, farther out; the full circle | 2 hits of one move; 1; 1, close by at the least harm 2 hits of one move |
 | In the ice (Still Heart) | 1, whatever strikes him |

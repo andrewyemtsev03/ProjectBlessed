@@ -7,10 +7,10 @@ import {BONES,CLIPS,SIZE} from './skeleton-rig.js';import {many} from './skeleto
 export const HITS={
  bowl:20,                        // what one of them who is thrown into another takes from him: it breaks him, and ends him who is broken already
  back:[.26,.95,1.87],           // how far a blow drives him back: a dagger's (weight .5), the longsword's (1), the heaviest, metres
- first:{stop:.115,shake:.46,push:10,fov:5},// the camera, over what every blow gives it: a blow he lives through. stop: the picture holds so long (the longsword's own is .095)
+ first:{stop:.13,shake:.46,push:10,fov:5},// the camera, over what every blow gives it: a blow he lives through. stop: the picture holds so long (the longsword's own is .095)
  last:{stop:.15,shake:.60,push:13,fov:7},// and the one that takes him apart
  fast:15,                       // the break runs through him from where he was struck, metres a second
- slivers:{first:22,last:30,lie:[9,14]}};
+ slivers:{first:28,last:30,lie:[9,14]}};
 const W=HITS,TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},pick=L=>L[R()*L.length|0],hyp=Math.hypot;
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Qn=()=>new THREE.Quaternion(),ID=Object.fromEntries(BONES.map((n,i)=>[n,i])),AX=[V(1,0,0),V(0,1,0),V(0,0,1)];
 
@@ -31,11 +31,11 @@ export class Slivers{
 const REST={L1:0,L2:0},SIDE=['Left','Right'];
 const basis=(d,f,out)=>{/* y against the way the bone goes, z towards the front of the knee */const y=v0.copy(d).negate(),z=v1.copy(f).addScaledVector(y,-f.dot(y)).normalize(),x=v2.crossVectors(y,z);return out.setFromRotationMatrix(m0.makeBasis(x,y,z))};
 export class Reel{
- constructor(q){this.q=q;this.t=9;this.end=0;this.S={};for(const [n,w,z] of [['pitch',8.5,.42],['roll',8.5,.42],['twist',9,.5],['nod',13,.3],['tilt',13,.3],['turn',11,.4],['jaw',17,.16],['lp',7.5,.3],['ls',7,.34],['rp',7.5,.3],['rs',7,.34],['le',10,.3],['re',10,.3]])this.S[n]={x:0,v:0,w,z,to:0};this.feet=null;this.k=0;/* what stays with him: he goes on crooked */this.lame={pitch:0,roll:0,twist:0,tilt:0,nod:0,hip:0};this.jaw=0;this.shiver=0}
+ constructor(q){this.q=q;this.t=9;this.end=0;this.S={};for(const [n,w,z] of [['pitch',7.1,.44],['roll',7.1,.44],['twist',8,.5],['nod',13,.3],['tilt',13,.3],['turn',11,.4],['jaw',17,.16],['lp',6.6,.3],['ls',6.2,.34],['rp',6.6,.3],['rs',6.2,.34],['le',10,.3],['re',10,.3]])this.S[n]={x:0,v:0,w,z,to:0};this.feet=null;this.k=0;/* what stays with him: he goes on crooked */this.lame={pitch:0,roll:0,twist:0,tilt:0,nod:0,hip:0};this.jaw=0;this.shiver=0}
  kick(n,v){this.S[n].v+=v}
  // way: the way the blow goes, [x,z], length 1. k: how hard, 1 is the longsword. rel: where it met him, [to his left, above his feet, to his front]. style: what becomes of it
  start({way,k,rel,style,far,seat}){const q=this.q,c=Math.cos(q.face),s=Math.sin(q.face),on=way[0]*s+way[1]*c/* the way he looks */,by=way[0]*c-way[1]*s/* to his left */,[lat,h,fr]=rel,high=cl((h-.82)/.34,-.75,1),a=.55+.45*k,j=()=>.8+.4*R();
-  /* struck high his chest goes with it, struck low his legs do and he folds over it */this.kick('pitch',on*high*10.4*a*j());this.kick('roll',by*high*10.2*a*j());const T=cl((fr*by-lat*on)*5.5+by*.55*(R()<.5?1:.4),-1.2,1.2);this.kick('twist',T*9*a*j());
+  /* struck high his chest goes with it, struck low his legs do and he folds over it */this.kick('pitch',on*high*12.4*a*j());this.kick('roll',by*high*12.2*a*j());const T=cl((fr*by-lat*on)*5.5+by*.55*(R()<.5?1:.4),-1.2,1.2);this.kick('twist',T*9*a*j());
   /* the head stays where it was, and follows late and too far; struck itself it goes first */const hd=h>1.40?1.25:-.62;this.kick('nod',on*hd*9*a*j());this.kick('tilt',by*hd*9*a*j());this.kick('turn',(h>1.4?1:-.6)*T*8*a);this.kick('jaw',(5+R()*5)*a);
   /* his arms hang on behind: they fly the way he comes from, and out */for(const [i,n] of [[1,'l'],[-1,'r']]){const st=Math.sign(lat||pn())===i?1.35:.8;this.kick(n+'p',on*12*a*st*j()+pn()*2);this.kick(n+'s',(5+5*R())*a+(-by*i)*6*a*st);this.kick(n+'e',(3+5*R())*a)}
   for(const n of ['pitch','roll','twist','nod','tilt'])this.S[n].x+=this.S[n].v*.030;/* seen in the very first picture, while the blow holds time */
@@ -132,9 +132,9 @@ export function boneHits(Mind,DEAD){const P=Mind.prototype,was={kill:P.kill,walk
  /* all of it is a moment on its way already: the picture is about to hold, and has to hold the break and not what was before it */
  // dust, crumbs and splinters out of the place the steel went in. n: how many splinters, k: how hard
  splints(p,w,n,k,goes){const g=this.fx.g,[x,y,z]=p,G=goes&&hyp(goes[0],goes[2])>.2?goes:[w[0],.05,w[1]],a=[w[0]*.55+G[0]*.75,w[1]*.55+G[2]*.75],l=hyp(a[0],a[1])||1,X=a[0]/l,Z=a[1]/l;
-  for(let i=0;i<n;i++){const v=(1.6+R()*R()*6.4)*k,a=X*v+pn()*1.3,b=.7+R()*2.6*k,c=Z*v+pn()*1.3,t=R()*.10;slivers?.throw(x+pn()*.05+a*t,y+pn()*.08+b*t,z+pn()*.05+c*t,a,b,c,R()<.3?3:R()<.5?2:1.2)}
+  for(let i=0;i<n;i++){const v=(1.6+R()*R()*6.4)*k,a=X*v+pn()*1.3,b=.7+R()*2.6*k,c=Z*v+pn()*1.3,t=R()*.10;slivers?.throw(x+pn()*.05+a*t,y+pn()*.08+b*t,z+pn()*.05+c*t,a,b,c,R()<.38?3.2:R()<.5?2.2:1.3)}
   for(let i=0;i<14+n*3;i++){const v=(.8+R()*5.5)*k,a=X*v+pn()*1.5,b=.5+R()*2.8,c=Z*v+pn()*1.5,t=R()*.08;g.bit(x+pn()*.05+a*t,y+pn()*.09+b*t,z+pn()*.05+c*t,a,b,c,.35+R()*.6,.003+R()*R()*.006,R()<.15?4:0,.7)}
-  /* a hard jet of it with the cut, and a cloud that stays */for(let i=0;i<4+Math.min(8,n*.4);i++){const v=(1.2+R()*3.4)*k,t=R()*.08;g.puff(x+pn()*.06+X*v*t,y+pn()*.10,z+pn()*.06+Z*v*t,X*v+pn()*.4,.1+R()*.6,Z*v+pn()*.4,.18+R()*.24,(.05+R()*.08)*(.7+.35*k),.62,R()<.45?.3:0)}for(let i=0;i<2+n*.07;i++)g.puff(x+pn()*.22,y+pn()*.20,z+pn()*.22,X*.5+pn()*.35,.12+R()*.25,Z*.5+pn()*.35,.7+R()*.7,(.07+R()*.08)/* what flies has to be seen through it */*(.7+.35*k),.40,R()<.6?.3:0)},
+  /* the dust of it: a spurt along the cut, thin where the steel went in and torn off at its end, gone at once; and a breath that stays */for(let i=0,m=7+Math.min(9,n*.4);i<m;i++){const f=(i+R()*.8)/m,v=(1.4+5.2*f)*k,d=.04+.62*f*k;g.puff(x+X*d+pn()*.05*(1+f),y+pn()*.05+.10*f,z+Z*d+pn()*.05*(1+f),X*v+pn()*.35,.2+R()*.7,Z*v+pn()*.35,.16+R()*.20,(.045+.075*f+R()*.03)*(.7+.35*k),.66,R()<.45?.3:0)}for(let i=0;i<2+n*.05;i++)g.puff(x+pn()*.18,y+pn()*.16,z+pn()*.18,X*.5+pn()*.35,.12+R()*.25,Z*.5+pn()*.35,.5+R()*.5,(.06+R()*.07)/* what flies has to be seen through it */*(.7+.35*k),.36,R()<.6?.3:0)},
 
  /* ---- one moment ---- */
  walks(q,dt){const r=q.reel;if(r&&!q.iced){r.shiver=this.F.stop>0&&r.t<.12?cl(this.F.stop/.06):0;if(q.state==='reel'){[q.dx,q.dz,q.df]=r.moves(dt);q.face+=q.df}r.step(dt);if(q.state==='reel'&&!r.on){this.go(q,this.mode==='home'?'sink':this.mode==='sleep'?'guard':'walk',{fade:.26,from:R()*1.4});q.slack=0}}was.walks.call(this,q,dt)},
