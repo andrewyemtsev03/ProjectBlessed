@@ -168,6 +168,13 @@ class RelicOrb{
  }
 }
 
+// The browser makes the shaders for an orb that is not full only when it first paints one: one picture of 110 to 180 ms at the first relic, one more at the first wound (tools/vista/relics/FIRST-FREEZE.md).
+// So both are painted once part empty while the loading screen fades: copies over the real ones, at a hundredth of their strength, and gone again before it is.
+function warm(root){
+ const L=['#hp','#socket'].map(q=>root.querySelector(q)?.querySelector('svg:last-of-type')).filter(Boolean).map(svg=>{const c=svg.cloneNode(true),d='M350 500 Q506 520 750 510 T1170 500';c.style.opacity=.01;c.querySelector('.drain')?.setAttribute('visibility','visible');
+  for(const q of ['.surface','.crest','.tide'])c.querySelector(q)?.setAttribute('d',d);for(const q of ['.trail','.wine'])c.querySelector(q)?.setAttribute('d',d+'V960H350Z');svg.after(c);return c});
+ setTimeout(()=>L.forEach(c=>c.remove()),900)}
+
 export class HealthOrb{
  constructor(root){
   root.classList.add('vitals');
@@ -183,7 +190,7 @@ export class HealthOrb{
   this.time+=dt;
   const relic=globalThis.FIGHT.skills?.relic;
   if(relic){
-   this.reliquary??=new RelicOrb(this.el.parentElement.querySelector('#socket'));
+   if(!this.reliquary){this.reliquary=new RelicOrb(this.el.parentElement.querySelector('#socket'));warm(this.el.parentElement)}
    this.reliquary.step(relic,this.still.matches?0:this.time);
   }
   if(hp!==this.hp||this.total!==max){
