@@ -31,16 +31,21 @@ What is seen and heard of them (second half of `hero-moves.js`): each has its ow
 
 A blow that comes right after one of the other hand is that weapon's follow-up, not its plain blow. Rules and numbers: `game/vista/js/hero-combo.js` (`COMBO` at the top), clips `game/vista/assets/hero/combo.json`. How the first blow's clip has turned his chest decides between two: `_in` (the striking shoulder is behind) and `_out` (it is in front). Only the clip and its times are changed: harm, weight, reach, place in the chain, lunge or walk are the plain blow's. Cinder Maw's two are made at the start of the fight out of its own clip (`pistol_r`, `pistol_l`), so whoever changes that one changes these. Two-handed weapons and Widow's Hook's own throw stay as they are.
 
-**Chains of three** (`game/vista/js/hero-chain.js`; so far sword and gun): a plain blow, then the other hand's special, then the first hand's finisher, and everything begins anew. The next click counts up to .85 s after the last blow has landed, and clicks made during a beat are kept.
+**Chains of three** (`game/vista/js/hero-chain.js`; so far sword and gun, sword and sword): a plain blow, then the other hand's special, then the first hand's finisher, and everything begins anew. The next click counts up to .85 s after the last blow has landed, and clicks made during a beat are kept.
 
 | | special | finisher |
 |---|---|---|
-| sword, gun, sword | `gun_drop`: leaps over them, higher than their heads, and fires straight down; the fire runs out to all sides, x1.5 | `sword_rend`: runs in low, the point ploughing a burning furrow, and tears it up through them; everybody within 2.75 m ahead, x2.3 |
-| gun, sword, gun | `sword_wheel`: the kick takes him off his feet and once round in the air, all around him, x1.6; the gun is loaded again .45 s after it begins | `gun_maw`: over the other forearm, draws breath, a long narrow shot that throws him back, x2.1 |
+| sword, gun, sword | `gun_drop`: leaps over the first of them toward the pointer (1.6 to 3.5 m) and fires straight down; the fire runs out to all sides, x1.5 | `sword_rend`: runs in low, the point ploughing a burning furrow, and tears it up through them; everybody within 2.75 m ahead, x2.3 |
+| gun, sword, gun | `sword_lance`: in after his own fire, low along the ground behind the point, through all who stood in the way of the shot (2.4 to 4.8 m), and out with a cut to the side, x1.7; the gun is loaded again .45 s after it begins | `gun_maw`: over the other forearm, draws breath, a long narrow shot that throws him back, x2.1 |
+| sword, sword, sword | `sword_wheel`: a step and a turn off the ground, once round with both blades out, all around him, x1.4 | `sword_fall`: a short hop, both blades up over his head and down side by side, onto one knee; the ground splits before him, x2.3 |
 
 They belong to the ordered pair of weapon **types** (`TYPES`, `typeOf`; a weapon may say `"type"` itself in weapons.json), never to one weapon; what takes both hands has no part in it. `ELEMENTS` has the colours of Chaos, Bless and Fate, `F.combo.chain.elementOf(strike)` says which one a move has: put another function there to give a single sword one.
 
 A clip with `air: [from, to]` and `lands` leaves the ground: there his legs are the clip's (`L`, `R` in the keys), he only travels in the air, and stands still from landing until the next blow may come.
+
+`leap` in `MOVES` says how far: toward the pointer between `least` and `most`, `past` over the first enemy, `through` beyond the last one in the lane; big ones he stops in front of.
+
+Fire, smoke, dust and scorch are `game/vista/js/chain-fx.js` (`burst('drop'|'lane'|'thud')`, `scorch`; shaders `chain-burst.wgsl`, `chain-scorch.wgsl`), one palette per element, plain powder for a gun without one; bare steel makes no fire, only sparks and snow. Keep `fx.pair.light` weak and short: a strong lamp colours the whole snow floor and hides the shape of the fire.
 
 A new pair is a line in `MOVES`, one each in `NEXT` and `LAST`, its keys in `combo-keys.mjs` (`gun: true` the striker is a gun, `gun2` the other hand holds one) and what flies in `stirs()`. These pairs no longer use `_in` and `_out`. What glows takes its colour from `CHAOS` in `maw-fx.js`.
 
