@@ -52,3 +52,5 @@ There is no switch any more. Order of drawing: ground bank and body into a pictu
 - harvest-front.wgsl: depth with him in it, so that the dust of the fight goes behind him (`fx.draw` is wrapped in harvester-fx.js).
 - Parked, loaded by nothing: assets/harvester/skull.glb (Tripo Nexus v2.0, model 01a2c734-6801-79b4-bdf1-95b6913c316d, made by skull.mjs) and death.glb (the cloth body; its joints are kept as numbers in harvester-spirit.js).
 - `portrait.mjs`: him standing, from the game's camera and near.
+- What keeps him cheap: his body is marched on every other pixel, like a chessboard (`at`, `way`), and harvest-front.wgsl fills the gaps from the neighbours of the same depth. The card moves the streaks (harvest-move.wgsl) and puts them in order, far to near (harvest-order.wgsl); the script only says where they start. His pictures and shaders are made when the scythe is taken up (`ahead`, `room`), not at the first blow.
+- `still.mjs`: the same seeded moments again and again, to lay two versions side by side (`GAME=<other game folder>`). `rate.mjs`: pictures a second with him there, the first blow, script and card time; refuses to measure on a busy card.
