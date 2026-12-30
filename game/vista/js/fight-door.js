@@ -27,7 +27,7 @@ const LIKE={clap:'pull',fall:'stamp',reap:'kick_west',brace:'beam',knock:'answer
 export class Mind extends Foe{
  constructor(F){super(F);this.max=W.hp;this.words.over=['It stays open','Press R to fight him again'];const b=this.body,A=this.arena;b.ground=(x,z)=>this.floor(x,z);
   this.m=new LastDoor({rnd:R,hero:()=>({x:F.pos.x,z:F.pos.z,y:F.pos.y,vx:F.vel[0],vz:F.vel[1],dodge:F.state==='dodge'&&F.st<F.rule.ROLL.safe?F.st:-1,safe:F.safe>0,out:!!F.fallen||!!F.over,free:!['plunge','held'].includes(F.state)}),y:(x,z)=>A.y(x,z),keep:(p,r,was)=>A.keep(p,r,was),
-   route:(x,z,X,Z)=>A.path(x,z,X,Z),line:(x,z,X,Z)=>A.line(x,z,X,Z),roof:(x,z)=>A.on(x,z,.4),drag:(x,z,face)=>this.tows(x,z,face),wound:(x,z,w)=>F.wound(x,z,w),tell:(k,d)=>this.hears(k,d)},HOME);
+   route:(x,z,X,Z)=>A.path(x,z,X,Z),line:(x,z,X,Z)=>A.line(x,z,X,Z),roof:(x,z)=>A.on(x,z,.4),drag:(x,z,face)=>this.tows(x,z,face),wound:(x,z,w)=>F.wound(x,z,{again:false/* hurt once, he is safe a while: what runs on behind a blow does not hurt him twice */,...w}),tell:(k,d)=>this.hears(k,d)},HOME);
   b.onEvent(e=>this.heard(e))}
  get Q(){return this.world.doorFx}
  get fury(){return this.m.fury}
@@ -56,7 +56,7 @@ export class Mind extends Foe{
 
  /* ---- one moment ---- */
  step(dt,raw){if(this.iced)return this.icy(dt,raw);const f=this.f,F=this.F,b=this.body,m=this.m;F.tow=null;if(f.dead){f.st+=dt;m.t+=dt;return this.drift(dt)}
-  m.step(dt);if(this.f!==f||f.dead)return;const L=m.lights();b.phase=m.phase+1;b.fury=m.fury;b.beamRange=W.beam.R;b.beamAim=L&&{angle:L.angle,strength:L.wait?.45:1};b.down=m.down;
+  m.step(dt);if(this.f!==f||f.dead)return;this.snd.beds?.(m,dt);const L=m.lights();b.phase=m.phase+1;b.fury=m.fury;b.beamRange=W.beam.R;b.beamAim=L&&{angle:L.angle,strength:L.wait?.45:1};b.down=m.down;
   let near=0;if(f.state==='sleep'){const p=this.pos,d=Math.hypot(p.x-f.x,p.z-f.z);near=this.low()?0:cl((7.4-d)/4);if(!this.low()&&d<6&&!f.met){f.met=true;b.rattle=1;this.snd.cue?.('creak');this.say('sleep','The Last Door','It is breathing. Strike it to knock.',5)}if(d>12)f.met=false}
   if(f.state==='stalk'&&this.gait!==undefined&&(this.gait+=dt)>.02&&!['idle','walk'].includes(b.state)){this.gait=undefined;this.plays('idle',{fade:.35})}
   b.root.position.set(f.x,f.y,f.z);b.root.rotation.set(0,f.face,0);b.update(dt,{wind:this.world.wind,near});if(this.f!==f||f.dead)return;this.breaks(dt);
@@ -155,7 +155,7 @@ export class Mind extends Foe{
   if(soft){this.body.surge=Math.max(this.body.surge,.8);this.body.blow=Math.max(this.body.blow,.6)}X.cam.shake=Math.max(X.cam.shake,crit?.62:soft?.55:.32);X.cam.fv-=crit?16:soft?14:7;this.snd.struck?.({x:p.x,z:p.z,crit,soft,dir:this.F.sw?.dir})}
  show(raw,dt){const f=this.f,m=this.m,X=this.fx,Q=this.Q;stage.shine?.step(raw>0?dt:0);this.day0=(this.day0||0)*Math.exp(-raw*2.4);if(this.iced)return;this.hud.burn(f.dead?0:m.soft?1:0);if(dt<=0)return;if(Q){Q.signs(m);Q.step(dt,m,this.body);return}
   /* the old renderer: the nearest danger, as with every other enemy */const q=f.dead?null:m.zones.find(q=>q.dmg&&q.mine&&m.t<q.at),p=q&&cl((m.t-q.born)/Math.max(.1,q.at-q.born));X.mark(q&&q.kind!=='spot'?{x:q.x,y:f.y,z:q.z,face:q.face,r:q.r,R:q.R,p,...(q.kind==='lane'?{half:q.half}:{a:q.a,b:q.b})}:null);const o=f.dead?null:m.zones.find(q=>q.kind==='spot'&&!q.run&&m.t<q.at);X.tell(o?{x:o.x,y:f.y,z:o.z,R:o.R,p:cl((m.t-o.born)/Math.max(.1,o.at-o.born))}:null)}
- crown(){const f=this.f,h=this.m.down>.4?2:(this.body.height||4)*GROWN;return{x:f.x,z:f.z,top:f.y+h,low:f.y+h*.6,r:1}}
+ crown(){const f=this.f,h=this.m.down>.4?2:(this.body.height||4)*GROWN;return{x:f.x,z:f.z,top:f.y+h*.8,low:f.y+h*.4,r:1}/* his face is what he holds shut: the bar may stand before the point of the arch */}
  bulk(){const f=this.f,b=this.body,lies=this.m.down>.4;return{parts:(lies?[1.2,3.2,5.2].map(w=>[0,w,1.6]):[-1.2,0,1.2].map(u=>[u,0,1])).map(([u,w,r])=>{const [x,z]=this.out(u,w);return{x,y:f.y,z,r,h:lies?1.5:6.4}}),see:.94,alive:!f.dead||!f.under&&b.tipA<.5}}
- lamps(){const f=this.f,b=this.body,L=this.mine??=[day,blaze].map(o=>this.world.lamps.find(q=>q.on===o)),[l,h]=L,w=cl((b.open-.12)/.5)*(b.lit??1)*(f.dead?0:1),put=(o,q,up,x,y,z)=>{q.up=up<.02?0:up;o.position.set(x,q.up?y:-90,z);o.updateMatrixWorld(true)};this.lum=(this.lum||0)+(Math.max(w*(.8+.5*Math.min(1,b.surge)),(b.beam.strength||0)*1.25,this.day0||0)-(this.lum||0))*.35;const [x,z]=this.out(0,2.7);put(day,l,this.lum,x,f.y+5,z);const B=this.Q?.blaze;put(blaze,h,B?.k||0,B?.x||0,B?.y||0,B?.z||0);return L}
+ lamps(){const f=this.f,b=this.body,L=this.mine??=[day,blaze].map(o=>this.world.lamps.find(q=>q.on===o)),[l,h]=L,w=cl((b.open-.12)/.5)*(b.lit??1)*(f.dead||this.m.down>.4?0:1)/* on his face he lies on his own light */,put=(o,q,up,x,y,z)=>{q.up=up<.02?0:up;o.position.set(x,q.up?y:-90,z);o.updateMatrixWorld(true)};this.lum=(this.lum||0)+(Math.max(w*(.8+.5*Math.min(1,b.surge)),(b.beam.strength||0)*1.25,this.day0||0)-(this.lum||0))*.35;const [x,z]=this.out(0,2.7);put(day,l,this.lum,x,f.y+5,z);const B=this.Q?.blaze;put(blaze,h,B?.k||0,B?.x||0,B?.y||0,B?.z||0);return L}
 }

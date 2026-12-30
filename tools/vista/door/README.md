@@ -23,3 +23,18 @@ Things to know:
 - **Some meshes stand in no scene** of the file: the coarse bodies for shadows. `lastdoor.js` fetches them by name.
 - Arms and legs are bent on the processor, because the Vista needs to know where every point was a frame ago. Everything together costs about 0.75 ms.
 - He falls backward when he dies and needs about 3.5 m of free ground behind him. `play('die', {back: false})` lets him fall on his face; the ground presses his leaves shut.
+
+## His fight
+
+His rules are `game/vista/js/door-rules.js`: three phases (tears a hinge at .66, burns at .33), nine moves, every number and every shape on the floor. What is drawn, what hurts and what the tests ask are the same shapes. `js/fight-door.js` brings them into the fight, `gpu/foes/door-fx.js` with `gpu/wgsl/door-*.wgsl` is what oak, brick, glass and fire do, `js/door-sound.js` what is heard. He never heals while the hero lives.
+
+| Command | Does |
+|---|---|
+| `node tools/vista/door/test.mjs rules` | without a browser, 3 s: every warning, whether a roll saves, phases, leash, no healing |
+| `node tools/vista/door/test.mjs players` | without a browser, 35 s: a hundred fights each of a fair newcomer and a careful player, with where they lose |
+| `FIGHT_PAGE=gpu-fight.html node tools/vista/fight/test.mjs door-win door-hits door-body door-rules door-hero` | the same in the real game (`ingame.mjs`). `DOOR_MOVES=kick,reap` for some moves only |
+| `node tools/vista/door/play.mjs --out DIR --only clap,fall` | pictures of a move from the game's camera. `--pics`, `--cam x,y,z,tx,ty,tz,fov` |
+| `node tools/vista/door/sounds.mjs --only clap` | what is played at which moment, against the rules' clock |
+| `FIGHT_PAGE=gpu-fight.html node tools/vista/fight/film.mjs door-fight` (or `door-fight-close`) | the films. The hero there cannot die and strikes harder than in the game |
+
+`moves.mjs` is the list of moves that pictures and sounds share. `DOOR_BODY=<another copy of the project>` (or `--body`) takes his body from there. His sounds are made by `../sound/door/`.

@@ -31,5 +31,5 @@ export const player=(W,o,rnd)=>{let mark='',late=0,n=0,was='',seen=new Map();ret
   const P=m.parts().map(q=>({x:q.x-p.x,z:q.z-p.z,r:q.r})).map(q=>({...q,e:hyp(q.x,q.z)-q.r})).sort((a,b)=>a.e-b.e)[0];if(!P)return{};const near=P.e<1.75,key=m.move+f.part;if(key!==was){was=key;n=0}
   const strike=()=>{if(W.t-(W.struck||-9)>.7)W.hit=.28;W.struck=W.t;W.hit+=DT;if(W.hit>.5){W.hit=0;n++;W.cuts=(W.cuts||0)+1;m.hurt(31+rnd()*11)}return{}};
   if(o.careful){const long=f.state==='reel'||f.state==='fall'&&f.part==='rest'&&f.st<M.fall.lies||f.state==='brace'&&f.part==='rest',open=long||m.soft||f.part==='rest'||f.state==='tear'||f.state==='rage'||f.state==='answer'||f.state==='wake'||f.state==='sleep'||f.state==='stalk'&&f.cool>.55;if(open&&(long||n<o.most)&&(t===null||t>.75)){if(!near)return{go:[P.x,P.z]};return strike()}
-   const s=[to[1],-to[0]],l=d||1,far=(d-o.keep)*.8;return{go:[s[0]/l*.7+to[0]/l*far,s[1]/l*.7+to[1]/l*far]}}
+   const s=[to[1],-to[0]],l=d||1,far=(d-o.keep)*.8;const g=[s[0]/l*.7+to[0]/l*far,s[1]/l*.7+to[1]/l*far],v=hyp(...g)||1,e=t===null?threat(W,p.x+g[0]/v*.7,p.z+g[1]/v*.7):null;/* where he stands nothing comes: he does not stroll into the fire beside him */return e!==null&&e<.5?{}:{go:g}}
   if(t!==null&&l>0&&t<.5)return{};if(!near)return{go:[P.x,P.z]};return strike()}};

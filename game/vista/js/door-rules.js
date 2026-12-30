@@ -17,7 +17,7 @@ export const SIZE=1.6;
 export const SHAPE={half:2.02,deep:.64/* the frame: half its width and depth */,high:6.4,girth:.95,parts:[-1.25,0,1.25]/* where blows find him, across */,r:.85,h:5.4,lies:6.3/* so far his head comes when he lies on his face */};
 export const DOOR={hp:6000,phases:[{from:1,cool:1.1,wind:1,walk:3.0,turn:2.0,link:0,kicks:1},{from:.66,cool:.95,wind:.95,walk:3.5,turn:2.25,link:.35,kicks:2},{from:.33,cool:.75,wind:.90,walk:3.9,turn:2.45,link:.6,kicks:3}],
  shut:.75/* oak and iron: so much of a blow counts while he is shut */,soft:1.5/* open, every blow counts half as much again */,wide:1.75/* his grip broken */,grip:20,forget:3.6,firm:24,linked:.45/* so much of his rest is left between two blows of a chain */,after:.5,greed:{most:5,hurry:.10},
- see:0,lose:17,patience:4,leash:12.4,home:3,turnWide:3.4,near:2.9/* so far off he stops */,answer:1.85,wake:3.0,
+ see:0,lose:17,patience:4,leash:12.4,home:3,turnWide:3.4,near:2.9/* so far off he stops */,answer:1.85,wake:3.2,
  pull:{to:8.6,off:.32,half:1.12,lane:8.6,wind:1.2,lock:.40,draw:.85,speed:12.5,aside:2.4,bite:{half:1.6,R:2.55},rest:1.05,dmg:32,push:1.5},
  glass:{n:4,late:.25,step:.16,half:.42,len:8.5,speed:12,tail:.9,dmg:12,push:.5},
  kick:{to:4.3,off:1.15,a:-.16,b:1.2,R:3.85,wind:.95,again:.78,lock:.34,out:.26,wide:.30,rest:1.0,step:1.6,dmg:25,push:1.35},
@@ -30,7 +30,7 @@ export const DOOR={hp:6000,phases:[{from:1,cool:1.1,wind:1,walk:3.0,turn:2.0,lin
  beam:{to:10.4,off:.45,R:10.6,r:.9,half:.34,sweep:.66,wind:1.75,lock:.45,out:1.35,turn:.6/* s it stands still before it comes back */,great:1.5,greatOut:2.3,rest:1.15,dmg:30,push:1.1},
  reap:{to:5.6,off:1.5,from:1.80,r:1.1,R:5.5,wind:1.15,again:.88,lock:.36,out:.42,wide:.30,rest:1.45,dmg:22,push:1.6,step:1.8},
  knock:{beats:[.80,1.25,1.70],n:[2,3,4],rest:1.1,every:12},
- brace:{to:10,wind:1.35,lock:.42,gap:1.0,n:5,fan:.56,half:.46,r:.9,R:10.5,last:.34,run:26,rest:1.9,dmg:16,push:.8,volleys:2,every:18},
+ brace:{to:10,wind:1.35,lock:.42,gap:1.1,n:5,fan:.60,half:.46,r:.9,R:10.5,last:.34,run:26,rest:2.3,dmg:14,push:.8,volleys:2,shown:.62/* + .22 s: so long the next one is seen before it comes */,every:18},
  reel:{len:5.6,first:.45},tear:{len:2.7,at:1.1},rage:{len:2.5,at:.95},lie:2.4,ash:1.6};
 const TAU=Math.PI*2,W=DOOR,hyp=Math.hypot,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=k=>{k=cl(k);return k*k*(3-2*k)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),PAD=.2/* so much of the hero himself */;
 
@@ -141,7 +141,7 @@ export class LastDoor{
   if(f.part==='draw'){const k=ss(f.st/.25);this.drags(dt,k);if(f.st>=A.draw){H.tell('contact',{by:n});this.done(n)}return}
   if(f.part==='out'){if(n==='beam'){const q=this.zones.find(q=>q.by==='beam'&&q.own===this.move);if(this.vol===0&&f.st>=this.outs){if(this.phase===1){/* and back the way it went */this.vol=1;const s=this.way=-this.way,a=A.sweep;this.zone({by:'beam',kind:'sector',a:-a,b:a,r:A.r,R:A.R,at:this.t+A.turn,last:A.out,sweep:[-a*s,a*s],even:true,width:A.half,dmg:A.dmg,push:A.push,mine:true,locked:true,back:true});H.tell('turns',{});return}}
      this.beam=this.lights();if(!q&&!this.beam){H.tell('beam_off');this.done(n)}return}
-   if(n==='brace'){if(this.vol<A.volleys+(this.phase>1?1:0)&&f.st>=this.outs-.62){/* the next is laid out while the last one still burns */this.volley(this.t+.62+.22);this.outs+=A.gap;for(const q of this.zones)if(q.mine)q.locked=true;H.tell('swells',{})}const left=this.zones.some(q=>q.by==='brace'&&q.own===this.move);for(const q of this.zones)if(q.by==='brace'&&!q.told&&this.t>=q.at){q.told=true;if(!this.zones.some(p=>p!==q&&p.group===q.group&&p.told))H.tell('contact',{by:n,index:q.jet})}if(!left)this.done(n);return}
+   if(n==='brace'){if(this.vol<A.volleys+(this.phase>1?1:0)&&f.st>=this.outs-A.shown){/* the next is laid out while the last one still burns */this.volley(this.t+A.shown+.22);this.outs+=A.gap;for(const q of this.zones)if(q.mine)q.locked=true;H.tell('swells',{})}const left=this.zones.some(q=>q.by==='brace'&&q.own===this.move);for(const q of this.zones)if(q.by==='brace'&&!q.told&&this.t>=q.at){q.told=true;if(!this.zones.some(p=>p!==q&&p.group===q.group&&p.told))H.tell('contact',{by:n,index:q.jet})}if(!left&&this.vol>=A.volleys+(this.phase>1?1:0))/* between two volleys there may be no fire at all */this.done(n);return}
    if(f.st>=this.outs)this.done(n);return}
   /* and stands there */
   if(n==='fall'){this.down=f.st<A.lies?1:cl(1-(f.st-A.lies)/A.rise);if(!this.rose&&f.st>=A.lies){this.rose=true;H.tell('rises')}if(f.st>=A.lies+A.rise)this.over();return}
