@@ -6,7 +6,7 @@ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),cl=(x,a=0,b=1)=>Math.max(a,Math.
 export async function arm(F,o={}){const json=o.json||await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json());const kit=arsenal(json,F.hero.data.clips);/* loaded now, so that none comes late into his hand */const lost=[];await Promise.all(Object.keys(kit.weapons).filter(id=>!kit.weapons[id].scatter||ITEMS[id]).map(id=>F.hero.bring(id).then(o=>{/* a spare whose model does not come stops nobody's fight. His torch is no spare */if(o)return;if(id==='torch')throw Error('weapons: no model for '+id);lost.push(id)})));const A=new Armed(F,kit,o);for(const id of lost)A.miss(id);return A}
 
 import {ITEMS} from './held.js';import {discharge} from './scattergun.js';import {affords} from './chaos-weapon.js';import {bang} from './scattergun-fx.js';
-const MET={dent:'bell','wheel/oak':'wood',oak:'wood','hand/handhit':'glass'};
+const MET={dent:'bell','wheel/oak':'wood',oak:'wood','hand/handhit':'glass','door-hit':'wood'};
 export class Armed{
  constructor(F,kit,o){this.F=F;this.kit=kit;this.hands=new TwoHands(kit,o.rnd);this.fire=new Burning();this.marks=[];/* others he can strike besides the enemy's own (him.targets()): {id,x,y,z,r,h,open,hurt(blow),burn(dmg)} */this.heard=new Set();this.missing=new Set();/* weapons whose model did not come: they are his and strike as ever, only not to be seen */this.dark=1;this.items=new Map();/* what each thing of the rules looks like: uid to an Object3D of held.js, in his hand or lying in the world */
   // a torch on the ground, as the renderer wants a torch: where its flame is, which object it is, and that it burns
@@ -102,7 +102,7 @@ export class Armed{
  /* ---- sound: the fight's own recordings. Nothing musical ---- */
  whoosh(d,sword){const S=this.F.snd,n=this.hands.now,k=n?.sound;if(!n||k==='sword')return sword(d);const pick=(d>0?0:3)+(R()*3|0);if(k==='dagger')S.play('swing',{pick,g:.62,r:1.42,w:.04});else if(k==='torch'){S.play('swing',{pick,g:.75,r:.86,w:.05});S.play('flare',{g:.5,w:.04,vary:.1})}else if(k==='thorn')S.play('thornswing',{pick,w:.07});else S.play('swing',{pick,g:1.15,r:.78,w:.07})}
  // he turned a blow aside: whatever he held up is heard on what struck it, both of them if he holds two
- turned(d){const F=this.F,S=F.snd,H=this.hands,on=this.marks.find(m=>m.id===d.from)?.made/* straw men say it themselves */||(S.list.dent?'bell':S.list.oak||S.list['wheel/oak']?'wood':S.list['hand/handhit']||F.him.stones?'glass':null);if(!on)return;const held=[...new Set((H.two?['r']:HANDS).map(h=>H.arms(h)?.sound).filter(Boolean))];held.forEach((k,i)=>S.play(k==='sword'&&on==='bell'?'dent':k+on,{g:i?.7:1,w:.10,wait:i*.03}))}
+ turned(d){const F=this.F,S=F.snd,H=this.hands,on=this.marks.find(m=>m.id===d.from)?.made/* straw men say it themselves */||(S.list.dent?'bell':S.list.oak||S.list['wheel/oak']||S.list['door-hit']?'wood':S.list['hand/handhit']||F.him.stones?'glass':null);if(!on)return;const held=[...new Set((H.two?['r']:HANDS).map(h=>H.arms(h)?.sound).filter(Boolean))];held.forEach((k,i)=>S.play(k==='sword'&&on==='bell'?'dent':k+on,{g:i?.7:1,w:.10,wait:i*.03}))}
 
  /* ---- taking up and laying down ---- */
  get free(){const F=this.F;return!F.fallen&&!this.pick&&(F.state==='free'||F.state==='slash'&&F.st>F.sw.move)}

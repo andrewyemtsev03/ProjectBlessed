@@ -1,0 +1,4 @@
+// Several pictures as one, to look at a move at a glance: node tools/vista/door/sheet.mjs out.jpg [--cols 2] [--w 1200] [--crop x,y,w,h (shares)] a.jpg b.jpg ..
+import sharp from 'sharp';const a=process.argv.slice(2),out=a.shift(),o={cols:2,w:1200},L=[];while(a.length){const q=a.shift();q.startsWith('--')?o[q.slice(2)]=a.shift():L.push(q)}const c=o.crop?.split(',').map(Number);
+const T=await Promise.all(L.map(async f=>{let s=sharp(f);const m=await s.metadata();if(c)s=s.extract({left:Math.round(c[0]*m.width),top:Math.round(c[1]*m.height),width:Math.round(c[2]*m.width),height:Math.round(c[3]*m.height)});return s.resize(+o.w).toBuffer({resolveWithObject:true})}));const h=T[0].info.height,n=+o.cols;
+await sharp({create:{width:n*o.w,height:Math.ceil(T.length/n)*h,channels:3,background:'#000'}}).composite(T.map((t,i)=>({input:t.data,left:(i%n)*o.w,top:Math.floor(i/n)*h}))).jpeg({quality:88}).toFile(out);

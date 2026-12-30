@@ -29,15 +29,12 @@ window.BOTS=(()=>{
  // waits outside and rolls out past the band when he begins to turn
  const outer=(o={})=>F=>{const f=F.f,p=F.pos;if(F.fallen||F.over)return[0,0];const d=Math.hypot(f.x-p.x,f.z-p.z)||1,ux=(p.x-f.x)/d,uz=(p.z-f.z)/d;if(f.state==='drill'&&d<3.1&&f.len-f.st<(o.early??.34)&&F.cd<=0&&F.state==='free'){F.input.queue('dodge');F.rolls=(F.rolls||0)+1;for(const a of [0,.5,-.5,1,-1]){const x=ux*Math.cos(a)+uz*Math.sin(a),z=uz*Math.cos(a)-ux*Math.sin(a);if([1,2,3].every(s=>free(F,p.x+x*s,p.z+z*s)))return[x,z]}return[ux,uz]}if(f.state==='stuck'){if(d>1.6)return to(F,f.x,f.z);hit(F)}return[0,0]};
  /* ---- against the Last Door ---- */
- // knocks, keeps to his flank, steps or rolls out of whatever is coming, and strikes most while he stands open
- const knocker=(o={})=>F=>{const f=F.f,p=F.pos,M=F.him;if(F.fallen||F.over)return[0,0];const [x,z]=M.local(p.x,p.z),c=F.foe.ct,d=Math.hypot(x,z)||1,s=x<0?-1:1,S=f.state,go=(u,w)=>{const q=M.out(u,w);return Math.hypot(q[0]-p.x,q[1]-p.z)<.2?[0,0]:to(F,...q)};
-  const roll=(...L)=>{if(F.cd<=0&&F.state!=='dodge'&&F.state!=='hurt'&&F.input.act!=='dodge'){F.input.queue('dodge');F.rolls=(F.rolls||0)+1}for(const [u,w] of L){const q=M.out(x+u*2,z+w*2),a=(q[0]-p.x)/2,b=(q[1]-p.z)/2,l=Math.hypot(a,b)||1;if([1,2,3].every(k=>free(F,p.x+a/l*k,p.z+b/l*k)))return[a/l,b/l]}const q=M.out(0,0);return[(q[0]-p.x)/d,(q[1]-p.z)/d]},cut=()=>{if(d>2)return to(F,f.x,f.z);/* in front of him only while he is open */if(!o.bold&&S==='stalk'&&f.cool<.12&&F.state==='free'&&z>.5)return go(s*1.6,.1);if(o.greedy!==false)hit(F);return[0,0]};
-  if(S==='answer'||S==='wake')return d<2.8?go(x/d*3.4,z/d*3.4):[0,0];
-  if(S==='stamp'&&c<.92){if(d>3.4)return[0,0];return c>.62?roll([x/d,z/d],[s,0],[-s,0],[0,1]):[0,0]}
-  if(S==='pull'&&c<2.5&&z>0&&Math.abs(x)<1.15)return c>.95?roll([s,-.2],[-s,-.2]):go(s*1.7,z);
-  if(S==='kick'&&c<1.2&&z>-.4&&d<2.9&&(f.side*x>-.45))return c>.55?roll([-f.side,-.3],[0,1]):[0,0];
-  if(S==='beam'&&(z>.2&&Math.abs(Math.atan2(x,z))<1.1)){if(c>1.75&&d>1.6){const b=F.foe.beam.angle;return Math.abs(Math.atan2(x,z)-b)*d<.75?roll([b<Math.atan2(x,z)?-1:1,0],[s,-.3]):[0,0]}return go(s*1.5,-.1)}
-  return cut()};
+ // knocks, goes out of whatever is laid on the floor, on foot if there is time and with a roll if there is not, and strikes the nearest of him as long as nothing is coming. He asks the rules (js/door-rules.js) what a player sees drawn: soon(x,z), the seconds until it hurts there
+ const knocker=(o={})=>F=>{const f=F.f,p=F.pos,m=F.him.m;if(F.fallen||F.over)return[0,0];const S=f.state,d=Math.hypot(p.x-f.x,p.z-f.z)||1,ux=(p.x-f.x)/d,uz=(p.z-f.z)/d,t=m.soon(p.x,p.z);
+  const way=l=>{let b=null;for(let i=0;i<16;i++){const a=i*Math.PI/8,x=Math.sin(a),z=Math.cos(a);if(![.4,.7,1].every(k=>free(F,p.x+x*l*k,p.z+z*l*k)))continue;const X=p.x+x*l,Z=p.z+z*l,[u,w]=m.local(X,Z),e=m.soon(X,Z),v=(e===null?3:Math.min(2,e))-(Math.abs(u)<2.4&&Math.abs(w)<1?1:0)-Math.abs(Math.hypot(X-f.x,Z-f.z)-3.4)*.08;if(!b||v>b.v)b={v,e,go:[x,z]}}return b};
+  if(t!==null&&t<1){const near=t>.32&&way(Math.min(3,t*4));if(near&&near.e===null)return near.go;if(t<.3){if(F.cd<=0&&!['dodge','hurt'].includes(F.state)&&F.input.act!=='dodge'){F.input.queue('dodge');F.rolls=(F.rolls||0)+1}return way(3.1)?.go||[-ux,-uz]}return[0,0]}
+  if(S==='answer'||S==='wake')return d<3.4?[ux,uz]:[0,0];
+  const P=m.parts().sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-a.r-Math.hypot(b.x-p.x,b.z-p.z)+b.r)[0];if(!P)return[0,0];if(Math.hypot(P.x-p.x,P.z-p.z)-P.r>1.05)return to(F,P.x,P.z);if(o.greedy!==false){F.aim.set(P.x,p.y,P.z);stroke(F)}return[0,0]};
  /* ---- against the Bottled Hand ---- */
  // stands still while it taps, goes when the eye shuts (late: seconds after), and comes back to it when its nails are stuck. roll: rolls instead of walking
  const matador=(o={})=>F=>{const f=F.f,p=F.pos;if(F.fallen||F.over)return[0,0];const S=f.state,d=Math.hypot(f.x-p.x,f.z-p.z)||1,ux=(p.x-f.x)/d,uz=(p.z-f.z)/d,late=o.late??.05,t=S==='shut'?f.st:S==='leap'?.14+f.st:-1;
