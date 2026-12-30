@@ -3,9 +3,9 @@
 // The same seed gives the same tree. y goes up as in the picture of the owner: one start at the foot, everything above it in a V that keeps opening.
 //   1 two winding main roads up each branch   2 the keystones, far from each other   3 notables and crossings, scattered with room round each   4 roads between neighbours, few of them from branch to branch   5 small nodes along the roads   6 little constellations where there is still room
 import fs from 'node:fs';import crypto from 'node:crypto';import {fileURLToPath as P} from 'node:url';
-const OUT=P(new URL('../../../game/vista/js/skill-tree-layout.js',import.meta.url)),SEED=7741,R=5300,WANT=1120,D=Math.PI/180;
+const OUT=P(new URL('../../../game/vista/js/skill-tree-layout.js',import.meta.url)),SEED=7744,R=5300,WANT=1120,D=Math.PI/180;
 let seed=SEED;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},span=(a,b)=>a+(b-a)*rnd(),hyp=Math.hypot;
-const scale=r=>1+.8*Math.min(1,r/R),SIZE={start:64,key:116,notable:47,cross:16.5,small:13.5},size=n=>SIZE[n.k]*(n.k==='start'?1:scale(n.r));
+const scale=r=>1+.8*Math.min(1,r/R),SIZE={start:64,key:150,notable:47,cross:16.5,small:13.5},size=n=>SIZE[n.k]*(n.k==='start'?1:scale(n.r));
 // the angle from straight up, and where the branches and the V end: never quite a straight line
 const wave=(r,p)=>Math.sin(r/610+p)*2.1+Math.sin(r/233+p*2.7)*.9,half=(r,s)=>(51.5+wave(r,s*1.9+3)+3*r/R)*D,line=(r,s)=>s*(17.5+wave(r,s*2.3))*D,polar=(x,y)=>({r:hyp(x,y),a:Math.atan2(x,y)});
 const far=a=>R-330+Math.sin(a*7.3+1)*190+Math.sin(a*17+2)*120,room=(x,y,m)=>{const {r,a}=polar(x,y);return y>0&&r<far(a)-m*.3&&(half(r,Math.sign(a))-Math.abs(a))*r>m},branch=(x,y)=>{const {r,a}=polar(x,y);return a<line(r,-1)?0:a>line(r,1)?2:1};
@@ -17,7 +17,7 @@ const roads=[];for(const [b,mid] of [[0,-35],[1,0],[2,35]]){const p=span(0,6);le
  while(r<560){r+=i?150:165;const [x,y]=at(r,0),n=node(x,y,i%3===1?'notable':'cross',{b,main:true});roads.push([trunk,n]);trunk=n;i++}
  for(const s of [-1,1]){let q=trunk,rr=r,j=0;while(true){rr+=158*scale(rr)*span(.92,1.1);const [x,y]=at(rr,s*Math.min(1,.35+(rr-r)/520)*10.2);if(!room(x,y,40)||rr>far(0)-120)break;const n=node(x,y,++j%5===3?'notable':'cross',{b,main:true});roads.push([q,n]);q=n}}}
 // 2 keystones: one each to be seen at the start, the others spread as far as they can be
-const keys=[];for(const [x,y] of [[-535,745],[0,900],[535,745]]){const n=node(x,y,'key');keys.push(n)}
+const keys=[];for(const [x,y] of [[-600,790],[0,985],[600,790]]){const n=node(x,y,'key');keys.push(n)}
 for(let i=0;i<24;i++){const b=i%3;let best=null;for(let t=0;t<900;t++){const r=R*Math.sqrt(span(.06,.95)),a=span(-55,55)*D,x=Math.sin(a)*r,y=Math.cos(a)*r;if(branch(x,y)!==b||!room(x,y,190*scale(r)))continue;const m=SIZE.key*scale(r);if(!free(x,y,m+26*scale(r)))continue;const near=Math.min(...keys.map(k=>d(k,{x,y})/scale((k.r+r)/2)));if(!best||near>best.near)best={near,x,y}}if(best)keys.push(node(best.x,best.y,'key'))}
 // the main roads keep off the keystones that were set first
 for(const n of N)if(n.main)for(const k of keys){const m=size(k)+size(n)+34*scale(n.r),q=d(n,k);if(q<m){n.x=k.x+(n.x-k.x)/q*m;n.y=k.y+(n.y-k.y)/q*m;n.r=hyp(n.x,n.y)}}
