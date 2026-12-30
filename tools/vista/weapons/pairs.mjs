@@ -1,6 +1,6 @@
 // The rules of both buttons together (weapons.js: pairs) and of the relics (relics.js), without a browser: node tools/vista/weapons/pairs.mjs
 import fs from 'node:fs';import {fileURLToPath as P} from 'node:url';import {arsenal,TwoHands,Burning,reaches} from '../../../game/vista/js/weapons.js';import {Relics,Ground,Rings,stride} from '../../../game/vista/js/relics.js';import {registerHooks} from 'node:module';
-const V=f=>P(new URL('../../../game/vista/'+f,import.meta.url)),json=JSON.parse(fs.readFileSync(V('js/weapons.json'),'utf8')),hero=JSON.parse(fs.readFileSync(V('assets/hero/hero.json'),'utf8')).clips,kit=arsenal(json,hero),O={x:0,y:0,z:0};
+const V=f=>P(new URL('../../../game/vista/'+f,import.meta.url)),json=JSON.parse(fs.readFileSync(V('js/weapons.json'),'utf8')),hero={...JSON.parse(fs.readFileSync(V('assets/hero/hero.json'),'utf8')).clips,...JSON.parse(fs.readFileSync(V('assets/hero/breath.json'),'utf8')).clips/* js/still-breath.js */},kit=arsenal(json,hero),O={x:0,y:0,z:0};
 let bad=0;const ok=(t,c,x='')=>{console.log((c?'  ok    ':'  FAILS ')+t+(x!==''?'  '+x:''));if(!c)bad++},near=(a,b,e=1e-6)=>Math.abs(a-b)<e;
 const hold=(l,r)=>{const h=new TwoHands(kit,()=>.5);if(l)h.take('l',O,h.put(l,O));if(r&&r!=='thornblade')h.take('r',O,h.put(r,O));return h};
 // late: seconds between a press and the moment the page hears of it (a busy computer); two of them are heard in the order they were made. at: the time of the event itself

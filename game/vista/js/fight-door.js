@@ -47,7 +47,7 @@ export class Mind extends Foe{
  say(k,a,b,t){if(this.told['door_'+k])return;this.told['door_'+k]=1;this.hud.caption(a,b,t)}
 
  /* ---- being hit ---- */
- targets(){const f=this.f,o=this.body.at||{x:0,z:0}/* he weighs something: the gate one sees comes after him by up to .62 m, but for a blow. Steel meets what one sees */;return this.m.parts().map(q=>({id:q.id,x:q.x+o.x,y:f.y,z:q.z+o.z,r:q.r,h:q.h,hp:f.hp,open:false,hurt:b=>this.met(b),burn:d=>this.afire(d,q.id),parried:s=>this.parried(s)}))}
+ targets(){const f=this.f,o=this.body.at||{x:0,z:0}/* he weighs something: the gate one sees comes after him by up to .62 m, but for a blow. Steel meets what one sees */;return this.m.parts().map(q=>({id:q.id,one:'door'/* weapons.js: single */,x:q.x+o.x,y:f.y,z:q.z+o.z,r:q.r,h:q.h,hp:f.hp,open:false,hurt:b=>this.met(b),burn:d=>this.afire(d,q.id),parried:s=>this.parried(s)}))}
  // he is one piece of oak: a stroke that goes through more of him is still one stroke
  met(b){const s=this.stroke;if(s&&b.strike&&s.of===b.strike&&this.clock-s.t<.5)return;this.stroke={of:b.strike,t:this.clock};this.weight=b.weight??1;this.suffer(b)}
  suffer(b){const q=.45+.55*(b.weight??1),[x,z]=b.way;this.hurt(b.dmg,x*q,z*q);this.cut(V(b.p[0],this.pos.y+this.mid(),b.p[2]),b.way,b.crit,b.strike?.dir??1)}

@@ -9,7 +9,7 @@ const ROOT=P(new URL('../../../',import.meta.url)),FROM=process.env.ITEMS_FROM||
 const SIZES=[32,48,64,96,192],CARD=560,AIR=.04/* free on every side, in parts of the square */;
 /* only for what is not simply its own picture. soft: how far, in pixels, something half transparent may reach from what is solid (flames). flip: mirrored. turn: degrees. All long things lie from the lower left, where the hand is, to the upper right.
 from: painted for something else first, and lying there. fringe: its cut left red and yellow between the thing and nothing: what has no iron's or leather's colour at the very edge goes */
-const ODD={torch:{soft:90},widowhook:{from:'design/widows-hook/hook-item.png',fringe:true},harvester:{from:'design/harvester/item.png'}};
+const ODD={torch:{soft:90},widowhook:{from:'design/widows-hook/hook-item.png',fringe:true},harvester:{from:'design/harvester/item.png'},mjolnir:{from:'design/mjolnir/item.png'}};
 
 async function clean(img,soft=4,fringe=false){const {data:d,info:{width:w,height:h}}=await img.ensureAlpha().raw().toBuffer({resolveWithObject:true}),N=w*h,SOLID=236;
  if(fringe){const a=new Uint8Array(N).map((_,k)=>d[k*4+3]),open=(x,y)=>x<0||y<0||x>=w||y>=h||a[y*w+x]<200;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=(y*w+x)*4,[r,g,b]=d.subarray(k,k+3);if(!(r>g*2.1&&r>90||g>b*2.2&&g>r*.8&&g>60))continue;for(let j=-6;j<7;j+=3)for(let i=-6;i<7;i+=3)if(open(x+i,y+j)){d[k+3]=0;j=i=9}}}

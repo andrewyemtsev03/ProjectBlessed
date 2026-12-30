@@ -1,6 +1,6 @@
 // The shot of the Cinder Maw as one sees it, on the WebGPU version: its fire and smoke, the fire that licks back over his hand, and the soot it leaves: chaos, dark and purple. js/scattergun-fx.js calls it; no rules in here.
 //   const fx=await MawFx.load(world)                              null where there is no WebGPU: then the fire is the thrown torch's (gpu/pair-fx.js) or grains
-//   fx.shot({muzzle,face,half,full,range,far,feet,walls,ground})         half: half the fan in radians, full and range in metres, as rolled; far: metres until something stands in the way; walls: the same eight ways across the fan; ground: (x,z)=>height or null; soot: false: nothing of it stays on the ground; big: so many times as large as a shot of his own gun, tongues and all
+//   fx.shot({muzzle,face,half,full,range,far,feet,walls,ground})         half: half the fan in radians, full and range in metres, as rolled; far: metres until something stands in the way; walls: the same eight ways across the fan; ground: (x,z)=>height or null
 //   fx.lick(()=>({hand,elbow}))                                   three.js vectors, asked for again in every picture
 //   fx.breath(()=>({hand,elbow}))                                 a small tongue of the same, out of the breech
 //   fx.tear(p,d,{n,hot,speed,wide,thick,life,shut}) fx.bit(x,y,z,vx,vy,vz,T,s,hot)   violet sparks: a spray, one alone
