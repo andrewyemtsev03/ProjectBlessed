@@ -1,8 +1,8 @@
 # The gold chest
 
-`game/vista/assets/shrine/chest-gold.glb`, stood up by `js/shrine-chest-model.js`. It is NOT in the shrine until `swap-into-shrine.patch` is applied (`git apply`, from the root of the project). The patch is written on the shrine's chest WITH its opening (`js/shrine-chest-show.js`); it also brings what `tools/vista/fight/shrine-chest.mjs` has to expect then: lid at -1.92, five posts, the new width. Until then those tests hold for the old coffer.
+`game/vista/assets/shrine/chest-gold.glb`, stood up by `js/shrine-chest-model.js`. It stands in the shrine (`js/shrine-chest.js`), with the opening of `js/shrine-chest-show.js`. The old `chest.glb` is not loaded any more.
 
-The patch also moves the chest 14 cm to the right and 27 cm back and stands it square (`X=10.38, Z=5.62, YAW=0`): where the old coffer stands, the left angel would shut the way along the edge, and everybody coming from the bridge with it. `node ways.mjs` shows it, without a browser. Do not turn or push it further back without looking: the boulder behind it is close to the open lid. The lamp that stays in the open chest goes to 0.2 m above the rim (`MODEL.rest`), so that all the coins are lit and not only the crown of the heap.
+It stands at `X=10.38, Z=5.62`, square, 14 cm to the right and 27 cm further back than the old coffer: there the left angel would shut the way along the edge (`node ways.mjs` shows it, without a browser). Its back is to the boulder: one goes past in front, no longer behind. Do not turn or push it further back without looking, the boulder is close to the open lid. The lamp that stays in it hangs 0.2 m above the rim (`MODEL.rest`), so that all the coins are lit.
 
 | Part | Triangles near | far |
 |---|---|---|
