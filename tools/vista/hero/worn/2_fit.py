@@ -56,14 +56,14 @@ def arm_frame(s):
     n='Left' if s>0 else 'Right';d=unit(at[n+'ForeArm']-at[n+'Arm']);z=unit(np.array([0,0,1.])-d*d[2]);return at[n+'Arm'],d,np.cross(d,z)*s,z
 PS=.40
 def pauldron(s):
-    o,d,_,z=arm_frame(s);h=np.array([d[0]*s,d[1],0]);turn=np.arctan2(-h[1],h[0])-np.arctan2(.229,.113)
+    o,d,_,z=arm_frame(s);h=np.array([d[0]*s,d[1],0]);turn=np.arctan2(-h[1],h[0])-np.arctan2(.229,.113)+.08
     def f(P):
-        q=P-np.array([-.05,.13,0]);q=q*[PS,PS*.88,PS*.98];c,n=np.cos(-turn),np.sin(-turn);x,y=q[:,0]*c-q[:,1]*n,q[:,0]*n+q[:,1]*c;return np.c_[x*s,y,q[:,2]]+o+np.array([.012*s,.012,-.006])
+        q=P-np.array([-.05,.13,0]);q=q*[PS,PS*.88,PS*.98];c,n=np.cos(-turn),np.sin(-turn);x,y=q[:,0]*c-q[:,1]*n,q[:,0]*n+q[:,1]*c;return np.c_[x*s,y,q[:,2]]+o+np.array([.042*s,.003,-.006])# as far out as keeps it off helm and scarf when the arm goes up (looked for in poses.mjs)
     return f
 def lames(s):
     n='Left' if s>0 else 'Right'
     def w(P,Q):# the dome rides between shoulder and arm, the lames go with the arm, each a little more
-        a=.55+.45*ss(.10,-.15,P[:,1]);return bones(len(Q),**{n+'Shoulder':1-a,n+'Arm':a})
+        a=.5+.5*ss(.30,-.30,P[:,1]);return bones(len(Q),**{n+'Shoulder':1-a,n+'Arm':a})
     return w
 for s in(1,-1):add('chest','pauldron',pauldron(s),lames(s),s)
 
