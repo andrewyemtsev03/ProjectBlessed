@@ -3,7 +3,7 @@ import {createSound} from './sound.js';
 const cl=x=>Math.max(0,Math.min(1,x));
 export class Ear{
  constructor(world,rig){this.w=world;this.rig=rig;this.off=localStorage.getItem('vista-mute')==='1';const P=world.place,F=(P.fires||[])[0]?.pos;this.s=createSound({base:new URL('../snd/',import.meta.url).href,...(P.hear||{}),...(F&&!P.hear?.alcove?{alcove:{pos:F,radius:3.5}}:{})});this.s.mute(this.off);this.n={};this.mem=new Map();this.flown=0;
-  const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);this.s.start()};addEventListener('pointerdown',go);addEventListener('keydown',go);
+  const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);this.s.start()};addEventListener('pointerdown',go);addEventListener('keydown',go);/* all the slow work now, not in the picture of the first key */try{this.s.prepare()}catch(e){console.warn('[sound]',e.message)}
   if(world.subject)world.subject.onStep=(x,y,z,run)=>{const on=this.under(x,y,z);this.tell('footstep',{pos:[x,y,z],surface:on,weight:run?1.25:.95});};
   /* a vulture flies up or has come down again (gpu/court-birds.js) */if(world.own?.birds)world.own.birds.on=(k,b)=>this.tell('bird',k,b.p.toArray());
   if(P.parts?.crows)P.parts.crows.on=b=>this.tell('crow',b.p.toArray(),{wings:true});}
