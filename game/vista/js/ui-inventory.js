@@ -5,7 +5,7 @@
 //   body.sheet         while it is open. --band: how much of the foot of the window it takes, in pixels
 // The layout is design/approved/inventory-belt-layout.png: eight slots in a row, then the bag, two rows of eighteen (size(): what becomes of it where that is too wide). How it looks stands in SKIN and nowhere else.
 // The pictures: assets/ui/items/ (tools/vista/ui/items.mjs, painted), and the older ones of tools/vista/ui/make.mjs for what has none there yet. The test: tools/vista/fight/inventory-ui.mjs
-import {CSS as CARDS,rarityColor,weaponCard,relicCard,noteCard,strangeCard,carried,sized} from './item-cards.js';import {CELLS} from './inventory.js';import {ITEMS,SIZES} from '../assets/ui/items/index.js';
+import {CSS as CARDS,rarityColor,weaponCard,relicCard,noteCard,strangeCard,carried,sized} from './item-cards.js';import {CELLS} from './inventory.js';import {metadataFor} from './item-rarity.js';import {pockets,shown,POCKETS} from './card-element.js';import {ITEMS,SIZES} from '../assets/ui/items/index.js';
 
 /* ==== THE BAG ==== all that is asked of the rules (js/inventory.js, js/inventory-fight.js), and the only place that knows their names. As long as there is no ARMS.bag the cells are empty and nothing can be put away.
    equip, stow, move and drop give back {ok:true} or {ok:false,why:'words to show'}. can says why not, or null, and does nothing. slots: 'l' 'r' 'relic' 'head' 'chest' 'hands' 'legs' 'boots' */
@@ -53,7 +53,7 @@ const CSS=CARDS.replaceAll('#itemcard','#sheetcard')/* the cards of js/item-card
 /* what stands at the foot of the window gives way: the names of his weapons, the keys of the page, and what the fight says goes above the band */
 :is(body.sheet,body.peek) :is(#hands,#panel),body.peek.over #keys,body.sheet.over #keys,body.sheet:has(#sheetcard.on) :is(#keys,#cards,#say){visibility:hidden}:is(body.sheet,body.peek) #fight.vitals #say{top:auto;bottom:calc(var(--band) + 14px)}
 .bare #inventory,.bare #sheetdrag{display:none!important}
-@media(prefers-reduced-motion:reduce){#inventory,#inventory.peek{transform:translate(-50%,0);transition:none!important}}`;
+@media(prefers-reduced-motion:reduce){#inventory,#inventory.peek{transform:translate(-50%,0);transition:none!important}}`+POCKETS;
 
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),cut=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1])),rect=e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]};
 class Sheet{
@@ -99,7 +99,7 @@ class Sheet{
     if(o)el.style.setProperty('--tier',rarityColor(o.kind,o.id,o.thing));
     else el.style.removeProperty('--tier');
    }
-   let waits=false;this.bag.forEach((c,i)=>{const o=this.held[i],p=o&&this.icon(o);if(o?.kind==='relic'&&!p&&A.bears.cards.entry(o.id)?.card)waits=true;const html=p?`<i class="thing${this.look(o)}" style="background-image:url(${p})"></i>`:o?`<b>${o.name}</b>`:'';if(c.html!==html)c.innerHTML=c.html=html;c.setAttribute('aria-label',o?o.name:'empty')});if(waits)this.key=null/* its picture is still on its way */;
+   let waits=false;this.bag.forEach((c,i)=>{const o=this.held[i],p=o&&this.icon(o);if(o?.kind==='relic'&&!p&&A.bears.cards.entry(o.id)?.card)waits=true;const html=p?`<i class="thing${this.look(o)}" style="background-image:url(${p})"></i>`:o?`<b>${o.name}</b>`:'';if(c.html!==html)c.innerHTML=c.html=html;c.setAttribute('aria-label',o?o.name:'empty')});if(waits)this.key=null/* its picture is still on its way */;/* the element of a Mythic in its rim */pockets([E.l,E.r,E.relic,...this.bag].map(e=>{const o=this.has(e);return[e,o&&shown(metadataFor(o.kind,o.id,o.thing))]}),this.box);
    if(this.now)this.over(this.now,true)}
   const n=R.held?Math.ceil(R.left):0,p=R.held?R.part.toFixed(3):0;if(p!==this.part){this.part=p;E.relic.style.setProperty('--dry',((1-p)*100).toFixed(1)+'%');E.relic.style.setProperty('--part',1-p)}if(n!==this.secs){this.secs=n;E.relic.classList.toggle('waits',n>0);const em=E.relic.querySelector('em');if(em)em.textContent=n||'';if(this.now&&this.has(this.now)?.kind==='relic')this.over(this.now,true)}}
  put(e,html){e.innerHTML=html}
