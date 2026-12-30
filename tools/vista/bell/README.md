@@ -13,6 +13,8 @@
 | `run.mjs` `bake.mjs` | run `game/vista/js/bellwraith.js` in Node, bake its live bell and arm into the clips |
 | `check.mjs` | glTF validator, distance of face and bronze at every blow, loops |
 | `shot.mjs` `strip.mjs` `sheet.mjs` | photographs, film strips, contact sheets of the test page |
+| `play.mjs` | plays his fight with real keys and human reaction (`--weapon longsword` or `pistol`), pictures of the normal game camera |
+| `look.mjs` | his moves one by one in the real fight, stepped (`--only toll --near 1`, `--foe bellshrine`); `--feet 1` measures sliding feet, pops and iron to bronze; `--over dir` takes files from an older copy |
 | `painted.mjs` `vista.mjs` | the same moments in the painted game; him standing in the real Vista |
 
 To look at him: `npx --yes http-server . -p 8132 -c-1` in the repo, then `/tools/vista/bell/test.html` . Clips and events: `game/vista/assets/bell/bellwraith.json`. How to use him: top of `game/vista/js/bellwraith.js`.
