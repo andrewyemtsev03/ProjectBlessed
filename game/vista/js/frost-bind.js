@@ -2,7 +2,7 @@
 //   F.frost.active   who is frozen now, [{id,x,y,z,r,h,left,duration,root,foe,died}]: metres in the world, y the ground under him, seconds. root: his body, null for one of a crowd that is drawn as one. The same object as long as it lasts. blow: [x,y,z], metres a second, and hit: [x,y,z], where he was struck, if he broke with it (the frozen dead): the ice bursts from there, that way. broke: {t}, seconds since then; at HOLD his body is gone
 //   F.frost.onCast   ({x,y,z,face,range,half,clip}) the breath leaves him, half the angle in radians. clip: how far it gets before something stands in its way, metres, evenly from -half to +half. Called before anybody is in the list
 //   F.frost.onEnd    ({entry,died}) one is gone from the list: his time is over, or he died in the ice. Not for a fight that begins anew
-//   F.frost.cast(at,face,e)   e: the event in weapons.json, {range,wide (degrees, all of it),for (seconds)}. Gives back the entries
+//   F.frost.cast(at,face,e)   e: the event in weapons.json, {range,wide (degrees, all of it),for (seconds),light (seconds, for the light ones: targets with light:true, the frozen dead. A blow needs time to reach them: the breath leaves .3 s after the key, a sword lands .3 s after the click)}. Gives back the entries
 // WHAT IT DOES. No harm. Whom it holds neither moves, thinks, warns nor strikes, and what he was about to do is not done afterwards either. Blows meet him as ever, for as much as ever; they neither end the ice nor make it last. One that kills him ends it, and he dies his own death. One creature with several lives (the serpent: both heads and her body) is ended by the last of them.
 // The hero, the place and every other enemy go on. What "frozen" is to each of them stands in his own file (fight-foe.js: ices, icy, thaws, melts). The time is the player's: a blow that holds the picture does not lengthen it, a pause does.
 import {sees,free} from './scattergun.js';
@@ -31,12 +31,12 @@ export class Frost{
   for(const g of T){const who=g.who??(g.planted?null:him);if(!who||!this.lives(who,g)||out.some(o=>o.g.id===g.id))continue;if(who===him&&long!==null?long:hit(g))out.push({g,who})}
   /* those that freeze together */for(const o of [...out])for(const id of o.who.kin?.(o.g.id)||[])if(!out.some(q=>q.g.id===id)){const g=T.find(g=>g.id===id);if(g&&this.lives(o.who,g))out.push({g,who:o.who})}return out}
  lives(who,g){return g.hp>0&&(who.lives?.(g.id)??true)}
- cast(at,face,e){const F=this.F,p={x:at.x,y:at.y,z:at.z},range=e.range,half=e.wide*Math.PI/360,T=e.for,L=this.posts(p),met=this.meets(p,face,half,range);
+ cast(at,face,e){const F=this.F,p={x:at.x,y:at.y,z:at.z},range=e.range,half=e.wide*Math.PI/360,long=g=>g.light&&e.light||e.for,L=this.posts(p),met=this.meets(p,face,half,range);
   this.onCast?.({...p,face,range,half,clip:Array.from({length:RAYS},(_,i)=>{const a=face-half+2*half*i/(RAYS-1);return against(p,Math.sin(a),Math.cos(a),free(F.arena,p,a,range),L)})});this.sound?.cast(p);
-  const out=[],done=new Set();for(const {g,who} of met){const had=this.active.find(q=>q.id===g.id);if(had){for(const q of this.active)if(q.key===had.key){q.left=q.duration=T;q.fresh=true}out.push(had);continue}
+  const out=[],done=new Set();for(const {g,who} of met){const had=this.active.find(q=>q.id===g.id);if(had){for(const q of this.active)if(q.key===had.key){q.left=q.duration=long(q.foe);q.fresh=true}out.push(had);continue}
    const kin=who.kin?.(g.id)||[g.id],key=kin.length>1?'one '+kin.join(' '):g.id;if(!done.has(key)){done.add(key);who.ices(g.id);this.sound?.freeze({id:key,x:g.x,z:g.z,big:kin.length>1||g.id==='enemy'&&(g.h>2.2||g.r>.8)})}
-   const b=who.frame?.(g.id),q={id:g.id,x:g.x,y:g.y,z:g.z,r:g.r,h:g.h,left:T,duration:T,root:b?.root??null,foe:g,died:false};Object.defineProperties(q,{who:{value:who},key:{value:key},body:{value:b},fresh:{value:true,writable:true}});this.active.push(q);out.push(q);if(b)this.hold(b)}
-  F.note('frost',{ids:out.map(q=>q.id),for:T});return out}
+   const b=who.frame?.(g.id),q={id:g.id,x:g.x,y:g.y,z:g.z,r:g.r,h:g.h,left:long(g),duration:long(g),root:b?.root??null,foe:g,died:false};Object.defineProperties(q,{who:{value:who},key:{value:key},body:{value:b},fresh:{value:true,writable:true}});this.active.push(q);out.push(q);if(b)this.hold(b)}
+  F.note('frost',{ids:out.map(q=>q.id),for:Math.max(0,...out.map(q=>q.duration))});return out}
 
  /* ---- every moment ---- */
  before(raw){if(!this.active.length)return;this.dead();for(const q of this.active)if(q.fresh)q.fresh=false;else q.left=Math.max(0,q.left-raw);
