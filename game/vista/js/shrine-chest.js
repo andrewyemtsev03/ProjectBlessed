@@ -12,11 +12,12 @@ const MODEL={url:'assets/shrine/chest.glb',id:ID,reward:REWARD,open:-1.75,
  seam:[[-.56,.40,-.30],[-.56,.40,.356],[.56,.40,.356],[.56,.40,-.30]],// where lid and coffer meet, seen from outside: back left, front left, front right, back right
  leak:[0,.40,.62],// from where the little light that leaks out falls on the snow
  rim:.45,mouth:.47,deep:.25,// how high the edge of the opened coffer is, half its width and half its depth inside
+ rest:-.02,// how far above that edge the lamp stays burning low afterwards
  glow:[0,.30,-.01],// the middle of the inside: the light, and where the gift lies
  heap:{y:.23,up:.10,w:.45,d:.235,many:230},// the gold in it: how high at the walls, how much more in the middle, half width, half depth, coins. Not used if the model has a node `coins`
  // what lies loose on the lid and slides off it: every surface of the lid that is made with crust:true (mountChest)
- hang:1.62,grow:1.65,// how high the gift hangs, and how much bigger it is drawn there, so that one sees from up here what it is
- land:{x:1.25,near:.62,far:1.75},// where coins come down before it: so far to both sides, from, to
+ hang:1.75,grow:2.0,// how high the gift hangs, and how much bigger it is drawn there, so that one sees from up here what it is
+ land:{x:1.25,near:.62,far:2.1},// where coins come down before it: so far to both sides, from, to
  sees:11.5,y:Y};// from how far the light under its lid is seen
 // ?chest=fresh: shut again and he stands before it, with a bag that is kept in the page alone (unique/arsenal.js: box): what is saved is neither read nor written. For looking at the opening again and again
 const FRESH=/[?&]chest=fresh\b/.test(location.search);
