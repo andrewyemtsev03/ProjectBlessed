@@ -10,11 +10,14 @@ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=(
 const HOME=[-9.4,-5.2,.62]/* where no place says better: before the arch of the shrine */,DEEP=15/* how things fall into an abyss */;
 const GROWN=BODY.SIZE?1:SIZE/* a body that has not grown yet is drawn as large as the rules have him */;
 
+/* he is so tall that his arch reaches up to where the bars of the others are: his own lies at the foot of the picture, over the names of the weapons, and what is said stands above it */
+const LOW='#fight #foe{top:auto;bottom:98px;width:min(620px,100vw - 2*var(--orb,200px) - 70px);margin-left:0;transform:translateX(-50%)}body #fight #say{top:auto;bottom:172px}@media(max-width:1500px){#fight #foe{bottom:114px}body #fight #say{bottom:188px}}@media(max-width:1150px){#fight #foe{bottom:142px}body #fight.vitals #say{bottom:216px}}';
+
 /* ---- his body and his lamps ---- */
 let light=null;
 // the night turned to day: what floods out of him also comes back from brick, glass and rain all round. One wide soft lamp stands for that, his own two throw the shadows. And one that goes where the fire breaks out: along the jets, under a blow that throws sparks
 const far=()=>new THREE.Object3D(),day=far(),blaze=far(),DAY={kind:'steady',pos:[0,-90,0],on:day,each:1,shadow:false,air:false,color:[1,.62,.30],power:1e-3,full:37,radius:.7,range:20,body:[0,0,0],fight:'foe'},BLAZE={kind:'steady',pos:[0,-90,0],on:blaze,each:1,shadow:false,air:true,color:[1,.45,.14],power:1e-3,full:60,radius:.5,range:13,body:[0,0,0],fight:'foe'};
-export async function cast({ctx,place}){if(place.home){Object.assign(HOME,place.home);stage.spots=place.spots;stage.closed=true}const [d,l]=await Promise.all([BODY.createLastDoor({assets:ctx.assets}),lightOf('door')]);light=l;stage.enemy=d;stage.real.enemy=true;stage.size=1;if(GROWN!==1)d.root.scale.setScalar(GROWN);return[...d.lamps.map(q=>({...q,fight:'foe'})),DAY,BLAZE]/* he turns them up and down himself */}
+export async function cast({ctx,place}){{const s=document.createElement('style');s.textContent=LOW;document.head.append(s)}if(place.home){Object.assign(HOME,place.home);stage.spots=place.spots;stage.closed=true}const [d,l]=await Promise.all([BODY.createLastDoor({assets:ctx.assets}),lightOf('door')]);light=l;stage.enemy=d;stage.real.enemy=true;stage.size=1;if(GROWN!==1)d.root.scale.setScalar(GROWN);return[...d.lamps.map(q=>({...q,fight:'foe'})),DAY,BLAZE]/* he turns them up and down himself */}
 export const enter=w=>{const d=stage.enemy;d.enter(w);prime(w,d.root);w.solid.add(day,blaze);stage.shine=light(w,d);if(w.g)(w.wait??=[]).push(there('../gpu/foes/door-fx.js').then(ok=>ok&&import('../gpu/foes/door-fx.js')).then(m=>{if(!m)return;w.doorFx=new m.DoorFX(w,d);return w.doorFx.load()}))};
 
 // what is said of each thing he does, the first time
@@ -44,7 +47,7 @@ export class Mind extends Foe{
  say(k,a,b,t){if(this.told['door_'+k])return;this.told['door_'+k]=1;this.hud.caption(a,b,t)}
 
  /* ---- being hit ---- */
- targets(){const f=this.f,o=this.body.at||{x:0,z:0}/* he weighs something: the gate one sees comes after him by up to .62 m, but for a blow. Steel meets what one sees */;return this.m.parts().map(q=>({id:q.id,x:q.x+o.x,y:f.y,z:q.z+o.z,r:q.r,h:q.h,hp:f.hp,open:false,hurt:b=>this.met(b),burn:d=>this.afire(d,q.id),parried:s=>this.parried(s)}))}
+ targets(){const f=this.f,o=this.body.at||{x:0,z:0}/* he weighs something: the gate one sees comes after him by up to .62 m, but for a blow. Steel meets what one sees */;return this.m.parts().map(q=>({id:q.id,one:'door'/* weapons.js: single */,x:q.x+o.x,y:f.y,z:q.z+o.z,r:q.r,h:q.h,hp:f.hp,open:false,hurt:b=>this.met(b),burn:d=>this.afire(d,q.id),parried:s=>this.parried(s)}))}
  // he is one piece of oak: a stroke that goes through more of him is still one stroke
  met(b){const s=this.stroke;if(s&&b.strike&&s.of===b.strike&&this.clock-s.t<.5)return;this.stroke={of:b.strike,t:this.clock};this.weight=b.weight??1;this.suffer(b)}
  suffer(b){const q=.45+.55*(b.weight??1),[x,z]=b.way;this.hurt(b.dmg,x*q,z*q);this.cut(V(b.p[0],this.pos.y+this.mid(),b.p[2]),b.way,b.crit,b.strike?.dir??1)}
@@ -157,7 +160,7 @@ export class Mind extends Foe{
   if(soft){this.body.surge=Math.max(this.body.surge,.8);this.body.blow=Math.max(this.body.blow,.6)}X.cam.shake=Math.max(X.cam.shake,crit?.62:soft?.55:.32);X.cam.fv-=crit?16:soft?14:7;this.snd.struck?.({x:p.x,z:p.z,crit,soft,dir:this.F.sw?.dir})}
  show(raw,dt){const f=this.f,m=this.m,X=this.fx,Q=this.Q;stage.shine?.step(raw>0?dt:0);this.day0=(this.day0||0)*Math.exp(-raw*2.4);if(Q?.shakes){Q.shakes=0;X.cam.shake=Math.max(X.cam.shake,1.7);X.cam.fv+=20;X.jolt(0,1,22);this.day0=1.2;this.wind(1.2,22)}if(this.iced)return;this.hud.burn(f.dead?0:m.soft?1:0);if(dt<=0)return;if(Q){Q.signs(m);Q.step(dt,m,this.body);return}
   /* the old renderer: the nearest danger, as with every other enemy */const q=f.dead?null:m.zones.find(q=>q.dmg&&q.mine&&m.t<q.at),p=q&&cl((m.t-q.born)/Math.max(.1,q.at-q.born));X.mark(q&&q.kind!=='spot'?{x:q.x,y:f.y,z:q.z,face:q.face,r:q.r,R:q.R,p,...(q.kind==='lane'?{half:q.half}:{a:q.a,b:q.b})}:null);const o=f.dead?null:m.zones.find(q=>q.kind==='spot'&&!q.run&&m.t<q.at);X.tell(o?{x:o.x,y:f.y,z:o.z,R:o.R,p:cl((m.t-o.born)/Math.max(.1,o.at-o.born))}:null)}
- crown(){const f=this.f,h=this.m.down>.4?2:(this.body.height||4)*GROWN;return{x:f.x,z:f.z,top:f.y+h*.8,low:f.y+h*.4,r:1}/* his face is what he holds shut: the bar may stand before the point of the arch */}
+ crown(){const f=this.f,h=this.m.down>.4?2:(this.body.height||4)*GROWN;return{x:f.x,z:f.z,top:f.y+h,low:f.y+h*.4,r:1}}
  bulk(){const f=this.f,b=this.body,lies=this.m.down>.4;return{parts:(lies?[1.2,3.2,5.2].map(w=>[0,w,1.6]):[-1.2,0,1.2].map(u=>[u,0,1])).map(([u,w,r])=>{const [x,z]=this.out(u,w);return{x,y:f.y,z,r,h:lies?1.5:6.4}}),see:.94,alive:!f.dead||!f.under&&b.tipA<.5}}
  lamps(){const f=this.f,b=this.body,L=this.mine??=[day,blaze].map(o=>this.world.lamps.find(q=>q.on===o)),[l,h]=L,w=cl((b.open-.12)/.5)*(b.lit??1)*(f.dead||this.m.down>.4?0:1)/* on his face he lies on his own light */,put=(o,q,up,x,y,z)=>{q.up=up<.02?0:up;o.position.set(x,q.up?y:-90,z);o.updateMatrixWorld(true)};this.lum=(this.lum||0)+(Math.max(w*(.8+.5*Math.min(1,b.surge)),(b.beam.strength||0)*1.25,this.day0||0,f.dead?0:[0,.09,.26][this.m.phase]*(.9+.1*Math.sin(this.m.t*7)))-(this.lum||0))*.35;const [x,z]=this.out(0,2.7);put(day,l,this.lum,x,f.y+5,z);const B=this.Q?.blaze;put(blaze,h,B?.k||0,B?.x||0,B?.y||0,B?.z||0);return L}
 }
