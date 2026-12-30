@@ -21,7 +21,7 @@ export const MOVES={
  sword_wheel:{by:1.4,weight:1.7,stop:.06,walk:[.7,.9],leap:{least:0,most:1.4,from:.12,to:.48,stand:1.25},round:true,thick:.30,trail:{steel:true,arc:.16,from:.18,to:.60},shake:.6},
  dagger_needles:{by:.62,last:2.1,stabs:[.115,.215,.315,.515],deep:[2.5,.50],weight:1.1,stop:.035,walk:[.35,.9],leap:{least:.9,most:2.4,stand:.62,to:.54,/* not one glide: a long step in, a shuffle with each stab, a lunge with the last. [when, share of the way] */steps:[[0,0],[.105,.50],[.135,.52],[.205,.62],[.235,.64],[.305,.74],[.43,.80],[.525,1]],/* the three have thrown them back: the lunge goes after whoever is next in line, so many metres more at most */after:[.43,1.05]},thick:.34,trail:{steel:true},shake:.45},
  sword_ebb:{by:1.5,weight:1.8,stop:.05,walk:[.1,.9],leap:{least:.15,most:1.2,from:0,to:.15,stand:1.2},kick:[2.4,.31,-.015],flies:true,thick:.36,round:true,trail:{steel:true,arc:.22,from:.165,to:.455},shake:.55},
- gun_gut:{by:1.6,weight:2.8,stop:.14,walk:[.3,.9],leap:{least:0,most:1.9,from:.02,to:.27,stand:.92},kick:[1.25,.26,.02],fan:{range:1.15,full:2.0,wider:-8,edge:.7},shake:1},
+ gun_gut:{by:1.6,weight:2.8,stop:.14,walk:[.3,.9],leap:{least:0,most:1.9,from:.02,to:.27,stand:.92},kick:[1.25,.26,.02],fan:{range:1.15,full:1.6,wider:-13,edge:.8},shake:1},
  dagger_flood:{by:3.4,weight:2.4,stop:.12,walk:[0,.9],leap:{least:2.6,most:6.2,from:.13,to:.46,stand:1.0,through:1.0},lane:{wide:.8,ahead:1.35},trail:{steel:true},shake:.8,loads:.45}};
 // which one follows out of whose blow
 export const NEXT={'sword>gun':'gun_drop','gun>sword':'sword_lance','sword>sword':'sword_wheel','sword>dagger':'dagger_needles','dagger>sword':'sword_ebb'};
