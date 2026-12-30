@@ -1,6 +1,6 @@
 // WHAT IS LEFT OF HIM, AS PLAIN NUMBERS: from what is already broken and where the blow lands to the loose bones thrown.js throws.
 //   pieces are written in the resting model (metres, his left +X); assemble() puts them where his bones are now
-import {snap} from './bone-cut.js';
+import {snap} from './bone-cut.js';import {SIZE} from './skeleton-rig.js';
 const M=([x,y,z],k)=>[x*k,y,z],S=[['Left',1],['Right',-1]];
 const P={hip:[.100,.909,-.035],knee:[.111,.529,-.042],ankle:[.128,.088,-.052],arm:[.174,1.397,.016],elbow:[.298,1.149,-.021],wrist:[.439,.918,-.021],loin:[0,1.03,-.070],neck:[0,1.55,0],collar:[0,1.42,.050]};
 // one piece: bones and frags it is drawn of (frags with a dot or a name of the cage), points [bone it hangs on, where, radius, weight]
@@ -27,5 +27,5 @@ export function pieces({has,off=new Set(),cut=new Set(),jaw=false}){const L=[],J
 // the rig thrown.js wants. place(bone,at) gives where a spot of the resting model is now, on that bone
 /* which of his bones a spot hangs on: a joint on the bone that turns in it, everything else on the bone the piece is of */const HANGS={loin:'Spine',neck:'Head',collar:'Spine2',arm:'Arm',elbow:'ForeArm',wrist:'Hand',hip:'UpLeg',knee:'Leg',ankle:'Foot'},OWN={Chest:'Spine2',breast:'Spine2',LeftHigh:'Spine2',LeftLow:'Spine2',RightHigh:'Spine2',RightLow:'Spine2'};
 export const hangs=(id,x)=>{for(const k in HANGS)if(P[k].every((v,i)=>Math.abs((i?x[i]:Math.abs(x[i]))-v)<1e-6))return(x[0]>0?'Left':x[0]<0?'Right':'')+HANGS[k];return OWN[id]||id.replace(/\.(near|far)$/,'')};
-export function assemble({L,J=[]},place){const r=[],m=[],seg=[],sticks=[],points=[],parts=[],at=new Map();L.forEach((p,s)=>{const from=r.length;at.set(p.id,{from,p});p.pts.forEach(([x,R,w],i)=>{r.push(R);m.push(w);seg.push(s);points.push(...place(hangs(p.id,x),x));for(let j=0;j<i;j++)sticks.push([from+j,from+i])});parts.push({id:p.id,bones:p.bones,at:from,n:p.pts.length})});
+export function assemble({L,J=[]},place){const r=[],m=[],seg=[],sticks=[],points=[],parts=[],at=new Map();L.forEach((p,s)=>{const from=r.length;at.set(p.id,{from,p});p.pts.forEach(([x,R,w],i)=>{r.push(R*SIZE);m.push(w);seg.push(s);points.push(...place(hangs(p.id,x),x));for(let j=0;j<i;j++)sticks.push([from+j,from+i])});parts.push({id:p.id,bones:p.bones,at:from,n:p.pts.length})});
  const find=(id,x)=>{const {from,p}=at.get(id),i=p.pts.findIndex(q=>q[0].every((v,k)=>Math.abs(v-x[k])<1e-6));if(i<0)throw Error('bone-rig: '+id+' has no such joint');return from+i},joints=J.map(j=>[find(j.a,j.at),find(j.b,j.at),j.hold]);return{rig:{r,m,seg,sticks,joints,parts},points,parts}}

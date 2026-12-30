@@ -19,11 +19,11 @@ export const KNOCKBACK={
   {share:15,metres:31},
   {share:40,metres:37}],         //  no hit throws farther than this
  light:[                         // the same for those who are nothing but old bones (light in their targets: the frozen dead). How far the blow that kills one throws him; one he lives through only staggers him (bone-hits.js). By the table above they flew out of the picture
-  {share:.012,metres:0},{share:.04,metres:1.5},{share:.12,metres:3},
-  {share:.28,metres:4},          //  a dagger
-  {share:.72,metres:5.2},        //  the longsword: two of its strokes, and the second throws him so far
-  {share:1.44,metres:6.6},       //  the thorn-iron, or a sword that struck well
-  {share:4.1,metres:9.5}],        //  its full charge, the Giant's Bone, the Stomp: the farthest there is
+  {share:.012,metres:0},{share:.04,metres:1.65},{share:.12,metres:3.3},// (a tenth farther since they are a tenth bigger: skeleton-rig.js, SIZE)
+  {share:.28,metres:4.4},         //  a dagger
+  {share:.72,metres:5.7},        //  the longsword: two of its strokes, and the second throws him so far
+  {share:1.44,metres:7.25},      //  the thorn-iron, or a sword that struck well
+  {share:4.1,metres:10}],          //  its full charge, the Giant's Bone, the Stomp: the farthest there is
  aside:.3,                       // they go the way the blade went, and so much of it leads away from the hero besides
  finish:4,                       // whoever dies of a hit flies at least so far, however little it took
  thrown:1.9,                     // from so many metres on he is off his feet; below he staggers and keeps them

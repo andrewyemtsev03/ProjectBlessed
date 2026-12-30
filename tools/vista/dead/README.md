@@ -16,10 +16,10 @@ The owner's rule: **if one hit kills it, it is thrown very far. If it takes two,
 
 | Last blow | Share | Asked | Comes to lie, with the slide (level ground) |
 |---|---|---|---|
-| Dagger, torch | .34, .42 | 4.3, 4.5 m | 5.1, 5.6 m |
-| Longsword, critical | .74, 1.3 | 5.3, 6.4 m | 6.4, 7.5 m |
-| Thorn-iron, tap to bury | 1.5 to 2.8 | 6.6 to 8.4 m | 7.7 to 9 m |
-| Full charge | 4.1 and more | 9.5 m, never more | 10.7 m |
+| Dagger, torch | .34, .42 | 4.7, 5.0 m | 5.9, 6.1 m |
+| Longsword, critical | .74, 1.3 | 5.8, 7.1 m | 7.0, 7.8 m |
+| Thorn-iron, tap to bury | 1.5 to 2.8 | 7.3 to 9 m | 8.2 to 9.9 m |
+| Full charge | 4.1 and more | 10 m, never more | 10.8 m |
 
 ## How many blows he takes
 
@@ -43,6 +43,8 @@ The owner's rule: **if one hit kills it, it is thrown very far. If it takes two,
 **The first blow** breaks what it meets off him for good. A heavy one (`weight` .75 and more, and two fifths of his health) always takes the ribs of one side in one piece, mostly the forearm with its hand too, now and then the jaw: they go up out of the dust, over and over, and are clear of him already while the picture holds (`lead` in `loses`). A light one takes a rib, a hand or nothing. So one sees from the game's camera what is gone; and he is driven back, steps and catches himself, never twice running the same way. **The last** takes him apart from where he was struck. All of it, with its numbers (`HITS`), is `js/bone-hits.js`.
 
 A body that flies into another does 20 to him (`HITS.bowl`): it breaks a whole one and ends one who is broken already. They are thrown **the way the blade really goes** as it meets them (`b.goes`, written by `js/weapons.js` from the blade itself), with a little of it away from the hero (`aside`). A cut from above and a thrust throw straight away from him. An enemy asks for both with `light:true` on its targets (what bursts up and out of a point, like the Hook's slam, throws each away from that point, also towards the hero); the Wheels do not, and are thrown as before.
+
+**How big they are** is one number, `SIZE` in `js/skeleton-rig.js` (1.1). The body, broken bones, how thick they are to the ground, where and how high he is met follow it by themselves. In metres beside it, to be changed with it: `near`, `apart`, `reach`, `step` in `DEAD`, `back` in `HITS`, `light` in `KNOCKBACK` (its last line stays at 10 m, or he leaves the picture).
 
 Three of the horde stand on the bridge from the first moment and after every restart (`DEAD.bridge`: metres along and across it). They belong to the thirty.
 

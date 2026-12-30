@@ -20,7 +20,7 @@ export const BODY={turns:7,        // how often the distances are set right in e
  slump:{under:.6,over:1,limbs:[1.5,80,.15,.5],whole:[0,80,.4,1],sinks:8},bits:{part:.35,under:1,over:1.8,limbs:[1.5,80,.1,.4],whole:[4,80,.05,.4]},// how he goes limp, each piece of him that still hangs together by itself. Its clock runs while it touches something and goes no faster than under (m/s), and starts again when it goes faster than over. By that clock: how much of its speed is lost in a second, [at first, at last, from, to]: by the limbs, in the joints; and by the piece as one, later, so that what tips over an edge still falls. bits: the same for a bone or two that broke off, less than that part of him: they roll less far
  crawl:[3,.003],                   // and by so little once he has come down and is slower than that (m/s): or he would creep up the stones he lies against
  edge:1,                           // slower than that (m/s), a piece of him that has come down does not climb a stone: it leans on its edge
- lies:[.4,.012,.15,2],              // limp for so long (its clock again, of the piece that is last), and no point of him has got farther than that in so many seconds: he lies. And in any case after the last
+ lies:[.4,.02,.15,1.7],             // limp for so long (its clock again, of the piece that is last), and no point of him has got farther than that in so many seconds: he lies. And in any case after the last
  deep:-11,                         // below that nobody sees it any more
  bowl:[3.2,.42]};                  // so fast it still knocks somebody down, and so wide it is
 const B0=BODY,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
