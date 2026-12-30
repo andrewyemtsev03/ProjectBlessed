@@ -2,7 +2,7 @@
 // Whether it has given already, and whether the gift was saved, only the bag knows (inventory-fight.js: grantWeapon, claimed). If that says no, the lid stays shut and says why.
 // What one sees and hears of the opening is js/shrine-chest-show.js: it begins when the gift is saved, and nothing waits for it.
 import {make} from './shrine-chest-show.js';
-import {goldChest,OPEN,POSTS} from './shrine-chest-model.js';
+import {goldChest,OPEN,POSTS} from './shrine-chest-model.js';import {HeroOpens} from './hero-open.js';
 const REWARD='pistol',ID='shrine-path-01';
 // Where it stands, metres: on the shoulder between the cold brazier and the bridge, in sight from where the Frozen Dead are met, its back to the boulder, the way past it before it (tools/vista/chest/gold/ways.mjs). Its face to the camera, tilted as the snow lies there.
 // It is 13.7 from the middle of the dead (fight-dead.js: lair), and they let go of whoever is more than 15.2 away (leash): whoever is near enough to open it is still theirs
@@ -40,17 +40,17 @@ export async function mountChest(assets,place){
   show.enter(world);
   // posts, so that nobody and nothing thrown goes through it
   for(const [u,v,q] of POSTS)world.place.solids.push([X+u*Math.cos(YAW)+v*Math.sin(YAW),Z-u*Math.sin(YAW)+v*Math.cos(YAW),q]);
-  const tick=interaction(show,Y);
+  const tick=interaction(show,Y,new HeroOpens({root,lid,show,yaw:YAW}));
   world.place.update=function(t,dt,w){update?.call(this,t,dt,w);tick(dt)};
  };
 }
 
-function interaction(show,y){
+function interaction(show,y,hero){
  const ASK='U  \u00b7  Open the golden chest';
- let opened=false,told=0,put=!FRESH;
+ let opened=false,told=0,put=!FRESH,gift=null;/* his already, and the lid still shut: he has his hands on it (hero-open.js), or was struck before it gave. Then U is there again, and gives nothing more */
  function open(saved){
   opened=true;
-  show.begin(saved?null:window.ARMS.bag.hands.things.findLast(t=>t.chest===ID),saved);
+  show.begin(saved?null:gift,saved);
   prompt.remove();
   removeEventListener('keydown',press);
  }
@@ -64,7 +64,7 @@ function interaction(show,y){
  function available(){
   const f=window.FIGHT,a=window.ARMS,b=a?.bag;
   if(!f?.ready||!b?.restored)return false;
-  if(b.claimed(ID)){open(true);return false}
+  if(b.claimed(ID)&&!gift){open(true);return false}
   const p=f.pos,d=a.wield?.down;
   return f.input.live&&f.rig.mode==='game'&&!f.paused&&!window.SHEET?.on&&f.hp>0&&!f.fallen&&!f.out&&
    f.state==='free'&&!f.tow&&!f.tugged&&f.stop<=0&&!f.input.fresh&&!f.input.act&&!f.input.again&&
@@ -75,7 +75,7 @@ function interaction(show,y){
  function press(e){
   if(e.code!=='KeyU'||e.repeat||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||prompt.hidden||!available())return;
   const bag=window.ARMS.bag;
-  if(bag.grantWeapon(REWARD,ID)===true){open(false);return}
+  if(gift||bag.grantWeapon(REWARD,ID)===true){gift??=bag.hands.things.findLast(t=>t.chest===ID)||{id:REWARD};if(!hero.begin(()=>open(false)))open(false);return}
   // shut, and nothing taken: he can try again
   prompt.textContent=bag.room?'The latch is stuck fast':'Your bag is full';told=2.2;show.refuse(told);sound('clink',{g:.4,r:.9});
  }
