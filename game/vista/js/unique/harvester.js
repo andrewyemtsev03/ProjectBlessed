@@ -1,7 +1,8 @@
 // THE CHAOS HARVESTER, a Unique for both hands: every blow of it calls Death, who does the same a moment later behind the hero, far larger. gpu-fight.html?enemy=dead&arsenal=1&hold=harvester
 //   recruit(json) prepare(F) equip(A)   as in arsenal.js, which calls them, so all of it exists only with ?arsenal=1
 // The hero's own cut is an ordinary strike of weapons.js. Death's is a second blow with its own damage (REAP), reckoned here: it goes round with his blade, and whoever it passes is struck once. Figure: harvester-death.js. Air and ground: harvester-fx.js
-import {Death,LATE} from './harvester-death.js';import {HarvestFx} from './harvester-fx.js';
+// Nothing is imported at the head: arsenal.js waits for this file, and must never wait for itself
+let LATE=.1;
 export const ID='harvester',HELD=new URLSearchParams(location.search).get('hold')===ID;
 // by the number of the blow: damage of Death, metres, half its arc in radians
 //   lane: he does not go round but comes down, on everyone in a strip so wide to either side, and throws them out to both sides
@@ -13,7 +14,7 @@ export async function prepare(F){const h=F.hero;if(!h.film.harvest_1){const M=aw
  const {ITEMS}=await import('../held.js'),{CHAOS}=await import('../maw-fx.js'),T=(await import('three')).TSL;
  // at rest the edges only smoulder; H.heat wakes them
  const heat=T?.uniform(.35);ITEMS[ID]??={url:'assets/harvester/scythe.glb',base:.50,tip:1.24,two:true,left:.42,o:{snow:.04,glaze:0,porous:0,film:.08,vary:.12,ground:false,...(F.V.r.isWebGPURenderer?{paint:({al,em,N,Vw,PN,n3,s})=>{const {vec3,smoothstep,dot}=T,b=vec3(...CHAOS.body),h=vec3(...CHAOS.hot),iron=smoothstep(.62,.84,PN.y).mul(smoothstep(.10,.26,PN.x)).toVar(),n=n3(PN.mul(5).add(vec3(0,s.time.mul(-.35),0))).r.toVar(),f=dot(N,Vw).abs().oneMinus();em.addAssign(b.mul(f.mul(f).mul(1.1).add(n.mul(.22))).add(h.mul(smoothstep(.52,.78,n.add(f.mul(.35)))).mul(.30)).mul(iron).mul(heat))}}:{})}};ITEMS[ID].heat=heat}
-export async function equip(A){const F=A.F;if(!F.V.r.isWebGPURenderer)return null;const [death,fx]=await Promise.all([Death.load(F),HarvestFx.load(F.world,(x,z)=>F.arena.y(x,z))]),K=new Harvester(A,death,fx);K.heat=(await import('../held.js')).ITEMS[ID].heat;if(HELD)A.give('r',ID);A.harvester=K;return K}
+export async function equip(A){const F=A.F;if(!F.V.r.isWebGPURenderer)return null;const [{Death,LATE:late},{HarvestFx}]=await Promise.all([import('./harvester-death.js'),import('./harvester-fx.js')]);LATE=late;const [death,fx]=await Promise.all([Death.load(F),HarvestFx.load(F.world,(x,z)=>F.arena.y(x,z))]),K=new Harvester(A,death,fx);K.heat=(await import('../held.js')).ITEMS[ID].heat;if(HELD)A.give('r',ID);A.harvester=K;return K}
 
 const R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const FORMS=.24,SLOW=.55/* before the great turn he gathers for as long as the hero does */,STAYS=.60,GOES=.55;

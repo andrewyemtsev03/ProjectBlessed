@@ -4,8 +4,8 @@
 //   recruit(json)     the weapon into what was read from weapons.json, before anybody makes a kit of it (fight-arms.js, inventory-fight.js)
 //   prepare(F)        what has to be there before the kit is made: the clip in his bones
 //   equip(A)          once he holds it: the rules, the chain and the effects (hook.js), and the words that say what to press
-import * as Harvest from './harvester.js';
 export const ARSENAL=new URLSearchParams(location.search).get('arsenal')==='1';
+const Harvest=ARSENAL?await import('./harvester.js'):null;
 export const HOOK='widowhook',HOLDS={l:HOOK,r:'longsword'};
 // where what he has is written down: the browser's own store, or in a trial a slip of paper that is thrown away
 const slip=new Map();
