@@ -5,6 +5,7 @@ struct Frost{w:vec4f,v:vec4f,k:vec4f,c:array<vec4f,8>,o:vec4f,f:array<Foe,16>}//
 @bind var<uniform> A:Frost;
 const EACH=720u;// shards kept for each (frost-bind.js), of them
 const DUST=440u;// from here on ice dust
+const HANG=48u;// icicles for each (frost-bind.js)
 const HOLD=.055;// so long the ice stands cracked before it flies apart (frost-bind.js, fight-dead.js)
 fn h31(p:vec3f)->f32{var q=fract(p*vec3f(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.x+q.y)*q.z);}
 fn h33(p:vec3f)->vec3f{var q=fract(p*vec3f(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yxx)*q.zyx);}
