@@ -1,0 +1,6 @@
+// Before every mesh three asks each picture and sampler it is bound to whether it has changed, and keeps books about it: about a hundred and eighty meshes with some twenty-five each, sixty times a second and more.
+// Nearly always the answer is no. Here that is found out with two comparisons a picture, the same two three makes; only if one of them did change does three's own way run, whole. The numbers of a mesh go to the card as ever.
+export function lean(r){const B=r._bindings,slow=B?._update;if(!slow)return;const kinds=new WeakMap();
+ const sort=G=>{const o={t:[],u:[],ok:true};for(const b of G.bindings){if(b.isStorageBuffer||b.isSampledTexture&&b.store||b.isSampler&&!b.textureNode)o.ok=false;else if(b.isUniformBuffer)o.u.push(b);else if(b.isSampler)o.t.push(b);else o.ok=false}kinds.set(G,o);return o};
+ B._update=function(G,all){const k=kinds.get(G)||sort(G);if(!k.ok)return slow.call(this,G,all);const T=k.t;for(let i=0;i<T.length;i++){const b=T[i],t=b.textureNode.value;if(b._texture!==t||b.version!==t.version||t.isStorageTexture)return slow.call(this,G,all)}
+  for(const b of k.u)if(this.nodes.updateGroup(b)!==false){if(b.update())this.backend.updateBinding(b);if(b.updateRanges.length>0)b.clearUpdateRanges()}}}
