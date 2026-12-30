@@ -36,6 +36,6 @@ export class Limbs{
 // what a thing in the shadow maps is made of, or null: then it is drawn whole, as ever. P: its corners, three numbers each
 export function piecesOf(o){if(o.ball){const b=o.ball,x=new Pieces(o.kind==='many'?o.copies:1);return o.kind==='many'?{x,copies:true,lay:()=>x.many(o.m.userData.matA.array,o.m.matrixWorld,b)}:{x,lay:()=>x.one(o.m.matrixWorld,b),whole:o.count}}
  if(o.strips){const {rows,step,wide}=o.strips,x=new Pieces(rows.length,step);return{x,lay:t=>x.strips(t.image.data,t.image.width,rows,wide)}}
- const bent=o.kind==='own'&&o.src?.geometry.attributes.position.bent;if(bent&&o.src.geometry.index.count===o.count){const x=new Limbs(bent.rest,o.src.geometry.index.array);return{x,index:x.index,lay:()=>x.now(bent.f,o.m.matrixWorld)}}return null}
+ const bent=o.kind==='own'&&o.src?.geometry?.attributes.position.bent;if(bent&&o.src.geometry.index.count===o.count){const x=new Limbs(bent.rest,o.src.geometry.index.array);return{x,index:x.index,lay:()=>x.now(bent.f,o.m.matrixWorld)}}return null}
 // the ribbons of one mesh, one after the other in its list of triangles, each as long as the next
 export function stripsOf(G){const I=G.index.array,a=G.attributes.aR,p=G.attributes.position,rows=[];let step=0,at=0;for(let i=0;i<=I.length;i++){const r=i<I.length?a.getX(I[i]):-1;if(i&&r!==a.getX(I[i-1])){if(step&&i-at!==step)return null;step=i-at;at=i}if(i<I.length&&at===i)rows.push(Math.round(r))}let wide=0;for(let i=0;i<p.count;i++)wide=Math.max(wide,Math.abs(p.getX(i)));return{rows,step,wide}}
