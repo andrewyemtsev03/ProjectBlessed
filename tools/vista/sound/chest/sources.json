@@ -1,0 +1,5 @@
+{
+ "latch": {"item": "SSE_Library_DOORS", "file": "HARDWARE/DOORHdwr_Short door latch_CS_USC.wav"},
+ "coins": {"item": "Red_Library_Foley_Props_1", "file": "R15-81-Metal Clanking Coins.wav"},
+ "big": {"item": "Designers-Choice-Collection-Objects", "file": "OBJECTS/COIN/OBJCoin_Large, Drop, Spin_Nicholas Judy_TDC.flac"}
+}
