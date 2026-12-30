@@ -1,8 +1,8 @@
 // The two blows, looked at: every scene is set up by hand and stepped picture by picture from the game's own camera (or closer), so it is the same however busy the card is.
-//   node tools/vista/dead/hits.mjs --only front,left --out folder [--strip] [--film] [--dist 6] [--size 1280x720] [--tier High] [--at .1,.2] [--seed 3: the same dice each time] [--query more]
+//   node tools/vista/dead/hits.mjs --only front,left --out folder [--strip] [--film] [--dist 6] [--size 1280x720] [--tier High] [--at .1,.2] [--seed 3: the same dice each time] [--query more] [--old folder: with the files in it instead of the game's own, for before and after]
 //   --strip   one sheet per scene: a picture at every moment of --at (seconds), cut out round the skeleton (--crop wide, --crop 0: all of it)
 //   --film    <scene>.json: the scene at full speed, and its blows at a quarter; one or two scenes a call. Then --join front,left --to film.mp4 puts them one after the other (needs no page)
-import {dead} from './lib.mjs';import {writeFileSync,readFileSync,mkdirSync} from 'node:fs';import {fileURLToPath as F} from 'node:url';import sharp from 'sharp';
+import {dead} from './lib.mjs';import {writeFileSync,readFileSync,readdirSync,mkdirSync} from 'node:fs';import {fileURLToPath as F} from 'node:url';import sharp from 'sharp';
 const A=process.argv.slice(2),o={size:'1280x720',tier:'High',out:F(new URL('shots',import.meta.url)),crop:420,mbps:14,fps:60};for(let i=0;i<A.length;i++)if(A[i].startsWith('--'))o[A[i].slice(2)]=A[i+1]===undefined||A[i+1].startsWith('--')?true:A[++i];mkdirSync(o.out,{recursive:true});
 // foes: [where from him, degrees; how far; which way he looks, degrees from looking at the hero]. does: [second, hand]. at: where he stands and which way he looks
 const P=[.6,.35],B=[.6,.45],G=[-4.4,-2.8],sc=(name,text,foes,does,more={})=>({name,text,foes,does,at:P,face:1.01,secs:2.4,arms:'longsword',...more});
@@ -19,14 +19,17 @@ export const SCENES=[
  sc('torch','Torch',[[0,1.35,0]],[[.10,'l'],[.75,'l'],[1.4,'l']],{secs:4}),
  sc('gun','Cinder Maw',[[-14,1.6,0],[14,3.6,0]],[[.10,'l'],[1.7,'l']],{arms:'pistol',secs:3.6}),
  // sword and gun, one after the other (hero-chain.js)
- sc('drop','Sword, the gun from above, the last cut',[[-22,1.5,20],[4,1.9,0],[30,1.6,-20]],[[.10,'r'],[.45,'l'],[1.25,'r']],{arms:'pistol',secs:3.8,at:G,face:.9,slow:2}),
- sc('wheel','Gun, the round cut, both barrels',[[-24,1.7,20],[26,1.8,0],[180,1.6,0]],[[.10,'l'],[.55,'r'],[1.25,'l']],{arms:'pistol',secs:3.8,at:G,face:.9,slow:2}),
+ sc('drop','Sword, then the gun from above',[[-22,1.5,20],[4,1.9,0],[30,1.6,-20]],[[.10,'r'],[.45,'l']],{arms:'pistol',secs:3.8,at:G,face:.9,slow:2}),
+ sc('lance','Gun, then the lunge through them',[[-6,2.6,0],[5,3.9,0],[-4,5.0,0]],[[.10,'l'],[.55,'r']],{arms:'pistol',secs:3.8,at:G,face:.9,slow:2}),
+ sc('wheel','Two swords: the round cut',[[-30,1.6,20],[28,1.6,0],[178,1.6,0]],[[.10,'r'],[.45,'l']],{arms:'swords',secs:3.4,at:G,face:.9,slow:1.6}),
  // these want --query arsenal=1. The third number: how long the button is held
  sc('hookswing','The Widow\u2019s Hook, swung',[[-30,3.2,0],[0,3.6,10],[30,3.2,0]],[[.10,'l'],[1.5,'l']],{arms:'widowhook',secs:3.6,at:G,face:.9,wind:.1}),
  sc('hookhaul','The Widow\u2019s Hook: hauled, and slammed',[[-14,4.6,0],[2,4.2,10],[18,4.8,0]],[[.10,'l',.45],[1.9,'r']],{arms:'widowhook',secs:4.4,at:G,face:.9,slow:1.2}),
  sc('hookhurt','The Widow\u2019s Hook: a broken one, hauled',[[-8,3.4,0],[10,3.6,0]],[[.10,'l'],[1.5,'l',.45]],{arms:'widowhook',secs:6,at:G,face:.9,slow:1.2}),
  sc('scythe','The Chaos Harvester',[[-40,2.0,10],[0,2.2,0],[40,2.0,-10],[-20,5.2,0],[22,5.4,0]],[[.10,'l'],[1.5,'l']],{arms:'harvester',secs:4,at:G,face:.9,slow:1.3}),
- sc('scythe4','The Chaos Harvester, full circle',[[0,2.0,0],[90,4.6,0],[-70,4.4,0],[170,4.2,0]],[[.10,'r']],{arms:'harvester',secs:4,at:G,face:.9,slow:1.6}),
+ sc('scythe4','The Chaos Harvester, full circle',[[0,2.0,0],[6,4.6,0],[-168,3.4,0],[170,4.2,0]],[[.10,'r']],{arms:'harvester',secs:4,at:G,face:.9,slow:1.6}),
+ sc('scythe3','The Chaos Harvester: the third, straight down',[[-6,2.4,0],[5,3.9,0],[-3,5.4,0]],[[.10,'l'],[1.05,'l'],[2.0,'l']],{arms:'harvester',secs:4.6,at:G,face:.9,slow:1.3,hp:170}),
+ sc('scytheheld','The Chaos Harvester: Death full grown',[[0,2.2,0],[7,5,0],[-4,7.4,0],[172,4.2,0]],[[.10,'r',2.4]],{arms:'harvester',secs:5.2,at:G,face:.9,wind:2.4,slow:1.4}),
  // relics, the Giant's Bone, fire
  sc('ring','Stagger ring',[[-60,2,0],[20,2,0],[140,2,0]],[[.10,'stagger_ring'],[1.6,'stagger_ring']],{secs:3.2,at:G,face:.9,hp:6}),
  sc('ember','Ember step',[[-8,1.6,0],[8,2.6,0]],[[.10,'ember_step'],[1.4,'ember_step']],{secs:4,at:G,face:.9,hp:9}),
@@ -35,8 +38,8 @@ export const SCENES=[
  sc('ice','Still Heart: frozen, and broken in it',[[-20,1.5,0],[22,1.6,0]],[[.10,'frost_bind'],[1.15,'r']],{secs:3,at:G,face:.9}),
  sc('fire','Burnt to death',[[-15,1.35,0],[15,1.35,0]],[[.10,'lr'],[2.2,'lr']],{arms:'dagger',secs:4,at:G,face:.9,hp:15})];
 if(o.join){/* the scenes one after the other, each at full speed and then its blows at a quarter */const {Muxer,ArrayBufferTarget}=(await import('mp4-muxer')).default??await import('mp4-muxer');let m,n=0;for(const name of o.join.split(',')){const v=JSON.parse(readFileSync(`${o.out}/${name}.json`));m??=new Muxer({target:new ArrayBufferTarget(),video:{codec:'avc',width:v.w,height:v.h},fastStart:'in-memory'});for(const l of v.streams)for(const [t,b] of l)m.addVideoChunkRaw(new Uint8Array(Buffer.from(b,'base64')),t,Math.round(n++*1e6/60),16667,{decoderConfig:{codec:v.codec,codedWidth:v.w,codedHeight:v.h,description:new Uint8Array(Buffer.from(v.desc,'base64'))}})}m.finalize();writeFileSync(o.to,Buffer.from(m.target.buffer));console.log(o.to,(n/60).toFixed(1)+' s',(m.target.buffer.byteLength/1e6).toFixed(1)+' MB');process.exit(0)}
-const g=await dead({size:o.size,tier:o.tier,query:'shake='+(o.shake??1)+(o.query?'&'+o.query:'')}),{p}=g;try{
- await p.evaluate(seed=>{if(seed){let n=seed;window.SEED=k=>n=seed*7919+k*104729;Math.random=()=>{n=(n+0x6D2B79F5)|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}VISTA.hold();document.body.classList.add('bare');Object.assign(DEADBOT.SETS,{pistol:['pistol','longsword'],swords:['longsword','longsword'],widowhook:['widowhook'],harvester:['harvester']});/* no crits here: the scenes are about the ordinary blow */{let n=0;ARMS.hands.rnd=()=>n++%2?Math.random():.99}const c=VISTA.r.domElement,X=window.HITS={c,cam(d){if(d)FIGHT.rig.gd=FIGHT.rig.gdT=d},
+const g=await dead({size:o.size,tier:o.tier,query:'shake='+(o.shake??1)+(o.query?'&'+o.query:''),before:o.old?async p=>{for(const f of readdirSync(o.old))await p.route('**/js/'+f+'*',x=>x.fulfill({contentType:'text/javascript',body:readFileSync(o.old+'/'+f,'utf8')}))}:undefined}),{p}=g;try{
+ await p.evaluate(seed=>{if(seed)window.SEED=k=>DICED(seed*7919+k*104729);VISTA.hold();document.body.classList.add('bare');Object.assign(DEADBOT.SETS,{pistol:['pistol','longsword'],swords:['longsword','longsword'],widowhook:['widowhook'],harvester:['harvester']});/* no crits here: the scenes are about the ordinary blow */{let n=0;ARMS.hands.rnd=()=>n++%2?Math.random():.99}const c=VISTA.r.domElement,X=window.HITS={c,cam(d){if(d)FIGHT.rig.gd=FIGHT.rig.gdT=d},
   async set(s,d){const F=FIGHT,M=F.him,H=ARMS.hands;F.auto=()=>[0,0];F.told={met:1};F.reset(F.spots.again);DEADBOT.arm(s.arms);if(s.does.some(d=>d[1]==='giants_bone')){ARMS.skills.carry('giants_bone');await ARMS.bone.load()}F.pos.set(s.at[0],F.arena.y(...s.at),s.at[1]);F.face=F.turn=s.face;M.mode='hunt';M.next=1e9;M.to=0;F.go('hunt');for(const q of M.all){q.lives=q.stands=false;q.b.hide()}M.all=[];M.up=[];M.left=20;F.log.length=0;
    for(const [deg,r,look] of s.foes){const a=s.face+deg*Math.PI/180;M.rises(F.pos.x+Math.sin(a)*r,F.pos.z+Math.cos(a)*r,0);const q=M.all.at(-1);q.guard=true;q.slack=1e9;q.stands=true;q.cool=99;q.face=a+Math.PI+look*Math.PI/180;q.size=q.b.size=1.1;if(s.hp)q.hp=s.hp;M.go(q,'guard',{fade:0,from:1});q.b.place(q.x,q.y,q.z,q.face);q.b.step(0);M.up.push(q)}
    F.aim.set(F.pos.x+Math.sin(s.face)*3,F.pos.y+.9,F.pos.z+Math.cos(s.face)*3);X.F0=M.all.map(q=>q);for(let i=0;i<(X.warm?40:100);i++){F.hp=100;F.safe=9;X.cam(d);VISTA.frames(1);if(i%6===5)await VISTA.g.d.queue.onSubmittedWorkDone()}X.warm=1;X.s=s;window.SEED?.(s.name.length);X.T=0;X.n=0;X.up=[]},

@@ -5,7 +5,7 @@
 // L, R: his feet if they do not stand: to his left, forward, how high, turned out (degrees). In the air his legs are the clip's (js/hero-chain.js: air)
 const k=(t,y,z,r,s,h,arm,blade,arm2,blade2,L=[.17,.30,0,10],R=[-.20,-.24,0,-32])=>[t,{x:0,y,z,r,s,h,arm,blade,arm2,blade2,L,R}];
 export const COMBO={
- // ---- THE MOVES OF THEIR OWN (js/hero-chain.js): sword and gun, sword and sword, hand after hand. blade of a gun: which way its bore looks. An elevation beyond 90 is over his head and behind him ----
+ // ---- THE MOVES OF THEIR OWN (js/hero-chain.js): sword and gun, sword and sword, the other hand's answer to a plain blow. blade of a gun: which way its bore looks. An elevation beyond 90 is over his head and behind him ----
  // THE DROP, the gun after the sword: down into his knees, and he leaps over them, higher than their heads, turns the gun on what is under him and fires straight down. The kick throws him up once more; he comes down deep, the sword out wide
  gun_drop:{weapon:'pistol',gun:true,tip:.3,torch:.5,fade:.06,len:1.32,dir:1,wind:.26,hit:.38,cut:.42,dodge:.76,flow:.85,move:.88,again:.92,reach:0,air:[.12,.74],lands:.74,raise:[.96,1.28],keys:[
   k(0,   .86,.02,[6,-26,2],[12,-46,4],[10,-6,0],     [-96,-58,.60],[-6,-14],   [-56,-12,.88],[-104,8]),
@@ -21,19 +21,6 @@ export const COMBO={
   k(.79, .54,.02,[32,-4,0],[50,-8,0],[-6,2,0],       [-68,-26,.92],[-42,-34],  [106,0,.96],[116,-2],   [.22,.30,0,14],[-.25,-.28,0,-32]),
   k(.89, .56,.02,[30,-6,0],[46,-12,0],[-4,2,0],      [-66,-32,.90],[-44,-38],  [104,-8,.94],[114,-12], [.22,.30,0,14],[-.25,-.28,0,-32]),
   k(1.32,.89,-.02,[8,-6,0],[16,-8,0],[8,0,0],        [-36,-58,.74],[-4,-44],   [44,-50,.80],[14,12])]},
- // THE REND, the sword's end of it: out of that crouch he runs in low, the point ploughing the ground behind him, and tears it up through them, up to his toes and over his other shoulder
- sword_rend:{weapon:'longsword',gun2:true,torch:.5,fade:.08,len:1.30,dir:1,wind:.32,hit:.44,cut:.50,dodge:.60,flow:.90,move:.93,again:.96,reach:2.5,keys:[
-  k(0,   .62,.02,[26,-10,2],[40,-22,4],[0,0,0],      [-74,-36,.90],[-104,-20], [64,-30,.86],[34,-30]),
-  k(.12, .57,-.04,[24,-34,4],[34,-70,8],[2,14,0],    [-140,-46,.95],[-162,-28],[40,-2,.90],[30,2]),
-  k(.24, .59,.06,[27,-32,4],[40,-64,8],[0,14,0],     [-136,-50,.98],[-158,-24],[34,4,.92],[24,8]),
-  k(.35, .61,.15,[27,-12,0],[38,-34,4],[2,10,0],     [-108,-58,1.0],[-126,-30],[50,0,.92],[44,4]),
-  k(.40, .67,.20,[20,8,0],[24,2,-3],[0,2,0],         [-52,-52,1.0],[-62,-34],  [84,-4,.94],[80,0]),
-  k(.44, .82,.22,[8,20,-4],[4,28,-8],[-6,-4,0],      [0,-16,1.0],[-4,-6],      [112,-8,.95],[108,-4]),
-  k(.48, .92,.18,[-6,26,-6],[-16,42,-10],[-14,-10,0],[44,24,1.0],[50,30],      [128,-14,.95],[124,-10]),
-  k(.53, .94,.13,[-12,28,-6],[-26,50,-11],[-18,-14,0],[82,48,.99],[96,58],    [134,-18,.94],[130,-16]),
-  k(.68, .93,.11,[-12,28,-6],[-27,52,-11],[-16,-14,0],[92,54,.98],[114,70],   [134,-20,.93],[130,-20]),
-  k(.92, .87,.04,[4,14,-2],[4,26,-4],[2,-4,0],       [66,6,.84],[74,40],      [96,-32,.86],[80,-24]),
-  k(1.30,.89,-.02,[8,-8,0],[20,-6,0],[8,0,0],        [-66,-60,.82],[-26,-4],   [36,-58,.74],[4,-44])]},
  // THE LANCE, the sword after the gun: the shot has thrown that shoulder back and drawn the sword's fist to his hip. He goes in after his own fire: down over the front knee and along the ground on both boots behind the point, body and arm and steel one line, through all who stood in the way of the shot; brakes, and tears the blade out to the side
  sword_lance:{weapon:'longsword',edge:false,gun2:true,torch:.5,fade:.06,len:1.14,dir:1,wind:.15,hit:.18,cut:.56,dodge:.62,flow:.71,move:.75,again:.79,reach:2.6,air:[.13,.56],lands:.56,keys:[
   k(0,   .85,-.02,[4,-14,2],[6,-30,4],[6,8,0],       [-112,-34,.74],[-40,2],   [6,4,.94],[4,12]),
@@ -60,33 +47,6 @@ export const COMBO={
   k(.64, .56,.04,[24,28,-2],[40,58,-4],[4,-4,0],     [84,-22,.97],[66,-8],     [108,2,.93],[112,10]),
   k(.80, .74,.02,[14,18,-1],[24,38,-3],[8,-2,0],     [84,-26,.88],[90,20],     [92,-18,.88],[82,0]),
   k(1.16,.89,-.02,[8,-8,0],[20,-6,0],[8,0,0],        [-66,-60,.82],[-26,-4],   [36,-58,.74],[14,14])]},
- // THE FALL, the end of two swords: out of the landing both blades go up over his head and behind him, he comes off the ground after them, and drives them down side by side with all of himself, onto one knee. They stick a moment
- sword_fall:{weapon:'longsword',torch:.5,fade:.09,len:1.40,dir:1,wind:.32,hit:.455,cut:.49,dodge:.70,flow:.98,move:1.01,again:1.05,reach:2.5,air:[.19,.45],lands:.45,keys:[
-  k(0,   .64,.02,[20,-24,2],[34,-50,5],[6,4,0],      [-106,0,.93],[-114,8],    [-74,-24,.92],[-70,4]),
-  k(.09, .60,-.02,[22,-12,1],[30,-26,3],[4,4,0],     [-112,-30,.92],[-140,-16],[20,-34,.86],[60,-10]),
-  k(.17, .66,.00,[10,-4,0],[8,-8,0],[-10,2,0],       [-74,20,.94],[-120,46],   [70,20,.94],[116,46]),
-  k(.24, 1.18,.02,[-8,0,0],[-22,0,0],[-16,0,0],      [-26,66,.94],[-18,118],   [26,66,.94],[18,118],   [.15,.26,.30,8],[-.17,-.26,.36,-16]),
-  k(.32, 1.42,.02,[-14,0,0],[-34,0,0],[-14,0,0],     [-14,78,.92],[-10,150],   [14,78,.92],[10,150],   [.16,.30,.66,8],[-.18,-.34,.80,-16]),
-  k(.38, 1.24,.08,[12,0,0],[12,0,0],[4,0,0],         [-10,50,1.0],[-6,74],     [10,50,1.0],[6,74],     [.16,.36,.44,8],[-.18,-.34,.60,-16]),
-  k(.42, .92,.12,[32,0,0],[48,0,0],[2,0,0],          [-9,6,1.0],[-4,14],       [9,6,1.0],[4,14],       [.17,.38,.16,10],[-.20,-.36,.26,-20]),
-  k(.455,.60,.12,[44,0,0],[66,0,0],[-12,0,0],        [-10,-30,1.0],[-4,-24],   [10,-30,1.0],[4,-24],   [.18,.36,0,10],[-.22,-.40,.02,-26]),
-  k(.50, .50,.10,[46,0,0],[70,0,0],[-18,0,0],        [-10,-34,.99],[-4,-25],   [10,-34,.99],[4,-25],   [.18,.36,0,10],[-.22,-.40,0,-26]),
-  k(.72, .52,.09,[42,0,0],[64,0,0],[-14,0,0],        [-10,-34,.98],[-4,-25],   [10,-34,.98],[4,-25],   [.18,.36,0,10],[-.22,-.40,0,-26]),
-  k(.88, .62,.05,[28,-4,0],[44,-6,0],[0,0,0],        [-34,-40,.92],[-18,-16],  [30,-42,.90],[16,-16],  [.18,.36,0,10],[-.22,-.40,0,-26]),
-  k(1.0, .70,.03,[20,-6,0],[34,-6,0],[4,0,0],        [-48,-48,.88],[-22,-12],  [35,-46,.86],[15,-4],   [.18,.36,0,10],[-.22,-.40,0,-26]),
-  k(1.40,.89,-.02,[8,-8,0],[20,-6,0],[8,0,0],        [-66,-60,.82],[-26,-4],   [40,-48,.80],[14,14])]},
- // THE MAW, the gun's end of it: out of the lance he stands, lays the gun over his other forearm, one breath of quiet, and it throws him two steps back
- gun_maw:{weapon:'pistol',gun:true,tip:.3,torch:.5,fade:.09,len:1.30,dir:1,wind:.26,hit:.37,cut:.40,dodge:.56,flow:.92,move:.94,again:.96,reach:0,raise:[.96,1.26],keys:[
-  k(0,  .78,.00,[14,-26,2],[24,-54,6],[8,8,0],      [-100,4,.92],[-110,8],    [-84,-22,.94],[-76,2]),
-  k(.10,.74,-.02,[10,-30,2],[14,-48,5],[8,14,0],    [-62,14,.78],[-48,22],    [-44,-6,.72],[-88,10]),
-  k(.19,.71,-.03,[12,-26,2],[16,-40,4],[10,18,0],   [-10,4,.74],[-6,6],       [-16,-12,.60],[-96,6]),
-  k(.30,.67,-.02,[15,-22,2],[21,-34,3],[14,16,0],   [2,0,.80],[0,0],          [-10,-16,.62],[-96,4]),
-  k(.37,.67,-.01,[16,-22,2],[22,-34,3],[14,16,0],   [2,0,.82],[0,0],          [-10,-16,.62],[-96,4]),
-  k(.415,.76,-.10,[-4,-26,4],[-14,-44,8],[-8,18,0], [-8,22,.90],[-4,22],      [30,4,.86],[-36,20]),
-  k(.50,.78,-.14,[-6,-28,5],[-18,-52,10],[-6,20,0], [-16,38,.92],[-8,36],     [74,16,.95],[30,30]),
-  k(.66,.70,-.08,[12,-20,3],[16,-36,6],[10,12,0],   [-20,10,.88],[-6,22],     [92,4,.94],[60,22]),
-  k(.94,.80,-.03,[10,-10,1],[18,-16,2],[8,4,0],     [-28,-36,.78],[-4,-8],    [70,-34,.84],[36,14]),
-  k(1.30,.89,-.02,[8,-6,0],[16,-8,0],[8,0,0],       [-36,-58,.74],[-4,-44],   [44,-50,.80],[14,12])]},
  // ---- a second blow, for the pairings that have no move of their own yet ----
  // LONGSWORD, a rising return cut: it hangs low behind him where the first blow has thrown his weight, and comes up through them the way he unwinds
  sword_in:{weapon:'longsword',torch:.5,fade:.085,len:.78,dir:1,wind:.11,hit:.165,cut:.215,dodge:.24,flow:.265,move:.37,again:.43,reach:1.85,keys:[
