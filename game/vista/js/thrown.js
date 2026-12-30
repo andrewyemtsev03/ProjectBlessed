@@ -5,6 +5,7 @@
 //   const B=W.throw({rig,points:[x,y,z,..],v,spin,seed});     W.step(dt);     W.read(B,out)     B.asleep, B.gone (it fell into the deep), B.loose (it came apart)
 //   rig: {r:[radius of each point], m:[its weight], sticks:[[a,b],..], joints:[[a,b,hold],..] (points that lie on each other; hold: how well), keep:[[a,b,metres],..] (never nearer than that), seg:[which bone each point belongs to]}
 //        ice:{rub,bounce,rolls,turns,balls,bond,holds}: blocks of ice instead of bones (frost-break.js). Its own grip and bounce; balls: how thick each is about its middle, so that no block lies inside another; bond: which lump each joint holds, holds: how hard a hit parts it. B.waits: until when each point still stands fast (the crack has not reached it)
+//        b.due: joints that give at a set moment after the throw (gives)
 //   W.standing=()=>[{id,x,y,z,r,h},..]   whoever still stands and is light enough to be bowled over        W.bowls=(who,{way,speed,by})=>  is told when a body flies into him
 //   W.on=(what,{body,x,y,z,v})=>         'lands' v m/s, 'wall', 'breaks', 'rests', 'gone'
 import {GROUND} from './hit-force.js';
@@ -38,7 +39,7 @@ export class Thrown{
  clear(){this.all.length=0;this.left=0}
  get awake(){let n=0;for(const b of this.all)if(!b.asleep&&!b.gone)n++;return n}
  step(dt){this.left+=dt;for(let k=0;this.left>=TICK-1e-9&&k<40;k++){this.left-=TICK;this.tick()}if(this.left>=TICK)this.left=0/* the page stood still for long */;this.left=Math.max(0,this.left)}
- tick(){this.ticks++;const L=this.all;for(let i=0;i<L.length;i++){/* whoever is bowled over joins in at once, in the same step */const b=L[i];if(!b.asleep&&!b.gone)this.move(b)}}
+ tick(){this.ticks++;const L=this.all;for(let i=0;i<L.length;i++){/* whoever is bowled over joins in at once, in the same step */const b=L[i];if(!b.asleep&&!b.gone){if(b.due)this.gives(b);this.move(b)}}}
  // where its points are for this picture: between the last two steps
  read(b,out){const k=b.asleep?1:cl(this.left/TICK),x=b.x,w=b.was;for(let i=0;i<x.length;i++)out[i]=w[i]+(x[i]-w[i])*k;return out}
 
@@ -95,4 +96,6 @@ export class Thrown{
  snaps(b,v,at){const I=b.rig.ice,S=b.rig.seg,s=S[at],off=new Set();b.joints.forEach((j,i)=>{if(j.on&&(S[j.a]===s||S[j.b]===s)&&v>I.holds[I.bond[i]])off.add(I.bond[i])});if(!off.size)return;b.joints.forEach((j,i)=>{if(off.has(I.bond[i]))j.on=false});for(const g of off){const a=dice(b.seed,g,b.hits)*6.2832,u=(.35+.12*v*dice(b.seed,g,3))*TICK;for(let i=0;i<b.n;i++)if(S[i]===g){b.o[i*3]-=Math.cos(a)*u;b.o[i*3+1]-=u*.35;b.o[i*3+2]-=Math.sin(a)*u}}b.loose+=off.size;b.rest=0;const p=at*3;this.say('breaks',b,b.x[p],b.x[p+1],b.x[p+2],v)}
  // it flies into somebody who still stands: down he goes as well, and it loses some of its way
  bowl(b){if(!this.standing||!this.bowls)return;const [vx,vy,vz]=b.v,s=Math.hypot(vx,vz);if(s<B0.bowl[0])return;for(const t of this.standing()){if(b.met.has(t.id))continue;const dx=t.x-b.c[0],dz=t.z-b.c[2],d=Math.hypot(dx,dz);if(d>t.r+B0.bowl[1]||b.c[1]<t.y-.1||b.c[1]>t.y+t.h+.25)continue;b.met.add(t.id);/* past his side rather than through his middle: he is thrown more to that side */const l=d||1,x=vx/s+dx/l*.5,z=vz/s+dz/l*.5,L=Math.hypot(x,z)||1;for(let i=0;i<b.n;i++)for(const q of [0,2])b.o[i*3+q]+=(b.x[i*3+q]-b.o[i*3+q])*.22;this.bowls(t,{way:[x/L,z/L],speed:s,by:b});if(b.gone)return}}
+ // joints that give a moment after the blow, one after the other from where it met him: b.due=[[seconds, which joint, [x,y,z] metres a second that what it held gets on its way],..], the soonest first
+ gives(b){while(b.due.length&&b.due[0][0]<=b.t){const [,i,v]=b.due.shift(),j=b.joints[i],S=b.rig.seg;if(!j.on)continue;j.on=false;b.loose++;b.rest=0;const s=S[j.b];for(let p=0;p<b.n;p++)if(S[p]===s)for(let k=0;k<3;k++)b.o[p*3+k]-=v[k]*TICK}if(!b.due.length)b.due=null}
 }

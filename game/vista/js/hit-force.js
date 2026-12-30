@@ -18,17 +18,17 @@ export const KNOCKBACK={
   {share:6,metres:26.5},
   {share:15,metres:31},
   {share:40,metres:37}],         //  no hit throws farther than this
- light:[                         // the same for those who are nothing but old bones (light in their targets: the frozen dead). Every hit is many times their health, and by the table above they flew out of the picture. Harder still throws farther
-  {share:.10,metres:0},{share:.33,metres:1.5},{share:1,metres:3},
-  {share:2.3,metres:4},          //  a dagger
-  {share:6,metres:5.2},          //  the longsword
-  {share:12,metres:6.6},         //  the thorn-iron, or a sword that struck well
-  {share:34,metres:9.5}],        //  its full charge, the Giant's Bone, the Stomp: the farthest there is
+ light:[                         // the same for those who are nothing but old bones (light in their targets: the frozen dead). How far the blow that kills one throws him; one he lives through only staggers him (bone-hits.js). By the table above they flew out of the picture
+  {share:.012,metres:0},{share:.04,metres:1.5},{share:.12,metres:3},
+  {share:.28,metres:4},          //  a dagger
+  {share:.72,metres:5.2},        //  the longsword: two of its strokes, and the second throws him so far
+  {share:1.44,metres:6.6},       //  the thorn-iron, or a sword that struck well
+  {share:4.1,metres:9.5}],        //  its full charge, the Giant's Bone, the Stomp: the farthest there is
  aside:.3,                       // they go the way the blade went, and so much of it leads away from the hero besides
  bowled:3,                       // whom one of them knocks over in flight goes at least so far
  finish:4,                       // whoever dies of a hit flies at least so far, however little it took
  thrown:1.9,                     // from so many metres on he is off his feet; below he staggers and keeps them
- beside:{share:14,within:1.6,part:.5},// a hit of so many times his health also takes who stands within so many metres of him, with that part of it, less the farther off
+ beside:{share:1.68,within:1.6,part:.5},// a hit of so many times his health also takes who stands within so many metres of him, with that part of it, less the farther off
  bowls:.30,                      // a body that flies into somebody hurts him by so much for every metre a second
  rise:[7,25,1.5,22],             // how steeply he leaves the ground: from 7 degrees at 1.5 metres to 25 at 22
  side:.55,                       // how much of the swing's sideways way goes into it. The rest leads straight away from the hero
