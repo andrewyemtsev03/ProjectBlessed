@@ -34,6 +34,7 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 | `world.js` | Takes what `place-shrine.js` describes and makes it run here. Counterpart of `js/world.js` |
 | `baked/shrine.bin`, `unbake.js` | What was worked out beforehand: simpler shapes, the light copy for rays with its tree, where the bounced-light points stand. Unpacked aside, in a worker. **Bake again after changing the place** (below) |
 | `stock.js` | Loading: pictures go to the card while others still arrive, instead of all at the end |
+| `steady.js` | No load waits for ever: when nothing at all arrives any more, files are asked for again, shaders built the plain way, the page loaded once more, and at last it says so. `LOADING()` in the console tells what is awaited. Test: `tools/vista/gpu/steady.mjs` |
 | `press.js`, `wgsl/press.wgsl` | Every picture lies packed on the card, in a quarter of the room (Memory, below) |
 | `lod.js`, `wgsl/first.wgsl` | Which shape is drawn: full, 3.5 mm or 10 mm off, by how large that error would look (never more than 1.1 pixels). Still pieces far from the path are drawn as patches of 11 m. They are drawn as distance only first, so that nothing hidden is painted, and drifts can thin out over the stone below them |
 | `stone.js`, `bvh.js`, `wgsl/rays.wgsl` | A light copy of the place that rays can be traced through |
