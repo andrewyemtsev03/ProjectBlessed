@@ -5,12 +5,15 @@ struct Frost{w:vec4f,v:vec4f,k:vec4f,c:array<vec4f,8>,o:vec4f,f:array<Foe,16>}//
 @bind var<uniform> A:Frost;
 const EACH=720u;// shards kept for each (frost-bind.js), of them
 const DUST=440u;// from here on ice dust
+const HANG=48u;// icicles for each (frost-bind.js)
 const HOLD=.055;// so long the ice stands cracked before it flies apart (frost-bind.js, fight-dead.js)
 fn h31(p:vec3f)->f32{var q=fract(p*vec3f(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.x+q.y)*q.z);}
 fn h33(p:vec3f)->vec3f{var q=fract(p*vec3f(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yxx)*q.zyx);}
 fn h4(n:f32)->vec4f{var q=fract(vec4f(n)*vec4f(.1031,.1030,.0973,.1099));q+=dot(q,q.wzxy+33.33);return fract((q.xxyz+q.yzzw)*q.zywx);}
 // it takes him from the side the breath comes from, and climbs
 fn delay(i:i32,P:vec3f)->f32{let f=A.f[i];let q=P-f.at.xyz;let c=dot(normalize(q.xz+vec2f(1e-4)),f.d.xy);return (1.-c)*.035+sat(q.y/max(f.t.x,.3))*.06+min(length(q.xz)*.02,.15);}
+// the same for the frost on his skin, slow enough to be seen: from the near side to the far one in a third of a second, up him as it goes
+fn delay2(f:Foe,P:vec3f)->f32{let q=P-f.at.xyz;let x=sat(.5-dot(q.xz,f.d.xy)/max(f.at.w*2.,.5));return x*.20+sat(q.y/max(f.t.x,.3))*.13+.02;}
 // a point of the finished picture, so many metres off along the axis of the view: in the world. The finished picture does not tremble (uVPn)
 // how far off the middle of one of them is. The skin of ice is kept against this: twenty metres off, the numbers of its picture would be steps of 15 mm
 fn midZ(i:i32)->f32{let f=A.f[i];return dot(vec4f(F.uVPn[0].w,F.uVPn[1].w,F.uVPn[2].w,F.uVPn[3].w),vec4f(f.at.xyz+vec3f(0.,f.t.x*.5,0.),1.));}
