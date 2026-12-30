@@ -11,6 +11,8 @@ The buried hand, columns, frieze stones and bones of the sun arena. Python and N
 | `node check.mjs [ground.js]` | runs `game/vista/js/sundial-ruins.js` on the real files: nothing floats, nothing nearer than 13.2 m, way out clear, gaps at least 3.5 m or none. `LISTALL=1` tells of every piece |
 | `$BPY look.py`, `$BPY scene.py` | hidden stills of one fine piece, or of the whole ring (after check.mjs) in plain sun. Not the game's renderer |
 
+The colossal hand and its fallen fingertip have a file of their own, `hand.py`: chains of joints, cut into courses and blocks along their own length, with the carving (`carve`, `sunband`), the masonry (`masonry`) and the wear (`weather`) laid over them. `$PY peek.py out.jpg w h cam target fov` shows the volume in half a minute without cutting or baking it. `bake.py hand` leaves out what lies deeper than .6 m in the sand and wants `$W/layout.json`, which `check.mjs` writes. The sand that lies on the hand is its vertex colour; the low mounds at its feet are `banks()` in `js/sundial-ruins.js`, drawn and walked on.
+
 Where a piece stands is the hand-written `LIST` in `game/vista/js/sundial-ruins.js`. Run `check.mjs` after every change there. What blocks the way is `ON` in the same file.
 
 Low kerbs do not block: they stand in `OVER`, not in `ON`, and `R.walk` gives ramps over them for `place.walk`.

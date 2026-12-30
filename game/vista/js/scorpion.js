@@ -12,6 +12,7 @@ class Beast{
  play(n,o){return this.pose.play(n,o)}
  guide(g){Object.assign(this.pose.g,g)}
  flinch(x,z,k,part){const a=this.root.rotation.y,s=Math.sin(a),c=Math.cos(a);this.pose.flinch(x*c-z*s,x*s+z*c,k,part)}
+ told(k,d){this.pose.told(k,d)}
  reset(){this.pose.reset();this.first=true}
  joints(){return this.pose.joints()}
  update(dt){const p=this.pose;/* put down somewhere else: it lies there before anybody sees it */if(this.first)for(let i=0;i<30;i++)p.step(1/30);p.step(dt);this.b.step(this.first);this.first=false;this.parts();const c=this.w?.cam||this.w?.rig?.cam;if(c){const d=c.position.distanceTo(this.root.position),G=this.mesh.geometry,far=d>FAR+(G.index===this.low?-2:0),I=far?this.low:this.near;if(G.index!==I)G.setIndex(I)}}
