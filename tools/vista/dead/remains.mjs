@@ -66,5 +66,5 @@ console.log('\nthe horde on the bridge, one after the other');
  say(M.left===0&&F.f.dead&&M.mode==='dead'&&F.over>0&&S.heard.filter(e=>e.n==='won').length===1,'the last one ends the fight, once',`after ${won?.toFixed(1)} s`);say(most<=DEAD.slots&&!M.all.length&&!M.W.all.length,'never more bodies than places, and none left at the end',most+' at most');
  say(F.log.filter(l=>l.k==='thrown').length===DEAD.all&&F.log.filter(l=>l.k==='gone'||l.k==='lies').length===DEAD.all,'each is told of once')}
 /* ---- frozen, where that is in (fight-foe.js) ---- */
-if(Mind.prototype.ices){const S=field(slab),{M}=S,a=S.stand(1,0),b=S.stand(-1,0);M.ices(a.id);M.ices(b.id);M.kill(a,{v:[0,.4,.6],spin:[.4,0,0]});for(let i=0;i<60;i++)S.step();say(b.lives&&b.iced&&a.B&&!a.lives,'one dies in the ice, the other stands in it');M.thaws(b.id);say(!b.iced&&b.lives,'and thaws')}
+if(Mind.prototype.ices){const S=field(slab),{M}=S,a=S.stand(1,0),b=S.stand(-1,0);M.ices(a.id);M.ices(b.id);M.kill(a,{v:[0,.4,.6],spin:[.4,0,0]});for(let i=0;i<60;i++)S.step();say(b.lives&&b.iced&&!a.lives&&!a.B&&!M.all.includes(a)&&!M.W.all.length,'one dies in the ice and nothing is left of him, the other stands in it');M.thaws(b.id);say(!b.iced&&b.lives,'and thaws')}
 console.log(`\n${((performance.now()-t0)/1000).toFixed(1)} s. `+(bad?bad+' FAILED':'all good'));process.exit(bad?1:0);

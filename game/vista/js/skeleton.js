@@ -21,8 +21,7 @@ export function split({scene,animations}){scene.updateMatrixWorld(true);const ge
  const points=POINTS.map(p=>({bone:BONES.indexOf(p.bone),at:V(...p.off)}));
  // his bones without a skin, for every body its own
  const bones=scene.getObjectByName('root').clone(true);for(const o of [...bones.children])if(o.isMesh)bones.remove(o);
- const clips={};for(const k in CLIPS){const c=CLIPS[k],a=animations.find(a=>a.name===c.file);if(!a)throw Error('skeleton: no clip '+c.file);clips[k]=retimed(a,k,c)} /* the corners of each bone that stand out farthest to every side, for the ice round him (frost-break.js) */const outer=parts.map(p=>{const a=p.far.attributes.position,on=new Set();for(let i=0;i<30;i++){const y=1-(2*i+1)/30,r=Math.sqrt(1-y*y),x=Math.cos(i*2.39996)*r,z=Math.sin(i*2.39996)*r;let b=0,d=-1e9;for(let k=0;k<a.count;k++){const e=a.getX(k)*x+a.getY(k)*y+a.getZ(k)*z;if(e>d){d=e;b=k}}on.add(b)}return[...on].flatMap(k=>[a.getX(k),a.getY(k),a.getZ(k)])});
- return{bones,parts,points,clips,outer,rest,/* what a blow leaves of him (bone-cut.js) */frags:frags(parts,rest,BONES),splinters:splinters(parts,BONES),bone:material}}
+ const clips={};for(const k in CLIPS){const c=CLIPS[k],a=animations.find(a=>a.name===c.file);if(!a)throw Error('skeleton: no clip '+c.file);clips[k]=retimed(a,k,c)}return{bones,parts,points,clips,rest,/* what a blow leaves of him (bone-cut.js) */frags:frags(parts,rest,BONES),splinters:splinters(parts,BONES),bone:material}}
 // a clip of the file as the fight wants it (skeleton-rig.js: CLIPS)
 function retimed(a,name,{fast,to,len,back,mirror}){const n=Math.round(len*30),L=a.tracks.map(t=>{const f=t.createInterpolant(),w=t.getValueSize(),T=[],O=[];for(let i=0;i<=n;i++){const u=i/n*len;T.push(u);const v=f.evaluate(Math.min(to,(back?len-u:u)*fast));for(let k=0;k<w;k++)O.push(v[k])}/* the same with his other hand */const flip=n=>n.replace(/^(Left|Right)/,s=>s==='Left'?'Right':'Left');if(mirror){for(let i=0;i<O.length;i+=w)if(w===4){O[i+1]*=-1;O[i+2]*=-1}else O[i]*=-1}return new t.constructor(mirror?flip(t.name):t.name,T,O)});return new THREE.AnimationClip(name,len,L)}
 
@@ -50,11 +49,6 @@ export class Body{
  spot(bone,p){const i=BONES.indexOf(bone);return v0.set(p[0],p[1],p[2]).sub(this.C.K.rest[i]).applyMatrix4(this.J[i].matrixWorld).toArray()}
  // where his points are now, for thrown.js
  points(){const out=[];for(const p of this.C.K.points){v0.copy(p.at).applyMatrix4(this.M[p.bone]);out.push(v0.x,v0.y,v0.z)}return out}
- // where those corners are now, for every bone
- clouds(){return this.C.K.outer.map((L,i)=>{const out=new Float32Array(L.length);for(let k=0;k<L.length;k+=3)v0.set(L[k],L[k+1],L[k+2]).applyMatrix4(this.M[i]).toArray(out,k);return out})}
- // his bones stand fast in blocks of ice: from here on they go with those. at: the place those are counted from
- lock(at){const T=M4().makeTranslation(-at[0],-at[1],-at[2]);this.held=this.M.map(m=>T.clone().multiply(m));this.inv=this.held.map(m=>m.clone().invert());return this}
- ride(ice,down=0){ice.bones((b,m,o)=>{m0.set(m[o],m[o+1],m[o+2],m[o+3],m[o+4],m[o+5],m[o+6],m[o+7],m[o+8],m[o+9],m[o+10],m[o+11],0,0,0,1);this.M[b].multiplyMatrices(m0,this.held[b]);if(down)this.M[b].elements[13]-=down})}
  /* from now on his points carry him. Each piece keeps the pose it was struck in */
  // parts: [{bones: names of bones and pieces, at: their first point in x, n: how many}] (bone-rig.js: assemble)
  fall(x,parts){if(this.fall1)return this;/* bone-hits.js has seen to it */this.rag=this.grip(x,parts);this.cut=new Set(parts.flatMap(p=>p.bones).filter(n=>n in FRAG));for(const n of this.cut)this.gone.add(FRAGS[FRAG[n]].bone);for(const r of this.rag)for(const l of r.l)l.to=l.name in FRAG?this.X[FRAG[l.name]]:this.M[BONES.indexOf(l.name)];for(const n of this.gone){const i=BONES.indexOf(n);if(i>=0)this.M[i].copy(HID)}return this}
