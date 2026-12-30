@@ -3,6 +3,8 @@
 import * as THREE from 'three';
 import {n3} from './noise.js';import {surface} from './material.js';import {RIB} from './shadows.js';
 const wob=(a,b)=>.5+.26*Math.sin(a*2.1+b*1.7+1.3*Math.sin(b*.83+a))+.24*Math.sin(a*3.7-b*2.9+.7);const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=6.28318;
+// n threads of length L one after the other, each from a point to the one far places on, are pulled to their length. soft under 1: only pushed apart, and gently
+const hold=(x,w,s,n,far,L,soft,back)=>{for(let i=0;i<n;i++){const p=s+(back?n-1-i:i),q=p+far,a=p*3,b=q*3,dx=x[b]-x[a],dy=x[b+1]-x[a+1],dz=x[b+2]-x[a+2],l=dx*dx+dy*dy+dz*dz;if(soft<1&&!(l<L*L))continue;const d=Math.sqrt(l)||1e-6,k=w[p]+w[q];if(!k)continue;const e=(d-L)/d/k*soft,m=w[p]*e,o=w[q]*e;x[a]+=dx*m;x[a+1]+=dy*m;x[a+2]+=dz*m;x[b]-=dx*o;x[b+1]-=dy*o;x[b+2]-=dz*o}};
 const inst=(geo,mat,n,simple)=>{const m=new THREE.InstancedMesh(geo,mat,n);m.frustumCulled=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);const g=m.geometry;g.setAttribute('aPrevM',new THREE.InstancedBufferAttribute(new Float32Array(n*16),16).setUsage(THREE.DynamicDrawUsage));m.userData={dynamic:true,wide:true,thin:true,simple};return m};
 const flip=m=>{const p=m.geometry.attributes.aPrevM;p.array.set(m.instanceMatrix.array);p.needsUpdate=true;m.instanceMatrix.needsUpdate=true};
 export class Hanging{
@@ -24,9 +26,8 @@ export class Hanging{
   for(const c of this.chains){const a=c.s*3,mid=(c.s+(c.n>>1))*3,g=W.gust(x[mid],x[mid+2]);c.g=g;const sp=W.base+W.more*g;for(let i=1;i<c.n;i++){const k=a+i*3,u=sp*(.30+1.35*wob(i*.045+c.seed,t*2.9)),e=1.65*h;const vx=(x[k]-o[k])/h,vz=(x[k+2]-o[k+2])/h;f[k]=(W.x*u-vx)*e/h;f[k+1]=-9.8+(wob(i*.11+c.seed+4,t*3.9)-.5)*22*g;f[k+2]=(W.z*u-vz)*e/h;}}
   for(const r of this.rib){const a=r.s*3;const top=r.on.at||this.at(r.on.chain,r.on.i);x[a]=o[a]=top[0]+r.ofs;x[a+1]=o[a+1]=top[1]-.02;x[a+2]=o[a+2]=top[2];const u=W.speed(top[0],top[2])*r.calm;for(let i=1;i<=r.m;i++){const k=a+i*3,q=i/r.m,vx=(x[k]-o[k])/h,vy=(x[k+1]-o[k+1])/h,vz=(x[k+2]-o[k+2])/h,fl=(wob(r.seed,t*5.5-q*2.6)-.5)*2,lift=(wob(r.seed+7,t*4.7-q*2.2)-.5)*2,c=2.7;f[k]=(W.x*u-W.z*fl*u*.75-vx)*c;f[k+1]=-9.8-vy*c*.7+lift*u*2.2;f[k+2]=(W.z*u+W.x*fl*u*.75-vz)*c;}}
   for(let i=0;i<w.length;i++)if(w[i]){const k=i*3;for(let j=0;j<3;j++){const p=x[k+j],v=p-o[k+j];o[k+j]=p;x[k+j]=p+v*.9985+f[k+j]*h*h;}}
-  const pull=(p,q,L,soft)=>{const a=p*3,b=q*3,dx=x[b]-x[a],dy=x[b+1]-x[a+1],dz=x[b+2]-x[a+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6,s=w[p]+w[q];if(!s)return;const e=(d-L)/d/s*soft,m=w[p]*e,n=w[q]*e;x[a]+=dx*m;x[a+1]+=dy*m;x[a+2]+=dz*m;x[b]-=dx*n;x[b+1]-=dy*n;x[b+2]-=dz*n;};
-  for(const c of this.chains)for(let k=0;k<11;k++){if(k&1)for(let i=c.n-1;i>=0;i--)pull(c.s+i,c.s+i+1,c.seg,1);else for(let i=0;i<c.n;i++)pull(c.s+i,c.s+i+1,c.seg,1);}
-  for(const r of this.rib)for(let k=0;k<4;k++){for(let i=0;i<r.m;i++)pull(r.s+i,r.s+i+1,r.seg,1);/* frozen stiff: it does not like to fold */for(let i=0;i<r.m-1;i++){const a=(r.s+i)*3,b=a+6,X=x[a]-x[b],Y=x[a+1]-x[b+1],Z=x[a+2]-x[b+2],L=r.seg*1.9;if(X*X+Y*Y+Z*Z<L*L)pull(r.s+i,r.s+i+2,r.seg*1.9,.35);}}}
+  for(const c of this.chains)for(let k=0;k<11;k++)hold(x,w,c.s,c.n,1,c.seg,1,k&1);
+  for(const r of this.rib)for(let k=0;k<4;k++){hold(x,w,r.s,r.m,1,r.seg,1,0);/* frozen stiff: it does not like to fold */hold(x,w,r.s,r.m-1,2,r.seg*1.9,.35,0);}}
  step(dt,t,W){if(dt>0){this.acc+=Math.min(dt,.05);const h=1/120;let n=0;while(this.acc>=h&&n++<7){this.one(h,t,W);this.acc-=h;}}this.pose(dt,t);}
  settle(W){for(let i=0;i<300;i++)this.one(1/120,i/120,W);this.pose(0,0);this.pose(0,0);}
  pose(dt,t){const x=this.x,A=this.mesh.instanceMatrix.array;flip(this.mesh);let q=0;const set=(A,q,X,Y,Z,p)=>{A[q]=X.x;A[q+1]=X.y;A[q+2]=X.z;A[q+3]=0;A[q+4]=Y.x;A[q+5]=Y.y;A[q+6]=Y.z;A[q+7]=0;A[q+8]=Z.x;A[q+9]=Z.y;A[q+10]=Z.z;A[q+11]=0;A[q+12]=p.x;A[q+13]=p.y;A[q+14]=p.z;A[q+15]=1;};
