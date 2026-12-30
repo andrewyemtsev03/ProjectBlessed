@@ -65,6 +65,7 @@ export class Alive{
   // ---- the end of its tail has a will of its own
   this.flick-=dt;if(this.flick<0){this.flick=R()<.35?.12+.2*R():.5+2.6*R();this.twitch=(R()<.5?-1:1)*(2.5+6*R())*loud*(calm?1:.5)}}
  /* how the body comes round: hips last, chest before them. yaw is how far the root has turned in this moment */
- turns(dt,yaw){const so=this.soft;this.hip.x=cl(this.hip.x-yaw*.70*so,-.22,.22);this.chest.x=cl(this.chest.x-yaw*.45*so,-.20,.20);if(dt>1e-5){this.hip.step(0,6.2,.5,dt);this.chest.step(0,9,.5,dt)}}
+ // hold 0..1: it goes round on the spot. Then each end of it stays over its own paws, as far round as they stand (back, front: that angle), and comes on only when they step: nothing goes round evenly
+ turns(dt,yaw,hold=0,back=0,front=0){const so=this.soft,q=1-hold;this.hip.x=cl(this.hip.x-yaw*mix(.70,1,hold)*so,-.36,.36);this.chest.x=cl(this.chest.x-yaw*mix(.45,.85,hold)*so,-.28,.28);if(dt>1e-5){this.hip.step(back*hold*so,mix(6.2,10.5,hold),mix(.5,.58,hold),dt);this.chest.step(front*hold*so,mix(9,12.5,hold),mix(.5,.6,hold),dt)}}
 }
 const TAU=Math.PI*2;
