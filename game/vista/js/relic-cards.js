@@ -49,7 +49,7 @@ const CSS=tierCSS("#cards")+`:root{--u:clamp(64px,6.9vh,100px)}
 
 export class RelicCards{
  constructor(F,A,words=null){this.F=F;this.A=A;this.words=words;this.pics=new Map();this.hot=0;this.up=null;this.sent=null;this.root=F.hud.r;const s=document.createElement('style');s.textContent=CSS;document.head.append(s);
-  const c=this.box=document.createElement('div');c.id='cards';const k=this.icon=document.createElement('div');k.id='socket';k.innerHTML='<i class="dim"></i><i class="lit"></i><i class="edge"></i><i class="rim"></i><em></em><kbd>F</kbd>';k.children[3].style.backgroundImage=`url(${new URL('assets/relics/cards/rim.webp',HERE)})`;this.root.insertBefore(c,F.hud.dark.nextSibling);this.root.insertBefore(k,F.hud.say);this.secs=k.children[4];
+  const c=this.box=document.createElement('div');c.id='cards';const k=this.icon=document.createElement('div');k.id='socket';k.innerHTML='<i class="dim"></i><i class="lit"></i><i class="edge"></i><i class="rim"></i><em></em><kbd>Q</kbd>';k.children[3].style.backgroundImage=`url(${new URL('assets/relics/cards/rim.webp',HERE)})`;this.root.insertBefore(c,F.hud.dark.nextSibling);this.root.insertBefore(k,F.hud.say);this.secs=k.children[4];
   /* what he laid down for another lies at his feet now: its card waits until he has gone a step */A.on((k,d)=>{if(k==='relic took')this.sent=d.laid;else if(k==='waits')this.blink()});
   /* what may be needed is fetched before he comes to it */for(const t of this.R.things)this.pic(t.id)}
  get R(){return this.A.skills.relic}
@@ -63,7 +63,7 @@ export class RelicCards{
  // the side of the picture where no enemy stands, asleep or not
  side(){const F=this.F,p=F.pos,v=this.v??=p.clone();let L=0,Q=0;for(const t of F.him.targets().concat(this.A.marks)){if(Math.hypot(t.x-p.x,t.z-p.z)>34)continue;v.set(t.x,t.y+1,t.z).project(F.rig.cam);if(v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05)v.x>0?Q++:L++}return Q>L?'left':'right'}
 
- html(t,q,whose,key){const r=this.entry(t.id),no=!this.usable(t.id);return`<div class="rc ${whose}" style="--art:url(${q.card})"><div class="slab" style="background-image:var(--art)"><div class="name"><span>${r.name}</span></div></div>${whose?`<div class="whose">${whose==='his'?'You carry':'You would get'}</div>`:''}<div class="words">${tierLabel("relic",t.id,t,null,'<p class="waits"></p>')/* on one line: the card reaches no farther down over the glass of the relic */}<p>${r.card.text}</p>${no?'<p class="not">Not usable yet</p>':''}${key?`<p class="key"><kbd>G</kbd>${whose?'change relic':'take up'}</p>`:''}</div></div>`}
+ html(t,q,whose,key){const r=this.entry(t.id),no=!this.usable(t.id);return`<div class="rc ${whose}" style="--art:url(${q.card})"><div class="slab" style="background-image:var(--art)"><div class="name"><span>${r.name}</span></div></div>${whose?`<div class="whose">${whose==='his'?'You carry':'You would get'}</div>`:''}<div class="words">${tierLabel("relic",t.id,t,null,'<p class="waits"></p>')/* on one line: the card reaches no farther down over the glass of the relic */}<p>${r.card.text}</p>${no?'<p class="not">Not usable yet</p>':''}${key?`<p class="key"><kbd>E</kbd>${whose?'change relic':'take up'}</p>`:''}</div></div>`}
  // what of the picture the cards take, for the small names beside things
  get rooms(){
   if(!this.up)return[];

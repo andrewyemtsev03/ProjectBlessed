@@ -1,16 +1,16 @@
 // The bag in a running fight: the rules (inventory.js) get his real hands and his real relic, and whoever draws, sounds or writes hears of every change. No interface and no key in here. Loaded by gpu-fight.html after fight-arms.js.
 //   ARMS.bag                  the Inventory, with these on top of its rules:
 //   ARMS.bag.equip(cell,slot) stow(slot,cell) move(a,b) drop(cell) pick(kind,thing)     as in inventory.js, and it is done: the model is in his hand, on the ground or gone. pick needs no place, it is where he stands
-//   ARMS.bag.swaps            what Q, E and G change for something on the ground goes into the bag (SWAP_TO_BAG below)
+//   ARMS.bag.swaps            what E changes for something on the ground goes into the bag (SWAP_TO_BAG below)
 //   ARMS.bag.grantWeapon(id,chest) claimed(chest)     what a chest gives, once (shrine-chest.js): true when it is in the bag and written down
 //                             a gun is given its bonuses with it (gun-affixes.js), once for ever: they stand on the thing, thing.gunAffixes, as soon as they are written down, and not before
 //   ARMS.bag.restored         what was written down is his again: true from the first moment after FIGHT.ready, also if there was nothing
-//   ARMS.on((k,d)=>..)        'bag' {what,..} after every change of what he has, whoever made it: 'equip','stow','move','drop','pick' with what the call gave back, 'took','laid','relic took' (Q, E, G), 'grant' {thing,cell,chest}, 'restored'.
+//   ARMS.on((k,d)=>..)        'bag' {what,..} after every change of what he has, whoever made it: 'equip','stow','move','drop','pick' with what the call gave back, 'took','laid','relic took' (E), 'grant' {thing,cell,chest}, 'restored'.
 //                             Before it come the events there were: 'took' {hand,took,laid,bagged}, 'laid' {hand,thing} (hand null: out of the bag; thing.at null: into it), 'relic took' {took,laid,bagged}. laid is what lies on the ground now, bagged what went into the bag
 // What he has is written down by name at every change (localStorage, KEY) and is his in the next fight. ?bag=0: nothing is read, nothing is written, and what he changes lies on the ground as it did before there was a bag, for tests.
 import {before} from './fight.js';import {blank} from './held.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {Inventory,blocked,STARTERS} from './inventory.js';import {rollGunAffixes,validGunAffixes} from './gun-affixes.js';import {ARSENAL,box,recruit} from './unique/arsenal.js';import {Armoured} from './armour.js';
 
-/* ==== THE SWITCH ==== Q, E or G on something that lies there while he holds something: true, what he held goes into the bag if there is room, else to the ground. false: always to the ground, as before. Laying down (Q or E held) is always to the ground */
+/* ==== THE SWITCH ==== E on something that lies there while what he holds is in its way: true, what he held goes into the bag if there is room, else to the ground. false: always to the ground, as before. What he drags out of the bag is always laid on the ground */
 export const SWAP_TO_BAG=true;
 
 export const KEY='vista-bag';
