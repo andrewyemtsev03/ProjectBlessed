@@ -14,7 +14,8 @@ Pass in the running game: door-win, -hits, -body, -rules, -hero, -bar, -view, -s
 - Run again on the merged body, 30 December 21:23-21:41, all passed: door-win (two whole fights), -hits, -body, -rules, -hero, -view, -seen, -parry, -glass, and the new door-each (he kills, he dies, he can be fought anew, in each phase) and door-keys (relics, pistol); death-sounds door. Failing, all of them stale tests: door-relic, -level, -blows, -arms, -row, -words.
 - The demo as the owner opens it: `node tools/vista/door/demo.mjs keys --out <dir>` (125 s) and `.. demo.mjs fight --out <dir>` (up to 285 s), both passed 30 December. One command each, nothing cut short from outside, or the lock of the browser stays for the turn. Stomp and Giant's Bone are not for this place, and the bag says so.
 - His bar lies at the foot of the picture, in his fight alone (`LOW` in `js/fight-door.js`), because his arch reaches up to where the others have theirs.
-- Next: the films and the `door-move-*.jpg` in the media folder still show the body before its last animation pass. Then sounds.mjs, a death while he lies, the frame rate.
+- 31 December 01:08-01:18, on the merged version: demo.mjs fight, sounds.mjs with the new footsteps and death-sounds door passed; both films and all sixteen door-move-*.jpg in the media folder are new, with the final body; his death while he lies on his face seen in pictures, and it is right.
+- Open: nobody has listened to his sounds; the stale tests above.
 - The frame rate at 1440p High. `DIRECTOR_BENCHMARK=1 DOOR_BODY=.. node tools/vista/gpu/fight-perf.mjs 9 door --size 2560x1440` now plays his last phase; other programs were always drawing. What he throws costs about .7 ms on the card, script 7 ms a picture whether he stands or strikes.
 - Nobody has listened to his sounds: they are measured only.
 
