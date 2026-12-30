@@ -1,5 +1,0 @@
-//#use sprite frost
-// The moment it breaks: one hard glint where the blow met him, gone within a few pictures
-struct O{@builtin(position) p:vec4f,@location(0) q:vec2f,@location(1) @interpolate(flat) k:vec2f}
-@vertex fn vs(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->O{let f=A.f[i];let t=f.t.z;if(f.d.w<.5||f.t.w<1.5||t<0.||t>.15){return O(OFF,vec2f(0.),vec2f(0.));}let c=corner(v);let k=exp(-t*26.)*smoothstep(.15,.10,t);let P=f.h.xyz+normalize(F.uCam-f.h.xyz)*.35;let s=(.42+.38*f.m.w)*(1.+2.5*t);return O(F.uVPn*vec4f(P+(right()*c.x+upw()*c.y)*s,1.),c,vec2f(k,h31(f.h.xyz*7.)));}
-@fragment fn fs(o:O)->@location(0) vec4f{let a=o.k.y*1.5+.3;let q=vec2f(cos(a)*o.q.x-sin(a)*o.q.y,sin(a)*o.q.x+cos(a)*o.q.y);let r=length(q);let e=smoothstep(1.,.3,r);let ray=exp(-abs(q.y)*70.)*exp(-abs(q.x)*5.)+exp(-abs(q.x)*70.)*exp(-abs(q.y)*4.5)*.8;let d=vec2f(q.x+q.y,q.x-q.y)*.7;let ray2=(exp(-abs(d.y)*110.)*exp(-abs(d.x)*7.)+exp(-abs(d.x)*110.)*exp(-abs(d.y)*6.))*.6;let c=vec3f(.74,.90,1.10)*(exp(-r*r*160.)*9.+(ray+ray2)*2.6+exp(-r*r*14.)*.30)*e*o.k.x;return ok4(vec4f(c,0.));}
