@@ -11,7 +11,7 @@ y,x=np.mgrid[0:a.shape[0],0:a.shape[1]];k=np.clip(1.6-np.hypot((x-818)/27,(y-249
 a=np.concatenate([a[:46],a[46:602],a[680:]]);FR=np.clip(gaussian_filter(a,3.2,mode=('nearest','wrap')),0,1)**.7;ASP=a.shape[1]/a.shape[0]
 TAU=math.tau
 
-from hand import f_hand,f_fend,HAND,FEND    # the hand and its fallen finger end have a file of their own
+from hand import f_hand,f_fend,HAND,FEND,calmed    # the hand and its fallen finger end have a file of their own
 
 # ---------------------------------------------------------------- columns
 @njit(**FM)
@@ -231,7 +231,7 @@ def colour(V,G,cav,stuff,h,e=1.):          # e: how strongly hollows are darker 
         warm=np.clip(.5+n*1.1+bed*.6,0,1)[:,None];col=np.array([1.0,.90,.80])*(1-warm)+np.array([1.10,.93,.72])*warm
     else:
         k=1+.22*n+.22*m;warm=np.clip(.5+m,0,1)[:,None];col=np.array([1.0,.93,.80])*(1-warm)+np.array([1.05,.90,.68])*warm
-    k=k*(1-.52*e*np.clip(c1*1.2,0,1)-.34*np.clip(c2,0,1))*(1+.42*e*np.clip(-c1*1.6,0,1)+.10*np.clip(-c2,0,1))
+    k=k*(1-.52*e*np.clip(c1*1.2,0,1)-.34*e*np.clip(c2,0,1))*(1+.42*e*np.clip(-c1*1.6,0,1)+.10*np.clip(-c2,0,1))
     return np.clip(col*k[:,None],.05,1.9)
 def drifts(V,G,cav):                   # where the wind leaves sand on the hand: on what is nearly level, more in hollows and behind steps, bare on the ridges. 0..1
     r=.22;E=np.eye(3)*r;Y=np.stack([cav.at(V+e)-cav.at(V-e) for e in E],1);Y=Y[:,1]/np.maximum(np.linalg.norm(Y,axis=1),1e-9)
@@ -240,5 +240,7 @@ def drifts(V,G,cav):                   # where the wind leaves sand on the hand:
 if __name__=='__main__':
     A=[a for a in sys.argv[1:] if '=' not in a];co=float(dict(a.split('=') for a in sys.argv[1:] if '=' in a).get('coarse',1))
     for n in (P if not A or A==['all'] else A):
-        t=time.time();f,lo,hi,h,B,st=P[n];h*=co;V,F,G,cav=skin(f,lo,hi,h,B,FR);np.savez(f'{W}/high/{n}.npz',**({'S':drifts(V,G,cav).astype(np.float32)} if n=='hand' else {}),V=V.astype(np.float32),F=F,G=G.astype(np.float32),C=colour(V,G,cav,st,h,1.4 if n in('hand','finger_end') else 1.).astype(np.float32),stuff=st)
+        t=time.time();f,lo,hi,h,B,st=P[n];h*=co
+        if n in('hand','finger_end'):v,q,_,_=skin(f,lo,hi,h*1.5,calmed(B),FR);np.savez(f'{W}/high/{n}_low.npz',V=v.astype(np.float32),F=q);del v,q    # what the light mesh is thinned from
+        V,F,G,cav=skin(f,lo,hi,h,B,FR);np.savez(f'{W}/high/{n}.npz',**({'S':drifts(V,G,cav).astype(np.float32)} if n=='hand' else {}),V=V.astype(np.float32),F=F,G=G.astype(np.float32),C=colour(V,G,cav,st,h,1.6 if n in('hand','finger_end') else 1.).astype(np.float32),stuff=st)
         print(n,len(F),'triangles',V.min(0).round(2),V.max(0).round(2),round(time.time()-t),'s',flush=True)

@@ -18,9 +18,10 @@ def rows(CH,last=(0,0,0,1)):
         for j in range(len(D)):
             n0=D[j]+(D[j-1] if j else 0);n1=D[j]+(D[j+1] if j<len(D)-1 else 0);n0=n0/np.linalg.norm(n0);n1=n1/np.linalg.norm(n1);l=np.linalg.norm(P[j+1]-P[j])
             nail=1. if c and j==len(D)-1 and c!=4 else 0.
-            R.append([*P[j],*P[j+1],r[j],r[j+1],w,c,j,S,*n0,*n1,L,nb,nail,len(D),l]);S+=l
+            R.append([*P[j],*P[j+1],r[j],r[j+1],w,c,j,S,*n0,*n1,L,nb,nail,len(D),l,0.]);S+=l
     return R
-HAND=np.array(rows(CH),float)
+HAND=np.array(rows(CH),float)           # the last number of the first row: 1 gives the calm surface the light mesh is made of. Joints and cracks thinner than its triangles are left to the pictures
+def calmed(B):B=B.copy();B[0,23]=1;return B
 # the flesh of the palm that belongs to no chain: a, b, radii, wider than high, softness
 M=[]
 def lump(a,b,ra,rb,w=1.,k=.6):M.append([*a,*b,ra,rb,w,k])
@@ -59,7 +60,7 @@ def carve(l,s,u,L,j,n,ra,rb,nail,x,y,z):   # what the sculptor cut on one joint 
             if c>1. and abs(q)<1.:d+=.075*r*ss(1.,1.05,c)*ss(2.2,1.2,c)
     return d
 @njit(**FM)
-def masonry(S,an,R,c,L,nb,x,y,z,calm):  # joints between the blocks, how far each block has moved, which have lost their face. Returns depth, roughness
+def masonry(S,an,R,c,L,nb,x,y,z,calm,low):  # joints between the blocks, how far each block has moved, which have lost their face. Returns depth, roughness
     w=.016*fbm(x*2.3,y*2.3,z*2.3,301,3);q=(S+w+.03*math.sin(an+c))/L;q+=.13*math.sin(q*2.1+c*1.7);i=math.floor(q);f=q-i;k=nb+(1 if hsh(i,c,7,3)>.6 else 0)-(1 if hsh(i,c,8,3)>.7 else 0);a=an/TAU*k+hsh(i,c,1,11)+w*.5;j=math.floor(a);g=a-j;j=j%k
     e1=min(f,1-f)*L;e2=min(g,1-g)*TAU/k*R;e=min(e1,e2);h=hsh(i,j,c,21);n=noise(x*2.7,y*2.7,z*2.7,303);w=.013+.034*ss(.22,.75,n)
     d=(h-.5)*(.034 if c==0 else .024);ro=0.
@@ -67,7 +68,7 @@ def masonry(S,an,R,c,L,nb,x,y,z,calm):  # joints between the blocks, how far eac
     if c==0:                                                                                      # blocks gone from the back of the hand: a stepped hole along the joints
         I=(i+.5)*L-.13*L*math.sin((i+.5)*2.1);A=(j+.5-hsh(i,c,1,11))/k*TAU;A=A-TAU*math.floor(A/TAU+.5);v=math.hypot((I-11.9)/1.75,(A+.12)/.72)
         if v<1:d+=.16+.34*(1-v)*(.6+.8*hsh(i,j,3,27))+.05*fbm(x*1.2,y*1.2,z*1.2,323,3);ro=2.
-    d+=.085*(1-ss(w*.55,w,e))+.010*ss(.07,.0,e)
+    d+=(.085-.070*low)*(1-ss(w*.55,w,e))+.010*ss(.07,.0,e)
     p=math.hypot(e1,e2)+.09*n;d+=.10*hsh(i,j,c+(1 if f>.5 else 0)*10+(1 if g>.5 else 0)*20,25)*ss(.125,.085,p)                      # corners knocked off
     p=e+.13*noise(x*1.6,y*1.6,z*1.6,307)+.05*noise(x*5,y*5,z*5,308);d+=.035*ss(-.02,-.05,p)                                           # and edges
     return d*calm,ro*calm
@@ -85,14 +86,14 @@ def sunband(l,an,R):                    # the bracelet: suns with the hours betw
             k=1+int(j)%3;q=(TAU/n*R*.5-abs(g));q=abs(q) if k==1 else abs(abs(q)-(.045 if k==2 else .075)) if k==2 else min(abs(q),abs(abs(q)-.08));d-=.055*(1-ss(.018,.030,q))*(1-ss(.36,.38,b))
     return d
 @njit(**FM)
-def weather(x,y,z,ny,amt):              # wind and age, true metres; ny: how much the face looks up or down
+def weather(x,y,z,ny,amt,low):              # wind and age, true metres; ny: how much the face looks up or down
     side=1-ss(.55,.9,abs(ny));Y=y+.13*x-.05*z+.16*fbm(x*.35,y*.2,z*.35,401,3);m=ss(-.22,.25,fbm(x*.33,y*.33,z*.33,402,3))
     a=noise(x*.12,Y*2.1,z*.12,403);b=noise(x*.3,Y*6.3,z*.3,404);d=side*m*(.075*ss(.02,.20,a)+.030*ss(-.1,.35,b))                # soft beds blown out, hard ones stand
     n=fbm(x*.55,y*.55,z*.55,405,3);t=n-.20;d+=ss(0.,.012,t)*(.045+.42*min(t,.22))*ss(-.2,.1,noise(x*.21,y*.21,z*.21,406))         # flakes sprung off: a sharp lip and a hollow
     n=fbm(x*1.5+9,y*1.5,z*1.5,407,3);t=n-.24;d+=ss(0.,.02,t)*(.018+.16*min(t,.2))
     p=worley(x*.36+.10*noise(x*1.3,y*1.3,z*1.3,408)+.03*noise(x*5,y*5,z*5,409),y*.36+.10*noise(x*1.3,y*1.3,z*1.3,410),z*.36+.03*noise(x*5,y*5,z*5,411),412)/.36
-    g=ss(.02,.20,noise(x*.33,y*.33,z*.33,413));d+=g*(.085*math.exp(-(p/.022)**2)+.02*math.exp(-(p/.09)**2))                        # long cracks through the blocks
-    v=noise(x*4.3,y*4.3,z*4.3,414);w=noise(x*10,y*10,z*10,415);d+=.020*ss(.38,.70,v+.35*w)*ss(-.05,.35,noise(x*.8,y*.8,z*.8,416))+.012*ss(.35,.6,w)
+    g=ss(.02,.20,noise(x*.33,y*.33,z*.33,413));d+=(1-low)*g*(.085*math.exp(-(p/.022)**2)+.02*math.exp(-(p/.09)**2))                        # long cracks through the blocks
+    v=noise(x*4.3,y*4.3,z*4.3,414);w=noise(x*10,y*10,z*10,415);d+=(1-low)*.020*ss(.38,.70,v+.35*w)*ss(-.05,.35,noise(x*.8,y*.8,z*.8,416))+.012*ss(.35,.6,w)
     return amt*d+.010*fbm(x*3.1,y*3.1,z*3.1,417,4)
 @njit(**FM)
 def whole(x,y,z,B,M,T,first):           # the hand before age came: distance, depth of the masonry, roughness, look up
@@ -139,19 +140,19 @@ def hand0(X,Y,Z,B,M,T):
         R=1.42;lx=x+5.75;ly=y-2.43;l=lx*.95+ly*.31;an=math.atan2((z+.15)/1.22,-lx*.31+ly*.95);band=sunband(l,an,1.30);calm=1.
         if abs(l)<1.02:d+=band*(.25+.75*ss(-.28,-.12,fbm(x*.9,y*.9,z*.9,311,3)))
     else:calm=ss(.02,.16,gap)
-    m,ro=masonry(S,an,R,c,L,int(nb),x,y,z,calm*(1-nail))
+    m,ro=masonry(S,an,R,c,L,int(nb),x,y,z,calm*(1-nail),B[0,23])
     if abs(l)<1.05 and c==0 and (abs(l)<1.):m=min(m,.045);ro=0.
     d+=m
     if c==1 or gap<.2:                                                                                    # the first finger: a wedge gone from its side, a crack right through
         d=max(d,-wedge(x,y,z,3.62,4.62,2.72,(-.80,.45,-.42),(.62,.70,-.38),(-.05,-.25,-.96),331))
-        if c==1 and 3.5<S<6.4:p=.48*(x-4.15)-.57*(y-4.02)+.67*(z-2.42)+.09*fbm(x*1.8,y*1.8,z*1.8,333,4);d+=.30*(1-ss(.012,.040,abs(p)))
+        if c==1 and 3.5<S<6.4:p=.48*(x-4.15)-.57*(y-4.02)+.67*(z-2.42)+.09*fbm(x*1.8,y*1.8,z*1.8,333,4);d+=(.30-.25*B[0,23])*(1-ss(.012,.040,abs(p)))
     if c==2:d=max(d,-wedge(x,y,z,4.55,5.90,.95,(-.85,-.10,-.52),(.25,-.93,-.20),(.30,-.25,-.92),341))      # the great knuckle has lost its corner
     if c==5:d=max(d,-wedge(x,y,z,.55,1.98,4.42,(-.74,-.55,-.38),(.70,-.55,-.45),(.05,.62,-.78),351))
     if c==3:d=max(d,-wedge(x,y,z,4.62,2.05,-1.55,(-.70,.65,.25),(-.70,-.62,.30),(-.55,.0,.83),361))
     f=.88*(x-2.95)-.80*(y-3.45)+.10*(z+2.9)
     if z<-1.9 and x>1.6:d=max(d,f/1.19+.09*fbm(x*3,y*3,z*3,5,4)+.05*noise(x*1.1,y*1.1,z*1.1,6))              # the end of the little finger
     d+=ro*(.05*fbm(x*2.4,y*4.2,z*2.4,371,4))
-    return (d*BIG+weather(X,Y,Z,ny,1.-.35*nail-(.55 if c==0 and abs(l)<1. else 0.)))*.80
+    return (d*BIG+weather(X,Y,Z,ny,1.-.35*nail-(.55 if c==0 and abs(l)<1. else 0.),B[0,23]))*.80
 FEND=np.array(rows([([(0,0,0),(1.75,0,0)],[.58,.45],1.03,.62,4),([(50,0,0),(51,0,0)],[.1,.1],1,.6,4)]),float);FEND=FEND[:1];FEND[0,9]=1;FEND[0,20]=1
 @njit(**FM)
 def f_fend(X,Y,Z,B,T):return fend0(X,Y,Z,B,MEAT,TEND)
@@ -159,5 +160,5 @@ def f_fend(X,Y,Z,B,T):return fend0(X,Y,Z,B,MEAT,TEND)
 def fend0(X,Y,Z,B,M,T):                 # the fallen end of the little finger, lying on its side
     x=X/BIG;y=Y/BIG;z=Z/BIG;d,S,an,R,L,nb,ny,nail,own,gap=whole(x,y,z,B,M,T,False)
     if d>.6:return d*BIG*.85
-    m,ro=masonry(S,an,R,4,L,int(nb),x,y,z,1-nail);d+=m;d=max(d,-(x+.05)+.10*fbm(x*3,y*3,z*3,5,4));d+=ro*.05*fbm(x*2.4,y*4.2,z*2.4,371,4)
-    return (d*BIG+weather(X+30,Y,Z,ny,.9-.3*nail))*.80
+    m,ro=masonry(S,an,R,4,L,int(nb),x,y,z,1-nail,B[0,23]);d+=m;d=max(d,-(x+.05)+.10*fbm(x*3,y*3,z*3,5,4));d+=ro*.05*fbm(x*2.4,y*4.2,z*2.4,371,4)
+    return (d*BIG+weather(X+30,Y,Z,ny,.9-.3*nail,B[0,23]))*.80
