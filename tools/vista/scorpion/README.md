@@ -34,3 +34,5 @@ For the first body:
 
 - Two pictures with ChatGPT, true front and true back, from the approved sheets: `ref/front.png`, `ref/back.png`. `ref/left.png` is the side sheet.
 - **One** Tripo generation: multiview to model, HD v3.5 detailed, 2 million faces, 8K, PBR, task `01a2c342-a43a-7a2e-83b3-d81be6d3399a`, and one GLB export. Tripo's connection gave no credit figure. No other try, no Tripo rig.
+
+`node tools/vista/scorpion/once.mjs blasts` (then `blades`): in the real demo, with the real keys, every weapon, special and relic burst hurts it once a blow, wherever the hero stands. A second word takes another enemy: `once.mjs blasts serpent`.

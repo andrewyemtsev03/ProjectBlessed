@@ -5,12 +5,12 @@
 //   prepare(F)        what has to be there before the kit is made: the clips in his bones
 //   equip(A)          once he holds it: the rules, the chain and the effects (hook.js), and the words that say what to press
 export const ARSENAL=new URLSearchParams(location.search).get('arsenal')==='1';
-const Harvest=ARSENAL?await import('./harvester.js'):null;
+const Harvest=ARSENAL?await import('./harvester.js'):null,Hammer=ARSENAL?await import('./mjolnir.js'):null;
 export const HOOK='widowhook',HOLDS={l:HOOK};
 // where what he has is written down: the browser's own store, or in a trial a slip of paper that is thrown away
 const slip=new Map();
 // ?demo=1 (gpu-fight.html sets arsenal=1 with it): the slip is not empty but a save with everything on it, two of each one-handed weapon. It is read like any other (inventory-fight.js: back), which adds what is missing: the iron. His own save is neither read nor written. claimed: so that both guns have their bonuses, and the shrine's chest still gives its own
-if(ARSENAL&&/[?&]demo=1\b/.test(location.search))slip.set('vista-bag',JSON.stringify({v:1,l:'longsword',r:'pistol',relic:'frost_bind',bag:['longsword','pistol','dagger','dagger','torch','torch','thornblade',HOOK,'harvester','hanged_hand','giants_bone','stomp','ember_step','stagger_ring'],over:[],claimed:{'demo-1':'pistol','demo-2':'pistol'}}));
+if(ARSENAL&&/[?&]demo=1\b/.test(location.search))slip.set('vista-bag',JSON.stringify({v:1,l:'longsword',r:'pistol',relic:'frost_bind',bag:['longsword','pistol','dagger','dagger','torch','torch','thornblade',HOOK,'harvester','mjolnir','hanged_hand','giants_bone','stomp','ember_step','stagger_ring'],over:[],claimed:{'demo-1':'pistol','demo-2':'pistol'}}));
 export const box=ARSENAL||/[?&]chest=fresh\b/.test(location.search)/* the shrine's chest shut again, to be looked at (shrine-chest.js) */?{getItem:k=>slip.get(k)??null,setItem:(k,v)=>void slip.set(k,String(v))}:{getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)};
 // The blade meets nobody (hit): whom the iron meets is reckoned in hook.js. flow: from then on the other button's move can follow. Times: hook-rules.js (SWING, DASH); test.mjs holds the two together
 const swing=(clip,dir)=>({clip,dir,step:.01,wind:.17,hit:99,cut:0,dodge:.02,flow:.46,move:.60,again:.50,end:.86,far:.9,fade:.07});
@@ -22,12 +22,12 @@ const ENTRY={name:"Widow's Hook",hands:'two'/* a Unique fills both, like the Tho
  special:{name:'Widow\u2019s Reap',button:'Left click',says:'Swings the burning hook round before you on 4.8 m of chain, left, then right, and strikes everyone it meets. Hold to keep swinging, and walk while you do. Right click hurls the hook up to 8.5 m to where you point and drags you after it, through everyone in the way, into a crash. Ready again after 2 seconds.'},
  moves:{l:[swing('hook_a',-1),swing('hook_b',1)],r:[DASH]}};
 export function recruit(json){if(!ARSENAL)return json;
- json.weapons[HOOK]=ENTRY;Harvest.recruit(json);return json}
-export async function prepare(F){/* fetched here and not at the head: without the flag this file brings nothing with it */const {ITEMS}=await import('../held.js');ITEMS[HOOK]??={url:'assets/weapons/widowhook.glb',base:0,tip:.16,lies:.05,o:{snow:.04,glaze:0,porous:0,film:.10,vary:.12,ground:false}};const {prepareHook}=await import('./hook.js');await prepareHook(F);await Harvest.prepare(F)}
+ json.weapons[HOOK]=ENTRY;Harvest.recruit(json);Hammer.recruit(json);return json}
+export async function prepare(F){/* fetched here and not at the head: without the flag this file brings nothing with it */const {ITEMS}=await import('../held.js');ITEMS[HOOK]??={url:'assets/weapons/widowhook.glb',base:0,tip:.16,lies:.05,o:{snow:.04,glaze:0,porous:0,film:.10,vary:.12,ground:false}};const {prepareHook}=await import('./hook.js');await prepareHook(F);await Harvest.prepare(F);await Hammer.prepare(F)}
 
 const CSS=`#hookwords{position:absolute;left:26px;top:15%;width:290px;padding:13px 17px 15px;font:500 18px/1.32 Grenze,Georgia,serif;color:#d8ccb0;background:linear-gradient(#211e1bee,#100e0dee);border:1px solid;border-color:#857b6a #5b5346 #453e34;box-shadow:0 0 0 1px #050404,0 4px 14px #000a;transition:opacity .7s}#hookwords.cast{opacity:.08!important;transition:opacity .12s}#hookwords h2{margin:0 0 8px;font-size:23px;font-weight:500;color:#eee0bd}#hookwords h2 i{display:block;font-size:15px;font-style:normal;color:#e3b968;letter-spacing:.06em}#hookwords p{margin:7px 0 0}#hookwords b{color:#fff0c9;font-weight:500}#hookwords p.done{color:#8d836e}#hookwords p.done b{color:#a89d86}.bare #hookwords{display:none}@media(max-width:900px){#hookwords{width:230px;font-size:16px;left:12px}}`;
 function words(A){const F=A.F,s=document.createElement('style');s.textContent=CSS;document.head.append(s);const e=document.createElement('div');e.id='hookwords';e.innerHTML='<h2><i>Unique</i>Widow\u2019s Hook</h2><p><b>Left click</b> swings the burning chain round before you, left, then right. Hold to keep swinging. You can walk while you do.</p><p><b>Right click</b> hurls it to where you point and drags you after it, through everyone in the way.</p>';F.hud.r.append(e);
  const P=e.querySelectorAll('p');let swings=0,cuts=0,back=0;
  /* the mind keeps them until both have been done, then they are in the way */const show=()=>{const on=!(swings>2&&cuts>0)&&A.hands.arms('l')?.id===HOOK;e.style.opacity=on?1:0;[swings>2,cuts>0].forEach((v,i)=>P[i].className=v?'done':'')};
  A.on((k,d)=>{if(k==='swing'){if(d.weapon===HOOK)d.hand==='r'?cuts++:swings++;/* out of the way of what it does */e.classList.add('cast');clearTimeout(back);back=setTimeout(()=>e.classList.remove('cast'),2200);show()}else if(k==='bag'||k==='took'||k==='laid')show()})}
-export async function equip(A){const {widowHook}=await import('./hook.js');A.hook=await widowHook(A);words(A);await Harvest.equip(A);return A.hook}
+export async function equip(A){const {widowHook}=await import('./hook.js');A.hook=await widowHook(A);words(A);await Harvest.equip(A);await Hammer.equip(A);return A.hook}
