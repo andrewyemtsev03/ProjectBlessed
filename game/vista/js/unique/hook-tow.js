@@ -3,7 +3,7 @@
 //   const T=towing(F)      null if whoever is fought here has no such bodies
 //   T.who(target)          him, if he can be taken now       T.take(q,[x,z])   the chain has him, and drags him that way       T.haul(q,to,seconds)   he is torn there       T.drop(q)   let go where he is
 //   T.mid(q)               the middle of his chest           T.on=(what,q)=>   'lands', 'up', 'lost' (struck dead, or gone)
-import {TICK,dice} from '../thrown.js';import {RIG,PARTS} from '../skeleton-rig.js';import {CLIPS} from '../skeleton-rig.js';import {launch} from '../hit-force.js';import {haul,HOOK} from './hook-rules.js';import * as THREE from 'three';
+import {TICK,dice} from '../thrown.js';import {RIG,PARTS,SIZE} from '../skeleton-rig.js';import {CLIPS} from '../skeleton-rig.js';import {launch} from '../hit-force.js';import {haul,HOOK} from './hook-rules.js';import * as THREE from 'three';
 const TRUNK=PARTS.find(p=>p.bone==='Spine2'),HIPS=PARTS.find(p=>p.bone==='Hips'),HEAD=PARTS.find(p=>p.bone==='Head'),NOBODY={has:()=>true,add(){}},cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k,UP=.55/* seconds from lying to his own way of getting up */,FROM=.62,CLEAR=1.05/* so far off the hero his chest and hips come to lie, metres: before his feet, not on them */;
 const pa=new THREE.Vector3(),pb=new THREE.Vector3(),sa=new THREE.Vector3(),qa=new THREE.Quaternion(),qb=new THREE.Quaternion();
 /* how he comes: his chest in hops, each lower than the one before; he turns over and over, and where he strikes the ground every limb is flung its own way. All of it hangs on the body and the hop alone, so it is the same at 30 and at 144 pictures a second */const HOP={every:2.1,most:3,up:.62,less:.55,spin:[7,6],yaw:7,fling:[1.6,4.2],left:.10};
@@ -23,12 +23,12 @@ class Tow{
  who(g){const q=g?.q;return q&&q.lives&&q.stands&&!q.iced&&!q.tow&&q.state!=='sink'?q:null}
  take(q,way){const M=this.M,W=M.W;if(M.mode==='sleep')M.wake();const x=q.b.points(),v=[way[0]*3.4,1.5,way[1]*3.4],B=W.throw({rig:RIG,points:x,v,spin:[way[1]*2.4,.8,-way[0]*2.4],seed:q.n,id:q.id});B.met=NOBODY;for(const j of B.joints)j.hold=1e9;q.b.fall(x);q.wakes=null;const c=this.middle(B),y=q.y;
   const t=q.tow={B,mode:'strung',t:0,from:c,way,y,at:null,open:0,ends:0};q.state='towed';q.v=0;q.air=false;q.done1=true;this.all.add(q);B.pull=b=>this.pull(q,t,b);
-  Object.defineProperty(q.target,'h',{configurable:true,enumerable:true,get:()=>t.mode==='down'?.62:1.5});Object.defineProperty(q.target,'open',{configurable:true,enumerable:true,writable:true,value:true});return q}
- plain(q){Object.defineProperty(q.target,'h',{configurable:true,enumerable:true,get:()=>q.state==='rise'?1.25:1.68*q.size});q.target.open=false}
+  Object.defineProperty(q.target,'h',{configurable:true,enumerable:true,get:()=>t.mode==='down'?.62*SIZE:1.5*SIZE});Object.defineProperty(q.target,'open',{configurable:true,enumerable:true,writable:true,value:true});return q}
+ plain(q){Object.defineProperty(q.target,'h',{configurable:true,enumerable:true,get:()=>q.state==='rise'?1.25*SIZE:1.68*q.size});q.target.open=false}
  middle(B,P=TRUNK){let x=0,y=0,z=0;for(let i=P.at;i<P.at+P.n;i++){x+=B.x[i*3];y+=B.x[i*3+1];z+=B.x[i*3+2]}return[x/P.n,y/P.n,z/P.n]}
- mid(q){return q.tow?this.middle(q.tow.B):[q.x,q.y+1.2,q.z]}
+ mid(q){return q.tow?this.middle(q.tow.B):[q.x,q.y+1.2*q.size,q.z]}
  low(q){const x=q.tow.B.x;let y=1e9;for(let i=1;i<x.length;i+=3)y=Math.min(y,x[i]);return y}
- haul(q,to,sec,via=null){const t=q.tow;if(!t||t.mode!=='strung')return;const c=this.middle(t.B);Object.assign(t,{mode:'haul',t:0,sec,from:c,to:[to[0],(this.F.arena.y(to[0],to[1])??q.y)+.46,to[1]],metres:Math.hypot(to[0]-c[0],to[1]-c[2]),...this.tumbles(q,Math.hypot(to[0]-c[0],to[1]-c[2])),via,turn:via?(a=>a/(a+Math.hypot(to[0]-via[0],to[1]-via[1])))(Math.hypot(via[0]-c[0],via[1]-c[2])):0})}
+ haul(q,to,sec,via=null){const t=q.tow;if(!t||t.mode!=='strung')return;const c=this.middle(t.B);Object.assign(t,{mode:'haul',t:0,sec,from:c,to:[to[0],(this.F.arena.y(to[0],to[1])??q.y)+.46*SIZE,to[1]],metres:Math.hypot(to[0]-c[0],to[1]-c[2]),...this.tumbles(q,Math.hypot(to[0]-c[0],to[1]-c[2])),via,turn:via?(a=>a/(a+Math.hypot(to[0]-via[0],to[1]-via[1])))(Math.hypot(via[0]-c[0],via[1]-c[2])):0})}
  tumbles(q,m){const R=k=>dice(q.n+1,k,31),n=Math.max(1,Math.min(HOP.most,Math.round(m/HOP.every))),near=cl((m-.8)/2);return{hops:n,hop:0,up:HOP.up*Math.min(1,.35+m*.13)*(.75+.5*R(1)),roll:(HOP.spin[0]+HOP.spin[1]*R(2))*near*(R(3)<.2?-1:1),yaw:(R(4)*2-1)*HOP.yaw*near,near}}
  // how high he is off the straight line, s of the way along: hop after hop, the last one low
  hops(t,s){const q=cl(s)*t.hops,i=Math.min(t.hops-1,q|0),f=q-i;return t.up*HOP.less**i*4*f*(1-f)}
@@ -37,7 +37,7 @@ class Tow{
  drop(q,open=.5){const t=q.tow;if(!t||t.mode==='down')return;t.mode='down';t.t=0;t.open=open}
  // every small step of thrown.js: his chest goes where the chain has it, everything else of him only hangs on it
  pull(q,t,b){t.t+=TICK;const c=this.middle(b);let P,V,k=.5;
-  if(t.mode==='strung'){/* swept along a little, then he hangs over the chain */const e=1-Math.exp(-t.t*7);P=[t.from[0]+t.way[0]*.55*e,t.y+mix(1.25,.92,e),t.from[2]+t.way[1]*.55*e];V=[t.way[0]*3.85*(1-e),0,t.way[1]*3.85*(1-e)];k=.22;if(t.t>1.2)this.drop(q)}
+  if(t.mode==='strung'){/* swept along a little, then he hangs over the chain */const e=1-Math.exp(-t.t*7);P=[t.from[0]+t.way[0]*.55*e,t.y+mix(1.25,.92,e)*SIZE,t.from[2]+t.way[1]*.55*e];V=[t.way[0]*3.85*(1-e),0,t.way[1]*3.85*(1-e)];k=.22;if(t.t>1.2)this.drop(q)}
   else if(t.mode==='haul'){const u=t.t/t.sec,s=haul(u),s1=haul(u+TICK/t.sec),on=(i,j,s)=>!t.via?mix(t.from[i],t.to[i],s):s<t.turn?mix(t.from[i],t.via[j],s/t.turn):mix(t.via[j],t.to[i],(s-t.turn)/(1-t.turn)),at=s=>[on(0,0,s),mix(t.from[1],t.to[1],Math.min(1,s*t.hops)**2)+this.hops(t,s),on(2,1,s)];P=at(s);const n=at(s1);V=n.map((v,i)=>(v-P[i])/TICK);const hop=Math.min(t.hops,s*t.hops|0);if(hop>t.hop){t.hop=hop;this.flings(q,t,b)}if(u>=1){/* he is there: what is left of his way he slides out */const x=b.x,o=b.o;for(let i=0;i<b.n*3;i+=3)for(const a of [0,2])o[i+a]=x[i+a]-(x[i+a]-o[i+a])*HOP.left;t.mode='down';t.t=0;t.open=HOOK.open;this.on?.('lands',q);return}}
   else{/* not into the hero */const p=this.F.pos,x=b.x,o=b.o;for(let i=0;i<b.n;i++){const a=i*3,dx=x[a]-p.x,dz=x[a+2]-p.z,d=Math.hypot(dx,dz)||1e-6,R=i>=TRUNK.at&&i<TRUNK.at+TRUNK.n||i>=HIPS.at&&i<HIPS.at+HIPS.n?CLEAR:.62;if(d<R&&x[a+1]<p.y+1){const m=(R-d)*.06;x[a]+=dx/d*m;x[a+2]+=dz/d*m;o[a]+=(x[a]-o[a])*.12;o[a+2]+=(x[a+2]-o[a+2])*.12}}return}
   const x=b.x,o=b.o,set=(R,k)=>{for(let i=R.at;i<R.at+R.n;i++)for(let a=0;a<3;a++){const j=i*3+a,v=(V[a]+(P[a]-c[a])*22)*TICK;o[j]=x[j]-((x[j]-o[j])*(1-k)+v*k)}};set(TRUNK,k);set(HIPS,k*.4);
