@@ -12,16 +12,34 @@ The owner's rule: **if one hit kills it, it is thrown very far. If it takes two,
 | 2 | twice what he has | 22 m |
 | 6 / 15 / 40 | far too much | 26.5 / 31 / 37 m, and never more |
 
-**The skeletons have a table of their own** (`light`), because every blow is many times their 6 health and the table above threw them out of the picture. Harder still throws farther:
+**The skeletons have a table of their own** (`light`), because the table above threw them out of the picture. It says how far the blow that *ends* one throws him; one he lives through drives him back over his heels:
 
-| Hit | Share | Asked | Comes to lie, with the slide (level ground) |
+| Last blow | Share | Asked | Comes to lie, with the slide (level ground) |
 |---|---|---|---|
-| Dagger, torch | 2.8, 3.5 | 4.3, 4.5 m | 5.1, 5.6 m |
-| Longsword, critical | 6, 11 | 5.3, 6.4 m | 6.4, 7.5 m |
-| Thorn-iron, tap to bury | 12 to 23 | 6.6 to 8.4 m | 7.7 to 9 m |
-| Full charge, the Stomp | 34 and more | 9.5 m, never more | 10.7 m |
+| Dagger, torch | .34, .42 | 4.3, 4.5 m | 5.1, 5.6 m |
+| Longsword, critical | .74, 1.3 | 5.3, 6.4 m | 6.4, 7.5 m |
+| Thorn-iron, tap to bury | 1.5 to 2.8 | 6.6 to 8.4 m | 7.7 to 9 m |
+| Full charge | 4.1 and more | 9.5 m, never more | 10.7 m |
 
-Whoever is knocked over by a flying one goes at least 3 m (`bowled`). They are thrown **the way the blade really goes** as it meets them (`b.goes`, written by `js/weapons.js` from the blade itself), with a little of it away from the hero (`aside`). A cut from above and a thrust throw straight away from him. An enemy asks for both with `light:true` on its targets; the Wheels do not, and are thrown as before.
+## How many blows he takes
+
+`DEAD.hp` in `js/fight-dead.js` is **50**: the longsword (31 to 42) needs exactly two, whatever the dice say. Later passives that add damage bring one-shots back by themselves. Asked of real strokes by `blows.mjs` (least harm / most harm):
+
+| Weapon | Blows |
+|---|---|
+| Longsword, either hand | 2 / 2 (a crit, 56 to 76, may end him at once: so chosen) |
+| Dagger | 4 / 3 |
+| Torch | 3 / 2 |
+| Cinder Maw, close and at 4 m; at 5.5 m | 1; 2 |
+| Thorn-iron, any stroke | 1 |
+| Both buttons: Brand; two longswords; two daggers | 2 hits of one move; 2 hits of one move; 3 / 2 hits |
+| Gout of fire | 3 (at the least harm its fire ends him) |
+| Ember step; Hanged Hand; Stagger ring | 2 and its fire; 4 / 3; 9 / 5 |
+| In the ice (Still Heart) | 1, whatever strikes him |
+
+**The first blow** breaks what it meets off him for good (ribs, forearm, jaw), and he is driven back, steps and catches himself, never twice running the same way. **The last** takes him apart from where he was struck. All of it, with its numbers (`HITS`), is `js/bone-hits.js`.
+
+A body that flies into another does 20 to him (`HITS.bowl`): it breaks a whole one and ends one who is broken already. They are thrown **the way the blade really goes** as it meets them (`b.goes`, written by `js/weapons.js` from the blade itself), with a little of it away from the hero (`aside`). A cut from above and a thrust throw straight away from him. An enemy asks for both with `light:true` on its targets; the Wheels do not, and are thrown as before.
 
 Three of the horde stand on the bridge from the first moment and after every restart (`DEAD.bridge`: metres along and across it). They belong to the thirty.
 
@@ -32,6 +50,8 @@ Every hit moves him by its own share, not only the last one. A last blow throws 
 | `js/hit-force.js` | The rule and all its numbers, no three.js. |
 | `js/thrown.js` | How a thrown body flies, tumbles, lands, slides, breaks and lies. Fixed steps of 1/120 s, the same at every picture rate. |
 | `js/fight-dead.js` | The horde: `?enemy=dead` on `gpu-fight.html`. Its numbers stand in `DEAD` at the top. |
+| `js/bone-hits.js` | What a blow does to him: the first, the last, splinters, dust, camera. Laid over the Mind of `fight-dead.js`. |
+| `js/bone-cut.js`, `js/bone-rig.js` | Where the bones break, and the points and joints of what flies. |
 | `js/skeleton.js` | Their bodies, from `assets/skeleton/skeleton.glb`: 29 stiff bones, each drawn once for all of them. `skeleton` near, `skeleton_low` from about 5 to 7 metres on and for the shadows. `FEEL` and `SKULL`: how they take light. |
 | `js/skeleton-rig.js` | Bone names, and `CLIPS`: which clip of the file is used for what, how much faster and up to where (the claw 1.35 times, the rise 1.5 times, sinking is the rise backwards). |
 
@@ -43,6 +63,8 @@ Every blow goes through `Armed.land` in `js/weapons-fight.js`; one line there (`
     node tools/vista/dead/remains.mjs         a bone that falls off the bridge does not take the rest of him away. In Node, some seconds
     node tools/vista/dead/rocks.mjs           rock does not throw up who came down on it: the worst throws of the real fight again, on its real ground; and he lies still about a second after his fall. In Node, some seconds
     node tools/vista/dead/test.mjs [part ..]   what is always so about the horde: fights still leaves ends
+    node tools/vista/dead/blows.mjs [sword|table]   how many blows he takes: the longsword at every harm with either hand, and every weapon
+    node tools/vista/dead/hits.mjs --only along,three --strip|--film --out folder [--dist 6]   the two blows looked at, scene by scene; --join makes one film of them
     node tools/vista/dead/play.mjs [throws|fight] [--shots folder]   with real keys and buttons; throws prints the table of distances
     node tools/vista/dead/swings.mjs [start|ways|fight] [--shots folder]   the three on the bridge as the page opens and after R; which way and how far real strokes throw
     node tools/vista/dead/sound.mjs [--out folder]   every recording that starts when one is struck and lands, and how much each of them rings

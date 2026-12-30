@@ -31,7 +31,7 @@ His rules are `game/vista/js/door-rules.js`: three phases (tears a hinge at .66,
 | Command | Does |
 |---|---|
 | `node tools/vista/door/test.mjs rules` | without a browser, 3 s: every warning, whether a roll saves, phases, leash, no healing |
-| `node tools/vista/door/test.mjs players` | without a browser, 35 s: a hundred fights each of a fair newcomer and a careful player, with where they lose |
+| `node tools/vista/door/test.mjs players` | without a browser, 50 s: a hundred fights each of a fair newcomer and a careful player, with where they lose |
 | `FIGHT_PAGE=gpu-fight.html node tools/vista/fight/test.mjs door-win door-hits door-body door-rules door-hero` | the same in the real game (`ingame.mjs`). `DOOR_MOVES=kick,reap` for some moves only |
 | `node tools/vista/door/play.mjs --out DIR --only clap,fall` | pictures of a move from the game's camera. `--pics`, `--cam x,y,z,tx,ty,tz,fov` |
 | `node tools/vista/door/sounds.mjs --only clap` | what is played at which moment, against the rules' clock |

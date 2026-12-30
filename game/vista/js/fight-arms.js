@@ -1,11 +1,11 @@
 // The weapons in the real fights. fight.html and gpu-fight.html load this file, and it loads the fight (fight.js); the rules of the weapons are weapons.js, weapons.json and weapons-fight.js, whose arm() is all that is asked here.
-// What is in this file: with what he begins, what lies about in each place, the keys Q and E, the two hands on the glass, and that a stroke asks for a list of enemies. The class Bearing is the same for the one relic he can carry. No renderer in here.
-// Left click is his left hand, right click his right. Q takes up with the left, E with the right; with something in that hand already the two change places, and held down the key lays it down. What needs both hands takes both, whichever key asked for it.
-// Every weapon that lies in the picture has its name beside it, however far off and also in a fight; Q and E stand there only for what he can reach. With the mouse on a name its card opens (js/item-hover.js).
+// What is in this file: with what he begins, what lies about in each place, the key E, the two hands on the glass, and that a stroke asks for a list of enemies. The class Bearing is the same for the one relic he can carry. No renderer in here.
+// Left click is his left hand, right click his right. E takes up what lies nearest (js/interact.js): into an empty hand, the left first, else into his bag; what needs both hands takes both. He lays a thing down from the inventory; only fight.html, which has none, does it with E held down.
+// Every weapon that lies in the picture has its name beside it, however far off and also in a fight; E stands there only on the one the key would take. With the mouse on a name its card opens (js/item-hover.js).
 // A relic that has a card (js/relic-cards.js) shows it beside him while he stands at it and the mouse is on no name; its icon stands by his health once it is his. Both pages share the ground labels in relic-drops.js.
-// F uses the relic he carries, G takes up the one at his feet and lays the other in its place. (Shift+F and shift+G are the page's own: gpu/main.js.) Only WebGL and the bag=0 test fixture scatter starter equipment. Definitions live in weapons.json.
+// Q uses the relic he carries, E takes up the one at his feet and lays the other in its place. (F and G do nothing any more; shift+F and shift+G are the page's own: gpu/main.js.) Only WebGL and the bag=0 test fixture scatter starter equipment. Definitions live in weapons.json.
 // What he has when he falls he has when he comes back, and what he laid down lies where he laid it. A relic that he has used is ready again then.
-import {groundLabels} from './relic-drops.js';
+import {groundLabels} from './relic-drops.js';import {nearest,lying} from './interact.js';
 import {ThornCleave} from './thorn-cleave.js';
 import {Frost} from './frost-bind.js';
 import {before} from './fight.js';import {stage} from './fight-cast.js';import {arm} from './weapons-fight.js';import {skills} from './weapons-skills.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {breaks} from './fight-glass.js';import {RelicCards} from './relic-cards.js';import {giantsBone} from './relic-bone.js';import {ItemHover} from './item-hover.js';import {ARSENAL,HOLDS as TRIAL,recruit,prepare,equip} from './unique/arsenal.js';
@@ -28,6 +28,7 @@ const CSS=`#hands{position:absolute;left:50%;bottom:30px;transform:translateX(-5
 .bare #hands,.bare #relic,.bare #fight .tag{display:none}`;
 
 /* for the names of what lies there (Wielding.body). How far his body reaches round its bones, metres; from where to how wide a weapon is, in his hand */const BODY={Hips:.2,Spine:.2,Spine1:.21,Spine2:.22,Neck:.17,Head:.17,HeadTop_End:.12,LeftUpLeg:.15,RightUpLeg:.15,LeftLeg:.13,RightLeg:.13},HELD={dagger:[-.08,.06],longsword:[-.15,.13],torch:[-.19,.07],thornblade:[-.41,.4]};
+let page=false;/* X, handed on to gpu/main.js as its Q: not his relic */
 class Wielding{
  constructor(F,A){this.F=F;this.A=A;this.down={l:0,r:0};this.tags=new Map();this.glass();this.keys();this.sound();this.meets();
   const st=F.step;F.step=(raw,...a)=>{st.call(F,raw,...a);if(raw>0&&!F.paused)this.after(raw)};
@@ -38,11 +39,10 @@ class Wielding{
  get live(){const F=this.F;return F.input.live&&!F.paused&&!F.fallen&&F.rig.mode==='game'}
 
  /* ---- keys. Caught before main.js hears them: Q was the quality of the picture there, which is on X now ---- */
- keys(){const A=this.A,H=A.hands,down=this.down,hand={KeyQ:'l',KeyE:'r'};let own=false;
-  addEventListener('keydown',e=>{const c=e.code,h=hand[c];if(own||!h&&c!=='KeyX'||e.ctrlKey||e.metaKey||e.altKey)return;e.stopImmediatePropagation();if(e.repeat)return;if(c==='KeyX'){own=true;dispatchEvent(new KeyboardEvent('keydown',{code:'KeyQ'}));own=false;return}if(!this.live)return;
-   /* an empty hand takes at once. A full one: let go of soon it changes places, held it lays down */if(H[h].thing)down[h]=1e-3;else this.take(h)},true);
-  addEventListener('keyup',e=>{const h=hand[e.code];if(!h||!down[h])return;down[h]=0;if(this.live)this.take(h)},true);addEventListener('blur',()=>{down.l=down.r=0})}
- take(h){const A=this.A;if(!A.hands.near(this.F.pos)[h])return this.flash(h,'no');A.soon(()=>A.take(h))}
+ keys(){const A=this.A,H=A.hands,down=this.down,act=()=>A.pick?A.soon(()=>nearest()?.act()):nearest()?.act();
+  addEventListener('keydown',e=>{const c=e.code;if(c!=='KeyE'&&c!=='KeyX'||e.ctrlKey||e.metaKey||e.altKey)return;e.stopImmediatePropagation();if(e.repeat)return;if(c==='KeyX'){page=true;dispatchEvent(new KeyboardEvent('keydown',{code:'KeyQ'}));page=false;return}if(!this.live)return;
+   /* at once. Without a bag: let go of soon it takes, held it lays down what the hand he struck with last holds */const h=H[A.last].thing?A.last:A.last==='l'?'r':'l';if(!A.bag?.swaps&&H[h].thing)down[h]=1e-3;else act()},true);
+  addEventListener('keyup',e=>{if(e.code!=='KeyE'||!down.l&&!down.r)return;down.l=down.r=0;if(this.live)act()},true);addEventListener('blur',()=>{down.l=down.r=0})}
 
  /* ---- sound and sparks of taking up and laying down: chains and fire, as recorded for the place ---- */
  sound(){const F=this.F,A=this.A;A.bring('clink',9,'chain_clink_0','mp3');const spray=(x,y,z,n,k)=>{for(let i=0;i<n;i++)F.fx.g.bit(x+pn()*.07,y+pn()*.06,z+pn()*.07,pn()*1.4,.6+R()*2.2*k,pn()*1.4,.3+R()*.75,.003+R()*.003,1,1.1)};
@@ -84,7 +84,7 @@ class Wielding{
 
 /* ---- the one relic he carries: what is his is the Relics of weapons-skills.js; here are its keys, its things on the ground and its mark over his hands ---- */
 class Bearing{
- constructor(F,A,S){this.F=F;this.A=A;this.S=S;this.R=S.relic;this.bodies=new Map();this.quiet=0;const g=this.box=document.createElement('div');g.id='relic';g.innerHTML='<kbd>F</kbd><b></b><i></i><em></em>';F.hud.r.insertBefore(g,F.hud.say);[,this.name,this.bar,this.secs]=g.children;this.keys();this.cards=new RelicCards(F,A,g);/* the card, and the icon by his health bar, of every relic that has one */
+ constructor(F,A,S){this.F=F;this.A=A;this.S=S;this.R=S.relic;this.bodies=new Map();this.quiet=0;const g=this.box=document.createElement('div');g.id='relic';g.innerHTML='<kbd>Q</kbd><b></b><i></i><em></em>';F.hud.r.insertBefore(g,F.hud.say);[,this.name,this.bar,this.secs]=g.children;this.keys();this.cards=new RelicCards(F,A,g);/* the card, and the icon by his health bar, of every relic that has one */
   A.on((k,d)=>{if(k==='relic took'){this.lies();F.snd.play('clink',{g:.9,r:1.1,w:.05});this.write()}else if(k==='relic')this.flash('go');else if(k==='waits')this.flash('no')});
   /* a relic he used is ready when he stands up again */const rs=F.reset.bind(F);F.reset=s=>{rs(s);this.quiet=0;for(const t of this.R.things)t.left=0};
   const st=F.step;F.step=(raw,...a)=>{st.call(F,raw,...a);if(raw>0&&!F.paused)this.after(raw)};this.write()}
@@ -93,17 +93,15 @@ class Bearing{
  async put(id,[x,z,yaw=0]){const F=this.F,o=await relicBody(F.hero.o.as,this.R.kit[id].body);o.rotation.y=yaw;const t=this.R.put(id,{x,y:F.arena.y(x,z)??0,z});this.bodies.set(t.uid,o);this.rest(t,o);enterItem(F.world,o);this.cards.pic(id);return t}
  rest(t,o){o.visible=!!t.at;if(t.at){o.position.set(t.at.x,t.at.y,t.at.z);o.updateMatrixWorld(true)}}
  lies(){for(const t of this.R.things){const o=this.bodies.get(t.uid);if(o)this.rest(t,o)}}
- keys(){addEventListener('keydown',e=>{const c=e.code;if(c!=='KeyF'&&c!=='KeyG'||e.shiftKey&&!this.F.sprints/* he sprints: then it is his relic, not the page's own key */||e.ctrlKey||e.metaKey||e.altKey)return;e.stopImmediatePropagation();if(e.repeat||!this.F.input.live||this.F.paused||this.F.fallen)return;if(c==='KeyF')this.S.use();else if(!this.can||!this.S.take())this.flash('no')},true)}
- // in the grip of an enemy, or falling, he picks nothing up
- get can(){return!['held','plunge'].includes(this.F.state)}
+ keys(){addEventListener('keydown',e=>{const c=e.code,old=c==='KeyF'||c==='KeyG';if(page||c!=='KeyQ'&&!old||old&&e.shiftKey&&!this.F.sprints/* he sprints: then he does not mean the page's own key */||e.ctrlKey||e.metaKey||e.altKey)return;e.stopImmediatePropagation();if(old||e.repeat||!this.F.input.live||this.F.paused||this.F.fallen)return;this.S.use()},true)}
  write(){const q=this.R.relic;this.box.classList.toggle('none',!q);this.name.textContent=q?q.name:'No relic'}
  flash(c){const e=this.box;e.classList.remove('go','no');void e.offsetWidth;e.classList.add(c);clearTimeout(e.w);e.w=setTimeout(()=>e.classList.remove(c),320)}
  after(raw){const F=this.F,A=this.A,R=this.R,left=R.left,n=left>0?Math.ceil(left)+'':'',see=!F.fallen&&(R.held||!F.him.shown())?1:.8;if(see!==this.see)this.box.style.opacity=this.see=see;if(n!==this.n){this.secs.textContent=this.n=n;this.box.classList.toggle('waits',!!n)}const p=R.part.toFixed(3);if(p!==this.p)this.bar.style.transform=`scaleX(${this.p=p})`;
-  if(F.state==='slash'||F.state==='skill')this.quiet=1.2;else this.quiet-=raw;const at=F.fallen||A.pick||!this.can?null:R.near(F.pos),calm=this.quiet<=0,near=this.near=calm||at&&this.cards.pic(at.id)?at:null;this.cards.step(raw,A.hover?.thing?null:near,calm)}
+  if(F.state==='slash'||F.state==='skill')this.quiet=1.2;else this.quiet-=raw;const n1=nearest(),at=n1?.relic?n1.thing:null,calm=this.quiet<=0,near=this.near=calm||at&&this.cards.pic(at.id)?at:null;this.cards.step(raw,A.hover?.thing?null:near,calm)}
 }
 
 before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his sword: he keeps the old rule */if(ARSENAL)await prepare(F);const A=await arm(F,ARSENAL?{json:recruit(await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json()))}:{});stage.planted?.arm(F,A);
- for(const h of ['l','r'])A.give(h,(ARSENAL?TRIAL:HOLDS)[h]);
+ for(const h of ['l','r'])if(!ARSENAL||TRIAL[h])A.give(h,(ARSENAL?TRIAL:HOLDS)[h]);
  // Normal GPU fights create their spares directly in inventory-fight.js, before input goes live.
  const ground=!F.V.r.isWebGPURenderer||new URLSearchParams(location.search).get('bag')==='0',at=ground&&lie(F);
  if(ground){const big=Object.values(A.kit.weapons).filter(w=>w.hands==='two');const L=[...at.small.map(p=>['dagger',p]),...at.big.slice(0,big.length).map((p,i)=>[big[i].id,p])];for(const [id,[x,z,yaw]] of L)await A.put(id,{x,z,yaw})}
@@ -111,4 +109,4 @@ before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his 
  A.wield=new Wielding(F,A);
  /* both buttons together: the move of what he holds (guards, the brand, the fire). A blow that does not say whose it was (F.wound: from) is the one enemy's, under the name he has in his list */const S=skills(A),c=S.caught.bind(S);S.caught=(g,x,z,w)=>c(g,x,z,{...w,from:w.from??'enemy'});
  /* the new renderer alone draws its ice (gpu/frost-bind.js). It never lies on the ground: he has it in his bag */if(F.V.r.isWebGPURenderer)F.frost=new Frost(F,A);else delete A.kit.relics.frost_bind;
- /* where its ground is not made yet, nobody finds this one (gpu/relic-stomp.js: GROUND) */if(!F.world?.stomp)delete A.kit.relics.stomp;/* so far only the serpent's fight on the new renderer knows it */if(F.V.r.isWebGPURenderer&&F.him.reels)giantsBone(A);else delete A.kit.relics.giants_bone;/* its water and its arms are drawn by the new renderer only (gpu/relic-hand.js) */if(!F.V.r.isWebGPURenderer)delete A.kit.relics.hanged_hand;A.bears=new Bearing(F,A,S);groundLabels(A.bears);if(ground)await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).filter(id=>id!=='frost_bind').length,at));breaks(F,A);A.hover=new ItemHover(F,A);if(ARSENAL)await equip(A);window.ARMS=A;/* hand into hand */if(new URLSearchParams(location.search).get('combo')!=='0'&&F.V.r.isWebGPURenderer)await (await import('./hero-combo.js')).combos(F,A);/* a trial: js/hero-moves.js */if(new URLSearchParams(location.search).get('moves')==='1'&&F.V.r.isWebGPURenderer)await (await import('./hero-moves.js')).moves(F,A)});
+ /* where its ground is not made yet, nobody finds this one (gpu/relic-stomp.js: GROUND) */if(!F.world?.stomp)delete A.kit.relics.stomp;/* so far only the serpent's fight on the new renderer knows it */if(F.V.r.isWebGPURenderer&&F.him.reels)giantsBone(A);else delete A.kit.relics.giants_bone;/* its water and its arms are drawn by the new renderer only (gpu/relic-hand.js) */if(!F.V.r.isWebGPURenderer)delete A.kit.relics.hanged_hand;lying(A);A.bears=new Bearing(F,A,S);groundLabels(A.bears);if(ground)await A.bears.strew(lieRelics(F,Object.keys(A.kit.relics).filter(id=>id!=='frost_bind').length,at));breaks(F,A);A.hover=new ItemHover(F,A);if(ARSENAL)await equip(A);window.ARMS=A;/* hand into hand */if(new URLSearchParams(location.search).get('combo')!=='0'&&F.V.r.isWebGPURenderer)await (await import('./hero-combo.js')).combos(F,A);/* a trial: js/hero-moves.js */if(new URLSearchParams(location.search).get('moves')==='1'&&F.V.r.isWebGPURenderer)await (await import('./hero-moves.js')).moves(F,A)});

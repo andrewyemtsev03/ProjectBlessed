@@ -11,82 +11,7 @@ y,x=np.mgrid[0:a.shape[0],0:a.shape[1]];k=np.clip(1.6-np.hypot((x-818)/27,(y-249
 a=np.concatenate([a[:46],a[46:602],a[680:]]);FR=np.clip(gaussian_filter(a,3.2,mode=('nearest','wrap')),0,1)**.7;ASP=a.shape[1]/a.shape[0]
 TAU=math.tau
 
-# ---------------------------------------------------------------- the hand
-# bones: a, b, radius at a and b, wider than high, how softly it joins, kind (0 flesh, 1 first, 2 middle, 3 last joint with nail, 4 sinew), swell
-K=[]
-def bone(a,b,ra,rb,w=1.,k=.5,kind=0,sw=0.):K.append([*a,*b,ra,rb,w,k,kind,sw])
-wr=(-4.7,2.75,-.1)
-bone((-12.6,-1.1,-.3),(-7.4,1.95,-.2),1.72,1.50,1.18,.8);bone((-7.4,2.0,-.2),wr,1.52,1.22,1.30,.8)
-for z,x in ((1.0,-.4),(-.15,0.),(-1.05,-.5)):bone((-4.3,2.55,z*.55),(x,3.72,z*1.15),1.12,.98,1.0,.7)   # the thick of the hand
-bone((-3.2,2.55,1.3),(-.55,3.35,2.1),.95,.55,1.,.7)                                       # the web to the thumb
-MCP=dict(i=(.25,4.35,1.75),m=(.62,4.62,.55),r=(.35,4.45,-.68),l=(-.25,4.02,-1.80))
-for n,rr in zip('imrl',(.88,.92,.86,.76)):
-    m=MCP[n];s=(wr[0]+.5,wr[1]+.12,wr[2]+(m[2]-wr[2])*.42);bone(s,(m[0]-.12,m[1]-.22,m[2]),.98,rr,1.08,.62)
-    bone((s[0]+.5,s[1]+.98,s[2]),(m[0]-.35,m[1]+rr*.70,m[2]),.10,.20,1.,.42,4)         # sinew on the back of the hand
-    bone((m[0]-.16,m[1]+.14,m[2]),(m[0]+.14,m[1]+.14,m[2]),rr*.86,rr*.84,.92,.35)       # knuckle
-def finger(n,P,R,k=.26):
-    p=MCP[n] if isinstance(n,str) else n
-    for j,q in enumerate(P):
-        bone(p,q,R[j]*(1.0 if j else 1.02),R[j+1],1.03,k if j else .5,j+1,.17);p=q
-finger('i',[(3.05,5.35,2.25),(4.70,3.40,2.50),(5.08,.62,2.58)],[.80,.71,.62,.47])
-finger('m',[(3.75,6.05,.62),(5.35,4.55,.70),(5.52,2.35,.74)],[.84,.75,.65,.50])
-finger('r',[(3.15,5.55,-1.05),(4.55,3.45,-1.20),(4.62,.72,-1.28)],[.78,.70,.60,.46])
-finger('l',[(1.95,4.75,-2.55),(3.15,3.25,-2.90)],[.72,.62,.55])                          # the last joint has broken off, it lies in the sand (finger_end)
-bone((-4.0,2.45,.9),(-1.55,2.25,2.75),1.05,.95,1.0,.8)                                   # ball of the thumb
-bone((-1.55,2.25,2.75),(.75,2.10,4.05),.88,.74,1.02,.45,2,.08);bone((.75,2.10,4.05),(2.55,.80,4.55),.74,.52,1.1,.25,3,.10)
-HAND=np.array(K,float)
-# one joint of a finger. t: 0..1 along it, u: towards the back of the finger, s: sideways
-@njit(**FM)
-def flesh(x,y,z,B,n):
-    ax,ay,az,bx,by,bz,ra,rb,w,k,kind,sw=B[n];tx=bx-ax;ty=by-ay;tz=bz-az;L=math.sqrt(tx*tx+ty*ty+tz*tz);tx/=L;ty/=L;tz/=L
-    sx=-tz*tx;sy=-tz*ty;sz=1-tz*tz;q=math.sqrt(sx*sx+sy*sy+sz*sz);sx/=q;sy/=q;sz/=q
-    ux=sy*tz-sz*ty;uy=sz*tx-sx*tz;uz=sx*ty-sy*tx
-    X=x-ax;Y=y-ay;Z=z-az;l=X*tx+Y*ty+Z*tz;s=(X*sx+Y*sy+Z*sz)/w;u=X*ux+Y*uy+Z*uz;d=rcone(l,math.hypot(s,u),L,ra,rb)
-    if kind==0 or kind==4 or d>.6:return d
-    t=l/L;r=ra+(rb-ra)*min(max(t,0),1);back=ss(-.15,.55,u/r);ang=s/r
-    d+=sw*r*math.sin(math.pi*min(max(t,0),1))**2*(.65-.35*(1-back))                       # thin between the joints
-    if kind>=2:                                                                           # folds of skin over the joint, deep in the middle
-        e=l+.10*r*ang*ang
-        for c,h in ((-.36,.6),(-.13,1.),(.10,1.),(.33,.7)):d+=.075*h*r*back*math.exp(-((e-c*r)/(.050*r))**2)
-        d-=.15*r*back*math.exp(-(l/(.46*r))**2)
-        d+=.055*r*(1-back)*math.exp(-((l-.05*r)/(.06*r))**2)                              # and the crease inside
-    if kind<3:d+=.030*math.exp(-((l-(.52+.03*kind)*L-.03*ang)/.022)**2)                   # where the blocks of the colossus meet
-    else:
-        c=(t-.80)/.33;q=abs(ang)/.66;n8=(abs(c)**3.2+q**3.2)**(1/3.2)                     # the nail
-        if u>0:d+=.15*r*math.exp(-((n8-1.06)/.09)**2)*(1-.7*ss(.3,1.,c))-(.05*r*ss(1.,.9,n8) if n8<1 else 0.)
-
-    return d
-BIG=1.5                                # the colossus: bones are written at two thirds, wear and cracks at true size
-@njit(**FM)
-def f_hand(x,y,z,B,T):return BIG*hand0(x/BIG,y/BIG,z/BIG,B,T)*.82+.82*(worn(x,y,z,3,1.75,1.2-.55*ss(.9,2.7,x))+.35*worn(x*1.7+4,y*1.7,z*1.7,23,1.2,.6))
-@njit(**FM)
-def hand0(x,y,z,B,T):
-    d=9.
-    for n in range(len(B)):
-        e=flesh(x,y,z,B,n);k=B[n,9]
-        d=smin(d,e,k) if d<8 else e
-    if d>.7:return d
-    # hollow of the palm
-    d=smax(d,-ell(x+.6,y-1.45,z-.2,2.3,1.25,1.45),.5)
-    # the bracelet: two ropes and a frieze between them, all the way round
-    lx=x+5.75;ly=y-2.43;l=lx*.95+ly*.31
-    if abs(l)<1.1:
-        an=math.atan2(-lx*.31+ly*.95,(z+.15)/1.22);g=ss(-.35,.0,fbm(x*.7,y*.7,z*.7,77,3)+.18)
-        rope=0.
-        for c in (-.78,.78):
-            q=(l-c)/.15
-            if abs(q)<1:rope=max(rope,(.13+.03*math.sin(an*34+q*2.2))*math.sqrt(1-q*q))
-        fr=(.03+.050*pic(T,-an/TAU*3+.3,(l+.58)/1.16)) if abs(l)<.60 else 0.
-        d-=g*max(rope,fr)
-    # broken: the end of the little finger, a slab off the back of the hand, the edge of the wrist
-    c=.88*(x-2.95)-.80*(y-3.45)+.10*(z+2.9);d=smax(d,(c/1.19+.09*fbm(x*3,y*3,z*3,5,4)) if z<-1.9 and x>1.6 else -9.,.03)
-    c=(x+2.2)*-.10+(y-5.02)*.92+(z+1.2)*-.38;d=max(d,min(.30,c+.10*fbm(x*1.3,y*1.3,z*1.3,8,4)))
-    return d
-@njit(**FM)
-def f_fend(x,y,z,B,T):                 # the fallen end of the little finger, lying on its side
-    X=x/BIG;Y=y/BIG;Z=z/BIG;d=flesh(X,Y,Z,B,0)
-    if d>.6:return d*BIG
-    d=max(d,-(X+.05)+.10*fbm(X*3,Y*3,Z*3,5,4))*BIG;return (d+worn(x,y,z,63,1.1,.95))*.85
+from hand import f_hand,f_fend,HAND,FEND,calmed    # the hand and its fallen finger end have a file of their own
 
 # ---------------------------------------------------------------- columns
 @njit(**FM)
@@ -278,10 +203,9 @@ def f_skull(x,y,z,B,T):                # a draught ox of a size nobody has bred 
     return (d+boneskin(x,y,z,37))*.8
 
 O=np.zeros((1,1))
-FE=np.array([[0,0,0,1.75,0,0,.60,.44,1.05,.26,3,.10]],float)
 P={ # what: volume, from, to, fineness, numbers, stuff
- 'hand':(f_hand,(-17.4,-1.3,-5.9),(9.6,10.4,8.1),.029,HAND,'stone'),
- 'finger_end':(f_fend,(-.6,-1.1,-1.1),(3.6,1.2,1.2),.0155,FE,'stone'),
+ 'hand':(f_hand,(-17.4,-.2,-5.9),(9.6,10.4,8.1),.022,HAND,'stone'),
+ 'finger_end':(f_fend,(-.6,-1.1,-1.1),(3.6,1.2,1.2),.0125,FEND,'stone'),
  'column_tall':(f_tall,(-1.25,-1.2,-1.25),(1.25,7.95,1.25),.0125,O,'stone'),
  'column_stub_a':(f_stub_a,(-.95,-1.2,-.95),(.95,4.3,.95),.0105,O,'stone'),
  'column_stub_b':(f_stub_b,(-.8,-1.1,-.8),(.8,3.2,.8),.0095,O,'stone'),
@@ -298,7 +222,7 @@ P={ # what: volume, from, to, fineness, numbers, stuff
  'limb_bones':(f_limb,(-1.35,-.3,-.9),(1.75,.5,1.45),.0085,O,'bone'),
  'ribs_loose':(f_ribs,(-1.4,-.4,-1.2),(1.4,.75,1.2),.0085,O,'bone'),
  'skull':(f_skull,(-.95,-.1,-.95),(1.12,1.12,1.32),.0072,O,'bone')}
-def colour(V,G,cav,stuff,h):
+def colour(V,G,cav,stuff,h,e=1.):          # e: how strongly hollows are darker and edges paler
     c1=cav(max(.035,h*2.2));c2=cav(.16);n=fbms(V*.55,801,4);m=fbms(V*2.3,811,4);col=np.ones((len(V),3))
     if stuff=='stone':
         bed=fbms(np.c_[V[:,0]*.12,V[:,1]*2.2,V[:,2]*.12],821,4)                            # the beds the stone was laid down in
@@ -307,10 +231,16 @@ def colour(V,G,cav,stuff,h):
         warm=np.clip(.5+n*1.1+bed*.6,0,1)[:,None];col=np.array([1.0,.90,.80])*(1-warm)+np.array([1.10,.93,.72])*warm
     else:
         k=1+.22*n+.22*m;warm=np.clip(.5+m,0,1)[:,None];col=np.array([1.0,.93,.80])*(1-warm)+np.array([1.05,.90,.68])*warm
-    k=k*(1-.52*np.clip(c1*1.2,0,1)-.34*np.clip(c2,0,1))*(1+.42*np.clip(-c1*1.6,0,1)+.10*np.clip(-c2,0,1))
+    k=k*(1-.52*e*np.clip(c1*1.2,0,1)-.34*e*np.clip(c2,0,1))*(1+.42*e*np.clip(-c1*1.6,0,1)+.10*np.clip(-c2,0,1))
     return np.clip(col*k[:,None],.05,1.9)
+def drifts(V,G,cav):                   # where the wind leaves sand on the hand: on what is nearly level, more in hollows and behind steps, bare on the ridges. 0..1
+    r=.22;E=np.eye(3)*r;Y=np.stack([cav.at(V+e)-cav.at(V-e) for e in E],1);Y=Y[:,1]/np.maximum(np.linalg.norm(Y,axis=1),1e-9)
+    hol=np.maximum(cav(.16),cav(.45)*1.1);n=fbms(V*.8,851,4);s=lambda a,b,v:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1))
+    return s(.70,.90,Y+.10*n)*s(-.02,.34,hol+.30*n+.10*(Y>.93))
 if __name__=='__main__':
     A=[a for a in sys.argv[1:] if '=' not in a];co=float(dict(a.split('=') for a in sys.argv[1:] if '=' in a).get('coarse',1))
     for n in (P if not A or A==['all'] else A):
-        t=time.time();f,lo,hi,h,B,st=P[n];h*=co;V,F,G,cav=skin(f,lo,hi,h,B,FR);np.savez(f'{W}/high/{n}.npz',V=V.astype(np.float32),F=F,G=G.astype(np.float32),C=colour(V,G,cav,st,h).astype(np.float32),stuff=st)
+        t=time.time();f,lo,hi,h,B,st=P[n];h*=co
+        if n in('hand','finger_end'):v,q,_,_=skin(f,lo,hi,h*1.5,calmed(B),FR);np.savez(f'{W}/high/{n}_low.npz',V=v.astype(np.float32),F=q);del v,q    # what the light mesh is thinned from
+        V,F,G,cav=skin(f,lo,hi,h,B,FR);np.savez(f'{W}/high/{n}.npz',**({'S':drifts(V,G,cav).astype(np.float32)} if n=='hand' else {}),V=V.astype(np.float32),F=F,G=G.astype(np.float32),C=colour(V,G,cav,st,h,1.6 if n in('hand','finger_end') else 1.).astype(np.float32),stuff=st)
         print(n,len(F),'triangles',V.min(0).round(2),V.max(0).round(2),round(time.time()-t),'s',flush=True)

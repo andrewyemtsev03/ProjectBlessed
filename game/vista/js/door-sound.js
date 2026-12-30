@@ -33,15 +33,15 @@ export class DoorSound extends FightSound{
   else if(k==='dies'){this.unwarn();this.douse();this.hush(this.flame,.5);this.flame=null;this.due=[];S('die',{far:36,w:.18,vary:0})}}
  // steps, knocks, and iron that is never quite still
  heard(e,m){const f=m.f,p=e.position||f,n=e.name,at=[p.x,p.z],s=e.strength??.5;
-  if(n==='footstep'){if(!e.both)this.say('step',{at,far:15,w:.09,vary:.06})}
-  else if(n==='knocks'){if(f.state==='answer')this.say('rap',{at,pick:e.index,far:26,w:.18,vary:.02})}
+  if(n==='footstep'){/* a foot shifted within a blow is only a scrape; the later the fight, the heavier he treads */if(!e.both&&s>.08)this.say('step',{at,g:cl(.35+1.1*s,0,1.15)*(1+.1*m.phase),r:1-.05*m.phase,far:15+2*m.phase,w:.09,vary:.06})}
+  else if(n==='knocks'){if(f.state==='answer'){this.say('rap',{at,pick:e.index,far:26,w:.18,vary:.02});/* each knock shakes more loose */if(e.index)this.say('settle',{at,g:.4+.25*e.index,far:20,w:.14,wait:.16,vary:.05})}}
   else if(n==='closes'){/* the wake has its own; a small give of the leaves is only iron */if(f.state==='wake'||f.dead)return;if(s>=.5)this.say('shut',{at,g:.45+.5*cl(s,0,1.1),far:22,w:.12});else this.say('settle',{at,g:.5+1.6*s,far:14,w:.1,vary:.06})}
   else if(n==='chains'){if(this.c&&this.c.currentTime-(this.rang??-9)>2.6&&!f.dead){this.rang=this.c.currentTime;this.say('settle',{at,g:.35+.4*cl(s),far:12,w:.1,vary:.08})}}
-  else if(n==='crashes'){this.say('fall',{at,g:1.05,far:36,w:.24,vary:0});this.say('ash',{at,far:26,w:.14,vary:0,wait:2.1})}}
- struck({x,z,crit,soft}){const at=[x,z];this.say(soft?'burn':'hit',{at,g:crit?1.25:1,r:crit?.9:1,far:16,w:.09,vary:.05});if(crit)this.say(soft?'hit':'rap',{at,g:.5,far:16,w:.1})}
+  else if(n==='crashes'){this.say('fall',{at,g:1.05,far:36,w:.24,vary:0});this.say('ash',{at,far:26,w:.14,vary:0,wait:2.1});/* the kilns give their fire back to him, it goes up in one column, and the hall is quiet (door-fx.js, grave) */this.say('draught',{at,g:.9,far:36,w:.24,vary:0,r:.82,wait:.7});this.say('jet',{at,g:1.15,far:36,w:.24,vary:0,r:.68,wait:2.3})}}
+ struck({x,z,crit,soft}){const at=[x,z];/* the weapon's own sound on wood takes the place of the first (weapons-fight.js, MET); the hollow of him stays */this.say(soft?'burn':'hit',{at,g:crit?1.25:1,r:crit?.9:1,far:16,w:.09,vary:.05});if(crit||!soft)this.say(soft?'burn':'rap',{at,g:crit?.55:.34,r:crit?1:1.12,far:16,w:.1})}
  cue(n){if(n==='creak')this.say('settle',{g:.9,far:14,pick:1})}
  beds(m,dt){const f=m.f;if(!(dt>0)||!this.c)return;
   if(this.due.length){const L=this.due;this.due=[];for(const q of L){if(m.t<q[0]){this.due.push(q);continue}/* it was called off before its hour */if(q[2].own!==undefined&&!m.zones.some(z=>z.own===q[2].own))continue;this.say(q[1],q[2])}}
-  /* the furnace: wide open when he is, behind the cracks when he burns, a breath of it when he sleeps */const want=f.dead?0:m.soft?1:m.phase>1?.4:f.state==='sleep'?.16:.1,d=Math.hypot(f.x-this.x,f.z-this.z);if(!this.flame){if(want<=0||!this.loop)return;const s=this.flame=this.say('fire',{g:.0001,far:16,vary:0,w:.12});if(!s)return;s.loop=true;[s.loopStart,s.loopEnd]=this.loop;s.onended=()=>{this.own.delete(s);this.live--;if(this.flame===s)this.flame=null}}
+  /* the furnace: wide open when he is, behind the cracks when he burns, a breath of it when he sleeps */const want=f.dead?0:m.soft?1:m.phase>1?.42:f.state==='sleep'?.16:m.phase?.24:.1,d=Math.hypot(f.x-this.x,f.z-this.z);if(!this.flame){if(want<=0||!this.loop)return;const s=this.flame=this.say('fire',{g:.0001,far:16,vary:0,w:.12});if(!s)return;s.loop=true;[s.loopStart,s.loopEnd]=this.loop;s.onended=()=>{this.own.delete(s);this.live--;if(this.flame===s)this.flame=null}}
   this.flame.vol.setTargetAtTime(want/(1+(d/16)**1.8),this.c.currentTime,want>.5?.05:.25)}
 }

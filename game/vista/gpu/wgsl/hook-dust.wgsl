@@ -1,5 +1,5 @@
 //#use sprite
-// What the Widow's Hook throws about in the sun (js/unique/hook-fx.js): sand in heavy clouds with a bright and a dark side, black smoke off the fire, splinters of stone that fly, fall and stay lying. Where the ground itself is as bright as a flame, only what covers it can be seen. By night none of it is thrown
+// What the Widow's Hook throws about in the sun (js/unique/hook-fx.js): sand in heavy clouds with a bright and a dark side, black smoke off the fire, splinters of stone that fly, fall and stay lying. Where the ground itself is as bright as a flame, only what covers it can be seen. By night only the stones, when they all come down in a heap
 struct B{p:vec4f,v:vec4f,k:vec4f}// where, when | which way, how long | what (0 sand 1 smoke 2 stone) and its own number behind the point, how big, how thick, how high the ground lies there
 @bind var<storage,read> S:array<B>;
 @bind var<uniform> A:vec4f;
