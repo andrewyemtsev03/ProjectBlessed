@@ -48,3 +48,5 @@ Made from noise by `build.py`, no recording involved: all of `wind_spindrift`; t
 Looked at and left out because they whistle a tune: "Cold Arctic wind", "Whistling wind; good rumble", "Big Cold Winter Wind".
 
 The Chaos Harvester (`harvest/`): mixed by `tools/vista/weapons/harvester/sounds.py` out of recordings already in this folder (`fight/weapon`, `fight/wheel`, `fight/door`, `fight/crow`, `fight/hand`) and noise. Nothing new from outside.
+
+Mjolnir (`mjolnir/`): mixed by `tools/vista/weapons/mjolnir/sounds.py` out of recordings already in this folder (`fight/weapon`, `fight/wheel`, `fight/door`, `fight/hand`, `fight/dent`, `fight/clank`, `fight/tread`) and noise. Nothing new from outside.
