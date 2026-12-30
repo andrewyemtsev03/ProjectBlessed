@@ -4,7 +4,7 @@ globalThis.GPUBufferUsage={UNIFORM:64};const {HookFx,FILES}=await import('../../
 let writes=0,draws=0,killed=0,grains=0;const queue={writeBuffer(b,o,f,a=0,n=f.length){writes++;assert(a+n<=f.length&&o+n*4<=b.size,b.label+' written past its end')},onSubmittedWorkDone:async()=>{}};
 const buf=(label,d)=>({label,size:typeof d==='number'?d:d.byteLength,destroy(){killed++}});
 const g={d:{queue},files:{},async load(n){for(const f of n)this.files[f]=''},async ready(){},storage:buf,buf,draw:l=>({p:{},use(){},l})};
-const pair={flash:null,light(p,color,k,out,stand){assert(p.every(Number.isFinite)&&k>0);this.flash={p,k,out,stand,t:0}}};
+const pair={flash:null,light(p,color,k,out,stand){assert(p.every(Number.isFinite)&&k>0);this.flash={p,color,k,out,stand,t:0}}};
 const n=(...a)=>{grains++;assert(a.slice(0,8).every(Number.isFinite))};
 const w={g,shine:[],lays:[],tier:{name:'High'},pipe:{gD:{}},fx:{pair,cam:{shake:0},g:{puff:n,bit:n}},trail:{press(){}},haze:[],ground:()=>0};
 assert.equal(await HookFx.load({}),null);const fx=await HookFx.load(w,{ground:(x,z)=>x>50?null:0});assert.equal(w.hookFx,fx);assert.deepEqual(Object.keys(g.files),FILES);
@@ -21,4 +21,4 @@ fx.show=false;let d0=draws;pic();assert.equal(draws,d0);fx.show=true;
 fx.clear();assert(!fx.live);assert.equal(pair.flash,null);d0=draws;pic();assert.equal(draws,d0,'nothing after clear');play(60,8);for(let i=0;i<60*8;i++)fx.step(1/60,1/60);assert(!fx.live,'dies by itself');d0=draws;let w0=writes;pic();assert.equal(draws+writes,d0+w0);
 /* by night no sand, no smoke, no broken slab; under a high sun all of it, the air trembles, nothing leaves its ring, and all of it goes away again */assert.equal(fx.dn+fx.en,0);assert.equal(w.haze.length,0);fx.bright=1;let hazy=0;const step=fx.step.bind(fx);fx.step=(...a)=>{step(...a);hazy=Math.max(hazy,w.haze.length)};for(let i=0;i<3;i++)play(60,8);fx.step=step;assert(fx.dn>300&&fx.en>2&&fx.en<=24&&hazy===2,[fx.dn,fx.en,hazy]+'');assert(fx.fd.every(Number.isFinite)&&fx.fe.every(Number.isFinite));for(let i=0;i<60*8;i++)fx.step(1/60,1/60);assert(!fx.live);d0=draws;pic();assert.equal(draws,d0);assert.equal(w.haze.length,0);play(60,8);fx.clear();assert(!fx.live&&!w.haze.length);assert.equal(fx.dn+fx.en,0);fx.bright=0;
 /* rubbish is passed over */fx.sample({hook:[NaN,0,0]});fx.bite({});fx.chain([]);fx.drag({id:1});fx.letGo({id:9});fx.taut();
-fx.dispose();fx.dispose();await 0;await 0;assert.equal(w.shine.length+w.lays.length,0);assert.equal(killed,9);assert.equal(w.hookFx,null);console.log('hook-fx: all right,',grains,'grains,',draws,'draws');
+fx.dispose();fx.dispose();await 0;await 0;assert.equal(w.shine.length+w.lays.length,0);assert.equal(killed,10);assert.equal(w.hookFx,null);console.log('hook-fx: all right,',grains,'grains,',draws,'draws');
