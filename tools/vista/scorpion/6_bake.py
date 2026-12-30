@@ -27,7 +27,7 @@ else:
  k,f,inv=np.unique(np.round(P*4e4).astype('i8'),axis=0,return_index=True,return_inverse=True);inv=inv.ravel();t=inv[I];q=P[f].astype('f8');c=np.cross(q[t[:,1]]-q[t[:,0]],q[t[:,2]]-q[t[:,0]]);nq=np.zeros_like(q);[np.add.at(nq,t[:,j],c) for j in range(3)];nq/=np.maximum(np.linalg.norm(nq,axis=1),1e-15)[:,None]
  H=mesh('high',P,I,up(U),nq[inv]);H.data.attributes.new('mask','FLOAT','POINT').data.foreach_set('value',mask)
  # where the hide has its dry cracks: not on teeth and gums, not on claws and pads
- y_,z_=P[:,1],P[:,2];up_=1.99-(z_-3.2)*.381;lo_=1.80-(z_-3.22)*.569;cl=lambda a:np.clip(a,0,1);dry=cl((y_-.22)/.2)*(1-cl((up_+.03-y_)/.04)*cl((y_-lo_+.03)/.04)*cl((z_-3.1)/.08));H.data.attributes.new('dry','FLOAT','POINT').data.foreach_set('value',dry.astype('f4'));body=L['part']<4;lo=mesh('low',L['p'],L['i'][body],up(L['uv']),L['n']);tl=mesh('low_t',L['p'],L['i'][~body],up(L['uv']),L['n'])
+ y_,z_=P[:,1],P[:,2];up_=1.97-(z_-3.1)*.25;lo_=1.70-(z_-3.15)*.70;cl=lambda a:np.clip(a,0,1);dry=cl((y_-.22)/.2)*(1-cl((up_+.03-y_)/.04)*cl((y_-lo_+.03)/.04)*cl((z_-3.03)/.06)*(P[:,1]>1.2));H.data.attributes.new('dry','FLOAT','POINT').data.foreach_set('value',dry.astype('f4'));body=L['part']<4;lo=mesh('low',L['p'],L['i'][body],up(L['uv']),L['n']);tl=mesh('low_t',L['p'],L['i'][~body],up(L['uv']),L['n'])
  T,ti,_=tongue(90,48);th=mesh('tongue',T,ti,np.zeros((len(T),2)))
  def mat(name,tong):
   m=bpy.data.materials.new(name);m.use_nodes=True;N_=m.node_tree;b=next(n for n in N_.nodes if n.type=='BSDF_PRINCIPLED');out=next(n for n in N_.nodes if n.type=='OUTPUT_MATERIAL');em=N_.nodes.new('ShaderNodeEmission');ln=N_.links.new
@@ -53,7 +53,7 @@ else:
    gone=N_.nodes.new('ShaderNodeTexNoise');gone.inputs['Scale'].default_value=2.3;gone.inputs['Detail'].default_value=3;ln(tc.outputs['Object'],gone.inputs['Vector']);sep=N_.nodes.new('ShaderNodeSeparateColor');ln(x.outputs[2],sep.inputs[0]);pale=remap(sep.outputs[0],.10,.22);dr=N_.nodes.new('ShaderNodeAttribute');dr.attribute_name='dry'
    big=math('MULTIPLY',cells(6.5,.055),remap(gone.outputs['Fac'],.40,.58));small=math('MULTIPLY',cells(17,.07),.55);web=math('MULTIPLY',math('MULTIPLY',math('MAXIMUM',big,small),pale),dr.outputs['Fac'])
    gr=N_.nodes.new('ShaderNodeTexNoise');gr.inputs['Scale'].default_value=55;gr.inputs['Detail'].default_value=5;ln(tc.outputs['Object'],gr.inputs['Vector'])
-   y1=N_.nodes.new('ShaderNodeMix');y1.data_type='RGBA';ln(math('MULTIPLY',web,.62),y1.inputs[0]);ln(col,y1.inputs[6]);y1.inputs[7].default_value=(.115,.045,.027,1)
+   y1=N_.nodes.new('ShaderNodeMix');y1.data_type='RGBA';ln(math('MULTIPLY',web,.42),y1.inputs[0]);ln(col,y1.inputs[6]);y1.inputs[7].default_value=(.10,.066,.047,1)
    y2=N_.nodes.new('ShaderNodeMix');y2.data_type='RGBA';y2.blend_type='MULTIPLY';ln(math('MULTIPLY',math('MULTIPLY',remap(gr.outputs['Fac'],.62,.36),.38),dr.outputs['Fac']),y2.inputs[0]);ln(y1.outputs[2],y2.inputs[6]);y2.inputs[7].default_value=(.52,.44,.40,1);col=y2.outputs[2]
    nm=N_.nodes.new('ShaderNodeNormalMap');ln(img('normalgl.png',1).outputs[0],nm.inputs['Color']);hb=math('SUBTRACT',math('MULTIPLY',gr.outputs['Fac'],math('MULTIPLY',dr.outputs['Fac'],.35)),web);bu=N_.nodes.new('ShaderNodeBump');bu.inputs['Distance'].default_value=.006;ln(hb,bu.inputs['Height']);ln(nm.outputs[0],bu.inputs['Normal']);ln(bu.outputs[0],b.inputs['Normal']);rm=img('orm.png',1).outputs[0]
   if what=='color':ln(col,em.inputs[0]);ln(em.outputs[0],out.inputs['Surface'])
