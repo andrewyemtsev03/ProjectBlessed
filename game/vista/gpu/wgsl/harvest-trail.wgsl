@@ -6,10 +6,10 @@ struct K{a:vec4f,b:vec4f}// the inner end of the blade, how long ago 0..1 | the 
 struct O{@builtin(position) p:vec4f,@location(0) u:vec4f,@location(1) w:vec3f}
 @vertex fn vs(@builtin(vertex_index) v:u32)->O{var o:O;o.p=OFF;let j=v/6u;let c=v%6u;let i=j+select(0u,1u,c==1u||c==3u||c==4u);let y=select(0.,1.,c==2u||c==4u||c==5u);let k=S[i];if(S[j].a.w>=1.||S[j+1u].b.w<0.||S[j].b.w<0.){return o;}
  let out=k.b.xyz-k.a.xyz;let p=k.a.xyz+out*(y*1.12);let q=F.uVPn*vec4f(p,1.);o.p=q;o.u=vec4f(y,k.a.w,k.b.w,q.w);o.w=p;return o;}
-@fragment fn fs(o:O)->@location(0) vec4f{let y=o.u.x;let a=sat(o.u.y);let old=1.-a;let k=o.u.z;let soft=sat((behind(o.p)-o.u.w)*2.5+.6);let p=o.w*.17;let t=F.uTime;
- let n=cloud3(p*1.0+vec3f(0.,-t*.10,t*.05)).r*.55+cloud3(p*2.7+vec3f(t*.09,-t*.22,0.)).g*.32+cloud3(p*7.+vec3f(0.,-t*.5,0.)).r*.13;
+@fragment fn fs(o:O)->@location(0) vec4f{let y=o.u.x;let a=sat(o.u.y);let old=1.-a;let s=o.u.z-1.;let soft=sat((behind(o.p)-o.u.w)*2.5+.6);let p=o.w*.17;let t=F.uTime;
+ let n=cloud3(p*1.0+vec3f(0.,-t*.10,t*.05)).r*.55+cloud3(p*2.7+vec3f(t*.09,-t*.22,0.)).g*.32+cloud3(p*7.+vec3f(0.,-t*.5,0.)).r*.13;let hair=noise(vec2f(y*1.10+.3,s*.013)).r*.55+noise(vec2f(y*2.9,s*.034+.4)).g*.45;
  // from the edge inward it thins, and it is eaten away as it grows old
- let rim=smoothstep(1.,.86+.08*n,y);let inn=smoothstep(.0,.75,y);let body=smoothstep(.30+.40*a,.56+.42*a,n+.32*inn-.05)*rim*inn;
- let edge=exp(-pow((y-.86)*9.,2.))*pow(old,2.2);let lead=smoothstep(.16,0.,a)*smoothstep(.1,.8,y)*rim;let tongue=smoothstep(.50,.72,n+.25*(y-.5))*rim*inn*pow(old,1.3);
- var c=mix(CH[3].rgb,CH[2].rgb,smoothstep(.35,.75,n))*body*2.6*old;c+=CH[1].rgb*tongue*1.25;c+=CH[0].rgb*(edge*1.15*(.35+n)+lead*(.25+.6*n));c+=CH[4].rgb*body*(1.-inn*.5)*old;
- let al=sat(body*.86*sqrt(old)+edge*.7+lead*.5);return vec4f(c,al)*sat(k)*soft;}
+ let rim=smoothstep(1.,.86+.08*n,y);let inn=smoothstep(.0,.75,y);let body=smoothstep(.30+.40*a,.56+.42*a,n*.45+hair*.55+.30*inn-.05)*rim*inn;
+ let edge=exp(-pow((y-.88)*17.,2.))*pow(old,2.2);let lead=smoothstep(.16,0.,a)*smoothstep(.1,.8,y)*rim;let tongue=smoothstep(.50,.72,n+.25*(y-.5))*rim*inn*pow(old,1.3);
+ var c=mix(CH[3].rgb,CH[2].rgb*.55,smoothstep(.45,.75,hair)*inn)*body*old;c+=(CH[2].rgb*.35+CH[1].rgb*.035)*tongue*smoothstep(.45,.62,hair)*inn;c+=CH[0].rgb*(edge*.13*smoothstep(.25,.75,n)+lead*.05*n)+CH[1].rgb*edge*.10+CH[2].rgb*edge*.6;
+ let al=sat(body*.90*sqrt(old)+edge*.7+lead*.5);return vec4f(c,al)*soft;}
