@@ -27,9 +27,9 @@ export const SCENES=[
  sc('hookhaul','The Widow\u2019s Hook: hauled, and slammed',[[-14,4.6,0],[2,4.2,10],[18,4.8,0]],[[.10,'l',.45],[1.9,'r']],{arms:'widowhook',secs:4.4,at:G,face:.9,slow:1.2}),
  sc('hookhurt','The Widow\u2019s Hook: a broken one, hauled',[[-8,3.4,0],[10,3.6,0]],[[.10,'l'],[1.5,'l',.45]],{arms:'widowhook',secs:6,at:G,face:.9,slow:1.2}),
  sc('scythe','The Chaos Harvester',[[-40,2.0,10],[0,2.2,0],[40,2.0,-10],[-20,5.2,0],[22,5.4,0]],[[.10,'l'],[1.5,'l']],{arms:'harvester',secs:4,at:G,face:.9,slow:1.3}),
- sc('scythe4','The Chaos Harvester, full circle',[[0,2.0,0],[90,4.6,0],[-70,4.4,0],[170,4.2,0]],[[.10,'r']],{arms:'harvester',secs:4,at:G,face:.9,slow:1.6}),
- sc('scythe3','The Chaos Harvester: the third, straight down',[[-6,2.4,0],[5,3.9,0],[-3,5.4,0]],[[.10,'l'],[1.05,'l'],[2.0,'l']],{arms:'harvester',secs:4.6,at:G,face:.9,slow:1.3,hp:400}),
- sc('scytheheld','The Chaos Harvester: Death full grown',[[0,2.2,0],[60,5.6,0],[-50,5,0],[8,7.4,0]],[[.10,'r',2.4]],{arms:'harvester',secs:5.2,at:G,face:.9,wind:2.4,slow:1.4}),
+ sc('scythe4','The Chaos Harvester, full circle',[[0,2.0,0],[6,4.6,0],[-168,3.4,0],[170,4.2,0]],[[.10,'r']],{arms:'harvester',secs:4,at:G,face:.9,slow:1.6}),
+ sc('scythe3','The Chaos Harvester: the third, straight down',[[-6,2.4,0],[5,3.9,0],[-3,5.4,0]],[[.10,'l'],[1.05,'l'],[2.0,'l']],{arms:'harvester',secs:4.6,at:G,face:.9,slow:1.3,hp:170}),
+ sc('scytheheld','The Chaos Harvester: Death full grown',[[0,2.2,0],[7,5,0],[-4,7.4,0],[172,4.2,0]],[[.10,'r',2.4]],{arms:'harvester',secs:5.2,at:G,face:.9,wind:2.4,slow:1.4}),
  // relics, the Giant's Bone, fire
  sc('ring','Stagger ring',[[-60,2,0],[20,2,0],[140,2,0]],[[.10,'stagger_ring'],[1.6,'stagger_ring']],{secs:3.2,at:G,face:.9,hp:6}),
  sc('ember','Ember step',[[-8,1.6,0],[8,2.6,0]],[[.10,'ember_step'],[1.4,'ember_step']],{secs:4,at:G,face:.9,hp:9}),
