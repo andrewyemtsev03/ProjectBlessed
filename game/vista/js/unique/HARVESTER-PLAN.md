@@ -41,6 +41,6 @@ Each submitted ONCE, HD v3.5, detailed geometry, 4K texture, PBR, delight. Do no
 - Carrying: own stand, walk, run and sprint over the shoulder, in moves.json, laid over the hero's two_ clips while he holds it.
 - `boss.mjs <enemy>`: Death against a boss in its real fight. `look.mjs --hold s`, `film.mjs` plan `r@.4~1.75` keep the button down.
 
-## Parked: Death as a spirit of living smoke (not in the game yet)
-The owner wants him so (30 December): only smoke, bones as an option. It is unfinished and kept whole in commit 4b3b4cac: harvest-death.wgsl, harvester-death.js, harvester-fx.js, harvester.js, skull.glb, portrait.mjs, skull.mjs. To take it up: `git checkout 4b3b4cac -- <those files>`. A smoke alone, B with skull and hands of bone (`&death=bones`).
-Next step: look at the last tuning (denser robe, less of it hidden at the hero, empty air skipped), which nobody has seen yet, from the game camera in the first left blow; then ask cost.mjs on a free card; then the tests.
+## Death as a spirit of living smoke: behind a switch until the owner chooses
+`&death=smoke` (A, smoke alone) or `&death=bones` (B, with skull and hands of bone); without it the body he has, and nothing of the smoke is loaded but its shader's text. harvester-spirit.js takes the place of harvester-death.js, harvest-death.wgsl draws him, `tell` gives it his joints. `portrait.mjs` shows A and B from the game camera and near. skull.glb: Tripo Nexus v2.0, model 01a2c734-6801-79b4-bdf1-95b6913c316d, made by skull.mjs from design/harvester-skull-reference.png.
+Still to do: cost.mjs on a free card (he may be expensive).
