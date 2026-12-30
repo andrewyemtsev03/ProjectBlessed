@@ -1,4 +1,4 @@
-# Loading stall and shrine frame rate: where it stands (Bastian, 30 December 2026)
+# Loading stall and shrine frame rate: where it stands (Bastian, 31 December 2026)
 
 ## Loading stall: fixed (`game/vista/gpu/steady.js`, first import of `gpu/main.js`)
 - Seen: loads that stay at "Lighting the fire" for 20 to 60 s. About 60 loads watched. Every slow one waited for the card's shaders, in the step after the mark `stone`; every one that was given the time finished (up to 38 s here, 59 s with Agent 151). A load that never ends was NOT reproduced.
@@ -7,14 +7,47 @@
 - Test: `TEST_LIMIT=90 node tools/vista/gpu/steady.mjs plain file baked`, then `shader gone`, then `adapter once`.
 - If it is seen again: the console says `[loading] nothing has come for 20 s .. Awaited: ..`, `LOADING()` tells the same, and the launcher prints it when a page is not ready in time.
 
-## Shrine frame rate: one run each, without the Harvester; no comparison with 121c098b yet, the Hook unmeasured
-2560x1440, no limit on pictures, with b866caf, 60 dead in the fight. Medium (load before 4 %, the owner's browser 9 % and the Director's window 14 % meanwhile): stands among them 108.5 frames a second, sword fight 101.8, frozen 103.5, frozen ones break 103.1, sword then gun 94.2.
-High, the Hook and the comparison with 121c098b: NOT MEASURED. 21:39 and 21:50 to 21:55 were spoilt, the second time by the owner's own browser (31 to 33 % of the card all along).
-Known without a measurement: between 121c098b and d2670726 no shared part of the picture was changed (light, shadows, mirror, air, snow, gbuffer), only files of single effects.
-Next step: in a quiet window, from `A:/ProjectBlessed/tmp/bastian`:
-`WAIT=420 bash bench.sh "node shrine.mjs was Medium play" "node shrine.mjs now High play" "node shrine.mjs was High play" "node shrine.mjs now Medium hook" "node shrine.mjs now High hook"`
-(`now`: this copy; `was`: 121c098b laid over it from `was/`. Bring main in first, Greer's new frost skin is b866caf, and make `was/` anew from `git diff --name-only 121c098b HEAD -- game`.) It prints frames a second, card time and longest picture for: standing among them, sword fight, frozen, frozen ones break, sword then gun, and the hook. Passes one by one: `m/shrine.jsonl`.
+## Shrine frame rate, 31 December 2026, 02:10 to 02:44
+2560x1440, no limit on pictures, 60 dead in the fight, one run of 5 to 10 s each, everybody else quiet. 3337bc93, for the new smoke Death eab7d8a1. "Card" is the graphics card and "busy" the processor, both before the page opened; the Director's window drew 9 to 14 % of the card during some runs.
 
-## First relic and first wound: halved, not gone (`js/fight-orb.js`: warm)
-Both orbs are painted once part empty, at a hundredth of their strength, while the loading screen fades. New browser each time, 1920x1080, real page, longest picture: first Q 115, 123 ms before, 53 to 65 ms with it; first wound 107, 109 before, 41 to 65 with it. The longest picture during the fade rises from 113 to 144 ms to 200 to 260 ms, where nobody plays yet. The relic's picture in its waiting look was warmed as well: no gain, taken out.
-Next step for the remaining 40 to 65 ms: a browser trace of the first Q with this version, to see which painter's pipeline is still made then (`A:/ProjectBlessed/tmp/bastian/m/orb.mjs new Q` is the scene).
+| | Medium | load before | High | load before |
+|---|---|---|---|---|
+| stands among them | 110 | card 15 %, busy 18 % | 95 | card 0 %, busy 5 % |
+| sword fight | 108 | same run | 90 | same run |
+| a frozen group | 110 | same run | 90 | same run |
+| it shatters | 106 | same run | 90 | same run |
+| Cinder Maw | 102 | card 16 %, busy 11 % | 89 | card 0 %, busy 8 % |
+| sword then gun / gun then sword | 105 / 103 | same run | 87 / 89 | same run |
+| sword and sword | 103 | card 19 %, busy 12 % | 86 | card 0 %, busy 7 % |
+| sword then dagger / dagger then sword | 105 / 104 | same run | 88 / 93 | same run |
+| Widow's Hook: held / swings / right click | 109 / 113 / 110 | card 16 %, busy 22 % | 93 / 89 / 89 | card 12 %, busy 9 % |
+| scythe held, no Death | 106 | card 15 %, busy 10 % | 91 | card 14 %, busy 12 % |
+| old Death (3337bc93): left clicks / full turn | 107 / 113 | same run | 91 / 91 | same run |
+| first smoke Death (`death=smoke`, 3337bc93) | 104 / 103 | card 15 %, busy 8 % | 85 / 89 | card 18 %, busy 11 % |
+| **new smoke Death (eab7d8a1, the only one in main)** | **96 / 93** | card 0 %, busy 7 % | **80 / 80** | card 0 %, busy 8 % |
+
+Rows with Death count only the pictures in which he stands there. So Medium holds 100 everywhere but with the new Death, and High nowhere: without Death a picture there takes the card 10 to 11 ms (light 1.8 to 2.2, gbuffer 1.7 to 1.9, shadows .9 to 1.1), too much for 100. One run each: differences of 3 or 4 are noise.
+NOT MEASURED: High against 121c098b; how even the pictures come on a real screen (without a limit 1 in 20 takes about 25 ms while the middle one takes 5 to 9; that may only be the hidden browser); the Fate gun, the frost breath and the rebuilt hook, which were not in main.
+
+## The 57 frames a second with Death on Medium: a busy processor, not Death alone
+- The version of that evening (d7b33c4d, 20:32) on a quiet computer: 110 on left clicks, 112 on the full turn. Nothing in it costs 57.
+- The new Death on a quiet computer 96 / 93; the same page with 20 processor threads kept busy (53 % in all): **45 / 56**, and 64 with the scythe only held, before he comes. The script of a picture grows from 8.5 to 17 to 21 ms. The card's own passes stay the same (9.5 ms).
+- The real crew at work did the same: 51 / 52 at only 1280x720, with the processor 67 % and the card 44 % busy.
+- Another browser using 20 to 50 % of the card at the same time also brought him down, to 38 to 73 on High (runs thrown away for that reason).
+- The size of the screen is not it: a 3840x2160 page gives 91 / 94, because the picture inside stays at 1440p.
+So: 57 is what this game gives while agents test, bake or encode. Nobody measured the computer at the owner's moment, so this is the explanation that fits, not a recording of it. To check: look at the number again with the crew idle.
+
+## What the new Death costs, for Agent 148
+- Card: the pass `harvest body` 1.8 to 1.9 ms on Medium, 2.1 to 2.25 on High (`harvest fire` only .06 to .16). `harvest-death.wgsl` marches up to 140 steps for every pixel of the inner picture, on Medium the same as on High. Suggestion: march at half width and height and bring it up by depth (`tB`, `tZ`), as `harvest fire` already does; if claws and skull get too soft, only on Medium. Expected 1.2 ms or more, a guess.
+- Processor: `harvester-fx.js` draw .45 ms a picture, of it `harvester-wisps.js` fill .40; step .34 (1280x720, processor 53 % busy). Suggestion: fill one typed array without new objects.
+- The first blow with the scythe still has one long picture: 62 to 68 ms (the old body 128 to 137).
+## For Sten
+sword and sword on High had one picture of 194 ms (40 on Medium). Seen once, cause not looked for.
+Hook and frost: nothing to fix, they cost no more than the sword fight.
+
+## First relic and first wound: the relic's pause is gone (`js/fight-orb.js`: warm)
+Both orbs are painted once part empty, at a hundredth of their strength, while the loading screen fades. That copy had missed the relic's liquid: its clip was left as it was (full), and as it had the same ids as the original, `url(#relic-level)` found the original's clip anyway. So the browser still made one painter's pipeline of 57 to 61 ms at the first cast (`AnalyticRRect + HardwareImage + MatrixColorFilter`, the gilt liquid). The copy now has its own ids and its own level.
+New browser each time, 1920x1080, Medium, two pairs each, shared computer (card 0 to 100 %), longest picture: first Q 78, 65 ms before, 18, 22 after; Q after a wound 68, 64 before, 20, 15 after. First wound 49, 27 before, 46, 19 after: a trace shows no long pipeline there any more, the rest is the load.
+To be seen: with the copy and without it a held picture differs by at most 2 of 255, for .9 s under the fading loading screen.
+
+Tools: `A:/ProjectBlessed/tmp/bastian/m`: `shrine.mjs`, `prof.mjs` (script by function), `orbt2.mjs` (which painter's pipelines are made), `orbm.mjs` (before and after), `orbsee.mjs` (to be seen or not); `bench.sh` waits for a quiet card and repeats spoilt runs.
