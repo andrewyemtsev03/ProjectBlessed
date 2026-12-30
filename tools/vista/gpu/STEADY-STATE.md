@@ -51,3 +51,33 @@ New browser each time, 1920x1080, Medium, two pairs each, shared computer (card 
 To be seen: with the copy and without it a held picture differs by at most 2 of 255, for .9 s under the fading loading screen.
 
 Tools: `A:/ProjectBlessed/tmp/bastian/m`: `shrine.mjs`, `prof.mjs` (script by function), `orbt2.mjs` (which painter's pipelines are made), `orbm.mjs` (before and after), `orbsee.mjs` (to be seen or not); `bench.sh` waits for a quiet card and repeats spoilt runs.
+
+## High taken apart, 31 December (unfinished: the whole picture has not been measured after the changes)
+
+Before, shrine, 2560x1440, card 0 % and processor 5 % beforehand, running game: standing 95.3 fps, card 10.12 ms; sword fight 89.8 fps, 10.74 ms. Milliseconds per pass, standing / fight:
+
+| pass | ms | pass | ms |
+|---|---|---|---|
+| light | 2.05 / 2.01 | temporal (air, near light, mirrors) | .40 / .40 |
+| gbuffer | 1.67 / 1.76 | probes | .36 / .36 |
+| shadows | .89 / .87 | taa | .28 / .29 |
+| air | .67 / .78 | blur, resolve, medium, film, join, prep, heat | .10 to .18 each |
+| mirror | .55 / .63 | snow | .13 / .27 (.43 in the held fight moment) |
+| gi | .49 / .47 | gaps between passes | about .9 |
+
+Changed. Each saving was measured by itself, in turns with the old way in one page, on a card others were using as well; the sum has not been measured:
+
+| what | where | saves |
+|---|---|---|
+| near light: 1 slice instead of 2 | High, shrine | .17 |
+| air at .36 of the width instead of .42 (measured at .35) | High, shrine | .165 |
+| room light: 380 points a picture instead of 760 | High, shrine | .115 |
+| hot air worked out only round the fires | wherever a place has no heat of its own | about .09 |
+| snow: sheets and puffs stop where they add nothing | everywhere | about .08 |
+| taa writes the drawn picture too, instead of a copy | shrine | not measured |
+
+Look, shrine only: 32 pictures of one held moment averaged, before against after: 99.9 % of the pixels differ by less than 6 to 8 steps, .6 to 1.9 % by more than 2, brightness by .04 of 42. The old version against itself with another pattern of samples: less than 29 to 30 steps, 5 to 9 % by more than 2. Shimmer .589 / .811 / .622 before, .586 / .807 / .621 after.
+
+Looked at, nothing to win: no shadow face to speak of is out of sight (1 of 32 standing, 0 of 31 in the fight); at most .26 ms of the G-buffer is overdraw; lamps in two rounds are slower; gathering instead of nine reads in temporal.wgsl is no faster; the blow pass is off while nothing happens.
+
+Not finished: burning field and glassworks before and after, frames per second after, the 194 ms picture in sword + sword (two traced runs did not show it: longest 32 and 30 ms once the blows began).
