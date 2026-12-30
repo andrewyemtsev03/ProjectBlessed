@@ -127,7 +127,7 @@ export const COMBO={
   k(.74, .78,.02,[12,0,0],[18,0,0],[7,0,0],          [-98,-28,.82],[-70,6],   [92,-28,.82],[70,4]),
   k(1.15,.89,-.01,[8,-4,0],[16,-8,1],[7,0,0],        [-90,-46,.77],[-30,10],  [40,-54,.76],[10,-20])]},
  // THE FANGS, the left dagger after the right (seen here for the right hand): off the ground in a short leap with both points over his head, down on them with his whole weight behind both, he goes to one knee over it, and rips them out backwards
- dagger_fangs:{weapon:'dagger',tip:.352,torch:.5,fade:.06,len:1.30,dir:1,wind:.24,hit:.32,cut:.60,dodge:.64,flow:.78,move:.82,again:.86,reach:1.2,air:[.11,.36],lands:.36,raise:[.90,1.22],keys:[
+ dagger_fangs:{weapon:'dagger',tip:.352,torch:.5,fade:.06,len:1.30,dir:1,wind:.24,hit:.32,cut:.60,dodge:.64,flow:.76,move:.82,again:.86,reach:1.2,air:[.11,.36],lands:.36,raise:[.90,1.22],keys:[
   k(0,   .84,.03,[13,-14,3],[26,-40,6],[9,6,0],      [-120,-24,.74],[-40,0],  [20,-20,.90],[10,6]),
   k(.075,.56,.00,[31,0,0],[46,-4,0],[-4,0,0],        [-140,-34,.82],[-160,-20],[140,-34,.82],[160,-20]),
   k(.14, 1.02,.08,[6,0,0],[2,0,0],[4,0,0],           [-52,40,.84],[-24,60],   [52,40,.84],[24,60],    [.15,.22,.14,8],[-.17,-.22,.16,-20]),
