@@ -1,6 +1,6 @@
 // The Still Heart (frost_bind) in the bag, on his belt and on the glass, with real keys and a real mouse in a hidden page: node tools/vista/fight/still-heart.mjs [bag saves] [--shots <folder>]
 //   bag     on the bridge at 1280 x 720 and at 2560 x 1440: its cell, its card, dragged to the ring and back, the orb full, F, the 45 seconds on the orb and in the sheet, ready again, laid on the ground and compared
-//   saves   a save from before there was one, loaded twice, and what he wears taken through every other fight
+//   saves   a save from before there was one, loaded twice, and what he wears taken through every other fight (--fights dead,pack: only those, when one run would take too long)
 // What the frost does to whoever it meets is not asked here.
 import {RELIC,INTERACT,inventory} from '../controls.mjs';
 process.env.FIGHT_PAGE='gpu-fight.html';process.env.FIGHT_OUT??='A:/ProjectBlessed/tmp/solveig/out';const {open,args}=await import('./lib.mjs');import fs from 'node:fs';
@@ -37,7 +37,7 @@ T.bag=async(p,errors)=>{await ready(p);const K=p.keyboard,M=p.mouse,q=(f,a)=>p.e
 T.saves=async(p,errors)=>{await ready(p);const old={v:1,l:'dagger',r:'longsword',relic:'hanged_hand',bag:['thornblade',null,'torch','dagger',null,'ember_step','stagger_ring','stomp','giants_bone'],over:[],claimed:{}};old.bag=[...old.bag,...Array(27).fill(null)];await p.evaluate(t=>localStorage.setItem('vista-bag',t),J(old));await go(p,'dead');
  let s=await see(p);ok('a save from before it: one is there, usable, nothing on the ground',s.n===1&&s.things===1&&s.usable&&!s.lie.length,s);ok('and his things are where they were',s.l==='dagger'&&s.r==='longsword'&&old.bag.every((id,i)=>!id||s.bag[i]===id)&&await p.evaluate(()=>ARMS.skills.relic.held?.id==='hanged_hand'),s);
  await p.evaluate(()=>ARMS.bag.equip(ARMS.bag.cells().findIndex(c=>c?.id==='frost_bind'),'relic'));const mine=await see(p);
- for(const enemy of ['dead','pack','bellwraith','serpent']){await go(p,enemy);s=await see(p);ok(enemy+': still worn, one, all else the same',s.worn&&s.n===1&&s.things===1&&!s.lie.length&&s.l===mine.l&&J(s.bag)===J(mine.bag),s)}
+ for(const enemy of (o.fights||'dead,pack,bellwraith,serpent').split(',')){await go(p,enemy);s=await see(p);ok(enemy+': still worn, one, all else the same',s.worn&&s.n===1&&s.things===1&&!s.lie.length&&s.l===mine.l&&J(s.bag)===J(mine.bag),s)}
  ok('no errors on the page',!errors.length,errors.slice(0,3))};
 
 for(const n of names.length?names:Object.keys(T)){console.log(n);const g=await open({tier:o.tier||'Low',size:'1280x720',quiet:true,query:'enemy=dead&shake=0&bag=1'}),beat=setInterval(()=>process.emit('director:test-active'),5000);try{await T[n](g.p,g.errors)}catch(e){bad++;console.log('  FAILED',e.stack?.slice(0,700))}finally{clearInterval(beat);await g.close()}}
