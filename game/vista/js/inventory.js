@@ -87,7 +87,7 @@ export class Inventory{
  start(saved,rewards=[]){
   const initial=this.store(),save=Array.isArray(saved?.bag)?{...initial,...saved}:initial;
   // Ownership is the same everywhere. restore marks local restrictions as away.
-  return this.restore(this.grantMissing(save,[initial.l,initial.r,initial.relic,...LOOSE,...rewards]));
+  return this.restore(this.grantMissing(save,[initial.l,this.hands.two?null:initial.r,initial.relic,...LOOSE,...rewards]));
  }
  // {l,r,relic,bag:[id or null,..],over:[id,..]}: ids only, a uid means nothing in another fight
  store(){const id=t=>t&&this.kind(t.id)?t.id:null;return{l:id(this.hands.l.thing),r:id(this.hands.r.thing),relic:id(this.relics.held),bag:this.bag.map(c=>id(this.thing(c))),over:[...this.over]}}
