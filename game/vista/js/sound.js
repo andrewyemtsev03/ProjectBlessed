@@ -75,6 +75,7 @@
 //   There state.wind is the night outside, nothing is wet and drip() does nothing. The clock and the dead only sound when the game says so. footstep() takes 'wood'; anything else is the stone of the stair.
 //
 // Methods:
+//   prepare()          while the page loads: builds the desk and reads the recordings, all that would hold up the picture of the first key. Nothing is heard and nothing runs until start()
 //   start()            call inside a click or key handler. Returns a promise that resolves when everything is loaded. Safe to repeat.
 //   update(dt, state)  safe to call before start()
 //   footstep({pos, surface, weight})   surface: 'snow' | 'deepsnow' | 'wetstone' | 'stone'; weight 0..1.5, default 1. Call when the foot lands
@@ -95,7 +96,8 @@
 //   bird(what, pos)                in the court, when it is seen: 'up' (a vulture takes off: that perch is empty until) 'down' (it has landed again)
 //   setVolume(v)  mute(bool)  dispose()
 //   debug()            levels in dB per bus, live values, how often each group has played. For the test page.
-//   ready, context     whether all sounds are loaded; the AudioContext
+//   ready, context     whether all sounds are loaded; the AudioContext, null before start()
+//   early              the same AudioContext as soon as it is prepared, asleep: for getting recordings and echoes ready, never for playing
 //   echo               after start(): the way into this place's reverb. Anything may be connected to it (the fight's sounds, say)
 
 const clamp = (v, a = 0, b = 1) => v > a ? (v < b ? v : b) : a; // NaN becomes a
@@ -318,7 +320,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   const loft = where === 'ringers';
   const pit = inside && (field ? ground : works ? hall : tomb ? vault : court ? yard : loft ? gallery : chamber)(room || {});
 
-  let ctx = null, starting = null, ready = false, dead = false, muted = false;
+  let ctx = null, reading = null, starting = null, ready = false, dead = false, muted = false;
   let master, limiter, busses, echo, taps, door;
   const groups = {};             // name -> [{buffer, name}]
   const loops = {};              // name -> {buffer, start, end}
@@ -507,25 +509,34 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     else ctx.resume();
   }
 
+  function prepare() {
+    if (dead || reading) return;
+    ctx ||= new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+    if (!starting) ctx.suspend().catch(() => {}); // a browser that lets a page sound by itself must not begin here either
+    desk();
+    reading = files.then(list => Promise.all(list.filter(Boolean).map(read)));
+  }
+
+  async function read(s) {
+    try {
+      const buffer = await ctx.decodeAudioData(s.bytes); s.bytes = null;
+      if (s.ir && court) { const c = ctx.createConvolver(); c.normalize = false; c.buffer = buffer; echo.connect(pit.echoes[s.group] = gainNode(0, c)); c.connect(gainNode(s.ir, busses.echo)); return; }
+      if (s.ir) { echo.buffer = buffer; busses.echo.gain.value = s.ir; } // s.ir brings the room to unit gain between 250 and 4000 Hz, so `wet` is the true share of echo
+      else if (s.loop) loops[s.group] = { buffer, start: s.loop[0], end: s.loop[1], trim: dB(-s.lufs) };
+      else (groups[s.group] ||= []).push({ buffer, name: s.file, lufs: s.lufs });
+    } catch (e) { if (!dead) console.warn('[sound] cannot decode', s.file, e.message); }
+  }
+
   function start() {
     if (dead) return Promise.resolve();
     if (starting) { if (ctx.state === 'suspended' && !document.hidden) ctx.resume(); return starting; }
-    ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
-    desk();
+    prepare();
     ctx.resume();
     // If the browser did not accept this as a click, the next real one will do.
     unblock = () => { if (ctx.state === 'suspended' && !document.hidden) ctx.resume(); };
     addEventListener('pointerdown', unblock); addEventListener('keydown', unblock);
     document.addEventListener('visibilitychange', onHide);
-    return starting = files.then(list => Promise.all(list.filter(Boolean).map(async s => {
-      try {
-        const buffer = await ctx.decodeAudioData(s.bytes); s.bytes = null;
-        if (s.ir && court) { const c = ctx.createConvolver(); c.normalize = false; c.buffer = buffer; echo.connect(pit.echoes[s.group] = gainNode(0, c)); c.connect(gainNode(s.ir, busses.echo)); return; }
-        if (s.ir) { echo.buffer = buffer; busses.echo.gain.value = s.ir; } // s.ir brings the room to unit gain between 250 and 4000 Hz, so `wet` is the true share of echo
-        else if (s.loop) loops[s.group] = { buffer, start: s.loop[0], end: s.loop[1], trim: dB(-s.lufs) };
-        else (groups[s.group] ||= []).push({ buffer, name: s.file, lufs: s.lufs });
-      } catch (e) { if (!dead) console.warn('[sound] cannot decode', s.file, e.message); }
-    }))).then(() => { if (!dead) begin(); });
+    return starting = reading.then(() => { if (!dead) begin(); });
   }
 
   // ---- every frame -------------------------------------------------------------------------------------------------
@@ -1034,7 +1045,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   // ---- what the game can call --------------------------------------------------------------------------------------
 
   return {
-    start, update,
+    prepare, start, update,
     footstep({ pos, surface = 'snow', weight = 1, run } = {}) {
       foot = -foot;
       if (field) {
@@ -1149,7 +1160,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       return { levels, ...live, voices: voices.size, played: { ...played }, limiting: limiter?.reduction ?? 0, variations: Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, v.length])), loops: Object.keys(loops), taps };
     },
     get ready() { return ready; },
-    get context() { return ctx; },
+    get context() { return starting && ctx; },
+    get early() { return ctx; },
     get out() { return door?.into || null; },
     get echo() { return echo || null; },
   };
