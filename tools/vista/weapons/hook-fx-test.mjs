@@ -12,7 +12,7 @@ const pass={draw(v,i=1){draws++;assert(v>0&&i>0)}},pic=()=>{w.lays[0](pass);w.sh
 fx.step(1/60,1/60);pic();assert.equal(writes+draws,0,'at rest nothing');
 const play=(hz,sub)=>{fx.begin({power:1});const T=.34;for(let t=0;t<T;t+=1/hz){for(let i=0;i<sub;i++){const d=(sub-1-i)/sub/hz;fx.sample({hook:tip((t-d)/T),hand:[0,1.2,0],k:1,dt0:d})}fx.step(1/hz,1/hz);pic()}fx.end();
  const P=Array.from({length:64},(_,i)=>[i*.1,1,0]);fx.chain(P);for(let i=0;i<8;i++)fx.bite({id:i,p:tip(i/8),dir:[1,0],kill:i===3});fx.scrape({p:[3,1,3]});fx.glow(.8);
- for(let i=0;i<30;i++){fx.chain(P.flat());fx.step(1/60,i<5?0:1/60);pic()}fx.slam({p:[0,0,1.4],power:1.3,n:12});fx.slam({p:[0,0,2.6],power:1.2,n:6,cracks:4,flash:.55});fx.rift({p:[0,0,.9],dir:[0,1],len:4.8});fx.glow(0)};
+ for(let i=0;i<30;i++){fx.chain(P.flat());fx.step(1/60,i<5?0:1/60);pic()}fx.slam({p:[0,0,1.4],power:1.3,n:12});fx.slam({p:[0,0,2.6],power:1.2,n:6,cracks:4,flash:.55});for(let i=0;i<14;i++)fx.plough({p:[0,0,.4+i*.5],dir:[0,1],d:.5});fx.glow(0)};
 for(const [hz,sub] of [[144,10],[60,8],[30,1]]){play(hz,sub);assert(fx.live);assert(fx.ways.every(w=>w.h.length<=300));}
 for(const f of [fx.fk,fx.fc,fx.fs,fx.fb,fx.fm,fx.fr])assert(f.every(Number.isFinite));
 /* the line is long enough and has no jump */fx.clear();fx.begin();for(let i=0;i<=60;i++){fx.sample({hook:tip(i/60),hand:[0,1.2,0],k:1,dt0:0});fx.step(.34/60,.34/60)}pic();let L=0,m=0;for(let i=1;i<128;i++){const d=Math.hypot(fx.fk[i*12]-fx.fk[i*12-12],fx.fk[i*12+2]-fx.fk[i*12-10]);L+=d;m=Math.max(m,d);const r=Math.hypot(fx.fk[i*12],fx.fk[i*12+2]);assert(Math.abs(r-6.2)<.03,'off the circle')}assert(L>22&&L<23,'length '+L);assert(m<.4);
