@@ -5,6 +5,9 @@
 @bind var g2:texture_2d<f32>;
 @bind var tD:texture_depth_2d;
 @bind var oC:texture_storage_2d<rgba16float,write>;
+@bind var oD:texture_storage_2d<rgba16float,write>;
+override TWO:i32=0;// 1: the picture that is drawn on is written along with the one that is remembered, which spares a copy (pipeline.js, spare)
+fn put(p:vec2i,c:vec4f){textureStore(oC,p,c);if(TWO==1){textureStore(oD,p,c);}}
 fn Y(c:vec3f)->vec3f{return vec3f(dot(c,vec3f(.25,.5,.25)),dot(c,vec3f(.5,0.,-.5)),dot(c,vec3f(-.25,.5,-.25)));}
 fn IY(c:vec3f)->vec3f{let t=c.x-c.z;return vec3f(t+c.y,c.x+c.z,t-c.y);}
 const K=6.;// dark pictures need the curve to bite early
@@ -18,7 +21,7 @@ fn cat(uv:vec2f)->vec3f{let sz=F.uOut;let p=uv*sz;let c=floor(p-.5)+.5;let f=p-c
  for(var y=-1;y<=1;y++){for(var x=-1;x<=1;x++){let q=clamp(c0+vec2i(x,y),vec2i(0),mx);let c3=tm(textureLoad(tNow,q,0).rgb);top=max(top,max(c3.r,max(c3.g,c3.b)));let c=Y(c3);let dl=vec2f(q)+.5-F.uJit-ip;let k=exp(-2.29*dot(dl,dl));s+=c*k;w+=k;best=max(best,k);m+=c;m2+=c*c;let d=textureLoad(tD,q,0);if(d<dm){dm=d;dp=q;}}}
  s/=w;m/=9.;let sd=sqrt(max(m2/9.-m*m,vec3f(0.)));var v=textureLoad(g2,dp,0).xy;if(dm>=1.){v=uv-uvOf(F.uPVPn*vec4f(worldAt(uv,.99999),1.));}
  var own=0.;if(dm<1.){let W=vec4f(worldAt((vec2f(dp)+.5)/F.uRes,dm),1.);own=step(.08,length((v-(uvOf(F.uVPn*W)-uvOf(F.uPVPn*W)))*F.uOut));}// moves by itself
- let pv=uv-v;if(F.uCut>.5||any(pv<vec2f(0.))||any(pv>vec2f(1.))){textureStore(oC,p,ok4(vec4f(itm(max(IY(s),vec3f(0.))),own)));return;}
- if(own<.5&&textureLoad(tHis,vec2i(pv*F.uOut),0).a>.5){textureStore(oC,p,ok4(vec4f(itm(max(IY(s),vec3f(0.))),0.)));return;}
+ let pv=uv-v;if(F.uCut>.5||any(pv<vec2f(0.))||any(pv>vec2f(1.))){put(p,ok4(vec4f(itm(max(IY(s),vec3f(0.))),own)));return;}
+ if(own<.5&&textureLoad(tHis,vec2i(pv*F.uOut),0).a>.5){put(p,ok4(vec4f(itm(max(IY(s),vec3f(0.))),0.)));return;}
  var h=Y(cat(pv));let mv=length(v*F.uOut);let g=mix(2.6,1.05,sat(mv*.6));let e=sd*mix(g,.7,F.uCut*2.5)+1e-4;let q=h-m;let u=abs(q/e);let mu=max(u.x,max(u.y,u.z));if(mu>1.){h=m+q/mu;}/* a light that is suddenly there (uCut below a half): what is kept from the dark would stand in it as black squares */let quick=F.uCut*2.5*sat(mu*2.-.6);
- let a=mix(mix(.035,.11,sat(mv*.12))*mix(.35,1.,best),.6,quick);textureStore(oC,p,ok4(vec4f(itm(cap(IY(mix(h,s,a)),top)),own)));}
+ let a=mix(mix(.035,.11,sat(mv*.12))*mix(.35,1.,best),.6,quick);put(p,ok4(vec4f(itm(cap(IY(mix(h,s,a)),top)),own)));}

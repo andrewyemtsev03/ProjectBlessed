@@ -51,3 +51,36 @@ New browser each time, 1920x1080, Medium, two pairs each, shared computer (card 
 To be seen: with the copy and without it a held picture differs by at most 2 of 255, for .9 s under the fading loading screen.
 
 Tools: `A:/ProjectBlessed/tmp/bastian/m`: `shrine.mjs`, `prof.mjs` (script by function), `orbt2.mjs` (which painter's pipelines are made), `orbm.mjs` (before and after), `orbsee.mjs` (to be seen or not); `bench.sh` waits for a quiet card and repeats spoilt runs.
+
+## High taken apart, 31 December
+
+Shrine, screen 2560x1440. A fight on High is worked out at 2304x1296 and brought up to the screen (fight-fx.js: .9). Card 0 % before every run, processor 10 to 33 %; new version 3 runs, old version 2, in turns. Milliseconds on the card:
+
+| pass | standing, before | after | sword fight, before | after |
+|---|---|---|---|---|
+| light | 2.03 | 2.03 | 2.03 | 2.03 |
+| gbuffer | 1.66 | 1.59 | 1.70 | 1.58 |
+| shadows | .86 | .89 | .91 | .93 |
+| air | .74 | .52 | .80 | .50 |
+| mirror | .59 | .58 | .61 | .55 |
+| gi | .48 | .30 | .49 | .31 |
+| temporal | .40 | .38 | .41 | .39 |
+| probes | .36 | .24 | .36 | .24 |
+| taa | .29 | .32 | .29 | .32 |
+| snow | .28 | .15 | .23 | .18 |
+| lens heat | .10 | 0 | .11 | 0 |
+| blur, blow, resolve, medium, film, fire jac, join, prep, distance first, glare, tiles, flames | 1.5 | 1.5 | 1.4 | 1.4 |
+| first to last, with the gaps | 10.55 | 9.82 | 10.58 | 9.43 |
+| frames per second | 93.3 | 98.6 (97.8, 97.8, 100.1) | 93.0 | 100.9 (98.6, 101.7, 102.3) |
+
+Two swords: 91.5 before, 96.8 and 99.4 after. Frozen skeletons: 87 before, 91 to 94 after.
+
+What was changed: at the shrine on High one slice for the near light instead of two, 380 points of room light a picture instead of 760, the air at .36 of the width instead of .42 (pipeline.js: spare, setTier); at the shrine taa.wgsl writes the drawn picture along with the remembered one; everywhere without a heat of its own the hot air is worked out only round the fires; the flakes' sheets and puffs stop where they add nothing.
+
+Look. Shrine: 32 pictures of one held moment averaged, before against after: 99.9 % of the pixels differ by less than 6 to 8 steps, .6 to 1.9 % by more than 2, brightness by .04 of 42; the old version against itself with another pattern of samples: 29 to 30 steps, 5 to 9 % by more than 2. Shimmer the same. Glassworks with the Last Door: the same to the last bit, three moments. Burning field: it does not repeat itself exactly, something there moves without the seed; the old version differs from itself in .10 to .16 % of the pixels by more than 2 steps, the new from the old in .10 to .16 %. Outside those spots one run stands out in 0 to 6 pixels of 3.7 million (old) and 0 to 10 (new). snow.wgsl is not drawn there.
+
+A visible trade, not made: High at .8 instead of .9 (2048x1152): 105.2 standing, 108.8 in the fight (one run). 12 to 13 % of the pixels change by more than 2 steps, 2 to 3 % by more than 8.
+
+Nothing to win: no shadow face to speak of is out of sight (1 of 32 standing, 0 of 31 in the fight); at most .26 ms of the G-buffer is overdraw; lamps in two rounds are slower; gathering instead of nine reads in temporal.wgsl is no faster.
+
+The 194 ms picture seen once with two swords did not come back in five more runs of that fight (longest once the blows began: 32, 30, 31, 34, and 44 ms with the old files). Cause unknown.
