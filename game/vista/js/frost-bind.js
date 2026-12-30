@@ -35,7 +35,7 @@ export class Frost{
   this.onCast?.({...p,face,range,half,clip:Array.from({length:RAYS},(_,i)=>{const a=face-half+2*half*i/(RAYS-1);return against(p,Math.sin(a),Math.cos(a),free(F.arena,p,a,range),L)})});this.sound?.cast(p);
   const out=[],done=new Set();for(const {g,who} of met){const had=this.active.find(q=>q.id===g.id);if(had){for(const q of this.active)if(q.key===had.key){q.left=q.duration=T;q.fresh=true}out.push(had);continue}
    const kin=who.kin?.(g.id)||[g.id],key=kin.length>1?'one '+kin.join(' '):g.id;if(!done.has(key)){done.add(key);who.ices(g.id);this.sound?.freeze({id:key,x:g.x,z:g.z,big:kin.length>1||g.id==='enemy'&&(g.h>2.2||g.r>.8)})}
-   const b=who.frame?.(g.id),q={id:g.id,x:g.x,y:g.y,z:g.z,r:g.r,h:g.h,left:T,duration:T,root:b?.root??null,foe:g,died:false};Object.defineProperties(q,{who:{value:who},key:{value:key},body:{value:b},fresh:{value:true,writable:true}});this.active.push(q);out.push(q);if(b)this.hold(b)}
+   const b=who.frame?.(g.id),q={id:g.id,x:g.x,y:g.y,z:g.z,r:g.r,h:g.h,left:T,duration:T,root:b?.root??null,foe:g,died:false};Object.defineProperties(q,{who:{value:who},key:{value:key},body:{value:b},fresh:{value:true,writable:true},/* the ice he stands in, once it is worked out (frost-break.js); only the frozen dead have one */ice:{get:()=>g.q?.ice}});this.active.push(q);out.push(q);if(b)this.hold(b)}
   F.note('frost',{ids:out.map(q=>q.id),for:T});return out}
 
  /* ---- every moment ---- */
