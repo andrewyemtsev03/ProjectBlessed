@@ -48,7 +48,7 @@ class Tow{
   if(t.mode==='down'&&t.t>=t.open)this.rises(q)}
  // his own way of getting up (his clip begins on the ground, along the way he looks), and he is drawn into it from however he lies
  rises(q){const t=q.tow,B=t.B,M=this.M,A=this.F.arena,h=this.middle(B,HIPS),e=this.middle(B,HEAD);this.all.delete(q);q.tow=null;M.W.drop(B);this.plain(q);const at={x:h[0],z:h[2]};if(!A.on(at.x,at.z,.05))A.keep(at,.34,{x:q.x,z:q.z});const y=A.y(at.x,at.z);if(y!==null){q.x=at.x;q.z=at.z;q.y=y}
-  q.face=Math.atan2(e[0]-h[0],e[2]-h[2]);q.wakes={t:0,M:q.b.M.map(m=>m.clone())};q.b.rag=null;q.stands=true;if(M.mode==='home'){M.go(q,'sink',{fade:0});q.wakes=null;this.on?.('up',q);return}M.go(q,'rise',{fade:0,from:FROM});q.t=FROM;q.b.speed=1.35;this.on?.('up',q)}
+  q.face=Math.atan2(e[0]-h[0],e[2]-h[2]);q.wakes={t:0,M:q.b.M.map(m=>m.clone())};q.b.rag=null;q.stands=true;{/* struck on the chain he never staggered (bone-hits.js: bites), and if he was staggering when it took him, his feet are not there any more: only what stays with him goes on */const r=q.reel;if(r){r.T??=0;r.fold??=0;r.feet=null}}if(M.mode==='home'){M.go(q,'sink',{fade:0});q.wakes=null;this.on?.('up',q);return}M.go(q,'rise',{fade:0,from:FROM});q.t=FROM;q.b.speed=1.35;this.on?.('up',q)}
  gathers(q,dt){const w=q.wakes;w.t+=dt;const k=cl(w.t/UP),s=k*k*(3-2*k);q.t+=dt*.35;if(q.state==='rise')q.stands=true;if(q.lives&&k<1)q.b.M.forEach((m,i)=>{w.M[i].decompose(pa,qa,sa);m.decompose(pb,qb,sa);m.compose(pa.lerp(pb,s),qa.slerp(qb,s),sa)});if(k>=1&&q.state!=='rise')q.wakes=null}
  clear(){for(const q of [...this.all])this.drop(q)}
 }
