@@ -11,15 +11,15 @@
 import {BONES} from './skeleton-rig.js';import {dice,TICK} from './thrown.js';
 const LR=(...n)=>['Left','Right'].map(s=>n.map(k=>s+k));
 export const ICE={blocks:[/* the hips first: fight-dead.js (sheds) asks whether they lie on land. thick: how much ice there is over the bone, metres; bonds: how many lumps hang on it */
-  {bones:['Hips','Spine'],thick:.032,bonds:1},{bones:['Spine1','Spine2','Neck','LeftShoulder','RightShoulder'],thick:.028,bonds:2},{bones:['Head','Jaw'],thick:.022,bonds:0},
-  ...LR('Arm').map(bones=>({bones,thick:.031,bonds:1,long:true})),...LR('ForeArm','Hand','Thumb','Fingers','FingerTips').map(bones=>({bones,thick:.028,bonds:1,long:true})),
-  ...LR('UpLeg').map(bones=>({bones,thick:.038,bonds:1,long:true})),...LR('Leg').map(bones=>({bones,thick:.034,bonds:1,long:true})),...LR('Foot','ToeBase').map(bones=>({bones,thick:.022,bonds:0}))],
+  {bones:['Hips','Spine'],thick:.056,bonds:1},{bones:['Spine1','Spine2','Neck','LeftShoulder','RightShoulder'],thick:.050,bonds:2},{bones:['Head','Jaw'],thick:.044,bonds:0},
+  ...LR('Arm').map(bones=>({bones,thick:.050,bonds:0,long:true})),...LR('ForeArm','Hand','Thumb','Fingers','FingerTips').map(bones=>({bones,thick:.048,bonds:0,long:true})),
+  ...LR('UpLeg').map(bones=>({bones,thick:.060,bonds:1,long:true})),...LR('Leg').map(bones=>({bones,thick:.054,bonds:1,long:true})),...LR('Foot','ToeBase').map(bones=>({bones,thick:.036,bonds:0}))],
  faces:17,                   // how many sides a block has before it is cut from its neighbours
- runs:26,                    // how fast the crack goes through him, m/s, and how much later the block lets go
+ runs:18,                    // how fast the crack goes through him, m/s, and how much later the block lets go
  lag:.035,
  near:.50,rest:[.12,.92],    // so far from the blow (metres) a block still takes a third of its speed; what every one takes, and what the nearest
  bonds:[2.6,3.2],            // a lump comes off when its block hits so hard, m/s, and up to so much more
- ground:{rub:.62,bounce:.10,rolls:.985,turns:3},// ice on stone and trodden snow: it hardly bounces, skids a little way, and does not roll for long. turns: thrown.js, BODY.turns
+ ground:{rub:.85,bounce:.10,rolls:.970,turns:3},// ice on stone and trodden snow: it hardly bounces, skids a little way, and does not roll for long. turns: thrown.js, BODY.turns
  melt:[5,9],                 // so long they lie as they fell, and so long they take to melt, seconds
  thaws:.38};
 export const MOST=32,PLANES=24,TRIS=2048,VERTS=2200;
@@ -58,14 +58,14 @@ export class Ice{
  still(i){this.m.set([1,0,0,this.at[0],0,1,0,this.at[1],0,0,1,this.at[2]],i*12)}
  // the body of it for thrown.js: some corners of every block, stiff among themselves; block and lump share three
  rigs(){const r=[],m=[],seg=[],sticks=[],joints=[],pts=[],tie=new Map();this.pieces.forEach((q,i)=>{const at=q.at=[],put=v=>{at.push(pts.length);pts.push(v);r.push(.012);seg.push(i);return pts.length-1},in_=v=>V3(v,unit(sub(q.c,v)),.012);const T=q.rims.map(rim=>spread(rim,3)).filter(t=>t.length===3),had=[];
-    for(const t of T)for(const v of t){const k=put(v),key=v.map(x=>x.toFixed(4)).join();if(tie.has(key))joints.push([tie.get(key),k,1]);else tie.set(key,k);had.push(v)}for(const v of spread(q.verts,q.bones.length?(T.length?4:6):2,had))put(in_(v));const w=Math.max(.25,q.vol*917)/at.length;for(const k of at)m[k]=w;/* the first four hold each other, and every other holds to four */for(let a=0;a<at.length;a++)for(let b=0;b<a;b++)if(b<3||a<4)sticks.push([at[b],at[a]]);
+    for(const t of T)for(const v of t){const k=put(v),key=v.map(x=>x.toFixed(4)).join();if(tie.has(key))joints.push([tie.get(key),k,1]);else tie.set(key,k);had.push(v)}for(const v of spread(q.verts,q.bones.length?(T.length?6:8):4,had))put(in_(v));const w=Math.max(.25,q.vol*917)/at.length;for(const k of at)m[k]=w;/* the first four hold each other, and every other holds to four */for(let a=0;a<at.length;a++)for(let b=0;b<a;b++)if(b<3||a<4)sticks.push([at[b],at[a]]);
     /* three of them that say how it is turned: as wide a triangle as there is */let A=-1;for(let a=0;a<at.length;a++)for(let b=0;b<a;b++)for(let c=0;c<b;c++){const s=len(cross(sub(pts[at[b]],pts[at[a]]),sub(pts[at[c]],pts[at[a]])));if(s>A){A=s;q.tri=[at[a],at[b],at[c]]}}q.rest=this.frame(q.tri.map(k=>pts[k]));
     const g=at.reduce((a,k)=>V3(a,pts[k],1/at.length),[0,0,0]);let R=9;for(let n=0;n<this.count[i]>>6;n++){const o=(i*PLANES+n)*4,p=this.planes;R=Math.min(R,p[o+3]-dot([p[o],p[o+1],p[o+2]],g))}q.ball=Math.max(.015,R*.92)});
   this.pts=pts;/* bonds: which joints hold which lump */const bond=joints.map(([a,b])=>seg[b]);this.rig={r,m,seg,sticks,joints,keep:[],ice:{bond,holds:Float32Array.from({length:MOST},(_,i)=>ICE.bonds[0]+ICE.bonds[1]*dice(this.seed,i,5)),balls:this.pieces.map(q=>q.ball),...ICE.ground}}}
  frame([a,b,c]){const x=unit(sub(b,a)),z=unit(cross(x,sub(c,a))),y=cross(z,x);return[a,x,y,z]}
  // the blow. Each block goes off when the crack has reached it, as fast as it was near
  shatter(W,{hit,v,id=null,seed=1}){const o=this.at,x=this.pts.flatMap(p=>[p[0]+o[0],p[1]+o[1],p[2]+o[2]]),h=hit?[hit[0]-o[0],hit[1]-o[1],hit[2]-o[2]]:[0,1.15,0],R=(i,k)=>dice(seed,i,k+300),l=Math.hypot(v[0],v[2])||1,way=[v[0]/l,0,v[2]/l],strong=cl(l/6,.4,1.4);/* a blow beside him still meets him somewhere */{let d=1e9,b=h;for(const q of this.pieces){const e=len(sub(q.c,h));if(e<d){d=e;b=q.c}}if(d>.35)h.splice(0,3,...b)}this.hit=h;
-  const B=W.throw({rig:this.rig,points:x,v,spin:[0,0,0],seed,id});B.waits=new Float32Array(B.n);this.pieces.forEach((q,i)=>{const c=q.c,d=len(sub(c,h)),k=Math.exp(-((d/ICE.near)**2)),share=ICE.rest[0]+(ICE.rest[1]-ICE.rest[0])*k,out=unit([c[0]-h[0],0,c[2]-h[2]]),j=.66+.62*R(i,0),side=(.5+1.7*k)*strong*(.3+.7*R(i,1));let ax=out[0]*side,az=out[2]*side;/* not back at him who struck */const b=Math.min(0,ax*way[0]+az*way[2]);ax-=way[0]*b;az-=way[2]*b;
+  const B=W.throw({rig:this.rig,points:x,v,spin:[0,0,0],seed,id});B.waits=new Float32Array(B.n);this.pieces.forEach((q,i)=>{const c=q.c,d=len(sub(c,h)),k=Math.exp(-((d/ICE.near)**2)),share=ICE.rest[0]+(ICE.rest[1]-ICE.rest[0])*k,out=unit([c[0]-h[0],0,c[2]-h[2]]),j=.72+.50*R(i,0),side=(.5+1.7*k)*strong*(.3+.7*R(i,1));let ax=out[0]*side,az=out[2]*side;/* not back at him who struck */const b=Math.min(0,ax*way[0]+az*way[2]);ax-=way[0]*b;az-=way[2]*b;
     const u=[v[0]*share*j+ax,v[1]*k*j+.5*k*R(i,2),v[2]*share*j+az],s=1.2+5*k*R(i,3)+1.6*R(i,4);/* its top goes with the blow, and it turns a little any other way */const w=[way[2]*s+(R(i,5)-.5)*(1.5+4*k),(R(i,6)-.5)*(1.2+5*k),-way[0]*s+(R(i,7)-.5)*(1.5+4*k)];
     const t=this.off[i]=d/ICE.runs+ICE.lag;q.u=u;q.w=w;for(const n of q.at){const p=sub(this.pts[n],c),e=cross(w,p);B.waits[n]=t;for(let a=0;a<3;a++)B.o[n*3+a]=B.x[n*3+a]-(u[a]+e[a])*TICK}});
   /* a lump stays with its block at first and goes as that does, unless the blow is near */for(const [a,b] of this.joints){if(b>=this.P)continue;const q=this.pieces[b],m=this.pieces[a];if(len(sub(q.c,h))<.34+.12*R(b,8)){for(const j of B.joints)if(this.rig.seg[j.b]===b)j.on=false;B.loose++;continue}this.off[b]=this.off[a];for(const n of q.at){const e=cross(m.w,sub(this.pts[n],m.c));B.waits[n]=this.off[a];for(let k=0;k<3;k++)B.o[n*3+k]=B.x[n*3+k]-(m.u[k]+e[k])*TICK}}
