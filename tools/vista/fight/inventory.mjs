@@ -98,15 +98,15 @@ if(process.argv.includes('gallery')){
   const inspect=async(label,restricted)=>{
    const s=await p.evaluate(()=>{
     VISTA.frames(3);
-    const A=ARMS,B=A.bag,R=A.skills.relic,H=A.hands,i=B.cells().findIndex(t=>t?.id==='giants_bone');
-    return {ids:B.store().bag.filter(Boolean).join(),can:B.can(i,'relic'),drop:B.canDrop(i),torch:A.torch(),
+    const A=ARMS,B=A.bag,R=A.skills.relic,H=A.hands,at=id=>B.cells().findIndex(t=>t?.id===id),i=at('stomp'),bone=at('giants_bone');
+    return {ids:B.store().bag.filter(Boolean).join(),can:B.can(i,'relic'),drop:B.canDrop(i),bone:B.can(bone,'relic'),torch:A.torch(),
      total:H.things.length+R.things.length+B.away.length+B.over.length,
      clear:H.things.every(t=>!t.at&&(t.hand||!A.items.get(t.uid).visible))&&R.things.every(t=>!t.at&&!A.bears.bodies.get(t.uid).visible)&&
       !A.wield.tags.size&&!document.querySelector('[data-relic-uid]')};
    });
-   ok(label,s.ids===STARTS.join()&&s.total===ALLOF&&s.clear&&s.torch==='held'&&s.can===(restricted?NO.place:null)&&s.drop===s.can,s);
+   ok(label,s.ids===STARTS.join()&&s.total===ALLOF&&s.clear&&s.torch==='held'&&s.can===(restricted?NO.place:null)&&s.drop===s.can&&s.bone===null,s);
   };
-  await inspect('gallery first, all starters including disabled bone',true);
+  await inspect('gallery first, all starters: the Stomp is not for this place, the bone is',true);
   await inventory(p);
   await p.waitForFunction(()=>window.SHEET?.on&&SHEET.bag[7].getAttribute('aria-label')!=='empty',null,{timeout:4000});
   if(process.argv.includes('--capture')&&process.env.FIGHT_OUT)await p.screenshot({path:process.env.FIGHT_OUT+'/gallery.png'});

@@ -18,7 +18,7 @@ export class GiantHook{
   /* the chain is the hook's own, reckoned TIMES as small: so its links are as large as they are seen */const ground=(x,z)=>{const y=F.arena.y(x*TIMES,z*TIMES);return y===null||y===undefined?null:y/TIMES};G.chain=new Chain({ground});G.X=V(1,0,0);G.Y=V(0,-1,0);return G}
  get fx(){return this.A.hook?.fx}
  play(n,o){this.F.snd.play(n,o)}
- begin(s,M){const F=this.F;this.on={s,M,fall:s.clip==='hook_r',way:s.dir<0?1:-1,met:new Set(),r:s.rate};this.t=0;this.from=this.eye?[...this.eye]:null;this.last=null;this.done=false;this.fx?.end?.();this.fx?.begin?.({power:1.6});this.play('thornheave',{g:2,r:.72,w:.05});this.play('creak',{g:1,r:.6,w:.05});for(let i=0;i<4;i++)this.play('clink',{g:1,r:.5+.08*i,wait:.06*i,w:.06});void F}
+ begin(s,M){const F=this.F;this.on={s,M,fall:s.hand==='r',way:s.dir<0?1:-1,met:new Set(),r:s.rate};this.t=0;this.from=this.eye?[...this.eye]:null;this.last=null;this.done=false;this.fx?.end?.();this.fx?.begin?.({power:1.6});this.play('thornheave',{g:2,r:.72,w:.05});this.play('creak',{g:1,r:.6,w:.05});for(let i=0;i<4;i++)this.play('clink',{g:1,r:.5+.08*i,wait:.06*i,w:.06});void F}
  clear(){this.on=null;this.hide();this.chain.n=0;this.eye=null}
  hide(){if(!this.live)return;this.live=false;this.head.visible=false;const A=this.links.instanceMatrix.array;for(let i=0;i<LINKS+WRAP;i++)NONE.toArray(A,i*16);this.was.array.set(A)}
  floor(x,z){return this.F.arena.y(x,z)??this.F.pos.y}
