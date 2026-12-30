@@ -1,0 +1,3 @@
+Never press raw keys for these in a test. `import {RELIC,INTERACT,inventory} from '../controls.mjs'`, then `p.keyboard.press(RELIC)`, `p.keyboard.press(INTERACT)`, `await inventory(p)` (Q, E and the middle mouse button today; F, G, U, I do nothing).
+INTERACT takes the nearest thing only: a weapon into an empty hand, left first, else into the bag; what needs both hands takes both. With `?bag=0` and on fight.html and gpu-weapons.html (no bag) it changes places with the hand he struck with last (`ARMS.last`), and held down it lays that one down.
+Something new that E should do: `offer(()=>near?{d,thing,act}:null)` from `game/vista/js/interact.js`; show its letter only while `nearest()?.act===act`.

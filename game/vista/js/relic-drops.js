@@ -1,5 +1,6 @@
-// Both fight pages. Bearing owns the drops, G, and the cards. The shared hover
+// Both fight pages. Bearing owns the drops and the cards, interact.js the key E. The shared hover
 // test can read the page bounds of [data-relic-uid] without blocking the canvas.
+import {nearest,goes} from './interact.js';
 const CSS=`
 .bare #relic-drops{display:none}
 #relic-drops{position:absolute;inset:0;overflow:hidden;isolation:isolate;pointer-events:none;font:500 clamp(18px,2vh,29px)/1.1 Grenze,Georgia,serif}
@@ -63,7 +64,7 @@ export function groundLabels(B){
   // Pins and stems paint behind every name. The whole layer precedes the HUD.
   marks.prepend(mark);root.append(plate);
   if(relic){
-   plate.className='plate';plate.innerHTML='<kbd>G</kbd>';plate.append(R.kit[t.id].name)
+   plate.className='plate';plate.innerHTML='<kbd>E</kbd>';plate.append(R.kit[t.id].name)
   }else{
    plate.className='tag';plate.innerHTML='<b></b>';plate.firstChild.textContent=H.kit.weapons[t.id].name;
    W.tags.set(t.uid,plate)
@@ -75,17 +76,14 @@ export function groundLabels(B){
   d.mark.remove();d.plate.remove();labels.delete(d.t);
   if(!d.relic)W.tags.delete(d.t.uid)
  }
- function prompt(d,near,pickup){
+ function prompt(d,best){
   const {t,plate}=d;
   if(d.relic){
-   plate.classList.toggle('near',pickup===t);
-   if(pickup!==t)d.extra=0;else if(!d.extra||!d.w)d.extra=plate.firstChild.offsetWidth;
+   plate.classList.toggle('near',best===t);
+   if(best!==t)d.extra=0;else if(!d.extra||!d.w)d.extra=plate.firstChild.offsetWidth;
    return
   }
-  const l=near?.l===t,r=near?.r===t,two=H.kit.weapons[t.id].hands==='two';
-  const key=(code,text)=>'<kbd>'+code+'</kbd><em>'+text+'</em>';
-  const html=!l&&!r?'':two?key('E','both hands'):
-   (l?key('Q',H.l.thing?'swap left':'left hand'):'')+(r?key('E',H.r.thing?'swap right':'right hand'):'');
+  const html=best===t?'<kbd>E</kbd><em>'+goes(A,t).says+'</em>':'';
   if(plate.keys===html){if(html&&!d.w)d.extra=plate.lastChild.offsetWidth;return}
   plate.keys=html;plate.classList.toggle('reach',!!html);plate.querySelector('span')?.remove();
   if(html){const span=document.createElement('span');span.innerHTML=html;plate.append(span)}
@@ -140,7 +138,7 @@ export function groundLabels(B){
  addEventListener('resize',measure);document.fonts.ready.then(measure);
  B.layout=()=>{
   const off=F.fallen||F.rig.mode!=='game'||document.body.classList.contains('bare');
-  const near=!off&&!A.pick&&H.near(F.pos),pickup=!off&&!A.pick&&B.can&&R.near(F.pos);
+  const best=!off&&nearest()?.thing;
   const placed=[],fresh=[];
   // The ground lists are authoritative, including bag transfers between frames.
   for(const [t,d] of labels)if(!t.at||t.at!==d.at||!(d.relic?R:H).things.includes(t))remove(d);
@@ -156,7 +154,7 @@ export function groundLabels(B){
     else if(on)plate.dataset.relicUid=String(t.uid);else delete plate.dataset.relicUid
    }
    if(!on)continue;
-   d.x=Math.round(p[0]);d.y=Math.round(p[1]);prompt(d,near,pickup);
+   d.x=Math.round(p[0]);d.y=Math.round(p[1]);prompt(d,best);
    if(d.dx===undefined)fresh.push(d);else draw(d,placed)
   }
   // The lowest pin takes the bottom row. Uids break ties in each family.
