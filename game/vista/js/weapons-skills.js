@@ -40,7 +40,7 @@ export class Skills{
   else if(e.do==='step'){const yaw=this.toward(),to=stride(at,yaw,e,this.ground(),A.targets(),F.input.seen||F.auto?Math.hypot(F.aim.x-p.x,F.aim.z-p.z):9);F.face=F.turn=yaw;this.go={e,n,from:at,to,t:0,yaw};this.way={a:at,b:{x:to.x,y:this.F.arena.y(to.x,to.z)??at.y,z:to.z},met:to.met};F.safe=Math.max(F.safe,e.safe||0);d.face=yaw;d.to=to}
   else if(e.do==='hands')d.hands=this.hands.cast(at,this.toward(),{...e,n});
   else if(e.do==='frost')d.frost=F.frost?.cast(at,face,e);/* frost-bind.js */
-  else if(e.do==='fire'){const w=this.way;if(!w||Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z)<.3)return;d.fire=this.fires.light(w.a,w.b,e,w.met.map(m=>m.one||m.id));d.fire.n=n;d.fire.face=face}
+  else if(e.do==='fire'){const w=this.way;if(!w||Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z)<.3)return;d.fire=this.fires.light(w.a,w.b,e,w.met.map(m=>m.id));d.fire.n=n;d.fire.face=face}
   F.note('does',{what:e.do||e.say,by:n.pair||n.id});A.tell('does',d)}
  /* hands out of the ground (relic-hand.js). Whom they hold stands open to the blade; what holding does to him is his own affair (grips, seized: written there) */
  reach(){const F=this.F,A=this.A,H=this.hands=new Hands({ground:(x,z)=>F.arena.y(x,z),free:(x,z,r)=>F.arena.on(x,z,r),eye:()=>F.rig.cam.position,hero:()=>F.pos,grips:()=>F.him.grips?.()??A.targets().map(g=>({id:g.id,name:g.id,x:g.x,y:g.y+g.h*.85,z:g.z,nx:0,ny:1,nz:0,r:Math.min(.6,g.r)})),mire:t=>F.him.mired?.(t),hold:o=>{const r=F.him.seized?.(o),g=H.live?.find(g=>g.name===o.name);if(r!==false&&g?.id!==undefined)this.bare.set(g.id,.12);return r},blow:a=>{const c=H.now,g=A.find(a.grip.id);if(g&&c.e.damage)this.strike(c.e,c.at,c.yaw,g,c.e.n)}});F.fx.hands?.(H);const rs=F.reset.bind(F);F.reset=s=>{rs(s);H.clear()}}
