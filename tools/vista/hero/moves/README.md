@@ -38,7 +38,7 @@ A blow that comes right after one of the other hand is that weapon's follow-up, 
 | sword, then gun | `gun_drop`: leaps over the first of them toward the pointer (1.6 to 3 m) and fires straight down; the fire runs out to all sides, x1.5 |
 | gun, then sword | `sword_lance`: in after his own fire, low along the ground behind the point, through all who stood in the way of the shot (2.4 to 4.8 m), and out with a cut to the side, x1.7; the gun is loaded again .45 s after it begins |
 | sword, then sword | `sword_wheel`: a step and a turn off the ground, once round with both blades out, all around him, x1.4 |
-| sword, then dagger | `dagger_needles`: steps inside their guard and stabs four times in .4 s, x.62 each and x1.3 the last, which runs through whoever stands in line up to 2.3 m ahead; he may walk under it |
+| sword, then dagger | `dagger_needles`: one long step inside their guard, three quick stabs a tenth of a second apart and, after a breath, a lunge (x.62 each, x1.3 the last) that goes up to 1 m farther after whoever the three have thrown back and runs through all in line up to 2.5 m ahead; he may walk under it |
 | dagger, then sword | `sword_ebb`: one step in, then a long low leap back (2.4 m) while the sword sweeps the ground he gives up, everybody it goes by, x1.5 |
 
 To try a pair at once: `gpu-fight.html?enemy=dead&bag=0&hands=longsword+longsword` (left+right: `longsword`, `dagger`, `torch`, `pistol`). Only with `bag=0`, so nothing the player has saved is read or written.
@@ -51,7 +51,7 @@ A clip with `air: [from, to]` and `lands` leaves the ground: there his legs are 
 
 Fire, smoke, dust and scorch are `game/vista/js/chain-fx.js` (`burst('drop'|'lane'|'thud')`, `scorch`; shaders `chain-burst.wgsl`, `chain-scorch.wgsl`), one palette per element, plain powder for a gun without one; bare steel makes no fire, only sparks and snow. Keep `fx.pair.light` weak and short: a strong lamp colours the whole snow floor and hides the shape of the fire.
 
-`kick` takes him back from the blow. `stabs` lets one move strike everybody anew at each of those moments, `deep` makes the last of them go through a line of them, and `trail: {needles: true}` draws each stab as a straight needle of air (`needle()`) instead of the way of the blade.
+`kick` takes him back from the blow. `stabs` lets one move strike everybody anew at each of those moments, `deep` makes the last of them go through a line of them, and `trail: {steel: true}` leaves the plain ribbon away: the move draws its own with `fx.steel` (glint, pierce, burst) and, with `arc`, `fx.arc` (the crescent of a sweep), both in js/chain-fx.js, chain-steel.wgsl and chain-arc.wgsl. Bare steel is the fifth palette there, an element takes its own. `steps` goes the way in pushes instead of one glide, `after` lets the last one reach for the next in line, `flies` keeps a `kick` at an even pace until he lands.
 
 A new pair is a line in `MOVES`, one in `NEXT`, its keys in `combo-keys.mjs` (`gun: true` the striker is a gun, `gun2` the other hand holds one) and what flies in `stirs()`. These pairs no longer use `_in` and `_out`. What glows takes its colour from `CHAOS` in `maw-fx.js`.
 

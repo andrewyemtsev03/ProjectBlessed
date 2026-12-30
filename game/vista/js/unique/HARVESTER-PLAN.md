@@ -7,9 +7,9 @@ Owner: a scythe whose attacks summon a big Death who strikes as well; he reaches
 | Click | Hero | Death | Hero dmg / reach | Death dmg / reach |
 |---|---|---|---|---|
 | left 1 | wide sweep right to left | the same sweep, about 0.12 s later | small / about 2.4 m | larger / about 7 m, 200 degrees |
-| left 2 | back sweep | back sweep, he stays formed | same | same |
+| left 2 | back sweep | back sweep, called back while he fades | same | same |
 | left 3 | overhead reap | blade comes down in a long lane | more | the most of the chain, lane about 8 m |
-| right (hold to charge) | full spin | full circle, fire ring, shake | heavy | biggest, about 8 m all round |
+| right (hold to charge) | full spin | full circle, shake | heavy | biggest, about 8 m all round |
 
 Two separate hits per attack, each with its own damage. First numbers are to be tuned against weapons.json. Crowds: Death at least 65% of the damage. Bosses are struck once by each.
 Death: smoke leaves the blades (wind-up), he forms behind and above the hero, strikes, holds about 0.6 s waiting for the next click, streams back into the blades.
@@ -21,7 +21,7 @@ Death: smoke leaves the blades (wind-up), he forms behind and above the hero, st
 - Sounds `harvest-*`: wind, cloth, iron, stone. Never musical.
 
 ## Files
-New: js/unique/harvester.js (moves, wiring), harvester-rules.js (hits, numbers), harvester-death.js (figure, pose), harvester-fx.js (smoke, trail, wake), assets/harvester/, assets/ui/items/harvester.*, a rules test under tools/vista/weapons/harvester/.
+New: js/unique/harvester.js (moves, wiring), harvester-rules.js (hits, numbers), harvester-death.js (figure, pose), harvester-fx.js (the fire of the swing, bursts, smoke, sparks), assets/harvester/, assets/ui/items/harvester.*, a rules test under tools/vista/weapons/harvester/.
 Shared, a few lines each: js/unique/arsenal.js (being reworked by the Widow's Hook agent: keep to a line), js/item-rarity.js, js/item-cards.js, assets/ui/items/index.js, gpu/CREDITS.md.
 Preview: gpu-fight.html?enemy=dead&arsenal=1&hold=harvester
 
@@ -36,6 +36,11 @@ Each submitted ONCE, HD v3.5, detailed geometry, 4K texture, PBR, delight. Do no
 ## The polish (after the owner's first play)
 - Death rises BEHIND the hero, never between him and the eye (`place` in harvester-death.js), out of a pool of smoke; whatever of him or of the smoke would cover the hero is thinned out. Black shroud, lilac edges, pale skull and arms. 5.3 m tall, his scythe 4.5 times the hero's.
 - Right button held: he waits from .64 s into the blow, full after 1.1 s more: Death 1.27 times as large, 1.35 times the reach, 1.6 times the damage (`MORE`). A roll calls it off.
-- The sweep leaves a burnt furrow (6.5 s, 8 s for the full turn), the third blow a glowing split (9.5 s). Hit-stop .095 s, .15 s for the two big ones.
+- Nothing burns on the ground (owner, 30 December: "i dont want this after burner"). The purple is in the swing: harvest-arc.wgsl marches the Cinder Maw's fire through the way of both blades (life .24 s the hero, .36 s Death, on half the pixels), harvester-fx.js throws the gun's own burst (maw-blast.wgsl) and sparks where a blow hits. Hit-stop .095 s, .15 s for the two big ones.
+- Death goes as soon as his blade has cut: LEAVES .08 s + GOES .40 s (was .55 + .80, counted from the end of the whole attack). test.mjs times it; cost.mjs asks the card.
 - Carrying: own stand, walk, run and sprint over the shoulder, in moves.json, laid over the hero's two_ clips while he holds it.
 - `boss.mjs <enemy>`: Death against a boss in its real fight. `look.mjs --hold s`, `film.mjs` plan `r@.4~1.75` keep the button down.
+
+## Parked: Death as a spirit of living smoke (not in the game yet)
+The owner wants him so (30 December): only smoke, bones as an option. It is unfinished and kept whole in commit 4b3b4cac: harvest-death.wgsl, harvester-death.js, harvester-fx.js, harvester.js, skull.glb, portrait.mjs, skull.mjs. To take it up: `git checkout 4b3b4cac -- <those files>`. A smoke alone, B with skull and hands of bone (`&death=bones`).
+Next step: look at the last tuning (denser robe, less of it hidden at the hero, empty air skipped), which nobody has seen yet, from the game camera in the first left blow; then ask cost.mjs on a free card; then the tests.
