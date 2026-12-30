@@ -1,6 +1,6 @@
 # The tongue: long, thin, dry, a groove down the middle, lying on the floor of the mouth. Its own closed shape on two bones.   tongue(rings, across) -> points, triangles, weights (Jaw, Tongue, Tongue1)
 import numpy as np
-LINE=np.array([(3.17,1.965,.062,.030),(3.25,1.935,.066,.032),(3.357,1.893,.066,.030),(3.447,1.812,.062,.028),(3.546,1.732,.056,.026),(3.640,1.676,.050,.024),(3.715,1.640,.042,.020),(3.775,1.614,.027,.014),(3.800,1.602,.010,.006)])# z, height of the middle, half width, half thickness
+LINE=np.array([(3.05,1.815,.080,.034),(3.14,1.745,.088,.038),(3.24,1.672,.090,.036),(3.34,1.602,.084,.034),(3.43,1.542,.076,.031),(3.51,1.492,.066,.028),(3.575,1.458,.052,.022),(3.62,1.440,.032,.015),(3.645,1.432,.012,.006)])# z, height of the middle, half width, half thickness
 def tongue(R=26,A=16):
  s=np.r_[0,np.cumsum(np.hypot(*np.diff(LINE[:,:2],axis=0).T))];u=np.linspace(0,1,R)**.9*s[-1];from_=lambda k:np.interp(u,s,LINE[:,k]);z,y,w,h=(from_(k) for k in range(4));k_=np.array([.25,.5,.25])
  for q in(z,y,w,h):
@@ -16,5 +16,5 @@ def tongue(R=26,A=16):
  for j in range(A):T+=[(e,(j+1)%A,j),(e+1,(R-1)*A+j,(R-1)*A+(j+1)%A)]
  T=np.array(T);v=P[T];vol=np.einsum('ij,ij->i',v[:,0],np.cross(v[:,1],v[:,2])).sum()
  if vol<0:T=T[:,::-1]
- st=lambda a,b:(lambda t:t*t*(3-2*t))(np.clip((P[:,2]-a)/(b-a),0,1));t1=st(3.24,3.40);t2=st(3.46,3.66)
+ st=lambda a,b:(lambda t:t*t*(3-2*t))(np.clip((P[:,2]-a)/(b-a),0,1));t1=st(3.12,3.32);t2=st(3.36,3.56)
  return P,T,np.stack([1-t1,t1*(1-t2),t1*t2],1)
