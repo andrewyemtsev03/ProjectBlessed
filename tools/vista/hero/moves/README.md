@@ -59,6 +59,7 @@ A new pair is a line in `MOVES`, one in `NEXT`, its keys in `combo-keys.mjs` (`g
 
 | File | What |
 |---|---|
+| `breath-keys.mjs` | the breath of The Still Heart, one clip for a thing in either hand and one for a hilt in both; `make.mjs --breath` writes `breath.json` (js/still-breath.js) |
 | `combo-keys.mjs` | the poses, seen for the right hand; `make.mjs --combo` writes `combo.json`, `make.mjs --combo --say` lists wrist, edge, speed |
 | `combo-check.mjs` | `[part of a case's name]`: every pairing in both orders, broken off at every moment, without a browser. Quickest as parts side by side: `"torch+dagger l"` and so on |
 | `combo-boss.mjs` | `["gun and dagger"]`, one line of its list alone: the specials, and the plain blow after them, against the real serpent: one place harmed once a blow, nobody thrown |

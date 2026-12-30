@@ -6,7 +6,7 @@
 //   r.due(st)                                        what the skill does, each once when its time has come: {do:'step'|'fire'|'ring'|'cone',...}
 //   r.left, r.part                                   seconds until it can be used again, and how much of that is over (1: ready)
 // The waiting belongs to the relic, not to the hero: it goes on while the thing lies on the ground, so nothing is gained by changing it for another and back.
-import {reaches} from './weapons.js';
+import {reaches,single} from './weapons.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export const KEEP=.25;/* seconds a press is remembered. A relic with "keep" in weapons.json: so long, and struck before it is spent it is asked for once more by itself, as soon as he can again */
 export class Relics{
@@ -37,7 +37,7 @@ export class Ground{
  // through: the ids of those he stepped through to lay it. They have the blow even if they are off the line before it burns
  light(a,b,e,through=[]){const f={a:{...a},b:{...b},e,left:e.for,met:new Map(),through:new Set(through)};this.fires.push(f);return f}
  clear(){this.fires=[]}
- step(dt,targets){const out=[];for(const f of this.fires){f.left-=dt;const x=f.b.x-f.a.x,z=f.b.z-f.a.z,L=x*x+z*z||1e-6;for(const g of targets){const k=cl(((g.x-f.a.x)*x+(g.z-f.a.z)*z)/L),y=f.a.y+(f.b.y-f.a.y)*k;if(!f.through.delete(g.id)&&Math.hypot(g.x-f.a.x-x*k,g.z-f.a.z-z*k)>f.e.wide+g.r)continue;if(Math.abs(g.y-y)>1.2)continue;const m=f.met.get(g.id);if(m===undefined){f.met.set(g.id,.5);out.push({fire:f,target:g,blow:true})}else if(m-dt<=0){f.met.set(g.id,.5);out.push({fire:f,target:g,blow:false})}else f.met.set(g.id,m-dt)}}
+ step(dt,targets){const out=[];for(const f of this.fires){f.left-=dt;const x=f.b.x-f.a.x,z=f.b.z-f.a.z,L=x*x+z*z||1e-6,off=g=>{const k=cl(((g.x-f.a.x)*x+(g.z-f.a.z)*z)/L);return Math.hypot(g.x-f.a.x-x*k,g.z-f.a.z-z*k)-g.r};for(const g of single(targets,off)){const id=g.one||g.id,k=cl(((g.x-f.a.x)*x+(g.z-f.a.z)*z)/L),y=f.a.y+(f.b.y-f.a.y)*k;if(!f.through.delete(id)&&Math.hypot(g.x-f.a.x-x*k,g.z-f.a.z-z*k)>f.e.wide+g.r)continue;if(Math.abs(g.y-y)>1.2)continue;const m=f.met.get(id);if(m===undefined){f.met.set(id,.5);out.push({fire:f,target:g,blow:true})}else if(m-dt<=0){f.met.set(id,.5);out.push({fire:f,target:g,blow:false})}else f.met.set(id,m-dt)}}
   this.fires=this.fires.filter(f=>f.left>0);return out}
 }
 // A ring that runs outwards: each it reaches once
@@ -45,5 +45,5 @@ export class Rings{
  constructor(){this.all=[]}
  cast(at,e){const r={at:{...at},e,r:e.speed?0:e.reach,met:new Set()};this.all.push(r);return r}
  clear(){this.all=[]}
- step(dt,targets){const out=[];for(const w of this.all){w.r=Math.min(w.e.reach,w.r+(w.e.speed||0)*dt);for(const g of reaches({...w.e,r:w.r},w.at,0,targets))if(!w.met.has(g.id)){w.met.add(g.id);out.push({ring:w,target:g})}w.over=w.r>=w.e.reach}this.all=this.all.filter(w=>!w.over);return out}
+ step(dt,targets){const out=[];for(const w of this.all){w.r=Math.min(w.e.reach,w.r+(w.e.speed||0)*dt);for(const g of reaches({...w.e,r:w.r},w.at,0,targets))if(!w.met.has(g.one||g.id)){w.met.add(g.one||g.id);out.push({ring:w,target:g})}w.over=w.r>=w.e.reach}this.all=this.all.filter(w=>!w.over);return out}
 }

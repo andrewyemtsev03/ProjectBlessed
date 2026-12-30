@@ -13,7 +13,7 @@ const HERS=['body','ice','fire'];
 const serpent=him=>typeof him?.whole==='function'?him:null;
 export function fan(w,p,face,targets,arena,whole=null){const {range,full,edge,halfDegrees}=w.scatter,hits=new Map(),fx=Math.sin(face),fz=Math.cos(face),scaled=near=>1-(1-edge)*Math.max(0,near-full)/(range-full);
  const meets=g=>{const x=g.x-p.x,z=g.z-p.z,d=Math.hypot(x,z),near=Math.max(0,d-g.r);if(near>range||g.y>p.y+1.8||g.y+g.h<p.y-.6)return null;const forward=x*fx+z*fz;if(forward<0||forward<d*Math.cos(halfDegrees*Math.PI/180+Math.asin(Math.min(1,g.r/(d||1)))))return null;return sees(arena,p,g)?{g,near,scale:scaled(near)}:null};
- for(const g of targets){const key=whole&&HERS.includes(g.id)?whole:g.id,q=meets(g);if(q&&(!hits.has(key)||q.near<hits.get(key).near))hits.set(key,q)}
+ for(const g of targets){const key=whole&&HERS.includes(g.id)?whole:g.one||g.id,q=meets(g);if(q&&(!hits.has(key)||q.near<hits.get(key).near))hits.set(key,q)}
  /* targets() knows only the nearest place of each head and of her body, whole() all of her */if(whole){const line=[];for(const g of[...targets.filter(g=>HERS.includes(g.id)),...(serpent(whole)?.whole()||[])]){const x=g.x-p.x,z=g.z-p.z,on=x*fx+z*fz,off=x*fz-z*fx;if(on>0&&Math.abs(off)<g.r)line.push([on-Math.sqrt(g.r*g.r-off*off),g])}
   line.sort((a,b)=>a[0]-b[0]);for(const [,g] of line){const q=meets(g);if(q){hits.set(whole,q);break}}}
  return[...hits.values()]}
