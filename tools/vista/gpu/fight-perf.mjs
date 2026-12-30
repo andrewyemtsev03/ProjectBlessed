@@ -8,7 +8,7 @@ const SCENE={bell:`F.reset([-3.4,-1.7,-2.2]);const b=BOTS.fighter({roll:false});
  wheel:`F.reset([2.9,1.7,-2.2]);const b=BOTS.roller();F.auto=G=>{G.hp=100;G.f.hp=400;return b(G)};hot=()=>['wind','charge','fall'].includes(F.f.state)`,
  crow:`const [ox,oz]=VISTA.place.id==='field'?[2.4,3.6]:[0,0]/* there the cross stands in the middle */;F.reset([1+ox,.55+oz,-2.2]);F.him.wake();const again=()=>{F.f.x=.1+ox;F.f.z=.05+oz;F.him.to('drill')};again();F.auto=G=>{G.hp=100;G.f.hp=400;if(G.state==='free'){G.pos.x=1+ox;G.pos.z=.55+oz}if(!['drill','spin','stuck'].includes(F.f.state))again();return[0,0]};hot=()=>F.f.state==='spin'`,
  // his last phase, which burns most: he goes from blow to blow
- door:`F.reset(F.spots.first);const m=F.him.m,b=BOTS.knocker();m.go('stalk');m.f.met=true;F.auto=G=>{G.hp=100;G.safe=9;if(!m.f.dead){m.phase=2;m.f.hp=1700}return b(G)};hot=()=>m.zones.length>0`,
+ door:`F.reset(F.spots.first);const m=F.him.m,b=BOTS.knocker();m.go('stalk');m.f.met=true;F.auto=G=>{G.hp=100;G.safe=9;if(!m.f.dead){m.phase=2;m.f.hp=1500}return b(G)};hot=()=>m.zones.length>0`,
  hand:`F.reset([-3.4,-1.7,-2.2]);const b=BOTS.matador();F.auto=G=>{G.hp=100;G.f.hp=400;return b(G)};hot=()=>['tap','shut','leap'].includes(F.f.state)`,
  // all of her, one phase after the other: the gaze, tears, panes, charges, the waltz
  lady:`let ph=1;const go=()=>{LADY.at(ph,0,-4,0,3,ph===1?['seat','weep']:ph===2?['loosen','aim','glint']:['waltz','loosen']);const b=BOTS.pilgrim({late:.5}),t0=performance.now();F.auto=G=>{G.hp=100;G.f.hp=Math.max(G.f.hp,1200*(3-ph)+500);if(performance.now()-t0>S*1e3/3&&ph<3){ph++;go()}return b(G)}};go();hot=()=>['blaze','rush','waltz','weep','loosen','glance'].includes(F.f.state)`};
