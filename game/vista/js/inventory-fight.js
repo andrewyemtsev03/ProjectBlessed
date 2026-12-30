@@ -89,7 +89,7 @@ class Bag extends Inventory{
   const here=n([...this.hands.things,...this.away].map(t=>t.id))+n(this.over),there=n([l,r===l&&this.names.weapons[id]?.hands==='two'?null:r,...list(bag),...list(over)]);return Math.max(here,there)>n(Object.values(this.claims))}
  read(){if(off)return null;try{return saved()}catch{return null}}
  async back(){const A=this.A;if(!off){
-   let was=null;try{was=saved()}catch{this.blind=true}this.claims=claimsIn(was);const q=this.start(was,[...(ARSENAL?['torch','harvester']:[]),...Object.values(this.claims)]);this.link(was?.gunRolls??{},was?.gunFrom);
+   let was=null;try{was=saved()}catch{this.blind=true}this.claims=claimsIn(was);const q=this.start(was,[...(ARSENAL?['torch','longsword','harvester']:[]),...Object.values(this.claims)]);this.link(was?.gunRolls??{},was?.gunFrom);
    // With a full save even a default hand item may have gone into overflow.
    for(const [uid,o] of A.items)if(!this.hands.things.some(t=>t.uid===uid)){o.removeFromParent();o.visible=false;A.items.delete(uid)}
    await Promise.all(q.made.map(t=>this.make(t)));
