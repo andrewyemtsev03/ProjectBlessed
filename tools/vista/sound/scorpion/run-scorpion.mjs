@@ -9,14 +9,14 @@ await new Promise(r => server.listen(0, '127.0.0.1', r)); let failed = 0; const 
 const browser = await chromium.launch({ headless: true, channel: 'msedge', args: ['--mute-audio', '--disable-gpu'] });
 try {
   const page = await browser.newPage(), bad = []; page.on('pageerror', e => bad.push(e.message)); page.on('console', m => (m.type() === 'error' || m.type() === 'warning') && bad.push(m.text())); page.on('response', r => r.status() >= 400 && !/favicon/.test(r.url()) && bad.push(r.status() + ' ' + r.url()));
-  await page.goto(`http://127.0.0.1:${server.address().port}/`);
+  await page.exposeFunction('progress', () => process.emit('director:test-active')); await page.goto(`http://127.0.0.1:${server.address().port}/`);
   const res = await page.evaluate(async () => {
     const { ScorpionSound } = await import('/js/scorpion-sound.js'), { Scorpion, SCORPION: W } = await import('/js/scorpion-rules.js'); let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, wait = ms => new Promise(r => setTimeout(r, ms)), DT = 1 / 60;
     const bench = async (sec, go) => {
       const c = new OfflineAudioContext(2, Math.ceil(sec * 48000), 48000); Object.defineProperty(c, 'state', { get: () => 'running' }); const s = new ScorpionSound({ s: { context: null }, w: { place: {} }, off: false }), log = [], play = s.play; let now = 0, lost = 0;
       const good = await s.ready; s.ear.s.context = c; const rig = { cam: { matrixWorld: { elements: [1, 0, 0] } } }, p = { x: 0, y: 0, z: 6 }; s.step(p, rig); for (let i = 0; i < 300 && Object.keys(s.list).some(n => n in own && !Array.from({ length: s.list[n] }, (_, k) => s.buf[n + k]).every(Boolean)); i++) await wait(20);
       s.play = (n, o) => { const q = play.call(s, n, o); if (q) log.push([+now.toFixed(3), n, +(q.buffer.duration / q.playbackRate.value).toFixed(3)]); else if (n in own) lost++; return q; };
-      const N = Math.floor(sec * 60) - 2; let i = 0; const next = () => { const t = (i + 1) * DT; c.suspend(t).then(async () => { now = c.currentTime; s.step(p, rig); go(now, s, p, i); i++; if (i % 4 === 0) await wait(0); if (i < N) next(); c.resume(); }); }; next();
+      const N = Math.floor(sec * 60) - 2; let i = 0; const next = () => { const t = (i + 1) * DT; c.suspend(t).then(async () => { now = c.currentTime; s.step(p, rig); go(now, s, p, i); i++; if (i % 600 === 0) progress(); if (i % 4 === 0) await wait(0); if (i < N) next(); c.resume(); }); }; next();
       const b = await c.startRendering(); return { s, log, good, lost: () => lost, L: b.getChannelData(0), R: b.getChannelData(1) }; };
     const list = await (await fetch('/snd/scorpion/sounds.json')).json(), own = Object.fromEntries(list.map(l => [l.group, l])), rms = (b, a, z) => { let q = 0; for (let i = a * 48000 | 0; i < z * 48000; i++) q += b[i] ** 2; return 10 * Math.log10(q / ((z - a) * 48000) + 1e-12); };
     // the fight: pavement to 13 m, sand beyond. He circles, strikes when it is open, rolls sometimes, goes out on to the sand for a while, runs away and comes back, and stands behind it now and then
