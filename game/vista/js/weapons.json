@@ -47,6 +47,15 @@
     "r": [{"clip": "pistol_r", "dir": 1, "wind": 0.09, "hit": 0.12, "cut": 0.15, "dodge": 0.15, "flow": 0.22, "move": 0.26, "again": 0.4, "end": 0.55}]
    }
   },
+  "fategun": {
+   "name": "Severance", "hands": "one", "walk": true, "infusion": "Fate", "sound": "pistol", "cooldown": 1.35,
+   "scatter": {"range": 6, "full": 2, "edge": 0.32, "halfDegrees": 36},
+   "damage": [42, 49], "weight": 1, "stop": 0.06, "reach": 0, "glow": {"rest": 1.1, "lit": 0.6, "lies": 1.2, "strike": 1, "hit": 6, "cools": 1.5}, "stand": 0, "step": [0, 0, 0],
+   "moves": {
+    "l": [{"clip": "pistol_l", "dir": -1, "wind": 0.09, "hit": 0.12, "cut": 0.15, "dodge": 0.15, "flow": 0.22, "move": 0.26, "again": 0.4, "end": 0.55}],
+    "r": [{"clip": "pistol_r", "dir": 1, "wind": 0.09, "hit": 0.12, "cut": 0.15, "dodge": 0.15, "flow": 0.22, "move": 0.26, "again": 0.4, "end": 0.55}]
+   }
+  },
   "longsword": {
    "name": "Longsword", "hands": "one", "walk": true, "thick": 0.17, "reach": 2.15, "stand": 0.95, "step": [1.7, 1.05, 0.6], "damage": [31, 42], "weight": 1, "stop": 0.095, "sound": "sword",
    "moves": {"l": [{"clip": "attack_l", "dir": -1, "far": 0.70}, {"clip": "attack_back_l", "dir": 1}], "r": [
