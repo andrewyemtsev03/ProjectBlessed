@@ -41,3 +41,7 @@ Next, in order:
 5. For the FIRST look only, the thorn_1, thorn_2, thorn_3 clips can carry the hero; the finished weapon needs clips of its own.
 6. Death's hit: weapons.js reaches() and TwoHands.blast() already give area hits with their own damage.
 7. Send harvester-first.jpg before polishing.
+
+Both Tripo jobs have since SUCCEEDED (not yet viewed, exported or downloaded), so step 1 starts at the export:
+- Scythe: model 01a2c657-2de5-7e24-98aa-01dc3a17ebaf
+- Death: model 01a2c657-9a80-76bd-af3b-ae04e09bf975
