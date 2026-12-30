@@ -1,0 +1,17 @@
+// The gold chest where it stands, from the game's own camera and from close by.   node still.mjs outdir [tier=High] [size=1920x1080] [shots=shut,torch,open,near,gold] [enemy=dead]
+import {open} from '../../gpu/lib.mjs';import {mkdirSync} from 'node:fs';
+const [,,out,...R]=process.argv,o=Object.fromEntries(R.map(r=>r.split('=')));mkdirSync(out,{recursive:true});
+const x=await open({page:'gpu-fight.html',query:'shake=0&enemy='+(o.enemy||'dead'),size:o.size||'1920x1080',tier:o.tier||'High',wait:100000,limit:+(o.limit||110)}),{p}=x,q=(f,a)=>p.evaluate(f,a);
+const NEAR={near:[10.0,-.9,8.1,40],left:[8.4,-.9,7.6,40],right:[12.3,-1.1,7.9,42],back:[11.3,-.9,3.6,42],gold:[11.35,-1.75,7.15,26],top:[10.2,.6,8.2,36]};
+try{await p.waitForFunction(()=>window.FIGHT?.ready&&window.ARMS?.bag?.restored&&window.SHEET,null,{timeout:60000});await p.addStyleTag({content:'#foes,#prof,#panel{display:none!important}'});
+ await q(()=>{VISTA.hold();FIGHT.him.step=()=>{};FIGHT.wound=()=>false;window.GO=async n=>{for(let i=0;i<n;i++){VISTA.frames(1,1/60);if(i%6===5)await VISTA.g.d.queue.onSubmittedWorkDone()}await VISTA.g.d.queue.onSubmittedWorkDone()}});
+ const go=n=>q(n=>GO(n),n),shot=async n=>{process.emit('director:test-active');await p.screenshot({path:`${out}/${n}.jpg`,type:'jpeg',quality:93})};let own=null;
+ const eye=async e=>{await q(e=>{const r=VISTA.rig;r.STEP??=r.step;r.step=e?(...s)=>{r.STEP(...s);r.cam.position.set(e[0],e[1],e[2]);r.cam.lookAt(...(e[4]||[10.24,-2.05,5.95]));r.cam.fov=e[3];r.cam.updateProjectionMatrix();r.cam.updateMatrixWorld(true)}:r.STEP},e)};
+ await go(6);await q(()=>FIGHT.reset([8.9,7.5,2.4]));await go(70);
+ for(const s of (o.shots||'shut,open').split(',')){const [k,at]=s.split('+');
+  if(k==='dark'){await q(()=>{const H=ARMS.hands;const h=H.l.thing?.id==='torch'?'l':'r';H.lay?H.lay(h):H.drop?.(h)});await go(80);console.log('hands',await q(()=>[ARMS.hands.l.thing?.id,ARMS.hands.r.thing?.id]));continue}
+  if(k==='open'){await q(()=>FIGHT.reset([10.1,7.05,Math.PI]));await go(20);await p.keyboard.press('u');await go(100);console.log('lid',await q(()=>VISTA.world.solid.getObjectByName('lid').rotation.x))}
+  if(k==='away'){await q(()=>FIGHT.reset([7.6,8.2,2.2]));await go(60)}
+  await eye(NEAR[at||k]||null);await go(26);await shot(`${o.name||''}${k}${at?'-'+at:''}`)}
+ console.log(await q(()=>JSON.stringify({far:VISTA.world.lod.mov.filter(m=>/^(coffer|lid|coins)$/.test(m.name)).map(m=>[m.name,m.geometry===m.userData.lod[1],m.geometry.index.count/3])})),'said',x.said.length)
+}catch(e){console.log('FAILED',e.message.slice(0,900));process.exitCode=1}finally{await x.end()}
