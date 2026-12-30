@@ -12,6 +12,8 @@ export const box=ARSENAL?{getItem:k=>slip.get(k)??null,setItem:(k,v)=>void slip.
 const CLIP='hook_l';
 // The blade meets nobody (hit): whom the hook catches is reckoned in hook.js. flow: from then on his right hand can strike whoever comes flying
 const ENTRY={name:"Widow's Hook",hands:'one',sound:'hook',thick:.2,reach:7.5,stand:.95,step:[0,0,0],damage:[34,44],weight:2,stop:.1,
+ /* for the card (item-cards.js), as the rules have it (hook-rules.js: HOOK; tools/vista/weapons/widowhook/test.mjs holds the two together): how many it takes at once, how far round it goes, in degrees */catches:12,sweep:210,/* it hauls the dead unharmed: only who cannot be moved is hurt (and the small Wheels) */harms:'Boss damage',
+ special:{name:'Widow\u2019s Haul',button:'Left click',says:'Tears through the crowd and drags them to your feet.'},
  moves:{l:[{clip:CLIP,dir:-1,step:.01,wind:.26,hit:99,cut:0,dodge:.27,flow:.95,move:1.15,again:1.45,end:1.7,far:0,fade:.08}]}};
 const NONE={name:'Independent hands',kind:'independent',says:'each hand acts by itself',stages:[]};
 export function recruit(json){if(!ARSENAL)return json;
