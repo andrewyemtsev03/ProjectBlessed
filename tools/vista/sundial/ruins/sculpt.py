@@ -11,7 +11,7 @@ y,x=np.mgrid[0:a.shape[0],0:a.shape[1]];k=np.clip(1.6-np.hypot((x-818)/27,(y-249
 a=np.concatenate([a[:46],a[46:602],a[680:]]);FR=np.clip(gaussian_filter(a,3.2,mode=('nearest','wrap')),0,1)**.7;ASP=a.shape[1]/a.shape[0]
 TAU=math.tau
 
-from hand import f_hand,f_fend,HAND,FEND,calmed    # the hand and its fallen finger end have a file of their own
+from hand import f_hand,f_fend,HAND,FEND,calmed,ends    # the hand and its fallen finger end have a file of their own
 
 # ---------------------------------------------------------------- columns
 @njit(**FM)
@@ -238,9 +238,18 @@ def drifts(V,G,cav):                   # where the wind leaves sand on the hand:
     hol=np.maximum(cav(.16),cav(.45)*1.1);n=fbms(V*.8,851,4);s=lambda a,b,v:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1))
     return s(.70,.90,Y+.10*n)*s(-.02,.34,hol+.30*n+.10*(Y>.93))
 if __name__=='__main__':
-    A=[a for a in sys.argv[1:] if '=' not in a];co=float(dict(a.split('=') for a in sys.argv[1:] if '=' in a).get('coarse',1))
+    A=[a for a in sys.argv[1:] if '=' not in a];co=float(dict(a.split('=') for a in sys.argv[1:] if '=' in a).get('coarse',1));only=dict(a.split('=') for a in sys.argv[1:] if '=' in a).get('only')      # only=low, only=high: half the work, the two can run side by side. only=ends: like high, but all save the ends of the fingers is taken from the last cut
     for n in (P if not A or A==['all'] else A):
         t=time.time();f,lo,hi,h,B,st=P[n];h*=co
-        if n in('hand','finger_end'):v,q,_,_=skin(f,lo,hi,h*1.5,calmed(B),FR);np.savez(f'{W}/high/{n}_low.npz',V=v.astype(np.float32),F=q);del v,q    # what the light mesh is thinned from
-        V,F,G,cav=skin(f,lo,hi,h,B,FR);np.savez(f'{W}/high/{n}.npz',**({'S':drifts(V,G,cav).astype(np.float32)} if n=='hand' else {}),V=V.astype(np.float32),F=F,G=G.astype(np.float32),C=colour(V,G,cav,st,h,1.6 if n in('hand','finger_end') else 1.).astype(np.float32),stuff=st)
+        if n in('hand','finger_end') and only in(None,'low'):v,q,_,_=skin(f,lo,hi,h*1.25,calmed(B),FR);np.savez(f'{W}/high/{n}_low.npz',V=v.astype(np.float32),F=q,T=ends(n,v)[0]);del v,q    # what the light mesh is thinned from
+        if only=='low':continue
+        if only=='ends':d=np.load(f'{W}/high/{n}.npz');V=d['V'].astype(float);F=d['F'];G=d['G'].astype(float);d.close()
+        else:V,F,G,cav=skin(f,lo,hi,h,B,FR)
+        X={}
+        if n in('hand','finger_end'):                                                          # the ends of the fingers once more, twice as fine, laid into the rest
+            for a,b in ends(n,V)[1]:
+                v,q,g,_=skin(f,a-.1,b+.1,h*.45,B,FR);m=V[F].mean(1);F=F[~((m>a+.05)&(m<b-.05)).all(1)];m=v[q].mean(1);q=q[((m>a)&(m<b)).all(1)];F=np.concatenate([F,(q+len(V)).astype(np.int32)]);V=np.concatenate([V,v]);G=np.concatenate([G,g])
+            u,F=np.unique(F,return_inverse=True);F=F.reshape(-1,3).astype(np.int32);V=V[u];G=G[u];cav=shelter(f,V,G,B,FR);X['T']=ends(n,V)[0]
+            if n=='hand':X['S']=drifts(V,G,cav).astype(np.float32)
+        np.savez(f'{W}/high/{n}.npz',**X,V=V.astype(np.float32),F=F,G=G.astype(np.float32),C=colour(V,G,cav,st,h,np.where(X['T'],.95,1.6) if n in('hand','finger_end') else 1.).astype(np.float32),stuff=st)
         print(n,len(F),'triangles',V.min(0).round(2),V.max(0).round(2),round(time.time()-t),'s',flush=True)
