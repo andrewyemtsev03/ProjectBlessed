@@ -4,63 +4,93 @@
 // How he carries it: over his right shoulder, the blades hanging behind his back like a reaper's on the way to the field (carry_idle, carry_walk, carry_run); at a sprint he trails it low behind him (carry_sprint). The legs of the three gaits are his own two_walk, two_run and two_sprint; harvester.js puts these in their place while he holds it.
 // Azimuth grows to his left. The blade stands off the haft to the side azimuth grows to; roll 180 turns it the other way, -90 down when the haft is level before him
 import fs from 'node:fs';import * as THREE from 'three';import {fileURLToPath as F} from 'node:url';import {grabbed} from '../../hero/grabbed.mjs';import {holder} from '../../hero/hold.mjs';import {THORN} from '../../hero/twohand.mjs';
-const ROOT=F(new URL('../../../../game/vista/assets/',import.meta.url)),b=fs.readFileSync(ROOT+'hero/hero.glb'),n=b.readUInt32LE(12),J=JSON.parse(b.subarray(20,20+n)),bin=b.subarray(28+n),S=1.8/1.9,LEFT=.42,TIP=1.24,FPS=60;
+const ROOT=F(new URL('../../../../game/vista/assets/',import.meta.url)),b=fs.readFileSync(ROOT+'hero/hero.glb'),n=b.readUInt32LE(12),J=JSON.parse(b.subarray(20,20+n)),bin=b.subarray(28+n),S=1.8/1.9,LEFT=.42,WIDE=.50,TIP=1.24,FPS=60;
 const node={},all=J.nodes.map(q=>{const o=new THREE.Bone();o.name=q.name;if(q.translation)o.position.fromArray(q.translation);if(q.rotation)o.quaternion.fromArray(q.rotation);return o});J.nodes.forEach((q,i)=>{for(const c of q.children||[])all[i].add(all[c]);node[q.name]=all[i]});node.root.removeFromParent();node.root.updateMatrixWorld(true);
 const acc=i=>{const a=J.accessors[i],v=J.bufferViews[a.bufferView],z={SCALAR:1,VEC3:3,VEC4:4}[a.type],T={5126:Float32Array,5122:Int16Array,5120:Int8Array}[a.componentType],o=(v.byteOffset||0)+(a.byteOffset||0),s=v.byteStride||z*T.BYTES_PER_ELEMENT,out=new Float32Array(a.count*z),k=a.normalized?(T===Int16Array?1/32767:1/127):1;for(let q=0;q<a.count;q++){const p=bin.subarray(o+q*s,o+q*s+z*T.BYTES_PER_ELEMENT),t=new T(p.buffer.slice(p.byteOffset,p.byteOffset+p.length));for(let e=0;e<z;e++)out[q*z+e]=t[e]*k}return out};
 const clipOf=n=>{const tr={};for(const c of J.animations.find(a=>a.name===n).channels)(tr[J.nodes[c.target.node].name]??={})[c.target.path]=acc(J.animations.find(a=>a.name===n).samplers[c.sampler].output);return tr},tr=clipOf('two_idle');
 const names=Object.keys(tr).filter(k=>tr[k].rotation&&!k.startsWith('cape_')&&!/^hand_|^sword/.test(k)),home={q:names.map(k=>new THREE.Quaternion().fromArray(tr[k].rotation,0)),h:new THREE.Vector3().fromArray(tr.Hips.translation,0).divideScalar(S),sq:tr.hand_r?.rotation?new THREE.Quaternion().fromArray(tr.hand_r.rotation,0):null};
 const hold=holder(THREE,node,names,{p:node.hand_r.position.clone(),q:node.hand_r.quaternion.clone()},S,()=>{});
-const g=(x,y,z)=>[x,y,z,1],a=(az,el,roll=0)=>[az,el,roll,1],f=(x,z,y=.135)=>[x,y,z,1],HOME={...THORN.thorn_1.keys[0][1],y:.90,x:-.01,z:-.01,r:[4,-14,0],s:[7,-12,2],h:[-11,24,0],RH:g(-.170,1.185,.115),A:a(-155,53,-70),LF:f(.19,.20),RF:f(-.20,-.17),lw:8,rw:-30},LAST=THORN.thorn_3;
+const g=(x,y,z)=>[x,y,z,1],a=(az,el,roll=0)=>[az,el,roll,1],f=(x,z,y=.135)=>[x,y,z,1],HOME={...THORN.thorn_1.keys[0][1],y:.90,x:-.01,z:-.01,r:[4,-14,0],s:[5,-12,2],h:[-9,24,0],RH:g(-.165,1.335,.090),A:a(-150,50,-70),LF:f(.19,.20),RF:f(-.20,-.17),lw:8,rw:-30};
+// Both fists lie an arm's width apart on the haft (WIDE) in a blow, and always before his chest: chest (turn of hips and back together) is where he faces, there the haft lies across him, and only the blades go past him. at(chest, aside, height, before him [, his middle]): a fist in front of a chest that is turned so
+const at=(d,x,y,z,x0=0,z0=0)=>{const c=Math.cos(d*Math.PI/180),s=Math.sin(d*Math.PI/180);return[x*c+z*s+x0,y,-x*s+z*c+z0,1]};
 export const MOVES={
  harvest_1:{button:'l',step:1,len:1.54,hit:.50,cut:.58,flow:.70,again:.82,lunge:[0,.74,1.2],surge:[.36,.53],hold:.05,power:.75,l:[[0,.345],[.49,.98],[1.25,1.54]],r:[[0,.58],[.80,1.08],[1.40,1.54]],keys:[[0,HOME],
-  [.17,{y:.78,z:-.10,r:[10,-44,0],s:[16,-40,6],h:[-14,74,0],RH:g(-.42,1.06,-.22),A:a(-176,4)}],
-  [.335,{y:.69,x:-.06,z:-.18,r:[8,-60,-4],s:[10,-50,10],h:[-6,92,0],RH:g(-.36,1.34,-.30),A:a(-204,30),LF:f(.22,.22)}],
-  [.415,{y:.70,x:-.04,z:-.08,r:[14,-36,-2],s:[24,-52,6],h:[-18,74,0],RH:g(-.40,1.16,-.24),A:a(-190,18),LF:f(.22,.50,.28),lp:-14}],
-  [.463,{y:.64,x:0,z:.10,r:[22,4,0],s:[34,-38,2],h:[-30,28,0],RH:g(-.40,.90,.16),A:a(-112,-2),LF:f(.22,.74,.16),lp:-10}],
-  [.50,{y:.58,x:.02,z:.22,r:[28,28,2],s:[38,-2,0],h:[-38,-20,0],RH:g(-.05,.74,.64),A:a(-4,-12),LF:f(.22,.80),lp:0,rp:34,RF:f(-.24,-.34,.18)}],
-  [.555,{y:.58,z:.23,r:[28,34,3],s:[38,8,-2],h:[-38,-30,0],RH:g(.04,.75,.63),A:a(22,-10)}],
-  [.62,{y:.64,x:.07,z:.20,r:[18,50,4],s:[24,32,-6],h:[-24,-54,0],RH:g(.36,.98,.34),A:a(108,6)}],
-  [.71,{y:.72,x:.12,z:.20,r:[6,64,5],s:[8,48,-10],h:[-6,-82,0],RH:g(.42,1.22,.0),A:a(172,22),RF:f(-.20,-.16,.22),rp:26}],
-  [.82,{y:.73,x:.12,z:.19,r:[6,64,5],s:[10,48,-10],h:[-8,-84,0],RH:g(.36,1.20,-.10),A:a(190,20),RF:f(-.24,.10),rp:0,rw:10}],
-  [.97,{y:.72,x:.08,z:.16,r:[16,44,2],s:[30,36,-4],h:[-24,-62,0],RH:g(.36,.84,.02),A:a(166,-20,4)}],
-  [1.13,{y:.75,x:.02,z:.06,r:[19,10,0],s:[28,4,0],h:[-30,-10,0],RH:g(.08,.78,.42),A:a(66,-22,6),RF:f(-.26,-.06,.17),LF:f(.22,.44,.17),rw:-14}],
-  [1.30,{y:.82,x:-.02,z:-.03,r:[14,-14,0],s:[24,-20,2],h:[-24,32,0],RH:g(-.32,.96,.28),A:a(-78,2,-24),LF:f(.20,.24),RF:f(-.21,-.20),rw:-32}],[1.54,HOME]]},
+  [.17,{y:.80,x:-.03,z:-.09,r:[6,-36,0],s:[10,-34,4],h:[-8,62,0],RH:g(-.40,1.22,-.02),A:a(-168,28,-40)}],
+  [.335,{y:.70,x:-.06,z:-.17,r:[8,-54,-4],s:[8,-46,8],h:[-6,88,0],RH:g(-.53,1.16,-.12),A:a(-194,14,0),LF:f(.22,.22)}],
+  /* his hips go first, and the iron still hangs behind him */[.405,{y:.69,x:-.05,z:-.09,r:[12,-26,-2],s:[14,-56,6],h:[-12,72,0],RH:g(-.54,1.05,.0),A:a(-172,5),LF:f(.22,.50,.28),lp:-14}],
+  [.455,{y:.665,x:-.01,z:.04,r:[15,2,0],s:[18,-44,2],h:[-20,36,0],RH:g(-.44,.92,.36),A:a(-108,-3),LF:f(.22,.68,.17),lp:-10}],
+  [.50,{y:.645,x:.02,z:.08,r:[18,28,2],s:[21,-8,0],h:[-26,-16,0],RH:g(-.02,.83,.68),A:a(-30,-9),LF:f(.22,.72),lp:0,rp:34,RF:f(-.24,-.34,.18)}],
+  [.54,{y:.645,x:.02,z:.06,r:[13,52,3],s:[14,24,-2],h:[-18,-52,0],RH:g(.26,.86,.70),A:a(14,-8)}],
+  [.58,{y:.655,x:.03,z:.08,r:[10,60,4],s:[11,36,-4],h:[-14,-70,0],RH:g(.54,.92,.46),A:a(72,-3)}],
+  [.66,{y:.68,x:.07,z:.16,r:[8,62,5],s:[8,38,-8],h:[-10,-74,0],RH:g(.57,1.04,.14),A:a(142,7),RF:f(-.20,-.16,.22),rp:26}],
+  [.75,{y:.695,x:.08,z:.17,r:[4,66,5],s:[4,44,-10],h:[-4,-84,0],RH:g(.49,1.15,-.02),A:a(182,17)}],
+  [.82,{y:.695,x:.08,z:.17,r:[4,66,5],s:[5,43,-10],h:[-5,-84,0],RH:g(.47,1.155,-.03),A:a(188,19),RF:f(-.24,.10),rp:0,rw:10}],
+  /* no second way round: he heaves it over his head from the one shoulder to the other */[.98,{y:.705,x:.05,z:.17,r:[8,46,2],s:[14,30,-4],h:[-12,-56,0],RH:g(.42,1.24,.12),A:a(194,38)}],
+  [1.12,{y:.79,x:.02,z:.06,r:[6,16,0],s:[4,8,0],h:[-6,-14,0],RH:g(.17,1.36,.31),A:a(199,66,-16),RF:f(-.26,-.06,.17),LF:f(.22,.44,.17),rw:-14}],
+  [1.25,{y:.85,x:-.01,z:.0,r:[4,-4,0],s:[2,-6,2],h:[-6,16,0],RH:g(-.07,1.43,.24),A:a(204,67,-46),LF:f(.20,.30,.15)}],
+  [1.40,{y:.85,x:-.02,z:-.02,r:[7,-15,0],s:[14,-14,2],h:[-14,32,0],RH:HOME.RH.map((v,i)=>i===1?v-.05:v),A:a(207,48,-70),LF:f(.19,.20),RF:f(-.21,-.20),rw:-32}],[1.54,{...HOME,A:a(HOME.A[0]+360,HOME.A[1],HOME.A[2])}]]},
  harvest_2:{button:'l',step:2,len:1.42,hit:.44,cut:.52,flow:.66,again:.78,lunge:[0,.69,1.1],surge:[.31,.47],hold:.05,power:.75,l:[[0,.52],[.76,1.42]],r:[[0,.30],[.43,.98],[1.18,1.42]],keys:[
-  [0,{...HOME,y:.73,x:.12,z:.08,r:[6,62,5],s:[8,46,-9],h:[-6,-82,0],RH:g(.36,1.20,-.10),A:a(186,20,0),LF:f(.20,.34),RF:f(-.24,-.06),rw:10,lw:30}],
-  [.15,{y:.70,x:.11,z:0,r:[10,68,6],s:[14,50,-10],h:[-10,-92,0],RH:g(.34,1.30,-.24),A:a(200,28,90)}],
-  [.29,{y:.66,x:.09,z:-.04,r:[16,62,5],s:[24,50,-8],h:[-18,-88,0],RH:g(.36,1.06,-.28),A:a(202,14,176)}],
-  [.355,{y:.66,x:.05,z:.06,r:[20,34,2],s:[30,50,-5],h:[-24,-66,0],RH:g(.40,.86,-.08),A:a(176,0,180),RF:f(-.20,.26,.28),rp:-12}],
-  [.40,{y:.63,x:.01,z:.15,r:[24,-2,0],s:[34,30,-2],h:[-30,-20,0],RH:g(.38,.76,.26),A:a(92,-8,180),RF:f(-.20,.62,.17),rp:-8,rw:0}],
-  [.44,{y:.60,x:-.02,z:.22,r:[27,-26,-2],s:[36,4,0],h:[-36,20,0],RH:g(.04,.74,.64),A:a(4,-13,180),RF:f(-.20,.72),rp:0,LF:f(.22,-.04,.16),lp:26}],
-  [.495,{y:.60,r:[26,-32,-3],s:[35,-6,2],h:[-34,28,0],RH:g(-.04,.75,.63),A:a(-20,-10,182)}],
-  [.56,{y:.68,x:-.06,z:.21,r:[16,-48,-4],s:[20,-32,6],h:[-18,60,0],RH:g(-.40,1.0,.26),A:a(-108,6,184)}],
-  [.66,{y:.75,x:-.10,z:.20,r:[4,-58,-5],s:[4,-44,9],h:[-4,78,0],RH:g(-.42,1.30,-.02),A:a(-172,26,186),LF:f(.24,.10,.20),lp:22}],
-  [.78,{y:.76,x:-.10,z:.18,r:[4,-60,-5],s:[4,-46,9],h:[-4,82,0],RH:g(-.36,1.32,-.12),A:a(-190,28,190),LF:f(.22,.30),lp:0,lw:4}],
-  [.98,{y:.76,x:-.06,z:.06,r:[14,-44,-2],s:[24,-38,6],h:[-20,66,0],RH:g(-.38,.98,-.14),A:a(-176,-8,260),RF:f(-.23,.40)}],
-  [1.18,{y:.86,x:-.03,z:-.02,r:[8,-24,0],s:[14,-24,3],h:[-16,44,0],RH:g(-.31,1.08,.12),A:a(-174,18,274),RF:f(-.21,-.20),rw:-32}],[1.42,{...HOME,A:a(-155,53,290)}]]},
+  [0,{...HOME,y:.70,x:.08,z:.12,r:[4,66,5],s:[5,43,-10],h:[-5,-84,0],RH:g(.47,1.155,-.06),A:a(188,19,0),LF:f(.20,.34),RF:f(-.24,-.06),rw:10,lw:30}],
+  [.15,{y:.71,x:.09,z:.02,r:[8,68,6],s:[8,48,-9],h:[-8,-90,0],RH:g(.45,1.24,-.12),A:a(198,28,92)}],
+  [.285,{y:.675,x:.08,z:-.02,r:[12,60,5],s:[12,52,-7],h:[-12,-88,0],RH:g(.50,1.10,-.12),A:a(196,11,174)}],
+  [.345,{y:.67,x:.05,z:.04,r:[14,34,2],s:[17,58,-4],h:[-16,-70,0],RH:g(.55,1.0,.02),A:a(170,2,180),RF:f(-.20,.26,.28),rp:-12}],
+  [.395,{y:.655,x:.02,z:.10,r:[17,2,0],s:[19,40,-2],h:[-22,-30,0],RH:g(.47,.90,.40),A:a(108,-4,180),RF:f(-.20,.62,.17),rp:-8,rw:0}],
+  [.44,{y:.645,x:-.01,z:.14,r:[19,-22,-2],s:[21,6,0],h:[-26,14,0],RH:g(.08,.83,.72),A:a(32,-9,180),RF:f(-.20,.72),rp:0,LF:f(.22,-.04,.16),lp:26}],
+  [.48,{y:.645,x:-.02,z:.09,r:[13,-48,-3],s:[14,-26,2],h:[-18,52,0],RH:g(-.26,.86,.70),A:a(-12,-8,181)}],
+  [.52,{y:.655,x:-.03,z:.09,r:[10,-57,-4],s:[11,-37,4],h:[-14,70,0],RH:g(-.54,.92,.46),A:a(-70,-3,182)}],
+  [.60,{y:.71,x:-.06,z:.16,r:[8,-58,-5],s:[8,-40,8],h:[-10,74,0],RH:g(-.57,1.04,.14),A:a(-141,7,184),LF:f(.24,.10,.20),lp:22}],
+  [.69,{y:.74,x:-.08,z:.15,r:[4,-61,-5],s:[4,-46,9],h:[-4,82,0],RH:g(-.52,1.15,-.01),A:a(-180,17,187)}],
+  [.78,{y:.745,x:-.08,z:.14,r:[4,-61,-5],s:[5,-45,9],h:[-5,82,0],RH:g(-.50,1.16,-.02),A:a(-186,19,190),LF:f(.22,.30),lp:0,lw:4}],
+  [.96,{y:.755,x:-.05,z:.07,r:[9,-46,-2],s:[14,-38,6],h:[-14,68,0],RH:g(-.48,1.10,.0),A:a(-181,12,236),RF:f(-.23,.40)}],
+  [1.16,{y:.86,x:-.03,z:.0,r:[4,-26,0],s:[4,-24,3],h:[-8,44,0],RH:g(-.30,1.31,.07),A:a(-167,36,278),RF:f(-.21,-.20),rw:-32}],
+  [1.30,{y:.86,x:-.02,z:-.01,r:[6,-16,0],s:[12,-16,3],h:[-14,32,0],RH:HOME.RH.map((v,i)=>i===1?v-.045:v),A:a(-154,46,290)}],[1.42,{...HOME,A:a(HOME.A[0],HOME.A[1],HOME.A[2]+360)}]]},
  harvest_3:{button:'l',step:3,len:1.90,hit:.58,cut:.65,flow:1.0,again:1.10,lunge:[0,.70,1.3],surge:[.42,.60],hold:.08,power:1,low:.03,l:[[0,.42],[.575,1.10],[1.45,1.90]],r:[[0,.42],[.66,1.20],[1.55,1.90]],keys:[
-  [0,{...HOME,y:.78,x:-.08,z:.04,r:[4,-50,-4],s:[4,-40,8],h:[-4,72,0],RH:g(-.34,1.36,-.10),A:a(-12,150,0)}],
-  [.18,{y:.74,x:-.04,z:-.10,r:[0,-24,-2],s:[-12,-20,4],h:[8,30,0],RH:g(-.16,1.54,-.08),A:a(-5,156,-60)}],
-  [.36,{y:.74,x:0,z:-.12,r:[-2,-8,0],s:[-24,-8,0],h:[14,8,0],RH:g(-.05,1.60,-.10),A:a(0,158,-90),rw:-20}],
-  [.46,{y:1.04,z:-.02,r:[-6,0,0],s:[-26,0,0],h:[10,0,0],RH:g(-.02,1.96,-.02),A:a(0,140,-90),LF:f(.19,.34,.36),RF:f(-.20,-.34,.34),lp:14,rp:46}],
-  [.525,{y:.98,z:.08,r:[14,0,0],s:[6,0,0],h:[-8,0,0],RH:g(-.02,1.82,.42),A:a(0,84,-90),LF:f(.20,.58,.26),lp:0}],
-  [.58,{y:.68,z:.18,r:[32,2,0],s:[38,2,0],h:[-36,-2,0],RH:g(-.01,1.06,.78),A:a(0,14,-90),LF:f(.23,.66),RF:f(-.22,-.40,.20)}],
-  [.62,{y:.57,z:.16,r:[37,2,0],s:[47,2,0],h:[-42,0,0],RH:g(0,.86,.78),A:a(0,-3,-90),rp:50}],
-  [.70,{y:.56,z:.15,r:[38,2,0],s:[48,2,0],h:[-42,0,0],RH:g(0,.85,.77),A:a(0,-4,-90)}],
-  [.82,{y:.60,z:-.02,r:[16,-4,0],s:[24,-8,0],h:[-20,4,0],RH:g(-.08,.90,.50),A:a(-2,-3,-90)}],
-  [.96,{y:.65,z:-.18,r:[-2,-18,0],s:[4,-20,2],h:[-6,30,0],RH:g(-.24,.94,.14),A:a(-10,-4,-88),RF:f(-.24,-.44),rp:0}],
-  [1.12,{y:.73,x:-.04,z:-.12,r:[2,-32,-2],s:[4,-32,5],h:[-8,54,0],RH:g(-.38,1.02,-.02),A:a(-60,-2,-60)}],
-  [1.34,{y:.80,x:-.04,z:-.07,r:[8,-28,0],s:[13,-28,4],h:[-14,50,0],RH:g(-.38,.98,-.02),A:a(-126,0,-60),LF:f(.21,.40,.20)}],
-  [1.60,{y:.86,x:-.02,z:-.03,r:[7,-20,0],s:[12,-20,3],h:[-14,38,0],RH:g(-.30,1.12,.16),A:a(-164,24,-76),LF:f(.19,.20),RF:f(-.21,-.20),rw:-32}],[1.90,HOME]]},
+  [0,{...HOME,y:.745,x:-.08,z:.04,r:[4,-58,-4],s:[4,-44,8],h:[-4,78,0],RH:g(-.50,1.17,-.06),A:a(-8,160,10)}],
+  [.18,{y:.72,x:-.02,z:-.10,r:[4,-34,-2],s:[-4,-28,4],h:[2,46,0],RH:g(-.38,1.38,.02),A:a(-7,152,-40)}],
+  [.36,{y:.72,x:.02,z:-.13,r:[-2,-14,0],s:[-20,-14,0],h:[14,18,0],RH:g(-.25,1.58,.02),A:a(-5,150,-84),rw:-20}],
+  [.46,{y:1.02,x:.03,z:-.03,r:[-6,-8,0],s:[-24,-6,0],h:[12,6,0],RH:g(-.23,1.90,.03),A:a(-4,132,-90),LF:f(.19,.34,.36),RF:f(-.20,-.34,.34),lp:14,rp:46}],
+  [.525,{y:.96,x:.05,z:.07,r:[10,-6,0],s:[4,-4,0],h:[-4,4,0],RH:g(-.23,1.72,.46),A:a(-5,72,-90),LF:f(.20,.58,.26),lp:0}],
+  [.58,{y:.70,x:.07,z:.13,r:[24,-6,0],s:[28,-6,0],h:[-28,6,0],RH:g(-.29,1.02,.74),A:a(-5,11,-90),LF:f(.23,.66),RF:f(-.22,-.40,.20)}],
+  [.62,{y:.60,x:.08,z:.12,r:[28,-8,0],s:[35,-6,0],h:[-34,6,0],RH:g(-.32,.82,.74),A:a(-5,-4,-90),rp:50}],
+  [.72,{y:.59,x:.08,z:.11,r:[28,-9,0],s:[36,-7,0],h:[-34,7,0],RH:g(-.32,.81,.73),A:a(-6,-5,-90)}],
+  /* they have bitten: he hangs his weight back and drags them home */[.86,{y:.62,x:.04,z:-.04,r:[8,-18,0],s:[12,-16,0],h:[-12,24,0],RH:g(-.36,.90,.62),A:a(-32,-6,-90)}],
+  [1.0,{y:.64,x:.0,z:-.10,r:[0,-30,0],s:[2,-26,3],h:[-4,42,0],RH:g(-.46,.98,.46),A:a(-72,-2,-88),RF:f(-.24,-.44),rp:0}],
+  [1.14,{y:.68,x:-.02,z:-.08,r:[3,-37,-1],s:[5,-32,5],h:[-8,53,0],RH:g(-.49,1.03,.27),A:a(-102,3,-80)}],
+  [1.34,{y:.78,x:-.04,z:-.08,r:[7,-32,0],s:[11,-28,4],h:[-14,48,0],RH:g(-.42,1.11,.12),A:a(-128,14,-72),LF:f(.21,.40,.20)}],
+  [1.58,{y:.86,x:-.03,z:-.02,r:[3,-22,0],s:[3,-20,3],h:[-8,36,0],RH:g(-.26,1.33,.10),A:a(-147,42,-70),LF:f(.19,.20),RF:f(-.21,-.20),rw:-32}],
+  [1.74,{y:.865,x:-.02,z:-.01,r:[6,-15,0],s:[12,-15,2],h:[-14,28,0],RH:HOME.RH.map((v,i)=>i===1?v-.045:v),A:a(-151,46,-71)}],[1.90,HOME]]},
  harvest_4:{button:'r',step:1,len:2.165,hit:.84,cut:1.20,flow:1.28,again:1.40,lunge:[.60,1.10,1.3],surge:[.70,.88],hold:.05,power:1,l:[[0,.70],[.835,1.22],[1.435,2.165]],r:[[0,.915],[1.15,1.58],[1.94,2.165]],keys:[[0,HOME],
-  [.22,{y:.70,x:-.06,z:-.14,r:[18,-50,-3],s:[30,-44,5],h:[-24,84,0],RH:g(-.40,.82,-.26),A:a(-184,-12)}],
-  [.48,{y:.585,x:-.08,z:-.18,r:[22,-66,-5],s:[34,-52,8],h:[-24,100,0],RH:g(-.33,.80,-.38),A:a(-218,-6)}],
-  [.66,{y:.565,x:-.08,z:-.19,r:[23,-69,-5],s:[36,-54,8],h:[-24,104,0],RH:g(-.32,.80,-.39),A:a(-224,-4)}],
-  ...LAST.keys.filter(([t])=>t>=.425).map(([t,k])=>{const T=+(t+.32).toFixed(3),q=structuredClone(k);if(q.A){if(t>1.8)return[T,{...HOME,r:[4,346,0],A:a(205,53,-70),lw:368,rw:330}];if(t>1.5)return[T,{...q,y:.84,s:[18,-22,3],h:[-20,40,0],RH:g(-.33,1.02,.14),A:a(204,16,-60),RF:f(-.21,-.20),LF:f(.19,.24)}];const u=Math.max(0,Math.min(1,(q.A[0]+100)/420));if(T<1.35){q.A[1]=t<.45?2:-5+17*u;q.A[2]=0;if(q.RH&&T<1.3)q.RH[1]=(q.RH[1]*.4+.86*.6)+.12*u}}return[T,q]})]}};
-const STAND={two_idle:{len:4.2,loop:1,fade:.2,events:[],two:LEFT,long:TIP,fps:30,keys:[[0,HOME],[1.0,{y:.888,s:[9,-12,2],h:[-13,22,0],RH:g(-.170,1.168,.117),A:a(-155,52,-70)}],[2.0,{y:.902,s:[6,-11,2],h:[-9,30,0],RH:g(-.170,1.188,.113),A:a(-155,53.5,-70)}],[2.6,{y:.885,s:[10,-13,2],h:[-13,16,0],RH:g(-.170,1.160,.117),A:a(-155,51,-70)}],/* he shrugs it higher */[2.82,{y:.91,s:[4,-15,3],h:[-8,12,0],RH:g(-.170,1.230,.105),A:a(-157,57,-66)}],[3.12,{y:.89,s:[9,-12,2],h:[-12,18,0],RH:g(-.170,1.170,.117),A:a(-155,52,-70)}],[4.2,'first']]}};
+  [.22,{y:.72,x:-.05,z:-.12,r:[10,-46,-3],s:[14,-42,5],h:[-12,80,0],RH:g(-.50,1.14,-.10),A:a(-182,12,-20)}],
+  [.48,{y:.61,x:-.08,z:-.17,r:[13,-60,-5],s:[18,-50,8],h:[-14,98,0],RH:g(-.55,1.0,-.20),A:a(-206,3,0)}],
+  [.66,{y:.59,x:-.08,z:-.18,r:[14,-63,-5],s:[20,-52,8],h:[-14,102,0],RH:g(-.55,.99,-.22),A:a(-210,2,0)}],
+  [.745,{y:.60,x:-.06,z:-.10,r:[17,-28,-3],s:[22,-60,6],h:[-20,76,0],RH:g(-.57,.93,-.02),A:a(-178,-2),LF:f(.18,.50,.32),lp:-16}],
+  [.80,{y:.62,x:-.01,z:.06,r:[18,8,0],s:[23,-44,2],h:[-24,30,0],RH:g(-.45,.86,.40),A:a(-104,-5),LF:f(.18,.78,.18),lp:-10}],
+  [.84,{y:.615,x:.02,z:.18,r:[18,34,3],s:[23,-10,0],h:[-26,-20,0],RH:at(20,-.04,.83,.62,.02,.16),A:a(-22,-7),LF:f(.18,.82),lp:0,lw:14,rp:38,RF:f(-.22,-.30,.19)}],
+  [.895,{y:.61,x:.02,z:.22,r:[19,52,4],s:[24,8,-2],h:[-26,-32,0],RH:at(62,.0,.84,.62,.02,.20),A:a(28,-6),RF:f(-.24,-.16,.24)}],
+  [.975,{y:.64,x:.05,z:.26,r:[14,104,2],s:[18,26,-5],h:[-16,-48,0],RH:at(134,.03,.90,.60,.05,.26),A:a(102,-1),lw:70,RF:f(-.24,.02,.26),rp:30,rw:60}],
+  [1.075,{y:.68,x:.06,z:.30,r:[10,186,0],s:[14,28,-5],h:[-10,-42,0],RH:at(216,.04,.96,.58,.06,.30),A:a(190,3),lw:130,RF:f(-.06,.62,.24),rp:10,rw:170}],
+  [1.185,{y:.67,x:.05,z:.26,r:[12,266,0],s:[16,24,-4],h:[-12,-32,0],RH:at(292,.03,.93,.59,.05,.24),A:a(270,1),lw:200,RF:f(-.20,.26),rp:0,rw:250,LF:f(.10,.50,.19)}],
+  [1.29,{y:.64,x:.02,z:.18,r:[16,326,0],s:[20,14,-2],h:[-18,-14,0],RH:at(346,.02,.87,.61,.02,.16),A:a(326,-5),LF:f(.24,.38,.22),lw:320,rw:290}],
+  [1.40,{y:.65,x:.03,z:.12,r:[16,348,2],s:[20,18,-2],h:[-18,-26,0],RH:at(372,.02,.86,.60,.03,.10),A:a(350,-6),LF:f(.27,.52),lw:372}],
+  [1.56,{y:.69,x:.02,z:.05,r:[12,338,1],s:[15,0,0],h:[-14,-2,0],RH:g(-.10,.92,.62),A:a(328,-6,-20)}],
+  [1.74,{y:.74,x:-.01,z:-.02,r:[9,328,0],s:[13,-18,2],h:[-14,30,0],RH:g(-.42,1.0,.36),A:a(278,1,-50),RF:f(-.23,-.02,.20),rw:310}],
+  [1.92,{y:.83,x:-.03,z:-.02,r:[6,336,0],s:[8,-20,3],h:[-10,40,0],RH:g(-.40,1.20,.13),A:a(230,22,-66),RF:f(-.21,-.20),rw:328,LF:f(.20,.28,.17),lw:366}],
+  [2.05,{y:.865,x:-.02,z:-.01,r:[6,344,0],s:[11,-15,2],h:[-12,28,0],RH:HOME.RH.map((v,i)=>i===1?v-.03:v),A:a(212,45,-70),LF:f(.19,.20)}],
+  [2.165,{...HOME,r:[HOME.r[0],HOME.r[1]+360,HOME.r[2]],A:a(HOME.A[0]+360,HOME.A[1],HOME.A[2]),lw:368,rw:330}]]}};
+const STAND={two_idle:{len:4.2,loop:1,fade:.2,events:[],two:LEFT,long:TIP,fps:30,keys:[[0,HOME],[1.0,{y:.888,s:[7,-12,2],h:[-11,22,0],A:a(-150,49,-70)}],[2.0,{y:.902,s:[4,-11,2],h:[-7,30,0],A:a(-150,50.5,-70)}],[2.6,{y:.885,s:[8,-13,2],h:[-11,16,0],A:a(-150,48.5,-70)}],/* he shrugs it higher */[2.82,{y:.91,s:[2,-15,3],h:[-6,12,0],A:a(-152,55,-66)}],[3.12,{y:.89,s:[7,-12,2],h:[-10,18,0],A:a(-150,48,-70)}],[4.2,'first']]}};
 const V=(...v)=>new THREE.Vector3(...v),D=Math.PI/180,cl=(x,p=0,q=1)=>Math.max(p,Math.min(q,x)),ss=(p,q,x)=>{x=cl((x-p)/(q-p));return x*x*(3-2*x)},r5=v=>+v.toFixed(4),flat=(L,get)=>{let was=null;return L.flatMap(f=>{const q=get(f).clone().normalize();if(was&&was.dot(q)<0)q.set(-q.x,-q.y,-q.z,-q.w);was=q;return q.toArray().map(r5)})};
 const M0=grabbed(THREE,node,names,S,hold.arm,()=>home,STAND).two_idle;Object.assign(home,M0.frames[0]);
-const made=grabbed(THREE,node,names,S,hold.arm,()=>home,Object.fromEntries(Object.entries(MOVES).map(([n,m])=>[n,{...m,two:LEFT,long:TIP,fps:FPS,events:[]}])));
+// What the keys leave undone: in every picture the scythe is moved bodily until both fists are within his arms' reach and neither haft nor blades are in him, and that is made even over time
+const B2=(()=>{const b=fs.readFileSync(ROOT+'harvester/scythe.glb'),n=b.readUInt32LE(12),J=JSON.parse(b.subarray(20,20+n)),A=J.accessors[J.meshes[0].primitives[0].attributes.POSITION],v=J.bufferViews[A.bufferView],o=28+n+(v.byteOffset||0)+(A.byteOffset||0),s=v.byteStride||12,k=new Set(),P=[];for(let i=0;i<A.count;i++){const q=[0,4,8].map(e=>b.readFloatLE(o+i*s+e)),h=q.map(x=>Math.round(x/.03)).join();if(!k.has(h)){k.add(h);P.push(V(...q))}}return P})();
+const CAP=[['trunk','Hips','Spine2',.135],['head','Neck','Head',.10],['legs','LeftUpLeg','LeftLeg',.085],['legs','RightUpLeg','RightLeg',.085],['legs','LeftLeg','LeftFoot',.06],['legs','RightLeg','RightFoot',.06],['arms','LeftArm','LeftForeArm',.05],['arms','RightArm','RightForeArm',.05]],WP=n=>V().setFromMatrixPosition(node[n].matrixWorld),caps=()=>{const hd=WP('Head');return[...CAP.map(([n,a,b,R])=>[n,WP(a),WP(b),R]),['head',hd,hd.clone().add(V().setFromMatrixColumn(node.Head.matrixWorld,1).normalize().multiplyScalar(.13)),.115]]};
+const REST=all.map(b=>[b,b.position.clone(),b.quaternion.clone()]),rests=()=>{for(const [b,p,q] of REST){b.position.copy(p);b.quaternion.copy(q)}node.root.updateMatrixWorld(true)},make=(M,fps=FPS)=>{rests();return grabbed(THREE,node,names,S,hold.arm,()=>home,Object.fromEntries(Object.entries(M).map(([n,m])=>[n,{...m,two:WIDE,long:TIP,fps,events:[]}])))},put0=p=>{names.forEach((n,i)=>node[n].quaternion.copy(p.q[i]));node.Hips.position.copy(p.h).multiplyScalar(S);if(p.sq)node.hand_r.quaternion.copy(p.sq);node.root.updateMatrixWorld(true)};
+const log=console.log,easy=()=>{console.log=()=>{};let M=MOVES;try{for(let round=0;round<2;round++){const F=make(M);M=Object.fromEntries(Object.entries(M).map(([n,m])=>{const L=F[n].frames.map(p=>{put0(p);const m=node.hand_r.matrixWorld,c=WP('hand_r'),b=V().setFromMatrixColumn(m,1).normalize();return{c,l:c.clone().addScaledVector(b,-WIDE),sr:WP('RightArm'),sl:WP('LeftArm'),caps:caps().filter(q=>q[0]!=='arms'),Q:B3.map(q=>q.clone().applyMatrix4(m)),d:V()}});
+  for(let it=0;it<45;it++){for(const f of L){const g=V();for(const [p,s,R] of [[f.c,f.sr,REACH[0]],[f.l,f.sl,REACH[1]]]){const u=s.clone().sub(p).sub(f.d),l=u.length();if(l>R)g.addScaledVector(u,(l-R)/l)}
+    for(const [,a,b,R] of f.caps){const e=b.clone().sub(a),l=e.lengthSq();let best=.025,way=null;for(const q of f.Q){const p=q.clone().add(f.d),t=cl(p.clone().sub(a).dot(e)/l),u=p.sub(a.clone().addScaledVector(e,t)),r=u.length()-R;if(r<best){best=r;way=u}}if(way)g.addScaledVector(way.normalize(),(.025-best)*1.7)}f.d.addScaledVector(g,.45)}
+   for(let k=0;k<2;k++){const D=L.map(f=>f.d.clone());L.forEach((f,i)=>{const p=D[Math.max(0,i-1)],q=D[Math.min(L.length-1,i+1)];f.d.multiplyScalar(.5).addScaledVector(p,.25).addScaledVector(q,.25)})}}
+  /* at its ends he is as he stands */const T=m.len;L.forEach((f,i)=>{const t=i/FPS;f.d.multiplyScalar(ss(0,n==='harvest_1'||n==='harvest_4'?.12:.001,t+1e-3)*(1-ss(T-.14,T,t)))});
+  return[n,{...m,keys:[...m.keys.map(([t,k])=>{const q={...k};delete q.RH;return[t,q]}),...L.map((f,i)=>[Math.min(T,i/FPS),{_:1,RH:[...f.c.clone().add(f.d).toArray(),1]}])].sort((a,b)=>a[0]-b[0]||(a[1]._?1:0)-(b[1]._?1:0)).reduce((A,[t,k])=>{const l=A.at(-1);if(l&&Math.abs(l[0]-t)<1e-4&&k._){Object.assign(l[1],{RH:k.RH})}else A.push([t,k]);return A},[])}]}))}}finally{console.log=log}return M};
+const B3=B2.filter((q,i)=>i%5===0||Math.abs(q.x)<.06&&i%2===0),REACH=[.50,.50];console.log('arm',node.RightForeArm.position.length().toFixed(3),node.RightHand.position.length().toFixed(3),node.LeftForeArm.position.length().toFixed(3),node.LeftHand.position.length().toFixed(3),'fist',node.hand_r.position.length().toFixed(3),B2.length,B3.length);{put0(home);const c=WP('hand_r');console.log('home',c.toArray().map(v=>v.toFixed(3)).join(),'want',HOME.RH.slice(0,3).join(),'shoulders',WP('RightArm').toArray().map(v=>v.toFixed(3)).join(),WP('LeftArm').toArray().map(v=>v.toFixed(3)).join(),'head',WP('Head').toArray().map(v=>v.toFixed(3)).join())}const SOLVED=easy(),made=make(SOLVED);rests();if(process.argv.includes('--home')){for(const [n,F] of [['idle',M0],['solved',made.harvest_1],['raw',make({harvest_1:MOVES.harvest_1}).harvest_1]]){put0(F.frames[0]);console.log(n,WP('hand_r').toArray().map(v=>v.toFixed(3)).join(),V(0,1,0).transformDirection(node.hand_r.matrixWorld).toArray().map(v=>v.toFixed(3)).join(),WP('Head').toArray().map(v=>v.toFixed(3)).join())}}
 const put=p=>{names.forEach((n,i)=>node[n].quaternion.copy(p.q[i]));node.Hips.position.copy(p.h).multiplyScalar(S);node.hand_r.quaternion.copy(p.sq);node.root.updateMatrixWorld(true)};
 const out={note:'made by tools/vista/weapons/harvester/clips.mjs',frames:{}},film=(n,L,len)=>{out.frames[n]={carry:true,frames:L.length,seconds:len,hips:L.flatMap(p=>p.h.toArray().map(r5)),tracks:{...Object.fromEntries(names.map((k,i)=>[k,flat(L,p=>p.q[i])])),hand_r:flat(L,p=>p.sq)}}};
 {const wp=n=>V().setFromMatrixPosition(node[n].matrixWorld),wq=n=>node[n].getWorldQuaternion(new THREE.Quaternion()),Qn=()=>new THREE.Quaternion(),ry=a=>Qn().setFromAxisAngle(V(0,1,0),a*D),rx=a=>Qn().setFromAxisAngle(V(1,0,0),a*D),set=(n,q)=>{const b=node[n];b.quaternion.copy(wq(b.parent.name).invert().multiply(q)).normalize();b.updateWorldMatrix(false,true)},TAU=2*Math.PI,say={};
@@ -68,18 +98,22 @@ const out={note:'made by tools/vista/weapons/harvester/clips.mjs',frames:{}},fil
  // both arms round the haft: c where the right fist is, az el roll the scythe in the world
  const round=(c,[az,el,roll],mem,n)=>{const z=az*D,b=V(Math.sin(z)*Math.cos(el*D),Math.sin(el*D),Math.cos(z)*Math.cos(el*D)),r=hold.arm('Right','hand_r',c,b,mem.r??={},wp('RightArm').add(V(-.5,-.5,-.1))),x=V(Math.cos(z),0,-Math.sin(z));x.addScaledVector(b,-x.dot(b)).normalize().applyAxisAngle(b,roll*D);const sq=wq('RightHand').invert().multiply(Qn().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,b,x.clone().cross(b)))),l=hold.arm('Left','hand_l',wp('hand_r').addScaledVector(b,-LEFT),b,mem.l??={},wp('LeftArm').add(V(.5,-.5,-.1))),q=say[n]??=[0,0,0];q[0]=Math.max(q[0],r.miss);q[1]=Math.max(q[1],l.miss);q[2]=Math.max(q[2],r.wrist,l.wrist);return sq};
  // where the haft lies on his shoulder, and from there the fist
- const lies=(az,el,up=.125)=>{const z=az*D,b=V(Math.sin(z)*Math.cos(el*D),Math.sin(el*D),Math.cos(z)*Math.cos(el*D));return wp('RightArm').add(V(.005,up,-.01)).addScaledVector(b,-.21)};
+ const lies=(az,el)=>{const z=az*D,b=V(Math.sin(z)*Math.cos(el*D),Math.sin(el*D),Math.cos(z)*Math.cos(el*D));return wp('RightArm').add(V(-.045,.165,.02)).addScaledVector(b,-.20)};
  // [how far his back comes round again, how far up again], and the scythe by the moment of the step
- const G={two_walk:[24,-13,ph=>{const u=Math.sin(ph*2*TAU-1.2),w=Math.sin(ph*TAU-.5),A=[-153+4*w,51+2.2*u,-70];return[lies(A[0],A[1],.115+.008*u),A]}],two_run:[22,-10,ph=>{const u=Math.sin(ph*2*TAU-1.3),w=Math.sin(ph*TAU-.6),A=[-152+6*w,42+4*u,-66];return[lies(A[0],A[1],.12+.014*u),A]}],two_sprint:[8,-4,ph=>{const u=Math.sin(ph*2*TAU-1.3),w=Math.sin(ph*TAU-.6);return[wp('Hips').add(V(-.36+.03*w,.14+.03*u,.08+.07*w)),[-170+7*w,4+4*u,-20]]}]};
+ const G={two_walk:[20,-6,ph=>{const u=Math.sin(ph*2*TAU-1.2),w=Math.sin(ph*TAU-.5),A=[-149+2*w,47+1.5*u,-70];return[lies(A[0],A[1]),A]}],two_run:[18,-5,ph=>{const u=Math.sin(ph*2*TAU-1.3),w=Math.sin(ph*TAU-.6),A=[-146+3*w,40+2.5*u,-70];return[lies(A[0],A[1]),A]}],two_sprint:[8,-4,ph=>{const u=Math.sin(ph*2*TAU-1.3),w=Math.sin(ph*TAU-.6),A=[-140+3*w,25+2.5*u,-74];return[lies(A[0],A[1]),A]}]};
  for(const [n,[tw,up,at]] of Object.entries(G)){const c=clipOf(n),N=c.Hips.translation.length/3,q=(k,j)=>c[k]?.rotation&&Qn().fromArray(c[k].rotation,(c[k].rotation.length>4?j:0)*4),L=[],mem={};
   for(let j=-10;j<N;j++){const i=j<0?j+N-1:j;node.root.traverse(b=>b.quaternion.copy(b.userData.q0));for(const k of names){const v=q(k,i);if(v)node[k].quaternion.copy(v)}node.Hips.position.fromArray(c.Hips.translation,i*3);node.root.updateMatrixWorld(true);const head=wq('Head'),neck=wq('Neck');for(const k of ['Spine','Spine1','Spine2'])set(k,ry(tw/3).multiply(rx(up/3)).multiply(wq(k)));set('Neck',neck);set('Head',head);const [g,A]=at(i/(N-1)),sq=round(g,A,mem,n);if(j>=0)L.push({q:names.map(k=>node[k].quaternion.clone()),h:node.Hips.position.clone(),sq})}
   film(n,L,J.animations.find(a=>a.name===n)&&acc(J.animations.find(a=>a.name===n).samplers[0].input).at(-1))}
  film('two_idle',M0.frames.map(p=>({...p,h:p.h.clone().multiplyScalar(S)})),4.2);
- put(home);const [b]=[wp('hand_r')];console.log('stand: fist',b.toArray().map(v=>v.toFixed(3)).join(),'on the shoulder it would be',lies(-155,53).toArray().map(v=>v.toFixed(3)).join());
+ put(home);const [b]=[wp('hand_r')];console.log('stand: fist',b.toArray().map(v=>v.toFixed(3)).join(),'on the shoulder it would be',lies(-150,50).toArray().map(v=>v.toFixed(3)).join());
  for(const [n,[r,l,w]] of Object.entries(say))console.log(n+': right misses',(r*100).toFixed(1),'left',(l*100).toFixed(1),'cm, wrist up to',(w/D).toFixed(0))}
 for(const [n,m] of Object.entries(MOVES)){const L=made[n].frames.map((p,i)=>{const w=ss(m.len-.16,m.len-1/120,i/FPS);return{q:p.q.map((q,k)=>q.clone().slerp(home.q[k],w)),h:p.h.clone().lerp(home.h,w),sq:home.sq?p.sq.clone().slerp(home.sq,w):p.sq}});
  const at=(t,q,i)=>{const k=m.keys.filter(x=>x[1][q]),j=Math.max(1,k.findIndex(x=>x[0]>=t)),[p,s]=[k[j-1],k[j]];return p[1][q][i]+(s[1][q][i]-p[1][q][i])*cl((t-p[0])/(s[0]-p[0]))},az=t=>{const z=at(t,'A',0),e=at(t,'A',1);return Math.round(Math.cos(e*D)<0?z+180:z)},chest=t=>Math.round(at(t,'r',1)+at(t,'s',1));
  let far=0;L.forEach((p,i)=>{const t=i/FPS;if(t<m.hit-.03||t>m.cut+.01)return;put(p);const q=V(0,TIP,0).applyMatrix4(node.hand_r.matrixWorld);far=Math.max(far,Math.hypot(q.x,q.z))});
  const events=[...['l','r'].flatMap((s,i)=>m[s].filter(([t])=>t>0).map(([t])=>({t,name:'foot_down',side:i?'right':'left'}))),{t:m.hit,name:'strike_hits',side:'right'},{t:m.hit,name:'impact',side:'right',strength:m.power,hold:m.hold,on:'body'}].sort((p,q)=>p.t-q.t);
  out.frames[n]={frames:L.length,seconds:m.len,hips:L.flatMap(p=>p.h.clone().multiplyScalar(S).toArray().map(r5)),tracks:{...Object.fromEntries(names.map((k,i)=>[k,flat(L,p=>p.q[i])])),hand_r:flat(L,p=>p.sq)},data:{seconds:m.len,frames:L.length,loop:false,lift:0,torch:0,events,timing:{wind:m.surge[0],hit:m.hit,cut:m.cut,dodge:+(m.cut+.05).toFixed(3),move:+(m.again+.10).toFixed(3),chain:m.again,end:m.len},lunge:{from:m.lunge[0],to:m.lunge[1],metres:m.lunge[2]},hand:'both',flare:0,side:[az(.12),az(m.flow)],turned:[chest(.12),chest(m.flow)],surge:m.surge,plant:{l:m.l,r:m.r},impact:{t:m.hit,hold:m.hold,strength:m.power,on:'body'},weapon:'harvester',button:m.button,step:m.step,flow_from:m.flow,again_from:m.again,fade:.13,raise:[m.len-.10,m.len-.02],reach:+far.toFixed(2)}};console.log(n,'reach',far.toFixed(2),'side',out.frames[n].data.side,'turned',out.frames[n].data.turned)}
+// how near the scythe comes to him in each blow, cm (below 0 it is in him), and how fast its blades go, m/s
+{ const near=()=>{const m=node.hand_r.matrixWorld,Q=B2.map(q=>q.clone().applyMatrix4(m)),r={ground:Math.min(...Q.map(q=>q.y))};for(const [n,a,b,R] of caps()){const d=b.clone().sub(a),l=d.lengthSq();let k=9;for(const q of Q){const u=cl(q.clone().sub(a).dot(d)/l);k=Math.min(k,q.distanceTo(a.clone().addScaledVector(d,u))-R)}r[n]=Math.min(r[n]??9,k)}return r};
+ for(const n of ['two_idle','two_walk','two_run','two_sprint',...Object.keys(MOVES)]){const o=out.frames[n],T=o.tracks,L=[];let was=null;const each=n.startsWith('two')?3:2;for(let i=0;i<o.frames;i+=each){for(const k of names)node[k].quaternion.fromArray(T[k],i*4);node.Hips.position.fromArray(o.hips,i*3);node.hand_r.quaternion.fromArray(T.hand_r,i*4);node.root.updateMatrixWorld(true);const e=V(.35,1.05,0).applyMatrix4(node.hand_r.matrixWorld),dt=each*o.seconds/(o.frames-1);L.push({t:i/(o.frames-1)*o.seconds,...near(),v:was?e.distanceTo(was)/dt:0});was=e}
+  const w=(k,s=1)=>{const q=L.reduce((a,b)=>s*b[k]<s*a[k]?b:a);return`${k} ${(k==='v'?q[k]:q[k]*100).toFixed(0)} (${q.t.toFixed(2)})`};console.log(n.padEnd(10),['head','trunk','legs','arms','ground'].map(k=>w(k)).join('  '),w('v',-1));if(process.argv.includes('--list'))console.log(L.map(q=>`   ${q.t.toFixed(2)} head ${(q.head*100).toFixed(0)} trunk ${(q.trunk*100).toFixed(0)} legs ${(q.legs*100).toFixed(0)} arms ${(q.arms*100).toFixed(0)} ground ${(q.ground*100).toFixed(0)} v ${q.v.toFixed(0)}`).join('\n'))}}
 if(!home.sq)console.log('two_idle has no track for hand_r');fs.writeFileSync(ROOT+'harvester/moves.json',JSON.stringify(out));console.log((fs.statSync(ROOT+'harvester/moves.json').size/1024).toFixed(0)+' KB')
