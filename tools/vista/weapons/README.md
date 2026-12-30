@@ -134,7 +134,7 @@ Stagger is the weight of the blows: the enemies count it.
 
 ## The Widow's Hook (trial, only with `?arsenal=1`)
 
-`hook-game.mjs` page, loadout, save and words; `hook-crowd.mjs` a crowd that comes by itself, real mouse buttons, pictures with `--shots`; `widowhook/cases.mjs dead|bell|serpent|pack` the rules in the fight; `widowhook/test.mjs` the rules without a browser; `widows-hook/art.mjs` its card and bag pictures.
+A click swings it (left to right, the next one back, he walks on); the left button held for .28 s casts it; the right button heaves it overhead and brings it down before him. It is a Unique and fills both hands like the Thorn-iron: nothing else is held beside it. For the tests of the cast: `HR.hold` and `cast()` in the tests keep it down until that has registered. `hook-review.mjs [part ..]` the independent judge of both; `widowhook/show.mjs` films and stills from the game's own camera. `hook-game.mjs` page, loadout, save and words; `hook-crowd.mjs` a crowd that comes by itself, real mouse buttons, pictures with `--shots`; `widowhook/cases.mjs dead|bell|serpent|pack` the rules in the fight; `widowhook/test.mjs` the rules without a browser; `widows-hook/art.mjs` its card and bag pictures.
 
 To try the Cinder Maw by hand: `gpu-fight.html?enemy=dead&moves=1&bag=0&hold=pistol` (or `enemy=pack`) starts with it in his right hand. Without a bag nothing saved is read or written.
 

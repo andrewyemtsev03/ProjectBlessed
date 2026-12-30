@@ -101,7 +101,7 @@ class Bearing{
 }
 
 before.push(async F=>{if(!F.hero.bring)return;/* the stand-in hero has only his sword: he keeps the old rule */if(ARSENAL)await prepare(F);const A=await arm(F,ARSENAL?{json:recruit(await fetch(new URL('./weapons.json',import.meta.url)).then(r=>r.json()))}:{});stage.planted?.arm(F,A);
- for(const h of ['l','r'])A.give(h,(ARSENAL?TRIAL:HOLDS)[h]);
+ for(const h of ['l','r'])if(!ARSENAL||TRIAL[h])A.give(h,(ARSENAL?TRIAL:HOLDS)[h]);
  // Normal GPU fights create their spares directly in inventory-fight.js, before input goes live.
  const ground=!F.V.r.isWebGPURenderer||new URLSearchParams(location.search).get('bag')==='0',at=ground&&lie(F);
  if(ground){const big=Object.values(A.kit.weapons).filter(w=>w.hands==='two');const L=[...at.small.map(p=>['dagger',p]),...at.big.slice(0,big.length).map((p,i)=>[big[i].id,p])];for(const [id,[x,z,yaw]] of L)await A.put(id,{x,z,yaw})}
