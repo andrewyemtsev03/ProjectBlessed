@@ -32,6 +32,8 @@ Dagger and torch are short, and without the step they whiffed at whoever stood j
 
 `Fight.walkable(sw)` decides, `hero.walkSword` tells the hero before each step, `js/sword-footwork.js` has his legs. Tests: `walk-sword.mjs` (parts, weapons and rates in its first lines), `walk-play.mjs` (the longsword from outside), `../hero/walksword.mjs` and `walkswordsteps.mjs` (feet and steps, no browser), `../dead/walk-force.mjs` (which way he throws), `../hero/walkswordlook.mjs` (strips and films).
 
+Beyond that he throws himself after the blow (`js/hero-reach.js`): hips out over the front foot and down, chest leaning and turning, the arm at its full length, the boot in the air set down farther on. The point of the blade comes 0.42 to 0.55 m farther, he goes no faster than 4.6 m/s, and what the blade passes through is what it meets. `stretch` in `weapons.json` (0.55 for dagger and torch, 0 turns it off) says how far beyond the reach; `Fight.outreach` decides during the wind-up and sets `hero.reaches`. Only strikes with `close` that are not a move of their own; standing strikes, the longsword and `?walkSword=0` have none. Straight away from somebody he does not reach. Tests: `reach-body.mjs` (how far the point goes; `--steps` his feet; `--same` against another copy), `reach-look.mjs` (pictures and films), `walk-reach.mjs`, and `walk-play.mjs reach` (before and after, both hands, both ways round).
+
 ## Into the real fights
 
     import {arm} from './weapons-fight.js';
