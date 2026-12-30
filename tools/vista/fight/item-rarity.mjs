@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {arsenal} from '../../../game/vista/js/weapons.js';
 import {RARITIES,rarityFor,metadataFor,validMetadata} from '../../../game/vista/js/item-rarity.js';
-import {tierLabel,carried,weaponCard,weaponRow} from '../../../game/vista/js/item-cards.js';
+import {tierLabel,carried,weaponCard,weaponRow,relicCard} from '../../../game/vista/js/item-cards.js';
 assert.deepEqual(RARITIES,['Common','Uncommon','Rare','Mythic','Unique']);
 for(const [kind,id,expected] of [['weapon','torch','Common'],['weapon','dagger','Common'],['weapon','thornblade','Rare'],['weapon','longsword','Uncommon'],['relic','giants_bone','Mythic'],['relic','hanged_hand','Rare'],['relic','frost_bind','Rare'],['relic','stomp','Uncommon'],['relic','dead_king','Unique'],['relic','ember_step','Common'],['relic','constructor','Common'],['weapon','missing','Common']]){
  assert.equal(rarityFor(kind,id),expected);
@@ -48,6 +48,13 @@ for(const html of [weaponCard(gun,'pistol'),weaponRow(gun,'pistol','Left hand')]
  assert.doesNotMatch(weaponCard(B,'a'),/<i class="(up|down)/);
 }
 assert.doesNotMatch(weaponCard({kit:gunKit,hands:{kit:gunKit,l:{thing:{id:'pistol'}},r:{}}},'dagger'),/HP|&times;|Both clicks/);
+// The special move of a Unique stands in a block of its own under its rank: in the words of the weapon, else in those of the tier data. Without any, nothing is said of one.
+{
+ const s={hands:'one',moves:{l:[{damage:[34,44],again:1.45,reach:3}],r:[]}},own={...s,name:'Hook',reach:7.5,catches:12,sweep:210,special:{name:'Haul',button:'Left click',says:'Drags <them>.'}},k={pairs:{},weapons:{widowhook:own,dagger:{...s,name:'D'}}},A={kit:k,hands:{kit:k,l:{},r:{}}};
+ assert.match(weaponCard(A,'widowhook'),/class="rank".*Unique.*class="special".*Special move.*Left click.*Haul.*Drags &lt;them&gt;\..*class="main".*Damage.*34\u201344.*Reach.*7\.5 m.*Pulls up to.*>12<.*class="more".*Strikes every.*Sweeps.*210/s);
+ delete own.special;assert.match(weaponCard(A,'widowhook'),/class="special".*Special move.*The chain hauls in everyone it catches\./s);assert.doesNotMatch(weaponCard(A,'dagger'),/special/i);
+ const bears={cards:{entry:id=>({name:id,cooldown:9,card:{text:'Calls the dead.'}}),usable:()=>true}};assert.doesNotMatch(relicCard({bears},{id:'dead_king',left:0}),/special/i);
+}
 // The card follows the fight's numbers.
 const other={...gunKit,chaos:{damageMultiplier:3,hpCost:7}};
 assert.match(weaponCard({kit:other,hands:{kit:other,l:{},r:{}}},'pistol'),/126\u2013147.*&times;3.*costs 7 HP.*more than 7 HP/s);
