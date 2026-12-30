@@ -169,4 +169,6 @@ Made by Marek for Project Blessed from the recordings below, all CC0 1.0 (public
 | EXPLMisc_Black powder explosion; slow; 3 versions_CHS_USC | weapon/pistol | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_EXPLOSIONS |
 | GUNMech_38 colt; pistol pulling back hammer; open_CS_USC | weapon/pistolset | USC School of Cinematic Arts / Sunset Editorial | https://archive.org/details/SSE_Library_GUNS |
 
+`weapon/mawbreak0-2`, `weapon/mawfeed0-2` and `weapon/mawdry0-2` (the Cinder Maw is broken open, fed, and refuses) are mixed by `tools/vista/weapons/maw-sound.mjs` from recordings of this folder only: `weapon/pistolset`, `clank`, `weapon/thornfree`, all CC0, sources in the tables here.
+
 `weapon/pistol0-2` (the Cinder Maw fires) and `weapon/pistolset0-2` (it is loaded again) are mixed by `tools/vista/weapons/pistol-sound.mjs`; both items carry the CC0 mark (licence field read 2026-12-29).
