@@ -9,14 +9,12 @@
 
 ## Shrine frame rate: one run each, without the Harvester; no comparison with 121c098b yet, the Hook unmeasured
 2560x1440, no limit on pictures, with b866caf, 60 dead in the fight. Medium (load before 4 %, the owner's browser 9 % and the Director's window 14 % meanwhile): stands among them 108.5 frames a second, sword fight 101.8, frozen 103.5, frozen ones break 103.1, sword then gun 94.2.
-High:
-```
-NOT MEASURED (9 %, 1 spoilt): node shrine.mjs now High play
-```
+High, the Hook and the comparison with 121c098b: NOT MEASURED. 21:39 and 21:50 to 21:55 were spoilt, the second time by the owner's own browser (31 to 33 % of the card all along).
 Known without a measurement: between 121c098b and d2670726 no shared part of the picture was changed (light, shadows, mirror, air, snow, gbuffer), only files of single effects.
 Next step: in a quiet window, from `A:/ProjectBlessed/tmp/bastian`:
 `WAIT=420 bash bench.sh "node shrine.mjs was Medium play" "node shrine.mjs now High play" "node shrine.mjs was High play" "node shrine.mjs now Medium hook" "node shrine.mjs now High hook"`
 (`now`: this copy; `was`: 121c098b laid over it from `was/`. Bring main in first, Greer's new frost skin is b866caf, and make `was/` anew from `git diff --name-only 121c098b HEAD -- game`.) It prints frames a second, card time and longest picture for: standing among them, sword fight, frozen, frozen ones break, sword then gun, and the hook. Passes one by one: `m/shrine.jsonl`.
 
-## First freeze and first wound stutter (110 to 180 ms): not begun
-Greer's notes: `tools/vista/relics/FIRST-FREEZE.md` in main. Next step: trace the first Q and the first wound (`m/live.mjs` does such a trace), and look at the orbs leaving "full".
+## First relic and first wound: halved, not gone (`js/fight-orb.js`: warm)
+Both orbs are painted once part empty, at a hundredth of their strength, while the loading screen fades. New browser each time, 1920x1080, real page, longest picture: first Q 115, 123 ms before, 53 to 65 ms with it; first wound 107, 109 before, 41 to 65 with it. The longest picture during the fade rises from 113 to 144 ms to 200 to 260 ms, where nobody plays yet. The relic's picture in its waiting look was warmed as well: no gain, taken out.
+Next step for the remaining 40 to 65 ms: a browser trace of the first Q with this version, to see which painter's pipeline is still made then (`A:/ProjectBlessed/tmp/bastian/m/orb.mjs new Q` is the scene).
