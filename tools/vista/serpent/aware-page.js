@@ -7,13 +7,13 @@ window.AWARE=(()=>{const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),D=180/Math.
  // what a watching head is held by
  const why=(s,h)=>{if(s.spent)return'spent';if(h.act!=='idle')return h.act;const lead=s.way.lead===h.e,go=s.v>.6;if(h.life.eyes==='sister')return'looks at its sister';if(lead&&go)return s.drive.mode+', goes before';if(go)return s.drive.mode+', drawn along';if(h.duck>.3)return'ducks';return'stands'};
  const off=(h,p)=>{const x=p.x-h.pos.x,z=p.z-h.pos.z,d=Math.hypot(x,z);return[Math.abs(wrap(Math.atan2(x,z)-Math.atan2(h.dir.x,h.dir.z)))*D,d]};
- const meter=()=>{const H=[0,1].map(()=>({all:[],tell:[],by:{},run:0,runs:[],from:null,last:null,lastv:null,rate:[],acc:[],secs:0,lost:0}));let t=0,both=0,none=0;
+ const meter=()=>{const H=[0,1].map(()=>({all:[],tell:[],by:{},run:0,runs:[],from:null,last:null,lastv:null,rate:[],acc:[],secs:0,lost:0}));let t=0,both=0,none=0;/* blind: stretches in which no head has him within 40 degrees though one could */const blind=[];let bl=null;
   return{H,step(s,p,dt,note){t+=dt;let seen=0,n=0;for(const h of s.heads){const q=H[h.e],k=kind(s,h),[a,d]=off(h,p),yaw=Math.atan2(h.dir.x,h.dir.z);
     if(k==='watch'||k==='tell'){if(q.last!==null){const v=wrap(yaw-q.last)/dt*D;q.rate.push(Math.abs(v));if(q.lastv!==null)q.acc.push(Math.abs(v-q.lastv)/dt);q.lastv=v}q.last=yaw}else q.last=q.lastv=null;
     const on=(k==='watch'||k==='tell')&&d<REACH;if(on&&d>NEAR){n++;if(a<40)seen++;(k==='tell'?q.tell:q.all).push(a);const w=why(s,h),b=q.by[w]??=[];b.push(a);q.secs+=dt;if(a>LIMIT)q.lost+=dt}
     if(on&&a>LIMIT&&(d>NEAR||q.run)){if(!q.run)q.from={t:+t.toFixed(2),why:{}};q.run+=dt;const w=why(s,h);q.from.why[w]=(q.from.why[w]||0)+dt;if(a>(q.from.most||0)){q.from.most=a;q.from.at=+t.toFixed(2);q.from.d=+d.toFixed(1);note?.(h,a,d,q.from)}}else if(q.run){q.runs.push([+q.run.toFixed(2),Object.entries(q.from.why).sort((a,b)=>b[1]-a[1])[0][0],Math.round(q.from.most||0),q.from.at,q.from.d,...(q.from.snap?[JSON.stringify(q.from.snap)]:[])]);q.run=0}}
-    if(n){both+=dt;if(!seen)none+=dt}},
-   raw(){return{both,none,t,H:H.map(q=>({all:q.all,tell:q.tell,by:q.by,runs:q.runs,secs:q.secs,lost:q.lost,rate:q.rate,acc:q.acc}))}}}};
+    if(n){both+=dt;if(!seen)none+=dt}if(n&&!seen&&!s.heads.some(h=>/watch|tell/.test(kind(s,h))&&off(h,p)[0]<40)){bl??={t:+t.toFixed(2),d:0,w:{}};bl.d+=dt;const w=s.heads.map(h=>{const k=kind(s,h);return k==='watch'||k==='tell'?(off(h,p)[1]<REACH?why(s,h):'far'):k}).join(' / ');bl.w[w]=(bl.w[w]||0)+dt}else if(bl){if(bl.d>.15)blind.push([+bl.d.toFixed(2),bl.t,Object.entries(bl.w).sort((a,b)=>b[1]-a[1])[0][0]]);bl=null}},
+   raw(){return{both,none,t,blind,H:H.map(q=>({all:q.all,tell:q.tell,by:q.by,runs:q.runs,secs:q.secs,lost:q.lost,rate:q.rate,acc:q.acc}))}}}};
  const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
  /* each: (F, me) -> the way he goes. shift: he sprints. All of them look where they go as SNAKE.go does */const ways={
   circle:F=>{const p=F.pos,s=F.him.s,h=s.nearer(p)||s.heads[0],x=p.x-h.pos.x,z=p.z-h.pos.z,a=Math.atan2(x,z)+.55,r=5.2;return SNAKE.go(F,h.pos.x+Math.sin(a)*r,h.pos.z+Math.cos(a)*r)},
