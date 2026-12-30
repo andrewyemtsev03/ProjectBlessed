@@ -24,8 +24,8 @@ export const SCENES=[
  sc('wheel','Two swords: the round cut',[[-30,1.6,20],[28,1.6,0],[178,1.6,0]],[[.10,'r'],[.45,'l']],{arms:'swords',secs:3.4,at:G,face:.9,slow:1.6}),
  // these want --query arsenal=1. The third number: how long the button is held
  sc('hookswing','The Widow\u2019s Hook, swung',[[-30,3.2,0],[0,3.6,10],[30,3.2,0]],[[.10,'l'],[1.5,'l']],{arms:'widowhook',secs:3.6,at:G,face:.9,wind:.1}),
- sc('hookhaul','The Widow\u2019s Hook: hauled, and slammed',[[-14,4.6,0],[2,4.2,10],[18,4.8,0]],[[.10,'l',.45],[1.9,'r']],{arms:'widowhook',secs:4.4,at:G,face:.9,slow:1.2}),
- sc('hookhurt','The Widow\u2019s Hook: a broken one, hauled',[[-8,3.4,0],[10,3.6,0]],[[.10,'l'],[1.5,'l',.45]],{arms:'widowhook',secs:6,at:G,face:.9,slow:1.2}),
+ sc('hookslam','The Widow\u2019s Hook: swung, and slammed',[[-14,2.9,0],[2,2.6,10],[18,3.1,0]],[[.10,'l'],[1.0,'r']],{arms:'widowhook',secs:4.4,at:G,face:.9,slow:1.2}),
+ sc('hookhurt','The Widow\u2019s Hook: a broken one, swung at again',[[-8,3.4,0],[10,3.6,0]],[[.10,'l'],[1.5,'l']],{arms:'widowhook',secs:6,at:G,face:.9,slow:1.2}),
  sc('scythe','The Chaos Harvester',[[-40,2.0,10],[0,2.2,0],[40,2.0,-10],[-20,5.2,0],[22,5.4,0]],[[.10,'l'],[1.5,'l']],{arms:'harvester',secs:4,at:G,face:.9,slow:1.3}),
  sc('scythe4','The Chaos Harvester, full circle',[[0,2.0,0],[6,4.6,0],[-168,3.4,0],[170,4.2,0]],[[.10,'r']],{arms:'harvester',secs:4,at:G,face:.9,slow:1.6}),
  sc('scythe3','The Chaos Harvester: the third, straight down',[[-6,2.4,0],[5,3.9,0],[-3,5.4,0]],[[.10,'l'],[1.05,'l'],[2.0,'l']],{arms:'harvester',secs:4.6,at:G,face:.9,slow:1.3,hp:170}),
