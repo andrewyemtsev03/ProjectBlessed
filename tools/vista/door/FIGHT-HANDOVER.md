@@ -11,7 +11,8 @@ Pass in the running game: door-win, -hits, -body, -rules, -hero, -bar, -view, -s
 - `door-row` (the row of enemies has ten names) and `door-words` (contrast of `#relic`).
 
 ## Open
-- To run once more in a browser since main came in: door-win (it now counts his broken grip), -hits, -body, -parry, and the films. Changed since the last run: grip and health in `door-rules.js`, `targets()` in `js/fight-door.js` (steel meets the gate one sees, which comes after him by up to .62 m), the kick and the phase 2/3 stance of the body.
+- Run again on the merged body, 30 December 21:23-21:41, all passed: door-win (two whole fights), -hits, -body, -rules, -hero, -view, -seen, -parry, -glass, and the new door-each (he kills, he dies, he can be fought anew, in each phase) and door-keys (relics, pistol); death-sounds door. Failing: door-bar at 3.5 m (his bar stands before the point of the arch, see `crown()` in `js/fight-door.js`), and the stale ones: door-relic, -level, -blows, -arms, -row, -words.
+- Next: the films and the `door-move-*.jpg` in the media folder still show the body before its last animation pass. Then sounds.mjs, a death while he lies, the frame rate.
 - The frame rate at 1440p High. `DIRECTOR_BENCHMARK=1 DOOR_BODY=.. node tools/vista/gpu/fight-perf.mjs 9 door --size 2560x1440` now plays his last phase; other programs were always drawing. What he throws costs about .7 ms on the card, script 7 ms a picture whether he stands or strikes.
 - Nobody has listened to his sounds: they are measured only.
 
