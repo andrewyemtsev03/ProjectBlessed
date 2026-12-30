@@ -10,7 +10,7 @@
 //   5 clusters   whole figures (wheel, star, ring, crown, moon, plough) with a notable in each, on a short stem; some have a second way in
 //   6 lone notables where a figure has no room
 // Ids: a node keeps the id of the node of its kind that stood there before (what is taken is saved by id), a new one gets a number that was never used.
-import fs from 'node:fs';import crypto from 'node:crypto';import {fileURLToPath as P} from 'node:url';import {check} from './tree-check.mjs';
+import fs from 'node:fs';import crypto from 'node:crypto';import {fileURLToPath as P} from 'node:url';import {check,words} from './tree-check.mjs';
 const OUT=P(new URL('../../../game/vista/js/skill-tree-layout.js',import.meta.url)),arg=n=>process.argv.includes(n)?process.argv[process.argv.indexOf(n)+1]:null,R=8000,D=Math.PI/180;
 let seed=+(arg('--seed')||31);const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},span=(a,b)=>a+(b-a)*rnd(),pick=L=>L[rnd()*L.length|0],hyp=Math.hypot,cl=(x,a,b)=>Math.max(a,Math.min(b,x)),sm=x=>(x=cl(x,0,1),x*x*(3-2*x));
 const scale=r=>1+.8*r/5300,SIZE={start:64,key:150,notable:47,cross:16.5,small:13.5},size=n=>SIZE[n.k]*(n.k==='start'?1:scale(n.r)),/* a great frame is wider than its node */wide=n=>size(n)*(n.k==='key'?1.24:n.k==='notable'?1.10:1);
@@ -91,5 +91,7 @@ if(process.argv.includes('--write')){const body=`export const NODES=[\n${NODES.m
 //   ROADS  [from, to, bend, sort]   from and to: lines of NODES. bend: how far the middle of the road is off the straight line, in parts of its length, to the left of the way there. sort: 0 a path, 1 a rail, 2 a rung or approach, 3 a bridge
 // How large a node is grows with its distance from the start: skill-tree.js, size()
 export const REACH=${R};
+// where the name of each branch stands: clear leather, no road or node under it (tree-check.mjs: words)
+export const WORDS=${JSON.stringify(words(NODES,ROADS))};
 ${body}`);console.log('written')}
 if(arg('--svg')){const c=['#caa24a','#d04464','#4fb3ac'];fs.writeFileSync(arg('--svg'),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6900 -8150 13800 8350" width="2300" height="1392"><rect x="-6900" y="-8150" width="13800" height="8350" fill="#111"/>${[-1,1].map(s=>`<polyline points="${Array.from({length:80},(_,i)=>{const r=i*100,a=line(r,s);return(Math.sin(a)*r|0)+','+(-Math.cos(a)*r|0)}).join(' ')}" fill="none" stroke="#444" stroke-width="16" stroke-dasharray="40 30"/>`).join('')}${E.map(e=>`<polyline points="${e.p.map(([x,y])=>x.toFixed(0)+','+(-y).toFixed(0)).join(' ')}" fill="none" stroke="${['#7d7058','#e8dcc0','#b39c70','#fff'][e.t]}" stroke-width="${[7,22,12,60][e.t]}"/>`).join('')}${N.map(n=>`<circle cx="${n.x.toFixed(0)}" cy="${(-n.y).toFixed(0)}" r="${size(n).toFixed(0)}" fill="${n.k==='start'?'#fff':c[n.b]}" stroke="#000" stroke-width="4"/>`).join('')}</svg>`)}
