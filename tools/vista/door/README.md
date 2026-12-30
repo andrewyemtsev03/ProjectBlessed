@@ -10,7 +10,8 @@ The painted game's enemy (`feature/enemies-polish`, `game/js/door.js`) as a fini
 | Command (after `npm install` in `tools/vista`, and `npm install --no-save gltf-validator`) | Does |
 |---|---|
 | the six steps in `rebuild/` (see `rebuild/NOTES.md`) | make `door.glb` as it is now, 1.6 times as big as the first |
-| `node tools/vista/door/check.mjs --from A:/ProjectBlessed/tmp/door-body` | without a browser: glTF validator, every state and its times, where blows land, hands on their rings, feet that do not slide, nothing in the ground |
+| `node tools/vista/door/check.mjs --from A:/ProjectBlessed/tmp/door-body` | without a browser: glTF validator, every state and its times, where blows land, hands on their rings, feet that do not slide, a step in every move, crushing leaves shut at the blow, nothing in the ground |
+| `node tools/vista/door/anim.mjs --out dir [--body other/lastdoor.js] walkup beam ...` | films his clips from the game's camera, the same to the frame every time, so two versions of `lastdoor.js` can be laid side by side. Eight scenes a run at most |
 | `node tools/vista/door/fight.mjs --out dir name="js" ...` | pictures and films of him in the glassworks, out of sight. Its first lines say how |
 | `node tools/vista/door/vista.mjs name:js ...` | pictures of the real page, out of sight. Its first lines say how |
 | `node tools/vista/wheel/movie.mjs out.webm 30 folder prefix` | makes a film of such pictures |
@@ -21,6 +22,8 @@ Things to know:
 
 - **His light is a lamp, not a trick.** Put `...d.lamps` into `place.lights` before the World is made and call `d.enter(world)` once. The lamp hangs behind the leaves and throws shadows, so the thin blades of light from the seam and the flood when he opens come by themselves. Without a World pass `light: true` for a three.js light in the same place.
 - **Ash and glow need no shader.** The alpha of every base colour picture says when that spot turns to ash: raise the alpha cutoff from 0 to 1 and he is gone. It is not foliage. Glow is the emissive picture times the emissive colour, set every frame.
+- **He weighs something.** `MOVE` says where the gate should be; `MASS` lets it get there late, too far, and back. `LEAD` reads the keys a little early so that blows still land on their frame. The fight moves him at once at full speed; `follow()` lets the gate you see lag and overshoot by up to .62 m and .42 rad, but not around a blow. `STEP` says which foot is set down where in each move. Each `footstep` event carries a `strength` from 0 to 1.
+- **From the game's camera** a deep bow hides his front, and small movements do not show at all. Keep him upright until just after his leaves meet. Judge a clip with `anim.mjs`, not from the side.
 - **Some meshes stand in no scene** of the file: the coarse bodies for shadows. `lastdoor.js` fetches them by name.
 - Arms and legs are bent on the processor, because the Vista needs to know where every point was a frame ago. On the WebGPU renderer the card does it (`gpu/bend.js`).
 - He falls backward when he dies and needs about 6.5 m of free ground behind him. `play('die', {back: false})` lets him fall on his face; the ground presses his leaves shut.
