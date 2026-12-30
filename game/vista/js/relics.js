@@ -8,7 +8,7 @@
 // The waiting belongs to the relic, not to the hero: it goes on while the thing lies on the ground, so nothing is gained by changing it for another and back.
 import {reaches} from './weapons.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-export const KEEP=.25;/* seconds a press is remembered */
+export const KEEP=.25;/* seconds a press is remembered. A relic with "keep" in weapons.json: so long, and struck before it is spent it is asked for once more by itself, as soon as he can again */
 export class Relics{
  constructor(kit={},rhythm={after_roll:.36,after_hurt:.30}){this.kit=kit;this.rhythm=rhythm;this.things=[];this.n=0;this.held=null;this.now=null;this.asked=0}
  put(id,at){if(!this.kit[id]?.events)throw Error('relics: there is no '+id);const t={uid:++this.n,id,at:at&&{...at},left:0};this.things.push(t);return t}
@@ -17,11 +17,11 @@ export class Relics{
  lay(at){const t=this.held;if(!t)return null;t.at={...at};this.held=null;this.asked=0;return t}
  // what he carries, as weapons.json has it
  get relic(){return this.held&&this.kit[this.held.id]}get left(){return this.held?.left??0}get part(){const r=this.relic;return r?1-cl(this.left/r.cooldown):0}
- press(){if(!this.held)return'none';this.asked=KEEP;return this.left>KEEP?'waits':'ok'}
+ press(){if(!this.held)return'none';this.asked=this.relic.keep??KEEP;return this.left>KEEP?'waits':'ok'}
  drop(){this.asked=0;this.now=null}
  // when a roll may begin, a skill may: not in the middle of a blow, not while his blade is stuck
  may(state,st,n){const R=this.rhythm;return state==='free'||state==='slash'&&!!n&&(st<n.wind*.6||st>n.dodge)||state==='dodge'&&st>R.after_roll||state==='hurt'&&st>R.after_hurt}
- step(raw,state,st,n){for(const t of this.things)t.left=Math.max(0,t.left-raw);if(this.now&&state!=='skill')this.now=null;const go=this.asked>0&&this.held&&this.left<=0&&this.may(state,st,n);if(!go){this.asked=Math.max(0,this.asked-raw);return null}
+ step(raw,state,st,n){for(const t of this.things)t.left=Math.max(0,t.left-raw);if(this.now&&state!=='skill'){const n=this.now;if(n.keep&&state==='hurt'&&n.thing===this.held&&n.events.some((e,i)=>e.spends&&i>=n.done))this.asked=n.keep;this.now=null}const go=this.asked>0&&this.held&&this.left<=0&&this.may(state,st,n);if(!go){this.asked=Math.max(0,this.asked-raw);return null}
   const r=this.relic;this.asked=0;/* an event with "spends" in weapons.json: only when that comes is it used up. Struck before it, he has lost nothing */if(!r.events.some(e=>e.spends))this.held.left=r.cooldown;return this.now={...r,thing:this.held,id:this.held.id,done:0,hand:'r',weapon:'relic',dir:1,sound:'relic',two:false,struck:new Set()}}
  due(st){const n=this.now,out=[];while(n&&n.done<n.events.length&&n.events[n.done].t<=st){const e=n.events[n.done++];if(e.spends)n.thing.left=n.cooldown;out.push(e)}return out}
 }
