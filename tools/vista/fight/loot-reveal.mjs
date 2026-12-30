@@ -11,7 +11,7 @@ const stands=()=>q(()=>{const b=LOOT.box,r=b.getBoundingClientRect(),S=SHEET,R=e
  return{mode:LOOT.mode,in:r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,on:LOOT.off.map(c=>Math.round(over(c))),glass:['#hp','#hp .reading','#socket'].map(R).map(over).filter(v=>v>1),bars:r.top<S.roof-1,small:Math.min(...[...b.querySelectorAll('.got,.rank,dt,dd,.property,.special p,.warn p')].map(e=>parseFloat(getComputedStyle(e).fontSize))),cut,mid:Math.abs(r.left+r.width/2-innerWidth/2)/innerWidth,h:r.height/innerHeight}});
 const good=(n,s)=>ok(n,s.in&&!s.on.some(v=>v>60)&&!s.glass.length&&!s.bars&&s.small>=14&&!s.cut.length,J(s));
 try{await p.waitForFunction(()=>window.LOOT&&ARMS.bag?.restored);
- await q(async()=>{const F=FIGHT;F.told.met=1;F.safe=1e9;F.him.step=()=>{};F.reset([10.14,7.14,Math.PI]);await PLAY(1);window.fly=0;window.AT=[10.24,-2.535,5.89];
+ await q(async()=>{const F=FIGHT;F.told.met=1;F.safe=1e9;F.him.step=()=>{};F.reset([10.14,7.14,Math.PI]);await PLAY(1);window.fly=0;window.AT=[10.38,-2.49,5.62];
   window.give=(d={},k='pistol')=>{fly=0;return LOOT.reveal({id:k,at:()=>[AT[0],AT[1]+1.25,AT[2]],chest:AT,onFly:()=>fly++,...d})};
   window.gun=(v=['damage','reload','range','full'])=>{const t=ARMS.hands.put('pistol',null);t.gunAffixes=v.map(id=>({id,value:14}));ARMS.bag.put(t);ARMS.tell('bag',{what:'grant',ok:true,thing:t});return t};
   window.gone=()=>!LOOT.on&&!LOOT.box.classList.contains('on')&&!SHEET.peeks&&!document.body.classList.contains('peek')&&!document.querySelector('#inventory :is(.coming,.lands)')});
