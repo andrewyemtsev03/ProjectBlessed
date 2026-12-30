@@ -123,8 +123,8 @@ if(process.argv.includes('gallery')){
    await p.evaluate(()=>VISTA.hold());
    await inspect(enemy+' with saved gear',enemy==='bellwraith');
   }
-  // The bridge and the court, with keys and clicks on the sheet. Which relics a place refuses: the Stomp has ground of its own only in the field, the Giant's Bone wants an enemy with reels()
-  const START=STARTS.join(),LEFT={dead:['stomp'],pack:['stomp','giants_bone'],bellwraith:['stomp','giants_bone'],serpent:[]};
+  // The bridge and the court, with keys and clicks on the sheet. Which relics a place refuses: the Stomp has ground of its own only in the field; the Giant's Bone goes everywhere
+  const START=STARTS.join(),LEFT={dead:['stomp'],pack:['stomp'],bellwraith:['stomp'],serpent:[]};
   const go=async(enemy,fresh)=>{
    if(fresh)await p.evaluate(()=>localStorage.removeItem('vista-bag'));
    const url=p.url().replace(/enemy=\w+/,'enemy='+enemy);
@@ -191,8 +191,8 @@ if(process.argv.includes('gallery')){
   }
   console.log('A relic the next place refuses');
   await go('dead',true);await sheet(true);let s=await click('giants_bone');ok('the bone is worn on the bridge',s.relic==='giants_bone'&&whole(s,'dead'),s);
-  await go('pack');s=await see();ok('in the court it is in the bag and refused, not lost',!s.relic&&s.bag.split(',').includes('giants_bone')&&whole(s,'pack'),s);
-  await go('dead');s=await see();ok('back on the bridge it is worn again',s.relic==='giants_bone'&&whole(s,'dead'),s);
+  await go('pack');s=await see();ok('in the court as well',s.relic==='giants_bone'&&whole(s,'pack'),s);
+  await go('dead');s=await see();ok('back on the bridge it is still worn',s.relic==='giants_bone'&&whole(s,'dead'),s);
   ok('no page errors',!g.errors.length,g.errors);
  }finally{await g.close()}
 }
@@ -248,8 +248,8 @@ if(process.argv.includes('page')){process.env.FIGHT_PAGE='gpu-fight.html';const 
   console.log('The same page again');await ready('serpent');s=await see();const same=(a,b)=>a.body===b.body&&a.relic===b.relic&&J(a.saved)===J(b.saved)&&a.bag===b.bag;ok('all of it is his again',same(s,was)&&s.mine==='giants_bone'&&s.torch==='held'&&!s.ghosts.length&&!s.dark.length,[s,was]);ok('nothing is there twice',await q(()=>{const n=k=>ARMS.hands.things.filter(t=>t.id===k).length;return n('torch')===1&&n('longsword')===1&&n('dagger')===2&&n('thornblade')===1&&new Set(ARMS.skills.relic.things.map(t=>t.id)).size===ARMS.skills.relic.things.length}));await shot('6-reload');
   await q(()=>{FIGHT.fallen=2});await K.press('KeyR');await run(.3);
   ok('retry keeps the loadout without respawning gear',same(await see(),s)&&await q(()=>!FIGHT.fallen&&![...ARMS.hands.things,...ARMS.skills.relic.things].some(t=>t.at)));
-  console.log('Another enemy');await ready('bellwraith');s=await see();ok('hands and bag are the same; the bone is not for this place: in the bag, and it says so',s.body==='torch,dagger'&&s.relic===null&&s.bag.includes('giants_bone!')&&s.bag.includes('longsword')&&!s.ghosts.length&&!s.dark.length,s);r=await q(()=>[ARMS.bag.can(CELL('giants_bone'),'relic'),ARMS.bag.drop(CELL('giants_bone')).why]);ok('it can neither be worn nor dropped there',r.every(w=>w===NO.place),r);ok('nothing is written before he changes something',s.saved.relic==='giants_bone',s.saved);await shot('7-shrine');await q(()=>ARMS.bag.equip(CELL('longsword'),'r'));await run(.3);
-  await ready('serpent');s=await see();ok('back at the serpent: the sword is in his hand, the bone can be used again',s.body==='torch,longsword'&&s.bag.includes('giants_bone')&&!s.bag.includes('!'),s);
+  console.log('Another enemy');await ready('bellwraith');s=await see();ok('hands, bag and belt are the same',s.body==='torch,dagger'&&s.relic==='giants_bone'&&s.bag.includes('longsword')&&!s.ghosts.length&&!s.dark.length,s);r=await q(()=>{const i=CELL('stomp');return i<0?[]:[ARMS.bag.can(i,'relic'),ARMS.bag.drop(i).why]});ok('what is not for this place can neither be worn nor dropped there',r.length===2&&r.every(w=>w===NO.place),r);ok('nothing is written before he changes something',s.saved.relic==='giants_bone',s.saved);await shot('7-shrine');await q(()=>ARMS.bag.equip(CELL('longsword'),'r'));await run(.3);
+  await ready('serpent');s=await see();ok('back at the serpent: the sword is in his hand, the bone on his belt',s.body==='torch,longsword'&&s.relic==='giants_bone'&&!s.bag.includes('!'),s);
   console.log('Without the bag');await ready('serpent','bag=0');s=await see();ok('?bag=0: he begins as ever',s.body==='torch,longsword'&&!s.bag&&s.relic===null,s);await q(()=>TO(ARMS.hands.things.find(t=>t.at&&t.id==='dagger')));await run(.2);await K.press(INTERACT);await run(1.6);const z=await see();ok('and what he changes lies on the ground, nothing is written',z.r==='dagger'&&z.lie.includes('longsword')&&!z.bag&&J(z.saved)===J(s.saved),z);
  }catch(e){bad++;console.log('  FAILED',e.stack?.slice(0,900))}finally{await g.close()}ok('no errors on the page',!g.errors.length,g.errors.slice(0,4))}
 console.log(bad?`\n${bad} FAILED`:'\nall good');process.exit(bad?1:0);
