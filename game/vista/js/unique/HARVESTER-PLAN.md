@@ -16,7 +16,8 @@ Death: smoke leaves the blades (wind-up), he forms behind and above the hero, st
 
 ## How it is built
 - Scythe: Tripo HD from the weapon inset cut out of the look picture; reduced and textures packed to assets/harvester/scythe.glb.
-- Death: a skinned figure, not a picture. Tripo for skull, hood, shroud and arms; own small skeleton (spine, head, two arms by IK to the haft), so his hands stay on the scythe; the shroud is thinned to smoke below the waist in the shader. He holds the same scythe model, spectral.
+- Death (owner, 30 December: "I am envisioning him as this smoke spirit, chaosy"): no body, only smoke in the shape of one. gpu/wgsl/harvest-death.wgsl marches through a hood, shoulders, sleeves, fists, a robe and tatters of cloth on half the pixels, lit by the lamps and the sky, violet only in the creases. harvester-death.js `tell` gives it his joints; death.glb now only says where those are and lends the hands of bone. The scythe is solid black iron. Reference: design/approved/weapon-chaos-harvester-death-real.png
+- Two ways he looks, one switch: A smoke alone (as it is), B with a skull and hands of bone: `&death=bones` in the address, or `Death.bones`.
 - Colours: CHAOS / chaosColours() of js/maw-fx.js only.
 - Sounds `harvest-*`: wind, cloth, iron, stone. Never musical.
 
@@ -29,12 +30,13 @@ Preview: gpu-fight.html?enemy=dead&arsenal=1&hold=harvester
 Each submitted ONCE, HD v3.5, detailed geometry, 4K texture, PBR, delight. Do not submit again: look the task up (tripo_get_model_task).
 - Scythe, from design/harvester/scythe-ref.png: key harvester-scythe-a1, task 01a2c656-2a59-703f-a074-f0975f1fb206
 - Death, from design/harvester/death-ref.png: key harvester-death-a1, task 01a2c656-2f38-758e-ae49-5bb12096b4b7
+- Skull for B, from design/harvester-skull-reference.png (Nexus v2.0, 16000 faces): model 01a2c734-6801-79b4-bdf1-95b6913c316d; `skull.mjs` makes skull.glb of it
 
 ## Tools (tools/vista/weapons/harvester/)
-`test.mjs` the rules in the real fight (`without`: nothing of it without the flag); `look.mjs`, `film.mjs` pictures from the game camera; `clips.mjs` the hero's four moves; `sounds.py` the sounds; `bake.py`, `finish.mjs` the models.
+`test.mjs` the rules in the real fight (`without`: nothing of it without the flag); `look.mjs`, `film.mjs` pictures from the game camera; `clips.mjs` the hero's four moves; `sounds.py` the sounds; `bake.py`, `finish.mjs`, `skull.mjs` the models; `portrait.mjs` Death standing, A and B, from the game camera and near.
 
 ## The polish (after the owner's first play)
-- Death rises BEHIND the hero, never between him and the eye (`place` in harvester-death.js), out of a pool of smoke; whatever of him or of the smoke would cover the hero is thinned out. Black shroud, lilac edges, pale skull and arms. 5.3 m tall, his scythe 4.5 times the hero's.
+- Death rises BEHIND the hero, never between him and the eye (`place` in harvester-death.js), out of a pool of smoke; whatever of him or of the smoke would cover the hero is thinned out. He lifts his face toward the eye. 5.3 m tall, his scythe 4.5 times the hero's.
 - Right button held: he waits from .64 s into the blow, full after 1.1 s more: Death 1.27 times as large, 1.35 times the reach, 1.6 times the damage (`MORE`). A roll calls it off.
 - Nothing burns on the ground (owner, 30 December: "i dont want this after burner"). The purple is in the swing: harvest-arc.wgsl marches the Cinder Maw's fire through the way of both blades (life .24 s the hero, .36 s Death, on half the pixels), harvester-fx.js throws the gun's own burst (maw-blast.wgsl) and sparks where a blow hits. Hit-stop .095 s, .15 s for the two big ones.
 - Death goes as soon as his blade has cut: LEAVES .08 s + GOES .40 s (was .55 + .80, counted from the end of the whole attack). test.mjs times it; cost.mjs asks the card.

@@ -1,8 +1,8 @@
-// DEATH, the spirit of the Chaos Harvester: a body of seven pieces (assets/harvester/death.glb) with a giant copy of the scythe. He has no moves of his own: he does what the hero did a moment ago (LATE), SCALE times as large, rising out of black smoke behind him and leaning over him, so whatever clip the hero plays, he mirrors it.
-//   const D=await Death.load(F)     D.keep()  every frame, after the hero has been posed     D.pose(form,dt,grow)  form 0 nothing .. 1 whole, grow 1 or larger (the held right button)    D.lag  so many seconds he is behind   D.flash  0.. his edges burn up     D.blade  {inner,outer} [x,y,z] of his edge, D.heart, D.hem
-// See-through: grains of blue noise that the temporal pass makes smooth (as js/hero-worn's ghosts do not: it is the same trick as `see` in gpu/material.js). He throws no shadow.
+// DEATH, the spirit of the Chaos Harvester: living smoke in the shape of a hooded man (gpu/wgsl/harvest-death.wgsl), with a giant copy of the scythe in his hands. Only that is solid; with ?death=bones a skull and hands of bone as well. He has no moves of his own: he does what the hero did a moment ago (LATE), SCALE times as large, rising out of black smoke behind him and leaning over him, so whatever clip the hero plays, he mirrors it.
+//   const D=await Death.load(F)     D.keep()  every frame, after the hero has been posed     D.pose(form,dt,grow)  form 0 nothing .. 1 whole, grow 1 or larger (the held right button)    D.lag  so many seconds he is behind   D.flash  0.. the edges of his blades burn up     D.bones  true: with skull and hands     D.blade  {inner,outer} [x,y,z] of his edge, D.heart, D.hem
+// The solid parts come and go as grains of blue noise that the temporal pass makes smooth (the same trick as `see` in gpu/material.js). He throws no shadow.
 import * as THREE from 'three';import {enterItem} from '../held.js';import {CHAOS} from '../maw-fx.js';
-export const LATE=.10,SCALE=3.1,TALL=5.3,BLADE=4.5,BACK=1.0,WIDE=1.28,RISE=.40,SKULL=[0,.100,.020];
+export const LATE=.10,SCALE=3.1,TALL=5.3,BLADE=4.5,BACK=1.0,RISE=.40,SKULL=[0,.100,.020];
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Y=V(0,1,0),ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),BONES=['hand_r','hand_l','LeftArm','RightArm','Head','Hips'];
 const M=new THREE.Matrix4(),basis=(x,y,z)=>new THREE.Quaternion().setFromRotationMatrix(M.makeBasis(x,y,z));
 // y along a, z as near to b as it can be
