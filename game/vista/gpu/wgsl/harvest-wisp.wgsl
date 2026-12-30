@@ -11,7 +11,7 @@ struct Now{t:vec4f}// seconds, how bright, -, -
 struct O{@builtin(position) p:vec4f,@location(0) q:vec4f,@location(1) a:vec4f,@location(2) l:vec3f,@location(3) w:vec3f,@location(4) n:vec3f}
 fn cr(a:vec4f,b:vec4f,c:vec4f,d:vec4f,u:f32)->vec4f{return b+.5*u*(c-a+u*(2.*a-5.*b+4.*c-d+u*(3.*(b-c)+d-a)));}
 fn lit(p:vec3f)->vec3f{var c=vec3f(0.);for(var i=0;i<i32(F.uLN);i++){let D=L[i].p.xyz-p;let d2=dot(D,D);let rg=L[i].c.w;if(d2>rg*rg){continue;}c+=L[i].c.rgb*atten(d2+.35,rg);}let l=luma(c);return mix(c,vec3f(l),.62)/(1.+l*.95);}
-@vertex fn vs(@builtin(vertex_index) v:u32,@builtin(instance_index) n:u32)->O{let e=I[n];let i=e.x;let b=S[i];let c=S[i+1u];let a=select(S[i-min(i,1u)].p,b.p*2.-c.p,(e.y&1u)!=0u);let d=select(S[min(i+2u,arrayLength(&S)-1u)].p,c.p*2.-b.p,(e.y&2u)!=0u);
+@vertex fn vs(@builtin(vertex_index) v:u32,@builtin(instance_index) n:u32)->O{let e=I[n];let i=e.x;if(i==0xffffffffu){var o:O;o.p=vec4f(2.,2.,2.,1.);return o;}let b=S[i];let c=S[i+1u];let a=select(S[i-min(i,1u)].p,b.p*2.-c.p,(e.y&1u)!=0u);let d=select(S[min(i+2u,arrayLength(&S)-1u)].p,c.p*2.-b.p,(e.y&2u)!=0u);
  let q=corner(v%6u);let u=(f32(v/6u)+q.y*.5+.5)/3.;let m=cr(a,b.p,c.p,d,u);let m2=cr(a,b.p,c.p,d,u+.02);let m0=cr(a,b.p,c.p,d,u-.02);let w=max(mix(b.p.w,c.p.w,u),.004);let e2=normalize(F.uCam-m.xyz);var x=cross(m2.xyz-m0.xyz,e2);x=x/max(length(x),1e-5);let p=m.xyz+x*q.x*w;
  var o:O;o.p=F.uVPn*vec4f(p,1.);o.q=vec4f(q.x,mix(b.a.z,c.a.z,u),w,0.);o.a=mix(b.a,c.a,u);o.a.w=b.a.w;o.l=lit(m.xyz);o.w=p;o.n=x;return o;}
 const VI=vec3f(.25,.040,.60);const HOT=vec3f(1.55,.30,2.3);
