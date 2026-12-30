@@ -146,7 +146,13 @@ const reliquary=`
  <image href="${woman}" width="1254" height="1176"/>
 </svg>`;
 
+// Both orbs are drawn part empty for the first pictures, under the loading screen while it fades: the browser
+// makes what draws a liquid (waves, gilding) ready when it is first seen, and that held the picture for a
+// tenth of a second, at the first cast and at the first wound.
+const REHEARSE=12;
+
 class RelicOrb{
+ first=REHEARSE;
  constructor(socket){
   // RelicCards still owns the icon, timer, key and their states.
   socket.insertAdjacentHTML('beforeend',reliquary+'<div class="reading"></div>');
@@ -155,7 +161,7 @@ class RelicOrb{
   this.tide=socket.querySelector('.tide');
  }
  step(relic,t){
-  const part=relic.held?relic.part:0;
+  const part=this.first>0?(this.first--,.5):relic.held?relic.part:0;
   if(part===this.part&&(part===0||part===1))return;
   this.part=part;
   // Measure height from the foot of the glass. No interpolation across
@@ -169,6 +175,7 @@ class RelicOrb{
 }
 
 export class HealthOrb{
+ first=REHEARSE;
  constructor(root){
   root.classList.add('vitals');
   const style=document.createElement('style');style.textContent=CSS;document.head.append(style);
@@ -186,6 +193,7 @@ export class HealthOrb{
    this.reliquary??=new RelicOrb(this.el.parentElement.querySelector('#socket'));
    this.reliquary.step(relic,this.still.matches?0:this.time);
   }
+  if(this.first>0){this.first--;if(hp===1)hp=.6}
   if(hp!==this.hp||this.total!==max){
    if(hp<this.hp){this.hold=.38;this.kick=Math.min(35,this.kick+180*(this.hp-hp))}
    if(hp===1){this.level=this.lag=1;this.kick=this.hold=0;this.last=null}
