@@ -8,7 +8,7 @@ Done, all in 8079ad19:
 - `walk-sword.mjs --part cold`, `slow`: all good.
 
 Open:
-- `walk-sword.mjs --part r` and `l` not finished on that main.
+- `walk-sword.mjs --part l`: all good. `--part r` not finished on that main.
 - `look.mjs --reel --with thornblade` makes the film of all of them; the one made is older than the two-hit skeletons.
 - Not judged: the sounds.
 
