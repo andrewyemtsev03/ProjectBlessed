@@ -31,13 +31,15 @@ What is seen and heard of them (second half of `hero-moves.js`): each has its ow
 
 A blow that comes right after one of the other hand is that weapon's follow-up, not its plain blow. Rules and numbers: `game/vista/js/hero-combo.js` (`COMBO` at the top), clips `game/vista/assets/hero/combo.json`. How the first blow's clip has turned his chest decides between two: `_in` (the striking shoulder is behind) and `_out` (it is in front). Only the clip and its times are changed: harm, weight, reach, place in the chain, lunge or walk are the plain blow's. Cinder Maw's two are made at the start of the fight out of its own clip (`pistol_r`, `pistol_l`), so whoever changes that one changes these. Two-handed weapons and Widow's Hook's own throw stay as they are.
 
-**Specials** (`game/vista/js/hero-chain.js`; so far sword and gun, sword and sword): a plain blow, then the other hand's special, and with that it is over. The next click is a plain blow with its own times, and may itself open the next special. There is never a third beat (the owner, 30 Dec 2026); the same holds for the pairings that still have `_in` and `_out`. The other hand's click counts up to .85 s after the plain blow has landed, and a click made during the special is kept until he may strike again. Three heavy moves that once ended the chains are in `parked/`.
+**Specials** (`game/vista/js/hero-chain.js`; so far sword and gun, sword and sword, sword and dagger): a plain blow, then the other hand's special, and with that it is over. The next click is a plain blow with its own times, and may itself open the next special. There is never a third beat (the owner, 30 Dec 2026); the same holds for the pairings that still have `_in` and `_out`. The other hand's click counts up to .85 s after the plain blow has landed, and a click made during the special is kept until he may strike again. Three heavy moves that once ended the chains are in `parked/`.
 
 | | special |
 |---|---|
 | sword, then gun | `gun_drop`: leaps over the first of them toward the pointer (1.6 to 3 m) and fires straight down; the fire runs out to all sides, x1.5 |
 | gun, then sword | `sword_lance`: in after his own fire, low along the ground behind the point, through all who stood in the way of the shot (2.4 to 4.8 m), and out with a cut to the side, x1.7; the gun is loaded again .45 s after it begins |
 | sword, then sword | `sword_wheel`: a step and a turn off the ground, once round with both blades out, all around him, x1.4 |
+| sword, then dagger | `dagger_needles`: steps inside their guard and stabs four times in .4 s, x.62 each and x1.3 the last, which runs through whoever stands in line up to 2.3 m ahead; he may walk under it |
+| dagger, then sword | `sword_ebb`: one step in, then a long low leap back (2.4 m) while the sword sweeps the ground he gives up, everybody it goes by, x1.5 |
 
 To try a pair at once: `gpu-fight.html?enemy=dead&bag=0&hands=longsword+longsword` (left+right: `longsword`, `dagger`, `torch`, `pistol`). Only with `bag=0`, so nothing the player has saved is read or written.
 
@@ -48,6 +50,8 @@ A clip with `air: [from, to]` and `lands` leaves the ground: there his legs are 
 `leap` in `MOVES` says how far: toward the pointer between `least` and `most`, `past` over the first enemy, `through` beyond the last one in the lane; big ones he stops in front of.
 
 Fire, smoke, dust and scorch are `game/vista/js/chain-fx.js` (`burst('drop'|'lane'|'thud')`, `scorch`; shaders `chain-burst.wgsl`, `chain-scorch.wgsl`), one palette per element, plain powder for a gun without one; bare steel makes no fire, only sparks and snow. Keep `fx.pair.light` weak and short: a strong lamp colours the whole snow floor and hides the shape of the fire.
+
+`kick` takes him back from the blow. `stabs` lets one move strike everybody anew at each of those moments, `deep` makes the last of them go through a line of them, and `trail: {needles: true}` draws each stab as a straight needle of air (`needle()`) instead of the way of the blade.
 
 A new pair is a line in `MOVES`, one in `NEXT`, its keys in `combo-keys.mjs` (`gun: true` the striker is a gun, `gun2` the other hand holds one) and what flies in `stirs()`. These pairs no longer use `_in` and `_out`. What glows takes its colour from `CHAOS` in `maw-fx.js`.
 
