@@ -28,8 +28,8 @@ try{
   const width=height*16/9;
   await page.setViewportSize({width,height});await page.goto('http://layout.test/');
   const result=await page.evaluate(async()=>{
-   const [{Hud},{Wielding},{groundLabels},{ItemHover},{RelicCards},{arsenal,TwoHands},{signs}]=await Promise.all(
-    ['fight-hud','fight-arms','relic-drops','item-hover','relic-cards','weapons','serpent-elements'].map(n=>import('/js/'+n+'.js')));
+   const [{Hud},{Wielding},{groundLabels},{ItemHover},{RelicCards},{arsenal,TwoHands},{signs},{lying}]=await Promise.all(
+    ['fight-hud','fight-arms','relic-drops','item-hover','relic-cards','weapons','serpent-elements','interact'].map(n=>import('/js/'+n+'.js')));
    window.VISTA_PLACE='field';
    const hud=new Hud('The Two-Headed Serpent'),canvas=document.querySelector('canvas');
    const F=window.FIGHT={hud,raw:1/60,reset(){},rig:{mode:'game'},pos:{},him:{shown:()=>true},state:'free',V:{r:{domElement:canvas}}};
@@ -38,6 +38,7 @@ try{
    const x=innerWidth/2,y=innerHeight,weapon=H.put('dagger',{x:x-52,z:y-18});
    const relic={id:'hanged_hand',uid:1,left:0,at:{x:x+95,z:y-18}};
    let near=false;
+   F.pos={get x(){return relic.at.x},y:0,get z(){return relic.at.z}};
    H.near=()=>near?{l:weapon,r:weapon}:{};
    const R={kit:kit.relics,things:[relic],held:{id:'stomp',uid:2,left:0},relic:kit.relics.stomp,part:1,left:0,near:()=>near?relic:null};
    const A={kit,hands:H,skills:{relic:R},on(){}},W=A.wield=Object.assign(Object.create(Wielding.prototype),{F,A,tags:new Map(),
@@ -45,7 +46,7 @@ try{
    W.glass();W.write();hud.keys.style.opacity=0;
    signs({hpBar:hud.foe,chill:1});
    const B=A.bears={F,A,R,can:true,cards:new RelicCards(F,A)};
-   groundLabels(B);A.hover=new ItemHover(F,A);F.skills=A.skills;
+   A.F=F;lying(A);groundLabels(B);A.hover=new ItemHover(F,A);F.skills=A.skills;
    hud.orb.step(0,.96,100);B.cards.mark();
    await document.fonts.load('500 21px Grenze');await document.fonts.ready;
    const rect=e=>{const {left,top,right,bottom}=e.getBoundingClientRect();return[left,top,right,bottom]};
@@ -72,10 +73,10 @@ try{
      if(!marks.some(([px,py])=>px===a.x&&py===z))throw Error('pin moved relative to item');
      if(now[i][0]-a.x!==offsets[i][0]||now[i][1]-z!==offsets[i][1])throw Error('label moved relative to pin')
     }
-    if(near&&document.querySelectorAll('#relic-drops :is(.reach,.near) kbd').length!==3)throw Error('missing pickup keys')
+    if(near&&document.querySelectorAll('#relic-drops :is(.reach,.near) kbd').length!==1)throw Error('missing pickup keys')
    }
    if(String(rect(W.box))!==String(normal))throw Error('hands did not return');
-   // Only the G key is above the far end of the right-hand charge bar.
+   // Only the E key is above the far end of the right-hand charge bar.
    near=true;relic.at.x=normal[2]-offsets[1][0]+14;relic.at.z=y-.1;
    check();
    if(!hit(rect(plates()[1].firstChild),normal)||hit(rect(plates()[1]),normal))throw Error('expected key-only overlap');

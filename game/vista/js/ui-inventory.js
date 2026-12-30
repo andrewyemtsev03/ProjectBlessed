@@ -1,4 +1,4 @@
-// What he holds, wears and carries, in one low band along the foot of the window, between his health and his relic: I opens and closes it, Escape closes it. The fight goes on above it; every key stays the fight's. Only a click on the band itself is not a stroke.
+// What he holds, wears and carries, in one low band along the foot of the window, between his health and his relic: the middle mouse button opens and closes it, Escape closes it. The fight goes on above it; every key stays the fight's. Only a click on the band itself is not a stroke.
 // Loaded by gpu-fight.html after fight-arms.js. Needs FIGHT and ARMS, and changes nothing in them. It shows what is there (ARMS.hands, ARMS.skills.relic) and asks the bag for the rest (BAG, below). No rule stands in here: whether something can be done, and why not, the bag says.
 //   window.SHEET       the band: open(), close(), on (is it open), say(words), box (#inventory), at(slot) and cell(i): the elements
 //   SHEET.peek(on)     shows the band without opening it, for what flies into it (loot-reveal.js): no click is taken, no key means anything else
@@ -67,7 +67,8 @@ class Sheet{
  cell(i){return this.bag[i]}
  // he stands, he is looked at from above, and there is something on the glass
  get may(){const F=this.F;return!!F.ready&&F.rig.mode==='game'&&!F.fallen&&!document.body.classList.contains('bare')}
- keys(){addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='KeyI')this.on?this.close():this.open();else if(e.code==='Escape'&&this.on)this.drag?this.let():this.close()})}
+ keys(){addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='Escape'&&this.on)this.drag?this.let():this.close()});
+  /* the middle button, wherever the mouse is, but not in the skill tree. The browser's own use of it, scrolling by itself, pasting, another tab, is off in the whole page; the wheel is not touched */const mid=(k,fn)=>addEventListener(k,e=>{if(e.button!==1)return;e.preventDefault();fn?.()},true);mid('mousedown',()=>{if(!window.TREE?.on)this.on?this.close():this.open()});mid('mouseup');mid('auxclick')}
  open(){if(this.on||!this.may)return false;this.on=true;this.key=null;this.size();this.write();this.box.classList.add('on');document.body.classList.add('sheet');const loop=()=>{if(!this.on)return;if(!this.may)return this.close();this.write();this.round();requestAnimationFrame(loop)};requestAnimationFrame(loop);return true}
  peek(on){if(on===!!this.peeks)return;this.peeks=on;if(on&&!this.on){this.key=null;this.size();this.write()}this.box.classList.toggle('peek',on);document.body.classList.toggle('peek',on);if(!on&&!this.on)document.body.classList.remove('over')}
  close(){if(!this.on)return;this.on=false;this.let();this.over(null);this.hush();this.box.classList.remove('on');document.body.classList.remove('sheet','over')}

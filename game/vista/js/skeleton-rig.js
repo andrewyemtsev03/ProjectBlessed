@@ -20,11 +20,12 @@ const PIECES=[
  {bone:'Head',with:['Jaw'],points:[['Neck',[0,0,0],.04,.8],['Head',[0,.10,0],.084,1.6],['Head',[0,-.045,.085],.035,.8]]},
  ...['Left','Right'].flatMap(s=>[{bone:s+'Arm',with:[],points:[[s+'Arm',[0,0,0],.03,1],[s+'ForeArm',[0,0,0],.028,.9]]},{bone:s+'ForeArm',with:[s+'Hand',s+'Thumb',s+'Fingers',s+'FingerTips'],points:[[s+'ForeArm',[0,0,0],.028,.8],[s+'Hand',[s==='Left'?.05:-.05,-.155,-.005],.022,.7]]}]),
  ...['Left','Right'].flatMap(s=>[{bone:s+'UpLeg',with:[],points:[[s+'UpLeg',[0,0,0],.045,2],[s+'Leg',[0,0,0],.045,1.8]]},{bone:s+'Leg',with:[s+'Foot',s+'ToeBase'],points:[[s+'Leg',[0,0,0],.042,1.5],[s+'Foot',[0,0,0],.036,1.1],[s+'Foot',[s==='Left'?.015:-.015,-.062,.16],.018,.5]]}])];
+/* HOW BIG THEY ARE, against the model: one number for all of it. Each one's own size varies a little round it (fight-dead.js: q.size, bone and picture), and what is measured in metres on him goes by it: how thick his bones are to the ground, how wide and high he is met, how far he reaches */export const SIZE=1.1;
 export const POINTS=[],SEG=[],PARTS=[];// PARTS: {bone, with, at:[first point, how many]}
 PIECES.forEach((q,s)=>{PARTS.push({bone:q.bone,with:q.with,at:POINTS.length,n:q.points.length});for(const p of q.points){POINTS.push({bone:p[0],off:p[1]});SEG.push(s)}});
 const at=(bone,i)=>PARTS.find(p=>p.bone===bone).at+i,sticks=[];PARTS.forEach(p=>{for(let i=0;i<p.n;i++)for(let j=0;j<i;j++)sticks.push([p.at+j,p.at+i])});
 const joints=[[at('Hips',0),at('Spine2',0),1.7],[at('Spine2',3),at('Head',0),.75]],keep=[[at('Head',1),at('Hips',0),.46],[at('LeftLeg',0),at('RightLeg',0),.11],[at('Head',1),at('Hips',1),.4]];
 for(const [i,s] of [[0,'Left'],[1,'Right']])joints.push([at('Spine2',1+i),at(s+'Arm',0),.8],[at(s+'Arm',1),at(s+'ForeArm',0),.9],[at('Hips',1+i),at(s+'UpLeg',0),1.15],[at(s+'UpLeg',1),at(s+'Leg',0),1]),keep.push([at(s+'Leg',0),at('Spine2',4),.26],[at(s+'Leg',1),at('Hips',1+i),.24],[at(s+'ForeArm',1),at('Spine2',1+i),.20],[at(s+'ForeArm',1),at('Spine2',4),.12],[at('Head',1),at('Spine2',1+i),.17]);
-export const RIG={r:PIECES.flatMap(q=>q.points.map(p=>p[2])),m:PIECES.flatMap(q=>q.points.map(p=>p[3])),sticks,joints,keep,seg:SEG};
+export const RIG={r:PIECES.flatMap(q=>q.points.map(p=>p[2]*SIZE)),m:PIECES.flatMap(q=>q.points.map(p=>p[3])),sticks,joints,keep:keep.map(([a,b,d])=>[a,b,d*SIZE]),seg:SEG};
 // him standing at x, y, z and looking along yaw, as points
-export const standing=(x=0,y=0,z=0,yaw=0)=>{const s=Math.sin(yaw),c=Math.cos(yaw);return POINTS.flatMap(p=>{const [a,b,d]=REST[p.bone].map((v,i)=>v+p.off[i]);return[x+a*c+d*s,y+b,z-a*s+d*c]})};
+export const standing=(x=0,y=0,z=0,yaw=0)=>{const s=Math.sin(yaw),c=Math.cos(yaw);return POINTS.flatMap(p=>{const [a,b,d]=REST[p.bone].map((v,i)=>(v+p.off[i])*SIZE);return[x+a*c+d*s,y+b,z-a*s+d*c]})};
