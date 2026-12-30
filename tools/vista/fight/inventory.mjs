@@ -88,7 +88,7 @@ console.log('What chests have given');{
 console.log('Ten thousand changes at random');{const all=hero();for(const id of ['dagger','dagger','thornblade'])all.H.put(id,O);for(const id in json.relics)all.R.put(id,{x:.5,y:0,z:0});const {b,H,R}=all,n=H.things.length+R.things.length;let s=7,wrong=0,did=0;const r=k=>(s=(s*16807)%2147483647)%k;b.feet=()=>({x:r(9)/10,y:0,z:0,yaw:0});for(let i=0;i<10000;i++){const c=r(CELLS),h=['l','r','relic'][r(3)],can=[b.can(c,h),b.canStow(h),b.canDrop(c)],k=r(6),q=k===0?b.equip(c,h):k===1?b.stow(h):k===2?b.move(c,r(CELLS)):k===3?b.drop(c):k===4?b.pick(O):(t=>t?(b.keep(t.laid),{ok:true}):{ok:false})(H.take(['l','r'][r(2)],O));if(k<2&&(can[k]===null)!==q.ok||k===3&&(can[2]===null)!==q.ok||!sound(b,n))wrong++;did+=q.ok}ok('nothing twice, nothing lost, never a pair that cannot be',!wrong&&did>1000,[wrong,did])}
 
 /* ---- in the real page ---- */ // there he has the five pieces of armour as well (js/armour.js)
-const STARTS=[...SPARES,...Object.keys((await import('../../../game/vista/js/armour.js')).PIECES)];
+const STARTS=[...SPARES,...Object.entries((await import('../../../game/vista/js/armour.js')).PIECES).filter(e=>!e[1].own/* those are on him */).map(e=>e[0])];
 // node tools/vista/fight/inventory.mjs gallery [dead|pack] [--capture, with FIGHT_OUT]     the gallery and the field, then the bridge (dead) and the court (pack)
 if(process.argv.includes('gallery')){
  process.env.FIGHT_PAGE='gpu-fight.html';
