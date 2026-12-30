@@ -9,20 +9,27 @@ The painted game's enemy (`feature/enemies-polish`, `game/js/door.js`) as a fini
 
 | Command (after `npm install` in `tools/vista`, and `npm install --no-save gltf-validator`) | Does |
 |---|---|
-| `node tools/vista/door/build.mjs` | makes and paints what has changed and writes the model, up to 100 s. `again` paints everything |
-| `node tools/vista/door/check.mjs` | glTF validator, every timing and number against the painted game's source, where blows land, feet that do not slide, nothing in the ground, cost |
+| the six steps in `rebuild/` (see `rebuild/NOTES.md`) | make `door.glb` as it is now, 1.6 times as big as the first |
+| `node tools/vista/door/check.mjs --from A:/ProjectBlessed/tmp/door-body` | without a browser: glTF validator, every state and its times, where blows land, hands on their rings, feet that do not slide, a step in every move, crushing leaves shut at the blow, hips that stay in the gate, a death out of his fall, shadows that move with him, nothing in the ground |
+| `node tools/vista/door/anim.mjs --out dir [--body other/lastdoor.js] walkup beam ...` | films his clips from the game's camera, the same to the frame every time, so two versions of `lastdoor.js` can be laid side by side. Eight scenes a run at most |
+| `node tools/vista/door/fight.mjs --out dir name="js" ...` | pictures and films of him in the glassworks, out of sight. Its first lines say how |
 | `node tools/vista/door/vista.mjs name:js ...` | pictures of the real page, out of sight. Its first lines say how |
 | `node tools/vista/wheel/movie.mjs out.webm 30 folder prefix` | makes a film of such pictures |
 
-`source.mjs` reads the old file through git, `mesh.mjs` takes the sculpt apart and rounds it, `parts.mjs` is the joinery and the smith's work, `body.mjs` keeps the finished shapes, `paint.mjs` paints. Oak and iron tiles come from `../wheel/paint.mjs`. Scratch files go to `A:/ProjectBlessed/tmp/suri/door`.
+`build.mjs`, `source.mjs`, `mesh.mjs`, `parts.mjs`, `body.mjs` and `paint.mjs` made the FIRST, small body. Do not run `build.mjs`: it would write that one over the new `door.glb`.
 
 Things to know:
 
 - **His light is a lamp, not a trick.** Put `...d.lamps` into `place.lights` before the World is made and call `d.enter(world)` once. The lamp hangs behind the leaves and throws shadows, so the thin blades of light from the seam and the flood when he opens come by themselves. Without a World pass `light: true` for a three.js light in the same place.
 - **Ash and glow need no shader.** The alpha of every base colour picture says when that spot turns to ash: raise the alpha cutoff from 0 to 1 and he is gone. It is not foliage. Glow is the emissive picture times the emissive colour, set every frame.
+- **He weighs something.** `MOVE` says where the gate should be; `MASS` lets it get there late, too far, and back. `LEAD` reads the keys a little early so that blows still land on their frame. The fight moves him at once at full speed; `follow()` lets the gate you see lag and overshoot by up to .62 m and .42 rad, but not around a blow. `STEP` says which foot is set down where in each move. Each `footstep` event carries a `strength` from 0 to 1.
+- **His legs hold him.** A leg reaches 1.7 m, no further. `tug()` lets the whole gate give way, turn and sink until both hips are in it; a move that wants to go further than his feet needs a step in `STEP`, or it is cut short.
+- **His shadow is three pieces**, the gate and each leaf, each in a holder with `userData.shadowRoot` in the middle of it. Without that `gpu/shadows.js` takes him for one stiff box that never leans nor opens, and drops what lies more than two metres from its origin.
+- **Phases 2 and 3 show while he stands**: he sinks to his west side, where the hinge burst, stoops and fetches his breath (`worn`).
+- **From the game's camera** a deep bow hides his front, and small movements do not show at all. Keep him upright until just after his leaves meet. Judge a clip with `anim.mjs`, not from the side.
 - **Some meshes stand in no scene** of the file: the coarse bodies for shadows. `lastdoor.js` fetches them by name.
-- Arms and legs are bent on the processor, because the Vista needs to know where every point was a frame ago. Everything together costs about 0.75 ms.
-- He falls backward when he dies and needs about 3.5 m of free ground behind him. `play('die', {back: false})` lets him fall on his face; the ground presses his leaves shut.
+- Arms and legs are bent on the processor, because the Vista needs to know where every point was a frame ago. On the WebGPU renderer the card does it (`gpu/bend.js`).
+- He falls backward when he dies and needs about 6.5 m of free ground behind him. `play('die', {back: false})` lets him fall on his face; the ground presses his leaves shut. Killed while he falls or lies there, he dies on his face whatever `back` says: `d.prone` is then 1 (he lay) or 2 (he was in the air). `idle` or `walk` while he lies makes him get up first.
 
 ## His fight
 

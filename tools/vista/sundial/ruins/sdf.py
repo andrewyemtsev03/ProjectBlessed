@@ -69,6 +69,8 @@ def worn(x,y,z,s,size,amt):
     d+=amt*.10*g*math.exp(-(e/t)**2)+amt*.035*g*math.exp(-(e/(t*3.5))**2)
     d+=amt*(.012*fbm(x*i*4,y*i*4,z*i*4,s+51,3)+.014*ss(.18,.42,noise(x*i*9,y*i*9,z*i*9,s+61)))
     return d
+import functools
+@functools.lru_cache(None)
 def machine(f):
     @njit(parallel=True,fastmath=True,error_model='numpy')
     def fill(o,h,n0,n1,n2,B,T):
@@ -92,6 +94,11 @@ def fbms(P,s,n):
     r=np.empty(len(P))
     for i in prange(len(P)):r[i]=fbm(P[i,0],P[i,1],P[i,2],s,n)
     return r
+def shelter(f,V,G,B,T,at=None):         # how hollow it is round each point
+    at=at or machine(f)[1]
+    def cav(r):return np.clip(1-at(V+G*r,B,T)/r,-1,1.5)
+    cav.at=lambda P:at(P,B,T)
+    return cav
 def skin(f,lo,hi,h,B=np.zeros((1,1)),T=np.zeros((2,2))):
     from skimage.measure import marching_cubes,label
     fill,at=machine(f);lo=np.asarray(lo,float);n=np.ceil((np.asarray(hi,float)-lo)/h).astype(int)+1
@@ -100,8 +107,7 @@ def skin(f,lo,hi,h,B=np.zeros((1,1)),T=np.zeros((2,2))):
         L=label(D<0,connectivity=1);c=np.bincount(L.ravel());c[0]=0;D[(L>0)&(L!=c.argmax())&(c[L]<.02*c.max())]=h
     V,F,_,_=marching_cubes(D,0.,gradient_direction='ascent');V=V*h+lo;e=h*.8
     G=np.stack([at(V+e*np.eye(3)[i],B,T)-at(V-e*np.eye(3)[i],B,T) for i in range(3)],1);G/=np.maximum(np.linalg.norm(G,axis=1,keepdims=True),1e-9)
-    def cav(r):return np.clip(1-at(V+G*r,B,T)/r,-1,1.5)
-    cav.at=lambda P:at(P,B,T)
+    cav=shelter(f,V,G,B,T,at)
     a,b,c=V[F[:,0]],V[F[:,1]],V[F[:,2]]
     if ((np.cross(b-a,c-a)*G[F[:,0]]).sum(1)).mean()<0:F=F[:,[0,2,1]]
     return V,F.astype(np.int32),G,cav

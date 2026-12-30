@@ -1,8 +1,8 @@
 # The Last Door, the fight: where it stands (Agent 146, 30 Dec 2026)
 
-Finished: rules, effects, light, sounds, tests, films. How to run everything: README.md, "His fight". It belongs with Agent 145's body (`js/lastdoor.js`, `gpu/foes/lastdoor.js`, `assets/door/door.glb`); that one's files win whole, and this branch's `js/fight-door.js` does. All of the below was checked with the body of their copy at 20:26 that day (kick shortened, every part casts its own shadow).
+Finished: rules, effects, light, sounds, tests, films. How to run everything: README.md, "His fight". It belongs with Agent 145's body (`js/lastdoor.js`, `gpu/foes/lastdoor.js`, `assets/door/door.glb`); that one's files win whole, and this branch's `js/fight-door.js` does. The list below was run with the body of their copy at 20:26 that day, before main was merged in.
 
-Win table (`test.mjs players`): fair newcomer 40 of 100 (85-103 s; lost in phase 1/2/3: 4/26/30), careful player 85 of 100 (156-246 s, half within 192 s; 2/0/13).
+Win table (`test.mjs players`, his grip gives after 17 blows, 20 s apart, 5850 health): fair newcomer 41 of 100 (85-104 s; lost in phase 1/2/3: 3/17/38; grip broken 3.4 times a fight), careful player 82 of 100 (157-233 s, half within 190 s; 1/2/15; 2.7 times).
 
 Pass in the running game: door-win, -hits, -body, -rules, -hero, -bar, -view, -seen, -parry, -glass, -daggers, -torch, -thorn; `sounds.mjs`; `death-sounds.mjs door`; a whole fight on the old page (`fight.html`).
 
@@ -11,6 +11,7 @@ Pass in the running game: door-win, -hits, -body, -rules, -hero, -bar, -view, -s
 - `door-row` (the row of enemies has ten names) and `door-words` (contrast of `#relic`).
 
 ## Open
+- To run once more in a browser since main came in: door-win (it now counts his broken grip), -hits, -body, -parry, and the films. Changed since the last run: grip and health in `door-rules.js`, `targets()` in `js/fight-door.js` (steel meets the gate one sees, which comes after him by up to .62 m), the kick and the phase 2/3 stance of the body.
 - The frame rate at 1440p High. `DIRECTOR_BENCHMARK=1 DOOR_BODY=.. node tools/vista/gpu/fight-perf.mjs 9 door --size 2560x1440` now plays his last phase; other programs were always drawing. What he throws costs about .7 ms on the card, script 7 ms a picture whether he stands or strikes.
 - Nobody has listened to his sounds: they are measured only.
 

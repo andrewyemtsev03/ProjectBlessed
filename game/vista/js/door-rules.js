@@ -15,8 +15,8 @@
 // Metres, seconds, radians, +y up; face as everywhere atan2(x,z); angles grow toward his east side (+x of his own).
 export const SIZE=1.6;
 export const SHAPE={half:2.02,deep:.64/* the frame: half its width and depth */,high:6.4,girth:.95,parts:[-1.25,0,1.25]/* where blows find him, across */,r:.85,h:5.4,lies:6.3/* so far his head comes when he lies on his face */};
-export const DOOR={hp:5650,phases:[{from:1,cool:1.1,wind:1,walk:3.0,turn:2.0,link:0,kicks:1},{from:.66,cool:.85,wind:.95,walk:3.7,turn:2.25,link:.55,kicks:2},{from:.33,cool:.6,wind:.90,walk:4.3,turn:2.45,link:.85,kicks:3}],
- shut:.75/* oak and iron: so much of a blow counts while he is shut */,soft:1.5/* open, every blow counts half as much again */,wide:1.75/* his grip broken */,grip:20,forget:3.6,firm:24,linked:.45/* so much of his rest is left between two blows of a chain */,after:.5,greed:{most:5,hurry:.10},
+export const DOOR={hp:5850,phases:[{from:1,cool:1.1,wind:1,walk:3.0,turn:2.0,link:0,kicks:1},{from:.66,cool:.85,wind:.95,walk:3.7,turn:2.25,link:.55,kicks:2},{from:.33,cool:.6,wind:.90,walk:4.3,turn:2.45,link:.85,kicks:3}],
+ shut:.75/* oak and iron: so much of a blow counts while he is shut */,soft:1.5/* open, every blow counts half as much again */,wide:1.75/* his grip broken */,grip:17,forget:3.6,firm:20,linked:.45/* so much of his rest is left between two blows of a chain */,after:.5,greed:{most:5,hurry:.10},
  see:0,lose:17,patience:4,leash:12.4,home:3,turnWide:3.4,near:2.9/* so far off he stops */,answer:1.85,wake:3.2,
  pull:{to:8.6,off:.32,half:1.12,lane:8.6,wind:1.2,lock:.40,draw:.85,speed:12.5,aside:2.4,bite:{half:1.6,R:2.55},rest:1.05,dmg:32,push:1.5},
  glass:{n:4,late:.25,step:.16,half:.42,len:8.5,speed:12,tail:.9,dmg:12,push:.5},

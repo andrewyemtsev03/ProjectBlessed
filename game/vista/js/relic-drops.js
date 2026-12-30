@@ -28,6 +28,11 @@ const CSS=`
 #fight #relic-drops .near kbd{display:block}
 #relic-drops .plate{transition:opacity .14s}
 #fight #relic-drops .behind{opacity:.24}
+/* Over himself the name of what E takes goes faint like any other, but not the letter. */
+#fight #relic-drops :is(.near,.reach).behind{opacity:1}
+#fight #relic-drops .near.behind{color:#ffedc33d;text-shadow:none;filter:none}
+#fight #relic-drops .near.behind:before,#fight #relic-drops .near.behind:after,#fight #relic-drops .reach.behind :is(b,em){opacity:.24}
+#fight #relic-drops .reach.behind,#fight #relic-drops .reach.behind span{background:#12100e3d;border-color:#85704e3d;box-shadow:none}
 #fight #relic-drops .tag span{position:absolute;right:100%;bottom:-1px;margin:0;padding:4px 2px 4px 6px;background:#151210f5;border:1px solid #85704e}
 #fight #relic-drops [hidden]{display:none}
 #fight #relic-drops .stem{bottom:0}
