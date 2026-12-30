@@ -23,6 +23,7 @@ const cam=new THREE.PerspectiveCamera(40,16/9,.1,100);cam.position.set(6,9,6);ca
 const el={addEventListener(){}},view={world,ear:{},r:{domElement:el,isWebGPURenderer:true},rig:{cam,mode:'game',keys:new Set(),step(){}}};
 export const F=new Fight(view),A=await arm(F,{}),S=skills(A);F.input.live=true;F.input.seen=true;
 if(fs.existsSync(new URL('js/frost-bind.js',V))){const {Frost}=await import(J+'frost-bind.js');F.frost=new Frost(F,A)}
+if(fs.existsSync(new URL('js/still-breath.js',V))){const {breath}=await import(J+'still-breath.js');F.breath=await breath(F,A)}
 A.targets=()=>F.him.targets();{const tg=A.targets;A.targets=()=>{const T=tg();return T.map(g=>S.bare.has(g.id)&&!g.open?Object.assign(Object.create(g),{open:true}):g)}}
 if(process.env.COMBO==='1'){const {combos}=await import(J+'hero-combo.js');await combos(F,A)}
 if(process.env.MOVES==='1'){const {moves}=await import(J+'hero-moves.js');await moves(F,A)}
