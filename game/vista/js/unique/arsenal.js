@@ -8,7 +8,7 @@ export const ARSENAL=new URLSearchParams(location.search).get('arsenal')==='1';
 export const HOOK='widowhook',HOLDS={l:HOOK,r:'longsword'};
 // where what he has is written down: the browser's own store, or in a trial a slip of paper that is thrown away
 const slip=new Map();
-export const box=ARSENAL?{getItem:k=>slip.get(k)??null,setItem:(k,v)=>void slip.set(k,String(v))}:{getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)};
+export const box=ARSENAL||/[?&]chest=fresh\b/.test(location.search)/* the shrine's chest shut again, to be looked at (shrine-chest.js) */?{getItem:k=>slip.get(k)??null,setItem:(k,v)=>void slip.set(k,String(v))}:{getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)};
 const CLIP='hook_l';
 // The blade meets nobody (hit): whom the hook catches is reckoned in hook.js. flow: from then on his right hand can strike whoever comes flying
 const ENTRY={name:"Widow's Hook",hands:'one',sound:'hook',thick:.2,reach:7.5,stand:.95,step:[0,0,0],damage:[34,44],weight:2,stop:.1,

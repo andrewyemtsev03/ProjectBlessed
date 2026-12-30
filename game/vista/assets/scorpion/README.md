@@ -1,12 +1,12 @@
 # The Sting-Tailed Beast
 
-`scorpion.glb`: metres, Y up, on the ground, looking along **+Z**, its left is **+X**. 7 m from nose to rump, 8.1 m with the tail, 5.0 m high, 2 m wide; the sting is 1.9 m long. The origin is under the middle of the whole length. 15.2 MB.
+`scorpion.glb`: metres, Y up, on the ground, looking along **+Z**, its left is **+X**. 7 m from nose to rump, 8.2 m with the tail, 5.1 m high, 2.2 m wide; the sting is 1.9 m long. The origin is under the middle of the whole length. 15.2 MB.
 
 | Mesh | Triangles | |
 |---|---|---|
-| `scorpion` | 110,828 | near, 84,872 corners |
+| `scorpion` | 110,830 | near, 84,328 corners |
 | `scorpion_low` | 30,000 | far, on the same corners: only another index list |
-| `scorpion_shade` | 13,926 | positions, joints and weights only |
+| `scorpion_shade` | 13,970 | positions, joints and weights only |
 
 WebP: colour 4096, normal 4096, occlusion/roughness/metal 2048. No glow, no metal.
 
