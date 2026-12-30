@@ -1,19 +1,22 @@
-// How The Still Heart (frost_bind) sounds: a cold rush, a crack as each one stands still, ice breaking when a frozen one dies, next to nothing when it lets go.
+// How The Still Heart (frost_bind) sounds: he draws the cold in with one deep breath and blows it out, long and harsh, with ice crackling in it; a crack as each one stands still, ice breaking when a frozen one dies, next to nothing when it lets go.
 //   const frost = new FrostSound(F.snd)      F.snd: the fight's own sound (fight-snd.js). Its context, mute, distance and echo are used, and nothing is needed every frame
-//   frost.cast({x, z})                       the cold leaves his hand, whether it meets anyone or not
+//   frost.draws({x, z})                      he begins to draw it in. It is made for the .28 s of his clip (js/still-breath.js)      frost.hush()   he was broken off before it left him
+//   frost.cast({x, z})                       the breath leaves his mouth, whether it meets anyone or not
 //   frost.freeze({id, x, z, big})            one stands frozen. big: a boss
 //   frost.shatter({id, x, z, big})           he dies while frozen: where he stood before the throw. Silent for one who is not frozen (any more)
 //   frost.thaw({id, x, z})                   a survivor's second is over
 //   frost.clear()   the fight begins anew: all of it stops, nobody is frozen      frost.dispose()   gone for good      frost.n: how often each sound was started, frost.live: voices now
 // Loudness does not add up. What comes within one frame is gathered into one event: one main sound, larger (not louder) for three or more, and a few light pieces to its sides. What follows within a few tenths steps back (heat).
 // Files: snd/frost/, made by tools/vista/sound/frost/. Loudness is settled there.
-const SET={rush:2,freeze:4,shatter:4,many:2,shard:4,thaw:3},FAR=12,R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const SET={draw:2,rush:2,freeze:4,shatter:4,many:2,shard:4,thaw:3},FAR=12,R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 let files=null;/* read and decoded once for a page, before there is a context: a decoded sound plays in any */
 const load=()=>files??=(async()=>{const c=new OfflineAudioContext(1,1,44100),o={};await Promise.all(Object.entries(SET).flatMap(([k,n])=>Array.from({length:n},async(_,i)=>{try{const r=await fetch(new URL(`../snd/frost/${k}${i}.wav`,import.meta.url));if(!r.ok)throw Error(r.status);o[k+i]=await c.decodeAudioData(await r.arrayBuffer())}catch(e){console.warn(`frost-sound: ${k}${i}: ${e.message}`)}})));return o})();
 export class FrostSound{
  constructor(snd){this.snd=snd;this.buf={};this.ready=load().then(b=>{this.buf=b});this.n={};this.last={};this.voices=new Set();this.frozen=new Set();this.wait={freeze:[],shatter:[],thaw:[]};this.heat={};this.turn=0;this.gone=false}
  get live(){return this.voices.size}
- cast(at){if(!this.gone)this.play('rush',at,{w:.12})}
+ draws(at){if(!this.gone)this.drawn=this.play('draw',at,{w:.05,vary:.02})}
+ hush(){const v=this.drawn,T=this.snd.c?.currentTime??0;this.drawn=null;if(v&&this.voices.has(v)){v.G.gain.setTargetAtTime(0,T,.012);try{v.s.stop(T+.08)}catch{}}}
+ cast(at){this.drawn=null;if(!this.gone)this.play('rush',at,{w:.12})}
  freeze(e){if(this.gone||this.frozen.has(e.id))return;this.frozen.add(e.id);this.tell('freeze',e)}
  shatter(e){if(!this.gone&&this.frozen.delete(e.id))this.tell('shatter',e)}
  thaw(e){if(!this.gone&&this.frozen.delete(e.id))this.tell('thaw',e)}
@@ -34,5 +37,5 @@ export class FrostSound{
  play(k,at,{g=1,r=1,w=.08,wait=0,vary=.04}={}){const S=this.snd,c=S.c;if(!c||!S.out||c.state!=='running')return;let i=R()*SET[k]|0;if(i===this.last[k])i=(i+1)%SET[k];const b=this.buf[k+i];if(!b)return;this.last[k]=i;
   const s=c.createBufferSource(),G=c.createGain(),P=c.createStereoPanner(),E=c.createGain(),d=this.away(at);if(d>FAR*4)return;this.n[k]=(this.n[k]||0)+1;s.buffer=b;s.playbackRate.value=r*(1+(R()*2-1)*vary);G.gain.value=g/(1+(d/FAR)**1.8);P.pan.value=cl(((at.x-S.x)*S.rx+(at.z-S.z)*S.rz)/11,-.7,.7)||0;E.gain.value=w*(1+d/12)*1.6;
   let end=s,f=null;if(d>7){f=c.createBiquadFilter();f.type='lowpass';f.Q.value=.2;f.frequency.value=Math.max(4000,19000*Math.exp(-(d-7)/20));s.connect(f);end=f}end.connect(G);G.connect(P);P.connect(S.out);if(S.send){P.connect(E);E.connect(S.send)}
-  const v={s,G};this.voices.add(v);s.onended=()=>{this.voices.delete(v);for(const n of [s,f,G,P,E])n?.disconnect()};s.start(c.currentTime+wait)}
+  const v={s,G};this.voices.add(v);s.onended=()=>{this.voices.delete(v);for(const n of [s,f,G,P,E])n?.disconnect()};s.start(c.currentTime+wait);return v}
 }
