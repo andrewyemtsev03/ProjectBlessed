@@ -15,7 +15,7 @@ try{await p.waitForFunction(()=>window.FIGHT?.ready&&window.ARMS?.skills,null,{t
  /* they have to be awake and up */await go(.3);for(let k=0;k<40&&!await q(()=>FIGHT.him.targets().some(t=>t.hp>0));k++)await go(.25);
  console.log('before him',await q(n=>FACE(n),near));await go(who==='dead'?2.5:.6);await q(n=>FACE(n),near);await aim();await go(.1);await shot('0-before');
  const press=async()=>{for(let k=0;k<60&&await q(()=>FIGHT.state!=='free');k++)await go(.05);await q(()=>{FIGHT.hp=100});await K.press(RELIC);for(let k=0;k<40&&!(await q(()=>FIGHT.frost.active.length));k++)await go(1/60)};
- await press();const a=await q(()=>SEE());const T=who==='dead'?3:1;ok('F: they are held for '+T+' s',a.active.length>0&&a.active.every(e=>e[1]>T-.05&&e[1]<=T),a);const w0=await q(()=>WHERE());
+ await press();const a=await q(()=>SEE());const T=['dead','pack','crow'].includes(who)?3:1;ok('F: they are held for '+T+' s',a.active.length>0&&a.active.every(e=>e[1]>T-.05&&e[1]<=T),a);const w0=await q(()=>WHERE());
  await go(.15);await shot('1-breath');await go(.2);const b=await q(()=>SEE());ok('and each has shapes for his ice (both heads and the body of the serpent share theirs)',b.ice.length>0&&(who==='serpent'?b.ice.some(i=>i[0]>0):b.ice.every(i=>i[0]>0)),b.ice);await shot('2-ice');await go(.4);const w1=await q(()=>WHERE());ok('nobody in it moves',w1.every((v,i)=>Math.hypot(v[1]-w0[i][1],v[2]-w0[i][2])<.001),w1.length);await shot('3-held');
  await go(T-.65);const c=await q(()=>SEE());ok('after that they are free, alive',!c.active.length&&c.ends.length>0&&c.ends.every(e=>!e[1]),c.ends);await shot('4-thaws');await go(4.5);const d=await q(()=>SEE());ok('and the ice is gone',!d.on&&!d.wave,d);
  /* ---- the blow that kills ---- */
