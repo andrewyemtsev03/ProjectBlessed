@@ -1,13 +1,13 @@
 # Credits: the Last Door
 
-`door.glb` is written by `tools/vista/door/build.mjs`.
+`door.glb` is written by the six steps in `tools/vista/door/rebuild/`.
 
 | What | Licence | Source |
 |---|---|---|
-| The gate, his arms and legs, and his recorded moves (Idle, Admit_One, both Hinge_Kicks, Last_Light, Struggle, Open, Close) | the studio's own | `game/last-door/Last-Door-Animated.glb` of the painted game (`feature/enemies-polish`), sculpted by the studio with Meshy. Surfaces rounded, relief and colours painted anew at up to four times the resolution |
-| Everything between and behind the leaves: door edges, bars, latches, hinges, mouldings, threshold | the studio's own | joined and smithed in code (`tools/vista/door/parts.mjs`) after the parts of the same file |
-| Gilding, cracks, stained glass, the fire behind him | the studio's own | painted in code (`tools/vista/door/paint.mjs`, `game/vista/js/lastdoor.js`) |
-| Wood grain and colour: Rough Wood | CC0 1.0 | https://polyhaven.com/a/rough_wood |
-| Rust and iron colour: Rust Coarse 01 | CC0 1.0 | https://polyhaven.com/a/rust_coarse_01 |
+| Design: the whole gate and one picture for each part (`tools/vista/door/ref/v2-*.png`) | the studio's own | painted with ChatGPT for this project, 30 Dec 2026 |
+| Arch and frame, both leaves, arm, leg, masonry of the back | the studio's own | sculpted by Tripo (image to model, v3.5 HD) from those pictures: five generations, five exports; task numbers in `tools/vista/door/rebuild/NOTES.md`. Thinned, placed, given joints, scorched and painted over by the studio |
+| Hinges, ring knockers, chains, the room of fire | the studio's own | smithed in code (`tools/vista/door/rebuild/3_iron.mjs`) |
+| Rust and iron colour of those: Rust Coarse 01 | CC0 1.0 | https://polyhaven.com/a/rust_coarse_01 |
+| Heat in the cracks, flames, rain that runs down him, every movement | the studio's own | written in code (`game/vista/gpu/foes/lastdoor.js`, `game/vista/js/lastdoor.js`) |
 
 CC0 needs no attribution; it is listed so that everybody knows where it came from.
