@@ -31,9 +31,23 @@ What is seen and heard of them (second half of `hero-moves.js`): each has its ow
 
 A blow that comes right after one of the other hand is that weapon's follow-up, not its plain blow. Rules and numbers: `game/vista/js/hero-combo.js` (`COMBO` at the top), clips `game/vista/assets/hero/combo.json`. How the first blow's clip has turned his chest decides between two: `_in` (the striking shoulder is behind) and `_out` (it is in front). Only the clip and its times are changed: harm, weight, reach, place in the chain, lunge or walk are the plain blow's. Cinder Maw's two are made at the start of the fight out of its own clip (`pistol_r`, `pistol_l`), so whoever changes that one changes these. Two-handed weapons and Widow's Hook's own throw stay as they are.
 
+**Chains of three** (`game/vista/js/hero-chain.js`; so far sword and gun): a plain blow, then the other hand's special, then the first hand's finisher, and everything begins anew. The next click counts up to .85 s after the last blow has landed, and clicks made during a beat are kept.
+
+| | special | finisher |
+|---|---|---|
+| sword, gun, sword | `gun_drop`: leaps over them, higher than their heads, and fires straight down; the fire runs out to all sides, x1.5 | `sword_rend`: runs in low, the point ploughing a burning furrow, and tears it up through them; everybody within 2.75 m ahead, x2.3 |
+| gun, sword, gun | `sword_wheel`: the kick takes him off his feet and once round in the air, all around him, x1.6; the gun is loaded again .45 s after it begins | `gun_maw`: over the other forearm, draws breath, a long narrow shot that throws him back, x2.1 |
+
+They belong to the ordered pair of weapon **types** (`TYPES`, `typeOf`; a weapon may say `"type"` itself in weapons.json), never to one weapon; what takes both hands has no part in it. `ELEMENTS` has the colours of Chaos, Bless and Fate, `F.combo.chain.elementOf(strike)` says which one a move has: put another function there to give a single sword one.
+
+A clip with `air: [from, to]` and `lands` leaves the ground: there his legs are the clip's (`L`, `R` in the keys), he only travels in the air, and stands still from landing until the next blow may come.
+
+A new pair is a line in `MOVES`, one each in `NEXT` and `LAST`, its keys in `combo-keys.mjs` (`gun: true` the striker is a gun, `gun2` the other hand holds one) and what flies in `stirs()`. These pairs no longer use `_in` and `_out`. What glows takes its colour from `CHAOS` in `maw-fx.js`.
+
 | File | What |
 |---|---|
 | `combo-keys.mjs` | the poses, seen for the right hand; `make.mjs --combo` writes `combo.json`, `make.mjs --combo --say` lists wrist, edge, speed |
 | `combo-check.mjs` | `[part of a case's name]`: every pairing in both orders, broken off at every moment, without a browser. Quickest as parts side by side: `"torch+dagger l"` and so on |
+| `combo-boss.mjs` | the chains of three against the real serpent: one place harmed once a beat, nobody thrown |
 | `combo-real.mjs` | the same pairings with the browser's own mouse and keys; `--off` with ?combo=0 |
-| `combo-look.mjs` | sheets and films from the shrine's bridge |
+| `combo-look.mjs` | sheets and films from the shrine's bridge; `--plain` compares with the plain blows, `--rate` megabits of a film |
