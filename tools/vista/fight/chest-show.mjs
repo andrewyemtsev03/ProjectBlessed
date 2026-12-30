@@ -1,8 +1,9 @@
 // The opening of the shrine's chest (js/shrine-chest-show.js) against its rules: it shows only what is already saved, and says so once.  node tools/vista/fight/chest-show.mjs
 // What the bag does is shrine-chest.mjs and chest-save.mjs.
+import {INTERACT} from '../controls.mjs';
 import {start} from './shrine-chest-lib.mjs';
 const J=JSON.stringify;let bad=0;const ok=(w,y,m)=>{if(!y)bad++;console.log(`  ${y?'ok  ':'FAIL'} ${w}${y||m===undefined?'':' ('+J(m)+')'}`)},KEY='vista-bag';
-const g=await start({size:'640x360',tier:'Low'}),{p,go}=g,q=(f,a)=>p.evaluate(f,a),U=()=>p.keyboard.press('u');
+const g=await start({size:'640x360',tier:'Low'}),{p,go}=g,q=(f,a)=>p.evaluate(f,a),U=()=>p.keyboard.press(INTERACT);
 const run=s=>q(async s=>{for(let n=Math.round(s*60);n>0;n-=6){if(window.CARD)for(let i=Math.min(6,n);i--;){VISTA.frames(1,1/60);CARD()}else VISTA.frames(Math.min(6,n),1/60);await new Promise(r=>setTimeout(r))}},s);
 // the hero opens it with his hands (js/hero-open.js): U, and on to the picture in which the lid breaks loose, which is where the show begins
 const opens=async()=>{await U();const r=await q(async()=>{for(let n=0;n<360;n++){if(CHEST.t>=0)return n/60;VISTA.frames(1,1/60);window.CARD?.();if(n%6===5)await new Promise(r=>setTimeout(r))}return null});if(r===null)throw Error('the lid never broke loose')};
