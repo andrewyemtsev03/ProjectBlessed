@@ -6,7 +6,7 @@ import {goldChest,OPEN,POSTS} from './shrine-chest-model.js';
 const REWARD='pistol',ID='shrine-path-01';
 // Where it stands, metres: on the shoulder between the cold brazier and the bridge, in sight from where the Frozen Dead are met, its back to the boulder, the way past it before it (tools/vista/chest/gold/ways.mjs). Its face to the camera, tilted as the snow lies there.
 // It is 13.7 from the middle of the dead (fight-dead.js: lair), and they let go of whoever is more than 15.2 away (leash): whoever is near enough to open it is still theirs
-const X=10.38,Y=-2.49,Z=5.62,YAW=0,TILT=[.207,-.08],REACH=[-.1,.3,1.4];/* right, front, how far round that: he opens it from before it */
+const X=10.38,Y=-2.505,Z=5.62,YAW=0,TILT=[.232,-.11],REACH=[-.1,.3,1.4];/* right, front, how far round that: he opens it from before it */
 // THE MODEL, all that anybody has to know of it. Metres in its own measure: the middle of its foot is 0, +Z points from the rear hinge to the latch, +X to the right. The node `lid` turns about its own place, the hinge: negative X rotation lifts it (tools/vista/chest/gold/check.mjs holds lid and chest clear of each other as far as 2.0).
 // A model that brings nodes named seam_l, seam_r, glow, heap_top, coins or coin_0.. is asked first (measure): they replace what stands here.
 const MODEL={id:ID,reward:REWARD,open:OPEN,
@@ -29,7 +29,7 @@ export async function mountChest(assets,place){
  let chest;
  try{chest=await goldChest(assets)}
  catch(error){console.warn('Shrine chest unavailable',error);return}
- const {root,lid}=chest;root.userData.inside=yes=>chest.show(yes);
+ const {root,lid}=chest;root.userData.inside=yes=>chest.show(yes);root.userData.heat=k=>{chest.heat.value=k};
  const show=await make(assets,root,lid,measure(root));place.lights=[...show.lamps,...place.lights];
  const start=place.start,update=place.update;
  place.start=function(world){

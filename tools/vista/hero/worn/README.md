@@ -17,9 +17,17 @@ In the game: `js/armour.js` (what there is, the rules, the save), `js/hero-worn.
 
 ## How it bends
 
-Helm: stiff on the head. Breastplate: hips, belly, ribs and chest with short seams between. Shoulders: the dome between shoulder and arm, the lames with the arm. Gauntlets: cuff with the forearm, fist with the hand. Leg plates: thigh above the knee, a lame with the shin. Boots: shaft, foot, toes. Nothing is simulated: tabard, scarf and cape are his own and swing as before.
+Helm: stiff on the head. Breastplate: hips, belly, ribs and chest with short seams between. Shoulders: from half shoulder, half arm at the top to all arm at the lowest lame. Gauntlets: cuff with the forearm, fist with the hand. Leg plates: thigh above the knee, a lame with the shin. Boots: shaft, foot, toes. Nothing is simulated: tabard, scarf and cape are his own and swing as before.
 
 What lies under the iron is not drawn: a whole piece of cloth shrinks to a point, cloth that is only partly covered is drawn in to its edge.
+
+## What he came in
+
+His own clothes are pieces too (`own` in `js/armour.js`), one for each slot: Carrion Hood, Half-Buried Jerkin, Gravedigger's Gloves, Mourning Rags, Dead Man's Boots. They have a picture and a card and no model: they are what `hero.glb` shows when nothing is hidden. A new game and every old save have them on wherever no iron is worn, and a slot is never empty: iron that is taken off changes places with his own piece, his own comes off only for another. Scarf, cape, tabard, belts and lantern belong to no slot and always stay.
+
+## Where plates meet
+
+`node poses.mjs out.json` writes his bones through strokes, a walk and a roll. The shoulder plates were set by that: as far out as keeps them off helm and scarf when the arm goes up, the weight spread over the whole plate so that the lames keep their shape.
 
 ## Triangles
 

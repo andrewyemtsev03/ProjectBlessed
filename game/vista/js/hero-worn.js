@@ -27,7 +27,7 @@ class Worn{
     const x=new THREE.Mesh(h,fromGLTF(m.material,FEEL));x.name=m.name;x.frustumCulled=false;x.userData={own:true,dynamic:true,bend};L.push(x);root.add(x)}
    root.visible=false;w.join({root,bends:L});w.own?.known?.(root);this.root.add(root);if(!this.root.parent)this.H.root.add(this.root);await w.g?.ready?.();this.meshes.push(...L);return{root,L,fresh:true}})();this.got.set(id,q);q.catch(()=>this.got.delete(id));return q}
  // his body as the slots say. What has to be fetched first comes a moment later; what he takes off is off at once
- sync(){const B=this.A.bag;if(!B?.worn)return this.ready;const want=Object.fromEntries(ARMOUR.map(k=>[k,B.worn(k)?.id??null]));if(ARMOUR.every(k=>want[k]===this.want?.[k]))return this.ready;this.want=want;
+ sync(){const B=this.A.bag;if(!B?.worn)return this.ready;const want=Object.fromEntries(ARMOUR.map(k=>{const id=B.worn(k)?.id;return[k,id&&!PIECES[id].own?id:null/* his own clothes: nothing to fetch, nothing hidden */]}));if(ARMOUR.every(k=>want[k]===this.want?.[k]))return this.ready;this.want=want;
   return this.ready=Promise.all(ARMOUR.map(k=>want[k]&&this.load(want[k]).catch(e=>{console.warn('hero-worn: '+want[k]+' cannot be shown: '+e.message);return null}))).then(async P=>{if(this.want!==want)return this.ready;const have=await Promise.all([...this.got].map(async([id,q])=>[id,await q.catch(()=>null)]));if(this.want!==want)return this.ready;
    for(const [id,q] of have)if(q){const on=P.includes(q);if(on&&!q.root.visible)q.fresh=true;q.root.visible=on}ARMOUR.forEach((k,i)=>this.on[k]=P[i]?want[k]:null);this.shown=P.filter(Boolean);if(this.L)this.hide(await this.L.catch(()=>null));this.step()})}
  // what of his clothes is not to be seen

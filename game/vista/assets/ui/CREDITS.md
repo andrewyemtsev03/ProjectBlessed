@@ -16,7 +16,7 @@ All of it is our own; nothing from outside.
 | `portrait-default.webp` | `design/approved/inventory-hero-portrait.png`, painted for the project (ChatGPT) and chosen by the owner; only its edge is cleaned |
 | `weapon-widowhook.webp`, `weapon-widowhook-tall.webp` | `design/widows-hook/hook-item.png`, painted for the project (ChatGPT) after the picture the owner chose; edge cleaned by `tools/vista/weapons/widows-hook/art.mjs` |
 | `tree/atlas.webp`, `tree/ground.webp`, `tree/hem.webp`, `tree/seam.webp`, `tree/bridge.webp` | the skill tree: cut by `node tools/vista/ui/tree.mjs` from `tools/vista/ui/source/tree/*.png`, painted for the project (ChatGPT) |
-| `items/iron_*.webp` | `tools/vista/hero/worn/items/*.png`, painted for the project (ChatGPT) after the approved item pictures; not yet approved |
+| `items/iron_*.webp`, `carrion_hood*`, `buried_jerkin*`, `gravedigger_gloves*`, `mourning_rags*`, `dead_mans_boots*` | `tools/vista/hero/worn/items/*.png`, painted for the project (ChatGPT) after the approved item pictures, the last five after renders of his own model (`tools/vista/hero/worn/ref/own-*.jpg`); these five not yet approved |
 | `hero.webp` | the game's own hero, `assets/hero/hero.glb` |
 
 Made by `node tools/vista/ui/make.mjs` and `node tools/vista/ui/hero.mjs`. The relics' icons are those of `assets/relics/cards/`.
