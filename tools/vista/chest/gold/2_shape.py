@@ -116,8 +116,8 @@ def relief(kind,size,high,tris,cut=.17,step=2):
 def orn(part,kind,M,size,high,tris,mat='gilt',dens=1.35):
  (v,f),(hv,hf)=relief(kind,size,high,tris);return piece('orn_'+kind,part,mat,put(v,M),flip(f,M),v,(1,1,high),dens,sharp=70,M=M,hi=(put(hv,M),flip(hf,M)))
 # ---------------------------------------------------------------- rivets
-def dome(r,h,n=7):
- V,F=lathe([(r*1.0,0),(r*.80,h*.66),(0.01,h)],n);keep=[f for f in F if not all(V[i][1]<.01 for i in f)];return put(V,R('x',90)),np.array(keep)
+def dome(r,h,n=8):
+ V,F=lathe([(r*1.0,0),(r*.86,h*.55),(r*.48,h*.90),(0.01,h)],n);keep=[f for f in F if not all(V[i][1]<.01 for i in f)];return put(V,R('x',90)),np.array(keep)
 rv,rf=dome(12,8.5);dV,dF=lathe([(12,-.5),(12,0)]+[(12*cos(a)**.8,8.5*sin(a)) for a in np.linspace(.05,1.55,14)],40);dV=put(dV,R('x',90));RIV=[];turn={'z':np.eye(4),'-z':R('y',180),'x':R('y',90),'-x':R('y',-90),'y':R('x',-90)}
 def rivet(part,x,y,z,face='z',s=1.,M=None):
  M=(T(x,y,z)@turn[face] if M is None else M)@S(s,s,s)
@@ -247,7 +247,7 @@ for j in range(10):
  if j==0:a=-UP+4
  if j==9:c=180+UP-4
  Q,N=line(a,c,5 if 0<j<9 else 6);V,F,L,h=slab(Q,N,-W+30,W-30,-24,float(rng.uniform(-1.2,1.2)));piece('plank_lid',l,'oak',V,F,L[:,[1,0,2]],(W-30,h[0],1),.9)
-Q,N=line(-UP+4,180+UP-4,26);V,F,L,h=slab(Q,N,-W+34,W-34,-26,-8);piece('pit_lid',l,'pit',V,F,L,h,.1)
+Q,N=line(-UP+4,180+UP-4,26);V,F,L,h=slab(Q,N,-W+34,W-34,-26,-8);c=V[F].mean(1)-(0,SEAM+60,0);nn=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]);F=F[(nn*c)[:,1:].sum(1)>0];piece('pit_lid',l,'pit',V,F,L,h,.1)# its outside alone: far away its inside would show through the gold leaf
 def gleam(rz,ry,y0):return line(0,180,18,0,rz,ry,y0)
 for s in (1,-1):
  box(l,'gold',0,SEAM+33,s*(D+5),2*W+24,62,14,3.5,name='band_lid',dens=1.15);box(l,'gold',s*(W+5),SEAM+33,0,14,62,2*D,3.5,name='band_lid_side')
@@ -349,7 +349,11 @@ top=max(heap(x,z) for x in range(-300,301,20) for z in range(-200,201,20))+9
 # the snow on the lid: a crust of its own, so that it can slide off when the lid goes up. Lies thicker behind, torn at the edges, not in the paint
 def crust():
  n,m=120,54;xs=np.linspace(-W+4,W-4,n);an=np.linspace(38,152,m);g=np.random.default_rng(12);a=nd.gaussian_filter(g.random((m+20,n+20)),(3.2,5))[10:-10,10:-10];a=(a-a.mean())/a.std();c=nd.gaussian_filter(g.random((m+20,n+20)),1.3)[10:-10,10:-10];c=(c-c.mean())/c.std();ii,jj=np.mgrid[0:m,0:n];e=np.minimum(np.minimum(jj,n-1-jj)/5,1)
- h=(.80*a+.26*c+1.0*np.cos(np.radians(an-112)*1.9)[:,None]-1.05+np.minimum(0,e-1)*2)
+ b_=nd.gaussian_filter(g.random((m+20,n+20)),(1.9,2.6))[10:-10,10:-10];b_=(b_-b_.mean())/b_.std();h=(.72*a+.40*b_+.20*c+1.0*np.cos(np.radians(an-112)*1.9)[:,None]-1.05+np.minimum(0,e-1)*2)
+ lab,num=nd.label(h>0)
+ for q in range(1,num+1):
+  if (lab==q).sum()<150:h[lab==q]=-.02-.3*h[lab==q]
+ global FALL;FALL=(h,xs,an)
  up={};V=[];F=[]
  def at(i,j,hh):
   Q,N=line(np.interp(i,range(m),an),181,2);z,y=Q[0]+N[0]*hh;return (np.interp(j,range(n),xs),y,z)
@@ -426,4 +430,4 @@ for q in P:t[q['part']]=t.get(q['part'],0)+len(q['F'])
 print(t,sum(t.values()),'pieces',len(P),'masters',len(masters));by={}
 for q in P:by[q['name']]=by.get(q['name'],0)+len(q['F'])
 print(sorted(by.items(),key=lambda x:-x[1])[:14])
-CRUST=(CRUST[0],*shade(*CRUST,180));print('snow',len(CRUST[1]));pickle.dump(dict(P=P,CRUST=CRUST,NODES=NODES,LOOSE=LOOSE,PIN=PIN,SEAM=SEAM),open(W_+'/shape.pkl','wb'))
+CRUST=(CRUST[0],*shade(*CRUST,180));print('snow',len(CRUST[1]));pickle.dump(dict(FALL=FALL,P=P,CRUST=CRUST,NODES=NODES,LOOSE=LOOSE,PIN=PIN,SEAM=SEAM),open(W_+'/shape.pkl','wb'))

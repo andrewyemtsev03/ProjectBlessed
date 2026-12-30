@@ -27,7 +27,7 @@ if hdr:
  t=N.nodes.new('ShaderNodeTexEnvironment');t.image=bpy.data.images.load(os.path.abspath(hdr));N.links.new(t.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=float(E.get('SKY','1'));S.render.film_transparent=False
 else:bg.inputs[0].default_value=(.5,.5,.52,1);bg.inputs[1].default_value=.45
 def area(at,power,sz):
- l=bpy.data.lights.new('l','AREA');l.energy=power;l.size=sz;o=bpy.data.objects.new('l',l);o.location=at;o.rotation_euler=(mathutils.Vector(mid)-o.location).to_track_quat('-Z','Y').to_euler();S.collection.objects.link(o)
+ l=bpy.data.lights.new('l','AREA');l.energy=power*float(E.get('LIGHT','1'));l.size=sz;o=bpy.data.objects.new('l',l);o.location=at;o.rotation_euler=(mathutils.Vector(mid)-o.location).to_track_quat('-Z','Y').to_euler();S.collection.objects.link(o)
 k=size
 area(mathutils.Vector(mid)+mathutils.Vector((-1.2*k,-1.3*k,1.6*k)),62*k*k,1.0*k);area(mathutils.Vector(mid)+mathutils.Vector((1.6*k,-.8*k,.8*k)),20*k*k,1.2*k);area(mathutils.Vector(mid)+mathutils.Vector((.4*k,1.8*k,1.4*k)),26*k*k,1.2*k)
 c=bpy.data.cameras.new('c');c.lens=70;co=bpy.data.objects.new('c',c);S.collection.objects.link(co);S.camera=co;c.clip_start=.01
