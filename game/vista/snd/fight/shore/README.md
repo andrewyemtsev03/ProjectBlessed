@@ -56,74 +56,53 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | club-die6.wav | jv_boarfight |
 | tyrant-pain0.wav | jv_lionclose |
 | tyrant-pain1.wav | fs_439280 |
-| tyrant-pain2.wav | jv_lionroar3 |
-| tyrant-pain3.wav | fs_439280 |
-| tyrant-pain4.wav | jv_lionclose |
-| tyrant-pain5.wav | jv_lionclose |
-| tyrant-pain6.wav | fs_439280 |
-| tyrant-pain7.wav | fs_439280 |
-| tyrant-pain8.wav | fs_439280 |
-| tyrant-pain9.wav | jv_lionroar1 |
+| tyrant-pain2.wav | fs_439280 |
+| tyrant-pain3.wav | jv_lionclose |
+| tyrant-pain4.wav | fs_439280 |
+| tyrant-pain5.wav | fs_439280 |
 | tyrant-grunt0.wav | fs_439280 |
 | tyrant-grunt1.wav | fs_439280 |
 | tyrant-grunt2.wav | fs_439280 |
 | tyrant-grunt3.wav | fs_439280 |
 | tyrant-grunt4.wav | fs_439280 |
-| tyrant-grunt5.wav | fs_439280 |
-| tyrant-grunt6.wav | fs_439280 |
 | tyrant-lunge0.wav | fs_439280 |
 | tyrant-lunge1.wav | fs_439280 |
 | tyrant-lunge2.wav | fs_439280 |
 | tyrant-lunge3.wav | fs_439280 |
-| tyrant-lunge4.wav | fs_439280 |
-| tyrant-lunge5.wav | fs_439280 |
 | tyrant-breath0.wav | jv_lionclose |
 | tyrant-breath1.wav | fs_439280 |
 | tyrant-breath2.wav | fs_439280 |
 | tyrant-breath3.wav | fs_439280 |
 | tyrant-breath4.wav | fs_439280 |
-| tyrant-breath5.wav | fs_439280 |
 | tyrant-inhale0.wav | jv_lionroar3 |
 | tyrant-inhale1.wav | jv_lionroar3 |
 | tyrant-inhale2.wav | jv_lionclose |
-| tyrant-inhale3.wav | fs_439280 |
 | tyrant-stagger0.wav | fs_439280 |
 | tyrant-stagger1.wav | fs_439280 |
 | tyrant-stagger2.wav | fs_439280 |
 | tyrant-stagger3.wav | fs_439280 |
-| tyrant-stagger4.wav | fs_439280 |
 | tyrant-dazed0.wav | jv_lionclose |
 | tyrant-dazed1.wav | jv_lionroar3 |
-| tyrant-dazed2.wav | fs_439280 |
-| tyrant-dazed3.wav | jv_lionclose |
-| tyrant-dazed4.wav | fs_439280 |
+| tyrant-dazed2.wav | jv_lionclose |
 | tyrant-die0.wav | fs_439280 |
 | tyrant-die1.wav | fs_439280 |
 | tyrant-die2.wav | fs_439280 |
 | tyrant-die3.wav | fs_439280 |
 | tyrant-die4.wav | fs_439280 |
-| tyrant-die5.wav | fs_439280 |
-| tyrant-die6.wav | fs_439280 |
 | club-pain0.wav | fs_513560 |
 | club-pain1.wav | fs_513560 |
 | club-pain2.wav | fs_513560 |
 | club-pain3.wav | fs_513560 |
 | club-pain4.wav | jv_horsebreath |
-| club-pain5.wav | jv_boarfight |
-| club-pain6.wav | jv_horsebreath |
+| club-pain5.wav | jv_horsebreath |
 | club-heave0.wav | jv_horsebreath |
 | club-heave1.wav | jv_horsebreath |
 | club-heave2.wav | jv_horsebreath |
 | club-heave3.wav | jv_boarfight |
-| club-heave4.wav | jv_horsebreath2 |
-| club-heave5.wav | jv_boarfight |
-| club-heave6.wav | fs_513560 |
+| club-heave4.wav | fs_513560 |
 | club-dazed0.wav | jv_horsebreath |
 | club-dazed1.wav | jv_horsebreath |
 | club-dazed2.wav | jv_horsebreath |
-| club-dazed3.wav | fs_233137 |
-| club-dazed4.wav | jv_horsebreath |
-| club-dazed5.wav | fs_513560 |
 
 | recording | title, author, licence |
 |---|---|
@@ -168,6 +147,5 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | jv_hsnortman | [R13-40-Horse Snort and Man.flac](https://archive.org/details/Red_Library_Animals_Horses_2), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_lionclose | [ANMLWcat_Lion growls close up_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_liongrowl | [ANMLWcat_Lion growl & snarl_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
-| jv_lionroar1 | [ANMLWcat_Lion roars & snarls 1_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_lionroar3 | [ANMLWcat_Lion snarls & roars 3_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_lionshort | [ANMLWcat_Short lion roars_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |

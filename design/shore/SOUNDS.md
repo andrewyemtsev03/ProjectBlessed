@@ -74,9 +74,9 @@ A name alone in the third column is the word that plays it: said by the body at 
 | `club-crash` | 2 | the shove ends in rock | Horn, stone, grit coming down. |
 | `club-groan` | 7 | **its warning**; short and quiet before hammer, circle, drop; when it is roused | It blows through its nose, wet and rough, no moan. 0 of the earlier cattle and camel, 1-6 one snort or breath each of a horse or a boar (`tools/vista/sound/real/`). |
 | `club-grunt` | 8 | sweep, shove, drop, pulling free | Breath pushed out by the blow. |
-| `club-heave` | 7 | hammer, circle | One breath, held and then pressed out through the nose as long as the strain lasts. From here recordings, one animal per take (`tools/vista/sound/real/`). |
-| `club-pain` | 7 | a blow now and then, a hard one sooner | The throat shuts on the blow and the breath is forced through. No bellow. |
-| `club-dazed` | 6 | dazed, staggering | One uneven breath; each take another length. |
+| `club-heave` | 5 | hammer, circle | One breath, held and then pressed out through the nose as long as the strain lasts. From here recordings, one animal per take (`tools/vista/sound/real/`). |
+| `club-pain` | 6 | a blow now and then, a hard one sooner | The throat shuts on the blow and the breath is forced through. No bellow. |
+| `club-dazed` | 3 | dazed, staggering | One uneven breath; each take another length. |
 | `club-die` | 7 | death | One breath of one animal that goes out, catches and fails. |
 | `club-chew` | 3 | while it grazes (needs line 2 below) | A tuft torn off, jaws that grind it. |
 
@@ -89,27 +89,27 @@ A plain animal. No scream, no elephant: a great deal of air through a wide throa
 | `tyrant-step` | 4 | `foot_down` | Six tons on three toes. A push from below, then sand closing. |
 | `tyrant-sleep` | 2 | asleep, one breath each | A slow bellows, a loose flutter at its end. |
 | `tyrant-wake` | 1 | clip `wake`, 2.4 s | Nose, a breath that fills it, legs, and the growl as it stands. |
-| `tyrant-breath` | 6 | standing, between blows | One slow breath out of the depth of it, a little rough at the edge. From here recordings, one animal per take (`tools/vista/sound/real/`). |
+| `tyrant-breath` | 5 | standing, between blows | One slow breath out of the depth of it, a little rough at the edge. From here recordings, one animal per take (`tools/vista/sound/real/`). |
 | `tyrant-sniff` | 2 | he is on its blind side; before the run | Short pulls, one long. |
 | `tyrant-growl` | 5 | he is on its blind side; before plough, tail, slam | Lions and a tiger from close by, jaws shut, an alligator under them (`tools/vista/sound/real/`). |
 | `tyrant-jaw` | 2 | **tell of the bite** `bite_wind`, `bite_again` | The hinge creaks, spit, breath already there. |
 | `tyrant-snap` | 3 | `bite`: the jaws meet | Two halves of a skull. Short, nothing after it. |
 | `tyrant-claws` | 3 | **tell of the run** (twice); before plough and slam | One scrape, sand flies far behind. |
-| `tyrant-lunge` | 6 | plough (the lunge) and run | Everything in the lungs through a tight throat. |
+| `tyrant-lunge` | 4 | plough (the lunge) and run | Everything in the lungs through a tight throat. |
 | `tyrant-plough` | 2 | `plough` | The lower jaw through the beach, a bow wave of sand. |
 | `tyrant-lift` | 2 | **tell of the stamp** `stamp_wind` | Sand trickles from the raised claws, a growl waits. |
 | `tyrant-stamp` | 2 | the stamp lands | The heaviest thing on this beach; a ring of sand runs out. |
 | `tyrant-tail` | 2 | `tail` | Air pushed, not cut. |
 | `tyrant-slam` | 2 | `slam`: the flank arrives | Hide and ribs, then the weight on one leg. |
-| `tyrant-grunt` | 7 | stamp, tail, slam | Pressed out by the weight that comes down, short, from low down. |
-| `tyrant-inhale` | 4 | **wind of the roar**, first .7 s of clip `roar` | The air dragged in through a throat that is already tight. |
+| `tyrant-grunt` | 5 | stamp, tail, slam | Pressed out by the weight that comes down, short, from low down. |
+| `tyrant-inhale` | 3 | **wind of the roar**, first .7 s of clip `roar` | The air dragged in through a throat that is already tight. |
 | `tyrant-roar` | 5 | the roar, from .7 s; once more, softer, when he leaves | A big cat's throat wide open, an alligator's chest under it, an elephant's breath; it tears, stops, starts, and flutters out (`tools/vista/sound/real/`). |
 | `tyrant-flesh` | 3 | steel | It goes in, and nothing answers. |
-| `tyrant-pain` | 10 | a blow now and then, a hard one sooner | Knocked out of the throat, short and torn, before it can shape it. |
+| `tyrant-pain` | 6 | a blow now and then, a hard one sooner | Knocked out of the throat, short and torn, before it can shape it. |
 | `tyrant-crash` | 2 | the run ends in rock or trunk | Skull, shoulder, grit. |
-| `tyrant-stagger` | 5 | `kneel`; the Stomp or a parry shakes it | The breath knocked out of it, going out unevenly. |
-| `tyrant-dazed` | 5 | `dazed` | Breath that comes when it comes, each take another length. |
-| `tyrant-die` | 7 | clip `die`, from its beginning | The throat gives way; the breath gets lower, slower and weaker, catches, and ends. No second breath. |
+| `tyrant-stagger` | 4 | `kneel`; the Stomp or a parry shakes it | The breath knocked out of it, going out unevenly. |
+| `tyrant-dazed` | 3 | `dazed` | Breath that comes when it comes, each take another length. |
+| `tyrant-die` | 5 | clip `die`, from its beginning | The throat gives way; the breath gets lower, slower and weaker, catches, and ends. No second breath. |
 | `tyrant-fall` | 1 | `body_down` in `die` | The ground shakes once: hip, ribs, skull. |
 
 ### How to plug them in

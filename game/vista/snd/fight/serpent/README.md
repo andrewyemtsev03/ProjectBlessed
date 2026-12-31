@@ -28,9 +28,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | last0.mp3 | fight/serpent/last0, fs_437933, jv_boarfight |
 | last1.mp3 | fight/serpent/last0, fs_527844, jv_boarfight |
 | last2.mp3 | fight/serpent/last0, jv_boarfight |
-| last3.mp3 | fight/serpent/last0, jv_boarfight |
-| last4.mp3 | fight/serpent/last0, fs_439280 |
-| last5.mp3 | fight/serpent/last0, fs_439280 |
 
 | recording | title, author, licence |
 |---|---|

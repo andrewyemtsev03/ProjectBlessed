@@ -9,7 +9,7 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 1 with the bug and the timing notes | heard and kept: all ten Lady sounds (`ladyrush` is right, do not raise it further), `handshut`, `ui_close`, the Stomp's slam (take 3 best), `crit` but take 4 |
 | 1, her corrections | heard and kept: `crit4` a deeper fracture without the hollow wood; `card_turn` the old rustle again without the 180 ms in front of it; `ladystep0-5` wet stone and loose grit instead of the hollow ring; `ladyglint0-2` without the squeak; in `js/tell-mix.js` the Bellwraith's row halved (3/12 to 1.5/6 dB) and his own bells never dip |
 | 2, the voices | heard, culled; the Club-tail, the fire head, the ice deaths and the last breath redone, heard and culled ("Verdict on the third batch" below): `tyrant-roar`, `tyrant-growl`, `club-groan`, `club-grunt`, `club-die`, `scream_*`, `die_*`, `last*` |
-| 2, the rest of the voices | waiting for her ears ("Fourth batch" below): `tyrant-pain` `grunt` `lunge` `breath` `inhale` `stagger` `dazed` `die`, `club-pain` `heave` `dazed`, `last2-5` |
+| 2, the rest of the voices | heard, culled ("Verdict on the fourth batch" below): `tyrant-pain` `grunt` `lunge` `breath` `inhale` `stagger` `dazed` `die`, `club-pain` `heave` `dazed`, `last` |
 | 3, chest and haul | heard and kept, all of it (`haul` "excellent"). Somebody did speak in the chest: `mg_saddle` begins with the recordist reading out his number |
 | 4 and 5 | open |
 
@@ -125,6 +125,30 @@ One recording of one animal per take, slowed; no layer from another animal but w
 | `last` | 0, 1 (were 0, 3) | 2-7 one breath that only gets weaker, a gargle under its first half, nothing after it |
 
 Seen on the real page: ice death, fire death, landing 1.15 s later, last breath 1.95 s after the blow; the chest's `gear`, `knee`, `hands`, `strain`.
+
+### Verdict on the fourth batch
+
+"The Tyrant and serpent now have convincing deaths." Numbers are those of the fourth batch (table below); files were renumbered after the cull, in the same order.
+
+| sound | kept (bold: the best) | out, and why |
+|---|---|---|
+| `tyrant-pain` | 0, 1, 3, 5, 6, 7 | 2 the same as 0; 4 feline; 8 a mechanical rattle; 9 a comic buzz |
+| `tyrant-grunt` | 0, 1, 2, 5, 6 | 3, 4 small barks |
+| `tyrant-lunge` | 0-3 | 4 exposes the tiger; 5 a coughing bark |
+| `tyrant-breath` | 0-4 | 5 a hollow howl |
+| `tyrant-inhale` | 0-2 | 3 a small motor |
+| `tyrant-stagger` | 0-3 | 4 a comic pant |
+| `tyrant-dazed` | 0, 1, 3 | 2 a sneeze; 4 a purr and a cough |
+| `tyrant-die` | 0, **2** (now `tyrant-die1`: it carries the ending of the fight, keep it and its timing), 3, 4, 5 | 1 separate tiger growls; 6 a low drone |
+| `club-pain` | 0-4, 6 | 5 a goat bleating, the worst |
+| `club-heave` | 0, 1, 2, 5, 6 | 3 a cow calling; 4 lips and gobble |
+| `club-dazed` | 0-2 | 3 clatter and a room; 4 too many knocks; 5 a knock, and a bird whistling behind it |
+| `last` | 0, 1, **2** | 3 a small vocal comes back at the end; 4 a recognisable big cat; 5 too like the Tyrant's death |
+
+- **The serpent's ending is exactly right** (`mix-serpent-new.wav`: the fire death at 14.95 s, `last2` at 16.75 s, then quiet). Keep that timing, add nothing after it.
+- The tiger dominates the Tyrant slightly: the same hollow, reverberating rasp in effort, stagger, breath and death. For later variations: dry, close breathing, less voiced growling; he should sometimes strain without a full roar. No wholesale rebuild.
+- The Club-tail's best are the least theatrical.
+- **Check every chosen cut for its background (birds, knocks, a room) before it is used.**
 
 ### Fourth batch: what is new, by its numbers
 
