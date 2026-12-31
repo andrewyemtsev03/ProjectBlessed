@@ -3,7 +3,7 @@
    Of its own it has, for gpu/sundial.js:
    storm   the picture of the sky         sunbox  what the two shadow maps have to hold (as in place-court.js)
    stone(x,z)   is it pavement one stands on, or sand      home, spots, leave, verge   where the fight begins and where it ends */
-import * as THREE from 'three';
+import * as THREE from 'three';import {BIG} from './camera.js';
 import {surface} from './material.js';import {sand as grains,floor as slabs} from '../gpu/sundial-paint.js';import {sanded} from '../gpu/court-paint.js';import {ground,sand,verge,noise,PAVE} from './sundial-ground.js';
 const D='assets/sundial/',TAU=Math.PI*2;
 // a net of rings round the middle: h says how high. The normals are taken from h itself, so that no seam shows between two nets
@@ -37,6 +37,6 @@ export async function build({assets:Q}){
   fog:{density:.0016,height:6,floor:.0007,wind:1,color:[.10,.07,.05],far:[.16,.11,.08],shafts:[.5,.4,.3],reach:46,forward:.55,top:9,veil:{density:.030,height:.40,size:5,speed:1.35}},
   look:{ambient:[0,0,0],exp:1,bloom:.06,grain:.022,vig:.36,sharp:.36,sat:1.06,con:1.14,black:.02,shadows:[0,0,0],mids:[0,0,0],highs:[0,0,0],near:1,bounce:1.1,mirror:1,air:.30,dust:.35,sky:[.1,.15,.25],horizon:[.3,.25,.2],glint:0,aperture:.0012,gameAperture:.0004},
   probe:[0,2.5,0],probeLamps:0,/* sound.js: which step falls on sand, which on slab */under:()=>'court',hear:{place:'court',room:{falls:[],birds:[],cloth:[],poles:[],wood:[],rubble:[]}},trail:{depth:.05,fill:170,paths:[],rect:[-27,-27,54,64]},
-  camera:{game:{start,yaw:0,pitch:22,dist:15,fov:56,min:8,max:24,lift:1,ahead:1/4.2},inspect:{pos:[0,11,24],target:[0,0,-3],fov:46}},
+  camera:{game:{start,yaw:0,...BIG,ahead:1/4.2},inspect:{pos:[0,11,24],target:[0,0,-3],fov:46}},
   views:{picture:{pos:[1.2,11.2,21.5],target:[.6,-.4,-4.5],fov:50,stand},entry:game(0,10,{yaw:Math.PI}),middle:game(0,1.5,{yaw:Math.PI}),back:game(-1,-10,{yaw:Math.PI}),left:game(-11,1,{yaw:-1.7}),right:game(11,1,{yaw:1.7}),way:game(0,20,{yaw:Math.PI}),out:game(1,33,{yaw:0}),crest:game(19,2,{yaw:1.7}),
    floor:{pos:[-2.4,1.5,8.2],target:[-1.6,.0,4.6],fov:44,stand:[-3.6,4.2,1.2]},sun:{pos:[0,5.2,5.2],target:[0,0,0],fov:58,stand:[-3.6,1.8,1.2]},rim:{pos:[8.5,1.8,6.5],target:[14,.4,1.5],fov:46,stand},storm:{pos:[0,3.2,14],target:[6,5.4,-20],fov:62,stand}}}}
