@@ -123,7 +123,7 @@ this.snd.beds?.(this.m,dt);
 
 From the Tyrant's clips seven words are wanted, `onEvent(word,{x,z,v})`: `foot_down` `body_down` `snap` `breath` `sniff` `growl` `sleep`. All else the fight says by itself. What body and fight say in one moment is heard once.
 
-**One throat.** Breath gives way to effort, effort to pain, pain to the roar, all to death, never the other way round. A warning falls silent when its blow is off, and everything when it is frozen.
+**One throat.** Breath gives way to effort, effort to pain, pain to the roar, all to death, never the other way round. A warning falls silent when its blow is off, and everything when it is frozen. For the two great beasts the voice before is gone in 25 ms, whoever asks (`hush()` in `great-snd.js`); a breath never silences a warning.
 
 **Under the limiter.** The desk begins to press at -6 dB. Every footfall file stays below -6.9 dBFS and every voice below -6.4; while there is a voice the feet step back (to a third under breath, to a seventh or a tenth under effort, pain and roar). Whichever foot and voice meet, they come to **-6.1 dB at most** at the desk (by arithmetic, right beside him, with the desk's own chance variation). In whole fights played through the real rules it was -6.9 dB. The great blows (hammer, stamp, jaws, falls: up to -1.4 dBFS) do go into the limiter, as those of the other fights do: with everything on top of each other up to +3.4 dB before it.
 

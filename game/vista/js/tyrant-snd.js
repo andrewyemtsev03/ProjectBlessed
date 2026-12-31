@@ -7,7 +7,7 @@ export const LIST={'tyrant-step':4,'tyrant-breath':3,'tyrant-sleep':2,'tyrant-sn
 const foot=[['tyrant-step',{foot:1,far:18}]],V=(n,o)=>['tyrant-'+n,{voice:1,...o}],S=(n,o)=>['tyrant-'+n,{far:26,...o}],stamp=[S('stamp',{far:32})],fall=[S('fall',{far:34})],jaw=V('jaw',{voice:0,wind:1,far:26}),claws=o=>S('claws',{wind:1,gap:.12,...o});
 export const SAYS={
  foot_down:foot,step:foot,stamp:[V('grunt')]/* the word of the fight: the leg comes down; `lands`: it is there */,lands:stamp,body_down:fall,fall,snap:[S('snap',{gap:.5})],jaw:[jaw],lift:[V('lift',{voice:0,wind:1})],claws:[claws()],breath:[V('breath',{voice:0})],sniff:[V('sniff',{voice:0})],growl:[V('growl',{voice:0})],sleep:[V('sleep',{voice:0,far:14})],
- bite_wind:[['tyrant-jaw',{voice:0,wind:1,far:26,made:1}]],bite:[S('snap',{gap:.5,wait:.05})],
+ bite_wind:[['tyrant-jaw',{voice:0,wind:1,far:26,made:1}]],bite:[S('snap',{gap:.5,wait:.11})]/* the jaws meet .112 s into the blow */,
  plough_wind:[claws({wait:.12}),claws({g:.8,at:.45,gap:0}),V('growl',{voice:0,r:1.2,wind:1})],plough:[S('plough'),V('lunge')],
  stamp_wind:[['tyrant-lift',{voice:0,wind:1,far:26,made:.95}]],
  tail_wind:[V('growl',{voice:0,r:1.35,wind:1})],tail:[S('tail'),V('grunt')],
