@@ -14,7 +14,7 @@ He used to face the way of the roll in one single picture, his arms still out fr
 | longsword | 192 | 131 | 39 | 151 > 22 | 178 > 96 |
 | torch | 192 | 122 | 27 | 145 > 0 | 180 > 67 |
 | Fate Gun | 48 | 99 | 22 | 28 > 0 | 180 > 85 |
-| Chaos Harvester | 124 | 85 | **92** | 88 > 99 | 157 > 89 |
+| Chaos Harvester | 124 | 85 | 34 (92 until his arms were done as well) | 88 > 5 | 157 > 89 |
 | Thorn-iron | 200 | 64 | 48 | 35 > 21 | 91 > 91 |
 | Widow's Hook | 76 | 64 | 31 | 10 > 2 | 158 > 84 |
 
@@ -23,7 +23,7 @@ He used to face the way of the roll in one single picture, his arms still out fr
 - `js/unique/hook.js`: its own roll turn is out, the shared one does it. Struck in the middle of the dash he straightens over .16 s (36 > 18 m/s).
 
 ## Left
-- **Harvester**: his body turns through it, but his elbows still jump as the haft goes crosswise. That is its own way of carrying (`unique/harvester.js`, `bears`), not the shared roll. Not touched.
+- Harvester: done (Agent 154, `eased` in `unique/harvester.js`): in a roll both arms are reckoned outright, fists and elbows with a weight of their own. Picture: `design/rolls/harvester-before-after.jpg`.
 - Thorn-iron `thorn r 3`, early and hit: the test never gets to roll there (16 rolls), old and new alike.
 - Widow's Hook hurled right behind him: 28 m/s at the draw. He has .12 s for half a turn; slower turning made his hand worse (36). Would need a longer wind-up, which is a rule.
 
