@@ -1,0 +1,13 @@
+// THE FLYER IN THE HANDS OF THE RULES: a table for js/roam*.js with the real body, for the tests and films in here (rules.mjs, roam.mjs). Whoever builds js/roam-flyer.js may begin from it: numbers of design/shore/DINOSAURS.md, sections 2 and 5, words of js/ROAM.md.
+export const TABLE={id:'flyer',name:'The Cliff Flyer',r:.45,h:1.6,hp:62,light:true,apart:2.4,back:1.5,tips:.9,open:true,lies:10,sinks:1.5,down:.9,rises:.6,
+ pace:{walk:1.8,run:2.6,turn:4,quick:9},stride:{walk:1.8,run:2.6},sight:{far:10,arc:1.5,near:3},alert:.8,
+ fly:{height:3,most:.5,lame:.5,stays:6,up:.6,down:.7,lies:1.6,pace:8,dips:.6,reach:1.8,ring:6.5},
+ pack:{size:[4,6],leash:26,patience:3,turns:{air:1,foot:1},together:0,apart:[1.2,1.8],ring:[4,5]},
+ moves:{idle:'stalk',walk:'stalk',run:'stalk',circle:'stalk_side',rest:'perch',feed:'preen',watch:'perch',ready:'stalk',alert:'notice',lame:'stalk_lame',glide:'glide',land:'land',up_:'take_off',tipped:'tipped',hurt:'tipped',step:'tipped',fly:'fall',down:'shot_down',up:'get_up',die:'die'},
+ attacks:[{name:'dive',clips:['dive_wind','dive','dive_rest'],air:true,times:[1,.4,.72,.9],shape:'lane',near:3.5,from:10,length:11.6,half:1.1,nose:1.5,slides:2.2/* it runs out over the sand and does not stop dead */,dmg:14,push:1.2,parry:false,aim:2.6},
+  {name:'stab',clips:['stab_wind','stab','stab_rest'],times:[.7,.25,.1,.9],shape:'lane',from:3.2,length:3.4,half:.4,nose:1.9,dmg:12,push:.5,aim:.5},
+  {name:'wing',clips:['wing_wind','wing','wing_rest'],times:[.8,.28,.16,.6],from:2.5,inner:0,reach:3.3,arc:1.3,at:.07,step:.35,dmg:6,push:2,parry:false,aim:1.3,lame:false}]};
+// what the rules have no word for: the look, the lame wing, and that it struggles while the Hanged Man's Hand holds it
+export const each=(q,h,dt)=>{const f=q.b;if(!f)return;f.lookAt(q.lives&&q.pack?.mode!=='calm'?h.x:null,h.y+1.25,h.z);if(q.lame&&!f.lame)f.lame=q.id.charCodeAt(q.id.length-1)%2?1:-1;else if(!q.lame&&f.lame)f.lame=0;if(q.caught>0&&q.lives){f.play('held',{keep:true});/* the rules let it have a quarter of the time then */f.step(dt*.6)}};
+export default{...TABLE,async load({place,n,ctx}){const {create}=await import('/vista/js/flyer.js'),{Group}=await import('three'),{GLTFLoader}=await import('/vista/lib/addons/loaders/GLTFLoader.js'),g=new GLTFLoader(),assets={once:(k,f)=>f(),g},root=new Group(),L=[];void ctx;for(let i=0;i<n;i++){const f=await create({assets,seed:i+1});root.add(f.root);L.push(f)}let F=null;
+ return{root,enter(w){for(const f of L){w.join(f.b);w.own?.known?.(f.root)}},begin(F_){F=F_;for(const f of L)f.ground=(x,z)=>F.arena.y(x,z)},body:i=>L[i],step(dt,raw,beasts){for(const q of beasts)each(q,F.pos,dt)},FLYERS:L}}};
