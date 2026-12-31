@@ -12,6 +12,8 @@ fn unhex(p:f32)->vec3f{let k=u32(p-1.+.5);return vec3f(f32(k&63u),f32((k>>6u)&63
 fn sat3(c:vec3f)->vec3f{return clamp(c,vec3f(0.),vec3f(1.));}
 // frost is white, and what makes it look cold is the lamp it stands in: orange light turns white frost to the colour of bone. So its own colour is as much bluer as the place is lit by fire. In a white sun (F.uMoonCol: sun or moon, whichever is up) it is nearly white, in a red one not. b: for the firelight
 fn pale(b:vec3f)->vec3f{let sun=smoothstep(1.2,4.,F.uMoonCol.r)*smoothstep(.75,1.0,F.uMoonCol.r/max(F.uMoonCol.b,1e-3))*smoothstep(5.,2.5,F.uMoonCol.r/max(F.uMoonCol.b,1e-3));return mix(b,mix(b,vec3f(b.b),.72)*vec3f(.86,.95,1.),sun);}
+// 1 in a dusk that is neither night nor sun: the burning field. A white as strong as snow by moonlight is brighter there than the fire
+fn dusk()->f32{return select(1.,0.,A.k.w>.5)*smoothstep(.9,1.8,F.uMoonCol.r);}
 fn h31(p:vec3f)->f32{var q=fract(p*vec3f(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.x+q.y)*q.z);}
 fn h33(p:vec3f)->vec3f{var q=fract(p*vec3f(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yxx)*q.zyx);}
 fn h4(n:f32)->vec4f{var q=fract(vec4f(n)*vec4f(.1031,.1030,.0973,.1099));q+=dot(q,q.wzxy+33.33);return fract((q.xxyz+q.yzzw)*q.zywx);}
