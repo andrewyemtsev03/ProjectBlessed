@@ -26,10 +26,12 @@ export class Relics{
  due(st){const n=this.now,out=[];while(n&&n.done<n.events.length&&n.events[n.done].t<=st){const e=n.events[n.done++];if(e.spends)n.thing.left=n.cooldown;out.push(e)}return out}
 }
 
+// Too long to come out behind them from everywhere: there he stops before the body, and it burns (met), or the step would do nothing
+const LONG=/^(tyrant|clubtail)$/;
 // Where a step ends that goes from p along yaw. can(x,z): the height of the ground if he can be there, null if there is none or something stands there that he cannot pass. targets: whom he may pass (e.through). He never stops inside of anybody: behind him if there is room, else before him. want: how far he would like to go. Gives back {x,z,far,met:[targets]}
-export function stride(p,yaw,e,can,targets,want=9){const s=Math.sin(yaw),c=Math.cos(yaw),B=.42,far=cl(want,e.least??0,e.far),most=e.far+1.2,D=.08;let y=p.y,end=0,past=0;const inside=(x,z)=>targets.find(g=>Math.abs(g.y-y)<1.6&&Math.hypot(x-g.x,z-g.z)<g.r+B);
- for(let d=D;d<=most+1e-6;d+=D){const x=p.x+s*d,z=p.z+c*d,h=can(x,z);if(h===null||Math.abs(h-y)>.45)break;y=h;if(inside(x,z)){if(!e.through)break;continue}if(d<=far+1e-6)end=d;else if(end<far-D*1.5&&!past){/* somebody stood where he wanted to stop */past=end=d;break}else break}
- const met=targets.filter(g=>{const x=g.x-p.x,z=g.z-p.z,k=cl(x*s+z*c,0,end);return Math.abs(g.y-p.y)<2&&Math.hypot(x-s*k,z-c*k)<g.r+B&&k<end});return{x:p.x+s*end,z:p.z+c*end,far:end,met}}
+export function stride(p,yaw,e,can,targets,want=9){const s=Math.sin(yaw),c=Math.cos(yaw),B=.42,far=cl(want,e.least??0,e.far),most=e.far+1.2,D=.08;let y=p.y,end=0,past=0,wall=null;const inside=(x,z)=>targets.find(g=>Math.abs(g.y-y)<1.6&&Math.hypot(x-g.x,z-g.z)<g.r+B);
+ for(let d=D;d<=most+1e-6;d+=D){const x=p.x+s*d,z=p.z+c*d,h=can(x,z);if(h===null||Math.abs(h-y)>.45)break;y=h;const g=inside(x,z);if(g){if(!e.through)break;if(LONG.test(g.one))wall??=g;continue}if(d<=far+1e-6)end=d;else if(end<far-D*1.5&&!past){/* somebody stood where he wanted to stop */past=end=d;break}else break}
+ const met=targets.filter(g=>{const x=g.x-p.x,z=g.z-p.z,k=cl(x*s+z*c,0,end);return Math.abs(g.y-p.y)<2&&Math.hypot(x-s*k,z-c*k)<g.r+B&&k<end});if(wall&&!met.some(g=>g.one===wall.one))met.push(wall);return{x:p.x+s*end,z:p.z+c*end,far:end,met}}
 
 // Fire along the ground from a to b that goes on burning. step gives back whom it meets now for the first time (blow: true) and who still stands in it (every half second)
 export class Ground{
