@@ -56,7 +56,7 @@ class Wielding{
 
  /* ---- on the glass ---- */
  glass(){const s=document.createElement('style');s.textContent=CSS;document.head.append(s);const g=this.box=document.createElement('div');g.id='hands';g.innerHTML='<div class="slot l"><span></span><i></i></div><div class="mouse"><u class="a"></u><u class="b"></u></div><div class="slot r"><span></span><i></i></div>';this.F.hud.r.insertBefore(g,this.F.hud.say);this.slot={l:g.children[0],r:g.children[2]};this.btn={l:g.querySelector('.a'),r:g.querySelector('.b')}}
- write(){const H=this.A.hands,kit=H.kit.weapons,two=H.two&&kit[H.two];for(const h of ['l','r']){const t=H[h].thing,s=this.slot[h];s.classList.toggle('none',!two&&!t);s.firstChild.textContent=two?two.name:t?kit[t.id].name:'Empty hand'}if(two)this.slot.l.firstChild.textContent='Both hands';this.fresh=2.5}
+ write(){const H=this.A.hands,kit=H.kit.weapons,two=H.two&&kit[H.two];for(const h of ['l','r']){const t=H[h].thing,s=this.slot[h];s.classList.toggle('none',!two&&!t);s.firstChild.textContent=two?two.name:t?kit[t.id].name:'Empty hand'}if(two)this.slot.l.firstChild.textContent=two.single?'One hand':'Both hands';this.fresh=2.5}
  flash(h,c){for(const [e,ms] of [[this.slot[h],c==='no'?380:150],...(c==='go'?[[this.btn[h],110]]:[])]){e.classList.remove('go','no');void e.offsetWidth;e.classList.add(c);clearTimeout(e.w);e.w=setTimeout(()=>e.classList.remove(c),ms)}if(c==='no')this.fresh=1.5}
  at(x,y,z){const v=this.v??=this.F.pos.clone();v.set(x,y,z).project(this.F.rig.cam);return v.z<1?[(v.x*.5+.5)*innerWidth,(.5-v.y*.5)*innerHeight]:null}
  // the words the fight says to him (#say: the bone is waking, she has won): [left, top, right, bottom], from the picture in which they are said until they have faded. Measured when they change, and now and then

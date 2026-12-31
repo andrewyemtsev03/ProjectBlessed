@@ -86,12 +86,14 @@ const table=(cls,L,than)=>{if(!L.length)return'';return`<dl class="${cls}">${L.m
 export function pairs(H,id){const kit=H.kit,P=kit.pairs,w=kit.weapons[id],of=(a,b)=>P[a+'+'+b]||P[b+'+'+a]||P.any;if(w.scatter)return[];/* a gun has no move with the other hand */if(w.hands==='two')return P[id]?[['Both clicks',P[id].name,P[id].says]]:[];if(H.two)return[];
  const out=[];for(const [h,o] of [['l','r'],['r','l']]){const t=H[o].thing;if(!t||!w.moves[h]||kit.weapons[t.id].scatter)continue;const p=of(id,t.id);if(p&&!out.some(q=>q[3]===t.id))out.push([`Both clicks, with ${kit.weapons[t.id].name}`,p.kind==='independent'?p.says:p.name,p.says,t.id])}return out}
 
+// how he holds it, in words. single: a Unique that lies in one hand and still leaves no room for another
+export const grasp=w=>w.single?`In your ${w.fist==='l'?'left':'right'} hand`:'In both hands';
 const special=(own,moves)=>{const L=own?[own]:moves.map(s=>({says:s[0].toUpperCase()+s.slice(1)+(/[.!?]$/.test(s)?'':'.')}));return L.map(({name,button,says})=>`<div class="special"><p class="kind${button?'':' only'}"><span>Special move</span>${button?` <span class="button">${escapeText(button)}</span>`:''}</p> ${name?`<p class="move">${escapeText(name)}</p> `:''}<p class="does">${escapeText(says)}</p></div>`).join('')};
 // the plate. rank: what stands beside its tier, main and rest: tables, more: what else there is to say, warn: what he has to mind
 const plate=({cls='',whose,rarity,infusion,pic,name,rank=[],moves='',main='',more='',warn=[]})=>`<div class="ic${cls&&' '+cls}"${mark({rarity,infusion})} style="--tier:${colors[rarity]};--rim:${((lineOf({rarity,infusion})&&line(lineOf({rarity,infusion}),1.9))||RIM[rarity]).replaceAll('"',"'")}">${whose?`<div class="whose">${whose}</div>`:''}${pic?`<div class="pic"><i style="background-image:url(${pic})"></i></div>`:''}<div class="name"><span>${name}</span></div><div class="words"><div class="rank">${tierName(rarity)}${rank.map(s=>` <span>${s}</span>`).join('')}</div>${moves}${main}${more&&`<div class="more">${more}</div>`}${warn.length?`<div class="warn">${warn.map(s=>`<p class="not">${s}</p>`).join(' ')}</div>`:''}</div></div>`;
 const property=(s,cls='')=>`<span class="property${cls}">${s}</span> `;
 function weapon(A,id,{thing,whose,why,cls,than}){const kit=A.kit,w=kit.weapons[id],{rarity,affixes,infusion,uniqueMoves}=metadataFor('weapon',id,thing),chaos=chaosOf(kit,id),S=stats(kit,id,!!A.thorn,thing);
- return plate({cls,whose,rarity,infusion,pic:art(id),name:w.name,rank:[w.hands==='two'?'Needs both hands':'One hand',...(infusion?[infusion]:[])],moves:rarity==='Unique'?special(w.special,uniqueMoves):'',main:table('main',S.filter(s=>s.main),than),
+ return plate({cls,whose,rarity,infusion,pic:art(id),name:w.name,rank:[w.single?'One hand, both slots':w.hands==='two'?'Needs both hands':'One hand',...(infusion?[infusion]:[])],moves:rarity==='Unique'?special(w.special,uniqueMoves):'',main:table('main',S.filter(s=>s.main),than),
   more:bonuses(kit,id,thing).map(s=>property(escapeText(s),' bonus')).join('')+affixes.map(s=>property(escapeText(s))).join('')+table('rest',S.filter(s=>!s.main),than)+(chaos?property(`&times;${chaos.damageMultiplier} damage from ${infusion}, included`):'')+(traitSays(w)?property(traitSays(w)):'')+(cls?'':pairs(A.hands,id).map(([a,b,c])=>`<p><span class="soft">${a}:</span> ${b}${w.hands==='two'?`, ${c}`:''}</p>`).join('')),
   warn:[...(chaos?[`Each ${w.scatter?'shot':'use'} costs ${chaos.hpCost} HP`,`Needs more than ${chaos.hpCost} HP`]:[]),...(why?[why]:[])]})}
 export const weaponCard=(A,id,{thing,whose='',why}={})=>weapon(A,id,{thing,whose,why});
@@ -104,7 +106,7 @@ export const strangeCard=(o,whose,why)=>{const {rarity,infusion,uniqueMoves}=met
 export const isRelic=(A,t)=>A.skills.relic.things.includes(t);
 export function carried(A,t){if(isRelic(A,t)){const h=A.skills.relic.held;return h?relicCard(A,h,{whose:'You carry',small:true,against:t}):''}
  const H=A.hands,l=H.l.thing,r=H.r.thing,same=(a,b)=>a&&b&&a.id===b.id&&JSON.stringify(metadataFor('weapon',a.id,a))===JSON.stringify(metadataFor('weapon',b.id,b))&&bonuses(A.kit,a.id,a).join()===bonuses(A.kit,b.id,b).join();
- const L=H.two?[[l,'In both hands']]:same(l,r)?[[l,'In each hand']]:[[l,'In your left hand'],[r,'In your right hand']];
+ const L=H.two?[[l,grasp(A.kit.weapons[l.id])]]:same(l,r)?[[l,'In each hand']]:[[l,'In your left hand'],[r,'In your right hand']];
  const his=L.filter(([h])=>h&&!same(h,t)).map(([h,whose])=>weaponRow(A,h.id,whose,h,t)).join('');return his&&`<div class="his">${his}</div>`}
 // all pictures are fetched before the first card opens
 export const fetchArt=A=>[...ITEMS.filter(id=>!/^(widowhook|harvester|mjolnir)$/.test(id)||A?.kit.weapons[id]/* on trial: without its flag nothing of it is fetched */).map(art),...['frame','iron','haze'].map(n=>ui('card/'+n))].map(u=>{const i=new Image();i.src=u;i.decode().catch(()=>console.warn('item-cards: no picture '+u));return i});

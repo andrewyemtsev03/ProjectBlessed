@@ -81,7 +81,7 @@ window.BOTS=(()=>{
   // leans on the side of the bridge with the walking keys alone
   leaner:()=>F=>{const p=F.pos;if(Math.hypot(p.x,p.z)>.5&&!F.leap)return to(F,0,0);F.leap=1;return[-.53,.848]}}})();
 // steps the game, a frame at a time, until done() or the time is up
-window.PLAY=async(secs,done=()=>false,each)=>{const n=Math.round(secs*60);let i=0;for(;i<n;i++){VISTA.frames(1,1/60);each?.(i);if(done(FIGHT))break;if(i%10===9)await new Promise(r=>setTimeout(r))}return i/60};
+window.PLAY=async(secs,done=()=>false,each)=>{const n=Math.round(secs*60);let i=0;for(;i<n;i++){VISTA.frames(1,1/60);each?.(i);if(done(FIGHT))break;if(i%10===9){await new Promise(r=>setTimeout(r));/* and until the card has drawn them: stepped faster than it can, half a minute of pictures waits in its queue, and no browser closes before that is empty */await VISTA.r?.backend?.device?.queue.onSubmittedWorkDone()}}return i/60};
 // the rules alone, nothing drawn: many times faster than it is played. For counting, not for looking
 window.RULES=async(secs,done=()=>false,each)=>{const F=FIGHT,n=Math.round(secs*60);let i=0;for(;i<n;i++){F.step(1/60,F.clock,0,0);each?.(i);if(done(F))break;if(i%240===239)await new Promise(r=>setTimeout(r))}return i/60};
 // hero, enemy, camera, without a picture: rules and view, many times faster than it is played

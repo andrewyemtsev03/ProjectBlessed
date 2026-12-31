@@ -22,6 +22,7 @@ The Drowned Choir boss: blackened armour in a skirt of stained glass, carrying h
 - `timing.mjs` runs the painted `lady.js` unchanged beside this one; the result is `timing.md`.
 - `shot.mjs` viewer page; `vista.mjs` stills in the real Vista (`--shrine 1`: the shrine; else `choir.js`, a bare test floor that is not a place of the game); `film.mjs --takes all --out <films> --sheets <sheets>`.
 - `fight.sh <dir>`: seven fixed moments from the fight's own distance (24 m), for before and after.
+- `look.mjs` her moves in her own fight, stepped by hand (`--near 1`, `--feet 1`: how far her foot slides); `play.mjs` a fight with real keys; `same.mjs` is it still the same fight, with the same dice; `cost.mjs` what her light costs. What was polished and why: `POLISH.md`.
 - `shots/` has stills and a sheet of moments per attack. The films are not in git: `A:\ProjectBlessed\tmp\greta\films\lady\`.
 
 ## Use
