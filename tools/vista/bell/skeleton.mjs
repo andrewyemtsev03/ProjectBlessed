@@ -1,0 +1,3 @@
+// node skeleton.mjs <out.glb>   The game's own Bellwraith without his pictures, for the tools that run him in Node (run.mjs) where all.sh was never run: BELL_GLB=<out.glb> node bell/check.mjs
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {ROOT} from './source.mjs';
+const d=await new NodeIO().registerExtensions(ALL_EXTENSIONS).read(ROOT+'game/vista/assets/bell/bellwraith.glb');for(const t of d.getRoot().listTextures())t.dispose();for(const e of d.getRoot().listExtensionsUsed())if(/webp/i.test(e.extensionName))e.dispose();await new NodeIO().registerExtensions(ALL_EXTENSIONS).write(process.argv[2],d);console.log(process.argv[2]);
