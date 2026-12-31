@@ -6,7 +6,7 @@
 // For the weapons she is three: 'ice' and 'fire', the heads with the neck behind them, and 'body'. A bite can be parried, and the head whose bite it was lies there for the longer; nothing else of hers can.
 import {stompFall} from './serpent-stomp.js';
 import {serpentVictory} from './serpent-victory.js';
-import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {hear} from './serpent-sound.js';import {CELL,N as CELLS,airOf} from './serpent-air.js';import {Vector3} from 'three';import {createSerpent,MOVES} from './serpent.js';import {Hunt} from './serpent-hunt.js';import {SerpentGrips} from './serpent-grips.js';
+import {BIG} from './camera.js';import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {hear} from './serpent-sound.js';import {CELL,N as CELLS,airOf} from './serpent-air.js';import {Vector3} from 'three';import {createSerpent,MOVES} from './serpent.js';import {Hunt} from './serpent-hunt.js';import {SerpentGrips} from './serpent-grips.js';
 import {elements,clear,touch,weather,signs,slowSwing} from './serpent-elements.js';
 /* on her back while the hands hold her: how high a step he takes on the way, how fast he gets up (m/s), how fast he slides off when they let go (shed: at most, when she rises quickly under him), higher than this he does not get up, so far behind her there has to be free ground, so far from the snout she is still a head to strike; legs: how fast they go while he gets up; hand: so far along her from the middle of a giant hand he passes it, and so fast he makes for the gap */const BACK={step:.35,climb:4,slide:3.4,high:2.4,far:5,neck:6.5,g:15,legs:2.4,hand:.78,aside:2,shed:7};
 /* ALL HER NUMBERS. Metres, seconds, health; he has 100 and runs 4.6 m/s */
@@ -37,7 +37,7 @@ const MENU=[{n:'bite',w:4,d:[2.2,13.5]},{n:'breath',w:2.1,d:[3,11.5],again:7},{n
 const R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},W=RULES,EL=['ice','fire'];
 
 /* ---- her body, her two lamps, where he comes in ---- */
-export async function cast({ctx,place}){const s=stage.enemy=await createSerpent({assets:ctx.assets});stage.real.enemy=true;stage.size=1;stage.closed=true;stage.spots={first:[-.6,18.2,Math.PI],again:[-.6,17.2,Math.PI]};s.height=1.7;s.radius=.9;void place;for(const l of s.lamps)Object.assign(l,{full:l.power,power:1e-3,fight:'foe'});return s.lamps}
+export async function cast({ctx,place}){const s=stage.enemy=await createSerpent({assets:ctx.assets});stage.real.enemy=true;stage.size=1;stage.closed=true;stage.spots={first:[-.6,18.2,Math.PI],again:[-.6,17.2,Math.PI]};s.height=1.7;s.radius=.9;/* the Scythecrow has the same field and does not need it */Object.assign(place.camera.game,BIG);for(const l of s.lamps)Object.assign(l,{full:l.power,power:1e-3,fight:'foe'});return s.lamps}
 export const enter=w=>stage.enemy.enter(w);
 
 export class Mind extends Foe{
