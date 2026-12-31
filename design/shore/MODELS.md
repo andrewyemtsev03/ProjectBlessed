@@ -1,6 +1,6 @@
 # The shore's dinosaurs: the bodies
 
-One is made, as the sample: the **Carrion runner**. Surf stalker, Cliff flyer, Tyrant and Club-tail wait for the owner's word on it.
+The **Carrion runner** is made and approved; the owner wanted it bigger. The **Cliff flyer** and the **Surf stalker** are made, and stand at the upper end of their sizes for that reason. How big an animal stands in the game is set in one place: `SIZE` in `game/vista/assets/shore/foes/body.js`.
 
 ## Carrion runner
 
@@ -8,11 +8,11 @@ One is made, as the sample: the **Carrion runner**. Surf stalker, Cliff flyer, T
 
 | | |
 |---|---|
-| Size | 2.20 m nose to tail, back at the hip about .79 m, head .93 m at rest and 1.28 m raised (`guard`), .31 m wide. As `DINOSAURS.md` section 2 asks: 2.2, 0.8, 1.3 |
+| Size in the game | **1.3 times the file: 2.86 m nose to tail, back at the hip 1.03 m, head 1.21 m at rest and 1.66 m raised (`guard`), .41 m wide.** The file itself is 2.20 m long and .79 m high |
 | Triangles | `runner` 16,500 near; `runner_low` 5,000 far and for the shadow, on the same corners |
 | Pictures | one set, 2048, WebP: colour, normal, occlusion + roughness |
 | Bones | 42 and `root`; no clips |
-| On the screen | 80 to 230 pixels long at the game's camera, 1080p; about 210 from the side |
+| On the screen | 100 to 300 pixels long at the game's camera, 1080p |
 
 ### Bones
 
@@ -42,6 +42,7 @@ A pack shares corners, weights and pictures. Each animal still gets a material a
 
 ### For the animator
 
+- Turns need no change for the size. A clip that moves `Hips` in the file's metres is multiplied by `b.size`; the metres in the table below are the file's.
 - Folding the legs lifts the feet: lower `Hips` by as much. For a deep feed lower the hips and leave the neck its curve.
 - Tried for the clips of `DINOSAURS.md` section 3, all in `poses.json`, and the skin holds in all of them:
 
@@ -59,19 +60,79 @@ A pack shares corners, weights and pictures. Each animal still gets a material a
 - Past these poses the fold between flank and thigh gives first.
 - No eyelids, no lips; all toes of a foot move together, and all fingers of a hand; plain linear blending.
 
+## Cliff flyer
+
+`game/vista/assets/shore/foes/flyer/flyer.glb`, 3.5 MB. The file rests **spread in the air**, belly .33 m over the origin, nose +Z, legs trailing: on the ground it must be posed (`stalk`, `perch`).
+
+| | |
+|---|---|
+| Size in the game | **1.25 times the file: wings 6.35 m across, 3.2 m from beak to trailing toes; crest at 1.76 m stalking, 2.0 m perched, 2.29 m rearing** |
+| Triangles | `flyer` 19,996 near; `flyer_low` 6,000 far, on the same corners |
+| Pictures | one set, 2048, WebP |
+| Bones | 55 and `root`; no clips. Sixteen of them (`Web0`..`Web7`, both sides) lay themselves |
+
+**Bones.** `Hips` > `Spine` > `Spine1` > `Spine2` > `Neck` > `Neck1` > `Neck2` > `Head` > `Jaw` > `Tongue` > `Tongue1`; `Breath`; `Tail`. The wing: `LeftShoulder` > `LeftArm` > `LeftForeArm` > `LeftHand` (the wrist it walks on) > `LeftFingers` (the three claws) and `LeftWing1` > `LeftWing2` > `LeftWing3` (the long finger). `LeftUpLeg` > `LeftLeg` > `LeftFoot` > `LeftToeBase` > `LeftToeEnd`.
+
+**The skin of the wings is not animated.** `b.step()` spreads its ribs between body, hind leg and long finger, wherever the bones have gone, and folds it in pleats when the wing shuts. `b.wing.belly` (radians, + up) fills it with wind: .10 to .25 in a glide, back and forth in a flap. `b.wing.pleat` is how deep the folds go. Never turn a `Web` bone.
+
+- The elbow must point **outward** in every folded pose (`[1,.25,-.1]` in `reach`): turned back, the arm crosses its own skin.
+- `reach` in `stage.mjs` sets a wing from where wrist, elbow, finger and skin should point; `plant` sets the hind feet. Both can be taken over for the clips.
+- Points: `nose mouth jawtip throat chest back crest tailtip handL handR wingL wingR footL footR`.
+
+| Pose (`flyer/poses.json`) | For |
+|---|---|
+| `stalk` | `stalk`, `notice` on the ground: on all fours, wings folded up past the elbow |
+| `perch` | `perch`, `preen`: upright, wings like a torn tent |
+| `stab_wind` | `stab_wind`, `stab`: neck drawn back over the shoulders |
+| `glide` | `glide`, `circle`, the top of a flap |
+| `dive` | `dive_wind`, `dive`: wings folded to a dart |
+| `rear` | the wing blow: up on its hind legs, both wings wide |
+| `fall` | thrown and struck out of the air: everything slack |
+
+At a flat, near view from the ground the inside of a folded wing can catch pale light; from the game's camera it does not show.
+
+## Surf stalker
+
+`game/vista/assets/shore/foes/stalker/stalker.glb`, 4.2 MB. Stands on straight legs in the file, nose +Z.
+
+| | |
+|---|---|
+| Size in the game | **1.1 times the file: 6.39 m nose to tail, 1.16 m wide; walking the back at about 1.5 m and the sail at 2.17 m; pressed flat with the sail down 1.35 m** |
+| Triangles | `stalker` 30,000 near, a third of them the head; `stalker_low` 9,000 far, on the same corners |
+| Pictures | one set, 2048, WebP |
+| Bones | 43 and `root`; no clips |
+| On the screen | 285 to 550 pixels long at the game's camera, 1080p |
+
+**Bones.** `Hips` > `Spine` > `Spine1` > `Spine2` > `Spine3` > `Neck` > `Neck1` > `Neck2` > `Head` > `Jaw` (the tongue is grown to it, as a crocodile's is); `Breath` on `Spine1`; `Tail1`..`Tail8`; `LeftShoulder` > `LeftArm` > `LeftForeArm` > `LeftHand` > `LeftFingers`; `LeftUpLeg` > `LeftLeg` > `LeftFoot` > `LeftToeBase`. **`Sail1`..`Sail6`**, front to back, each on the part of the spine under it: all turned to -60..-76° round X the sail lies down on the back, turned round Z it leans or sinks to the side.
+
+- The mouth is shut at 0, 22° is the sculpt's own, **40° open to the hinge**.
+- The legs are straight at rest and the body is meant to hang lower, elbows and knees out: hips .17 m down to walk, .24 to snap, .50 for the surge, .585 with the belly on the sand (file's metres; times `b.size`). `four:[dy,dz,{FL,FR,HL,HR}]` in a pose does it: `four` in `stage.mjs` places every foot flat and solves elbow and knee; it can be taken over for the clips.
+- Floating, the waterline lies 1.22 m above its feet: eyes, nostrils, ridge and sail stay out. **In .4 m of water it cannot hide**: lying on its belly there most of the back shows. For `sink` and `float` the place needs a trough of about 1 m, or it has to sink into the bottom a little.
+- Points: `nose mouth jawtip throat chest back sail tailtip handL handR footL footR`.
+
+| Pose (`stalker/poses.json`) | For |
+|---|---|
+| `walk` | `walk`, `wade`, `rush_sand` |
+| `bask` | `bask`, `hiss`: belly on the sand, jaws open |
+| `float` | `float`, `swim`, `sink`: legs laid back, tail in a wave |
+| `snap_wind` | `snap_wind_l`, mirrored `_r`: neck wound about 70° to one side, jaws to the hinge |
+| `surge` | `surge_wind`, `surge`: flat, sail folded |
+| `slap_wind` | `slap_wind`, `slap`: tail up and bent aside |
+| `toppled` | `toppled`, `die_water`: belly up |
+
 ## Tripo, so far
 
 | | Count |
 |---|---|
-| Generations | **1** (two pictures to model, HD v3.5) |
-| Exports | **1** (GLB) |
+| Generations | **3** (runner, flyer, stalker; each two pictures to model, HD v3.5) |
+| Exports | **3** (GLB) |
 | Retextures, rigs | 0 |
 
-The tool does not say what they cost in credits. Two pictures (right side, front) were painted with ChatGPT after the approved sheet. The raw sculpt is kept outside the project: `A:/ProjectBlessed/tmp/agent160/raw/runner-tripo.glb`, 168,878 triangles. Bones, weights, scales, blood and eye are our own, made by the scripts in `tools/vista/shore-foes/`; the numbers in the file names are the order.
+The tool does not say what they cost in credits. Two pictures for each (right side and front; for the flyer right side and from above) were painted with ChatGPT after the approved sheet. The raw sculpt is kept outside the project: `A:/ProjectBlessed/tmp/agent160/raw/`, `runner-`, `flyer-` and `stalker-tripo.glb`. Bones, weights, scales, blood and eye are our own, made by the scripts in `tools/vista/shore-foes/`; the numbers in the file names are the order.
 
 ## Sizes for the next four (`DINOSAURS.md`, section 2)
 
-Surf stalker 5.5 m long, back 1.5, sail 2.3. Cliff flyer 2.4 m, crest 1.9 on all fours, wings 5 across. Tyrant 11 m, back 4.6. Club-tail 8 m, back 2.6, spikes 3.0, club 1.0 thick.
+Surf stalker and Cliff flyer: made, see above. Tyrant 11 m, back 4.6. Club-tail 8 m, back 2.6, spikes 3.0, club 1.0 thick.
 
 ## What I would do differently for the next four
 
