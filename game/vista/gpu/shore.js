@@ -43,10 +43,10 @@ export class Shore{
  eye(){this.sun.fit();return this.sun.A}
  start(){if(this.w.subject)this.known(this.w.subject.root);this.sea?.start()}
  // whoever moves here is told to the light by a mark on his surfaces, so that sunlit sand and sky light him finely (wgsl/shore-fill.wgsl). k: how much of it he takes. An enemy says it once, when he comes in
- known(root,k=1){root.traverse(m=>{const M=m.material;if(!m.isMesh||!M?.again||M.userData.known)return;M.userData.known=true;const p=M.userData.o.paint;M.again({paint:c=>{p?.(c);c.cover.assign(k)}})})}
+ known(root,k=1){root.traverse(m=>{const M=m.material;if(!m.isMesh||!M?.again||M.userData.known)return;M.userData.known=true;const p=M.userData.o.paint;M.again({paint:c=>{p?.(c);c.cover.assign(k)}})});this.sea?.wake.joins(root)}
  step(dt,t){const s=this.w.subject;{const q=this.was??={x:s?.p.x||0,z:s?.p.z||0};if(s)this.sun.follow(s.p);if(s&&dt>0){let vx=(s.p.x-q.x)/dt,vz=(s.p.z-q.z)/dt;if(Math.hypot(vx,vz)>14)vx=vz=0;const k=1-Math.exp(-dt*16);this.vx+=(vx-this.vx)*k;this.vz+=(vz-this.vz)*k;this.speed=Math.hypot(this.vx,this.vz);q.x=s.p.x;q.z=s.p.z}}
   this.w.weather.step(dt,t);this.open.step(dt);this.sea?.step(dt,t);this.plants.step(dt,t);if(this.w.clock.to!==null)this.jump=.7;else if(this.jump>0)this.jump-=dt;this.w.probes.haste=this.jump>0?2.5:1}
- before(e){this.open.before(e);this.plants?.cull(e)}
+ before(e){this.open.before(e);this.plants?.cull(e);this.sea?.before(e)}
  late(e){this.sun.draw(e)}
  // the leaves go into the five pictures before the ground does (gpu/pipeline.js)
  grow(e,pipe){this.pipe=pipe;this.plants.grow(e,pipe)}
