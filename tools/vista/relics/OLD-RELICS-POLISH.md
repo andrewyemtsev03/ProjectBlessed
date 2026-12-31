@@ -38,10 +38,22 @@ Played with real keys (`old-relics.mjs`, demo bag, Q) from the game camera, Medi
 | 1 | The Hand's water was a black well: the shrine's bridge went dark, the Court got a hard-edged blue sheet with blocky "foam" (the sun on waves too fine for it) | A thin film (`relic-at.wgsl`, `relic-flood.wgsl`: `thin`): one sees what it lies on, darker; where little light falls it takes less. It runs out to nothing at its edge and falls apart into puddles as it drains. Foam is drawn as lace (`lace`), lit by the place (`falls`). The wet ground is dry in 1.2 s instead of 2.6 |
 | 2 | Arms stood before him and before those they held | Where an arm is SEEN to come out moves aside if it would hide him or his foe (`js/relic-hand.js` `settle`; whom it holds, when and for how much is as before). Forearm and upper arm thin out over an enemy (`gpu/relic-hand.js` `over`); the hand on him stays whole. Not for the serpent, who is larger than any arm |
 | 3 | The Thorn-iron's swing left a flat orange band | `edge.wgsl` `iron`: threads of hot light, soft at both sides, yellow only right behind the iron, torn as they cool. Embers fly off (`js/thorn-cleave.js` `embers`). The charge is untouched |
-| 4 | The Ember step left hundreds of gold dots for some 3 s | `gpu/ember-step.js`, `ember-step.wgsl`: one body of flame and thin smoke along the way, .95 s |
+| 4 | The Ember step left hundreds of gold dots for some 3 s; the short lick of flame that came after them was too weak | Rebuilt whole, see "The Ember step" below |
 
 The burning field keeps the old, deep water exactly (`A.d.w`): it is the only ploughed ground. Before, the Court and the sundial were taken for ploughed ground too.
 
-The rules still burn whoever walks into the Ember step's way for 2.8 s (`weapons.json`); after .95 s that is no longer to be seen on the ground, only on whoever burns.
+### The Ember step
+`gpu/ember-step.js` listens to the fight and changes no rule. It burns while the rules' own fire burns (`fire.left`) and is out .55 s later.
+
+| File in `wgsl/` | What |
+|---|---|
+| `ember-at` | the box of cells along the way and how the fire is dealt out along it; flame, ground and light all read it |
+| `ember-move` | one step of the gas: himself tearing through, the bursts where he goes and comes out, the burning ground, steam, whoever stands in it. Pressure comes from `pair-*` |
+| `ember-fire` | what is seen of it, on half the pixels each way. Thinner before the hero |
+| `ember-body` | his own body, copied off the card, left behind three times, burning |
+| `ember-ground` | `soot`: snow to slush, sand black, stone sooted; the fire's light; in water the reflection, looked up in the same gas |
+| `ember-bits` | a few embers |
+
+What lies on the ground in each place stands in `LIES` (snow, sand, water, how much of it boils); a new place needs a line there, or it is plain stone. `ember-film.mjs` films it, one scene to a browser.
 
 `trails.mjs thorn|ember <enemy>` takes the stills; `old-relics.mjs` can now leave him where he stands (`--far 0`) or put him somewhere (`--stand x,z`; `1.5,3` is the shrine's bridge).

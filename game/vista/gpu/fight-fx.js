@@ -47,15 +47,15 @@ class Show extends O.FX{
   /* what the original sets up for WebGL ends in things nobody draws */world=Object.create(w,{weather:{value:{scene:none,u:{uOut:{value:null}}}},flame:{value:none}});super(Object.create(f,{V:{value:{world,pipe:{G:{},t:{},p:{haze:{to(){}}},mark(){}},rig:f.V.rig,ear:f.V.ear}}}),stage);
   this.f=f;this.world=w;for(const l of w.lamps)if(l.fight==='foe'&&MIST[stage.who])l.mist=MIST[stage.who];this.pipe=pipe;this.g=new Grains(w);w.foe=stage.enemy.root;w.fx=this;w.frost?.follow(f);this.ef=new Float32Array(64*2*8);this.edge.arc=null;/* weapons.json: glow.arc, set by whoever swings (weapons-fight.js) */this.pair=new Pairs(this);this.maps()}
  // js/weapons-plain.js asks: is there a picture for the moves of both his hands? Then it makes only their sounds
- pairs(A){if(A.F!==this.f)return false;this.pair.listen(A);this.world.stomp?.listen(A);return true}
- // js/weapons-plain.js: a way burns (the Ember step)
- steps(fire){this.world.ember?.lit(fire,this.pair)}
+ pairs(A){if(A.F!==this.f)return false;this.pair.listen(A);this.world.stomp?.listen(A);this.world.ember?.listen(A,this);return true}
+ // js/weapons-plain.js asks: is there a picture for the Ember step? (gpu/ember-step.js, which listens by itself)
+ steps(){}
  // js/weapons-skills.js: the rules of the relic whose hands come out of the ground (js/relic-hand.js)
  hands(H){this.world.relicHand?.follow(H)}
- update(raw,dt){super.update(raw,dt);this.pair.step(raw,dt)}
+ update(raw,dt){super.update(raw,dt);this.pair.step(raw,dt);this.world.ember?.step(raw)}
  setLamps(){super.setLamps();this.pair?.lamps()}
  clear(){super.clear();this.pair?.clear();this.world?.frost?.clear();this.world?.ember?.clear()}
- seen(e){this.pair.look(e);this.world.frost?.look(e)}get sudden(){return this.pair?.sudden||0}
+ seen(e){this.pair.look(e);this.world.ember?.look(e);this.world.frost?.look(e)}get sudden(){return this.pair?.sudden||this.world?.ember?.sudden||0}
  // numbers of js/fight-fx.js into the block all shaders read
  maps(){const u=this.blast.u,F=frame,E=F.uRing.value.elements,K=F.uRingK.value.elements,w=this.world,lf=w.g.lampF,lu=w.g.lampU;let n=0;for(let i=0;i<4;i++){u.uRing.value[i].toArray(E,i*4);u.uRingK.value[i].toArray(K,i*4);if(K[i*4]>0)n++;const t=w.tolls?.[i];if(t){t.live=K[i*4]>0&&!!t.tiles;t.p.set(E[i*4],E[i*4+1]+.75,E[i*4+2]);const o=t.i*24,T=t.tiles;lf[o]=t.p.x;lf[o+1]=t.p.y;lf[o+2]=t.p.z;lf[o+7]=t.range;if(T)lu.set([T[0],T[1],T[2],t.live?1:0],o+16);lf.set([t.near,t.range,T?T[3]:1,0],o+20)}}if(w.tolls)w.g.d.queue.writeBuffer(w.g.lampB,32*96,lf,32*24,48);
   for(const k of ['uTell','uTellP','uBand','uBandK','uMark','uMarkA','uMarkB','uEye','uEyeK','uPulseK','uSplit'])F[k].value.copy(u[k].value);F.uPulseA.value.copy(u.uPulse.value[0]);F.uPulseB.value.copy(u.uPulse.value[1]);F.uBlow.value.copy(u.uStun.value);F.uFx.value.set(u.uCeil.value,n,n&&w.tolls?w.tolls[0].i:-1,this.unit);const N=O.SEE,a=F.uSeeA.value.copy(N.uSeeA.value),b=F.uSeeB.value.copy(N.uSeeB.value);a.y=1-a.y;b.y=1-b.y;b.w=F.uV.value.elements[6];F.uSee.value.set(N.props.value,N.foe.value,N.uSeeF.value,N.uSeeB.value.w)}
@@ -67,7 +67,7 @@ class Show extends O.FX{
   if(t&&T.s){T.sim.w.x+=T.shove.x;T.sim.w.z+=T.shove.z;T.shove.multiplyScalar(Math.exp(-dt*7))}
   this.maps()}
  /* ---- called by the renderer ---- */
- move(e){this.g.move(e);this.pair.move(e);const m=this.edge.m;if(this.bladeOn=m.visible){const a=this.edge.a.array,b=this.edge.b.array,f=this.ef,c=this.edge.arc;for(let i=0;i<128;i++){const o=i*8,j=i*3;f[o]=a[j];f[o+1]=a[j+1];f[o+2]=a[j+2];f[o+3]=b[j];f[o+4]=b[j+2];f[o+5]=b[j+1];f[o+6]=c?c[i&1?2:0]:0;f[o+7]=c&&!(i&1)?c[1]:0}this.world.g.d.queue.writeBuffer(this.world.fight.edge,0,f)}}
+ move(e){this.g.move(e);this.pair.move(e);this.world.ember?.move(e);const m=this.edge.m;if(this.bladeOn=m.visible){const a=this.edge.a.array,b=this.edge.b.array,f=this.ef,c=this.edge.arc;for(let i=0;i<128;i++){const o=i*8,j=i*3;f[o]=a[j];f[o+1]=a[j+1];f[o+2]=a[j+2];f[o+3]=b[j];f[o+4]=b[j+2];f[o+5]=b[j+1];f[o+6]=c?c[i&1?2:0]:0;f[o+7]=c&&!(i&1)?c[1]:0}this.world.g.d.queue.writeBuffer(this.world.fight.edge,0,f)}}
  glow(p,tD,g0,g1){this.pair.glow(p,tD,g0,g1);const q=this.g.B;if(!(this.g.hot>0))return;this.world.fight.glow.use(p,{S:q.S,K:q.K,tD,g0,g1});p.draw(6,q.n/3|0)}
  blade(p,tD){if(!this.bladeOn)return;const F=this.world.fight;F.blade.use(p,{S:F.edge,tD});p.draw(63*6)}
  draw(p,tD,g0,g1){const F=this.world.fight;for(const [q,k] of [[this.g.P,F.puff],[this.g.B,F.bit]])if(q.live){k.use(p,{S:q.S,K:q.K,tD,g0,g1});p.draw(6,q.n)}}
