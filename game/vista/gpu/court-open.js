@@ -3,20 +3,16 @@
 // How it opens: material.js cuts what is painted with surface({see:'place'}) grain by grain in the shape of wgsl/see.wgsl (torn, and the tear stays with the ground), and wgsl/see-join.wgsl makes a wall that really thins out of the grains. js/place-court.js and js/place-glassworks.js say which files may open: never the ground.
 // o: narrow, wide  half its width in metres: behind a wagon, and under a roof, where one wants to see where he is going (the same number twice: it never widens)   foe  an enemy next to him gets an opening of his own when he is hidden
 import * as THREE from 'three';import {frame} from './frame.js';
-export const FILES=['court-seen','see','see-join','see-depth'];
+export const FILES=['court-seen'];
 const V=new THREE.Vector3(),W=new THREE.Vector3(),IN=8,OUT=2.3,HOLD=.30;// how fast it opens and closes (1/s), and how long it waits before it closes: between two posts it stays open
 const ON=[.25,.95,1.6],RING=[...Array(8)].map((_,i)=>[Math.cos(i*Math.PI/4)*1.7,Math.sin(i*Math.PI/4)*1.7]);// where on him, how high; and round him
 const SIDE=[[-.30,.35],[.30,.35],[-.32,.85],[.32,.85],[-.28,1.3],[.28,1.3],[0,.60],[0,1.75]];// where no roof is asked for: across him, as the camera sees him, how high
 const cl=x=>Math.min(1,Math.max(0,x));
 export class Open{
- constructor(world,cloths=[],o={}){const g=world.g;this.w=world;this.narrow=o.narrow??.80;this.broad=o.wide??2.9;this.two=!!o.foe;this.k=0;this.wide=0;this.dim=0;this.cut=null;this.me=0;this.ring=0;this.soon=0;this.held=0;/* the enemy */this.him=0;this.hk=0;this.hheld=0;this.last=null;this.go=[0,0];this.kern=g.kernel('is he hidden',['court-seen']);this.mend=g.kernel('air, a wall open',['see-join']);this.tidy=g.draw('distance, a wall open',['see-depth'],{targets:[],depth:'depth32float',compare:'always'});this.a=new Float32Array(64);this.A=g.buf('hidden, asked',256,GPUBufferUsage.UNIFORM);this.o=g.storage('hidden, told',new Float32Array(16),GPUBufferUsage.COPY_SRC);this.back=[0,1,2,3].map(()=>({b:g.d.createBuffer({size:64,usage:GPUBufferUsage.MAP_READ|GPUBufferUsage.COPY_DST}),busy:false}));
+ constructor(world,cloths=[],o={}){const g=world.g;this.w=world;this.narrow=o.narrow??.80;this.broad=o.wide??2.9;this.two=!!o.foe;this.k=0;this.wide=0;this.dim=0;this.cut=null;this.me=0;this.ring=0;this.soon=0;this.held=0;/* the enemy */this.him=0;this.hk=0;this.hheld=0;this.last=null;this.go=[0,0];this.kern=g.kernel('is he hidden',['court-seen']);this.a=new Float32Array(64);this.A=g.buf('hidden, asked',256,GPUBufferUsage.UNIFORM);this.o=g.storage('hidden, told',new Float32Array(16),GPUBufferUsage.COPY_SRC);this.back=[0,1,2,3].map(()=>({b:g.d.createBuffer({size:64,usage:GPUBufferUsage.MAP_READ|GPUBufferUsage.COPY_DST}),busy:false}));
   /* cloth is not in the light copy: where it hangs */this.rags=cloths.map(c=>{c.geometry.computeBoundingBox();return c.geometry.boundingBox.clone().expandByScalar(.12)});this.ray=new THREE.Ray()}
- // the pass that lays the air over the picture (pipeline.js), while something is open
- get join(){return this.k>0||this.hk>0?this.mend:null}
- // the clear distances the mend writes, as large as the picture
- get far(){const g=this.w.g,r=frame.uRes.value,t=this.z;if(t?.width!==r.x||t.height!==r.y){t?.destroy();this.z=g.tex('distance, a wall open',r.x,r.y,'r32float')}return this.z}
- // after the temporal pass: what is drawn from now on asks clear distances
- settle(e,pipe){if(!this.join)return;const g=this.w.g,s=g.pass(e,'distance, a wall open',[],{depth:g.view(pipe.gD),load:true});this.tidy.use(s,{tC:this.far});s.draw(6,2);s.end()}
+ // the soft edge of it: see-fade.js
+ get on(){return this.k>0||this.hk>0}
  // an enemy within a few steps: the middle of him, how high, half his width as the camera sees him
  other(p){const b=this.two&&this.w.fx?.f?.him?.bulk?.();if(!b?.alive||!b.parts.length)return null;const P=b.parts,E=frame.uV.value.elements,x=P.reduce((s,q)=>s+q.x,0)/P.length,z=P.reduce((s,q)=>s+q.z,0)/P.length,d=Math.hypot(x-p.x,z-p.z);if(d>7)return null;const y=Math.min(...P.map(q=>q.y)),h=Math.max(...P.map(q=>q.y+q.h))-y,r=Math.max(...P.map(q=>Math.abs((q.x-x)*E[0]+(q.z-z)*E[8])+q.r));return{x,y,z,h,r,d,near:cl((7-d)/1.5)}}
  // once in every picture, before it is drawn
@@ -34,5 +30,5 @@ export class Open{
   D.z=this.k;N.set(p.x*R[0]+p.y*R[4]+p.z*R[8],-(p.x*R[1]+p.y*R[5]+p.z*R[9]),1/tall(A.w),(this.narrow+(this.broad-this.narrow)*this.wide)*tall(A.w));
   /* an enemy beside him, some of whom is hidden */const f=this.two?this.other(p):null;if(this.him>0)this.hheld=HOLD;else this.hheld=Math.max(0,this.hheld-dt);/* right beside him the two are one: else the end of a beam would hang between them by itself */this.hk=ease(this.hk,f&&(this.hheld>0||to&&f.d<4)?f.near:0);
   if(f&&this.hk>0){at(f.x,f.y+f.h*.16,f.z,C);at(f.x,f.y+f.h*.78,f.z,D);C.w=deep(f.x,f.y+.55,f.z);C.z=Math.min(1.5,f.r*.55+.55)*tall(C.w)}D.w=this.hk;F.uSeeG.value=f?this.k*this.hk*cl((4.6-f.d)/1.2):0;
-  /* while nothing opens, walls hide what lies behind them from the painter as before (Lod.behind) */const on=!!this.join;if(on!==this.cut&&w.lod){this.cut=on;for(const q of w.lod.far){const o=q.f.material.userData.o;if(o.see==='place'){q.whole??=!(o.drift||o.cut||o.ice||o.sway||q.f.material.side!==THREE.FrontSide);if(q.whole)q.soft=on}}}}
+  /* while nothing opens, walls hide what lies behind them from the painter as before (Lod.behind) */const on=this.on;if(on!==this.cut&&w.lod){this.cut=on;for(const q of w.lod.far){const o=q.f.material.userData.o;if(o.see==='place'){q.whole??=!(o.drift||o.cut||o.ice||o.sway||q.f.material.side!==THREE.FrontSide);if(q.whole)q.soft=on}}}}
 }

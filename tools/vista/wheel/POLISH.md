@@ -25,7 +25,7 @@ Animation and effects only. Film, before left and after right: `broken-wheels-be
 2. **The lane** is two ruts that burn into the ground toward the hero, exactly as wide and as long as the rule, with a scorched round end. It lies on snow, stone and steps, on nothing that stands, and is gone a quarter of a second after he has passed. (`shots/after-lane.jpg`)
 3. **The pack** has the same mark as one narrow scorched furrow with an ember in it: dark in the sun, glowing in the shade, one for each that comes, so two at once cross under the hero's feet. Along it the loose sand hops. (`shots/after-pair.jpg`, `shots/after-ram.jpg`)
 4. **Death.** The blow throws him over, heavy, onto ground if there is any; he comes down in the picture, his iron hoop springs off, and he burns to ash where he lies. Over the edge he falls into the crevasse. (`shots/after-death.jpg`)
-5. **Snow and sand** fly low, small and thin, with many heavy grains, and are gone within the second. (`shots/after-snow.jpg`)
+5. **Snow and sand** fly low, small and thin, with many heavy grains, and are gone within the second. (Only the dust of a small one's last blow is as it was: he flies out of it before he breaks.) (`shots/after-snow.jpg`)
 6. **Weight** (`game/vista/js/wheel-weight.js`): a blow leans them and they sway themselves upright again; the rider is thrown against the spokes; lying, a side of the wheel jumps and slaps down. Starts and stops push them back or on, they come round instead of being turned, and roll over a step instead of standing on it. When the rim meets the hero there is an impact.
 7. Not touched: Court, bridge, sounds, health, damage, times, reach.
 

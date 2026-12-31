@@ -4,7 +4,7 @@
 //  blade   the strip that Edge works out, drawn here
 // gpu-fight.html hands this file to everybody who asks for js/fight-fx.js, and hands that one only to us.
 import * as THREE from 'three';import * as O from '../js/fight-fx.js';import {frame,TIERS} from './frame.js';import {stage} from '../js/fight-cast.js';import {wet} from './lady-fx.js';import {rolls,ruts} from './wheel-fx.js';import {Pairs,make} from './pair-fx.js';import {RelicHand} from './relic-hand.js';
-import {Stomp} from './relic-stomp.js';import {FrostBind} from './frost-bind.js';
+import {Stomp} from './relic-stomp.js';import {FrostBind} from './frost-bind.js';import {EmberStep} from './ember-step.js';
 export * from '../js/fight-fx.js';/* whatever stands there and not here goes through as it is */
 const T='rgba16float',U=globalThis.GPUBufferUsage,V3=(...a)=>new THREE.Vector3(...a),V4=(...a)=>new THREE.Vector4(...a);
 // In a fight High draws at nine tenths of the screen and the frames are added up to its full size (wgsl/taa.wgsl): the same picture for a tenth less on the card. ?full draws every pixel. gpu.html and the viewer always do
@@ -20,6 +20,7 @@ export const ready=w=>{if(stage.enemy)w.bends(stage.enemy);w.dress();/* whoever 
   puff:g.draw('clouds',['grain'],{vs:'vPuff',fs:'fPuff',targets:[T],blend:'over'}),bit:g.draw('grains',['grain'],{vs:'vBit',fs:'fBit',targets:[T],blend:'add'}),glow:g.draw('spark light',['grain'],{vs:'vGlow',fs:'fGlow',targets:[T],blend:'add'}),blade:g.draw('blade',['edge'],{targets:[T],blend:'over'})};
  /* the relic that freezes whoever stands before him */(w.wait??=[]).push((w.frost=new FrostBind(w)).load());
  /* the marks of the Broken Wheels */if(ROLLS())(w.wait??=[]).push(ruts(w));
+ /* a relic: the way he stepped burns */(w.wait??=[]).push((w.ember=new EmberStep(w)).load());
  /* a relic: the ground breaks under his foot */(w.wait??=[]).push(Stomp.load(w).then(s=>{w.stomp=s}));
  // how high everything stands, seen from above. The rules (fight.js, Arena) read it from the renderer, rows from far to near and four numbers a point
  const m=g.d.createBuffer({size:N*N*4,usage:U.MAP_READ|U.COPY_DST}),e=g.d.createCommandEncoder();e.copyTextureToBuffer({texture:w.shadows.roofG},{buffer:m,bytesPerRow:N*4},[N,N]);g.d.queue.submit([e.finish()]);
@@ -47,15 +48,17 @@ class Show extends O.FX{
   this.f=f;this.world=w;for(const l of w.lamps)if(l.fight==='foe'&&MIST[stage.who])l.mist=MIST[stage.who];this.pipe=pipe;this.g=new Grains(w);w.foe=stage.enemy.root;w.fx=this;w.frost?.follow(f);this.ef=new Float32Array(64*2*8);this.edge.arc=null;/* weapons.json: glow.arc, set by whoever swings (weapons-fight.js) */this.pair=new Pairs(this);this.maps()}
  // js/weapons-plain.js asks: is there a picture for the moves of both his hands? Then it makes only their sounds
  pairs(A){if(A.F!==this.f)return false;this.pair.listen(A);this.world.stomp?.listen(A);return true}
+ // js/weapons-plain.js: a way burns (the Ember step)
+ steps(fire){this.world.ember?.lit(fire,this.pair)}
  // js/weapons-skills.js: the rules of the relic whose hands come out of the ground (js/relic-hand.js)
  hands(H){this.world.relicHand?.follow(H)}
  update(raw,dt){super.update(raw,dt);this.pair.step(raw,dt)}
  setLamps(){super.setLamps();this.pair?.lamps()}
- clear(){super.clear();this.pair?.clear();this.world?.frost?.clear()}
+ clear(){super.clear();this.pair?.clear();this.world?.frost?.clear();this.world?.ember?.clear()}
  seen(e){this.pair.look(e);this.world.frost?.look(e)}get sudden(){return this.pair?.sudden||0}
  // numbers of js/fight-fx.js into the block all shaders read
  maps(){const u=this.blast.u,F=frame,E=F.uRing.value.elements,K=F.uRingK.value.elements,w=this.world,lf=w.g.lampF,lu=w.g.lampU;let n=0;for(let i=0;i<4;i++){u.uRing.value[i].toArray(E,i*4);u.uRingK.value[i].toArray(K,i*4);if(K[i*4]>0)n++;const t=w.tolls?.[i];if(t){t.live=K[i*4]>0&&!!t.tiles;t.p.set(E[i*4],E[i*4+1]+.75,E[i*4+2]);const o=t.i*24,T=t.tiles;lf[o]=t.p.x;lf[o+1]=t.p.y;lf[o+2]=t.p.z;lf[o+7]=t.range;if(T)lu.set([T[0],T[1],T[2],t.live?1:0],o+16);lf.set([t.near,t.range,T?T[3]:1,0],o+20)}}if(w.tolls)w.g.d.queue.writeBuffer(w.g.lampB,32*96,lf,32*24,48);
-  for(const k of ['uTell','uTellP','uBand','uBandK','uMark','uMarkA','uMarkB','uEye','uEyeK','uPulseK','uSplit'])F[k].value.copy(u[k].value);F.uPulseA.value.copy(u.uPulse.value[0]);F.uPulseB.value.copy(u.uPulse.value[1]);F.uBlow.value.copy(u.uStun.value);F.uFx.value.set(u.uCeil.value,n,n&&w.tolls?w.tolls[0].i:-1,this.unit);const N=O.SEE,a=F.uSeeA.value.copy(N.uSeeA.value),b=F.uSeeB.value.copy(N.uSeeB.value);a.y=1-a.y;b.y=1-b.y;F.uSee.value.set(N.props.value,N.foe.value,N.uSeeF.value,0)}
+  for(const k of ['uTell','uTellP','uBand','uBandK','uMark','uMarkA','uMarkB','uEye','uEyeK','uPulseK','uSplit'])F[k].value.copy(u[k].value);F.uPulseA.value.copy(u.uPulse.value[0]);F.uPulseB.value.copy(u.uPulse.value[1]);F.uBlow.value.copy(u.uStun.value);F.uFx.value.set(u.uCeil.value,n,n&&w.tolls?w.tolls[0].i:-1,this.unit);const N=O.SEE,a=F.uSeeA.value.copy(N.uSeeA.value),b=F.uSeeB.value.copy(N.uSeeB.value);a.y=1-a.y;b.y=1-b.y;b.w=F.uV.value.elements[6];F.uSee.value.set(N.props.value,N.foe.value,N.uSeeF.value,N.uSeeB.value.w)}
  // what counts as too bright on this picture against the WebGL one
  get unit(){return 1.7}
  before(dt){super.before(dt);const T=this.world.torch;if(T?.lv){T.shove.add(T.lv);T.lv.set(0,0,0)}}

@@ -1,12 +1,15 @@
 //#use common
 // The Still Heart (frost_bind): who is frozen, how far the ice on him has grown, and the breath that ran over the ground. Written every frame by frost-bind.js
-struct Foe{at:vec4f,t:vec4f,d:vec4f,s:vec4f,m:vec4f,b:vec4f,h:vec4f}// where he stands x, base y, z, radius | height, seconds since the breath reached him, seconds since the ice let go (-1: it holds), how near it is to letting go, 2: he died in it and it bursts | which way the breath came from x,z, body he shares with others, busy | where he is on the screen, in pixels of the finished picture | how far he has moved since he froze, size of what grows on him | the blow that broke the ice: which way x,z, how hard, 1: he died in it | where it met him, how thick his ice is in metres
+struct Foe{at:vec4f,t:vec4f,d:vec4f,s:vec4f,m:vec4f,b:vec4f,h:vec4f}// where he stands x, base y, z, radius | height, seconds since the breath reached him, seconds since the ice let go (-1: it holds), how near it is to letting go, 2: he died in it and it bursts | which way the breath came from x,z, body he shares with others, busy | where he is on the screen, in pixels of the finished picture | how far he has moved since he froze, size of what grows on him | the blow that broke the ice: which way x,z, how hard (a dagger .6, the longsword 1, a hammer 1.6 and more), how many seconds he stands cracked before he flies apart (0: he has not died in it) | where it met him, how thick his ice is in metres
 struct Frost{w:vec4f,v:vec4f,k:vec4f,c:array<vec4f,8>,o:vec4f,f:array<Foe,16>,e:vec4f}// the breath: from x,y,z, which way | its age, how far it reaches, half its angle, 1: there is one | time, step, width of the map, 1: under the sun | how far each of 32 rays gets | the piece of the picture that has ice in it: from x,y to x,y | the piece of the screen, 0 to 1, in which cold air can hang
 @bind var<uniform> A:Frost;
 const EACH=720u;// shards kept for each (frost-bind.js), of them
 const DUST=440u;// from here on ice dust
 const HANG=48u;// icicles for each (frost-bind.js)
-const HOLD=.055;// so long the ice stands cracked before it flies apart (frost-bind.js, fight-dead.js)
+const PUFFS=32u;// puffs of powder for each who bursts (frost-bind.js)
+fn hex(c:vec3f)->f32{let q=floor(sat3(c)*63.+.5);return 1.+q.x+q.y*64.+q.z*4096.;}// a colour in the number that says a piece was found
+fn unhex(p:f32)->vec3f{let k=u32(p-1.+.5);return vec3f(f32(k&63u),f32((k>>6u)&63u),f32((k>>12u)&63u))/63.;}
+fn sat3(c:vec3f)->vec3f{return clamp(c,vec3f(0.),vec3f(1.));}
 // frost is white, and what makes it look cold is the lamp it stands in: orange light turns white frost to the colour of bone. So its own colour is as much bluer as the place is lit by fire. In a white sun (F.uMoonCol: sun or moon, whichever is up) it is nearly white, in a red one not. b: for the firelight
 fn pale(b:vec3f)->vec3f{let sun=smoothstep(1.2,4.,F.uMoonCol.r)*smoothstep(.75,1.0,F.uMoonCol.r/max(F.uMoonCol.b,1e-3))*smoothstep(5.,2.5,F.uMoonCol.r/max(F.uMoonCol.b,1e-3));return mix(b,mix(b,vec3f(b.b),.72)*vec3f(.86,.95,1.),sun);}
 fn h31(p:vec3f)->f32{var q=fract(p*vec3f(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.x+q.y)*q.z);}
