@@ -17,12 +17,12 @@ fn cold()->vec3f{let s=F.uSkyZ*.75+F.uSkyH*.45+F.uFlake*2.2+F.uMoonCol*.10;let l
  let l0=lamps(back(vec3f(.35,.15,0.)));let l1=lamps(back(vec3f(.80,.10,0.)));o.c0=l0.c;o.c1=l1.c;o.d0=turn(l0.d);o.d1=turn(l1.d);o.s=turn(normalize(F.uMoonDir*.7+vec3f(0.,.7,0.)));return o;}
 fn ropes(u:vec3f,l:f32)->f32{return n4(u*.42+vec3f(.7,.2,.4),l).b*.62+n4(u,l).b*.27+n4(u*2.35+vec3f(.31,.17,.53),l).b*.11;}
 struct Sh{d:f32,/* how far to it */far:f32,/* behind the edge that cuts */k:f32,/* 0 the hero .. 1 its point */w:f32,/* how broad it is there */z:f32,th:f32}
-// the haft runs straight out from the hero and lags behind; from its head the blade curves forward to the point. HOOK radians (harvester-spirit.js, along: the same line)
-const HOOK=.60;const HEAD=.44;
-fn shape(p:vec3f)->Sh{let r=length(p.xy);let t=max(0.,(r-HEAD)/(1.-HEAD));let an=atan2(p.y,p.x)-HOOK*(1.-t*t);let sl=r*2.*HOOK*t/(1.-HEAD);let far=an*r/sqrt(1.+sl*sl);let bl=smoothstep(HEAD-.05,HEAD+.05,r);let w=mix(.030,.235*pow(max(1.-t,0.),.70)*(1.-.40*exp(-t*t*60.)),bl);
+// the haft runs straight out from the hero and lags behind; from its head the blade curves forward to the point. SCYTHE_HOOK radians (harvester-spirit.js, along: the same line)
+const SCYTHE_HOOK=.60;const SCYTHE_HEAD=.44;
+fn shape(p:vec3f)->Sh{let r=length(p.xy);let t=max(0.,(r-SCYTHE_HEAD)/(1.-SCYTHE_HEAD));let an=atan2(p.y,p.x)-SCYTHE_HOOK*(1.-t*t);let sl=r*2.*SCYTHE_HOOK*t/(1.-SCYTHE_HEAD);let far=an*r/sqrt(1.+sl*sl);let bl=smoothstep(SCYTHE_HEAD-.05,SCYTHE_HEAD+.05,r);let w=mix(.030,.235*pow(max(1.-t,0.),.70)*(1.-.40*exp(-t*t*60.)),bl);
  /* a blade is a wedge: nothing at its edge, stout at its back */let in_=sat(far/max(w,.004));let th=mix(.015,mix(.0030,.026*(1.-.45*t),smoothstep(0.,.6,in_)),bl);let veil=r*A.n.z*smoothstep(.10,.55,r)*smoothstep(1.,.82,r);/* and it runs out into a point */let pt=smoothstep(.80,1.,r);let a=vec2f(max(-far,far-w)+pt*pt*.007,abs(p.z));let d=length(max(a,vec2f(0.)))-th;let v=length(max(vec2f(max(-far,far-w-veil),abs(p.z)-.020*smoothstep(0.,.06,veil)),vec2f(0.)))-.004;
  return Sh(max(min(d,select(9.,v,veil>.004)),r-1.01),far,r,w,d,th);}
-fn hide(rw:vec3f,at:f32)->f32{/* never over the hero */let h=F.uDraft.xyz+vec3f(0.,.95,0.)-F.uCam;let k=dot(h,rw);var d=rw*k-h;d.y-=clamp(d.y,-.85,.75);return 1.-.97*(1.-smoothstep(.34,.72,length(d)))*step(at,k+1.2);}
+fn hide(rw:vec3f,at:f32)->f32{/* never over the hero */let h=F.uSubj.xyz+vec3f(0.,.95,0.)-F.uCam;let k=dot(h,rw);var d=rw*k-h;d.y-=clamp(d.y,-.85,.75);return 1.-.97*(1.-smoothstep(.34,.72,length(d)))*step(at,k+1.2);}
 // only every other pixel is walked, as on a chessboard: which one of the whole picture this is, and the way the eye looks through it (the rest: harvest-front.wgsl)
 fn at(p:vec4f)->vec2f{let y=i32(p.y);return vec2f(f32(i32(p.x)*2+(y&1))+.5,p.y);}
 fn way(q:vec2f)->vec3f{let n=(q/F.uRes*2.-1.)*vec2f(1.,-1.);let v=vec3f(n.x/F.uP[0].x,n.y/F.uP[1].y,-1.);return normalize(vec3f(dot(F.uV[0].xyz,v),dot(F.uV[1].xyz,v),dot(F.uV[2].xyz,v)));}
@@ -35,7 +35,7 @@ fn seen(q:vec2f,rw:vec3f)->f32{return linZ(textureLoad(tD,vec2i(q),0))/max(dot(r
   let solid=(-s.z+((h-.30)*1.1+(h1-.4)*.5)*s.th)/(.0022+s.th*.22);let veil=(h-.16-.34*b)*9.*step(s.w,s.far)+(h1-.4)*2.4-(abs(p.z)/.026)*.8-b*1.4-smoothstep(.82,.95,s.k)*7.;var f=max(solid,select(-3.,veil,A.n.z>.01&&s.far>s.w*.6))-gone*(4.+(.6-h)*9.)-smoothstep(.17,.04,s.k+(h-.35)*.10)*4.5;
   if(f>0.){let den=mix(130.,420.,sat(solid*.5))*smoothstep(0.,1.4,f);let al=1.-exp(-den*ds*len);let ld=normalize(mix(o.d0,o.d1,s.k)+1e-4);let warm=mix(o.c0,o.c1,s.k);let thin=1.-sat(f*.4);
    let g=ropes(v+vec3f(.05,.03,0.),l)-h;/* its skin catches only a thread of the lanterns and of the sky */var c=vec3f(.0016,.0013,.0024)+vec3f(.020,.017,.023)*(warm*.8+S*2.2)*thin*sat(.35+g*5.);c/=1.+luma(c)*6.;
-   /* the light of the edge, and how it runs into the blade along its strands */let on=mix(.12*smoothstep(.06,.20,s.k),1.,smoothstep(HEAD-.10,HEAD+.10,s.k));let e=max(s.far,0.);let line=exp(-e*e/.000042)*on;let run=exp(-e/mix(.016,.006,smoothstep(.7,1.,s.k)))*on*smoothstep(.30,.62,h1+.15*line);c+=((HOT*2.1+vec3f(1.1,.5,1.5)*hit)*line+(VI*1.25+HOT*.12)*run)*burn;
+   /* the light of the edge, and how it runs into the blade along its strands */let on=mix(.12*smoothstep(.06,.20,s.k),1.,smoothstep(SCYTHE_HEAD-.10,SCYTHE_HEAD+.10,s.k));let e=max(s.far,0.);let line=exp(-e*e/.000042)*on;let run=exp(-e/mix(.016,.006,smoothstep(.7,1.,s.k)))*on*smoothstep(.30,.62,h1+.15*line);c+=((HOT*2.1+vec3f(1.1,.5,1.5)*hit)*line+(VI*1.25+HOT*.12)*run)*burn;
    /* the veil still smoulders where it parts */let sm=smoothstep(.50,.24,h)*smoothstep(0.,.10,b)*smoothstep(1.,.25,b)*step(s.w,s.far);c+=(VI*.40+HOT*.05)*sm*(.10+.90*hit);
    C+=tr*al*c;Z+=tr*al*t;tr*=1.-al;}
   t+=ds*select(1.,1.8,f>2.5||f<-3.);}
