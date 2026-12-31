@@ -21,7 +21,7 @@
 //  its eyes             see to themselves (b.blink, b.lid): it blinks awake, narrows them drinking and under a blow, shuts them hunkered and dead
 import {loadFoe,SIZE} from '../assets/shore/foes/body.js';import {CLIPS,OVER} from './clubtail-clips.js';import {Pose,probe} from './clubtail-pose.js';export {CLIPS};
 const FAR=34/* metres from the camera: beyond, the form with fewer triangles */,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));let many=0;
-export async function createClubtail({assets,seed=++many}={}){return new ClubtailBody(await loadFoe({assets,kind:'clubtail'}),seed)}
+export async function createClubtail({assets,seed=++many}={}){return new ClubtailBody(await loadFoe({assets,kind:'clubtail',feel:{see:'foe'}/* he stands behind it and under it: it opens round him */}),seed)}
 export const create=createClubtail;
 export class ClubtailBody{
  constructor(b,seed=1){this.b=b;this.root=b.root;this.bones=b.bones;this.points=b.points;this.mesh=b.mesh;this.meshes=b.meshes;this.bend=b.bend;this.length=9.1*(SIZE.clubtail??1);this.height=2.8*(SIZE.clubtail??1);this.clips=[...Object.keys(CLIPS),...Object.keys(OVER)];const p=this.pose=new Pose(b.bones,probe(b.bend,Object.keys(b.bones)),seed);p.quick=.96+.08*p.rnd();this.fn=[];p.say=(n,d)=>{for(const f of this.fn)f(n,d)};this.first=true;this.at={club:[0,0,0],head:[0,0,0],body:[0,0,0],haunch:[0,0,0],tail:[0,0,0]};this.awake=p.rnd()*60;this.shut=0;this.sore=0;this.lain=0;this.update(0)}
@@ -35,7 +35,7 @@ export class ClubtailBody{
  far(on){if(on!==this.thin){this.thin=on;this.b.far(on)}}
  hide(on=true){this.root.visible=!on}
  // no clip touches a lid
- eyes(dt){const b=this.b,p=this.pose,n=p.name,k=p.k,dead=n==='die';this.awake+=dt;this.sore=Math.max(0,this.sore-dt);const w=dead?cl((k-.62)/.25):n==='hunker_in'?cl(k*2):n==='hunker'?1:n==='hunker_out'?1-cl((k-.25)*3):this.sore>0||n==='hammer'||n==='shove'?.8:n==='drink'?.35:n==='dazed'?.45:n==='circle_rest'?.4:0;this.shut+=(w-this.shut)*(1-Math.exp(-dt*(dead?5:22)));const q=dead||/^(hunker|sweep|hammer_wind|circle|shove_wind|drop_wind)/.test(n)?0/* it stares */:b.blink(this.awake);b.lid=dead&&k>.93?1:Math.max(q,this.shut)}
+ eyes(dt){const b=this.b,p=this.pose,n=p.name,k=p.k,dead=n==='die';this.awake+=dt;this.sore=Math.max(0,this.sore-dt);const w=dead?cl((k-.62)/.25):n==='hunker_in'?cl(k*2):n==='hunker'?1:n==='hunker_out'?1-cl((k-.25)*3):this.sore>0||n==='hammer'||n==='shove'?.8:n==='drink'?.35:n==='dazed'?.45:n==='circle_rest'?.4:n==='held'?.30+.25*Math.max(0,Math.sin(k*9)):n==='hammer_stuck'?.25+.5*Math.max(0,p.x.fw)*2:/^drop_(lie|up)/.test(n)?.15:/^sag/.test(n)?.45*(1-k):n==='warn'||p.g?.angry?0:/^(idle|graze|walk|turn)/.test(n)?/* at peace they hang a little, and more as it breathes out; whatever it looks at opens them */(p.to?.05:.17)+.10*Math.max(0,p.d.dip.x)+(p.did==='sighs'&&p.act?.35*Math.max(0,-p.x.br):0):0;this.shut+=(w-this.shut)*(1-Math.exp(-dt*(dead?5:22)));const q=dead||/^(hunker|sweep|hammer_wind|circle|shove_wind|drop_wind)/.test(n)?0/* it stares */:b.blink(this.awake);b.lid=dead&&k>.93?1:Math.max(q,this.shut)}
  still(){this.b.step(false)}
  reset(){this.pose.reset();this.first=true;this.lain=0;this.shut=0;this.g=null}
  update(dt){const p=this.pose,r=this.root,q=this.now??={x:0,y:0,z:0,yaw:0};q.x=r.position.x;q.y=r.position.y;q.z=r.position.z;q.yaw=r.rotation.y;this.lain=p.name==='die'&&p.over?this.lain+dt:0;if(this.lain<3)p.step(dt,q);this.eyes(dt);this.b.step(this.first);this.first=false;

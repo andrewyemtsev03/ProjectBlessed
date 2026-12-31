@@ -1,0 +1,39 @@
+// What is filmed: scenes of the yard (yard.js). make(Y) puts everybody in place, scene(t) what happens when, cam(t) the shots (null: the game's own camera on the hero, at the big ones' 20 m), len seconds. The same dice every time, so a film can be made in pieces.
+(()=>{const D=Math.PI/180,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},F=()=>FIGHT,H=()=>FIGHT.pos,X=v=>YARD.O[0]+v,Z=v=>YARD.O[1]+v;
+/* the hero is led with the player's own keys */const lead=()=>{const L={to:null,v:1,at:null};FIGHT.auto=G=>{const p=G.pos;G.shift=false;if(L.at)G.aim.set(L.at.x,1,L.at.z);if(!L.to)return[0,0];const x=L.to[0]-p.x,z=L.to[1]-p.z,d=Math.hypot(x,z);if(d<.2){L.to=null;return[0,0]}const k=L.v*Math.min(1,d/.5+.2);return[x/d*k,z/d*k]};L.roll=(x,z)=>{FIGHT.want=[x,z];FIGHT.begin('dodge')};L.look=()=>{const p=H(),a=YARD.R;if(L.to||F().state!=='free')return;const w=Math.atan2(a.x-p.x,a.z-p.z),e=Math.atan2(Math.sin(w-F().face),Math.cos(w-F().face));F().face+=e*.10};return L};
+const at=list=>{const L=[...list].sort((a,b)=>a[0]-b[0]);return t=>{while(L.length&&t>=L[0][0]-1e-6)L.shift()[1]()}};
+// where a place beside it is in the world: ahead, to its left
+const by=(f,l)=>{const a=YARD.R,s=Math.sin(a.yaw),c=Math.cos(a.yaw);return[a.x+s*f+c*l,a.z+c*f-s*l]};
+const shot=(f,l,yaw,pitch,d,fov,h)=>{const [x,z]=by(f,l);return YARD.close(x,z,YARD.R.yaw/D+yaw,pitch,d,fov,h)};
+/* held: a camera that does not turn with it */const held=(k,f)=>{const S=YARD.shots??={};return S[k]??=f()};
+window.SCENES={
+ // asleep, waking, sniffing, walking, turning both ways
+ life:{len:41,async make(Y){const h=this.h=lead(),a=Y.R;a.put(X(0),Z(0),62,'sleep');Y.hero(X(13),Z(9),-120);a.watch=()=>null;const hero=()=>H();h.at=a;
+   this.go=at([[8.5,()=>{h.to=[X(5.6),Z(4.4)];h.v=.45}],
+    [13.2,()=>a.go(function*(){a.play('wake');yield*a.wait(2.4);a.watch=hero;yield*a.wait(2.2);a.play('sniff');yield*a.wait(1.6);yield*a.wait(1.2);
+      /* it goes past him, down the beach */a.watch=()=>null;yield*a.walks(X(14),Z(6.5),2.1);yield*a.wait(1.2);yield*a.turns(a.yaw+2.3);yield*a.wait(.9);yield*a.turns(a.yaw-2.0);a.watch=hero;yield*a.wait(6)})],
+    [15.0,()=>{h.to=[X(-4.5),Z(7.5)];h.v=.7}]])},
+  scene(t){this.h.look();this.go(t)},
+  cam(t){const V=YARD.view,a=YARD.R;if(t<4)return V(X(1.2),Z(.8));if(t<9)return held('flank',()=>shot(1.0,-.6,-128,16,8.4,34,.9));if(t<13)return V(X(3.2),Z(2.2));if(t<16.6){const s=held('wake',()=>shot(2.2,.2,48,7,12.5,36,1.9));return s}if(t<18)return V(H().x*.5+a.x*.5,H().z*.5+a.z*.5);if(t<21)return held('sniff',()=>shot(3.0,-.4,-26,3,9.5,36,3.2));if(t<25){const s=shot(.6,0,-84,4,12.5,38,2.2);return s}if(t<28)return V(a.x,a.z);if(t<29.9)return held('feet',()=>shot(3.4,0,42,2,10.4,42,2.0));return t<36.2?held('turn',()=>shot(0,0,30,17,18,38,1.6)):V(a.x,a.z)}},
+ // every move at its own time, beside him; then roar, kneel, dazed and the end
+ attacks:{len:62,async make(Y){const h=this.h=lead(),a=Y.R,hero=()=>H();a.put(X(-4),Z(-2),70,'idle');Y.hero(X(1.4),Z(.2),-110);a.watch=hero;h.at=a;const me=this;
+   const step=(f,l)=>{h.to=by(f,l);h.v=1};const wound=(k,big=.6)=>{const s=Math.sin(a.yaw+k),c=Math.cos(a.yaw+k);F().wound?.(s,c,{big,dmg:1,again:true,guard:false})};
+   /* he rolls out of the way: so long after the place is fixed, to its left (1) or right (-1) */const side=k=>h.roll(Math.cos(a.yaw)*k,-Math.sin(a.yaw)*k);me.due=[];a.r.on((n,d)=>{if(n==='lock'){const w={bite2:[.20,-1],bite3:[.16,1],plough:[.30,1],run:[.42,-1],tail2:[.52,0]}[d.clip==='bite_again'?'bite3':me.m];if(w)me.due.push([YARD.t+w[0],()=>w[1]?side(w[1]):h.roll(Math.sin(a.yaw)*-1,Math.cos(a.yaw)*-1)])}if(n==='hit'){const p=H(),q=d.clip==='bite'&&!me.m?2.2:d.clip.startsWith('stamp')?1.9:d.clip==='slam'?6:0;if(Math.hypot(d.x-p.x,d.z-p.z)<q){const s=Math.sin(a.yaw),c=Math.cos(a.yaw);if(d.clip==='bite')F().wound?.(s,c,{big:1.2,dmg:1,again:true,guard:false});else F().wound?.(-c,s,{big:d.clip==='slam'?1.6:1,dmg:1,again:true,guard:false})}}});
+   /* put somewhere anew between two shots: a cut */const cut=(x,z,yaw,hf,hl)=>{a.put(X(x),Z(z),yaw,'idle');const [p,q]=by(hf,hl);Y.hero(p,q,0);h.to=null;F().face=F().turn=Math.atan2(a.x-p,a.z-q);F().hero.yaw=F().face};
+   a.go(function*(){yield*a.wait(.7);me.hits=true;/* 0.7 bite: he is caught by it; 3.1 the same from the side; then the other way, and he rolls */yield*a.does('bite_wind');yield*a.wait(.2);/* then the same from the side, twice running, and he rolls */cut(-4,-2,70,5.6,1.0);me.m='bite2';yield*a.wait(.5);yield*(function*(){a.play('bite_wind');const e=YARD.t+1.16;while(YARD.t<e-1e-6)yield;a.play('bite_again');for(const s of [.55,.30,.16,1.2]){const f=YARD.t+s;while(YARD.t<f-1e-6){a.face=s===.55?a.to(H().x,H().z):null;yield}}a.face=null})();yield*a.wait(.4);
+     me.m='plough';me.t=YARD.t;cut(-8,-3,75,8.2,0);yield*a.wait(.5);yield*a.does('plough_wind');yield*a.wait(.5);
+     me.m='stamp';me.t=YARD.t;me.hits=true;cut(0,0,40,.4,-1.5);yield*a.wait(.6);yield*a.does('stamp_wind_r',{still:true});h.to=by(3,-5);yield*a.wait(.7);
+     me.m='tail';me.t=YARD.t;cut(0,0,-40,-6.6,2.6);yield*a.wait(.5);yield*a.does('tail_wind_r',{still:true});yield*a.wait(.35);me.m='tail2';yield*a.does('tail_wind_l',{still:true});yield*a.wait(.3);
+     me.m='run';me.t=YARD.t;cut(-13,1,85,13.5,0);yield*a.wait(.4);a.play('run_wind');a.face=a.to(H().x,H().z);yield*a.wait(.85);a.face=null;yield*a.wait(.45);yield*a.runs(1.35);a.v=0;a.play('run_rest');a.carry={n:'run_rest',b:YARD.t,g:0};yield*a.wait(1.5);a.carry=null;yield*a.wait(.3);
+     me.m='slam';me.t=YARD.t;cut(0,0,20,1.0,-5.0);yield*a.wait(.5);yield*a.does('slam_wind',{still:true});yield*a.wait(.6);
+     me.m='roar';me.t=YARD.t;cut(-4,-2,60,8.5,.6);yield*a.wait(.4);yield*a.does('roar');yield*a.wait(.4);
+     me.m='kneel';me.t=YARD.t;cut(-2,-1,60,3.4,5.4);yield*a.wait(.5);for(let i=0;i<2;i++){a.r.hit(-Math.sin(a.yaw),-Math.cos(a.yaw)+.5,.6);yield*a.wait(.42)}a.play('flinch');yield*a.wait(.45);yield*a.does('kneel');yield*a.wait(.8);
+     me.m='dazed';me.t=YARD.t;a.play('dazed');yield*a.wait(3.4);a.play('held');yield*a.wait(3.2);a.play('idle');yield*a.wait(.9);
+     me.m='die';me.t=YARD.t;cut(-6,-2,70,9.6,4.2);yield*a.wait(.5);h.to=by(9.9,3.9);h.v=.35;a.carry={n:'die',b:YARD.t,g:0};a.play('die');yield*a.wait(4.5);a.carry=null;yield*a.wait(9)})},
+  scene(t){this.h.look();this.due=this.due.filter(d=>t<d[0]||(d[1](),false))},
+  cam(t){const a=YARD.R,V=YARD.view,m=this.m,q=t-(this.t||0),mid=()=>V(a.x*.45+H().x*.55,a.z*.45+H().z*.55);if(!m)return V(X(-.6),Z(-.2));if(m==='bite2')return held('b2',()=>shot(3.2,.4,66,5,11.5,38,2.0));
+   if(m==='plough')return q<5?held('p',()=>shot(5.0,0,64,8,14.5,38,1.5)):mid();if(m==='stamp')return held('s',()=>shot(.8,-.9,-58,4,8.6,40,1.7));if(m==='tail'||m==='tail2')return m==='tail'?held('t1',()=>shot(-2.4,.4,158,20,14.5,38,1.2)):held('t2',()=>V(...by(-2.4,.4)));if(m==='run')return q<2.05?held('r1',()=>shot(3,0,38,3,13.5,38,1.8)):q<3.3?held('r2',()=>shot(15,0,-74,5,16,42,1.8)):held('r3',()=>shot(5,0,-62,7,15,38,1.8));
+   if(m==='slam')return q<2.0?held('l1',()=>shot(.8,-1.6,-18,17,15,36,1.4)):held('l1',()=>null);if(m==='roar')return held('o',()=>shot(3.2,.2,40,2,12,36,2.7));if(m==='kneel')return held('k',()=>shot(2.2,.8,44,7,14.5,37,1.6));if(m==='dazed')return held('k',()=>null);/* its last look: close on the eye */if(q>3.4&&q<6.1)return held('eye',()=>{const h=a.r.at.head;return YARD.close(h[0],h[2],a.yaw/D+76,.5,4.7,34,.85)});return q<1.7?held('d1',()=>shot(3.2,0,52,6,15,38,1.7)):q<9?held('d1',()=>null):V(a.x+1.5,a.z)}},
+ // one clip for a look: --eval "S.play('bite_wind')"
+ show:{len:60,async make(Y){Y.R.put(X(0),Z(0),0,'idle');Y.hero(X(-3.2),Z(5.4),150);this.h=lead()},play(n,o){YARD.R.go(function*(){yield*this.wait(.3);yield*this.does(n,{still:true,...o})})},scene(){},cam(){return YARD.close(X(0),Z(.8),62,7,14.5,36,1.9)}}};
+})();

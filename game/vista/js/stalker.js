@@ -13,6 +13,7 @@
 //  water                how high the water stands, in the world: s.water=height, or s.water=(x,z)=>height, or null for none. The body rides at the right depth by itself: carried from about 1 m on, else on its feet with the water round them
 //                       In the water it takes the clip that belongs there, and back on land the other (s.wets=false leaves every clip as it was said):
 //                         stand > float from .72 m (one that has risen and watches somebody stays on its feet up to 1.1)    walk > wade from .12 m, swim from .85   rush_sand > swim from .30   bask > float from .45   notice > rise from .60   die > die_water from .72, and swim > rush_sand, wade > walk, float > stand where it is dry
+//  dive                 s.dive=.4: so many metres deeper than it floats or swims (it hides: at .4 eyes, nostrils and sail are out, at .6 the tip of the sail). Down in most of a second, up in half of one
 //  ground               s.ground=(x,z)=>height: feet, belly and tail lie on it. Without, the root's height counts for all of it
 //  lookAt(x,y,z) lookAt(null)      what it watches (the hero's chest). Without: it looks about by itself
 //  hit(x,z,k=1)         a blow it lives through, on top of any clip: the way it goes in the world, k .3 to 1.5
@@ -30,19 +31,18 @@
 //   toppled: y is the ground and what the body flies above it (as js/roam-beast.js does it); it goes on turning over until it is down.
 // HOW FAR IT REACHES, metres from the root at size 1, the root standing still (tools/vista/shore-foes/stalker/reach.mjs): snap: the jaws pass before it .08 s into it, 2.9 to 4.1 out, from .9 rad on that side to .4 on the other. Surge: nose 3.3. Slap: the tail passes behind it .15 to .19 s into it, to 3.7, from .4 rad on one side to .5 on the other. With the hero's own half width that is what design/shore/DINOSAURS.md, section 4, asks: 4.4, 3.3 and 3.9. Body and feet do it: it throws itself after the blow, no step of the root is wanted.
 //
-// FOR js/roam*.js: the default of this file is the whole kind (table, clips, load). In js/roam-places.js   KINDS={...,stalker:()=>import('./stalker.js')}
-//   The herd asks the place for its water: place.sea (height) or place.sea(x,z); a place called 'shore' has it at 0; none: dry. Another: herd.water=...
-//   `own.step` lets each one watch the hero, once its pack is awake.
-import {Group} from 'three';import {loadFoe} from '../assets/shore/foes/body.js';import {CLIPS} from './stalker-clips.js';import {Pose,probe} from './stalker-pose.js';import {STALKER as TABLE} from './roam-trial.js';export {CLIPS};
+// THE KIND for a place that is roamed (table, pack, sounds, what the water does): js/roam-stalker.js.
+import {loadFoe} from '../assets/shore/foes/body.js';import {CLIPS} from './stalker-clips.js';import {Pose,probe} from './stalker-pose.js';export {CLIPS};
 const FAR=30/* metres from the camera: beyond, the form with fewer triangles */;
 // [what is said, what it does in the water, from which depth]; back again .10 m sooner
 const WET={stand:['float',.72],walk:['wade',.12,'swim',.85],rush_sand:['swim',.30],bask:['float',.45],notice:['rise',.60],die:['die_water',.72]},DRY={float:['stand',.62],swim:['rush_sand',.20],wade:['walk',.06]},WORDS={idle:'stand',run:'rush_sand',circle:'walk',rest:'bask',down:'toppled',up:'get_up'},LASTS=/^(stand|walk|rush_sand|bask|float|swim|wade)$/;
 const cl=x=>Math.max(0,Math.min(1,x));let many=0;
-export async function create({assets,seed=++many,size}={}){return new Stalker(await loadFoe({assets,kind:'stalker'}),{seed,size})}
+export async function create({assets,seed=++many,size}={}){return new Stalker(await loadFoe({assets,kind:'stalker',feel:{see:'foe'}/* it opens round the hero when it stands before him */}),{seed,size})}
 export class Stalker{
  constructor(b,{seed=1,size}={}){this.b=b;this.root=b.root;this.bones=b.bones;this.points=b.points;this.mesh=b.mesh;this.meshes=b.meshes;this.bend=b.bend;const p=this.pose=new Pose(b.bones,probe(b.bend,Object.keys(b.bones)),seed),R=p.rnd;R();R();p.quick=1+(R()-.5)*.16;this.size=size??1+(R()-.5)*.09;this.fn=[];p.say=(n,d)=>{if(!this.fn.length)return;const r=this.root;for(const f of this.fn)f(n,{x:r.position.x,y:r.position.y,z:r.position.z,face:r.rotation.y,clip:p.name,...d})};this.first=true;this.wets=true;this.said='stand';this.last=R()<.5?1:-1;this.at={sail:[0,0,0],belly:[0,0,0],jaws:[0,0,0],tail:[0,0,0]}}
  set size(k){this.k=k;this.pose.scale=k;this.root.scale.setScalar(k)}get size(){return this.k}
  set water(w){this.pose.water=w}get water(){return this.pose.water}
+ set dive(m){this.pose.dive=m}get dive(){return this.pose.dive}
  set ground(f){this.pose.ground=f}get ground(){return this.pose.ground}
  get clip(){return this.pose.name}get time(){return this.pose.t}get over(){return this.pose.over}get pour(){return this.pose.pour}get depth(){return this.pose.depth*this.k}
  on(f){this.fn.push(f);return()=>{this.fn=this.fn.filter(g=>g!==f)}}
@@ -56,7 +56,7 @@ export class Stalker{
  far(on){if(on!==this.thin){this.thin=on;this.b.far(on)}}
  hide(on=true){this.root.visible=!on}
  // awake it blinks as the body does it, each in its own time. In the sun its eyes are narrow, and now and then shut for a while; they shut as the jaws do, and when a blow meets it; dead they stay shut. No clip touches a lid
- eyes(dt,p){const b=this.b,n=p.name,k=p.k;this.woke=(this.woke??p.rnd()*60)+dt;const dead=/^die/.test(n),to=dead?(k-.35)/.3:/^snap_[lr]$/.test(n)?.85:n==='snap_rest'&&k<.12?.85:this.sore>0||n==='shoved'&&k<.4?.9:n==='toppled'?.35:n==='sink'?.5*k:n==='bask'?.38+.62*cl((Math.sin(this.woke*.41)+.6*Math.sin(this.woke*.173+2)-.55)*4):0,w=cl(to);this.sore=Math.max(0,(this.sore||0)-dt);this.shut=this.first&&!dead?w:(this.shut||0)+(w-(this.shut||0))*(1-Math.exp(-dt*(dead?9:n==='bask'?4:26)));const q=/^(snap_wind|surge|slap_wind)/.test(n)||dead||n==='bask'?0/* it stares at him */:b.blink(this.woke);b.lid=dead&&k>.9?1:Math.max(q,this.shut)}
+ eyes(dt,p){const b=this.b,n=p.name,k=p.k;this.woke=(this.woke??p.rnd()*60)+dt;const gone=this.gone/* killed while it flew or lay on its back: there is no other clip for that */,dead=gone||/^die/.test(n),to=gone?1:dead?(k-.35)/.3:/^snap_[lr]$/.test(n)?.85:n==='snap_rest'&&k<.12?.85:this.sore>0||n==='shoved'&&k<.4?.9:n==='toppled'?.35:n==='sink'?.5*k:n==='bask'?.38+.62*cl((Math.sin(this.woke*.41)+.6*Math.sin(this.woke*.173+2)-.55)*4):0,w=cl(to);this.sore=Math.max(0,(this.sore||0)-dt);this.shut=this.first&&!dead?w:(this.shut||0)+(w-(this.shut||0))*(1-Math.exp(-dt*(dead?9:n==='bask'?4:26)));const q=/^(snap_wind|surge|slap_wind)/.test(n)||dead||n==='bask'?0/* it stares at him */:b.blink(this.woke);b.lid=dead&&(gone?this.shut>.95:k>.9)?1:Math.max(q,this.shut)}
  // it holds still in the ice
  still(){this.b.step(false)}
  reset(){this.pose.reset();this.said='stand';this.first=true;this.lain=0}
@@ -66,21 +66,3 @@ export class Stalker{
   this.eyes(dt,p);this.b.step(this.first);this.first=false;if(p.pour>.02)for(const [k,n] of [['sail','Sail3'],['belly','Spine'],['jaws','Head'],['tail','Tail4']])p.toW(n,this.at[k]);
   if(this.cam){const d=this.cam.position.distanceTo(r.position);this.far(d>FAR*this.k-(this.thin?2:0))}}
 }
-
-/* ---- the kind, for a place that is roamed ---- */
-const sea=place=>{const s=place?.sea;return typeof s==='number'||typeof s==='function'?s:place?.id==='shore'?0:null};
-export class Herd{
- constructor(L,place){this.all=L;this.place=place;this.root=new Group();this.root.name='surf stalkers';for(const s of L){this.root.add(s.root);s.ground=place?.ground?(x,z)=>place.ground(x,z):null}this.water=sea(place);place?.root?.add(this.root)}
- set water(w){for(const s of this.all)s.water=w}get water(){return this.all[0]?.water}
- body(i){return this.all[i]}
- enter(w){for(const s of this.all){w.join(s.b);w.own?.known?.(s.root);s.cam=w.camera??null}}
- // blows they live through go through the body
- begin(F){this.F=F;return this}
-}
-// numbers: js/roam-trial.js, the rules' affair. Here only what the body adds to them, and how far it reaches: design/shore/DINOSAURS.md, section 4, for SIZE.stalker 1.1
-const A=(n,o)=>{const a=TABLE.attacks.find(q=>q.name===n);return{...a,clip:undefined,...o}},[SNAP,SURGE,SLAP]=[A('snap',{at:.08,clips:['snap_wind','snap','snap_rest'],from:4.4,inner:1.4,reach:4.4}),A('surge',{clips:['surge_wind','surge','surge_rest'],near:4.6,from:7.6,length:8.1,half:.8,nose:3.3}),A('slap',{at:.15,clips:['slap_wind','slap','slap_rest'],from:3.9,inner:1.2,reach:3.9})];
-export const STALKER={...TABLE,name:'Surf stalker',rises:CLIPS.get_up,fade:.1,
- moves:{idle:'stand',walk:'walk',run:'rush_sand',rest:'bask',watch:'stand',ready:'stand',circle:'walk',alert:'notice',hurt:'shoved',step:'shoved',fly:'toppled',down:'toppled',up:'get_up',die:'die'},attacks:[SNAP,SURGE,SLAP],
- own:{step(q){const s=q.b;if(!s?.lookAt)return;if(q.pack?.mode==='calm'||!q.lives)s.lookAt(null);else{const h=q.W.hero;s.lookAt(h.x,h.y+1.2,h.z)}}},
- async load({ctx,place,n}){return new Herd(await Promise.all(Array.from({length:n},(_,i)=>create({assets:ctx.assets,seed:i*7+3}))),place)}};
-export default STALKER;
