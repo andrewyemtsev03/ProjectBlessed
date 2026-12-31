@@ -15,6 +15,8 @@ export const LOW=-.643/* metres: so far the hips are down when the belly lies on
 export const GAITS={walk:{T:1.3,v:2.2,duty:.585,h:.17,at:[.42,.92,0,.5]},wade:{T:1.45,v:1.6,duty:.62,h:.30,at:[.42,.92,0,.5]},rush_sand:{T:.9,v:3.4,duty:.47,h:.24,at:[.47,.97,0,.5]},swim:{T:.66,v:5.5,duty:.40,h:.30,at:[.52,.02,0,.5]}};
 // how hard the body is held to a clip (rad/s): a blow leaves nothing to its weight
 export const HOLD={snap_l:85,snap_r:85,slap:60,surge:34,surge_wind:15,snap_wind_l:14,snap_wind_r:14,slap_wind:13};
+// what is told in the picture in which it happens (js/stalker.js: on): [when 0..1, word]
+export const MARKS={notice:[[.46,'up']],rise:[[.18,'out'],[.50,'shakes']],sink:[[.45,'under']],hiss:[[.36,'hiss']],snap_wind_l:[[.647,'lock']],snap_wind_r:[[.647,'lock']],snap_l:[[.60,'claps']],snap_r:[[.60,'claps']],surge_wind:[[.42,'beat'],[.632,'lock'],[.84,'beat']],surge:[[0,'leaps']],surge_rest:[[.08,'belly'],[.11,'claps'],[.60,'heaves']],slap_wind:[[.625,'lock']],slap:[[.50,'lash']],toppled:[[.30,'belly']],get_up:[[.50,'belly']],die:[[.37,'chin'],[.63,'belly']],die_water:[[.60,'belly']]};
 // s: which side, 1 its left
 export const T={
  stand:()=>({}),
