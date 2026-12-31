@@ -2,7 +2,7 @@
    What a place is stands in place.js. This one has four things of its own, plain numbers which gpu/crypt.js turns into light and water:
    water    {level, outline}: shallow dark water over the floor                        wax     {lamps, niches}: every small group of candles, for the light close to it (lights are the few big ones that throw shadows)
    window   the broken window and which way its light falls (the only thing in here the hour changes)     floats  candles that swim: they bob, are pushed aside and go out */
-import * as THREE from 'three';import {WIDE} from './camera.js';
+import * as THREE from 'three';import {BIG} from './camera.js';
 import {surface} from './material.js';
 const D='assets/choir/',P=D+'props/',WAX=[1,.37,.11];
 // attributes that came packed small become plain numbers: the shadow maps, the light copy and the far patches all want to read them
@@ -48,6 +48,6 @@ export async function build({assets:Q}){
   fog:{density:.010,height:7,floor:.0035,wind:.4,color:[.00035,.00050,.00075],far:[.0003,.0005,.0008],shafts:[0,0,0],reach:1,top:.1},
   look:{ambient:[.0040,.0052,.0068],exp:1.35,bloom:.10,grain:.03,vig:.55,sharp:.22,sat:1.08,con:1.14,black:.030,shadows:[-.030,.0,.045],mids:[.02,-.004,-.02],highs:[.055,-.004,-.07],near:1,bounce:1,mirror:1,air:.30,dust:.5,sky:[.0002,.0003,.0005],horizon:[.0001,.0002,.0003],glint:1.5,gaze:[1.25,.80,.46,2.6],aperture:.0035,gameAperture:.0014},
   probe:[0,2.5,0],probeLamps:0,under:()=>'water',hear:{place:'choir',room:{center:A.fight.centre,radius:15,window:W.position,shaft:W.shaft.target,drips:A.drips.map(d=>({pos:d.falls_to,onto:'water',height:d.position[1]}))}},trail:{depth:0,old:0,paths:[]},
-  camera:{game:{start,yaw:cam.yaw,...WIDE},inspect:{pos:A.camera.picture.position,target:A.camera.picture.target,fov:A.camera.picture.fov}},
+  camera:{game:{start,yaw:cam.yaw,...BIG},inspect:{pos:A.camera.picture.position,target:A.camera.picture.target,fov:A.camera.picture.fov}},
   views:{picture:{pos:A.camera.picture.position,target:A.camera.picture.target,fov:A.camera.picture.fov,stand:[1.0,4.6,Math.PI]},middle:game(0,1.5),entry:game(...stand),stair:game(...start,{yaw:0}),far:game(-2,-7),
    candles:{pos:[6.6,1.7,-8.2],target:[4.6,.95,-11.6],fov:38,stand},glass:{pos:[2.6,1.9,4.2],target:[-1.8,.0,-2.2],fov:46,stand:[-1.4,-.6,2.2]},saint:{pos:[-8.4,1.9,-3.4],target:[-10.9,2.25,-4.7],fov:36,stand},vault:{pos:[2,2.2,9],target:[-3,8.2,-9],fov:58,stand},window:{pos:[-3.6,2.2,-1.5],target:[-10.6,6.6,-10.6],fov:50,stand}}}}
