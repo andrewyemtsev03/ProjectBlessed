@@ -7,7 +7,7 @@ Nobody has heard any of this. Everything here was read from the code and measure
 
 ## Lines for the owners of shared files
 
-Nothing of `more-snd.js` is heard before line 1 is in. Each was tried on a copy (it is found exactly once, and the file can still be read); none is in.
+Nothing of `more-snd.js` is heard before line 1 is in. Lines 2 to 5 were tried on copies (the place is found exactly once, and the file can still be read); 5 to 7 were measured in the mix. None is in.
 
 1. `gpu-fight.html`, after the line of `loot-reveal.js`:
    `<script type="module" src="./js/more-snd.js"></script>`
