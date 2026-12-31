@@ -3,7 +3,7 @@
    sunbox   {near, far}: what the fine and the wide map of the sun's shadows have to hold          cloths  what the wind throws about: awnings, banners, canvas: {geometry in metres, loose: 0..1 per corner, material}
    falls    where sand trickles off a ledge {top, to, width}                                        birds   the vultures: {kind, pose, at, turn, scale, ground: walks about}
    paint    how sand and dust lie on a surface is named in the options of surface() by the functions of gpu/court-paint.js */
-import * as THREE from 'three';
+import * as THREE from 'three';import {WIDE} from './camera.js';
 import {surface} from './material.js';import {sanded,dune,rock,rag} from '../gpu/court-paint.js';
 const D='assets/court/',P=D+'props/',V=(...a)=>new THREE.Vector3(...a);
 // attributes that came packed small become plain numbers: the shadow maps, the light copy and the far patches all want to read them
@@ -44,7 +44,7 @@ export async function build({assets:Q}){
   look:{ambient:[0,0,0],exp:1,bloom:.05,grain:.022,vig:.32,sharp:.36,sat:1.06,con:1.14,black:.02,shadows:[.0,.0,.0],mids:[.0,.0,.0],highs:[.0,.0,.0],near:1,bounce:1.15,mirror:1,air:.30,dust:.35,sky:[.1,.15,.25],horizon:[.3,.25,.2],glint:0,aperture:.0012,gameAperture:.0010},
   probe:[0,2.5,0],probeLamps:0,under:()=>'court',/* sound.js knows which square metre is sand and which is slab */hear:{place:'court',room:((at,up)=>({falls:A.sand_falls,birds:birds.map(b=>b.at),cloth:[...at(up(2.2),'awning_a','awning_b'),...at(up(-1.2),'banner_a','banner_b','cloth_wall','cloth_line'),...at(up(1.6),'wagon_canvas','cart_cloth')],poles:at(up(1.5),'awning_a','awning_b','pole_leaning'),wood:at(up(.6),'wagon','cart','wagon_wreck','balcony','crate','chest','boards_a','boards_b','wheel'),rubble:at(up(0),'rubble_heap')}))((y,...n)=>dress.items.filter(i=>n.includes(i.prop)).map(i=>y(i.position)),d=>p=>[p[0],p[1]+d,p[2]])},trail:{depth:.06,fill:150,paths:[]},
   // always in the middle of the picture: how far he is looked ahead is just what the camera lags behind (js/camera.js), so that he stands there running as well
-  /* closer than anchors.json has it, so that he and the small wheels are somebody: he fills an eighth of the picture from top to bottom, and eleven metres of court lie to either side of him */camera:{game:{start,yaw:cam.yaw,pitch:cam.pitch,dist:14.5,fov:46,min:8,max:26,lift:1,ahead:1/4.2},inspect:{pos:A.camera.picture.position,target:A.camera.picture.target,fov:46}},
+  camera:{game:{start,yaw:cam.yaw,...WIDE,ahead:1/4.2},inspect:{pos:A.camera.picture.position,target:A.camera.picture.target,fov:46}},
   views:{picture:{pos:A.camera.picture.position,target:A.camera.picture.target,fov:46,stand:[1.5,2.2,Math.PI]},middle:game(0,1.5,{yaw:Math.PI}),entry:game(...start,{yaw:Math.PI}),edge:game(4.5,-1.5,{yaw:2.4}),gate:game(-8,-8.5,{yaw:2.6}),right:game(9.5,-1,{yaw:1.9}),left:game(-10,2,{yaw:-1.7}),
    arcade:{pos:[7.5,2.6,-2.5],target:[14.8,2.2,-7.5],fov:50,stand},stall:{pos:[-9.4,2.6,5.4],target:[-14.2,1.1,.8],fov:46,stand},falls:{pos:[-8.5,3.2,-6.4],target:[-15.2,2.6,-11.9],fov:46,stand},well:{pos:[7.6,3.2,10.4],target:[11.6,.9,6.6],fov:46,stand},rim:{pos:[2,2.0,8],target:[-6,24,-20],fov:62,stand},vulture:{pos:[-11.6,6.9,4.6],target:[-15.85,6.0,2.35],fov:34,stand},ground:{pos:[-2.4,1.1,4.6],target:[-3.6,.05,1.2],fov:44,stand:[-3.4,1.0,2.2]}}};
  // ?wheels=4: small wheels roll round the hero, to see them in the sand and to measure (steered by js/brokenwheel-pack.js; nobody is hurt). The fight brings its own
