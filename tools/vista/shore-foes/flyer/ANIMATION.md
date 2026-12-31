@@ -8,8 +8,9 @@ The game's part: `game/vista/js/flyer.js` (the interface, documented at its top)
 - **Set `f.ground`**, or it cannot tell how high it is.
 - Some clips want to be carried along: `travel(name,t)` metres forward, `height(name,t,{h})` metres over the sand. The yard's `Lead.does()` shows how.
 - `lame` is a state (1 left, -1 right), not a clip. From then on it drags that wing whatever it plays on foot.
-- Nothing here keeps two of them apart. The yard pushes them away from each other under 2.7 m; the rules must too, the wings are wide.
+- Nothing here keeps two of them apart. The yard pushes them away from each other under 3.4 m; the rules must too, the wings are wide.
 - `create()` gives the body the `see:'foe'` feel: one that is between the camera and the hero opens round him.
+- **The dive's shadow** sharpens on its way down only if the place's sun is wide enough. The desert's `soft` (.003 to .004) gives a crisp edge at every height; the yard uses .018, and the shore's sun should have about that.
 
 ## Where to turn what
 
