@@ -5,7 +5,7 @@
 //   A sea that can be stirred (gpu/shore-wake.js: own.sea.wake.drop) gets their splashes; else the stand-in's rings.
 import {Sound,hears} from './stalker-snd.js';import {TABLE,Mind,LOW} from './stalker-mind.js';
 const R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),hyp=Math.hypot,TAU=Math.PI*2;
-const LONG=[1.7,.8,-.2,-1.2,-2.3],ROOM=1.15;/* along its trunk, metres before and behind the middle, and how far apart two trunks keep */
+const LONG=[1.7,.8,-.2,-1.2,-2.3],ROOM=1.5;/* along its trunk, metres before and behind the middle, and how far apart two trunks keep */
 const TRUNK=[[1.05,.50],[-1.05,.48]];/* where he cannot walk through it, besides the middle: how far along, how thick */
 const ICE={hold:.07,next:.028,most:.155,sword:5.7,stop:[.085,.034]};/* struck dead in the ice: as the frozen dead (fight-dead.js) */
 
@@ -73,7 +73,7 @@ export class Herd{
    /* their ground lies at the edge. On the trial ground that is the middle of the sheet */const a=p.area;if(this.pool&&p===this.packs[0]&&M.wet(a.x,a.z)>2)Object.assign(a,this.pool.area);else[a.x,a.z]=M.seaward(a.x,a.z,1);
    p.settle=()=>M.settle(p);p.stay=20+15*R();p.settle();for(const q of p.live){q.x=q.seat[0];q.z=q.seat[1];q.y=q.W.y(q.x,q.z)??q.y;q.face=q.out;q.sat=true;q.b.yaw=null;q.pose(q.role)}}}
  // they are long, and the rules know only a round place in the middle of each: whose trunks come into one another give way to the side
- apart(L,dt){for(let i=0;i<L.length;i++){const a=L[i];if(a.lies||a.absent||a.iced||a.caught>0)continue;for(let j=0;j<i;j++){const b=L[j];if(b.lies||b.absent||b.iced||b.caught>0)continue;const dx=a.x-b.x,dz=a.z-b.z;if(dx*dx+dz*dz>30)continue;const as=Math.sin(a.b.yaw),ac=Math.cos(a.b.yaw),bs=Math.sin(b.b.yaw),bc=Math.cos(b.b.yaw);let m=ROOM,x=0,z=0;for(const p of LONG)for(const q of LONG){const u=dx+as*p-bs*q,v=dz+ac*p-bc*q,l=hyp(u,v);if(l<m){m=l;x=u;z=v}}if(m>=ROOM)continue;if(m<.02){x=ac;z=-as;m=1}else{x/=m;z/=m}const k=Math.min((ROOM-m)*14,4.2)*dt,fa=a.state==='strike'?0:b.state==='strike'?1:.5;this.shifts(a,x*k*fa,z*k*fa);this.shifts(b,-x*k*(1-fa),-z*k*(1-fa))}}}
+ apart(L,dt){for(let i=0;i<L.length;i++){const a=L[i];if(a.lies||a.absent||a.iced||a.caught>0)continue;for(let j=0;j<i;j++){const b=L[j];if(b.lies||b.absent||b.iced||b.caught>0)continue;const dx=a.x-b.x,dz=a.z-b.z;if(dx*dx+dz*dz>30)continue;const as=Math.sin(a.b.yaw),ac=Math.cos(a.b.yaw),bs=Math.sin(b.b.yaw),bc=Math.cos(b.b.yaw);let m=ROOM,x=0,z=0;for(const p of LONG)for(const q of LONG){const u=dx+as*p-bs*q,v=dz+ac*p-bc*q,l=hyp(u,v);if(l<m){m=l;x=u;z=v}}if(m>=ROOM)continue;if(m<.02){x=ac;z=-as;m=1}else{x/=m;z/=m}const k=Math.min((ROOM-m)*8,6)*dt,fa=a.state==='strike'?0:b.state==='strike'?1:.5;this.shifts(a,x*k*fa,z*k*fa);this.shifts(b,-x*k*(1-fa),-z*k*(1-fa))}}}
  shifts(q,x,z){if(!x&&!z)return;const A=q.W,w={x:q.x,z:q.z},at={x:q.x+x,z:q.z+z};A.keep(at,q.K.r+.06,w);const y=A.y(at.x,at.z);if(y!==null&&Math.abs(y-q.y)<.5){q.x=at.x;q.z=at.z}}
  // he does not walk through a neck or a tail
  bars(q,dt){const h=q.W.hero;if(h.held||h.rolls||h.down||q.lies||q.state==='strike'&&q.now?.name==='surge'||Math.abs(h.y-q.y)>1.2)return;const s=Math.sin(q.b.yaw),c=Math.cos(q.b.yaw);for(const [a,r] of TRUNK){const x=h.x-q.x-s*a,z=h.z-q.z-c*a,l=hyp(x,z)||.01,o=r+.36-l;if(o>0)q.W.shove(x/l*Math.min(o,dt*3.5),z/l*Math.min(o,dt*3.5))}}
