@@ -74,7 +74,7 @@ export class Pose{
  tells(k){const at=CLIPS[this.name].at;if(at)for(const w in at)if(at[w]>this.told&&at[w]<=k)this.tell(w);this.told=k}
  tell(w){const m=this.name==='leap'?null:this.toW(this.head_??=V(),this.mouthNow());const r=this.root;this.say(w,{clip:this.name,side:this.side,x:m?m[0]:r.x,y:m?m[1]:r.y,z:m?m[2]:r.z,yaw:r.yaw})}
  moment(dt,part){const n=this.name,k=this.k,x=this.x,W=this.eval(k,this.want),B=this.base,e0=Math.exp(-this.fast*dt),e=e0;this.tells(k);
-  {const O=this.o,U=this.v,X=this.dx,w=W.a,b=B.a,z=x.a,f0=this.fast,wk=this.wake>0,f1=wk?Math.min(f0,this.wakeF):f0,e1=wk?Math.exp(-f1*dt):e,f2=wk?Math.min(f0,this.wakeF*1.7):f0,e2=wk?Math.exp(-f2*dt):e;if(wk)this.wake-=dt/1.3;for(let i=0;i<CH;i++){const s=wk?this.slows[i]:0,f=s?s>1?f2:f1:f0,e=s?s>1?e2:e1:e0,a=O[i],q=(U[i]+f*a)*dt,o=(a+q)*e;U[i]=(U[i]-f*q)*e;O[i]=o;const y=w[i]+o;X[i]=mix(X[i],(y-b[i])/dt,.6);b[i]=z[i]=y}}
+  {const O=this.o,U=this.v,X=this.dx,w=W.a,b=B.a,z=x.a,f0=this.fast,wk=this.wake>0,f1=wk?Math.min(f0,this.wakeF):f0,e1=wk?Math.exp(-f1*dt):e,f2=wk?Math.min(f0,this.wakeF*1.25):f0,e2=wk?Math.exp(-f2*dt):e;if(wk)this.wake-=dt/1.3;for(let i=0;i<CH;i++){const s=wk?this.slows[i]:0,f=s?s>1?f2:f1:f0,e=s?s>1?e2:e1:e0,a=O[i],q=(U[i]+f*a)*dt,o=(a+q)*e;U[i]=(U[i]-f*q)*e;O[i]=o;const y=w[i]+o;X[i]=mix(X[i],(y-b[i])/dt,.6);b[i]=z[i]=y}}
   this.moves(dt);this.life.step(dt,B,x);if(this.reach>.001){x.hz+=this.reach;x.hy-=this.reach*.25}this.steps(dt);this.body(dt);this.tails(dt);this.heads(dt);this.small(dt);if(x.lp>.002)this.limp(dt);else if(this.li){this.li=null;this.rope=null;this.bp=null}this.writes()}
 
  /* ---- how it really goes ---- */
