@@ -1,6 +1,6 @@
 // Who throws a shadow into which face of a lamp. A thing that moves is taken in pieces (one link, one bone of one of the dead, one ribbon, one limb of the hero), each with a ball or a few round it, and only the pieces
 // a face can see are drawn into it (shadows.js). The balls are never too small, so the maps come out the same, point by point: only what fell outside of them is no longer sent to the card.
-//  many    each copy a ball. What three has written to the card is the table of the picture before: a ball holds where the copy is and where it was
+//  many    each copy a ball. What three has written to the card is the table of the picture before: a ball holds where the copy is and where it was. A copy that lies still keeps its ball, one that is hidden (no size) has none
 //  strip   each ribbon a ball round its nine points, the same way
 //  stiff   one ball
 //  hero    his triangles sorted by the bone they hang on. A bent point is a mean of where its bones would put it, so it lies between the balls its bones carry: a piece is out of sight when all of them lie beyond one side
@@ -10,16 +10,28 @@ const grow=(m,o=0)=>{const x=m[o],y=m[o+1],z=m[o+2],X=m[o+4],Y=m[o+5],Z=m[o+6],u
 export const ball=P=>{const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let i=0;i<P.length;i++){const k=i%3;if(P[i]<lo[k])lo[k]=P[i];if(P[i]>hi[k])hi[k]=P[i]}const c=lo.map((v,k)=>(v+hi[k])/2);let r=0;for(let i=0;i<P.length;i+=3)r=Math.max(r,Math.hypot(P[i]-c[0],P[i+1]-c[1],P[i+2]-c[2]));return[...c,r]};
 export class Pieces{
  // n pieces, step: how many corners each has (0: a piece is a copy)
- constructor(n,step=0){this.n=n;this.step=step;this.S=new Float32Array(n*4);this.N=new Float32Array(n*4);this.L=new Float32Array(n*4);this.known=false}
+ constructor(n,step=0){this.n=n;this.step=step;this.S=new Float32Array(n*4);this.N=new Float32Array(n*4);this.L=new Float32Array(n*4);this.known=false;/* the pieces that have a size, in their order, and which of the six faces of the lamp asked about last see each (a bit a face): worked out for all six at once */this.live=new Int32Array(n);this.lives=0;this.bits=new Uint8Array(n);this.lamp=new Float64Array(4).fill(NaN);this.any=0}
+ // after the balls are there
+ sum(){const {S,live,n}=this;let q=0;for(let i=0,j=3;i<n;i++,j+=4)if(S[j]>0)live[q++]=i;this.lives=q;this.lamp[0]=NaN}
+ ask(x,y,z,far){const {S,live,bits,lives}=this;let any=0;for(let q=0;q<lives;q++){const j=live[q]*4,r=S[j+3],u=S[j]-x,v=S[j+1]-y,w=S[j+2]-z,k=r*1.4143,U=Math.abs(u),V=Math.abs(v),W=Math.abs(w),end=far+r;let b=0;
+  if(!(u<-r||u>end)&&!(V>u+k||W>u+k))b=1;if(!(-u<-r||-u>end)&&!(V>k-u||W>k-u))b|=2;if(!(v<-r||v>end)&&!(U>v+k||W>v+k))b|=4;if(!(-v<-r||-v>end)&&!(U>k-v||W>k-v))b|=8;if(!(w<-r||w>end)&&!(U>w+k||V>w+k))b|=16;if(!(-w<-r||-w>end)&&!(U>k-w||V>k-w))b|=32;bits[q]=b;any|=b}
+  this.any=any;const l=this.lamp;l[0]=x;l[1]=y;l[2]=z;l[3]=far}
+ // one ball round where it is and where it was
+ pair(i){const {S,N,L}=this,a=N[i+3],b=L[i+3];if(!(b>0)){S[i]=N[i];S[i+1]=N[i+1];S[i+2]=N[i+2];S[i+3]=a;return}if(!(a>0)){S[i]=L[i];S[i+1]=L[i+1];S[i+2]=L[i+2];S[i+3]=b;return}const x=N[i]-L[i],y=N[i+1]-L[i+1],z=N[i+2]-L[i+2];S[i]=N[i]-x/2;S[i+1]=N[i+1]-y/2;S[i+2]=N[i+2]-z/2;S[i+3]=Math.max(a,b)+Math.sqrt(x*x+y*y+z*z)/2}
  // N: where they are now. What is on the card is from the picture before
- both(old){const {S,N,L,n}=this;this.all=!!old&&!this.known;if(!old||!this.known)S.set(N);else for(let i=0;i<n*4;i+=4){const a=N[i+3],b=L[i+3];if(!(b>0)){S[i]=N[i];S[i+1]=N[i+1];S[i+2]=N[i+2];S[i+3]=a;continue}if(!(a>0)){S[i]=L[i];S[i+1]=L[i+1];S[i+2]=L[i+2];S[i+3]=b;continue}const x=N[i]-L[i],y=N[i+1]-L[i+1],z=N[i+2]-L[i+2];S[i]=N[i]-x/2;S[i+1]=N[i+1]-y/2;S[i+2]=N[i+2]-z/2;S[i+3]=Math.max(a,b)+Math.sqrt(x*x+y*y+z*z)/2}L.set(N);this.known=true}
- many(A,M,b){const m=M.elements,N=this.N,k=grow(m);for(let i=0,o=0;i<this.n;i++,o+=16){const x=A[o]*b[0]+A[o+4]*b[1]+A[o+8]*b[2]+A[o+12],y=A[o+1]*b[0]+A[o+5]*b[1]+A[o+9]*b[2]+A[o+13],z=A[o+2]*b[0]+A[o+6]*b[1]+A[o+10]*b[2]+A[o+14],j=i*4;N[j]=m[0]*x+m[4]*y+m[8]*z+m[12];N[j+1]=m[1]*x+m[5]*y+m[9]*z+m[13];N[j+2]=m[2]*x+m[6]*y+m[10]*z+m[14];const s=grow(A,o)*k*b[3];N[j+3]=s>1e-7?s+SLACK:0}this.both(true)}
+ both(old){const {S,N,L,n}=this;this.all=!!old&&!this.known;if(!old||!this.known)S.set(N);else for(let i=0;i<n*4;i+=4)this.pair(i);L.set(N);this.known=true;this.sum()}
+ many(A,M,b){const m=M.elements,{N,S,L,n}=this,k=grow(m);let W=this.W,all=!W;if(all){W=this.W=new Float32Array(n*16);this.at=new Float64Array(16)}for(let i=0;i<16;i++)if(this.at[i]!==m[i]){this.at[i]=m[i];all=true}
+  /* the first two pictures, and whenever the whole mesh has moved: each one anew */if(all||!this.known||this.all){L.set(N);W.set(A.length===W.length?A:A.subarray(0,n*16));for(let i=0;i<n;i++)this.copy(A,m,k,b,i);this.both(true);return}
+  let moved=false;for(let i=0,o=0,j=0;i<n;i++,o+=16,j+=4){let q=0;while(q<16&&A[o+q]===W[o+q])q++;if(q===16){if(S[j+3]!==N[j+3]||S[j]!==N[j]||S[j+1]!==N[j+1]||S[j+2]!==N[j+2]){S[j]=N[j];S[j+1]=N[j+1];S[j+2]=N[j+2];S[j+3]=N[j+3];moved=true}continue}for(;q<16;q++)W[o+q]=A[o+q];
+   L[j]=N[j];L[j+1]=N[j+1];L[j+2]=N[j+2];L[j+3]=N[j+3];this.copy(A,m,k,b,i);this.pair(j);moved=true}
+  if(moved)this.sum()}
+ copy(A,m,k,b,i){{const N=this.N,o=i*16,x=A[o]*b[0]+A[o+4]*b[1]+A[o+8]*b[2]+A[o+12],y=A[o+1]*b[0]+A[o+5]*b[1]+A[o+9]*b[2]+A[o+13],z=A[o+2]*b[0]+A[o+6]*b[1]+A[o+10]*b[2]+A[o+14],j=i*4;N[j]=m[0]*x+m[4]*y+m[8]*z+m[12];N[j+1]=m[1]*x+m[5]*y+m[9]*z+m[13];N[j+2]=m[2]*x+m[6]*y+m[10]*z+m[14];const s=grow(A,o)*k*b[3];N[j+3]=s>1e-7?s+SLACK:0}}
  // rows: which ribbon each piece is; wide: half its width. Between its points the curve swings out by a little
  strips(D,w,rows,wide){const N=this.N;rows.forEach((r,i)=>{const o=r*2*w*4;let x=0,y=0,z=0;for(let j=0;j<w;j++){x+=D[o+j*4];y+=D[o+j*4+1];z+=D[o+j*4+2]}x/=w;y/=w;z/=w;let q=0;for(let j=0;j<w;j++)q=Math.max(q,Math.hypot(D[o+j*4]-x,D[o+j*4+1]-y,D[o+j*4+2]-z));N.set([x,y,z,q*1.25+wide+SLACK],i*4)});this.both(true)}
  one(M,b){const m=M.elements,s=grow(m)*b[3];this.N.set([m[0]*b[0]+m[4]*b[1]+m[8]*b[2]+m[12],m[1]*b[0]+m[5]*b[1]+m[9]*b[2]+m[13],m[2]*b[0]+m[6]*b[1]+m[10]*b[2]+m[14],s>1e-7?s+SLACK:0]);this.both(false)}
  // the pieces the face of a lamp at p sees, along axis a with sign s, not farther than far: first, how many, .. written into out from place at on; returns where they end
  /* the first time nobody knows what is on the card: everything */
- seen(p,a,s,far,out,at){const k=this.step||1;if(this.all){out[at]=0;out[at+1]=this.n*k;return at+2}const S=this.S,b=(a+1)%3,c=(a+2)%3,pa=p[a],pb=p[b],pc=p[c];let from=-1,to=-1;for(let i=0,j=0;i<this.n;i++,j+=4){const r=S[j+3];if(!(r>0))continue;const m=(S[j+a]-pa)*s;if(m<-r||m>far+r)continue;const q=m+r*1.4143;if(Math.abs(S[j+b]-pb)>q||Math.abs(S[j+c]-pc)>q)continue;if(from>=0&&i-to<=HOLE+1)to=i;else{if(from>=0){out[at++]=from*k;out[at++]=(to-from+1)*k}from=i;to=i}}if(from>=0){out[at++]=from*k;out[at++]=(to-from+1)*k}return at}
+ seen(p,a,s,far,out,at){const k=this.step||1;if(this.all){out[at]=0;out[at+1]=this.n*k;return at+2}const l=this.lamp;if(l[0]!==p[0]||l[1]!==p[1]||l[2]!==p[2]||l[3]!==far)this.ask(p[0],p[1],p[2],far);const f=1<<a*2+(s<0?1:0);if(!(this.any&f))return at;const {live,bits,lives}=this;let from=-1,to=-1;for(let q=0;q<lives;q++){if(!(bits[q]&f))continue;const i=live[q];if(from>=0&&i-to<=HOLE+1)to=i;else{if(from>=0){out[at++]=from*k;out[at++]=(to-from+1)*k}from=i;to=i}}if(from>=0){out[at++]=from*k;out[at++]=(to-from+1)*k}return at}
 }
 // The hero. rest: what skin.js bends him from {n,p,hang,j,w,k,l}; I: the corners of one of his meshes
 export class Limbs{
