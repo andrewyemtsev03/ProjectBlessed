@@ -9,5 +9,6 @@
 | Hinges, ring knockers, chains, the room of fire | the studio's own | smithed in code (`tools/vista/door/rebuild/3_iron.mjs`) |
 | Rust and iron colour of those: Rust Coarse 01 | CC0 1.0 | https://polyhaven.com/a/rust_coarse_01 |
 | Heat in the cracks, flames, rain that runs down him, every movement | the studio's own | written in code (`game/vista/gpu/foes/lastdoor.js`, `game/vista/js/lastdoor.js`) |
+| `bricks.bin`: where each brick of the glassworks' floor lies | the studio's own | measured from `assets/glassworks/floor.glb` by `tools/vista/door/bricks.mjs` |
 
 CC0 needs no attribution; it is listed so that everybody knows where it came from.
