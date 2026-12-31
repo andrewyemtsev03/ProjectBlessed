@@ -13,3 +13,5 @@ Pictures: `dash.jpg`, `carry-before-after.jpg`, `swing-before-after.jpg`. The `r
 Cost of the dash (2560x1440, 60 dead, quiet card, one run each): its effects 0.1 to 0.7 ms a picture on Medium, under 0.2 ms on High, and 0.3 ms of script. Dash after dash without the wait: 88 pictures a second on Medium, 103 on High; what is lost there is the dead breaking apart, not the hook (`tools/vista/weapons/widowhook/cost.mjs`).
 
 Open: the glow of the chain is weak in full sun while he swings; not heard by ear.
+
+**How he moves** was gone over on 31 December: ranked faults, numbers and pictures in `ANIMATIONS.md`.
