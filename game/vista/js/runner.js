@@ -27,6 +27,8 @@
 //   nip .55 forward   leap_rest 1.0 forward (it slides)   hop_back -.95   flinch -.45   reel -.3        travel('leap',t) is 0..1 of the way to the spot. It jumps by itself; keep y on the ground.
 //   turn_l, turn_r: turn the root by up to 1.8 rad within the .25 s.
 //   thrown: y is the ground and what the body flies above it, as js/roam-beast.js does it (GROUND.mid - GROUND.lies is taken off within .22 s). When it is down: land_a, _b or _c and let it slide.
+//   land_*: it lies along the slope under it and stays so until something else is played; a dead one needs nothing more. One that lives is up again in about .4 s, whatever is played.
+//   ground: set r.ground=(x,z)=>height, or feet and dead bodies take the root's height for all of it.
 //
 // FOR js/roam*.js the same body has the words those rules use: place, play, pace, step (= update), hide, size. A table to begin with (times of DINOSAURS.md, section 3; numbers are the rules' affair):
 //   pace:{walk:1.6,run:7,turn:7}, stride:{walk:1.6,run:7}, moves:{idle:'idle',walk:'walk',run:'run',rest:'sleep',feed:'feed',watch:'guard',ready:'circle',alert:'notice',hurt:'reel',fly:'thrown',down:'land',die:'land'},
