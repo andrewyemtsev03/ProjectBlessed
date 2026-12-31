@@ -1,1 +1,0 @@
-import s from 'sharp';const [out,cols,...f]=process.argv.slice(2),n=+cols,w=Math.floor(2400/n),h=Math.round(w*9/16);await s({create:{width:n*w,height:Math.ceil(f.length/n)*h,channels:3,background:'#000'}}).composite(await Promise.all(f.map(async(x,i)=>({input:await s(x).resize(w-4,h-4).toBuffer(),left:i%n*w,top:(i/n|0)*h})))).jpeg({quality:86}).toFile(out)
