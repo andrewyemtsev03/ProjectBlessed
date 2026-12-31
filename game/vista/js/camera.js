@@ -1,6 +1,8 @@
 // Two cameras on one rig. Game: from above, 45 to 55 degrees down, follows the subject, WASD walks, wheel changes the distance. Inspect: orbit, drag, wheel, depth of field.
 import * as THREE from 'three';
 const V=(a=[0,0,0])=>new THREE.Vector3(...a),cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+// THE GAME'S CAMERA, one for every place (the owner: like the frozen shrine, everywhere): how steep, how far, which lens, how high over his feet it looks, and how far the wheel goes. A place only adds its yaw and where he begins (place.camera.game). tools/vista/gpu/camera.mjs measures it in every fight
+export const VIEW={pitch:50,dist:17.3,fov:36,lift:.95,min:8,max:21},WIDE={...VIEW,max:30};/* WIDE: where the floor goes on far enough for the wheel to go farther out */
 export class Rig{constructor(el,place,world,sub){this.el=el;this.p=place;this.w=world;this.sub=sub;this.cam=new THREE.PerspectiveCamera(38,1,.1,420);this.mode=sub?'game':'inspect';this.keys=new Set();const c=place.camera.inspect;this.tar=V(c.target);const d=V(c.pos).sub(this.tar);this.r=d.length();this.yaw=Math.atan2(d.x,d.z);this.pitch=Math.asin(d.y/this.r);this.fov=c.fov||38;this.s={tar:this.tar.clone(),r:this.r,yaw:this.yaw,pitch:this.pitch};
   const g=this.g={pitch:47,yaw:0,dist:14.5,min:8,max:21,fov:36,lift:1.0,ahead:.45,...(place.camera.game||{})};this.gd=g.dist;this.gdT=g.dist;this.look=null;this.time=0;
   let btn=-1;el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('pointerdown',e=>{btn=e.button;el.setPointerCapture(e.pointerId)});el.addEventListener('pointerup',()=>btn=-1);el.addEventListener('pointercancel',()=>btn=-1);

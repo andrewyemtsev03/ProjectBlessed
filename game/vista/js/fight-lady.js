@@ -37,7 +37,7 @@ export const measure=(A,edge,spots)=>{const q=A?.fight,h=A?.hero_entry,g=q?.pill
 /* ---- her body, her pillars ---- */
 export async function cast({ctx,place}){const at=stage.measure=measure(place.anchors,place.edge,place.spots);stage.spots=at.spots;stage.closed=true;/* a vault: no one rolls out of it into the open air (fight.js: leaves) */const l=stage.enemy=await createLady({assets:ctx.assets});stage.stones=[];for(let i=0;i<POOL;i++)stage.stones.push(await createPillar({assets:ctx.assets}));l.pillars=stage.stones;stage.real.enemy=true;stage.size=1;
  // she is six metres tall: the camera stands 24 m off, as in the painted game
- place.camera.game={...place.camera.game,dist:24,min:14,max:30};return l.lamps.map(q=>Object.assign(q,{fight:'foe'}))}
+ return l.lamps.map(q=>Object.assign(q,{fight:'foe'}))}
 export const enter=w=>{const l=stage.enemy,{C,home:h}=stage.measure;l.setArena(...C);l.root.position.set(h[0],w.ground(h[0],h[1])??0,h[1]);l.reset();l.enter(w);prime(w,l.root);for(const p of stage.stones){p.enter(w);p.root.userData.soon=p===stage.stones[0];/* world.js: shaders. The others are made of the same */p.root.traverse(m=>m.isMesh&&seeThrough(m.material))}};
 
 export class Mind extends Foe{

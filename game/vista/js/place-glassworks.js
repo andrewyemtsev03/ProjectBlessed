@@ -3,7 +3,7 @@
    kilns    the three of them: where the fire lies, where its light leaves the mouth, how wide and high that is, which way it looks            jars     every single thing that can break or go, glass and wood alike: {kind, prop, M, at, height, glass, on: the number of what it stands on}
    glass    the corners of all glass by the name of the piece (corners), and where a piece of it stands (panes)            drips    where water runs off a beam: {pos, y: where it lands, T, ph}            hiss     where rain meets hot brick
    How wet something is, the artist painted into the fourth number of every corner of the hall (1 dry, 0 running with rain); what stands on the floor asks how much of the sky it sees. */
-import * as THREE from 'three';
+import * as THREE from 'three';import {WIDE} from './camera.js';
 import {attribute,varyingProperty,uniform,renderGroup,vec2,vec3,float,mix,smoothstep,normalize,dot,cross,fract,floor,sin,length,exp,max,min,select,abs,pow,reflect,If} from 'three/tsl';
 import {surface} from './material.js';
 const D='assets/glassworks/',P$=D+'props/',V=(...a)=>new THREE.Vector3(...a),WATER=-.019;
@@ -113,7 +113,7 @@ export async function build({assets:Q}){
   look:{ambient:[.0052,.0070,.0098],exp:1.95,bloom:.10,grain:.03,vig:.44,sharp:.24,sat:1.18,con:1.14,black:.020,shadows:[-.020,.004,.030],mids:[.012,-.002,-.012],highs:[.050,-.004,-.06],near:1,bounce:1,mirror:1,air:.22,dust:.5,sky:[.0042,.0062,.0092],horizon:[.0016,.0024,.0036],glint:1,aperture:.0035,gameAperture:.0014},
   probe:[0,2.5,0],probeLamps:0,trail:{depth:0,old:0,paths:[]},
   hear:{place:'glassworks',room:{center:A.fight.centre,kilns:A.kilns.map(k=>k.mouth.centre),puddles:pools.map(p=>({pos:[p.centre[0],0,p.centre[1]],radius:Math.min(2.6,Math.sqrt(p.area/3.2))})),shards,sand,glass:jars.filter(j=>/^carboy/.test(j.kind)&&!j.broken).map(j=>[j.at[0],j.at[1]+j.height*.5,j.at[2]]),timber:[...new Set(drips.filter(d=>!d.string).slice(0,24))].map(d=>d.pos),pipes:jars.filter(j=>/^pipes/.test(j.kind)).map(j=>j.at),slates:jars.filter(j=>/^slates|roof_heap/.test(j.kind)).map(j=>j.at),drips:drips.filter(d=>d.string).map(d=>({pos:[d.pos[0],d.y,d.pos[2]],onto:d.y>.2?'glass':'brick'}))}},
-  camera:{game:{start:[.2,9.4],yaw:0,pitch:44,dist:22,fov:46,min:12,max:27,lift:1,ahead:0},inspect:{pos:pic.position,target:pic.target,fov:pic.fov}},
+  camera:{game:{start:[.2,9.4],yaw:0,...WIDE,ahead:0},inspect:{pos:pic.position,target:pic.target,fov:pic.fov}},
   views:{picture:{pos:pic.position,target:pic.target,fov:pic.fov,stand:[1.2,2.6,Math.PI]},middle:game(0,.6,{yaw:Math.PI}),entry:game(.2,9.4,{yaw:Math.PI}),far:game(.4,-5.4,{yaw:Math.PI}),left:game(-6.4,-3.6,{yaw:-2.4}),right:game(6.4,-4.2,{yaw:2.4}),flasks:game(8,4.4,{yaw:1.5}),near:game(-4.6,6.2,{yaw:.2}),
    moon:{pos:[-4.4,3.4,6.4],target:[-5.4,0,1.2],fov:44,stand},dome:{pos:[5,4.6,-1.5],target:[0,3,-12],fov:52,stand},
    mouth:{pos:[1.7,2.2,-4.2],target:[.05,1.55,-9.4],fov:38,stand:[-1.9,-5.4,Math.PI+.3]},mouth_left:{pos:[-4.2,1.9,-3.6],target:[-8.4,1.0,-7.1],fov:36,stand},glass:{pos:[7.2,2.0,7.6],target:[10.4,1.05,5.2],fov:36,stand},glass_near:{pos:[8.4,1.7,-2.2],target:[10.2,1.15,-4.2],fov:40,stand},heap:{pos:[-7.6,1.9,4.2],target:[-10.6,.3,2.2],fov:36,stand},rack:{pos:[9.4,2.2,1.3],target:[12.6,1.3,1.0],fov:40,stand},puddle:{pos:[1.9,1.25,8.6],target:[1.2,0,4.4],fov:44,stand:[-.7,3.4,2.6]},roof:{pos:[2.2,1.8,6.5],target:[-3.4,6.4,-8],fov:58,stand},wall:{pos:[-4.2,2.4,-5.6],target:[-7.4,2.6,-15.4],fov:50,stand}}}}
