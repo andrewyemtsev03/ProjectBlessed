@@ -1,5 +1,5 @@
 // WHAT MAKES THE SURF STALKER AN ANIMAL: breath, restlessness, what it does of itself (ACTS in js/stalker-clips.js), and how a blow goes through it. All chance comes from its own dice, so that no two of a pack do the same and a test can repeat it. No sine that comes round again carries anything one looks at: what wanders goes from one chance place to the next (Drift).
-import {ACTS,NEXT} from './stalker-clips.js';
+import {ACTS} from './stalker-clips.js';
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k,TAU=Math.PI*2;
 export const dice=s=>{s=(Math.imul(s|0,104729)+7)>>>0;const f=()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/2**32;f();f();return f};
 // smooth through its keys, flat where it turns round, never beyond them
@@ -30,4 +30,3 @@ export class Alive{
   const A=this.act;if(A){A.t+=dt;const on=A.A[2].split(' ').includes(where);if(!on)A.w*=Math.exp(-dt*9);const u=A.t/A.T;if(u>=1||A.w<.03)this.act=null;else for(const c in A.A[1]){const v=key(A.A[1][c],u)*A.k*A.w;x[c]=(x[c]||0)+(c==='jaw'&&A.n==='shut'?v/A.k:v)*(SIDED.has(c)?A.s:1)}}
   x.jaw=Math.max(0,x.jaw);if(n==='toppled')this.kicks=mix(1.15,.5,ss((p.k-.5)/.5));else if(/^die/.test(n))this.kicks=1-ss((p.k-.25)/.45);else if(n==='rise'||n==='sink')this.kicks=.4;else this.kicks=1}
 }
-void NEXT;

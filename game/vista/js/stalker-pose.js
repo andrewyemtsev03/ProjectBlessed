@@ -15,7 +15,7 @@ const FOLD=[-60,-68,-74,-76,-76,-74].map(v=>v*D),SAILS=['Spine3','Spine2','Spine
 // how a turn is shared out along neck and tail
 const NECK=['Neck','Neck1','Neck2','Head'],NY=[.30,.29,.25,.16],NK=[.36,.34,.30,0],TA=[.34,.27,.19,.12,.08,0,0,0],TB=[0,.05,.11,.17,.20,.20,.16,.11],TY=[.20,.19,.17,.14,.11,.09,.06,.04],TW=[0,0,.04,.10,.17,.22,.24,.23],THICK=[.27,.23,.19,.155,.125,.10,.075,.055];
 // a hand laid back along the flank, or folded over the belly that looks at the sky: [out, up, forward, sole tipped back] from where it stands, seen from the bone it hangs on
-const LAID={f:[.13,.68,-.82,2.35],h:[.17,.64,-.76,2.3]},CURL={f:[.26,.40,-.12,.95],h:[.28,.42,-.10,1.0]};
+const LAID={f:[.29,.66,-.80,2.35],h:[.25,.64,-.74,2.3]},CURL={f:[.26,.40,-.12,.95],h:[.28,.42,-.10,1.0]};
 
 /* ---- some hundred points of its skin, the outermost ones, to ask the ground with ---- */
 const probes=new WeakMap();
@@ -61,7 +61,7 @@ export class Pose{
  into(x,y,z,o){const r=this.R||this.root,s=r.s??Math.sin(r.yaw),c=r.c??Math.cos(r.yaw),k=1/this.scale,a=(x-r.x)*k,b=(z-r.z)*k;return o.set(a*c-b*s,(y-r.y)*k,a*s+b*c)}
  out(x,z,yaw=this.R.yaw,X0=this.R.x,Z0=this.R.z){const s=Math.sin(yaw),c=Math.cos(yaw),k=this.scale;return[X0+(x*c+z*s)*k,Z0+(z*c-x*s)*k]}
  // where a foot wants to stand, from the root
- rest(L){const x=this.x,li=x.li,la=x.la,o=mix((L.f?mix(.125,.47,li):mix(.115,.45,li))+.26*x.spr*(1-.6*li),L.f?.44:.50,la);return[L.s*(Math.abs(L.e.x)+o),L.e.z+mix((L.f?mix(.10,.09,li)+.10*x.spr:mix(.03,-.02,li)-.10*x.spr)+.35*x.fw*(1-li),L.f?.36+.06*L.s:-.34+.08*L.s,la)-(L.f?.27:.10)*(this.reach||0)/* going, a leg is drawn out farther behind than ahead: its heel comes up */]}
+ rest(L){const x=this.x,li=x.li,la=x.la,o=mix((L.f?mix(.125,.47,li):mix(.115,.45,li))+.26*x.spr*(1-.6*li),L.f?.44:.50,la);return[L.s*(Math.abs(L.e.x)+o+(L.f?-.04:.09)*(this.reach||0)/* going, the hind foot comes down outside the fore, not on it */),L.e.z+mix((L.f?mix(.10,.09,li)+.10*x.spr:mix(.03,-.02,li)-.10*x.spr)+.35*x.fw*(1-li),L.f?.36+.06*L.s:-.34+.08*L.s,la)-(L.f?.27:.10)*(this.reach||0)/* going, a leg is drawn out farther behind than ahead: its heel comes up */]}
  toed(L){const x=this.x;return L.s*mix(L.f?.26:.22,mix(L.f?.70:.62,L.f?.42:1.05,x.la),Math.max(x.li,.4*x.spr))}
  gy_(X,Z){const y=this.ground?.(X,Z);return y===null||y===undefined?this.R.y+(this.ground?this.g.mid*this.scale:0):y}
  lifts(f,T,h){f.on=false;f.t=0;f.T=T;f.h=h;f.sx=f.x;f.sz=f.z;f.sy=f.y;f.sa=f.yaw;f.p0=f.p||0}
@@ -69,7 +69,7 @@ export class Pose{
  // it goes: which foot is lifted when comes from how fast it really goes. It stands: a foot that has been left behind is set anew
  steps(dt){const R=this.R,x=this.x,a=R.yaw,L=this.legs,k=this.scale;if(!this.feet){this.feet=L.map(l=>{const [X,Z]=this.out(...this.rest(l));return{on:true,x:X,z:Z,y:this.gy_(X,Z),yaw:a+this.toed(l),t:0,T:.3,h:0,p:0,p0:0,tx:X,tz:Z,free:0}})}const F=this.feet,v=this.vel,sp=Math.hypot(v[0],v[1]),w=this.spin,ve=sp+Math.abs(w)*1.35,round=cl(Math.abs(w)*1.35/Math.max(ve,.01)),lies=x.li>.5,still=/^(die|die_water|toppled|surge)$/.test(this.name);
   F.forEach((f,i)=>{f.free=L[i].f?x.ff:x.fh});
-  const G=GAITS[this.name]||(this.name==='swim'?GAITS.swim:this.level!==null&&this.depth>.12?GAITS.wade:sp>2.9?GAITS.rush_sand:GAITS.walk);let duty=G.duty,Tc=cl(G.T*Math.sqrt(G.v/Math.max(ve,.15)),.40,1.9);const most=mix(1.62,.86,round);if(ve*Tc*duty>most)Tc=Math.max(.40,most/(ve*duty));duty=Math.min(duty,most/(ve*Tc));this.Tc=Tc;
+  const G=GAITS[this.name]||(this.name==='swim'?GAITS.swim:this.level!==null&&this.depth>.12?GAITS.wade:sp>2.9?GAITS.rush_sand:GAITS.walk);let duty=G.duty,Tc=cl(G.T*Math.sqrt(G.v/Math.max(ve,.15)),.40,1.9);const most=mix(1.44,.86,round);if(ve*Tc*duty>most)Tc=Math.max(.40,most/(ve*duty));duty=Math.min(duty,most/(ve*Tc));this.Tc=Tc;
   const goes=!lies&&!still&&(this.going?ve>.22:ve>.42);if(goes&&!this.going){/* the foot that has been left behind farthest goes first */let b=0,m=-1;L.forEach((l,i)=>{const d=F[i].on?this.far(F[i],l):0;if(d>m){m=d;b=i}});this.ph=(G.at[b]+duty+.02)%1}this.going=goes;
   // where it comes down: where the body will be, and half a stance ahead of that
   /* what it wants may change at once, where a foot is on its way to may not */this.reach=mix(this.reach||0,this.going?cl(v[1]/2):0,1-Math.exp(-dt*8));this.half=mix(this.half??0,this.going?duty*Tc*.5:0,1-Math.exp(-dt*14));const half=this.half,aim=(f,l)=>{const r=Math.max(0,f.T-f.t),vx=(v[0]*R.c+v[1]*R.s)*k,vz=(v[1]*R.c-v[0]*R.s)*k,A=a+cl(w*r,-.9,.9),q=this.rest(l);let lx=vx*half,lz=vz*half;const n=Math.hypot(lx,lz)/k;if(n>.82){lx*=.82/n;lz*=.82/n}const [X,Z]=this.out(q[0]+(f.jx||0),q[1]+(f.jz||0),A+cl(w*half,-.35,.35),R.x+vx*r,R.z+vz*r);const tx=X+lx,tz=Z+lz,e=f.t<=dt+1e-6?1:1-Math.exp(-dt*24);f.tx+=(tx-f.tx)*e;f.tz+=(tz-f.tz)*e;f.ta=A+this.toed(l)};
@@ -77,7 +77,7 @@ export class Pose{
   else if(!still){let up=0;for(const f of F)if(!f.on)up++;let b=-1,m=lies?.42:/_wind$|^held/.test(this.name)?.34:.24;L.forEach((l,i)=>{const f=F[i];if(!f.on||f.free>.4||!F[i^1].on)return;const d=this.far(f,l)+.30*Math.abs(turn(f.yaw,a+this.toed(l)));if(d>m){m=d;b=i}});if(b>=0&&(up<1||m>.75&&up<2))this.lifts(F[b],cl(.42-.18*m,.20,.36),cl(.07+.12*m,.06,.18));/* one foot is not left for ever on the same place */else if(up===0&&(this.anew=(this.anew??3)-dt)<0){this.anew=2.5+5*this.rnd();const i=this.rnd()*4|0;if(F[i].free<.1&&!lies){this.lifts(F[i],.4,.08);F[i].jx=(this.rnd()-.5)*.14;F[i].jz=(this.rnd()-.5)*.16}}}
   L.forEach((l,i)=>{const f=F[i];if(f.free>.5){/* in the water, or in the air: it goes with the body, and is put down from there */f.on=false;f.away=true;f.t=Math.min(f.t+dt,f.T);return}
    if(f.away){f.away=false;const p=l.W;if(p){const [X,Z]=this.out(p.x,p.z);f.x=X;f.z=Z;f.y=R.y+(p.y-l.h-l.off.y)*k;f.yaw=a+l.s*.2;f.p=0;l.carry=true}f.on=true;f.tx=f.x;f.tz=f.z;this.lifts(f,.24+.05*(i&1),.05);f.p0=0}
-   if(f.on)return;f.t+=dt;aim(f,l);const u=cl(f.t/f.T),e=ss(cl((u-.06)/.90)),g=this.gy_(f.tx,f.tz);/* it goes round outward, as a leg does that hangs on the side of a body */const arc=Math.sin(Math.PI*e)*.11*l.s*k*cl(f.h/.15);f.x=mix(f.sx,f.tx,e)+R.c*arc;f.z=mix(f.sz,f.tz,e)-R.s*arc;f.y=mix(f.sy,g,e)+f.h*k*Math.sin(Math.PI*Math.pow(u,.82));f.yaw=f.sa+turn(f.ta,f.sa)*e;
+   if(f.on)return;f.t+=dt;aim(f,l);const u=cl(f.t/f.T),/* the fore foot is snatched away from under the hind one that comes down where it stood */e=ss(l.f?Math.pow(cl((u-.03)/.93),.74):cl((u-.06)/.90)),g=this.gy_(f.tx,f.tz);/* it goes round outward, as a leg does that hangs on the side of a body */const arc=Math.sin(Math.PI*e)*.11*l.s*k*cl(f.h/.15);f.x=mix(f.sx,f.tx,e)+R.c*arc;f.z=mix(f.sz,f.tz,e)-R.s*arc;f.y=mix(f.sy,g,e)+f.h*k*Math.sin(Math.PI*Math.pow(u,.82));f.yaw=f.sa+turn(f.ta,f.sa)*e;
    if(u>=1){f.on=true;f.y=this.gy_(f.x,f.z);f.jx=f.jz=0;const hit=cl(.25+.16*sp+f.h*.8,.2,1);const J=l.f?this.K.f:this.K.h;J.v-=.62*hit*hit+.06;this.K.roll.v+=.22*hit*l.s*-1;this.say?.('step',{foot:l.name,x:f.x,y:f.y,z:f.z,yaw:f.yaw,v:hit,wet:Math.max(0,this.depth)})}})}
 
  /* ---- the head ---- */

@@ -19,7 +19,7 @@ fn net(p:vec2f)->f32{let t=A.a.y;let a=noise(p*.115+vec2f(t*.012,t*.007)).r;let 
  let q=vec2i(clamp(uv+N.xz*min(up,1.2)*vec2f(.030,.045)*min(1.,9./distance(F.uCam,Q)),vec2f(.001),vec2f(.999))*F.uRes);let d2=textureLoad(tD,q,0);let P2=worldAt((vec2f(q)+.5)/F.uRes,min(d2,.99999));let bent=P2.y<h-.02&&d2<1.;let low=select(now.rgb,textureLoad(tNow,q,0).rgb,bent);let B=select(P,P2,bent);
  let sun=F.uMoonCol*max(F.uMoonDir.y,.1);let deep=h-B.y;let way=deep/max(V.y,.2)+deep*.8;let T=exp(-way*vec3f(.62,.155,.125));let lit=.95+.55*net(B.xz)*smoothstep(.05,.5,deep)*exp(-deep*.35);
  var c=low*T*lit+vec3f(.020,.125,.130)*sun*(1.-exp(-way*.42))*.30;
- let fr=.02+.98*pow(1.-sat(dot(N,V)),5.);c=mix(c,vec3f(.16,.27,.40)*sun*.30,fr);let H=normalize(V+F.uMoonDir);c+=sun*pow(sat(dot(N,H)),900.)*.9;
+ let fr=.02+.98*pow(1.-sat(dot(N,V)),5.);c=mix(c,vec3f(.16,.27,.40)*sun*.30,fr);let H=normalize(V+F.uMoonDir);c+=sun*pow(sat(dot(N,H)),1600.)*.14;
  let edge=smoothstep(.045,.0,up)*(.35+.65*smoothstep(.35,.65,noise(Q.xz*.9+A.a.y*.02).r));let f=sat(max(foam*smoothstep(.30,.72,noise(Q.xz*.55+vec2f(A.a.y*.013,0.)).g+foam*.35),edge*.14));c=mix(c,vec3f(.80,.86,.86)*sun*.26,f*.85);
  textureStore(oC,px,vec4f(c,now.a));}
 `;

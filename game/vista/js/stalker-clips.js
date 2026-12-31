@@ -12,7 +12,7 @@ export const NEXT={sink:null,notice:'stand',turn_l:'stand',turn_r:'stand',rise:'
 export const P0={hy:-.17,cy:-.18,fw:0,sx:0,yaw:0,bend:0,roll:0,arch:0,ro:0,nk:.13,ny:0,hd:-.07,hn:0,hr:0,jaw:.07,br:0,ta:.06,tb:.02,ty:0,tw:0,ts:0,sf:0,sl:0,li:0,la:0,spr:0,ff:0,fh:0,up:0,fl:0,dk:0,und:0,lk:1},NAMES=Object.keys(P0);
 export const LOW=-.643/* metres: so far the hips are down when the belly lies on the ground */;
 // how the legs go: seconds of a step cycle at `v` m/s, what part of it a foot stands, how high it is lifted; when each foot comes down (left fore, right fore, left hind, right hind)
-export const GAITS={walk:{T:1.3,v:2.2,duty:.585,h:.17,at:[.42,.92,0,.5]},wade:{T:1.45,v:1.6,duty:.62,h:.30,at:[.42,.92,0,.5]},rush_sand:{T:.9,v:3.4,duty:.47,h:.24,at:[.47,.97,0,.5]},swim:{T:.66,v:5.5,duty:.40,h:.30,at:[.52,.02,0,.5]}};
+export const GAITS={walk:{T:1.2,v:2.2,duty:.55,h:.17,at:[.28,.78,0,.5]},wade:{T:1.35,v:1.6,duty:.60,h:.30,at:[.26,.76,0,.5]},rush_sand:{T:.86,v:3.4,duty:.44,h:.24,at:[.24,.74,0,.5]},swim:{T:.60,v:5.5,duty:.38,h:.30,at:[.24,.74,0,.5]}};
 // how hard the body is held to a clip (rad/s): a blow leaves nothing to its weight
 export const HOLD={snap_l:85,snap_r:85,slap:60,surge:34,surge_wind:15,snap_wind_l:14,snap_wind_r:14,slap_wind:13};
 // what is told in the picture in which it happens (js/stalker.js: on): [when 0..1, word]

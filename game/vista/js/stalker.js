@@ -25,7 +25,7 @@
 //  hide() still() reset()     out of sight; frozen: nothing smears; as new
 //  b points bones root mesh   the body as loadFoe gives it
 //
-// WHAT MOVES THE ROOT. Any speed goes. Made for: walk 2.2 m/s (stride 2.8 m in 1.3 s), wade 1.6, rush_sand 3.4 (3.1 m in .9 s), swim 5.5. The root is moved by the rules in snap (0 to .3 m forward), surge (10 m/s for .48 s or as long as it lasts: the body presses on after it by itself), shoved (.9 m). All others on the spot; turn_l and turn_r: turn the root by up to 1.2 rad within the .7 s, or just turn it: the feet come after.
+// WHAT MOVES THE ROOT. Any speed goes. Made for: walk 2.2 m/s (stride 2.6 m in 1.2 s), wade 1.6 (2.2 m in 1.35 s), rush_sand 3.4 (2.9 m in .86 s), swim 5.5 (where its feet reach the ground it runs through the shallows at the same speed). The root is moved by the rules in snap (0 to .3 m forward), surge (10 m/s for .48 s or as long as it lasts: the body presses on after it by itself), shoved (.9 m). All others on the spot; turn_l and turn_r: turn the root by up to 1.2 rad within the .7 s, or just turn it: the feet come after.
 //   toppled: y is the ground and what the body flies above it (as js/roam-beast.js does it); it goes on turning over until it is down.
 // HOW FAR IT REACHES, metres before the root at size 1: nose 2.7, jaws shut in snap between 1.4 and 3.6, .08 s into it, at 50 degrees to that side to 25 on the other. Tail in slap: 1 to 3.4 behind it, from side to side, straight behind .11 s into it.
 //
