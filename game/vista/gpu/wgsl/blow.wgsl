@@ -8,8 +8,8 @@
 fn S(uv:vec2f)->vec3f{return textureSampleLevel(tNow,sCla,uv,0.).rgb;}
 fn e2(x:f32)->f32{return exp(-x*x);}
 fn md(x:f32,y:f32)->f32{return x-y*floor(x/y);}
-fn beat(q:vec4f,k:f32,P:vec3f,up:f32)->vec3f{if(k<=0.){return vec3f(0.);}let e=P.xz-q.xz;let s=length(e)-q.w;if(s>.5||s<-2.5||abs(P.y-q.y)>1.4){return vec3f(0.);}let n1=noise(P.xz*.23).b;return k*up*GREEN*(e2(s/.0566)*(.10+1.15*smoothstep(.38,.72,n1))+select(0.,exp(s*2.1)*(.08+.16*n1),s<0.));}
-const GREEN=vec3f(.36,1.,.09);
+fn beat(q:vec4f,k:f32,P:vec3f,up:f32)->vec3f{if(k<=0.){return vec3f(0.);}let e=P.xz-q.xz;let s=length(e)-q.w;if(s>.5||s<-2.5||abs(P.y-q.y)>1.4){return vec3f(0.);}let n1=noise(P.xz*.23).b;let r=s+(n1-.5)*.30;return k*up*BILE*(.35+1.1*n1)*(.30*e2(r/.30)+select(0.,exp(r*1.7)*.16,r<0.));}
+/* what stands in the bottle: neither green nor yellow, as old spirit goes on what lies in it */const BILE=vec3f(.66,.62,.17);
 // A line that warns has to be read on snow right under a torch as well as in the dark: it burns the brighter the brighter the ground is (LIFT), it is paler than firelight, and right beside it the ground goes dark
 const WARN=vec3f(1.,.60,.25);
 const LIFT=3.;
@@ -39,13 +39,16 @@ fn seam(d:f32,w:f32)->f32{return smoothstep(w,w*.28,abs(d));}
     if(lane){m=min(F.uMarkB.x-abs(q.x),min(q.y-F.uMarkA.y,F.uMarkA.z-q.y));fl=smoothstep(-.15,.15,p*(F.uMarkA.z-F.uMarkA.y)-(F.uMarkA.z-q.y));}else{let s=min(a-F.uMarkB.x,F.uMarkB.y-a)*r;m=min(s,min(r-F.uMarkA.y,F.uMarkA.z-r));fl=exp(-abs(a-F.uMarkB.w)*r*1.6)+.25;}
     let n1=noise(P.xz*.9+F.uTime*vec2f(.03,.11)).r;let n2=noise(vec2f(q.y*.35+select(0.,F.uTime*(.5+1.6*p),lane),q.x*1.7)).b;let in1=smoothstep(-.012,.012,m);let w=.0005+.0007*p;let near=smoothstep(F.uMarkA.y-.1,F.uMarkA.y+.7,select(r,q.y,lane));
     shade*=1.-in1*up*near*(.18+.22*p)*(.6+.6*n1);dark=max(dark,up*near*seam(m,.17)*(.20+.45*p));add+=up*near*(vec3f(1.,.58,.22)*exp(-m*m/(w*(.35+1.6*n1)))*(.18+.82*p*p)*(.25+1.95*n1*n1)+vec3f(1.,.44,.12)*in1*fl*(.022+.12*p*p)*(.35+1.3*n2));}}
-  // an eye rests on the ground. Open: its own green light, the iris exactly as wide as what will come down there, and with every beat one claw more around it. Shut: the light is gone, and the place is left, burned in, hard as a brand
-  if(F.uEyeK.z>0.){let e=P.xz-F.uEye.xz;let l=length(e);let R0=F.uEye.w;let h=abs(P.y-F.uEye.y);if(l<R0*2.&&h<1.1&&N.y>.25){let up=smoothstep(.25,.65,N.y)*smoothstep(1.1,.6,h)*F.uEyeK.z;let lk=F.uEyeK.y;let an=atan2(e.x,e.y)-F.uEyeK.w;let r=l/R0;
-    let f1=noise(vec2f(an*2.22817,l*.16+F.uTime*.05)).b;let n1=noise(P.xz*1.7).r;let ed=l-R0;let ring=exp(-ed*ed/mix(.0011,.0007,lk));let iris=smoothstep(.20,.42,r)*smoothstep(1.02,.92,r)*(.18+1.7*smoothstep(.42,.80,f1));var claw=0.;var hot=0.;dark=max(dark,up*seam(ed,.20)*(.25+.05*F.uEyeK.x+.25*lk));
-    for(var i=0;i<5;i++){let a=md(an-(f32(i)-2.)*1.25664+PI,2.*PI)-PI;let q=F.uEyeK.x-f32(i);let on=sat(q*7.);let y=(l-R0*mix(1.13,1.015,lk))/(R0*.46);let w=.072*sat(y*3.2)*sat(1.15-y);if(y<0.||y>1.||cos(a)<=0.||w<=0.){continue;}let c=smoothstep(w,w*.35,abs(a*l-.10*y*y));claw+=c*on;hot+=c*on*exp(-max(q,0.)*2.4);}
-    let A=vec3f(1.,.47,.13);add+=up*(1.-lk)*(GREEN*(ring*(.30+.10*F.uEyeK.x)*(.5+n1)+iris*(.035+.028*F.uEyeK.x)+claw*(.55+.7*n1))+vec3f(.75,1.,.42)*hot*1.5);
-    shade*=1.-lk*up*.62*smoothstep(1.,.82,r);add+=up*lk*(vec3f(1.,.62,.26)*ring*1.5*(.55+.9*n1)+A*claw*1.1*(.5+n1)+A*exp(-abs(ed)*select(5.,9.,ed>0.))*.10);}}
-  // a beat of green light running out over the ground
+  // it has laid its eye on a place. What it lies in sweats up out of the stone there: from the line where the grip will close, with every beat of the nails one tongue more crawls inward, and with the fifth the pool is shut. It is wet and thick, it shows the lamps and the light of the bottle. When the lid falls that light is gone: the pool lies black, drawn tight, and its rim is dried on, pale as bone
+  if(F.uEyeK.z>0.){let e=P.xz-F.uEye.xz;let l=length(e);let R0=F.uEye.w;let h=abs(P.y-F.uEye.y);if(l<R0*1.5&&h<1.1&&N.y>.25){let up=smoothstep(.25,.65,N.y)*smoothstep(1.1,.6,h)*F.uEyeK.z;let lk=F.uEyeK.y;let an=atan2(e.x,e.y)-F.uEyeK.w;let r=l/R0;
+    let n1=noise(P.xz*.62);let n2=noise(P.xz*1.9+.4);let n3=noise(P.xz*4.7);let ed=l-R0+(n2.r-.5)*.030;let b=F.uEyeK.x;
+    /* how far in from the rim it has come, in this direction: five tongues, each creeping on after its beat, ragged, thick at the end */var go=.035+.03*n1.r;for(var i=0;i<5;i++){let q=b-f32(i);if(q<=0.){continue;}let a=md(an-(f32(i)*2.-2.)*1.25664+(n1.g-.5)*.9+PI,2.*PI)-PI;let g=1.-exp(-q*2.6);go=max(go,g*1.18*exp(-a*a*mix(5.5,1.1,smoothstep(.2,2.2,q)))+.05*g*e2(a/.8));}
+    let D=go*R0-(R0-l)+((n1.b-.5)*.30+(n2.g-.5)*.17)*smoothstep(0.,.18,R0-l);let film=max(smoothstep(-.012,.030,D),lk)*smoothstep(.012,-.012,ed)*up;let lip=film*(e2((D-.045)/.040)*(1.-lk)+e2((ed+.045)/.040));
+    /* the liquid: it takes the red and the blue out of what lies under it, thick places the more */let th=.60+.40*smoothstep(.0,.35,D)+.25*(n1.r-.5);glow-=film*mix(vec3f(.74,.62,.93)*th,vec3f(.86,.85,.84),lk);
+    /* and it is wet: slow swellings on it, a round lip, and each lamp stands in it */let sw=F.uTime*.13;let w1=noise(P.xz*.23+vec2f(sw,-sw*.7)*.25);let w2=noise(P.xz*.47-vec2f(sw*.8,sw)*.25);let n=normalize(vec3f((w1.r-.5)*.42+(w2.g-.5)*.26,1.,(w1.b-.5)*.42+(w2.r-.5)*.26)+vec3f(e.x,0.,e.y)/max(l,.05)*(e2((ed+.035)/.035)*.9-e2((D-.035)/.035)*.8*(1.-lk)));let V=normalize(F.uCam-P);var sp=vec3f(0.);for(var i=0;i<i32(F.uLN);i++){let d=L[i].p.xyz-P;let d2=dot(d,d);let g=atten(d2,L[i].c.w);if(g<=0.){continue;}let H=normalize(d/sqrt(d2)+V);sp+=L[i].c.rgb*g*(pow(sat(dot(n,H)),90.)*3.2+pow(sat(dot(n,H)),14.)*.14);}add+=film*min(sp*.045,vec3f(.40))*mix(1.,.8,lk);
+    /* a little of the bottle's own light hangs in it, brightest where it is still creeping */let ca=smoothstep(.50,.74,w1.g*.55+w2.b*.45);add+=film*(1.-lk)*BILE*(.004+.014*ca+.050*lip)*(.6+.10*b);
+    /* exactly how far: the line where it has crept out of the stone */let br=.30+1.1*smoothstep(.40,.66,n1.g*.5+n2.b*.5);let ln=exp(-ed*ed/.00050);dark=max(dark,up*seam(ed-.05,.13)*(.30+.04*b));add+=up*ln*br*mix(BILE*(.105+.022*b),vec3f(.72,.55,.34)*.21,lk);glow+=up*exp(-abs(ed)*7.)*step(0.,ed)*BILE*(.15+.08*b)*(1.-lk);}}
+  // a beat of the bottle's light passing over the stones: it only lights what is there
   {let up=smoothstep(.15,.6,N.y);add+=beat(F.uPulseA,F.uPulseK.x,P,up)+beat(F.uPulseB,F.uPulseK.y,P,up);}
   // where nails went in the stone is split
   if(F.uSplit.w>0.){let e=P.xz-F.uSplit.xz;let l=length(e);if(l<1.75&&abs(P.y-F.uSplit.y)<.5){let t=(atan2(e.x,e.y)/(2.*PI)+.5)*11.;var k0=0.;for(var j=-1;j<2;j++){let id=md(floor(t)+f32(j),11.);let hs=fract(sin(id*12.9898+F.uSplit.x*3.1)*43758.5453);let wv=(noise(vec2f(l*.42+hs*3.,id*.37)).r-.5)*1.5;let c=floor(t)+f32(j)+.5+(hs-.5)*.7;let d1=abs(t-c-wv*l*.75)*.5712*l;let len=.75+.95*hs;k0=max(k0,smoothstep(.022*(1.-l/len)+.003,0.,d1)*step(l,len));}
