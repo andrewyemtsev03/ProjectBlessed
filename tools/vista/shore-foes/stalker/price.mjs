@@ -1,0 +1,4 @@
+// What packs of stalkers cost while they hunt him: runner/rate.mjs with none, 5 and 10 stalkers in place of its 12 and 24 runners. All its options (--old "js/stalker.js=<file>;..", --proc, --who, --tier); only on a quiet card and under the BENCH flag.   HERO_MODULES=.. node price.mjs
+import '../../hero/modules.mjs';import {registerHooks} from 'node:module';
+registerHooks({load(url,ctx,next){const r=next(url,ctx);if(!/runner\/rate\.mjs$/.test(url))return r;return{...r,source:String(r.source).replaceAll('kind=runner&many=12','kind=stalker&many=5').replaceAll('runners','stalkers').replaceAll('[24,12,0]','[10,5,0]').replaceAll('[0,12,24]','[0,5,10]').replaceAll('{0:[],12:[],24:[]}','{0:[],5:[],10:[]}').replaceAll('R.R[24]','R.R[10]').replaceAll('the 24 take','the 10 take')}}});
+await import('../runner/rate.mjs');
