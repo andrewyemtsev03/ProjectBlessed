@@ -1,0 +1,2 @@
+// The Club-tail at a lone spot of a place to roam. Its fight: fight-clubtail.js. It only warns until he stays too near or strikes it; an anchor may say otherwise (`warns`: beside its clutch it warns at 9 m)
+export default{id:'clubtail',name:'The Club-tail',leash:16,patience:2.5,sees:7,low:true,clock:true,warns:{at:7,near:4.5,sec:2},load:()=>import('./fight-clubtail.js'),settle:(M,at,back)=>M.settle(at,back),homeward:M=>M.homeward(),may:M=>M.f.state==='hunt',warn:(M,on,dt,at,near)=>M.warn(on,at,dt,near),warned:M=>M.m.warned,provoke:M=>M.m.rouse('provoked')};

@@ -186,23 +186,23 @@ A nip works like the skeletons' claws (`grazes`, *code*): in the middle of his o
 
 **Role.** The fight about timing. The shadow on the sand is the warning. Struck once in the right moment, it never flies again.
 
-**Before it notices him.** Two perch on the edge with wings folded like torn tents, one preens, one glides a slow circle at 5 m. Their shadows cross the sand before he sees them.
+**Before it notices him.** Two perch on the edge with wings folded like torn tents, one preens, one glides a slow circle at 3 m. Their shadows cross the sand before he sees them.
 
 **Noticing.** A long dry scream from the one in the air. The perched ones drop off the edge, open their wings and land on all fours around him, or join the circle.
 
 | Move, begins when he is | Tell | Times | Shape | Damage, push | Answer |
 |---|---|---|---|---|---|
-| **Dive**, 7–10 m, from the air | hangs still, screams, folds its wings; its shadow grows sharp and dark and runs up to him | 1.00 / 0.40 / 0.72 / 0.90 | lane 11.6 long, half 1.1, 14 m/s, lowest at 0.6 m above the sand | 14, 1.2 | step out of the lane, or strike as it passes: **any blow brings it down** |
+| **Dive**, 3.5–10 m, from the air | hangs still, screams, folds its wings; its shadow grows sharp and dark and runs up to him | 1.00 / 0.40 / 0.72 / 0.90 | lane 11.6 long, half 1.1, 14 m/s, lowest at 0.6 m above the sand | 14, 1.2 | step out of the lane, or strike as it passes: **any blow brings it down** |
 | **Beak stab**, up to 3.2 m, on foot | head drawn back over the shoulders, beak closed, one forefoot lifted | 0.70 / 0.25 / 0.10 / 0.90 | lane 0.6–3.4, half 0.4 | 12, 0.5 | step aside; the beak sticks in the sand 0.6 s of the rest; parry |
 | **Wing blow**, he has stood within 2.5 m for 1.2 s | rears up, both wings open wide, light shines red through the skin | 0.80 / 0.28 / 0.16 / 0.60 | sector 0–3.3, ±1.30 | 6, 2.0 | get behind it; it uses the blow to take off |
 
 **The pack.**
-- Never more than half of them (rounded up) in the air. One stays up 6 s at most, then dives or lands. He never has to wait for a target.
+- Never more than half of them (rounded up) in the air, circling him at 6.5 m, 3 m up, so that the picture shows them. One stays up 6 s at most, then dives or lands. He never has to wait for a target.
 - On foot they go round him at 4–5 m, low, one forefoot after the other. One stabs at a time.
 - A dive and a stab never land less than 0.80 s apart.
 - A blow drives a flyer back 1–2 m and tips it over: 0.9 s on the ground, open. Struck out of the air it tumbles 4 m and lies 1.6 s.
 - **At half health or less it cannot fly again.** One longsword blow is always enough for that. From then on it drags a wing and only stabs.
-- In a dive it can be struck from 1.8 m height down. While circling at 5 m nothing reaches it, and it hurts nobody.
+- In a dive it can be struck from 1.8 m height down. While circling at 3 m nothing reaches it, and it hurts nobody.
 
 **Death.** On foot it is thrown about 5–6 m in a tangle of wings. In the air the wings go slack and it comes down spinning in at most 0.8 s. The skin settles last. Gone after 10 s.
 
@@ -227,7 +227,7 @@ A nip works like the skeletons' claws (`grazes`, *code*): in the middle of his o
 
 **Role.** The great fight of the shore. It has one bad side. He wins by staying there, and by knowing when to leave it.
 
-**Its body.** The picture shows its right side: **the right eye is the blind one, and the spears and the chain are on the right flank too.** Standing in front of it, that is on the hero's left.
+**Its body.** The picture shows its right side: **the right eye is the blind one.** (The owner: no spears and no chain, a regular tyrannosaur.) Standing in front of it, that is on the hero's left.
 - `blind`: bearings from 0.60 to 2.40 rad to its right, up to 9 m.
 - It hears and smells him there, so it never looks lost. It turns that way at 0.9 rad/s instead of 1.7. The hero running round it at 4 m makes 1.15 rad/s: closer than 5 m he can stay there, and it only catches up when he stops.
 - Every blow from there counts as on an `open` enemy (34% critical).
@@ -235,13 +235,13 @@ A nip works like the skeletons' claws (`grazes`, *code*): in the middle of his o
 | Zone (`one:'tyrant'`) | Middle: ahead, side (+ left) | r, h (m) | Counts |
 |---|---|---|---|
 | legs | 0, +1.1 and 0, −1.1 | 0.75, 2.4 | 1.0 |
-| right flank with the spears | 0.8, −1.3 | 0.8, 2.4 | 1.2 |
+| right flank | 0.8, −1.3 | 0.8, 2.4 | 1.2 |
 | head, only while it is down (bite, plough, reeling) | 4.6, 0 | 0.9, 1.8 | 1.3 |
 | tail root | −2.6, 0 | 0.7, 2.4 | 0.8 |
 
 About 70 longsword blows from anywhere, about 50 on the blind flank.
 
-**Before it notices him.** It sleeps on its left side in the clearing with the blind eye up. The eye is open and white, which looks as if it were awake. The breath moves the ferns. The chain shifts. At 8 m, or at the first blow, it wakes: nostrils, then the good eye, then it stands up (2.4 s, no damage).
+**Before it notices him.** It sleeps on its left side in the clearing with the blind eye up. The eye is open and white, which looks as if it were awake. The breath moves the ferns. At 8 m, or at the first blow, it wakes: nostrils, then the good eye, then it stands up (2.4 s, no damage).
 
 | Move, begins when he is | Tell | Times | Shape | Damage, push | Answer |
 |---|---|---|---|---|---|
@@ -250,13 +250,13 @@ About 70 longsword blows from anywhere, about 50 on the blind flank.
 | **Stamp**, he is under it or 2.5 s on the blind flank | that leg lifts high and hangs there, sand trickles from the claws | 0.95 / 0.40 / 0.12 / 0.90 | spot r 1.5 under the foot; then a ring of sand out to 3.6 at 8 m/s, 10 damage | 28, 1.0 | leave; roll through the ring |
 | **Tail**, behind it | hips swing the other way, tail bends into a bow | 1.10 / 0.40 / 0.38 / 1.20 | sector behind 1.5–6.2, ±1.40 | 26, 1.7 | roll through against the swing, or be farther out |
 | **Run**, 8 m and more | scrapes the ground twice, head low, snorts sand | 1.30 / 0.45 / 1.00 / 1.50 | lane 16 long, half 1.4, 11 m/s; bends after him 0.35 rad/s, **only to its left** | 34, 2.0 | leave toward its blind side |
-| **Chain** (below half), 2 s on the blind flank | the chain comes loose, is dragged back over the sand, body coils to the left | 1.15 / 0.40 / 0.34 / 1.30 | sector 1.2–5.6, from 0.20 to 2.70 on its right | 24, 1.5 | get in front or behind, or roll through toward the tail |
+| **Flank slam** (below half), 2 s on the blind flank | weight shifts onto the left leg, the right foot lifts and drags, the body coils to the left and leans away; then hip and shoulder are thrown to the right and the tail follows | 1.15 / 0.40 / 0.34 / 1.30 | sector 1.2–5.6, from 0.20 to 2.70 on its right | 24, 1.5 | get in front or behind, or roll through toward the tail |
 | **Roar** (once, at half) | stops whatever it does, head up | 0.70 / – / 1.50 / 0.40 | nothing hurts; sand and ferns blow away from it | 0 | free time to strike |
 
 **Phases.**
 - *Whole to half:* one move at a time. It answers the blind flank with the stamp only.
-- *At half:* the roar. A spear breaks off, the chain hangs free.
-- *Below half:* tells 10% shorter (none under 0.85 s). It links two: bite then bite the other way (0.85 s tell), or plough then stamp. After the second it is open 0.55 s longer. The chain now answers the blind flank; it uses it at most every 7 s.
+- *At half:* the roar.
+- *Below half:* tells 10% shorter (none under 0.85 s). It links two: bite then bite the other way (0.85 s tell), or plough then stamp. After the second it is open 0.55 s longer. The flank slam now answers the blind flank; it uses it at most every 7 s.
 - It never does the same move three times running. After 4 blows into one rest it ends the rest early, as the Sting-Tailed Beast does.
 - 20 blows without a pause of 2.5 s: it drops on one knee for 1.2 s, head down and open. Then not again for 18 s.
 
@@ -264,14 +264,14 @@ If a run ends in a tree or a rock it is dazed 2.0 s. The place should offer two 
 
 **Leaving.** At 26 m it stops, roars after him (the sound only) and walks home.
 
-**Death.** 4.5 s. It takes two more steps after him, the leg does not hold, it falls on its left side, away from him, spears up. The ground shakes once. The good eye stays on him until it closes. The body stays until he leaves the place.
+**Death.** 4.5 s. It takes two more steps after him, the leg does not hold, it falls on its left side, away from him. The ground shakes once. The good eye stays on him until it closes. The body stays until he leaves the place.
 
 **Clips**
 
 | Clip | Clip | Clip |
 |---|---|---|
-| `sleep` L 6.0 | `plough_wind` 1 1.20 | `chain_wind` 1 1.15 |
-| `wake` 1 2.4 | `plough` 1 0.45, `plough_rest` 1 1.30 | `chain` 1 0.34, `chain_rest` 1 1.30 |
+| `sleep` L 6.0 | `plough_wind` 1 1.20 | `slam_wind` 1 1.15 |
+| `wake` 1 2.4 | `plough` 1 0.45, `plough_rest` 1 1.30 | `slam` 1 0.34, `slam_rest` 1 1.30 |
 | `idle` L 4.0 | `stamp_wind_l` `_r` 1 0.95 | `roar` 1 2.6 |
 | `sniff` 1 1.6 (toward the blind side) | `stamp_l` `_r` 1 0.12, `stamp_rest` 1 0.90 | `flinch` 1 0.3 (laid over) |
 | `walk` L 1.8 | `tail_wind_l` `_r` 1 1.10 | `kneel` 1 1.2 |
@@ -279,9 +279,9 @@ If a run ends in a tree or a rock it is dazed 2.0 s. The place should offer two 
 | `bite_wind` 1 1.00, `bite_again` 1 0.85 | `run_wind` 1 1.30 | `held` L 2.0 |
 | `bite` 1 0.16, `bite_rest` 1 1.20 | `run` L 0.62, `run_rest` 1 1.50 | `die` 1 4.5 |
 
-The chain is simulated, not in the clips. Weight: at each step the head dips and comes back 0.1 s later; the belly swings after the hips.
+Weight: at each step the head dips and comes back 0.1 s later; the belly swings after the hips.
 
-**Sounds** (`tyrant-…`): breath in sleep (loop), nostrils, step (4, felt more than heard), jaw hinge creaking, jaws meeting (3), chain dragged and lashed (dull rusted iron on hide and sand; it must never ring), wood of the spears groaning, claws scraping before a run, roar (2), low growl (loop) when he is on the blind side, the fall.
+**Sounds** (`tyrant-…`): breath in sleep (loop), nostrils, step (4, felt more than heard), jaw hinge creaking, jaws meeting (3), claws scraping before a run, roar (2), low growl (loop) when he is on the blind side, the fall.
 
 ## 7. The Club-tail
 
@@ -380,7 +380,7 @@ Together: 24 runners, 10 flyers, 8 stalkers, 2 Club-tails, 1 Tyrant.
 2. **Carrion runners** come in crowds of up to twelve. One sword blow kills one and throws it about seven metres.
 3. **Surf stalkers** are strong in the water and clumsy on dry sand. Lure them out. Four or five blows each.
 4. **Cliff flyers** dive at you; their shadow warns you. One hit with the sword and it can never fly again. The second kills.
-5. **The Tyrant** is blind on its right side. Stay there and you do more damage, until it stamps or lashes its loose chain.
+5. **The Tyrant** is blind on its right side. Stay there and you do more damage, until it stamps or throws its flank at you.
 6. **The Club-tail** leaves you alone if you leave it alone. From the front your sword hardly hurts it; from behind it does.
 7. Two of its attacks go wrong if you dodge them: the club gets stuck, or it lies there with its belly free.
 8. The beach starts easy with four runners and ends at the Tyrant's lair, about 25 minutes. Six chests, each with its own guards.
