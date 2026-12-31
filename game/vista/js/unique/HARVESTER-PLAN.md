@@ -44,6 +44,17 @@ Each submitted ONCE, HD v3.5, detailed geometry, 4K texture, PBR, delight. Do no
 - Looking at it: tools/vista/weapons/harvester/carry.mjs plays it with real keys and measures how near the iron comes to head, trunk, legs, cape and ground; poses.mjs draws those pictures in a bright room.
 - `boss.mjs <enemy>`: Death against a boss in its real fight. `look.mjs --hold s`, `film.mjs` plan `r@.4~1.75` keep the button down.
 
+## NOW: only his scythe, in shadow (the owner's choice, 31 December: "just make the big scythe in shadow")
+No body at all. What was written below about hood, skull, bank and figure is history; the noise, the chessboard, the streaks' order and `rect` still hold.
+- harvest-death.wgsl `shape`: haft and blade in the plane of the swing, 1 = from the hero to its point (HOOK, HEAD also in harvester-spirit.js: `along`). Black, a thin violet edge, a veil of shadow behind it. harvest-now.wgsl: what the shaders know. harvest-over.wgsl: laid over the finished picture (world.clear), with the ground dark under the sweep.
+- harvester-spirit.js: `pose` reckons the blade of the rules as before, `stands` what is seen of it. path.mjs proves the blade's way unchanged.
+- harvester-wisps.js: 45 streaks off the blade, 36 up from the ground into it while it gathers. harvester.js `drinks`: lanterns dip near it, dust is drawn up. No violet lamp under the sun (it was pink on the sand).
+### State, 31 December: finished
+- Seen in stills and film in the shrine and the Court: all three blows, the held turn, blows toward the eye. On the final files: test.mjs all good, exact.mjs PASS, path.mjs: the blade of the rules goes its old way (2 mm apart at most, at the start only).
+- Speed (rate.mjs, 2560x1440). The scythe itself costs the card .13 to .24 ms where the figure of smoke cost .5 to .9. Pictures a second go up and down with the other work on the computer (the script alone takes 7 to 11 ms, with no scythe there too): Medium in the shrine gave 58, 75, 88 and 98 in the full turn (the old one 67 and 81), Low in the Court 112. The 106 of the last speed job was NOT reached that day: measure Medium again on a quiet computer. The 7 the owner saw on Low did not come back, not with that version either.
+- `lamp` in harvester-fx.js gives no light by day (it made the sand pink). `stands` keeps the bend of the blade clear of the real ground (`rim`); only what is seen, not the rules.
+- assets/harvester/skull.bin is loaded by nothing now.
+
 ## Death as a spirit of living smoke (the owner's choice, 30 December: smoke alone)
 There is no switch any more. Order of drawing: ground bank and body into a picture of their own at the picture's inner size (`stand` in harvester-fx.js), that laid over the scene, then the streaks, then the fire of the swing.
 - harvest-noise.wgsl: the noise all of it is cut from, 128 cubed, worked out once at load. Heaps, small heaps, ropes (rounded backs, sharp creases), a smooth one.
