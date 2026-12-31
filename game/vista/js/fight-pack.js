@@ -53,7 +53,7 @@ export class Mind extends Foe{
 
  reset(){this.t=0;this.mode='sleep';this.next=0;this.crossing=3;this.way=R()<.5?1:-1;this.lost=0;this.both=0;this.passed=null;this.hits=[];this.ending=0;this.hid=null;for(const q of this.all){Object.assign(q,{mend:0,hp:q.max,dead:false,gone:0,v:0,om:0,cool:0,whirl:0,flung:false,poise:0,shoved:null,falls:null,think:0,steer:null,slow:0,legs:W.legs,runs:0,pace:1,cross:null,jam:0,lost:0,late:0,caught:0,soft:false,last:-9,told:0,wait:0,past:0,met:false,hit:false,pair:null,shy:R()<.4,bed:true});this.lay(q,true)}this.F.f={x:W.lair[0],z:W.lair[1],y:0,r:.3,face:0,state:'sleep',st:0,dead:false,hp:this.max};this.sum(0)}
  // he lies in the sand as if he had lain there for years: down, and so long that he never throws himself about
- lay(q,put){const b=q.b;if(put){b.reset();b.root.position.set(q.home[0],this.arena.y(q.home[0],q.home[1])??0,q.home[1]);b.root.rotation.set(0,q.home[2],0);b.setGone(0)}b.play('down',{length:1e9});b.ember=b.heat=0;q.v=q.om=0;q.bed=true;q.at=b.stance()}
+ lay(q,put){const b=q.b;if(put){q.broke=null;b.root.visible=true;b.reset();b.root.position.set(q.home[0],this.arena.y(q.home[0],q.home[1])??0,q.home[1]);b.root.rotation.set(0,q.home[2],0);b.setGone(0)}b.play('down',{length:1e9});b.ember=b.heat=0;q.v=q.om=0;q.bed=true;q.at=b.stance()}
 
  /* ---- what the Fight and the weapons ask ---- */
  // there is no one body here for fight.js to bump into and strike at: each of them is met by himself (targets)
@@ -77,8 +77,8 @@ export class Mind extends Foe{
  step(dt,raw){const F=this.F,p=this.pos;this.t+=dt;this.f.st+=dt;if(this.ending)this.ends(raw);
   if(this.mode==='sleep'){if(!F.fallen&&this.live.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<W.wake))this.wake()}
   else if(this.mode==='hunt'){this.leave(dt);if(this.mode==='hunt'&&!F.fallen)this.hunt(dt)}
-  for(const q of this.all)if(q.mend)this.mends(q,dt);for(const q of this.live)if(!q.iced)this.brain(q,dt);for(const q of this.all)if(!q.iced)this.flies(q,dt);this.meet(dt);
-  for(const q of this.all)if(!q.iced&&(!q.b.asleep||q.b.gone>0))q.b.update(dt,{wind:this.world.wind});for(const q of this.live)q.at=q.b.stance();this.body2(dt);this.stands(dt);this.sum(dt);this.rolls()}
+  for(const q of this.all)if(q.mend)this.mends(q,dt);for(const q of this.live)if(!q.iced)this.brain(q,dt);for(const q of this.all)if(q.broke){if((q.broke.t+=raw)>=q.broke.hold&&q.gone<1){q.gone=1;q.b.root.visible=false}}else if(!q.iced)this.flies(q,dt);this.meet(dt);
+  for(const q of this.all)if(!q.iced&&!q.broke&&(!q.b.asleep||q.b.gone>0))q.b.update(dt,{wind:this.world.wind});for(const q of this.live)q.at=q.b.stance();this.body2(dt);this.stands(dt);this.sum(dt);this.rolls()}
  sum(){const f=this.f;let hp=0,b=null,D=1e9;for(const q of this.live){hp+=q.hp;const d=Math.hypot(q.x-this.pos.x,q.z-this.pos.z);if(d<D){D=d;b=q}}f.hp=hp;if(b){f.x=b.x;f.y=b.y;f.z=b.z;f.r=b.r}this.write()}
  // one loop for all that roll: the one that is loudest where he stands
  rolls(){let at=null,v=0,most=0;for(const q of this.live)if(!q.bed&&!q.b.fell){const k=q.v/(1+(this.dist(q)/9)**1.8);if(k>most){most=k;v=q.v;at=[q.x,q.z]}}this.snd.hum?.(v*1.3,at)}
@@ -164,8 +164,8 @@ export class Mind extends Foe{
  ices(id){const q=this.who(id),b=q.b,p=b.root.position;if(q.pair)q.pair.pair=null;q.ice={x:p.x,y:p.y,z:p.z,a:b.root.rotation.y,cool:q.cool,up:b.hop,v:0,down:0};Object.assign(q,{iced:true,woke:false,pair:null,cross:null,shoved:null,v:0,om:0,cool:Infinity/* nobody sends him */});if(b.state==='charge')q.past||=b.t||1e-3;b.dust.on=false;b.play=b.flinch=()=>0}
  // where he was, whatever has pushed at him. In the air he comes down as he is
  stands(dt){for(const q of this.live)if(q.iced){const i=q.ice,r=q.b.root;if(i.down<i.up){i.v+=14*dt;i.down=Math.min(i.up,i.down+i.v*dt)}r.position.set(i.x,i.y-i.down,i.z);r.rotation.y=i.a;r.updateMatrixWorld(true);q.at=q.b.stance()}}
- // a blow on the ice: what it takes, and splinters. The last one frees him, and he flies and breaks as ever
- chips(q,s){if(q.dead)return;if(s.dmg>=q.hp){this.melts(q.id);return this.strikes(q,s)}const [x,z]=s.way,k=s.weight;q.hp-=s.dmg;q.woke=true;this.splinters(V(...s.p),x,z,10+16*k*(s.crit?1.5:1));this.say('struck',q,{dmg:s.dmg,crit:s.crit,weight:k,weapon:s.strike?.weapon,p:s.p})}
+ // a blow on the ice: what it takes, and splinters. The last one breaks him with the ice: he stands cracked for a moment, then nothing is left of him (gpu/frost-bind.js shows it)
+ chips(q,s){if(q.dead)return;if(s.dmg>=q.hp){const v=s.push?.v??[s.way[0]*5,1,s.way[1]*5],i=q.ice;this.melts(q.id);q.b.root.position.y=i.y-i.down;q.broke={v:[...v],at:[...s.p],t:0,hard:cl((s.push?.metres??8)/8,.6,2.2),hold:.07+.028*Math.min(3,this.all.filter(o=>o.broke&&o.broke.t<=.02).length)};return this.strikes(q,s)}const [x,z]=s.way,k=s.weight;q.hp-=s.dmg;q.woke=true;this.splinters(V(...s.p),x,z,10+16*k*(s.crit?1.5:1));this.say('struck',q,{dmg:s.dmg,crit:s.crit,weight:k,weapon:s.strike?.weapon,p:s.p})}
  melts(id){const q=this.who(id);if(!q?.iced)return;const b=q.b,i=q.ice;delete b.play;delete b.flinch;q.iced=false;q.cool=i.cool;b.root.position.y=i.y;if(i.up){/* he is on the ground now, and lands */b.hop=0;if(b.state==='thrown')b.t=Math.max(b.t,b.flight.T);else if(b.state==='hop')b.t=Math.max(b.t,.27)}}
  thaws(id){const q=this.who(id);this.melts(id);if(q.b.state==='wind'||q.b.state==='charge'){q.b.play('circle');q.past=q.runs=0;q.cool=Math.max(q.cool,.8)}if(q.woke&&(this.mode==='sleep'||q.bed))this.rouse(q)}
 
@@ -206,7 +206,7 @@ export class Mind extends Foe{
  // his blow was turned aside: out of a rush he goes over, and lies there for the answer
  turned(q,sec){void sec;if(q.caught>0)return;const b=q.b,f=b.root.rotation.y,s=Math.sin(f),c=Math.cos(f);q.hit=true;q.pair=null;q.v=0;b.vel.set(-s*2.4,0,-c*2.4);b.play('fall');q.cool=1.2;this.note('parried',{id:q.id});const o=b.root.position;this.splinters(V(o.x+s*.5,o.y+.7,o.z+c*.5),-s,-c,24)}
  kill(q,x,z,k,P){const F=this.F,b=q.b,o=b.root.position,last=this.live.length===1,l=Math.hypot(x,z)||1;q.dead=true;q.caught=0;q.hp=0;q.pair=null;q.died=this.t;this.hot=null;F.stop=Math.max(F.stop,last?.30:.12);
-  q.falls={x:P?.way[0]??x/l,z:P?.way[1]??z/l,last};/* he flies, and breaks where he comes down. The last of them whirls out slowly like a dropped plate */if(P?.v)this.throws(q,P,true);else b.play('die',{x:x/l,z:z/l,k:(last?1.7:1)*cl(.8+.25*k,.8,1.4),speed:last?.42:1});b.ember=1;this.splinters(V(o.x,o.y+.6,o.z),x/l,z/l,last?120:64);this.world.weather?.burst?.({x:o.x,y:o.y,z:o.z,r:.5,k:last?.7:.9,dx:x/l*2.4,dz:z/l*2.4,up:1});this.jolt(x/l,z/l,last?18:11);const C=this.fx.cam;C.shake=Math.max(C.shake,last?1:.5);C.fv-=last?26:11;this.spark(o,last?1.6:1);
+  q.falls={x:P?.way[0]??x/l,z:P?.way[1]??z/l,last};/* he flies, and breaks where he comes down. The last of them whirls out slowly like a dropped plate */if(q.broke)b.dead=true;else if(P?.v)this.throws(q,P,true);else b.play('die',{x:x/l,z:z/l,k:(last?1.7:1)*cl(.8+.25*k,.8,1.4),speed:last?.42:1});if(!q.broke)b.ember=1;this.splinters(V(o.x,o.y+.6,o.z),x/l,z/l,last?120:64);this.world.weather?.burst?.({x:o.x,y:o.y,z:o.z,r:.5,k:last?.7:.9,dx:x/l*2.4,dz:z/l*2.4,up:1});this.jolt(x/l,z/l,last?18:11);const C=this.fx.cam;C.shake=Math.max(C.shake,last?1:.5);C.fv-=last?26:11;this.spark(o,last?1.6:1);
   this.note('kill',{id:q.id,left:this.live.length});this.say('broken',q,{left:this.live.length});if(this.live.length===1){this.say('last',this.live[0]);this.next=Math.min(this.next,.8);this.live[0].cool=0}
   if(last){this.f.dead=true;this.f.hp=0;this.mode='dead';this.ending=1e-3;F.over=1e-3;F.go('die');this.say('won',q);if(this.hud.left<9)this.hud.left=.01}else this.next=Math.max(this.next,.55)}
  // it is over: the last one whirls out, and when he lies still, all of them go back to sand, one after the other, he last
