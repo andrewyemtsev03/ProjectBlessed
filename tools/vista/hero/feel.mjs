@@ -19,7 +19,26 @@ export const ROWS={
  drop:{l:'longsword',r:'pistol',do:[['l',.2],['r',.30],['l',.9]],t:'sword, then gun'},
  lance:{l:'longsword',r:'pistol',do:[['r',.2],['l',.30],['l',.9]],t:'gun, then sword'},
  mill:{l:'longsword',r:'longsword',do:[['b',.2]],t:'two swords, both buttons'},
- both:{l:'dagger',r:'longsword',do:[['b',.2],['r',.9]],t:'dagger and sword, both buttons'}};
+ both:{l:'dagger',r:'longsword',do:[['b',.2],['r',.9]],t:'dagger and sword, both buttons'},
+ dag:{l:N,r:'dagger',do:[['r',.2],['r',.18],['r',.18],['r',.25]],t:'one dagger: click, click, click, click'},
+ dagmiss:{l:N,r:'dagger',who:[],do:[['r',.2],['r',.18],['r',.18]],t:'the dagger at nobody'},
+ dagwalk:{l:N,r:'dagger',at:[2.6,3.4],do:[['+d',.1],['+s',0],['r',.35],['r',.18],['r',.18],['-d',.5],['-s',0]],t:'dagger, walking'},
+ dagroll:{l:N,r:'dagger',do:[['r',.2],['+a',.12],['roll',.05],['-a',.1],['r',.35]],t:'dagger, roll, dagger'},
+ dags:{l:'dagger',r:'dagger',do:[['l',.2],['r',.18],['l',.18],['r',.18],['l',.3],['r',.18],['l',.18],['r',.18]],t:'two daggers: left, right, left, right'},
+ tor:{l:N,r:'torch',do:[['r',.2],['r',.28],['r',.28],['r',.45]],t:'one torch: click, click, click, click'},
+ torleft:{l:'torch',r:N,do:[['l',.2],['l',.28],['l',.28]],t:'torch in the left hand'},
+ tormiss:{l:N,r:'torch',who:[],do:[['r',.2],['r',.28],['r',.28]],t:'the torch at nobody'},
+ torwalk:{l:N,r:'torch',at:[2.6,3.4],do:[['+d',.1],['+s',0],['r',.35],['r',.28],['r',.28],['-d',.5],['-s',0]],t:'torch, walking'},
+ torroll:{l:N,r:'torch',do:[['r',.2],['+a',.2],['roll',.05],['-a',.1],['r',.35]],t:'torch, roll, torch'},
+ tors:{l:'torch',r:'torch',do:[['l',.2],['r',.28],['l',.28],['r',.28],['l',.4],['r',.28]],t:'two torches: left, right, left, right'},
+ pyre:{l:'longsword',r:'torch',do:[['l',.2],['r',.30],['l',.9]],t:'sword, then torch'},
+ brand:{l:'longsword',r:'torch',do:[['r',.2],['l',.30],['r',.9]],t:'torch, then sword'},
+ stoke:{l:'dagger',r:'torch',do:[['l',.2],['r',.18],['l',.9]],t:'dagger, then torch'},
+ cinder:{l:'dagger',r:'torch',do:[['r',.2],['l',.28],['r',.9]],t:'torch, then dagger'},
+ wick:{l:'torch',r:'pistol',do:[['r',.2],['l',.28],['l',1]],t:'gun, then torch'},
+ fuse:{l:'torch',r:'pistol',do:[['l',.2],['r',.28],['l',1]],t:'torch, then gun'},
+ gut:{l:'dagger',r:'pistol',do:[['l',.2],['r',.18],['l',.9]],t:'dagger, then gun'},
+ flood:{l:'dagger',r:'pistol',do:[['r',.2],['l',.28],['l',.9]],t:'gun, then dagger'}};
 const names=(o.only||Object.keys(ROWS).join()).split(',').filter(n=>ROWS[n]);
 if(o.read){/* the numbers of an earlier run once more, no browser */for(const n of names){const f=path.join(dir,n+'.json');if(fs.existsSync(f))say(n,JSON.parse(fs.readFileSync(f,'utf8')))}process.exit()}
 if(o.join){/* pictures of both are decoded, laid side by side and made one film */const g=await open({page:null,limit:+(process.env.TEST_LIMIT||110)}),{p}=g;try{await p.goto(new URL('/vista/assets/hero/combo.json',g.url).href)/* any page of its own server, or there is no encoder */;await p.setContent('<canvas></canvas>');await p.addScriptTag({path:need.resolve('mp4-muxer').replace(/mp4-muxer\.[a-z]+$/,'mp4-muxer.js')});await p.evaluate(()=>{const W=1920,H=640,c=document.querySelector('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),{Muxer,ArrayBufferTarget}=Mp4Muxer,m=new Muxer({target:new ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},fastStart:'in-memory'}),E=new VideoEncoder({output:(k,d)=>m.addVideoChunk(k,d),error:e=>console.error(e.message)});E.configure({codec:'avc1.640032',width:W,height:H,bitrate:5e6,framerate:60,latencyMode:'quality'});let n=0;const img=async b=>createImageBitmap(await(await fetch('data:image/jpeg;base64,'+b)).blob());
