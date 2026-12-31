@@ -11,5 +11,5 @@ fn seeHoles(uv:vec2f)->vec2f{if(F.uSeeD.z<=0.&&F.uSeeD.w<=0.){return vec2f(0.);}
 fn seeAt(h:vec2f,z:f32)->f32{return 1.-(1.-h.x*smoothstep(.20,.70,F.uSeeA.w-z))*(1.-h.y*smoothstep(.20,.70,F.uSeeC.w-z));}
 // Whoever fights him, and posts and pillars (material.js, body: change both): a smooth round close about him from foot to head. x how far it is open there, y how far from the eye he himself is at that height
 fn seeBody(uv:vec2f)->vec2f{let k=vec2f(F.uSeeA.z,1.);let a=F.uSeeA.xy*k;let e=F.uSeeB.xy*k-a;let p=uv*k-a;let t=clamp(dot(p,e)/max(dot(e,e),1e-6),-.6,1.6);return vec2f(1.-smoothstep(.62,1.5,length(p-e*sat(t))/max(F.uSeeB.z,1e-4)),F.uSeeA.w-(t*1.62-.45)*F.uSeeB.w);}
-// how far a thing z from the eye is open. what: 2 of the place, 3 an enemy, 4 a post (what material.js told; 8 is he himself)
-fn seeOf(what:f32,h:vec2f,b:vec2f,z:f32)->f32{if(what<1.5||what>5.){return 0.;}if(what<2.5){return seeAt(h,z);}return b.x*smoothstep(.25,.65,b.y-z)*select(F.uSee.x,F.uSee.y,what<3.5);}
+// how far a thing z from the eye is open. what: 2 of the place, 3 an enemy, 4 a post (what material.js told; 5 to 6 one that is open by itself, so far (material.js, open), 8 he himself)
+fn seeOf(what:f32,h:vec2f,b:vec2f,z:f32)->f32{if(what<1.5||what>7.){return 0.;}if(what<2.5){return seeAt(h,z);}return b.x*smoothstep(.25,.65,b.y-z)*select(select(F.uSee.x,F.uSee.y,what<3.5),what-5.,what>4.5);}

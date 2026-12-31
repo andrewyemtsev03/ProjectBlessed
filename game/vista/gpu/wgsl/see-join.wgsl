@@ -19,7 +19,7 @@ fn air1(p:vec2i,z:f32,c:vec3f)->vec3f{thin=1.;return air(p,z,c);}
 // the grain material.js cut with
 fn grain(p:vec2i)->f32{let b=textureLoad(tBlue,(p+vec2i(322,518))&vec2i(63),0).r;return fract(b+(F.uFrame+98.)*.61803399)*.98+.01;}
 @compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let p=vec2i(id.xy);if(any(vec2f(p)>=F.uRes)){return;}let c=textureLoad(tNow,p,0).rgb;let z=min(linZ(textureLoad(tD,p,0)),400.);
- let uv=(vec2f(p)+.5)/F.uRes;let H=seeHoles(uv);let B=seeBody(uv);if(max(max(H.x,H.y),B.x*max(F.uSee.x,F.uSee.y))<.004){plain(p,z,c);return;}
+ let uv=(vec2f(p)+.5)/F.uRes;let H=seeHoles(uv);let B=seeBody(uv);if(max(max(H.x,H.y),B.x)<.004){plain(p,z,c);return;}
  thin=1.-B.x*F.uSee.w;let mx=vec2i(F.uRes)-1;var f=vec4f(0.);var b=vec4f(0.);var fz=0.;var fh=0.;var bz=0.;var here=0.;var free:array<vec2f,25>;
  for(var i=0;i<25;i++){let o=vec2i(i%5-2,i/5-2);let q=clamp(p+o,vec2i(0),mx);let zq=min(linZ(textureLoad(tD,q,0)),400.);let r=f32(dot(o,o));let w=exp(-r*.85);let k=exp(-r*.30);let a=vec4f(min(textureLoad(tNow,q,0).rgb,vec3f(60.)),1.)*w;
   let hq=seeOf(textureLoad(g3,q,0).w,H,B,zq);if(hq>.003){f+=a;fz+=zq*w;fh+=hq*w;here+=k;free[i]=vec2f(0.);}else{b+=a;bz+=zq*w;free[i]=vec2f(k,grain(q));}}

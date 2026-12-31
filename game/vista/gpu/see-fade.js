@@ -6,7 +6,7 @@ export const FILES=['see','see-join','see-depth'];
 export class Fade{
  constructor(g){this.g=g;this.mend=g.kernel('air, something open',['see-join']);this.tidy=g.draw('distance, something open',['see-depth'],{targets:[],depth:'depth32float',compare:'always'})}
  // the pass that lays the air over the picture (pipeline.js), while something is open
- get join(){const s=frame.uSee.value,d=frame.uSeeD.value;return s.x>.004||s.y>.004||d.z>0||d.w>0?this.mend:null}
+ get join(){const s=frame.uSee.value,d=frame.uSeeD.value,a=frame.tArm.value;frame.tArm.value=0;return a>.004||s.x>.004||s.y>.004||d.z>0||d.w>0?this.mend:null}
  // the clear distances the mend writes, as large as the picture
  get far(){const g=this.g,r=frame.uRes.value,t=this.z;if(t?.width!==r.x||t.height!==r.y){t?.destroy();this.z=g.tex('distance, something open',r.x,r.y,'r32float')}return this.z}
  // after the temporal pass: what is drawn from now on asks clear distances
