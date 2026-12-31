@@ -115,3 +115,41 @@ The 194 ms picture seen once with two swords did not come back in five more runs
 **The .2 s picture in the Lady's fight** was her first pillar: what is hidden while the place loads had its surfaces made when it was first shown (rising, cracking, falling apart). `userData.soon` on a hidden body has `World.shaders()` make them ready. Besides, each of the 22 pieces of a pillar had a shader of its own; now they share (`perMesh` false, `World.move`), pixel for pixel the same picture. First pillar up, falling apart, cracked: 203, 284 and 78 ms became 110, 40 and 36 on a busy card, the rest of the first is the test setting the scene; loading takes about .15 s longer. The cracks in the Bottled Hand had the same fault: 74 ms became 29.
 
 **What the frost costs** (Agent 154, `tools/vista/relics/frost-passes.mjs`, 1440p, a held fight with and without it, card 0 to 15 % busy before): High breath .77 ms, frozen .45, broken .51; Medium .73, .38, .43. Before the finishing pass, High: 1.11, .61, .51.
+
+## Lady, Last Door and the new effects, 31 December 2026
+
+**Lady and Last Door, old (0d8b66e5) against new.** 1440p, torch and longsword, one clean run each, card 0 % and processor 11 to 17 % busy before. Standing / fighting, card ms in brackets.
+
+| | High | Medium |
+|---|---|---|
+| Lady old | 92.5 (10.70) / 76.7 (14.14) | 109.1 (8.61) / 91.2 (10.46) |
+| Lady new | 98.8 (9.87) / 84.4 (12.07) | 115.7 (8.00) / 100.1 (9.49) |
+| Last Door old | 104.6 (8.91) / 95.7 (10.47) * | 113.4 (6.94) / 102.2 (8.98) * |
+| Last Door new | 106.9 (8.40) / 94.6 (10.18) | 117.5 (6.78) / 105.8 (8.68) |
+
+\* fighting: from the table above, an earlier run; the run of the same evening was disturbed. The Lady's 100.1 is one run and has no margin.
+
+**What the Lady's fight adds** (High, held moment, passes switched off in turns): the lamp at her face .44 ms of the light, the lamp at her heart .10, the 180 groups of candles .6, of which .08 to .33 for asking which body stands before which candle. Glass .91 to 1.05, nearly all of it her light (`lady.wgsl`): on surfaces .33, the wall of her gaze .14, the haze .10. Mirrored crypt .83, most of it lighting stone that other stone covers.
+
+**Won back, not to be seen.** `pool.js`, `pool-mirror.wgsl`: the mirrored stone is drawn for its distance first and lit once: .83 to .43 ms. `crypt.js`, `wax.wgsl`: every candle group carries a mask of the bodies that can stand in its light at all. Proof: one held moment, merged version against new, High and Medium, standing and two moments of the fight: .003 to .18 % of the pixels more than 2 of 255 apart, noise alone .7 to 2.8 %. One moment still settling: 3.4 to 3.9 % apart, but there the old version drifts from itself by 1.6 to 3.8 %.
+
+**Trades to be seen, not made.** Mirror rays in the crypt for one pixel in four instead of two: .6 ms on High, 1.4 % darker standing. No mirror rays on thin film at all: .8 to 1.1 ms, 6 % darker (`A:/ProjectBlessed/tmp/bastian/stills/d1/choir_start.png` now, `stills/dT/choir_start.png` without). Fewer steps in her light: .07 ms, not worth it.
+
+**What the new effects cost** (shrine, 60 dead, 1440p, `m/eff.mjs`, 3.6 s each, one run; card 0 to 13 % busy before the page, processor 11 to 43 %). fps, card ms in brackets; the first number of a pair is the same weapon only held, in the same page. Between two such runs of the same thing there are some 3 % and .5 ms, so smaller steps mean nothing. Pictures of each effect while it plays: `m/see/sheet_*.png`.
+
+| effect | version | Medium held > used | High held > used | what it adds |
+|---|---|---|---|---|
+| Mjolnir, charged swing | main 5c7f4b02 | 116 (8.4) > 112 (8.8) | 96 (9.1) > 104 (9.7) | .4 to .6 ms |
+| Mjolnir, throw and call | main 5c7f4b02 | > 120 (9.1) | > 99 (10.5) | .7 to 1.4 ms |
+| Widow's Hook, dash | main 5c7f4b02 | 121 (7.7) > 122 (8.4) | 100 (9.4) > 103 (9.5) | .2 to .7 ms |
+| Death, full turn, while he stands there | main 5c7f4b02 | 115 (8.1) > **97** (10.0) | 99 (9.7) > **88** (11.8) | `harvest body` 1.24 / 1.44 ms, `flames` .23 |
+| dagger + dagger, both orders | main 5c7f4b02 | 118 (8.4) > 113 (9.2) | 96 (10.1) > 98 (9.8) | nothing to .8 ms |
+| gun then dagger | main 5c7f4b02 | 88 (9.9) > 86 (12.5) * | 97 (9.9) > 106 (10.2) | `maw fire` .17 to .19 |
+| dagger then gun | main 5c7f4b02 | > 89 (9.6) * | > 96 (10.3) | `maw fire` .20 |
+| Giant's Bone, blows with a longsword | Agent 155's copy, 03f11213 and its open work of 09:12 | 119 (8.1) > 110 (10.1) | 96 (10.0) > 93 (10.3) | about .3 ms in the passes, the rest gaps; script .5 to .9 ms |
+
+\* The computer was busy (processor 43 % before the page): script 10.5 ms a picture against 7.5 in the first part of the same page and 8.4 on High. Not a cost of the gun.
+First use: the first shot of gun + dagger on Medium and High ends in a picture of 41 to 46 ms, at the moment `maw fire` gets its texture. NOT MEASURED: the Fate gun Severance (not in main), Giant's Bone with other weapons.
+Agent 153's own count of the dash: .70 / .74 / .14 ms on Medium for throw, pull and landing, .17 / .18 / .06 on High.
+
+**`ahead()` of `js/chain-fx.js`, cold.** `m/cold.mjs`: new browser profile, and every number in the shaders moved by a few parts in ten million so that no shader cache of the browser or the driver knows them (188 of 229 shaders). Sword + sword on High at the shrine, 7 to 12 specials, both orders, in every direction. With it the longest picture was 42 and 38 ms, without it 32; nothing was made during the blows either way. Without it he was also set down at 32 places up to 15 m round the start: still nothing made, longest 47 ms (card disturbed). So the 194 ms picture is not there, but it is not there without `ahead()` either: this does not show that `ahead()` cured it. What it costs: it begins .4 s after the place is ready, takes .14 to .15 s and makes 14 surfaces in the background, 26 to 33 ms each; ready after 11.6 s with it, 12.0 and 12.2 without, so nothing is added to the loading. NOT MEASURED: other places, Medium, the walk with `ahead()`.

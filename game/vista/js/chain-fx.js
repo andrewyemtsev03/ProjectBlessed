@@ -6,12 +6,12 @@
 //   fx.arc(of,base,tip,k,ago,{life,element})                             a great sweep, moment by moment; of: whose (a new one begins a new arc)
 //   fx.step(raw) fx.clear()
 // At rest nothing is written and nothing is drawn. It is built as js/maw-fx.js is, whose colours of Chaos it uses; the other elements have theirs here
-import * as THREE from 'three';import {CHAOS} from './maw-fx.js';
+import * as THREE from 'three';import {CHAOS,FATE} from './maw-fx.js';
 import {ChainGas,FILES as GAS} from './chain-gas.js';
 const NAMES=['core','hot','body','deep','edge','smoke','soot','glow'];
 export const COLOURS=[{core:[9,5.6,2.6],hot:[4.4,1.25,.16],body:[.95,.13,.012],deep:[.045,.012,.005],edge:[.95,.22,.03],smoke:[.24,.215,.20],soot:[.17,.15,.135],glow:[.34,.07,.010]},/* powder */CHAOS,
  {core:[9,7.8,5.2],hot:[4.0,2.7,1.0],body:[.85,.50,.14],deep:[.05,.034,.014],edge:[.80,.56,.22],smoke:[.30,.28,.24],soot:[.30,.27,.22],glow:[.26,.18,.07]},/* Bless */
- {core:[5.0,9,8.2],hot:[.35,3.4,2.9],body:[.02,.62,.55],deep:[.004,.035,.034],edge:[.04,.60,.62],smoke:[.17,.23,.235],soot:[.13,.17,.175],glow:[.01,.19,.16]},/* Fate */
+ {...FATE,hot:[1.7,1.64,1.8],body:[.17,.17,.20]}/* the pearl of js/maw-fx.js; in a ball it is darker between its threads */,
  {core:[8.2,8.8,9.8],hot:[2.3,2.6,3.1],body:[.50,.57,.68],deep:[.020,.024,.030],edge:[.5,.55,.65],smoke:[.24,.25,.27],soot:[.2,.2,.21],glow:[.10,.11,.13]}/* bare steel */],AT={Chaos:1,Bless:2,Fate:3,Steel:4};
 const FILES=['chain-burst','chain-scorch','serpent-fire','chain-steel','chain-arc'],H='rgba16float',SMALL=.5,MAX=5,MARKS=8,THIN=24,ARC=96,SHAPE={glint:0,pierce:1,burst:2},KIND={drop:0,lane:1,thud:2},cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),V=new THREE.Vector3();
 export class ChainFx{
@@ -28,7 +28,7 @@ export class ChainFx{
  get day(){return cl((this.frame.uMoonCol.value.x-3.5)/8)}
  wind(p){const W=this.w.wind;if(!W)return[0,0];const s=W.speed?W.speed(p[0],p[2]):.6+1.6*W.gust(p[0],p[2]);return[W.x*s,W.z*s]}
  burst(kind,{at,face=0,high=1.8,far=2.6,life=1.5,k=1,element=null}){if(this.all.length>=MAX)this.all.shift();const b={t:0,kind:KIND[kind],p:[...at],s:Math.sin(face),c:Math.cos(face),high,far,life,k,e:AT[element]||0,seed:Math.random()*20,drift:[0,0]};this.all.push(b);return b/* front: of a lane, how far he has come in it */}
- scorch({at,face=0,far=2,along=false,stays=10,k=1,element=null}){this.marks.set([...at,this.now,Math.sin(face),Math.cos(face),along?1:0,stays,far,Math.random()*30,k,AT[element]||0],this.mi*12);this.mi=(this.mi+1)%MARKS;this.mn=Math.min(MARKS,this.mn+1);this.till=Math.max(this.till,this.now+stays);this.hot=this.now+5;this.fresh=true}
+ scorch({at,face=0,far=2,along=false,stays=10,k=1,element=null}){/* fate leaves nothing on the ground */if(element==='Fate')stays=Math.min(stays,1.4);this.marks.set([...at,this.now,Math.sin(face),Math.cos(face),along?1:0,stays,far,Math.random()*30,k,AT[element]||0],this.mi*12);this.mi=(this.mi+1)%MARKS;this.mn=Math.min(MARKS,this.mn+1);this.till=Math.max(this.till,this.now+stays);this.hot=this.now+5;this.fresh=true}
  steel(kind,{from,to=null,way=null,size,life,element=null}){if(this.thin.length>=THIN)this.thin.shift();const o={kind:SHAPE[kind],from:[...from],to:[...(to||way)],size,life,at:this.now,n:Math.random()*9,e:AT[element]||0};this.thin.push(o);return o}
  arc(of,b,t,k,ago,{life=.3,element=null}){let a=this.bows.find(a=>a.of===of);if(!a){/* two at most: a blade in each hand */if(this.bows.length>1)this.bows.shift();a={of,life,e:AT[element]||0,n:Math.random()*9,S:[]};this.bows.push(a)}a.S.unshift({b,t,k,at:this.now-ago});if(a.S.length>ARC)a.S.pop()}
  clear(){this.gas?.clear();this.thin=[];this.bows=[];this.all=[];this.marks.fill(0);this.mi=this.mn=0;this.till=this.hot=-1;this.lit=null}

@@ -5,7 +5,7 @@
 //   sized(box,c,mode)           how large (c: the unit of every length) and in which of MODES, names fitted to their plates
 // The numbers are those the fight reckons with (weapons.json through weapons.js: arsenal), nothing is written down twice but CHARGE.
 // A new thing needs its picture: tools/vista/ui/items.mjs (assets/ui/items/<id>-card.webp). One without is a plate with its words. The iron: tools/vista/ui/cards.mjs
-import {metadataFor as dataFor,rarityFor} from './item-rarity.js';import {shown,mark,lineOf,awake,CSS as ELEMENTS} from './card-element.js';import {gunStats,gunAffixLines} from './gun-affixes.js';import {ITEMS} from '../assets/ui/items/index.js';
+import {metadataFor as dataFor,rarityFor} from './item-rarity.js';import {shown,mark,lineOf,awake,CSS as ELEMENTS} from './card-element.js';import {gunStats,gunAffixLines} from './gun-affixes.js';import {traitSays} from './chaos-weapon.js';import {ITEMS} from '../assets/ui/items/index.js';
 // The bonuses of a gun belong to the thing (t.gunAffixes), never to its id: whoever draws a card passes the thing itself. bonuses(kit,id,t): what the card says of them; a weapon the kit does not know (away) speaks for itself
 const bonuses=(kit,id,t)=>kit?.weapons[id]&&!kit.weapons[id].scatter?[]:gunAffixLines(t?.gunAffixes);
 /* worn grey, moss, steel, deep violet, blood-gold: a rim on leather and a word on a card */const colors={Common:'#a39b8d',Uncommon:'#84994f',Rare:'#6a94bb',Mythic:'#9777c4',Unique:'#cb8236'};
@@ -92,7 +92,7 @@ const plate=({cls='',whose,rarity,infusion,pic,name,rank=[],moves='',main='',mor
 const property=(s,cls='')=>`<span class="property${cls}">${s}</span> `;
 function weapon(A,id,{thing,whose,why,cls,than}){const kit=A.kit,w=kit.weapons[id],{rarity,affixes,infusion,uniqueMoves}=metadataFor('weapon',id,thing),chaos=chaosOf(kit,id),S=stats(kit,id,!!A.thorn,thing);
  return plate({cls,whose,rarity,infusion,pic:art(id),name:w.name,rank:[w.hands==='two'?'Needs both hands':'One hand',...(infusion?[infusion]:[])],moves:rarity==='Unique'?special(w.special,uniqueMoves):'',main:table('main',S.filter(s=>s.main),than),
-  more:bonuses(kit,id,thing).map(s=>property(escapeText(s),' bonus')).join('')+affixes.map(s=>property(escapeText(s))).join('')+table('rest',S.filter(s=>!s.main),than)+(chaos?property(`&times;${chaos.damageMultiplier} damage from ${infusion}, included`):'')+(cls?'':pairs(A.hands,id).map(([a,b,c])=>`<p><span class="soft">${a}:</span> ${b}${w.hands==='two'?`, ${c}`:''}</p>`).join('')),
+  more:bonuses(kit,id,thing).map(s=>property(escapeText(s),' bonus')).join('')+affixes.map(s=>property(escapeText(s))).join('')+table('rest',S.filter(s=>!s.main),than)+(chaos?property(`&times;${chaos.damageMultiplier} damage from ${infusion}, included`):'')+(traitSays(w)?property(traitSays(w)):'')+(cls?'':pairs(A.hands,id).map(([a,b,c])=>`<p><span class="soft">${a}:</span> ${b}${w.hands==='two'?`, ${c}`:''}</p>`).join('')),
   warn:[...(chaos?[`Each ${w.scatter?'shot':'use'} costs ${chaos.hpCost} HP`,`Needs more than ${chaos.hpCost} HP`]:[]),...(why?[why]:[])]})}
 export const weaponCard=(A,id,{thing,whose='',why}={})=>weapon(A,id,{thing,whose,why});
 export const weaponRow=(A,id,whose,thing,against)=>weapon(A,id,{thing,whose,cls:'row',than:against&&A.kit.weapons[against.id]?stats(A.kit,against.id,!!A.thorn,against):null});
