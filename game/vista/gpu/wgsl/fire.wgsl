@@ -1,6 +1,6 @@
 //#use common
 // Fire as a gas in three dimensions: heat rises, drags the air along, the wind leans on it, it burns out. Two of them: the brazier and the torch in the hand.
-struct Sim{n:vec4f,/* cells x,y,z, metres of a cell */at:vec4f,/* middle of the floor, time step */u:vec4f,/* how fast the whole box moves, how strongly it burns */w:vec4f,/* the wind here, turbulence */s:vec4f,/* radius of the bed, height of it (spots: size of one), how fast a flame burns out, lift */k:vec4f/* seed, brightness, which one, how many spots burn (0: a bed) */}
+struct Sim{n:vec4f,/* cells x,y,z, metres of a cell */at:vec4f,/* middle of the floor, time step */u:vec4f,/* how fast the whole box moves, how strongly it burns */w:vec4f,/* the wind here, turbulence */s:vec4f,/* radius of the bed, height of it (spots: size of one), how fast a flame burns out, lift */k:vec4f/* seed, brightness, which one, how many spots burn (0: a bed) */,o:vec4f/* where the bed lies from the middle x,z; which way his running draws the flame x,z, and how far, 0..1 */}
 @bind var<uniform> A:Sim;
 @bind var<uniform> B:array<vec4f,16>;
 @bind var tV:texture_3d<f32>;
@@ -15,7 +15,7 @@ fn VL(c:vec3i)->vec3f{return textureLoad(tV,clamp(c,vec3i(0),vec3i(A.n.xyz)-1),0
 // a body burns where it burns: spots, licking up and dying down
 fn body(p:vec3f)->f32{var s=0.;for(var i=0;i<16;i++){let b=B[i];s=max(s,b.w*smoothstep(1.,.40,length((p-b.xyz)*vec3f(1.,.8,1.))/A.s.y));}if(s<=0.){return 0.;}let m=cloud3(vec3f(p.x*.5+A.k.x,p.y*.35-F.uTime*.9,p.z*.5)).g;return s*smoothstep(.22,.55,m*.8+s*.22);}
 fn bed(p:vec3f)->f32{if(A.k.w>0.){return body(p);}let r=length(p.xz)/A.s.x;let t=F.uTime;let n=cloud3(vec3f(p.x*1.1/A.s.x*.4+A.k.x,t*.55+A.k.x,p.z*1.1/A.s.x*.4)).r;let m=cloud3(vec3f(p.x*.9/A.s.x+A.k.x,t*.9,p.z*.9/A.s.x)).g;return smoothstep(1.,.62,r+(m-.5)*.5)*smoothstep(A.s.y,A.s.y*.35,p.y)*smoothstep(.30,.62,n*.6+m*.5+.12*(1.-r));}
-fn ctr(id:vec3u)->vec3f{let q=(vec3f(id)+.5)*A.n.w;return vec3f(q.x-A.n.x*A.n.w*.5,q.y,q.z-A.n.z*A.n.w*.5);}// metres from the middle of the floor
+fn ctr(id:vec3u)->vec3f{let q=(vec3f(id)+.5)*A.n.w;return vec3f(q.x-A.n.x*A.n.w*.5-A.o.x,q.y,q.z-A.n.z*A.n.w*.5-A.o.y);}// metres from the middle of the bed
 @compute @workgroup_size(4,4,4) fn push(@builtin(global_invocation_id) id:vec3u){if(any(vec3f(id)>=A.n.xyz)){return;}let c=vec3i(id);let S=A.n.xyz*A.n.w;let q=(vec3f(id)+.5)/A.n.xyz;let dt=A.at.w;let v0=VL(c);let b=q-(v0-A.u.xyz)*dt/S;var o=v(b);let T=textureLoad(tT,c,0);let p=ctr(id);
  o.y+=(T.x*A.s.w-T.y*.4)*dt;let hot=smoothstep(.02,.35,T.x);
  // the wind takes hold of whatever is not held up by heat
