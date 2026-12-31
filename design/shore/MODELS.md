@@ -80,3 +80,75 @@ Surf stalker 5.5 m long, back 1.5, sail 2.3. Cliff flyer 2.4 m, crest 1.9 on all
 3. **Scales from our own script from the start.** The sculpt's skin is soft up close; the 20,000 scales laid over it make it look alive. The script takes other sizes.
 4. **Hold back leaning normals.** Baked hollows mirrored the sky in torn pale patches until their tilt was limited; now a step of the script.
 5. **A rig of its own for each build.** The Surf stalker can start from the runner's. The Cliff flyer needs wing fingers and a skin that folds, the Club-tail four legs and a stiff shell, the Tyrant more triangles and toes that move one by one.
+
+## Tyrant
+
+`game/vista/assets/shore/foes/tyrant/tyrant.glb`, 11.3 MB, and `tyrant/body.js`. Metres, Y up, looking along **+Z**, its left is **+X**, standing on the ground, the origin under the middle of its length.
+
+| | |
+|---|---|
+| Size | 12.0 m nose to tail, back 4.4 to 4.55 m, top of the neck 4.83 m at rest, 2.74 m wide. `DINOSAURS.md` asks for 11 and 4.6, the job for 11 to 12 |
+| Triangles | `tyrant` 67,880 near; `tyrant_low` 22,000 far, on the same corners; what sticks in it 9,092 more |
+| Pictures | colour and normal 4096, occlusion + roughness 2048; one small set of 1024 for wood and iron. WebP |
+| Bones | 66 and `root`; no clips |
+| What sticks in it | 16 stiff pieces on the bone `Flank`: `spear1` `spear2` `spear2_stump` `spear3` `staple` `chain1`..`chain11` |
+
+### Bones
+
+`root` > `Hips` >
+- `Spine` > `Spine1` .. `Spine5` > `Neck` > `Neck1` > `Neck2` > `Neck3` > `Head` > `Jaw` > `Tongue` > `Tongue1`
+- `Belly`, `Breath`: scale them and it breathes. `Flank`: the hide round the shafts goes with this bone only, so they do not slide in their wounds
+- `Head` > `LeftEye`, `LeftLid`, and `Right`. A lid is shut at rotation.z -84° on the left, +84° on the right. The **right** eye is the blind one
+- `Spine5` > `LeftShoulder` > `LeftArm` > `LeftForeArm` > `LeftHand` > `LeftFinger1`, `LeftFinger2`, and `Right`
+- `LeftUpLeg` > `LeftLeg` > `LeftFoot` (from the hock down) > `LeftToeBase` > `LeftToe1`..`3` > `LeftToe1End`..`3End`, and `Right`
+- `Tail1` .. `Tail12`
+
+No bone is turned at rest; angles and order (ZYX) as for the runner. Points: `nose mouth jawtip throat chest belly back tailtip handL handR footL footR eyeL eyeR`.
+
+### In the game
+
+```js
+import {loadTyrant} from './assets/shore/foes/tyrant/body.js';
+const b=await loadTyrant({assets});              // all that loadFoe gives, and:
+b.step(); b.swing(dt,(x,z)=>groundHeight);       // every picture, in this order: the skin, then the chain
+b.jump(); b.swing(0,ground);                     // after a jump: the chain settles at once
+const shaft=b.breakSpear();                      // spear2 comes off over its stump and stays where it was in the world, yours to throw; the chain drops and hangs free
+b.chain.pull(v3); b.chain.pull(null);            // somebody holds the end of the chain, and lets go
+b.mend();                                        // all as it was
+```
+
+The chain hangs on the staple and over `spear2`: eleven links, 21 cm from one to the next. It drags on 22 balls tied to the bones and on the sand, and links never stretched more than 2 % in a two-second stride. It is close to the hide, not exactly on it: a link can sink in a little in hard turns. Held farther than 2.3 m from the staple the links stretch (`pull` at 2.5 m: 7 %, the first 15 %), so whoever holds it stays nearer or drags the beast.
+
+### For the animator
+
+All in `tools/vista/shore-foes/tyrant/poses.json`:
+
+| Pose | What it needs |
+|---|---|
+| `stand` | hips .10 m down, feet set apart |
+| `bite_wind` | jaw 44°, head rolled 14° and the neck 21° more, hips .30 m down |
+| `plough` | hips tipped 14° and .95 m down, neck low and long, jaw 25° with its tip on the sand |
+| `stamp` | the right thigh up 78°, the body leaning over the left leg |
+| `tail_bow` | 7 to 12° in each of the twelve tail bones; the tip comes round beside the hip |
+| `run` `kneel` | one picture each of a stride and of going down on the left knee |
+| `sleep` `fallen` | on its **left** side, shafts up. Solved so that trunk, tail, head and thigh reach the sand (`big/settle.py`). `sleep` shuts the good eye only; the blind one stays open |
+
+- `plant` as for the runner. `lie:true`: it rests on its lowest point, not on its feet. `move` shifts the hips.
+- The fold between flank and thigh gives first. In `stamp` and `kneel` the hide there stretches to about twice; it does not tear.
+- Feet and jaw only touch the sand; they press no print into it.
+
+### Made with
+
+`tools/vista/shore-foes/tyrant/` (its own: rig, weights, paint, gear, poses) and `tools/vista/shore-foes/big/` (made for any large animal, the Club-tail too). Order: `big/1_shape.mjs`, `tyrant/4_weights.py`, `big/5_near.mjs`, `big/6_bake.py`, `tyrant/gear.py`, `tyrant/build.sh`; then `big/check.mjs`, `tyrant/pictures.sh`, `tyrant/sheets.py`. `big/quick.py` draws poses without a browser in seconds and marks stretched skin red.
+
+What it costs a frame has **not been measured**.
+
+### Tripo, for the Tyrant
+
+| | Count |
+|---|---|
+| Generations | **1** (four pictures to model, HD v3.5) |
+| Exports | **1** (GLB) |
+| Retextures, rigs | 0 |
+
+The tool does not say what they cost in credits. Four neutral views were painted with ChatGPT after the approved sheet (`tyrant/ref/`). The raw sculpt is kept outside the project: `A:/ProjectBlessed/tmp/odile/raw/tyrant-tripo.glb`, 887,146 triangles. Bones, weights, eyes, lids, scales, blood, scars, shafts and chain are our own.
