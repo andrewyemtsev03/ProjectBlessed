@@ -1,5 +1,7 @@
 # The sounds of the Lost Shore: the dinosaurs, and the place
 
+The place's own sounds are attached by `js/more-snd.js` once its line stands in `gpu-fight.html` ([../SOUND-AUDIT.md](../SOUND-AUDIT.md), lines 1 and 2). Do not attach them a second time. What each weapon sounds like in hide and on horn: `tools/vista/shore-snd/arms.py`.
+
 Carrion runner (`runner-…`), Surf stalker (`surf-…`), Cliff flyer (`flyer-…`): 78 files, 28 sounds. The two that stand alone, the Club-tail (`club-…`) and the Tyrant (`tyrant-…`): 119 files, 53 sounds. After the lists in `DINOSAURS.md` 3 to 7. **Measured, not listened to.** Nobody has heard any of them yet; the owner's ear decides.
 
 **To listen:** serve the repository root with any static server and open `/tools/vista/shore-snd/listen.html`. Every sound is on a button, as loud against the others as in the fight.

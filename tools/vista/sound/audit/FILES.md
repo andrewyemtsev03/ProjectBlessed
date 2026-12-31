@@ -1,11 +1,9 @@
 # Every sound file, worst first
 
-Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC offset: 0. What each number is: measure.py. Bands: 40-200, 200-800, 800-3000, 3000-15000 Hz.
+Made by table.mjs from measured.json. 2696 files, 52 with a mark. Clipped: 0. DC offset: 0. What each number is: measure.py. Bands: 40-200, 200-800, 800-3000, 3000-15000 Hz.
 
 | file | s | peak dBFS | loudest 50 ms | silence head | tail | first / last sample | held line s | low mid high air % | fault |
 |---|---|---|---|---|---|---|---|---|---|
-| fight/door/dr_fire0.mp3 | 8.60 | -10.9 | -21.8 | 0.00 | 0.00 | 0.28 / 0.12 | 0.01 | 79 15 5 0 | begins at 28 % of its peak; ends at 12 % of its peak |
-| fight/wheel/crash0.wav | 4.74 | -6.2 | -18.1 | 0.00 | 3.15 | 0.00 / 0.00 | 0.31 | 65 27 8 1 | holds 0.31 s at 1465 Hz; 3.2 s of silence at its end |
 | fight/wheel/dig0.wav | 1.11 | -11.5 | -20.9 | 0.01 | 0.03 | 0.00 / 0.00 | 0.71 | 0 2 57 41 | holds 0.71 s at 234 Hz |
 | fight/lady/ladyturn1.wav | 0.94 | -8.5 | -16.2 | 0.01 | 0.13 | 0.00 / 0.00 | 0.49 | 4 17 59 20 | holds 0.49 s at 1207 Hz |
 | fight/lady/ladydrag0.wav | 0.50 | -19.3 | -27.3 | 0.00 | 0.02 | 0.00 / 0.00 | 0.44 | 0 2 92 7 | holds 0.44 s at 949 Hz |
@@ -23,34 +21,10 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/lady/ladycrack3.wav | 0.45 | -11.1 | -18.6 | 0.00 | 0.14 | 0.00 / 0.00 | 0.32 | 0 3 36 61 | holds 0.32 s at 680 Hz |
 | fight/wheel/hit1.wav | 0.38 | -14.3 | -24.6 | 0.00 | 0.05 | 0.00 / 0.00 | 0.32 | 10 54 35 2 | holds 0.32 s at 246 Hz |
 | fight/lady/ladyshat1.wav | 1.50 | -5.5 | -16.5 | 0.00 | 0.12 | 0.00 / 0.00 | 0.31 | 27 7 39 28 | holds 0.31 s at 5754 Hz |
-| fight/weapon/pistolset1.wav | 0.34 | -6.0 | -10.6 | 0.00 | 0.12 | 0.00 / 0.00 | 0.02 | 1 3 76 20 | +6.2 dB beside its brothers |
-| fight/serpent/thud2.wav | 1.22 | -1.5 | -11.7 | 0.00 | 0.56 | 0.11 / 0.00 | 0.03 | 82 11 5 2 | begins at 11 % of its peak |
-| fight/weapon/pistolset2.wav | 0.34 | -6.0 | -18.3 | 0.00 | 0.21 | 0.09 / 0.00 | 0.00 | 1 1 67 32 | begins at 9 % of its peak |
-| fight/serpent/thud1.wav | 1.22 | -0.8 | -11.7 | 0.00 | 0.29 | 0.08 / 0.00 | 0.01 | 63 27 8 1 | begins at 8 % of its peak |
-| fight/door/dr_fall0.wav | 2.25 | -1.0 | -10.2 | 0.00 | 0.62 | 0.08 / 0.00 | 0.02 | 53 33 12 2 | begins at 8 % of its peak |
-| fight/door/dr_fall1.wav | 2.25 | -1.0 | -10.2 | 0.00 | 0.76 | 0.08 / 0.00 | 0.02 | 53 33 12 3 | begins at 8 % of its peak |
-| fight/weapon/pistolset0.wav | 0.34 | -6.0 | -21.5 | 0.00 | 0.10 | 0.00 / 0.00 | 0.10 | 0 2 78 20 | -4.7 dB beside its brothers |
-| fight/door/dr_jet1.wav | 1.25 | -2.1 | -12.7 | 0.00 | 0.14 | 0.06 / 0.00 | 0.02 | 62 25 8 5 | begins at 6 % of its peak |
-| fight/door/dr_rap0.wav | 1.12 | -3.6 | -13.7 | 0.00 | 0.33 | 0.06 / 0.00 | 0.07 | 42 39 17 3 | begins at 6 % of its peak |
-| fight/door/dr_stamp2.wav | 1.64 | -2.1 | -11.2 | 0.00 | 0.30 | 0.05 / 0.00 | 0.01 | 48 39 11 3 | begins at 5 % of its peak |
-| fight/wheel/crash1.wav | 4.74 | -6.0 | -17.4 | 0.00 | 3.15 | 0.00 / 0.00 | 0.12 | 50 40 8 2 | 3.2 s of silence at its end |
-| fight/door/dr_slam0.wav | 1.32 | -2.4 | -11.7 | 0.00 | 0.47 | 0.05 / 0.00 | 0.04 | 47 37 12 4 | begins at 5 % of its peak |
-| fight/door/dr_burn1.wav | 0.71 | -5.2 | -15.7 | 0.00 | 0.09 | 0.05 / 0.00 | 0.01 | 53 13 17 18 | begins at 5 % of its peak |
-| fight/door/dr_step1.wav | 0.62 | -7.9 | -19.7 | 0.00 | 0.12 | 0.05 / 0.00 | 0.01 | 64 30 6 0 | begins at 5 % of its peak |
-| scorpion/crash1.wav | 1.23 | -1.1 | -12.2 | 0.00 | 0.20 | 0.05 / 0.00 | 0.01 | 28 41 23 7 | begins at 5 % of its peak |
-| fight/door/dr_fist2.wav | 1.12 | -1.9 | -12.7 | 0.00 | 0.28 | 0.05 / 0.00 | 0.05 | 44 46 7 3 | begins at 5 % of its peak |
-| fight/door/dr_clap1.wav | 1.25 | -0.7 | -11.2 | 0.00 | 0.22 | 0.04 / 0.00 | 0.02 | 50 32 14 4 | begins at 4 % of its peak |
-| fight/door/dr_stamp1.wav | 1.64 | -1.2 | -11.2 | 0.00 | 0.39 | 0.04 / 0.00 | 0.07 | 37 46 15 2 | begins at 4 % of its peak |
+| fight/wheel/crash0.wav | 1.74 | -6.2 | -18.1 | 0.00 | 0.15 | 0.00 / 0.00 | 0.31 | 65 27 8 1 | holds 0.31 s at 1465 Hz |
 | scorpion/fall0.mp3 | 1.86 | -2.4 | -12.7 | 0.00 | 0.47 | 0.04 / 0.00 | 0.01 | 41 22 28 9 | begins at 4 % of its peak |
-| fight/door/dr_fist1.wav | 1.12 | -2.1 | -12.7 | 0.00 | 0.30 | 0.04 / 0.00 | 0.05 | 38 44 16 1 | begins at 4 % of its peak |
-| fight/door/dr_clap2.wav | 1.25 | -1.7 | -11.2 | 0.00 | 0.36 | 0.04 / 0.00 | 0.01 | 38 32 24 7 | begins at 4 % of its peak |
-| scorpion/step_sand1.wav | 0.40 | -11.6 | -22.2 | 0.00 | 0.11 | 0.04 / 0.00 | 0.01 | 70 16 11 3 | begins at 4 % of its peak |
-| scorpion/sting_stone1.wav | 0.87 | -0.9 | -11.7 | 0.00 | 0.17 | 0.04 / 0.00 | 0.00 | 21 46 30 4 | begins at 4 % of its peak |
-| fight/door/dr_stamp0.wav | 1.64 | -1.4 | -11.2 | 0.00 | 0.39 | 0.04 / 0.00 | 0.02 | 45 40 11 3 | begins at 4 % of its peak |
-| fight/door/dr_ring1.wav | 1.15 | -3.3 | -13.7 | 0.00 | 0.12 | 0.04 / 0.00 | 0.01 | 54 39 7 0 | begins at 4 % of its peak |
 | court/drag_court_08.mp3 | 0.45 | -3.3 | -15.7 | 0.03 | 0.02 | 0.00 / 0.00 | 0.01 | 0 14 86 1 | +3.6 dB beside its brothers |
 | ringers/body_brushed_06.mp3 | 0.56 | -5.6 | -13.6 | 0.02 | 0.03 | 0.00 / 0.00 | 0.02 | 2 28 53 18 | +3.5 dB beside its brothers |
-| fight/weapon/mawdry1.wav | 0.32 | -4.2 | -10.9 | 0.00 | 0.11 | 0.00 / 0.00 | 0.01 | 18 10 72 1 | +3.4 dB beside its brothers |
 | crack_04.mp3 | 5.70 | -4.3 | -13.9 | 0.00 | 0.76 | 0.00 / 0.00 | 0.17 | 36 46 18 0 | +3.3 dB beside its brothers |
 | place/shore/run_up_05.mp3 | 3.20 | -3.3 | -14.9 | 0.11 | 0.37 | 0.00 / 0.00 | 0.04 | 6 41 38 15 | +3.2 dB beside its brothers |
 | lantern_creak_06.mp3 | 0.54 | -3.3 | -12.3 | 0.01 | 0.02 | 0.00 / 0.00 | 0.03 | 0 25 65 10 | +3.1 dB beside its brothers |
@@ -872,13 +846,21 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/door/dr_beam0.mp3 | 4.20 | -3.8 | -13.7 | 0.00 | 0.04 | 0.01 / 0.00 | 0.06 | 39 22 21 18 | - |
 | fight/door/dr_breaks0.mp3 | 2.50 | -1.1 | -11.2 | 0.00 | 0.30 | 0.04 / 0.00 | 0.04 | 53 19 20 8 | - |
 | fight/door/dr_burn0.wav | 0.71 | -1.2 | -15.7 | 0.00 | 0.14 | 0.01 / 0.00 | 0.00 | 39 10 22 29 | - |
+| fight/door/dr_burn1.wav | 0.71 | -5.2 | -15.7 | 0.00 | 0.09 | 0.00 / 0.00 | 0.01 | 53 13 17 18 | - |
 | fight/door/dr_burn2.wav | 0.71 | -4.4 | -15.7 | 0.00 | 0.07 | 0.01 / 0.00 | 0.02 | 25 16 33 27 | - |
 | fight/door/dr_burn3.wav | 0.71 | -3.8 | -15.7 | 0.00 | 0.08 | 0.03 / 0.00 | 0.00 | 39 10 16 34 | - |
 | fight/door/dr_clap0.wav | 1.25 | -0.8 | -11.2 | 0.00 | 0.29 | 0.03 / 0.00 | 0.02 | 52 28 15 6 | - |
+| fight/door/dr_clap1.wav | 1.25 | -0.7 | -11.2 | 0.00 | 0.22 | 0.00 / 0.00 | 0.02 | 50 32 14 4 | - |
+| fight/door/dr_clap2.wav | 1.25 | -1.7 | -11.2 | 0.00 | 0.36 | 0.00 / 0.00 | 0.01 | 38 32 24 7 | - |
 | fight/door/dr_die0.mp3 | 3.40 | -1.6 | -11.2 | 0.00 | 0.33 | 0.02 / 0.00 | 0.02 | 70 17 9 4 | - |
 | fight/door/dr_draught0.wav | 0.95 | -5.1 | -14.7 | 0.01 | 0.02 | 0.00 / 0.00 | 0.04 | 46 27 23 4 | - |
 | fight/door/dr_draught1.wav | 0.95 | -4.4 | -14.7 | 0.00 | 0.02 | 0.00 / 0.00 | 0.05 | 28 44 26 3 | - |
+| fight/door/dr_fall0.wav | 2.25 | -1.0 | -10.2 | 0.00 | 0.62 | 0.00 / 0.00 | 0.02 | 53 33 12 2 | - |
+| fight/door/dr_fall1.wav | 2.25 | -1.0 | -10.2 | 0.00 | 0.76 | 0.00 / 0.00 | 0.02 | 53 33 12 3 | - |
+| fight/door/dr_fire0.mp3 | 8.60 | -10.9 | -21.8 | 0.00 | 0.00 | 0.28 / 0.12 | 0.01 | 79 15 5 0 | - |
 | fight/door/dr_fist0.wav | 1.12 | -2.5 | -12.7 | 0.00 | 0.19 | 0.01 / 0.00 | 0.02 | 40 41 18 2 | - |
+| fight/door/dr_fist1.wav | 1.12 | -2.1 | -12.7 | 0.00 | 0.30 | 0.00 / 0.00 | 0.05 | 38 44 16 1 | - |
+| fight/door/dr_fist2.wav | 1.12 | -1.9 | -12.7 | 0.00 | 0.28 | 0.00 / 0.00 | 0.05 | 44 46 7 3 | - |
 | fight/door/dr_fly0.wav | 0.75 | -7.3 | -18.2 | 0.01 | 0.03 | 0.00 / 0.00 | 0.03 | 0 11 35 55 | - |
 | fight/door/dr_fly1.wav | 0.75 | -7.1 | -18.2 | 0.01 | 0.06 | 0.00 / 0.00 | 0.03 | 0 5 35 60 | - |
 | fight/door/dr_hit0.wav | 0.46 | -7.9 | -17.2 | 0.00 | 0.24 | 0.00 / 0.00 | 0.00 | 54 27 13 6 | - |
@@ -887,6 +869,7 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/door/dr_hit3.wav | 0.46 | -6.0 | -17.2 | 0.00 | 0.22 | 0.02 / 0.00 | 0.01 | 37 59 2 2 | - |
 | fight/door/dr_hit4.wav | 0.46 | -1.2 | -17.2 | 0.00 | 0.27 | 0.00 / 0.00 | 0.01 | 74 14 4 8 | - |
 | fight/door/dr_jet0.wav | 1.25 | -2.6 | -12.7 | 0.00 | 0.15 | 0.00 / 0.00 | 0.03 | 60 24 7 9 | - |
+| fight/door/dr_jet1.wav | 1.25 | -2.1 | -12.7 | 0.00 | 0.14 | 0.00 / 0.00 | 0.02 | 62 25 8 5 | - |
 | fight/door/dr_jet2.wav | 1.25 | -1.9 | -12.7 | 0.00 | 0.13 | 0.01 / 0.00 | 0.07 | 57 26 11 5 | - |
 | fight/door/dr_kick0.wav | 0.92 | -3.1 | -12.7 | 0.00 | 0.25 | 0.01 / 0.00 | 0.02 | 49 32 15 4 | - |
 | fight/door/dr_kick1.wav | 0.92 | -1.9 | -12.7 | 0.00 | 0.16 | 0.01 / 0.00 | 0.02 | 46 39 12 3 | - |
@@ -896,12 +879,14 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/door/dr_pane2.wav | 0.70 | -8.1 | -20.7 | 0.00 | 0.06 | 0.00 / 0.00 | 0.03 | 0 1 46 53 | - |
 | fight/door/dr_pane3.wav | 0.70 | -5.0 | -20.7 | 0.00 | 0.16 | 0.01 / 0.00 | 0.02 | 0 4 24 73 | - |
 | fight/door/dr_rage0.mp3 | 2.82 | -1.0 | -10.7 | 0.00 | 0.42 | 0.01 / 0.00 | 0.01 | 61 20 14 5 | - |
+| fight/door/dr_rap0.wav | 1.12 | -3.6 | -13.7 | 0.00 | 0.33 | 0.00 / 0.00 | 0.07 | 42 39 17 3 | - |
 | fight/door/dr_rap1.wav | 1.12 | -2.2 | -13.7 | 0.00 | 0.38 | 0.03 / 0.00 | 0.01 | 58 31 8 3 | - |
 | fight/door/dr_rap2.wav | 1.12 | -1.4 | -13.7 | 0.00 | 0.44 | 0.03 / 0.00 | 0.01 | 51 40 7 2 | - |
 | fight/door/dr_reap0.wav | 1.45 | -2.2 | -12.2 | 0.00 | 0.29 | 0.00 / 0.00 | 0.06 | 30 49 18 4 | - |
 | fight/door/dr_reap1.wav | 1.45 | -0.7 | -12.2 | 0.00 | 0.36 | 0.00 / 0.00 | 0.04 | 28 38 30 4 | - |
 | fight/door/dr_reap2.wav | 1.45 | -0.8 | -12.2 | 0.00 | 0.32 | 0.00 / 0.00 | 0.02 | 41 28 27 5 | - |
 | fight/door/dr_ring0.wav | 1.15 | -3.5 | -13.7 | 0.00 | 0.11 | 0.03 / 0.00 | 0.03 | 52 33 15 0 | - |
+| fight/door/dr_ring1.wav | 1.15 | -3.3 | -13.7 | 0.00 | 0.12 | 0.00 / 0.00 | 0.01 | 54 39 7 0 | - |
 | fight/door/dr_rise0.mp3 | 1.70 | -5.7 | -16.7 | 0.00 | 0.10 | 0.00 / 0.00 | 0.01 | 45 39 12 5 | - |
 | fight/door/dr_settle0.mp3 | 1.70 | -15.3 | -23.7 | 0.01 | 0.16 | 0.00 / 0.00 | 0.01 | 68 29 2 2 | - |
 | fight/door/dr_settle1.mp3 | 2.10 | -14.2 | -23.7 | 0.03 | 0.14 | 0.00 / 0.00 | 0.06 | 37 56 5 2 | - |
@@ -913,12 +898,17 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/door/dr_shatter3.wav | 1.26 | -5.9 | -15.2 | 0.00 | 0.16 | 0.01 / 0.00 | 0.01 | 0 10 39 51 | - |
 | fight/door/dr_shut0.wav | 1.05 | -6.4 | -15.7 | 0.00 | 0.19 | 0.00 / 0.00 | 0.04 | 38 46 14 2 | - |
 | fight/door/dr_shut1.wav | 1.05 | -3.8 | -15.7 | 0.00 | 0.13 | 0.00 / 0.00 | 0.07 | 49 45 6 0 | - |
+| fight/door/dr_slam0.wav | 1.32 | -2.4 | -11.7 | 0.00 | 0.47 | 0.00 / 0.00 | 0.04 | 47 37 12 4 | - |
 | fight/door/dr_slam1.wav | 1.32 | -1.2 | -11.7 | 0.00 | 0.47 | 0.03 / 0.00 | 0.01 | 51 38 8 3 | - |
 | fight/door/dr_slam2.wav | 1.32 | -1.7 | -11.7 | 0.00 | 0.47 | 0.04 / 0.00 | 0.03 | 42 44 11 3 | - |
 | fight/door/dr_splint0.wav | 0.95 | -1.6 | -16.2 | 0.00 | 0.03 | 0.00 / 0.00 | 0.06 | 2 25 35 38 | - |
 | fight/door/dr_splint1.wav | 0.95 | -2.5 | -16.2 | 0.00 | 0.04 | 0.00 / 0.00 | 0.16 | 1 10 37 51 | - |
 | fight/door/dr_splint2.wav | 0.95 | -2.1 | -16.2 | 0.00 | 0.09 | 0.00 / 0.00 | 0.05 | 2 11 37 50 | - |
+| fight/door/dr_stamp0.wav | 1.64 | -1.4 | -11.2 | 0.00 | 0.39 | 0.00 / 0.00 | 0.02 | 45 40 11 3 | - |
+| fight/door/dr_stamp1.wav | 1.64 | -1.2 | -11.2 | 0.00 | 0.39 | 0.00 / 0.00 | 0.07 | 37 46 15 2 | - |
+| fight/door/dr_stamp2.wav | 1.64 | -2.1 | -11.2 | 0.00 | 0.30 | 0.00 / 0.00 | 0.01 | 48 39 11 3 | - |
 | fight/door/dr_step0.wav | 0.62 | -9.6 | -19.7 | 0.00 | 0.30 | 0.00 / 0.00 | 0.00 | 81 16 4 0 | - |
+| fight/door/dr_step1.wav | 0.62 | -7.9 | -19.7 | 0.00 | 0.12 | 0.00 / 0.00 | 0.01 | 64 30 6 0 | - |
 | fight/door/dr_step2.wav | 0.62 | -9.0 | -19.7 | 0.00 | 0.20 | 0.02 / 0.00 | 0.01 | 85 12 2 1 | - |
 | fight/door/dr_step3.wav | 0.62 | -8.9 | -19.7 | 0.00 | 0.16 | 0.01 / 0.00 | 0.01 | 77 18 5 0 | - |
 | fight/door/dr_step4.wav | 0.62 | -9.8 | -19.7 | 0.00 | 0.21 | 0.01 / 0.00 | 0.03 | 82 15 2 1 | - |
@@ -1052,6 +1042,9 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/more/crit0.wav | 0.19 | -3.1 | -17.7 | 0.00 | 0.08 | 0.00 / 0.00 | 0.00 | 31 12 21 36 | - |
 | fight/more/crit1.wav | 0.19 | -6.5 | -17.7 | 0.00 | 0.09 | 0.00 / 0.00 | 0.00 | 14 5 36 45 | - |
 | fight/more/crit2.wav | 0.19 | -6.0 | -17.7 | 0.00 | 0.09 | 0.00 / 0.00 | 0.01 | 15 16 36 33 | - |
+| fight/more/crowhit0.wav | 0.36 | -7.7 | -19.5 | 0.00 | 0.08 | 0.00 / 0.00 | 0.03 | 9 7 33 52 | - |
+| fight/more/crowhit1.wav | 0.33 | -8.6 | -19.5 | 0.00 | 0.11 | 0.00 / 0.00 | 0.00 | 6 26 50 18 | - |
+| fight/more/crowhit2.wav | 0.31 | -10.3 | -19.5 | 0.00 | 0.10 | 0.00 / 0.00 | 0.00 | 4 12 42 42 | - |
 | fight/more/daggerglass0.wav | 0.18 | -8.6 | -22.7 | 0.00 | 0.08 | 0.00 / 0.00 | 0.03 | 0 0 54 46 | - |
 | fight/more/daggerglass1.wav | 0.18 | -11.1 | -22.7 | 0.00 | 0.08 | 0.00 / 0.00 | 0.01 | 0 1 23 77 | - |
 | fight/more/daggerglass2.wav | 0.18 | -9.3 | -22.7 | 0.00 | 0.07 | 0.00 / 0.00 | 0.00 | 0 1 27 73 | - |
@@ -1068,6 +1061,12 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/more/frostway1.wav | 1.50 | -12.3 | -22.7 | 0.01 | 0.08 | 0.00 / 0.00 | 0.03 | 0 8 57 35 | - |
 | fight/more/frostway2.wav | 1.50 | -10.7 | -22.7 | 0.01 | 0.08 | 0.00 / 0.00 | 0.01 | 0 10 54 36 | - |
 | fight/more/frostway3.wav | 1.50 | -10.3 | -22.7 | 0.00 | 0.06 | 0.00 / 0.00 | 0.01 | 0 10 56 35 | - |
+| fight/more/handhit0.wav | 0.31 | -7.5 | -21.1 | 0.00 | 0.16 | 0.00 / 0.00 | 0.00 | 0 20 41 39 | - |
+| fight/more/handhit1.wav | 0.31 | -10.5 | -21.1 | 0.00 | 0.19 | 0.00 / 0.00 | 0.00 | 0 14 25 60 | - |
+| fight/more/handhit2.wav | 0.31 | -8.7 | -21.1 | 0.00 | 0.19 | 0.00 / 0.00 | 0.00 | 1 13 33 53 | - |
+| fight/more/handshut0.wav | 0.38 | -8.6 | -20.9 | 0.00 | 0.17 | 0.00 / 0.00 | 0.00 | 3 15 77 5 | - |
+| fight/more/handshut1.wav | 0.31 | -10.8 | -20.9 | 0.00 | 0.18 | 0.00 / 0.00 | 0.00 | 1 30 66 2 | - |
+| fight/more/handshut2.wav | 0.38 | -11.6 | -20.9 | 0.00 | 0.14 | 0.00 / 0.00 | 0.02 | 1 42 55 2 | - |
 | fight/more/plunge0.wav | 1.00 | -8.5 | -18.7 | 0.01 | 0.04 | 0.00 / 0.00 | 0.04 | 7 53 37 3 | - |
 | fight/more/plunge1.wav | 1.00 | -6.6 | -18.7 | 0.05 | 0.04 | 0.00 / 0.00 | 0.03 | 11 49 38 2 | - |
 | fight/more/roll0.wav | 0.74 | -16.8 | -25.0 | 0.02 | 0.06 | 0.00 / 0.00 | 0.04 | 7 15 56 23 | - |
@@ -1245,6 +1244,8 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/serpent/sweep0.mp3 | 1.35 | -3.1 | -13.7 | 0.00 | 0.15 | 0.00 / 0.00 | 0.04 | 26 41 21 12 | - |
 | fight/serpent/sweep1.mp3 | 1.35 | -4.2 | -13.7 | 0.00 | 0.15 | 0.00 / 0.00 | 0.02 | 19 35 27 20 | - |
 | fight/serpent/thud0.wav | 1.22 | -2.1 | -11.7 | 0.00 | 0.38 | 0.00 / 0.00 | 0.04 | 83 10 5 1 | - |
+| fight/serpent/thud1.wav | 1.22 | -0.8 | -11.7 | 0.00 | 0.29 | 0.00 / 0.00 | 0.01 | 63 27 8 1 | - |
+| fight/serpent/thud2.wav | 1.22 | -1.5 | -11.7 | 0.00 | 0.56 | 0.00 / 0.00 | 0.03 | 82 11 5 2 | - |
 | fight/serpent/tire_fire0.mp3 | 2.50 | -7.9 | -17.7 | 0.01 | 0.31 | 0.00 / 0.00 | 0.01 | 70 26 5 0 | - |
 | fight/serpent/tire_ice0.mp3 | 2.50 | -7.9 | -17.7 | 0.01 | 0.29 | 0.00 / 0.00 | 0.06 | 2 9 64 25 | - |
 | fight/serpent/tremble0.mp3 | 2.10 | -7.7 | -18.7 | 0.02 | 0.12 | 0.00 / 0.00 | 0.02 | 68 25 7 0 | - |
@@ -1304,6 +1305,8 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/shore/club-flesh0.wav | 0.23 | -3.5 | -15.7 | 0.00 | 0.09 | 0.00 / 0.00 | 0.01 | 34 37 25 5 | - |
 | fight/shore/club-flesh1.wav | 0.23 | -4.3 | -15.7 | 0.00 | 0.08 | 0.00 / 0.00 | 0.01 | 42 16 37 6 | - |
 | fight/shore/club-flesh2.wav | 0.23 | -2.2 | -15.7 | 0.00 | 0.08 | 0.00 / 0.00 | 0.03 | 32 25 38 6 | - |
+| fight/shore/club-flesh3.wav | 0.23 | -2.3 | -15.7 | 0.00 | 0.09 | 0.00 / 0.00 | 0.01 | 46 31 19 5 | - |
+| fight/shore/club-flesh4.wav | 0.23 | -4.8 | -15.7 | 0.00 | 0.08 | 0.00 / 0.00 | 0.00 | 47 22 26 6 | - |
 | fight/shore/club-furrow0.wav | 0.80 | -8.1 | -17.7 | 0.01 | 0.04 | 0.00 / 0.00 | 0.02 | 6 46 44 4 | - |
 | fight/shore/club-furrow1.wav | 0.90 | -8.2 | -17.7 | 0.01 | 0.05 | 0.00 / 0.00 | 0.02 | 10 35 51 4 | - |
 | fight/shore/club-groan0.wav | 1.45 | -6.5 | -16.7 | 0.02 | 0.13 | 0.00 / 0.00 | 0.01 | 30 67 3 0 | - |
@@ -1363,6 +1366,8 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/shore/flyer-clack0.wav | 0.16 | -1.5 | -18.7 | 0.00 | 0.05 | 0.00 / 0.00 | 0.00 | 0 28 67 5 | - |
 | fight/shore/flyer-clack1.wav | 0.18 | -2.6 | -18.7 | 0.00 | 0.05 | 0.00 / 0.00 | 0.00 | 0 19 80 1 | - |
 | fight/shore/flyer-clack2.wav | 0.14 | -2.1 | -18.7 | 0.00 | 0.05 | 0.00 / 0.00 | 0.00 | 0 25 74 1 | - |
+| fight/shore/flyer-clack3.wav | 0.17 | -2.8 | -18.7 | 0.00 | 0.04 | 0.00 / 0.00 | 0.00 | 0 35 64 1 | - |
+| fight/shore/flyer-clack4.wav | 0.15 | -2.6 | -18.7 | 0.00 | 0.04 | 0.00 / 0.00 | 0.00 | 0 31 68 0 | - |
 | fight/shore/flyer-knuckle0.wav | 0.27 | -17.5 | -26.7 | 0.00 | 0.09 | 0.00 / 0.00 | 0.05 | 35 33 32 0 | - |
 | fight/shore/flyer-knuckle1.wav | 0.27 | -16.4 | -26.7 | 0.00 | 0.09 | 0.00 / 0.00 | 0.02 | 72 17 10 0 | - |
 | fight/shore/flyer-knuckle2.wav | 0.27 | -14.1 | -26.7 | 0.00 | 0.09 | 0.00 / 0.00 | 0.01 | 57 33 10 0 | - |
@@ -1395,6 +1400,8 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/shore/runner-nip0.wav | 0.80 | -3.4 | -17.2 | 0.00 | 0.13 | 0.00 / 0.00 | 0.00 | 0 3 70 27 | - |
 | fight/shore/runner-nip1.wav | 0.80 | -1.8 | -17.2 | 0.00 | 0.13 | 0.00 / 0.00 | 0.00 | 0 3 72 25 | - |
 | fight/shore/runner-nip2.wav | 0.80 | -3.3 | -17.2 | 0.00 | 0.13 | 0.00 / 0.00 | 0.00 | 0 4 66 30 | - |
+| fight/shore/runner-nip3.wav | 0.80 | -1.9 | -17.2 | 0.00 | 0.13 | 0.00 / 0.00 | 0.00 | 0 5 68 27 | - |
+| fight/shore/runner-nip4.wav | 0.80 | -2.6 | -17.2 | 0.00 | 0.13 | 0.00 / 0.00 | 0.00 | 0 7 61 32 | - |
 | fight/shore/runner-scrape0.wav | 0.82 | -7.1 | -16.7 | 0.03 | 0.04 | 0.00 / 0.00 | 0.00 | 0 19 59 22 | - |
 | fight/shore/runner-scrape1.wav | 0.82 | -7.6 | -16.7 | 0.06 | 0.03 | 0.00 / 0.00 | 0.02 | 0 19 57 23 | - |
 | fight/shore/runner-step0.wav | 0.17 | -18.2 | -27.7 | 0.00 | 0.05 | 0.00 / 0.00 | 0.12 | 22 41 24 14 | - |
@@ -1425,6 +1432,8 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/shore/surf-part0.wav | 1.30 | -13.9 | -22.7 | 0.02 | 0.07 | 0.00 / 0.00 | 0.02 | 11 39 47 3 | - |
 | fight/shore/surf-part1.wav | 1.55 | -12.6 | -22.7 | 0.02 | 0.10 | 0.00 / 0.00 | 0.03 | 8 36 54 3 | - |
 | fight/shore/surf-part2.wav | 1.10 | -12.8 | -22.7 | 0.02 | 0.08 | 0.00 / 0.00 | 0.03 | 10 35 52 3 | - |
+| fight/shore/surf-part3.wav | 1.42 | -13.6 | -22.7 | 0.03 | 0.10 | 0.00 / 0.00 | 0.01 | 15 22 60 3 | - |
+| fight/shore/surf-part4.wav | 1.20 | -14.2 | -22.7 | 0.02 | 0.08 | 0.00 / 0.00 | 0.03 | 7 20 70 3 | - |
 | fight/shore/surf-rattle0.wav | 1.60 | -7.9 | -19.7 | 0.01 | 0.11 | 0.00 / 0.00 | 0.03 | 9 86 5 0 | - |
 | fight/shore/surf-rattle1.wav | 1.90 | -6.6 | -19.7 | 0.01 | 0.11 | 0.00 / 0.00 | 0.02 | 18 80 2 0 | - |
 | fight/shore/surf-runoff0.wav | 2.10 | -4.3 | -17.7 | 0.01 | 0.16 | 0.00 / 0.00 | 0.05 | 15 16 40 28 | - |
@@ -1471,6 +1480,8 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/shore/tyrant-flesh0.wav | 0.25 | -4.1 | -15.7 | 0.00 | 0.10 | 0.00 / 0.00 | 0.01 | 29 45 24 2 | - |
 | fight/shore/tyrant-flesh1.wav | 0.25 | -5.6 | -15.7 | 0.00 | 0.08 | 0.00 / 0.00 | 0.00 | 54 16 27 4 | - |
 | fight/shore/tyrant-flesh2.wav | 0.25 | -3.8 | -15.7 | 0.00 | 0.08 | 0.00 / 0.00 | 0.00 | 50 21 27 2 | - |
+| fight/shore/tyrant-flesh3.wav | 0.25 | -4.4 | -15.7 | 0.00 | 0.09 | 0.00 / 0.00 | 0.00 | 38 35 23 4 | - |
+| fight/shore/tyrant-flesh4.wav | 0.25 | -5.6 | -15.7 | 0.00 | 0.09 | 0.00 / 0.00 | 0.00 | 49 18 29 4 | - |
 | fight/shore/tyrant-growl0.wav | 1.90 | -9.8 | -20.2 | 0.01 | 0.16 | 0.00 / 0.00 | 0.04 | 50 49 1 0 | - |
 | fight/shore/tyrant-growl1.wav | 2.20 | -9.8 | -20.2 | 0.02 | 0.16 | 0.00 / 0.00 | 0.04 | 37 62 1 0 | - |
 | fight/shore/tyrant-grunt0.wav | 0.50 | -9.8 | -19.2 | 0.00 | 0.05 | 0.00 / 0.00 | 0.01 | 67 32 1 0 | - |
@@ -1540,16 +1551,20 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/weapon/fatetakes1.wav | 0.86 | -1.3 | -10.8 | 0.00 | 0.12 | 0.00 / 0.00 | 0.05 | 6 9 48 39 | - |
 | fight/weapon/fatetakes2.wav | 0.86 | -1.3 | -9.4 | 0.00 | 0.11 | 0.00 / 0.00 | 0.01 | 6 10 44 40 | - |
 | fight/weapon/mawbreak0.wav | 0.34 | -4.4 | -14.8 | 0.01 | 0.05 | 0.00 / 0.00 | 0.01 | 53 40 8 0 | - |
-| fight/weapon/mawbreak1.wav | 0.34 | -4.4 | -13.0 | 0.00 | 0.05 | 0.00 / 0.00 | 0.03 | 27 32 41 0 | - |
+| fight/weapon/mawbreak1.wav | 0.34 | -6.1 | -14.7 | 0.00 | 0.05 | 0.00 / 0.00 | 0.03 | 27 32 41 0 | - |
 | fight/weapon/mawbreak2.wav | 0.34 | -4.4 | -14.7 | 0.00 | 0.06 | 0.00 / 0.00 | 0.04 | 39 53 8 0 | - |
-| fight/weapon/mawdry0.wav | 0.32 | -4.2 | -17.0 | 0.00 | 0.15 | 0.00 / 0.00 | 0.02 | 65 26 9 0 | - |
+| fight/weapon/mawdry0.wav | 0.32 | -2.2 | -15.0 | 0.00 | 0.15 | 0.00 / 0.00 | 0.02 | 65 26 9 0 | - |
+| fight/weapon/mawdry1.wav | 0.32 | -8.3 | -15.0 | 0.00 | 0.11 | 0.00 / 0.00 | 0.01 | 18 10 72 1 | - |
 | fight/weapon/mawdry2.wav | 0.32 | -4.2 | -15.0 | 0.00 | 0.15 | 0.00 / 0.00 | 0.00 | 58 30 13 0 | - |
 | fight/weapon/mawfeed0.wav | 0.26 | -6.0 | -17.7 | 0.00 | 0.07 | 0.00 / 0.00 | 0.03 | 15 41 45 0 | - |
-| fight/weapon/mawfeed1.wav | 0.26 | -6.0 | -16.6 | 0.00 | 0.07 | 0.00 / 0.00 | 0.06 | 17 17 66 0 | - |
-| fight/weapon/mawfeed2.wav | 0.26 | -6.0 | -19.2 | 0.00 | 0.07 | 0.00 / 0.00 | 0.03 | 5 37 58 0 | - |
+| fight/weapon/mawfeed1.wav | 0.26 | -7.1 | -17.7 | 0.00 | 0.07 | 0.00 / 0.00 | 0.06 | 17 17 66 0 | - |
+| fight/weapon/mawfeed2.wav | 0.26 | -4.6 | -17.7 | 0.00 | 0.07 | 0.00 / 0.00 | 0.03 | 5 37 58 0 | - |
 | fight/weapon/pistol0.wav | 1.65 | -0.6 | -10.2 | 0.00 | 0.11 | 0.01 / 0.00 | 0.03 | 68 28 3 1 | - |
 | fight/weapon/pistol1.wav | 1.65 | -0.6 | -8.6 | 0.00 | 0.12 | 0.01 / 0.00 | 0.02 | 72 25 3 0 | - |
 | fight/weapon/pistol2.wav | 1.65 | -0.6 | -11.4 | 0.00 | 0.10 | 0.01 / 0.00 | 0.02 | 69 27 4 1 | - |
+| fight/weapon/pistolset0.wav | 0.34 | -2.8 | -18.3 | 0.00 | 0.10 | 0.00 / 0.00 | 0.10 | 0 2 78 20 | - |
+| fight/weapon/pistolset1.wav | 0.34 | -13.8 | -18.3 | 0.00 | 0.12 | 0.00 / 0.00 | 0.02 | 1 3 76 20 | - |
+| fight/weapon/pistolset2.wav | 0.34 | -6.0 | -18.3 | 0.00 | 0.21 | 0.00 / 0.00 | 0.00 | 1 1 67 32 | - |
 | fight/weapon/swordglass0.wav | 0.31 | -10.1 | -20.2 | 0.00 | 0.07 | 0.01 / 0.00 | 0.00 | 3 7 57 33 | - |
 | fight/weapon/swordglass1.wav | 0.31 | -9.7 | -20.2 | 0.00 | 0.08 | 0.01 / 0.00 | 0.01 | 2 6 55 37 | - |
 | fight/weapon/swordglass2.wav | 0.31 | -10.0 | -20.2 | 0.00 | 0.09 | 0.01 / 0.00 | 0.01 | 4 11 49 36 | - |
@@ -1590,6 +1605,7 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | fight/weapon/torchwood1.wav | 0.50 | -8.8 | -19.2 | 0.00 | 0.04 | 0.01 / 0.00 | 0.03 | 11 50 17 22 | - |
 | fight/weapon/torchwood2.wav | 0.42 | -8.3 | -19.2 | 0.00 | 0.14 | 0.01 / 0.00 | 0.03 | 11 45 18 27 | - |
 | fight/wheel/bed0.wav | 7.20 | -12.6 | -24.4 | 0.00 | 0.00 | 0.02 / 0.07 | 0.65 | 70 7 17 5 | - |
+| fight/wheel/crash1.wav | 1.74 | -6.0 | -17.4 | 0.00 | 0.15 | 0.00 / 0.00 | 0.12 | 50 40 8 2 | - |
 | fight/wheel/hit0.wav | 0.37 | -15.3 | -24.7 | 0.00 | 0.06 | 0.00 / 0.00 | 0.19 | 1 41 57 1 | - |
 | fight/wheel/hit2.wav | 0.37 | -15.2 | -23.9 | 0.00 | 0.06 | 0.00 / 0.00 | 0.10 | 0 41 43 16 | - |
 | fight/wheel/oak0.wav | 0.29 | -5.0 | -16.6 | 0.00 | 0.08 | 0.00 / 0.00 | 0.01 | 56 15 28 1 | - |
@@ -2532,6 +2548,7 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | scorpion/breath3.mp3 | 1.41 | -13.8 | -24.2 | 0.02 | 0.10 | 0.00 / 0.00 | 0.01 | 1 41 50 8 | - |
 | scorpion/breath4.mp3 | 1.66 | -14.5 | -24.2 | 0.03 | 0.10 | 0.00 / 0.00 | 0.04 | 1 52 39 9 | - |
 | scorpion/crash0.wav | 1.23 | -2.4 | -12.2 | 0.00 | 0.26 | 0.00 / 0.00 | 0.05 | 44 26 22 8 | - |
+| scorpion/crash1.wav | 1.23 | -1.1 | -12.2 | 0.00 | 0.20 | 0.00 / 0.00 | 0.01 | 28 41 23 7 | - |
 | scorpion/die0.mp3 | 4.55 | -1.7 | -12.2 | 0.00 | 0.44 | 0.00 / 0.00 | 0.13 | 11 35 42 12 | - |
 | scorpion/fury0.mp3 | 2.00 | -3.5 | -13.2 | 0.00 | 0.19 | 0.00 / 0.00 | 0.15 | 3 36 43 18 | - |
 | scorpion/growl0.mp3 | 1.50 | -10.2 | -21.7 | 0.02 | 0.15 | 0.00 / 0.00 | 0.06 | 5 52 43 1 | - |
@@ -2577,6 +2594,7 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | scorpion/sniff3.wav | 1.30 | -10.0 | -22.7 | 0.02 | 0.03 | 0.00 / 0.00 | 0.11 | 1 26 43 30 | - |
 | scorpion/sniff4.wav | 1.58 | -9.8 | -22.7 | 0.00 | 0.03 | 0.00 / 0.00 | 0.06 | 3 31 38 29 | - |
 | scorpion/step_sand0.wav | 0.40 | -12.5 | -22.2 | 0.00 | 0.08 | 0.00 / 0.00 | 0.02 | 66 23 10 1 | - |
+| scorpion/step_sand1.wav | 0.40 | -11.6 | -22.2 | 0.00 | 0.11 | 0.00 / 0.00 | 0.01 | 70 16 11 3 | - |
 | scorpion/step_sand2.wav | 0.40 | -10.5 | -22.2 | 0.00 | 0.10 | 0.01 / 0.00 | 0.01 | 58 23 13 6 | - |
 | scorpion/step_sand3.wav | 0.40 | -12.8 | -22.2 | 0.00 | 0.08 | 0.01 / 0.00 | 0.02 | 64 25 9 3 | - |
 | scorpion/step_sand4.wav | 0.40 | -12.6 | -22.2 | 0.00 | 0.09 | 0.01 / 0.00 | 0.00 | 62 29 7 2 | - |
@@ -2595,6 +2613,7 @@ Made by table.mjs from measured.json. 2677 files, 78 with a mark. Clipped: 0. DC
 | scorpion/sting_sand1.wav | 0.82 | -0.9 | -13.2 | 0.00 | 0.22 | 0.03 / 0.00 | 0.01 | 60 18 18 5 | - |
 | scorpion/sting_sand2.wav | 0.82 | -0.9 | -13.2 | 0.00 | 0.24 | 0.02 / 0.00 | 0.03 | 52 17 26 5 | - |
 | scorpion/sting_stone0.wav | 0.87 | -2.0 | -11.7 | 0.00 | 0.17 | 0.00 / 0.00 | 0.01 | 27 36 32 6 | - |
+| scorpion/sting_stone1.wav | 0.87 | -0.9 | -11.7 | 0.00 | 0.17 | 0.00 / 0.00 | 0.00 | 21 46 30 4 | - |
 | scorpion/sting_stone2.wav | 0.87 | -0.9 | -11.7 | 0.00 | 0.18 | 0.01 / 0.00 | 0.00 | 22 38 33 6 | - |
 | scorpion/tail0.wav | 0.80 | -12.3 | -24.7 | 0.00 | 0.08 | 0.00 / 0.00 | 0.02 | 1 19 45 35 | - |
 | scorpion/tail1.wav | 0.60 | -12.0 | -24.7 | 0.00 | 0.10 | 0.00 / 0.00 | 0.01 | 0 20 53 26 | - |

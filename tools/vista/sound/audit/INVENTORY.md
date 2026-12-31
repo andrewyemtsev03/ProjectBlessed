@@ -1,6 +1,6 @@
 # Every sound of the game and where it is played from
 
-Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how often it began within five seconds in the fights that could be run (mix.mjs). Lines are of this day.
+Made by table.mjs from inventory.json. 624 sounds, 2696 files. "in 5 s": how often it began within five seconds in the fights that could be run (mix.mjs). Lines are of this day.
 
 ## choir
 
@@ -202,19 +202,19 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | dr_fly | 2 | -18.2 |  | door | js/door-sound.js:24 |
 | dr_hit | 5 | -17.2 | 9 | door | js/door-sound.js:41 |
 | dr_jet | 3 | -12.7 |  | door | js/door-sound.js:26, js/door-sound.js:27, js/door-sound.js:40 |
-| dr_kick | 3 | -12.7 |  | door | js/door-sound.js:26 |
-| dr_pane | 4 | -20.7 | 3 | door | js/door-sound.js:24 |
+| dr_kick | 3 | -12.7 | 2 **few** | door | js/door-sound.js:26 |
+| dr_pane | 4 | -20.7 | 6 | door | js/door-sound.js:24 |
 | dr_rage | 1 | -10.7 |  | door | js/door-sound.js:23, js/door-sound.js:32 |
 | dr_rap | 3 | -13.7 | 9 **few** | door | js/door-sound.js:23, js/door-sound.js:37, js/door-sound.js:41 |
 | dr_reap | 3 | -12.2 |  | door | js/door-sound.js:26 |
 | dr_ring | 2 | -13.7 |  | door | js/door-sound.js:24 |
 | dr_rise | 1 | -16.7 |  | door | js/door-sound.js:30 |
 | dr_settle | 4 | -23.7 |  | door | js/door-sound.js:37, js/door-sound.js:38, js/door-sound.js:39, js/door-sound.js:42 |
-| dr_shatter | 4 | -15.2 | 3 | door | js/door-sound.js:24 |
+| dr_shatter | 4 | -15.2 | 6 | door | js/door-sound.js:24 |
 | dr_shut | 2 | -15.7 |  | door | js/door-sound.js:23, js/door-sound.js:38 |
 | dr_slam | 3 | -11.7 |  | door | js/door-sound.js:26 |
 | dr_splint | 3 | -16.2 | 2 **few** | door | js/door-sound.js:24 |
-| dr_stamp | 3 | -11.2 |  | door | js/door-sound.js:26 |
+| dr_stamp | 3 | -11.2 | 2 **few** | door | js/door-sound.js:26 |
 | dr_step | 5 | -19.7 |  | door | js/door-sound.js:36 |
 | dr_tear | 1 | -11.2 |  | door | js/door-sound.js:23, js/door-sound.js:32 |
 | dr_wake | 1 | -12.7 |  | door | js/door-sound.js:23, js/door-sound.js:38 |
@@ -223,11 +223,11 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | dr_warn_brace | 2 | -14.2 |  | door | js/door-sound.js:23 |
 | dr_warn_clap | 2 | -14.2 | 2 **few** | door | js/door-sound.js:22 |
 | dr_warn_fall | 2 | -13.7 |  | door | js/door-sound.js:23 |
-| dr_warn_kick | 2 | -14.2 |  | door | js/door-sound.js:22 |
+| dr_warn_kick | 2 | -14.2 | 2 **few** | door | js/door-sound.js:22 |
 | dr_warn_knock | 2 | -15.2 |  | door | js/door-sound.js:22 |
 | dr_warn_pull | 2 | -14.2 |  | door | js/door-sound.js:22 |
 | dr_warn_reap | 2 | -14.2 |  | door | js/door-sound.js:22 |
-| dr_warn_stamp | 2 | -14.2 |  | door | js/door-sound.js:22 |
+| dr_warn_stamp | 2 | -14.2 | 2 **few** | door | js/door-sound.js:22 |
 | draught | 1 | -18.5 |  | nobody | js/door-sound.js:25, js/door-sound.js:40 |
 | gate | 2 | -15.4 |  | nobody | nowhere |
 | hinge | 3 | -21.0 |  | nobody | nowhere |
@@ -289,11 +289,14 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | card_turn | 3 | -23.7 |  | more-snd | js/more-snd.js:32 |
 | cloak | 5 | -27.7 |  | more-snd | js/more-snd.js:19 |
 | crit | 3 | -17.7 |  | more-snd | js/more-snd.js:7 |
+| crowhit | 3 | -19.5 |  | more-snd | js/more-snd.js:7 |
 | daggerglass | 3 | -22.7 |  | more-snd | js/more-snd.js:7 |
 | daggerwood | 3 | -21.2 |  | more-snd | js/more-snd.js:7 |
 | depth | 2 | -23.7 |  | more-snd | js/more-snd.js:37 |
 | dig | 4 | -20.9 |  | more-snd | js/more-snd.js:7 |
 | frostway | 4 | -22.7 |  | more-snd | js/more-snd.js:25 |
+| handhit | 3 | -21.1 |  | more-snd | js/more-snd.js:7 |
+| handshut | 3 | -20.9 |  | more-snd | js/more-snd.js:7 |
 | plunge | 2 | -18.7 |  | more-snd | js/more-snd.js:37 |
 | roll | 3 | -25.0 |  | more-snd | js/more-snd.js:7 |
 | rollsand | 5 | -24.7 |  | more-snd | js/more-snd.js:19 |
@@ -405,14 +408,14 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | club-belly | 1 | -16.2 |  | clubtail | js/clubtail-snd.js:10 |
 | club-breath | 2 | -21.7 | 3 **few** | clubtail | js/clubtail-snd.js:9, js/clubtail-snd.js:21, js/clubtail-snd.js:25 |
 | club-bury | 2 | -12.2 |  | clubtail | js/clubtail-snd.js:5 |
-| club-chew | 3 | -26.7 | 2 **few** | clubtail | js/clubtail-snd.js:25 |
+| club-chew | 3 | -26.7 | 3 **few** | clubtail | js/clubtail-snd.js:25 |
 | club-chin | 1 | -20.7 |  | clubtail | js/clubtail-snd.js:10 |
 | club-crack | 1 | -12.7 |  | clubtail | js/clubtail-snd.js:19 |
 | club-crash | 2 | -12.7 |  | clubtail | js/clubtail-snd.js:19 |
 | club-dazed | 2 | -19.2 |  | clubtail | js/clubtail-snd.js:19 |
 | club-die | 1 | -15.7 |  | clubtail | js/clubtail-snd.js:19 |
 | club-fall | 1 | -12.2 |  | clubtail | js/clubtail-snd.js:5 |
-| club-flesh | 3 | -15.7 | 12 **few** | clubtail | js/clubtail-snd.js:18, js/clubtail-snd.js:24 |
+| club-flesh | 5 | -15.7 | 12 | clubtail | js/clubtail-snd.js:18, js/clubtail-snd.js:24 |
 | club-furrow | 2 | -17.7 |  | clubtail | js/clubtail-snd.js:8 |
 | club-groan | 3 | -16.7 | 4 **few** | clubtail | js/clubtail-snd.js:13, js/clubtail-snd.js:14, js/clubtail-snd.js:16, js/clubtail-snd.js:21 |
 | club-grunt | 4 | -19.2 | 2 | clubtail | js/clubtail-snd.js:5 |
@@ -425,7 +428,7 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | club-roll | 1 | -21.7 |  | clubtail | js/clubtail-snd.js:10 |
 | club-scrape | 3 | -17.7 | 3 **few** | clubtail | js/clubtail-snd.js:8, js/clubtail-snd.js:15 |
 | club-side | 2 | -12.7 |  | clubtail | js/clubtail-snd.js:10 |
-| club-step | 4 | -20.7 | 24 | clubtail | js/clubtail-snd.js:5 |
+| club-step | 4 | -20.7 | 23 | clubtail | js/clubtail-snd.js:5 |
 | club-thud | 3 | -13.7 | 6 **few** | clubtail | js/clubtail-snd.js:5 |
 | club-torn | 2 | -15.2 |  | clubtail | js/clubtail-snd.js:8 |
 | club-tug | 2 | -19.7 |  | clubtail | js/clubtail-snd.js:8 |
@@ -433,7 +436,7 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | dagger-horn | 4 | -21.2 |  | clubtail | js/shore-snd.js:8 |
 | flyer-beak | 2 | -15.2 | 4 **few** | flyer | js/flyer-snd.js:17 |
 | flyer-beat | 4 | -21.7 | 12 | flyer | js/flyer-snd.js:12, js/flyer-snd.js:14, js/flyer-snd.js:15, js/flyer-snd.js:17 |
-| flyer-clack | 3 | -18.7 | 5 **few** | flyer | js/flyer-snd.js:16, js/flyer-snd.js:21 |
+| flyer-clack | 5 | -18.7 | 6 | flyer | js/flyer-snd.js:16, js/flyer-snd.js:21 |
 | flyer-knuckle | 4 | -26.7 | 18 | flyer | js/flyer-snd.js:15 |
 | flyer-rattle | 2 | -17.7 |  | flyer | js/flyer-snd.js:19 |
 | flyer-scream | 3 | -13.2 | 3 **few** | flyer | js/flyer-snd.js:10, js/flyer-snd.js:11, js/flyer-snd.js:12, js/flyer-snd.js:16 |
@@ -443,8 +446,8 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | runner-bark | 3 | -14.7 | 2 **few** | runner | js/runner-snd.js:9 |
 | runner-body | 3 | -16.7 | 4 **few** | runner, stalker, flyer, clubtail | js/clubtail-snd.js:18, js/flyer-snd.js:20, js/runner-snd.js:20, js/runner-snd.js:21 .. |
 | runner-bone | 3 | -24.7 |  | runner | js/runner-snd.js:21, js/runner-snd.js:22 |
-| runner-click | 3 | -23.7 | 6 **few** | runner | js/runner-snd.js:12, js/runner-snd.js:13, js/runner-snd.js:22 |
-| runner-nip | 3 | -17.2 | 9 **few** | runner | js/runner-snd.js:15 |
+| runner-click | 3 | -23.7 | 5 **few** | runner | js/runner-snd.js:12, js/runner-snd.js:13, js/runner-snd.js:22 |
+| runner-nip | 5 | -17.2 | 9 | runner | js/runner-snd.js:15 |
 | runner-scrape | 2 | -16.7 |  | runner | js/runner-snd.js:15, js/runner-snd.js:22 |
 | runner-step | 6 | -27.7 | 29 | runner | js/runner-snd.js:14, js/runner-snd.js:16 |
 | runner-tear | 3 | -23.7 | 3 **few** | runner | js/flyer-snd.js:18, js/flyer-snd.js:19, js/runner-snd.js:17, js/runner-snd.js:22 |
@@ -455,8 +458,8 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | surf-fallwater | 1 | -13.2 |  | stalker | js/stalker-snd.js:21 |
 | surf-hiss | 2 | -14.2 |  | stalker | js/stalker-snd.js:12, js/stalker-snd.js:13, js/stalker-snd.js:16, js/stalker-snd.js:23 |
 | surf-jaws | 3 | -12.2 | 4 **few** | stalker | js/stalker-snd.js:19 |
-| surf-part | 3 | -22.7 | 10 **few** | stalker | js/stalker-snd.js:11, js/stalker-snd.js:14, js/stalker-snd.js:19, js/stalker-snd.js:23 |
-| surf-rattle | 2 | -19.7 | 4 **few** | stalker | js/stalker-snd.js:11, js/stalker-snd.js:18, js/stalker-snd.js:23 |
+| surf-part | 5 | -22.7 | 10 | stalker | js/stalker-snd.js:11, js/stalker-snd.js:14, js/stalker-snd.js:19, js/stalker-snd.js:23 |
+| surf-rattle | 2 | -19.7 | 6 **few** | stalker | js/stalker-snd.js:11, js/stalker-snd.js:18, js/stalker-snd.js:23 |
 | surf-runoff | 2 | -17.7 | 3 **few** | stalker | js/stalker-snd.js:12, js/stalker-snd.js:17, js/stalker-snd.js:18, js/stalker-snd.js:23 |
 | surf-tail | 3 | -12.7 | 3 **few** | stalker | js/stalker-snd.js:16, js/stalker-snd.js:19, js/stalker-snd.js:22, js/stalker-snd.js:23 |
 | sword-flesh | 4 | -17.7 | 12 | runner, stalker, flyer, clubtail | js/shore-snd.js:8 |
@@ -471,13 +474,13 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | tyrant-dazed | 2 | -19.7 |  | tyrant | js/tyrant-snd.js:18 |
 | tyrant-die | 1 | -15.7 |  | tyrant | js/tyrant-snd.js:18 |
 | tyrant-fall | 1 | -12.2 |  | tyrant | js/tyrant-snd.js:7 |
-| tyrant-flesh | 3 | -15.7 | 12 **few** | tyrant | js/tyrant-snd.js:17 |
-| tyrant-growl | 2 | -20.2 | 5 **few** | tyrant | js/tyrant-snd.js:9, js/tyrant-snd.js:11, js/tyrant-snd.js:13, js/tyrant-snd.js:15 .. |
+| tyrant-flesh | 5 | -15.7 | 12 | tyrant | js/tyrant-snd.js:17 |
+| tyrant-growl | 2 | -20.2 | 4 **few** | tyrant | js/tyrant-snd.js:9, js/tyrant-snd.js:11, js/tyrant-snd.js:13, js/tyrant-snd.js:15 .. |
 | tyrant-grunt | 3 | -19.2 | 2 **few** | tyrant | js/tyrant-snd.js:9, js/tyrant-snd.js:13, js/tyrant-snd.js:15 |
 | tyrant-inhale | 2 | -19.2 |  | tyrant | js/tyrant-snd.js:16 |
-| tyrant-jaw | 2 | -18.2 |  | tyrant | js/tyrant-snd.js:7, js/tyrant-snd.js:10 |
+| tyrant-jaw | 2 | -18.2 | 2 **few** | tyrant | js/tyrant-snd.js:7, js/tyrant-snd.js:10 |
 | tyrant-lift | 2 | -18.2 | 2 **few** | tyrant | js/tyrant-snd.js:9, js/tyrant-snd.js:12 |
-| tyrant-lunge | 2 | -15.7 | 2 **few** | tyrant | js/tyrant-snd.js:11, js/tyrant-snd.js:14 |
+| tyrant-lunge | 2 | -15.7 |  | tyrant | js/tyrant-snd.js:11, js/tyrant-snd.js:14 |
 | tyrant-pain | 3 | -16.2 | 3 **few** | tyrant | js/tyrant-snd.js:17 |
 | tyrant-plough | 2 | -13.2 | 2 **few** | tyrant | js/tyrant-snd.js:11 |
 | tyrant-roar | 2 | -14.2 |  | tyrant | js/tyrant-snd.js:16, js/tyrant-snd.js:19 |
@@ -487,7 +490,7 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | tyrant-sniff | 2 | -20.2 | 2 **few** | tyrant | js/tyrant-snd.js:9, js/tyrant-snd.js:14, js/tyrant-snd.js:24 |
 | tyrant-stagger | 2 | -16.7 |  | tyrant | js/tyrant-snd.js:18 |
 | tyrant-stamp | 2 | -12.2 | 2 **few** | tyrant | js/tyrant-snd.js:7 |
-| tyrant-step | 4 | -18.2 | 8 | tyrant | js/tyrant-snd.js:7 |
+| tyrant-step | 4 | -18.2 | 6 | tyrant | js/tyrant-snd.js:7 |
 | tyrant-tail | 2 | -15.7 |  | tyrant | js/tyrant-snd.js:13 |
 | tyrant-wake | 1 | -16.7 |  | tyrant | js/tyrant-snd.js:19 |
 
@@ -499,11 +502,11 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | daggerglass | 3 | -22.7 |  | js/weapons-fight.js:14 | js/more-snd.js:7 |
 | daggerwood | 3 | -21.2 |  | js/weapons-fight.js:14 | js/more-snd.js:7 |
 | fatetakes | 3 | -10.3 |  | js/fate-execute.js:8 | js/fate-execute.js:11 |
-| mawbreak | 3 | -14.2 |  | nobody | js/hero-chain.js:177, js/hero-chain.js:184, js/hero-chain.js:206, js/scattergun-fx.js:10 .. |
-| mawdry | 3 | -14.3 |  | nobody | js/scattergun-fx.js:10, js/scattergun-fx.js:39 |
-| mawfeed | 3 | -17.8 |  | nobody | js/scattergun-fx.js:10, js/scattergun-fx.js:16 |
-| pistol | 3 | -10.0 |  | nobody | js/hero-chain.js:133, js/hero-chain.js:138, js/hero-chain.js:165, js/hero-combo.js:23 .. |
-| pistolset | 3 | -16.8 |  | nobody | js/scattergun-fx.js:10, js/scattergun-fx.js:35 |
+| mawbreak | 3 | -14.7 |  | js/scattergun-fx.js | js/hero-chain.js:177, js/hero-chain.js:184, js/hero-chain.js:206, js/scattergun-fx.js:10 .. |
+| mawdry | 3 | -15.0 |  | js/scattergun-fx.js | js/scattergun-fx.js:10, js/scattergun-fx.js:39 |
+| mawfeed | 3 | -17.7 |  | js/scattergun-fx.js | js/scattergun-fx.js:10, js/scattergun-fx.js:16 |
+| pistol | 3 | -10.0 |  | js/scattergun-fx.js | js/hero-chain.js:133, js/hero-chain.js:138, js/hero-chain.js:165, js/hero-combo.js:23 .. |
+| pistolset | 3 | -18.3 |  | js/scattergun-fx.js | js/scattergun-fx.js:10, js/scattergun-fx.js:35 |
 | swordglass | 3 | -20.2 |  | js/weapons-fight.js:14 | js/more-snd.js:7 |
 | swordwood | 3 | -17.7 |  | js/weapons-fight.js:14 | js/more-snd.js:7 |
 | thornbell | 3 | -15.7 |  | js/weapons-fight.js:14 | js/weapons-fight.js:40 |
@@ -538,13 +541,13 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 
 | sound | files | loudest 50 ms | in 5 s | brought by | played at |
 |---|---|---|---|---|---|
-| draw | 2 | -22.7 |  | nobody | js/frost-sound.js:17 |
-| freeze | 4 | -17.7 |  | nobody | js/frost-sound.js:20, js/frost-sound.js:29 |
-| many | 2 | -11.7 |  | nobody | js/frost-sound.js:31 |
-| rush | 2 | -14.7 |  | nobody | js/frost-sound.js:19 |
-| shard | 4 | -18.7 |  | nobody | js/frost-sound.js:30, js/frost-sound.js:32 |
-| shatter | 4 | -13.2 |  | nobody | js/frost-sound.js:21, js/frost-sound.js:30, js/frost-sound.js:31 |
-| thaw | 3 | -36.7 |  | nobody | js/frost-sound.js:22, js/frost-sound.js:33 |
+| draw | 2 | -22.7 |  | js/frost-sound.js | js/frost-sound.js:17 |
+| freeze | 4 | -17.7 |  | js/frost-sound.js | js/frost-sound.js:20, js/frost-sound.js:29 |
+| many | 2 | -11.7 |  | js/frost-sound.js | js/frost-sound.js:31 |
+| rush | 2 | -14.7 |  | js/frost-sound.js | js/frost-sound.js:19 |
+| shard | 4 | -18.7 |  | js/frost-sound.js | js/frost-sound.js:30, js/frost-sound.js:32 |
+| shatter | 4 | -13.2 |  | js/frost-sound.js | js/frost-sound.js:21, js/frost-sound.js:30, js/frost-sound.js:31 |
+| thaw | 3 | -36.7 |  | js/frost-sound.js | js/frost-sound.js:22, js/frost-sound.js:33 |
 
 ## glassworks
 
@@ -706,13 +709,13 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 
 | sound | files | loudest 50 ms | in 5 s | brought by | played at |
 |---|---|---|---|---|---|
-| breath | 5 | -24.2 |  | scorpion | js/scorpion-sound.js:34 |
+| breath | 5 | -24.2 | 3 | scorpion | js/scorpion-sound.js:34 |
 | crash | 2 | -12.2 |  | scorpion | js/scorpion-sound.js:23, js/scorpion-sound.js:25 |
 | die | 1 | -12.2 |  | scorpion | js/fight-scorpion.js:19, js/fight-scorpion.js:104, js/scorpion-alive.js:63, js/scorpion-plain.js:29 .. |
 | fall | 1 | -12.7 |  | scorpion | js/fight-scorpion.js:105, js/scorpion-sound.js:30 |
 | fury | 1 | -13.2 |  | scorpion | js/fight-scorpion.js:103, js/scorpion-rules.js:74, js/scorpion-sound.js:25 |
 | growl | 3 | -21.7 | 2 **few** | scorpion | js/scorpion-sound.js:22, js/scorpion-sound.js:23, js/scorpion-sound.js:25, js/scorpion-sound.js:29 .. |
-| hit | 4 | -16.7 | 11 | scorpion | js/fight-scorpion.js:51, js/fight-scorpion.js:101, js/scorpion-alive.js:36, js/scorpion-rules.js:113 .. |
+| hit | 4 | -16.7 | 10 | scorpion | js/fight-scorpion.js:51, js/fight-scorpion.js:101, js/scorpion-alive.js:36, js/scorpion-rules.js:113 .. |
 | hit_tail | 3 | -16.7 | 2 **few** | scorpion | js/scorpion-sound.js:30 |
 | hurt | 3 | -13.7 |  | scorpion | js/scorpion-sound.js:23 |
 | jaws | 4 | -12.2 | 2 | scorpion | js/scorpion-sound.js:23 |
@@ -725,12 +728,12 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | rake_sand | 3 | -14.2 |  | scorpion | js/scorpion-sound.js:25, js/scorpion-sound.js:27, js/scorpion-sound.js:30 |
 | rake_stone | 3 | -13.7 | 4 **few** | scorpion | js/scorpion-sound.js:25, js/scorpion-sound.js:27, js/scorpion-sound.js:30 |
 | rush | 2 | -14.2 |  | scorpion | js/fight-scorpion.js:41, js/fight-scorpion.js:70, js/fight-scorpion.js:82, js/fight-scorpion.js:89 .. |
-| sniff | 5 | -22.7 |  | scorpion | js/scorpion-sound.js:34 |
+| sniff | 5 | -22.7 | 2 | scorpion | js/scorpion-sound.js:34 |
 | step_sand | 8 | -22.2 |  | scorpion | js/scorpion-sound.js:28 |
 | step_stone | 8 | -21.7 |  | scorpion | js/scorpion-sound.js:28 |
 | sting_sand | 3 | -13.2 |  | scorpion | js/scorpion-sound.js:25 |
 | sting_stone | 3 | -11.7 |  | scorpion | js/scorpion-sound.js:25 |
-| tail | 4 | -24.7 | 2 | scorpion | js/fight-scorpion.js:43, js/fight-scorpion.js:51, js/scorpion-alive.js:39, js/scorpion-pose.js:88 .. |
+| tail | 4 | -24.7 |  | scorpion | js/fight-scorpion.js:43, js/fight-scorpion.js:51, js/scorpion-alive.js:39, js/scorpion-pose.js:88 .. |
 | wake | 1 | -14.2 |  | scorpion | js/fight-scorpion.js:17, js/fight-scorpion.js:94, js/scorpion-rules.js:75, js/scorpion-rules.js:79 .. |
 | warn_again | 2 | -13.2 |  | scorpion | js/scorpion-sound.js:11 |
 | warn_charge | 2 | -13.2 |  | scorpion | js/scorpion-sound.js:11 |
@@ -740,5 +743,5 @@ Made by table.mjs from inventory.json. 621 sounds, 2677 files. "in 5 s": how oft
 | warn_snap | 3 | -13.2 | 2 **few** | scorpion | js/scorpion-sound.js:11 |
 | warn_sting | 2 | -13.2 |  | scorpion | js/scorpion-sound.js:11 |
 | warn_swipe | 2 | -13.2 | 2 **few** | scorpion | js/scorpion-sound.js:11 |
-| whip | 3 | -16.7 |  | scorpion | js/scorpion-sound.js:23 |
-| wound | 3 | -14.7 | 3 **few** | scorpion | js/scorpion-sound.js:30 |
+| whip | 3 | -16.7 | 2 **few** | scorpion | js/scorpion-sound.js:23 |
+| wound | 3 | -14.7 | 4 **few** | scorpion | js/scorpion-sound.js:30 |
