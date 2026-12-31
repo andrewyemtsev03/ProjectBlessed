@@ -1,4 +1,4 @@
-# The last hand on the Tyrant's pictures: dried blood and charcoal instead of pink, scales, wounds round the shafts, a blind and a good eye, lids, stained teeth.   python 7_paint.py W [2048: a quick draft]   bake_* -> tyrant_color,normal (4096), orm (2048).png
+# The last hand on the Tyrant's pictures: dried blood and charcoal instead of pink, scales, old scars, a blind and a good eye, lids, stained teeth.   python 7_paint.py W [2048: a quick draft]   bake_* -> tyrant_color,normal (4096), orm (2048).png
 import sys,os,numpy as np;sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),os.path.join(os.path.dirname(os.path.abspath(__file__)),'../big')];from PIL import Image;from scipy import ndimage as nd;from skin import *;from rig import *
 W=sys.argv[1]+'/';S=int(sys.argv[2]) if len(sys.argv)>2 else 4096;PX=S/4096;rd=lambda n,m='RGB':np.asarray(Image.open(W+'bake_'+n+'.png').convert(m).resize((S,S),Image.BOX if PX<1 else Image.BILINEAR)).astype('f4')/255
 L,X,part,cov=places(W,S);C,N,RM,AO=rd('color'),rd('normal'),rd('rm')[...,1],rd('ao','L');x,y,z=X[...,0],X[...,1],X[...,2];ax=abs(x);body=part==0
@@ -28,18 +28,17 @@ hide*=(1+.16*cv+sc*(.36*(plate-.74)+.085*tone)+.05*n2+.05*n3)[...,None];sk=(.60+
 hide*=(1-.42*(1-ss((AO-.25)/.5)))[...,None]# old dirt in the folds
 # pale sand worked into feet and shins
 d=(1-ss((y-.05)/.85))*(.40+.35*ss(n2*.6+.4)+.25*(1-plate))*(1-claw*.6)*.62;hide=hide*(1-d[...,None])+np.array([.50,.415,.315],'f4')*(.75+.5*g)[...,None]*d[...,None]
-# where the shafts went in and the staple: a black mouth, torn raw edge, crust, and what ran down from it long ago
-mq=np.fromfile(W+'mid_q.bin','f4').reshape(-1,3);r=mq[mq[:,0]<-.6];wet=np.zeros((S,S),'f4')
-for i,(nm,(q,dr)) in enumerate([*SPEARS.items(),('staple',STAPLE)]):
- c=r[np.linalg.norm(r-q,axis=1).argmin()];big=.62 if nm=='staple' else 1;near=(x<-.5)&(abs(z-c[2])<.55)&(y>c[1]-1.6)&(y<c[1]+.5)&body;D=np.linalg.norm(X[near]-c,axis=1)/big;w=n3[near]*.012+n2[near]*.022;D=D+w;hole=1-ss((D-.062)/.022);raw=(1-ss((D-.10)/.05))*(1-hole);crust=(1-ss((D-.15)/.12));zz=z[near]-c[2];yy=c[1]-y[near];run=0
- for j,(o,wd,ln) in enumerate(((0,.045,.95),(.075,.026,.60),(-.085,.030,.72),(.03,.020,1.25))):wob=.03*np.sin(yy*7+j*2+i)+.012*np.sin(yy*19+j);run=np.maximum(run,(1-ss((abs(zz-o-wob)-wd*.5)/(wd*.9)))*ss((yy+.02)/.06)*(1-ss((yy/big-ln*.55)/(ln*.45))))
- run=run*(.55+.45*ss(.5+.7*n3[near]-.35*tone[near]*0+.5*(1-plate[near])));h=hide[near];l=g[near][:,None];h=h*(1-.80*np.maximum(crust*.8,run)[:,None])+(l*np.array([.34,.085,.055],'f4')+np.array([.035,.008,.005],'f4'))*.80*np.maximum(crust*.8,run)[:,None];h=h*(1-raw[:,None])+(np.array([.23,.045,.032],'f4')*(.8+.5*l))*raw[:,None];h=h*(1-hole[:,None])+np.array([.028,.007,.006],'f4')*hole[:,None];hide[near]=h;wet[near]=np.maximum(wet[near],raw*.75+hole*.5+run*.12);sc[near]*=1-np.maximum(raw,hole)
- bump=np.zeros((S,S),'f4');bump[near]=1-ss((abs(D-.105)-.0)/.06);bx,by=relief(bump*6,cov);V[...,0]-=bx;V[...,1]+=by
+# old wounds on the right flank, long healed: a pale hard seam, puckered across, the scales round it drawn in
+mq=np.fromfile(W+'mid_q.bin','f4').reshape(-1,3);r=mq[mq[:,0]<-.6]
+for i,(q,ln,sl) in enumerate(SCARS):
+ c=r[np.linalg.norm(r-q,axis=1).argmin()];near=(x<-.5)&(abs(z-c[2])<.6)&(abs(y-c[1])<.6)&body;a=np.radians(sl);dz=z[near]-c[2];dy=(y[near]-c[1])*1.0;u=dz*np.cos(a)+dy*np.sin(a);v=dy*np.cos(a)-dz*np.sin(a);v=v-.030*np.sin(u*5.5+i*1.7)-.007*np.sin(u*23+i)-.006*n3[near];h=ln/2;wd=.017*(1-.75*ss(abs(u)/h))*(1+.30*n2[near]);D=np.hypot(v,np.maximum(abs(u)-h*.92,0))
+ seam=1-ss((D-wd*.55)/(wd*.9+.004));drawn=(1-ss((D-.02)/.075))*(1-ss((abs(u)-h)/.10));pk=.5+.5*np.sin(u*150+2.2*n3[near]+i);H=hide[near];l=g[near][:,None];H=H*(1-.16*drawn*(.4+.6*pk))[:,None];H=H*(1-.72*seam[:,None])+(.50+.30*l+.05*n3[near][:,None])*np.array([.86,.67,.585],'f4')*(1-.13*pk)[:,None]*.72*seam[:,None];hide[near]=H
+ bump=np.zeros((S,S),'f4');bump[near]=seam*(.9+.35*pk)-.55*drawn*(1-seam)*(.55+.45*pk);bx,by=relief(bump*3.2,cov);V[...,0]-=bx;V[...,1]+=by;k=np.zeros((S,S),'f4');k[near]=seam;scar=np.maximum(scar,k*.8);del bump,bx,by,k
 # mouth: gums dark, teeth of old horn, brown at the root and split
 gum=g[...,None]*np.array([.86,.27,.23],'f4')*.80+np.array([.012,.002,.002],'f4');col=hide*(1-inner[...,None])+gum*inner[...,None];tl=np.clip(lum*1.0,0,1);st=ss(((.62-tl)/.30))*.7+.25*ss(n3*.8+.2);t_=tl[...,None]*np.array([1.03,.88,.63],'f4')*.93;t_=t_*(1-st[...,None])+tl[...,None]*np.array([.80,.56,.34],'f4')*st[...,None];col=col*(1-tooth[...,None])+t_*tooth[...,None]
 lip=ss((np.where(y>3.0,0,1)*0+red)*1.0)*(z>4.2)*(AO<.85)*(1-tooth)*(1-inner);col=col*(1-.35*lip[...,None])+g[...,None]*np.array([.95,.36,.29],'f4')*.35*lip[...,None]
 kr=g[...,None]*np.array([.66,.60,.55],'f4')*(1+.18*np.sin(z*95+n2*2)*.5+.12*n3)[...,None];col=col*(1-claw[...,None]*.85)+kr*claw[...,None]*.85
-R=np.clip(.78+(RM-np.median(RM[cov]))*.5+.10*(.7-plate)*sc-.05*tone*sc*.4+.10*d,.56,.94);R=R+(.50-R)*inner*.9;R=R+(.90-R)*(z>4.05)*body*(1-tooth)*(1-tg)*ss((.62-AO)/.25);R=R+(.34-R)*np.clip(wet,0,1);R=R+(.40-R)*tooth*.9;R=R+(.50-R)*claw*.7;R=R+.06*scar*(-1)
+R=np.clip(.78+(RM-np.median(RM[cov]))*.5+.10*(.7-plate)*sc-.05*tone*sc*.4+.10*d,.56,.94);R=R+(.50-R)*inner*.9;R=R+(.90-R)*(z>4.05)*body*(1-tooth)*(1-tg)*ss((.62-AO)/.25);R=R+(.40-R)*tooth*.9;R=R+(.50-R)*claw*.7;R=R+.06*scar*(-1)
 ao=np.clip(AO**1.1*(1-.22*sc*(1-plate)),0,1)
 # the socket: wet dark skin round the ball; the blind one torn and red
 for sd,blind in((1,0),(-1,1)):

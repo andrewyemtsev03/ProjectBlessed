@@ -80,6 +80,8 @@ export class Armed{
  // whom a stroke, a lean and a fire can meet: what stands about, and the enemy's own list (fight-foe.js: targets), one or many. Nobody has a name of his own here
  targets(){return[...this.marks,...this.F.him.targets()]}
  find(id){return this.targets().find(m=>m.id===id)}
+ // several places of one body burn as one, if one of them bears its name (target.one)
+ whole(id){const o=this.find(id)?.one;return o!==undefined&&this.find(o)?o:id}
  blade(dt){const F=this.F,H=this.hands,n=H.now;if(!n||n.gun||F.state!=='slash')return;const h=n.two?'r':n.hand,own=this.native(n),W=F.hero.sweep,by=F.hero.walkSword?[(F.pos.x-F.pos1.x)/W.length,0,(F.pos.z-F.pos1.z)/W.length]:null/* so far he himself walked under each stretch of it: no part of the swing */,path=W.map(q=>{const s=own?q:q[h];return{base:s.base.toArray(),tip:s.tip.toArray(),by}});if(!path.length)return;const T=this.targets(),w=path[path.length-1];
   /* steel in the air */if(!own&&n.sound!=='torch'){const q=ss(n.wind-.03,n.wind+.03,F.st)*(1-ss(n.cut,n.cut+.07,F.st)),t=W[W.length-1].t;if(q>0){const k=q*this.glint(n,w.tip);path.forEach((a,i)=>this.add(a.base,a.tip,k,F.clock-this.held-Math.max(0,t-W[i].t)/n.rate))}}
   if(n.sound==='torch'&&F.st>n.wind-.03&&F.st<n.cut+.06){const a=this.old||w,v=w.tip.map((x,i)=>cl((x-a.tip[i])/Math.max(dt,.004),-9,9));for(let i=0;i<5;i++){const k=R();F.fx.g.bit(a.tip[0]+(w.tip[0]-a.tip[0])*k+pn()*.05,a.tip[1]+(w.tip[1]-a.tip[1])*k+pn()*.05,a.tip[2]+(w.tip[2]-a.tip[2])*k+pn()*.05,v[0]*.35+pn()*.8,v[1]*.2+.6+R(),v[2]*.35+pn()*.8,.25+R()*.55,.0034+R()*.003,1,1)}}
@@ -89,7 +91,7 @@ export class Armed{
  land(b){const F=this.F,fx=F.fx,[ox,oz]=b.way,s=b.strike,k=b.weight;F.stop=Math.max(F.stop,b.stop);F.snd.hold(b.stop*.97);fx.g.coals=!s.cleave&&!!this.kit.weapons[s.weapon]?.glow?.sparks;/* what flies off whoever is struck: embers, or as ever. A relic strikes without a weapon */
   measure(b,this.find(b.target),F.pos);/* what share of his health it is, and so how far it throws him (hit-force.js) */
   this.find(b.target)?.hurt(b);
-  if(b.burn)this.fire.light(b.target,b.burn);if(s.two&&!s.cleave)this.ember=1;const x=Math.sin(F.face),z=Math.cos(F.face),D=s.dir;fx.jolt((z*D*.8+x*.6),(-x*D*.8+z*.6),13*(.4+.6*k));F.note('strike',{dmg:b.dmg,crit:b.crit,open:b.open,hand:s.hand,weapon:s.weapon,target:b.target,at:+F.st.toFixed(3),hp:this.find(b.target)?.hp??0});this.tell('hit',b);fx.g.coals=false}
+  if(b.burn)this.fire.light(this.whole(b.target),b.burn);if(s.two&&!s.cleave)this.ember=1;const x=Math.sin(F.face),z=Math.cos(F.face),D=s.dir;fx.jolt((z*D*.8+x*.6),(-x*D*.8+z*.6),13*(.4+.6*k));F.note('strike',{dmg:b.dmg,crit:b.crit,open:b.open,hand:s.hand,weapon:s.weapon,target:b.target,at:+F.st.toFixed(3),hp:this.find(b.target)?.hp??0});this.tell('hit',b);fx.g.coals=false}
 
  // once a frame, after everything
  after(raw){const F=this.F,H=this.hands,A=this.ask;this.gun.step(raw);this.shine();this.cracks(raw);if(A){if((A.t-=raw)<0||F.fallen)this.ask=null;else if(this.free){this.ask=null;A.fn()}}if(!H.now||F.state!=='slash')this.old=null;

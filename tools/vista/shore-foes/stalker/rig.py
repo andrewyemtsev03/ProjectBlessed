@@ -13,4 +13,5 @@ for s,k in(('Left',1),('Right',-1)):
  b(s+'UpLeg','Hips',.280*k,1.050,-.340);b(s+'Leg',s+'UpLeg',.350*k,.580,-.330);b(s+'Foot',s+'Leg',.360*k,.150,-.420);b(s+'ToeBase',s+'Foot',.370*k,.055,-.240)
 NAMES=[q[0] for q in B];AT={q[0]:q[2] for q in B};PAR={q[0]:q[1] for q in B}
 SHUT=22# degrees the jaw is closed by, from the open mouth of the sculpt to rest
+EYES=(1.3480,2.2640,.0440,.0280)# for lids.py: the middle of the eye (y, z), half its length and half its height
 POINTS={'nose':('Head',0,1.23,2.91),'mouth':('Head',0,1.20,2.62),'jawtip':('Jaw',0,.80,2.80),'throat':('Neck1',0,.95,1.70),'chest':('Spine3',0,.78,1.10),'back':('Spine1',0,1.58,.45),'sail':('Sail3',0,2.05,.50),'tailtip':('Tail8',0,1.13,-2.90),'handL':('LeftFingers',.36,0,1.35),'handR':('RightFingers',-.36,0,1.35),'footL':('LeftToeBase',.38,0,-.22),'footR':('RightToeBase',-.38,0,-.22)}

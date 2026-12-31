@@ -10,7 +10,7 @@ I=nd.distance_transform_edt(~cov,return_distances=False,return_indices=True);X=X
 BS=np.interp(z,[-1.44,-.74,-.34,.06,.36,.66,.96,1.26,1.56,1.86],[1.24,1.32,1.40,1.50,1.56,1.57,1.52,1.46,1.43,1.42]);sail=ss((y-BS-.02)/.10)*ss((.13-a)/.03)*ss((z+.6)/.3)*ss((1.6-z)/.3)
 EY,EZ=1.3465,2.2585;r=np.hypot(y-EY,z-EZ);warm=C[...,0]-C[...,2]
 e0=(warm>.07)&(abs(z-EZ)<.045)&(y>EY-.024)&(y<EY+.018)&(a>.05);eye=nd.gaussian_filter(nd.binary_opening(nd.binary_fill_holes(nd.binary_closing(e0,iterations=5)),iterations=2).astype('f4'),1.);print('eye texels',int((eye>.5).sum()))
-lip=np.interp(z,[2.35,2.45,2.55,2.65,2.75,2.82],[1.030,.980,.925,.870,.825,.800]);jt=(z>2.50)&(y<1.10)&(y>lip+.010)&(y<lip+.085)&(a>np.interp(z,[2.5,2.62,2.66],[.062,.056,.030]))# the teeth of the lower jaw, where the sculpt painted many of them red
+lip=np.interp(z,[2.35,2.45,2.55,2.65,2.75,2.82],[1.030,.980,.925,.870,.825,.800]);jt=(z>2.50)&(y<1.10)&(y>lip+.003)&(y<lip+.085)&(a>np.interp(z,[2.5,2.60,2.655,2.675],[.056,.047,.022,-1]))# the teeth of the lower jaw, where the sculpt painted many of them red
 red=ss((C[...,0]-np.maximum(C[...,1],C[...,2])-.135)/.07)*(z>1.95)*(y<1.26)*(1-jt);red=nd.gaussian_filter(red.astype('f4'),1)
 tooth=jt|((z>2.2)&(y<1.20)&(y>1.10)&(lum>.30)&(red<.3)&(a<.16)&(z>2.32))
 claw=nd.gaussian_filter(((y<.13)&(warm>.13)&(((z>1.36))|((z>-.22)&(z<.2)))).astype('f4'),1.2)

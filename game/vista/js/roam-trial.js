@@ -8,9 +8,9 @@ export const RUNNER={id:'runner',name:'Carrion runner (trial)',r:.32,h:1.1,hp:28
   {name:'leap',clip:'swipe',times:[.75,.25,.40,.80],shape:'spot',near:3,from:5,r:.8,high:.9,slides:1,dmg:8,push:.5,single:true,aim:.7}]};
 export const FLYER={id:'flyer',name:'Cliff flyer (trial)',r:.45,h:1.6,hp:62,light:true,apart:1.4,back:1.5,tips:.9,open:true,lies:10,sinks:1.5,down:.9,
  pace:{walk:2.6,run:2.6,turn:4,quick:9},stride:{walk:2.6,run:2.6},sight:{far:10,arc:1.5,near:3},alert:.8,
- fly:{height:5,most:.5,lame:.5,stays:6,up:.6,down:.7,lies:1.6,pace:8,dips:.6,reach:1.8,ring:8},
+ fly:{height:3,most:.5,lame:.5,stays:6,up:.6,down:.7,lies:1.6,pace:8,dips:.6,reach:1.8,ring:6.5},
  pack:{size:[4,6],leash:26,patience:3,turns:{air:1,foot:1},together:0,apart:[1.2,1.8],ring:[4,5]},
- attacks:[{name:'dive',clip:'swipe',air:true,times:[1.00,.40,.72,.90],shape:'lane',near:6.5,from:10,length:11,half:.9,nose:.6,dmg:14,push:1.2,parry:false,aim:2.6},
+ attacks:[{name:'dive',clip:'swipe',air:true,times:[1.00,.40,.72,.90],shape:'lane',near:3.5,from:10,length:11,half:.9,nose:.6,dmg:14,push:1.2,parry:false,aim:2.6},
   {name:'stab',clip:'swipe',times:[.70,.25,.10,.90],shape:'lane',from:2.6,length:2.7,half:.3,nose:2.6,dmg:12,push:.5,aim:.5},
   {name:'wing',clip:'swipe',times:[.80,.28,.16,.60],from:2,inner:0,reach:2.6,arc:1.3,dmg:6,push:2,parry:false,aim:1.3}]};
 export const STALKER={id:'stalker',name:'Surf stalker (trial)',r:.75,h:1.5,hp:170,apart:2.2,open:true,down:1.2,lies:9,sinks:2,

@@ -18,4 +18,5 @@ NAMES=[q[0] for q in B];AT={q[0]:q[2] for q in B};PAR={q[0]:q[1] for q in B}
 SHUT=0# at rest the beak stands open by a finger, as on the sheet
 POINTS={'nose':('Head',0,1.90,4.50),'mouth':('Head',0,1.78,4.10),'jawtip':('Jaw',0,1.60,4.33),'throat':('Neck1',0,1.45,3.20),'chest':('Spine4',0,1.35,2.75),'belly':('Belly',0,.96,1.10),'back':('Spine2',0,2.80,1.30),'spikeL':('Spine2',1.62,1.95,.85),'spikeR':('Spine2',-1.62,1.95,.85),'club':('Club',0,2.0,-4.06),'tailtip':('Club',0,1.98,-4.60),'handL':('LeftHand',.85,0,2.45),'handR':('RightHand',-.85,0,2.45),'footL':('LeftFoot',.85,0,-.18),'footR':('RightFoot',-.85,0,-.18),'eyeL':('LeftEye',.39,2.05,3.85),'eyeR':('RightEye',-.39,2.05,3.85)}
 # lying: which parts touch the sand, how high their lowest point may stay over the trunk's, how much that matters (big/settle.py)
+LID={'turn':[-84,84]}# degrees that shut the left and the right lid, for body.js (b.lid, b.blink)
 LIE={'trunk':(['Hips','Spine','Spine1','Spine2','Spine3','Spine4','Belly','Breath'],0,1),'head':(['Head','Jaw'],0,2),'t1':(['Tail4'],.12,.5),'t2':(['Tail7'],.05,1),'t3':(['Tail9','Tail10'],.05,1),'club':(['Club'],0,2)}

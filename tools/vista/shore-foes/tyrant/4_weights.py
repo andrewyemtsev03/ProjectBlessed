@@ -59,15 +59,11 @@ lu=splu((L[F][:,F]+diags(np.full(len(F),1e-6))).tocsc());rhs=-(L[F][:,R]@G[R]);M
 # no hard borders, but between the lips, on the tongue and between the toes
 soft=np.where((z>4.0)&(y>2.3),np.clip((4.30-z)/.25,0,1),1.)*np.clip((y-.10)/.4,.12,1)*np.where((z>2.5)&(y<2.3)&(ax>.5),.15,1);Q=diags(1/np.asarray(A.sum(1)).ravel())@A
 for _ in range(260):M+=(.6*soft)[:,None]*(Q@M-M)
-# the belly hangs and swings, the flanks breathe, and the hide round the spears goes stiffly with one bone, so that no shaft ever slides in its wound
+# the belly hangs and swings, the flanks breathe
 trunk=[K[k] for k in('Hips','Spine','Spine1','Spine2','Spine3','Spine4','Spine5')]
 def take(name,f):own=M[:,trunk].sum(1);M[:,K[name]]+=f*own;M[:,trunk]*=(1-f)[:,None]
 take('Belly',np.exp(-((z-1.0)/.80)**4)*ss((2.95-y)/.70)*.60)
 take('Breath',np.exp(-((z-1.72)/.52)**4)*ss((4.10-y)/.45)*.50)
-f=np.zeros(n)
-for q,_ in [*SPEARS.values(),STAPLE]:
- r=np.where(x<-.6)[0];c=p[r[np.linalg.norm(p[r]-q,axis=1).argmin()]];f=np.maximum(f,1-ss((np.linalg.norm(p-c,axis=1)-.17)/.34))
-M*=(1-f)[:,None];M[:,K['Flank']]+=f
 # four bones a corner are what the game bends with. What the fifth has is taken off everybody first: so nobody drops out with a jump
 M=np.maximum(M-np.sort(M,1)[:,-5:-4],0);M/=M.sum(1,keepdims=True);o=np.argsort(-M,1);np.put_along_axis(M,o[:,4:],0,1);M[M<.012]=0;M/=M.sum(1,keepdims=True);np.save(W+'mid_w.npy',M.astype('f4'));d=abs(M[e[:,0]]-M[e[:,1]]).max(1);print('steepest edges',np.sort(d)[-6:].round(2),{k:round(float(M[:,i].sum())) for k,i in K.items()})
 (M@np.random.RandomState(3).randn(M.shape[1],10)).astype('f4').tofile(W+'mid_a.bin');json.dump([[k,q,list(map(float,v))] for k,q,v in B],open(W+'bones.json','w'))
