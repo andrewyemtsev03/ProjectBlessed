@@ -4,11 +4,11 @@
 //   beds(rules,dt)      once a step, if the fight wants it to breathe, chew and growl between its blows (great.mjs of the tools shows it). Without it only that is missing
 // ONE THROAT. voice: 0 breath, 1 effort, 2 pain, dazed, 3 the roar and the breath before it, 4 death. A greater one silences a lesser, never the other way round.
 // UNDER THE LIMITER: a foot, a voice, and a foot under a voice stay below -6 dB, where the desk begins to press (fight-snd.js: join). The files are made for it (their highest points: SOUNDS.md), and while it gives voice its feet step back (UNDER).
-import {ShoreSound,cl} from './shore-snd.js';
+import {ShoreSound,cl} from './shore-snd.js';import {FLESH,HIDE,OUT,bladed} from './blade-snd.js';/* what a blade does in him stands in front, his own body behind it */export const behind=()=>bladed()?.6:1;
 const UNDER=[.35,.15,.1,.1,.1],CRY=.9;
 export class GreatSound extends ShoreSound{
  // SAYS {word: [[sound,{g,r,far,voice,wait (s) or at (part of the wind-up),made (s: played as long as the wind-up is),wind (falls silent when the blow is off)}],..] or (k,this) => such a list}
- constructor(ear,LIST,SAYS){super(ear,LIST,14);this.SAYS=SAYS;this.winds=new Set();this.feet=new Set();this.mouth=null;this.sore=-9}
+ constructor(ear,LIST,SAYS){super(ear,LIST,14,{...HIDE,'torch-flesh':FLESH['torch-flesh'],...OUT});this.SAYS=SAYS;this.winds=new Set();this.feet=new Set();this.mouth=null;this.sore=-9}
  get speaks_(){return this.mouth&&this.own.has(this.mouth.s)?this.mouth:null}
  hear(n,e={}){this.cue(n,{...e,k:e.v??e.k})}
  cue(n,{x,z,at,k=1}={}){let L=this.SAYS[n];if(!L||!this.c)return;k=cl(k);if(typeof L==='function')L=L(k,this);const p=x===undefined?at??null:[x,z],T=this.m?.T||0;
