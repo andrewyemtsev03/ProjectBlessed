@@ -132,12 +132,13 @@ class Bellwraith{
  seam(c){if(!c.loop||c.from)return 0;const T=c.T.find(T=>!T.rot&&T.i===this.b.Hips.userData.i);if(!T||T.F<6)return 0;const x=i=>T.v[i*3],n=T.F,to=x(n-2)+(x(n-2)-x(n-3)+x(1)-x(0))/2,j=x(0)-to;c.step=c.duration/(n-1);return Math.abs(j)<.05?0:j}
  /* A foot that stands, stands: it keeps its place on the ground while the body is pushed, turns or slows down over it. Walking it is let go when the clip lifts it; standing, a foot that has been left too far behind is lifted and set down under him, one after the other.
     free: true while something throws him through the air (the fight sets it) */
+ lifts(i){/* does the walk take that foot up by itself within the next steps' pictures? */const n=this.steps.length,a=Math.floor(this.t/this.data.walk.duration*n),low=Math.min(...this.steps.map(s=>s.f[i].y));for(let j=0;j<3;j++)if(this.steps[(a+j)%n].f[i].y>low+.12)return true;return false}
  plant(dt){const k=this.root.scale.x,a=this.root.rotation.y,no=this.free||this.off||this.name==='die'||this.name==='fall'||this.name==='teeter',walk=this.name==='walk',wrap=x=>Math.atan2(Math.sin(x),Math.cos(x)),slow=Math.exp(-dt*(no?16:11));
   this.N.forEach((n,i)=>{const H=this.hold[i],o=this.hold[1-i];H.up=0;if(this.first){H.on=false;H.ox=H.oz=H.oa=0;H.st=-1}
    if(H.st>=0&&!no){H.st+=dt/.23;const u=Math.min(1,H.st),e=1-ease(u);H.ox=H.fx*e;H.oz=H.fz*e;H.oa=H.fa*e;H.up=Math.sin(Math.PI*u)*.10*k;if(u>=1){H.st=-1;H.on=false;this.emit('foot_down',{side:i?'right':'left',position:n.t.clone()})}return}
    if(no||!n.low){H.st=-1;H.on=false;H.ox*=slow;H.oz*=slow;H.oa*=slow;return}
    if(!H.on){H.on=true;H.x=n.p.x+H.ox;H.z=n.p.z+H.oz;H.a=a+H.oa}H.ox=H.x-n.p.x;H.oz=H.z-n.p.z;H.oa=wrap(H.a-a);const l=Math.hypot(H.ox,H.oz),to=walk&&this.fade>=1?.30:.62,far=(H.far=to<H.far?Math.max(to,H.far-dt*.75):to)*k;if(l>1.4){H.on=false;H.ox=H.oz=H.oa=0;return}
-   if((walk?l>.29*k&&this.fade<1:l>.13*k||Math.abs(H.oa)>.40)&&o.st<0){H.st=0;H.fx=H.ox;H.fz=H.oz;H.fa=H.oa;H.on=false}
+   if((walk?this.fade<1&&l>.17*k&&!this.lifts(i):l>.13*k||Math.abs(H.oa)>.40)&&o.st<0){H.st=0;H.fx=H.ox;H.fz=H.oz;H.fa=H.oa;H.on=false}
    if(l>far){H.ox*=far/l;H.oz*=far/l;H.x=n.p.x+H.ox;H.z=n.p.z+H.oz}if(Math.abs(H.oa)>.6){H.oa=Math.sign(H.oa)*.6;H.a=a+H.oa}})}
  // feet on uneven ground: the hips sink to the lower foot, each ankle goes to its own height
  stand(dt){this.plant(dt);const y=this.root.position.y,s=this.root.scale.x,k=1-Math.exp(-dt*12),w=this.name==='die'||this.name==='fall'?0:1;if(this.ground)this.N.forEach((n,i)=>{const g=this.ground((n.p.x+n.t.x)/2,(n.p.z+n.t.z)/2),d=w*cl((g??y)-y,-.32,.32);this.foot[i]+=(d-this.foot[i])*(this.first?1:k)});const lo=Math.min(...this.foot,0);this.drop+=(lo-this.drop)*(this.first?1:k);const B=this.b;

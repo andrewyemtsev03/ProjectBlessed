@@ -11,11 +11,15 @@ Owner: the Norse hammer in one hand. Right click throws it, right click again ca
 - A roll or a wound while he fills it: the steps he had reached stay in it.
 - Called while it still flies: it turns round as soon as it has arrived.
 - Over a drop it stays in the air at the end of its way; against stone it stops there.
-- It flies 7.6 m, so that it comes to rest inside the picture. With no lightning in it a faint cold gleam goes over it out there, so that he finds it.
+- It flies 7.6 m, so that it comes to rest inside the picture. With no lightning in it a cold light wanders over the iron itself out there, so that he finds it; a thin thread of static only while he calls it.
+- One pass of the throw kills an ordinary skeleton (THROW.damage). The stop per enemy stays under .06 s: bone-hits.js lifts anything longer to .15.
+- A charged throw leaps from the flying hammer to those beside its way, not from body to body.
+- A slam over a ledge lands on the last floor before it.
+- The head is drawn bigger than life so that it reads from the camera: 1.42 in the hand, 1.72 flying, 1.5 lying. Judge these again with the real model.
 - It comes back in at most BACK.most seconds from any distance, and strikes whoever stands in between.
 
 ## Files
-- `mjolnir.js` rules, flight, filling. `mjolnir-fx.js` lightning, streaks, glow. `gpu/wgsl/mjolnir-bolt.wgsl`.
+- `mjolnir.js` rules, flight, filling. `mjolnir-fx.js` lightning, spinning steel, wake, glow. `gpu/wgsl/mjolnir-bolt.wgsl`, `mjolnir-steel.wgsl` (the hammer drawn once per place it was at while the shutter stood open, and the light on the resting iron).
 - `assets/weapons/mjolnir/moves.json` his clips, from `tools/vista/weapons/mjolnir/clips.mjs`. `mjolnir.glb`: a stand-in from `standin.mjs`, until the model maker's takes its place.
 - `snd/mjolnir/` from `sounds.py`: recordings of the project and noise.
 - Icon: design/mjolnir/item.png, through tools/vista/ui/items.mjs.
@@ -25,4 +29,4 @@ Owner: the Norse hammer in one hand. Right click throws it, right click again ca
 Origin in the fist, handle along +Y, the two striking faces to -X and +X, the middle of the head .335 m up (.375 after `grow` in mjolnir.js, COM and HEAD count on it). The forked channels: either a material whose name has channel, glow, fork, rune or emis in it, or an emissive map on the one material. Black by themselves: `burns` in mjolnir-fx.js fills them.
 
 ## Tools (tools/vista/weapons/mjolnir/)
-`test.mjs` every move with real mouse buttons (`without`: nothing of it without the flag); `boss.mjs scorpion`; `look.mjs`, `film.mjs` pictures from the game's camera; `card.mjs` the card.
+`test.mjs` every move with real mouse buttons (`without`: nothing of it without the flag); `boss.mjs scorpion|door`; `cost.mjs --tier Medium|High` frame time, refuses while the card is busy; `look.mjs`, `film.mjs` pictures from the game's camera; `card.mjs` the card.
