@@ -13,6 +13,8 @@ var<private> thin:f32=1.;// how much of the glow in the air before him is left (
 fn plain(p:vec2i,z:f32,c:vec3f){textureStore(oC,p,vec4f(air(p,z,c),1.));textureStore(oD,p,vec4f(0.));}
 fn air(p:vec2i,z:f32,c:vec3f)->vec3f{let q=(vec2f(p)+.5)/F.uRes*F.uAirR-.5;let b=vec2i(floor(q));let f=fract(q);let mx=vec2i(F.uAirR)-1;var v=vec4f(0.);var w=0.;
  for(var k=0;k<4;k++){let o=vec2i(k&1,k>>1);let t=clamp(b+o,vec2i(0),mx);var g=select(1.-f.x,f.x,o.x==1)*select(1.-f.y,f.y,o.y==1)+.002;g/=.02+abs(min(textureLoad(tZ,t,0).r,400.)-z)/z;v+=textureLoad(tVol,t,0)*g;w+=g;}v/=w;return c*v.a+v.rgb*thin;}
+// what stands right before a lamp of the body that opens is far too bright for the eye that looks through it: it is held back as an eye does it, brightness only, so that red stays red
+fn meek(c:vec3f,k:f32)->vec3f{let l=max(luma(c),max(c.r,max(c.g,c.b))*.45);let o=max(l-.06,0.);return c*mix(1.,(min(l,.06)+o/(1.+o*9.))/max(l,1e-4),k);}
 fn air1(p:vec2i,z:f32,c:vec3f)->vec3f{thin=1.;return air(p,z,c);}
 // the grain material.js cut with
 fn grain(p:vec2i)->f32{let b=textureLoad(tBlue,(p+vec2i(322,518))&vec2i(63),0).r;return fract(b+(F.uFrame+98.)*.61803399)*.98+.01;}
@@ -21,7 +23,7 @@ fn grain(p:vec2i)->f32{let b=textureLoad(tBlue,(p+vec2i(322,518))&vec2i(63),0).r
  thin=1.-B.x*F.uSee.w;let mx=vec2i(F.uRes)-1;var f=vec4f(0.);var b=vec4f(0.);var fz=0.;var fh=0.;var bz=0.;var here=0.;var free:array<vec2f,25>;
  for(var i=0;i<25;i++){let o=vec2i(i%5-2,i/5-2);let q=clamp(p+o,vec2i(0),mx);let zq=min(linZ(textureLoad(tD,q,0)),400.);let r=f32(dot(o,o));let w=exp(-r*.85);let k=exp(-r*.30);let a=vec4f(min(textureLoad(tNow,q,0).rgb,vec3f(60.)),1.)*w;
   let hq=seeOf(textureLoad(g3,q,0).w,H,B,zq);if(hq>.003){f+=a;fz+=zq*w;fh+=hq*w;here+=k;free[i]=vec2f(0.);}else{b+=a;bz+=zq*w;free[i]=vec2f(k,grain(q));}}
- if(f.a<=0.||b.a<=0.){plain(p,z,c);return;}fz/=f.a;bz/=b.a;
+ if(f.a<=0.||b.a<=0.){/* wholly open: only he and what lies behind is left */plain(p,z,select(c,meek(c,B.x*F.uSee.w),f.a<=0.));return;}fz/=f.a;bz/=b.a;
  // how much of the spot the wall covers: it is there where it was let stand. Where it would have been let stand and is not, there is none
  let h=fh/f.a;var none=0.;for(var i=0;i<25;i++){none+=free[i].x*step(h+.02,free[i].y);}
- let a=(1.-h)*here/(here+none);textureStore(oC,p,vec4f(mix(air(p,bz,b.rgb/b.a),air1(p,fz,f.rgb/f.a),a),1.));textureStore(oD,p,vec4f((F.uFar-F.uNear*F.uFar/select(bz,fz,a>.5))/(F.uFar-F.uNear)));}
+ let a=(1.-h)*here/(here+none);textureStore(oC,p,vec4f(mix(air(p,bz,meek(b.rgb/b.a,B.x*F.uSee.w)),air1(p,fz,f.rgb/f.a),a),1.));textureStore(oD,p,vec4f((F.uFar-F.uNear*F.uFar/select(bz,fz,a>.5))/(F.uFar-F.uNear)));}
