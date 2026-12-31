@@ -31,7 +31,7 @@ class Body{
   if(w==='idle'||w==='up'){r.alert=this.hunts||w==='up';r.play('idle',f)}else if(w==='ready'){r.alert=true;r.play('idle',f)}
   else if(w==='walk'||w==='run'||w==='circle')this.gait(w==='run'?9:w==='circle'?2:0);
   else if(w==='rest'){r.alert=false;r.play('sleep',f)}else if(w==='watch')r.play('guard',f);else if(w==='feed'){this.left=4+7*R();r.play(R()<.3?'feed_tug':'feed',f)}else if(w==='pair'){r.alert=false;r.play('idle',f)}
-  else if(w==='alert'){/* the one who has found him calls; the others look up */r.play(this.calls?'call':'notice',{speed:this.calls?1.25:1,fade:/^feed/.test(r.clip)?.27:undefined});this.calls=false}
+  else if(w==='alert'){/* the one who has found him calls; the others look up */r.play(this.calls?'call':'notice',{speed:this.calls?1.25:/^feed/.test(r.clip)?.75:r.clip==='sleep'?.8:1,fade:/^feed/.test(r.clip)?.2:undefined});this.calls=false}
   else if(w==='hurt')r.play('reel');else if(w==='step')r.play('flinch');
   else if(w==='fly')this.flung();else if(w==='down')this.lands();
   else if(w==='die'){/* thrown it stays limp until the ground has it; else it falls where it stands */if(!this.q?.fly)this.lands()}
@@ -39,12 +39,13 @@ class Body{
  // on foot: which gait goes with this speed. It holds on to the one it has
  gait(v){const now=this.r.clip,hunt=this.hunts,c=v>(now==='run'?2.2:3.8)?'run':hunt||this.word==='circle'?'circle':'walk';if(c==='walk')this.r.alert=false;/* and not to and fro between two of them */if(!this.foot||c!==now&&this.t>this.kept){this.r.play(c,{fade:this.foot?.40:.26});this.kept=this.t+.55}this.foot=true}
  // thrown off its feet: over, away from the blow, as hard as it was, and a little round its own length
- flung(){const f=this.q?.fly,r=this.r;r.play('thrown');if(!f)return;const v=hyp(...f.v),k=Math.min(8.5,1.6+.42*v),s=R()<.5?-1:1;r.thrown(-k*(.85+.5*R()),s*k*.3*R(),s*k*(.35+.55*R()));this.air=true}
- lands(){this.air=false;if(!/^land_/.test(this.r.clip))this.r.play('land')}
+ flung(){this.r.play('thrown');this.air=this.toss=true}
+ tossed(f){this.toss=false;/* the rules say the word first and the force after it */const r=this.r,v=hyp(...f.v),k=Math.min(8.5,1.6+.42*v),s=R()<.5?-1:1;r.thrown(-k*(.85+.5*R()),s*k*.3*R(),s*k*(.35+.55*R()))}
+ lands(){this.air=false;const c=this.r.clip;if(!/^land_/.test(c))this.r.play(c==='thrown'?'land':'land_'+'abc'[R()*3|0])}
  // where its food is. Without any the mouth lets go of it only when the head has come up, or it would jump from the one place to the other
  eats(p){if(p){this.food=p;this.r.eat(p[0],p[1],p[2])}else if(this.food){this.food=null;this.lets=.45}}
  /* ---- one moment ---- */
- step(dt){if(this.lets>0&&!this.food&&(this.lets-=dt)<=0)this.r.eat(null);const r=this.r,q=this.q;if(!q){r.update(dt);return}const p=this.at,h=q.W.hero;this.t+=dt;
+ step(dt){if(this.lets>0&&!this.food&&(this.lets-=dt)<=0)this.r.eat(null);const r=this.r,q=this.q;if(this.toss&&q?.fly&&dt>0)this.tossed(q.fly);if(!q){r.update(dt);return}const p=this.at,h=q.W.hero;this.t+=dt;/* the ground takes it as it lies: a limp one would feel for the sand and stay on top */if(q.state==='dead'&&q.t>q.K.lies){r.root.position.y=p.y;r.still();return}
   if(dt>0){const dx=p.x-this.px,dz=p.z-this.pz,k=1-Math.exp(-dt*18);if(hyp(dx,dz)>2)this.vx=this.vz=0;else{this.vx+=(dx/dt-this.vx)*k;this.vz+=(dz/dt-this.vz)*k}this.v=hyp(this.vx,this.vz);/* shoved aside at once by him or by another, it takes a moment to get there */const G=this.lag,m=hyp(dx,dz),most=11*dt,e=Math.exp(-dt*11);G[0]*=e;G[1]*=e;if(m>most&&m<2&&q.lives&&q.state!=='fly'&&r.clip!=='leap'){const c=1-most/m;G[0]-=dx*c;G[1]-=dz*c}if(!q.lives||m>=2)G[0]=G[1]=0}this.px=p.x;this.pz=p.z;
   if(q.caught>0){if(r.clip!=='held')r.play('held');dt=Math.min(.05,dt*4)/* the rules let it run at a quarter: a hand that holds a dead man */}
   else if(this.foot&&dt>0)this.gait(Math.max(this.v,this.word==='run'&&this.t<.3?9:0));
