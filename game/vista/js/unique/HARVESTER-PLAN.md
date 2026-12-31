@@ -44,6 +44,16 @@ Each submitted ONCE, HD v3.5, detailed geometry, 4K texture, PBR, delight. Do no
 - Looking at it: tools/vista/weapons/harvester/carry.mjs plays it with real keys and measures how near the iron comes to head, trunk, legs, cape and ground; poses.mjs draws those pictures in a bright room.
 - `boss.mjs <enemy>`: Death against a boss in its real fight. `look.mjs --hold s`, `film.mjs` plan `r@.4~1.75` keep the button down.
 
+## NOW: only his scythe, in shadow (the owner's choice, 31 December: "just make the big scythe in shadow")
+No body at all. What was written below about hood, skull, bank and figure is history; the noise, the chessboard, the streaks' order and `rect` still hold.
+- harvest-death.wgsl `shape`: haft and blade in the plane of the swing, 1 = from the hero to its point (HOOK, HEAD also in harvester-spirit.js: `along`). Black, a thin violet edge, a veil of shadow behind it. harvest-now.wgsl: what the shaders know. harvest-over.wgsl: laid over the finished picture (world.clear), with the ground dark under the sweep.
+- harvester-spirit.js: `pose` reckons the blade of the rules as before, `stands` what is seen of it. path.mjs proves the blade's way unchanged.
+- harvester-wisps.js: 45 streaks off the blade, 36 up from the ground into it while it gathers. harvester.js `drinks`: lanterns dip near it, dust is drawn up. No violet lamp under the sun (it was pink on the sand).
+### Handover, 31 December
+- Done and proven: the look, seen in stills in the Court for all three blows and the held turn, in the shrine for the first blow and the held turn. test.mjs all good and the blade's way the same as before (path.mjs), both run before the last change of `stands` (which way the blade bends in the third blow's wind-up; it does not touch the blade of the rules).
+- Half done: exact.mjs had no fault for the first blow, then ran out of time on a busy card. Speed is UNMEASURED: every try found the card busy. The owner saw 7 fps on Low in the Court with the version before this one; the cause is not known.
+- Next: 1. `rate.mjs --enemy pack --tier Low`, then Medium and High, in the shrine too, and the same with OVERLAY= the files of 28eb1e39 to compare. 2. test.mjs, exact.mjs, path.mjs again. 3. Third blow in the shrine, blows toward the eye (`shade.mjs --set back`). 4. The film (`shade.mjs --film 1`), before/after sheet. 5. lab.mjs still asks for the pool (vp/fp), which is gone; assets/harvester/skull.bin is loaded by nothing.
+
 ## Death as a spirit of living smoke (the owner's choice, 30 December: smoke alone)
 There is no switch any more. Order of drawing: ground bank and body into a picture of their own at the picture's inner size (`stand` in harvester-fx.js), that laid over the scene, then the streaks, then the fire of the swing.
 - harvest-noise.wgsl: the noise all of it is cut from, 128 cubed, worked out once at load. Heaps, small heaps, ropes (rounded backs, sharp creases), a smooth one.
