@@ -43,6 +43,8 @@ Both pages load `fight-arms.js`, which loads `fight.js`, waits in its list `befo
 
 **What an enemy is asked**: nothing new for a blow: `suffer(blow)` of `Foe` calls his `hurt` and `cut`. A stroke counts for `weight` towards a stagger instead of for one (`f.poise`). Fire goes through `afire(dmg)`: never the last point of him, never past the end of one of the Lady's phases, nothing while he sleeps or she changes; if it brings his second half, `enrage()` runs as after a blow. An enemy with a `fury` getter puts what he does in that moment into `enrage()`.
 
+`node marks.mjs --out DIR --what door|hand|struck [--enemy lady]`: the Door's THRESHOLD, the Hand's marks, or the hero struck, by the same dice each time; its options stand at its top. What a fall throws off the floor is `FLOOR` in `js/fight-show.js`, by the id of the place.
+
 `node numbers.mjs pairs [enemies]`: how long the same careful player needs with each pair.
 
 Both buttons at once are the move of what he holds, and the relics work (`skills()` of `weapons-skills.js`, called in `fight-arms.js`); a test gives him one with `ARMS.skills.carry(name)`. A caught blow opens the enemy it came from: `F.wound(x,z,{..,from:id})` says who that was, without it it is `enemy`, the one there is; a pack has to say it. Targets are plain objects, new ones each time. `node test.mjs <enemy>-parry`: caught, shown, answered, and both relics.
