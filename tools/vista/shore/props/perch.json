@@ -1,0 +1,57 @@
+[
+ {
+  "id": "plinth_west",
+  "area": "temple",
+  "position": [
+   3.41,
+   2.24,
+   -4.05
+  ],
+  "rotationY": 0.17,
+  "on": "at the west corner of the plinth, below the tail"
+ },
+ {
+  "id": "plinth_east",
+  "area": "temple",
+  "position": [
+   9.27,
+   2.21,
+   -2.76
+  ],
+  "rotationY": -0.77,
+  "on": "at the east corner of the plinth, below the horns"
+ },
+ {
+  "id": "statue_back",
+  "area": "temple",
+  "position": [
+   6.21,
+   4.88,
+   -4.5
+  ],
+  "rotationY": -0.25,
+  "on": "on the back of the horned statue"
+ },
+ {
+  "id": "gate_west",
+  "area": "temple",
+  "position": [
+   -4.53,
+   10.63,
+   -12.64
+  ],
+  "rotationY": 0.55,
+  "on": "on the front edge of the gate"
+ },
+ {
+  "id": "gate_east",
+  "area": "temple",
+  "position": [
+   0.75,
+   10.65,
+   -11.52
+  ],
+  "rotationY": 0.27,
+  "on": "on the front edge of the gate"
+ }
+]

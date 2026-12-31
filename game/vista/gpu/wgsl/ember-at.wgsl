@@ -1,8 +1,9 @@
 //#use common
 // The way he went with the Ember step (gpu/ember-step.js): one long body of gas in a box of cells that lies along it, from a little before where he stood to a little past where he came out. Everything that shows it reads its numbers and its bed of fire from here, so that flame, ground and light agree
-struct Step{n:vec4f,o:vec4f,x:vec4f,p:vec4f,s:vec4f,w:vec4f,k:vec4f,e:vec4f,b:array<vec4f,4>}
+struct Step{n:vec4f,o:vec4f,x:vec4f,p:vec4f,s:vec4f,w:vec4f,k:vec4f,e:vec4f,b:array<vec4f,4>,v:vec4f}
 // cells, side of a cell | where the box begins, on the ground; seconds of this step | sine and cosine of the way, seconds since he went, 1 = begin anew | how long the way is, how much it climbs a metre, half as wide as the rules have it, its own number
 // s: how far he has got, 1 while he is on his way, how fiercely the ground burns, seconds since it went out | w: the wind along, -, across; how much water there is to boil | k: 1 snow, 1 sand, 1 water, 1 by day | e: when he arrives, the flash where he went, the flash where he came out, how far he had got a moment before
+// v: how high the water stands (k.z), from where to where along the way there is some
 // b: who stands in it: along, across, how thick, how tall
 @bind var<uniform> A:Step;
 const M=.62;// so much of the box lies before the way and behind it
