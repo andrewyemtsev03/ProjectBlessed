@@ -90,7 +90,7 @@ console.log('Ten thousand changes at random');{const all=hero();for(const id of 
 
 /* ---- in the real page ---- */ // there he has the five pieces of armour as well (js/armour.js)
 const STARTS=[...SPARES,...Object.entries((await import('../../../game/vista/js/armour.js')).PIECES).filter(e=>!e[1].own/* those are on him */).map(e=>e[0])];
-// node tools/vista/fight/inventory.mjs gallery [dead|pack] [--capture, with FIGHT_OUT]     the gallery and the field, then the bridge (dead) and the court (pack)
+// node tools/vista/fight/inventory.mjs gallery [dead|pack] [--capture, with FIGHT_OUT]     the gallery and the field, then the bridge (dead) and the court (pack); --straight: only the place that is named, all of it is too much for one minute
 if(process.argv.includes('gallery')){
  process.env.FIGHT_PAGE='gpu-fight.html';
  const {open}=await import('./lib.mjs'),g=await open({tier:'Low',size:'960x540',query:'enemy=bellwraith&bag=1'}),p=g.p;
@@ -106,7 +106,7 @@ if(process.argv.includes('gallery')){
    });
    ok(label,s.ids===STARTS.join()&&s.total===ALLOF&&s.clear&&s.torch==='held'&&s.can===(restricted?NO.place:null)&&s.drop===s.can&&s.bone===null,s);
   };
-  await inspect('gallery first, all starters: the Stomp is not for this place, the bone is',true);
+  if(!process.argv.includes('--straight')){await inspect('gallery first, all starters: the Stomp is not for this place, the bone is',true);
   await inventory(p);
   await p.waitForFunction(()=>window.SHEET?.on&&SHEET.bag[7].getAttribute('aria-label')!=='empty',null,{timeout:4000});
   if(process.argv.includes('--capture')&&process.env.FIGHT_OUT)await p.screenshot({path:process.env.FIGHT_OUT+'/gallery.png'});
@@ -122,7 +122,7 @@ if(process.argv.includes('gallery')){
    await p.waitForFunction(()=>window.FIGHT?.ready,null,{timeout:60000});
    await p.evaluate(()=>VISTA.hold());
    await inspect(enemy+' with saved gear',enemy==='bellwraith');
-  }
+  }}
   // The bridge and the court, with keys and clicks on the sheet. Which relics a place refuses: the Stomp has ground of its own only in the field; the Giant's Bone goes everywhere
   const START=STARTS.join(),LEFT={dead:['stomp'],pack:['stomp'],bellwraith:['stomp'],serpent:[]};
   const go=async(enemy,fresh)=>{
