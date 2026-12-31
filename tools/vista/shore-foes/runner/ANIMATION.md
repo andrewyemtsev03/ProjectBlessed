@@ -30,3 +30,15 @@ To look and to measure (all in this folder, `HERO_MODULES=<node modules folder>`
 **Asleep** (channel `dn`) neck, head and tail lie on the ground as it slopes. It takes about 1.5 s to lie down: `play('sleep',{fade:0})` for one that is asleep when it is first seen.
 
 Measured on 31 December 2026 at 1.3: slide in walk, run and circle .03 to .19 cm a footfall (median), worst .25; .31 and .44 while turning. Cost at the FIRST size (1.0), High, 2560x1440, card idle before the test: 12 cost .60 ms a picture, 24 cost 1.34 ms (script .91 and 1.69 ms). At 1.3, once, card at 0 % before it but disturbed in the middle: 24 cost 1.41 to 1.58 ms in four of five turns (script 1.78 ms); 12 came out between .5 and 1.5 ms and is not to be relied on (script 1.14 ms). Worth repeating on a quiet card: `cost.mjs`.
+
+## In a fight: `js/roam-runner.js`
+
+`gpu-fight.html?roam=1&kind=runner&many=12`. The table (`RUNNER`) has the numbers of DINOSAURS.md; `Body` turns the words of the rules into clips, `Herd` has what is theirs alone: the carcass and the seats at it, being thrown, ice, Fate, sand, blood, sounds.
+
+- **On foot** the clip follows from how fast it really goes, not from the word: `run` from 3.8 m/s and until 2.2, at least .55 s each. It turns on a spring (11 rad/s at most), so the rules may turn it at once, also out of a run into a tell.
+- **The bite** lands .06 s into `nip` (`at:.06` in the table). Its mouth is thrown up to .95 m farther than the rules' step if he stands that far off: the picture only.
+- **Trunks** keep .62 m apart (`apart`), measured along the body; the rules know only a circle in its middle.
+- **Ground** is what one sees: where sand lies on the walking ground (the Court, up to .35 m) one height picture from above is taken as it enters (`sands`).
+- **A foot left far behind** by a shove lets go and follows (`runner-pose.js`, body); before, the hips fell .4 m in one picture.
+
+Tests, one at a time: `bite.mjs stands|runs|fights` (when and where the jaws meet, jumps, trunks), `pack.mjs calm|wild|home` and `ends.mjs <folder>` (pictures: eating, hunting, going home; thrown, burnt, frozen, held, taken, sinking), `film.mjs one|two|three <out.mp4>` (played with keys and mouse; wants mp4-muxer, `MP4_MUXER=<its .js>`), `../../roam/all.mjs runner <names>` (twelve weapons a run: they run out).

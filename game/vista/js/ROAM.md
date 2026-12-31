@@ -51,7 +51,7 @@ With it: `from,near,aim` when it may begin; `dmg,push,graze`; `parry:false` cann
 | `pack.from:'water'` | `leash` is counted from the waterline, and along the shore from their ground. With `pace.wade` (m/s in the wet), `pace.dry:{beyond,turn}`, `circle.wet` |
 | `fly` | `{height,most,lame,stays,up,down,lies,pace,dips,reach,ring}` (`FLY` in `roam-beast.js`): at most `most` of them up, never again below `lame` of its health, struck or frozen it falls |
 
-`js/roam-trial.js` holds the runner, the flyer and the stalker of the design in these words, on skeletons: `&kind=runner&many=12`. Take your table from there.
+`js/roam-trial.js` holds the runner, the flyer and the stalker of the design in these words, on skeletons: `&kind=flyer&many=6`. Take your table from there. The runner is there no more in name: `&kind=runner` is the animal itself (`js/roam-runner.js`, the first real creature, a pattern for the others), the skeleton `runner_trial`.
 
 **The herd** that `load` gives back:
 
@@ -122,5 +122,5 @@ Tests: `tools/vista/roam/` (`bots.mjs` the rules in Node with seeds, `place.mjs 
 - Rings and shock waves, armour by side, belly free, anger by health: Tyrant and Club-tail, in their `Mind`.
 - Stalkers going under water and hiding there. They circle and wait in sight.
 - Flyers perching or gliding while calm (they stand on the ground), and taking off with the wing blow (they take off by turns).
-- The runner tugging at a carcass: `does:['feed']` and the clip are there, the carcass is not.
+- A carcass is in place for packs of runners from five up, in the middle of their ground. A place may say where: `carcass:[x,z,degrees]` at the pack in its anchors, or `false` for none.
 - The look of ice breaking. Struck in ice a light one dies; the splinters are the herd's.
