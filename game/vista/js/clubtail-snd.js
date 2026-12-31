@@ -12,7 +12,7 @@ export const SAYS={
  sweep_wind:[plates(.7,{wind:1})],sweep:[['club-air',{far:22}],grunt()],
  hammer_wind:[plates(1,{wind:1,wait:.1}),['club-groan',{voice:0,g:.6,r:1.12,at:.12,wind:1}]],hammer:[heave()],
  circle_wind:[plates(1,{wind:1}),['club-groan',{voice:0,g:.45,r:1.3,wind:1}]],circle:[heave({r:.95}),['club-air',{g:1.1,r:.85,far:24}],['club-air',{g:.9,r:.9,wait:.3,gap:0,far:24}]],
- shove_wind:[plates(.8,{wind:1,wait:.15})],shove:[grunt({r:.9}),['club-scrape',{g:1.2,r:.8,far:22}]],
+ shove_wind:[plates(.8,{wind:1,wait:.15})],shove:[grunt({r:.9}),['club-scrape',{g:1.2,r:.8,far:22,gap:.1/* its feet have scraped just before, and this is the blow */}]],
  drop_wind:[plates(1,{wind:1}),['club-groan',{voice:0,g:.5,r:1.2,at:.2,wind:1}]],drop:[grunt({r:.88})],hunker_wind:[plates(1.2)],
  // what is done to it
  hit:(k,S)=>[['club-flesh',{gap:.03,g:.8+.2*k}],...S.aches(k,'club-pain')],horn:[['club-horn',{gap:.03}]],hits:[['runner-body',{g:.7}]],

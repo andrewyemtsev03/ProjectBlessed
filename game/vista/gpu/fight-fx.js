@@ -4,7 +4,7 @@
 //  blade   the strip that Edge works out, drawn here
 // gpu-fight.html hands this file to everybody who asks for js/fight-fx.js, and hands that one only to us.
 import * as THREE from 'three';import * as O from '../js/fight-fx.js';import {frame,TIERS} from './frame.js';import {stage} from '../js/fight-cast.js';import {wet} from './lady-fx.js';import {rolls,ruts} from './wheel-fx.js';import {Pairs,make} from './pair-fx.js';import {RelicHand} from './relic-hand.js';
-import {Stomp} from './relic-stomp.js';import {FrostBind} from './frost-bind.js';import {EmberStep} from './ember-step.js';
+import {Stomp} from './relic-stomp.js';import {FrostBind} from './frost-bind.js';import {EmberStep} from './ember-step.js';import {Torn} from './ground-mark.js';
 export * from '../js/fight-fx.js';/* whatever stands there and not here goes through as it is */
 const T='rgba16float',U=globalThis.GPUBufferUsage,V3=(...a)=>new THREE.Vector3(...a),V4=(...a)=>new THREE.Vector4(...a);
 // In a fight High draws at nine tenths of the screen and the frames are added up to its full size (wgsl/taa.wgsl): the same picture for a tenth less on the card. ?full draws every pixel. gpu.html and the viewer always do
@@ -19,7 +19,7 @@ export const ready=w=>{if(stage.enemy)w.bends(stage.enemy);w.dress();/* whoever 
  w.fight={pair:make(w),puffs:pool('clouds',1024),bits:pool('grains',9600),go,R:g.buf('ground at',new Float32Array([b.min.x,b.min.z,1/(b.max.x-b.min.x),1/(b.max.z-b.min.z),0,0,0,0]),U.UNIFORM),edge:g.storage('blade',new Float32Array(64*2*8)),blow:g.kernel('blow',['blow']),...(w.own?.pool?{marks:g.draw('marks on the water',['lady-marks'],{targets:[T],blend:'over'})}:{}),move:g.kernel('grains',['grain-move']),
   puff:g.draw('clouds',['grain'],{vs:'vPuff',fs:'fPuff',targets:[T],blend:'over'}),bit:g.draw('grains',['grain'],{vs:'vBit',fs:'fBit',targets:[T],blend:'add'}),glow:g.draw('spark light',['grain'],{vs:'vGlow',fs:'fGlow',targets:[T],blend:'add'}),blade:g.draw('blade',['edge'],{targets:[T],blend:'over'})};
  /* the relic that freezes whoever stands before him */(w.wait??=[]).push((w.frost=new FrostBind(w)).load());
- /* where a blow will fall, torn into the ground (mark() in js/fight-show.js) */(w.wait??=[]).push(g.load(['carve','ground-mark']).then(()=>{w.fight.torn=g.draw('marks on the ground',['ground-mark'],{targets:[T],blend:'over'})}));w.lays.push(p=>{const W=w.fight,M=frame;if(!(M.uMarkB.value.z>0)||!W.torn)return;W.torn.use(p,{R:W.R,tGo:W.go,tD:w.pipe.gD,g0:w.pipe.g0,g1:w.pipe.g1});p.draw(3)});
+ /* where a blow will fall, torn into the ground (mark() in js/fight-show.js) */(w.wait??=[]).push((w.torn=new Torn(w)).load());
  /* the marks of the Broken Wheels */if(ROLLS())(w.wait??=[]).push(ruts(w));
  /* a relic: the way he stepped burns */(w.wait??=[]).push((w.ember=new EmberStep(w)).load());
  /* a relic: the ground breaks under his foot */(w.wait??=[]).push(Stomp.load(w).then(s=>{w.stomp=s}));
@@ -53,7 +53,7 @@ class Show extends O.FX{
  steps(){}
  // js/weapons-skills.js: the rules of the relic whose hands come out of the ground (js/relic-hand.js)
  hands(H){this.world.relicHand?.follow(H)}
- update(raw,dt){super.update(raw,dt);this.pair.step(raw,dt);this.world.ember?.step(raw)}
+ update(raw,dt){super.update(raw,dt);this.pair.step(raw,dt);this.world.ember?.step(raw);this.world.torn?.step(raw,this,this.ml)}
  setLamps(){super.setLamps();this.pair?.lamps()}
  clear(){super.clear();this.pair?.clear();this.world?.frost?.clear();this.world?.ember?.clear()}
  seen(e){this.pair.look(e);this.world.ember?.look(e);this.world.frost?.look(e)}get sudden(){return this.pair?.sudden||this.world?.ember?.sudden||0}
