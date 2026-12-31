@@ -1,5 +1,5 @@
 # Fate card: cold embers (Agent 161)
 
-The owner chose the third of `fate-card-sheet.jpg` ("i think i like 3rd version the most"). It is the look of Fate in `game/vista/js/card-element.js` (`embers`, and Fate's part of `DOTS`); the other looks and the `?fatecard` switch are gone. `cold-embers.jpg` is the game, `embers.mp4` the film.
+The owner chose the third of `fate-card-sheet.jpg` ("i think i like 3rd version the most"). It is the look of Fate in `game/vista/js/card-element.js` (`embers`, and Fate's part of `DOTS`). `cold-embers.jpg` and `embers.mp4` show it as he chose it, before its colours were matched to the gun.
 
-Open: its colours (CREAM, MILK, ROSE, MOSS, ASH) are its own. When `PALE` in `js/fate-fx.js` is in main (Agent 153), hold them against it and show the owner if the card changes visibly.
+Its colours come out of the fire of the Fate gun, `PALE` in `js/fate-fx.js`, and nowhere else: in the shader as PH PE PS PR PG (hot, edge, smoke, rose, green), for the line, the word and the haze through `tune()`. Change `PALE` and the card follows.
