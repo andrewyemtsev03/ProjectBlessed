@@ -15,18 +15,20 @@ Owner: the Norse hammer in one hand. Right click throws it, right click again ca
 - One pass of the throw kills an ordinary skeleton (THROW.damage). The stop per enemy stays under .06 s: bone-hits.js lifts anything longer to .15.
 - A charged throw leaps from the flying hammer to those beside its way, not from body to body.
 - A slam over a ledge lands on the last floor before it.
-- The head is drawn bigger than life so that it reads from the camera: 1.42 in the hand, 1.72 flying, 1.5 lying. Judge these again with the real model.
+- It is drawn bigger than life and stouter than the file (`fit` in mjolnir.js, through grow.fit in js/held.js): the head 1.42 all ways, the neck drawn together (NECK), the haft thicker, least in his fist (GRIP). On top of that 1.5 flying (FLY), 1.4 lying (BIG).
+- The forks: black, dull blue, blue-white, white with arcs off the striking faces (GLOW and ARC in mjolnir-fx.js). With nothing in it they answer faintly only from the call to the catch.
+- The painting of the iron is neutral grey; lanterns made bronze of it. `cools` turns its tint by how much lantern light there is (IRON, LANTERN).
 - It comes back in at most BACK.most seconds from any distance, and strikes whoever stands in between.
 
 ## Files
 - `mjolnir.js` rules, flight, filling. `mjolnir-fx.js` lightning, spinning steel, wake, glow. `gpu/wgsl/mjolnir-bolt.wgsl`, `mjolnir-steel.wgsl` (the hammer drawn once per place it was at while the shutter stood open, and the light on the resting iron).
-- `assets/weapons/mjolnir/moves.json` his clips, from `tools/vista/weapons/mjolnir/clips.mjs`. `mjolnir.glb`: a stand-in from `standin.mjs`, until the model maker's takes its place.
+- `assets/weapons/mjolnir/moves.json` his clips, from `tools/vista/weapons/mjolnir/clips.mjs`. `mjolnir.glb`: the model maker's (`tools/vista/weapons/mjolnir/model/`). Do not run `standin.mjs`, it writes the old stand-in over it.
 - `snd/mjolnir/` from `sounds.py`: recordings of the project and noise.
 - Icon: design/mjolnir/item.png, through tools/vista/ui/items.mjs.
 - Shared, a line each: js/unique/arsenal.js, js/inventory-fight.js, js/item-rarity.js, js/item-cards.js, js/ui-inventory.js, assets/ui/items/index.js, tools/vista/ui/items.mjs, snd/CREDITS.md.
 
 ## What the model has to be
-Origin in the fist, handle along +Y, the two striking faces to -X and +X, the middle of the head .335 m up (.375 after `grow` in mjolnir.js, COM and HEAD count on it). The forked channels: either a material whose name has channel, glow, fork, rune or emis in it, or an emissive map on the one material. Black by themselves: `burns` in mjolnir-fx.js fills them.
+Origin in the fist, handle along +Y, the two striking faces to -X and +X, the middle of the head .335 m up (.35 after `fit` in mjolnir.js, COM and HEAD count on it). The forked channels: either a material whose name has channel, glow, fork, rune or emis in it, or an emissive map on the one material. Black by themselves: `burns` in mjolnir-fx.js fills them.
 
 ## Tools (tools/vista/weapons/mjolnir/)
 `test.mjs` every move with real mouse buttons (`without`: nothing of it without the flag); `boss.mjs scorpion|door`; `cost.mjs --tier Medium|High` frame time, refuses while the card is busy; `look.mjs`, `film.mjs` pictures from the game's camera; `card.mjs` the card.

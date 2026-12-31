@@ -143,6 +143,7 @@ The 194 ms picture seen once with two swords did not come back in five more runs
 | Mjolnir, throw and call | main 5c7f4b02 | > 120 (9.1) | > 99 (10.5) | .7 to 1.4 ms |
 | Widow's Hook, dash | main 5c7f4b02 | 121 (7.7) > 122 (8.4) | 100 (9.4) > 103 (9.5) | .2 to .7 ms |
 | Death, full turn, while he stands there | main 5c7f4b02 | 115 (8.1) > **97** (10.0) | 99 (9.7) > **88** (11.8) | `harvest body` 1.24 / 1.44 ms, `flames` .23 |
+| Death, full turn, after the work on him (Agent 153, 31 December, rate.mjs, means of 3 or 4 undisturbed runs each, single ones up to 6 apart) | old > new | 102 > **108**; three blows 102 > 106 | 88 > 90; three blows 88 > 90 | `harvest body` in the turn 1.26 > .90 / 1.60 > 1.14 ms |
 | dagger + dagger, both orders | main 5c7f4b02 | 118 (8.4) > 113 (9.2) | 96 (10.1) > 98 (9.8) | nothing to .8 ms |
 | gun then dagger | main 5c7f4b02 | 88 (9.9) > 86 (12.5) * | 97 (9.9) > 106 (10.2) | `maw fire` .17 to .19 |
 | dagger then gun | main 5c7f4b02 | > 89 (9.6) * | > 96 (10.3) | `maw fire` .20 |
