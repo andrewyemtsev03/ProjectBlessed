@@ -90,7 +90,7 @@ export class Show{
   if(SHAKE.on){const h=Math.min(dt,.033);for(let i=0;i<2;i++){c.v.addScaledVector(c.k,-420*h/2).multiplyScalar(Math.exp(-13*h/2));c.k.addScaledVector(c.v,h/2*12);c.fv+=(-c.fov*300-c.fv*20)*h/2;c.fov+=c.fv*h/2}c.shake*=Math.exp(-dt*5.2);const T=rig.time*31,s=c.shake*c.shake,q=(a,b)=>Math.sin(T*a+b)*.6+Math.sin(T*a*1.73+b*2.1)*.4;C.position.add(c.k);C.position.x+=q(1,1)*.07*s;C.position.y+=q(1.1,4)*.06*s;C.rotation.z+=q(.9,7)*.012*s;C.rotation.x+=q(1.2,2)*.006*s;if(Math.abs(c.fov)>.005){C.fov+=c.fov;C.updateProjectionMatrix()}}else{c.k.set(0,0,0);c.v.set(0,0,0);c.shake=c.fov=c.fv=0}
   // what stands between him and the eye opens round him
   const k=this.look;C.updateMatrixWorld();k.see(dt,{x:p.x,y,z:p.z},this.f.him.bulk(),{yaw:Y});
-  const lay=this.f.fallen?.45:1,a=V(p.x,y+.1,p.z).project(C),b=V(p.x,y+1.72*lay,p.z).project(C),D=V(p.x,y+.55/* at his knees: what covers his legs opens too */,p.z).applyMatrix4(C.matrixWorldInverse);SEE.uSeeA.value.set(a.x*.5+.5,a.y*.5+.5,C.aspect,-D.z);SEE.uSeeB.value.set(b.x*.5+.5,b.y*.5+.5,LOOK.cut.width/(2*-D.z*Math.tan(C.fov*Math.PI/360)),0);SEE.uSeeF.value=k.flame;SEE.props.value=k.cut;SEE.foe.value=k.foe}
+  const lay=this.f.fallen?.45:1,a=V(p.x,y+.1,p.z).project(C),b=V(p.x,y+1.72*lay,p.z).project(C),D=V(p.x,y+.55/* at his knees: what covers his legs opens too */,p.z).applyMatrix4(C.matrixWorldInverse);SEE.uSeeA.value.set(a.x*.5+.5,a.y*.5+.5,C.aspect,-D.z);SEE.uSeeB.value.set(b.x*.5+.5,b.y*.5+.5,LOOK.cut.width/(2*-D.z*Math.tan(C.fov*Math.PI/360)),k.air);SEE.uSeeF.value=k.flame;SEE.props.value=k.cut;SEE.foe.value=k.foe}
 
  /* ---- every frame ---- */
  update(raw,dt){this.n++;this.now+=raw;const f=this.f,h=f.hero,g=this.g,p=f.pos;
