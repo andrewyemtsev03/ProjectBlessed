@@ -23,5 +23,5 @@ fn thread(u:vec3f)->vec4f{return textureSampleLevel(tS,sRep,u,0.);}
  /* round, as far as light goes: the crest of each thread catches it, the hollow between is black */let e=thread(u+vec3f(.016,0.,0.));let sl=clamp((e.b-k.b)*3.2-x*.6,-1.,1.);let n=normalize(-o.n*sl+normalize(F.uCam-o.w)*.7);let up=sat(dot(n,normalize(F.uMoonDir*.7+vec3f(0.,.7,0.)))*.55+.45);var sk=F.uSkyZ*.75+F.uSkyH*.45+F.uFlake*2.2+F.uMoonCol*.10;sk=mix(sk,luma(sk)*vec3f(1.0,.95,1.12),.85)/(1.+luma(sk)*2.2);
  let cr=smoothstep(.10,.70,H);var c=mix(vec3f(.0035,.003,.005),vec3f(.052,.045,.066),cr*cr*cr)*(sk*up*up*5.5+o.l*(.35+.65*sat(-n.y*.5+.5))*1.1);
  /* near where it left him the fire is still in it */let em=smoothstep(.24,.03,H)*smoothstep(.45,.0,age)*smoothstep(.15,.7,body);c=c*.60+(VI*.45+HOT*.25*em)*em*em*.35*A.t.y;
- let h=F.uDraft.xyz+vec3f(0.,.95,0.)-F.uCam;let kk=dot(h,rw);var d3=rw*kk-h;d3.y-=clamp(d3.y,-.8,.8);let hide=1.-.92*(1.-smoothstep(.45,1.15,length(d3)))*step(me,kk+1.2);
+ let h=F.uSubj.xyz+vec3f(0.,.95,0.)-F.uCam;let kk=dot(h,rw);var d3=rw*kk-h;d3.y-=clamp(d3.y,-.8,.8);let hide=1.-.92*(1.-smoothstep(.45,1.15,length(d3)))*step(me,kk+1.2);
  let al=d*.85*min(1.,o.a.y)*free*hide;return vec4f(c,1.)*al;}
