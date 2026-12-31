@@ -107,7 +107,7 @@ export class Mind extends Foe{
  show(raw,dt){void raw;this.Q?.step(dt)}
  clear(){this.Q?.clear()}
  crown(){const f=this.f,h=this.body.height;return{x:f.x,z:f.z,top:f.y+h+1.9,low:f.y+h*.5,r:SHAPE.r}}
- bulk(){const f=this.f;const h=this.body.height*.85,at=a=>{const [x,z]=this.m.at({ahead:a});return{x,y:f.y+(f.air||0),z,r:SHAPE.r,h}};return{parts:[at(0),at(1.6),at(-1.6)],alive:this.solid(),see:.62}}
+ bulk(){const f=this.f;const h=this.body.height*.85,at=a=>{const [x,z]=this.m.at({ahead:a});return{x,y:f.y+(f.air||0),z,r:SHAPE.r,h}};return{parts:[at(0),at(1.6),at(-1.6)],alive:this.solid(),see:1}}
  shown(){const f=this.f;return!['sleep','home'].includes(f.state)&&!(f.dead&&f.st>1.8)}
 }
 // Flesh, weight and air from the serpent's recordings, for as long as it has none of its own (js/scorpion-sound.js). Nothing here is a voice
