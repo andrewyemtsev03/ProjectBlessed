@@ -9,7 +9,7 @@ export class FlyerSound extends ShoreSound{
  hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0,S=(n,o)=>this.say('flyer-'+n,{at,far:13,w:.1,gap:.08,...o}),a=this.blow(e);
   if(name==='calls')this.speaks('flyer-scream',{at,g:.8,r:.9,far:34,w:.2,must:true});
   else if(name==='screams')this.speaks('flyer-scream',{at,g:.5,r:.88,far:26,w:.18});
-  else if(name==='gives_up')this.speaks('flyer-scream',{at,g:.42,r:.82,far:28,w:.2});
+  else if(name==='gives_up'){this.speaks('flyer-scream',{at,g:.42,r:.82,far:28,w:.2});/* and away: hard strokes, each farther and slower */for(let i=0;i<5;i++)S('beat',{g:1.7-.24*i,r:1.08-.03*i,wait:.06+i*(.3+.02*i),gap:0,most:6,far:18})}
   else if(name==='alert'||name==='opens')S('snap',{gap:.13,most:3,far:16});
   else if(name==='takes off'){S('snap',{far:16,must:true});S('beat',{g:1.7,wait:.3,most:3,gap:.1})}
   else if(name==='steps'||name==='flaps'||name==='knuckles'){if(e.air||name==='flaps')S('beat',{g:1.1,gap:.42,most:2,far:11,vary:.07});else S('knuckle',{g:e.lame?1.25:1,r:e.lame?.88:1,gap:.09,most:3,far:7,w:.05,vary:.08})}

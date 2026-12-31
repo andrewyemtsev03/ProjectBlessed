@@ -1,0 +1,18 @@
+"""What each weapon sounds like in a dinosaur: on hide with meat under it (flesh) and on horn (the Club-tail's plates). Until now all of them met wood. The order of weight is that of the wood set (snd/fight/weapon): dagger the thinnest and quietest, then torch, sword, thorn-iron. Nothing rings: the edge is a short tear of cloth and gravel, never struck steel."""
+from kit import *
+HIT, TAIL, WHIP = [f'scorpion/hit{i}' for i in range(4)], [f'scorpion/hit_tail{i}' for i in range(3)], [f'scorpion/whip{i}' for i in range(3)]
+SNAP = N('court/cloth_snap', *range(1, 15)); EARTH = N('field/fall_earth', *range(1, 8)); WET = N('choir/step_water', *range(1, 21)); SPLIT = N('court/wood_splinter', *range(1, 11)); BONE = N('ossuary/step_bone_snap', *range(1, 13)); BANG = N('field/shutter_bang', *range(1, 9)); SLAB = N('court/step_slab', *range(1, 21)); SPIT = N('field/stubble_spit', *range(1, 17)); ASH = N('field/step_ash', *range(1, 16)); TEAR = N('ribbon_snap', *range(1, 9))
+def edge(i, L, r, lo, hi=13000): """a blade goes through hide: a tear, not a ring"""; return add((blow(SNAP[(i*3+1) % 14], L, r, lo, hi, 26), 0, 0), (blow(TEAR[i % 8], L, r*1.1, lo, hi, 30), .004, -3), (blow(HIT[i % 4], L, r*1.2, lo, hi, 24), 0, -1))
+def meat(i, L, r, hi=2600): """what is under the hide: dull and wet"""; return add((blow(EARTH[i % 7], L, r, 45, 700, 14), 0, 0), (blow(HIT[(i+1) % 4], L, r, 50, hi, 14), 0, -1), (blow(WET[(i*5+2) % 20], L, r*.8, 160, hi*1.6, 18), .006, -9))
+def horn(i, L, r, hi=4200): """plates as thick as a hand"""; return add((blow(SPLIT[(i*3) % 10], L, r, 90, hi, 24), 0, 0), (blow(BANG[(i*3+1) % 8], L, r, 70, 1600, 22, 4), 0, -2), (blow(BONE[(i*5+1) % 12], L*.7, r, 220, hi*1.3, 34, 4), .001, -4))
+def embers(i, T): return shape(add((bed(SPIT[i % 16], T, .9, 900, 12000), 0, 0), (blow(ASH[i % 15], T, .8, 200, 6000, 8), 0, -4)), [(0, -6), (.03, 0), (T, -26)])
+def dagger_f(i, rng): return cutto(add((edge(i, .12, 1.35, 900), 0, 0), (meat(i, .12, 1.15, 3000), .004, -7)), .17, .001, .06)
+def sword_f(i, rng): return cutto(add((edge(i+4, .2, .95, 500), 0, 0), (meat(i+2, .24, .78, 2400), .005, 0)), .3, .001, .12)
+def torch_f(i, rng): return cutto(add((meat(i+1, .22, .9, 1900), 0, 0), (blow(SLAB[(i*4) % 20], .14, .8, 90, 2600, 22), 0, -4), (embers(i, .34), .015, -9)), .4, .001, .16)
+def thorn_f(i, rng): return cutto(add((meat(i+3, .42, .52, 1900), 0, 0), (blow(EARTH[(i+5) % 7], .4, .42, 34, 320, 8), 0, 0), (edge(i+7, .26, .68, 300, 9000), .004, -4), (blow(BONE[(i*2) % 12], .2, .62, 160, 4200, 18), .018, -6)), .5, .001, .2)
+def dagger_h(i, rng): return cutto(add((horn(i, .11, 1.35, 9000), 0, 0), (blow(TAIL[i % 3], .1, 1.25, 1300, 13000, 34), 0, 7)), .15, .001, .05)
+def sword_h(i, rng): return cutto(add((horn(i+2, .2, .9, 6000), 0, 0), (blow(TAIL[(i+1) % 3], .18, .85, 700, 12000, 24), 0, -1), (shape(bed('scorpion/rake_stone'+str(i % 3), .16, .9, 600, 9000, at=.1), [(0, -8), (.02, 0), (.16, -24)]), .01, -9)), .26, .001, .1)
+def torch_h(i, rng): return cutto(add((horn(i+4, .2, .82, 3000), 0, 0), (embers(i+5, .32), .012, -8)), .38, .001, .15)
+def thorn_h(i, rng): return cutto(add((horn(i+1, .4, .5, 4200), 0, 0), (blow(EARTH[i % 7], .4, .45, 34, 400, 9), 0, 0), (blow(TAIL[i % 3], .24, .62, 400, 8000, 16), .002, -4), (blow(SPLIT[(i*3+5) % 10], .24, .6, 120, 4000, 16), .03, -7)), .5, .001, .2)
+LIST = [('dagger-flesh', dagger_f, 4, -20.0), ('sword-flesh', sword_f, 4, -17.0), ('torch-flesh', torch_f, 4, -18.0), ('thorn-flesh', thorn_f, 4, -14.5),
+        ('dagger-horn', dagger_h, 4, -20.5), ('sword-horn', sword_h, 4, -17.5), ('torch-horn', torch_h, 4, -18.5), ('thorn-horn', thorn_h, 4, -15.0)]
