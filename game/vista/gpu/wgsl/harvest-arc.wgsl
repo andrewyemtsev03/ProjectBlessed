@@ -19,4 +19,4 @@ fn ramp(t:f32,f:f32,o:f32)->vec3f{return mix(mix(CH[3].rgb,CH[2].rgb,smoothstep(
   let f=e*1.55+(n1-.64)*2.0+((n2-.64)*2.1+(n3-.64)*1.2)*mix(.15,1.,flat)*(1.+a*1.3)-.42-a*1.75;let d=smoothstep(0.,.42,f);if(d<=0.){continue;}
   let edge=smoothstep(.74,1.,y)*smoothstep(1.16,1.02,y);let hot=f*.40+((n2-.5)*.75+(n3-.5)*.35)*mix(.2,1.,flat)+.50*edge*exp(-a*9.)-.12-a*.85;let al=1.-exp(-d*ds*mix(3.,7.,flat)/z);C+=tr*al*mix(ramp(sat(hot),f,1.-a)*mix(.22,1.,smoothstep(.36,.76,hot)),CH[3].rgb*.8,smoothstep(.16,.60,a)*smoothstep(.44,.10,hot));tr*=1.-al;}
  let al=1.-tr;if(al<.004){discard;}
- /* it thins out before the hero, so that he is not lost */let c=F.uDraft.xyz+vec3f(0.,.95,0.)-F.uCam;let k=dot(c,r);var d3=r*k-c;d3.y-=clamp(d3.y,-.8,.8);let hide=1.-.85*(1.-smoothstep(.30,.95,length(d3)))*step(D,k)*step(1.5,L);return vec4f(C,al*.94)*hide;}
+ /* it thins out before the hero, so that he is not lost */let c=F.uSubj.xyz+vec3f(0.,.95,0.)-F.uCam;let k=dot(c,r);var d3=r*k-c;d3.y-=clamp(d3.y,-.8,.8);let hide=1.-.85*(1.-smoothstep(.30,.95,length(d3)))*step(D,k)*step(1.5,L);return vec4f(C,al*.94)*hide;}
