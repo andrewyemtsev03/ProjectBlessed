@@ -35,6 +35,10 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | dagger-horn6.wav | jv_stabslide, jv_swordwood, n_nuts |
 | dagger-horn7.wav | jv_stabslide, jv_swordwood, n_nuts |
 | dagger-horn8.wav | jv_stabslide, jv_swordwood, n_nuts |
+| dagger-horn9.wav | fs_211606, fs_743230, fs_880107, n_bones |
+| dagger-horn10.wav | fs_211606, fs_743230, fs_880107, n_bones |
+| dagger-horn11.wav | fs_211606, fs_743230, fs_880107, n_bones |
+| dagger-horn12.wav | fs_211606, fs_743230, fs_880107, n_bones |
 | sword-flesh0.wav | fs_539535, fs_752214, fs_841318, jv_wringwet |
 | sword-flesh1.wav | fs_760374, fs_841318, jv_wringwet |
 | sword-flesh2.wav | fs_411743, fs_539535, fs_594781, jv_wringwet |
@@ -62,6 +66,10 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | sword-horn6.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
 | sword-horn7.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
 | sword-horn8.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
+| sword-horn9.wav | fs_211606, fs_880107, n_bones |
+| sword-horn10.wav | fs_211606, fs_880107, n_bones |
+| sword-horn11.wav | fs_211606, fs_880107, n_bones |
+| sword-horn12.wav | fs_211606, fs_880107, n_bones |
 | thorn-flesh0.wav | fs_211606, fs_411743, fs_539535, fs_760374, jv_wringwet |
 | thorn-flesh1.wav | fs_211606, fs_539535, fs_737308, fs_841318, jv_wringwet |
 | thorn-flesh2.wav | fs_211606, fs_344404, fs_594781, fs_841318, jv_wringwet |
@@ -79,6 +87,10 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | thorn-hide6.wav | fs_211606, fs_344404, fs_411683, fs_539535, fs_760374 |
 | thorn-hide7.wav | fs_211606, fs_411683, fs_752214, fs_841318 |
 | thorn-hide8.wav | fs_211606, fs_411683, fs_411743, fs_539535, fs_737308 |
+| thorn-hide9.wav | fs_344404, fs_349847, fs_411683, fs_539535 |
+| thorn-hide10.wav | fs_349847, fs_411683, fs_841318 |
+| thorn-hide11.wav | fs_349847, fs_411683, fs_411743, fs_539535 |
+| thorn-hide12.wav | fs_349847, fs_411683, fs_841318 |
 | thorn-horn0.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
 | thorn-horn1.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
 | thorn-horn2.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
@@ -87,6 +99,10 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | thorn-horn5.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
 | thorn-horn6.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
 | thorn-horn7.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
+| thorn-horn8.wav | fs_211606, fs_880107, jv_bodydirt, n_bones |
+| thorn-horn9.wav | fs_211606, fs_880107, jv_bodydirt, n_bones |
+| thorn-horn10.wav | fs_211606, fs_880107, jv_bodydirt, n_bones |
+| thorn-horn11.wav | fs_211606, fs_880107, jv_bodydirt, n_bones |
 | dagger-out0.wav | fs_635045, jv_wringwet |
 | dagger-out1.wav | fs_635045, jv_wringwet |
 | dagger-out2.wav | fs_635045, jv_wringwet |
@@ -207,6 +223,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_233147 | [Pig - Snort 1 - 96kHz.wav](https://freesound.org/s/233147/), by JarredGibb, CC0 |
 | fs_233148 | [Pig - Snort 10 - 96kHz.wav](https://freesound.org/s/233148/), by JarredGibb, CC0 |
 | fs_344404 | [Knife Stab Melon.wav](https://freesound.org/s/344404/), by jawbutch, CC0 |
+| fs_349847 | [Cutting through rope](https://freesound.org/s/349847/), by simonjeffery13, CC0 |
 | fs_365134 | [Cow Scream](https://freesound.org/s/365134/), by gibarroule, CC0 |
 | fs_365574 | [Blunt Force Trauma (Clean and Juicy)](https://freesound.org/s/365574/), by TheFilmLook, CC0 |
 | fs_411683 | [Cabbage Rip.wav](https://freesound.org/s/411683/), by neilsher, CC0 |
@@ -224,12 +241,15 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_704771 | [Tear/Skin Gore](https://freesound.org/s/704771/), by Err0rC0de, CC0 |
 | fs_737308 | [Lettuce wet juicy gore creature flesh](https://freesound.org/s/737308/), by Canakinsound, CC0 |
 | fs_737310 | [Pepper snaps gore creature monster](https://freesound.org/s/737310/), by Canakinsound, CC0 |
+| fs_743230 | [Bone Carving](https://freesound.org/s/743230/), by qubodup, CC0 |
 | fs_752214 | [Cutting Ripe Watermelon](https://freesound.org/s/752214/), by qubodup, CC0 |
 | fs_760374 | [Chopping Lettuce on a Cutting Board](https://freesound.org/s/760374/), by Colonnades, CC0 |
 | fs_841318 | [Water Melon Stabs and impacts](https://freesound.org/s/841318/), by Cam_Alexander, CC0 |
 | fs_870180 | [Water Poured onto a Burning Fireplace – Hissing Steam and Sizzling Embers](https://freesound.org/s/870180/), by bassimat, CC0 |
+| fs_880107 | [Metal scrape on skull LONG](https://freesound.org/s/880107/), by kabaalmaker, CC0 |
 | jv_axehits | [R15-09-Axe Hits.flac](https://archive.org/details/Red_Library_Tools), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_boarfight | [ANMLMisc-FIGHT_Panther and wild boar fight_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
+| jv_bodydirt | [FGHTBf_Body falls on dirt; grunts_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_boxing | [FGHTImpt_Body hits; boxing punches; very noisy_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_bull | [ANMLFarm-CU_Bull Growls, Bellows, Twice, Then Snorts_The Designer's Choice_GNRL1.flac](https://archive.org/details/Designers-Choice-Collection-Animals), by Nicholas A. Judy, CC0 |
 | jv_camel1 | [ANMLWild_Camels grunt and call; birds in bg_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
@@ -248,4 +268,5 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | jv_stabslide | [R27-01-Large Sword Stab and Slide.flac](https://archive.org/details/Red_Library_Weapons_Swords), by the archive named on its page, CC0 |
 | jv_swordwood | [R19-45-Sword or Metal Objects hit Wood.flac](https://archive.org/details/Red_Library_Weapons_Swords), by the archive named on its page, CC0 |
 | jv_wringwet | [R27-05-Foley Hits - Leather Wood Metal.flac](https://archive.org/details/Red_Library_Foley_Props_4), by the archive named on its page, CC0 |
+| n_bones | [R27-09-Sticks or Bones Break.wav](https://archive.org/details/Red_Library_Foley_Props_4), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | n_nuts | [R21-39-Nut Shells Breaking.wav](https://archive.org/details/Red_Library_Foley_Props_4), by USC School of Cinematic Arts / Sunset Editorial, CC0 |

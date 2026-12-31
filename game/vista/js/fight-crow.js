@@ -212,6 +212,6 @@ export const Mind=function(F){return rooted?new Rooted(F):new Hopper(F)};
 
 /* ---- his sounds: straw, old wood, wet stone, dragged steel, wings. The takes, their loudness and pitch are what the painted game plays ---- */
 export class Sound extends FightSound{
- constructor(ear){super(ear,{dir:'',list:{...Object.fromEntries(Object.entries({crowhop:4,crowdrill:2,crowopen:2,crowreap:3,crowhit:3,crowtug:2,crowfree:1,crowfold:1,crowfall:1,wings:4}).map(([k,n])=>['crow/'+k,n])),'wheel/oak':3/* steel into wood: the painted game's sound for every wooden foe */}})}
+ constructor(ear){super(ear,{dir:'',list:{...Object.fromEntries(Object.entries({crowhop:4,crowdrill:2,crowopen:2,crowreap:3,crowhit:6,crowtug:2,crowfree:1,crowfold:1,crowfall:1,wings:4}).map(([k,n])=>['crow/'+k,n])),'wheel/oak':4/* steel into wood: the painted game's sound for every wooden foe */}})}
  cue(n,o={}){const f=window.FIGHT?.f;return this.play(n.includes('/')?n:'crow/'+n,{at:f?[f.x,f.z]:null,w:.10,far:11,...o})}
 }
