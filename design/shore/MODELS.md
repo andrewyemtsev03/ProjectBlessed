@@ -1,6 +1,6 @@
 # The shore's dinosaurs: the bodies
 
-One is made, as the sample: the **Carrion runner**. Surf stalker, Cliff flyer, Tyrant and Club-tail wait for the owner's word on it.
+The **Carrion runner** is made and approved; the owner wanted it bigger. How big an animal stands in the game is set in one place: `SIZE` in `game/vista/assets/shore/foes/body.js`.
 
 ## Carrion runner
 
@@ -8,11 +8,11 @@ One is made, as the sample: the **Carrion runner**. Surf stalker, Cliff flyer, T
 
 | | |
 |---|---|
-| Size | 2.20 m nose to tail, back at the hip about .79 m, head .93 m at rest and 1.28 m raised (`guard`), .31 m wide. As `DINOSAURS.md` section 2 asks: 2.2, 0.8, 1.3 |
+| Size in the game | **1.3 times the file: 2.86 m nose to tail, back at the hip 1.03 m, head 1.21 m at rest and 1.66 m raised (`guard`), .41 m wide.** The file itself is 2.20 m long and .79 m high |
 | Triangles | `runner` 16,500 near; `runner_low` 5,000 far and for the shadow, on the same corners |
 | Pictures | one set, 2048, WebP: colour, normal, occlusion + roughness |
 | Bones | 42 and `root`; no clips |
-| On the screen | 80 to 230 pixels long at the game's camera, 1080p; about 210 from the side |
+| On the screen | 100 to 300 pixels long at the game's camera, 1080p |
 
 ### Bones
 
@@ -42,6 +42,7 @@ A pack shares corners, weights and pictures. Each animal still gets a material a
 
 ### For the animator
 
+- Turns need no change for the size. A clip that moves `Hips` in the file's metres is multiplied by `b.size`; the metres in the table below are the file's.
 - Folding the legs lifts the feet: lower `Hips` by as much. For a deep feed lower the hips and leave the neck its curve.
 - Tried for the clips of `DINOSAURS.md` section 3, all in `poses.json`, and the skin holds in all of them:
 

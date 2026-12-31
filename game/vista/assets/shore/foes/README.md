@@ -4,6 +4,6 @@
 
 | Kind | Triangles near / far | Size |
 |---|---|---|
-| `runner`, the Carrion runner | 16,500 / 5,000 | 2.2 m long, .79 m at the hip |
+| `runner`, the Carrion runner | 16,500 / 5,000 | 2.86 m long, 1.03 m at the hip (1.3 times the file: `SIZE` in `body.js`) |
 
 Bones, points, limits and how to use them: `design/shore/MODELS.md`. Made and tested with `tools/vista/shore-foes/`.
