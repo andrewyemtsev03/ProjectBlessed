@@ -107,4 +107,4 @@ export function carried(A,t){if(isRelic(A,t)){const h=A.skills.relic.held;return
  const L=H.two?[[l,'In both hands']]:same(l,r)?[[l,'In each hand']]:[[l,'In your left hand'],[r,'In your right hand']];
  const his=L.filter(([h])=>h&&!same(h,t)).map(([h,whose])=>weaponRow(A,h.id,whose,h,t)).join('');return his&&`<div class="his">${his}</div>`}
 // all pictures are fetched before the first card opens
-export const fetchArt=A=>[...ITEMS.filter(id=>!/^(widowhook|harvester)$/.test(id)||A?.kit.weapons[id]/* on trial: without its flag nothing of it is fetched */).map(art),...['frame','iron','haze'].map(n=>ui('card/'+n))].map(u=>{const i=new Image();i.src=u;i.decode().catch(()=>console.warn('item-cards: no picture '+u));return i});
+export const fetchArt=A=>[...ITEMS.filter(id=>!/^(widowhook|harvester|mjolnir)$/.test(id)||A?.kit.weapons[id]/* on trial: without its flag nothing of it is fetched */).map(art),...['frame','iron','haze'].map(n=>ui('card/'+n))].map(u=>{const i=new Image();i.src=u;i.decode().catch(()=>console.warn('item-cards: no picture '+u));return i});

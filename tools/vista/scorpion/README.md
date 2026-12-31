@@ -34,3 +34,7 @@ For the first body:
 
 - Two pictures with ChatGPT, true front and true back, from the approved sheets: `ref/front.png`, `ref/back.png`. `ref/left.png` is the side sheet.
 - **One** Tripo generation: multiview to model, HD v3.5 detailed, 2 million faces, 8K, PBR, task `01a2c342-a43a-7a2e-83b3-d81be6d3399a`, and one GLB export. Tripo's connection gave no credit figure. No other try, no Tripo rig.
+
+`node tools/vista/scorpion/once.mjs blasts` (then `blades`): in the real demo, with the real keys, every weapon, special and relic burst hurts it once a blow, wherever the hero stands. A second word takes another enemy: `once.mjs blasts serpent`.
+
+`node tools/vista/scorpion/rates.mjs`: does his body hold together at 20 to 120 pictures a second and at uneven ones (offline). `node tools/vista/scorpion/wake.mjs`: a blow wakes him and he strikes at once, with each of his blows; his body stays whole (offline). `node tools/vista/scorpion/keys.mjs`: he is fought with real keys at human timing on the game's own clock, one phase at a time, and every joint, planted paw and the floor are watched.

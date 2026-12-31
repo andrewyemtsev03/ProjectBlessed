@@ -42,6 +42,7 @@ His rules are `game/vista/js/door-rules.js`: three phases (tears a hinge at .66,
 | `FIGHT_PAGE=gpu-fight.html node tools/vista/fight/test.mjs door-win door-hits door-body door-rules door-hero` | the same in the real game (`ingame.mjs`). `DOOR_MOVES=kick,reap` for some moves only |
 | `node tools/vista/door/play.mjs --out DIR --only clap,fall` | pictures of a move from the game's camera. `--pics`, `--cam x,y,z,tx,ty,tz,fov` |
 | `node tools/vista/door/sounds.mjs --only clap` | what is played at which moment, against the rules' clock |
+| `node tools/vista/door/once.mjs [names]` | in the real demo, with the real keys: every weapon, special and relic burst hurts him once a blow, with one hit sound |
 | `FIGHT_PAGE=gpu-fight.html node tools/vista/fight/film.mjs door-fight` (or `door-fight-close`) | the films. The hero there cannot die and strikes harder than in the game |
 
 `moves.mjs` is the list of moves that pictures and sounds share. `DOOR_BODY=<another copy of the project>` (or `--body`) takes his body from there. His sounds are made by `../sound/door/`.

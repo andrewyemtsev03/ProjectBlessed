@@ -1,0 +1,31 @@
+// The Bellwraith in his own fight, stepped by hand, so that every run shows the same moment. From the game's camera, or from near by with --near 1 (not the game's camera, on purpose).
+//   node tools/vista/bell/look.mjs --out dir [--only wake,walk,..] [--near 1 | --near "x,y,z" (from where: to his left, up, ahead)] [--every 4: a picture every so many frames] [--size 1280x960] [--tier High] [--over dir: files there, vista/.., are used instead of these]
+//   --foe bellshrine --at "x,z,hx,hz": in the shrine, he and the hero at these places
+//   --feet 1: no pictures, but how far a planted foot slides and how sharply any joint is torn about, moment by moment
+import {open} from '../gpu/lib.mjs';import {mkdirSync,existsSync,readFileSync} from 'node:fs';import {pathToFileURL} from 'node:url';
+// what he does, where the hero stands, how many seconds are shown. go: what the hero does meanwhile
+export const S={
+ wake:{at:[0,4.4],him:[0,0],s:'sleep',secs:1.9,hero:`d>5?[0,0]:[0,0]`},
+ walk:{at:[5.2,4],him:[-2.5,-3],s:'chase',secs:2.6,cool:9},
+ turn:{at:[1.6,-1.6],him:[0,1],face:.2,s:'chase',secs:1.6,cool:9},
+ toll:{at:[1.5,3.2],him:[0,.8],s:'chase',secs:3.6},
+ fury:{at:[2.6,4.2],him:[0,1],s:'chase',secs:5.4,hp:170},
+ hits:{at:[.3,2.5],him:[0,1],s:'chase',secs:3.4,cool:9,blows:[.25,.8,1.35,1.9,2.45]},
+ hitwind:{at:[.3,2.5],him:[0,1],s:'chase',secs:1.2,blows:[.3,.6]},
+ hitdizzy:{at:[.3,2.4],him:[0,1],s:'chase',secs:3.2,safe:1,blows:[1.5,1.9,2.3]},
+ thrown:{at:[0,2.6],him:[0,1],s:'chase',secs:3.4,cool:9,fling:.3},
+ die:{at:[.4,2.6],him:[0,1],s:'chase',secs:7.6,cool:9,kill:.3},
+ diedizzy:{at:[.4,2.6],him:[0,1],s:'chase',secs:4.6,safe:1,kill:1.9},
+ idle:{at:[.6,2.5],him:[0,1],s:'chase',secs:2,cool:9}};
+export const setup=p=>p.evaluate(()=>{VISTA.hold();const F=FIGHT;window.L={fr(){const b=this.b,f=F.f;this.t+=1/60;F.hp=100;F.safe=99;if(b.cool&&f.state==='chase')f.cool=9;for(const k of b.blows||[])if(!this.done[k]&&this.t>=k){this.done[k]=1;const x=f.x-F.pos.x,z=f.z-F.pos.z,l=Math.hypot(x,z)||1,P=new VISTA.THREE.Vector3(f.x-x/l*.35,f.y+1.35,f.z-z/l*.35);F.him.cut(P,[x/l,.1,z/l],false,1);F.him.hurt(1,x/l,z/l)}if(b.fling&&!this.done.f&&this.t>=b.fling){this.done.f=1;F.him.thrown({from:F.pos,k:.7})}if(b.kill&&!this.done.k&&this.t>=b.kill){this.done.k=1;const x=f.x-F.pos.x,z=f.z-F.pos.z,l=Math.hypot(x,z)||1,P=new VISTA.THREE.Vector3(f.x-x/l*.35,f.y+1.35,f.z-z/l*.35);F.him.cut(P,[x/l,.1,z/l],true,1);F.him.hurt(1e4,x/l,z/l)}
+   if(this.near){const n=this.near,S=Math.sin(this.a0),C=Math.cos(this.a0),q=F.him.body.sockets.chest.getWorldPosition(new VISTA.THREE.Vector3());this.c??=q.clone();this.c.lerp(q,.12);const c=this.c;VISTA.rig.view({pos:[c.x+C*n[0]+S*n[2],f.y+n[1],c.z-S*n[0]+C*n[2]],target:[c.x,f.y+1.05,c.z],fov:36})}VISTA.frames(1,1/60)},
+  begin(b,near){this.b=b;this.near=null;this.c=null;this.t=0;this.done={};VISTA.rig.mode='game';F.told={met:1};F.reset(F.spots.again);F.auto=()=>[0,0];const f=F.f,y=(x,z)=>F.arena.y(x,z);Object.assign(f,{x:b.him[0],z:b.him[1],y:y(...b.him)??0,hp:b.hp||360});F.pos.set(b.at[0],y(...b.at)??0,b.at[1]);f.face=b.face??Math.atan2(b.at[0]-b.him[0],b.at[1]-b.him[1]);F.face=F.turn=f.face+Math.PI;f.crack=1-f.hp/360;
+   if(b.s!=='sleep'){f.state='idle0';F.him.act('idle',{loop:true,fade:0});f.cool=9;for(let i=0;i<50;i++){f.state='alert';f.st=0;F.hp=100;F.safe=99;VISTA.frames(1,1/60)}F.him.go(b.s);f.cool=0;f.clip='idle'}else{for(let i=0;i<50;i++){f.state='nap';VISTA.frames(1,1/60)}f.state='sleep'}this.a0=f.face;this.near=near;this.t=0}}});
+if(import.meta.url===pathToFileURL(process.argv[1]).href){
+const A=process.argv.slice(2),o={every:5,size:'1280x960',out:'.'};for(let i=0;i<A.length;i+=2)o[A[i].slice(2)]=A[i+1];mkdirSync(o.out,{recursive:true});const near=o.near?(o.near==='1'?[3.6,1.7,3.4]:o.near.split(',').map(Number)):null,only=o.only?.split(',');
+const g=await open({page:'gpu-fight.html',query:'enemy='+(o.foe||'bellwraith')+'&bag=0',size:o.feet?'480x270':o.size,tier:o.feet?'Low':o.tier||'High',limit:88,cut:900,before:async p=>{if(o.over)await p.route('**/vista/**',q=>{const f=o.over+decodeURIComponent(new URL(q.request().url()).pathname);return existsSync(f)&&/\.(js|wgsl)$/.test(f)?q.fulfill({body:readFileSync(f),contentType:f.endsWith('js')?'text/javascript':'text/plain'}):q.continue()})}});
+try{const {p}=g;await p.waitForFunction(()=>window.FIGHT?.ready&&window.ARMS,null,{timeout:40000});await setup(p);
+ for(const [k,b] of Object.entries(S)){if(only&&!only.includes(k))continue;if(o.at){const [x,z,X,Z]=o.at.split(',').map(Number);b.him=[x,z];b.at=[X,Z]}await p.evaluate(([b,n])=>L.begin(b,n),[b,near]);
+  if(o.feet){const r=await p.evaluate(b=>{const F=FIGHT,B=F.him.body,J=B.b,V=()=>new VISTA.THREE.Vector3(),N=['LeftToeBase','RightToeBase','Hips','Spine2','RightHand','LeftHand'],was={},vel={},out={slide:0,slideMax:0,where:'',pops:[]};let last=F.f.state;for(let i=0;i<b.secs*60;i++){L.fr();for(const n of N){const q=J[n].getWorldPosition(V()),w=was[n];if(w){const v=q.clone().sub(w).multiplyScalar(60);was[n]=q;const a0=vel[n]?v.distanceTo(vel[n]):0;vel[n]=v;if(a0>1.6)out.pops.push([+a0.toFixed(1),n,L.t.toFixed(2),F.f.state,B.name].join(' '));if(/Toe/.test(n)&&q.y-F.f.y<(J[n].low=Math.min(J[n].low??9,q.y-F.f.y))+.025&&w.y-F.f.y<J[n].low+.025){const s=Math.hypot(v.x,v.z);if(s>3)continue;/* a foot that comes down is still in the air */out.slide+=s/60;if(s>out.slideMax){out.slideMax=s;out.where=L.t.toFixed(2)+' '+F.f.state+' '+B.name}}}else was[n]=q}}out.met=B.met;out.pops=out.pops.sort((a,b)=>parseFloat(b)-parseFloat(a)).slice(0,6);return out},b);console.log(k.padEnd(9),'slid',r.slide.toFixed(2),'m, fastest',r.slideMax.toFixed(2),'m/s at',r.where,'| iron to bronze',(r.met*1000||0).toFixed(1)+' mm','| torn m/s in a frame:',r.pops.join(' ; '));process.emit('director:test-active');continue}
+  const n=Math.floor(b.secs*60/o.every);for(let i=0;i<n;i++){const s=await p.evaluate(async e=>{for(let i=0;i<e;i++)L.fr();await VISTA.g.d.queue.onSubmittedWorkDone();return L.t.toFixed(2)+'-'+FIGHT.f.state},+o.every);await p.screenshot({path:`${o.out}/${k}-${String(i).padStart(3,'0')}-${s}.jpg`,type:'jpeg',quality:88});if(i%5===0)process.emit('director:test-active')}console.log(k,n)}
+ console.log('said',g.said.length)}catch(e){console.log('FAIL',String(e.message).slice(0,700))}finally{await g.end()}}

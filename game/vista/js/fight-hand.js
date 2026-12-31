@@ -14,7 +14,7 @@ export const look={hand:{color:[.30,.62,.075],full:8.5,range:8.5}};
 
 /* ---- its body and the light in the bottle ---- */
 export async function cast({ctx,place}){if(place.home){Object.assign(HOME,place.home);stage.spots=place.spots;stage.closed=true}const h=stage.enemy=await createBottledHand({assets:ctx.assets});stage.real.enemy=true;stage.size=1;clutch(h);const l=look.hand;return[{...h.lamp,color:[...l.color],power:1e-3,full:1,range:l.range,radius:.16,shadow:true,near:.05,each:1,air:true,fight:'foe'}]}
-export const enter=w=>{const h=stage.enemy;h.enter(w);prime(w,h.root);/* the light burns inside the glass and is not shut in by it */for(const m of [h.shade,h.eye,h.crack])if(m&&h.live)m.userData.lamp=h.live.i};
+export const enter=w=>{const h=stage.enemy;h.enter(w);prime(w,h.root);/* the light burns inside the glass and is not shut in by it */for(const m of [h.shade,h.eye,h.crack])if(m&&h.live)m.userData.lamp=h.live.i;if(h.crack)h.crack.userData.soon=true/* world.js: shaders */};
 // where there is no stone under a nail it takes hold of the edge instead of standing in the air
 const clutch=h=>{const want=h.want.bind(h);h.stone=null;h.want=(i,out,...a)=>{want(i,out,...a);const A=h.stone,P=h.root.position;if(!A||A.y(out.x,out.z)!==null||A.top(out.x,out.z)>P.y-.4)return out;const X=out.x,Z=out.z;for(let k=.95;k>.2;k-=.05){const x=P.x+(X-P.x)*k,z=P.z+(Z-P.z)*k,y=A.y(x,z);if(y===null)continue;out.set(x+(X-P.x)*.03,y-.05,z+(Z-P.z)*.03);break}return out}};
 
@@ -97,7 +97,7 @@ export class Mind extends Foe{
   else if(S==='leap'){if(rest>=-1e-6)this.land(Math.max(0,rest))}
   else if(S==='grip'){if(F.state!=='held')this.to('stuck','stuck',{len:W.stuck});else if(rest>=-1e-6)this.throwHim(Math.max(0,rest))}
   else if(S==='back'){if(rest>=-1e-6){this.to('creep','idle');f.restT=.25;f.goal=null;f.vx=f.vz=0}}
-  else if(S==='stuck'&&rest>=-1e-6){this.to('creep','recover');f.cool=this.fury?W.coolFury:W.cool;f.twice=f.quick=false;f.goal=null;f.restT=0;this.snd.cue('tap',{g:1.2});this.snd.cue('step',{g:1.3});this.eachNail(q=>this.chips(q,5))}}
+  else if(S==='stuck'&&rest>=-1e-6){this.to('creep','recover');f.cool=this.fury?W.coolFury:W.cool;f.twice=f.quick=false;f.goal=null;f.restT=0;this.snd.cue('tap',{g:1.2});this.snd.cue('step',{g:1.3});this.eachNail(q=>this.nailchips(q,5))}}
  // the next burst: to one side of you, or round whatever is in the way
  plan(gone,d,low){const f=this.f,p=this.pos,A=this.arena,path=(x,z)=>{const r=A.path(f.x,f.z,x,z);return r&&[r[0],r[1]]};f.burstT=.28+R()*.30;f.goal=null;if(gone){f.goal=this.way(f.x,f.z,HOME[0],HOME[1])?[HOME[0],HOME[1]]:path(HOME[0],HOME[1])||[HOME[0],HOME[1]];f.burstT=1.2;return}
   if(!this.way(f.x,f.z,p.x,p.z)||d>8||low){f.goal=path(p.x,p.z);if(f.goal)return}
@@ -138,7 +138,7 @@ export class Mind extends Foe{
   else if(n==='stands_up'){this.snd.cue('tap',{g:1.1});this.splash(8);this.beat=.8}
   else if(n==='squeezes'){this.beat=1;this.jolt(Math.sin(f.face),Math.cos(f.face),3.5);this.fx.cam.shake=Math.max(this.fx.cam.shake,.42)}
   else if(n==='pulls'){this.snd.cue('pull');this.jolt(Math.sin(f.face),Math.cos(f.face),5)}
-  else if(n==='tugs'){const i=e.t>.6?1:0;this.snd.cue('pull',{g:.75+i*.2,pick:i});this.snd.cue('slosh',{g:.7});this.beat=.7;this.eachNail(q=>this.chips(q,3));this.fx.cam.shake=Math.max(this.fx.cam.shake,.25*this.near())}
+  else if(n==='tugs'){const i=e.t>.6?1:0;this.snd.cue('pull',{g:.75+i*.2,pick:i});this.snd.cue('slosh',{g:.7});this.beat=.7;this.eachNail(q=>this.nailchips(q,3));this.fx.cam.shake=Math.max(this.fx.cam.shake,.25*this.near())}
   else if(n==='bottle_breaks')this.showSmash(q);
   else if(n==='body_lands'){this.snd.cue('clamp',{at});if(!f.under){this.fx.cam.shake=Math.max(this.fx.cam.shake,.6*this.near());for(let i=0;i<12;i++)this.puffAt(q.x+pn()*.4,q.z+pn()*.4,1)}}
   else if(n==='curls'){f.curled=0;if(!f.under)this.snd.cue('curl',{at})}}
@@ -150,20 +150,20 @@ export class Mind extends Foe{
  wind(k,R0){const f=this.f;this.fx.booms.push({x:f.x,y:f.y,z:f.z,r:.2,k,R:R0})}
  eachNail(fn){for(const n of this.body.sockets.nails)fn(n.getWorldPosition(V()))}
  // splinters of stone and snow where a nail goes in
- chips(q,n){const g=this.fx.g,y=this.fx.y(q.x,q.z,q.y);for(let i=0;i<n;i++){g.bit(q.x+pn()*.04,y+.03,q.z+pn()*.04,pn()*1.7,1.2+R()*2.6,pn()*1.7,.3+R()*.35,.006+R()*.008,2,1);g.bit(q.x+pn()*.08,y+.03,q.z+pn()*.08,pn()*1.5,.9+R()*2.1,pn()*1.5,.35+R()*.4,.0038+R()*.003,0,1.3)}}
+ nailchips(q,n){const g=this.fx.g,y=this.fx.y(q.x,q.z,q.y);for(let i=0;i<n;i++){g.bit(q.x+pn()*.04,y+.03,q.z+pn()*.04,pn()*1.7,1.2+R()*2.6,pn()*1.7,.3+R()*.35,.006+R()*.008,2,1);g.bit(q.x+pn()*.08,y+.03,q.z+pn()*.08,pn()*1.5,.9+R()*2.1,pn()*1.5,.35+R()*.4,.0038+R()*.003,0,1.3)}}
  puffAt(x,z,k=1,vx=0,vz=0){const y=this.fx.y(x,z);if(y!==null)this.fx.g.puff(x,y+.07,z,vx+pn()*k,.25+R()*.6*k,vz+pn()*k,.45+R()*.55,.12+R()*.17,.34)}
  splash(n){const f=this.f;for(let i=0;i<n;i++){const a=R()*TAU,x=f.x+Math.sin(a)*.6,z=f.z+Math.cos(a)*.6;this.puffAt(x,z,.6,Math.sin(a)*1.9,Math.cos(a)*1.9);const y=this.fx.y(x,z);if(y!==null)for(let k=0;k<5;k++)this.fx.g.bit(x,y+.04,z,Math.sin(a)*(1+R()*2.4),.8+R()*2.2,Math.cos(a)*(1+R()*2.4),.35+R()*.4,.004+R()*.003,k%4?0:2,1.2)}}
  // glass, and drops of what is behind it
  shards(n,v,x=0,z=0){const c=this.body.sockets.bottle.getWorldPosition(V()),g=this.fx.g,l=Math.hypot(x,z)||1;x/=l;z/=l;for(let i=0;i<n*3;i++){const a=R()*TAU;g.bit(c.x+Math.sin(a)*.38,c.y+pn()*.3,c.z+Math.cos(a)*.38,x*2.2+Math.sin(a)*v*2.6,1+R()*v*3.4,z*2.2+Math.cos(a)*v*2.6,.6+R()*.7,.005+R()*.009,0,2)}}
  // one nail comes down: stone cracks, the snow jumps, a ring of its light runs out to where it looks, and there the snow jumps as well
- showTap(n,q){const f=this.f,X=this.fx,g=X.g,k=n/5,y=X.y(q.x,q.z,f.y);this.beat=.75+.18*n;this.chips(q,5+n*2);for(let i=0;i<2;i++)this.puffAt(q.x,q.z,.8);for(let i=0;i<4+n;i++)g.bit(q.x,y+.02,q.z,pn()*3,1+R()*2.4,pn()*3,.12+R()*.16,.0022,1,.7);
+ showTap(n,q){const f=this.f,X=this.fx,g=X.g,k=n/5,y=X.y(q.x,q.z,f.y);this.beat=.75+.18*n;this.nailchips(q,5+n*2);for(let i=0;i<2;i++)this.puffAt(q.x,q.z,.8);for(let i=0;i<4+n;i++)g.bit(q.x,y+.02,q.z,pn()*3,1+R()*2.4,pn()*3,.12+R()*.16,.0022,1,.7);
   X.pulse(q.x,y,q.z,Math.min(7,Math.max(2.4,Math.hypot(f.seen[0]-q.x,f.seen[1]-q.z)+.6)),.36+.28*k);this.world.trail?.press(q.x,q.z,.17,.8);this.jolt(0,1,1.5+n*.8);X.cam.shake=Math.max(X.cam.shake,(.16+.07*n)*this.near());X.booms.push({x:f.x,y:f.y,z:f.z,r:.2,k:.07+.04*n,R:7});
   const [mx,mz]=this.landing();for(let i=0;i<14+n*5;i++){const a=R()*TAU,x=mx+Math.sin(a)*W.grab,z=mz+Math.cos(a)*W.grab,y=X.y(x,z);if(y!==null)g.bit(x,y+.02,z,pn()*.4,.8+R()*(.8+.35*n),pn()*.4,.22+R()*.25,.0036+R()*.002,0,1.5)}}
- showFoot(q,k){if(R()<.4)this.chips(q,1);if(R()<k*1.2)this.puffAt(q.x,q.z,.5);this.world.trail?.press(q.x,q.z,.13,.7)}
+ showFoot(q,k){if(R()<.4)this.nailchips(q,1);if(R()<k*1.2)this.puffAt(q.x,q.z,.5);this.world.trail?.press(q.x,q.z,.13,.7)}
  showLeap(){const f=this.f;this.splash(14);this.jolt(Math.sin(f.face),Math.cos(f.face),4);this.wind(.3,8)}
  // five nails and the weight behind them go into the stone
- showLand(){const f=this.f,X=this.fx,n=this.near();X.split(f.x,this.arena.y(f.x,f.z)??f.y,f.z);this.splash(24);this.jolt(0,1,11);X.cam.shake=Math.max(X.cam.shake,.95*n);X.cam.fv-=11*n;this.wind(.55,11);this.beat=1.1;for(let i=0;i<5;i++){const a=i/5*TAU+f.face,x=f.x+Math.sin(a)*.62,z=f.z+Math.cos(a)*.62;this.chips(V(x,f.y,z),7);if(X.y(x,z)!==null)this.world.trail?.press(x,z,.26,.9)}this.world.trail?.press(f.x,f.z,.5,.55)}
- showStuck(){this.eachNail(q=>this.chips(q,4))}
+ showLand(){const f=this.f,X=this.fx,n=this.near();X.split(f.x,this.arena.y(f.x,f.z)??f.y,f.z);this.splash(24);this.jolt(0,1,11);X.cam.shake=Math.max(X.cam.shake,.95*n);X.cam.fv-=11*n;this.wind(.55,11);this.beat=1.1;for(let i=0;i<5;i++){const a=i/5*TAU+f.face,x=f.x+Math.sin(a)*.62,z=f.z+Math.cos(a)*.62;this.nailchips(V(x,f.y,z),7);if(X.y(x,z)!==null)this.world.trail?.press(x,z,.26,.9)}this.world.trail?.press(f.x,f.z,.5,.55)}
+ showStuck(){this.eachNail(q=>this.nailchips(q,4))}
  showThrow(s,c){const f=this.f,p=this.pos,X=this.fx;this.jolt(s,c,12);X.cam.shake=Math.max(X.cam.shake,.7);this.wind(.4,9);this.beat=1.2;for(let i=0;i<10;i++)this.puffAt(p.x+pn()*.3,p.z+pn()*.3,.7,s*3,c*3);void f}
  // the bottle: glass everywhere, and what was in it runs out over the stone and boils the snow away
  showSmash(q){const f=this.f,X=this.fx,g=X.g,n=this.near();this.snd.cue('smash',{at:[q.x,q.z],g:1.35,w:.15,far:14,vary:.01});this.snd.cue('slosh',{at:[q.x,q.z],g:1.3});this.beat=2.6;X.cam.shake=Math.max(X.cam.shake,.9*n);X.cam.fv-=14*n;this.shards(60,1.5);this.note('smash',{y:+q.y.toFixed(1)});if(f.over){this.body.wet.visible=false;/* out over the drop: all of it rains down into the dark, and nothing is left on the stone */for(let i=0;i<150;i++){const a=R()*TAU,v=R()*3.4;g.bit(q.x+pn()*.2,q.y+pn()*.2,q.z+pn()*.2,Math.sin(a)*v,R()*4,Math.cos(a)*v,1.2+R()*1.6,.007+R()*.011,0,2)}return}
