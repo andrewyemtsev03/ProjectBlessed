@@ -89,5 +89,8 @@ A new pair is a line in `MOVES`, one in `NEXT`, its keys in `combo-keys.mjs` (`g
 | `flow-look.mjs` | `<picture.jpg>`: how hot the blades are at links 1, 4, 7, 10, 13 and after |
 | `flow-film.mjs` | `<folder> <dead or serpent> [seconds] [--weapon longsword --gap .3]`, then `<folder> --join`: film and sheet from the game camera |
 
+## Over the brink (31 December 2026)
+`fall-keys.mjs` + `make.mjs --fall` write `game/vista/assets/hero/fall.json`; `game/vista/js/hero-fall.js` plays it (`fall`, `fall_back`: thrown backwards; `_two`: one hilt in both hands). New in the keys: `tilt` turns all of him in the air, the fifth number of a foot lets its toes hang, `every: 4` keeps 30 moments a second. `fallfilm.mjs` shows it (`--close 2 --hour 12` to see the body, `--jump 1` for pops and the end, `--foe wheel` for the Wheel's rush). `lip.mjs` counts which of his own rolls go over the open lip: only one steered within 35 degrees of straight out that would carry him .9 m past the edge (`fight.js` `leaves`). Blows are as they were. Sheet: `design/rolls/hero-fall.jpg`.
+
 ## The edge (31 December 2026)
 `edge.mjs` (a bot fights at the bridge's rail for two minutes with one weapon set and counts the falls; `--old` for the code before), `edge-keys.mjs` (the same with real keys, 50 s), `edgefilm.mjs` (film or sheet), and `rail`, `fall` in `tools/vista/fight/test.mjs`. Every fall was a roll: `fight.js` `leaves` let any roll with enough way in it cross the edge. Now `Arena.railed` stops it where a chain of the place hangs (`place.rails`, `[x0,z0,x1,z1]`) or where the map of heights ends, and `leaves` where no key was held. Open brink left on the shrine: the lip of the landing below the alcove (x -8 to -5, z 1 to 1.5). All other places are closed.
