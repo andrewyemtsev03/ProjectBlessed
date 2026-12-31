@@ -9,7 +9,7 @@ window.SCENES={
  stand:{n:1,len:60,async make(Y){Y.A[0].put(Y.O[0],Y.O[1],90,'stand')},scene(){},cam(){return null}},
  // at home: on the beach, in the water, out of it; then on dry sand
  life:{n:5,len:58,async make(Y){const A=Y.A,h=this.h=lead();this.Y=Y;Y.water=1.0;Y.hero(24,9,-90);const [a,b,c,d,e]=A;
-   a.put(15.4,15.0,-138,'bask');b.put(19.2,6.6,-160,'bask');c.put(20.6,-.5,-20,'bask');d.put(8.2,3.2,62,'float');e.put(5.2,10.8,100,'float');
+   a.put(15.4,15.0,-138,'bask');b.put(19.2,6.6,-160,'bask');c.put(22.3,2.0,-52,'bask');d.put(8.2,3.2,62,'float');e.put(5.2,10.8,100,'float');
    e.go(function*(){yield*this.wait(12.4);yield*this.way(12.5,10.6,2.4,{clip:'swim'});this.play('float')});
    this.go=at([
     [14.6,()=>{e.put(-9,9.5,95,'swim');e.go(function*(){yield*this.way(10.5,5.6,5.5,{clip:'swim',near:.6,ease:3});yield*this.wait(.25);yield*this.say('sink',3)})}],
@@ -34,8 +34,8 @@ window.SCENES={
     [7.2,()=>{place(0,0,-90,-3.5,0,90);a.go(snaps(0,0,true))}],[8.3,()=>{h.to=[X(-.2),Z(.1)];h.v=.5}],[10.0,()=>h.roll(1,-.2)],
     /* out of a crouch, along one line */[12.2,()=>{place(0,.2,-90,-6.2,-.2,88);a.go(function*(){yield*this.wait(.4);yield*this.blow('surge',H());this.play('stand')})}],[13.3,()=>h.roll(.15,1)],
     [16.4,()=>{place(.3,3.2,-120,-6.2,0,90);a.harmless=true;a.go(function*(){yield*this.wait(.4);yield*this.blow('surge',{x:X(1),z:Z(0)});this.play('stand')})}],
-    /* whoever stands behind it */[20.2,()=>{a.harmless=false;place(-2.7,.3,95,.2,0,90);a.go(function*(){yield*this.wait(.5);yield*this.blow('slap',H());this.play('stand');yield*this.turnTo(this.to(H().x,H().z),1.4)})}],
-    [23.9,()=>{place(-2.8,-.2,90,0,0,90);a.go(function*(){yield*this.wait(.3);yield*this.blow('slap',H());this.play('stand')})}],
+    /* whoever stands behind it */[20.2,()=>{a.harmless=false;place(-2.75,1.15,70,.2,0,90);a.go(function*(){yield*this.wait(.5);yield*this.blow('slap',H());this.play('stand');yield*this.turnTo(this.to(H().x,H().z),1.4)})}],
+    [23.9,()=>{place(-2.85,1.1,68,0,0,90);a.go(function*(){yield*this.wait(.3);yield*this.blow('slap',H());this.play('stand')})}],
     /* the sword */[27,()=>place(0,.2,-125,-1.9,-1.25,90)],strike(27.7,'shoved'),strike(29.2,'shoved'),strike(31.0,'toppled',function*(){this.play('stand');yield*this.turnTo(this.to(H().x,H().z),1.3)}),
     [34.9,()=>place(0,.2,-125,-1.9,-1.25,90)],strike(35.5,'die'),
     [39.2,()=>{a.hp=170;place(3.4,.8,-100,-2.6,.1,90)}],[39.6,()=>{a.hp=0;a.play('die',{side:-1})}],
