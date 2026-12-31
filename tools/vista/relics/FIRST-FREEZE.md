@@ -18,6 +18,8 @@ It was one picture of 105 to 180 ms, about 0.3 s after the first use of The Stil
 | six frozen | 0.61 | 0.45 | 0.38 |
 | two burst, four still frozen | 0.51 | 0.51 | 0.43 |
 
+Since the shatter was made anew (crack, heavier pieces, 32 puffs; 2304x1296 inside, card 0 % before), `--many 6 --at six`, six struck at once, .10 / .25 / .60 s after the blow: High .69 / .56 / .55 ms (the old shatter .49 / .51 / .50), Medium .58 / .54 / .55. No picture over 25 ms at the first shatter: the crack and the pieces are drawn once, unseen, with the rest.
+
 The jet went from .50 to .37 (light asked at every other step, away from the eye), the marks on the ground from .17 to .07 (they were drawn over the whole screen, now only over the piece where they lie), the cold air laid over the picture is cut to its piece too. The pass `shadows` jumps by .25 from run to run and is not the frost's; in the last line it hides the gain (its frost passes alone: .55 before, .45 now).
 
 An older figure said the picture rises 2.4 ms while he breathes. That compared two different moments of a fight; with the moment held, nothing but the frost's own passes and `flames` (where the cold air, the needles and the puffs are drawn) grows.

@@ -173,6 +173,8 @@ Made by Marek for Project Blessed from the recordings below, all CC0 1.0 (public
 
 `weapon/pistol0-2` (the Cinder Maw fires) and `weapon/pistolset0-2` (it is loaded again) are mixed by `tools/vista/weapons/pistol-sound.mjs`; both items carry the CC0 mark (licence field read 2026-12-29).
 
+`weapon/fatesnap0-2` (the thread of the Fate gun is cut) are made by `tools/vista/weapons/fate-gun/snap.py` out of filtered noise: no recording, nothing that rings.
+
 ## The shrine chest (`chest/`)
 
 | Recording | Used in | From | Item |
