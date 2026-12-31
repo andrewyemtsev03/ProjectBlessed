@@ -1,6 +1,6 @@
 //#use common
 // The broken ground of the stomp (relic-stomp.js), straight into the five pictures of the G-buffer: slabs with the very ground they were cut out of on top and torn earth on their sides, the hole they came from, and the loose bed under them.
-@bind var<uniform> A:array<vec4f,5>;// his foot: x,y,z, seconds since | turn: cos, sin; metres of the map; how much of all this is there (1; at the end it goes grain by grain) | how freshly torn, how much dust lies on it, -, - | the tone of torn earth in this place
+@bind var<uniform> A:array<vec4f,5>;// his foot: x,y,z, seconds since | turn: cos, sin; metres of the map; how much of all this is there (1; at the end it goes grain by grain) | how freshly torn, how much dust lies on it, -, - | the tone of torn earth in this place, 1: by day
 @bindU var tM:texture_2d<f32>;// a row for each slab: its matrix now (three rows of four), a frame ago, and how far it is off its place
 @bind var tC:texture_2d<f32>;// the ground from above as it was: colour, roughness
 @bind var tN:texture_2d<f32>;// its normal, what kind of surface, metal
@@ -22,6 +22,7 @@ fn high(u:vec2f)->f32{let s=vec2f(textureDimensions(tH));let q=clamp(u*s-.5,vec2
  o.p=F.uVP*vec4f(w,1.);o.a=F.uVPn*vec4f(w,1.);o.b=F.uPVPn*vec4f(wb,1.);o.w=w;o.r=vec3f(u,-v.p.y);o.e=vec4f(v.q.z,v.q.w,g,select(1.,w.y-y1,v.n.w>.5));o.n=turn(m,vec3f(v.n.x,0.,v.n.z));o.k=vec2f(v.n.w,f32(id));return o;}
 // Keep the bed below the same slope as the slabs, including on the downhill side of the rim.
 @vertex fn vsB(@location(0) p:vec4f,@location(1) q:vec4f)->O{var o:O;let h=high((p.xz-A[0].xz)/A[1].z+.5);let w=p.xyz+vec3f(0.,h,0.);o.p=F.uVP*vec4f(w,1.);o.a=F.uVPn*vec4f(w,1.);o.b=F.uPVPn*vec4f(w.x,p.w+h,w.z,1.);o.w=w;o.r=vec3f(0.,0.,1.);o.e=vec4f(1.,q.xy,1.);o.n=vec3f(0.,1.,0.);o.k=vec2f(2.,0.);o.s=1.-smoothstep(.004,.02,q.x);return o;}
+/* a slab that lies where it lay is lit like the ground round it: only what is tilted or lifted needs more */fn raised(o:O)->f32{if(o.k.x>.5){return 1.;}let up=normalize(turn(row(i32(o.k.y+.5),0),vec3f(0.,1.,0.)));return .55*max(smoothstep(.01,.12,1.-up.y),smoothstep(.12,.7,textureLoad(tM,vec2i(1,i32(o.k.y+.5)),0).w));}
 struct G{@location(0) a:vec4f,@location(1) b:vec4f,@location(2) c:vec4f,@location(3) d:vec4f,@location(4) e:vec4f}
 // a normal out of a picture laid over any surface
 fn bump(N:vec3f,e1:vec3f,e2:vec3f,u1:vec2f,u2:vec2f,t:vec2f)->vec3f{let r1=cross(e2,N);let r2=cross(N,e1);let T=r1*u1.x+r2*u2.x;let B=r1*u1.y+r2*u2.y;let iv=inverseSqrt(max(max(dot(T,T),dot(B,B)),1e-20));return normalize(N+(T*t.x+B*t.y)*iv);}
@@ -35,4 +36,4 @@ fn bump(N:vec3f,e1:vec3f,e2:vec3f,u1:vec2f,u2:vec2f,t:vec2f)->vec3f{let r1=cross
  else if(o.k.x<1.5){/* broken through: how far this side stands out over its neighbour is what gets light */al=E.rgb*E.rgb*A[3].rgb*mix(.70,1.2,big.r)*mix(.45,1.35,smoothstep(.25,.75,En.z));let f=smoothstep(.10,.0,o.r.z-(En.z-.5)*.10);al=mix(al,C.rgb*C.rgb*.75,f*.8);var n=normalize(mix(gn,normalize(o.n+vec3f(0.,.10,0.)),.45));if(dot(n,V)<.0){n=gn;}N=bump(n,e1,e2,s1,s2,(En.xy*2.-1.)*2.6);al*=1.3;let deep=smoothstep(.03,-.55,o.e.w);ao=mix(1.,.16,deep)*mix(.35,1.,smoothstep(.15,.65,En.z));al*=mix(1.,.38,deep);}
  else{al=L.rgb*L.rgb*A[3].rgb*.70;N=bump(normalize(mix(gn,vec3f(0.,1.,0.),.4)),e1,e2,l1,l2,(Ln.xy*2.-1.)*1.4);ao=.34*mix(.6,1.,Ln.z);al*=.62;}
  /* the ring burns low: the deeper a spot lies the less of it gets down there */al*=mix(1.,.72,smoothstep(.25,1.75,pit));ao*=mix(1.,.72,smoothstep(.2,1.7,pit));
- if(dot(N,V)<.03){N=normalize(N+V*(.03-dot(N,V)));}let e=octE(N);let we=select(e,octE(wet.xyz),wet.w>.004);return G(vec4f(sqrt(clamp(al,vec3f(0.),vec3f(1.))),me),vec4f(e,ro,fl),vec4f((o.a.xy/o.a.w-o.b.xy/o.b.w)*vec2f(.5,-.5),ao,0.),vec4f(0.),vec4f(we*.5+.5,wr,wet.w));}
+ let fill=raised(o);if(dot(N,V)<.03){N=normalize(N+V*(.03-dot(N,V)));}let e=octE(N);let we=select(e,octE(wet.xyz),wet.w>.004);return G(vec4f(sqrt(clamp(al,vec3f(0.),vec3f(1.))),me),vec4f(e,ro,fl),vec4f((o.a.xy/o.a.w-o.b.xy/o.b.w)*vec2f(.5,-.5),ao,0.),/* by day what is thrown back from sky and walls reaches the torn sides as well: they stood in the shade as black as holes */vec4f(al*(F.uSkyH*.22+vec3f(.26,.13,.07))*A[3].w*fill,0.),vec4f(we*.5+.5,wr,wet.w));}

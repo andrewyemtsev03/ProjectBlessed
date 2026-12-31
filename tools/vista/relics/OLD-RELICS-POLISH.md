@@ -10,7 +10,8 @@ Played with real keys (`old-relics.mjs`, demo bag, Q) from the game camera, Medi
 | 2 | The first Stomp of a fight stood still for 293 to 490 ms (shrine) | 20 ms. The cause was not the relic: `world.shaders()` built every material without a depth buffer, so all of that work was thrown away and done again at first sight. One line in `gpu/world.js` |
 | 3 | Hardly any dust | Thick, lit by the lamps or the sun, gone with the hole |
 | 4 | The curtain of soil looked like dark bushes | Grainy, uneven, leaning different ways |
-| 5 | Clods pure black | Colour of the place's earth. Those in full shadow in the court are still very dark |
+| 5 | Clods pure black | Colour of the place's earth. By day the torn sides also get what sky and walls throw back: in the court's shade they stood as black as holes |
+| 6 | In the choir one saw next to nothing of it on the black floor | Pale lime dust that takes the candles' light, a lighter curtain, the broken ring reads |
 
 ## The Hanged Man's Hand
 
@@ -27,5 +28,5 @@ Played with real keys (`old-relics.mjs`, demo bag, Q) from the game camera, Medi
 ## Left
 
 - Ossuary: the first blow that lands there, from anything, costs one picture of some 45 ms: a material of that enemy that is hidden while loading.
-- In the choir the Stomp is hard to see on the black floor.
-- `gpu/bone-wear.js` `ahead()` and `js/chain-fx.js` call `compileAsync` too and probably waste it for the same reason as Stomp 2 (`r.depth` has to be true while it is called). Not looked into.
+- The small waves of the black water came again every half metre, like tiles, seen from above. Turned and bent outside the field; in the court a trace of it is left where the water lies calm.
+- `gpu/bone-wear.js` `ahead()` calls `compileAsync` without `r.depth` as well and probably wastes it for the same reason as Stomp 2. Not measured. (`js/chain-fx.js`: mended by Sten. `js/unique/harvester-spirit.js`: mended here.)

@@ -4,7 +4,7 @@
 import {open} from '../gpu/lib.mjs';import {RELIC} from '../controls.mjs';import {mkdirSync,writeFileSync} from 'node:fs';
 const A=process.argv.slice(2),arg=(k,d)=>{const i=A.indexOf('--'+k);return i<0?d:A[i+1]},[id,enemy]=A,out=arg('out',''),film=+arg('film',0),secs=+arg('secs',id==='stomp'?11.2:9),view=arg('view','game'),real=A.includes('--real'),far=+arg('far',6),hold=arg('hold','');
 const at=(arg('at','')||(id==='stomp'?'.1,.35,.55,.62,.72,.8,.9,1.05,1.3,1.6,2.2,4,7,8.5,10.4,11.2':'.1,.3,.42,.55,.8,1.1,1.4,1.7,2.1,2.8,3.6,4.6,5.4,6.2,7,8.5')).split(',').map(Number);if(out)mkdirSync(out,{recursive:true});
-const g=await open({page:'gpu-fight.html',query:`demo=1&enemy=${enemy}&rate=0`,size:arg('size','1280x720'),tier:arg('tier','Medium'),limit:+(process.env.TEST_LIMIT||88),code:1}),{p}=g;
+const g=await open({page:'gpu-fight.html',query:`demo=1&enemy=${enemy}&rate=0`,size:arg('size','1280x720'),tier:arg('tier','Medium'),limit:+(process.env.TEST_LIMIT||70),code:1}),{p}=g;
 try{await p.waitForFunction(()=>window.FIGHT?.ready&&window.ARMS?.bag?.restored,null,{timeout:50000});await p.addStyleTag({content:'#foes,#prof,#panel,#fight .tag,#hookwords{display:none!important}'});
  const where=await p.evaluate(async({id,hold,far,view,real})=>{const F=FIGHT,V=VISTA,B=ARMS.bag;if(!real)V.hold();let s=5;const r0=Math.random;if(!real)Math.random=()=>(s=(s*16807)%2147483647)/2147483647;void r0;
   if(hold){for(const h of ['l','r'])if(B.worn(h))B.stow(h);for(let i=0;i<60;i++){const c=B.cells().findIndex(t=>t?.id===hold);if(c<0||B.equip(c,'r').ok)break;await new Promise(z=>setTimeout(z,50))}}
