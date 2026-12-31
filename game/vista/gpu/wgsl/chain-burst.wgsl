@@ -5,7 +5,7 @@
 //   2 the thud    the crown alone, of snow and dust: somebody heavy has come down
 // Nothing is simulated: where the gas is follows from how old it is.
 struct Burst{o:vec4f,d:vec4f,r:vec4f,w:vec4f,a:vec4f,b:vec4f}
-// where on the ground, seconds since | sine and cosine of his way, how high the gun was (the lane: seconds until it is all opened), its own number | how far it goes, how long it lasts, kind, element | the lane: how far he has come in it, -, how strong, 1 = by day | the box it is in, near and far corner
+// where on the ground, seconds since | sine and cosine of his way, how high the gun was (the lane: seconds until it is all opened), its own number | how far it goes, how long it lasts, kind, element | the lane: how far he has come in it; red of the dust or snow of this place, how strong, 1 = by day | the box it is in, near and far corner; w: green and blue of that dust
 @bind var<uniform> A:Burst;
 @bind var<uniform> CH:array<vec4f,32>;// the colours of each element, eight of them: 0 core, 1 hot, 2 body, 3 deep, 4 edge, 5 smoke, 6 soot, 7 afterglow (js/maw-fx.js: CHAOS)
 fn turn(v:vec3f)->vec3f{return vec3f(v.x*A.d.x+v.z*A.d.y,v.y,v.x*A.d.y-v.z*A.d.x);}
@@ -21,7 +21,7 @@ fn fate()->bool{return A.r.w>2.5&&A.r.w<3.5;}
 fn sheen(h:f32)->vec3f{if(!fate()){return vec3f(1.);}var c=array<vec3f,3>(vec3f(1.22,.66,.80),vec3f(.56,.88,1.34),vec3f(1.,1.04,.62));let x=fract(h)*3.;let i=u32(x);return mix(c[i%3u],c[(i+1u)%3u],smoothstep(.12,.88,fract(x)));}
 @fragment fn fs(o:O)->@location(0) vec4f{let eye=turn(F.uCam-A.o.xyz);let r=normalize(o.w-eye);let rw=turn(r);let far=linZ(textureLoad(tD,vec2i(o.p.xy/ceil(F.uOut*SMALL)*F.uRes),0))/max(dot(rw,fwd()),1e-3);let iv=1./select(r,vec3f(1e-5),abs(r)<vec3f(1e-5));let u0=(A.a.xyz-eye)*iv;let u1=(A.b.xyz-eye)*iv;let mn=min(u0,u1);let mx=max(u0,u1);let t0=max(max(mn.x,max(mn.y,mn.z)),.3);let t1=min(min(mx.x,min(mx.y,mx.z)),far);if(t1<=t0){discard;}
  let T=A.o.w;let R=A.r.x;let H=A.d.z;let kind=A.r.z;let sd=vec3f(A.d.w,A.d.w*.37,A.d.w*.71);var tr=1.;var S=vec3f(0.);let u=T/A.r.y;
- let grey=mix(vec3f(dot(o.a,vec3f(.32,.53,.15))),o.a,.12);let snow=kind>1.5;let lane=kind>.5&&kind<1.5;
+ let shone=dot(o.a,vec3f(.32,.53,.15));let grey=mix(vec3f(shone),o.a,.12)+vec3f(.045,.047,.055);/* where no lamp reaches it, it is not ink, and thins out sooner */let dim=1.-.85*smoothstep(.22,.62,u)*smoothstep(.45,.06,shone);let snow=kind>1.5;let lane=kind>.5&&kind<1.5;
  let ds=clamp((t1-t0)/58.,.024,.12);var t=t0+ds*blue(vec2i(o.p.xy),35);
  let Rf=R*(1.-exp(-(T+.012)/.070));let Rs=R*1.02*(1.-exp(-(T+.02)/.15));
  for(var i=0;i<62;i++){if(t>=t1||tr<.03){break;}let p=eye+r*t;t+=ds;
@@ -42,7 +42,7 @@ fn sheen(h:f32)->vec3f{if(!fate()){return vec3f(1.);}var c=array<vec3f,3>(vec3f(
   /* smoke, or the snow itself: a ring that rolls outward and stands up */
   let hang=select(smoothstep(.07,.20,T),smoothstep(0.,.04,T),snow);if(hang>0.){let c1=n3(vec3f(dir*.55,T*.10),sd).x;let at=Rs*(.90+c1*.9);let tube=select(.20+.42*sqrt(T),.16+.34*sqrt(T),snow);let y0=tube*.62+select(.34,.16,snow)*T;let q=vec2f(rho-at,(p.y-y0)*1.15);let e=max(smoothstep(tube*1.55,tube*.10,length(q)),.46*smoothstep(at,at*.4,rho)*smoothstep(tube*1.5,0.,p.y));
    if(e>.01){let c=p.xz-dir*T*.5;let m1=n3(vec3f(c*.26,p.y*.30-T*.09).xzy,sd).x;let m2=n3(vec3f(c*.70,p.y*.75-T*.15).xzy,sd).y;let m3=n3(vec3f(c*1.7,p.y*1.7-T*.2).xzy,sd).x;let f=e*1.35+m1*2.+m2*1.8+m3*.8-.40-sqrt(u)*.66;let d=smoothstep(0.,.75,f)*hang;
-    if(d>0.){let al=1.-exp(-d*ds*select(5.4,7.5,snow)*mix(1.,.35,sqrt(u)));let l=n3(vec3f(c*.26+vec2f(-.10,.08),p.y*.30+.12-T*.09).xzy,sd).x;let lit=mix(.14,1.3,sat(.5+(m1-l)*2.6+p.y*.35));S+=tr*al*select(grey*hue(5u)*lit+hue(2u)*.7*exp(-T*7.)*smoothstep(.35,1.05,f),grey*vec3f(.80,.84,.92)*lit,snow);tr*=1.-al;}}}
+    if(d>0.){let al=1.-exp(-d*ds*select(5.4,7.5,snow)*mix(1.,.35,sqrt(u)));let l=n3(vec3f(c*.26+vec2f(-.10,.08),p.y*.30+.12-T*.09).xzy,sd).x;let lit=mix(.14,1.3,sat(.5+(m1-l)*2.6+p.y*.35));S+=tr*al*select(grey*hue(5u)*lit+hue(2u)*.7*exp(-T*7.)*smoothstep(.35,1.05,f),grey*vec3f(A.w.y,A.a.w,A.b.w)*lit,snow);tr*=1.-al;}}}
  }
  let al=1.-tr;if(al<.004){discard;}/* it thins out before him, so that he is not lost */let c=F.uDraft.xyz+vec3f(0.,.95,0.)-F.uCam;let k=dot(c,rw);var d3=rw*k-c;d3.y-=clamp(d3.y,-.8,.8);let hide=1.-.80*(1.-smoothstep(.25,.80,length(d3)))*step(t0,k)*smoothstep(.10,.26,T);
- return vec4f(S,al)*hide*smoothstep(1.,.75,u)*A.w.z;}
+ return vec4f(S,al)*hide*smoothstep(1.,.75,u)*dim*A.w.z;}
