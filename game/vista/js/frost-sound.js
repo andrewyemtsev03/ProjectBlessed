@@ -8,7 +8,7 @@
 //   frost.clear()   the fight begins anew: all of it stops, nobody is frozen      frost.dispose()   gone for good      frost.n: how often each sound was started, frost.live: voices now
 // Loudness does not add up. What comes within one frame is gathered into one event: one main sound, larger (not louder) for three or more, and a few light pieces to its sides. What follows within a few tenths steps back (heat).
 // Files: snd/frost/, made by tools/vista/sound/frost/. Loudness is settled there.
-const SET={draw:2,rush:2,freeze:4,shatter:4,many:2,shard:4,thaw:3},FAR=12,R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const SET={draw:2,rush:2,freeze:4,shatter:4,many:2,shard:4,thaw:3},FAR=12,BREAKS=.06/* so long the crack runs through him before he flies apart (fight-dead.js: ICE) */,R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 let files=null;/* read and decoded once for a page, before there is a context: a decoded sound plays in any */
 const load=()=>files??=(async()=>{const c=new OfflineAudioContext(1,1,44100),o={};await Promise.all(Object.entries(SET).flatMap(([k,n])=>Array.from({length:n},async(_,i)=>{try{const r=await fetch(new URL(`../snd/frost/${k}${i}.wav`,import.meta.url));if(!r.ok)throw Error(r.status);o[k+i]=await c.decodeAudioData(await r.arrayBuffer())}catch(e){console.warn(`frost-sound: ${k}${i}: ${e.message}`)}})));return o})();
 export class FrostSound{
@@ -28,8 +28,8 @@ export class FrostSound{
  room(k,fall){const T=this.snd.c?.currentTime??0,o=this.heat[k],h=o?o.h*Math.exp(-(T-o.T)/fall):0;this.heat[k]={h:h+1,T};return h}
  freezes(q){const h=this.room('freeze',.12),g=1/(1+h*1.1),big=q.some(e=>e.big);this.play('freeze',q[0],{g:g*(big?1.15:1),r:big?.74:1});this.sides('freeze',q,g*.62,big&&q.length===1?1:0,big?.62:1.06)}
  shatters(q){const h=this.room('shatter',.16),g=1/(1+h*1.3),big=q.some(e=>e.big),n=q.length;if(h>1.6)return this.play('shard',q[0],{g:g*1.7});
-  if((n>2||big)&&h<.5){const c={x:0,z:0};for(const e of q){c.x+=e.x/n;c.z+=e.z/n}this.play('many',c,{g,r:big?.86:1,w:.16,vary:.02})}else this.play('shatter',q[0],{g,w:.12,r:1.06});
-  /* a hard, glassy crack on top of it, at once; then the small pieces that hop and slide over the stones, fewer and fainter. All of it breaking ice, none of it a tone */this.play('shard',q[0],{g:g*.85,r:1.55,w:.05});if(h<.5)for(let i=0;i<5;i++)if(this.live<20)this.play('shard',q[i%n],{g:g*.42*(1-i*.15),r:1.25+.55*R(),wait:.13+i*.085+R()*.06,vary:.12,w:.05});this.sides('shard',q,g*.9)}
+  if((n>2||big)&&h<.5){const c={x:0,z:0};for(const e of q){c.x+=e.x/n;c.z+=e.z/n}this.play('many',c,{g,r:big?.86:1,w:.16,vary:.02,wait:BREAKS})}else this.play('shatter',q[0],{g,w:.12,r:1.06,wait:BREAKS});
+  /* a hard, glassy crack before it, at once; then the small pieces that hop and slide over the stones, fewer and fainter. All of it breaking ice, none of it a tone */this.play('shard',q[0],{g:g*.85,r:1.55,w:.05});if(h<.5)for(let i=0;i<5;i++)if(this.live<20)this.play('shard',q[i%n],{g:g*.42*(1-i*.15),r:1.25+.55*R(),wait:BREAKS+.10+i*.085+R()*.06,vary:.12,w:.05});this.sides('shard',q,g*.9)}
  thaws(q){if(this.room('thaw',.1)<.5)this.play('thaw',q[0],{w:.02})}
  // up to three of the others, each from where he stands and a moment later; together never more than one of them
  sides(k,q,g,extra=0,r=1){const m=Math.min(3,q.length-1+extra);for(let i=0;i<m;i++)if(this.live<20)this.play(k,q[(i+1)*Math.max(1,(q.length-1)/m|0)]||q[0],{g:g/Math.sqrt(m),r,wait:.018+i*.03+R()*.014})}
