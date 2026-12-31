@@ -56,7 +56,7 @@ export class Flyer{
  on(f){this.fn.push(f);return()=>{this.fn=this.fn.filter(g=>g!==f)}}
  place(x,y,z,yaw){const r=this.root;r.position.set(x,y,z);if(yaw!==undefined)r.rotation.y=yaw;return this}
  lookAt(x,y,z){const p=this.pose;if(x===null||x===undefined)p.look=null;else if(p.look){p.look[0]=x;p.look[1]=y;p.look[2]=z}else p.look=[x,y,z]}
- play(n,o={}){const p=this.pose;if(o.keep&&p.name===n)return CLIPS[n].len;return p.play(n,{...o,from:o.from??0})}
+ play(n,o={}){const p=this.pose;if(o.keep&&p.name===n)return CLIPS[n].len;/* it may just have been put somewhere */const r=p.root,q=this.root.position;r.x=q.x;r.y=q.y;r.z=q.z;r.yaw=this.root.rotation.y;if(p.seat===null)p.high=Math.max(0,q.y-p.under(q.x,q.z));return p.play(n,{...o,from:o.from??0})}
  thrown(x,y,z){this.pose.push=[x,y,z]}
  hit(x,z,k=1){const h=this.pose.h||0,s=Math.sin(h),c=Math.cos(h),l=Math.hypot(x,z)||1;this.pose.life.struck((x*c-z*s)/l,(x*s+z*c)/l,k)}
  far(on){if(on!==this.thin){this.thin=on;this.b.far(on)}}
