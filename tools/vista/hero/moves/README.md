@@ -51,7 +51,7 @@ A blow that comes right after one of the other hand is that weapon's follow-up, 
 | gun, then torch | `torch_wick`: over the shoulder and down into the smoke of the shot, which goes up: 3.2 m, 58 degrees to either side, x2.2; it throws him back .75 m |
 | torch, then gun | `gun_fuse`: he fires through the torch's flame: narrower (-14 degrees), farther (x1.4), x1.35, alight for 2 s, 1 m of kick |
 
-The fire of those six is gas (`js/chain-gas.js`, `gpu/wgsl/chain-gas*.wgsl`): one box of 60 x 36 x 60 cells, only while it burns (1.4 s at most), nothing of it on the ground. `MOVES[..].fire` says how it burns, `blazes()` in `js/hero-chain.js` feeds it along the way of what burns, `MOVES[..].blast` whom it reaches. It is the colour of fire; a sword or dagger with an element gives it that one, a gun does not (its shot has it already).
+The fire of those six is gas (`js/chain-gas.js`, `gpu/wgsl/chain-gas*.wgsl`): one box of 60 x 36 x 60 cells, only while it burns (1.4 s at most), nothing of it on the ground. `MOVES[..].fire` says how it burns, `blazes()` in `js/hero-chain.js` feeds it along the way of what burns, `MOVES[..].blast` whom it reaches. It is the colour of fire; a sword or dagger with an element gives it that one, a gun does not (its shot has it already). He is never lost in it: `chain-gas-fire.wgsl` and the flames on whoever burns (`pair-burn.wgsl`) thin out before him (`F.uSubj`, his place in every world; `F.uDraft` is not set in the shrine), and who burns close before him burns low while he strikes (`torches()`).
 
 To try a pair at once: `gpu-fight.html?enemy=dead&bag=0&hands=longsword+longsword` (left+right: `longsword`, `dagger`, `torch`, `pistol`). Only with `bag=0`, so nothing the player has saved is read or written.
 
@@ -72,6 +72,7 @@ A new pair is a line in `MOVES`, one in `NEXT`, its keys in `combo-keys.mjs` (`g
 | `breath-keys.mjs` | the breath of The Still Heart, one clip for a thing in either hand and one for a hilt in both; `make.mjs --breath` writes `breath.json` (js/still-breath.js) |
 | `combo-keys.mjs` | the poses, seen for the right hand; `make.mjs --combo` writes `combo.json`, `make.mjs --combo --say` lists wrist, edge, speed |
 | `combo-check.mjs` | `[part of a case's name]`: every pairing in both orders, broken off at every moment, without a browser. Quickest as parts side by side: `"torch+dagger l"` and so on |
+| `combo-set.mjs` | `<folder> [moves]`: all fifteen specials as one set, a sheet (wind-up, contact, half a second after) and one film; `--element Fate`, `--gun <id>` for another gun |
 | `combo-boss.mjs` | `["gun and dagger"]`, one line of its list alone: the specials, and the plain blow after them, against the real serpent: one place harmed once a blow, nobody thrown |
 | `combo-dash.mjs` | the gun, then the dash among skeletons of ordinary health: it goes for those the shot has left standing |
 | `combo-real.mjs` | the same pairings with the browser's own mouse and keys; `--off` with ?combo=0; `--left dagger` (or `rest`) a part of it, all of it takes about two minutes |

@@ -36,11 +36,13 @@ Animation and effects only. Rules, health, damage and the length of every warnin
 |---|---|---|
 | fastest a standing foot slides, walking | 2.8 m/s | 0.7 m/s |
 | slid while being hit | 2.16 m | 0.75 m |
-| slid during a toll | 0.45 m | 0.35 m |
+| slid during a toll, and leaving the reeling after it | 0.45 m | 0.17 m |
 | trunk at the seam of the walk | 8.9 m/s within one picture | gone |
 | hand at the start of a stagger | 30 m/s within one picture | 8.2 m/s |
 | thrown | 27 m/s within one picture | 13 m/s |
 | height above the floor while dying on his feet | 11 cm | 0 to 1 cm |
+
+Later, with the Lady: the foot that still slid as he leaves the reeling now steps, and his fallen bell rings when a Cinder Maw shot meets it (before, only blades and blows rang it).
 
 Left on purpose: the mallet hand at the blow (24 m/s, it is a blow).
 
