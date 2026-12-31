@@ -27,6 +27,7 @@ def frost():
     for k, t, r, L in (('n_snap', 1.8, .8, .22), ('sr_iceslab', .04, 1.05, .42)): o.append(fade(add((strike(k, t, .2, r, 200, 13000, 18, 5), 0, 0), (strike('a_brk', 1.42, .16, 1.1, 500, 14000, 26, 5), .003, -5), *[(strike('a_crackle', pieces([.1, .6, 1.7, 4.38, 5.7], rng), .04, rng.uniform(.8, 1.2), 1200, k_=55), .02+rng.exponential(L*.3), -9-rng.uniform(0, 10)) for _ in range(9)])[:int(L*SR)], .0008, .12))
     return o
 SETS = {'gear': (gear, -27, 0), 'knee': (knee, -20, 0), 'plant': (plant, -20, 0), 'hands': (hands, -23, 0), 'strain': (strain, -23, 0), 'frost': (frost, -18, 0)}
+for n in ('gear', 'knee', 'hands', 'strain'): SETS.pop(n)   # made by ../real/real.py since: the seconds of mg_saddle they were cut from are the recordist reading out his number
 BF.SETS = SETS; BF.OUT = OUT
 if __name__ == '__main__':
     for n in sys.argv[3:] or SETS: print('; '.join(BF.make(n)), flush=True)

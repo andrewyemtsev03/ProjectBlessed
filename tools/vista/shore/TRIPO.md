@@ -1,6 +1,6 @@
 # Tripo generations for the Lost Shore
 
-Every generation costs credits; each was submitted once. All `image_to_model`, family hd, `v3.5-20261108`, geometry detailed, PBR, delight on. Texture extreme (8K) for 1 to 5, detailed (4K) for 6 and 7. The pictures are in `art/` (sent as PNG, kept as WebP), painted with `make_image` after `design/approved/place-lost-shore.png`.
+Every generation costs credits; each was submitted once. All `image_to_model`, family hd, `v3.5-20261108`, geometry detailed, PBR, delight on. Texture extreme (8K) for 1 to 5 and from 8 on, detailed (4K) for 6, 7 and 18. The pictures are in `art/` (sent as PNG, kept as WebP), painted with `make_image` after `design/approved/place-lost-shore.png`.
 
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|
@@ -11,5 +11,19 @@ Every generation costs credits; each was submitted once. All `image_to_model`, f
 | 5 | double stone door | door.webp | 01a2cba5-5774-7ace-9480-17a3efff96c3 | 01a2cba8-1a2b-789e-98bd-5ddb83469e19 | beach-door-v1 |
 | 6 | cycad trunk with cone | trunk-cycad.webp | 01a2cba8-1cc4-79c9-80a9-f1db88866d75 | 01a2cbaa-69ce-7d0c-8a40-cae7fe03b0ef | beach-trunk-cycad-v1 |
 | 7 | beach boulder | boulder.webp | 01a2cbd3-d465-73f1-abc5-d980797c2026 | 01a2cbd5-9e19-7e33-a1f7-0dc3bc6c508e | beach-boulder-v1 |
+| 8 | the great rib cage of the long beach | ribs.webp | 01a2cda0-3d03-70a9-b185-2b5265ab41b6 | 01a2cda2-1dae-7ce2-a6fd-db4fda0557b8 | beach-ribs-v1 |
+| 9 | the skull that belongs to it | skull.webp | 01a2cda0-4433-7d78-b03e-4fe66b9ae9d2 | 01a2cda3-08e3-7423-a167-58d9281bd0e4 | beach-skull-v1 |
+| 10 | the dead fish of the cove | fish.webp | 01a2cda0-4ac4-7569-be50-90eb03fcaa49 | 01a2cda1-c5e4-7707-b5ff-a20ef3beca52 | beach-fish-v1 |
+| 11 | a block of sea cliff | cliff.webp | 01a2cda0-50d5-79ef-bdb3-7c6324622189 | 01a2cda2-f337-7f1d-b20a-68a552d64742 | beach-cliff-v1 |
+| 12 | a low shelf of sea-worn rock | shelf.webp | 01a2cda0-c40c-7a12-824c-2c6524a5bad4 | 01a2cda3-41d3-7d1a-a723-8b1f94c35ab2 | beach-shelf-v1 |
+| 13 | a spur of rock, a perch for the flyers | spur.webp | 01a2cda0-cb18-7dcc-b66a-7ee071e4cec0 | 01a2cda4-2392-738c-a3f5-1dff8953db26 | beach-spur-v1 |
+| 14 | driftwood, a whole trunk | driftwood.webp | 01a2cda0-d267-70fd-868f-5ce45cb0a892 | 01a2cda2-602f-7e09-92bc-acd6ce5fc487 | beach-driftwood-v1 |
+| 15 | the fallen giant of the lair | giant.webp | 01a2cda0-d90f-7b00-9faf-6a41da32c1ee | 01a2cda2-7c59-7077-9beb-338c2d975599 | beach-giant-v1 |
+| 16 | the foot of an ancient tree, for the back of the jungle | oldtree.webp | 01a2cdb5-3dbf-7d3a-b78b-70e50a33cb20 | 01a2cdb8-038f-7ac3-8429-1271da7ba62f | beach-oldtree-v1 |
+| 17 | a great nest | nest.webp | 01a2cdb5-42d3-7078-8168-3d90fe6b06cb | 01a2cdba-879c-7a05-b694-d902686e1c53 | beach-nest-v1 |
+| 18 | an egg | egg.webp | 01a2cdb5-471c-75f0-b94d-cdaf2245c51f | 01a2cdb6-e402-7d0d-8c26-35d517f3db8e | beach-egg-v1 |
+| 19 | the arch before the sea cave | arch3.webp | 01a2cdb6-850c-7bd7-88e7-81a2bdfd52fc | 01a2cdb9-317c-73af-acde-c944ade5f069 | beach-arch-v1 |
+
+No. 14 is called `wrack` in the game: `js/assets.js` takes whatever begins with "drift" for a drift of snow.
 
 Each was exported once as GLB (exports are not generations). Raw sculpts are kept outside the repository; `props/thin.mjs` turns them into the game's files, `props/fit.mjs` says where each stands.

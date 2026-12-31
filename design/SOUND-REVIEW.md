@@ -1,0 +1,186 @@
+# What Astra heard: the order of work for sound
+
+Astra listened to the whole game (2027-01-01). These are her verdicts as the Director passed them on; they replace the earlier order for the real recordings. Paths are relative to `game/vista/snd/`. After each group: before and after clips for her, then a report.
+
+## State
+
+| group | state |
+|---|---|
+| 1 with the bug and the timing notes | heard and kept: all ten Lady sounds (`ladyrush` is right, do not raise it further), `handshut`, `ui_close`, the Stomp's slam (take 3 best), `crit` but take 4 |
+| 1, her corrections | heard and kept: `crit4` a deeper fracture without the hollow wood; `card_turn` the old rustle again without the 180 ms in front of it; `ladystep0-5` wet stone and loose grit instead of the hollow ring; `ladyglint0-2` without the squeak; in `js/tell-mix.js` the Bellwraith's row halved (3/12 to 1.5/6 dB) and his own bells never dip |
+| 2, the voices | heard, culled; the Club-tail, the fire head, the ice deaths and the last breath redone, heard and culled ("Verdict on the third batch" below): `tyrant-roar`, `tyrant-growl`, `club-groan`, `club-grunt`, `club-die`, `scream_*`, `die_*`, `last*` |
+| 2, the rest of the voices | heard, culled ("Verdict on the fourth batch" below): `tyrant-pain` `grunt` `lunge` `breath` `inhale` `stagger` `dazed` `die`, `club-pain` `heave` `dazed`, `last` |
+| 3, chest and haul | heard and kept, all of it (`haul` "excellent"). Somebody did speak in the chest: `mg_saddle` begins with the recordist reading out his number |
+| 4 and 5 | open |
+
+## Group 1: pitched glass, the critical hit, the Hand's palm
+
+The Lady's ENTIRE pitched glass family, not only turn, drag and pour: `ladywaltz0` (worst: a recognisable sequence of pitched bubbles and swoops), `ladyfall0`, `ladypour0`, `ladyshat*` (electronic musical cascades), `ladycrack0/1/3` (chimes ~668–691 Hz, heard often in ordinary sword combat), `ladyshed*`, `ladyrush*` (chirps), `ladyturn0-1`, `ladydrag0-2`.
+Wanted: a large window breaking, fragments slipping against each other, single shards landing on wet flagstones, water pouring through broken glass.
+
+- old `fight/crit0-2`: a notification ding on physical blows. Wanted: dry bone fracture or hardwood splitting with a short weighted impact, keeping each enemy's material.
+- `fight/hand/handshut0`: "a cartoon water bubble popping". Wanted: wet leather folding sharply, a damp palm slap, a tiny joint click.
+
+## Group 2: voices of living things
+
+- Tyrant `fight/shore/tyrant-roar*`, `tyrant-growl*`: "a gust becoming thunder, no throat"; sword hits overpower it. Wanted: close lion or tiger growls, elephant exhalation, crocodilian bellow; keep irregular breath and break-up.
+- Club-tail `club-groan*`, `club-grunt*`, `club-die0`: heavy bovine breathing, rhinoceros grunt, closed-mouth moan, nostril exhalation; and not at every stride.
+- Serpent `fight/serpent/scream_*`, `die_*`, `last0`: large reptile exhalation, distressed throat, a failing last breath, with the ice fracture and coal layers kept underneath and the two heads different.
+
+## Group 3: chest and Bellwraith
+
+- `fight/chest/gear0`, `strain0`, `hands0` SOUND LIKE SOMEBODY SPEAKING. `tools/vista/sound/chest/build_hero.py` cuts them, and the knee, from `mg_saddle` ~0.55–1.35 s: discard those cuts. Wanted: leather harness bending, glove gripping iron, loaded strap creaking, wooden hinge resisting.
+- Bellwraith `fight/haul0-2`: a comic squeaky hinge whistle. Wanted: heavy iron chain tightening, links settling under load, rusty iron dragged over iron. Metal only.
+
+To throw a take out: in `tools/vista/sound/real/real.py` put the takes that stay into `LIST` in place of the count (`[0, 2, 3]`), run it for that sound (kept takes come out byte for byte the same, files are renumbered, `sounds.json` is written), and lower the count (`LIST` in `js/tyrant-snd.js`, `js/clubtail-snd.js`; `snd/fight/serpent/sounds.json` for the serpent, any number of takes, in any order; `js/fight-bellwraith.js`, `js/fight-lady.js`, `js/hero-open.js`).
+
+## Group 4: weapons, roll, hook
+
+- `fight/shore/*-flesh*`: still a fist on a bag. Wanted: knife, broad blade, cleaver into melon or soaked leather, the withdrawal separately.
+- `fight/weapon/*glass*`, `fight/more/*glass*`.
+- `fight/swing0-5`: one air cut re-pitched for every weapon. Wanted: separate knife, long blade and heavy sword passes with sleeve movement, several speeds.
+- `fight/roll0-2`: the same scrape and bright jingle every time.
+- Widow's Hook `chain_clink_*`, `chain_creak_02/03/05`: sing when slowed. Wanted: one whole gesture, chain thrown over stone, whipped taut, dragged back.
+- `fight/weapon/*wood*`, `fight/wheel/oak*`, `fight/crow/crowhit*`: blunt little knocks. The straw effigy must differ from a wheel.
+
+## Group 5: flyers, runners, scorpion, stalker, the rest
+
+- Flyers `flyer-scream*`, `flyer-beat*`, `flyer-snap*`: a loose wooden board. Wanted: goose or swan take-off, single heavy wingbeats, leather snap. All four `flyer-beat` files reach their impact ~170 ms after the start: check against the downstroke.
+- Runners `runner-yelp*`, `runner-bark*`: squeaky, repetition obvious in packs.
+- Scorpion `scorpion/hurt*`, `die0`, `growl*`: a gunshot and falling debris. Wanted: big-cat pain, snarls, wet impact, shell fracture on the tail.
+- Stalker `surf-rattle*`, `surf-choke*`: a small motor under water. Wanted: crocodile throat, water through nostrils.
+- Serpent `warnbite_*`, `warnloop_*`, `warnsweep_*`: interchangeable rattles. Wanted: bite = violent intake of breath, loop = scales tightening on earth, sweep = heavy sideways scrape.
+- Hanged Man's Hand, activation: no emergence or grip sound. Wanted: forearm through shallow water, wet leather tightening, suction releasing.
+- `place/shore/cave_drip_*`: pitched hollow knocks. Wanted: real drops into shallow pools.
+- `mjolnir/mjolnir-spin*`; `fight/door/dr_warn_pull*`, `clap*`, `brace*`; `fight/wheel/dig0`.
+- The serpent's burn and frost ticks made in `js/serpent-elements.js`: an identical digital click.
+
+## A bug she found (fixed with group 1)
+
+The Stomp's slam never played: it was registered as `tread`, the name of his footsteps, and `bring()` leaves a name that exists alone. It is now `stompslam` (`fight/stomp/slam0-2`). Wanted: heavy timber dropped flat on packed soil, a slab cracking, stones moving outward, grit settling late.
+
+Timing (both done): `ui_close` clicked ~150 ms after its start; `card_turn` peaked at 200–220 ms, where the landing is.
+
+## js/tell-mix.js
+
+Heard: the Hand, the Scythecrow and the stalker stay as they are, not deeper. The Bellwraith dipped too deep, his bronze was gone under later warnings: halved, and kept so: do not deepen it again. If his pull must be clearer, bring the first metallic movement of the chain itself forward.
+
+The first round: Clips `mix-<bellwraith|hand|crow|stalker>-off.wav` and `-on.wav`. Juno's worries: the Hand fight may pump, the Bellwraith's own bells may dip too plainly, the Scythecrow's warning may be too loud (+10 dB).
+
+## Second verdict on the voices (batch 2, 2027-01-01)
+
+Numbers are the file numbers of that batch, from 0. Files were renumbered after the cull.
+
+| sound | kept | out, and why |
+|---|---|---|
+| `crit4`, `card_turn0-2`, `ladystep0-5`, `ladyglint0-2`, `haul0-5`, chest `gear` `hands` `strain` `knee`, the halved ducking | all | no speech left in the chest; the chain "excellent" |
+| `tyrant-roar` ("there is a throat now", the biggest gain) | 0, 2, **3**, **7**, 9 | 1, 6 a recognisable big cat, then a separate breath; 4 a high chirp at the end; 5, 8 a second vocal attack, sounds assembled |
+| `tyrant-growl` | 0, 3, 4, **6**, **8** | 1, 5, 7, 9 a hollow reverberant moan, a closed room; 2 a steady low drone |
+| `club-groan` | 4, with the old 0-2 until redone | WORSE than the old wind: 0, 5 a buzzing horn; 1, 6, 8, 9 smooth descending sustained tones; 2, 7 two disconnected gestures; 3 an electronic resonating tail. In the mix "an engine starting and stopping between footsteps" |
+| `club-grunt` | 0, 1, 3, 5, 6, 8, 9 | 2, 7 a squeak; 4 a small dog |
+| `club-die` | none, the old one until redone | pitched, drone, horn, distant answering calls. To salvage: the growling part of 2, the exhausted air at the end of 3 |
+| `scream_ice` | 0, 1, **3**, 6 | a small identifiable animal call at the end |
+| `scream_fire` | 1, 3, 7 (a rough interrupted gargle) | 0, 2, 4, 5, 6 rev like an engine, worse than the old rumble |
+| `die_ice` | 0, 3, 6, 7, their glass a little lower | a familiar bark or cough, or split into little cries |
+| `die_fire` | none, the old one until redone | all eight "rocks falling into a hole" |
+| `last` | 0, 3 | an isolated hollow "woo" or bark after the main event |
+
+Bold: her references.
+
+**For every voice: one continuous gesture from one animal per take. No second attack, no tail from another recording, no room, nothing that settles on a pitch.**
+
+### Verdict on the third batch
+
+"The new direction works." No sustained tone in any kept take. Numbers are those of the third batch (table below); files were renumbered after the cull.
+
+| sound | kept (bold: the best) | out, and why |
+|---|---|---|
+| `club-groan` | 0, **1**, 2, 4, 5, 7, **8** | 3 a horse blowing its lips, comic; 6 wet gobbling, a small animal; 9 a small domestic cough |
+| `club-grunt` | 0-6, 8 | 7 the same cough; 9 a pig's snort |
+| `club-die` | 0, 1, **2**, **4**, 5, 7, **8** | 3 little repeated vocalisations; 6 a sputter, almost a chuckle |
+| `scream_fire` | 0-4, 6-8 | 5 chattering, mechanical |
+| `die_fire` | 0, 1, 2, 3, **6** | 4 bubbling liquid; 5 gobbling; 7 no throat before the collapse. The second of dying before the weight lands is right: preserve it |
+| `die_ice` | all four | the glass 4 dB lower was right |
+| `last` | 5 (its faint end trimmed), **7** | 0, 1 a detached second breath; 2 water down a drain; 3 lips fluttering regularly; 4 gobbling; 6 a hollow gurgle |
+
+**Lips fluttering, gobbling, bubbling and small coughs read as comic or small. Deep pressed breath and rough broken throat read as large.**
+
+Done with the fourth batch:
+
+- `last`: 3 or 4 more in the manner of 7, a deep, weakening exhalation.
+- `club-pain` 0-2 (explosive gusts): involuntary throat and breath. `club-heave` 0-1 (air past a microphone): a strained exhalation through the nose. `club-dazed` 0-1 (hollow sweeping wind): uneven recovery breaths. `club-breath` stays, a quiet layer.
+
+### Third batch: what is new, by the numbers it was heard under
+
+One recording of one animal per take, slowed; no layer from another animal but where said.
+
+| sound | kept from before | new |
+|---|---|---|
+| `club-groan` | 0 (was 4) | 1, 2, 5, 6, 7 hard wet snorts; 3 lips that flutter; 4 a short puff; 8 a long pressed breath; 9 a cough |
+| `club-grunt` | 0-6 (were 0, 1, 3, 5, 6, 8, 9) | 7 a cough; 8, 9 one puff through the nose |
+| `club-die` | none | 0-8 one breath that fails; 4 the exhausted air she liked, 6 the breath of the bull whose growl she liked (the growl itself holds a note, so it is not in) |
+| `scream_fire` | 0-2 (were 1, 3, 7) | 3-8 alligators alone, breaking off and catching unevenly |
+| `die_fire` | none | 0-7 gargle and escaping air by themselves for 1 s, then the weight, dulled |
+| `die_ice` | 0-3 (were 0, 3, 6, 7) | the same throats, the glass 4 dB lower |
+| `last` | 0, 1 (were 0, 3) | 2-7 one breath that only gets weaker, a gargle under its first half, nothing after it |
+
+Seen on the real page: ice death, fire death, landing 1.15 s later, last breath 1.95 s after the blow; the chest's `gear`, `knee`, `hands`, `strain`.
+
+### Verdict on the fourth batch
+
+"The Tyrant and serpent now have convincing deaths." Numbers are those of the fourth batch (table below); files were renumbered after the cull, in the same order.
+
+| sound | kept (bold: the best) | out, and why |
+|---|---|---|
+| `tyrant-pain` | 0, 1, 3, 5, 6, 7 | 2 the same as 0; 4 feline; 8 a mechanical rattle; 9 a comic buzz |
+| `tyrant-grunt` | 0, 1, 2, 5, 6 | 3, 4 small barks |
+| `tyrant-lunge` | 0-3 | 4 exposes the tiger; 5 a coughing bark |
+| `tyrant-breath` | 0-4 | 5 a hollow howl |
+| `tyrant-inhale` | 0-2 | 3 a small motor |
+| `tyrant-stagger` | 0-3 | 4 a comic pant |
+| `tyrant-dazed` | 0, 1, 3 | 2 a sneeze; 4 a purr and a cough |
+| `tyrant-die` | 0, **2** (now `tyrant-die1`: it carries the ending of the fight, keep it and its timing), 3, 4, 5 | 1 separate tiger growls; 6 a low drone |
+| `club-pain` | 0-4, 6 | 5 a goat bleating, the worst |
+| `club-heave` | 0, 1, 2, 5, 6 | 3 a cow calling; 4 lips and gobble |
+| `club-dazed` | 0-2 | 3 clatter and a room; 4 too many knocks; 5 a knock, and a bird whistling behind it |
+| `last` | 0, 1, **2** | 3 a small vocal comes back at the end; 4 a recognisable big cat; 5 too like the Tyrant's death |
+
+- **The serpent's ending is exactly right** (`mix-serpent-new.wav`: the fire death at 14.95 s, `last2` at 16.75 s, then quiet). Keep that timing, add nothing after it.
+- The tiger dominates the Tyrant slightly: the same hollow, reverberating rasp in effort, stagger, breath and death. For later variations: dry, close breathing, less voiced growling; he should sometimes strain without a full roar. No wholesale rebuild.
+- The Club-tail's best are the least theatrical.
+- **Check every chosen cut for its background (birds, knocks, a room) before it is used.**
+
+### Fourth batch: what is new, by its numbers
+
+One recording of one animal per take, slowed, one gesture, nothing from another recording. T: an angry tiger (`fs_439280`), L: lions close by, H: a horse's nose, C: a cow, B: a boar. The loudness of each is that of the sound it replaced. Nothing old is left in them; only under `last` lies, as before, a little of what she was first.
+
+| sound | takes |
+|---|---|
+| `tyrant-pain` | T 1, 3, 6, 7, 8; L 0, 2, 4, 5, 9 |
+| `tyrant-grunt`, `tyrant-lunge` | T, 0-6 and 0-5 |
+| `tyrant-breath` | L 0; T 1, 2, 3, 4, 5 |
+| `tyrant-inhale` | L 0, 1, 2; T 3 |
+| `tyrant-stagger` | T 0, 1, 2, 3, 4 |
+| `tyrant-dazed` | L 0, 1, 3; T 2, 4 |
+| `tyrant-die` | T 0, 1, 2, 3, 4, 5, 6 |
+| `club-pain` | C 0, 1, 2, 3; H 4, 6; B 5 |
+| `club-heave` | H 0, 1, 2, 4; B 3, 5; C 6 |
+| `club-dazed` | H 0, 1, 2, 4; C 3, 5 |
+| `last` | 0, 1 she has kept (were 5, 7); new: 2, 3 B, 4, 5 T |
+
+Behind every blow of the fight the same words fall at the same moment as before: only files and the number of takes have changed.
+
+To redo (done, but for "After that"):
+
+- Club-tail: NO moans. A large animal snorting, forcing air through its nostrils, chewing, coughing, expelling breath under effort; rough, irregular, without tone. The footfalls and plates carry the size, the voice only has to be alive. Its death: failing breath.
+- Fire head: a rough interrupted gargle, never a sustained buzz. Its death: the dying throat APART from the collapse, air escaping first, then the weight lands. In the mix the death at 16-20 s is all impact and crackle: the throat must carry the moment.
+- Last breath: progressively weaker, wetter, less controlled, ending in escaping air. No answering call.
+
+After that:
+
+- (Done, fourth batch.) The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
+- Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour; (2) window glass, oak and straw impacts, different per weapon; (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware.
+
+## Do not touch (she says these are good)
+
+Cinder Maw and Severance shots; all the Bellwraith's bronze (strike, clapper, decay, dents, fallen bell); Thorn-iron; Frozen Dead; the Last Door's body impacts; serpent body landing, sliding, steam; the Wheels' skid, breakup, `crash0`, `hit1` (the held line there is real material: do not remove everything that briefly holds a frequency, only what Astra named); Scythecrow cloth and scythe pass; Hand finger taps and main smash; stalker water sounds; Tyrant and Club-tail footfalls and plates; every place's ambience bed (shrine, choir, burning field, ossuary, glassworks, Court, the new Lost Shore surf); chest latch, lid, coins; all of Juno's additions; the town's rain level.
