@@ -53,6 +53,15 @@ From "two left" to "pack over", 20 seeds (`last.mjs`), median / nine in ten unde
 
 **Dust under a dive** (`gust`, numbers in `GUST`): the wind of its wings raises the place's own dust on the last metres before him, a little before the place is fixed and a puff when it is (.6 s), over water spray. On the headland, where its shadow falls elsewhere, a quarter of that strip changes visibly by .72 s; before, nothing did (`tell.mjs`). On white sand and in the Court's shade that dust has the colour of the ground and is hardly seen; there the spread wings are the warning.
 
+## The polish of 2027-01-01 (looks only)
+
+- **The beat.** `BEAT` .94 s in `flyer-pose.js`, each animal its own `tempo` (12 % either way), quicker the harder it works: about .68 s when it climbs. The way down takes .55 of it (`DOWN`): it hangs a moment at the top, then all its weight is on the wings; the trunk is lifted by it, the outer fingers and the skin come after.
+- **For the sound:** `on('beat')` fires at the top of the stroke and hands over `press` and `down`, seconds from then to the hardest press on the air and to the lowest point. Average animal: gliding .31 and .52 (pictures 19 and 31 at 60 a second), climbing .23 and .375. A sound whose blow comes .17 s after it starts has to start `press-.17` s after the event.
+- **Standing** has four forms, `perch` three (upright, asleep with the head on its back, awake with one wing hung out). They change when a loop ends; walking always is form 0. Each also has its own carriage for life (`mien` in `flyer-alive.js`).
+- **Struck** (`hit(x,z,k)`): under `HARD` it is `reel`, by where the blow came from, and the wings stay shut; over it `tipped`. `dies(x,z,k)` before `die` picks the end: front, side, behind, or (k under .3: fire, no push) by itself.
+- **Neighbours** feel a blow or a death within `NEAR` metres by themselves (`shock`); `thaws()` after ice: it trembles and shakes itself out.
+- **The dive** goes past his shoulder and not through him, and **two in the air** go over and under each other (`aside`, `passes` in `flyer.js`). Both move only what is seen; the root, the lane and the moment of the blow are the rules' as they were.
+
 ## Where to turn what
 
 - A pose or a timing: `flyer-clips.js`. Neck and head angles are the world's, so a level head stays level.
@@ -77,7 +86,8 @@ From "two left" to "pack over", 20 seeds (`last.mjs`), median / nine in ten unde
 | `all.mjs flyer <names>` | `tools/vista/roam/all.mjs`, every weapon and relic, on the real ones |
 | `look.mjs`, `ends.mjs <folder>` | stills of the pack; of how they are struck, killed, frozen, held, taken, on foot and in the air |
 | `film.mjs one\|two\|three\|four <out.mp4>` | played with real keys and mouse. Needs `MP4_MUXER=<mp4-muxer.js>` |
-| `walls.mjs [--calm] [--hunt] [--map f.json]` | how often trunk and wing tips are in something of the place |
+| `walls.mjs [--calm] [--hunt] [--map f.json] [--old "js/x.js=file;.."]` | how often trunk and wing tips are in something of the place; with older files in their place |
+| `price.mjs [--old ..]` | what 6 and 12 of them cost, hunting; before and after |
 | `stab.mjs <out.jpg>` | the stab on foot from four sides in the game's own camera, wind-up to rest |
 | `burst.mjs <out.jpg> [--kind flyer\|runner\|dead] [--how fall\|burn\|blow]` | one frozen by the Still Heart breaks: what lies round it afterwards |
 | `play.mjs keys <keys.json> --to 45 --film <out.mp4>` | the fight played with real key and mouse events, the same each time. `play.mjs stand\|walk\|roll\|busy --sec 60`: a script at the keys, how often he is met in a minute |

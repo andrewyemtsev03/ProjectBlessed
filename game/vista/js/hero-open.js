@@ -18,7 +18,7 @@ const place=(p=V(),q=Qn())=>({p,q}),toward=(a,b,k)=>place(a.p.clone().lerp(b.p,k
 
 export class HeroOpens{
  constructor({root,lid,show,yaw=0,free}){Object.assign(this,{root,lid,show,free_at:free,yaw:yaw+Math.PI});/* heard before anybody else hears it, so that the key does at once what it is there for */if(free!==undefined)for(const k of ['keydown','pointerdown'])addEventListener(k,e=>{if(this.on&&!e.repeat&&this.show.t>=free)this.frees()},true);this.on=false;this.ebb=0;
-  /* its sounds come with the show's own, by the same way */const own=show.sounds;show.sounds=()=>{const S=window.FIGHT?.snd,first=!show.heard;own.call(show);if(!first||!show.heard)return;for(const [k,n] of Object.entries({gear:1,knee:1,plant:2,hands:1,strain:1,frost:2})){S.list['chest/'+k]=n;for(let i=0;i<n;i++)fetch(new URL(`../snd/fight/chest/${k}${i}.wav`,import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(!b)return;S.raw['chest/'+k+i]=b;if(S.c)S.dec('chest/'+k+i)}).catch(()=>{})}};
+  /* its sounds come with the show's own, by the same way */const own=show.sounds;show.sounds=()=>{const S=window.FIGHT?.snd,first=!show.heard;own.call(show);if(!first||!show.heard)return;for(const [k,n] of Object.entries({gear:3,knee:3,plant:2,hands:3,strain:3,frost:2})){S.list['chest/'+k]=n;for(let i=0;i<n;i++)fetch(new URL(`../snd/fight/chest/${k}${i}.wav`,import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(!b)return;S.raw['chest/'+k+i]=b;if(S.c)S.dec('chest/'+k+i)}).catch(()=>{})}};
   /* what he has gained is not lost again as the lid breaks loose */const swing=show.swing;show.swing=t=>{const s=swing.call(show,t);return this.gave?Math.min(s,-this.gave):s}}
 
  /* ---- his place, the fight's rules ---- */

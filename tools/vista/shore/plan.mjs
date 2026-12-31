@@ -13,7 +13,7 @@ export const JUNGLE=[[-112,2],[-104,1],[-97,-1],[-92,-6],[-86,-11],[-78,-13.6],[
 // ways and clearings under the trees and beyond the water line: x, z, half the width
 export const WAYS={
  glade:[[-57.5,-12,2.8],[-58.4,-17.5,1.9],[-60.4,-22.2,1.8],[-63,-26,2.8],[-65,-31.6,6.9]],
- lair:[[-27.6,-13,4.2],[-28.2,-18,4.2],[-28.4,-23.5,9.8],[-30,-31.5,13.2],[-27.6,-35.4,13.8]],
+ lair:[[-27.6,-13,4.2],[-28.2,-18,4.2],[-29.4,-24.3,8.2],[-30,-31.5,13.2],[-27.6,-35.4,13.8]],
  passage:[[-19,-32.4,2],[-15.4,-29.4,1.5],[-12.9,-24.6,1.4],[-11.9,-18.6,1.35],[-11.9,-12.6,1.6],[-12.6,-8,2.6]],
  gorge:[[30.4,-10,5.6],[30.2,-17,4.7],[29,-24,4.4],[29.8,-30,4.8],[31.4,-35,6.2]],
  climb:[[35.4,-32.6,1.9],[38.6,-29.8,1.5],[41,-25.8,1.5],[45,-21.8,2.2]],
@@ -29,6 +29,8 @@ export const WAYS={
 export const RIVER=[[31.6,-37.4,5.0,1.55],[31.0,-33,4.4,1.5],[30.0,-28,2.4,1.32],[29.0,-22.6,2.2,1.12],[30.2,-16.6,2.6,.92],[31.6,-10.6,2.8,.72],[31.0,-5.6,3.2,.46],[31.8,-.6,4.0,.22],[33,4.6,5.2,.06],[34,9.4,6.6,0],[34.8,14.6,9.5,0]];
 // the sandbar in the sea before it: its middle, half its length and width, how far it is turned, how high its back is
 export const BAR={at:[49.5,21.8],half:[5.4,3.1],turn:-.10,y:.42};
+// what the highest tide has left lying, dry weed and bark in thin lines: from x to x, how many metres inland, half its width, how much. Never where great prints or a landmark want the eye
+export const STRAND=[{from:-92.5,to:-84,at:4.3,wide:.36,much:.42},{from:-79,to:-74.5,at:4.6,wide:.32,much:.38},{from:-66.5,to:-56.5,at:4.0,wide:.36,much:.42},{from:-57,to:-49.5,at:7.2,wide:.30,much:.30},{from:-44,to:-33.5,at:4.3,wide:.36,much:.42},{from:-30.5,to:-26,at:6.8,wide:.28,much:.28},{from:15,to:23.5,at:4.1,wide:.34,much:.40},{from:38,to:44,at:4.4,wide:.32,much:.38},{from:89.5,to:93.5,at:4.2,wide:.30,much:.36}];
 
 /* THE TWO GROUNDS OF THE SURF STALKERS, at the mouth of the river and before the cave. Where the sea ends there: a strip the waves keep wet, then shallows one can fight in, no deeper than forty centimetres; and where they end, a trough. In there the stalkers lie and swim, out of it nobody can wade.
    x: from the first to the second and from the last back to the third the shallows are eased into the common beach     shallows: metres out from the sea's edge     trough: its middle line, half its width, how deep     */
@@ -61,7 +63,7 @@ export const PACK=[
  {id:'cave_mouth',position:[94.2,10.4],radius:5.2,kind:'stalker',size:5,area:'cave',note:'in the bay before the sea cave'}];
 export const LONE=[
  {id:'surf',position:[-21.7,2.4],face:[-.35,.94],radius:12,kind:'clubtail',area:'beach',note:'grazes along the jungle or drinks at the surf; seen from the temple'},
- {id:'nests',position:[54.5,-14],face:[-.3,.95],radius:12,kind:'clubtail',area:'nests',note:'beside its clutch, the mound right behind it'},
+ {id:'nests',position:[54.5,-14],face:[-.3,.95],radius:12,kind:'clubtail',/* beside its clutch it warns from farther off than elsewhere (js/roam-lone.js) */warns:{at:9},area:'nests',note:'beside its clutch, the mound right behind it'},
  {id:'lair',position:[-29,-33],face:[.05,1],radius:12,kind:'tyrant',area:'lair',note:'its bed. The great tracks are its own'}];
 export const CHEST=[
  {id:'sandbar',position:[49.6,21.8],face:[-.9,-.3],area:'river',hidden:'on the sandbar, reached through the shallows of the river mouth, past the trough of the stalkers'},
@@ -96,3 +98,6 @@ export const AREAS=[
  {id:'nests',name:'Nesting ground',at:[55,-39.4],text:'sand mounds, eggs'},
  {id:'headland',name:'Rocky headland',at:[78,-22],text:'flat top, tide pools'},
  {id:'cave',name:'Sea cave',at:[98,-17.4],text:'open to the bay'}];
+
+/* WHAT IS HEARD WHERE (js/shore-heard.js): x, z, how far round it, strung together. The river; the edge of the jungle, that is behind it all of it but the open place of the nests; the inside of the cave, from its mouth on; the rocks round the tide pools, where the sea slaps */
+export const HEARD={river:RIVER.map(q=>q.slice(0,3)),jungle:JUNGLE.filter(q=>q[0]<66),open:WAYS.nests,cave:WAYS.cave.slice(1),rocks:[0,1,2,4,3].map(i=>POOLS[i].slice(0,3))};
