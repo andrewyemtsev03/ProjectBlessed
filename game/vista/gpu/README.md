@@ -41,7 +41,7 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 | `probes.js`, `wgsl/probes*.wgsl`, `gi.wgsl` | Bounced light: a grid of points that look around with rays, a share of them every frame, plus near light from the screen |
 | `shadows.js`, `wgsl/shadow.wgsl` | Shadow maps in all directions for every lamp; still things are drawn once, moving things every frame. A swinging lantern draws only the boxes of the place each of its six faces can see |
 | `casters.js` | Which pieces of a moving thing (one link, one bone, one ribbon, one limb of the hero) a face of a lamp can see; only those are drawn into it. The maps come out the same, point by point |
-| `wgsl/light.wgsl` | All light on all surfaces |
+| `wgsl/light.wgsl` | All light on all surfaces. `contact`: the short shadow at feet and claws, found in the depth picture; it fades to nothing at the end of its search and takes what it meets as 3 cm and 9 % of the search thick, so that a thin limb over bright sand casts no box (`shots/contact-shadow` in `tools/vista/gpu`) |
 | `wgsl/mirror.wgsl`, `resolve.wgsl` | Reflections: over the screen first, through the traced copy where the screen ends |
 | `wgsl/medium.wgsl`, `medium-at.wgsl` | How thick haze, smoke and dust stand, worked out once per frame for a grid of 160 x 90 x 56 boxes |
 | `wgsl/air.wgsl` | Fog, blowing dust and light shafts, with the shadows of every lamp |

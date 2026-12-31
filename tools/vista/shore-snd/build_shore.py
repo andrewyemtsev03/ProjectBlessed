@@ -1,8 +1,8 @@
-"""Makes every sound of the three pack dinosaurs: python tools/vista/shore-snd/build_shore.py [name ...]      name: runner, surf, flyer or one sound (runner-bark). Nothing is fetched; needs requirements.txt.
-   Recipes: runner.py, surf.py, flyer.py. Knives: kit.py. Writes game/vista/snd/fight/shore/*.wav and their CREDITS.md. The same recipe gives the same file every time."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import kit, runner, surf, flyer, json, concurrent.futures as cf
-LIST = runner.LIST+surf.LIST+flyer.LIST; seed = lambda n: 11000+sum(map(ord, n))*7
-def work(j): name = LIST[j][0]; return kit.make(LIST[j][1], name, LIST[j][2], LIST[j][3], seed(name))
+"""Makes every sound of the dinosaurs: python tools/vista/shore-snd/build_shore.py [name ...]      name: runner, surf, flyer, club, tyrant or one sound (runner-bark). Nothing is fetched; needs requirements.txt.
+   Recipes: runner.py, surf.py, flyer.py, club.py, tyrant.py. Knives: kit.py. Writes game/vista/snd/fight/shore/*.wav and their CREDITS.md. The same recipe gives the same file every time."""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import kit, runner, surf, flyer, club, tyrant, json, concurrent.futures as cf
+LIST = runner.LIST+surf.LIST+flyer.LIST+club.LIST+tyrant.LIST; seed = lambda n: 11000+sum(map(ord, n))*7
+def work(j): name = LIST[j][0]; return kit.make(LIST[j][1], name, LIST[j][2], LIST[j][3], seed(name), *LIST[j][4:])
 if __name__ == '__main__':
     ask = sys.argv[1:]; todo = [j for j, l in enumerate(LIST) if not ask or any(l[0] == a or l[0].startswith(a+'-') for a in ask)]; assert todo, ask
     with cf.ProcessPoolExecutor(os.cpu_count()) as ex: made = [q for r in ex.map(work, todo) for q in r]

@@ -1,0 +1,4 @@
+// tools/vista/roam/all.mjs (every weapon and relic) with the real flyers: the same script, but they are taken off their perches and out of the air first, for it sets three of them before him by hand.   node all.mjs flyer [names..]
+import '../../hero/modules.mjs';import {registerHooks} from 'node:module';
+registerHooks({load(url,ctx,next){const r=next(url,ctx);if(!/\/roam\/all\.mjs$/.test(url))return r;const s=String(r.source),a="for(const k of M.packs)k.step=()=>{};",n=s.replace(a,()=>"F.step(1/60,F.clock,0,0);for(const k of M.packs){k.step=()=>{};k.mode='test';k.glider=null;for(const b of k.all){b.perch_=b.seatOn=null;b.winged=false;b.high=0;b.F.height=3;b.speed=0;b.go('stay')}}");if(n===s)throw Error('roam/all.mjs has changed');return{...r,source:n}}});
+await import('../../roam/all.mjs');

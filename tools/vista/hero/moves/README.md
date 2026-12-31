@@ -88,3 +88,6 @@ A new pair is a line in `MOVES`, one in `NEXT`, its keys in `combo-keys.mjs` (`g
 | `flow-boss.mjs` | `[--weapon longsword] [--l, --r] [--way]`: on the serpent's stunned heads |
 | `flow-look.mjs` | `<picture.jpg>`: how hot the blades are at links 1, 4, 7, 10, 13 and after |
 | `flow-film.mjs` | `<folder> <dead or serpent> [seconds] [--weapon longsword --gap .3]`, then `<folder> --join`: film and sheet from the game camera |
+
+## The edge (31 December 2026)
+`edge.mjs` (a bot fights at the bridge's rail for two minutes with one weapon set and counts the falls; `--old` for the code before), `edge-keys.mjs` (the same with real keys, 50 s), `edgefilm.mjs` (film or sheet), and `rail`, `fall` in `tools/vista/fight/test.mjs`. Every fall was a roll: `fight.js` `leaves` let any roll with enough way in it cross the edge. Now `Arena.railed` stops it where a chain of the place hangs (`place.rails`, `[x0,z0,x1,z1]`) or where the map of heights ends, and `leaves` where no key was held. Open brink left on the shrine: the lip of the landing below the alcove (x -8 to -5, z 1 to 1.5). All other places are closed.
