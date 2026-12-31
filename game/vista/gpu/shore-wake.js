@@ -2,6 +2,7 @@
 // NOBODY HAS TO CALL ANYTHING: whoever is told to the light of the place (world.own.known(root), as every body is) is followed from then on by the joints in KEEL, the hero by his feet. Besides, on world.own.sea.wake:
 //   drop(x,z,r,k,f)     something falls in: r how wide, k how many metres it presses the water down, f froth (a man .4,.08,.6; a stalker that comes down on its side 1.0,.16,1)
 //   hump(x,z,r,v,dt)    the water swells up there, v metres a second, called every picture for as long as it is to stand: before a surge .8,.5
+//   swell(x,z,yaw,k,dt) one gathers himself to throw himself forward: before his breast the water heaps up, runs ahead of him and begins to break. x, z his middle, his snout three metres and a half before it (a stalker); k 0..1 how far he is with it. Every picture as well
 //   froth(x,z,r,f)      only froth
 // wgsl/shore-stir.wgsl pushes the water, shore-wake.wgsl moves it on, shore-lean.wgsl tells how steep it is, shore-sea.wgsl draws it.
 export const FILES=['shore-wake-at','shore-stir','shore-wake','shore-lean'];
@@ -18,6 +19,7 @@ export class Wake{
  drop(x,z,r=.4,k=.08,f=.5){if(this.once.length<24)this.once.push([x,z,Math.max(r,.12),k,f,1])}
  hump(x,z,r,v,dt=1/60){if(this.once.length<24)this.once.push([x,z,r,v*dt,0,0])}
  froth(x,z,r,f=.5){this.drop(x,z,r,0,f)}
+ /* a heap of water that stays where it is runs off to all sides and is flat at once: it has to go along with what pushes it, nearly as fast as a wave, and its foremost edge breaks */swell(x,z,yaw,k,dt=1/60){if(!(dt>0))return;const s=Math.sin(yaw),c=Math.cos(yaw),a=2.9+.9*k,r=.65;this.hump(x+s*a,z+c*a,r,.7+.5*k,dt);if(k>.3)for(let i=-2;i<3;i++){const u=a+r*1.25*Math.cos(i*.52),w=r*1.45*Math.sin(i*.52);this.froth(x+s*u+c*w,z+c*u-s*w,.24,5*dt*(1-.15*Math.abs(i)))}}
  step(dt){this.dt+=dt}
  /* where a joint is, how wide it lies in the water and how high it lifts it */spot(q){const e=q.j.matrixWorld.elements,x=e[12],y=e[13],z=e[14],G=this.w.place.land,top=Math.max(G.pick('L',x,z),0);let r=q.r,k=0;if(top-G.pick('H',x,z)>.03){const under=top-y+r;if(under>0){k=LIFT*Math.min(under,2*r,.55)*Math.exp(-Math.max(0,top-y-r)/.35);if(y>top)r=Math.sqrt(Math.max(0,r*r-(y-top)**2))}}return[x,z,Math.max(r,.13),k]}
  /* everybody who is in the square, part by part: [end, end, how fast, what it keeps in mind] */parts(cx,cz,dt){const L=[],add=(c,v)=>{let last=null;for(const q of c){const p=this.spot(q),o=q.was;/* going down slowly it makes no froth, breaking out or falling in it does */const up=o&&dt>0?(q.j.matrixWorld.elements[13]-q.y)/dt:0;q.y=q.j.matrixWorld.elements[13];q.v=o&&dt>0?Math.hypot(p[0]-o[0],p[1]-o[1])/dt+Math.max(0,up-1.1,-up-2.2):0;q.from=o&&q.v<30?o:p;q.was=p;if(last&&(p[3]>0||q.from[3]>0||last.was[3]>0||last.from[3]>0))L.push([last.was,q.was,last.from,q.from,Math.max(last.v,q.v)*(p[3]>0||last.was[3]>0?1:0)]);last=q}if(c.length===1&&(last.was[3]>0||last.from[3]>0))L.push([last.was,last.was,last.from,last.from,last.v])};
