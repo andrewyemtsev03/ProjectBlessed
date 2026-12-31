@@ -9,9 +9,9 @@ The **Carrion runner** is made and approved; the owner wanted it bigger. The **C
 | | |
 |---|---|
 | Size in the game | **1.3 times the file: 2.86 m nose to tail, back at the hip 1.03 m, head 1.21 m at rest and 1.66 m raised (`guard`), .41 m wide.** The file itself is 2.20 m long and .79 m high |
-| Triangles | `runner` 16,500 near; `runner_low` 5,000 far and for the shadow, on the same corners |
+| Triangles | `runner` 16,692 near; `runner_low` 5,000 far and for the shadow, on the same corners |
 | Pictures | one set, 2048, WebP: colour, normal, occlusion + roughness |
-| Bones | 42 and `root`; no clips |
+| Bones | 44 and `root`; no clips |
 | On the screen | 100 to 300 pixels long at the game's camera, 1080p |
 
 ### Bones
@@ -38,7 +38,17 @@ b.bones.Jaw.rotation.x=.5; b.step();             // every picture, after the joi
 b.far(true);                                     // the thin form
 ```
 
-A pack shares corners, weights and pictures. Each animal still gets a material and buffers of its own, as every body here that bends itself. What a dozen cost has **not been measured**.
+A pack shares corners, weights and pictures. Each animal gets a material and buffers of its own, as every body here that bends itself: see *What a pack costs*.
+
+### Eyes, all three animals
+
+`LeftLid` and `RightLid` hang on `Head`. **No clip may move them:** `b.step()` lays them from `b.lid`, 0 open to 1 shut.
+
+```js
+b.blink(t);      // every picture while it is awake, t in seconds: sets b.lid. Irregular, sometimes twice, every animal in its own time
+b.lid=1;         // asleep, dead, belly up in the sun
+b.lid=.4;        // a narrowed eye; then no blink()
+```
 
 ### For the animator
 
@@ -53,12 +63,12 @@ A pack shares corners, weights and pictures. Each animal still gets a material a
 | `leap_wind` | `leap_wind`, `leap` | hips .27 m down, on its haunches, tail steeply up over `Tail1`..`Tail5` |
 | `brace` | `feed`, `feed_tug`, `squabble` | hips .12 m down and back, feet set forward, snout on the sand |
 | `thrown` | `thrown`, `land_*` | everything loose, tail whipping after |
-| `sleep` | `sleep` | hips .475 m down, spine, neck and tail curled in a ring; the eye stays open |
+| `sleep` | `sleep` | hips .475 m down, spine, neck and tail curled in a ring, `"lid":1`: eyes shut |
 | `feed` `scream` `swing` `stride` | the rest | |
 
 - `plant:[dy,dz,fl,fr,zl,zr]` in a pose moves the hips and stands both feet flat: `plant` in `stage.mjs` solves hip, knee and hock from the side and can be taken over for the clips.
 - Past these poses the fold between flank and thigh gives first.
-- No eyelids, no lips; all toes of a foot move together, and all fingers of a hand; plain linear blending.
+- No lips; all toes of a foot move together, and all fingers of a hand; plain linear blending.
 
 ## Cliff flyer
 
@@ -67,9 +77,9 @@ A pack shares corners, weights and pictures. Each animal still gets a material a
 | | |
 |---|---|
 | Size in the game | **1.25 times the file: wings 6.35 m across, 3.2 m from beak to trailing toes; crest at 1.76 m stalking, 2.0 m perched, 2.29 m rearing** |
-| Triangles | `flyer` 19,996 near; `flyer_low` 6,000 far, on the same corners |
+| Triangles | `flyer` 20,188 near; `flyer_low` 6,000 far, on the same corners |
 | Pictures | one set, 2048, WebP |
-| Bones | 55 and `root`; no clips. Sixteen of them (`Web0`..`Web7`, both sides) lay themselves |
+| Bones | 57 and `root`; no clips. Sixteen of them (`Web0`..`Web7`, both sides) lay themselves |
 
 **Bones.** `Hips` > `Spine` > `Spine1` > `Spine2` > `Neck` > `Neck1` > `Neck2` > `Head` > `Jaw` > `Tongue` > `Tongue1`; `Breath`; `Tail`. The wing: `LeftShoulder` > `LeftArm` > `LeftForeArm` > `LeftHand` (the wrist it walks on) > `LeftFingers` (the three claws) and `LeftWing1` > `LeftWing2` > `LeftWing3` (the long finger). `LeftUpLeg` > `LeftLeg` > `LeftFoot` > `LeftToeBase` > `LeftToeEnd`.
 
@@ -89,7 +99,7 @@ A pack shares corners, weights and pictures. Each animal still gets a material a
 | `rear` | the wing blow: up on its hind legs, both wings wide |
 | `fall` | thrown and struck out of the air: everything slack |
 
-At a flat, near view from the ground the inside of a folded wing can catch pale light; from the game's camera it does not show.
+The inside of a folded wing no longer catches pale light, not even from the ground (`LOOK.flyer` in `body.js`): where the smoothed skin leans away from the eye, its own facing is used.
 
 ## Surf stalker
 
@@ -98,9 +108,9 @@ At a flat, near view from the ground the inside of a folded wing can catch pale 
 | | |
 |---|---|
 | Size in the game | **1.1 times the file: 6.39 m nose to tail, 1.16 m wide; walking the back at about 1.5 m and the sail at 2.17 m; pressed flat with the sail down 1.35 m** |
-| Triangles | `stalker` 30,000 near, a third of them the head; `stalker_low` 9,000 far, on the same corners |
+| Triangles | `stalker` 30,192 near, a third of them the head; `stalker_low` 9,000 far, on the same corners |
 | Pictures | one set, 2048, WebP |
-| Bones | 43 and `root`; no clips |
+| Bones | 45 and `root`; no clips |
 | On the screen | 285 to 550 pixels long at the game's camera, 1080p |
 
 **Bones.** `Hips` > `Spine` > `Spine1` > `Spine2` > `Spine3` > `Neck` > `Neck1` > `Neck2` > `Head` > `Jaw` (the tongue is grown to it, as a crocodile's is); `Breath` on `Spine1`; `Tail1`..`Tail8`; `LeftShoulder` > `LeftArm` > `LeftForeArm` > `LeftHand` > `LeftFingers`; `LeftUpLeg` > `LeftLeg` > `LeftFoot` > `LeftToeBase`. **`Sail1`..`Sail6`**, front to back, each on the part of the spine under it: all turned to -60..-76° round X the sail lies down on the back, turned round Z it leans or sinks to the side.
@@ -119,6 +129,21 @@ At a flat, near view from the ground the inside of a folded wing can catch pale 
 | `surge` | `surge_wind`, `surge`: flat, sail folded |
 | `slap_wind` | `slap_wind`, `slap`: tail up and bent aside |
 | `toppled` | `toppled`, `die_water`: belly up |
+
+## What a pack costs
+
+Milliseconds of the graphics card added to one picture, 2560 × 1440, all in the near form, posed, skin bent and shadow drawn anew every picture. Read as the picture with the pack less the same picture without it. In brackets a second way of reading (every picture waited for); the two differ by as much as the noise, a few tenths. Card idle (0%) before every test, processor 12–19% (42% before the stalkers on High). `tools/vista/shore-foes/cost.mjs`.
+
+| | Medium | High |
+|---|---|---|
+| picture without them | 5.1–5.2 | 6.9–7.4 |
+| 12 / 24 runners | 0.30 (0.39) / 0.64 (1.28) | 0.30 (0.78) / 0.64 (1.24) |
+| 6 / 10 flyers | 0.36 (0.22) / 0.45 (0) | 0.36 (0.27) / 0.82 (0.33) |
+| 5 / 8 stalkers | 0.38 (0.34) / 0.41 (0.57) | 0.38 (0.41) / 0.49 (0.54) |
+
+The processor's part, bones and webs: 24 runners 0.31 ms, 10 flyers up to 0.31, 8 stalkers 0.12.
+
+**Materials are not shared between animals, on purpose.** 24 runners drawn but not bent cost 0.29 ms on High; that is the most that sharing could touch, and it would save only part of it. Freezing, Fate's pale fire and the tint are numbers in each animal's own material and would have to move elsewhere.
 
 ## Tripo, so far
 

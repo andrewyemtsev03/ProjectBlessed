@@ -48,7 +48,7 @@ With it: `from,near,aim` when it may begin; `dmg,push,graze`; `parry:false` cann
 | `pack.hold,circle` | `{many:4,at:[2.2,3.2]}` stand close, `{at:[4.5,6]}` the others run round. Without: all on `ring` |
 | `pack.late` | `{many:4,below:.5}` the last 4 of its number keep out of sight until half of the others are dead |
 | `pack.flinch` | `{within:2.5,sec:.4,back:.6}` when one beside it dies |
-| `pack.from:'water'` | `leash` is counted from the waterline. With `pace.wade` (m/s in the wet), `pace.dry:{beyond,turn}`, `circle.wet` |
+| `pack.from:'water'` | `leash` is counted from the waterline, and along the shore from their ground. With `pace.wade` (m/s in the wet), `pace.dry:{beyond,turn}`, `circle.wet` |
 | `fly` | `{height,most,lame,stays,up,down,lies,pace,dips,reach,ring}` (`FLY` in `roam-beast.js`): at most `most` of them up, never again below `lame` of its health, struck or frozen it falls |
 
 `js/roam-trial.js` holds the runner, the flyer and the stalker of the design in these words, on skeletons: `&kind=runner&many=12`. Take your table from there.
@@ -98,14 +98,21 @@ A line in `PLACES` and `anchors.json` handed on as `place.anchors`:
 ## 4. What is always so
 
 - The blows of a pack reach him within .30 s of each other or at least .80 s apart, in the whole place, so that every one can be read. One side of the ring stays open, the way he is going.
+- A creature turns to him in its tell, so it may begin a blow running beside him: `aim` is widened by what `pace.turn` can make good before the lock. A blow that is a lane comes alone, for nobody knows when it meets a man who runs.
+- Lone beasts share that clock: before a blow the `Mind` asks `F.turns?.fits(s)` (seconds until it can first meet him) and waits if it says no; as it begins, `F.turns?.says(s)` (until it can last meet him). Then `clock:true` in the kind's file. Without it the packs hold back as long as `may` says no.
+- A dive begins only where the player sees the flyer (`VIEW` of camera.js), and `late` ones come only from where he does not.
+- Who flies comes down only on good ground; struck out of the air beyond the edge it falls onto the nearest.
+- If he stands where none of them can come up to him, they give up after `pack.level` seconds (5) and their `patience`.
 - As long as one pack hunts him, the others do not come by sight: only if he walks into them, or strikes one.
 - No chest opens while a pack hunts him.
 - **Nothing here heals the hero** (the owner's word): no chest, no kill, no rest.
 - No creature heals while he is about. Given up, they walk home; at home and he out of sight, they are whole.
 - Nobody finds him before he has taken a step after he came or woke.
-- The dead stay dead and the open chests open until he leaves the place. When he falls he wakes at `start`.
+- The dead stay dead and the open chests open until he leaves the place. When he falls he wakes at `start`, and whoever hunted him lets go of him, however soon he is up.
 
-Tests: `tools/vista/roam/` (`bots.mjs` the rules in Node with seeds, `place.mjs hunt|death|wheel|chest`, `all.mjs dead|plain|wheel|runner|stalker` every weapon and relic, `trial.mjs long|warner|look <kind> <many>`, `cost.mjs`, `film.mjs`). A new kind goes into `all.mjs <kind>` first.
+Tests: `tools/vista/roam/` (`bots.mjs` the rules in Node with seeds, `place.mjs hunt|death|wheel|chest`, `all.mjs dead|plain|wheel|runner|stalker` every weapon and relic, `trial.mjs long|warner|look <kind> <many>` and `trial.mjs air circle|edge|fate|hand` for the flyers, `cost.mjs`, `film.mjs`). A new kind goes into `all.mjs <kind>` first.
+
+The tables of the runner, the flyer and the stalker are in the metres of the finished bodies: keep a pack's `size` at 1 for them. It would make them taller and quicker, but not their reach longer.
 
 ## 5. For the dinosaurs: what is done and what is not
 
@@ -140,13 +147,13 @@ The body:
 
 **The clips.** A tell, a blow or a rest is stretched to the seconds of the rules, so keep the design's lengths (`CLIPS` in `great-plain.js`). Below half its health the Tyrant's tells are a tenth shorter.
 
-- Tyrant, looped: `sleep idle sniff walk turn_l turn_r run dazed held`. Once: `wake` 2.4, `bite_wind` 1.0, `bite_again` .85 (the second of two), `bite` .16, `bite_rest` 1.2, `plough_wind` 1.2, `plough` .45, `plough_rest` 1.3, `stamp_wind_l/_r` .95, `stamp_l/_r` .12, `stamp_rest` .9, `tail_wind_l/_r` 1.1, `tail_l/_r` .38, `tail_rest` 1.2, `run_wind` 1.3, `run_rest` 1.5, `chain_wind` 1.15, `chain` .34, `chain_rest` 1.3, `roar` 2.6 (one clip, wind to rest; the roar itself begins at .7), `kneel` 1.2 (also .8 to 1.6 when the Stomp shakes it), `die` 4.5.
+- Tyrant, looped: `sleep idle sniff walk turn_l turn_r run dazed held`. Once: `wake` 2.4, `bite_wind` 1.0, `bite_again` .85 (the second of two), `bite` .16, `bite_rest` 1.2, `plough_wind` 1.2, `plough` .45, `plough_rest` 1.3, `stamp_wind_l/_r` .95, `stamp_l/_r` .12, `stamp_rest` .9, `tail_wind_l/_r` 1.1, `tail_l/_r` .38, `tail_rest` 1.2, `run_wind` 1.3, `run_rest` 1.5, `slam_wind` 1.15, `slam` .34, `slam_rest` 1.3 (hip and shoulder thrown to its right; what hurts runs from the tail forward), `roar` 2.6 (one clip, wind to rest; the roar itself begins at .7), `kneel` 1.2 (also .8 to 1.6 when the Stomp shakes it), `die` 4.5.
 - Club-tail, looped: `graze idle walk turn_l turn_r shove hammer_stuck drop_lie hunker dazed held`. Once: `warn` 1.6 (the club strikes the sand at .55 and 1.25), `sweep_wind_l/_r` 1.0 (.85 the second time), `sweep_l/_r` .36, `sweep_rest` 1.1, `hammer_wind` 1.15, `hammer` .12, `hammer_free` .5, `circle_wind` 1.3, `circle` .6, `circle_rest` 1.5, `shove_wind` 1.0, `shove_rest` 1.0, `drop_wind_l/_r` .95, `drop_l/_r` .18, `drop_up` .5, `hunker_in` .6, `hunker_out` .5, `sag` 1.0, `die` 3.6.
 - `_l` and `_r`: the foot that stamps, the side it drops to, and for tail and sweep the side the tail **starts** from.
 - **On the spot, all of them.** The rules carry the root through `run`, `plough` and `shove`, and turn it once round in `circle`: that clip only bends, it must not turn.
 - The place a blow falls on is fixed .35 to .45 s before it. From then on the body should look committed.
 
-**`guide({..})`, what no clip can know**: `to` {x,z} the hero, `look` how far to turn the head to him (radians, + to its left), `speed` m/s, `side` 1 left / -1 right, `p` 0 to 1 through the tell, `at` {x,z} where the foot or the club has to come down (null otherwise), `tail` radians from straight behind while it swings, `head:'down'`, `lies` 1 left / -1 right / 0. Tyrant also: `foot,up`, `chain` (where the end of the chain is, radians from straight ahead), `loose` (below half: the chain hangs free), `blind` (he stands on its blind side). Club-tail also: `lift` (club up, 0 to 1), `stuck` {x,z} while the club is in the sand, `low`, `angry`.
+**`guide({..})`, what no clip can know**: `to` {x,z} the hero, `look` how far to turn the head to him (radians, + to its left), `speed` m/s, `side` 1 left / -1 right, `p` 0 to 1 through the tell, `at` {x,z} where the foot or the club has to come down (null otherwise), `tail` radians from straight behind while it swings, `head:'down'`, `lies` 1 left / -1 right / 0. Tyrant also: `foot,up`, `slam` (what of its right side strikes just now, radians from straight ahead), `lean` (1 over its left leg, -1 thrown to its right), `blind` (he stands on its blind side). Club-tail also: `lift` (club up, 0 to 1), `stuck` {x,z} while the club is in the sand, `low`, `angry`.
 
 **Events it needs back** through `onEvent`: `foot_down` {x,z,v} at each step (print, thud, slight shake), `body_down` {x,z} when the dying beast hits the ground (dust, shake). Any other name is handed to the sound. No event decides whether somebody is hurt: the rules do that by their own clock, so a blow has to land at the **end** of `stamp` and `hammer`, and at once in `bite` and `drop`.
 

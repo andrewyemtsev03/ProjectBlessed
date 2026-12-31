@@ -1,4 +1,4 @@
-// Every weapon and every relic against those who live in a roaming place, one after the other, by the rules: does it reach them, what do they lose, how do they take it. node all.mjs dead|plain|wheel|tyrant|clubtail [names..]
+// Every weapon and every relic against those who live in a roaming place, one after the other, by the rules: does it reach them, what do they lose, how do they take it. node all.mjs dead|plain|wheel|tyrant|clubtail|runner|flyer|stalker [names..]   (of those a blow kills there are soon none left, "no more of them": give the names, a few at a time)
 import {roam} from './lib.mjs';
 const kind=process.argv[2]||'dead',only=process.argv.slice(3),GREAT=['tyrant','clubtail'].includes(kind),lone=kind==='wheel'||GREAT;
 // name, left, right, what he does: [second, press, seconds held], or a relic
