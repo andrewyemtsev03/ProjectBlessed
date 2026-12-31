@@ -12,6 +12,7 @@ const START={shrine:{first:[11.4,12.2,3.3],again:[5.7,3.3,4.2]},'':{first:[6.6,5
 const SPRINT={k:1.63,up:5.5,down:7,skid:6},/* shift: so much quicker than his run (7.5 m/s), and how softly he comes to it and out of it. skid: how softly he stops if every key is let go, a metre instead of half of one; whatever he does next ends it */TIGHT=.10,/* he walks on while he strikes with a weapon of one hand. ?walkSword=0: he stands to every strike, as he did before (to compare) */WALKS=new URLSearchParams(location.search).get('walkSword')!=='0',has=(c,n)=>Array.isArray(c)?c.includes(n):c instanceof Map||c instanceof Set?c.has(n):!!c&&n in c,pick=(c,l)=>l.find(n=>has(c,n))||l[0];
 
 /* ---- where one may stand, and what lies beyond the edge ---- */
+import {len} from './len.js';/* Math.hypot without its garbage */
 class Arena{
  constructor(world){this.w=world;Object.assign(this,heights(world));/* N, h */this.b=world.bounds;this.sol=(world.place.solids||[]).filter(s=>s.length===3);this.box=(world.place.solids||[]).filter(s=>s.length>3);
   const C=.25,b=this.b,w=this.gw=Math.ceil((b.max.x-b.min.x)/C),h=this.gh=Math.ceil((b.max.z-b.min.z)/C);this.C=C;this.g=new Uint8Array(w*h);this.hy=new Float32Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=b.min.x+(i+.5)*C,z=b.min.z+(j+.5)*C;let ok=1;for(let a=0;a<8&&ok;a++)if(!this.on(x+Math.cos(a*.785)*.38,z+Math.sin(a*.785)*.38,.3))ok=0;this.g[j*w+i]=ok;this.hy[j*w+i]=ok?this.y(x,z):0}}
@@ -27,10 +28,13 @@ class Arena{
  // direction in which the stone ends, or null
  rim(x,z,r=.35){let a=0,b=0;for(let i=0;i<16;i++){const c=Math.cos(i/16*TAU),s=Math.sin(i/16*TAU);if(this.y(x+c*r,z+s*r)===null){a+=c;b+=s}}const l=Math.hypot(a,b);return l>.01?[a/l,b/l]:null}
  // out of whatever stands there: round things, and walls and chests, which have four sides
- clear(p,R){for(const s of this.sol){const dx=p.x-s[0],dz=p.z-s[1],d=Math.hypot(dx,dz)||.01,o=s[2]+R-d;if(o>0){p.x+=dx/d*o;p.z+=dz/d*o}}
-  for(const s of this.box){if(p.x<=s[0]-R||p.x>=s[2]+R||p.z<=s[1]-R||p.z>=s[3]+R)continue;const dx=p.x-cl(p.x,s[0],s[2]),dz=p.z-cl(p.z,s[1],s[3]),d=Math.hypot(dx,dz);if(d>=R)continue;if(d>1e-6){p.x+=dx/d*(R-d);p.z+=dz/d*(R-d);continue}/* he is in it: out by the nearest side */const L=[p.x-s[0],s[2]-p.x,p.z-s[1],s[3]-p.z],i=L.indexOf(Math.min(...L));p[i<2?'x':'z']+=(i%2?1:-1)*(L[i]+R)}}
+ clear(p,R){let x=p.x,z=p.z;for(const s of this.sol){const dx=x-s[0],dz=z-s[1],m=s[2]+R;if(dx*dx+dz*dz>m*m+1e-6)continue;const d=len(dx,dz)||.01,o=m-d;if(o>0){x+=dx/d*o;z+=dz/d*o}}
+  for(const s of this.box){if(x<=s[0]-R||x>=s[2]+R||z<=s[1]-R||z>=s[3]+R)continue;const dx=x-cl(x,s[0],s[2]),dz=z-cl(z,s[1],s[3]),d=len(dx,dz);if(d>=R)continue;if(d>1e-6){x+=dx/d*(R-d);z+=dz/d*(R-d);continue}/* he is in it: out by the nearest side */const a=x-s[0],b=s[2]-x,c=z-s[1],e=s[3]-z,m=Math.min(a,b,c,e);if(m===a)x-=a+R;else if(m===b)x+=b+R;else if(m===c)z-=c+R;else z+=e+R}p.x=x;p.z=z}
  // is a body of that size pressed too far into something, and further than it was? Two things that stand close push him into each other: a hand's breadth (TIGHT) is let pass, more would let a roll through a row of them, step by step
- deep(x,z,R,was){const o=(s,x,z)=>{if(s.length===3)return s[2]+R-Math.hypot(x-s[0],z-s[1]);const d=Math.hypot(x-cl(x,s[0],s[2]),z-cl(z,s[1],s[3]));return d>1e-6?R-d:R+Math.min(x-s[0],s[2]-x,z-s[1],s[3]-z)};for(const L of [this.sol,this.box])for(const s of L){const d=o(s,x,z);if(d>TIGHT&&(!was||d>o(s,was.x,was.z)+1e-6))return true}return false}
+ deep(x,z,R,was){return this.deeper(this.sol,x,z,R,was)||this.deeper(this.box,x,z,R,was)}
+ deeper(L,x,z,R,was){/* most of them are far off: nothing is asked of those */for(const s of L){if(s.length===3){const a=x-s[0],b=z-s[1],m=s[2]+R;if(a*a+b*b>m*m)continue}else if(x<=s[0]-R||x>=s[2]+R||z<=s[1]-R||z>=s[3]+R)continue;const d=this.into(s,x,z,R);if(d>TIGHT&&(!was||d>this.into(s,was.x,was.z,R)+1e-6))return true}return false}
+ // so far is it in there, metres; -1: not at all
+ into(s,x,z,R){if(s.length===3){const a=x-s[0],b=z-s[1],m=s[2]+R;return a*a+b*b>m*m?-1:m-len(a,b)}const a=x-cl(x,s[0],s[2]),b=z-cl(z,s[1],s[3]);if(a*a+b*b>R*R)return-1;const d=len(a,b);return d>1e-6?R-d:R+Math.min(x-s[0],s[2]-x,z-s[1],s[3]-z)}
  // keeps a body on its feet, and on the side of everything it came from
  keep(p,r,was){const R=r*.8;this.clear(p,R);this.edge(p,r);if(!was)return;for(let n=0;n<4&&this.deep(p.x,p.z,R,was);n++)this.clear(p,R);if(this.y(p.x,p.z)===null||this.deep(p.x,p.z,R,was)||/* nor over the narrowest place between two of them in one stride */this.deep((p.x+was.x)/2,(p.z+was.z)/2,R,was)){p.x=was.x;p.z=was.z}}
  // back from where the stone ends
