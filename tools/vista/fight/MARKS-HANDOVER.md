@@ -1,0 +1,19 @@
+# Handover: THRESHOLD, the Hand's marks, the dust of each place (Agent 154, 2026-12-31)
+
+**Done**
+- THRESHOLD (`gpu/foes/door-fx.js`: `burns`, `spills`, `SIGN.stamp/ring` style 3; `gpu/wgsl/door-floor.wgsl`: branch `C.z>2.5`): fire in the joints and cracks, an exact broken rim, a ring closing on him until the blow; then tongues of fire of different reach and height, smoke, embers, small fires along cracks, all gone in about a second. The wave of the last phase uses the same cracks, without the closing ring.
+- The Hand (`gpu/wgsl/blow.wgsl`, the `uEye` block and `beat`; `js/fight-hand.js`, `showTap`): a pool of the bottle's liquid, one tongue more with each beat, black with a pale rim once the place is final; bone dust from the rim.
+- Dust by place (`FLOOR` in `js/fight-show.js`, tints in `gpu/wgsl/grain.wgsl`): ossuary, ringers, choir. Other places as before.
+
+**Proven, on this work before main was merged into it (f1a83f63)**
+- `door/test.mjs rules` and `players`; in the game door-win, -hits, -body, -rules, -hero, -view, -seen and hand-win, -rules, -hero, -place, -kill, -sound: all passed.
+- `marks.mjs --replay 25`, old code (1eb404e3) against new: the same file for the Door and for the Hand. Shrine, hero struck: five pictures the same byte for byte.
+- After the merge only `tools/check/check.mjs` was run: passes.
+
+**Not done**
+- No test in the game since main was merged in.
+- `hand/timing.mjs` did not run: `tools/vista/raw/hand/raw.glb` is not in this copy.
+- `js/hero-moves.js` (`throws`) still throws snow in the ossuary, the loft and the choir with some special strokes: use `fx.floor` there instead of `fx.g`. Left alone, not part of the job.
+- The WebGL page (`js/fight-fx.js`) keeps the old marks.
+
+**Next step**: `FIGHT_PAGE=gpu-fight.html node tools/vista/fight/test.mjs door-win door-hits`, then `hand-win hand-rules`, on the merged code.
