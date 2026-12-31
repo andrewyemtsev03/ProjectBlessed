@@ -4,6 +4,7 @@ export const LENGTH=8;
 export const CLUBTAIL={hp:1800,half:.4,r:1.3,walk:1.6,near:4.2,turn:{left:1.1,right:1.1},cool:[1.6,1.1],greed:99/* it bears it */,
  armour:{front:{until:1.00/* radians */,takes:.35},side:{until:2.10,takes:.70},back:{takes:1.20},belly:1.50,club:1,hunker:.20},
  sag:{blows:15,pause:2.5,sec:1.0},back:4/* blows from behind, and it goes round once */,beside:1/* s close at its side */,hunker:{every:14,blows:3},
+ alarm:{sec:1.6,at:[.55,1.25]/* the club on the sand */,pause:1.8,bend:1.0/* radians its tail reaches round */,beside:.6/* so far beside him it comes down */},
  zones:{body:{ahead:0,side:0,r:1.3,h:2.6},head:{ahead:2.9,side:0,r:.6,h:1.4},haunch:{ahead:-1.4,side:0,r:1.1,h:2.4},club:{r:.6,h:1.4}},
  bumps:[{ahead:0,side:0,r:1.15},{ahead:-1.4,side:0,r:.95},{ahead:1.6,side:0,r:.95},{ahead:2.9,side:0,r:.5}],
  moves:{
@@ -15,7 +16,7 @@ export const CLUBTAIL={hp:1800,half:.4,r:1.3,walk:1.6,near:4.2,turn:{left:1.1,ri
   hunker:{to:7,wind:.60,lock:0,out:2.50,rest:0,shape:'none',dmg:0,push:0,stays:true,leaves:.5/* it gets up again, if nobody is there to be struck */}}};
 export class Clubtail extends Great{
  constructor(H,size=1,home){super(H,CLUBTAIL,size,home)}
- clear(){super.clear();this.behind=0;this.near=0;this.shut=99;this.into=0;this.spin=false;this.told=false}
+ clear(){super.clear();this.behind=0;this.near=0;this.shut=99;this.into=0;this.spin=false;this.round=this.beaten=0;this.beat=-1;this.bend=0}
  // how much a blow counts by where he stands. One count, never two
  takes(s){const A=this.W.armour,o=Math.abs(s.off);return this.lying?A.belly:this.hidden?A.hunker:o<A.front.until?A.front.takes:o<A.side.until?A.side.takes:A.back.takes}
  get lying(){const f=this.f;return f.state==='rest'&&f.move==='drop'&&f.st<this.len-this.W.moves.drop.rises}
@@ -43,7 +44,10 @@ export class Clubtail extends Great{
  over(m){this.twice=false;super.over(m)}
  falls(...a){this.twice=false;this.spin=false;return super.falls(...a)}
  finds(){return false}
- // it only warns: its tail toward him, and the club on the sand twice
- warns(on,at){const f=this.f;if(f.dead)return;this.look=at;if(on&&f.state==='sleep'){this.go('warn');this.told=0}else if(!on&&f.state==='warn')this.go('sleep');if(f.state==='warn')for(const t of [.55,1.25])if(this.told<t&&f.st>=t){this.told=t;this.H.tell('beats')}}
+ // it only warns. It turns its tail to him; as soon as the tail can be bent toward him the club comes down on the sand twice, and again every now and then as long as he stays: without a pause if he is near. on: false when he has gone
+ warns(on,at,dt=0,near=false){const f=this.f,A=this.W.alarm;if(f.dead)return;this.look=at;if(on&&f.state==='sleep'){this.round=0;this.beaten=0;this.beat=-1;this.go('warn')}else if(!on&&f.state==='warn')this.go('sleep');if(f.state!=='warn'||!at)return;const back=this.see({x:at[0],z:at[1]}).back;/* beside him, not on him: it only warns */if(this.beat<0)this.by=back>=0?1:-1;this.bend=cl(back-this.by*A.beside,-A.bend,A.bend);if(this.beat<0){if(Math.abs(back)<=A.bend+.05){this.beat=0;this.round++;this.H.tell('warns',{round:this.round})}return}
+  const was=this.beat;this.beat+=dt;for(const t of A.at)if(was<t&&this.beat>=t){this.beaten++;this.H.tell('beats',{bend:this.bend})}if(this.beat>=A.sec+(near?0:A.pause))this.beat=-1}
+ // has he been told? Before that nobody is attacked for standing too near
+ get warned(){return this.beaten>=2}
 }
 const turnTo=a=>Math.atan2(Math.sin(a),Math.cos(a));
