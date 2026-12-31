@@ -57,6 +57,8 @@ Through itself (`node through.mjs`, share of the skin's corners of a part that l
 
 Cost of the bodies alone (`cost.mjs`, 2560x1440, High, from the game's camera, all of them moving; card at 0 % before the test): none 6.37 ms a picture, 5 of them +0.60 ms (script 0.77), 8 of them +0.85 ms (script 1.03). Measured before the lids and the longer lunges came; a second run after them was disturbed by other work on the card and does not count.
 
+A pack hunting him by the rules (`rate.mjs`, 2560x1440, the Court with the stand-in water, card at most 6 % before the test, 31 December 2026): Medium none 8.8 ms a picture (114 a second), 5 of them 11.1 (90), 8 of them 11.7 (86); script 1.3, 2.7, 3.6 ms. High none 10.3 ms, 5 of them 11.0 (91 a second), 8 of them 10.4 (96); script 1.2, 2.5, 2.9 ms. One run each, and the turns differ by up to 4 ms: High's difference is lost in that.
+
 ## To look at it again
 All out of sight, one at a time: `HERO_MODULES=<folder> TEST_LIMIT=90 node ..`
 - `film.mjs out.mp4 --scene life|attacks --from 0 --to 8`, or `--every .5 --sheet 6` for a contact sheet. Scenes: `scenes.js`; the set with its flat water: `set.js` (a stand-in, not the shore's water).
