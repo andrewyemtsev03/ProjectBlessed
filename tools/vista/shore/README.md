@@ -37,12 +37,12 @@ The first place to roam in: a sunlit beach of the first days of the world, 210 m
 | | |
 |---|---|
 | `js/place-shore.js` | the place: what stands where, walking, views, camera |
-| `js/shore-land.js` `js/shore-plants.js` | the ground as numbers and meshes; every plant, leaf by leaf |
-| `gpu/shore.js` | the day: sun, sky, shadows, wind, sea and air put together |
+| `js/shore-land.js` `js/shore-plants.js` | the ground as numbers and meshes; every plant, leaf by leaf. The great prints are seven steps made by hand (`STEPS`), taken in turn, left and right. The tiles of sand are `userData.whole`: the bake leaves them alone, for thinned out they show a crease where two of them meet |
+| `gpu/shore.js` | the day: sun, sky, shadows, wind, sea and air put together. **The sun stays at 45° or higher**, for the shadow of a flyer is the warning before it dives and has to lie inside the picture: it begins at 51° (14:36), sinks to 46° within fifty minutes of play and stays there (`LAST`; the key N still turns the hours). `soft` .018, half the light's width: the shadow of one who hangs high is soft and grows sharp as he comes down |
 | `gpu/shore-sun.js` | two shadow maps, the fine one goes along with the hero |
-| `gpu/shore-sea.js` `wgsl/shore-sea.wgsl` | sea, surf, river: depth colour, refraction, foam that runs up and falls apart. Writes its own motion, so that the smoothing over time does not smear it. The surf comes in along the layer `S`, which takes the sandbar for a shore of its own and is rounded off farther out (`lay.mjs`) |
+| `gpu/shore-sea.js` `wgsl/shore-sea.wgsl` | sea, surf, river: depth colour, refraction, foam that runs up and falls apart. Writes its own motion, so that the smoothing over time (`wgsl/taa.wgsl`) does not smear it. That pass keeps the dark of a body in the threads of foam it has gone over, so where somebody stood a frame ago (`tWas`) the foam says that it stands still, and stirred water begins afresh every eighth frame. Where a body stirs it the sun's glint falls on fine ripples: on the bare slope of a swell it would be one white patch. The surf comes in along the layer `S`, which takes the sandbar for a shore of its own and is rounded off farther out (`lay.mjs`) |
 | `gpu/shore-wake.js` `wgsl/shore-wake` `shore-wake-at` `shore-stir` `shore-lean` | the small waves of whoever moves in the water: a square of 32 m that goes along with the hero, 6 cm a cell, 60 steps a second; asleep when nobody touches the water |
-| `gpu/shore-paint.js` | sand (dry, damp, wet, ripples, tracks) and weathered stone |
+| `gpu/shore-paint.js` | sand (dry, damp, wet, ripples, tracks) and weathered stone. The sea bed that no wave ever bares is rough (.66): as shining as wet sand it asked for a mirror ray at every point under water (2.5 ms on High) and showed the sun a second time on the bottom |
 | `gpu/shore-plants.js` `wgsl/shore-cull` `shore-frond` `shore-leaf` `shore-leaf-shade` | leaves: sorted out on the card, bent by the wind, light through them |
 | `gpu/shore-dust.js` `wgsl/shore-dust.wgsl` | what his feet throw up: dust, damp crumbs, drops |
 | `gpu/wgsl/shore-thru` `shore-fill` | light and shade between the leaves; light from the bright sand |

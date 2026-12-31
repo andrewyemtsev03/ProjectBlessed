@@ -12,6 +12,7 @@ struct Sea{r:vec4f,t:vec4f,h:vec4f}// the ground's picture: corner, 1 / size | t
 @bind var tSwell:texture_2d<f32>;// how small waves lean, how high they are
 @bind var tWake:texture_2d<f32>;// what runs out from whoever moves in the water: how steep, how it gathers the light, how high
 @bind var tFroth:texture_2d<f32>;// and its froth (b)
+@bindU var tWas:texture_2d<f32>;// how far everything was in the last frame, at half size (pipeline.js: aoZ)
 const EVERY=6.8;// seconds between two waves
 const COMES=1.75;// metres a second they come in at
 const STAYS=5.6;// seconds one is up on the sand, from the sea's edge and back to it
@@ -39,6 +40,8 @@ fn wave(S:f32,t:f32,R:f32)->Wave{let U=R+1.;if(t<=0.){let x=-1.+COMES*t;return W
  let q=.5*sqrt(max(1.-(S+1.)/U,0.));return Wave(x,far,t-(.5-q)*STAYS,t-(.5+q)*STAYS);}
 fn swell(p:vec2f,s:f32,v:vec2f)->vec3f{return textureSampleLevel(tSwell,sRep,(p+v*F.uTime)/s,0.).xyz*2.-1.;}
 fn net(p:vec2f,l:f32)->f32{let t=F.uTime;let a=textureSampleLevel(tFoam,sRep,(p+vec2f(t*.060,t*.034))/3.7,l).b;let b=textureSampleLevel(tFoam,sRep,(vec2f(p.x*.76-p.y*.65,p.x*.65+p.y*.76)-vec2f(t*.047,-t*.055))/2.9,l).b;let m=min(a,b);return m*m*6.;}
+// somebody stood here, or a step beside it, in the last frame: nearer than what is seen now at that place (P, which lay v farther back in the picture)
+fn wasHere(uv:vec2f,v:vec2f,P:vec3f)->bool{let far=(F.uPVPn*vec4f(P,1.)).w-.1;let m=vec2i(textureDimensions(tWas));let q=vec2i((uv-v)*vec2f(m)-.5);for(var i=0;i<4;i++){if(textureLoad(tWas,clamp(q+vec2i(i&1,i>>1),vec2i(0),m-1),0).r<far){return true;}}return false;}
 struct Out{@location(0) c:vec4f,/* on the screen, since the last frame; w: it counts */@location(1) m:vec4f}
 @vertex fn vs(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{return vec4f(f32((i<<1u)&2u)*2.-1.,f32(i&2u)*2.-1.,0.,1.);}
 @fragment fn fs(@builtin(position) frag:vec4f)->Out{let px=vec2i(frag.xy);let now=textureLoad(tNow,px,0);let d=textureLoad(tD,px,0);let uv=(vec2f(px)+.5)/F.uRes;let P=worldAt(uv,min(d,.99999));let G=landAt(P.xz);
@@ -80,14 +83,14 @@ struct Out{@location(0) c:vec4f,/* on the screen, since the last frame; w: it co
   let way=max(deep,0.)*(1./max(-t0.y,.4)+1.15);let keep=exp(-way*vec3f(2.30,.46,.235));let murk=1.-exp(-way*vec3f(.80,.95,1.05));let tone=mix(vec3f(.012,.200,.262),vec3f(.004,.092,.215),smoothstep(.6,3.6,deep));
   var w=bed*keep*mix(1.,lit,.45)+tone*(sun*mix(.35,1.,tapS)*.62*lit+air*.40)*murk;
   // on it: the sky, and the sun on every wave that leans the right way
-  let R=reflect(-V,N);let fr=.020+.980*pow(1.-nv,5.);w=mix(w,sky(vec3f(R.x,max(R.y,.02),R.z)),fr*mix(.4,1.,body));{let H=normalize(V+F.uMoonDir);let nh=sat(dot(N,H));w+=F.uMoonCol*tapS*(D_GGX(nh,.10)*.022+D_GGX(nh,.28)*.012)*max(dot(N,F.uMoonDir),0.)*body/max(nv,.3);}
+  let R=reflect(-V,N);let fr=.020+.980*pow(1.-nv,5.);w=mix(w,sky(vec3f(R.x,max(R.y,.02),R.z)),fr*mix(.4,1.,body));{/* where a body stirs it the water is rough all over: a swell that leans toward the sun as one smooth face would be one white patch, so there it breaks into sparks */var G=N;let st=smoothstep(.04,.22,length(wk.xy));if(st>0.){let l=clamp(log2(wide*1500.)-.9,0.,5.);let r1=textureSampleLevel(tSwell,sRep,(Q.xz+wk.xy*.3+vec2f(.16,.11)*F.uTime)/.68,l).xy*2.-1.;let r2=textureSampleLevel(tSwell,sRep,(Q.zx*vec2f(-1.,1.)+wk.yx*.3+vec2f(.09,-.14)*F.uTime)/.47,l+.5).xy*2.-1.;G=normalize(vec3f(-sl.x-(r1.x+r2.y)*.5*st,1.,-sl.y-(r1.y-r2.x)*.5*st));}let H=normalize(V+F.uMoonDir);let nh=sat(dot(G,H));w+=F.uMoonCol*tapS*(D_GGX(nh,.10)*.022+D_GGX(nh,.28)*.012)*max(dot(G,F.uMoonDir),0.)*mix(1.,.55,st)*body/max(nv,.3);}
   c=mix(c,w,hold);}
  // foam lies on top of all, in the sun and in the shade; its rim is thin, its middle a little domed
  if(foam>.004&&(ground||deep>0.)){let tap=moonTap(Q+vec3f(0.,.05,0.));let white=vec3f(.70,.72,.725)*(sun*mix(.10,1.,tap)*clamp(1.-rise*1.5,.45,1.25)+air*.62)*mix(.86,1.,dome);c=mix(c,white,foam*mix(.42,.95,dome));}
  // what it tells the pass that smooths the picture (taa.wgsl), for the water only: whoever stands out of it keeps his own motion, and so does a body under it where no foam lies over him
  var went=vec4f(0.);if(ground||deep>0.){let still=uvOf(F.uVPn*vec4f(P,1.))-uvOf(F.uPVPn*vec4f(P,1.));
-  /* the foam's way since the last frame. A wave that turns goes slower and slower: under a tenth of a point it counts as standing, everywhere alike, for that pass draws the line at about there and neighbours would fall to either side of it */
-  if(most>0.&&(ground||foam>.15)&&F.uDt>0.){let v=uvOf(F.uVPn*vec4f(Q,1.))-uvOf(F.uPVPn*vec4f(Q-vec3f(slide.x,0.,slide.y),1.));went=vec4f(select(still,v,length((v-still)*F.uOut)>.1),0.,1.);}
+  /* the foam's way since the last frame. A wave that turns goes slower and slower: under a tenth of a point it counts as standing, everywhere alike, for that pass draws the line at about there and neighbours would fall to either side of it. And where somebody has just gone by it says that it stands, or that pass would take the foam for a piece of him and keep his dark in its threads */
+  if(most>0.&&(ground||foam>.15)&&F.uDt>0.){let v=uvOf(F.uVPn*vec4f(Q,1.))-uvOf(F.uPVPn*vec4f(Q-vec3f(slide.x,0.,slide.y),1.));went=vec4f(select(still,v,length((v-still)*F.uOut)>.1&&!wasHere(uv,v,P)),0.,1.);}
   /* where the water is stirred the light on it changes sooner than that pass forgets: the dark of a body that has gone by would stay as a line round every thread of froth. So there it begins afresh every eighth frame, the one in which the camera stands straight (pipeline.js: camera): in the frame before the water says that it moves by itself, in this one that it does not. All of it at once: point by point at different times the threads would crumble */
   if(abs(wk.w)>.005||dot(wk.xy,wk.xy)>.001){let b=(u32(F.uFrame)+1u)&7u;if(b<2u){went=vec4f(still+vec2f(select(0.,.25,b==0u),0.)/F.uOut,0.,1.);}}}
  return Out(ok4(vec4f(c,now.a)),went);}
