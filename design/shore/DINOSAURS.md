@@ -257,7 +257,7 @@ About 70 longsword blows from anywhere, about 50 on the blind flank.
 - *Whole to half:* one move at a time. It answers the blind flank with the stamp only.
 - *At half:* the roar.
 - *Below half:* tells 10% shorter (none under 0.85 s). It links two: bite then bite the other way (0.85 s tell), or plough then stamp. After the second it is open 0.55 s longer. The flank slam now answers the blind flank; it uses it at most every 7 s.
-- It never does the same move three times running. After 4 blows into one rest it ends the rest early, as the Sting-Tailed Beast does.
+- It never does the same move three times running, and it never waits for him because of it: a hero before it, too far for the foot, is run at from nearer than 8 m when the plough is barred; and once it has stood ready for 2.5 s, what came before no longer counts (but for the plough and the tail). After 4 blows into one rest it ends the rest early, as the Sting-Tailed Beast does.
 - 20 blows without a pause of 2.5 s: it drops on one knee for 1.2 s, head down and open. Then not again for 18 s.
 
 If a run ends in a tree or a rock it is dazed 2.0 s. The place should offer two or three such things in the lair clearing.

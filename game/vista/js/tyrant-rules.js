@@ -19,19 +19,22 @@ export const TYRANT={hp:2800,half:.5,r:1.3,walk:3.4,near:5,turn:{left:1.7,right:
 const CALM=['hunt','wind','rest','dazed','kneel','stagger'];
 export class Tyrant extends Great{
  constructor(H,size=1,home){super(H,TYRANT,size,home)}
- clear(){super.clear();this.hung=0;this.slammed=99;this.phase=0}
+ clear(){super.clear();this.hung=0;this.idle=0/* s it has been ready to strike and nothing came of it */;this.slammed=99;this.phase=0}
+ // never the same three times running: but after such a wait it is no longer running, or he would only have to stay where nothing else reaches him. Not the plough and not the tail: where they are barred another move comes (decide)
+ may(n){return super.may(n)||this.idle>=this.W.patience.blind&&n!=='plough'&&n!=='tail'}
  // is that bearing on its blind side
  blind(s){const B=this.W.blind;return-s.off>B.a&&-s.off<B.b&&s.d<B.to}
  wind(t){const B=this.W.below;return this.phase&&this.A.shape!=='none'?Math.max(B.least,t*B.wind):t}
  bumps(){const f=this.f;return(this.asleep||f.dead?this.W.lies:this.W.bumps).map(b=>[...this.at(b),b.r])}
  zones_(s){const f=this.f,Z=this.W.zones,open=this.soft||this.blind(s),S=f.state,down=['kneel','dazed','stagger','seized'].includes(S)||['strike','rest'].includes(S)&&['bite','plough'].includes(f.move)||this.asleep;return Object.entries(Z).filter(([n])=>n!=='head'||down).map(([id,q])=>({...q,id,open}))}
  struck(){const f=this.f,K=this.W.kneel;this.blows++;this.pause=K.pause;if(this.blows>=K.blows&&f.firm<=0&&['hunt','wind','rest'].includes(f.state)){f.firm=K.firm+K.sec;this.H.tell('kneels');this.falls('kneel',K.sec)}}
- senses(dt,h,s){this.slammed+=dt;this.hung=!h.out&&this.blind(s)&&s.d<this.W.moves.slam.to+.4?this.hung+dt:Math.max(0,this.hung-dt*2);
+ senses(dt,h,s){this.slammed+=dt;this.idle=this.f.state==='hunt'&&this.f.cool<=0?this.idle+dt:0;this.hung=!h.out&&this.blind(s)&&s.d<this.W.moves.slam.to+.4?this.hung+dt:Math.max(0,this.hung-dt*2);
   if(!this.phase&&this.low&&CALM.includes(this.f.state)){/* at half: whatever it is about to do */this.phase=1;this.then=[];this.hung=0;this.H.tell('half');this.begin('roar')}}
  decide(h,s){if(this.f.cool>0)return;const M=this.W.moves,L=[];let barred=false;const add=n=>{if(this.may(n))L.push(n);else barred=true},P=this.W.patience;
   /* the blind flank, and who stands under it */if(this.phase&&this.hung>=P.slam&&this.slammed>=this.W.below.slam&&s.d<M.slam.to)add('slam');if(!L.length&&(this.hung>=P.blind&&s.d<M.stamp.to||s.d<M.stamp.under))add('stamp');
   if(!L.length){if(Math.abs(s.back)<M.tail.off&&s.d>M.tail.from&&s.d<M.tail.to)add('tail');for(const n of ['bite','plough'])if(Math.abs(s.off)<M[n].off&&s.d>M[n].from&&s.d<=M[n].to)add(n);if(Math.abs(s.off)<M.run.off&&s.d>=M.run.from&&s.d<M.run.to&&this.room(s.to,7*this.size)>=7*this.size)add('run')}
   /* twice the same, and nothing else fits where he stands: then the foot. It never just waits to be struck */if(!L.length&&barred&&s.d<M.stamp.to&&this.may('stamp'))L.push('stamp');
+  /* and where the foot does not reach either, but he stands before it: it runs at him from nearer than it otherwise would */if(!L.length&&barred&&s.d>=M.stamp.to&&s.d<M.run.from&&Math.abs(s.off)<M.run.off&&this.may('run')&&this.room(s.to,7*this.size)>=7*this.size)L.push('run');
   if(L.length)this.begin(L[this.H.rnd()*L.length|0])}
  began(n){if(n==='slam'){this.slammed=0;this.side=1/* from the front to behind */}if(n==='stamp'){this.spot=null;this.hung=0}}
  // where the parts of it are in the slam, now: pieces of the ground it marks. Beyond the hip its right side is never reached
