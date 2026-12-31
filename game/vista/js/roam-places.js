@@ -2,7 +2,7 @@
 //   packs   which creatures fill its `pack` areas, in turn: names of KINDS      lone   who stands at its `lone` spots, in turn: names of ALONE
 //   gold    what one of its chests holds, from, to     anchors   only where the place's own anchors.json has none
 // ANCHORS a place gives (anchors.json, metres): start {position,rotationY}, pack [{id,position,radius,kind?,size?}], lone [{id,position,rotationY,kind?}], chest [{id,position,rotationY}]. position may be [x,z] or [x,y,z]
-export const KINDS={runner:()=>import('./roam-trial.js').then(m=>({default:m.runner})),flyer:()=>import('./roam-flyer.js'),flyer_trial:()=>import('./roam-trial.js').then(m=>({default:m.flyer})),stalker:()=>import('./roam-trial.js').then(m=>({default:m.stalker})),dead:()=>import('./roam-dead.js'),plain:()=>import('./roam-dead.js').then(m=>({default:m.plain}))};
+export const KINDS={runner:()=>import('./roam-runner.js'),runner_trial:()=>import('./roam-trial.js').then(m=>({default:m.runner})),flyer:()=>import('./roam-flyer.js'),flyer_trial:()=>import('./roam-trial.js').then(m=>({default:m.flyer})),stalker:()=>import('./roam-trial.js').then(m=>({default:m.stalker})),dead:()=>import('./roam-dead.js'),plain:()=>import('./roam-dead.js').then(m=>({default:m.plain}))};
 export const ALONE={tyrant:()=>import('./roam-tyrant.js'),clubtail:()=>import('./roam-clubtail.js'),wheel:()=>import('./roam-wheel.js'),warner:()=>import('./roam-wheel.js').then(m=>({default:m.warner}))/* he only warns until he is provoked, and asks for the farther view: a trial of both */};
 export const PLACES={
  shore:{name:'The Lost Shore',gpu:'./place-shore.js',packs:['dead'],lone:['wheel'],gold:[18,45]},
