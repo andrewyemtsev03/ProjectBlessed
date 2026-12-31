@@ -6,7 +6,7 @@ The Cinder Maw's twin: the same type, moves, reach, reload and plain harm. Fate 
 |---|---|
 | Numbers of the trait (12 in 100, a boss takes double) and its words on the card | `game/vista/js/chaos-weapon.js`: `FATE`, `TRAITS`, `traitSays` |
 | The colours of its pale fire, pearl warmed as candle smoke is | `game/vista/js/fate-fx.js`: `PALE`, out of `FATE` in `maw-fx.js` (cards and the skill tree keep that one). The flame itself, of the shot, the vanish and the specials (`chain-fx.js`), is `FLAME` beside it: darker in the body, stronger rose and green. `hero-chain.js` and `scattergun-fx.js` take theirs from `PALE` |
-| What an execution is: he is held for a beat (`HOLDS`) while the fire climbs him, eaten from hands, feet and skull inward, 0.72 s in all (`TAKES`), a last wisp goes up where he stood, and nothing of him is left after 1.5 s; whoever roams (`roam-beast.js`) goes the same way, in the air too, look at it with `beasts.mjs`; a boss gets a flare where he was struck | `game/vista/js/fate-execute.js`: `TAKES`, `APART` |
+| What an execution is: he is held for a beat (`HOLDS`) while the fire climbs him, eaten from hands, feet and skull inward, 0.72 s in all (`TAKES`), a last wisp goes up where he stood, and nothing of him is left after 1.5 s; whoever roams (`roam-beast.js`) goes the same way, in the air too, look at it with `beasts.mjs`; a boss gets a flare where he was struck; on the Tyrant and the Club-tail (`great` in there, `flank` in `fate-fx.js`) it takes hold of the hide on the side he shot from, as large as the part it meets, licks up over the back and goes along with the beast, .4 s and its last thread at .74, look at it with `great.mjs` | `game/vista/js/fate-execute.js`: `TAKES`, `APART` |
 | How a body is eaten, edge aglow | `game/vista/gpu/material.js`: `burnt`. Of the Frozen Dead each bone has its own number, in the bottom row of its place (`elements[3]`), of a Wheel all of him has one (`uBurn`), and his shadow goes when he is half eaten (`userData.eaten`, `gpu/shadows.js`). Both are nought at rest |
 | What is seen of it | `game/vista/js/fate-fx.js`, `gpu/wgsl/fate-*.wgsl` |
 | The shot, the lick over his hand, the fire that takes somebody, the flare on a boss: three kinds in one shader | `fate-blast.wgsl`; its owner's picture: `design/approved/fate-shot-pale-fire.png` |
@@ -25,6 +25,7 @@ Another Fate weapon needs only `"infusion": "Fate"` in `weapons.json`: the roll 
     node game.mjs [dead|pack|bellwraith]   the same on the page, with the mouse
     node first.mjs [fategun|pistol] [--tier Medium]   does the first shot or the first execution hitch
     node ../maw-cost.mjs --gun fategun [--tier Medium] [--fate]   what it costs the card, only when the card is free
+    node great.mjs <folder> tyrant|clubtail [shot leap both two dagger head tail back]   the flare on the great beasts, `--cost 1` what it costs (head of the file)
     node giant.mjs <folder>          his shot and the giant's (Giant's Bone), a picture of each
     node card.mjs [folder]           demo=1&hold=fategun, and what its card says
     GAME=<other version>/game node chaos-same.mjs a.json    is the Cinder Maw still what it was: compare two of these files

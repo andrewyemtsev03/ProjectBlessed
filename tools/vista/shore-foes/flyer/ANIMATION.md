@@ -27,13 +27,31 @@ Reaches, measured: dive beak 11.7 m at the end of the lane, stab 3.1 m (3.3 with
 
 **A place says where they may sit.** `perches:[{position:[x,y,z],rotationY}]` beside `pack` in its anchors, or `perch:[..]` at the pack itself. A pack takes those within its radius + 11 m, from .35 to 6 m over its ground, and leaves at least one of its own on the ground. Good perches are open: a metre free on each side for the wings (closed they stand .6 m out, landing 3 m), nothing taller between them and the camera, and the way out (`rotationY`) clear for 4 m. Without any they rest on the ground.
 
+A pack looks at each perch itself, once, when it begins (`fits`), and leaves out without a word those it could only reach through something: 1.1 m open round its front, nothing higher before it for 3.6 m, and a gate 2.6 m out by which it is flown at. Cloths count too, if the place gives them (`place.cloths`: geometry in the world's metres).
+
+**They keep clear of what stands** (`js/flyer-air.js`: how far every spot of the ground is from the nearest thing more than 2 m high, a grid of 25 cm from the roof map and the cloths, once while loading). In the air 2.4 m where there is room, a ring round him is made narrower or flown the other way round, a dive is begun only where its lane is open and ends before what stands behind him. `walls.mjs` counts it.
+
 **While calm** one of four and more glides round them at 3 m (6.2 m from the middle, narrower where something stands), the others perch, preen, or stand on the sand; every 14 to 24 s the one in the air sits down and another drops off. Found, those on perches drop off by themselves; none begins a dive below 2.3 m.
 
-**On foot** they keep 2 m between their trunks, in the air 3.6 m beside each other. The stab: its beak meets him where the clip has it (.03 to .10 s after it starts), stops at his skin, and it draws back first if he stands under 1.9 m. The wing blow comes only if he has stood within 2.5 m for 1.2 s, and carries it off into the air if it is not lame and fewer than half of them are up.
+**On foot** they mean to keep 2 m between their trunks (measured: under 1.6 m for 1 to 2 % of the time, the nearest .9 to 1.4 m; the one whose turn it is to stab goes on, the others give way), in the air 3.6 m beside each other. The stab: its beak meets him where the clip has it (.03 to .10 s after it starts), stops at his skin, and it draws back first if he stands under 1.9 m. The wing blow comes only if he has stood within 2.5 m for 1.2 s, and carries it off into the air if it is not lame and fewer than half of them are up.
+
+**The dive, how it is got out of** (`play.mjs`, 6 flyers, a minute each, never fewer than six): its aim follows him until .6 s after the wind-up has begun, and it meets him at about 1.15 s. Standing 33 blows a minute, walking about 9 to 10, a roll .35 s after the tell 12 to 14 (too early: it aims anew), a roll .6 to 1.1 s after it 0 to 2. So: roll when it lets go, not when it rears up. Against dark ground (under the awnings, before the arcade) the wind-up is hard to see; its shadow, which stands still on the sand, tells then.
 
 **Their ends.** Limp out of the air, over the edge back onto the ground; frozen in the air it falls as it was and breaks; Fate takes it at its height; the Hand holds it struggling (`held`).
 
 **What the rules do not know and is done here by way of `own.held`:** the states `drop`, `sits`, `lifts`, and `q.perch_`. `q.F` is each one's own copy of `fly` (its `height` is that of its perch while it sits).
+
+**A pack's end is no waiting** (`last` in `js/roam-flyer.js`, numbers in `LAST`). When only two of a pack are left (or half of a small one):
+- An unhurt one is brave: it dives at once, and is on the ground 2.5 s later at the latest, where it walks up and stabs. It does not take off again.
+- One that is hurt and can still fly has had enough: up, away from him and over what stands there. From the moment no weapon reaches it any more (`F.reach`) it is out of the pack's list, so the pack counts as beaten and chests open; he still sees it fly off. Note `flees`. The unhurt one flees too if 6 s pass without any blow or it has been up for 5 s.
+- The lame one stands at bay, as before.
+- If he walks off and they let go of him, they do not come back: whoever is out of the picture is gone, whoever is in it flies off. If it was he who fell, all goes on as before: that is no victory.
+
+From "two left" to "pack over", 20 seeds (`last.mjs`), median / nine in ten under / worst, seconds: he fights, headland 7.0 / 20.8 / 25.2 before, 3.9 / 5.3 / 6.8 now; he walks off: never within 90 before, 9.8 / 11.3 / 11.4 now. Played with real keys, the last two in the air (`play.mjs busy --left 2 --aloft 1`, 6 fights): median 11.3, worst 15.7 before; 8.3 and 10.0 now. Whoever only stands there and never strikes is attacked on and on, as before.
+
+**In shade** (`SKY` in `assets/shore/foes/body.js`, `gpu/foes/flyer-shade.js`). An animal in the sun is drawn as it always was. In shade its wing skins let the sky through, its edge and whatever faces up take the sky's light (`frame.uSkyZ`, the place's own). How much of the sun reaches it is asked of the sun's own shadow map, for all of them at once, eight times a second (`Herd.shades`), so it is right under arches and rocks nobody wrote down. How much of its outline can be told, `shade.mjs`, Court: gliding under the arcade 33 % before, 74 now; winding up a dive in the shade 45 and 69; stabbing 47 and 64; in the sun the same as before (76 to 89).
+
+**Dust under a dive** (`gust`, numbers in `GUST`): the wind of its wings raises the place's own dust on the last metres before him, a little before the place is fixed and a puff when it is (.6 s), over water spray. On the headland, where its shadow falls elsewhere, a quarter of that strip changes visibly by .72 s; before, nothing did (`tell.mjs`). On white sand and in the Court's shade that dust has the colour of the ground and is hardly seen; there the spread wings are the warning.
 
 ## Where to turn what
 
@@ -59,6 +77,15 @@ Reaches, measured: dive beak 11.7 m at the end of the lane, stab 3.1 m (3.3 with
 | `all.mjs flyer <names>` | `tools/vista/roam/all.mjs`, every weapon and relic, on the real ones |
 | `look.mjs`, `ends.mjs <folder>` | stills of the pack; of how they are struck, killed, frozen, held, taken, on foot and in the air |
 | `film.mjs one\|two\|three\|four <out.mp4>` | played with real keys and mouse. Needs `MP4_MUXER=<mp4-muxer.js>` |
+| `walls.mjs [--calm] [--hunt] [--map f.json]` | how often trunk and wing tips are in something of the place |
+| `stab.mjs <out.jpg>` | the stab on foot from four sides in the game's own camera, wind-up to rest |
+| `burst.mjs <out.jpg> [--kind flyer\|runner\|dead] [--how fall\|burn\|blow]` | one frozen by the Still Heart breaks: what lies round it afterwards |
+| `play.mjs keys <keys.json> --to 45 --film <out.mp4>` | the fight played with real key and mouse events, the same each time. `play.mjs stand\|walk\|roll\|busy --sec 60`: a script at the keys, how often he is met in a minute |
+| `last.mjs [--seeds 20] [--ground flat\|headland] [--walks 1] [--old file]` | without a browser: from two left to the pack's end |
+| `last-page.mjs --place shore --pack headland --left 3` | the same in the real place, and whether chests may open |
+| `shade.mjs <out.jpg> --at "x,z;.." [--place shore]` | four set poses round him, how well each is told from its ground, and whether it is taken to be in shade |
+| `tell.mjs <out.jpg> --at "x,z,way;.."` | how much the ground before him changes in a dive's wind-up |
+| `play.mjs busy --left 2 --aloft 1 [--hurt .7] [--end 1] [--place shore --pack headland --at x,z,face]` | the end of a fight, played; tells how long it took and how long there was nobody to strike |
 | `rate.mjs <many> <Medium\|High>` | pictures a second |
 | `home.mjs [flyer\|flyer_trial]` | let go of on the Court: do they get home and up again, and which sounds were asked for and played |
 | `roam.mjs` | the real rules in the real game page, stills or film; `--edge 1`: the ground ends near him |
