@@ -8,7 +8,7 @@
 //   ARMS.on((k,d)=>..)        'bag' {what,..} after every change of what he has, whoever made it: 'equip','stow','move','drop','pick' with what the call gave back, 'took','laid','relic took' (E), 'grant' {thing,cell,chest}, 'restored'.
 //                             Before it come the events there were: 'took' {hand,took,laid,bagged}, 'laid' {hand,thing} (hand null: out of the bag; thing.at null: into it), 'relic took' {took,laid,bagged}. laid is what lies on the ground now, bagged what went into the bag
 // What he has is written down by name at every change (localStorage, KEY) and is his in the next fight. ?bag=0: nothing is read, nothing is written, and what he changes lies on the ground as it did before there was a bag, for tests.
-import {before} from './fight.js';import {blank} from './held.js';import {relicBody} from './relic-bodies.js';import {enterItem} from './held.js';import {Inventory,blocked,STARTERS} from './inventory.js';import {rollGunAffixes,validGunAffixes} from './gun-affixes.js';import {ARSENAL,box,recruit} from './unique/arsenal.js';import {Armoured} from './armour.js';
+import {before} from './fight.js';import {blank} from './held.js';import {relicBody} from './relic-bodies.js';import {enterItem,ahead} from './held.js';import {Inventory,blocked,STARTERS} from './inventory.js';import {rollGunAffixes,validGunAffixes} from './gun-affixes.js';import {ARSENAL,box,recruit} from './unique/arsenal.js';import {Armoured} from './armour.js';
 
 /* ==== THE SWITCH ==== E on something that lies there while what he holds is in its way: true, what he held goes into the bag if there is room, else to the ground. false: always to the ground, as before. What he drags out of the bag is always laid on the ground */
 export const SWAP_TO_BAG=true;
@@ -98,7 +98,7 @@ class Bag extends Inventory{
  make(t){const A=this.A,F=this.F,w=F.world;if(this.kind(t.id)==='weapon'){/* what did not come a moment ago is not waited for a second time before the fight begins */const o=blank(F.hero.o.as,t.id,this.restored||!A.missing?.has(t.id));A.items.set(t.uid,o);return this.comes(t,o)}
   const B=A.bears;return relicBody(F.hero.o.as,this.relics.kit[t.id].body).then(o=>{B.bodies.set(t.uid,o);B.rest(t,o);enterItem(w,o);B.cards.pic(t.id)})}
  // its model is in, or it does not come: then the thing is his all the same, nothing that is written down knows of it
- comes(t,o){const A=this.A;return Promise.resolve(o.userData.ready).then(w=>{if(w)A.found?.(t.id);else A.miss?.(t.id);if(A.items.get(t.uid)!==o)return;if(t.at)A.rest(t);else enterItem(this.F.world,o);this.hide();if(t.id==='thornblade')A.thorn?.fit?.()})}
+ comes(t,o){const A=this.A;return Promise.resolve(o.userData.ready).then(async w=>{if(w)A.found?.(t.id);else A.miss?.(t.id);if(A.items.get(t.uid)!==o)return;/* its shaders first: what he sees or takes in hand does not make the picture stand */if(w){enterItem(this.F.world,o);if(!Object.values(this.F.hero?.holds||{}).includes(o))o.visible=false;await ahead(this.F.world,o);if(A.items.get(t.uid)!==o)return}if(t.at)A.rest(t);else enterItem(this.F.world,o);this.hide();if(t.id==='thornblade')A.thorn?.fit?.()})}
  // he takes up something that has no body: it is asked for again, for every one of that name, while he goes on
  mend(t){if(!t)return;const A=this.A,L=A.hands.things.filter(q=>q.id===t.id).map(q=>[q,A.items.get(q.uid)]).filter(([,o])=>o?.userData.load&&!o.userData.full&&!o.userData.busy);for(const [q,o] of L){o.userData.load();this.comes(q,o)}}
 }
