@@ -16,10 +16,27 @@ def plant(B,PO):# the hips moved and both feet kept flat: the same sums as in st
   for n,q in(('UpLeg',t1-hp),('Leg',t2-t1),('Foot',t-t2),('ToeBase',-t)):e=PO.get(S+n,[0,0,0]);PO[S+n]=[wr(q),e[1],e[2]]
   if np.hypot(*w)>d+.003:print('leg too short by',round(float(np.hypot(*w)-d),3))
  return PO,np.array([0,dy,dz])
+def four(B,PO):# a body on four legs: {"four":[dy,dz,{FL,FR,HL,HR:[outward, forward, turned out, lifted, sole tipped back]}]}, the sums of ../stage.mjs. What they give replaces the turns of the limbs
+ dy,dz,at=PO['four'];J={n:np.array(p) for n,_,p in B};par={n:q for n,q,_ in B};PO=dict(PO);mv=np.array([0,dy,dz],'f8')+PO.get('move',[0,0,0])
+ def world(n):
+  T=np.eye(4)
+  c=[]
+  while n:c.append(n);n=par[n]
+  for n in c[::-1]:A=np.eye(4);v=PO.get(n);A[:3,:3]=turn(v);A[:3,3]=J[n]-(J[par[n]] if par[n] else 0)+(mv if n=='Hips' else 0);T=T@A
+  return T
+ def arc(u,v):
+  u=u/np.linalg.norm(u);v=v/np.linalg.norm(v);c=np.cross(u,v);w=u@v;K=np.array([[0,-c[2],c[1]],[c[2],0,-c[0]],[-c[1],c[0],0]]);return np.eye(3)+K+K@K/(1+w)
+ for key,q in at.items():
+  k=1 if key[1]=='L' else -1;S='Left' if k>0 else 'Right';A,B_,C=[S+n for n in(('Arm','ForeArm','Hand') if key[0]=='F' else('UpLeg','Leg','Foot'))];pole=np.array([1,.35,-.7 if key[0]=='F' else .8])*[k,1,1];ox,oz,yaw,up,tip=(list(q)+[0]*5)[:5];s=world(A)[:3,3];h=J[C]+[ox*k,up,oz];a1=np.linalg.norm(J[B_]-J[A]);a2=np.linalg.norm(J[C]-J[B_]);d=h-s;l=np.linalg.norm(d);L=min(l,a1+a2-.004)
+  if l>L+.004:print(key,'too short by',round(l-L,3))
+  e=d/l;c=(a1*a1+L*L-a2*a2)/(2*a1*L);p=pole-e*(pole@e);p/=np.linalg.norm(p);el=s+e*a1*c+p*a1*np.sqrt(max(0,1-c*c));w=s+e*L
+  for n,q in((A,arc(J[B_]-J[A],el-s)),(B_,arc(J[C]-J[B_],w-el)),(C,R([0,yaw*k,0])@R([tip,0,0]))):PO[n]=world(par[n])[:3,:3].T@q
+ return PO,mv
+turn=lambda v:R(v) if isinstance(v,list) else v if isinstance(v,np.ndarray) and v.shape==(3,3) else np.eye(3)
 def joints(B,PO):
- PO,mv=plant(B,PO);J={n:np.array(p) for n,_,p in B};T={}
+ PO,mv=four(B,PO) if 'four' in PO else plant(B,PO);J={n:np.array(p) for n,_,p in B};T={}
  for n,par,p in B:
-  A=np.eye(4);v=PO.get(n);A[:3,:3]=R(v) if isinstance(v,list) else np.eye(3);A[:3,3]=J[n]-(J[par] if par else 0)+(mv if n=='Hips' else 0);T[n]=T[par]@A if par else A
+  A=np.eye(4);v=PO.get(n);A[:3,:3]=turn(v);A[:3,3]=J[n]-(J[par] if par else 0)+(mv if n=='Hips' else 0);T[n]=T[par]@A if par else A
  return T,J
 def bend(P,M,B,PO):
  T,J=joints(B,PO);Q=np.zeros_like(P)
@@ -33,7 +50,7 @@ def load(W,which):
 def one(a):
  global KIND;W,PO,spec,px,which,wb,KIND=a;P,I,M=load(W,which);B=json.load(open(W+'bones.json'));name,_,v=spec.partition('@');v=[float(q) for q in v.split(',')] if v else [];yaw,pit=(v+[90,8])[:2] if len(v)>1 else (v[0] if v else 90,8);po=dict(PO.get(name,{}));shut=0
  if which=='mid':sys.path.insert(0,KIND);import rig;shut=rig.SHUT;j=po.get('Jaw',[0,0,0]);po['Jaw']=[j[0]-shut,j[1],j[2]]
- Q=bend(P,M,B,po);feet=np.array(['Toe' in n or n.endswith('Foot') for n,_,_ in B]);low=Q[:,1].min() if po.get('lie') else Q[M[:,feet].sum(1)>.5][:,1].min();Q[:,1]-=low
+ Q=bend(P,M,B,po);feet=np.array(['Toe' in n or n.endswith(('Foot','Hand')) or 'Finger' in n for n,_,_ in B]) if 'LeftToe' in [q[0] for q in B] else np.array(['Toe' in n or n.endswith('Foot') for n,_,_ in B]);low=Q[:,1].min() if po.get('lie') else Q[M[:,feet].sum(1)>.5][:,1].min();Q[:,1]-=low
  y,p_=np.radians([yaw,pit]);D=np.array([np.sin(y)*np.cos(p_),np.sin(p_),np.cos(y)*np.cos(p_)]);X=np.array([np.cos(y),0,-np.sin(y)]);U=np.cross(D,X);cx,cy,cz,wid=v[2:6] if len(v)>=6 else (0,2.3,0,13.4);w=int(px*10);h=int(w*.62);k=w/wid;C=np.array([cx,cy,cz])
  e=[I[:,[0,1]],I[:,[1,2]],I[:,[2,0]]];s=np.stack([np.linalg.norm(Q[q[:,0]]-Q[q[:,1]],axis=1)/np.maximum(np.linalg.norm(P[q[:,0]]-P[q[:,1]],axis=1),1e-6) for q in e],1);hi,lo=s.max(1),s.min(1);big=np.linalg.norm(P[e[0][:,0]]-P[e[0][:,1]],axis=1)>.004
  Tq=Q[I];n=np.cross(Tq[:,1]-Tq[:,0],Tq[:,2]-Tq[:,0]);n/=np.maximum(np.linalg.norm(n,axis=1),1e-12)[:,None];L=np.array([.35,.85,.2])@np.stack([X,U,D]);sh=.28+.62*np.clip(n@L,0,1)+.10*np.clip(n@D,0,1);col=np.repeat(sh[:,None],3,1)*[225,215,200]

@@ -202,7 +202,7 @@ All in `tools/vista/shore-foes/tyrant/poses.json`:
 
 `tools/vista/shore-foes/tyrant/` (its own: rig, weights, paint, gear, poses) and `tools/vista/shore-foes/big/` (made for any large animal, the Club-tail too). Order: `big/1_shape.mjs`, `tyrant/4_weights.py`, `big/5_near.mjs`, `big/6_bake.py`, `tyrant/gear.py`, `tyrant/build.sh`; then `check.mjs tyrant`, `tyrant/pictures.sh`, `tyrant/sheets.py`. `big/quick.py` draws poses without a browser in seconds and marks stretched skin red.
 
-What it costs a frame has **not been measured**.
+Made larger or smaller with `SIZE` in `body.js`, shafts and chain follow (tried at 1.2). What it costs a frame has **not been measured**.
 
 ### Tripo, for the Tyrant
 
@@ -213,3 +213,67 @@ What it costs a frame has **not been measured**.
 | Retextures, rigs | 0 |
 
 The tool does not say what they cost in credits. Four neutral views were painted with ChatGPT after the approved sheet (`tyrant/ref/`). The raw sculpt is kept outside the project: `A:/ProjectBlessed/tmp/odile/raw/tyrant-tripo.glb`, 887,146 triangles. Bones, weights, eyes, lids, scales, blood, scars, shafts and chain are our own.
+
+## Club-tail
+
+`game/vista/assets/shore/foes/clubtail/clubtail.glb`, 10.7 MB. Metres, Y up, looking along **+Z**, its left is **+X**, standing on the ground, the origin under the middle of its length. The tail is long, so the origin lies near the hind feet: **the middle of the trunk is 1.2 m ahead of it**.
+
+| | |
+|---|---|
+| Size | 9.10 m from beak to club, back 2.8 m, spikes to 3.28 m, 3.24 m wide over the side spikes, club 1.1 m thick. `DINOSAURS.md` asks for 8 m, 2.6, 3 and about 1: made at the top of the range for presence |
+| Triangles | `clubtail` 63,372 near; `clubtail_low` 18,000 far, on the same corners |
+| Pictures | colour and normal 4096, occlusion + roughness 2048. WebP |
+| Bones | 48 and `root`; no clips |
+
+### Bones
+
+`root` > `Hips` >
+- `Spine` > `Spine1` .. `Spine4` > `Neck` > `Neck1` > `Neck2` > `Head` > `Jaw` > `Tongue`
+- `Belly`, `Breath`: scale them a little and it breathes. The belly is bare and soft, nothing on it is armour
+- `Head` > `LeftEye`, `LeftLid`, and `Right`. A lid is shut at rotation.z -84° on the left, +84° on the right
+- `Spine4` > `LeftShoulder` > `LeftArm` > `LeftForeArm` > `LeftHand` > `LeftFingers`, and `Right`
+- `LeftUpLeg` > `LeftLeg` > `LeftFoot` > `LeftToe`, and `Right`
+- `Tail1` .. `Tail11` > `Club`
+
+No bone is turned at rest; angles and order (ZYX) as for the runner. Points: `nose mouth jawtip throat chest belly back spikeL spikeR club tailtip handL handR footL footR eyeL eyeR`. `club` is the middle of the club. Load it with `loadFoe({assets,kind:'clubtail'})`; it needs no loader of its own.
+
+For the rules: the bodies for blows in `DINOSAURS.md` section 7 are counted from the middle of the trunk. From the origin they are middle 1.2 m ahead, head 4.1 m ahead, haunch 0.2 m behind.
+
+### Armour
+
+189 spikes, plates and knobs are each **stiff**: every corner of one goes with the same mix of bones, so they ride on the hide and never bend. Only the hide between them stretches. In hard turns of the neck (`circle`) that hide reaches about twice its length; it does not tear.
+
+### For the animator
+
+All in `tools/vista/shore-foes/clubtail/poses.json`:
+
+| Pose | What it needs |
+|---|---|
+| `stand` | feet set apart, hips a little down |
+| `graze` | forelegs bent outward, neck down, beak at the sand, jaw open |
+| `hammer` | the tail steep, club above the back, hips .24 m down |
+| `sweep` | the whole tail bowed to one side, the club beside the haunch |
+| `circle` | body bent one way, 14.4° in each tail bone the other; the club 23 cm clear of the flank |
+| `shove` | head tucked under, brow and neck spikes forward |
+| `drop` | on its side, rolled 106°, belly bare. `lie:.45`: the side spikes stand 45 cm deep in the sand, else it would hover on their tips |
+| `hunker` | belly on the sand, legs out, tail flat and coiled round, lids shut |
+
+- `four:[down, forward, {FL,FR,HL,HR:[outward, forward, turned out°, lifted, tipped°]}]` sets the hips and stands all four feet flat; the sums are in `big/stage.mjs`. What it gives replaces the turns of the limbs.
+- 14.4° in each tail bone brings the club round beside the flank. At 15.5° it pushes into the side spikes, and sooner when the body is low (`hunker`: 12.5°).
+- Feet, beak and club only touch the sand; they press no print into it.
+
+### Made with
+
+`tools/vista/shore-foes/clubtail/` and `big/`. Order: `big/1_shape.mjs`, `clubtail/2_fit.py` (club larger, a real mouth cut), `clubtail/4_weights.py`, `big/5_near.mjs`, `big/6_bake.py`, `clubtail/build.sh`; then `check.mjs clubtail`, `clubtail/pictures.sh`, `clubtail/sheets.py`.
+
+What it costs a frame has **not been measured**.
+
+### Tripo, for the Club-tail
+
+| | Count |
+|---|---|
+| Generations | **1** (four pictures to model, HD v3.5) |
+| Exports | **1** (GLB) |
+| Retextures, rigs | 0 |
+
+Both large animals together: 2 generations, 2 exports. The tool does not say what they cost in credits. Four neutral views after the approved sheet (`clubtail/ref/`), three painted with ChatGPT and the left one mirrored. The raw sculpt is kept outside the project: `A:/ProjectBlessed/tmp/odile/raw/clubtail-tripo.glb`, 987,990 triangles.

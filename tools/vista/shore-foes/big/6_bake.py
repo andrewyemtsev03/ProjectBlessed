@@ -38,6 +38,7 @@ if sys.argv[2]=='unwrap':
  print('split corners',len(new['p']))
  if new['p']:
   for kk in new:O[kk]=np.concatenate([O[kk],np.array(new[kk],O[kk].dtype)])
+ l=np.linalg.norm(O['n'],axis=1);O['n'][l<.5]=(0,1,0);O['n']/=np.linalg.norm(O['n'],axis=1)[:,None]# a corner of splinters has none of its own
  O['i']=I_.astype(O['i'].dtype);np.savez(W+'low.npz',**O);print('corners',len(O['p']),'triangles',len(O['i']))
 else:
  import bpy;what,N=sys.argv[3],int(sys.argv[4]);far=float(sys.argv[5]) if len(sys.argv)>5 else .045;L=np.load(W+'low.npz');bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;z=lambda a:np.stack([a[:,0],-a[:,2],a[:,1]],1);up=lambda uv:np.c_[uv[:,0],1-uv[:,1]]
