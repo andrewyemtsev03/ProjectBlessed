@@ -13,4 +13,5 @@ NAMES=[q[0] for q in B];AT={q[0]:q[2] for q in B};PAR={q[0]:q[1] for q in B}
 # the lines the weights run along: joints, where it ends, and half the width (m) over which one bone hands over to the next
 CHAIN={'body':([f'Tail{i}' for i in range(8,0,-1)]+['Hips','Spine','Spine1','Spine2','Spine3','Neck','Neck1','Neck2','Neck3','Head'],)}
 SHUT=20# degrees the jaw is closed by, from the open mouth of the sculpt to rest
+EYES=(.8745,.9265,.0190,.0178)# for lids.py: the middle of the eye (y, z), half its length and half its height
 POINTS={'nose':('Head',0,.845,1.098),'mouth':('Head',0,.828,1.00),'jawtip':('Jaw',0,.735,1.05),'throat':('Neck2',0,.72,.74),'chest':('Spine3',0,.64,.55),'back':('Spine1',0,.79,.30),'tailtip':('Tail8',0,.647,-1.095),'handL':('LeftFingers',.134,.46,.60),'handR':('RightFingers',-.134,.46,.60),'footL':('LeftToeBase',.067,0,.14),'footR':('RightToeBase',-.067,0,.14)}
