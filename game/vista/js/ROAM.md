@@ -51,7 +51,7 @@ With it: `from,near,aim` when it may begin; `dmg,push,graze`; `parry:false` cann
 | `pack.from:'water'` | `leash` is counted from the waterline, and along the shore from their ground. With `pace.wade` (m/s in the wet), `pace.dry:{beyond,turn}`, `circle.wet` |
 | `fly` | `{height,most,lame,stays,up,down,lies,pace,dips,reach,ring}` (`FLY` in `roam-beast.js`): at most `most` of them up, never again below `lame` of its health, struck or frozen it falls |
 
-`js/roam-trial.js` holds the runner, the flyer and the stalker of the design in these words, on skeletons: `&kind=flyer&many=6`. Take your table from there. The runner is there no more in name: `&kind=runner` is the animal itself (`js/roam-runner.js`, the first real creature, a pattern for the others), the skeleton `runner_trial`.
+`js/roam-trial.js` holds the runner, the flyer and the stalker of the design in these words, on skeletons: `&kind=stalker&many=5`. Take your table from there. The runner is there no more in name: `&kind=runner` is the animal itself (`js/roam-runner.js`, the first real creature, a pattern for the others), the skeleton `runner_trial`; so is `&kind=flyer` (`js/roam-flyer.js`), its skeleton `flyer_trial`.
 
 **The herd** that `load` gives back:
 
