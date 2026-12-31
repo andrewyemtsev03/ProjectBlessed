@@ -14,7 +14,7 @@ export const look={hand:{color:[.30,.62,.075],full:8.5,range:8.5}};
 
 /* ---- its body and the light in the bottle ---- */
 export async function cast({ctx,place}){if(place.home){Object.assign(HOME,place.home);stage.spots=place.spots;stage.closed=true}const h=stage.enemy=await createBottledHand({assets:ctx.assets});stage.real.enemy=true;stage.size=1;clutch(h);const l=look.hand;return[{...h.lamp,color:[...l.color],power:1e-3,full:1,range:l.range,radius:.16,shadow:true,near:.05,each:1,air:true,fight:'foe'}]}
-export const enter=w=>{const h=stage.enemy;h.enter(w);prime(w,h.root);/* the light burns inside the glass and is not shut in by it */for(const m of [h.shade,h.eye,h.crack])if(m&&h.live)m.userData.lamp=h.live.i};
+export const enter=w=>{const h=stage.enemy;h.enter(w);prime(w,h.root);/* the light burns inside the glass and is not shut in by it */for(const m of [h.shade,h.eye,h.crack])if(m&&h.live)m.userData.lamp=h.live.i;if(h.crack)h.crack.userData.soon=true/* world.js: shaders */};
 // where there is no stone under a nail it takes hold of the edge instead of standing in the air
 const clutch=h=>{const want=h.want.bind(h);h.stone=null;h.want=(i,out,...a)=>{want(i,out,...a);const A=h.stone,P=h.root.position;if(!A||A.y(out.x,out.z)!==null||A.top(out.x,out.z)>P.y-.4)return out;const X=out.x,Z=out.z;for(let k=.95;k>.2;k-=.05){const x=P.x+(X-P.x)*k,z=P.z+(Z-P.z)*k,y=A.y(x,z);if(y===null)continue;out.set(x+(X-P.x)*.03,y-.05,z+(Z-P.z)*.03);break}return out}};
 
