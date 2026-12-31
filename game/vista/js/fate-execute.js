@@ -3,7 +3,7 @@
 // THE EXECUTION is no hard blow: he does not fly and does not fall to pieces, he VANISHES. The blow stops him where he stands, pale fire closes on him (fate-fx.js: vanish) and eats him from his edges inward (gpu/material.js: burnt); TAKES seconds after the blow there is nothing left of him, no body, no bone and no mark, only the last of the flame, a breath of smoke and a few embers. Of several at once each goes APART seconds after the one before.
 // He is held by what every enemy already knows (fight-foe.js: ices, melts; that is no ice, frost-bind.js draws that) and ends by his own death, whose pieces, dust and noise are kept back (goes).
 import * as THREE from 'three';import {FATE,TRAITS} from './chaos-weapon.js';import {ordinary} from './frost-bind.js';import {BONES} from './skeleton-rig.js';
-export const TAKES=.50,APART=.045;
+export const TAKES=.72,APART=.045,/* this share of it he only stands there, held, while the fire climbs him */HOLDS=.20;
 const R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),none=()=>{};
 export function fates(A){const F=A.F,held=new Map(),T={chance:null,rolled:0,executed:0,struck:0,held};A.bring('fatetakes',3,'fight/weapon/fatetakes','wav',0);
  const him=()=>F.him,fx=()=>A.gun?.fire?.('Fate')||null,mortal=g=>ordinary(g)&&g.max>0&&!g.planted,
@@ -22,18 +22,18 @@ export function fates(A){const F=A.F,held=new Map(),T={chance:null,rolled:0,exec
  const holds=(g,b)=>{const M=him(),q=M.who?.(b.target),n=[...held.values()].filter(e=>!e.cut).length,e={id:q?.id??b.target,q,b,g,t:-APART*n,at:[q?.x??g.x,(q?.y??g.y)+(q?.up||0),q?.z??g.z],h:g.h||1.6};held.set(e.id,e);
   /* in the ice, or on a chain: he is held already, and it takes him as he is */if(!q||q.iced||q.tow||q.b?.rag){e.plain=!!q?.iced;burns(e);return goes(e)}
   if(q.stills)q.stills();else M.ices(e.id);if(M.bones&&q.b?.J){const s=R()<.5?1:-1;q.b.bend=b=>reels(b,e.k||0,s)}if(!n)F.stop=Math.max(F.stop,.045)};
- const burns=e=>{if(e.fire!==undefined)return;const [x,y,z]=e.at,bones=!!him().bones;e.fire=fx()?.vanish({x,y,z,h:bones?e.h:Math.max(e.h,1.05),r:bones?.42:.62,takes:TAKES})||null;lamp([x,y+e.h*.6,z],60,.42);sigh([x,z],1.1,.94+R()*.12)};
+ const burns=e=>{if(e.fire!==undefined)return;const [x,y,z]=e.at,bones=!!him().bones;e.fire=fx()?.vanish({x,y,z,h:bones?e.h:Math.max(e.h,1.05),r:bones?.42:.62,takes:TAKES,long:e.q?.b?.r?.root?1.55:1/* an animal is longer than it is wide */,face:(e.q?.face||0)})||null;lamp([x,y+e.h*.6,z],60,.42);sigh([x,z],1.1,.94+R()*.12)};
  // nothing is left of him. His own fight counts him dead, and of all it does then only that
  const goes=e=>{if(e.cut)return;e.cut=true;const M=him(),{q,g,b,id}=e;if(e.plain||!q||!M.kill){const l=Math.hypot(b.way?.[0]||0,b.way?.[1]||0)||1;g.hurt({...b,dmg:Math.max(b.dmg,Math.ceil(g.hp)),weight:.4,push:{share:1,metres:0,kind:'none',kills:true,way:[(b.way?.[0]||0)/l,(b.way?.[1]||1)/l]}});return}
   const own={},mute=(o,k,f)=>{if(!o||typeof o[k]!=='function')return;const had=Object.hasOwn(o,k),was=o[k];o[k]=f(was);(own.L??=[]).push(()=>{if(had)o[k]=was;else delete o[k]})},c=F.fx.cam,was=[F.stop,c?.shake,c?.fv];
   if(M.bones){/* the frozen dead */q.iced=true;q.hp=0;mute(M,'crumbles',()=>q=>{q.state='breaks';q.broke={v:[0,0,0],at:[...e.at],t:-9,hold:0,hard:.45,n:9};q.done=true;M.note?.('gone',{id:q.id,metres:0,fate:true})});mute(M,'say',say=>function(n,...a){if(n!=='breaks')say.call(this,n,...a)});try{M.kill(q,{v:[0,0,0],spin:[0,0,0],speed:0,way:[0,1]})}finally{own.L.forEach(f=>f())}}
-  else{/* the small wheels */M.melts(id);q.broke={v:[0,0,0],at:[...e.at],t:0,hold:0,hard:.6};for(const k of ['splinters','jolt','spark'])mute(M,k,()=>none);mute(M.world?.weather,'burst',()=>none);mute(M,'say',say=>function(n,...a){if(n!=='broken')say.call(this,n,...a)});try{M.kill(q,b.way?.[0]||0,b.way?.[1]||1,.4)}finally{own.L.forEach(f=>f())}q.gone=1;if(q.b.root)q.b.root.visible=false;else q.b.hide?.();eats(e,0)}
+  else{/* the small wheels */M.melts(id);q.broke={v:[0,0,0],at:[...e.at],t:0,hold:0,hard:.6};for(const k of ['splinters','jolt','spark'])mute(M,k,()=>none);mute(M.world?.weather,'burst',()=>none);mute(M,'say',say=>function(n,...a){if(n!=='broken')say.call(this,n,...a)});try{M.kill(q,b.way?.[0]||0,b.way?.[1]||1,.4)}finally{own.L.forEach(f=>f())}q.gone=1;if(q.b.root)q.b.root.visible=false;else q.b.hide?.();/* whoever roams, and has no way of his own to go: no body falls */if(q.stills){q.fly=null;q.go('dead');q.t=q.K.lies+q.K.sinks+1/* as if the ground had him already (roam-beast.js: lain) */;q.b.hide?.()}eats(e,0)}
   if(!M.f?.dead)F.stop=was[0];if(c){c.shake=was[1];c.fv=was[2]}};
  // blown over by another, struck by a relic: whoever is held goes this way all the same
  let known=null;const lays=()=>{const M=him();if(!M||M===known||typeof M.kill!=='function')return;known=M;const kill=M.kill;M.kill=function(q,...a){const e=held.get(q?.id);if(e&&!e.cut){burns(e);goes(e);return}return kill.call(this,q,...a)}};
  const lets=e=>{e.fire?.end();if(e.q?.b)eats(e,0)};
  const st=F.step;F.step=(raw,...a)=>{lays();st.call(F,raw,...a);if(!(raw>0)||F.paused)return;
   for(const e of [...held.values()]){if(e.cut){held.delete(e.id);continue}e.t+=raw;const q=e.q;if(q.lives===false||q.dead){held.delete(e.id);lets(e);continue}if(e.t<0)continue;burns(e);if(e.t>=TAKES){goes(e);continue}
-   if(him().bones&&q.b?.place){const u=cl(e.t/.13);e.k=u*(2-u);q.b.place(q.x,q.y,q.z,q.face);q.b.step(0)}eats(e,cl(e.t/TAKES))}};
+   if((him().bones||q.stills&&q.b?.J)&&q.b?.place){const u=cl(e.t/.13);e.k=u*(2-u);q.b.place(q.x,q.y+(q.up||0),q.z,q.face);q.b.step(0)}eats(e,cl((e.t/TAKES-HOLDS)/(1-HOLDS)))}};
  const rs=F.reset.bind(F);F.reset=s=>{for(const e of held.values())lets(e);held.clear();rs(s)};
  return T}

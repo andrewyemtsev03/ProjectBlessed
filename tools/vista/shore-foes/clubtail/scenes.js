@@ -32,6 +32,22 @@ window.SCENES={
     [54.4,()=>{place(-4.6,3.2,0,0,-90)}],[55,()=>{a.hp=0;a.watch=null;a.play('die',{side:1})}],[60.4,()=>{place(-6,4.6,0,0,-90)}],[60.8,()=>{a.hp=0;a.watch=null;a.play('die',{side:-1})}]])},
   scene(t){this.h.tick();this.go(t)},
   shots(){const a=SET.A[0],g=(x,z)=>()=>V(X(x),Z(z),0),c=(x,z,...q)=>()=>C(X(x),Z(z),...q);return shots([[0,g(1.6,.2)],[4,c(1.6,0,-14,24,15,34,.9)],[7.4,g(1.6,.2)],[12.2,c(1.6,0,24,8,14.5,34,1.7)],[16.6,g(0,.2)],[20.6,c(0,0,20,20,17,35,.8)],[24.8,g(-2,.2)],[29,c(-1.8,0,-28,7,14,34,1.1)],[32.8,g(0,.8)],[37,c(-.2,1.6,-16,12,12,33,1)],[41,g(.4,.4)],[43.4,c(.6,.6,24,10,11.5,32,.9)],[46.4,g(.6,.4)],[48,c(.8,.2,30,9,12,33,1.1)],[50.4,c(-1.2,0,-34,9,11.5,32,1.2)],[54.4,g(0,.2)],[60.4,c(.6,0,28,10,14,33,.9)]])}},
+ // as it was (left, --old) and as it is (right), led alike at the same moment
+ compare:{n:2,old:[1],len:78,SEG:[[0,'grazing',-62],[11,'drinking',-62],[19,'at rest',-62],[29,'turning on the spot',-62],[36,'sweep, twice',-100],[42.5,'hammer, stuck, free',-100],[49,'full turn, dizzy',-62],[54.5,'on its side',-90],[59,'hunkered',-62],[65,'dazed',-62],[71,'held',-62],[77,'death',-90]],
+  async make(Y){const h=this.h=lead();Y.hero(X(0),Z(24),180);h.at=null;const N=Y.A[0],O=Y.A[1],both=(yaw,job,clip='idle')=>{for(const [q,x] of [[O,-5.2],[N,5.2]]){q.hp=2000;q.watch=null;q.put(X(x),Z(0),yaw,clip);if(job)q.go(job)}},J={
+    'grazing':y=>both(y,null,'graze'),'drinking':y=>both(y,null,'drink'),'at rest':y=>both(y,null),
+    'turning on the spot':y=>both(y,function*(){yield*this.wait(.4);yield*this.turnTo(this.yaw+2.2);this.play('idle');yield*this.wait(.8);yield*this.turnTo(this.yaw-2.2);this.play('idle')}),
+    'sweep, twice':y=>both(y,function*(){yield*this.wait(.4);yield*this.sweep(1,null);this.play('idle');yield*this.wait(.5);yield*this.sweep(-1,null);this.play('idle')}),
+    'hammer, stuck, free':y=>both(y,function*(){yield*this.wait(.4);const b=this.yaw+Math.PI,at={x:this.x+Math.sin(b)*4.9,z:this.z+Math.cos(b)*4.9};this.g={at,tail:0};yield*this.say('hammer_wind');yield*this.say('hammer');this.g={stuck:at,tail:0};this.play('hammer_stuck');yield*this.wait(2.4);yield*this.say('hammer_free');this.g={};this.play('idle')}),
+    'full turn, dizzy':y=>both(y,function*(){yield*this.wait(.4);yield*this.circle(1,null);this.play('idle')}),
+    'on its side':y=>both(y,function*(){yield*this.wait(.3);yield*this.drop(-1,null);this.play('idle')}),
+    'hunkered':y=>both(y,function*(){yield*this.wait(.3);yield*this.say('hunker_in',.6,{side:1});yield*this.say('hunker',4,{side:1});yield*this.say('hunker_out',.5,{side:1});this.play('idle')}),
+    'dazed':y=>both(y,null,'dazed'),'held':y=>both(y,null,'held'),'death':y=>both(y,function*(){yield*this.wait(.4);this.hp=0;this.play('die',{side:1})})};
+   this.go=at(this.SEG.map(([t,n,y])=>[t,()=>J[n](y)]))},
+  scene(t){this.h.tick();this.go(t)},cam(){return C(X(0),Z(.2),0,22,19,35,.9)},
+  label(x,t,w,h){let n='';for(const q of this.SEG)if(t>=q[0]-1e-6)n=q[1];const k=h/1080;x.font=`${30*k}px Georgia`;x.textAlign='center';const T=(s,X,Y)=>{x.fillStyle='rgba(0,0,0,.45)';const m=x.measureText(s).width/2+16*k;x.fillRect(X-m,Y-31*k,m*2,42*k);x.fillStyle='#f2e8d8';x.fillText(s,X,Y)};T('before',w*.26,h*.94);T('now',w*.74,h*.94);T(n,w*.5,h*.08)}},
+ // its face, and what it does of itself, near
+ near:{n:1,len:40,async make(Y){Y.hero(X(0),Z(24),180);const a=Y.A[0];a.put(X(0),Z(0),-62,'idle')},scene(t){const a=SET.A[0];if(t>20&&!this.g){this.g=1;a.play('graze')}},cam(){return C(X(-1.6),Z(.9),-22,10,9,32,1.3)}},
  // what it costs: alive, walking, warning and striking about him
  many:{n:1,len:60,async make(Y){const a=Y.A[0];Y.hero(X(0),Z(0),180);a.watch=hero;a.put(X(-5),Z(1),90);a.go(function*(){for(let k=0;;k++){yield*this.way(X(k%2?-5:5),Z(1.5),1.7);yield*this.say('warn');yield*this.sweep(k%2?1:-1,null)}})},scene(){},cam(){return null}}
 };

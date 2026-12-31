@@ -16,7 +16,7 @@ const aside=m=>{const q=m.stuck||m.hit;if(!q)return 0;const a=Math.atan2(q.x-m.f
 export class Mind extends GreatMind{
  constructor(F){super(F,K)}
  warn(on,at,dt,near){this.m.warns(on,at,dt,near)}
- hears(k,d={}){super.hears(k,d);const f=this.f,X=this.fx;if(!f||!X)return;if(k==='state'&&d.s==='strike'&&d.move==='hammer'&&this.body.pose)this.body.pose.pinned=null/* its body keeps the place of the hammer before, and the club would jump there as it sticks (clubtail-pose.js, goalOf) */;if(k==='wake'&&!this.told.clubtail){this.told.clubtail=1;this.hud.caption('The Club-tail','Horn before, flesh behind.',4.5)}
+ hears(k,d={}){super.hears(k,d);const f=this.f,X=this.fx;if(!f||!X)return;if(k==='wake'&&!this.told.clubtail){this.told.clubtail=1;this.hud.caption('The Club-tail','Horn before, flesh behind.',4.5)}
   if(k==='warns'&&!this.told.warned){this.told.warned=1;this.hud.caption('The Club-tail','It warns you. Keep your distance.',4)}
   if(k==='beats'){const a=f.face+Math.PI+(d.bend||0),r=5*this.m.size,x=f.x+Math.sin(a)*r,z=f.z+Math.cos(a)*r;this.dust(x,z,.7,30);X.booms.push({x,y:f.y,z,r:.2,k:.35,R:5});X.cam.shake=Math.max(X.cam.shake,.7*this.near(18))}}
  step(dt){super.step(dt);const f=this.f;if(this.body.plain&&f.dead&&this.falls&&f.st>this.falls){this.falls=0;this.heard('body_down')}}
