@@ -4,7 +4,7 @@
    works    the clock: {gears, drum, hands, pendulum, weights}, groups that turn about their own middle            slits    where the moon comes through the shutters stands in gpu/wgsl/ringers-thru.wgsl
    THE CAMERA STANDS OUTSIDE. It looks down from above the ceiling and, when he is in the near half, from behind the near walls. So the room is cut open for it, like a doll's house: over(), below. Only ceiling and walls open, never the dead or their ropes, and beyond a wall that is gone there is nothing but the dark: nobody sees an outside. Nothing of that touches light or shadow: ceiling and walls are always there for the lamps.
    How clean a thing is, the artist painted into the fourth number of every corner (1 clean, 0 thick with dust). */
-import * as THREE from 'three';
+import * as THREE from 'three';import {WIDE} from './camera.js';
 import {attribute,varyingProperty,uniform,vec2,vec3,float,int,ivec2,mix,smoothstep,normalize,dot,fract,sin,max,min,select,step,textureLoad,screenCoordinate,Discard} from 'three/tsl';
 import {surface} from './material.js';
 const D='assets/ringers/',P$=D+'props/',V=(...a)=>new THREE.Vector3(...a);
@@ -78,6 +78,6 @@ export async function build({assets:Q}){
   look:{ambient:[.0030,.0030,.0034],exp:2.25,bloom:.11,grain:.03,vig:.40,sharp:.24,sat:1.06,con:1.14,black:.019,shadows:[-.006,.0,.014],mids:[.012,-.001,-.012],highs:[.034,-.002,-.040],near:1,bounce:1,mirror:1,air:.30,dust:.5,sky:[.0003,.00045,.0008],horizon:[.0002,.0002,.0003],glint:0,aperture:.0035,gameAperture:.0014},
   probe:[0,2.5,0],probeLamps:0,trail:{depth:0,old:0,paths:[]},
   hear:{place:'ringers',room:{center:A.fight.centre,radius:A.fight.radius}},
-  camera:{game:{start:[entry.into_fight[0],entry.into_fight[2]],yaw:0,pitch:cam.pitch,dist:cam.dist,fov:cam.fov,min:12,max:24,lift:1,ahead:0},inspect:{pos:pic.position,target:pic.target,fov:pic.fov}},
+  camera:{game:{start:[entry.into_fight[0],entry.into_fight[2]],yaw:0,...WIDE,ahead:0},inspect:{pos:pic.position,target:pic.target,fov:pic.fov}},
   views:{picture:{pos:pic.position,target:pic.target,fov:pic.fov,stand:[-4.4,5.2,2.6]},middle:game(0,0,{yaw:Math.PI}),north:game(0,-6.6,{yaw:Math.PI}),east:game(7.4,3.6,{yaw:1.57}),south:game(0,8.6,{yaw:.2}),west:game(-8.4,-3.4,{yaw:-1.57}),door:game(-9.6,0,{yaw:-1.57}),landing:game(-13.4,0,{yaw:-1.57}),stair:game(-17,.2,{yaw:-1.57}),passage:game(-20.4,-5.4,{yaw:Math.PI}),
    room:{pos:[4.6,3.0,8.6],target:[-1.6,2.9,-6],fov:66,stand:[-1.4,1.4,Math.PI]},ceiling:{pos:[3.5,1.7,6.5],target:[-2.2,6.6,-5],fov:66,stand},dead:{pos:[.4,1.8,-3.9],target:[-1.05,1.45,-6.95],fov:40,stand:[-3.4,-3,2]},dead2:{pos:[-4.2,1.6,.9],target:[-7.0,1.2,-1.32],fov:42,stand:[-2,3,2]},dead3:{pos:[3.2,1.9,-.9],target:[4.45,1.75,-4.25],fov:40,stand:[1,-2,2]},dead4:{pos:[2.9,1.7,2.4],target:[5.85,1.3,1.35],fov:44,stand:[1.4,-1,2]},dead5:{pos:[.6,1.7,6.9],target:[2.95,1.45,4.55],fov:42,stand:[0,0,1]},under:game(-1.6,-6.2,{yaw:Math.PI}),fight:game(1.2,1.6,{yaw:.6}),south_east:game(5.0,6.6,{yaw:.9}),arch:{pos:[-4.2,1.9,2.6],target:[-11.4,1.7,-.4],fov:48,stand:[-6.4,-1.6,-1.2]},shutters:{pos:[-3.2,1.8,-3.6],target:[-10.2,2.6,-5.4],fov:56,stand},clock:{pos:[.2,2.1,-4.4],target:[2.1,2.5,-10],fov:58,stand},floor:{pos:[-1.2,1.3,3.4],target:[-5,.2,-4],fov:50,stand:[1.4,-2,2]},steps:{pos:[-12.2,1.75,.9],target:[-18,-.6,-.4],fov:58,stand:[-16.4,.2,-1.5]}}}}
