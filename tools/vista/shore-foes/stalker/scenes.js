@@ -26,16 +26,16 @@ window.SCENES={
    [18.6,()=>V(15.8,4.6,52)],[22.6,t=>C(14.2,4.0,20,10,7.4,32,.7)],[25.6,()=>V(16,5,52)],
    [31.1,t=>V(X(-3.4+t*2),Z(-2.8),20)],[35,()=>side(d,d.yaw/D-74,7,7.2,32,.85)],[40.05,()=>V(X(1),Z(1.4),20)],[43.6,()=>C(d.x+Math.sin(d.yaw)*1.4,d.z+Math.cos(d.yaw)*1.4,d.yaw/D-38,8,5.6,32,1.05)],[46.65,t=>V(X(-4+t*2.6),Z(-2.2),20)],[49.4,()=>side(d,d.yaw/D-76,7,7.4,32,.85,.3)]])}},
  // its blows beside the hero at their real times, first as the player sees them, then near; then the sword; then both deaths
- attacks:{n:1,len:50,async make(Y){const [a]=Y.A,h=this.h=lead();Y.hero(X(0),Z(0),-90);h.at=a;a.watch=hero;a.hits=function(n,t){const p=H();if(t<.02)this.met=false;if(this.met||this.harmless)return;const d=this.far(p.x,p.z),f=this.yaw+(n==='slap'?Math.PI:0),o=this.to(p.x,p.z)-f,off=Math.abs(Math.atan2(Math.sin(o),Math.cos(o)));if(n==='surge'?d*Math.cos(off)<2.9&&d*Math.sin(off)<.9&&off<1.2:t>=(n==='snap'?.08:.11)&&off<(n==='snap'?.6:1.2)&&d<(n==='snap'?4:3.6)){this.met=true;const w=n==='surge'?this.yaw:n==='slap'?this.to(p.x,p.z)-this.s.pose.side*.9:this.to(p.x,p.z);F().hp=100;F().wound(Math.sin(w),Math.cos(w),{big:n==='snap'?.5:.8,dmg:1,again:true,guard:false})}};
+ attacks:{n:1,len:50,async make(Y){const [a]=Y.A,h=this.h=lead();Y.hero(X(0),Z(0),-90);h.at=a;a.watch=hero;a.hits=function(n,t){const p=H();if(t<.02)this.met=false;if(this.met||this.harmless)return;const d=this.far(p.x,p.z),f=this.yaw+(n==='slap'?Math.PI:0),o=this.to(p.x,p.z)-f,off=Math.abs(Math.atan2(Math.sin(o),Math.cos(o)));if(n==='surge'?d*Math.cos(off)<3.4&&d*Math.sin(off)<.9&&off<1.2:t>=(n==='snap'?.08:.15)&&off<(n==='snap'?.6:1.2)&&d<(n==='snap'?4.6:4.1)){this.met=true;const w=n==='surge'?this.yaw:n==='slap'?this.to(p.x,p.z)-this.s.pose.side*.9:this.to(p.x,p.z);F().hp=100;F().wound(Math.sin(w),Math.cos(w),{big:n==='snap'?.5:.8,dmg:1,again:true,guard:false})}};
    const snaps=(x,z,near)=>function*(){yield*this.wait(near?.3:.5);if(!near)yield*this.way(X(x)+0,Z(z),2.2,{near:.25});yield*this.blow('snap',H(),near?-1:1);this.play('stand');yield*this.wait(.35);yield*this.blow('snap',H(),near?1:-1)};
    const place=(hx,hz,hy,x,z,yaw,clip='stand')=>{Y.hero(X(hx),Z(hz),hy);a.after=null;a.takes=null;a.put(X(x),Z(z),yaw,clip,.2);h.to=null};
    const strike=(t,takes,after)=>[t,()=>{a.takes=takes;a.after=after;h.cut()}];
-   this.go=at([[0,()=>{place(0,0,-90,-5.2,.2,90);a.go(snaps(-3.45,.1,false))}],[5.2,()=>h.roll(.9,.35)],
-    [7.2,()=>{place(0,0,-90,-3.5,0,90);a.go(snaps(0,0,true))}],[8.3,()=>{h.to=[X(-.2),Z(.1)];h.v=.5}],[10.0,()=>h.roll(1,-.2)],
+   this.go=at([[0,()=>{place(0,0,-90,-5.8,.2,90);a.go(snaps(-4.0,.1,false))}],[5.2,()=>h.roll(.9,.35)],
+    [7.2,()=>{place(0,0,-90,-3.9,0,90);a.go(snaps(0,0,true))}],[8.3,()=>{h.to=[X(-.2),Z(.1)];h.v=.5}],[10.0,()=>h.roll(1,-.2)],
     /* out of a crouch, along one line */[12.2,()=>{place(0,.2,-90,-6.2,-.2,88);a.go(function*(){yield*this.wait(.4);yield*this.blow('surge',H());this.play('stand')})}],[13.3,()=>h.roll(.15,1)],
     [16.4,()=>{place(.3,3.2,-120,-6.2,0,90);a.harmless=true;a.go(function*(){yield*this.wait(.4);yield*this.blow('surge',{x:X(1),z:Z(0)});this.play('stand')})}],
-    /* whoever stands behind it */[20.2,()=>{a.harmless=false;place(-2.75,1.15,70,.2,0,90);a.go(function*(){yield*this.wait(.5);yield*this.blow('slap',H());this.play('stand');yield*this.turnTo(this.to(H().x,H().z),1.4)})}],
-    [23.9,()=>{place(-2.85,1.1,68,0,0,90);a.go(function*(){yield*this.wait(.3);yield*this.blow('slap',H());this.play('stand')})}],
+    /* whoever stands behind it */[20.2,()=>{a.harmless=false;place(-3.0,1.3,70,.2,0,90);a.go(function*(){yield*this.wait(.5);yield*this.blow('slap',H());this.play('stand');yield*this.turnTo(this.to(H().x,H().z),1.4)})}],
+    [23.9,()=>{place(-3.2,1.2,68,0,0,90);a.go(function*(){yield*this.wait(.3);yield*this.blow('slap',H());this.play('stand')})}],
     /* the sword */[27,()=>place(0,.2,-125,-1.9,-1.25,90)],strike(27.7,'shoved'),strike(29.2,'shoved'),strike(31.0,'toppled',function*(){this.play('stand');yield*this.turnTo(this.to(H().x,H().z),1.3)}),
     [34.9,()=>place(0,.2,-125,-1.9,-1.25,90)],strike(35.5,'die'),
     [39.2,()=>{a.hp=170;place(3.4,.8,-100,-2.6,.1,90)}],[39.6,()=>{a.hp=0;a.play('die',{side:-1})}],
