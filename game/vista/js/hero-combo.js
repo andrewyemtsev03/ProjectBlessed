@@ -9,7 +9,7 @@
 // Rules: the strike stays the one weapons.js has given out, with its harm, its reach, its place in the chain, its lunge or his walk under it. It only gets another clip and lands a little sooner; when the next blow may follow stays as good as it was. The one after it is a plain blow again.
 // The clips are tools/vista/hero/moves/combo-keys.mjs, in assets/hero/combo.json. The gun's are made here out of its own clip, whatever that is, so its recoil is the same one. hero.glb and hero.json know nothing of them. His legs are the stride's (sword-footwork.js), walking or standing.
 import * as THREE from 'three';
-import {learn} from './hero-moves.js';import {chains} from './hero-chain.js';
+import {learn} from './hero-moves.js';import {chains} from './hero-chain.js';import {pairs} from './hero-pair.js';
 const D=Math.PI/180,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=a=>Math.atan2(Math.sin(a),Math.cos(a)),R=Math.random,pn=()=>R()*2-1;
 /* ---- the numbers to try ---- */
 export const COMBO={
@@ -38,7 +38,7 @@ export function guns(hero){const G=COMBO.gun,o=[];for(const h of ['r','l'])for(c
 export async function combos(F,A){const json=await fetch(new URL('../assets/hero/combo.json',import.meta.url)).then(r=>r.json()),hero=F.hero,H=A.hands,clips=hero.data.clips;learn(hero,json);for(const n in json.clips)Object.assign(clips[n],{fade:json.clips[n].fade,torch:json.clips[n].torch});guns(hero);
  /* which way each blow leaves him, reckoned once */const leaves=new Map(),wound=s=>{const c=hero.film[s.clip];if(!c)return 0;let a=leaves.get(s.clip);if(a===undefined){const d=clips[s.clip],t=d.flow_from??d.timing?.dodge??c.len*.5;leaves.set(s.clip,a=chest(hero,s.clip,t)/D)}return a};
  for(const w of Object.values(A.kit.weapons))for(const h in w.moves)for(const m of w.moves[h])if(w.hands!=='two')wound(m);
- const C=chains(F,A,json);let last=null;/* the last blow of one hand, and how old it is */const landed=s=>s.hit<9?s.hit:s.flow;
+ const C=chains(F,A,json);pairs(F,A,C)/* what is seen of the moves of both buttons */;let last=null;/* the last blow of one hand, and how old it is */const landed=s=>s.hit<9?s.hit:s.flow;
  const follows=(h,s)=>{const p=last?.s,n=COMBO.of[C.typeOf(A.kit.weapons[s.weapon])];if(!p||!n||p.combo/* two blows and no third: after an answer comes a plain one */||p.hand===h||!C.typeOf(A.kit.weapons[p.weapon])||H.arms(p.hand)?.id!==p.weapon/* that one is no longer in the hand */||s.two||p.two||p.pair||s.pair||s.how==='riposte'||hero.giant||F.tow||last.age-landed(p)>COMBO.within)return null;const c=`${n}_${(h==='l'?1:-1)*wound(p)<-COMBO.across?'out':'in'}`,name=n==='pistol'?c+'_'+h:h==='l'?c+'_l':c;return hero.film[name]?name:null};
  // the move of its own that comes now, or none. beat: 1 a plain blow, 2 the special. After that it is over: the next click is a plain blow, whichever hand
  const special=(h,s)=>{const p=last?.s;if(!p||p.hand===h||s.two||p.two||p.pair||s.pair||s.how==='riposte'||hero.giant||F.tow||F.f?.held||last.age-landed(p)>COMBO.chain||H.arms(p.hand)?.id!==p.weapon)return null;return p.beat===2?null:C.next(p.weapon,s.weapon,h)};
