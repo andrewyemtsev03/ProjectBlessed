@@ -113,7 +113,7 @@
   ]}
  },
  "coming": {
-  "giants_bone": {"name": "Giant's Bone", "card": {"picture": "assets/relics/cards/giants-bone", "text": "Giant arms of bone grow round your own, and any weapon you hold turns monstrous. For 10 seconds every blow is crushing and far-reaching. Moves of both hands together rest, and nothing is thrown."}},
+  "giants_bone": {"name": "Giant's Bone", "card": {"picture": "assets/relics/cards/giants-bone", "text": "Giant arms of bone grow round your own, and any weapon you hold turns monstrous. For 10 seconds every blow is crushing and far-reaching. An empty hand strikes with a giant's fist. Moves of both hands together rest, and nothing is thrown."}},
   "dead_king": {"name": "The Dead King", "card": {"picture": "assets/relics/cards/dead-king", "text": "A giant king of smoke rises behind you. He repeats every swing of yours a moment later, with far greater reach."}}
  },
  "relics": {
@@ -134,7 +134,7 @@
    {"t": 0.60, "do": "stomp", "own": true},
    {"t": 0.77, "do": "ring", "own": true, "reach": 14, "speed": 26, "damage": [200, 240], "weight": 6, "stop": 0.04}
   ]},
-  "giants_bone": {"name": "Giant's Bone", "says": "giant arms of bone grow round his own, and whatever he holds with them", "cooldown": 60, "card": {"picture": "assets/relics/cards/giants-bone", "text": "Giant arms of bone grow round your own, and any weapon you hold turns monstrous. For 10 seconds every blow is crushing and far-reaching. Moves of both hands together rest, and nothing is thrown."}, "body": {"scale": 1.5, "lathe": [[0, 0], [0.050, 0.006], [0.056, 0.03], [0.034, 0.06], [0.024, 0.11], [0.022, 0.20], [0.028, 0.26], [0.050, 0.30], [0.046, 0.335], [0, 0.345]]}, "clip": "bone_grow", "free": 0.92, "end": 1.20, "run": 4.2, "clicks": 0.9, "together": 0.11, "lean": 0.4,
+  "giants_bone": {"name": "Giant's Bone", "says": "giant arms of bone grow round his own, and whatever he holds with them", "cooldown": 60, "card": {"picture": "assets/relics/cards/giants-bone", "text": "Giant arms of bone grow round your own, and any weapon you hold turns monstrous. For 10 seconds every blow is crushing and far-reaching. An empty hand strikes with a giant's fist. Moves of both hands together rest, and nothing is thrown."}, "body": {"scale": 1.5, "lathe": [[0, 0], [0.050, 0.006], [0.056, 0.03], [0.034, 0.06], [0.024, 0.11], [0.022, 0.20], [0.028, 0.26], [0.050, 0.30], [0.046, 0.335], [0, 0.345]]}, "clip": "bone_grow", "free": 0.92, "end": 1.20, "run": 4.2, "clicks": 0.9, "together": 0.11, "lean": 0.4,
    "kinds": {
     "longsword": {"strokes": true, "damage": [96, 124]}, "torch": {"strokes": true, "damage": [62, 80]},
     "dagger": {"rate": 1.45, "damage": [66, 84], "weight": 3, "stop": 0.09, "thick": 0.32, "reels": 1, "shake": 0.5, "crash": 0.8, "moves": {"bone_slam_r_S": {"damage": [84, 104], "weight": 4, "stop": 0.11, "shake": 0.65}, "bone_smash_l": {"damage": [84, 104], "weight": 4, "stop": 0.11, "shake": 0.65}}},
@@ -143,11 +143,13 @@
     "thornblade": {"rate": 0.95, "damage": [120, 152], "weight": 4, "stop": 0.15, "thick": 0.36, "reels": 1, "shake": 0.7, "moves": {"thorn_rip": {"tears": 6.4}, "thorn_lunge": {"tears": 7}, "thorn_3": {"damage": [140, 176], "weight": 4.6}, "thorn_bury": {"damage": [168, 208], "weight": 6, "stop": 0.18, "reels": 2, "shake": 1}}},
     "harvester": {"rate": 1, "damage": [96, 126], "weight": 3.4, "stop": 0.11, "thick": 0.36, "reels": 1, "shake": 0.6, "moves": {"harvest_3": {"damage": [120, 150], "weight": 4.4, "reels": 2}, "harvest_4": {"damage": [120, 150], "weight": 4.4}}},
     "widowhook": {"rate": 0.6, "damage": [78, 100], "weight": 3.4, "stop": 0.09, "thick": 0.4, "reels": 1, "shake": 0.6, "moves": {"bone_smash_l": {"rate": 0.7, "damage": [150, 190], "weight": 5, "stop": 0.15, "reels": 2, "shake": 1}}},
-    "mjolnir": {"rate": 0.72, "damage": [104, 134], "weight": 4, "stop": 0.13, "thick": 0.6, "reels": 1, "shake": 0.7, "right": "mjolnir_3", "lightning": 0.15, "moves": {"mjolnir_3": {"damage": [150, 190], "weight": 5.4, "stop": 0.17, "reels": 2, "shake": 1, "falls": true, "crash": 1.6}}}
+    "mjolnir": {"rate": 0.72, "damage": [104, 134], "weight": 4, "stop": 0.13, "thick": 0.6, "reels": 1, "shake": 0.7, "right": "mjolnir_3", "lightning": 0.15, "moves": {"mjolnir_3": {"damage": [150, 190], "weight": 5.4, "stop": 0.17, "reels": 2, "shake": 1, "falls": true, "crash": 1.6}}},
+    "fist": {"strokes": true, "damage": [84, 108], "gun": 0.6}
    }, "burn": {"each": 14, "for": 4}, "earth": {"wide": 1.5, "high": 1.6, "by": 0.6}, "blows": {
     "sweep": {"by": 1, "weight": 3, "stop": 0.10, "thick": 0.34, "before": 0, "reels": 1, "shake": 0.5}, "swing": {"by": 1, "weight": 3, "stop": 0.09, "thick": 0.38, "before": 0, "reels": 1, "shake": 0.45},
     "slam": {"by": 1.3, "weight": 5, "stop": 0.14, "thick": 0.34, "before": 0.10, "reels": 2, "shake": 0.8}, "smash": {"by": 1.25, "weight": 4, "stop": 0.12, "thick": 0.38, "before": 0.10, "reels": 2, "shake": 0.7},
-    "both": {"by": 1.45, "weight": 6, "stop": 0.17, "thick": 0.36, "before": 0.10, "reels": 2, "shake": 1}}, "events": [
+    "both": {"by": 1.45, "weight": 6, "stop": 0.17, "thick": 0.36, "before": 0.10, "reels": 2, "shake": 1},
+    "hook": {"by": 1, "weight": 4.4, "stop": 0.11, "thick": 0.5, "before": 0, "reels": 1, "shake": 0.6}, "pound": {"by": 1.25, "weight": 5, "stop": 0.14, "thick": 0.5, "before": 0.08, "reels": 2, "shake": 0.85, "tears": 3.2, "crash": 1.25}}, "events": [
    {"t": 0.64, "do": "bone", "spends": true, "own": true, "for": 10}
   ]}
  }

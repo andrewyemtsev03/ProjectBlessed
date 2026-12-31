@@ -170,6 +170,8 @@ export const BONE={
   [1.70,{_:1,RF:f(-.44,-.06,.21),rw:-30}],[1.82,{_:1,RF:f(-.44,-.38),rw:-40}],
   [1.88,{y:.745,x:.0,z:-.04,r:[12,-19,0],s:[17,-12,2],h:[-22,29,0],RH:g(-1.40,1.02,.08),A:a(-272,180.5),Re:[-.35,-.35,-.6],LH:g(1.24,1.42,.58),B:b(66,50),Le:[.35,-.35,-.6]}],[2.25,{...HOME,A:a(-284,183.5),B:b(81,58)}]]},
 };
+// the bare fist's blows go into a file of their own (bone-fist.mjs)
+if(process.env.HERO_FIST)Object.assign(BONE,(await import('./bone-fist.mjs')).fists(BONE));
 // Forearm and elbow of so long an arm cannot be found from one picture to the next: it ends in a corner and has to whip out of it. So they are planned over the whole move: what each picture costs by itself (the bend of the wrist, the edge that should go first), and what it costs to get from one to the next.
 // A move begins with the arms as the one before leaves them (like: the clip and the picture), and ends with them as he stands
 const EVERY=4,planned=giant=>{const D=Math.PI/180,seen={},got={},every={},key=(n,s)=>n+s;return{got,every,
