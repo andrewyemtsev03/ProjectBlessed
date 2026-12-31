@@ -7,4 +7,4 @@ const wheel={id:'wheel',name:'The Broken Wheel',leash:15,patience:3,sees:6.5,
  may:M=>M.f.state==='hunt',calm(M){M.f.cool=2}};
 export default wheel;
 // the same one with a longer temper (?roam=1&one=warner): he shudders at whoever comes near, and begins only when he is provoked. And the picture is taken from farther off while he fights
-export const warner={...wheel,id:'warner',view:'far',warns:{at:7,near:4.5,sec:2},warn(M,on,dt){const w=M.warns_=on?(M.warns_||0)+dt:0,b=M.body.root;b.rotation.y=M.f.face+(on?.05*Math.sin(w*19)*Math.exp(-(w%1.6)*2.2):0)},provoke(M){M.body.root.rotation.y=M.f.face;M.wake()}};
+export const warner={...wheel,id:'warner',view:'far',warns:{at:7,near:4.5,sec:2},warn(M,on,dt){const w=M.warns_=on?(M.warns_||0)+dt:0,b=M.body.root;b.rotation.y=M.f.face+(on?.30*Math.sin(w*19)*Math.exp(-(w%1.6)*2.2):0)},provoke(M){M.body.root.rotation.y=M.f.face;M.wake()}};
