@@ -84,5 +84,6 @@
  "jv_horsebreath3": {"item": "Red_Library_Animals_Horses_1", "file": "R13-33-Horse Breath and Snort.flac", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"},
  "jv_hsnortman": {"item": "Red_Library_Animals_Horses_2", "file": "R13-40-Horse Snort and Man.flac", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"},
  "fs_233131": {"title": "Donkey - Sneeze 1 - 96kHz.wav", "by": "JarredGibb", "license": "CC0 1.0", "page": "https://freesound.org/s/233131/", "url": "https://cdn.freesound.org/previews/233/233131_4056007-hq.ogg"},
- "fs_561726": {"title": "Cat Coughing.wav", "by": "har2h", "license": "CC0 1.0", "page": "https://freesound.org/s/561726/", "url": "https://cdn.freesound.org/previews/561/561726_8384492-hq.ogg"}
+ "fs_561726": {"title": "Cat Coughing.wav", "by": "har2h", "license": "CC0 1.0", "page": "https://freesound.org/s/561726/", "url": "https://cdn.freesound.org/previews/561/561726_8384492-hq.ogg"},
+ "jv_lionroar3": {"item": "SSE_Library_ANIMALS", "file": "CAT WILD/ANMLWcat_Lion snarls & roars 3_CS_USC.flac", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"}
 }

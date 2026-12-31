@@ -1,7 +1,7 @@
 // How the Club-tail sounds (id clubtail, files snd/fight/shore/club-*): nine metres of horn, slow, broad and deep. Words and rules of loudness: great-snd.js.
 // What its body says (MARKS, clubtail-clips.js) and what its rules say at the same moment is one sound: thud and beats, bury and lands, body_down and fall. Whichever comes first is heard.
 import {GreatSound} from './great-snd.js';import {HORN} from './shore-snd.js';
-export const LIST={'club-step':4,'club-thud':3,'club-furrow':2,'club-bury':2,'club-tug':2,'club-torn':2,'club-scrape':3,'club-inhale':2,'club-breath':2,'club-side':2,'club-belly':1,'club-haunch':2,'club-fall':1,'club-chin':1,'club-roll':1,'club-air':3,'club-plates':3,'club-horn':4,'club-flesh':5,'club-crack':1,'club-crash':2,'club-groan':7,'club-grunt':8,'club-heave':2,'club-pain':3,'club-dazed':2,'club-die':7,'club-chew':3,'runner-body':3/* it has struck him, and he falls in sand */};
+export const LIST={'club-step':4,'club-thud':3,'club-furrow':2,'club-bury':2,'club-tug':2,'club-torn':2,'club-scrape':3,'club-inhale':2,'club-breath':2,'club-side':2,'club-belly':1,'club-haunch':2,'club-fall':1,'club-chin':1,'club-roll':1,'club-air':3,'club-plates':3,'club-horn':4,'club-flesh':5,'club-crack':1,'club-crash':2,'club-groan':7,'club-grunt':8,'club-heave':7,'club-pain':7,'club-dazed':6,'club-die':7,'club-chew':3,'runner-body':3/* it has struck him, and he falls in sand */};
 const foot=[['club-step',{foot:1,far:12}]],thud=[['club-thud',{far:26}]],bury=[['club-bury',{far:28}]],fall=[['club-fall',{far:30}]],plates=(g=1,o)=>['club-plates',{g,...o}],grunt=o=>['club-grunt',{voice:1,...o}],heave=o=>['club-heave',{voice:1,...o}];
 export const SAYS={
  // the body

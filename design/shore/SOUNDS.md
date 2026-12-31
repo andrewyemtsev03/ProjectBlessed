@@ -74,9 +74,9 @@ A name alone in the third column is the word that plays it: said by the body at 
 | `club-crash` | 2 | the shove ends in rock | Horn, stone, grit coming down. |
 | `club-groan` | 7 | **its warning**; short and quiet before hammer, circle, drop; when it is roused | It blows through its nose, wet and rough, no moan. 0 of the earlier cattle and camel, 1-6 one snort or breath each of a horse or a boar (`tools/vista/sound/real/`). |
 | `club-grunt` | 8 | sweep, shove, drop, pulling free | Breath pushed out by the blow. |
-| `club-heave` | 2 | hammer, circle | Everything it has. |
-| `club-pain` | 3 | a blow now and then, a hard one sooner | A short cracked bellow. |
-| `club-dazed` | 2 | dazed, staggering | A groan that starts twice and gives up. |
+| `club-heave` | 7 | hammer, circle | One breath, held and then pressed out through the nose as long as the strain lasts. From here recordings, one animal per take (`tools/vista/sound/real/`). |
+| `club-pain` | 7 | a blow now and then, a hard one sooner | The throat shuts on the blow and the breath is forced through. No bellow. |
+| `club-dazed` | 6 | dazed, staggering | One uneven breath; each take another length. |
 | `club-die` | 7 | death | One breath of one animal that goes out, catches and fails. |
 | `club-chew` | 3 | while it grazes (needs line 2 below) | A tuft torn off, jaws that grind it. |
 
@@ -89,27 +89,27 @@ A plain animal. No scream, no elephant: a great deal of air through a wide throa
 | `tyrant-step` | 4 | `foot_down` | Six tons on three toes. A push from below, then sand closing. |
 | `tyrant-sleep` | 2 | asleep, one breath each | A slow bellows, a loose flutter at its end. |
 | `tyrant-wake` | 1 | clip `wake`, 2.4 s | Nose, a breath that fills it, legs, and the growl as it stands. |
-| `tyrant-breath` | 3 | standing, between blows | In through the nose, out wider. |
+| `tyrant-breath` | 6 | standing, between blows | One slow breath out of the depth of it, a little rough at the edge. From here recordings, one animal per take (`tools/vista/sound/real/`). |
 | `tyrant-sniff` | 2 | he is on its blind side; before the run | Short pulls, one long. |
 | `tyrant-growl` | 5 | he is on its blind side; before plough, tail, slam | Lions and a tiger from close by, jaws shut, an alligator under them (`tools/vista/sound/real/`). |
 | `tyrant-jaw` | 2 | **tell of the bite** `bite_wind`, `bite_again` | The hinge creaks, spit, breath already there. |
 | `tyrant-snap` | 3 | `bite`: the jaws meet | Two halves of a skull. Short, nothing after it. |
 | `tyrant-claws` | 3 | **tell of the run** (twice); before plough and slam | One scrape, sand flies far behind. |
-| `tyrant-lunge` | 2 | plough (the lunge) and run | The chest let go in one hoarse push. |
+| `tyrant-lunge` | 6 | plough (the lunge) and run | Everything in the lungs through a tight throat. |
 | `tyrant-plough` | 2 | `plough` | The lower jaw through the beach, a bow wave of sand. |
 | `tyrant-lift` | 2 | **tell of the stamp** `stamp_wind` | Sand trickles from the raised claws, a growl waits. |
 | `tyrant-stamp` | 2 | the stamp lands | The heaviest thing on this beach; a ring of sand runs out. |
 | `tyrant-tail` | 2 | `tail` | Air pushed, not cut. |
 | `tyrant-slam` | 2 | `slam`: the flank arrives | Hide and ribs, then the weight on one leg. |
-| `tyrant-grunt` | 3 | stamp, tail, slam | Short, from low down. |
-| `tyrant-inhale` | 2 | **wind of the roar**, first .7 s of clip `roar` | It takes the air away from him. |
+| `tyrant-grunt` | 7 | stamp, tail, slam | Pressed out by the weight that comes down, short, from low down. |
+| `tyrant-inhale` | 4 | **wind of the roar**, first .7 s of clip `roar` | The air dragged in through a throat that is already tight. |
 | `tyrant-roar` | 5 | the roar, from .7 s; once more, softer, when he leaves | A big cat's throat wide open, an alligator's chest under it, an elephant's breath; it tears, stops, starts, and flutters out (`tools/vista/sound/real/`). |
 | `tyrant-flesh` | 3 | steel | It goes in, and nothing answers. |
-| `tyrant-pain` | 3 | a blow now and then, a hard one sooner | More anger than hurt. |
+| `tyrant-pain` | 10 | a blow now and then, a hard one sooner | Knocked out of the throat, short and torn, before it can shape it. |
 | `tyrant-crash` | 2 | the run ends in rock or trunk | Skull, shoulder, grit. |
-| `tyrant-stagger` | 2 | `kneel`; the Stomp or a parry shakes it | A grunt knocked out, two feet that search. |
-| `tyrant-dazed` | 2 | `dazed` | Loose breath, a growl that does not get going. |
-| `tyrant-die` | 1 | clip `die`, from its beginning | The voice goes under, the breath runs on alone, stops, once more. |
+| `tyrant-stagger` | 5 | `kneel`; the Stomp or a parry shakes it | The breath knocked out of it, going out unevenly. |
+| `tyrant-dazed` | 5 | `dazed` | Breath that comes when it comes, each take another length. |
+| `tyrant-die` | 7 | clip `die`, from its beginning | The throat gives way; the breath gets lower, slower and weaker, catches, and ends. No second breath. |
 | `tyrant-fall` | 1 | `body_down` in `die` | The ground shakes once: hip, ribs, skull. |
 
 ### How to plug them in
@@ -302,6 +302,8 @@ Made by `check_shore.py` from the finished files.
 
 **The limits were not chosen by taste.** They are what the project's own dry sounds reach: bone, the Beast with its voice, sand, water (second line of the table). The Bellwraith's bell stands in the first line to show that the measure does tell the two apart. None of the 197 goes beyond the dry sounds in flatness, strongest line or longest line. For held pitch 50 ms are allowed, too short for a note; the dry sounds reach 10, and two files here are above that (`runner-tear1` 20 ms, `tyrant-fall0` 30 ms). So by these measures nothing in them holds a note. That does not say that they are good.
 
+The voices that are recordings now are not in this table: what they are cut from and measured by is `tools/vista/sound/real/`.
+
 <!-- table -->
 | file | s | peak dBFS | loudness dB | centroid Hz | flatness | strongest line dB | longest line ms | held pitch ms |
 |---|---|---|---|---|---|---|---|---|
@@ -439,21 +441,6 @@ Made by `check_shore.py` from the finished files.
 | `club-crack0` | 0.58 | -1.9 | -12.0 | 656 | 0.62 | 7 | 0 | 0 |
 | `club-crash0` | 0.88 | -2.2 | -12.0 | 369 | 0.68 | 5 | 10 | 0 |
 | `club-crash1` | 0.88 | -1.5 | -12.0 | 489 | 0.71 | 6 | 10 | 0 |
-| `club-groan0` | 1.45 | -6.5 | -16.0 | 359 | 0.64 | 4 | 10 | 0 |
-| `club-groan1` | 1.60 | -6.5 | -16.0 | 308 | 0.66 | 3 | 0 | 0 |
-| `club-groan2` | 1.35 | -6.5 | -16.0 | 337 | 0.66 | 5 | 20 | 0 |
-| `club-grunt0` | 0.46 | -9.8 | -18.5 | 337 | 0.68 | 4 | 50 | 0 |
-| `club-grunt1` | 0.52 | -9.8 | -18.5 | 357 | 0.71 | 6 | 20 | 0 |
-| `club-grunt2` | 0.42 | -9.8 | -18.5 | 397 | 0.67 | 7 | 10 | 0 |
-| `club-grunt3` | 0.50 | -9.8 | -18.5 | 410 | 0.65 | 5 | 20 | 0 |
-| `club-heave0` | 0.80 | -6.5 | -15.5 | 390 | 0.68 | 4 | 40 | 0 |
-| `club-heave1` | 0.92 | -6.5 | -15.5 | 341 | 0.65 | 3 | 60 | 0 |
-| `club-pain0` | 0.72 | -6.5 | -15.5 | 389 | 0.70 | 4 | 60 | 0 |
-| `club-pain1` | 0.64 | -6.5 | -15.5 | 418 | 0.66 | 4 | 40 | 0 |
-| `club-pain2` | 0.80 | -6.5 | -15.5 | 439 | 0.63 | 4 | 50 | 0 |
-| `club-dazed0` | 1.60 | -9.8 | -18.5 | 376 | 0.64 | 5 | 20 | 0 |
-| `club-dazed1` | 1.75 | -9.8 | -18.5 | 313 | 0.69 | 3 | 80 | 0 |
-| `club-die0` | 2.90 | -6.5 | -15.0 | 370 | 0.67 | 2 | 50 | 0 |
 | `club-chew0` | 1.32 | -17.4 | -26.0 | 1703 | 0.63 | 8 | 50 | 0 |
 | `club-chew1` | 1.29 | -13.7 | -26.0 | 1057 | 0.68 | 7 | 40 | 0 |
 | `club-chew2` | 1.37 | -15.1 | -26.0 | 1448 | 0.64 | 5 | 70 | 0 |
@@ -461,22 +448,15 @@ Made by `check_shore.py` from the finished files.
 | `tyrant-step1` | 0.48 | -7.1 | -17.5 | 143 | 0.74 | 6 | 0 | 0 |
 | `tyrant-step2` | 0.48 | -7.7 | -17.5 | 161 | 0.74 | 6 | 10 | 0 |
 | `tyrant-step3` | 0.48 | -8.2 | -17.5 | 144 | 0.69 | 5 | 10 | 0 |
-| `tyrant-breath0` | 1.83 | -12.5 | -21.0 | 769 | 0.62 | 4 | 30 | 0 |
-| `tyrant-breath1` | 2.08 | -12.0 | -21.0 | 961 | 0.60 | 5 | 50 | 0 |
-| `tyrant-breath2` | 1.65 | -12.6 | -21.0 | 859 | 0.61 | 3 | 10 | 0 |
 | `tyrant-sleep0` | 2.95 | -12.5 | -22.0 | 776 | 0.61 | 6 | 70 | 0 |
 | `tyrant-sleep1` | 3.25 | -13.5 | -22.0 | 687 | 0.61 | 3 | 30 | 0 |
 | `tyrant-sniff0` | 1.09 | -11.6 | -19.5 | 1579 | 0.58 | 6 | 0 | 0 |
 | `tyrant-sniff1` | 1.35 | -13.9 | -19.5 | 1667 | 0.59 | 6 | 0 | 0 |
-| `tyrant-growl0` | 1.90 | -9.8 | -19.5 | 240 | 0.71 | 3 | 40 | 0 |
-| `tyrant-growl1` | 2.20 | -9.8 | -19.5 | 279 | 0.68 | 3 | 40 | 0 |
 | `tyrant-jaw0` | 1.00 | -9.7 | -17.5 | 686 | 0.63 | 5 | 10 | 0 |
 | `tyrant-jaw1` | 1.00 | -9.8 | -17.5 | 746 | 0.62 | 5 | 10 | 0 |
 | `tyrant-snap0` | 0.28 | -1.5 | -11.5 | 484 | 0.67 | 11 | 20 | 0 |
 | `tyrant-snap1` | 0.28 | -1.6 | -11.5 | 603 | 0.68 | 10 | 10 | 0 |
 | `tyrant-snap2` | 0.28 | -1.5 | -11.5 | 689 | 0.66 | 10 | 0 | 0 |
-| `tyrant-lunge0` | 0.85 | -6.5 | -15.0 | 327 | 0.70 | 3 | 20 | 0 |
-| `tyrant-lunge1` | 0.95 | -6.5 | -15.0 | 326 | 0.66 | 3 | 20 | 0 |
 | `tyrant-plough0` | 0.95 | -2.1 | -12.5 | 1063 | 0.62 | 4 | 30 | 0 |
 | `tyrant-plough1` | 1.05 | -2.1 | -12.5 | 1031 | 0.63 | 4 | 20 | 0 |
 | `tyrant-claws0` | 0.62 | -5.2 | -15.5 | 778 | 0.62 | 5 | 20 | 0 |
@@ -497,21 +477,6 @@ Made by `check_shore.py` from the finished files.
 | `tyrant-flesh2` | 0.25 | -3.8 | -15.0 | 642 | 0.66 | 9 | 0 | 0 |
 | `tyrant-flesh3` | 0.25 | -4.4 | -15.0 | 698 | 0.68 | 9 | 0 | 0 |
 | `tyrant-flesh4` | 0.25 | -5.6 | -15.0 | 801 | 0.61 | 8 | 0 | 0 |
-| `tyrant-pain0` | 0.80 | -6.5 | -15.5 | 382 | 0.66 | 3 | 50 | 0 |
-| `tyrant-pain1` | 0.72 | -6.5 | -15.5 | 395 | 0.67 | 4 | 30 | 0 |
-| `tyrant-pain2` | 0.90 | -6.5 | -15.5 | 322 | 0.69 | 3 | 80 | 0 |
-| `tyrant-stagger0` | 1.38 | -6.5 | -16.0 | 234 | 0.68 | 3 | 10 | 0 |
-| `tyrant-stagger1` | 1.38 | -6.5 | -16.0 | 213 | 0.71 | 3 | 30 | 0 |
-| `tyrant-dazed0` | 1.80 | -9.8 | -19.0 | 620 | 0.63 | 4 | 10 | 0 |
-| `tyrant-dazed1` | 1.95 | -9.8 | -19.0 | 585 | 0.64 | 4 | 10 | 0 |
 | `tyrant-wake0` | 2.60 | -6.8 | -16.0 | 425 | 0.67 | 5 | 50 | 0 |
-| `tyrant-grunt0` | 0.50 | -9.8 | -18.5 | 212 | 0.74 | 5 | 10 | 0 |
-| `tyrant-grunt1` | 0.56 | -9.9 | -18.5 | 225 | 0.74 | 3 | 0 | 0 |
-| `tyrant-grunt2` | 0.46 | -9.8 | -18.5 | 268 | 0.67 | 4 | 60 | 0 |
-| `tyrant-inhale0` | 0.74 | -9.8 | -18.5 | 961 | 0.61 | 6 | 40 | 0 |
-| `tyrant-inhale1` | 0.80 | -9.7 | -18.5 | 1053 | 0.61 | 5 | 80 | 0 |
-| `tyrant-roar0` | 2.05 | -6.5 | -13.5 | 386 | 0.66 | 2 | 10 | 0 |
-| `tyrant-roar1` | 2.20 | -6.5 | -13.5 | 369 | 0.65 | 3 | 50 | 0 |
 | `tyrant-fall0` | 2.04 | -2.3 | -11.5 | 294 | 0.69 | 3 | 10 | 30 |
-| `tyrant-die0` | 3.55 | -6.5 | -15.0 | 325 | 0.67 | 3 | 20 | 0 |
 <!-- /table -->

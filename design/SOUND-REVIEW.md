@@ -9,6 +9,7 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 1 with the bug and the timing notes | heard and kept: all ten Lady sounds (`ladyrush` is right, do not raise it further), `handshut`, `ui_close`, the Stomp's slam (take 3 best), `crit` but take 4 |
 | 1, her corrections | heard and kept: `crit4` a deeper fracture without the hollow wood; `card_turn` the old rustle again without the 180 ms in front of it; `ladystep0-5` wet stone and loose grit instead of the hollow ring; `ladyglint0-2` without the squeak; in `js/tell-mix.js` the Bellwraith's row halved (3/12 to 1.5/6 dB) and his own bells never dip |
 | 2, the voices | heard, culled; the Club-tail, the fire head, the ice deaths and the last breath redone, heard and culled ("Verdict on the third batch" below): `tyrant-roar`, `tyrant-growl`, `club-groan`, `club-grunt`, `club-die`, `scream_*`, `die_*`, `last*` |
+| 2, the rest of the voices | waiting for her ears ("Fourth batch" below): `tyrant-pain` `grunt` `lunge` `breath` `inhale` `stagger` `dazed` `die`, `club-pain` `heave` `dazed`, `last2-5` |
 | 3, chest and haul | heard and kept, all of it (`haul` "excellent"). Somebody did speak in the chest: `mg_saddle` begins with the recordist reading out his number |
 | 4 and 5 | open |
 
@@ -104,7 +105,7 @@ Bold: her references.
 
 **Lips fluttering, gobbling, bubbling and small coughs read as comic or small. Deep pressed breath and rough broken throat read as large.**
 
-To do next, before the Tyrant:
+Done with the fourth batch:
 
 - `last`: 3 or 4 more in the manner of 7, a deep, weakening exhalation.
 - `club-pain` 0-2 (explosive gusts): involuntary throat and breath. `club-heave` 0-1 (air past a microphone): a strained exhalation through the nose. `club-dazed` 0-1 (hollow sweeping wind): uneven recovery breaths. `club-breath` stays, a quiet layer.
@@ -125,6 +126,26 @@ One recording of one animal per take, slowed; no layer from another animal but w
 
 Seen on the real page: ice death, fire death, landing 1.15 s later, last breath 1.95 s after the blow; the chest's `gear`, `knee`, `hands`, `strain`.
 
+### Fourth batch: what is new, by its numbers
+
+One recording of one animal per take, slowed, one gesture, nothing from another recording. T: an angry tiger (`fs_439280`), L: lions close by, H: a horse's nose, C: a cow, B: a boar. The loudness of each is that of the sound it replaced. Nothing old is left in them; only under `last` lies, as before, a little of what she was first.
+
+| sound | takes |
+|---|---|
+| `tyrant-pain` | T 1, 3, 6, 7, 8; L 0, 2, 4, 5, 9 |
+| `tyrant-grunt`, `tyrant-lunge` | T, 0-6 and 0-5 |
+| `tyrant-breath` | L 0; T 1, 2, 3, 4, 5 |
+| `tyrant-inhale` | L 0, 1, 2; T 3 |
+| `tyrant-stagger` | T 0, 1, 2, 3, 4 |
+| `tyrant-dazed` | L 0, 1, 3; T 2, 4 |
+| `tyrant-die` | T 0, 1, 2, 3, 4, 5, 6 |
+| `club-pain` | C 0, 1, 2, 3; H 4, 6; B 5 |
+| `club-heave` | H 0, 1, 2, 4; B 3, 5; C 6 |
+| `club-dazed` | H 0, 1, 2, 4; C 3, 5 |
+| `last` | 0, 1 she has kept (were 5, 7); new: 2, 3 B, 4, 5 T |
+
+Behind every blow of the fight the same words fall at the same moment as before: only files and the number of takes have changed.
+
 To redo (done, but for "After that"):
 
 - Club-tail: NO moans. A large animal snorting, forcing air through its nostrils, chewing, coughing, expelling breath under effort; rough, irregular, without tone. The footfalls and plates carry the size, the voice only has to be alive. Its death: failing breath.
@@ -133,7 +154,7 @@ To redo (done, but for "After that"):
 
 After that:
 
-- The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
+- (Done, fourth batch.) The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
 - Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour; (2) window glass, oak and straw impacts, different per weapon; (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware.
 
 ## Do not touch (she says these are good)
