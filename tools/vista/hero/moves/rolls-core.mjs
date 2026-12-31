@@ -10,7 +10,7 @@ export const sweep=async(E,cases,o={})=>{const {F,A,h,THREE:T,step}=E,H=A.hands,
   for(let i=0;i<360;i++){const d=dt();t+=d;const s=F.state==='slash'?F.sw:null;if(s&&s!==sw){sw=s;n++}if(held&&t-held[1]>=c.hold){for(const b of held[0])H.release(b);held=null}
    if(!last()&&s&&n===k&&F.st>(s.hit<9?s.hit*.6:.14)){press(c.press[k]);k++}
    if(asked===null){const on=last()&&s&&(n>=c.press.length||F.st<.02),hit=s?(s.hit<9?s.hit:c.hits||.25):0,charging=held&&t-held[1]>.02;
-    if(when==='free'?t>.05:when==='away'?t>c.after:when==='early'?on&&F.st>=(charging?(c.hold||0)*.6:Math.min(.4*(s.wind||.1),.06)):when==='hit'?on&&!held&&F.st>=hit:on&&!held&&s.end<9&&F.st>=s.end-.045||last()&&!s&&F.state==='free'&&n>0){asked=t;ask0=[F.state,+F.st.toFixed(3)];go()}}
+    if(when==='free'?t>.05:when==='away'?t>c.after:when==='early'?on&&F.st>=(charging?(c.hold||0)*.6:Math.min(.2*(s.wind||.1),.05)):when==='hit'?on&&!held&&F.st>=hit:on&&!held&&s.end<9&&F.st>=s.end-.045||last()&&!s&&F.state==='free'&&n>0){asked=t;ask0=[F.state,+F.st.toFixed(3)];go()}}
    else if(began===null&&F.state!=='dodge')go();
    step(d);if(began===null&&F.state==='dodge'){began=t;W=[Math.sin(deg/57.29578),Math.cos(deg/57.29578)]}
    const O=h.root.position,P=names.map(x=>at(x).sub(O)),v=was&&P.map((p,i)=>p.clone().sub(was[i]).divideScalar(d)),Q=h.b.Spine2.getWorldQuaternion(new T.Quaternion()),turn=wq?Q.angleTo(wq)*57.3:0;

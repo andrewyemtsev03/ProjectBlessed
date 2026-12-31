@@ -19,7 +19,7 @@ Keys, damage, reach, timing windows and effects are as they were. The same scene
 
 Left:
 - One link of the short tail between his fists touches the right arm while the second swing passes. Not seen from the game's camera.
-- A hit in the middle of the dash (36 m/s) and a dash aimed right behind him (29) are still abrupt.
+- A dash aimed right behind him is still abrupt (28 m/s). A hit in the middle of the dash is softer now (36 before, 18). The turn into a roll is the shared one of hero.js since 31 December: tools/vista/hero/moves/ROLLS-HANDOVER.md.
 - His general roll and run are not the hook's and were not touched.
 - Two pictures into the Still Heart straight out of a swing a fist passes 28 cm beside his mouth (33 before), long before the breath. `breath.mjs` now asks for 25 instead of 30; nothing ever crosses the mask.
 
