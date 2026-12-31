@@ -14,7 +14,7 @@ const METRES=new Set(['r','R','len','nose','near','to','from','stand','ahead','s
 // a table for a body k times as large. `half` is metres in a lane and radians in a sector
 export function grown(q,k=1){if(Array.isArray(q))return q.map(v=>grown(v,k));if(!q||typeof q!=='object')return q;const o={};for(const n in q){const v=q[n],m=METRES.has(n)||n==='half'&&q.shape==='lane';o[n]=typeof v==='number'?m?v*k:v:grown(v,k)}return o}
 export const PAD=.2/* half of the hero in it is a hit */;
-export const inside=(q,X,Z)=>{const x=X-q.x,z=Z-q.z,d=hyp(x,z);if(q.kind==='spot')return d<=q.R+PAD;if(q.kind==='lane'){const s=Math.sin(q.face),c=Math.cos(q.face),u=x*s+z*c;return Math.abs(x*c-z*s)<=q.half+PAD&&u<=q.R+PAD&&u>=q.r-PAD}
+/* q.parts: several pieces about one middle */export const inside=(q,X,Z)=>{if(q.parts)return q.parts.some(p=>inside({...q,parts:null,...p},X,Z));const x=X-q.x,z=Z-q.z,d=hyp(x,z);if(q.kind==='spot')return d<=q.R+PAD;if(q.kind==='lane'){const s=Math.sin(q.face),c=Math.cos(q.face),u=x*s+z*c;return Math.abs(x*c-z*s)<=q.half+PAD&&u<=q.R+PAD&&u>=q.r-PAD}
  const o=turn(Math.atan2(x,z),q.face),pad=PAD/Math.max(d,.5);return d<=q.R+PAD&&d>=q.r-PAD&&(q.b-q.a>=TAU-.01||o>=q.a-pad&&o<=q.b+pad)};
 export class Great{
  // H, the fight: hero() {x,y,z,vx,vz,dodge (seconds in a roll that saves him, else -1),out}, y(x,z) height or null, stands(x,z,r), rock(x,z) does something stand there (not: the ground ends), keep(p,r,was), route(x,z,X,Z), wound(x,z,{dmg,big,as,by,guard}) true if it took, tell(what,data), rnd(), and if others strike there as well fits(sec), says(sec): the one clock of the place (roam-attack.js: Turns)
