@@ -23,6 +23,7 @@ No clip is a recording. A table says what the animal wants, every part follows w
 - **Water.** `W.water(x,z)` (metres from the edge) comes from the rules. How deep: `place.depth(x,z)`, how high: `place.sea`, and where a swimmer may go beyond the hero: `place.swim(x,z)` (metres). A place that has none of them gets the stand-in (`stalker-pool.js`: edge at z -3 of the Court, 1.6 m deep at the most). It needs 1 m of water to go under.
 - **Hidden** never longer than 4.6 s while he is within 10 m (`LOW`). One hidden can be struck.
 - **Hit bodies**, two, follow the bones Spine3 and Hips. Trunks keep 1.5 m apart, measured along them.
+- **Before the hero** it opens round him: `see:1` in the table (roam.js, `bulk`: chest and hips are told instead of one circle in the middle) and `see:'foe'` on the skin. `node hides.mjs --go walk|wade|behind`: five of them round him in the shallows cover some of him 27 to 31 % of the time, half of him 1 to 2 %, never longer than .3 s; it was open by .09 then, now by .97.
 - **Let go** along the shore or inland it hisses once and goes home.
 
 How often each blow is begun, and meets a hero who does not dodge (`node turns.mjs real 3|4|5`, 12 fights of 30 s for each of six ways of moving; the trial table alone: `turns.mjs trial`):

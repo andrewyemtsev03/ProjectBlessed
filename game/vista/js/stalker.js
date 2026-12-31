@@ -37,7 +37,7 @@ const FAR=30/* metres from the camera: beyond, the form with fewer triangles */;
 // [what is said, what it does in the water, from which depth]; back again .10 m sooner
 const WET={stand:['float',.72],walk:['wade',.12,'swim',.85],rush_sand:['swim',.30],bask:['float',.45],notice:['rise',.60],die:['die_water',.72]},DRY={float:['stand',.62],swim:['rush_sand',.20],wade:['walk',.06]},WORDS={idle:'stand',run:'rush_sand',circle:'walk',rest:'bask',down:'toppled',up:'get_up'},LASTS=/^(stand|walk|rush_sand|bask|float|swim|wade)$/;
 const cl=x=>Math.max(0,Math.min(1,x));let many=0;
-export async function create({assets,seed=++many,size}={}){return new Stalker(await loadFoe({assets,kind:'stalker'}),{seed,size})}
+export async function create({assets,seed=++many,size}={}){return new Stalker(await loadFoe({assets,kind:'stalker',feel:{see:'foe'}/* it opens round the hero when it stands before him */}),{seed,size})}
 export class Stalker{
  constructor(b,{seed=1,size}={}){this.b=b;this.root=b.root;this.bones=b.bones;this.points=b.points;this.mesh=b.mesh;this.meshes=b.meshes;this.bend=b.bend;const p=this.pose=new Pose(b.bones,probe(b.bend,Object.keys(b.bones)),seed),R=p.rnd;R();R();p.quick=1+(R()-.5)*.16;this.size=size??1+(R()-.5)*.09;this.fn=[];p.say=(n,d)=>{if(!this.fn.length)return;const r=this.root;for(const f of this.fn)f(n,{x:r.position.x,y:r.position.y,z:r.position.z,face:r.rotation.y,clip:p.name,...d})};this.first=true;this.wets=true;this.said='stand';this.last=R()<.5?1:-1;this.at={sail:[0,0,0],belly:[0,0,0],jaws:[0,0,0],tail:[0,0,0]}}
  set size(k){this.k=k;this.pose.scale=k;this.root.scale.setScalar(k)}get size(){return this.k}
