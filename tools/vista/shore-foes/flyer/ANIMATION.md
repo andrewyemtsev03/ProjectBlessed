@@ -27,9 +27,15 @@ Reaches, measured: dive beak 11.7 m at the end of the lane, stab 3.1 m (3.3 with
 
 **A place says where they may sit.** `perches:[{position:[x,y,z],rotationY}]` beside `pack` in its anchors, or `perch:[..]` at the pack itself. A pack takes those within its radius + 11 m, from .35 to 6 m over its ground, and leaves at least one of its own on the ground. Good perches are open: a metre free on each side for the wings (closed they stand .6 m out, landing 3 m), nothing taller between them and the camera, and the way out (`rotationY`) clear for 4 m. Without any they rest on the ground.
 
+A pack looks at each perch itself, once, when it begins (`fits`), and leaves out without a word those it could only reach through something: 1.1 m open round its front, nothing higher before it for 3.6 m, and a gate 2.6 m out by which it is flown at. Cloths count too, if the place gives them (`place.cloths`: geometry in the world's metres).
+
+**They keep clear of what stands** (`js/flyer-air.js`: how far every spot of the ground is from the nearest thing more than 2 m high, a grid of 25 cm from the roof map and the cloths, once while loading). In the air 2.4 m where there is room, a ring round him is made narrower or flown the other way round, a dive is begun only where its lane is open and ends before what stands behind him. `walls.mjs` counts it.
+
 **While calm** one of four and more glides round them at 3 m (6.2 m from the middle, narrower where something stands), the others perch, preen, or stand on the sand; every 14 to 24 s the one in the air sits down and another drops off. Found, those on perches drop off by themselves; none begins a dive below 2.3 m.
 
-**On foot** they keep 2 m between their trunks, in the air 3.6 m beside each other. The stab: its beak meets him where the clip has it (.03 to .10 s after it starts), stops at his skin, and it draws back first if he stands under 1.9 m. The wing blow comes only if he has stood within 2.5 m for 1.2 s, and carries it off into the air if it is not lame and fewer than half of them are up.
+**On foot** they mean to keep 2 m between their trunks (measured: under 1.6 m for 1 to 2 % of the time, the nearest .9 to 1.4 m; the one whose turn it is to stab goes on, the others give way), in the air 3.6 m beside each other. The stab: its beak meets him where the clip has it (.03 to .10 s after it starts), stops at his skin, and it draws back first if he stands under 1.9 m. The wing blow comes only if he has stood within 2.5 m for 1.2 s, and carries it off into the air if it is not lame and fewer than half of them are up.
+
+**The dive, how it is got out of** (`play.mjs`, 6 flyers, a minute each, never fewer than six): its aim follows him until .6 s after the wind-up has begun, and it meets him at about 1.15 s. Standing 33 blows a minute, walking about 9 to 10, a roll .35 s after the tell 12 to 14 (too early: it aims anew), a roll .6 to 1.1 s after it 0 to 2. So: roll when it lets go, not when it rears up. Against dark ground (under the awnings, before the arcade) the wind-up is hard to see; its shadow, which stands still on the sand, tells then.
 
 **Their ends.** Limp out of the air, over the edge back onto the ground; frozen in the air it falls as it was and breaks; Fate takes it at its height; the Hand holds it struggling (`held`).
 
@@ -59,6 +65,10 @@ Reaches, measured: dive beak 11.7 m at the end of the lane, stab 3.1 m (3.3 with
 | `all.mjs flyer <names>` | `tools/vista/roam/all.mjs`, every weapon and relic, on the real ones |
 | `look.mjs`, `ends.mjs <folder>` | stills of the pack; of how they are struck, killed, frozen, held, taken, on foot and in the air |
 | `film.mjs one\|two\|three\|four <out.mp4>` | played with real keys and mouse. Needs `MP4_MUXER=<mp4-muxer.js>` |
+| `walls.mjs [--calm] [--hunt] [--map f.json]` | how often trunk and wing tips are in something of the place |
+| `stab.mjs <out.jpg>` | the stab on foot from four sides in the game's own camera, wind-up to rest |
+| `burst.mjs <out.jpg> [--kind flyer\|runner\|dead] [--how fall\|burn\|blow]` | one frozen by the Still Heart breaks: what lies round it afterwards |
+| `play.mjs keys <keys.json> --to 45 --film <out.mp4>` | the fight played with real key and mouse events, the same each time. `play.mjs stand\|walk\|roll\|busy --sec 60`: a script at the keys, how often he is met in a minute |
 | `rate.mjs <many> <Medium\|High>` | pictures a second |
 | `home.mjs [flyer\|flyer_trial]` | let go of on the Court: do they get home and up again, and which sounds were asked for and played |
 | `roam.mjs` | the real rules in the real game page, stills or film; `--edge 1`: the ground ends near him |
