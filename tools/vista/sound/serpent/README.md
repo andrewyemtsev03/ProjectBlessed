@@ -1,6 +1,6 @@
 # The two-headed serpent's sounds
 
-Real recordings (CC0), nothing synthesised. **Measured, not listened to.** Her screams, the deaths of her heads and her last breath (`scream_*`, `die_*`, `last*`) are throats of real animals since 2027-01-01, as many of each as Astra kept (`LIST` in `../real/real.py`, which makes them); what was there before lies under them and in `old/`. `die_fire0` is the old one again until a better throat is found. The others are made here.
+Real recordings (CC0), nothing synthesised. **Measured, not listened to.** Her screams, the deaths of her heads and her last breath (`scream_*`, `die_*`, `last*`) are throats of real animals since 2027-01-01, as many of each as Astra kept (`LIST` in `../real/real.py`, which makes them); what was there before lies under them and in `old/`. `die_fire*`: the throat for a second by itself, then the weight, which is when her body lands in the fight (`falls`, 1.15 s after the blow). The others are made here.
 
 | | |
 |---|---|
