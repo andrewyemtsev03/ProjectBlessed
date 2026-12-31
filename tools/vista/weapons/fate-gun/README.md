@@ -7,10 +7,10 @@ The Cinder Maw's twin: the same type, moves, reach, reload and plain harm. Fate 
 | Numbers of the trait (12 in 100, a boss takes double) and its words on the card | `game/vista/js/chaos-weapon.js`: `FATE`, `TRAITS`, `traitSays` |
 | The colours of its pale fire, pearl warmed as candle smoke is | `game/vista/js/fate-fx.js`: `PALE`, out of `FATE` in `maw-fx.js` (cards and the skill tree keep that one). `chain-fx.js`, `hero-chain.js` and `scattergun-fx.js` take theirs from `PALE` |
 | What an execution is: he is held, eaten by the fire in half a second, and nothing of him is left; a boss gets a flare where he was struck | `game/vista/js/fate-execute.js`: `TAKES`, `APART` |
-| How a body is eaten, edge aglow | `game/vista/gpu/material.js`: `burnt`. Of the Frozen Dead each bone has its own number, in the bottom row of its place (`elements[3]`), of a Wheel all of him has one (`uBurn`). Both are nought at rest |
+| How a body is eaten, edge aglow | `game/vista/gpu/material.js`: `burnt`. Of the Frozen Dead each bone has its own number, in the bottom row of its place (`elements[3]`), of a Wheel all of him has one (`uBurn`), and his shadow goes when he is half eaten (`userData.eaten`, `gpu/shadows.js`). Both are nought at rest |
 | What is seen of it | `game/vista/js/fate-fx.js`, `gpu/wgsl/fate-*.wgsl` |
 | The shot, the lick over his hand, the fire that takes somebody, the flare on a boss: three kinds in one shader | `fate-blast.wgsl`; its owner's picture: `design/approved/fate-shot-pale-fire.png` |
-| What the flame is made of: veils (`veil`), their colour (`pale`), rose and green at the end of a tongue (`skin`) | `fate-pearl.wgsl` |
+| What the flame is made of: veils (`fireveil`: `veil` is the Court's own word), their colour (`pale`), rose and green at the end of a tongue (`skin`) | `fate-pearl.wgsl` |
 | The light it throws on ground, enemies and him | `fate-shine.wgsl` |
 | Streaks and rising embers | `fate-spark.wgsl` |
 | How long it lasts: `LIFE` in `fate-fx.js` (1.2 s), the gun's own smoke with it: `brief` in `scattergun-fx.js` | |
