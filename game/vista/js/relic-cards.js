@@ -103,7 +103,7 @@ export class RelicCards{
   this.mark();return!!this.up}
 
  /* ---- the icon ---- */
- mark(){const R=this.R,h=R.held,q=h&&this.pic(h.id),K=this.icon,orb=this.F.hud.orb,id=q||orb&&h?h.id:null;
+ mark(){const R=this.R,h=R.held,q=h&&(this.pic(h.id)||!this.entry(h.id)?.card&&ITEMS.includes(h.id)&&h.id/* it has no large card, but a painted picture */||null),K=this.icon,orb=this.F.hud.orb,id=q||orb&&h?h.id:null;
   if(id!==this.id||q!==this.picture){
    this.id=id;this.picture=q;this.n=this.k=undefined;K.dataset.relic=id||'';K.dataset.cut=ITEMS.includes(id)?'1':''/* fight-orb.js: painted without a ground, or on black cloth */;
    if(!orb)for(const e of[this.root,document.body])e.classList.toggle('socket',!!id);

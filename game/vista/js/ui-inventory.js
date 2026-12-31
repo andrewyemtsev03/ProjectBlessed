@@ -5,7 +5,7 @@
 //   body.sheet         while it is open. --band: how much of the foot of the window it takes, in pixels
 // The layout is design/approved/inventory-belt-layout.png: eight slots in a row, then the bag, two rows of eighteen (size(): what becomes of it where that is too wide). How it looks stands in SKIN and nowhere else.
 // The pictures: assets/ui/items/ (tools/vista/ui/items.mjs, painted), and the older ones of tools/vista/ui/make.mjs for what has none there yet. The test: tools/vista/fight/inventory-ui.mjs
-import {CSS as CARDS,rarityColor,weaponCard,relicCard,noteCard,strangeCard,carried,sized} from './item-cards.js';import {CELLS} from './inventory.js';import {metadataFor} from './item-rarity.js';import {pockets,shown,POCKETS} from './card-element.js';import {ITEMS,SIZES} from '../assets/ui/items/index.js';
+import {CSS as CARDS,grasp,rarityColor,weaponCard,relicCard,noteCard,strangeCard,carried,sized} from './item-cards.js';import {CELLS} from './inventory.js';import {metadataFor} from './item-rarity.js';import {pockets,shown,POCKETS} from './card-element.js';import {ITEMS,SIZES} from '../assets/ui/items/index.js';
 
 /* ==== THE BAG ==== all that is asked of the rules (js/inventory.js, js/inventory-fight.js), and the only place that knows their names. As long as there is no ARMS.bag the cells are empty and nothing can be put away.
    equip, stow, move and drop give back {ok:true} or {ok:false,why:'words to show'}. can says why not, or null, and does nothing. slots: 'l' 'r' 'relic' 'head' 'chest' 'hands' 'legs' 'boots' */
@@ -90,7 +90,7 @@ class Sheet{
  icon(o,px=this.c||48){if(ITEMS.includes(o.id)){const n=px*(devicePixelRatio||1),s=SIZES.find(s=>s>=n*.98)||SIZES.at(-1);return art('items/'+o.id+(s===SIZES.at(-1)?'':'-'+s))}return o.kind==='relic'?this.A.bears?.cards.pic(o.id)?.icon||null:art('weapon-'+o.id)}
  look(o){return ITEMS.includes(o.id)||o.kind!=='relic'?'':' cloth'}
  write(){const A=this.A,H=A.hands,R=A.skills.relic,E=this.slots,rel=R.held&&{kind:'relic',id:R.held.id},px=parseFloat(this.box.style.getPropertyValue('--sw')),pic=rel&&this.icon(rel,px),key=[H.l.thing?.uid,H.r.thing?.uid,H.two,R.held?.uid,!!pic].join();
-  if(key!==this.key){this.key=key;for(const h of ['l','r']){const o=this.has(E[h]),second=o&&H.two&&h==='r',p=o&&this.icon(o,px);this.put(E[h],o&&!p?`<s>${o.name}</s>`:o?`<i class="thing${this.look(o)}${second?' second':''}" style="background-image:url(${p})"></i>`:'');E[h].setAttribute('aria-label',NAME[h]+': '+(o?o.name:'empty'))}
+  if(key!==this.key){this.key=key;for(const h of ['l','r']){const o=this.has(E[h]),second=o&&H.two&&h===(A.kit.weapons[H.two].single&&A.kit.weapons[H.two].fist==='r'?'l':'r')/* the one it only fills */,p=o&&this.icon(o,px);this.put(E[h],o&&!p?`<s>${o.name}</s>`:o?`<i class="thing${this.look(o)}${second?' second':''}" style="background-image:url(${p})"></i>`:'');E[h].setAttribute('aria-label',NAME[h]+': '+(o?o.name:'empty'))}
    const e=E.relic;e.classList.toggle('none',!R.held);this.put(e,R.held?`${pic?`<i class="thing pic${this.look(rel)}" style="background-image:url(${pic})"></i>`:/* one that has no painted card */`<s>${R.relic.name}</s>`}<i class="line"></i><em></em>`:'');e.setAttribute('aria-label','Relic: '+(R.held?R.relic.name:'empty'));this.part=this.secs=null;
    this.held=BAG.cells(A);
    for(const el of [E.l,E.r,E.relic,...this.bag]){
@@ -107,7 +107,7 @@ class Sheet{
  /* ---- the card above the band ---- */
  over(e,again=false){if(e===this.now&&!again)return;this.now?.classList.remove('look');this.now=e;const b=this.card;if(!e||!this.on||this.drag){if(e)e.classList.add('look');b.classList.remove('on');return}e.classList.add('look');const html=this.words(e);if(!html){b.classList.remove('on');b.html='';return}if(html!==b.html||!b.classList.contains('on')){b.innerHTML=b.html=html;this.place(e)}}
  words(e){const A=this.A,o=this.has(e),k=e.dataset.slot;if(!o){if(!k)return'';/* in the slots for armour there is nothing yet, whatever he does */return noteCard(NAME[k],ARMOUR.includes(k)?'Nothing yet':k==='relic'?'No relic':'Empty hand')}
-  if(k){if(o.kind==='relic')return relicCard(A,o.thing,{whose:'You carry'});const H=A.hands,one=k==='l'?{l:{thing:null},r:H.r}:{l:H.l,r:{thing:null}};/* with himself he makes no pair */return weaponCard(Object.create(A,{hands:{value:{kit:H.kit,two:H.two,...one}}}),o.id,{thing:o.thing,whose:H.two?'In both hands':'In your '+NAME[k].toLowerCase()})}
+  if(k){if(o.kind==='relic')return relicCard(A,o.thing,{whose:'You carry'});const H=A.hands,one=k==='l'?{l:{thing:null},r:H.r}:{l:H.l,r:{thing:null}};/* with himself he makes no pair */return weaponCard(Object.create(A,{hands:{value:{kit:H.kit,two:H.two,...one}}}),o.id,{thing:o.thing,whose:H.two?grasp(this.A.kit.weapons[H.two]):'In your '+NAME[k].toLowerCase()})}
   const C=A.bears.cards,whose='In your bag',why=o.usable===false?o.why||'':'';const c=!(o.kind==='relic'?C.entry(o.id):A.kit.weapons[o.id])?/* a thing this fight does not know still has its name, and why */strangeCard(o,whose,why):o.kind==='relic'?relicCard(A,o.thing,{whose,why}):weaponCard(A,o.id,{thing:o.thing,whose,why});return o.usable===false?c:carried(A,o.thing)+c}
  scale(c,slim){const b=this.card;sized(b,c,slim);return[b.offsetWidth,b.offsetHeight]}
  // where he stands in the picture, with some air
