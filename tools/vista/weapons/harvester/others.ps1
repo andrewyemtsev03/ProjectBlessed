@@ -1,0 +1,3 @@
+# What every program takes of the card's 3D engine, twice in three seconds or so: "pid percent pid percent ..", and once in a while who is whose child. pairs.mjs reads it
+while($true){$h=@{};foreach($s in (Get-Counter '\GPU Engine(*engtype_3D)\Utilization Percentage' -ErrorAction SilentlyContinue).CounterSamples){if($s.CookedValue -gt .3 -and $s.InstanceName -match 'pid_(\d+)_'){$h[$matches[1]]+=$s.CookedValue}}
+$n=foreach($k in $h.Keys){$p=Get-Process -Id $k -ErrorAction SilentlyContinue;"$k "+[math]::Round($h[$k],1).ToString([cultureinfo]::InvariantCulture)+" "+$p.Name};[Console]::Out.WriteLine('use|'+($n -join '|'));[Console]::Out.Flush()}
