@@ -48,7 +48,7 @@ With it: `from,near,aim` when it may begin; `dmg,push,graze`; `parry:false` cann
 | `pack.hold,circle` | `{many:4,at:[2.2,3.2]}` stand close, `{at:[4.5,6]}` the others run round. Without: all on `ring` |
 | `pack.late` | `{many:4,below:.5}` the last 4 of its number keep out of sight until half of the others are dead |
 | `pack.flinch` | `{within:2.5,sec:.4,back:.6}` when one beside it dies |
-| `pack.from:'water'` | `leash` is counted from the waterline. With `pace.wade` (m/s in the wet), `pace.dry:{beyond,turn}`, `circle.wet` |
+| `pack.from:'water'` | `leash` is counted from the waterline, and along the shore from their ground. With `pace.wade` (m/s in the wet), `pace.dry:{beyond,turn}`, `circle.wet` |
 | `fly` | `{height,most,lame,stays,up,down,lies,pace,dips,reach,ring}` (`FLY` in `roam-beast.js`): at most `most` of them up, never again below `lame` of its health, struck or frozen it falls |
 
 `js/roam-trial.js` holds the runner, the flyer and the stalker of the design in these words, on skeletons: `&kind=runner&many=12`. Take your table from there.
@@ -98,12 +98,17 @@ A line in `PLACES` and `anchors.json` handed on as `place.anchors`:
 ## 4. What is always so
 
 - The blows of a pack reach him within .30 s of each other or at least .80 s apart, in the whole place, so that every one can be read. One side of the ring stays open, the way he is going.
+- A creature turns to him in its tell, so it may begin a blow running beside him: `aim` is widened by what `pace.turn` can make good before the lock. A blow that is a lane comes alone, for nobody knows when it meets a man who runs.
+- Lone beasts share that clock: before a blow the `Mind` asks `F.turns?.fits(s)` (seconds until it can first meet him) and waits if it says no; as it begins, `F.turns?.says(s)` (until it can last meet him). Then `clock:true` in the kind's file. Without it the packs hold back as long as `may` says no.
+- A dive begins only where the player sees the flyer (`VIEW` of camera.js), and `late` ones come only from where he does not.
+- Who flies comes down only on good ground; struck out of the air beyond the edge it falls onto the nearest.
+- If he stands where none of them can come up to him, they give up after `pack.level` seconds (5) and their `patience`.
 - As long as one pack hunts him, the others do not come by sight: only if he walks into them, or strikes one.
 - No chest opens while a pack hunts him.
 - **Nothing here heals the hero** (the owner's word): no chest, no kill, no rest.
 - No creature heals while he is about. Given up, they walk home; at home and he out of sight, they are whole.
 - Nobody finds him before he has taken a step after he came or woke.
-- The dead stay dead and the open chests open until he leaves the place. When he falls he wakes at `start`.
+- The dead stay dead and the open chests open until he leaves the place. When he falls he wakes at `start`, and whoever hunted him lets go of him, however soon he is up.
 
 Tests: `tools/vista/roam/` (`bots.mjs` the rules in Node with seeds, `place.mjs hunt|death|wheel|chest`, `all.mjs dead|plain|wheel|runner|stalker` every weapon and relic, `trial.mjs long|warner|look <kind> <many>`, `cost.mjs`, `film.mjs`). A new kind goes into `all.mjs <kind>` first.
 
