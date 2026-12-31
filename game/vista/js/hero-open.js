@@ -78,7 +78,7 @@ export class HeroOpens{
  // where each thing goes, in the world as one sees it. A blade: its point in the snow; a torch: its foot; the gun lies
  rests(i,W){const h=this.h,k=h.modelScale||1,item=h.holds[i?'r':'l'],w=item?.userData.weapon;if(!w||!i&&h.both)return null;const s=i?-1:1,turned=d=>Qn().setFromUnitVectors(V(0,1,0).applyQuaternion(W.q),d).multiply(W.q),on=(l,f)=>{const p=this.at(l*s,0,f);p.y=this.ground(p);return p};
   if(w.name==='torch'){const d=this.dir(.10*s,1,-.04).normalize();return{short:true,...place(on(.46,.24).addScaledVector(d,.193*k-.055),turned(d))}}
-  if(w.name==='pistol'){const x=this.dir(.35*s,0,1).normalize(),z=V(0,1,0),y=z.clone().cross(x);return{short:true,...place(on(.47,.03).add(V(0,.065*k,0)),Qn().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z)))}}
+  if(w.name==='pistol'||w.name==='fategun'){const x=this.dir(.35*s,0,1).normalize(),z=V(0,1,0),y=z.clone().cross(x);return{short:true,...place(on(.47,.03).add(V(0,.065*k,0)),Qn().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z)))}}
   const L=w.tip*k,far=w.two||L>.9,d=(far?this.dir(.02*s,-1,w.two?.26:.16):this.dir(.05*s,-1,.10)).normalize(),deep=w.two?.34:far?.20:.10;return{short:!far,...place((w.two?on(.66,.10):far?on(.64,.06):on(.44,.20)).addScaledVector(d,deep-L),turned(d))}}
  // before his next step everything is as hero.js left it
  puts(){const L=this.locals;if(!L)return;for(const [b,p,q] of L){b.position.copy(p);b.quaternion.copy(q)}this.locals=null}

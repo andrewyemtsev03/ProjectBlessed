@@ -24,7 +24,7 @@ export class Pairs{
  listen(A){this.A=A;const e=this.x.edge,add=e.add;/* in a move of both hands each blade has a way of its own; the fight's one strip is for the rest */e.add=(...a)=>{if(!this.steel(A.hands.now))add.apply(e,a)};const own=A.add;A.add=(...a)=>{if(!this.steel(A.hands.now))own(...a)};
   A.on((k,d)=>{if(k==='does'&&d.e.do==='cone')this.gout(d);else if(k==='does'&&d.e.say==='blinds')this.brand(d);else if(k==='caught')this.caught(d);else if(k==='burn'){const b=this.bodies.find(b=>b?.id===d.target);if(b)b.beat=1}else if(k==='hit'){if(d.burn)(this.at??=new Map()).set(d.target,d.p);if(d.strike.pair&&!d.event)this.lands(d)}else if(k==='swing'&&d.pair)this.step0=0})}
  /* every strike of a sword or a dagger, with one hand or both; torch and Thorn-iron blade keep the fight's own strip (edge.wgsl) */
- steel(n){return!!n&&n.blade!==false&&(n.weapon==='longsword'||n.weapon==='dagger')&&!n.two}
+ steel(n){return!!n&&n.how!=='giant'/* the giant's blade is drawn by js/relic-bone.js */&&n.blade!==false&&(n.weapon==='longsword'||n.weapon==='dagger')&&!n.two}
  g3(x,z,y){return this.x.f.arena.y(x,z)??y}
 
  /* ---- the gout of fire ---- */

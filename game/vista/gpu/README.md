@@ -52,7 +52,7 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 | `view.js` | The stage of `gpu-view.html` (below) |
 | `foes/`, and the shaders named there | What an enemy needs of his own (below) |
 
-**What nobody can see is not worked out** (`Pipeline.spare()`, asked for by the shrine alone, main.js). `THIN` (mirror.wgsl): a film that would throw back less than 1.6 % of what it mirrors gets no ray, the soft light in the room stands in. `FAINT` (air.wgsl): a fire that hardly lights the air along a look is asked for at two places instead of seven. Another place may ask for it once its picture has been compared with and without.
+**What nobody can see is not worked out** (`Pipeline.spare()`, asked for by the shrine, the crypt and the glassworks, main.js). `THIN` (mirror.wgsl): a film that would throw back less than 1.6 % of what it mirrors gets no ray, the soft light in the room stands in (in the crypt every other pixel keeps its ray, `EVERY`: its rocks lie under the open sky and would go 6 % darker). `FAINT` (air.wgsl): a fire that hardly lights the air along a look is asked for at two places instead of seven. Another place may ask for it once its picture has been compared with and without.
 
 `gpu.html` maps `js/pipeline.js`, `js/material.js` and `js/shadows.js` to the files here. All other modules of `js/` are shared and must not use WebGL. `wgsl/skin.wgsl` does what `SKIN` in `js/hero.js` does: change both together.
 
@@ -384,7 +384,7 @@ What an effect is on this renderer:
 
 ### The Hanged Man's Hand
 
-The relic whose skill runs out from him as black water with arms in it: up to twelve round the serpent, one for a small enemy. `js/relic-hand.js` is the rules and the clock (plain numbers, no three.js); the rest only draws what it says.
+The relic whose skill runs out from him as black water with arms in it: up to twelve round the serpent, one for a small enemy, three for a big one that can be taken in one place only (`mates()`: two of them are for the eye alone). `js/relic-hand.js` is the rules and the clock (plain numbers, no three.js); the rest only draws what it says.
 
 | | |
 |---|---|
@@ -425,7 +425,7 @@ The relic whose skill runs out from him as black water with arms in it: up to tw
 
 ### The Stomp (a relic)
 
-`relic-stomp.js` draws it, `../js/relic-stomp.js` has the plain numbers (how the ground breaks, where each slab is at every moment, whom the wave has reached). The field only so far: a place without a line in `GROUND` does not get the relic at all (`fight-arms.js`). When his leg goes up, the ground under him is looked at once from above; 91 slabs in six rings wear that picture until every one lies where it was cut out. The rules' ground stays flat: hero and enemies are only drawn `world.stomp.lift(x, z)` higher or lower (down to 1.75 m, the innermost ring).
+`relic-stomp.js` draws it, `../js/relic-stomp.js` has the plain numbers (how the ground breaks, where each slab is at every moment, whom the wave has reached). It works in every place that has a line in `GROUND` (all eight have one: which meshes break, which ride along, the colour of its soil); a place without one does not get the relic at all (`fight-arms.js`). Slabs over a brink, a high step, a wall's foot or boards stay the place's own (`stays()`). When his leg goes up, the ground under him is looked at once from above; 91 slabs in six rings wear that picture until every one lies where it was cut out. The rules' ground stays flat: hero and enemies are only drawn `world.stomp.lift(x, z)` higher or lower (down to 1.75 m, the innermost ring).
 
 Seconds, counted from the moment the foot strikes (T):
 

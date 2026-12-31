@@ -2,7 +2,7 @@
 // Clods and stones that the stomp throws up (js/relic-stomp.js, clods): each flies, strikes, hops once and lies on whatever slab it came down on, until the ground closes and takes it. Everything is worked out from its sixteen numbers and the time; no two have the same shape.
 struct C{p:vec4f,v:vec4f,t:vec4f,r:vec4f}
 @bind var<storage,read> I:array<C>;
-@bind var<uniform> A:array<vec4f,4>;
+@bind var<uniform> A:array<vec4f,5>;
 @bindU var tM:texture_2d<f32>;
 @bind var tL:texture_2d<f32>;@bind var tLn:texture_2d<f32>;
 struct O{@builtin(position) p:vec4f,@location(0) w:vec3f,@location(1) q:vec3f,@location(2) a:vec4f,@location(3) b:vec4f,@location(4) @interpolate(flat) k:vec4f,@location(5) c:vec3f}
@@ -17,5 +17,5 @@ fn angle(c:C,T:f32)->f32{let s=max(T-c.p.w,0.);let w=(5.+13.*fract(c.t.w*7.7))*m
 struct G{@location(0) a:vec4f,@location(1) b:vec4f,@location(2) c:vec4f,@location(3) d:vec4f,@location(4) e:vec4f}
 @fragment fn fs(o:O)->G{let e1=dpdx(o.w);let e2=dpdy(o.w);let V=normalize(F.uCam-o.w);var n=normalize(cross(e2,e1));if(dot(n,V)<0.){n=-n;}n=normalize(mix(n,normalize(o.c),.30));/* laid on from the side it looks to, so that nothing is drawn out long */let q1=abs(cross(dpdx(o.q),dpdy(o.q)));let uv=select(select(o.q.xy,o.q.xz,q1.y>q1.z),o.q.yz,q1.x>max(q1.y,q1.z));let L=textureSampleBias(tL,sRep,uv,-.5);let Ln=textureSampleBias(tLn,sRep,uv,-.5);
  let l1=dpdx(uv);let l2=dpdy(uv);let r1=cross(e2,n);let r2=cross(n,e1);let Tn=r1*l1.x+r2*l2.x;let B=r1*l1.y+r2*l2.y;let iv=inverseSqrt(max(max(dot(Tn,Tn),dot(B,B)),1e-20));let t=(Ln.xy*2.-1.)*1.3;var N=normalize(n+(Tn*t.x+B*t.y)*iv);if(dot(N,V)<.03){N=normalize(N+V*(.03-dot(N,V)));}
- var al=L.rgb*L.rgb*A[3].rgb*mix(1.05,1.75,o.k.y)*mix(.55,1.3,Ln.z);if(o.k.z>.90){al=mix(vec3f(.060,.058,.057),vec3f(.105,.096,.085),o.k.x)*(.5+Ln.z);}let e=octE(N);
- return G(vec4f(sqrt(al),0.),vec4f(e,.93,0.),vec4f((o.a.xy/o.a.w-o.b.xy/o.b.w)*vec2f(.5,-.5),mix(.45,1.,sat(.5+.6*n.y)),0.),vec4f(0.),vec4f(e*.5+.5,.2,0.));}
+ var al=L.rgb*L.rgb*A[3].rgb*mix(1.5,2.5,o.k.y)*mix(.55,1.3,Ln.z);if(o.k.z>.90){al=mix(vec3f(.060,.058,.057),vec3f(.105,.096,.085),o.k.x)*(.5+Ln.z);}let e=octE(N);
+ return G(vec4f(sqrt(al),0.),vec4f(e,.93,0.),vec4f((o.a.xy/o.a.w-o.b.xy/o.b.w)*vec2f(.5,-.5),mix(.45,1.,sat(.5+.6*n.y)),0.),vec4f(al*(F.uSkyH*.22+vec3f(.26,.13,.07))*A[3].w,0.),vec4f(e*.5+.5,.2,0.));}
