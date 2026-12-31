@@ -1,0 +1,4 @@
+// The ground a blow really covers when it hits part by part (`parts` in a table of moves, tyrant-rules.js): each part comes round, or goes out sideways, and this is all it passes over from first to last. For mark({...,parts}) (gpu/ground-mark.js), which draws them as one torn area, at most four.
+//  A the move, q its sector as shape() gives it  ->  [{a,b,r,R}] radians from the middle of the sector, metres; nothing if the blow has no parts
+export function covers(A,q){if(!A?.parts)return undefined;const at=A.at||0;return A.parts.map(p=>{const v=(p.way||p.out).map(w=>w[1]),lo=Math.min(...v),hi=Math.max(...v);
+ /* what hurts lies behind the part: after it when it comes from the front, before it when it is the tail */const [a,b]=p.out?[p.a,p.b]:p.tail?[lo-A.wide,hi]:[lo,hi+A.wide];return{a:Math.max(q.a,a-at),b:Math.min(q.b,b-at),r:p.r,R:p.out?hi:p.R}}).filter(p=>p.b>p.a)}

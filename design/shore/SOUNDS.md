@@ -1,4 +1,4 @@
-# The sounds of the dinosaurs
+# The sounds of the Lost Shore: the dinosaurs, and the place
 
 Carrion runner (`runner-…`), Surf stalker (`surf-…`), Cliff flyer (`flyer-…`): 78 files, 28 sounds. The two that stand alone, the Club-tail (`club-…`) and the Tyrant (`tyrant-…`): 119 files, 53 sounds. After the lists in `DINOSAURS.md` 3 to 7. **Measured, not listened to.** Nobody has heard any of them yet; the owner's ear decides.
 
@@ -127,6 +127,102 @@ From the Tyrant's clips seven words are wanted, `onEvent(word,{x,z,v})`: `foot_d
 
 **Under the limiter.** The desk begins to press at -6 dB. Every footfall file stays below -6.9 dBFS and every voice below -6.4; while there is a voice the feet step back (to a third under breath, to a seventh or a tenth under effort, pain and roar). Whichever foot and voice meet, they come to **-6.1 dB at most** at the desk (by arithmetic, right beside him, with the desk's own chance variation). In whole fights played through the real rules it was -6.9 dB. The great blows (hammer, stamp, jaws, falls: up to -1.4 dBFS) do go into the limiter, as those of the other fights do: with everything on top of each other up to +3.4 dB before it.
 
+## The place itself
+
+86 files, 20 sounds, `game/vista/snd/place/shore/`; the class `js/shore-place-snd.js`. **Measured, not listened to: nobody has heard any of it, in the game or outside it.** A calm, bright beach: small waves, no roar.
+
+**One thing to know first.** No sea was ever recorded for this project, and none could be fetched from where these were made. The surf is dense rain on water, a stream, splashes and a lapping quay, slowed and drawn into the shape of waves. By its numbers that is a wave. Whether it *is* one, only an ear can say. If it is not, one CC0 recording of a small surf is worth more than any more work on this.
+
+| Sound | Files | Heard | It should sound like |
+|---|---|---|---|
+| `surf` | loop | everywhere outside, by distance to the sea | A far wash along the whole beach, and out of it one small wave after another. |
+| `surf_edge` | loop | within 10 m of the waterline | Thin water on sand, bubbles that burst, a lap at the feet. |
+| `slosh` | loop | standing or walking in it, 10 to 50 cm and deeper | Heavy water that goes round the legs and comes back. |
+| `river` | loop | river mouth, from 36 m | Clear water a hand deep, even and light. |
+| `pools` | loop | headland, near the sea | Water sucked in and out of cracks, drips off weed. |
+| `jungle` | loop | edge of the trees, from 34 m | Leaves as long as a man, sliding on each other. |
+| `insects` | loop | under the trees and just before them | A dry rasp here, a tick there, long nothing. No chirp, no beat. |
+| `cave_surf` `cave_air` | loops | in the cave | Each wave a push of air along the walls; low hollow air. |
+| `beach_wind` | loop | outside, with the wind | A warm even breeze. No howl. |
+| `run_up` `draw_back` | 8, 8 | a wave, at the place of the waterline where it runs | A soft lump of water, then a sheet that spreads and fizzes; a hiss of sand that sinks and stops. |
+| `wade_slow` `wade_fast` | 10, 10 | his steps where it is deeper than 12 cm | A leg drawn through water; water stands up on both sides and comes down. |
+| `surge` | 4 | when something big goes through the shallows | A hill of water before it. |
+| `rock_slap` | 7 | the headland | A flat slap, water goes up, falls, runs down the cracks. |
+| `leaf_gust` `sand_hiss` | 6, 6 | gusts, at the trees and on the sand | It comes, the leaves clap, it is over there now; sand runs over sand. |
+| `far_call` | 7 | every one to three minutes, from behind the trees | Something large and far away, once. Breath and distance. No bird, no tune. |
+| `cave_drip` | 10 | in the cave | One drop from high up, and the walls know it. |
+
+### How loud
+
+As it leaves the page, sixty seconds at each spot with the waves of the class (`tools/vista/shore-snd/place.mjs`). There is no rain at the shrine; the rain that is right as it is runs in the painted town (`game/js/audio.js`), and is measured here the same way.
+
+<!-- place-loud -->
+| as it leaves the page | loudness LUFS | loudest .4 s | peak dBFS |
+|---|---|---|---|
+| **the rain of the painted town**, right as it is | -40.5 | -38.7 | -18.6 |
+| at the waterline | -35.5 | -31.0 | -20.7 |
+| 12 m up the beach | -40.1 | -34.8 | -24.4 |
+| at the trees | -40.3 | -37.3 | -25.5 |
+| river mouth | -34.4 | -30.8 | -18.4 |
+| headland | -35.4 | -30.7 | -20.2 |
+| in the cave | -39.1 | -32.4 | -22.3 |
+<!-- /place-loud -->
+
+The warnings of the dinosaurs reach -13 to -21 in their loudest twentieth of a second, the shore with all its waves -29. Everything can be set in two lines at the top of the class (`LEVEL`, `ONCE`), or all at once with `volume`.
+
+### For Marlow: how to attach it
+
+Two places, both in the place's own file, and one line in `sound.js`.
+
+```js
+// 1  js/place-shore.js
+import {ShorePlaceSound} from './shore-place-snd.js';import {anchorsOf} from './roam-places.js';
+//    after `const place={...}` has its anchors. update is called every picture (as in js/place-serpent.js)
+let snd=null;const up=place.update;place.update=(t,dt,w)=>{up?.(t,dt,w);if(!snd&&globalThis.VISTA?.ear)snd=place.snd=new ShorePlaceSound(VISTA.ear,{
+  water:place.water??anchorsOf(place,{}).water,       // metres from the waterline, below 0 in the sea. The same one the stalkers use
+  depth:place.depth,                                  // (x,z) => metres of water there. May be left out: 8 cm a metre
+  areas:{river:{line:[[x,z],[x,z]],width:6},jungle:[{line:[[x,z],..],width:12}],cave:{position:[x,z],radius:5},rocks:{position:[x,z],radius:12}}});snd?.step(dt)};
+// 2  its `hear`: the steps on sand and stone of the red court, nothing else of it
+hear:{place:'court',room:{still:true,rubble:[]}}
+// 3  js/sound.js, first line inside of `function canyon(dt, state, gust, across, fires) {`. Without it the desert's air, wind, creaking poles and falling pebbles are heard on the beach
+if (room?.still) { if ((tick -= dt) <= 0) { tick = .05; mixFires(fires); } burn(dt, fires, 0); return; }
+```
+
+**An area** is `{position,radius}`, `{line:[[x,z]..],width}`, a list of them, or a function `(x,z)` that gives metres from its edge, below 0 inside. For the cave the edge is its mouth: the sea outside goes over into the sea inside from 6 m before it to 2 m behind it.
+
+**Waves that are drawn.** By itself the class lets a wave run up somewhere near him every few seconds. As soon as the place sends one, it stops that for good. For foam: `place.snd.runUp(x,z,k)` as it breaks (the sheet is loudest about .8 s later and lasts 2.6 to 4.2 s), `place.snd.drawBack(x,z,k)` as it turns; or `place.snd.wave(x,z,k)` for both, the way back after about two thirds of the way up. `k` 0 to 1: how big. Rock: `place.snd.slap(x,z,k)`.
+
+**Wading** needs nothing: the class takes his steps out of `ear.tell('footstep')` where the water is deeper than 12 cm and leaves every other step alone. If the shore has wading steps of its own already: `feet:false`. **A big body in the shallows:** `place.snd.surge(x,z,k)`; the stalkers' own voices bring `surf-part` for their steps already, so this is for the Tyrant, the Club-tail and the hero's roll. **Memory:** a loop is decoded when its place comes near and let go 40 s after it is out of hearing; on the open beach three are held, some 50 MB, and the short ones, 30 MB.
+
+### Measured
+
+Loops are closed rings: made without an end, not faded into each other afterwards. Each file carries .4 s of its other end on both sides, so that no decoder's padding is ever heard; the loop runs between the two seconds given. *Step*: the jump from the last sample to the first, beside the biggest ordinary one in the same loop, both in average steps. *Ends alike*: how far what lies before the beginning differs from what lies before the end. *Rank*: how many of 200 other places in the loop change less than the seam does; 100 would be a seam one can find.
+
+<!-- place -->
+| sound | files | s | channels | peak dBFS | loudness in the file | seam: step / ends alike / rank |
+|---|---|---|---|---|---|---|
+| `surf` | 1 | **48.000**, loop 0.4 to 48.4 | 2 | -4.9 | -22.0 | 1.5 of 16.5 / -99.0 dB / 15 |
+| `surf_edge` | 1 | **37.000**, loop 0.4 to 37.4 | 2 | -3.9 | -21.9 | 3.6 of 59.8 / -17.5 dB / 19 |
+| `slosh` | 1 | **29.000**, loop 0.4 to 29.4 | 2 | -6.2 | -22.0 | 0.7 of 17.4 / -32.5 dB / 23 |
+| `river` | 1 | **41.000**, loop 0.4 to 41.4 | 2 | -6.5 | -21.9 | 1.8 of 15.8 / -19.8 dB / 36 |
+| `pools` | 1 | **31.000**, loop 0.4 to 31.4 | 2 | -2.4 | -22.0 | 1.0 of 134.2 / -26.6 dB / 24 |
+| `jungle` | 1 | **43.000**, loop 0.4 to 43.4 | 2 | -5.5 | -22.0 | 1.4 of 10.8 / -21.5 dB / 39 |
+| `insects` | 1 | **53.000**, loop 0.4 to 53.4 | 2 | -2.4 | -21.9 | 0.2 of 61.8 / -15.3 dB / 34 |
+| `cave_surf` | 1 | **44.000**, loop 0.4 to 44.4 | 2 | -5.0 | -22.0 | 1.8 of 12.7 / -25.6 dB / 53 |
+| `cave_air` | 1 | **39.000**, loop 0.4 to 39.4 | 2 | -8.3 | -22.0 | 1.5 of 8.1 / -99.0 dB / 28 |
+| `beach_wind` | 1 | **46.000**, loop 0.4 to 46.4 | 2 | -7.0 | -22.0 | 1.7 of 9.9 / -29.3 dB / 63 |
+| `run_up` | 8 | 2.6 to 4.2 | 1 | -8.5 | -19.9 |  |
+| `draw_back` | 8 | 2.3 to 3.4 | 1 | -7.3 | -20.0 |  |
+| `wade_slow` | 10 | 1.0 to 1.0 | 1 | -2.5 | -20.0 |  |
+| `wade_fast` | 10 | 0.7 to 0.7 | 1 | -2.5 | -20.0 |  |
+| `surge` | 4 | 2.4 to 3.1 | 1 | -7.3 | -20.0 |  |
+| `rock_slap` | 7 | 1.7 to 2.5 | 1 | -2.5 | -20.0 |  |
+| `leaf_gust` | 6 | 3.2 to 4.8 | 1 | -5.8 | -20.0 |  |
+| `sand_hiss` | 6 | 1.9 to 3.0 | 1 | -3.8 | -20.0 |  |
+| `far_call` | 7 | 2.4 to 3.1 | 1 | -2.6 | -20.0 |  |
+| `cave_drip` | 10 | 0.8 to 1.0 | 1 | -2.4 | -20.0 |  |
+<!-- /place -->
+
 ## How they were made
 
 As every animal here before: cut, slowed and layered from CC0 recordings, nothing synthesised, and whatever holds a note pressed down (`untune`). The first recordings are not in the repository and could not be fetched, so these are cut from the project's **finished** CC0 sounds: ravens, goose and porcupine of the Court, the Beast's dogs and lions, water of the choir, sand, cloth and bone. That is one generation more than the others, partly out of mp3. Should a voice not convince, recording or fetching a new CC0 animal for it is the way, not more filtering. Which files went into which: `tools/vista/shore-snd/used.json`; the credits: `game/vista/snd/fight/shore/CREDITS.md`.
@@ -137,6 +233,7 @@ As every animal here before: cut, slowed and layered from CC0 recordings, nothin
 | `runner.py` `surf.py` `flyer.py` `club.py` `tyrant.py` | the recipes, one function each, and at the end the list: how many, how loud, and for the great ones how high a point may be |
 | `kit.py` | the knives; most of them are the serpent's |
 | `check_shore.py [name …] [--write] [--pictures folder]` | the measurements below. `--write` puts the table into this file |
+| `place.py` `build_place.py [group …]` `place.mjs [--write] [--out folder]` | the place itself: recipes, build (a minute), proof. `--out` writes a walk along the beach to listen to |
 | `great.mjs [--out folder]` | the two great ones in their real fights: `js/fight-clubtail.js`, `js/fight-tyrant.js`, the Club-tail's own bones and clips. `desk.mjs`: the stand-in for the browser's audio both use |
 | `fight.mjs [--out folder]` | the three pack classes in real fights by the rules of `js/roam-*.js`, without a page. `--out` writes each fight as one wav to listen to |
 
