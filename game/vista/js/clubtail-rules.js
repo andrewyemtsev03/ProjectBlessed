@@ -1,5 +1,5 @@
 // THE CLUB-TAIL (id: clubtail), its rules: design/shore/DINOSAURS.md, section 7. Eight metres of horn that does not hunt: it warns, and punishes whoever strikes the wrong end. The words of the table are explained in great-rules.js; numbers are the design's, for a body of LENGTH metres.
-import {Great,cl} from './great-rules.js';
+import {Great,cl,inside} from './great-rules.js';
 export const LENGTH=8;
 export const CLUBTAIL={hp:1800,half:.4,r:1.3,walk:1.6,near:4.2,turn:{left:1.1,right:1.1},cool:[1.6,1.1],greed:99/* it bears it */,
  armour:{front:{until:1.00/* radians */,takes:.35},side:{until:2.10,takes:.70},back:{takes:1.20},belly:1.50,club:1,hunker:.20},
@@ -8,8 +8,8 @@ export const CLUBTAIL={hp:1800,half:.4,r:1.3,walk:1.6,near:4.2,turn:{left:1.1,ri
  zones:{body:{ahead:0,side:0,r:1.3,h:2.6},head:{ahead:2.9,side:0,r:.6,h:1.4},haunch:{ahead:-1.4,side:0,r:1.1,h:2.4},club:{r:.6,h:1.4}},
  bumps:[{ahead:0,side:0,r:1.15},{ahead:-1.4,side:0,r:.95},{ahead:1.6,side:0,r:.95},{ahead:2.9,side:0,r:.5}],
  moves:{
-  sweep:{from:1.8,to:5.5,off:1.95/* from straight behind */,wind:1.00,lock:.38,out:.36,rest:1.10,shape:'sector',at:Math.PI,r:1.8,R:5.6,half:2.00,sweep:1,wide:.32,dmg:26,push:1.6,again:.85},
-  hammer:{from:3.5,to:6,off:1.0,wind:1.15,lock:.42,out:.12,rest:1.60,free:.5/* the last of the rest: it pulls the club out */,shape:'spot',r:1.1,ring:{R:3.0,v:8,dmg:10,push:.6},dmg:34,push:1.4},
+  sweep:{from:1.8,wind:1.00,lock:.38,out:.36,rest:1.10,shape:'sector',at:Math.PI,hub:{ahead:-1.76}/* its tail swings round its own root, not round its middle: r, R and half count from there. Measured on the body, tools/vista/roam/reach.mjs */,r:0,R:3.45,half:2.00,sweep:1,wide:.32,dmg:26,push:1.6,again:.85},
+  hammer:{from:3.5,to:6,off:1.0,reach:5.95,bent:{from:.7,reach:4.2}/* no farther may it be aimed, and beyond `from` radians to the side less and less: so far the club comes down within .2 m of its mark (reach.mjs) */,wind:1.15,lock:.42,out:.12,rest:1.60,free:.5/* the last of the rest: it pulls the club out */,shape:'spot',r:1.1,ring:{R:3.0,v:8,dmg:10,push:.6},dmg:34,push:1.4},
   circle:{to:6.6,wind:1.30,lock:.45,out:.60,rest:1.50,shape:'sector',at:Math.PI,r:2.6,R:5.8,half:Math.PI,sweep:1,wide:.34,dmg:30,push:1.8},
   shove:{from:2.6,to:6,off:.5,wind:1.00,lock:.40,out:.52,rest:1.00,shape:'lane',len:7,nose:3.36,half:1.3,dazed:1.8,dmg:22,push:1.8},
   drop:{to:2.8,wind:.95,lock:.35,out:.18,rest:2.00,rises:.5/* the last of the rest */,shape:'sector',at:Math.PI/2,sided:true,r:.8,R:3.0,half:.80,dmg:24,push:1.0},
@@ -31,11 +31,17 @@ export class Clubtail extends Great{
   if(this.behind>=W.back&&s.d<M.circle.to)return this.begin('circle');
   if(this.low&&this.shut>=W.hunker.every&&s.d<M.hunker.to)return this.begin('hunker');
   if(this.near>=W.beside)return this.begin('drop',{side:s.off>=0?1:-1});
-  if(Math.abs(s.off)<M.shove.off&&s.d>M.shove.from&&s.d<=M.shove.to)add('shove');if(Math.abs(s.back)<M.hammer.off&&s.d>=M.hammer.from&&s.d<=M.hammer.to)add('hammer');if(Math.abs(s.back)<M.sweep.off&&s.d>M.sweep.from&&s.d<=M.sweep.to&&!(this.near>0/* it is about to drop on him */))add('sweep');
+  if(Math.abs(s.off)<M.shove.off&&s.d>M.shove.from&&s.d<=M.shove.to)add('shove');if(Math.abs(s.back)<M.hammer.off&&s.d>=M.hammer.from&&s.d<=M.hammer.to)add('hammer');if(this.sweeps(h)&&s.d>M.sweep.from&&!(this.near>0/* it is about to drop on him */))add('sweep');
   if(L.length)this.begin(L[this.H.rnd()*L.length|0])}
  began(n){if(n==='circle')this.behind=0;if(n==='hunker'){this.shut=0;this.into=0}if(n==='drop')this.near=0;if(n==='hammer')this.spot=null}
  // the club comes down where he stood, as far round as its tail goes
- aims(A,h,s){if(this.f.move!=='hammer')return;const f=this.f,a=f.face+Math.PI+cl(s.back,-A.off-.2,A.off+.2),d=cl(s.d,A.from-.8*this.size,A.to+.2*this.size);this.spot=[f.x+Math.sin(a)*d,f.z+Math.cos(a)*d]}
+ aims(A,h,s){if(this.f.move!=='hammer')return;const f=this.f,most=A.off+.2,b=cl(s.back,-most,most),far=A.reach-(A.reach-A.bent.reach)*cl((Math.abs(b)-A.bent.from)/(most-A.bent.from)),a=f.face+Math.PI+b,d=cl(s.d,A.from-.8*this.size,far);this.spot=[f.x+Math.sin(a)*d,f.z+Math.cos(a)*d]}
+ // the sweep and its mark lie round the root of the tail
+ shape(A,h,s,l){const q=super.shape(A,h,s,l);if(q&&A.hub)[q.x,q.z]=this.at(A.hub);return q}
+ // does he stand where a sweep would meet him
+ sweeps(h){const A=this.W.moves.sweep;return inside(this.shape(A,h),h.x,h.z)}
+ // where its club is in a sweep as its body counts: radians from straight behind its middle, + to its right
+ get swung(){const A=this.W.moves.sweep,L=this.hit.lead,r=A.R-.55*this.size;return Math.atan2(Math.sin(L)*r,-A.hub.ahead+Math.cos(L)*r)}
  // it goes round with its tail: from straight behind and back there
  leads(A,k){return this.f.move==='circle'?turnTo(this.side*Math.PI*2*(-k)):super.leads(A,k)}
  blow(dt,h,s){super.blow(dt,h,s);if(this.f.move==='circle')this.f.face=this.from.face-this.side*Math.PI*2*Math.min(1,this.f.st/this.A.out)}
