@@ -5,19 +5,22 @@ The Cinder Maw's twin: the same type, moves, reach, reload and plain harm. Fate 
 | What | Where |
 |---|---|
 | Numbers of the trait (12 in 100, a boss takes double) and its words on the card | `game/vista/js/chaos-weapon.js`: `FATE`, `TRAITS`, `traitSays` |
-| The colours of Fate, pearl | `game/vista/js/maw-fx.js`: `FATE`, `fateColours()`. `chain-fx.js` and `hero-chain.js` take theirs from there |
-| What it does: held by the thread, cut, gone | `game/vista/js/fate-execute.js` |
+| The colours of its pale fire, pearl warmed as candle smoke is | `game/vista/js/fate-fx.js`: `PALE`, out of `FATE` in `maw-fx.js` (cards and the skill tree keep that one). `chain-fx.js`, `hero-chain.js` and `scattergun-fx.js` take theirs from `PALE` |
+| What an execution is: he is held, eaten by the fire in half a second, and nothing of him is left; a boss gets a flare where he was struck | `game/vista/js/fate-execute.js`: `TAKES`, `APART` |
+| How a body is eaten, edge aglow | `game/vista/gpu/material.js`: `burnt`. Of the Frozen Dead each bone has its own number, in the bottom row of its place (`elements[3]`), of a Wheel all of him has one (`uBurn`). Both are nought at rest |
 | What is seen of it | `game/vista/js/fate-fx.js`, `gpu/wgsl/fate-*.wgsl` |
-| The shot: its body of spun pearl, the threads out of it, the light it throws on stone and enemies | `fate-blast.wgsl`, `fate-skein.wgsl`, `fate-shine.wgsl` |
-| How mother-of-pearl takes the light (rose, blue, gold-green): every Fate shader asks there | `fate-pearl.wgsl` |
-| The threads from above and the cut | `fate-thread.wgsl`; how long he hangs: `HOLDS`, `APART`, `STILL` in `fate-execute.js` |
+| The shot, the lick over his hand, the fire that takes somebody, the flare on a boss: three kinds in one shader | `fate-blast.wgsl`; its owner's picture: `design/approved/fate-shot-pale-fire.png` |
+| What the flame is made of: veils (`veil`), their colour (`pale`), rose and green at the end of a tongue (`skin`) | `fate-pearl.wgsl` |
+| The light it throws on ground, enemies and him | `fate-shine.wgsl` |
+| Streaks and rising embers | `fate-spark.wgsl` |
+| How long it lasts: `LIFE` in `fate-fx.js` (1.2 s), the gun's own smoke with it: `brief` in `scattergun-fx.js` | |
 | Sword into gun: the crown over the ground | `chain-burst.wgsl`: `fate()` |
 | Which gun has whose fire | `game/vista/js/scattergun-fx.js`: `FIRES`, by `infusion` in `weapons.json`; `A.gun.fire('Fate')` |
 
 Another Fate weapon needs only `"infusion": "Fate"` in `weapons.json`: the roll goes with the element of the blow.
 
     node make.mjs                    the model out of pistol.glb
-    python snap.py <snd folder>      the sound of the thread
+    python breath.py <snd folder>    the sound of the fire that takes somebody
     node trait.mjs                   the rules, without a browser (all specials of the gun with sword, dagger and torch too)
     node game.mjs [dead|pack|bellwraith]   the same on the page, with the mouse
     node first.mjs [fategun|pistol] [--tier Medium]   does the first shot or the first execution hitch
