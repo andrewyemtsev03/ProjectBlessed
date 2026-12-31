@@ -4,7 +4,7 @@
 class Lead{
  constructor(r,i){this.r=r;this.i=i;this.x=this.z=this.yaw=0;this.vx=this.vz=0;this.want=[0,0];this.face=null;this.turn=5;this.acc=9;this.watch=null;this.job=null;this.fly=null;this.up=0;this.firm=false;this.rad=.42;this.hp=YARD.most;
   r.on((n,d)=>{YARD.log.push([+YARD.t.toFixed(3),i,n,d.clip]);YARD.sand(this,n,d);this.heard?.(n,d)});
-  this.target={id:'r'+i,get x(){return this.o.x},get y(){return this.o.y},get z(){return this.o.z},o:this,r:.42,h:1.1,small:true,max:YARD.most,get hp(){return this.o.hp},open:false,hurt:b=>this.hurt(b),burn(){},parried(){},thrown(){}}}
+  this.target={id:'r'+i,get x(){return this.o.x},get y(){return this.o.y},get z(){return this.o.z},o:this,r:.42,h:1.1,small:true,get max(){return YARD.most},get hp(){return this.o.hp},open:false,hurt:b=>this.hurt(b),burn(){},parried(){},thrown(){}}}
  get y(){return YARD.y(this.x,this.z)}get dead(){return this.hp<=0}
  put(x,z,yaw,clip='idle',from=Math.random()){this.x=x;this.z=z;this.yaw=yaw*D;this.r.place(x,this.y,z,this.yaw);this.r.play(clip,{fade:0,from});this.r.first=true;return this}
  go(g){this.job=g.call(this,this);return this}
@@ -21,7 +21,7 @@ class Lead{
  // a clip that carries it
  *along(n,s){this.play(n);const x=this.x,z=this.z,b=YARD.t,S=Math.sin(this.yaw),C=Math.cos(this.yaw);while(YARD.t<b+s-1e-6){yield;const k=RUN.travel(n,YARD.t-b);this.set=[x+S*k,z+C*k]}}
  heardOnce(n,f){const was=this.heard;this.heard=(m,d)=>{was?.(m,d);if(m===n){this.heard=was;f(d)}}}
- hurt(b){if(this.dead&&this.fly)return;const w=b.way,P=b.push;this.hp-=b.dmg;YARD.log.push([+YARD.t.toFixed(3),this.i,'struck',b.dmg,P?.kind||'',+(P?.metres||0).toFixed(2)]);if(this.lands||P?.kind==='thrown'||this.hp<=0){const v=P?.kind==='thrown'?P.v:[w[0]*6.4,3.2,w[1]*6.4];this.throw_(v)}else{this.job=null;this.want=[0,0];this.vx=this.vz=0;this.r.hit(w[0],w[1],.8);const self=this;this.go(function*(){yield*self.along('flinch',.4);self.then&&(yield*self.then())})}}
+ hurt(b){if(this.dead&&this.fly)return;const w=b.way,P=b.push;this.hp-=b.dmg;YARD.log.push([+YARD.t.toFixed(3),this.i,'struck',b.dmg,P?.kind||'',+(P?.metres||0).toFixed(2)]);if(this.lands||P?.kind==='thrown'||this.hp<=0){const v=P?.kind==='thrown'&&!this.lands?P.v:[w[0]*6.4,3.2,w[1]*6.4];this.throw_(v)}else{this.job=null;this.want=[0,0];this.vx=this.vz=0;this.r.hit(w[0],w[1],.8);const self=this;this.go(function*(){yield*self.along('flinch',.4);self.then&&(yield*self.then())})}}
  throw_(v){this.job=null;this.firm=true;this.r.eat(null);this.yaw=Math.atan2(-v[0],-v[2]);this.r.play('thrown',{fade:.05});if(this.spin)this.r.thrown(...this.spin);this.fly={v:[...v],up:FORCE.mid-FORCE.lies,t:0,on:false}}
  flies(dt){const f=this.fly,G=FORCE,slow=v=>{const l=Math.hypot(f.v[0],f.v[2]),k=l>0?Math.max(0,l-v)/l:0;f.v[0]*=k;f.v[2]*=k};f.t+=dt;if(!f.on)f.v[1]-=G.g*dt;const y=this.y;this.x+=f.v[0]*dt;this.z+=f.v[2]*dt;f.up=f.on?0:Math.max(0,f.up+f.v[1]*dt+y-this.y);/* once down it stays down, downhill as well */if(f.up<=0&&f.v[1]<=0){if(!f.on){f.on=true;YARD.log.push([+YARD.t.toFixed(3),this.i,'down',+(-f.v[1]).toFixed(1)]);this.r.play(this.lands||'land',{fade:.08});YARD.puffs(this.x,this.z,.35,16,2.4,.5,.24,.9,.45,f.v[0]*.3,f.v[2]*.3);slow(-G.drag*(1+G.bounce)*f.v[1])}f.v[1]=0;slow(G.drag*G.g*dt)}
   this.r.place(this.x,this.y+Math.max(0,f.up-(G.mid-G.lies)*cl(1-f.t/.22)),this.z,this.yaw);if(f.on&&Math.hypot(f.v[0],f.v[2])<.05&&f.t>1.5)this.done=true}
