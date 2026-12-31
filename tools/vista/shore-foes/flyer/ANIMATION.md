@@ -41,6 +41,18 @@ A pack looks at each perch itself, once, when it begins (`fits`), and leaves out
 
 **What the rules do not know and is done here by way of `own.held`:** the states `drop`, `sits`, `lifts`, and `q.perch_`. `q.F` is each one's own copy of `fly` (its `height` is that of its perch while it sits).
 
+**A pack's end is no waiting** (`last` in `js/roam-flyer.js`, numbers in `LAST`). When only two of a pack are left (or half of a small one):
+- An unhurt one is brave: it dives at once, and is on the ground 2.5 s later at the latest, where it walks up and stabs. It does not take off again.
+- One that is hurt and can still fly has had enough: up, away from him and over what stands there. From the moment no weapon reaches it any more (`F.reach`) it is out of the pack's list, so the pack counts as beaten and chests open; he still sees it fly off. Note `flees`. The unhurt one flees too if 6 s pass without any blow or it has been up for 5 s.
+- The lame one stands at bay, as before.
+- If he walks off and they let go of him, they do not come back: whoever is out of the picture is gone, whoever is in it flies off. If it was he who fell, all goes on as before: that is no victory.
+
+From "two left" to "pack over", 20 seeds (`last.mjs`), median / nine in ten under / worst, seconds: he fights, headland 7.0 / 20.8 / 25.2 before, 3.9 / 5.3 / 6.8 now; he walks off: never within 90 before, 9.8 / 11.3 / 11.4 now. Played with real keys, the last two in the air (`play.mjs busy --left 2 --aloft 1`, 6 fights): median 11.3, worst 15.7 before; 8.3 and 10.0 now. Whoever only stands there and never strikes is attacked on and on, as before.
+
+**In shade** (`SKY` in `assets/shore/foes/body.js`, `gpu/foes/flyer-shade.js`). An animal in the sun is drawn as it always was. In shade its wing skins let the sky through, its edge and whatever faces up take the sky's light (`frame.uSkyZ`, the place's own). How much of the sun reaches it is asked of the sun's own shadow map, for all of them at once, eight times a second (`Herd.shades`), so it is right under arches and rocks nobody wrote down. How much of its outline can be told, `shade.mjs`, Court: gliding under the arcade 33 % before, 74 now; winding up a dive in the shade 45 and 69; stabbing 47 and 64; in the sun the same as before (76 to 89).
+
+**Dust under a dive** (`gust`, numbers in `GUST`): the wind of its wings raises the place's own dust on the last metres before him, a little before the place is fixed and a puff when it is (.6 s), over water spray. On the headland, where its shadow falls elsewhere, a quarter of that strip changes visibly by .72 s; before, nothing did (`tell.mjs`). On white sand and in the Court's shade that dust has the colour of the ground and is hardly seen; there the spread wings are the warning.
+
 ## Where to turn what
 
 - A pose or a timing: `flyer-clips.js`. Neck and head angles are the world's, so a level head stays level.
@@ -69,6 +81,11 @@ A pack looks at each perch itself, once, when it begins (`fits`), and leaves out
 | `stab.mjs <out.jpg>` | the stab on foot from four sides in the game's own camera, wind-up to rest |
 | `burst.mjs <out.jpg> [--kind flyer\|runner\|dead] [--how fall\|burn\|blow]` | one frozen by the Still Heart breaks: what lies round it afterwards |
 | `play.mjs keys <keys.json> --to 45 --film <out.mp4>` | the fight played with real key and mouse events, the same each time. `play.mjs stand\|walk\|roll\|busy --sec 60`: a script at the keys, how often he is met in a minute |
+| `last.mjs [--seeds 20] [--ground flat\|headland] [--walks 1] [--old file]` | without a browser: from two left to the pack's end |
+| `last-page.mjs --place shore --pack headland --left 3` | the same in the real place, and whether chests may open |
+| `shade.mjs <out.jpg> --at "x,z;.." [--place shore]` | four set poses round him, how well each is told from its ground, and whether it is taken to be in shade |
+| `tell.mjs <out.jpg> --at "x,z,way;.."` | how much the ground before him changes in a dive's wind-up |
+| `play.mjs busy --left 2 --aloft 1 [--hurt .7] [--end 1] [--place shore --pack headland --at x,z,face]` | the end of a fight, played; tells how long it took and how long there was nobody to strike |
 | `rate.mjs <many> <Medium\|High>` | pictures a second |
 | `home.mjs [flyer\|flyer_trial]` | let go of on the Court: do they get home and up again, and which sounds were asked for and played |
 | `roam.mjs` | the real rules in the real game page, stills or film; `--edge 1`: the ground ends near him |
