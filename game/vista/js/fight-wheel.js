@@ -16,7 +16,7 @@ const free=w=>{const place=w.place.bind(w),m=new THREE.Matrix4(),n=new THREE.Qua
  /* which way is down for his limbs */d.set(0,-1,0).applyQuaternion(n.copy(t.q).invert());w.tilt=Math.asin(cl(-d.x,-1,1));w.bank=0;w.spin=Math.atan2(d.z,-d.y)}};
 
 export class Mind extends Foe{
- constructor(F){super(F);this.max=W.hp;this.words.over=['He is broken','Press R to fight him again'];for(const k of ['idle','roll','wind','charge','fall','down','rise','die'])this.E[k]=k;this.body.ground=(x,z)=>this.arena.y(x,z);this.body.onEvent(e=>this.heard(e));this.p={x:0,z:0}}
+ constructor(F){super(F);this.max=W.hp;this.words.dead[0]='The wheel goes over you';this.words.over=['He is broken','Press R to fight him again'];for(const k of ['idle','roll','wind','charge','fall','down','rise','die'])this.E[k]=k;this.body.ground=(x,z)=>this.arena.y(x,z);this.body.onEvent(e=>this.heard(e));this.p={x:0,z:0}}
  reset(){const [x,z,face]=HOME,b=this.body;this.F.f={x,z,cx:x,cz:z,y:this.arena.y(x,z)??0,face,hp:W.hp,state:'sleep',st:0,dead:false,r:.6,sp:0,om:0,cool:0,brush:0,snag:0,away:0,seek:0,think:0,way:0,pace:1,keep:0,wedge:0,jam:0,loose:0,at:[x,z],open:true,route:null,run:0,met:false,fury:false};b.thrown=null;this.fly=null;b.reset();b.root.position.set(x,this.f.y,z);b.root.rotation.set(0,face,0);this.act('idle');this.stance();this.snd.hum?.(0)}
  // where a sword finds him: over the rim while he stands, over the spokes when he lies on his back
  stance(){const f=this.f,s=this.body.stance();f.x=s.x;f.z=s.z;f.r=s.r;f.mid=s.mid}

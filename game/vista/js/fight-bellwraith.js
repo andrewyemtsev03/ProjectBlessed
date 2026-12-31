@@ -23,7 +23,7 @@ export async function cast({ctx,place}){if(place.home&&place.leave){HOME=place.h
 export const enter=w=>{const u=stage.real.enemy&&stage.enemy.root.getObjectByName('mesh_body')?.material.uniforms;if(u){u.uTint.value.fromArray(LOOK.rags.tint);u.uSat.value=LOOK.rags.sat}prime(w,stage.enemy.root)};
 
 export class Mind extends Foe{
- constructor(F){super(F);this.max=L.HP;this.words.over=['The bell is silent','Press R to face him again'];
+ constructor(F){super(F);this.max=L.HP;this.words.dead[0]='The bell calls you back';this.words.over=['The bell is silent','Press R to face him again'];
   for(const [k,l] of Object.entries({sleep:['sleep','slump','idle'],idle:['idle'],walk:['walk'],wake:['wake','alert','idle'],toll:['toll','strike','ring','attack','wind'],dizzy:['dizzy','reel','stunned'],stagger:['stagger','hit','hurt'],die:['die','death','dead'],fall:['fall','stagger','hit']}))this.E[k]=pick(this.body.clips,l);this.E.teeter=has(this.body.clips,'teeter')?'teeter':null;
   // when does his mallet meet the bell? Measured once, so that sound, ring and iron fall on the same moment whoever plays him
   this.mark=1;{let hit=0,t=0;const f=this.body;let on=true;this.E.fury=f.clips.includes?.('triple_toll')?'triple_toll':null;if(stage.real.enemy)f.ground=(x,z)=>this.arena.y(x,z);f.onEvent((e,d)=>{if(on){if(e==='mallet_hits_bell')hit=d?.t??t;return}this.heard(e,d)});/* the clip may hold the reeling after the blow as well */const len=f.play(this.E.toll,{fade:0,speed:1});while(!hit&&t<6){t+=1/120;f.update(1/120,{wind:this.world.wind})}if(hit)this.mark=hit;this.whole=len>this.mark+1.5;on=false;}}
