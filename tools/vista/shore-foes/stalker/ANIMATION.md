@@ -27,7 +27,7 @@ Feet (`node slide.mjs feet`, 60 pictures a second, a foot counts from when it is
 | walk 1.8 m/s, turning 0.9 rad/s | 0.42 mm | 8.9 mm | 12 mm | 1.43 m | 0.73 s |
 | rush 3.0 m/s, turning 1.4 rad/s | 0.69 mm | 8.9 mm | 12 mm | 1.82 m | 0.57 s |
 
-Any clip into any other (`node slide.mjs jumps`): every number finite, no joint changes its speed by more than 24 m/s in a picture (being killed in the water while lying on its back; most are far below). Left out: a dead one that stands up again, which the game never asks for.
+Any clip into any other (`node slide.mjs jumps`): every number finite, no joint changes its speed by more than 24 m/s in a picture (being killed in the water while lying on its back; most are far below). Left out, since the game never asks for it: a dead one that stands up again, a toppled one that goes on without get_up, get_up without having been toppled.
 
 Through itself (`node through.mjs`, share of the skin's corners of a part that lie inside another part at the worst of nine moments): walk none, wade 6 %, rush_sand 7 %. The rest is limbs pressed under a lying belly: surge_rest 29 %, get_up 28 %, die 24 %, die_water 22 %, sink 19 %, surge 18 %, surge_wind 16 %, swim 13 %, bask and float 10 %. The others none.
 
