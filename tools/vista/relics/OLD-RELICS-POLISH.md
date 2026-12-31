@@ -43,17 +43,23 @@ Played with real keys (`old-relics.mjs`, demo bag, Q) from the game camera, Medi
 The burning field keeps the old, deep water exactly (`A.d.w`): it is the only ploughed ground. Before, the Court and the sundial were taken for ploughed ground too.
 
 ### The Ember step
-`gpu/ember-step.js` listens to the fight and changes no rule. It burns while the rules' own fire burns (`fire.left`) and is out .55 s later.
+`gpu/ember-step.js` listens to the fight and changes no rule. What is seen lasts a moment (owner: nothing lingers): fed for `BURN` .55 s after he is there, everything out `OUT` .80 s later, about 1.5 s in all; also the flames on whoever it caught (`wanes`, read by `pair-fx.js`; a torch's burn is untouched). The rules' fire goes on for 2.8 s unseen: whoever walks in late only flares up.
 
 | File in `wgsl/` | What |
 |---|---|
 | `ember-at` | the box of cells along the way and how the fire is dealt out along it; flame, ground and light all read it |
 | `ember-move` | one step of the gas: himself tearing through, the bursts where he goes and comes out, the burning ground, steam, whoever stands in it. Pressure comes from `pair-*` |
-| `ember-fire` | what is seen of it, on half the pixels each way. Thinner before the hero |
-| `ember-body` | his own body, copied off the card, left behind three times, burning |
+| `ember-fire` | what is seen of it, on half the pixels each way. Thinner before the hero. By day (`k.w`) every tongue has a dark rim of soot, or it is lost on bright sand |
+| `ember-body` | his own body, copied off the card, left behind three times: coal, and fire in the same colours as the gas. Never one flat colour |
 | `ember-ground` | `soot`: snow to slush, sand black, stone sooted; the fire's light; in water the reflection, looked up in the same gas |
 | `ember-bits` | a few embers |
 
 What lies on the ground in each place stands in `LIES` (snow, sand, water, how much of it boils); a new place needs a line there, or it is plain stone. `ember-film.mjs` films it, one scene to a browser.
 
 `trails.mjs thorn|ember <enemy>` takes the stills; `old-relics.mjs` can now leave him where he stands (`--far 0`) or put him somewhere (`--stand x,z`; `1.5,3` is the shrine's bridge).
+
+## The torch's fire by day
+
+`game/vista/gpu/wgsl/torch-fire.wgsl` holds what every fire of the torch shares: `day()`, the ramp `torchlight()`, the soot rim `husk()` with `HUSK`, and `DAYSMOKE`. Used by the Ember step (`ember-fire`), the six specials (`chain-gas-fire`), the thrown fire (`pair-fire`; the Cinder Maw's gas is left out of it by `maw()`) and whoever burns (`pair-burn`). A new torch fire starts there.
+
+By day a high gain on the noise makes cream-coloured lumps: keep it low, hold the dense heart back, let the rim be dark. `tools/vista/fight/torch-look.mjs` plays every torch move with the clock held (stills, `--film`, `--cost`).

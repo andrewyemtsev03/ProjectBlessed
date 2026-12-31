@@ -1,0 +1,7 @@
+// The surf as it moves: one part of the picture, again and again, a few frames apart, side by side in one picture. node tools/vista/shore/strip.mjs <out.jpg> <view> x y w h [--n 12] [--every 8] [--tier Medium] [--size 1920x1080] [--from 60] [--cols 4]
+import {open} from '../gpu/lib.mjs';
+const A=process.argv.slice(2),opt=(k,d)=>{const i=A.indexOf('--'+k);return i<0?d:A.splice(i,2)[1]},n=+opt('n',12),every=+opt('every',8),tier=opt('tier','Medium'),size=opt('size','1920x1080'),from=+opt('from',60),cols=+opt('cols',4),evals=opt('eval',''),[out,view,x,y,w,h]=A;
+const g=await open({tier,size,query:'place=shore',wait:80000,limit:88}),{p}=g;
+try{await p.evaluate(()=>VISTA.hold());if(evals)await p.evaluate(evals);await p.evaluate(v=>VISTA.go(v),view);const run=k=>p.evaluate(async k=>{for(let i=0;i<k;i++){VISTA.frames(1);if(i%2)await new Promise(r=>requestAnimationFrame(r))}await VISTA.g.d.queue.onSubmittedWorkDone()},k);await run(from);const L=[];
+ for(let i=0;i<n;i++){await run(every);L.push((await p.screenshot({clip:{x:+x,y:+y,width:+w,height:+h},type:'png'})).toString('base64'));process.emit('director:test-active')}
+ const q=await g.b.newPage({viewport:{width:cols*(+w+4),height:Math.ceil(n/cols)*(+h+4)}});await q.setContent('<body style="margin:0;background:#000;font-size:0">'+L.map(s=>`<img style="margin:2px" src="data:image/png;base64,${s}">`).join('')+'</body>');await q.waitForTimeout(300);await q.screenshot({path:out,type:'jpeg',quality:93})}catch(e){console.log('FAILED',e.message.slice(0,600))}finally{await g.end()}

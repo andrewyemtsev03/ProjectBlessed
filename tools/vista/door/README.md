@@ -42,6 +42,8 @@ His rules are `game/vista/js/door-rules.js`: three phases (tears a hinge at .66,
 | `FIGHT_PAGE=gpu-fight.html node tools/vista/fight/test.mjs door-win door-hits door-body door-rules door-hero` | the same in the real game (`ingame.mjs`). `DOOR_MOVES=kick,reap` for some moves only |
 | `node tools/vista/door/play.mjs --out DIR --only clap,fall` | pictures of a move from the game's camera. `--pics`, `--cam x,y,z,tx,ty,tz,fov` |
 | `node tools/vista/fight/marks.mjs --out DIR --what door` | THRESHOLD, the same to the picture every time: warning, blow, fire. `--phase 2`, `--film 200`, `--was COMMIT` for how it looked then, `--replay 25` writes down what the rules did, to compare two versions |
+| `node tools/vista/door/warns.mjs --out DIR` | every warning on the floor, the same to the picture each time: 0.15 s in, halfway, before and after the blow. `--only`, `--tier`, `--film N`; `--fair 1` measures how much of the rule's edge shows and whether anything lies outside it; `--cost 1` what it costs the card; `OVERLAY=<old files>` for before |
+| `node tools/vista/door/bricks.mjs` | writes `assets/door/bricks.bin`, where each brick of the floor lies. Again whenever `assets/glassworks/floor.glb` changes, or the warnings break bricks that are not there |
 | `node tools/vista/door/sounds.mjs --only clap` | what is played at which moment, against the rules' clock |
 | `node tools/vista/door/once.mjs [names]` | in the real demo, with the real keys: every weapon, special and relic burst hurts him once a blow, with one hit sound |
 | `FIGHT_PAGE=gpu-fight.html node tools/vista/fight/film.mjs door-fight` (or `door-fight-close`) | the films. The hero there cannot die and strikes harder than in the game |
