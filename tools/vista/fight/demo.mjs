@@ -2,7 +2,7 @@
 import {open} from '../gpu/lib.mjs';import {inventory,INTERACT} from '../controls.mjs';
 const a=process.argv.slice(2),s=a.indexOf('--still'),still=s>=0?a.splice(s,2)[1]:null;let failed=0;const ok=(n,b,w='')=>{if(!b)failed++;console.log((b?'  ok   ':'  FAIL ')+n+' '+w)};
 const g=await open({page:null,size:'1920x1080',limit:90}),p=g.p,beat=setInterval(()=>process.emit('director:test-active'),4000);
-const WANT='pistol:2 longsword:2 dagger:2 torch:2 thornblade:1 widowhook:1 harvester:1 frost_bind:1 hanged_hand:1 giants_bone:1 stomp:1 ember_step:1 stagger_ring:1 iron_helm:1 iron_cuirass:1 iron_gauntlets:1 iron_legplates:1 iron_boots:1'.split(' ');
+const WANT='pistol:2 fategun:1 longsword:2 dagger:2 torch:2 thornblade:1 widowhook:1 harvester:1 frost_bind:1 hanged_hand:1 giants_bone:1 stomp:1 ember_step:1 stagger_ring:1 iron_helm:1 iron_cuirass:1 iron_gauntlets:1 iron_legplates:1 iron_boots:1'.split(' ');
 const ready=()=>p.waitForFunction(()=>window.FIGHT?.ready&&window.ARMS?.bag?.restored||document.querySelector('#load.bad'),null,{timeout:60000});
 try{await p.addInitScript(()=>{const set=Storage.prototype.setItem;window.wrote=[];Storage.prototype.setItem=function(k,v){wrote.push(k);return set.call(this,k,v)}});
  await p.goto(g.url+'gpu-fight.html?demo=1'+(a[0]?'&enemy='+a[0]:''));await ready();const all=await p.evaluate(()=>[...document.querySelectorAll('#foes a')].map(e=>new URL(e.href).searchParams.get('enemy')));console.log('row:',all.join(' '));ok('every name keeps demo',await p.evaluate(()=>[...document.querySelectorAll('#foes a')].every(e=>/demo=1/.test(e.href)&&/arsenal=1/.test(e.href)&&/moves=1/.test(e.href))));
