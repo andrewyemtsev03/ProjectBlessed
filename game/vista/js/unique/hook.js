@@ -76,7 +76,9 @@ class Hook{
  // how fast his clip goes on: evenly, so that it is at the next moment when that comes. How far he throws is only known when he lets go, and no picture has to make up for it alone
  paced(t,at,dt){const T=this.T,K=[0,T.throws,T.bite,T.taut,T.land];for(let i=1;i<5;i++)if(t<K[i])return Math.max(0,CLIP[i]-at)/(K[i]-t+dt*this.rate)*this.rate;return Math.max(0,(this.clipAt(t)-at)/dt)}
  clipAt(t){const T=this.T,K=[0,T.throws,T.bite,T.taut,T.land];for(let i=1;i<5;i++)if(t<K[i])return CLIP[i-1]+(CLIP[i]-CLIP[i-1])*cl((t-K[i-1])/(K[i]-K[i-1]));return CLIP[4]+t-T.land}
- solids(){const F=this.F,p=F.pos;return this.targets().filter(g=>this.kind(g)==='solid'&&g.y<p.y+1.6&&g.y+g.h>p.y+.1)}
+ solids(){const F=this.F,p=F.pos;return this.targets().filter(g=>this.kind(g)==='solid'&&g.y<p.y+1.6&&g.y+g.h>p.y+.1).map(g=>this.flesh(g))}
+ // the great beasts of the shore say where each part really is and how thick (body.at: x,y,z,half): the iron goes in there and not into the round space about it. Nobody else has that fourth number
+ flesh(g){const A=this.F.him.frame?.(g.id)?.at,a=A?.[String(g.id).split(':').pop()]??A?.enemy;if(a?.length===4)g.flesh=[a[1],a[3]];return g}
  dashing(d){const F=this.F,h=this.hand,C=this.chain,p=F.pos,T=this.T,s=this.s,t0=this.t,t=this.t=F.state==='slash'&&F.sw===s?Math.max(t0,F.st*this.rate):t0+d;
   if(!this.go&&t>=T.throws)this.hurls();const w=this.go,f=[Math.sin(this.face),Math.cos(this.face)];
   if(w&&t0<T.bite&&t>=T.bite)this.bites(w,f);if(w&&t0<T.taut&&t>=T.taut)this.yanks(w,f);
@@ -110,7 +112,7 @@ class Hook{
  lands(w,f){const F=this.F,p=F.pos,s=this.s,fx=this.fx;this.down=true;F.lunge=0;const at=w.at,near=Math.hypot(at[0]-p.x,at[2]-p.z)<1.6&&(w.by==='ground'||w.by==='edge'),L=near?[at[0],w.y,at[2]]:[p.x+f[0]*.45,p.y,p.z+f[1]*.45];L[1]=F.arena.y(L[0],L[2])??p.y;
   const hit=[];for(const g of this.targets()){const d=Math.hypot(g.x-L[0],g.z-L[2])-g.r;if(!(d<=DASH.wide||w.by==='body'&&g.id===w.id&&d<3.2)||g.y>p.y+2.2||g.y+g.h<p.y-.6||!sees(F.arena,p,g))continue;hit.push({g,d})}const H=this.keyed(hit);
   fx?.end();fx?.slam({p:L,power:mixN(.72,1.25,this.long)/* a short way ends with a smaller burst */,n:H.length,cracks:7,flash:.7});fx?.sparks([L[0],L[1]+.15,L[2]],[f[0],.35,f[1]],{n:110,speed:19,wide:.55,life:.7,thick:1.2});F.stop=Math.max(F.stop,H.length||this.done.size?DASH.stop:.06);F.snd.hold(F.stop*.97);F.fx.jolt(f[0]*.6,1,24);F.fx.cam.shake=Math.max(F.fx.cam.shake,H.length?1.1:.85);F.fx.booms?.push({x:L[0],y:L[1],z:L[2],r:.2,k:.55,R:12});this.sound('bury',{at:[L[0],L[2]],g:1.6,r:.72,w:.04});this.sound('thornbury',{at:[L[0],L[2]],g:1.8,r:.66,w:.04});this.sound('clink',{at:[L[0],L[2]],g:1.2,r:.55,w:.05});
-  H.forEach(({g,key},i)=>{let x=g.x-L[0],z=g.z-L[2],l=Math.hypot(x,z);if(l<.15){x=f[0];z=f[1];l=1}x/=l;z/=l;this.rams(g,key,[g.x-x*g.r*.5,Math.min(g.y+g.h*.75,g.y+1.05),g.z-z*g.r*.5],[x,z],.62,i?s.stop*.3:s.stop)});this.say('lands',{p:L})}
+  H.forEach(({g,key},i)=>{let x=g.x-L[0],z=g.z-L[2],l=Math.hypot(x,z);if(l<.15){x=f[0];z=f[1];l=1}x/=l;z/=l;const B=this.flesh(g).flesh;this.rams(g,key,B?[g.x-x*B[1],B[0],g.z-z*B[1]]:[g.x-x*g.r*.5,Math.min(g.y+g.h*.75,g.y+1.05),g.z-z*g.r*.5],[x,z],.62,i?s.stop*.3:s.stop)});this.say('lands',{p:L})}
 
  // broken off. hard: all of it is gone at once; else the iron comes back to his side by itself and what burns burns out
  cancel(hard=true){const was=this.on;if(hard){this.fx?.clear();this.chain.n=0}else this.fx?.loose();this.over();if(was)this.say('home',{cancelled:true})}

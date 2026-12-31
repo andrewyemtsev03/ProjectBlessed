@@ -16,6 +16,8 @@ export class GreatSound extends ShoreSound{
    const s=voice!==undefined?this.sings(snd,voice,a):foot?this.steps(snd,a):this.say(snd,a);if(s&&wind)this.winds.add(s)}}
  sings(n,p,a){const m=this.speaks_;if(m&&(m.p>p||m.p===p&&(p===0||this.T-m.t<.3)))return null;const s=this.say(n,{...a,g:a.g*CRY,gap:0});if(!s)return null;if(m)this.hush(m.s,.025);this.mouth={s,p,t:this.T};for(const f of this.feet)if(this.own.has(f)){f.vol.setTargetAtTime(f.vol.value*UNDER[p],this.T,.008)}else this.feet.delete(f);return s}
  steps(n,a){const m=this.speaks_,s=this.say(n,{...a,gap:.06,most:4,g:a.g*(m?UNDER[m.p]:1)});if(s)this.feet.add(s);return s}
+ // the throat changes hands in one short time, whoever asks for it (fight-great.js: a breath gives way to a tell)
+ hush(s,t){super.hush(s,s&&s===this.mouth?.s?Math.min(t??.025,.025):t)}
  // the blow it warned of will not come
  off(){for(const s of this.winds)if(this.own.has(s))this.hush(s,.04);this.winds.clear()}
  told(k,d={},m){if(m)this.m=m;const f=this.m?.f,o=f?{x:f.x,z:f.z}:{};if(k==='state'){if(d.s==='wind')this.winds.clear();else if(d.s!=='strike'&&d.s!=='rest')this.off();this.cue('s:'+d.s,o)}else this.cue(':'+k,o)}
