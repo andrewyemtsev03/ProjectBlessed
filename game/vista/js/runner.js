@@ -1,0 +1,66 @@
+// THE CARRION RUNNER, alive. The body is assets/shore/foes/runner/runner.glb; how it moves is js/runner-pose.js (feet, legs, neck, tail, limp), js/runner-clips.js (the tables) and js/runner-alive.js (weight, breath, eyes). No rules, no damage, no sounds in here.
+//
+//   import {create,CLIPS,travel} from './js/runner.js';
+//   const r=await create({assets,seed:7});        // seed: its own dice. size, pace, pauses and habits differ by a few percent from one to the next
+//   world.join(r.b);world.own?.known?.(r.root);   // once, as for every body
+//   every picture:   r.place(x,y,z,yaw); r.lookAt(hero.x,hero.y+1.3,hero.z); r.update(dt);
+//
+//  place(x,y,z,yaw)     where the root is: on the ground between its feet, metres, radians, 0 looks along +z. MOVE IT YOURSELF, at any speed, any way: stride and footfalls follow from how it really goes and never slide.
+//                       (A jump of more than 1.6 m in one step is taken as being put down somewhere else.) To one side it turns its hips along and keeps its neck on him.
+//  play(name,o)         one of CLIPS. Returns its seconds. o: {side:1|-1 its left or right, else by chance; speed; fade seconds; from 0..1; chain:false}. Any clip may follow any other at any moment.
+//                       By itself goes on: nip_wind > nip > nip_rest > idle, leap_wind > leap > leap_rest > idle, and hop_back, turn_*, flinch, reel, squabble > idle. chain:false holds the last picture instead. Saying the next one yourself does no harm.
+//                       notice, call and land_* hold their end until something else is played. play('land') picks the one of the three that is nearest to how it is just turning
+//  update(dt)           one moment. Dead and quite still it costs nothing more
+//  lookAt(x,y,z) lookAt(null)      what it watches (the hero's chest). Without: it looks about by itself
+//  alert=true|false     idle becomes the low, bobbing stance of the ring. notice, call, circle and the attacks set it, feed, guard and sleep take it away
+//  eat(x,y,z) eat(null) where the food is: in feed and feed_tug its mouth holds that very place, however body and neck pull. Within .9 to 1.3 m before it and up to .6 m high
+//  hit(x,z,k=1)         a blow it lives through, on top of any clip: the way it goes in the world, k .3 to 1.5
+//  thrown(x,y,z)        optional, right after play('thrown'): how it turns over, rad/s round x (nose over tail: minus is backwards), y, z (its own length)
+//  on(fn)               fn(name,{clip,side,x,y,z,yaw,..}) in the picture in which it happens:
+//                         strike    the moment of the hit: .06 s into nip, at the end of leap          lock  the place no longer changes (.18 and .25 s before the wind ends)
+//                         step {foot,v 0..1}  scrape {foot} (sand thrown back)  plough {foot,v}        bark  bite  tear tear2 tear3  swallow  snap snap2        body_down tail_down {v}
+//  far(on)              the thin form. update does it by itself where it has a camera: r.cam=camera
+//  b points bones root mesh         the body as loadFoe gives it (assets/shore/foes/body.js)
+//  joints(o) at.head at.body        where head and trunk are now, for blows that look for them
+//
+// WHERE THE ROOT GOES. walk is made for 1.6 m/s (.8 s), run for 7 (.42 s), circle for about 2.4 to one side; others are met in between. Some clips want the root moved: travel(name,seconds) tells how far by then, metres on the way it looks (minus: back):
+//   nip .55 forward   leap_rest 1.0 forward (it slides)   hop_back -.95   flinch -.45   reel -.3        travel('leap',t) is 0..1 of the way to the spot. It jumps by itself; keep y on the ground.
+//   turn_l, turn_r: turn the root by up to 1.8 rad within the .25 s.
+//   thrown: y is the ground and what the body flies above it, as js/roam-beast.js does it (GROUND.mid - GROUND.lies is taken off within .22 s). When it is down: land_a, _b or _c and let it slide.
+//
+// FOR js/roam*.js the same body has the words those rules use: place, play, pace, step (= update), hide, size. A table to begin with (times of DINOSAURS.md, section 3; numbers are the rules' affair):
+//   pace:{walk:1.6,run:7,turn:7}, stride:{walk:1.6,run:7}, moves:{idle:'idle',walk:'walk',run:'run',rest:'sleep',feed:'feed',watch:'guard',ready:'circle',alert:'notice',hurt:'reel',fly:'thrown',down:'land',die:'land'},
+//   attacks:[{clip:'nip_wind',hit:.66,len:1.4,lock:.24,step:.55,over:.08,..},{clip:'leap_wind',hit:1.15,len:1.95,lock:.65,..}]
+import {CLIPS} from './runner-clips.js';import {Pose} from './runner-pose.js';export {CLIPS};
+const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=x=>{x=cl(x);return x*x*(3-2*x)},FAR=27/* metres from the camera: beyond, the form with fewer triangles */;
+const WAY={nip:t=>ss(t/.085),leap_rest:t=>1-(1-cl(t/.52))**2.3,hop_back:t=>ss((t-.06)/.23),flinch:t=>ss(t/.24),reel:t=>ss(t/.34),leap:t=>cl(t/.4)*1.06-.06*cl(t/.4)**3};
+export const travel=(n,t)=>n==='leap'?WAY.leap(t):WAY[n]?CLIPS[n].goes*WAY[n](t):0;
+let many=0;
+export async function create({assets,seed=++many,size}={}){const {loadFoe}=await import('../assets/shore/foes/body.js');return new Runner(await loadFoe({assets,kind:'runner'}),{seed,size})}
+export class Runner{
+ constructor(b,{seed=1,size}={}){this.b=b;this.root=b.root;this.bones=b.bones;this.points=b.points;this.mesh=b.mesh;this.meshes=b.meshes;this.bend=b.bend;const rest={};for(const n in b.bones){const p=b.bones[n].position;rest[n]=[p.x,p.y,p.z]}const p=this.pose=new Pose(rest,seed),R=p.rnd;R();R();p.quick=1+(R()-.5)*.11;this.size=size??1+(R()-.5)*.09;this.fn=[];p.say=(n,d)=>{for(const f of this.fn)f(n,d)};this.first=true;this.cam=null;this.radius=.32;this.height=1.1;this.at={head:[0,0,0],body:[0,0,0]};this.put_=Object.entries(p.L).filter(([n])=>n!=='root'&&n!=='Breath').map(([n,q])=>[b.bones[n],q]);p.life.t+=seed*3.7}
+ set size(k){this.k=k;this.pose.s=k;this.root.scale.setScalar(k)}get size(){return this.k}
+ set ground(f){this.pose.ground=f}get ground(){return this.pose.ground}
+ set alert(b){this.pose.alerted=b}get alert(){return this.pose.alert}
+ get clip(){return this.pose.name}get time(){return this.pose.t}get over(){return this.pose.over}get clips(){return Object.keys(CLIPS)}
+ on(f){this.fn.push(f);return()=>{this.fn=this.fn.filter(g=>g!==f)}}
+ place(x,y,z,yaw){const r=this.root;r.position.set(x,y,z);if(yaw!==undefined)r.rotation.y=yaw;return this}
+ lookAt(x,y,z){const p=this.pose;if(x===null||x===undefined)p.look=null;else if(p.look){p.look[0]=x;p.look[1]=y;p.look[2]=z}else p.look=[x,y,z]}
+ eat(x,y,z){this.pose.food=x===null||x===undefined?null:[x,y,z]}
+ play(n,o={}){const p=this.pose;if(n==='land')n=this.nearest();if(o.keep&&p.name===n)return CLIPS[n].len;if(p.asleep)this.first=false;return p.play(n,{...o,from:o.from??0})}
+ // which of the three landings is the shortest way from how it is turned now
+ nearest(){const q=this.pose.li?.q;if(!q)return'land_c';const up=1-2*(q[0]*q[0]+q[2]*q[2]),side=2*(q[0]*q[1]+q[3]*q[2])*this.pose.side;return up>.55?'land_c':side>0?'land_a':'land_b'}
+ thrown(x,y,z){this.pose.throwSpin=[x,y,z]}
+ hit(x,z,k=1){const h=this.pose.h||0,s=Math.sin(h),c=Math.cos(h),l=Math.hypot(x,z)||1;this.pose.life.struck((x*c-z*s)/l,(x*s+z*c)/l,k)}
+ far(on){if(on!==this.thin){this.thin=on;this.b.far(on)}}
+ reset(){this.pose.reset();this.first=true}
+ pace(){/* its feet see for themselves how fast it goes */}
+ hide(on=true){this.root.visible=!on}
+ step(dt){this.update(dt)}
+ update(dt){const p=this.pose,r=this.root,q=p.root;q.x=r.position.x;q.y=r.position.y;q.z=r.position.z;q.yaw=r.rotation.y;const still=p.asleep>2;if(this.first){/* put down somewhere: it stands there already when it is first seen */for(let i=0;i<8;i++)p.step(1/30)}p.step(dt);if(!still)this.bones_();this.b.step(this.first);this.first=false;
+  if(this.cam){const d=this.cam.position.distanceTo(r.position);this.far(d>FAR-(this.thin?2:0))}}
+ // it holds still in the ice: nothing smears
+ still(){this.b.step(false)}
+ // straight into the bones: forty a body, two dozen bodies, and nobody wants the angles three.js would work out from each
+ bones_(){const p=this.pose;for(const [b,q] of this.put_){const o=b.quaternion;o._x=q[0];o._y=q[1];o._z=q[2];o._w=q[3]}const h=p.hipsAt;this.bones.Hips.position.set(h[0],h[1],h[2]);const s=p.breathes;this.bones.Breath.scale.set(s[0],s[1],s[2]);p.toW(this.at.head,p.P.Head);p.toW(this.at.body,p.P.Spine1)}
+}
