@@ -1,6 +1,6 @@
-# The sounds of the three pack dinosaurs
+# The sounds of the dinosaurs
 
-Carrion runner (`runner-…`), Surf stalker (`surf-…`), Cliff flyer (`flyer-…`): 78 files, 28 sounds, after the lists in `DINOSAURS.md` 3, 4 and 5. **Measured, not listened to.** Nobody has heard any of them yet; the owner's ear decides.
+Carrion runner (`runner-…`), Surf stalker (`surf-…`), Cliff flyer (`flyer-…`): 78 files, 28 sounds. The two that stand alone, the Club-tail (`club-…`) and the Tyrant (`tyrant-…`): 119 files, 53 sounds. After the lists in `DINOSAURS.md` 3 to 7. **Measured, not listened to.** Nobody has heard any of them yet; the owner's ear decides.
 
 **To listen:** serve the repository root with any static server and open `/tools/vista/shore-snd/listen.html`. Every sound is on a button, as loud against the others as in the fight.
 
@@ -41,21 +41,108 @@ Two questions for every one of them: is it an animal, or does one hear a machine
 
 Where the design gives a number (clicks, barks, yelps, bodies; water, jaws, tail; leather, scream, clack) there are exactly so many. Where it gives none, the number is mine: more for what is heard often. The design's flyer list has no body hitting the sand; the flyer and the stalker borrow `runner-body`, slower.
 
+## The two that stand alone
+
+A name alone in the third column is the word that plays it: said by the body at a moment of its clip (`MARKS` in `js/clubtail-clips.js`) or by the fight (`js/fight-great.js`).
+
+### The Club-tail
+
+| Sound | Files | When | It should sound like |
+|---|---|---|---|
+| `club-step` | 4 | `foot_down` | A foot as wide as a barrel set down in sand. No boom. |
+| `club-thud` | 3 | `thud`: twice in the warning, once in death | Heavy and very short; what it threw up falls back. |
+| `club-furrow` | 2 | `furrow`, before the sweep | The club ploughs sand to one side, growing until it lets go. |
+| `club-bury` | 2 | `bury`: the hammer | A blow with the air taken out of it, then the crater runs in. |
+| `club-tug` | 2 | `tug`: the club is stuck | Horn strains, the sand holds. |
+| `club-torn` | 2 | `torn`: it comes free | A barrow of sand flies up and rains down. |
+| `club-scrape` | 3 | `scrape`: before the shove and the circle | One long rake of a forefoot. |
+| `club-inhale` | 2 | `breath` before the circle | A long pull of air, held. |
+| `club-breath` | 2 | `breath` in hunkering, and between blows | Let go through the nose, warm and tired. |
+| `club-side` | 2 | `side_down`: it has dropped on its flank | Sand, a rib cage, spikes that go in. |
+| `club-belly` | 1 | `belly_down`: it hunkers | The belly settles into sand and shuts. |
+| `club-haunch` | 2 | `haunch_down`: the hind legs give way | A dull double drop. |
+| `club-fall` | 1 | `body_down`: death | A hut falling in, plate after plate. |
+| `club-chin` | 1 | `chin_down`: death | The head let down, not dropped. |
+| `club-roll` | 1 | `roll`: death | The club rolls half a turn in its hollow. |
+| `club-air` | 3 | the sweep; twice in the circle | A wide low push of air. No whistle. |
+| `club-plates` | 3 | the wind-up of every move | Horn slides over horn, catches and gives. |
+| `club-horn` | 4 | steel on its plates | Dull, like wet wood, dead at once. |
+| `club-flesh` | 3 | steel behind the plates | Into something thick and soft. |
+| `club-crack` | 1 | at 40% the club splits | One dry crack as thick as a tree. |
+| `club-crash` | 2 | the shove ends in rock | Horn, stone, grit coming down. |
+| `club-groan` | 3 | **its warning**; short and quiet before hammer, circle, drop; when it is roused | From the belly, jaws shut, long and unwilling. |
+| `club-grunt` | 4 | sweep, shove, drop, pulling free | Breath pushed out by the blow. |
+| `club-heave` | 2 | hammer, circle | Everything it has. |
+| `club-pain` | 3 | a blow now and then, a hard one sooner | A short cracked bellow. |
+| `club-dazed` | 2 | dazed, staggering | A groan that starts twice and gives up. |
+| `club-die` | 1 | death | A groan that sinks, breaks, and runs on as breath. |
+| `club-chew` | 3 | while it grazes (needs line 2 below) | A tuft torn off, jaws that grind it. |
+
+### The Tyrant
+
+A plain animal. No scream, no elephant: a great deal of air through a wide throat, and a chest that beats under it. **Listen first to the roar and the foot.**
+
+| Sound | Files | When | It should sound like |
+|---|---|---|---|
+| `tyrant-step` | 4 | `foot_down` | Six tons on three toes. A push from below, then sand closing. |
+| `tyrant-sleep` | 2 | asleep, one breath each | A slow bellows, a loose flutter at its end. |
+| `tyrant-wake` | 1 | clip `wake`, 2.4 s | Nose, a breath that fills it, legs, and the growl as it stands. |
+| `tyrant-breath` | 3 | standing, between blows | In through the nose, out wider. |
+| `tyrant-sniff` | 2 | he is on its blind side; before the run | Short pulls, one long. |
+| `tyrant-growl` | 2 | he is on its blind side; before plough, tail, slam | Single beats of the chest, jaws shut. |
+| `tyrant-jaw` | 2 | **tell of the bite** `bite_wind`, `bite_again` | The hinge creaks, spit, breath already there. |
+| `tyrant-snap` | 3 | `bite`: the jaws meet | Two halves of a skull. Short, nothing after it. |
+| `tyrant-claws` | 3 | **tell of the run** (twice); before plough and slam | One scrape, sand flies far behind. |
+| `tyrant-lunge` | 2 | plough (the lunge) and run | The chest let go in one hoarse push. |
+| `tyrant-plough` | 2 | `plough` | The lower jaw through the beach, a bow wave of sand. |
+| `tyrant-lift` | 2 | **tell of the stamp** `stamp_wind` | Sand trickles from the raised claws, a growl waits. |
+| `tyrant-stamp` | 2 | the stamp lands | The heaviest thing on this beach; a ring of sand runs out. |
+| `tyrant-tail` | 2 | `tail` | Air pushed, not cut. |
+| `tyrant-slam` | 2 | `slam`: the flank arrives | Hide and ribs, then the weight on one leg. |
+| `tyrant-grunt` | 3 | stamp, tail, slam | Short, from low down. |
+| `tyrant-inhale` | 2 | **wind of the roar**, first .7 s of clip `roar` | It takes the air away from him. |
+| `tyrant-roar` | 2 | the roar, from .7 s; once more, softer, when he leaves | A wall of breath with a chest behind it that breaks into beats and spit. |
+| `tyrant-flesh` | 3 | steel | It goes in, and nothing answers. |
+| `tyrant-pain` | 3 | a blow now and then, a hard one sooner | More anger than hurt. |
+| `tyrant-crash` | 2 | the run ends in rock or trunk | Skull, shoulder, grit. |
+| `tyrant-stagger` | 2 | `kneel`; the Stomp or a parry shakes it | A grunt knocked out, two feet that search. |
+| `tyrant-dazed` | 2 | `dazed` | Loose breath, a growl that does not get going. |
+| `tyrant-die` | 1 | clip `die`, from its beginning | The voice goes under, the breath runs on alone, stops, once more. |
+| `tyrant-fall` | 1 | `body_down` in `die` | The ground shakes once: hip, ribs, skull. |
+
+### How to plug them in
+
+**Nothing is wired.** `js/clubtail-snd.js` and `js/tyrant-snd.js` stand on `js/great-snd.js`. The fights look for a sound of their own by name already (`cast` in `js/fight-clubtail.js`, `js/fight-tyrant.js`). So the line is a file with one line in it:
+
+```js
+// 1  js/clubtail-sound.js                                    js/tyrant-sound.js
+export {ClubtailSound} from './clubtail-snd.js';              export {TyrantSound} from './tyrant-snd.js';
+// 2  js/fight-great.js, at the end of GreatMind's step(dt): grazing, breath, growl between the blows. Without it only these are missing
+this.snd.beds?.(this.m,dt);
+```
+
+From the Tyrant's clips seven words are wanted, `onEvent(word,{x,z,v})`: `foot_down` `body_down` `snap` `breath` `sniff` `growl` `sleep`. All else the fight says by itself. What body and fight say in one moment is heard once.
+
+**One throat.** Breath gives way to effort, effort to pain, pain to the roar, all to death, never the other way round. A warning falls silent when its blow is off, and everything when it is frozen.
+
+**Under the limiter.** The desk begins to press at -6 dB. Every footfall file stays below -6.9 dBFS and every voice below -6.4; while there is a voice the feet step back (to a third under breath, to a seventh or a tenth under effort, pain and roar). Whichever foot and voice meet, they come to **-6.1 dB at most** at the desk (by arithmetic, right beside him, with the desk's own chance variation). In whole fights played through the real rules it was -6.9 dB. The great blows (hammer, stamp, jaws, falls: up to -1.4 dBFS) do go into the limiter, as those of the other fights do: with everything on top of each other up to +3.4 dB before it.
+
 ## How they were made
 
 As every animal here before: cut, slowed and layered from CC0 recordings, nothing synthesised, and whatever holds a note pressed down (`untune`). The first recordings are not in the repository and could not be fetched, so these are cut from the project's **finished** CC0 sounds: ravens, goose and porcupine of the Court, the Beast's dogs and lions, water of the choir, sand, cloth and bone. That is one generation more than the others, partly out of mp3. Should a voice not convince, recording or fetching a new CC0 animal for it is the way, not more filtering. Which files went into which: `tools/vista/shore-snd/used.json`; the credits: `game/vista/snd/fight/shore/CREDITS.md`.
 
 | `tools/vista/shore-snd/` | |
 |---|---|
-| `build_shore.py [name …]` | makes all files (20 s), or those of `runner`, `surf`, `flyer` or one sound. Needs only this repository and `requirements.txt` |
-| `runner.py` `surf.py` `flyer.py` | the recipes, one function each, and at the end the list: how many, how loud |
+| `build_shore.py [name …]` | makes all files (a good minute), or those of `runner`, `surf`, `flyer`, `club`, `tyrant` or one sound. Needs only this repository and `requirements.txt` |
+| `runner.py` `surf.py` `flyer.py` `club.py` `tyrant.py` | the recipes, one function each, and at the end the list: how many, how loud, and for the great ones how high a point may be |
 | `kit.py` | the knives; most of them are the serpent's |
 | `check_shore.py [name …] [--write] [--pictures folder]` | the measurements below. `--write` puts the table into this file |
-| `fight.mjs [--out folder]` | the three classes in real fights by the rules of `js/roam-*.js`, without a page. `--out` writes each fight as one wav to listen to |
+| `great.mjs [--out folder]` | the two great ones in their real fights: `js/fight-clubtail.js`, `js/fight-tyrant.js`, the Club-tail's own bones and clips. `desk.mjs`: the stand-in for the browser's audio both use |
+| `fight.mjs [--out folder]` | the three pack classes in real fights by the rules of `js/roam-*.js`, without a page. `--out` writes each fight as one wav to listen to |
 
-## For the animators: how to attach them
+## The packs, for the animators: how to attach them
 
-`js/runner-snd.js`, `js/stalker-snd.js`, `js/flyer-snd.js`. Each gives `Sound` and `hears`. What they share is `js/shore-snd.js`. **Nothing is wired yet.** Four lines in the creature's own file, here for the runner:
+`js/runner-snd.js`, `js/stalker-snd.js`, `js/flyer-snd.js`. Each gives `Sound` and `hears`. What they share is `js/shore-snd.js`. The runner has it already. Four lines in the creature's own file, here for the runner:
 
 ```js
 import {Sound,hears} from './runner-snd.js';
@@ -109,7 +196,7 @@ Made by `check_shore.py` from the finished files.
 - **longest line**: how long one narrow line stands 15 dB or more above its surroundings. A struck bell: over half a second.
 - **held pitch**: the longest stretch with one clear pitch.
 
-**The limits were not chosen by taste.** They are what the project's own dry sounds reach: bone, the Beast with its voice, sand, water (second line of the table). The Bellwraith's bell stands in the first line to show that the measure does tell the two apart. None of the 78 goes beyond the dry sounds in flatness, strongest line or longest line. For held pitch 50 ms are allowed, too short for a note; the dry sounds reach 10, and one file here is above that (`runner-tear1`, 20 ms). So by these measures nothing in them holds a note. That does not say that they are good.
+**The limits were not chosen by taste.** They are what the project's own dry sounds reach: bone, the Beast with its voice, sand, water (second line of the table). The Bellwraith's bell stands in the first line to show that the measure does tell the two apart. None of the 197 goes beyond the dry sounds in flatness, strongest line or longest line. For held pitch 50 ms are allowed, too short for a note; the dry sounds reach 10, and two files here are above that (`runner-tear1` 20 ms, `tyrant-fall0` 30 ms). So by these measures nothing in them holds a note. That does not say that they are good.
 
 <!-- table -->
 | file | s | peak dBFS | loudness dB | centroid Hz | flatness | strongest line dB | longest line ms | held pitch ms |
@@ -194,4 +281,123 @@ Made by `check_shore.py` from the finished files.
 | `flyer-tear2` | 0.48 | -2.0 | -14.5 | 2005 | 0.60 | 7 | 30 | 0 |
 | `flyer-rattle0` | 1.70 | -3.8 | -17.0 | 963 | 0.75 | 5 | 0 | 0 |
 | `flyer-rattle1` | 1.95 | -5.1 | -17.0 | 992 | 0.71 | 4 | 10 | 0 |
+| `club-step0` | 0.36 | -9.2 | -20.0 | 158 | 0.79 | 6 | 10 | 0 |
+| `club-step1` | 0.36 | -10.6 | -20.0 | 167 | 0.77 | 5 | 20 | 0 |
+| `club-step2` | 0.36 | -10.0 | -20.0 | 223 | 0.81 | 6 | 0 | 0 |
+| `club-step3` | 0.36 | -11.2 | -20.0 | 159 | 0.69 | 5 | 10 | 0 |
+| `club-thud0` | 0.57 | -5.0 | -13.0 | 347 | 0.75 | 5 | 10 | 0 |
+| `club-thud1` | 0.57 | -5.3 | -13.0 | 189 | 0.75 | 7 | 0 | 0 |
+| `club-thud2` | 0.57 | -3.5 | -13.0 | 390 | 0.70 | 6 | 10 | 0 |
+| `club-furrow0` | 0.80 | -8.1 | -17.0 | 1022 | 0.63 | 5 | 20 | 0 |
+| `club-furrow1` | 0.90 | -8.2 | -17.0 | 1085 | 0.63 | 4 | 20 | 0 |
+| `club-bury0` | 1.02 | -1.5 | -11.5 | 559 | 0.66 | 3 | 10 | 0 |
+| `club-bury1` | 1.02 | -1.5 | -11.5 | 225 | 0.81 | 4 | 10 | 0 |
+| `club-tug0` | 0.52 | -9.5 | -19.0 | 673 | 0.66 | 5 | 40 | 0 |
+| `club-tug1` | 0.52 | -7.0 | -19.0 | 1151 | 0.64 | 6 | 0 | 0 |
+| `club-torn0` | 1.06 | -5.7 | -14.5 | 1454 | 0.64 | 4 | 20 | 0 |
+| `club-torn1` | 1.06 | -3.4 | -14.5 | 1831 | 0.64 | 4 | 10 | 0 |
+| `club-scrape0` | 0.50 | -6.9 | -17.0 | 799 | 0.63 | 5 | 10 | 0 |
+| `club-scrape1` | 0.50 | -4.9 | -17.0 | 1343 | 0.62 | 5 | 0 | 0 |
+| `club-scrape2` | 0.50 | -8.5 | -17.0 | 1026 | 0.63 | 6 | 10 | 0 |
+| `club-inhale0` | 0.78 | -10.4 | -19.0 | 761 | 0.58 | 5 | 30 | 0 |
+| `club-inhale1` | 0.85 | -9.7 | -19.0 | 890 | 0.55 | 6 | 50 | 0 |
+| `club-breath0` | 1.35 | -11.7 | -21.0 | 647 | 0.58 | 6 | 30 | 0 |
+| `club-breath1` | 1.55 | -9.8 | -21.0 | 624 | 0.61 | 6 | 20 | 0 |
+| `club-side0` | 1.12 | -3.4 | -12.0 | 367 | 0.71 | 6 | 10 | 0 |
+| `club-side1` | 1.12 | -2.7 | -12.0 | 498 | 0.69 | 5 | 20 | 0 |
+| `club-belly0` | 0.82 | -6.4 | -15.5 | 235 | 0.81 | 4 | 10 | 0 |
+| `club-haunch0` | 0.73 | -6.8 | -15.5 | 242 | 0.73 | 5 | 20 | 0 |
+| `club-haunch1` | 0.73 | -6.6 | -15.5 | 183 | 0.78 | 8 | 10 | 0 |
+| `club-fall0` | 1.93 | -2.5 | -11.5 | 398 | 0.70 | 3 | 0 | 0 |
+| `club-chin0` | 0.75 | -12.2 | -20.0 | 156 | 0.82 | 6 | 10 | 0 |
+| `club-roll0` | 0.90 | -8.6 | -21.0 | 590 | 0.69 | 4 | 20 | 0 |
+| `club-air0` | 0.62 | -5.7 | -15.5 | 1303 | 0.64 | 5 | 90 | 0 |
+| `club-air1` | 0.70 | -5.8 | -15.5 | 1433 | 0.64 | 6 | 20 | 0 |
+| `club-air2` | 0.55 | -5.8 | -15.5 | 1433 | 0.63 | 5 | 20 | 0 |
+| `club-plates0` | 0.90 | -9.9 | -21.0 | 539 | 0.64 | 6 | 20 | 0 |
+| `club-plates1` | 1.10 | -7.9 | -21.0 | 561 | 0.66 | 4 | 40 | 0 |
+| `club-plates2` | 0.80 | -9.0 | -21.0 | 683 | 0.62 | 6 | 40 | 0 |
+| `club-horn0` | 0.13 | -2.1 | -15.5 | 805 | 0.64 | 10 | 0 | 0 |
+| `club-horn1` | 0.14 | -4.0 | -15.5 | 619 | 0.71 | 8 | 0 | 0 |
+| `club-horn2` | 0.13 | -3.2 | -15.5 | 714 | 0.61 | 9 | 0 | 0 |
+| `club-horn3` | 0.14 | -3.7 | -15.5 | 1089 | 0.67 | 9 | 0 | 0 |
+| `club-flesh0` | 0.23 | -3.5 | -15.0 | 761 | 0.65 | 10 | 10 | 0 |
+| `club-flesh1` | 0.23 | -4.3 | -15.0 | 1036 | 0.66 | 8 | 10 | 0 |
+| `club-flesh2` | 0.23 | -2.2 | -15.0 | 1022 | 0.74 | 9 | 30 | 0 |
+| `club-crack0` | 0.58 | -1.9 | -12.0 | 656 | 0.62 | 7 | 0 | 0 |
+| `club-crash0` | 0.88 | -2.2 | -12.0 | 369 | 0.68 | 5 | 10 | 0 |
+| `club-crash1` | 0.88 | -1.5 | -12.0 | 489 | 0.71 | 6 | 10 | 0 |
+| `club-groan0` | 1.45 | -6.5 | -16.0 | 359 | 0.64 | 4 | 10 | 0 |
+| `club-groan1` | 1.60 | -6.5 | -16.0 | 308 | 0.66 | 3 | 0 | 0 |
+| `club-groan2` | 1.35 | -6.5 | -16.0 | 337 | 0.66 | 5 | 20 | 0 |
+| `club-grunt0` | 0.46 | -9.8 | -18.5 | 337 | 0.68 | 4 | 50 | 0 |
+| `club-grunt1` | 0.52 | -9.8 | -18.5 | 357 | 0.71 | 6 | 20 | 0 |
+| `club-grunt2` | 0.42 | -9.8 | -18.5 | 397 | 0.67 | 7 | 10 | 0 |
+| `club-grunt3` | 0.50 | -9.8 | -18.5 | 410 | 0.65 | 5 | 20 | 0 |
+| `club-heave0` | 0.80 | -6.5 | -15.5 | 390 | 0.68 | 4 | 40 | 0 |
+| `club-heave1` | 0.92 | -6.5 | -15.5 | 341 | 0.65 | 3 | 60 | 0 |
+| `club-pain0` | 0.72 | -6.5 | -15.5 | 389 | 0.70 | 4 | 60 | 0 |
+| `club-pain1` | 0.64 | -6.5 | -15.5 | 418 | 0.66 | 4 | 40 | 0 |
+| `club-pain2` | 0.80 | -6.5 | -15.5 | 439 | 0.63 | 4 | 50 | 0 |
+| `club-dazed0` | 1.60 | -9.8 | -18.5 | 376 | 0.64 | 5 | 20 | 0 |
+| `club-dazed1` | 1.75 | -9.8 | -18.5 | 313 | 0.69 | 3 | 80 | 0 |
+| `club-die0` | 2.90 | -6.5 | -15.0 | 370 | 0.67 | 2 | 50 | 0 |
+| `club-chew0` | 1.32 | -17.4 | -26.0 | 1703 | 0.63 | 8 | 50 | 0 |
+| `club-chew1` | 1.29 | -13.7 | -26.0 | 1057 | 0.68 | 7 | 40 | 0 |
+| `club-chew2` | 1.37 | -15.1 | -26.0 | 1448 | 0.64 | 5 | 70 | 0 |
+| `tyrant-step0` | 0.48 | -7.4 | -17.5 | 177 | 0.67 | 5 | 0 | 0 |
+| `tyrant-step1` | 0.48 | -7.1 | -17.5 | 143 | 0.74 | 6 | 0 | 0 |
+| `tyrant-step2` | 0.48 | -7.7 | -17.5 | 161 | 0.74 | 6 | 10 | 0 |
+| `tyrant-step3` | 0.48 | -8.2 | -17.5 | 144 | 0.69 | 5 | 10 | 0 |
+| `tyrant-breath0` | 1.83 | -12.5 | -21.0 | 769 | 0.62 | 4 | 30 | 0 |
+| `tyrant-breath1` | 2.08 | -12.0 | -21.0 | 961 | 0.60 | 5 | 50 | 0 |
+| `tyrant-breath2` | 1.65 | -12.6 | -21.0 | 859 | 0.61 | 3 | 10 | 0 |
+| `tyrant-sleep0` | 2.95 | -12.5 | -22.0 | 776 | 0.61 | 6 | 70 | 0 |
+| `tyrant-sleep1` | 3.25 | -13.5 | -22.0 | 687 | 0.61 | 3 | 30 | 0 |
+| `tyrant-sniff0` | 1.09 | -11.6 | -19.5 | 1579 | 0.58 | 6 | 0 | 0 |
+| `tyrant-sniff1` | 1.35 | -13.9 | -19.5 | 1667 | 0.59 | 6 | 0 | 0 |
+| `tyrant-growl0` | 1.90 | -9.8 | -19.5 | 240 | 0.71 | 3 | 40 | 0 |
+| `tyrant-growl1` | 2.20 | -9.8 | -19.5 | 279 | 0.68 | 3 | 40 | 0 |
+| `tyrant-jaw0` | 1.00 | -9.7 | -17.5 | 686 | 0.63 | 5 | 10 | 0 |
+| `tyrant-jaw1` | 1.00 | -9.8 | -17.5 | 746 | 0.62 | 5 | 10 | 0 |
+| `tyrant-snap0` | 0.28 | -1.5 | -11.5 | 484 | 0.67 | 11 | 20 | 0 |
+| `tyrant-snap1` | 0.28 | -1.6 | -11.5 | 603 | 0.68 | 10 | 10 | 0 |
+| `tyrant-snap2` | 0.28 | -1.5 | -11.5 | 689 | 0.66 | 10 | 0 | 0 |
+| `tyrant-lunge0` | 0.85 | -6.5 | -15.0 | 327 | 0.70 | 3 | 20 | 0 |
+| `tyrant-lunge1` | 0.95 | -6.5 | -15.0 | 326 | 0.66 | 3 | 20 | 0 |
+| `tyrant-plough0` | 0.95 | -2.1 | -12.5 | 1063 | 0.62 | 4 | 30 | 0 |
+| `tyrant-plough1` | 1.05 | -2.1 | -12.5 | 1031 | 0.63 | 4 | 20 | 0 |
+| `tyrant-claws0` | 0.62 | -5.2 | -15.5 | 778 | 0.62 | 5 | 20 | 0 |
+| `tyrant-claws1` | 0.62 | -3.6 | -15.5 | 1105 | 0.63 | 4 | 0 | 0 |
+| `tyrant-claws2` | 0.62 | -6.3 | -15.5 | 767 | 0.64 | 4 | 20 | 0 |
+| `tyrant-lift0` | 1.00 | -9.6 | -17.5 | 1109 | 0.62 | 5 | 30 | 0 |
+| `tyrant-lift1` | 1.00 | -9.6 | -17.5 | 1124 | 0.63 | 4 | 30 | 0 |
+| `tyrant-stamp0` | 1.07 | -2.2 | -11.5 | 496 | 0.73 | 5 | 0 | 0 |
+| `tyrant-stamp1` | 1.07 | -1.5 | -11.5 | 375 | 0.73 | 3 | 0 | 0 |
+| `tyrant-tail0` | 0.72 | -3.2 | -15.0 | 1680 | 0.61 | 4 | 20 | 0 |
+| `tyrant-tail1` | 0.80 | -5.0 | -15.0 | 1394 | 0.61 | 7 | 40 | 0 |
+| `tyrant-slam0` | 0.86 | -1.5 | -12.5 | 282 | 0.75 | 4 | 20 | 0 |
+| `tyrant-slam1` | 0.86 | -2.5 | -12.5 | 179 | 0.69 | 4 | 10 | 0 |
+| `tyrant-crash0` | 1.10 | -1.9 | -11.5 | 376 | 0.68 | 6 | 30 | 0 |
+| `tyrant-crash1` | 1.10 | -1.5 | -11.5 | 262 | 0.71 | 6 | 20 | 0 |
+| `tyrant-flesh0` | 0.25 | -4.1 | -15.0 | 728 | 0.70 | 11 | 10 | 0 |
+| `tyrant-flesh1` | 0.25 | -5.6 | -15.0 | 734 | 0.64 | 9 | 0 | 0 |
+| `tyrant-flesh2` | 0.25 | -3.8 | -15.0 | 642 | 0.66 | 9 | 0 | 0 |
+| `tyrant-pain0` | 0.80 | -6.5 | -15.5 | 382 | 0.66 | 3 | 50 | 0 |
+| `tyrant-pain1` | 0.72 | -6.5 | -15.5 | 395 | 0.67 | 4 | 30 | 0 |
+| `tyrant-pain2` | 0.90 | -6.5 | -15.5 | 322 | 0.69 | 3 | 80 | 0 |
+| `tyrant-stagger0` | 1.38 | -6.5 | -16.0 | 234 | 0.68 | 3 | 10 | 0 |
+| `tyrant-stagger1` | 1.38 | -6.5 | -16.0 | 213 | 0.71 | 3 | 30 | 0 |
+| `tyrant-dazed0` | 1.80 | -9.8 | -19.0 | 620 | 0.63 | 4 | 10 | 0 |
+| `tyrant-dazed1` | 1.95 | -9.8 | -19.0 | 585 | 0.64 | 4 | 10 | 0 |
+| `tyrant-wake0` | 2.60 | -6.8 | -16.0 | 425 | 0.67 | 5 | 50 | 0 |
+| `tyrant-grunt0` | 0.50 | -9.8 | -18.5 | 212 | 0.74 | 5 | 10 | 0 |
+| `tyrant-grunt1` | 0.56 | -9.9 | -18.5 | 225 | 0.74 | 3 | 0 | 0 |
+| `tyrant-grunt2` | 0.46 | -9.8 | -18.5 | 268 | 0.67 | 4 | 60 | 0 |
+| `tyrant-inhale0` | 0.74 | -9.8 | -18.5 | 961 | 0.61 | 6 | 40 | 0 |
+| `tyrant-inhale1` | 0.80 | -9.7 | -18.5 | 1053 | 0.61 | 5 | 80 | 0 |
+| `tyrant-roar0` | 2.05 | -6.5 | -13.5 | 386 | 0.66 | 2 | 10 | 0 |
+| `tyrant-roar1` | 2.20 | -6.5 | -13.5 | 369 | 0.65 | 3 | 50 | 0 |
+| `tyrant-fall0` | 2.04 | -2.3 | -11.5 | 294 | 0.69 | 3 | 10 | 30 |
+| `tyrant-die0` | 3.55 | -6.5 | -15.0 | 325 | 0.67 | 3 | 20 | 0 |
 <!-- /table -->

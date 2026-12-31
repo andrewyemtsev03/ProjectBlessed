@@ -1,7 +1,8 @@
-"""What the three pack dinosaurs of the Lost Shore are cut with. The knives are the ones every other animal here was made with (../sound/serpent/build_serpent.py and what that borrows: strike, untune, grains, rough, shape ...).
+"""What the dinosaurs of the Lost Shore are cut with. The knives are the ones every other animal here was made with (../sound/serpent/build_serpent.py and what that borrows: strike, untune, grains, rough, shape ...).
    One thing differs: the recordings are not fetched. A key is a file of game/vista/snd/ without its ending ('court/vulture_hiss_01'), so everything can be made again from the repository alone. All of those were cut from recordings marked CC0 (the CREDITS.md in their folders); SOURCES says which folders may be used."""
 import os, sys, glob; HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(HERE+'/../../..'); _argv = sys.argv; sys.argv = [_argv[0], HERE, ROOT]; sys.path[:0] = [HERE+'/../sound/serpent', HERE+'/../sound/fight', HERE+'/../sound']
 import build as B
+from scipy.ndimage import minimum_filter1d
 from build_serpent import *
 from build_serpent import sf_k
 sys.argv = _argv; SND = ROOT+'/game/vista/snd'; OUT = SND+'/fight/shore'
@@ -33,11 +34,15 @@ def pulses(ks, T, rate, rng, L=.05, r=(.8, 1.1), lo=80, hi=6000, k_=40, jitter=.
     return even(o[:int(T*SR)])
 def opens(k, r=1.): """second at which a voice is there: it may not come in late behind a blow"""; e = env50(hp(src(k), 200), .02); return max(0, int(np.argmax(e > .55*e.max()))/SR-.022)
 def steady(x, sec=.14, much=.8): """a voice that holds on: its slow swells and holes are evened out, its roughness stays"""; e = np.sqrt(uniform_filter1d(x**2, int(sec*SR), mode='nearest').clip(0)); return even(x/(e+.08*e.max())**much)
-def make(fn, name, n, want, seed):
+def under(x, top):
+    """no point of it higher than top: the gain goes down 4 ms before a peak and comes back after it. Nothing is bent, so a voice stays a voice"""
+    w = int(.004*SR)|1; return x*uniform_filter1d(minimum_filter1d(np.minimum(1, top/np.maximum(abs(x), 1e-9)), 2*w+1), w)
+def make(fn, name, n, want, seed, top=.92):
     """n of them, all as loud as each other: the loudest twentieth of a second through the ear's filter, dB (the measure of every other fight sound)"""
     out = []; os.makedirs(OUT, exist_ok=True)
     for i in range(n):
         CUTS.used.clear(); x = hp(fn(i, R(seed+i*13)), 35); x = x*lin(want-loud(x))
-        for _ in range(5): y = squash(x, .92); x = x*lin(want-loud(y))
-        x = np.clip(squash(x, .92), -.95, .95); y = fade(signal.resample_poly(x, 147, 160), .0004, .006); sf.write(f'{OUT}/{name}{i}.wav', y, HZ, subtype='PCM_16'); out.append((f'{name}{i}.wav', name, round(len(y)/HZ, 2), sorted(CUTS.used)))
+        cap = (lambda x: squash(x, .92)) if top == .92 else (lambda x: under(x, top*.985))
+        for _ in range(5 if top == .92 else 14): y = cap(x); x = x*lin(want-loud(y))
+        x = np.clip(cap(x), -.95, .95); y = fade(signal.resample_poly(x, 147, 160), .0004, .006); sf.write(f'{OUT}/{name}{i}.wav', y, HZ, subtype='PCM_16'); out.append((f'{name}{i}.wav', name, round(len(y)/HZ, 2), sorted(CUTS.used)))
     return out
