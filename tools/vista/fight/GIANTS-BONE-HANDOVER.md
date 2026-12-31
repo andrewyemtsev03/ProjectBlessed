@@ -24,7 +24,7 @@ Director: the fist was lost in snow, dust and motion.
 - `gpu/bone-wear.js`: `BULK` (fist 1.72, thicker bellies, wrist and elbow), `GUARD` farther out and higher, `rolls(dt)` keeps the back of the hand up at rest and in blows (the camera looked into the open grip), lighter `dusk` paint, no glow.
 - `js/relic-bone.js` `dusty`/`grit`, `weapons.json` blows.hook and pound `dust` 0.2: a fist throws far less dust, in a ring round itself, no spark light, thinner wake (`WAKE.fist` .4), and stands .12 s in the ground. Damage unchanged.
 
-### Done and proven on this code
+### Done and proven on ba28b34c (main was merged in afterwards as 8ec90385: only check.mjs ran on that)
 - Seen in stills from the game camera, standing and walking: longsword right, dagger left, Mjolnir. The pound (longsword) and hook (dagger) were seen from wind-up to landing, before the last change of the wrist's thickness only.
 - `bone-arms.mjs dead --part bare1`, `bare2`, `bare3` pass. `check.mjs` passes.
 
