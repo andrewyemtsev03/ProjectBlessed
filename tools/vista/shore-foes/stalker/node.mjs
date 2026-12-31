@@ -1,0 +1,22 @@
+// The Surf stalker without a page: its joints and skin out of the model file, js/stalker-pose.js on them, and a path to walk. The tools beside it use it (sketch.mjs draws, slide.mjs measures).
+import {registerHooks} from 'node:module';import {readFileSync} from 'node:fs';const G=new URL('../../../../game/vista/',import.meta.url).href;
+registerHooks({resolve(s,c,n){return s==='three'?{url:G+'gpu/lib/three.core.js',shortCircuit:true}:n(s,c)}});
+export const THREE=await import('three');export const {Pose,probe}=await import(G+'js/stalker-pose.js');export const {CLIPS,LOOPS}=await import(G+'js/stalker-clips.js');
+const {SIZE}=await (async()=>{const t=readFileSync(new URL('assets/shore/foes/body.js',G),'utf8').match(/export const SIZE=(\{[^}]*\})/)[1];return{SIZE:new Function('return '+t)()}})();
+const b=readFileSync(new URL('assets/shore/foes/stalker/stalker.glb',G)),n=b.readUInt32LE(12),j=JSON.parse(b.subarray(20,20+n)),bin=b.subarray(28+n);
+const acc=i=>{const a=j.accessors[i],v=j.bufferViews[a.bufferView],o=(v.byteOffset||0)+(a.byteOffset||0),k={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16}[a.type],[C,w,g,m]={5126:[Float32Array,4,'getFloat32',1],5121:[Uint8Array,1,'getUint8',255],5120:[Int8Array,1,'getInt8',127],5125:[Uint32Array,4,'getUint32',1],5123:[Uint16Array,2,'getUint16',65535],5122:[Int16Array,2,'getInt16',32767]}[a.componentType],s=v.byteStride||k*w,out=a.normalized?new Float32Array(a.count*k):new C(a.count*k),d=new DataView(bin.buffer,bin.byteOffset);for(let q=0;q<a.count;q++)for(let e=0;e<k;e++){const x=d[g](o+q*s+e*w,true);out[q*k+e]=a.normalized?Math.max(-1,x/m):x}return out};
+const prim=k=>j.meshes[j.nodes.find(q=>q.name===k&&q.mesh!==undefined)?.mesh??j.meshes.findIndex(q=>q.name===k+'_mesh')].primitives[0],M=prim('stalker'),z=SIZE.stalker,S=j.skins[0];
+export const names=S.joints.map(i=>j.nodes[i].name),near=acc(M.indices),far=acc(prim('stalker_low').indices),uv=acc(M.attributes.TEXCOORD_0),size=z;
+export const picture=()=>{const m=j.materials[M.material],t=j.textures[m.pbrMetallicRoughness.baseColorTexture.index],im=j.images[t.source??t.extensions?.EXT_texture_webp?.source],v=j.bufferViews[im.bufferView];return bin.subarray(v.byteOffset||0,(v.byteOffset||0)+v.byteLength)};
+const P=acc(M.attributes.POSITION).map(v=>v*z),N=acc(M.attributes.NORMAL),ji=acc(M.attributes.JOINTS_0),jw=acc(M.attributes.WEIGHTS_0),IB=acc(S.inverseBindMatrices);
+export const skin=(()=>{const c=P.length/3,at=[0],J=[],W=[];for(let i=0;i<c;i++){let t=0;const m=J.length;for(let k=0;k<4;k++){const w=jw[i*4+k];if(w>.004){J.push(ji[i*4+k]*12);W.push(w);t+=w}}for(let k=m;k<W.length;k++)W[k]/=t;at.push(J.length)}return{P,N,at:Uint32Array.from(at),Jn:Uint16Array.from(J),w:Float32Array.from(W),inv:names.map((_,i)=>{const m=new THREE.Matrix4().fromArray(IB,i*16),e=m.elements;e[12]*=z;e[13]*=z;e[14]*=z;return m})}})();
+export const points=j.nodes.find(q=>q.extras?.foe).extras.foe.points;
+export class Beast{
+ constructor(seed=1){const root=this.root=new THREE.Group(),L=this.L=S.joints.map(i=>{const o=new THREE.Object3D();o.name=j.nodes[i].name;o.position.fromArray(j.nodes[i].translation||[0,0,0]).multiplyScalar(z);return o});S.joints.forEach((i,k)=>(L.find((o,q)=>(j.nodes[S.joints[q]].children||[]).includes(i))||root).add(L[k]));this.bones=Object.fromEntries(L.map(o=>[o.name,o]));this.pose=new Pose(this.bones,probe(skin,names),seed);this.at={x:0,y:0,z:0,yaw:0};this.V=new Float32Array(P.length);this.said=[];this.pose.say=(k,d)=>this.said.push([k,d])}
+ step(dt){this.pose.step(dt,this.at);return this}
+ mats(){const r=this.root;r.position.set(this.at.x,this.at.y,this.at.z);r.rotation.y=this.at.yaw;r.scale.setScalar(this.pose.scale);r.updateMatrixWorld(true);return this.L.map((o,i)=>o.matrixWorld.clone().multiply(skin.inv[i]).elements)}
+ // every corner of its skin where it is now, in the world
+ skin(){const M=this.mats(),V=this.V,{at,Jn,w}=skin;for(let i=0;i<V.length/3;i++){let x=0,y=0,q=0;const a=P[i*3],b=P[i*3+1],c=P[i*3+2];for(let k=at[i];k<at[i+1];k++){const e=M[Jn[k]/12],g=w[k];x+=g*(e[0]*a+e[4]*b+e[8]*c+e[12]);y+=g*(e[1]*a+e[5]*b+e[9]*c+e[13]);q+=g*(e[2]*a+e[6]*b+e[10]*c+e[14])}V[i*3]=x;V[i*3+1]=y;V[i*3+2]=q}return V}
+ joints(){this.mats();return this.L.map(o=>new THREE.Vector3().setFromMatrixPosition(o.matrixWorld))}
+ point(n){const [k,...p]=points[n];this.mats();return new THREE.Vector3(...p).multiplyScalar(z).applyMatrix4(skin.inv[names.indexOf(k)]).applyMatrix4(this.bones[k].matrixWorld)}
+}
