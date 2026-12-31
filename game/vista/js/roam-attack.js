@@ -2,6 +2,7 @@
 //   times:[wind,lock,strike,rest]   the tell, how much of its end he no longer turns in, the blow, and how long he is open after it
 //   shape 'sector' (inner,reach,arc, turned: round which way, Math.PI is behind him)   'spot' (r: where the hero stood at the lock; he is there at the end of the strike, `high` over the ground on the way, and slides on `slides`)   'lane' (length, half, nose: how far his nose is ahead of him; he runs along it for the whole strike)
 // The older way of writing (hit, len, reach, step) goes on as it did.
+import {len} from './len.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export const NEAR=.21;/* half of the hero stands in it: that is a hit */
 export function attackOf(A){if(!A.times)return{shape:'sector',lands:[].concat(A.hit).at(-1),...A};const [wind,lock,strike,rest]=A.times,shape=A.shape||'sector',lands=shape==='spot'?wind+strike:wind+(A.at??0);return{shape,opens:true,...A,wind,lock,strike,over:A.over??strike,hit:lands,lands,len:wind+strike+rest,arc:A.arc??.35,big:A.push??A.big??.4,step:A.step||0}}
@@ -20,5 +21,5 @@ export class Turns{constructor(now){this.now=now;this.land=this.late=-9}
 // is that point in the game's picture? x,y,z: metres from the point the camera looks at (VIEW.lift over the hero's feet), V: VIEW of camera.js, yaw: the camera's, wide: width by height of the glass, m: so much of the half picture is left free at the edge (below 0: beyond it)
 export function pictured(x,y,z,V,yaw=0,wide=16/9,m=0,dist=V.dist){const a=V.pitch*Math.PI/180,s=Math.sin(yaw),c=Math.cos(yaw),X=x*c-z*s,Z=x*s+z*c,v=y-dist*Math.sin(a),w=Z-dist*Math.cos(a),f=-(v*Math.sin(a)+w*Math.cos(a)),t=Math.tan(V.fov*Math.PI/360)*f*(1-m);return f>0&&Math.abs(X)<t*wide&&Math.abs(v*Math.cos(a)-w*Math.sin(a))<t}
 // is he in it now? s: the creature {x,z,face}, h: the hero, spot: where the blow goes
-export function meets(A,s,h,spot){const dx=h.x-s.x,dz=h.z-s.z,d=Math.hypot(dx,dz);if(A.shape==='spot')return Math.hypot(h.x-spot[0],h.z-spot[1])<=A.r+NEAR;const S=Math.sin(s.face),C=Math.cos(s.face);if(A.shape==='lane'){const on=dx*S+dz*C,side=Math.abs(dx*C-dz*S);return side<=A.half+NEAR&&on>-.3&&on<=(A.nose??.5)+NEAR}
+export function meets(A,s,h,spot){const dx=h.x-s.x,dz=h.z-s.z,d=len(dx,dz);if(A.shape==='spot')return len(h.x-spot[0],h.z-spot[1])<=A.r+NEAR;const S=Math.sin(s.face),C=Math.cos(s.face);if(A.shape==='lane'){const on=dx*S+dz*C,side=Math.abs(dx*C-dz*S);return side<=A.half+NEAR&&on>-.3&&on<=(A.nose??.5)+NEAR}
  const a=Math.atan2(dx,dz)-s.face-(A.turned||0);return d<=A.reach+NEAR&&d>=(A.inner||0)-NEAR&&Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))<=(A.arc??.75)}
