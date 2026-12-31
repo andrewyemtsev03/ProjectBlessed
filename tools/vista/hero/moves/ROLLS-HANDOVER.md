@@ -1,20 +1,31 @@
-# Rolling out of every attack: handover (31 December 2026, Karel)
+# Rolling out of every attack (31 December 2026, Karel): done
 
-**No game file is changed yet.** Only tests and tools.
+He used to face the way of the roll in one single picture, his arms still out from the blow. Now his body turns there in about a tenth of a second and his arms are drawn in. Only what one sees changed: when a roll is allowed, its way, speed, distance, safety and pause are the same picture by picture in all 1828 rolls compared.
 
-## Done and proven
-- Hook leftovers, on main at dc973477: `carry`, `ways` and `hook-crowd` run clean; `hook-review` saves, shake, again pass; bosses pass for bellwraith, serpent, wheel; ground passes for one third of the shrine.
-- `hook-game.mjs` "the words say what to press": the card is right, the test was hasty. Sampled: the plate is looked after every 200 ms and fades in over .25 s, full after .45 s; the test read it at once. It now waits for it. Its click line now waits for the game's own words, not wall time. After the fix the `trial` part passes whole.
-- `hook-review.mjs ground` takes `PART=1/3` with `WHERE=dead|pack|crow`, for it does not fit into 90 s on a busy card.
-- The roll snap is there with every plain weapon (old code, 736 rolls, no browser): up to 144 m/s in one picture, over 30 in 551 of them; his chest turns up to 180 degrees in one picture. Worst: dagger (134 to 144), longsword second blow (108 to 136), gun walking (131). Always worst when he rolls straight back.
+"Jump": how much the speed of a joint changes from one picture to the next, m/s, in the first .30 s of the roll. Worst of all rolls, and how many are over 30. A roll without any blow is about 20 by itself. Ranked by what it was:
 
-## Half done
-- `rolls.mjs` (core: `rolls-core.mjs`). `--set plain` works. `pairs,specials,thorn` was stopped before it ended: not measured. `mjolnir`, `harvester`, `widowhook` (in the page) have never been run: expect to have to mend them.
-- "early" and "hit" give the same number for some blows: check that the early roll really comes in the wind-up.
+| weapon | rolls | before | after | over 30 | chest, degrees in a picture |
+|---|---|---|---|---|---|
+| Mjolnir (three blows, charging, thrown, hammer away, called back) | 140 | 249 | 47 (a plain roll with it) | 102 > 5 | 180 > 88 |
+| two weapons, both buttons | 168 | 216 | 31 | 130 > 5 | 180 > 92 |
+| two-press specials | 384 | 176 | 34 | 296 > 7 | 180 > 98 |
+| dagger | 192 | 144 | 28 | 145 > 0 | 177 > 81 |
+| pistol | 96 | 131 | 22 | 62 > 0 | 180 > 85 |
+| longsword | 192 | 131 | 39 | 151 > 22 | 178 > 96 |
+| torch | 192 | 122 | 27 | 145 > 0 | 180 > 67 |
+| Fate Gun | 48 | 99 | 22 | 28 > 0 | 180 > 85 |
+| Chaos Harvester | 124 | 85 | 34 (92 until his arms were done as well) | 88 > 5 | 157 > 89 |
+| Thorn-iron | 200 | 64 | 48 | 35 > 21 | 91 > 91 |
+| Widow's Hook | 76 | 64 | 31 | 10 > 2 | 158 > 84 |
 
-## Exact next step
-1. `node tools/vista/hero/moves/rolls.mjs --set plain --json old.json` before touching anything (mine: A:/ProjectBlessed/tmp/karel/w/ra0.json, same code), then the other sets.
-2. The likely fix, not tried: one line in `hero.js` `step`, where `this.yaw=D0.yaw`. When a roll has just begun and he has neither a two-hander nor the giant's arms, set `shown` to the old yaw, so that the existing `comes`/`settle` turn him; the turn as quick as the hook's (`unique/hook.js` joins: 44 rad/s, 1040 rad/s2, about .1 s). `fight.js` and its rules stay as they are. Then take the hook's own roll line out and measure again.
-3. See whether the arms still snap (roll fade is .05 s); if so, the spring of `limber` in `unique/hook.js`.
-4. `--against old.json` must say that every roll is the same to the rules.
-5. Still open from the job: hit in mid dash (36 m/s) and the dash aimed right behind him (29); `ground` for the rest; bosses crow, hand, door, lady, scorpion; films old left, new right; each weapon's tests; `check.mjs`.
+## Lines changed
+- `js/hero.js`: `play` (a roll out of a blow is `limp`: its arms are blended over .14 s, at least .08 s for the rest, .09 s with the Thorn-iron), `step` (the roll begins from how he stood in the picture before; the arms' blend), `comes` (turns quicker in a roll). Everything only when `act.name==='roll'`.
+- `js/unique/hook.js`: its own roll turn is out, the shared one does it. Struck in the middle of the dash he straightens over .16 s (36 > 18 m/s).
+
+## Left
+- Harvester: done (Agent 154, `eased` in `unique/harvester.js`): in a roll both arms are reckoned outright, fists and elbows with a weight of their own. Picture: `design/rolls/harvester-before-after.jpg`.
+- Thorn-iron `thorn r 3`, early and hit: the test never gets to roll there (16 rolls), old and new alike.
+- Widow's Hook hurled right behind him: 28 m/s at the draw. He has .12 s for half a turn; slower turning made his hand worse (36). Would need a longer wind-up, which is a rule.
+
+## Tools
+`rolls.mjs` (numbers; `--old`, `--against`), `rollfilm.mjs` (films and sheets), `gait-same.mjs` (standing, walking, running, sprinting, stopping and turning are the same to the last figure as before, four weapons). Picture: `design/rolls/before-after.jpg` (red before, green after).
