@@ -6,8 +6,11 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 
 | group | state |
 |---|---|
-| 1 with the bug and the timing notes | made, waits for her ears |
-| 2 to 5 | open |
+| 1 with the bug and the timing notes | heard and kept: all ten Lady sounds (`ladyrush` is right, do not raise it further), `handshut`, `ui_close`, the Stomp's slam (take 3 best), `crit` but take 4 |
+| 1, her corrections | made, wait for her ears: `crit4` a deeper fracture without the hollow wood; `card_turn` the old rustle again without the 180 ms in front of it; `ladystep0-5` wet stone and loose grit instead of the hollow ring; `ladyglint0-2` without the squeak; in `js/tell-mix.js` the Bellwraith's row halved (3/12 to 1.5/6 dB) and his own bells never dip |
+| 2, the voices | made, wait for her ears, 8 to 10 takes each so that weak ones can go: `tyrant-roar`, `tyrant-growl`, `club-groan`, `club-grunt`, `club-die`, `scream_*`, `die_*`, `last*` |
+| 3, chest and haul | made, waits for her ears. Somebody did speak in the chest: `mg_saddle` begins with the recordist reading out his number |
+| 4 and 5 | open |
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
 
@@ -27,6 +30,8 @@ Wanted: a large window breaking, fragments slipping against each other, single s
 
 - `fight/chest/gear0`, `strain0`, `hands0` SOUND LIKE SOMEBODY SPEAKING. `tools/vista/sound/chest/build_hero.py` cuts them, and the knee, from `mg_saddle` ~0.55–1.35 s: discard those cuts. Wanted: leather harness bending, glove gripping iron, loaded strap creaking, wooden hinge resisting.
 - Bellwraith `fight/haul0-2`: a comic squeaky hinge whistle. Wanted: heavy iron chain tightening, links settling under load, rusty iron dragged over iron. Metal only.
+
+To throw a take out: delete its file, close the numbers up, and lower the count (`LIST` in `js/tyrant-snd.js`, `js/clubtail-snd.js`; `snd/fight/serpent/sounds.json` for the serpent, any number of takes, in any order; `js/fight-bellwraith.js`, `js/fight-lady.js`, `js/hero-open.js`).
 
 ## Group 4: weapons, roll, hook
 
@@ -55,9 +60,11 @@ The Stomp's slam never played: it was registered as `tread`, the name of his foo
 
 Timing (both done): `ui_close` clicked ~150 ms after its start; `card_turn` peaked at 200–220 ms, where the landing is.
 
-## To be judged by ear: js/tell-mix.js
+## js/tell-mix.js
 
-Clips `mix-<bellwraith|hand|crow|stalker>-off.wav` and `-on.wav`. Juno's worries: the Hand fight may pump, the Bellwraith's own bells may dip too plainly, the Scythecrow's warning may be too loud (+10 dB).
+Heard: the Hand, the Scythecrow and the stalker stay as they are, not deeper. The Bellwraith dipped too deep, his bronze was gone under later warnings: halved. The new `mix-bellwraith-on.wav` waits for her.
+
+The first round: Clips `mix-<bellwraith|hand|crow|stalker>-off.wav` and `-on.wav`. Juno's worries: the Hand fight may pump, the Bellwraith's own bells may dip too plainly, the Scythecrow's warning may be too loud (+10 dB).
 
 ## Do not touch (she says these are good)
 

@@ -21,11 +21,11 @@ Cut, slowed and layered for Project Blessed from the finished recordings of this
 | court/stall_break (3) | swordwood, thornwood |
 | court/step_slab (6) | daggerglass, swordglass, thornglass, torchglass |
 | court/wood_splinter (8) | crowhit, daggerwood, swordwood, thornwood, torchwood |
-| court/wood_tick (14) | ui_close, ui_lift, ui_no, ui_open, ui_put |
+| court/wood_tick (14) | card_turn, ui_close, ui_lift, ui_no, ui_open, ui_put |
 | field/drag_straw (7) | crowhit, dig |
 | field/fall_earth (6) | crowhit, depth, wound |
 | field/post_creak (4) | crowhit, ui_open |
-| field/rope_tap (6) | ui_close, ui_lift, ui_open, ui_put |
+| field/rope_tap (6) | card_turn, ui_close, ui_lift, ui_open, ui_put |
 | field/shutter_bang (8) | card_land, daggerwood, swordwood, thornwood, torchwood, tree_deep, tree_iron, ui_no |
 | field/stubble_flare (4) | burn |
 | field/stubble_spit (4) | burn, torchwood |
