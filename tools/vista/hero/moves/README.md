@@ -78,3 +78,8 @@ A new pair is a line in `MOVES`, one in `NEXT`, its keys in `combo-keys.mjs` (`g
 | `combo-dash.mjs` | the gun, then the dash among skeletons of ordinary health: it goes for those the shot has left standing |
 | `combo-real.mjs` | the same pairings with the browser's own mouse and keys; `--off` with ?combo=0; `--left dagger` (or `rest`) a part of it, all of it takes about two minutes |
 | `combo-look.mjs` | sheets and films from the shrine's bridge; `--plain` compares with the plain blows, `--rate` megabits of a film |
+| `pair-order.mjs` | the moves of both buttons together (and the plain dagger and torch) as a list of presses. What one sees at their hits is `game/vista/js/hero-pair.js`: `HEAVY` says how much each has; not with ?combo=0. A pairing with a gun has no such move: each hand acts for itself |
+| `pair-set.mjs` | `<folder> <enemy> [names]`: 24 pictures and a piece of film of each; `GAME=` another copy, `--crop .3` for the crypt; three names a run |
+| `pair-film.mjs` | `<folder after> [<folder before>] [--film "dead-mill ..."]`: those as one sheet and one film |
+| `pair-check.mjs` | every move of both buttons, both blows, guard and answer, broken off by cast, roll and wound at every moment, without a browser |
+| `pair-real.mjs` | all sixteen pairings with the browser's own two mouse buttons |
