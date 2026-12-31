@@ -7,7 +7,7 @@ Nobody has heard any of this. Everything here was read from the code and measure
 
 ## Lines for the owners of shared files
 
-Nothing of `more-snd.js` is heard before line 1 is in. Lines 2 to 5 were tried on copies (the place is found exactly once, and the file can still be read); 5 to 7 were measured in the mix. None is in.
+Nothing of `more-snd.js` is heard before line 1 is in. Lines 2 to 5 were tried on copies (the place is found exactly once, and the file can still be read); 5 to 7 were measured in the mix. **All seven are in** (2027-01-01), and `node tools/vista/sound/heard.mjs shore|lady|hand` shows the new sounds beginning on the real page. Since then Our Lady's sounds, the weapons in hide and the hits on the scorpion are cut from real recordings (`tools/vista/sound/real/`), so the numbers for them below are those of the old ones.
 
 1. `gpu-fight.html`, after the line of `loot-reveal.js`:
    `<script type="module" src="./js/more-snd.js"></script>`

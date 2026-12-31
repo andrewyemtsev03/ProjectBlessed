@@ -1,6 +1,7 @@
 """The sounds the audit of the whole game found missing (design/SOUND-AUDIT.md), cut from the repository's own CC0 recordings with the knives of ../../shore-snd/kit.py: python tools/vista/sound/more/more.py [name ...]
    Writes game/vista/snd/fight/more/*.wav and used.json (which recordings each one is made of). Played by game/vista/js/more-snd.js. The same recipe gives the same file every time. Nothing here rings and nothing holds a note."""
 import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE+'/../../shore-snd'); import kit; from kit import *
+HERE = os.path.dirname(os.path.abspath(__file__)) # kit has one of its own; without this the list went over the shore's used.json
 import json, re, concurrent.futures as cf
 kit.OUT = kit.SND+'/fight/more'
 P = lambda k, i, n: N(k, 1+i % n)[0]
@@ -69,7 +70,9 @@ def handshut(i, rng): return cutto(add((blow(P('ossuary/bone_shift', i*3+2, 14),
 LIST = [('steam', steam, 4, -19.7), ('burn', burn, 4, -25.7), ('frostway', frostway, 4, -22.7), ('plunge', plunge, 2, -18.7), ('depth', depth, 2, -23.7), ('cloak', cloak, 5, -27.7), ('rollsand', rollsand, 5, -24.7),
         ('ui_open', ui_open, 3, -26.7), ('ui_close', ui_close, 3, -26.7), ('ui_lift', ui_lift, 5, -28.7), ('ui_put', ui_put, 5, -26.7), ('ui_no', ui_no, 4, -26.7), ('ui_look', ui_look, 6, -37.7), ('card_turn', card_turn, 3, -23.7), ('card_land', card_land, 3, -20.7), ('tree_iron', tree_iron, 5, -29.7), ('tree_deep', tree_deep, 3, -17.7),
         ('wound', wound, 3, -16.6), ('crit', crit, 3, -17.7), ('roll', roll, 3, -25.0), ('dig', dig, 4, -20.9), ('crowhit', crowhit, 3, -19.5), ('handhit', handhit, 3, -21.1), ('handshut', handshut, 3, -20.9), *[(w+'wood', onwood(w), 3, g) for w, g in (('dagger', -21.2), ('sword', -17.7), ('torch', -19.2), ('thorn', -15.2))], *[(w+'glass', onglass(w), 3, g) for w, g in (('dagger', -22.7), ('sword', -20.2), ('torch', -21.2), ('thorn', -17.7))]]
-def work(j): n, f, k, want = LIST[j]; return kit.make(f, n, k, want+.7, 23000+sum(map(ord, n))*7)
+# these two are no brothers: they took the place of the old ones, which rang and popped (snd/fight/old)
+INTO = {'crit': '../', 'handshut': '../hand/'}
+def work(j): n, f, k, want = LIST[j]; return [(os.path.basename(a), n, s, u) for a, _, s, u in kit.make(f, INTO.get(n, '')+n, k, want+.7, 23000+sum(map(ord, n))*7)]
 if __name__ == '__main__':
     ask = sys.argv[1:]; todo = [j for j, l in enumerate(LIST) if not ask or any(l[0].startswith(a) for a in ask)]
     with cf.ProcessPoolExecutor(os.cpu_count()) as ex: made = [q for r in ex.map(work, todo) for q in r]

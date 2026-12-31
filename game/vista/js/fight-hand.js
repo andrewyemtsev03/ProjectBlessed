@@ -98,7 +98,7 @@ export class Mind extends Foe{
   else if(S==='leap'){if(rest>=-1e-6)this.land(Math.max(0,rest))}
   else if(S==='grip'){if(F.state!=='held')this.to('stuck','stuck',{len:W.stuck});else if(rest>=-1e-6)this.throwHim(Math.max(0,rest))}
   else if(S==='back'){if(rest>=-1e-6){this.to('creep','idle');f.restT=.25;f.goal=null;f.vx=f.vz=0}}
-  else if(S==='stuck'&&rest>=-1e-6){this.to('creep','recover');f.cool=this.fury?W.coolFury:W.cool;f.twice=f.quick=false;f.goal=null;f.restT=0;this.snd.cue('tap',{g:1.2});this.snd.cue('step',{g:1.3});this.eachNail(q=>this.nailchips(q,5))}}
+  else if(S==='stuck'&&rest>=-1e-6){this.to('creep','recover');f.cool=this.fury?W.coolFury:W.cool;f.twice=f.quick=false;f.goal=null;f.restT=0;this.snd.cue('tap',{g:1.92});this.snd.cue('step',{g:1.3});this.eachNail(q=>this.nailchips(q,5))}}
  // the next burst: to one side of you, or round whatever is in the way
  plan(gone,d,low){const f=this.f,p=this.pos,A=this.arena,path=(x,z)=>{const r=A.path(f.x,f.z,x,z);return r&&[r[0],r[1]]};f.burstT=.28+R()*.30;f.goal=null;if(gone){f.goal=this.way(f.x,f.z,HOME[0],HOME[1])?[HOME[0],HOME[1]]:path(HOME[0],HOME[1])||[HOME[0],HOME[1]];f.burstT=1.2;return}
   if(!this.way(f.x,f.z,p.x,p.z)||d>8||low){f.goal=path(p.x,p.z);if(f.goal)return}
@@ -134,9 +134,9 @@ export class Mind extends Foe{
 
  /* ---- what it tells of itself ---- */
  heard(e){const f=this.f;if(!f)return;const n=e.name,q=e.position,at=q?[q.x,q.z]:[f.x,f.z];
-  if(n==='tap'){this.snd.cue('tap',{at,g:(.8+(e.n-1)*.14)*1.35,pick:(e.n-1)%5,vary:.01});this.note('tap',{n:e.n});this.showTap(e.n,q)}
+  if(n==='tap'){this.snd.cue('tap',{at,g:(.8+(e.n-1)*.14)*2.16,pick:(e.n-1)%5,vary:.01});this.note('tap',{n:e.n});this.showTap(e.n,q)}
   else if(n==='foot_down'){this.snd.cue('step',{at,g:e.strength});this.showFoot(q,e.strength)}
-  else if(n==='stands_up'){this.snd.cue('tap',{g:1.1});this.splash(8);this.beat=.8}
+  else if(n==='stands_up'){this.snd.cue('tap',{g:1.76});this.splash(8);this.beat=.8}
   else if(n==='squeezes'){this.beat=1;this.jolt(Math.sin(f.face),Math.cos(f.face),3.5);this.fx.cam.shake=Math.max(this.fx.cam.shake,.42)}
   else if(n==='pulls'){this.snd.cue('pull');this.jolt(Math.sin(f.face),Math.cos(f.face),5)}
   else if(n==='tugs'){const i=e.t>.6?1:0;this.snd.cue('pull',{g:.75+i*.2,pick:i});this.snd.cue('slosh',{g:.7});this.beat=.7;this.eachNail(q=>this.nailchips(q,3));this.fx.cam.shake=Math.max(this.fx.cam.shake,.25*this.near())}
@@ -197,6 +197,6 @@ export class Mind extends Foe{
 
 /* ---- its sounds: nails on wet stone, flesh, glass that is touched and never rings, what slops in it. The takes, their loudness and pitch are what the painted game plays; only the taps and the snap of the eye are louder (1.35), over this storm ---- */
 export class Sound extends FightSound{
- constructor(ear){super(ear,{dir:'',list:Object.fromEntries(Object.entries({step:6,tap:5,clink:3,hit:3,slosh:3,shut:1,leap:2,clamp:2,pull:2,smash:1,curl:1}).map(([k,n])=>['hand/hand'+k,n]))})}
+ constructor(ear){super(ear,{dir:'',list:Object.fromEntries(Object.entries({step:6,tap:5,clink:3,hit:3,slosh:3,shut:3,leap:2,clamp:2,pull:2,smash:1,curl:1}).map(([k,n])=>['hand/hand'+k,n]))})}
  cue(n,o={}){const f=window.FIGHT?.f;return this.play('hand/hand'+n,{at:f?[f.x,f.z]:null,w:.10,far:11,...o})}
 }

@@ -1,5 +1,7 @@
 # Sound credits: the fights
 
+**`crit0-2` and `hand/handshut0-2` are cut by `tools/vista/sound/more/more.py`** (CC0, the table is in `more/CREDITS.md`); the ding and the pop they replaced are in `old/`. **`lady/` (pour, turn, drag, wind, crack, rush, waltz, shat, shed, fall) and the `*-flesh` of `shore/` are real recordings**, made by `tools/vista/sound/real/real.py`: see the README.md in each folder. What is said about those files below is about the ones in `old/`.
+
 **After the first listening these were made anew, from other recordings, by Marek for Project Blessed** (CC0, table at the end; recipe `tools/vista/sound/fight/build_fight.py`): `fallen0`, `raise0-2`, `clank0-4`, `dent0-4`, `wheel/strain0-2`, `wheel/stud0-5`, `wheel/small*`, `hand/handslosh0-2`, `hand/handhit0-2`, `hand/handclink0-2`, `hand/handsmash0`, `door/hinge0-2`, `door/light_out0`, `crow/crowopen0-1`, `crow/crowhit0-2`, `crow/wings0-3`, and everything in `weapon/`. In `door/gate0-1` the first third of a second is still the old file (Kenney, CC0), the rest is new. What stood there before is kept in `tools/vista/sound/fight/old/`. The new sounds that nothing plays yet are listed in `WIRING.md`.
 
 What follows is about all the other files, which are as they were.
