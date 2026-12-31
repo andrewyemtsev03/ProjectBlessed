@@ -4,6 +4,15 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 
 | file | made of |
 |---|---|
+| ladystep0.wav | fs_370715, jv_flower, jv_heavystone, jv_rockdirt, jv_spillconc |
+| ladystep1.wav | fs_370715, jv_flower, jv_heavystone, jv_rockdirt, jv_spillconc |
+| ladystep2.wav | fs_370715, jv_flower, jv_heavystone, jv_rockdirt, jv_spillconc |
+| ladystep3.wav | fs_370715, jv_flower, jv_heavystone, jv_rockdirt, jv_spillconc |
+| ladystep4.wav | fs_370715, jv_flower, jv_heavystone, jv_rockdirt, jv_spillconc |
+| ladystep5.wav | fs_370715, jv_flower, jv_heavystone, jv_rockdirt, jv_spillconc |
+| ladyglint0.wav | fs_370715, fs_475443, g_big, g_sm2, g_small, jv_clothes1 |
+| ladyglint1.wav | fs_370715, fs_475443, g_big, g_sm2, g_small, jv_clothes1 |
+| ladyglint2.wav | fs_370715, fs_475443, g_big, g_sm2, g_small, jv_clothes2 |
 | ladypour0.wav | fs_475443, jv_pourtub, jv_spillconc |
 | ladypour1.wav | fs_475443, jv_pourtub, jv_spillconc |
 | ladypour2.wav | fs_475443, jv_pourtub, jv_spillconc |
@@ -59,4 +68,5 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | jv_heavystone | [ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac](https://archive.org/details/SSE_Library_ROCKS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_panedull | [GLASCrsh_Large pane of glass breaks; dull; sweetener_CS_USC.flac](https://archive.org/details/SSE_Library_GLASS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_pourtub | [R27-10-Water Pours into Tub.flac](https://archive.org/details/Red_Library_Water_2), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
+| jv_rockdirt | [DIRTMvmt_Falling rock & dirt debris_CS_USC.flac](https://archive.org/details/SSE_Library_DIRT_SAND), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_spillconc | [WATRPour-Samsung Galaxy Smartphone, MCU_Spilled On Concrete_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water), by Nicholas A. Judy, CC0 |

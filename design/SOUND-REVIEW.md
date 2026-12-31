@@ -6,8 +6,11 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 
 | group | state |
 |---|---|
-| 1 with the bug and the timing notes | made, waits for her ears |
-| 2 to 5 | open |
+| 1 with the bug and the timing notes | heard and kept: all ten Lady sounds (`ladyrush` is right, do not raise it further), `handshut`, `ui_close`, the Stomp's slam (take 3 best), `crit` but take 4 |
+| 1, her corrections | heard and kept: `crit4` a deeper fracture without the hollow wood; `card_turn` the old rustle again without the 180 ms in front of it; `ladystep0-5` wet stone and loose grit instead of the hollow ring; `ladyglint0-2` without the squeak; in `js/tell-mix.js` the Bellwraith's row halved (3/12 to 1.5/6 dB) and his own bells never dip |
+| 2, the voices | heard, culled, partly to be redone ("Second verdict on the voices" below): `tyrant-roar`, `tyrant-growl`, `club-groan`, `club-grunt`, `club-die`, `scream_*`, `die_*`, `last*` |
+| 3, chest and haul | heard and kept, all of it (`haul` "excellent"). Somebody did speak in the chest: `mg_saddle` begins with the recordist reading out his number |
+| 4 and 5 | open |
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
 
@@ -27,6 +30,8 @@ Wanted: a large window breaking, fragments slipping against each other, single s
 
 - `fight/chest/gear0`, `strain0`, `hands0` SOUND LIKE SOMEBODY SPEAKING. `tools/vista/sound/chest/build_hero.py` cuts them, and the knee, from `mg_saddle` ~0.55–1.35 s: discard those cuts. Wanted: leather harness bending, glove gripping iron, loaded strap creaking, wooden hinge resisting.
 - Bellwraith `fight/haul0-2`: a comic squeaky hinge whistle. Wanted: heavy iron chain tightening, links settling under load, rusty iron dragged over iron. Metal only.
+
+To throw a take out: in `tools/vista/sound/real/real.py` put the takes that stay into `LIST` in place of the count (`[0, 2, 3]`), run it for that sound (kept takes come out byte for byte the same, files are renumbered, `sounds.json` is written), and lower the count (`LIST` in `js/tyrant-snd.js`, `js/clubtail-snd.js`; `snd/fight/serpent/sounds.json` for the serpent, any number of takes, in any order; `js/fight-bellwraith.js`, `js/fight-lady.js`, `js/hero-open.js`).
 
 ## Group 4: weapons, roll, hook
 
@@ -55,9 +60,44 @@ The Stomp's slam never played: it was registered as `tread`, the name of his foo
 
 Timing (both done): `ui_close` clicked ~150 ms after its start; `card_turn` peaked at 200–220 ms, where the landing is.
 
-## To be judged by ear: js/tell-mix.js
+## js/tell-mix.js
 
-Clips `mix-<bellwraith|hand|crow|stalker>-off.wav` and `-on.wav`. Juno's worries: the Hand fight may pump, the Bellwraith's own bells may dip too plainly, the Scythecrow's warning may be too loud (+10 dB).
+Heard: the Hand, the Scythecrow and the stalker stay as they are, not deeper. The Bellwraith dipped too deep, his bronze was gone under later warnings: halved, and kept so: do not deepen it again. If his pull must be clearer, bring the first metallic movement of the chain itself forward.
+
+The first round: Clips `mix-<bellwraith|hand|crow|stalker>-off.wav` and `-on.wav`. Juno's worries: the Hand fight may pump, the Bellwraith's own bells may dip too plainly, the Scythecrow's warning may be too loud (+10 dB).
+
+## Second verdict on the voices (batch 2, 2027-01-01)
+
+Numbers are the file numbers of that batch, from 0. Files were renumbered after the cull.
+
+| sound | kept | out, and why |
+|---|---|---|
+| `crit4`, `card_turn0-2`, `ladystep0-5`, `ladyglint0-2`, `haul0-5`, chest `gear` `hands` `strain` `knee`, the halved ducking | all | no speech left in the chest; the chain "excellent" |
+| `tyrant-roar` ("there is a throat now", the biggest gain) | 0, 2, **3**, **7**, 9 | 1, 6 a recognisable big cat, then a separate breath; 4 a high chirp at the end; 5, 8 a second vocal attack, sounds assembled |
+| `tyrant-growl` | 0, 3, 4, **6**, **8** | 1, 5, 7, 9 a hollow reverberant moan, a closed room; 2 a steady low drone |
+| `club-groan` | 4, with the old 0-2 until redone | WORSE than the old wind: 0, 5 a buzzing horn; 1, 6, 8, 9 smooth descending sustained tones; 2, 7 two disconnected gestures; 3 an electronic resonating tail. In the mix "an engine starting and stopping between footsteps" |
+| `club-grunt` | 0, 1, 3, 5, 6, 8, 9 | 2, 7 a squeak; 4 a small dog |
+| `club-die` | none, the old one until redone | pitched, drone, horn, distant answering calls. To salvage: the growling part of 2, the exhausted air at the end of 3 |
+| `scream_ice` | 0, 1, **3**, 6 | a small identifiable animal call at the end |
+| `scream_fire` | 1, 3, 7 (a rough interrupted gargle) | 0, 2, 4, 5, 6 rev like an engine, worse than the old rumble |
+| `die_ice` | 0, 3, 6, 7, their glass a little lower | a familiar bark or cough, or split into little cries |
+| `die_fire` | none, the old one until redone | all eight "rocks falling into a hole" |
+| `last` | 0, 3 | an isolated hollow "woo" or bark after the main event |
+
+Bold: her references.
+
+**For every voice: one continuous gesture from one animal per take. No second attack, no tail from another recording, no room, nothing that settles on a pitch.**
+
+To redo:
+
+- Club-tail: NO moans. A large animal snorting, forcing air through its nostrils, chewing, coughing, expelling breath under effort; rough, irregular, without tone. The footfalls and plates carry the size, the voice only has to be alive. Its death: failing breath.
+- Fire head: a rough interrupted gargle, never a sustained buzz. Its death: the dying throat APART from the collapse, air escaping first, then the weight lands. In the mix the death at 16-20 s is all impact and crackle: the throat must carry the moment.
+- Last breath: progressively weaker, wetter, less controlled, ending in escaping air. No answering call.
+
+After that:
+
+- The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
+- Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour; (2) window glass, oak and straw impacts, different per weapon; (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware.
 
 ## Do not touch (she says these are good)
 
