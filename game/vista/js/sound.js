@@ -301,6 +301,7 @@ const PLACES = {
   ossuary: { dir: 'ossuary/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .25 }, fire: .15 },
   ringers: { dir: 'ringers/', keep: ['fire', 'fire_roar', 'fire_pop', 'step_stone'], wet: { fire_pop: .14, step_stone: .2 }, fire: .08 },
   court: { dir: 'court/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .02 }, fire: .02, open: true },
+  shore: { dir: 'court/', keep: ['fire', 'fire_roar', 'fire_pop'], more: ['choir/', /^(step|roll|slide|fall|rise|drag)_water/], wet: { fire_pop: .02, step_water: .03, step_water_run: .03, roll_water: .05, slide_water: .05, fall_water: .08, rise_water: .04, drag_water: .02 }, fire: .02, open: true },   // the sand of the court and, where he wades, the water of the choir
 };
 const MAX_VOICES = 30, FIRE_SLOTS = 4, SECTORS = 8;
 const LIFT = 4.5; // dB on everything: the one number to turn if the whole scene should be louder or quieter
@@ -316,7 +317,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   const field = where === 'field';
   const works = where === 'glassworks';
   const tomb = where === 'ossuary';
-  const court = where === 'court';
+  const court = where === 'court' || where === 'shore';
   const loft = where === 'ringers';
   const pit = inside && (field ? ground : works ? hall : tomb ? vault : court ? yard : loft ? gallery : chamber)(room || {});
 
@@ -337,7 +338,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     if (!r.ok) throw new Error('sounds.json ' + r.status);
     return r.json();
   });
-  const wanted = !inside ? list('') : Promise.all([list(''), inside.dir ? list(inside.dir) : []]).then(([a, b]) => [...a.filter(s => inside.keep.includes(s.group)), ...b.map(s => ({ ...s, file: inside.dir + s.file }))]);
+  const wanted = !inside ? list('') : Promise.all([list(''), inside.dir ? list(inside.dir) : [], inside.more ? list(inside.more[0]) : []]).then(([a, b, c]) => [...a.filter(s => inside.keep.includes(s.group)), ...b.map(s => ({ ...s, file: inside.dir + s.file })), ...c.filter(s => inside.more[1].test(s.group)).map(s => ({ ...s, file: inside.more[0] + s.file }))]);
   const files = wanted.then(list => Promise.all(list.map(async s => {
     try {
       const r = await fetch(root + s.file);
@@ -1069,7 +1070,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         else if (Math.random() < .2) play('drag_dry', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });
         return play(fresh ? (on === 'bone' ? 'step_bone_snap' : 'step_glass_crack') : TILES[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
       }
-      if (court) {
+      if (court && surface !== 'water') {
         const p = point(pos), fast = run ?? weight > 1.1, on = footing(surface, p), level = clamp(weight, 0, 1.5), slips = on === 'rubble' && breaks();
         if (Math.random() < .18) play('drag_court', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });
         return play(slips ? 'step_rubble_slip' : SANDS[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
@@ -1112,7 +1113,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         }
         return play(TUMULT[kind], { pos: p, level });
       }
-      if (court) {
+      if (court && where !== 'shore') {
         const on = footing(surface, point(pos)), name = (on === 'sand' ? SINK : SPRAWL)[kind]; if (!name) return null;
         const p = point(pos), level = clamp(weight, 0, 1.5), late = kind === 'rise' ? .4 : .01;
         if (kind !== 'drag' && on === 'rubble') play('step_rubble_slip', { pos: p, level: level * (kind === 'fall' ? 1.2 : .8), delay: late, rate: .88 });
