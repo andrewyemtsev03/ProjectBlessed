@@ -12,7 +12,7 @@
          shades: where a pillar makes him safe. It begins at x,z (the pillar), w metres to either side, runs away from the light along a, widens by `open` radians on either side (half as wide as w + d tan open after d metres), and never ends before he can go no further (far). It must be dark to its end, or he will not trust it: a pillar 3.3 m tall throws too short a shadow by itself
          half 1.2 the regard, .24 the glance (fan 1.1 while it warns), .36 the head
   tears  [{x,y,z, r:1.35, pool:.95, p, down, left}]   p 0..1: a tear is on its way there, .95 s; down: it lies there and burns whoever stands in the pool, left 1..0 over 3.4 s
-  panes  [{x,y,z, dx,dz, p, fly, left, r:.62}]        p 0..1: a pane hangs before her and points along dx,dz; fly: on its way, 9.5 m/s, left metres to go of 13
+  panes  [{x,y,z, dx,dz, p, fly, left, r:.62, tint}]  tint: the colour of its glass. p 0..1: a pane hangs before her and points along dx,dz; fly: on its way, 9.5 m/s, left metres to go of 13
   stones [{x,y,z, r:.82, up, wear, heat, used}]       pillars: up 0..1 how far out of the water, wear 0..1 (at 1 it falls), heat 0..1 her light on it, used: he stands in its shadow and it wears three times as fast
   sun    {x,y,z, R:11, strength, spread}              she is dead: the round window in the floor lights up, spread 0..1 from the middle out, strength 0..1 and out again within 11.5 s
   wake   {id, x,z, vx,vz, w, k, spin}                 something dragged through the water, w metres to either side: 'hero', 'lady' (her hem; spin: radians/s it turns)
@@ -181,6 +181,7 @@ export class Mind extends Foe{
   if(n==='crashes')this.crashed=e;
   else if(n==='glass_lights'){this.snd.cue('shed',{g:.9,r:.8});this.snd.cue('open',{g:.6,r:1.1,far:22});X.ripple({x:f.x,z:f.z,r:1,R:11,v:12,k:1});this.punch(.8)}
   else if(n==='step'){this.snd.cue('step',{at:[q.x,q.z],g:.85,far:15});X.splash({x:q.x,z:q.z,n:9,v:1.8,up:2.6});X.ripple({x:q.x,z:q.z,r:.25,R:2.2,v:5,k:.45});this.jolt(pn(),.6,2.4*this.near())}
+  else if(n==='sets')(this.toes??=[]).push([q.x,q.z,e.v]);/* her foot, set down again: shown in show(), after the rules have thrown their dice */
   else if(n==='tear'){this.snd.cue('tear',{g:.5,r:1.3});X.sparks({x:q.x,y:q.y+.3,z:q.z,n:5,up:3,T:.4});this.note('tear',{n:e.n})}
   else if(n==='tear_lands'){this.snd.cue('tear',{at:[q.x,q.z],g:1.1,far:13});X.sparks({x:q.x,y:f.y+.1,z:q.z,n:16,v:3.4,up:4.6,T:.55,k:1.6});X.ripple({x:q.x,z:q.z,r:.3,R:2.4,v:6,k:.55});X.steam({x:q.x,z:q.z,n:7,r:.7});X.splash({x:q.x,z:q.z,n:8,v:2,up:2.6});const p=this.pos,u=p.x-q.x,w=p.z-q.z,l=Math.hypot(u,w);if(l<W.weep.r&&!this.F.over)this.strike(W.weep.dmg,u,w,.6,{by:'tear'})}
   else if(n==='panes_loosen')this.snd.cue('shed',{g:.6,r:1.25});
@@ -202,7 +203,9 @@ export class Mind extends Foe{
   X.mark(S==='aim'&&!f.dead?{...at,face:b.beamYaw,half:W.rush.w,r:0,R:f.far,p:cl(f.st/f.T)}:null);
   X.gaze(G.strength>.01||G.warn>.03?{x:G.origin.x,y:G.origin.y,z:G.origin.z,yaw:G.yaw,half:G.half,near:G.near,bx:f.x,bz:f.z,range:G.range,strength:G.strength,warn:G.warn,fan:G.fan,detached:G.detached,colour:G.colour,hits:!!f.seen,shades:this.shades()}:null);
   X.tears(b.tears.map(t=>({x:t.to.x,y:t.to.y,z:t.to.z,r:W.weep.r,pool:.95,p:cl(t.t/t.T),down:!!t.down,left:t.down?cl(1-(t.t-t.T)/W.weep.pool):1})));
-  X.panes(b.shards.map(s=>({x:s.x,y:f.y+s.y,z:s.z,dx:s.dx,dz:s.dz,p:s.wait?s.h:1,fly:!s.wait,left:W.shed.far-s.l,r:.62})));
+  for(const [x,z,v] of this.toes?.splice(0)||[]){X.splash({x,z,n:4+Math.min(5,v),v:1.1+v*.15,up:1.5});X.ripple({x,z,r:.2,R:1.5,v:4,k:.28})}
+  /* what burns in the air leaves something behind it */if(dt>0)for(const t of b.tears)if(!t.down&&t.position&&!this.iced){const p=t.position,s=t.t/t.T;if(R()<dt*55)X.sparks({x:p.x,y:p.y,z:p.z,dx:t.velocity.x*.22,dy:(t.velocity.y-18*s/t.T)*.15,dz:t.velocity.z*.22,n:1,v:.5,up:.4,T:.45});if(R()<dt*16)X.dust({x:p.x,y:p.y,z:p.z,n:1,r:.05,h:.05,v:.15,up:.35,k:.55})}
+  X.panes(b.shards.map(s=>({x:s.x,y:f.y+s.y,z:s.z,dx:s.dx,dz:s.dz,p:s.wait?s.h:1,fly:!s.wait,left:W.shed.far-s.l,r:.62,tint:b.info.tints?.[s.cut]})));
   X.stones(stage.stones.filter(q=>q.up>0||q.state==='rubble').map(q=>({x:q.x,y:q.y??f.y,z:q.z,r:q.r,up:q.state==='rubble'?0:q.up,wear:q.wear,heat:q.heat,used:q===f.shelter})));
   X.sun(b.sun.strength>0?{x:this.O.C[0],y:this.arena.y(...this.O.C)??f.y,z:this.O.C[1],R:ARENA.R,strength:b.sun.strength,spread:b.sun.spread}:null);if(dt<=0)return;
   // the water
