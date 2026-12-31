@@ -1,0 +1,10 @@
+// A BLADE GOES IN AND COMES OUT AGAIN: sword, dagger and Thorn-iron in living bodies. Files snd/fight/shore/<weapon>-<what>N.wav, cut from recordings by tools/vista/sound/real/real.py. How a hit looks on the same bodies: MADE in gpu/hit-fx.js
+//   flesh  small and wet (runners, stalkers, flyers, the serpent's open mouth)      hide  as thick as a thumb: it resists, then tears (the Tyrant, the Club-tail behind its plates, the Sting-Tailed Beast, the serpent's scales)      horn  the edge does not go in (the Club-tail's plates, the beast's tail)
+//   out    drawn out again: said once a stroke, for the first body it was in, when the blow has let go of time (weapons-fight.js: after) and the blade has moved on. Horn lets nothing in, so nothing comes out
+// A torch has flesh and horn only; who asks it for hide gets flesh. A gun strikes as heavy as the Thorn-iron and draws nothing out
+export const FLESH={'dagger-flesh':10,'sword-flesh':10,'torch-flesh':4,'thorn-flesh':10},HIDE={'dagger-hide':10,'sword-hide':10,'thorn-hide':10},HORN={'dagger-horn':10,'sword-horn':10,'torch-horn':4,'thorn-horn':10},OUT={'dagger-out':10,'sword-out':10,'thorn-out':10},SLIP={dagger:.03,sword:.05,thorn:.08};
+// is it a weapon that strikes just now, and not a relic or the storm? Then the body's own sound steps back behind the blade's
+export const bladed=(k=globalThis.ARMS?.meets)=>k==='dagger'||k==='sword'||k==='thorn';
+// S: the fight's sound, at: [x,z]. false: nothing of the kind is there, the body has to say it by itself
+export function into(S,at,on,{g=.85,r=1,dies=false}={}){const A=globalThis.ARMS,gun=A?.meets==='pistol',k=gun?'thorn':A?.meets,n=A?.nth||0,name=k&&[on,'flesh'].map(q=>k+'-'+q).find(q=>S.list[q]);if(!name)return false;/* one shot is one blow to the ear, however many it meets */if(gun&&n)return true;
+ S.play(name,{at,g:(dies?g*1.18:g)*(n?.5:1),r,wait:.022*Math.min(4,n),far:11,w:.07,vary:.05});if(!n&&!gun&&on!=='horn'&&S.list[k+'-out'])A.draws=(late=0)=>S.play(k+'-out',{at,g,r,wait:SLIP[k]+late,far:9,w:.05,vary:.06});return true}

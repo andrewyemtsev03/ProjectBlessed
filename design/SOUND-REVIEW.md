@@ -170,6 +170,20 @@ One recording of one animal per take, slowed, one gesture, nothing from another 
 
 Behind every blow of the fight the same words fall at the same moment as before: only files and the number of takes have changed.
 
+### Fifth batch: blades going in and coming out (waits for her ears)
+
+Her word on the old ones: "a fist striking a bag; the sword lacks penetration and resistance". Ten takes of each, no synthesis, no metal that rings, as loud as what they replace. Wired: `js/blade-snd.js`, [shore/SOUNDS.md](shore/SOUNDS.md) "Blades". The letters are what lies in every take; the number of the take picks which cut.
+
+| sound | dagger | sword | Thorn-iron |
+|---|---|---|---|
+| all | quick, wet, .05-.09 s | a cut that is held against, .08-.18 s | the lowest and slowest, .14-.28 s |
+| `flesh` | knife through a rind; melon; wet cloth late | the same rind lower, then a melon, cabbage or pepper the knife is PUSHED through, grown to .075 s; broad blade in melon | the cleaver in melon at half speed; pushed through for .11 s; a bone; wet cloth |
+| `hide` | rind lower, a rip, no water | rip of thick cloth from .012 s, pushed through until .09 s | cleaver, a slow rip, pushed until .13 s, a bone |
+| `horn` | a nut shell, a tick on hard wood, a skid | a blade on hard wood, a shell, a splinter, slides off | the same at half speed, an axe in wood, a piece falls off |
+| `out` | a short wet pull | the same, longer | torn free, and a dull close behind it |
+
+The pushed cut of `sword-flesh`, by take (the other sets begin further on in the same row): 0, 5 `fs_752214`; 1, 4, 8 `fs_760374`; 2, 7 `fs_594781`; 3 `fs_737310`; 6, 9 `fs_737308`. The pull of `out`: 2 `fs_411742`; 4 `fs_635049`; 5 `fs_637641`; the others `fs_635045`. The rip of `hide`: 0-7 `fs_411683`, 8, 9 `fs_704771` (Thorn-iron: 5, 6). What made what, file by file: `tools/vista/sound/real/used.json`.
+
 To redo (done, but for "After that"):
 
 - Club-tail: NO moans. A large animal snorting, forcing air through its nostrils, chewing, coughing, expelling breath under effort; rough, irregular, without tone. The footfalls and plates carry the size, the voice only has to be alive. Its death: failing breath.
@@ -179,7 +193,7 @@ To redo (done, but for "After that"):
 After that:
 
 - (Done, fourth batch.) The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
-- Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour; (2) window glass, oak and straw impacts, different per weapon; (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware.
+- Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (built, fifth batch, waits for her); (2) window glass, oak and straw impacts, different per weapon; (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware.
 
 ## Do not touch (she says these are good)
 
