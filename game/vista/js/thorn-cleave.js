@@ -241,6 +241,24 @@ export class ThornCleave{
   }
   g.puff(heel.x,heel.y,heel.z,-x*2,1,-z*2,.55,.21+.11*k,.42);
  }
+ // What an ordinary swing throws off: a few embers along the way of the thorns,
+ // thrown on by the swing itself and burnt out as it ends.
+ embers(n,b,t,k){
+  const F=this.A.F,R=Math.random,w=this.wake;
+  this.wake={n,t};
+  if(w?.n!==n||F.stop>0||!(F.raw>0))return;
+  const d=t.map((v,i)=>v-w.t[i]),l=Math.hypot(...d);
+  if(l<.02||l>2.5)return;
+  const speed=Math.min(6.5,l/F.raw*.42)/l;
+  this.owed=Math.min(14,(this.owed||0)+l*13*k);
+  while(this.owed>=1){
+   this.owed--;
+   const u=R(),q=.46+.50*R();
+   const at=t.map((v,i)=>b[i]+(v-d[i]*u-b[i])*q),j=()=>(R()-.5)*1.7;
+   F.fx.g.bit(at[0],at[1],at[2],d[0]*speed*q+j(),d[1]*speed*q+.5+j(),d[2]*speed*q+j(),
+    .16+.28*R(),.008+.012*R()*R(),1.3,1.6+.8*R());
+  }
+ }
  // Flecks leave the outer edge tangentially. Space them along the solver's
  // actual arc so a faster downswing doesn't leave gaps in the spray.
  shed(n,sweep){
