@@ -1,0 +1,35 @@
+// Our Lady played as a player plays her: gpu-fight.html?demo=1&enemy=lady in the page's own time, real keys, the real mouse button, and the eyes and hands of a person: what happens is noticed a quarter of a second late.
+//   node tools/vista/lady/play.mjs --out dir [--weapon longsword|pistol] [--phase 1|2|3: begin there] [--hp 300: this much is left of that phase] [--secs 50] [--size 1920x1080] [--keep 6: every so manieth picture is kept] [--over dir: files there, vista/.., are played instead of these]
+// A whole fight is longer than one browser may stay open, so it is played phase by phase. Writes the pictures the player saw (NNN-seconds-state.jpg) and play.json: every blow, burn and hurt with its second.
+import {open} from '../gpu/lib.mjs';import {mkdirSync,existsSync,readFileSync,writeFileSync} from 'node:fs';
+const A=process.argv.slice(2),o={weapon:'longsword',secs:50,size:'1920x1080',keep:6,out:'.',phase:1};for(let i=0;i<A.length;i+=2)o[A[i].slice(2)]=A[i+1];mkdirSync(o.out,{recursive:true});
+const g=await open({page:null,size:o.size,limit:88,before:async p=>{if(o.over)await p.route('**/vista/**',q=>{const f=o.over+decodeURIComponent(new URL(q.request().url()).pathname);return existsSync(f)&&/\.(js|wgsl)$/.test(f)?q.fulfill({body:readFileSync(f),contentType:f.endsWith('js')?'text/javascript':'text/plain'}):q.continue()})}}),p=g.p,beat=setInterval(()=>process.emit('director:test-active'),4000),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const down=new Set(),keys=async w=>{for(const k of ['KeyW','KeyA','KeyS','KeyD'])if(w.includes(k)!==down.has(k)){if(down.has(k)){down.delete(k);await p.keyboard.up(k)}else{down.add(k);await p.keyboard.down(k)}}};
+try{const T=Date.now();await p.goto(g.url+'gpu-fight.html?demo=1&enemy=lady');await p.waitForFunction(()=>window.FIGHT?.ready&&window.ARMS?.bag?.restored||document.querySelector('#load.bad'),null,{timeout:60000});await wait(1200);
+ console.log('ready',Date.now()-T,await p.evaluate(async([w,ph,hp])=>{const B=ARMS.bag;let e='';for(let i=0;i<50;i++){if(ARMS.hands.r.thing?.id===w)break;const c=B.cells().findIndex(t=>t?.id===w);if(c>=0)e=B.equip(c,'r').why||'';await new Promise(r=>setTimeout(r,100))}
+  const F=FIGHT,M=F.him,b=M.body;if(ph>1){F.reset([0,7.5,Math.PI]);const f=F.f;M.raise(.5);f.phase=ph;f.hp=1200*(4-ph);b.setPhase(ph);M.enterState('stand')}if(hp)F.f.hp=1200*(3-ph)+hp;return[ARMS.hands.r.thing?.id,ARMS.hands.l.thing?.id,e].join(' ')},[o.weapon,+o.phase,+o.hp||0]));
+ const c=await p.context().newCDPSession(p),pics=[];let n=0,S=null;c.on('Page.screencastFrame',f=>{c.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{});if(n++%+o.keep===0&&S)pics.push([S.t,S.s,S.ph,f.data])});await c.send('Page.startScreencast',{format:'jpeg',quality:82,everyNthFrame:1});
+ const see=()=>p.evaluate(()=>{const F=FIGHT,f=F.f,b=F.him.body,G=b.gaze,P=F.pos,c=VISTA.rig.cam,v=new VISTA.THREE.Vector3(f.x,f.y+1.3,f.z).project(c),e=c.matrixWorld.elements,l=Math.hypot(e[0],e[2])||1;return{t:+F.clock.toFixed(2),s:f.state,st:f.st,q:f.st/f.T,ph:f.phase,hp:f.hp,me:F.hp,my:F.state,px:P.x,pz:P.z,x:f.x-P.x,z:f.z-P.z,yaw:b.beamYaw,g:{on:G.strength,warn:G.warn,x:G.origin.x,z:G.origin.z,yaw:G.yaw,half:G.half,free:G.detached},stones:F.him.standing().filter(p=>p.up>.6).map(p=>[p.x,p.z]),tears:b.tears.map(t=>[t.to.x,t.to.z,t.down?1:t.t/t.T]),panes:b.shards.filter(s=>!s.wait).map(s=>Math.hypot(s.x-P.x,s.z-P.z)),at:[(v.x*.5+.5)*innerWidth,(.5-v.y*.5)*innerHeight],r:[e[0]/l,e[2]/l],over:!!F.over,fallen:F.fallen||0,gun:ARMS.hands.r.thing?.readyAt>ARMS.hands.clock}});
+ const turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),gun=o.weapon==='pistol',far=gun?4.4:3.1;let click=0,roll=0,end=0,died=0,past=[],side=1;const t0=Date.now();
+ while(Date.now()-t0<o.secs*1000&&Date.now()-T<76000){S=await see();const now=Date.now();past.push([now,S]);while(past.length>2&&past[1][0]<now-230)past.shift();const q=past[0][1]/* what he knows by now */,d=Math.hypot(S.x,S.z)||1,to=[S.x/d,S.z/d];
+  if(S.over){end||=now;await keys([]);if(now-end>13500)break;await wait(60);continue}
+  if(S.fallen){died||=now;await keys([]);await wait(60);continue}
+  let go=null,hit=false,dodge=false;const G=q.g,lit=G.on>.05||G.warn>.05,off=Math.abs(turn(Math.atan2(S.px-G.x,S.pz-G.z),G.yaw))-G.half,hide=(q.s==='raise'||q.s==='blaze')||q.s==='seat'&&q.st>.5||G.free&&lit&&off<.45;
+  if(hide&&S.stones.length){/* the stone he reaches first, and behind it as seen from her eyes */const B=S.stones.map(([x,z])=>{const l=Math.hypot(x-G.x,z-G.z)||1,X=x+(x-G.x)/l*1.55,Z=z+(z-G.z)/l*1.55;return[X-S.px,Z-S.pz,Math.hypot(X-S.px,Z-S.pz)]}).sort((a,b)=>a[2]-b[2])[0];if(B[2]>.28)go=[B[0]/B[2],B[1]/B[2]]}
+  else if(q.s==='coil'){if(d<4.9)go=[-to[0],-to[1]];if(d<4.3&&q.q>.75)dodge=true}
+  else if(q.s==='turn'||q.s==='waltz'){if(d<5)go=[-to[0],-to[1]];if(q.s==='waltz'&&d<3.6)dodge=true}
+  else if(q.s==='aim'){if(q.q<.3)side=Math.random()<.5?-1:1;go=[to[1]*side,-to[0]*side];if(q.q>.9)dodge=true}
+  else if(q.s==='rush'){go=[to[1]*side,-to[0]*side];if(d<7)dodge=true}
+  else if(q.s==='glint'||q.s==='glance'){go=[to[1]*side,-to[0]*side];if(q.s==='glance')dodge=true}
+  else if(q.s==='break'&&d<6.4)go=[-to[0],-to[1]];
+  else if(q.s==='weep'&&d>far)go=[to[0]*.7+to[1]*.7,to[1]*.7-to[0]*.7];
+  else if(d>far)go=to;
+  if(S.panes.some(w=>w<1.7)){dodge=true;go=to}
+  if(!go||q.s==='weep')for(const [x,z] of S.tears){const X=S.px-x,Z=S.pz-z,l=Math.hypot(X,Z)||.1;if(l<1.6){go=[X/l,Z/l];break}}
+  if(d<far+.6&&!hide&&['stand','walk','reel','brake','spent','stagger','weep','loosen','release','sleep'].includes(q.s))hit=true;if(gun&&(S.gun||S.me<=25))hit=false;if(hide&&gun&&!lit)hit=false;
+  if(go){const x=go[0]*S.r[0]+go[1]*S.r[1],y=go[1]*S.r[0]-go[0]*S.r[1],k=[];if(x>.38)k.push('KeyD');if(x<-.38)k.push('KeyA');if(y>.38)k.push('KeyS');if(y<-.38)k.push('KeyW');await keys(k)}else await keys([]);
+  await p.mouse.move(...S.at.map((v,i)=>Math.max(5,Math.min(i?1075:1915,v+(Math.random()-.5)*16))));
+  if(dodge&&now-roll>800){roll=now;await p.keyboard.press('Space',{delay:40})}else if(hit&&S.my!=='dodge'&&now-click>(gun?420:330)+Math.random()*90){click=now;await p.mouse.down({button:'right'});await wait(45);await p.mouse.up({button:'right'})}
+  await wait(25)}
+ await keys([]);await c.send('Page.stopScreencast').catch(()=>{});const log=await p.evaluate(()=>FIGHT.log),fin=await see();pics.forEach(([t,s,i,b],k)=>writeFileSync(`${o.out}/${String(k).padStart(3,'0')}-${t.toFixed(2)}-${s}${i||''}.jpg`,Buffer.from(b,'base64')));writeFileSync(o.out+'/play.json',JSON.stringify(log));const N=k=>log.filter(l=>l.k===k);console.log(JSON.stringify({pictures:pics.length,of:n,secs:(Date.now()-t0)/1e3,hers:fin.hp,phase:fin.ph,mine:fin.me,over:fin.over,died:!!died,did:N('does').map(l=>l.what).join(' '),struck:N('bite').length,hurt:N('hit').map(l=>l.by).join(' '),burns:N('burn').length,crash:N('crash').length,said:g.said.length}),g.said.slice(0,3).join(' | ').slice(0,300));
+}catch(e){console.log('FAIL',String(e.message).slice(0,600))}finally{clearInterval(beat);await g.end()}process.exit(0);
