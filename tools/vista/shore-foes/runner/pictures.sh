@@ -1,0 +1,6 @@
+#!/bin/sh
+# the three pictures of the runner: sh pictures.sh outfolder   (HERO_MODULES, NODE_PATH as for every browser test here)
+cd "$(dirname "$0")/.."; case "$2" in
+pack) node stage.mjs "$1" --n 12 "pack:hero(0,0,20);[[-1.9,1.5,130,'feed'],[1.7,-1.2,-60,'scream'],[2.6,.6,-100,'stride'],[-2.7,-.4,80,'stride'],[.6,2.6,170,'rest'],[-1.0,-2.5,20,'swing'],[3.9,-1.4,-75,'rest'],[-4.2,1.6,95,'stride'],[2.4,2.7,-140,'feed'],[-3.4,-2.6,50,'rest'],[4.7,1.9,-110,'stride'],[1.2,-3.5,-20,'scream']].forEach(([x,z,y,p],i)=>{pose(A[i],p);put(A[i],x*1.22,z*1.22,y)});game();await run(3);pose(A[5],'guard');const h=top_(A[5]);put(A[5],-1.22,-3.05,20);return[h,A[0].length,A[0].height,...A.map(own)]" "far:A.forEach(b=>b.far(true))";;
+*) node stage.mjs "$1" "close:hero(-1.3,-1.1,30);pose(A[0],{Neck:[-10,0,0],Neck2:[4,6,0],Neck3:[4,8,0],Head:[4,10,4],Jaw:[9,0,0],Tail2:[0,8,0],Tail3:[0,8,0],Tail4:[0,8,0],LeftUpLeg:[-7,0,0],LeftToeBase:[7,0,0],RightUpLeg:[4,0,0],RightToeBase:[-4,0,0]});put(A[0],0,0,62);cam([2.1,1.2,2.2],[.16,.62,.1],36)" "head:cam([1.75,1.0,1.15],[.80,.86,.42],19)" "feed:hero(-2,-1.4,40);pose(A[0],'feed');put(A[0],0,0,90);cam([.4,1.3,3.6],[.1,.42,0],36)" "scream:pose(A[0],'scream');put(A[0],0,0,90)" "swing:pose(A[0],'swing');put(A[0],0,0,60);cam([.4,2.2,3.2],[.1,.42,0],36)" "stride:pose(A[0],'stride');put(A[0],0,0,90);cam([.4,1.3,3.6],[.1,.42,0],36)";;
+esac

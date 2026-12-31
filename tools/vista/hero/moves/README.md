@@ -37,12 +37,13 @@ A blow that comes right after one of the other hand is that weapon's follow-up, 
 |---|---|
 | sword, then gun | `gun_drop`: leaps over the first of them toward the pointer (1.6 to 3 m) and fires straight down; the fire runs out to all sides, x1.5 |
 | gun, then sword | `sword_lance`: in after his own fire, low along the ground behind the point, through all who stood in the way of the shot (2.4 to 4.8 m), and out with a cut to the side, x1.7; the gun is loaded again .45 s after it begins |
-| sword, then sword | `sword_wheel`: a step and a turn off the ground, once round with both blades out, all around him, x1.4 |
 | sword, then dagger | `dagger_needles`: one long step inside their guard, three quick stabs a tenth of a second apart and, after a breath, a lunge (x.62 each, x1.3 the last) that goes up to 1 m farther after whoever the three have thrown back and runs through all in line up to 2.5 m ahead; he may walk under it |
 | dagger, then sword | `sword_ebb`: one step in, then a long low leap back (2.4 m) while the sword sweeps the ground he gives up, everybody it goes by, x1.5 |
 | dagger, then gun | `gun_gut`: the dagger's fist hooks round behind the first of them, the bell goes in under the ribs and goes off with nothing between: a narrow, deep fan, x1.6; the kick sets him down 1.25 m farther back |
 | gun, then dagger | `dagger_flood`: low through all of them behind the point (2.6 to 6.2 m), only a hair of light on each as he goes by; he stands still behind them, flicks the blade, and .62 s after it began everybody he has passed is struck at once, x3.4 (and whoever stands within 1.35 m ahead of him); the gun is loaded again .45 s after it begins. Has the shot killed whoever stood on his line, the dash turns (66 degrees at most) to those who are left within its 6.2 m; with somebody big before him never |
 | two daggers, left, right, left, right ... | since 31 Dec 2026 no two-press special but a chain without end (`js/hero-flow.js`, numbers in `FLOW`): `flow_rise`, `flow_fall`, `flow_whirl` (4th), `flow_sweep`, and from the 8th on every 4th `flow_storm`. Every link up to the 12th is quicker, wider and harder; `dagger_shears` and `dagger_fangs` are asleep. A clip of the chain is made with `joins:true` and `after`: it starts where the one before it ends, arm for arm |
+| two swords, left, right, left, right ... | the same chain, slower and heavier: `hew_fall`, `hew_rise`, `hew_cleave` (4th), `hew_wide`, and from the 8th on every 4th `hew_fell`. `FLOWS.sword.own` holds its numbers; `sword_wheel` is asleep, its turn in the air is in the fell |
+| both buttons within .05 s in a running chain of two of a kind | the flourish of that place at once, x1.3 (`FLOW.together`, `FLOW.call`), and the chain is spent: the next click is a plain blow |
 | sword, then torch | `torch_pyre`: the head goes down to the snow behind him and is scooped up through them; a wall of fire stands up before him. x1.9, the fire 2.5 m, 46 degrees to either side, x.85 to x.6 of that |
 | torch, then sword | `sword_brand`: he draws the blade through the torch's flame and cuts backhand, all the way round, with it burning. x1.3 and it sets them alight for 2 s |
 | dagger, then torch | `torch_stoke`: a low lunge, the head rammed in under the ribs; the fire comes out at their backs, 3 m, 26 degrees to either side. x2.3 |
@@ -82,8 +83,8 @@ A new pair is a line in `MOVES`, one in `NEXT`, its keys in `combo-keys.mjs` (`g
 | `pair-film.mjs` | `<folder after> [<folder before>] [--film "dead-mill ..."]`: those as one sheet and one film |
 | `pair-check.mjs` | every move of both buttons, both blows, guard and answer, broken off by cast, roll and wound at every moment, without a browser |
 | `pair-real.mjs` | all sixteen pairings with the browser's own two mouse buttons |
-| `flow-check.mjs` | `[part of a case's name, "l walks" .. or end]`: the chain of two of a kind, 16 clicks, broken off in every link, without a browser. The six parts and `end` side by side: a minute and a half |
-| `flow-real.mjs` | `[--l, --r, --rest]`: the same with the browser's own mouse, at four paces |
-| `flow-boss.mjs` | `[--l, --r] [--way]`: on the serpent's stunned heads |
+| `flow-check.mjs` | env WEAPON=longsword for two swords. `[part of a case's name, "l walks" .. or end]`: the chain of two of a kind, 16 clicks, broken off in every link, without a browser. The six parts and `end` side by side: a minute and a half |
+| `flow-real.mjs` | `[--weapon longsword] [--l, --r, --rest]`: the same with the browser's own mouse, at four paces |
+| `flow-boss.mjs` | `[--weapon longsword] [--l, --r] [--way]`: on the serpent's stunned heads |
 | `flow-look.mjs` | `<picture.jpg>`: how hot the blades are at links 1, 4, 7, 10, 13 and after |
-| `flow-film.mjs` | `<folder> <dead or serpent> [seconds]`, then `<folder> --join`: film and sheet from the game camera |
+| `flow-film.mjs` | `<folder> <dead or serpent> [seconds] [--weapon longsword --gap .3]`, then `<folder> --join`: film and sheet from the game camera |

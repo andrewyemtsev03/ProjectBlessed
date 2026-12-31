@@ -44,6 +44,18 @@ Each submitted ONCE, HD v3.5, detailed geometry, 4K texture, PBR, delight. Do no
 - Looking at it: tools/vista/weapons/harvester/carry.mjs plays it with real keys and measures how near the iron comes to head, trunk, legs, cape and ground; poses.mjs draws those pictures in a bright room.
 - `boss.mjs <enemy>`: Death against a boss in its real fight. `look.mjs --hold s`, `film.mjs` plan `r@.4~1.75` keep the button down.
 
+## NOW: only his scythe, in shadow (the owner's choice, 31 December: "just make the big scythe in shadow")
+No body at all. What was written below about hood, skull, bank and figure is history; the noise, the chessboard, the streaks' order and `rect` still hold.
+- harvest-death.wgsl `shape`: haft and blade in the plane of the swing, 1 = from the hero to its point (HOOK, HEAD also in harvester-spirit.js: `along`). Black, a thin violet edge, a veil of shadow behind it. harvest-now.wgsl: what the shaders know. harvest-over.wgsl: laid over the finished picture (world.clear), with the ground dark under the sweep.
+- harvester-spirit.js: `pose` reckons the blade of the rules as before, `stands` what is seen of it. path.mjs proves the blade's way unchanged.
+- harvester-wisps.js: 45 streaks off the blade, 36 up from the ground into it while it gathers. harvester.js `drinks`: lanterns dip near it, dust is drawn up. No violet lamp under the sun (it was pink on the sand).
+### State, 31 December: finished
+- Seen in stills and film in the shrine and the Court: all three blows, the held turn, blows toward the eye. On the final files: test.mjs all good, exact.mjs PASS, path.mjs: the blade of the rules goes its old way (2 mm apart at most, at the start only).
+- Speed, on a quiet card (pairs.mjs: every held full turn has a stretch without the scythe beside it, and a stretch counts only if other programs took under 3 % of the card; shrine, 2560x1440, three runs of five turns each, old and new by turns). Medium: 113, 113, 111 pictures a second in the turn (before this look 99, 105, 108; no scythe on screen 119 to 126). High: 81, 93, 83 (before 66, 68, 81; no scythe 99 to 113). Another browser at 20 to 40 % of the card pulls the same turn down to 53 to 60: that made the low numbers measured earlier.
+- Rolling with it (`eased` in harvester.js): the shared solver for two arms does not come to an end in a roll and gave another answer in each picture (elbows half a metre). Now both arms are reckoned outright while he rolls and for CALM seconds after. Joints jump 34 m/s at most (rolls.mjs, was 88). Standing, going, turning and blows are the same to the last figure.
+- `lamp` in harvester-fx.js gives no light by day (it made the sand pink). `stands` keeps the bend of the blade clear of the real ground (`rim`); only what is seen, not the rules.
+- assets/harvester/skull.bin is removed: nothing loaded it. skull-far.py makes it again from skull.glb. To play a version older than this look, bake it first.
+
 ## Death as a spirit of living smoke (the owner's choice, 30 December: smoke alone)
 There is no switch any more. Order of drawing: ground bank and body into a picture of their own at the picture's inner size (`stand` in harvester-fx.js), that laid over the scene, then the streaks, then the fire of the swing.
 - harvest-noise.wgsl: the noise all of it is cut from, 128 cubed, worked out once at load. Heaps, small heaps, ropes (rounded backs, sharp creases), a smooth one.

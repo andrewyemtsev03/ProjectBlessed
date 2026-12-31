@@ -1,12 +1,15 @@
-# Mjolnir: handover, 31 December 2026
+# Mjolnir: lightning, both owed checks done, 31 December 2026
 
-**Done and proven.** The new lightning is merged (4f80fa2c). On that code `test.mjs`, `test.mjs without`, `boss.mjs scorpion`, `boss.mjs door` and `tools/check/check.mjs` passed. Looked at on Medium: shrine, Court, crypt. On High: shrine. Sheets in `stills/lightning/`.
+**Look on High, final code, stage 3:** Court, sundial, crypt; charge, blow, slam, catch. Holds in all three: `stills/lightning/high-court-sundial-crypt.jpg`.
 
-**Half done.** Nothing in the code. Two checks are owed:
-1. What it costs the graphics card, Medium and High: UNMEASURED, the card was busy at every try. Forced runs on a busy card are no result.
-2. A look at the Court, the crypt and the sundial on High with the final code. The High pictures of Court and crypt are from just before the last strengthening of the blows; the sundial was only seen on Medium, stage 1.
+**Cost, `cost.mjs`, 2560x1440, BENCH flag up, medians of six pairs, in ms:**
 
-**Exact next step.** With the card quiet and the BENCH flag up (5 minutes at most, then down):
-`node tools/vista/weapons/mjolnir/cost.mjs --tier Medium`, then `--tier High`. It prints the load before the test and says "unmeasured" by itself when the card is busy. Lines that matter: "in flight, three steps of lightning" and "the third step strikes from the sky".
-If stage 3 costs more than about 1 ms: first the lit air (kind 3 in `mjolnir-bolt.wgsl`, large soft shapes, many pixels, radius `r` in `bolt()` of `mjolnir-fx.js`), for instance on the first stroke only; then the number of stretches (`fine` in `bolt()`).
-Then the look, one place at a time: `node tools/vista/weapons/mjolnir/bolts.mjs <folder> --stage 3 --enemy pack|lady|scorpion --tier High --n 3 --moves gather,blow,slam,catch`. It needs HERO_MODULES and NODE_PATH set to a folder with playwright and three.
+| run (load before, %) | three steps in flight | third step strikes from the sky |
+|---|---|---|
+| Medium 16:45 (7 7 9 10) | 0.86, disturbed | 0.40 |
+| Medium 16:50 (0 0 0 0) | 0.19 | 0.58, disturbed |
+| High 16:46 (16 10 13 11) | 0.30 | 0.00 |
+| High 16:52 (2 0 0 0) | 0.67 | 2.42, worthless: its blocks went from -8 to +8 |
+| High 17:01 (0 0 0 0) | 0.45 | 0.26 |
+
+Other work came back onto the card during most runs, so read this as "a few tenths of a millisecond, under 1", not to the hundredth. No saving was needed. If one ever is: the lit air first (kind 3 in `mjolnir-bolt.wgsl`, radius `r` in `bolt()`), then the number of stretches (`fine` in `bolt()`).
