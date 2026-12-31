@@ -1,3 +1,10 @@
+# The BENCH flag: who may have the card to themselves
+`A:\ProjectBlessed\tmp\bastian\BENCH` is a folder; while it is there somebody measures and nobody else starts a browser.
+- Whoever raises it writes name and time into it (`BENCH/OWNER`): `/a/ProjectBlessed/tmp/bastian/flag.sh up <name>`, `down <name>`, `wait`, or nothing to see who holds it.
+- At most 5 minutes a window. Its owner takes it down, also when the run fails.
+- Older than 10 minutes it is stale: anyone may ignore or clear it.
+- Nobody stands idle for a measurement: write, read or test without the card meanwhile.
+
 # Loading stall and shrine frame rate: where it stands (Bastian, 31 December 2026)
 
 ## Loading stall: fixed (`game/vista/gpu/steady.js`, first import of `gpu/main.js`)
@@ -84,3 +91,27 @@ A visible trade, not made: High at .8 instead of .9 (2048x1152): 105.2 standing,
 Nothing to win: no shadow face to speak of is out of sight (1 of 32 standing, 0 of 31 in the fight); at most .26 ms of the G-buffer is overdraw; lamps in two rounds are slower; gathering instead of nine reads in temporal.wgsl is no faster.
 
 The 194 ms picture seen once with two swords did not come back in five more runs of that fight (longest once the blows began: 32, 30, 31, 34, and 44 ms with the old files). Cause unknown.
+
+## Every fight of the row, 31 December 2026
+
+1440p, `?demo=1`, torch and longsword, one run each, before the changes below. Card 0 to 4 % and processor 5 to 27 % busy before the start. Standing / fighting, card ms in brackets.
+
+| fight | High | Medium |
+|---|---|---|
+| Lady, crypt | 91.9 (10.77) / 74.0 (12.89) | 108.0 (8.65) / 92.2 (10.13) |
+| Serpent, field | 120.4 (7.73) / 111.1 (8.37) | 118.0 (7.72) / 109.2 (8.84) |
+| Scythecrow, field | 109.7 (8.70) / 119.0 (7.70) | 112.7 (8.44) / 121.9 (7.42) |
+| Hand, ossuary | 108.4 (8.22) / 107.2 (8.88) | 114.8 (6.84) / 115.6 (7.20) |
+| Last Door, glassworks | 103.7 (8.70) / 95.7 (10.47) | 115.6 (7.05) / 102.2 (8.98) |
+| Bellwraith, gallery | 137.7 (6.38) / 109.3 (8.31) | 132.4 (5.36) / 117.6 (6.78) |
+| Broken Wheels, court | 122.2 (6.78) / 121.3 (6.98) | 143.6 (5.37) / 140.0 (5.51) |
+| Beast, sun arena | 129.1 (6.11) / 122.4 (6.22) | 135.3 (4.79) / 134.2 (5.27) |
+| Broken Wheel, shrine | 97.4 (10.20) / 95.9 (10.14) | 106.1 (8.76) / 106.2 (8.86) |
+| Bellwraith, shrine | 96.1 (10.43) / 91.7 (10.84) | 104.2 (9.13) / 104.1 (9.39) |
+| Frozen Dead, shrine | 97.8 (10.06) / 97.4 (10.09) | 108.8 (8.46) / 110.2 (8.19) |
+
+**Crypt and glassworks now ask for `Pipeline.spare()` too.** Proof: one held moment in one page, old and new in turns, standing and at four moments of the fight, on High. Pixels more than 2 of 255 apart: glassworks .08 to .10 %, crypt .10 to .11 % and once 2.6 %; another throw of the noise alone gives 3.9 to 5.9 % and .7 to 4.6 %. Two runs of a fight may take different courses, so stills of two runs prove nothing. On Medium: glassworks at most .02 %, crypt at most .04 % and once 3.4 % (noise alone there: 5.3 %). The shrine is identical to the pixel. The burning field takes one of two courses in its fight; on the same course old and new differ as little as old and old (.14 %). The frame rate afterwards is not measured yet: four tries in a five minute window on 31 December, 07:00, were spoilt by other work on the card.
+
+**The .2 s picture in the Lady's fight** was her first pillar: what is hidden while the place loads had its surfaces made when it was first shown (rising, cracking, falling apart). `userData.soon` on a hidden body has `World.shaders()` make them ready. Besides, each of the 22 pieces of a pillar had a shader of its own; now they share (`perMesh` false, `World.move`), pixel for pixel the same picture. First pillar up, falling apart, cracked: 203, 284 and 78 ms became 110, 40 and 36 on a busy card, the rest of the first is the test setting the scene; loading takes about .15 s longer. The cracks in the Bottled Hand had the same fault: 74 ms became 29.
+
+**What the frost costs** (Agent 154, `tools/vista/relics/frost-passes.mjs`, 1440p, a held fight with and without it, card 0 to 15 % busy before): High breath .77 ms, frozen .45, broken .51; Medium .73, .38, .43. Before the finishing pass, High: 1.11, .61, .51.
