@@ -39,9 +39,9 @@ Creature-level numbers stand only here, so that they can be tuned in one place.
 | | Carrion runner | Surf stalker | Cliff flyer | The Tyrant | The Club-tail |
 |---|---|---|---|---|---|
 | id | `runner` | `stalker` | `flyer` | `tyrant` | `clubtail` |
-| Length, height (m) | 2.85, back 1.03, head up 1.65 | 5.5, back 1.5, sail 2.3 | 2.4, crest 1.9 on all fours, wings 5 across | 11, back 4.6 | 8, back 2.6, spikes 3.0, club 1.0 thick |
+| Length, height (m) | 2.85, back 1.03, head up 1.65 | 6.4, back 1.5, sail 2.2 walking, 1.35 pressed flat with the sail down | 3.2 beak to trailing toes, crest 1.8 on all fours, 2.0 perched, 2.3 rearing, wings 6.35 across | 11, back 4.6 | 8, back 2.6, spikes 3.0, club 1.0 thick |
 | Next to the hero | head near his shoulder | back at his chest, sail over his head | eye to eye | he reaches its knee | back above his head |
-| Body for blows: r, h (m) | 0.42, 1.43 | 0.75, 1.5, two of them (`one`) | 0.45, 1.6 | see its zones | see its zones |
+| Body for blows: r, h (m) | 0.42, 1.43 | 0.80, 1.55, two of them (`one`): 1.1 ahead and 0.4 behind its middle | 0.55, 1.75 | see its zones | see its zones |
 | Health | 28 | 170 | 62 | 2800 | 1800 |
 | Walk, chase (m/s) | 1.6, 7.0 | 2.2, 3.4 on sand, 5.5 in water | 2.6 on foot, 8 in the air | 3.4, charge 11 | 1.6, shove 7 |
 | Turn (rad/s) | 7 | 2.4, on dry sand 1.6 | 4 | 1.7 left, 0.9 right | 1.1 |
@@ -53,7 +53,20 @@ Creature-level numbers stand only here, so that they can be tuned in one place.
 | Between two attacks of the pack (s) | 1.1–1.6 | 1.4–2.0 | 1.2–1.8 | 1.3, below half 0.9 | 1.6, below 40% 1.1 |
 | Kind for the code | `light:true` | `small:true` | `light:true` | boss (neither) | boss (neither) |
 
-The owner wanted the runner bigger: it is 1.3 times its first size (`SIZE` in `game/vista/assets/shore/foes/body.js`). Its reaches in section 3 were written for the first size and scale by 1.3 too.
+**Size and reach.** The first three columns are the real bodies, measured. How big an animal stands is set in one place, `SIZE` in `game/vista/assets/shore/foes/body.js`: runner 1.3, flyer 1.25, stalker 1.1. The shapes in sections 3 to 5 are **already in the metres of these bodies**: do not multiply them again. If `SIZE` changes, multiply lengths by new / present; for the surge and the dive only the part up to the nose changes, not the way they run. Damage, health, times and speeds never follow the size.
+
+| Follows `SIZE` | First written | For the body as it is |
+|---|---|---|
+| Runner, nip | from 2.2; 0.4–1.9 | from 2.9; 0.5–2.5 |
+| Runner, leap | spot r 0.8 | spot r 1.0; still begins at 3–5, for the jump takes as long as before |
+| Stalker, side snap | from 3.8; 1.2–3.8 | from 4.4; 1.4–4.4 |
+| Stalker, surge | from 4–7; lane 7.5, half 0.7 | from 4.6–7.6; lane 8.1 (4.8 run + 3.3 to the nose), half 0.8 |
+| Stalker, tail slap | from 3.4; 1.0–3.4 | from 3.9; 1.2–3.9 |
+| Flyer, dive | lane 11, half 0.9 | lane 11.6 (10.1 flown + 1.5 to the beak), half 1.1 |
+| Flyer, beak stab | from 2.6; 0.5–2.7, half 0.3 | from 3.2; 0.6–3.4, half 0.4 |
+| Flyer, wing blow | within 2; 0–2.6 | within 2.5; 0–3.3 |
+
+All angles stay. These are worked out from the bodies and have not been played.
 
 **Why these healths** (worked out from the real damage, criticals included)
 
@@ -86,6 +99,8 @@ A flyer frozen in the air falls straight down and breaks on the sand: the fall i
 
 ## 3. Carrion runner
 
+**Size.** Its reaches scale with `SIZE.runner` (1.3; section 2).
+
 **Role.** The crowd to mow through. The only one where the joy is numbers: one blow, one body in the air. The danger is standing still.
 
 **Before it notices him.** They feed on a rib cage. Four to six tear at it with their feet braced, two squabble over a strip, one always stands with its head up. That one swings round every 3–5 s. Small packs drink, scratch or sleep curled up.
@@ -94,8 +109,8 @@ A flyer frozen in the air falls straight down and breaks on the sand: the fall i
 
 | Move, begins when he is | Tell | Times | Shape | Damage, push | Answer |
 |---|---|---|---|---|---|
-| **Nip**, up to 2.2 m | belly to the sand, neck drawn back in an S, jaws open | 0.60 / 0.18 / 0.10 / 0.70 | sector 0.4–1.9, ±0.35 | 5, 0.25 | step aside, roll, parry, or simply strike first |
-| **Leap**, 3–5 m | sits back on its haunches, tail straight up, hind claws kick sand backwards | 0.75 / 0.25 / 0.40 / 0.80 | spot r 0.8, where he stood at the lock | 8, 0.5 | walk out of it: it lands, stumbles and slides on 1 m |
+| **Nip**, up to 2.9 m | belly to the sand, neck drawn back in an S, jaws open | 0.60 / 0.18 / 0.10 / 0.70 | sector 0.5–2.5, ±0.35 | 5, 0.25 | step aside, roll, parry, or simply strike first |
+| **Leap**, 3–5 m | sits back on its haunches, tail straight up, hind claws kick sand backwards | 0.75 / 0.25 / 0.40 / 0.80 | spot r 1.0, where he stood at the lock | 8, 0.5 | walk out of it: it lands, stumbles and slides on 1 m |
 
 A nip works like the skeletons' claws (`grazes`, *code*): in the middle of his own blow it costs blood and does not stop him; nothing else grazes him for 0.7 s. Standing still among them without doing anything kills him in about 25 s.
 
@@ -125,6 +140,8 @@ A nip works like the skeletons' claws (`grazes`, *code*): in the middle of his o
 
 ## 4. Surf stalker
 
+**Size.** Its reaches scale with `SIZE.stalker` (1.1; section 2).
+
 **Role.** The fight about ground. In the water they are fast and strike from cover; on dry sand they are slow and clumsy. He decides where it happens.
 
 **Before it notices him.** Two lie in the shallows with only eyes, nostrils and sail above water. One wades, one lies on the wet sand with its jaws open. Now and then a sail sinks without a ring.
@@ -133,9 +150,9 @@ A nip works like the skeletons' claws (`grazes`, *code*): in the middle of his o
 
 | Move, begins when he is | Tell | Times | Shape | Damage, push | Answer |
 |---|---|---|---|---|---|
-| **Side snap**, up to 3.8 m, front | the whole neck swings away to one side, jaws open to the hinge, water flung off | 0.85 / 0.30 / 0.14 / 1.00 | sector 1.2–3.8, ±0.60 | 16, 0.9 | go round toward its hip, roll through; parry |
-| **Surge**, 4–7 m, only with its body in water or on wet sand | presses flat, sail folds down, tail beats twice, the water before it humps up | 0.95 / 0.35 / 0.48 / 1.20 | lane 7.5 long, half 0.7, 10 m/s, turns no more | 20, 1.3 | step out of the lane; it lies stranded on dry sand |
-| **Tail slap**, behind it, up to 3.4 m | the tail lifts out of the water and bends away from him, dripping | 0.80 / 0.30 / 0.22 / 0.90 | sector behind 1.0–3.4, ±1.20 | 12, 1.2 | get out of reach, or roll through toward its head |
+| **Side snap**, up to 4.4 m, front | the whole neck swings away to one side, jaws open to the hinge, water flung off | 0.85 / 0.30 / 0.14 / 1.00 | sector 1.4–4.4, ±0.60 | 16, 0.9 | go round toward its hip, roll through; parry |
+| **Surge**, 4.6–7.6 m, only with its body in water or on wet sand | presses flat, sail folds down, tail beats twice, the water before it humps up | 0.95 / 0.35 / 0.48 / 1.20 | lane 8.1 long, half 0.8, 10 m/s, turns no more | 20, 1.3 | step out of the lane; it lies stranded on dry sand |
+| **Tail slap**, behind it, up to 3.9 m | the tail lifts out of the water and bends away from him, dripping | 0.80 / 0.30 / 0.22 / 0.90 | sector behind 1.2–3.9, ±1.20 | 12, 1.2 | get out of reach, or roll through toward its head |
 
 **The pack.**
 - One attacks. The others cross in the shallows 5–7 m off, half under, and change sides behind it. From five alive a second one may come, from at least 1 rad to the side.
@@ -161,9 +178,11 @@ A nip works like the skeletons' claws (`grazes`, *code*): in the middle of his o
 
 **Sounds** (`surf-…`): water parting (3), water running off hide, low rattle deep in the chest, long hiss, jaws meeting like a heavy door on wet wood (3), belly sliding on sand, tail on water (3), choking growl, the fall in sand and in water.
 
-**Needs from the place.** 6–8 m of shallows no deeper than 0.4 m where the hero can walk and fight, and a wet strip about 3 m wide.
+**Needs from the place.** 6–8 m of shallows no deeper than 0.4 m where the hero can walk and fight, and a wet strip about 3 m wide. In 0.4 m of water this body cannot hide: for `sink` and `float` it also needs a trough about 1 m deep, some 7 m long, farther out or beside the ford.
 
 ## 5. Cliff flyer
+
+**Size.** Its reaches scale with `SIZE.flyer` (1.25; section 2).
 
 **Role.** The fight about timing. The shadow on the sand is the warning. Struck once in the right moment, it never flies again.
 
@@ -173,9 +192,9 @@ A nip works like the skeletons' claws (`grazes`, *code*): in the middle of his o
 
 | Move, begins when he is | Tell | Times | Shape | Damage, push | Answer |
 |---|---|---|---|---|---|
-| **Dive**, 7–10 m, from the air | hangs still, screams, folds its wings; its shadow grows sharp and dark and runs up to him | 1.00 / 0.40 / 0.72 / 0.90 | lane 11 long, half 0.9, 14 m/s, lowest at 0.6 m above the sand | 14, 1.2 | step out of the lane, or strike as it passes: **any blow brings it down** |
-| **Beak stab**, up to 2.6 m, on foot | head drawn back over the shoulders, beak closed, one forefoot lifted | 0.70 / 0.25 / 0.10 / 0.90 | lane 0.5–2.7, half 0.3 | 12, 0.5 | step aside; the beak sticks in the sand 0.6 s of the rest; parry |
-| **Wing blow**, he has stood within 2 m for 1.2 s | rears up, both wings open wide, light shines red through the skin | 0.80 / 0.28 / 0.16 / 0.60 | sector 0–2.6, ±1.30 | 6, 2.0 | get behind it; it uses the blow to take off |
+| **Dive**, 7–10 m, from the air | hangs still, screams, folds its wings; its shadow grows sharp and dark and runs up to him | 1.00 / 0.40 / 0.72 / 0.90 | lane 11.6 long, half 1.1, 14 m/s, lowest at 0.6 m above the sand | 14, 1.2 | step out of the lane, or strike as it passes: **any blow brings it down** |
+| **Beak stab**, up to 3.2 m, on foot | head drawn back over the shoulders, beak closed, one forefoot lifted | 0.70 / 0.25 / 0.10 / 0.90 | lane 0.6–3.4, half 0.4 | 12, 0.5 | step aside; the beak sticks in the sand 0.6 s of the rest; parry |
+| **Wing blow**, he has stood within 2.5 m for 1.2 s | rears up, both wings open wide, light shines red through the skin | 0.80 / 0.28 / 0.16 / 0.60 | sector 0–3.3, ±1.30 | 6, 2.0 | get behind it; it uses the blow to take off |
 
 **The pack.**
 - Never more than half of them (rounded up) in the air. One stays up 6 s at most, then dives or lands. He never has to wait for a target.
@@ -203,6 +222,8 @@ A nip works like the skeletons' claws (`grazes`, *code*): in the middle of his o
 **Sounds** (`flyer-…`): leather snapping open (3), slow wingbeat, wind through torn skin, long dry scream (3, it is the tell of the dive), beak clack (3), beak into sand, knuckles on sand, tearing skin, rattle of a dying breath.
 
 ## 6. The Tyrant
+
+**Size.** Its reaches are written for a body 11 m long and scale with `SIZE.tyrant` from there.
 
 **Role.** The great fight of the shore. It has one bad side. He wins by staying there, and by knowing when to leave it.
 
@@ -263,6 +284,8 @@ The chain is simulated, not in the clips. Weight: at each step the head dips and
 **Sounds** (`tyrant-…`): breath in sleep (loop), nostrils, step (4, felt more than heard), jaw hinge creaking, jaws meeting (3), chain dragged and lashed (dull rusted iron on hide and sand; it must never ring), wood of the spears groaning, claws scraping before a run, roar (2), low growl (loop) when he is on the blind side, the fall.
 
 ## 7. The Club-tail
+
+**Size.** Its reaches are written for a body 8 m long and scale with `SIZE.clubtail` from there.
 
 **Role.** The fortress. It does not hunt. It lets him pass, and punishes whoever strikes the wrong end. The fight is about reading the tail and getting it to miss.
 
@@ -345,7 +368,7 @@ Together: 24 runners, 10 flyers, 8 stalkers, 2 Club-tails, 1 Tyrant.
 ## 9. To decide or to build with care
 
 1. **The hero has no way to get health back** (I found none in the code but starting anew). Ten fights in a row on 100 health cannot be won by most players. Proposal: when nobody has hunted him for 5 s, the blood orb slowly refills, 5 health a second. All counts above assume this. **The owner has to decide it.**
-2. **Twelve runners** are more than the 4–8 the roaming rules were planned for. If twelve bodies cost too much, make it 8, and 4 more come running out of the jungle when half are dead.
+2. **Twelve runners** are more than the 4–8 the roaming rules were planned for. The bodies are no reason against them: 12 cost about 0.3 ms of a picture, 24 about 0.6 ms (1440p, Medium and High, `MODELS.md`). If the fight itself is too much, make it 8, and 4 more come running out of the jungle when half are dead.
 3. **Camera.** Everything fits the shrine's view. For the Tyrant (11 m) the slightly farther view of the other giants (20 m, `BIG`) would show its head and its tail together. The owner's call; he asked for one view everywhere.
 4. `light` and `small` are today the words for "no boss" in `js/frost-bind.js`. The stalker is not small, but needs that word. Lone beasts must carry neither.
 5. For `light` animals the rules must do what `js/bone-hits.js` does for skeletons: a blow they live through only drives them back.

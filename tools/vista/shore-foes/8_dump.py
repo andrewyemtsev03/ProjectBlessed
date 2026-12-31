@@ -9,6 +9,7 @@ if rig.SHUT:# normals turn with it
  mv=lambda q:(r@(np.array(q)-A)+A);B=[[n,p,mv(q).tolist() if n in kids else q] for n,p,q in B]
  pts={k:(b,*(mv(q) if b in kids else q)) for k,(b,*q) in rig.POINTS.items()}
 else:pts=rig.POINTS
+UV=L['uv'];from lids import add;Q,N,UV,I,M,B,lid,nl=add(rig,Q,N,UV,I.astype('i8'),M,B)
 o=np.argsort(-M,1)[:,:4];w=np.take_along_axis(M,o,1);w/=w.sum(1,keepdims=True);o=np.where(w>0,o,0)
-for k,a,t in(('p',Q,'f4'),('n',N,'f4'),('uv',L['uv'],'f4'),('i',I,'u4'),('j',o,'u1'),('w',w,'f4')):np.asarray(a).astype(t).tofile(W+'low_'+k+'.bin')
-c=(Q.min(0)+Q.max(0))/2;json.dump({'bones':B,'kind':rig.KIND,**({'web':rig.WEB} if hasattr(rig,'WEB') else {}),'points':{k:[v[0],*[round(float(q),4) for q in v[1:]]] for k,v in pts.items()},'height':round(float(Q[:,1].max()),3),'length':round(float(np.ptp(Q[:,2])),3),'ball':[0,round(float(c[1]),2),round(float(c[2]),2),round(float(np.linalg.norm(Q-c,axis=1).max()*1.12),2)]},open(W+'rest.json','w'));print('corners',len(Q),'triangles',len(I),Q.min(0).round(3),Q.max(0).round(3))
+for k,a,t in(('p',Q,'f4'),('n',N,'f4'),('uv',UV,'f4'),('i',I,'u4'),('j',o,'u1'),('w',w,'f4')):np.asarray(a).astype(t).tofile(W+'low_'+k+'.bin')
+c=(Q.min(0)+Q.max(0))/2;json.dump({'bones':B,'kind':rig.KIND,'lid':lid,'lidtris':nl,**({'web':rig.WEB} if hasattr(rig,'WEB') else {}),'points':{k:[v[0],*[round(float(q),4) for q in v[1:]]] for k,v in pts.items()},'height':round(float(Q[:,1].max()),3),'length':round(float(np.ptp(Q[:,2])),3),'ball':[0,round(float(c[1]),2),round(float(c[2]),2),round(float(np.linalg.norm(Q-c,axis=1).max()*1.12),2)]},open(W+'rest.json','w'));print('corners',len(Q),'triangles',len(I),Q.min(0).round(3),Q.max(0).round(3))
