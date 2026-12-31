@@ -64,7 +64,7 @@ assert.match(weaponCard({kit:other,hands:{kit:other,l:{},r:{}}},'pistol'),/126\u
 // The owner's ranks: a rank promises no bonus: nothing has affixes or special moves of its own yet.
 const json=JSON.parse(readFileSync(new URL('../../../game/vista/js/weapons.json',import.meta.url),'utf8')),real=arsenal(json);
 for(const [kind,ids] of [['weapon',Object.keys(json.weapons)],['relic',[...Object.keys(json.relics),...Object.keys(json.coming||{})]]])for(const id of ids){
- const m=metadataFor(kind,id);assert.equal(m.rarity,{longsword:'Uncommon',thornblade:'Rare',pistol:'Mythic',stomp:'Uncommon',hanged_hand:'Rare',frost_bind:'Rare',giants_bone:'Mythic',dead_king:'Unique'}[id]??'Common',id);assert.deepEqual([m.affixes,m.uniqueMoves],[[],[]],id);
+ const m=metadataFor(kind,id);assert.equal(m.rarity,{longsword:'Uncommon',thornblade:'Rare',pistol:'Mythic',fategun:'Mythic',stomp:'Uncommon',hanged_hand:'Rare',frost_bind:'Rare',giants_bone:'Mythic',dead_king:'Unique'}[id]??'Common',id);assert.deepEqual([m.affixes,m.uniqueMoves],[[],[]],id);
 }
 for(const [id,w] of Object.entries(real.weapons)){
  assert.equal(metadataFor('weapon',id).infusion,w.infusion??null,id+': infusion in weapons.json and item-rarity.js');
