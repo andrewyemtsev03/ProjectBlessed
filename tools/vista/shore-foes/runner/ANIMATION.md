@@ -31,6 +31,16 @@ To look and to measure (all in this folder, `HERO_MODULES=<node modules folder>`
 
 Measured on 31 December 2026 at 1.3: slide in walk, run and circle .03 to .19 cm a footfall (median), worst .25; .31 and .44 while turning. Cost at the FIRST size (1.0), High, 2560x1440, card idle before the test: 12 cost .60 ms a picture, 24 cost 1.34 ms (script .91 and 1.69 ms). At 1.3, once, card at 0 % before it but disturbed in the middle: 24 cost 1.41 to 1.58 ms in four of five turns (script 1.78 ms); 12 came out between .5 and 1.5 ms and is not to be relied on (script 1.14 ms). Worth repeating on a quiet card: `cost.mjs`.
 
+**No two alike** (1 January 2027). `Pose.mien` is how one carries itself all its life (a few degrees and centimetres on top of every clip). `idle`, `ready` (the ring), `row` (two of a pack face to face: `idle`, not alert, looking at somebody), `guard`, `sleep`, `notice`, `flinch`, `reel`, `thrown` and `land_a/b/c` have several forms in `runner-clips.js`; `Pose.takes` picks one, and standing about it changes every 1 to 4 s. `reel`: form 0 from the side, 1 from before, 2 from behind; `Runner.way` picks by the blow told in `hit()`.
+
+**The others.** `runner.js` keeps a list of all runners of the page (`ALL`). `shock`: whoever is struck or dies is felt by those within 3.1 m, each after a moment of its own; not in a strike, not asleep. `minds`: neck and tail bend away from a neighbour (`shyN`, `shyT`, `shyE`); trunks are kept apart by `roam-runner.js` alone.
+
+**Death.** `limp`: four ways to go over in the air, known from how it really flies after .03 s; who was not thrown lets its legs give way (`I.fell`). `I.die`, bits: 1 its legs still run, 2 its head comes up once more, 4 its tail beats the sand; all over 1.5 s after it lies. Dead, neck and tail stay as they fell, and no joint of them goes farther than about 40 degrees.
+
+**Out of the ice** it shivers and shakes itself (`thaw` in `runner-alive.js`): the rules do not move a frozen one, so 45 pictures drawn and not moved, and no pause, are taken for ice.
+
+**To look at any pack animal in any scene from the game's camera:** `../watch.mjs <scene> [--kind runner|flyer|stalker] [--sheet|--film|--data] [--old js/runner.js=<file>;..]`, the same dice each time; `../watch-numbers.mjs a.json b.json` makes numbers of `--data`; `../beside.mjs` lays two films side by side (ffmpeg, no browser).
+
 ## In a fight: `js/roam-runner.js`
 
 `gpu-fight.html?roam=1&kind=runner&many=12`. The table (`RUNNER`) has the numbers of DINOSAURS.md; `Body` turns the words of the rules into clips, `Herd` has what is theirs alone: the carcass and the seats at it, being thrown, ice, Fate, sand, blood, sounds.

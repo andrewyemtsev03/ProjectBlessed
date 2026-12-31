@@ -14,7 +14,7 @@ class Repo(dict):
     def __contains__(s, k):
         s.used.add(k)
         if not dict.__contains__(s, k):
-            assert os.path.dirname(k) in SOURCES, k; f = glob.glob(f'{SND}/{k}.*'); assert f, 'no recording '+k; x, r = sf.read(f[0], always_2d=True); x = x.mean(1); x = x-x.mean()
+            assert os.path.dirname(k) in SOURCES, k; f = glob.glob(f'{SND}/{os.path.dirname(k)}/old/{os.path.basename(k)}.*')+glob.glob(f'{SND}/{k}.*'); assert f, 'no recording '+k; x, r = sf.read(f[0], always_2d=True); x = x.mean(1); x = x-x.mean()
             s[k] = signal.resample_poly(x, 160, 147) if r == 44100 else x if r == SR else signal.resample_poly(x, SR, r)
         return True
 CUTS = B.src.__globals__['_c'] = Repo()
@@ -40,8 +40,9 @@ def under(x, top):
 def make(fn, name, n, want, seed, top=.92):
     """n of them, all as loud as each other: the loudest twentieth of a second through the ear's filter, dB (the measure of every other fight sound)"""
     out = []; os.makedirs(OUT, exist_ok=True)
-    for i in range(n):
-        CUTS.used.clear(); x = hp(fn(i, R(seed+i*13)), 35); x = x*lin(want-loud(x))
+    for i, t in enumerate(range(n) if isinstance(n, int) else n):   # n: how many, or which takes of the recipe (the others were thrown out); a word is a file from old/, not made here
+        if isinstance(t, str): continue
+        CUTS.used.clear(); x = hp(fn(t, R(seed+t*13)), 35); x = x*lin(want-loud(x))
         cap = (lambda x: squash(x, .92)) if top == .92 else (lambda x: under(x, top*.985))
         for _ in range(5 if top == .92 else 14): y = cap(x); x = x*lin(want-loud(y))
         x = np.clip(cap(x), -.95, .95); y = fade(signal.resample_poly(x, 147, 160), .0004, .006); sf.write(f'{OUT}/{name}{i}.wav', y, HZ, subtype='PCM_16'); out.append((f'{name}{i}.wav', name, round(len(y)/HZ, 2), sorted(CUTS.used)))

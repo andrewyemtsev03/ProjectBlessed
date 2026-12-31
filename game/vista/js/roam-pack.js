@@ -37,7 +37,7 @@ export class Pack{
  far(){const h=this.W.hero,a=this.area;const l=hyp(h.x-a.x,h.z-a.z)-a.r;/* along the shore the leash holds as well */return this.N.from==='water'&&this.W.water?Math.max(0,l,this.W.water(h.x,h.z)):l}
  note(k,d){this.W.note?.(k,{pack:this.id,...d})}
 
- step(dt){this.t+=dt;this.quiet+=dt;let n=0,late=0,due=false,L=null;for(const b of this.all){if(b.lives){if(b.absent)late++;else n++}if(b.due)due=true}if(late&&(!n||this.mode==='hunt'&&n<=this.first*(this.N.late?.below??.5))){L=this.live;this.comes()}if(!n){if(late&&this.late.length)return;if(this.mode!=='gone'){this.mode='gone';this.note('cleared');this.W.say?.('cleared',null,{pack:this.id})}return}if(due)this.begins();if((this.think-=dt)>0)return;const d=this.every?this.every-this.think:.1;this.think=this.every=this.mode==='calm'?this.far()>40?.5:.2:.1;this.gone=0;L??=this.live;
+ step(dt){this.t+=dt;this.quiet+=dt;let n=0,late=0,due=false,L=null;for(const b of this.all){if(b.lives){if(b.absent)late++;else n++}if(b.due)due=true}if(late&&(!n||this.mode==='hunt'&&n<=this.first*(this.N.late?.below??.5))){L=this.live;this.comes();/* one blow ended all who were to be seen: the late ones are here now, and it is they who hunt him */if(!n&&!this.late.length&&(L=this.live).length){n=L.length;this.found(L[0],'late')}}if(!n){if(late&&this.late.length)return;if(this.mode!=='gone'){this.mode='gone';this.note('cleared');this.W.say?.('cleared',null,{pack:this.id})}return}if(due)this.begins();if((this.think-=dt)>0)return;const d=this.every?this.every-this.think:.1;this.think=this.every=this.mode==='calm'?this.far()>40?.5:.2:.1;this.gone=0;L??=this.live;
   if(this.mode==='calm')this.calm(d,L);else if(this.mode==='home')this.home(d,L);else this.hunt(d,L)}
 
  /* ---- among themselves ---- */

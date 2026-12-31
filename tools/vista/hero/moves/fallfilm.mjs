@@ -6,7 +6,7 @@ const o={tier:'High',every:5,cols:10,only:'',mbps:6,sec:1.9,foe:'dead',crop:520}
 // name, left, right, thrown by a blow
 const LIP=[-7,0],WAY=[-.5,.866];
 let S=[['torch and longsword','torch','longsword'],['two daggers','dagger','dagger'],['Thorn-iron blade',0,'thornblade'],['two guns','pistol','pistol'],['Harvester',0,'harvester'],['two longswords, thrown','longsword','longsword',1],['Thorn-iron blade, thrown',0,'thornblade',1]];
-if(o.all)S.push(["Widow's Hook",0,'widowhook'],['Mjolnir',0,'mjolnir'],['one dagger, nothing else',0,'dagger'],["Widow's Hook, thrown",0,'widowhook',1],['Harvester, thrown',0,'harvester',1],['two guns, thrown','pistol','pistol',1],["Giant's Bone, longsword",0,'longsword',0,1],["Giant's Bone, longsword, thrown",0,'longsword',1,1]);
+if(o.all)S.push(["Widow's Hook",0,'widowhook'],['Mjolnir',0,'mjolnir'],['one dagger, nothing else',0,'dagger'],["Widow's Hook, thrown",0,'widowhook',1],['Harvester, thrown',0,'harvester',1],['two guns, thrown','pistol','pistol',1],["Giant's Bone, longsword",0,'longsword',0,1],["Giant's Bone, longsword, thrown",0,'longsword',1,1],['two longswords, rolled','longsword','longsword'],['two torches','torch','torch'],['dagger and longsword','dagger','longsword'],['longsword and gun','longsword','pistol'],['Mjolnir, thrown',0,'mjolnir',1],["Giant's Bone, two longswords",'longsword','longsword',0,1],["Giant's Bone, Harvester, thrown",0,'harvester',1,1]);
 if(o.foe==='wheel')S=[['The Broken Wheel’s rush, torch and longsword','torch','longsword',2]];
 S=S.filter(s=>o.only.toString().split('|').some(n=>s[0].includes(n)));
 const g=await open({page:'gpu-fight.html',size:'1280x720',tier:o.tier,limit:88,query:`enemy=${o.foe}&arsenal=1&moves=1&shake=0&hands=longsword${o.query?"&"+o.query:""}`}),{p}=g;

@@ -129,7 +129,7 @@ export class Stomp{
  falls(e){if(!this.on||e.x===undefined)return;const n=11,k=.55+.6*(e.strength??.5),R=Math.random,kind=e.head==='ice'?1:2;for(let i=0;i<n;i++){const q=(i+R()*.7)/n*6.283,x=Math.cos(q),z=Math.sin(q),r=.55+R()*.5;this.fling(e.x+x*r,e.z+z*r,x,z,-.05,(5+8*R())*k,2.6+2.6*R(),.8+R()*.5,0);if(i%2)this.fling(e.x+x*r*.5,e.z+z*r*.5,x,z,.45,(4+6*R())*k,2.4+2.4*R(),.6+R()*.4,kind)}}
  /* ---- in a fight ---- */
  // A: the arms of the fight (js/weapons-fight.js). weapons.json calls it: relics.stomp
- listen(A){const F=this.F=A.F,fx=F.fx;this.arms=A;A.bring('tread',2,'fight/serpent/slam','wav',0);A.bring('treadlow',3,'fight/serpent/thud','wav',0);A.bring('treadfall',2,'fight/serpent/crush','wav',0);A.on((k,d)=>{if(k==='relic'&&d.id==='stomp')this.lifts(d);else if(k==='does'&&d.n?.id==='stomp'&&d.e.do==='stomp')this.blow(d.at);else if(k==='spreads'&&d.ring.n?.id==='stomp')reached(d.ring,A.targets(),(t,b)=>this.throws(t,b))});
+ listen(A){const F=this.F=A.F,fx=F.fx;this.arms=A;/* a name of its own: `tread` is his footstep (fight-snd.js) */A.bring('stompslam',3,'fight/stomp/slam','wav',0);A.bring('treadlow',3,'fight/serpent/thud','wav',0);A.bring('treadfall',2,'fight/serpent/crush','wav',0);A.on((k,d)=>{if(k==='relic'&&d.id==='stomp')this.lifts(d);else if(k==='does'&&d.n?.id==='stomp'&&d.e.do==='stomp')this.blow(d.at);else if(k==='spreads'&&d.ring.n?.id==='stomp')reached(d.ring,A.targets(),(t,b)=>this.throws(t,b))});
   const st=F.step.bind(F);F.step=(raw,...a)=>{const go=raw>0&&!F.paused;if(go)this.step(raw);st(raw,...a);if(go)this.air(raw)};
   const af=fx.after.bind(fx);fx.after=dt=>{af(dt);this.wave()};const se=fx.seen.bind(fx);fx.seen=e=>{se(e);this.look(e)};const cr=fx.clear.bind(fx);fx.clear=()=>{cr();this.clear()};
   /* the coat: the air that is pushed out of the hole */const W=()=>F.V.world.wind;Object.defineProperty(F.body,'wind',{configurable:true,get:()=>this.blast(W())})}
@@ -148,6 +148,6 @@ export class Stomp{
  bursts(at){const F=this.F,fx=F.fx,g=fx.g,R=Math.random;/* straw only: these grains add light, and what is dark earth has to cover what is behind it. That the clods do */for(let i=0;i<150;i++){const a=R()*6.283,q=R(),r=.5+R()*5.4,v=2+R()*7;g.bit(at.x+Math.cos(a)*r,at.y+.05,at.z+Math.sin(a)*r,Math.cos(a)*v,1.2+q*q*6.5,Math.sin(a)*v,.9+R()*1.5,.003+R()*.004,4,.34)}
   if(SHAKE.on){const y=F.face;fx.jolt(-Math.sin(y),-Math.cos(y),20);fx.cam.shake=Math.max(fx.cam.shake,1.25);fx.cam.fv-=26}this.said(at)}
  // the weight, then the slabs come down, then the crumbs run; at the end the ground goes home. Recordings of falling earth and stone (snd/fight/serpent)
- said(at){const S=this.F.snd,p=[at.x,at.z];S.play('tread',{g:1.35,r:.74,w:.16,vary:.02});S.play('treadlow',{g:1.1,r:.62,w:.1,vary:.02});const H=STOMP.hush;this.talk=[[H+.42,'treadfall',.62,.86],[H+1.05,'treadfall',.3,1.12],...[0,1,2,3].map(i=>[STOMP.heal+.35+i*.95+Math.random()*.3,'treadlow',.2-.02*i,.8+.07*i])].map(([t,n,g,r])=>({t,n,o:{at:p,g,r,w:.14}}))}
+ said(at){const S=this.F.snd,p=[at.x,at.z];S.play('stompslam',{g:1.35,w:.16,vary:.02});S.play('treadlow',{g:1.1,r:.62,w:.1,vary:.02});const H=STOMP.hush;this.talk=[[H+.42,'treadfall',.62,.86],[H+1.05,'treadfall',.3,1.12],...[0,1,2,3].map(i=>[STOMP.heal+.35+i*.95+Math.random()*.3,'treadlow',.2-.02*i,.8+.07*i])].map(([t,n,g,r])=>({t,n,o:{at:p,g,r,w:.14}}))}
 }
 void force;void fract;

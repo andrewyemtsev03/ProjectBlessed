@@ -1,5 +1,7 @@
 # The sounds of the Lost Shore: the dinosaurs, and the place
 
+The place's own sounds are attached by `js/more-snd.js` once its line stands in `gpu-fight.html` ([../SOUND-AUDIT.md](../SOUND-AUDIT.md), lines 1 and 2). Do not attach them a second time. What each weapon sounds like in hide and on horn: `tools/vista/shore-snd/arms.py`.
+
 Carrion runner (`runner-…`), Surf stalker (`surf-…`), Cliff flyer (`flyer-…`): 78 files, 28 sounds. The two that stand alone, the Club-tail (`club-…`) and the Tyrant (`tyrant-…`): 119 files, 53 sounds. After the lists in `DINOSAURS.md` 3 to 7. **Measured, not listened to.** Nobody has heard any of them yet; the owner's ear decides.
 
 **To listen:** serve the repository root with any static server and open `/tools/vista/shore-snd/listen.html`. Every sound is on a button, as loud against the others as in the fight.
@@ -70,12 +72,12 @@ A name alone in the third column is the word that plays it: said by the body at 
 | `club-flesh` | 3 | steel behind the plates | Into something thick and soft. |
 | `club-crack` | 1 | at 40% the club splits | One dry crack as thick as a tree. |
 | `club-crash` | 2 | the shove ends in rock | Horn, stone, grit coming down. |
-| `club-groan` | 3 | **its warning**; short and quiet before hammer, circle, drop; when it is roused | From the belly, jaws shut, long and unwilling. |
-| `club-grunt` | 4 | sweep, shove, drop, pulling free | Breath pushed out by the blow. |
+| `club-groan` | 4 | **its warning**; short and quiet before hammer, circle, drop; when it is roused | 0-2 the wind of before, 3 of cattle and a camel (`tools/vista/sound/real/`). To be redone without a moan: snorts, nostrils, effort. |
+| `club-grunt` | 7 | sweep, shove, drop, pulling free | Breath pushed out by the blow. |
 | `club-heave` | 2 | hammer, circle | Everything it has. |
 | `club-pain` | 3 | a blow now and then, a hard one sooner | A short cracked bellow. |
 | `club-dazed` | 2 | dazed, staggering | A groan that starts twice and gives up. |
-| `club-die` | 1 | death | A groan that sinks, breaks, and runs on as breath. |
+| `club-die` | 1 | death | The one of before, until failing breath takes its place. |
 | `club-chew` | 3 | while it grazes (needs line 2 below) | A tuft torn off, jaws that grind it. |
 
 ### The Tyrant
@@ -89,7 +91,7 @@ A plain animal. No scream, no elephant: a great deal of air through a wide throa
 | `tyrant-wake` | 1 | clip `wake`, 2.4 s | Nose, a breath that fills it, legs, and the growl as it stands. |
 | `tyrant-breath` | 3 | standing, between blows | In through the nose, out wider. |
 | `tyrant-sniff` | 2 | he is on its blind side; before the run | Short pulls, one long. |
-| `tyrant-growl` | 2 | he is on its blind side; before plough, tail, slam | Single beats of the chest, jaws shut. |
+| `tyrant-growl` | 5 | he is on its blind side; before plough, tail, slam | Lions and a tiger from close by, jaws shut, an alligator under them (`tools/vista/sound/real/`). |
 | `tyrant-jaw` | 2 | **tell of the bite** `bite_wind`, `bite_again` | The hinge creaks, spit, breath already there. |
 | `tyrant-snap` | 3 | `bite`: the jaws meet | Two halves of a skull. Short, nothing after it. |
 | `tyrant-claws` | 3 | **tell of the run** (twice); before plough and slam | One scrape, sand flies far behind. |
@@ -101,7 +103,7 @@ A plain animal. No scream, no elephant: a great deal of air through a wide throa
 | `tyrant-slam` | 2 | `slam`: the flank arrives | Hide and ribs, then the weight on one leg. |
 | `tyrant-grunt` | 3 | stamp, tail, slam | Short, from low down. |
 | `tyrant-inhale` | 2 | **wind of the roar**, first .7 s of clip `roar` | It takes the air away from him. |
-| `tyrant-roar` | 2 | the roar, from .7 s; once more, softer, when he leaves | A wall of breath with a chest behind it that breaks into beats and spit. |
+| `tyrant-roar` | 5 | the roar, from .7 s; once more, softer, when he leaves | A big cat's throat wide open, an alligator's chest under it, an elephant's breath; it tears, stops, starts, and flutters out (`tools/vista/sound/real/`). |
 | `tyrant-flesh` | 3 | steel | It goes in, and nothing answers. |
 | `tyrant-pain` | 3 | a blow now and then, a hard one sooner | More anger than hurt. |
 | `tyrant-crash` | 2 | the run ends in rock or trunk | Skull, shoulder, grit. |
@@ -131,7 +133,9 @@ From the Tyrant's clips seven words are wanted, `onEvent(word,{x,z,v})`: `foot_d
 
 86 files, 20 sounds, `game/vista/snd/place/shore/`; the class `js/shore-place-snd.js`. **Measured, not listened to: nobody has heard any of it, in the game or outside it.** A calm, bright beach: small waves, no roar.
 
-**One thing to know first.** No sea was ever recorded for this project, and none could be fetched from where these were made. The surf is dense rain on water, a stream, splashes and a lapping quay, slowed and drawn into the shape of waves. By its numbers that is a wave. Whether it *is* one, only an ear can say. If it is not, one CC0 recording of a small surf is worth more than any more work on this.
+**The sea is a real one** (since 1 January 2027). `surf`, `surf_edge`, `run_up` and `draw_back` are waves of 30 cm on a sand beach in Corsica, recorded twice: from ten metres up the beach and with the microphones at the water. `rock_slap` is small waves on rock in Brittany, a fifth slower; `cave_surf` a beach heard in the mouth of a sea cave, with the low roll of another cave under it. All five recordings are CC0, their pages stand in `CREDITS.md`; recipe `tools/vista/shore-snd/sea.py`. Only cut, a rumble taken off below, one end laid into the other, the waterline's swells halved, a wave that goes back dulled a little. Names, lengths, loudness and loops are those of the made ones before, which lie in `old/`: `tools/vista/shore-snd/listen.html` plays old and new against each other. The other water (`slosh`, `river`, `pools`, `wade_…`, `surge`) is still made of rain, a stream and splashes.
+
+What the spectrograms show: in `surf` a wave about every six seconds (3 to 8, never even), each a bright column of foam from 300 Hz to 16 kHz over a steady low wash below 250 Hz; the made one ended at 5 kHz. At the waterline shorter, closer laps every 2 to 6 seconds. No held note in any of them.
 
 | Sound | Files | Heard | It should sound like |
 |---|---|---|---|
@@ -160,15 +164,15 @@ As it leaves the page, sixty seconds at each spot with the waves of the class (`
 | as it leaves the page | loudness LUFS | loudest .4 s | peak dBFS |
 |---|---|---|---|
 | **the rain of the painted town**, right as it is | -40.5 | -38.7 | -18.6 |
-| at the waterline | -35.5 | -31.0 | -20.7 |
-| 12 m up the beach | -40.1 | -34.8 | -24.4 |
-| at the trees | -40.3 | -37.3 | -25.5 |
-| river mouth | -34.4 | -30.8 | -18.4 |
-| headland | -35.4 | -30.7 | -20.2 |
-| in the cave | -39.1 | -32.4 | -22.3 |
+| at the waterline | -35.2 | -29.4 | -18.3 |
+| 12 m up the beach | -39.7 | -33.1 | -21.0 |
+| at the trees | -40.3 | -36.9 | -25.7 |
+| river mouth | -34.0 | -28.4 | -17.2 |
+| headland | -35.3 | -30.2 | -17.5 |
+| in the cave | -39.0 | -32.5 | -20.7 |
 <!-- /place-loud -->
 
-The warnings of the dinosaurs reach -13 to -21 in their loudest twentieth of a second, the shore with all its waves -29. Everything can be set in two lines at the top of the class (`LEVEL`, `ONCE`), or all at once with `volume`.
+The warnings of the dinosaurs reach -13 to -21 in their loudest twentieth of a second, the shore with all its waves -26 at its very loudest (with the made sea it was -29). Everything can be set in two lines at the top of the class (`LEVEL`, `ONCE`), or all at once with `volume`.
 
 ### For Marlow: how to attach it
 
@@ -196,27 +200,27 @@ if (room?.still) { if ((tick -= dt) <= 0) { tick = .05; mixFires(fires); } burn(
 
 ### Measured
 
-Loops are closed rings: made without an end, not faded into each other afterwards. Each file carries .4 s of its other end on both sides, so that no decoder's padding is ever heard; the loop runs between the two seconds given. *Step*: the jump from the last sample to the first, beside the biggest ordinary one in the same loop, both in average steps. *Ends alike*: how far what lies before the beginning differs from what lies before the end. *Rank*: how many of 200 other places in the loop change less than the seam does; 100 would be a seam one can find.
+Loops are closed rings: made without an end, not faded into each other afterwards. (The three of the sea are: what the recording goes on with past the end, 4 to 5 s, is laid over its beginning at equal power, at a place where the sea is alike at both.) Each file carries .4 s of its other end on both sides, so that no decoder's padding is ever heard; the loop runs between the two seconds given. *Step*: the jump from the last sample to the first, beside the biggest ordinary one in the same loop, both in average steps. *Ends alike*: how far what lies before the beginning differs from what lies before the end. *Rank*: how many of 200 other places in the loop change less than the seam does; 100 would be a seam one can find.
 
 <!-- place -->
 | sound | files | s | channels | peak dBFS | loudness in the file | seam: step / ends alike / rank |
 |---|---|---|---|---|---|---|
-| `surf` | 1 | **48.000**, loop 0.4 to 48.4 | 2 | -4.9 | -22.0 | 1.5 of 16.5 / -99.0 dB / 15 |
-| `surf_edge` | 1 | **37.000**, loop 0.4 to 37.4 | 2 | -3.9 | -21.9 | 3.6 of 59.8 / -17.5 dB / 19 |
+| `surf` | 1 | **48.000**, loop 0.4 to 48.4 | 2 | -2.6 | -21.8 | 0.4 of 45.9 / -99.0 dB / 17 |
+| `surf_edge` | 1 | **37.000**, loop 0.4 to 37.4 | 2 | -4.5 | -21.9 | 1.3 of 40.2 / -13.0 dB / 18 |
 | `slosh` | 1 | **29.000**, loop 0.4 to 29.4 | 2 | -6.2 | -22.0 | 0.7 of 17.4 / -32.5 dB / 23 |
 | `river` | 1 | **41.000**, loop 0.4 to 41.4 | 2 | -6.5 | -21.9 | 1.8 of 15.8 / -19.8 dB / 36 |
 | `pools` | 1 | **31.000**, loop 0.4 to 31.4 | 2 | -2.4 | -22.0 | 1.0 of 134.2 / -26.6 dB / 24 |
 | `jungle` | 1 | **43.000**, loop 0.4 to 43.4 | 2 | -5.5 | -22.0 | 1.4 of 10.8 / -21.5 dB / 39 |
 | `insects` | 1 | **53.000**, loop 0.4 to 53.4 | 2 | -2.4 | -21.9 | 0.2 of 61.8 / -15.3 dB / 34 |
-| `cave_surf` | 1 | **44.000**, loop 0.4 to 44.4 | 2 | -5.0 | -22.0 | 1.8 of 12.7 / -25.6 dB / 53 |
+| `cave_surf` | 1 | **44.000**, loop 0.4 to 44.4 | 2 | -2.7 | -22.0 | 1.8 of 25.9 / -16.9 dB / 73 |
 | `cave_air` | 1 | **39.000**, loop 0.4 to 39.4 | 2 | -8.3 | -22.0 | 1.5 of 8.1 / -99.0 dB / 28 |
 | `beach_wind` | 1 | **46.000**, loop 0.4 to 46.4 | 2 | -7.0 | -22.0 | 1.7 of 9.9 / -29.3 dB / 63 |
-| `run_up` | 8 | 2.6 to 4.2 | 1 | -8.5 | -19.9 |  |
-| `draw_back` | 8 | 2.3 to 3.4 | 1 | -7.3 | -20.0 |  |
+| `run_up` | 8 | 2.6 to 4.2 | 1 | -3.3 | -20.0 |  |
+| `draw_back` | 8 | 2.3 to 3.4 | 1 | -3.0 | -20.0 |  |
 | `wade_slow` | 10 | 1.0 to 1.0 | 1 | -2.5 | -20.0 |  |
 | `wade_fast` | 10 | 0.7 to 0.7 | 1 | -2.5 | -20.0 |  |
 | `surge` | 4 | 2.4 to 3.1 | 1 | -7.3 | -20.0 |  |
-| `rock_slap` | 7 | 1.7 to 2.5 | 1 | -2.5 | -20.0 |  |
+| `rock_slap` | 7 | 1.7 to 2.5 | 1 | -2.4 | -20.0 |  |
 | `leaf_gust` | 6 | 3.2 to 4.8 | 1 | -5.8 | -20.0 |  |
 | `sand_hiss` | 6 | 1.9 to 3.0 | 1 | -3.8 | -20.0 |  |
 | `far_call` | 7 | 2.4 to 3.1 | 1 | -2.6 | -20.0 |  |
@@ -224,6 +228,8 @@ Loops are closed rings: made without an end, not faded into each other afterward
 <!-- /place -->
 
 ## How they were made
+
+(The dinosaurs, and of the place all but the sea.)
 
 As every animal here before: cut, slowed and layered from CC0 recordings, nothing synthesised, and whatever holds a note pressed down (`untune`). The first recordings are not in the repository and could not be fetched, so these are cut from the project's **finished** CC0 sounds: ravens, goose and porcupine of the Court, the Beast's dogs and lions, water of the choir, sand, cloth and bone. That is one generation more than the others, partly out of mp3. Should a voice not convince, recording or fetching a new CC0 animal for it is the way, not more filtering. Which files went into which: `tools/vista/shore-snd/used.json`; the credits: `game/vista/snd/fight/shore/CREDITS.md`.
 
@@ -234,6 +240,7 @@ As every animal here before: cut, slowed and layered from CC0 recordings, nothin
 | `kit.py` | the knives; most of them are the serpent's |
 | `check_shore.py [name …] [--write] [--pictures folder]` | the measurements below. `--write` puts the table into this file |
 | `place.py` `build_place.py [group …]` `place.mjs [--write] [--out folder]` | the place itself: recipes, build (a minute), proof. `--out` writes a walk along the beach to listen to |
+| `sea.py <recordings> [group …]` | the recorded sea (seconds). `build_place.py` never touches those files; `build_place.py -` writes only the lists and credits |
 | `great.mjs [--out folder]` | the two great ones in their real fights: `js/fight-clubtail.js`, `js/fight-tyrant.js`, the Club-tail's own bones and clips. `desk.mjs`: the stand-in for the browser's audio both use |
 | `fight.mjs [--out folder]` | the three pack classes in real fights by the rules of `js/roam-*.js`, without a page. `--out` writes each fight as one wav to listen to |
 
@@ -315,6 +322,8 @@ Made by `check_shore.py` from the finished files.
 | `runner-nip0` | 0.80 | -3.4 | -16.5 | 2536 | 0.59 | 10 | 0 | 0 |
 | `runner-nip1` | 0.80 | -1.8 | -16.5 | 2620 | 0.64 | 9 | 0 | 0 |
 | `runner-nip2` | 0.80 | -3.3 | -16.5 | 2708 | 0.60 | 7 | 0 | 0 |
+| `runner-nip3` | 0.80 | -1.9 | -16.5 | 2690 | 0.64 | 7 | 0 | 0 |
+| `runner-nip4` | 0.80 | -2.6 | -16.5 | 2567 | 0.61 | 9 | 0 | 0 |
 | `runner-step0` | 0.17 | -18.2 | -27.0 | 999 | 0.69 | 8 | 120 | 0 |
 | `runner-step1` | 0.17 | -18.2 | -27.0 | 795 | 0.74 | 8 | 60 | 0 |
 | `runner-step2` | 0.17 | -15.7 | -27.0 | 2499 | 0.77 | 9 | 40 | 0 |
@@ -333,6 +342,8 @@ Made by `check_shore.py` from the finished files.
 | `surf-part0` | 1.30 | -13.9 | -22.0 | 1048 | 0.62 | 4 | 20 | 0 |
 | `surf-part1` | 1.55 | -12.6 | -22.0 | 1175 | 0.60 | 4 | 30 | 0 |
 | `surf-part2` | 1.10 | -12.8 | -22.0 | 1123 | 0.60 | 4 | 30 | 0 |
+| `surf-part3` | 1.42 | -13.6 | -22.0 | 1267 | 0.62 | 4 | 10 | 0 |
+| `surf-part4` | 1.20 | -14.2 | -22.0 | 1391 | 0.60 | 4 | 30 | 0 |
 | `surf-runoff0` | 2.10 | -4.3 | -17.0 | 2079 | 0.62 | 4 | 50 | 0 |
 | `surf-runoff1` | 2.10 | -8.5 | -17.0 | 1853 | 0.63 | 4 | 50 | 0 |
 | `surf-rattle0` | 1.60 | -7.9 | -19.0 | 437 | 0.65 | 3 | 30 | 0 |
@@ -367,6 +378,8 @@ Made by `check_shore.py` from the finished files.
 | `flyer-clack0` | 0.16 | -1.5 | -18.0 | 1677 | 0.69 | 9 | 0 | 0 |
 | `flyer-clack1` | 0.18 | -2.6 | -18.0 | 1486 | 0.58 | 9 | 0 | 0 |
 | `flyer-clack2` | 0.14 | -2.1 | -18.0 | 1214 | 0.74 | 9 | 0 | 0 |
+| `flyer-clack3` | 0.17 | -2.8 | -18.0 | 1092 | 0.75 | 9 | 0 | 0 |
+| `flyer-clack4` | 0.15 | -2.6 | -18.0 | 1065 | 0.73 | 7 | 0 | 0 |
 | `flyer-beak0` | 0.68 | -1.4 | -14.5 | 498 | 0.69 | 7 | 30 | 0 |
 | `flyer-beak1` | 0.68 | -2.1 | -14.5 | 595 | 0.79 | 6 | 10 | 0 |
 | `flyer-knuckle0` | 0.27 | -17.5 | -26.0 | 654 | 0.68 | 6 | 50 | 0 |
@@ -421,6 +434,8 @@ Made by `check_shore.py` from the finished files.
 | `club-flesh0` | 0.23 | -3.5 | -15.0 | 761 | 0.65 | 10 | 10 | 0 |
 | `club-flesh1` | 0.23 | -4.3 | -15.0 | 1036 | 0.66 | 8 | 10 | 0 |
 | `club-flesh2` | 0.23 | -2.2 | -15.0 | 1022 | 0.74 | 9 | 30 | 0 |
+| `club-flesh3` | 0.23 | -2.3 | -15.0 | 685 | 0.69 | 10 | 10 | 0 |
+| `club-flesh4` | 0.23 | -4.8 | -15.0 | 858 | 0.76 | 9 | 0 | 0 |
 | `club-crack0` | 0.58 | -1.9 | -12.0 | 656 | 0.62 | 7 | 0 | 0 |
 | `club-crash0` | 0.88 | -2.2 | -12.0 | 369 | 0.68 | 5 | 10 | 0 |
 | `club-crash1` | 0.88 | -1.5 | -12.0 | 489 | 0.71 | 6 | 10 | 0 |
@@ -480,6 +495,8 @@ Made by `check_shore.py` from the finished files.
 | `tyrant-flesh0` | 0.25 | -4.1 | -15.0 | 728 | 0.70 | 11 | 10 | 0 |
 | `tyrant-flesh1` | 0.25 | -5.6 | -15.0 | 734 | 0.64 | 9 | 0 | 0 |
 | `tyrant-flesh2` | 0.25 | -3.8 | -15.0 | 642 | 0.66 | 9 | 0 | 0 |
+| `tyrant-flesh3` | 0.25 | -4.4 | -15.0 | 698 | 0.68 | 9 | 0 | 0 |
+| `tyrant-flesh4` | 0.25 | -5.6 | -15.0 | 801 | 0.61 | 8 | 0 | 0 |
 | `tyrant-pain0` | 0.80 | -6.5 | -15.5 | 382 | 0.66 | 3 | 50 | 0 |
 | `tyrant-pain1` | 0.72 | -6.5 | -15.5 | 395 | 0.67 | 4 | 30 | 0 |
 | `tyrant-pain2` | 0.90 | -6.5 | -15.5 | 322 | 0.69 | 3 | 80 | 0 |

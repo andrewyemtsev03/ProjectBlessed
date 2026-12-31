@@ -75,3 +75,5 @@ Price in the real fight (`cost-fight.mjs`), 2560x1440, him against the same page
 - `node --import ../../hero/modules.mjs court.mjs natural out.mp4 | --stills 2,4 out.jpg`: it stands, follows, turns after him to both sides
 - `node --import ../../hero/modules.mjs cost-fight.mjs --tier Medium|High`: its price in the real fight, card and processor (BENCH flag first)
 - `node cost.mjs --tier Medium|High`: its price a picture
+- `node --import ../../hero/modules.mjs seen.mjs hero|marks|fight|film [out]`: how much of the hero and of the warning marks is seen under it, from the game's far camera (`ONE=clubtail`, `TIER=High`, `OLD=1`: as it was). How it opens: `game/vista/gpu/README.md`, "Great beasts"
+- `node --import ../../hero/modules.mjs over.mjs`: the shape of the opening over a mark, without a page; `cost-seen.mjs --tier Medium|High`: what that opening costs, old and new in turns (BENCH flag first)
