@@ -24,18 +24,11 @@ Director: the fist was lost in snow, dust and motion.
 - `gpu/bone-wear.js`: `BULK` (fist 1.72, thicker bellies, wrist and elbow), `GUARD` farther out and higher, `rolls(dt)` keeps the back of the hand up at rest and in blows (the camera looked into the open grip), lighter `dusk` paint, no glow.
 - `js/relic-bone.js` `dusty`/`grit`, `weapons.json` blows.hook and pound `dust` 0.2: a fist throws far less dust, in a ring round itself, no spark light, thinner wake (`WAKE.fist` .4), and stands .12 s in the ground. Damage unchanged.
 
-### Done and proven on ba28b34c (main was merged in afterwards as 8ec90385: only check.mjs ran on that)
-- Seen in stills from the game camera, standing and walking: longsword right, dagger left, Mjolnir. The pound (longsword) and hook (dagger) were seen from wind-up to landing, before the last change of the wrist's thickness only.
-- `bone-arms.mjs dead --part bare1`, `bare2`, `bare3` pass. `check.mjs` passes.
+### Finished and proven (cdea2ad4, 31 December evening)
+- `bone-arms.mjs dead`: bare1 to bare4, `--part bare --only fategun`, 1/3 to 3/3, real. `bone-ready.mjs` demo and worn. `bone-first.mjs` fist (new: longsword and the empty hand), longsword, dagger, torch, pistol, mjolnir, widowhook. `inventory.mjs page` field, bare, after, next; `gallery dead --straight --part worn`. `bone-load.mjs cold`. `check.mjs`.
+- Trial merge with main (db2d7001, no conflict, played from a copy with FIGHT_GAME): bare1, bare3, 1/3, bone-first fist and longsword pass.
+- Seen: all ten ways to hold one weapon for one hand, and Mjolnir, standing and striking. Media folder: `giantbone-fist.jpg`, `giantbone-fist.mp4` (79.9 s, played through).
+- Cost, `bone-cost.mjs` (new; RTX 4070, 2560x1440 High, card at 0 to 3 % before): in the one row no other program disturbed 8.89 ms without the relic and 9.00 with it, standing; 8.80 and 9.06 striking. The other rows were disturbed by other browsers (8.8 to 15.4 ms) and say nothing about so small a difference.
 
-### Half done
-- `bare4`: started, its browser was closed from outside while the page loaded. No result (it passed on the code before this turn).
-- `giantbone-fist.jpg` and `giantbone-fist.mp4` in the media folder still show the OLD look.
-
-### Not run on this code
-- `bone-arms.mjs` bare4, `--part bare --only fategun`, 1/3 to 3/3, real, power1 to power5; `bone-first.mjs`; `bone-ready.mjs` demo and worn; `inventory.mjs page` parts; `bone-load.mjs cold`.
-- Never looked at with this look: torch, pistol, Fate gun, Cinder Maw left, Severance both ways, longsword left, dagger right.
-- Frame rate: unmeasured since the trails changed, nor with the second arm.
-
-### Exact next step
-`node tools/vista/fight/bone-arms.mjs dead --part bare4`, then the list above one by one, then the new sheet and film, then the frame rate under the BENCH flag.
+### Not run again
+- power1 to power5 after the fist's hit stop in the ground went from .05 to .12 s: damage numbers are the same, damage a second can only be a little lower. bone-first thornblade and harvester: untouched since they passed.
