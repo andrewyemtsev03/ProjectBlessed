@@ -202,6 +202,7 @@ def skin(e, i, rng):
 G = {'sleep_in': (one(sleep_in, 2), -20.5), 'settle': (one(settle, 5), -20), 'sleeps': (one(sleeps, 1), -16), 'tremble': (one(tremble, 1), -18), 'rush': (one(rush, 2), -16), 'brace': (one(brace, 2), -19), 'thud': (one(thud, 3), -11), 'drop': (one(drop, 2), -17), 'slam': (one(slam, 2), -11), 'sweep': (one(sweep, 2), -13), 'crush': (one(crush, 2), -11), 'uncoil': (one(uncoil, 2), -17), 'turn': (one(turn, 2), -17), 'steam': (one(steam, 3), -14), 'giveup': (one(giveup, 1), -17), 'freeze': (one(freeze, 1), -14), 'burnout': (one(burnout, 1), -14), 'falls': (one(falls, 1), -12), 'last': (one(last, 1), -15), 'slide_slow': (one(slide_slow, 1), -20, 'loop'), 'slide_fast': (one(slide_fast, 1), -16, 'loop'), 'slide_wheat': (one(slide_wheat, 1), -18, 'loop')}
 for f, n, l, *k in [(sleep_out, 2, -18.5), (up, 1, -13), (lid, 1, -23), (scream, 1, -12), (warnbite, 3, -12), (warnslam, 2, -12), (warnbreath, 2, -13), (warnsweep, 2, -12.5), (warnloop, 2, -12.5), (draw, 2, -20), (hiss, 2, -14), (rattle, 1, -19, 'loop'), (lunge, 3, -16), (snap, 3, -12), (lies, 2, -18), (rise, 2, -18), (breathon, 1, -12), (breath, 1, -14, 'loop'), (breathoff, 1, -16), (pant, 4, -20), (tire, 1, -17), (recover, 1, -17), (hurt, 3, -14), (stun, 1, -13), (hide, 3, -16), (wound, 3, -14), (die, 1, -12), (skin, 1, -24, 'loop')]:
     for e, m in two(f, n).items(): G[f'{f.__name__}_{e}'] = (m, l, *k)
+REAL = ('scream', 'die', 'last')   # throats of real animals since: ../real/real.py makes them, with what the recipes above gave (old/) lying under them
 WAV = ('snap', 'thud', 'hide', 'wound', 'hurt', 'slam', 'crush', 'lunge', 'warnbite', 'steam')
 def seam(x):
     """end runs into start: the last .4 s are laid over the first. Written with .4 s of itself before and behind, so that no coder's edge is ever heard"""
@@ -224,6 +225,6 @@ def sf_k(x):
     for f in B._m._filters.values(): x = f.apply_filter(x)
     return x
 if __name__ == '__main__':
-    todo = [n for n in G if not sys.argv[3:] or any(n == a or n.startswith(a+'_') for a in sys.argv[3:])]; p = f'{OUT}/sounds.json'; old = json.load(open(p)) if os.path.exists(p) else []
+    todo = [n for n in G if n.split('_')[0] not in REAL and (not sys.argv[3:] or any(n == a or n.startswith(a+'_') for a in sys.argv[3:]))]; p = f'{OUT}/sounds.json'; old = json.load(open(p)) if os.path.exists(p) else []
     with cf.ProcessPoolExecutor(8) as ex: new = [l for r in ex.map(make, todo) for l in r]
     keep = [l for l in old if l['group'] in G and l['group'] not in todo]; order = list(G); L = sorted(keep+new, key=lambda l: (order.index(l['group']), l['file'])); open(p, 'w', newline='\n').write('[\n'+',\n'.join(' '+json.dumps(l) for l in L)+'\n]\n'); print(len(new), 'files made,', len(L), 'in the list')

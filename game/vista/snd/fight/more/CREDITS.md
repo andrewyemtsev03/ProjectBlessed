@@ -10,7 +10,7 @@ Cut, slowed and layered for Project Blessed from the finished recordings of this
 | choir/step_water (4) | steam |
 | choir/stone_grit (6) | card_land, dig, frostway |
 | court/cloth_flap (8) | cloak, roll, ui_close, ui_lift, ui_open |
-| court/cloth_snap (14) | card_turn, cloak, crit, plunge, ui_look, ui_put, wound |
+| court/cloth_snap (14) | card_turn, cloak, plunge, ui_look, ui_put, wound |
 | court/fall_drift (7) | card_land, rollsand |
 | court/pebble_fall (12) | depth |
 | court/pole_creak (5) | cloak |
@@ -19,7 +19,7 @@ Cut, slowed and layered for Project Blessed from the finished recordings of this
 | court/slide_court (3) | roll |
 | court/slide_drift (5) | rollsand |
 | court/stall_break (3) | swordwood, thornwood |
-| court/step_slab (8) | crit, daggerglass, swordglass, thornglass, torchglass |
+| court/step_slab (6) | daggerglass, swordglass, thornglass, torchglass |
 | court/wood_splinter (8) | crowhit, daggerwood, swordwood, thornwood, torchwood |
 | court/wood_tick (14) | card_turn, ui_close, ui_lift, ui_no, ui_open, ui_put |
 | field/drag_straw (7) | crowhit, dig |
@@ -33,18 +33,15 @@ Cut, slowed and layered for Project Blessed from the finished recordings of this
 | glassworks/drop_sizzle (7) | burn, steam |
 | glassworks/kiln_settle (6) | tree_deep |
 | glassworks/steam_puff (4) | steam |
-| glassworks/step_shards (22) | crit, frostway |
+| glassworks/step_shards (22) | frostway |
 | lantern_creak (5) | tree_iron |
-| ossuary/bone_scatter (3) | handshut |
-| ossuary/bone_shift (10) | daggerglass, daggerwood, handhit, handshut, swordglass, swordwood, thornglass, thornwood, torchglass, torchwood |
+| ossuary/bone_shift (9) | daggerglass, daggerwood, handhit, swordglass, swordwood, thornglass, thornwood, torchglass, torchwood |
 | ossuary/glass_belljar (3) | handhit |
 | ossuary/glass_scatter (6) | daggerglass, swordglass, thornglass, torchglass |
 | ossuary/moth_jar (5) | ui_look |
 | ossuary/roll_tile (3) | roll |
 | ossuary/root_creak (4) | frostway |
-| ossuary/step_bone_snap (3) | crit |
 | ossuary/step_dust (10) | ui_close, ui_no, ui_put |
-| ossuary/step_glass (3) | handshut |
 | ossuary/step_glass_crack (8) | daggerglass, handhit, swordglass, thornglass, torchglass |
 | ribbon_flutter (3) | card_turn |
 | scorpion/hit (6) | wound |

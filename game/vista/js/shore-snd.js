@@ -5,7 +5,7 @@
 // tell()/untell(): the warning of one animal. It ends when that animal is struck down or frozen
 import {FightSound} from './fight-snd.js';
 export const R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-export const FLESH={'dagger-flesh':4,'sword-flesh':4,'torch-flesh':4,'thorn-flesh':4},HORN={'dagger-horn':4,'sword-horn':4,'torch-horn':4,'thorn-horn':4};
+export const FLESH={'dagger-flesh':4,'sword-flesh':6,'torch-flesh':4,'thorn-flesh':4},HORN={'dagger-horn':4,'sword-horn':4,'torch-horn':4,'thorn-horn':4};
 export class ShoreSound extends FightSound{
  constructor(ear,list,most=12){super(ear,{dir:'shore/',list:{...list,...FLESH}});this.MOST=most;this.when={};this.on={};this.own=new Set();this.warned=new Map();this.now=new Map();this.voice=0;this.rest=1+R()*2}
  // seconds by the sound's own clock. Before the storm has begun nothing plays, and nothing is counted

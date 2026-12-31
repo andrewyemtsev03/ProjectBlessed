@@ -130,7 +130,7 @@ export class Mind extends Foe{
 
 /* ---- his sounds: bell and metal ---- */
 export class Sound extends FightSound{
- constructor(ear){super(ear,{list:{toll:3,tollc:3,knell:2,dent:5,clank:5,raise:3,haul:3,dying:1,fall:3/* bronze on the ground, his alone */}})}
+ constructor(ear){super(ear,{list:{toll:3,tollc:3,knell:2,dent:5,clank:5,raise:3,haul:6,dying:1,fall:3/* bronze on the ground, his alone */}})}
  dent(d,at,crit){this.play('dent',{at,r:d>0?1:.944,g:crit?1.35:1,w:.14,far:14,vary:.012});if(crit)this.play('crit',{at,w:.12,far:14})}
  toll(n,crack,at,big){this.play(crack>.42?'tollc':'toll',{at,pick:n,g:.92+big*.1,w:.3,far:13,vary:.006})}
  clank(v,at){const T=performance.now()/1e3;if(v<.05||T-(this.ct||0)<.09)return;this.ct=T;this.play('clank',{at,g:.25+v*1.1,w:.1,far:7,vary:.008})}
