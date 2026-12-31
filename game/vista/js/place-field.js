@@ -6,7 +6,7 @@
    wheat    every clump by kind (rows: wheat_stand.bin and what js/field-edge.js adds), the models they are made of and how to bend them
    verge    where the field ends without a fence (js/field-edge.js)
    disc     how big the moon looks, half of it, in degrees. Its light comes from the same side, but from higher up (sun), so that the shadow of the post lies as in the picture */
-import * as THREE from 'three';import {GLTFLoader} from '../lib/addons/loaders/GLTFLoader.js';import {MeshoptDecoder} from '../lib/addons/libs/meshopt_decoder.module.js';
+import * as THREE from 'three';import {WIDE} from './camera.js';import {GLTFLoader} from '../lib/addons/loaders/GLTFLoader.js';import {MeshoptDecoder} from '../lib/addons/libs/meshopt_decoder.module.js';
 import {surface} from './material.js';import {Swing} from './life.js';import {ring,SPAN} from './field-ring.js';import {verge,lie,grown} from './field-edge.js';
 import {texture,vec2,vec3,float,mix,smoothstep,attribute,dot,If} from 'three/tsl';
 const D='assets/field/',P=D+'props/',V=(...a)=>new THREE.Vector3(...a);
@@ -61,6 +61,6 @@ export async function build({assets:Q}){
   probe:[0,2.5,0],probeLamps:0,under:(x,z)=>Math.hypot(x,z)<10.8?'field':fire.warm(x,z)>.02||Math.hypot(x,z)<13?'ash':'straw',hear:{place:'field',room:{center:A.fight.centre,ring:[A.fire_ring.inner,A.fire_ring.outer],post:A.post.position,cart:A.cart.position,farm:A.rise.farmhouse.position}},trail:{depth:0,old:0,paths:[]},
   parts:{ropes:swings,wheel},spots:{first:[A.hero_entry.position[0],A.hero_entry.position[2]-.8,Math.PI],again:[1.4,8.2,Math.PI]},home:[3.4,-6.4,-.21]/* anchors.fight.home lies right behind the post as he sees it on coming in: a little to the right the Scythecrow stands free against the fire */,
   update(t,dt,w){for(const s of swings)s.step(dt,t,w.wind);/* the free wheel: a gust gets hold of it, then it runs down with a rattle */const W=wheel;if(W&&dt>0){const g=w.wind.gust(A.cart.position[0],A.cart.position[2]);W.v+=((g>.30?(g-.30)*5.2:0)-W.v*(.55+.25*Math.sin(W.a*12)))*dt*.9;W.a+=W.v*dt;W.m.quaternion.copy(W.q).multiply(new THREE.Quaternion().setFromAxisAngle(V(1,0,0),W.a))}},
-  camera:{game:{start:[A.hero_entry.position[0],A.hero_entry.position[2]],yaw:-19,pitch:21,dist:14.5,fov:56,min:8,max:22,lift:1,ahead:0},inspect:{pos:pic.position,target:pic.target,fov:pic.fov}},
+  camera:{game:{start:[A.hero_entry.position[0],A.hero_entry.position[2]],yaw:-19,...WIDE,ahead:0},inspect:{pos:pic.position,target:pic.target,fov:pic.fov}},
   views:{picture:{pos:[-7.6,8.2,21.6],target:[1.2,.2,-3.4],fov:pic.fov,stand:[3.2,-1.0,Math.PI+.4]},middle:game(1.2,3.2,{yaw:Math.PI}),entry:game(0,9.8,{yaw:Math.PI}),left:game(-9.4,1.5,{yaw:-1.6}),right:game(9.6,-3.4,{yaw:1.9}),far:game(-2,-9.6,{yaw:Math.PI}),
    fire:{pos:[-7.6,1.7,7.4],target:[-12.2,.55,9.2],fov:42,stand:here},cart:{pos:[4.8,1.8,6.2],target:[8.9,.7,1.8],fov:42,stand:[5.6,1.2,1.5]},post:{pos:[-3.2,1.5,5.2],target:[0,1.9,0],fov:44,stand:[-1.6,1.4,2.2]},wheat:{pos:[10.6,1.9,-8.4],target:[17.5,.8,-13.2],fov:46,stand:here},rise:{pos:[2,3.2,6],target:[20,3.4,-17],fov:34,stand:here}}}}

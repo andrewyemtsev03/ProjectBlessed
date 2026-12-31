@@ -2,7 +2,7 @@
    What a place is stands in place.js. This one has four things of its own, plain numbers which gpu/ossuary.js turns into light, glass and air:
    lamps    every single flame: {pos, k: how strong, height, jar: the number of the vessel it burns in, out: it was never lit}            jars     every vessel that can break or go: {kind, prop, M, lamps}
    glass    the corners of all glass, by the name of the piece, and where a piece of it stands            webs     the same for the cobwebs            grit     where the roots let dry earth fall */
-import * as THREE from 'three';
+import * as THREE from 'three';import {WIDE} from './camera.js';
 import {attribute,varyingProperty,vec3,mix,smoothstep,float,normalize,texture,vec2} from 'three/tsl';
 import {surface} from './material.js';
 const D='assets/ossuary/',P=D+'props/',WAX=[1,.54,.27];
@@ -61,6 +61,6 @@ export async function build({assets:Q}){
   fog:{density:.012,height:9,floor:.0030,wind:.3,color:[.00060,.00050,.00042],far:[.0006,.0005,.0004],shafts:[0,0,0],reach:1,top:.1},
   look:{ambient:[.0125,.0112,.0096],exp:1.52,bloom:.11,grain:.03,vig:.60,sharp:.24,sat:1.04,con:1.14,black:.017,shadows:[-.012,.0,.020],mids:[.022,-.002,-.022],highs:[.050,-.002,-.06],near:1,bounce:1,mirror:1,air:.30,dust:.5,sky:[.0010,.0014,.0021],horizon:[.0002,.0002,.0003],glint:1,aperture:.0035,gameAperture:.0014},
   probe:[0,2.5,0],probeLamps:0,hear:{place:'ossuary',room:{center:A.fight.centre,radius:A.fight.radius,lamps:lamps.map(l=>l.pos),jars:jars.filter(j=>/^jar/.test(j.kind)&&!j.broken).map(j=>j.at),stacks,roots:grit.map(g=>g.pos),dust:heaps,bones:lie(/skull|femur|tibia|humerus|heap/).map(q=>({pos:q.position,radius:/heap/.test(q.prop)?1.2:.5})),glass:[{pos:[0,0,0],radius:2.6},...lie(/litter|broken/).map(q=>({pos:q.position,radius:.9}))]}},trail:{depth:0,old:0,paths:[]},
-  camera:{game:{start,yaw:0,pitch:38,dist:20,fov:45,min:11,max:26,lift:1,ahead:0},inspect:{pos:pic.position,target:pic.target,fov:pic.fov}},
+  camera:{game:{start,yaw:0,...WIDE,ahead:0},inspect:{pos:pic.position,target:pic.target,fov:pic.fov}},
   views:{picture:{pos:pic.position,target:pic.target,fov:pic.fov,stand:[2.4,4.6,Math.PI]},middle:game(0,2.6),entry:game(stand[0],stand[1],{yaw:Math.PI}),stair:game(...start,{yaw:Math.PI}),far:game(-1.6,-8.2,{yaw:Math.PI}),left:game(-8.6,-2.4,{yaw:-1.6}),right:game(8.6,.6,{yaw:1.6}),near:game(4.2,9.4,{yaw:.4}),
    jar:{pos:[7.6,3.3,8.9],target:[9.05,2.75,11.26],fov:34,stand},jar_far:{pos:[1.3,2.1,-9.6],target:[0,2.05,-12.2],fov:34,stand},shelf:{pos:[-5.6,2.4,-6.4],target:[-8.6,2.0,-9.6],fov:44,stand},window:{pos:[1.4,2.0,-5.0],target:[0,3.7,-13.2],fov:52,stand},shaft:{pos:[2.4,2.2,5.6],target:[-4.2,2.6,-6.4],fov:58,stand:[-3.4,-2.6,2.4]},floor:{pos:[1.6,1.5,6.6],target:[-1.4,.0,-1.6],fov:48,stand:[2.6,-1.2,2.8]},centre:{pos:[2.9,2.5,3.9],target:[0,.55,0],fov:42,stand}}}}
