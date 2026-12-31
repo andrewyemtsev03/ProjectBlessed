@@ -7,7 +7,7 @@ Nobody has heard any of this. Everything here was read from the code and measure
 
 ## Lines for the owners of shared files
 
-Nothing of `more-snd.js` is heard before line 1 is in. Lines 2 to 5 were tried on copies (the place is found exactly once, and the file can still be read); 5 to 7 were measured in the mix. None is in.
+Nothing of `more-snd.js` is heard before line 1 is in. Lines 2 to 5 were tried on copies (the place is found exactly once, and the file can still be read); 5 to 7 were measured in the mix. **All seven are in** (2027-01-01), and `node tools/vista/sound/heard.mjs shore|lady|hand` shows the new sounds beginning on the real page. Since then Our Lady's sounds, the weapons in hide and the hits on the scorpion are cut from real recordings (`tools/vista/sound/real/`), so the numbers for them below are those of the old ones.
 
 1. `gpu-fight.html`, after the line of `loot-reveal.js`:
    `<script type="module" src="./js/more-snd.js"></script>`
@@ -110,6 +110,29 @@ Fewer than four, and begun more than once within five seconds in the fights belo
 | fight/shore/flyer-beak | 2 | 4 |
 | fight/shore/surf-fallsand | 1 | 2 |
 | fight/shore/tyrant-growl | 2 | 4 |
+
+## A warning is always heard
+
+`js/tell-mix.js`: while an enemy's warning sounds, all else the fight plays steps back and comes back softly; the numbers for each enemy stand in its table `TELLS`. Rain and place are not touched. It needs one line in `gpu-fight.html`, after `more-snd.js`: `<script type="module" src="./js/tell-mix.js"></script>`. Its numbers count on lines 5 to 7 above; without them the Bellwraith and the Hand stay at 26 and 27 % hidden.
+
+Eight runs of each fight with chances the numbers were not made with (`mix.mjs --from=20 --runs=8`, the Bellwraith, the Hand and the Lady with `--gain=raise:2.2`, `hand/handtap:1.6`, `lady/ladywind:1.6`, which are lines 5 to 7). Before and after are the same run, heard twice. Broken off: he was struck down or began something else before half of the warning was heard. The means of eight runs; one run alone can lie up to 2 dB off.
+
+| fight | warnings | hidden before % | hidden after % | after, without those broken off % | dB over all else | loudest | median | limiter % of the time | limiter most dB | steps back dB, all along / in the loudest .4 s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| bellwraith | 272 | 100 | **3** | 3 | -4.3 / 12.7 | -9.9 / -10.3 | -21.5 / -22.2 | 0 / 0 | 0.8 / 0.9 | 3 / 12 |
+| hand | 269 | 78 | **4** | 4 | 4 / 11.5 | -11.5 / -12 | -22.8 / -23.3 | 0.1 / 0.1 | 1.4 / 1.5 | 2 / 5 |
+| crow | 37 | 68 | **0** | 0 | -4.6 / 11.5 | -12.4 / -11.9 | -22.8 / -22.8 | 0.1 / 0.2 | 1.7 / 1.8 | 2 / 12 |
+| lady | 344 | 21 | **1** | 1 | 10.4 / 13.3 | -12.6 / -13.4 | -21.5 / -21.5 | 0 / 0 | 0.2 / 0 | 2 / 5 |
+| flyer | 152 | 27 | **9** | 9 | 14.8 / 16.5 | -11.9 / -12.3 | -22.6 / -22.9 | 0.1 / 0.1 | 1.8 / 1.6 | 2 / 13 |
+| stalker | 322 | 35 | **9** | 9 | 7.8 / 14.1 | -9.5 / -10.8 | -18.9 / -19.5 | 1.1 / 0.3 | 3.7 / 2.7 | 2 / 10 |
+| clubtail | 377 | 29 | **3** | 3 | 11 / 15.6 | -10.6 / -11.2 | -22.9 / -22.9 | 0.2 / 0.1 | 3 / 2.4 | 2 / 6 |
+| runner | 136 | 35 | **7** | 2 | 8.7 / 12.7 | -13.2 / -13.8 | -25.6 / -26.4 | 0 / 0 | 1 / 0.7 | 2 / 6 |
+| door | 107 | 17 | **3** | 3 | 12 / 14.5 | -8.8 / -9.3 | -18.8 / -18.7 | 1.9 / 1.5 | 4.7 / 4.5 | 1 / 4 |
+| scorpion | 220 | 8 | **1** | 0 | 18.7 / 20.8 | -8.6 / -9.3 | -18.8 / -18.5 | 1.1 / 1.2 | 3.8 / 3.3 | 1 / 5 |
+| tyrant | 429 | 14 | **12** | 0 | 16.1 / 18.3 | -10.6 / -10.9 | -23 / -23 | 0.4 / 0.4 | 4.5 / 4.2 | 2 / 6 |
+| wheel | 0 | - | **-** | - | - / - | -13.3 / -13.3 | -25.6 / -25.6 | 0 / 0 | 1.1 / 1.1 | 2 / 6 |
+
+Two faults of the first measurement are mended here: a critical hit was counted twice, and the flyers' idle beak (the same recording as their warning, played softly) was counted as a warning. The table under "The mix" is still the first one.
 
 ## The mix
 

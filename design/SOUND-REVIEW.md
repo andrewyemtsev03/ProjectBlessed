@@ -1,0 +1,64 @@
+# What Astra heard: the order of work for sound
+
+Astra listened to the whole game (2027-01-01). These are her verdicts as the Director passed them on; they replace the earlier order for the real recordings. Paths are relative to `game/vista/snd/`. After each group: before and after clips for her, then a report.
+
+## State
+
+| group | state |
+|---|---|
+| 1 with the bug and the timing notes | made, waits for her ears |
+| 2 to 5 | open |
+
+## Group 1: pitched glass, the critical hit, the Hand's palm
+
+The Lady's ENTIRE pitched glass family, not only turn, drag and pour: `ladywaltz0` (worst: a recognisable sequence of pitched bubbles and swoops), `ladyfall0`, `ladypour0`, `ladyshat*` (electronic musical cascades), `ladycrack0/1/3` (chimes ~668–691 Hz, heard often in ordinary sword combat), `ladyshed*`, `ladyrush*` (chirps), `ladyturn0-1`, `ladydrag0-2`.
+Wanted: a large window breaking, fragments slipping against each other, single shards landing on wet flagstones, water pouring through broken glass.
+
+- old `fight/crit0-2`: a notification ding on physical blows. Wanted: dry bone fracture or hardwood splitting with a short weighted impact, keeping each enemy's material.
+- `fight/hand/handshut0`: "a cartoon water bubble popping". Wanted: wet leather folding sharply, a damp palm slap, a tiny joint click.
+
+## Group 2: voices of living things
+
+- Tyrant `fight/shore/tyrant-roar*`, `tyrant-growl*`: "a gust becoming thunder, no throat"; sword hits overpower it. Wanted: close lion or tiger growls, elephant exhalation, crocodilian bellow; keep irregular breath and break-up.
+- Club-tail `club-groan*`, `club-grunt*`, `club-die0`: heavy bovine breathing, rhinoceros grunt, closed-mouth moan, nostril exhalation; and not at every stride.
+- Serpent `fight/serpent/scream_*`, `die_*`, `last0`: large reptile exhalation, distressed throat, a failing last breath, with the ice fracture and coal layers kept underneath and the two heads different.
+
+## Group 3: chest and Bellwraith
+
+- `fight/chest/gear0`, `strain0`, `hands0` SOUND LIKE SOMEBODY SPEAKING. `tools/vista/sound/chest/build_hero.py` cuts them, and the knee, from `mg_saddle` ~0.55–1.35 s: discard those cuts. Wanted: leather harness bending, glove gripping iron, loaded strap creaking, wooden hinge resisting.
+- Bellwraith `fight/haul0-2`: a comic squeaky hinge whistle. Wanted: heavy iron chain tightening, links settling under load, rusty iron dragged over iron. Metal only.
+
+## Group 4: weapons, roll, hook
+
+- `fight/shore/*-flesh*`: still a fist on a bag. Wanted: knife, broad blade, cleaver into melon or soaked leather, the withdrawal separately.
+- `fight/weapon/*glass*`, `fight/more/*glass*`.
+- `fight/swing0-5`: one air cut re-pitched for every weapon. Wanted: separate knife, long blade and heavy sword passes with sleeve movement, several speeds.
+- `fight/roll0-2`: the same scrape and bright jingle every time.
+- Widow's Hook `chain_clink_*`, `chain_creak_02/03/05`: sing when slowed. Wanted: one whole gesture, chain thrown over stone, whipped taut, dragged back.
+- `fight/weapon/*wood*`, `fight/wheel/oak*`, `fight/crow/crowhit*`: blunt little knocks. The straw effigy must differ from a wheel.
+
+## Group 5: flyers, runners, scorpion, stalker, the rest
+
+- Flyers `flyer-scream*`, `flyer-beat*`, `flyer-snap*`: a loose wooden board. Wanted: goose or swan take-off, single heavy wingbeats, leather snap. All four `flyer-beat` files reach their impact ~170 ms after the start: check against the downstroke.
+- Runners `runner-yelp*`, `runner-bark*`: squeaky, repetition obvious in packs.
+- Scorpion `scorpion/hurt*`, `die0`, `growl*`: a gunshot and falling debris. Wanted: big-cat pain, snarls, wet impact, shell fracture on the tail.
+- Stalker `surf-rattle*`, `surf-choke*`: a small motor under water. Wanted: crocodile throat, water through nostrils.
+- Serpent `warnbite_*`, `warnloop_*`, `warnsweep_*`: interchangeable rattles. Wanted: bite = violent intake of breath, loop = scales tightening on earth, sweep = heavy sideways scrape.
+- Hanged Man's Hand, activation: no emergence or grip sound. Wanted: forearm through shallow water, wet leather tightening, suction releasing.
+- `place/shore/cave_drip_*`: pitched hollow knocks. Wanted: real drops into shallow pools.
+- `mjolnir/mjolnir-spin*`; `fight/door/dr_warn_pull*`, `clap*`, `brace*`; `fight/wheel/dig0`.
+- The serpent's burn and frost ticks made in `js/serpent-elements.js`: an identical digital click.
+
+## A bug she found (fixed with group 1)
+
+The Stomp's slam never played: it was registered as `tread`, the name of his footsteps, and `bring()` leaves a name that exists alone. It is now `stompslam` (`fight/stomp/slam0-2`). Wanted: heavy timber dropped flat on packed soil, a slab cracking, stones moving outward, grit settling late.
+
+Timing (both done): `ui_close` clicked ~150 ms after its start; `card_turn` peaked at 200–220 ms, where the landing is.
+
+## To be judged by ear: js/tell-mix.js
+
+Clips `mix-<bellwraith|hand|crow|stalker>-off.wav` and `-on.wav`. Juno's worries: the Hand fight may pump, the Bellwraith's own bells may dip too plainly, the Scythecrow's warning may be too loud (+10 dB).
+
+## Do not touch (she says these are good)
+
+Cinder Maw and Severance shots; all the Bellwraith's bronze (strike, clapper, decay, dents, fallen bell); Thorn-iron; Frozen Dead; the Last Door's body impacts; serpent body landing, sliding, steam; the Wheels' skid, breakup, `crash0`, `hit1` (the held line there is real material: do not remove everything that briefly holds a frequency, only what Astra named); Scythecrow cloth and scythe pass; Hand finger taps and main smash; stalker water sounds; Tyrant and Club-tail footfalls and plates; every place's ambience bed (shrine, choir, burning field, ossuary, glassworks, Court, the new Lost Shore surf); chest latch, lid, coins; all of Juno's additions; the town's rain level.
