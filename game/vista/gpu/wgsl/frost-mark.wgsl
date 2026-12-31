@@ -1,5 +1,5 @@
 //#use frost
-// The ground under him. While he stands frozen a little hoar grows out from his feet (fs takes that much of the ground's own colour away, rime lays the hoar's in its place: so it is lit as the snow is). Where he burst it is dark and wet with a thin rime for a few seconds, and then nothing
+// The ground under him. While he stands frozen a little hoar grows out from his feet (it takes the place of the ground's own colour, so it is lit as the snow is). Where he burst it is dark and wet with a thin rime for a second or two, and then nothing
 @bind var tD:texture_depth_2d;
 @bind var tG:texture_2d<f32>;// the breath's own map: how high the ground lies (frost-map)
 @bindU var tN:texture_2d<f32>;
@@ -16,7 +16,5 @@ struct W{@builtin(position) p:vec4f}
 @fragment fn pathOn(o:W)->@location(0) vec4f{let P=worldAt(o.p.xy/F.uRes,textureLoad(tD,vec2i(o.p.xy),0));let k=path(P,vec2i(o.p.xy));if(k<.004){discard;}return vec4f(pale(vec3f(.47,.68,1.))*k,k);}
 // hoar: patches and needles, thickest at the feet, never a round spot
 fn hoar(f:Foe,P:vec3f)->f32{let q=P-f.at.xyz;if(abs(q.y)>.14){return 0.;}let r=length(q.xz);let e=q.xz/max(r,.05);let n=noise(P.xz*.62).r*.55+noise(P.xz*2.3).g*.45;let nd=noise(e*1.7+P.xz*.25).r;let grow=smoothstep(.02,.45,f.t.y-r*.10)*select(1.-smoothstep(0.,1.6,f.t.z),1.,f.t.z<0.);return .94*grow*smoothstep(1.,.45,r/(f.at.w+1.25)+(n-.5)*1.3+(nd-.5)*.8)*smoothstep(.26,.50,n);}
-// his hoar in one, as long as he has not burst: takes and lays
-@fragment fn hoarOn(o:O)->@location(0) vec4f{let P=worldAt(o.p.xy/F.uRes,textureLoad(tD,vec2i(o.p.xy),0));let h=hoar(A.f[o.i],P);if(h<=0.){discard;}return vec4f(pale(vec3f(.47,.68,1.))*h,h);}
-@fragment fn rime(o:O)->@location(0) vec4f{let f=A.f[o.i];let P=worldAt(o.p.xy/F.uRes,textureLoad(tD,vec2i(o.p.xy),0));return vec4f(pale(vec3f(.47,.68,1.))*hoar(f,P),0.);}
-@fragment fn fs(o:O)->@location(0) vec4f{let f=A.f[o.i];let P=worldAt(o.p.xy/F.uRes,textureLoad(tD,vec2i(o.p.xy),0));let q=P-f.at.xyz;let hr=1.-hoar(f,P);if(f.t.w<1.5||f.t.z<HOLD){return vec4f(vec3f(hr),1.);}if(abs(q.y)>.16){discard;}let e=vec2f(dot(q.xz,f.b.xy)-.25,dot(q.xz,vec2f(-f.b.y,f.b.x)));let n=noise(P.xz*.31).r*.6+noise(P.xz*1.1).g*.4;let r=length(e*vec2f(.8,1.))/(f.at.w+.75)+(n-.5)*1.1;let k=smoothstep(1.,.45,r)*smoothstep(0.,.25,f.t.z-HOLD)*(1.-smoothstep(2.4,5.2,f.t.z));return vec4f(mix(vec3f(1.),vec3f(.80,.835,.87),k)*hr,1.);}
+// his hoar, and where he burst the wet mark, in one: what it takes of the ground's own colour (alpha) and what it lays there
+@fragment fn hoarOn(o:O)->@location(0) vec4f{let f=A.f[o.i];let P=worldAt(o.p.xy/F.uRes,textureLoad(tD,vec2i(o.p.xy),0));let q=P-f.at.xyz;if(abs(q.y)>.16){discard;}let h=hoar(f,P);var k=0.;if(f.t.w>1.5&&f.t.z>f.b.w){let e=vec2f(dot(q.xz,f.b.xy)-.25,dot(q.xz,vec2f(-f.b.y,f.b.x)));let n=noise(P.xz*.31).r*.6+noise(P.xz*1.1).g*.4;let r=length(e*vec2f(.8,1.))/(f.at.w+.75)+(n-.5)*1.1;k=smoothstep(1.,.45,r)*smoothstep(0.,.25,f.t.z-f.b.w)*(1.-smoothstep(1.0,2.1,f.t.z));}let a=1.-(1.-h)*(1.-.165*k);if(a<.004){discard;}return vec4f(pale(vec3f(.47,.68,1.))*h,a);}
