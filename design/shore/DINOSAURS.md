@@ -39,9 +39,9 @@ Creature-level numbers stand only here, so that they can be tuned in one place.
 | | Carrion runner | Surf stalker | Cliff flyer | The Tyrant | The Club-tail |
 |---|---|---|---|---|---|
 | id | `runner` | `stalker` | `flyer` | `tyrant` | `clubtail` |
-| Length, height (m) | 2.2, back 0.8, head up 1.3 | 5.5, back 1.5, sail 2.3 | 2.4, crest 1.9 on all fours, wings 5 across | 11, back 4.6 | 8, back 2.6, spikes 3.0, club 1.0 thick |
-| Next to the hero | head at his chest | back at his chest, sail over his head | eye to eye | he reaches its knee | back above his head |
-| Body for blows: r, h (m) | 0.32, 1.1 | 0.75, 1.5, two of them (`one`) | 0.45, 1.6 | see its zones | see its zones |
+| Length, height (m) | 2.85, back 1.03, head up 1.65 | 5.5, back 1.5, sail 2.3 | 2.4, crest 1.9 on all fours, wings 5 across | 11, back 4.6 | 8, back 2.6, spikes 3.0, club 1.0 thick |
+| Next to the hero | head near his shoulder | back at his chest, sail over his head | eye to eye | he reaches its knee | back above his head |
+| Body for blows: r, h (m) | 0.42, 1.43 | 0.75, 1.5, two of them (`one`) | 0.45, 1.6 | see its zones | see its zones |
 | Health | 28 | 170 | 62 | 2800 | 1800 |
 | Walk, chase (m/s) | 1.6, 7.0 | 2.2, 3.4 on sand, 5.5 in water | 2.6 on foot, 8 in the air | 3.4, charge 11 | 1.6, shove 7 |
 | Turn (rad/s) | 7 | 2.4, on dry sand 1.6 | 4 | 1.7 left, 0.9 right | 1.1 |
@@ -52,6 +52,8 @@ Creature-level numbers stand only here, so that they can be tuned in one place.
 | Blows at once | 3 (2 if the pack is 4 or fewer) | 1, 2 from five alive | 1 from the air and 1 on foot | – | – |
 | Between two attacks of the pack (s) | 1.1–1.6 | 1.4–2.0 | 1.2–1.8 | 1.3, below half 0.9 | 1.6, below 40% 1.1 |
 | Kind for the code | `light:true` | `small:true` | `light:true` | boss (neither) | boss (neither) |
+
+The owner wanted the runner bigger: it is 1.3 times its first size (`SIZE` in `game/vista/assets/shore/foes/body.js`). Its reaches in section 3 were written for the first size and scale by 1.3 too.
 
 **Why these healths** (worked out from the real damage, criticals included)
 
