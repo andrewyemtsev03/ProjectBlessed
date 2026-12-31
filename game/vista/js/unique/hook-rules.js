@@ -6,9 +6,10 @@ export const HOOK={high:1.0,rest:.13};
 // SWING, a click: the iron goes round before him on half its chain, from his left to his right (side 1), the next one back (side -1), and strikes everybody on its way. Seconds from the click. Until release he only draws it back
 export const SWING={reach:4.8,near:.3,half:100*D,release:.17,sweep:.46,after:.16,end:.74,high:1.0,damage:[28,38],weight:1.5,stop:.075};
 // DASH, the right button: he hurls it to where the mouse points, it bites, the chain snaps taut and tears him after it, low over the ground, through everybody on the line; where it bit he comes down. No button is held.
+// some: less than so many metres are no dash, and he does not throw for them
 // throws: until then he draws it back (and may still roll out of it); fly: seconds it is under way, and so many more for every metre; tight: from the bite to the jerk; pull: seconds he is under way, and so many more for every metre; stuck, move, again, end: seconds after he is down
 // reach: the farthest the hook goes; least: it always goes so far; short: he stops so far before it; lane: whoever stands so near to his way is struck (metres from his middle to their edge); wide: how far round the hook the ground bursts; cool: seconds from one click to the next dash
-export const DASH={reach:8.5,least:2.4,short:.75,lane:.70,wide:2.4,throws:.13,fly:[.06,.012],tight:.06,pull:[.16,.018],stuck:.16,move:.24,again:.30,end:.46,cool:2,damage:[70,92],weight:3,stop:.12};
+export const DASH={reach:8.5,least:2.4,some:1.5,short:.75,lane:.70,wide:2.4,throws:.13,fly:[.06,.012],tight:.06,pull:[.16,.018],stuck:.16,move:.24,again:.30,end:.46,cool:2,damage:[70,92],weight:3,stop:.12};
 export const phaseOf=t=>t<SWING.release?'draw':t<SWING.sweep?'swing':'follow';
 // how far round it is after t seconds, 0..1. It gathers way and leaves with all of it
 export const swept=(t,K=SWING)=>{const k=cl((t-K.release)/(K.sweep-K.release));return mix(k,ss(0,1,k),.45)};
@@ -32,11 +33,16 @@ export function headAt(t,p,face,S,hand,from,side=1){const K=SWING,R=K.release,a0
 const HALF=.42;
 export function lane(arena,p,face,want,solid=[]){const K=DASH,x=Math.sin(face),z=Math.cos(face),far=cl(want,K.least,K.reach),n=Math.round((far-K.short)/.1),Y=s=>arena.y(p.x+x*s,p.z+z*s);let good=0,y=p.y,by='ground';
  for(let i=1;i<=n;i++){const s=i*.1,g=Y(s);if(g===null||Math.abs(g-y)>.5){by=g===null&&!(arena.top(p.x+x*s,p.z+z*s)>y+.55)?'edge':'wall';break}/* he may stand close to something as he begins: then it is enough that he gets away from it */const w=s<.5?.02:.32;if(!arena.on(p.x+x*s,p.z+z*s,w)){by='wall';break}if(s>=.5&&[-1,1].some(e=>arena.y(p.x+x*s+z*e*.34,p.z+z*s-x*e*.34)===null)){by='edge';break}y=g;good=s}
+ /* and as the fight itself moves him (fight.js: keep): where he would hang on a corner close beside him, or a place without a fence holds him back (arena.verge), there it ends */if(arena.keep){const q={x:p.x,z:p.z};let on=0;for(let s=.15;s<=good+1e-6;s+=.15){const was={...q},v=arena.verge?arena.verge(q.x,q.z,x*22,z*22):[x*22,z*22];q.x+=v[0]*.15/22;q.z+=v[1]*.15/22;arena.keep(q,HALF,was);on=(q.x-p.x)*x+(q.z-p.z)*z;if(s-on>.3){good=Math.max(0,Math.round(on*10)/10);by=by==='ground'?'wall':by;y=Y(good)??p.y;break}}}
  let go=good,hook=good+K.short,hy=y,id;if(by==='ground')hy=Y(hook)??y,Y(hook)===null&&(hook=good);else{/* a hand's breadth short of it */go=Math.max(0,good-.1);if(by==='edge')hook=good;else{hook=good;for(let s=good;s<good+.8;s+=.05){hook=s;const g=Y(s);if(g===null||!arena.on(p.x+x*s,p.z+z*s,0)||Math.abs(g-y)>.5)break}hy=y+.7}}
  for(const g of solid){const dx=g.x-p.x,dz=g.z-p.z,on=dx*x+dz*z,off=Math.abs(dx*z-dz*x),R=g.r+HALF+.08;if(on<=0||off>=R)continue;const s=Math.max(0,on-Math.sqrt(R*R-off*off));if(s>=Math.max(go,hook-K.short))continue;go=s;by='body';id=g.id;hook=on-Math.sqrt(Math.max(0,g.r*g.r-off*off))*.8;hy=Math.max(p.y,g.y)+Math.min(1.1,g.h*.5)}
  return{face,go,at:[p.x+x*hook,hy+.06,p.z+z*hook],y,by,id}}
 // a grave stone a little beside his way does not spoil it: if the straight way ends early he goes past by a few degrees, when that takes him clearly farther
-export function way(arena,p,face,want,solid=[]){let best=lane(arena,p,face,want,solid);if(best.by==='ground'||best.by==='body')return best;for(const o of [.05,-.05,.1,-.1,.15,-.15,.2,-.2]){const q=lane(arena,p,face+o,want,solid);if(q.go>best.go+1.2)best=q}return best}
+export function way(arena,p,face,want,solid=[]){let best=lane(arena,p,face,want,solid);if(best.by==='ground'||best.by==='body')return best;for(const o of [.05,-.05,.1,-.1,.15,-.15,.2,-.2]){const q=lane(arena,p,face+o,want,solid);if(q.go>best.go+1.2)best=q}
+ /* he points over an edge or at a wall right before him: then a short one, as near as may be to where he points, along the edge. Farther round than that it would not be his way any more: then best stays as short as it is, and tooShort says so */if(best.go<DASH.some)for(let o=.25;o<=.96;o+=.05){const q=[-o,o].map(o=>lane(arena,p,face+o,Math.min(want,3),solid)).filter(q=>q.go>=DASH.some).sort((a,b)=>b.go-a.go)[0];if(q)return q}
+ return best}
+// not worth the throw, unless the iron goes into a great body
+export const tooShort=w=>w.go<DASH.some&&w.by!=='body';
 // when what happens, seconds after the click, for so many metres
 export function times(go,hook=go+DASH.short){const K=DASH,bite=K.throws+K.fly[0]+K.fly[1]*hook,taut=bite+K.tight,land=taut+K.pull[0]+K.pull[1]*go;return{throws:K.throws,bite,taut,land,free:land+K.stuck,end:land+K.end}}
 export const dashPhase=(t,T)=>t<T.throws?'draw':t<T.bite?'throw':t<T.taut?'bite':t<T.land?'pull':t<T.free?'land':'recover';

@@ -20,6 +20,7 @@ A severed giant hand on its fingers, a living eye in a bottle of green fluid at 
 ## Look and test (all out of sight, silent)
 - `check.mjs` validator, events at 30/60/144 pictures a second, nails, joints, fluid, eye, grip, death.
 - `timing.mjs` runs the painted `hand.js` unchanged beside this one and prints the table.
+- `rates.mjs` how it moves in the real fight, in numbers, and whether the rules are still the same (offline, seconds); `keys.mjs` a fight with real keys; `wins.mjs` how long it lasts and how often a player wins. What they found: `POLISH.md`.
 - `shot.mjs` viewer page; `vista.mjs` stills in the real Vista; `film.mjs --take caught|missed|death|run` films it. `shots/` has the results.
 
 ## Use
