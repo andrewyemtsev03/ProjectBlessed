@@ -20,7 +20,7 @@ export class HarvestFx{
  bit(x,y,z,vx,vy,vz,T,s,hot=.8,shut=.016){const k=.3;this.sp.set([x,y,z,this.now,vx,vy,vz,T,s,hot,(this.ground(x+vx*k,z+vz*k)??-99)+.012,shut],this.pi*12);this.pi=(this.pi+1)%SPARKS;this.pn=Math.min(SPARKS,this.pn+1);this.tp=Math.max(this.tp,this.now+T);this.dp=true}
  tear(p,d,o){MawFx.prototype.tear.call(this,p,d,o)}
  smoke(p,q,{T=.6,size=.7,edge=1,swing=.4,late=0}={}){this.fs.set([...p,this.now+late,...q,T,size,R(),edge,swing],this.si*12);this.si=(this.si+1)%CLOUDS;this.sn=Math.min(CLOUDS,this.sn+1);this.ts=Math.max(this.ts,this.now+late+T);this.ds=true}
- lamp(p,k,out=.3,stand=.05){/* under the sun violet on sand is only pink */k*=1-.95*this.day;if(k<.5)return;this.w.fx?.pair?.light?.(p,CHAOS.light,k,out,stand)}
+ lamp(p,k,out=.3,stand=.05){/* under the sun violet on sand is only pink */k*=1-1.5*this.day;if(k<.5)return;this.w.fx?.pair?.light?.(p,CHAOS.light,k,out,stand)}
  clear(){this.zero();this.wisps?.clear()}
  step(raw){this.now+=raw;for(const w of this.ways)while(w.h.length&&this.now-w.h[0].t>w.life)w.h.shift();for(const s of this.shots)s.t+=raw;this.shots=this.shots.filter(s=>s.t<s.secs)}
  // the blade's ends between two pictures, newest first, round however few pictures a second there were
