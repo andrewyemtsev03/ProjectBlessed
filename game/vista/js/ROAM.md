@@ -49,9 +49,10 @@ With it: `from,near,aim` when it may begin; `dmg,push,graze`; `parry:false` cann
 | `pack.late` | `{many:4,below:.5}` the last 4 of its number keep out of sight until half of the others are dead |
 | `pack.flinch` | `{within:2.5,sec:.4,back:.6}` when one beside it dies |
 | `pack.from:'water'` | `leash` is counted from the waterline, and along the shore from their ground. With `pace.wade` (m/s in the wet), `pace.dry:{beyond,turn}`, `circle.wet` |
+| `see:1` | for a body so large that he can stand behind it: it opens round him wherever one of its `bodies` is near him. Its skin needs `see:'foe'` (`prime`) |
 | `fly` | `{height,most,lame,stays,up,down,lies,pace,dips,reach,ring}` (`FLY` in `roam-beast.js`): at most `most` of them up, never again below `lame` of its health, struck or frozen it falls |
 
-`js/roam-trial.js` holds the runner, the flyer and the stalker of the design in these words, on skeletons: `&kind=flyer&many=6`. Take your table from there. The runner is there no more in name: `&kind=runner` is the animal itself (`js/roam-runner.js`, the first real creature, a pattern for the others), the skeleton `runner_trial`.
+`js/roam-trial.js` holds the runner, the flyer and the stalker of the design in these words, on skeletons: `&kind=stalker_trial&many=5`. Take your table from there. The runner is there no more in name: `&kind=runner` is the animal itself (`js/roam-runner.js`, the first real creature, a pattern for the others), the skeleton `runner_trial`; so is `&kind=flyer` (`js/roam-flyer.js`), its skeleton `flyer_trial`, and `&kind=stalker` (`js/roam-stalker.js`), its skeleton `stalker_trial`.
 
 **The herd** that `load` gives back:
 
@@ -121,7 +122,7 @@ The tables of the runner, the flyer and the stalker are in the metres of the fin
 **Not there. Whoever builds the creature does it**, in `own`, in his herd, or for the big ones in his own `Mind`:
 
 - Marks on the ground for pack blows. The body has to show the tell.
-- Stalkers going under water and hiding there. They circle and wait in sight.
+- Hiding under water: the rules have no word for it. The stalkers do it themselves (`js/stalker-mind.js`): under when he is first seen and while they come, waiting with sail, eyes and nostrils out, up again within 4.6 s when he is near. They can be struck all the while.
 - Flyers perching or gliding while calm (they stand on the ground), and taking off with the wing blow (they take off by turns).
 - A carcass is in place for packs of runners from five up, in the middle of their ground. A place may say where: `carcass:[x,z,degrees]` at the pack in its anchors, or `false` for none.
 - The look of ice breaking. Struck in ice a light one dies; the splinters are the herd's.
@@ -149,7 +150,7 @@ The body:
 
 - Tyrant, looped: `sleep idle sniff walk turn_l turn_r run dazed held`. Once: `wake` 2.4, `bite_wind` 1.0, `bite_again` .85 (the second of two), `bite` .16, `bite_rest` 1.2, `plough_wind` 1.2, `plough` .45, `plough_rest` 1.3, `stamp_wind_l/_r` .95, `stamp_l/_r` .12, `stamp_rest` .9, `tail_wind_l/_r` 1.1, `tail_l/_r` .38, `tail_rest` 1.2, `run_wind` 1.3, `run_rest` 1.5, `slam_wind` 1.15, `slam` .34, `slam_rest` 1.3 (hip and shoulder thrown to its right; what hurts runs from the tail forward), `roar` 2.6 (one clip, wind to rest; the roar itself begins at .7), `kneel` 1.2 (also .8 to 1.6 when the Stomp shakes it), `die` 4.5.
 - Club-tail, looped: `graze idle walk turn_l turn_r shove hammer_stuck drop_lie hunker dazed held`. Once: `warn` 1.6 (**it must be unmistakable**: the tail high, then the club on the sand at .55 and 1.25. The body plays `turn_l/_r` until the tail can reach round to him, then `warn`, then `idle` for 1.8 s, and again as long as he stays; without the pause when he is within 4.5 m. `told('warns',{round})` and `told('beats',{bend})` come with it, the dust, the shake and the thud are the rules'), `sweep_wind_l/_r` 1.0 (.85 the second time), `sweep_l/_r` .36, `sweep_rest` 1.1, `hammer_wind` 1.15, `hammer` .12, `hammer_free` .5, `circle_wind` 1.3, `circle` .6, `circle_rest` 1.5, `shove_wind` 1.0, `shove_rest` 1.0, `drop_wind_l/_r` .95, `drop_l/_r` .18, `drop_up` .5, `hunker_in` .6, `hunker_out` .5, `sag` 1.0, `die` 3.6.
-- `_l` and `_r`: the foot that stamps, the side it drops to, and for tail and sweep the side the tail **starts** from.
+- `_l` and `_r`: the foot that stamps, the side it drops to, and for the Tyrant's tail the side it **starts** from. **The Club-tail's sweep is the other way round to the eye: `_l`/`_r` follow the rules' side (`side` 1 = `_l`), and `sweep_l` starts with the club on the animal's RIGHT**, `sweep_r` on its left. `guide.tail` + is its right too. Do not "correct" one without the other.
 - **On the spot, all of them.** The rules carry the root through `run`, `plough` and `shove`, and turn it once round in `circle`: that clip only bends, it must not turn.
 - The place a blow falls on is fixed .35 to .45 s before it. From then on the body should look committed.
 
@@ -157,4 +158,6 @@ The body:
 
 **Events it needs back** through `onEvent`: `foot_down` {x,z,v} at each step (print, thud, slight shake), `body_down` {x,z} when the dying beast hits the ground (dust, shake). Any other name is handed to the sound. No event decides whether somebody is hurt: the rules do that by their own clock, so a blow has to land at the **end** of `stamp` and `hammer`, and at once in `bite` and `drop`.
 
-Tests: `tools/vista/roam/great.mjs [seed] rules|dodge|fights` (Node, no browser), `great-view.mjs tyrant|clubtail moves|rules|dodge|fight` and `great-view.mjs clubtail warn` (in the game; `moves` makes `shots/great-<kind>.jpg`), `reel.mjs tyrant|clubtail` (the Stomp), `all.mjs tyrant|clubtail` (every weapon and relic).
+**The Club-tail hits where its tail is.** The sweep and its mark are one shape: ±2.0 rad round the ROOT of the tail (`hub`, 1.76 m behind its middle), 3.45 m out, because that is the ground the real tail covers; beside the hips one is safe. It only sweeps at a man who stands in that shape. `guide.tail` turns the rules' angle round the root into the body's angle round its middle (`swung`). The hammer is aimed no farther than `reach`, and less far to the side (`bent`): so far the club comes down within .2 m of its mark. Whoever changes the body or these numbers runs `node tools/vista/roam/reach.mjs` (rules against the real skin, no page) and `great-view.mjs clubtail fair`.
+
+Tests: `tools/vista/roam/great.mjs [seed] rules|dodge|fights` (Node, no browser), `great-view.mjs tyrant|clubtail moves|rules|dodge|fight` and `great-view.mjs clubtail warn|fair` (in the game; `moves` makes `shots/great-<kind>.jpg`), `reel.mjs tyrant|clubtail` (the Stomp), `all.mjs tyrant|clubtail` (every weapon and relic).

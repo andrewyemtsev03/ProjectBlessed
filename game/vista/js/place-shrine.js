@@ -33,7 +33,7 @@ export async function build({assets:Q}){
  const ici=(()=>{const g=lathe([[0,.02],[1.4,.02],[1.2,-.04],...[...Array(9)].map((_,i)=>{const t=(i+1)/10;return[(1-t)**.8*(1+.13*Math.sin(t*19)+.1*Math.sin(t*47)*(1-t)),-t]}),[0,-1]].reverse(),8);return smooth(g)})();
  const hung=new Hanging({link:ringOf(7,16),simple:ringOf(4,9),iron:mIron,cloths:['ribbon_a','ribbon_b','ribbon_c'].map(k=>prop[k]),ice:mIce,icicle:ici});
  const chain=(a,b,sag=.4)=>{const c=hung.chain(a,b,sag);for(let i=0,m=1+(R()*2.4|0);i<m;i++){const t=.18+.64*(i+R()*.7)/m,n=1+(R()*1.7|0);for(let r=0;r<n;r++)hung.ribbon({chain:c,i:Math.round(t*c.n)+r},r?2:R()*1.99|0,.62+R()*.30,R);hung.drop(c,Math.round((t+.09)*c.n),.10+R()*.12,.008);}hung.drop(c,Math.round((.45+R()*.1)*c.n),.16,.010);};
- const hang=(P,Q)=>{let m=[1e9];for(const a of P)for(const b of Q){const d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);if(d<m[0])m=[d,a,b];}chain(m[1],m[2],Math.min(.46,.16+m[0]*.10))};
+ const rails=[],hang=(P,Q)=>{let m=[1e9];for(const a of P)for(const b of Q){const d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);if(d<m[0])m=[d,a,b];}rails.push([m[1][0],m[1][2],m[2][0],m[2][2]]);chain(m[1],m[2],Math.min(.46,.16+m[0]*.10))};
  for(const l of [far,path,deck,stair])for(let i=0;i<l.length-1;i++)hang(rings(l[i]),rings(l[i+1]));hang(rings(path[2]),[J.chains.find(c=>c.run==='near_side_path').chain_end.map((v,i)=>v+(i===1?.35:0))]);
  for(const x of [-2.12,2.14])for(let i=0;i<3;i++)hung.ribbon({at:ofA(x+i*.06,3.05-R()*.15,1.16)},i%3,.95+R()*.25,R,.5);
 
@@ -72,7 +72,7 @@ export async function build({assets:Q}){
  hung.build(root);B.build(root);root.traverse(o=>{if(o.isMesh&&o.material===mIce)o.userData.thin=true;});
 
  const calm=atmosphere({F,sky,snow}),start=[8.16,4.08],game=(x,z,o)=>({game:[x,z],yaw:3.75,...o}),stand=[.5,.3,4.2];
- return{root,bounce,bounds:{min:[-17.5,-7,-12.5],max:[18,8,20.5]},walk:[walk],step:.42,solids:[[F[0],F[2],.55],[D[0],D[2],.6],[...ofA(0,0,.55).filter((_,i)=>i!==1),1.15],[...ofA(-1.75,0,.2).filter((_,i)=>i!==1),1.0],[...ofA(1.75,0,.2).filter((_,i)=>i!==1),1.0],...posts.map(q=>[q.p[0],q.p[2],.24])],
+ return{root,bounce,bounds:{min:[-17.5,-7,-12.5],max:[18,8,20.5]},walk:[walk],step:.42,/* where a chain hangs, [x0,z0,x1,z1]: no roll goes over it (fight.js: leaves) */rails,solids:[[F[0],F[2],.55],[D[0],D[2],.6],[...ofA(0,0,.55).filter((_,i)=>i!==1),1.15],[...ofA(-1.75,0,.2).filter((_,i)=>i!==1),1.0],[...ofA(1.75,0,.2).filter((_,i)=>i!==1),1.0],...posts.map(q=>[q.p[0],q.p[2],.24])],
   ...calm,lights:[...calm.lights,...warm],flames,heat:[...calm.heat,{pos:br(3.9,0,-.10),radius:1.2,damp:true},{pos:[-5.6,0,-3.5],radius:1.9,damp:true},...heats],
   parts:{hung,swings,crows},start:w=>hung.settle(w.wind),update(t,dt,w){hung.step(dt,t,w.wind);for(const s of swings)s.step(dt,t,w.wind);crows.step(dt,t,w.wind,w.subject?.p);},
   // what lies under a boot where nothing has melted: deep where the wind piles it up, trodden elsewhere
