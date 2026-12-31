@@ -69,7 +69,9 @@ Price in the real fight (`cost-fight.mjs`), 2560x1440, him against the same page
 - `node yard.mjs out.mp4 --scene life|attacks|show`: films and stills in the real renderer; scenes in `scenes.js`
 - `node alive.mjs`: is anything mechanical in how it goes and turns: each part's swing and lag, the bend of the tail, how unlike each other the steps are
 - `node voice.mjs [--all]`: every word of its voice, when and how loud, with the real rules and the real sounds; whether anything is heard twice
-- `node --import ../../hero/modules.mjs arms.mjs <group> out.jpg [case ..]`: every weapon, pairing and relic against it in the real page: what landed, for how much, and pictures from the game's camera
+- `node --import ../../hero/modules.mjs arms.mjs <group> out.jpg [case ..]`: every weapon, pairing and relic against it in the real page: what landed, for how much, and pictures from the game's camera. `ONE=clubtail`: the same against the Club-tail, with its own group `own` (club stuck, shut up, on its back)
+- `body.at[part]` is `[x,y,z,half]` for both great beasts: where the part really is, and half its thickness there. The Widow's Hook bites at that height and on that skin; any part without the fourth number is treated as a man
+- A foot still flying when the next clip takes over keeps its speed (to 24 m/s) and is braked over the first tenth of a second (`f.stiff`), never stopped dead
 - `node --import ../../hero/modules.mjs court.mjs natural out.mp4 | --stills 2,4 out.jpg`: it stands, follows, turns after him to both sides
 - `node --import ../../hero/modules.mjs cost-fight.mjs --tier Medium|High`: its price in the real fight, card and processor (BENCH flag first)
 - `node cost.mjs --tier Medium|High`: its price a picture
