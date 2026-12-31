@@ -57,3 +57,9 @@ The burning field keeps the old, deep water exactly (`A.d.w`): it is the only pl
 What lies on the ground in each place stands in `LIES` (snow, sand, water, how much of it boils); a new place needs a line there, or it is plain stone. `ember-film.mjs` films it, one scene to a browser.
 
 `trails.mjs thorn|ember <enemy>` takes the stills; `old-relics.mjs` can now leave him where he stands (`--far 0`) or put him somewhere (`--stand x,z`; `1.5,3` is the shrine's bridge).
+
+## The torch's fire by day
+
+`game/vista/gpu/wgsl/torch-fire.wgsl` holds what every fire of the torch shares: `day()`, the ramp `torchlight()`, the soot rim `husk()` with `HUSK`, and `DAYSMOKE`. Used by the Ember step (`ember-fire`), the six specials (`chain-gas-fire`), the thrown fire (`pair-fire`; the Cinder Maw's gas is left out of it by `maw()`) and whoever burns (`pair-burn`). A new torch fire starts there.
+
+By day a high gain on the noise makes cream-coloured lumps: keep it low, hold the dense heart back, let the rim be dark. `tools/vista/fight/torch-look.mjs` plays every torch move with the clock held (stills, `--film`, `--cost`).
