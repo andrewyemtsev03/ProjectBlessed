@@ -7,6 +7,7 @@ All of it is our own; nothing from outside.
 | `items/<id>-card.webp` | the same pictures, larger, for the item cards |
 | `items/widowhook*.webp` | `design/widows-hook/hook-item.png`, painted for the project (ChatGPT) after the picture the owner chose; cleaned and cut by `tools/vista/ui/items.mjs` |
 | `items/harvester*.webp` | `design/harvester/item.png`, painted for the project (ChatGPT) after the approved picture; cleaned and cut by `tools/vista/ui/items.mjs` |
+| `items/ember_step*.webp`, `items/stagger_ring*.webp` | `design/step-and-ring/`, painted for the project (ChatGPT) after the approved item pictures, not yet approved; cleaned and cut by `tools/vista/ui/items.mjs` |
 | `card/frame.webp`, `card/iron.webp` | cut from `design/approved/item-card/plate.png`, an empty plate painted for the project (ChatGPT) after the approved `design/approved/item-card-iron-plate.png` (`tools/vista/ui/cards.mjs`) |
 | `card/haze.webp` | reckoned by `tools/vista/ui/cards.mjs`, no picture behind it |
 | `belt/*.webp` | cut from `design/approved/inventory-belt/empty-belt.png` and `parts.png`, painted for the project (ChatGPT) and approved by the owner (`tools/vista/ui/belt.mjs`) |

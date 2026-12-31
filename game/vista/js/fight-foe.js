@@ -9,7 +9,7 @@
 import {Vector3} from 'three';import {stage} from './fight-cast.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export class Foe{
- constructor(F){this.F=F;this.body=stage.enemy;this.max=100;this.E={};/* the name of the clip for each word act() knows */this.words={over:['It is over','Press R to fight again'],dead:['The bell calls you back','Every soul comes back']}}
+ constructor(F){this.F=F;this.body=stage.enemy;this.max=100;this.E={};/* the name of the clip for each word act() knows */this.words={over:['It is over','Press R to fight again'],dead:['The dark closes over you','Every soul comes back']}}
  get f(){return this.F.f}get pos(){return this.F.pos}get arena(){return this.F.arena}get world(){return this.F.world}get rig(){return this.F.rig}get fx(){return this.F.fx}get snd(){return this.F.snd}get hud(){return this.F.hud}get told(){return this.F.told}get clock(){return this.F.clock}
  go(s){this.F.go(s)}act(k,o){return this.F.act(k,o)}note(k,d){this.F.note(k,d)}
 
