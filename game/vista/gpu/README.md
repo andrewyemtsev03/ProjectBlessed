@@ -52,7 +52,7 @@ three.js (WebGPURenderer) loads the models and draws them once per frame into fi
 | `view.js` | The stage of `gpu-view.html` (below) |
 | `foes/`, and the shaders named there | What an enemy needs of his own (below) |
 
-**What nobody can see is not worked out** (`Pipeline.spare()`, asked for by the shrine alone, main.js). `THIN` (mirror.wgsl): a film that would throw back less than 1.6 % of what it mirrors gets no ray, the soft light in the room stands in. `FAINT` (air.wgsl): a fire that hardly lights the air along a look is asked for at two places instead of seven. Another place may ask for it once its picture has been compared with and without.
+**What nobody can see is not worked out** (`Pipeline.spare()`, asked for by the shrine, the crypt and the glassworks, main.js). `THIN` (mirror.wgsl): a film that would throw back less than 1.6 % of what it mirrors gets no ray, the soft light in the room stands in (in the crypt every other pixel keeps its ray, `EVERY`: its rocks lie under the open sky and would go 6 % darker). `FAINT` (air.wgsl): a fire that hardly lights the air along a look is asked for at two places instead of seven. Another place may ask for it once its picture has been compared with and without.
 
 `gpu.html` maps `js/pipeline.js`, `js/material.js` and `js/shadows.js` to the files here. All other modules of `js/` are shared and must not use WebGL. `wgsl/skin.wgsl` does what `SKIN` in `js/hero.js` does: change both together.
 
