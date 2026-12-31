@@ -51,3 +51,5 @@ Tests, one at a time: `bite.mjs stands|runs|fights` (when and where the jaws mee
 - Now `Pose.ik` keeps what the neck gives from one moment to the next, `pinw` comes on and goes like a weight, `goalW` goes over to another piece of food, and what the neck cannot reach the body leans in for (`reach`, up to 17 cm). Seats are 1.30 m from the bite.
 - Down to the food takes .72 s, up from it .62; among their own the head looks round and the body turns (2.8 rad/s) at the pace of a heavy animal. Hunting nothing of that is slower.
 - Setting off in a turn it takes quicker steps (`hurry`), and the hips go to meet a foot before it stands: they used to drop by up to 36 cm.
+
+`turn.mjs` looks at the turn out of a run into the bite's tell (numbers by angle, or `--strip`), `walk.mjs` plays with real keys and counts what a walking player is hit by. The rules' own table with the real numbers: `node --import ./tools/vista/hero/modules.mjs tools/vista/roam/bots.mjs`, the lines "runner as it is in the game".
