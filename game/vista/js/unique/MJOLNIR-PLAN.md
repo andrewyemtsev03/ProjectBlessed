@@ -22,6 +22,7 @@ Owner: the Norse hammer in one hand. Right click throws it, right click again ca
 
 ## Files
 - `mjolnir.js` rules, flight, filling. `mjolnir-fx.js` lightning, spinning steel, wake, glow. `gpu/wgsl/mjolnir-bolt.wgsl`, `mjolnir-steel.wgsl` (the hammer drawn once per place it was at while the shutter stood open, and the light on the resting iron).
+- How a bolt is made: a white core, a tight blue-white sheath, and wide soft lit air round it (kinds 0, 3 and 4 in the shader; 2 is the light round the head). It strikes 2-3 times within its 0.1-0.2 s, each time torn anew, never sliding; the flash lamp flickers with it. Width, forks and number grow with the stage: 1 is one clean bolt, 3 is violent. The beads left in the air are gone after a few pictures.
 - `assets/weapons/mjolnir/moves.json` his clips, from `tools/vista/weapons/mjolnir/clips.mjs`. `mjolnir.glb`: the model maker's (`tools/vista/weapons/mjolnir/model/`). Do not run `standin.mjs`, it writes the old stand-in over it.
 - `snd/mjolnir/` from `sounds.py`: recordings of the project and noise.
 - Icon: design/mjolnir/item.png, through tools/vista/ui/items.mjs.
@@ -31,4 +32,4 @@ Owner: the Norse hammer in one hand. Right click throws it, right click again ca
 Origin in the fist, handle along +Y, the two striking faces to -X and +X, the middle of the head .335 m up (.35 after `fit` in mjolnir.js, COM and HEAD count on it). The forked channels: either a material whose name has channel, glow, fork, rune or emis in it, or an emissive map on the one material. Black by themselves: `burns` in mjolnir-fx.js fills them.
 
 ## Tools (tools/vista/weapons/mjolnir/)
-`test.mjs` every move with real mouse buttons (`without`: nothing of it without the flag); `boss.mjs scorpion|door`; `cost.mjs --tier Medium|High` frame time, refuses while the card is busy; `look.mjs`, `film.mjs` pictures from the game's camera; `card.mjs` the card.
+`test.mjs` every move with real mouse buttons (`without`: nothing of it without the flag); `boss.mjs scorpion|door`; `cost.mjs --tier Medium|High` frame time, refuses while the card is busy; `look.mjs`, `film.mjs` pictures from the game's camera; `bolts.mjs <folder> --stage 1..3 --enemy dead|pack|scorpion|lady --tier High|Medium` the lightning of every move, picture by picture; `card.mjs` the card.
