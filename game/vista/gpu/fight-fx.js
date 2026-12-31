@@ -22,7 +22,7 @@ export const ready=w=>{if(stage.enemy)w.bends(stage.enemy);w.dress();/* whoever 
  /* a relic: the ground breaks under his foot */(w.wait??=[]).push(Stomp.load(w).then(s=>{w.stomp=s}));
  // how high everything stands, seen from above. The rules (fight.js, Arena) read it from the renderer, rows from far to near and four numbers a point
  const m=g.d.createBuffer({size:N*N*4,usage:U.MAP_READ|U.COPY_DST}),e=g.d.createCommandEncoder();e.copyTextureToBuffer({texture:w.shadows.roofG},{buffer:m,bytesPerRow:N*4},[N,N]);g.d.queue.submit([e.finish()]);
- /* the arms of the Hanged Man's Hand: loaded now, so that nothing comes late */(w.wait??=[]).push(RelicHand.load(w,{arms:stage.who==='serpent'?12:3}).then(h=>{w.relicHand=h}));
+ /* the arms of the Hanged Man's Hand: loaded now, so that nothing comes late */(w.wait??=[]).push(RelicHand.load(w,{arms:{serpent:12,dead:12,pack:4}[stage.who]||3,...stage.who==='dead'&&{kinds:['a']}}).then(h=>{w.relicHand=h}));
  w.wait.push(m.mapAsync(GPUMapMode.READ).then(()=>{const h=new Float32Array(m.getMappedRange()).slice();m.destroy();w.shadows.roof={width:N};w.r={readRenderTargetPixels(t,x,y,W,h2,d){for(let j=0;j<N;j++)for(let i=0;i<N;i++)d[(j*N+i)*4]=h[(N-1-j)*N+i]}}}));
  // the fires as js/fight-fx.js pushes them about: it writes into the uniforms of the painted flames. What it wrote is carried over to the simulated ones in after()
  const u=()=>({uLean:{value:V3()},uAt:{value:V4(0,0,0,1)},uPow:{value:1}});w.cards=(w.place.fires||[]).slice(0,1).map(f=>[u(),f]);if(w.torch)Object.assign(w.torch,{lv:V3(),meshes:[],card:{material:{uniforms:u()}},shove:V3()})};
