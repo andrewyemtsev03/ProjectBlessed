@@ -473,7 +473,7 @@
    "position": [-45.8, 0.93, 0],
    "rotationY": 1.26,
    "size": [9, 3.2, 2.9],
-   "built": false
+   "built": true
   },
   {
    "id": "dead_fish",
@@ -481,7 +481,7 @@
    "position": [-70.6, 0.23, 8.3],
    "rotationY": -1.06,
    "size": [3.6, 1.1, 0.9],
-   "built": false
+   "built": true
   }
  ],
  "stops": [

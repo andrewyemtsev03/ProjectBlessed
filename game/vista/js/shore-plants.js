@@ -3,6 +3,7 @@
    cycad     a stout trunk with a cone, a crown of stiff fronds folded like a V      treefern  a slender stem, great soft fronds that hang over
    fern, sago  the same without a stem                                              broad     a bush of sprays: r, h how wide and how high
    umbrella  a few great round leaves on stalks                                     dry       an old frond that lies on the sand
+   crown     the roof of an old tree, h over the ground, r wide: a head of leaves in the middle and more of them on its boughs. Its trunk is a sculpt (assets/shore/oldtree.glb, things.json); deep in the wood, where nobody sees one, there is none
    rock      one boulder (assets/shore/rock.glb, 2.6 m wide), each time turned, leaning and stretched another way, and sunk a little */
 import * as THREE from 'three';
 const D=Math.PI/180,GOLD=2.39996323,mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),CYCAD=0,FERN=1,BROAD=2,ROUND=3,SAGO=4;
@@ -22,5 +23,7 @@ export function plants(list,ground,trunk,rock){const F=[],meshes=[];
   else if(kind==='umbrella'){const n=o.n??8;for(let i=0;i<n;i++){const k=i/(n-1),a=turn+i*GOLD+r(-.25,.25);leaf(ROUND,x+Math.sin(a)*.05,y-.03,z+Math.cos(a)*.05,a,mix(38,84,k)+r(-5,5),mix(46,76,k)+r(-8,8),1.42*s*mix(.92,1.05,k)*r(.86,1.10),.43,-.16,mix(.80,1.14,k)*r(.9,1.1),r(0,.16),.05,mix(.42,.8,k))}}
   else if(kind==='broad'){/* its sprays start inside the bush and look outward all round, the upper ones steeper */const q=(o.r??1)*s,h=(o.h??1.4)*s,n=o.n??Math.round(8+11*q*Math.sqrt(h));for(let i=0;i<n;i++){const k=(i+.5)/n,el=mix(-4,82,k**1.15)+r(-7,7),a=turn+i*GOLD+r(-.3,.3),c=Math.cos(el*D),sn=Math.sin(Math.max(el,0)*D),L=mix(1.32,1.10,k)*q*r(.80,1.12);
     leaf(BROAD,x+Math.sin(a)*c*q*.34,y+h*.20+sn*Math.max(h-.62*L,0)*.80+(1-k)*r(0,.35)*h*.5,z+Math.cos(a)*c*q*.34,a,el*.80+r(0,14),mix(30,18,k)+r(-8,12),L,.42,-.14,mix(.66,1.14,k)*r(.88,1.12),R()<.05?r(.3,.6):r(0,.14),h*.4,mix(.34,.80,k))}}
+  else if(kind==='crown'){/* each head is a bush of its own, higher or lower than the next, so that light falls between them */const h=o.h??5.4,w=(o.r??3.2),n=o.n??Math.round(w*1.9),head=(X,Y,Z,q,m,low,own)=>{const t0=R()*6.283;for(let i=0;i<m;i++){const k=(i+.5)/m,el=mix(low,86,k**1.1)+r(-8,8),a=t0+i*GOLD+r(-.3,.3),c=Math.cos(el*D),sn=Math.sin(el*D),L=mix(1.28,1.05,k)*q*r(.82,1.12);leaf(BROAD,X+Math.sin(a)*c*q*.30,Y+sn*q*.34,Z+Math.cos(a)*c*q*.30,a,el*.74+r(-4,12),mix(34,16,k)+r(-8,12),L,.42,-.14,mix(.62,1.12,k)*own*r(.9,1.1),R()<.04?r(.3,.6):r(0,.12),.9,mix(.34,.84,k))}};
+   head(x+r(-.3,.3),y+h+.55*s,z+r(-.3,.3),1.62*s,17,-4,r(.95,1.1));for(let i=0;i<n;i++){const a=turn+(i+r(-.22,.22))/n*6.283,d=w*(i%2?r(.50,.62):r(.66,.80));head(x+Math.sin(a)*d,y+h+(i%2?r(.1,.5):r(-.45,.05))*s,z+Math.cos(a)*d,1.42*s*r(.88,1.12),12,-26,r(.80,1.08))}}
   else if(kind==='dry')leaf(o.fern?FERN:CYCAD,x,y+.035,z,turn,1.5,3,(o.fern?1.5:1.9)*s,.20,-.05,.95,o.dry??r(.75,.97),0,.8);}
  return{fronds:new Float32Array(F),meshes}}

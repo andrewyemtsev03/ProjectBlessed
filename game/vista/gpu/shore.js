@@ -1,9 +1,9 @@
 // What the Lost Shore (js/place-shore.js) has and no other place: a bright day that hardly moves on, a sea (gpu/shore-sea.js), leaves in the wind (gpu/shore-plants.js), and a sun whose fine shadows go along with the hero (gpu/shore-sun.js).
 // Its haze and the light the ground throws on whoever stands on it are the red canyon court's (court-*.js, wgsl/court-*.wgsl), with its own colours (wgsl/shore-thru.wgsl, wgsl/shore-fill.wgsl); dust and drops under his feet stand in gpu/shore-dust.js.
 // main.js loads this file for the shore alone: prepare(g) before the first shader, then the world calls hour, start, step, before, grow, late and water.
-import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './shore-sun.js';import {Air,FILES as AIR} from './shore-dust.js';import {Open,FILES as OPEN} from './court-open.js';import {Sea,FILES as SEA} from './shore-sea.js';import {Plants,FILES as LEAF} from './shore-plants.js';import {wade} from '../js/shore-wade.js';
+import * as THREE from 'three';import {frame} from './frame.js';import {Tracks,FILES as TRACKS} from './shore-trail.js';import {Sun} from './shore-sun.js';import {Air,FILES as AIR} from './shore-dust.js';import {Open,FILES as OPEN} from './court-open.js';import {Sea,FILES as SEA} from './shore-sea.js';import {Plants,FILES as LEAF} from './shore-plants.js';import {wade} from '../js/shore-wade.js';
 export const CLOCK='vista-clock-shore';
-export const FILES=['court-tap','court-soft','court-sight','shore-thru','court-haze','court-medium','shore-fill',...OPEN,...AIR,...SEA,...LEAF];
+export const FILES=['court-tap','court-soft','court-sight','shore-thru','court-haze','court-medium','shore-fill',...OPEN,...AIR,...SEA,...LEAF,...TRACKS];
 export const prepare=async g=>{g.alias={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'shore-thru',air:'court-haze',medium:'court-medium','wax-none':'shore-fill'};frame.uGridC.value=1.2;await g.load(FILES)};
 // a clear afternoon. Each visit begins there, the sun 51 degrees high; in fifty minutes of play it goes on to LAST and stays there, 46 degrees high. No lower: the shadow of a flyer is the warning that it dives, and with a low sun it falls outside the picture (87 of 100 lie inside at 45 degrees, 69 at 35: tools/vista/shore-foes/flyer/ANIMATION.md). N still turns the hour
 const START=14.6,LAST=15,CREEP=.008;
@@ -30,7 +30,7 @@ const to=(v,az,el)=>v.set(Math.sin(az*R)*Math.cos(el*R),Math.sin(el*R),-Math.cos
 const NOWHERE=new THREE.Sphere(new THREE.Vector3(0,-1e6,0),0);
 export class Shore{
  static weather(w){return new Air(w,w.place)}
- constructor(world){this.w=world;const p=world.place;this.soil=true;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();world.trail=new Trail(world.g,p,world.tier.trail);
+ constructor(world){this.w=world;const p=world.place;this.soil=true;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();world.trail=new Tracks(world.g,p,world.tier.trail,()=>world.subject?.p);
   /* where the clock was left does not count here: main.js reads it after this */try{localStorage.removeItem(CLOCK)}catch{}const c=world.clock;c.hours=START;c.haste=1;c.rate=CREEP;
   this.fog=p.fog;this.open=new Open(world,[]);this.vx=this.vz=this.speed=0;this.sea=new Sea(world);this.plants=new Plants(world,p.plants);this.plants.points(world.probes)}
  // what time it is, and all that follows from it, written once a frame into the numbers every shader reads
