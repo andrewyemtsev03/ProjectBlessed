@@ -6,14 +6,18 @@
 import {frame} from '../frame.js';
 export const FILES=['door-at','door-map','door-floor','door-bits'];
 const N=1024,WIDE=28,H='rgba16float',R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2,SETS={soft:224,hot:128,hard:128,glass:80},ZONES=24,OPS=24,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),DUST=0,SMOKE=1,STEAM=2,FLAME=3,SPARK=0,EMBER=1,OAK=0,BRICK=1;
-// how each thing is warned of: 0 fire in the joints, 1 cold light of falling glass, 2 the draught, 3 what spills out under the gate when it has left the floor, and the wave that follows it in the last phase; and how strongly
-const SIGN={pull:[2,1],crush:[0,.8],kick:[0,1],stamp:[3,1],ring:[3,1],clap:[0,1],splinters:[0,.6],fall:[0,1],beam:[0,.8],reap:[0,1],brace:[0,1],rain:[1,1],glass:[1,.8]};
+// how each thing is warned of. The floor breaks open along the edge of every shape (door-floor.wgsl), and inside the cracks run the way the blow will go: 0 he comes down flat, 2 the draught, 3 what spills out under the gate when it has left the floor, and the wave that follows it in the last phase, 4 a leaf that drags along its arc, 5 light let out, away from him, 6 two leaves that meet, 7 a jet, 8 what runs on along the floor, without fire. 1 is no crack but the cold light of falling glass. And how strongly
+const SIGN={pull:[2,1],crush:[0,1],kick:[4,1],stamp:[3,1],ring:[3,1],clap:[6,1],splinters:[8,.9],fall:[0,1],beam:[5,1],reap:[4,1],brace:[7,1],rain:[1,1],glass:[1,.8]};
 export class DoorFX{
  constructor(w,door){this.w=w;this.g=w.g;this.d=door;this.f=new Float32Array(12+ZONES*12+OPS*8);this.blaze={k:0,x:0,y:0,z:0};this.air={pos:[0,-90,0],height:3.4};this.reset()}
  reset(){this.t=0;this.at=new Map();this.ops=[];this.due=[];this.hot=0;this.wipe=true;this.owed=0;this.lastA=null;this.acc={};this.blaze.k=0;this.heat=0;this.ph=0;this.glow=0;this.end=null;this.shakes=0}
- async load(){const g=this.g,U=globalThis.GPUBufferUsage;await g.load(FILES.filter(f=>!g.files[f]));this.M=g.buf('door floor',this.f.byteLength,U.UNIFORM);this.map=[0,1].map(i=>g.tex('door map '+i,N,N,H));this.S={};for(const [k,n] of Object.entries(SETS)){const a=new Float32Array(n*16);this.S[k]={a,b:g.storage('door '+k,a),i:0,n:0,till:0,max:n}}
+ async load(){const g=this.g,U=globalThis.GPUBufferUsage;await g.load(FILES.filter(f=>!g.files[f]));await this.paving();this.M=g.buf('door floor',this.f.byteLength,U.UNIFORM);this.map=[0,1].map(i=>g.tex('door map '+i,N,N,H));this.S={};for(const [k,n] of Object.entries(SETS)){const a=new Float32Array(n*16);this.S[k]={a,b:g.storage('door '+k,a),i:0,n:0,till:0,max:n}}
   this.kM=g.kernel('door map',['door-map']);this.dF=g.draw('door floor',['door-floor'],{targets:['rgba8unorm',H,H]});const D=(n,vs,fs,blend)=>g.draw('door '+n,['door-bits'],{vs,fs,targets:[H],blend});this.kd={soft:D('air','vSoft','fSoft','over'),hot:D('sparks','vHot','fHot','add'),hard:D('bodies','vHard','fHard','over'),glass:D('glass bits','vHard','fGlass','over')};await g.ready();
   this.w.shine.push((p,tD)=>{for(const k of ['hard','soft','hot'])this.draw(p,k,tD,this.none??=g.tex('no picture',1,1,H))});this.w.clear.push({on:()=>this.alive('glass'),draw:(p,tD,pic)=>this.draw(p,'glass',tD,pic)});this.ok=true;return this}
+ // the bricks of this floor, one by one (assets/door/bricks.bin, made by tools/vista/door/bricks.mjs), and a map that says which of them lies where; into the joints each reaches a little
+ async paving(){const g=this.g,r=await fetch(new URL('../../assets/door/bricks.bin',import.meta.url));if(!r.ok)throw Error('the bricks of the floor are missing');const S=new Int16Array(await r.arrayBuffer()),n=S.length/6,B=new Float32Array(n*8),I=new Float32Array(N*N),D=new Float32Array(N*N).fill(-9),k=N/WIDE,m=.035;
+  for(let i=0;i<n;i++){const [x,z,a,l,w,h]=S.subarray(i*6,i*6+6),X=x/1e3,Z=z/1e3,c=Math.cos(a/1e4),s=Math.sin(a/1e4),L=l/1e3,W=w/1e3;B.set([X,Z,c,s,L,W,Math.abs(Math.sin(i*78.233)*43758.5453)%1,h/1e3],i*8);const ex=Math.abs(c)*L+Math.abs(s)*W+m,ez=Math.abs(s)*L+Math.abs(c)*W+m,x0=Math.max(0,(X-ex+WIDE/2)*k|0),x1=Math.min(N-1,(X+ex+WIDE/2)*k|0),z1=Math.min(N-1,(Z+ez+WIDE/2)*k|0);for(let v=Math.max(0,(Z-ez+WIDE/2)*k|0);v<=z1;v++)for(let u=x0;u<=x1;u++){const p=(u+.5)/k-WIDE/2-X,q=(v+.5)/k-WIDE/2-Z,d=Math.min(0,L-Math.abs(p*c+q*s),W-Math.abs(q*c-p*s)),o=v*N+u;if(d>-m&&d>=D[o]){D[o]=d;I[o]=i+1}}}
+  this.BR=g.storage('bricks',B);this.tB=g.tex('which brick',N,N,'r32float');g.d.queue.writeTexture({texture:this.tB},I,{bytesPerRow:N*4},[N,N])}
  clear(){this.reset();if(this.S)for(const s of Object.values(this.S)){s.a.fill(0);s.i=0;s.n=0;s.till=0;s.dirty=true}this.haze(false)}
 
  /* ---- throwing ---- */
@@ -100,7 +104,7 @@ export class DoorFX{
  draws({x,y,z,face}){this.in={x,y,z,face,left:.85}}
 
  /* ---- the shapes of the rules ---- */
- signs(m){this.ph=m.phase;const L=this.at,t=this.now=m.t,y=m.f.y,seen=new Set();for(const q of m.zones){seen.add(q.id);let e=L.get(q.id);if(!e)L.set(q.id,e={k:0});const s=SIGN[q.by]||[0,1];Object.assign(e,{q,style:s[0],full:s[1],p:cl((t-q.born)/Math.max(.05,q.at-q.born)),on:t<q.at||q.draws,x:q.x,z:q.z,face:q.face,locked:q.locked?1:0});
+ signs(m){this.ph=m.phase;const L=this.at,t=this.now=m.t,y=m.f.y,seen=new Set();for(const q of m.zones){seen.add(q.id);let e=L.get(q.id);if(!e)L.set(q.id,e={k:0});const s=SIGN[q.by]||[0,1];Object.assign(e,{q,style:s[0],full:s[1],p:cl((t-q.born)/Math.max(.05,q.at-q.born)),on:t<q.at||q.draws,x:q.x,z:q.z,face:q.face,locked:(q.locked?1:0)+(q.sweep&&q.sweep[0]>q.sweep[1]?2:0)});
    if(!e.falls&&q.by==='rain'&&q.at-t<.55){e.falls=true;this.drops(q,y,q.at-t)}if(!e.off&&t>=q.at){e.off=true;({brace:()=>this.jet(q,y),rain:()=>this.lands(q,y),glass:()=>this.flies(q,y),splinters:()=>this.splinters(q,y),ring:()=>this.ring(q,y)})[q.by]?.()}}
   for(const [id,e] of L)if(!seen.has(id)){e.on=false;e.past=true}}
 
@@ -111,7 +115,7 @@ export class DoorFX{
 
  /* ---- each step ---- */
  some(k,n){const a=this.acc;a[k]=(a[k]||0)+n;const m=a[k]|0;a[k]-=m;return m}
- step(dt,m,b){this.hang();if(!(dt>0)||!this.ok)return;this.t+=dt;while(this.due.length&&this.due[0][0]<=this.t)this.due.shift()[1]();this.blaze.k*=Math.exp(-dt*5.5);for(const [id,e] of this.at){e.k=cl(e.k+(e.on?dt*9:-dt*8));if(e.past&&e.k<=0)this.at.delete(id)/* not before the rules have done with it, or it would strike anew each step */}
+ step(dt,m,b){this.hang();if(!(dt>0)||!this.ok)return;this.t+=dt;while(this.due.length&&this.due[0][0]<=this.t)this.due.shift()[1]();this.blaze.k*=Math.exp(-dt*5.5);for(const [id,e] of this.at){e.k=cl(e.k+(e.on?dt*9:-dt*(e.off?2.6:8)));if(e.off&&!e.on)e.p=1+(1-e.k)/* it has struck: the fire goes out at once, the bricks settle in less than half a second */;if(e.past&&e.k<=0)this.at.delete(id)/* not before the rules have done with it, or it would strike anew each step */}
   this.licks(dt);this.graves(dt);
   const f=m.f,y=f.y,open=b.open||0,L=m.lights(),s=Math.sin(f.face),c=Math.cos(f.face);
   // the light goes over the floor: brick glows where it was, water flies up, and what lies there burns
@@ -134,10 +138,10 @@ export class DoorFX{
  hang(){const X=this.w.frost;if(this.ok&&X&&X!==this.hung){this.hung=X;const coat=X.coat;X.coat=(e,P)=>{this.paint(e,P);coat.call(X,e,P)}}}
  draw(p,k,tD,pic){const s=this.S?.[k];if(!s||!(this.t<s.till))return;if(s.dirty){this.g.d.queue.writeBuffer(s.b,0,s.a);s.dirty=false}this.kd[k].use(p,{M:this.M,B:s.b,tD,tC:pic});p.draw(k==='hard'||k==='glass'?36:6,s.n*64)}
  room(P){const s=P.iw+'x'+P.ih;if(this.sz===s)return;this.sz=s;for(const t of this.cp||[])t.destroy();this.cp=[this.g.tex('door c0',P.iw,P.ih,'rgba8unorm'),this.g.tex('door c1',P.iw,P.ih,H),this.g.tex('door c3',P.iw,P.ih,H)]}
- numbers(dt){const F=this.f,y=this.d.root.position.y,L=[...this.at.values()].filter(e=>e.k>0&&e.q.kind).sort((a,b)=>a.q.at-b.q.at).slice(0,ZONES);F.fill(0);F.set([this.t,dt,this.wipe?1:0,this.ops.length,-WIDE/2,-WIDE/2,1/WIDE,this.ground??=y,L.length,0,this.t<this.hot?1:0,0]);
+ numbers(dt){const F=this.f,y=this.d.root.position.y,L=[...this.at.values()].filter(e=>e.k>0&&e.q.kind).sort((a,b)=>b.on-a.on||a.q.at-b.q.at).slice(0,ZONES);F.fill(0);F.set([this.t,dt,this.wipe?1:0,this.ops.length,-WIDE/2,-WIDE/2,1/WIDE,this.ground??=y,L.length,0,this.t<this.hot?1:0,0]);
   L.forEach((e,i)=>{const q=e.q,o=12+i*12,k=q.kind==='lane'?2:q.kind==='spot'?3:1,r=q.by==='ring'?q.r+1:q.r;F.set([e.x,e.z,e.face,k,k===2?q.half:q.a||0,q.b||0,r,q.R,e.p,e.k*e.full,e.style,e.locked],o)});this.ops.forEach((q,i)=>F.set(q,12+ZONES*12+i*8));return F}
  paint(e,P){if(!this.ok)return;const on=this.at.size>0||this.t<this.hot,busy=Object.keys(SETS).some(k=>this.alive(k));if(!on&&!busy&&!this.wipe)return;const g=this.g,Q=g.d.queue,dt=this.t-(this.wasT??this.t);this.wasT=this.t;Q.writeBuffer(this.M,0,this.numbers(Math.max(0,dt)));
   if(this.wipe||this.ops.length||this.t<this.hot&&dt>0){this.kM.run(e,{M:this.M,tO:this.map[0],oN:this.map[1]},N/8,N/8);this.map.reverse();this.wipe=false;this.ops=[]}if(!on)return;this.room(P);
-  for(const [t,c] of [[P.g0,0],[P.g1,1],[P.g3,2]])e.copyTextureToTexture({texture:t},{texture:this.cp[c]},[P.iw,P.ih]);const s=g.pass(e,'door floor',[P.g0,P.g1,P.g3]);this.dF.use(s,{M:this.M,tD:P.gD,c0:this.cp[0],c1:this.cp[1],c3:this.cp[2],tH:this.map[0]});s.draw(3);s.end()}
+  for(const [t,c] of [[P.g0,0],[P.g1,1],[P.g3,2]])e.copyTextureToTexture({texture:t},{texture:this.cp[c]},[P.iw,P.ih]);const s=g.pass(e,'door floor',[P.g0,P.g1,P.g3]);this.dF.use(s,{M:this.M,tD:P.gD,c0:this.cp[0],c1:this.cp[1],c3:this.cp[2],tH:this.map[0],tB:this.tB,BR:this.BR});s.draw(3);s.end()}
 }
 void frame;
