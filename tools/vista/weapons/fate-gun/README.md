@@ -16,6 +16,7 @@ Another Fate weapon needs only `"infusion": "Fate"` in `weapons.json`: the roll 
     python snap.py <snd folder>      the sound of the thread
     node trait.mjs                   the rules, without a browser (all six specials of the gun too)
     node game.mjs [dead|pack|bellwraith]   the same on the page, with the mouse
+    node giant.mjs <folder>          his shot and the giant's (Giant's Bone), a picture of each
     node card.mjs [folder]           demo=1&hold=fategun, and what its card says
     GAME=<other version>/game node chaos-same.mjs a.json    is the Cinder Maw still what it was: compare two of these files
     node ../maw-look.mjs --gun fategun --chance 1 ...       pictures and films

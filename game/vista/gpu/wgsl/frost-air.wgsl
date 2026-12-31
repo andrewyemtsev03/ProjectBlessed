@@ -7,7 +7,7 @@
 const STEPS=20;
 fn hg(c:f32,g:f32)->f32{let g2=g*g;return (1.-g2)/(4.*PI*pow(1.+g2-2.*g*c,1.5));}
 fn spot(p:vec2f)->vec4f{let mid=A.w.xz+vec2f(sin(A.w.w),cos(A.w.w))*3.4;return textureSampleLevel(tD,sCla,(p-mid)/A.k.z+.5,0.);}
-@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let px=vec2i(id.xy);if(any(vec2f(px)>=F.uHalf)){return;}let z=textureLoad(hz,px,0).r;let uv=(vec2f(px)+.5)/F.uHalf;let r=normalize(worldAt(uv,.9)-F.uCam);let fw=normalize(worldAt(vec2f(.5),.9)-F.uCam);let len=z/max(dot(r,fw),.05);
+@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let px=vec2i(id.xy);if(any(vec2f(px)>=F.uHalf)){return;}let z=textureLoad(hz,px,0).r;let uv=(vec2f(px)+.5)/F.uHalf;/* where none can be */if(any(uv<A.e.xy-1.5/F.uHalf)||any(uv>A.e.zw+1.5/F.uHalf)){textureStore(oC,px,vec4f(0.));return;}let r=normalize(worldAt(uv,.9)-F.uCam);let fw=normalize(worldAt(vec2f(.5),.9)-F.uCam);let len=z/max(dot(r,fw),.05);
  let mid=A.w.xz+vec2f(sin(A.w.w),cos(A.w.w))*3.4;var t0=.3;var t1=min(len,80.);{let o=F.uCam.xz-mid;let a=max(dot(r.xz,r.xz),1e-5);let b=dot(o,r.xz);let H=A.k.z*.5;let q=b*b-a*(dot(o,o)-H*H);if(q<=0.){textureStore(oC,px,vec4f(0.));return;}let s=sqrt(q);t0=max(t0,(-b-s)/a);t1=min(t1,(-b+s)/a);}
  {let ty=vec2f(A.w.y+3.2-F.uCam.y,A.w.y-3.-F.uCam.y)/select(r.y,1e-4,abs(r.y)<1e-4);t0=max(t0,min(ty.x,ty.y));t1=min(t1,max(ty.x,ty.y));}
  if(t1<=t0){textureStore(oC,px,vec4f(0.));return;}

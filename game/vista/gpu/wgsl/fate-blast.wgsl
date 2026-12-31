@@ -5,13 +5,13 @@ struct Maw{o:vec4f,d:vec4f,r:vec4f,w:vec4f,a:vec4f,b:vec4f,l:vec4f}// as in maw-
 @bind var<uniform> CH:array<vec4f,10>;// maw-fx.js, FATE: 0 core, 1 hot, 2 body, 3 deep, 4 edge, 5 smoke, 6 soot, 7 glow, 8 rose, 9 blue
 fn turn(v:vec3f)->vec3f{return vec3f(v.x*A.d.x+v.z*A.d.y,v.y,v.x*A.d.y-v.z*A.d.x);}
 struct O{@builtin(position) p:vec4f,@location(0) w:vec3f,@location(1) a:vec3f}
-@vertex fn vs(@builtin(vertex_index) v:u32)->O{let f=v/6u;let q=corner(v%6u);let s=select(-1.,1.,f<3u);let a=f%3u;var e=vec3f(0.);e[a]=s;e[(a+1u)%3u]=q.x*s;e[(a+2u)%3u]=q.y;let m=(A.a.xyz+A.b.xyz)*.5;let h=(A.b.xyz-A.a.xyz)*.5;let b=m+e*h;return O(F.uVPn*vec4f(A.o.xyz+turn(b),1.),b,glow(A.o.xyz+turn(vec3f(A.r.x*.45,.15,0.)+e*h*.30),.3));}
+@vertex fn vs(@builtin(vertex_index) v:u32)->O{let f=v/6u;let q=corner(v%6u);let s=select(-1.,1.,f<3u);let a=f%3u;var e=vec3f(0.);e[a]=s;e[(a+1u)%3u]=q.x*s;e[(a+2u)%3u]=q.y;let m=(A.a.xyz+A.b.xyz)*.5;let h=(A.b.xyz-A.a.xyz)*.5;let b=m+e*h;return O(F.uVPn*vec4f(A.o.xyz+turn(b)*A.w.w,1.),b,glow(A.o.xyz+turn(vec3f(A.r.x*.45,.15,0.)+e*h*.30)*A.w.w,.3));}
 // mother-of-pearl: which way it leans, rose, nothing, blue, and round again
 fn nacre(h:f32)->vec3f{let k=sin(h*6.2832);return mix(vec3f(1.),select(CH[9].rgb,CH[8].rgb,k>0.),abs(k));}
 const SMALL=.5;
 // a thin plane where the noise passes through its middle; w: how thick
 fn thin(n:f32,w:f32)->f32{let x=(n-.64)/w;return exp(-x*x);}
-@fragment fn fs(o:O)->@location(0) vec4f{let eye=turn(F.uCam-A.o.xyz);let r=normalize(o.w-eye);let rw=turn(r);let far=linZ(textureLoad(tD,vec2i(o.p.xy/ceil(F.uOut*SMALL)*F.uRes),0))/max(dot(rw,fwd()),1e-3);let iv=1./select(r,vec3f(1e-5),abs(r)<vec3f(1e-5));let u0=(A.a.xyz-eye)*iv;let u1=(A.b.xyz-eye)*iv;let mn=min(u0,u1);let mx=max(u0,u1);let t0=max(max(mn.x,max(mn.y,mn.z)),.3);let t1=min(min(mx.x,min(mx.y,mx.z)),far);if(t1<=t0){discard;}
+@fragment fn fs(o:O)->@location(0) vec4f{let big=A.w.w;let eye=turn(F.uCam-A.o.xyz)/big;let r=normalize(o.w-eye);let rw=turn(r);let far=linZ(textureLoad(tD,vec2i(o.p.xy/ceil(F.uOut*SMALL)*F.uRes),0))/max(dot(rw,fwd()),1e-3)/big;let iv=1./select(r,vec3f(1e-5),abs(r)<vec3f(1e-5));let u0=(A.a.xyz-eye)*iv;let u1=(A.b.xyz-eye)*iv;let mn=min(u0,u1);let mx=max(u0,u1);let t0=max(max(mn.x,max(mn.y,mn.z)),.3);let t1=min(min(mx.x,min(mx.y,mx.z)),far);if(t1<=t0){discard;}
  let T=A.o.w;let sd=vec3f(A.d.w,A.d.w*.37,A.d.w*.71);let tn=A.d.z;var tr=1.;var S=vec3f(0.);let day=A.r.w;
  if(A.l.w>.5){/* over his hand: a breath of pale light along the arm, gone in a moment */let L=A.l.xyz;let L2=max(dot(L,L),1e-3);let run=T/.10;let die=smoothstep(.10,.40,T)*1.6;let ds=max((t1-t0)/26.,.018);var t=t0+ds*blue(vec2i(o.p.xy),37);for(var i=0;i<30;i++){if(t>=t1||tr<.04){break;}let p=eye+r*t;t+=ds;let h=dot(p,L)/L2;let c=p-L*clamp(h,-.25,1.1)-vec3f(0.,.035,0.);let e=smoothstep(.15*A.l.w,.01,length(c))*smoothstep(run+.15,run-.25,h)*smoothstep(die-.5,die+.1,h+.25);if(e<=0.){continue;}
    let n=cloud3(vec3f(h*.10,c.y*2.6,c.z*2.6+c.x*1.7)+sd).r;let d=e*e*smoothstep(.56,.80,n);let al=1.-exp(-d*ds*7.);S+=tr*al*mix(CH[2].rgb*.5,CH[1].rgb*.42,d)*nacre(h*.9+n*1.5+A.d.w);tr*=1.-al;}
@@ -27,4 +27,4 @@ fn thin(n:f32,w:f32)->f32{let x=(n-.64)/w;return exp(-x*x);}
     if(d>0.){let al=1.-exp(-d*ds*mix(5.4,1.1,pow(u,.34)));let l1=cloud3((b+light)*vec3f(.09,.19,.19)+sd+v*.4).r*3.+cloud3((b+light)*vec3f(.24,.46,.46)+sd-v*.8).g*2.2;let shade=sat(.45+(m1*3.+m2*2.2-l1)*.6+q.y*.20);let ember=exp(-T*9.)*smoothstep(.30,1.05,f);
      S+=tr*al*(grey*CH[5].rgb*mix(vec3f(1.),nacre(m1*2.+rho*.3),.24)*mix(1.9,.85,day)*mix(mix(.10,.62,day),1.5,shade)+CH[2].rgb*.75*ember);tr*=1.-al;}}}}
  let al=(1.-tr);if(al<.004){discard;}let end=smoothstep(1.,.80,u);
- let c=F.uDraft.xyz+vec3f(0.,.95,0.)-F.uCam;let k=dot(c,rw);var d3=rw*k-c;d3.y-=clamp(d3.y,-.8,.8);let hide=1.-.90*(1.-smoothstep(.30,.95,length(d3)))*step(t0,k)*smoothstep(.10,.30,T);return vec4f(S,al)*hide*end;}
+ let c=F.uDraft.xyz+vec3f(0.,.95,0.)-F.uCam;let k=dot(c,rw);var d3=rw*k-c;d3.y-=clamp(d3.y,-.8,.8);let hide=1.-.90*(1.-smoothstep(.30,.95,length(d3)))*step(t0*big,k)*smoothstep(.10,.30,T);return vec4f(S,al)*hide*end;}

@@ -9,8 +9,8 @@ fn nacre(h:f32)->vec3f{let k=sin(h*6.2832);return mix(vec3f(1.),select(CH[9].rgb
 fn deep(h:f32)->vec3f{return pow(nacre(h),vec3f(1.6));}
 fn h2(a:f32,b:f32)->f32{return fract(sin(a*127.1+b*311.7)*43758.5453);}
 struct O{@builtin(position) p:vec4f,@location(0) w:vec3f}
-@vertex fn vs(@builtin(vertex_index) v:u32)->O{let f=v/6u;let q=corner(v%6u);let s=select(-1.,1.,f<3u);let a=f%3u;var e=vec3f(0.);e[a]=s;e[(a+1u)%3u]=q.x*s;e[(a+2u)%3u]=q.y;let b=(A.a.xyz+A.b.xyz)*.5+e*(A.b.xyz-A.a.xyz)*.5;return O(F.uVPn*vec4f(A.o.xyz+turn(b),1.),b);}
-@fragment fn fs(o:O)->@location(0) vec4f{let T=A.o.w;if(A.l.w>.5||T>.36){discard;}let eye=turn(F.uCam-A.o.xyz);let r=normalize(o.w-eye);let rw=turn(r);let far=behind(o.p)/max(dot(rw,fwd()),1e-3);
+@vertex fn vs(@builtin(vertex_index) v:u32)->O{let f=v/6u;let q=corner(v%6u);let s=select(-1.,1.,f<3u);let a=f%3u;var e=vec3f(0.);e[a]=s;e[(a+1u)%3u]=q.x*s;e[(a+2u)%3u]=q.y;let b=(A.a.xyz+A.b.xyz)*.5+e*(A.b.xyz-A.a.xyz)*.5;return O(F.uVPn*vec4f(A.o.xyz+turn(b)*A.w.w,1.),b);}
+@fragment fn fs(o:O)->@location(0) vec4f{let T=A.o.w;if(A.l.w>.5||T>.36){discard;}let big=A.w.w;let eye=turn(F.uCam-A.o.xyz)/big;let r=normalize(o.w-eye);let rw=turn(r);let far=behind(o.p)/max(dot(rw,fwd()),1e-3)/big;
  let tn=A.d.z;let wide=atan(tn);let sd=floor(A.d.w*50.);let day=A.r.w;let Xf=A.r.x*(1.-exp(-(T+.018)/.034));let cold=smoothstep(.05,.30,T);let px=2./(F.uP[1].y*F.uOut.y);
  var S=vec3f(0.);var al=0.;/* the bore itself */
  for(var j=0;j<4;j++){let J=f32(j);let ti=(array<f32,4>(-.34,.06,-.13,.27)[j]+(h2(sd,J)-.5)*.08)*min(tn,1.);let n=normalize(vec3f(-ti,1.,(h2(sd,J+7.)-.5)*.5));let dn=dot(n,r);if(abs(dn)<.02){continue;}let t=-dot(n,eye)/dn;if(t<.3||t>far){continue;}

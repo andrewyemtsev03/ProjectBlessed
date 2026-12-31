@@ -112,6 +112,7 @@ if(access){
  if(pursuit&&d!==9||!baseline&&![2,5,9,14].includes(d))continue;
  cases.push([dead,angle,d,{}]);
 }
+{/* --cases 0-4: only these of them, so that one run stays under a minute */const i=process.argv.indexOf('--cases');if(i>0){const [a,b]=process.argv[i+1].split('-').map(Number);cases.splice(b);cases.splice(0,a)}}
 for(const [dead,angle,d,probe] of cases){
  const aim=await p.evaluate(a=>setup(...a),[dead,angle,d,probe]);
  if(!aim)throw Error('No free starting position at '+d+' m');
