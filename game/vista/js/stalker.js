@@ -10,9 +10,9 @@
 //                       By itself goes on: snap_wind_* > snap_* > snap_rest > stand, surge_wind > surge, surge_rest > stand, slap_wind > slap > slap_rest > stand, and notice, turn_*, rise, hiss, shoved, get_up > stand. Saying the next one yourself does no harm.
 //                       sink, toppled, die, die_water hold their end until something else is played. surge goes on until surge_rest is played.
 //                       words: snap_wind, snap, turn take a side (o.side, else away from where it looked last time); idle = stand
-//  water                how high the water stands, in the world: s.water=height, or s.water=(x,z)=>height, or null for none. The body rides at the right depth by itself: carried from about .8 m on, else on its feet with the water round them
+//  water                how high the water stands, in the world: s.water=height, or s.water=(x,z)=>height, or null for none. The body rides at the right depth by itself: carried from about 1 m on, else on its feet with the water round them
 //                       In the water it takes the clip that belongs there, and back on land the other (s.wets=false leaves every clip as it was said):
-//                         stand > float from .72 m   walk > wade from .12 m, swim from .85   rush_sand > swim from .30   bask > float from .45   notice > rise from .60   die > die_water from .72, and swim > rush_sand, wade > walk, float > stand where it is dry
+//                         stand > float from .72 m (one that has risen and watches somebody stays on its feet up to 1.1)    walk > wade from .12 m, swim from .85   rush_sand > swim from .30   bask > float from .45   notice > rise from .60   die > die_water from .72, and swim > rush_sand, wade > walk, float > stand where it is dry
 //  ground               s.ground=(x,z)=>height: feet, belly and tail lie on it. Without, the root's height counts for all of it
 //  lookAt(x,y,z) lookAt(null)      what it watches (the hero's chest). Without: it looks about by itself
 //  hit(x,z,k=1)         a blow it lives through, on top of any clip: the way it goes in the world, k .3 to 1.5
@@ -49,7 +49,7 @@ export class Stalker{
  lookAt(x,y,z){const p=this.pose;if(x===null||x===undefined)p.to=null;else if(p.to){p.to[0]=x;p.to[1]=y;p.to[2]=z}else p.to=[x,y,z]}
  play(n,o={}){n=WORDS[n]||n;const p=this.pose;if(n==='snap_wind'||n==='turn'){const s=o.side||(this.last=-this.last);n+=s>0?'_l':'_r'}else if(n==='snap')n+=(o.side||(p.side||1))>0?'_l':'_r';if(!CLIPS[n])return 0;if(o.keep&&this.said===n)return CLIPS[n];this.said=n;this.o=o;const m=this.first?n:this.fits(n);return p.play(m,m===n?o:{...o,from:o.from&&LASTS.test(m)?o.from:0})}
  // the clip that belongs where it is now
- fits(n){if(!this.wets)return n;const d=this.pose.depth,now=this.pose.name,W=WET[n],D=DRY[n];if(W){for(let i=W.length-2;i>=0;i-=2)if(d>W[i+1]-(now===W[i]?.10:0))return W[i];return n}if(D&&d<D[1]+(now===D[0]?.10:0))return D[0];if(n==='swim'&&d<.20)return'rush_sand';return n}
+ fits(n){if(!this.wets)return n;const d=this.pose.depth,now=this.pose.name,W=WET[n],D=DRY[n];/* up on its feet and watching somebody, it stays on them as long as they reach the ground */if(n==='stand'&&this.pose.to&&d<1.12&&now!=='float')return n;if(W){for(let i=W.length-2;i>=0;i-=2)if(d>W[i+1]-(now===W[i]?.10:0))return W[i];return n}if(D&&d<D[1]+(now===D[0]?.10:0))return D[0];if(n==='swim'&&d<.20)return'rush_sand';return n}
  hit(x,z,k=1){this.pose.struck(x,z,k)}
  pace(){/* its feet see for themselves how fast it goes */}
  far(on){if(on!==this.thin){this.thin=on;this.b.far(on)}}
