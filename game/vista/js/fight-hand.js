@@ -162,7 +162,7 @@ export class Mind extends Foe{
  // one nail comes down: stone cracks, the snow jumps, a ring of its light runs out to where it looks, and there the snow jumps as well
  showTap(n,q){const f=this.f,X=this.fx,g=X.g,k=n/5,y=X.y(q.x,q.z,f.y);this.beat=.75+.18*n;this.nailchips(q,5+n*2);for(let i=0;i<2;i++)this.puffAt(q.x,q.z,.8);for(let i=0;i<4+n;i++)g.bit(q.x,y+.02,q.z,pn()*3,1+R()*2.4,pn()*3,.12+R()*.16,.0022,1,.7);
   X.pulse(q.x,y,q.z,Math.min(7,Math.max(2.4,Math.hypot(f.seen[0]-q.x,f.seen[1]-q.z)+.6)),.36+.28*k);this.world.trail?.press(q.x,q.z,.17,.8);this.jolt(0,1,1.5+n*.8);X.cam.shake=Math.max(X.cam.shake,(.16+.07*n)*this.near());X.booms.push({x:f.x,y:f.y,z:f.z,r:.2,k:.07+.04*n,R:7});
-  const [mx,mz]=this.landing();for(let i=0;i<14+n*5;i++){const a=R()*TAU,x=mx+Math.sin(a)*W.grab,z=mz+Math.cos(a)*W.grab,y=X.y(x,z);if(y!==null)g.bit(x,y+.02,z,pn()*.4,.8+R()*(.8+.35*n),pn()*.4,.22+R()*.25,.0036+R()*.002,0,1.5)}}
+  const [mx,mz]=this.landing(),d=this.dust;for(let i=0;i<14+n*5;i++){const a=R()*TAU,x=mx+Math.sin(a)*W.grab,z=mz+Math.cos(a)*W.grab,y=X.y(x,z);if(y===null)continue;g.bit(x,y+.02,z,pn()*.4,.8+R()*(.8+.35*n),pn()*.4,.22+R()*.25,.0036+R()*.002,d?2.4:0,1.5);/* bone dust shaken out of the joints where it will close */if(d&&i%4===0)g.puff(x,y+.05,z,(mx-x)*.5,.20+.07*n,(mz-z)*.5,.45+R()*.35,.07+R()*.08,.16+.05*n,.45)}}
  showFoot(q,k){if(R()<.4)this.nailchips(q,1);if(R()<k*1.2)this.puffAt(q.x,q.z,.5);this.world.trail?.press(q.x,q.z,.13,.7)}
  showLeap(){const f=this.f;this.splash(14);this.jolt(Math.sin(f.face),Math.cos(f.face),4);this.wind(.3,8)}
  // five nails and the weight behind them go into the stone
