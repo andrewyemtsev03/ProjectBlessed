@@ -1,5 +1,7 @@
 # Sound workshop of the Vista
 
+`real/real.py <downloads> [sound ...]` cuts sounds from real CC0 recordings (`real/sources.json`: page, author, licence of each) and moves what they replace into `old/` beside them. `heard.mjs shore|lady|hand` plays the real page silently and tells which sounds began.
+
 - `test.html` listening room with sliders. From the repository root: `npx --yes http-server . -p 8130 -c-1`, then http://127.0.0.1:8130/tools/vista/sound/test.html
 - `build.py` makes all files in `game/vista/snd/` from the recordings in `sources.json` (archive.org item and file; save each as `<work>/dl/<key>.wav`). `python build.py <work> <repo> [group ...]`
 - `python check.py <work> <repo>` measures the browser MP3 files (including loop seams) and writes `report.md`.
