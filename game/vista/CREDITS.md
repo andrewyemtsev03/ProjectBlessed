@@ -27,6 +27,9 @@ The Bottled Hand's place (`assets/ossuary/`): made by the studio in code, with m
 ## Red canyon court
 The stone, sand, canyon and props of the Broken Wheels' fight place (`assets/court/`): made by the studio, the sculpted props partly with Tripo and ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/court/CREDITS.md`.
 
+## The Lost Shore
+The beach, its temple, statue and jungle (`assets/shore/`): made by the studio, the sculpted pieces with Tripo from pictures painted with ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/shore/CREDITS.md`.
+
 ## Hero
 The owner's hero from the painted game (`js/hero.js`, `js/cape.js`, `assets/hero/`). Sources and licences are in `assets/hero/CREDITS.md`.
 
