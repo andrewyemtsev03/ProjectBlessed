@@ -1,7 +1,7 @@
 //#use common
 // The Still Heart (frost_bind): who is frozen, how far the ice on him has grown, and the breath that ran over the ground. Written every frame by frost-bind.js
 struct Foe{at:vec4f,t:vec4f,d:vec4f,s:vec4f,m:vec4f,b:vec4f,h:vec4f}// where he stands x, base y, z, radius | height, seconds since the breath reached him, seconds since the ice let go (-1: it holds), how near it is to letting go, 2: he died in it and it bursts | which way the breath came from x,z, body he shares with others, busy | where he is on the screen, in pixels of the finished picture | how far he has moved since he froze, size of what grows on him | the blow that broke the ice: which way x,z, how hard, 1: he died in it | where it met him, how thick his ice is in metres
-struct Frost{w:vec4f,v:vec4f,k:vec4f,c:array<vec4f,8>,o:vec4f,f:array<Foe,16>}// the breath: from x,y,z, which way | its age, how far it reaches, half its angle, 1: there is one | time, step, width of the map, 1: under the sun | how far each of 32 rays gets | the piece of the picture that has ice in it: from x,y to x,y
+struct Frost{w:vec4f,v:vec4f,k:vec4f,c:array<vec4f,8>,o:vec4f,f:array<Foe,16>,e:vec4f}// the breath: from x,y,z, which way | its age, how far it reaches, half its angle, 1: there is one | time, step, width of the map, 1: under the sun | how far each of 32 rays gets | the piece of the picture that has ice in it: from x,y to x,y | the piece of the screen, 0 to 1, in which cold air can hang
 @bind var<uniform> A:Frost;
 const EACH=720u;// shards kept for each (frost-bind.js), of them
 const DUST=440u;// from here on ice dust

@@ -1,0 +1,9 @@
+// Does his body stay together at every picture rate, slow, fast and uneven?   node tools/vista/scorpion/rates.mjs [ms ...]   Offline, half a minute.
+// Until December 2026 his springs were thrown wider at every step below some 40 pictures a second, until he flew apart. pose.mjs only ever steps 60 times a second and never saw it
+const {Trial}=await import('./pose.mjs'),L=process.argv.slice(2),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),top=a=>Math.max(0,...a.flat().map(Math.abs));let bad=0;
+const MOST={Hips:3.3,Spine2:3.3,Head:5.3,tail:5,kick:14,look:30};/* metres from his middle; the rest as large as they are at 60, and some more */
+for(const k of L.length?L:['16.7','8.3','25','33.3','50','mix']){const w={},at={};for(let s=1;s<=8;s++){const W=new Trial(s,[0,6]),m=W.m,o=W.pose;if(s>1){m.f.hp*=s>3?.2:.5;m.phase=m.due}m.wakes();let t=0,i=0,q=s*7919,hit=5,reel=9;const R=()=>(q=(q*48271)%2147483647)/2147483647;
+  while(t<40){const dt=k==='mix'?[.0002,.0083,.0083,.0167,.0333,.05][R()*6|0]:k/1000,h=W.h,r=4.6+3.2*Math.sin(t*.31+s);t+=dt;h.x+=cl(m.f.x+Math.sin(t*.5+s)*r-h.x,-4.2*dt,4.2*dt);h.z+=cl(m.f.z+Math.cos(t*.5+s)*r-h.z,-4.2*dt,4.2*dt);if(t>reel){reel+=15;m.reels(.95)}if(t>hit){hit+=2.3;o.flinch(1,.4,1,['head','body','tail'][i++%3])}W.step(dt);
+   const P=o.P,far=n=>Math.hypot(P[n].x,P[n].y-1.6,P[n].z),now={Hips:far('Hips'),Spine2:far('Spine2'),Head:far('Head'),tail:top(o.th||[])+top(o.tv||[])*.1,kick:top(Object.values(o.kick)),look:Math.max(Math.abs(o.look.y),Math.abs(o.look.v))};for(const c in now)if(!(now[c]<=(w[c]??-1))){w[c]=now[c];at[c]=`run ${s}, ${t.toFixed(2)} s, ${m.f.state}`}}}
+ const off=Object.keys(MOST).filter(c=>!(w[c]<MOST[c]));if(off.length)bad++;console.log(off.length?'  FAILS':'  ok   ',(k==='mix'?'uneven':k+' ms').padEnd(8),Object.entries(w).map(([c,v])=>c+' '+v.toFixed(2)).join('  '),off.map(c=>c+': '+at[c]).join('; '))}
+console.log(bad?bad+' wrong':'he holds together at every rate');process.exitCode=bad?1:0;
