@@ -13,4 +13,23 @@ export const PIECES={
  // a boulder, 2.6 m wide, its foot at 0, its broken side before: it is used many times over, each turned and grown another way (plants.mjs, R)
  rock:{want:16000,err:.0025,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*2.65,(y+.166)*2.65,x*2.65]},
  // stands for itself: its foot at 0, the ring its fronds grow from at 1.80 m (js/shore-plants.js), the tip of the cone at 2.55
- trunk:{want:12000,err:.004,size:1024,tint:[.98,1,1.04],to:(x,y,z)=>[x*2.6,(y+.491)*2.6,z*2.6]}};
+ trunk:{want:12000,err:.004,size:1024,tint:[.98,1,1.04],to:(x,y,z)=>[x*2.6,(y+.491)*2.6,z*2.6]},
+ /* what lies and stands about on the rest of the shore (things.mjs says where). Each stands for itself, its foot at 0, its front along +z: the head of what had one, the roots of a tree, the face of a cliff, the side down which the steps of a shelf go */
+ ribs:{want:64000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[x*9.8,(y+.185)*9.8,z*9.8]},
+ skull:{want:26000,err:.0014,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*2.35,(y+.270)*2.35,x*2.35]},
+ // on its side, the wound up
+ fish:{want:24000,err:.0014,size:2048,tint:[1,1,1],to:(x,y,z)=>[-y*3.7,(x+.127)*3.7,z*3.7]},
+ /* a whole tree the sea has brought. Not called driftwood: whatever begins with drift is snow for js/assets.js */
+ wrack:{want:26000,err:.0014,size:2048,tint:[1,1,1],to:(x,y,z)=>[x*6.4,(y+.155)*6.4,z*6.4]},
+ giant:{want:60000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[(x*.6871-z*.7266)*11.6,(y+.129)*11.6,(x*.7266+z*.6871)*11.6]},
+ // its other side, along -z, is as good a face
+ cliff:{want:56000,err:.0012,size:3072,tint:[1,1,1],to:(x,y,z)=>[(-.4352*x-.9003*z)*10.4,(y+.244)*10.4,(.9003*x-.4352*z)*10.4]},
+ shelf:{want:40000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*9.2,(y+.061)*9.2,x*9.2]},
+ spur:{want:20000,err:.0030,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*2.9,(y+.491)*2.9,x*2.9]},
+ // the mouth of the sea cave: its vault three metres high, wide enough for whoever lives in the bay. Its smooth side looks to -z
+ arch:{want:60000,err:.0012,size:3072,tint:[1,1,1],to:(x,y,z)=>[(-.4818*x-.8763*z)*9.8,(y+.231)*11.4,(.8763*x-.4818*z)*9.8]},
+ // the foot of an old tree. Its crown grows on it as leaves (js/shore-plants.js: old), 5.6 m up, and hides the cut
+ oldtree:{want:22000,err:.0024,size:2048,tint:[1,1,1],to:(x,y,z)=>[x*5.8,(y+.490)*5.8,z*5.8]},
+ /* a great nest, its ring 4.4 m wide from crest to crest: size 1 is the first of NESTS (plan.mjs). Where the beast climbs in the ring is low and smooth */
+ nest:{want:40000,err:.0034,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*5.4,(y+.084)*5.4,x*5.4]},
+ egg:{want:2600,err:.004,size:1024,tint:[1,1,1],to:(x,y,z)=>[x*.66,(y+.490)*.66,z*.66]}};
