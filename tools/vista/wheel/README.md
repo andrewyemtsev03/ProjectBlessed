@@ -17,6 +17,11 @@ The painted game's enemy (`feature/enemies-polish`, `game/js/broken-wheel.js`) a
 | `node tools/vista/wheel/cost.mjs [out dir]` | six small ones against the big one on the WebGPU page, about 45 s. `SUN=1`: pictures of the sunlit yard on that renderer |
 | `node tools/vista/wheel/vista.mjs [--query light=sun] name:js ...` | pictures of the real page, out of sight. Its first lines say how |
 | `node tools/vista/wheel/movie.mjs out.webm 30 folder prefix` | makes a film of such pictures |
+| `node tools/vista/wheel/look.mjs --out dir --who wheel\|pack [--only rush,hits] [--near 1] [--torn 1]` | the fight itself, stepped, the same moments every time. `--torn 1`: no pictures, but how hard any part of them jerks from one picture to the next |
+| `node tools/vista/wheel/play.mjs --out dir --who wheel\|pack [--weapon mjolnir]` | the fight played with real keys and human reactions |
+| `node tools/vista/wheel/same.mjs save\|check --who wheel\|pack` | the same dice through an older copy (`FIGHT_GAME`) and this one: rules, places and health must agree |
+
+What was polished in December 2026, with pictures and numbers: [POLISH.md](POLISH.md).
 
 `source.mjs` reads the old files through git, `shape.mjs` is the wheel, `man.mjs` cuts the man out of the old sculpt, `paint.mjs` paints. Scratch files go to `A:/ProjectBlessed/tmp/suri`.
 
