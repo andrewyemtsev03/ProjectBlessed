@@ -22,7 +22,7 @@ export class Mind extends Foe{
  constructor(F){super(F);this.max=W.hp;this.words.over=['It lies still','Press R to face it again'];this.words.dead=['The sand takes you','Every soul comes back'];const A=this.arena,b=this.body,y=(x,z)=>A.y(x,z);b.ground=y;
   this.m=new Scorpion({rnd:R,hero:()=>({x:F.pos.x,z:F.pos.z,y:F.pos.y,vx:F.vel[0],vz:F.vel[1],face:F.face,dodge:F.state==='dodge'&&F.st<F.rule.ROLL.safe?F.st:-1,safe:F.safe>0,out:!!F.fallen||!!F.over}),y,stone,
    stands:(x,z,r)=>{const q=y(x,z);if(q===null||!A.on(x,z,r))return false;for(let i=0;i<8;i++){const h=y(x+Math.sin(i*TAU/8)*r,z+Math.cos(i*TAU/8)*r);if(h===null||Math.abs(h-q)>.9)return false}return true},
-   keep:(p,r,was)=>A.keep(p,r,was),route:(x,z,X,Z)=>A.line(x,z,X,Z,.7)?[X,Z]:A.path(x,z,X,Z,.7),grab:()=>this.takes(),frees:()=>{},wound:(x,z,w)=>F.wound(x,z,w),harm:n=>this.harm(n),tell:(k,d)=>this.hears(k,d)},HOME);
+   keep:(p,r,was)=>A.keep(p,r,was),route:(x,z,X,Z)=>A.line(x,z,X,Z,.7)?[X,Z]:A.path(x,z,X,Z,.7),grab:()=>this.takes(),frees:()=>{},wound:(x,z,w)=>F.wound(x,z,{again:false/* hurt once, he is safe a while, as in fight-door.js; its throw out of the jaws says otherwise */,...w}),harm:n=>this.harm(n),tell:(k,d)=>this.hears(k,d)},HOME);
   /* how long each clip lasts, so that it can be made to fit the rules */this.len={};for(const n of b.clips)this.len[n]=b.play(n,{fade:0,speed:1})||1;b.onEvent((n,d)=>this.heard(n,d))}
  get Q(){return this.world.scorpionFx}
  reset(){const b=this.body;this.iced=false;this.m.home=HOME;this.m.reset();this.F.f=this.m.f;b.reset?.();b.root.visible=true;this.now=this.ran='';this.stroke=this.burner=null;this.claw=0;this.sting=null;this.act('sleep',0,0,true);this.place();this.Q?.clear();this.snd?.drop?.()}
