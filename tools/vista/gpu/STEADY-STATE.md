@@ -1,3 +1,10 @@
+# The BENCH flag: who may have the card to themselves
+`A:\ProjectBlessed\tmp\bastian\BENCH` is a folder; while it is there somebody measures and nobody else starts a browser.
+- Whoever raises it writes name and time into it (`BENCH/OWNER`): `/a/ProjectBlessed/tmp/bastian/flag.sh up <name>`, `down <name>`, `wait`, or nothing to see who holds it.
+- At most 5 minutes a window. Its owner takes it down, also when the run fails.
+- Older than 10 minutes it is stale: anyone may ignore or clear it.
+- Nobody stands idle for a measurement: write, read or test without the card meanwhile.
+
 # Loading stall and shrine frame rate: where it stands (Bastian, 31 December 2026)
 
 ## Loading stall: fixed (`game/vista/gpu/steady.js`, first import of `gpu/main.js`)
@@ -103,6 +110,8 @@ The 194 ms picture seen once with two swords did not come back in five more runs
 | Bellwraith, shrine | 96.1 (10.43) / 91.7 (10.84) | 104.2 (9.13) / 104.1 (9.39) |
 | Frozen Dead, shrine | 97.8 (10.06) / 97.4 (10.09) | 108.8 (8.46) / 110.2 (8.19) |
 
-**Crypt and glassworks now ask for `Pipeline.spare()` too.** Proof: one held moment in one page, old and new in turns, standing and at four moments of the fight, on High. Pixels more than 2 of 255 apart: glassworks .08 to .10 %, crypt .10 to .11 % and once 2.6 %; another throw of the noise alone gives 3.9 to 5.9 % and .7 to 4.6 %. Two runs of a fight may take different courses, so stills of two runs prove nothing. Not compared on Medium yet, and the frame rate afterwards is not measured on a quiet card yet.
+**Crypt and glassworks now ask for `Pipeline.spare()` too.** Proof: one held moment in one page, old and new in turns, standing and at four moments of the fight, on High. Pixels more than 2 of 255 apart: glassworks .08 to .10 %, crypt .10 to .11 % and once 2.6 %; another throw of the noise alone gives 3.9 to 5.9 % and .7 to 4.6 %. Two runs of a fight may take different courses, so stills of two runs prove nothing. On Medium: glassworks at most .02 %, crypt at most .04 % and once 3.4 % (noise alone there: 5.3 %). The shrine is identical to the pixel. The burning field takes one of two courses in its fight; on the same course old and new differ as little as old and old (.14 %). The frame rate afterwards is not measured yet: four tries in a five minute window on 31 December, 07:00, were spoilt by other work on the card.
 
-**The .2 s picture in the Lady's fight** was her first pillar: what is hidden while the place loads had its surfaces made when it was first shown (rising, cracking, falling apart). `userData.soon` on a hidden body has `World.shaders()` make them ready. With all six pillars: 203, 284 and 78 ms became 99, 31 and 28, but loading took 2 to 5 s longer; now only the first is prepared, the others are made of the same, and that version has not been timed. The cracks in the Bottled Hand had the same fault: 74 ms became 29.
+**The .2 s picture in the Lady's fight** was her first pillar: what is hidden while the place loads had its surfaces made when it was first shown (rising, cracking, falling apart). `userData.soon` on a hidden body has `World.shaders()` make them ready. Besides, each of the 22 pieces of a pillar had a shader of its own; now they share (`perMesh` false, `World.move`), pixel for pixel the same picture. First pillar up, falling apart, cracked: 203, 284 and 78 ms became 110, 40 and 36 on a busy card, the rest of the first is the test setting the scene; loading takes about .15 s longer. The cracks in the Bottled Hand had the same fault: 74 ms became 29.
+
+**What the frost costs** (Agent 154, `tools/vista/relics/frost-passes.mjs`, 1440p, a held fight with and without it, card 0 to 15 % busy before): High breath .77 ms, frozen .45, broken .51; Medium .73, .38, .43. Before the finishing pass, High: 1.11, .61, .51.
