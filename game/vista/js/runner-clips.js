@@ -95,3 +95,7 @@ const ready=new Map(),make=(f,s)=>{const o=f(s);return NAMES.map(n=>track(n,n in
 // the tracks of a clip, in the order of NAMES. v: which of its forms, if it has several
 export const tracks=(n,s=1,v=0)=>{const k=n+(s<0?'-':'+')+v;let q=ready.get(k);if(!q){const f=T[n]??T.idle;ready.set(k,q=make(Array.isArray(f)?f[v%f.length]:f,s))}return q};
 export const forms=n=>Array.isArray(T[n])?T[n].length:1;
+// how far the root has gone by then, metres on the way it looks; k: how big it is. leap: 0..1 of the way to the spot
+const c1=x=>x<0?0:x>1?1:x,s1=x=>{x=c1(x);return x*x*(3-2*x)};
+const WAY={nip:t=>s1(t/.085),leap_rest:t=>1-(1-c1(t/.52))**2.3,hop_back:t=>s1((t-.06)/.23),flinch:t=>s1(t/.24),reel:t=>s1(t/.34),leap:t=>c1(t/.4)*1.06-.06*c1(t/.4)**3};
+export const goes=(n,t,k=1)=>n==='leap'?WAY.leap(t):WAY[n]?CLIPS[n].goes*k*WAY[n](t):0;
