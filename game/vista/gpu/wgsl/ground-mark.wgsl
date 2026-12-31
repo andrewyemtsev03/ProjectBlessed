@@ -3,7 +3,7 @@
 // All of it is there in the first tenth of a second: the ground beside the furrow goes dark, and one pulse of heat runs along the whole edge. Inside, the ground is raked the way the blow will go, from the beast outward (a spot cracks from its rim to the middle); when that has got to the end, it strikes. Nothing is a line, a frame or a sheet of colour: it is lit by the sun and the lamps like the ground it lies in (carve.wgsl).
 // Where water stands (tW, from place.depth: ground-mark.js) nothing burns: foam breaks along the same edge, ripples run off it, and inside the water is churned white.
 // Lies on the ground alone (tGo), never over a leg, a stone or a man. The rule's edge is the middle of the furrow, everywhere to within a hand's breadth; the corners are worn round by no more than that
-struct Mark{t:vec4f/* seconds it has been there, is there water in it */,box:vec4f/* the square of tW: its corner x,z, one over its side */}
+struct Mark{t:vec4f/* seconds it has been there, is there water in it, how many pieces it has */,box:vec4f/* the square of tW: its corner x,z, one over its side */,part:array<vec4f,4>/* the pieces: from, to (radians), from, to (metres) */}
 @bind var<uniform> A:Mark;
 @bind var<uniform> R:array<vec4f,2>;
 @bind var tW:texture_2d<f32>;
@@ -16,15 +16,17 @@ fn ground(p:vec2f)->f32{let n=vec2f(textureDimensions(tGo));let u=(p-R[0].xy)*R[
 fn deep(p:vec2f)->f32{if(A.t.y<=0.){return 0.;}let u=(p-A.box.xy)*A.box.z*32.-.5;let i=vec2i(floor(u));let f=u-floor(u);let a=vec2i(0);let b=vec2i(31);return mix(mix(textureLoad(tW,clamp(i,a,b),0).r,textureLoad(tW,clamp(i+vec2i(1,0),a,b),0).r,f.x),mix(textureLoad(tW,clamp(i+vec2i(0,1),a,b),0).r,textureLoad(tW,clamp(i+vec2i(1),a,b),0).r,f.x),f.y);}
 // the smaller of two, worn round where they meet
 fn worn(a:f32,b:f32,k:f32)->f32{let h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+// the same in one piece of a ring
+fn piece(a:f32,r:f32,s:vec4f)->f32{return worn(min(a-s.x,s.y-a)*r,min(r-s.z,s.w-r),.42);}
 // metres inside the rule's edge at e (on the ground, from where it is struck)
 fn within(e:vec2f)->f32{let sn=sin(F.uMarkA.x);let cn=cos(F.uMarkA.x);let q=vec2f(e.x*cn-e.y*sn,e.x*sn+e.y*cn);if(F.uMark.w<1.5){return worn(F.uMarkB.x-abs(q.x),min(q.y-F.uMarkA.y,F.uMarkA.z-q.y),.42);}
- let r=length(e);if(F.uMark.w>2.5){return F.uMarkA.z-r;}let a=atan2(q.x,q.y);let s=select(min(a-F.uMarkB.x,F.uMarkB.y-a)*r,9.,F.uMarkB.y-F.uMarkB.x>6.2);return worn(s,min(r-F.uMarkA.y,F.uMarkA.z-r),.42);}
+ let r=length(e);if(F.uMark.w>2.5){return F.uMarkA.z-r;}let a=atan2(q.x,q.y);let n=i32(A.t.z);if(n>0){/* inside any of them is inside: one edge round them all */var m=-9.;for(var i=0;i<n;i++){m=max(m,piece(a,r,A.part[i]));}return m;}let s=select(min(a-F.uMarkB.x,F.uMarkB.y-a)*r,9.,F.uMarkB.y-F.uMarkB.x>6.2);return worn(s,min(r-F.uMarkA.y,F.uMarkA.z-r),.42);}
 @fragment fn fs(@builtin(position) c:vec4f)->@location(0) vec4f{let px=vec2i(c.xy);let d=textureLoad(tD,px,0);if(d>=1.){discard;}var P=worldAt(c.xy/F.uRes,d);let far=F.uMarkA.z;let lane=F.uMark.w<1.5;let spot=F.uMark.w>2.5;if(length(P.xz-F.uMark.xz)>far+select(.9,F.uMarkB.x+.9,lane)||abs(P.y-F.uMark.y)>1.4){discard;}
  let N0=octD(textureLoad(g1,px,0).xy);let on=smoothstep(.35,.62,N0.y)*smoothstep(.42,.24,abs(P.y-ground(P.xz)));if(on<=0.){discard;}
  /* the picture knows the bed under the water: the mark floats on top */var h=deep(P.xz);if(h>.01){let v=F.uCam-P;P+=v*h/max(v.y,.5);h=deep(P.xz);}let wet=smoothstep(.02,.09,h);let N=normalize(mix(N0,vec3f(0.,1.,0.),wet));
  let e=P.xz-F.uMark.xz;let r=length(e);let m0=within(e);if(m0<-.75){discard;}
  let p=F.uMarkA.w;let foot=length(P-F.uCam)*2./(F.uP[1].y*F.uRes.y);let sn=sin(F.uMarkA.x);let cn=cos(F.uMarkA.x);let q=vec2f(e.x*cn-e.y*sn,e.x*sn+e.y*cn);let an=atan2(q.x,q.y);let n1=noise(P.xz*.62+.17);let n2=noise(P.xz*1.9);let n3=noise(P.xz*5.3+.4);
- /* it begins somewhere under the beast, not at a line */let t=select(r,q.y,lane);let k=on*F.uMarkB.z*select(smoothstep(F.uMarkA.y-.1,F.uMarkA.y+.7,t+(n1.g-.5)*.4),1.,spot);if(k<=.002){discard;}
+ /* it begins somewhere under the beast, not at a line */let t=select(r,q.y,lane);let k=on*F.uMarkB.z*select(smoothstep(F.uMarkA.y-.1,F.uMarkA.y+select(.7,.2,A.t.z>0.),t+(n1.g-.5)*.4),1.,spot);if(k<=.002){discard;}
  /* which way is inward */let g=vec2f(within(e+vec2f(.04,0.))-m0,within(e+vec2f(0.,.04))-m0)/.04;let m=m0+(n1.r-.5)*.13+(n2.g-.5)*.07;
  /* the pulse: along the whole edge in seven hundredths of a second, then it cools */let R1=max(far-F.uMarkA.y,.1);let along=select(abs(an-select(F.uMarkB.w,0.,spot))/max(F.uMarkB.y,.1),(t-F.uMarkA.y)/R1,lane);let since=A.t.x-.07*sat(along);let pulse=smoothstep(-.01,.03,since)*exp(-max(since-.05,0.)*5.);
  let shine=moonTap(P+N*.03)*cloud(P);let day=sat(luma(F.uMoonCol)*max(F.uMoonDir.y,0.)*shine*1.2);
