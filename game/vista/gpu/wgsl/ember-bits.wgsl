@@ -1,0 +1,7 @@
+//#use sprite ember-at
+// Embers the fire of the Ember step throws up: few, each torn off a hearth, carried up in the draught and drawn out by its speed, dark red as it dies. Where each one is follows from its number and the time
+struct O{@builtin(position) p:vec4f,@location(0) q:vec2f,@location(1) @interpolate(flat) c:vec4f}
+@vertex fn vs(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->O{let no=O(OFF,vec2f(0.),vec4f(0.));let e=f32(i)*1.37+A.p.w;let life=.55+.55*fract(e*.618);let T0=A.x.z/life+fract(e*.377);let c=floor(T0);let t=(T0-c)*life;let r=hash22(vec2f(c*1.31+e,e*2.7));let r2=hash22(vec2f(e*1.9,c*2.3+e));let born=A.x.z-t;if(born<A.e.x||A.s.w>t){return no;}
+ let x=r.x*A.p.x;let s=share(x,born);if(s<r2.x*.85+.1){return no;}let k=t/life;let go=vec3f((r2.y-.5)*1.3+A.w.x*.7,2.1+2.0*r.y,(r2.x-.5)*1.6+A.w.z*.7);let w0=vec3f(x+M,.35,bow(x)+(r2.y-.5)*A.p.z);let f=(1.-exp(-1.3*t))/1.3;let t1=max(t-.022,0.);let f1=(1.-exp(-1.3*t1))/1.3;
+ let a=w0+go*f+vec3f(sin(t*9.+e*5.),0.,cos(t*7.+e*3.))*.16*k;let b=w0+go*f1+vec3f(sin(t1*9.+e*5.),0.,cos(t1*7.+e*3.))*.16*(t1/life);let st=streak(A.o.xyz+out(a),A.o.xyz+out(b),mix(.0085,.0035,k),corner(v));if(st.thin<=0.){return no;}let h=1.-k;return O(st.p,corner(v),vec4f(mix(vec3f(1.,.06,.003),vec3f(1.,.38,.06),h)*h*st.thin*mix(9.,16.,A.k.w),st.p.w));}
+@fragment fn fs(o:O)->@location(0) vec4f{if(behind(o.p)<o.c.w-.03){discard;}return vec4f(o.c.rgb*sat(1.-dot(o.q,o.q)),0.);}

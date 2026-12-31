@@ -140,3 +140,5 @@ The left button swings it (left to right, the next one back, he walks on; held d
 To try the Cinder Maw by hand: `gpu-fight.html?enemy=dead&moves=1&bag=0&hold=pistol` (or `enemy=pack`) starts with it in his right hand. Without a bag nothing saved is read or written.
 
 Its colours are chaos: dark purple. All of them stand in one place, `CHAOS` in `js/maw-fx.js` (linear light), and go to its shaders as `CH` (`chaosColours()`); the lamp takes `CHAOS.light`. Another Chaos effect takes them from there. Its sparks are its own (`maw-spark.wgsl`), because the fight's grains can only be orange.
+
+What a gun leaves lying: `node tools/vista/weapons/residue.mjs <enemy> --out folder [--gun pistol|fategun] [--acts plain,sword>gun]` looks at .5 to 5 s after the shot and prints how much the marks still change the picture. Two moves a run on a busy card.
