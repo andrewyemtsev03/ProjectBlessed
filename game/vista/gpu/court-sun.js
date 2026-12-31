@@ -18,5 +18,5 @@ export class Sun{
  draw(e){const g=this.g,S=this.w.shadows,N=this.N;this.eg??=g.d.createBindGroup({layout:S.e0,entries:[{binding:0,resource:{buffer:this.eb,size:96}}]});
   if(this.due){this.due=false;this.f.set(this.A.elements,0);this.f.set(this.B.elements,64);g.d.queue.writeBuffer(this.eb,0,this.f);const p=g.pass(e,'sun map',[],{depth:g.view(this.still)});p.setPipeline(S.p.stone);for(const k of [0,1]){p.setBindGroup(0,this.eg,[k*256]);this.view(p,k);S.full(p,[0,1])}p.end()}
   e.copyTextureToTexture({texture:this.still},{texture:this.live},[N*1.5,N]);const p=g.pass(e,'sun movers',[],{depth:g.view(this.live),load:true});p.setBindGroup(0,this.eg,[0]);this.view(p,0);
-  for(const o of S.cast){let v=true;for(let m=o.m;m;m=m.parent)if(!m.visible){v=false;break}if(!v)continue;p.setPipeline(o.kind==='strip'?S.p.strip:S.p.many);p.setBindGroup(1,S.bind(o));p.setIndexBuffer(o.ib,'uint32');p.drawIndexed(o.count,o.copies||1)}p.end()}
+  for(const o of S.cast){let v=!o.m.userData.eaten;for(let m=o.m;m;m=m.parent)if(!m.visible){v=false;break}if(!v)continue;p.setPipeline(o.kind==='strip'?S.p.strip:S.p.many);p.setBindGroup(1,S.bind(o));p.setIndexBuffer(o.ib,'uint32');p.drawIndexed(o.count,o.copies||1)}p.end()}
 }
