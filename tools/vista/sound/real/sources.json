@@ -77,5 +77,12 @@
  "jv_treebreak": {"item": "Designers-Choice-Collection-Vegetation", "file": "VEGETATION/TREE/VEGETree-Samsung Galaxy Smartphone_Tree, Branches, Break_Nicholas Judy_TDC.flac", "by": "Nicholas A. Judy", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "sha1": "943253f83ffbafae9838cb5de89c479736b3972c", "sec": "11.52"},
  "jv_woodthud": {"item": "Red_Library_Doors", "file": "R09-12-Wooden Thuds and Slams.flac", "by": "USC School of Cinematic Arts / Sunset Editorial", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "sha1": "a258552112d41fb5d0f2e0b5d47b9b3079cb3604", "sec": "19.71"},
  "q_sand": {"item": "Red_Library_Impacts", "file": "R28-56-Sand Bags Dropped onto Wood Floor.wav", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"},
- "q_wcreak": {"item": "Red_Library_Foley_Props_2", "file": "R22-34-Light Wood Creaks.wav", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"}
+ "q_wcreak": {"item": "Red_Library_Foley_Props_2", "file": "R22-34-Light Wood Creaks.wav", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"},
+ "jv_hsnortloud": {"item": "Red_Library_Animals_Horses_2", "file": "R13-48-Horse Slow Approach and Loud Snort.flac", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"},
+ "jv_horsebreath": {"item": "Red_Library_Animals_Horses_4", "file": "R23-49-Horse Breathing.flac", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"},
+ "jv_boarfight": {"item": "SSE_Library_ANIMALS", "file": "MISC/ANMLMisc-FIGHT_Panther and wild boar fight_CS_USC.flac", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"},
+ "jv_horsebreath3": {"item": "Red_Library_Animals_Horses_1", "file": "R13-33-Horse Breath and Snort.flac", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"},
+ "jv_hsnortman": {"item": "Red_Library_Animals_Horses_2", "file": "R13-40-Horse Snort and Man.flac", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"},
+ "fs_233131": {"title": "Donkey - Sneeze 1 - 96kHz.wav", "by": "JarredGibb", "license": "CC0 1.0", "page": "https://freesound.org/s/233131/", "url": "https://cdn.freesound.org/previews/233/233131_4056007-hq.ogg"},
+ "fs_561726": {"title": "Cat Coughing.wav", "by": "har2h", "license": "CC0 1.0", "page": "https://freesound.org/s/561726/", "url": "https://cdn.freesound.org/previews/561/561726_8384492-hq.ogg"}
 }
