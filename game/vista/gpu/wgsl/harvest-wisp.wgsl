@@ -17,11 +17,11 @@ fn lit(p:vec3f)->vec3f{var c=vec3f(0.);for(var i=0;i<i32(F.uLN);i++){let D=L[i].
 const VI=vec3f(.25,.040,.60);const HOT=vec3f(1.55,.30,2.3);
 fn thread(u:vec3f)->vec4f{return textureSampleLevel(tS,sRep,u,0.);}
 @fragment fn fs(o:O)->@location(0) vec4f{let x=o.q.x;let y=o.q.y;let age=o.a.x;let s=o.a.w;let T=A.t.x;
+ /* first what stands before it: most of what lies on Death himself or behind him is not worked out at all */let z=behind(o.p);let me=o.p.w;let near=smoothstep(0.,.22,z-me);let i=vec2i(o.p.xy*vec2f(textureDimensions(tC))/F.uOut);let c0=textureLoad(tC,i,0);let z0=textureLoad(tZ,i,0);let bz=z0.r/max(z0.a,1e-3);let rw=normalize(o.w-F.uCam);let cover=c0.a*smoothstep(-.05,.30,me/max(dot(rw,fwd()),1e-3)-bz);let free=(1.-.92*c0.a)*near*(1.-cover)*smoothstep(.0,.12,o.a.y);if(free<.003){discard;}
  /* drawn out along the way it went: a handful of threads side by side, that part from each other with age */let W=o.q.z;let b=thread(vec3f(x*W*.35+s*7.31,y*.16-T*.02,s*3.7));let u=vec3f(x*(W*.55+.05)+(b.a-.5)*.42*(.5+age),y*.36+(b.r-.5)*.14,s*5.3+T*.03);let k=thread(u);let k2=thread(u*vec3f(2.5,2.1,2.)+vec3f(.2,.5,.1));let H=k.b*.65+k2.b*.35;
  let body=1.-x*x;let f=body*1.25-.50+(H-.42)*2.6-age*1.2-(1.-o.a.y)*1.3;let d=smoothstep(0.,1.25,f)*body;if(d<.004){discard;}
- let z=behind(o.p);let me=o.p.w;let near=smoothstep(0.,.22,z-me);let i=vec2i(o.p.xy*vec2f(textureDimensions(tC))/F.uOut);let c0=textureLoad(tC,i,0);let z0=textureLoad(tZ,i,0);let bz=z0.r/max(z0.a,1e-3);let rw=normalize(o.w-F.uCam);let cover=c0.a*smoothstep(-.05,.30,me/max(dot(rw,fwd()),1e-3)-bz);
  /* round, as far as light goes: the crest of each thread catches it, the hollow between is black */let e=thread(u+vec3f(.016,0.,0.));let sl=clamp((e.b-k.b)*3.2-x*.6,-1.,1.);let n=normalize(-o.n*sl+normalize(F.uCam-o.w)*.7);let up=sat(dot(n,normalize(F.uMoonDir*.7+vec3f(0.,.7,0.)))*.55+.45);var sk=F.uSkyZ*.75+F.uSkyH*.45+F.uFlake*2.2+F.uMoonCol*.10;sk=mix(sk,luma(sk)*vec3f(.98,.96,1.16),.7);
  let cr=smoothstep(.10,.70,H);var c=mix(vec3f(.0035,.003,.005),vec3f(.052,.045,.066),cr*cr*cr)*(sk*up*up*5.5+o.l*(.35+.65*sat(-n.y*.5+.5))*1.1);
  /* near where it left him the fire is still in it */let em=smoothstep(.24,.03,H)*smoothstep(.45,.0,age)*smoothstep(.15,.7,body);c+=(VI*.45+HOT*.25*em)*em*A.t.y;c+=VI*.030*(1.-age)*(1.-age)*(.10+cr*cr)*A.t.y;
  let h=F.uDraft.xyz+vec3f(0.,.95,0.)-F.uCam;let kk=dot(h,rw);var d3=rw*kk-h;d3.y-=clamp(d3.y,-.8,.8);let hide=1.-.92*(1.-smoothstep(.45,1.15,length(d3)))*step(me,kk+1.2);
- let al=d*.85*min(1.,o.a.y)*(1.-.92*c0.a)*near*(1.-cover)*hide*smoothstep(.0,.12,o.a.y);return vec4f(c,1.)*al;}
+ let al=d*.85*min(1.,o.a.y)*free*hide;return vec4f(c,1.)*al;}
