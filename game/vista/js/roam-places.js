@@ -2,14 +2,15 @@
 //   packs   which creatures fill its `pack` areas, in turn: names of KINDS      lone   who stands at its `lone` spots, in turn: names of ALONE
 //   gold    what one of its chests holds, from, to     anchors   only where the place's own anchors.json has none
 // ANCHORS a place gives (anchors.json, metres): start {position,rotationY}, pack [{id,position,radius,kind?,size?}], lone [{id,position,rotationY,kind?}], chest [{id,position,rotationY}]. position may be [x,z] or [x,y,z]
-export const KINDS={runner:()=>import('./roam-trial.js').then(m=>({default:m.runner})),flyer:()=>import('./roam-trial.js').then(m=>({default:m.flyer})),stalker:()=>import('./roam-trial.js').then(m=>({default:m.stalker})),dead:()=>import('./roam-dead.js'),plain:()=>import('./roam-dead.js').then(m=>({default:m.plain}))};
-export const ALONE={wheel:()=>import('./roam-wheel.js'),warner:()=>import('./roam-wheel.js').then(m=>({default:m.warner}))/* he only warns until he is provoked, and asks for the farther view: a trial of both */};
+export const KINDS={runner:()=>import('./roam-runner.js'),runner_trial:()=>import('./roam-trial.js').then(m=>({default:m.runner})),flyer:()=>import('./roam-flyer.js'),flyer_trial:()=>import('./roam-trial.js').then(m=>({default:m.flyer})),stalker:()=>import('./roam-stalker.js'),stalker_trial:()=>import('./roam-trial.js').then(m=>({default:m.stalker})),dead:()=>import('./roam-dead.js'),plain:()=>import('./roam-dead.js').then(m=>({default:m.plain}))};
+export const ALONE={tyrant:()=>import('./roam-tyrant.js'),clubtail:()=>import('./roam-clubtail.js'),wheel:()=>import('./roam-wheel.js'),warner:()=>import('./roam-wheel.js').then(m=>({default:m.warner}))/* he only warns until he is provoked, and asks for the farther view: a trial of both */};
 export const PLACES={
  shore:{name:'The Lost Shore',gpu:'./place-shore.js',packs:['dead'],lone:['wheel'],gold:[18,45]},
  // the trial ground: the red court of the Broken Wheels with stand-ins and anchors of its own. Nobody is led here but by the address
  1:{name:'The Red Court',gpu:'./place-court.js',packs:['dead'],lone:['wheel'],gold:[18,45],anchors:{water:{line:[[-14,-3],[14,-3]],sea:[0,-20]}/* a make-believe waterline for the trial of the stalkers */,
   start:{position:[.4,11.2],rotationY:3.1416},
   pack:[{id:'west',position:[-9.2,3.4],radius:3.1,size:6},{id:'gate',position:[-7.2,-8.6],radius:3.2,size:7},{id:'east',position:[8.6,-8.4],radius:3.2,size:8}],
+  perches:[{position:[-13.1,.7,6.45],rotationY:1.6},{position:[-14.3,1.06,11.25],rotationY:1.9},{position:[-13.25,2.49,-3.9],rotationY:.9},{position:[-5.2,.84,-12.3],rotationY:.1},{position:[-4.1,5.64,-13.8],rotationY:0},{position:[-2.6,5.64,-13.8],rotationY:0},{position:[9.4,1.87,-11.55],rotationY:-.2},{position:[10.75,5.64,-13.8],rotationY:0},{position:[12.25,5.64,-13.8],rotationY:0}]/* low walls, blocks, boards and pier tops: where one that flies may sit (roam-flyer.js) */,
   lone:[{id:'wheel',position:[10.2,3.2],rotationY:-1.6}],
   chest:[{id:'stall',position:[-13.4,8.4],rotationY:1.57},{id:'gate',position:[-10.2,-13.2],rotationY:0},{id:'arcade',position:[4.3,-12.9],rotationY:0},{id:'corner',position:[13.0,-11.0],rotationY:-.8},{id:'wagon',position:[12.6,6.0],rotationY:-1.2},{id:'wall',position:[7.4,12.6],rotationY:3.1416}]}}};
 const Q=typeof location==='undefined'?new URLSearchParams():new URLSearchParams(location.search);
