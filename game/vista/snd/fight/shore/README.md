@@ -23,56 +23,34 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | thorn-flesh2.wav | fs_211606, fs_365574, fs_396133, fs_635049, jv_axehits |
 | thorn-flesh3.wav | fs_211606, fs_365574, fs_396133, fs_635049, jv_axehits |
 | tyrant-roar0.wav | fs_437933, jv_eletrump, jv_horsesnort2, jv_liongrowl |
-| tyrant-roar1.wav | fs_527844, jv_elesnort, jv_horsesnort2, jv_lionclose |
-| tyrant-roar2.wav | fs_437933, fs_439280, jv_eletrump, jv_horsesnort |
-| tyrant-roar3.wav | fs_527844, jv_elesnort, jv_horsesnort, jv_lionshort |
-| tyrant-roar4.wav | fs_365134, fs_437933, jv_eletrump, jv_liongrowl |
-| tyrant-roar5.wav | fs_439280, fs_527844, jv_elesnort, jv_horsesnort |
-| tyrant-roar6.wav | fs_437933, jv_eletrump, jv_horsesnort2, jv_lionclose |
-| tyrant-roar7.wav | fs_437933, jv_elesnort, jv_horsesnort2, jv_liongrowl |
-| tyrant-roar8.wav | fs_437933, fs_439280, jv_eletrump, jv_horsesnort, jv_lionclose |
-| tyrant-roar9.wav | fs_527844, jv_elesnort, jv_horsesnort, jv_lionclose |
+| tyrant-roar1.wav | fs_437933, fs_439280, jv_eletrump, jv_horsesnort |
+| tyrant-roar2.wav | fs_527844, jv_elesnort, jv_horsesnort, jv_lionshort |
+| tyrant-roar3.wav | fs_437933, jv_elesnort, jv_horsesnort2, jv_liongrowl |
+| tyrant-roar4.wav | fs_527844, jv_elesnort, jv_horsesnort, jv_lionclose |
 | tyrant-growl0.wav | fs_527844, jv_horsesnort2, jv_liongrowl |
-| tyrant-growl1.wav | fs_437933, fs_439280, jv_horsesnort |
-| tyrant-growl2.wav | fs_527844, jv_horsesnort, jv_liongrowl |
-| tyrant-growl3.wav | fs_437933, jv_horsesnort2, jv_lionclose |
-| tyrant-growl4.wav | fs_437933, jv_horsesnort, jv_liongrowl |
-| tyrant-growl5.wav | fs_437933, fs_439280, jv_horsesnort |
-| tyrant-growl6.wav | fs_527844, jv_horsesnort2, jv_liongrowl |
-| tyrant-growl7.wav | fs_437933, fs_439280, jv_horsesnort |
-| tyrant-growl8.wav | fs_527844, jv_horsesnort, jv_liongrowl |
-| tyrant-growl9.wav | fs_437933, fs_439280, jv_horsesnort2 |
-| club-groan0.wav | fs_163727, fs_233146, jv_camel1 |
-| club-groan1.wav | fs_233137, fs_233141, jv_camel1 |
-| club-groan2.wav | fs_163727, fs_513560, jv_camel1 |
-| club-groan3.wav | fs_233148, fs_365134, jv_bull, jv_camel1 |
-| club-groan4.wav | fs_233137, jv_camel1 |
-| club-groan5.wav | fs_163727, fs_233141, jv_bull |
-| club-groan6.wav | fs_233146, jv_camel1, jv_horsebreath2 |
-| club-groan7.wav | fs_163727, fs_513560, jv_camel1 |
-| club-groan8.wav | fs_365134, fs_513560, jv_camel1 |
-| club-groan9.wav | fs_233138, jv_bull |
+| tyrant-growl1.wav | fs_437933, jv_horsesnort2, jv_lionclose |
+| tyrant-growl2.wav | fs_437933, jv_horsesnort, jv_liongrowl |
+| tyrant-growl3.wav | fs_527844, jv_horsesnort2, jv_liongrowl |
+| tyrant-growl4.wav | fs_527844, jv_horsesnort, jv_liongrowl |
+| club-groan0.wav | fight/shore/old/club-groan0 |
+| club-groan1.wav | fight/shore/old/club-groan1 |
+| club-groan2.wav | fight/shore/old/club-groan2 |
+| club-groan3.wav | fs_233137, jv_camel1 |
 | club-grunt0.wav | fs_233137, fs_513560 |
 | club-grunt1.wav | fs_233137, fs_233141, fs_233147 |
-| club-grunt2.wav | fs_163727, fs_513560, jv_camel1 |
-| club-grunt3.wav | fs_163727, fs_233148, jv_camel1 |
-| club-grunt4.wav | fs_365134, fs_513560, jv_camel1 |
-| club-grunt5.wav | fs_233143, jv_camel1, jv_horsebreath2 |
-| club-grunt6.wav | fs_233138, fs_233146, fs_513560 |
-| club-grunt7.wav | fs_163727, fs_513560, jv_bull |
-| club-grunt8.wav | fs_163727, fs_513560, jv_camel1 |
-| club-grunt9.wav | fs_233144, fs_365134, jv_bull |
-| club-die0.wav | fs_163727, fs_233146, fs_365134, fs_513560, jv_camel1, jv_horsesnort2 |
-| club-die1.wav | fs_163727, fs_365134, fs_513560, jv_camel1, jv_horsesnort2 |
-| club-die2.wav | fs_365134, fs_513560, jv_bull, jv_camel1, jv_horsebreath2, jv_horsesnort |
-| club-die3.wav | fs_163727, fs_233137, fs_233146, fs_513560, jv_camel1, jv_horsesnort |
-| club-die4.wav | fs_233137, fs_365134, fs_513560, jv_bull, jv_camel1 |
-| club-die5.wav | fs_163727, fs_365134, fs_513560, jv_camel1, jv_horsesnort |
-| club-die6.wav | fs_163727, fs_513560, jv_bull, jv_camel1, jv_horsebreath2, jv_horsesnort2 |
-| club-die7.wav | fs_163727, fs_365134, fs_513560, jv_horsesnort2 |
+| club-grunt2.wav | fs_163727, fs_233148, jv_camel1 |
+| club-grunt3.wav | fs_233143, jv_camel1, jv_horsebreath2 |
+| club-grunt4.wav | fs_233138, fs_233146, fs_513560 |
+| club-grunt5.wav | fs_163727, fs_513560, jv_camel1 |
+| club-grunt6.wav | fs_233144, fs_365134, jv_bull |
+| club-die0.wav | fight/shore/old/club-die0 |
 
 | recording | title, author, licence |
 |---|---|
+| fight/shore/old/club-die0 | `fight/shore/old/club-die0` (finished sound of this project, credits beside it) |
+| fight/shore/old/club-groan0 | `fight/shore/old/club-groan0` (finished sound of this project, credits beside it) |
+| fight/shore/old/club-groan1 | `fight/shore/old/club-groan1` (finished sound of this project, credits beside it) |
+| fight/shore/old/club-groan2 | `fight/shore/old/club-groan2` (finished sound of this project, credits beside it) |
 | fs_163727 | [Cow mooing in south of France (Limousin)](https://freesound.org/s/163727/), by felix.blume, CC0 |
 | fs_211606 | [Chicken Bone Break](https://freesound.org/s/211606/), by qubodup, CC0 |
 | fs_233137 | [Cow - Breath Multiple 1 - 96kHz.wav](https://freesound.org/s/233137/), by JarredGibb, CC0 |

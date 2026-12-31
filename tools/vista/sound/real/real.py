@@ -2,7 +2,7 @@
    The recordings are CC0 and not in the repository; sources.json here has page, author and licence of each. A key is a folder of its own: <folder>/fs_635045/a.ogg (freesound's public hearing copy), <folder>/jv_bigdrag/a.flac (archive.org), <folder>/g_win.wav.
    A key with a slash is a finished file of game/vista/snd/ as in ../../shore-snd/kit.py, whose knives these are. Nothing is synthesised; nothing may hold a note (check.py).
    What a file replaced stands in old/ beside it. The loudest twentieth of a second is that of the family it replaces, so the mix stays as it was."""
-import os, sys, json, glob, concurrent.futures as cf
+import os, sys, json, glob, shutil, concurrent.futures as cf
 H = os.path.dirname(os.path.abspath(__file__)); _a = sys.argv; sys.argv = _a[:1]; sys.path.insert(0, H+'/../../shore-snd'); import kit; from kit import *
 sys.argv = _a; DL = _a[1] if len(_a) > 1 else ''; from numpy.random import default_rng
 class Real(type(CUTS)):
@@ -221,21 +221,28 @@ def cknee(i, rng):
 
 G_ = 'fight/chest/'; E_ = HER; L_, S_, C_, F_, H_, M_ = 'fight/lady/', 'fight/shore/', 'scorpion/', 'fight/', 'fight/hand/', 'fight/stomp/'
 # where, name, recipe, how many, loudest twentieth of a second (../audit/measure.py: k50) of the family it replaces, highest point
+# folder, name, recipe, how many (or which takes of it: the others Astra threw out; a word is that file from old/), loudness, top
 LIST = [(L_, 'ladystep', step, 6, -21.7), (L_, 'ladyglint', glint, 3, -18.6), (L_, 'ladypour', pour, 4, -17.4), (L_, 'ladyturn', turn, 4, -16.1), (L_, 'ladydrag', drag, 4, -27.1), (L_, 'ladywind', wind, 4, -22.0), (L_, 'ladycrack', crack, 6, -18.1), (L_, 'ladyrush', rush, 4, -15.3), (L_, 'ladywaltz', waltz, 2, -15.8), (L_, 'ladyshat', shat, 4, -16.4), (L_, 'ladyshed', shed, 4, -15.8), (L_, 'ladyfall', fall, 1, -16.6),
-        (S_, 'dagger-flesh', dagger_flesh, 4, -20.7), (S_, 'sword-flesh', sword_flesh, 6, -17.7), (S_, 'torch-flesh', torch_flesh, 4, -18.7), (S_, 'thorn-flesh', thorn_flesh, 4, -15.2), (C_, 'hit', beast_hit, 6, -16.7), (C_, 'wound', beast_wound, 4, None), (F_, 'crit', crit, 5, -17.7), (F_, 'haul', haul, 6, -28.6), (S_, 'tyrant-roar', troar, 10, -13.4, .5), (S_, 'tyrant-growl', tgrowl, 10, -20.2, .33), (S_, 'club-groan', cgroan, 10, -17.7, .48), (S_, 'club-grunt', cgrunt, 10, -19.2, .33), (S_, 'club-die', cdie, 8, -15.7, .48),
+        (S_, 'dagger-flesh', dagger_flesh, 4, -20.7), (S_, 'sword-flesh', sword_flesh, 6, -17.7), (S_, 'torch-flesh', torch_flesh, 4, -18.7), (S_, 'thorn-flesh', thorn_flesh, 4, -15.2), (C_, 'hit', beast_hit, 6, -16.7), (C_, 'wound', beast_wound, 4, None), (F_, 'crit', crit, 5, -17.7), (F_, 'haul', haul, 6, -28.6), (S_, 'tyrant-roar', troar, [0, 2, 3, 7, 9], -13.4, .5), (S_, 'tyrant-growl', tgrowl, [0, 3, 4, 6, 8], -20.2, .33), (S_, 'club-groan', cgroan, ['0', '1', '2', 4], -17.7, .48), (S_, 'club-grunt', cgrunt, [0, 1, 3, 5, 6, 8, 9], -19.2, .33), (S_, 'club-die', cdie, ['0'], -15.7, .48),
         (G_, 'gear', cgear, 3, -27.7), (G_, 'hands', chands, 3, -23.7), (G_, 'strain', cstrain, 3, -23.7), (G_, 'knee', cknee, 3, -20.7),
-        (E_, 'scream_ice', wscream('ice'), 8, -12.7, .9), (E_, 'scream_fire', wscream('fire'), 8, -12.7, .9), (E_, 'die_ice', hdie('ice'), 8, -12.7, .9), (E_, 'die_fire', hdie('fire'), 8, -12.7, .9), (E_, 'last', hlast, 8, -15.8, .9), (H_, 'handshut', handshut, 4, -20.9), (M_, 'slam', stomp, 3, -11.7)]
+        (E_, 'scream_ice', wscream('ice'), [0, 1, 3, 6], -12.7, .9), (E_, 'scream_fire', wscream('fire'), [1, 3, 7], -12.7, .9), (E_, 'die_ice', hdie('ice'), [0, 3, 6, 7], -12.7, .9), (E_, 'die_fire', hdie('fire'), ['0'], -12.7, .9), (E_, 'last', hlast, [0, 3], -15.8, .9), (H_, 'handshut', handshut, 4, -20.9), (M_, 'slam', stomp, 3, -11.7)]
 def her_mp3(q):
     """the serpent's player reads mp3 (sounds.json is its list)"""
     import imageio_ffmpeg, subprocess; f, n, T, u = q; w = f'{kit.OUT}/{f}'; subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-v', 'error', '-y', '-i', w, '-map_metadata', '-1', '-c:a', 'libmp3lame', '-q:a', '2', w[:-3]+'mp3'], check=True); os.remove(w); return HER+f[:-3]+'mp3', u, T
 def her_list(made):
-    p = f'{kit.SND}/{HER}sounds.json'; L = json.load(open(p)); by = {}
-    for f, _, T in made: by.setdefault(f.split('/')[-1].rstrip('0123456789.mp3'), []).append({'file': f.split('/')[-1], 'group': f.split('/')[-1].rstrip('0123456789.mp3'), 'secs': T})
-    o = []; [o.append(l) if l['group'] not in by else o.extend(by.pop(l['group'])) if by[l['group']] else None for l in L if l['group'] not in by or not any(q['group'] == l['group'] for q in o)]; open(p, 'w', newline='\n').write('[\n'+',\n'.join(' '+json.dumps(l) for l in o)+'\n]\n')
+    p = f'{kit.SND}/{HER}sounds.json'; L = json.load(open(p)); by = {}; o = []
+    for f, _, T in sorted(made): f = f.split('/')[-1]; by.setdefault(f[:-5], []).append({'file': f, 'group': f[:-5], 'secs': T})
+    for l in L: o.extend([l] if l['group'] not in by else by[l['group']] if not any(q['group'] == l['group'] for q in o) else [])
+    open(p, 'w', newline='\n').write('[\n'+',\n'.join(' '+json.dumps(l) for l in o)+'\n]\n')
 def work(a):
     global DL; j, DL = a; d, n, f, c, want, *top = LIST[j]; kit.SOURCES = (*kit.SOURCES, HER[:-1]); kit.OUT = kit.SND+'/'+d[:-1]; import sys as _s; _s.path.insert(0, H+'/../audit'); import measure as M
     if want is None: o = sorted(glob.glob(f'{kit.OUT}/old/{n}[0-9].wav')); want = float(np.mean([M.one(os.path.relpath(p, M.SND).replace('\\', '/'))[1]['k50'] for p in o]))
-    made = kit.make(f, n, c, want+.7, 41000+sum(map(ord, n))*7, *(top or [.8])); return [her_mp3(q) for q in made] if d == HER else [(d+a, u) for a, _, _, u in made]
+    if not isinstance(c, int):
+        for p in glob.glob(f'{kit.OUT}/{n}[0-9].*'): os.remove(p)
+        ext = 'mp3' if d == HER else 'wav'; back = [(i, t) for i, t in enumerate(c) if isinstance(t, str)]; [shutil.copy(f'{kit.OUT}/old/{n}{t}.{ext}', f'{kit.OUT}/{n}{i}.{ext}') for i, t in back]
+        back = [(f'{d}{n}{i}.{ext}', [f'{d}old/{n}{t}'], *([round(sf.info(f'{kit.OUT}/{n}{i}.{ext}').duration, 2)] if d == HER else [])) for i, t in back]
+    else: back = []
+    made = kit.make(f, n, c, want+.7, 41000+sum(map(ord, n))*7, *(top or [.8])); return back+([her_mp3(q) for q in made] if d == HER else [(d+a, u) for a, _, _, u in made])
 def keep(d, n):
     """what was there before goes to old/, once"""
     o = f'{kit.SND}/{d}old'; L = [] if glob.glob(f'{o}/{n}[0-9].*') or d == 'fight/stomp/' else glob.glob(f'{kit.SND}/{d}{n}[0-9].*')
@@ -250,4 +257,4 @@ if __name__ == '__main__':
     ask = _a[2:]; todo = [j for j, l in enumerate(LIST) if not ask or l[1] in ask]; [keep(*LIST[j][:2]) for j in todo]
     with cf.ProcessPoolExecutor(min(8, os.cpu_count())) as ex: made = [q for r in ex.map(work, [(j, DL) for j in todo]) for q in r]; h = [q for q in made if len(q) > 2]; made = {q[0]: q[1] for q in made}
     if h: her_list(h)
-    p = H+'/used.json'; old = json.load(open(p)) if os.path.exists(p) else {}; old.update(made); U = {f: old[f] for l in LIST for f in [f'{l[0]}{l[1]}{i}.{"mp3" if l[0] == HER else "wav"}' for i in range(l[3])] if f in old}; open(p, 'w', newline='\n').write('{\n'+',\n'.join(f' {json.dumps(f)}: {json.dumps(u)}' for f, u in U.items())+'\n}\n'); readme(U, json.load(open(H+'/sources.json', encoding='utf8'))); print(len(made), 'files made')
+    p = H+'/used.json'; old = json.load(open(p)) if os.path.exists(p) else {}; old.update(made); U = {f: old[f] for l in LIST for f in [f'{l[0]}{l[1]}{i}.{"mp3" if l[0] == HER else "wav"}' for i in range(l[3] if isinstance(l[3], int) else len(l[3]))] if f in old}; open(p, 'w', newline='\n').write('{\n'+',\n'.join(f' {json.dumps(f)}: {json.dumps(u)}' for f, u in U.items())+'\n}\n'); readme(U, json.load(open(H+'/sources.json', encoding='utf8'))); print(len(made), 'files made')
