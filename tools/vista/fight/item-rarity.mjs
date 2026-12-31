@@ -53,7 +53,7 @@ assert.doesNotMatch(weaponCard({kit:gunKit,hands:{kit:gunKit,l:{thing:{id:'pisto
 {
  const s={hands:'one',moves:{l:[{damage:[34,44],again:1.45,reach:3}],r:[]}},own={...s,name:'Hook',reach:7.5,catches:12,sweep:210,special:{name:'Haul',button:'Left click',says:'Drags <them>.'}},k={pairs:{},weapons:{widowhook:own,dagger:{...s,name:'D'}}},A={kit:k,hands:{kit:k,l:{},r:{}}};
  assert.match(weaponCard(A,'widowhook'),/class="rank".*Unique.*class="special".*Special move.*Left click.*Haul.*Drags &lt;them&gt;\..*class="main".*Damage.*34\u201344.*Reach.*7\.5 m.*Pulls up to.*>12<.*class="more".*Strikes every.*Sweeps.*210/s);
- delete own.special;assert.match(weaponCard(A,'widowhook'),/class="special".*Special move.*The chain hauls in everyone it catches\./s);assert.doesNotMatch(weaponCard(A,'dagger'),/special/i);
+ delete own.special;assert.match(weaponCard(A,'widowhook'),/class="special".*Special move.*The burning chain reaps everyone round you\./s);assert.doesNotMatch(weaponCard(A,'dagger'),/special/i);
  const bears={cards:{entry:id=>({name:id,cooldown:9,card:{text:'Calls the dead.'}}),usable:()=>true}};assert.doesNotMatch(relicCard({bears},{id:'dead_king',left:0}),/special/i);
 }
 // The card follows the fight's numbers.
