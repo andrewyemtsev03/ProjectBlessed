@@ -17,3 +17,6 @@
 - The WebGL page (`js/fight-fx.js`) keeps the old marks.
 
 **Next step**: `FIGHT_PAGE=gpu-fight.html node tools/vista/fight/test.mjs door-win door-hits`, then `hand-win hand-rules`, on the merged code.
+
+## The Door's warnings, 31 December, evening (Agent 153)
+They break the real bricks of the glassworks: `gpu/wgsl/door-floor.wgsl`, `SIGN` in `gpu/foes/door-fx.js`. A brick belongs to a place when its middle lies inside the rule's shape, so the edge is as crooked as the paving and at most half a brick off. Holes and tilted bricks lie in the G-buffer, so the lamps light them. Inside, cracks run the way the blow goes, one manner for each move (the numbers in `SIGN`). Glass keeps its cold light, now in splinters. After the blow the fire goes out at once and the bricks settle in under half a second. This replaces what is said above about THRESHOLD's rim and closing ring. The rules were not touched. The shared marks (`ground-mark.wgsl`) are not used here: they know one lane or sector at a time, the Door has up to 24 shapes at once.
