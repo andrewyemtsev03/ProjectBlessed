@@ -53,3 +53,14 @@ Tests, one at a time: `bite.mjs stands|runs|fights` (when and where the jaws mee
 - Setting off in a turn it takes quicker steps (`hurry`), and the hips go to meet a foot before it stands: they used to drop by up to 36 cm.
 
 `turn.mjs` looks at the turn out of a run into the bite's tell (numbers by angle, or `--strip`), `walk.mjs` plays with real keys and counts what a walking player is hit by. The rules' own table with the real numbers: `node --import ./tools/vista/hero/modules.mjs tools/vista/roam/bots.mjs`, the lines "runner as it is in the game".
+
+## What a hunting pack costs, and every weapon against it
+
+31 December 2026, on the trial ground, hunted by the real rules. Processor for a whole picture (`rate.mjs --proc`, two runs each, old and new in turns): 24 runners 10.4 / 12.0 ms before, 8.8 / 8.9 now; 12 runners 8.5 / 9.4 before, 7.4 / 7.2 now; none 6.1 / 6.8 before, 5.5 / 5.4 now.
+
+- `rate.mjs [--tier High]` none, 12 and 24 at 2560x1440 on a quiet card; `--proc` the processor alone; `--who [--pic] [--heap]` which function takes the time, or makes the rubbish. One run differs from the next by 15 %: only runs taken in turns can be compared.
+- `same.mjs <old folder>` holds the old and the new pose code against each other, bone by bone. Run it after every change that is only meant to be quicker.
+- Do not use `Math.hypot`, arrays or closures in what runs for every body in every picture. The tables are numbers in one array (`Says`): `x.hy` by name, `x.a[i]` in loops.
+- three.js does not walk over the joints a second time (`walks` in runner.js). Whoever turns a joint from outside has to call `update` or `still` afterwards.
+- A dead one sleeps some two to four seconds after it came down and is then neither posed nor bent again.
+- `all.mjs` every weapon and relic (names, about seven a page; `PICS=folder` for stills), `live.mjs cross|guard|hand|ice|fate` in a real hunt, `hides.mjs` whether they hide the hero (never half of him).

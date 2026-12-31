@@ -1,0 +1,3 @@
+// Does a pack of runners ever stand between the hero and the eye? The stalkers' measure (../stalker/hides.mjs, the same options) with runners in it.   node hides.mjs [--many 12] [--sec 24] [--go walk|stand|behind]
+import {registerHooks} from 'node:module';registerHooks({load(u,c,next){const r=next(u,c);if(!u.endsWith('/stalker/hides.mjs'))return r;let s=String(r.source);const put=(a,b)=>{if(!s.includes(a))throw Error('the stalkers\' script has changed: '+a);s=s.replaceAll(a,b)};put('kind=stalker','kind=runner');put('stalkers','runners');put('many:4,sec:40','many:12,sec:24');return{...r,source:s}}});
+await import('../stalker/hides.mjs');
