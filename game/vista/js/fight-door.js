@@ -28,7 +28,7 @@ const after=(n,m)=>{const A=W[n],P=m.phase,k=m.links>0&&n!=='fall'?W.linked:1;re
 const LIKE={clap:'pull',fall:'stamp',reap:'kick_west',brace:'beam',knock:'answer',tear:'reel',rage:'reel'};
 
 export class Mind extends Foe{
- constructor(F){super(F);this.max=W.hp;this.words.over=['It stays open','Press R to fight him again'];const b=this.body,A=this.arena;b.ground=(x,z)=>this.floor(x,z);
+ constructor(F){super(F);this.max=W.hp;this.words.dead[0]='The door shuts behind you';this.words.over=['It stays open','Press R to fight him again'];const b=this.body,A=this.arena;b.ground=(x,z)=>this.floor(x,z);
   this.m=new LastDoor({rnd:R,hero:()=>({x:F.pos.x,z:F.pos.z,y:F.pos.y,vx:F.vel[0],vz:F.vel[1],dodge:F.state==='dodge'&&F.st<F.rule.ROLL.safe?F.st:-1,safe:F.safe>0,out:!!F.fallen||!!F.over,free:!['plunge','held'].includes(F.state)}),y:(x,z)=>A.y(x,z),keep:(p,r,was)=>A.keep(p,r,was),
    route:(x,z,X,Z)=>A.path(x,z,X,Z),line:(x,z,X,Z)=>this.sees(x,z,X,Z),roof:(x,z)=>A.on(x,z,.4),drag:(x,z,face)=>this.tows(x,z,face),wound:(x,z,w)=>F.wound(x,z,{again:false/* hurt once, he is safe a while: what runs on behind a blow does not hurt him twice */,...w}),tell:(k,d)=>this.hears(k,d)},HOME);
   b.onEvent(e=>this.heard(e))}
