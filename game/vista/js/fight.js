@@ -1,6 +1,6 @@
 // The fight: the painted game's rules (game/js/game.js, input.js) on the frozen shrine: hero, blade, ground, clock. The enemy's rules and mind are in his own file (him: fight-foe.js says what is asked of him); what it looks like is fight-fx.js, who plays it fight-cast.js.
 // Numbers are the painted game's, but for how fast he runs: its 6.1 m/s read as too quick in this close camera. PACE is what everything he covers with his legs was cut by; no timing changed.
-// New here: the edge. Walking keeps you on stone; a roll or a blow can carry anyone over it, and the crevasse kills either side.
+// New here: the edge. Walking and striking keep you on stone, and the chains hold a roll (place.rails); a heavy blow can carry anyone over it, and so does a roll steered off where no chain hangs, and the crevasse kills either side.
 import * as THREE from 'three';
 import {stage} from './fight-cast.js';import {FX,heights} from './fight-fx.js';import {SHAKE} from './fight-show.js';import {Hud} from './fight-hud.js';import {FightSound} from './fight-snd.js';import {FOES} from './fight-foes.js';
 const ask=(k,a,b,d)=>{const v=parseFloat(new URLSearchParams(location.search).get(k));return v?Math.max(a,Math.min(b,v)):d},SPEED=ask('speed',2,9,4.6),PACE=SPEED/6.1;/* 4.6: what his run was recorded at, so that a stride covers what it shows. ?speed= tries others */
@@ -22,6 +22,8 @@ class Arena{
  air(x,z,y){return this.y(x,z)===null&&this.top(x,z)<y-1.7}
  // metres from here until the stone ends in open air, going that way. null: it does not, or something stands there. The outermost stones are no place to walk, but one can roll across them
  brink(x,z,dx,dz,y,far=1.4){for(let s=0;s<=far;s+=.1){const X=x+dx*s,Z=z+dz*s;if(this.y(X,Z)!==null)continue;const t=this.top(X,Z);if(t>y+.55)return null;if(t<y-1.7)return s}return null}
+ // does a chain hang there (place.rails)? x,z: where the stone ends, half a metre behind the chain, on the far side of the bridge one and a half. Nor is it a drop where only the map of heights ends, at the far end of the road
+ railed(x,z,near=1.9){const m=this.b;if(x<m.min.x+.3||x>m.max.x-.3||z<m.min.z+.3||z>m.max.z-.3)return true;for(const [a,b,c,d] of this.w.place.rails||[]){const u=c-a,v=d-b,t=cl(((x-a)*u+(z-b)*v)/(u*u+v*v||1));if(Math.hypot(x-a-u*t,z-b-v*t)<near)return true}return false}
  // direction in which the stone ends, or null
  rim(x,z,r=.35){let a=0,b=0;for(let i=0;i<16;i++){const c=Math.cos(i/16*TAU),s=Math.sin(i/16*TAU);if(this.y(x+c*r,z+s*r)===null){a+=c;b+=s}}const l=Math.hypot(a,b);return l>.01?[a/l,b/l]:null}
  // out of whatever stands there: round things, and walls and chests, which have four sides
@@ -80,7 +82,7 @@ export class Fight{
   this.hero1(dt,ix,iz);this.ripple(dt);this.him.step(dt,raw);this.pose(dt,t);this.fx.update(raw,dt);this.snd.step(p,this.rig);this.hud.step(raw,{hp:this.hp/L.LIVES,foe:this.f.hp/this.him.max,on:this.him.shown(),dim:this.dim,under:this.covered()});}
  // does his face stand behind his own health bar? A little earlier in than out, so that it does not flicker
  covered(){if(!this.him.shown())return this.under=false;const c=this.him.crown(),C=this.rig.cam,[l,t,r,b]=this.box&&this.clock-this.boxed<1?this.box:(this.boxed=this.clock,this.box=this.hud.lies),k=this.under?14:4,at=y=>{const v=new THREE.Vector3(c.x,y,c.z).project(C);return[(v.x*.5+.5)*innerWidth,(.5-v.y*.5)*innerHeight]},[x,y0]=at(c.top),[,y1]=at(c.low),w=c.r*Math.abs(y1-y0)/Math.max(.1,c.top-c.low)*1.4;return this.under=x+w>l-k&&x-w<r+k&&y0<b+k&&y1>t-k}
- begin(a){const p=this.pos,f=this.f;if(a==='dodge'){if(this.cd>0)return;const d=this.want[0]||this.want[1]?Math.atan2(this.want[0],this.want[1]):this.face;this.face=d;this.state='dodge';this.st=0;this.far=0;this.cd=L.ROLL.cd;this.dd=[Math.sin(d),Math.cos(d)];this.over1=false;this.perform('roll',L.ROLL.len,.05);this.snd.dodge();this.fx.roll(p,this.dd);this.note('roll');return}
+ begin(a){const p=this.pos,f=this.f;if(a==='dodge'){if(this.cd>0)return;const d=(this.chose=!!(this.want[0]||this.want[1]))?Math.atan2(this.want[0],this.want[1]):this.face;this.face=d;this.state='dodge';this.st=0;this.far=0;this.cd=L.ROLL.cd;this.dd=[Math.sin(d),Math.cos(d)];this.over1=false;this.perform('roll',L.ROLL.len,.05);this.snd.dodge();this.fx.roll(p,this.dd);this.note('roll');return}
   // turn to the cursor, lean toward something worth hitting, and step just far enough to reach it
   let a0=Math.atan2(this.aim.x-p.x,this.aim.z-p.z),t=null;if(!this.input.seen&&!this.auto)a0=this.face;if(this.him.solid()){const d=Math.hypot(f.x-p.x,f.z-p.z),to=Math.atan2(f.x-p.x,f.z-p.z),o=Math.abs(diff(to,a0));if(d<3.4+this.him.reach()&&(o-.35<.55||d<1.5&&Math.hypot(f.x-this.aim.x,f.z-this.aim.z)<1.1||!this.input.seen)){t=f;a0=to}}
   // or toward what else there is of him
@@ -109,7 +111,7 @@ export class Fight{
  // metres a roll or a throw still has in it
  left(){if(this.state==='dodge'){const T=L.ROLL.len,t=cl(this.st/T);return L.ROLL.v*T*((1-t)-.25*(1-t*t*t))}const T=this.state==='hurt'?.3:.4;return Math.hypot(...this.kb)*.5*T*Math.max(0,1-this.st/T)**2}
  // over the edge: only outward, only with enough way on it, only where there is nothing below. Otherwise the feet catch the rim
- leaves(p,was,v,left){const A=this.arena,y=this.pos1.y;if(stage.closed)return false;if(this.out)return A.air(p.x,p.z,y);const l=Math.hypot(...v)||1,dx=v[0]/l,dz=v[1]/l;if(A.y(p.x+dx*.32,p.z+dz*.32)!==null)return false;const rim=A.rim(p.x,p.z,.45)||[dx,dz],to=A.brink(p.x,p.z,dx,dz,y,1.7);if(dx*rim[0]+dz*rim[1]<.5||to===null||left<to+.25)return false;this.out=true;return to<=0}
+ leaves(p,was,v,left){const A=this.arena,y=this.pos1.y;if(stage.closed)return false;if(this.out)return A.air(p.x,p.z,y);const l=Math.hypot(...v)||1,dx=v[0]/l,dz=v[1]/l;if(A.y(p.x+dx*.32,p.z+dz*.32)!==null)return false;const rim=A.rim(p.x,p.z,.45)||[dx,dz],to=A.brink(p.x,p.z,dx,dz,y,1.7);if(dx*rim[0]+dz*rim[1]<.5||to===null||left<to+.25)return false;/* his own roll: a chain holds him, and nobody rolls into the deep who has not steered there. A heavy blow still throws him over */if(this.state==='dodge'&&(!this.chose||A.railed(p.x+dx*to,p.z+dz*to)))return false;this.out=true;return to<=0}
  plunge(){this.hero.carry=null;this.state='plunge';this.st=0;this.vy=1.2;const l=Math.hypot(...this.vel)||1,s=Math.min(l,5.5);this.vel=[this.vel[0]/l*s,this.vel[1]/l*s];this.hp=0;this.fallen=1e-3;this.perform('fall',2.6,.12);this.fx.over(this.pos,this.vel);this.snd.wound();setTimeout(()=>this.fallen&&this.snd.fallen(),900);this.hud.caption('The crevasse takes you','Every soul comes back',3.2);this.note('hero falls')}
  rise(){const won=this.f.dead;this.reset(this.spots.again);this.safe=2;this.dim=1;this.note('retry',{won})}
 
