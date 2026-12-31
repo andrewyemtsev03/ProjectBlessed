@@ -1,3 +1,4 @@
+// How high trunk, sail, head, tail and legs are over the bed after four seconds, in so much water: does it stand in it or on it, does a dead one lie on the bed or awash. node heights.mjs
 import {Beast,names,skin,THREE} from './node.mjs';
 const n=skin.P.length/3,dom=[];for(let i=0;i<n;i++){let w=0;for(let k=skin.at[i];k<skin.at[i+1];k++)if(skin.w[k]>w){w=skin.w[k];dom[i]=names[skin.Jn[k]/12]}}
 const T=dom.map(q=>/^(Hips|Spine|Breath)/.test(q)?1:/^Sail/.test(q)?2:/^(Head|Jaw|Neck)/.test(q)?3:/^Tail/.test(q)?4:5);
