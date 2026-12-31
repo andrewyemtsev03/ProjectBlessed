@@ -30,3 +30,18 @@ Played with real keys (`old-relics.mjs`, demo bag, Q) from the game camera, Medi
 - Ossuary: the first blow that lands there, from anything, costs one picture of some 45 ms: a material of that enemy that is hidden while loading.
 - The small waves of the black water came again every half metre, like tiles, seen from above. Turned and bent outside the field; in the court a trace of it is left where the water lies calm.
 - `gpu/bone-wear.js` `ahead()` calls `compileAsync` without `r.depth` as well and probably wastes it for the same reason as Stomp 2. Not measured. (`js/chain-fx.js`: mended by Sten. `js/unique/harvester-spirit.js`: mended here.)
+
+# Second round: the water, the arms that hide him, two trails
+
+| | Found (playtester) | Now |
+|---|---|---|
+| 1 | The Hand's water was a black well: the shrine's bridge went dark, the Court got a hard-edged blue sheet with blocky "foam" (the sun on waves too fine for it) | A thin film (`relic-at.wgsl`, `relic-flood.wgsl`: `thin`): one sees what it lies on, darker; where little light falls it takes less. It runs out to nothing at its edge and falls apart into puddles as it drains. Foam is drawn as lace (`lace`), lit by the place (`falls`). The wet ground is dry in 1.2 s instead of 2.6 |
+| 2 | Arms stood before him and before those they held | Where an arm is SEEN to come out moves aside if it would hide him or his foe (`js/relic-hand.js` `settle`; whom it holds, when and for how much is as before). Forearm and upper arm thin out over an enemy (`gpu/relic-hand.js` `over`); the hand on him stays whole. Not for the serpent, who is larger than any arm |
+| 3 | The Thorn-iron's swing left a flat orange band | `edge.wgsl` `iron`: threads of hot light, soft at both sides, yellow only right behind the iron, torn as they cool. Embers fly off (`js/thorn-cleave.js` `embers`). The charge is untouched |
+| 4 | The Ember step left hundreds of gold dots for some 3 s | `gpu/ember-step.js`, `ember-step.wgsl`: one body of flame and thin smoke along the way, .95 s |
+
+The burning field keeps the old, deep water exactly (`A.d.w`): it is the only ploughed ground. Before, the Court and the sundial were taken for ploughed ground too.
+
+The rules still burn whoever walks into the Ember step's way for 2.8 s (`weapons.json`); after .95 s that is no longer to be seen on the ground, only on whoever burns.
+
+`trails.mjs thorn|ember <enemy>` takes the stills; `old-relics.mjs` can now leave him where he stands (`--far 0`) or put him somewhere (`--stand x,z`; `1.5,3` is the shrine's bridge).
