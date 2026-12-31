@@ -4,7 +4,7 @@
 // It also gives brothers to sounds that came round too often (EXTRA): they join the list of the fight's own player once they are read, so that nothing is ever asked for that is not there. Files: snd/fight/more/, made by tools/vista/sound/more/more.py. Proof: tools/vista/sound/more/more.mjs
 export const SET={steam:4,burn:4,frostway:4,plunge:2,depth:2,cloak:5,rollsand:5,ui_open:3,ui_close:3,ui_lift:5,ui_put:5,ui_no:4,ui_look:6,card_turn:3,card_land:3};
 // the fight's name for it: [file, how many]
-export const EXTRA={wound:['wound',3],crit:['crit',3],roll:['roll',3],'wheel/dig':['dig',4],swordwood:['swordwood',3],daggerwood:['daggerwood',3],torchwood:['torchwood',3],thornwood:['thornwood',3],swordglass:['swordglass',3],daggerglass:['daggerglass',3],torchglass:['torchglass',3],thornglass:['thornglass',3]};
+export const EXTRA={wound:['wound',3],crit:['crit',3],roll:['roll',3],'wheel/dig':['dig',4],'crow/crowhit':['crowhit',3],'hand/handhit':['handhit',3],'hand/handshut':['handshut',3],swordwood:['swordwood',3],daggerwood:['daggerwood',3],torchwood:['torchwood',3],thornwood:['thornwood',3],swordglass:['swordglass',3],daggerglass:['daggerglass',3],torchglass:['torchglass',3],thornglass:['thornglass',3]};
 const DIR=new URL('../snd/fight/more/',import.meta.url),read=f=>fetch(new URL(f+'.wav',DIR)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 export class More{
  constructor(F,{arms=null,sheet=null,loot=null,place=null,ear=null}={}){this.F=F;this.S=F.snd;this.place=place;this.ear=ear;this.last={};this.due=[];this.was=F.state;
@@ -20,7 +20,7 @@ export class More{
 
  /* ---- weapons and relics ---- */
  arms(A){const F=this.F;A.on((k,d)=>{
-   /* the relic is not ready, or the hand has nothing to strike with */if(k==='waits'||k==='empty')this.say('ui_no',{gap:.35});
+   /* the relic is not ready, or the hand has nothing to strike with */if(k==='waits'||k==='empty'&&!A.hands?.arms?.(d)?.scatter/* an empty gun says so itself (scattergun-fx.js) */)this.say('ui_no',{gap:.35});
    /* the fire on somebody bites again (weapons-fight.js: after) */else if(k==='burn'){const m=A.find?.(d.target);if(m)this.say('burn',{at:[m.x,m.z],gap:.22,far:11,g:.9})}
    /* the breath of ice is out: its path stands .6 s, then breaks up. The file has the same clock (gpu/wgsl/frost-way.wgsl) */else if(k==='does'&&d.e?.do==='frost')this.say('frostway',{at:[F.pos.x+Math.sin(F.face)*3,F.pos.z+Math.cos(F.face)*3],vary:0,far:12,g:.9})});
   /* what he takes, stows or lays down goes into leather; the chain is only what hangs on it (inventory-fight.js: clink) */const B=A.bag;if(B?.clink){const c=B.clink;B.clink=()=>{this.say('ui_put');this.S.play('clink',{g:.28,r:1.15,w:.03})};this.clink=()=>c.call(B)}}
