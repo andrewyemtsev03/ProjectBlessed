@@ -41,7 +41,10 @@ export class GreatMind extends Foe{
  lives(){return!this.f.dead}
  kin(){return this.targets().map(t=>t.id)}
  frame(){return this.body}
- grips(){const f=this.f;if(f.dead)return[];const q=this.m.W.zones.head,[x,z]=this.m.at(q);return[{id:'enemy',name:'head',x,y:f.y+q.h*.9,z,nx:0,ny:1,nz:0,r:.55*this.m.size,head:true}]}
+ // where the Hanged Man's Hand takes hold: head, neck, back and tail, each where the body has it this moment (body.at, else the joint), on its upper skin, and which way it runs there. One name in targets() for all of them, so that four hands are one blow
+ grips(){const f=this.f,A=this.body.at,B=this.body.bones,z=this.m.size;if(f.dead)return[];if(!A?.tail||!B?.Neck1){const q=this.m.W.zones.head,[x,z_]=this.m.at(q);return[{id:'enemy',name:'head',x,y:f.y+q.h*.9,z:z_,nx:0,ny:1,nz:0,r:.55*z,head:true}]}
+  const J=n=>B[n].getWorldPosition(V()),on=(name,[x,y,z],r,from,to,head=false)=>{const a=J(to).sub(J(from)).normalize(),k=Math.hypot(a.x,a.z)||1e-3,n=[-a.x*a.y/k,k,-a.z*a.y/k];return{id:'enemy',name,x:x+n[0]*r,y:y+n[1]*r,z:z+n[2]*r,nx:n[0],ny:n[1],nz:n[2],ax:a.x,ay:a.y,az:a.z,r,head}};
+  return[on('head',A.head,A.head[3],'Neck2','Head',true),on('neck',J('Neck1').toArray(),.8*z,'Neck1','Neck2'),on('back',J('Spine2').toArray(),1.05*z,'Spine2','Spine3'),on('tail',A.tail,A.tail[3],'Tail5','Tail4')]}
  seized({to,k}){if(this.iced)return false;const f=this.f;if(!this.m.pulled)this.lay=[f.x+cl(to.x-f.x,-.6,.6),f.z+cl(to.z-f.z,-.6,.6)];return this.m.seized({x:this.lay[0],z:this.lay[1]},k)?.45:false}
  mired(t){this.m.mire=Math.max(this.m.mire,t)}
 
