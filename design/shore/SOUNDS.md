@@ -131,14 +131,14 @@ From the Tyrant's clips seven words are wanted, `onEvent(word,{x,z,v})`: `foot_d
 
 ## Blades
 
-`js/blade-snd.js`, files `snd/fight/shore/<weapon>-<what>0-9.wav`, ten of each, cut by `tools/vista/sound/real/real.py`. Weapons: `dagger`, `sword`, `thorn`. The gun strikes as heavy as `thorn` and draws nothing out; the torch has `flesh` and `horn` only (four each).
+`js/blade-snd.js`, files `snd/fight/shore/<weapon>-<what>N.wav`, seven to nine of each, cut by `tools/vista/sound/real/real.py`. Weapons: `dagger`, `sword`, `thorn`. The gun strikes as heavy as `thorn` and draws nothing out; the torch has `flesh` and `horn` only (four each).
 
 | what | who | heard |
 |---|---|---|
 | `flesh` | runners, stalkers, flyers, the serpent's open mouth | It goes in, something dense and wet holds against it. |
 | `hide` | the Tyrant, the Club-tail behind its plates, the Sting-Tailed Beast, the serpent's scales | It resists, then tears. Less water. |
 | `horn` | the Club-tail's plates, the beast's tail | It does not go in: a knock, a splinter, it slides off. |
-| `out` | after `flesh` and `hide` | It is drawn out again: once a stroke, from the first body it was in, when the hit-stop has let go (`weapons-fight.js`: `after`) and .03 s (dagger), .05 s (sword), .08 s (Thorn-iron) later. |
+| `out` | after `flesh` and `hide` | It is drawn out again: once a stroke, from the first body it was in, when the hit-stop has let go (`weapons-fight.js`: `after`) and .03 s (dagger), .05 s (sword), .08 s (Thorn-iron) later. Dagger and sword leave it out when the next blow is meant already, and never let it come twice within 1.2 s of a chain: a single stroke and the end of a chain have it. The Thorn-iron always has it. |
 
 The body's own sound (`tyrant-flesh`, `club-flesh`, the beast's `hit`) lies quieter under a blade (`behind()` in `js/great-snd.js`), whole under anything else. A new enemy that bleeds: `into(snd,[x,z],'flesh'|'hide'|'horn')`, and its list holds the sets it needs. The same materials as in `MADE` of `gpu/hit-fx.js`.
 

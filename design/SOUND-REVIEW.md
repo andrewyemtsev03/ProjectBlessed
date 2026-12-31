@@ -171,7 +171,22 @@ One recording of one animal per take, slowed, one gesture, nothing from another 
 
 Behind every blow of the fight the same words fall at the same moment as before: only files and the number of takes have changed.
 
-### Fifth batch: blades going in and coming out (waits for her ears)
+### Verdict on the fifth batch
+
+"The sword finally cuts." 103 of 120 kept. Numbers are those of the fifth batch (below); files were renumbered after the cull, in the same order.
+
+| sound | dagger, out | sword, out | Thorn-iron, out |
+|---|---|---|---|
+| `flesh` | 4 a flat slap | 5 a hollow punch | 1 striking a door; 9 a comic bubbling tail |
+| `hide` | 7 a finger snap | 2 a padded knock | 6 bubbling |
+| `horn` | 2 a plastic switch | 6 a wet springy click | 3 plastic clatter; 5 a cupboard shutting |
+| `out` | 2 a detached pop | 2 a late pop; 5 ends in another impact | 2 too far from the cut; 5, 9 a second heavy blow |
+
+- The withdrawal is right in kind but was a second beat in fast chains: all `out` 4 dB lower, after `hide` 2 dB more, same entry, and left out inside a fast chain (`js/blade-snd.js`).
+- **Still to make, with the next batch:** `horn`: a short scraping deflection against dense bone or horn, not wood. `thorn-hide`: it should catch and tear more, the difference to `thorn-flesh` weakens there and in chains.
+- Take 2 of `out` (`fs_411742`) failed on all three weapons, take 5 (`fs_637641`) on sword and Thorn-iron: take no more pulls from these two.
+
+### Fifth batch: blades going in and coming out
 
 Her word on the old ones: "a fist striking a bag; the sword lacks penetration and resistance". Ten takes of each, no synthesis, no metal that rings, as loud as what they replace. Wired: `js/blade-snd.js`, [shore/SOUNDS.md](shore/SOUNDS.md) "Blades". The letters are what lies in every take; the number of the take picks which cut.
 
@@ -194,7 +209,7 @@ To redo (done, but for "After that"):
 After that:
 
 - (Done, fourth batch.) The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
-- Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (built, fifth batch, waits for her); (2) window glass, oak and straw impacts, different per weapon; (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware.
+- Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (done, fifth batch; more takes of `horn` and `thorn-hide` to come); (2) window glass, oak and straw impacts, different per weapon; (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware.
 
 ## Do not touch (she says these are good)
 

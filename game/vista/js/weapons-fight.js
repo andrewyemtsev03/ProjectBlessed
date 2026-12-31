@@ -94,7 +94,7 @@ export class Armed{
   if(b.burn)this.fire.light(this.whole(b.target),b.burn);if(s.two&&!s.cleave)this.ember=1;const x=Math.sin(F.face),z=Math.cos(F.face),D=s.dir;fx.jolt((z*D*.8+x*.6),(-x*D*.8+z*.6),13*(.4+.6*k));F.note('strike',{dmg:b.dmg,crit:b.crit,open:b.open,hand:s.hand,weapon:s.weapon,target:b.target,at:+F.st.toFixed(3),hp:this.find(b.target)?.hp??0});this.tell('hit',b);fx.g.coals=false}
 
  // once a frame, after everything
- after(raw){const F=this.F,H=this.hands,A=this.ask;if(this.draws&&!(F.stop>0)){/* the blow lets go: the blade comes out (blade-snd.js) */const f=this.draws;this.draws=null;f()}this.gun.step(raw);this.shine();this.cracks(raw);if(A){if((A.t-=raw)<0||F.fallen)this.ask=null;else if(this.free){this.ask=null;A.fn()}}if(!H.now||F.state!=='slash')this.old=null;
+ after(raw){const F=this.F,H=this.hands,A=this.ask;if(this.draws&&!(F.stop>0)){/* the blow lets go: the blade comes out (blade-snd.js) */const f=this.draws,h=this.kit.rhythm.hold;this.draws=null;f(0,!!H.queue.length||!!H.now?.after||H.l.held>h||H.r.held>h)}this.gun.step(raw);this.shine();this.cracks(raw);if(A){if((A.t-=raw)<0||F.fallen)this.ask=null;else if(this.free){this.ask=null;A.fn()}}if(!H.now||F.state!=='slash')this.old=null;
   for(const q of this.fire.step(raw)){const m=this.find(q.target);if(!m)continue;m.burn?.(q.dmg);this.tell('burn',q)}
   if(!F.fx.pair?.A)/* else the renderer lays the fire on him itself (gpu/pair-fx.js) */for(const id of this.fire.on.keys()){const m=this.find(id);if(m)for(let i=0;i<2;i++){const a=R()*6.283,y=.5+R()*(m.h-.6);F.fx.g.bit(m.x+Math.sin(a)*m.r*.8,m.y+y,m.z+Math.cos(a)*m.r*.8,pn()*.3,.9+R()*1.5,pn()*.3,.3+R()*.6,.0032+R()*.0025,1,.9)}}}
 

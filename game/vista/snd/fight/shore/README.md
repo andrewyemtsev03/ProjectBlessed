@@ -12,12 +12,11 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | dagger-flesh1.wav | fs_539535, fs_594781, fs_841318, jv_wringwet |
 | dagger-flesh2.wav | fs_411743, fs_737310, fs_841318, jv_wringwet |
 | dagger-flesh3.wav | fs_344404, fs_539535, fs_760374, jv_wringwet |
-| dagger-flesh4.wav | fs_752214, fs_841318, jv_wringwet |
-| dagger-flesh5.wav | fs_411743, fs_539535, fs_737308, jv_wringwet |
-| dagger-flesh6.wav | fs_539535, fs_594781, fs_841318, jv_wringwet |
-| dagger-flesh7.wav | fs_411743, fs_539535, fs_760374, jv_wringwet |
-| dagger-flesh8.wav | fs_737308, fs_841318, jv_wringwet |
-| dagger-flesh9.wav | fs_539535, fs_697398, fs_752214, jv_wringwet |
+| dagger-flesh4.wav | fs_411743, fs_539535, fs_737308, jv_wringwet |
+| dagger-flesh5.wav | fs_539535, fs_594781, fs_841318, jv_wringwet |
+| dagger-flesh6.wav | fs_411743, fs_539535, fs_760374, jv_wringwet |
+| dagger-flesh7.wav | fs_737308, fs_841318, jv_wringwet |
+| dagger-flesh8.wav | fs_539535, fs_697398, fs_752214, jv_wringwet |
 | dagger-hide0.wav | fs_411683, fs_411743, fs_539535, fs_752214 |
 | dagger-hide1.wav | fs_411683, fs_411743, fs_737308, fs_841318 |
 | dagger-hide2.wav | fs_411683, fs_539535, fs_594781, fs_841318 |
@@ -25,9 +24,8 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | dagger-hide4.wav | fs_411683, fs_539535, fs_737308, fs_841318 |
 | dagger-hide5.wav | fs_411683, fs_411743, fs_752214, fs_841318 |
 | dagger-hide6.wav | fs_411683, fs_411743, fs_539535, fs_760374 |
-| dagger-hide7.wav | fs_344404, fs_411683, fs_594781, fs_841318 |
-| dagger-hide8.wav | fs_539535, fs_704771, fs_737310, fs_841318 |
-| dagger-hide9.wav | fs_697398, fs_704771, fs_760374, fs_841318 |
+| dagger-hide7.wav | fs_539535, fs_704771, fs_737310, fs_841318 |
+| dagger-hide8.wav | fs_697398, fs_704771, fs_760374, fs_841318 |
 | dagger-horn0.wav | jv_stabslide, jv_swordwood, n_nuts |
 | dagger-horn1.wav | jv_stabslide, jv_swordwood, n_nuts |
 | dagger-horn2.wav | jv_stabslide, jv_swordwood, n_nuts |
@@ -37,27 +35,24 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | dagger-horn6.wav | jv_stabslide, jv_swordwood, n_nuts |
 | dagger-horn7.wav | jv_stabslide, jv_swordwood, n_nuts |
 | dagger-horn8.wav | jv_stabslide, jv_swordwood, n_nuts |
-| dagger-horn9.wav | jv_stabslide, jv_swordwood, n_nuts |
 | sword-flesh0.wav | fs_539535, fs_752214, fs_841318, jv_wringwet |
 | sword-flesh1.wav | fs_760374, fs_841318, jv_wringwet |
 | sword-flesh2.wav | fs_411743, fs_539535, fs_594781, jv_wringwet |
 | sword-flesh3.wav | fs_411743, fs_737310, fs_841318, jv_wringwet |
 | sword-flesh4.wav | fs_344404, fs_539535, fs_760374, jv_wringwet |
-| sword-flesh5.wav | fs_752214, fs_841318, jv_wringwet |
-| sword-flesh6.wav | fs_539535, fs_697398, fs_737308, jv_wringwet |
-| sword-flesh7.wav | fs_411743, fs_594781, fs_841318, jv_wringwet |
-| sword-flesh8.wav | fs_411743, fs_539535, fs_760374, jv_wringwet |
-| sword-flesh9.wav | fs_539535, fs_737308, fs_841318, jv_wringwet |
+| sword-flesh5.wav | fs_539535, fs_697398, fs_737308, jv_wringwet |
+| sword-flesh6.wav | fs_411743, fs_594781, fs_841318, jv_wringwet |
+| sword-flesh7.wav | fs_411743, fs_539535, fs_760374, jv_wringwet |
+| sword-flesh8.wav | fs_539535, fs_737308, fs_841318, jv_wringwet |
 | sword-hide0.wav | fs_411683, fs_737310, fs_841318 |
 | sword-hide1.wav | fs_411683, fs_539535, fs_760374, fs_841318 |
-| sword-hide2.wav | fs_411683, fs_752214, fs_841318 |
-| sword-hide3.wav | fs_411683, fs_411743, fs_539535, fs_737308 |
-| sword-hide4.wav | fs_411683, fs_411743, fs_539535, fs_594781 |
-| sword-hide5.wav | fs_411683, fs_539535, fs_697398, fs_760374 |
-| sword-hide6.wav | fs_411683, fs_737308, fs_841318 |
-| sword-hide7.wav | fs_344404, fs_411683, fs_539535, fs_752214 |
-| sword-hide8.wav | fs_411743, fs_704771, fs_760374, fs_841318 |
-| sword-hide9.wav | fs_411743, fs_539535, fs_594781, fs_704771 |
+| sword-hide2.wav | fs_411683, fs_411743, fs_539535, fs_737308 |
+| sword-hide3.wav | fs_411683, fs_411743, fs_539535, fs_594781 |
+| sword-hide4.wav | fs_411683, fs_539535, fs_697398, fs_760374 |
+| sword-hide5.wav | fs_411683, fs_737308, fs_841318 |
+| sword-hide6.wav | fs_344404, fs_411683, fs_539535, fs_752214 |
+| sword-hide7.wav | fs_411743, fs_704771, fs_760374, fs_841318 |
+| sword-hide8.wav | fs_411743, fs_539535, fs_594781, fs_704771 |
 | sword-horn0.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
 | sword-horn1.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
 | sword-horn2.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
@@ -67,27 +62,23 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | sword-horn6.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
 | sword-horn7.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
 | sword-horn8.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
-| sword-horn9.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
 | thorn-flesh0.wav | fs_211606, fs_411743, fs_539535, fs_760374, jv_wringwet |
-| thorn-flesh1.wav | fs_211606, fs_697398, fs_752214, fs_841318, jv_wringwet |
-| thorn-flesh2.wav | fs_211606, fs_539535, fs_737308, fs_841318, jv_wringwet |
-| thorn-flesh3.wav | fs_211606, fs_344404, fs_594781, fs_841318, jv_wringwet |
-| thorn-flesh4.wav | fs_211606, fs_411743, fs_539535, fs_760374, jv_wringwet |
-| thorn-flesh5.wav | fs_211606, fs_411743, fs_737308, fs_841318, jv_wringwet |
-| thorn-flesh6.wav | fs_211606, fs_539535, fs_752214, fs_841318, jv_wringwet |
-| thorn-flesh7.wav | fs_211606, fs_539535, fs_760374, fs_841318, jv_wringwet |
-| thorn-flesh8.wav | fs_211606, fs_539535, fs_594781, fs_841318, jv_wringwet |
-| thorn-flesh9.wav | fs_211606, fs_411743, fs_737310, fs_841318, jv_wringwet |
+| thorn-flesh1.wav | fs_211606, fs_539535, fs_737308, fs_841318, jv_wringwet |
+| thorn-flesh2.wav | fs_211606, fs_344404, fs_594781, fs_841318, jv_wringwet |
+| thorn-flesh3.wav | fs_211606, fs_411743, fs_539535, fs_760374, jv_wringwet |
+| thorn-flesh4.wav | fs_211606, fs_411743, fs_737308, fs_841318, jv_wringwet |
+| thorn-flesh5.wav | fs_211606, fs_539535, fs_752214, fs_841318, jv_wringwet |
+| thorn-flesh6.wav | fs_211606, fs_539535, fs_760374, fs_841318, jv_wringwet |
+| thorn-flesh7.wav | fs_211606, fs_539535, fs_594781, fs_841318, jv_wringwet |
 | thorn-hide0.wav | fs_211606, fs_411683, fs_594781, fs_841318 |
 | thorn-hide1.wav | fs_211606, fs_411683, fs_411743, fs_539535, fs_760374 |
 | thorn-hide2.wav | fs_211606, fs_411683, fs_737308, fs_841318 |
 | thorn-hide3.wav | fs_211606, fs_411683, fs_539535, fs_697398, fs_752214 |
 | thorn-hide4.wav | fs_211606, fs_411683, fs_411743, fs_760374, fs_841318 |
 | thorn-hide5.wav | fs_211606, fs_539535, fs_594781, fs_704771, fs_841318 |
-| thorn-hide6.wav | fs_211606, fs_411743, fs_539535, fs_704771, fs_737310 |
-| thorn-hide7.wav | fs_211606, fs_344404, fs_411683, fs_539535, fs_760374 |
-| thorn-hide8.wav | fs_211606, fs_411683, fs_752214, fs_841318 |
-| thorn-hide9.wav | fs_211606, fs_411683, fs_411743, fs_539535, fs_737308 |
+| thorn-hide6.wav | fs_211606, fs_344404, fs_411683, fs_539535, fs_760374 |
+| thorn-hide7.wav | fs_211606, fs_411683, fs_752214, fs_841318 |
+| thorn-hide8.wav | fs_211606, fs_411683, fs_411743, fs_539535, fs_737308 |
 | thorn-horn0.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
 | thorn-horn1.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
 | thorn-horn2.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
@@ -96,38 +87,30 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | thorn-horn5.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
 | thorn-horn6.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
 | thorn-horn7.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
-| thorn-horn8.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
-| thorn-horn9.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
 | dagger-out0.wav | fs_635045, jv_wringwet |
 | dagger-out1.wav | fs_635045, jv_wringwet |
-| dagger-out2.wav | fs_411742, jv_wringwet |
-| dagger-out3.wav | fs_635045, jv_wringwet |
-| dagger-out4.wav | fs_635049, jv_wringwet |
-| dagger-out5.wav | fs_637641, jv_wringwet |
+| dagger-out2.wav | fs_635045, jv_wringwet |
+| dagger-out3.wav | fs_635049, jv_wringwet |
+| dagger-out4.wav | fs_637641, jv_wringwet |
+| dagger-out5.wav | fs_635045, jv_wringwet |
 | dagger-out6.wav | fs_635045, jv_wringwet |
 | dagger-out7.wav | fs_635045, jv_wringwet |
 | dagger-out8.wav | fs_635045, jv_wringwet |
-| dagger-out9.wav | fs_635045, jv_wringwet |
 | sword-out0.wav | fs_635045, jv_wringwet |
 | sword-out1.wav | fs_635045, jv_wringwet |
-| sword-out2.wav | fs_411742, jv_wringwet |
-| sword-out3.wav | fs_635045, jv_wringwet |
-| sword-out4.wav | fs_635049, jv_wringwet |
-| sword-out5.wav | fs_637641, jv_wringwet |
+| sword-out2.wav | fs_635045, jv_wringwet |
+| sword-out3.wav | fs_635049, jv_wringwet |
+| sword-out4.wav | fs_635045, jv_wringwet |
+| sword-out5.wav | fs_635045, jv_wringwet |
 | sword-out6.wav | fs_635045, jv_wringwet |
 | sword-out7.wav | fs_635045, jv_wringwet |
-| sword-out8.wav | fs_635045, jv_wringwet |
-| sword-out9.wav | fs_635045, jv_wringwet |
 | thorn-out0.wav | fs_539535, fs_635045, jv_wringwet |
 | thorn-out1.wav | fs_635045, fs_841318, jv_wringwet |
-| thorn-out2.wav | fs_411742, fs_539535, jv_wringwet |
-| thorn-out3.wav | fs_635045, fs_841318, jv_wringwet |
-| thorn-out4.wav | fs_539535, fs_635049, jv_wringwet |
-| thorn-out5.wav | fs_539535, fs_637641, jv_wringwet |
+| thorn-out2.wav | fs_635045, fs_841318, jv_wringwet |
+| thorn-out3.wav | fs_539535, fs_635049, jv_wringwet |
+| thorn-out4.wav | fs_539535, fs_635045, jv_wringwet |
+| thorn-out5.wav | fs_635045, fs_841318, jv_wringwet |
 | thorn-out6.wav | fs_539535, fs_635045, jv_wringwet |
-| thorn-out7.wav | fs_635045, fs_841318, jv_wringwet |
-| thorn-out8.wav | fs_539535, fs_635045, jv_wringwet |
-| thorn-out9.wav | fs_635045, fs_841318, jv_wringwet |
 | tyrant-roar0.wav | fs_437933, jv_eletrump, jv_horsesnort2, jv_liongrowl |
 | tyrant-roar1.wav | fs_437933, fs_439280, jv_eletrump, jv_horsesnort |
 | tyrant-roar2.wav | fs_527844, jv_elesnort, jv_horsesnort, jv_lionshort |
@@ -227,7 +210,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_365134 | [Cow Scream](https://freesound.org/s/365134/), by gibarroule, CC0 |
 | fs_365574 | [Blunt Force Trauma (Clean and Juicy)](https://freesound.org/s/365574/), by TheFilmLook, CC0 |
 | fs_411683 | [Cabbage Rip.wav](https://freesound.org/s/411683/), by neilsher, CC0 |
-| fs_411742 | [Knife Stab Pull.wav](https://freesound.org/s/411742/), by neilsher, CC0 |
 | fs_411743 | [Knife Stab.wav](https://freesound.org/s/411743/), by neilsher, CC0 |
 | fs_437933 | [G12-01-Alligator Growl.wav](https://freesound.org/s/437933/), by craigsmith, CC0 |
 | fs_439280 | [Angry tiger.wav](https://freesound.org/s/439280/), by schots, CC0 |
