@@ -2,6 +2,7 @@
 //  name: over his bar and on the page   file: his module
 //  place: where he is fought, if not on the frozen shrine (a module with build(ctx), like place-shrine.js)   spots: where the hero stands first, and where he comes back, [x, z, which way he looks] (or the enemy says it, stage.spots)   marks: lines across his bar, shares of his health (without it one, at the half)
 //  gpu: where he is fought on the WebGPU page alone; gpu-fight.html puts it in the place of `place`. The old renderer cannot draw such a place and keeps him at the shrine
+import {here} from './roam-places.js';
 export const FOES={
  bellwraith:{name:'Bellwraith',title:'The Bellwraith',file:'./fight-bellwraith.js',gpu:'./place-ringers.js'},
  wheel:{name:'The Broken Wheel',title:'The Broken Wheel',file:'./fight-wheel.js'},
@@ -21,5 +22,6 @@ export const FOES={
 // a page without her crypt has only a bare floor to practise on: no link and no address leads to her there. The test tools ask for it by name (tools/vista/fight/lib.mjs)
 if(!import.meta.resolve('./fight-choir.js').endsWith('/place-choir.js')&&window.__fight!=='lady')delete FOES.lady;
 /* the shrine he left, kept on the WebGPU page beside his gallery; every other page has him there anyway */if(typeof location!=='undefined'&&/gpu-fight/.test(location.pathname))FOES.bellshrine={...FOES.bellwraith,name:'Bellwraith (shrine)',gpu:undefined};
-const q=new URLSearchParams(location.search).get('enemy');
+/* a place to roam instead of a fight: ?roam=<name> (roam-places.js) */if(here)FOES.roam={name:here.name,title:here.name,file:'./roam.js',gpu:here.gpu,marks:[],aside:true};
+const q=here?'roam':new URLSearchParams(location.search).get('enemy');
 export const chosen=q&&Object.hasOwn(FOES,q)?q:'bellwraith';
