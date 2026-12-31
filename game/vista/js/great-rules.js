@@ -91,7 +91,7 @@ export class Great{
  // what hurts at this very moment
  now(){const A=this.A,q=this.hit,f=this.f;if(!q)return null;if(A.shape==='lane')return{kind:'lane',x:f.x,z:f.z,face:f.face,half:A.half,r:A.nose*.2,R:A.nose};if(A.sweep)return{...q,a:Math.max(q.a,q.lead-A.wide),b:Math.min(q.b,q.lead+A.wide)};return q}
  // the end of the blow: what comes down on a spot, and then the next of a chain or the rest
- ends(h){const A=this.A,f=this.f,q=this.hit;if(A.shape==='spot'){this.H.tell('land',{x:q.x,z:q.z,r:q.R,move:f.move});this.meets(h,q);if(A.ring)this.rings.push({id:++this.n,x:q.x,z:q.z,at:q.R*.8,was:q.R*.8,R:A.ring.R,v:A.ring.v,dmg:A.ring.dmg,push:A.ring.push,move:f.move})}
+ ends(h){const A=this.A,f=this.f,q=this.hit;if(A.shape==='spot'){this.H.tell('land',{x:q.x,z:q.z,r:q.R,move:f.move});this.meets(h,q);if(A.ring)this.rings.push({id:++this.n,x:q.x,z:q.z,r:q.R,met:this.touched/* whom the blow itself met its sand does not meet as well: one blow, one wound */,at:q.R*.8,was:q.R*.8,R:A.ring.R,v:A.ring.v,dmg:A.ring.dmg,push:A.ring.push,move:f.move})}
   if(this.wall&&A.dazed){this.H.tell('crash',{x:f.x+Math.sin(f.face)*A.nose,z:f.z+Math.cos(f.face)*A.nose});const sec=A.dazed;this.wall=false;return this.falls('dazed',sec)}
   this.spot=null;const next=this.follows?.(h,this.see(h));if(next&&this.clears(next.n,next))return this.begin(next.n,{linked:true,...next});if(next){this.linked=this.twice=false}this.rests(A.rest)}
  rests(sec){const A=this.A;this.touched=false;this.hit=this.keeps?.(A)||null;this.len=sec+this.extra;this.extra=0;this.greed=0;if(!(this.len>0))return this.over();this.go('rest',{sec:this.len,side:this.side})}
