@@ -96,7 +96,7 @@ export class Herd{
  sand(x,y,z,dx,dz,k){const A=this.w?.weather,g=this.F.fx?.g;if(A?.puff&&A.grain){for(let i=R()+7*k;i>=1;i--){const a=R()*TAU;A.puff(x+Math.sin(a)*.2,y+.05,z+Math.cos(a)*.2,Math.sin(a)*(.5+R())*k+dx*.35,.12+.3*R(),Math.cos(a)*(.5+R())*k+dz*.35,.09+.13*R(),.35+.45*R(),.30)}for(let i=R()+52*k;i>=1;i--){const a=R()*TAU,v=.4+1.9*R()*k;A.grain(x+pn()*.14,y+.03,z+pn()*.14,Math.sin(a)*v+dx*(.3+.8*R()),(.5+R()*2)*(.5+.7*k),Math.cos(a)*v+dz*(.3+.8*R()),.004+.005*R(),.4+.4*R())}}
   else if(g){for(let i=R()+4*k;i>=1;i--)g.puff(x+pn()*.2,y+.05,z+pn()*.2,dx*.3+pn()*.6*k,.25+R()*.4,dz*.3+pn()*.6*k,.4+.3*R(),.12+.13*R(),.22);for(let i=R()+18*k;i>=1;i--)g.bit(x+pn()*.15,y+.03,z+pn()*.15,dx*(.3+.8*R())+pn()*.8,.5+2*R()*k,dz*(.3+.8*R())+pn()*.8,.3+.3*R(),.005+.004*R(),0,1)}}
  // steel in flesh: dark, little, and gone at once
- bleeds(p,way,k){const g=this.F.fx?.g;if(!g||!p)return;for(let i=0;i<20*k;i++){const v=1+4*R();g.bit(p[0]+pn()*.08,p[1]+pn()*.10,p[2]+pn()*.08,way[0]*v+pn()*1.2,.3+2.2*R(),way[1]*v+pn()*1.2,.25+.3*R(),.005+.007*R(),2.6,1)}}
+ bleeds(p,way,k){const g=this.F.fx?.g;if(!g||!p||this.F.fx.hits/* gpu/hit-fx.js */)return;for(let i=0;i<20*k;i++){const v=1+4*R();g.bit(p[0]+pn()*.08,p[1]+pn()*.10,p[2]+pn()*.08,way[0]*v+pn()*1.2,.3+2.2*R(),way[1]*v+pn()*1.2,.25+.3*R(),.005+.007*R(),2.6,1)}}
  told(n,q,e,v){const b=q?.b;if(n==='steps')return;/* it went under: that is heard as such, and the hiss comes with the rise */if(n==='alert'&&b?.sinks){b.sinks=false;return}
   if(n==='gives_up')for(const o of q.pack.live)this.mind?.calls_off(o);
   if(n==='struck'&&e.b){const P=e.b.push,w=P?.way||e.b.way||[0,1];if(!e.iced&&!q.iced)this.bleeds(e.p||e.b.p,w,e.dies?1.2:.7);if(!e.dies&&!q.iced)b.r.hit(w[0],w[1],cl(.35+(P?.metres||0)*.35,.35,1.4))}
