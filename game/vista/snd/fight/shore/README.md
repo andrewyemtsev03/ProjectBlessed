@@ -37,8 +37,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | dagger-horn8.wav | jv_stabslide, jv_swordwood, n_nuts |
 | dagger-horn9.wav | fs_211606, fs_743230, fs_880107, n_bones |
 | dagger-horn10.wav | fs_211606, fs_743230, fs_880107, n_bones |
-| dagger-horn11.wav | fs_211606, fs_743230, fs_880107, n_bones |
-| dagger-horn12.wav | fs_211606, fs_743230, fs_880107, n_bones |
 | sword-flesh0.wav | fs_539535, fs_752214, fs_841318, jv_wringwet |
 | sword-flesh1.wav | fs_760374, fs_841318, jv_wringwet |
 | sword-flesh2.wav | fs_411743, fs_539535, fs_594781, jv_wringwet |
@@ -66,10 +64,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | sword-horn6.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
 | sword-horn7.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
 | sword-horn8.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
-| sword-horn9.wav | fs_211606, fs_880107, n_bones |
-| sword-horn10.wav | fs_211606, fs_880107, n_bones |
-| sword-horn11.wav | fs_211606, fs_880107, n_bones |
-| sword-horn12.wav | fs_211606, fs_880107, n_bones |
 | thorn-flesh0.wav | fs_211606, fs_411743, fs_539535, fs_760374, jv_wringwet |
 | thorn-flesh1.wav | fs_211606, fs_539535, fs_737308, fs_841318, jv_wringwet |
 | thorn-flesh2.wav | fs_211606, fs_344404, fs_594781, fs_841318, jv_wringwet |
@@ -101,8 +95,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | thorn-horn7.wav | fs_211606, jv_axehits, jv_swordwood, n_nuts |
 | thorn-horn8.wav | fs_211606, fs_880107, jv_bodydirt, n_bones |
 | thorn-horn9.wav | fs_211606, fs_880107, jv_bodydirt, n_bones |
-| thorn-horn10.wav | fs_211606, fs_880107, jv_bodydirt, n_bones |
-| thorn-horn11.wav | fs_211606, fs_880107, jv_bodydirt, n_bones |
 | dagger-out0.wav | fs_635045, jv_wringwet |
 | dagger-out1.wav | fs_635045, jv_wringwet |
 | dagger-out2.wav | fs_635045, jv_wringwet |

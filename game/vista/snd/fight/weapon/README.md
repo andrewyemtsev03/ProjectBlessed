@@ -11,7 +11,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | daggerglass4.wav | fs_475443, fs_538531, fs_658607, g_small |
 | daggerglass5.wav | fs_475443, fs_538531, fs_658607, g_small |
 | daggerglass6.wav | fs_475443, fs_538531, fs_658607, g_small |
-| daggerglass7.wav | fs_475443, fs_538531, fs_658607, g_small |
 | daggerwood0.wav | fs_753925, fs_767325, jv_axethuds, jv_stickbreak |
 | daggerwood1.wav | fs_753925, fs_767325, jv_axethuds, jv_stickbreak |
 | daggerwood2.wav | fs_177045, fs_753925, fs_767325, jv_axethuds |
@@ -19,7 +18,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | daggerwood4.wav | fs_249158, fs_753925, fs_767325, jv_axethuds |
 | daggerwood5.wav | fs_753925, fs_767325, jv_axethuds, jv_stickbreak |
 | daggerwood6.wav | fs_753925, fs_767325, jv_axethuds, jv_stickbreak |
-| daggerwood7.wav | fs_177045, fs_753925, fs_767325, jv_axethuds |
 | daggerstraw0.wav | fs_161231, fs_349847, jv_bodydirt, q_straw |
 | daggerstraw1.wav | fs_161231, fs_349847, jv_bodydirt, q_straw |
 | daggerstraw2.wav | fs_161231, fs_349847, jv_bodydirt, q_straw |
@@ -27,23 +25,22 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | daggerstraw4.wav | fs_161231, fs_349847, jv_bodydirt, q_straw |
 | daggerstraw5.wav | fs_161231, fs_349847, jv_bodydirt, q_straw |
 | daggerstraw6.wav | fs_161231, fs_349847, jv_bodydirt, q_straw |
-| daggerstraw7.wav | fs_161231, fs_349847, jv_bodydirt, q_straw |
-| torchglass0.wav | fs_475443, fs_538531, fs_658607, fs_870180, jv_woodthud |
-| torchglass1.wav | fs_475443, fs_538531, fs_658607, fs_870180, jv_woodthud |
-| torchglass2.wav | fs_475443, fs_538531, fs_658607, fs_870180, jv_woodthud |
-| torchglass3.wav | fs_475443, fs_538531, fs_658607, fs_870180, jv_woodthud |
-| torchglass4.wav | fs_475443, fs_538531, fs_658607, fs_870180, jv_woodthud |
-| torchglass5.wav | fs_475443, fs_538531, fs_658607, fs_870180, jv_woodthud |
-| torchglass6.wav | fs_475443, fs_538531, fs_658607, fs_870180, jv_woodthud |
-| torchglass7.wav | fs_475443, fs_538531, fs_658607, fs_870180, jv_woodthud |
-| torchwood0.wav | fs_753925, fs_870180, jv_woodthud |
-| torchwood1.wav | fs_753925, fs_870180, jv_woodthud |
-| torchwood2.wav | fs_753925, fs_870180, jv_woodthud |
-| torchwood3.wav | fs_753925, fs_870180, jv_woodthud |
-| torchwood4.wav | fs_753925, fs_870180, jv_woodthud |
-| torchwood5.wav | fs_753925, fs_870180, jv_woodthud |
-| torchwood6.wav | fs_753925, fs_870180, jv_woodthud |
-| torchwood7.wav | fs_753925, fs_870180, jv_woodthud |
+| torchglass0.wav | fs_475443, fs_538531, fs_658607, fs_870180, g_sm2, g_small, jv_woodthud |
+| torchglass1.wav | fs_475443, fs_538531, fs_658607, fs_870180, g_small, g_win, jv_woodthud |
+| torchglass2.wav | fs_475443, fs_538531, fs_658607, fs_870180, g_big, g_small, jv_woodthud |
+| torchglass3.wav | fs_475443, fs_538531, fs_658607, fs_870180, g_big, g_small, jv_woodthud |
+| torchglass4.wav | fs_475443, fs_538531, fs_658607, fs_870180, g_sm2, g_small, jv_woodthud |
+| torchglass5.wav | fs_475443, fs_538531, fs_658607, fs_870180, g_small, jv_panedull, jv_woodthud |
+| torchglass6.wav | fs_475443, fs_538531, fs_658607, fs_870180, g_small, jv_panedull, jv_woodthud |
+| torchglass7.wav | fs_475443, fs_538531, fs_658607, fs_870180, g_big, g_small, jv_woodthud |
+| torchwood0.wav | fs_753925, fs_767325, fs_870180, jv_axedoor, jv_stickbreak, jv_woodthud |
+| torchwood1.wav | fs_753925, fs_767325, fs_870180, jv_axedoor, jv_stickbreak, jv_woodthud |
+| torchwood2.wav | fs_249158, fs_753925, fs_767325, fs_870180, jv_axedoor, jv_woodthud |
+| torchwood3.wav | fs_753925, fs_767325, fs_870180, jv_axedoor, jv_stickbreak, jv_woodthud |
+| torchwood4.wav | fs_177045, fs_753925, fs_767325, fs_870180, jv_axedoor, jv_woodthud |
+| torchwood5.wav | fs_753925, fs_767325, fs_870180, jv_axedoor, jv_stickbreak, jv_woodthud |
+| torchwood6.wav | fs_753925, fs_767325, fs_870180, jv_axedoor, jv_stickbreak, jv_woodthud |
+| torchwood7.wav | fs_249158, fs_753925, fs_767325, fs_870180, jv_axedoor, jv_woodthud |
 | torchstraw0.wav | fs_870180, jv_bodydirt, q_straw |
 | torchstraw1.wav | fs_870180, jv_bodydirt, q_straw |
 | torchstraw2.wav | fs_870180, jv_bodydirt, q_straw |
@@ -51,7 +48,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | torchstraw4.wav | fs_870180, jv_bodydirt, q_straw |
 | torchstraw5.wav | fs_870180, jv_bodydirt, q_straw |
 | torchstraw6.wav | fs_870180, jv_bodydirt, q_straw |
-| torchstraw7.wav | fs_870180, jv_bodydirt, q_straw |
 | swordglass0.wav | fs_475443, fs_538531, fs_658607, jv_panedull |
 | swordglass1.wav | fs_475443, fs_538531, fs_658607, g_sm2 |
 | swordglass2.wav | fs_475443, fs_538531, fs_658607, g_big |
@@ -61,21 +57,18 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | swordglass6.wav | fs_475443, fs_538531, fs_658607, g_big |
 | swordglass7.wav | fs_475443, fs_538531, fs_658607, g_big |
 | swordwood0.wav | fs_767326, jv_axethuds, jv_machete, jv_stickbreak |
-| swordwood1.wav | fs_177045, fs_767326, jv_axethuds, jv_machete |
+| swordwood1.wav | fs_767326, jv_axethuds, jv_machete, jv_stickbreak |
 | swordwood2.wav | fs_767326, jv_axethuds, jv_machete, jv_stickbreak |
-| swordwood3.wav | fs_767326, jv_axethuds, jv_machete, jv_stickbreak |
-| swordwood4.wav | fs_249158, fs_767326, jv_axethuds, jv_machete |
+| swordwood3.wav | fs_249158, fs_767326, jv_axethuds, jv_machete |
+| swordwood4.wav | fs_767326, jv_axethuds, jv_machete, jv_stickbreak |
 | swordwood5.wav | fs_767326, jv_axethuds, jv_machete, jv_stickbreak |
-| swordwood6.wav | fs_177045, fs_767326, jv_axethuds, jv_machete |
-| swordwood7.wav | fs_767326, jv_axethuds, jv_machete, jv_stickbreak |
 | swordstraw0.wav | fs_161231, fs_540266, fs_753925, jv_bodydirt, q_straw |
 | swordstraw1.wav | fs_161231, fs_753925, fs_853124, jv_bodydirt, q_straw |
-| swordstraw2.wav | fs_161231, fs_540266, fs_753925, jv_bodydirt, q_straw |
-| swordstraw3.wav | fs_161231, fs_753925, fs_853124, jv_bodydirt, q_straw |
-| swordstraw4.wav | fs_161231, fs_540266, fs_753925, jv_bodydirt, q_straw |
-| swordstraw5.wav | fs_161231, fs_753925, fs_853124, jv_bodydirt, q_straw |
-| swordstraw6.wav | fs_161231, fs_540266, fs_753925, jv_bodydirt, q_straw |
-| swordstraw7.wav | fs_161231, fs_753925, fs_853124, jv_bodydirt, q_straw |
+| swordstraw2.wav | fs_161231, fs_753925, fs_853124, jv_bodydirt, q_straw |
+| swordstraw3.wav | fs_161231, fs_540266, fs_753925, jv_bodydirt, q_straw |
+| swordstraw4.wav | fs_161231, fs_753925, fs_853124, jv_bodydirt, q_straw |
+| swordstraw5.wav | fs_161231, fs_540266, fs_753925, jv_bodydirt, q_straw |
+| swordstraw6.wav | fs_161231, fs_753925, fs_853124, jv_bodydirt, q_straw |
 | thornglass0.wav | fs_475443, fs_538531, g_big, jv_heavystone |
 | thornglass1.wav | fs_475443, fs_538531, g_sm2, jv_heavystone |
 | thornglass2.wav | fs_475443, fs_538531, jv_heavystone, jv_panedull |
@@ -86,20 +79,16 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | thornglass7.wav | fs_475443, fs_538531, g_big, jv_heavystone |
 | thornwood0.wav | fs_753925, jv_axedoor, jv_axethuds, jv_machete, jv_stickbreak |
 | thornwood1.wav | fs_249158, fs_753925, jv_axedoor, jv_axethuds, jv_machete, jv_stickbreak |
-| thornwood2.wav | fs_177045, fs_753925, jv_axedoor, jv_axethuds, jv_machete, jv_stickbreak |
-| thornwood3.wav | fs_249158, fs_753925, jv_axedoor, jv_axethuds, jv_machete, jv_stickbreak |
-| thornwood4.wav | fs_177045, fs_753925, jv_axedoor, jv_axethuds, jv_machete, jv_stickbreak |
-| thornwood5.wav | fs_753925, jv_axedoor, jv_axethuds, jv_machete, jv_stickbreak |
-| thornwood6.wav | fs_249158, fs_753925, jv_axedoor, jv_axethuds, jv_machete, jv_stickbreak |
-| thornwood7.wav | fs_177045, fs_753925, jv_axedoor, jv_axethuds, jv_machete, jv_stickbreak |
+| thornwood2.wav | fs_249158, fs_753925, jv_axedoor, jv_axethuds, jv_machete, jv_stickbreak |
+| thornwood3.wav | fs_177045, fs_753925, jv_axedoor, jv_axethuds, jv_machete, jv_stickbreak |
+| thornwood4.wav | fs_753925, jv_axedoor, jv_axethuds, jv_machete, jv_stickbreak |
+| thornwood5.wav | fs_249158, fs_753925, jv_axedoor, jv_axethuds, jv_machete, jv_stickbreak |
 | thornstraw0.wav | fs_349847, fs_514103, fs_753925, fs_853124, jv_bodydirt, q_straw |
-| thornstraw1.wav | fs_349847, fs_514103, fs_540266, fs_753925, jv_bodydirt, q_straw |
-| thornstraw2.wav | fs_349847, fs_514103, fs_753925, fs_853124, jv_bodydirt, q_straw |
-| thornstraw3.wav | fs_349847, fs_514103, fs_540266, fs_753925, jv_bodydirt, q_straw |
-| thornstraw4.wav | fs_349847, fs_514103, fs_753925, fs_853124, jv_bodydirt, q_straw |
+| thornstraw1.wav | fs_349847, fs_514103, fs_753925, fs_853124, jv_bodydirt, q_straw |
+| thornstraw2.wav | fs_349847, fs_514103, fs_540266, fs_753925, jv_bodydirt, q_straw |
+| thornstraw3.wav | fs_349847, fs_514103, fs_753925, fs_853124, jv_bodydirt, q_straw |
+| thornstraw4.wav | fs_349847, fs_514103, fs_540266, fs_753925, jv_bodydirt, q_straw |
 | thornstraw5.wav | fs_349847, fs_514103, fs_540266, fs_753925, jv_bodydirt, q_straw |
-| thornstraw6.wav | fs_349847, fs_514103, fs_753925, fs_853124, jv_bodydirt, q_straw |
-| thornstraw7.wav | fs_349847, fs_514103, fs_540266, fs_753925, jv_bodydirt, q_straw |
 
 | recording | title, author, licence |
 |---|---|

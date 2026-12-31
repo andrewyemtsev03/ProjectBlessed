@@ -11,17 +11,17 @@ Nothing in the code plays these. Loudness is settled in the files: play them at 
 | `weapon/thornbury` | 3 | 0.85 s | the blade goes into stone (`buries`) |
 | `weapon/thornfree` | 3 | 0.54-0.62 s | it is torn out (`frees`); loose at .2 s |
 | `weapon/thornbell` | 3 | 0.62 s | on the Bellwraith |
-| `weapon/thornwood` | 8 | 0.48 s | on oak: the Broken Wheels, the Last Door. The darkest of all |
+| `weapon/thornwood` | 6 | 0.48 s | on oak: the Broken Wheels, the Last Door. The darkest of all |
 | `weapon/thornglass` | 8 | 0.46-0.48 s | on glass: the Bottled Hand, Our Lady |
-| `weapon/swordwood` | 8 | 0.21-0.22 s | the longsword on oak |
+| `weapon/swordwood` | 6 | 0.21-0.22 s | the longsword on oak |
 | `weapon/swordglass` | 8 | 0.23-0.26 s | the longsword on glass. On the bell it is `dent0-4` |
 | `weapon/daggerbell` | 3 | 0.21 s | a tick of a narrow point and a short scratch |
-| `weapon/daggerwood` | 8 | 0.11 s |  |
-| `weapon/daggerglass` | 8 | 0.11-0.15 s |  |
+| `weapon/daggerwood` | 7 | 0.11 s |  |
+| `weapon/daggerglass` | 7 | 0.11-0.15 s |  |
 | `weapon/torchbell` | 3 | 0.42 s | a burning club: dull, a breath of flame, embers |
 | `weapon/torchwood` | 8 | 0.36 s |  |
 | `weapon/torchglass` | 8 | 0.36 s |  |
-| `weapon/<weapon>straw` | 8 | 0.13-0.50 s | all four, on the Scythecrow |
+| `weapon/<weapon>straw` | 7, Thorn-iron 6 | 0.13-0.50 s | all four, on the Scythecrow |
 | `weapon/<weapon>bone` | 6 | 0.15-0.58 s | all four, on the Frozen Dead: the wood sets of 2026-12, kept for them |
 
 **Since 2027-01-01** glass, oak and straw are each their own for each weapon, and bone too. Which word of an enemy means which material stands in `MET` (`js/weapons-fight.js`): `oak` and `door-hit` wood, `wheel/oak` straw, `bone` bone, `hand/handhit` and `lady/pane` glass, `dent` the bell. The code quoted further down is older than that.

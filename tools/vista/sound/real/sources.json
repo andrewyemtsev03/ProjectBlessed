@@ -123,5 +123,6 @@
  "jv_axethuds": {"item": "Red_Library_Tools", "file": "R15-11-Axe Thuds.flac", "by": null, "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
  "jv_machete": {"item": "SSE_Library_WOOD", "file": "IMPACT/WOODImpt_Cutting or chopping with large knife or machete_CS_USC.flac", "by": null, "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
  "n_bones": {"item": "Red_Library_Foley_Props_4", "file": "R27-09-Sticks or Bones Break.wav", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"},
- "q_straw": {"item": "Red_Library_Foley_Props_2", "file": "R18-06-Straw or Brush Rattles and Crackles.wav", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"}
+ "q_straw": {"item": "Red_Library_Foley_Props_2", "file": "R18-06-Straw or Brush Rattles and Crackles.wav", "license": "CC0 1.0", "by": "USC School of Cinematic Arts / Sunset Editorial"},
+ "fs_473526": {"title": "bones.mp3", "by": "Kneeling", "license": "CC0 1.0", "page": "https://freesound.org/s/473526/", "url": "https://cdn.freesound.org/previews/473/473526_7811934-hq.ogg"}
 }

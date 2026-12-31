@@ -186,7 +186,7 @@ export class Mind extends Foe{
 
 /* ---- his sounds: iron, stone, a rusty strap, weight. The takes, their loudness and pitch are what the painted game plays ---- */
 export class Sound extends FightSound{
- constructor(ear,more={}/* what the small ones have besides: fight-pack.js */){super(ear,{dir:'wheel/',list:{bed:1,stud:6,crash:2,thud:3,strain:3,hit:3,dig:1,oak:4,...more}})}
+ constructor(ear,more={}/* what the small ones have besides: fight-pack.js */){super(ear,{dir:'wheel/',list:{bed:1,stud:6,crash:2,thud:3,strain:3,hit:3,dig:1,oak:3,...more}})}
  cue(n,o={}){const f=window.FIGHT?.f;return this.play(n,{at:f?[f.x,f.z]:null,w:.10,far:11,...o})}
  // one loop that follows his speed. Each moment only pays for the next quarter of a second, so when the game stands still it dies away by itself
  hum(v,at){const c=this.c;if(!c||!this.buf.bed0||!this.out)return;const T=c.currentTime;let u=this.bed;if(!u){const s=c.createBufferSource(),F=c.createBiquadFilter(),G0=c.createGain(),P=c.createStereoPanner(),S=c.createGain();s.buffer=this.buf.bed0;s.loop=true;F.type='lowpass';F.Q.value=.3;G0.gain.value=0;S.gain.value=.08;s.connect(F);F.connect(G0);G0.connect(P);P.connect(this.out);P.connect(S);S.connect(this.send);s.start(T,R()*6);u=this.bed={s,F,G:G0,P}}

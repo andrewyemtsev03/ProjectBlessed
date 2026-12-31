@@ -12,7 +12,7 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 2, the rest of the voices | heard, culled ("Verdict on the fourth batch" below): `tyrant-pain` `grunt` `lunge` `breath` `inhale` `stagger` `dazed` `die`, `club-pain` `heave` `dazed`, `last` |
 | 3, chest and haul | heard and kept, all of it (`haul` "excellent"). Somebody did speak in the chest: `mg_saddle` begins with the recordist reading out his number |
 | 4, blades in flesh, hide and horn | heard, culled ("Verdict on the fifth batch" below) |
-| 4, glass, oak and straw per weapon; more horn and hide | built, waits for her ear ("Sixth batch" below) |
+| 4, glass, oak and straw per weapon; more horn and hide | heard, culled ("Verdict on the sixth batch" below). The torch on glass and oak made anew and wired; the sword's scrape on horn made anew, NOT in the game; both wait for her ear |
 | 4, roll, equipment, swings; 5 | open |
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
@@ -202,7 +202,28 @@ Her word on the old ones: "a fist striking a bag; the sword lacks penetration an
 
 The pushed cut of `sword-flesh`, by take (the other sets begin further on in the same row): 0, 5 `fs_752214`; 1, 4, 8 `fs_760374`; 2, 7 `fs_594781`; 3 `fs_737310`; 6, 9 `fs_737308`. The pull of `out`: 2 `fs_411742`; 4 `fs_635049`; 5 `fs_637641`; the others `fs_635045`. The rip of `hide`: 0-7 `fs_411683`, 8, 9 `fs_704771` (Thorn-iron: 5, 6). What made what, file by file: `tools/vista/sound/real/used.json`.
 
-### Sixth batch: glass, oak and straw, per weapon (waits for her ear)
+### Verdict on the sixth batch
+
+84 kept, 38 out or made anew. Numbers are those of the sixth batch (below); files were renumbered after the cull, in the same order.
+
+| sound | out |
+|---|---|
+| dagger | `glass` 5 a plastic button; `wood` 7 a rubber pop; `straw` 4 a lip smack; `horn` 10, 12 plastic taps |
+| torch | `straw` 3 a comic sputter; `glass` and `wood` all: the same puff of fire hid the material, "the same gesture sixteen times" |
+| sword | `wood` 1, 6 a toy-like plonk; `straw` 2 a raspberry; `horn` 9-12 a rounded hollow bonk, 11 squeaks |
+| Thorn-iron | `wood` 2, 7 a springy bounce after it; `straw` 1, 6 sucking; `horn` 8, 11 a gargling resonance |
+| others | `crowhit` 0, 5 air from a cushion; `oak` 1 a ping-pong ball |
+
+Kept whole: `swordglass`, `thornglass`, `thorn-hide9-12` ("excellent", 10 is one gesture), the weapon's glass on the Lady at .8.
+
+Made anew, to be heard (clips `sound-*-v2.wav`):
+
+- `torchglass0-7`: the fire 5.7 dB lower, shorter, never at the same moment; the pane cracks across and five or six small pieces fall one by one.
+- `torchwood0-7`: the fire as above; a broad dry knock, and under it the timber of a struck door shudders (under 900 Hz, no even beat).
+- `sword-horn`, takes 10-13 of `real.py` (`sword_scrape`): the hard contact stays; after it only bones rubbed on each other and metal over a skull, above 700 Hz, in catches that never come evenly. Not in the game until she likes them: then the four numbers go into `BLADES` and the count in `js/blade-snd.js` from 9 to 13.
+- Her smaller wishes: `crowhit4-7`, four more in which dry stalks snap one after the other and sacking swings after; `thornglass` 6 dB duller above 1.3 kHz in its first .03 s, else the same takes.
+
+### Sixth batch: glass, oak and straw, per weapon
 
 Eight takes of each weapon on each material (`fight/weapon/<weapon><glass|wood|straw>0-7`), file number = take. Before, straw and oak shared one set, and every weapon sounded alike on Our Lady. No tail from elsewhere, no room, nothing that rings: what held a line in the recording is taken out.
 
@@ -226,7 +247,7 @@ With it:
 - `dagger-horn9-12`, `sword-horn9-12`, `thorn-horn8-11`: the blade runs along dense bone (metal drawn over a real skull) instead of knocking. `thorn-hide9-12`: the iron catches, drags, and the hide tears twice within a tenth of a second.
 - The old wood sets were good on bone: the Frozen Dead keep them, unchanged, as `<weapon>bone0-5`. The old glass lies in `fight/weapon/old/`.
 
-What she should judge above all: whether torch on glass and torch on oak are far enough apart (they lie closest to each other); whether the second tear of `thorn-hide` is one gesture (take `thorn-hide10` peaks on the second); whether `sword-horn11` squeaks (a band near 1 kHz); whether the weapon on the Lady is right beside her own crack, or too much.
+What she was asked: whether torch on glass and torch on oak are far enough apart (they lie closest to each other); whether the second tear of `thorn-hide` is one gesture (take `thorn-hide10` peaks on the second); whether `sword-horn11` squeaks (a band near 1 kHz); whether the weapon on the Lady is right beside her own crack, or too much.
 
 To redo (done, but for "After that"):
 
@@ -237,7 +258,7 @@ To redo (done, but for "After that"):
 After that:
 
 - (Done, fourth batch.) The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
-- Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (done, fifth batch); (2) window glass, oak and straw impacts, different per weapon (built, sixth batch); (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware.
+- Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (done, fifth batch); (2) window glass, oak and straw impacts, different per weapon (done, sixth batch; the torch to be heard again); (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware.
 
 ## Do not touch (she says these are good)
 

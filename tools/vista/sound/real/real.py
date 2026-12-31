@@ -387,21 +387,32 @@ def crush(i, T, r, lo, hi, up=.012): """straw gives way under it: there with the
 def dagger_glass(i, rng):
     """a point on a thick pane: a hard tick, a grain of it goes"""
     return cutto(onblow(add((dead(hit_(TAP[i % 4], .08, (1.3, 1.18, 1.42)[i % 3], 500, 12000, 60, 8), 14), 0, 0), (hit_(BIT[(i*3+1) % 8], .05, (.8, .95)[i % 2], 900, 11000, 75, 3), .001, -3), (thump(THICK[i % 5], .07, 1.35, 1800, 40, 120), 0, -4), (hit_(LAND[(i*5+2) % 8], .06, 1.05, 700, 9000, 44, 3), .045+.011*(i % 4), -13))), .15, .0004, .05)
+def shaken(x, rng, rate, deep=14):
+    """it does not run smoothly: it catches and jumps, never twice after the same time. `deep` dB between two catches"""
+    n = len(x); g = np.zeros(n); t = 0
+    while t < n: L = int(SR*max(.007, rng.normal(1, .45)/rate)); g[t:t+L] = (np.linspace(0, -deep*rng.uniform(.5, 1), L)+rng.uniform(-4, 0))[:n-t]; t += L
+    return x*B.lp(np.pad(lin(g), 400, mode='edge'), 900, 1)[400:-400]
 def torch_glass(i, rng):
-    """a burning club: it bounces off with a dull knock, the pane only shivers in its lead, sparks"""
-    return cutto(onblow(add((thump(THICK[(i+2) % 5], .2, .82, 1700, 17), 0, 2), (hit_(('jv_woodthud', (3.53, 12.55, .98, 13.20)[i % 4]), .1, .95, 160, 2200, 32), 0, -5), (dead(hit_(TAP[i % 4], .1, .82, 300, 6000, 32), 6), 0, -1), (shape(slips(.16, ramp((0, 24), (.16, 4)), rng, .05, (.5, .7), 300, 4000, 40), [(0, 0), (.16, -16)]), .012, -13), (spits(i, .34), .015, -10))), .38, .0008, .15)
+    """a burning club: a dull knock on a thick pane, it cracks across, and five or six small pieces come off and are heard one by one. Of the fire only a breath, each time another"""
+    f = [.05+.014*(i % 4)]; [f.append(f[-1]+rng.uniform(.026, .062)) for _ in range(4+i % 2)]
+    return cutto(onblow(add((thump(THICK[(i+2) % 5], .16, (.82, .74, .9)[i % 3], 1500, 20), 0, 0), (hit_(('jv_woodthud', (3.53, 12.55, .98, 13.20)[i % 4]), .07, .95, 160, 2200, 40), 0, -6), (dead(hit_(CRACKS[(i*3+1) % 8], .2, (.88, .96, .8)[i % 3], 450, 10000, 20, 7), 14), .002, 4), (dead(hit_(TAP[i % 4], .1, .86, 300, 8000, 34), 8), 0, -1),
+        *[(dead(hit_((LAND if q % 3 else BIT)[(i*3+q*5+1) % 8], .06, rng.uniform(.75, 1.05), 600, 9500, 52, 8), 16), t, -4-1.3*q+rng.uniform(-1.5, 1.5)) for q, t in enumerate(f)], (shape(slips(.2, ramp((0, 34), (.2, 6)), rng, .05, (.6, .85), 500, 7000, 40), [(0, -3), (.03, 0), (.2, -18)]), .02, -7), (spits(i*3+1, .18+.04*(i % 4)), .015+.02*(i % 3), -15.7)), 13, .7), .36, .0006, .1)
 def sword_glass(i, rng):
     """the edge meets it flat: it cracks away from the blow, does not fall, and one piece is on the floor"""
     return cutto(onblow(add((thump(THICK[(i*2+1) % 5], .2, .74, 1500, 18), 0, -2), (dead(hit_(TAP[(i+1) % 4], .1, .74, 220, 9000, 34), 6), 0, -1), (dead(hit_(CRACKS[i % 8], .17, .78, 350, 9500, 22, 7), 14), .003, 3), (shape(slips(.2, ramp((0, 40), (.2, 6)), rng, .06, (.6, .9), 400, 7000, 34), [(0, 0), (.2, -18)]), .03, -8), (hit_(LAND[(i*3+1) % 8], .08, .85, 350, 8000, 36, 3), .13+.02*(i % 3), -10))), .29, .0005, .1)
+def first(x, ms=30, f=1300, g=6):
+    """its first moment is duller: above f it is let down by g dB, and that is over after ms"""
+    y = B.lp(np.pad(x, 2000), f, 1)[2000:-2000]; n = int(ms*SR/500); m = np.zeros(len(x)); m[:n] = np.minimum(1, np.linspace(2, 0, n))[:len(x)]; return x-(x-y)*(1-lin(-g))*m
 def thorn_glass(i, rng):
     """iron as long as a man: the whole thickness of it goes, low and dull, and lies down in lumps"""
-    return cutto(onblow(add((thump(THICK[(i*3) % 5], .44, .42, 900, 8, 36), 0, 2), (dead(hit_(CRACKS[(i*3+2) % 8], .34, .5, 160, 6500, 13, 7), 14), .003, 4), (hit_(SLAB[i % 4], .14, .6, 120, 2600, 24, 3), .012, -5), (shape(slips(.38, ramp((0, 26), (.12, 34), (.38, 5)), rng, .1, (.4, .6), 200, 5500, 22), [(0, -4), (.07, 0), (.38, -20)]), .03, -1), *[(hit_(LAND[(i*3+j*5) % 8], .12, .5+.05*j, 180, 5000, 24, 3), .15+.085*j+rng.uniform(0, .03), -8-2*j) for j in range(3)])), .56, .0008, .2)
+    return cutto(onblow(add((thump(THICK[(i*3) % 5], .44, .42, 900, 8, 36), 0, 2), (first(dead(hit_(CRACKS[(i*3+2) % 8], .34, .5, 160, 6500, 13, 7), 14)), .003, 4), (hit_(SLAB[i % 4], .14, .6, 120, 2600, 24, 3), .012, -5), (shape(slips(.38, ramp((0, 26), (.12, 34), (.38, 5)), rng, .1, (.4, .6), 200, 5500, 22), [(0, -4), (.07, 0), (.38, -20)]), .03, -1), *[(hit_(LAND[(i*3+j*5) % 8], .12, .5+.05*j, 180, 5000, 24, 3), .15+.085*j+rng.uniform(0, .03), -8-2*j) for j in range(3)])), .56, .0008, .2)
 def dagger_wood(i, rng):
     """the point goes a finger deep into oak and stays a moment: short and tight"""
     return cutto(onblow(add((hit_(HATCH[i % 7], .1, (.95, .86, 1.05)[i % 3], 200, 9000, 26, 4), 0, 0), (thump(THUD_[i % 4], .1, 1.5, 2000, 26, 120), 0, -1), (thump(LOG[(i*3) % 8], .07, 1.3, 1500, 30, 110), 0, -2), (hit_(FIBRE[(i*2) % 5], .08, 1.2, 600, 9000, 34, 3), .014, -3))), .16, .0004, .06)
 def torch_wood(i, rng):
-    """a club on a plank: broad, no edge, and it leaves sparks"""
-    return cutto(onblow(add((hit_(('jv_woodthud', (3.53, 9.80, 12.55, .98, 13.20, 14.50, 4.56, 1.48)[i % 8]), .15, .98, 120, 2600, 24, 4), 0, 0), (thump(LOG[(i+3) % 8], .1, 1., 900, 26), 0, 0), (spits(i+1, .34), .015, -10))), .38, .0008, .15)
+    """a club on a plank: a broad dry knock, no edge, and the timber shudders under it. Of the fire only a breath"""
+    a = shaken(dead(hit_(DOOR_[i % 3], .34, (.86, .78, .94, .82)[i % 4], 70, 900, 7, 5), 4), rng, 24, 10)
+    return cutto(onblow(add((hit_(('jv_woodthud', (3.53, 9.80, 12.55, .98, 13.20, 14.50, 4.56, 1.48)[i % 8]), .12, (.98, .88, 1.06)[i % 3], 110, 4200, 28, 4), 0, 1), (thump(LOG[(i+3) % 8], .12, (.8, .9)[i % 2], 1100, 22), 0, 0), (hit_(HATCH[(i*2+1) % 7], .06, .7, 250, 5000, 44, 4), 0, -6), (shape(a, [(0, -9), (.03, 0), (.16, -3), (.34, -22)]), .006, 7), (hit_(FIBRE[(i*3+2) % 5], .09, .8, 300, 4500, 30, 3), .05+.013*(i % 4), -13), (spits(i*3+2, .18+.04*((i+2) % 4)), .015+.02*((i+1) % 3), -15.7)), 13, .66), .38, .0008, .13)
 def sword_wood(i, rng):
     """a long edge bites across the grain, the plank answers from inside, and a splinter lets go"""
     return cutto(onblow(add((hit_(MACH[i % 6], .16, (.8, .88)[i % 2], 130, 7500, 18, 4), 0, 0), (hit_(AXE[(i*3) % 4], .08, .78, 200, 6000, 34, 4), 0, -3), (thump(THUD_[i % 4], .2, .86, 1100, 15, 60), 0, 1), (hit_(FIBRE[(i*3+1) % 5], .17, .72, 300, 6500, 15, 3), .022+.008*(i % 3), 0))), .3, .0005, .1)
@@ -423,6 +434,10 @@ def thorn_straw(i, rng):
 def crowhit(i, rng):
     """he is shaken on his pole: straw settles, sacking, a dull give. The blade itself is heard beside it"""
     return cutto(add((crush(i+4, .28, .72, 220, 5000, .012), 0, 0), (thump(DROP[(i+4) % 5], .2, .8, 500, 14, 45), 0, 4), (shape(run(CLOTH[i % 7], .26, .85, 200, 3500), [(0, -8), (.03, 0), (.26, -26)]), .015, -5)), .3, .0015, .13)
+def crowsnap(i, rng):
+    """he is shaken harder: dry stalks snap one after the other, and the sacking swings after"""
+    f = [.004]; [f.append(f[-1]+rng.uniform(.016, .05)) for _ in range(5+i % 3)]
+    return cutto(onblow(add((crush(i+2, .3, .7, 200, 5000, .008), 0, 0), (thump(DROP[(i+1) % 5], .2, .8, 500, 14, 45), 0, 5), *[(hit_(((HUSK, CANE, FIBRE)[(i+q) % 3])[(i*2+q) % 4], .045, rng.uniform(.8, 1.2), 350, 6000, 60, 3), t, -3-1.2*q+rng.uniform(-2, 1)) for q, t in enumerate(f)], (shape(run(CLOTH[(i*2+1) % 7], .36, .85, 180, 3800), [(0, -10), (.07, 0), (.17, -4), (.36, -26)]), .03, -2)), 14, .75), .38, .0012, .15)
 def oak(i, rng):
     """a relic or a stone on a wooden foe: a short knock from inside the wood"""
     return cutto(onblow(add((thump(THUD_[(i+2) % 4], .18, .95, 1300, 17, 60), 0, 1), (hit_(AXE[(i+1) % 4], .07, .9, 220, 6000, 36, 4), 0, -3), (hit_(FIBRE[(i+3) % 5], .1, .85, 350, 6500, 30, 3), .02, -8))), .24, .0006, .09)
@@ -434,9 +449,11 @@ def scrapes(i, T, r, lo, hi, up=.012): """catches, runs, and is off"""; return s
 def dagger_scrape(i, rng):
     """a point skids over it"""
     return cutto(onblow(add((hit_(CLACK[i % 6], .05, 1., 500, 10000, 50, 3), 0, 0), (thump(BONE_[i % 6], .06, 1.1, 2500, 40, 200), 0, 0), (scrapes(i, .11, 1.75, 700, 9500, .008), .006, -3), (hit_(CARVE[i % 2], .06, 1.3, 600, 9000, 36, 3), .02, -8)), 9, .75), .16, .0005, .05)
+RASP = [('fs_473526', t) for t in (1.30, 1.98, 2.40, .52, 2.72, 1.70, 1.05, 3.20)]     # bones rubbed against each other
 def sword_scrape(i, rng):
-    """the edge lands, finds nothing to hold it, and runs along the horn until it is off"""
-    return cutto(onblow(add((hit_(CLACK[(i+2) % 6], .08, .68, 250, 7500, 34, 3), 0, 0), (thump(BONE_[(i+1) % 6], .13, .7, 1500, 22, 80), 0, 2), (scrapes(i+2, .22, 1.2, 380, 7500, .014), .008, -2)), 11, .75), .3, .0006, .1)
+    """hard on hard, and then the edge drags over rough bone: it catches, jumps, catches again. Nothing under 700 Hz goes on after the contact, for that was the hollow of the skull"""
+    T = (.2, .24, .18, .22)[i % 4]; w = lambda up: [(0, -6), (up, 0), (T*.55, -3), (T*.85, -11), (T, -26)]
+    return cutto(onblow(add((hit_(CLACK[(i+2) % 6], .035, .9, 400, 8000, 90, 3), 0, 4), (hit_(HARD[(i*2+1) % 8], .05, .95, 250, 8000, 70, 4), 0, 0), (thump(BONE_[(i+1) % 6], .05, .8, 1600, 60, 120), 0, -2), (shape(shaken(dead(run(at(RASP, i), T, (.86, .78, .94, .82)[i % 4], 700, 7000, 7), 5), rng, 38, 16), w(.012)), .006, 8), (shape(shaken(dead(run(at(SKULL, i*3+1), T, (1.7, 1.45, 1.9, 1.6)[i % 4], 900, 7000, 9), 8), rng, 30, 16), w(.02)), .008, 0)), 9, .62), T+.05, .0005, .06)
 def thorn_scrape(i, rng):
     """it grinds a furrow into it, and the plate gives a crack"""
     return cutto(onblow(add((thump(BONE_[(i+2) % 6], .34, .42, 900, 10, 38), 0, 5), (thump(DROP[i % 5], .36, .5, 420, 10, 36), 0, 5), (hit_(CLACK[(i+4) % 6], .14, .42, 140, 4200, 22, 3), 0, -1), (scrapes(i+4, .42, .74, 170, 4200, .03), .012, -1), (hit_(BONE_[(i+4) % 6], .16, .48, 200, 4000, 20), .09+.015*(i % 3), -7)), 13, .72), .54, .0008, .2)
@@ -447,13 +464,16 @@ late = lambda f, g: lambda i, rng: f(i, rng) if i < 10 else g(i-10, rng)
 
 G_ = 'fight/chest/'; E_ = HER; L_, S_, C_, F_, H_, M_ = 'fight/lady/', 'fight/shore/', 'scorpion/', 'fight/', 'fight/hand/', 'fight/stomp/'; W_ = 'fight/weapon/'
 # the blades: which takes of ten stay (her cull: design/SOUND-REVIEW.md)
-BLADES = {'dagger-flesh': [0, 1, 2, 3, 5, 6, 7, 8, 9], 'dagger-hide': [0, 1, 2, 3, 4, 5, 6, 8, 9], 'dagger-horn': [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], 'dagger-out': [0, 1, 3, 4, 5, 6, 7, 8, 9], 'sword-flesh': [0, 1, 2, 3, 4, 6, 7, 8, 9], 'sword-hide': [0, 1, 3, 4, 5, 6, 7, 8, 9], 'sword-horn': [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13], 'sword-out': [0, 1, 3, 4, 6, 7, 8, 9], 'thorn-flesh': [0, 2, 3, 4, 5, 6, 7, 8], 'thorn-hide': [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13], 'thorn-horn': [0, 1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13], 'thorn-out': [0, 1, 3, 4, 6, 7, 8]}
+BLADES = {'dagger-flesh': [0, 1, 2, 3, 5, 6, 7, 8, 9], 'dagger-hide': [0, 1, 2, 3, 4, 5, 6, 8, 9], 'dagger-horn': [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 12], 'dagger-out': [0, 1, 3, 4, 5, 6, 7, 8, 9], 'sword-flesh': [0, 1, 2, 3, 4, 6, 7, 8, 9], 'sword-hide': [0, 1, 3, 4, 5, 6, 7, 8, 9], 'sword-horn': [0, 1, 2, 3, 4, 5, 7, 8, 9], 'sword-out': [0, 1, 3, 4, 6, 7, 8, 9], 'thorn-flesh': [0, 2, 3, 4, 5, 6, 7, 8], 'thorn-hide': [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13], 'thorn-horn': [0, 1, 2, 4, 6, 7, 8, 9, 11, 12], 'thorn-out': [0, 1, 3, 4, 6, 7, 8]}
+# sword-horn 10-13 (sword_scrape, made anew after her sixth verdict) wait for her ear: once she likes them, add the numbers here and the count in js/blade-snd.js
+# and on glass, oak and straw, of eight; the torch on glass and oak was made anew after it
+KEPT = {'daggerglass': [0, 1, 2, 3, 4, 6, 7], 'daggerwood': [0, 1, 2, 3, 4, 5, 6], 'swordwood': [0, 2, 3, 4, 5, 7], 'thornwood': [0, 1, 3, 4, 5, 6], 'daggerstraw': [0, 1, 2, 3, 5, 6, 7], 'torchstraw': [0, 1, 2, 4, 5, 6, 7], 'swordstraw': [0, 1, 3, 4, 5, 6, 7], 'thornstraw': [0, 2, 3, 4, 5, 7]}
 # where, name, recipe, how many, loudest twentieth of a second (../audit/measure.py: k50) of the family it replaces, highest point
 # folder, name, recipe, how many (or which takes of it: the others Astra threw out; a word is that file from old/), loudness, top
 LIST = [(L_, 'ladystep', step, 6, -21.7), (L_, 'ladyglint', glint, 3, -18.6), (L_, 'ladypour', pour, 4, -17.4), (L_, 'ladyturn', turn, 4, -16.1), (L_, 'ladydrag', drag, 4, -27.1), (L_, 'ladywind', wind, 4, -22.0), (L_, 'ladycrack', crack, 6, -18.1), (L_, 'ladyrush', rush, 4, -15.3), (L_, 'ladywaltz', waltz, 2, -15.8), (L_, 'ladyshat', shat, 4, -16.4), (L_, 'ladyshed', shed, 4, -15.8), (L_, 'ladyfall', fall, 1, -16.6),
         (S_, 'torch-flesh', torch_flesh, 4, -18.7),
         *[(S_, f'{w}-{m}', f, BLADES[f'{w}-{m}'], k) for w, F, k in (('dagger', (dagger_flesh, dagger_hide, late(dagger_horn, dagger_scrape)), -20.7), ('sword', (sword_flesh, sword_hide, late(sword_horn, sword_scrape)), -17.7), ('thorn', (thorn_flesh, late(thorn_hide, thorn_rips), late(thorn_horn, thorn_scrape)), -15.2)) for m, f in zip(('flesh', 'hide', 'horn'), F)], (S_, 'dagger-out', dagger_out, BLADES['dagger-out'], -32.2), (S_, 'sword-out', sword_out, BLADES['sword-out'], -29.2), (S_, 'thorn-out', thorn_out, BLADES['thorn-out'], -26.2),
-        *[(W_, w+m, globals()[f'{w}_{m}'], 8, k+d) for w, k in (('dagger', -21.5), ('torch', -19.5), ('sword', -18.2), ('thorn', -15.7)) for m, d in (('glass', -1.2), ('wood', 0), ('straw', -.6))], ('fight/crow/', 'crowhit', crowhit, 6, None), ('fight/wheel/', 'oak', oak, 4, None),
+        *[(W_, w+m, globals()[f'{w}_{m}'], KEPT.get(w+m, 8), k+d) for w, k in (('dagger', -21.5), ('torch', -19.5), ('sword', -18.2), ('thorn', -15.7)) for m, d in (('glass', -1.2), ('wood', 0), ('straw', -.6))], ('fight/crow/', 'crowhit', late(crowhit, crowsnap), [1, 2, 3, 4, 10, 11, 12, 13], None), ('fight/wheel/', 'oak', oak, [0, 2, 3], None),
         (C_, 'hit', beast_hit, 6, -16.7), (C_, 'wound', beast_wound, 4, None), (F_, 'crit', crit, 5, -17.7), (F_, 'haul', haul, 6, -28.6), (S_, 'tyrant-roar', troar, [0, 2, 3, 7, 9], -13.4, .5), (S_, 'tyrant-growl', tgrowl, [0, 3, 4, 6, 8], -20.2, .33), (S_, 'club-groan', cgroan, [4, 10, 11, 14, 15, 17, 21], -17.7, .48), (S_, 'club-grunt', cgrunt, [0, 1, 3, 5, 6, 8, 9, 14], -19.2, .33), (S_, 'club-die', cdie, [8, 9, 10, 12, 13, 15, 16], -15.7, .48),
         (S_, 'tyrant-pain', tpain, [0, 1, 3, 6, 7, 8], -16.2, .48), (S_, 'tyrant-grunt', tgrunt, [0, 1, 3, 6, 7], -19.2, .33), (S_, 'tyrant-lunge', tlunge, [0, 1, 2, 3], -15.7, .48), (S_, 'tyrant-breath', tbreath, [0, 1, 3, 4, 5], -21.7, .33), (S_, 'tyrant-inhale', tinhale, [0, 2, 3], -19.2, .33), (S_, 'tyrant-stagger', tstag, [0, 1, 3, 4], -16.7, .48), (S_, 'tyrant-dazed', tdaze, [0, 1, 3], -19.7, .33), (S_, 'tyrant-die', tdie, [0, 2, 3, 4, 8], -15.7, .48),
         (S_, 'club-pain', cpain, [0, 1, 2, 3, 5, 7], -16.2, .48), (S_, 'club-heave', cheave, [0, 1, 2, 5, 7], -16.2, .48), (S_, 'club-dazed', cdaze, [0, 1, 2], -19.2, .33),
