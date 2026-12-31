@@ -46,6 +46,7 @@ To throw a take out: in `tools/vista/sound/real/real.py` put the takes that stay
 ## Group 5: flyers, runners, scorpion, stalker, the rest
 
 - Flyers `flyer-scream*`, `flyer-beat*`, `flyer-snap*`: a loose wooden board. Wanted: goose or swan take-off, single heavy wingbeats, leather snap. All four `flyer-beat` files reach their impact ~170 ms after the start: check against the downstroke.
+  - From the animator (merged 2027-01-01): the flyer's `beat` event fires at the TOP of the stroke and hands over `press` and `down`, in seconds. Hardest push (`press`): .31 s after the event gliding, .23 s climbing; wings fully down (`down`): .52 / .375 s. A beat takes .94 s (was .7). So the sound starts `press - .17` s after the event (.14 s gliding, .06 s climbing) as long as the files reach their impact ~170 ms in; new files: put in their own measured impact, divided by the playback rate. Look also at the fixed times and gaps of `beat` in `js/flyer-snd.js`: they were set for a beat of .7 s. `js/roam-flyer.js` hands `beat` on as `flaps` with the place only: `press` has to be passed along there first.
 - Runners `runner-yelp*`, `runner-bark*`: squeaky, repetition obvious in packs.
 - Scorpion `scorpion/hurt*`, `die0`, `growl*`: a gunshot and falling debris. Wanted: big-cat pain, snarls, wet impact, shell fracture on the tail.
 - Stalker `surf-rattle*`, `surf-choke*`: a small motor under water. Wanted: crocodile throat, water through nostrils.
