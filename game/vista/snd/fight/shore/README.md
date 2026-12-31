@@ -35,13 +35,10 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | club-groan0.wav | fs_233137, jv_camel1 |
 | club-groan1.wav | jv_hsnortloud |
 | club-groan2.wav | jv_horsesnort2 |
-| club-groan3.wav | fs_233131 |
-| club-groan4.wav | jv_horsebreath |
-| club-groan5.wav | jv_boarfight |
-| club-groan6.wav | jv_horsebreath3 |
-| club-groan7.wav | jv_hsnortman |
-| club-groan8.wav | jv_boarfight |
-| club-groan9.wav | fs_561726 |
+| club-groan3.wav | jv_horsebreath |
+| club-groan4.wav | jv_boarfight |
+| club-groan5.wav | jv_hsnortman |
+| club-groan6.wav | jv_boarfight |
 | club-grunt0.wav | fs_233137, fs_513560 |
 | club-grunt1.wav | fs_233137, fs_233141, fs_233147 |
 | club-grunt2.wav | fs_163727, fs_233148, jv_camel1 |
@@ -49,18 +46,14 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | club-grunt4.wav | fs_233138, fs_233146, fs_513560 |
 | club-grunt5.wav | fs_163727, fs_513560, jv_camel1 |
 | club-grunt6.wav | fs_233144, fs_365134, jv_bull |
-| club-grunt7.wav | fs_561726 |
-| club-grunt8.wav | jv_elesnort |
-| club-grunt9.wav | jv_bull |
+| club-grunt7.wav | jv_elesnort |
 | club-die0.wav | fs_233131 |
 | club-die1.wav | jv_horsebreath2 |
 | club-die2.wav | jv_hsnortloud |
-| club-die3.wav | jv_horsebreath3 |
-| club-die4.wav | fs_163727 |
-| club-die5.wav | jv_horsesnort2 |
-| club-die6.wav | jv_bull |
-| club-die7.wav | jv_boarfight |
-| club-die8.wav | jv_boarfight |
+| club-die3.wav | fs_163727 |
+| club-die4.wav | jv_horsesnort2 |
+| club-die5.wav | jv_boarfight |
+| club-die6.wav | jv_boarfight |
 
 | recording | title, author, licence |
 |---|---|
@@ -84,7 +77,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_513560 | [Cows lowing and snorting](https://freesound.org/s/513560/), by spurioustransients, CC0 |
 | fs_527844 | [Alligator Growls 02.wav](https://freesound.org/s/527844/), by D.jones, CC0 |
 | fs_528834 | [Meaty Splosh](https://freesound.org/s/528834/), by magnuswaker, CC0 |
-| fs_561726 | [Cat Coughing.wav](https://freesound.org/s/561726/), by har2h, CC0 |
 | fs_635045 | [Flesh Stabs and Slashes](https://freesound.org/s/635045/), by sillygrizzlies, CC0 |
 | fs_635049 | [Flesh Stabs and Slashes 2](https://freesound.org/s/635049/), by sillygrizzlies, CC0 |
 | fs_870180 | [Water Poured onto a Burning Fireplace – Hissing Steam and Sizzling Embers](https://freesound.org/s/870180/), by bassimat, CC0 |
@@ -100,7 +92,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | jv_eletrump | [R01-34-Elephant trumpet.flac](https://archive.org/details/Red_Library_Animals_Misc), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_horsebreath | [R23-49-Horse Breathing.flac](https://archive.org/details/Red_Library_Animals_Horses_4), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_horsebreath2 | [R13-05-Horse Breathing.flac](https://archive.org/details/Red_Library_Animals_Horses_1), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
-| jv_horsebreath3 | [R13-33-Horse Breath and Snort.flac](https://archive.org/details/Red_Library_Animals_Horses_1), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_horsesnort | [R12-57-Horses Snorting.flac](https://archive.org/details/Red_Library_Animals_Horses_1), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_horsesnort2 | [R13-04-Horse Snort.flac](https://archive.org/details/Red_Library_Animals_Horses_1), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_hsnortloud | [R13-48-Horse Slow Approach and Loud Snort.flac](https://archive.org/details/Red_Library_Animals_Horses_2), by USC School of Cinematic Arts / Sunset Editorial, CC0 |

@@ -8,7 +8,7 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 |---|---|
 | 1 with the bug and the timing notes | heard and kept: all ten Lady sounds (`ladyrush` is right, do not raise it further), `handshut`, `ui_close`, the Stomp's slam (take 3 best), `crit` but take 4 |
 | 1, her corrections | heard and kept: `crit4` a deeper fracture without the hollow wood; `card_turn` the old rustle again without the 180 ms in front of it; `ladystep0-5` wet stone and loose grit instead of the hollow ring; `ladyglint0-2` without the squeak; in `js/tell-mix.js` the Bellwraith's row halved (3/12 to 1.5/6 dB) and his own bells never dip |
-| 2, the voices | heard, culled; the Club-tail, the fire head, the ice deaths and the last breath redone and waiting for her ears ("Third batch" below): `tyrant-roar`, `tyrant-growl`, `club-groan`, `club-grunt`, `club-die`, `scream_*`, `die_*`, `last*` |
+| 2, the voices | heard, culled; the Club-tail, the fire head, the ice deaths and the last breath redone, heard and culled ("Verdict on the third batch" below): `tyrant-roar`, `tyrant-growl`, `club-groan`, `club-grunt`, `club-die`, `scream_*`, `die_*`, `last*` |
 | 3, chest and haul | heard and kept, all of it (`haul` "excellent"). Somebody did speak in the chest: `mg_saddle` begins with the recordist reading out his number |
 | 4 and 5 | open |
 
@@ -88,7 +88,28 @@ Bold: her references.
 
 **For every voice: one continuous gesture from one animal per take. No second attack, no tail from another recording, no room, nothing that settles on a pitch.**
 
-### Third batch: what is new, by today's file numbers
+### Verdict on the third batch
+
+"The new direction works." No sustained tone in any kept take. Numbers are those of the third batch (table below); files were renumbered after the cull.
+
+| sound | kept (bold: the best) | out, and why |
+|---|---|---|
+| `club-groan` | 0, **1**, 2, 4, 5, 7, **8** | 3 a horse blowing its lips, comic; 6 wet gobbling, a small animal; 9 a small domestic cough |
+| `club-grunt` | 0-6, 8 | 7 the same cough; 9 a pig's snort |
+| `club-die` | 0, 1, **2**, **4**, 5, 7, **8** | 3 little repeated vocalisations; 6 a sputter, almost a chuckle |
+| `scream_fire` | 0-4, 6-8 | 5 chattering, mechanical |
+| `die_fire` | 0, 1, 2, 3, **6** | 4 bubbling liquid; 5 gobbling; 7 no throat before the collapse. The second of dying before the weight lands is right: preserve it |
+| `die_ice` | all four | the glass 4 dB lower was right |
+| `last` | 5 (its faint end trimmed), **7** | 0, 1 a detached second breath; 2 water down a drain; 3 lips fluttering regularly; 4 gobbling; 6 a hollow gurgle |
+
+**Lips fluttering, gobbling, bubbling and small coughs read as comic or small. Deep pressed breath and rough broken throat read as large.**
+
+To do next, before the Tyrant:
+
+- `last`: 3 or 4 more in the manner of 7, a deep, weakening exhalation.
+- `club-pain` 0-2 (explosive gusts): involuntary throat and breath. `club-heave` 0-1 (air past a microphone): a strained exhalation through the nose. `club-dazed` 0-1 (hollow sweeping wind): uneven recovery breaths. `club-breath` stays, a quiet layer.
+
+### Third batch: what is new, by the numbers it was heard under
 
 One recording of one animal per take, slowed; no layer from another animal but where said.
 

@@ -72,12 +72,12 @@ A name alone in the third column is the word that plays it: said by the body at 
 | `club-flesh` | 3 | steel behind the plates | Into something thick and soft. |
 | `club-crack` | 1 | at 40% the club splits | One dry crack as thick as a tree. |
 | `club-crash` | 2 | the shove ends in rock | Horn, stone, grit coming down. |
-| `club-groan` | 10 | **its warning**; short and quiet before hammer, circle, drop; when it is roused | It blows through its nose, wet and rough, no moan. 0 of the earlier cattle and camel, 1-9 one snort or breath each of one horse, donkey, boar or cat (`tools/vista/sound/real/`). |
-| `club-grunt` | 10 | sweep, shove, drop, pulling free | Breath pushed out by the blow. |
+| `club-groan` | 7 | **its warning**; short and quiet before hammer, circle, drop; when it is roused | It blows through its nose, wet and rough, no moan. 0 of the earlier cattle and camel, 1-6 one snort or breath each of a horse or a boar (`tools/vista/sound/real/`). |
+| `club-grunt` | 8 | sweep, shove, drop, pulling free | Breath pushed out by the blow. |
 | `club-heave` | 2 | hammer, circle | Everything it has. |
 | `club-pain` | 3 | a blow now and then, a hard one sooner | A short cracked bellow. |
 | `club-dazed` | 2 | dazed, staggering | A groan that starts twice and gives up. |
-| `club-die` | 9 | death | One breath of one animal that goes out, catches and fails, the lips flapping slower and slower. |
+| `club-die` | 7 | death | One breath of one animal that goes out, catches and fails. |
 | `club-chew` | 3 | while it grazes (needs line 2 below) | A tuft torn off, jaws that grind it. |
 
 ### The Tyrant
