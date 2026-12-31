@@ -154,3 +154,22 @@ First use: the first shot of gun + dagger on Medium and High ends in a picture o
 Agent 153's own count of the dash: .70 / .74 / .14 ms on Medium for throw, pull and landing, .17 / .18 / .06 on High.
 
 **`ahead()` of `js/chain-fx.js`, cold.** `m/cold.mjs`: new browser profile, and every number in the shaders moved by a few parts in ten million so that no shader cache of the browser or the driver knows them (188 of 229 shaders). Sword + sword on High at the shrine, 7 to 12 specials, both orders, in every direction. With it the longest picture was 42 and 38 ms, without it 32; nothing was made during the blows either way. Without it he was also set down at 32 places up to 15 m round the start: still nothing made, longest 47 ms (card disturbed). So the 194 ms picture is not there, but it is not there without `ahead()` either: this does not show that `ahead()` cured it. What it costs: it begins .4 s after the place is ready, takes .14 to .15 s and makes 14 surfaces in the background, 26 to 33 ms each; ready after 11.6 s with it, 12.0 and 12.2 without, so nothing is added to the loading. NOT MEASURED: other places, Medium, the walk with `ahead()`.
+
+## The 25 ms pictures, and thrown bodies with their shadows (Agent 153, 2026-12-31)
+
+**The 25 ms pictures** (1 in 20) were ours: with three pictures on their way the loop (main.js) let the browser's call go by, and the next came about 17 ms later. No garbage collection (longest .7 ms), no upload, no sort. Now the next picture is drawn the moment one comes back. Old and new in turns in one page, 1440p, the screen's rate, pictures over 18 ms, old > new: shrine Medium 157 > 43, High 40 > 37 (both partly disturbed); Court Medium 0 > 0, High 24 > 2. Game time against real time: 0.00 %.
+
+**Bodies and shadows**, nothing to see: thrown.js the same to the last bit (force/flights.mjs), 0 to 7 % cheaper in the real fight; the sorting of the shadows .27 > .24 ms at the shrine. Every point of every shadow map the same: 130 pictures of a fight each at the shrine and the Court, Medium and High, 7.7 thousand million points drawn, none differs (gpu/maps.mjs). One held moment, old / old again / new: design/bodies-shadows/old-again-new.jpg.
+
+Bodies thrown again and again (gpu/kills.mjs, 1440p, no limit, a new browser each time, card at most 17 % busy before all but one: the first old run at the Court on Medium had one reading of 33):
+
+| | old | new |
+|---|---|---|
+| shrine Medium | 102, 103 fps | 109 |
+| shrine High | 69 | 93 (one pair, disturbed by others) |
+| Court Medium | 290 | 293, 261 |
+| Court High | 229 | 257, 268 |
+
+Tools: gaps.mjs (what the long pictures are), runs.mjs and faces.mjs (the pieces a lamp sees, against another casters.js), maps.mjs, kills.mjs, same.mjs, ../force/flights.mjs.
+
+Not made: kicked-up snow (.1 to .17 ms on the card, fight-fx.js and grain.wgsl) and body shadows on the card (.1 ms; what no lamp's face sees was left out already).
