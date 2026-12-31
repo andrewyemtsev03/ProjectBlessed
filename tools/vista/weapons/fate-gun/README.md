@@ -25,7 +25,7 @@ Another Fate weapon needs only `"infusion": "Fate"` in `weapons.json`: the roll 
     node game.mjs [dead|pack|bellwraith]   the same on the page, with the mouse
     node first.mjs [fategun|pistol] [--tier Medium]   does the first shot or the first execution hitch
     node ../maw-cost.mjs --gun fategun [--tier Medium] [--fate]   what it costs the card, only when the card is free
-    node great.mjs <folder> tyrant|clubtail [shot leap both two dagger head tail back]   the flare on the great beasts, `--cost 1` what it costs (head of the file)
+    node great.mjs <folder> tyrant|clubtail [shot leap both two dagger head tail back]   the flare on the great beasts, `--does run|down` while it charges or lies, `--place shore --spot surf|nests|lair` on the Lost Shore, `--cost 1` what it costs (head of the file)
     node giant.mjs <folder>          his shot and the giant's (Giant's Bone), a picture of each
     node card.mjs [folder]           demo=1&hold=fategun, and what its card says
     GAME=<other version>/game node chaos-same.mjs a.json    is the Cinder Maw still what it was: compare two of these files
