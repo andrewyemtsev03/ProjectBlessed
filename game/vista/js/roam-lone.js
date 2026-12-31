@@ -15,16 +15,19 @@ export class Lone{
  own_(id){return id===this.id?'enemy':id.slice(this.id.length+1)}
  has(id){return id===this.id||typeof id==='string'&&id.startsWith(this.id+':')}
  targets(){return this.M.targets().map(g=>{if(!this.has(g.id)){const hurt=g.hurt;g.id=this.named(g.id);g.lone=this;g.hurt=b=>{this.struck();hurt?.(b)}}return g})}
- struck(){if(this.mode==='home'){this.wakes()}this.lost=Math.min(this.lost,this.kind.patience*.4)}
+ struck(){if(this.kind.warns&&(this.mode==='sleep'||this.mode==='warn'))this.provoked('struck');if(this.mode==='home'){this.wakes()}this.lost=Math.min(this.lost,this.kind.patience*.4)}
  wakes(){this.mode='fight';this.false_=null}
  get awake(){return this.M.f.state!=='sleep'}
+ /* one who lets him pass. warns:{at,near,sec}: he warns from `at` metres, and fights only when the hero stays nearer than `near` for `sec` seconds, or strikes him */warned(dt){const w=this.kind.warns,d=this.dist(),F=this.host.F;this.false_=null;if(this.mode==='sleep'){if(d<w.at&&!F.fallen){this.mode='warn';this.temper=0;this.kind.warn?.(this.M,true,0);F.note('lone',{id:this.id,s:'warns',far:+d.toFixed(1)})}}else{this.temper=d<w.near?this.temper+dt:Math.max(0,this.temper-dt);if(this.temper>=w.sec)return this.provoked('too near');if(d>w.at+1.5||F.fallen){this.mode='sleep';this.kind.warn?.(this.M,false,0);F.note('lone',{id:this.id,s:'lets him go'})}else this.kind.warn?.(this.M,true,dt)}
+  /* and by his own rules nobody is there */const a=this.at;this.false_={x:a[0]+400,y:F.pos.y,z:a[1]+400}}
+ provoked(why){this.wakes();this.lost=0;this.kind.provoke?.(this.M);this.host.F.note('lone',{id:this.id,s:'provoked',why})}
  dist(){const f=this.M.f,p=this.host.F.pos;return hyp(f.x-p.x,f.z-p.z)}
  // is his bar the one on the glass
  shown(){return this.mode==='fight'&&this.M.shown()&&!this.dead||this.dead&&this.M.f.st<1.4}
  step(dt,raw){const M=this.M,F=this.host.F,K=this.kind,p=F.pos,far=this.dist();if(this.mode==='sleep'&&!M.iced&&!M.f.dead){/* asleep and the hero not near: it looks up only now and then */if(far>34)return;if(far>(K.sees??8)+4){this.saved=(this.saved||0)+dt;if(this.saved<.12)return;dt=raw=this.saved}this.saved=0}
-  if(!this.dead){if(this.mode==='sleep'&&this.awake){this.mode='fight';this.lost=0;F.note('lone',{id:this.id,s:'wakes',far:+far.toFixed(1)})}
+  if(!this.dead&&this.kind.warns&&(this.mode==='sleep'||this.mode==='warn'))this.warned(dt);if(!this.dead){if(this.mode==='sleep'&&this.awake&&!this.kind.warns){this.mode='fight';this.lost=0;F.note('lone',{id:this.id,s:'wakes',far:+far.toFixed(1)})}
    if(this.mode==='fight'){const out=F.fallen||hyp(p.x-this.at[0],p.z-this.at[1])>K.leash;this.lost=out?this.lost+dt*(F.fallen?1.5:1):Math.max(0,this.lost-dt*2);if(this.lost>K.patience&&(K.may?.(M)??true)){this.mode='home';this.lost=0;F.note('lone',{id:this.id,s:'gives up',hp:Math.round(M.f.hp)})}}
-   else if(this.mode==='home'){const f=M.f,d=hyp(f.x-this.at[0],f.z-this.at[1]);if(!F.fallen&&far<(K.sees??8)&&hyp(p.x-this.at[0],p.z-this.at[1])<K.leash*.7)this.wakes();else{this.false_=K.homeward?null:{x:this.at[0],y:F.arena.y(this.at[0],this.at[1])??0,z:this.at[1]};if(K.homeward?K.homeward(M,dt,this.at):d<1.6){K.settle.call(K,M,[f.x,f.z,f.face],true);F.note('lone',{id:this.id,s:'home',hp:Math.round(M.f.hp)});this.mode='sleep';this.false_=null}else K.calm?.(M)}}}
+   else if(this.mode==='home'){const f=M.f,d=hyp(f.x-this.at[0],f.z-this.at[1]);if(!F.fallen&&far<(K.sees??8)&&hyp(p.x-this.at[0],p.z-this.at[1])<K.leash*.7&&!K.warns)this.wakes();else{this.false_=K.homeward?null:{x:this.at[0],y:F.arena.y(this.at[0],this.at[1])??0,z:this.at[1]};if(K.homeward?K.homeward(M,dt,this.at):d<1.6){K.settle.call(K,M,[f.x,f.z,f.face],true);F.note('lone',{id:this.id,s:'home',hp:Math.round(M.f.hp)});this.mode='sleep';this.false_=null}else K.calm?.(M)}}}
   M.step(dt,raw);if(!this.dead&&M.f.dead){this.dead=true;F.note('kill',{id:this.id,lone:true});this.host.fell(this)}}
  attach(X){const lamps=X.world.lamps.filter(l=>this.marks.includes(l.on)||l.of===this.id),w=Object.create(X.world,{lamps:{value:lamps}});this.M.attach(Object.create(X,{world:{value:w}}))}
 }

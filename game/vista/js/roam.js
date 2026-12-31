@@ -2,13 +2,13 @@
 //   roam-pack.js   how a pack lives and hunts     roam-beast.js  one creature     roam-lone.js  one who stands alone     roam-chest.js  the chests     ROAM.md  how a new creature is brought in
 // THE WORLD AS HE LEFT IT: who is dead stays dead, a cleared ground stays empty and an open chest open for as long as he is in the place. When he falls he stands at `start` again; who was after him lets him go and walks home, and is whole again only there.
 //   FIGHT.him.count   {packs,cleared,beasts,killed,lone,felled,chests,found}     Address: &kind=<name> every pack of that kind (tests)   &packs=<n> &many=<n> so many packs, so many in each
-import {Group} from 'three';import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {here,KINDS,ALONE,anchorsOf} from './roam-places.js';import {Pack,PACK} from './roam-pack.js';import {Beast,KIND} from './roam-beast.js';import {Lone,castLone} from './roam-lone.js';import {Chests} from './roam-chest.js';
+import {Group} from 'three';import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {here,KINDS,ALONE,anchorsOf} from './roam-places.js';import {Pack,PACK} from './roam-pack.js';import {Beast,KIND} from './roam-beast.js';import {Lone,castLone} from './roam-lone.js';import {Chests} from './roam-chest.js';import {BIG} from './camera.js';
 const Q=new URLSearchParams(location.search),hyp=Math.hypot,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),SEEN=36/* metres: nobody farther off is asked for by a weapon */;
 let P=null;/* what cast has made for the place */
 export const look={};
 export async function cast({ctx,place}){const A=anchorsOf(place),rnd=Math.random,only=Q.get('kind'),packs=A.pack.slice(0,+(Q.get('packs')??99)),kinds=new Map(),grounds=[];
- for(const [i,a] of packs.entries()){const id=only&&KINDS[only]?only:a.kind&&KINDS[a.kind]?a.kind:here.packs[i%here.packs.length];if(!kinds.has(id)){const m=await KINDS[id](),t=m.default;kinds.set(id,{table:{...KIND,...t,pace:{...KIND.pace,...t.pace},sight:{...KIND.sight,...t.sight}},n:0})}const k=kinds.get(id),[lo,hi]=k.table.pack?.size||PACK.size,n=cl(+Q.get('many')||a.size||Math.round(lo+(hi-lo)*rnd()),1,12);grounds.push({a,k,at:k.n,n});k.n+=n}
- const root=new Group();root.name='who lives here';place.root.add(root);for(const k of kinds.values())k.herd=await k.table.load({ctx,place,n:k.n});const alone=[];if(Q.get('lone')!=='0')for(const [i,a] of A.lone.entries()){const kind=ALONE[a.kind]||ALONE[here.lone[i%here.lone.length]];if(kind)alone.push(await castLone({ctx,place},(await kind()).default,a,'lone'+(i+1)))}
+ for(const [i,a] of packs.entries()){const id=only&&KINDS[only]?only:a.kind&&KINDS[a.kind]?a.kind:here.packs[i%here.packs.length];if(!kinds.has(id)){const m=await KINDS[id](),t=m.default;kinds.set(id,{table:{...KIND,...t,pace:{...KIND.pace,...t.pace},sight:{...KIND.sight,...t.sight}},n:0})}const k=kinds.get(id),[lo,hi]=k.table.pack?.size||PACK.size,n=cl(+Q.get('many')||a.size||Math.round(lo+(hi-lo)*rnd()),1,12)+(k.table.pack?.late?.many||0);grounds.push({a,k,at:k.n,n});k.n+=n}
+ const root=new Group();root.name='who lives here';place.root.add(root);for(const k of kinds.values())k.herd=await k.table.load({ctx,place,n:k.n});const alone=[];if(Q.get('lone')!=='0')for(const [i,a] of A.lone.entries()){const kind=ALONE[Q.get('one')]||ALONE[a.kind]||ALONE[here.lone[i%here.lone.length]];if(kind)alone.push(await castLone({ctx,place},(await kind()).default,a,'lone'+(i+1)))}
  const chests=Q.get('chests')==='0'?null:await Chests.make({ctx,place,at:A.chest,gold:here.gold});P={A,kinds:[...kinds.values()],grounds,alone,chests};
  stage.enemy={root,radius:.4,height:1.7,clips:[],play(){return 1},update(){},onEvent(){}};stage.real.enemy=true;stage.size=1;stage.closed=true;const s=A.start,at=[s.x,s.z,s.yaw];stage.spots={first:at,again:at};return[...alone.flatMap(a=>a.lamps),...chests?.lamps||[]]}
 export function enter(w){for(const k of P.kinds)k.herd.enter?.(w);for(const a of P.alone){const was=stage.enemy;stage.enemy=a.body;try{a.m.enter?.(w,stage)}finally{stage.enemy=was}}P.chests?.enter(w)}
@@ -18,11 +18,11 @@ class Roam extends Foe{
  constructor(F){super(F);this.max=1;this.words={over:['',''],dead:['The dark closes over you','You wake where you came in. What you did here is done']};this.t=0;this.all=[];this.rest={x:0,y:0,z:0,r:.3,face:0,state:'roam',st:0,dead:false,hp:1};
   const M=this,A=this.arena,h=this.h={x:0,y:0,z:0,vx:0,vz:0,down:false,held:false,fast:false,rolls:false,safe:false,free:true};
   this.land={get t(){return M.t},rnd:()=>Math.random(),hero:h,y:(x,z)=>A.y(x,z),on:(x,z,r)=>A.on(x,z,r),keep:(p,r,w)=>A.keep(p,r,w),line:(a,b,c,d)=>A.line(a,b,c,d,.45),
-   /* the way round is dear: one a picture. undefined: ask again */path:(a,b,c,d)=>M.paths-->0?A.path(a,b,c,d,.45):undefined,sees:(b,g)=>this.sees(b,g),near:b=>M.close(b),
-   turns:{next:0,busy:()=>M.all.reduce((n,b)=>n+(b.lives&&b.striking&&b.hits<[].concat(b.now.hit).length?1:0),0)},
+   /* the way round is dear: one a picture. undefined: ask again */path:(a,b,c,d)=>M.paths-->0?A.path(a,b,c,d,.45):undefined,sees:(b,g)=>this.sees(b,g),/* metres from the water's edge: more than 0 on dry land. Only where the place says it */water:P.A.water,hunted:p=>this.packs.some(k=>k!==p&&k.mode==='hunt'),near:b=>M.close(b),
+   turns:{next:0,land:-9,busy:()=>M.all.reduce((n,b)=>n+(b.lives&&(b.threat||b.due)?1:0),0)},
    shove:(x,z)=>{const p=F.pos,w={x:p.x,z:p.z};p.x+=x;p.z+=z;A.keep(p,F.rule.R0,w)},wound:(x,z,o,B)=>this.wounds(x,z,o,B),note:(k,d)=>F.note(k,d),say:(n,b,e)=>this.say(n,b,e),killed:b=>this.killed(b)};
   for(const k of P.kinds){const H=k.herd;H.M=H.begin?.(F,this)||null;if(H.M&&H.Sound)H.M.voice=this.voice(H.Sound);k.voice=H.M?.voice}
-  let n=0;this.packs=P.grounds.map(({a,k,at,n:many},i)=>{const beasts=Array.from({length:many},(_,j)=>{const b=new Beast(this.land,k.table,'beast'+(++n));b.herd=k.herd;b.voice=k.voice;b.b=k.herd.body(at+j);if(k.herd.size)b.size*=k.herd.size;if(b.b)b.b.size=b.size;this.all.push(b);return b});return new Pack({id:a.id||'pack'+(i+1),area:a,kind:k.table,W:this.land,beasts})});
+  let n=0;this.packs=P.grounds.map(({a,k,at,n:many},i)=>{const beasts=Array.from({length:many},(_,j)=>{const b=new Beast(this.land,k.table,'beast'+(++n));b.herd=k.herd;b.voice=k.voice;b.b=k.herd.body(at+j);if(k.herd.size)b.size*=k.herd.size;if(j>=many-(k.table.pack?.late?.many||0)){b.absent=true;b.b?.hide?.()}if(b.b)b.b.size=b.size;this.all.push(b);return b});if(a.late)a.late=[a.late.position||a.late].map(q=>q.length>2?[q[0],q[2]]:q)[0];return new Pack({id:a.id||'pack'+(i+1),area:a,kind:k.table,W:this.land,beasts})});
   this.alone=P.alone.map(a=>new Lone(this,a));this.chests=P.chests;this.count={packs:this.packs.length,cleared:0,beasts:this.all.length,killed:0,lone:this.alone.length,felled:0,chests:P.A.chest.length,found:0};this.chests?.begin(F,this);/* a kind that brings rules of its own has set it already: the show must find nothing before the place begins (fight-show.js: setLamps) */F.f=undefined}
  // sounds of a creature join the fight's own desk; what he plays goes by way of it, and `at` is where he is if he does not say
  voice(Sound,at=null){const real=this.F.snd,s=new Sound(new Proxy(real.ear,{get:(t,k)=>k==='s'?undefined:Reflect.get(t,k)}));for(const [n,c] of Object.entries(s.list))real.list[n]??=c;s.raw=real.raw;s.list=real.list;for(const k of ['c','buf','out','send','x','z','rx','rz'])Object.defineProperty(s,k,{get:()=>real[k],set(){},configurable:true});s.play=(n,o)=>real.play(n,o);if(at&&s.cue){const cue=s.cue;s.cue=(n,o)=>cue.call(s,n,{at:at(),...o})}return s}
@@ -32,8 +32,8 @@ class Roam extends Foe{
 
  /* ---- whom a blow can meet ---- */
  solid(){return false}reach(){return .3}open(){return false}shove(){}
- targets(){const p=this.pos,L=[];for(const b of this.all)if(b.lives&&b.stands&&hyp(b.x-p.x,b.z-p.z)<SEEN)L.push(b.target);for(const l of this.alone)if(l.dist()<SEEN)L.push(...l.targets());return L}
- who(id){return this.all.find(b=>b.id===id)}
+ targets(){const p=this.pos,L=[];for(const b of this.all)if(b.there&&hyp(b.x-p.x,b.z-p.z)<SEEN)L.push(...b.targets);for(const l of this.alone)if(l.dist()<SEEN)L.push(...l.targets());return L}
+ who(id){const n=String(id).split(':')[0];return this.all.find(b=>b.id===n)}
  lone(id){return this.alone.find(l=>l.has(id))}
  at_(id,a,b){const q=this.who(id);if(q)return a(q);const l=this.lone(id);return l?b(l.M,l.own_(id),l):undefined}
  lives(id){const q=this.who(id);return q?q.lives:this.at_(id,()=>0,(M,n)=>M.lives?M.lives(n):!M.f.dead)??false}
@@ -42,10 +42,10 @@ class Roam extends Foe{
  thaws(id){this.at_(id,q=>q.thaws(),(M,n)=>M.thaws(n))}
  frame(id){return this.at_(id,q=>q.herd.frame?.(q)??null,(M,n)=>M.frame(n))??null}
  // no name: the places of one creature over one health, for whoever strikes each once
- kin(id){if(id===undefined)return this.alone.filter(l=>l.awake).flatMap(l=>(l.M.kin.length?[]:l.M.kin()||[]).map(n=>l.named(n)));return this.at_(id,q=>[q.id],(M,n,l)=>M.kin(n).map(n=>l.named(n)))||[id]}
+ kin(id){if(id===undefined)return this.alone.filter(l=>l.awake).flatMap(l=>(l.M.kin.length?[]:l.M.kin()||[]).map(n=>l.named(n)));return this.at_(id,q=>q.targets.map(g=>g.id),(M,n,l)=>M.kin(n).map(n=>l.named(n)))||[id]}
  reels(id,k){this.at_(id,q=>{if(!q.K.light)q.reels(k)},(M,n)=>M.reels?.(n,k))}
  seized(o){return this.at_(o.name,q=>q.seized(),(M,n)=>M.seized?.({...o,name:n}))??false}
- grips(){const L=[],p=this.pos,g=t=>({id:t.id,name:t.id,x:t.x,y:t.y+t.h*.85,z:t.z,nx:0,ny:1,nz:0,r:Math.min(.6,t.r),head:!!(t.small||t.light)});for(const b of this.all)if(b.lives&&b.stands&&hyp(b.x-p.x,b.z-p.z)<20)L.push(g(b.target));for(const l of this.alone)if(l.dist()<20)L.push(...l.M.grips?l.M.grips().map(q=>({...q,name:l.named(q.name)})):l.targets().map(g));return L}
+ grips(){const L=[],p=this.pos,g=t=>({id:t.id,name:t.id,x:t.x,y:t.y+t.h*.85,z:t.z,nx:0,ny:1,nz:0,r:Math.min(.6,t.r),head:!!(t.small||t.light)});for(const b of this.all)if(b.there&&hyp(b.x-p.x,b.z-p.z)<20)L.push(g(b.target));for(const l of this.alone)if(l.dist()<20)L.push(...l.M.grips?l.M.grips().map(q=>({...q,name:l.named(q.name)})):l.targets().map(g));return L}
  mired(t){for(const l of this.alone)if(l.dist()<12)l.M.mired?.(t)}
  /* only bones come apart; anyone else just dies of it */kill(q,h){if(!q?.K)return null;if(q.K.bony)return q.herd.M.ends(q,h);q.dies({way:h?.way||[0,1]});return null}
  chips(x,y,z,...a){let b=null,d=2.2;for(const q of this.all){const e=hyp(q.x-x,q.z-z);if(e<d){d=e;b=q}}b?.K.own?.chips?.(b,x,y,z,...a)}
@@ -60,8 +60,8 @@ class Roam extends Foe{
  wounds(x,z,o,A){const F=this.F,H=globalThis.ARMS?.hands;if(A.graze&&(F.state==='slash'||F.state==='skill')&&F.hp>o.dmg&&!F.over&&!F.fallen&&!H?.turns?.([x,z],F.st,F.face)){if(F.safe>0)return false;F.hp-=o.dmg;F.safe=A.graze;F.fx.wound(F.pos,[x,z],false);F.fx.stun=.35;F.fx.dark=.25;F.snd.wound();F.note('hit',{id:o.from,hp:F.hp,graze:true});return true}const r=F.wound(x,z,o);if(r)F.note('hit',{id:o.from,hp:F.hp});return r}
  // may that one see him: nothing higher than its eyes between them
  sees(b,g){const A=this.arena,dx=g.x-b.x,dz=g.z-b.z,l=hyp(dx,dz),n=Math.ceil(l/.6),a=b.y+b.K.h*b.size*.9,c=g.y+1.5;for(let i=1;i<n;i++){const k=i/n;if(A.top(b.x+dx*k,b.z+dz*k)>a+(c-a)*k+.15&&!A.on(b.x+dx*k,b.z+dz*k))return false}return true}
- close(b){const L=[];for(const o of this.all)if(o!==b&&o.stands&&Math.abs(o.x-b.x)<2.4&&Math.abs(o.z-b.z)<2.4)L.push(o);return L}
- killed(b){this.count.killed++;this.F.note('left',{pack:b.pack.id,left:b.pack.live.length,killed:this.count.killed})}
+ close(b){const L=[];for(const o of this.all)if(o!==b&&o.stands&&!o.absent&&!o.winged&&Math.abs(o.x-b.x)<2.4&&Math.abs(o.z-b.z)<2.4)L.push(o);return L}
+ killed(b){this.count.killed++;b.pack.died(b);this.F.note('left',{pack:b.pack.id,left:b.pack.live.length,killed:this.count.killed})}
  fell(l){this.count.felled++;this.hud.caption(l.kind.name,'It will not get up again',4)}
  say(name,b,e={}){if(name==='cleared')this.count.cleared++;const h=b?.K.own?.hears;if(!h)return;if(typeof h==='function')return h(name,b,e,b.voice||this.snd);if(h[name])b.voice?.hear?.(h[name],{id:b.id,x:b.x,z:b.z,...e})}
 
@@ -70,6 +70,10 @@ class Roam extends Foe{
   for(const k of this.packs)k.step(dt);let awake=0;for(const b of this.all){const far=hyp(b.x-p.x,b.z-p.z);if(b.tick(dt,far))awake++;if(far<2.5&&!b.lies)b.pushed(dt)}this.ticked=awake;
   if(this.all.some(b=>b.done)&&dt>0)this.all=this.all.filter(b=>!b.done);for(const k of P.kinds)k.herd.step?.(dt,raw,this.all.filter(b=>b.herd===k.herd));
   for(const l of this.alone)l.step(dt,raw);this.bar()}
+ // is anybody after him
+ get hunted(){return this.packs.some(k=>k.mode==='hunt')||this.alone.some(l=>l.mode==='fight'&&!l.dead)}
+ // a very large one may ask for the farther view (camera.js: BIG) as long as he fights: in and out within two seconds, and what the player has turned the wheel to stays on top of it
+ view(dt){const g=this.F.rig.g,want=this.alone.some(l=>l.kind.view==='far'&&(l.mode==='fight'&&!l.dead||l.dead&&l.M.f.st<3))?1:0;if(want===(this.near_??0)&&this.eye===undefined)return;this.near_=want;const k0=this.eye??0,k=this.eye=cl(k0+Math.sign(want-k0)*dt/1.8),e=x=>x*x*(3-2*x);this.room??=Math.max(0,BIG.dist-g.dist);const d=(e(k)-e(k0))*this.room;g.dist+=d;this.F.rig.gd+=d;this.F.rig.gdT+=d;if(k===0)this.eye=undefined}
  // the bar on the glass is that of the one he has to do with: awake, and the nearest
  bar(){let b=null;for(const l of this.alone)if(l.shown()&&(!b||l.dist()<b.dist()))b=l;if(b!==this.shows){this.shows=b;if(b){this.name??=this.hud.foe.querySelector('b');this.name.textContent=b.kind.name;const h=this.hud.b.foe;h[2]=h[3]=b.M.f.hp/b.M.max}}const f=this.rest;if(b){this.max=b.M.max;f.hp=Math.max(0,b.M.f.hp);f.x=b.M.f.x;f.y=b.M.f.y;f.z=b.M.f.z}else f.hp=this.max}
  shown(){return!!this.shows}
@@ -77,9 +81,9 @@ class Roam extends Foe{
  /* ---- asked by the show ---- */
  attach(X){for(const l of this.alone)l.attach(X)}
  clear(){for(const l of this.alone)l.M.clear()}
- show(raw,dt){const p=this.pos;let n=0;for(const l of this.alone)if(l.dist()<34&&!l.M.iced&&(l.mode!=='sleep'||l.dead)){l.M.show(raw,dt);n++}/* nobody warns any more: the marks on the ground are gone */if(!n&&this.shown_){this.fx.mark(null);this.fx.tell?.(null)}this.shown_=n;for(const k of P.kinds)k.herd.show?.(raw,dt,p)}
+ show(raw,dt){this.view(raw);const p=this.pos;let n=0;for(const l of this.alone)if(l.dist()<34&&!l.M.iced&&(l.mode!=='sleep'||l.dead)){l.M.show(raw,dt);n++}/* nobody warns any more: the marks on the ground are gone */if(!n&&this.shown_){this.fx.mark(null);this.fx.tell?.(null)}this.shown_=n;for(const k of P.kinds)k.herd.show?.(raw,dt,p)}
  crown(){return this.shows?this.shows.M.crown():super.crown()}
- bulk(){const p=this.pos,L=[];for(const b of this.all)if(b.lives&&hyp(b.x-p.x,b.z-p.z)<7)L.push({x:b.x,y:b.y,z:b.z,r:b.K.r,h:b.K.h*b.size});const l=this.alone.find(l=>l.dist()<9&&!l.dead);if(l)L.push(...l.M.bulk().parts);return{parts:L,alive:L.length>0}}
+ bulk(){const p=this.pos,L=[];for(const b of this.all)if(b.lives&&!b.absent&&hyp(b.x-p.x,b.z-p.z)<7)L.push({x:b.x,y:b.y+b.high,z:b.z,r:b.K.r,h:b.K.h*b.size});const l=this.alone.find(l=>l.dist()<9&&!l.dead);if(l)L.push(...l.M.bulk().parts);return{parts:L,alive:L.length>0}}
  lamps(k){return!this.F.fx?[]:this.alone.flatMap(l=>l.M.lamps(k))}
 }
 // one who can come apart into bones is asked for by name (unique/hook.js, fate-execute.js): only a place where such live has these
