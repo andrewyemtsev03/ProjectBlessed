@@ -63,3 +63,11 @@ What lies on the ground in each place stands in `LIES` (snow, sand, water, how m
 `game/vista/gpu/wgsl/torch-fire.wgsl` holds what every fire of the torch shares: `day()`, the ramp `torchlight()`, the soot rim `husk()` with `HUSK`, and `DAYSMOKE`. Used by the Ember step (`ember-fire`), the six specials (`chain-gas-fire`), the thrown fire (`pair-fire`; the Cinder Maw's gas is left out of it by `maw()`) and whoever burns (`pair-burn`). A new torch fire starts there.
 
 By day a high gain on the noise makes cream-coloured lumps: keep it low, hold the dense heart back, let the rim be dark. `tools/vista/fight/torch-look.mjs` plays every torch move with the clock held (stills, `--film`, `--cost`).
+
+On the Lost Shore (the brightest place):
+
+- `flame.wgsl`: by day the flame in his hand is a tall tongue also when he stands (`STANDS`, `sunlit()`), with sooty tips and heat shimmer (`Torch.swims` in `gpu/fire.js`). By night nothing changed.
+- `js/fire-wet.js`: `wet()`, `level()`, `sprays()`, `hiss()`. Fire that meets water goes through these: steam (`grain.wgsl`, puff kind .15), drops, no soot and no coals below the water line. A place without `depth` is never wet.
+- Whoever burns: `pair-fx.js` looks only at the skin of the one who burns (`b.root`). Before, among many beasts, it found nothing and put the flames in the air beside him. No single flame on a great beast is taller than about 0.95 m (1.35 m for a moment when a bite flares it); larger, it reads as a leaf.
+- The tan disc over gun-then-torch on the Court was the hero's own footfall: `Air.kick` (`court-air.js`) laid all its dust on one point at lunge speed. A dying Court wheel still throws its own large dust (`fight-pack.js`, `weather.burst`).
+- `tools/vista/fight/shore-fire.mjs` plays any torch move at any spot of any place, stills or `--film`.
