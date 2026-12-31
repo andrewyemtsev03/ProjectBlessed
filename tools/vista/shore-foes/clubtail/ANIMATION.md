@@ -21,10 +21,10 @@
 - Slide of a planted sole in one whole stance: walk 0.7 to 0.8 cm on average, 1.6 at most; turning on the spot at 1.1 rad/s 1.0 on average, 5.4 at most; winding up and sweeping 1.7 on average, 4.1 at most.
 - Lowest in the sand: lying 6 cm (spikes, club), dying 7 cm (a leg), drinking 8 cm (the beak, in water).
 - Sweep: the club is within 0.01 rad of the table's angle as far as 1.25 rad from straight behind. It reaches 1.58 rad where it begins and 1.29 where it ends. Tip 6.06 m out.
-- Hammer: down at .12 s; within 0.2 m of its spot up to 6.8 m away, 0.6 m at 7.05 m far to the side.
+- Hammer: down at .12 s, within 0.02 m of its mark wherever he stands (roam/reach.mjs), also one after another, and it does not move while stuck. If the mark is farther than the tail is long, the haunches come after it (`give`); if it is nearer, the tail stands in a bow.
 - Circle: straight behind it from .1 s on, tip 5.9 to 6.0 m. Warning: on the sand at .55 and 1.25 s.
 - `jumps` FAILS on purpose at 14 m/s: a fall cut off in the air by hunkering still changes a knee's speed by 15.8 m/s (a footfall is 11). The fight never cuts a fall that way.
 - Script 0.15 to 0.3 ms a picture.
 
 ## Tools
-`draw.mjs` poses in grey in seconds; `measure.mjs [feet|blows|ground|jumps]`; `film.mjs --scene life|attacks` in the real game (set.js, scenes.js); `motion.mjs [overlap|loops|mirror|still]` when each part moves, whether rounds repeat, left against right, how long it is dead still; `film.mjs --scene compare --old <folder with the three older files>` two of them side by side; `cost.mjs --tier Medium|High` (raise the BENCH flag first).
+`draw.mjs` poses in grey in seconds; `measure.mjs [feet|blows|ground|jumps]`; `film.mjs --scene life|attacks` in the real game (set.js, scenes.js); `motion.mjs [overlap|loops|mirror|still]` when each part moves, whether rounds repeat, left against right, how long it is dead still; `film.mjs --scene compare --old <folder with the three older files>` two of them side by side; `under.mjs out.jpg` he stands behind it, from the game's camera; `cost.mjs --tier Medium|High` (raise the BENCH flag first).

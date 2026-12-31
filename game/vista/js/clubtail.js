@@ -21,7 +21,7 @@
 //  its eyes             see to themselves (b.blink, b.lid): it blinks awake, narrows them drinking and under a blow, shuts them hunkered and dead
 import {loadFoe,SIZE} from '../assets/shore/foes/body.js';import {CLIPS,OVER} from './clubtail-clips.js';import {Pose,probe} from './clubtail-pose.js';export {CLIPS};
 const FAR=34/* metres from the camera: beyond, the form with fewer triangles */,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));let many=0;
-export async function createClubtail({assets,seed=++many}={}){return new ClubtailBody(await loadFoe({assets,kind:'clubtail'}),seed)}
+export async function createClubtail({assets,seed=++many}={}){return new ClubtailBody(await loadFoe({assets,kind:'clubtail',feel:{see:'foe'}/* he stands behind it and under it: it opens round him */}),seed)}
 export const create=createClubtail;
 export class ClubtailBody{
  constructor(b,seed=1){this.b=b;this.root=b.root;this.bones=b.bones;this.points=b.points;this.mesh=b.mesh;this.meshes=b.meshes;this.bend=b.bend;this.length=9.1*(SIZE.clubtail??1);this.height=2.8*(SIZE.clubtail??1);this.clips=[...Object.keys(CLIPS),...Object.keys(OVER)];const p=this.pose=new Pose(b.bones,probe(b.bend,Object.keys(b.bones)),seed);p.quick=.96+.08*p.rnd();this.fn=[];p.say=(n,d)=>{for(const f of this.fn)f(n,d)};this.first=true;this.at={club:[0,0,0],head:[0,0,0],body:[0,0,0],haunch:[0,0,0],tail:[0,0,0]};this.awake=p.rnd()*60;this.shut=0;this.sore=0;this.lain=0;this.update(0)}
