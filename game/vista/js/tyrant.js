@@ -26,7 +26,7 @@
 //
 // WHERE THE ROOT GOES. Any speed goes; walk is made for 2.1 m/s (a stride of 1.8 s), run for 11 (.62 s). Turn it on the spot with turn_l at 1.7 rad/s and turn_r at .9; feet step with it, in any other clip as well.
 //   Four clips want the root moved: travel(name,seconds) tells how far by then, metres on the way it looks: plough 3.3 (it drives forward), plough_rest .9 (it slides on), run_rest 4.6 (it brakes from 11 m/s), die 2.3 (two last steps). All others are made in their place: bite reaches forward and slam throws itself to the right over feet that stand.
-//   tail_wind_l bows the tail to its LEFT, and tail_l sweeps from there through behind it to its right; _r the other way. stamp_l is the left foot.
+//   tail_wind_l bows the tail to its RIGHT, and tail_l sweeps from there through behind it to its left; _r the other way: so the rules have it (side 1 is _l; their danger, the marks on the ground and guide.tail begin on its right). stamp_l is the left foot.
 //   ground: set r.ground=(x,z)=>height, or its feet and its dead body take the root's height for all of it.
 // HOW BIG. SIZE.tyrant in assets/shore/foes/body.js (not there: 1, that is 12.0 m), and nowhere else: strides, footfalls, travel() and zones follow it.
 import {SIZE,loadFoe} from '../assets/shore/foes/body.js';import {CLIPS,goes} from './tyrant-clips.js';import {Pose} from './tyrant-pose.js';export {CLIPS};
@@ -35,7 +35,7 @@ export const travel=(n,t)=>goes(n,t)*(SIZE.tyrant??1);
 let many=0;
 // the body js/fight-great.js asks for: the same animal behind the rules' root (js/tyrant-great.js)
 export const createTyrant=async o=>(await import('./tyrant-great.js')).createTyrant(o);
-export async function create({assets,seed=++many}={}){return new Tyrant(await loadFoe({assets,kind:'tyrant'}),{seed})}
+export async function create({assets,seed=++many}={}){return new Tyrant(await loadFoe({assets,kind:'tyrant',feel:{see:'foe'}/* he stands under it: it opens round him */}),{seed})}
 export class Tyrant{
  constructor(b,{seed=1}={}){this.b=b;this.root=b.root;this.bones=b.bones;this.points=b.points;this.mesh=b.mesh;this.meshes=b.meshes;this.bend=b.bend;const z=this.z=b.size??1,rest={};for(const n in b.bones){const p=b.bones[n].position;rest[n]=[p.x/z,p.y/z,p.z/z]}const p=this.pose=new Pose(rest,seed);p.s=z;this.fn=[];p.say=(n,d)=>{for(const f of this.fn)f(n,d)};this.first=true;this.cam=null;this.shut=0;this.sees=seed*1.7;this.sore=0;this.radius=1.3*z;this.height=4.4*z;this.at={head:[0,0,0],body:[0,0,0],jaws:[0,0,0],tail:[0,0,0]};const Z=(r,h)=>({x:0,y:0,z:0,r:r*z,h:h*z,on:true});this.zones={legL:Z(.75,2.4),legR:Z(.75,2.4),flank:Z(.8,2.4),head:Z(.9,1.8),tail:Z(.7,2.4)};this.put_=Object.entries(p.L).filter(([n])=>!/^(root|Breath|LeftEye|RightEye|LeftLid|RightLid)$/.test(n)).map(([n,q])=>[b.bones[n],q])}
  set ground(f){this.pose.ground=f}get ground(){return this.pose.ground}

@@ -23,7 +23,7 @@ window.SCENES={
    a.go(function*(){yield*a.wait(.7);me.hits=true;/* 0.7 bite: he is caught by it; 3.1 the same from the side; then the other way, and he rolls */yield*a.does('bite_wind');yield*a.wait(.2);/* then the same from the side, twice running, and he rolls */cut(-4,-2,70,5.6,1.0);me.m='bite2';yield*a.wait(.5);yield*(function*(){a.play('bite_wind');const e=YARD.t+1.16;while(YARD.t<e-1e-6)yield;a.play('bite_again');for(const s of [.55,.30,.16,1.2]){const f=YARD.t+s;while(YARD.t<f-1e-6){a.face=s===.55?a.to(H().x,H().z):null;yield}}a.face=null})();yield*a.wait(.4);
      me.m='plough';me.t=YARD.t;cut(-8,-3,75,8.2,0);yield*a.wait(.5);yield*a.does('plough_wind');yield*a.wait(.5);
      me.m='stamp';me.t=YARD.t;me.hits=true;cut(0,0,40,.4,-1.5);yield*a.wait(.6);yield*a.does('stamp_wind_r',{still:true});h.to=by(3,-5);yield*a.wait(.7);
-     me.m='tail';me.t=YARD.t;cut(0,0,-40,-6.6,2.6);yield*a.wait(.5);yield*a.does('tail_wind_l',{still:true});yield*a.wait(.35);me.m='tail2';yield*a.does('tail_wind_r',{still:true});yield*a.wait(.3);
+     me.m='tail';me.t=YARD.t;cut(0,0,-40,-6.6,2.6);yield*a.wait(.5);yield*a.does('tail_wind_r',{still:true});yield*a.wait(.35);me.m='tail2';yield*a.does('tail_wind_l',{still:true});yield*a.wait(.3);
      me.m='run';me.t=YARD.t;cut(-13,1,85,13.5,0);yield*a.wait(.4);a.play('run_wind');a.face=a.to(H().x,H().z);yield*a.wait(.85);a.face=null;yield*a.wait(.45);yield*a.runs(1.35);a.v=0;a.play('run_rest');a.carry={n:'run_rest',b:YARD.t,g:0};yield*a.wait(1.5);a.carry=null;yield*a.wait(.3);
      me.m='slam';me.t=YARD.t;cut(0,0,20,1.0,-5.0);yield*a.wait(.5);yield*a.does('slam_wind',{still:true});yield*a.wait(.6);
      me.m='roar';me.t=YARD.t;cut(-4,-2,60,8.5,.6);yield*a.wait(.4);yield*a.does('roar');yield*a.wait(.4);

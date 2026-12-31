@@ -9,7 +9,7 @@ export async function createTyrant({assets,seed}={}){return new Great(await crea
 export class Great{
  constructor(r){this.r=r;const b=r.b,z=r.z;this.root=new THREE.Group();this.root.name='tyrant';this.root.add(r.root);this.here=r.here={position:new THREE.Vector3(),rotation:{y:0}};this.way=new Way(z);
   for(const k of ['bones','points','mesh','meshes','bend'])this[k]=r[k];this.length=REACH*z;this.height=r.height;this.radius=r.radius;this.clips=Object.keys(CLIPS);this.at={head:[0,0,0],flank:[0,0,0],leg_l:[0,0,0],leg_r:[0,0,0],tail:[0,0,0]};this.fn=[];this.name='';this.g={};this.fresh=true;this.crashed=false;void b;
-  r.on((n,d)=>{if(n==='step')this.say('foot_down',{x:d.x,z:d.z,v:d.v,foot:d.foot});else if(!MINE.has(n))this.say(n,{x:d.x,z:d.z,v:1})})}
+  r.on((n,d)=>{if(n==='step')this.say('foot_down',{x:d.x,z:d.z,v:d.v,foot:d.foot});else if(n==='strike'&&d.clip==='bite')this.say('snap',{x:d.x,z:d.z,v:1});else if(!MINE.has(n)){this.say(n,{x:d.x,z:d.z,v:1});if(/^nostrils/.test(n)&&r.clip==='sniff')this.say('sniff',{x:d.x,z:d.z,v:.8})}})}
  say(n,d){for(const f of this.fn)f(n,d)}onEvent(f){this.fn.push(f)}
  set ground(f){this.floor=f;this.r.ground=f}get ground(){return this.floor}
  set cam(c){this.r.cam=c}
@@ -28,7 +28,9 @@ export class Great{
   const s=Math.sin(a),c=Math.cos(a),dx=w.x-P.x,dz=w.z-P.z,I=r.root;I.position.set(dx*c-dz*s,y-P.y,dx*s+dz*c);I.rotation.y=w.yaw-a;this.root.updateMatrixWorld(true);
   const quiet=n==='sleep'||n==='die';if(g.to&&!quiet)r.lookAt(g.to.x,P.y+1.3,g.to.z);else r.lookAt(null);r.pose.aim=g.at?[g.at.x,g.at.z]:null;
   /* it goes on sniffing as long as he stays where it cannot see him */if(this.loops&&r.clip==='idle'&&r.time>1.1)r.play(this.name);
-  r.update(dt);const Z=r.zones,A=this.at,put=(o,q)=>{o[0]=q.x;o[1]=q.y;o[2]=q.z};put(A.head,Z.head);put(A.flank,Z.flank);put(A.leg_l,Z.legL);put(A.leg_r,Z.legR);put(A.tail,Z.tail)}
+  r.update(dt);const Z=r.zones,A=this.at,put=(o,q)=>{o[0]=q.x;o[1]=q.y;o[2]=q.z};put(A.head,Z.head);put(A.flank,Z.flank);put(A.leg_l,Z.legL);put(A.leg_r,Z.legR);put(A.tail,Z.tail);this.heard(dt)}
+ // what is heard of it while it does nothing (js/tyrant-snd.js): the air as its ribs really move, a growl when it growls. In a blow and in dying the fight has its own
+ heard(dt){const L=this.r.pose.life,n=this.r.clip,c=Math.cos(L.air),was=this.air_;this.air_=c;const h=this.r.at.jaws,on=dt>0&&!this.fresh&&n!=='die';if(on&&was>0&&c<=0){if(n==='sleep')this.say('sleep',{x:h[0],z:h[2],v:.8});else if(/^(idle|walk|turn_|dazed|held|bite_rest|plough_rest|stamp_rest|tail_rest|run_rest|slam_rest)/.test(n))this.say('breath',{x:h[0],z:h[2],v:Math.min(1,.25+.75*L.ex)})}const a=L.act?.n;if(on&&a==='growl'&&this.act_!==a)this.say('growl',{x:h[0],z:h[2],v:.8});this.act_=a}
  // may it stand there: ground, and no step
  free(x,z){const F=this.floor;if(!F)return true;const y=F(x,z);return y!==null&&y!==undefined&&Math.abs(y-this.root.position.y)<.9}
  still(){this.root.updateMatrixWorld(true);this.r.still()}
