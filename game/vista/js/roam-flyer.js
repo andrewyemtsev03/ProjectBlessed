@@ -200,7 +200,7 @@ class Herd{
  // steel in flesh: dark, little, and gone at once
  bleeds(p,way,k){const g=this.F.fx?.g;if(!g||!p||this.F.fx.hits/* gpu/hit-fx.js */)return;for(let i=0;i<16*k;i++){const v=1+4*R();g.bit(p[0]+pn()*.06,p[1]+pn()*.08,p[2]+pn()*.06,way[0]*v+pn()*1.2,.3+2.2*R(),way[1]*v+pn()*1.2,.25+.3*R(),.005+.007*R(),2.6,1)}}
  told(n,q,e,v){if(n==='calls'){if(q?.b){q.b.calls=true;/* the sound comes when its beak is open: tells */this.call={q,t:.9}}return}if(n==='steps')return;
-  if(n==='struck'&&e.b){const P=e.b.push,w=P?.way||e.b.way||[0,1];if(!e.iced&&!q.iced)this.bleeds(e.p||e.b.p,w,e.dies?1:.7);if(!e.dies)q.b.r.hit(w[0],w[1],cl(.5+(P?.metres||0)*.3,.5,1.5))}
+  if(n==='struck'&&e.b){const P=e.b.push,w=P?.way||e.b.way||[0,1];if(!e.iced&&!q.iced)this.bleeds(e.p||e.b.p,w,e.dies?1:.7);const m=P?.metres||0;if(!e.dies)q.b.r.hit(w[0],w[1],cl(.5+m*.3,.5,1.5));else q.b.r.dies(w[0],w[1],e.b.burnt?0:m)}
   hears(n,q,e,v)}
 
  /* ---- how one ends ---- */
@@ -218,7 +218,7 @@ class Herd{
  step(dt,raw,beasts){this.t+=dt;this.beasts=beasts;const A=globalThis.ARMS,F=this.F;if(!this.packs)this.meets();if(this.call&&(this.call.t-=dt)<=0){/* it was struck before it could */this.call=null}
   for(const p of this.packs)if(p.mode==='calm'){if(p.few_)this.last(p,dt);this.calm(p,dt)}else if(p.mode==='hunt')this.hunt(p,dt);else if(this.last(p,dt),1)for(const q of p.live)if(!q.perch_)this.climbs(q,3,dt);
   if(dt>0){const L=beasts.filter(q=>q.lives);if(this.air_)for(const q of L)this.keeps(q,dt);this.apart(L,dt)}
-  this.shades(beasts,dt);for(const q of beasts){if(q.lives){/* whom Fate has is held by the rules, and yet it feels the blow */const f=q.iced&&A?.fate?.held?.get(q.id);if(f&&!F.frost?.holds(q.id)){if(!q.doom){q.doom=.14;const w=f.b?.way||[0,1];q.b.r.hit(w[0],w[1],1.5)}if(q.doom>0&&raw>0){q.doom-=raw;q.b.step(raw)}}else q.doom=0;continue}
+  this.shades(beasts,dt);for(const q of beasts){if(q.lives){if(q.iced){if(F.frost?.holds(q.id))q.cold_=true}else if(q.cold_){q.cold_=false;q.b.r.thaws()}/* whom Fate has is held by the rules, and yet it feels the blow */const f=q.iced&&A?.fate?.held?.get(q.id);if(f&&!F.frost?.holds(q.id)){if(!q.doom){q.doom=.14;const w=f.b?.way||[0,1];q.b.r.hit(w[0],w[1],1.5)}if(q.doom>0&&raw>0){q.doom-=raw;q.b.step(raw)}}else q.doom=0;continue}
    if(q.fled){if(!q.done)this.fleeing(q,dt);continue}if(q.broke?.ice){this.bursts(q,raw);continue}if(q.done)continue;/* on the ground it stays there: it slides, and the slope does not lift it */if(q.fly?.on)q.fly.up=0;const was=q.state;q.lain(dt);if(was==='fly'&&q.state==='dead')q.t=-(q.rot||0)}
   this.voice?.calm(beasts,dt)}
 }

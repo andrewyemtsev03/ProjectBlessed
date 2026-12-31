@@ -27,6 +27,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | die_fire4.mp3 | fight/serpent/die_fire0, fs_527844, jv_horsesnort2 |
 | last0.mp3 | fight/serpent/last0, fs_437933, jv_boarfight |
 | last1.mp3 | fight/serpent/last0, fs_527844, jv_boarfight |
+| last2.mp3 | fight/serpent/last0, jv_boarfight |
 
 | recording | title, author, licence |
 |---|---|

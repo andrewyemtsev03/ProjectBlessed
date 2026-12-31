@@ -201,6 +201,49 @@ def cdie(i, rng):
     """the last of the Club-tail: the moan sinks and breaks; then breath alone, long; and once more, less"""
     T = 2.9; a = COW[(0, 4, 3, 6, 1, 7, 8, 2)[i]]; r = (.72, .64, .82, .62, .66, .76, .64, .68)[i]; L = min(1.55, a[2]/r); m = sinks(meat(say_(a, L, r, 45, 6000, 4), 5, 600), (1.02, 1.12, .92, .74)); q = NOSE[(3, 8, 6, 0, 3, 8, 6, 2)[i]]; L2 = min(1.2, q[2]/.55)
     return cutto(add((shape(m, [(0, -8), (.1, 0), (.7, -4), (1.3, -14), (1.9, -30)]), 0, 0), (shape(say_(COW[(i*3+1) % 10], .8, .6, 45, 1500), [(0, -6), (.15, 0), (.8, -24)]), .01, -10), (say_(PUSH[(i*2) % 10], .5, .6, 60, 3000), 0, -4), (shape(say_(q, L2, .55, 110, 4500), [(0, -8), (.15, 0), (L2, -20)]), 1.05+.06*(i % 4), -5), (shape(say_(SPIT[i % 6], .7, .6, 130, 3500), [(0, -4), (.1, 0), (.7, -20)]), 1.25+.1*(i % 3), -13), (shape(say_(NOSE[(i*3+2) % 10], .8, .52, 110, 3000), [(0, -10), (.12, 0), (.8, -22)]), 2.12+.05*(i % 3), -14)), T, .008, .5)
+# What both great beasts do besides warning, roaring and dying. Astra: fluttering lips, gobbling, bubbling and small coughs are comic or small; deep pressed breath and a rough, broken throat are large. Every take is one gesture of one animal: lions and an angry tiger for the Tyrant, cattle, a boar and a horse for the Club-tail
+def lone(q, T, e, rng, at=(), open_=0, shake=0, sharp=1, hi=8000, lo=45, g=5, f=700):
+    """q: recording, second, length, speed (or speeds: how it sinks). e: its loudness over T. open_: the mouth is open (chest down by so many dB), shake: how torn the throat is, sharp: it is there on the blow"""
+    k, a, L, v = q; v = v if isinstance(v, tuple) else (v, v); x = sinks(one_((k, a, L), 1., lo, hi, 9., g, f), v); x = mouth(x, open_) if open_ else x
+    if sharp: s = env50(x); x = x[max(0, int(np.argmax(s > .35*s.max()))-int(.02*SR)):]
+    x = x[:int(T*SR)]; T = len(x)/SR; x = x*rough(len(x), rng, 12, 27, shake) if shake else x
+    return cutto(fails(shape(x, e(T)), rng, at, 9) if at else shape(x, e(T)), T, .006 if sharp else .05, .3*min(1, T))
+BLOW = lambda T: [(0, -2), (.04, 0), (T*.45, -3), (T, -24)]
+SLOW = lambda T: [(0, -14), (T*.3, -1), (T*.45, 0), (T, -26)]
+TIG = 'fs_439280'
+TPAIN = [('jv_lionclose', .4, .74, (.7, .6)), (TIG, 33.8, .44, (.58, .48)), ('jv_lionroar3', 9.99, .66, (.66, .56)), (TIG, 9.12, .46, (.6, .5)), (TIG, 15.46, .56, (.68, .58)), ('jv_lionclose', 3.9, .75, (.72, .6)), ('jv_lionclose', 7.88, .75, (.74, .62)), (TIG, 52.6, .46, (.6, .5)), (TIG, 59.53, .48, (.62, .54)), (TIG, 1.61, .56, (.7, .58)), ('jv_lionroar1', 12.6, .75, (.74, .6)), ('jv_liongrowl', 19.17, .6, (.72, .6))]
+def tpain(i, rng):
+    """steel has reached him: it is knocked out of his throat, short, torn, before he can shape it"""; return lone(TPAIN[i], (.78, .72, .86)[i % 3], BLOW, rng, open_=3, shake=6 if TPAIN[i][0] == TIG else 3)
+TGRUNT = [(TIG, 7.21, .34, .62), (TIG, 10.11, .46, .72), (TIG, 18.71, .36, .64), (TIG, 24.76, .36, .64), (TIG, 39.35, .45, .74), (TIG, 40.97, .44, .74), (TIG, 49.68, .5, .76), (TIG, 36.15, .5, .78)]
+def tgrunt(i, rng):
+    """the weight comes down and presses a grunt out of him"""; return lone(TGRUNT[i], (.5, .56, .46)[i % 3], BLOW, rng, shake=5)
+TLUNGE = [(TIG, 31.83, .9, (.86, .74)), (TIG, 29.31, .9, (.86, .74)), (TIG, 44.74, .9, (.84, .72)), (TIG, 36.15, .9, (.88, .74)), (TIG, 63.35, .9, (.84, .74)), (TIG, 34.31, 1., (.9, .76)), (TIG, 53.04, 1., (.88, .74))]
+def tlunge(i, rng):
+    """he throws himself forward: everything in his lungs goes out through a tight throat"""; return lone(TLUNGE[i], (.9, .95)[i % 2], lambda T: [(0, -5), (.1, 0), (T*.5, -2), (T, -24)], rng, open_=3, shake=5)
+TBREATH = [('jv_lionclose', 2.24, .68, .5), (TIG, 4.0, .95, .56), ('jv_lionroar3', 2.42, 1.13, .6), (TIG, 63.35, 1.2, .66), (TIG, 30.75, .92, .52), (TIG, 61.8, 1.02, .56), ('jv_lionclose', 6.29, .5, .42), (TIG, 56.4, 1.3, .7)]
+def tbreath(i, rng):
+    """he breathes: slow, out of the depth of him, a little rough at the edge"""; return lone(TBREATH[i], (1.8, 2.05, 1.65)[i % 3], SLOW, rng, sharp=0, hi=5000, g=6)
+TIN = [('jv_lionroar3', 1.93, .47, (.56, .64)), ('jv_lionclose', 10.8, .5, (.6, .68)), ('jv_lionroar3', 10.86, .52, (.62, .7)), ('jv_lionclose', 5.69, .54, (.64, .74)), (TIG, 4.0, .95, (1.1, 1.3)), (TIG, 1.61, .56, (.68, .78))]
+def tinhale(i, rng):
+    """before the roar he drags the air in, through a throat that is already tight"""; return lone(TIN[i], .76, lambda T: [(0, -16), (T*.5, -5), (T*.85, 0), (T, -16)], rng, sharp=0, shake=4)
+TSTAG = [(TIG, 47.04, 1.05, (.8, .66)), (TIG, 16.5, 1.1, (.86, .7)), ('jv_lionclose', 3.64, 1.1, (.84, .68)), (TIG, 42.49, 1.1, (.84, .68)), (TIG, 21.96, 1.12, (.86, .7)), (TIG, 19.06, 1.1, (.84, .66))]
+def tstag(i, rng):
+    """he is shaken: his breath is knocked out, and it goes out of him unevenly"""; return lone(TSTAG[i], 1.4, lambda T: [(0, -3), (.05, 0), (T*.4, -4), (T, -26)], rng, (.55, .95), open_=2, shake=6)
+TDAZE = [('jv_lionclose', 5.2, 1.08, .56), ('jv_lionroar3', 1.93, 1.62, .84), (TIG, 9.12, 1.48, .78), ('jv_lionclose', 1.23, 1.7, .88), (TIG, 1.61, 1.8, .92), (TIG, 39.3, 2.1, 1.05)]
+def tdaze(i, rng):
+    """he does not know where he is: breath that comes when it comes, each another length"""; return lone(TDAZE[i], 1.95, lambda T: [(0, -5), (.2, 0), (T*.6, -3), (T, -24)], rng, sharp=0, hi=6000, shake=3)
+TDIE = [(TIG, 42.49, 2.1, (.86, .68, .54, .44)), (TIG, 56.4, 2.02, (.84, .66, .52, .42)), (TIG, 19.06, 1.5, (.7, .5, .4, .32)), (TIG, 53.04, 1.95, (.84, .64, .5, .4)), (TIG, 63.35, 1.7, (.78, .56, .44, .36)), (TIG, 29.3, 1.25, (.62, .42, .33, .27)), ('jv_lionclose', 3.64, 1.5, (.72, .5, .38, .3)), (TIG, 34.31, 1.6, (.74, .54, .42, .34)), (TIG, 16.5, 1.42, (.68, .5, .4, .32)), (TIG, 36.15, 1.38, (.68, .48, .38, .31))]
+def tdie(i, rng):
+    """the last of him: the throat gives way, what is left in those lungs goes out through it, lower and slower, it catches, and at the end nobody pushes any more"""; return lone(TDIE[i], 3.5, lambda T: [(0, -3), (.06, 0), (.9, -3), (1.8, -10), (2.7, -20), (T, -38)], rng, (1.25+.1*(i % 3), 1.95, 2.55), open_=2, shake=6, hi=7000)
+CPAIN = [('fs_513560', 15.05, .7, (.84, .7)), ('fs_513560', 12.2, .48, (.64, .54)), ('fs_513560', 13.49, .56, (.7, .58)), ('fs_513560', 16.56, .45, (.62, .52)), ('fs_513560', 26.28, .43, (.6, .5)), ('jv_horsebreath', 15.15, .57, (.6, .5)), ('jv_boarfight', 11.95, .85, (1., .8)), ('jv_horsebreath', 24.07, .66, (.78, .64)), ('fs_513560', 17.88, .38, (.54, .46))]
+def cpain(i, rng):
+    """it has been reached: the throat shuts on it and the breath is forced through"""; return lone(CPAIN[i], (.74, .66, .82)[i % 3], BLOW, rng, shake=6, **(dict(lo=95, g=0, hi=2800) if CPAIN[i][0][0] == 'f' else {}))
+CHEAVE = [('jv_horsebreath', 24.07, .66, .74), ('jv_horsebreath', 28.4, .8, .84), ('jv_horsebreath', 17.04, .5, .5), ('jv_boarfight', 14.9, .85, .94), ('jv_horsebreath2', 1.46, .9, .96), ('jv_boarfight', 19.3, .85, .92), ('jv_elesnort', 19.25, .5, .56), ('fs_513560', 15.05, .7, .76)]
+def cheave(i, rng):
+    """everything it has goes into the tail: the breath held, then pressed out through the nose as long as the strain lasts"""; return lone(CHEAVE[i], (.82, .92)[i % 2], lambda T: [(0, -7), (.12, 0), (T*.6, -1), (T, -24)], rng, shake=4, g=7, f=500)
+CDAZE = [('jv_horsebreath', 7.97, 1., .6), ('jv_horsebreath', 6.23, .86, .5), ('jv_horsebreath', 9.69, 1.34, .78), ('jv_horsebreath', 14.41, 1.35, .8), ('fs_233137', .24, 1.2, .68), ('jv_horsebreath', 27.46, 1.72, .98), ('fs_513560', 12.18, 1.9, 1.05)]
+def cdaze(i, rng):
+    """it does not know where it is: one breath, and another that does not match it"""; return lone(CDAZE[i], (1.65, 1.75)[i % 2], lambda T: [(0, -4), (.2, 0), (T*.6, -3), (T, -24)], rng, sharp=0, hi=5000, g=7, f=500)
 # the serpent. ICE: a thin, torn throat, high in the nose, hiss through the teeth. FIRE: wet and wide, an alligator and a camel gargling over coals. What she was before (ice that breaks, a furnace and embers) lies under it
 ICEV = [('jv_lionroar1', .78, 1.9), ('jv_lionroar1', 7.86, 1.15), ('jv_lionroar1', 13.74, 3.2), ('fs_439280', 3.06, .8), ('fs_439280', 34.4, 1.45), ('jv_lionroar1', 17.7, 2.2), ('jv_liongrowl', 30.04, 1.2), ('jv_lionroar1', 9.36, 3.)]
 FIREV = [('jv_camel1', 14.62, 3.1), ('fs_437933', 15.0, 2.6), ('jv_camel1', 8.25, 2.8), ('fs_527844', 7.5, 2.2), ('jv_camel1', 1.7, 2.4), ('fs_437933', 25.5, 2.7), ('jv_camel1', 19.6, 1.25), ('fs_437933', 32.5, 3.)]
@@ -234,7 +277,13 @@ def hdie(e):
         """one head goes: the scream is cut off by what killed it, sinks, and gargles out"""
         T = 1.7; x = sinks(throat_(e, i+4, 1.7, 1.06), (1.08, 1.02, .9, .7)); return cutto(add((shape(x, [(0, -3), (.05, 0), (.5, -3), (.95, -9), (T, -30)]), .01, 0), (shape(say_(SPIT[i % 6], .7, .85 if e == 'ice' else .55, 200, 8000 if e == 'ice' else 3500), [(0, -6), (.1, 0), (.7, -22)]), .75+.05*(i % 4), -8), (her(f'die_{e}0', 1.58), 0, -9)), T, .002, .5)
     return f
+AWAY = [('jv_horsebreath', 24.07, .66, (.46, .34, .26, .2)), ('jv_horsebreath', 28.4, .8, (.5, .36, .28, .22)), ('jv_boarfight', 11.62, 1.25, (.6, .46, .36, .28)), ('jv_boarfight', 19.13, 1.08, (.46, .38, .32, .26)), ('jv_boarfight', 14.68, 1.17, (.52, .42, .33, .26)), (TIG, 56.4, 1.7, (.76, .6, .48, .38)), (TIG, 63.35, 1.5, (.7, .54, .42, .33)), ('jv_lionroar3', 2.42, 1.13, (.52, .4, .32, .25))]
+def haway(i, rng):
+    """in the manner of the one she chose (15): one deep breath out of forty metres, less and less of it. No gargle, no lips, and nothing after it"""
+    k, a, L, v = AWAY[i]; x = sinks(one_((k, a, L), 1., 50, 8000, 9., 5, 700), v)[:int(3.2*SR)]; L = len(x)/SR
+    return cutto(add((fails(shape(level(x), ends(L, (0, -14), (.25, 0), (L*.35, -4), (L*.6, -11), (L*.85, -22))), rng, (1.3, 2.), 6), 0, 0), (shape(her('last0', 1.8), [(0, 0), (.9, -6), (1.8, -34)]), 0, -13)), L, .05, .8)
 def hlast(i, rng):
+    if i >= 16: return haway(i-16, rng)
     if i >= 8: return hout(i-8, rng)
     """what is left in some forty metres of her comes out: one long breath that fails, catches, and a second one that does not get far. The rest is embers and ice"""
     T = 3.4; q = [ELE[0], ('jv_horsebreath2', 3.86, 2.1), ('jv_elesnort', 11.08, .85), ELE[4], ('jv_horsebreath2', .32, 2.1), ('fs_365134', 2.02, .68), ('jv_horsebreath2', 7.42, 2.1), ('fs_163727', 3.2, .65)][i]; r = (.8, .85, .52, .72, .9, .5, .8, .5)[i]; L = min(2.1, q[2]/r); c = CROC[(i*3) % 8]
@@ -278,8 +327,10 @@ G_ = 'fight/chest/'; E_ = HER; L_, S_, C_, F_, H_, M_ = 'fight/lady/', 'fight/sh
 # folder, name, recipe, how many (or which takes of it: the others Astra threw out; a word is that file from old/), loudness, top
 LIST = [(L_, 'ladystep', step, 6, -21.7), (L_, 'ladyglint', glint, 3, -18.6), (L_, 'ladypour', pour, 4, -17.4), (L_, 'ladyturn', turn, 4, -16.1), (L_, 'ladydrag', drag, 4, -27.1), (L_, 'ladywind', wind, 4, -22.0), (L_, 'ladycrack', crack, 6, -18.1), (L_, 'ladyrush', rush, 4, -15.3), (L_, 'ladywaltz', waltz, 2, -15.8), (L_, 'ladyshat', shat, 4, -16.4), (L_, 'ladyshed', shed, 4, -15.8), (L_, 'ladyfall', fall, 1, -16.6),
         (S_, 'dagger-flesh', dagger_flesh, 4, -20.7), (S_, 'sword-flesh', sword_flesh, 6, -17.7), (S_, 'torch-flesh', torch_flesh, 4, -18.7), (S_, 'thorn-flesh', thorn_flesh, 4, -15.2), (C_, 'hit', beast_hit, 6, -16.7), (C_, 'wound', beast_wound, 4, None), (F_, 'crit', crit, 5, -17.7), (F_, 'haul', haul, 6, -28.6), (S_, 'tyrant-roar', troar, [0, 2, 3, 7, 9], -13.4, .5), (S_, 'tyrant-growl', tgrowl, [0, 3, 4, 6, 8], -20.2, .33), (S_, 'club-groan', cgroan, [4, 10, 11, 14, 15, 17, 21], -17.7, .48), (S_, 'club-grunt', cgrunt, [0, 1, 3, 5, 6, 8, 9, 14], -19.2, .33), (S_, 'club-die', cdie, [8, 9, 10, 12, 13, 15, 16], -15.7, .48),
+        (S_, 'tyrant-pain', tpain, [0, 1, 3, 6, 7, 8], -16.2, .48), (S_, 'tyrant-grunt', tgrunt, [0, 1, 3, 6, 7], -19.2, .33), (S_, 'tyrant-lunge', tlunge, [0, 1, 2, 3], -15.7, .48), (S_, 'tyrant-breath', tbreath, [0, 1, 3, 4, 5], -21.7, .33), (S_, 'tyrant-inhale', tinhale, [0, 2, 3], -19.2, .33), (S_, 'tyrant-stagger', tstag, [0, 1, 3, 4], -16.7, .48), (S_, 'tyrant-dazed', tdaze, [0, 1, 3], -19.7, .33), (S_, 'tyrant-die', tdie, [0, 2, 3, 4, 8], -15.7, .48),
+        (S_, 'club-pain', cpain, [0, 1, 2, 3, 5, 7], -16.2, .48), (S_, 'club-heave', cheave, [0, 1, 2, 5, 7], -16.2, .48), (S_, 'club-dazed', cdaze, [0, 1, 2], -19.2, .33),
         (G_, 'gear', cgear, 3, -27.7), (G_, 'hands', chands, 3, -23.7), (G_, 'strain', cstrain, 3, -23.7), (G_, 'knee', cknee, 3, -20.7),
-        (E_, 'scream_ice', wscream('ice'), [0, 1, 3, 6], -12.7, .9), (E_, 'scream_fire', wscream('fire'), [1, 3, 7, 9, 10, 12, 13, 14], -12.7, .9), (E_, 'die_ice', hdie('ice'), [0, 3, 6, 7], -12.7, .9), (E_, 'die_fire', hdie('fire'), [8, 9, 10, 11, 14], -12.7, .9), (E_, 'last', hlast, [11, 15], -15.8, .9), (H_, 'handshut', handshut, 4, -20.9), (M_, 'slam', stomp, 3, -11.7)]
+        (E_, 'scream_ice', wscream('ice'), [0, 1, 3, 6], -12.7, .9), (E_, 'scream_fire', wscream('fire'), [1, 3, 7, 9, 10, 12, 13, 14], -12.7, .9), (E_, 'die_ice', hdie('ice'), [0, 3, 6, 7], -12.7, .9), (E_, 'die_fire', hdie('fire'), [8, 9, 10, 11, 14], -12.7, .9), (E_, 'last', hlast, [11, 15, 19], -15.8, .9), (H_, 'handshut', handshut, 4, -20.9), (M_, 'slam', stomp, 3, -11.7)]
 def her_mp3(q):
     """the serpent's player reads mp3 (sounds.json is its list)"""
     import imageio_ffmpeg, subprocess; f, n, T, u = q; w = f'{kit.OUT}/{f}'; subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-v', 'error', '-y', '-i', w, '-map_metadata', '-1', '-c:a', 'libmp3lame', '-q:a', '2', w[:-3]+'mp3'], check=True); os.remove(w); return HER+f[:-3]+'mp3', u, T

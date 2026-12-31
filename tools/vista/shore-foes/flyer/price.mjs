@@ -1,0 +1,4 @@
+// What packs of flyers cost while they hunt him: runner/rate.mjs with none, 6 and 12 flyers in place of its 12 and 24 runners. All its options (--old "js/flyer.js=<file>;..", --proc, --who, --tier); only on a quiet card and under the BENCH flag.   HERO_MODULES=.. node price.mjs
+import '../../hero/modules.mjs';import {registerHooks} from 'node:module';
+registerHooks({load(url,ctx,next){const r=next(url,ctx);if(!/runner\/rate\.mjs$/.test(url))return r;return{...r,source:String(r.source).replaceAll('kind=runner&many=12','kind=flyer&many=6').replaceAll('runners','flyers').replaceAll('[24,12,0]','[12,6,0]').replaceAll('[0,12,24]','[0,6,12]').replaceAll('{0:[],12:[],24:[]}','{0:[],6:[],12:[]}').replaceAll('R.R[24]','R.R[12]').replaceAll('the 24 take','the 12 take')}}});
+await import('../runner/rate.mjs');
