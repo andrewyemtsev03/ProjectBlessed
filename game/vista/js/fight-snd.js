@@ -1,7 +1,7 @@
 // The fight's own sounds, the painted game's recordings (snd/fight/), played in the same audio context as the storm (sound.js by way of ear.js).
 // Here are the hero's and what everyone needs; an enemy brings his own list and lays his class over this one (fight-foe.js). Nothing here is musical. Rules of loudness and distance as in game/js/audio.js.
 // Whoever has sounds of his own under one of these names gets both mixed. So nothing that rings may stand here: "fall" is a struck bell and the Bellwraith's alone (fight-bellwraith.js: list). Test: tools/vista/fight/death-sounds.mjs
-const LIST={swing:6,crit:3,tread:6,roll:3,wound:2,fallen:1},SLOW=new Set(['knell','fallen']),R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const LIST={swing:6,crit:5,tread:6,roll:3,wound:2,fallen:1},SLOW=new Set(['knell','fallen']),R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export class FightSound{
  constructor(ear,{dir='',list={}}={}){this.list={...LIST,...list};this.ear=ear;this.raw={};this.buf={};this.last={};this.rises=[];this.live=0;this.n={};for(const [k,c] of Object.entries(this.list))for(let i=0;i<c;i++){const f=`${k in LIST?'':dir}${k}${i}.${SLOW.has(k)?'mp3':'wav'}`;fetch(new URL('../snd/fight/'+f,import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){this.raw[k+i]=b;if(this.a)this.dec(k+i)}}).catch(()=>{});}const a=ear.s?.early;if(a)this.join(a)}
  dec(k){const b=this.raw[k];delete this.raw[k];this.a.decodeAudioData(b).then(x=>this.buf[k]=x).catch(()=>{})}

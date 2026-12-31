@@ -26,45 +26,65 @@ SCRAPE = [('jv_bigdrag', t) for t in (4.8, 8.6, 18.3, 30.2, 33.9, 39.2, 45.4)]  
 CLOTH = [('jv_clothes1', t) for t in (4.05, 7.85, 18.75, 23.2, 34.5)]+[('jv_clothes2', t) for t in (17.3, 21.85)]
 PANE = [('g_big', 2.74), ('g_big', 9.89), ('g_win', 12.63), ('g_big', 11.69), ('g_big', 13.66), ('g_big', 7.28)]
 BIT = [('g_small', t) for t in (8.95, 11.24, 23.14, 25.86, 30.12, 30.29, 3.26, 11.83)]+[('g_sm2', t) for t in (3.66, 13.72, 9.91)]+[('g_big', t) for t in (12.43, 13.66)]
-SAUCE = [('fs_628595', t) for t in (19.0, 21.9, 14.5, 17.6)]                       # something thick, boiling: it plops and spits
-LUMP = [('fs_607589', .11), ('fs_607590', .07), ('fs_607591', .15), ('fs_607592', .03), ('fs_607593', .06)]
+SLIP = [('fs_475443', t) for t in (4.62, 14.64, 21.18, 25.18, 28.49, 32.08, 34.16, 34.83, 44.30, 44.87, 47.48, 11.55)]   # pieces of a broken pane, pushed against each other
+WINDOW = [('g_win', 12.62), ('g_big', 9.88), ('fs_686609', .95), ('g_big', 2.73), ('jv_panedull', 2.08), ('g_big', 11.68)]   # a whole window goes
+LAND = [('fs_475443', t) for t in (18.17, 25.22, 34.86, 37.83, 4.65, 11.58, 14.67, 51.42)]           # one piece meets stone
+SPLASH = [('jv_spillconc', t) for t in (.12, 2.25, 3.81, 5.32)]                       # water thrown on concrete
+FLOW = [('jv_pourtub', t) for t in (1.8, 12.7, 15.8, 20.8, 6.9)]                      # and poured, a full stream
+SLAB = [('jv_heavystone', t) for t in (.2, 2.63, 6.65, 8.52)]
 def shards(T, rate, rng, L=.03, r=(.5, .8), lo=900, hi=11000, k_=75, level=lambda t: 0, fall=10): """broken glass that lies on itself: single dry ticks, none long enough to ring"""; return grains(BIT, T, rate, rng, L, r, lo, hi, k_, level, fall, 3)
+def slips(T, rate, rng, L=.1, r=(.6, .95), lo=350, hi=9000, k_=22, level=lambda t: 0, fall=8): """pieces of a pane slip on each other: short scrapes, dry, each one another"""; return grains(SLIP, T, rate, rng, L, r, lo, hi, k_, level, fall, 3)
+def lands(i, r=.9, wet=-7): """one piece comes down on a wet flagstone: the edge first, then the drop it throws up"""; return add((hit_(LAND[i % 8], .09, r, 350, 10000, 34, 3), 0, 0), (hit_(SPLASH[i % 4], .1, 1.2, 700, 7000, 34), .004, wet))
 def pour(i, rng):
-    """what held her together runs out of her: hot wax in a thick stream, crumbs of glass and lead in it"""
-    T = 2.6; wax = shape(run(SAUCE[i % 4], T, .62, 90, 5200), [(0, -9), (.15, 0), (1.1, -2), (1.9, -8), (T, -30)]); low = shape(run(('jv_oilwell', 23.4+4.1*i), T, .8, 70, 1100), [(0, -12), (.2, 0), (1.3, -5), (T, -32)])
-    drops = [(hit_(LUMP[(i+j) % 5], .3, rng.uniform(.55, .85), 120, 5000, 9), .1+j*.27+rng.uniform(0, .12), -5-1.3*j) for j in range(8)]
-    fall_ = shape(shards(T, ramp((0, 46), (.7, 30), (T, 3)), rng, .035, (.5, .8), 700, 9000, 60), [(0, 0), (.8, -3), (T, -14)]); return cutto(add((wax, 0, 0), (low, 0, -3), (fall_, .01, -3), (shape(run(SCRAPE[i], T, .7, 150, 4000), [(0, 0), (.5, -8), (T, -34)]), 0, -7), *drops), T, .004, .7)
+    """what filled her runs out through the broken panes: water, in a thick stream, over edges of glass, on to stone; it carries pieces with it"""
+    T = 2.6; w = shape(run(FLOW[i % 5], T, .62, 250, 5200), [(0, -12), (.12, 0), (1.2, -3), (2., -11), (T, -32)]); s = shape(run(SPLASH[(i+1) % 3], 1.35, .8, 90, 6000), [(0, -6), (.08, 0), (.9, -8), (1.35, -30)])
+    return cutto(add((w, 0, 0), (s, .02, 0), (s[:int(1.2*SR)]*np.linspace(1, 0, int(1.2*SR)), .95, -6), (shape(slips(T, ramp((0, 15), (.8, 8), (T, 1)), rng), [(0, 0), (T, -12)]), 0, 0), *[(lands(i*3+j, rng.uniform(.75, 1.)), .12+j*.31+rng.uniform(0, .12), -2-1.6*j) for j in range(7)]), T, .004, .7)
 def turn(i, rng):
-    """her whole skirt comes round: cloth and lead beat the air, the hem grinds over the stone and stops"""
-    T = .93; g = bend(rubs(SCRAPE[i][0], SCRAPE[i][1], SCRAPE[i][1]+1.9, 1., 120, 8000, 3.5), [.8, 1.7, 1.2, .7], T); s = bend(rubs(STROKE[i][0], STROKE[i][1], STROKE[i][1]+1., 1., 70, 5000, 3), [.7, 1.2, .8], T)
-    c = run(CLOTH[i], T, 1.15, 150, 9000); return cutto(add((shape(g, [(0, -14), (.2, 0), (.5, -4), (T, -26)]), 0, 0), (shape(s, [(0, -10), (.25, 0), (.55, -5), (T, -24)]), 0, -2), (shape(c, [(0, -8), (.16, 0), (.45, -4), (.7, -20), (T, -34)]), 0, 0), (hit_(CLOTH[(i+3) % 7], .3, .7, 60, 2500, 9), .1, -3), (shards(.6, ramp((0, 16), (.25, 50), (.6, 10)), rng), .08, -9)), T, .006, .3)
+    """her whole skirt comes round: heavy cloth beats the air, the panes slip over each other in their leads"""
+    T = .93; c = run(CLOTH[i], T, 1.15, 150, 9000); s = bend(rubs(STROKE[i][0], STROKE[i][1], STROKE[i][1]+1., 1., 70, 5000, 3), [.7, 1.2, .8], T); return cutto(add((shape(slips(T, ramp((0, 12), (.25, 48), (T, 8)), rng, .11, (.55, .85)), [(0, -10), (.22, 0), (.55, -4), (T, -22)]), 0, 0), (shape(run(SLIP[(i*2+3) % 12], T, .7, 300, 7000), [(0, -10), (.2, 0), (T, -22)]), 0, -3), (shape(s, [(0, -10), (.25, 0), (.55, -5), (T, -24)]), 0, -5), (shape(c, [(0, -8), (.16, 0), (.45, -4), (.7, -20), (T, -34)]), 0, 0), (hit_(CLOTH[(i+3) % 7], .3, .7, 60, 2500, 9), .1, -2)), T, .006, .3)
 def drag(i, rng):
-    """she has been set down a little further on: stone over wet stone, short"""
-    T = .5; return cutto(add((shape(run(STROKE[(i+2) % 6], T, .82, 90, 6000, 3), [(0, -10), (.12, 0), (.3, -4), (T, -22)]), 0, 0), (shape(run(SCRAPE[(i+3) % 7], T, .8, 300, 9000), [(0, -14), (.1, 0), (.35, -5), (T, -24)]), 0, -2), (hit_(('jv_flower', (17.38, 24.53, 6.61, 33.73)[i % 4]), .12, .6, 60, 900, 26), 0, -12)), T, .012, .16)
+    """she has been set down a little further on: stone over wet stone, and the panes shift"""
+    T = .5; return cutto(add((shape(run(STROKE[(i+2) % 6], T, .82, 90, 6000, 3), [(0, -10), (.12, 0), (.3, -4), (T, -22)]), 0, -2), (shape(slips(T, ramp((0, 26), (.2, 30), (T, 6)), rng, .09, (.6, .9)), [(0, -8), (.1, 0), (.3, -5), (T, -22)]), 0, -4), (hit_(('jv_flower', (17.38, 24.53, 6.61, 33.73)[i % 4]), .12, .6, 60, 900, 26), 0, -12)), T, .012, .16)
 def wind(i, rng):
     """she winds up: every pane shivers in its lead, more and more of them, and the stone under her strains. It ends where the blow begins"""
     T = .85; up = lambda a: [(0, a), (.5, a*.35), (.78, 0), (T, -16)]; return cutto(add((shape(shards(T, ramp((0, 24), (.8, 105)), rng, .028, (.62, 1.05), 1100, 13000, 90), up(-15)), 0, 0), (shape(run(SCRAPE[(i+4) % 7], T, 1.1, 500, 11000), up(-20)), 0, -2), (shape(run(STROKE[(i+3) % 6], T, .6, 80, 2500, 3), up(-9)), 0, -5), (shape(run(CLOTH[(i+2) % 7], T, 1.2, 300, 9000), up(-14)), 0, -5)), T, .02, .07)
 def crack(i, rng):
-    """a piece of her comes down or gives: one dry snap, and crumbs"""
-    a = BIT[i % 8]; return cutto(add((hit_(a, .07, .85, 700, 14000, 48, 2), 0, 0), (hit_(('fs_264465', (24.71, 12.65, 18.18, .78, 14.47, 16.36)[i % 6]), .05, .7, 300, 9000, 50), .001, -4), (hit_(('jv_flower', (12.32, 26.91, 31.52, 6.61, 36.09, 22.07)[i % 6]), .08, 1.2, 250, 5000, 46), 0, -5), (shape(shards(.32, ramp((0, 34), (.32, 6)), rng, .025, (.7, 1.1), 1300, 13000, 100), [(0, -6), (.32, -20)]), .02, -4)), .36, .0008, .12)
+    """a piece of her gives: one dry snap, and it lands on wet stone"""
+    return cutto(add((hit_(BIT[i % 8], .06, .8, 600, 12000, 52, 2), 0, -3), (hit_(LAND[(i*3+1) % 8], .08, .8, 250, 8000, 38, 3), 0, 0), (hit_(('jv_flower', (12.32, 26.91, 31.52, 6.61, 36.09, 22.07)[i % 6]), .08, 1., 150, 3500, 40), 0, -3), (lands(i+2, 1.), .1+.02*(i % 3), -7), (shape(slips(.24, ramp((0, 22), (.24, 6)), rng, .06, (.8, 1.1)), [(0, -4), (.24, -18)]), .1, -9)), .36, .0008, .12)
 def rush(i, rng):
-    """she comes: three tons on a stone floor at seventeen metres a second"""
+    """she comes: three tons on a stone floor at seventeen metres a second, and every pane she has slides"""
     T = .74; g = bend(rubs(SCRAPE[(i*2) % 7][0], SCRAPE[(i*2) % 7][1], SCRAPE[(i*2) % 7][1]+2.2, 1., 90, 9000, 3.5), [1.1, 2.2, 2.3], T); s = bend(rubs(STROKE[(i+1) % 6][0], STROKE[(i+1) % 6][1], STROKE[(i+1) % 6][1]+1.1, 1., 60, 4000, 3), [.8, 1.6, 1.6], T)
-    return cutto(add((shape(g, [(0, -6), (.12, 0), (.5, -2), (T, -18)]), 0, 0), (shape(s, [(0, -4), (.1, 0), (.5, -3), (T, -20)]), 0, 0), (hit_(('jv_flower', (6.61, 24.53, 29.23, 40.83)[i % 4]), .3, .42, 40, 700, 10), 0, -1), (shape(run(CLOTH[(i+1) % 7], T, 1.3, 200, 8000), [(0, -6), (.15, 0), (T, -20)]), 0, -3), (shape(shards(T, ramp((0, 60), (T, 25)), rng), [(0, 0), (T, -14)]), 0, -7)), T, .003, .2)
+    return cutto(add((shape(g, [(0, -6), (.12, 0), (.5, -2), (T, -18)]), 0, -2), (shape(s, [(0, -4), (.1, 0), (.5, -3), (T, -20)]), 0, 0), (hit_(('jv_flower', (6.61, 24.53, 29.23, 40.83)[i % 4]), .3, .42, 40, 700, 10), 0, -1), (shape(run(CLOTH[(i+1) % 7], T, 1.3, 200, 8000), [(0, -6), (.15, 0), (T, -20)]), 0, -3), (shape(slips(T, ramp((0, 55), (T, 25)), rng, .08, (.6, 1.)), [(0, 0), (T, -14)]), 0, -1)), T, .003, .2)
 def waltz(i, rng):
-    """five turns, one after another without setting down, each .52 s"""
+    """five turns, one after another without setting down, each .52 s: cloth and sliding panes, and each of them another"""
     T = 2.75; o = []
-    for j in range(5): o += [(turn(i+j, default_rng(5100+i*31+j))[:int(.8*SR)]*np.hanning(int(.8*SR)*2)[int(.8*SR):]**.35, j*.52, -1.2*(j == 0))]
+    for j in range(5): o += [(turn(i+j, default_rng(5100+i*31+j))[:int(.8*SR)]*np.hanning(int(.8*SR)*2)[int(.8*SR):]**.35, j*.52, -1.2*(j == 0)), (lands(i*5+j, .85), j*.52+rng.uniform(.2, .34), -5)]
     return cutto(add(*o, (shape(run(('fs_844329', 6.75), T, .9, 45, 700, 3), [(0, -12), (.3, 0), (2.3, -2), (T, -24)]), 0, -7)), T, .006, .35)
 def shat(i, rng):
-    """her glass goes, and the lead it stood in: it bursts, it falls, it is rubble"""
-    T = 1.5; a, b = PANE[i % 6], PANE[(i+2) % 6]; return cutto(add((dead(hit_(a, .34, .72, 200, 13000, 9, 2), 6), 0, 0), (dead(hit_(b, .3, .6, 300, 9000, 11, 2), 6), .012, -2), (thump(('jv_flower', (6.61, 24.53, 29.23, 40.83)[i % 4]), .3, .5, 900, 11), 0, 9), (shape(shards(T, ramp((0, 130), (.35, 70), (T, 5)), rng, .04, (.5, .85), 700, 11000, 55), [(0, 0), (.45, -4), (T, -20)]), .02, 1), (shape(run(SCRAPE[i % 7], .9, .8, 200, 6000), [(0, -6), (.1, 0), (.9, -28)]), .05, -4)), T, .0006, .4)
+    """a large window breaks, the lead it stood in with it: it bursts, it falls on wet flags, it slides together"""
+    T = 1.5; a, b = WINDOW[i % 6], WINDOW[(i+2) % 6]; return cutto(add((dead(hit_(a, .9, .85, 200, 12000, 5, 3), 5), 0, 0), (dead(hit_(b, .6, .7, 200, 9000, 7, 3), 6), .014, -3), (thump(('jv_flower', (6.61, 24.53, 29.23, 40.83)[i % 4]), .3, .5, 900, 11), 0, 5), (shape(shards(T, ramp((0, 70), (.35, 40), (T, 2)), rng, .04, (.5, .85), 700, 10000, 55), [(0, 0), (.45, -5), (T, -20)]), .02, -4), (shape(slips(1.2, ramp((0, 30), (1.2, 3)), rng), [(0, -4), (.25, 0), (1.2, -16)]), .12, 1), *[(lands(i*2+j, rng.uniform(.75, 1.)), .22+.19*j+rng.uniform(0, .08), -4-2*j) for j in range(5)]), T, .0006, .4)
 def shed(i, rng):
-    """the panes work loose in their leads"""
-    T = .62; return cutto(add((shape(shards(T, ramp((0, 90), (.2, 60), (T, 14)), rng, .035, (.55, .95), 800, 12000, 65), [(0, 0), (T, -14)]), 0, 0), (dead(hit_(PANE[(i+1) % 6], .16, .8, 400, 12000, 22, 2), 10), 0, -4), (hit_(('jv_flower', (12.32, 31.52, 36.09, 4.05)[i % 4]), .12, .9, 120, 3000, 28), 0, -4), (shape(run(STROKE[(i+4) % 6], .5, .9, 200, 5000, 3), [(0, -8), (.1, 0), (.5, -26)]), .02, -8)), T, .0008, .2)
+    """the panes work loose: they slip out of the leads, and the first are on the floor"""
+    T = .62; return cutto(add((shape(slips(T, ramp((0, 60), (.2, 40), (T, 8)), rng, .08, (.6, .95)), [(0, 0), (T, -14)]), 0, 0), (dead(hit_(WINDOW[(i+1) % 6], .2, .8, 300, 10000, 18, 3), 8), 0, -4), (hit_(('jv_flower', (12.32, 31.52, 36.09, 4.05)[i % 4]), .12, .9, 120, 3000, 28), 0, -4), (lands(i+1, .9), .14, -2), (lands(i+4, .8), .3, -5), (shape(run(STROKE[(i+4) % 6], .5, .9, 200, 5000, 3), [(0, -8), (.1, 0), (.5, -26)]), .02, -8)), T, .0008, .2)
 def fall(i, rng):
-    """the end of her: everything that was glass, and then everything that was stone"""
-    T = 2.6; return cutto(add((under(shat(i, rng), 1.6), 0, -3), (dead(hit_(PANE[(i+4) % 6], .5, .55, 150, 9000, 6, 2), 4), .1, -2), (run(('fs_844329', 6.75), 1.9, .75, 40, 900, 3)*np.linspace(1, 0, int(1.9*SR))**1.2, .06, 2), *[(hit_(('jv_flower', (24.53, 6.61, 40.83, 29.23, 17.38)[j]), .35, .36+.05*j, 38, 1400, 9), (.0, .34, .61, .98, 1.46)[j], (1, 0, 1, -3, -6)[j]) for j in range(5)], (shape(shards(T, ramp((0, 20), (.5, 60), (T, 3)), rng, .04, (.4, .7), 500, 9000, 50), [(0, -8), (.5, 0), (T, -18)]), .1, 1)), T, .0008, .7)
+    """the end of her: every window she had, then everything that was stone, and the last pieces find their place in the wet"""
+    T = 2.6; return cutto(add((under(shat(i, rng), 1.6), 0, -2), (dead(hit_(WINDOW[(i+3) % 6], 1., .7, 150, 9000, 4, 3), 4), .1, -1), (dead(hit_(WINDOW[(i+1) % 6], .8, .6, 150, 8000, 5, 3), 5), .5, -5), (run(('fs_844329', 6.75), 1.9, .75, 40, 900, 3)*np.linspace(1, 0, int(1.9*SR))**1.2, .06, 0), *[(hit_(('jv_flower', (24.53, 6.61, 40.83, 29.23, 17.38)[j]), .35, .36+.05*j, 38, 1400, 9), (.0, .34, .61, .98, 1.46)[j], (1, 0, 1, -3, -6)[j]) for j in range(5)], (hit_(SLAB[1], .5, .6, 60, 2500, 7), .34, -4), (shape(slips(T, ramp((0, 10), (.7, 34), (T, 2)), rng, .12, (.55, .85)), [(0, -8), (.6, 0), (T, -16)]), .1, 1), *[(lands(j, rng.uniform(.7, .95)), .8+.27*j+rng.uniform(0, .12), -5-1.8*j) for j in range(6)]), T, .0008, .7)
+
+# ==== the blow that counts double, the Hand's palm, the Stomp ====
+BONES = [('fs_211606', t) for t in (4.82, 5.60, 6.21, 7.36, 12.29)]                    # a fresh bone, broken
+SPLIT_ = [('jv_stickbreak', t) for t in (.38, 3.18, 3.38)]+[('jv_axehits', t) for t in (2.06, 5.51)]   # hardwood
+DROP = [('jv_bodydirt', t) for t in (.02, 6.39, 1.64, 8.93, 8.06)]                      # weight on packed earth
+def crit(i, rng):
+    """it goes to the bone: a dry fracture, the fibres after it, a short weight under them. What the blow hit is heard beside it, in its own material"""
+    return cutto(add((hit_(BONES[i % 5], .1, .85, 250, 9000, 34, 3), .002, 6), (hit_(SPLIT_[i % 5], .12, .8, 500, 9000, 30, 3), 0, 5), (hit_(BONES[(i+2) % 5], .05, 1.05, 700, 9000, 55, 3), .03+.006*(i % 3), 0), (thump(DROP[i % 5], .16, .8, 380, 19), 0, 1)), .2, .0006, .08)
+PALM = [('jv_skinslap', t) for t in (41.36, 4.23, 33.35, 6.27)]
+def handshut(i, rng):
+    """the palm closes: wet skin like old leather folds hard on itself, a slap with water in it, one small joint"""
+    return cutto(add((hit_(('jv_leather1', (8.01, .32, 3.97, 8.18)[i % 4]), .24, .85, 150, 4500, 14, 3), 0, 0), (hit_(PALM[i % 4], .1, .62, 180, 3800, 26, 3), .012, 2), (hit_(('jv_gloveslap', .01), .16, .7+.05*i, 120, 3000, 18, 3), .01, 0), (hit_(SPLASH[(i+2) % 4], .22, .85, 300, 4200, 17), .02, -5), (thump(DROP[(i+1) % 5], .14, .9, 420, 20), .012, 0), (hit_(('fs_325316', (2.785, 5.575, 13.645, 1.885)[i % 4]), .03, .75, 500, 7000, 90), .085+.012*i, -5)), .42, .001, .16)
+def stomp(i, rng):
+    """a foot like a dropped beam: heavy timber flat on packed soil, a slab goes across, stones run outward, the grit settles late"""
+    T = 2.4; o = [(thump(DROP[(i+3) % 5], .5, .55, 700, 7, 34), 0, 7), (hit_(('jv_barreldrop', (1.36, 18.57, 30.97)[i % 3]), .3, .62, 40, 1200, 10, 6), 0, 1), (hit_(('jv_woodthud', (8.76, 16.6, 18.88)[i % 3]), .22, .6, 60, 2500, 12, 5), .003, 0), (hit_(('jv_slabice', .03), .6, .62+.06*i, 120, 5000, 7, 3), .028, -1), (hit_(SLAB[(i+1) % 4], .4, .6, 90, 3500, 9, 4), .06, -3)]
+    return cutto(add(*o, (shape(run(('jv_rockdirt', (5.92, 10.78, 15.96)[i % 3]), 1.4, .72, 150, 7000), [(0, -10), (.1, 0), (.5, -6), (1.4, -28)]), .08, -1), (shape(run(('jv_quake', (6.8, 11.6, 16.3)[i % 3]), .7, .6, 100, 3500), [(0, -4), (.1, 0), (.7, -26)]), .05, -4), (shape(run(('jv_rockdirt', (21.1, 23.3, 19.5)[i % 3]), 1.7, .9, 600, 9000), [(0, -30), (.5, -6), (.8, 0), (1.7, -26)]), .6, -12)), T, .0008, .8)
 
 # ==== steel, iron and burning wood in living meat: the dinosaurs, the scorpion ====
 STAB = [('fs_635045', t) for t in (4.10, 9.73, 29.41, 37.05, 42.60, 51.22)]+[('fs_635049', t) for t in (15.29, 17.44, 19.90, 37.18, 53.37, 66.55)]     # a blade into flesh, wet and close
@@ -96,23 +116,23 @@ def beast_wound(i, rng):
     """it lies open: deeper, wetter"""
     return cutto(meat(add((hit_(at(STAB, i*2+4), .44, .66, 110, 6500, 8), 0, 0), (thump(at(BLUNT, i*2+3), .4, .62, 800, 9), 0, 3), (hit_(at(WET_, i), .4, .7, 300, 5000, 9), .02, -5), (hit_(at(SLASH, i+1), .3, .68, 250, 6000, 11), .006, -5)), 4, 600), .46, .0008, .18)
 
-L_, S_, C_ = 'fight/lady/', 'fight/shore/', 'scorpion/'
+L_, S_, C_, F_, H_, M_ = 'fight/lady/', 'fight/shore/', 'scorpion/', 'fight/', 'fight/hand/', 'fight/stomp/'
 # where, name, recipe, how many, loudest twentieth of a second (../audit/measure.py: k50) of the family it replaces, highest point
 LIST = [(L_, 'ladypour', pour, 4, -17.4), (L_, 'ladyturn', turn, 4, -16.1), (L_, 'ladydrag', drag, 4, -27.1), (L_, 'ladywind', wind, 4, -22.0), (L_, 'ladycrack', crack, 6, -18.1), (L_, 'ladyrush', rush, 4, -15.3), (L_, 'ladywaltz', waltz, 2, -15.8), (L_, 'ladyshat', shat, 4, -16.4), (L_, 'ladyshed', shed, 4, -15.8), (L_, 'ladyfall', fall, 1, -16.6),
-        (S_, 'dagger-flesh', dagger_flesh, 4, -20.7), (S_, 'sword-flesh', sword_flesh, 6, -17.7), (S_, 'torch-flesh', torch_flesh, 4, -18.7), (S_, 'thorn-flesh', thorn_flesh, 4, -15.2), (C_, 'hit', beast_hit, 6, -16.7), (C_, 'wound', beast_wound, 4, None)]
+        (S_, 'dagger-flesh', dagger_flesh, 4, -20.7), (S_, 'sword-flesh', sword_flesh, 6, -17.7), (S_, 'torch-flesh', torch_flesh, 4, -18.7), (S_, 'thorn-flesh', thorn_flesh, 4, -15.2), (C_, 'hit', beast_hit, 6, -16.7), (C_, 'wound', beast_wound, 4, None), (F_, 'crit', crit, 5, -17.7), (H_, 'handshut', handshut, 4, -20.9), (M_, 'slam', stomp, 3, -11.7)]
 def work(a):
     global DL; j, DL = a; d, n, f, c, want = LIST[j]; kit.OUT = kit.SND+'/'+d[:-1]; import sys as _s; _s.path.insert(0, H+'/../audit'); import measure as M
     if want is None: o = sorted(glob.glob(f'{kit.OUT}/old/{n}[0-9].wav')); want = float(np.mean([M.one(os.path.relpath(p, M.SND).replace('\\', '/'))[1]['k50'] for p in o]))
-    return [(d+a, u) for a, _, _, u in kit.make(f, n, c, want+.7, 41000+sum(map(ord, n))*7, .92 if d == L_ else .8)]
+    return [(d+a, u) for a, _, _, u in kit.make(f, n, c, want+.7, 41000+sum(map(ord, n))*7, .8)]
 def keep(d, n):
     """what was there before goes to old/, once"""
-    o = f'{kit.SND}/{d}old'; os.makedirs(o, exist_ok=True)
-    if not glob.glob(f'{o}/{n}[0-9].wav'): [os.replace(p, o+'/'+os.path.basename(p)) for p in glob.glob(f'{kit.SND}/{d}{n}[0-9].wav')]
+    o = f'{kit.SND}/{d}old'; L = [] if glob.glob(f'{o}/{n}[0-9].wav') or d == 'fight/stomp/' else glob.glob(f'{kit.SND}/{d}{n}[0-9].wav')
+    if L: os.makedirs(o, exist_ok=True); [os.replace(p, o+'/'+os.path.basename(p)) for p in L]
 def readme(U, S):
     """who recorded what, beside the files"""
     line = lambda k: f'`{k}` (finished sound of this project, credits beside it)' if '/' in k else (lambda s: f"[{s.get('title') or s['file'].split('/')[-1]}]({s.get('page') or 'https://archive.org/details/'+s['item']}), by {s.get('by') or 'the archive named on its page'}, CC0")(S[k])
     for d in sorted({f.rsplit('/', 1)[0] for f in U}):
-        fs = [f for f in U if f.rsplit('/', 1)[0] == d]; ks = sorted({k for f in fs for k in U[f]}); t = '# Real recordings in this folder\n\nMade by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed, filtered and layered; nothing is synthesised. All are Creative Commons Zero 1.0 (public domain), said so on their own pages when they were fetched (2027-01-01). No credit is asked for; they earned it. What they replaced is in `old/`. The other files here: `CREDITS.md`, here or one folder up.\n\n| file | made of |\n|---|---|\n'
+        fs = [f for f in U if f.rsplit('/', 1)[0] == d]; ks = sorted({k for f in fs for k in U[f]}); t = '# Real recordings in this folder\n\nMade by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed, filtered and layered; nothing is synthesised. All are Creative Commons Zero 1.0 (public domain), said so on their own pages when they were fetched (2027-01-01). No credit is asked for; they earned it. '+('What they replaced is in `old/`. ' if os.path.isdir(f'{kit.SND}/{d}/old') else 'They replace nothing. ')+'The other files here: `CREDITS.md`, here or one folder up.\n\n| file | made of |\n|---|---|\n'
         t += ''.join(f"| {f.rsplit('/', 1)[1]} | {', '.join(U[f])} |\n" for f in fs)+'\n| recording | title, author, licence |\n|---|---|\n'+''.join(f'| {k} | {line(k)} |\n' for k in ks); open(f'{kit.SND}/{d}/README.md', 'w', encoding='utf8', newline='\n').write(t)
 if __name__ == '__main__':
     ask = _a[2:]; todo = [j for j, l in enumerate(LIST) if not ask or l[1] in ask]; [keep(*LIST[j][:2]) for j in todo]

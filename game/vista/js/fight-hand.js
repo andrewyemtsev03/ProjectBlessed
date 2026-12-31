@@ -197,6 +197,6 @@ export class Mind extends Foe{
 
 /* ---- its sounds: nails on wet stone, flesh, glass that is touched and never rings, what slops in it. The takes, their loudness and pitch are what the painted game plays; only the taps and the snap of the eye are louder (1.35), over this storm ---- */
 export class Sound extends FightSound{
- constructor(ear){super(ear,{dir:'',list:Object.fromEntries(Object.entries({step:6,tap:5,clink:3,hit:3,slosh:3,shut:3,leap:2,clamp:2,pull:2,smash:1,curl:1}).map(([k,n])=>['hand/hand'+k,n]))})}
+ constructor(ear){super(ear,{dir:'',list:Object.fromEntries(Object.entries({step:6,tap:5,clink:3,hit:3,slosh:3,shut:4,leap:2,clamp:2,pull:2,smash:1,curl:1}).map(([k,n])=>['hand/hand'+k,n]))})}
  cue(n,o={}){const f=window.FIGHT?.f;return this.play('hand/hand'+n,{at:f?[f.x,f.z]:null,w:.10,far:11,...o})}
 }
