@@ -18,4 +18,5 @@ def turn(x,z):# how far round the wrist a place lies, from the armpit (0) over t
 ANG=[float(turn(x,z)) for x,z,_ in RIBS];END=float(turn(TIP[0],TIP[2]))
 WEB=[{'side':s,'hand':s+'Hand','tip':[s+'Wing3',TIP[0]*k,TIP[1],TIP[2]],'mid':[s+'Wing2'],'end':END,'ribs':[[f'{s}Web{i}',(s if q=='UpLeg' else '')+q if q else None,x*k,.585,z,ANG[i]] for i,(x,z,q) in enumerate(RIBS)]} for s,k in SIDES]
 SHUT=24# degrees the jaw is closed by, from the open beak of the sculpt to rest
+EYES=(.6395,.8140,.0290,.0290)# for lids.py: the middle of the eye (y, z), half its length and half its height
 POINTS={'nose':('Head',0,.545,1.345),'mouth':('Head',0,.55,.95),'jawtip':('Jaw',0,.275,1.125),'throat':('Neck1',0,.48,.42),'chest':('Spine2',0,.42,.12),'back':('Spine1',0,.68,-.03),'crest':('Head',0,1.045,.33),'tailtip':('Tail',0,.60,-.60),'handL':('LeftHand',.965,.585,.30),'handR':('RightHand',-.965,.585,.30),'wingL':('LeftWing3',2.535,.585,.015),'wingR':('RightWing3',-2.535,.585,.015),'footL':('LeftToeBase',.105,.53,-1.06),'footR':('RightToeBase',-.105,.53,-1.06)}

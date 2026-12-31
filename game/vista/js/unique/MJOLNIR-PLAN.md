@@ -12,6 +12,7 @@ Owner: the Norse hammer in one hand. Right click throws it, right click again ca
 - Called while it still flies: it turns round as soon as it has arrived.
 - Over a drop it stays in the air at the end of its way; against stone it stops there.
 - It flies 7.6 m, so that it comes to rest inside the picture. With no lightning in it a cold light wanders over the iron itself out there, so that he finds it; a thin thread of static only while he calls it.
+- As it leaves his hand it is 1.7 m before him already, and he has lunged. So the first test of the flight goes from where he stood as he clicked to where the hammer is (`throws`): nobody close to him is passed by. One body with several places to strike (`one`) is one enemy: one blow a flight.
 - One pass of the throw kills an ordinary skeleton (THROW.damage). The stop per enemy stays under .06 s: bone-hits.js lifts anything longer to .15.
 - A charged throw leaps from the flying hammer to those beside its way, not from body to body.
 - A slam over a ledge lands on the last floor before it.
@@ -32,4 +33,4 @@ Owner: the Norse hammer in one hand. Right click throws it, right click again ca
 Origin in the fist, handle along +Y, the two striking faces to -X and +X, the middle of the head .335 m up (.35 after `fit` in mjolnir.js, COM and HEAD count on it). The forked channels: either a material whose name has channel, glow, fork, rune or emis in it, or an emissive map on the one material. Black by themselves: `burns` in mjolnir-fx.js fills them.
 
 ## Tools (tools/vista/weapons/mjolnir/)
-`test.mjs` every move with real mouse buttons (`without`: nothing of it without the flag); `boss.mjs scorpion|door`; `cost.mjs --tier Medium|High` frame time, refuses while the card is busy; `look.mjs`, `film.mjs` pictures from the game's camera; `bolts.mjs <folder> --stage 1..3 --enemy dead|pack|scorpion|lady --tier High|Medium` the lightning of every move, picture by picture; `card.mjs` the card.
+`test.mjs` every move with real mouse buttons (`without`: nothing of it without the flag); `boss.mjs scorpion|door`; `near.mjs [dead|runner|flyer|stalker]` whoever stands close before him is met by the throw; `cost.mjs --tier Medium|High` frame time, refuses while the card is busy; `look.mjs`, `film.mjs` pictures from the game's camera; `bolts.mjs <folder> --stage 1..3 --enemy dead|pack|scorpion|lady --tier High|Medium` the lightning of every move, picture by picture; `card.mjs` the card.
