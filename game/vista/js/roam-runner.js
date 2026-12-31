@@ -5,7 +5,7 @@
 // Its reach follows SIZE.runner (1.3) and is written here in the metres of that body.
 import {Sound,hears} from './runner-snd.js';
 const R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),hyp=Math.hypot,TAU=Math.PI*2;
-const LEAP=.75/* how high it is over the ground in the middle of its leap: the clip jumps by itself, the rules only have to know it */,MEAL={file:'assets/court/props/ox_bones.glb',long:2.7,girth:.46,sink:.05,least:5/* so many of them have one */,most:6/* so many find room at it */,stand:1.46/* from the root to the mouth, feeding */};
+const LEAP=.75/* how high it is over the ground in the middle of its leap: the clip jumps by itself, the rules only have to know it */,MEAL={file:'assets/court/props/ox_bones.glb',long:2.7,girth:.46,sink:.05,least:5/* so many of them have one */,most:6/* so many find room at it */,stand:1.30/* from the root to the mouth, feeding */};
 const LONG=[.55,-.05,-.7],ROOM=.62;/* metres before and behind the middle of its trunk, and how far apart two trunks keep */
 const ICE={hold:.07,next:.028,most:.155,sword:5.7,stop:[.085,.034]};/* struck dead in the ice: as the frozen dead (fight-dead.js) */
 
@@ -31,13 +31,13 @@ class Body{
   if(w==='idle'||w==='up'){r.alert=this.hunts||w==='up';r.play('idle',f)}else if(w==='ready'){r.alert=true;r.play('idle',f)}
   else if(w==='walk'||w==='run'||w==='circle')this.gait(w==='run'?9:w==='circle'?2:0);
   else if(w==='rest'){r.alert=false;r.play('sleep',f)}else if(w==='watch')r.play('guard',f);else if(w==='feed'){this.left=4+7*R();r.play(R()<.3?'feed_tug':'feed',f)}else if(w==='pair'){r.alert=false;r.play('idle',f)}
-  else if(w==='alert'){/* the one who has found him calls; the others look up */r.play(this.calls?'call':'notice',{speed:this.calls?1.25:/^feed/.test(r.clip)?.75:r.clip==='sleep'?.8:1,fade:/^feed/.test(r.clip)?.2:undefined});this.calls=false}
+  else if(w==='alert'){/* the one who has found him calls; the others look up */r.play(this.calls?'call':'notice',{speed:this.calls?1.25:/^feed/.test(r.clip)?.75:r.clip==='sleep'?.8:1,fade:/^feed/.test(r.clip)?.3:undefined});this.calls=false}
   else if(w==='hurt')r.play('reel');else if(w==='step')r.play('flinch');
   else if(w==='fly')this.flung();else if(w==='down')this.lands();
   else if(w==='die'){/* thrown it stays limp until the ground has it; else it falls where it stands */if(!this.q?.fly)this.lands()}
   else r.play(w,o.speed?{speed:o.speed}:undefined)}
  // on foot: which gait goes with this speed. It holds on to the one it has
- gait(v){const now=this.r.clip,hunt=this.hunts,c=v>(now==='run'?2.2:3.8)?'run':hunt||this.word==='circle'?'circle':'walk';if(c==='walk')this.r.alert=false;/* and not to and fro between two of them */if(!this.foot||c!==now&&this.t>this.kept){this.r.play(c,{fade:this.foot?.40:.26});this.kept=this.t+.55}this.foot=true}
+ gait(v){const now=this.r.clip,hunt=this.hunts,c=v>(now==='run'?2.2:3.8)?'run':hunt||this.word==='circle'?'circle':'walk';if(c==='walk')this.r.alert=false;/* and not to and fro between two of them */if(!this.foot||c!==now&&this.t>this.kept){this.r.play(c,{fade:this.foot?.40:hunt?.26:now==='sleep'?.8/* it has to get up first */:/^(feed|guard|squabble)/.test(now)?.6:.26});this.kept=this.t+.55}this.foot=true}
  // thrown off its feet: over, away from the blow, as hard as it was, and a little round its own length
  flung(){this.r.play('thrown');this.air=this.toss=true}
  tossed(f){this.toss=false;/* the rules say the word first and the force after it */const r=this.r,v=hyp(...f.v),k=Math.min(8.5,1.6+.42*v),s=R()<.5?-1:1;r.thrown(-k*(.85+.5*R()),s*k*.3*R(),s*k*(.35+.55*R()))}
@@ -53,7 +53,7 @@ class Body{
   /* what it looks at */const near=hyp(h.x-p.x,h.z-p.z);if(q.lives&&(this.hunts||q.state==='alert'||q.role==='watch'&&q.sure>.25&&near<12))r.lookAt(h.x,h.y+1.25,h.z);else if(this.mate)r.lookAt(this.mate.x,this.mate.y+.9,this.mate.z);else r.lookAt(null);
   this.turns(dt);/* the lunge goes to him, not to the end of its measure: where the rules' step would leave its jaws a hand short they are thrown that much farther, and gathered in again after it */const T=q.state==='strike'&&q.now?.name==='nip'?q.t-q.now.wind:-1;if(T>0&&T<=q.now.strike+.02){const e=turn(Math.atan2(h.x-q.x,h.z-q.z),this.yaw),d=hyp(h.x-q.x,h.z-q.z);if(Math.abs(e)<.5)this.lunge=Math.max(this.lunge,cl(d-2.0,0,d<3?.95:.4/* he got away: no use in it */)*ss(0,.055,T))}else this.lunge*=Math.exp(-dt*7);const l=this.lunge>.004?this.lunge:(this.lunge=0),s=Math.sin(this.yaw)*l+this.lag[0],c=Math.cos(this.yaw)*l+this.lag[1];r.place(p.x+s,p.y,p.z+c,this.yaw);r.update(dt)}
  // the rules look at him in the next moment, whatever it was doing: an animal has to bring its weight round. And who runs past him at full speed runs the way it goes, only its neck stays on him
- turns(dt){const q=this.q;if(q.state==='fly'||q.state==='dead'||!q.lives){this.yaw=this.face;this.w=0;return}if(dt<=0)return;let to=this.face;if(this.word==='circle'&&this.v>2)to+=cl(turn(Math.atan2(this.vx,this.vz),this.face),-1.25,1.25)*ss(2,4.5,this.v);const n=Math.ceil(dt/.02),h=dt/n,s=q.state==='strike'?20:15;for(let i=0;i<n;i++){this.w+=(turn(to,this.yaw)*s*s-1.9*s*this.w)*h;this.w=cl(this.w,-11,11);this.yaw+=this.w*h}}
+ turns(dt){const q=this.q;if(q.state==='fly'||q.state==='dead'||!q.lives){this.yaw=this.face;this.w=0;return}if(dt<=0)return;let to=this.face;if(this.word==='circle'&&this.v>2)to+=cl(turn(Math.atan2(this.vx,this.vz),this.face),-1.25,1.25)*ss(2,4.5,this.v);const n=Math.ceil(dt/.02),h=dt/n,calm=!this.hunts&&/^(walk|feed|pair|watch|idle|rest)$/.test(this.word)/* among its own it comes round like the weight it is: a metre of neck goes with it */,s=q.state==='strike'?20:calm?8:15,top=calm?2.8:11;for(let i=0;i<n;i++){this.w+=(turn(to,this.yaw)*s*s-1.9*s*this.w)*h;this.w=cl(this.w,-top,top);this.yaw+=this.w*h}}
 }
 
 /* ---- the carcass: the bones of an ox, not long dead ---- */
@@ -69,7 +69,7 @@ class Meal{
  // what one finds who comes to it from that side: the place on the bones that is farthest out there
  bite(a){const s=Math.sin(a),c=Math.cos(a);let b=null,k=-9;for(const p of this.P){const x=p[0]-this.x,z=p[2]-this.z,on=x*s+z*c-Math.abs(x*c-z*s)*.9+.25*(p[1]>.2&&p[1]<.5);if(on>k){k=on;b=p}}return[b[0],b[1]+this.y,b[2]]}
  // the best one for who stands here and looks there
- from(x,z){let b=null,k=9;for(const p of this.P){const d=hyp(p[0]-x,p[2]-z),e=Math.abs(d-1.42)+.3*Math.abs(p[1]-.3);if(e<k){k=e;b=p}}return b&&k<.5?[b[0],b[1]+this.y,b[2]]:null}
+ from(x,z){let b=null,k=9;for(const p of this.P){const d=hyp(p[0]-x,p[2]-z),e=Math.abs(d-1.27)+.3*Math.abs(p[1]-.3);if(e<k){k=e;b=p}}return b&&k<.5?[b[0],b[1]+this.y,b[2]]:null}
 }
 
 /* ---- all of them ---- */
@@ -96,7 +96,7 @@ class Herd{
  apart(L,dt){const n=L.length;for(let i=0;i<n;i++){const a=L[i];if(a.lies||a.absent||a.iced||a.caught>0)continue;for(let j=0;j<i;j++){const b=L[j];if(b.lies||b.absent||b.iced||b.caught>0)continue;const dx=a.x-b.x,dz=a.z-b.z;if(dx*dx+dz*dz>4.6)continue;const as=Math.sin(a.b.yaw),ac=Math.cos(a.b.yaw),bs=Math.sin(b.b.yaw),bc=Math.cos(b.b.yaw);let m=ROOM,x=0,z=0;for(const p of LONG)for(const q of LONG){const u=dx+as*p-bs*q,v=dz+ac*p-bc*q,l=hyp(u,v);if(l<m){m=l;x=u;z=v}}if(m>=ROOM)continue;if(m<.02){x=ac;z=-as;m=1}else{x/=m;z/=m}const k=Math.min((ROOM-m)*10,3)*dt,fa=a.state==='strike'?0:b.state==='strike'?1:.5;this.shifts(a,x*k*fa,z*k*fa);this.shifts(b,-x*k*(1-fa),-z*k*(1-fa))}}}
  shifts(q,x,z){if(!x&&!z)return;const A=this.F.arena,w={x:q.x,z:q.z},at={x:q.x+x,z:q.z+z};A.keep(at,q.K.r+.06,w);const y=A.y(at.x,at.z);if(y!==null&&Math.abs(y-q.y)<.5){q.x=at.x;q.z=at.z}}
  // while nobody disturbs them: each has its head at the bones, and two of them quarrel
- calm(p,dt){for(const q of p.live){/* a hand's breadth from its place and in nobody's way: that is near enough */if(!q.sat&&!q.iced&&(q.speed||0)<.15&&(q.role==='feed'?hyp(q.x-q.seat[0],q.z-q.seat[1])<.45:hyp(q.x-q.seat[0],q.z-q.seat[1])<.9)&&(q.idle=(q.idle||0)+dt)>.3){q.sat=true;q.idle=0}if(!q.sat||q.iced||q.state!=='stay'||q.role!==q.b.word)continue;const r=q.b.r;if(q.role==='feed'){let f=q.meat;if(!f||hyp(f[0]-q.x,f[2]-q.z)>1.72||hyp(f[0]-q.x,f[2]-q.z)<1.15)f=q.meat=p.meal?.from(q.x,q.z)??null;const to=f?Math.atan2(f[0]-q.x,f[2]-q.z):q.face,d=turn(to,q.face);q.face+=cl(d,-2.4*dt,2.4*dt);if(f&&Math.abs(d)<.5)q.b.eats(f);else q.b.eats(null)}
+ calm(p,dt){for(const q of p.live){/* a hand's breadth from its place and in nobody's way: that is near enough */if(!q.sat&&!q.iced&&(q.speed||0)<.15&&(q.role==='feed'?hyp(q.x-q.seat[0],q.z-q.seat[1])<.45:hyp(q.x-q.seat[0],q.z-q.seat[1])<.9)&&(q.idle=(q.idle||0)+dt)>.3){q.sat=true;q.idle=0}if(!q.sat||q.iced||q.state!=='stay'||q.role!==q.b.word)continue;const r=q.b.r;if(q.role==='feed'){let f=q.meat;if(!f||hyp(f[0]-q.x,f[2]-q.z)>1.56||hyp(f[0]-q.x,f[2]-q.z)<1.0)f=q.meat=p.meal?.from(q.x,q.z)??null;const to=f?Math.atan2(f[0]-q.x,f[2]-q.z):q.face,d=turn(to,q.face);q.face+=cl(d,-2.4*dt,2.4*dt);if(f&&Math.abs(d)<.5)q.b.eats(f);else q.b.eats(null)}
    else if(q.role==='pair'){const m=q.mate;if(!m||!m.lives||m.role!=='pair'){q.mate=q.b.mate=null;q.role='rest';continue}q.face+=cl(turn(Math.atan2(m.x-q.x,m.z-q.z),q.face),-3*dt,3*dt);if(m.sat&&q.n<m.n&&(q.row=(q.row??1+R())-dt)<0&&hyp(q.x-m.x,q.z-m.z)<3.4){q.row=2+(R()<.6?.05+.3*R():2+4*R());const s=R()<.5?1:-1;r.play('squabble',{side:s});m.b.r.play('squabble',{side:-s})}}}
   for(const q of p.live)if(q.role!=='feed'||!q.sat){if(q.meat){q.meat=null;q.b.eats(null)}}}
 

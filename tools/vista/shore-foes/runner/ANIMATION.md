@@ -42,3 +42,12 @@ Measured on 31 December 2026 at 1.3: slide in walk, run and circle .03 to .19 cm
 - **A foot left far behind** by a shove lets go and follows (`runner-pose.js`, body); before, the hips fell .4 m in one picture.
 
 Tests, one at a time: `bite.mjs stands|runs|fights` (when and where the jaws meet, jumps, trunks), `pack.mjs calm|wild|home` and `ends.mjs <folder>` (pictures: eating, hunting, going home; thrown, burnt, frozen, held, taken, sinking), `film.mjs one|two|three <out.mp4>` (played with keys and mouse; wants mp4-muxer, `MP4_MUXER=<its .js>`), `../../roam/all.mjs runner <names>` (twelve weapons a run: they run out).
+
+## The head at the carcass (feed.mjs)
+
+`node feed.mjs measure [--sec 60] [--seed 5] [--with <folder with js/>]` lets eight eat under the game's own rules and reports how fast the point of the beak goes from one picture to the next, and how hard that changes. `film out.mp4` and `strip out.jpg` show it.
+
+- What was wrong: the food lay farther than the neck reaches (1.46 m from the root, the mouth comes to about 1.2), and the way of the neck was sought anew in every picture. It found one bend, then the other. On top of that the hold came on in a tenth of a second from an upright neck.
+- Now `Pose.ik` keeps what the neck gives from one moment to the next, `pinw` comes on and goes like a weight, `goalW` goes over to another piece of food, and what the neck cannot reach the body leans in for (`reach`, up to 17 cm). Seats are 1.30 m from the bite.
+- Down to the food takes .72 s, up from it .62; among their own the head looks round and the body turns (2.8 rad/s) at the pace of a heavy animal. Hunting nothing of that is slower.
+- Setting off in a turn it takes quicker steps (`hurry`), and the hips go to meet a foot before it stands: they used to drop by up to 36 cm.
