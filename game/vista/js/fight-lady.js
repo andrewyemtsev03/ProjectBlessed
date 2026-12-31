@@ -231,6 +231,6 @@ export class Mind extends Foe{
 
 /* ---- her sounds: glass, stone, wet air, heat, never a note and never a voice. Takes, loudness, pitch and distance are what the painted game plays ---- */
 export class Sound extends FightSound{
- constructor(ear){super(ear,{dir:'',list:Object.fromEntries(Object.entries({blaze:1,chunk:4,crack:6,drag:4,fall:1,glance:2,glint:2,grind:2,leak:1,open:1,out:1,pour:4,rush:4,shat:4,shed:4,step:4,stone:2,tear:3,tick:4,turn:4,waltz:2,wind:4}).map(([k,n])=>['lady/lady'+k,n]))})}
+ constructor(ear){super(ear,{dir:'',list:Object.fromEntries(Object.entries({blaze:1,chunk:4,crack:6,drag:4,fall:1,glance:2,glint:3,grind:2,leak:1,open:1,out:1,pour:4,rush:4,shat:4,shed:4,step:6,stone:2,tear:3,tick:4,turn:4,waltz:2,wind:4}).map(([k,n])=>['lady/lady'+k,n]))})}
  cue(n,o={}){const f=window.FIGHT?.f;return this.play('lady/lady'+n,{at:f?[f.x,f.z]:null,w:.16,far:15,...o})}
 }

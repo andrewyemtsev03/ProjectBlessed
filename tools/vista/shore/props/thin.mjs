@@ -8,11 +8,11 @@ const src=await new NodeIO().read(path.join(D,'shape.glb')),pr=src.getRoot().lis
 // into place. The normals follow the stretch
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 {const h=1e-4;let flip=0;for(let i=0;i<H.P.length;i+=3){const p=[H.P[i],H.P[i+1],H.P[i+2]],q=K.to(...p),J=[0,1,2].map(k=>{const a=[...p];a[k]+=h;const r=K.to(...a);return[(r[0]-q[0])/h,(r[1]-q[1])/h,(r[2]-q[2])/h]}),C=[cross(J[1],J[2]),cross(J[2],J[0]),cross(J[0],J[1])],n=[0,1,2].map(e=>H.N[i]*C[0][e]+H.N[i+1]*C[1][e]+H.N[i+2]*C[2][e]),s=Math.sign(J[0][0]*C[0][0]+J[0][1]*C[0][1]+J[0][2]*C[0][2])||1,l=(Math.hypot(...n)||1)*s;flip+=s<0;H.P.set(q,i);H.N.set([n[0]/l,n[1]/l,n[2]/l],i)}if(flip>H.P.length/6)for(let t=0;t<H.I.length;t+=3){const a=H.I[t];H.I[t]=H.I[t+1];H.I[t+1]=a}say(name,H.I.length/3,'triangles in place',flip?'mirrored':'')}
-// thin
 const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let i=0;i<H.P.length;i++){lo[i%3]=Math.min(lo[i%3],H.P[i]);hi[i%3]=Math.max(hi[i%3],H.P[i])}
+// thin
 const n=H.P.length/3,A=new Float32Array(n*5);for(let i=0;i<n;i++){A.set(H.N.subarray(i*3,i*3+3),i*5);A.set(H.U.subarray(i*2,i*2+2),i*5+3)}
 let [I,e]=S.simplifyWithAttributes(H.I,H.P,3,A,5,[.12,.12,.12,.5,.5],null,K.want*3,K.err,[]);const [map,cnt]=E.reorderMesh(I,true,true),L={P:new Float32Array(cnt*3),N:new Float32Array(cnt*3),U:new Float32Array(cnt*2),I};
-for(let i=0;i<n;i++){const j=map[i];if(j===0xffffffff)continue;L.P.set(H.P.subarray(i*3,i*3+3),j*3);L.N.set(H.N.subarray(i*3,i*3+3),j*3);L.U.set(H.U.subarray(i*2,i*2+2),j*2)}
+for(let i=0;i<n;i++){const j=map[i];/* nobody asks for it any more. The list ends with the last one that is asked for */if(j===undefined||j===0xffffffff)continue;L.P.set(H.P.subarray(i*3,i*3+3),j*3);L.N.set(H.N.subarray(i*3,i*3+3),j*3);L.U.set(H.U.subarray(i*2,i*2+2),j*2)}
 say('thin',I.length/3,'triangles',cnt,'corners, off by',(e*Math.max(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2])*1e3).toFixed(1)+' mm','| box',lo.map(v=>v.toFixed(2)).join(),hi.map(v=>v.toFixed(2)).join());
 // the picture of normals. frame of a triangle as gpu/material.js has it: where u and where v grow on the surface, each made one long; glTF counts v downwards and its map upwards
 const nm=await sharp(path.join(D,'normal.png'),{limitInputPixels:false}).removeAlpha().resize(N,N).raw().toBuffer(),W=new Float32Array(N*N*3),ok=new Uint8Array(N*N);
