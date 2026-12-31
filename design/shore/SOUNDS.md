@@ -1,5 +1,7 @@
 # The sounds of the Lost Shore: the dinosaurs, and the place
 
+The place's own sounds are attached by `js/more-snd.js` once its line stands in `gpu-fight.html` ([../SOUND-AUDIT.md](../SOUND-AUDIT.md), lines 1 and 2). Do not attach them a second time. How far river, jungle, cave and rocks are it asks the place itself (`place.heard`, `js/shore-heard.js`), and the waves that are drawn are told to it from there. What each weapon sounds like in hide and on horn: `tools/vista/shore-snd/arms.py`.
+
 Carrion runner (`runner-…`), Surf stalker (`surf-…`), Cliff flyer (`flyer-…`): 78 files, 28 sounds. The two that stand alone, the Club-tail (`club-…`) and the Tyrant (`tyrant-…`): 119 files, 53 sounds. After the lists in `DINOSAURS.md` 3 to 7. **Measured, not listened to.** Nobody has heard any of them yet; the owner's ear decides.
 
 **To listen:** serve the repository root with any static server and open `/tools/vista/shore-snd/listen.html`. Every sound is on a button, as loud against the others as in the fight.
@@ -70,12 +72,12 @@ A name alone in the third column is the word that plays it: said by the body at 
 | `club-flesh` | 3 | steel behind the plates | Into something thick and soft. |
 | `club-crack` | 1 | at 40% the club splits | One dry crack as thick as a tree. |
 | `club-crash` | 2 | the shove ends in rock | Horn, stone, grit coming down. |
-| `club-groan` | 3 | **its warning**; short and quiet before hammer, circle, drop; when it is roused | From the belly, jaws shut, long and unwilling. |
-| `club-grunt` | 4 | sweep, shove, drop, pulling free | Breath pushed out by the blow. |
+| `club-groan` | 4 | **its warning**; short and quiet before hammer, circle, drop; when it is roused | 0-2 the wind of before, 3 of cattle and a camel (`tools/vista/sound/real/`). To be redone without a moan: snorts, nostrils, effort. |
+| `club-grunt` | 7 | sweep, shove, drop, pulling free | Breath pushed out by the blow. |
 | `club-heave` | 2 | hammer, circle | Everything it has. |
 | `club-pain` | 3 | a blow now and then, a hard one sooner | A short cracked bellow. |
 | `club-dazed` | 2 | dazed, staggering | A groan that starts twice and gives up. |
-| `club-die` | 1 | death | A groan that sinks, breaks, and runs on as breath. |
+| `club-die` | 1 | death | The one of before, until failing breath takes its place. |
 | `club-chew` | 3 | while it grazes (needs line 2 below) | A tuft torn off, jaws that grind it. |
 
 ### The Tyrant
@@ -89,7 +91,7 @@ A plain animal. No scream, no elephant: a great deal of air through a wide throa
 | `tyrant-wake` | 1 | clip `wake`, 2.4 s | Nose, a breath that fills it, legs, and the growl as it stands. |
 | `tyrant-breath` | 3 | standing, between blows | In through the nose, out wider. |
 | `tyrant-sniff` | 2 | he is on its blind side; before the run | Short pulls, one long. |
-| `tyrant-growl` | 2 | he is on its blind side; before plough, tail, slam | Single beats of the chest, jaws shut. |
+| `tyrant-growl` | 5 | he is on its blind side; before plough, tail, slam | Lions and a tiger from close by, jaws shut, an alligator under them (`tools/vista/sound/real/`). |
 | `tyrant-jaw` | 2 | **tell of the bite** `bite_wind`, `bite_again` | The hinge creaks, spit, breath already there. |
 | `tyrant-snap` | 3 | `bite`: the jaws meet | Two halves of a skull. Short, nothing after it. |
 | `tyrant-claws` | 3 | **tell of the run** (twice); before plough and slam | One scrape, sand flies far behind. |
@@ -101,7 +103,7 @@ A plain animal. No scream, no elephant: a great deal of air through a wide throa
 | `tyrant-slam` | 2 | `slam`: the flank arrives | Hide and ribs, then the weight on one leg. |
 | `tyrant-grunt` | 3 | stamp, tail, slam | Short, from low down. |
 | `tyrant-inhale` | 2 | **wind of the roar**, first .7 s of clip `roar` | It takes the air away from him. |
-| `tyrant-roar` | 2 | the roar, from .7 s; once more, softer, when he leaves | A wall of breath with a chest behind it that breaks into beats and spit. |
+| `tyrant-roar` | 5 | the roar, from .7 s; once more, softer, when he leaves | A big cat's throat wide open, an alligator's chest under it, an elephant's breath; it tears, stops, starts, and flutters out (`tools/vista/sound/real/`). |
 | `tyrant-flesh` | 3 | steel | It goes in, and nothing answers. |
 | `tyrant-pain` | 3 | a blow now and then, a hard one sooner | More anger than hurt. |
 | `tyrant-crash` | 2 | the run ends in rock or trunk | Skull, shoulder, grit. |
@@ -320,6 +322,8 @@ Made by `check_shore.py` from the finished files.
 | `runner-nip0` | 0.80 | -3.4 | -16.5 | 2536 | 0.59 | 10 | 0 | 0 |
 | `runner-nip1` | 0.80 | -1.8 | -16.5 | 2620 | 0.64 | 9 | 0 | 0 |
 | `runner-nip2` | 0.80 | -3.3 | -16.5 | 2708 | 0.60 | 7 | 0 | 0 |
+| `runner-nip3` | 0.80 | -1.9 | -16.5 | 2690 | 0.64 | 7 | 0 | 0 |
+| `runner-nip4` | 0.80 | -2.6 | -16.5 | 2567 | 0.61 | 9 | 0 | 0 |
 | `runner-step0` | 0.17 | -18.2 | -27.0 | 999 | 0.69 | 8 | 120 | 0 |
 | `runner-step1` | 0.17 | -18.2 | -27.0 | 795 | 0.74 | 8 | 60 | 0 |
 | `runner-step2` | 0.17 | -15.7 | -27.0 | 2499 | 0.77 | 9 | 40 | 0 |
@@ -338,6 +342,8 @@ Made by `check_shore.py` from the finished files.
 | `surf-part0` | 1.30 | -13.9 | -22.0 | 1048 | 0.62 | 4 | 20 | 0 |
 | `surf-part1` | 1.55 | -12.6 | -22.0 | 1175 | 0.60 | 4 | 30 | 0 |
 | `surf-part2` | 1.10 | -12.8 | -22.0 | 1123 | 0.60 | 4 | 30 | 0 |
+| `surf-part3` | 1.42 | -13.6 | -22.0 | 1267 | 0.62 | 4 | 10 | 0 |
+| `surf-part4` | 1.20 | -14.2 | -22.0 | 1391 | 0.60 | 4 | 30 | 0 |
 | `surf-runoff0` | 2.10 | -4.3 | -17.0 | 2079 | 0.62 | 4 | 50 | 0 |
 | `surf-runoff1` | 2.10 | -8.5 | -17.0 | 1853 | 0.63 | 4 | 50 | 0 |
 | `surf-rattle0` | 1.60 | -7.9 | -19.0 | 437 | 0.65 | 3 | 30 | 0 |
@@ -372,6 +378,8 @@ Made by `check_shore.py` from the finished files.
 | `flyer-clack0` | 0.16 | -1.5 | -18.0 | 1677 | 0.69 | 9 | 0 | 0 |
 | `flyer-clack1` | 0.18 | -2.6 | -18.0 | 1486 | 0.58 | 9 | 0 | 0 |
 | `flyer-clack2` | 0.14 | -2.1 | -18.0 | 1214 | 0.74 | 9 | 0 | 0 |
+| `flyer-clack3` | 0.17 | -2.8 | -18.0 | 1092 | 0.75 | 9 | 0 | 0 |
+| `flyer-clack4` | 0.15 | -2.6 | -18.0 | 1065 | 0.73 | 7 | 0 | 0 |
 | `flyer-beak0` | 0.68 | -1.4 | -14.5 | 498 | 0.69 | 7 | 30 | 0 |
 | `flyer-beak1` | 0.68 | -2.1 | -14.5 | 595 | 0.79 | 6 | 10 | 0 |
 | `flyer-knuckle0` | 0.27 | -17.5 | -26.0 | 654 | 0.68 | 6 | 50 | 0 |
@@ -426,6 +434,8 @@ Made by `check_shore.py` from the finished files.
 | `club-flesh0` | 0.23 | -3.5 | -15.0 | 761 | 0.65 | 10 | 10 | 0 |
 | `club-flesh1` | 0.23 | -4.3 | -15.0 | 1036 | 0.66 | 8 | 10 | 0 |
 | `club-flesh2` | 0.23 | -2.2 | -15.0 | 1022 | 0.74 | 9 | 30 | 0 |
+| `club-flesh3` | 0.23 | -2.3 | -15.0 | 685 | 0.69 | 10 | 10 | 0 |
+| `club-flesh4` | 0.23 | -4.8 | -15.0 | 858 | 0.76 | 9 | 0 | 0 |
 | `club-crack0` | 0.58 | -1.9 | -12.0 | 656 | 0.62 | 7 | 0 | 0 |
 | `club-crash0` | 0.88 | -2.2 | -12.0 | 369 | 0.68 | 5 | 10 | 0 |
 | `club-crash1` | 0.88 | -1.5 | -12.0 | 489 | 0.71 | 6 | 10 | 0 |
@@ -485,6 +495,8 @@ Made by `check_shore.py` from the finished files.
 | `tyrant-flesh0` | 0.25 | -4.1 | -15.0 | 728 | 0.70 | 11 | 10 | 0 |
 | `tyrant-flesh1` | 0.25 | -5.6 | -15.0 | 734 | 0.64 | 9 | 0 | 0 |
 | `tyrant-flesh2` | 0.25 | -3.8 | -15.0 | 642 | 0.66 | 9 | 0 | 0 |
+| `tyrant-flesh3` | 0.25 | -4.4 | -15.0 | 698 | 0.68 | 9 | 0 | 0 |
+| `tyrant-flesh4` | 0.25 | -5.6 | -15.0 | 801 | 0.61 | 8 | 0 | 0 |
 | `tyrant-pain0` | 0.80 | -6.5 | -15.5 | 382 | 0.66 | 3 | 50 | 0 |
 | `tyrant-pain1` | 0.72 | -6.5 | -15.5 | 395 | 0.67 | 4 | 30 | 0 |
 | `tyrant-pain2` | 0.90 | -6.5 | -15.5 | 322 | 0.69 | 3 | 80 | 0 |

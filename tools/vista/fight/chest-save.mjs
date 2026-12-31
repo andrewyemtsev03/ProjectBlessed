@@ -2,7 +2,7 @@
 //   node chest-save.mjs [folder with the js to test, default game/vista/js]
 import {register} from 'node:module';import fs from 'node:fs';import path from 'node:path';import {pathToFileURL as url,fileURLToPath} from 'node:url';
 const JS=path.resolve(process.argv[2]||fileURLToPath(new URL('../../../game/vista/js',import.meta.url))),at=f=>url(path.join(JS,f)).href;
-const STUB={'./fight.js':'export const before=globalThis.BEFORE;','./held.js':'export const blank=(a,id)=>globalThis.BLANK(id);export const enterItem=()=>{};','./relic-bodies.js':'export const relicBody=async()=>({visible:true,removeFromParent(){}});'};
+const STUB={'./fight.js':'export const before=globalThis.BEFORE;','./held.js':'export const blank=(a,id)=>globalThis.BLANK(id);export const enterItem=()=>{};export const ahead=async()=>{};','./relic-bodies.js':'export const relicBody=async()=>({visible:true,removeFromParent(){}});'};
 register('data:text/javascript,'+encodeURIComponent(`const S=${JSON.stringify(STUB)};export async function resolve(s,c,n){return c.parentURL?.includes('inventory-fight.js')&&S[s]?{url:'data:text/javascript,'+encodeURIComponent(S[s]),shortCircuit:true}:n(s,c)}export async function load(u,c,n){return n(u,u.startsWith('file:')?{...c,format:'module'}:c)}`));
 /* the same dice every time */let dice=7;Math.random=()=>(dice=dice*16807%2147483647)/2147483647;
 const {validGunAffixes:valid,gunStats}=await import(at('gun-affixes.js'));

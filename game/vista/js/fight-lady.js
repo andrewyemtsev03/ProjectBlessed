@@ -113,7 +113,7 @@ export class Mind extends Foe{
  next=[];
  choose(d){const f=this.f,P=f.phase;f.chain=f.chain0=P;f.long=false;let s=this.next.shift();if(!s){if(P<3&&++f.count>(f.saw?3:2)){f.count=0;f.saw=1;return this.toSeat()}
    const L=d<3.9?['coil','coil','aim']:d<7?['aim','weep','aim']:['aim','weep','weep'];if(P>1)L.push('loosen','loosen');if(P===2)L.push('glint','glint');if(P===3){L.push('waltz','waltz');L.splice(0,L.length,...L.filter(k=>k!=='weep'))}for(let i=0;i<6;i++){s=L[R()*L.length|0];if(s!==f.last||s==='coil')break}}
-  f.last=s;this.note('does',{what:s});if(s==='seat')return this.toSeat();if(s==='glint')return this.glint();if(s==='waltz'){f.long=true;this.enterState('coil','waltz_wind')}else if(s==='aim')this.aim();else{this.enterState(s);if(s==='loosen')f.volley=0}if(s!=='weep')this.snd.cue('wind',{g:.85})}
+  f.last=s;this.note('does',{what:s});if(s==='seat')return this.toSeat();if(s==='glint')return this.glint();if(s==='waltz'){f.long=true;this.enterState('coil','waltz_wind')}else if(s==='aim')this.aim();else{this.enterState(s);if(s==='loosen')f.volley=0}if(s!=='weep')this.snd.cue('wind',{g:1.35})}
  glint(){this.enterState('glint','glint',{dir:R()<.5?-1:1});this.snd.cue('glint',{g:1.1,far:20});if(!this.told.glance){this.told.glance=1;this.hud.caption('A glance','Her light sweeps the floor once. Roll through it, or let stone take it.',4)}}
  // always one of the two seats furthest from him, on the far side of the picture, so that the shadows fall towards him
  toSeat(){const p=this.pos,L=this.O.seats.slice().sort((a,b)=>Math.hypot(b[0]-p.x,b[1]-p.z)-Math.hypot(a[0]-p.x,a[1]-p.z)),to=L[R()*2|0];if(this.standing().length<2)this.raise();this.enterState('seat','seat',{to})}
@@ -231,6 +231,6 @@ export class Mind extends Foe{
 
 /* ---- her sounds: glass, stone, wet air, heat, never a note and never a voice. Takes, loudness, pitch and distance are what the painted game plays ---- */
 export class Sound extends FightSound{
- constructor(ear){super(ear,{dir:'',list:Object.fromEntries(Object.entries({blaze:1,chunk:4,crack:4,drag:3,fall:1,glance:2,glint:2,grind:2,leak:1,open:1,out:1,pour:1,rush:2,shat:3,shed:2,step:4,stone:2,tear:3,tick:4,turn:2,waltz:1,wind:2}).map(([k,n])=>['lady/lady'+k,n]))})}
+ constructor(ear){super(ear,{dir:'',list:Object.fromEntries(Object.entries({blaze:1,chunk:4,crack:6,drag:4,fall:1,glance:2,glint:3,grind:2,leak:1,open:1,out:1,pour:4,rush:4,shat:4,shed:4,step:6,stone:2,tear:3,tick:4,turn:4,waltz:2,wind:4}).map(([k,n])=>['lady/lady'+k,n]))})}
  cue(n,o={}){const f=window.FIGHT?.f;return this.play('lady/lady'+n,{at:f?[f.x,f.z]:null,w:.16,far:15,...o})}
 }

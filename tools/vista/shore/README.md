@@ -59,7 +59,7 @@ The first place to roam in: a sunlit beach of the first days of the world, 210 m
 | `gpu/shore-dust.js` `wgsl/shore-dust.wgsl` | what his feet throw up: dust, damp crumbs, drops |
 | `gpu/wgsl/shore-thru` `shore-fill` | light and shade between the leaves; light from the bright sand |
 | `js/shore-wade.js` | wading slows him: the rule and its numbers |
-| `js/shore-heard.js` | tells the ear what only the place knows: how far the sea, the river, the jungle and the cave are, how deep he stands, and when a wave comes: the one that is heard is the one that is seen. The sounds are `js/shore-place-snd.js`, `snd/place/shore/`, `design/shore/SOUNDS.md` |
+| `js/shore-heard.js` | what the ear cannot know: how far the sea, the river, the jungle and the cave are, how deep he stands (`place.heard`), and when a wave comes: the one that is heard is the one that is seen. The voice itself is made once, by `js/more-snd.js`, out of `js/shore-place-snd.js`, `snd/place/shore/`, `design/shore/SOUNDS.md`; it is `place.snd` too. `play.mjs heard` writes down every sound that begins and says if one begins twice |
 | `js/fight-shore.js` | nobody: the fight page needs somebody to wait for |
 | `assets/shore/`, `gpu/baked/shore.bin` | written by the tools below. `assets/shore/foes/` is the animals' and not ours |
 
