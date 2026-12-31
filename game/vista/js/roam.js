@@ -6,7 +6,9 @@ import {Group} from 'three';import {Foe} from './fight-foe.js';import {stage} fr
 const Q=new URLSearchParams(location.search),hyp=Math.hypot,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),SEEN=36/* metres: nobody farther off is asked for by a weapon */;
 let P=null;/* what cast has made for the place */
 export const look={};
-export async function cast({ctx,place}){const A=anchorsOf(place),rnd=Math.random,only=Q.get('kind'),packs=A.pack.slice(0,+(Q.get('packs')??99)),kinds=new Map(),grounds=[];
+// (as fight-door.js: LOW)
+const LOW='body.lowbar #fight #foe{top:auto;bottom:98px;width:min(620px,100vw - 2*var(--orb,200px) - 70px);margin-left:0;transform:translateX(-50%)}body.lowbar #fight #say{top:auto;bottom:172px}@media(max-width:1500px){body.lowbar #fight #foe{bottom:114px}body.lowbar #fight #say{bottom:188px}}@media(max-width:1150px){body.lowbar #fight #foe{bottom:142px}body.lowbar #fight.vitals #say{bottom:216px}}';
+export async function cast({ctx,place}){{const s=document.createElement('style');s.textContent=LOW;document.head.append(s)}const A=anchorsOf(place),rnd=Math.random,only=Q.get('kind'),packs=A.pack.slice(0,+(Q.get('packs')??99)),kinds=new Map(),grounds=[];
  for(const [i,a] of packs.entries()){const id=only&&KINDS[only]?only:a.kind&&KINDS[a.kind]?a.kind:here.packs[i%here.packs.length];if(!kinds.has(id)){const m=await KINDS[id](),t=m.default;kinds.set(id,{table:{...KIND,...t,pace:{...KIND.pace,...t.pace},sight:{...KIND.sight,...t.sight}},n:0})}const k=kinds.get(id),[lo,hi]=k.table.pack?.size||PACK.size,n=cl(+Q.get('many')||a.size||Math.round(lo+(hi-lo)*rnd()),1,12)+(k.table.pack?.late?.many||0);grounds.push({a,k,at:k.n,n});k.n+=n}
  const root=new Group();root.name='who lives here';place.root.add(root);for(const k of kinds.values())k.herd=await k.table.load({ctx,place,n:k.n});const alone=[];if(Q.get('lone')!=='0')for(const [i,a] of A.lone.entries()){const kind=ALONE[Q.get('one')]||ALONE[a.kind]||ALONE[here.lone[i%here.lone.length]];if(kind)alone.push(await castLone({ctx,place},(await kind()).default,a,'lone'+(i+1)))}
  const chests=Q.get('chests')==='0'?null:await Chests.make({ctx,place,at:A.chest,gold:here.gold});P={A,kinds:[...kinds.values()],grounds,alone,chests};
@@ -45,7 +47,7 @@ class Roam extends Foe{
  kin(id){if(id===undefined)return this.alone.filter(l=>l.awake).flatMap(l=>(l.M.kin.length?[]:l.M.kin()||[]).map(n=>l.named(n)));return this.at_(id,q=>q.targets.map(g=>g.id),(M,n,l)=>M.kin(n).map(n=>l.named(n)))||[id]}
  reels(id,k){this.at_(id,q=>{if(!q.K.light)q.reels(k)},(M,n)=>M.reels?.(n,k))}
  seized(o){return this.at_(o.name,q=>q.seized(),(M,n)=>M.seized?.({...o,name:n}))??false}
- grips(){const L=[],p=this.pos,g=t=>({id:t.id,name:t.id,x:t.x,y:t.y+t.h*.85,z:t.z,nx:0,ny:1,nz:0,r:Math.min(.6,t.r),head:!!(t.small||t.light)});for(const b of this.all)if(b.there&&hyp(b.x-p.x,b.z-p.z)<20)L.push(g(b.target));for(const l of this.alone)if(l.dist()<20)L.push(...l.M.grips?l.M.grips().map(q=>({...q,name:l.named(q.name)})):l.targets().map(g));return L}
+ grips(){const L=[],p=this.pos,g=t=>({id:t.id,name:t.id,x:t.x,y:t.y+t.h*.85,z:t.z,nx:0,ny:1,nz:0,r:Math.min(.6,t.r),head:!!(t.small||t.light)});for(const b of this.all)if(b.there&&hyp(b.x-p.x,b.z-p.z)<20)L.push(g(b.target));for(const l of this.alone)if(l.dist()<20)L.push(...l.M.grips?l.M.grips().map(q=>({...q,id:l.named(q.id),name:l.named(q.name)})):l.targets().map(g));return L}
  mired(t){for(const l of this.alone)if(l.dist()<12)l.M.mired?.(t)}
  /* only bones come apart; anyone else just dies of it */kill(q,h){if(!q?.K)return null;if(q.K.bony)return q.herd.M.ends(q,h);q.dies({way:h?.way||[0,1]});return null}
  chips(x,y,z,...a){let b=null,d=2.2;for(const q of this.all){const e=hyp(q.x-x,q.z-z);if(e<d){d=e;b=q}}b?.K.own?.chips?.(b,x,y,z,...a)}
@@ -75,7 +77,7 @@ class Roam extends Foe{
  // a very large one may ask for the farther view (camera.js: BIG) as long as he fights: in and out within two seconds, and what the player has turned the wheel to stays on top of it
  view(dt){const g=this.F.rig.g,want=this.alone.some(l=>l.kind.view==='far'&&(l.mode==='fight'&&!l.dead||l.dead&&l.M.f.st<3))?1:0;if(want===(this.near_??0)&&this.eye===undefined)return;this.near_=want;const k0=this.eye??0,k=this.eye=cl(k0+Math.sign(want-k0)*dt/1.8),e=x=>x*x*(3-2*x);this.room??=Math.max(0,BIG.dist-g.dist);const d=(e(k)-e(k0))*this.room;g.dist+=d;this.F.rig.gd+=d;this.F.rig.gdT+=d;if(k===0)this.eye=undefined}
  // the bar on the glass is that of the one he has to do with: awake, and the nearest
- bar(){let b=null;for(const l of this.alone)if(l.shown()&&(!b||l.dist()<b.dist()))b=l;if(b!==this.shows){this.shows=b;if(b){this.name??=this.hud.foe.querySelector('b');this.name.textContent=b.kind.name;const h=this.hud.b.foe;h[2]=h[3]=b.M.f.hp/b.M.max}}const f=this.rest;if(b){this.max=b.M.max;f.hp=Math.max(0,b.M.f.hp);f.x=b.M.f.x;f.y=b.M.f.y;f.z=b.M.f.z}else f.hp=this.max}
+ bar(){let b=null;for(const l of this.alone)if(l.shown()&&(!b||l.dist()<b.dist()))b=l;if(b!==this.shows){this.shows=b;if(b){this.name??=this.hud.foe.querySelector('b');this.name.textContent=b.kind.name;/* one so tall reaches up to where the bars of the others are: his own lies at the foot of the picture, as the Last Door's */document.body.classList.toggle('lowbar',!!b.kind.low);const h=this.hud.b.foe;h[2]=h[3]=b.M.f.hp/b.M.max}}const f=this.rest;if(b){this.max=b.M.max;f.hp=Math.max(0,b.M.f.hp);f.x=b.M.f.x;f.y=b.M.f.y;f.z=b.M.f.z}else f.hp=this.max}
  shown(){return!!this.shows}
 
  /* ---- asked by the show ---- */

@@ -80,7 +80,7 @@ It is a whole enemy of the fights (`fight-foe.js`: `cast`, `enter`, `Mind`, `Sou
 
 `settle` puts it asleep at its spot; `may` says whether it can leave off just now (not in the middle of a charge); `homeward` its own way home, true when there. Without it, it walks after an empty point at its spot by its own rules. Its state `f` needs `x,y,z,face,hp,state` (`'sleep'` until it wakes), `dead`, `st`. It must not take the hero's place as the middle of the arena, or anything else, for granted.
 
-Two more words: `view:'far'` takes the picture from 20 m instead of 17.3 while it fights, eased over 1.8 s each way (the Tyrant). `warns:{at:7,near:4.5,sec:2}` lets him pass: it warns from `at` metres, and fights only when he stays nearer than `near` for `sec` seconds, or strikes it (the Club-tail). `warn(M,on,dt)` is called while it warns, to show it; `provoke(M)` must wake it. Try both: `&one=warner`.
+Two more words: `view:'far'` takes the picture from 20 m instead of 17.3 while it fights, eased over 1.8 s each way (the Tyrant). `warns:{at:7,near:4.5,sec:2}` lets him pass: it warns from `at` metres, and fights only when he stays nearer than `near` for `sec` seconds, or strikes it (the Club-tail). `warn(M,on,dt,[x,z])` is called while it warns, to show it (where he stands comes last); a spot in `anchors.json` may have its own `warns` (beside the clutch: `"warns":{"at":9}`); `provoke(M)` must wake it. Try both: `&one=warner`. `low:true` puts its health bar at the foot of the picture, as the Last Door's.
 
 ## 3. A place
 
@@ -114,8 +114,40 @@ Tests: `tools/vista/roam/` (`bots.mjs` the rules in Node with seeds, `place.mjs 
 **Not there. Whoever builds the creature does it**, in `own`, in his herd, or for the big ones in his own `Mind`:
 
 - Marks on the ground for pack blows. The body has to show the tell.
-- Rings and shock waves, armour by side, belly free, anger by health: Tyrant and Club-tail, in their `Mind`.
 - Stalkers going under water and hiding there. They circle and wait in sight.
 - Flyers perching or gliding while calm (they stand on the ground), and taking off with the wing blow (they take off by turns).
 - The runner tugging at a carcass: `does:['feed']` and the clip are there, the carcass is not.
 - The look of ice breaking. Struck in ice a light one dies; the splinters are the herd's.
+
+## 6. The Tyrant and the Club-tail: what their bodies have to bring
+
+The fights are done: `tyrant-rules.js`, `clubtail-rules.js` (numbers and rules, no picture), `great-rules.js` (what both share), `fight-great.js` (how the rules meet the fight), `fight-tyrant.js`, `fight-clubtail.js` (clips and words). Until a body exists, `great-plain.js` stands in: capsules and boxes. Try them: `gpu-fight.html?roam=1&packs=0&one=tyrant` or `one=clubtail`; `&shapes=1` draws the ground of every blow (yellow: it warns, orange: fixed, red: hurts now, blue: where a weapon meets it, white: ring of sand).
+
+**To plug a body in**, write `js/tyrant.js` with `export async function createTyrant({assets})`, or `js/clubtail.js` with `createClubtail`. Nothing else has to change. Sounds the same way: `js/tyrant-sound.js` with `TyrantSound`, `js/clubtail-sound.js` with `ClubtailSound`, both extending `GreatVoice` (`fight-great.js`), with `cue(name,{x,z,k})`.
+
+The body:
+
+| | |
+|---|---|
+| `root` | an Object3D. The rules set its place and turn every step; it looks along +z, its feet at 0, the middle between its hips and shoulders at the origin |
+| `length,height` | metres as it stands. **Every reach grows with `length`** against 11 (Tyrant) and 8 (Club-tail): give the full length from snout to tail end, `SIZE` included |
+| `clips` | the names it has. One that is missing plays `idle` |
+| `play(name,{fade,loop,speed})` | starts it and returns its seconds at that speed |
+| `update(dt,{wind})` | once a step. `guide({..})` comes just before it, see below |
+| `flinch('flinch' or 'glance',x,z)` | a small jerk laid over the clip. `glance`: the blow slid off horn |
+| `onEvent(f)` | `f(name,{x,z,v})`, see below |
+| optional | `enter(world)`, `reset()`, `still()` (each step in the ice), `lamps`, `told(what,data)` (all that the rules tell), `at` `{head:[x,y,z],club:..}` (where a part really is, so that weapons meet it there) |
+
+**The clips.** A tell, a blow or a rest is stretched to the seconds of the rules, so keep the design's lengths (`CLIPS` in `great-plain.js`). Below half its health the Tyrant's tells are a tenth shorter.
+
+- Tyrant, looped: `sleep idle sniff walk turn_l turn_r run dazed held`. Once: `wake` 2.4, `bite_wind` 1.0, `bite_again` .85 (the second of two), `bite` .16, `bite_rest` 1.2, `plough_wind` 1.2, `plough` .45, `plough_rest` 1.3, `stamp_wind_l/_r` .95, `stamp_l/_r` .12, `stamp_rest` .9, `tail_wind_l/_r` 1.1, `tail_l/_r` .38, `tail_rest` 1.2, `run_wind` 1.3, `run_rest` 1.5, `chain_wind` 1.15, `chain` .34, `chain_rest` 1.3, `roar` 2.6 (one clip, wind to rest; the roar itself begins at .7), `kneel` 1.2 (also .8 to 1.6 when the Stomp shakes it), `die` 4.5.
+- Club-tail, looped: `graze idle walk turn_l turn_r shove hammer_stuck drop_lie hunker dazed held`. Once: `warn` 1.6 (the club strikes the sand at .55 and 1.25), `sweep_wind_l/_r` 1.0 (.85 the second time), `sweep_l/_r` .36, `sweep_rest` 1.1, `hammer_wind` 1.15, `hammer` .12, `hammer_free` .5, `circle_wind` 1.3, `circle` .6, `circle_rest` 1.5, `shove_wind` 1.0, `shove_rest` 1.0, `drop_wind_l/_r` .95, `drop_l/_r` .18, `drop_up` .5, `hunker_in` .6, `hunker_out` .5, `sag` 1.0, `die` 3.6.
+- `_l` and `_r`: the foot that stamps, the side it drops to, and for tail and sweep the side the tail **starts** from.
+- **On the spot, all of them.** The rules carry the root through `run`, `plough` and `shove`, and turn it once round in `circle`: that clip only bends, it must not turn.
+- The place a blow falls on is fixed .35 to .45 s before it. From then on the body should look committed.
+
+**`guide({..})`, what no clip can know**: `to` {x,z} the hero, `look` how far to turn the head to him (radians, + to its left), `speed` m/s, `side` 1 left / -1 right, `p` 0 to 1 through the tell, `at` {x,z} where the foot or the club has to come down (null otherwise), `tail` radians from straight behind while it swings, `head:'down'`, `lies` 1 left / -1 right / 0. Tyrant also: `foot,up`, `chain` (where the end of the chain is, radians from straight ahead), `loose` (below half: the chain hangs free), `blind` (he stands on its blind side). Club-tail also: `lift` (club up, 0 to 1), `stuck` {x,z} while the club is in the sand, `low`, `angry`.
+
+**Events it needs back** through `onEvent`: `foot_down` {x,z,v} at each step (print, thud, slight shake), `body_down` {x,z} when the dying beast hits the ground (dust, shake). Any other name is handed to the sound. No event decides whether somebody is hurt: the rules do that by their own clock, so a blow has to land at the **end** of `stamp` and `hammer`, and at once in `bite` and `drop`.
+
+Tests: `tools/vista/roam/great.mjs [seed] rules|dodge|fights` (Node, no browser), `great-view.mjs tyrant|clubtail moves|rules|dodge|fight` (in the game; `moves` makes `shots/great-<kind>.jpg`), `reel.mjs tyrant|clubtail` (the Stomp), `all.mjs tyrant|clubtail` (every weapon and relic).
