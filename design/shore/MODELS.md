@@ -8,7 +8,7 @@ One is made, as the sample: the **Carrion runner**. Surf stalker, Cliff flyer, T
 
 | | |
 |---|---|
-| Size | 2.20 m nose to tail, back at the hip about .79 m, head .93 m, .31 m wide |
+| Size | 2.20 m nose to tail, back at the hip about .79 m, head .93 m at rest and 1.28 m raised (`guard`), .31 m wide. As `DINOSAURS.md` section 2 asks: 2.2, 0.8, 1.3 |
 | Triangles | `runner` 16,500 near; `runner_low` 5,000 far and for the shadow, on the same corners |
 | Pictures | one set, 2048, WebP: colour, normal, occlusion + roughness |
 | Bones | 42 and `root`; no clips |
@@ -43,7 +43,20 @@ A pack shares corners, weights and pictures. Each animal still gets a material a
 ### For the animator
 
 - Folding the legs lifts the feet: lower `Hips` by as much. For a deep feed lower the hips and leave the neck its curve.
-- The limits tried are the four poses. Past them the fold between flank and thigh gives first.
+- Tried for the clips of `DINOSAURS.md` section 3, all in `poses.json`, and the skin holds in all of them:
+
+| Pose | For | What it needs |
+|---|---|---|
+| `guard` | `guard`, `notice`, `call` | hips tipped up 27°, neck up, head level: 1.28 m |
+| `nip_wind` | `nip_wind`, `nip` | hips .41 m down, belly close to the sand, neck in an S, jaw 36° |
+| `leap_wind` | `leap_wind`, `leap` | hips .27 m down, on its haunches, tail steeply up over `Tail1`..`Tail5` |
+| `brace` | `feed`, `feed_tug`, `squabble` | hips .12 m down and back, feet set forward, snout on the sand |
+| `thrown` | `thrown`, `land_*` | everything loose, tail whipping after |
+| `sleep` | `sleep` | hips .475 m down, spine, neck and tail curled in a ring; the eye stays open |
+| `feed` `scream` `swing` `stride` | the rest | |
+
+- `plant:[dy,dz,fl,fr,zl,zr]` in a pose moves the hips and stands both feet flat: `plant` in `stage.mjs` solves hip, knee and hock from the side and can be taken over for the clips.
+- Past these poses the fold between flank and thigh gives first.
 - No eyelids, no lips; all toes of a foot move together, and all fingers of a hand; plain linear blending.
 
 ## Tripo, so far
@@ -55,6 +68,10 @@ A pack shares corners, weights and pictures. Each animal still gets a material a
 | Retextures, rigs | 0 |
 
 The tool does not say what they cost in credits. Two pictures (right side, front) were painted with ChatGPT after the approved sheet. The raw sculpt is kept outside the project: `A:/ProjectBlessed/tmp/agent160/raw/runner-tripo.glb`, 168,878 triangles. Bones, weights, scales, blood and eye are our own, made by the scripts in `tools/vista/shore-foes/`; the numbers in the file names are the order.
+
+## Sizes for the next four (`DINOSAURS.md`, section 2)
+
+Surf stalker 5.5 m long, back 1.5, sail 2.3. Cliff flyer 2.4 m, crest 1.9 on all fours, wings 5 across. Tyrant 11 m, back 4.6. Club-tail 8 m, back 2.6, spikes 3.0, club 1.0 thick.
 
 ## What I would do differently for the next four
 
