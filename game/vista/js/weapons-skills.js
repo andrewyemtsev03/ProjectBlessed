@@ -61,5 +61,5 @@ export class Skills{
  /* ---- once a frame ---- */
  after(raw){const F=this.F,A=this.A,dt=F.stop>0?raw*.03:raw;for(const [id,t] of this.bare)t-raw>0?this.bare.set(id,t-raw):this.bare.delete(id);this.hands.step(dt);if(!this.fires.fires.length&&!this.rings.all.length)return;const T=A.targets();
   for(const w of this.rings.all)A.tell('spreads',{ring:w,raw});for(const {ring:w,target:g} of this.rings.step(dt,T))this.strike(w.e,w.at,F.face,g,w.n);
-  for(const f of this.fires.fires)A.tell('flame',{fire:f,raw});for(const {fire:f,target:g,blow} of this.fires.step(dt,T)){if(blow){const k=cl(((g.x-f.a.x)*(f.b.x-f.a.x)+(g.z-f.a.z)*(f.b.z-f.a.z))/((f.b.x-f.a.x)**2+(f.b.z-f.a.z)**2||1));this.strike(f.e,{x:f.a.x+(f.b.x-f.a.x)*k,y:f.a.y,z:f.a.z+(f.b.z-f.a.z)*k},f.face,g,f.n)}else A.fire.light(g.id,f.e.burn)}}
+  for(const f of this.fires.fires)A.tell('flame',{fire:f,raw});for(const {fire:f,target:g,blow} of this.fires.step(dt,T)){if(blow){const k=cl(((g.x-f.a.x)*(f.b.x-f.a.x)+(g.z-f.a.z)*(f.b.z-f.a.z))/((f.b.x-f.a.x)**2+(f.b.z-f.a.z)**2||1));this.strike(f.e,{x:f.a.x+(f.b.x-f.a.x)*k,y:f.a.y,z:f.a.z+(f.b.z-f.a.z)*k},f.face,g,f.n)}else A.fire.light(A.whole(g.id),f.e.burn)}}
 }
