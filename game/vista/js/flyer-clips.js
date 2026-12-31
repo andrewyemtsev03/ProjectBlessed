@@ -34,8 +34,8 @@ const AIR={air:1,gd:0,gf:0,pt:1,ar:-1,nk:-5,nm:-3,nu:-9,hd:9,jaw:3,wu:8,ws:-6,we
 const LIMP={lp:1,air:1,gd:0,gf:0,lk:0,ll:34,kn:42,nk:14,nu:22,nm:6,hd:8,jaw:14,wu:10,ws:16,we:46,wf:56,w1:-6,be:.04,pl:.13};
 const T={
  /* sitting still: three ways, and it changes from one to another (js/flyer-pose.js: stands on) */perch:[()=>PERCH,
-  /* drawn in on itself, half asleep, the beak on its chest */s=>({...PERCH,hy:-.055,pt:-31,ar:4,bd:-5*s,nk:-22,nm:-30,nu:26,hd:44,hr:5*s,ny:9*s,jaw:0,fo:.13,fb:.38,hw:-.13,lk:.45,scan:.25}),
-  /* wide awake, high, one wing let hang */s=>({...PERCH,hy:-.005,pt:-43,ar:-5,bd:8*s,ro:-3*s,nk:-62,nu:-30,hd:13,hr:7*s,fo:.22,fb:.46,fx:.26,lk:.9,scan:1})],
+  /* asleep as birds sleep: the neck laid round along its back, the beak between its wings */s=>({...PERCH,hy:-.05,pt:-30,bd:14*s,cr:-6*s,ny:134*s,hn:20*s,nk:-40,nu:10,hd:46,hr:-24*s,jaw:0,fo:.15,fb:.40,fx:.10,lk:0,scan:.06}),
+  /* wide awake, high, one wing let hang */s=>({...PERCH,hy:-.005,pt:-43,ar:-5,bd:8*s,ro:-3*s,nk:-62,nu:-30,hd:13,hr:7*s,fo:.24,fb:.46,fx:.62,lk:.9,scan:1})],
  /* head round behind the shoulder, the wing on that side let hang a little open; it draws the skin's edge through its beak, three pulls; then all of it is shaken into place */
  preen:s=>({...PERCH,pt:[[0,-37],[.18,-33],[.70,-32],[.84,-40],[1,-37]],bd:[[0,0],[.18,15*s],[.70,17*s],[.80,0]],cr:[[0,0],[.18,-7*s],[.70,-7*s],[.8,0]],ny:[[0,0],[.10,38*s],[.22,122*s],[.34,134*s],[.44,126*s],[.54,138*s],[.64,128*s],[.70,108*s],[.80,8*s],[1,0]],hn:[[0,0],[.22,14*s],[.34,24*s],[.40,10*s],[.48,24*s],[.54,12*s],[.62,24*s],[.70,8*s],[.78,0]],
   nk:[[0,-47],[.12,-58],[.24,-48],[.68,-46],[.78,-58],[.9,-46],[1,-47]],nu:[[0,-22],[.12,-30],[.24,8],[.34,16],[.40,2],[.48,20],[.54,4],[.62,22],[.70,-14],[.8,-24],[1,-22]],hd:[[0,22],[.12,14],[.24,44],[.30,56],[.38,38],[.44,60],[.52,40],[.58,62],[.66,42],[.74,18],[.82,10],[1,22]],
