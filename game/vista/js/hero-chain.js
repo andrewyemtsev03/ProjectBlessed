@@ -1,7 +1,7 @@
 // TWO BEATS. A plain blow, then the other hand: a move of its own that exists nowhere else. With that it is over; the next click is a plain blow again, and may open the next one. js/hero-combo.js says when, here is what they are, how he goes under them and what is seen and heard.
 //   sword, then gun   the drop: he leaps over them and fires straight down between his boots
 //   gun, then sword   the lance: he goes in after his own fire, along the ground behind the point, through all who stood in the way of the shot
-//   sword, then sword the wheel: on with the turn of the first cut, off the ground and once round, both blades out
+//   (since 31 Dec 2026 a chain without end instead, hero-flow.js; the wheel lives on in its eighth)  sword, then sword the wheel: on with the turn of the first cut, off the ground and once round, both blades out
 //   sword, then dagger the needles: inside their guard, four stabs faster than one can count, the last a deep one
 //   dagger, then sword the ebb: he is off again, a long low leap back, and the sword sweeps the ground he gives up
 //   dagger, then gun  the gut shot: he hooks them from behind, sets the bell under their ribs and fires; it comes out at their backs, and the kick sets him down a step farther off
@@ -227,4 +227,4 @@ export function chains(F,A,json){const H=A.hands,L=F.rule,hero=F.hero,fx=F.fx,g=
  const flies=dt=>{const s=mine(),C=hero.cape;if(!s||!C?.on||!C.v3||!(dt>0))return;const t=F.st,X=hero.p.x,Z=hero.p.z,x=Math.sin(F.turn),z=Math.cos(F.turn),{p,v3,C:cols,R:rows,pin}=C,n=s.chain;let q=0;if(n==='sword_wheel'||MOVES[n].flourish){const [a,b]=json.clips[s.clip].spin;q=ss(a+.05,a+.17,t)*(1-ss(b-.02,b+.12,t))}else if(n==='sword_lance')q=ss(.15,.20,t)*(1-ss(.42,s.lands,t))*.55;else if(n==='dagger_flood')q=ss(.15,.20,t)*(1-ss(.27,.40,t))*.42;else if(n==='dagger_fangs')q=ss(.22,.28,t)*(1-ss(s.lands-.03,s.lands+.05,t))*.6;else if(n==='gun_gut')q=-ss(s.hit,s.hit+.05,t)*(1-ss(s.hit+.12,s.hit+.26,t))*.6;else if(n==='sword_ebb')q=-ss(.17,.24,t)*(1-ss(.40,s.lands+.04,t))*.42;else if(n==='gun_drop')q=ss(s.hit,s.hit+.05,t)*(1-ss(s.lands-.05,s.lands+.05,t))*1.1;if(!q)return;for(let r=pin;r<rows;r++){const k=q*(r/(rows-1))*Math.min(dt,.033);for(let c=0;c<cols;c++){const o=(r*cols+c)*3;if(n==='sword_wheel'||MOVES[n].flourish){const a=p[o]-X,b=p[o+2]-Z,m=Math.hypot(a,b)||1;v3[o]+=a/m*105*k;v3[o+1]+=46*k;v3[o+2]+=b/m*105*k}else{v3[o]-=x*30*k;v3[o+1]+=80*Math.abs(k);v3[o+2]-=z*30*k}}}};
  const swing=F.snd.swing;F.snd.swing=d=>mine()?undefined:swing.call(F.snd,d);
  const reset=F.reset.bind(F);F.reset=s=>{late=null;W_=[];cx?.clear();if(E.chain)off();reset(s)};
- return Object.assign(C,{becomes,/* for hero-flow.js */tools:{throws,treads,ring,play,once,steel,chips}})}
+ return Object.assign(C,{becomes,/* for hero-flow.js */tools:{throws,treads,ring,play,once,steel,chips,wave:w=>W_.push(w),press:(...a)=>world().press?.(...a)}})}
