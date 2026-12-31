@@ -13,13 +13,29 @@
 
 ## The empty hand (31 December, after 6ab774c)
 Owner: with a one-handed weapon in only one hand the other should become giant muscle too. The empty arm did grow before, but hung limp and did nothing.
-- Look: `bulky` in `gpu/bone-wear.js` makes a heavier arm out of the same model (thicker bellies, fist 1.36 times as large and closed). It is held up before him between blows (`raises`, `guard`).
+- Look: `bulky` in `gpu/bone-wear.js` makes a heavier arm out of the same model (thicker all along, fist 1.72 times as large and closed). It is held up before him between blows (`raises`, `guard`).
 - Blows: `assets/hero/bone-fist.json`, made by `tools/vista/hero/bone-fist.mjs` (HERO_MODULES needed, 45 s); hero.glb is untouched. Pound and hook for either side, each out of whatever the blow before left.
 - Rules (`js/relic-bone.js`: bare, armed, joins, close): the empty hand's button is the fist; the weapon's button brings it as the third blow when somebody is within 2.9 m; a gun's button brings it while the gun loads. Numbers: `weapons.json`, kinds.fist (84 to 108, times 0.6 beside a gun), blows.hook (x1) and blows.pound (x1.25, furrow to 3.2 m).
 - Mjolnir: his free left is the heavy arm as well, but only for the look: both buttons are the hammer's.
 - Tests: `bone-arms.mjs --part bare1` .. `bare4`, `--part bare --only fategun`, `--part power1` .. `power5` (damage a second, beside the same without the fist and with two weapons).
 
-## Still to do (a browser of the test before was closed from outside and its lock stayed to the end of the turn)
-- `bone-first.mjs` and `bone-ready.mjs` on this code, `inventory.mjs page` parts, `bone-arms.mjs --part 1/3` .. `3/3` and `real`.
-- Film and stills of Cinder Maw left, Severance both ways, Mjolnir with the finished fist.
-- Frame rate: not measured since the trails changed, nor with the second arm.
+## The fist made readable (31 December, last turn)
+Director: the fist was lost in snow, dust and motion.
+- `gpu/bone-wear.js`: `BULK` (fist 1.72, thicker bellies, wrist and elbow), `GUARD` farther out and higher, `rolls(dt)` keeps the back of the hand up at rest and in blows (the camera looked into the open grip), lighter `dusk` paint, no glow.
+- `js/relic-bone.js` `dusty`/`grit`, `weapons.json` blows.hook and pound `dust` 0.2: a fist throws far less dust, in a ring round itself, no spark light, thinner wake (`WAKE.fist` .4), and stands .12 s in the ground. Damage unchanged.
+
+### Done and proven on this code
+- Seen in stills from the game camera, standing and walking: longsword right, dagger left, Mjolnir. The pound (longsword) and hook (dagger) were seen from wind-up to landing, before the last change of the wrist's thickness only.
+- `bone-arms.mjs dead --part bare1`, `bare2`, `bare3` pass. `check.mjs` passes.
+
+### Half done
+- `bare4`: started, its browser was closed from outside while the page loaded. No result (it passed on the code before this turn).
+- `giantbone-fist.jpg` and `giantbone-fist.mp4` in the media folder still show the OLD look.
+
+### Not run on this code
+- `bone-arms.mjs` bare4, `--part bare --only fategun`, 1/3 to 3/3, real, power1 to power5; `bone-first.mjs`; `bone-ready.mjs` demo and worn; `inventory.mjs page` parts; `bone-load.mjs cold`.
+- Never looked at with this look: torch, pistol, Fate gun, Cinder Maw left, Severance both ways, longsword left, dagger right.
+- Frame rate: unmeasured since the trails changed, nor with the second arm.
+
+### Exact next step
+`node tools/vista/fight/bone-arms.mjs dead --part bare4`, then the list above one by one, then the new sheet and film, then the frame rate under the BENCH flag.
