@@ -1,7 +1,7 @@
 // What the drowned choir (js/place-choir.js) has and no other place: a hundred and fifty groups of candles, each lighting what is close to it (Wax), one window through which the only light from outside falls (Pane), water (pool.js), candles that swim in it (floats.js) and an air of its own (motes.js).
 // main.js loads this file for the crypt alone and hands it to the world: prepare(g) before the first shader, then the world calls start, step and before, the renderer tiles and water.
 import * as THREE from 'three';import {frame} from './frame.js';import {n3} from '../js/noise.js';import {Pool,FILES as POOL} from './pool.js';import {Floats} from './floats.js';import {Motes} from './motes.js';import {HOURS} from './look.js';
-const V=(...a)=>new THREE.Vector3(...a);
+const V=(...a)=>new THREE.Vector3(...a),EDGE=4.5;
 export const FILES=['thru-window','wax-list','wax','wax-tiles','wax-see','wax-room','shaft','mote','lady-marks',...POOL];
 export const prepare=async g=>{g.alias={thru:'thru-window','wax-none':'wax','shaft-none':'shaft'};await g.load(FILES)};
 // The clock. Under the mountain it changes one thing: how bright the night, or the day, stands behind the broken window. The candles know no hour, nor do haze, exposure and the darkness between them; the light always falls along the same line, for it is no moon but what the snow outside sends in.
@@ -53,6 +53,8 @@ export class Crypt{
   this.floats.step(dt,t,B,P.rings,this.wax.swim);this.w.weather.step(dt,t);this.wax.step(t,B);this.pane.step(dt,this.looks)}
  before(e,dt){this.pool.waves(e,dt)}
  water(e,t,room,tD,prev){return this.pool.draw(e,t,room,tD,prev)}
+ // beside the Lady all light is hers, red on his red cloak: the cold of the broken window catches his edges then, and so he is told from her glass. her: {x,z,k how strongly her window burns}, said by foes/lady-gl.js
+ get figures(){const s=this.w.subject,H=this.w.herLight;if(!s||!H||H.k<.01)return null;const d=Math.hypot(s.p.x-H.x,s.p.z-H.z),k=EDGE*Math.min(1,H.k)*Math.max(0,Math.min(1,(9-d)/5)),D=frame.uMoonDir.value;return k>.01?[{p:s.p,r:1.1,h:1.95,to:[D.x,D.y+.25,D.z],c:[k*.72,k*.88,k*1.1],hero:true}]:null}
  get res(){return this.wax.res}
  tiles(e,t,w,h){this.wax.tiles(e,t.hz,w,h)}
 }
