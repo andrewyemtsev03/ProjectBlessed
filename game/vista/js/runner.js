@@ -19,6 +19,7 @@
 //  on(fn)               fn(name,{clip,side,x,y,z,yaw,..}) in the picture in which it happens:
 //                         strike    the moment of the hit: .06 s into nip, at the end of leap          lock  the place no longer changes (.18 and .25 s before the wind ends)
 //                         step {foot,v 0..1}  scrape {foot} (sand thrown back)  plough {foot,v}        bark  bite  tear tear2 tear3  swallow  snap snap2        body_down tail_down {v}
+//  its eyes             see to themselves: it blinks awake, shuts them asleep and dead (b.lid, b.blink of the body). No clip touches LeftLid and RightLid
 //  far(on)              the thin form. update does it by itself where it has a camera: r.cam=camera
 //  b points bones root mesh         the body as loadFoe gives it (assets/shore/foes/body.js)
 //  joints(o) at.head at.body        where head and trunk are now, for blows that look for them
@@ -26,7 +27,7 @@
 // HOW BIG. SIZE.runner in assets/shore/foes/body.js, and nowhere else: strides, footfalls, travel() and reaches follow it. `size` (here and for the rules) is only how much one differs from the next, about 1. The metres in this text are for 1.3.
 //
 // WHERE THE ROOT GOES. Any speed goes; walk is made for 1.6 m/s, run for 7, circle for about 2.4 to one side. The bigger, the longer the stride at the same speed, not the faster the legs: at 1.3 a stride is 1.5 m in .97 s walking, 3.5 m in .50 s running (.8 and .42 s at the first size). Some clips want the root moved: travel(name,seconds) tells how far by then, metres on the way it looks (minus: back):
-//   nip .72 forward   leap_rest 1.3 forward (it slides)   hop_back -1.24   flinch -.59   reel -.39        travel('leap',t) is 0..1 of the way to the spot. It jumps by itself; keep y on the ground.
+//   nip .72 forward   leap_rest 1.0 forward (it slides)   hop_back -1.24   flinch -.59   reel -.39        travel('leap',t) is 0..1 of the way to the spot. It jumps by itself; keep y on the ground.
 //   turn_l, turn_r: turn the root by up to 1.8 rad within the .25 s.
 //   thrown: y is the ground and what the body flies above it, as js/roam-beast.js does it (GROUND.mid - GROUND.lies is taken off within .22 s). When it is down: land_a, _b or _c and let it slide.
 //   land_*: it lies along the slope under it and stays so until something else is played; a dead one needs nothing more. One that lives is up again in about .4 s, whatever is played.
@@ -41,7 +42,7 @@ export const travel=(n,t,k=1)=>goes(n,t,SIZE.runner*k);
 let many=0;
 export async function create({assets,seed=++many,size}={}){return new Runner(await loadFoe({assets,kind:'runner'}),{seed,size})}
 export class Runner{
- constructor(b,{seed=1,size}={}){this.b=b;this.root=b.root;this.bones=b.bones;this.points=b.points;this.mesh=b.mesh;this.meshes=b.meshes;this.bend=b.bend;const z=this.z=b.size??1,rest={};for(const n in b.bones){const p=b.bones[n].position;rest[n]=[p.x/z,p.y/z,p.z/z]}/* the poses are made in the metres of the file; how big it is comes in at the way from and to the world, and at the hips */const p=this.pose=new Pose(rest,seed),R=p.rnd;R();R();p.quick=1+(R()-.5)*.11;this.size=size??1+(R()-.5)*.09;this.fn=[];p.say=(n,d)=>{for(const f of this.fn)f(n,d)};this.first=true;this.cam=null;this.radius=.32*z;this.height=1.1*z;this.at={head:[0,0,0],body:[0,0,0]};this.put_=Object.entries(p.L).filter(([n])=>n!=='root'&&n!=='Breath').map(([n,q])=>[b.bones[n],q]);p.life.t+=seed*3.7}
+ constructor(b,{seed=1,size}={}){this.b=b;this.root=b.root;this.bones=b.bones;this.points=b.points;this.mesh=b.mesh;this.meshes=b.meshes;this.bend=b.bend;const z=this.z=b.size??1,rest={};for(const n in b.bones){const p=b.bones[n].position;rest[n]=[p.x/z,p.y/z,p.z/z]}/* the poses are made in the metres of the file; how big it is comes in at the way from and to the world, and at the hips */const p=this.pose=new Pose(rest,seed),R=p.rnd;R();R();p.quick=1+(R()-.5)*.11;this.size=size??1+(R()-.5)*.09;this.fn=[];p.say=(n,d)=>{for(const f of this.fn)f(n,d)};this.first=true;this.cam=null;this.shut=0;this.sees=seed*1.7;this.sore=0;this.radius=.32*z;this.height=1.1*z;this.at={head:[0,0,0],body:[0,0,0]};this.put_=Object.entries(p.L).filter(([n])=>!/^(root|Breath|LeftLid|RightLid)$/.test(n))/* the lids are the body's own: eyes() */.map(([n,q])=>[b.bones[n],q]);p.life.t+=seed*3.7}
  set size(k){this.k=k;this.pose.s=k*this.z;this.root.scale.setScalar(k)}get size(){return this.k}
  set ground(f){this.pose.ground=f}get ground(){return this.pose.ground}
  set alert(b){this.pose.alerted=b}get alert(){return this.pose.alert}
@@ -54,16 +55,18 @@ export class Runner{
  // which of the three landings is the shortest way from how it is turned now
  nearest(){const q=this.pose.li?.q;if(!q)return'land_c';const up=1-2*(q[0]*q[0]+q[2]*q[2]),side=2*(q[0]*q[1]+q[3]*q[2])*this.pose.side;return up>.55?'land_c':side>0?'land_a':'land_b'}
  thrown(x,y,z){this.pose.throwSpin=[x,y,z]}
- hit(x,z,k=1){const h=this.pose.h||0,s=Math.sin(h),c=Math.cos(h),l=Math.hypot(x,z)||1;this.pose.life.struck((x*c-z*s)/l,(x*s+z*c)/l,k)}
+ hit(x,z,k=1){this.sore=.12;const h=this.pose.h||0,s=Math.sin(h),c=Math.cos(h),l=Math.hypot(x,z)||1;this.pose.life.struck((x*c-z*s)/l,(x*s+z*c)/l,k)}
  far(on){if(on!==this.thin){this.thin=on;this.b.far(on)}}
- reset(){this.pose.reset();this.first=true}
+ reset(){this.pose.reset();this.shut=this.sore=0;this.first=true}
  pace(){/* its feet see for themselves how fast it goes */}
  hide(on=true){this.root.visible=!on}
  step(dt){this.update(dt)}
- update(dt){const p=this.pose,r=this.root,q=p.root;q.x=r.position.x;q.y=r.position.y;q.z=r.position.z;q.yaw=r.rotation.y;const still=p.asleep>2;if(this.first){/* put down somewhere: it stands there already when it is first seen */for(let i=0;i<8;i++)p.step(1/30)}p.step(dt);if(!still)this.bones_();this.b.step(this.first);this.first=false;
+ update(dt){const p=this.pose,r=this.root,q=p.root;q.x=r.position.x;q.y=r.position.y;q.z=r.position.z;q.yaw=r.rotation.y;const still=p.asleep>2;if(this.first){/* put down somewhere: it stands there already when it is first seen */for(let i=0;i<8;i++)p.step(1/30)}p.step(dt);this.eyes(dt);if(!still)this.bones_();this.b.step(this.first);this.first=false;for(const [k,n] of [['head','Head'],['body','Spine1']]){const e=this.bones[n].matrixWorld.elements,o=this.at[k];o[0]=e[12];o[1]=e[13];o[2]=e[14]}
   if(this.cam){const d=this.cam.position.distanceTo(r.position);this.far(d>FAR*this.z-(this.thin?2:0))}}
+ // awake it blinks as the body does it, each in its own time; not while it stares or strikes. A blow shuts them for a moment, asleep and dead they stay shut
+ eyes(dt){const p=this.pose,n=p.name,b=this.b;if(!b.blink)return;this.sees+=dt;const dead=/^land_/.test(n),to=n==='sleep'?ss((p.t+(this.first||this.shut>.9?9:0)-1.3)/.9):dead?ss((p.t+(p.over?9:0)-.25)/.45):n==='thrown'?.35:/^(flinch|reel)$/.test(n)&&p.t<.16||this.sore>0?.9:0;this.sore-=dt;const k=to>this.shut?14:n==='notice'||to>0?16:7;this.shut=this.first?to:this.shut+(to-this.shut)*(1-Math.exp(-dt*k));const w=b.blink(this.sees),stares=/^(notice|call|nip|nip_wind|leap|leap_wind|thrown|land_.)$/.test(n);b.lid=to>.99&&this.shut>.97?1:cl(Math.max(stares?0:w,this.shut))}
  // it holds still in the ice: nothing smears
  still(){this.b.step(false)}
  // straight into the bones: forty a body, two dozen bodies, and nobody wants the angles three.js would work out from each
- bones_(){const p=this.pose;for(const [b,q] of this.put_){const o=b.quaternion;o._x=q[0];o._y=q[1];o._z=q[2];o._w=q[3]}const h=p.hipsAt,z=this.z;this.bones.Hips.position.set(h[0]*z,h[1]*z,h[2]*z);const s=p.breathes;this.bones.Breath.scale.set(s[0],s[1],s[2]);p.toW(this.at.head,p.P.Head);p.toW(this.at.body,p.P.Spine1)}
+ bones_(){const p=this.pose;for(const [b,q] of this.put_){const o=b.quaternion;o._x=q[0];o._y=q[1];o._z=q[2];o._w=q[3]}const h=p.hipsAt,z=this.z;this.bones.Hips.position.set(h[0]*z,h[1]*z,h[2]*z);const s=p.breathes;this.bones.Breath.scale.set(s[0],s[1],s[2]);}
 }

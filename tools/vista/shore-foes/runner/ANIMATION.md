@@ -23,4 +23,10 @@ To look and to measure (all in this folder, `HERO_MODULES=<node modules folder>`
 | run 7 m/s | 3.5 m | .50 s |
 | circle 2.4 m/s | 1.6 m | .65 s |
 
+**Eyes** are the body's (`b.lid`, `b.blink`); `Runner.eyes` in `runner.js` says when: it blinks awake, stares in `notice`, `call` and the attacks, shuts them for a moment under a blow, and for good asleep (after 1.3 s) and dead (after .25 s). No clip touches the lids.
+
+**Reach.** The nose is 2.5 m from where the root stood when the nip is at its farthest (the design's 0.5 to 2.5), 2.25 m at the `strike`. The slide after a leap is 1 m.
+
+**Asleep** (channel `dn`) neck, head and tail lie on the ground as it slopes. It takes about 1.5 s to lie down: `play('sleep',{fade:0})` for one that is asleep when it is first seen.
+
 Measured on 31 December 2026 at 1.3: slide in walk, run and circle .03 to .19 cm a footfall (median), worst .25; .31 and .44 while turning. Cost at the FIRST size (1.0), High, 2560x1440, card idle before the test: 12 cost .60 ms a picture, 24 cost 1.34 ms (script .91 and 1.69 ms). At 1.3 the script does the same work; the picture has not been measured again, the card was busy.

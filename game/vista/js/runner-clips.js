@@ -5,9 +5,9 @@
  to its left +: yw hips, bd chest against hips, ny neck and head together, hn the head alone;   ro all of it, hr the head: its left side up
  the tail, + up, in the world: ta its root, tb its middle, tc its end; ty to its left from the root, tw more so to the end
  jaw, tg tongue; aw arms forward, af forearms, as arms off the body, fi fingers shut; ln heels lean further back
- 0..1: lk how much the head follows what it looks at, scan how much it looks about by itself, pin the mouth is at the food, sk trembles, lp limp (js/runner-pose.js: limp) */
-export const P0={hx:0,hy:0,hz:0,up:0,sp:0,st:0,fz:0,pt:0,ar:0,nk:0,nu:0,hd:0,yw:0,bd:0,ny:0,hn:0,ro:0,hr:0,ta:-2,tb:1,tc:9,ty:0,tw:0,jaw:1,tg:0,aw:8,af:-14,as:0,fi:0,ln:0,lk:1,scan:0,pin:0,sk:0,lp:0};
-export const NAMES=Object.keys(P0),METRES=new Set(['hx','hy','hz','up','sp','st','fz','lk','scan','pin','sk','lp']);
+ 0..1: lk how much the head follows what it looks at, scan how much it looks about by itself, pin the mouth is at the food, sk trembles, lp limp (js/runner-pose.js: limp), dn neck, head and tail are laid down on the ground, whatever way it slopes */
+export const P0={hx:0,hy:0,hz:0,up:0,sp:0,st:0,fz:0,pt:0,ar:0,nk:0,nu:0,hd:0,yw:0,bd:0,ny:0,hn:0,ro:0,hr:0,ta:-2,tb:1,tc:9,ty:0,tw:0,jaw:1,tg:0,aw:8,af:-14,as:0,fi:0,ln:0,lk:1,scan:0,pin:0,sk:0,lp:0,dn:0};
+export const NAMES=Object.keys(P0),METRES=new Set(['hx','hy','hz','up','sp','st','fz','lk','scan','pin','sk','lp','dn']);
 /* seconds, and what the rules may want to know of a clip:
  loop; next: what follows by itself when it is over (else it holds its last picture); goes: metres the ROOT should be moved on its own way in this clip, + forward (js/runner.js: travel); at: {name: 0..1} what is told and when */
 export const CLIPS={
@@ -15,7 +15,7 @@ export const CLIPS={
  notice:{len:.5},call:{len:.8,at:{bark:.34}},
  walk:{len:.8,loop:1,pace:1.6},run:{len:.42,loop:1,pace:7},circle:{len:.5,loop:1,pace:2.4},hop_back:{len:.35,next:'idle',goes:-.95},turn_l:{len:.25,next:'idle'},turn_r:{len:.25,next:'idle'},
  nip_wind:{len:.6,next:'nip',at:{lock:.7}},nip:{len:.1,next:'nip_rest',goes:.55,at:{strike:.6}},nip_rest:{len:.7,next:'idle'},
- leap_wind:{len:.75,next:'leap',at:{lock:.667}},leap:{len:.4,next:'leap_rest',at:{strike:.99}},leap_rest:{len:.8,next:'idle',goes:1},
+ leap_wind:{len:.75,next:'leap',at:{lock:.667}},leap:{len:.4,next:'leap_rest',at:{strike:.99}},leap_rest:{len:.8,next:'idle',goes:.77},
  flinch:{len:.4,next:'idle',goes:-.45},reel:{len:.6,next:'idle',goes:-.3},thrown:{len:.6,loop:1},land_a:{len:.7},land_b:{len:.7},land_c:{len:.7},held:{len:1.2,loop:1}};
 
 /* the way it stands when he is there and it is not striking: low, on its toes, the neck in an S, the tail up behind it as a weight */
@@ -27,7 +27,7 @@ const T={
  ready:()=>READY,
  guard:()=>({hy:-.004,hz:.02,pt:-25,ar:-11,nk:-70,nu:-48,hd:-5,ta:-6,tb:-2,tc:6,st:.045,aw:14,af:-30,scan:1,lk:1,jaw:1}),
  // curled in a ring on the sand, the snout by the root of its tail
- sleep:()=>({hy:-.478,hz:-.04,pt:3,ar:5,yw:-9,bd:46,nk:31,nu:25,hd:1,ny:164,hn:0,hr:-8,ta:-16,tb:-6,tc:0,ty:-54,tw:-118,sp:.25,fz:.08,aw:46,af:-62,lk:0,jaw:0}),
+ sleep:()=>({dn:1,hy:-.505,hz:-.04,pt:4,ar:13,yw:-9,bd:46,nk:31,nu:25,hd:1,ny:164,hn:0,hr:-8,ta:-16,tb:-6,tc:0,ty:-54,tw:-118,sp:.25,fz:.08,aw:62,af:-96,lk:0,jaw:0}),
  /* it has a hold, pulls it off, throws it back and swallows with its throat to the sky, looks up, and goes down again */
  feed:[s=>({hy:[[0,-.135],[.14,-.15],[.28,-.135],[.345,-.185],[.42,-.10],[.60,-.075],[.74,-.13],[1,-.135]],hz:[[0,-.05],[.20,-.03],[.30,-.05],[.36,-.15],[.46,-.085],[.70,-.06],[1,-.05]],pt:[[0,17],[.28,18],[.36,9],[.48,-3],[.62,-2],[.76,16],[1,17]],ar:[[0,20],[.28,21],[.38,8],[.50,-6],[.62,-3],[.78,20],[1,20]],
   nk:[[0,66],[.045,72],[.08,63],[.12,71],[.28,69],[.345,44],[.365,54],[.42,8],[.50,-34],[.63,-30],[.72,26],[.80,68],[.845,61],[.89,70],[.94,62],[1,66]],nu:[[0,62],[.045,66],[.08,58],[.12,66],[.28,64],[.345,48],[.40,22],[.47,-52],[.52,-34],[.555,-50],[.63,-20],[.74,36],[.82,64],[.89,66],[.94,56],[1,62]],hd:[[0,50],[.045,42],[.08,55],[.12,46],[.28,48],[.345,66],[.40,36],[.455,-40],[.505,-16],[.55,-42],[.60,-8],[.66,4],[.76,44],[.845,54],[.89,44],[.94,56],[1,50]],
