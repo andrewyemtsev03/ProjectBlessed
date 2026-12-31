@@ -41,6 +41,7 @@ His rules are `game/vista/js/door-rules.js`: three phases (tears a hinge at .66,
 | `node tools/vista/door/test.mjs players` | without a browser, 50 s: a hundred fights each of a fair newcomer and a careful player, with where they lose |
 | `FIGHT_PAGE=gpu-fight.html node tools/vista/fight/test.mjs door-win door-hits door-body door-rules door-hero` | the same in the real game (`ingame.mjs`). `DOOR_MOVES=kick,reap` for some moves only |
 | `node tools/vista/door/play.mjs --out DIR --only clap,fall` | pictures of a move from the game's camera. `--pics`, `--cam x,y,z,tx,ty,tz,fov` |
+| `node tools/vista/fight/marks.mjs --out DIR --what door` | THRESHOLD, the same to the picture every time: warning, blow, fire. `--phase 2`, `--film 200`, `--was COMMIT` for how it looked then, `--replay 25` writes down what the rules did, to compare two versions |
 | `node tools/vista/door/sounds.mjs --only clap` | what is played at which moment, against the rules' clock |
 | `node tools/vista/door/once.mjs [names]` | in the real demo, with the real keys: every weapon, special and relic burst hurts him once a blow, with one hit sound |
 | `FIGHT_PAGE=gpu-fight.html node tools/vista/fight/film.mjs door-fight` (or `door-fight-close`) | the films. The hero there cannot die and strikes harder than in the game |
