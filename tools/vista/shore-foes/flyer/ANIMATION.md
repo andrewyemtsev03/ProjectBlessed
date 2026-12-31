@@ -86,7 +86,8 @@ From "two left" to "pack over", 20 seeds (`last.mjs`), median / nine in ten unde
 | `all.mjs flyer <names>` | `tools/vista/roam/all.mjs`, every weapon and relic, on the real ones |
 | `look.mjs`, `ends.mjs <folder>` | stills of the pack; of how they are struck, killed, frozen, held, taken, on foot and in the air |
 | `film.mjs one\|two\|three\|four <out.mp4>` | played with real keys and mouse. Needs `MP4_MUXER=<mp4-muxer.js>` |
-| `walls.mjs [--calm] [--hunt] [--map f.json]` | how often trunk and wing tips are in something of the place |
+| `walls.mjs [--calm] [--hunt] [--map f.json] [--old "js/x.js=file;.."]` | how often trunk and wing tips are in something of the place; with older files in their place |
+| `price.mjs [--old ..]` | what 6 and 12 of them cost, hunting; before and after |
 | `stab.mjs <out.jpg>` | the stab on foot from four sides in the game's own camera, wind-up to rest |
 | `burst.mjs <out.jpg> [--kind flyer\|runner\|dead] [--how fall\|burn\|blow]` | one frozen by the Still Heart breaks: what lies round it afterwards |
 | `play.mjs keys <keys.json> --to 45 --film <out.mp4>` | the fight played with real key and mouse events, the same each time. `play.mjs stand\|walk\|roll\|busy --sec 60`: a script at the keys, how often he is met in a minute |
