@@ -4,15 +4,36 @@ The interface is written at the top of `game/vista/js/stalker.js`. This note is 
 
 | File | What |
 |---|---|
-| `game/vista/js/stalker.js` | the body, the herd and the kind for the roaming rules (default export) |
+| `game/vista/js/stalker.js` | the body |
 | `game/vista/js/stalker-pose.js` | feet, trunk, neck, sail, belly, tail, water |
 | `game/vista/js/stalker-clips.js` | the tables: lengths, keys, gaits, moments told |
 | `game/vista/js/stalker-alive.js` | breath, restlessness, own dice, springs |
+| `game/vista/js/roam-stalker.js` | the kind for the roaming rules (default export): the words of the rules as clips, the herd, spray, blood, ice, Fate, sounds |
+| `game/vista/js/stalker-mind.js` | the table (`TABLE`) and what an animal of the water means to do (`Mind`); no three.js, runs in Node |
+| `game/vista/js/stalker-pool.js` | a flat stand-in water on the Court, only where the place has none of its own |
 
 No clip is a recording. A table says what the animal wants, every part follows with its own weight, and the feet are set on the ground by how the root really goes.
 
-## To put it in the game
-In `game/vista/js/roam-places.js`, in KINDS, instead of the stand-in: `stalker:()=>import('./stalker.js')`. Not done here: that file is shared.
+## In a fight: `js/roam-stalker.js`
+
+`gpu-fight.html?roam=1&kind=stalker&many=4&packs=1&lone=0`. The skeleton is still there as `stalker_trial`.
+
+- **What it does** the rules decide by the table: snap at .08 s into its strike, the surge along its lane, slap at .15. The surge only from the wet.
+- **What is added** (`Mind`, through `own.held` and `own.step`): who may come in surges about every third time, from 6 m in the wet; with him behind it, it leaves him there every other time and the tail comes; of those who come, as many go up to him as may strike at once and the next holds off to the side; who waits lies off the shore, seaward of him; after a surge it goes back into the water; each goes round another's trunk on its way.
+- **Water.** `W.water(x,z)` (metres from the edge) comes from the rules. How deep: `place.depth(x,z)`, how high: `place.sea`, and where a swimmer may go beyond the hero: `place.swim(x,z)` (metres). A place that has none of them gets the stand-in (`stalker-pool.js`: edge at z -3 of the Court, 1.6 m deep at the most). It needs 1 m of water to go under.
+- **Hidden** never longer than 4.6 s while he is within 10 m (`LOW`). One hidden can be struck.
+- **Hit bodies**, two, follow the bones Spine3 and Hips. Trunks keep 1.5 m apart, measured along them.
+- **Before the hero** it opens round him: `see:1` in the table (roam.js, `bulk`: chest and hips are told instead of one circle in the middle) and `see:'foe'` on the skin. `node hides.mjs --go walk|wade|behind`: five of them round him in the shallows cover some of him 27 to 31 % of the time, half of him 1 to 2 %, never longer than .3 s; it was open by .09 then, now by .97.
+- **Let go** along the shore or inland it hisses once and goes home.
+
+How often each blow is begun, and meets a hero who does not dodge (`node turns.mjs real 3|4|5`, 12 fights of 30 s for each of six ways of moving; the trial table alone: `turns.mjs trial`):
+
+| | snap | surge | slap |
+|---|---|---|---|
+| 3 stalkers | 55 % of all, meets 67 % | 25 %, 56 % | 21 %, 81 % |
+| 4 | 55 %, 72 % | 22 %, 53 % | 22 %, 73 % |
+| 5 (two at once) | 52 %, 74 % | 16 %, 53 % | 32 %, 64 % |
+| 4, the trial table without `Mind` | 43 %, 77 % | 31 %, 36 % | 27 %, 75 % |
 
 ## Measured
 Feet (`node slide.mjs feet`, 60 pictures a second, a foot counts from when it is set down until it is lifted; the claws' own rolling at the end of a step is in "most"):
@@ -35,13 +56,17 @@ Eyes: `b.blink` and `b.lid` in `Stalker.eyes`. It blinks awake, stares while it 
 
 Through itself (`node through.mjs`, share of the skin's corners of a part that lie inside another part at the worst of nine moments): walk none, wade 6 %, rush_sand 7 %. The rest is limbs pressed under a lying belly: surge_rest 29 %, get_up 28 %, die 24 %, die_water 22 %, sink 19 %, surge 18 %, surge_wind 16 %, swim 13 %, bask and float 10 %. The others none.
 
-Cost (`cost.mjs`, 2560x1440, High, from the game's camera, all of them moving; card at 0 % before the test): none 6.37 ms a picture, 5 of them +0.60 ms (script 0.77), 8 of them +0.85 ms (script 1.03). Measured before the lids and the longer lunges came; a second run after them was disturbed by other work on the card and does not count.
+Cost of the bodies alone (`cost.mjs`, 2560x1440, High, from the game's camera, all of them moving; card at 0 % before the test): none 6.37 ms a picture, 5 of them +0.60 ms (script 0.77), 8 of them +0.85 ms (script 1.03). Measured before the lids and the longer lunges came; a second run after them was disturbed by other work on the card and does not count.
+
+A pack hunting him by the rules (`rate.mjs`, 2560x1440, the Court with the stand-in water, card at most 6 % before the test, 31 December 2026): Medium none 8.8 ms a picture (114 a second), 5 of them 11.1 (90), 8 of them 11.7 (86); script 1.3, 2.7, 3.6 ms. High none 10.3 ms, 5 of them 11.0 (91 a second), 8 of them 10.4 (96); script 1.2, 2.5, 2.9 ms. One run each, and the turns differ by up to 4 ms: High's difference is lost in that.
 
 ## To look at it again
 All out of sight, one at a time: `HERO_MODULES=<folder> TEST_LIMIT=90 node ..`
 - `film.mjs out.mp4 --scene life|attacks --from 0 --to 8`, or `--every .5 --sheet 6` for a contact sheet. Scenes: `scenes.js`; the set with its flat water: `set.js` (a stand-in, not the shore's water).
-- `roam.mjs out.jpg`: four of them under the real rules on the Court. `sketch.mjs`: poses as lines, without a browser.
+- `pack.mjs calm|hunt|inland|ends out.jpg`: four of them under the real rules, with pictures and what has to hold (hiding, trunks, jumps, home again, ice, Fate, the Hand, death in water and on sand).
+- `fight.mjs shore|one|two|three|four out.mp4`: played with keys and mouse, stepped and encoded picture by picture.
+- `turns.mjs`: how often each blow comes, in Node. `rate.mjs [--tier High]`: what a hunting pack costs. `sketch.mjs`: poses as lines, without a browser.
 
 ## Left to others
-- **Rules.** `apart` 2.2 m in `roam-trial.js` lets bodies of six metres stand in one another; about 3.5 to 4 looks right. Being seized plays `hurt`, not the clip `held`. The table's `at` (when a blow lands, seconds into the strike) comes from the body: snap .08, slap .15. `roam-trial.js` still has the first reaches (3.8, 7.5, 3.4); the kind in `stalker.js` puts the final ones over them.
-- **Water, sand, sound.** Everything needed is told through `s.on(fn)`; `s.pour` and `s.at` say how much water runs off it and from where. Nothing of it is drawn or sounded here. The kind asks the place for `place.sea`.
+- **The real sea.** All the kind asks a place for is above. `own.water` and the foam rings are the stand-in's.
+- **What the rules lack.** Depth and height of water (only the distance from its edge); ground that swimmers have and he has not (the kind wraps the pack's world for it); a word for hidden; the waiting ones' ring is drawn round him and towards the pack's ground instead of along the shore; neighbours are only seen within 2.4 m, too little for six metres of body; who strikes always turns to him first, so a blow with the tail needs a plan of its own.
