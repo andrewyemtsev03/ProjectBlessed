@@ -7,6 +7,13 @@ The first place to roam in: a sunlit beach of the first days of the world, 210 m
 **Done:** the plan of the whole shore, its ground (heights, water, where one can walk), the sea with surf all along it, and the sample corner, the temple forecourt, planted and dressed.
 **Not built yet:** jungle, rocks, rib cage, fallen tree, nests, tide pools, cave and driftwood everywhere else. There the ground is bare. In `anchors.json` whatever is planned and does not stand yet says `built:false`; nothing invisible blocks the way in its place. The rest waits for the owner's word on the corner.
 
+**It loads in about nine seconds and runs at 150 pictures a second and more** (1 January 2027, `?roam=shore`, 2560x1440, animals awake; `loading.mjs`, `spots.mjs`). What keeps it there, and has to stay so when more is built:
+
+- **The bake has to fit.** `gpu/baked/shore.bin` counts only while what stands there is what was baked; else the page works the simpler shapes out itself, three seconds more, and says so in the console. So bake after every change to what stands, and whatever comes in with the animals and stands still (carcasses, chests) is `userData.guest` (set by `js/fight-cast.js`) and does not count.
+- **What is not seen is not drawn.** Not into the picture (`gpu/shore.js`: `sight`, box against view; the great beasts by a ball round them), and not into the fine sun map if it lies outside (`gpu/shore-sun.js`: `falls`). `node spots.mjs same` draws one moment with and without: the two have to be the same picture.
+- **A thing that stands by itself is `userData.shadowRoot`** (chests, carcasses): else the shadows take all that hangs under one parent for one body, as wide as the shore.
+- **The long sums are done beside the page** (`js/shore-work.js` the ground, `js/smaller.js` pictures made smaller for Medium and Low, in every place), and the sounds come when it can be played.
+
 ## For whoever brings life into it
 
 `game/vista/assets/shore/anchors.json`, also `place.anchors`. Metres, Y up, x along the shore (east +), z toward the sea, `rotationY` 0 looks toward +z. Written by `lay.mjs` out of `plan.mjs`; change them there. Everything stands in the order of DINOSAURS.md, section 8.
@@ -15,29 +22,33 @@ The first place to roam in: a sunlit beach of the first days of the world, 210 m
 |---|---|
 | `start` | `{position, rotationY}` |
 | `pack` 7 | `{id, position, radius, kind, size, late?}`: `cove_end` 4 runners, `long_beach` 12 runners, `forecourt` 4 flyers, `river_mouth` 3 stalkers, `glade` 8 runners, `headland` 6 flyers, `cave_mouth` 5 stalkers. 24 m and more from each other |
-| `lone` 3 | `{id, position, rotationY, radius, kind}`: `surf` Club-tail, `nests` Club-tail, `lair` Tyrant. 12 m of clear ground round each |
+| `lone` 3 | `{id, position, rotationY, radius, kind, warns?}`: `surf` Club-tail, `nests` Club-tail (`warns.at`: beside its clutch it warns from 9 m), `lair` Tyrant. 12 m of clear ground round each; `lone.mjs` shows their fights there |
 | `chest` 6 | `{id, position, rotationY}`: `sandbar`, `plinth`, `glade`, `cave`, `nests`, `fallen_tree`. None can be seen from the open beach |
 | `mouths` | where the stalkers live: the shallows, and seaward of them the `trough` (`line`, `half` its width, `depth`) |
 | `perches` | for flyers: `position` (the ledge itself), `rotationY`, `on`. `seen`: he sees an animal sitting there from the sand up to so many metres before it; 0: never, by the game's camera (the top of the gate) |
 | `carcasses` | the rib cage of the long beach, the fish of the cove: `position, rotationY, size`, which `pack` feeds on it |
 | `stops` | two rocks and a dead tree on the rim of the lair for the Tyrant to run into: `radius, height`. The rule in `fight-great.js` finds them by itself once they stand: not to be walked on, and more than .7 m high |
+| `heard` | for the ear (`js/shore-heard.js`): the river, the edge of the jungle and where it stands open, the inside of the cave, the rocks where the sea slaps |
 | `nests` `fallen_tree` `pools` `tracks` `temple` `water` | what they say. The nests are `solids` already |
 
 `place` answers (x, z in metres):
 
 - `ground` height. `under` what a foot treads on: `sand`, `water` (deeper than 5 cm), `slab` (the temple).
 - `water` metres to the edge of sea or river, below 0 in the wet: what the packs' leash counts from. `depth` how deep the still water is, 0 on dry land. `sea` how high it stands there: `js/stalker.js` asks for it and rides at the right depth by itself.
-- `swim` more than 0 where a swimmer can still go: over the shallows and out into the troughs, where he cannot follow (they are 1 to 1.2 m deep). **The rules do not ask for it yet**: they keep every creature on the hero's walk map, so nobody lies in wait in the trough so far.
+- `swim` more than 0 where a swimmer can still go: over the shallows and out into the troughs, where he cannot follow (they are 1 to 1.2 m deep). The stalkers ask for it (`js/stalker-mind.js`) and lie in wait there.
 - `land.pick('W'|'L'|'S'|'H',x,z)` metres one can still walk; level of the water; metres inland from the sea; height without prints.
 
-**The water follows bodies by itself.** Whoever is told to `world.own.known(root)`, as every body is, makes waves and froth from then on: the stalker by its spine from snout to tail, the others by their feet, the hero as well. Lying still or going under slowly it makes none. Only what no body does has to be called, on `world.own.sea.wake` (`gpu/shore-wake.js`): `hump(x,z,.9,.45,dt)` every picture while the water swells before a surge, `drop(x,z,r,k,f)` when something falls in, `froth(x,z,r,f)`.
+**The water follows bodies by itself.** Whoever is told to `world.own.known(root)`, as every body is, makes waves and froth from then on: the stalker by its spine from snout to tail, the others by their feet, the hero as well. Lying still or going under slowly it makes none. Only what no body does has to be called, on `world.own.sea.wake` (`gpu/shore-wake.js`): `swell(x,z,yaw,k,dt)` every picture while a stalker gathers itself, k from 0 to 1: the sea heaves up before its snout and breaks into a crescent of foam (`js/roam-stalker.js` does it); `hump(x,z,r,v,dt)` the bare swelling, `drop(x,z,r,k,f)` when something falls in, `froth(x,z,r,f)`.
+
+**Wading slows him**, by the depth of the still water: nothing in the foam (up to 10 cm), 15% at his knee (50 cm), 18% at the deepest he can go (59 cm), and before the deep the sea takes his way outward softly. Every number is in one constant, `WADE` in `js/shore-wade.js`. Rolls and lunges reach as far as on sand, and no animal is held.
 
 ## Files
 
 | | |
 |---|---|
 | `js/place-shore.js` | the place: what stands where, walking, views, camera |
-| `js/shore-land.js` `js/shore-plants.js` | the ground as numbers and meshes; every plant, leaf by leaf. The great prints are seven steps made by hand (`STEPS`), taken in turn, left and right. The tiles of sand are `userData.whole`: the bake leaves them alone, for thinned out they show a crease where two of them meet |
+| `js/shore-ground.js` `js/shore-work.js` | the ground as numbers, without three.js, and the worker that does the long part of it |
+| `js/shore-land.js` `js/shore-plants.js` | the ground as meshes and pictures; every plant, leaf by leaf. The great prints are seven steps made by hand (`STEPS`), taken in turn, left and right. The tiles of sand are `userData.whole`: the bake leaves them alone, for thinned out they show a crease where two of them meet |
 | `gpu/shore.js` | the day: sun, sky, shadows, wind, sea and air put together. **The sun stays at 45° or higher**, for the shadow of a flyer is the warning before it dives and has to lie inside the picture: it begins at 51° (14:36), sinks to 46° within fifty minutes of play and stays there (`LAST`; the key N still turns the hours). `soft` .018, half the light's width: the shadow of one who hangs high is soft and grows sharp as he comes down |
 | `gpu/shore-sun.js` | two shadow maps, the fine one goes along with the hero |
 | `gpu/shore-sea.js` `wgsl/shore-sea.wgsl` | sea, surf, river: depth colour, refraction, foam that runs up and falls apart. Writes its own motion, so that the smoothing over time (`wgsl/taa.wgsl`) does not smear it. That pass keeps the dark of a body in the threads of foam it has gone over, so where somebody stood a frame ago (`tWas`) the foam says that it stands still, and stirred water begins afresh every eighth frame. Where a body stirs it the sun's glint falls on fine ripples: on the bare slope of a swell it would be one white patch. The surf comes in along the layer `S`, which takes the sandbar for a shore of its own and is rounded off farther out (`lay.mjs`) |
@@ -46,6 +57,8 @@ The first place to roam in: a sunlit beach of the first days of the world, 210 m
 | `gpu/shore-plants.js` `wgsl/shore-cull` `shore-frond` `shore-leaf` `shore-leaf-shade` | leaves: sorted out on the card, bent by the wind, light through them |
 | `gpu/shore-dust.js` `wgsl/shore-dust.wgsl` | what his feet throw up: dust, damp crumbs, drops |
 | `gpu/wgsl/shore-thru` `shore-fill` | light and shade between the leaves; light from the bright sand |
+| `js/shore-wade.js` | wading slows him: the rule and its numbers |
+| `js/shore-heard.js` | tells the ear what only the place knows: how far the sea, the river, the jungle and the cave are, how deep he stands, and when a wave comes: the one that is heard is the one that is seen. The sounds are `js/shore-place-snd.js`, `snd/place/shore/`, `design/shore/SOUNDS.md` |
 | `js/fight-shore.js` | nobody: the fight page needs somebody to wait for |
 | `assets/shore/`, `gpu/baked/shore.bin` | written by the tools below. `assets/shore/foes/` is the animals' and not ours |
 
@@ -59,6 +72,7 @@ All wait for `HERO_MODULES=<folder with node_modules>` (sharp, gltf-transform, m
 - `node foes.mjs <folder> name:js ..`: animals in the place through the game's camera, posed (`standing.json`) or alive, on land and in the water. `node stamps.mjs`: their poses and their look from above anew, when a body has changed.
 - `water.mjs`, `sand.mjs <photographs>`, `leaves.mjs`: the small pictures of sea, sand and leaves.
 - `props/`: from a Tripo sculpt to the game's model (`raw`, `fit`, `thin`), a look at it without a window (`look.py`); `heights.mjs`, `perch.mjs`: how high the temple stands where, and where on it a flyer finds a ledge. `TRIPO.md`: every generation. `art/`: the painted pictures they were made from.
-- `node play.mjs <pictures> open|temple|sea|round|act|dash`: he goes about with real keys, one part per call. `node strip.mjs <out.jpg> <view> x y w h`: the surf in motion.
+- `node play.mjs <pictures> open|temple|sea|round|act|dash|wade|heard`: he goes about with real keys, one part per call. `node strip.mjs <out.jpg> <view> x y w h`: the surf in motion.
 - Pictures: `QUERY="place=shore" TIER=Medium SIZE=1920x1080 FRAMES=60 WAIT=80000 TEST_LIMIT=90 node tools/vista/gpu/shot.mjs <folder> entry landing surf ..`, views in `js/place-shore.js`. Baked light and simpler shapes: `NODE_PATH=<folder with node_modules>/node_modules node tools/vista/gpu/bake.mjs shore` (it wants `meshoptimizer`; without it the script dies and leaves the studio's browser lock behind), after anything that stands there has changed.
+- **As it is played** (`?roam=shore`): `node lone.mjs <pictures> surf|nests|lair`: a lone beast's fight at its home, and what of it is right. `node film.mjs <out.mp4>`: wading, and a stalker's surge. `node loading.mjs roam=shore [--tier Medium]`: what the time until it can be played is made of. `node spots.mjs count|speed|same [spot ..]`: triangles, pictures a second at five places with their animals, and whether what is left out shows. For times and speeds hold the measuring flag, `DIRECTOR_BENCHMARK=1`, and nobody else on the card.
 - `DIRECTOR_BENCHMARK=1 TIER=High SIZE=2560x1440 PACK=runner:12 node measure.mjs entry surf`: what a picture costs, alone and with the living pack going round him.

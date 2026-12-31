@@ -61,7 +61,7 @@ export const PACK=[
  {id:'cave_mouth',position:[94.2,10.4],radius:5.2,kind:'stalker',size:5,area:'cave',note:'in the bay before the sea cave'}];
 export const LONE=[
  {id:'surf',position:[-21.7,2.4],face:[-.35,.94],radius:12,kind:'clubtail',area:'beach',note:'grazes along the jungle or drinks at the surf; seen from the temple'},
- {id:'nests',position:[54.5,-14],face:[-.3,.95],radius:12,kind:'clubtail',area:'nests',note:'beside its clutch, the mound right behind it'},
+ {id:'nests',position:[54.5,-14],face:[-.3,.95],radius:12,kind:'clubtail',/* beside its clutch it warns from farther off than elsewhere (js/roam-lone.js) */warns:{at:9},area:'nests',note:'beside its clutch, the mound right behind it'},
  {id:'lair',position:[-29,-33],face:[.05,1],radius:12,kind:'tyrant',area:'lair',note:'its bed. The great tracks are its own'}];
 export const CHEST=[
  {id:'sandbar',position:[49.6,21.8],face:[-.9,-.3],area:'river',hidden:'on the sandbar, reached through the shallows of the river mouth, past the trough of the stalkers'},
@@ -96,3 +96,6 @@ export const AREAS=[
  {id:'nests',name:'Nesting ground',at:[55,-39.4],text:'sand mounds, eggs'},
  {id:'headland',name:'Rocky headland',at:[78,-22],text:'flat top, tide pools'},
  {id:'cave',name:'Sea cave',at:[98,-17.4],text:'open to the bay'}];
+
+/* WHAT IS HEARD WHERE (js/shore-heard.js): x, z, how far round it, strung together. The river; the edge of the jungle, that is behind it all of it but the open place of the nests; the inside of the cave, from its mouth on; the rocks round the tide pools, where the sea slaps */
+export const HEARD={river:RIVER.map(q=>q.slice(0,3)),jungle:JUNGLE.filter(q=>q[0]<66),open:WAYS.nests,cave:WAYS.cave.slice(1),rocks:[0,1,2,4,3].map(i=>POOLS[i].slice(0,3))};

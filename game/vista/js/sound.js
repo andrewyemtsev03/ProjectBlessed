@@ -963,6 +963,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   }
 
   function canyon(dt, state, gust, across, fires) {
+    if (room?.still) { if ((tick -= dt) <= 0) { tick = .05; mixFires(fires); } burn(dt, fires, 0); return; }   // a place that brings its own air and wind (the Lost Shore: js/shore-heard.js)
     const day = hours(state.hour), s = live.strength, g = live.gust, blown = dB(day.wind);
     live.hour = day.hour; live.night = day.night;
     if (gust < .18) armed = true;
