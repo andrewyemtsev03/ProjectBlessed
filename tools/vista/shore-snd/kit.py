@@ -14,7 +14,7 @@ class Repo(dict):
     def __contains__(s, k):
         s.used.add(k)
         if not dict.__contains__(s, k):
-            assert os.path.dirname(k) in SOURCES, k; f = glob.glob(f'{SND}/{k}.*'); assert f, 'no recording '+k; x, r = sf.read(f[0], always_2d=True); x = x.mean(1); x = x-x.mean()
+            assert os.path.dirname(k) in SOURCES, k; f = glob.glob(f'{SND}/{os.path.dirname(k)}/old/{os.path.basename(k)}.*')+glob.glob(f'{SND}/{k}.*'); assert f, 'no recording '+k; x, r = sf.read(f[0], always_2d=True); x = x.mean(1); x = x-x.mean()
             s[k] = signal.resample_poly(x, 160, 147) if r == 44100 else x if r == SR else signal.resample_poly(x, SR, r)
         return True
 CUTS = B.src.__globals__['_c'] = Repo()

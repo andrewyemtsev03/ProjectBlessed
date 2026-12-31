@@ -5,8 +5,9 @@
 // tell()/untell(): the warning of one animal. It ends when that animal is struck down or frozen
 import {FightSound} from './fight-snd.js';
 export const R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+export const FLESH={'dagger-flesh':4,'sword-flesh':6,'torch-flesh':4,'thorn-flesh':4},HORN={'dagger-horn':4,'sword-horn':4,'torch-horn':4,'thorn-horn':4};
 export class ShoreSound extends FightSound{
- constructor(ear,list,most=12){super(ear,{dir:'shore/',list});this.MOST=most;this.when={};this.on={};this.own=new Set();this.warned=new Map();this.now=new Map();this.voice=0;this.rest=1+R()*2}
+ constructor(ear,list,most=12){super(ear,{dir:'shore/',list:{...list,...FLESH}});this.MOST=most;this.when={};this.on={};this.own=new Set();this.warned=new Map();this.now=new Map();this.voice=0;this.rest=1+R()*2}
  // seconds by the sound's own clock. Before the storm has begun nothing plays, and nothing is counted
  get T(){return this.c?.currentTime??0}
  far(x,z){return Math.hypot(x-(this.x??0),z-(this.z??0))}
@@ -17,8 +18,8 @@ export class ShoreSound extends FightSound{
  untell(id){const s=this.warned.get(id);if(s){this.warned.delete(id);if(this.own.has(s))this.hush(s)}}
  // one throat for all of them: the next voice waits until this one is done, and a breath longer
  speaks(n,o,breath=.25){if(this.T<this.voice)return null;const s=this.say(n,o);if(s)this.voice=this.T+(o?.wait||0)+(s.buffer?.duration||.4)/(s.playbackRate?.value||1)+breath;return s}
- // steel meets it: the weapon's own sound on something that is not metal (weapons-fight.js: MET), as with the skeletons
- met(at,e,g=.45,r=1.1){this.play('oak',{at,g:e.dies?g*1.2:g,r,far:10,w:.08})}
+ // steel meets it: each weapon has its own sound in hide (flesh) and on horn (HORN, the Club-tail's). A.meets says whose blow this is while it lands, A.nth how many it went through before (weapons-fight.js: strike, land). One shot is one blow to the ear. Whoever strikes with neither, a relic, has the wood of before, as with the skeletons
+ met(at,e,g=.45,r=1.1,on='flesh'){const A=globalThis.ARMS,gun=A?.meets==='pistol',k=e.iced?0:gun?'thorn':A?.meets,n=A?.nth||0;if(gun&&n)return;if(k&&this.list[k+'-'+on])return void this.play(k+'-'+on,{at,g:(e.dies?1:.85)*(n?.5:1),r:1+(r-1)*.35,wait:.022*Math.min(4,n),far:11,w:.07,vary:.05});this.play('oak',{at,g:e.dies?g*1.2:g,r,far:10,w:.08})}
  drop(){super.drop();for(const s of this.own||[])this.hush(s,.04);this.warned?.clear();this.voice=0}
  // which blow this is. A place names it only as it begins (draws), so it is remembered for the moment it comes down (swipes)
  blow(e){if(e.attack)this.now.set(e.id,e.attack);return(e.attack??this.now.get(e.id))?.name}

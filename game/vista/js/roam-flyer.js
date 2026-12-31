@@ -198,7 +198,7 @@ class Herd{
  // a cloud of it, swept along the ground
  dust(x,y,z,dx,dz,k){const A=this.w?.weather,g=this.F.fx?.g,v=.7+.6*R(),s=(GUST.size[0]+GUST.size[1]*R())*(.6+.4*k),T=GUST.sec[0]+GUST.sec[1]*R();/* where water stands it is drops */if(A?.spray&&A.at?.(x,z).deep>.03)A.spray(x,z,.3,12*k,.7,dx*.4,dz*.4);else if(A?.puff&&A.grain){A.puff(x,y+.10,z,dx*v+pn()*.4,.25+.35*R(),dz*v+pn()*.4,s,T,GUST.thick*k);for(let i=0;i<8*k;i++)A.grain(x+pn()*.15,y+.03,z+pn()*.15,dx*v+pn()*.6,.5+1.4*R(),dz*v+pn()*.6,.004+.005*R())}else if(g)g.puff(x,y+.10,z,dx*v,.25+.35*R(),dz*v,T,s*.7,GUST.thick*k*.7)}
  // steel in flesh: dark, little, and gone at once
- bleeds(p,way,k){const g=this.F.fx?.g;if(!g||!p)return;for(let i=0;i<16*k;i++){const v=1+4*R();g.bit(p[0]+pn()*.06,p[1]+pn()*.08,p[2]+pn()*.06,way[0]*v+pn()*1.2,.3+2.2*R(),way[1]*v+pn()*1.2,.25+.3*R(),.005+.007*R(),2.6,1)}}
+ bleeds(p,way,k){const g=this.F.fx?.g;if(!g||!p||this.F.fx.hits/* gpu/hit-fx.js */)return;for(let i=0;i<16*k;i++){const v=1+4*R();g.bit(p[0]+pn()*.06,p[1]+pn()*.08,p[2]+pn()*.06,way[0]*v+pn()*1.2,.3+2.2*R(),way[1]*v+pn()*1.2,.25+.3*R(),.005+.007*R(),2.6,1)}}
  told(n,q,e,v){if(n==='calls'){if(q?.b){q.b.calls=true;/* the sound comes when its beak is open: tells */this.call={q,t:.9}}return}if(n==='steps')return;
   if(n==='struck'&&e.b){const P=e.b.push,w=P?.way||e.b.way||[0,1];if(!e.iced&&!q.iced)this.bleeds(e.p||e.b.p,w,e.dies?1:.7);if(!e.dies)q.b.r.hit(w[0],w[1],cl(.5+(P?.metres||0)*.3,.5,1.5))}
   hears(n,q,e,v)}
