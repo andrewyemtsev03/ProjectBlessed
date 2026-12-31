@@ -1,0 +1,3 @@
+// Puts pictures side by side: node sheet.mjs out.jpg <columns> <width of one> a.png b.png ..
+import '../hero/modules.mjs';const {default:sharp}=await import('sharp');const [,,out,cols,w,...f]=process.argv,W=+w,C=+cols,P=await Promise.all(f.map(async n=>{const b=await sharp(n).resize(W).toBuffer({resolveWithObject:true});return b})),H=Math.max(...P.map(p=>p.info.height)),R=Math.ceil(f.length/C);
+await sharp({create:{width:W*C+4*(C-1),height:H*R+4*(R-1),channels:3,background:'#222'}}).composite(P.map((p,i)=>({input:p.data,left:(i%C)*(W+4),top:Math.floor(i/C)*(H+4)}))).jpeg({quality:88}).toFile(out);

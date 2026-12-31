@@ -20,7 +20,8 @@ Nothing to change: as soon as `fight-great.js` is there, it finds `createTyrant`
 - The stamp comes down on `guide.at` (to 1.75 m from where the foot would land by itself; within .25 m of the spot in Node).
 - After a run the root stops dead; the animal is then 1.2 m behind it, goes 1.3 m past it (plough .9), and is back over it while it gathers itself. It does not slide past into a rock, a ledge or after a `crash`.
 - `reset()` puts it down anew; if it only goes to sleep where it stands, it lies down.
-- Events handed on: `foot_down {x,z,v,foot}` (v .42 a shuffle, .55 to .67 a walk, 1.05 the run, 1.35 slam, 1.7 stamp), `body_down`, and by name `nostrils nostrils2 nostrils3 eye heave up scrape scrape2 snort snort2 dig jaw_down jaws lifts breath_in roar_ends gives head_down tail_down knee_down rises`. `lock`, `strike`, `hit`, `roar` are not: the rules have those themselves, and `hit` and `roar` are sounds there. For `js/tyrant-snd.js` also `snap` (the jaws meet), `breath` and `sleep` (as the ribs move), `sniff`, `growl`.
+- What is heard of it, `onEvent(word,{x,z,v})`, `v` 0 to 1, the seven words of `js/tyrant-snd.js`: `foot_down` (.42 a shuffle, .5 to .76 a walk, 1 the run, .9 the knee), `body_down`, `snap` (the jaws have met: 1 the bite, .5 biting at nothing in the Hand, .15 idly), `breath` and `sleep` (asked for so long before the ribs are at their widest that the recording turns when they do), `sniff`, `growl`. Not told: the foot of the stamp and the one under the slam, for the fight says those (`lands`, `slam`); they leave their print. `voice.mjs` proves it. Other names (`scrape dig jaws lifts heave up ..`) are handed on too, for sand and dust; `lock strike hit roar` are not
+- `skins` (`{tyrant:[material]}`): what `fate-execute.js` eats away. The rules never let it, he is a boss
 - It opens round the hero when he stands under it (`see:'foe'` on its material). How far says `bulk()` in `fight-great.js` (`K.bulk` in `fight-tyrant.js`, the last of its parts is the head in a lunge), and `roam.js` hands that on, also once it is dead and lies on him
 
 ## Clips
@@ -53,14 +54,24 @@ In Node, on the real bones and skin:
 - **Standing before him**, its quietest four seconds: the head goes 14 to 26 cm, the hips 9 to 18
 - **Slopes** of 12 degrees and dunes: it lies on them and stands on them as on the flat
 
-Price, 2560x1440, the animal walking, turning and striking before the game's camera, sixteen turns with and without it (`cost.mjs`): **Medium .31 ms** a picture (middle half of the turns .09 to .51), of that .30 the script; the card at 0 % before. **High .62 ms** (.39 to .69), script .30
+- **Turning** (`alive.mjs`): the hips are pushed round by each step, no two steps alike (±5 %), the tail is left behind and swings from root to tip (.3 of a stride later at the end). No planted foot is wrung round by more than 69 degrees in five fights (`fight.mjs`; it was 120)
+- **Held** (the Hanged Man's Hand): the middle of the head stays within .5 m of the grip of the rules, 4.6 m ahead and 1.6 m up
+
+Price in the real fight (`cost-fight.mjs`), 2560x1440, him against the same page without him, card at 0 % and processor at 10 % before: **High** at rest .31 ms of the card, in run and slam .69; **Medium** .19 and .41. Processor .2 to .3 ms, of that his body .2
 
 ## Tools (all need `HERO_MODULES`)
 
 - `node sketch.mjs out.png "bite_wind:4" --yaw 72`: a contact sheet without a browser (`sketch.py` draws it)
 - `node pose.mjs [--all --part 1/3]`: jumps, ground, times of the blows, any clip after any other
 - `node slide.mjs [names]`: how far a planted foot slides
-- `node fight.mjs [seed] [seconds]`: the real rules with this body behind them (`SHAKE=1`: brought to its knee out of anything)
+- `node fight.mjs [seed] [seconds]`: the real rules with this body behind them (`SHAKE=1`: brought to its knee out of anything), and how far a planted foot is wrung round
 - `node --import ../../hero/modules.mjs court.mjs under out.jpg`: the real page and the real rules, the hero beneath it from every side: how far it opens; `court.mjs film out.mp4 [--sec 44] [--fps 60] [--size 1920x1080]`: somebody plays the whole fight (its health is cut to half and to nothing, a player needs minutes)
 - `node yard.mjs out.mp4 --scene life|attacks|show`: films and stills in the real renderer; scenes in `scenes.js`
+- `node alive.mjs`: is anything mechanical in how it goes and turns: each part's swing and lag, the bend of the tail, how unlike each other the steps are
+- `node voice.mjs [--all]`: every word of its voice, when and how loud, with the real rules and the real sounds; whether anything is heard twice
+- `node --import ../../hero/modules.mjs arms.mjs <group> out.jpg [case ..]`: every weapon, pairing and relic against it in the real page: what landed, for how much, and pictures from the game's camera. `ONE=clubtail`: the same against the Club-tail, with its own group `own` (club stuck, shut up, on its back)
+- `body.at[part]` is `[x,y,z,half]` for both great beasts: where the part really is, and half its thickness there. The Widow's Hook bites at that height and on that skin; any part without the fourth number is treated as a man
+- A foot still flying when the next clip takes over keeps its speed (to 24 m/s) and is braked over the first tenth of a second (`f.stiff`), never stopped dead
+- `node --import ../../hero/modules.mjs court.mjs natural out.mp4 | --stills 2,4 out.jpg`: it stands, follows, turns after him to both sides
+- `node --import ../../hero/modules.mjs cost-fight.mjs --tier Medium|High`: its price in the real fight, card and processor (BENCH flag first)
 - `node cost.mjs --tier Medium|High`: its price a picture

@@ -1,0 +1,7 @@
+/* WHERE A FLYER CAN SIT ON THE TEMPLE. The seats are chosen by hand (e to the right of whoever looks at the gate, u toward it), how high they are is measured on the sculpts.   HERO_MODULES=<folder with node_modules> node perch.mjs     writes perch.json, which lay.mjs puts into anchors.json
+   Wanted again only when a sculpt of the temple has changed. */
+import fs from 'node:fs';import {heights} from './heights.mjs';import * as P from '../plan.mjs';import {at} from '../land.mjs';
+const SEATS=[['plinth_west',6.85,1.0,'at the west corner of the plinth, below the tail'],['plinth_east',12.85,.95,'at the east corner of the plinth, below the horns'],['statue_back',9.5,2.02,'on the back of the horned statue'],['gate_west',-2.7,7.75,'on the front edge of the gate'],['gate_east',2.7,7.75,'on the front edge of the gate']];
+const G=await heights(),sand=at(...P.TEMPLE.foot).H,mid=P.PACK.find(p=>p.id==='forecourt').position,out=[];
+for(const [id,e,u,on] of SEATS){let y=-9;for(let a=0;a<12;a++)for(const r of [0,.12,.24])y=Math.max(y,G.top(e+Math.sin(a*.5236)*r,u+Math.cos(a*.5236)*r));const [x,z]=P.local([e,u]),bump=G.slope(e,u,.3);out.push({id,area:'temple',position:[+x.toFixed(2),+(sand+y).toFixed(2),+z.toFixed(2)],rotationY:+Math.atan2(mid[0]-x,mid[1]-z).toFixed(2),on});console.log(id,'on the',G.of(e,u),'over the sand',y.toFixed(2),'uneven by',bump.toFixed(2),out.at(-1).position)}
+fs.writeFileSync(new URL('./perch.json',import.meta.url),JSON.stringify(out,null,1)+'\n');
