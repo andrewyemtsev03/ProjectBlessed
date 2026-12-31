@@ -49,9 +49,10 @@ With it: `from,near,aim` when it may begin; `dmg,push,graze`; `parry:false` cann
 | `pack.late` | `{many:4,below:.5}` the last 4 of its number keep out of sight until half of the others are dead |
 | `pack.flinch` | `{within:2.5,sec:.4,back:.6}` when one beside it dies |
 | `pack.from:'water'` | `leash` is counted from the waterline, and along the shore from their ground. With `pace.wade` (m/s in the wet), `pace.dry:{beyond,turn}`, `circle.wet` |
+| `see:1` | for a body so large that he can stand behind it: it opens round him wherever one of its `bodies` is near him. Its skin needs `see:'foe'` (`prime`) |
 | `fly` | `{height,most,lame,stays,up,down,lies,pace,dips,reach,ring}` (`FLY` in `roam-beast.js`): at most `most` of them up, never again below `lame` of its health, struck or frozen it falls |
 
-`js/roam-trial.js` holds the runner, the flyer and the stalker of the design in these words, on skeletons: `&kind=stalker&many=5`. Take your table from there. The runner is there no more in name: `&kind=runner` is the animal itself (`js/roam-runner.js`, the first real creature, a pattern for the others), the skeleton `runner_trial`; so is `&kind=flyer` (`js/roam-flyer.js`), its skeleton `flyer_trial`.
+`js/roam-trial.js` holds the runner, the flyer and the stalker of the design in these words, on skeletons: `&kind=stalker_trial&many=5`. Take your table from there. The runner is there no more in name: `&kind=runner` is the animal itself (`js/roam-runner.js`, the first real creature, a pattern for the others), the skeleton `runner_trial`; so is `&kind=flyer` (`js/roam-flyer.js`), its skeleton `flyer_trial`, and `&kind=stalker` (`js/roam-stalker.js`), its skeleton `stalker_trial`.
 
 **The herd** that `load` gives back:
 
@@ -121,7 +122,7 @@ The tables of the runner, the flyer and the stalker are in the metres of the fin
 **Not there. Whoever builds the creature does it**, in `own`, in his herd, or for the big ones in his own `Mind`:
 
 - Marks on the ground for pack blows. The body has to show the tell.
-- Stalkers going under water and hiding there. They circle and wait in sight.
+- Hiding under water: the rules have no word for it. The stalkers do it themselves (`js/stalker-mind.js`): under when he is first seen and while they come, waiting with sail, eyes and nostrils out, up again within 4.6 s when he is near. They can be struck all the while.
 - Flyers perching or gliding while calm (they stand on the ground), and taking off with the wing blow (they take off by turns).
 - A carcass is in place for packs of runners from five up, in the middle of their ground. A place may say where: `carcass:[x,z,degrees]` at the pack in its anchors, or `false` for none.
 - The look of ice breaking. Struck in ice a light one dies; the splinters are the herd's.

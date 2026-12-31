@@ -85,7 +85,7 @@ class Roam extends Foe{
  clear(){for(const l of this.alone)l.M.clear()}
  show(raw,dt){this.view(raw);const p=this.pos;let n=0;for(const l of this.alone)if(l.dist()<34&&!l.M.iced&&(l.mode!=='sleep'||l.dead)){l.M.show(raw,dt);n++}/* nobody warns any more: the marks on the ground are gone */if(!n&&this.shown_){this.fx.mark(null);this.fx.tell?.(null)}this.shown_=n;for(const k of P.kinds)k.herd.show?.(raw,dt,p)}
  crown(){return this.shows?this.shows.M.crown():super.crown()}
- bulk(){const p=this.pos,L=[];for(const b of this.all)if(b.lives&&!b.absent&&hyp(b.x-p.x,b.z-p.z)<7)L.push({x:b.x,y:b.y+b.high,z:b.z,r:b.K.r,h:b.K.h*b.size});const l=this.alone.find(l=>l.dist()<9),b=l?.M.bulk();if(b)L.push(...b.parts);return{parts:L,alive:L.length>0,see:b?.see}}
+ bulk(){const p=this.pos,L=[];let see;/* a kind so large that he can stand behind it says see:1 : it opens round him wherever one of its bodies is near him */for(const b of this.all)if(b.lives&&!b.absent&&hyp(b.x-p.x,b.z-p.z)<7){L.push(...b.K.see?b.targets.map(t=>({x:t.x,y:t.y,z:t.z,r:t.r,h:t.h})):[{x:b.x,y:b.y+b.high,z:b.z,r:b.K.r,h:b.K.h*b.size}]);see??=b.K.see}const l=this.alone.find(l=>l.dist()<9),b=l?.M.bulk();if(b)L.push(...b.parts);return{parts:L,alive:L.length>0,see:b?.see??see}}
  lamps(k){return!this.F.fx?[]:this.alone.flatMap(l=>l.M.lamps(k))}
 }
 // one who can come apart into bones is asked for by name (unique/hook.js, fate-execute.js): only a place where such live has these
