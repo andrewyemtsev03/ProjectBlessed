@@ -246,18 +246,21 @@ About 70 longsword blows from anywhere, about 50 on the blind flank.
 | Move, begins when he is | Tell | Times | Shape | Damage, push | Answer |
 |---|---|---|---|---|---|
 | **Bite**, front, up to 6.2 m | head rises and tilts so that the good eye is on him; jaw drops | 1.00 / 0.35 / 0.16 / 1.20 | sector 2.6–6.4, ±0.35 | 30, 1.2 | go to the blind side; strike the head in the rest |
-| **Plough**, front, 5–9 m | lower jaw goes down to the sand, neck stretches out, hind claws dig in | 1.20 / 0.42 / 0.45 / 1.30 | lane 9.5 long, half 1.2, a wave of sand before it | 26, 1.6 | leave the lane; it lifts its head late |
+| **Plough**, front, 2.2–9 m; or out from under him, 0.8 s on the blind flank | lower jaw goes down to the sand, neck stretches out, hind claws dig in | 1.20 / 0.42 / 0.45 / 1.30 | lane 9.5 long, half 1.2, a wave of sand before it | 26, 1.6 | leave the lane; it lifts its head late |
 | **Stamp**, he is under it or 2.5 s on the blind flank | that leg lifts high and hangs there, sand trickles from the claws | 0.95 / 0.40 / 0.12 / 0.90 | spot r 1.5 under the foot; then a ring of sand out to 3.6 at 8 m/s, 10 damage | 28, 1.0 | leave; roll through the ring |
-| **Tail**, behind it | hips swing the other way, tail bends into a bow | 1.10 / 0.40 / 0.38 / 1.20 | sector behind 1.5–6.2, ±1.40 | 26, 1.7 | roll through against the swing, or be farther out |
-| **Run**, 8 m and more | scrapes the ground twice, head low, snorts sand | 1.30 / 0.45 / 1.00 / 1.50 | lane 16 long, half 1.4, 11 m/s; bends after him 0.35 rad/s, **only to its left** | 34, 2.0 | leave toward its blind side |
+| **Tail**, half a second behind it or at its hips, 1.5–6.2 m | hips swing the other way, tail bends into a bow | 1.10 / 0.40 / 0.38 / 1.20 | sector behind 1.5–6.2, ±1.40 | 26, 1.7 | roll through against the swing, or be farther out |
+| **Run**, front, 2.6 m and more; or now and then instead of the plough, out from under him | scrapes the ground twice, head low, snorts sand | 1.30 / 0.45 / 1.00 / 1.50 | lane 16 long, half 1.4, 11 m/s; bends after him 0.35 rad/s, **only to its left** | 34, 2.0 | leave toward its blind side |
 | **Flank slam** (below half), 2 s on the blind flank | weight shifts onto the left leg, the right foot lifts and drags, the body coils to the left and leans away; then hip and shoulder are thrown to the right and the tail follows | 1.15 / 0.40 / 0.34 / 1.30 | ground marked 1.2–5.6, from 0.20 to 2.70 on its right; hurt is who is really met: chest and head from the front (0.1–0.3 s), the hip out to 2.2, the tail from behind (0.3 s) | 24, 1.5 | get in front or behind, or roll through toward the tail |
 | **Roar** (once, at half) | stops whatever it does, head up | 0.70 / – / 1.50 / 0.40 | nothing hurts; sand and ferns blow away from it | 0 | free time to strike |
 
 **Phases.**
-- *Whole to half:* one move at a time. It answers the blind flank with the stamp only.
+- *Whole to half:* one move at a time.
+- **What it chooses** (`choice` in `tyrant-rules.js`; the owner: "Make both moves happen"). Of the moves that reach him where he stands it takes one by weight, and one that has just been weighs little: it comes back to its full weight over 5 s (bite), 7 s (plough, slam), 9 s (stamp), 11 s (tail), 18 s (run). So the blind flank is answered by tail, plough and stamp in turn, below half by the slam as well.
+- *The tail from the flank:* in the tell, until the lock, it brings its hips round to him (never more than 0.9 rad, no faster than it turns), so that he stands inside the mark; the tail swings from the other side and comes to him last. Once it has ploughed or run by him and he is behind it, the tail follows at once, if the last one is 10 s ago.
+- *The plough from the flank:* it goes out from under him, turning to him by 0.5 rad at most, and only with 6 m of free ground before it (the run: 12), at most every 6 s.
 - *At half:* the roar.
-- *Below half:* tells 10% shorter (none under 0.85 s). It links two: bite then bite the other way (0.85 s tell), or plough then stamp. After the second it is open 0.55 s longer. The flank slam now answers the blind flank; it uses it at most every 7 s.
-- It never does the same move three times running, and it never waits for him because of it: a hero before it, too far for the foot, is run at from nearer than 8 m when the plough is barred; and once it has stood ready for 2.5 s, what came before no longer counts (but for the plough and the tail). After 4 blows into one rest it ends the rest early, as the Sting-Tailed Beast does.
+- *Below half:* tells 10% shorter (none under 0.85 s). It links two: bite then bite the other way (0.85 s tell), or plough then stamp. After the second it is open 0.55 s longer. The flank slam joins the answers to the blind flank; it uses it at most every 6 s.
+- It never does the same move three times running, and it never waits for him because of it: once it has stood ready for 2.5 s, what came before no longer counts. After 4 blows into one rest it ends the rest early, as the Sting-Tailed Beast does.
 - 20 blows without a pause of 2.5 s: it drops on one knee for 1.2 s, head down and open. Then not again for 18 s.
 
 If a run ends in a tree or a rock it is dazed 2.0 s. The place should offer two or three such things in the lair clearing.
