@@ -1,0 +1,16 @@
+/* WHERE THE EYE STANDS AT THE SEA CAVE. There the rock is five to six metres high on every side of him, and nothing opens for his sake: so the eye goes to where it can see him.
+     sight   before the mouth: from the bay, looking level into the arch, with the headland, its pools and the hills on both sides: what one sees of the island first, coming out. The farther in he goes the lower it is, and he is seen under the vault for as long as may be
+     hall    behind the arch: it hangs over the back edge of it, above all the rock, and stays there. It only turns and tilts after him, and looks on past him to the gateway; close under the arch it looks at him alone
+   Two spots like those in views.js (SHORE), and before them: r says which of them holds him. Who is hunted into the cave is seen from the same places there: from where the beach shows a fight the arch would stand in between. To tune: the numbers. tools/vista/shore/hidden.mjs says where rock hides him */
+import {SHORE} from './views.js';
+/* LATE: every view runs on a spring, and for somebody who runs that one is so many seconds behind: what is asked for here is asked for the place where he will be by then */
+const EYE=[96.1,8.6,-2.1],LOOK=[100.3,-10],LATE=.5,SOON=.2,soft=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)},deg=180/Math.PI;
+const him=(s=LATE)=>{const F=globalThis.FIGHT,p=F?.pos??{x:97.6,y:.8,z:-5.4},[a,b]=F?.vel??[0,0];return{x:p.x+a*s,y:p.y,z:p.z+b*s}};
+// from EYE to a point between him and LOOK, in the numbers of the rig (camera.js): how steep, how far, which way, and how far beside him it looks
+const over=()=>{const p=him(),k=.44+.28*soft(-3,-5.5,p.z),ox=(LOOK[0]-p.x)*k,oz=(LOOK[1]-p.z)*k,x=EYE[0]-p.x-ox,y=EYE[1]-p.y-.95,z=EYE[2]-p.z-oz,r=Math.hypot(x,z);return{pitch:Math.atan2(y,r)*deg,dist:Math.hypot(r,y),yaw:Math.atan2(x,z)*deg,ox,oz}};
+// which of the two: in the hall, before it, neither. In the east, behind the thicker leg of the arch, the hall begins sooner. Once at one of them he has to go a little farther to be out of it, as everywhere, or the eye would swing to and fro with somebody who walks along the line
+let was='';const where=()=>{const {x,z}=globalThis.FIGHT?.pos??{x:97.6,z:-5.4};return was=z>-11&&z<0&&Math.hypot(x-97.6,z+5.4)<8&&him(SOON).z<(was==='hall'?-2.6:-3.4)+1.7*soft(98.4,100.6,x)?'hall':Math.hypot(x-96,z-8.2)<(was==='sight'?10.2:8.2)||z<1&&z>-5&&x>91&&x<102?'sight':''};
+export const sight={id:'sight',at:[96,8.2],get r(){return where()==='sight'?99:-9},get pitch(){return 24-8*soft(2.5,-3,him().z)},dist:17,fov:56,yaw:0,max:28},
+ hall={id:'hall',at:[97.6,-5.4],get r(){return where()==='hall'?99:-9},fov:60,/* the wheel: hardly farther out, for there is the arch. Never less than the view has come in by now, or it would pull him up close for good */get max(){return 1.15*Math.max(11,globalThis.FIGHT?.rig?.g.dist||0)},get pitch(){return over().pitch},get dist(){return over().dist},get yaw(){return over().yaw},get ox(){return over().ox},get oz(){return over().oz}};
+SHORE.spots.unshift(sight,hall);
+SHORE.hunt=new Proxy(SHORE.hunt,{get:(o,k)=>{const w=where();return(w==='hall'?hall:w==='sight'&&him().z<0?sight:o)[k]}});
