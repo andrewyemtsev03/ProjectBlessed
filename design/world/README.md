@@ -1,104 +1,126 @@
 # The open world: the layout
 
-One seamless world with the town near its middle. The farther he walks, the deadlier. This folder is the plan, not the game: nothing in `game/` uses it yet.
+One seamless continent, about 6 km across, with the town in its middle. One life. The farther he walks, the deadlier. This folder is the plan, not the game: nothing in `game/` uses it yet. All names and all creatures that are not built are proposals.
 
-- `world.json` is the layout, **the natural continent**, and the only file to edit. Everything on the map comes from it.
-- `world-slices.json` is the first layout, one land for every direction. It is a record only and no longer followed: in it snow touches dry land and the Lost Shore lies in an outer bay, both against later decisions. The page still has the switch (`#layout=slices`).
-- `index.html` shows it: open it through any static server, or straight from the disk. `viewer.js` draws it.
-- `check.mjs` looks for mistakes (overlapping zones, a zone in the sea, wrong numbers) at all three sizes: `node design/world/check.mjs`. When the file is sound it also puts a fresh copy into `index.html`, because a page opened from the disk may not read `world.json` itself. **Run it after every edit.**
-- `pictures/` are small copies of the approved place pictures; each zone names its source.
-
-## How the continent is made
-
-The land explains itself: cold in the north, warm in the south, wet in the west, dry in the east. Wet wind comes from the western ocean and has rained itself out before it reaches the far corner.
-
-- **The snow stays in the high north** (The High White). Where the mountains go on to the south-east they are bare rock (The Bare Shoulders).
-- **From snow to sand it goes down and dries out, step by step:** snow, bare rock, cold dry steppe (The Pale Reach), golden dry grass (The Long Gold), red cliffs (The Red Clefts), and only then sand (The Hourless Sand) in the far south-east corner. Between the last snow and the first sand lie about 2.9 km.
-- **The Meltwater** is born in the snow in Glass Tarn, cuts Lantern Pass, waters the farmland (The Near Fields) past the town and ends in a marsh, The Slow Water.
-- **The First Green** is the warm wet south-west, round the Hollow Sea. **Rainward** stands on the estuary and a lake in the cool wet west. **The Thornheath** is the cool hill country between them and the mountains.
-
-**The rule of the climate.** Every land has a `climate`: `warmth` 0 to 5 and `dryness` 0 to 4. Two lands that touch may differ by one step in each, not more. The check walks along every border and says where that is broken (shorter than 90 m does not count). `keep_apart` also asks for 600 m between snow and both dry lands.
-
-## Danger without rings
-
-Every zone says its own `danger`. The colour of the ground and the dotted lines are only a guide: how far he has **walked** from the town to stand there. That is really reckoned, on a net of squares of a hundredth of the radius (30 m). Water and crests (`ridges`) are closed, except where a road or track crosses; dungeons join their two ends. It may come out up to 3 % too long. It knows no heights, no fights and no cliffs inside a zone. Click a zone to see its way from the town and the nearest safe place. The check says where a zone is more or less dangerous than its distance; those cases are on purpose.
-
-## Moving a zone
-
-Glass Tarn should lie farther west. In `world.json` find `"id": "tarn"` and change its `at`:
-
-```
-"at": [24, -2100]       before: 24 m east and 2100 m north of the town
-"at": [-60, -2040]      after
-```
-
-Then run `node design/world/check.mjs` and reload the page. If distances change, the check says which numbers to correct (`sizes`, and the reckoned `worth` and `without`). A river and a track go to Glass Tarn: their end points stand under `rivers` (`meltwater`) and `tracks` (`tarn`) and have to follow by hand. Bigger or smaller: change the numbers in its `shape`.
-
-## Rules of the numbers
-
-- Metres. `[0, 0]` is the middle of the town. `+x` is east, `+z` is south, so north is `-z`. That is also how the game counts: its camera looks north.
-- All positions (`at`, roads, lands, rim, bands) are true metres: the coast lies **about 3000 m** from the town. `world-slices.json` is written for 1000 m and has three sizes.
-- `shape` is the outline around the zone's own middle. Proposed zones grow and shrink with the world. Built zones and the town keep their true size.
-- `lands` may overlap: the later one in the list wins. The Thornheath lies under all the others.
-- `landmarks` are things seen from far. `refuge: true` marks a smaller safe place.
-- `subareas` are the countries inside a land: wild ground, hand-directed. `at` is the middle; until the borders are drawn by hand they run half way to the next one. `grows` is what gets painted there, `roams` what one meets between the zones, `step` when it is built (`build_order`).
-- `crossings` are passes, bridges and fords. `worth` (also in a `passage`) is the longest detour any zone would have without it. `without`, at a safe place, is how far the loneliest zone would be from safety if it were missing. Both are reckoned; the check tells the right values.
-- The shape of a built zone is measured from the game: the ground the hero can stand on. Walls, cliffs and scenery need more room; its `note` says how much where it matters. None of the built places is turned: they stand as they are lit and filmed today.
-- A road or river can end inside a zone: `{"zone": "shore", "at": [33, -43]}` is counted from that zone's middle in true metres.
-- `level` says how deep a zone lies: 0 or nothing is the open ground, `-1` is underground. Zones on different levels may lie over each other. An underground zone can have a `passage`: its `points` are the whole way from entrance to exit, `length_m` is its length at the recommended size (the check tells the right number).
-- `seas` are salt water with land all round: a hole in the ground. `islands` are ground apart in the water, out in the ocean or inside such a sea. An island belongs to a `zone`, its `shape` is counted from that zone's middle in true metres, and like a built zone it keeps its size.
-- `danger` rises with the way from the town. `bands` are the guide: in `world.json` metres walked, in `world-slices.json` straight rings.
-- `lives`: `kind` is `boss`, `pack`, `lone` or `chest`; `status` is `exists` or `needed`. The names and notes of needed creatures are proposals. `reuse` marks a creature that exists and lives here a second time.
-- `sizes`: the `numbers` have to agree with `radius`; the check tells the right ones.
-
-## Size and the three kinds of ground
-
-About 6 km across is the owner's decision, so the continent has one size now.
-
-| The continent | |
+| File | What it is |
 |---|---|
-| Across | 5.8 x 5.7 km, land 25.1 km² (without the 0.7 km² of the Hollow Sea) |
-| Coast | 1.8 to 3.6 km from the town as the crow flies |
-| Farthest zone on foot, the Blue Cistern | 3507 m: 7 min 48 s sprinting, 12 min 42 s running, without a fight |
-| **Crafted** (zones, every metre by hand) | 1.21 km², 4.8 %: as much as **165 Lost Shores**. Built today: 3 |
-| **Hand-directed** (shaped by hand, planted by painted areas) | 23.3 km², 93 %, in 57 countries. 0.7 km² of it are crests nobody climbs |
-| **Roads and tracks** | 65 km, 0.27 km², 1 % |
-| Underground | 0.19 km² more, five dungeons |
+| `world.json` | The world. **The only file to edit**: heights, coast, rivers, lands, places, roads, sights, creatures |
+| `index.html` | The map. Opens by double click or from any static server |
+| `check.mjs` | `node design/world/check.mjs`: says in plain words what is wrong, and puts a fresh copy of `world.json` into `index.html` (a page opened from the disk may not read its neighbours). About ten seconds. **Run it after every edit** |
+| `reckon.js`, `paint.js`, `viewer.js` | The sums (also used by the check), the painting of the ground, the page |
+| `pictures.mjs` | `node design/world/pictures.mjs`: takes `preview.png` and `pictures/map-*.jpg` from the page again. Needs Playwright |
+| `pictures/` | Close-ups of the map, and small copies of the approved pictures of the built places |
 
-There are 121 zones: 9 built, 112 proposed (12 of them safe places, 5 dungeons). From one zone to the next it is about a minute of sprinting.
+## What the world is
 
-## One life at this size
+**Everything follows from one fold.** Two lands were pushed together and threw up the Long Spine, from the north-western moor to the south-east.
 
-- With the town as the only safe place, the way back could be 3.5 km. With the 12 smaller ones nobody is ever farther than 1317 m, just under three minutes of sprinting, from a door that closes.
-- Six of them cannot be left out without breaking those three minutes: the Carvers' Camp, the Tree Inn, the Salt Hospice, the Last Lit House, the Felt Tents and Ferryman's Rest.
-- Ways that save a minute or more: the Bolted Way, the Flat Ferry, Lantern Pass, the Long Weir. The Carvers' Deep is the only way to the Lost Shore.
-- The four side dungeons save no time. They are worth it for what is in them, or they have to be moved.
+- **West of it, it rains.** The Weirwater collects that rain and has drowned half of Rainward behind the Long Weir.
+- **On it lies snow.** A glacier runs down to the Ice Sea and has cut the Cold Sleeve, a fjord a kilometre deep. Under the ice of Glass Tarn begins the Meltwater: it leaps down Lantern Pass, runs under the town wall, and ends in the three arms of the Slow Water.
+- **The town stands where it stands** because there is the lowest dry bridge over that river. Five roads meet.
+- **East of it, no rain arrives.** Cold steppe, wheat, red canyon, sand: each one step drier than the last. The Red Step, the cliff under the wheat, is the last edge of the same fold. The Dry Red cut the canyon; its water now runs under the sand.
+- **In the south-west lies a line of old fire:** the Hollow Sea (a drowned crater), the Green Crater, the Smoking Reef, the rocks called the Beads. The ground is still warm. That is why there is a jungle next to a cold city, and the Kettle Hills between them are where it shows.
 
-**Does the game need a faster way to travel?** We think yes, but not for the first slice. Town to Lost Shore is about six and a half minutes of pure sprinting, and that first journey should be walked. But one life means starting again from the town each time: the same first three or four minutes after every death, and nearly eight to reach a far country he already knows. With the second or third region that becomes a chore. It is an open decision; nothing is designed.
+| | |
+|---|---|
+| Across | 6.4 x 6.0 km, 26.9 km² of land, 35.6 km of coast, highest peak 632 m |
+| Places | 131: 9 built, 122 proposed. Of the proposed ones 14 are refuges and 6 dungeons |
+| Crafted by hand, every metre | 1.15 km², 4.3 %, as much as 156 Lost Shores |
+| Hand-directed wild country | 24.9 km², 92 %, in 56 countries |
+| Roads and tracks | 13 km and 58 km |
+| Farthest place on foot | The Last Mile, 5011 m: 11 min 8 s sprinting, without a fight |
 
-## Build order
+The twelve lands, each with its light, weather, inhabitants, landmark, reason to go and way to kill him, are in `lands` and on the map under "Lands". Density differs on purpose: crowded in Rainward, the valley and the canyon; the Pale Reach has seven places on 2.4 km².
 
-The map has a layer for it. First the slice from the town to the Lost Shore: one whole journey from safe to deadly, 13 zones (1 built) and 2.0 km² of directed ground. Then round the town, Rainward and the falls (four places and four bosses are already built there), the mountains, the Long Gold, the Red Clefts with the first dunes, the far north with the Pale Reach, and the far ends.
+### Five ways out of the town
 
-## The Lost Shore is an island
+| Road | Character |
+|---|---|
+| The Valley Road, north | Honest: it climbs, gets colder, and one gate stands at the end |
+| The City Road, west | The shortest way to a boss. Night, rain, walls, corners |
+| The Carved Road, south-west | It closes in tree by tree, until the sea lies there and the island in it. **The first slice** |
+| The Ferry Road, south | The slow one, with the river, until there is no road any more |
+| The Harvest Road, east | Wide and bare: everything sees him, and he sees everything |
 
-The owner's decision: not on the edge of the map, but inside it. It lies in **the Hollow Sea**, a drowned crater a kilometre across in the middle of the First Green, 1.7 km from the town. Its water is still sea, with a tide: a drowned gorge, the Narrows, joins it to the ocean in the south. Nobody swims that, and the way round crosses it on the Tide Arch.
+### The border between jungle and city
 
-From the Green Gate on, the road follows the eastern shore. The island is always in sight, with a light burning in its sea cave, and never nearer: about 290 m of water at the narrowest, no bridge and no boat.
+It used to be a line. Now it is a land of its own, **the Kettle Hills**: 300 to 400 m of laurel, steam and ruined baths, where the city went to get warm. Honestly told, the jungle is now one step warmer in the file than before, and the climate rule no longer lets it touch Rainward at all. Three ways lead over: the Steam Stair, the Bath Road, and the Furnace Ways below.
 
-The only way there is **the Carvers' Deep**: down a carved stair beside the Carvers' Camp, a good kilometre through galleries under the sea bed, and up through the sea cave at the island's east end. No door, no loading.
+### Where the Deep comes up
 
-**It is danger 5 although it lies nearer the town than other deadly places. The dungeon is what guards it, not the distance.** The Tyrant and two Club-tails are the danger; its packs stay easy. On foot, through the dungeon, it is 2.9 km from the town.
+The Carvers' Deep used to come up in the sea cave at the east end of the Lost Shore, beside the hardest stalker pack. **It now comes up at the west end, in the arrival cove**, where the built place already starts the hero (`start` in its `anchors.json`). So the beach is played in the order in which it was made: an easy pack first, the Tyrant's lair in the middle, the cave last. Nothing in the built place has to be turned. What is needed there: a flooded stair in the rocks behind the cove. The sea cave stays shut, and its lamp stays a riddle. `design/VISION.md` still names the sea cave; that line is the owner's.
+
+## The rules the world obeys
+
+The check enforces all of these.
+
+**Ground**
+- Two lands that touch differ by one step of `climate` at most (`warmth` 0 to 5, `dryness` 0 to 4). Snow stays 600 m from canyon and sand; it is more than 1200 m now.
+- Every river runs downhill from point to point and ends in the sea, a lake or another river. It does not run under the ground.
+- Roads and tracks stay dry and are not too steep (`grades`). Where a way crosses a crest, the ground is cut down to that grade: the cut is the pass.
+- A way goes through a crest, a cliff, a city wall or the Blackthorn only where a named gate stands (`crossings`). Gates are places, and each has a `tells`: what he sees there that says it gets worse.
+- Every land has 3 to 6 countries, exactly one main landmark, and all its words. Zones do not overlap, stand in water or in the wrong land.
+
+**One life**
+- No place lies farther than 1350 m (three minutes of sprinting) from a door that closes, except one that says `dead_end`. Two refuges stand at least 450 m apart.
+- A zone's `danger` follows the distance **walked** from the town (`bands`). Where it does not, `why_danger` says why.
+- Where danger jumps by two between neighbours, `told` says how he can know. There is one such place, Goatfall.
+- A place of danger 4 or 5 with a single way in says in `dead_end` how the land tells him.
+- A short cut saves at least 300 m between its ends. So does a dungeon that calls itself a `short cut`.
+
+**Sights**
+- Each of the 40 sight lines is reckoned over the heights; if a hill hides the landmark, the check names the hill. Trees are not reckoned: along a sight line they have to be kept low.
+
+**Map**
+- At the first view every name that should be there has room, overlaps nothing and does not run under a panel, at 1600 x 1000 and 1920 x 1080.
+
+## Underground
+
+| Dungeon | Purpose | Length | What it gives |
+|---|---|---|---|
+| The Carvers' Deep | gate | 1031 m | The only way to the Lost Shore |
+| The Miners' Stair | short cut | 792 m | 349 m less to the cold plain, out of the wind and off the ledges |
+| The Flour Cellars | short cut | 386 m | 1048 m less: through the Red Step instead of round it |
+| The Bone Cellars | short cut | 923 m | 637 m less: under the Grey Mere and the Inner Wall |
+| The Swallowed River | short cut | 1342 m | 375 m less: under the Standing Dune to the White Wells |
+| The Furnace Ways | treasure | 559 m | Iron, and a warm way from the baths into the jungle |
+
+## Short cuts that open from the far side
+
+Eight ways are shut until he has reached their other end: the Bolted Way, the Whistling Notch, the Moor Gate, the Harbour Sluice, the Caravan Lift, the Beast Gate, the Ferryman's Raft, the Dune Ladder. They count in no distance unless "short cuts already open" is ticked. With the Beast Gate open, the town and the Lost Shore are 2.0 km apart instead of 3.0.
+
+## Who lives there, and what is really new
+
+`creatures` names every kind once.
+
+- **16 exist** in the game.
+- **39 need only a new coat**: skin, sound and temper on a body that exists or is made anyway. 21 of them stand on bodies we already have.
+- **9 new bodies** have to be made: boar, wolf, ram, crab, wader, digger, spider, fish, giant man. The other 18 coats stand on these.
+
+Of the 122 proposed places 19 can be filled today, 64 need only coats, 20 need a new body first, 19 are quiet. Every creature that is not built names a `stand_in`, a built one that can hold its place, so that the grey world can be walked and fought before the new ones exist. Which coat fits which body is judged from the descriptions; nobody has tried it on the models.
+
+## Editing
+
+Metres. `[0, 0]` is the middle of the town, `+x` east, `+z` south (north is `-z`, as in the game).
+
+- **Move a place:** change its `at`. Roads and tracks that name it in their points (`"larch"`, or `{"zone": "hedge", "at": [-60, 215]}` counted from its middle) follow by themselves. Then run the check; it tells which numbers to correct (`numbers`, `worth`, `without`).
+- **Heights:** `spots` are spot heights `[x, z, metres]`; the ground runs softly between them. `ranges`, `peaks` and `scarps` stand on it, `coast`, `lakes` and `rivers` cut into it. A river point is `[x, z, height, steepness of the banks]`.
+- **What grows where:** `covers` are painted areas over a land; the later one wins. The same holds for `lands`.
+- **Built places** keep their true size and are not turned: they stand as they are lit today.
+- Spurs of mountains, single trees, roofs and furrows on the map are drawing. They are the same at the same place every time, and no fact about the world. The mountain spurs do count in the heights.
+- Not reckoned: fights, climbing (a metre uphill counts like any other), forests, and how far the game's camera really looks.
+
+The address of the page can hold a view: `#zone=shore`, `#to=sundial`, `#tint=height`, `#show=sights,life`, `#view=x0,z0,x1,z1&clean=names`.
 
 ## Open decisions for the owner
 
-1. **Does the game need a faster way to travel?** See above. Our opinion: yes, from the second or third region on.
-2. **Is the build order right?** See above and the map.
-3. **Where do the indoor places go?** Our proposal: the gallery, the Reliquary, the crypt and the glassworks are four buildings of one ruined, rainy city in the west, each deeper in and deadlier. You walk in from the street. Dungeons under the town would put bosses below the one safe place and need doors with loading; scattered over the wild they would carry their rain and night into every other land.
-4. **What is the edge of the world?** Our proposal: coast all round, never the same: ice cliffs in the north, grey cliffs under the steppe, a short chalk edge under the wheat in the east, dunes in the south-east, a bright sea in the south, a storm sea in the west. Should walking off the chalk edge kill?
-5. **How do death and the town belong together?** One life: when he dies, what is left? Does a new hero begin in the same town with nothing, does the town remember the dead one, and is the town really safe? This map only assumes that everybody starts there.
-6. **Does every land keep its own hour and weather?** The map assumes yes: noon in the canyon, rain and night in the city, and the sky changes as you cross the border. The other way is one sun for the whole world, and then the built places would need new light.
-7. **Should there be smaller safe places far out?** Twelve are drawn in green. At 6 km we think the game needs them; six are necessary to stay within three minutes of safety. Whether one may rest, heal or trade there is open too.
-8. **What else should be an island, or underground?** The Lost Shore is the first island and the Carvers' Deep the first dungeon; the Hollow Sea has room for a second, smaller rock if he wants one. Four side dungeons are drawn now: the Miners' Stair, the Flour Cellars, the Bone Cellars and the Swallowed River. The Smoking Reef could stand in the sea too. More of them make the world richer, but each needs its own way in.
-9. **Is the dungeon the only way to the island, every time?** The owner wants no bridge and no boat. Our proposal: the dungeon the first time. Once the Tyrant is dead, the closed temple door on the beach could open as a shorter way back.
-10. **The name of the town**, and all names on the map: proposals.
+1. **Where does the dungeon come up on the Lost Shore?** A: in the arrival cove (drawn, our advice). B: in the sea cave, as first planned, with the hardest pack moved away from it.
+2. **How does he get home from the island?** A: the temple door opens once the Tyrant is dead (drawn, our advice). B: back through the dungeon every time.
+3. **Refuges: what may he do there?** A: only be safe. B: rest and save. C: also trade. The map needs the 14 doors in every case; without them the way to safety would be up to 5 km.
+4. **A faster way to travel?** A: none; the short cuts he has opened are the reward (our advice for the first slice). B: from refuge to refuge, once both are found. One life means walking the first minutes again after every death.
+5. **Do opened short cuts stay open for the next hero after a death?** A: yes, the world remembers (our advice: it is the one thing a dead hero leaves behind). B: no, everything shuts.
+6. **Does walking off the chalk cliffs kill?** A: yes, with an edge that crumbles and shows itself. B: no, he is held back.
+7. **Does every land keep its own hour and weather?** A: yes, the sky changes at the gates (the map assumes it; the built places keep their light). B: one sun for the whole world, and the built places are lit again.
+8. **Is the camera allowed to lift at lookouts?** The 40 sight lines are true over the ground, but the game looks down at the hero. A: at marked lookouts it rises and shows the view. B: it never does; then landmarks must be made for the near view only.
+9. **Is the count of nine new bodies right?** If fewer: fish and spider are used least (one and two places).
+10. **The names**: the town has none, and all others are proposals.
