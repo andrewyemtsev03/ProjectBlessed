@@ -5,7 +5,6 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | used for | recording | author | picked from |
 |---|---|---|---|
 | hogs | [A pig grunting, grumbling and falling asleep (France, Limousin)](https://freesound.org/s/158746/) | felix.blume | hog-feeding 01 |
-| hogs | [Pig - Scream 3 - 96kHz.wav](https://freesound.org/s/233153/) | JarredGibb | hog-squeal 05 |
 | hogs | [Pig_Grunts_Snorts_Breathing_Hackney_City_Farm.wav](https://freesound.org/s/257858/) | tompallant | hog-feeding 09 |
 | hogs | [Angry Pig Oinking](https://freesound.org/s/352698/) | Jofae | hog-squeal 08 |
 | hogs | [BODY FALL - V HVY - DIRT](https://freesound.org/s/504626/) | leonelmail | hog-collide 06 |
@@ -23,7 +22,6 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | ground | [Wind through the palm trees and some crickets chirping in the day (Gran Sabana, Venezuela)](https://freesound.org/s/384550/) | felix.blume | green-ferns 02 |
 | ground | [Wind through Palm Trees.wav](https://freesound.org/s/423800/) | klangfabrik | green-ferns 01 |
 | ground | [11ft waves breaking on sandy beach in the distance from the top of the cliff](https://freesound.org/s/426074/) | chris_dagorne | green-sea-above 03 |
-| ground | [G12-01-Alligator Growl.wav](https://freesound.org/s/437933/) | craigsmith | green-calls 06 |
 | ground | [water medium gentle lake waves splash on shore close.flac](https://freesound.org/s/451630/) | kyles | green-sea-beach 04 |
 | ground | [Tiny waves lapping #2.m4a](https://freesound.org/s/464799/) | guyburns | wet-water 02 |
 | ground | [Small Waterfall (close)](https://freesound.org/s/740275/) | Skannemusic | glade-fall 06 |
@@ -40,7 +38,6 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | twins | [Flesh Stabs and Slashes 2](https://freesound.org/s/635049/) | sillygrizzlies | twin-flesh 03 |
 | twins | [knife slice cut saw flesh butcher.flac](https://freesound.org/s/637641/) | kyles | twin-flesh 07 |
 | twins | [dragging feet in gravel](https://freesound.org/s/811939/) | DigPro120 | twin-drag 09 |
-| twins | [R27-32-Heavy Cloth Fluttering or Torch.flac](https://archive.org/details/Red_Library_Foley_Props_5) | USC School of Cinematic Arts / Sunset Editorial | twin-fire 06 |
 | twins | [R17-25-Dragging and Sliding.flac](https://archive.org/details/Red_Library_Footsteps_4) | USC School of Cinematic Arts / Sunset Editorial | twin-drag 07 |
 | twins | [ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac](https://archive.org/details/SSE_Library_ROCKS) | USC School of Cinematic Arts / Sunset Editorial | twin-stone-in 07 |
 | twins | [R29-01-Dig Tunnel with Pick and Shovel.flac](https://archive.org/details/Red_Library_Tools) | USC School of Cinematic Arts / Sunset Editorial | twin-stone-in 06 |

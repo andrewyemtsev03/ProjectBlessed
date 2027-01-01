@@ -55,9 +55,6 @@ WAY = {
  'tile': {'walk': [('fs_530588', [(0, 5.9)]), dict(gap=.9, L=.28, air=0, low=0, over=3, n=7, falls=.12, fade=[(.12, 0), (.18, -9), (.28, -24)], at=[.02, .95, 2.07, 3.03, 4.05], lull={'a2': (.10, 3, 0), 'b2': (.07, -4, 0), 'b3': (.07, -4, 0)}, bright=(600, 2), dab={'b2': (.080, .105, 8, 800)}, spare=('fs_813622', [(1.12, 1), (3.46, 1)], dict(falls=.05, fade=[(.18, 0), (.28, -14)], like=('tile', 'walk', 1))))],
           'run': [('fs_530588', [(5.9, 10.7)]), dict(gap=.9, L=.25, air=0, low=0, over=3, n=7, falls=.045, fade=[(.05, 0), (.10, -5), (.18, -13), (.25, -26)], at=[6.08, 7.02, 7.97, 8.97, 9.88], lull={'a2': (.030, 8, 0)}, bright=(600, 4))],
           'sprint': [('fs_558812', [(40, 46.6)]), dict(gap=.22, L=.235, air=0, low=-2, over=3, n=6, clean=True, push=True, like=('was', 'tile', .8), out='a2 a4')]},
- 'litter': {'walk': [('fs_503262', [(1, 10)]), dict(gap=.45, L=.42, air=-3, low=-1, over=3, n=7, pops=9, rest=-5, out='a1 b3 b5', at=[1.38, 1.91, 2.55, 3.23, 3.77, 4.25, 5.07, 5.64, 6.18, 6.87, 7.47, 8.02, 8.59])],
-            'run': [('fs_503262', [(38, 45.5)]), dict(gap=.3, L=.31, air=-3, low=-1, over=3, n=6, pops=8, falls=.16, rest=-6, like=('litter', 'walk', .5), out='a4 b2 b3', at=[38.61, 38.99, 39.41, 40.10, 40.75, 41.22, 41.59, 42.22, 42.64, 43.35, 43.93, 44.53])],
-            'sprint': [('fs_503262', [(11, 45)]), dict(gap=.3, L=.25, air=-3, low=0, over=3, n=6, pops=7, falls=.11, push='half', still=True, like=('litter', 'walk', .6), out='a5 b1 b5', at=[12.06, 12.61, 13.32, 14.07, 14.70, 15.25, 15.98, 41.59, 42.22, 42.64, 43.93, 44.53])]},
  'mud': {'walk': [('fs_795680', [(10, 37)]), dict(gap=.35, L=.38, air=-3, low=0, over=3, n=7, pops=8, at=[10.46, 10.89, 11.33, 11.79, 12.24, 12.69, 13.11, 13.56, 14.13, 14.45, 14.93, 15.35, 32.22, 32.69, 33.17, 33.66, 34.52, 35.37])],
          'run': [('fs_795680', [(18, 30)]), dict(gap=.35, L=.31, air=-3, low=0, over=3, n=6, pops=8, falls=.2, like=('mud', 'walk', .5), at=[18.48, 18.94, 19.42, 19.89, 20.34, 20.78, 24.19, 24.62, 25.04, 25.47, 25.91, 26.34])],
          'sprint': [('fs_795680', [(24, 30)]), dict(gap=.35, L=.25, air=-3, low=1, over=3, n=6, pops=7, falls=.13, push='half', still=True, like=('mud', 'walk', .5), at=[24.19, 24.62, 25.04, 25.47, 25.91, 26.34, 26.77, 27.23, 27.66, 28.10, 28.53, 29.00])]},
@@ -84,6 +81,8 @@ WAY = {
  'kilnsand': {'walk': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.36, air=3, from_=2400, low=-9, over=2.5, n=7, at=[1.02, 2.15, 6.42, 7.35, 9.40, 10.40], ease={'a2': (.10, 3.6, 1000)})],
               'run': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.26, air=3, from_=2400, low=-9, over=2.5, n=7, falls=.11, rest=-5, at=[1.02, 2.15, 6.42, 7.35, 9.40, 10.40], ease={'a2': (.10, 3.6, 1000)})],
               'sprint': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.225, air=3, from_=2400, low=-8, over=2.5, n=7, falls=.10, push=True, at=[1.02, 2.15, 6.42, 7.35, 9.40, 10.40], ease={'a2': (.10, 3.6, 1000)})]}}
+# wet leaves, second time (the listener, 2027-01-02: of the first, all from a walk in wet leaves, one heard the leaves and no boot): the very steps of the trodden earth, and far under each of them leaves that are pressed, within the same contact
+WAY['litter'] = {m: [WAY['earth'][m][0], {**WAY['earth'][m][1], 'under': [('fs_455063', [(.6, 8), (8, 16), (16, 24), (24, 32)], T, g, .014, 500, 5200)]}] for m, T, g in (('walk', .20, -9), ('run', .17, -9), ('sprint', .15, -8))}
 # the loudest twentieth of a second, as the ear weighs it (../audit/measure.py), of each gait before the game's own level (js/sound.js: KIND). The same for every ground: the sets differ in KIND, not here
 LOUD = -22.
 SLEEVE = [('jv_clothes1', t) for t in (4.05, 7.85, 18.75, 23.2, 34.5)]+[('jv_clothes2', t) for t in (17.3, 21.85)]

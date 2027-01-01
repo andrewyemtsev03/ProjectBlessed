@@ -69,6 +69,11 @@ def handful():   # .1 to .45 s with three or more in it
     print('   handfuls', len(o), [round(len(q)/SR, 2) for q in o]); return o[:12]
 def laps(): return [fade(tame(band(seg('wet-water', 2, a, b), 140, 4600), 14), .04, .1) for a, b in ((19.48, 19.86), (23.80, 24.16), (29.98, 30.50), (33.82, 34.16), (34.66, 35.16))]
 SHOTS = dict(wave=waves, fern_gust=gusts, call=calls, rope=rope, chisel=chisel, click=clicks, handful=handful, lap=laps)
+# WHAT THE LISTENER SENT BACK (2027-01-02), done to the finished file, so that all others of its group stay as she heard them. None: it is gone
+def short(a, b, o, g): return lambda x: at(fade(x[int(a*SR):int(b*SR)], .03, o), k50(x)+g)
+AFTER = {('call', 0): None, ('call', 1): None,                                                   # a hollow that rises and is held: a ghost, not an animal
+ ('rope', 5): lambda x: x*lin(-3), ('rope', 6): lambda x: x*lin(-3),                              # many quick ones together, like a ratchet
+ ('lap', 2): short(0, .27, .11, -4), ('lap', 3): short(0, .21, .10, -4), ('lap', 4): short(.06, .27, .11, -4)}   # less of the hollow gulp
 def fall():
     """the glade's: 06 from close by; a hollow where the warnings of the animals lie (1 to 4 kHz). How it dulls with the distance is the page's work"""
     return dip(wide([('glade-fall', 6, 4, 12), ('glade-fall', 6, 11, 19), ('glade-fall', 6, 18, 26)], 36, 2, lambda x: band(even(x, .5, .5), 45, 14000)), 2100, .55, -4)
@@ -77,8 +82,12 @@ def one(j):
     if k == 'bed':
         x = BEDS.get(n, fall)(); x = x*lin(-22-10*np.log10(np.mean([10**(lufs(c)/10) for c in x.T])*2)); x = np.stack([limit(c, .8) for c in x.T], 1); p = int(PAD*SR); mp3(np.concatenate([x[-p:], x, x[:p]]), OUT+n+'_loop', '4'); return [dict(file=n+'_loop.mp3', group=n, lufs=-22.0, loop=[PAD, round(PAD+len(x)/SR, 4)])], {k: sorted(v) for k, v in USED.items()}
     L = SHOTS[n](); [os.remove(p) for p in glob.glob(f'{SND}/{OUT}{n}_[0-9]*.mp3')]; lv = [k50(x) for x in L]; md = np.median(lv); o = []
-    for i, x in enumerate(L): w = -20+np.clip((lv[i]-md)*.5, -2, 2); x = limit(at(x, w), .9); f = f'{n}_{i+1:02d}'; mp3(x, OUT+f); o.append(dict(file=f+'.mp3', group=n, lufs=-20.0))
-    return o, {k: sorted(v) for k, v in USED.items()}
+    for i, x in enumerate(L):
+        w = -20+np.clip((lv[i]-md)*.5, -2, 2); z = AFTER.get((n, i), lambda x: x)
+        if z is None: continue
+        x = z(limit(at(x, w), .9)); f = f'{n}_{i+1:02d}'; mp3(x, OUT+f); o.append(dict(file=f+'.mp3', group=n, lufs=-20.0))
+    if n == 'call': [v.discard('green-calls 06') for v in USED.values()]
+    return o, {k: sorted(v) for k, v in USED.items() if v}
 if __name__ == '__main__':
     import concurrent.futures as cf; J = [(n, 'bed') for n in [*BEDS, 'fall']]+[(n, 'shot') for n in SHOTS]; ask = sys.argv[2:] or [n for n, _ in J]; J = [j for j in J if j[0] in ask]; p = f'{SND}/{OUT}sounds.json'; old = json.load(open(p)) if os.path.exists(p) else []; names = [*BEDS, 'fall', *SHOTS]
     with cf.ThreadPoolExecutor(1) if len(J) < 2 else cf.ProcessPoolExecutor(6) as ex: R = list(ex.map(one, J))

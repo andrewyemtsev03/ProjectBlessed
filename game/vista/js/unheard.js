@@ -4,10 +4,7 @@ export const HELD=new Set([
  'steps-sand',      // his steps, each ground by itself: snd/steps/<ground>/ in the place of step_drift .. (sound.js: STRIDES)
  'steps-litter',    // wet leaves on the Carved Road, and mud: until then his steps on earth
  'steps-mud',
- 'hogs',            // the Tusk hogs' own recordings (hog-own-snd.js); until then the borrowed ones of hog-snd.js
- 'green-beds',      // the jungle, the works, the wet ground (green-snd.js); until then the beds of the Lost Shore
- 'glade-fall',      // the waterfall in the fern glade (shore-place-snd.js: fall); until then it is silent
- 'twins',           // the twin blades' own air, steel and stone (unique/twinblade-snd.js); until then Thorn-iron's
+ 'twin-spin',       // the single passes of the twin blades' long turn (unique/twinblade-snd.js); until then Thorn-iron's. All else of theirs is in the game
 ]);
 if(/[?&]unheard=1\b/.test(globalThis.location?.search||''))HELD.clear();
 export const held=n=>HELD.has(n);

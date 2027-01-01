@@ -21,6 +21,7 @@
 | grass | tufts set by the card round him (30 m at High), where the stretch's `grass` says | `gpu/wild/grass.js` |
 | water | waves and foam in 288 m, its surface in 2.3 km, the sea (height 0) everywhere | `gpu/wild/sea.js` |
 | haze | near: counted from the ground under him. far: thins with the height over the sea | `gpu/wgsl/wild-haze.wgsl`, `FAR` in `gpu/wild/wild.js` |
+| what he hears under his boots | `under` in `land.js`: slab, earth, leaves, mud, sand, water; on the road stone by stone, by the same sums as the picture. `place.js` gives it the ear's names (design/GREEN-SOUNDS.md) | `tread.js` |
 | camera | isometric, the game's own (50 degrees down, 17.3 m, up the screen is south-west): `VIEWS.wild` in `js/views.js`; places with their own view: `SPOTS` in `eye.js`, the round floor over the sea (only while he stands still) and the town, whose own view runs over into this one from the last houses to the end of the gate's slabs (90 to 116 m from the lift) | `eye.js` |
 
 **Shaders.** Where the open country needs something said another way than a shared shader says it, it has a file of its own, `gpu/wgsl/wild-*.wgsl`, and `OWN` in `gpu/wild/wild.js` gives that out under the shared one's name (`g.alias`). Its sea, sky, waves and wake are its own files too, so the shore's may change freely. Never search for a line in another topic's shader and replace it: that took the page down once.

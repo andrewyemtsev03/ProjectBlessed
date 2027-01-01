@@ -1,14 +1,14 @@
 # The twin blades: their own sounds
 
-From the sound engineer (agent 173, 2027-01-02) to Agent 154, who owns `js/unique/twinblade.js`. The sounds are cut and **held** (`twins` in `js/unheard.js`) until the listener has heard them; `&unheard=1` plays them. Files: `snd/fight/twin/`, cut by `tools/vista/sound/green/twins.py` from her picks (the table in [SOUND-REVIEW.md](SOUND-REVIEW.md)).
+From the sound engineer (agent 173, 2027-01-02) to Agent 154, who owns `js/unique/twinblade.js`. The listener has passed them (2027-01-02), **all but the passes of the long turn**, which are held (`twin-spin` in `js/unheard.js`; `&unheard=1` plays them). Files: `snd/fight/twin/`, cut by `tools/vista/sound/green/twins.py` from her picks (the table in [SOUND-REVIEW.md](SOUND-REVIEW.md)).
 
-## One line switches them on
+## The line that switches them on
 
-In `js/unique/twinblade.js`, `equip()`, behind `K=new Twin(A,fx)`:
+It stands in `js/unique/twinblade.js`, `equip()`, behind `K=new Twin(A,fx)`, since 2027-01-02:
 
     (await import('./twinblade-snd.js')).ears(K);
 
-While the set is held it does nothing and Thorn-iron's sounds play on. Nothing else is asked for: `js/unique/twinblade-snd.js` listens to what `Twin` says already. It leans on these names, so please keep them, or tell me: `says`, `begins`, `step`, `foes`, `spin` with `part`, `hand` and `stop.t`, `stop.T`, `held`, and the clips `twin_low`, `twin_cleave`, `twin_thrust`, `twin_back`, `twin_lance`. `FEEL.rips` (.83 s) is a number in my file: if it changes, mine must.
+Without that line Thorn-iron's sounds play on. With it, everything is theirs but the blades that go by in the long turn. Nothing else is asked for: `js/unique/twinblade-snd.js` listens to what `Twin` says already. It leans on these names, so please keep them, or tell me: `says`, `begins`, `step`, `foes`, `spin` with `part`, `hand` and `stop.t`, `stop.T`, `held`, and the clips `twin_low`, `twin_cleave`, `twin_thrust`, `twin_back`, `twin_lance`. `FEEL.rips` (.83 s) is a number in my file: if it changes, mine must.
 
 ## What is heard when
 
@@ -16,8 +16,8 @@ While the set is held it does nothing and Thorn-iron's sounds play on. Nothing e
 |---|---|---|
 | `start` | 2 | right button down: he heaves it round; the first pass comes behind it |
 | `pass` | 8 | a blade goes by: in the spin one each time, and the cuts of the left button. Every take once before one comes back, never in the same order; the second blade a little lower; slow is lower and quieter. Nothing runs on between two passes |
-| `cloth` | 6 | his coat, 16.5 dB under a pass. `CLOTH=false` at the top of the file takes it out |
-| `fire` | 9 | Ruinwheel only: with one pass in three to five, and when the crescent goes in |
+| `cloth` (held with the turn) | 6 | his coat, 16.5 dB under a pass. `CLOTH=false` at the top of the file takes it out |
+| `fire` | 5 | Ruinwheel only: with one pass in three to five, and when the crescent goes in |
 | `flesh` | 8 | a blade goes by through somebody, in the spin |
 | `last` | 3 | let go: the last three passes, farther and farther apart |
 | `boot` | 2 | one boot catches him, when the turn is all but over |
