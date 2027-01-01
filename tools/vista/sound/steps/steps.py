@@ -9,13 +9,15 @@ lin = lambda d: 10**(d/20); db = lambda x: 20*np.log10(np.maximum(x, 1e-9))
 # ground: gait: (recording, from, to, seconds between two steps of it at most .., how long a step may last, high shelf dB (from_ which pitch on), body dB, how far the first instant may stand out, how many of each foot)
 # out: takes the listener threw out (their numbers stay free). more: takes further down the row, chosen by eye: nothing falls or rattles after the landing. wait: of those, the ones nobody has listened to yet; they are cut, and not in sounds.json, so the game does not know them
 # plus: steps just outside the passage (second, foot), filtered as it is; they come last in their foot's row. short: this take ends after so many seconds, before something ticks in it
-# the boards' sprint: b5 is b2 once more; b7, a softer and another step, is there to take its place: once it is heard, wait goes and b5 goes into out
 # the author of wet stone's walk (and of both of the boards') has laid his passage end to end: the same steps come again on the other foot. Those copies are out
 # clean: a step after which something still falls or crackles comes last in the row
 # rest: the room that is still there after the first tenth of a second falls by so many dB more
 # toe: (recording, from, to, dB under the step, when it begins): what the toe throws up as it leaves, out of a passage of somebody's feet in the same stuff; another bit of it for every step
 # hear: the band in which a landing is looked for, where the snow is pushed before it gives way. lines: what the author's cleaning left ringing (Hz), taken down by 12 dB
 # pops: after the first 40 ms nothing may stand more than so many dB above the fifth of a second round it: a lone crack of the crust is not a second landing
+# onego: how far a hole between heel and sole is filled. falls: from that second on nothing gets louder again
+# at: the steps named by hand. crack: in these takes a dry twig of fs_845991 (that second) breaks under the sole; the steps between have none
+# ease: what the listener wanted softer in one take, its loudness stays: (seconds, dB, above Hz or 0)
 # under: [(recording, [(from, to) ..], seconds, dB under the step, when it begins, lowest and highest Hz)]: what lies loose beneath the sole, another bit of it for every step. Only for bone: nobody has recorded boots that run over bones
 # also: further recordings, where one does not hold enough steps. like: (ground, gait, how much): the tone of the whole set is brought that far towards a set that has passed: the same boots on the same floor
 WAY = {
@@ -24,7 +26,7 @@ WAY = {
            'sprint': [('fs_777673', [(80, 89.4)]), dict(gap=.22, L=.235, air=-3, low=-3, n=6, push=True, out='b4 b5')]},
  'boards': {'walk': [('jv_bootwood', [(2, 13.9), (13.9, 21.6), (24.6, 30.3)]), dict(gap=.38, L=.34, air=5, from_=900, low=-7, n=7, out='a4 a5 b0 b2 b6', more='b11 b14')],
             'run': [('fs_766213', [(.3, 3.3), (4.1, 9.8)]), dict(gap=.23, L=.27, air=0, low=-6, n=6, like=('boards', 'walk', .8), rest=-9, out='a1 b5 a2 b2 b4')],
-            'sprint': [('fs_565713', [(0, 60)]), dict(gap=.2, L=.235, air=3, low=-4, over=3, n=6, push=True, like=('boards', 'walk', .7), out='a0 b3 b4', more='b7', wait='b7')]},
+            'sprint': [('fs_565713', [(0, 60)]), dict(gap=.2, L=.235, air=3, low=-4, over=3, n=6, push=True, like=('boards', 'walk', .7), out='a0 b1 b3 b4 b5', more='b7')]},
  'paving': {'walk': [('fs_795517', [(10, 79)]), dict(gap=.38, L=.34, air=-8, low=-4, over=2.5, n=7, clean=True, out='a3 a6')],
             'run': [('fs_558812', [(20, 38)]), dict(gap=.25, L=.25, air=0, low=-2, over=2.5, n=7, clean=True, like=('paving', 'walk', .8), out='a5 a6 b6 b1 a4')],
             'sprint': [('fs_547276', [(28, 50), (68, 80)]), dict(gap=.2, L=.235, air=-3, low=-3, over=3, n=6, push=True, clean=True, like=('was', 'paving', .7), out='a3 b4 b5')]},
@@ -38,10 +40,10 @@ WAY = {
           'run': [('fs_571951', [(0, 15)]), dict(gap=.6, L=.32, air=0, low=0, over=4, n=7, lines=(250, 300, 610))],
           'sprint': [('fs_571948', [(0, 17)]), dict(gap=.6, L=.28, air=0, low=2, over=5, n=7, lines=(250, 300, 610))]},
  'deepsnow': {'walk': [('jv_rl1035', [(1, 32)]), dict(gap=.45, L=.42, air=-4, from_=2600, low=0, over=3, n=7, clean=True, rest=-6, like=('snow', 'walk', .3), out='a1 a3 a4 a5')],
-              'run': [('fs_773740', [(19.2, 26.7)]), dict(gap=.3, L=.38, air=-3, low=-4, over=3, n=7, hear=(1500, 9000), pops=0, rest=-15, like=('deepsnow', 'walk', .6))],
+              'run': [('fs_554326', [(134.25, 138.95), (140.3, 142.15)]), dict(gap=.34, L=.32, air=-2, low=0, over=3, n=7, clean=True, hear=(400, 9000), onego=.7, falls=.13, rest=-4, like=('deepsnow', 'walk', .3), out='a4 a5', ease={'b1': (.05, 3, 0), 'a3': (.045, 3, 0), 'b3': (.05, 4, 1800)})],
               'sprint': [('fs_773740', [(26.7, 37.6)]), dict(gap=.28, L=.32, air=-2, low=-3, over=4, n=7, hear=(1500, 9000), pops=1, rest=-12, like=('deepsnow', 'walk', .5))]},
  'wetstone': {'walk': [('fs_770085', [(1, 17)]), dict(gap=.38, L=.36, air=0, low=-3, over=3, n=7, like=('stone', 'walk', .5), out='a2 b2 a4 b4 a6 b0 b1 b3 b5', more='b7 b8 b10')],
-              'run': [('fs_770085', [(18, 24.2)]), dict(gap=.28, L=.28, air=0, low=-3, over=3, n=6, like=('stone', 'walk', .5), out='a0 a2 a4 a5', plus=[(23.965, 0)], more='a6 a7', wait='a6 a7', short={'a6': .17})],
+              'run': [('fs_770085', [(18, 24.2)]), dict(gap=.28, L=.28, air=0, low=-3, over=3, n=6, like=('stone', 'walk', .5), out='a0 a2 a4 a5', plus=[(23.965, 0)], more='a6 a7', short={'a6': .17})],
               'sprint': [('fs_770085', [(24.2, 30)]), dict(gap=.28, L=.24, air=1, low=-2, over=4, n=6, push=True, like=('stone', 'walk', .5), out='b0 b1 b4')]},
  'tile': {'walk': [('fs_555868', [(0, 9.3)]), dict(gap=.38, L=.34, air=0, low=-3, over=3, n=5)],
           'run': [('fs_555868', [(9.6, 16)]), dict(gap=.25, L=.27, air=0, low=-2, over=3, n=6, clean=True, like=('stone', 'run', .6), out='b5')],
@@ -50,24 +52,24 @@ WAY = {
            'run': [('fs_558812', [(20, 38)]), dict(gap=.25, L=.27, air=0, low=-3, over=3, n=6, clean=True, like=('wetstone', 'walk', .6), out='b0 b2')],
            'sprint': [('fs_558812', [(46.6, 53)]), dict(gap=.22, L=.235, air=0, low=-2, over=3, n=6, push=True, like=('wetstone', 'walk', .5), out='a2 a4 b5')]},
  'was': {'paving': [('fs_273117', [(.5, 25.5)]), dict(gap=.32, L=.27, air=-3, low=-4, over=2.5, n=7, clean=True)]},
- 'earth': {'walk': [('fs_264474', [(0, 31)]), dict(gap=.45, L=.34, air=-4, low=-5, over=3, n=7, clean=True)],
-           'run': [('fs_264474', [(44, 51.8)]), dict(gap=.28, L=.27, air=-3, low=-7, over=3, n=7, like=('earth', 'walk', .5))],
+ 'earth': {'walk': [('fs_264474', [(10, 17.4)]), dict(gap=.45, L=.34, air=-3, low=-3, over=3, n=7)],
+           'run': [('fs_319225', [(7.5, 15)]), dict(gap=.25, L=.27, air=-3, low=-2, over=3, n=7, clean=True, out='a6 b3', falls=.13, like=('earth', 'walk', .5))],
            'sprint': [('fs_264469', [(11.8, 16.8)]), dict(gap=.25, L=.235, air=-2, low=-3, over=4, n=6, push=True, like=('earth', 'walk', .7))]},
- 'rubble': {'walk': [('fs_207372', [(0, 46)]), dict(gap=.5, L=.38, air=-4, low=-5, over=3, n=7, clean=True, out='a2')],
-            'run': [('fs_571959', [(0, 12.1)]), dict(gap=.33, L=.29, air=-3, low=0, over=3, n=7, clean=True, like=('rubble', 'walk', .7), out='a5 a6 b5')],
-            'sprint': [('fs_571952', [(0, 8.8)]), dict(gap=.38, L=.25, air=-3, low=0, over=4, n=6, push=True, clean=True, like=('rubble', 'walk', .6))]},
- 'glass': {'walk': [('fs_164457', [(9.4, 14.4)]), dict(gap=.3, L=.33, air=0, low=-8, over=3, n=6, like=('shards', 'walk', .4))],
-           'run': [('fs_164457', [(21.3, 24.3)]), dict(gap=.18, L=.24, air=0, low=-8, over=3, n=6, like=('shards', 'walk', .4))],
-           'sprint': [('fs_164457', [(24.1, 27)]), dict(gap=.18, L=.22, air=0, low=-7, over=4, n=6, push=True, like=('shards', 'walk', .4))]},
- 'shards': {'walk': [('fs_757830', [(.5, 18)]), dict(gap=.6, L=.40, air=-5, low=0, over=2.5, n=7, rest=-8)],
-            'run': [('fs_164457', [(9.4, 14.4)]), dict(gap=.3, L=.27, air=0, low=-6, over=3, n=6, like=('shards', 'walk', .6))],
-            'sprint': [('fs_164457', [(21.3, 27)]), dict(gap=.18, L=.24, air=0, low=-6, over=4, n=6, push=True, like=('shards', 'walk', .6))]},
- 'bone': {'walk': [('fs_770084', [(0, 22)]), dict(gap=.45, L=.32, air=-3, low=-3, over=3, n=7, clean=True, like=('tile', 'walk', .4), under=[('fs_702293', [(.25, .8), (3.55, 4.3), (7.1, 8), (9.8, 10.6), (13, 13.6)], .19, -4, .004, 300, 4500), ('fs_880097', [(2, 30)], .16, -9, .05, 400, 4500)], out='a5 a6 b4')],
-          'run': [('fs_770084', [(22.8, 30)]), dict(gap=.3, L=.26, air=-3, low=-3, over=3, n=6, clean=True, like=('tile', 'walk', .4), under=[('fs_702293', [(.25, .8), (3.55, 4.3), (7.1, 8), (9.8, 10.6), (13, 13.6)], .19, -4, .004, 300, 4500), ('fs_880097', [(20, 45)], .16, -9, .05, 400, 4500)], out='a0')],
-          'sprint': [('fs_770084', [(30, 36.2)]), dict(gap=.3, L=.235, air=-2, low=-2, over=4, n=6, push=True, like=('tile', 'walk', .4), under=[('fs_702293', [(.25, .8), (3.55, 4.3), (7.1, 8), (9.8, 10.6), (13, 13.6)], .19, -4, .004, 300, 4500), ('fs_880097', [(30, 58)], .16, -9, .05, 400, 4500)], out='a1 a4')]},
- 'kilnsand': {'walk': [('fs_571945', [(0, 17)]), dict(gap=.8, L=.38, air=-6, low=3, over=4, n=5, lines=(250, 300, 610))],
-              'run': [('fs_571951', [(0, 15)]), dict(gap=.6, L=.28, air=-6, low=2, over=4, n=7, lines=(250, 300, 610), rest=-4)],
-              'sprint': [('fs_571948', [(0, 17)]), dict(gap=.6, L=.24, air=-5, low=4, over=5, n=7, lines=(250, 300, 610), rest=-4)]}}
+ 'rubble': {'walk': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.40, air=-5, from_=2400, low=2, over=3, n=7, at=[2.15, 3.30, 4.24, 6.42, 8.40, 9.40])],
+            'run': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.28, air=-4, from_=2400, low=2, over=3, n=7, falls=.12, rest=-5, at=[2.15, 3.30, 4.24, 6.42, 8.40, 9.40])],
+            'sprint': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.235, air=-3, from_=2400, low=2, over=3, n=7, falls=.10, push=True, at=[2.15, 3.30, 4.24, 6.42, 8.40, 9.40])]},
+ 'glass': {'walk': [('fs_164457', [(1.2, 7)]), dict(gap=.5, L=.36, air=0, low=-6, over=3, n=6, falls=.12, rest=-14, at=[1.75, 2.64, 3.25, 4.21, 4.89, 5.81])],
+           'run': [('fs_164457', [(10.0, 14.3)]), dict(gap=.25, L=.27, air=0, low=-6, over=3, n=6, hear=(400, 5000), falls=.13, like=('glass', 'walk', .3))],
+           'sprint': [('fs_164457', [(10.0, 14.3)]), dict(gap=.25, L=.235, air=0, low=-5, over=3, n=6, hear=(400, 5000), push=True, falls=.10, like=('glass', 'walk', .3))]},
+ 'shards': {'walk': [('fs_676799', [(10.4, 31.1)]), dict(gap=.5, L=.40, air=-2, low=-2, over=3, n=7, rest=-9, falls=.13, out='a0 b0 b4', at=[10.4, 11.15, 12.25, 13.1, 13.63, 25.4, 26.06, 27.06, 28.33, 29.66])],
+            'run': [('fs_164457', [(10.0, 14.3)]), dict(gap=.25, L=.28, air=0, low=-4, over=3, n=6, hear=(400, 5000), falls=.13, like=('shards', 'walk', .6))],
+            'sprint': [('fs_164457', [(10.0, 14.3)]), dict(gap=.25, L=.24, air=0, low=-4, over=3, n=6, hear=(400, 5000), push=True, falls=.11, like=('shards', 'walk', .6))]},
+ 'bone': {'walk': [('fs_770084', [(2.6, 13.3)]), dict(gap=.45, L=.34, air=-3, low=-3, over=3, n=7, clean=True, crack={'a1': 2.96, 'a4': 5.545, 'b2': 7.32, 'b5': 8.865})],
+          'run': [('fs_770084', [(24, 32.3)]), dict(gap=.3, L=.27, air=-3, low=-3, over=3, n=7, clean=True, falls=.09, crack={'a2': 3.225, 'a5': 8.97, 'b1': 5.665, 'b4': 2.96})],
+          'sprint': [('fs_770084', [(24, 32.3)]), dict(gap=.3, L=.235, air=-2, low=-2, over=3, n=7, falls=.07, push=True, crack={'a1': 5.545, 'a4': 7.32, 'b2': 3.225, 'b5': 8.865})]},
+ 'kilnsand': {'walk': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.36, air=3, from_=2400, low=-9, over=2.5, n=7, at=[1.02, 2.15, 6.42, 7.35, 9.40, 10.40])],
+              'run': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.26, air=3, from_=2400, low=-9, over=2.5, n=7, falls=.11, rest=-5, at=[1.02, 2.15, 6.42, 7.35, 9.40, 10.40])],
+              'sprint': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.225, air=3, from_=2400, low=-8, over=2.5, n=7, falls=.10, push=True, at=[1.02, 2.15, 6.42, 7.35, 9.40, 10.40])]}}
 # the loudest twentieth of a second, as the ear weighs it (../audit/measure.py), of each gait before the game's own level (js/sound.js: KIND). The same for every ground: the sets differ in KIND, not here
 LOUD = -22.
 SLEEVE = [('jv_clothes1', t) for t in (4.05, 7.85, 18.75, 23.2, 34.5)]+[('jv_clothes2', t) for t in (17.3, 21.85)]
@@ -95,6 +97,17 @@ def under(x, f, g): """all below f by g dB"""; n = len(x)+4096; F = np.fft.rfft(
 def soft(x, over=5.):
     """the first instant may stand `over` dB above the forty thousandths round it, no more: a boot is set down, it does not strike"""
     p = np.sqrt(np.maximum(u(x**2, 96), 1e-14)); s = np.sqrt(np.maximum(u(x**2, 1920), 1e-14)); g = np.minimum(1, s*lin(over)/p); return x*u(minimum_filter1d(g, 96), 96)
+def asis_(k, t): y = sos(load(k), 250, 'high')[int((t-.004)*SR):int((t+.10)*SR)]; return soft(y, 5)*np.interp(np.arange(len(y))/SR, [0, .003, .04, .10], [0, 1, .6, 0])
+def ease(x, t, g, lo):
+    """the first t seconds of a finished take g dB softer: all of it, or what lies above lo"""
+    y = shelf(x, lo, -g) if lo else x*lin(-g); w = np.interp(np.arange(len(x))/SR, [0, t, t+.03], [1, 1, 0]); return y*w+x*(1-w)
+def rms(x, ms): return np.sqrt(np.maximum(u(x**2, int(ms*48)), 1e-14))
+def onego(x, much):
+    """heel and sole sink in one go: a hole between them in the first .15 s is filled up to what is round it, out of the recording itself"""
+    a = rms(x, 10); n = np.arange(len(x))/SR; s = np.interp(n, [0, .15, .2], [1, 1, 0]); g = np.clip(rms(x, 90)/a, .5, 8)**(much*s); return x*u(g, 480)
+def falls(x, t):
+    """from second t on it only gets less: no crack of the crust, no clod, comes after the landing"""
+    i = int(t*SR); e = rms(x, 4); r = rms(x, 30); m = np.r_[np.full(i, 1e9), np.minimum.accumulate(r[i:])*lin(2)]; return x*u(np.minimum(1, m/e), 96)
 def calm(x, much):
     p = np.sqrt(np.maximum(u(x**2, 240), 1e-14)); s = np.sqrt(np.maximum(median_filter(p[::48], 201, mode='nearest'), 1e-7)); s = np.interp(np.arange(len(x)), np.arange(len(s))*48, s); g = np.minimum(1, s*lin(much)/p); g[:int(.05*SR)] = 1; return x*u(minimum_filter1d(g, 192), 144)
 def k50(x):
@@ -113,6 +126,10 @@ def tone(C):
 def passage(key, spans, o):
     X = quiet(load(key)); X = sos(X, 55, 'high'); raw = []
     for s, (a, b) in enumerate(spans):
+        if 'at' in o:       # named by hand: where he stands still between two steps, or something else is louder than a step
+            for k, t in enumerate(o['at']):
+                y = rms(X[int((t-.12)*SR):int((t+.16)*SR)], 8); t += int(np.argmax(y > y.max()*.5))/SR-.12-.002; raw.append(dict(t=t, s=s, foot=k % 2, c=X[int((t-.014)*SR):int((t+o['L'])*SR)].copy(), gap=1.))
+            continue
         T = [t+a for t in contacts(X[int(a*SR):int(b*SR)], o['gap'], hear=o.get('hear', (70, 9000)))]; g = np.median(np.diff(T)); k = 0
         for i, t in enumerate(T[:-1]):
             if i: k += max(1, round((t-T[i-1])/g))       # which foot: every second one, also where one was not heard
@@ -125,6 +142,8 @@ def passage(key, spans, o):
         c = soft(even(r['c'], W), o.get('over', 5)); c = calm(c, o['pops']) if 'pops' in o else c; c = under(shelf(c, o.get('from_', 3200), o['air']), 130, o['low']); n = len(c); a, z = int(.010*SR), int(.07*SR); c[:a] *= np.sin(np.linspace(0, np.pi/2, a))**2; c[-z:] *= np.cos(np.linspace(0, np.pi/2, z))**2
         if o.get('push'):      # the ball of the foot, not the heel: it is off the ground again at once
             t = np.arange(n)/SR; c *= lin(np.interp(t, [0, .10, .17, .235], [0, 0, -5, -14]))
+        if o.get('onego'): c = onego(c, o['onego'])
+        if o.get('falls'): c = falls(c, o['falls'])
         if o.get('rest'): c *= lin(np.interp(np.arange(n)/SR, [0, .1, n/SR], [0, 0, o['rest']]))
         r['c'] = c; r['f'] = feel(c); r['k'] = k50(c); r['b'] = chirps(c)
     # two walks of one passage may begin on different feet: each is laid so that its feet fit those of the first
@@ -158,13 +177,15 @@ def make(ground, gait):
                 k, a, b, g, at = o['toe']; rg = np.random.default_rng([100*q+i, len(gait)]); y = quiet(load(k)[int(a*SR):int(b*SR)]); T = .2; j = int(rg.uniform(0, len(y)-T*SR)); y = soft(sos(y, [700, 5000], 'band')[j:j+int(T*SR)], 4); y = y*np.interp(np.arange(len(y))/SR, [0, .05, .1, T], [0, 1, .6, 0]); z = int(at*SR); c = np.pad(c, (0, max(0, z+len(y)-len(c)))); c[z:z+len(y)] += y*lin(k50(c)+g-k50(y))
             for v, (k, sp, T, g, at, lo, hi) in enumerate(o.get('under', ())):
                 rg = np.random.default_rng([100*q+i, len(gait), v]); a, b = sp[(i*2+q+len(gait)) % len(sp)]; y = load(k); s = rg.uniform(a, b-T-.02); y = soft(sos(y[int(max(0, s-.05)*SR):int((s+T+.05)*SR)], [lo, hi], 'band'), 4); y = calm(y, 1)[int(min(s, .05)*SR):][:int(T*SR)]; y = y*np.interp(np.arange(len(y))/SR, [0, .02, T*.45, T], [0, 1, .6, 0]); z = int(at*SR); c = np.pad(c, (0, max(0, z+len(y)-len(c)))); c[z:z+len(y)] += y*lin(k50(c)+g-k50(y))
+            if me in o.get('crack', {}):      # something gives way under the sole, once, inside the contact
+                y = asis_('fs_845991', o['crack'][me]); z = int(.022*SR); y = y[:len(c)-z]; c[z:z+len(y)] += y*lin(k50(c)-3-k50(y))
             if o.get('push'):
                 k, t = SLEEVE[(i*2+q) % 7]; y = load(k)[int(t*SR):int((t+.26)*SR)]; y = sos(y, [250, 5000], 'band'); y = np.pad(y*np.interp(np.arange(len(y))/SR, [0, .07, .16, .26], [0, 1, .5, 0]), (0, 0)); c = np.pad(c, (0, max(0, len(y)-len(c)))); c[:len(y)] += y*lin(k50(c)-15-k50(y))
             # each keeps something of how loud it was: 1.5 dB either way, and the heavier foot stays the heavier
-            want = LOUD+(dif if q == 0 else -dif)+np.clip((r['k']-lv[q])*.5, -1.5, 1.5); c = c*lin(want-k50(c)); assert abs(c).max() < .98, (ground, gait, abs(c).max()); c = np.pad(c, (0, int(.01*SR)))
+            want = LOUD+(dif if q == 0 else -dif)+np.clip((r['k']-lv[q])*.5, -1.5, 1.5); c = c*lin(want-k50(c)); c = ease(c, *o['ease'][me]) if me in o.get('ease', {}) else c; assert abs(c).max() < .98, (ground, gait, abs(c).max()); c = np.pad(c, (0, int(.01*SR)))
             n = f'{gait}-{me}'; w = f'{d}/{n}.wav'; sf.write(w, c, SR); subprocess.run([ff, '-v', 'error', '-y', '-i', w, '-map_metadata', '-1', '-c:a', 'libmp3lame', '-q:a', '3', w[:-3]+'mp3'], check=True); os.remove(w)
             if me not in no('wait'): L.append({'file': f'{ground}/{n}.mp3', 'group': f'{ground}_{gait}_{"ab"[q]}', 'lufs': LOUD})
-    print(f'{ground} {gait}: {len(raw)} steps {raw[0]["gap"]*1000:.0f} ms apart, in the game {[sum(l["group"][-1] == q for l in L) for q in "ab"]}, waiting {len(no("wait"))}, rang {hol:.1f} dB, feet differ {abs(np.mean([r["f"] for r in got[0]], 0)-np.mean([r["f"] for r in got[1]], 0)).mean():.1f} dB, {lv[0]-lv[1]:+.1f} loud', flush=True); return L, [key]+[k for k, _ in o.get('also', [])]+([o['toe'][0]] if o.get('toe') and o['toe'][0] != key else [])+[v[0] for v in o.get('under', ())]+(sorted({k for k, _ in SLEEVE}) if o.get('push') else [])
+    print(f'{ground} {gait}: {len(raw)} steps {raw[0]["gap"]*1000:.0f} ms apart, in the game {[sum(l["group"][-1] == q for l in L) for q in "ab"]}, waiting {len(no("wait"))}, rang {hol:.1f} dB, feet differ {abs(np.mean([r["f"] for r in got[0]], 0)-np.mean([r["f"] for r in got[1]], 0)).mean():.1f} dB, {lv[0]-lv[1]:+.1f} loud', flush=True); return L, [key]+[k for k, _ in o.get('also', [])]+([o['toe'][0]] if o.get('toe') and o['toe'][0] != key else [])+[v[0] for v in o.get('under', ())]+(['fs_845991'] if 'crack' in o else [])+(sorted({k for k, _ in SLEEVE}) if o.get('push') else [])
 
 if __name__ == '__main__':
     import concurrent.futures as cf; ask = sys.argv[2:] or [g for g in WAY if g != 'was']; jobs = [(g, m) for g in ask for m in WAY[g]]; p = OUT+'/sounds.json'; os.makedirs(OUT, exist_ok=True); old = json.load(open(p)) if os.path.exists(p) else []

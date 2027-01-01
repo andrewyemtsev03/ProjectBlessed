@@ -33,12 +33,11 @@ def step(i):
     foot = env(band(piece('fs_571948', t, .2, .78), 60, 6000), (0, 0), (.05, 0), (.11, -7), (.2, -24)); claw = env(band(piece('fs_571950', d, .16, 1.25), 500, 7000), (0, -30), (.03, -6), (.07, 0), (.16, -26)); grit = env(band(piece('fs_571955', rng.uniform(2, 9), .14), 1200, 8000), (0, -20), (.05, 0), (.14, -24))
     return ends(soft(mix(.25, (foot, 0, 0), (claw, .055, -7), (grit, .08, -15)), 4), .004, .05)
 
-# fire lives on a body: it flares as cloth does, sinks, and takes again. No clap at the front; the embers only tick in it
-FLARE = ((28.12, .75), (31.62, .75), (17.42, .72), (19.9, .75))
+# fire lives on a body: it breathes, quietly and never evenly. The listener's moments (Agent 178): paper burning, the soft places between its snaps, without the rumble of the wind; and far under it the slow flutter of a torch
+SOFT = (10.12, 12.04, 24.12, 29.04); FLUTTER = (17.06, 18.86, 23.0, 24.92); SWELL = (((.14, -2), (.30, -7), (.52, 0), (.70, -6)), ((.22, 0), (.44, -8), (.60, -3), (.74, -7)), ((.10, -5), (.26, -1), (.50, -9), (.66, -2)), ((.32, 0), (.52, -5), (.62, -4), (.78, -10)))
 def burn(i):
-    t, T = FLARE[i]; T = .82; w = ((.10, .36, .58), (.16, .30, .62), (.08, .44, .66), (.20, .40, .56))[i]
-    x = env(band(piece('fs_483316', t, T, .92, 8), 110, 7000), (0, -14), (w[0], 0), (w[1], -7), (w[2], -2), (T, -26)); e = env(band(piece('jv_campcrackle', (6.0, 13.0, 21.0, 30.0)[i], T, 1., 16), 900, 6000), (0, -12), (.1, 0), (.6, -3), (T, -24))
-    return ends(soft(mix(T, (x, 0, 0), (calm(e, 7), 0, -11)), 4), .03, .15)
+    T = .95; x = calm(band(piece('fs_528662', SOFT[i], T), 320, 9000), 3); y = band(piece('jv_cloththorch', FLUTTER[i], T), 110, 1600)
+    return ends(env(mix(T, (x, 0, 0), (y, 0, -9)), (0, -20), *SWELL[i], (T, -30)), .05, .2)
 
 # one fingertip, drawn a little way over stiff old parchment: the quietest and evenest places of the unrolling
 def look(i):
@@ -50,13 +49,10 @@ def look(i):
         if all(abs(a-b) > .4 for b in got): got.append(a)
     a = got[i]; c = env(x[int(a*SR):int((a+T)*SR)], (0, -8), (.045, 0), (.08, -2), (T, -16)); return ends(soft(shelf(c, 3000, -4), 3), .02, .05)
 
-# a runner's throat: it shuts, three or four times and never evenly, and breath goes by between
-SHUT = (((0, .07, 0), (.115, .05, -5), (.18, .08, -2), (.34, .06, -7)), ((0, .05, -3), (.09, .09, 0), (.27, .05, -6)), ((0, .08, 0), (.16, .05, -6), (.215, .07, -3)))
+# a runner's throat: one breath pressed out of it, whole, as it was recorded. The listener's moments: an alligator's long hiss, never its loud opening
+HISS = ((19.25, 1.45), (21.0, 1.5), (6.0, 1.5), (9.22, 1.34))
 def throat(i):
-    T = (.50, .46, .40)[i]; q = []
-    for j, (t, L, g) in enumerate(SHUT[i]):
-        s = (8.75, 15.9, 24.1)[i]+j*.31; q.append((env(band(piece('fs_437933', s, L+.03, 1.45), 110, 2600), (0, -18), (.008, 0), (L*.5, -3), (L, -16), (L+.03, -40)), t, g))
-    return ends(mix(T, *q, (env(band(piece('fs_675517', (7.35, 7.75, 5.3)[i], T, 1.1, 8), 500, 5500), (0, -14), (.12, -2), (.25, -5), (T*.75, 0), (T, -24)), 0, -12)), .004, .08)
+    t, T = HISS[i]; return ends(env(band(piece('fs_675513', t, T), 90, 11000), (0, -6), (.16, 0), (T*.55, -2), (T*.8, -8), (T, -26)), .07, T*.3)
 
 # a heavy glass, not full: it is tipped and the load runs, it stops, and it comes back as the glass turns
 TIP = ((7.62, 11.28), (13.2, 16.68), (19.42, 22.88))
@@ -65,8 +61,8 @@ def slosh(i):
     return ends(soft(shelf(mix(1.05, (env(f(a, .78), (0, -6), (.06, 0), (.5, 0), (.78, -22)), 0, 0), (env(f(b, .5), (0, -10), (.08, 0), (.3, 0), (.5, -24)), .52, -5)), 2500, -4), 4), .012, .15)
 
 # which take of it goes into which file, and how loud (loudest twentieth of a second). The listener threw out the blows 0 and 1, the parchment 2 and 3, the glass 0, and had the rest of these three 2, 4 and 3 dB lower
-SETS = {'wound': (wound, {2: ('wound0', -15.97), 3: ('wound1', -15.09), 4: ('wound2', -15.10)}), 'step': (step, {i: (f'shore/runner-step{i}', -24.75) for i in range(6)}), 'burn': (burn, {i: (f'more/burn{i}', -24.94) for i in range(4)}),
-        'look': (look, {i: (f'more/ui_look{n}', -38.16) for n, i in enumerate((0, 1, 4, 5))}), 'throat': (throat, {i: (f'shore/runner-click{i}', -22.95) for i in range(3)}), 'slosh': (slosh, {i: (f'hand/handslosh{n}', -29.81) for n, i in enumerate((1, 2))})}
+SETS = {'wound': (wound, {2: ('wound0', -15.97), 3: ('wound1', -15.09), 4: ('wound2', -15.10)}), 'step': (step, {i: (f'shore/runner-step{i}', -24.75) for i in range(6)}), 'burn': (burn, {i: (f'more/burn{i}', -26.5 if i < 3 else -28.5) for i in range(4)}),
+        'look': (look, {i: (f'more/ui_look{n}', -38.16) for n, i in enumerate((0, 1, 4, 5))}), 'throat': (throat, {i: (f'shore/runner-click{i}', -25) for i in range(4)}), 'slosh': (slosh, {i: (f'hand/handslosh{n}', -29.81) for n, i in enumerate((1, 2))})}
 if __name__ == '__main__':
     for s in _a[2:] or SETS:
         f, L = SETS[s]

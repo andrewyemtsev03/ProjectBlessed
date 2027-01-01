@@ -6,7 +6,7 @@ export const elements={
  burn:{last:4,every:.5,steps:[2,1],fade:2.4,flare:.18}
 };
 
-/* before the recordings, and while they are held back (unheard.js) */
+/* before the recordings are there */
 // A felted rush with a few short ice fractures. No oscillator or pitched tail.
 // Local noise generator so the sound never consumes the fight's random numbers.
 export function brittle(rate,fire=false){

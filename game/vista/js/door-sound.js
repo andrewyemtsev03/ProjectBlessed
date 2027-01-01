@@ -7,18 +7,18 @@
 //   drop()             everything of his own stops
 // Files: snd/fight/door/dr_* (sounds.json is the list), made by tools/vista/sound/door/. Loudness is settled in the files. NOBODY HAS LISTENED TO THEM YET: they are measured only.
 // In the fight's list each of them is called door-<group>: two sounds of one name are mixed there (fight-snd.js), and "fall" is the bell's. Here and in sounds.json they go by their short names; say() is the only way to play them
-import {list} from './unheard.js';
 import {FightSound} from './fight-snd.js';import {DOOR as W} from './door-rules.js';
 const OWN='door-',R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),DIR=new URL('../snd/fight/door/',import.meta.url);
 export class DoorSound extends FightSound{
- constructor(ear){super(ear);this.own=new Set();this.wind={};this.loop=null;this.due=[];this.ready=fetch(new URL('sounds.json',DIR)).then(r=>r.json()).then(L=>Promise.all(list(L,'door-warnings').map(l=>{const n=OWN+l.group,k=n+(this.list[n]||0);this.list[n]=(this.list[n]||0)+1;if(l.wind)this.wind[l.group]=l.wind;if(l.loop)this.loop=l.loop;return fetch(new URL(l.file,DIR)).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(r.status+' '+l.file))).then(b=>{this.raw[k]=b;if(this.a)return this.dec(k)})}))).then(()=>true).catch(e=>{console.warn('door-sound: '+e.message);return false})}
+ constructor(ear){super(ear);this.own=new Set();this.wind={};this.loop=null;this.due=[];this.ready=fetch(new URL('sounds.json',DIR)).then(r=>r.json()).then(L=>Promise.all(L.map(l=>{const n=OWN+l.group,k=n+(this.list[n]||0);this.list[n]=(this.list[n]||0)+1;if(l.wind)this.wind[l.group]=l.wind;if(l.loop)this.loop=l.loop;return fetch(new URL(l.file,DIR)).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(r.status+' '+l.file))).then(b=>{this.raw[k]=b;if(this.a)return this.dec(k)})}))).then(()=>true).catch(e=>{console.warn('door-sound: '+e.message);return false})}
  say(n,o){const s=this.play(OWN+n,o);if(s){this.own.add(s);const e=s.onended;s.onended=()=>{this.own.delete(s);e?.()}}return s}
  hush(s,t=.03){if(!s||!this.c)return;const T=this.c.currentTime;s.vol.cancelScheduledValues(T);s.vol.setTargetAtTime(0,T,t);try{s.stop(T+t*7)}catch{}}
  unwarn(){this.hush(this.warned);this.warned=null}
  douse(){this.hush(this.light,.06);this.light=null}
  drop(){super.drop();for(const s of this.own||[])this.hush(s,.04);this.warned=this.light=this.flame=null;this.due=[]}
  // a warning, so fast that it ends in sec. It has to be heard from anywhere in the hall
- warns(n,sec,at,o){this.unwarn();this.warned=this.say(n,{at,far:32,w:.1,vary:0,r:cl(this.wind[n]/sec||1,.7,1.6),...o})}
+ // the pull's timber is never played faster: with less time it begins later in the recording
+ warns(n,sec,at,o){this.unwarn();const whole=n==='warn_pull'&&this.wind[n]>=sec;this.warned=this.say(n,{at,far:32,w:.1,vary:0,...whole?{r:1,off:this.wind[n]-sec}:{r:cl(this.wind[n]/sec||1,.7,1.6)},...o})}
  told(k,d={},m){const f=m.f,at=[f.x,f.z],S=(n,o)=>this.say(n,{at,far:24,w:.14,...o});
   if(k==='state'){const s=d.s;if(d.part==='wind')/* for pull d.wind is longer, with the draught in it: m.T is when it begins */this.warns(d.second?'warn_again':'warn_'+s,m.T,at);
    else{if(s!=='stalk')this.unwarn();if(!f.dead)this.douse();if(s==='wake')S('wake',{far:32,vary:0});else if(s==='tear'||s==='rage')this.warns(s==='tear'?'warn_fall':'warn_brace',W[s].at,at,{g:1.15});else if(s==='stagger'||s==='seized')S('rap',{g:.7});else if(s==='sleep')S('shut',{g:.7})}}
