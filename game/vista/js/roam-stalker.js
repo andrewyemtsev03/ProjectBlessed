@@ -5,6 +5,7 @@
 //   A sea that can be stirred (gpu/shore-wake.js: own.sea.wake.drop) gets their splashes; else the stand-in's rings.
 import {Sound,hears} from './stalker-snd.js';import {TABLE,Mind,LOW} from './stalker-mind.js';
 const R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),hyp=Math.hypot,TAU=Math.PI*2;
+const LINE=['Neck2','Neck','Spine3','Spine1','Hips','Tail2','Tail4','Tail6'],WIDE=[.18,.2,.34,.44,.42,.32,.24,.16];/* a body from its head to its tail, and how thick */
 const LONG=[1.7,.8,-.2,-1.2,-2.3],ROOM=1.5;/* along its trunk, metres before and behind the middle, and how far apart two trunks keep */
 const TRUNK=[[1.05,.50],[-1.05,.48]];/* where he cannot walk through it, besides the middle: how far along, how thick */
 const ICE={hold:.07,next:.028,most:.155,sword:5.7,stop:[.085,.034]};/* struck dead in the ice: as the frozen dead (fight-dead.js) */
@@ -116,7 +117,13 @@ export class Herd{
  shatters(q,b){const F=this.F,P=b.push,n=this.beasts.filter(o=>o.broke&&o.broke.t<=.02).length,w=P?.way||b.way||[0,1],v=P?.v||[w[0]*4,1,w[1]*4],hard=cl(((P?.metres||ICE.sword)/ICE.sword)**1.5,.6,2.4);q.go('dead');q.broke={v:[...v],at:b.p?[...b.p]:[q.x,q.y+.9*q.size,q.z],t:0,hard,hold:Math.min(ICE.most,ICE.hold+ICE.next*n),n,ice:true};F.stop=Math.max(F.stop,ICE.stop[0]+ICE.stop[1]*Math.min(hard,1.8));const l=hyp(v[0],v[2])||1;if(!n)F.fx?.jolt?.(v[0]/l,v[2]/l,6+5*hard);F.note('broke',{id:q.id})}
  bursts(q,raw){const b=q.broke,c=this.F.fx?.cam;if((b.t+=raw)<b.hold)return;q.done=true;q.b.hide();if(c){c.shake=Math.min(1.05,Math.max(c.shake,.48+.14*b.hard)+.08);c.fv-=4+3*b.hard}this.F.note('gone',{id:q.id,metres:0,ice:true})}
 
- step(dt,raw,beasts){this.t+=dt;this.beasts=beasts;const A=globalThis.ARMS,F=this.F;if(!this.packs)this.meets();this.pool?.step(dt);if(dt>0)this.apart(beasts.filter(q=>q.lives),dt);
+ // and no head goes through another's body: the neck gives way to the side and up over it. Looks only: nobody is moved, and one that strikes is left alone
+ clears(L,dt){for(const a of L){if(!a.lives||a.absent||a.iced||a.caught>0||!a.b?.r)continue;const N=a.b.r.bones,n=N.Neck.matrixWorld.elements,h=N.Head.matrixWorld.elements;let y=0,p=0;
+   for(const b of L){if(b===a||b.absent||b.done||b.broke||!b.b?.r)continue;const dx=a.x-b.x,dz=a.z-b.z;if(dx*dx+dz*dz>64)continue;const B=b.b.r.bones;
+    for(let s=0;s<3;s++){/* skull, snout, its tip */const k=1+s*.62,X=n[12]+(h[12]-n[12])*k,Y=n[13]+(h[13]-n[13])*k,Z=n[14]+(h[14]-n[14])*k;let e=B.Head.matrixWorld.elements;
+     for(let i=0;i<LINE.length;i++){const f=B[LINE[i]].matrixWorld.elements,ux=f[12]-e[12],uz=f[14]-e[14],t=cl(((X-e[12])*ux+(Z-e[14])*uz)/(ux*ux+uz*uz+1e-6),0,1),x=X-e[12]-ux*t,z=Z-e[14]-uz*t,l=Math.sqrt(x*x+z*z),r=WIDE[i],v=Y-e[13]-(f[13]-e[13])*t;e=f;const o=r+.34-l;if(o<=0||v>r+.26||v<-r-.3)continue;const w=o*(1-cl((v-r)/.26,0,1)),c=(x*Math.cos(a.b.yaw)-z*Math.sin(a.b.yaw))/(l+.05);y+=c*w*2.6;if(v>-.12)p+=w*(1.35-Math.abs(c)*.6)*2.2}}}
+   a.b.r.pose.avoids(cl(y,-4,4),Math.min(p,3.2),dt)}}
+ step(dt,raw,beasts){this.t+=dt;this.beasts=beasts;const A=globalThis.ARMS,F=this.F;if(!this.packs)this.meets();this.pool?.step(dt);if(dt>0){this.apart(beasts.filter(q=>q.lives),dt);this.clears(beasts,dt)}
   for(const q of beasts){if(q.lives){if(q.iced){if(F.frost?.holds(q.id))q.cold_=true}else if(q.cold_){q.cold_=false;q.b.r.thaws()}/* whom Fate has is held by the rules, and yet it feels the blow: its body twists away, and there it stays */const f=q.iced&&A?.fate?.held?.get(q.id);if(f&&!F.frost?.holds(q.id)){if(!q.doom){q.doom=.18;q.b.r.play('shoved')}if(q.doom>0&&raw>0){q.doom-=raw;q.b.step(raw)}}else q.doom=0;if(dt>0&&!q.absent){this.bars(q,dt);this.runs(q.b,dt)}continue}
    if(q.broke?.ice){this.bursts(q,raw);continue}if(q.done)continue;/* on the ground it stays there: it slides, and the slope does not lift it */if(q.fly?.on)q.fly.up=0;const was=q.state;q.lain(dt);if(was==='fly'&&q.state==='dead')q.t=0;if(q.state==='dead'&&dt>0)this.rocks(q,dt)}
   this.voice?.calm(beasts,dt)}
