@@ -1,3 +1,21 @@
+# A view for each place and fight (Bastian, 1 January 2027)
+
+The owner wants different angles again. They stand in `game/vista/js/views.js` (`VIEWS`, by enemy): `rest` until he wakes and after he is dead, `fight` in between. An enemy without an entry keeps the single view described below. `?cam=one` in the address: the old single view everywhere.
+
+| Fight | rest: pitch, distance, lens | fight | besides |
+|---|---|---|---|
+| Two-Headed Serpent | 21, 14.5, 56 (her old view) | 25, 15, 56 | her own lens still goes back for both heads |
+| Last Door | 29, 19, 46 | 36, 20, 42 | turns up to 20 degrees |
+| Bottled Hand | 30, 15.5, 46 | 36, 16.5, 43 | turns up to 28 degrees |
+| Bellwraith (ringers) | 31, 16, 48 | 37, 17, 45 | turns up to 30 degrees |
+
+- `turn`: near a side wall the eye goes round him, so the near wall stands before him and hides the outside of the set. `keep`: at the edge of the floor the eye stays behind, so he is not in the middle there.
+- Every change runs on a spring (about a second); nothing new begins while a blow lands; the player's wheel is kept.
+- `pointed()`: the cursor's place in the world. With the cursor in the sky it means that way, as far as the ground goes.
+- The wheat (`field-wheat.js`, `wheat-cull.wgsl`) changes its shapes by size on the screen, not by metres, and thins where one looks flat over it. The serpent still costs about 0.4 ms more than with the old view (High, 1440p, one frozen moment: 6.7 to 7.2); the door and the ringers a little less; the ossuary even when frozen, 0.5 to 0.8 more in seeded fights on a busy card: measure again.
+
+Still to do: Lady, Beast, Broken Wheels, Scythecrow, the shrine (Frozen Dead, bell shrine, wheel; closing in for the chest), the Lost Shore. For court and shore `js/roam.js` `view()` and `pictured` in `js/roam-attack.js` still reckon with the constants of `camera.js`: they must read `rig.g` first. Old values of each place: the table below. Then once for all places: frame rate on High and Medium, `great-view.mjs`, `seen.mjs`, `door/warns.mjs`.
+
 # One camera for every place (Agent 158, 31 December 2026)
 
 The owner wants the frozen shrine's camera everywhere. It stands in `game/vista/js/camera.js`: `VIEW` (the shrine), `WIDE` (the same, the wheel goes to 30 m), `BIG` (the same from 20 m, for bosses that would not fit). Pitch 50 and lens 36 are the same in all of them. A place gives only its yaw and where he begins (`js/place-*.js`). The serpent and the Scythecrow share the field: `fight-serpent.js`, `cast`, sets `BIG` for her alone.
