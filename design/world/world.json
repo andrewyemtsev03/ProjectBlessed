@@ -3,7 +3,7 @@
  "name": "Continent",
  "natural": true,
  "units": "Metres. The origin [0, 0] is the centre of the town. +x is east, +z is south (so north is -z). Every position is [x, z].",
- "drawn_at": {"radius": 3000, "note": "All positions are true metres. The coast lies about 3000 m from the town: bays come as near as 1700 m, one cape reaches 3550 m."},
+ "drawn_at": {"radius": 3000, "note": "All positions are true metres. The coast lies about 3000 m from the town: bays come as near as 1900 m, the farthest cape 3600 m."},
  "speeds": {"run": 4.6, "sprint": 7.5, "unit": "metres per second"},
  "shore_zone": {"length": 210, "width": 35, "note": "the yardstick: one shore-sized zone is 210 x 35 m of ground to walk on, 7350 m2"},
  "recommended": "full",
@@ -13,20 +13,20 @@
    "name": "Full size",
    "radius": 3000,
    "verdict": "The owner's size: about 6 km across. Most of it is hand-directed wild country; the handcrafted places lie in it about a minute of sprinting apart.",
-   "numbers": {"land_km2": 24.26, "farthest_zone_on_foot_m": 3294, "farthest_zone_sprint_s": 439, "shore_sized_to_fill": 3300, "crafted_km2": 1.12, "crafted_in_lost_shores": 152, "directed_km2": 22.56, "road_km2": 0.26, "road_km": 62, "farthest_from_safety_m": 1324}
+   "numbers": {"land_km2": 25.09, "farthest_zone_on_foot_m": 3507, "farthest_zone_sprint_s": 468, "shore_sized_to_fill": 3413, "crafted_km2": 1.21, "crafted_in_lost_shores": 165, "directed_km2": 23.26, "road_km2": 0.27, "road_km": 65, "farthest_from_safety_m": 1317}
   }
  ],
  "ground": {"note": "Three kinds of ground. crafted: every metre made by hand, like the Lost Shore (the zones). directed: hill, river, road and clearing shaped by hand, people paint what grows where, the computer only sets the single tree, rock and tuft inside the painted area; nothing is made up by chance. road: the routes, laid by hand.", "crafted": {"name": "Crafted", "color": "#f0b24a"}, "directed": {"name": "Hand-directed", "color": "#7f9a5c"}, "road": {"name": "Roads and tracks", "color": "#f3e3bd"}},
  "build_note": "Before step 1: streaming of the ground round the player, then the whole continent as a rough grey world one can walk, with a marker for every zone.",
  "build_order": [
-  {"step": 1, "name": "The first slice: from the town to the Lost Shore", "why": "A whole journey from safe to deadly, and it ends at the largest place that is already built. Town, fields, jungle, a dungeon and an island test everything the rest needs."},
+  {"step": 1, "name": "The first slice: from the town to the Lost Shore", "why": "A whole journey from safe to deadly, and it ends at the largest place that is already built. He walks half of it with the island in sight. Town, fields, jungle, a dungeon and an island test everything the rest needs."},
   {"step": 2, "name": "Round the town", "why": "The rest of the valley and the near heath. From then on every gate of the town opens."},
-  {"step": 3, "name": "Rainward and the near jungle coast", "why": "Four built places and four built bosses wait here: the most fights for the least new work."},
-  {"step": 4, "name": "The Long Spine", "why": "The shrine is built, and the mountains are the wall everything else is seen against. It opens the pass."},
-  {"step": 5, "name": "The Long Gold", "why": "The burning field is built. Open flat ground is the quickest to shape."},
-  {"step": 6, "name": "The Red Clefts and the near desert", "why": "The Court and the Sundial are built. It needs steps 4 and 5, its ways in."},
-  {"step": 7, "name": "The far north", "why": "No built place: pure new work, and only the strongest get here."},
-  {"step": 8, "name": "The far ends: marsh, Green Cape, outer desert", "why": "The last countries, one by one."}
+  {"step": 3, "name": "Rainward and the falls", "why": "Four built places and four built bosses wait here: the most fights for the least new work."},
+  {"step": 4, "name": "The Long Spine", "why": "The shrine is built, and the mountains, white in the north and bare in the east, are the wall everything else is seen against. It opens the pass."},
+  {"step": 5, "name": "The Long Gold", "why": "The burning field is built. Open dry ground should be the quickest to shape, and it is the way to everything east."},
+  {"step": 6, "name": "The Red Clefts and the first dunes", "why": "The Court and the Sundial are built. It needs step 5, its way in."},
+  {"step": 7, "name": "The far north and the Pale Reach", "why": "No built place: pure new work, and only the strongest get here."},
+  {"step": 8, "name": "The far ends: marsh, Green Cape, the ocean side, deep desert", "why": "The last countries, one by one."}
  ],
  "bands_note": "A soft guide, not a border: `to` is how far he has WALKED from the town, round mountains and water, over passes and bridges. Every zone says its own danger.",
  "bands": [
@@ -37,6 +37,16 @@
   {"level": 5, "name": "Deadly", "to": 99999, "color": "#962b2b"}
  ],
  "levels": {"note": "level 0 is the open ground and may be left out. -1 is underground, -2 would lie deeper still. Zones on different levels may lie over each other."},
+ "seas_note": "Salt water with land all round it. A sea is a hole in the ground: nobody walks or swims there; `islands` may lie in it.",
+ "seas": [
+  {
+   "id": "hollow",
+   "name": "The Hollow Sea",
+   "label": [-1120, 1590],
+   "note": "A drowned crater, a kilometre across, still salt and still with a tide: the ocean comes and goes through the Narrows.",
+   "shape": [[-760, 905], [-650, 985], [-585, 1170], [-575, 1390], [-625, 1570], [-740, 1700], [-930, 1780], [-1150, 1795], [-1340, 1740], [-1470, 1600], [-1540, 1400], [-1530, 1190], [-1440, 1030], [-1280, 950], [-1100, 900], [-930, 875]]
+  }
+ ],
  "islands": [
   {
    "id": "lost_island",
@@ -84,14 +94,16 @@
   "note": "The coast. Beyond it is sea on every side.",
   "edges": [
    {"id": "ice", "name": "The Ice Sea", "kind": "glacier", "label": [-180, -3150], "from": 318, "to": 28, "line": "The glacier breaks off into black water and floating ice.", "stops": "Ice cliffs. Whoever goes into that water is thrown back at once by the cold."},
-   {"id": "dust", "name": "The Dust Coast", "kind": "dunes", "label": [2895, -1950], "from": 28, "to": 98, "line": "The plateau breaks off; sand blows out over the sea and a storm stands behind it.", "stops": "High cliffs, and dunes that slide back under his feet, as the Sundial's already do."},
-   {"id": "scarp", "name": "The White Edge", "kind": "cliff", "label": [2925, 2445], "from": 98, "to": 150, "line": "Chalk cliffs under the wheat, gulls below.", "stops": "An open edge that crumbles and shows itself in time. He may walk off it; that is his one life."},
-   {"id": "surf", "name": "The Bright Sea", "kind": "sea", "label": [-1830, 2640], "from": 150, "to": 262, "line": "Turquoise shallows, then dark deep water.", "stops": "Too deep to wade, as on the Lost Shore today; the current sets him back on the sand. The channel to the island is just as deep."},
+   {"id": "greycliff", "name": "The Grey Wall", "kind": "cliff", "label": [2990, -1900], "from": 28, "to": 78, "line": "Grey cliffs under the cold steppe, rain on the horizon that never lands.", "stops": "High cliffs, an edge that crumbles and shows itself in time."},
+   {"id": "scarp", "name": "The White Edge", "kind": "cliff", "label": [2960, -620], "from": 78, "to": 97, "line": "Chalk cliffs under the wheat, gulls below.", "stops": "An open edge that crumbles and shows itself in time. He may walk off it; that is his one life."},
+   {"id": "dust", "name": "The Dust Coast", "kind": "dunes", "label": [2960, 2480], "from": 97, "to": 152, "line": "The desert breaks off; sand blows out over the sea and a storm stands behind it.", "stops": "High cliffs, and dunes that slide back under his feet, as the Sundial's already do."},
+   {"id": "surf", "name": "The Bright Sea", "kind": "sea", "label": [-1150, 2960], "from": 152, "to": 262, "line": "Turquoise shallows, then dark deep water.", "stops": "Too deep to wade; the current sets him back on the sand. The inland sea does the same."},
    {"id": "stormsea", "name": "The Storm Sea", "kind": "stormsea", "label": [-3030, -90], "from": 262, "to": 318, "line": "Black water, breakers on rock, harbour walls.", "stops": "Waves and cliffs. Whoever steps into the surf is thrown back ashore."}
   ],
-  "shape": [[-1260, -2715], [-990, -2805], [-786, -2670], [-615, -2436], [-450, -2214], [-336, -2400], [-198, -2715], [120, -2820], [330, -2886], [570, -2775], [786, -2820], [1050, -2655], [1275, -2424], [1470, -2478], [1680, -2355], [1920, -2244], [2106, -1956], [2370, -1788], [2514, -1560], [2715, -1410], [2814, -1110], [2706, -900], [2790, -615], [2904, -330], [2925, 30], [2775, 315], [2604, 384], [2436, 480], [2256, 615], [2244, 846], [2406, 990], [2604, 1056], [2805, 1290], [2874, 1620], [2754, 1920], [2715, 2100], [2604, 2400], [2370, 2640], [2100, 2715], [1920, 2586], [1755, 2400], [1560, 2376], [1365, 2148], [1140, 2166], [990, 2304], [786, 2400], [615, 2514], [390, 2400], [210, 2304], [60, 2436], [-105, 2310], [-216, 2118], [-414, 1830], [-675, 1695], [-1005, 1644], [-1350, 1680], [-1635, 1776], [-1800, 1920], [-1965, 2175], [-2226, 2166], [-2436, 1965], [-2574, 1680], [-2526, 1365], [-2706, 1056], [-2814, 684], [-2655, 384], [-2370, 216], [-2100, 120], [-1866, 0], [-1875, -144], [-2118, -216], [-2400, -282], [-2664, -336], [-2805, -615], [-2694, -954], [-2766, -1275], [-2580, -1605], [-2310, -1800], [-2184, -2070], [-1920, -2304], [-1680, -2436], [-1500, -2640]]
+  "shape": [[-1260, -2715], [-990, -2805], [-786, -2670], [-615, -2436], [-450, -2214], [-336, -2400], [-198, -2715], [120, -2820], [330, -2886], [570, -2775], [786, -2820], [1050, -2655], [1275, -2424], [1470, -2478], [1680, -2355], [1920, -2244], [2106, -1956], [2370, -1788], [2514, -1560], [2715, -1410], [2814, -1110], [2706, -900], [2790, -615], [2904, -330], [2925, 30], [2775, 315], [2604, 384], [2436, 480], [2256, 615], [2244, 846], [2406, 990], [2604, 1056], [2850, 1280], [2980, 1600], [2930, 1940], [2850, 2200], [2660, 2470], [2390, 2690], [2110, 2770], [1920, 2586], [1755, 2400], [1560, 2376], [1365, 2148], [1140, 2166], [990, 2304], [786, 2400], [615, 2514], [390, 2400], [210, 2304], [60, 2436], [-110, 2340], [-330, 2420], [-560, 2560], [-850, 2610], [-1130, 2560], [-1350, 2610], [-1600, 2590], [-1790, 2440], [-1960, 2310], [-2226, 2166], [-2436, 1965], [-2574, 1680], [-2526, 1365], [-2706, 1056], [-2814, 684], [-2655, 384], [-2370, 216], [-2100, 120], [-1866, 0], [-1875, -144], [-2118, -216], [-2400, -282], [-2664, -336], [-2805, -615], [-2694, -954], [-2766, -1275], [-2580, -1605], [-2310, -1800], [-2184, -2070], [-1920, -2304], [-1680, -2436], [-1500, -2640]]
  },
- "lands_note": "Where two lands overlap, the later one in the list wins. The Thornheath lies under everything and shows wherever no other land is.",
+ "lands_note": "Where two lands overlap, the later one in the list wins. `climate`: `warmth` 0 snow, 1 bare rock, 2 cool, 3 mild, 4 hot, 5 sand; `dryness` 0 wet to 4 no rain. Lands that touch differ by one step at most in each: the check looks at every border.",
+ "keep_apart": [{"a": "snow", "b": "desert", "metres": 600}, {"a": "snow", "b": "canyon", "metres": 600}],
  "lands": [
   {
    "id": "heath",
@@ -100,9 +112,34 @@
    "mood": "Purple heather, grey stones and larks: the open high country between everything else.",
    "weather": "quick clouds, sun and shower by turns",
    "time": "late morning",
-   "ground": "foothills on both sides of the mountains, scrub toward the dry side, moor in the north-west",
+   "ground": "foothills south and west of the mountains, moor in the north-west",
+   "climate": {"warmth": 2, "dryness": 1},
    "label": [-714, -516],
    "shape": [[-3300, -3300], [0, -3300], [3300, -3300], [3300, 0], [3300, 3300], [0, 3300], [-3300, 3300], [-3300, 0]]
+  },
+  {
+   "id": "steppe",
+   "name": "The Pale Reach",
+   "color": "#a8a27c",
+   "mood": "A cold, wide, empty grassland, silver in the wind: the quiet between the mountains and the sun.",
+   "weather": "dry, cold and bright, wind without end",
+   "time": "early morning, long shadows",
+   "ground": "the high plain behind the mountains; it falls slowly to the south and gets warmer with every step",
+   "climate": {"warmth": 2, "dryness": 2},
+   "label": [1950, -1120],
+   "shape": [[900, -3100], [3200, -3100], [3200, -640], [2800, -600], [2450, -560], [1900, -380], [1650, 0], [1420, 260], [1150, 330], [940, 240], [900, 0], [1000, -400]]
+  },
+  {
+   "id": "rock",
+   "name": "The Bare Shoulders",
+   "color": "#8b7b68",
+   "mood": "Grey rock, scree and wind: what the snow leaves and the grass has not reached.",
+   "weather": "clear and cold, cloud shadows running over the stone",
+   "time": "noon",
+   "ground": "the foothills and the southern end of the Long Spine, bare to the bone",
+   "climate": {"warmth": 1, "dryness": 1},
+   "label": [1130, -500],
+   "shape": [[-1950, -3100], [-1880, -2500], [-1650, -2130], [-1350, -1840], [-1050, -1550], [-700, -1370], [-350, -1290], [0, -1220], [300, -1120], [560, -1000], [760, -780], [890, -470], [970, -160], [1180, 20], [1440, -60], [1540, -340], [1470, -700], [1360, -1050], [1240, -1400], [1240, -1900], [1290, -2400], [1340, -3100]]
   },
   {
    "id": "snow",
@@ -111,20 +148,22 @@
    "mood": "Cold, quiet and huge: lamps in blue snow below, blinding sun on the ice above.",
    "weather": "falling snow at the foot, clear and still at the top",
    "time": "blue dusk at the shrine, bright noon on the glacier",
-   "ground": "the heights of the Long Spine and the glacier behind them, which runs down to a northern sea",
-   "label": [-450, -2100],
-   "shape": [[-1560, -2940], [-1770, -2430], [-1680, -2100], [-1410, -1770], [-1110, -1500], [-795, -1275], [-450, -1155], [-120, -1155], [180, -1035], [510, -960], [780, -765], [966, -495], [1056, -180], [1116, 180], [1275, 336], [1458, 120], [1515, -270], [1410, -615], [1215, -915], [990, -1185], [816, -1500], [900, -1860], [1116, -2160], [1005, -2490], [1110, -3000], [360, -3180], [-450, -3150]]
+   "ground": "the high north: the heights of the Long Spine and the glacier behind them, which runs down to the Ice Sea",
+   "climate": {"warmth": 0, "dryness": 1},
+   "label": [-130, -1830],
+   "shape": [[-1540, -3100], [-1500, -2520], [-1330, -2180], [-1020, -1860], [-700, -1690], [-350, -1610], [-50, -1560], [180, -1420], [420, -1390], [600, -1430], [780, -1600], [870, -1850], [920, -2200], [960, -2520], [1040, -3100]]
   },
   {
-   "id": "desert",
-   "name": "The Hourless Sand",
-   "color": "#cfa768",
-   "mood": "An amber sea of dunes where the sun never quite sets and a wall of sand stands at the end.",
-   "weather": "hot wind, blowing sand, a storm standing out to sea",
-   "time": "low golden sun",
-   "ground": "a high plateau behind the mountains, where the rain never arrives; it breaks off into the eastern sea",
-   "label": [1995, -1635],
-   "shape": [[1110, -3000], [1005, -2490], [1116, -2160], [900, -1860], [816, -1500], [990, -1185], [1215, -915], [1410, -615], [1515, -270], [1458, 120], [1620, 384], [1920, 450], [2250, 480], [2700, 570], [3240, 180], [3240, -1200], [2850, -2100], [2100, -2850]]
+   "id": "wheat",
+   "name": "The Long Gold",
+   "color": "#c49a45",
+   "mood": "Wide golden plains with wind running through them; toward the east the nearer the fire.",
+   "weather": "dry and windy, smoke on the horizon",
+   "time": "late afternoon, and deep red night in the burning field",
+   "ground": "a broad belt of dry grass and wheat from the eastern cape round to the south coast: the last ground that still gets a little rain",
+   "climate": {"warmth": 3, "dryness": 2},
+   "label": [1120, 1130],
+   "shape": [[3200, -640], [2800, -600], [2450, -560], [1900, -380], [1650, 0], [1420, 260], [1150, 330], [900, 300], [600, 350], [560, 900], [600, 1400], [800, 1900], [940, 2900], [3200, 3100]]
   },
   {
    "id": "canyon",
@@ -133,20 +172,34 @@
    "mood": "Hot red rock, hard light and deep shade, and the ruins of people who lived on trade.",
    "weather": "clear, sand trickling off the ledges",
    "time": "noon",
-   "ground": "the bed the Dry Red has cut through the plateau, from the mountains to the eastern bay",
-   "label": [1920, -390],
-   "shape": [[876, -1560], [1050, -1680], [1320, -1740], [1680, -1635], [2016, -1410], [2256, -1110], [2400, -720], [2436, -360], [2604, 0], [2700, 360], [2460, 630], [2226, 450], [2034, 186], [1926, -150], [1776, -516], [1560, -840], [1275, -1110], [990, -1260]]
+   "ground": "the broken edge of the desert: red cliffs and the bed the Dry Red has cut down to the eastern bay",
+   "climate": {"warmth": 4, "dryness": 3},
+   "label": [1790, 1210],
+   "shape": [[3200, 250], [2600, 200], [2150, 280], [1750, 520], [1500, 900], [1420, 1400], [1450, 1900], [1480, 2900], [3200, 3100]]
   },
   {
-   "id": "wheat",
-   "name": "The Long Gold",
-   "color": "#c49a45",
-   "mood": "Wide golden plains with wind running through them; the farther out, the nearer the fire.",
-   "weather": "dry and windy, smoke on the horizon",
-   "time": "late afternoon, and deep red night in the burning field",
-   "ground": "the flat land in the south-east: river soil as far as the Brink",
-   "label": [1680, 735],
-   "shape": [[588, 570], [786, 384], [1056, 480], [1356, 420], [1680, 570], [2070, 480], [2400, 690], [3000, 1050], [3150, 2100], [2700, 3000], [1860, 2940], [1410, 2400], [1116, 2070], [900, 1800], [786, 1470], [570, 1200], [615, 870]]
+   "id": "desert",
+   "name": "The Hourless Sand",
+   "color": "#cfa768",
+   "mood": "An amber sea of dunes where the sun never quite sets and a wall of sand stands at the end.",
+   "weather": "hot wind, blowing sand, a storm standing out to sea",
+   "time": "low golden sun",
+   "ground": "the far south-east corner, where no rain arrives any more; dunes as far as the sea",
+   "climate": {"warmth": 5, "dryness": 4},
+   "label": [2440, 1850],
+   "shape": [[3200, 880], [2500, 860], [2200, 985], [2030, 1250], [1970, 1600], [1980, 2050], [1960, 3000], [3200, 3100]]
+  },
+  {
+   "id": "farm",
+   "name": "The Near Fields",
+   "color": "#8f9a5b",
+   "mood": "Gentle and green: orchards, mills and sheepfolds under a soft sky. The first safe steps.",
+   "weather": "mild, a light breeze, now and then a passing cloud",
+   "time": "mid-morning",
+   "ground": "the floor of the river valley, from the foothills past the marsh to the south coast",
+   "climate": {"warmth": 3, "dryness": 1},
+   "label": [114, 870],
+   "shape": [[-186, -1005], [60, -954], [210, -720], [450, -570], [615, -270], [666, 90], [640, 400], [600, 700], [610, 1050], [740, 1400], [930, 1750], [1030, 2100], [1010, 2900], [180, 2900], [186, 1700], [-100, 1350], [-330, 1050], [-560, 800], [-680, 620], [-765, 270], [-786, -120], [-600, -390], [-450, -675], [-336, -900]]
   },
   {
    "id": "marsh",
@@ -156,19 +209,21 @@
    "weather": "windless and warm, mist over the water until noon",
    "time": "early morning",
    "ground": "the delta of the Meltwater, half land and half river",
-   "label": [450, 2205],
-   "shape": [[210, 1500], [405, 1434], [600, 1500], [804, 1680], [990, 1920], [1176, 2115], [1020, 2490], [600, 2700], [180, 2580], [60, 2400], [114, 2070], [186, 1770]]
+   "climate": {"warmth": 3, "dryness": 0},
+   "label": [430, 2010],
+   "shape": [[210, 1500], [405, 1434], [600, 1500], [740, 1700], [800, 1950], [820, 2200], [800, 2800], [180, 2800], [60, 2400], [114, 2070], [186, 1770]]
   },
   {
    "id": "jungle",
    "name": "The First Green",
    "color": "#4f7d4c",
-   "mood": "Bright, wet and full of life: fern valleys older than people, running down to a turquoise sea with an island in it.",
+   "mood": "Bright, wet and full of life: fern valleys older than people, all running down to a turquoise sea in their middle.",
    "weather": "warm sun after rain, mist in the valleys",
    "time": "morning inland, clear midday on the coast",
-   "ground": "the wet coast of the south-west: every cloud from the sea rains out here",
-   "label": [-1185, 1260],
-   "shape": [[-615, 750], [-330, 855], [-105, 1080], [90, 1410], [186, 1770], [114, 2070], [60, 2400], [-180, 2790], [-990, 3000], [-1920, 2790], [-2700, 2460], [-3000, 1500], [-3150, 660], [-2700, 285], [-2280, 255], [-1860, 264], [-1500, 354], [-1200, 525], [-900, 615]]
+   "ground": "the wet south-west: every cloud from the ocean rains out here. In its middle lies the Hollow Sea",
+   "climate": {"warmth": 3, "dryness": 0},
+   "label": [-2100, 800],
+   "shape": [[-615, 750], [-330, 855], [-105, 1080], [90, 1410], [186, 1770], [114, 2070], [60, 2400], [80, 3000], [-3200, 3000], [-3200, 1500], [-3150, 660], [-2700, 285], [-2280, 255], [-1860, 264], [-1500, 354], [-1200, 420], [-900, 470]]
   },
   {
    "id": "rain",
@@ -178,19 +233,9 @@
    "weather": "steady rain, heavier toward the harbour, one dry break on the cliffs",
    "time": "night, with a grey dawn along the cliffs",
    "ground": "both banks of an estuary, up to the Grey Mere behind the weir",
+   "climate": {"warmth": 2, "dryness": 0},
    "label": [-1965, -675],
    "shape": [[-1860, 264], [-2280, 255], [-2700, 285], [-3060, 0], [-3060, -1260], [-2580, -1320], [-2235, -1245], [-1860, -1290], [-1500, -1215], [-1155, -1155], [-966, -900], [-990, -570], [-870, -270], [-915, 60], [-1170, 225], [-1500, 246]]
-  },
-  {
-   "id": "farm",
-   "name": "The Near Fields",
-   "color": "#8f9a5b",
-   "mood": "Gentle and green: orchards, mills and sheepfolds under a soft sky. The first safe steps.",
-   "weather": "mild, a light breeze, now and then a passing cloud",
-   "time": "mid-morning",
-   "ground": "the floor of the river valley, from the foothills to the head of the marsh",
-   "label": [114, 870],
-   "shape": [[-186, -1005], [60, -954], [210, -720], [450, -570], [615, -270], [666, 90], [576, 390], [615, 870], [570, 1200], [615, 1500], [390, 1515], [186, 1410], [0, 1170], [-135, 960], [-360, 750], [-600, 600], [-765, 270], [-786, -120], [-600, -390], [-450, -675], [-336, -900]]
   }
  ],
  "lakes": [
@@ -213,33 +258,28 @@
    "id": "spine_east",
    "name": "The Long Spine",
    "half": 90,
-   "points": [[408, -1386], [615, -1275], [786, -1116], [990, -966], [1176, -720], [1284, -450], [1326, -150], [1296, 150]]
+   "points": [[408, -1386], [615, -1275], [786, -1116], [990, -966], [1176, -720], [1284, -450], [1310, -170]]
   },
   {
-   "id": "rim_north",
-   "name": "",
-   "half": 42,
-   "points": [[1290, -1860], [1620, -1755], [1920, -1560], [2160, -1290]]
-  },
-  {
-   "id": "rim_south",
-   "name": "",
-   "half": 42,
-   "points": [[1515, -786], [1725, -495], [1875, -180], [1965, 30]]
+   "id": "redstep",
+   "name": "The Red Step",
+   "half": 40,
+   "points": [[2000, 420], [1790, 580], [1610, 850], [1510, 1150], [1490, 1500], [1520, 1750]]
   }
  ],
  "crossings_note": "Passes, bridges and fords on which the shortest ways hang. `wide` is how much ground one shuts to close it. What it saves is reckoned by the viewer: the longest way round that any zone would have without it.",
  "crossings": [
-  {"id": "lantern", "name": "Lantern Pass", "kind": "pass", "at": [200, -1480], "wide": 260, "line": "the gap the river has cut through the Long Spine", "worth": {"saves_m": 699, "for": "tarn"}},
-  {"id": "goat", "name": "The Goat Path", "kind": "pass", "at": [1079, -849], "wide": 90, "line": "ledges over the eastern Spine", "worth": {"saves_m": 408, "for": "potters"}},
+  {"id": "lantern", "name": "Lantern Pass", "kind": "pass", "at": [200, -1480], "wide": 260, "line": "the gap the river has cut through the Long Spine", "worth": {"saves_m": 802, "for": "shrine"}},
+  {"id": "goat", "name": "The Goat Path", "kind": "pass", "at": [1079, -849], "wide": 90, "line": "ledges over the bare eastern mountains", "worth": {"saves_m": 311, "for": "windgate"}},
   {"id": "bolted", "name": "The Bolted Way", "kind": "pass", "at": [-786, -1542], "wide": 90, "line": "the climb to the Hanging Village", "worth": {"saves_m": 849, "for": "saddle"}},
-  {"id": "shoulder", "name": "The Cold Shoulder", "kind": "pass", "at": [1390, 300], "wide": 330, "line": "the open gap where the Spine runs out", "worth": {"saves_m": 497, "for": "well"}},
   {"id": "ninearches", "name": "Nine Arches", "kind": "bridge", "at": [-272, 349], "wide": 60, "line": "the bridge to the jungle", "worth": {"saves_m": 353, "for": "arches"}},
   {"id": "citybridge", "name": "City Bridge", "kind": "bridge", "at": [-400, 10], "wide": 60, "line": "the bridge to Rainward", "worth": {"saves_m": 440, "for": "fold"}},
   {"id": "larchbridge", "name": "Larch Bridge", "kind": "bridge", "at": [-216, -774], "wide": 60, "line": "logs over the young river", "worth": {"saves_m": 250, "for": "hanging"}},
-  {"id": "ferry", "name": "The Flat Ferry", "kind": "ford", "at": [532, 1526], "wide": 60, "line": "a rope and a raft", "worth": {"saves_m": 956, "for": "fishtraps"}},
+  {"id": "ferry", "name": "The Flat Ferry", "kind": "ford", "at": [532, 1526], "wide": 60, "line": "a rope and a raft", "worth": {"saves_m": 812, "for": "fishtraps"}},
   {"id": "weir", "name": "The Long Weir", "kind": "bridge", "at": [-1926, -450], "wide": 90, "line": "the only dry way to the harbour", "worth": {"saves_m": 447, "for": "mole"}},
-  {"id": "honey", "name": "Honey Ford", "kind": "ford", "at": [-1176, 954], "wide": 90, "line": "warm and knee-deep", "worth": {"saves_m": 11, "for": "crater"}}
+  {"id": "honey", "name": "Honey Ford", "kind": "ford", "at": [-980, 540], "wide": 70, "line": "warm and knee-deep", "worth": {"saves_m": 26, "for": "honeyford"}},
+  {"id": "tidearch", "name": "The Tide Arch", "kind": "bridge", "at": [-1490, 2070], "wide": 80, "line": "living rock over the Narrows", "worth": {"saves_m": 18, "for": "arch"}},
+  {"id": "redgate", "name": "The Step Road", "kind": "pass", "at": [1770, 590], "wide": 90, "line": "the cart road down the Red Step", "worth": {"saves_m": 121, "for": "dryford"}}
  ],
  "subareas_note": "The directed country: wild ground shaped by hand, planted by painted areas. `at` is the middle; until somebody draws the borders they run half way to the next one of the same land. `grows` is what is painted there, `roams` what one meets between the zones. `step`: see build_order.",
  "subareas": [
@@ -249,62 +289,71 @@
   {"name": "The Weirs", "land": "farm", "at": [-520, -120], "step": 2, "line": "small dams along the river", "grows": "willow, alder, reeds", "roams": "nobody"},
   {"name": "Long Acre", "land": "farm", "at": [330, 960], "step": 2, "line": "the best soil in the valley", "grows": "hay, poplars in rows", "roams": "Barn hogs"},
   {"name": "Wolf Hills", "land": "heath", "at": [-820, -720], "step": 2, "line": "bare hills over the valley", "grows": "heather, juniper, grey stones", "roams": "Hill wolves"},
-  {"name": "The Dry Side", "land": "heath", "at": [960, -120], "step": 2, "line": "the first thorns: less rain with every step east", "grows": "blackthorn, yellow grass", "roams": "Stubble boars"},
-  {"name": "The Toll Road", "land": "heath", "at": [1400, 330], "step": 5, "line": "the crossroads at the end of the Spine", "grows": "thorn, bare earth", "roams": "Toll riders"},
+  {"name": "Larkside", "land": "heath", "at": [780, -170], "step": 2, "line": "the last heather under the bare mountains", "grows": "heather, juniper, yellow grass", "roams": "Hill wolves"},
   {"name": "Cottonmoor", "land": "heath", "at": [-1300, -1420], "step": 7, "line": "black water and white cotton grass", "grows": "peat moss, cotton grass, dwarf birch", "roams": "single Hill wolves"},
   {"name": "Gullmoor", "land": "heath", "at": [-2100, -1600], "step": 7, "line": "wind, heather and sea on two sides", "grows": "heather, sea pinks", "roams": "gulls"},
-  {"name": "The Lamp Slopes", "land": "snow", "at": [260, -1220], "step": 4, "line": "the lit way up to the pass", "grows": "larch, then snow", "roams": "The Frozen Dead, a few"},
-  {"name": "The Goat Ledges", "land": "snow", "at": [940, -700], "step": 4, "line": "the steep green-and-white side over the heath", "grows": "dwarf pine, scree", "roams": "Crag rams"},
-  {"name": "The High Ring", "land": "snow", "at": [-600, -1560], "step": 4, "line": "the peaks round the Broken Crown", "grows": "bare rock, snow", "roams": "Snow cats"},
-  {"name": "Tarn Country", "land": "snow", "at": [60, -2030], "step": 7, "line": "the still valley behind the pass", "grows": "snow, blue ice", "roams": "The Frozen Dead"},
-  {"name": "Backglacier", "land": "snow", "at": [560, -2450], "step": 7, "line": "blue ice as far as the sea", "grows": "nothing", "roams": "Crag rams"},
-  {"name": "Starfield", "land": "snow", "at": [-980, -2300], "step": 7, "line": "snow above the clouds", "grows": "nothing", "roams": "Snow cats"},
-  {"name": "The Cold Shoulder", "land": "snow", "at": [1290, 0], "step": 4, "line": "where the Spine runs out", "grows": "scree, thin grass", "roams": "Crag rams"},
-  {"name": "The Near Ears", "land": "wheat", "at": [950, 830], "step": 5, "line": "the first wheat, still green", "grows": "young wheat, poppies", "roams": "Stubble boars"},
-  {"name": "The Level", "land": "wheat", "at": [1480, 880], "step": 5, "line": "not a hill for two kilometres", "grows": "ripe wheat, one hedge", "roams": "Husk reapers"},
-  {"name": "Southfields", "land": "wheat", "at": [1260, 1640], "step": 5, "line": "sunflowers, flax and bees", "grows": "sunflowers, flax", "roams": "Straw hornets"},
-  {"name": "Smokeside", "land": "wheat", "at": [1950, 1300], "step": 5, "line": "ash on the ears", "grows": "dry wheat, burning stubble", "roams": "Burning husks"},
-  {"name": "Whitecoast", "land": "wheat", "at": [2480, 1180], "step": 5, "line": "chalk and bright water", "grows": "short turf, samphire", "roams": "Scarp kites"},
-  {"name": "Plough's End", "land": "wheat", "at": [2250, 2050], "step": 5, "line": "the last furrows before the Brink", "grows": "black earth, grass on the edge", "roams": "Husk reapers"},
   {"name": "The Combs", "land": "marsh", "at": [300, 1690], "step": 8, "line": "rows of reed cut long ago", "grows": "reeds, willow", "roams": "Salt waders"},
-  {"name": "Stillarm", "land": "marsh", "at": [850, 2000], "step": 8, "line": "the arm of the river that stands still", "grows": "reeds, water lilies", "roams": "Salt waders"},
+  {"name": "Stillarm", "land": "marsh", "at": [700, 1950], "step": 8, "line": "the arm of the river that stands still", "grows": "reeds, water lilies", "roams": "Salt waders"},
   {"name": "The Delta Mouth", "land": "marsh", "at": [420, 2330], "step": 8, "line": "half sea, half river", "grows": "mud, sea grass", "roams": "Surf stalkers"},
-  {"name": "Kiln Country", "land": "canyon", "at": [1320, -1470], "step": 6, "line": "red smoke stains on the rock", "grows": "bare clay, thorn", "roams": "Cleft jackals"},
-  {"name": "Courtside", "land": "canyon", "at": [1790, -1150], "step": 6, "line": "where the caravans rested", "grows": "tamarisk, sand", "roams": "The Broken Wheels, in threes"},
-  {"name": "The Throat", "land": "canyon", "at": [2150, -560], "step": 6, "line": "the canyon at its narrowest", "grows": "nothing, a little moss", "roams": "Cleft vultures"},
-  {"name": "The Red Mouth", "land": "canyon", "at": [2450, 150], "step": 6, "line": "where the canyon opens to the bay", "grows": "cottonwood, pebbles", "roams": "Cleft jackals"},
-  {"name": "The Lee", "land": "desert", "at": [1150, -1900], "step": 6, "line": "where the rain stops", "grows": "dry grass, then sand", "roams": "Sand skimmers"},
-  {"name": "The Dial Dunes", "land": "desert", "at": [1700, -2000], "step": 6, "line": "high dunes round the Sundial", "grows": "sand", "roams": "Sand skimmers"},
-  {"name": "High Pan", "land": "desert", "at": [2250, -1450], "step": 8, "line": "flat, white and blinding", "grows": "salt", "roams": "Salt waders"},
-  {"name": "Driftward", "land": "desert", "at": [2650, -550], "step": 8, "line": "dunes that walk into the sea", "grows": "sand, dead trees", "roams": "Sand skimmers"},
-  {"name": "Wellside", "land": "desert", "at": [1750, 150], "step": 6, "line": "the last green before the plateau", "grows": "palms, thorn", "roams": "nobody"},
-  {"name": "The Edge Wood", "land": "jungle", "at": [-420, 930], "step": 1, "line": "where hedges turn into tree ferns", "grows": "young ferns, fig trees", "roams": "Carrion runners, in twos"},
-  {"name": "Cloudwood", "land": "jungle", "at": [-690, 1290], "step": 1, "line": "the wood that is always dripping", "grows": "tree ferns, moss, orchids", "roams": "Carrion runners"},
-  {"name": "Rootsteps", "land": "jungle", "at": [-500, 1620], "step": 1, "line": "a hill of roots over the bay", "grows": "strangler figs, lianas", "roams": "Canopy gliders"},
-  {"name": "The Lost Island", "land": "jungle", "at": [-960, 1950], "step": 1, "line": "the island behind the beach: everything the built shore does not show", "grows": "cycads, tree ferns, palms at the sand", "roams": "Carrion runners"},
-  {"name": "The Falls", "land": "jungle", "at": [-1080, 820], "step": 3, "line": "wet cliffs and white water", "grows": "ferns, bamboo", "roams": "Ford thieves"},
-  {"name": "Tarlands", "land": "jungle", "at": [-1680, 760], "step": 8, "line": "black pools and white flowers", "grows": "low palms, horsetail", "roams": "Carrion runners"},
-  {"name": "Horn Plain", "land": "jungle", "at": [-2250, 950], "step": 8, "line": "wide clearings trodden flat", "grows": "tall grass, single giant trees", "roams": "horned dinosaurs, peaceful"},
-  {"name": "Mangrove Shore", "land": "jungle", "at": [-1380, 1480], "step": 3, "line": "green water under green roofs", "grows": "mangrove", "roams": "Surf stalkers"},
-  {"name": "The Green Cape", "land": "jungle", "at": [-2200, 1650], "step": 8, "line": "the wettest corner of the land", "grows": "everything at once", "roams": "Feathered hunters"},
   {"name": "Bridge End", "land": "rain", "at": [-1100, -80], "step": 3, "line": "the last houses that had owners", "grows": "gardens gone wild, ivy", "roams": "The Butcher's dogs"},
   {"name": "The Lower City", "land": "rain", "at": [-1560, -240], "step": 3, "line": "shops, yards and wet stairs", "grows": "ivy, nettles", "roams": "The Butcher's dogs"},
   {"name": "Mereside", "land": "rain", "at": [-1400, -850], "step": 3, "line": "villas up to their windows in water", "grows": "willow, water lilies", "roams": "Drowned watchmen"},
   {"name": "The High City", "land": "rain", "at": [-2000, -1000], "step": 3, "line": "cathedral, library, observatory", "grows": "moss, yew", "roams": "Drowned watchmen"},
-  {"name": "Saltgate", "land": "rain", "at": [-2420, -650], "step": 3, "line": "the harbour quarter", "grows": "nothing but weed", "roams": "Hall crabs"}
+  {"name": "Saltgate", "land": "rain", "at": [-2420, -650], "step": 3, "line": "the harbour quarter", "grows": "nothing but weed", "roams": "Hall crabs"},
+  {"name": "Barley Strand", "land": "farm", "at": [920, 2000], "step": 8, "line": "the narrow good land between marsh and wheat", "grows": "barley, sea kale", "roams": "Barn hogs"},
+  {"name": "The Grey Apron", "land": "rock", "at": [-500, -1440], "step": 4, "line": "scree under the western peaks", "grows": "moss, dwarf pine", "roams": "Crag rams"},
+  {"name": "The Lamp Slopes", "land": "rock", "at": [170, -1240], "step": 4, "line": "the lit way up to the pass", "grows": "larch, then nothing", "roams": "The Frozen Dead, a few"},
+  {"name": "The Goat Ledges", "land": "rock", "at": [920, -740], "step": 4, "line": "the steep side over the heath", "grows": "dwarf pine, scree", "roams": "Crag rams"},
+  {"name": "The Long Bones", "land": "rock", "at": [1330, -350], "step": 4, "line": "where the Spine runs out, bare to the end", "grows": "thin grass in the cracks", "roams": "Crag rams"},
+  {"name": "The Grey Back", "land": "rock", "at": [1130, -1900], "step": 7, "line": "the cold stone between snow and steppe", "grows": "lichen", "roams": "single Hill wolves"},
+  {"name": "The West Scree", "land": "rock", "at": [-1560, -2300], "step": 7, "line": "broken stone above the moor", "grows": "lichen, heather", "roams": "Crag rams"},
+  {"name": "The High Ring", "land": "snow", "at": [-700, -1830], "step": 4, "line": "the peaks round the Broken Crown", "grows": "nothing", "roams": "Snow cats"},
+  {"name": "Shrine Heights", "land": "snow", "at": [330, -1540], "step": 4, "line": "the first deep snow, lamps and bells of ice", "grows": "snow-laden larch", "roams": "The Frozen Dead"},
+  {"name": "Tarn Country", "land": "snow", "at": [60, -2030], "step": 7, "line": "the still valley behind the pass", "grows": "snow, blue ice", "roams": "The Frozen Dead"},
+  {"name": "Backglacier", "land": "snow", "at": [520, -2450], "step": 7, "line": "blue ice as far as the sea", "grows": "nothing", "roams": "Crag rams"},
+  {"name": "Starfield", "land": "snow", "at": [-980, -2350], "step": 7, "line": "snow above the clouds", "grows": "nothing", "roams": "Snow cats"},
+  {"name": "The Silver Grass", "land": "steppe", "at": [1750, -1000], "step": 7, "line": "grass to the knee, and nothing else", "grows": "feather grass, single birches", "roams": "Hill wolves"},
+  {"name": "Windward", "land": "steppe", "at": [1650, -1950], "step": 7, "line": "the coldest corner of the plain", "grows": "short turf, stones", "roams": "Hill wolves"},
+  {"name": "The Whale Coast", "land": "steppe", "at": [2300, -1400], "step": 7, "line": "cliffs, shingle and gulls", "grows": "sea grass", "roams": "gulls"},
+  {"name": "The Crossroads", "land": "steppe", "at": [1280, 190], "step": 5, "line": "where everybody has to pass who goes round the mountains", "grows": "dry turf, thorn", "roams": "Toll riders"},
+  {"name": "The Near Ears", "land": "wheat", "at": [830, 720], "step": 5, "line": "the first wheat, still green", "grows": "young wheat, poppies", "roams": "Stubble boars"},
+  {"name": "The Level", "land": "wheat", "at": [1250, 800], "step": 5, "line": "not a hill for two kilometres", "grows": "ripe wheat, one hedge", "roams": "Husk reapers"},
+  {"name": "Southfields", "land": "wheat", "at": [1120, 1650], "step": 5, "line": "sunflowers, flax and bees", "grows": "sunflowers, flax", "roams": "Straw hornets"},
+  {"name": "Smokeside", "land": "wheat", "at": [1900, 0], "step": 5, "line": "ash on the ears", "grows": "dry wheat, burning stubble", "roams": "Burning husks"},
+  {"name": "Whitecoast", "land": "wheat", "at": [2650, -300], "step": 5, "line": "chalk and bright water", "grows": "short turf, samphire", "roams": "Scarp kites"},
+  {"name": "Plough's End", "land": "wheat", "at": [2650, 80], "step": 5, "line": "the last furrows before the red cliffs", "grows": "black earth, grass on the edge", "roams": "Husk reapers"},
+  {"name": "Kiln Country", "land": "canyon", "at": [1680, 820], "step": 6, "line": "red smoke stains on the rock", "grows": "bare clay, thorn", "roams": "Cleft jackals"},
+  {"name": "Courtside", "land": "canyon", "at": [1680, 1380], "step": 6, "line": "where the caravans rested", "grows": "tamarisk, sand", "roams": "The Broken Wheels, in threes"},
+  {"name": "The Throat", "land": "canyon", "at": [2180, 520], "step": 6, "line": "the canyon where it opens to the bay", "grows": "cottonwood, pebbles", "roams": "Cleft jackals"},
+  {"name": "The Red Chimneys", "land": "canyon", "at": [1700, 2050], "step": 6, "line": "the last red stone above the southern sea", "grows": "thorn", "roams": "Cleft vultures"},
+  {"name": "The First Dunes", "land": "desert", "at": [2250, 1200], "step": 6, "line": "where the red turns to gold", "grows": "dry grass, then sand", "roams": "Sand skimmers"},
+  {"name": "The Dial Dunes", "land": "desert", "at": [2620, 1480], "step": 6, "line": "high dunes round the Sundial", "grows": "sand", "roams": "Sand skimmers"},
+  {"name": "White Pan", "land": "desert", "at": [2250, 1850], "step": 8, "line": "flat, white and blinding", "grows": "salt", "roams": "Salt waders"},
+  {"name": "Driftward", "land": "desert", "at": [2650, 2150], "step": 8, "line": "dunes that walk into the sea", "grows": "sand, dead trees", "roams": "Sand skimmers"},
+  {"name": "The Edge Wood", "land": "jungle", "at": [-370, 860], "step": 1, "line": "where hedges turn into tree ferns", "grows": "young ferns, fig trees", "roams": "Carrion runners, in twos"},
+  {"name": "The Shore Road", "land": "jungle", "at": [-400, 1230], "step": 1, "line": "the eastern shore of the Hollow Sea: the island is always in sight and never nearer", "grows": "tree ferns, moss, orchids", "roams": "Carrion runners"},
+  {"name": "Rootsteps", "land": "jungle", "at": [-400, 1680], "step": 1, "line": "a hill of roots over the water", "grows": "strangler figs, lianas", "roams": "Canopy gliders"},
+  {"name": "The Lost Island", "land": "jungle", "at": [-1050, 1260], "step": 1, "line": "the island behind the beach: everything the built shore does not show", "grows": "cycads, tree ferns, palms at the sand", "roams": "Carrion runners"},
+  {"name": "The Falls", "land": "jungle", "at": [-1000, 660], "step": 3, "line": "wet cliffs and white water over the northern shore", "grows": "ferns, bamboo", "roams": "Ford thieves"},
+  {"name": "Tarlands", "land": "jungle", "at": [-1620, 700], "step": 8, "line": "black pools and white flowers", "grows": "low palms, horsetail", "roams": "Carrion runners"},
+  {"name": "Horn Plain", "land": "jungle", "at": [-2250, 950], "step": 8, "line": "wide clearings trodden flat", "grows": "tall grass, single giant trees", "roams": "horned dinosaurs, peaceful"},
+  {"name": "The Tide Woods", "land": "jungle", "at": [-1730, 1420], "step": 8, "line": "green water under green roofs, wet and dry twice a day", "grows": "mangrove", "roams": "Surf stalkers"},
+  {"name": "The Green Cape", "land": "jungle", "at": [-2250, 1750], "step": 8, "line": "the wettest corner of the land", "grows": "everything at once", "roams": "Feathered hunters"},
+  {"name": "Oceanside", "land": "jungle", "at": [-900, 2180], "step": 8, "line": "the hills between the two seas", "grows": "palms, terraces gone wild", "roams": "Canopy gliders"}
  ],
  "landmarks": [
-  {"name": "The Broken Crown", "land": "snow", "at": [-975, -1635], "line": "the highest peak of the Long Spine, with a notch in it: seen from the whole valley, and always in the same direction"},
-  {"name": "Old Needle", "land": "snow", "at": [1080, -855], "line": "a single spire of rock over the eastern pass"},
-  {"name": "The Sky Mill", "land": "wheat", "at": [1356, 846], "line": "the tallest of the five mills, seen across the whole plain"},
-  {"name": "The Smoke", "land": "wheat", "at": [1920, 1440], "line": "the column over the burning field: whoever sees it knows where not to go"},
+  {"name": "The Broken Crown", "land": "snow", "at": [-800, -1740], "line": "the highest peak of the Long Spine, with a notch in it: seen from the whole valley, and always in the same direction"},
+  {"name": "Old Needle", "land": "rock", "at": [1080, -850], "line": "a single spire of bare rock over the eastern pass"},
+  {"name": "The Sky Mill", "land": "wheat", "at": [1230, 830], "line": "the tallest of the five mills, seen across the whole plain"},
+  {"name": "The Smoke", "land": "wheat", "at": [2170, -230], "line": "the column over the burning field: whoever sees it knows where not to go"},
   {"name": "The Harbour Light", "land": "rain", "at": [-2226, -456], "line": "a broken lighthouse that still flashes"},
   {"name": "The Cathedral", "land": "rain", "at": [-2016, -1260], "line": "a roofless nave over the crypt, the tallest thing in the city"},
-  {"name": "The Hand", "land": "desert", "at": [1770, -1990], "line": "the giant's stone fingers at the Sundial"},
-  {"name": "The Red Gate", "land": "canyon", "at": [2535, 186], "line": "two towers of rock where the canyon meets the bay"},
+  {"name": "The Hand", "land": "desert", "at": [2500, 1440], "line": "the giant's stone fingers at the Sundial"},
+  {"name": "The Red Gate", "land": "canyon", "at": [2210, 600], "line": "two towers of rock where the canyon meets the bay"},
   {"name": "The Lone Fig", "land": "jungle", "at": [-2004, 480], "line": "a tree as wide as a village"},
-  {"name": "Horned Head", "land": "jungle", "at": [-960, 1905], "line": "the forested top of the island"},
-  {"name": "Heron Tower", "land": "marsh", "at": [180, 2115], "line": "a leaning watchtower full of nests"}
+  {"name": "Horned Head", "land": "jungle", "at": [-1050, 1215], "line": "the forested top of the island: from the Green Gate on he sees it from everywhere round the water"},
+  {"name": "Heron Tower", "land": "marsh", "at": [180, 2115], "line": "a leaning watchtower full of nests"},
+  {"name": "The Island Lamp", "land": "jungle", "at": [-905, 1262], "line": "a light in the sea cave on the island that burns every night: somebody, or something, tends it"}
  ],
  "zones": [
   {
@@ -375,7 +424,7 @@
    "shape": [[-34, -22], [2, -30], [32, -20], [36, 10], [10, 26], [-28, 22]],
    "refuge": true,
    "note": "A smaller safe place, a proposal: nothing attacks inside. Whether one life should have any is an open decision.",
-   "without": {"farthest_m": 1623, "zone": "fishtraps"}
+   "without": {"farthest_m": 1429, "zone": "fishtraps"}
   },
   {
    "id": "larch",
@@ -400,7 +449,7 @@
    "at": [846, -264],
    "danger": 2,
    "look": "Tall grey stones in purple heather, all leaning the same way, larks overhead.",
-   "why": "The stones lean toward the old miners' stair. Nobody put that on a map.",
+   "why": "The stones lean toward the old silver mine. Nobody put that on a map.",
    "lives": [
     {"kind": "pack", "name": "Hill wolves", "status": "needed", "note": "lean grey mountain wolves that circle and test", "count": 4, "reuse": true},
     {"kind": "chest", "name": "a chest", "status": "needed", "note": "small chest, as on the shore", "count": 1}
@@ -443,8 +492,8 @@
    "status": "built",
    "place": "shrine",
    "land": "snow",
-   "at": [450, -1104],
-   "danger": 2,
+   "at": [430, -1500],
+   "danger": 3,
    "look": "A lamplit shrine in the rock, a stone bridge over the drop, snow falling through the light.",
    "why": "The gold chest with the Cinder Maw.",
    "lives": [
@@ -454,7 +503,7 @@
    "picture": {"file": "pictures/shrine.jpg", "source": "design/approved/vista-frozen-shrine-mood.png"},
    "walkable_m2": 136,
    "measured": "walk.glb",
-   "note": "The skeletons are easy (50 health), so it stands near the town. Its walkable ground is only a path and a bridge; the cliffs round it need about 36 x 33 m.",
+   "note": "In the snow, at the end of the lamp road. The skeletons are easy (50 health), the way is the harder part. Its walkable ground is only a path and a bridge; the cliffs round it need about 36 x 33 m.",
    "shape": [[-7.3, -7.2], [-5, -6.9], [-2.5, -3.2], [8, 3.1], [10, 4.8], [11.5, 4.6], [13, 11.8], [12.8, 18.6], [12.5, 19.6], [9.3, 19.1], [10, 15.6], [10.3, 12.8], [9.8, 9.3], [9, 7.6], [7.5, 6.1], [3, 3.8], [-4, -0.9], [-4.8, -0.9], [-5, 0.1], [-7, 0.3], [-7.8, -0.9], [-10.5, -2.7], [-13.3, -2.9], [-14, -3.9], [-13.5, -5.2]]
   },
   {
@@ -477,11 +526,11 @@
    "id": "goatfall",
    "name": "Goatfall",
    "status": "proposed",
-   "land": "snow",
-   "at": [900, -750],
+   "land": "rock",
+   "at": [900, -760],
    "danger": 3,
-   "look": "White cliffs in hard noon sun, ledges one above the other, a frozen waterfall.",
-   "why": "The short way over the mountains to the red country, for whoever dares the ledges.",
+   "look": "Grey cliffs in hard noon sun, ledges one above the other, a thin cold waterfall.",
+   "why": "The short way over the bare mountains to the eastern plains, for whoever dares the ledges.",
    "lives": [
     {"kind": "pack", "name": "Crag rams", "status": "needed", "note": "heavy horned rams that charge along the ledges; a dodge sends them over", "count": 5},
     {"kind": "chest", "name": "a chest", "status": "needed", "note": "small chest, as on the shore", "count": 1}
@@ -556,19 +605,19 @@
    "at": [570, -1836],
    "danger": 3,
    "look": "A stone house at the back of the pass, smoke from the chimney, a light in every window.",
-   "why": "The only warm room behind the mountains.",
+   "why": "The only warm room behind the pass.",
    "lives": [],
    "shape": [[-28, -24], [6, -30], [32, -16], [30, 16], [2, 28], [-30, 18]],
    "refuge": true,
    "note": "A smaller safe place, a proposal: nothing attacks inside. Whether one life should have any is an open decision.",
-   "without": {"farthest_m": 1610, "zone": "rampasture"}
+   "without": {"farthest_m": 1603, "zone": "shrine"}
   },
   {
    "id": "standing",
    "name": "Standing Wheat",
    "status": "proposed",
    "land": "wheat",
-   "at": [876, 738],
+   "at": [880, 690],
    "danger": 2,
    "look": "Ripe wheat up to the chest, wind drawing waves through it, one threshing floor.",
    "why": "Things move in the wheat before you see them: the plains in small.",
@@ -583,7 +632,7 @@
    "name": "Poppy Cut",
    "status": "proposed",
    "land": "wheat",
-   "at": [876, 1218],
+   "at": [880, 1200],
    "danger": 3,
    "look": "A dry river bed filled from bank to bank with red poppies.",
    "why": "Meet one Scythecrow alone, in full light, before the field where five of them stand.",
@@ -598,7 +647,7 @@
    "name": "Five Mills",
    "status": "proposed",
    "land": "wheat",
-   "at": [1356, 954],
+   "at": [1230, 930],
    "danger": 3,
    "look": "Five tall windmills on a ridge, torn sails turning against a gold sky.",
    "why": "The turning sails are as dangerous as what works under them; flour bins hide loot.",
@@ -613,7 +662,7 @@
    "name": "The Split Granary",
    "status": "proposed",
    "land": "wheat",
-   "at": [1446, 1428],
+   "at": [1180, 1410],
    "danger": 3,
    "look": "A brick grain tower cracked open from top to bottom, gold dust hanging in the sun.",
    "why": "Dig in the spilled grain for loot, if its owner lets you.",
@@ -629,10 +678,10 @@
    "status": "built",
    "place": "field",
    "land": "wheat",
-   "at": [1920, 1560],
+   "at": [2170, -110],
    "danger": 4,
    "look": "A trodden ring in dead wheat, a line of low fire creeping outward under a red moon.",
-   "why": "The two-headed serpent: fire and frost in one fight.",
+   "why": "The two-headed serpent: fire and frost in one fight. The east wind carries its smoke over the whole plain.",
    "lives": [
     {"kind": "boss", "name": "The Two-Headed Serpent", "count": 1, "status": "exists", "note": "two heads, two bars, both must die"},
     {"kind": "pack", "name": "Scythecrows", "count": 5, "status": "exists", "note": "planted far apart in the outer wheat; each answers a blow with one full turn"}
@@ -648,8 +697,8 @@
    "name": "Ember Road",
    "status": "proposed",
    "land": "wheat",
-   "at": [1818, 1104],
-   "danger": 4,
+   "at": [1740, 170],
+   "danger": 3,
    "look": "An avenue of tall poplars burning like candles under a clear blue sky.",
    "why": "The straight way to the Black Stubble, if you can run a burning road.",
    "lives": [
@@ -663,8 +712,8 @@
    "name": "The Black Stubble",
    "status": "proposed",
    "land": "wheat",
-   "at": [2400, 1434],
-   "danger": 5,
+   "at": [2520, -130],
+   "danger": 4,
    "look": "Where the fire has been: black earth, white ash, roots still glowing, a clean red sunset.",
    "why": "The eastern boss.",
    "lives": [
@@ -678,7 +727,7 @@
    "name": "The Brink",
    "status": "proposed",
    "land": "wheat",
-   "at": [2430, 2175],
+   "at": [2830, -130],
    "danger": 5,
    "look": "The plain ends in a long cape: grass, a crumbling white edge, evening light on the sea far below.",
    "why": "The widest view in the world. What lives on the updraft does not like to share it.",
@@ -708,7 +757,7 @@
    "name": "The Stilt Houses",
    "status": "proposed",
    "land": "marsh",
-   "at": [876, 2115],
+   "at": [700, 2090],
    "danger": 4,
    "look": "A dead fishing village on tall poles, rope bridges between the roofs, brown water under it.",
    "why": "The bridges hold him. They do not hold what lives below.",
@@ -723,10 +772,10 @@
    "name": "Potters' Steps",
    "status": "proposed",
    "land": "canyon",
-   "at": [1224, -1410],
+   "at": [1710, 800],
    "danger": 3,
    "look": "Terraces of red clay, cold kilns and a thousand jars drying in the sun.",
-   "why": "Break the jars: some hold coins, some hold jackals.",
+   "why": "The first step into the red country. Break the jars: some hold coins, some hold jackals.",
    "lives": [
     {"kind": "pack", "name": "Cleft jackals", "status": "needed", "note": "small, quick and cowardly; brave only when he looks away", "count": 6},
     {"kind": "chest", "name": "a chest", "status": "needed", "note": "small chest, as on the shore", "count": 1}
@@ -739,7 +788,7 @@
    "status": "built",
    "place": "court",
    "land": "canyon",
-   "at": [1698, -1206],
+   "at": [1730, 1330],
    "danger": 4,
    "look": "The courtyard of a ruined caravanserai at the bottom of a red canyon, half in burning light.",
    "why": "The pack of Broken Wheels in their own yard.",
@@ -757,7 +806,7 @@
    "name": "The Needle's Eye",
    "status": "proposed",
    "land": "canyon",
-   "at": [2094, -705],
+   "at": [1900, 770],
    "danger": 4,
    "look": "A slot in the rock two carts wide, lit by a single blade of sun that moves along the floor.",
    "why": "The narrowest place of the whole canyon. Look up.",
@@ -772,7 +821,7 @@
    "name": "Dry Ford",
    "status": "proposed",
    "land": "canyon",
-   "at": [2295, -60],
+   "at": [2130, 650],
    "danger": 4,
    "look": "A bed of white pebbles under old cottonwoods, cool shade between red walls.",
    "why": "Where the canyon opens toward the eastern bay; a small meeting with the Broken Wheels.",
@@ -787,8 +836,8 @@
    "name": "Caravan's End",
    "status": "proposed",
    "land": "desert",
-   "at": [1428, -2070],
-   "danger": 5,
+   "at": [2180, 1220],
+   "danger": 4,
    "look": "A line of wagons swallowed by a dune, canvas still snapping in the wind.",
    "why": "The last load is still on board, and one great wheel is still turning.",
    "lives": [
@@ -803,7 +852,7 @@
    "name": "Salt Mirror",
    "status": "proposed",
    "land": "desert",
-   "at": [2325, -1320],
+   "at": [2240, 1640],
    "danger": 5,
    "look": "A white flat under a finger of water: the whole sky lies on the ground.",
    "why": "Nothing can hide here, neither they nor he.",
@@ -819,7 +868,7 @@
    "status": "built",
    "place": "sundial",
    "land": "desert",
-   "at": [1818, -1944],
+   "at": [2560, 1560],
    "danger": 5,
    "look": "A round floor of dark slabs and gold bands half drowned in dunes, a giant stone hand, a low sun.",
    "why": "The Sting-Tailed Beast.",
@@ -837,10 +886,10 @@
    "name": "The Blue Cistern",
    "status": "proposed",
    "land": "desert",
-   "at": [2640, -315],
+   "at": [2560, 2330],
    "danger": 5,
    "look": "The roof of a sunken palace; below it blue tiles, still water and cool light from a hole in the sand.",
-   "why": "The southern boss, and the only shade in the Hourless Sand.",
+   "why": "The boss of the far corner, and the only shade in the Hourless Sand.",
    "lives": [
     {"kind": "boss", "name": "The Tile Keeper", "status": "needed", "note": "a giant wearing the broken blue walls of its palace; every blow knocks tiles off it"},
     {"kind": "chest", "name": "a great chest", "status": "needed", "note": "small chest, as on the shore", "count": 1}
@@ -851,23 +900,23 @@
    "id": "well",
    "name": "The Last Well",
    "status": "proposed",
-   "land": "desert",
-   "at": [1680, 186],
+   "land": "wheat",
+   "at": [1590, 400],
    "danger": 3,
-   "look": "Three palms, a stone well and a wall against the wind.",
-   "why": "The last water before the canyon and the plateau.",
+   "look": "Three poplars, a stone well and a wall against the wind.",
+   "why": "The last water before the red cliffs.",
    "lives": [],
    "shape": [[-30, -20], [4, -28], [32, -14], [30, 16], [0, 28], [-28, 18]],
    "refuge": true,
    "note": "A smaller safe place, a proposal: nothing attacks inside. Whether one life should have any is an open decision.",
-   "without": {"farthest_m": 1324, "zone": "reef"}
+   "without": {"farthest_m": 1317, "zone": "reef"}
   },
   {
    "id": "fernsteps",
    "name": "Fern Steps",
    "status": "proposed",
    "land": "jungle",
-   "at": [-408, 1035],
+   "at": [-310, 1000],
    "danger": 2,
    "look": "Waterfalls stepping down through tree ferns, morning sun in the spray.",
    "why": "The first dinosaurs, a few at a time.",
@@ -882,8 +931,8 @@
    "name": "Honey Ford",
    "status": "proposed",
    "land": "jungle",
-   "at": [-1176, 954],
-   "danger": 3,
+   "at": [-980, 540],
+   "danger": 2,
    "look": "A warm shallow river, flowers as large as shields, clouds of butterflies.",
    "why": "Follow the thieves: they carry what they steal to one nest.",
    "lives": [
@@ -897,7 +946,7 @@
    "name": "The Carved Road",
    "status": "proposed",
    "land": "jungle",
-   "at": [-708, 1392],
+   "at": [-390, 1400],
    "danger": 3,
    "look": "A paved temple road between stone dinosaurs, split open by roots.",
    "why": "It leads to the Carvers' Deep, the only way to the island.",
@@ -942,10 +991,10 @@
    "name": "Drowned Steps",
    "status": "proposed",
    "land": "jungle",
-   "at": [-1680, 1524],
+   "at": [-1680, 1250],
    "danger": 4,
    "look": "Mangroves over clear green water, old temple steps that come and go with the tide.",
-   "why": "The tide opens and closes the way to what lies on the lowest step.",
+   "why": "The tide of the Hollow Sea opens and closes the way to what lies on the lowest step.",
    "lives": [
     {"kind": "pack", "name": "Surf stalkers", "count": 4, "status": "exists", "reuse": true},
     {"kind": "chest", "name": "a chest", "status": "needed", "note": "small chest, as on the shore", "count": 1}
@@ -957,10 +1006,10 @@
    "name": "Raftmakers' Cove",
    "status": "proposed",
    "land": "jungle",
-   "at": [-1176, 1452],
+   "at": [-1350, 850],
    "danger": 3,
-   "look": "A small cove under low cliffs, full of half-built rafts and broken hulls, with the green island in plain sight across the water.",
-   "why": "The first look at the Lost Shore, and the proof that nobody gets there by sea.",
+   "look": "A small cove under low cliffs, full of half-built rafts and broken hulls, the green island in plain sight across the water.",
+   "why": "The proof that nobody gets there over the water.",
    "lives": [
     {"kind": "pack", "name": "Hull crabs", "status": "needed", "note": "cart-wheel-sized shore crabs that wear broken planks and close in sideways", "count": 6},
     {"kind": "chest", "name": "a chest", "status": "needed", "note": "small chest, as on the shore", "count": 1}
@@ -973,7 +1022,7 @@
    "status": "built",
    "place": "shore",
    "land": "jungle",
-   "at": [-960, 1985],
+   "at": [-1050, 1290],
    "danger": 5,
    "look": "Pale sand, clear turquoise surf, a wall of jungle and a dinosaur temple: 210 m end to end.",
    "why": "Packs to run through, two Club-tails, and the Tyrant at the end.",
@@ -988,7 +1037,7 @@
    "picture": {"file": "pictures/shore.jpg", "source": "design/approved/place-lost-shore.png"},
    "walkable_m2": 7576,
    "measured": "land.bin (where one may stand)",
-   "note": "An island at true size, its sea to the south exactly as it is built, so nothing has to be turned or relit. Danger 5: the Tyrant and two Club-tails are deadly and the way back is long; the packs stay easy. He now arrives by the sea cave in the east, not by the cove in the west, so he meets the headland and the hardest stalker pack first. Nesting ground, headland, cave and fern glade are still bare. North of the beach the island needs 45 to 50 m more jungle.",
+   "note": "An island in the Hollow Sea at true size, open water to its south exactly as it is built, so nothing has to be turned or relit. Danger 5 although it lies nearer the town than other deadly places: the Carvers' Deep is the lock, not the distance. The Tyrant and two Club-tails are deadly; the packs stay easy. He arrives by the sea cave in the east, not by the cove in the west, so he meets the headland and the hardest stalker pack first. Nesting ground, headland, cave and fern glade are still bare. North of the beach the island needs 45 to 50 m more jungle.",
    "shape": [[-27, -51], [-20, -49], [-15.3, -41.8], [-19, -41], [-17.8, -38], [-14.5, -40], [-14.3, -30.8], [-10.3, -19.8], [-10, -8.3], [-7.3, -9.3], [-4.5, -14], [-0.3, -13.8], [2, -9], [4.5, -8.5], [10.3, -10], [18.3, -8.3], [24.8, -11], [25.5, -36.8], [29, -42.8], [37, -40], [37.3, -34.3], [44, -25.5], [48.3, -28.8], [55, -30], [55.5, -33.3], [59, -32], [67.8, -20.8], [69, -17], [68, -11.5], [71, -11], [77.8, -15], [82, -14], [85, -10], [87, -0.5], [90, 3], [93, 2.3], [94, -5.8], [97.3, -10], [102, -8.5], [101, -1.5], [97.5, 2.8], [100.8, 5.3], [102.8, 10], [104, 18.5], [95, 14.8], [85.8, 17.5], [83.3, 15.8], [77, 17], [71.5, 15.3], [60, 15.3], [51.5, 17], [54, 20], [54, 23.5], [51.8, 26], [47.5, 26], [43, 22.5], [35, 16], [19.8, 17.3], [2, 13.5], [-8.5, 15], [-32.5, 23], [-44.3, 23], [-66.3, 19.3], [-81, 19.8], [-94, 15], [-103.8, 6], [-106, 2.3], [-96.3, -1.3], [-86.5, -11], [-79.5, -13.8], [-72, -12.5], [-60.3, -13.8], [-62, -21.5], [-69.5, -26], [-72, -30], [-71, -36], [-68, -38], [-63, -38.5], [-59, -35.5], [-58, -32], [-60, -25.3], [-55.8, -15], [-41.8, -13.3], [-32.5, -15.3], [-41, -23.8], [-43, -28.5], [-43, -32], [-41, -33.5], [-43, -34.3], [-38.3, -44.5], [-27.3, -47], [-25, -46], [-25.5, -48.8], [-34, -47.5]],
    "wades": true
   },
@@ -997,7 +1046,7 @@
    "name": "Smoking Reef",
    "status": "proposed",
    "land": "jungle",
-   "at": [-2205, 1824],
+   "at": [-2220, 1830],
    "danger": 5,
    "look": "Black lava rock in bright surf, warm pools, a thread of white smoke.",
    "why": "The boss of the coast, in water and on land.",
@@ -1013,18 +1062,18 @@
    "status": "proposed",
    "level": -1,
    "land": "jungle",
-   "at": [-688, 1822],
+   "at": [-740, 1500],
    "danger": 4,
-   "look": "Galleries under the sea bed, cut by the people who carved the dinosaur gate: green light through cracks in the roof, water to the ankle, beasts of stone along the walls.",
-   "why": "The only way to the Lost Shore. He goes down in the jungle and comes up in the sea cave.",
+   "look": "Galleries under the Hollow Sea, cut by the people who carved the dinosaur gate: green light through cracks in the roof, water to the ankle, beasts of stone along the walls.",
+   "why": "The only way to the Lost Shore, and its lock: no bridge, no boat. He goes down on the mainland shore and comes up in the sea cave.",
    "lives": [
     {"kind": "pack", "name": "Blind runners", "status": "needed", "note": "pale, eyeless runners that hunt by the sound of his steps; standing still loses them", "count": 12},
     {"kind": "pack", "name": "Surf stalkers", "count": 8, "status": "exists", "reuse": true, "note": "two packs, in the flooded halls"},
     {"kind": "lone", "name": "The Drowned Carver", "status": "needed", "note": "the last of the carvers, half grown into coral, still working with a stone maul"},
     {"kind": "chest", "name": "two chests", "status": "needed", "note": "small chest, as on the shore", "count": 2}
    ],
-   "passage": {"entrance": "A carved stair at the end of the Carved Road, open to the sky", "leaves_by": "The back of the sea cave on the Lost Shore (anchors.json: cave)", "length_m": 1096, "minutes_with_fights": "15 to 20", "note": "Walked without a door or loading. The points are the whole way, entrance to exit. The minutes with fights are reckoned, not measured.", "points": [[-470, 1585], [-520, 1630], [-470, 1680], [-520, 1720], [-600, 1705], [-660, 1735], [-640, 1790], [-570, 1800], [-590, 1860], [-680, 1850], [-740, 1810], [-790, 1850], [-750, 1900], [-700, 1930], [-740, 1965], {"zone": "shore", "at": [99.2, -7]}], "worth": {"saves_m": 0, "only_way_to": ["shore"]}},
-   "note": "The dungeon lies under the channel. The sea cave is built as a closed cave today: its back has to be opened, and the small chest there has to move aside.",
+   "passage": {"entrance": "A carved stair beside the Carvers' Camp, open to the sky", "leaves_by": "The back of the sea cave on the Lost Shore (anchors.json: cave)", "length_m": 1004, "minutes_with_fights": "15 to 20", "note": "Walked without a door or loading. The points are the whole way, entrance to exit. The minutes with fights are reckoned, not measured.", "points": [[-540, 1670], [-600, 1650], [-575, 1600], [-640, 1560], [-710, 1600], [-780, 1565], [-740, 1510], [-670, 1490], [-685, 1430], [-760, 1415], [-815, 1460], [-880, 1425], [-850, 1365], [-890, 1320], {"zone": "shore", "at": [99.2, -7]}], "worth": {"saves_m": 0, "only_way_to": ["shore"]}},
+   "note": "The dungeon lies under the sea bed. The sea cave is built as a closed cave today: its back has to be opened, and the small chest there has to move aside.",
    "shape": [[-150, -90], [-60, -140], [50, -120], [130, -60], [140, 30], [80, 110], [-20, 130], [-110, 90], [-160, 10]]
   },
   {
@@ -1040,7 +1089,7 @@
    "shape": [[-26, -22], [6, -28], [30, -12], [26, 18], [-4, 28], [-30, 12]],
    "refuge": true,
    "note": "A smaller safe place, a proposal: nothing attacks inside. Whether one life should have any is an open decision.",
-   "without": {"farthest_m": 1814, "zone": "caperuin"}
+   "without": {"farthest_m": 2143, "zone": "caperuin"}
   },
   {
    "id": "ringers",
@@ -1203,15 +1252,15 @@
    "status": "proposed",
    "level": -1,
    "land": "heath",
-   "at": [1250, -560],
+   "at": [1250, -580],
    "danger": 3,
    "look": "A silver mine straight through the mountain: timbers, rails, veins that catch the light.",
-   "why": "Under the Long Spine to the red country, out of the wind and off the ledges. No shorter than the Goat Path, but nobody waits at the top.",
+   "why": "Under the bare end of the Long Spine to the cold plains, out of the wind and off the ledges. Nobody waits at the top.",
    "lives": [
     {"kind": "pack", "name": "Lamp moles", "status": "needed", "note": "blind diggers as big as dogs that put out his light first", "count": 6},
     {"kind": "chest", "name": "two chests", "status": "needed", "note": "small chest, as on the shore", "count": 2}
    ],
-   "passage": {"entrance": "A timbered hole among the Leaning Stones", "leaves_by": "A ledge in the canyon below the Shade House", "length_m": 936, "minutes_with_fights": "10 to 14", "note": "Walked without a door or loading. The minutes are reckoned, not measured.", "points": [[915, -290], [1000, -400], [1090, -430], [1170, -520], [1290, -560], [1370, -650], [1480, -690], [1560, -790], [1620, -850]], "worth": {"saves_m": 4, "for": "needle"}},
+   "passage": {"entrance": "A timbered hole among the Leaning Stones", "leaves_by": "A ledge above the Pale Reach", "length_m": 896, "minutes_with_fights": "10 to 14", "note": "Walked without a door or loading. The minutes are reckoned, not measured.", "points": [[915, -290], [1000, -400], [1090, -430], [1170, -530], [1290, -580], [1370, -690], [1480, -740], [1570, -850]], "worth": {"saves_m": 20, "for": "tents"}},
    "shape": [[-75, -88], [18, -101], [84, -44], [75, 53], [4, 97], [-75, 62]]
   },
   {
@@ -1220,7 +1269,7 @@
    "status": "proposed",
    "level": -1,
    "land": "wheat",
-   "at": [1398, 1194],
+   "at": [1190, 1170],
    "danger": 3,
    "look": "White vaults full of old flour, mill shafts turning in the ceiling, dust that burns like powder.",
    "why": "From the mills into the Split Granary without crossing the open wheat.",
@@ -1228,7 +1277,7 @@
     {"kind": "pack", "name": "Husk reapers", "status": "needed", "note": "straw-stuffed bodies with real sickles that mow forward in a row", "count": 5, "reuse": true},
     {"kind": "chest", "name": "a chest", "status": "needed", "note": "small chest, as on the shore", "count": 1}
    ],
-   "passage": {"entrance": "The cellar hatch of the third mill", "leaves_by": "The broken floor of the Split Granary", "length_m": 561, "minutes_with_fights": "6 to 8", "note": "Walked without a door or loading. The minutes are reckoned, not measured.", "points": [[1356, 1014], [1320, 1098], [1428, 1134], [1470, 1206], [1368, 1236], [1386, 1320], [1440, 1356]], "worth": {"saves_m": 0}},
+   "passage": {"entrance": "The cellar hatch of the third mill", "leaves_by": "The broken floor of the Split Granary", "length_m": 490, "minutes_with_fights": "6 to 8", "note": "Walked without a door or loading. The minutes are reckoned, not measured.", "points": [[1230, 980], [1200, 1040], [1250, 1090], [1180, 1150], [1220, 1210], [1160, 1270], [1180, 1360]], "worth": {"saves_m": 0}},
    "shape": [[-76, -60], [0, -76], [72, -52], [80, 20], [20, 68], [-64, 52]]
   },
   {
@@ -1255,16 +1304,16 @@
    "status": "proposed",
    "level": -1,
    "land": "desert",
-   "at": [2526, -180],
+   "at": [2070, 1420],
    "danger": 4,
    "look": "The water the Dry Red lost: a black river under the sand, green light on the roof.",
-   "why": "It comes up inside the Blue Cistern, behind its keeper.",
+   "why": "A cool, dark way under the worst of the sun, from Dry Ford to the wells in the middle of the desert.",
    "lives": [
     {"kind": "pack", "name": "Blind runners", "status": "needed", "note": "pale, eyeless runners that hunt by the sound of his steps; standing still loses them", "count": 6, "reuse": true},
     {"kind": "chest", "name": "a chest", "status": "needed", "note": "small chest, as on the shore", "count": 1}
    ],
-   "passage": {"entrance": "A sinkhole at Dry Ford", "leaves_by": "The bottom step of the Blue Cistern", "length_m": 580, "minutes_with_fights": "7 to 9", "note": "Walked without a door or loading. The minutes are reckoned, not measured.", "points": [[2370, -24], [2460, -84], [2538, -60], [2586, -138], [2484, -186], [2514, -264], [2598, -246]], "worth": {"saves_m": 0}},
-   "shape": [[-60, -56], [12, -72], [64, -28], [52, 40], [-12, 64], [-68, 20]]
+   "passage": {"entrance": "A sinkhole at Dry Ford", "leaves_by": "The ninth of the White Wells", "length_m": 1449, "minutes_with_fights": "12 to 15", "note": "Walked without a door or loading. The minutes are reckoned, not measured.", "points": [[2110, 690], [2060, 820], [2100, 950], [2040, 1090], [2090, 1230], [2060, 1370], [2120, 1510], [2080, 1660], [2150, 1800], [2130, 1930], [2210, 2020]], "worth": {"saves_m": 0}},
+   "shape": [[-96, -90], [19, -115], [102, -45], [83, 64], [-19, 102], [-109, 32]]
   },
   {
    "id": "hopyard",
@@ -1359,10 +1408,10 @@
    "id": "barrow",
    "name": "The Quiet Barrow",
    "status": "proposed",
-   "land": "heath",
-   "at": [900, -470],
-   "danger": 3,
-   "look": "A green mound in the heather with a stone door that stands ajar.",
+   "land": "steppe",
+   "at": [1750, -1380],
+   "danger": 4,
+   "look": "A green mound alone in the silver grass, a stone door that stands ajar.",
    "why": "What is buried here was buried with its gold.",
    "lives": [
     {"kind": "pack", "name": "The Frozen Dead", "count": 14, "status": "exists", "reuse": true, "note": "not frozen here: dry bones, the same hunters"},
@@ -1375,7 +1424,7 @@
    "name": "The Thorn Gate",
    "status": "proposed",
    "land": "heath",
-   "at": [1040, 90],
+   "at": [780, 120],
    "danger": 2,
    "look": "Hedges of blackthorn as high as a house, cut into lanes by people long gone.",
    "why": "The old border. Both sides kept it sharp.",
@@ -1389,10 +1438,10 @@
    "id": "tollfort",
    "name": "The Toll Fort",
    "status": "proposed",
-   "land": "heath",
-   "at": [1390, 420],
-   "danger": 3,
-   "look": "Four broken towers round a crossroads on the dry side, kites circling.",
+   "land": "steppe",
+   "at": [1240, 190],
+   "danger": 2,
+   "look": "Four broken towers round a crossroads where the grass begins, kites circling.",
    "why": "Whoever wants to go round the mountains comes past here.",
    "lives": [
     {"kind": "pack", "name": "Toll riders", "count": 5, "status": "needed", "note": "dead men on dead mules who never stopped collecting"},
@@ -1449,10 +1498,10 @@
    "id": "lampcairn",
    "name": "Cairn of Lamps",
    "status": "proposed",
-   "land": "snow",
-   "at": [170, -1260],
+   "land": "rock",
+   "at": [170, -1270],
    "danger": 2,
-   "look": "Hundreds of small lamps under a heap of stones, snow beginning to fall.",
+   "look": "Hundreds of small lamps under a heap of grey stones, the first snow drifting between them.",
    "why": "Travellers leave one here before the pass. He may take one.",
    "lives": [
     {"kind": "pack", "name": "The Frozen Dead", "count": 8, "status": "exists", "reuse": true},
@@ -1480,7 +1529,7 @@
    "name": "The High Pasture",
    "status": "proposed",
    "land": "snow",
-   "at": [720, -2290],
+   "at": [640, -2290],
    "danger": 4,
    "look": "A bare snowfield full of hoofprints, blinding at noon.",
    "why": "The herd of the Hoar Ram. They will not let him through to it.",
@@ -1533,14 +1582,14 @@
    "shape": [[-34, -26], [4, -34], [36, -20], [40, 12], [14, 32], [-30, 24]],
    "refuge": true,
    "note": "A smaller safe place, a proposal: nothing attacks inside. Whether one life should have any is an open decision.",
-   "without": {"farthest_m": 1324, "zone": "reef"}
+   "without": {"farthest_m": 1317, "zone": "reef"}
   },
   {
    "id": "threshers",
    "name": "Threshers' Yard",
    "status": "proposed",
    "land": "wheat",
-   "at": [1130, 560],
+   "at": [1020, 480],
    "danger": 2,
    "look": "Golden dust over a round stone floor, flails lying where they fell.",
    "why": "The first husks, a few, in the open.",
@@ -1555,7 +1604,7 @@
    "name": "The Long Hedge",
    "status": "proposed",
    "land": "wheat",
-   "at": [1600, 700],
+   "at": [1450, 560],
    "danger": 3,
    "look": "One dark hedge, a kilometre long, through nothing but wheat.",
    "why": "The only cover on the plain. Everybody knows that.",
@@ -1570,7 +1619,7 @@
    "name": "The Sunflower Sea",
    "status": "proposed",
    "land": "wheat",
-   "at": [1210, 1730],
+   "at": [1130, 1760],
    "danger": 4,
    "look": "Sunflowers as tall as houses, all looking at him.",
    "why": "The honey is worth the noise.",
@@ -1585,8 +1634,8 @@
    "name": "The Firebreak",
    "status": "proposed",
    "land": "wheat",
-   "at": [1790, 1830],
-   "danger": 4,
+   "at": [1990, 40],
+   "danger": 3,
    "look": "A strip of ploughed black earth, green wheat on one side, embers on the other.",
    "why": "The line somebody held for years.",
    "lives": [
@@ -1600,8 +1649,8 @@
    "name": "Chalk Harbour",
    "status": "proposed",
    "land": "wheat",
-   "at": [2240, 1060],
-   "danger": 4,
+   "at": [2730, -430],
+   "danger": 5,
    "look": "White houses, white quay, bright water, and not one boat.",
    "why": "What took the boats is still hungry.",
    "lives": [
@@ -1615,7 +1664,7 @@
    "name": "The Plough Graveyard",
    "status": "proposed",
    "land": "wheat",
-   "at": [2270, 1790],
+   "at": [2640, 110],
    "danger": 5,
    "look": "Rusty ploughs standing in rows like headstones, red evening light.",
    "why": "Each one belongs to somebody who comes back for it.",
@@ -1630,10 +1679,10 @@
    "name": "The Chalk Stair",
    "status": "proposed",
    "land": "wheat",
-   "at": [1900, 2290],
-   "danger": 5,
+   "at": [1260, 2020],
+   "danger": 4,
    "look": "A white stair down a white cliff to a beach no wider than a cart.",
-   "why": "A wreck lies at its foot that cannot be seen from above.",
+   "why": "The only way down to the southern beach, and a wreck that cannot be seen from above.",
    "lives": [
     {"kind": "pack", "name": "Scarp kites", "status": "needed", "count": 5, "note": "birds of prey with the span of a cart, riding the updraft", "reuse": true},
     {"kind": "chest", "name": "a chest", "count": 1, "status": "needed", "note": "small chest, as on the shore"}
@@ -1645,15 +1694,15 @@
    "name": "The Firewatch House",
    "status": "proposed",
    "land": "wheat",
-   "at": [2130, 1500],
-   "danger": 5,
+   "at": [2360, -340],
+   "danger": 4,
    "look": "A stone tower with a water tank, wet blankets on the line.",
-   "why": "Between the burning field and the Brink there is no other door.",
+   "why": "Between the burning field and the eastern cape there is no other door.",
    "lives": [],
    "shape": [[-34, -26], [4, -34], [36, -20], [40, 12], [14, 32], [-30, 24]],
    "refuge": true,
    "note": "A smaller safe place, a proposal: nothing attacks inside. Whether one life should have any is an open decision.",
-   "without": {"farthest_m": 2157, "zone": "brink"}
+   "without": {"farthest_m": 1317, "zone": "reef"}
   },
   {
    "id": "fishtraps",
@@ -1705,8 +1754,8 @@
    "name": "The Mud Fort",
    "status": "proposed",
    "land": "canyon",
-   "at": [1040, -1440],
-   "danger": 3,
+   "at": [1570, 1130],
+   "danger": 4,
    "look": "Round clay towers the colour of the ground, doors half a man high.",
    "why": "Small doors: what follows him in comes one by one.",
    "lives": [
@@ -1720,7 +1769,7 @@
    "name": "The Bridge of Ropes",
    "status": "proposed",
    "land": "canyon",
-   "at": [1990, -960],
+   "at": [1830, 1040],
    "danger": 4,
    "look": "Seven old rope bridges, one above the other, over the deepest part of the canyon.",
    "why": "Three of them hold.",
@@ -1735,8 +1784,8 @@
    "name": "The Paint Mines",
    "status": "proposed",
    "land": "canyon",
-   "at": [2290, -400],
-   "danger": 5,
+   "at": [2290, 420],
+   "danger": 4,
    "look": "Walls in red, ochre, violet and white, pools the colour of blood.",
    "why": "The colours stain: whoever has been here is seen from afar.",
    "lives": [
@@ -1750,7 +1799,7 @@
    "name": "The Shade House",
    "status": "proposed",
    "land": "canyon",
-   "at": [1790, -1040],
+   "at": [1640, 1570],
    "danger": 4,
    "look": "A cool room cut into the red wall, blue cushions, a dripping jar.",
    "why": "The one cold drink in the red country.",
@@ -1758,14 +1807,14 @@
    "shape": [[-34, -26], [4, -34], [36, -20], [40, 12], [14, 32], [-30, 24]],
    "refuge": true,
    "note": "A smaller safe place, a proposal: nothing attacks inside. Whether one life should have any is an open decision.",
-   "without": {"farthest_m": 1324, "zone": "reef"}
+   "without": {"farthest_m": 1317, "zone": "reef"}
   },
   {
    "id": "windgate",
    "name": "The Wind Gate",
    "status": "proposed",
-   "land": "desert",
-   "at": [1120, -2300],
+   "land": "steppe",
+   "at": [1640, -1900],
    "danger": 5,
    "look": "An arch of rock through which the wind never stops blowing.",
    "why": "Nothing can be heard here, neither they nor he.",
@@ -1780,7 +1829,7 @@
    "name": "The Glass Dune",
    "status": "proposed",
    "land": "desert",
-   "at": [1960, -1620],
+   "at": [2700, 1260],
    "danger": 5,
    "look": "A dune struck by lightning so often that it has turned to green glass.",
    "why": "It cuts, it shines, and something lives in the hollow.",
@@ -1795,7 +1844,7 @@
    "name": "The Salt Cutters' Town",
    "status": "proposed",
    "land": "desert",
-   "at": [2290, -1590],
+   "at": [2510, 2010],
    "danger": 5,
    "look": "Houses built of salt blocks, white streets, blue doors.",
    "why": "They paid in salt. He can too.",
@@ -1810,7 +1859,7 @@
    "name": "The Buried Stair",
    "status": "proposed",
    "land": "desert",
-   "at": [2640, -800],
+   "at": [2790, 1810],
    "danger": 5,
    "look": "The top forty steps of a stair that goes on down under the dune.",
    "why": "It was a tower once. He stands on its roof.",
@@ -1825,7 +1874,7 @@
    "name": "The White Wells",
    "status": "proposed",
    "land": "desert",
-   "at": [2420, -980],
+   "at": [2230, 2060],
    "danger": 5,
    "look": "Nine white domes over nine wells, a fig tree, shade.",
    "why": "The far end of the desert would be out of reach without it.",
@@ -1833,17 +1882,17 @@
    "shape": [[-34, -26], [4, -34], [36, -20], [40, 12], [14, 32], [-30, 24]],
    "refuge": true,
    "note": "A smaller safe place, a proposal: nothing attacks inside. Whether one life should have any is an open decision.",
-   "without": {"farthest_m": 1324, "zone": "reef"}
+   "without": {"farthest_m": 1317, "zone": "reef"}
   },
   {
    "id": "greengate",
    "name": "The Green Gate",
    "status": "proposed",
    "land": "jungle",
-   "at": [-470, 905],
+   "at": [-390, 830],
    "danger": 2,
    "look": "Two stone dinosaurs, green with moss, one on each side of the road.",
-   "why": "Here the fields stop and the First Green begins.",
+   "why": "Here the fields stop and the First Green begins. A little farther on he sees the island for the first time.",
    "lives": [
     {"kind": "chest", "name": "a chest", "count": 1, "status": "needed", "note": "small chest, as on the shore"}
    ],
@@ -1854,10 +1903,10 @@
    "name": "The White Falls",
    "status": "proposed",
    "land": "jungle",
-   "at": [-960, 800],
+   "at": [-890, 760],
    "danger": 2,
-   "look": "Water falling forty metres into a round pool, a rainbow standing in it.",
-   "why": "Behind the water there is a ledge.",
+   "look": "The Honeywater falling forty metres into the Hollow Sea, a rainbow standing in it.",
+   "why": "Behind the water there is a ledge, and the best view of the island.",
    "lives": [
     {"kind": "pack", "name": "Canopy gliders", "status": "needed", "count": 5, "note": "feathered dinosaurs that drop from the crowns and climb back up", "reuse": true},
     {"kind": "chest", "name": "a chest", "count": 1, "status": "needed", "note": "small chest, as on the shore"}
@@ -1869,8 +1918,8 @@
    "name": "The Fallen Giant",
    "status": "proposed",
    "land": "jungle",
-   "at": [-500, 1235],
-   "danger": 3,
+   "at": [-300, 1200],
+   "danger": 2,
    "look": "A tree so large that the road goes through its trunk.",
    "why": "Sixty metres of dark with light at the end.",
    "lives": [
@@ -1884,7 +1933,7 @@
    "name": "The Egg Hollow",
    "status": "proposed",
    "land": "jungle",
-   "at": [-960, 1210],
+   "at": [-180, 1480],
    "danger": 3,
    "look": "Warm sand in a ring of ferns, nests like kettles, broken shells.",
    "why": "What the ford thieves steal, they bring here.",
@@ -1899,7 +1948,7 @@
    "name": "The Carvers' Yard",
    "status": "proposed",
    "land": "jungle",
-   "at": [-820, 1540],
+   "at": [-400, 1870],
    "danger": 4,
    "look": "Stone beasts half out of the rock, chisels beside them, all work stopped on one day.",
    "why": "The first great beast he sees alive, grazing between the stone ones.",
@@ -1914,22 +1963,22 @@
    "name": "The Carvers' Camp",
    "status": "proposed",
    "land": "jungle",
-   "at": [-600, 1490],
+   "at": [-470, 1610],
    "danger": 3,
-   "look": "Roofs of leaves round a dry hearth, tools in a row, the sea between the trees.",
+   "look": "Roofs of leaves round a dry hearth, tools in a row, the island straight across the water.",
    "why": "The last quiet place before the stair goes down.",
    "lives": [],
    "shape": [[-34, -26], [4, -34], [36, -20], [40, 12], [14, 32], [-30, 24]],
    "refuge": true,
    "note": "A smaller safe place, a proposal: nothing attacks inside. Whether one life should have any is an open decision.",
-   "without": {"farthest_m": 2862, "zone": "shore"}
+   "without": {"farthest_m": 2868, "zone": "shore"}
   },
   {
    "id": "crater",
    "name": "The Green Crater",
    "status": "proposed",
    "land": "jungle",
-   "at": [-1930, 1290],
+   "at": [-2030, 1330],
    "danger": 4,
    "look": "A round lake in an old crater, steam, white orchids on black rock.",
    "why": "Warm water, and a shadow in it.",
@@ -1944,7 +1993,7 @@
    "name": "The Cape Temple",
    "status": "proposed",
    "land": "jungle",
-   "at": [-2400, 1560],
+   "at": [-2390, 1540],
    "danger": 5,
    "look": "A second dinosaur gate, older, open, with the jungle growing out of it.",
    "why": "Who was it that locked the other one?",
@@ -2058,6 +2107,126 @@
    "refuge": true,
    "note": "A smaller safe place, a proposal: nothing attacks inside. Whether one life should have any is an open decision.",
    "without": {"farthest_m": 1502, "zone": "mole"}
+  },
+  {
+   "id": "horsefair",
+   "name": "The Horse Fair",
+   "status": "proposed",
+   "land": "steppe",
+   "at": [2010, -1830],
+   "danger": 5,
+   "look": "A hundred empty pens in the grass, ribbons on the posts, hoofprints going everywhere.",
+   "why": "The horses are still out there. So is what scattered them.",
+   "lives": [
+    {"kind": "pack", "name": "Hill wolves", "status": "needed", "count": 8, "note": "lean grey mountain wolves that circle and test", "reuse": true},
+    {"kind": "chest", "name": "a chest", "count": 1, "status": "needed", "note": "small chest, as on the shore"}
+   ],
+   "shape": [[-88, -44], [-30, -62], [36, -54], [86, -28], [92, 22], [48, 56], [-18, 60], [-80, 38]]
+  },
+  {
+   "id": "whaleyard",
+   "name": "The Whale Yard",
+   "status": "proposed",
+   "land": "steppe",
+   "at": [2340, -1500],
+   "danger": 5,
+   "look": "A grey shingle beach under the cliffs, whale ribs standing in rows like a ship never built.",
+   "why": "Ivory, oil and old harpoons.",
+   "lives": [
+    {"kind": "lone", "name": "The Shore Bear", "status": "needed", "note": "a huge grey bear that has lived on dead whales all its life"},
+    {"kind": "chest", "name": "a chest", "count": 1, "status": "needed", "note": "small chest, as on the shore"}
+   ],
+   "shape": [[-72, -52], [-14, -64], [54, -50], [78, -8], [62, 40], [24, 46], [14, 6], [-28, 0], [-46, 30], [-78, 8]]
+  },
+  {
+   "id": "stoneriders",
+   "name": "The Stone Riders",
+   "status": "proposed",
+   "land": "steppe",
+   "at": [2290, -1060],
+   "danger": 5,
+   "look": "A line of stone horsemen up to their stirrups in grass, all facing south.",
+   "why": "Some of them are not stone.",
+   "lives": [
+    {"kind": "pack", "name": "Toll riders", "status": "needed", "count": 6, "note": "dead men on dead mules who never stopped collecting", "reuse": true},
+    {"kind": "chest", "name": "a chest", "count": 1, "status": "needed", "note": "small chest, as on the shore"}
+   ],
+   "shape": [[-95, -16], [-40, -34], [24, -26], [80, -36], [98, -4], [70, 26], [6, 22], [-50, 34], [-98, 18]]
+  },
+  {
+   "id": "tents",
+   "name": "The Felt Tents",
+   "status": "proposed",
+   "land": "steppe",
+   "at": [1850, -760],
+   "danger": 4,
+   "look": "Three round tents, smoke from the middle one, goats.",
+   "why": "Hot tea in the middle of nowhere.",
+   "lives": [],
+   "shape": [[-34, -26], [4, -34], [36, -20], [40, 12], [14, 32], [-30, 24]],
+   "refuge": true,
+   "note": "A smaller safe place, a proposal: nothing attacks inside. Whether one life should have any is an open decision.",
+   "without": {"farthest_m": 1440, "zone": "horsefair"}
+  },
+  {
+   "id": "chimneys",
+   "name": "The Red Chimneys",
+   "status": "proposed",
+   "land": "canyon",
+   "at": [1730, 1950],
+   "danger": 5,
+   "look": "Tall thin towers of red stone, a boulder balanced on each.",
+   "why": "They do fall.",
+   "lives": [
+    {"kind": "pack", "name": "Cleft vultures", "status": "needed", "count": 5, "note": "big bald vultures that wait until he stands on a rope", "reuse": true},
+    {"kind": "chest", "name": "a chest", "count": 1, "status": "needed", "note": "small chest, as on the shore"}
+   ],
+   "shape": [[-46, -38], [4, -44], [48, -34], [54, 8], [40, 40], [-8, 44], [-50, 28]]
+  },
+  {
+   "id": "terraces",
+   "name": "The Sun Terraces",
+   "status": "proposed",
+   "land": "jungle",
+   "at": [-800, 2120],
+   "danger": 4,
+   "look": "Forty green steps cut into the hill, each one a garden gone wild.",
+   "why": "Where the carvers grew their food, and where they buried their masters.",
+   "lives": [
+    {"kind": "pack", "name": "Canopy gliders", "status": "needed", "count": 7, "note": "feathered dinosaurs that drop from the crowns and climb back up", "reuse": true},
+    {"kind": "chest", "name": "two chests", "count": 2, "status": "needed", "note": "small chest, as on the shore"}
+   ],
+   "shape": [[-88, -44], [-30, -62], [36, -54], [86, -28], [92, 22], [48, 56], [-18, 60], [-80, 38]]
+  },
+  {
+   "id": "arch",
+   "name": "The Tide Arch",
+   "status": "proposed",
+   "land": "jungle",
+   "at": [-1490, 2070],
+   "danger": 4,
+   "look": "A bridge of living rock over the Narrows, salt water racing below.",
+   "why": "The only way round the Hollow Sea in the south.",
+   "lives": [
+    {"kind": "pack", "name": "Feathered hunters", "status": "needed", "count": 5, "note": "man-high feathered dinosaurs that hunt in pairs and use the doors", "reuse": true},
+    {"kind": "chest", "name": "a chest", "count": 1, "status": "needed", "note": "small chest, as on the shore"}
+   ],
+   "shape": [[-95, -16], [-40, -34], [24, -26], [80, -36], [98, -4], [70, 26], [6, 22], [-50, 34], [-98, 18]]
+  },
+  {
+   "id": "shellbeach",
+   "name": "The Shell Beach",
+   "status": "proposed",
+   "land": "jungle",
+   "at": [-960, 2440],
+   "danger": 5,
+   "look": "Pink sand made of broken shells, long slow waves from the open ocean.",
+   "why": "Turtles as large as carts come here to lay. One never left.",
+   "lives": [
+    {"kind": "lone", "name": "The Old Shell", "status": "needed", "note": "a turtle with a garden on its back and a beak that cuts rowing boats"},
+    {"kind": "chest", "name": "a chest", "count": 1, "status": "needed", "note": "small chest, as on the shore"}
+   ],
+   "shape": [[-95, -16], [-40, -34], [24, -26], [80, -36], [98, -4], [70, 26], [6, 22], [-50, 34], [-98, 18]]
   }
  ],
  "roads": [
@@ -2072,7 +2241,7 @@
    "id": "east",
    "name": "The Harvest Road",
    "gate": "east",
-   "points": [[183, 42], [420, 156], [675, 360], [804, 600], [900, 786], [1116, 870], [1356, 954], [1590, 1116], [1725, 1320], [1920, 1560], [2100, 1788], [2256, 1980], [2430, 2175]],
+   "points": [[183, 42], [420, 156], [600, 260], [780, 450], [880, 690], [1060, 830], [1230, 930], [1210, 1180], [1180, 1410], [1100, 1580], [1130, 1760], [1260, 2020]],
    "width": 7
   },
   {
@@ -2086,7 +2255,7 @@
    "id": "shore",
    "name": "The Carved Road",
    "gate": "shore",
-   "points": [[-126, 138], [-190, 250], [-284, 372], [-420, 520], [-470, 700], [-480, 905], [-408, 1035], [-430, 1150], [-500, 1235], [-590, 1320], [-708, 1392], [-690, 1460], [-600, 1490], [-530, 1540], [-470, 1585]],
+   "points": [[-126, 138], [-190, 250], [-284, 372], [-420, 520], [-440, 690], [-390, 830], [-490, 960], [-515, 1120], [-480, 1270], [-390, 1400], [-430, 1520], [-470, 1610], [-540, 1670]],
    "width": 7
   },
   {
@@ -2098,24 +2267,6 @@
   }
  ],
  "tracks": [
-  {
-   "id": "caravans",
-   "name": "",
-   "points": [[675, 360], [990, 450], [1296, 474], [1515, 336], [1680, 186], [1920, 210], [2115, 120], [2295, -60], [2235, -360], [2094, -705], [1920, -990], [1698, -1206], [1440, -1290], [1224, -1410], [990, -1560], [780, -1725], [570, -1836], [324, -1920]],
-   "width": 3.5
-  },
-  {
-   "id": "goats",
-   "name": "",
-   "points": [[420, 156], [615, -90], [846, -264], [816, -510], [900, -750], [1128, -876], [1320, -1035], [1440, -1290]],
-   "width": 3.5
-  },
-  {
-   "id": "shrine",
-   "name": "",
-   "points": [[60, -1230], [264, -1176], [450, -1104]],
-   "width": 3.5
-  },
   {
    "id": "larch",
    "name": "",
@@ -2129,51 +2280,9 @@
    "width": 3.5
   },
   {
-   "id": "caravan",
-   "name": "",
-   "points": [[1224, -1410], [1320, -1740], [1428, -2070], [1635, -1920], [1770, -1770], [1818, -1812]],
-   "width": 3.5
-  },
-  {
-   "id": "salt",
-   "name": "",
-   "points": [[1698, -1206], [2070, -1320], [2325, -1320]],
-   "width": 3.5
-  },
-  {
-   "id": "cistern",
-   "name": "",
-   "points": [[2295, -60], [2490, -210], [2640, -315]],
-   "width": 3.5
-  },
-  {
-   "id": "poppies",
-   "name": "",
-   "points": [[876, 738], [876, 1218], [1200, 1320], [1446, 1428], [1680, 1500], [1920, 1560]],
-   "width": 3.5
-  },
-  {
-   "id": "poplars",
-   "name": "",
-   "points": [[1356, 954], [1590, 990], [1818, 1104], [2100, 1260], [2400, 1434], [2400, 1800], [2430, 2175]],
-   "width": 3.5
-  },
-  {
    "id": "reedroad",
    "name": "",
-   "points": [[876, 2115], [990, 1920], [1140, 1680], [1446, 1428]],
-   "width": 3.5
-  },
-  {
-   "id": "green",
-   "name": "",
-   "points": [[-480, 905], [-700, 840], [-960, 800], [-1176, 954], [-1410, 840], [-1656, 786], [-1920, 930], [-2136, 1050], [-2240, 1400], [-2205, 1824]],
-   "width": 3.5
-  },
-  {
-   "id": "cove",
-   "name": "",
-   "points": [[-1176, 954], [-1190, 1230], [-1176, 1452], [-1440, 1500], [-1680, 1524]],
+   "points": [[700, 2090], [830, 1900], [980, 1700], [1130, 1760]],
    "width": 3.5
   },
   {
@@ -2197,37 +2306,13 @@
   {
    "id": "hops",
    "name": "",
-   "points": [[420, 156], [560, 240], [800, 150], [1040, 90], [1300, 300], [1390, 420]],
+   "points": [[420, 156], [560, 240], [600, 260]],
    "width": 3.5
   },
   {
    "id": "meadow",
    "name": "",
    "points": [[252, 960], [180, 1020]],
-   "width": 3.5
-  },
-  {
-   "id": "yard",
-   "name": "",
-   "points": [[-708, 1392], [-820, 1540], [-960, 1560], [-1176, 1452]],
-   "width": 3.5
-  },
-  {
-   "id": "eggs",
-   "name": "",
-   "points": [[-500, 1235], [-720, 1230], [-960, 1210], [-1190, 1230]],
-   "width": 3.5
-  },
-  {
-   "id": "crater",
-   "name": "",
-   "points": [[-1656, 786], [-1800, 1050], [-1930, 1290], [-1680, 1524]],
-   "width": 3.5
-  },
-  {
-   "id": "cape",
-   "name": "",
-   "points": [[-2240, 1400], [-2400, 1560]],
    "width": 3.5
   },
   {
@@ -2249,87 +2334,9 @@
    "width": 3.5
   },
   {
-   "id": "barrow",
-   "name": "",
-   "points": [[846, -264], [900, -470]],
-   "width": 3.5
-  },
-  {
-   "id": "threshers",
-   "name": "",
-   "points": [[900, 786], [1130, 560], [1390, 420]],
-   "width": 3.5
-  },
-  {
-   "id": "hedge",
-   "name": "",
-   "points": [[1356, 954], [1600, 700], [1818, 1104]],
-   "width": 3.5
-  },
-  {
-   "id": "sun",
-   "name": "",
-   "points": [[1446, 1428], [1210, 1730], [920, 1900], [876, 2115]],
-   "width": 3.5
-  },
-  {
-   "id": "break",
-   "name": "",
-   "points": [[1920, 1560], [1790, 1830], [1900, 2290]],
-   "width": 3.5
-  },
-  {
-   "id": "harbour",
-   "name": "",
-   "points": [[2100, 1260], [2240, 1060]],
-   "width": 3.5
-  },
-  {
-   "id": "watch",
-   "name": "",
-   "points": [[1920, 1560], [2130, 1500], [2400, 1434]],
-   "width": 3.5
-  },
-  {
-   "id": "ploughs",
-   "name": "",
-   "points": [[2130, 1500], [2270, 1790], [2430, 2175]],
-   "width": 3.5
-  },
-  {
    "id": "market",
    "name": "",
    "points": [[666, 2100], [600, 2250], [330, 2180], [420, 2050], [495, 1920]],
-   "width": 3.5
-  },
-  {
-   "id": "fort",
-   "name": "",
-   "points": [[1224, -1410], [1040, -1440]],
-   "width": 3.5
-  },
-  {
-   "id": "shade",
-   "name": "",
-   "points": [[1698, -1206], [1790, -1040], [1990, -960], [2094, -705]],
-   "width": 3.5
-  },
-  {
-   "id": "paint",
-   "name": "",
-   "points": [[2235, -360], [2290, -400]],
-   "width": 3.5
-  },
-  {
-   "id": "wind",
-   "name": "",
-   "points": [[1320, -1740], [1120, -2300], [720, -2290], [560, -2560], [294, -2574]],
-   "width": 3.5
-  },
-  {
-   "id": "dune",
-   "name": "",
-   "points": [[1698, -1206], [1960, -1620], [2290, -1590], [2325, -1320], [2420, -980], [2640, -800], [2640, -315]],
    "width": 3.5
   },
   {
@@ -2373,6 +2380,156 @@
    "name": "",
    "points": [[-2145, -615], [-2210, -640], [-2442, -486]],
    "width": 3.5
+  },
+  {
+   "id": "goats",
+   "name": "",
+   "points": [[420, 156], [615, -90], [846, -264], [816, -510], [900, -760], [1128, -876], [1400, -920], [1600, -830], [1850, -760], [2120, -560], [2360, -340]],
+   "width": 3.5
+  },
+  {
+   "id": "toll",
+   "name": "",
+   "points": [[600, 260], [780, 280], [1020, 480], [1240, 190], [1590, 400], [1740, 170], [1990, 40], [2170, -110], [2360, -340], [2520, -130], [2830, -130]],
+   "width": 3.5
+  },
+  {
+   "id": "thresh",
+   "name": "",
+   "points": [[1020, 480], [880, 690]],
+   "width": 3.5
+  },
+  {
+   "id": "shrine",
+   "name": "",
+   "points": [[60, -1230], [170, -1270], [300, -1400], [430, -1500]],
+   "width": 3.5
+  },
+  {
+   "id": "behind",
+   "name": "",
+   "points": [[324, -1920], [570, -1836], [640, -2290], [560, -2560], [294, -2574]],
+   "width": 3.5
+  },
+  {
+   "id": "backpass",
+   "name": "",
+   "points": [[570, -1836], [1000, -1880], [1640, -1900], [2010, -1830], [2340, -1500], [2290, -1060], [1850, -760]],
+   "width": 3.5
+  },
+  {
+   "id": "barrow",
+   "name": "",
+   "points": [[1640, -1900], [1750, -1380], [1850, -760]],
+   "width": 3.5
+  },
+  {
+   "id": "harbour",
+   "name": "",
+   "points": [[2360, -340], [2730, -430], [2830, -130], [2640, 110], [2290, 420], [2170, -110]],
+   "width": 3.5
+  },
+  {
+   "id": "hedge",
+   "name": "",
+   "points": [[1230, 930], [1450, 560], [1590, 400]],
+   "width": 3.5
+  },
+  {
+   "id": "poppies",
+   "name": "",
+   "points": [[880, 690], [880, 1200], [1180, 1410]],
+   "width": 3.5
+  },
+  {
+   "id": "red",
+   "name": "",
+   "points": [[1590, 400], [1760, 560], [1900, 770], [2130, 650], [2290, 420]],
+   "width": 3.5
+  },
+  {
+   "id": "redsouth",
+   "name": "",
+   "points": [[1230, 930], [1570, 870], [1710, 800], [1900, 770], [1830, 1040], [1730, 1330], [1640, 1570], [1730, 1950], [1560, 2020], [1260, 2020]],
+   "width": 3.5
+  },
+  {
+   "id": "mud",
+   "name": "",
+   "points": [[1710, 800], [1570, 1130], [1730, 1330]],
+   "width": 3.5
+  },
+  {
+   "id": "grancourt",
+   "name": "",
+   "points": [[1180, 1410], [1500, 1380], [1730, 1330]],
+   "width": 3.5
+  },
+  {
+   "id": "caravans",
+   "name": "",
+   "points": [[1830, 1040], [2180, 1220], [2480, 1180], [2700, 1260], [2760, 1500], [2700, 1660], [2590, 1660], [2560, 1605]],
+   "width": 3.5
+  },
+  {
+   "id": "sand",
+   "name": "",
+   "points": [[1730, 1330], [2000, 1500], [2240, 1640], [2230, 2060], [2510, 2010], [2560, 2330]],
+   "width": 3.5
+  },
+  {
+   "id": "stair",
+   "name": "",
+   "points": [[2700, 1660], [2790, 1810], [2510, 2010]],
+   "width": 3.5
+  },
+  {
+   "id": "saltway",
+   "name": "",
+   "points": [[2180, 1220], [2240, 1640]],
+   "width": 3.5
+  },
+  {
+   "id": "ferns",
+   "name": "",
+   "points": [[-390, 830], [-310, 1000], [-300, 1200], [-390, 1400]],
+   "width": 3.5
+  },
+  {
+   "id": "eggs",
+   "name": "",
+   "points": [[-300, 1200], [-180, 1480], [-430, 1520]],
+   "width": 3.5
+  },
+  {
+   "id": "northshore",
+   "name": "",
+   "points": [[-390, 830], [-640, 800], [-890, 760], [-980, 540], [-1170, 760], [-1350, 850], [-1656, 786], [-1900, 900], [-2136, 1050], [-2240, 1400], [-2390, 1540], [-2220, 1830]],
+   "width": 3.5
+  },
+  {
+   "id": "westshore",
+   "name": "",
+   "points": [[-1350, 850], [-1620, 1030], [-1680, 1250], [-1650, 1560], [-1680, 1850], [-1490, 2070], [-1150, 1990], [-800, 2120], [-400, 1870], [-470, 1610]],
+   "width": 3.5
+  },
+  {
+   "id": "crater",
+   "name": "",
+   "points": [[-1680, 1250], [-2030, 1330], [-2240, 1400]],
+   "width": 3.5
+  },
+  {
+   "id": "beach",
+   "name": "",
+   "points": [[-800, 2120], [-960, 2440]],
+   "width": 3.5
+  },
+  {
+   "id": "reefway",
+   "name": "",
+   "points": [[-2220, 1830], [-1680, 1850]],
+   "width": 3.5
   }
  ],
  "rivers": [
@@ -2397,8 +2554,8 @@
    "name": "The Honeywater",
    "kind": "river",
    "width": 16,
-   "note": "The warm river of the jungle.",
-   "points": [[-810, 360], [-960, 630], [-1176, 954], [-1410, 1164], [-1800, 1260], [-2160, 1356], [-2556, 1365]]
+   "note": "The warm river of the jungle. It falls into the Hollow Sea.",
+   "points": [[-810, 330], [-900, 430], [-980, 540], [-930, 660], [-890, 760], [-880, 900]]
   },
   {
    "id": "weirwater",
@@ -2413,8 +2570,8 @@
    "name": "The Dry Red",
    "kind": "dry",
    "width": 45,
-   "note": "The old river that cut the canyon. Its water runs under the sand now.",
-   "points": [[990, -1470], [1260, -1536], [1560, -1410], [1875, -1290], [2070, -990], [2175, -660], [2214, -330], [2310, -30], [2415, 270], [2445, 480]]
+   "note": "The old river from the eastern mountains. It cut the Red Clefts; its water runs under the sand now.",
+   "points": [[1440, -430], [1560, -200], [1640, 140], [1790, 420], [1900, 640], [2050, 730], [2180, 700], [2270, 700]]
   },
   {
    "id": "falls",
@@ -2423,6 +2580,15 @@
    "width": 7,
    "note": "Short and steep: it ends in the real fall and river mouth of the Lost Shore.",
    "points": [{"zone": "shore", "at": [46, -70]}, {"zone": "shore", "at": [36, -58]}, {"zone": "shore", "at": [33, -43]}, {"zone": "shore", "at": [30, -20]}, {"zone": "shore", "at": [34, 10]}]
+  },
+  {
+   "id": "narrows",
+   "name": "The Narrows",
+   "kind": "river",
+   "salt": true,
+   "width": 55,
+   "note": "A drowned gorge between the Hollow Sea and the ocean: salt water, and a tide no swimmer survives.",
+   "points": [[-1400, 1690], [-1500, 1850], [-1480, 2060], [-1560, 2300], [-1590, 2590]]
   }
  ]
 }
