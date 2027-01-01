@@ -8,6 +8,7 @@
 //   bounce  what the lit ground throws back at it, of the place's own sun or moon      edge, fill   along its outline and over all of it, most from above: the little that every night has, weighed by the exposure, so that in the sun it is nothing
 import {uniform,vec3,float,smoothstep,dot,abs,mix,max,pow,normalize} from 'three/tsl';import {frame} from './frame.js';
 let U=null;const own=()=>U??={dir:uniform(frame.uMoonDir.value,'vec3').onRenderUpdate(()=>frame.uMoonDir.value),sun:uniform(frame.uMoonCol.value,'vec3').onRenderUpdate(()=>frame.uMoonCol.value),expo:uniform(1).onRenderUpdate(()=>1/Math.max(.05,frame.uExpo.value))};
+/* how much the hero has of all this */export const him={bounce:uniform(1),rim:uniform(1)};
 export const shade=({edge=.03,fill=.10,bounce=.09,grain=3.4}={})=>({al,me,ao,em,N,Vw,PN,n3})=>{const s=own(),b=n3(PN.mul(grain).add(.4)).r,f=smoothstep(.40,.95,abs(dot(N,Vw)).oneMinus()),up=N.y.mul(.5).add(.5);
  /* from below and from the far side of the sun: so its faces differ in the shade too */const away=dot(N,normalize(vec3(s.dir.x.negate(),-.55,s.dir.z.negate()))).mul(.5).add(.5).toVar();
  em.addAssign(al.mul(float(1).sub(float(me).mul(.6))).mul(s.sun).mul(vec3(1,.88,.74)).mul(away.mul(away).mul(.75).add(.17)).mul(mix(float(.25),float(1),ao)).mul(bounce));
@@ -16,3 +17,9 @@ export const form=({metal=1,lift=1,pale=1,grey=0,rough=null,mottle=.35,cav=.5,..
  c.assign(mix(c,vec3(l,l.mul(.985),l.mul(.96)),grey));if(lift!==1)c.mulAssign(pow(l,lift-1));
  const a=n3(PN.mul(vec3(.9,.45,.9))).rg.toVar(),b=n3(PN.mul(vec3(3.4,1.9,3.4)).add(.4)).r;c.mulAssign(a.r.mul(.65).add(b.mul(.35)).sub(.5).mul(2*mottle).add(1));c.mulAssign(mix(float(1-cav),float(1),smoothstep(.15,.80,ao)));al.assign(c.mul(pale).min(.62));
  me.mulAssign(metal);if(rough!==null)ro.assign(mix(ro,a.g.sub(.5).mul(.3).add(rough),.5));lies(o)}};
+// what he carries himself and is painted nearly black, by the name of its material (material.js: fromGLTF): by day it was a hole in the picture
+export const WARES={thorn_iron:form({metal:.5,lift:.74,pale:1.25,grey:.2,rough:.46,mottle:.45,cav:.55,edge:.05,fill:.10,bounce:.12}),thorn_hide:form({metal:0,lift:.74,pale:1.25,rough:.66,mottle:.4,cav:.55,edge:.03,fill:.10,bounce:.12}),widow_iron:form({metal:.6,lift:.95,pale:.85,grey:.1,rough:.40,mottle:.75,cav:.75,edge:.05,fill:.07,bounce:.09})};
+// THE HERO by day. With the sun before him, what the eye sees of him is his shaded back: it had nothing of the bright ground he stands on. That gives him its light back, warm and from below, in the colours of his own cloth; and where he turns away from the eye toward the sun it runs along hood, shoulders and cape. Both are so many parts of the sun itself: by night there is nothing of them (then it is hero-rim.js)
+const hero=({bounce=.27,rim=.19}={})=>({al,me,ao,em,N,Vw})=>{const s=own(),from=normalize(vec3(s.dir.x.negate(),-.55,s.dir.z.negate())),away=dot(N,from).mul(.5).add(.5).toVar(),day=smoothstep(2.5,8,s.sun.x).toVar(),e=pow(abs(dot(N,Vw)).oneMinus(),3);
+ em.addAssign(s.sun.mul(day).mul(mix(float(.25),float(1),ao)).mul(al.mul(float(1).sub(float(me).mul(.6))).mul(vec3(1,.90,.78)).mul(away.mul(away).mul(.7).add(.30)).mul(him.bounce.mul(bounce)).add(al.mul(.8).add(.02).mul(e).mul(smoothstep(-.35,.6,dot(N,s.dir))).mul(him.rim.mul(rim)))))};
+for(const n of ['cloth','sleeves','sword','weave','cape','forged','linen','leather'])WARES["hero_"+n]=hero();for(const n of ["boot","fist","helm","leg","pauldron","torso"])WARES["worn_"+n]=hero();

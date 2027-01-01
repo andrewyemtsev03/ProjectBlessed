@@ -16,7 +16,8 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 4, roll, equipment, swings, the Hook's chain, the weight of a step | heard, culled ("Verdict on the seventh batch" below): 110 of 121 kept. `hook/taut` made anew and kept |
 | 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). |
 | 5, the things: the Hand, cave drops, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the relics; the Beast's deaths, the flyers' low cries | heard ("Footsteps, guns and the held-back sets" below): six sets in the game, the rest partly to be made anew |
-| footsteps; gun shots | stone, boards and the guns made anew, held back, not heard yet (below); the other grounds to come |
+| gun shots | in the game: all kept |
+| footsteps | stone in the game; slabs passed, paving, boards partly passed, sand to be made again, all held back (below); the other grounds to come |
 
 ## Footsteps, guns and the held-back sets (Astra again, 2027-01-01, after the owner played)
 
@@ -38,14 +39,44 @@ Steps, what is wrong, worst first: every contact too emphatic, as if he struck t
 
 Guns: `fight/weapon/pistol0-2` serve the pistol, the Cinder Maw and Severance alike: "an explosion followed by a descending cloud of bass", a cannon or a spell. Wanted: a voice for each, six or more whole black-powder shots, a violent crack first, less mass below, the ragged tear of powder and gas, a quick decay, a tail that answers the place; not louder. `mawbreak`, `mawfeed`, `pistolset`: iron under spring tension, a breech that opens, a charge seated, a positive closure.
 
-### First new takes: stone, boards, guns (held back: `steps-stone`, `steps-boards`, `guns` in `js/unheard.js`)
+### First new takes: stone, boards, guns
 
-Not heard by the one who made them. Steps: `tools/vista/sound/steps/steps.py` -> `snd/steps/<ground>/<gait>-<a|b><n>.mp3`; a and b are his two feet, as they followed each other in the recording. Guns: `tools/vista/sound/guns/guns.py` -> `snd/fight/weapon/`. Recordings and their authors: `snd/steps/README.md`, `snd/fight/weapon/GUNS.md`.
+Astra's last verdicts (a new listener judges what comes next):
+
+| set | verdict |
+|---|---|
+| guns: Maw, Severance, pressed, the lock | KEEP, all. Echo between walls (gallery, crypt) as it is; under the open sky 4 dB less echo, the shot itself untouched. In the game |
+| stone walk | REDO: a1, a6, b2, b3, b4, b5 (wet debris, chirps, loose rattles as the boot lands) |
+| stone run | KEEP without a4, a7, b0, b3, b6, and 3 dB down |
+| stone sprint | KEEP without b4, b5, and 3 dB down |
+| boards walk | KEEP without a4, a5, and 2 dB down |
+| boards run | REDO: hollow hard galloping clacks; wanted: heavy leather boots running on solid supported boards |
+| boards sprint | REDO: the gallop tires at speed; wanted: a shorter, weightier sole contact |
+
+**Agent 178's verdicts on the second takes** (2027-01-01; take numbers never change, what is out is named in `out` in steps.py):
+
+| set | verdict |
+|---|---|
+| stone | **IN THE GAME**, whole. Walk: b11 added; a7 a8 b8 b10 b13 out (scrape, wet gulp, loose clatter, watery). That leaves 5 takes for one foot and 4 for the other; run 6 and 5, sprint 6 and 4 |
+| slabs | pass, held until the whole court passes. Out: walk a0 a1 a3 b4, run a5 b2, sprint a3 b4; sprint 1 dB down |
+| paving walk | KEEP without a3 a6 |
+| paving sprint | KEEP without a3 b4 b5, 2 dB down |
+| paving run | REDO, all: "a series of hollow wooden knocks"; wanted: boots running on solid, closely fitted outdoor stone, heel and sole as one short rolling contact |
+| sand | REDO, all three: the boots strike something hard; tails that rattle (walk), rubbery squeaks (run b2 b5), a chirp (sprint b4), clacking, wet crunches. Wanted: continuous heavy boots crossing deep, loose, DRY beach sand, the sole sinking, grains moving through the push-off; not the same separate throw of sand behind every step |
+| boards walk | as passed |
+| boards run | KEEP a0 a3 a4 a5 b0 b1 b3, 2 dB down; a2 b2 b4 out |
+| boards sprint | REDO, all: broad explosive slaps and hard clacks by turns; wanted: one person sprinting in leather boots on thick supported boards, the microphone hearing sole and floor together. Boards wait for it |
+
+The quieter paving and slabs are right: the old levels do not come back. All cuts and levels above are in the files. New and old takes are not mixed on one ground.
+
+WHERE STONE IS HEARD: on the stone of the shrine's alcove by the fire and on the gallery's stone end. The choir is shallow water, the tombs `tile`, the glassworks `brick`, the courts sand, paving and slab. Clip for a shortcut: `steps-tombs-on-stone-set-{old,new}`, the passed stone set in the tombs in the place of `step_tile`; not in the game.
+
+Steps: `tools/vista/sound/steps/steps.py` -> `snd/steps/<ground>/<gait>-<a|b><n>.mp3`; a and b are his two feet, as they followed each other in the recording. Guns: `tools/vista/sound/guns/guns.py` -> `snd/fight/weapon/`. Recordings and their authors: `snd/steps/README.md`, `snd/fight/weapon/GUNS.md`.
 
 | set | takes | from |
 |---|---|---|
 | stone | walk 7+7, run 8+8, sprint 6+6 | one person in medieval leather boots on dry pavement who walks (480 ms), runs (335 ms) and runs faster (300 ms) in one recording |
-| boards | walk 7+7, run 8+8, sprint 6+6 | walk: heavy boots on an old wooden floor. Run and sprint: another person running at 300 to 320 ms on a wooden floor; what rang in the room is taken out |
+| boards | walk 7+7, run 8+8, sprint 6+6 | walk: heavy boots on an old wooden floor. Run and sprint: thrown out, made again (above) |
 | `mawshot` 0-6 | the Cinder Maw | each a musket in the open field for the crack and another gun close by for the powder, brought to one barrel |
 | `sevshot` 0-5 | Severance | six shots of one .44 black-powder gun, each with a bright dry crack in front; nothing below 160 Hz |
 | `gunpress` 0-5 | either gun let off against somebody or into the ground (the pair specials, `js/hero-chain.js`) | darker, pressed; the old shot was played at 66 to 74 % of its speed there, which was the descending bass at its worst |
@@ -56,6 +87,25 @@ How loud, as the ear weighs the loudest twentieth of a second, new against old i
 From contact to contact in the page: run 303 ms at 4.6 m/s, sprint 298.5 ms at 7.5 m/s. That is the animation's own (305 and 300 ms in `hero.json`): all he gains by sprinting is length of stride.
 
 Clips: `steps-{stone,boards}-{walk,run,sprint}-{old,new}`, `steps-*-walk-run-sprint-new`, `guns-{maw,severance,press}-new`, `guns-both-old`, `guns-fight-mix-{old,maw-new,severance-new}`, `guns-reload-{old,new}`, `guns-tail-{open-air,gallery,crypt}-new`.
+
+### The other grounds (Agent 178's order)
+
+Agent 178 ranked the ten weakest things a player often hears (2027-01-01): 1 sand (`step_drift`: brushed air, padded knocks), 2 paving and slabs (crackles like debris; hollow), 3 snow and deep snow (puffs of air, loose rattling), 4 wet stone (hollow, a squeak that comes back), then 5 `fight/wound0-1`, `more/wound0-2` (tearing; flat slap), 6 `shore/runner-step0-5` (wooden tapping), 7 `more/ui_look0-5` (electronic ticks), 8 `more/burn0-3` (clap and scatter), 9 `shore/runner-click0-2` (bubbling trill), 10 `hand/handslosh0-2` (hollow groan).
+
+The desert court, **held back** (`steps-sand`, `steps-paving`, `steps-slab`); the verdicts stand in the table above. The three lie side by side on one floor, so they should go in together. Sand is also the beach's.
+
+| set | takes | from |
+|---|---|---|
+| sand walk, run, sprint | 6+7, 7+4, 6+6 | one person on dry sand in one recording, at 370, 330 and 318 ms; behind each step a little sand from the same recording where the feet plough through it (walk 15, run 12, sprint 9 dB under the step) |
+| paving walk | 7+7 | 69 s of an even walk on a pavement, heel and sole apart |
+| paving run | 7+7 | trekking boots running on paving |
+| paving sprint | 6+6 | a man running on a pavement (305 ms), toned towards the paving run |
+| slab walk | 7+7 | a heavy slow walker in a street, heel, sole and toe |
+| slab run, sprint | 7+7, 6+6 | the same man running (308 and 279 ms), other passages, toned towards the slab walk |
+
+Takes after which something falls or crackles, or whose weight comes later than 45 ms after the first touch, rank last (`clean` in steps.py). Falls and rolls on these grounds use the run's takes (`beneath` in sound.js). The loudest twentieth of a second, new against old: sand 1 dB, paving 3 dB, slabs 5 dB lower.
+
+Clips: `steps-{sand,paving,slab}-{walk,run,sprint}-{old,new}`, `-takes` (each take by itself, 0.9 s apart), `steps-{sand,paving,slab}-walk-run-sprint-new`. Order in the `-takes` clips: a0 b0 a1 b1 ..; sand walk: a0 b0 a1 b1 a2 b2 a3 b3 b4 a5 b5 a6 b6; sand run: a0 a1 b1 a2 b2 a3 b3 a4 a5 b5 a6.
 
 ### The held-back sets
 
@@ -69,6 +119,8 @@ The `things-*` clips, by their numbers; what is not named is kept:
 | serpent | `tick_fire` 0-4 | little gunshots, wet pops |
 | cave drops | 0-9 | mouth clicks |
 | stalker, Beast, flyer | rattle 3; death 1; scream 5 | hollow knocks; explosive and oversized; a small bird |
+
+**In the game since** (the kept takes are enough, the bad ones are deleted): stalker rattles 0-2, the Beast's deaths (two: the third is now `die1`), flyer screams 0-4, the serpent's ice ticks, the Door's clap and brace. Still held: Mjolnir's blows, the Hand, the Door's pull, the fire ticks, the cave drops.
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
 

@@ -5,7 +5,7 @@ import {uniform,vec3,float,smoothstep,dot,abs,mix} from 'three/tsl';import {fram
 // pale: how much lighter the skin itself is; grey: how far its brown goes; edge: along the outline; fill: over all of it, most from above
 export const LIT={man:{pale:1.9,grey:.25,edge:.055,fill:.27}};
 // The wheel itself: where no lamp stood before it, it was a black disc with holes in it. Oak as black as soot and iron that was all metal, with nothing but the night to mirror: now worn oak and pitted iron (form.js)
-const WORN={wood:form({metal:0,lift:.76,pale:1.15,rough:.72,mottle:.60,cav:.70,edge:.022,fill:.25}),iron:form({metal:.5,lift:.82,pale:1,grey:.15,rough:.50,mottle:.55,cav:.55,edge:.085,fill:.20}),tyre:form({metal:.5,lift:.82,pale:1,grey:.15,rough:.48,mottle:.55,cav:.55,edge:.095,fill:.20}),cleat:form({metal:.6,lift:.85,pale:1,rough:.5,mottle:.4,cav:.5,edge:.07,fill:.18})};
+const WORN={wood:form({metal:0,lift:.80,pale:1.2,grey:-.7,rough:.72,mottle:.65,cav:.80,edge:.018,fill:.20}),iron:form({metal:.5,lift:.84,pale:.95,grey:.6,rough:.48,mottle:.60,cav:.65,edge:.12,fill:.13}),tyre:form({metal:.5,lift:.84,pale:.95,grey:.6,rough:.46,mottle:.60,cav:.65,edge:.13,fill:.13}),cleat:form({metal:.6,lift:.85,pale:1,grey:.4,rough:.5,mottle:.5,cav:.6,edge:.11,fill:.13})};
 const E=uniform(1);
 export const tune=()=>{E.value=1/Math.max(.05,frame.uExpo.value)};
 export const paint=n=>{if(WORN[n])return WORN[n];const L=LIT[n];return L&&(({al,em,N,Vw,PN,n3})=>{const l=dot(al,vec3(.3,.5,.2));al.assign(mix(al,vec3(l,l.mul(.97),l.mul(.92)),L.grey).mul(L.pale).min(.62));

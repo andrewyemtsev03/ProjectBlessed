@@ -2,9 +2,12 @@
 
 Why they were black: iron that is all metal only mirrors, and a large blade mirrors one dark patch; charred wood, mud and oak were painted nearly black; and the shaded side of a large thing got no light back from the lit ground. No normal was missing and no shadow was drawn as the body. The cure is `game/vista/gpu/form.js` (`form`, `shade`), looks only.
 
-- **Giant's Bone: done.** `gpu/bone-wear.js` (`plate`, `haft`): longsword and torch. Seen on the Court, the beach and the shrine by night. Dagger, Thorn-iron and hammer have their older treatment and were not looked at; the scythe belongs to the Harvester's job.
-- **Hanged Man's Hand: done.** `gpu/relic-arm.js` (`lies`, colours of mud and soaked foot). The night light was halved after the Court pictures were taken; by day that part is next to nothing.
-- **The large Broken Wheel: half done.** `gpu/foes/wheel-lit.js` (`WORN`). Two settings were seen: fill .34 was pale as plaster, fill .12-.15 still too dark. What stands there now (.18-.25) lies between them and HAS NOT BEEN SEEN.
+- **Giant's Bone**: `gpu/bone-wear.js`: longsword `plate`, torch `haft`, dagger `short`, Thorn-iron `thorn`, hammer `iron1`. The scythe belongs to the Harvester.
+- **Hanged Man's Hand**: `gpu/relic-arm.js` (`lies`).
+- **The large Broken Wheel**: `gpu/foes/wheel-lit.js` (`WORN`).
+- **His own small Thorn-iron blade and Widow's Hook**: `WARES` in `gpu/form.js`, by the name of the material; `gpu/material.js` `fromGLTF` puts it on whatever wears that material and has no `paint` of its own.
 
-Next: look at the wheel once, turn `fill`, `lift` and `edge` in `WORN` if needed, make `cutout-wheel-before-after.jpg`.
-`TEST_LIMIT=70 node tools/vista/look/cutout.mjs wheel <out> --place wheel --near 6 --at .3,1.5,2.5,3.5` (`--before <folder>` lays older files over the game; needs playwright-core, as the other scripts here).
+Walk through the weapons and relics of one place, one page load: `node tools/vista/look/walk.mjs <out> --place court|shore|sundial|dead --arms longsword,.. --bone dagger,.. --relics stomp,.. --at .12,.3` (relics in a run without `--bone`; in the sun arena relics do not go on this way). Needs playwright-core.
+
+- **The hero by day** (`hero`, `him` in `gpu/form.js`, by the names of his materials `hero_*` and his armour's `worn_*`): bounce from the sunlit ground and a rim toward the sun, both parts of the sun, so nothing by night. Same moment with and without it: `node tools/vista/look/hero-light.mjs <out> --place court|shore|sundial`, `--set 1.5,2` tries other strengths.
+- **The Hanged Hand's water in the sea** (`deeps` in `gpu/relic-flood.js`): the shore has no ground to ask for where the sea is deep, and the water broke off there in steps. It now thins out in tongues before that.
