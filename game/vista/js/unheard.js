@@ -4,14 +4,11 @@ export const HELD=new Set([
  'steps-sand',      // his steps, each ground by itself: snd/steps/<ground>/ in the place of step_drift .. (sound.js: STRIDES)
  'steps-tile-walk',     // or one gait of a ground. The tombs' own tiles; till then they have the steps on stone
  'steps-tile-run',
- 'steps-shards-run',    // the glassworks' heaps: the walk is in the game; till these are passed he runs and sprints there on the old sounds
- 'steps-shards-sprint',
- 'runner-feet',     // fight/shore/runner-step: made by tools/vista/sound/body/body.py
 ]);
 if(/[?&]unheard=1\b/.test(globalThis.location?.search||''))HELD.clear();
 export const held=n=>HELD.has(n);
 // a file's way from snd/ on, or the way to the one that was there before
-const WAS={'runner-feet':/^fight\/shore\/runner-step\d/};
+const WAS={};
 export function heard(way){for(const n in WAS)if(HELD.has(n)&&WAS[n].test(way))return way.replace(/([^/]+)$/,'heard/$1');return way}
 // the same for a sounds.json: the groups of a set that is held get the files they had ([]: there was no such group)
 const GROUPS={};
