@@ -22,7 +22,7 @@ export const MOVES={
  dual_rift:{by:1.7,weight:1.5,stop:.075,walk:[1,1],leap:{least:0,most:1.25,from:.07,to:.25,stand:1.0},thick:.34,trail:steel(.19,.37),shake:.42,bite:.95,dust:.30},
  dual_whirl:{by:1.2,stabs:[.37,.62,.86],last:1.45,weight:1.8,stop:.055,walk:[.9,.6],leap:{least:0,most:1.7,from:.30,to:.80,stand:1.05},round:true,whirls:true,thick:.36,trail:steel(.34,1.02),shake:.62,bite:1.1,dust:.45},
  dual_fall:{by:3.7,weight:3,stop:.13,walk:[.5,0],leap:{least:0,most:2.4,from:.27,to:.55,stand:1.15},falls:3.1,lifts:.5,thick:.40,trail:steel(.44,.62,{in:.70}),shake:1,bite:1.6,dust:1},
- dual_pins:{by:2.7,weight:1,stop:.05,walk:[1,1],leap:{least:0,most:1.15,from:.04,to:.205,stand:.74},thick:.30,trail:small(.165,.26,{arc:.05}),shake:.26,bite:.70,dust:.16},
+ dual_pins:{by:2.7,weight:1,stop:.05,walk:[1,1],leap:{least:0,most:1.15,from:.04,to:.205,stand:.74},thick:.30,trail:small(.165,.26,{arc:.10}),shake:.26,bite:.70,dust:.16},
  dual_rip:{by:2.7,weight:1,stop:.05,walk:[1,1],leap:{least:0,most:1.1,from:.04,to:.20,stand:.68},thick:.32,trail:small(.165,.30),shake:.26,bite:.70,dust:.16},
  dual_flurry:{by:.90,stabs:[.255,.33,.405,.48,.555,.63,.845],last:3.1,weight:.9,stop:.022,walk:[.5,.9],leap:{least:0,most:1.9,from:.10,to:.86,stand:.72,steps:[[0,0],[.10,0],[.25,.62],[.63,.72],[.75,.72],[.855,1]]},thick:.34,trail:small(.24,.94,{arc:.05}),shake:.50,bite:.55,dust:.12},
  dual_wings:{by:6,weight:2.2,stop:.11,walk:[.3,.9],leap:{least:2.8,most:6.0,from:.25,to:.56,stand:1.0,through:1.1},lane:{wide:1.05,ahead:1.45},lifts:-.42,trail:small(.25,.60,{arc:.13,in:2.4,out:.45,soft:.7}),shake:.75,bite:1,dust:.5},
