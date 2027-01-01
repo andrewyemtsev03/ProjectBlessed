@@ -1,0 +1,17 @@
+/* The town's own surfaces, from the painted tiles in art/: paving, ashlar (the walls of the bridge), iron (the lift), gorge (the cliff), relief (the bronze band of the lift).
+   node stuff.mjs            needs HERO_MODULES, as thin.mjs does
+   <name>.webp    colour, edges folded into each other over a hand's breadth so that it repeats
+   <name>_n.webp  how it leans, x to the right and y up, worked out from light and dark: dark is low (joints, cracks, holes)
+   <name>_p.webp  r: light lost in its depths, g: roughness, b: height (relief: b is where the bronze is) */
+import {createRequire} from 'node:module';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const sharp=createRequire(process.env.HERO_MODULES.replace(/[\/]?$/,'/')+'x.js')('sharp'),here=path.dirname(fileURLToPath(import.meta.url)),out=path.join(here,'../../../game/vista/assets/town/');
+// w,h: points. fold: points of each edge that are blended. up: how strongly it leans. fine, broad: how far light and dark are evened out before they count as height (points). rough: least and most
+const ALL={paving:{w:1024,h:1024,fold:20,up:5,fine:1,broad:26,rough:[.74,.95]},ashlar:{w:1024,h:1024,fold:24,up:7,fine:1.2,broad:40,rough:[.80,.97]},iron:{w:1024,h:1024,fold:60,up:2.2,fine:1,broad:60,rough:[.40,.74]},gorge:{w:1024,h:1024,fold:70,up:7,fine:1.3,broad:60,rough:[.82,.98]},relief:{w:2048,h:680,fold:26,foldY:0,up:9,fine:1.6,broad:90,rough:[.34,.72]}};
+const blur=(a,w,h,s)=>{/* three times a box: round enough, and it runs on over the edges */const r=Math.max(1,Math.round(s));let b=a;for(let t=0;t<2;t++)for(const along of [1,0]){const c=new Float32Array(w*h),n=along?w:h,m=along?h:w,at=along?(i,j)=>j*w+i:(i,j)=>i*w+j;for(let j=0;j<m;j++){let q=0;for(let i=-r;i<=r;i++)q+=b[at((i+n)%n,j)];for(let i=0;i<n;i++){c[at(i,j)]=q/(2*r+1);q+=b[at((i+r+1)%n,j)]-b[at((i-r+n)%n,j)]}}b=c}return b};
+await Promise.all(Object.entries(ALL).map(async([name,o])=>{const {w,h}=o,D=await sharp(path.join(here,'art',name+'.webp')).removeAlpha().resize(w,h,{fit:'fill'}).raw().toBuffer(),F=Float32Array.from(D);
+ for(const [n,m,at,f] of [[w,h,(i,j)=>j*w+i,o.fold],[h,w,(i,j)=>i*w+j,o.foldY??o.fold]])for(let j=0;j<m;j++)for(let i=0;i<f;i++){const a=at(i,j)*3,b=at(n-1-i,j)*3,k=.5*(1-i/f)**1.2;for(let c=0;c<3;c++){const x=F[a+c],y=F[b+c];F[a+c]=x*(1-k)+y*k;F[b+c]=y*(1-k)+x*k}}
+ const L=new Float32Array(w*h);for(let i=0;i<w*h;i++)L[i]=(F[i*3]*.3+F[i*3+1]*.59+F[i*3+2]*.11)/255;
+ const a=blur(L,w,h,o.fine),b=blur(L,w,h,o.broad),H=new Float32Array(w*h);for(let i=0;i<w*h;i++)H[i]=Math.tanh((a[i]-b[i]*.8)*4)/4;const soft=blur(H,w,h,7);
+ const N=Buffer.alloc(w*h*3),P=Buffer.alloc(w*h*3);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,gx=(H[y*w+(x+1)%w]-H[y*w+(x-1+w)%w])*o.up*2,gy=(H[((y+1)%h)*w+x]-H[((y-1+h)%h)*w+x])*o.up*2,l=Math.hypot(gx,gy,1);N[i*3]=127.5+127.5*-gx/l;N[i*3+1]=127.5+127.5*gy/l;N[i*3+2]=127.5+127.5/l;
+  const deep=Math.max(0,soft[i]-H[i]),t=Math.min(1,Math.max(0,H[i]*2+.5)),gold=Math.min(1,Math.max(0,((F[i*3]-F[i*3+2])/255-.10)*4));P[i*3]=255*Math.max(.25,1-deep*6);P[i*3+1]=255*(o.rough[1]+(o.rough[0]-o.rough[1])*t);P[i*3+2]=255*(name==='relief'?gold:t)}
+ const raw={raw:{width:w,height:h,channels:3}},put=(d,f,q)=>sharp(d,raw).webp({quality:q,smartSubsample:true}).toFile(out+name+f+'.webp');await Promise.all([put(Buffer.from(Uint8Array.from(F,v=>Math.min(255,Math.max(0,v)))),'',88),put(N,'_n',90),put(P,'_p',86)]);console.log(name)}));

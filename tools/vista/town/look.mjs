@@ -1,0 +1,6 @@
+/* One look at the town in the running game, from the game's eye. NODE_PATH-like: HERO_MODULES is not needed, playwright-core is (as for tools/vista/gpu/shot.mjs).
+   node look.mjs <folder> [x,z,yaw ...]    without places: where he begins, both gaps, the way into Shore Arm */
+import {open} from '../gpu/lib.mjs';import {mkdirSync} from 'node:fs';
+const [out,...at]=process.argv.slice(2),P=at.length?at:['5.9,-6.5,-0.733','8.6,7.2,1.0','-8.4,-7.6,-2.4','-15.4,17,-0.733'];mkdirSync(out,{recursive:true});const t=Date.now(),x=await open({limit:90,page:'gpu-fight.html',query:'place=town',size:process.env.SIZE||'1920x1080',wait:70000,max:20,clock:true});
+try{const {p}=x;console.log('ready after',((Date.now()-t)/1000).toFixed(1),'s');await p.waitForFunction(()=>window.FIGHT?.ready,null,{timeout:15000});let i=0;for(const s of P){const [X,Z,Y]=s.split(',').map(Number);await p.evaluate(([X,Z,Y])=>{const s=VISTA.world.subject;s.p.x=X;s.p.z=Z;s.yaw=Y;if(FIGHT.face!==undefined)FIGHT.face=Y},[X,Z,Y]);await p.waitForTimeout(3500);process.emit('director:test-active');await p.screenshot({path:`${out}/${i++}.png`})}
+ console.log(await p.evaluate(()=>JSON.stringify({p:VISTA.world.subject.p,tri:VISTA.world.shadows.drawn,drawn:VISTA.drawn})))}catch(e){console.log('FAILED',e.message.slice(0,900))}finally{await x.end()}

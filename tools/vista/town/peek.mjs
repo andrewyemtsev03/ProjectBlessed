@@ -1,0 +1,7 @@
+// What a raw sculpt looks like from +x, +z and above, without a renderer: HERO_MODULES=.. node peek.mjs out.jpg <raw folder> name name ..
+import '../hero/modules.mjs';import path from 'node:path';const {NodeIO}=await import('@gltf-transform/core'),{default:sharp}=await import('sharp');
+const [,,out,raw,...names]=process.argv,S=360,C=[];
+for(const [r,n] of names.entries()){const D=path.join(raw,n),p=(await new NodeIO().read(path.join(D,'shape.glb'))).getRoot().listMeshes()[0].listPrimitives()[0],P=p.getAttribute('POSITION').getArray(),U=p.getAttribute('TEXCOORD_0').getArray(),W=1024,b=await sharp(path.join(D,'base.jpeg'),{limitInputPixels:false}).removeAlpha().resize(W,W).raw().toBuffer();
+ const V=[(x,y,z)=>[-z,y,x],(x,y,z)=>[x,y,z],(x,y,z)=>[x,-z,y]];for(const [c,f] of V.entries()){const o=Buffer.alloc(S*S*3,40),Z=new Float32Array(S*S).fill(-9);for(let i=0;i<P.length/3;i++){const [u,v,d]=f(P[i*3],P[i*3+1],P[i*3+2]),X=Math.round((u/1.04+.5)*S),Y=Math.round((.5-v/1.04)*S);if(X<0||Y<0||X>=S-1||Y>=S-1)continue;const t=(Math.min(W-1,U[i*2+1]*W|0)*W+Math.min(W-1,U[i*2]*W|0))*3;for(const q of [0,1,S,S+1]){const k=Y*S+X+q;if(d>Z[k]){Z[k]=d;o[k*3]=b[t];o[k*3+1]=b[t+1];o[k*3+2]=b[t+2]}}}
+  C.push({input:await sharp(o,{raw:{width:S,height:S,channels:3}}).png().toBuffer(),left:(r%3*3+c)*S,top:Math.floor(r/3)*S})}}
+await sharp({create:{width:9*S,height:Math.ceil(names.length/3)*S,channels:3,background:'#222'}}).composite(C).jpeg({quality:80}).toFile(out)
