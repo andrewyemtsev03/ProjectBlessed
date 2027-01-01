@@ -15,7 +15,39 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 4, glass, oak and straw per weapon; more horn and hide | heard, culled ("Verdict on the sixth batch" below). Made anew and kept: the torch on glass and oak, `thornglass`. `sword-horn9-12` softened and switched on, `crowhit4`, `5` with quieter snaps: both kept |
 | 4, roll, equipment, swings, the Hook's chain, the weight of a step | heard, culled ("Verdict on the seventh batch" below): 110 of 121 kept. `hook/taut` made anew and kept |
 | 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). |
-| 5, the things: the Hand, cave drops, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the relics; the Beast's deaths, the flyers' low cries | built, held back by `js/unheard.js` ("The things" below), waits for her ear |
+| 5, the things: the Hand, cave drops, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the relics; the Beast's deaths, the flyers' low cries | heard ("Footsteps, guns and the held-back sets" below): six sets in the game, the rest partly to be made anew |
+| footsteps; gun shots | both to be made anew (below) |
+
+## Footsteps, guns and the held-back sets (Astra again, 2027-01-01, after the owner played)
+
+The owner: "Footsteps sound horrible and gun shots dont sound too great." Astra listened as a player would (twenty seconds of walking, running, sprinting; guns between sword blows) and took back what she had approved of both before. New recordings stay out of the game until she has said KEEP.
+
+**In the game now** (she has heard both changes): the weight that lay under every dry step is gone, and all dry steps and the boot's leather lie 6 dB lower (`KIND` in `js/sound.js`). Steps in shallow water are good: untouched, and the model for the rest. Switched on, heard and kept: Mjolnir's spin 0-4 and catch 0-3, Giant's Bone growing, Ember Step, Stagger Ring, Still Heart's breath, the wheel's `dig0`.
+
+Steps, what is wrong, worst first: every contact too emphatic, as if he struck the ground with something he carries; the same padded knock on every ground (gone); run and sprint alike, 305 and 300 ms from contact to contact though he is 63 % faster; abrupt attacks; no left and right boot. More takes of the same kind do not help: new ones come from continuous passages of one person in heavy boots, walk, run and sprint apart, with the movement round each contact left in.
+
+| ground | she hears | wanted |
+|---|---|---|
+| stone (worst) | a wet slap and a hard crack, "meat on a table"; wet stone a hollow knock | dry uneven flagstones: heel, sole, slight grit |
+| boards | hammering a hollow box, far too loud | a thick supported oak floor that gives now and then |
+| sand | an airy hiss, a padded slap, a brushed microphone | boots sinking in dry beach sand, grains thrown by the toe |
+| snow | a sneeze; a rattle that comes back in deep snow | packed snow pressed together, a softer collapse under it |
+| dirt | the best texture | hard-packed earth, sparse grit |
+| painted stone, tile, paving, brick, rubble | the same faults | as stone, each its own |
+| bone, glass | too explosive for plain walking | less |
+
+Guns: `fight/weapon/pistol0-2` serve the pistol, the Cinder Maw and Severance alike: "an explosion followed by a descending cloud of bass", a cannon or a spell. Wanted: a voice for each, six or more whole black-powder shots, a violent crack first, less mass below, the ragged tear of powder and gas, a quick decay, a tail that answers the place; not louder. `mawbreak`, `mawfeed`, `pistolset`: iron under spring tension, a breech that opens, a charge seated, a positive closure.
+
+The `things-*` clips, by their numbers; what is not named is kept:
+
+| set | redo | why |
+|---|---|---|
+| Mjolnir's blows | hide 0-4; wood 1, 2, 4; glass 2; plain iron 0-3 | a padded ball; a hollow toy; a pitched clink; lost its iron |
+| the Hanged Hand | `handbreaks` 0-5, `handlets` 0-5 | cartoon bubbles; comic suction and pops |
+| the Door | pull 0-2 | a motor revving |
+| serpent | `tick_fire` 0-4 | little gunshots, wet pops |
+| cave drops | 0-9 | mouth clicks |
+| stalker, Beast, flyer | rattle 3; death 1; scream 5 | hollow knocks; explosive and oversized; a small bird |
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
 
@@ -204,9 +236,9 @@ Her word on the old ones: "a fist striking a bag; the sword lacks penetration an
 
 The pushed cut of `sword-flesh`, by take (the other sets begin further on in the same row): 0, 5 `fs_752214`; 1, 4, 8 `fs_760374`; 2, 7 `fs_594781`; 3 `fs_737310`; 6, 9 `fs_737308`. The pull of `out`: 2 `fs_411742`; 4 `fs_635049`; 5 `fs_637641`; the others `fs_635045`. The rip of `hide`: 0-7 `fs_411683`, 8, 9 `fs_704771` (Thorn-iron: 5, 6). What made what, file by file: `tools/vista/sound/real/used.json`.
 
-### The things (built 2027-01-01, nobody has listened yet)
+### The things (built 2027-01-01)
 
-**Held back.** None of these plays in the game yet: `js/unheard.js` names the 14 sets, and the sounds from before play in their place (beside the new ones, in `heard/`). When Astra has approved a set, take its name out of `HELD`; single takes are thrown out as always, in `LIST` of `real.py`. To hear all of them in the page: `&unheard=1`.
+**Held back:** the sets named in `HELD` in `js/unheard.js`; the sounds from before play in their place (beside the new ones, in `heard/`). When Astra has approved a set, take its name out. To hear them in the page: `&unheard=1`. Her verdicts: "Footsteps, guns and the held-back sets" above.
 
 Clips: `things-*` in the media folder. Before/after where there was a sound before. Every take is CC0, recipes in `tools/vista/sound/real/real.py`, sources in the README of each folder, the sounds they replaced in `old/`.
 
