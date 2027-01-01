@@ -5,11 +5,13 @@
 @bind var hc:texture_2d<f32>;
 @bind var hn:texture_2d<f32>;
 @bind var g2:texture_2d<f32>;
+@bind var g3:texture_2d<f32>;
 @bind var tPrev:texture_2d<f32>;
 @bind var oC:texture_storage_2d<rgba16float,write>;// light, 1/probability
 @bind var oR:texture_storage_2d<rgba16float,write>;// direction, length of the way, roughness
 override THIN:f32=0.;// a film that throws back less than this share of what it mirrors gets no ray: the soft light in the room stands in, as for rough things (pipeline.js, spare)
 override EVERY:i32=0;// where that soft light is not what the film would show (the crypt's rocks lie under the open sky): it does get its ray, in one of so many pixels, 2 or 4, in turns, and the neighbours stand in
+fn isHis(px:vec2i)->bool{let m=vec2i(F.uRes)-1;for(var i=0;i<4;i++){if(textureLoad(g3,min(px*2+vec2i(i&1,i>>1),m),0).w>=5.5){return true;}}return false;}// he (8), or what he holds (6)
 fn vndf(V:vec3f,a:f32,u:vec2f)->vec3f{let Vh=normalize(vec3f(a*V.x,a*V.y,V.z));let ph=6.2831853*u.x;let z=(1.-u.y)*(1.+Vh.z)-Vh.z;let s=sqrt(sat(1.-z*z));let c=vec3f(s*cos(ph),s*sin(ph),z)+Vh;return normalize(vec3f(a*c.x,a*c.y,max(c.z,1e-4)));}/* Dupuy, Benyoub 2023 */
 @compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let px=vec2i(id.xy);if(any(vec2f(px)>=F.uHalf)){return;}let z=textureLoad(hz,px,0).r;let s=textureLoad(hc,px,0);
  if(z>9e3||s.z>.52||s.w<.04){textureStore(oC,px,vec4f(0.));textureStore(oR,px,vec4f(0.,0.,0.,1.));return;}
@@ -25,5 +27,5 @@ fn vndf(V:vec3f,a:f32,u:vec2f)->vec3f{let Vh=normalize(vec3f(a*V.x,a*V.y,V.z));l
  if(!hit){/* the screen does not know: ask the stone. Where the mirror is blurred anyway, every other frame, and the neighbours stand in. What lies farther than 11 metres is night, and a mirror rougher than .3 shows no shapes: the light in the room will do */if(s.z>.06&&((px.x+px.y+i32(F.uFrame))&1)==1){textureStore(oC,px,vec4f(0.));textureStore(oR,px,vec4f(0.,0.,0.,s.z));return;}
   if(F.uQ2.w>.5&&s.z<.30){let h=trace(P+G*.02+R*.02,R,11.,false);if(h.i<0){c=sky(R);t=30.;}else{t=h.t;let q=P+G*.02+R*(.02+t);let w=F.uVPn*vec4f(q,1.);let e=uvOf(w);/* seen in the last picture after all? */let y=textureLoad(hz,vec2i(e*F.uHalf),0).r;c=radiance(h,P+G*.02+R*.02,R);
    if(w.w>0.&&all(e>vec2f(.01))&&all(e<vec2f(.99))&&abs(y-w.w)<.05+w.w*.006&&F.uCut<.5){let sn=octD(textureLoad(hn,vec2i(e*F.uHalf),0).xy);if(dot(sn,R)<.1){let vv=textureLoad(g2,vec2i(e*F.uRes),0).xy;c=textureSampleLevel(tPrev,sCla,e-vv,0.).rgb;}}}}
-  else{c=bounce(P,R,V).rgb;t=2.;}}
+  else{c=bounceAt(P,R,V,isHis(px)).rgb;t=2.;}}
  c*=min(1.,14./max(luma(c),1e-4));textureStore(oC,px,ok4(vec4f(c,1./pdf)));textureStore(oR,px,vec4f(octE(R),min(t,60.),s.z));}

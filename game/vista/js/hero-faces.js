@@ -36,6 +36,7 @@ export function faces(F,A){if(new URLSearchParams(globalThis.location?.search||'
  const now=dt=>{if(S.fresh){S.fresh=false;reads()}return S.sees};
  /* THE MOVES THAT KEEP THE WAY THEY BEGAN, and from when to when. Everything else goes with the cursor all through */
  const locked=s=>{const t=F.st,W=F.combo?.chain?.MOVES?.[s.chain],l=W?.leap,K=A?.hook;
+  if(s.spins?.())return'he goes round with it';/* unique/twinblade.js: the spin turns him itself */
   if(s.own)return'out of a roll';/* hero-moves.js: as they were */
   if(s.how==='giant')return t>=s.hit?'the giant\'s blow is down':'';
   if(s.air&&t>=s.air[0]&&t<(W?.falls?s.flow:s.lands))return'in the air';

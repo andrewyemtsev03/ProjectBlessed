@@ -1,6 +1,6 @@
 # The open world: the layout
 
-One seamless continent, about 6 km across, with the town in its middle. One life. Five roads lead to five pinnacle bosses. Each has a key that is never lost again, and five keys open the Sixth Gate in the town. This folder is the plan, not the game: nothing in `game/` uses it yet. All names, and all creatures and places that are not built, are proposals.
+One seamless continent of five sections, one for each key, and a small home ring with the town in the middle where they meet. One life. Five roads lead to five pinnacle bosses. Each has a key that is never lost again, and five keys open the Sixth Gate in the town. This folder is the plan, not the game: nothing in `game/` uses it yet. All names, and all creatures and places that are not built, are proposals.
 
 | File | What it is |
 |---|---|
@@ -14,19 +14,41 @@ One seamless continent, about 6 km across, with the town in its middle. One life
 
 The owner, 2 Jan 2027: "I want the open world to have 5 pinnacle bosses, each pinnacle boss drops a key. If you collect all 5 keys then you can unlock the ultimate challenge in your town … Also I want a bunch of dungeons scattered throughout the map and each successful dungeon completion unlocks something that stays with you for all runs."
 
-### Five journeys
+### Five sections, one key each
 
-The built bosses stand on the way. The pinnacle waits behind them, in a lair of its own.
+The owner, 2 Jan 2027: "I think we need 5 distinct sections for 5 keys. Yes there could be different areas inside the section." So there is nothing else: every piece of ground belongs to one of the five or to the home ring.
 
-| Region | Road | On the way | Lair | Distance |
-|---|---|---|---|---|
-| **The First Green**, south-west | the Carved Road | the Carvers' Deep, Club-tail, **the Tyrant** | The Masters' Garden, behind the shut temple gate on the beach | 3151 m |
-| **Rainward**, west | the City Road | Bellwraith, Our Lady, **the Last Door** | The Long Mole, the end of the walled-off harbour | 3914 m |
-| **The Long Gold**, east | the Harvest Road | Scythecrows, **the Serpent** | The Brink, the white cape behind the Burning Field | 3341 m |
-| **The Hourless Sand**, south-east | the Caravan Road | the Broken Wheels, **the Sting-Tailed Beast** | The Bowl, a round hollow in the last dunes | 4038 m |
-| **The High White**, north | the Valley Road | the Frozen Dead, the Lamplighter | The Glacier's Mouth, an ice cave | 2954 m |
+| Section | Its landform | Areas inside it | Road, and the built boss on it | Where the key is | On foot |
+|---|---|---|---|---|---|
+| **The First Green**, south-west | The Hollow Sea: a round sea held inside the land, an island in it | jungle, Kettle Hills, Slow Water delta | Carved Road; the Tyrant | The Masters' Garden, on the island | 3151 m |
+| **The Hourless Sand**, south-east | The Red Step, a wall of red cliffs; behind it dunes, and a spit that curls into the sea | Caravan Plain, Red Clefts, dunes | Caravan Road; the Broken Wheels, the Sting-Tailed Beast | The Bowl, at the very tip of the spit | 5272 m |
+| **The Long Gold**, east | A plateau with cliffs that runs out into the White Blade, a chalk headland with pillars in the sea | wheat, Silver Grass | Harvest Road; the Serpent | The Brink, at the tip of the Blade | 3573 m |
+| **The High White**, north | The White Crown: a ring of peaks full of ice, open only toward the town, where the Ice Tongue hangs out | larches, Lamp Slopes, ice | Valley Road; the Lamplighter | The Glacier's Mouth, at the back of the ring under the highest peak | 2587 m |
+| **Rainward**, west | A drowned estuary: three city islands on causeways, and a breakwater far out into the storm | city, Rain Moor | City Road; Bellwraith, Our Lady, the Last Door | The Long Mole, at the end of the breakwater | 3827 m |
 
-Each lair has one sign over it that is seen from the town wall. The island is larger toward the north than before, to hold the Garden; the built beach is unchanged. The Burning Field and the Sundial are back where they stood at first.
+**The Home Ring** is 1.2 km² of green fields closed by the Ring Wood, with five gaps for five roads.
+
+**The size now:** 21.7 km² of land instead of 27.0, 6.7 x 5.8 km from tip to tip. Most of the width is the breakwater in the west and the headland in the east; the body is about 5 km.
+
+### Why two quarters were interesting and the rest was not
+
+1. The south-west and south-east had one landform each that the eye reads as a shape (a sea inside the land, a red wall, a curling spit), the other three were even fields of one colour.
+2. Their goal lay where the eye goes anyway; the others had it at a far edge that looked like every other edge.
+3. Their colour changed at a line one can see; elsewhere one land faded into the next, and some lands (Thornheath, Pale Reach, the strip south of the town) had no key and no job.
+
+So now each section has one landform, its key at the point of that landform, and a border one can see.
+
+### Borders, and the ways across
+
+| Between | The border is | The way across |
+|---|---|---|
+| North and east | a mountain wall, the East Arm and its spur | The Whistling Notch, 1178 m; under it the Miners' Stair |
+| East and south-east | the Blackthorn, then the cliff down to the Red Bay | The Mill Track through the Thorn Gate, 1115 m |
+| South-east and south-west | the Meltwater and its delta | The Delta Walk over the Flat Ferry, 2321 m |
+| South-west and west | the Seam, a river cold on one side and steaming on the other | The Steam Stair, 1172 m |
+| West and north | a mountain wall, the Larch Ridge and the Long Spine | The Cliff Road round the end of the mountains, 1645 m |
+
+**Climate.** The ring works: snow lies between cold moor and pale grass, sand between dry plain and the sea. Snow and sand are more than 2 km apart. Two pairs need help and get it from their border: wheat and red plain meet along the Blackthorn, jungle and rain city along the warm Kettle Hills.
 
 ### Three sets of pinnacles to pick from
 
@@ -86,7 +108,7 @@ Fourteen, each with a mouth, rooms and an end. No journey needs one, except the 
 | The Miners' Stair | Long Gold | 3 | The lamps went out from the far end first | short cut: the Wind Door |
 | The Quiet Barrow | Long Gold | 4 | Buried with its tolls | start: a plain gun |
 | The Flour Cellars | Hourless Sand | 3 | Dust that burns, and a millstone that still turns | find: the Chaos Harvester |
-| The Sunken Ferry | Hourless Sand | 4 | Air in the corners; the floor is a wall | short cut: the Ferryman's Raft |
+| The Sunken Ferry | Rainward | 4 | Air in the corners; the floor is a wall | short cut: the Ferryman's Raft |
 | The Blue Cistern | Hourless Sand | 5 | The only shade in the desert, and it is taken | tree: the constellation Still Water |
 | The Hanging Village | High White | 4 | The best loot hangs the lowest | short cut: the Bolted Way |
 | The Ice Ship | High White | 5 | It carried something cold, on purpose | find: the Still Heart |
@@ -107,21 +129,23 @@ Decided by the owner, 2 Jan 2027: "Keys stay forever".
 
 ### How long is a life?
 
-Running there takes 11 to 15 minutes, without a fight. With the fights we guess 33 to 50 minutes for a journey; nobody has played one yet. All five in one life would be a guess of 3.4 to 4.6 hours, and nobody has to. He can stop at every refuge.
+Running there takes 9 to 19 minutes, without a fight; the snow is nearest, the spit farthest. With the fights we guess 31 to 54 minutes for a journey; nobody has played one yet. All five in one life would be a guess of 3.5 to 4.7 hours, and nobody has to. He can stop at every refuge.
 
 **Nothing forces an order.** Every pinnacle can be reached without a key or a finished dungeon from elsewhere. A sensible player learns in the two home dungeons, then takes the First Green or Rainward, then north and east, and the sand last.
 
 ### What was cut
 
-133 places became 74. Each that is left has a `role`: pinnacle, boss, way, refuge, sight or dungeon. Gone are the moor and the western capes, eight streets of Rainward, the far snow, the northern canyon, the outer dunes, the ocean side of the jungle, and fillers near the town. `cut` in the file, and "Regions" on the map, name every one and say why. Their ground remains, as wild country without places. Five proposed bosses went too (Hoar Ram, Char Bull, Anchor Man, Butcher, Sailback).
+From the continent itself: the Thornheath with the whole north-western cape, two thirds of the Pale Reach, the Bare Shoulders, the far snow west of the fjord, and the strip south of the town as a land of its own. What was left of them has a job: the moor is the wet road from the rain to the snow, the pale grass is the high end of the gold, the south of the old fields is the red Caravan Plain.
 
-New bodies to make: four for the packs and dungeons (boar, wolf, digger, giant man), and five pinnacles, whichever set he picks. In set C the Serpent's heads are built already. 17 more creatures need only a new coat, among them the Blessed. 16 exist.
+Of 133 places 77 stand. `cut` in the file, and "Sections" on the map, name the others and say why.
+
+New bodies to make: four for the packs and dungeons (boar, wolf, digger, giant man), and five pinnacles, whichever set he picks. 17 more creatures need only a new coat, 16 exist.
 
 ## Why the land looks as it does
 
-Everything follows from one fold, the Long Spine. West of it, it rains, and the Weirwater has drowned half of Rainward. On it lies snow; under the ice of Glass Tarn begins the Meltwater, which runs past the town and ends in the Slow Water. The town stands at its lowest dry bridge. East of it no rain arrives, and each country is one step drier than the last, down to the sand. In the south-west lies a line of old fire: the Hollow Sea is a drowned crater, and the ground of the Kettle Hills is still warm. That is why there is a jungle next to a cold city.
+One fold, the Long Spine, catches the rain: the west drowned, the east dried out. Ice turned on one place in the north for ten thousand years and hollowed out the White Crown. From under its tongue comes the Meltwater, runs past the town and ends in the delta. In the south-west lies a line of old fire: the Hollow Sea is a drowned crater, and the ground of the Kettle Hills is still warm.
 
-The twelve `lands` are still there, but only as ground and climate. What counts for the player are the `regions`; each of the 47 countries (`subareas`) belongs to one.
+`regions` are the five sections and home, `lands` the areas inside them (each says its `region`), `subareas` the countries inside an area, `borders` the lines between the sections, `links` the ways across.
 
 **Under the Hollow Sea** two dungeons meet below the Unfinished Beast and come up at both ends of the island (the owner's decision). The fair way is the Carvers' Deep, from the refuge to the arrival cove. The hard one is the Black Breath, from the western mangroves. The Lamp Stone in the sea cave opens only from the beach. The built place needs a flooded stair behind the cove and a slab at the back of the cave.
 
@@ -129,19 +153,24 @@ The twelve `lands` are still there, but only as ground and climate. What counts 
 
 The check enforces all of these.
 
+**Sections**
+- Five sections and the home ring, nothing else. Every area names its section, and no ground lies outside one. Two to four areas each, one at home. Home is 1.5 km² at most, and no section is more than about three times as large as another.
+- Each border runs between its two sections and says what it is made of. Each section has one way across to each of its two neighbours, away from the town, and at least a fifth shorter than going by the town.
+- Each section says its landform. Ground without a place is `wild` and must say why it is there.
+
 **Keys**
 - Five regions with a lair, five roads, five town gates, five keys, one to one.
 - Three sets, each with a pinnacle for every lair: what it is, how it fights, key, sign, what changes afterwards. None is a boss that is built, none stands in two sets, none needs more room than its lair has, and the one on the island is a dinosaur.
 - The lair lies at the far end of its region: everything else in it, dungeons too, is nearer on foot. It is danger 5.
 - Along a journey the distance grows and the danger does not fall, and the way really leads through the gates it names. No journey needs a short cut.
 - Every sign of a pinnacle is seen from somewhere, and no hill hides it.
-- Two or three dungeons in each region, one or two at home. Each has an entrance, rooms, an end and an unlock from the menu. A short cut or refuge it unlocks must exist and agree.
+- Two to four dungeons in each region, one or two at home. Each has an entrance, rooms, an end and an unlock from the menu. A short cut or refuge it unlocks must exist and agree.
 - Every place has a `role`. A country without places is called `wild`.
 
 **Ground**
 - Two lands that touch differ by one step of `climate` at most; snow stays 600 m from canyon and sand.
 - Every river runs downhill and arrives. Roads and tracks stay dry and are not too steep (`grades`).
-- A way goes through a crest, a cliff, a wall or the Blackthorn only where a named gate stands.
+- A way goes through a crest, a cliff, a dune or the Blackthorn only where a named gate stands.
 - Places do not overlap, stand in water or in the wrong land.
 
 **One life**
@@ -156,7 +185,7 @@ The check enforces all of these.
 
 ## Build order
 
-Nine steps (`build_order`). One journey, one key, one step: 1 the first slice, town to Tyrant, with the Sixth Gate standing in the square; 2 the first pinnacle behind the temple gate, and the rest of the First Green; 3 home; 4 Rainward; 5 the Long Gold; 6 the Hourless Sand; 7 the High White; 8 the Sixth Gate; 9 the wild edges, rough ground only.
+Nine steps (`build_order`): 1 the first slice, town to Tyrant, with the Sixth Gate standing in the square; 2 the first pinnacle, and the rest of the First Green with the delta; 3 the rest of the home ring; 4 Rainward; 5 the Long Gold; 6 the Hourless Sand; 7 the High White; 8 the Sixth Gate; 9 two pieces of view without places, the Throat and the Green Cape.
 
 ## Editing
 
@@ -165,6 +194,7 @@ Metres. `[0, 0]` is the middle of the town, `+x` east, `+z` south (north is `-z`
 - **Move a place:** change its `at`. Roads and tracks that name it in their points (`"larch"`, or `{"zone": "hedge", "at": [-60, 215]}` counted from its middle) follow by themselves. Regions, distances and journeys are worked out from where it stands. A dungeon that meets another names the meeting place in `meets` and among its points. Then run the check; it tells which numbers to correct (`numbers`, `worth`, `without`).
 - **Heights:** `spots` are spot heights `[x, z, metres]`; the ground runs softly between them. `ranges`, `peaks` and `scarps` stand on it, `coast`, `lakes` and `rivers` cut into it. A river point is `[x, z, height, steepness of the banks]`.
 - **What grows where:** `covers` are painted areas over a land; the later one wins. The same holds for `lands`.
+- **Moving a border:** the lands on both sides and the entry in `borders` share the same points; change all three. `hard: true` means the outline is drawn straight from point to point.
 - **Built places** keep their true size and are not turned: they stand as they are lit today.
 - Spurs of mountains, single trees, roofs and furrows on the map are drawing. They are the same at the same place every time, and no fact about the world. The mountain spurs do count in the heights.
 - Not reckoned: fights, climbing (a metre uphill counts like any other), forests, and how far the game's camera really looks.
@@ -173,7 +203,7 @@ The address of the page can hold a view: `#zone=shore`, `#to=sundial`, `#tab=lan
 
 ## Open decisions for the owner
 
-1. **Which set of pinnacles: A, B or C, or a mix by region?** Our advice: A.
+1. **Which set of pinnacles: A, B or C, or a mix by region?** Parked by the owner. Nothing on the map depends on it.
 2. **How can a pinnacle be fought again?** A: when he asks for it at its lock (our advice). B: it is back in every life, without a key.
 3. **The ultimate challenge:** is the Sixth Gate right, and is it himself who waits behind it?
 4. **The unlocks:** which kinds from the menu does he want, and is anything in the table wrong? May a relic or unique be missing from the world until its dungeon is finished?

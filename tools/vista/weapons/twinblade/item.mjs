@@ -1,0 +1,9 @@
+// The approved paintings cut from their dark backdrop, for tools/vista/ui/items.mjs:   node tools/vista/weapons/twinblade/item.mjs <painting.png> <out.png>
+// The backdrop is what hangs together with the picture's edge and is nearly black; sparks and dust in it go, as they are small. The edge of the cut is soft by a pixel or two
+import {createRequire} from 'node:module';const sharp=createRequire(new URL('../../relics/x.js',import.meta.url))('sharp'),[,,from,to]=process.argv,W=1200;
+const img=sharp(from).resize(W).removeAlpha(),{data:d,info:{height:H}}=await img.clone().raw().toBuffer({resolveWithObject:true}),b=await img.clone().blur(1.1).raw().toBuffer(),N=W*H,lum=k=>Math.max(b[k*3],b[k*3+1],b[k*3+2]),T=+process.env.T||30;
+const out=new Uint8Array(N),q=[];for(let x=0;x<W;x++)q.push(x,(H-1)*W+x);for(let y=0;y<H;y++)q.push(y*W,y*W+W-1);for(const k of q)out[k]=1;for(let i=0;i<q.length;i++){const k=q[i],x=k%W;for(const j of [x?k-1:-1,x<W-1?k+1:-1,k-W,k+W])if(j>=0&&j<N&&!out[j]&&lum(j)<T){out[j]=1;q.push(j)}}
+// only the largest piece stays
+const id=new Int32Array(N).fill(-1),size=[];for(let s=0;s<N;s++){if(out[s]||id[s]>=0)continue;const n=size.length,L=[s];id[s]=n;for(let i=0;i<L.length;i++){const k=L[i],x=k%W;for(const j of [x?k-1:-1,x<W-1?k+1:-1,k-W,k+W])if(j>=0&&j<N&&!out[j]&&id[j]<0){id[j]=n;L.push(j)}}size.push(L.length)}
+const best=size.indexOf(Math.max(...size)),m=Buffer.alloc(N);for(let k=0;k<N;k++)m[k]=id[k]===best?255:0;const a=await sharp(m,{raw:{width:W,height:H,channels:1}}).blur(.8).toColourspace('b-w').raw().toBuffer(),o=Buffer.alloc(N*4);for(let k=0;k<N;k++){o[k*4]=d[k*3];o[k*4+1]=d[k*3+1];o[k*4+2]=d[k*3+2];o[k*4+3]=Math.max(0,Math.min(255,(a[k]-70)*1.5))}
+await sharp(o,{raw:{width:W,height:H,channels:4}}).png().toFile(to);console.log(to,size.length,'pieces, kept',size[best]);
