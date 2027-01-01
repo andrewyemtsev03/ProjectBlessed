@@ -85,6 +85,11 @@ export const PIECES={
  raft_hull:{...WOOD,want:20000,err:.0024,size:3072,to:(x,y,z)=>[x*8.16,(y+.077)*13.2-.14,z*11.0]},
  // the brook's four stones out of one sculpt: the water stands at nought, the top, laid level, is .22 over it. [lowest and highest x, z of the stone | its top as it lies askew: along x, along z, height | how much broader]
  ...Object.fromEntries(Object.entries({a:[-.446,-.186,-.226,.062,.0947,.1199,.0895,1],b:[-.194,.14,-.49,-.148,.1897,.1209,.1126,1],c:[-.062,.222,.169,.49,.1255,.0631,.0893,1],d:[.272,.446,-.137,.25,.078,.0529,.0826,1.4]}).map(([k,[x0,x1,z0,z1,u,v,h,b]])=>{const X=(x0+x1)/2,Z=(z0+z1)/2,e=.02;return['step_stone'+(k==='a'?'':'_'+k),{raw:'stepping_stones',want:2400,err:.004,size:1024,tint:[1,1,1],drop:(x,y,z)=>!STONE[k](x,z),to:(x,y,z)=>[-(z-Z)*4,.22+(y-h-u*(x-X)-v*(z-Z))*4,(x-X)*4*b]}]})),
+ // --- two houses, seen with their roofs on: what counts lies open in front of them, on the side of +z
+ // the middle of its dome at nought; the floor of its court, .20 high, from the door to z 7.6. Sunk .17 into the ground
+ warm_room:{want:26000,err:.0026,size:4096,tint:[1,1,1],to:(x,y,z)=>[-z*12,(y+.287)*11.6-.17,(x+.15)*12]},
+ // pressed together from front to back, its floor laid level, the foot of the ladder drawn out so that it leans
+ stilt_house:{want:52000,err:.007,size:4096,tint:[1,1,1],flags:['Prune'],to:(x,y,z)=>{const Y=(y-.017*x+.254)*11.9-.10;/* all feet reach the ground */return[-z*12.6,Y<1.2?1.2-(1.2-Y)*1.25:Y,(x<.375?x*8.6:3.225+(x-.375)*15.5)+.5]}},
  // not a model of its own: the stem plants.mjs takes apart. 2.9 m high
  'fern-trunk':{want:7000,err:.03,flags:['Prune'],size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*2.956,(y+.491)*2.956,x*2.956]}};
 PIECES['rim-wave']=round('road_wall_wave',[0,2,3,7,8,11,12,14]);PIECES['rim-broken']=round('road_wall_broken',[1,5,10]);PIECES['rim-wave'].raw='road_wall_wave';PIECES['rim-broken'].raw='road_wall_broken';

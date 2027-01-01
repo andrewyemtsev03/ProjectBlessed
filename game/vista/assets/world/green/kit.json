@@ -1,5 +1,5 @@
 {
- "about": "The kit of the First Green. Metres, Y up, origin on the ground in the middle of the foot; whatever lies below 0 goes into the ground. size: x y z above the ground. radius: footprint. crown: how far leaves reach. No beasts on anything: the mainland has none. Written by tools/vista/green/kit.mjs",
+ "about": "The kit of the First Green. Metres, Y up, origin on the ground in the middle of the foot; whatever lies below 0 goes into the ground. size: x y z above the ground. radius: footprint. crown: how far leaves reach. front: the side that must look at the camera. No roof is ever taken off or made thin. light: a copy of that model for the rays, never seen. No beasts on anything: the mainland has none. Written by tools/vista/green/kit.mjs",
  "reuse": {
   "boulders, slabs, broad old trunks, ferns as leaves": "assets/shore/ (rock, slab, oldtree, leaf.avif with js/shore-plants.js)"
  },
@@ -413,7 +413,7 @@
    "triangles": 126474,
    "megabytes": 10.15,
    "nodes": ["trunk", "limbs", "leaves"],
-   "note": "The Lone Fig. Front +z: stair and deck look there. The deck is flat at y 11.95: x -6.5 to 11, z about 0 to 9.8 (round in front). stair: the middle of its steps, 2 m wide, x y z from the ground to the deck, measured on the model. Trunk middle at x 0, z -10. Hanging roots stand free round it at 15 to 20 m. The leaves begin at about 24 m; none hangs on the line from the camera to the deck, as long as +z looks at the camera. Its full shape (126,000 triangles) is over the limit of the light copy (90,000, gpu/wild/probes.js): the rays need a thinned one. Nodes trunk, limbs, leaves: from the near camera leave out the last two."
+   "note": "The Lone Fig. Front +z: stair and deck look there. The deck is flat at y 11.95: x -6.5 to 11, z about 0 to 9.8 (round in front). stair: the middle of its steps, 2 m wide, x y z from the ground to the deck, measured on the model. Trunk middle at x 0, z -10. Hanging roots stand free round it at 15 to 20 m. The leaves begin at about 24 m; none hangs on the line from the camera to the deck, as long as +z looks at the camera. Its full shape (126,000 triangles) is over the limit of the light copy (90,000, gpu/wild/probes.js): for light and shade use great_fig_light in its stead. Nodes trunk, limbs, leaves: from the near camera leave out the last two."
   },
   {
    "name": "fig_inn",
@@ -433,7 +433,7 @@
    "triangles": 45932,
    "megabytes": 5.07,
    "nodes": ["fig_inn"],
-   "note": "The inn on the deck of great_fig, at inn in its own measures, same turn: plank roof on six posts, counter with two barrels and jugs on the left, table and two benches on the right. Open to +z. lamps: its five cane lamps; they are paper, not light: put a small warm light at two or three of them. Where he stands under it the roof hides him: fade or cut it as any roof."
+   "note": "The inn on the deck of great_fig, at inn in its own measures, same turn: plank roof on six posts, counter with two barrels and jugs on the left, table and two benches on the right. Open to +z. lamps: its five cane lamps; they are paper, not light: put a small warm light at two or three of them. The roof hides who stands under it and is never taken off: what matters goes on the open deck before it (z 7 to 9.5 of great_fig)."
   },
   {
    "name": "reed",
@@ -580,7 +580,7 @@
    "triangles": 55992,
    "megabytes": 6.05,
    "nodes": ["leaf_roof"],
-   "note": "Work roof, 5 x 3.2 x 4, ridge along x, open on all sides. Under it two dressed blocks and a free floor. Solids: posts [-2.05,1.7] [1.7,1.55] [-2.35,-1.55] [1.9,-1.55], radius .2, and the blocks, middle [-.3,.55], half 1.6 x .6. Seen from above the roof hides who stands under it: fade or cut it as any roof. One node."
+   "note": "Work roof, 5 x 3.2 x 4, ridge along x, open on all sides. Under it two dressed blocks and a free floor. Solids: posts [-2.05,1.7] [1.7,1.55] [-2.35,-1.55] [1.9,-1.55], radius .2, and the blocks, middle [-.3,.55], half 1.6 x .6. The roof hides who stands under it and no roof is ever taken off: set it beside the way. One node."
   },
   {
    "name": "raft",
@@ -665,6 +665,69 @@
    "megabytes": 0.52,
    "nodes": ["step_stone_d"],
    "note": "The long one, cracked, 1.5 x 1 m, long along x. As step_stone."
+  },
+  {
+   "name": "great_fig_light",
+   "file": "great_fig_light/great_fig_light.glb",
+   "group": 5,
+   "size": [76.5, 59.98, 72.6],
+   "radius": 11,
+   "blocks": false,
+   "light": "great_fig",
+   "triangles": 41624,
+   "megabytes": 0.4,
+   "nodes": ["trunk", "limbs", "leaves"],
+   "note": "NOT TO BE SEEN: the thinned copy of great_fig for the light that comes back and for the sun, 42,000 triangles of the 90,000 that gpu/wild/probes.js carries in all. Same place, turn and size as great_fig. In a place set in by hand (gpu/wild/patch.js): every mesh of great_fig gets userData.noShadow = userData.dynamic = true, so that it is only looked at; the meshes of this one get visible = false, and gather() takes them for shade and light. No pictures; its corner colours are twice as bright as the tree, because lighten() begins from a half. Its leaves are fewer and larger and throw about the same shade."
+  },
+  {
+   "name": "warm_room",
+   "file": "warm_room/warm_room.glb",
+   "group": 7,
+   "size": [8.79, 6.49, 11.76],
+   "radius": 4.4,
+   "box": [4.4, 5.9],
+   "blocks": true,
+   "front": "+z",
+   "walk": 0.2,
+   "stand": [0, 0.2, 5.6],
+   "door": [-0.2, 0.2, 4],
+   "opening": [2.6, 7.6],
+   "smoke": [0.03, 6.5, 0.29],
+   "solids": [
+    [0, 0, 4.3],
+    [-3.45, 4.2, 0.45],
+    [-3.45, 5.2, 0.45],
+    [-3.15, 6.1, 0.45],
+    [3.2, 4.2, 0.45],
+    [3.2, 5.2, 0.45],
+    [2.9, 6.1, 0.45],
+    [1.7, 4.4, 0.75]
+   ],
+   "triangles": 26000,
+   "megabytes": 6.01,
+   "nodes": ["warm_room"],
+   "note": "FRONT +z: TURN IT TO THE CAMERA. Round bath house of green-veined stone, dome whole, one low door. Its roof is never taken off and nobody goes in: all that counts lies before the door, under the open sky: a paved half-round court (z 4 to 7.6) with the stone bench round it and an empty basin. He comes in from the front between the ends of the bench (x -2.7 to 2.5), one step up (.20), and rests at stand. The middle of the dome is at 0,0; with its court the whole is 11.8 m deep, z -4.1 to 7.7: level ground for all of it. smoke: the middle of the round hole, 1.1 m wide, where steam rises when it is awake; a warm light may stand inside the door. solids: x, z, radius."
+  },
+  {
+   "name": "stilt_house",
+   "file": "stilt_house/stilt_house.glb",
+   "group": 7,
+   "size": [5.53, 5.97, 9.2],
+   "radius": 4.2,
+   "box": [2.8, 3.7],
+   "blocks": true,
+   "front": "+z",
+   "deck": 2.42,
+   "stand": [0, 2.42, 2.3],
+   "ladder": [
+    [0.68, 0, 5.4],
+    [0.68, 2.42, 3.8]
+   ],
+   "net": [2.6, 3.2, 1.6],
+   "triangles": 51950,
+   "megabytes": 9.4,
+   "nodes": ["stilt_house"],
+   "note": "FRONT +z: TURN IT TO THE CAMERA. One-room reed house on eight legs. The roof covers only the back half and is never taken off; the front half is an open deck of planks at y 2.42, x -2.2 to 2.2, z .9 to 3.7, where he can stand in sight. Rails on both sides (x -2.5 and 2.5), the net over the right one; open in front, where the ladder leans, 1.5 m wide. ladder: foot and head. It rises 2.4 m in 1.6: whoever wants him to walk it lays a ramp there. The doorway, dark, at z .3. 0 is the ground the legs stand on; they may stand up to 1 m deep in water, their feet are green to .6 m. On the ground his way is stopped by the legs only: x -2.1 and 2.2, z -3.5, -1, 1, 3.4, radius .2."
   },
   {
    "name": "treefern-8",

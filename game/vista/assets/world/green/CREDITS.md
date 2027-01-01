@@ -11,6 +11,8 @@ Everything here is written by the scripts in `tools/vista/green/`.
 | The great trees' wood (`fig` `great_fig` `mangrove`), `fig_root`, `fig_inn`, the temple road (`paving_moss`, `paving_slab_a` to `_d`) | the studio's own | sculpted with Tripo (6 generations, 20 to 25 in the same list) from pictures painted with ChatGPT |
 | Limbs, crowns, turf and reeds (`fig` `great_fig` `mangrove` `moss_grass` `moss_grass_b` `reed` `reed_b`) | the studio's own | built in `tools/vista/green/trees.mjs`; leaves, blades, reeds, moss and bark painted with ChatGPT |
 | The camp and the shore (`camp_kit` `leaf_roof` `raft` `raft_hull` `step_stone` `step_stone_b` to `_d`) | the studio's own | sculpted with Tripo (7 generations, 26 to 32 in the same list) from pictures painted with ChatGPT; the camp's three sculpts joined by `camp.mjs`, the four stones cut out of one sculpt by `fit.mjs` |
+| The houses (`warm_room` `stilt_house`) | the studio's own | sculpted with Tripo (2 generations, 33 and 34 in the same list) from pictures painted with ChatGPT |
+| `great_fig_light` | the studio's own | `great_fig` thinned by `tools/vista/green/light.mjs` |
 | Stem of the tree ferns (`treefern-8` `treefern-12`) | the studio's own | the same way (1 generation, same list), taken off by `stem.py` |
 | Their fronds | the studio's own | painted with ChatGPT, cut into side leaves by `leaves.py`, hung on by `plants.mjs` |
 | Cycads (`cycad-2` `cycad-3`) | the studio's own | stem and cone from the Lost Shore (`assets/shore/trunk.glb`), leaves from the shore's painted cycad frond; no generation of their own |
