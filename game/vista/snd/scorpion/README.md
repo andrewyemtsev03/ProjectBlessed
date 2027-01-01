@@ -20,7 +20,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | hurt3.wav | fs_437978 |
 | die0.mp3 | fs_437978 |
 | die1.mp3 | fs_437978 |
-| die2.mp3 | fs_437978 |
 | growl0.mp3 | jv_lionroar2 |
 | growl1.mp3 | jv_lionroar2 |
 | growl2.mp3 | jv_lionroar2 |

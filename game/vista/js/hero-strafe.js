@@ -9,7 +9,7 @@ const V=()=>new THREE.Vector3(),Qn=()=>new THREE.Quaternion(),cl=(x,a=0,b=1)=>Ma
 /* ---- the numbers to try ---- */
 export const STRAFE={
  /* so much of the way to where he goes his hips turn, [slow, running], and how far at most */hips:[.42,.62],most:[.70,1.10],
- /* from here on he runs backward, and below this forward again: radians off where he faces */behind:[2.0,1.62],
+ /* from here on he runs backward, and below this forward again: radians off where he faces */behind:[1.9,1.6],
  /* how fast his hips come round, and how fast the stride changes over: how eagerly (a second), radians a second at most */comes:[13,13],goes:[22,17],sway:20,heavy:.62,
  /* his chest: running forward it hangs over his knees; to the side and backward he stands up out of that and leans into where he goes. Radians */up:[.10,.36],side:.15,
  /* how soon */leans:9};
@@ -23,7 +23,7 @@ export class Strafe{
  clear(){this.yaw=null;this.dx=this.dz=this.o=this.w=this.phi=this.lx=this.lz=0;this.back=false;this.nodes=[]}
  // once a step: where he goes, against where he faces. Gives back how long his stride is
  turns(dt,want,stride,warp,jump){const h=this.h,N=this.N,face=h.yaw;if(jump||this.yaw===null){this.clear();this.yaw=face}const goes=want>.3;/* the way he goes, a little smoothed: along a rock it flickers from picture to picture; and turned right about his stride grows short and long again the other way */if(goes){const l=1/Math.hypot(h.v.x,h.v.z),x=h.v.x*l,z=h.v.z*l,e=h.go<.05||!this.goes&&!this.dx&&!this.dz?1:1-Math.exp(-dt*N.sway);this.dx+=(x-this.dx)*e;this.dz+=(z-this.dz)*e}const to=goes&&this.dx**2+this.dz**2>.01?Math.atan2(this.dx,this.dz):this.to??face,th=turn(to-face),m=this.tier=cl((want-1.4)/3.2),heavy=h.both||h.giant_?N.heavy:1;this.to=to;this.goes=goes;
-  const a=Math.abs(th);if(!goes)this.back=false;else if(a>N.behind[0])this.back=true;else if(a<N.behind[1])this.back=false;
+  const a=Math.abs(th),says=goes&&h.strafes?h.strafes(th,{back:this.back?-1:1}):null;/* whether that is forward or backward the one place says (hero-faces.js: legs); under a blow, and where there is no cursor, the same borders are here */if(!goes)this.back=false;else if(says)this.back=says.back<0;else if(a>N.behind[0])this.back=true;else if(a<N.behind[1])this.back=false;
   /* his hips. What his chest turned in this step they have not turned yet; never round behind him */const most=N.most[0]+(N.most[1]-N.most[0])*m,f=N.hips[0]+(N.hips[1]-N.hips[0])*m,b=this.back?turn(th-PI):th,aim=goes?cl(b*f,-most,most):0;let o=cl(turn(this.yaw-face),-1.3,1.3);o+=cl((aim-o)*(1-Math.exp(-dt*N.comes[0]*heavy)),-N.comes[1]*heavy*dt,N.comes[1]*heavy*dt);if(!goes&&Math.abs(o)<.004)o=0;this.o=o;this.yaw=face+o;
   /* and where he goes, seen from them */if(goes){const p=turn(to-this.yaw),d=turn(p-this.phi);this.phi=h.go<.05?p:turn(this.phi+cl(d*(1-Math.exp(-dt*N.goes[0])),-N.goes[1]*dt,N.goes[1]*dt))}
   /* between which clips */const x=this.phi/(PI/4),i=Math.floor(x),t=x-i,K=this.kind,L=this.nodes;L.length=0;let w0=0;/* sprinting he goes where he faces */const run=1-cl(h.dash||0);for(let [n,w] of [[i,1-t],[i+1,t]]){if(w<1e-4)continue;let g=((n+4)%8+8)%8-4;if(g===0){w0+=w;continue}w*=run;if(g===-4)g=4;const s=this.J.clips[`${K}_slow_${g*45}`],u=this.J.clips[`${K}_run_${g*45}`];L.push({w,a:g*PI/4,s,u})}
@@ -45,4 +45,4 @@ export class Strafe{
  // where his boot is in the pose goes over to where it has to be for the way he really goes
  path(ball,ank,hip,go){const l0=Math.hypot(this.px,this.pz)||1,c=Math.cos(this.yaw),s=Math.sin(this.yaw),mx=(this.px*c+this.pz*s)/l0,mz=(-this.px*s+this.pz*c)/l0,k=this.S/l0,l=((ball.x-hip.x)*mx+(ball.z-hip.z)*mz)*go,x=(this.dx*k-mx)*l,z=(this.dz*k-mz)*l;ball.x+=x;ball.z+=z;ank.x+=x;ank.z+=z}
 }
-export async function strafes(hero){if(new URLSearchParams(globalThis.location?.search||'').get('strafe')==='0')return null;const J=await fetch(new URL('../assets/hero/strafe.json',import.meta.url)).then(r=>r.json());return hero.strafe=new Strafe(hero,J)}
+export async function strafes(hero){if(new URLSearchParams(globalThis.location?.search||'').get('strafe')==='0')return null;const J=await fetch(new URL('../assets/hero/strafe.json',import.meta.url)).then(r=>r.json());return hero.paces=new Strafe(hero,J)}
