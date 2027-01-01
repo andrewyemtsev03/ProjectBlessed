@@ -7,7 +7,7 @@
 //  dust     clouds with a sunny and a shaded side (scorpion-dust.wgsl), and the coarse grains that fly out of them
 //  bursts   what a great blow throws up, 64 of a kind at a time: one line of numbers from here, all else the card works out (scorpion-dust.wgsl: vBurst). Stones with real faces, dust, grit, poison
 // No light is added but the poison that glows in fresh cracks (scorpion-floor.wgsl). The renderer is not changed: the two passes over the G-buffer hang themselves behind frost.coat of this one world. While there is nothing to show no pass runs.
-import * as THREE from 'three';import {float,mix,normalize,smoothstep,vec3} from 'three/tsl';import {frame} from '../frame.js';import {surface} from '../material.js';import {Tells,SIDE,TILE,TILES,PAVED,WAKE,SCRAPE,num,ss,paved} from '../../js/scorpion-tells.js';import {stage} from '../../js/fight-cast.js';
+import * as THREE from 'three';import {float,mix,normalize,smoothstep,vec3} from 'three/tsl';import {frame} from '../frame.js';import {surface} from '../material.js';import {Tells,SIDE,TILE,TILES,PAVED,WAKE,SCRAPE,num,ss,paved} from '../../js/scorpion-tells.js';import {stage} from '../../js/fight-cast.js';import {VenomWear} from './venom-wear.js';
 export const FILES=['scorpion-at','scorpion-map','scorpion-sand','scorpion-floor','scorpion-shade','sundial-lit','scorpion-dust'];
 const N=1024,MANY=160/* squares of sand at once */,H='rgba16float',R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2,PUFFS=8192,SLOTS=256/* throws of 64 at a time */,SLABS=30,CHIPS=36,some=n=>{const m=n|0;return m+(R()<n-m?1:0)};
 // her body from above, for the shadow under a leap: [bone, how thick, less than 0: joined to nothing before it]. After the hips come four of her tail
@@ -110,7 +110,7 @@ export class ScorpionFX extends Tells{
   for(const v of this.veins){if(!v.cast){v.cast=true;this.runs(v)}const d=v.at-(v.was??v.at);if(!(d>0))continue;v.was=v.at;v.step=(v.step||0)+d;/* whole slabs, with shadows of their own */if(v.kind==='quake'){if(v.step>1.1){v.step=0;for(let i=0,n=Math.min(7,3+v.at);i<n;i++){const a=R()*TAU,x=v.x+Math.sin(a)*v.at,z=v.z+Math.cos(a)*v.at;if(paved(x,z)>.5){this.rubble?.chips(x,z,.2,1,.8,6.5,Math.sin(a)*1.6,Math.cos(a)*1.6);if(i<2)this.rubble?.heave(x,z,.3,1,1.7)}}}}
    else if(v.step>.8){v.step=0;const s=Math.sin(v.yaw),c=Math.cos(v.yaw),x=v.x+s*v.at,z=v.z+c*v.at;if(paved(x,z)>.3){this.rubble?.lean(x,z,.55,2,.7);this.rubble?.heave(x,z,.4,1,1.9);this.rubble?.chips(x,z,.3,2,1.6,6.5,s*2.2,c*2.2)}else this.op(WAKE,x,z,.40,v.yaw,.6,.7)}}
   /* the cloud she dug up. It thins out before the hero by itself (scorpion-dust.wgsl), and what she is about to do is still to be seen on the floor */if(vl)for(let i=some(dt*120*vl.k);i--;){const a=R()*TAU,l=vl.r*Math.sqrt(R()),s=Math.sin(a),c=Math.cos(a);this.puff(vl.x+s*l,vl.z+c*l,.15+2.9*R()*R(),c*1.6+pn()*.7,.15+.6*R(),-s*1.6+pn()*.7,1.4+.8*R(),2+1.2*R(),.88);if(this.df)this.df[((this.di-1+PUFFS)%PUFFS)*12+11]=.25}
-  const vm=this.S.venom,p=w.subject?.p;if(vm&&vm.k>0&&w.fx?.g)for(let i=some(dt*9*vm.k);i--;)w.fx.g.bit(vm.x+pn()*.2,num(vm.y,p?.y||0)+.5+R()*.7,vm.z+pn()*.2,pn()*.15,.1,pn()*.15,.6,.010+.006*R(),2,.05);
+  if(w.subject?.b)(this.wear??=new VenomWear(w.subject,this)).step(this.S.venom?.k||0,dt);/* on him for as long as it hurts */
   this.rubble.step(dt);this.rubble.show()}
  /* ---- in the picture ---- */
  get shows(){return this.ok&&!!this.w.fight?.go&&(this.any||this.dusty>this.t)}get res(){const F=this.w.fight;return{M:this.M,tGo:F.go,R:F.R}}

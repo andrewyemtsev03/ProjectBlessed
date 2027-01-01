@@ -8,3 +8,6 @@ Why they were black: iron that is all metal only mirrors, and a large blade mirr
 - **His own small Thorn-iron blade and Widow's Hook**: `WARES` in `gpu/form.js`, by the name of the material; `gpu/material.js` `fromGLTF` puts it on whatever wears that material and has no `paint` of its own.
 
 Walk through the weapons and relics of one place, one page load: `node tools/vista/look/walk.mjs <out> --place court|shore|sundial|dead --arms longsword,.. --bone dagger,.. --relics stomp,.. --at .12,.3` (relics in a run without `--bone`; in the sun arena relics do not go on this way). Needs playwright-core.
+
+- **The hero by day** (`hero`, `him` in `gpu/form.js`, by the names of his materials `hero_*` and his armour's `worn_*`): bounce from the sunlit ground and a rim toward the sun, both parts of the sun, so nothing by night. Same moment with and without it: `node tools/vista/look/hero-light.mjs <out> --place court|shore|sundial`, `--set 1.5,2` tries other strengths.
+- **The Hanged Hand's water in the sea** (`deeps` in `gpu/relic-flood.js`): the shore has no ground to ask for where the sea is deep, and the water broke off there in steps. It now thins out in tongues before that.
