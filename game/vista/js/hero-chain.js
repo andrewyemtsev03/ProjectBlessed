@@ -4,13 +4,7 @@
 //   sword, then dagger the needles: inside their guard, four stabs faster than one can count, the last a deep one
 //   dagger, then sword the ebb: he is off again, a long low leap back, and the sword sweeps the ground he gives up
 //   dagger, then gun  the gut shot: he hooks them from behind, sets the bell under their ribs and fires; it comes out at their backs, and the kick sets him down a step farther off
-//   sword, then torch the pyre: its head goes down to the snow behind him and is scooped up through them, a wall of fire stands up after it
-//   torch, then sword the brand: he draws the blade through the torch's flame and cuts with it burning, backhand, all the way round
-//   dagger, then torch the stoke: one low lunge, the fire rammed in under their ribs; it comes out at their backs
-//   torch, then dagger the cinder: the torch wipes a veil of fire across, he goes in through it, the dagger comes up out of the fire
-//   gun, then torch   the wick: slammed down into the smoke of the shot, and that goes up
-//   torch, then gun   the fuse: he fires through the torch's flame
-// The fire of the six is gas (js/chain-gas.js) and is over in the air: nothing of it stays on the ground. Whom it meets says blast, not the picture.
+// The torch has none: it is no weapon (the owner, 1 Jan 2027). Its six (pyre, brand, stoke, cinder, wick, fuse) are out of MOVES and NEXT; their clips lie in combo.json, and what drew their fire (js/chain-gas.js; flame, blazes, fuses, torches, singes below) is still here and never asked for.
 //   gun, then dagger  the flood: low through all of them behind the point; he stands still behind them, and only then their wounds open, all at once
 // No third beat (the owner, 30 Dec 2026). Two of the same weapon have nothing of this, each button has its click and its held move: hero-dual.js (1 Jan 2027); their moves are played by this file all the same. The three that were made for one are kept in tools/vista/hero/moves/parked/.
 // A move belongs to the ordered pair of weapon TYPES and to no single weapon: every sword is a sword (TYPES; a weapon in weapons.json may say "type" itself). Whatever takes both hands, uniques too, has no part in it.
@@ -29,20 +23,11 @@ export const MOVES={
  sword_ebb:{by:1.5,weight:1.8,stop:.09,walk:[.1,.9],leap:{least:.15,most:1.2,from:0,to:.15,stand:1.2},kick:[2.4,.31,-.015],flies:true,thick:.36,round:true,trail:{steel:true,arc:.16,in:.34,from:.165,to:.455},shake:.7},
  gun_gut:{by:1.6,weight:2.8,stop:.14,walk:[.3,.9],leap:{least:0,most:1.9,from:.02,to:.27,stand:.92},kick:[1.25,.26,.02],fan:{range:1.15,full:1.6,wider:-13,edge:.8},shake:1},
  dagger_flood:{by:3.4,weight:2.4,stop:.12,walk:[0,.9],leap:{least:2.6,most:6.2,from:.13,to:.46,stand:1.0,through:1.0},lane:{wide:.8,ahead:1.35},trail:{steel:true},shake:.8,loads:.45}};
-/* THE TORCH. blast: what its fire does beside the blow itself: when, how far, half how wide (degrees), how much of the harm near and at its end; everybody once. Whoever is met by any of it burns as after a plain blow of the torch (weapons.json: burn); burn: the same for a blade or a shot that has its fire from there. fire: the box of gas: from when to when it is fed, how big its cells, how far it goes before it is spent, how quickly it burns out, how it rises, which way its tongues are drawn (ahead, up) */
-Object.assign(MOVES,{
- torch_pyre:{by:1.9,weight:2,stop:.10,walk:[.4,.9],leap:{least:.25,most:1.5,from:.03,to:.19,stand:1.15},blast:{at:.225,range:2.5,half:46,near:.85,edge:.6},fire:{from:.10,to:.44,cell:.075,back:1.3,spent:3.0,burns:.72,rises:1.35,draws:[.3,1],parts:false},shake:.7},
- sword_brand:{by:1.3,weight:1.8,stop:.06,walk:[.5,.9],leap:{least:.15,most:1.3,from:.06,to:.23,stand:1.25},burn:{each:5,for:2},thick:.32,round:true,fire:{from:.12,to:.43,cell:.075,back:2.0,spent:4.0,burns:1.5,rises:.6,draws:[1,.35]},trail:{steel:true,arc:.12,from:.20,to:.44},shake:.55},
- torch_stoke:{by:2.3,weight:2.1,stop:.12,walk:[.3,.9],leap:{least:.35,most:1.9,from:.03,to:.18,stand:.98},blast:{at:.205,range:3.0,half:26,near:.8,edge:.55},fire:{from:.13,to:.40,cell:.075,back:.7,spent:3.6,burns:.8,rises:.8,draws:[1,.25]},shake:.8},
- dagger_cinder:{by:2.9,weight:2,stop:.10,walk:[.2,.9],leap:{least:.9,most:2.9,from:.12,to:.33,stand:.70},burn:{each:5,for:2},thick:.36,fire:{from:.05,to:.46,cell:.08,back:.9,spent:3.6,burns:1.35,rises:1.0,draws:[.8,.7]},trail:{steel:true,arc:.13,from:.265,to:.45},shake:.65},
- torch_wick:{by:2.2,weight:2.5,stop:.12,walk:[.2,.9],leap:{least:.1,most:1.3,from:.06,to:.20,stand:1.10},kick:[.75,.24,.09],blast:{at:.225,range:3.2,half:58,near:.95,edge:.55},fire:{from:.17,to:.46,cell:.085,back:1.0,spent:3.7,burns:.65,rises:1,draws:[1,.45]},shake:1,loads:.45},
- gun_fuse:{by:1.35,weight:2.7,stop:.12,walk:[.2,.9],burn:{each:5,for:2},kick:[1.0,.26,.02],fan:{range:1.4,full:1.5,wider:-14,edge:.75},fire:{from:.285,to:.50,cell:.094,back:.5,spent:4.0,burns:.8,rises:.5,draws:[1,.10],parts:false,quick:1.3/* it goes through them */},shake:1}});
 // which one follows out of whose blow
 export const NEXT={'sword>gun':'gun_drop','gun>sword':'sword_lance','sword>dagger':'dagger_needles','dagger>sword':'sword_ebb'};
-export const TYPES={longsword:'sword',dagger:'dagger',torch:'torch',pistol:'gun',fategun:'gun'};
+export const TYPES={longsword:'sword',dagger:'dagger',pistol:'gun',fategun:'gun'};
 export const typeOf=w=>!w||w.hands==='two'?null:w.type||TYPES[w.id]||null;
 Object.assign(NEXT,{'dagger>gun':'gun_gut','gun>dagger':'dagger_flood'});
-Object.assign(NEXT,{'sword>torch':'torch_pyre','torch>sword':'sword_brand','dagger>torch':'torch_stoke','torch>dagger':'dagger_cinder','gun>torch':'torch_wick','torch>gun':'gun_fuse'});
 /* ---- the elements. light: the colour of what glows, linear (of the lamp too). A weapon says its element itself (weapons.json: infusion). Chaos has its own sparks and its own fire, both of maw-fx.js; the others have the colour and, until somebody makes them theirs, the fight's coals. null: a gun without one burns powder */
 export const ELEMENTS={Chaos:{light:[.42,.035,1]},Bless:{light:[1,.74,.36]},Fate:{light:[.94,.93,1]}},POWDER={light:[1,.30,.065]};
 const round=u=>{const a=.22,b=.26,v=1/(1-a/2-b/2);u=cl(u);return u<a?v*u*u/(2*a):u<1-b?v*(u-a/2):1-v*(1-u)*(1-u)/(2*b)};
