@@ -2,7 +2,7 @@
 // Numbers are the painted game's, but for how fast he runs: its 6.1 m/s read as too quick in this close camera. PACE is what everything he covers with his legs was cut by; no timing changed.
 // New here: the edge. Walking and striking keep you on stone, and the chains hold a roll (place.rails); a heavy blow can carry anyone over it, and so does a roll steered off where no chain hangs, and the crevasse kills either side.
 import * as THREE from 'three';
-import {stage} from './fight-cast.js';import {FX,heights} from './fight-fx.js';import {SHAKE} from './fight-show.js';import {Hud} from './fight-hud.js';import {FightSound} from './fight-snd.js';import {FOES} from './fight-foes.js';
+import {stage} from './fight-cast.js';import {FX,heights} from './fight-fx.js';import {SHAKE} from './fight-show.js';import {Views,pointed} from './views.js';import {Hud} from './fight-hud.js';import {FightSound} from './fight-snd.js';import {FOES} from './fight-foes.js';
 const ask=(k,a,b,d)=>{const v=parseFloat(new URLSearchParams(location.search).get(k));return v?Math.max(a,Math.min(b,v)):d},SPEED=ask('speed',2,9,4.6),PACE=SPEED/6.1;/* 4.6: what his run was recorded at, so that a stride covers what it shows. ?speed= tries others */
 export const RULE={LIVES:100,RING:20,WAVE:10.5,SPEED,R0:.42,REACH:2.15,ARC:1.5,LUNGE:{most:1.7*PACE,going:1.05*PACE,still:.6*PACE,from:2*PACE},ROLL:{cd:.75,len:.44,v:12.5*PACE,safe:.42},
  DMG:[31,42],CRIT:{plain:.12,open:.34,by:1.8},
@@ -62,7 +62,7 @@ export class Fight{
   this.H={};for(const [k,l] of Object.entries({slash:['slash','attack','strike','slash1'],back:['back','attack_back','slash_back','backslash','slash2','slash'],roll:['roll','dodge'],hurt:['hurt','hit'],dead:['dead','death','die'],fall:['fall','falling','hurt','hit'],held:['seized','held','hurt','hit'],pulled:['pulled']}))this.H[k]=pick(this.hero.clips,l);
   this.him=new stage.foe.Mind(this);this.fx=new FX(this,stage);this.reset(this.spots.first);this.hero.onEvent?.((n,o)=>this.snd.body(n,o));
   this.body={hold:false,get wind(){return V.world.wind},get trail(){return this.hold?null:V.world.trail},get weather(){return this.hold?null:V.world.weather},free:()=>true,ground:(x,z)=>this.state==='plunge'?this.pos1.y-(x===this.hero.p.x&&z===this.hero.p.z?0:9)/* the ground is gone; he himself is where he is */:this.arena.y(x,z)??this.pos1?.y??0};
-  stage.drive=(dt,t,w,ix,iz)=>this.step(dt,t,ix,iz);const rs=V.rig.step.bind(V.rig);V.rig.step=dt=>{rs(dt);this.fx.camera(dt)};const ws=V.world.step.bind(V.world);V.world.step=(dt,...a)=>{this.fx.before(dt);ws(dt,...a);this.fx.after(dt)};}
+  stage.drive=(dt,t,w,ix,iz)=>this.step(dt,t,ix,iz);this.views=new Views(this,stage.who);const rs=V.rig.step.bind(V.rig);V.rig.step=dt=>{this.views.step(dt);rs(dt);this.fx.camera(dt)};const ws=V.world.step.bind(V.world);V.world.step=(dt,...a)=>{this.fx.before(dt);ws(dt,...a);this.fx.after(dt)};}
  get E(){return this.him.E}bell(){return this.him.bell?.()??null}
  note(k,d){this.log.push({k,t:+this.clock.toFixed(3),...d});if(this.log.length>400)this.log.shift()}
  reset(s){const [x,z,f]=s;this.tow=null;this.tugged=false;this.hero.carry=null;this.brace=0;this.clock=this.clock||0;Object.assign(this,{out:false,state:'free',st:0,face:f,turn:f,hp:L.LIVES,safe:0,fallen:0,cd:0,far:0,stop:0,waves:[],over:0,sw:L.SWING.slash,lunge:0,held:0,going:0,rung:0,hush:0});this.pos.set(x,this.arena.y(x,z)??0,z);this.pos1=this.pos.clone();this.vel=[0,0];this.hero.v.set(0,0,0);this.hero.yaw=f;this.hero.on=false;this.quiet();this.input.act=null;this.V.rig.look=null;this.V.rig.cut=true;
@@ -79,7 +79,7 @@ export class Fight{
  /* ---- one moment ---- */
  step(dt,t,ix,iz){const raw=dt,I=this.input,p=this.pos;if(!(dt>0)||this.paused)return;if(this.auto)[ix,iz]=this.auto(this,dt)||[0,0];this.clock+=dt;if(this.stop>0){this.stop-=dt;dt*=.03}
   const l=Math.hypot(ix,iz);if(l>1){ix/=l;iz/=l}if(this.fallen||this.over){if(this.fallen)ix=iz=0;if(this.fallen){I.act=null;I.fresh=false}}
-  if(!this.auto){this.ray.setFromCamera(new THREE.Vector2(I.mx/innerWidth*2-1,1-I.my/innerHeight*2),this.rig.cam);const o=this.ray.ray,k=(p.y+.9-o.origin.y)/o.direction.y;if(k>0)this.aim.copy(o.direction).multiplyScalar(k).add(o.origin)}
+  if(!this.auto){pointed(this)/* views.js */}
   if(this.fallen){this.fallen+=raw;if(this.fallen>3.5||(this.fallen>1.6&&I.again))this.rise()}if(this.over){this.over+=raw;this.hush=Math.max(0,(this.hush||0)-raw);if(this.over>5&&!this.told.over&&!this.hush){this.told.over=1;this.hud.caption(...this.him.words.over,9e9)}if(this.over>2.5&&I.again){this.told.over=0;this.hud.left=.01;this.rise()}}/* R pressed too early, while he falls or the enemy dies, waits until it can be obeyed; in the middle of a fight it means nothing */if(!this.fallen&&!this.over)I.again=false;
   this.dim=this.fallen?cl((this.fallen-2.1)/1.1):Math.max(0,(this.dim||0)-raw/.9);this.safe=Math.max(0,this.safe-dt);this.cd=Math.max(0,this.cd-dt);
   if(I.fresh){I.fresh=false;if(!this.fallen)I.queue('slash')}this.held=I.lmb?this.held+raw:0;if(this.held>.38&&!I.act&&(this.state==='free'||this.state==='slash'&&this.st>this.sw.again))I.queue('slash');
