@@ -1,0 +1,47 @@
+/* Where the corners of each sculpt of the First Green's kit go. Metres, Y up, the ground at 0, the middle of its foot at nought; its carved side looks along +z, x is to the right of whoever looks at it.
+   A sculpt is given as it came: its front along its +x, its right side along its -z. Tripo sees a block in perspective and leaves it turned and a little askew: `quad` lays the four corners it really has (measured in the sculpt: x,z) onto a true rectangle, so that the edge stones stand in a row without a step.
+   want triangles, err how far the thin shape may be off, size of the pictures, tint of the colour (linear), free: see thin.mjs */
+const solve=(A,b)=>{const n=b.length,M=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<n;i++){let p=i;for(let j=i;j<n;j++)if(Math.abs(M[j][i])>Math.abs(M[p][i]))p=j;[M[i],M[p]]=[M[p],M[i]];for(let j=0;j<n;j++)if(j!==i){const k=M[j][i]/M[i][i];for(let c=i;c<=n;c++)M[j][c]-=k*M[i][c]}}return M.map((r,i)=>r[n]/r[i])};
+/* corners in the sculpt: right front, left front, left back, right back (x,z) | L long, W deep | low, high: y of its foot and, at its right and left end, of its top | H high, sink: how deep it goes into the ground */
+const quad=({at,L,W,low,top:[t0,t1],H,sink=.04})=>{const to=[[L/2,W/2],[-L/2,W/2],[-L/2,-W/2],[L/2,-W/2]],A=[],b=[];at.forEach(([x,z],i)=>{const [X,Z]=to[i];A.push([x,z,1,0,0,0,-X*x,-X*z]);b.push(X);A.push([0,0,0,x,z,1,-Z*x,-Z*z]);b.push(Z)});const h=solve(A,b);return(x,y,z)=>{const w=h[6]*x+h[7]*z+1,X=(h[0]*x+h[1]*z+h[2])/w,Z=(h[3]*x+h[4]*z+h[5])/w,top=t0+(t1-t0)*(.5-X/L);return[X,-sink+(y-low)/(top-low)*(H+sink),Z]}};
+const EDGE={want:12000,err:.0042,size:2048,tint:[1,1,1]},L=2.42,W=.58,H=.90;
+// --- the watchers. seat: sculpt to place; its shoulders are made a tenth broader than they came, for they are what one sees of it
+const WATCH={want:30000,err:.0022,size:3072,tint:[1,1,1]},seat=(x,y,z)=>{const b=y<.33?Math.exp(-(((y-.17)/.12)**2)):0;return[-z*9.9*(1+.10*b),(y+.49)*9.18-.03,x*10.6]};
+// where the neck is broken through (height in the sculpt)
+const neck=(x,z)=>.316+.05*(x+.12)+.009*Math.sin(31*x+2)*Math.cos(40*z)+.005*Math.sin(90*z+50*x);
+// the fallen one lies with its head towards -x. Each piece: how far it has gone along x, z, and how far it has turned (degrees)
+const LAIN=go=>{const mid={chest:-4.3,belt:.3,legs:4.6},parts={};for(const [k,[dx,dz,a]] of Object.entries(go)){const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);parts[k]=(x,y,z)=>{const X=-z*14.3-mid[k],Z=x*17.2;return[mid[k]+dx+X*c+Z*s,(y+.10)*14.6-.14,dz-X*s+Z*c]}}return{parts,of:(x,y,z)=>z>.1285?'chest':z>-.1575?'belt':'legs'}};
+// its moss taken off: what is greener and yellower than stone becomes stone
+const bare=(q,i)=>{const r=q[i],g=q[i+1],b=q[i+2],h=Math.max(r,g,1),m=Math.min(1,Math.max(0,((Math.min(r,g)-b)/h-.30)/.16)),l=(r+g+b)/3*(1+.45*m);q[i]+=(Math.min(255,l*1.05)-r)*Math.max(m,.35);q[i+1]+=(Math.min(255,l)-g)*Math.max(m,.35);q[i+2]+=(Math.min(255,l*.90)-b)*Math.max(m,.35)};
+const SLAB=quad({at:[[.156,-.150],[.112,.176],[-.164,.150],[-.111,-.176]],L:1.0,W:.6,low:-.49,top:[.49,.49],H:2.4,sink:.08});
+// --- the bridge. Along x, its pier at -x. The sculpt's lines run together to the right: the top of the parapet, the ledge under the waves and the foot of the arch are all laid level
+const SPAN=(x,y,z)=>{const f=(.49-z)/.98,top=.2171+.0327*f,ledge=.1405+.0134*f,foot=-.1036-.0158*f,w=Math.min(1,Math.max(0,(y-.10)/.08)),yy=y+.186*(x-.15)*w;let Y=y<ledge?2.51+(y-foot)/(ledge-foot)*3.30:5.81+(yy-ledge)/(top-ledge)*1.04;if(Y>6.45&&x>.105)Y=6.45+(Y-6.45)*1.6;return[-5.35+(.4804-z)*11.03,Y,x>.112?3-(.153-x)*11.03:x/.112*2.548]},PIER=-4.1175,COURSE=1.767;
+/* the low wall round the watch floor: edge stones in a ring of fifteen places, lower than on the road, their carved face inward. Some are gone */
+const ring=i=>{const a=(i+.5)*Math.PI/15,c=Math.cos(a),s=Math.sin(a);return(x,y,z)=>[c*11.70-x*s-z*c,y*.72,s*11.70+x*c-z*s]},round=(name,at)=>{const q=PIECES[name].to,f=ring(at[0]);return{...EDGE,want:name.endsWith('broken')?5200:4200,err:.008,size:1024,to:(x,y,z)=>f(...q(x,y,z)),copies:at.slice(1).map(i=>{const g=ring(i),a=(at[0]+.5)*Math.PI/15,c=Math.cos(a),s=Math.sin(a);return{one:true,to:(x,y,z)=>{const u=x-c*11.70,v=z-s*11.70;return g(-u*s+v*c,y/.72,-u*c-v*s)}}})}};
+export const PIECES={
+ 'road_wall':{...EDGE,to:quad({at:[[.236,-.448],[.135,.485],[-.236,.438],[-.133,-.487]],L,W,low:-.174,top:[.166,.174],H})},
+ 'road_wall_wave':{...EDGE,to:quad({at:[[.156,-.461],[.057,.483],[-.155,.461],[-.041,-.483]],L,W,low:-.155,top:[.143,.156],H})},
+ 'road_wall_walkers':{...EDGE,to:quad({at:[[.240,-.435],[.088,.483],[-.238,.427],[-.076,-.488]],L,W,low:-.184,top:[.153,.189],H})},
+ // its low end is on the right; the two fallen pieces lie before it
+ 'road_wall_broken':{...EDGE,want:14000,to:quad({at:[[.034,-.485],[.170,.438],[-.119,.479],[-.221,-.446]],L,W,low:-.160,top:[.157,.157],H})},
+ 'road_wall_low_post':{...EDGE,want:9000,err:.0046,size:2048,to:(x,y,z)=>[-z*1.86,-.04+(y+.491)*1.39/.982,x*1.78]},
+ // --- the watchers and their works
+ guardian:{...WATCH,to:seat},
+ // the same one, its head broken off at the neck. What is left is 7.4 m high
+ guardian_headless:{...WATCH,raw:'guardian',want:27000,to:seat,drop:(x,y,z)=>y>neck(x,z),snap:(x,y,z)=>y>neck(x,z)-.003?[x,neck(x,z),z]:[x,y,z],cap:{y:(X,Z)=>(neck(Z/10.6,-X/9.9)+.49)*9.18-.03,dip:.10,tile:1.3}},
+ // on its back in three pieces, as it fell across the road: the chest on one side, the knees on the other, the piece with the belt rolled aside behind the knees
+ guardian_fallen:{...WATCH,...LAIN({chest:[-.45,0,-5],belt:[4.75,-4.0,52],legs:[.45,0,4]})},
+ // the one the sea has: all in one line, no moss, rubbed smooth
+ guardian_fallen_worn:{...WATCH,raw:'guardian_fallen',...LAIN({chest:[-.12,.05,-2],belt:[0,-.14,4],legs:[.16,.10,-3]}),paint:bare,rub:(q,i)=>{q[i+1]*=.84},soft:.62},
+ waystone:{want:9000,err:.004,size:2048,tint:[1,1,1],to:SLAB},
+ waystone_left:{raw:'waystone',want:9000,err:.004,size:2048,tint:[1,1,1],to:(x,y,z)=>{const p=SLAB(x,y,z);return[-p[0],p[1],p[2]]}},
+ road_wall_post:{want:12000,err:.004,size:2048,tint:[.86,.92,.97],to:(x,y,z)=>[-z*2.58,-.05+(y+.49)*2.55/.98,x*2.58]},
+ // laid on its back: its hinge towards -z, its fan towards +z. 8 m wide; its depth is pressed together, for it is walked on
+ watch_floor_shell:{want:14000,err:.0035,size:2048,tint:[1,1,1],to:(x,y,z)=>[z*8/.981,-.10+(x+.044)/.088*.26,y*8/.98]},
+ /* one arch and the pier at its left end, 10.70 m from pier to pier. Only the front half of the sculpt is taken (it has the band of waves) and mirrored to the back; the impost and the pilaster under the arch's left foot (group 1) are mirrored to its right foot, where the next pier will stand; the deck is laid new (floor.py) */
+ bridge_span:{want:15000,err:.0035,size:2048,tint:[1,1,1],to:SPAN,drop:(x,y,z)=>x<0||x<.1175&&y>.19-.02*z,snap:(x,y,z)=>[x<.004?0:x,y,z],group:(x,y,z)=>y<-.1036&&z<.257&&z>0?1:0,copies:[{of:1,flip:true,to:(x,y,z)=>[2.465-x,y,z]},{flip:true,to:(x,y,z)=>[x,y,-z]}],sheets:[{name:'deck',want:1500,err:.006,at:(x,y,z)=>[z,6.68+y,-x]}]},
+ // two courses of that pier, 3.53 m, to draw it out downward: one under the other
+ bridge_span_pier:{raw:'bridge_span',want:3200,err:.004,size:2048,tint:[1,1,1],to:(x,y,z)=>{const p=SPAN(x,y,z);return[p[0]-PIER,(y+.236)/.1324*COURSE,p[2]]},drop:(x,y,z)=>x<0||y>-.1036||y<-.236||z<.15,snap:(x,y,z)=>[x<.004?0:x,y>-.1066?-.1036:y<-.233?-.236:y,z],group:(x,y,z)=>z<.257?1:0,copies:[{of:1,flip:true,to:(x,y,z)=>[-x,y,z]},{flip:true,to:(x,y,z)=>[x,y,-z]},{to:(x,y,z)=>[-x,y+COURSE,-z]}]},
+ // not a model of its own: the stem plants.mjs takes apart. 2.9 m high
+ 'fern-trunk':{want:7000,err:.03,flags:['Prune'],size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*2.956,(y+.491)*2.956,x*2.956]}};
+PIECES['rim-wave']=round('road_wall_wave',[0,2,3,7,8,11,12,14]);PIECES['rim-broken']=round('road_wall_broken',[1,5,10]);PIECES['rim-wave'].raw='road_wall_wave';PIECES['rim-broken'].raw='road_wall_broken';
