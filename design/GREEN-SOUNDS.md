@@ -80,10 +80,10 @@ The page will have to say where the field is (`hear(V,{meadow:[{ring:[..]}],..})
 
 In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings to choose from lie in nine folders (the listener has picked from them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). No voice, no word, nothing that holds a note. The page tells every moment already, so nothing is asked of `roam-hauler.js`: what is cut goes into a file of its own beside `hauler-snd.js`, held, with the same names.
 
-**Cut and held (2027-01-02, nobody has heard it):** `snd/fight/shore/hl-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/hauler-own-snd.js` answers the same words; while `haulers` stands in `HELD` (`js/unheard.js`) it is the borrowed voice. `roam-hauler.js` loads that file since 2027-01-02. Then `&unheard=1` plays them, and taking `haulers` out of `HELD` lets them in.
+**In the game (2027-01-02, passed by the listener):** `snd/fight/shore/hl-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/hauler-own-snd.js`, loaded by `roam-hauler.js`, plays them; were `haulers` put back into `HELD` (`js/unheard.js`), it would be the borrowed voice again.
 
 - Both men tell the stamp; the second telling is dropped, so it is one. The rope's jerk begins .07 s after `tight` is told (told .04 s before the heels come down, while the rope is still rising), which is .03 s behind the stamp.
-- Each man has his own breaths and his own falls (even and odd takes). On earth one fall in three is the heavy one, `hl-down6`.
+- Each man has his own breaths and his own falls (even and odd takes). The dry skirt under a fall is a set of its own (`hl-dry`), half as loud for the second of two who fall together; their bodies are never less than .09 s apart. On earth one fall in three is the heavy one, `hl-down6`.
 - Stone or earth under their soles by what the ear says is there, as with the hogs.
 
 | told as | borrowed now | folder | how it is cut |
@@ -103,7 +103,7 @@ In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings
 
 In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recordings to choose from lie in seven folders (the listener has picked from them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). `roam-ropeman.js` tells every moment already; what is cut goes into a file of its own beside `ropeman-snd.js`, held, with the same names.
 
-**Cut and held (2027-01-02, nobody has heard it):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js` answers the same words; while `ropemen` stands in `HELD` it is the borrowed voice. `roam-ropeman.js` loads that file since 2027-01-02.
+**Cut, heard once, redone in part, held (2027-01-02):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js`, loaded by `roam-ropeman.js`, answers the same words; while `ropemen` stands in `HELD` it is the borrowed voice. `&unheard=1` plays them.
 
 - One crossing for each turn told, `rm-slow` below two turns a second and `rm-quick` above.
 - The cord jumps tight .25 s after `throws`, when the hook has flown (`NUMBERS.hook.flies`; if that changes, `FLIES` in the sound file goes with it). Has the hook caught him before, that jerk is the only one.

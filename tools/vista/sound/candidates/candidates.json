@@ -977,5 +977,37 @@
    ["fs_674672", 0, 30, "falls-far-4", "a waterfall behind a forest, insects at 8 kHz over it that would be cut"],
    ["fs_779962", 48, 78, "village-far-1", "FIRST CHOICE for the town: a village from far, hardly more than that somebody is there; dogs and single voices, no word to be made out as far as one can see"],
    ["fs_587370", 56, 86, "village-far-2", "a lonely mountain village, almost nothing, one or two dull knocks"],
-   ["fs_363823", 0, 30, "village-far-3", "a village in the morning: animals and people far off, many small birds over it"]]}
+   ["fs_363823", 0, 30, "village-far-3", "a village in the morning: animals and people far off, many small birds over it"]]},
+ "rope-hit-again": {"for": "The Rope men, second time (the listener, 2027-01-02): the slung stone in him", "heard": "her first trial: a woody hollow knock, a padded door", "wanted": "a small hard front and much more yielding body under it: a small firm object that strikes a densely stuffed cloth or leather sack", "failed": "rope-stone-hit 08 (dull blows that are hollow)",
+  "from": [
+   ["fs_593948", 0, 0, "pole-on-a-cushion", "FIRST CHOICE: a cushion struck with the end of a pole, seven times, silence between: exactly a small firm thing on something stuffed, gone after .02 s"],
+   ["fs_185543", 0, 0, "sandbag", "FIRST CHOICE for the mass under it: one blow on a sandbag"],
+   ["fs_668592", 0, 21, "punching-bag", "a punching bag, some thirty dry single blows"],
+   ["fs_753427", 0, 0, "punches", "blows of a fist, sixteen, each by itself"],
+   ["fs_162799", 0, 0, "hacky-sack", "a small cloth ball full of beans, one drop: small, firm and stuffed, but it rustles"]]},
+ "rope-shove-again": {"for": "The Rope men, second time (the listener, 2027-01-02): two flat hands that push", "heard": "her first trial: the same hollow knock as the stone", "wanted": "two open palms on a thick folded coat over a heavy yielding cushion, in one movement, with the slight shifting of the cloth; no clap, no fist, no panel that sounds", "failed": "rope-shove 01, 02",
+  "from": [
+   ["fs_190396", 0, 0, "pillow-pressed-in", "FIRST CHOICE for the weight: a pillow struck, seven times, almost everything below 150 Hz, soft at the front"],
+   ["fs_427973", 0, 0, "hooded-jumper-dropped", "FIRST CHOICE for the cloth: a thick jumper, knotted into a ball, dropped on a couch, a carpet, a pillow, some forty times, and how it shifts after"],
+   ["fs_108521", 2.3, 4, "head-on-a-pillow", "a head comes down on a pillow, once: the softest front of them all"],
+   ["fs_703290", 0, 0, "pillow-knocked", "a pillow knocked, twelve times, firmer"],
+   ["fs_746443", 0, 0, "sits-down-on-a-couch", "somebody sits down on a couch, four times: large and slow"]]},
+ "rope-drag-again": {"for": "The Rope men, second time (the listener, 2027-01-02): the stone hook over the slabs, and jerked home", "heard": "her first trial: a fast rolling rattle, like a toothed mechanism", "wanted": "a rough stone as big as a fist, pulled unevenly over a larger flat one: one short catch, broad friction, then a jerk; for the way home one harder catch and a much shorter scrape; no rolling block, no regular chatter, no resonance", "failed": "rope-hook-drag 02",
+  "from": [
+   ["fs_799521", 43.6, 48.4, "rock-over-concrete-1", "FIRST CHOICE: a middling rock slid over concrete, two pulls and a short touch before them; broad, no note in this part"],
+   ["fs_799521", 9, 13.6, "rock-over-concrete-2", "the same rock, two more pulls, darker"],
+   ["fs_799521", 19.4, 28.2, "rock-over-concrete-3", "the same, uneven, with jerks; a faint note of the stone at 860 Hz would have to come out"],
+   ["fs_390867", 0, 5.8, "rock-over-marble", "a rock scraped over marble, eight short strokes: the smoothest friction, but very quiet in its room"],
+   ["fs_435841", 72, 82.8, "small-stones", "small stones drawn over one another, short"]]},
+ "rope-soft-again": {"for": "The Rope men, second time (the listener, 2027-01-02): their soles on earth", "heard": "her first trial: little hollow pops", "wanted": "quiet, real contacts of a sole on compact earth", "failed": "rope-steps 03 with its top cut off",
+  "from": [
+   ["fs_319224", 0, 0, "light-shoes-on-packed-dirt", "FIRST CHOICE: light shoes running on the spot on packed dirt, 25 contacts, each another, clean"],
+   ["fs_720441", 60, 100, "bare-feet-on-a-path", "really bare feet, on a path of earth and dry grass: almost only the grass is heard, and the country round it"],
+   ["fs_813621", 0, 0, "five-single-steps", "five single steps on earth and grass"]]},
+ "twin-board": {"for": "Both twin blades, the long turn, third time (the listener, 2027-01-02): the leading blow of each pair", "heard": "her second trial: no motor and no pitch any more, but after a while like something pumped or brushed; the eight passes of `twin-pass` 12 are too alike in their course", "wanted": "a large broad solid blade or a heavy flat plank, swung past a close microphone behind a windshield: air moved aside by mass, a short broad front and a softer wake", "failed": "twin-pass 01-16 were offered before",
+  "from": [
+   ["fs_855751", 0, 0, "flat-board-1", "FIRST CHOICE, with the next two, as one family: a flat wooden board of a metre swung past a microphone in a wind cover, ten passes, none like the other, most of each below 300 Hz"],
+   ["fs_855752", 0, 0, "flat-board-2-flat-side", "the same board with its flat side forward, eleven passes"],
+   ["fs_855753", 0, 0, "flat-board-3-edge", "the same board edge forward, eleven passes, darker and shorter"],
+   ["jv_sword28", 0, 0, "sword-whooshes", "a film library: nine other passes of a sword, real steel, but light"]]}
 }

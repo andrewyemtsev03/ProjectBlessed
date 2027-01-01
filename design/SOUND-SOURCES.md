@@ -1772,3 +1772,80 @@ Failed already, not here again: fs_363823 from 55 s on (cocks close by), fs_8471
 | `05-village-far-1.wav` | FIRST CHOICE for the town: a village from far, hardly more than that somebody is there; dogs and single voices, no word to be made out as far as one can see | 48 to 78 s, 30 s | [Village atmosphere, sheep, dogs barking, people speaking far away](https://freesound.org/s/779962/), felix.blume | `fs_779962` |
 | `06-village-far-2.wav` | a lonely mountain village, almost nothing, one or two dull knocks | 56 to 86 s, 30 s | [Perves Ambient Mountains Distant Small Village.wav](https://freesound.org/s/587370/), jordir | `fs_587370` |
 | `07-village-far-3.wav` | a village in the morning: animals and people far off, many small birds over it | 0 to 30 s, 30 s | [Dagestan, Urakhi village, morning ambience, XY stereo.wav](https://freesound.org/s/363823/), gladkiy | `fs_363823` |
+
+## rope-hit-again
+
+The Rope men, second time (the listener, 2027-01-02): the slung stone in him
+
+Heard as: her first trial: a woody hollow knock, a padded door  
+Wanted: a small hard front and much more yielding body under it: a small firm object that strikes a densely stuffed cloth or leather sack  
+Failed already, not here again: rope-stone-hit 08 (dull blows that are hollow)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-pole-on-a-cushion.wav` | FIRST CHOICE: a cushion struck with the end of a pole, seven times, silence between: exactly a small firm thing on something stuffed, gone after .02 s | all of it, 8 s | [Cushion Impacts.wav](https://freesound.org/s/593948/), mincedbeats | `fs_593948` |
+| `02-sandbag.wav` | FIRST CHOICE for the mass under it: one blow on a sandbag | all of it, 1 s | [sandbag punch_single5.wav](https://freesound.org/s/185543/), martian | `fs_185543` |
+| `03-punching-bag.wav` | a punching bag, some thirty dry single blows | 0 to 21 s, 21 s | [Punching bag.m4a](https://freesound.org/s/668592/), u3595149 | `fs_668592` |
+| `04-punches.wav` | blows of a fist, sixteen, each by itself | all of it, 11 s | [Hits & Fight - Punching](https://freesound.org/s/753427/), Vrymaa | `fs_753427` |
+| `05-hacky-sack.wav` | a small cloth ball full of beans, one drop: small, firm and stuffed, but it rustles | all of it, 0 s | [Hacky Sack3.aif](https://freesound.org/s/162799/), timgormly | `fs_162799` |
+
+## rope-shove-again
+
+The Rope men, second time (the listener, 2027-01-02): two flat hands that push
+
+Heard as: her first trial: the same hollow knock as the stone  
+Wanted: two open palms on a thick folded coat over a heavy yielding cushion, in one movement, with the slight shifting of the cloth; no clap, no fist, no panel that sounds  
+Failed already, not here again: rope-shove 01, 02
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-pillow-pressed-in.wav` | FIRST CHOICE for the weight: a pillow struck, seven times, almost everything below 150 Hz, soft at the front | all of it, 6 s | [Pillow Punch](https://freesound.org/s/190396/), JoyDreamerJourney | `fs_190396` |
+| `02-hooded-jumper-dropped.wav` | FIRST CHOICE for the cloth: a thick jumper, knotted into a ball, dropped on a couch, a carpet, a pillow, some forty times, and how it shifts after | all of it, 41 s | [soft impact.wav](https://freesound.org/s/427973/), lipalearning | `fs_427973` |
+| `03-head-on-a-pillow.wav` | a head comes down on a pillow, once: the softest front of them all | 2.3 to 4 s, 2 s | [Pillow hit.wav](https://freesound.org/s/108521/), bsmacbride | `fs_108521` |
+| `04-pillow-knocked.wav` | a pillow knocked, twelve times, firmer | all of it, 7 s | [knock pillow-Kissen](https://freesound.org/s/703290/), Mingual | `fs_703290` |
+| `05-sits-down-on-a-couch.wav` | somebody sits down on a couch, four times: large and slow | all of it, 16 s | [Sitting on a couch](https://freesound.org/s/746443/), mk-la | `fs_746443` |
+
+## rope-drag-again
+
+The Rope men, second time (the listener, 2027-01-02): the stone hook over the slabs, and jerked home
+
+Heard as: her first trial: a fast rolling rattle, like a toothed mechanism  
+Wanted: a rough stone as big as a fist, pulled unevenly over a larger flat one: one short catch, broad friction, then a jerk; for the way home one harder catch and a much shorter scrape; no rolling block, no regular chatter, no resonance  
+Failed already, not here again: rope-hook-drag 02
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-rock-over-concrete-1.wav` | FIRST CHOICE: a middling rock slid over concrete, two pulls and a short touch before them; broad, no note in this part | 43.6 to 48 s, 5 s | [Rock sliding](https://freesound.org/s/799521/), Throndronis | `fs_799521` |
+| `02-rock-over-concrete-2.wav` | the same rock, two more pulls, darker | 9 to 14 s, 5 s | [Rock sliding](https://freesound.org/s/799521/), Throndronis | `fs_799521` |
+| `03-rock-over-concrete-3.wav` | the same, uneven, with jerks; a faint note of the stone at 860 Hz would have to come out | 19.4 to 28 s, 9 s | [Rock sliding](https://freesound.org/s/799521/), Throndronis | `fs_799521` |
+| `04-rock-over-marble.wav` | a rock scraped over marble, eight short strokes: the smoothest friction, but very quiet in its room | 0 to 6 s, 6 s | [RockScrape01.wav](https://freesound.org/s/390867/), nickyg11p | `fs_390867` |
+| `05-small-stones.wav` | small stones drawn over one another, short | 72 to 83 s, 11 s | [Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav](https://freesound.org/s/435841/), Sonicquinn | `fs_435841` |
+
+## rope-soft-again
+
+The Rope men, second time (the listener, 2027-01-02): their soles on earth
+
+Heard as: her first trial: little hollow pops  
+Wanted: quiet, real contacts of a sole on compact earth  
+Failed already, not here again: rope-steps 03 with its top cut off
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-light-shoes-on-packed-dirt.wav` | FIRST CHOICE: light shoes running on the spot on packed dirt, 25 contacts, each another, clean | all of it, 11 s | [Running in place Dirt Tennis Shoes.wav](https://freesound.org/s/319224/), worthahep88 | `fs_319224` |
+| `02-bare-feet-on-a-path.wav` | really bare feet, on a path of earth and dry grass: almost only the grass is heard, and the country round it | 60 to 100 s, 40 s | [bare foot on a summer path](https://freesound.org/s/720441/), bruno.auzet | `fs_720441` |
+| `03-five-single-steps.wav` | five single steps on earth and grass | all of it, 4 s | [Footsteps - Dirt, Grass, Ground, Nature](https://freesound.org/s/813621/), SecureSubset | `fs_813621` |
+
+## twin-board
+
+Both twin blades, the long turn, third time (the listener, 2027-01-02): the leading blow of each pair
+
+Heard as: her second trial: no motor and no pitch any more, but after a while like something pumped or brushed; the eight passes of `twin-pass` 12 are too alike in their course  
+Wanted: a large broad solid blade or a heavy flat plank, swung past a close microphone behind a windshield: air moved aside by mass, a short broad front and a softer wake  
+Failed already, not here again: twin-pass 01-16 were offered before
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-flat-board-1.wav` | FIRST CHOICE, with the next two, as one family: a flat wooden board of a metre swung past a microphone in a wind cover, ten passes, none like the other, most of each below 300 Hz | all of it, 16 s | [Whoosh - 30x15x1000mm stick - Multitake ST 1](https://freesound.org/s/855751/), Sadiquecat | `fs_855751` |
+| `02-flat-board-2-flat-side.wav` | the same board with its flat side forward, eleven passes | all of it, 19 s | [Whoosh - 30x15x1000mm stick - Multitake ST 2 Flat-side swing](https://freesound.org/s/855752/), Sadiquecat | `fs_855752` |
+| `03-flat-board-3-edge.wav` | the same board edge forward, eleven passes, darker and shorter | all of it, 14 s | [Whoosh - 30x15x1000mm stick - Multitake ST 3 Slicing side swings](https://freesound.org/s/855753/), Sadiquecat | `fs_855753` |
+| `04-sword-whooshes.wav` | a film library: nine other passes of a sword, real steel, but light | all of it, 23 s | [R26-28-Sword Whooshes.flac](https://archive.org/details/Red_Library_Weapons_Swords), USC School of Cinematic Arts / Sunset Editorial | `jv_sword28` |
