@@ -71,7 +71,9 @@
   "fs_554326"
  ],
  "deepsnow/sprint": [
-  "fs_773740"
+  "fs_187381",
+  "jv_clothes1",
+  "jv_clothes2"
  ],
  "wetstone/walk": [
   "fs_770085"
@@ -85,10 +87,10 @@
   "jv_clothes2"
  ],
  "tile/walk": [
-  "fs_555868"
+  "fs_50725"
  ],
  "tile/run": [
-  "fs_555868"
+  "fs_170501"
  ],
  "tile/sprint": [
   "fs_558812",
@@ -113,7 +115,7 @@
   "fs_319225"
  ],
  "earth/sprint": [
-  "fs_264469",
+  "fs_770095",
   "jv_clothes1",
   "jv_clothes2"
  ],
@@ -132,10 +134,10 @@
   "fs_164457"
  ],
  "glass/run": [
-  "fs_164457"
+  "fs_533871"
  ],
  "glass/sprint": [
-  "fs_164457",
+  "fs_533871",
   "jv_clothes1",
   "jv_clothes2"
  ],
@@ -143,10 +145,10 @@
   "fs_676799"
  ],
  "shards/run": [
-  "fs_164457"
+  "fs_676799"
  ],
  "shards/sprint": [
-  "fs_164457",
+  "fs_676799",
   "jv_clothes1",
   "jv_clothes2"
  ],

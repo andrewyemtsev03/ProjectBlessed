@@ -16,11 +16,11 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | handshuts3.wav | fs_211606, fs_559079, fs_677288, jv_wringwet |
 | handshuts4.wav | fs_211606, fs_559079, fs_677288, jv_wringwet |
 | handshuts5.wav | fs_211606, fs_559079, fs_677288, jv_wringwet |
-| handlets0.wav | fs_174638 |
-| handlets1.wav | fs_174638 |
-| handlets2.wav | fs_174638 |
-| handlets3.wav | fs_174638 |
-| handlets4.wav | fs_174638 |
+| handlets0.wav | fs_174638, fs_391121 |
+| handlets1.wav | fs_174638, fs_391121 |
+| handlets2.wav | fs_174638, fs_391121 |
+| handlets3.wav | fs_174638, fs_391121 |
+| handlets4.wav | fs_174638, fs_391121 |
 | handsinks0.wav | fs_249929, fs_770033, jv_pourtub, jv_spillconc, jv_wringwet |
 | handsinks1.wav | fs_249929, fs_770033, jv_pourtub, jv_spillconc, jv_wringwet |
 | handsinks2.wav | fs_249929, fs_770033, jv_pourtub, jv_spillconc, jv_wringwet |
@@ -41,6 +41,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_249929 | [water splash and flounder about in a puddle](https://freesound.org/s/249929/), by launemax, CC0 |
 | fs_365574 | [Blunt Force Trauma (Clean and Juicy)](https://freesound.org/s/365574/), by TheFilmLook, CC0 |
 | fs_390006 | [moving around in water- woosh, splash](https://freesound.org/s/390006/), by morganveilleux, CC0 |
+| fs_391121 | [Sponge squeeze .wav](https://freesound.org/s/391121/), by Alexbuk, CC0 |
 | fs_412558 | [Combust.wav](https://freesound.org/s/412558/), by GrimGrum, CC0 |
 | fs_545562 | [kettlebell concrete drag metal rock stone earth.wav](https://freesound.org/s/545562/), by rsellick, CC0 |
 | fs_559079 | [Foley_Leather_Stress_Mono.wav](https://freesound.org/s/559079/), by Nox_Sound, CC0 |
