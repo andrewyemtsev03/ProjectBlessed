@@ -27,9 +27,16 @@ export const WAYS={
 
 /* THE SEA CAVE, built so that a way onto the island can come up in it: the eastern one of the two (design/world/README.md: Under the Hollow Sea). Until that is built its gateway is shut. Its roof has fallen in: HALL is what is left, open to the sky, its middle and half its width.
    GATEWAY stands at its back, hewn by the carvers: at, the middle of its passage; into, which way that leads on into the rock (degrees, as rotationY: 0 the sea, 90 east); how wide, how high, how long it is as it was sculpted. A rockfall closes it (things.mjs).
-   Whoever builds the tunnel, or the slab that is to stand there, takes the rockfall away and begins there. For twelve metres on along that line, three to each side, no trunk and no sculpt stands on the hill, only what may go */
+   Whoever builds the tunnel takes the rockfall away, slides the stone aside (STONE) and begins there, at the height of the landing. For twelve metres on along that line, three to each side, no trunk and no sculpt stands on the hill, only what may go */
 export const HALL={at:[97.6,-5.2],radius:5};
 export const GATEWAY={at:[101.36,-9.88],into:144,width:4,height:3.5,long:5,free:12,shut:'rockfall'};
+/* THE GREAT STAIR from the deep ends in this hall. Its head is a sculpt (things.mjs: #hall_stair): seven steps down from the sand to a landing between the pillars, and from there it goes on behind the stone. All of it in the measure of the gateway: metres to the right of whoever looks at it, metres out of it toward him; hall() says where that is on the shore
+   floor: the landing over the sea. Nothing of it may lie lower than nought, or the sea's water is drawn in it     head: the sand at its top, sides: before the pillars     foot, top: the lowest riser and the last one     end: how far its stone reaches     half, wall: half its width in the clear, how thick its walls are     water: what has dripped from the lintel stands on the landing so high */
+export const DESCENT={at:[101.2,-10],turn:-36,floor:.10,head:1.07,sides:.95,foot:2.6,top:5.66,end:6.83,half:2.0,wall:.62,rise:.137,steps:7,water:.155};
+export const hall=([a,n])=>{const t=DESCENT.turn*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return[DESCENT.at[0]+a*c+n*s,DESCENT.at[1]-a*s+n*c]};
+/* THE STONE before the passage (things.mjs: #lampstone), a hand's breadth ajar. Pushed from the hall it slides to the left, `slide` metres, behind the pillar: then the passage is open. THE LAMP hangs before it (right, out, how high its flame is over the sea). drip: where a drop lets go of the lintel every few seconds, and how high */
+export const STONE={at:[-.13,.42],size:[3.72,3.72,.76],slide:3.9,shut:true};
+export const LAMP={at:[-.05,1.42],flame:2.72,hook:4.42,drip:[.95,1.66,4.42]};
 
 // the river: x, z, half the width of its bed, height of its water
 export const RIVER=[[32.1,-39.8,4.3,1.55],[31.5,-36.8,4.9,1.54],[31.0,-33,4.4,1.5],[30.0,-28,2.4,1.32],[29.0,-22.6,2.2,1.12],[30.2,-16.6,2.6,.92],[31.4,-10.6,3.8,.72],[31.0,-5.6,3.7,.46],[31.8,-.6,4.0,.22],[33,4.6,5.2,.06],[34,9.4,6.6,0],[34.8,14.6,9.5,0]];
@@ -114,7 +121,7 @@ export const CHEST=[
  {id:'sandbar',position:[49.6,21.8],face:[-.9,-.3],area:'river',hidden:'on the sandbar, reached through the shallows of the river mouth, past the trough of the stalkers'},
  {id:'plinth',position:[8.1,-8.6],face:[.9,.3],area:'temple',hidden:'behind the plinth of the horned statue, in the gap to the jungle; one gets in from its east end'},
  {id:'glade',position:[-68.2,-36.3],face:[.62,.78],area:'pocket',hidden:'at the back of the fern glade, between the fallen trunk and the pool'},
- {id:'cave',position:[95.2,-8.9],face:[.42,.91],area:'cave',hidden:'in the sea cave, to one side of the gateway, under the overhang where the dripstone hangs; from the beach one does not see it'},
+ {id:'cave',position:[95.2,-8.9],face:[0,1],area:'cave',hidden:'in the sea cave, to one side of the gateway, under the overhang where the dripstone hangs; from the beach one does not see it'},
  {id:'nests',position:[55.06,-31.15],face:[-.34,.94],area:'nests',hidden:'in the arms of the old mother, whose bones lie round her last nest in a bay of the wood: one gets there only across the whole of the nesting ground, past the one who stands guard'},
  {id:'fallen_tree',position:[-28.5,-48.9],face:[1,.12],area:'lair',hidden:'under the fallen giant, behind the bed of the Tyrant; one gets in round its crown'}];
 
