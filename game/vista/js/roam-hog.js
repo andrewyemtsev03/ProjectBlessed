@@ -25,7 +25,7 @@ export const NUMBERS={
 export const BARN={...NUMBERS,pack:[3,3],health:24,size:.75,walk:1.5,run:5,turns:2,circles:5,pairs:null,toss:null,
  charge:{damage:5,push:.7,warns:1.00,locks:.30,speed:6,length:7,half:.45,rests:1.20,near:3,from:7,clip:'charge_wind3'}};
 // ================================================================================================================================================
-import {Sound,hears} from './hog-snd.js';import {meets} from './roam-attack.js';
+import {Sound,hears} from './hog-own-snd.js';import {meets} from './roam-attack.js';
 const R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),hyp=Math.hypot,TAU=Math.PI*2;
 const NOSE=.953/* from its middle to the snout */,LONG=[.62,0,-.62],ROOM=.61/* along its trunk, and how far apart two trunks keep: metres at size 1 */,ICE={hold:.07,next:.028,most:.155,sword:5.7,stop:[.085,.034]};/* struck dead in the ice: as the frozen dead (fight-dead.js) */
 

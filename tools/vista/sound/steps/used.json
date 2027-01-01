@@ -177,5 +177,30 @@
   "fs_530589",
   "jv_clothes1",
   "jv_clothes2"
+ ],
+ "litter/walk": [
+  "fs_264474",
+  "fs_455063"
+ ],
+ "litter/run": [
+  "fs_319225",
+  "fs_455063"
+ ],
+ "litter/sprint": [
+  "fs_770095",
+  "fs_455063",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "mud/walk": [
+  "fs_795680"
+ ],
+ "mud/run": [
+  "fs_795680"
+ ],
+ "mud/sprint": [
+  "fs_795680",
+  "jv_clothes1",
+  "jv_clothes2"
  ]
 }

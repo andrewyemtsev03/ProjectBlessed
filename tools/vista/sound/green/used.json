@@ -1,0 +1,131 @@
+{
+ "hogs": {
+  "fs_158746": [
+   "hog-feeding 01"
+  ],
+  "fs_257858": [
+   "hog-feeding 09"
+  ],
+  "fs_352698": [
+   "hog-squeal 08"
+  ],
+  "fs_504626": [
+   "hog-collide 06"
+  ],
+  "fs_842313": [
+   "hog-snort 07"
+  ],
+  "fs_864329": [
+   "hog-snort 04"
+  ],
+  "fs_866683": [
+   "hog-collide 01"
+  ],
+  "fs_870717": [
+   "hog-hooves-mud 02"
+  ],
+  "jv_bodydirt": [
+   "hog-collide 05"
+  ],
+  "jv_horsestone": [
+   "hog-hooves-stone 02"
+  ],
+  "jv_muffledirt": [
+   "hog-hooves-mud 04"
+  ]
+ },
+ "ground": {
+  "bsb_0554": [
+   "works-rope 07"
+  ],
+  "bsb_0864": [
+   "green-stream 01"
+  ],
+  "bsb_3002": [
+   "green-insects 03"
+  ],
+  "fs_328307": [
+   "wet-clicking 01"
+  ],
+  "fs_384550": [
+   "green-ferns 02"
+  ],
+  "fs_423800": [
+   "green-ferns 01"
+  ],
+  "fs_426074": [
+   "green-sea-above 03"
+  ],
+  "fs_451630": [
+   "green-sea-beach 04"
+  ],
+  "fs_464799": [
+   "wet-water 02"
+  ],
+  "fs_740275": [
+   "glade-fall 06"
+  ],
+  "fs_841053": [
+   "works-chisel 02"
+  ],
+  "fs_868988": [
+   "green-air 01"
+  ],
+  "jv_elesnort": [
+   "green-calls 08"
+  ]
+ },
+ "twins": {
+  "bsb_1632": [
+   "twin-air 03"
+  ],
+  "fs_259542": [
+   "twin-body 05"
+  ],
+  "fs_411742": [
+   "twin-body 01"
+  ],
+  "fs_483316": [
+   "twin-fire 02"
+  ],
+  "fs_520916": [
+   "twin-runout 01"
+  ],
+  "fs_524312": [
+   "twin-stone-torn 01"
+  ],
+  "fs_558254": [
+   "twin-stone-torn 02"
+  ],
+  "fs_635049": [
+   "twin-flesh 03"
+  ],
+  "fs_637641": [
+   "twin-flesh 07"
+  ],
+  "fs_811939": [
+   "twin-drag 09"
+  ],
+  "jv_dragslide": [
+   "twin-drag 07"
+  ],
+  "jv_heavystone": [
+   "twin-stone-in 07"
+  ],
+  "jv_pickshovel2": [
+   "twin-stone-in 06"
+  ],
+  "jv_plunge": [
+   "twin-thrust 01"
+  ],
+  "jv_slidegravel": [
+   "twin-runout 07"
+  ],
+  "jv_tarp": [
+   "twin-start 04"
+  ],
+  "jv_whoosh2": [
+   "twin-pass 12"
+  ]
+ }
+}

@@ -19,7 +19,7 @@ export const FILES=[...new Set([...Object.values(OWN),'wild-clear',...WATER,...L
 export const prepare=async g=>{frame.uGridC.value=1.2;await g.load(FILES);g.alias=OWN};
 // his light in the open: as in the sun court, a little less, for here the sky is all round him
 KEYS.wild={to:.66,k:4.6,c:[.95,1,1.07],sheen:.005};
-/* the haze over kilometres: how much a metre has at the sea, and how high it reaches */export const FAR={a:.00021,high:620};
+/* the haze over kilometres: how much a metre has at the sea, and how high it reaches */export const FAR={a:.00032,high:620};
 const hour=Shore.prototype.hour;
 export class Wild{
  static weather(w){return new Dust(w,{...w.place,land:w.place.land})}

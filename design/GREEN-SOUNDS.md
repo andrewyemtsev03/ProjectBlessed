@@ -4,67 +4,116 @@ From the sound engineer (agent 173, 2027-01-02).
 
 ## world.html: two lines switch it on
 
-`game/vista/js/wild-snd.js` is ready. In `gpu/wild/main.js`:
+`game/vista/js/wild-snd.js` is switched on since 2027-01-02. In `gpu/wild/main.js`:
 
     import {hear} from '../../js/wild-snd.js';          // at the top
-    const sound=hear(V);                                // behind  const V=globalThis.VISTA={..}
-    sound.step(paused?0:dt);                            // in  one(dt),  behind  world.step(..)
+    const sound=hear(V);                                // behind the line that makes V.ear (hear takes that one and does not step it)
+    sound.step(paused?0:dt);                            // in  one(dt),  behind  ear.step(..)
 
 Then he has footsteps, and round him lie surf, waterline, single waves, rivers, jungle, insects and leaves in the gusts. No far calls: they are the island's (`design/world/first-green/`). Where the sea, the rivers and the jungle are it reads from the plan (`grey.json`, `coast.bin`); the town's fields are taken out of the jungle. `V.ear.toggle()` is the switch for the sound (the other pages have it on a key). Sound begins with the first click or key, as the browser demands.
+
+### Jungle, works, wet: which ground he is on
+
+It knows by itself: the jungle from the plan, the works and the wet ground from the outlines in `GROUNDS` (top of `wild-snd.js`): the Carvers' Camp and Yard; the Strand and the Drowned Steps as far as 22 m from the sea. Nothing has to be called. To put a ground somewhere else, one more word in the same line:
+
+    const sound=hear(V,{works:[{ring:[[x,z],..]},{position:[x,z],radius:20}], wet:[..], yard:[x,z]});
+
+`works` and `wet` replace the outlines, `yard` is where the one chisel stands. `sound.ground()` answers `jungle`, `works`, `wet` or `open`. From one ground to the next it takes some 20 m.
 
 What the plan does not know is said as it is built, in metres of the plan:
 
     hear(V,{streams:[{line:[[x,z],[x,z]],width:2}],      // the brook beside the road
-            open:[{position:[x,z],radius:12}],           // a clearing: the leaves are farther off. Also each place of the carvers' works, as wide as it is swept: there it goes quiet
+            open:[{position:[x,z],radius:12}],           // a clearing: the leaves are farther off
             rocks:[..],caves:[..]})
 
 Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` metres from its edge, below 0 inside.
 
-**What plays today** are the Lost Shore's own beds, which are in the game. They were never recorded in a jungle. The green region's own come from the folders `green-*` once the listener has chosen; they go into `wild-snd.js`, and the two lines stay as they are.
+**What plays** are the green region's own beds (`js/green-snd.js`, `snd/place/green/`); the listener has passed them (2027-01-02). Far calls: `calls:true`, for the island alone.
 
-**His steps.** `place.under(x,z)` answers what is under a boot. Today it says `sand` for everything but water and rock. Of the sets that exist I would use:
+**His steps.** `js/wild/place.js` says `hear:{place:'green'` since 2027-01-02 (the shore's grounds, and with them earth, wet leaves and mud). Still asked for: `under(x,z)` there says what lies under him. It answers `sand` almost everywhere today.
 
-| ground | answer today | later |
+| ground | `under` answers | state |
 |---|---|---|
-| the worn slabs of the Carved Road | `slab` (real recordings, passed, walk, run and sprint) | the same with a leaf on top: folder `green-litter-steps` |
-| the road between slabs, trodden and dusty | `paving` (passed) | stays |
-| broken masonry, scree | `rubble` (passed) | stays |
-| forest floor, trodden earth | `paving`, the nearest | `earth` (live, all three gaits) |
-| mud | `paving` | a new set: folder `green-mud-steps` |
+| the worn slabs of the Carved Road, clean | `slab` | in the game |
+| slabs and floor under wet leaves | `litter` | held, second trial; sounds as `earth` till then |
+| forest floor, trodden earth | `earth` | in the game, but only with `place:'green'` |
+| mud, the wet ground | `mud` | thrown out, new recordings to choose from; sounds as `earth` till then |
+| road dust, broken masonry | `paving`, `rubble` | in the game |
 | beach | `sand` | the owner is thinking about a pack |
-
-So one line in `js/wild/place.js` is worth it at once: where the road lies, `slab`.
-
-## To choose
-
-`green-air`, `green-insects`, `green-ferns`, `green-calls`, `green-stream`, `green-sea-above`, `green-sea-beach`, `green-litter-steps`, `green-mud-steps`: see [SOUND-SOURCES.md](SOUND-SOURCES.md). Planned over one another along the road: the air always; insects near the trees, silent when something large calls; ferns with the wind; the sea from above grows from some 190 m on and gives way to the beach at the water.
 
 ## The three grounds (design/world/first-green/, "In his ears")
 
 | ground | what he hears | folders |
 |---|---|---|
 | the jungle | loud: air, insects, ferns, all at once; hogs in it | `green-air`, `green-insects`, `green-ferns`, `hog-feeding` |
-| the works | quiet. Give each place of them to `open` (above): leaves and insects draw back. Then only a rope, single creaks 6 to 20 s apart, and one chisel far off in the direction of the yard, one to five uneven blows, then nothing for 10 to 30 s; it stops for good when he is within some 30 m | `works-rope`, `works-chisel` |
+| the works | quiet. Leaves and insects draw back. Then only a rope, single creaks 6 to 20 s apart, and one chisel far off in the direction of the yard, one to five uneven blows, then nothing for 10 to 30 s; it stops for good when he is within some 30 m | `works-rope`, `works-chisel` |
 | the wet ground | water a hand deep, and a dry clicking all round him, 2 to 10 m away. It stops within .3 s when he stands still and begins again, one click at a time, a second or two after he walks on. So it is never a loop: single clicks, set by the page | `wet-water`, `wet-clicking` |
 
 `green-calls` is for the island alone: the mainland has no dinosaurs, and `wild-snd.js` plays no far calls there.
 
 ## The Tusk hog
 
-In the game since 2 January (`?enemy=hogs`), every sound borrowed from the shore's animals. `js/hog-snd.js` says at each line what it wants. The body tells all of these already. Its `steps` carry only `run`, not the ground; the ear can ask the place (`place.under(x,z)`), as it does for his boots, once the place answers with more than sand.
+Its own sounds are released (2027-01-02), and **in the game**. `js/hog-own-snd.js` answers the same names as `js/hog-snd.js`. In `js/roam-hog.js`:
+
+    import {Sound,hears} from './hog-own-snd.js';        // was './hog-snd.js'
+
+Hooves are stone or mud by what the ear says is under them (`place.under`). Only the whoosh of the toss is still borrowed (`club-air`).
+
+**The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`. Since 2027-01-02 it holds fifteen: short grunts and snorts (01-08, 15), short squeals (10 first, then 11, 09, 12) and lighter hooves for meadow earth (13 first, 14). 01-03, 09, 10, 11 and 14 come from the Tusk hogs' own folders.
+
+## The Haulers
+
+In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings to choose from lie in nine folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). No voice, no word, nothing that holds a note. The page tells every moment already, so nothing is asked of `roam-hauler.js`: what is cut goes into a file of its own beside `hauler-snd.js`, held, with the same names.
 
 | told as | borrowed now | folder | how it will be cut |
 |---|---|---|---|
-| `calls`: one has found him | `club-grunt` | `hog-snort`, `hog-squeal` | ONE hard snort on `calls`, always from the same few takes, so that he learns it; the squeal stands on the clip's own moment, .26 s into `notice` |
-| `alert`, `gives_up`, `snorts`, `grunts` | `club-grunt` | `hog-feeding` | short single grunts, 8 or more, no take twice running |
-| `snuffs`, `digs` | `club-breath`, `club-scrape` | `hog-feeding` 02, 04, 05 | sniffing and smacking, under everything |
-| `draws` (charge .75 s, toss .60 s), `paws` | `club-grunt`, `club-scrape` | `hog-hooves-mud` 01; a short snort for the toss | each rake of the forefoot on its own `paws`: those are the charge's warning, the snort before it stays below them |
-| `steps` walking and running | `runner-step` | `hog-hooves-stone`, `hog-hooves-mud` | one contact a foot, by the ground; the nearest hog whole, the others far less, as the listener passed it for the runners |
-| `skids` | `club-furrow` | `hog-hooves-stone` 04, `hog-hooves-mud` 01 | several hooves that brake at once |
-| `swipes`, `struck` | `runner-yelp` | `hog-squeal` | rough, cut off after .2 to .4 s |
-| `crash` with `hog` or `stone` | `club-thud`, `runner-body`, `club-horn` | `hog-collide` | the knock on the frame, the weight .02 s behind it; on stone only the knock is harder. Then the breath of `hog-feeding` 01 while it lies dazed |
-| `dies` | `club-die` | `hog-squeal` 01, 03, 04 | one long squeal that breaks off |
+| `breath` | `club-breath` | `hauler-breath` | single breaths out, 8 or more; the two men never the same one, a few hundredths apart. Much quieter than the stamp and the rope |
+| `stamp` | `club-thud` | `hauler-stamp`, weight from `hauler-steps` | ONE blow for both, always from the same few takes: with `tight` it is the warning he learns |
+| `tight` | `rope_creak` | `hauler-rope-tight` | the jerk on the frame, the fibres working behind it until they run |
+| `creaks` | `rope_creak` | `hauler-rope-tight` 03, 05, 07 | single creaks, never in time |
+| `drag`, `coil` | `club-scrape` | `hauler-cord-on-stone` | short strokes, quiet |
+| `steps` | `court/step_slab` | `hauler-steps` | bare soles, on stone and on earth, by what the ear says is under them |
+| `cut` | `cloth_snap`, `rope_creak` | `hauler-rope-cut` | the crack on the frame of the blow, torn threads and slack ends behind it |
+| `body`, `lands`, `wall` | `runner-body` | `hauler-fall`, `hauler-leaves` | knees, then chest; the two men never the same fall |
+| `swipes`, `wounds` (the shoulder) | `club-air`, `club-thud` | `hauler-leaves`, `hauler-shoulder` | the skirt as he starts, the dull blow as he meets him |
+| `struck`, `draws` | `club-breath` | `hauler-breath` 07 | the air driven out of him, without voice |
+
+## The Rope men
+
+In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recordings to choose from lie in seven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). `roam-ropeman.js` tells every moment already; what is cut goes into a file of its own beside `ropeman-snd.js`, held, with the same names.
+
+| told as | borrowed now | folder | how it will be cut |
+|---|---|---|---|
+| `round` {rate} | `club-air` | `rope-sling` | one pass for each turn, never a loop: six slow, six quick, chosen by `rate`. It is his warning, so it stands clear of the jungle |
+| `looses` | `club-air`, `club-breath` | `rope-sling` 04, 05 | one longer pass that goes away |
+| `stone` {hit} | `club-thud`; `step_slab`, `club-scrape` | `rope-stone-hit` | in him: dull, with a hard front; beside him: one blow, then the stone's own small jumps |
+| `drag`, `hauls` | `club-scrape` | `rope-hook-drag` | 1 s, slow and uneven; then the jerk back, .4 s |
+| `throws`, `hooked` | `club-air`, `cloth_snap`, `club-thud`, `rope_creak` | `rope-cord-tight` | the cord runs, one jerk on its frame, thin creaks while he pulls |
+| `shoves` | `club-thud` | `rope-shove` 01, 02 | two hands as one blow |
+| `draws`, `struck` | `club-breath` | `rope-shove` 03-05 | one breath out, no voice; other takes than the Haulers' |
+| `steps` | `court/step_slab` | `rope-steps` | lighter than the Haulers', another recording |
+| `body`, `lands`, `wall` | `runner-body` | `rope-man-falls` | the body, the cord behind it, and two or three stones that knock once |
+
+## The Quarry King
+
+He is being made (card in `design/world/first-green/creatures.md`); there is no sound file of his in the project yet. Recordings to choose from lie in eleven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). The air round the block never holds a pitch; he beats his chest once, never in time; he roars once in the whole fight.
+
+| moment of the card | folder | how it will be cut |
+|---|---|---|
+| he lives: breath like a bellows | `king-breath` | in and out as two sounds, six of each, 1 s and longer; the code sets their pace, slow at rest, quicker in phase 3. It is quiet: the warnings stand over it |
+| a cough | `king-cough` | single, .3 s, three or four; only the burst of air |
+| the block behind him | `king-block-drag` | pulls of 1 to 2 s with the jerk in front, as long as he walks; silent when he stands |
+| Block round: the rope goes tight, the block lifts, one circle | `king-rope-air` 05, 06, then 01, 02 | the creak on the frame the rope goes tight: that is the warning. Then one pass as long as the circle (.45 s), placed where the block is |
+| Block down: once over his head, into the floor, stuck 1.9 s | `king-rope-air`, `king-block-strikes`, `king-slab` 05 | the pass (.42 s), the blow on its frame, a few pieces after it, then nothing |
+| Fists: his chest once, then both on the stone | `king-fists-and-chest`, weight from `king-block-strikes` 03 | one blow on the chest in the warning; two fists as one blow |
+| Torn slab | `king-slab` 02-04, then 01 | it breaks loose in the warning, it lands on its frame |
+| his steps, his run | `king-steps` | single set-downs, eight or more, in the order the figure sets them |
+| the rope frays, the rope breaks | `king-rope-breaks` | torn strands at each blow into the block; the crack once, weight under it, the end that flies back |
+| the one roar | `king-roar` 01 | once, slowed until it has his size, never mixed with another animal unless the listener asks for it |
+| his fall | `king-fall` | knees, body, the breath out, a few stones |
+
+What nobody has found: a cough of a large animal close by; the hum of a heavy rope that is not a tone; a slab really lifted out of a pavement; a thick rope really parting under load (what there is, is thin); steps of an ape on its knuckles.
 
 ## The waterfall in the glade
 
-Folder `glade-fall`. 6.8 m high, 2.2 m wide, falls free, its foot at x -59.9, y 1.6, z -40.4. The place already says how far the nearest fall is (`place.heard.areas.fall`, metres from its foot), so nothing is needed from Marlow. To be wired in `js/shore-place-snd.js` when a source is chosen: one bed `fall`, about -34 LUFS at the foot (the surf is -38), half as loud at 6 m, gone at 45 m, duller with the distance; behind the falling water the low half stays and the top goes. `js/tell-mix.js` turns down the fight under a warning, not the beds of a place, so the fall has to leave room by itself: it is cut lower between 1 and 4 kHz and measured against the warnings of the runners, the stalker and the flyer before it goes in. The river's fall at x 31.9, z -41.9 is as silent and would get the same recording, a little lower.
+Wired in `js/shore-place-snd.js` and in the game (the listener: KEEP, do not raise it). The place already says where its foot is (`place.heard.areas.fall`), so nothing is needed from Marlow. -34 LUFS at the foot, 12 dB less at 30 m, darker with every metre, gone at 64 m. 4 dB are taken out round 2 kHz, where the warnings lie. In the open country: `hear(V,{falls:[{position:[x,z],radius:3}]})`.

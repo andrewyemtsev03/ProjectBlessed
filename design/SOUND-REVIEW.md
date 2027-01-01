@@ -327,11 +327,96 @@ The "takes" clips go a0 b0 a1 b1 and so on, without the numbers that are out. Se
 
 *Her verdict and the revision* (2027-01-02; held until she has heard the run meet the sprint): KEEP walk a0 a1 b0 b1, run a0 b0 a1 b1. Done: walk a2 3 dB less from .10 s on; run a2 the second knock 2 dB further below its landing than it was, measured after the brightening; above 600 Hz the whole walk is 2 dB and the whole run 4 dB brighter, each take as loud as before; the sprint is the same file to the byte. Two contacts in reserve on the b foot of the walk, b2 and b3, from `tile-3` 04 (`fs_813622`) at 1.12 and 3.46 s: brought to the tone of the walk, what follows the landing raised by 4 dB because that slab is drier than the tiles, and in b2 one tap at .09 s taken down by 8 dB above 800 Hz. Clips as before; the order in `steps-tile-walk-takes` is a0 b0 a1 b1 a2 b2 b3, in `steps-tile-run-takes` a0 b0 a1 b1 a2.
 
+**The tile is in the game** (the listener, 2027-01-02): walk a0 b0 a1 b1 a2 b2 b3 and run a0 b0 a1 b1 a2 KEEP, unchanged; the sprint as it was. The tombs' tiles have all three gaits; the borrowed stone is gone from there.
+
 **Sand**: none of `sand-2`; 09 at 0-5.5 and 15.5-19 and 05 at 10-17 are references only. Wanted: substantial leather hiking boots on a sheltered inland dune, 10 to 15 cm of loose dry sand, the microphone 30 to 50 cm beside the track, low, out of the wind; real walk, jog and sprint; a muffled landing that deepens under the weight, then a short push of grains. The owner is asked how to go on; no searching until then.
 
 ### The twin blades
 
-Nothing of their own yet: every sound is borrowed from Thorn-iron. **To choose from** (2027-01-02): 86 uncut passages in ten folders, `twin-pass`, `twin-wheel`, `twin-air`, `twin-start`, `twin-runout` (both blades), `twin-stone-in`, `twin-stone-torn`, `twin-drag` (Ruinwheel), `twin-thrust`, `twin-body` (Vesper Halo), in [SOUND-SOURCES.md](SOUND-SOURCES.md). Names, moments and how they are switched in: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md).
+Their own sounds are cut and passed, all but the long turn (her verdicts below). **Chosen from** (2027-01-02): 86 uncut passages in ten folders, `twin-pass`, `twin-wheel`, `twin-air`, `twin-start`, `twin-runout` (both blades), `twin-stone-in`, `twin-stone-torn`, `twin-drag` (Ruinwheel), `twin-thrust`, `twin-body` (Vesper Halo), in [SOUND-SOURCES.md](SOUND-SOURCES.md). Names, moments and how they are switched in: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md).
+
+### The hogs, the green region, the glade's fall, the twin blades (2027-01-02)
+
+The listener chose from the source folders; these are her picks (seconds in the candidate files) and what was cut from them. It was held until she had heard it; her verdicts stand below. Cutters: `tools/vista/sound/green/`; authors: `CREDITS.md` there. Clips in the media folder: `green1-` hogs, `green2-` region, `green3-` fall, `green4-` twins; `..-takes` alone and in the order of their numbers, the others as the page plays them.
+
+| sound | her picks | made |
+|---|---|---|
+| hog, feeding | `hog-feeding` 01 40.2-47.5; 09 .4-2.1, 3.2-6.5, 11.4-15.7. More rooting and breathing than grunting | `hog-breath` 9 (4-8 breath alone), `hog-grunt` 9; of what a feeding hog does two thirds are breath |
+| hog, THE WARNING | `hog-snort` 07 .02-.40, fading before the throat; 04 .35-.7 very low under it | `hog-snort` 3: the same first .2 s in all, the warthog 15 dB under it |
+| hog, squeal | `hog-squeal` 08 .8-1.35, 2.8-3.5, cut off before it climbs; reserve 05 .08-.6 | `hog-squeal` 7 (6 is the reserve), `hog-die` 3 (slowed, breath behind it) |
+| hooves | stone: `hog-hooves-stone` 02 4.7-8.1, 10.3-12.8, reserve 01. Mud: `hog-hooves-mud` 02 34-39, 43-47 over 04 7.2-11.5 | `hog-stone` 9, `hog-mud` 8, single contacts. In the gallop they fall unevenly and some are left out, so that no horse is heard |
+| scrape, skid | mud 02 40-41.5, one backward movement | `hog-scrape` 3, `hog-skid` 2 (mud), `hog-brake` 2 (stone) |
+| collision | `hog-collide` 01 0-.35; 05 2.5-3.2, 8.4-9.2 within 30 ms; reserve 06 | `hog-clash` 3, `hog-crash` 2 (into stone); the low weight under them is the reserve 06, without its loose material, `hog-fall` 3, `hog-dazed` 3 |
+| the beds | air 01; insects 03; ferns 02, 01; stream 01; above the sea 03; beach 04; shallows `wet-water` 02 | eight loops of 22 to 38 s, both sides different |
+| the works | rope 07; chisel 02, the dullest, iron tail -4 dB, never the recorded rhythm | `rope` 9, 6 to 20 s apart; `chisel` 7, one to five uneven blows, then 10 to 30 s nothing |
+| wet ground | `wet-clicking` 01 20-32, never a loop, stops with him | `click` 12, `handful` 12 (.12 to .46 s), `lap` 5 |
+| calls (the island only) | `green-calls` 06, 08, very distant | `call` 4, no top, a dull echo |
+| wet leaves | `green-litter-steps` 04 | `steps/litter`: walk 6+4, run 5+4, sprint 5+4 |
+| mud | `green-mud-steps` 02 | `steps/mud`: walk 7+7, run 6+6, sprint 6+6 |
+| the fall | `glade-fall` 06 4-26; about 12 dB less at 30 m, room for warnings; reserve 03 | one loop of 36 s, -4 dB round 2 kHz; 12 dB less at 30 m, darker with every metre, gone at 64 m |
+| twins, the spin | `twin-pass` 12, all eight; nothing continuous | `pass` 8, shuffled, every one once before one comes back; `start` 2, `last` 3, `boot` 2; `flesh` 8 wet slides; `fire` 9, with one pass in three to five |
+| twins, the cloth | `twin-air` 03, 15-18 dB under, drop it if it fills the gaps | `cloth` 6, 16.5 dB under. `CLOTH=false` in `js/unique/twinblade-snd.js` takes it out |
+| twins, in the ground | `twin-stone-in` 06 over 07; `twin-stone-torn` 01 over 02; `twin-drag` 07 stone, 09 earth | `in` 3, `grind` 2, `torn` 3, `drag` 4, `soil` 4 |
+| twins, the lance | `twin-thrust` 01; `twin-body` 01, 05 | `thrust` 3, `body` 4 |
+
+Most uncertain by her own word: the sprint on wet leaves, the sprint in mud, the hogs' hooves in mud, the cloth layer. Reserves not cut: `hog-hooves-stone` 01, `green-insects` 01, `green-sea-beach` 01, `green-litter-steps` 07, `green-mud-steps` 03, `glade-fall` 03.
+
+### Her verdicts on the held sets (2027-01-02)
+
+The listener could not run the game (her browser was blocked): she judged from the scene mixes, the held files and playback at the game's timing. So these are verdicts of the ear, not of play. Numbers count from 0, as the files do.
+
+| set | verdict | done |
+|---|---|---|
+| `hogs` | KEEP after two cuts. Squeal 6 out (a comic nasal answer), dazed 2: the last bubbling pop faded. The warning snort unchanged, at its level. Skull collision "excellent" | released; squeal 6 is gone, dazed 2 ends at .56 s |
+| `green-beds`, jungle | KEEP air, insects, ferns, stream, far sea, beach, shallows. The strongest gusts about 3 dB less (sheets of rain). Calls 0, 1 out (a hollow that rises and is held, like a ghost), 2, 3 KEEP | released; a gust plays up to 3 dB quieter the stronger the wind; calls 0, 1 are gone |
+| `green-beds`, works | KEEP the quiet, the chisel, the spacing. Rope 5, 6 about 3 dB less (like a ratchet) | both 3 dB less |
+| `green-beds`, wet | KEEP water, clicks, handfuls, the silence when he stops. Laps 2-4: 4 dB less, the hollow gulp shorter; 0, 1 KEEP | 4 dB less, and .27, .21 and .21 s long in place of .52, .34 and .50 |
+| `glade-fall` | KEEP unchanged. Do not raise it | released |
+| `twins` without the long turn | KEEP: cuts, thrusts, point into a body, stone in, grind and tear ("the strongest part"), drag, boot, start, the last three. Wet cuts in the spin 3 dB less. Fire 0-4 KEEP, 5-8 out (coarse pops) | released, the two changes made |
+| `twins`, the long turn | REDO: single passes are good, but held long at four a second the short puffs tire and sound like cloth slapped through air, Grace most | held by itself as `twin-spin`; Thorn-iron's passes until then. To be tried: no cloth; 3 dB less after he has come up to speed; 20-25 ms in place of 50 cut off the front; gaps stay; nothing that runs on |
+| `steps-litter` | REDO. Walk a2 a4 b1 b2 hollow wet pops, others torn paper; run a0 a1 b1 b5 conspicuous; sprint a0 b3 bright. What moves above the ground is louder than the boot | held. Second trial: the passed steps of `earth`, unchanged, and 8 to 9 dB under each the pressing of wet leaves (`fs_455063`) within the same contact. Clips `green5-steps-litter-*`, `green5-steps-earth-then-litter-*`. New recordings: `green-litter-steps-2` |
+| `steps-mud` | REDO, the whole family: a sharp clap, then a small thing dropping into water. Wanted: heavy boots in shallow, cohesive clay, the weight first, a little suction after | held, not cut again yet. New recordings: `green-mud-steps-2` |
+
+### Her picks for the Watch (2027-01-02)
+
+Seconds in the candidate files. No take serves both kinds. To be cut next, held.
+
+| Rope men | picks | not |
+|---|---|---|
+| `rope-sling` | 01: slow .08-3.1, quick 5.0-9.8, each crossing by itself, no floor, no final stop. Letting go, to try: 05 at 0-.35, 2.0-2.35, 4.0-4.4; reserve 06 | 02, 03 (they whistle), 04 |
+| `rope-stone-hit` | beside him: 01 at 22.9-23.7, 24.6-25.2; 06 at 20.15-20.95; 03 at 0-.35 for a clean first strike. Body (stand-in, for a trial): 08 at 10.72-10.98, 11.99-12.25, 13.15-13.4, the first 25-40 ms of 03 under the front at -10 dB, no later jumps | 02 (voices), 05 (rings) |
+| `rope-hook-drag` | 02: drag .35-1.45, 2.1-3.15, 4.4-5.45; back 5.8-6.25, 6.7-7.15; less of the very low rolling; a small catch from 03 at .1-.35 if needed. The hook stays small | 01 (groans like a heavy door), 05, 07 |
+| `rope-cord-tight` | through the hand 03 at 3.5-4.25, 5.2-5.95, 7.4-8.2, hiss out; jerk 02 at 4.30-4.52, 6.77-7.0; creak 04 at .25-.65, .9-1.25 or 06 at .25-.65, well below the jerk | 01, the long creak in 07 |
+| `rope-shove` (for a trial) | 01 at 5.52-5.85, 8.23-8.56, 10.5-10.85, 12.48-12.85, the slap of the fingers 4 dB down; 02 at 6.84-7.12 8 dB under it. Two hands at once, no second slap. Effort: 04 near .6, 2.53, 4.70, 6.85, 8.91, 11.09, .3-.45 s, no breath in | 05 |
+| `rope-steps` | 03 at 5.0-8.1, 10-13.7, 15.5-20.5; scuffs 01 at .55-1.15, 2.55-3.15, 14.6-15.0. Backward: a very short scuff before a light landing, 8-12 dB below the foot, never reversed | |
+| `rope-man-falls` | body 01 at 14.1-14.85, 17.15-17.8, 19.4-20.0, no wooden tail; cord 04 at 0-.32 or 05 at 0-.35, 8 dB under; stones 03 at 21.1-21.7, one cluster after the body; reserve 06 at 37.3-37.85 | 02 |
+
+| Haulers | picks | not |
+|---|---|---|
+| `hauler-breath` | 03 near .28, 1.55, 2.85, 4.16, 5.45, 6.79, 8.14, 9.58, 11.0, 12.36, singly, no breath in; the two men from different takes, displaced. Struck, shoulder: 07 near .97, 3.62, 5.12, 7.61, 9.20, .3-.45 s | 04-06, 09 |
+| `hauler-stamp` | 06 at 2.74-3.05, 4.45-4.75, 6.73-7.05 (heel), 02 at .46-.8, 3.0-3.35, 7.74-8.05 (weight, 5-7 dB below), fronts aligned; one stamp for the pair, the rope's creak right behind it | 01, 03, 04 |
+| `hauler-rope-tight` | jerk 01 at 9.30-9.55, 12.28-12.55; under load 07 at 8.55-9.15, 10.25-10.85, 11.5-12.15; idle 04 at 9.9-10.35, 12.55-13.15, very quiet. A whole bundle takes the weight at once | 02, 05, 06 |
+| `hauler-cord-on-stone` | 01 at 2.4-3.15, 4.8-5.55, 8.1-8.8, 20.1-20.8, single strokes, low; coil 03 at .45-.78, 1.65-1.95 | 04, 05; 02 is the Rope men's |
+| `hauler-steps` | 01 at 2.5-6.9, 9.4-14.5 (rounder, less clap); weight `hauler-stamp` 05 at .15-3.7, 6 dB under on stone | 02, 05 |
+| `hauler-rope-cut` | 01 at 0-.20 on the frame; 04 at .15-.62 behind it; 02 at 2.72-3.12, quieter. The blade cuts once | 03, 05, 06 |
+| `hauler-shoulder` | 01 at .32-.65, 9.61-9.95, 11.54-11.9; heaviest 03 at 30.24-30.5, 8 dB beneath | 02, 04 |
+| `hauler-fall` | 01 at 14.85-15.55, 16.93-17.58, 19.3-20.0, 21.45-22.15; 05 at 1.25-2.2, 12.3-13.6; 06 at 0-.95 heaviest, on earth. Two men, two recordings, no bright taps after | 02, 03, 07 |
+| `hauler-leaves` | 02 at 28.8-29.4, 30.15-30.7, 31.1-32.6, short; 01 at 19-22 very quiet under a falling body | |
+| `works-rope` | 07 stays the creak of the place; 01 to the Haulers' tension; 03, 05 to the Rope man's cord; 08 at 24.4-25.7 reserve for a great rope at the works | 09, 10 |
+
+Recordings that lie in both: five pulls tight: Rope men 4.36, 6.83, Haulers 9.36, 12.34. Shoulder against a wall: Rope men 6.90, Haulers .39, 9.67, 11.60. Five hard breaths: Haulers. Six breaths out, twelve dull blows, barefoot run, bare sole scuffs, bodies on wood, rope rubbed over a hand: Rope men. The snatched cord with a whistle: nobody.
+
+### The Haulers and the Barn hogs
+
+**To choose from** (2027-01-02, nobody has heard them): 61 uncut passages in ten folders, `hauler-breath`, `hauler-rope-tight`, `hauler-cord-on-stone`, `hauler-stamp`, `hauler-steps`, `hauler-rope-cut`, `hauler-fall`, `hauler-shoulder`, `hauler-leaves` and `barn-hog`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). The Haulers keep their borrowed sounds until then. The Barn hog uses the Tusk hog's own sounds 1.18 times as fast, held with them (`hogs`): clip `barn-hogs-from-the-tusk-hogs`; the question is whether that is enough.
+
+### The Rope men
+
+**To choose from** (2027-01-02, nobody has heard them): 44 uncut passages in seven folders, `rope-sling`, `rope-stone-hit`, `rope-hook-drag`, `rope-cord-tight`, `rope-shove`, `rope-steps`, `rope-man-falls`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). They keep their borrowed sounds until then. Some recordings lie in a Hauler's folder as well: what one of them gets, the other does not.
+
+### The Quarry King, and more for the Barn hogs
+
+**To choose from** (2027-01-02, nobody has heard them): 67 uncut passages in eleven folders, `king-breath`, `king-cough`, `king-block-drag`, `king-rope-air`, `king-block-strikes`, `king-slab`, `king-fists-and-chest`, `king-steps`, `king-rope-breaks`, `king-roar`, `king-fall`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). `barn-hog` has six more (10-15): short squeals, lighter hooves, pigs in straw; 01-09 are as they were. Questions: is the gorilla of `king-roar` 01 enough, slowed; does anything in `king-rope-air` sing.
 
 ### The held-back sets
 
