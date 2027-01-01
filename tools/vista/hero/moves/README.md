@@ -1,4 +1,6 @@
-# Twelve moves out of movement (?moves=1)
+# Blows out of a roll (?moves=1)
+
+**Since 1 Jan 2027 only the roll has moves of its own** (the third column of the table). Those out of a sprint and for a click behind him are gone at the owner's word: there it is the plain blow, and a sprint ends with the click. How fast he walks under any blow is one constant, `ATTACK_WALK` in `game/vista/js/fight.js`: .30 of his run (1.4 m/s), daggers 1 (as ever), Thorn-iron .22 (1.0 m/s). `plain-real.mjs [--only longsword,..]` plays all of that with real keys, for every weapon. The rest of this section tells how the clips were made; `keys.mjs` still makes all twelve.
 
 A trial for the one-handed weapons in either hand and the Thorn-iron blade in both. `gpu-fight.html?enemy=dead&moves=1`; without `moves=1` nothing of it is loaded. The click is the one of the hand that holds the weapon. The rules are `game/vista/js/hero-moves.js` (its numbers stand at the top, `TRY`; which weapon has which move, `OWN`), the clips `game/vista/assets/hero/moves.json`. hero.glb and hero.json are untouched. Cinder Maw, the Giant's Bone and the moves of both clicks stay as they are. `&hold=thornblade` (any weapon in his bag) puts that one in his hand as the fight begins.
 
@@ -11,7 +13,7 @@ A trial for the one-handed weapons in either hand and the Thorn-iron blade in bo
 
 In the left hand each is the mirrored clip, `<name>_l`, solved for the left arm and its own grip.
 
-**Walking with the Thorn-iron blade** (`HEAVY` in hero-moves.js): with a key held he goes on through its six plain swings at 2.7 m/s, what the stride of `two_walk` is made for; 2 m/s while he hauls it back, 3 as it comes round. While the blade sticks in the ground (`thorn_bury`) he stands. In the held charge he creeps, 1.25 m/s down to 0.8 as it grows. The guard and shove, the answer to a caught blow and the released charge stay planted. The clips are his own, made ready when the fight begins (`walked()`: `thorn_1_w` and so on): no leap and no lunge of the hips, and the full turn of `thorn_3` is the fight's, so that his legs go round with him.
+**Walking with the Thorn-iron blade** (`HEAVY` in hero-moves.js): with a key held he goes on through its six plain swings at 1.0 m/s; .75 m/s while he hauls it back, 1.1 as it comes round. While the blade sticks in the ground (`thorn_bury`) he stands. In the held charge he creeps, 1.25 m/s down to 0.8 as it grows. The guard and shove, the answer to a caught blow and the released charge stay planted. The clips are his own, made ready when the fight begins (`walked()`: `thorn_1_w` and so on): no leap and no lunge of the hips, and the full turn of `thorn_3` is the fight's, so that his legs go round with him.
 
 | File | What |
 |---|---|

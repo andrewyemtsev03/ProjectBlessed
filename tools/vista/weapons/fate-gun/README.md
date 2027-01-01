@@ -5,16 +5,16 @@ The Cinder Maw's twin: the same type, moves, reach, reload and plain harm. Fate 
 | What | Where |
 |---|---|
 | Numbers of the trait (12 in 100, a boss takes double) and its words on the card | `game/vista/js/chaos-weapon.js`: `FATE`, `TRAITS`, `traitSays` |
-| The colours of its pale fire, pearl warmed as candle smoke is | `game/vista/js/fate-fx.js`: `PALE`, out of `FATE` in `maw-fx.js` (cards and the skill tree keep that one). The flame itself, of the shot, the vanish and the specials (`chain-fx.js`), is `FLAME` beside it: darker in the body, stronger rose and green. `hero-chain.js` and `scattergun-fx.js` take theirs from `PALE` |
+| The colours of its fire: bone in the core, pale gold-green, a body the green of deep sea, nearly black within (owner, 1 Jan: "similar but different color") | `game/vista/js/fate-fx.js`: `PALE`, the one place: shot, vanish, lamp, and `hero-chain.js`, `scattergun-fx.js`, `chain-fx.js` (there a little colder). `BANKED` beside it is the same for the card. The skill tree keeps its pearl (`FATE` in `maw-fx.js`). The sun's own colours of the shot: `NOON..` in `fate-blast.wgsl`; the rim of whoever is eaten: `burnt` in `gpu/material.js`; the light in the cracks of the gun: `make.mjs` |
 | What an execution is: he is held for a beat (`HOLDS`) while the fire climbs him, eaten from hands, feet and skull inward, 0.72 s in all (`TAKES`), a last wisp goes up where he stood, and nothing of him is left after 1.5 s; whoever roams (`roam-beast.js`) goes the same way, in the air too, look at it with `beasts.mjs`; a boss gets a flare where he was struck; on the Tyrant and the Club-tail (`great` in there, `flank` in `fate-fx.js`) it takes hold of the hide on the side he shot from, as large as the part it meets, licks up over the back and goes along with the beast, .4 s and its last thread at .74, look at it with `great.mjs` | `game/vista/js/fate-execute.js`: `TAKES`, `APART` |
 | How a body is eaten, edge aglow | `game/vista/gpu/material.js`: `burnt`. Of the Frozen Dead each bone has its own number, in the bottom row of its place (`elements[3]`), of a Wheel all of him has one (`uBurn`), and his shadow goes when he is half eaten (`userData.eaten`, `gpu/shadows.js`). Both are nought at rest |
 | What is seen of it | `game/vista/js/fate-fx.js`, `gpu/wgsl/fate-*.wgsl` |
-| The shot, the lick over his hand, the fire that takes somebody, the flare on a boss: three kinds in one shader | `fate-blast.wgsl`; its owner's picture: `design/approved/fate-shot-pale-fire.png` |
-| What the flame is made of: veils (`fireveil`: `veil` is the Court's own word), their colour (`pale`), rose and green at the end of a tongue (`skin`) | `fate-pearl.wgsl` |
-| The light it throws on ground, enemies and him | `fate-shine.wgsl` |
-| Streaks and rising embers | `fate-spark.wgsl` |
+| The shot, the lick over his hand, the fire that takes somebody, the flare on a boss: in one shader. The shot is the Cinder Maw's (`maw-blast.wgsl`) body for body. Fate's own in it: it streams more than it writhes, is drawn upward, has threads in it, and its smoke hangs still and is snatched away (`snatch`) | `fate-blast.wgsl` |
+| What the fire that takes somebody is made of: veils (`fireveil`), their colour (`pale`), a little rose at the end of a tongue (`skin`) | `fate-pearl.wgsl` |
+| The light it throws is the fight's lamp, and its breath on the ground the Cinder Maw's own (`maw-burn.wgsl`, 1.3 s), both in `PALE` | `fate-fx.js`: `light`, `marks:true` |
+| Streaks, embers that fall upward, and the threads that run from the bore into whoever was struck and not taken | `fate-spark.wgsl`; `fate-fx.js`: `threads` |
 | How long it lasts: `LIFE` in `fate-fx.js` (1.2 s), the gun's own smoke with it: `brief` in `scattergun-fx.js` | |
-| Sword into gun: the crown over the ground | `chain-burst.wgsl`: `fate()` |
+| Sword into gun: the crown over the ground, as Chaos has it | `chain-burst.wgsl`, colours in `chain-fx.js` |
 | Which gun has whose fire | `game/vista/js/scattergun-fx.js`: `FIRES`, by `infusion` in `weapons.json`; `A.gun.fire('Fate')` |
 
 Another Fate weapon needs only `"infusion": "Fate"` in `weapons.json`: the roll goes with the element of the blow.
@@ -33,4 +33,4 @@ Another Fate weapon needs only `"infusion": "Fate"` in `weapons.json`: the roll 
 
 `gpu-fight.html?demo=1&hold=fategun`; without a bag `?bag=0&hold=fategun` or `?bag=0&hands=longsword+fategun`. `ARMS.fate.chance=1` in the console: every hit executes.
 
-**By day** the shot is another fire than at night (`fate-blast.wgsl`, the branch `day>.5`): a sooty smoke, and in it three sheets of long torn tongues of pale fire that begin in the bore (`gun-stream.wgsl`, shared with the Cinder Maw), because on sunlit sand white is seen only against something dark. The night, the fire on a beast's flank and the executions are as they were. Before and after in any light: `node tools/vista/look/daylight.mjs <folder> shore severance` (header of the file).
+**By day** the shot is, as the Cinder Maw's, another fire than at night (`fate-blast.wgsl`, `bright`): a dark smoke, and in it three sheets of long torn tongues that begin in the bore (`gun-stream.wgsl`, shared with the Cinder Maw). Both guns in any light: `node tools/vista/look/daylight.mjs <folder> shore severance` and `shore maw` (header of the file).
