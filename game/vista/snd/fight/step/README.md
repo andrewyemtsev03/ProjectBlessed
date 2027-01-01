@@ -4,14 +4,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 
 | file | made of |
 |---|---|
-| weight0.wav | jv_bodydirt, jv_heavysteps |
-| weight1.wav | jv_bodydirt, jv_heavysteps |
-| weight2.wav | jv_bodydirt, jv_heavysteps |
-| weight3.wav | jv_bodydirt, jv_heavysteps |
-| weight4.wav | jv_bodydirt, jv_heavysteps |
-| weight5.wav | jv_bodydirt, jv_heavysteps |
-| weight6.wav | jv_bodydirt, jv_heavysteps |
-| weight7.wav | jv_bodydirt, jv_heavysteps |
 | boot0.wav | fs_751281 |
 | boot1.wav | fs_751281 |
 | boot2.wav | fs_751281 |

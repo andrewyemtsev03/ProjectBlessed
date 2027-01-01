@@ -78,7 +78,7 @@
 //   prepare()          while the page loads: builds the desk and reads the recordings, all that would hold up the picture of the first key. Nothing is heard and nothing runs until start()
 //   start()            call inside a click or key handler. Returns a promise that resolves when everything is loaded. Safe to repeat.
 //   update(dt, state)  safe to call before start()
-//   footstep({pos, surface, weight})   surface: 'snow' | 'deepsnow' | 'wetstone' | 'stone'; weight 0..1.5, default 1. Call when the foot lands
+//   footstep({pos, surface, weight, gait, side})   surface: 'snow' | 'deepsnow' | 'wetstone' | 'stone'; weight 0..1.5, default 1; gait 'walk' | 'run' | 'sprint'; side 1 left, -1 right. Call when the foot lands
 //   drip(pos)  snowslide(pos)  crack(pos)  crow(pos, {wings:false})  wings(pos)
 //   drip(pos, {onto, height})      in the choir
 //   splash(kind, {pos, weight})    the hero in water: 'roll' 'slide' 'fall' 'rise' 'drag'
@@ -123,13 +123,12 @@ const KIND = {
   chain_clink:   { bus: 'detail', lufs: -33, ref: 2.5, far: 20, rate: .08, vary: 4,   wet: .12, gap: .35 },
   ribbon_flutter:{ bus: 'detail', lufs: -34, ref: 2,   far: 14, rate: .1,  vary: 3,   wet: .02, gap: .6 },
   ribbon_snap:   { bus: 'detail', lufs: -35, ref: 2,   far: 16, rate: .12, vary: 4,   wet: .05, gap: .3 },
-  /* under every dry step the man on the boot, and now and then the leather of its shaft (tools/vista/sound/real/real.py) */
-  step_weight:   { bus: 'feet',   lufs: -31, ref: 4,   far: 25, rate: .07, vary: 1.5, wet: .02 },
-  boot_leather:  { bus: 'feet',   lufs: -41, ref: 3,   far: 14, rate: .1,  vary: 2.5 },
-  step_snow:     { bus: 'feet',   lufs: -27, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .02 },
-  step_deepsnow: { bus: 'feet',   lufs: -26, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .02 },
-  step_wetstone: { bus: 'feet',   lufs: -27, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .07 },
-  step_stone:    { bus: 'feet',   lufs: -28, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .07 },
+  /* his steps on dry ground lie 6 dB lower than they were made (Astra, 2027-01-01): a step is no blow. In shallow water they were right. Now and then the leather of the boot's shaft (tools/vista/sound/real/real.py) */
+  boot_leather:  { bus: 'feet',   lufs: -47, ref: 3,   far: 14, rate: .1,  vary: 2.5 },
+  step_snow:     { bus: 'feet',   lufs: -33, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .02 },
+  step_deepsnow: { bus: 'feet',   lufs: -32, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .02 },
+  step_wetstone: { bus: 'feet',   lufs: -33, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .07 },
+  step_stone:    { bus: 'feet',   lufs: -34, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .07 },
   drip:          { bus: 'detail', lufs: -33, ref: 2,   far: 13, rate: .12, vary: 4,   wet: .1,  gap: .12 },
   snowslide:     { bus: 'detail', lufs: -28, ref: 4,   far: 45, rate: .1,  vary: 2,   wet: .2,  gap: 3 },
   crack:         { bus: 'detail', lufs: -25, ref: 14,  far: 140,rate: .12, vary: 3,   wet: .3,  gap: 6 },
@@ -164,10 +163,10 @@ const KIND = {
   straw_skitter: { bus: 'detail', lufs: -38, ref: 3,   far: 25, rate: .1,  vary: 3,   gap: .5 },
   shutter_bang:  { bus: 'detail', lufs: -34, ref: 40,  far: 400,rate: .08, vary: 2.5, wet: .3,  gap: 1.5 },
   far_crow:      { bus: 'detail', lufs: -38, ref: 30,  far: 300,rate: .06, vary: 2.5, wet: .3,  gap: 2 },
-  step_earth:    { bus: 'feet',   lufs: -28, ref: 4,   far: 30, rate: .06, vary: 1.5 },
-  step_stubble:  { bus: 'feet',   lufs: -28, ref: 4,   far: 30, rate: .06, vary: 1.5 },
-  step_straw:    { bus: 'feet',   lufs: -29, ref: 4,   far: 30, rate: .06, vary: 1.5 },
-  step_ash:      { bus: 'feet',   lufs: -30, ref: 4,   far: 30, rate: .06, vary: 1.5 },
+  step_earth:    { bus: 'feet',   lufs: -34, ref: 4,   far: 30, rate: .06, vary: 1.5 },
+  step_stubble:  { bus: 'feet',   lufs: -34, ref: 4,   far: 30, rate: .06, vary: 1.5 },
+  step_straw:    { bus: 'feet',   lufs: -35, ref: 4,   far: 30, rate: .06, vary: 1.5 },
+  step_ash:      { bus: 'feet',   lufs: -36, ref: 4,   far: 30, rate: .06, vary: 1.5 },
   roll_earth:    { bus: 'feet',   lufs: -25, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .05 },
   slide_earth:   { bus: 'feet',   lufs: -26, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .05 },
   fall_earth:    { bus: 'feet',   lufs: -21, ref: 5,   far: 50, rate: .05, vary: 1,   wet: .1 },
@@ -186,11 +185,11 @@ const KIND = {
   bottle_roll:   { bus: 'detail', lufs: -35, ref: 3,   far: 45, rate: .08, vary: 2,   wet: .35, gap: 6 },
   slate_shift:   { bus: 'detail', lufs: -34, ref: 5,   far: 60, rate: .1,  vary: 2.5, wet: .35, gap: 3 },
   pipe_shift:    { bus: 'detail', lufs: -36, ref: 3,   far: 45, rate: .1,  vary: 2.5, wet: .3,  gap: 2 },
-  step_brick:    { bus: 'feet',   lufs: -28, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .16 },
-  step_puddle:   { bus: 'feet',   lufs: -27, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .16 },
-  step_shards:   { bus: 'feet',   lufs: -24, ref: 4,   far: 45, rate: .07, vary: 1.5, wet: .2 },
-  step_grind:    { bus: 'feet',   lufs: -29, ref: 4,   far: 40, rate: .08, vary: 2.5, wet: .16 },
-  step_sand:     { bus: 'feet',   lufs: -29, ref: 4,   far: 35, rate: .06, vary: 1.5, wet: .1 },
+  step_brick:    { bus: 'feet',   lufs: -34, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .16 },
+  step_puddle:   { bus: 'feet',   lufs: -33, ref: 4,   far: 40, rate: .06, vary: 1.5, wet: .16 },
+  step_shards:   { bus: 'feet',   lufs: -30, ref: 4,   far: 45, rate: .07, vary: 1.5, wet: .2 },
+  step_grind:    { bus: 'feet',   lufs: -35, ref: 4,   far: 40, rate: .08, vary: 2.5, wet: .16 },
+  step_sand:     { bus: 'feet',   lufs: -35, ref: 4,   far: 35, rate: .06, vary: 1.5, wet: .1 },
   roll_brick:    { bus: 'feet',   lufs: -25, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .2 },
   slide_brick:   { bus: 'feet',   lufs: -26, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .2 },
   fall_brick:    { bus: 'feet',   lufs: -21, ref: 5,   far: 50, rate: .05, vary: 1,   wet: .25 },
@@ -210,12 +209,12 @@ const KIND = {
   lamp_breath:   { bus: 'fire',   lufs: -44, ref: 2,   far: 25, rate: .1,  vary: 3,   wet: .2,  gap: .3 },
   glass_tick:    { bus: 'detail', lufs: -47, ref: 2,   far: 25, rate: .12, vary: 3.5, wet: .25, gap: .15 },
   moth_jar:      { bus: 'detail', lufs: -44, ref: 2,   far: 22, rate: .08, vary: 2,   wet: .15, gap: 2 },
-  step_tile:     { bus: 'feet',   lufs: -29, ref: 4,   far: 30, rate: .06, vary: 1.5, wet: .20 },
-  step_dust:     { bus: 'feet',   lufs: -32, ref: 4,   far: 30, rate: .06, vary: 1.5, wet: .13 },
-  step_bone:     { bus: 'feet',   lufs: -29, ref: 4,   far: 30, rate: .09, vary: 2.5, wet: .18 },
-  step_bone_snap:{ bus: 'feet',   lufs: -26, ref: 4,   far: 30, rate: .08, vary: 1.5, wet: .20 },
-  step_glass:    { bus: 'feet',   lufs: -30, ref: 4,   far: 30, rate: .08, vary: 2.5, wet: .16 },
-  step_glass_crack:{bus: 'feet',  lufs: -27, ref: 4,   far: 30, rate: .07, vary: 1.5, wet: .18 },
+  step_tile:     { bus: 'feet',   lufs: -35, ref: 4,   far: 30, rate: .06, vary: 1.5, wet: .20 },
+  step_dust:     { bus: 'feet',   lufs: -38, ref: 4,   far: 30, rate: .06, vary: 1.5, wet: .13 },
+  step_bone:     { bus: 'feet',   lufs: -35, ref: 4,   far: 30, rate: .09, vary: 2.5, wet: .18 },
+  step_bone_snap:{ bus: 'feet',   lufs: -32, ref: 4,   far: 30, rate: .08, vary: 1.5, wet: .20 },
+  step_glass:    { bus: 'feet',   lufs: -36, ref: 4,   far: 30, rate: .08, vary: 2.5, wet: .16 },
+  step_glass_crack:{bus: 'feet',  lufs: -33, ref: 4,   far: 30, rate: .07, vary: 1.5, wet: .18 },
   roll_tile:     { bus: 'feet',   lufs: -26, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .20 },
   slide_tile:    { bus: 'feet',   lufs: -27, ref: 4,   far: 40, rate: .05, vary: 1,   wet: .20 },
   fall_tile:     { bus: 'feet',   lufs: -22, ref: 5,   far: 50, rate: .05, vary: 1,   wet: .21 },
@@ -240,11 +239,11 @@ const KIND = {
   vulture_shake:  { bus: 'detail', lufs: -41, ref: 2.5, far: 25, rate: .08, vary: 3, wet: .04, gap: 2 },
   vulture_up:     { bus: 'detail', lufs: -25, ref: 4, far: 60, rate: .05, vary: 1.5, wet: .16, gap: .1 },
   vulture_land:   { bus: 'detail', lufs: -30, ref: 3.5, far: 45, rate: .05, vary: 1.5, wet: .1, gap: .1 },
-  step_drift:     { bus: 'feet',   lufs: -30, ref: 4, far: 30, rate: .06, vary: 1.5, wet: .01 },
-  step_paving:    { bus: 'feet',   lufs: -29, ref: 4, far: 30, rate: .06, vary: 1.5, wet: .04 },
-  step_slab:      { bus: 'feet',   lufs: -28, ref: 4, far: 30, rate: .06, vary: 1.5, wet: .06 },
-  step_rubble:    { bus: 'feet',   lufs: -29, ref: 4, far: 30, rate: .09, vary: 2.5, wet: .05 },
-  step_rubble_slip: { bus: 'feet',   lufs: -26, ref: 4, far: 30, rate: .08, vary: 1.5, wet: .08 },
+  step_drift:     { bus: 'feet',   lufs: -36, ref: 4, far: 30, rate: .06, vary: 1.5, wet: .01 },
+  step_paving:    { bus: 'feet',   lufs: -35, ref: 4, far: 30, rate: .06, vary: 1.5, wet: .04 },
+  step_slab:      { bus: 'feet',   lufs: -34, ref: 4, far: 30, rate: .06, vary: 1.5, wet: .06 },
+  step_rubble:    { bus: 'feet',   lufs: -35, ref: 4, far: 30, rate: .09, vary: 2.5, wet: .05 },
+  step_rubble_slip: { bus: 'feet',   lufs: -32, ref: 4, far: 30, rate: .08, vary: 1.5, wet: .08 },
   roll_court:     { bus: 'feet',   lufs: -25, ref: 4, far: 40, rate: .05, vary: 1, wet: .08 },
   slide_court:    { bus: 'feet',   lufs: -26, ref: 4, far: 40, rate: .05, vary: 1, wet: .07 },
   fall_court:     { bus: 'feet',   lufs: -21, ref: 5, far: 50, rate: .05, vary: 1, wet: .14 },
@@ -269,15 +268,19 @@ const KIND = {
   body_struck:   { bus: 'detail', lufs: -25, ref: 4,   far: 45, rate: .06, vary: 1.5, wet: .2,  gap: .1 },
   body_knocks:   { bus: 'detail', lufs: -28, ref: 4,   far: 50, rate: .07, vary: 2,   wet: .28, gap: .2 },
   timber_settle: { bus: 'detail', lufs: -40, ref: 6,   far: 60, rate: .08, vary: 2.5, wet: .45, gap: 5 },
-  step_plank:    { bus: 'feet',   lufs: -26, ref: 4,   far: 40, rate: .05, vary: 1.5, wet: .14 },
+  step_plank:    { bus: 'feet',   lufs: -32, ref: 4,   far: 40, rate: .05, vary: 1.5, wet: .14 },
   plank_creak:   { bus: 'feet',   lufs: -38, ref: 4,   far: 30, rate: .08, vary: 2.5, wet: .14, gap: 1.4 },
 };
 const SURFACE = { snow: 'step_snow', deepsnow: 'step_deepsnow', wetstone: 'step_wetstone', stone: 'step_stone', water: 'step_water' };
 const SPLASH = { roll: 'roll_water', slide: 'slide_water', fall: 'fall_water', rise: 'rise_water', drag: 'drag_water' };
 const DETAIL = { gutter: 'candle_gutter', wax: 'wax_tick', drown: 'candle_drown', clump: 'snow_clump', grit: 'stone_grit', settle: 'stone_settle' };
-// how much of step_weight lies under a step: sand and snow take most of it up, and some recordings have their own
-const HEFT = { step_puddle: 0, step_stone: .95, step_wetstone: .8, step_snow: .8, step_deepsnow: .8, step_straw: 1.1, step_ash: .9, step_sand: .9, step_dust: .8, step_bone: 1.1, step_paving: 1.1, step_slab: 1.1, step_drift: .6, step_plank: .9 };
-const EVERYWHERE = new Set(['step_weight', 'boot_leather']);
+import { held } from './unheard.js';
+const EVERYWHERE = new Set(['boot_leather']);
+// HIS STEPS OUT OF THE PASSAGES OF ONE WALKER (snd/steps/, made by tools/vista/sound/steps/steps.py): which of the old sets a ground takes the place of, and how loud he walks, runs and sprints on it. Each gait has recordings of its own, and each of his two feet (a, b).
+// The loudness is that of the loudest twentieth of a second. A ground whose set is held back (unheard.js) keeps the old one.
+const STRIDES = { stone: { was: 'step_stone', walk: -29, run: -29, sprint: -28.6 }, boards: { was: 'step_plank', walk: -29.5, run: -29.4, sprint: -28.6 } };
+for (const [n, s] of Object.entries(STRIDES)) for (const m of ['walk', 'run', 'sprint']) for (const f of 'ab') KIND[`${n}_${m}_${f}`] = { ...KIND[s.was], lufs: s[m], rate: .03, vary: 1, was: s.was };
+const STRIDE = Object.fromEntries(Object.entries(STRIDES).map(([n, s]) => [s.was, n]));
 const SOIL = { earth: 'step_earth', stubble: 'step_stubble', straw: 'step_straw', ash: 'step_ash' };
 const TUMBLE = { roll: 'roll_earth', slide: 'slide_earth', fall: 'fall_earth', rise: 'rise_earth', drag: 'drag_straw' };
 const LOOSE = { creak: 'post_creak', rope: 'rope_tap', wheel: 'wheel_turn', skitter: 'straw_skitter', shutter: 'shutter_bang', crow: 'far_crow', flare: 'stubble_flare', spit: 'stubble_spit' };
@@ -336,6 +339,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   const live = { gust: 0, strength: 0, shelter: 0, crevasse: 0, fire: 0 };
   let ear = { x: 0, y: 0, z: 0 }, right = { x: 1, z: 0 }, toward = { x: 1, z: 0 };
   let armed = true, sinceGust = 99, tick = 0, foot = 1, unblock = null;
+  const stride = { gait: 'walk', side: 1 };   // how he goes just now, and on which foot
   const owned = {};              // detail kinds the game drives itself
   const wait = { drip: rnd(1, 4), snowslide: rnd(18, 45), crack: rnd(12, 40), crow: rnd(15, 50) };
 
@@ -345,7 +349,13 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     return r.json();
   });
   const wanted = !inside ? list('') : Promise.all([list(''), inside.dir ? list(inside.dir) : [], inside.more ? list(inside.more[0]) : []]).then(([a, b, c]) => [...a.filter(s => inside.keep.includes(s.group) || EVERYWHERE.has(s.group)), ...b.map(s => ({ ...s, file: inside.dir + s.file })), ...c.filter(s => inside.more[1].test(s.group)).map(s => ({ ...s, file: inside.more[0] + s.file }))]);
-  const files = wanted.then(list => Promise.all(list.map(async s => {
+  // the new steps, for the grounds this place has and that are not held back: they come in the place of the old
+  const trodden = wanted.then(async L => {
+    const on = Object.keys(STRIDES).filter(n => !held('steps-' + n) && L.some(s => s.group === STRIDES[n].was)); if (!on.length) return L;
+    const S = await list('steps/').catch(() => []), has = on.filter(n => S.some(s => s.group.startsWith(n + '_'))), gone = new Set(has.map(n => STRIDES[n].was));
+    return [...L.filter(s => !gone.has(s.group)), ...S.filter(s => has.includes(s.group.split('_')[0])).map(s => ({ ...s, file: 'steps/' + s.file }))];
+  });
+  const files = trodden.then(list => Promise.all(list.map(async s => {
     try {
       const r = await fetch(root + s.file);
       if (!r.ok) throw new Error(r.status);
@@ -441,7 +451,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     if (sweep) { p.pan.setValueAtTime(clamp(side - sweep, -1, 1), now); p.pan.linearRampToValueAtTime(clamp(side + sweep, -1, 1), now + secs); }
     src.connect(lp).connect(g).connect(p).connect(into || busses[k.bus]);
     let send = null;
-    const wet = inside ? inside.wet[name] ?? k.wet : k.wet;
+    const wet = inside ? inside.wet[name] ?? inside.wet[k.was] ?? k.wet : k.wet;
     // Between walls the echo of a far sound is as loud as that of a near one, so there the send makes up for most of the distance.
     if (wet) { send = gainNode(inside && !inside.open ? wet * Math.min(8, Math.pow(at.gain / (at.veil || 1), -.65)) : wet); g.connect(send); send.connect(echo); }
     voices.add(src);
@@ -1050,10 +1060,10 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     }
   }
 
-  // one dry step: the ground's own recording, his weight in the same moment, and one time in six the boot itself as the ankle bends
+  // one dry step: the ground's own recording, and one time in six the boot itself as the ankle bends
   function tread(name, o) {
-    play('step_weight', { ...o, level: o.level * (HEFT[name] ?? 1) });
     if (Math.random() < .16) play('boot_leather', { pos: o.pos, pan: o.pan, delay: rnd(.07, .15), level: rnd(.5, 1) });
+    const n = STRIDE[name]; if (n) { const s = `${n}_${stride.gait}_${stride.side < 0 ? 'b' : 'a'}`; if (groups[s]) return play(s, { ...o, rate: 1 }); }
     return play(name, o);
   }
 
@@ -1061,8 +1071,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
 
   return {
     prepare, start, update,
-    footstep({ pos, surface = 'snow', weight = 1, run } = {}) {
-      foot = -foot;
+    footstep({ pos, surface = 'snow', weight = 1, run, gait, side } = {}) {
+      foot = -foot; stride.side = side || foot; stride.gait = gait || ((run ?? weight > 1.1) ? 'run' : 'walk');
       if (field) {
         const fast = run ?? weight > 1.1, on = soil(surface, point(pos));
         if (on !== 'ash' && Math.random() < (on === 'earth' ? .12 : .35)) play('drag_straw', { pos: point(pos), delay: rnd(.08, .2), level: rnd(.5, 1) });
