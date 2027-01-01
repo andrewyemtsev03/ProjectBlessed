@@ -3,7 +3,7 @@
 // main.js loads this file for the town alone: prepare(g) before the first shader, then the world calls hour, start, step, before and late.
 import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './shore-sun.js';import {Water} from './town-water.js';import {Air as Dust,FILES as AIR} from './court-air.js';
 export const CLOCK='vista-clock-town';
-export const FILES=['court-tap','court-soft','court-sight','town-thru','town-haze','court-medium','town-fill','town-water',...AIR];
+export const FILES=['court-tap','court-soft','court-sight','town-thru','town-haze','court-medium','town-fill','town-water','town-at',...AIR];
 export const prepare=async g=>{g.alias={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'town-thru',air:'town-haze',medium:'court-medium','wax-none':'town-fill'};frame.uGridC.value=1.2;await g.load(FILES)};
 // each visit begins at half past nine; in an hour of play it goes on to LAST and stays there, so that the shadows of the chains stay long
 const START=9.5,LAST=10.1,CREEP=.0024;
