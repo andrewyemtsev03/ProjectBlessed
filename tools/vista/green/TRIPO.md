@@ -2,7 +2,7 @@
 
 All `image_to_model` (7: `multiview_to_model` from three views), family hd, `v3.5-20261108`, geometry detailed, texture extreme (8K), PBR, delight on; each submitted once and exported once as GLB (exports are not generations). Raw sculpts are kept outside the repository.
 
-**Count, 2 January 2027: 34 generations.** None was spent on a dinosaur: the change of brief came before the first one was sent.
+**Count, 2 January 2027: 43 generations.** None was spent on a dinosaur: the change of brief came before the first one was sent.
 
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|
@@ -40,3 +40,12 @@ All `image_to_model` (7: `multiview_to_model` from three views), family hd, `v3.
 | 32 | four stepping stones | stepping-stones.webp | 01a2d318-4d37-77f6-a340-5d0f162aa0ce | 01a2d31a-bebf-716c-8fc8-2d9f01dd6c5e | green-stepping-stones-v1 |
 | 33 | round bath house with its court | warm-room.webp | 01a2d32d-118a-7c54-823e-6e4f38bc6ec5 | 01a2d330-02fb-791d-aacf-6640f39fa7a1 | green-warm-room-v1 |
 | 34 | reed house on stilts | stilt-house.webp | 01a2d32d-1742-7a52-8bcc-ae5517e0f39e | 01a2d331-7f50-7366-9a60-7360d05c18c7 | green-stilt-house-v1 |
+| 35 | field wall | field-wall.webp | 01a2d343-1014-71c4-a789-a405943820fc | 01a2d345-494f-72c6-b897-ff65ba9f51eb | green-field-wall-v1 |
+| 36 | field wall, broken end | field-wall-end.webp | 01a2d343-1618-7a4a-87d2-e0451bf9c818 | 01a2d344-bdc1-715d-b83f-79eadda73126 | green-field-wall-end-v1 |
+| 37 | field wall, the gap | field-wall-gap.webp | 01a2d343-1ce6-7e0c-a6ea-b441575cb15e | 01a2d344-aefa-7ef9-9a8f-e2b9f942354c | green-field-wall-gap-v1 |
+| 38 | fallen drum of a waystone | old-drum.webp | 01a2d343-2438-70f5-bea6-28adc65400b0 | 01a2d346-744c-738d-8c21-63a7e349570a | green-old-drum-v1 |
+| 39 | three old road slabs | old-slabs.webp | 01a2d343-2ba7-75ba-a4c4-630c351b0d4f | 01a2d344-db53-7ae6-91a3-59787a8f998b | green-old-slabs-v1 |
+| 40 | hay rack | hay-rack.webp | 01a2d343-32f2-700d-bfa5-5f5f6a04b8a3 | 01a2d351-a571-7f1a-b7ce-8fef853bcf67 | green-hay-rack-v1 |
+| 41 | hay heap | hay-heap.webp | 01a2d343-3a43-78fa-a695-41eca7cf24b0 | 01a2d346-89dd-7a09-92ac-a0c3e494f872 | green-hay-heap-v1 |
+| 42 | hollow stump | old-stump.webp | 01a2d343-41b7-7be8-9938-c0ec19aec476 | 01a2d345-c0f9-7b23-8ccd-1030db7bddb3 | green-old-stump-v1 |
+| 43 | hog wallow | hog-wallow.webp | 01a2d343-4871-71b6-bf7c-78e2a8389f6e | 01a2d345-11e3-7da6-b5f6-20e97ed32bca | green-hog-wallow-v1 |
