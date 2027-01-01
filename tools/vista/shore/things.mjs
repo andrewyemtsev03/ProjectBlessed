@@ -1,15 +1,25 @@
 /* WHERE EVERY SCULPT OF THE SHORE STANDS, by hand. lay.mjs reads it, presses the sculpts into the ground (stamp.mjs) and writes assets/shore/things.json for js/place-shore.js. The temple stands for itself (props/fit.mjs), the boulders go with the plants (plants.mjs, R).
    A line is one thing: kind, x, z, turn (degrees; which way its front looks: 0 to the sea, 90 east along the shore, 180 to the jungle, -90 west), size (1: as props/fit.mjs made it), foot (how deep its lowest point lies in the ground there; @1.4: at that height over the sea), lean (degrees, its front goes down), tip (degrees, its left side goes down), #name
-   What its front is: ribs, skull, fish the head | wrack, giant the roots | cliff the face with the fallen blocks | shelf the side down which its steps go | arch the face with the fallen blocks | nest where the beast climbs in | shell/cup the lower part of an empty egg, standing, shell/half the upper, on its side, its opening, shell/bits four pieces of one | gateway, hollow the face | rockfall the side to which its foot runs out | kill the head | scored the side with the marks of the claws | bones/femur, bones/blade, bones/rib, bones/jaw, bones/neck, bones/spine: one loose bone each | grotto the side on which the stream falls | table, pools the side with the steps, and with mussels and weed | rook the fallen blocks and the lowest nest | slab its broken edge, the high corner on its right */
+   What its front is: ribs, skull, fish the head | wrack, giant the roots | cliff the face with the fallen blocks | shelf the side down which its steps go | arch the face with the fallen blocks | nest where the beast climbs in | shell/cup the lower part of an empty egg, standing, shell/half the upper, on its side, its opening, shell/bits four pieces of one | gateway, hollow the face | rockfall the side to which its foot runs out | kill the head | scored the side with the marks of the claws | bones/femur, bones/blade, bones/rib, bones/jaw, bones/neck, bones/spine: one loose bone each | grotto the side on which the stream falls | table, pools the side with the steps, and with mussels and weed | rook the fallen blocks and the lowest nest | slab its broken edge, the high corner on its right | mouth the face | lintel the face with the print | flight the side from which one climbs it, the carved cheek at the right hand of whoever does | marker the face with the print */
 export const HOW={/* stands in the way unless it says walk; hollow: it is walked on and has basins, in which no ground may show; close: gaps up to twice that wide do not count; knee: what is lower he steps over; floor: it is hollow, and in there one walks on what lies lower than `under` (x, z: from and to, in its own metres) */
- ribs:{close:.35,knee:.35},skull:{knee:.35},fish:{knee:.35},wrack:{knee:.40},giant:{knee:.45},cliff:{},shelf:{walk:true},spur:{},arch:{},table:{walk:true},pools:{walk:true,hollow:true},rook:{},slab:{knee:.35},oldtree:{close:.25,knee:.40},nest:{close:.4,knee:.30},egg:{none:true},shell:{none:true},gateway:{},hollow:{},rockfall:{knee:.30},kill:{close:.35,knee:.40},scored:{close:.25,knee:.40},bones:{knee:.42},grotto:{floor:{under:1.25,x:[-3.7,3.5],z:[-3.5,4.8]}}};
+ ribs:{close:.35,knee:.35},skull:{knee:.35},fish:{knee:.35},wrack:{knee:.40},giant:{knee:.45},cliff:{},shelf:{walk:true},/* the steps alone are walked on, not the cheek beside them nor the rough rock */flight:{floor:{under:9,x:[-1.80,1.80],z:[-6.1,.12]}},mouth:{},lintel:{close:.35,knee:.35},marker:{close:.25,knee:.35},spur:{},arch:{},table:{walk:true},pools:{walk:true,hollow:true},rook:{},slab:{knee:.35},oldtree:{close:.25,knee:.40},nest:{close:.4,knee:.30},egg:{none:true},shell:{none:true},gateway:{},hollow:{},rockfall:{knee:.30},kill:{close:.35,knee:.40},scored:{close:.25,knee:.40},bones:{knee:.42},grotto:{floor:{under:1.25,x:[-3.7,3.5],z:[-3.5,4.8]}}};
 /* where on a sculpt a flyer can sit, in the sculpt's own metres (plan.mjs: PERCH) */export const SEAT={spur:[[.13,2.83,.18]],rook:[[1.15,3.42,2.2]],slab:[[1.36,1.66,.08]]};
 const LIST=`
-# THE ARRIVAL COVE. The cape in the west closes the way: a cliff from the jungle into the sea, shelves before its foot, the outer one awash
-cliff -100.6 -4.4 30 1 @.10
-cliff -108.2 1.6 14 .95 @-1.3
-shelf -97.4 2.0 55 1 .30
-shelf -102.8 5.2 14 1 @-1.02
+# THE ARRIVAL COVE. The cape in the west closes the way: cliffs from the jungle into the sea, a shelf beside the sand
+cliff -96.6 -7.0 18 .8 @.10
+cliff -112.6 -5.0 -58 1 @-.9
+cliff -120.2 -9.4 172 1.05 @-.9
+shelf -96.2 4.7 70 .8 @.08
+# the sill between the pool and the sea: a rock with two small pools of its own, mussels on its outer side; a cracked ledge in the west
+pools -102.91 8.35 16.5 .9 @-.34 #tide_sill
+table -107.8 6.9 -10 .5 @-.27
+# THE FLOODED STAIR in it (plan.mjs: TIDE). The mouth; behind it, as its passage, the gateway of the cave once again; the lintel, which has slipped out of its bed at the left and hangs across the way; the rubble behind it; the steps; the stone at their head, its face to whoever climbs them
+mouth -105.2 -1.4 6.5 1 @-.62 #tide_mouth
+gateway -105.62 -5.13 6.5 .95 @-.55 #tide_passage
+lintel -104.82 -1.69 6.5 1 @.89 -8 41 #tide_lintel
+rockfall -104.52 -3.39 6.5 .55 @-.50 #tide_fall
+flight -102.10 .16 -83.5 1 @-.34 #tide_flight
+marker -95.72 -2.98 -55 1 .12 #tide_stone
 # what the sea has brought: a whole tree, bleached, on the line of the last tide
 wrack -81.6 5.6 66 1 .30 0 4
 # and a fish as long as a boat, on which four small ones feed
