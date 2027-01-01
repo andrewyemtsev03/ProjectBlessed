@@ -58,7 +58,7 @@ The owner, 2 Jan 2027: "I also definitely want the snowy area experience to be l
 | The Bare Crown, the key | 780 m | no wind, a sky almost black, all five sections below |
 
 - **One road, never steeper than 22 in a hundred**, the plan's limit. It is a ledge 20 m wide: rock above, a drop below. Each side of the mountain shows another part of the world.
-- **No way round it.** Cliffs run above and below the road. The check also sends a walker over the bare heights who may go wherever he can stand (up to 1.15 steep, as in the grey world): he finds nothing shorter than the road.
+- **No way round it.** Cliffs run above and below the road. The check also sends a walker over the bare heights who may go wherever he can stand (up to 1.15 steep, as in the grey world): from the gate he finds 3096 m where the road has 3160.
 - **The dangers are the mountain's:** gusts on the Knife, the edge, ice that carries him and ice that does not (the Ice Bridge), snow cats, cliff flyers at the height of his eyes.
 - On its flanks: the Ice Ship in the north-east, the Glass Tarn in the west, the Hanging Village on the fjord.
 
