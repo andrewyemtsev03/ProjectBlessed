@@ -14,10 +14,14 @@ const LAIN=go=>{const mid={chest:-4.3,belt:.3,legs:4.6},parts={};for(const [k,[d
 // its moss taken off: what is greener and yellower than stone becomes stone
 const bare=(q,i)=>{const r=q[i],g=q[i+1],b=q[i+2],h=Math.max(r,g,1),m=Math.min(1,Math.max(0,((Math.min(r,g)-b)/h-.30)/.16)),l=(r+g+b)/3*(1+.45*m);q[i]+=(Math.min(255,l*1.05)-r)*Math.max(m,.35);q[i+1]+=(Math.min(255,l)-g)*Math.max(m,.35);q[i+2]+=(Math.min(255,l*.90)-b)*Math.max(m,.35)};
 const SLAB=quad({at:[[.156,-.150],[.112,.176],[-.164,.150],[-.111,-.176]],L:1.0,W:.6,low:-.49,top:[.49,.49],H:2.4,sink:.08});
-// --- the bridge. Along x, its pier at -x. The sculpt's lines run together to the right: the top of the parapet, the ledge under the waves and the foot of the arch are all laid level
-const SPAN=(x,y,z)=>{const f=(.49-z)/.98,top=.2171+.0327*f,ledge=.1405+.0134*f,foot=-.1036-.0158*f,w=Math.min(1,Math.max(0,(y-.10)/.08)),yy=y+.186*(x-.15)*w;let Y=y<ledge?2.51+(y-foot)/(ledge-foot)*3.30:5.81+(yy-ledge)/(top-ledge)*1.04;if(Y>6.45&&x>.105)Y=6.45+(Y-6.45)*1.6;return[-5.35+(.4804-z)*11.03,Y,x>.112?3-(.153-x)*11.03:x/.112*2.548]},PIER=-4.1175,COURSE=1.767;
+// --- the bridge. Along x, its pier at -x. The sculpt's lines run together to the right: the top of the parapet, the two ledges that hold the waves and the foot of the arch are all laid level
+const SPAN=(x,y,z)=>{const f=(.49-z)/.98,top=.2171+.0327*f,ledge=.1405+.0134*f,foot=-.1036-.0158*f,corn=.1946+.0138*f,w=Math.min(1,Math.max(0,(y-.10)/.08)),yy=y+.186*(x-.15)*w;let Y=y<ledge?2.51+(y-foot)/(ledge-foot)*3.30:yy<corn?5.81+(yy-ledge)/(corn-ledge)*.64:6.45+(yy-corn)/(top-corn)*.40;if(Y>6.45&&x>.105)Y=6.45+(Y-6.45)*1.6;return[-5.35+(.4804-z)*11.03,Y,x>.112?3-(.153-x)*11.03:x/.112*2.548]},px=p=>.49-p*.98/2048,inWaves=(x,y,z)=>{const Y=SPAN(x,y,z)[1];return x>.125&&Y>5.87&&Y<6.43},PIER=-4.1175,COURSE=1.767;
 /* the low wall round the watch floor: edge stones in a ring of fifteen places, lower than on the road, their carved face inward. Some are gone */
-const ring=i=>{const a=(i+.5)*Math.PI/15,c=Math.cos(a),s=Math.sin(a);return(x,y,z)=>[c*11.70-x*s-z*c,y*.72,s*11.70+x*c-z*s]},round=(name,at)=>{const q=PIECES[name].to,f=ring(at[0]);return{...EDGE,want:name.endsWith('broken')?5200:4200,err:.008,size:1024,to:(x,y,z)=>f(...q(x,y,z)),copies:at.slice(1).map(i=>{const g=ring(i),a=(at[0]+.5)*Math.PI/15,c=Math.cos(a),s=Math.sin(a);return{one:true,to:(x,y,z)=>{const u=x-c*11.70,v=z-s*11.70;return g(-u*s+v*c,y/.72,-u*c-v*s)}}})}};
+const ring=i=>{const a=(i+.5)*Math.PI/15,c=Math.cos(a),s=Math.sin(a);return(x,y,z)=>[c*11.70-x*s-z*c,y*.72,s*11.70+x*c-z*s]},round=(name,at)=>{const q=PIECES[name].to,f=ring(at[0]);return{...EDGE,want:name.endsWith('broken')?2300:1700,err:.03,size:1024,to:(x,y,z)=>f(...q(x,y,z)),copies:at.slice(1).map(i=>{const g=ring(i),a=(at[0]+.5)*Math.PI/15,c=Math.cos(a),s=Math.sin(a);return{one:true,to:(x,y,z)=>{const u=x-c*11.70,v=z-s*11.70;return g(-u*s+v*c,y/.72,-u*c-v*s)}}})}};
+// --- the carvers' works
+// the doorway: its passage narrows to the back in the sculpt; here it is 4.0 m wide and 3.5 high all the way, 6.4 m long. Front and back keep their true depth, the middle is pressed together
+const DOOR=(x,y,z)=>{const w=.1235+.064*x,h=-.008+.10*x,a=Math.abs(z),X=Math.sign(z)*(a<w?a/w*2:2+(a-w)/(.491-w)*4),d=Math.abs(x),Z=Math.sign(x)*(d<.24?d*6.9:1.656+(d-.24)*11),Y=y<-.262?(y+.262)*11:y<h?(y+.262)/(h+.262)*3.5:3.5+(y-h)/(.277-h)*3.8;return[-X,Y,Z]};
+const WOOD={size:2048,tint:[1,1,1]};
 export const PIECES={
  'road_wall':{...EDGE,to:quad({at:[[.236,-.448],[.135,.485],[-.236,.438],[-.133,-.487]],L,W,low:-.174,top:[.166,.174],H})},
  'road_wall_wave':{...EDGE,to:quad({at:[[.156,-.461],[.057,.483],[-.155,.461],[-.041,-.483]],L,W,low:-.155,top:[.143,.156],H})},
@@ -38,10 +42,20 @@ export const PIECES={
  road_wall_post:{want:12000,err:.004,size:2048,tint:[.86,.92,.97],to:(x,y,z)=>[-z*2.58,-.05+(y+.49)*2.55/.98,x*2.58]},
  // laid on its back: its hinge towards -z, its fan towards +z. 8 m wide; its depth is pressed together, for it is walked on
  watch_floor_shell:{want:14000,err:.0035,size:2048,tint:[1,1,1],to:(x,y,z)=>[z*8/.981,-.10+(x+.044)/.088*.26,y*8/.98]},
- /* one arch and the pier at its left end, 10.70 m from pier to pier. Only the front half of the sculpt is taken (it has the band of waves) and mirrored to the back; the impost and the pilaster under the arch's left foot (group 1) are mirrored to its right foot, where the next pier will stand; the deck is laid new (floor.py) */
- bridge_span:{want:15000,err:.0035,size:2048,tint:[1,1,1],to:SPAN,drop:(x,y,z)=>x<0||x<.1175&&y>.19-.02*z,snap:(x,y,z)=>[x<.004?0:x,y,z],group:(x,y,z)=>y<-.1036&&z<.257&&z>0?1:0,copies:[{of:1,flip:true,to:(x,y,z)=>[2.465-x,y,z]},{flip:true,to:(x,y,z)=>[x,y,-z]}],sheets:[{name:'deck',want:1500,err:.006,at:(x,y,z)=>[z,6.68+y,-x]}]},
+ /* one arch and the pier at its left end, 10.70 m from pier to pier. Only the front half of the sculpt is taken (it has the band of waves) and mirrored to the back; the impost and the pilaster under the arch's left foot (group 1) are mirrored to its right foot, where the next pier will stand; the deck is laid new (floor.py). The first wave of the band is taken out and another put in its place (group 2), one that goes on from where the last span's band ends */
+ bridge_span:{want:15000,err:.0035,size:2048,tint:[1,1,1],to:SPAN,drop:(x,y,z)=>x<0||x<.1175&&y>.19-.02*z||inWaves(x,y,z)&&z>px(202),snap:(x,y,z)=>[x<.004?0:x,y,z],group:(x,y,z)=>y<-.1036&&z<.257&&z>0?1:inWaves(x,y,z)&&z<px(378)&&z>px(588)?2:0,copies:[{of:1,flip:true,to:(x,y,z)=>[2.465-x,y,z]},{of:2,to:(x,y,z)=>[-5.352+(x+3.460)*.894,y,z]},{flip:true,to:(x,y,z)=>[x,y,-z]}],sheets:[{name:'deck',want:1500,err:.006,at:(x,y,z)=>[z,6.68+y,-x]}]},
  // two courses of that pier, 3.53 m, to draw it out downward: one under the other
  bridge_span_pier:{raw:'bridge_span',want:3200,err:.004,size:2048,tint:[1,1,1],to:(x,y,z)=>{const p=SPAN(x,y,z);return[p[0]-PIER,(y+.236)/.1324*COURSE,p[2]]},drop:(x,y,z)=>x<0||y>-.1036||y<-.236||z<.15,snap:(x,y,z)=>[x<.004?0:x,y>-.1066?-.1036:y<-.233?-.236:y,z],group:(x,y,z)=>z<.257?1:0,copies:[{of:1,flip:true,to:(x,y,z)=>[-x,y,z]},{flip:true,to:(x,y,z)=>[x,y,-z]},{to:(x,y,z)=>[-x,y+COURSE,-z]}]},
+ // --- the carvers' works
+ rock_door:{want:30000,err:.0026,size:3072,tint:[1,1,1],to:DOOR},
+ // along x, its horns and the loops for the ropes at +x
+ sledge:{...WOOD,want:13000,err:.0022,to:(x,y,z)=>[x*11.22,(y+.053)*14.1-.02,z*15.2]},
+ // five metres high with its poles, platforms at 2.05 and 3.75; the ladder on the side of +z
+ scaffold:{...WOOD,want:18000,err:.008,to:(x,y,z)=>[-z*5.1,(y+.49)*5.1-.06,(x+.08)*4.1]},
+ half_guardian:{want:24000,err:.0026,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*8.16,(y+.324)*9.25-.18,x*8.0]},
+ half_guardian_back:{want:17000,err:.0026,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*8.16,(y+.221)*10.4-.15,x*9.4]},
+ // a dressed block: its top at .9, one corner left rough
+ block:{want:6000,err:.0030,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*6.12,(y+.119)*5.9-.04,x*7.3]},
  // not a model of its own: the stem plants.mjs takes apart. 2.9 m high
  'fern-trunk':{want:7000,err:.03,flags:['Prune'],size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*2.956,(y+.491)*2.956,x*2.956]}};
 PIECES['rim-wave']=round('road_wall_wave',[0,2,3,7,8,11,12,14]);PIECES['rim-broken']=round('road_wall_broken',[1,5,10]);PIECES['rim-wave'].raw='road_wall_wave';PIECES['rim-broken'].raw='road_wall_broken';

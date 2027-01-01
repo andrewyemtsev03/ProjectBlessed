@@ -48,7 +48,7 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | stone/walk | fs_777673 |
 | tile/run | fs_530588 |
 | tile/sprint | fs_558812, jv_clothes1, jv_clothes2 |
-| tile/walk | fs_530588 |
+| tile/walk | fs_530588, fs_813622 |
 | wetstone/run | fs_770085 |
 | wetstone/sprint | fs_770085, jv_clothes1, jv_clothes2 |
 | wetstone/walk | fs_770085 |
@@ -80,6 +80,7 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | fs_770095 | [Footsteps Moss - Forest, walk, jog & run](https://freesound.org/s/770095/) | Vrymaa |
 | fs_777673 | [Footsteps medieval boots on pavement](https://freesound.org/s/777673/) | YannSauvin |
 | fs_795517 | [Running Pace Footsteps](https://freesound.org/s/795517/) | nickeverest69 |
+| fs_813622 | [Footsteps - Stone, Rock, Concrete, Cement](https://freesound.org/s/813622/) | SecureSubset |
 | fs_845991 | [FOOTWood_Steps-Dry-Twigs-Breaking_Dakenber_Stereo-H1e_2](https://freesound.org/s/845991/) | Dakenber |
 | jv_bootwood | [R10-09-Heavy Boots on Wooden Floor.flac](https://archive.org/details/Red_Library_Footsteps_1) | the archive named on its page |
 | jv_clothes1 | [R18-13-Heavy Clothing Movement in Room.flac](https://archive.org/details/Red_Library_Foley_Props_2) | USC School of Cinematic Arts / Sunset Editorial |
