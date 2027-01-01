@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {Pipeline,TIERS,frame,lights,env} from './pipeline.js';import {World} from './world.js';import {Assets} from './assets.js';import {Rig} from './camera.js';import {noiseTexture,noise3D} from './noise.js';import {Subject} from './hero.js';import {Subject as Wanderer} from './subject.js';import {Ear} from './ear.js';
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),el=$('#view');const fail=t=>{$('#load').classList.add('bad');$('#load p').textContent=t};
 let tier=TIERS[Object.keys(TIERS).find(k=>k.toLowerCase()===(Q.get('tier')||localStorage.getItem('vista-tier')||'high').toLowerCase())]||TIERS.High;
-async function boot(){const r=new THREE.WebGLRenderer({canvas:el,antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'});r.outputColorSpace=THREE.LinearSRGBColorSpace;r.setPixelRatio(1);r.info.autoReset=false;const gl=r.getContext();for(const e of ['EXT_color_buffer_float','OES_texture_float_linear'])if(!gl.getExtension(e))return fail('This graphics card or browser lacks '+e+', which the Vista needs.');
+async function boot(){const r=new THREE.WebGLRenderer({canvas:el,antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'});r.outputColorSpace=THREE.LinearSRGBColorSpace;r.setPixelRatio(1);r.info.autoReset=false;const gl=r.getContext();for(const e of ['EXT_color_buffer_float','OES_texture_float_linear'])if(!gl.getExtension(e))return fail('This graphics card or browser lacks '+e+', which Unblessed needs.');
  gl.getExtension('EXT_conservative_depth');const as=new Assets(r,tier===TIERS.Low,{High:4096,Medium:2048,Low:1024}[tier.name]);as.on=(d,a)=>{$('#bar').style.transform=`scaleX(${d/a})`};
  frame.tNoise.value=noiseTexture();const b=await as.tex('tex/blue.png');b.minFilter=b.magFilter=THREE.NearestFilter;b.generateMipmaps=false;b.needsUpdate=true;frame.tBlue.value=b;
  const pipe=new Pipeline(r,{tier});frame.tN3.value=noise3D();
@@ -20,4 +20,4 @@ async function boot(){const r=new THREE.WebGLRenderer({canvas:el,antialias:false
  // the handle tests and screenshots use
  window.VISTA={r,ear,pipe,world,rig,place,go,setTier:n=>setTier(TIERS[n]),TIERS,THREE,frame,lights,env,hold(){stop=true},run(){if(stop){stop=false;last=performance.now();requestAnimationFrame(loop)}},frames(k,dt=1/60){for(let i=0;i<k;i++)one(dt)},ready:false};
  one(.016);await new Promise(f=>setTimeout(f));requestAnimationFrame(t=>{last=t;loop(t);$('#load').classList.add('gone');VISTA.ready=true});}
-boot().catch(e=>{console.error(e);fail('The Vista could not start: '+e.message)});
+boot().catch(e=>{console.error(e);fail('Unblessed could not start: '+e.message)});

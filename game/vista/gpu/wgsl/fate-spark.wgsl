@@ -1,5 +1,5 @@
 //#use sprite
-// What flies of a Fate gun (js/fate-fx.js: tear, bit, ember). Two kinds. Streaks: scrap iron and sparks, pale, gone at once. And embers of pearl (k.w below nought): a push, then they slow, rise, waver, and go out. Nothing of it lies on the ground
+// What flies of a Fate gun (js/fate-fx.js: tear, bit, ember). Two kinds. Streaks: scrap iron, sparks and threads, gone at once. And cold embers (k.w below nought): a push, then they slow, rise, waver, and go out. Nothing of it lies on the ground
 struct T{p:vec4f,v:vec4f,k:vec4f}// where, when it begins | which way, how long it lives | how thick, how hot, the ground under it, how long the eye holds it (an ember: minus how fast it rises)
 @bind var<storage,read> S:array<T>;
 @bind var<uniform> A:vec4f;// now, whose drag, 1 = by day
