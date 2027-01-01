@@ -37,7 +37,7 @@ export async function build({assets:Q}){
   cloths,birds,falls:A.sand_falls,perches:A.perches,
   // the hot wind of the afternoon: it comes in at the gate and runs across the court
   wind:{dir:[.80,.60],base:2.4,gust:5.6,roll:8,start:0},lights:[],flames:[],fires:[],heat:[],drips:[],spill:[],slides:[],clouds:{size:60,dark:0},
-  belt:{color:[1,.40,.15],power:2.2,radius:.03,range:4},torch:{color:[1,.40,.12],flame:2.4,power:24,radius:.055,range:13,body:[.296,.518,24,2,.62],sparks:90},hero:{hero_cloth:{cloth:.3,foliage:0,saturation:1.12,tint:[.86,.80,.78],emissive:[0,0,0]},hero_halo:{rough:.58,tint:[2.0,1.75,1.5]}},
+  belt:{color:[1,.40,.15],power:2.2,radius:.03,range:4},torch:{color:[1,.40,.12],flame:2.4,power:24,radius:.055,range:13,body:[.296,.518,24,2,.62],sparks:90},hero:{hero_cloth:{cloth:.3,foliage:0,saturation:1.12,tint:[1.22,.98,.94],emissive:[0,0,0]},hero_halo:{rough:.58,tint:[2.0,1.75,1.5]}},
   // what stands here is only where court.js begins: sun, moon, sky, air and film follow the hour (HOURS in gpu/court.js)
   sun:{dir:A.sun.travel.map(v=>-v),color:[1,.86,.66],power:8,soft:.006},weather:{kind:'sand',amount:1},snow:{amount:0,frost:0,glaze:0,map:grit},
   fog:{density:.0012,height:9,floor:.0003,wind:1,color:[.10,.07,.05],far:[.16,.11,.08],shafts:[.5,.4,.3],reach:44,forward:.55,top:13,veil:{density:.030,height:.75,size:6,speed:1.15}},

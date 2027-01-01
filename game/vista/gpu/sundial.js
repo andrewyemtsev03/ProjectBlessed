@@ -26,7 +26,7 @@ const curve=(x0,y0,day)=>{const l=x0.length,x=day?[x0[l-1]-24,...x0,x0[0]+24,x0[
  return t=>{let i=0;while(i<n-2&&t>x[i+1])i++;const H=h[i],u=Math.min(1,Math.max(0,(t-x[i])/H)),v=u*u,w=v*u;return(2*w-3*v+1)*y[i]+(w-2*v+u)*H*m[i]+(3*v-2*w)*y[i+1]+(w-v)*H*m[i+1]}};
 const X=HOURS.map(q=>q.h),LOOK=Object.keys(HOURS[0]).filter(k=>k!=='h'&&k!=='name').map(k=>[k,Array.isArray(HOURS[0][k])?HOURS[0][k].map((_,i)=>curve(X,HOURS.map(q=>q[k][i]),true)):curve(X,HOURS.map(q=>q[k]),true)]);
 const way=W=>{const x=W.map(q=>q[0]);return{from:x[0],to:x[x.length-1],az:curve(x,W.map(q=>q[1])),el:curve(x,W.map(q=>q[2]))}},SUN=way(WAY),MOON=way(NIGHT),EYE=way(SEEN),R=Math.PI/180,sm=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
-const to=(v,az,el)=>v.set(Math.sin(az*R)*Math.cos(el*R),Math.sin(el*R),-Math.cos(az*R)*Math.cos(el*R)),DUST=new THREE.Vector3(1,.76,.46),FILL=2.3,RIM=2.0;
+const to=(v,az,el)=>v.set(Math.sin(az*R)*Math.cos(el*R),Math.sin(el*R),-Math.cos(az*R)*Math.cos(el*R)),DUST=new THREE.Vector3(1,.76,.46),FILL=3.5,RIM=3.4;
 const PUFFS=640,GRAINS=2048;// as many as court-air.js keeps
 // the court's sand in the air, but nothing falls off a ledge here
 class Air extends Dust{constructor(w,p){super(w,{...p,falls:[{top:[0,-60,0],to:[0,-61,0],width:.1}]});this.falls=[];this.f.fill(0);/* lit as sand is in this low sun: wgsl/sundial-puff.wgsl */for(const [k,n] of [['puff','Puff'],['grain','Grain']])this.k[k]=w.g.draw('sundial '+k,['sundial-puff'],{vs:'v'+n,fs:'f'+n,targets:['rgba16float'],blend:'over'})}
