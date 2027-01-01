@@ -2,7 +2,7 @@
 
 All `image_to_model` (7: `multiview_to_model` from three views), family hd, `v3.5-20261108`, geometry detailed, texture extreme (8K), PBR, delight on; each submitted once and exported once as GLB (exports are not generations). Raw sculpts are kept outside the repository.
 
-**Count, 2 January 2027: 23 generations.** None was spent on a dinosaur: the change of brief came before the first one was sent.
+**Count, 2 January 2027: 25 generations.** None was spent on a dinosaur: the change of brief came before the first one was sent.
 
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|
@@ -29,3 +29,5 @@ All `image_to_model` (7: `multiview_to_model` from three views), family hd, `v3.
 | 21 | mossy paving | paving.webp | 01a2d2e9-8c3a-737e-8cd9-1b078e8118e1 | 01a2d2ec-d4c8-7d9e-8a82-150af6a97cbe | green-paving-v1 |
 | 22 | mangrove, its wood | mangrove.webp | 01a2d2e9-9317-7c9e-9287-c514ec60924e | 01a2d2ec-15a1-7247-a1f7-8845f934ead2 | green-mangrove-v1 |
 | 23 | the Lone Fig, lower thirty metres | great-fig.webp | 01a2d2f1-704e-72b6-a25d-0998952daf71 | 01a2d2f4-8d44-7ca5-ae2c-e5ba668f86b7 | green-great-fig-v1 |
+| 24 | one root, sawn off | fig-root.webp | 01a2d2fc-1554-7bdd-836c-fc74593de9c6 | 01a2d2fd-7575-734a-a650-30df1dac7ee9 | green-fig-root-v1 |
+| 25 | the inn on the Lone Fig | fig-inn.webp | 01a2d2fc-19fa-7b41-a47c-be6f780d5835 | 01a2d300-22a5-78b1-a562-479c61626f9b | green-fig-inn-v1 |
