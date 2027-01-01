@@ -20,7 +20,7 @@
   "paths": "built ways world.json does not have; deck: height over the sea",
   "screen": "how the way runs in the picture, up = away from the eye",
   "stands": "a group of plants from `groups`, its middle. None of them covers the way, a fight or a clearing, seen from the eye",
-  "sights": "a far sight: what he sees from `from` in which of `views`. Reckoned over the heights and inside the picture. built: so many metres round him are shaped by hand (30 if it has a deck)",
+  "sights": "a far sight: what he sees from `from` in which of `views`. Reckoned over the heights and inside the picture. built: so many metres round him are shaped by hand (30 where nothing else is said)",
   "landmarks": "size = length along its front, height, depth; above = how it reads from the eye; on: water, edge or deck = not on dry walkable ground, on purpose; bare: flat on the ground; gate: the way leads through it",
   "creatures": "slot = a place in the roster (`rosters`), so a change of roster changes nothing here; r = how far the pack is spread; zone = it stands for what world.json has there; extra = added here",
   "chests": "covered: the thing it hides behind covers him too, for the moment he opens it",
@@ -247,7 +247,7 @@
     {"id":"walk_posts","name":"The two posts of the Watchers' Walk","at":[-414,1106],"size":[7,3,1.5],"asset":"NEW road_wall (its end post x2)","faces":"the road","above":"two square tops with a shell on each; between them slabs go on where the ground does not","y":24.5},
     {"id":"watchers_walk","name":"The Watchers' Walk","at":[-500,1143],"size":[150,24,8],"asset":"NEW bridge_span x14","above":"a straight pale deck with tree crowns below it on both sides, smaller with every step: he sees the height grow","on":"deck","y":7.5},
     {"id":"terrace_floor","name":"The Watchers' Terrace","at":[-575,1150],"size":[24,24,14],"asset":"NEW watch_floor","faces":"the island","above":"a half-moon of rings, wave, shell, knot, and its straight side is the walk he came by","on":"deck","y":1.5},
-    {"id":"two_watchers","name":"Two standing guardians at the rim","at":[-578,1164],"size":[4.5,9,4],"asset":"NEW guardian x2 (the second at [-578,1136])","faces":"the island","above":"heads and shoulders left and right of him, looking where he looks; their shadows point inland","on":"deck","y":1.1}
+    {"id":"two_watchers","name":"Two guardians at the rim","at":[-578,1164],"size":[4.5,9,5],"asset":"NEW guardian x2 (the second at [-578,1136])","faces":"the island","above":"heads and shoulders left and right of him, looking where he looks; their shadows point inland","on":"deck","y":1.1}
    ],
    "creatures": [],
    "chests": [],
@@ -395,7 +395,7 @@
    "landmarks": [
     {"id":"roofs","name":"Three roofs of leaves","at":[-441,1676],"size":[5,3.2,4],"asset":"NEW leaf_roof x3","faces":"the hearth","above":"three ribbed brown squares in a ring, up the screen from the hearth; one goes round them, not under","y":20.4},
     {"id":"sledge","name":"The guardian on the sledge, half finished","at":[-462,1634],"size":[11,5,5],"asset":"NEW sledge + half_guardian","faces":"the sea","above":"a man of stone to the waist, the rest a block, on two long beams; four ropes run over the grass to where the haulers dropped them","y":19},
-    {"id":"dry_stair","name":"The Dry Stair","at":[-488,1668],"size":[12,7.3,6.4],"asset":"assets/shore/gateway.glb + stair.glb","faces":"east, to the camp","above":"a pit cut into pale rock, each step darker than the last: the one black thing in a bright place","mouth":"deep","y":18}
+    {"id":"dry_stair","name":"The Dry Stair","at":[-488,1668],"size":[12,7.3,6.4],"asset":"NEW rock_door + assets/shore/stair.glb","faces":"east, to the camp","above":"a pit cut into pale rock, each step darker than the last: the one black thing in a bright place","mouth":"deep","y":18}
    ],
    "creatures": [],
    "chests": [],
@@ -560,7 +560,7 @@
     {"id":"falls_lip","at":[-922,798],"r":7,"ground":"wet bare rock, the edge of the land","y":50.2}
    ],
    "sights": [
-    {"id":"lip_sea","why":"the foot of the falls and the sea, in the normal view","from":[-922,803],"deck":49,"built":50,"to":[-928,874],"top":0,"view":"normal","yaw":165}
+    {"id":"lip_sea","why":"the foot of the falls and the sea, in the normal view","from":[-922,803],"deck":49,"built":80,"to":[-928,874],"top":0,"view":"normal","yaw":165}
    ],
    "landmarks": [
     {"id":"white_falls","name":"The White Falls: a step of 6 m, then 38 m into the sea","at":[-899,836],"size":[16,44,8],"asset":"assets/shore/cliff.glb x8 + two sheets by falls.mjs","faces":"the sea","above":"he stands on the lip: dark water slides to an edge, and the next thing in the picture is foam forty metres down","on":"water","y":36.1},
@@ -776,7 +776,7 @@
     {"id":"grass_steps","at":[-780,2150],"r":60,"ground":"grass steps 1.5 m high, kept short by the wind","y":148.8}
    ],
    "landmarks": [
-    {"id":"tomb_door","name":"The door of the Masters' Tombs","at":[-780,2165],"size":[12,7.3,6.4],"asset":"assets/shore/gateway.glb","faces":"north-east, to him","above":"a dark square in the lowest green step","mouth":"tombs","y":148.1}
+    {"id":"tomb_door","name":"The door of the Masters' Tombs","at":[-780,2165],"size":[12,7.3,6.4],"asset":"NEW rock_door","faces":"north-east, to him","above":"a dark square in the lowest green step","mouth":"tombs","y":148.1}
    ],
    "creatures": [],
    "chests": [],
