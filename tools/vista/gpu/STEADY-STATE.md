@@ -231,3 +231,36 @@ The column "slow cores, before" was measured earlier in the same night with the 
 **Loading**, new browser without any kept shaders, seconds from the start of the page to the fight: gallery 7, pack 9, ossuary, crypt, Last Door, field with the crow, sun arena 10 to 11, Court 10 to 17 (once 25), shrine 13 to 18, field with the serpent 13 to 17, shore 15 to 18 (once 24 and once 32 with the processor at 45 to 52 % before). The shore's loading is Marlow's.
 
 Not measured: Tyrant on the shore on Medium (somebody else drew; before, on the slow cores: 185), the first use on Medium but for the Ember step.
+
+## Lady, toll and Last Door towards 100 on High, 1 January 2027 (Bastian)
+2560x1440, `truth.mjs`, card 0 % before each run. Before: the table above and the runs after it.
+
+| moment | before | now | 1 in 20, before > now | card ms now |
+|---|---|---|---|---|
+| lady | 86 to 91 | 98, 98 | 18.0 > 12.1, 15.3 | 10.1, 10.2 |
+| bellshrine | 94 | 95, 94 | 17.5 > 11.8, 17.7 | 10.4, 10.5 |
+| door | 87 to 95 | 87 | 18.0 > 18.1 | 11.1 |
+
+The Lady, 900 pictures of one seeded fight, sum of all passes, old against new files: 10.27 > 9.43 ms (light 2.73 > 1.96).
+
+**Made.** light.wgsl `shadow1`: a lamp of which less than .04 arrives is asked once instead of 7 to 13 times; what lies under the crypt's water counts only as far as it is seen; metal is always asked in full. casters.js `Bent`: enemies' bodies go into the lamps' maps limb by limb, as the hero did. shadows.js `same`: a map in which nothing moved is neither copied nor drawn. The last two change no point of any map (maps.mjs: Lady, toll, Door, dead; 1.9 to 3.8 thousand million points each, none differs; harvester and wheel only for the first of the two). maps.mjs says FAIL at bellshrine because fewer faces are marked as taken, which is the purpose; its points are the same.
+
+**Where the time is.** Lamps' shadows in the light pass: Lady 1.7 of 2.9 ms, Door 1.0 of 2.3, shrine .8 of 1.9. Toll: shadow maps 1.3 to 1.5, half of it the stone drawn anew for lamps that move (1.25 to 1.5 M triangles; a third lies outside the face it is drawn for), .25 to .6 the bodies. Copies of whole maps: about .35 in the gaps between passes. Door: door floor .74 (and .2 of copies), flames .87 (1.4 at the height), mirrors .88.
+
+**Tried, not kept.** An index for the stone's shared corners: same maps, no gain, 96 ms more loading. Calling a place dark when all five looks for blockers meet something: .1 to .2 ms, but up to 10 of 255 steps darker at shadow edges.
+
+**Old and new on the same day, after the merge** (`truth.mjs`, High, 2560x1440; card load before the run in brackets; other agents were working, so only the pairs compare):
+
+| moment | old | new |
+|---|---|---|
+| lady | 92 (1 to 24 %), 86 (9 to 12 %) | 98 (0 %), 93 (15 to 18 %) |
+| bellshrine | 92 (0 %), 90 (6 to 8 %), 89 (1 to 5 %) | 91 (4 to 5 %), 87 (11 to 14 %) |
+| door | 89 (0 %) | 87 (0 %) |
+
+So the Lady gains 6 to 7 pictures a second; the toll and the Door gain nothing one could measure. The same seeded fight picture for picture, the smaller of two times of each: Lady 12.28 > 11.29 ms from the first to the last pass, toll 11.16 > 10.96, Door 13.82 > 14.04 (no difference).
+
+**Not proven, left out.** The Door's floor fire (door-floor.wgsl) added to what shines there by blending instead of reading a full-screen copy of it: same picture (1 of 255 steps at most, seven stills), 12.27 > 12.15 ms in one run only, which is no more than the noise between runs.
+
+**Tried, not kept.** Restoring single tiles of a map instead of copying whole ones: same pictures, but what the copy no longer takes (.12) the drawing takes (.10). Asking less of the Door's flame and smoke where they end up empty: same picture, flames .07 slower. Heaps of 300 or 120 triangles instead of 900 for the stone of moving lamps: .03 and .04 less in the maps, nothing in the whole.
+
+**What is left is to be seen.** Smallest first: mirror rays for one point in 4 only (.6 ms, mirrors 1.4 % darker); no rays on thin films of water (.8 to 1.1 ms, 6 % darker). Neither alone brings the Door (1 to 2 ms too much) to 100.

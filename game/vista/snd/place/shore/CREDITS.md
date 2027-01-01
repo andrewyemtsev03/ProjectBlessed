@@ -4,8 +4,7 @@ Cut, slowed and layered for Project Blessed from the finished recordings of this
 
 | from `game/vista/snd/` | used in | recorded by |
 |---|---|---|
-| choir/drip_stone (5) | cave_drip | [choir/CREDITS.md](../../choir/CREDITS.md) |
-| choir/drip_water (16) | cave_drip, pools, river, surge, wade_fast, wade_slow | [choir/CREDITS.md](../../choir/CREDITS.md) |
+| choir/drip_water (16) | pools, river, surge, wade_fast, wade_slow | [choir/CREDITS.md](../../choir/CREDITS.md) |
 | choir/fall_water (6) | surge, wade_fast | [choir/CREDITS.md](../../choir/CREDITS.md) |
 | choir/roll_water (6) | slosh, surge, wade_slow | [choir/CREDITS.md](../../choir/CREDITS.md) |
 | choir/room_air_loop (1) | cave_air | [choir/CREDITS.md](../../choir/CREDITS.md) |

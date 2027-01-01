@@ -8,6 +8,7 @@
 //   snd.surge(x,z,k)                  a big body goes through the shallows      snd.slap(x,z,k)   a wave meets rock
 //   snd.foot(x,z,run)                 a step; true if it was in water deep enough to wade. By itself it takes these out of ear.tell('footstep'), and leaves all others as they are (feet:false: not)
 // Every number in LEVEL and ONCE is loudness in LUFS as it leaves the page. The rain of the painted town, which is right as it is, lies at -40 there.
+import {list} from './unheard.js';
 export const LEVEL={surf:-38,surf_edge:-40,slosh:-37,river:-40,pools:-43,jungle:-42,insects:-48,cave_surf:-40,cave_air:-46,beach_wind:-46};
 // ref: metres at which it begins to fall off, far: where nothing is left, gap: seconds between two
 const ONCE={run_up:{lufs:-34,ref:5,far:60,gap:.9},draw_back:{lufs:-38,ref:4,far:42,gap:.9},wade_slow:{lufs:-29,ref:4,far:30,gap:.12},wade_fast:{lufs:-26,ref:4,far:36,gap:.1},surge:{lufs:-27,ref:6,far:60,gap:.8},rock_slap:{lufs:-34,ref:6,far:60,gap:1.2},leaf_gust:{lufs:-38,ref:10,far:70,gap:4},sand_hiss:{lufs:-42,ref:4,far:36,gap:1.5},far_call:{lufs:-43,ref:60,far:400,gap:25},cave_drip:{lufs:-41,ref:3,far:28,gap:.4}};
@@ -36,7 +37,7 @@ const DIR=new URL('../snd/place/shore/',import.meta.url),QUIET=1.5e-4;
 export class ShorePlaceSound{
  constructor(ear,{water,depth,areas={},volume=1,feet=true,calls=true}={}){this.ear=ear;this.volume=volume;this.calls=calls;this.sea=shoreOf(water);this.deep=depth||((x,z)=>Math.max(0,-this.sea(x,z)*.08));this.to={river:away(areas.river),jungle:away(areas.jungle),cave:away(areas.cave),rocks:away(areas.rocks)};
   this.beds={};this.sets={};this.last={};this.bag={};this.live=new Set();this.n={};this.tick=0;this.moves=0;this.own=true;this.gone=false;this.due={wave:1,slap:3,leaf:4,hiss:3,call:rnd(20,60),drip:1};this.gust=0;
-  this.ready=fetch(new URL('sounds.json',DIR)).then(r=>r.json()).then(L=>Promise.all(L.map(l=>fetch(new URL(l.file,DIR)).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(r.status+' '+l.file))).then(raw=>{const q={...l,raw};if(l.loop)this.beds[l.group]=q;else(this.sets[l.group]??=[]).push(q)})))).then(()=>true).catch(e=>{console.warn('shore-place-snd: '+e.message);return false});
+  this.ready=fetch(new URL('sounds.json',DIR)).then(r=>r.json()).then(L=>Promise.all(list(L,'cave-drops').map(l=>fetch(new URL(l.file,DIR)).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(r.status+' '+l.file))).then(raw=>{const q={...l,raw};if(l.loop)this.beds[l.group]=q;else(this.sets[l.group]??=[]).push(q)})))).then(()=>true).catch(e=>{console.warn('shore-place-snd: '+e.message);return false});
   if(feet&&ear.tell){const tell=ear.tell,L=this;this.untell=()=>{if(ear.tell===mine)ear.tell=tell};const mine=ear.tell=function(k,a,...o){if(k==='footstep'&&a?.pos&&!L.gone){const p=a.pos;if(L.foot(p[0]??p.x,p[2]??p.z,a.run??a.weight>1.1))return}return tell.call(this,k,a,...o)}}}
  dispose(){this.gone=true;this.untell?.();for(const s of this.live)try{s.stop()}catch{}for(const b of Object.values(this.beds))this.ends(b);const o=this.out;this.out=null;setTimeout(()=>o?.disconnect(),300)}
  // a desk of its own, on the page's one way out. Silent with the page's own switch

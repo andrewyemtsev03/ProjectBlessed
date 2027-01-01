@@ -5,7 +5,7 @@ struct Frond{a:vec4f,b:vec4f,c:vec4f,d:vec4f}
 // w: where the wind goes x z, metres the fronts of the gusts have rolled now, and a frame ago | t: seconds, seconds of this frame, how strong the wind is, - | h: the hero x z, how far he pushes leaves aside, height of his feet | g: the same a frame ago
 struct Wind{w:vec4f,t:vec4f,h:vec4f,g:vec4f}
 // where each kind lies in the picture (tools/vista/shore/leaves.mjs): left, foot, width, height
-const CELL=array<vec4f,5>(vec4f(0.,.5,.25,.5),vec4f(.25,.5,.375,.5),vec4f(.625,.5,.375,.5),vec4f(0.,0.,.5,.5),vec4f(.5,0.,.25,.5));
+const CELL=array<vec4f,6>(vec4f(0.,.5,.25,.5),vec4f(.25,.5,.375,.5),vec4f(.625,.5,.375,.5),vec4f(0.,0.,.5,.5),vec4f(.5,0.,.25,.5),vec4f(.75,0.,.25,.5));
 fn leafUv(kind:f32,s:f32,u:f32)->vec2f{let c=CELL[u32(kind)];return c.xy+c.zw*vec2f(.5+.5*u*.985,.004+s*.99);}
 // 0 calm .. 1 the middle of a gust: gustAt of common.wgsl, for passes that must not know the sun's map
 fn puff(p:vec2f,o:f32)->f32{let w=W.w.xy;return smoothstep(.40,.80,textureSampleLevel(tGust,sRep,vec2f((dot(p,w)-o)*.0125,dot(p,vec2f(-w.y,w.x))*.0085+o*.0011),0.).r);}
