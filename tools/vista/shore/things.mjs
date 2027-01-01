@@ -1,8 +1,8 @@
 /* WHERE EVERY SCULPT OF THE SHORE STANDS, by hand. lay.mjs reads it, presses the sculpts into the ground (stamp.mjs) and writes assets/shore/things.json for js/place-shore.js. The temple stands for itself (props/fit.mjs), the boulders go with the plants (plants.mjs, R).
    A line is one thing: kind, x, z, turn (degrees; which way its front looks: 0 to the sea, 90 east along the shore, 180 to the jungle, -90 west), size (1: as props/fit.mjs made it), foot (how deep its lowest point lies in the ground there; @1.4: at that height over the sea), lean (degrees, its front goes down), tip (degrees, its left side goes down), #name
-   What its front is: ribs, skull, fish the head | wrack, giant the roots | cliff the face with the fallen blocks | shelf the side down which its steps go | arch the face with the fallen blocks | nest where the beast climbs in | shell/cup the lower part of an empty egg, standing, shell/half the upper, on its side, its opening, shell/bits four pieces of one | gateway, hollow the face | rockfall the side to which its foot runs out | kill the head | scored the side with the marks of the claws | bones/femur, bones/blade, bones/rib, bones/jaw, bones/neck, bones/spine: one loose bone each | grotto the side on which the stream falls | table, pools the side with the steps, and with mussels and weed | rook the fallen blocks and the lowest nest | slab its broken edge, the high corner on its right | mouth the face | lintel the face with the print | flight the side from which one climbs it, the carved cheek at the right hand of whoever does | marker the face with the print */
+   What its front is: ribs, skull, fish the head | wrack, giant the roots | cliff the face with the fallen blocks | shelf the side down which its steps go | arch the face with the fallen blocks | mound, torn the low side, where the beast climbs in | mother the gap between her head and her tail | thief its head; it lies on its left side | hatchling the broken side, out of which it looks | shell/cup the lower part of an empty egg, standing, shell/half the upper, on its side, its opening, shell/bits four pieces of one | gateway, hollow the face | rockfall the side to which its foot runs out | kill the head | scored the side with the marks of the claws | bones/femur, bones/blade, bones/rib, bones/jaw, bones/neck, bones/spine: one loose bone each | grotto the side on which the stream falls | table, pools the side with the steps, and with mussels and weed | rook the fallen blocks and the lowest nest | slab its broken edge, the high corner on its right | mouth the face | lintel the face with the print | flight the side from which one climbs it, the carved cheek at the right hand of whoever does | marker the face with the print */
 export const HOW={/* stands in the way unless it says walk; hollow: it is walked on and has basins, in which no ground may show; close: gaps up to twice that wide do not count; knee: what is lower he steps over; floor: it is hollow, and in there one walks on what lies lower than `under` (x, z: from and to, in its own metres) */
- ribs:{close:.35,knee:.35},skull:{knee:.35},fish:{knee:.35},wrack:{knee:.40},giant:{knee:.45},cliff:{},shelf:{walk:true},/* the steps alone are walked on, not the cheek beside them nor the rough rock */flight:{floor:{under:9,x:[-1.80,1.80],z:[-6.1,.12]}},mouth:{},lintel:{close:.35,knee:.35},marker:{close:.25,knee:.35},spur:{},arch:{},table:{walk:true},pools:{walk:true,hollow:true},rook:{},slab:{knee:.35},oldtree:{close:.25,knee:.40},nest:{close:.4,knee:.30},egg:{none:true},shell:{none:true},gateway:{},hollow:{},rockfall:{knee:.30},kill:{close:.35,knee:.40},scored:{close:.25,knee:.40},bones:{knee:.42},grotto:{floor:{under:1.25,x:[-3.7,3.5],z:[-3.5,4.8]}}};
+ ribs:{close:.35,knee:.35},skull:{knee:.35},fish:{knee:.35},wrack:{knee:.40},giant:{knee:.45},cliff:{},shelf:{walk:true},/* the steps alone are walked on, not the cheek beside them nor the rough rock */flight:{floor:{under:9,x:[-1.80,1.80],z:[-6.1,.12]}},mouth:{},lintel:{close:.35,knee:.35},marker:{close:.25,knee:.35},spur:{},arch:{},table:{walk:true},pools:{walk:true,hollow:true},rook:{},slab:{knee:.35},oldtree:{close:.25,knee:.40},mound:{close:.4,knee:.24},torn:{close:.4,knee:.24},mother:{close:.4,knee:.30},thief:{close:.25,knee:.26},hatchling:{none:true},egg:{none:true},shell:{none:true},gateway:{},hollow:{},rockfall:{knee:.30},kill:{close:.35,knee:.40},scored:{close:.25,knee:.40},bones:{knee:.42},grotto:{floor:{under:1.25,x:[-3.7,3.5],z:[-3.5,4.8]}}};
 /* where on a sculpt a flyer can sit, in the sculpt's own metres (plan.mjs: PERCH) */export const SEAT={spur:[[.13,2.83,.18]],rook:[[1.15,3.42,2.2]],slab:[[1.36,1.66,.08]]};
 const LIST=`
 # THE ARRIVAL COVE. The cape in the west closes the way: cliffs from the jungle into the sea, a shelf beside the sand
@@ -53,22 +53,26 @@ wrack 31.5 -9.5 168 .92 .14 0 -6
 # and where it comes from: a wall of rock at the end of its valley, over which it falls (plan.mjs: FALL). Old trees close the valley on both sides
 cliff 33 -43.3 -24 1 @1.18 #fall
 oldtree 22.5 -46.5 40 1.05 .3 | oldtree 40.4 -42.4 200 1 .35 | oldtree 41.75 -34.6 120 .95 .35
-# THE NESTS. Six rings of sand, dead fronds and sticks, each on its mound (plan.mjs: NESTS). The first is that of the Club-tail. The low side of each, where the beast steps in, looks to whoever comes up from the beach
-nest 57.4 -19.6 -30 1 .07 #nest_first
-nest 41.05 -18.5 -8 0.66 .07 #nest_west
-nest 46.3 -25.6 -44 0.7 .07 #nest_high
-nest 54.4 -27.95 -18 0.73 .07 #nest_back
-nest 63.15 -24.85 -52 0.68 .07 #nest_hatched
-nest 68.25 -16.4 -64 0.64 .07 #nest_old
-# the eggs stand on their ends, a third of them in the sand, leaning out from the middle
-egg 57.50 -18.87 8 1.40,1.15,1.40 .02 26 0 | egg 58.12 -19.25 64 1.33,1.09,1.33 .05 20 0 | egg 58.01 -19.98 122 1.43,1.17,1.43 .00 30 0 | egg 57.39 -20.39 181 1.36,1.11,1.36 .04 22 0 | egg 56.74 -19.94 243 1.40,1.15,1.40 .03 27 0 | egg 56.73 -19.15 304 1.31,1.08,1.31 .06 18 0 | egg 57.46 -19.60 90 1.45,1.19,1.45 .00 7 0
-egg 41.22 -18.03 20 1.01,0.83,1.01 .05 28 0 | egg 41.51 -18.56 98 1.05,0.86,1.05 .03 20 0 | egg 41.14 -19.01 170 0.98,0.81,0.98 .06 31 0 | egg 40.63 -18.74 240 1.03,0.84,1.03 .04 24 0 | egg 40.68 -18.17 312 1.01,0.83,1.01 .06 17 0
-egg 46.21 -25.09 350 1.05,0.86,1.05 .04 22 0 | egg 46.76 -25.4 66 1.01,0.83,1.01 .06 30 0 | egg 46.64 -26.01 140 1.05,0.86,1.05 .05 18 0 | egg 46.03 -26.01 214 0.98,0.81,0.98 .05 27 0 | egg 45.8 -25.47 284 1.03,0.84,1.03 .03 24 0
-egg 54.56 -27.37 15 1.03,0.84,1.03 .05 25 0 | egg 54.97 -27.82 77 0.98,0.81,0.98 .06 18 0 | egg 54.78 -28.42 141 1.05,0.86,1.05 .04 29 0 | egg 54.18 -28.47 203 1.01,0.83,1.01 .05 22 0 | egg 53.81 -28.03 262 1.03,0.84,1.03 .05 32 0 | egg 54.04 -27.49 322 1.01,0.83,1.01 .06 16 0
+# THE MOTHERS' GROUND (plan.mjs: NESTS). Rings of scraped sand and rotting fern, each on its mound. The low side of each, where the beast steps in, looks to whoever comes up from the beach. The great one first
+mound 57.4 -21.6 -111 1 .07 #nest_great
+mound 45.9 -25.9 -128 .64 .04 #nest_high
+mound 67.85 -19.7 -150 .60 .04 #nest_east
+torn 63.9 -26.5 -96 .98 .04 #nest_hatched
+torn 40.65 -18.6 -62 1 .04 #nest_robbed
+# THE GREAT NEST. Its eggs stand on their ends, a quarter of them in the warm fern, leaning out from the middle. The first has opened: the young one sleeps with its chin on the edge of the shell
+hatchling 56.70 -20.58 -28 1.1 .06 -20 4 #first_born
+egg 57.95 -20.72 32 1.76,1.44,1.76 .07 13 0 | egg 58.52 -21.55 92 1.70,1.50,1.70 .05 17 0 | egg 58.18 -22.48 148 1.80,1.46,1.80 .08 12 0 | egg 57.22 -22.80 196 1.72,1.52,1.72 .06 16 0 | egg 56.34 -22.22 246 1.78,1.42,1.78 .09 14 0 | egg 57.28 -21.66 300 1.84,1.54,1.84 .04 6 0
+# the high one and the one under the old tree: smaller, and from a younger mother
+egg 45.55 -25.35 335 1.44,1.18,1.44 .10 15 0 | egg 46.30 -25.42 38 1.40,1.22,1.40 .08 12 0 | egg 46.52 -26.16 104 1.46,1.17,1.46 .11 18 0 | egg 45.92 -26.50 176 1.41,1.20,1.41 .09 13 0 | egg 45.32 -26.02 262 1.44,1.16,1.44 .10 17 0
+egg 67.57 -19.12 340 1.42,1.17,1.42 .10 16 0 | egg 68.23 -19.38 62 1.45,1.20,1.45 .08 12 0 | egg 68.07 -20.12 150 1.40,1.18,1.40 .11 17 0 | egg 67.39 -19.90 250 1.44,1.21,1.44 .09 11 0
 # out of this one they have crept: empty shells, a few of them carried over its rim
-shell/cup 63.4 -24.42 140 0.92 .06 12 0 | shell/cup 63.38 -25.25 20 0.88 .05 16 6 | shell/cup 62.64 -24.92 250 0.94 .07 9 -8 | shell/half 63.1 -24.55 -50 0.92 -.05 0 8 | shell/half 62.85 -25.5 80 0.86 -.06 0 -10 | shell/bits 63.35 -24.82 40 1.0 -.10 0 0 | shell/half 61.85 -23.4 -20 0.94 .03 0 12 | shell/bits 60.9 -23.55 160 1.0 .01 0 0
-# and this one is from another summer, the wind has half filled it
-shell/cup 68.13 -16.72 70 0.9 .10 30 14 | shell/bits 68.39 -16.02 -60 0.96 -.07 0 0
+shell/cup 63.56 -26.12 200 1.42 .10 10 6 | shell/cup 64.34 -26.34 90 1.36 .12 12 0 | shell/cup 64.04 -27.02 20 1.44 .11 8 -8 | shell/half 63.42 -26.80 -60 1.40 -.02 0 8 | shell/half 62.62 -25.02 -30 1.38 .05 0 12 | shell/bits 63.95 -26.55 40 1.3 -.05 0 0 | shell/bits 62.1 -23.9 160 1.3 .01 0 0
+# and this one has been robbed: one side raked out, one egg broken, two left. What was taken lies with the thief in the dent her club has made (plan.mjs: BLOWS, LOOT)
+egg 40.32 -19.04 224 1.44,1.18,1.44 .08 16 0 | egg 41.04 -19.20 150 1.41,1.20,1.41 .09 12 0 | shell/half 41.00 -18.18 120 1.36 -.01 0 8 | shell/bits 41.50 -16.60 -70 1.3 .01 0 0
+thief 44.2 -4.7 27 1 .04 0 0 #egg_thief
+# THE OLD MOTHER. She has died lying round her last clutch; her head and the club of her tail still close the ring but for one gap. In it stands the chest
+mother 55.4 -31.4 -20 1 .06 #old_mother
+shell/half 54.15 -32.05 35 1.34 .07 0 10 | shell/cup 56.30 -31.95 -75 1.30 .16 20 8 | shell/bits 56.15 -30.75 110 1.2 .0 0 0
 # the old tree at the head of the bay, over the chest, and two that stand back in the wood
 oldtree 57.2 -37.6 24 1.08 .35 | oldtree 50.4 -40.6 150 .96 .35 | oldtree 66.2 -37.4 -70 1 .35
 # THE HEADLAND. Its flat top lies there cracked into slabs, and by its own steps one comes up from the sand, in the west and from the sea. Behind it the cliff goes on up, and at its corner stands the stack on which the flyers breed

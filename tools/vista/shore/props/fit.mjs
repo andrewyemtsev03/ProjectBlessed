@@ -54,8 +54,16 @@ export const PIECES={
  marker:{want:24000,err:.0012,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*2.66,(y+.489)*2.66,x*2.66]},
  // the foot of an old tree. Its crown grows on it as leaves (js/shore-plants.js: old), 5.6 m up, and hides the cut
  oldtree:{want:22000,err:.0024,size:2048,tint:[1,1,1],to:(x,y,z)=>[x*5.8,(y+.490)*5.8,z*5.8]},
- /* a great nest, its ring 4.4 m wide from crest to crest: size 1 is the first of NESTS (plan.mjs). Where the beast climbs in the ring is low and smooth */
- nest:{want:40000,err:.0034,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*5.4,(y+.084)*5.4,x*5.4]},
+ /* THE NESTING GROUND. The great nest, heaped up of rotting fern: size 1 is the first of NESTS (plan.mjs), eight metres with the sand that is raked up against it, its ring 5.4 m wide from crest to crest. The side on which it is trodden low is its right, seen from before */
+ mound:{want:66000,err:.0014,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*8.2,(y+.066)*8.2,x*8.2]},
+ // an older one, pressed flat and torn open: a quarter of its ring is dragged out to +x
+ torn:{want:42000,err:.0016,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*5.2,(y+.088)*4.4,x*5.2]},
+ // what is left of a mother who lay down round her nest and did not get up again: a horseshoe, open to +z, her skull at the left end of it, the club of her tail at the right
+ mother:{want:66000,err:.0013,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*6.8,(y+.110)*6.4,x*6.8]},
+ /* an egg thief, as tall as a runner, struck flat by such a club: the sculpt stood upright, here it lies on its side and is half as thick. Its head to +z, its back to +x, a piece of the shell still in its claws */
+ thief:{want:30000,err:.0013,size:2048,tint:[1,1,1],to:(x,y,z)=>[y*3.15,(.116-x)*1.75,z*3.15]},
+ // one of the eggs of the great nest, open toward +z, and who is in it asleep with its chin on the edge
+ hatchling:{want:18000,err:.0020,size:1536,tint:[1,1,1],to:(x,y,z)=>[-z*1.06,(y+.490)*1.06,x*1.06]},
  egg:{want:2600,err:.004,size:1024,tint:[1,1,1],to:(x,y,z)=>[x*.66,(y+.490)*.66,z*.66]},
  // THE LAIR. What is left of a crested plant eater: its head along +z, its legs and the open flank to +x
  kill:{want:52000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[x*7.4,(y+.116)*7.4,z*7.4]},

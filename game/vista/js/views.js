@@ -40,7 +40,7 @@ export const SHORE={
   {id:'lair',at:[-29,-33],r:19,pitch:28,dist:15,fov:52,max:28},
   {id:'glade',at:[-64.2,-33.5],r:13,pitch:26,dist:15,fov:54,max:24},/* low enough that the whole fall stands before him, from the way in to the pool */
   /* the sea cave has two of its own, before all of these: js/shore-eye.js. (`cave`, the last one here, is the guess from before it was built: nowhere one can walk is left to it) */
-  {id:'nests',at:[54,-18],r:17,pitch:32,dist:15,fov:49,max:28},
+  {id:'nests',at:[54,-18],r:17,pitch:41,dist:16.8,fov:46,max:28},
   {id:'headland',at:[78,-7],r:13,pitch:29,dist:15,fov:51,max:28},
   {id:'cave',at:[98,-5],r:10,pitch:42,dist:13,fov:44,max:20}],
  hunt:{pitch:38,dist:14,fov:43,max:28},
