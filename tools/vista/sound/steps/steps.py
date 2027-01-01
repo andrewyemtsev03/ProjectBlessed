@@ -94,7 +94,7 @@ _K3 = [('fs_487875', t) for t in (3.955, 3.225, 4.645)]+[('fs_488068', t) for t 
 _K4 = [('fs_488076', t) for t in (8.582, 1.178, 4.668)]+[('fs_487875', t) for t in (3.955, 3.225, 4.645)]
 WAY['was']['mudwalk'] = [WAY['earth']['walk'][0], {**WAY['earth']['walk'][1], 'press': (_K3, .24, -9, .012, 90, 3000), 'wet': {'a1': -8, 'a3': -10, 'b0': -9.5, 'b2': -8}}]
 WAY['was']['mudrun'] = [WAY['earth']['run'][0], {**WAY['earth']['run'][1], 'press': (_K4, .19, -9, .011, 100, 3200), 'wet': {'a0': -8, 'a1': -12, 'a2': -9.5, 'a3': -13, 'b0': -10, 'b1': -8, 'b2': -12.5, 'b4': -9, 'b5': -11}}]
-WAY['mud']['walk'][1].update(out='a0 a4 b0 b1', lull={'b4': (.045, 3, 0)}, more_of=('mudwalk', {'a0': 'a1', 'a4': 'a3', 'b0': 'b0', 'b1': 'b2'}))
+WAY['mud']['walk'][1].update(out='a0 a4 b0 b1', lull={'b4': (.045, 3, 0), 'a1': (.05, 4, 500), 'a3': (.055, 3, 500)}, more_of=('mudwalk', {'a0': 'a1', 'a4': 'a3', 'b0': 'b0', 'b1': 'b2'}))
 WAY['mud']['run'][1].update(out='a2 b0 b2', more_of=('mudrun', {'a2': 'a0', 'a3': 'a1', 'a4': 'a2', 'a5': 'a3', 'b0': 'b0', 'b2': 'b1', 'b3': 'b2', 'b4': 'b4', 'b5': 'b5'}))
 # the loudest twentieth of a second, as the ear weighs it (../audit/measure.py), of each gait before the game's own level (js/sound.js: KIND). The same for every ground: the sets differ in KIND, not here
 LOUD = -22.

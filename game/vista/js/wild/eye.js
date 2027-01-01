@@ -9,7 +9,7 @@ export const SPOTS=[
  /* the town has its own view (design/world/town.json, view): a little farther off and turned by three degrees. It becomes the country's on the way through the gate: from the last houses to the end of the gate's own slabs. lead: near the lift the eye looks up to six metres ahead, so that all of it is in the picture, as on the town's own page (place-town.js, lean) */
  {id:'town',at:[0,0],r:90,ease:26,dist:22,max:30,yaw:138,lead:{at:[5.9,-6.5],to:[-.669,.743]}}];
 /* who is so large, or strikes so far, that the country's view is too near for him: his own, as long as he fights (js/views.js, by the same name), and steep like every view out here */
-const GREAT={quarryking:{pitch:46,dist:17.5,fov:43,max:32}};
+const GREAT={quarryking:{pitch:46,dist:17.5,fov:43,max:32},/* his sledge with its team is fourteen metres long */foreman:{pitch:47,dist:20.8,fov:42,max:36}};
 const W=1.7,turn=(a,b)=>((a-b+540)%360+360)%360-180;
 export class Eye extends Views{
  constructor(F,land){super(F,'wild','wild');this.land=land;this.low=false;this.by=0;this.dip=0;this.up=0;this.free=0;const r=F.rig;r.lens=(c,o)=>this.over(c,o)}

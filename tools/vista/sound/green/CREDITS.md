@@ -59,17 +59,16 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | ropemen | [Bodyfall_wood surface.wav](https://freesound.org/s/235702/) | speedygonzo | rope-man-falls 01 |
 | ropemen | [Running in place Dirt Tennis Shoes.wav](https://freesound.org/s/319224/) | worthahep88 | rope-soft-again 01 |
 | ropemen | [soft impact.wav](https://freesound.org/s/427973/) | lipalearning | rope-shove-again 02 |
+| ropemen | [Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav](https://freesound.org/s/435841/) | Sonicquinn | rope-drag-again 05 |
 | ropemen | [50.Roce_cuerda_01.wav](https://freesound.org/s/468267/) | Amadeho | rope-cord-tight 03 |
 | ropemen | [cable fall.WAV](https://freesound.org/s/556503/) | cupido-1 | rope-man-falls 03 |
 | ropemen | [Foley_Rocks_Stones_Impacts_Mono.wav](https://freesound.org/s/567701/) | Nox_Sound | rope-stone-hit 01 |
 | ropemen | [Cushion Impacts.wav](https://freesound.org/s/593948/) | mincedbeats | rope-hit-again 01 |
 | ropemen | [jump rope swishing.wav](https://freesound.org/s/611412/) | soundmix2020 | rope-sling 01 |
 | ropemen | [Heavy Breathing - TBDL.wav](https://freesound.org/s/620932/) | Teebee_Deael | rope-shove 04 |
-| ropemen | [Stone Scrape](https://freesound.org/s/667284/) | alegemaate | rope-hook-drag 03 |
 | ropemen | [Thả Dây Xuống Đất 4.wav](https://freesound.org/s/701198/) | SieuAmThanh | rope-man-falls 05 |
 | ropemen | [Thả Dây Xuống Đất](https://freesound.org/s/701199/) | SieuAmThanh | rope-man-falls 04 |
 | ropemen | [a Rock falling onto pavement](https://freesound.org/s/764968/) | Christian.Combrinck | rope-stone-hit 03 |
-| ropemen | [Rock sliding](https://freesound.org/s/799521/) | Throndronis | rope-drag-again 01, rope-drag-again 02 |
 | ropemen | [Running barefoot, Foley](https://freesound.org/s/850273/) | Wigglesworth | rope-steps 03 |
 | haulers | [ROPE_GOES_TIGHT.WAV](https://freesound.org/s/137711/) | dansotak | hauler-rope-tight 01 |
 | haulers | [FallingDown.wav](https://freesound.org/s/172413/) | cinevid | hauler-fall 05 |
