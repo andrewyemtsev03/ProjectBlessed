@@ -496,7 +496,7 @@ Failed already, not here again: fs_264469
 Both twin blades: one blade going by, in the endless spin and in every swing (`twin-pass`, new)
 
 Heard as: borrowed from Thorn-iron: `thornswing`, six takes, pitched up a little; not judged for this weapon  
-Wanted: a long heavy blade passing close by the head: weight below 300 Hz, air above it, 0.2 to 0.4 s, no hollow tube note, no whistle. At least eight different passes from ONE object, because up to ten a second are heard: one that stands out makes it a loop, all alike make it a helicopter  
+Wanted: a long heavy blade passing close by the head: weight below 300 Hz, air above it, 0.2 to 0.4 s, no hollow tube note, no whistle. At least eight different passes from ONE object, because up to ten a second are heard: one that stands out makes it a loop, all alike make it a helicopter THE BEAT (2 Jan): the spin slows to about two turns a second, so a blade goes by every 250 ms, and every one is a take of its own. One pass may be 0.05 to 0.15 s at its loudest, so that there is a gap before the next: 01 to 08 and 11 do that; 12 (0.12 s, steel, the heaviest swings) fills it most  
 Failed already, not here again: fs_697436 and fs_697432 (made by a computer), fs_794818 (synthesizer), fs_870149 and fs_870150 (a hollow pipe that sounds its own note), fs_840036 and fs_524569 (the rope whistles), fs_434871 and fs_730959 (processed, long tails)
 
 | file | what is on it | of the recording | recording, author (all CC0) | key |
@@ -520,7 +520,7 @@ Failed already, not here again: fs_697436 and fs_697432 (made by a computer), fs
 
 ## twin-wheel
 
-Both twin blades: the spin at full speed as ONE recording of something that really goes round, with the passes in it (`twin-wheel`, new)
+Both twin blades: the spin at full speed as ONE recording of something that really goes round, with the passes in it (`twin-wheel`, new). NO LONGER NEEDED if the spin stays at two turns a second: then no loop plays at all, only single passes (`twin-pass`). Left here for a faster one; no need to judge it
 
 Heard as: borrowed from Thorn-iron: single `thornswing` takes, one for each blade that passes  
 Wanted: a wheel that never gets quite the same twice: 5 to 10 passes a second, heavy, torn air between them. No whistle, no motor, no helicopter  
@@ -539,7 +539,7 @@ Failed already, not here again: bsb_1314 and bsb_3226 (wind turbines: both hum o
 
 ## twin-air
 
-Both twin blades: the torn air under the sustained spin (`twin-air`, new; a long bed, quiet, under the passes)
+Both twin blades: the torn air under the sustained spin (`twin-air`, new; a long bed, quiet, under the passes). At two turns a second it may be left out altogether, the gaps between the passes are what gives the beat; to be judged last
 
 Heard as: nothing there today  
 Wanted: air torn by something large and heavy, close, uneven, for 10 s or more; no steady wind, no whistle, no beat  
@@ -558,7 +558,7 @@ Failed already, not here again: bsb_1314, bsb_3226 (hum and whistle)
 Both twin blades: the heave into the turn, 0.34 s, then up to speed within another 0.3 s (`twin-start`, new)
 
 Heard as: nothing there today  
-Wanted: something heavy got moving: one long dark sweep that opens, the next pass already closer behind it. No voice  
+Wanted: something heavy got moving: one long dark sweep that opens, the next pass already closer behind it. No voice At the new speed the wind-up leads into passes 250 ms apart  
 Failed already, not here again: fs_535359 (made, not recorded, as far as can be told)
 
 | file | what is on it | of the recording | recording, author (all CC0) | key |
@@ -576,7 +576,7 @@ Failed already, not here again: fs_535359 (made, not recorded, as far as can be 
 Both twin blades: letting go, 0.95 s: the blades slow down and a step to catch himself (`twin-runout`, new; two halves, the step can come from the ground he stands on)
 
 Heard as: nothing there today  
-Wanted: two or three passes that come later and later and lower and lower; then one boot that slides and catches  
+Wanted: two or three passes that come later and later and lower and lower; then one boot that slides and catches From passes 250 ms apart to standing in 0.95 s: three or four more, each later and weaker  
 Failed already, not here again: fs_342978 to fs_342980 and the other wheels that run down (bearings, clicks), fs_216762 (a marimba)
 
 | file | what is on it | of the recording | recording, author (all CC0) | key |
@@ -703,3 +703,267 @@ Failed already, not here again: fs_164457 at 10-14, the quick steps
 | `04-heavy-boots-glass-on-tile.wav` | heavy boots crush glass on a tiled floor, slow, then quick; only 4 s | all of it, 4 s | [Heavy Boots Crushing Glass on Tiled Floor SFX](https://freesound.org/s/708023/), Soup_UnderScore | `fs_708023` |
 | `05-glass-on-concrete.wav` | steps on concrete with glass, bright | all of it, 13 s | [footsteps on concrete with glass](https://freesound.org/s/696595/), DreamArtSoundDesigners | `fs_696595` |
 | `06-demolished-building.wav` | walking on a demolished building; a low rumble behind | all of it, 23 s | [walking_on_debris.wav](https://freesound.org/s/511786/), jerry.berumen | `fs_511786` |
+
+## glade-fall
+
+The Lost Shore: the waterfall in the fern glade, 6.8 m high, 2.2 m wide, falling free into its pool (foot at x -59.9, y 1.6, z -40.4). A bed of its own, loudest at the foot, also behind the falling water
+
+Heard as: nothing: it is silent  
+Wanted: one real waterfall of that size from five to ten metres: a broad even rush with single heavy sheets in it, weight below 300 Hz but no thunder; room for warnings at 1 to 4 kHz. No hum, no gurgling pipe, no birds  
+Failed already, not here again: bsb_0996 (a line at 250 Hz hums through it), fs_733978 (two whistling bands), fs_732707 (cars), fs_629440 and fs_629438 (something taps), fs_855648 (the page turns it from ear to ear), jv_horsefall (horses)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-close-to-the-water.wav` | FIRST CHOICE: a waterfall close to the water, good microphones, full from top to bottom, 90 s without anything else in it | 20 to 110 s, 90 s | [Waterfall](https://freesound.org/s/559203/), saralana | `fs_559203` |
+| `02-queensland-rainforest.wav` | a waterfall close by in a rainforest; a little brighter, heavy drops in front | 1 to 31 s, 30 s | [Close Waterfall 5](https://freesound.org/s/348821/), Yoyodaman234 | `fs_348821` |
+| `03-creek-fall.wav` | a strong creek falling on large rocks: deeper, darker, duller above 2 kHz. Leaves the most room for a fight | 2 to 90 s, 88 s | [Waterfall at Boise Creek CA](https://freesound.org/s/855904/), CVLTIV8R | `fs_855904` |
+| `04-plunge-pool.wav` | a wide fall in its pool, seen from the edge: large. Perhaps too large for this one | 0 to 80 s, 80 s | [Plunge pool at the Loup of Fintry](https://freesound.org/s/828407/), Sandy-Ogilvie | `fs_828407` |
+| `05-small-in-the-forest.wav` | a small fall in a forest, quiet, deep, even | 105 to 170 s, 65 s | [small waterfall in the forest sound effect](https://freesound.org/s/577820/), Garuda1982 | `fs_577820` |
+| `06-small-close.wav` | a small waterfall from close by, no processing, 31 s | all of it, 31 s | [Small Waterfall (close)](https://freesound.org/s/740275/), Skannemusic | `fs_740275` |
+| `07-forest-park-close.wav` | close to a fall in a forest park, 38 s; the middle of it strongest, 1 kHz | all of it, 39 s | [Waterfall](https://freesound.org/s/555458/), snds_good | `fs_555458` |
+| `08-small-onto-rock.wav` | a small fall that lands on rock, not in a pool: lighter, no weight below | all of it, 78 s | [Waterfall_Small](https://freesound.org/s/855677/), Brikaro | `fs_855677` |
+| `09-small-cascade.wav` | a cascade, 28 s, dense | all of it, 29 s | [Small Cascade](https://bigsoundbank.com/small-cascade-s0507.html), Joseph Sardin | `bsb_0507` |
+| `10-small-waterfall.wav` | a small waterfall, 45 s, its bright half stronger | all of it, 45 s | [Small waterfall  #2](https://bigsoundbank.com/small-waterfall-2-s0219.html), Joseph Sardin | `bsb_0219` |
+| `11-large-from-a-lookout.wav` | a large fall heard from a lookout: only the low half. What is left of it from the beach side of the glade | all of it, 31 s | [Cascade - mirador waterfall](https://freesound.org/s/735357/), Vrymaa | `fs_735357` |
+
+## green-air
+
+The green region (world.html): the air of the jungle by day, the bed that lies under everything along the Carved Road
+
+Heard as: the Lost Shore's jungle bed stands in (made of wheat, straw and rustling; not a jungle)  
+Wanted: hot, dense, far and near at once: insects, leaves, something large very far. No bird one knows, no call that comes back, nothing that could be a tune  
+Failed already, not here again: jv_jungle1, jv_junglebig and jv_jungleprehist (birds all the time), fs_865213 (synthesizer), fs_734541 (the cicadas stand on one note, 1.1 kHz), fs_805467 (one cricket, one note), bsb_2713 and the forests of BigSoundBank (European birds)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-forest-above-the-sea.wav` | FIRST CHOICE: a forest trail in French Guiana, insects high up, leaves, and the surf far below: this very road. The quietest minute, 1 per cent of birds | 70 to 137 s, 67 s | [Distant Waves in the forest - Rorota Trail, French Guiana](https://freesound.org/s/868988/), felix.blume | `fs_868988` |
+| `02-amazon-cicadas.wav` | the Amazon by day, two good microphones: cicadas that pulse, leaves; later on birds, so only the beginning | 0 to 20 s, 20 s | [Cicadas and crickets in the Amazonian Rainforest](https://freesound.org/s/410434/), felix.blume | `fs_410434` |
+| `03-film-jungle-2.wav` | a film library's jungle, the later half; a few short birds far away | 31 to 64 s, 33 s | [AMBTrop_Jungle background 2_CS_USC.flac](https://archive.org/details/SSE_Library_AMBIENCE), USC School of Cinematic Arts / Sunset Editorial | `jv_jungle2` |
+| `04-film-jungle-3.wav` | the same library, darker and steadier, 17 s; something chatters near 10 s | all of it, 17 s | [AMBTrop_Jungle background 3_CS_USC.flac](https://archive.org/details/SSE_Library_AMBIENCE), USC School of Cinematic Arts / Sunset Editorial | `jv_jungle3` |
+| `05-film-jungle-4.wav` | the same, the densest; small birds in it, for comparison | 7 to 37 s, 30 s | [AMBTrop_Jungle background 4_CS_USC.flac](https://archive.org/details/SSE_Library_AMBIENCE), USC School of Cinematic Arts / Sunset Editorial | `jv_jungle4` |
+| `06-swamp.wav` | a narrow band of frogs and insects, no lows at all, 25 s: as a second layer, not alone | 0.5 to 25 s, 25 s | [R28-19-Swamp or Jungle Background.flac](https://archive.org/details/Red_Library_Ambience_3), USC School of Cinematic Arts / Sunset Editorial | `jv_jungleswamp` |
+
+## green-insects
+
+The green region: the insects alone, a second bed near the trees that falls silent when he sprints past or something large roars
+
+Heard as: the Lost Shore's insects (ticks of wax and rope)  
+Wanted: a wide dry hiss with life in it, above 3 kHz, far enough to be no animal one could point at. No single note, no chirp that counts time  
+Failed already, not here again: fs_757880 (wind in the microphone), fs_734541 and fs_805467 (one note), jv_hotsummer (a motor)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-heat-1.wav` | FIRST CHOICE: the heat of a southern noon, insects only above 5 kHz, no other sound at all | 2 to 45 s, 43 s | [Sun and Heat  #1](https://bigsoundbank.com/sun-and-heat-1-s1779.html), Joseph Sardin | `bsb_1779` |
+| `02-heat-4.wav` | the same place, higher and finer | all of it, 45 s | [Sun and heat  #4](https://bigsoundbank.com/sun-and-heat-4-s1782.html), Joseph Sardin | `bsb_1782` |
+| `03-cicadas.wav` | many cicadas as one wide rush, 3 to 15 kHz, nothing below | all of it, 48 s | [Cicadas](https://bigsoundbank.com/cicadas-s3002.html), Joseph Sardin | `bsb_3002` |
+| `04-borneo-cicadas.wav` | cicadas at a reserve in Borneo, 14 s, denser, with three swells in them | all of it, 14 s | [Cicadas.wav](https://freesound.org/s/654024/), Alienguy500 | `fs_654024` |
+| `05-one-cicada-swells.wav` | one cicada begins, swells and holds, 21 s: for now and then, beside the bed | all of it, 21 s | [ANMLInsc-Samsung Galaxy Smartphone, CU_Cicada, Long, Loud Song_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Animals), Nicholas A. Judy | `jv_cicadalong` |
+| `06-cicada-in-waves.wav` | one cicada in waves, one a second | all of it, 15 s | [ANMLInsc-Samsung Galaxy Smartphone, CU_Cicada, Song, Loud_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Animals), Nicholas A. Judy | `jv_cicadaloud` |
+| `07-cicada-near.wav` | one cicada near, a rattle four times a second: an even beat, perhaps too much | 0 to 40 s, 40 s | [Cicada 1, Long](https://bigsoundbank.com/cicada-1-long-s2397.html), Joseph Sardin | `bsb_2397` |
+| `08-borneo-insects.wav` | insects in Borneo, many narrow lines one over another: strange and old, but near to a chord. Please judge exactly that | 38 to 70 s, 32 s | [Rainforest Insects 1](https://freesound.org/s/524918/), Evil_Ear_Recordings | `fs_524918` |
+
+## green-ferns
+
+The green region: wind in large fronds, the bed that follows the wind, and its single gusts
+
+Heard as: the Lost Shore's leaves (wheat)  
+Wanted: large, stiff, slightly dry leaves that rub and slap, in gusts; not a European wood, no whistling  
+Failed already, not here again: fs_692855 (traffic), fs_615748 (bamboo, but birds all the time), jv_windveg (rumble in the microphone)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-palms-strong.wav` | FIRST CHOICE for the gust: strong wind off the sea through palms, dense, fronds slapping | 0 to 80 s, 80 s | [Wind through Palm Trees.wav](https://freesound.org/s/423800/), klangfabrik | `fs_423800` |
+| `02-palms-and-noon.wav` | FIRST CHOICE for the bed: palms in Venezuela, good microphones, steady; crickets begin after this passage | 1 to 27 s, 26 s | [Wind through the palm trees and some crickets chirping in the day (Gran Sabana, Venezuela)](https://freesound.org/s/384550/), felix.blume | `fs_384550` |
+| `03-large-leaves.wav` | large leaves in the wind, close, clear gusts one by one; a faint line at 530 Hz lies under it, please listen for it | all of it, 57 s | [large leaves rustle in the wind sound effect](https://freesound.org/s/575645/), Garuda1982 | `fs_575645` |
+| `04-banana-leaves.wav` | dried banana leaves, stiff and papery; a dog barks in the part left out | 44 to 80 s, 36 s | [Dried_Banana_Leaves.wav](https://freesound.org/s/640526/), gokalp_gonen | `fs_640526` |
+| `05-palms-hotel.wav` | palms, brighter; traffic far behind | 6 to 40 s, 34 s | [Wind, in palm trees, med, distant traffic, FLORIDA, 2011.wav](https://freesound.org/s/577336/), TRP | `fs_577336` |
+| `06-one-tree.wav` | wind in one tree, gusts that come and go, 115 s | all of it, 115 s | [Wind in a Tree](https://bigsoundbank.com/wind-in-a-tree-s0659.html), Joseph Sardin | `bsb_0659` |
+| `07-trees-strong.wav` | strong wind in trees, slow large gusts | 0 to 90 s, 90 s | [Strong wind and trees  #2](https://bigsoundbank.com/strong-wind-and-trees-2-s1451.html), Joseph Sardin | `bsb_1451` |
+| `08-trees-strong-1.wav` | the same, steadier | all of it, 118 s | [Strong wind and trees  #1](https://bigsoundbank.com/strong-wind-and-trees-1-s1450.html), Joseph Sardin | `bsb_1450` |
+| `09-reeds-by-the-sea.wav` | reeds on a cold shore, waves behind | all of it, 66 s | [Wind in the reed](https://freesound.org/s/844604/), Funkelfang | `fs_844604` |
+| `10-bush-by-hand.wav` | a bush shaken by hand, close: for something that moves in the ferns and is not seen | all of it, 32 s | [VEGEMisc-Samsung Galaxy Smartphone, CU_Bush, Rustle_The Designer's Choice_GNRL3.flac](https://archive.org/details/Designers-Choice-Collection-Vegetation), Nicholas A. Judy | `jv_bushrustle` |
+
+## green-calls
+
+The green region: animals very far away, one call now and then, never the same twice, out of the jungle or over the water. They could be dinosaurs
+
+Heard as: one far call of the Lost Shore, every minute or so  
+Wanted: a large throat a kilometre away: rough breath, no melody, no howl one knows. Each will be cut as one call, turned down and dulled by the distance  
+Failed already, not here again: jv_eletrump and jv_camel2 (a held note), jv_fantroar (where it comes from is not said), jv_bull (a note at 600 Hz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-howler-near.wav` | FIRST CHOICE: howler monkeys in Guatemala, a minute and more, each roar another; slower and far away nobody hears a monkey. The voice is high, 500 Hz to 2 kHz | 20 to 150 s, 130 s | [HowlerMonkey.mp3](https://freesound.org/s/354039/), jredd | `fs_354039` |
+| `02-howler-far.wav` | one howler far off in Costa Rica, three times: what distance does to such a voice. Small birds above it | all of it, 29 s | [Howler monkey howling in the evening jungle](https://freesound.org/s/812933/), zachrau | `fs_812933` |
+| `03-howlers-pack.wav` | a pack of them, begins slowly and grows very wild | all of it, 83 s | [Howler Monkeys](https://freesound.org/s/414248/), FlyingMarmot | `fs_414248` |
+| `04-lion-far.wav` | a lion far away over jungle air, one roar after another, dying off | 40 to 73 s, 33 s | [ANMLWcat_Lion in the distance; jungle ambience_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_lionfar` |
+| `05-lion-nearer.wav` | a lion, the last roars, farther and farther apart | 18 to 39 s, 21 s | [ANMLWcat_Lion roaring with light jungle background_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_lionjungle` |
+| `06-alligator.wav` | an alligator, five long growls in silence; a voice says its number in the part left out. The Lost Shore's stalker has the same kind of throat | 8 to 37 s, 29 s | [G12-01-Alligator Growl.wav](https://freesound.org/s/437933/), craigsmith | `fs_437933` |
+| `07-alligator-2.wav` | three more, wetter | all of it, 10 s | [Alligator Growls 02.wav](https://freesound.org/s/527844/), D.jones | `fs_527844` |
+| `08-elephant-breath.wav` | an elephant blows, many short breaths: something large just behind the leaves | 0.5 to 44 s, 43 s | [R01-33-Elephant Snort.flac](https://archive.org/details/Red_Library_Animals_Misc), USC School of Cinematic Arts / Sunset Editorial | `jv_elesnort` |
+| `09-bear.wav` | a bear, four roars, close | all of it, 10 s | [R19-13-Bear Roaring.flac](https://archive.org/details/Red_Library_Animals_Misc), USC School of Cinematic Arts / Sunset Editorial | `jv_bear` |
+| `10-sea-lion.wav` | a sea lion, two growls: for the water | all of it, 4 s | [Lobo Marino Grunendo - Growling Sea Lion](https://freesound.org/s/849186/), Diim_1 | `fs_849186` |
+
+## green-stream
+
+The green region: the stream beside the road; also the rivers of the plan
+
+Heard as: the Lost Shore's stream (drips and a trickle)  
+Wanted: a shallow quick stream two metres wide over stones, heard from the road: many small voices, none that gurgles in time. No birds  
+Failed already, not here again: bsb_2713 (birds), fs_507229 (drops like a tap), fs_503680 (rumble, 15 s), bsb_3138 (single drops), jv_slowriver (splashes by hand), jv_smallriver and jv_fastbrook (the mains hum at 180 Hz in both)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-brooklet.wav` | FIRST CHOICE: a brooklet, 84 s, even and alive, nothing else in it | all of it, 84 s | [Brooklet](https://bigsoundbank.com/brooklet-s0864.html), Joseph Sardin | `bsb_0864` |
+| `02-small-stream.wav` | a small stream in stereo, 96 s, a little stronger | all of it, 96 s | [Small Stream](https://bigsoundbank.com/small-stream-s0823.html), Joseph Sardin | `bsb_0823` |
+| `03-flowing-stream-4.wav` | a stream from close by, lighter, single splashes | 47 to 110 s, 63 s | [Flowing stream  #4](https://bigsoundbank.com/watercourse-4-s3135.html), Joseph Sardin | `bsb_3135` |
+| `04-flowing-stream-1.wav` | another, lower and fuller | all of it, 88 s | [Flowing stream  #1](https://bigsoundbank.com/watercourse-1-s3132.html), Joseph Sardin | `bsb_3132` |
+| `05-gentle-river.wav` | a film library: a gentle river, 90 s, darker | 8 to 99 s, 91 s | [WATRFlow_Gentle river or stream flowing_CS_USC.flac](https://archive.org/details/SSE_Library_WATER), USC School of Cinematic Arts / Sunset Editorial | `jv_gentleriver` |
+| `06-mountain-stream.wav` | the same, a mountain stream, gurgling and splashing, near | all of it, 30 s | [WATRFlow_Mountain stream gurgling and splashing_CS_USC.flac](https://archive.org/details/SSE_Library_WATER), USC School of Cinematic Arts / Sunset Editorial | `jv_mtnstream` |
+| `07-mountain-stream-7.wav` | a mountain stream, larger: for a river, not a brook | 0 to 90 s, 90 s | [Mountain Stream  #7](https://bigsoundbank.com/mountain-stream-7-s3222.html), Joseph Sardin | `bsb_3222` |
+| `08-overflowing-brook.wav` | a brook after rain in a field | 0 to 35 s, 35 s | [brook.mp3](https://freesound.org/s/583754/), Bia12 | `fs_583754` |
+
+## green-sea-above
+
+The green region: the Hollow Sea from the road above it, 20 to 30 m up and 100 to 200 m off. It is heard before it is seen
+
+Heard as: the Lost Shore's surf, only turned down  
+Wanted: one slow breath of the whole shore, low, no single wave, no hiss of foam. An inland sea, no ocean storm  
+Failed already, not here again: fs_825476 (a bell buoy), fs_535091 (gulls), fs_592430 (an engine), bsb_2564 (birds), jv_fourwaves (an ocean)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-cliff-2.wav` | FIRST CHOICE: the sea from the top of a cliff, 90 s, slow and broad | 25 to 115 s, 90 s | [Cliff  #2](https://bigsoundbank.com/cliff-2-s2572.html), Joseph Sardin | `bsb_2572` |
+| `02-cliff-1.wav` | the same cliff, nearer the edge, single waves can be told apart | 0 to 90 s, 90 s | [Cliff  #1](https://bigsoundbank.com/cliff-1-s2570.html), Joseph Sardin | `bsb_2570` |
+| `03-beach-from-the-cliff.wav` | waves breaking far out, from a path on top of the cliff at night: deep and even | all of it, 62 s | [11ft waves breaking on sandy beach in the distance from the top of the cliff](https://freesound.org/s/426074/), chris_dagorne | `fs_426074` |
+| `04-rolling-on-rocks.wav` | distant waves rolling on rocks, 75 s | 1 to 76 s, 75 s | [Waves ocean med rolling surf distant Saint John 190928.flac](https://freesound.org/s/574545/), TRP | `fs_574545` |
+| `05-cliff-and-wind.wav` | from a cliff 12 m up, with wind in it | all of it, 94 s | [Wind and distant crashing waves from cliff top. 02.wav](https://freesound.org/s/592426/), carthny | `fs_592426` |
+| `06-surf-medium.wav` | a film library: surf from medium distance, low | 1 to 42 s, 41 s | [WATRSurf_Surf; medium distance; loopable_CS_USC.flac](https://archive.org/details/SSE_Library_WATER), USC School of Cinematic Arts / Sunset Editorial | `jv_surfmed` |
+| `07-light-surf.wav` | light surf of the Mediterranean, a little away | all of it, 85 s | [Sea light surf_distant.wav](https://freesound.org/s/539808/), denkmal | `fs_539808` |
+
+## green-sea-beach
+
+The green region: the shore of the Hollow Sea, at the water. Small waves on sand and shingle, an inland sea
+
+Heard as: the Lost Shore's surf and waterline  
+Wanted: one small wave after another, each breaks, runs up and hisses back; quiet enough between them that the jungle is heard. Single waves will be cut from it too, for those that are seen  
+Failed already, not here again: fs_376403 (wind in the microphone), jv_beachwaves (a voice), jv_beachscene and bsb_0267 (gulls)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-small-waves-1.wav` | FIRST CHOICE: small waves on a beach, one every three seconds, foam, no gulls | 0 to 90 s, 90 s | [Small waves and beach  #1](https://bigsoundbank.com/small-waves-and-beach-1-s1446.html), Joseph Sardin | `bsb_1446` |
+| `02-waves-froth.wav` | the same beach, closer: foam and its crackle | all of it, 98 s | [Small waves, foam and beach](https://bigsoundbank.com/small-waves-froth-and-beach-s1447.html), Joseph Sardin | `bsb_1447` |
+| `03-waves-rocks-beach.wav` | small waves among rocks | 0 to 90 s, 90 s | [Small waves, rocks and beach](https://bigsoundbank.com/small-waves-rocks-and-beach-s1445.html), Joseph Sardin | `bsb_1445` |
+| `04-lake-waves.wav` | waves of a lake, close, silence between them: the best for single waves | all of it, 81 s | [water medium gentle lake waves splash on shore close.flac](https://freesound.org/s/451630/), kyles | `fs_451630` |
+| `05-lake-ontario.wav` | small waves of a large lake, near | all of it, 62 s | [Small Waves Lapping on Lake Ontario Close Perspective](https://freesound.org/s/518467/), robotjay | `fs_518467` |
+| `06-dellec-beach.wav` | a beach in Brittany before the gulls come | 0 to 40 s, 40 s | [Sea at Dellec beach  #2](https://bigsoundbank.com/sea-of-the-beach-of-dellec-2-s2565.html), Joseph Sardin | `bsb_2565` |
+| `07-flat-beach.wav` | a film library: surf on a flat beach, steady: too large perhaps | all of it, 86 s | [WATRSurf_Medium surf on a flat beach_CS_USC.flac](https://archive.org/details/SSE_Library_WATER), USC School of Cinematic Arts / Sunset Editorial | `jv_surfflat` |
+| `08-slow-waves.wav` | three slow waves, 15 s | all of it, 16 s | [R23-40-Slow Waves.flac](https://archive.org/details/Red_Library_Water_2), USC School of Cinematic Arts / Sunset Editorial | `jv_slowwaves` |
+| `09-beach-small-waves.wav` | small waves, quicker and livelier | all of it, 57 s | [Beach: Small Waves](https://bigsoundbank.com/beach-small-waves-s0265.html), Joseph Sardin | `bsb_0265` |
+
+## green-litter-steps
+
+The green region: his boots on the worn stone slabs of the Carved Road with leaf litter on them. The stone is there already and passed (`steps-slab`, live: walk, run, sprint): what is chosen here is the leaf on top, or a walk that has both
+
+Heard as: `slab` alone, if the place says so; today the page says sand  
+Wanted: damp leaves pressed and slid under a boot on something hard: soft and short, no crunch of autumn, no gravel. Walk, run, sprint  
+Failed already, not here again: jv_crushleaves (leaves crushed by hand, a voice)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-wet-leaves.wav` | FIRST CHOICE: steps on wet leaves, 33 s, 55 of them, each another, quiet between | all of it, 33 s | [footsteps-wet-leaves.wav](https://freesound.org/s/455063/), audioninja001 | `fs_455063` |
+| `02-leaves-slow.wav` | slow strides through leaves, 66 s, one every 820 ms; drier | all of it, 66 s | [Footsteps in leaves  #2](https://bigsoundbank.com/feet-in-leaves-2-s2889.html), Joseph Sardin | `bsb_2889` |
+| `03-leaves-quick.wav` | quick steps through leaves, 63 s, one every 510 ms: near the run | all of it, 64 s | [Footsteps in leaves  #1](https://bigsoundbank.com/feet-in-leaves-s0137.html), Joseph Sardin | `bsb_0137` |
+| `04-wet-forest-floor.wav` | wet leaves and ground, his trousers rub: a whole walker | 1 to 54 s, 52 s | [Walking forest wet leaves foley trousers rustle.wav](https://freesound.org/s/503262/), nickmaysoundmusic | `fs_503262` |
+| `05-stones-and-leaves.wav` | boots on gritty ground with stones and leaves, five walking and five running steps, silence between | all of it, 11 s | [Footsteps_Boots_Gritty_Ground_Stones_Leaves_Mono.wav](https://freesound.org/s/530384/), Nox_Sound | `fs_530384` |
+| `06-film-leaves.wav` | a film library: steps in leaves, 58 s | 8 to 66 s, 58 s | [R10-44-Footsteps in Leaves.flac](https://archive.org/details/Red_Library_Footsteps_2), USC School of Cinematic Arts / Sunset Editorial | `jv_leavesr10` |
+| `07-wet-leaves-2.wav` | wet leaves, 15 s, some traffic behind | all of it, 15 s | [Walking on Wet Leaves](https://freesound.org/s/657868/), biffa | `fs_657868` |
+
+## green-mud-steps
+
+The green region: his boots in jungle mud beside the road and at the stream. No set covers it
+
+Heard as: today the page says sand  
+Wanted: a heavy boot goes in and comes out again: a short suck, no comic squelch, no splash. Walk, run and sprint; one walker for all if he can be found  
+Failed already, not here again: fs_183564 (rain over it), jv_mudsteps (a bridle rattles), fs_207142 (by hand), fs_888367 (by hand, sticky), fs_447928 (one step)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-mud-walk-and-run.wav` | FIRST CHOICE: one walker in mud, 16 s walking (one step every 700 ms), then 13 s running (one every 400): all three gaits out of one pair of boots, as on the other grounds | 0.5 to 30 s, 29 s | [Footsteps Mud - Walk & run](https://freesound.org/s/770097/), Vrymaa | `fs_770097` |
+| `02-sloppy-mud.wav` | quick steps in sloppy mud, 40 s, one every 380 ms, each in and out again: run and sprint | all of it, 40 s | [Walking on mud sloppy](https://freesound.org/s/795680/), spaghettiSFX | `fs_795680` |
+| `03-mountain-boots.wav` | mountain boots in mud, five walking, five running, three landing, silence between | all of it, 15 s | [Footsteps_Mountain_Boots_Mud_Mono.wav](https://freesound.org/s/548384/), Nox_Sound | `fs_548384` |
+| `04-peat-bog.wav` | a wet peat bog after rain, 45 s of even steps, one every 620 ms; recorded quietly | 3 to 48 s, 45 s | [MuddyFootsteps2.WAV](https://freesound.org/s/579766/), OldGrump | `fs_579766` |
+| `05-mud-footsteps.wav` | steps in mud in pairs, 32 s | all of it, 32 s | [Mud Footsteps](https://freesound.org/s/840086/), Ultra-Edward | `fs_840086` |
+| `06-rubber-boots.wav` | rubber boots in mud, slow and deep, 87 s | all of it, 88 s | [rubber boots in mud.wav](https://freesound.org/s/670850/), bruno.auzet | `fs_670850` |
+| `07-thick-wet-mud.wav` | thick wet mud on a marsh, 50 s; the coat rubs, and a low rumble | 3 to 54 s, 51 s | [walking through thick wet mud.wav](https://freesound.org/s/543775/), walthamstow_walker | `fs_543775` |
+| `08-nature-reserve-fast.wav` | a quick walk on mud, recorded very quietly | 2 to 12 s, 10 s | [FEETHmn-Ext._Walking on Mud Fast_JvZ_OwSFX](https://freesound.org/s/763594/), Joshua_van_Zyl | `fs_763594` |
+| `09-nature-reserve-medium.wav` | the same walker slower, only six steps | 1.9 to 6 s, 5 s | [FEETHmn-Ext._Walking on Mud Medium_JvZ_OwSFX](https://freesound.org/s/763595/), Joshua_van_Zyl | `fs_763595` |
+| `10-steps-in-the-mud.wav` | ten seconds in thin mud, quick | all of it, 10 s | [Footsteps in the mud](https://bigsoundbank.com/steps-in-the-mud-s0495.html), Joseph Sardin | `bsb_0495` |
+| `11-mudsteps.wav` | twelve steps in seven seconds | all of it, 7 s | [mudsteps](https://freesound.org/s/730197/), saha213131 | `fs_730197` |
+| `12-slow-over-mud.wav` | very slow steps in a wood, small birds behind | 43 to 73 s, 30 s | [Slowly walking over mud](https://freesound.org/s/413841/), felix.blume | `fs_413841` |
+
+## twin-flesh
+
+Both twin blades: a blade goes THROUGH a body as it passes, four times a second at most (`twin-flesh`, new; eight takes). Not the stab of the lance (`twin-body`)
+
+Heard as: Thorn-iron's blow, `thorn-flesh`  
+Wanted: a slice, not a hit: a wet edge drawn through, 0.10 to 0.18 s, over before the next blade comes. Some weight, no thud, no splash, no ring  
+Failed already, not here again: fs_395373, fs_344404 (noise), fs_593682 (sawing), fs_851648 (slime)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-melon-chopped.wav` | FIRST CHOICE: a melon chopped through, six times, silence between: a crack of the skin and the wet inside at once | 6 to 14 s, 8 s | [melon-chop-take1.wav](https://freesound.org/s/539535/), gagglepod | `fs_539535` |
+| `02-lettuce-chopped.wav` | a head of lettuce cut through on a board, nine cuts, fibres, short; the board knocks under some | all of it, 11 s | [Chopping Lettuce on a Cutting Board](https://freesound.org/s/760374/), Colonnades | `fs_760374` |
+| `03-wet-slashes.wav` | flesh slashed and stabbed in turn, close | 0 to 35 s, 35 s | [Flesh Stabs and Slashes 2](https://freesound.org/s/635049/), sillygrizzlies | `fs_635049` |
+| `04-wet-slashes-1.wav` | the first part of the same; a voice at 22 s | all of it, 76 s | [Flesh Stabs and Slashes](https://freesound.org/s/635045/), sillygrizzlies | `fs_635045` |
+| `05-ripe-watermelon.wav` | a ripe watermelon cut open, long wet strokes | all of it, 14 s | [Cutting Ripe Watermelon](https://freesound.org/s/752214/), qubodup | `fs_752214` |
+| `06-cabbage.wav` | a cabbage chopped, dry, crisp | all of it, 8 s | [Cabbage being chopped 2.wav](https://freesound.org/s/594781/), MessyAcousticApocalypse666 | `fs_594781` |
+| `07-butcher.wav` | a butcher's knife, quick slices, bright | 0 to 6 s, 6 s | [knife slice cut saw flesh butcher.flac](https://freesound.org/s/637641/), kyles | `fs_637641` |
+| `08-watermelon.wav` | APPROVED MATERIAL (the sword's flesh is cut from it): heavy and short | 48 to 75 s, 27 s | [Water Melon Stabs and impacts](https://freesound.org/s/841318/), Cam_Alexander | `fs_841318` |
+| `09-melon-stabs.wav` | APPROVED MATERIAL: six stabs 230 ms apart, by chance the very beat of the spin | all of it, 2 s | [Knife Stab.wav](https://freesound.org/s/411743/), neilsher | `fs_411743` |
+| `10-stab-and-slide.wav` | a film library: a large sword in and along; steel in it; a voice at 5 to 7 | all of it, 29 s | [R27-01-Large Sword Stab and Slide.flac](https://archive.org/details/Red_Library_Weapons_Swords), USC School of Cinematic Arts / Sunset Editorial | `jv_stabslide` |
+
+## twin-fire
+
+Ruinwheel (Chaos): the fire that trails behind the blades. A dry roar that lies under the passes and swells with each (`twin-fire`, new; one long bed and six single flares)
+
+Heard as: nothing there today  
+Wanted: a large flame torn along by something fast: low, dry, ragged, with holes in it. No hiss of gas, no crackling fireplace, no pitch at all  
+Failed already, not here again: fs_260555 and fs_592572 (made), fs_683179 (an explosion with a tail), jv_furnaceflame (an even hum), jv_firewhoosh (hiss), all fireplaces (crackle)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-torch-swung.wav` | FIRST CHOICE for the single flares: a real torch swung nine times, one every 600 ms, each flare 0.3 s: laid on passes 250 ms apart they run into each other as fire does | 14.8 to 22 s, 7 s | [R09-74-Fire Torch.wav](https://freesound.org/s/483316/), craigsmith | `fs_483316` |
+| `02-torch-swung-slower.wav` | the same torch, six more, slower | 28 to 36 s, 8 s | [R09-74-Fire Torch.wav](https://freesound.org/s/483316/), craigsmith | `fs_483316` |
+| `03-torch-large.wav` | FIRST CHOICE for the bed: a large torch moved to and fro for 27 s without a stop, the deepest of them (half of it below 200 Hz) | 4.7 to 32 s, 27 s | [R28-08-Torch or Molotov Cocktail.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_torchmolo` |
+| `04-torch-pulled.wav` | a torch pulled back and forth, long heavy flares; somebody speaks at 4.2 to 5.2 | 9.4 to 17 s, 8 s | [R27-33-Torch Pulled Back and Forth.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_torchpull` |
+| `05-torch-pulled-first.wav` | the same, three shorter ones; a voice at 4.3 | 1.5 to 7 s, 6 s | [R27-33-Torch Pulled Back and Forth.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_torchpull` |
+| `06-fluttering.wav` | heavy cloth or a torch, the library does not know itself: a ragged flutter about ten times a second, dry, never even | 0.4 to 29 s, 29 s | [R27-32-Heavy Cloth Fluttering or Torch.flac](https://archive.org/details/Red_Library_Foley_Props_5), USC School of Cinematic Arts / Sunset Editorial | `jv_cloththorch` |
+| `07-flame-thrower-bursts.wav` | a flame thrower, five bursts with a cough at the start | 0 to 29 s, 29 s | [FIREBrst_Flame thrower_CS_USC.flac](https://archive.org/details/SSE_Library_FIRE), USC School of Cinematic Arts / Sunset Editorial | `jv_flamethrower` |
+| `08-flame-thrower-steady.wav` | the same, held for 44 s: even, perhaps too much gas | 36 to 80 s, 44 s | [FIREBrst_Flame thrower_CS_USC.flac](https://archive.org/details/SSE_Library_FIRE), USC School of Cinematic Arts / Sunset Editorial | `jv_flamethrower` |
+| `09-petrol-catches.wav` | petrol catches fire outdoors and burns low | 0 to 20 s, 20 s | [Gasoline catching fire  #5](https://bigsoundbank.com/gasoline-fire-5-s1344.html), Joseph Sardin | `bsb_1344` |
+| `10-petrol-catches-1.wav` | the same, smaller, with the push of air at the beginning | all of it, 9 s | [Gasoline catching fire  #1](https://bigsoundbank.com/gasoline-fire-1-s1340.html), Joseph Sardin | `bsb_1340` |
+| `11-fire-whoosh.wav` | one long whoosh of fire, 3 s | all of it, 4 s | [fire-whoosh.wav](https://freesound.org/s/244926/), hnhnh | `fs_244926` |
+| `12-steady-flames.wav` | steady flames, close, low, 9 s | 0.3 to 9 s, 9 s | [R09-61-Steady Flames.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_firesteady` |
+| `13-flare.wav` | a flare is lit, 0.8 s: for the moment the fire takes hold | all of it, 3 s | [FIREWhsh_Flare whoosh_CS_USC.flac](https://archive.org/details/SSE_Library_FIRE), USC School of Cinematic Arts / Sunset Editorial | `jv_flarewhoosh` |
+
+## tile-3
+
+The third search for the hero's walk and run on the tiles of the tombs (`steps-tile-walk`, `-run`, held back; stone is borrowed meanwhile)
+
+Heard as: walk (fs_50725): one weak, one a hollow knock, sliding after the heel. Run (fs_170501): a snap, wooden claps, two pitches that alternate every 370 ms  
+Wanted: heavier, flatter leather soles on tightly fitted stone tiles, without a sharp heel and without a scuff after it  
+Failed already, not here again: everything in `tile` and `tile-2` that was cut: fs_50725, fs_170501, fs_555868, fs_558812
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-boots-on-tile-walk.wav` | FIRST CHOICE for the walk, with 02: boots on tile, five single steps with silence between them, the heaviest and darkest of all: nearly everything is below 300 Hz, no scuff after them. By the recordist whose boots on rubble passed (fs_530589) | 0 to 6 s, 6 s | [Footsteps_Boots_Tile_Mono.wav](https://freesound.org/s/530588/), Nox_Sound | `fs_530588` |
+| `02-boots-on-tile-run.wav` | FIRST CHOICE for the run: the same boots and tiles, the five steps of his run | 5.9 to 11 s, 5 s | [Footsteps_Boots_Tile_Mono.wav](https://freesound.org/s/530588/), Nox_Sound | `fs_530588` |
+| `03-boots-on-tile-steady.wav` | boots walking on tile, 620 ms, 27 s, hardly any noise behind them; after a tenth of a second nothing is left of the step. Brighter than 01. Enough steps for a whole set | 1.8 to 29 s, 27 s | [Footsteps_boots on tile.wav](https://freesound.org/s/235712/), speedygonzo | `fs_235712` |
+| `04-slab-in-a-foley-pit.wav` | six slow single steps on a slab of concrete in a foley pit, silence between, flat and short | all of it, 7 s | [Footsteps - Stone, Rock, Concrete, Cement](https://freesound.org/s/813622/), SecureSubset | `fs_813622` |
+| `05-leather-boots.wav` | leather boots, 700 ms, dull and deep; the page does not name the floor | all of it, 11 s | [Leather Footsteps](https://freesound.org/s/765870/), MattyCauldron | `fs_765870` |
+| `06-loafers-on-tile.wav` | a man's flat work shoes on a tile floor, quick, about 500 ms. Made with the hands in the shoes: no weight of a man in it | 18.8 to 27 s, 8 s | [walking_footsteps_loafer_shoes_tile_floor_1.wav](https://freesound.org/s/138094/), daboy291 | `fs_138094` |
+| `07-loafers-on-tile-slower.wav` | the same shoes and floor, slower | 0.7 to 11 s, 10 s | [walking_footsteps_loafer_shoes_tile_floor_2.wav](https://freesound.org/s/138086/), daboy291 | `fs_138086` |
+| `08-boots-on-tile-heel-and-toe.wav` | boots on tile, 850 ms; the first instant is sharper, heel and toe are heard apart | all of it, 13 s | [FootstepsTile.wav](https://freesound.org/s/509533/), MindlessTrails | `fs_509533` |
+| `09-heavy-boots-noisy.wav` | heavy boots on tile, 550 ms; the page itself calls it a bit noisy | all of it, 18 s | [Footsteps on Tile](https://freesound.org/s/349865/), jtnewlin13 | `fs_349865` |
+| `10-two-knights-walk-and-run.wav` | two in boots on a tiled floor, close, no echo: they walk, then run. Always two at once, so only single moments could be used. By the author of the boots in the bone steps that passed (fs_770084) | all of it, 44 s | [Footsteps Knight team - Walk & run, castle hall](https://freesound.org/s/770083/), Vrymaa | `fs_770083` |

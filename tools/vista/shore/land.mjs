@@ -10,7 +10,7 @@ export const line=(p,step=.45)=>{const o=[];for(let i=0;i<p.length-1;i++){const 
 // nearest point of a line: distance and the numbers that go along there
 const near=(L,x,z,out)=>{let m=1e9,at=0,f=0;for(let i=0;i<L.length-1;i++){const a=L[i],b=L[i+1],dx=b[0]-a[0],dz=b[1]-a[1],t=cl(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)),ex=a[0]+dx*t-x,ez=a[1]+dz*t-z,d=ex*ex+ez*ez;if(d<m){m=d;at=i;f=t}}if(out){out.d=Math.sqrt(m);const a=L[at],b=L[at+1];for(let j=2;j<a.length;j++)out[j]=mix(a[j],b[j],f);out.t=(at+f)/(L.length-1)}return Math.sqrt(m)};
 // how far inside of a clearing one is that is given as a line of rounds: the best of all of them, for a wide one may lie beside a narrow
-const wide=(L,x,z)=>{let m=-99;for(const p of L){const d=p[2]-Math.hypot(x-p[0],z-p[1]);if(d>m)m=d}return m},ROUND=new Set(['glade','lair','nests','headland','cave','bar']);
+const wide=(L,x,z)=>{let m=-99;for(const p of L){const d=p[2]-Math.hypot(x-p[0],z-p[1]);if(d>m)m=d}return m},ROUND=new Set(['glade','lair','nests','headland','cave','bar','tide']);
 // z of a line at x, for the lines that run along the shore
 const atX=(L,x)=>{let i=0;while(i<L.length-2&&L[i+1][0]<x)i++;const a=L[i],b=L[i+1];return mix(a[1],b[1],cl((x-a[0])/(b[0]-a[0]||1)))};
 const step=(T,x)=>{let i=0;while(i<T.length-2&&T[i+1][0]<x)i++;const [a,p]=T[i],[b,q]=T[i+1],s=(q-p)/(b-a),k=j=>{const u=T[Math.max(0,j-1)],v=T[Math.min(T.length-1,j+1)];return(v[1]-u[1])/(v[0]-u[0])},t=cl((x-a)/(b-a)),h=b-a,m0=Math.sign(s)*Math.min(Math.abs(k(i)),3*Math.abs(s)),m1=Math.sign(s)*Math.min(Math.abs(k(i+1)),3*Math.abs(s));return(2*t*t*t-3*t*t+1)*p+(t*t*t-2*t*t+t)*h*m0+(3*t*t-2*t*t*t)*q+(t*t*t-t*t)*h*m1};
@@ -26,6 +26,8 @@ const smax=(a,b,k)=>{const h=cl(.5+.5*(a-b)/k);return mix(b,a,h)+k*h*(1-h)};
 const TANK=line(P.SPRING.pool),RUNS=line(P.SPRING.runs),sa=P.SPRING.turn*Math.PI/180,sc=Math.cos(sa),ss_=Math.sin(sa);
 export const atRock=(x,z)=>{const dx=x-P.SPRING.at[0],dz=z-P.SPRING.at[1];return[dx*sc-dz*ss_,dx*ss_+dz*sc]};// to the right, out of its face
 const spring=(x,z)=>{const [u,v]=atRock(x,z);if(Math.abs(u)>18||v<-12||v>18)return[99,99];const n=(noise(x*.55+3,z*.55)-.5)*1.15+(noise(x*1.7+8,z*1.7)-.5)*.34,a=-wide(TANK,u,v)+n*ss(3,5,v),b=-wide(RUNS,u,v)+n*.55;return[-smax(-a,-b,.9),a]};
+/* the flooded stair (plan.mjs: TIDE), in its own measure: to the right of its mouth, out of it */const POND=line(P.TIDE.pool),SILL=line(P.TIDE.sill),ra=P.TIDE.turn*Math.PI/180,rc=Math.cos(ra),rs=Math.sin(ra);
+export const atStair=(x,z)=>{const dx=x-P.TIDE.at[0],dz=z-P.TIDE.at[1];return[dx*rc-dz*rs,dx*rs+dz*rc]};
 // the low dunes (plan.mjs: DUNES)
 const dunes=heaped(P.DUNES,P.WIND);
 const HT=line(P.HEAD.top),T=P.TEMPLE,ta=T.turn*Math.PI/180,tc=Math.cos(ta),ts=Math.sin(ta);
@@ -47,8 +49,17 @@ export function at(x,z){const o={};
  {const k=ss(-2.5,1.5,ways.lair)*ss(-14,-19,z);y=mix(y,1.32+(noise(x*.22,z*.22)-.5)*.12,k)}
  // and the bed it has dug in there: a floor, a slope as steep as sand that has been lain on, a rim pushed up all round but before it, where it steps in
  {const B=P.BED,t=B.turn*Math.PI/180,c=Math.cos(t),s=Math.sin(t),dx=x-B.at[0],dz=z-B.at[1],u=(dx*c-dz*s)/B.half[0],v=(dx*s+dz*c)/B.half[1],e=Math.hypot(u,v);if(e<2.2){const a=Math.atan2(u,v),q=e*(1+.045*Math.sin(2*a+1)+.035*Math.sin(3*a+.4)+(noise(x*.75+4,z*.75)-.5)*.13),step=ss(.75,-.15,Math.cos(a)),n=mix(.62,1.25,noise(x*.9,z*.9+6));y+=q<1?mix(-B.deep,B.rim*n*mix(.22,1,step),ss(.72,1,q)):B.rim*n*mix(.22,1,step)*Math.exp(-Math.pow((q-1)/.15,2))}}
- // rock at the west end: a platform with steps
- if(west>0){const k=ss(-4,1,S+wade*.6),n=noise(x*.21+2,z*.21),m=noise(x*.55,z*.55+7);const plat=.50+.30*ss(6,-6,z)+.55*ss(-3,-12,z)+(Math.round(n*4)/4-.5)*.34+(m-.5)*.10;y=mix(y,mix(y,plat,k)+Math.min(6,Math.max(0,e-1)*.45),west)}
+ // rock at the west end: a platform with steps. sand: the beach as it would run on without it
+ const sand=y;if(west>0){const k=ss(-4,1,S+wade*.6),n=noise(x*.21+2,z*.21),m=noise(x*.55,z*.55+7);const plat=.50+.30*ss(6,-6,z)+.55*ss(-3,-12,z)+(Math.round(n*4)/4-.5)*.34+(m-.5)*.10;y=mix(y,mix(y,plat,k)+Math.min(6,Math.max(0,e-1)*.45),west)}
+ /* THE FLOODED STAIR (plan.mjs: TIDE). bare: how much of the cape's naked rock is left there, crown: where the wood begins on top of it */let bare=1,crown=0;if(x<-86&&z<18&&z>-30){const T=P.TIDE,[a,n]=atStair(x,z),q=noise(x*.55+13,z*.55)-.5,f=noise(x*1.7+3,z*1.7)-.5,F=T.flight,B=T.table;
+  /* the hill goes on over the passage, behind the rock in which its mouth is cut */{const k=ss(-2.6,-5,n)*ss(10.5,5.5,a)*ss(-7.2,-3.8,a);if(k>0)y=mix(y,Math.max(y,T.hill+.09*Math.max(0,-n-5)+q*.6),k)}
+  /* the rock at the head of the steps, and the sill toward the sea: it ends steep on the outer side, as the cape does */{const k=ss(B[3],B[2],Math.hypot(a-B[0],n-B[1])+q*1.2)*ss(F.to-.9,F.to-.2,a);if(k>0)y=mix(y,Math.max(y,F.top-.04+f*.05),k)}
+  {const d=near(SILL,a,n,o),w=o[2],g=o[3],e=(d+q*.9+f*.3)/w;if(e<3){const t=e<1?g*(1-.30*e*e)+f*.10:g*.70-.75*(e-1);if(t>y)y=t}}
+  /* the water's bed: a bank of bare rock that comes down to it, then soon as deep as he can wade. The passage has its floor at the same depth, as far as it goes */const d=-Math.max(wide(POND,a,n)+q*.7+f*.22,Math.min(T.width/2+.3-Math.abs(a),.9-n,n+T.long+.5)*1.2,Math.min(a+1.2,F.from+1.4-a,n+.5,F.side[1]+.5-n)*1.2),h=T.level;
+  /* outside the sill the sea stands over a reef, and that ends a few steps farther out */const reef=ss(8.4,5.8,a)*ss(.2,1.8,n+9*ss(-4.6,-6.1,a))*ss(17.6,14,z),e=d-2.0+q*1.1;if(reef>0&&e>0)y=mix(y,Math.min(y,.12-.42*ss(0,1,e)-.03*e-.34*Math.max(0,e-5.5)),reef);/* and in the east the beach of the cove runs on behind the ledges */const cove=ss(4.4,6.4,a+q*1.6)*ss(6.0,7.6,n+q*1.2);y=mix(y,Math.min(y,sand),cove);
+  if(d<1.5){y=mix(y,Math.max(Math.min(y,h+.06+.55*ss(-.1,1.5,d)),h+.05+.06*ss(0,.8,d)+f*.05),ss(1.5,.5,d));if(d<.05)y=Math.min(y,h+.05-(T.deep+.05)*ss(.05,-.75,d)+f*.07*ss(0,-.4,d))}
+  /* under the steps it lies lower than they do, and only there: at their foot and at their head it comes right up to them, or there would be a ditch before the one and behind the other. Beside the carved cheek it stays a hand's breadth low, for the sake of the carving */const s=Math.min(a-F.from-.25,F.to-.15-a,n-F.side[0]+.3,F.side[1]-n+mix(-.25,.3,ss(4.2,5.2,a)));if(s>0)y=mix(y,Math.min(y,h-T.deep+(a-F.from)/(F.to-F.from)*(F.top-h+T.deep)-.45),ss(0,.35,s));
+  /* sand lies on the bed; and the wood comes up to the back of the rock, nearer on both sides of it */bare=1-.97*ss(0,-.5,d+f*.5);/* and it ends with the rock: from there on the edge of the wood is as it was */crown=ss(.5,-1.3,n+6.8-4.3*ss(5.5,8.5,a)-1.2*ss(-5,-6.5,a)+q*2.2+f*.6)*ss(13.2,10.6,a+q*2.4);bare*=(1-.95*crown)*(1-.9*cove)}
  // the headland: its flat top, and the ledges by which one comes down from it to the pools and to the beach. Behind it the rock goes on up
  if(x>P.HEAD.ramp[0]-4&&x<92){const Q=P.HEAD,down=cl((z+hn*6+hm*1.2-Q.down[0])/(Q.down[1]-Q.down[0])),raw=Q.foot+(Q.y-Q.foot)*(1-down),q=raw/Q.step,f=Math.floor(q),led=(f+ss(.26,.74,q-f))*Q.step,top=ss(Q.round+1.6,Q.round-1.2,near(HT,x,z)),high=mix(led,Q.y,top)+hm*.07,lay=(x-Q.edge.at[0])*-Q.edge.up[1]+(z-Q.edge.at[1])*Q.edge.up[0],low=Q.edge.low+hm*.06+Math.max(0,...Q.edge.blown.map(([s,w,d])=>{const q=(lay-s+(noise(x*.6+4,z*.6)-.5)*.9)/w,e=up-d;return 1.02*Math.exp(-q*q*q*q*.9-q*q*.25)*ss(-4.4,.15,e)*(1-.32*ss(.5,2.6,e+hm*1.4))})),plat=mix(Math.min(high,low),high,ss(-1.6,1.4,up)),k=ss(-3.4,.8,S+wade*.6);y=mix(y,mix(y,plat,k),ss(...Q.ramp,x+hn*2.4)*ss(88.4,85.8,x+hn*2)*ss(-20,-15.5,z))+Math.min(4,Math.max(0,e-1)*.42)*shelf*(1-cliff)}
  // and the cliff behind the bay, round the cave and down into the sea
@@ -57,6 +68,8 @@ export function at(x,z){const o={};
  let O=S;{const b=near(WAYS.bar,x,z,o),B=P.BAR,r=o[2],c=Math.cos(B.turn),s=Math.sin(B.turn),u=((x-B.at[0])*c+(z-B.at[1])*s)/B.half[0],v=((z-B.at[1])*c-(x-B.at[0])*s)/B.half[1],q=Math.hypot(u,v)+(noise(x*.31+4,z*.31)-.5)*.34;if(b<r+9)y=smax(y,-.35+(noise(x*.4,z*.4)-.5)*.05-2.2*ss(r*.72,r+4.4,b),.12);if(q<3)y=smax(y,q<1?mix(B.y,0,q*q):-.62*(q-1)-.25*(q-1)*(q-1),.12);if(q<5)O=smax(S,(1-q)*4,1.5)}
  // beyond the bay the cliff goes straight down into deep water
  if(x>84&&z>14&&S<1)y=mix(y,Math.min(y,Math.max(-5,S*1.7-.5)),ss(15,18,z)*ss(93,97,x)*ss(-.3,-1.6,walk));
+ // and its tip comes down in ledges and is under water before the ground ends. One sees it from the steps of the flooded stair, two hundred metres off
+ if(x>96&&z>27){const q=(z-31.5+(noise(x*.3+9,z*.3)-.5)*5+(noise(x*.9,z*.9+5)-.5)*1.2)/1.7,f=Math.floor(q),e=f+ss(.30,.80,q-f);if(e>0)y=Math.min(y,Math.max(-5,7-2.3*e))}
  // the troughs, dug in over all that
  if(pit>0)y=mix(y,-deep+(noise(x*.5,z*.5)-.5)*.07,pit);
  let L=0,peb=0;
@@ -78,8 +91,8 @@ export function at(x,z){const o={};
    y+=n*Math.max(.24*heap(-w-te,.80)*ss(-1.1,.5,tu)*ss(-3.2,-4.6,te)*(1-bank),.15*heap(pu-tu,.62)*ss(px-.9,px+.4,te)*ss(pw+.7,pw-.9,te)*ss(pn,pu,tu),.20*heap(px-te,.70)*ss(pu-.8,pu+.3,tu)*ss(pn+1.2,pn-.4,tu)*ss(pw,px,te))}
   y=mix(y,lev-.25,ss(0,.35,Math.max(inside,ip)))}
  // the floor of the forest. It runs on into the ways under the trees: leaves lie along both sides of them, trodden thin in the middle
- const trod=(d,k,in_=.24)=>k*ss(-2,-.2,d)*mix(.92,in_,ss(.1,2.4,d)),/* the pool of the glade: damp dark earth round it, none in it */by=pond<9?ss(-.15,.55,pond):1,forest=by*Math.max(ss(.3,-1.6,walk)*ss(1,6,S)*(1-rock),ss(.10,.55,bank),pond<9?.86*ss(2.9,.7,pond+(noise(x*.8+2,z*.8)-.5)*1.6):0,trod(ways.glade,ss(-13,-17,z),.22+.26*ss(.42,.70,noise(x*.31+17,z*.31))),trod(ways.passage,ss(-11.5,-15,z)*/* where it opens into the lair there is trampled sand */ss(.4,-2.2,ways.lair)),trod(ways.climb,ss(1,-1,ways.nests)*ss(-.2,-2,ways.gorge)),trod(ways.gorge,ss(-13,-19,z)*.8)*ss(.2,1.1,y-L));
- return{H:y,L,S:O,W:walk,R:rock,J:cl(forest),P:peb,X:Math.max(swim,walk)}}
+ const trod=(d,k,in_=.24)=>k*ss(-2,-.2,d)*mix(.92,in_,ss(.1,2.4,d)),/* the pool of the glade: damp dark earth round it, none in it */by=pond<9?ss(-.15,.55,pond):1,forest=by*Math.max(ss(.3,-1.6,walk)*ss(1,6,S)*(1-rock*bare),.94*crown,ss(.10,.55,bank),pond<9?.86*ss(2.9,.7,pond+(noise(x*.8+2,z*.8)-.5)*1.6):0,trod(ways.glade,ss(-13,-17,z),.22+.26*ss(.42,.70,noise(x*.31+17,z*.31))),trod(ways.passage,ss(-11.5,-15,z)*/* where it opens into the lair there is trampled sand */ss(.4,-2.2,ways.lair)),trod(ways.climb,ss(1,-1,ways.nests)*ss(-.2,-2,ways.gorge)),trod(ways.gorge,ss(-13,-19,z)*.8)*ss(.2,1.1,y-L));
+ return{H:y,L,S:O,W:walk,R:rock*bare,J:cl(forest),P:peb,X:Math.max(swim,walk)}}
 export function compute(cell=P.CELL){const {min,max}=P.BOUNDS,nx=Math.round((max[0]-min[0])/cell)+1,nz=Math.round((max[1]-min[1])/cell)+1,n=nx*nz,G={nx,nz,cell,min,max};for(const k of 'HLSWRJPX')G[k]=new Float32Array(n);for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const q=at(min[0]+i*cell,min[1]+j*cell),o=j*nx+i;for(const k of 'HLSWRJPX')G[k][o]=q[k]}return G}
 export const pick=(G,k,x,z)=>{const u=cl((x-G.min[0])/G.cell,0,G.nx-1.001),v=cl((z-G.min[1])/G.cell,0,G.nz-1.001),i=u|0,j=v|0,a=u-i,b=v-j,o=j*G.nx+i,A=G[k];return mix(mix(A[o],A[o+1],a),mix(A[o+G.nx],A[o+G.nx+1],a),b)};
 // the prints of the great foot along the ways given in the plan: place, heading, left or right, how fresh
