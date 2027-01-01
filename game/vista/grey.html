@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UNBLESSED, the grey world</title>
+<link rel="icon" href="data:,">
+<!-- The whole plan of the world to be walked, in plain colours. js/grey/main.js says how. The hero is the game's own; where he asks for a surface he gets a plain one (js/grey/plain.js) -->
+<script type="importmap">{"imports":{"three":"./gpu/three.js","three/webgpu":"./gpu/lib/three.webgpu.js","three/tsl":"./gpu/lib/three.tsl.js","./js/pipeline.js":"./gpu/frame.js","./js/material.js":"./js/grey/plain.js"}}</script>
+<style>
+html,body{margin:0;height:100%;background:#8fa6b6;overflow:hidden;color:#f4eedd;font:14px/1.45 Georgia,"Times New Roman",serif}
+#view{display:block;width:100vw;height:100vh;touch-action:none;outline:0}
+#hud,#keys,#say,.tag{text-shadow:0 1px 2px #000,0 0 6px #000a;pointer-events:none}
+#hud{position:fixed;left:20px;top:16px}#land{font-size:19px;color:#fff}#hud div+div{opacity:.94}
+#keys{position:fixed;left:20px;bottom:14px;font-size:12.5px;color:#e4dcc6}#keys b{color:#fff;font-weight:400;margin:0 2px 0 12px}#keys b:first-child{margin-left:0}
+#say{position:fixed;left:0;right:0;bottom:84px;text-align:center;font-size:16px}
+#tags{position:fixed;inset:0;overflow:hidden;pointer-events:none}.tag{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;color:#fff;background:#0b0f1499;border-left:4px solid;padding:0 7px 1px 6px}.tag[hidden]{display:none}
+#map,#jump{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:#0b0f14a8;gap:8px}#map[hidden],#jump[hidden]{display:none}#map{pointer-events:none}#map>div{position:relative}#chart{display:block;border:1px solid #0008}
+#me{position:absolute;width:0;height:0;border:8px solid transparent;border-top:0;border-bottom:18px solid #ff2a2a;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff)}
+#legend span{margin:0 9px;white-space:nowrap}#legend i,#list i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#jump{justify-content:start;align-content:start;justify-items:start;padding:120px 20px}#jump p{margin:0;max-width:340px}#find{width:320px;font:inherit;padding:6px 9px;background:#11161c;color:#fff;border:1px solid #55606b}#list{height:min(560px,58vh);width:340px;overflow:auto}#list button{display:block;width:100%;text-align:left;font:inherit;color:#f4eedd;background:#11161ccc;border:0;border-bottom:1px solid #2a323a;padding:5px 9px;cursor:pointer}#list button:hover,#list button:focus{background:#2b3946}#list small{float:right;opacity:.7}
+.bare #hud,.bare #keys,.bare #tags,.bare #say{display:none}
+#load{position:fixed;inset:0;background:#0d1013;display:grid;place-content:center;gap:14px;text-align:center;transition:opacity .6s}#load.gone{opacity:0;pointer-events:none}#load h1{font-weight:400;letter-spacing:.06em;font-size:26px;margin:0;color:#d9c79c}#load p{margin:0;color:#a79d86;max-width:460px}#load i{display:block;width:260px;height:1px;background:#2b2619;margin:0 auto}#bar{display:block;height:1px;background:#c98f3c;transform:scaleX(0);transform-origin:left}#load.bad i{display:none}
+</style></head><body>
+<canvas id="view" tabindex="0"></canvas><div id="tags"></div>
+<div id="hud"><div id="land"></div><div id="part"></div><div id="far"></div><div id="walked"></div></div>
+<div id="say"></div>
+<div id="keys"><b>WASD</b> run <b>Shift</b> sprint <b>Space</b> roll <b>Right button, Q R</b> turn the view <b>Wheel</b> distance <b>V</b> view <b>M</b> map <b>N</b> all names <b>T</b> clock to zero <b>J</b> jump to a place (test help) <b>H</b> hide</div>
+<div id="map" hidden><div><canvas id="chart"></canvas><div id="me"></div></div><div id="legend"></div></div>
+<div id="jump" hidden><p>Test help, not a part of the game: jump to a place. Type a part of its name, Enter takes the first.</p><input id="find" type="text" autocomplete="off" spellcheck="false"><div id="list"></div></div>
+<div id="load"><h1>UNBLESSED</h1><i><span id="bar"></span></i><p>The grey world</p></div>
+<script type="module" src="./js/grey/main.js"></script>
+</body></html>
