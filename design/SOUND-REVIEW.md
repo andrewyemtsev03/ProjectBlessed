@@ -427,6 +427,10 @@ Seconds in the candidate files. No take serves both kinds. To be cut next, held.
 
 Recordings that lie in both: five pulls tight: Rope men 4.36, 6.83, Haulers 9.36, 12.34. Shoulder against a wall: Rope men 6.90, Haulers .39, 9.67, 11.60. Five hard breaths: Haulers. Six breaths out, twelve dull blows, barefoot run, bare sole scuffs, bodies on wood, rope rubbed over a hand: Rope men. The snatched cord with a whistle: nobody.
 
+### The first field outside the Shore Gate
+
+**To choose from** (2027-01-02, nobody has heard them): 34 uncut passages in five folders, `meadow-grass`, `meadow-touch`, `meadow-insects`, `meadow-air`, `meadow-far`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); how each would be used: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Questions: does any grass hiss like rain; are flies wanted at all (they hum a note as long as they last); is the town wanted, or only the falls.
+
 ### The Haulers and the Barn hogs
 
 **To choose from** (2027-01-02, nobody has heard them): 61 uncut passages in ten folders, `hauler-breath`, `hauler-rope-tight`, `hauler-cord-on-stone`, `hauler-stamp`, `hauler-steps`, `hauler-rope-cut`, `hauler-fall`, `hauler-shoulder`, `hauler-leaves` and `barn-hog`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). The Haulers keep their borrowed sounds until then. The Barn hog uses the Tusk hog's own sounds 1.18 times as fast, held with them (`hogs`): clip `barn-hogs-from-the-tusk-hogs`; the question is whether that is enough.

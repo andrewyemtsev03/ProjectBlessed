@@ -61,11 +61,26 @@ Hooves are stone or mud by what the ear says is under them (`place.under`). Only
 
 **The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`. Since 2027-01-02 it holds fifteen: short grunts and snorts (01-08, 15), short squeals (10 first, then 11, 09, 12) and lighter hooves for meadow earth (13 first, 14). 01-03, 09, 10, 11 and 14 come from the Tusk hogs' own folders.
 
+## The first field outside the Shore Gate
+
+Open grass, kept land going wild. Recordings to choose from lie in five folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)); nothing is cut. He comes out of the town's stone into width: this place is quieter than the jungle, and nothing in it is close but the grass. No tone, no bell, no choir of insects, nothing that calls in time.
+
+| what | folder | how it will be cut |
+|---|---|---|
+| the grass | `meadow-grass` | a bed of about 30 s that loops, louder and brighter with the same wind that moves the blades; the gusts as single swells on top |
+| the open air | `meadow-air` | a second bed, lower and darker, that stays when the grass is still |
+| what stirs beside him | `meadow-touch` | single strokes, 5 to 20 s apart, where there is tall grass; the same takes when he goes through it, if the page says so |
+| insects | `meadow-insects` | single grasshoppers, far apart and never twice from the same side; seldom a fly that passes, half a second, so short that its hum is no note |
+| the falls behind him | `meadow-far` 01-04 | a dark breath from where they are, without a single drop; louder the nearer he is to the gate. Close by, the falls have sounds of their own |
+| the town behind him | `meadow-far` 05-07 | under the falls, hardly there, gone after some 60 m: that there are people, no word |
+
+The page will have to say where the field is (`hear(V,{meadow:[{ring:[..]}],..})`, as for `works` and `wet`), where the gate stands and where the falls are. None of that exists yet.
+
 ## The Haulers
 
 In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings to choose from lie in nine folders (the listener has picked from them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). No voice, no word, nothing that holds a note. The page tells every moment already, so nothing is asked of `roam-hauler.js`: what is cut goes into a file of its own beside `hauler-snd.js`, held, with the same names.
 
-**Cut and held (2027-01-02, nobody has heard it):** `snd/fight/shore/hl-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/hauler-own-snd.js` answers the same words; while `haulers` stands in `HELD` (`js/unheard.js`) it is the borrowed voice. The one line that is still missing, in `roam-hauler.js` (`load`): `import('./hauler-snd.js')` becomes `import('./hauler-own-snd.js')`. Then `&unheard=1` plays them, and taking `haulers` out of `HELD` lets them in.
+**Cut and held (2027-01-02, nobody has heard it):** `snd/fight/shore/hl-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/hauler-own-snd.js` answers the same words; while `haulers` stands in `HELD` (`js/unheard.js`) it is the borrowed voice. `roam-hauler.js` loads that file since 2027-01-02. Then `&unheard=1` plays them, and taking `haulers` out of `HELD` lets them in.
 
 - Both men tell the stamp; the second telling is dropped, so it is one. The rope's jerk begins .07 s after `tight` is told (told .04 s before the heels come down, while the rope is still rising), which is .03 s behind the stamp.
 - Each man has his own breaths and his own falls (even and odd takes). On earth one fall in three is the heavy one, `hl-down6`.
@@ -88,7 +103,7 @@ In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings
 
 In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recordings to choose from lie in seven folders (the listener has picked from them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). `roam-ropeman.js` tells every moment already; what is cut goes into a file of its own beside `ropeman-snd.js`, held, with the same names.
 
-**Cut and held (2027-01-02, nobody has heard it):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js` answers the same words; while `ropemen` stands in `HELD` it is the borrowed voice. The one line that is still missing, in `roam-ropeman.js` (`load`): `import('./ropeman-snd.js')` becomes `import('./ropeman-own-snd.js')`.
+**Cut and held (2027-01-02, nobody has heard it):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js` answers the same words; while `ropemen` stands in `HELD` it is the borrowed voice. `roam-ropeman.js` loads that file since 2027-01-02.
 
 - One crossing for each turn told, `rm-slow` below two turns a second and `rm-quick` above.
 - The cord jumps tight .25 s after `throws`, when the hook has flown (`NUMBERS.hook.flies`; if that changes, `FLIES` in the sound file goes with it). Has the hook caught him before, that jerk is the only one.

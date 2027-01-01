@@ -1683,3 +1683,92 @@ Failed already, not here again: fs_503262 (the set that was thrown out), fs_6791
 | `06-rubber-soles-on-damp-grass.wav` | hard rubber soles on damp grass, 52 even steps, soft, much hiss | 0 to 30 s, 30 s | [FOLEY_Footsteps_Grass_001.wav](https://freesound.org/s/149233/), conleec | `fs_149233` |
 | `07-forest-floor-leaves-and-twigs.wav` | light shoes over leaves and twigs, lighter than wanted: the twigs crack | 3.6 to 26 s, 22 s | [Walking on forest floor](https://freesound.org/s/434559/), KieranKeegan | `fs_434559` |
 | `08-slow-steps-in-deep-dirt.wav` | a film library: slow steps in deep soil, twelve, heavy and long, no leaves: the weight alone | 0.7 to 12 s, 12 s | [R19-19-Slow Footsteps Deep Dirt.flac](https://archive.org/details/Red_Library_Footsteps_4), USC School of Cinematic Arts / Sunset Editorial | `jv_deepdirt` |
+
+## meadow-grass
+
+The first field outside the Shore Gate: open grass, kept land going wild; the bed under everything
+
+Heard as: nothing yet; the jungle's ferns would play there  
+Wanted: a little wind in tall grass, near and broad, soft stalks; no storm, no whistle, few or no birds  
+Failed already, not here again: fs_81793 (the mistral, one sharp hiss), fs_250815 (reeds, lines that hold a note, knocks), fs_665640 (almost only wind in the microphone), fs_843069 (a faint note under it)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-tall-grass.wav` | FIRST CHOICE: wind in tall grass, 30 s, it comes and goes softly; no birds seen | 20 to 50 s, 30 s | [Wind in Tall Grass](https://bigsoundbank.com/wind-in-tall-grass-s0908.html), Joseph Sardin | `bsb_0908` |
+| `02-stalks-brushing.wav` | stalks of tall grass brush one another close by in a light breeze, a small waterfall some 60 m behind: both things this field has, in one | 0 to 30 s, 30 s | [Tall Grass Brushing Together in the Wind with Small Waterfall master](https://freesound.org/s/818505/), BenHarmSound | `fs_818505` |
+| `03-silver-grass.wav` | one clump of tall silver grass, moved in breaths, clean below: for gusts on top of a bed | 10 to 46 s, 36 s | [Chinese silver grass  #6](https://bigsoundbank.com/miscanthus-sinensis-6-s1816.html), Joseph Sardin | `bsb_1816` |
+| `04-wheat-1.wav` | wind through a wheat field, even and broad, soft crackling | 10 to 40 s, 30 s | [WIND, Wind through Wheatfield.wav](https://freesound.org/s/38976/), Uganda | `fs_38976` |
+| `05-wheat-2.wav` | the foot of the stalks in a large wheat field, light wind; one bird pipes about 10 s in | 41 to 56 s, 15 s | [Wheat in the Wind](https://freesound.org/s/240914/), bdvictor | `fs_240914` |
+| `06-dry-tall-grass.wav` | dry tall grass, close, breaths of wind some seconds apart; a little wind in the microphone | 46 to 74 s, 28 s | [Wind in dry tall grass bulrush type, close recording with muffled air sometimes, gust of wind, far away tree, recorded in Arivaca Road desert in Arizona](https://freesound.org/s/666175/), felix.blume | `fs_666175` |
+| `07-corn-stalks.wav` | a brisk breeze in stiff dry stalks, rougher and drier | 18 to 48 s, 30 s | [wind medium brisk breeze through stiff dry corn stalks or grass gusty rustling.flac](https://freesound.org/s/454363/), kyles | `fs_454363` |
+| `08-cornfield.wav` | a field of maize, broad leaves, swells | 92 to 122 s, 30 s | [Wind in a cornfield](https://bigsoundbank.com/wind-in-a-cornfield-s1097.html), Joseph Sardin | `bsb_1097` |
+| `09-desert-grass.wav` | dry grass in the wind, dark and low, for the far side of the field | 55 to 85 s, 30 s | [Dry grass rustling in the wind, in the desert of Chile.](https://freesound.org/s/146436/), felix.blume | `fs_146436` |
+| `10-mountain-grass.wav` | tall grass in autumn, 14 s, even | 9 to 23 s, 14 s | [In the grass.m4a](https://freesound.org/s/593817/), JeanetteDominguez | `fs_593817` |
+
+## meadow-touch
+
+The first field outside the Shore Gate: open grass, kept land going wild; single movements in the grass beside him
+
+Heard as: nothing yet  
+Wanted: one stroke of wind through a few stalks, a second or less, seldom; also what the grass does when he goes through it  
+Failed already, not here again: none
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-grass-strokes.wav` | FIRST CHOICE: nine single strokes through high grass, each by itself, clean | all of it, 14 s | [Foley_Movement_High_Grass_Mono.wav](https://freesound.org/s/559082/), Nox_Sound | `fs_559082` |
+| `02-single-rustles.wav` | tall grass that stirs now and then, seven or eight times, silence between; a thin line at 9 kHz would be taken out | 5 to 18 s, 13 s | [tall grass.wav](https://freesound.org/s/538410/), artietheonemanpartie | `fs_538410` |
+| `03-silver-grass-stroke-1.wav` | one stroke through silver grass and a few stalks after it | all of it, 3 s | [Chinese silver grass  #1](https://bigsoundbank.com/miscanthus-sinensis-1-s1811.html), Joseph Sardin | `bsb_1811` |
+| `04-silver-grass-stroke-2.wav` | the same, one soft stroke | all of it, 2 s | [Chinese silver grass  #3](https://bigsoundbank.com/miscanthus-sinensis-3-s1813.html), Joseph Sardin | `bsb_1813` |
+
+## meadow-insects
+
+The first field outside the Shore Gate: open grass, kept land going wild; what lives in it, by day
+
+Heard as: the jungle's insects, a wall of them  
+Wanted: a few grasshoppers and flies, dry and far apart, never a choir and never one that holds a note  
+Failed already, not here again: bsb_1020, bsb_3089 (field crickets: clear notes, in time), bsb_3187, bsb_1052 (one insect without a pause), bsb_1911 (a steady line at 5 kHz), bsb_1000, bsb_0101, fs_570987, fs_692840 (bees and flies that hum one note on and on), fs_440422 (a button is heard)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-grasshoppers-single.wav` | FIRST CHOICE: single grasshoppers near the left, each another, silence between; flies and birds far behind | 0 to 24 s, 24 s | [Meadow with foreground grasshopper](https://freesound.org/s/538794/), bruno.auzet | `fs_538794` |
+| `02-grasshopper-at-the-ground.wav` | one grasshopper close by at the ground, a dry rasp every two seconds; rumble below that would be cut | 0 to 30 s, 30 s | [french meadow on the ground.wav](https://freesound.org/s/529670/), bruno.auzet | `fs_529670` |
+| `03-grasshoppers-many.wav` | many at once, thin and high, a veil without single voices | all of it, 29 s | [Grasshoppers](https://freesound.org/s/198277/), miklovan | `fs_198277` |
+| `04-grasshoppers-in-a-park.wav` | a dry ticking veil, small birds over it | 0 to 20 s, 20 s | [grasshopper Meadow city park.wav](https://freesound.org/s/524028/), Garuda1982 | `fs_524028` |
+| `05-grasshoppers-in-waves.wav` | grasshoppers, each for two seconds, soft; a faint line at 600 Hz to be taken out | 0 to 26 s, 26 s | [Meadow with many insects chirps atmo field recording](https://freesound.org/s/529573/), Garuda1982 | `fs_529573` |
+| `06-flies-go-by.wav` | a fly passes five times, half a second to two, a dark field behind; only single passes would be used | 0 to 18 s, 18 s | [Insects, fly buzzing around, field, birds, distant traffic, summer, PEI, 2011.wav](https://freesound.org/s/577284/), TRP | `fs_577284` |
+| `07-bees-and-flies-go-by.wav` | bees and flies that come and go; single passes only | 10 to 32 s, 22 s | [bees and flies.wav](https://freesound.org/s/395609/), BeeProductive | `fs_395609` |
+
+## meadow-air
+
+The first field outside the Shore Gate: open grass, kept land going wild; the open air over it
+
+Heard as: the shore's air  
+Wanted: wide and quiet: no trees close, no leaves of the jungle, nothing near  
+Failed already, not here again: fs_847111 (children, cars), bsb_0898 (a bird that calls in time), fs_569321 (sheep), bsb_0097 (blows in the microphone)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-prairie.wav` | FIRST CHOICE: wind over a tall grass prairie, broad and dark, hardly anything near; some wind in the microphone below 150 Hz that would be cut | 28 to 58 s, 30 s | [Wind blowing in the countryside during spring, Tall Grass Prairie, Oklahoma, USA](https://freesound.org/s/215414/), felix.blume | `fs_215414` |
+| `02-summer-meadow.wav` | a summer meadow in light wind, full and even, small birds very far | 20 to 50 s, 30 s | [summer meadow with wind](https://freesound.org/s/639459/), Garuda1982 | `fs_639459` |
+| `03-meadow-above-the-falls.wav` | a meadow near a waterfall, still air before the wind comes; quiet, few insects | 0 to 32 s, 32 s | [Meadow prairie atmosphere with insect, subtle gust of wind, grass, cicada, distant bird in Agua Fría falls in Amazon rainforest](https://freesound.org/s/672330/), felix.blume | `fs_672330` |
+| `04-meadow-above-the-falls-wind.wav` | the same place with the wind in it | 50 to 80 s, 30 s | [Meadow prairie atmosphere with insect, subtle gust of wind, grass, cicada, distant bird in Agua Fría falls in Amazon rainforest](https://freesound.org/s/672330/), felix.blume | `fs_672330` |
+| `05-open-fields.wav` | open fields, wide, one bird sings again and again | 60 to 90 s, 30 s | [Rapeseed fields](https://bigsoundbank.com/fields-of-rapeseed-s1350.html), Joseph Sardin | `bsb_1350` |
+| `06-field-by-the-forest.wav` | wheat beside an old wood: in the gusts the trees sound like surf; grasshoppers high up | 12 to 42 s, 30 s | [Windy field - Promno Landscape Park](https://freesound.org/s/814879/), ali.g | `fs_814879` |
+
+## meadow-far
+
+The first field outside the Shore Gate: open grass, kept land going wild; the falls and the town behind him, only as air
+
+Heard as: nothing yet  
+Wanted: the falls: a soft breath without single drops, from far. The town: that there are people, never a word, no bell, no engine, no cock that crows  
+Failed already, not here again: fs_363823 from 55 s on (cocks close by), fs_847111 (children, cars), fs_670518 (too short)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-falls-far-1.wav` | FIRST CHOICE for the falls: a waterfall far off at night, dark and even, nothing else | 0 to 35 s, 35 s | [Distant Waterfall](https://freesound.org/s/740274/), Skannemusic | `fs_740274` |
+| `02-falls-far-2.wav` | a waterfall seen from a lookout across the valley, broader; a faint whistle near 2.5 kHz from 6 to 10 s | 0 to 31 s, 31 s | [Distant Waterfall - From Lookout](https://freesound.org/s/348827/), Yoyodaman234 | `fs_348827` |
+| `03-falls-far-3.wav` | a waterfall far off in a wood, the quietest, a little rustling | 0 to 34 s, 34 s | [Waterfall in distance.WAV](https://freesound.org/s/507710/), Daigah | `fs_507710` |
+| `04-falls-far-4.wav` | a waterfall behind a forest, insects at 8 kHz over it that would be cut | 0 to 30 s, 30 s | [Waterfall distant in the forest with water flow river, bird, insect, distant voices sometimes recorded in Aguas Frias in Amazon rainforest](https://freesound.org/s/674672/), felix.blume | `fs_674672` |
+| `05-village-far-1.wav` | FIRST CHOICE for the town: a village from far, hardly more than that somebody is there; dogs and single voices, no word to be made out as far as one can see | 48 to 78 s, 30 s | [Village atmosphere, sheep, dogs barking, people speaking far away](https://freesound.org/s/779962/), felix.blume | `fs_779962` |
+| `06-village-far-2.wav` | a lonely mountain village, almost nothing, one or two dull knocks | 56 to 86 s, 30 s | [Perves Ambient Mountains Distant Small Village.wav](https://freesound.org/s/587370/), jordir | `fs_587370` |
+| `07-village-far-3.wav` | a village in the morning: animals and people far off, many small birds over it | 0 to 30 s, 30 s | [Dagestan, Urakhi village, morning ambience, XY stereo.wav](https://freesound.org/s/363823/), gladkiy | `fs_363823` |

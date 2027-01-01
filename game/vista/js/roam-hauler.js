@@ -124,7 +124,7 @@ class Haulers extends Herd{
  told(n,q,e,v){if(n==='draws'&&q?.b)q.b.x0=e.attack?.name==='shoulder'?[q.x,q.z]:null;super.told(n,q,e,v)}
 }
 const kind=(K)=>({...K,
- async load({ctx,n}){const [{create},{prime},{Sound}]=await Promise.all([import('./hauler.js'),import('./fight-fx.js'),import('./hauler-snd.js')]),L=[],ropes=[];for(let i=0;i<n;i++)L.push(await create({assets:ctx.assets,seed:i+1}));for(let i=0;i<n>>1;i++)ropes.push(await Rope.make(ctx.assets));const H=new Haulers(L,ropes);
+ async load({ctx,n}){const [{create},{prime},{Sound}]=await Promise.all([import('./hauler.js'),import('./fight-fx.js'),import('./hauler-own-snd.js')]),L=[],ropes=[];for(let i=0;i<n;i++)L.push(await create({assets:ctx.assets,seed:i+1}));for(let i=0;i<n>>1;i++)ropes.push(await Rope.make(ctx.assets));const H=new Haulers(L,ropes);
   return{root:L[0].root,size:N0.size,Sound,enter:w=>H.enter(w,prime),begin:(F,host)=>H.begin(F,host),body:i=>H.body(i),frame:q=>q.b,step:(dt,raw,b)=>H.step(dt,raw,b),show:raw=>H.show(raw),herd:H}},
  own:{held:(q,dt)=>q.b?.herd?.held(q,dt)??null,hears:(n,q,e,v)=>q?.b?.herd?q.b.herd.told(n,q,e,v):undefined,dies:(q,b)=>q.b.herd.ends(q,b)}});
 export default kind(HAULER);
