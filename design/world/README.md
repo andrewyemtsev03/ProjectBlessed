@@ -28,7 +28,7 @@ Glass Tarn should lie farther west. In `world.json` find `"id": "tarn"` and chan
 
 ```
 "at": [8, -700]        before: 8 m east and 700 m north of the town
-"at": [-60, -720]      after
+"at": [-20, -680]      after
 ```
 
 Then run `node design/world/check.mjs` and reload the page. If the distance to the farthest zone changes, the check says which number in `sizes` to correct. A river and a track go to Glass Tarn: their end points stand under `rivers` (`meltwater`) and `tracks` (`tarn`) and have to follow by hand. Bigger or smaller: change the numbers in its `shape`.
