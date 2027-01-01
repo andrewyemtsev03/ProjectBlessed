@@ -17,7 +17,7 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). |
 | 5, the things: the Hand, cave drops, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the relics; the Beast's deaths, the flyers' low cries | heard ("Footsteps, guns and the held-back sets" below): six sets in the game, the rest partly to be made anew |
 | gun shots | in the game: all kept |
-| footsteps | stone in the game; slabs passed, paving, boards partly passed, sand to be made again, all held back (below); the other grounds to come |
+| footsteps | stone and packed snow in the game, the tombs on the stone set; slabs passed, paving, boards, deep snow partly passed, sand to be made again, all held back (below); the other grounds to come |
 
 ## Footsteps, guns and the held-back sets (Astra again, 2027-01-01, after the owner played)
 
@@ -119,6 +119,20 @@ Clips: `steps-{sand,paving,slab}-{walk,run,sprint}-{old,new}`, `-takes` (each ta
 | deep snow run | 6+5 | another walker, the snow gives in one go; toned towards the deep walk |
 
 No sand is added behind the steps any more: what moves is in the recordings. Snow 5 dB and deep snow 4 dB quieter than the old ones, by the loudest twentieth of a second (as with paving and slabs). Clips: `steps-{sand,snow,deepsnow}-{walk,run,sprint}-{old,new,takes}`, `steps-{..}-walk-run-sprint-new`. Order in `-takes` a0 b0 a1 b1 .., without the numbers left out: sand walk a0 a3 b1 b5; snow walk a0 b1 b3, run a3 a5, sprint a5 b1; deep run a6 b5 b6.
+
+**Agent 178's verdicts on sand and snow:**
+
+| set | verdict |
+|---|---|
+| packed snow | **IN THE GAME**: walk without a4 (double knock), run without b3 a4 b7, sprint without b0 b2; level as supplied. Left: walk 4+3, run 5+6, sprint 5+3 |
+| the shrine's other floors | the old wet stone by the fire 5 dB down, the old deep snow 4 dB down, until theirs pass |
+| tombs | **IN THE GAME** as a stopgap: `tile` uses the stone set (`of: 'stone'` in sound.js: STRIDES); tile still gets recordings of its own |
+| deep snow walk | KEEP without a1 a3 a4 a5, held |
+| deep snow run | REDO: short airy bursts, clatter, no sinking |
+| deep snow sprint | REDO: clearly accelerated walking; b4 a hard knock. Wanted for both: someone really running and sprinting through loose powder over a packed base, breaking through, sinking, dragging snow forward. The level is right |
+| sand | REDO, all three, the second time. Walk: loose bright scatter like gravel or crumpled paper, b9 a hollow gulp. Run: wet, sticky slap and suction (a0 a2 a3 a4 a6). Sprint: fast little slaps, no stronger push; from run to sprint he changes his shoes. Wanted: boots in loose DRY sand at all three speeds, from one source if possible, a soft landing, grains moving long and unevenly behind the sole. Search wider first; if there is no true run or sprint, say so and do not shorten walks |
+
+Since the sideways and backward runs (js/hero-strafe.js) both boots can report a landing 0 to 40 ms apart; js/ear.js lets only one through within 110 ms.
 
 ### The held-back sets
 

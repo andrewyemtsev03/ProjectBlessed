@@ -18,4 +18,4 @@
 
 **Film:** `same-weapon-new.mp4`, made with `dual-film.mjs`. `dual-look.mjs --place shore --sweep 4` looks at a move by day with the cursor going round him and prints locks, lag and boots.
 
-**Known fault, not mended (Effects' file):** by day a narrow shot (dual_brace, gun_gut, gun_fuse: under about 29 degrees to a side) shows flat pale wedges beside the fire. `stream` in gpu/wgsl/gun-stream.wgsl: `(1.-.30*a*a)` goes below nought where |a| > 1.83. `(1.-.30*min(a*a,2.))` mends it and leaves everything within |a| < 1.41 as it is.
+**Mended (Effects):** by day a narrow shot (dual_brace, gun_gut, gun_fuse: under about 29 degrees to a side) showed flat pale wedges beside the fire. `R` in `stream` (gpu/wgsl/gun-stream.wgsl) no longer goes below nought; a wide shot is the same to the pixel.
