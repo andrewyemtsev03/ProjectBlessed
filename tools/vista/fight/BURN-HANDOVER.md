@@ -18,6 +18,19 @@ Owner's rule: whoever takes burn damage visibly burns; when the damage stops, th
 ## Looked through, no burn rule there
 Thorn-iron and the Cinder Maw: single blows, nothing ticks. The Last Door's own fire strikes once.
 
+## Every other lasting harm (looked at in the game, 1 Jan 2027)
+
+| State | Rule | Seen | |
+|---|---|---|---|
+| Beast's venom on the hero | 4 s, 12 harm; a roll or his death ends it | was: a few grains that thinned out. Now full strength for 4 s, gone .15 s after; a roll flings it off | fixed: `gpu/foes/venom-wear.js`, driven by `S.venom` |
+| Chill on the hero (serpent) | held up to 3 s, thaws in 1 s | rime and breath follow `chill` to nought, also when it is weak (.31) | follows |
+| Frozen enemies (Still Heart) | 3 s, bosses 1 s | ice at .2 s left, off after | follows |
+| Held by the Hanged Man's Hand | 4 s after the last hand closes | arms hold them to the end, then sink | follows |
+| Burning enemies, twelve at once | 2 to 4 s by weapon | all twelve to the end | follows; flames at the tips of tails are smaller now |
+| Dazed (Club-Tail 1.8 s, Beast 2.2 s at a wall) | the state itself plays the clip | from reading only | follows |
+| Guard broken by a caught blow (`bare`) | 1 to 1.3 s open | a beast of the beach reels only .5 s | not harm; left, its length is a rule |
+
+No bleeding rule exists. The brand's `blinds` is only a word for its flash: nobody is blinded.
+
 ## Open
-- The scorpion's venom (12 in 4 s) is poison, not fire: a few green drops that thin out while it still hurts (`scorpion-fx.js`, `S.venom`). The owner has not been asked.
-- Chill: frost on the hero follows the rule's own `chill`, from reading only.
+- Flames for twelve enemies at once (`BODIES`); a thirteenth burns without.
