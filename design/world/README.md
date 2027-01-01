@@ -70,7 +70,7 @@ The owner, 2 Jan 2027: "I also definitely want the snowy area experience to be l
 |---|---|---|
 | North and east | a mountain wall, the East Arm and its spur | The Whistling Notch, 1468 m; under it the Miners' Stair |
 | East and south-east | the Blackthorn, then the cliff down to the Red Bay | The Mill Track through the Thorn Gate, 1115 m |
-| South-east and south-west | the Meltwater and its delta | The Delta Walk over the Flat Ferry, 2321 m |
+| South-east and south-west | the Meltwater and its delta | The Delta Walk over the Flat Ferry, 2315 m |
 | South-west and west | the Seam, a river cold on one side and steaming on the other | The Steam Stair, 1172 m |
 | West and north | a mountain wall, the Larch Ridge and the Long Spine | The Cliff Road round the end of the mountains, 1645 m |
 
@@ -185,9 +185,11 @@ Running there takes 11 to 19 minutes, without a fight; the First Green is neares
 
 From the continent itself: the Thornheath with the whole north-western cape, two thirds of the Pale Reach, the Bare Shoulders, the far snow west of the fjord, and the strip south of the town as a land of its own. What was left of them has a job: the moor is the wet road from the rain to the snow, the pale grass is the high end of the gold, the south of the old fields is the red Caravan Plain.
 
-Of 133 places 77 stand, and the climb added two (the Knife, the Last Hearth). `cut` in the file, and "Sections" on the map, name the others and say why.
+Of 133 places 77 stand. Three are new: the Knife, the Last Hearth, the Watchers' Terrace. `cut` in the file, and "Sections" on the map, name the others and say why.
 
-New bodies to make: four for the packs and dungeons (boar, wolf, digger, giant man), and five pinnacles, whichever set he picks. 17 more creatures need only a new coat, 16 exist.
+**Dinosaurs live only on the island** (the owner, 2 Jan 2027). Five places elsewhere wait for a new creature: in the file they say "To be proposed".
+
+New bodies to make: four for the packs and dungeons (boar, wolf, digger, giant man), and five pinnacles, whichever set he picks. 16 more creatures need only a new coat, 16 exist.
 
 ## Why the land looks as it does
 
@@ -234,6 +236,7 @@ The check enforces all of these.
 - A short cut saves at least 300 m.
 
 **Sights and names**
+- A sight with `outside_picture` is free of hills but never in the isometric picture in play.
 - Every sight line is reckoned over the heights. Trees are not: along a sight line they have to be kept low.
 - At the first view every name has room, at 1600 x 1000 and 1920 x 1080.
 
@@ -248,6 +251,7 @@ Metres. `[0, 0]` is the middle of the town, `+x` east, `+z` south (north is `-z`
 - **Move a place:** change its `at`. Roads and tracks that name it in their points (`"larch"`, or `{"zone": "hedge", "at": [-60, 215]}` counted from its middle) follow by themselves. Regions, distances and journeys are worked out from where it stands. A dungeon that meets another names the meeting place in `meets` and among its points. Then run the check; it tells which numbers to correct (`numbers`, `worth`, `without`).
 - **Heights:** `spots` are spot heights `[x, z, metres]`; the ground runs softly between them. `ranges`, `peaks` and `scarps` stand on it, `coast`, `lakes` and `rivers` cut into it. A river point is `[x, z, height, steepness of the banks]`.
 - **The climb:** `climb.points` are `[x, z, height]`; the ground is laid to them as a ledge, and `terraces` `[x, z, height, radius]` are level ground beside it. The mountain is the peak of `kind: "great"` (`profile` is its height by distance from the summit). A barrier with a `step` is a cliff: metres its `high` side stands up, metres the other falls.
+- **Ground laid by hand:** `laid`, after everything else. Along `points` `[x, z, height]` (or a stretch of a way with a `grade`) the ground is level for `half` metres to each side and then no steeper than `slope`. `only`: down cuts, up fills. The net of heights is 10 m wide, so nothing narrower shows.
 - **What grows where:** `covers` are painted areas over a land; the later one wins. The same holds for `lands`.
 - **Moving a border:** the lands on both sides and the entry in `borders` share the same points; change all three. `hard: true` means the outline is drawn straight from point to point.
 - **Built places** keep their true size and are not turned: they stand as they are lit today.
