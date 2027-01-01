@@ -5,6 +5,8 @@ export const HELD=new Set([
  'steps-litter',    // wet leaves on the Carved Road, and mud: until then his steps on earth
  'steps-mud',
  'twin-spin',       // the single passes of the twin blades' long turn (unique/twinblade-snd.js); until then Thorn-iron's. All else of theirs is in the game
+ 'haulers',         // the Watch: hauler-own-snd.js and ropeman-own-snd.js are their old voices until these two go
+ 'ropemen',
 ]);
 if(/[?&]unheard=1\b/.test(globalThis.location?.search||''))HELD.clear();
 export const held=n=>HELD.has(n);

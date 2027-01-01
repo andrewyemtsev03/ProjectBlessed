@@ -404,6 +404,8 @@ Seconds in the candidate files. No take serves both kinds. To be cut next, held.
 | `hauler-leaves` | 02 at 28.8-29.4, 30.15-30.7, 31.1-32.6, short; 01 at 19-22 very quiet under a falling body | |
 | `works-rope` | 07 stays the creak of the place; 01 to the Haulers' tension; 03, 05 to the Rope man's cord; 08 at 24.4-25.7 reserve for a great rope at the works | 09, 10 |
 
+**Made of them (2027-01-02, held: `haulers`, `ropemen`):** 146 takes, clips `watch1-*` (Rope men) and `watch2-*` (Haulers), each set by itself and one fight each on stone and in the jungle. Not used: `works-rope` 01 (steady notes at about 820 and 1480 Hz lie under the whole recording), the small catch of `rope-hook-drag` 03 only where a drag begins in the middle of a stroke, and the reserves (`rope-sling` 06, `rope-man-falls` 06, `works-rope` 08). For trial as she asked: `rm-hit`, `rm-shove`, `rm-loose`. Weak by their source: `rm-cord2` and `hl-along` were recorded very quietly and are lifted some 30 dB, cleaned; `hl-cut` has one break in three layerings, `hl-tight` and `rm-jerk` two recordings in three.
+
 Recordings that lie in both: five pulls tight: Rope men 4.36, 6.83, Haulers 9.36, 12.34. Shoulder against a wall: Rope men 6.90, Haulers .39, 9.67, 11.60. Five hard breaths: Haulers. Six breaths out, twelve dull blows, barefoot run, bare sole scuffs, bodies on wood, rope rubbed over a hand: Rope men. The snatched cord with a whistle: nobody.
 
 ### The Haulers and the Barn hogs
