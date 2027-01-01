@@ -212,7 +212,7 @@ Wet stone, the run: two more steps of the left foot, a6 and a7, from the same re
 
 **In the game now:** wet stone run a1 a3 a6 a7; boards sprint b0 b2 b7 (b1 too close to b0, b5 out). Levels as they were. Boards sprint wants one more distinct right-foot take some day.
 
-**Chosen sources.** Numbers as in [SOUND-SOURCES.md](SOUND-SOURCES.md), seconds in the candidate's WAV. Cut 1 to 9 are made and held back; the rest follow in this order.
+**Chosen sources.** Numbers as in [SOUND-SOURCES.md](SOUND-SOURCES.md), seconds in the candidate's WAV. All fourteen are cut and held back.
 
 | | sound | from | how | state |
 |---|---|---|---|---|
@@ -225,11 +225,11 @@ Wet stone, the run: two more steps of the left foot, a6 and a7, from the same re
 | 7 | the runners' throat | `runner-throat` 01, the alligator: 6.0-8.4, 9.2-10.6, best 19.2-23.8; not the opening, not 14-18 | every breath whole, nothing switched on and off | cut, `runner-throat` |
 | 8 | the Hand lets go, its leather | `hand-lets` 03 at 6.1-7.9, 9.0-10.2, 14.6-16.5 | not the crack near 12.5 | cut, `hand-lets` |
 | 9 | deep snow, run (a trial) | `deepsnow` 03 at 1.2-5.8, 7.1-9.3 | not the later breaks of the crust | cut, `steps-deepsnow-run` |
-| 10 | earth | `earth`: run 02 at 7.5-14.8, walk 05 at 10-17 | | to do |
-| 11 | rubble | `rubble` 08 at 0-5.5, 6.5-10.9 (contacts near 2, 3, 4, 8), second 07 at 11.5-15.1 | the deeper contacts | to do |
-| 12 | bone | `bone` 02 at 2.7-5.8, 6.9-11.3 for the fracture, 07 at 2.8-12.6 (walk), 24-32 (run) for the boot | one fracture inside a contact, plain steps between | to do |
-| 13 | glass | `glass` 07 at 7.5-12.7, 22.5-28; 01 at 1.2-6.6 (walk), 10.2-14 (quicker) | | to do |
-| 14 | the glassworks' sand | `kilnsand` 05 at 1-5.5, 7-10.9 (the same recording as rubble 08) | the lighter, finer contacts | to do |
+| 10 | earth | `earth`: run 02 at 7.5-14.8, walk 05 at 10-17 | | cut, `steps-earth`; the sprint is still the old one |
+| 11 | rubble | `rubble` 08 at 0-5.5, 6.5-10.9 (contacts near 2, 3, 4, 8), second 07 at 11.5-15.1 | the deeper contacts | cut, `steps-rubble` |
+| 12 | bone | `bone` 02 at 2.7-5.8, 6.9-11.3 for the fracture, 07 at 2.8-12.6 (walk), 24-32 (run) for the boot | one fracture inside a contact, plain steps between | cut, `steps-bone` |
+| 13 | glass | `glass` 07 at 7.5-12.7, 22.5-28; 01 at 1.2-6.6 (walk), 10.2-14 (quicker) | | cut, `steps-glass`, `steps-shards` |
+| 14 | the glassworks' sand | `kilnsand` 05 at 1-5.5, 7-10.9 (the same recording as rubble 08) | the lighter, finer contacts | cut, `steps-kilnsand` |
 
 **No source yet**, to be looked for again and laid out uncut:
 
@@ -246,6 +246,10 @@ Wet stone, the run: two more steps of the left foot, a6 and a7, from the same re
 **How 1 to 5 were cut** (agent 173; `asis` in real.py): every take is one moment of one recording at its own speed, only its beginning, fall and end shaped; only the iron has a second recording under it (the first .055 s), and the pull's third take begins with the short strain of 04. `mjolnir-hit` 0-3, `mjolnir-hide` 0-4, `handbreaks` 0-3 (3 is always the first arm), `dr_warn_pull` 0-2, `tick_fire` 0-4. Two changes in the page, both asleep while the sets are held: the pull is not played faster when he winds up quicker, it begins up to .12 s later in the recording; the first arm gets the big lift. `hand-lets` is held by itself now, with the old cut in it that failed. Clips, each set alone and as the game plays it: `cuts-mjolnir-{iron,hide}-{takes,in-swings}`, `cuts-hand-emerging-{takes,in-the-cast}` (takes in the order 3 0 1 2), `cuts-door-pull-{takes,with-its-blow}`, `cuts-serpent-ticks-{takes,burning}`.
 
 **How 6 to 9 were cut** (agent 173, 2027-01-02): `more/burn` 0-3, .95 s, from 07 near 10.1, 12.0, 24.1, 29.0, nothing under 320 Hz of it, and 02 9 dB under it, each with another uneven swell, 1.5 dB lower than before. `runner-click` 0-3 (four instead of three once let in), one whole breath each of 1.3 to 1.5 s, from 19.25, 21.0, 6.0, 9.2, 2 dB lower. `handlets` 0-4 (five), leather only, from 6.2, 6.9, 9.1, 14.8, 15.5, 2 dB lower; the thud at 7.6 is left out like the crack at 12.5. Deep snow run a0-a3, b0-b4, real steps of one run: where heel and sole came apart the hole between them is filled from the recording itself (`onego`), and nothing gets louder again after .13 s (`falls`, both in steps.py). Clips: `cuts-body-burn-{takes,biting}`, `cuts-runner-throat-{takes,among-barks}`, `cuts-hand-leather-{takes,at-the-end}`, `steps-deepsnow-run-{takes,new}` (takes in the order a0 b0 a1 b1 a2 b2 a3 b3 b4), `steps-deepsnow-walk-run`.
+
+**How 10 to 14 were cut** (agent 173, 2027-01-02): one recording for each step, hardly touched; nothing gets louder again after the landing. *Earth*: walk 7 takes, run 12 (two more caught the next foot and are out). No sprint was found: the old one stands, held with the rest. *Rubble*: contacts 2.15, 3.30, 4.24, 6.42, 8.40, 9.40, 3 a foot; 07 is left out, it stands 20 dB lower and its room comes up with it. *The glassworks' sand*: 1.02, 2.15, 6.42, 7.35, 9.40, 10.40, a little more air, 9 dB less floor. Three contacts are shared, the two grounds lie in different regions. The man in that recording only walks: run and sprint are the same contacts cut shorter. *Bone*: the boot is 07 alone; a dry twig of 02 breaks inside 4 of the 14 takes of each gait. *Glass*: `glass`, the tombs' broken jars, is 01; `shards`, the heaps in the glassworks, walks on 07 and runs on 01. There is no true sprint on rubble, sand, bone or glass: it is the quicker passage, shorter, with the sleeve.
+
+**Searched again** (2027-01-02): 51 new passages lie uncut under `sand-2`, `deepsnow-sprint`, `tile-2`, `runner-feet-2`, `cave-drops-2`, `hand-wet` and `earth-sprint` in [SOUND-SOURCES.md](SOUND-SOURCES.md). Nothing was found of boots on a dry dune, of a large running bird, or of wet leather: those lists are the nearest there is. New place to look: bigsoundbank.com, every page says CC0, no account (keys `bsb_`).
 
 ### The held-back sets
 
