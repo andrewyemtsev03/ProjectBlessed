@@ -61,3 +61,10 @@ Nobody is seen, only the scythe. Two things are reckoned in harvester-spirit.js,
 - Where the hero is, is `F.uSubj`. `F.uDraft` is the draught: in the shrine and the Court it stays at the middle of the place, and there it once cut a disc out of him.
 - Parked, loaded by nothing: assets/harvester/skull.glb (Tripo Nexus v2.0, model 01a2c734-6801-79b4-bdf1-95b6913c316d, made by skull.mjs). The old cloth body (death.glb) is gone; its joints are kept as numbers in harvester-spirit.js.
 - `still.mjs`: the same seeded moments again and again, to lay two versions side by side (`GAME=<other game folder>`). `rate.mjs`: pictures a second with him there, the first blow, script and card time; refuses to measure on a busy card.
+
+### Handover, 1 January 2027
+- Done: the fix of the direction and the new look. They are one piece of work (the fix is that the real mesh is drawn instead of the old shadow shape) and can only be merged together.
+- Checked: orient.mjs (every move; its `stand` part again after main was merged in), test.mjs, exact.mjs, path.mjs (the blade of the rules 2.6 mm from its old way at most), loads.mjs bellwraith and pack, check.mjs.
+- Not measured: what it costs the card, old against new, on Medium and High (the card was busy every time).
+- Known: harm still lands .10 to .24 s after the steel has gone by, with the wake. Making it land with the steel is a change of the rules, for the Director to decide.
+- Next: `passes.mjs --tier Medium` and `--tier High` on a quiet card, then again with OVERLAY= the version before (commit 901eb2e2).
