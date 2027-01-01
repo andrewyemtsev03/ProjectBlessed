@@ -14,7 +14,7 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 4, blades in flesh, hide and horn | heard, culled ("Verdict on the fifth batch" below) |
 | 4, glass, oak and straw per weapon; more horn and hide | heard, culled ("Verdict on the sixth batch" below). Made anew and kept: the torch on glass and oak, `thornglass`. `sword-horn9-12` softened and switched on, `crowhit4`, `5` with quieter snaps: both kept |
 | 4, roll, equipment, swings, the Hook's chain, the weight of a step | heard, culled ("Verdict on the seventh batch" below): 110 of 121 kept. `hook/taut` made anew and kept |
-| 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back is made anew ("Ninth batch" below) and waits for her ear |
+| 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). Open, small: openings of the Beast's deaths, one voice for the flyers |
 | 5, the things: the Hand, cave drips, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the hero's relics | open |
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
@@ -203,6 +203,23 @@ Her word on the old ones: "a fist striking a bag; the sword lacks penetration an
 | `out` | a short wet pull | the same, longer | torn free, and a dull close behind it |
 
 The pushed cut of `sword-flesh`, by take (the other sets begin further on in the same row): 0, 5 `fs_752214`; 1, 4, 8 `fs_760374`; 2, 7 `fs_594781`; 3 `fs_737310`; 6, 9 `fs_737308`. The pull of `out`: 2 `fs_411742`; 4 `fs_635049`; 5 `fs_637641`; the others `fs_635045`. The rip of `hide`: 0-7 `fs_411683`, 8, 9 `fs_704771` (Thorn-iron: 5, 6). What made what, file by file: `tools/vista/sound/real/used.json`.
+
+### Verdict on the ninth batch, first part
+
+20 of 31 kept. "The Beast is the biggest improvement: the explosion has gone... lean, breathless and furious", and clearly not the Tyrant. Numbers are those of the ninth batch (below); files were renumbered after the cull, in the same order.
+
+| sound | out |
+|---|---|
+| `scorpion/hurt` | 3 a comic raspberry at the front; 5 mostly air, no throat |
+| `surf-rattle` | 1, 3 hollow knocks where the throat opens again, somebody tapping a pipe |
+| `surf-choke` | 4 hollow wooden clacks |
+| `runner-bark` | 6, 8 recognisably birds |
+| `runner-yelp` | 7 a nasal squawk, almost a duck |
+| `flyer-scream` | 3, 5 a parrot; 6 a deep bellow from a creature of another size |
+
+Kept whole: `scorpion/die` (1 the strongest), `growl`, `flyer-beat`, `flyer-snap`. Changed as she asked: in the stalker's kept rattles and chokes the spittle is 6 dB lower and the throat narrows by 11 dB where it shut by 17; the breath under it is as loud as it was.
+
+Later: the Beast's deaths each with an opening of its own (all three begin like a pain take); the flyers' voices as one species (the calls round 3 and 13 s of the flyers mix are the ones to match).
 
 ### Ninth batch, first part: what she sent back of the eighth
 

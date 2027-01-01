@@ -3,7 +3,7 @@
 //   calm(beasts,dt)              every picture from the herd's step: a beak that clacks, skin in the wind (the wingbeats come from the body, one by one: flap)
 import {ShoreSound,hears,R,cl} from './shore-snd.js';
 export {hears};
-export const LIST={'flyer-snap':4,'flyer-beat':7,'flyer-wind':2,'flyer-scream':8,'flyer-clack':5,'flyer-beak':2,'flyer-knuckle':4,'flyer-tear':3,'flyer-rattle':2,'runner-body':3/* something falls in sand: it is the same sand */};
+export const LIST={'flyer-snap':4,'flyer-beat':7,'flyer-wind':2,'flyer-scream':5,'flyer-clack':5,'flyer-beak':2,'flyer-knuckle':4,'flyer-tear':3,'flyer-rattle':2,'runner-body':3/* something falls in sand: it is the same sand */};
 /* every flyer-beat is loudest so many seconds after its start; the body says when the wing presses hardest (`press`, seconds from the top of the stroke): flyer-pose.js */const FULL=.17;
 export class FlyerSound extends ShoreSound{
  constructor(ear){super(ear,LIST,12);this.hit={};this.hard={}}

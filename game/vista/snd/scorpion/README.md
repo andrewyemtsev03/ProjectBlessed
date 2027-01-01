@@ -18,8 +18,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | hurt1.wav | fs_437978 |
 | hurt2.wav | fs_437978 |
 | hurt3.wav | fs_437978 |
-| hurt4.wav | fs_437978 |
-| hurt5.wav | fs_437978 |
 | die0.mp3 | fs_437978 |
 | die1.mp3 | fs_437978 |
 | die2.mp3 | fs_437978 |
