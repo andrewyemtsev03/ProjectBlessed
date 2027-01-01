@@ -6,6 +6,8 @@ Everything here is written by the scripts in `tools/vista/green/`.
 |---|---|---|
 | Edge stones of the Carved Road and their end post (`road_wall` `road_wall_wave` `road_wall_walkers` `road_wall_broken` `road_wall_low_post`) | the studio's own | sculpted with Tripo (5 generations, listed in `tools/vista/green/TRIPO.md`) from pictures painted with ChatGPT (`make_image`), then squared and thinned by `thin.mjs` and `fit.mjs` |
 | The watchers, whole, headless and fallen (`guardian` `guardian_headless` `guardian_fallen` `guardian_fallen_worn`), waystones (`waystone` `waystone_left`), tall end post (`road_wall_post`), bridge (`bridge_span` `bridge_span_pier`), watch floor (`watch_floor` `watch_floor_step` `watch_floor_shell` `watch_floor_rim`) | the studio's own | sculpted with Tripo (7 generations, 7 to 13 in `tools/vista/green/TRIPO.md`) from pictures painted with ChatGPT; cut, laid out and finished in `tools/vista/green/` |
+| The carvers' works (`rock_door` `sledge` `block` `half_guardian` `half_guardian_back` `scaffold`) | the studio's own | sculpted with Tripo (6 generations, 14 to 19 in the same list) from pictures painted with ChatGPT |
+| Ropes of the sledge (`sledge_ropes`) | the studio's own | laid by hand and coloured in `tools/vista/green/ropes.py` |
 | Stem of the tree ferns (`treefern-8` `treefern-12`) | the studio's own | the same way (1 generation, same list), taken off by `stem.py` |
 | Their fronds | the studio's own | painted with ChatGPT, cut into side leaves by `leaves.py`, hung on by `plants.mjs` |
 | Cycads (`cycad-2` `cycad-3`) | the studio's own | stem and cone from the Lost Shore (`assets/shore/trunk.glb`), leaves from the shore's painted cycad frond; no generation of their own |

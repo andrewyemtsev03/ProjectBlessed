@@ -46,9 +46,9 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | stone/run | fs_777673 |
 | stone/sprint | fs_777673, jv_clothes1, jv_clothes2 |
 | stone/walk | fs_777673 |
-| tile/run | fs_170501 |
+| tile/run | fs_530588 |
 | tile/sprint | fs_558812, jv_clothes1, jv_clothes2 |
-| tile/walk | fs_50725 |
+| tile/walk | fs_530588, fs_813622 |
 | wetstone/run | fs_770085 |
 | wetstone/sprint | fs_770085, jv_clothes1, jv_clothes2 |
 | wetstone/walk | fs_770085 |
@@ -56,13 +56,12 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | recording | title | author |
 |---|---|---|
 | fs_164457 | [Foot Steps on Glass FF194.aif](https://freesound.org/s/164457/) | martinimeniscus |
-| fs_170501 | [Footsteps, Tile, Male Tennis Shoes, Fast Pace.wav](https://freesound.org/s/170501/) | SpliceSound |
 | fs_187381 | [Foley Snow Footsteps .wav](https://freesound.org/s/187381/) | jamesrodavidson |
 | fs_205817 | [footsteps pavement street](https://freesound.org/s/205817/) | Yuval |
 | fs_264474 | [Footsteps Dirt 02](https://freesound.org/s/264474/) | aglinder |
 | fs_319225 | [Running Dirt Tennis Shoes.wav](https://freesound.org/s/319225/) | worthahep88 |
 | fs_452004 | [footsteps heavy rubber boots semipacked some crusty snow run fast speed.flac](https://freesound.org/s/452004/) | kyles |
-| fs_50725 | [Footsteps on Tiles.wav](https://freesound.org/s/50725/) | RutgerMuller |
+| fs_530588 | [Footsteps_Boots_Tile_Mono.wav](https://freesound.org/s/530588/) | Nox_Sound |
 | fs_530589 | [Footsteps_Boots_Gritty_Ground_(Gravel).wav](https://freesound.org/s/530589/) | Nox_Sound |
 | fs_533871 | [Steps on Debris of Tile, Garbage](https://freesound.org/s/533871/) | MarStan |
 | fs_547276 | [Running man on pavement](https://freesound.org/s/547276/) | AlfredHitch |
@@ -81,6 +80,7 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | fs_770095 | [Footsteps Moss - Forest, walk, jog & run](https://freesound.org/s/770095/) | Vrymaa |
 | fs_777673 | [Footsteps medieval boots on pavement](https://freesound.org/s/777673/) | YannSauvin |
 | fs_795517 | [Running Pace Footsteps](https://freesound.org/s/795517/) | nickeverest69 |
+| fs_813622 | [Footsteps - Stone, Rock, Concrete, Cement](https://freesound.org/s/813622/) | SecureSubset |
 | fs_845991 | [FOOTWood_Steps-Dry-Twigs-Breaking_Dakenber_Stereo-H1e_2](https://freesound.org/s/845991/) | Dakenber |
 | jv_bootwood | [R10-09-Heavy Boots on Wooden Floor.flac](https://archive.org/details/Red_Library_Footsteps_1) | the archive named on its page |
 | jv_clothes1 | [R18-13-Heavy Clothing Movement in Room.flac](https://archive.org/details/Red_Library_Foley_Props_2) | USC School of Cinematic Arts / Sunset Editorial |

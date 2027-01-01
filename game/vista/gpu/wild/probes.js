@@ -5,16 +5,16 @@
     - a point that lies in both windows keeps what it knows, for it has its number by its place in the land and not by its place in the window. New ones look around four times before anybody sees them
    Beyond the window everything has the sky and the sunlit ground round about (wgsl/wild-thru.wgsl: aglow), and over the last two metres one runs into the other */
 import {frame} from '../frame.js';import {Probes} from '../probes.js';import {heaps} from '../stone.js';
-const HOP=4,CAP=9000,TRIS=90000;
+const HOP=4,CAP=13000,TRIS=90000;
 export const WINDOW={min:[0,0,0],max:[41.9,13.1,41.9]};/* 36 x 12 x 36 points */
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 export class Window extends Probes{
  // ask: (x,z) => the light copy of the ground there. sets: places built by hand
- constructor(g,sh,ask){super(g,sh,WINDOW);Object.assign(this,{ask,sets:[],busy:false,got:null,ids:new Map(),idle:[],made:0,lightAt:null,lights:0,wake:false});this.clear=g.kernel('probes clear',['wild-clear'])}
+ constructor(g,sh,ask){super(g,sh,WINDOW);Object.assign(this,{ask,sets:[],dress:null,busy:false,got:null,ids:new Map(),idle:[],made:0,lightAt:null,lights:0,wake:false});this.clear=g.kernel('probes clear',['wild-clear'])}
  // the tree of boxes is built by a worker that stays
  tree(l){const w=this.tw??=new Worker(new URL('../bvh.js',import.meta.url));return new Promise((ok,no)=>{w.onerror=e=>no(Error('bvh: '+e.message));w.onmessage=e=>ok(e.data);w.postMessage(l,[l.tri.buffer,l.col.buffer])})}
  /* the light copy round (x,z), a place's own pieces with it */
- async copy(x,z){this.lights++;const l=await this.ask(x,z);let {tri,col,n}=l;const more=this.sets.filter(s=>s.copy&&Math.hypot(s.at[0]-x,s.at[2]-z)<150);if(more.length){const m=more.reduce((a,s)=>a+s.copy.n,n),T=new Float32Array(m*9),C=new Uint32Array(m);T.set(tri);C.set(col);let o=n;for(const s of more){const t=s.copy.tri;for(let i=0;i<s.copy.n*9;i+=3){T[o*9+i]=t[i]+s.at[0];T[o*9+i+1]=t[i+1]+s.at[1];T[o*9+i+2]=t[i+2]+s.at[2]}C.set(s.copy.col,o);o+=s.copy.n}tri=T;col=C;n=m}
+ async copy(x,z){this.lights++;const l=await this.ask(x,z);let {tri,col,n}=l;const more=[...this.sets,...(this.dress?.sets||[])].filter(s=>s.copy&&Math.hypot(s.at[0]-x,s.at[2]-z)<150);if(more.length){const m=more.reduce((a,s)=>a+s.copy.n,n),T=new Float32Array(m*9),C=new Uint32Array(m);T.set(tri);C.set(col);let o=n;for(const s of more){const t=s.copy.tri;for(let i=0;i<s.copy.n*9;i+=3){T[o*9+i]=t[i]+s.at[0];T[o*9+i+1]=t[i+1]+s.at[1];T[o*9+i+2]=t[i+2]+s.at[2]}C.set(s.copy.col,o);o+=s.copy.n}tri=T;col=C;n=m}
   if(n>TRIS)throw Error('the light copy is too large: '+n+' triangles');const b=await this.tree({tri,col,n});this.here={b,n,at:[x,z]};this.lights--}
  lay(){const {b,n,at}=this.here,S=this.sh,q=this.g.d.queue;this.here=null;q.writeBuffer(S.nodes,0,b.nodes);q.writeBuffer(S.tris,0,b.tris);S.info.light=n;S.heaps=heaps(b.nodes,b.nodes.length/8);S.hb=S.hc=null;this.lightAt=at;this.wake=true;this.hold=false}
  // a place for everything, large enough for good: who is bound to a buffer stays bound to it
@@ -25,7 +25,8 @@ export class Window extends Probes{
  set(o){const c=frame.uGridC.value;frame.uGridO.value.set(o[0]*c,o[1]*c,o[2]*c)}
  // which points of that window are worth asking. The card answers some pictures later
  async survey(o){const g=this.g,[X,Y,Z]=this.n,N=X*Y*Z,was=frame.uGridO.value.clone(),b=g.d.createBuffer({size:N*16,usage:GPUBufferUsage.MAP_READ|GPUBufferUsage.COPY_DST}),e=g.d.createCommandEncoder();this.set(o);g.F.set('uGridO',frame.uGridO.value);g.F.flush();this.find.run(e,{...this.res,near:this.near_},X/4,Y/4,Z/4);e.copyBufferToBuffer(this.near_,0,b,0,N*16);g.d.queue.submit([e.finish()]);frame.uGridO.value.copy(was);g.F.set('uGridO',was);g.F.flush();
-  await b.mapAsync(GPUMapMode.READ);const f=new Float32Array(b.getMappedRange()),l=[];for(let z=0,i=0;z<Z;z++)for(let y=0;y<Y;y++)for(let x=0;x<X;x++,i++)if(f[i*4]<1.25&&f[i*4]>.03&&f[i*4+1]<.22)l.push(x,y,z);b.destroy();this.got={o,l}}
+  await b.mapAsync(GPUMapMode.READ);const f=new Float32Array(b.getMappedRange()),l=[];/* leaves are no stone, and among them no point would be asked: the crowns would be black where the sun does not come. So the points in and round each crown are asked as well */const leaf=new Uint8Array(N),c=frame.uGridC.value;for(const [lx,ly,lz,lr] of this.dress?.leafy||[]){const a=[lx/c-o[0],ly/c-o[1],lz/c-o[2]],r=lr/c+.9;if(a[0]<-r||a[1]<-r||a[2]<-r||a[0]>X+r||a[1]>Y+r||a[2]>Z+r)continue;for(let z=Math.max(0,Math.ceil(a[2]-r));z<=Math.min(Z-1,a[2]+r);z++)for(let y=Math.max(0,Math.ceil(a[1]-r));y<=Math.min(Y-1,a[1]+r);y++)for(let x=Math.max(0,Math.ceil(a[0]-r));x<=Math.min(X-1,a[0]+r);x++)if((x-a[0])**2+(y-a[1])**2+(z-a[2])**2<r*r)leaf[(z*Y+y)*X+x]=1}
+  for(let z=0,i=0;z<Z;z++)for(let y=0;y<Y;y++)for(let x=0;x<X;x++,i++)if((f[i*4]<1.25||leaf[i])&&f[i*4]>.03&&f[i*4+1]<.22)l.push(x,y,z);b.destroy();this.got={o,l}}
  // the next window is known: from this picture on it is the one
  take(){const {o,l}=this.got,g=this.g,ids=new Map(),fresh=[],old=[];this.got=null;this.busy=false;for(let i=0;i<l.length;i+=3){const k=`${o[0]+l[i]},${o[1]+l[i+1]},${o[2]+l[i+2]}`,id=this.ids.get(k);if(id!==undefined&&!this.stale){ids.set(k,id);old.push(l[i],l[i+1],l[i+2],id)}else fresh.push([l[i],l[i+1],l[i+2],k])}
   this.stale=false;const kept=new Set(ids.values());this.idle=[];for(let i=this.made-1;i>=0;i--)if(!kept.has(i))this.idle.push(i);const A=[];for(const [x,y,z,k] of fresh){const id=this.idle.length?this.idle.pop():this.made<CAP?this.made++:-1;if(id<0)break;ids.set(k,id);A.push(x,y,z,id)}this.ids=ids;

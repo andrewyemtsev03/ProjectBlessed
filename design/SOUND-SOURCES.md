@@ -785,7 +785,7 @@ Failed already, not here again: fs_692855 (traffic), fs_615748 (bamboo, but bird
 
 ## green-calls
 
-The green region: animals very far away, one call now and then, never the same twice, out of the jungle or over the water. They could be dinosaurs
+For THE ISLAND only, since 2 January (on the mainland no dinosaurs live and none may be heard): animals very far away, one call now and then, never the same twice, out of the jungle or over the water. They could be dinosaurs
 
 Heard as: one far call of the Lost Shore, every minute or so  
 Wanted: a large throat a kilometre away: rough breath, no melody, no howl one knows. Each will be cut as one call, turned down and dulled by the distance  
@@ -967,3 +967,195 @@ Failed already, not here again: everything in `tile` and `tile-2` that was cut: 
 | `08-boots-on-tile-heel-and-toe.wav` | boots on tile, 850 ms; the first instant is sharper, heel and toe are heard apart | all of it, 13 s | [FootstepsTile.wav](https://freesound.org/s/509533/), MindlessTrails | `fs_509533` |
 | `09-heavy-boots-noisy.wav` | heavy boots on tile, 550 ms; the page itself calls it a bit noisy | all of it, 18 s | [Footsteps on Tile](https://freesound.org/s/349865/), jtnewlin13 | `fs_349865` |
 | `10-two-knights-walk-and-run.wav` | two in boots on a tiled floor, close, no echo: they walk, then run. Always two at once, so only single moments could be used. By the author of the boots in the bone steps that passed (fs_770084) | all of it, 44 s | [Footsteps Knight team - Walk & run, castle hall](https://freesound.org/s/770083/), Vrymaa | `fs_770083` |
+
+## hog-feeding
+
+The Tusk hog (First Green, 30 health, packs of 4 to 8): grunts while it feeds in a loose ring, and its breath when one is near
+
+Heard as: sounds borrowed from the animals of the shore (js/hog-snd.js)  
+Wanted: heavy wild pigs, close: uneven grunts, sniffing, smacking, roots and mud; nothing comic, no farmyard. Each grunt is cut by itself  
+Failed already, not here again: fs_421734 and fs_579553 (toys), fs_571286 and fs_725919 (people who imitate a pig), fs_71836 (a singer), bsb_1658 and bsb_1659 (made with the mouth), fs_764944 (one call repeated, its source is not said)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-old-sow.wav` | FIRST CHOICE: an old sow, very close, two minutes: she grunts, grumbles, and breathes as she falls asleep. Deep, every grunt another | 0 to 119 s, 119 s | [A pig grunting, grumbling and falling asleep (France, Limousin)](https://freesound.org/s/158746/), felix.blume | `fs_158746` |
+| `02-wild-boars-at-night.wav` | real wild boars pass in high grass, breathing, steps, a growl; before the aeroplane. Quiet, good for one that is heard before it is seen | 0 to 16 s, 16 s | [wild boars bassing by](https://freesound.org/s/810908/), bruno.auzet | `fs_810908` |
+| `03-wild-boars-at-night-2.wav` | the same boars after the aeroplane has gone | 51 to 69 s, 18 s | [wild boars bassing by](https://freesound.org/s/810908/), bruno.auzet | `fs_810908` |
+| `04-two-pigs-sniffing.wav` | two pigs grunt, sniff and eat, close; birds and insects behind them | 0 to 60 s, 60 s | [pigs.wav](https://freesound.org/s/692838/), bruno.auzet | `fs_692838` |
+| `05-eating-mud.wav` | two pigs by a river, from a hand's breadth: they eat mud and fight over it. The river is behind them | 0 to 60 s, 60 s | [Two pigs by the river, eating mud. Fighting over the food. Iruya, Argentina.](https://freesound.org/s/147241/), MatiasEzcurra | `fs_147241` |
+| `06-huge-pig-in-a-cage.wav` | one huge pig, grunt after grunt, 56 s, clean gaps between; by telephone | all of it, 56 s | [The sound of one pig](https://freesound.org/s/723118/), nomerodin1 | `fs_723118` |
+| `07-huge-pig-2.wav` | the same kind of recording by the same person, 54 s | all of it, 55 s | [Pig grunts.wav](https://freesound.org/s/652361/), nomerodin1 | `fs_652361` |
+| `08-short-grunts.wav` | two pigs on a city farm, 22 s of short single grunts with silence between: the easiest to cut | all of it, 22 s | [Pig - Multiple Snorts 6 (2 pigs) - 96kHz.wav](https://freesound.org/s/233179/), JarredGibb | `fs_233179` |
+| `09-grunts-and-breath.wav` | another city farm: grunts, snorts, breathing, deep | all of it, 22 s | [Pig_Grunts_Snorts_Breathing_Hackney_City_Farm.wav](https://freesound.org/s/257858/), tompallant | `fs_257858` |
+| `10-auction-pen.wav` | a pig in a pen at an auction, slow single grunts, dull | all of it, 32 s | [Swine - Pig; Various Pig Grunts, Close Perspective](https://freesound.org/s/778119/), TheKingOfGeeks360 | `fs_778119` |
+| `11-boar-eating-nuts.wav` | a real wild boar cracks nuts, two metres away; a road behind it | all of it, 48 s | [Goldie the boar eating some nuts](https://freesound.org/s/253319/), pillonoise | `fs_253319` |
+
+## hog-snort
+
+The Tusk hog: the hard snort with which one looks up and all stand; also before the charge and the toss
+
+Heard as: sounds borrowed from the animals of the shore (js/hog-snd.js)  
+Wanted: one hard push of air through a wide nose, over in a third of a second, with weight below it: a warning he learns to know  
+Failed already, not here again: fs_421734 and fs_579553 (toys), fs_571286 and fs_725919 (people who imitate a pig), fs_71836 (a singer), bsb_1658 and bsb_1659 (made with the mouth), fs_764944 (one call repeated, its source is not said)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-snorts-4.wav` | FIRST CHOICE: two pigs, four snorts, the second long and rough | all of it, 3 s | [Pig - Multiple Snorts 4 - 96kHz.wav](https://freesound.org/s/233181/), JarredGibb | `fs_233181` |
+| `02-snorts-5.wav` | the same farm, seven snorts of a quarter of a second, hard, clean | all of it, 5 s | [Pig - Multiple Snorts 5 (2 pigs) - 96kHz.wav](https://freesound.org/s/233180/), JarredGibb | `fs_233180` |
+| `03-snorts-1.wav` | the same farm, three, shorter | all of it, 2 s | [Pig - Multiple Snorts 1 - 96kHz.wav](https://freesound.org/s/233184/), JarredGibb | `fs_233184` |
+| `04-warthog-sniffs.wav` | a warthog close by: sniffing with grunts | all of it, 4 s | [Swine - Warthog; Sniffing with Grunt, Close Perspective](https://freesound.org/s/864329/), TheKingOfGeeks360 | `fs_864329` |
+| `05-film-snorts.wav` | an old film library: three long snorts that turn into a cry, no lows | 0.5 to 5 s, 5 s | [R01-56-Pig Snorts and Squeals.flac](https://archive.org/details/Red_Library_Animals_Farm), USC School of Cinematic Arts / Sunset Editorial | `jv_pigsnorts56` |
+| `06-film-pigs.wav` | the same library, 35 s, many pigs, snorts and squeals in turn | 4.8 to 39 s, 35 s | [R01-40-Pigs Snorting and Squealing.flac](https://archive.org/details/Red_Library_Animals_Farm), USC School of Cinematic Arts / Sunset Editorial | `jv_pigssnort` |
+| `07-growling-grunt.wav` | a pig that nearly growls, two long ones: for the largest of them | all of it, 2 s | [Swine - Pig; Dinosaur-like Grunt](https://freesound.org/s/842313/), TheKingOfGeeks360 | `fs_842313` |
+
+## hog-squeal
+
+The Tusk hog: the squeal as it notices him, and the squeal cut short when it dies
+
+Heard as: sounds borrowed from the animals of the shore (js/hog-snd.js)  
+Wanted: rough and torn, a third to a full second, more throat than whistle: big animals, not piglets. No clear note held  
+Failed already, not here again: fs_421734 and fs_579553 (toys), fs_571286 and fs_725919 (people who imitate a pig), fs_71836 (a singer), bsb_1658 and bsb_1659 (made with the mouth), fs_764944 (one call repeated, its source is not said)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-wild-boars-yelling.wav` | FIRST CHOICE: real wild boars yell in a wood in the morning, near 2, 13, 34, 43 and 52 s; rough, low (most of it 300 to 1200 Hz), the wood answers a little | 0 to 60 s, 60 s | [Wild boars](https://freesound.org/s/612995/), felix.blume | `fs_612995` |
+| `02-wild-boars-yelling-2.wav` | the same morning, later | 60 to 87 s, 27 s | [Wild boars](https://freesound.org/s/612995/), felix.blume | `fs_612995` |
+| `03-scream-2.wav` | one pig, one scream of 1.6 s, low and rough | all of it, 3 s | [Pig - Scream 2 - 96kHz.wav](https://freesound.org/s/233152/), JarredGibb | `fs_233152` |
+| `04-scream-1.wav` | the same, 1.9 s, duller | all of it, 3 s | [Pig - Scream 1 - 96kHz.wav](https://freesound.org/s/233155/), JarredGibb | `fs_233155` |
+| `05-scream-3.wav` | the same, .6 s: as long as a cry cut short | all of it, 1 s | [Pig - Scream 3 - 96kHz.wav](https://freesound.org/s/233153/), JarredGibb | `fs_233153` |
+| `06-scream-5.wav` | the same, much brighter and torn | all of it, 2 s | [Pig - Scream 5 - 96kHz.wav](https://freesound.org/s/233151/), JarredGibb | `fs_233151` |
+| `07-fair.wav` | a pig at a country fair: squeals at the beginning, grunts, squeals from 20 s on | all of it, 26 s | [Pig Squealing.mp3](https://freesound.org/s/260640/), TheAcidRomance | `fs_260640` |
+| `08-angry-pig.wav` | a hungry pig, angry: short squeals and grunts in turn, 8 s, close | all of it, 8 s | [Angry Pig Oinking](https://freesound.org/s/352698/), Jofae | `fs_352698` |
+| `09-four-pigs.wav` | four pigs scream before they are fed, dense, close, a minute. Only single moments | 0 to 60 s, 60 s | [Four pigs screaming together](https://freesound.org/s/434384/), felix.blume | `fs_434384` |
+| `10-wild-boar-squeak.wav` | a real wild boar squeaking in the field; thinner, birds over it | 0 to 60 s, 60 s | [wild boar squeak field recording with tascam dr-70d & Rode NTG4+](https://freesound.org/s/425241/), Garuda1982 | `fs_425241` |
+| `11-film-long-squeals.wav` | a film library: long high squeals. Their notes can be heard: for comparison | all of it, 7 s | [R01-69-Long Pig Squeals.flac](https://archive.org/details/Red_Library_Animals_Farm), USC School of Cinematic Arts / Sunset Editorial | `jv_pigsqueals` |
+
+## hog-hooves-stone
+
+The Tusk hog on the slabs of the Carved Road: trot 1.8 m/s, charge 8 m/s; 95 cm high, thin legs, small split hooves
+
+Heard as: sounds borrowed from the animals of the shore (js/hog-snd.js)  
+Wanted: small hard hooves on stone: dry, light, close together, each another. Not a horse's ring, no iron. Each contact is cut by itself and laid on the animal's own steps  
+Failed already, not here again: fs_571312, fs_571296 and fs_204961 (carriage horses in a street: iron shoes, people), fs_434811 (coconut shells), jv_hooffile
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-on-concrete.wav` | FIRST CHOICE: hooves on concrete, close, dry, silence between, 9 s, some thirty contacts; cut shorter and lighter they shrink to a hog's | all of it, 9 s | [Horse steps on concrete](https://freesound.org/s/813382/), Luisa_Sanchez | `fs_813382` |
+| `02-film-on-stone.wav` | a film library: a horse on stone goes away, 14 s; the first seven seconds are near | all of it, 14 s | [R13-17-Horse on Stone.flac](https://archive.org/details/Red_Library_Animals_Horses_1), USC School of Cinematic Arts / Sunset Editorial | `jv_horsestone` |
+| `03-film-trot-on-stone.wav` | the same library, a trot on stone, the near part: its pairs of two are a hog's trot | 0 to 8 s, 8 s | [R13-53-Horse Trotting on Stone.flac](https://archive.org/details/Red_Library_Animals_Horses_2), USC School of Cinematic Arts / Sunset Editorial | `jv_stonetrot` |
+| `04-film-gallop-stops-on-stone.wav` | the same, a gallop on stone that slows down and stops: for the charge, and its end | 0.3 to 12 s, 12 s | [R13-27-Horse Gallops and Stops on Stone.flac](https://archive.org/details/Red_Library_Animals_Horses_1), USC School of Cinematic Arts / Sunset Editorial | `jv_stonestop` |
+| `05-split-hooves-shaken.wav` | a bunch of small dried hooves shaken: real split hooves striking each other, dry, nothing below 2 kHz. As a thin layer over the others, or for the hog that slips | all of it, 11 s | [Pezuñas agitadas uniformemente largo](https://freesound.org/s/708543/), compoargentino | `fs_708543` |
+
+## hog-hooves-mud
+
+The Tusk hog in mud, earth and grass; and the forefoot that scrapes the earth twice before the charge: his warning, .75 s long
+
+Heard as: sounds borrowed from the animals of the shore (js/hog-snd.js)  
+Wanted: small hooves in soft ground: short, dull, a little water let go of; and one short scrape with earth thrown behind it  
+Failed already, not here again: fs_87306, fs_553929 (herds with bells)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-film-pawing.wav` | FIRST CHOICE for the scrape: a horse paws the ground, again and again, each stroke 0.3 to 0.5 s. Two of them are the warning | 0 to 22 s, 22 s | [R13-06-Horse Pawing.flac](https://archive.org/details/Red_Library_Animals_Horses_1), USC School of Cinematic Arts / Sunset Editorial | `jv_horsepaw` |
+| `02-horse-through-mud.wav` | FIRST CHOICE for the steps: a horse walks through mud, close, 50 s, its breath and a saddle now and then | all of it, 50 s | [Riding Horse Thru Mud, Rider's Perspective](https://freesound.org/s/870717/), CHallSmith | `fs_870717` |
+| `03-film-horses-in-mud.wav` | a film library: several horses in mud, they come near and go away. For the whole pack | 5 to 35 s, 30 s | [R23-63-Horses in Mud.flac](https://archive.org/details/Red_Library_Animals_Horses_4), USC School of Cinematic Arts / Sunset Editorial | `jv_horsesmud` |
+| `04-film-dull-on-dirt.wav` | the same library, dull hooves on earth: hardly anything above 1.2 kHz | all of it, 18 s | [R13-26-Horse Muffled Hooves on Dirt.flac](https://archive.org/details/Red_Library_Animals_Horses_1), USC School of Cinematic Arts / Sunset Editorial | `jv_muffledirt` |
+| `05-film-soft-hooves.wav` | the same, soft hooves close together; a hum at 152 Hz would be taken out | all of it, 21 s | [R13-16-Soft Hoof Sounds.flac](https://archive.org/details/Red_Library_Animals_Horses_1), USC School of Cinematic Arts / Sunset Editorial | `jv_softhoof` |
+| `06-film-hooves-made-by-hand.wav` | the same, hooves made by hand on soft ground, a minute, every pace | 4 to 64 s, 60 s | [R26-18-Foley Horse Hooves Walking.flac](https://archive.org/details/Red_Library_Foley_Props_4), USC School of Cinematic Arts / Sunset Editorial | `jv_foleyhooves` |
+
+## hog-collide
+
+Two Tusk hogs run into each other (he made them: the nicest moment of the fight), or one into a trunk or a stone: it lies dazed for 1.5 s
+
+Heard as: sounds borrowed from the animals of the shore (js/hog-snd.js)  
+Wanted: two skulls meeting, and a hundred kilos behind each: one hard dry knock with no ring, then the dull weight of the bodies. Made of two parts, the knock and the weight  
+Failed already, not here again: fs_702293 (plastic, slowed down), fs_837032 (claves and a flute), fs_743230 (holds a note)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-billy-goats-headbutt.wav` | FIRST CHOICE for the knock: two billy goats run their horns together. One blow, 0.4 s, the real thing | all of it, 0 s | [Goats - Two Billies Sparring; Headbutt, Horns Clanking](https://freesound.org/s/866683/), TheKingOfGeeks360 | `fs_866683` |
+| `02-heavy-wood-thuds.wav` | for the knock: heavy wood thrown against wood, twenty and more single blows, short, dull | all of it, 20 s | [R09-12-Wooden Thuds and Slams.flac](https://archive.org/details/Red_Library_Doors), USC School of Cinematic Arts / Sunset Editorial | `jv_woodthud` |
+| `03-horn-on-stone.wav` | for the knock: an animal's horn dropped on a stone floor, single blows; the larger ones ring at 915 Hz and would be damped | all of it, 24 s | [Horn dropped on stone floor 2](https://freesound.org/s/264203/), kessir | `fs_264203` |
+| `04-dry-bones-clattering.wav` | for the knock: dry wood that stands for bones, clattering; only single hard moments | 0 to 60 s, 60 s | [Skeletons bones dry wooden sticks hangers](https://freesound.org/s/848095/), ChExi | `fs_848095` |
+| `05-bodies-fall-on-dirt.wav` | FIRST CHOICE for the weight: bodies fall on earth, a dozen, one after the other; men grunt in some of them, those are left out | all of it, 12 s | [FGHTBf_Body falls on dirt; grunts_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), USC School of Cinematic Arts / Sunset Editorial | `jv_bodydirt` |
+| `06-very-heavy-fall.wav` | for the weight: one very heavy body falls on earth | all of it, 2 s | [BODY FALL - V HVY - DIRT](https://freesound.org/s/504626/), leonelmail | `fs_504626` |
+| `07-big-log-thrown.wav` | for the weight: a very big log thrown on the ground, deep, three or four times, silence between | all of it, 15 s | [big log on dirt throwing.wav](https://freesound.org/s/584891/), KrystianPawlowski | `fs_584891` |
+| `08-blows-on-a-body.wav` | for the weight: blows on a body, single, hard; it already lies under the blow the hero takes | all of it, 36 s | [FGHTImpt_Body hits; boxing punches; very noisy_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), USC School of Cinematic Arts / Sunset Editorial | `jv_boxing` |
+
+## works-rope
+
+The carvers' works (the Watch): it goes quiet when he comes in, and a rope creaks. One creak now and then, near, out of a frame or a sledge; later the Haulers' ropes as well
+
+Heard as: nothing: it is silent  
+Wanted: thick hemp under load: single slow creaks, rough, in no rhythm, dry. No door, no ship, no note  
+Failed already, not here again: fs_547862 (a plastic bottle), fs_145786 (a chair), fs_274799 (several recordings put together), fs_578152 (rain on a boat), fs_500143 (nylon ropes and an engine), fs_540266
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-weight-on-a-braided-rope.wav` | FIRST CHOICE: something heavy hangs from a thick braided rope and turns; seven slow creaks in 18 s, unprocessed; a few birds | all of it, 18 s | [Hang Man's Rope](https://freesound.org/s/254735/), jergonda | `fs_254735` |
+| `02-rope-over-an-oak-branch.wav` | two ropes work on an oak branch, 48 s, a grinding every 1.6 s: too regular as it lies, each is cut by itself. The low thumps of the swing come out | 8 to 56 s, 48 s | [swing ropes.wav](https://freesound.org/s/455559/), oskaralegria | `fs_455559` |
+| `03-short-creak-2.wav` | one creak, 1.7 s, close and very dry | all of it, 2 s | [Creaking rope  #2](https://bigsoundbank.com/rope-2-s3421.html), Joseph Sardin | `bsb_3421` |
+| `04-short-creak-4.wav` | the same rope, 1.9 s, three pulls | all of it, 2 s | [Creaking rope  #4](https://bigsoundbank.com/rope-4-s3423.html), Joseph Sardin | `bsb_3423` |
+| `05-short-creak-3.wav` | the same rope, 1.2 s | all of it, 1 s | [Creaking rope  #3](https://bigsoundbank.com/rope-3-s3422.html), Joseph Sardin | `bsb_3422` |
+| `06-short-creak-1.wav` | the same rope, 1 s | all of it, 1 s | [Creaking rope  #1](https://bigsoundbank.com/rope-1-s3420.html), Joseph Sardin | `bsb_3420` |
+| `07-rope-under-tension.wav` | a rope under tension, 30 s, short and long creaks with silence between, deeper than the others: the heaviest load | all of it, 30 s | [Rope under tension](https://bigsoundbank.com/rope-s0554.html), Joseph Sardin | `bsb_0554` |
+| `08-mooring-rope.wav` | a long mooring rope holds a ferry: two or three hard groans in half a minute, the harbour behind it | 30 to 65 s, 35 s | [Mooring Rope.wav](https://freesound.org/s/145721/), Rmutt | `fs_145721` |
+| `09-large-rope.wav` | a large rope, one dark pull every two to three seconds, hardly any top | all of it, 46 s | [Large rope](https://bigsoundbank.com/big-rope-s3426.html), Joseph Sardin | `bsb_3426` |
+| `10-leathery-creak.wav` | two slow creaks, half leather, quiet | all of it, 5 s | [rope leathery creaking.wav](https://freesound.org/s/664929/), vestibule-door | `fs_664929` |
+
+## works-chisel
+
+The carvers' works: one chisel, far off. Single blows, now three, now one, then nothing for a long while; it stops when he comes near
+
+Heard as: silence  
+Wanted: iron on stone in the open, one man, unhurried; the stone is heard more than the iron. It is cut blow by blow and thrown out of step, so that it never keeps time, and dulled by the distance  
+Failed already, not here again: fs_753689 (synthesizers), fs_700082 (forty men at once), fs_389692 (rings at 3.3 kHz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-in-a-quarry-slow.wav` | FIRST CHOICE: a chisel in a real quarry, slow: a blow about every second, 13 s, dry, the quarry round it | 24 to 37 s, 13 s | [chisel in the quarry](https://freesound.org/s/841053/), Artiom_Constantinov | `fs_841053` |
+| `02-in-a-quarry-steady.wav` | the same man, quicker and very even (470 ms): more blows to choose from | 0 to 17 s, 17 s | [chisel in the quarry](https://freesound.org/s/841053/), Artiom_Constantinov | `fs_841053` |
+| `03-two-stonemasons.wav` | two masons pick at stone in a street in Portugal, unevenly; the houses answer, they say a word now and then | 2.5 to 30 s, 28 s | [Stone construction work](https://freesound.org/s/321571/), mondofred | `fs_321571` |
+| `04-mason-in-wales.wav` | someone shapes stone in the country in Wales, far away already, groups of blows with pauses; birds | 3 to 50 s, 47 s | [Stonemason](https://freesound.org/s/812116/), achats57 | `fs_812116` |
+| `05-key-on-brick.wav` | scratching and tapping on brick, close, no ring: the stone alone, if the iron rings too much | all of it, 45 s | [Stone or Brick Chisel Writing](https://freesound.org/s/718918/), black_trillium | `fs_718918` |
+| `06-film-tools-on-stone.wav` | a film library: metal tools on stone, hard short scrapes, a few single blows | all of it, 26 s | [R26-21-Metal Hand Tools on Stone.wav](https://freesound.org/s/487084/), craigsmith | `fs_487084` |
+
+## wet-clicking
+
+The wet ground (Strand, Drowned Steps, delta): a dry clicking all round him that STOPS when he stops and begins again a little after he goes on. Crabs in their holes, later Palm thieves and Ford crabs
+
+Heard as: nothing  
+Wanted: many small dry clicks, each from another place, uneven, close to the ground; no insect's song, no rattle that keeps time. Single clicks and small handfuls are cut out and set round him by the page: only so can they stop at once  
+Failed already, not here again: fs_870195 (a seafood seller), fs_580511 and fs_761559 (effects, all above 4 kHz), fs_764889 (a hum), designers-choice snail shell (no licence stated)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-mangrove-under-water.wav` | FIRST CHOICE: what lives in the water between mangroves in Yucatan, heard from a boat: hundreds of uneven clicks, 1 to 8 kHz, and a little water. The thing itself | all of it, 66 s | [Aquatic sound of the mangrove from the boat close to Punta Allen in the Sian Ka'an Biosphere Reserve](https://freesound.org/s/328307/), felix.blume | `fs_328307` |
+| `02-lobsters-in-a-box.wav` | eight lobsters in a box tap and creak: real claws and shells, quiet, uneven | 0 to 48 s, 48 s | [lobsters.ogg](https://freesound.org/s/36334/), stackpool | `fs_36334` |
+| `03-lobsters-clicking.wav` | more lobsters, close, clicking without a pause, a wet breath in it | 0 to 60 s, 60 s | [200612 Lobsters, breathing, clicking, watery, almost electrical 5pm.flac](https://freesound.org/s/567727/), TRP | `fs_567727` |
+| `04-crab-legs.wav` | crab legs on hard ground, made with finger nails: quick dry handfuls, no room. For a crab that runs | all of it, 12 s | [Crab - Legs](https://freesound.org/s/770031/), Vrymaa | `fs_770031` |
+| `05-nutshells-touching.wav` | nutshells touch each other softly all round, 40 s, dry, 1 to 5 kHz | all of it, 40 s | [Nutshells touching – panoramic recording](https://freesound.org/s/846676/), NikoletB | `fs_846676` |
+| `06-shells-mixed.wav` | shells stirred, 10 s, close and bright | all of it, 10 s | [bone shell](https://freesound.org/s/249319/), blukotek | `fs_249319` |
+| `07-seashells-handled.wav` | seashells picked up, dropped, shifted: first single, later many | all of it, 46 s | [Objects, mis, seashells, handling, movement, dropping, rattling, shifting](https://freesound.org/s/853538/), Oldome | `fs_853538` |
+| `08-walnuts.wav` | walnuts rubbed and knocked: single woody clicks from 40 s on | all of it, 70 s | [Walnuts_Rubbing-Together_Friction.wav](https://freesound.org/s/403530/), LamaMakesMusic | `fs_403530` |
+| `09-many-legs.wav` | made with fingertips on a floor: many soft legs, dull. Under the clicks when one comes near | 1 to 19 s, 18 s | [bug legs tapping](https://freesound.org/s/828623/), c64cosmin | `fs_828623` |
+| `10-crackling-mudflat.wav` | a real mudflat as it dries: the finest crackling over a deep hum of far away; under the clicks as a bed, its lows cut | 12 to 72 s, 60 s | [crackling mudflat](https://freesound.org/s/654441/), bruno.auzet | `fs_654441` |
+| `11-winkle-eats-seaweed.wav` | a winkle rasps at seaweed, under water, one dry stroke every two seconds: odd, and too regular as it lies | 0 to 40 s, 40 s | [winkle eating seaweed](https://freesound.org/s/654439/), bruno.auzet | `fs_654439` |
+
+## wet-water
+
+The wet ground: water a hand deep between slabs and mud, the quiet bed under the clicking
+
+Heard as: the Lost Shore's pools and river  
+Wanted: small slow water close to the ground: laps, sucks, lets go; no surf, no stream, no beat  
+Failed already, not here again: fs_667599 and fs_415117 (birds all the time), fs_868855 (a town and an insect on one note), fs_580325 (frogs)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-tiny-waves-1.wav` | FIRST CHOICE: tiny waves on the shore of a mountain lake, 48 s, no bird, no wind | all of it, 48 s | [Tiny waves lapping #3.m4a](https://freesound.org/s/464801/), guyburns | `fs_464801` |
+| `02-tiny-waves-2.wav` | the same shore, calmer: single small laps with silence between | all of it, 70 s | [Tiny waves lapping #2.m4a](https://freesound.org/s/464799/), guyburns | `fs_464799` |
+| `03-river-shore.wav` | small waves on a river's shore, close, lively | all of it, 38 s | [Waves, gentle lapping, river, water, close, PEI, 2011.wav](https://freesound.org/s/577323/), TRP | `fs_577323` |
+| `04-against-boats.wav` | small water against wood and stone at night, now and then a creak; a low rumble would be cut. For the drowned stair | 10 to 84 s, 74 s | [Venise_small_Boat_Lapping_water](https://freesound.org/s/843246/), nicotep | `fs_843246` |
+| `05-small-swell.wav` | a small swell on a lake, close, fuller: for the edge of the Strand | all of it, 62 s | [Small Waves Lapping on Lake Ontario Close Perspective](https://freesound.org/s/518467/), robotjay | `fs_518467` |
+| `06-muddy-lagoon.wav` | the muddy edge of a lagoon, ripples, dull; a town far behind | 0 to 28 s, 28 s | [lagoon splashy mud urban noise 2018-05-14 21-21-57.wav](https://freesound.org/s/464335/), Andron827 | `fs_464335` |
+| `07-mud-that-boils.wav` | mud cones by a salt lake: thick bubbles, slow and deep. For the Kettle Hills, or a mud hole | 1 to 61 s, 60 s | [Mud Volcanos - Salton Sea](https://freesound.org/s/415609/), RTB45 | `fs_415609` |

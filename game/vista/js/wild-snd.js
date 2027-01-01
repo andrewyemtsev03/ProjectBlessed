@@ -2,7 +2,7 @@
 //     import {hear} from '../../js/wild-snd.js';                once at the top, and after `const V=globalThis.VISTA={..}`:   const sound=hear(V);
 //     sound.step(paused?0:dt);                                  in `one`, behind world.step(..)
 // That makes V.ear (js/ear.js: his steps, the wind, the page's one way out) and lays the beds of the place round him. It reads from the plan where the sea, the rivers and the jungle are. What the plan does not know is said as it is built, in metres of the plan:
-//     hear(V,{streams:[{line:[[x,z],..],width:2}],  open:[{position:[x,z],radius:12}],  rocks:[..],  caves:[..]})       a brook beside the road; clearings in which the leaves are farther off; the same three ways of saying where as in shore-place-snd.js
+//     hear(V,{streams:[{line:[[x,z],..],width:2}],  open:[{position:[x,z],radius:12}],  rocks:[..],  caves:[..]})       a brook beside the road; clearings in which the leaves are farther off, and the carvers' works, where it goes quiet; the same three ways of saying where as in shore-place-snd.js
 // The beds are for now those of the Lost Shore (snd/place/shore/), which are in the game. Which recordings the green region gets of its own is being chosen (design/SOUND-SOURCES.md, green-*): they come in here, and nothing changes in the two lines.
 import {Ear} from './ear.js';import {ShorePlaceSound,away} from './shore-place-snd.js';
 const hyp=Math.hypot,CELL=64,FAR=190,LEAVES=25;/* so many metres of beach lie between the water and the first leaves */
@@ -18,5 +18,5 @@ export function places(land,line,{streams=[],open=[],rocks=[],caves=[]}={}){cons
  /* from above he is as far from the surf as the air between: the height counts too */const sea=(x,z)=>{const d=far(x+ox,z+oz),h=land.ground(x,z);return h<0?-d:hyp(d,Math.max(0,h-2))};
  return{water:sea,depth:(x,z)=>land.deep(x,z),areas:{river:at(river),jungle:(x,z)=>Math.max(wood(x+ox,z+oz),-clear(x+ox,z+oz),LEAVES-sea(x,z)),rocks:at(away(rocks)),cave:at(away(caves))}}}
 export function hear(V,more){let snd=null,gone=false;const ear=V.ear??=new Ear(V.world,V.rig);
- const ready=fetch(new URL('../assets/world/coast.bin',import.meta.url)).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(r.status))).then(b=>new Float32Array(b)).catch(e=>{console.warn('wild-snd: no line of the sea ('+e.message+')');return null}).then(l=>{if(!gone)V.place.snd=me.place=snd=new ShorePlaceSound(ear,places(V.land,l,more))});
+ const ready=fetch(new URL('../assets/world/coast.bin',import.meta.url)).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(r.status))).then(b=>new Float32Array(b)).catch(e=>{console.warn('wild-snd: no line of the sea ('+e.message+')');return null}).then(l=>{if(!gone)V.place.snd=me.place=snd=new ShorePlaceSound(ear,{calls:false/* the far calls belong to the island: only there are dinosaurs, and from the mainland nobody can tell what lives on it (design/world/first-green) */,...places(V.land,l,more)})});
  const me={ear,ready,place:null,step(dt){if(!(dt>0))return;ear.step(dt);snd?.step(dt)},dispose(){gone=true;snd?.dispose()}};return me}
