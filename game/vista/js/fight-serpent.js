@@ -46,6 +46,7 @@ export class Mind extends Foe{
   const s=this.s;this.out=null;this.mire=0;this.knot=false;this.due=false;this.firm=[0,0];s.sleep();this.ground.clear();(this.lit??=new Uint8Array(CELLS*CELLS)).fill(0);this.turned=[0,0];this.lay=[0,0];this.bow=[0,0];this.turnOff=[0,0];this.shade=[0,0];this.stay=[0,0];this.flip=[1,1];this.sink=[false,false];this.side=[0,0];this.cry=null;this.climb=false;this.push=0;this.up=null;this.lean=0;this.fist=-9;this.shed=false;this.leave=0;this.rests=0;this.let=false;this.seen=new Set();this.through=new Set();this.used={};this.did='';this.phase=1;this.shown2=new Set();this.wait=0;this.calm=false;this.chill=0;this.hop=0;this.tick={breath:0,ground:0,frost:0};this.lost=null;this.fresh=true;this.white=0;this.life={ice:{hp:W.hp.ice},fire:{hp:W.hp.fire}};this.F.rule.SPEED=this.run;
   this.F.f={x:0,y:0,z:5,face:0,hp:this.max,state:'sleep',st:0,dead:false,r:.8,hide:.9,head:null,part:'body',near:9};this.F.world.own?.lanes?.clear();clear(this);this.aim()}
  get tempo(){return this.s.state!=='fight'?1:this.last?W.fury:this.phase>1?W.tempo:1}
+ /* he burns: for so long yet, and how freshly it has bitten. What is seen of it hangs on this alone (gpu/pair-fx.js: own) */get ablaze(){return this.burn>0?{left:this.burn,beat:this.flare/elements.burn.flare}:null}
  get slip(){return this.F.state==='dodge'&&this.F.st<W.roll}
  set(s){if(this.f.state!==s)this.go(s)}
 
