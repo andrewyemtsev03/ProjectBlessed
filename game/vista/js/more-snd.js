@@ -2,9 +2,9 @@
 // One line in gpu-fight.html is all of it: <script type="module" src="./js/more-snd.js"></script>. It waits for the page, then listens to what others already tell (ARMS.on, SHEET, LOOT, F.snd.dodge, F.state). No other file knows of it, and without it everything is as before.
 //   globalThis.MORE.steam(x,z,k)   for js/fire-wet.js: hiss(), which nobody can hear from outside (design/SOUND-AUDIT.md has the line)
 // It also gives brothers to sounds that came round too often (EXTRA): they join the list of the fight's own player once they are read, so that nothing is ever asked for that is not there. Files: snd/fight/more/, made by tools/vista/sound/more/more.py. Proof: tools/vista/sound/more/more.mjs
-export const SET={steam:4,burn:4,frostway:4,plunge:2,depth:2,cloak:5,rollsand:5,ui_open:3,ui_close:3,ui_lift:5,ui_put:5,ui_no:4,ui_look:6,card_turn:3,card_land:3};
+export const SET={steam:4,burn:4,frostway:4,plunge:2,depth:2,cloak:5,ui_open:3,ui_close:3,ui_lift:5,ui_put:5,ui_no:4,ui_look:6,card_turn:3,card_land:3};
 // the fight's name for it: [file, how many]
-export const EXTRA={wound:['wound',3],roll:['roll',3],'wheel/dig':['dig',4],'hand/handhit':['handhit',3]};
+export const EXTRA={wound:['wound',3],'wheel/dig':['dig',4],'hand/handhit':['handhit',3]};
 const DIR=new URL('../snd/fight/more/',import.meta.url),read=f=>fetch(new URL(f+'.wav',DIR)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 export class More{
  constructor(F,{arms=null,sheet=null,loot=null,place=null,ear=null}={}){this.F=F;this.S=F.snd;this.place=place;this.ear=ear;this.last={};this.due=[];this.was=F.state;
@@ -16,14 +16,15 @@ export class More{
  brothers(){const S=this.S;for(const [n,[f,c]] of Object.entries(EXTRA)){const e=this.kin?.[n];if(!e){const base=S.list[n];if(!base)continue;(this.kin??={})[n]={base};for(let i=0;i<c;i++)read(f+i).then(b=>{if(b)S.raw[n+(base+i)]=b})}else if(!e.done&&Array.from({length:c},(_,i)=>S.buf[n+(e.base+i)]).every(Boolean)){e.done=true;S.list[n]=e.base+c}}}
 
  /* ---- his body ---- */
- rolls(){const S=this.S,d=S.dodge.bind(S);S.dodge=()=>{if(!S.wet&&this.place?.under?.(S.x,S.z)==='sand'){this.say('rollsand');this.say('cloak',{g:.8});return}d();this.say('cloak',{g:S.wet?.6:1})}}
+ /* on dry ground the roll has his coat in it (fight-snd.js: dodge); through water it is heard over the splash */
+ rolls(){const S=this.S,d=S.dodge.bind(S);S.dodge=()=>{d();if(S.wet)this.say('cloak',{g:.6})}}
 
  /* ---- weapons and relics ---- */
  arms(A){const F=this.F;A.on((k,d)=>{
    /* the relic is not ready, or the hand has nothing to strike with */if(k==='waits'||k==='empty'&&!A.hands?.arms?.(d)?.scatter/* an empty gun says so itself (scattergun-fx.js) */)this.say('ui_no',{gap:.35});
    /* the fire on somebody bites again (weapons-fight.js: after) */else if(k==='burn'){const m=A.find?.(d.target);if(m)this.say('burn',{at:[m.x,m.z],gap:.22,far:11,g:.9})}
    /* the breath of ice is out: its path stands .6 s, then breaks up. The file has the same clock (gpu/wgsl/frost-way.wgsl) */else if(k==='does'&&d.e?.do==='frost')this.say('frostway',{at:[F.pos.x+Math.sin(F.face)*3,F.pos.z+Math.cos(F.face)*3],vary:0,far:12,g:.9})});
-  /* what he takes, stows or lays down goes into leather; the chain is only what hangs on it (inventory-fight.js: clink) */const B=A.bag;if(B?.clink){const c=B.clink;B.clink=()=>{this.say('ui_put');this.S.play('clink',{g:.28,r:1.15,w:.03})};this.clink=()=>c.call(B)}}
+  /* what he takes, stows or lays down goes into leather; the rest of it is heard in inventory-fight.js (clink) */const B=A.bag;if(B?.clink){const c=B.clink;B.clink=()=>{this.say('ui_put');this.S.play('gear/stow',{g:.6,w:.03})};this.clink=()=>c.call(B)}}
 
  /* ---- the interface ---- */
  after(o,k,fn){const f=o[k];if(typeof f==='function')o[k]=(...a)=>{const was=o.on,q=f.apply(o,a);fn(was,q,...a);return q}}

@@ -64,6 +64,10 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | sword-horn6.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
 | sword-horn7.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
 | sword-horn8.wav | fs_211606, jv_stabslide, jv_swordwood, n_nuts |
+| sword-horn9.wav | fs_211606, fs_473526, fs_880107, jv_swordwood, n_bones |
+| sword-horn10.wav | fs_211606, fs_473526, fs_880107, jv_swordwood, n_bones |
+| sword-horn11.wav | fs_211606, fs_473526, fs_880107, jv_swordwood, n_bones |
+| sword-horn12.wav | fs_211606, fs_473526, fs_880107, jv_swordwood, n_bones |
 | thorn-flesh0.wav | fs_211606, fs_411743, fs_539535, fs_760374, jv_wringwet |
 | thorn-flesh1.wav | fs_211606, fs_539535, fs_737308, fs_841318, jv_wringwet |
 | thorn-flesh2.wav | fs_211606, fs_344404, fs_594781, fs_841318, jv_wringwet |
@@ -222,6 +226,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_411743 | [Knife Stab.wav](https://freesound.org/s/411743/), by neilsher, CC0 |
 | fs_437933 | [G12-01-Alligator Growl.wav](https://freesound.org/s/437933/), by craigsmith, CC0 |
 | fs_439280 | [Angry tiger.wav](https://freesound.org/s/439280/), by schots, CC0 |
+| fs_473526 | [bones.mp3](https://freesound.org/s/473526/), by Kneeling, CC0 |
 | fs_513560 | [Cows lowing and snorting](https://freesound.org/s/513560/), by spurioustransients, CC0 |
 | fs_527844 | [Alligator Growls 02.wav](https://freesound.org/s/527844/), by D.jones, CC0 |
 | fs_539535 | [melon-chop-take1.wav](https://freesound.org/s/539535/), by gagglepod, CC0 |
