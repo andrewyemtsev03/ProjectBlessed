@@ -87,7 +87,8 @@
   "jv_clothes2"
  ],
  "tile/walk": [
-  "fs_530588"
+  "fs_530588",
+  "fs_813622"
  ],
  "tile/run": [
   "fs_530588"
