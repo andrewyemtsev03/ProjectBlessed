@@ -17,7 +17,7 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). |
 | 5, the things: the Hand, cave drops, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the relics; the Beast's deaths, the flyers' low cries | heard ("Footsteps, guns and the held-back sets" below): six sets in the game, the rest partly to be made anew |
 | gun shots | in the game: all kept |
-| footsteps | stone in the game in all three gaits; boards held back until the new run and sprint are heard (below); the other grounds to come |
+| footsteps | stone in the game; slabs passed, paving, boards partly passed, sand to be made again, all held back (below); the other grounds to come |
 
 ## Footsteps, guns and the held-back sets (Astra again, 2027-01-01, after the owner played)
 
@@ -53,17 +53,23 @@ Astra's last verdicts (a new listener judges what comes next):
 | boards run | REDO: hollow hard galloping clacks; wanted: heavy leather boots running on solid supported boards |
 | boards sprint | REDO: the gallop tires at speed; wanted: a shorter, weightier sole contact |
 
-**Stone is in the game** in all three gaits, without the takes named above. The walk has the eight takes she found no fault with (a0 a2 a3 a4 a5, b0 b1 b6) and went down by the same 3 dB as the run, or he would walk louder than he runs. New and old takes are not mixed on one ground: the old ones are louder and have no body. So boards wait (`steps-boards` in `js/unheard.js`) until their run and sprint have passed.
+**Agent 178's verdicts on the second takes** (2027-01-01; take numbers never change, what is out is named in `out` in steps.py):
 
-To be heard next (cut, not in the game):
+| set | verdict |
+|---|---|
+| stone | **IN THE GAME**, whole. Walk: b11 added; a7 a8 b8 b10 b13 out (scrape, wet gulp, loose clatter, watery). That leaves 5 takes for one foot and 4 for the other; run 6 and 5, sprint 6 and 4 |
+| slabs | pass, held until the whole court passes. Out: walk a0 a1 a3 b4, run a5 b2, sprint a3 b4; sprint 1 dB down |
+| paving walk | KEEP without a3 a6 |
+| paving sprint | KEEP without a3 b4 b5, 2 dB down |
+| paving run | REDO, all: "a series of hollow wooden knocks"; wanted: boots running on solid, closely fitted outdoor stone, heel and sole as one short rolling contact |
+| sand | REDO, all three: the boots strike something hard; tails that rattle (walk), rubbery squeaks (run b2 b5), a chirp (sprint b4), clacking, wet crunches. Wanted: continuous heavy boots crossing deep, loose, DRY beach sand, the sole sinking, grains moving through the push-off; not the same separate throw of sand behind every step |
+| boards walk | as passed |
+| boards run | KEEP a0 a3 a4 a5 b0 b1 b3, 2 dB down; a2 b2 b4 out |
+| boards sprint | REDO, all: broad explosive slaps and hard clacks by turns; wanted: one person sprinting in leather boots on thick supported boards, the microphone hearing sole and floor together. Boards wait for it |
 
-| set | takes | from |
-|---|---|---|
-| stone walk, six to add | a7 a8 b8 b10 b11 b13 | the same person and passage; only contacts after which nothing falls or rattles. `wait` in steps.py keeps them out of sounds.json; take them off `wait` and build again |
-| boards run | a0 a2-a5, b0-b4 | another person running (335 ms) on a wooden floor indoors, its tone brought towards the walk that passed, the room behind it let down |
-| boards sprint | a0-a5, b0-b4 | two passages of fast running (310 ms): nine tenths of each contact is over in 43 ms (walk 114 ms), most of it below 300 Hz |
+The quieter paving and slabs are right: the old levels do not come back. All cuts and levels above are in the files. New and old takes are not mixed on one ground.
 
-Clips: `steps-stone-{walk,run,sprint,walk-run-sprint}-new`, `steps-boards-{walk,run,sprint,walk-run-sprint}-new` at the new levels; `steps-stone-walk-added-takes`, `steps-boards-run-takes`, `steps-boards-sprint-takes`: each take by itself, 0.9 s apart, in the order a0 b0 a1 b1 .. (the run has no a1, no b5; stone in the order of the table).
+WHERE STONE IS HEARD: on the stone of the shrine's alcove by the fire and on the gallery's stone end. The choir is shallow water, the tombs `tile`, the glassworks `brick`, the courts sand, paving and slab. Clip for a shortcut: `steps-tombs-on-stone-set-{old,new}`, the passed stone set in the tombs in the place of `step_tile`; not in the game.
 
 Steps: `tools/vista/sound/steps/steps.py` -> `snd/steps/<ground>/<gait>-<a|b><n>.mp3`; a and b are his two feet, as they followed each other in the recording. Guns: `tools/vista/sound/guns/guns.py` -> `snd/fight/weapon/`. Recordings and their authors: `snd/steps/README.md`, `snd/fight/weapon/GUNS.md`.
 
@@ -86,7 +92,7 @@ Clips: `steps-{stone,boards}-{walk,run,sprint}-{old,new}`, `steps-*-walk-run-spr
 
 Agent 178 ranked the ten weakest things a player often hears (2027-01-01): 1 sand (`step_drift`: brushed air, padded knocks), 2 paving and slabs (crackles like debris; hollow), 3 snow and deep snow (puffs of air, loose rattling), 4 wet stone (hollow, a squeak that comes back), then 5 `fight/wound0-1`, `more/wound0-2` (tearing; flat slap), 6 `shore/runner-step0-5` (wooden tapping), 7 `more/ui_look0-5` (electronic ticks), 8 `more/burn0-3` (clap and scatter), 9 `shore/runner-click0-2` (bubbling trill), 10 `hand/handslosh0-2` (hollow groan).
 
-The desert court, cut and **held back** (`steps-sand`, `steps-paving`, `steps-slab`); nobody has listened yet. The three lie side by side on one floor, so they should go in together. Sand is also the beach's.
+The desert court, **held back** (`steps-sand`, `steps-paving`, `steps-slab`); the verdicts stand in the table above. The three lie side by side on one floor, so they should go in together. Sand is also the beach's.
 
 | set | takes | from |
 |---|---|---|
