@@ -51,7 +51,7 @@ export class Mind extends Foe{
  // he is one piece of oak: a stroke that goes through more of him is still one stroke
  met(b){const s=this.stroke;if(s&&b.strike&&s.of===b.strike&&this.clock-s.t<.5)return;this.stroke={of:b.strike,t:this.clock};this.weight=b.weight??1;this.suffer(b)}
  suffer(b){const q=.45+.55*(b.weight??1),[x,z]=b.way;this.hurt(b.dmg,x*q,z*q);this.cut(V(b.p[0],this.pos.y+this.mid(),b.p[2]),b.way,b.crit,b.strike?.dir??1)}
- hurt(dmg,x,z){const f=this.f;if(f.dead)return;const w=this.weight??1;this.weight=1;if(this.iced)this.woke=true;else this.body.flinch(x,z,1);this.m.hurt(dmg,x,z,!!this.iced,w)}
+ hurt(dmg,x,z){const f=this.f;if(f.dead)return;const w=this.weight??1;this.weight=1;if(this.iced)this.woke=true;else this.body.flinch(x,z,cl(w,.4,2.6)**.7)/* a dagger hardly, a hammer to the hinges; a sword as ever */;this.m.hurt(dmg,x,z,!!this.iced,w)}
  afire(dmg,id='enemy'){const b=this.burnt;/* fire on two parts of him burns him once */if(b&&b.id!==id&&this.clock-b.t<1.1)return;this.burnt={id,t:this.clock};this.m.burn(dmg)}
  thrown({k}){if(!this.iced)this.m.shaken(k)}
  // the hero turned his blow aside: that breaks his grip as well, if it is not firm yet
