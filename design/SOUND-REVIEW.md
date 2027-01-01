@@ -327,11 +327,47 @@ The "takes" clips go a0 b0 a1 b1 and so on, without the numbers that are out. Se
 
 *Her verdict and the revision* (2027-01-02; held until she has heard the run meet the sprint): KEEP walk a0 a1 b0 b1, run a0 b0 a1 b1. Done: walk a2 3 dB less from .10 s on; run a2 the second knock 2 dB further below its landing than it was, measured after the brightening; above 600 Hz the whole walk is 2 dB and the whole run 4 dB brighter, each take as loud as before; the sprint is the same file to the byte. Two contacts in reserve on the b foot of the walk, b2 and b3, from `tile-3` 04 (`fs_813622`) at 1.12 and 3.46 s: brought to the tone of the walk, what follows the landing raised by 4 dB because that slab is drier than the tiles, and in b2 one tap at .09 s taken down by 8 dB above 800 Hz. Clips as before; the order in `steps-tile-walk-takes` is a0 b0 a1 b1 a2 b2 b3, in `steps-tile-run-takes` a0 b0 a1 b1 a2.
 
+**The tile is in the game** (the listener, 2027-01-02): walk a0 b0 a1 b1 a2 b2 b3 and run a0 b0 a1 b1 a2 KEEP, unchanged; the sprint as it was. The tombs' tiles have all three gaits; the borrowed stone is gone from there.
+
 **Sand**: none of `sand-2`; 09 at 0-5.5 and 15.5-19 and 05 at 10-17 are references only. Wanted: substantial leather hiking boots on a sheltered inland dune, 10 to 15 cm of loose dry sand, the microphone 30 to 50 cm beside the track, low, out of the wind; real walk, jog and sprint; a muffled landing that deepens under the weight, then a short push of grains. The owner is asked how to go on; no searching until then.
 
 ### The twin blades
 
-Nothing of their own yet: every sound is borrowed from Thorn-iron. **To choose from** (2027-01-02): 86 uncut passages in ten folders, `twin-pass`, `twin-wheel`, `twin-air`, `twin-start`, `twin-runout` (both blades), `twin-stone-in`, `twin-stone-torn`, `twin-drag` (Ruinwheel), `twin-thrust`, `twin-body` (Vesper Halo), in [SOUND-SOURCES.md](SOUND-SOURCES.md). Names, moments and how they are switched in: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md).
+In the game every sound is still borrowed from Thorn-iron; their own are cut and held (next section). **Chosen from** (2027-01-02): 86 uncut passages in ten folders, `twin-pass`, `twin-wheel`, `twin-air`, `twin-start`, `twin-runout` (both blades), `twin-stone-in`, `twin-stone-torn`, `twin-drag` (Ruinwheel), `twin-thrust`, `twin-body` (Vesper Halo), in [SOUND-SOURCES.md](SOUND-SOURCES.md). Names, moments and how they are switched in: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md).
+
+### The hogs, the green region, the glade's fall, the twin blades (2027-01-02)
+
+The listener chose from the source folders; these are her picks (seconds in the candidate files) and what was cut from them. **All of it is held** (`js/unheard.js`: `hogs`, `steps-litter`, `steps-mud`, `green-beds`, `glade-fall`, `twins`) until she has heard it. Cutters: `tools/vista/sound/green/`; authors: `CREDITS.md` there. Clips in the media folder: `green1-` hogs, `green2-` region, `green3-` fall, `green4-` twins; `..-takes` alone and in the order of their numbers, the others as the page plays them.
+
+| sound | her picks | made |
+|---|---|---|
+| hog, feeding | `hog-feeding` 01 40.2-47.5; 09 .4-2.1, 3.2-6.5, 11.4-15.7. More rooting and breathing than grunting | `hog-breath` 9 (4-8 breath alone), `hog-grunt` 9; of what a feeding hog does two thirds are breath |
+| hog, THE WARNING | `hog-snort` 07 .02-.40, fading before the throat; 04 .35-.7 very low under it | `hog-snort` 3: the same first .2 s in all, the warthog 15 dB under it |
+| hog, squeal | `hog-squeal` 08 .8-1.35, 2.8-3.5, cut off before it climbs; reserve 05 .08-.6 | `hog-squeal` 7 (6 is the reserve), `hog-die` 3 (slowed, breath behind it) |
+| hooves | stone: `hog-hooves-stone` 02 4.7-8.1, 10.3-12.8, reserve 01. Mud: `hog-hooves-mud` 02 34-39, 43-47 over 04 7.2-11.5 | `hog-stone` 9, `hog-mud` 8, single contacts. In the gallop they fall unevenly and some are left out, so that no horse is heard |
+| scrape, skid | mud 02 40-41.5, one backward movement | `hog-scrape` 3, `hog-skid` 2 (mud), `hog-brake` 2 (stone) |
+| collision | `hog-collide` 01 0-.35; 05 2.5-3.2, 8.4-9.2 within 30 ms; reserve 06 | `hog-clash` 3, `hog-crash` 2 (into stone); the low weight under them is the reserve 06, without its loose material, `hog-fall` 3, `hog-dazed` 3 |
+| the beds | air 01; insects 03; ferns 02, 01; stream 01; above the sea 03; beach 04; shallows `wet-water` 02 | eight loops of 22 to 38 s, both sides different |
+| the works | rope 07; chisel 02, the dullest, iron tail -4 dB, never the recorded rhythm | `rope` 9, 6 to 20 s apart; `chisel` 7, one to five uneven blows, then 10 to 30 s nothing |
+| wet ground | `wet-clicking` 01 20-32, never a loop, stops with him | `click` 12, `handful` 12 (.12 to .46 s), `lap` 5 |
+| calls (the island only) | `green-calls` 06, 08, very distant | `call` 4, no top, a dull echo |
+| wet leaves | `green-litter-steps` 04 | `steps/litter`: walk 6+4, run 5+4, sprint 5+4 |
+| mud | `green-mud-steps` 02 | `steps/mud`: walk 7+7, run 6+6, sprint 6+6 |
+| the fall | `glade-fall` 06 4-26; about 12 dB less at 30 m, room for warnings; reserve 03 | one loop of 36 s, -4 dB round 2 kHz; 12 dB less at 30 m, darker with every metre, gone at 64 m |
+| twins, the spin | `twin-pass` 12, all eight; nothing continuous | `pass` 8, shuffled, every one once before one comes back; `start` 2, `last` 3, `boot` 2; `flesh` 8 wet slides; `fire` 9, with one pass in three to five |
+| twins, the cloth | `twin-air` 03, 15-18 dB under, drop it if it fills the gaps | `cloth` 6, 16.5 dB under. `CLOTH=false` in `js/unique/twinblade-snd.js` takes it out |
+| twins, in the ground | `twin-stone-in` 06 over 07; `twin-stone-torn` 01 over 02; `twin-drag` 07 stone, 09 earth | `in` 3, `grind` 2, `torn` 3, `drag` 4, `soil` 4 |
+| twins, the lance | `twin-thrust` 01; `twin-body` 01, 05 | `thrust` 3, `body` 4 |
+
+Most uncertain by her own word: the sprint on wet leaves, the sprint in mud, the hogs' hooves in mud, the cloth layer. Reserves not cut: `hog-hooves-stone` 01, `green-insects` 01, `green-sea-beach` 01, `green-litter-steps` 07, `green-mud-steps` 03, `glade-fall` 03.
+
+### The Haulers and the Barn hogs
+
+**To choose from** (2027-01-02, nobody has heard them): 61 uncut passages in ten folders, `hauler-breath`, `hauler-rope-tight`, `hauler-cord-on-stone`, `hauler-stamp`, `hauler-steps`, `hauler-rope-cut`, `hauler-fall`, `hauler-shoulder`, `hauler-leaves` and `barn-hog`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). The Haulers keep their borrowed sounds until then. The Barn hog uses the Tusk hog's own sounds 1.18 times as fast, held with them (`hogs`): clip `barn-hogs-from-the-tusk-hogs`; the question is whether that is enough.
+
+### The Rope men
+
+**To choose from** (2027-01-02, nobody has heard them): 44 uncut passages in seven folders, `rope-sling`, `rope-stone-hit`, `rope-hook-drag`, `rope-cord-tight`, `rope-shove`, `rope-steps`, `rope-man-falls`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). They keep their borrowed sounds until then. Some recordings lie in a Hauler's folder as well: what one of them gets, the other does not.
 
 ### The held-back sets
 
