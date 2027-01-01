@@ -27,7 +27,7 @@ const EDGE=[[-.128,1.389],[.128,1.389],[-.243,1.228],[-.17,1.297],[.216,1.228],[
 
 /* ---- surfaces ---- */
 const SNOW={wood:.34,iron:.22,tyre:.10,cleat:0,man:.42};
-async function vista(ctx){const mod=await import('./material.js');return(m,kind,o={})=>{const n=m.name.replace('wheel_',''),s=mod.fromGLTF(m,{ground:false,glaze:.15,dynamic:true,foliage:0,shelter:ctx.snow!==undefined?1:.8,...({wood:{porous:.5,film:.35,vary:.2,vertexColors:true},iron:{porous:0,film:.25,vary:.15,vertexColors:true},tyre:{porous:0,film:.18,vary:.12,vertexColors:true},cleat:{porous:0,film:0,vary:.05,vertexColors:true},man:{doubleSided:true,porous:.35,film:.45,vary:.10}}[n]),snow:SNOW[n]*(ctx.snow??1),...(kind==='live'?{own:true}:{})});if(o.instanced)s.defines.USE_INSTANCING='';return s}}
+async function vista(ctx){const mod=await import('./material.js'),/* and seen where nothing shines on him */lit=ctx.lit=await import('../gpu/foes/wheel-lit.js').catch(()=>null);return(m,kind,o={})=>{const n=m.name.replace('wheel_',''),s=mod.fromGLTF(m,{ground:false,glaze:.15,dynamic:true,foliage:0,shelter:ctx.snow!==undefined?1:.8,...({wood:{porous:.5,film:.35,vary:.2,vertexColors:true},iron:{porous:0,film:.25,vary:.15,vertexColors:true},tyre:{porous:0,film:.18,vary:.12,vertexColors:true},cleat:{porous:0,film:0,vary:.05,vertexColors:true},man:{doubleSided:true,porous:.35,film:.45,vary:.10}}[n]),snow:SNOW[n]*(ctx.snow??1),...(kind==='live'?{own:true}:{})});if(o.instanced)s.defines.USE_INSTANCING='';return lit?lit.dress(s,n):s}}
 const plain=()=>m=>{m=m.clone();for(const k of ['map','normalMap','roughnessMap','emissiveMap'])if(m[k])m[k].anisotropy=16;return m};
 // the two things that are ever done to a surface, for a material of the Vista or of three.js
 const shine=(m,r,g,b)=>{const u=m.uniforms?.uEmit;if(u)u.value.set(r,g,b);else if(m.emissive){m.emissive.setRGB(r,g,b);m.emissiveIntensity=1}},cutoff=(m,a)=>{const u=m.uniforms?.uAlpha;if(u)u.value=a;else m.alphaTest=a};
@@ -38,7 +38,7 @@ async function load(ctx){if(ctx.gltf)return ctx.gltf;const url=ctx.url||new URL(
 export async function createBrokenWheel(ctx={},{size,look,tone,mirror}={}){if(size)return(await import('./brokenwheel-small.js')).createSmallWheel(ctx,{size,look,tone,mirror});const g=await load(ctx),J=g.parser.json,spare={};await Promise.all(J.meshes.map(async(m,i)=>{if(/^chain_link|_shadow$/.test(m.name)){let o=await g.parser.getDependency('mesh',i);o.traverse?.(x=>{if(x.isMesh)o=x});spare[m.name]=o}}));return new BrokenWheel(g,spare,ctx.material||(ctx.assets?await vista(ctx):plain()),ctx)}
 
 export class BrokenWheel{
- constructor(g,spare,make,ctx){if(!g)return;/* the small ones are put together differently */this.info=(()=>{let k;g.scene.traverse(n=>{k??=n.userData?.brokenwheel});return k})();const K=this.info;this.ground=ctx.ground||null;this.radius=K.radius;this.height=K.height;this.turnR=K.way/TAU;this.stats=WHEEL;
+ constructor(g,spare,make,ctx){if(!g)return;/* the small ones are put together differently */this.info=(()=>{let k;g.scene.traverse(n=>{k??=n.userData?.brokenwheel});return k})();const K=this.info;this.ground=ctx.ground||null;this.lit=ctx.lit;this.radius=K.radius;this.height=K.height;this.turnR=K.way/TAU;this.stats=WHEEL;
   // root: where he stands. tip: leans and falls. rim: the wheel, turning
   this.root=new THREE.Group();this.root.name='brokenwheel';this.tip=new THREE.Group();this.tip.matrixAutoUpdate=false;this.rim=new THREE.Group();this.rim.name='rim';this.root.add(this.tip);this.tip.add(this.rim);this.weight=new Weight(BIG);
   const src={};g.scene.traverse(m=>{if(m.isMesh)src[m.name]=m});const live=src.man_live,sk=live.skeleton;
@@ -152,7 +152,7 @@ export class BrokenWheel{
  // hero {x,y,z}, given by the fight: whom he looks at. Where that one's eyes are from his, in the space of the wheel
  sees(e){const b=this.b.Neck;return(this.eye??=V()).set(e.x,(e.y||0)+1.5,e.z).sub(v[6].setFromMatrixPosition(b.matrixWorld)).applyQuaternion(q[0].setFromRotationMatrix(m0.extractRotation(this.rim.matrixWorld)).invert())}
  // the iron: bright while he grinds, then cooling from the edges in; and what it throws on the ground. Turning to ash the same pictures glow where he will go next
- glow(dt){const h=this.heat,e=Math.max(h,this.ember*.8),fl=1+.05*Math.sin(this.clock*23)+.03*Math.sin(this.clock*51),g=this.gone,burn=g>0?1.6*ease(g/.10)*Math.min(24,(1-g*.92)**-4)*(1-ease((g-.55)/.45)):0,I=4.2*e**1.7*fl,S=this.skins,all=(n,r,a,b)=>{for(const m of S[n]||[])shine(m,r,a,b)},hot=k=>[k,k*(.24+.26*e),k*.22*e*e];
+ glow(dt){this.lit?.tune();const h=this.heat,e=Math.max(h,this.ember*.8),fl=1+.05*Math.sin(this.clock*23)+.03*Math.sin(this.clock*51),g=this.gone,burn=g>0?1.6*ease(g/.10)*Math.min(24,(1-g*.92)**-4)*(1-ease((g-.55)/.45)):0,I=4.2*e**1.7*fl,S=this.skins,all=(n,r,a,b)=>{for(const m of S[n]||[])shine(m,r,a,b)},hot=k=>[k,k*(.24+.26*e),k*.22*e*e];
   const c=hot(I*(1-g)+burn*2),y=hot(I*.62*(1-g)+burn);all('cleat',...c);all('tyre',...y);all('wood',burn,burn*.62,burn*.36);all('iron',burn,burn*.8,burn*.5);all('man',burn,burn*.8,burn*.5);
   // no snow stays on what turns or glows
   const still=Math.abs(this.sp)<.2&&Math.abs(this.jar)<.3?1:0;this.calm+=(still?dt/9:-dt*2.5);this.calm=cl(this.calm);for(const [m,k] of this.base)m.uniforms.uSnowK.value=k*this.calm*(1-Math.min(1,e*1.2)*.8);
