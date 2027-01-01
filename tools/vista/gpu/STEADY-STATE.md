@@ -259,7 +259,7 @@ The Lady, 900 pictures of one seeded fight, sum of all passes, old against new f
 
 So the Lady gains 6 to 7 pictures a second; the toll and the Door gain nothing one could measure. The same seeded fight picture for picture, the smaller of two times of each: Lady 12.28 > 11.29 ms from the first to the last pass, toll 11.16 > 10.96, Door 13.82 > 14.04 (no difference).
 
-**Made after that.** The Door's floor fire (door-floor.wgsl) is added to what shines there (gfx.js: `blend` may be a list, one for each target, and `'lay'`) instead of reading a copy of it: one full-screen copy less, 12.27 > 12.15 ms, at most 1 of 255 steps different in seven stills.
+**Not proven, left out.** The Door's floor fire (door-floor.wgsl) added to what shines there by blending instead of reading a full-screen copy of it: same picture (1 of 255 steps at most, seven stills), 12.27 > 12.15 ms in one run only, which is no more than the noise between runs.
 
 **Tried, not kept.** Restoring single tiles of a map instead of copying whole ones: same pictures, but what the copy no longer takes (.12) the drawing takes (.10). Asking less of the Door's flame and smoke where they end up empty: same picture, flames .07 slower. Heaps of 300 or 120 triangles instead of 900 for the stone of moving lamps: .03 and .04 less in the maps, nothing in the whole.
 

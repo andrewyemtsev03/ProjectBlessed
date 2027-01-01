@@ -5,6 +5,7 @@
 @bind var tD:texture_depth_2d;
 @bind var c0:texture_2d<f32>;
 @bind var c1:texture_2d<f32>;
+@bind var c3:texture_2d<f32>;/* what shines there by itself */
 @bind var tH:texture_2d<f32>;
 @bindU var tB:texture_2d<f32>;/* which brick lies here, 0 none */
 @bind var<storage,read> BR:array<vec4f>;/* two for each: its middle x,z, cos and sin of its long side | half its length, half its width, chance, its top */
@@ -23,7 +24,7 @@ fn rimAt(b:Bk,mc:f32)->f32{let n=noise(b.c*.21+.4);let m=noise(b.c*.74);let wide
 @fragment fn fs(@builtin(position) q:vec4f)->DoG{let px=vec2i(q.xy);let d=textureLoad(tD,px,0);if(d>=1.){discard;}let P=worldAt((vec2f(px)+.5)/F.uRes,d);let h=P.y-M.m.w;if(abs(h)>.17){discard;}let x=P.xz;let uv=(x-M.m.xy)*M.m.z;if(any(uv<vec2f(0.))||any(uv>=vec2f(1.))){discard;}
  let him=length(x-F.uSubj.xz);let fl=smoothstep(.17,.11,abs(h))*select(1.,smoothstep(.05,.025,h),him<.62);let v=textureSampleLevel(tH,sCla,uv,0.);
  var near=-9.;let n=i32(M.n.x);var Z:array<vec3f,24>;for(var i=0;i<n;i++){let z=d_shape(i,x);Z[i]=z;near=max(near,z.x);}if((dot(v,vec4f(1.))<.01&&near<-.42)||fl<=0.){discard;}
- let a0=textureLoad(c0,px,0);let a1=textureLoad(c1,px,0);var N=octD(a1.xy);if(N.y<.3){discard;}var al=a0.rgb*a0.rgb;var ro=a1.z;var me=a0.a;var em=vec3f(0.);/* laid over what shines there by itself */let n1=noise(x*.19);let n2=noise(x*.77+.3);let n3=noise(x*2.7);let t=M.a.x;
+ let a0=textureLoad(c0,px,0);let a1=textureLoad(c1,px,0);var N=octD(a1.xy);if(N.y<.3){discard;}var al=a0.rgb*a0.rgb;var ro=a1.z;var me=a0.a;var em=textureLoad(c3,px,0).rgb;let n1=noise(x*.19);let n2=noise(x*.77+.3);let n3=noise(x*2.7);let t=M.a.x;
  /* the joints of this very floor: darker than what lies round them, a brick's width away */let foot=length(P-F.uCam)*2./(F.uP[1].y*F.uRes.y);let e=max(1.,.034/foot);let l0=luma(a0.rgb);let e1=i32(e);let e2=i32(e*2.);let mean=(lumAt(px+vec2i(e1,0))+lumAt(px-vec2i(e1,0))+lumAt(px+vec2i(0,e1))+lumAt(px-vec2i(0,e1))+lumAt(px+vec2i(e2,e1))+lumAt(px-vec2i(e2,e1)))/6.;let joint=smoothstep(.02,.24,(mean-l0)/max(mean,.02));
  // ---- burnt, broken, dry
  let wet=1.-v.w;ro=mix(ro,max(ro,.86),v.w*.9);let soot=v.x*(.55+.6*n2.g)*smoothstep(.0,.35,v.x+.5*(n3.r-.5));al*=1.-.86*sat(soot);
@@ -73,4 +74,4 @@ fn rimAt(b:Bk,mc:f32)->f32{let n=noise(b.c*.21+.4);let m=noise(b.c*.74);let wide
   em+=d_heat(min(fire,.80))*gap*min(fire,1.)*(1.-hole)*1.15*beat;
   /* and on the bricks beside: stronger on the side that is turned to it */em+=al*vec3f(1.,.32,.075)*glow*(1.-hole)*(3.2*exp(-max(b.d,0.)*26.)+.9*sat(.5+dot(r2,q2)*22.))*beat;
   ro=mix(ro,.12,sat(glass)*.6);em+=add*(1.-hole*.7);}
- let V=normalize(F.uCam-P);if(dot(N,V)<.03){N=normalize(N+V*(.03-dot(N,V)));}return DoG(vec4f(sqrt(clamp(al,vec3f(0.),vec3f(1.))),me),vec4f(octE(N),ro,a1.w),vec4f(em,0.));}
+ let V=normalize(F.uCam-P);if(dot(N,V)<.03){N=normalize(N+V*(.03-dot(N,V)));}return DoG(vec4f(sqrt(clamp(al,vec3f(0.),vec3f(1.))),me),vec4f(octE(N),ro,a1.w),vec4f(em,textureLoad(c3,px,0).a));}
