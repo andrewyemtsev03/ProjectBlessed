@@ -78,7 +78,7 @@ export class Mind extends Foe{
   if(this.mode==='sleep'){if(!F.fallen&&this.live.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<W.wake))this.wake()}
   else if(this.mode==='hunt'){this.leave(dt);if(this.mode==='hunt'&&!F.fallen)this.hunt(dt)}
   for(const q of this.all)if(q.mend)this.mends(q,dt);for(const q of this.live)if(!q.iced)this.brain(q,dt);for(const q of this.all)if(q.broke){if((q.broke.t+=raw)>=q.broke.hold&&q.gone<1){q.gone=1;q.b.root.visible=false}}else if(!q.iced)this.flies(q,dt);this.meet(dt);
-  for(const q of this.all)if(!q.iced&&!q.broke&&(!q.b.asleep||q.b.gone>0))q.b.update(dt,{wind:this.world.wind});for(const q of this.live)q.at=q.b.stance();this.body2(dt);this.stands(dt);this.sum(dt);this.rolls()}
+  for(const q of this.all)if(!q.iced&&!q.broke&&(!q.b.asleep||q.b.gone>0)){q.b.hero=q.bed||F.fallen?null:this.pos;q.b.update(dt,{wind:this.world.wind})}for(const q of this.live)q.at=q.b.stance();this.body2(dt);this.stands(dt);this.sum(dt);this.rolls()}
  sum(){const f=this.f;let hp=0,b=null,D=1e9;for(const q of this.live){hp+=q.hp;const d=Math.hypot(q.x-this.pos.x,q.z-this.pos.z);if(d<D){D=d;b=q}}f.hp=hp;if(b){f.x=b.x;f.y=b.y;f.z=b.z;f.r=b.r}this.write()}
  // one loop for all that roll: the one that is loudest where he stands
  rolls(){let at=null,v=0,most=0;for(const q of this.live)if(!q.bed&&!q.b.fell){const k=q.v/(1+(this.dist(q)/9)**1.8);if(k>most){most=k;v=q.v;at=[q.x,q.z]}}this.snd.hum?.(v*1.3,at)}

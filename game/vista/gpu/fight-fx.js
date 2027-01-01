@@ -48,7 +48,7 @@ class Show extends O.FX{
   /* what the original sets up for WebGL ends in things nobody draws */world=Object.create(w,{weather:{value:{scene:none,u:{uOut:{value:null}}}},flame:{value:none}});super(Object.create(f,{V:{value:{world,pipe:{G:{},t:{},p:{haze:{to(){}}},mark(){}},rig:f.V.rig,ear:f.V.ear}}}),stage);
   this.f=f;this.world=w;for(const l of w.lamps)if(l.fight==='foe'&&MIST[stage.who])l.mist=MIST[stage.who];this.pipe=pipe;this.g=new Grains(w);w.foe=stage.enemy.root;w.fx=this;w.frost?.follow(f);this.ef=new Float32Array(64*2*8);this.edge.arc=null;/* weapons.json: glow.arc, set by whoever swings (weapons-fight.js) */this.pair=new Pairs(this);this.hits=new Hits(w);this.maps()}
  // js/weapons-plain.js asks: is there a picture for the moves of both his hands? Then it makes only their sounds
- pairs(A){if(A.F!==this.f)return false;this.pair.listen(A);this.hits.listen(A);this.world.stomp?.listen(A);this.world.ember?.listen(A,this);return true}
+ pairs(A){if(A.F!==this.f)return false;this.pair.listen(A);this.hits.listen(A,stage);this.world.stomp?.listen(A);this.world.ember?.listen(A,this);return true}
  // js/weapons-plain.js asks: is there a picture for the Ember step? (gpu/ember-step.js, which listens by itself)
  steps(){}
  // js/weapons-skills.js: the rules of the relic whose hands come out of the ground (js/relic-hand.js)

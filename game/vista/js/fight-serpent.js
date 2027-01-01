@@ -4,7 +4,7 @@
 // Run far enough and she lets him go, goes home and sleeps, and is whole again. As long as he stays she never heals.
 // Mind: rules. cast: her body. Her voice is js/serpent-sound.js; where fog, fire and steam are is js/serpent-air.js, and it is drawn from the same numbers. The interface is fight-foe.js. No shader and nothing of a renderer in here.
 // For the weapons she is three: 'ice' and 'fire', the heads with the neck behind them, and 'body'. A bite can be parried, and the head whose bite it was lies there for the longer; nothing else of hers can.
-import {stompFall} from './serpent-stomp.js';
+import {into,FLESH,HIDE,OUT} from './blade-snd.js';import {stompFall} from './serpent-stomp.js';
 import {serpentVictory} from './serpent-victory.js';
 import {BIG} from './camera.js';import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {hear} from './serpent-sound.js';import {CELL,N as CELLS,airOf} from './serpent-air.js';import {Vector3} from 'three';import {createSerpent,MOVES} from './serpent.js';import {Hunt} from './serpent-hunt.js';import {SerpentGrips} from './serpent-grips.js';
 import {elements,clear,touch,weather,signs,slowSwing} from './serpent-elements.js';
@@ -41,7 +41,7 @@ export async function cast({ctx,place}){const s=stage.enemy=await createSerpent(
 export const enter=w=>stage.enemy.enter(w);
 
 export class Mind extends Foe{
- constructor(F){super(F);const s=this.s=this.body;this.max=W.hp.ice+W.hp.fire;this.words={dead:['She coils up again','Every soul comes back']};this.ground=airOf(s);this.ground.onEvent(e=>{if(e.name==='steam_bursts')this.note('steam',{x:+e.x.toFixed(1),z:+e.z.toFixed(1)})});this.voice=hear(s,F.V.ear,{out:()=>F.snd.out});this.run=F.rule.SPEED;this.next=[];this.lampUp=[0,0];this.hunt=new Hunt(s,{far:W.far});s.onEvent(e=>this.heard(e));this.bars()}
+ constructor(F){super(F);this.blades={...FLESH,...HIDE,...OUT};const s=this.s=this.body;this.max=W.hp.ice+W.hp.fire;this.words={dead:['She coils up again','Every soul comes back']};this.ground=airOf(s);this.ground.onEvent(e=>{if(e.name==='steam_bursts')this.note('steam',{x:+e.x.toFixed(1),z:+e.z.toFixed(1)})});this.voice=hear(s,F.V.ear,{out:()=>F.snd.out});this.run=F.rule.SPEED;this.next=[];this.lampUp=[0,0];this.hunt=new Hunt(s,{far:W.far});s.onEvent(e=>this.heard(e));this.bars()}
  reset(){this.victory?.remove();this.victory=null;this.landing=null;this.told.over=0;
   const s=this.s;this.out=null;this.mire=0;this.knot=false;this.due=false;this.firm=[0,0];s.sleep();this.ground.clear();(this.lit??=new Uint8Array(CELLS*CELLS)).fill(0);this.turned=[0,0];this.lay=[0,0];this.bow=[0,0];this.turnOff=[0,0];this.shade=[0,0];this.stay=[0,0];this.flip=[1,1];this.sink=[false,false];this.side=[0,0];this.cry=null;this.climb=false;this.push=0;this.up=null;this.lean=0;this.fist=-9;this.shed=false;this.leave=0;this.rests=0;this.let=false;this.seen=new Set();this.through=new Set();this.used={};this.did='';this.phase=1;this.shown2=new Set();this.wait=0;this.calm=false;this.chill=0;this.hop=0;this.tick={breath:0,ground:0,frost:0};this.lost=null;this.fresh=true;this.white=0;this.life={ice:{hp:W.hp.ice},fire:{hp:W.hp.fire}};this.F.rule.SPEED=this.run;
   this.F.f={x:0,y:0,z:5,face:0,hp:this.max,state:'sleep',st:0,dead:false,r:.8,hide:.9,head:null,part:'body',near:9};this.F.world.own?.lanes?.clear();clear(this);this.aim()}
@@ -256,7 +256,7 @@ export class Mind extends Foe{
   if(s.shiver>.3){const X=this.fx.cam;X.shake=Math.max(X.shake,.34*s.shiver*this.near(s.near(p.x,p.z).x,s.near(p.x,p.z).z,16))}}
  // steel on scales. Ice chips off the one, cinders off the other; on a head that lies there it goes in
  cut(p,o,crit,D){void D;{/* for whoever draws what flies off her, and for her voice */const q=this.s.near(p.x,p.z),open=this.f.part==='open';this.s.tell('struck',null,{x:p.x,y:p.y,z:p.z,k:this.f.part==='body'?q.k:this.f.head.e?1:0,nx:q.nx,nz:q.nz,power:crit?1.4:open?1:.5,open})}const f=this.f,X=this.fx,g=X.g,e=f.head.e,soft=f.part==='open',l=Math.hypot(...o)||1,x=o[0]/l,z=o[1]/l;X.spark=soft?(crit?1.3:.9):.45;stage.hitAt.position.set(p.x+(this.pos.x-p.x)*.35,p.y+.3,p.z+(this.pos.z-p.z)*.35);for(let i=0;i<(soft?44:18);i++){const v=1+R()*5;g.bit(p.x+pn()*.15,p.y+pn()*.2,p.z+pn()*.15,x*v+pn()*1.6,.6+R()*3.4,z*v+pn()*1.6,.5+R()*.8,.006+R()*.009,e?(i%3?2:1):.1,e?1:1.8)}if(soft)for(let i=0;i<7;i++)g.puff(p.x+pn()*.1,p.y+pn()*.1,p.z+pn()*.1,x*1.4+pn()*.5,.4+R()*.6,z*1.4+pn()*.5,.6+R()*.5,.14+R()*.16,.34,e?1:.1);
-  X.cam.shake=Math.max(X.cam.shake,crit?.6:soft?.46:.2);X.cam.fv-=crit?16:soft?11:4;const at=[f.x,f.z];if(crit)this.snd.play('crit',{at,w:.12,far:14})}
+  X.cam.shake=Math.max(X.cam.shake,crit?.6:soft?.46:.2);X.cam.fv-=crit?16:soft?11:4;const at=[f.x,f.z];into(this.snd,[p.x,p.z],soft?'flesh':'hide',{g:.65});if(crit)this.snd.play('crit',{at,w:.12,far:14})}
  heard(e){if(!this.f)return;const n=e.name,at=e.x===undefined?[this.pos.x,this.pos.z]:[e.x,e.z],X=this.fx,k=this.near(...at);
   if(n==='falls'){for(const p of e.line)this.dust(p.x,p.z,Math.ceil(10*e.strength),1.45,3.4*e.strength);X.cam.shake=Math.max(X.cam.shake,1.15*e.strength*k)}
   if(n==='ground_hit'){this.dust(e.x2===undefined?e.x:(e.x+e.x2)/2,e.z2===undefined?e.z:(e.z+e.z2)/2,Math.round(18*e.strength),e.r,3);X.cam.shake=Math.max(X.cam.shake,1.1*e.strength*k);X.jolt(0,1,12*e.strength*k)}

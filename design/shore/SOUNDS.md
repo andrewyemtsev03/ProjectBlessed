@@ -1,6 +1,6 @@
 # The sounds of the Lost Shore: the dinosaurs, and the place
 
-The place's own sounds are attached by `js/more-snd.js` once its line stands in `gpu-fight.html` ([../SOUND-AUDIT.md](../SOUND-AUDIT.md), lines 1 and 2). Do not attach them a second time. How far river, jungle, cave and rocks are it asks the place itself (`place.heard`, `js/shore-heard.js`), and the waves that are drawn are told to it from there. What each weapon sounds like in hide and on horn: `tools/vista/shore-snd/arms.py`.
+The place's own sounds are attached by `js/more-snd.js` once its line stands in `gpu-fight.html` ([../SOUND-AUDIT.md](../SOUND-AUDIT.md), lines 1 and 2). Do not attach them a second time. How far river, jungle, cave and rocks are it asks the place itself (`place.heard`, `js/shore-heard.js`), and the waves that are drawn are told to it from there. What a blade does in a body, for the whole game: `js/blade-snd.js` (below, "Blades").
 
 Carrion runner (`runner-…`), Surf stalker (`surf-…`), Cliff flyer (`flyer-…`): 78 files, 28 sounds. The two that stand alone, the Club-tail (`club-…`) and the Tyrant (`tyrant-…`): 119 files, 53 sounds. After the lists in `DINOSAURS.md` 3 to 7. **Measured, not listened to.** Nobody has heard any of them yet; the owner's ear decides.
 
@@ -128,6 +128,19 @@ From the Tyrant's clips seven words are wanted, `onEvent(word,{x,z,v})`: `foot_d
 **One throat.** Breath gives way to effort, effort to pain, pain to the roar, all to death, never the other way round. A warning falls silent when its blow is off, and everything when it is frozen. For the two great beasts the voice before is gone in 25 ms, whoever asks (`hush()` in `great-snd.js`); a breath never silences a warning.
 
 **Under the limiter.** The desk begins to press at -6 dB. Every footfall file stays below -6.9 dBFS and every voice below -6.4; while there is a voice the feet step back (to a third under breath, to a seventh or a tenth under effort, pain and roar). Whichever foot and voice meet, they come to **-6.1 dB at most** at the desk (by arithmetic, right beside him, with the desk's own chance variation). In whole fights played through the real rules it was -6.9 dB. The great blows (hammer, stamp, jaws, falls: up to -1.4 dBFS) do go into the limiter, as those of the other fights do: with everything on top of each other up to +3.4 dB before it.
+
+## Blades
+
+`js/blade-snd.js`, files `snd/fight/shore/<weapon>-<what>N.wav`, seven to thirteen of each, cut by `tools/vista/sound/real/real.py`. Weapons: `dagger`, `sword`, `thorn`. The gun strikes as heavy as `thorn` and draws nothing out; the torch has `flesh` and `horn` only (four each).
+
+| what | who | heard |
+|---|---|---|
+| `flesh` | runners, stalkers, flyers, the serpent's open mouth | It goes in, something dense and wet holds against it. |
+| `hide` | the Tyrant, the Club-tail behind its plates, the Sting-Tailed Beast, the serpent's scales | It resists, then tears. Less water. |
+| `horn` | the Club-tail's plates, the beast's tail | It does not go in: a knock, a splinter, it slides off. The last two of dagger and Thorn-iron scrape along dense bone instead. |
+| `out` | after `flesh` and `hide` | It is drawn out again: once a stroke, from the first body it was in, when the hit-stop has let go (`weapons-fight.js`: `after`) and .03 s (dagger), .05 s (sword), .08 s (Thorn-iron) later. Dagger and sword leave it out when the next blow is meant already, and never let it come twice within 1.2 s of a chain: a single stroke and the end of a chain have it. The Thorn-iron always has it. |
+
+The body's own sound (`tyrant-flesh`, `club-flesh`, the beast's `hit`) lies quieter under a blade (`behind()` in `js/great-snd.js`), whole under anything else. A new enemy that bleeds: `into(snd,[x,z],'flesh'|'hide'|'horn')`, and its list holds the sets it needs. The same materials as in `MADE` of `gpu/hit-fx.js`.
 
 ## The place itself
 

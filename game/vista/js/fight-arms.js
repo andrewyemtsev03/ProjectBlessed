@@ -44,10 +44,10 @@ class Wielding{
    /* at once. Without a bag: let go of soon it takes, held it lays down what the hand he struck with last holds */const h=H[A.last].thing?A.last:A.last==='l'?'r':'l';if(!A.bag?.swaps&&H[h].thing)down[h]=1e-3;else act()},true);
   addEventListener('keyup',e=>{if(e.code!=='KeyE'||!down.l&&!down.r)return;down.l=down.r=0;if(this.live)act()},true);addEventListener('blur',()=>{down.l=down.r=0})}
 
- /* ---- sound and sparks of taking up and laying down: chains and fire, as recorded for the place ---- */
+ /* ---- sound and sparks of taking up and laying down: leather, a dull weight, and fire. The chain is only the Thorn-iron's (thorn-cleave.js) ---- */
  sound(){const F=this.F,A=this.A;A.bring('clink',9,'chain_clink_0','mp3');const spray=(x,y,z,n,k)=>{for(let i=0;i<n;i++)F.fx.g.bit(x+pn()*.07,y+pn()*.06,z+pn()*.07,pn()*1.4,.6+R()*2.2*k,pn()*1.4,.3+R()*.75,.003+R()*.003,1,1.1)};
-  A.on((k,d)=>{const s=F.snd;if(k==='took'){const id=d.took.id;if(id==='torch'){s.play('flare',{g:.9,w:.05});spray(...A.way(d.hand).tip,40,1)}else s.play('clink',{g:1.1,w:.05,r:id==='dagger'?1.25:id==='thornblade'?.62:.9})}
-   else if(k==='laid'){if(d.thing.id==='torch'){s.play('flare',{g:.6,w:.05,r:.8});const a=A.lying.torch.position;spray(a.x,a.y-.15,a.z,30,.8)}else s.play('clink',{g:.8,w:.05,r:d.thing.id==='dagger'?1.1:d.thing.id==='thornblade'?.58:.8})}})}
+  A.on((k,d)=>{const s=F.snd;if(k==='took'){const id=d.took.id;if(id==='torch'){s.play('flare',{g:.9,w:.05});spray(...A.way(d.hand).tip,40,1)}else s.play(id==='thornblade'?'gear/heavy':'gear/take',{w:.05,r:id==='dagger'?1.14:1})}
+   else if(k==='laid'){if(d.thing.id==='torch'){s.play('flare',{g:.6,w:.05,r:.8});const a=A.lying.torch.position;spray(a.x,a.y-.15,a.z,30,.8)}else s.play('gear/lay',{g:d.thing.id==='thornblade'?1.35:1,w:.05,r:d.thing.id==='dagger'?1.14:d.thing.id==='thornblade'?.8:1})}})}
 
  /* ---- whom a stroke, a lean and a fire can meet: the list the enemy gives (targets, fight-foe.js), one or many. weapons-fight.js knows such a list as its marks; the one enemy it knows by itself is not used here, or he would be met twice. What a blow and a fire do to each of them is his own affair, so that halves and phases come when they are due ---- */
  meets(){const F=this.F,A=this.A,more=A.marks;Object.defineProperty(A,'marks',{get:()=>[...more,...F.him.targets()]});A.targets=()=>A.marks;
@@ -85,7 +85,7 @@ class Wielding{
 /* ---- the one relic he carries: what is his is the Relics of weapons-skills.js; here are its keys, its things on the ground and its mark over his hands ---- */
 class Bearing{
  constructor(F,A,S){this.F=F;this.A=A;this.S=S;this.R=S.relic;this.bodies=new Map();this.quiet=0;const g=this.box=document.createElement('div');g.id='relic';g.innerHTML='<kbd>Q</kbd><b></b><i></i><em></em>';F.hud.r.insertBefore(g,F.hud.say);[,this.name,this.bar,this.secs]=g.children;this.keys();this.cards=new RelicCards(F,A,g);/* the card, and the icon by his health bar, of every relic that has one */
-  A.on((k,d)=>{if(k==='relic took'){this.lies();F.snd.play('clink',{g:.9,r:1.1,w:.05});this.write()}else if(k==='relic')this.flash('go');else if(k==='waits')this.flash('no')});
+  A.on((k,d)=>{if(k==='relic took'){this.lies();F.snd.play('gear/take',{w:.05});this.write()}else if(k==='relic')this.flash('go');else if(k==='waits')this.flash('no')});
   /* a relic he used is ready when he stands up again */const rs=F.reset.bind(F);F.reset=s=>{rs(s);this.quiet=0;for(const t of this.R.things)t.left=0};
   const st=F.step;F.step=(raw,...a)=>{st.call(F,raw,...a);if(raw>0&&!F.paused)this.after(raw)};this.write()}
  // every relic there is, in the order of the data, one to a spot

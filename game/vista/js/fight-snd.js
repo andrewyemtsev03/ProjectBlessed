@@ -1,7 +1,9 @@
 // The fight's own sounds, the painted game's recordings (snd/fight/), played in the same audio context as the storm (sound.js by way of ear.js).
 // Here are the hero's and what everyone needs; an enemy brings his own list and lays his class over this one (fight-foe.js). Nothing here is musical. Rules of loudness and distance as in game/js/audio.js.
 // Whoever has sounds of his own under one of these names gets both mixed. So nothing that rings may stand here: "fall" is a struck bell and the Bellwraith's alone (fight-bellwraith.js: list). Test: tools/vista/fight/death-sounds.mjs
-const LIST={swing:6,crit:5,tread:6,roll:3,wound:2,fallen:1},SLOW=new Set(['knell','fallen']),R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+// What a weapon does to the air, each set a length and a weight of its own (tools/vista/sound/real/real.py). Every one of them is loudest PEAK seconds after it begins. [how many, which r= of a caller is its own speed]
+const PEAK=.1,AIR={'swing/knife':[6,1.36],'swing/quick':[4,1.28],swing:[6,1],'swing/heavy':[6,.74],'swing/club':[5,.86]},GROUND=['dirt','stone','wood','sand','snow'];
+const LIST={...Object.fromEntries(Object.entries(AIR).map(([k,v])=>[k,v[0]])),crit:5,tread:6,...Object.fromEntries(GROUND.map(g=>['roll/'+g,g==='dirt'?5:6])),wound:2,fallen:1},SLOW=new Set(['knell','fallen']),R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export class FightSound{
  constructor(ear,{dir='',list={}}={}){this.list={...LIST,...list};this.ear=ear;this.raw={};this.buf={};this.last={};this.rises=[];this.live=0;this.n={};for(const [k,c] of Object.entries(this.list))for(let i=0;i<c;i++){const f=`${k in LIST?'':dir}${k}${i}.${SLOW.has(k)?'mp3':'wav'}`;fetch(new URL('../snd/fight/'+f,import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){this.raw[k+i]=b;if(this.a)this.dec(k+i)}}).catch(()=>{});}const a=ear.s?.early;if(a)this.join(a)}
  dec(k){const b=this.raw[k];delete this.raw[k];this.a.decodeAudioData(b).then(x=>this.buf[k]=x).catch(()=>{})}
@@ -13,7 +15,8 @@ export class FightSound{
  // called every frame: plays as soon as the storm's context has begun
  step(p,rig){this.y=p.y;const c=this.ear.s.context;if(!this.a&&c)this.join(c);if(this.a)for(const k in this.raw)this.dec(k);if(c)this.c=c;
   if(this.c)this.out.gain.setTargetAtTime(this.ear.off||document.hidden?0:.92,c.currentTime,.05);this.x=p.x;this.z=p.z;const e=rig.cam.matrixWorld.elements,l=Math.hypot(e[0],e[2])||1;this.rx=e[0]/l;this.rz=e[2]/l;}
- play(n,{at=null,g=1,r=1,w=.08,off=0,far=9,pick=-1,wait=0,vary=.035}={}){this.n[n]=(this.n[n]||0)+1;const c=this.c,N=this.list[n];if(!c||c.state!=='running'||this.live>36)return null;let i=pick;if(i<0){i=R()*N|0;if(N>1&&i===this.last[n])i=(i+1)%N}this.last[n]=i;const b=this.buf[n+i];if(!b)return null;
+ play(n,o={}){return n==='swing'&&!o.own&&!o.at?this.air(o):this.one_(n,o)}
+ one_(n,{at=null,g=1,r=1,w=.08,off=0,far=9,pick=-1,wait=0,vary=.035}={}){this.n[n]=(this.n[n]||0)+1;const c=this.c,N=this.list[n];if(!c||c.state!=='running'||this.live>36)return null;let i=pick;if(i<0){i=R()*N|0;if(N>1&&i===this.last[n])i=(i+1)%N}this.last[n]=i;const b=this.buf[n+i];if(!b)return null;
   const T=c.currentTime+wait,s=c.createBufferSource(),G=c.createGain();s.buffer=b;s.playbackRate.value=r*(1+(R()*2-1)*vary);let end=s,pan=0,v=g*(1+(R()*2-1)*.1);if(at){const dx=at[0]-this.x,dz=at[1]-this.z,d=Math.hypot(dx,dz);if(d>far*4.5)return null;v/=1+(d/far)**1.8;w*=1+d/12;pan=cl((dx*this.rx+dz*this.rz)/11,-.7,.7);if(d>7){const f=c.createBiquadFilter();f.type='lowpass';f.Q.value=.2;f.frequency.value=Math.max(3500,19000*Math.exp(-(d-7)/20));s.connect(f);end=f}}
   G.gain.value=v;const o=c.createStereoPanner();o.pan.value=pan;end.connect(G);G.connect(o);o.connect(this.out);const S=c.createGain();S.gain.value=w*1.6;o.connect(S);S.connect(this.send);this.live++;s.vol=G.gain;s.onended=()=>{this.live--;G.disconnect();o.disconnect();S.disconnect()};s.start(T,off);return s}
  get indoors(){return!!(this.ear.w.place.hear?.place&&this.ear.s.echo)}
@@ -26,8 +29,10 @@ export class FightSound{
  raise(sec,n,at,first){const s=Math.min(1,sec),q=this.play('raise',{at,g:2.2,pick:cl(n,0,2),off:1-s,w:.1,far:11,vary:0,wait:sec-s});if(first)this.play('haul',{at,w:.06,far:9});if(q)this.rises.push({q,t:this.c.currentTime,left:s,r:1})}
  hold(sec){if(!this.c)return;const T=this.c.currentTime;this.rises=this.rises.filter(o=>{const left=o.left-(T-o.t)*o.r;if(left<=.004)return false;o.r=left/(left/o.r+sec);o.left=left;o.t=T;o.q.playbackRate.setValueAtTime(o.r,T);return true})}
  drop(){for(const o of this.rises)o.q.vol.setTargetAtTime(0,this.c.currentTime,.03);this.rises=[]}
- swing(d){this.sw=((this.sw||0)+1+(R()*2|0))%3;this.play('swing',{pick:(d>0?0:3)+this.sw,w:.05})}
+ /* a pass through the air. Whoever asks says with r how quick or how heavy, as ever; that chooses the recording, which then runs close to its own speed. The loudest moment stays where the old one had it, or lies `peak` seconds from now: on the fastest part of the cut */
+ air({r=1,wait=0,off=0,peak,pick:_,own,...o}={}){const h=this.holds?.(),k=h==='dagger'?r<1?'swing/quick':'swing/knife':h==='torch'?'swing/club':r>1.17?'swing/quick':r<.86?'swing/heavy':'swing',q=Math.max(.86,Math.min(1.16,r/AIR[k][1]));let t=(peak??wait+(.097-off)/r)-PEAK/q,s=0;if(t<0){s=-t*q;t=0}if(k!=='swing')this.n.swing=(this.n.swing||0)+1;return this.one_(k,{...o,r:q,wait:t,off:s,...(k==='swing/knife'&&r<1.25?{pick:2+(R()*4|0)}/* the arm goes with it */:{})})}
+ swing(d,peak){void d;this.play('swing',{w:.05,peak})}
  // a heavy body comes down: his own "fall". Silent for whoever brings none
  thud(v,at){const T=performance.now()/1e3;if(v<.16||T-(this.ft||0)<.12)return;this.ft=T;if(this.wet)return this.wade('fall',.3+v,at);this.play('fall',{at,g:.2+v*.9,w:.16,far:10,vary:.02})}
- tread(at){this.play('tread',{at,w:.06,far:7.5,vary:.05})}dodge(){this.wet?this.wade('roll'):this.play('roll',{w:.05})}wound(){this.play('wound',{w:.06})}fallen(){this.play('fallen',{w:.15,vary:0})}
+ tread(at){this.play('tread',{at,w:.06,far:7.5,vary:.05})} /* one roll is one recording: the coat, the shoulder, the belt, both boots, on what lies there */dodge(){if(this.wet)return this.wade('roll');const p=[this.x??0,this.y??0,this.z??0],E=this.ear,on=E.under?.(...p)??E.w.place.under?.(p[0],p[2]);this.play('roll/'+(E.s.ground?.({pos:p,surface:on})??(GROUND.includes(on)?on:'stone')),{g:.9,w:.05,vary:.03})}wound(){this.play('wound',{w:.06})}fallen(){this.play('fallen',{w:.15,vary:0})}
 }

@@ -11,6 +11,7 @@
 | `shape.mjs` `paint.mjs` | the new bell, clapper, axle and mallet; all textures and the crack mask |
 | `build.mjs web` | the browser GLB and clip metadata |
 | `run.mjs` `bake.mjs` | run `game/vista/js/bellwraith.js` in Node, bake its live bell and arm into the clips |
+| `skeleton.mjs out.glb` | him without his pictures, out of the shipped file: with `BELL_GLB=out.glb` `check.mjs` runs where `all.sh` never did |
 | `check.mjs` | glTF validator, distance of face and bronze at every blow, loops |
 | `shot.mjs` `strip.mjs` `sheet.mjs` | photographs, film strips, contact sheets of the test page |
 | `play.mjs` | plays his fight with real keys and human reaction (`--weapon longsword` or `pistol`), pictures of the normal game camera |
