@@ -16,7 +16,7 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 4, roll, equipment, swings, the Hook's chain, the weight of a step | heard, culled ("Verdict on the seventh batch" below): 110 of 121 kept. `hook/taut` made anew and kept |
 | 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). |
 | 5, the things: the Hand, cave drops, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the relics; the Beast's deaths, the flyers' low cries | heard ("Footsteps, guns and the held-back sets" below): six sets in the game, the rest partly to be made anew |
-| footsteps; gun shots | both to be made anew (below) |
+| footsteps; gun shots | stone, boards and the guns made anew, held back, not heard yet (below); the other grounds to come |
 
 ## Footsteps, guns and the held-back sets (Astra again, 2027-01-01, after the owner played)
 
@@ -37,6 +37,27 @@ Steps, what is wrong, worst first: every contact too emphatic, as if he struck t
 | bone, glass | too explosive for plain walking | less |
 
 Guns: `fight/weapon/pistol0-2` serve the pistol, the Cinder Maw and Severance alike: "an explosion followed by a descending cloud of bass", a cannon or a spell. Wanted: a voice for each, six or more whole black-powder shots, a violent crack first, less mass below, the ragged tear of powder and gas, a quick decay, a tail that answers the place; not louder. `mawbreak`, `mawfeed`, `pistolset`: iron under spring tension, a breech that opens, a charge seated, a positive closure.
+
+### First new takes: stone, boards, guns (held back: `steps-stone`, `steps-boards`, `guns` in `js/unheard.js`)
+
+Not heard by the one who made them. Steps: `tools/vista/sound/steps/steps.py` -> `snd/steps/<ground>/<gait>-<a|b><n>.mp3`; a and b are his two feet, as they followed each other in the recording. Guns: `tools/vista/sound/guns/guns.py` -> `snd/fight/weapon/`. Recordings and their authors: `snd/steps/README.md`, `snd/fight/weapon/GUNS.md`.
+
+| set | takes | from |
+|---|---|---|
+| stone | walk 7+7, run 8+8, sprint 6+6 | one person in medieval leather boots on dry pavement who walks (480 ms), runs (335 ms) and runs faster (300 ms) in one recording |
+| boards | walk 7+7, run 8+8, sprint 6+6 | walk: heavy boots on an old wooden floor. Run and sprint: another person running at 300 to 320 ms on a wooden floor; what rang in the room is taken out |
+| `mawshot` 0-6 | the Cinder Maw | each a musket in the open field for the crack and another gun close by for the powder, brought to one barrel |
+| `sevshot` 0-5 | Severance | six shots of one .44 black-powder gun, each with a bright dry crack in front; nothing below 160 Hz |
+| `gunpress` 0-5 | either gun let off against somebody or into the ground (the pair specials, `js/hero-chain.js`) | darker, pressed; the old shot was played at 66 to 74 % of its speed there, which was the descending bass at its worst |
+| `mawbreak`, `mawfeed`, `pistolset` 0-2 | the lock | an old flintlock's lock, a break-open gun's latch and closing, a ramrod |
+
+How loud, as the ear weighs the loudest twentieth of a second, new against old in the clips: stone walk -2, run -1, sprint 0 dB; boards walk -2, run -2.5, sprint -1.5 dB; Maw -2, Severance -3, pressed -1.5 dB. The energy of a shot has fallen by 20 dB after 0.1 to 0.2 s (it was 0.95 s). The tail is the place's own echo: between walls the shot sends more into it (`fight-snd.js`: shot).
+
+From contact to contact in the page: run 303 ms at 4.6 m/s, sprint 298.5 ms at 7.5 m/s. That is the animation's own (305 and 300 ms in `hero.json`): all he gains by sprinting is length of stride.
+
+Clips: `steps-{stone,boards}-{walk,run,sprint}-{old,new}`, `steps-*-walk-run-sprint-new`, `guns-{maw,severance,press}-new`, `guns-both-old`, `guns-fight-mix-{old,maw-new,severance-new}`, `guns-reload-{old,new}`, `guns-tail-{open-air,gallery,crypt}-new`.
+
+### The held-back sets
 
 The `things-*` clips, by their numbers; what is not named is kept:
 

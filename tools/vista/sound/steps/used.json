@@ -1,0 +1,24 @@
+{
+ "stone/walk": [
+  "fs_777673"
+ ],
+ "stone/run": [
+  "fs_777673"
+ ],
+ "stone/sprint": [
+  "fs_777673",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "boards/walk": [
+  "jv_bootwood"
+ ],
+ "boards/run": [
+  "jv_rl1108"
+ ],
+ "boards/sprint": [
+  "jv_rl1108",
+  "jv_clothes1",
+  "jv_clothes2"
+ ]
+}

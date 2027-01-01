@@ -2,9 +2,9 @@
 // Here are the hero's and what everyone needs; an enemy brings his own list and lays his class over this one (fight-foe.js). Nothing here is musical. Rules of loudness and distance as in game/js/audio.js.
 // Whoever has sounds of his own under one of these names gets both mixed. So nothing that rings may stand here: "fall" is a struck bell and the Bellwraith's alone (fight-bellwraith.js: list). Test: tools/vista/fight/death-sounds.mjs
 // What a weapon does to the air, each set a length and a weight of its own (tools/vista/sound/real/real.py). Every one of them is loudest PEAK seconds after it begins. [how many, which r= of a caller is its own speed]
-import {heard} from './unheard.js';
+import {heard,held} from './unheard.js';
 const PEAK=.1,AIR={'swing/knife':[6,1.36],'swing/quick':[4,1.28],swing:[6,1],'swing/heavy':[6,.74],'swing/club':[5,.86]},GROUND=['dirt','stone','wood','sand','snow'];
-const LIST={...Object.fromEntries(Object.entries(AIR).map(([k,v])=>[k,v[0]])),crit:5,tread:6,...Object.fromEntries(GROUND.map(g=>['roll/'+g,g==='dirt'?5:6])),wound:2,fallen:1},SLOW=new Set(['knell','fallen']),R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const LIST={...Object.fromEntries(Object.entries(AIR).map(([k,v])=>[k,v[0]])),crit:5,tread:6,...Object.fromEntries(GROUND.map(g=>['roll/'+g,g==='dirt'?5:6])),wound:2,fallen:1,...(held('guns')?{}:{'weapon/mawshot':7,'weapon/sevshot':6,'weapon/gunpress':6})},SLOW=new Set(['knell','fallen']),R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export class FightSound{
  constructor(ear,{dir='',list={}}={}){this.list={...LIST,...list};this.ear=ear;this.raw={};this.buf={};this.last={};this.rises=[];this.live=0;this.n={};for(const [k,c] of Object.entries(this.list))for(let i=0;i<c;i++){const f=`${k in LIST?'':dir}${k}${i}.${SLOW.has(k)?'mp3':'wav'}`;fetch(new URL('../snd/'+heard('fight/'+f),import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){this.raw[k+i]=b;if(this.a)this.dec(k+i)}}).catch(()=>{});}const a=ear.s?.early;if(a)this.join(a)}
  dec(k){const b=this.raw[k];delete this.raw[k];this.a.decodeAudioData(b).then(x=>this.buf[k]=x).catch(()=>{})}
@@ -16,7 +16,9 @@ export class FightSound{
  // called every frame: plays as soon as the storm's context has begun
  step(p,rig){this.y=p.y;const c=this.ear.s.context;if(!this.a&&c)this.join(c);if(this.a)for(const k in this.raw)this.dec(k);if(c)this.c=c;
   if(this.c)this.out.gain.setTargetAtTime(this.ear.off||document.hidden?0:.92,c.currentTime,.05);this.x=p.x;this.z=p.z;const e=rig.cam.matrixWorld.elements,l=Math.hypot(e[0],e[2])||1;this.rx=e[0]/l;this.rz=e[2]/l;}
- play(n,o={}){return n==='swing'&&!o.own&&!o.at?this.air(o):this.one_(n,o)}
+ // a gun goes off. Who asks for 'pistol' says by `of` whose fire it has (weapons.json: infusion) and gets that gun's own shot; asked for it slowed down it is the shot let off against somebody or into the ground (hero-chain.js), which has recordings of its own and needs no slowing. What answers it is the place: w, and between walls more of it, for there the echo is short
+ shot({r=1,of,...o}){const fate=(of??this.gun)==='Fate';this.gun=of??this.gun;if(this.indoors)o.w=Math.max(.5,o.w??0);return r<.85?this.one_('weapon/gunpress',{...o,r:fate?1.12:1,vary:.03}):this.one_(fate?'weapon/sevshot':'weapon/mawshot',{...o,r,vary:.03})}
+ play(n,o={}){if(n==='pistol'&&this.list['weapon/mawshot'])return this.shot(o);return n==='swing'&&!o.own&&!o.at?this.air(o):this.one_(n,o)}
  one_(n,{at=null,g=1,r=1,w=.08,off=0,far=9,pick=-1,wait=0,vary=.035}={}){this.n[n]=(this.n[n]||0)+1;const c=this.c,N=this.list[n];if(!c||c.state!=='running'||this.live>36)return null;let i=pick;if(i<0){i=R()*N|0;if(N>1&&i===this.last[n])i=(i+1)%N}this.last[n]=i;const b=this.buf[n+i];if(!b)return null;
   const T=c.currentTime+wait,s=c.createBufferSource(),G=c.createGain();s.buffer=b;s.playbackRate.value=r*(1+(R()*2-1)*vary);let end=s,pan=0,v=g*(1+(R()*2-1)*.1);if(at){const dx=at[0]-this.x,dz=at[1]-this.z,d=Math.hypot(dx,dz);if(d>far*4.5)return null;v/=1+(d/far)**1.8;w*=1+d/12;pan=cl((dx*this.rx+dz*this.rz)/11,-.7,.7);if(d>7){const f=c.createBiquadFilter();f.type='lowpass';f.Q.value=.2;f.frequency.value=Math.max(3500,19000*Math.exp(-(d-7)/20));s.connect(f);end=f}}
   G.gain.value=v;const o=c.createStereoPanner();o.pan.value=pan;end.connect(G);G.connect(o);o.connect(this.out);const S=c.createGain();S.gain.value=w*1.6;o.connect(S);S.connect(this.send);this.live++;s.vol=G.gain;s.onended=()=>{this.live--;G.disconnect();o.disconnect();S.disconnect()};s.start(T,off);return s}
