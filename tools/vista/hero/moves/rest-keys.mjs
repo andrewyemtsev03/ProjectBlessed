@@ -10,23 +10,23 @@ export const STANCE={one:{r:[-5,-43,0],s:[18,25,0],h:[0,19,0],LF:f(.069,.306),RF
 const free={LF:[.15,.135,.1,0],RF:[-.17,.135,0,0]};
 export const REEL={
  // from before him: chest and head go back, arms and the chin are late; the right boot catches him far behind, the left is dragged after on its heel
- reel_f:{len:.62,keys:[[0,S],
+ reel_f:{len:.62,events:[[.13,'catches','right'],[.25,'catches','left']],keys:[[0,S],
   [.05,{y:.94,z:-.02,r:[-9,6,0],s:[-17,8,0],h:[24,-4,0],R:[-.26,-.30,.34],L:[.28,-.14,.44],Ld:[.1,.6,.75],LF:f(.15,.40),lp:-20,RF:f(-.18,.16,.20),rp:10}],
   [.13,{y:.885,z:-.05,r:[-15,8,2],s:[-10,12,3],h:[8,-8,0],R:[-.48,-.18,.16],Rd:[-.6,-.35,.6],L:[.46,-.04,.26],Ld:[.45,.75,.35],LF:f(.17,.50,.19),lp:-20,RF:f(-.20,-.36),rp:6}],
   [.24,{y:.845,z:-.07,r:[-3,4,1],s:[13,8,2],h:[10,-6,0],R:[-.40,-.34,.14],L:[.42,-.20,.24],LF:f(.17,.34),lp:-6,RF:f(-.20,-.18),rp:0}],
   [.40,{y:.90,z:-.02,r:[7,2,0],s:[13,3,0],h:[-9,0,0],R:[-.26,-.45,.15],L:[.34,-.26,.28],LF:f(.16,.20),lp:0,RF:f(-.19,-.13)}],[.62,S]]},
  // from behind: the small of his back is driven forward, head and arms stay behind; he runs two steps under himself
- reel_b:{len:.62,keys:[[0,S],
+ reel_b:{len:.62,events:[[.20,'catches','left'],[.35,'catches','right']],keys:[[0,S],
   [.05,{y:.96,z:.04,r:[8,-4,0],s:[-28,-6,0],h:[-26,4,0],R:[-.38,-.36,-.16],Rd:[-.4,-.7,.3],L:[.42,-.26,-.10],Ld:[.45,.8,.1],LF:f(.15,-.22,.16),lp:26,RF:f(-.17,-.34,.16),rp:38}],
   [.14,{y:.89,z:.05,r:[20,-6,0],s:[-4,-8,-2],h:[-20,8,0],R:[-.48,-.14,.10],Rd:[-.55,-.3,.75],L:[.48,-.06,.20],LF:f(.16,.32,.20),lp:-10,RF:f(-.17,-.46,.20),rp:46}],
   [.24,{y:.83,z:.04,r:[18,2,2],s:[15,4,2],h:[-14,0,0],R:[-.40,-.30,.26],L:[.42,-.16,.32],LF:f(.16,.30),lp:0,RF:f(-.18,-.10,.24),rp:20}],
   [.36,{y:.87,z:.0,r:[10,4,0],s:[14,4,0],h:[-10,0,0],R:[-.28,-.42,.20],L:[.36,-.24,.30],LF:f(.16,.12),RF:f(-.18,.10),rp:0}],[.62,S]]},
  // from his left: he folds over his right hip, the head stays behind; right boot out, the left one comes after it
- reel_l:{len:.62,keys:[[0,S],
+ reel_l:{len:.62,events:[[.13,'catches','right'],[.33,'catches','left']],keys:[[0,S],
   [.05,{y:.94,x:-.02,r:[0,-4,9],s:[4,-16,14],h:[2,14,-22],R:[-.28,-.40,.14],L:[.44,-.12,.18],Ld:[.7,.6,.2],LF:f(.44,.10,.15),lp:10,RF:f(.10,.02,.20),rp:0}],
   [.13,{y:.885,x:-.05,r:[2,-8,14],s:[6,-10,8],h:[0,10,-8],R:[-.50,-.24,.12],Rd:[-.65,-.45,.45],L:[.50,.02,.10],Ld:[.6,.75,.1],LF:f(.40,.08,.20),lp:20,RF:f(-.40,.02),rp:0}],
   [.24,{y:.85,x:-.06,r:[4,-4,6],s:[14,-2,-4],h:[2,2,2],R:[-.42,-.36,.16],L:[.42,-.18,.22],LF:f(.13,.12,.18),lp:6,RF:f(-.24,.0)}],
-  [.40,{y:.90,x:-.02,r:[5,0,0],s:[10,0,-2],h:[-6,0,2],R:[-.28,-.45,.15],L:[.34,-.25,.28],LF:f(.15,.10),lp:0,RF:f(-.20,-.02)}],[.62,S]]}};
+  [.40,{y:.90,x:-.02,r:[5,0,0],s:[10,0,-2],h:[-6,0,2],R:[-.28,-.45,.15],L:[.34,-.25,.28],LF:f(.15,.10),lp:0,RF:f(-.18,-.05)}],[.62,S]]}};
 // where he comes to lie
 const BACK={down:1,y:.18,x:0,z:-.40,r:[-87,-7,0],tw:9,s:[5,6,4],h:[6,34,0],R:[-.45,-.16,-.13],Rd:[-.80,.02,.55],Re:[-.7,-.3,-.3],dw:1,L:[.44,-.12,.05],Ld:[.86,.10,-.35],Le:[.5,-.5,-.5],LD:1,lf:[.17,-.70,.16],rf:[-.11,-.79,.03],lk:[.5,.1,1],rk:[-.35,0,1],lp:34,rp:24,...free};
 const FACE={down:1,y:.18,x:0,z:.30,r:[89,8,0],tw:-12,s:[-3,4,3],h:[-10,48,0],R:[-.32,.30,.04],Rd:[-.35,.02,.94],Re:[-.8,-.2,.1],dw:1,L:[.42,-.18,.06],Ld:[.9,.08,.3],Le:[.7,-.3,-.2],LD:1,lf:[.14,-.74,-.06],rf:[-.10,-.79,.02],lk:[.4,0,1],rk:[-.3,0,1],lp:52,rp:56,...free};
@@ -34,7 +34,7 @@ const FACE={down:1,y:.18,x:0,z:.30,r:[89,8,0],tw:-12,s:[-3,4,3],h:[-10,48,0],R:[
 const SIDE={down:1,y:.18,x:-.34,z:0,r:[-6,-12,88],tw:34,s:[16,8,0],h:[14,22,-10],R:[-.34,-.16,.26],Rd:[-.45,.02,.85],Re:[-.7,-.2,.0],dw:1,L:[.20,-.36,.30],Ld:[-.1,.06,.95],Le:[.7,-.2,.1],LD:1,lf:[-.02,-.58,.40],rf:[-.06,-.74,.10],lk:[-.1,.1,1],rk:[-.1,0,1],lp:26,rp:30,...free};
 export const DIE={
  // from before him: thrown on his heels, one step that nearly holds, then the knees give; he sits down, goes over on his back, one arm wide
- die_back:{len:2.6,fade:.04,events:[[.80,'knee_down'],[1.03,'body_down']],keys:[[0,S],
+ die_back:{len:2.6,fade:.04,events:[[.15,'foot_down','right'],[.32,'foot_down','left'],[.80,'knee_down'],[1.03,'body_down']],keys:[[0,S],
   [.05,{y:.94,z:-.02,r:[-12,7,0],s:[-20,10,0],h:[28,-4,0],R:[-.26,-.24,.40],L:[.28,-.08,.46],Ld:[.1,.6,.75],LF:f(.15,.42),lp:-22,RF:f(-.18,.14,.22)}],
   [.15,{y:.88,z:-.06,r:[-22,10,3],s:[-14,14,4],h:[12,-10,0],R:[-.52,-.04,.10],Rd:[-.75,-.1,.5],L:[.50,.06,.10],Ld:[.7,.6,.2],LF:f(.18,.52,.24),lp:-26,RF:f(-.20,-.42)}],
   [.32,{y:.80,z:-.12,r:[-10,6,2],s:[16,6,3],h:[20,-6,4],R:[-.42,-.34,.08],Rd:[-.4,-.7,.5],L:[.42,-.24,.16],Ld:[.5,.7,.3],LF:f(.18,.26),lp:-4,RF:f(-.20,-.22)}],
@@ -44,7 +44,7 @@ export const DIE={
   [1.14,{r:[-92,-8,0],tw:6,s:[-6,6,2],h:[-10,20,0],lf:[.12,-.46,.48],rf:[-.11,-.68,.24]}],
   [1.34,{...BACK,lf:[.12,-.46,.40],lk:[.2,.1,1],lp:20}],[1.62,{lf:[.13,-.50,.36]}],[1.96,BACK],[2.6,BACK]]},
  // from behind: arched, driven on; the front leg holds for a moment; both knees, a breath there, then on his face
- die_fore:{len:2.6,fade:.04,events:[[.44,'knee_down'],[1.30,'body_down']],keys:[[0,S],
+ die_fore:{len:2.6,fade:.04,events:[[.28,'foot_down','left'],[.44,'knee_down'],[1.30,'body_down']],keys:[[0,S],
   [.05,{y:.96,z:.04,r:[10,-5,0],s:[-32,-8,0],h:[-30,6,0],R:[-.38,-.34,-.22],Rd:[-.4,-.7,.3],L:[.42,-.22,-.18],Ld:[.5,.8,.0],LF:f(.15,-.22,.17),lp:28,RF:f(-.17,-.34,.17),rp:40}],
   [.16,{y:.88,z:.06,r:[24,-6,0],s:[-8,-8,-2],h:[-22,10,0],R:[-.50,-.06,.10],Rd:[-.6,-.2,.75],L:[.50,.04,.20],LF:f(.16,.34,.22),lp:-12,RF:f(-.17,-.48,.20),rp:50}],
   [.28,{y:.74,z:.06,r:[30,0,2],s:[14,2,3],h:[-18,0,0],R:[-.42,-.24,.30],L:[.42,-.10,.36],LF:f(.16,.30),lp:0,RF:f(-.17,-.46,.15),rp:58}],
@@ -55,7 +55,7 @@ export const DIE={
   [1.30,{...FACE,r:[82,6,0],tw:-4,s:[6,2,0],h:[-18,26,0],lf:[.12,-.62,-.34],rf:[-.10,-.66,-.28],lp:60,rp:60}],
   [1.42,{r:[90,8,0],s:[-8,4,3],lf:[.13,-.68,-.24],rf:[-.10,-.72,-.16]}],[1.66,FACE],[2.6,{...FACE,h:[-8,51,0]}]]},
  // from his left: folds over the hip, one step across, the right knee goes from under him; on his side, and rolls half over
- die_side:{len:2.6,fade:.04,events:[[.62,'knee_down'],[.92,'body_down']],keys:[[0,S],
+ die_side:{len:2.6,fade:.04,events:[[.15,'foot_down','right'],[.42,'foot_down','left'],[.62,'knee_down'],[.92,'body_down']],keys:[[0,S],
   [.05,{y:.93,x:-.02,r:[0,-5,11],s:[4,-18,18],h:[2,16,-26],R:[-.28,-.40,.14],L:[.46,-.08,.16],Ld:[.75,.55,.2],LF:f(.44,.10,.15),lp:10,RF:f(.10,.02,.21)}],
   [.15,{y:.87,x:-.06,r:[3,-10,18],s:[10,-12,12],h:[4,8,-6],R:[-.50,-.26,.12],Rd:[-.6,-.5,.5],L:[.50,.06,.08],Ld:[.6,.7,.1],LF:f(.42,.08,.22),lp:22,RF:f(-.42,.02)}],
   [.34,{y:.76,x:-.10,r:[8,-12,12],s:[24,-8,4],h:[14,-4,6],R:[-.40,-.40,.18],L:[.26,-.34,.30],Ld:[.2,.5,.8],LF:f(.02,.18,.16),lp:0,RF:f(-.26,-.04)}],
@@ -102,4 +102,4 @@ export const DIE={
   [.50,{r:[92,2,-3],tw:-2,s:[-26,2,0],h:[-26,16,0],lf:[.13,-.44,-.62],rf:[-.11,-.48,-.58]}],[.78,{r:[88,6,0],tw:-8,s:[-4,4,2],h:[-12,36,0],lf:[.14,-.74,-.08],rf:[-.11,-.78,.0]}],[.88,{lf:[.14,-.72,-.16],rf:[-.11,-.77,-.05]}],[1.1,FACE],[2.6,{...FACE,h:[-8,51,0]}]]}};
 // the same seen in a mirror. What is in which hand stays there: only his limbs change sides
 function mir(k){const o={},x=a=>[-a[0],...a.slice(1)],r=a=>[a[0],-a[1],-a[2]],V={R:'L',L:'R',Rd:'Ld',Ld:'Rd',Re:'Le',Le:'Re',lf:'rf',rf:'lf',lk:'rk',rk:'lk',LF:'RF',RF:'LF'},N={lp:'rp',rp:'lp',dw:'LD',LD:'dw'};for(const n in k)if(V[n])o[V[n]]=x(k[n]);else if(N[n])o[N[n]]=k[n];else if(n==='lw'||n==='rw')o[n==='lw'?'rw':'lw']=-k[n];else if(n==='r'||n==='s'||n==='h')o[n]=r(k[n]);else if(n==='x'||n==='tw')o[n]=-k[n];else o[n]=k[n];/* iron that took the flame's way would stand up in his fist */if(o.Rd&&!o.dw&&o.Rd[1]>-.15)o.Rd=[o.Rd[0],-.15-.4*Math.abs(o.Rd[1]),o.Rd[2]];return o}
-export const mirror=M=>({...M,keys:M.keys.map(([t,k],i)=>[t,i?mir(k):k])});
+export const mirror=M=>({...M,events:(M.events||[]).map(([t,n,s])=>[t,n,...(s?[s==='left'?'right':'left']:[])]),keys:M.keys.map(([t,k],i)=>[t,i?mir(k):k])});
