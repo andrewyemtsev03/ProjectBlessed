@@ -112,7 +112,7 @@ Every set uses the same five lairs, so the sets can also be mixed: one pinnacle 
 
 ### The Sixth Gate
 
-Five gates lead out of the town. The sixth stands alone in the middle of the square, with no wall on either side: an arch, two leaves of black iron, five different locks. One can walk round it. Every hero starts his life in front of it. When the fifth key has turned, it opens, and where there was paving a stair goes down.
+The owner, 2 Jan 2027: "this shouldn't be a locked door but more like a locked underground elevator that puts you into the underground". So it is a **lift**: a round platform of iron and bronze in the middle of the square, held by five different locks. Every hero starts his life beside it. When the fifth key has turned, it takes him down. "The Sixth Gate" is only its name in the files; proposals: The Descent, The Long Chain, The Fivefold Lock, The Undergate.
 
 Below waits **the Blessed**, the one who already did all this: the hero's own body, hood, weapons and moves, used against him, first with iron, then with Bless, Chaos and Fate. It needs no new body. ("The Blessed" is also a name in the skill tree; if they must stay apart: the First One.)
 
@@ -145,21 +145,23 @@ Fourteen, each with a mouth, rooms and an end. No journey needs one, except the 
 
 ![The town](pictures/town-plan.jpg)
 
-200 m across, 100 m from the square to every gate: 13 seconds sprinting, 22 running. On the map: the tab "Town", or zoom in. Names are proposals; the look is not decided here.
+Picked by the owner, 2 Jan 2027: **a bridge of five arms over a round gorge** (`design/approved/town-five-armed-bridge.png`). 200 m from rim to rim. On the map: the tab "Town", or zoom in. Side cut: `pictures/town-section.jpg`.
 
-- **Five ways in one look.** From the Sixth Gate five bands of stone run over the floor of the square into five straight streets, because the steep camera sees the floor best. Each gate has its own shape (`mark`) and its lamp.
-- **Nothing above him, nothing before him.** No roof, no arch: a gate is two towers with an open gap. In every street the camera looks along it, and where the camera stands behind the square there is only a low garden.
-- **Built first:** the square and Shore Street (`pictures/town-first-walk.jpg`).
-- Places with a job now: the Sixth Gate (keys), the Rest House (rest and save, at a fire in the open), the Fourteen Niches (what dungeons gave), the Old Well. Later: the Garden of Names, the Town Tower, the Smithy, the Post Yard.
+- **One view.** The game's steep isometric camera looks south-west, always. Everything is laid out for it: one arm runs straight up the picture, two go up to the sides, two down to the sides.
+- **Houses.** On the far side of an arm they stand. On the camera's side they hang over the drop: roofs at most 2.6 m over the paving, and at least three openings in each row. Shore Arm runs exactly with the view, so there both sides may stand.
+- **In the middle the lift**, 14 m across, with five locks. Every life starts beside it. With five keys it goes down through the middle pier into the underground.
+- **Each arm shows its land before its gate:** what lies on the floor, what the houses do, the light (`floor`, `stands`, `light`).
+- **Built first:** the square and Shore Arm (`pictures/town-first-walk.jpg`).
+- **Falling:** on paving a parapet holds him everywhere. He can fall only where he has left the stone: the crane's stage, the hanging walks, the pier stair. All of them are for later.
+- **The gorge** is 46 m deep from the square to the water. Deeper is not possible while the Meltwater still has to reach the sea; mist hides the bottom.
 
 **Editing `town.json`.** Metres of the world, `[x, z]`.
-- A building is a `shape` of four corners, its `eaves` and its `height` at the ridge. `use: "back"` are the houses along the wall that nobody comes near.
-- A way has `points` `[x, z, height]` and a `width`. The ground follows them, the square is level, and between them lies the land of `world.json` (`TownPlan.ground`).
-- To move a gate, change its `bearing` in `world.json` first, then the gate, its towers, its street and the ends of the wall here.
-- `views` are proposals for the camera; `look` is a bearing (the game's yaw is 360 minus it).
+- `rows`: the houses of one side of one arm. `pieces` are `[from, to, height]`, counted from the middle of the town along the arm.
+- `streets` are the arms, with `[x, z, height]` and the clear `width`. `places` with `stands` have a front that faces the camera.
+- To move a gate, change its `bearing` in `world.json` first, then the gate and its arm here. The gorge and the river are in `world.json` (`lakes`, `rivers`); its exact rim is here (`gorge.rim`).
 - Then run the check.
 
-**The check says so when:** a gate stands beside its place or its road; a street is narrower than 9 m or a row than 6 m, or steeper than 10 in a hundred; anything overlaps; a gate or place cannot be reached from the start; anything comes between him and the camera at the start, in the square (behind the Sixth Gate excepted) or in a street; a gate, or what stands beyond it, cannot be seen from `seen_from_m` metres down its street; a bridge misses its river.
+**The check says so when:** a gate stands beside its place, its road or the rim; an arm is narrower than 10 m or steeper than 10 in a hundred; things stand in each other or in the way; something is so high that it hides him from the camera; the camera's side has too few openings; he cannot get from the start to a gate or a place; fewer than 4 m of a band are seen from the start; the gorge, its water or the river differ from `world.json`.
 
 ### Keys stay for ever
 
@@ -189,7 +191,7 @@ New bodies to make: four for the packs and dungeons (boar, wolf, digger, giant m
 
 ## Why the land looks as it does
 
-One fold, the Long Spine, catches the rain: the west drowned, the east dried out. In the north the fold and the cold sea pushed against each other until one mountain stood up, the Lantern. Down its south side hangs the Ice Fall; from under it comes the Meltwater, runs past the town and ends in the delta. In the south-west lies a line of old fire: the Hollow Sea is a drowned crater, and the ground of the Kettle Hills is still warm.
+One fold, the Long Spine, catches the rain: the west drowned, the east dried out. In the north the fold and the cold sea pushed against each other until one mountain stood up, the Lantern. Down its south side hangs the Ice Fall; from under it comes the Meltwater, falls into the gorge under the town, leaves it through a cleft and ends in the delta. In the south-west lies a line of old fire: the Hollow Sea is a drowned crater, and the ground of the Kettle Hills is still warm.
 
 `regions` are the five sections and home, `lands` the areas inside them (each says its `region`), `subareas` the countries inside an area, `borders` the lines between the sections, `links` the ways across.
 

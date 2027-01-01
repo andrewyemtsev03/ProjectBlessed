@@ -1,54 +1,76 @@
 {
- "about": "The town at 1:1, as far as it holds for whatever the home will be: where he walks, where the five ways leave, what lies on the ground, and how high anything may stand. What it is built of, and its buildings, are NOT here: they wait for the owner's picture. Read by town.js, drawn by index.html, checked by check.mjs. How to edit: README.md, \"The town\".",
- "units": "Metres in the coordinates of the world: [x, z], +x east, +z south, [0, 0] the middle of the square. Heights are metres above the sea, except where something is said to be so and so high. Bearings are degrees from north over east; the game counts yaw the other way round (yaw = 360 - bearing).",
- "status": "proposed",
+ "about": "The town at 1:1: a bridge of five arms over a round gorge (design/approved/town-five-armed-bridge.png, picked by the owner on 2 Jan 2027). World.json holds the gorge, the river, the five gates and the size. Read by town.js, drawn by index.html, checked by check.mjs. How to edit: README.md, \"The town\".",
+ "units": "Metres in the coordinates of the world: [x, z], +x east, +z south, [0, 0] the middle of the lift. Heights of ground are metres above the sea; `height` of a thing counts from the paving beside it. Bearings are degrees from north over east; the game counts yaw the other way round (yaw = 360 - bearing). Left and right: looking out from the square along the arm.",
+ "status": "picture approved, plan proposed",
  "across": 200,
- "why_this_size": "The owner: \"a real town\". 100 m from the square to every gate: 13 seconds sprinting, 22 running; 43 to run across.",
- "view": {"look":222,"yaw":138,"pitch":50,"dist":26,"fov":36,"lift":1,"note":"ONE view for the whole town, the game's steep isometric camera centred on him. It never turns. It looks south-west, along the first walk, and stands north-east of him. Everything here is designed to this direction: changing `look` means designing the town again (the check then says what hides him). Pitch and lens are the game's own; the distance is a proposal: 26 m instead of 17.3, so that he sees about 26 x 30 to 48 m of ground."},
- "least": {"street":9,"edge":1,"why":"Nine metres leave a fight's width and a clear strip of floor in the picture. `edge`: the last metre beside something low is allowed to hide his feet."},
+ "why_this_size": "The owner: \"a real town\". 100 m from the lift to every gate: 13 seconds sprinting, 22 running; 43 to run across.",
+ "view": {"look":222,"yaw":138,"pitch":50,"dist":28,"fov":36,"lift":1,"note":"ONE view for the whole town, the game's steep isometric camera centred on him. It never turns. It looks south-west, along the first walk, and stands north-east of him, as in the approved picture: one arm straight up, two up to the sides, two down to the sides. Pitch and lens are the game's own; the distance is a proposal (28 m instead of 17.3): it shows about 27 m of ground in depth and 27 to 47 in width."},
+ "least": {"street":10,"edge":1,"opening":5,"openings":3,"why":"Ten metres clear between the rows leave a fight's width and a strip of floor in the picture. `edge`: the last metre beside something low may hide his feet. On the camera's side every row has at least `openings` gaps of at least `opening` metres, through which one sees the drop."},
  "steepest": 0.1,
- "start": {"at":[5,-5.6],"face":222,"line":"In front of the Sixth Gate, which shows him and the camera its face with the five locks. In this first picture all five bands begin."},
- "square": {"name":"The Square","height":42.4,"shape":[[7.4,-26],[24.9,-10.5],[25.9,-1.8],[24.9,2.6],[21.2,13.2],[13.2,21.2],[10.2,23.9],[1.3,25.5],[-6.2,24],[-13.5,21.6],[-20.1,15.7],[-22.5,10.5],[-25,4.9],[-25.8,-3.2],[-24.4,-8.9],[-18.7,-18.7],[-9.2,-25.4],[-1.4,-27]],"band_from":5,"band_width":3,"bands":"Round the Sixth Gate five bands begin, each laid in the stone and the colour of the land it leads to, and run through the five streets to the gates. They are the signposts: the floor is what this view shows best."},
- "sixth_gate": {"at":[0,0],"look":42,"across":7,"deep":2,"height":6,"locks":5,"line":"Free on all sides, its face to the north-east, toward the camera. Not higher than 6 m: what is higher leaves the picture and hides the way behind it. Its size is told by its width, its shadow and the ring of floor round it. In a home where that fits better it may lie in the floor; the place, the ring of 5 m and the five locks stay."},
+ "start": {"at":[6.7,-7.4],"face":222,"line":"On the square beside the lift, the five locks and the five bands before him. Shore Arm runs straight up the picture."},
+ "square": {"name":"The Square","height":56,"radius":26,"shape":[[0,-25.4],[4.4,-25],[8.7,-23.9],[12.7,-22],[16.3,-19.5],[19.5,-16.3],[22,-12.7],[23.9,-8.7],[25,-4.4],[25.4,0],[25,4.4],[23.9,8.7],[22,12.7],[19.5,16.3],[16.3,19.5],[12.7,22],[8.7,23.9],[4.4,25],[0,25.4],[-4.4,25],[-8.7,23.9],[-12.7,22],[-16.3,19.5],[-19.5,16.3],[-22,12.7],[-23.9,8.7],[-25,4.4],[-25.4,0],[-25,-4.4],[-23.9,-8.7],[-22,-12.7],[-19.5,-16.3],[-16.3,-19.5],[-12.7,-22],[-8.7,-23.9],[-4.4,-25]],"band_from":2.5,"band_width":3,"bands":"Five bands of stone begin as inlays on the platform of the lift, pass their lock and run through the five arms to the gates, each in the stone and colour of its land. The floor is what this view shows best."},
+ "lift": {"name":"The Sixth Gate","names":["The Descent","The Long Chain","The Fivefold Lock","The Undergate"],"at":[0,0],"radius":7,"locks":5,"frame":6,"line":"A round platform of iron and bronze, flush with the paving, so that one walks over it. Five slim posts carry the guide chains; they are thin enough to hide nobody. The great winding wheel stands at the edge of the square, where it covers nothing. Five locks, waist-high, each beside its band. With five keys it goes down.","shaft":{"radius":7.5,"bottom":-50,"metres_a_second":4,"line":"Through the middle pier, past the water, into the underground. 106 m, about 27 seconds. The depth is free, nothing else hangs on it."}},
  "gates": [
-  {"id":"shore","name":"Shore Gate","key":"southwest","at":[-66.9,74.3],"bearing":222,"gap":12,"court":{"at":[-58.9,65.4],"r":12},"apron":{"at":[-75.6,84],"r":12},"lamp":[-69.4,66.7],"floor":"The slabs are lifted and split by roots; ferns stand in the joints; water from a warm spring runs along the band and steams. In the middle of the court one slab bears a three-toed print as long as he is tall.","edge":"The land has begun to take the edge of the home back: moss, vines lying over the stones, a carved block from the island half in the soil.","light":"warm and damp, steam over the floor"},
-  {"id":"north","name":"North Gate","key":"north","at":[10.5,-99.5],"bearing":6,"gap":10,"court":{"at":[9.2,-87.5],"r":12},"apron":{"at":[11.8,-112.4],"r":12},"lamp":[4.1,-96.1],"floor":"Snow has blown in and lies in long tongues over the stones, never melting, thinner toward the square. Along the band small iron lamps stand on the floor, some lit, as at the Cairn of Lamps.","edge":"Ice in every joint, drifts against whatever stands there, sledges drawn up.","light":"cold and blue"},
-  {"id":"east","name":"East Gate","key":"east","at":[97.4,-22.5],"bearing":77,"gap":10,"court":{"at":[85.7,-19.8],"r":12},"apron":{"at":[110.1,-25.4],"r":12},"lamp":[94.9,-15.7],"floor":"Chaff and straw in the joints, two deep cart ruts worn into the stone, white chalk dust where they end. Wheat grows wherever there is a hand of soil.","edge":"Sheaves, a fallen millstone, the first yellow field right up to the stones.","light":"low and golden"},
-  {"id":"south","name":"South Gate","key":"southeast","at":[22.5,97.4],"bearing":167,"gap":10,"court":{"at":[19.8,85.7],"r":12},"apron":{"at":[25.4,110.1],"r":12},"lamp":[15.7,94.9],"floor":"Red sand lies in fans over the paving, blown in from outside and swept aside along the band. The slabs are cracked by heat.","edge":"A dune leans against the edge; broken jars, the drag marks of something heavy.","light":"hard and white"},
-  {"id":"west","name":"West Gate","key":"west","at":[-99.9,3.5],"bearing":268,"gap":10,"court":{"at":[-87.9,3.1],"r":12},"apron":{"at":[-112.9,3.9],"r":12},"lamp":[-95.7,9.3],"floor":"Black wet slates with the water standing between them: the whole court is a mirror. Gutters run along the band down to the river.","edge":"Mooring rings, rope, green slime to the height of a man, as if the river had once stood here.","light":"grey and dim, lamps shine twice, once in the water"}
+  {"id":"shore","name":"Shore Gate","key":"southwest","at":[-66.9,74.3],"bearing":222,"gap":12,"apron":{"at":[-85.6,95.1],"r":11},"lamp":[-59.6,74.1],"towers":[{"at":[-59.7,80.8],"across":7,"height":16},{"at":[-74.1,67.8],"across":7,"height":16}],"floor":"Roots have come over from the rim and lift the slabs; ferns stand in the joints, more of them toward the gate.","stands":"Gardeners, rope makers, fruit in baskets. Creepers hang from every bracket, and on the last house sits a stone head from the jungle.","light":"warm and damp"},
+  {"id":"west","name":"West Gate","key":"west","at":[-99.9,3.5],"bearing":268,"gap":10,"apron":{"at":[-127.9,4.5],"r":11},"lamp":[-94.8,7.6],"towers":[{"at":[-99.6,12.2],"across":7,"height":16},{"at":[-100.2,-5.2],"across":7,"height":5}],"floor":"Black wet slates, water standing in every hollow: the spray of the falls drifts over this arm and never dries.","stands":"Net makers and boat builders a day from the sea, slate to the ground, lamps lit by day.","light":"grey, every lamp shines twice"},
+  {"id":"north","name":"North Gate","key":"north","at":[10.5,-99.5],"bearing":6,"gap":10,"apron":{"at":[13.4,-127.3],"r":11},"lamp":[5.7,-94.9],"towers":[{"at":[1.8,-100.4],"across":7,"height":16},{"at":[19.1,-98.5],"across":7,"height":5.5}],"floor":"Snow lies in the corners and in long tongues down the middle, and does not melt. Small iron lamps stand along the edge.","stands":"Furriers, lamp makers, sledges on the walls, icicles under the brackets.","light":"cold and blue"},
+  {"id":"east","name":"East Gate","key":"east","at":[97.4,-22.5],"bearing":77,"gap":10,"apron":{"at":[124.7,-28.8],"r":11},"lamp":[93.5,-17.2],"towers":[{"at":[95.5,-31],"across":7,"height":4},{"at":[99.4,-14],"across":7,"height":16}],"floor":"Straw and chaff in the joints, two cart ruts worn into the stone, white chalk dust.","stands":"Granaries, a bakery, sheaves under the eaves, sails of a small mill on the outer side.","light":"low and golden"},
+  {"id":"south","name":"South Gate","key":"southeast","at":[22.5,97.4],"bearing":167,"gap":10,"apron":{"at":[28.8,124.7],"r":11},"lamp":[17.2,93.5],"towers":[{"at":[31,95.5],"across":7,"height":4},{"at":[14,99.4],"across":7,"height":16}],"floor":"Red sand in fans over the paving, swept aside along the middle; slabs cracked by heat.","stands":"Potters, dyers, awnings, jars as tall as he is, cloth drying on lines over the drop.","light":"hard and white"}
  ],
- "gates_note": "A gate is an opening in the edge of the home with nothing over it. On the inside a court, on the outside an apron, each as large as one picture. What tells its world lies on the ground: `floor`, `edge` (what lies along the sides) and `light`. The lamp of a won key stands low, on the far side of the way, where the camera sees it.",
+ "gates_note": "Two towers on the rim, one on each side of the way, and nothing across it: an arch would hide him for several steps. On the camera's side the tower stands in the cliff and only its crown, 2 to 3 m, rises over the paving. `floor`, `stands` and `light` say by what one knows the land: it begins on the arm, before the gate.",
  "streets": [
-  {"id":"shore","name":"Shore Street","gate":"shore","width":10,"points":[[0,0,42.4],[-17.4,19.3,42.4],[-42.2,46.8,40],[-66.9,74.3,37.6],[-75.6,84,37.6]],"near_side":null,"front_side":null,"line":"The first walk. It runs exactly the way the camera looks: straight up the picture, with nothing on a near side. Both sides may be built high."},
-  {"id":"north","name":"Lantern Street","gate":"north","width":9,"points":[[0,0,42.4],[2.7,-25.9,42.4],[6.6,-62.7,44.2],[10.5,-99.5,46.2],[11.8,-112.4,46.2]],"near_side":"east","front_side":"west","line":"Toward the camera: he walks down the picture. Its near side is the east side, kept low."},
-  {"id":"east","name":"Harvest Street","gate":"east","width":9,"points":[[0,0,42.4],[25.3,-5.8,42.4],[61.4,-14.2,43.8],[97.4,-22.5,45],[110.1,-25.4,45]],"near_side":"north","front_side":"south","line":"Toward the camera and to the left. Its near side is the north side, kept low."},
-  {"id":"south","name":"Caravan Street","gate":"south","width":9,"points":[[0,0,42.4],[5.8,25.3,42.4],[14.2,61.4,42.4],[22.5,97.4,42.2],[25.4,110.1,42.2]],"near_side":"east","front_side":"west","line":"Across the picture to the left. Its near side is the east side, kept low: the post yard lies there."},
-  {"id":"west","name":"Bridge Street","gate":"west","width":9,"points":[[0,0,42.4],[-26,0.9,42.4],[-63,2.2,40.4],[-99.9,3.5,38],[-112.9,3.9,38]],"near_side":"north","front_side":"south","line":"Up the picture and to the right. Its near side is the north side, kept low."}
+  {"id":"shore","name":"Shore Arm","gate":"shore","width":12,"points":[[0,0,56],[-17.4,19.3,56],[-64.2,71.3,52],[-79,87.7,52]],"camera_side":null,"line":"The first walk: straight up the picture, exactly along the camera. Both sides may stand tall, neither covers him."},
+  {"id":"west","name":"Rain Arm","gate":"west","width":10,"points":[[0,0,56],[-26,0.9,56],[-95.9,3.4,52],[-117.9,4.1,50]],"camera_side":"right","line":"Up the picture and to the right. Its north side is the camera's side."},
+  {"id":"north","name":"Lantern Arm","gate":"north","width":10,"points":[[0,0,56],[2.7,-25.9,56],[10,-95.5,52],[12.3,-117.4,52]],"camera_side":"right","line":"Down the picture and to the right. Its east side is the camera's side."},
+  {"id":"east","name":"Harvest Arm","gate":"east","width":10,"points":[[0,0,56],[25.3,-5.8,56],[93.5,-21.6,52],[115,-26.5,52]],"camera_side":"left","line":"Down the picture and to the left. Its north side is the camera's side."},
+  {"id":"south","name":"Caravan Arm","gate":"south","width":10,"points":[[0,0,56],[5.8,25.3,56],[21.6,93.5,52],[26.5,115,52]],"camera_side":"left","line":"Up the picture and to the left. Its east side is the camera's side."}
  ],
+ "rows": [
+  {"arm":"shore","side":"left","kind":"standing","deep":6,"pieces":[[33,43,9],[44,55,10],[64,76,11],[77,89,9]]},
+  {"arm":"shore","side":"right","kind":"standing","deep":6,"pieces":[[33,45,10],[46,56,9],[63,73,9],[74,89,10]]},
+  {"arm":"west","side":"left","kind":"standing","deep":6,"pieces":[[33,44,9],[45,57,11],[63,74,10],[75,89,9]]},
+  {"arm":"west","side":"right","kind":"hung","deep":7,"pieces":[[35,46,2.6],[53,63,2.6],[67,78,2.6],[81,89,2.6]]},
+  {"arm":"north","side":"left","kind":"standing","deep":6,"pieces":[[33,44,9],[45,57,11],[63,74,10],[75,89,9]]},
+  {"arm":"north","side":"right","kind":"hung","deep":7,"pieces":[[35,46,2.6],[53,63,2.6],[67,78,2.6],[81,89,2.6]]},
+  {"arm":"east","side":"left","kind":"hung","deep":7,"pieces":[[35,46,2.6],[53,63,2.6],[67,78,2.6],[81,89,2.6]]},
+  {"arm":"east","side":"right","kind":"standing","deep":6,"pieces":[[33,44,9],[45,57,11],[63,74,10],[75,89,9]]},
+  {"arm":"south","side":"left","kind":"hung","deep":7,"pieces":[[35,46,2.6],[53,63,2.6],[67,78,2.6],[81,89,2.6]]},
+  {"arm":"south","side":"right","kind":"standing","deep":6,"pieces":[[33,44,9],[45,57,11],[63,74,10],[75,89,9]]}
+ ],
+ "rows_note": "`pieces` are [from, to, height]: metres from the middle along the arm, and how high they rise over the paving. Each piece is one to three houses. STANDING rows are on the far side and show the camera their fronts. HUNG rows are on the camera's side: the houses hang on brackets over the drop, with their roofs at his knees to his shoulders and the door a stair down; the camera sees their tall outer faces from above, and him over their roofs.",
  "places": [
-  {"id":"sixth","name":"The Sixth Gate","at":[0,0],"job":"keys","now":true,"line":"Five locks. A key won stays in its lock, and its band of stone begins to glow where it starts."},
-  {"id":"rest_house","name":"The Rest Place","at":[-18.7,7.2],"stands":{"at":[-23.8,8.7],"front":70,"across":10,"deep":7,"height":9},"job":"rest and save","now":true,"line":"A fire in the open, and behind it a front that faces the camera. He sits down there; nobody has to go in."},
-  {"id":"fourteen","name":"The Fourteen Niches","at":[-5.5,21.3],"stands":{"at":[-6.3,24.4],"front":14.5,"across":14,"deep":5,"height":7},"job":"what the dungeons gave","now":true,"line":"One niche for each dungeon, in a front that faces the camera. Empty until it is beaten; what it unlocked stands in it for every later hero."},
-  {"id":"well","name":"The Old Well","at":[-38.8,43.1],"job":"a mark half way","now":true,"line":"In the middle of Shore Street. He goes round it on either side."},
-  {"id":"names","name":"The Garden of Names","at":[20.5,-23.2],"job":"those who died before him","now":false,"line":"Low stones, one for each life that ended. It lies between the square and the camera, so nothing in it is higher than his hip."},
-  {"id":"smith","name":"The Smithy","at":[-50.4,51.5],"stands":{"at":[-51.4,49.2],"front":132,"across":8,"deep":7,"height":6},"job":"weapons","now":false,"line":"Open to the street, a fire that lights the floor."},
-  {"id":"post","name":"The Post Yard","at":[26.6,57.5],"job":"faster travel, if it comes","now":false,"line":"An empty yard on the low side of Caravan Street. Free until the owner decides."}
+  {"id":"sixth","name":"The Sixth Gate (the lift)","at":[0,0],"job":"keys, and the way down","now":true,"line":"Five locks. A key won stays in its lock, and its band glows where it begins."},
+  {"id":"rest_house","name":"The Rest Place","at":[-18.3,8.1],"stands":{"at":[-24.1,10.7],"front":66,"across":8,"deep":6,"height":8},"job":"rest and save","now":true,"line":"A fire in the open, and behind it a front that faces the camera. Nobody has to go in."},
+  {"id":"fourteen","name":"The Fourteen Niches","at":[-5.3,20.3],"stands":{"at":[-6.6,25.6],"front":14.5,"across":10,"deep":5,"height":7},"job":"what the dungeons gave","now":true,"line":"One niche for each dungeon, empty until it is beaten. What it unlocked stands in it for every later hero."},
+  {"id":"well","name":"The Long Well","at":[-40.1,44.6],"job":"a mark half way","now":true,"line":"A round hole in the paving with a kerb to his hip. The bucket hangs 46 m down to the river: here he sees how high he walks."},
+  {"id":"wheel","name":"The Winding Wheel","at":[-20.7,-7.5],"stands":{"at":[-24.8,-9],"front":110,"across":8,"deep":4,"height":8.5},"job":"turns when the fifth lock does","now":true,"line":"As high as a house, still for longer than anyone remembers."},
+  {"id":"smith","name":"The Smithy","at":[-9.9,-18.5],"stands":{"at":[-12.4,-23.3],"front":152,"across":10,"deep":6,"height":6},"job":"weapons","now":false,"line":"Open to the square, a fire that lights the floor."},
+  {"id":"names","name":"The Names","at":[14.2,-16.1],"job":"those who died before him","now":false,"line":"One floor stone for each life that ended, along the parapet on the camera's side. Flat, so nothing covers anything."},
+  {"id":"crane","name":"The Crane","at":[15,47.3],"job":"goods from below; perhaps a way down","now":false,"line":"In an opening of Caravan Arm. Its stage has no railing."},
+  {"id":"stair","name":"The Pier Stair","at":[20.4,12.7],"job":"the way down to the walks","now":false,"line":"Through a gate in the parapet, round the middle pier to the water."}
  ],
  "solids": [
-  {"id":"wellhead","at":[-38.8,43.1],"r":1.6,"height":1},
-  {"id":"hearth","at":[-18.7,7.2],"r":0.9,"height":0.5}
+  {"id":"lock_shore","at":[-7.5,4.6],"r":0.5,"height":1.2},
+  {"id":"lock_west","at":[-8.5,-2.2],"r":0.5,"height":1.2},
+  {"id":"lock_north","at":[3.4,-8.1],"r":0.5,"height":1.2},
+  {"id":"lock_east","at":[8.7,0.5],"r":0.5,"height":1.2},
+  {"id":"lock_south","at":[-0.5,8.7],"r":0.5,"height":1.2},
+  {"id":"post_1","at":[6.5,-3.8],"r":0.3,"height":6},
+  {"id":"post_2","at":[6.4,4],"r":0.3,"height":6},
+  {"id":"post_3","at":[-1.9,7.3],"r":0.3,"height":6},
+  {"id":"post_4","at":[-6.8,3.2],"r":0.3,"height":6},
+  {"id":"post_5","at":[-5.1,-5.5],"r":0.3,"height":6},
+  {"id":"wellhead","at":[-40.1,44.6],"r":1.7,"height":1},
+  {"id":"hearth","at":[-18.3,8.1],"r":0.9,"height":0.5}
  ],
- "low": [
-  {"id":"garden","kind":"garden","most":0.9,"shape":[[8.5,-24.6],[16.6,-18.7],[23.4,-11.4],[33.5,-20.9],[27.2,-30.7],[16.7,-35.8]]},
-  {"id":"postyard","kind":"yard","most":1,"shape":[[15.6,49.8],[20.1,69.3],[37.6,65.2],[33.1,45.7]]}
+ "low": [],
+ "later": [
+  {"id":"walk1","name":"The Lower Walks","kind":"hanging walk","height":34,"points":[[10.6,45.8],[38,24],[45.8,-10.6]]},
+  {"id":"walk2","kind":"hanging walk","height":30,"points":[[16.9,73.1],[52.6,32.9],[73.1,-16.9]]},
+  {"id":"walk3","kind":"hanging walk","height":36,"points":[[-31.4,34.9],[-9.5,36.8],[10.6,45.8]]},
+  {"id":"pierstair","kind":"stair","height":12,"points":[[22,13.8],[11,6.9]]}
  ],
- "loose": [
-  "The edge: a circle of 100 m. Wall, cliff, rim of a door, bank of a gorge: whatever the home is ends there, with five openings.",
-  "Everything between the streets: houses, chains, fingers, roots, holes. Only its height is bound, by the view.",
-  "Side ways between the streets. None is needed: the five streets reach everything."
- ],
- "river": {"id":"meltwater","line":"The Meltwater runs 60 m west of the wall. Its course and its water are in world.json."},
- "bridges": [
-  {"id":"westbridge","name":"The Town Bridge","road":"west","points":[[-148.2,-1.3],[-191.8,-6.7]],"width":7,"height":31,"line":"Stone, five arches, no roof. From its middle one sees the whole town on its terrace.","water":27}
- ]
+ "falling": {"parapet":{"height":1.1,"where":"round the whole square and in every opening between the houses","holds":"walking, sprinting and rolling"},"line":"In the town nobody falls by mistake: it is a refuge, and one life should not end beside the fire. He can fall only where he has left the paving on purpose, and there the ground says it: planks instead of stone, and no railing.","where":["the stage of the Crane","the Lower Walks","the Pier Stair below its gate"],"all_later":true,"then":"Our advice: down there it is the real fall, and it ends the life as everywhere else."},
+ "piers": {"middle":{"r":13},"arms":[47,75],"half":4.5,"deck":3.5,"bed":4,"line":"The middle pier is a tower of 26 m, hollow: the shaft of the lift is in it. Each arm stands on two piers and on the rim, in three arches."},
+ "gorge": {"water":10,"rim":[[0,-97,52],[20.4,-95.9,52],[38.6,-86.8,52],[55.3,-76,52],[72.1,-64.9,52],[85.7,-49.5,52],[92.3,-30,52],[94.5,-9.9,52],[92.5,9.7,52],[91.3,29.7,52],[85.7,49.5,52],[72.1,64.9,52],[55.8,76.9,52],[39,87.7,52],[20.2,94.9,52],[0,96,52],[-19.5,91.9,52],[-39.5,88.6,52],[-56.4,77.7,52],[-69.1,62.2,52],[-82.3,47.5,52],[-92.3,30,52],[-95.5,10,52],[-97.5,-10.2,52],[-91.3,-29.7,52],[-80.5,-46.5,52],[-68.4,-61.6,52],[-55.8,-76.9,52],[-39.9,-89.5,52],[-20,-93.9,52]],"mist":30,"falls":[[-57,-92],[-47,-72]],"line":"The water lies 46 m under the square. That is all the land allows, because the river must still reach the sea. Mist over the water hides where the piers end, so it has no bottom to the eye."}
 }
