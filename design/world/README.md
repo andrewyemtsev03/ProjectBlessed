@@ -149,7 +149,7 @@ Picked by the owner, 2 Jan 2027: **a bridge of five arms over a round gorge** (`
 
 - **One view.** The game's steep isometric camera looks south-west, always. Everything is laid out for it: one arm runs straight up the picture, two go up to the sides, two down to the sides.
 - **Houses.** On the far side of an arm they stand. On the camera's side they hang over the drop: roofs at most 2.6 m over the paving, and at least three openings in each row. Shore Arm runs exactly with the view, so there both sides may stand.
-- **In the middle the lift**, 14 m across, with five locks. Every life starts beside it. With five keys it goes down through the middle pier into the underground.
+- **In the middle the lift** (approved: `design/approved/town-lift-in-play.png`), 14 m across, on a square of 46 m. Five spokes with five locks point down the five arms. The winding wheel hangs above the camera. Every life starts beside it. With five keys it goes down through the middle pier into the underground.
 - **Each arm shows its land before its gate:** what lies on the floor, what the houses do, the light (`floor`, `stands`, `light`).
 - **Built first:** the square and Shore Arm (`pictures/town-first-walk.jpg`).
 - **Falling:** on paving a parapet holds him everywhere. He can fall only where he has left the stone: the crane's stage, the hanging walks, the pier stair. All of them are for later.
@@ -161,7 +161,7 @@ Picked by the owner, 2 Jan 2027: **a bridge of five arms over a round gorge** (`
 - To move a gate, change its `bearing` in `world.json` first, then the gate and its arm here. The gorge and the river are in `world.json` (`lakes`, `rivers`); its exact rim is here (`gorge.rim`).
 - Then run the check.
 
-**The check says so when:** a gate stands beside its place, its road or the rim; an arm is narrower than 10 m or steeper than 10 in a hundred; things stand in each other or in the way; something is so high that it hides him from the camera; the camera's side has too few openings; he cannot get from the start to a gate or a place; fewer than 4 m of a band are seen from the start; the gorge, its water or the river differ from `world.json`.
+**The check says so when:** a gate stands beside its place, its road or the rim; an arm is narrower than 10 m or steeper than 10 in a hundred; things stand in each other or in the way; something is so high that it hides him from the camera; the camera's side has too few openings; he cannot get from the start to a gate or a place; fewer than 3 m of a spoke and band, or not every lock, are seen from the start; the gorge, its water or the river differ from `world.json`.
 
 ### Keys stay for ever
 
