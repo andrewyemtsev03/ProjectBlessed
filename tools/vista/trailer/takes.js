@@ -73,4 +73,10 @@ TAKES.s_plough={query:"roam=shore&one=tyrant&packs=0&chests=0&demo=1",lead:1.6,s
 TAKES.s_tail={query:"roam=shore&one=tyrant&packs=0&chests=0&demo=1",lead:1.6,secs:4,make(F,S){S.m=S.great(-24,1,-1.45);S.arm("torch","longsword");S.put(-18,1.6,-1.6)},auto:(F,t,S)=>{const f=S.m.f;S.aim(f.x,f.z);S.at(t,.1,"tail",()=>S.m.begin("tail"));return[0,0]}};
 if(SET.chase){const C=SET.chase,b={pitch:16,dist:7,yaw:-20,fov:44,lag:5};TAKES.w_reap.cam=C({...b,dist:8.5,pitch:15});TAKES.w_reapd.cam=C({...b,dist:8.5,yaw:8});TAKES.w_fate.cam=C({...b,yaw:-25});for(const k of ["p_swords","p_torch","p_dag"])TAKES[k].cam=C({...b,yaw:8,dist:6.2,fov:42});TAKES.p_swordsb.cam=C({...b});TAKES.p_guns.cam=C({...b,dist:7.5});
 TAKES.s_plough.cam=(t,F)=>({pos:[-13.2,1.2,7.6+.1*t],at:[-20.5,2.3,1.4],fov:46});TAKES.s_tail.cam=(t,F)=>({pos:[-13.6,1.4,8.2],at:[-20.5,2.6,1],fov:48})}
+
+/* ---- second round, on the main of 2 January ---- */
+TAKES.g_bell2={...TAKES.g_bell};TAKES.g_wheel={query:"enemy=wheel&demo=1",lead:5,secs:8,make(F,S){S.arm("torch","longsword");S.b=S.brawl({hands:"rl",gap:.55})},auto:(F,t,S)=>S.b(F,t)};
+TAKES.g_serpent2={...TAKES.g_serpent,secs:8};TAKES.s_hud={...TAKES.s_pack,lead:3.6,secs:3.6,cam:undefined};
+if(SET.chase){const C=SET.chase;TAKES.g_bell2.cam=C({whom:F=>F.f,k:.45,dist:7,pitch:9,yaw:24,up:1.2,fov:44});TAKES.g_wheel.cam=C({whom:F=>F.f,k:.4,dist:8.5,pitch:13,yaw:-15,up:1.4,fov:44});
+TAKES.g_serpent2.cam=C({whom:F=>{const L=F.him.s?.heads;return L?.length?SET.near([...L].map(h=>h.pos)):F.f},k:.45,dist:9.5,pitch:11,yaw:-34,up:.6,fov:46,lag:3})}
 }
