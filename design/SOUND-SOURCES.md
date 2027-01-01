@@ -946,3 +946,24 @@ Failed already, not here again: fs_260555 and fs_592572 (made), fs_683179 (an ex
 | `11-fire-whoosh.wav` | one long whoosh of fire, 3 s | all of it, 4 s | [fire-whoosh.wav](https://freesound.org/s/244926/), hnhnh | `fs_244926` |
 | `12-steady-flames.wav` | steady flames, close, low, 9 s | 0.3 to 9 s, 9 s | [R09-61-Steady Flames.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_firesteady` |
 | `13-flare.wav` | a flare is lit, 0.8 s: for the moment the fire takes hold | all of it, 3 s | [FIREWhsh_Flare whoosh_CS_USC.flac](https://archive.org/details/SSE_Library_FIRE), USC School of Cinematic Arts / Sunset Editorial | `jv_flarewhoosh` |
+
+## tile-3
+
+The third search for the hero's walk and run on the tiles of the tombs (`steps-tile-walk`, `-run`, held back; stone is borrowed meanwhile)
+
+Heard as: walk (fs_50725): one weak, one a hollow knock, sliding after the heel. Run (fs_170501): a snap, wooden claps, two pitches that alternate every 370 ms  
+Wanted: heavier, flatter leather soles on tightly fitted stone tiles, without a sharp heel and without a scuff after it  
+Failed already, not here again: everything in `tile` and `tile-2` that was cut: fs_50725, fs_170501, fs_555868, fs_558812
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-boots-on-tile-walk.wav` | FIRST CHOICE for the walk, with 02: boots on tile, five single steps with silence between them, the heaviest and darkest of all: nearly everything is below 300 Hz, no scuff after them. By the recordist whose boots on rubble passed (fs_530589) | 0 to 6 s, 6 s | [Footsteps_Boots_Tile_Mono.wav](https://freesound.org/s/530588/), Nox_Sound | `fs_530588` |
+| `02-boots-on-tile-run.wav` | FIRST CHOICE for the run: the same boots and tiles, the five steps of his run | 5.9 to 11 s, 5 s | [Footsteps_Boots_Tile_Mono.wav](https://freesound.org/s/530588/), Nox_Sound | `fs_530588` |
+| `03-boots-on-tile-steady.wav` | boots walking on tile, 620 ms, 27 s, hardly any noise behind them; after a tenth of a second nothing is left of the step. Brighter than 01. Enough steps for a whole set | 1.8 to 29 s, 27 s | [Footsteps_boots on tile.wav](https://freesound.org/s/235712/), speedygonzo | `fs_235712` |
+| `04-slab-in-a-foley-pit.wav` | six slow single steps on a slab of concrete in a foley pit, silence between, flat and short | all of it, 7 s | [Footsteps - Stone, Rock, Concrete, Cement](https://freesound.org/s/813622/), SecureSubset | `fs_813622` |
+| `05-leather-boots.wav` | leather boots, 700 ms, dull and deep; the page does not name the floor | all of it, 11 s | [Leather Footsteps](https://freesound.org/s/765870/), MattyCauldron | `fs_765870` |
+| `06-loafers-on-tile.wav` | a man's flat work shoes on a tile floor, quick, about 500 ms. Made with the hands in the shoes: no weight of a man in it | 18.8 to 27 s, 8 s | [walking_footsteps_loafer_shoes_tile_floor_1.wav](https://freesound.org/s/138094/), daboy291 | `fs_138094` |
+| `07-loafers-on-tile-slower.wav` | the same shoes and floor, slower | 0.7 to 11 s, 10 s | [walking_footsteps_loafer_shoes_tile_floor_2.wav](https://freesound.org/s/138086/), daboy291 | `fs_138086` |
+| `08-boots-on-tile-heel-and-toe.wav` | boots on tile, 850 ms; the first instant is sharper, heel and toe are heard apart | all of it, 13 s | [FootstepsTile.wav](https://freesound.org/s/509533/), MindlessTrails | `fs_509533` |
+| `09-heavy-boots-noisy.wav` | heavy boots on tile, 550 ms; the page itself calls it a bit noisy | all of it, 18 s | [Footsteps on Tile](https://freesound.org/s/349865/), jtnewlin13 | `fs_349865` |
+| `10-two-knights-walk-and-run.wav` | two in boots on a tiled floor, close, no echo: they walk, then run. Always two at once, so only single moments could be used. By the author of the boots in the bone steps that passed (fs_770084) | all of it, 44 s | [Footsteps Knight team - Walk & run, castle hall](https://freesound.org/s/770083/), Vrymaa | `fs_770083` |

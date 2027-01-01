@@ -19,6 +19,7 @@ lin = lambda d: 10**(d/20); db = lambda x: 20*np.log10(np.maximum(x, 1e-9))
 # at: the steps named by hand. crack: in these takes a dry twig of fs_845991 (that second) breaks under the sole; the steps between have none
 # ease: what the listener wanted softer in one take, its loudness stays: (seconds, dB, above Hz or 0)
 # lull: the other way round, what comes after the landing: (from which second, dB, above Hz or 0)
+# push: the step of a sprint: the ball of the foot, off again at once, and his sleeve. 'half': it lets go half as fast, where what he treads on goes on falling
 # still: without the first of the sleeves, which ticks
 # under: [(recording, [(from, to) ..], seconds, dB under the step, when it begins, lowest and highest Hz)]: what lies loose beneath the sole, another bit of it for every step. Only for bone: nobody has recorded boots that run over bones
 # also: further recordings, where one does not hold enough steps. like: (ground, gait, how much): the tone of the whole set is brought that far towards a set that has passed: the same boots on the same floor
@@ -62,21 +63,17 @@ WAY = {
             'run': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.28, air=-4, from_=2400, low=2, over=3, n=7, falls=.12, rest=-5, at=[2.15, 3.30, 4.24, 6.42, 8.40, 9.40], lull={'b1': (.045, 3.7, 700)})],
             'sprint': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.235, air=-3, from_=2400, low=2, over=3, n=7, falls=.10, push=True, at=[2.15, 3.30, 4.24, 6.42, 8.40, 9.40], lull={'b1': (.045, 3.7, 700)})]},
  'glass': {'walk': [('fs_164457', [(1.2, 7)]), dict(gap=.5, L=.36, air=0, low=-6, over=3, n=6, falls=.12, rest=-14, at=[1.75, 2.64, 3.25, 4.21, 4.89, 5.81], ease={'a2': (.5, 3, 0)})],
-           'run': [('fs_533871', [(0, 127)]), dict(gap=.5, L=.28, air=-3, low=-3, over=3, n=7, falls=.07, rest=-8, like=('glass', 'walk', .4), at=[5.20, 10.11, 14.82, 18.70, 23.44, 23.98, 40.54, 42.93, 68.83, 75.54, 79.03, 125.74], out='b0 b5')],
-           'sprint': [('fs_533871', [(0, 127)]), dict(gap=.5, L=.235, air=-2, low=-3, over=3, n=7, falls=.07, push=True, still=True, like=('glass', 'walk', .4), at=[5.20, 10.11, 14.82, 18.70, 23.44, 23.98, 40.54, 42.93, 68.83, 75.54, 79.03, 125.74], out='b0 b5')]},
+           'run': [('fs_533871', [(0, 127)]), dict(gap=.5, L=.28, air=-3, low=-3, over=3, n=7, falls=.07, rest=-8, like=('glass', 'walk', .4), at=[5.20, 10.11, 14.82, 18.70, 23.44, 23.98, 40.54, 42.93, 68.83, 75.54, 79.03, 125.74], out='b0 b5', ease={'b3': (.03, 3.3, 0), 'b4': (.5, 3, 0)})],
+           'sprint': [('fs_533871', [(0, 127)]), dict(gap=.5, L=.235, air=-2, low=-3, over=3, n=7, falls=.07, push=True, still=True, like=('glass', 'walk', .4), at=[5.20, 10.11, 14.82, 18.70, 23.44, 23.98, 40.54, 42.93, 68.83, 75.54, 79.03, 125.74], out='b0 b5', ease={'b3': (.03, 3.3, 0), 'b4': (.5, 3, 0)})]},
  'shards': {'walk': [('fs_676799', [(10.4, 31.1)]), dict(gap=.5, L=.40, air=-2, low=-2, over=3, n=7, rest=-9, falls=.13, out='a0 b0 b4', at=[10.4, 11.15, 12.25, 13.1, 13.63, 25.4, 26.06, 27.06, 28.33, 29.66], ease={'b1': (.09, 3.3, 1200), 'b3': (.09, 3.3, 1200)})],
-            'run': [('fs_676799', [(0, 47)]), dict(gap=.5, L=.28, air=-4, low=-2, over=3, n=7, rest=-9, falls=.07, like=('shards', 'walk', .5), at=[14.48, 15.45, 17.80, 20.71, 27.91, 28.33, 30.64, 31.47, 35.47, 36.08, 38.20, 39.55], out='a0 a2 a4 b2')],
-            'sprint': [('fs_676799', [(0, 47)]), dict(gap=.5, L=.235, air=-4, low=-2, over=3, n=7, falls=.07, push=True, still=True, like=('shards', 'walk', .5), at=[14.48, 15.45, 17.80, 20.71, 27.91, 28.33, 30.64, 31.47, 35.47, 36.08, 38.20, 39.55], out='a1 a2 a4 b2')]},
+            'run': [('fs_676799', [(0, 47)]), dict(gap=.5, L=.32, air=-3, low=-3, over=3, n=7, rest=-3, falls=.11, like=('shards', 'walk', .5), at=[28.33, 29.66, 12.25, 13.10, 13.63, 11.15, 14.48, 35.47])],
+            'sprint': [('fs_676799', [(0, 47)]), dict(gap=.5, L=.27, air=-3, low=-3, over=3, n=7, falls=.10, push='half', still=True, like=('shards', 'walk', .5), at=[28.33, 29.66, 12.25, 13.10, 13.63, 11.15, 14.48, 35.47])]},
  'bone': {'walk': [('fs_770084', [(2.6, 13.3)]), dict(gap=.45, L=.34, air=-3, low=-3, over=3, n=7, clean=True, crack={'a1': 2.96, 'a4': 5.545, 'b2': 7.32, 'b5': 8.865})],
           'run': [('fs_770084', [(24, 32.3)]), dict(gap=.3, L=.27, air=-3, low=-3, over=3, n=7, clean=True, falls=.09, crack={'a2': 3.225, 'a5': 8.97, 'b1': 5.665, 'b4': 2.96})],
           'sprint': [('fs_770084', [(24, 32.3)]), dict(gap=.3, L=.235, air=-2, low=-2, over=3, n=7, falls=.07, push=True, crack={'a1': 5.545, 'a4': 7.32, 'b2': 3.225, 'b5': 8.865})]},
  'kilnsand': {'walk': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.36, air=3, from_=2400, low=-9, over=2.5, n=7, at=[1.02, 2.15, 6.42, 7.35, 9.40, 10.40], ease={'a2': (.10, 3.6, 1000)})],
               'run': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.26, air=3, from_=2400, low=-9, over=2.5, n=7, falls=.11, rest=-5, at=[1.02, 2.15, 6.42, 7.35, 9.40, 10.40], ease={'a2': (.10, 3.6, 1000)})],
               'sprint': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.225, air=3, from_=2400, low=-8, over=2.5, n=7, falls=.10, push=True, at=[1.02, 2.15, 6.42, 7.35, 9.40, 10.40], ease={'a2': (.10, 3.6, 1000)})]}}
-# a second recording the listener named for a gait, cut the same way for her to compare: STEPS_OUT=<folder> .. other. Never in the game
-WAY['other'] = {'glass': [('fs_435841', [(0, 82)]), dict(gap=.5, L=.28, air=-3, low=-3, over=3, n=7, falls=.07, rest=-8, like=('glass', 'walk', .4), at=[16.29, 17.11, 18.72, 19.52, 26.56, 27.46, 35.30, 37.03, 38.83, 41.53, 43.28, 44.15])],
-                'deepsnow': [('fs_496244', [(0, 30)]), dict(gap=.45, L=.25, air=-3, from_=2600, low=0, over=3, n=8, falls=.10, push=True, like=('deepsnow', 'walk', .4), at=[5.25, 5.92, 6.62, 7.28, 8.7, 9.35, 9.97, 10.65, 14.72, 15.4, 16.1, 16.72, 17.35, 18.1])],
-                'earth': [('fs_319224', [(3.3, 5.85), (7.1, 10.5)]), dict(gap=.24, L=.235, air=-2, low=0, over=4, n=7, push=True, falls=.12, like=('earth', 'run', .6), still=True)]}
 # the loudest twentieth of a second, as the ear weighs it (../audit/measure.py), of each gait before the game's own level (js/sound.js: KIND). The same for every ground: the sets differ in KIND, not here
 LOUD = -22.
 SLEEVE = [('jv_clothes1', t) for t in (4.05, 7.85, 18.75, 23.2, 34.5)]+[('jv_clothes2', t) for t in (17.3, 21.85)]
@@ -149,7 +146,7 @@ def passage(key, spans, o):
     for r in raw:
         c = soft(even(r['c'], W), o.get('over', 5)); c = calm(c, o['pops']) if 'pops' in o else c; c = under(shelf(c, o.get('from_', 3200), o['air']), 130, o['low']); n = len(c); a, z = int(.010*SR), int(.07*SR); c[:a] *= np.sin(np.linspace(0, np.pi/2, a))**2; c[-z:] *= np.cos(np.linspace(0, np.pi/2, z))**2
         if o.get('push'):      # the ball of the foot, not the heel: it is off the ground again at once
-            t = np.arange(n)/SR; c *= lin(np.interp(t, [0, .10, .17, .235], [0, 0, -5, -14]))
+            t = np.arange(n)/SR; c *= lin(np.interp(t, [0, .10, .17, .235], [0, 0, -5, -14])*(.5 if o['push'] == 'half' else 1))
         if o.get('onego'): c = onego(c, o['onego'])
         if o.get('falls'): c = falls(c, o['falls'])
         if o.get('rest'): c *= lin(np.interp(np.arange(n)/SR, [0, .1, n/SR], [0, 0, o['rest']]))
@@ -196,7 +193,7 @@ def make(ground, gait):
     print(f'{ground} {gait}: {len(raw)} steps {raw[0]["gap"]*1000:.0f} ms apart, in the game {[sum(l["group"][-1] == q for l in L) for q in "ab"]}, waiting {len(no("wait"))}, rang {hol:.1f} dB, feet differ {abs(np.mean([r["f"] for r in got[0]], 0)-np.mean([r["f"] for r in got[1]], 0)).mean():.1f} dB, {lv[0]-lv[1]:+.1f} loud', flush=True); return L, [key]+[k for k, _ in o.get('also', [])]+([o['toe'][0]] if o.get('toe') and o['toe'][0] != key else [])+[v[0] for v in o.get('under', ())]+(['fs_845991'] if 'crack' in o else [])+(sorted({k for k, _ in SLEEVE}) if o.get('push') else [])
 
 if __name__ == '__main__':
-    import concurrent.futures as cf; ask = sys.argv[2:] or [g for g in WAY if g not in ('was', 'other')]; jobs = [(g, m) for g in ask for m in WAY[g]]; p = OUT+'/sounds.json'; os.makedirs(OUT, exist_ok=True); old = json.load(open(p)) if os.path.exists(p) else []
+    import concurrent.futures as cf; ask = sys.argv[2:] or [g for g in WAY if g != 'was']; jobs = [(g, m) for g in ask for m in WAY[g]]; p = OUT+'/sounds.json'; os.makedirs(OUT, exist_ok=True); old = json.load(open(p)) if os.path.exists(p) else []
     with cf.ProcessPoolExecutor(6) as ex: R = list(ex.map(make, *zip(*jobs)))
     L = [l for l in old if l['file'].split('/')[0] not in ask]+[l for r, _ in R for l in r]; open(p, 'w', newline='\n').write('[\n'+',\n'.join(' '+json.dumps(l) for l in L)+'\n]\n')
     S = json.load(open(H+'/../real/sources.json', encoding='utf8')); q = H+'/used.json'; U = json.load(open(q)) if os.path.exists(q) else {}

@@ -565,5 +565,17 @@
    ["bsb_1340", 0, 0, "petrol-catches-1", "the same, smaller, with the push of air at the beginning"],
    ["fs_244926", 0, 0, "fire-whoosh", "one long whoosh of fire, 3 s"],
    ["jv_firesteady", 0.3, 0, "steady-flames", "steady flames, close, low, 9 s"],
-   ["jv_flarewhoosh", 0, 0, "flare", "a flare is lit, 0.8 s: for the moment the fire takes hold"]]}
+   ["jv_flarewhoosh", 0, 0, "flare", "a flare is lit, 0.8 s: for the moment the fire takes hold"]]},
+ "tile-3": {"for": "The third search for the hero's walk and run on the tiles of the tombs (`steps-tile-walk`, `-run`, held back; stone is borrowed meanwhile)", "heard": "walk (fs_50725): one weak, one a hollow knock, sliding after the heel. Run (fs_170501): a snap, wooden claps, two pitches that alternate every 370 ms", "wanted": "heavier, flatter leather soles on tightly fitted stone tiles, without a sharp heel and without a scuff after it", "failed": "everything in `tile` and `tile-2` that was cut: fs_50725, fs_170501, fs_555868, fs_558812",
+  "from": [
+   ["fs_530588", 0, 5.9, "boots-on-tile-walk", "FIRST CHOICE for the walk, with 02: boots on tile, five single steps with silence between them, the heaviest and darkest of all: nearly everything is below 300 Hz, no scuff after them. By the recordist whose boots on rubble passed (fs_530589)"],
+   ["fs_530588", 5.9, 0, "boots-on-tile-run", "FIRST CHOICE for the run: the same boots and tiles, the five steps of his run"],
+   ["fs_235712", 1.8, 29, "boots-on-tile-steady", "boots walking on tile, 620 ms, 27 s, hardly any noise behind them; after a tenth of a second nothing is left of the step. Brighter than 01. Enough steps for a whole set"],
+   ["fs_813622", 0, 0, "slab-in-a-foley-pit", "six slow single steps on a slab of concrete in a foley pit, silence between, flat and short"],
+   ["fs_765870", 0, 0, "leather-boots", "leather boots, 700 ms, dull and deep; the page does not name the floor"],
+   ["fs_138094", 18.8, 0, "loafers-on-tile", "a man's flat work shoes on a tile floor, quick, about 500 ms. Made with the hands in the shoes: no weight of a man in it"],
+   ["fs_138086", 0.7, 11.2, "loafers-on-tile-slower", "the same shoes and floor, slower"],
+   ["fs_509533", 0, 0, "boots-on-tile-heel-and-toe", "boots on tile, 850 ms; the first instant is sharper, heel and toe are heard apart"],
+   ["fs_349865", 0, 0, "heavy-boots-noisy", "heavy boots on tile, 550 ms; the page itself calls it a bit noisy"],
+   ["fs_770083", 0, 0, "two-knights-walk-and-run", "two in boots on a tiled floor, close, no echo: they walk, then run. Always two at once, so only single moments could be used. By the author of the boots in the bone steps that passed (fs_770084)"]]}
 }
