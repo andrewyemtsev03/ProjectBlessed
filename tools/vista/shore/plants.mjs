@@ -27,9 +27,16 @@ T -1.6 -.4 1.15 2.7 | T 1.7 .2 1.2 3.3 | F -.1 .9 1.1 | F -3.0 .7 1.05 | F 3.2 1
 const LIST=`
 # THE ARRIVAL COVE. Where the rock of the cape ends the green begins, low at first
 G round -92.9 -5.4 48 .92 | G lean -89.9 -8.3 42 | G bank -85.9 -11.4 24 | G roots -81.6 -13.5 16 | G treefern -76.0 -13.4 -4 | G pair -70.4 -12.7 3 | G round -65.4 -13.6 4
-F -95.6 -4.3 .85 | F -94.9 -5.4 1.0 | S -95.8 -5.9 .8 | B -94.2 -7.6 1.1 1.3 | F -95.6 -7.4 1.0
+F -95.6 -4.3 .85 | F -94.9 -5.4 1.0 | S -94.0 -4.5 .8
+# the crown of the cape (plan.mjs: TIDE): the wood comes up to the back of the rock and looks over it
+G round -110.3 -9.1 -2 | G lean -105.6 -9.9 8 | G bank -100.9 -9.5 20 .95 | F -112.4 -7.6 1.0 | F -108.0 -8.2 .9 | U -106.9 -8.7 .9 | F -103.1 -9.0 .95 | F -98.9 -7.6 1.0 | B -97.5 -7.3 1.1 1.2 | F -98.3 -5.9 .9 | S -97.5 -5.0 .8 | U -98.3 -4.7 .8
+# and behind that it closes
+G fernery -111.3 -12.7 -14 | G thick -113.0 -11.2 -30 .95 | G thick -106.4 -13.5 0 | G treefern -101.7 -13.5 14 | G thick -97.3 -11.8 30 .95 | K -113.3 -16.0 1.05 3.4 4.2 | K -108.3 -17.8 1.1 3.5 4.6 | K -102.7 -18.0 1.05 3.4 4.4
+G round -113.4 -11.0 -20 | G thick -115.2 -12.9 -10 | G fernery -116.6 -16.4 -16 | G thick -111.9 -16.0 0 | K -118.0 -19.4 1.1 3.5 4.4 | K -113.0 -21.0 1.05 3.4 4.6
+# on the rock itself: what has found a crack
+F -111.1 -3.6 .75 ^ | F -110.5 -4.6 .95 ^ | B -109.7 -5.5 .9 .9 ^ | F -108.4 -6.7 .85 ^ | F -106.4 -6.5 .7 ^ | U -105.0 -7.5 .8 ^ | F -103.8 -6.6 .9 ^ | F -102.6 -7.6 .85 ^ | S -101.4 -6.5 .75 ^ | F -100.6 -4.6 .6 ^ | F -108.7 -2.6 .5 ^ | F -104.6 -3.2 .5 ^ | F -104.1 -4.0 .65 ^
 # stones before the cape, the sea has rolled them round
-R -94.3 -2.2 .52 30 6 | R -93.5 -1.5 .27 200 | R -93.0 -2.5 .16 90 | R -93.7 7.6 .38 140 -6 | R -92.9 8.5 .20 20 | R -94.6 8.6 .60 250 5
+R -97.4 2.9 .46 120 -5 | R -109.6 1.5 .80 20 4 | R -108.3 3.3 .34 250 | R -110.6 3.5 .52 140 -6 | R -94.3 -2.2 .52 30 6 | R -93.5 -1.5 .27 200 | R -93.0 -2.5 .16 90 | R -93.7 7.6 .38 140 -6 | R -92.9 8.5 .20 20 | R -94.6 8.6 .60 250 5
 # behind the first row
 G thick -90.6 -13.0 40 | G thick -86.0 -15.8 20 | G thick -77.9 -18.3 0 | G thick -71.6 -17.0 0 | G low -67.0 -17.6 0
 # the wood beside the path to the glade, low on the side one looks from

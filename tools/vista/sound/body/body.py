@@ -27,11 +27,10 @@ def wound(i):
     x = mix(.46, (env(band(piece('jv_leather4', a, .3, .9, 10), 90, 5000), (0, 0), (.06, 0), (.3, -24)), 0, 0), (env(band(piece('jv_clothfight', b, .26, .8), 70, 3500), (0, 0), (.05, 0), (.26, -22)), .002, 0), (env(band(piece('jv_boxing', c, .22, .85), 45, 320), (0, 0), (.05, 0), (.22, -20)), 0, -5))
     return ends(soft(shelf(x, 2500, -5), 4)+mix(.46, (env(band(piece('fs_444726', AIR[i], .34, 1., 14), 250, 7000), (0, -6), (.05, 0), (.14, -3), (.34, -24)), .07, -9)), .002, .1)
 
-# a light heavy-toed runner on soft ground: one landing, as a dog's pad made it that came running, and far under it two claws that touch. Nothing after that, so that many of them stay many landings. The listener's moments (Agent 178): the dog before it rushes past (2.2 to 4.25), the softest of the claws
-LANDS = (2.621, 2.987, 3.365, 3.751, 3.858, 4.071); CLAW = ((1.681, 1.752), (2.523, 3.066), (12.537, 12.637), (12.883, 13.425), (17.015, 17.721), (17.992, 18.265))
+# a light heavy-toed runner on soft ground: one landing, as a dog's pad made it that came running, and nothing else: with two claws over it a pack rattled (the listener). Nothing after it, so that many of them stay many landings. Her moments (Agent 178): the dog before it rushes past (2.2 to 4.25)
+LANDS = (2.621, 2.987, 3.365, 3.751, 3.858, 4.071)
 def step(i):
-    t = LANDS[i]-.022; foot = env(under(soft(band(piece('fs_827320', t, .15, 1., 12), 110, 4500), 4), 220, -3), (0, -14), (.015, 0), (.05, 0), (.085, -10), (.12, -32)); claw = lambda k: env(band(piece('fs_569255', CLAW[i][k]-.004, .03), 2200, 8000), (0, -6), (.004, 0), (.03, -30))
-    return ends(mix(.16, (foot, 0, 0), (claw(0), .028+.004*(i % 3), -13), (claw(1), .052+.005*(i % 2), -16)), .006, .04)
+    foot = env(under(soft(band(piece('fs_827320', LANDS[i]-.022, .15, 1., 12), 110, 4500), 4), 220, -3), (0, -14), (.015, 0), (.05, 0), (.085, -10), (.12, -32)); return ends(mix(.16, (foot, 0, 0)), .006, .04)
 
 # fire lives on a body: it breathes, quietly and never evenly. The listener's moments (Agent 178): paper burning, the soft places between its snaps, without the rumble of the wind; and far under it the slow flutter of a torch
 SOFT = (10.12, 12.04, 24.12, 29.04); FLUTTER = (17.06, 18.86, 23.0, 24.92); SWELL = (((.14, -2), (.30, -7), (.52, 0), (.70, -6)), ((.22, 0), (.44, -8), (.60, -3), (.74, -7)), ((.10, -5), (.26, -1), (.50, -9), (.66, -2)), ((.32, 0), (.52, -5), (.62, -4), (.78, -10)))
@@ -61,7 +60,7 @@ def slosh(i):
     return ends(soft(shelf(mix(1.05, (env(f(a, .78), (0, -6), (.06, 0), (.5, 0), (.78, -22)), 0, 0), (env(f(b, .5), (0, -10), (.08, 0), (.3, 0), (.5, -24)), .52, -5)), 2500, -4), 4), .012, .15)
 
 # which take of it goes into which file, and how loud (loudest twentieth of a second). The listener threw out the blows 0 and 1, the parchment 2 and 3, the glass 0, and had the rest of these three 2, 4 and 3 dB lower
-SETS = {'wound': (wound, {2: ('wound0', -15.97), 3: ('wound1', -15.09), 4: ('wound2', -15.10)}), 'step': (step, {i: (f'shore/runner-step{i}', -24.75) for i in range(6)}), 'burn': (burn, {i: (f'more/burn{i}', -26.5 if i < 3 else -28.5) for i in range(4)}),
+SETS = {'wound': (wound, {2: ('wound0', -15.97), 3: ('wound1', -15.09), 4: ('wound2', -15.10)}), 'step': (step, {i: (f'shore/runner-step{i}', -27.75) for i in range(6)}), 'burn': (burn, {i: (f'more/burn{i}', -26.5 if i < 3 else -28.5) for i in range(4)}),
         'look': (look, {i: (f'more/ui_look{n}', -38.16) for n, i in enumerate((0, 1, 4, 5))}), 'throat': (throat, {i: (f'shore/runner-click{i}', -25) for i in range(4)}), 'slosh': (slosh, {i: (f'hand/handslosh{n}', -29.81) for n, i in enumerate((1, 2))})}
 if __name__ == '__main__':
     for s in _a[2:] or SETS:
