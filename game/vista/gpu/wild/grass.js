@@ -1,7 +1,7 @@
 // GRASS, in the areas a person has drawn for it (js/wild/dress/*.js: grass), round him only: the card itself says in every picture where each tuft stands (wgsl/wild-grass-cull.wgsl) and draws its blades (wgsl/wild-grass.wgsl). Nothing of it is kept anywhere, and toward its rim it gets thinner and is gone.
 import {frame} from '../frame.js';import {N as PTS,CELL} from './sea.js';
 export const FILES=['wild-tuft','wild-grass-cull','wild-grass'];
-/* by quality: how far, metres between two tufts, drawn finely to here, how thick, how many there can be */const LAWN={High:[48,.20,16,1],Medium:[38,.25,12,1],Low:[26,.34,9,.9]},ROOM=120000;
+/* by quality: how far, metres between two tufts, drawn finely to here, how thick, how many there can be */const LAWN={High:[30,.145,24,1],Medium:[27,.18,20,1],Low:[23,.25,14,1]},ROOM=120000;
 export class Grass{
  // masks: js/wild/dresser.js, mask; D: the plan's picture of distances; land: js/wild/land.js
  constructor(w,masks,D,land){const g=this.g=w.g,U=GPUBufferUsage;this.w=w;this.D=D;this.land=land;this.L=g.buf('lawn',new Float32Array(28),U.UNIFORM);this.f=new Float32Array(28);const ix=[];for(let b=0;b<6;b++)for(const i of[0,1,2,2,1,3,2,3,4,4,3,5,4,5,6])ix.push(b*7+i);this.ix=g.buf('blades',new Uint16Array(ix),U.INDEX);

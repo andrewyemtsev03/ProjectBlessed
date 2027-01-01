@@ -3,7 +3,7 @@
    solid: what stops him: a radius in metres, or [half x, half z]; left out: nothing
    After a change of file, base or cut, and after a new model: node tools/vista/world/kit.mjs (the shorter lists of triangles for the distance, their shadows, their light copies) */
 export const KIT={
- old:{file:'shore/oldtree',tint:[.74,.68,.60],moss:.55,grey:.35,solid:1.15},
+ old:{file:'shore/oldtree',tint:[1.02,.95,.80],moss:.95,grey:.4,wrap:.92,solid:1.15},
  stem:{file:'shore/trunk',tint:[.80,.74,.66],moss:.35,grey:.2,cut:1.84,solid:.45},
  scored:{file:'shore/scored',tint:[.74,.72,.68],moss:.4,grey:.45,solid:1.35},
  giant:{file:'shore/giant',tint:[.70,.66,.58],moss:.8,grey:.35,solid:[1.15,6.4]},
@@ -15,8 +15,14 @@ export const KIT={
  kerb_b:{file:'sundial/ruins/kerb_b',tint:[.70,.72,.68],moss:.5,grey:.8,shade:false},
  kerb_c:{file:'sundial/ruins/kerb_c',tint:[.70,.72,.68],moss:.6,grey:.8,shade:false},
  way:{file:'shrine/props/waymarker',tint:[1.9,1.86,1.72],moss:.5,grey:.35,solid:.35},
- statue:{file:'shore/statue',tint:[.60,.62,.57],moss:.75,grey:.7,base:[9.75,0,-2.1]},
- plinth:{file:'shore/plinth',tint:[.60,.62,.57],moss:.7,grey:.7,base:[9.75,0,-2.1],solid:[3.7,1.75]},
+/* a robed figure of stone out of the Frozen Shrine: here three times as large, a guardian who looks to the sea */
+ watcher:{file:'shrine/props/statue',tint:[2.1,2.0,1.75],moss:.55,grey:.85,solid:.95},
+/* the low walls beside the road and round the floor over the sea, out of the Red Court */
+ parapet:{file:'court/props/wall_low',tint:[.95,1.0,.98],moss:.6,grey:.85,solid:[2.9,.55]},
+ blocks:{file:'court/props/blocks_a',tint:[.95,1.0,.98],moss:.6,grey:.85,solid:1.1},
+ ruin:{file:'court/props/ruin_a',tint:[.95,1.0,.98],moss:.6,grey:.85,solid:[1.35,.5]},
+ shaft:{file:'sundial/ruins/column_stub_b',tint:[.86,.86,.78],moss:.55,grey:.8,solid:.72},
+ pillar:{file:'sundial/ruins/column_tall',tint:[.86,.86,.78],moss:.55,grey:.8,solid:.95},
  wall_a:{file:'sundial/ruins/wall_a',tint:[.68,.70,.66],moss:.6,grey:.8,solid:[1.35,.6]},
  wall_b:{file:'sundial/ruins/wall_b',tint:[.68,.70,.66],moss:.6,grey:.8,solid:[.85,.55]},
  stub:{file:'sundial/ruins/column_stub_a',tint:[.68,.70,.66],moss:.6,grey:.8,solid:.75},
