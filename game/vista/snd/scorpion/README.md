@@ -14,6 +14,15 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | wound1.wav | fs_365574, fs_635049, fs_877026 |
 | wound2.wav | fs_365574, fs_635049, fs_877027 |
 | wound3.wav | fs_365574, fs_528834, fs_635045, fs_635049 |
+| hurt0.wav | fs_437978 |
+| hurt1.wav | fs_437978 |
+| hurt2.wav | fs_437978 |
+| hurt3.wav | fs_437978 |
+| hurt4.wav | fs_437978 |
+| hurt5.wav | fs_437978 |
+| die0.mp3 | fs_437978 |
+| die1.mp3 | fs_437978 |
+| die2.mp3 | fs_437978 |
 | growl0.mp3 | jv_lionroar2 |
 | growl1.mp3 | jv_lionroar2 |
 | growl2.mp3 | jv_lionroar2 |
@@ -28,6 +37,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 |---|---|
 | fs_211606 | [Chicken Bone Break](https://freesound.org/s/211606/), by qubodup, CC0 |
 | fs_365574 | [Blunt Force Trauma (Clean and Juicy)](https://freesound.org/s/365574/), by TheFilmLook, CC0 |
+| fs_437978 | [G12-45-Tiger Hiss and Growl.wav](https://freesound.org/s/437978/), by craigsmith, CC0 |
 | fs_528834 | [Meaty Splosh](https://freesound.org/s/528834/), by magnuswaker, CC0 |
 | fs_635045 | [Flesh Stabs and Slashes](https://freesound.org/s/635045/), by sillygrizzlies, CC0 |
 | fs_635049 | [Flesh Stabs and Slashes 2](https://freesound.org/s/635049/), by sillygrizzlies, CC0 |

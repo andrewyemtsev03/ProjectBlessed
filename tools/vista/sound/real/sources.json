@@ -158,5 +158,14 @@
  "jv_lionroar2": {"item": "SSE_Library_ANIMALS", "file": "CAT WILD/ANMLWcat_Lion snarls & roars 2_CS_USC.flac", "by": null, "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
  "s_puddle": {"item": "designers-choice-complete", "file": "FOOTSTEPS/HUMAN/FEETHmn-Samsung Galaxy Smartphone, CU_Cold Puddle, Splashes_Nicholas Judy_TDC.wav", "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
  "x_run": {"item": "Red_Library_Footsteps_2", "file": "R10-46-Running in Water.wav", "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
- "k_flag": {"item": "Designers-Choice-Collection-Cloth", "file": "CLOTH/FLAP/CLOTHFlp-Blue Snowball Microphone, CU_Flag, Large, Flapping_Nicholas Judy_TDC.wav", "license": "https://creativecommons.org/publicdomain/zero/1.0/"}
+ "k_flag": {"item": "Designers-Choice-Collection-Cloth", "file": "CLOTH/FLAP/CLOTHFlp-Blue Snowball Microphone, CU_Flag, Large, Flapping_Nicholas Judy_TDC.wav", "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
+ "fs_231303": {"title": "Cockatoo flyby - 01.wav", "by": "Metalman101", "license": "CC0 1.0", "page": "https://freesound.org/s/231303/", "url": "https://cdn.freesound.org/previews/231/231303_2210464-hq.ogg"},
+ "fs_437978": {"title": "G12-45-Tiger Hiss and Growl.wav", "by": "craigsmith", "license": "CC0 1.0", "page": "https://freesound.org/s/437978/", "url": "https://cdn.freesound.org/previews/437/437978_2524442-hq.ogg"},
+ "fs_541377": {"title": "Great egret.WAV", "by": "joericortens", "license": "CC0 1.0", "page": "https://freesound.org/s/541377/", "url": "https://cdn.freesound.org/previews/541/541377_12021741-hq.ogg"},
+ "fs_675513": {"title": "S27-21 Alligator hiss twice.wav", "by": "craigsmith", "license": "CC0 1.0", "page": "https://freesound.org/s/675513/", "url": "https://cdn.freesound.org/previews/675/675513_2524442-hq.ogg"},
+ "fs_703554": {"title": "Moluccan Cockatoo - Vocalization 2", "by": "Shark_Anthony", "license": "CC0 1.0", "page": "https://freesound.org/s/703554/", "url": "https://cdn.freesound.org/previews/703/703554_3692246-hq.ogg"},
+ "fs_825293": {"title": "Haigur-1", "by": "inspire153", "license": "CC0 1.0", "page": "https://freesound.org/s/825293/", "url": "https://cdn.freesound.org/previews/825/825293_16094772-hq.ogg"},
+ "jv_cockatoo": {"item": "SSE_Library_BIRDS", "file": "TROPICAL/BIRDTrop_Cockatoo screeches_CS_USC.flac", "by": null, "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
+ "jv_macaw": {"item": "SSE_Library_BIRDS", "file": "TROPICAL/BIRDTrop_McCaw parrot screams_CS_USC.flac", "by": null, "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
+ "fs_834209": {"title": "Heron", "by": "Aenimamusica", "license": "CC0 1.0", "page": "https://freesound.org/s/834209/", "url": "https://cdn.freesound.org/previews/834/834209_15616019-hq.ogg"}
 }

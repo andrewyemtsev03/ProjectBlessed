@@ -15,27 +15,27 @@ Two questions for every one of them: is it an animal, or does one hear a machine
 | `runner-tear` | 3 | Wet meat pulled with braced feet: a sinew strains, holds, and goes. |
 | `runner-bone` | 3 | Two ribs knocked together, dry and dull, two or three times. |
 | `runner-click` | 3 | A handful of clicks far back in a closed throat, slowing down. |
-| `runner-bark` | 5 | A fox, hoarse: five barks, each stops another way. See design/SOUND-REVIEW.md, eighth batch, for all of these that were made anew. |
+| `runner-bark` | 9 | 0 to 4 a fox, hoarse, each stops another way; 5 to 8 herons. See design/SOUND-REVIEW.md, eighth batch, for all of these that were made anew. |
 | `runner-nip` | 3 | **Tell of the nip.** A hiss through the teeth that sharpens, and at .60 s the teeth. |
 | `runner-step` | 6 | Three claws bite into sand. Very quiet; twelve of them run. |
 | `runner-wade` | 7 | The same foot in the shallows (`wet`). |
 | `runner-scrape` | 2 | **Tell of the leap.** Hind claws tear sand backwards, twice, the second time harder. |
-| `runner-yelp` | 4 | Struck: the air knocked out of it. |
+| `runner-yelp` | 8 | Struck: the air knocked out of it. |
 | `runner-body` | 3 | A limp drop in sand, the tail whips after, it slides. |
 | `surf-part` | 3 | Water pushed apart and closing again. A push, no splash. |
 | `surf-runoff` | 2 | A sheet of water comes off the back, then strings, then drops. **Tell of the tail slap.** |
-| `surf-rattle` | 2 | Single beats deep in the chest that one could almost count. **Tell of the side snap.** |
+| `surf-rattle` | 4 | An alligator's breath out of a throat that shuts at uneven moments. **Tell of the side snap.** |
 | `surf-hiss` | 2 | A boiler lets go: long, low, wide, with spit in it. **Tell of the surge**, with the tail beating twice. |
 | `surf-jaws` | 3 | A heavy door falls shut on wet wood. |
 | `surf-belly` | 2 | A wet hide as heavy as a boat pushed over sand. |
 | `surf-tail` | 3 | A wide flat slap on water, and the water closes. |
-| `surf-choke` | 1 | Struck: the throat catches, then breath and water out of the nostrils. |
+| `surf-choke` | 6 | Struck: the throat shuts, and the air gets past it in uneven pieces. |
 | `surf-fallsand` | 1 | Forelegs give way, the jaw ploughs sand, at one second the side comes down, a breath. |
 | `surf-fallwater` | 1 | It rolls over in the shallows, air comes out through water, the sea closes. |
 | `flyer-snap` | 4 | The skin of the wing pulled tight in one jerk: leather. |
 | `flyer-beat` | 7 | One heavy stroke. Loudest .17 s after its start in every file; `flap` lays that on the moment the wing pushes hardest (`press`). |
 | `flyer-wind` | 2 | Wind in the holes of the skin as it goes over him. No whistle. |
-| `flyer-scream` | 3 | **Tell of the dive.** A barn owl, slowed and torn: up, over, and down. No note. |
+| `flyer-scream` | 8 | **Tell of the dive.** 0 to 2 a barn owl, 3 to 7 big parrots, slowed and torn: up, over, and down. No note. |
 | `flyer-clack` | 3 | Horn on horn, hollow, and once more, smaller. **Tell of the beak stab.** |
 | `flyer-beak` | 2 | A short thrust into sand, and it works itself loose. |
 | `flyer-knuckle` | 4 | Knuckles of a folded wing press into sand, the skin creaks. |
