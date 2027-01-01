@@ -6,7 +6,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 |---|---|
 | dr_warn_pull0.mp3 | jv_largedoor, jv_slowfloor |
 | dr_warn_pull1.mp3 | jv_largedoor, jv_slowfloor |
-| dr_warn_pull2.mp3 | jv_largedoor, jv_slowfloor |
 | dr_warn_clap0.mp3 | fs_249158, fs_467014, jv_bodydirt, jv_metslide, jv_stickbreak |
 | dr_warn_clap1.mp3 | fs_177045, fs_249158, fs_467014, jv_bodydirt, jv_metslide, jv_stickbreak |
 | dr_warn_clap2.mp3 | fs_177045, fs_249158, fs_467014, jv_bodydirt, jv_metslide, jv_stickbreak |

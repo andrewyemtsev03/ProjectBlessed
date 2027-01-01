@@ -362,3 +362,131 @@ Failed already, not here again: fs_571945, fs_571948, fs_571951 and fs_564893, a
 | `04-sand-690.wav` | steps in sand, 690 ms, quiet, noise behind them | all of it, 27 s | [sand_fs.wav](https://freesound.org/s/511781/), jerry.berumen | `fs_511781` |
 | `05-boots-gritty-ground.wav` | boots on gritty ground, single steps | all of it, 11 s | [Footsteps_Boots_Gritty_Ground_(Gravel).wav](https://freesound.org/s/530589/), Nox_Sound | `fs_530589` |
 | `06-run-in-sand.wav` | a run in sand, 270 ms, 5 s | all of it, 5 s | [Run in sand](https://freesound.org/s/813367/), Luisa_Sanchez | `fs_813367` |
+
+## sand-2
+
+The second search for the hero's steps in loose sand (`steps-sand`, held back). None of the first ten was it; 08 and 05 stay as references for character and pace
+
+Heard as: scraping, hard heel strikes, grains thrown separately  
+Wanted: one person in heavy boots on a dry dune, well above the water, 10 to 15 cm of loose sand, microphone close and out of the wind; walk, jog and sprint  
+Failed already, not here again: all ten of the first list
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-run-300.wav` | FIRST CHOICE for the sprint: a real run in sand, 300 ms, 13 steps; only a low hum below 150 Hz behind it | all of it, 5 s | [37-CorrerArena1.wav](https://freesound.org/s/430259/), Natymon | `fs_430259` |
+| `02-walk-same-set.wav` | the walk of the same set and author, 570 ms: with 01 one pair | all of it, 9 s | [22-PasosArena1.wav](https://freesound.org/s/430275/), Natymon | `fs_430275` |
+| `03-walk-600-quiet.wav` | 13 even steps in sand, 600 ms, quiet behind them; thin, no weight below 300 Hz | all of it, 8 s | [sand_footsteps (water splash and sand footsteps)](https://opengameart.org/content/water-splash-and-sand-footsteps), Peludo | `oga_sand` |
+| `04-moist-sand-470.wav` | moist sand, 470 ms, recorded in very fine detail | 24 to 40 s, 16 s | [Human_Steps_Sand_Moist.wav](https://freesound.org/s/403609/), LamaMakesMusic | `fs_403609` |
+| `05-run-350.wav` | a run in sand, 350 ms; a low rumble behind it that can be cut away | 54 to 75 s, 21 s | [Footsteps on sand.wav](https://freesound.org/s/383490/), Daphne_in_Wonderland | `fs_383490` |
+| `06-walk-550.wav` | the same person walking, 550 ms, the same rumble | 5 to 30 s, 25 s | [Footsteps on sand.wav](https://freesound.org/s/383490/), Daphne_in_Wonderland | `fs_383490` |
+| `07-beach-walk-quiet.wav` | a walk in beach sand, recorded very low | all of it, 10 s | [walking in beach sand.wav](https://freesound.org/s/655366/), 21100495 | `fs_655366` |
+| `08-walk-930.wav` | a slow walk, every step by itself, some wind | all of it, 8 s | [Walking in Sand.wav](https://freesound.org/s/570205/), RatBird | `fs_570205` |
+| `09-soft-sand-slow-then-fast.wav` | soft sand, slow and then faster; pebbles and rocks come later in the recording | 0 to 22 s, 22 s | [Footsteps-Sand-Pebbles-Rocks](https://freesound.org/s/710859/), NapierFreesound | `fs_710859` |
+| `10-run-270-thin.wav` | a run in sand, 270 ms, very bright (heard before as 06 of the glassworks' sand) | all of it, 5 s | [Run in sand](https://freesound.org/s/813367/), Luisa_Sanchez | `fs_813367` |
+
+## deepsnow-sprint
+
+The hero's sprint in deep snow (`steps-deepsnow-sprint`, held back). The run is cut from 03 of the first list
+
+Heard as: every contact doubles, a gallop underneath  
+Wanted: heavy boots running in ankle-deep fresh powder, microphone beside the way; no snowshoes, no crust  
+Failed already, not here again: fs_773740, and the twelve of the first list
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-run-240.wav` | FIRST CHOICE: a real sprint, 240 ms, 30 s at one pace, quiet behind. Snow over stones, bright: part of the crunch is stone | 0 to 30 s, 30 s | [Footsteps Running On Gravel Stones Snow Fast Pace.wav](https://freesound.org/s/565706/), ralph.whitehead | `fs_565706` |
+| `02-run-360-contact.wav` | a run in snow, 360 ms, only 2 s, recorded with a contact microphone | all of it, 2 s | [run in snow](https://freesound.org/s/816994/), Luisa_Sanchez | `fs_816994` |
+| `03-deep-snow-660.wav` | deep snow, a brisk walk, 660 ms, full below | all of it, 30 s | [Footsteps in the deep snow.wav](https://freesound.org/s/496244/), tosha73 | `fs_496244` |
+| `04-four-heavy-steps.wav` | four heavy steps in snow, silence between: each could be cut short | all of it, 5 s | [FOOT_STEPS_SNOW_HEAVY.wav](https://freesound.org/s/543385/), alexo400 | `fs_543385` |
+| `05-made-in-a-studio.wav` | snow steps made in a studio, about 530 ms | all of it, 7 s | [Foley Snow Footsteps .wav](https://freesound.org/s/187381/), jamesrodavidson | `fs_187381` |
+| `06-outdoors-with-crust.wav` | real snow outdoors, a step every .9 s, close and deep; the crust cracks, no run | all of it, 30 s | [Footsteps in the snow  #3](https://bigsoundbank.com/steps-in-the-snow-3-s3363.html), Joseph Sardin | `bsb_3363` |
+| `07-walk-with-noise.wav` | a walk in snow, wind and something else between the steps | all of it, 19 s | [STEP IN SNOW](https://freesound.org/s/411834/), SamuelGremaud | `fs_411834` |
+
+## tile-2
+
+The second search for the hero's walk and run on the tiles of the tombs (`steps-tile-walk`, `-run`, held back; stone is borrowed meanwhile)
+
+Heard as: loose debris, scraping, hollow wooden clops  
+Wanted: flat leather-soled boots on tightly fitted stone or ceramic tiles, a quiet furnished room, 40 to 60 cm; the game adds the echo  
+Failed already, not here again: the nine of the first list, fs_555868, fs_558812
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-leather-sole-slow.wav` | FIRST CHOICE for the walk: a leather sole on concrete in a silent studio, about 1 s a step, silence between. The page calls the concrete gritty: a little grit may be heard | 0 to 40 s, 40 s | [Footsteps Leather Concrete](https://freesound.org/s/546827/), Kinoton | `fs_546827` |
+| `02-leather-sole-quick.wav` | FIRST CHOICE for the run: the same shoe and room, 470 ms | 74 to 84 s, 10 s | [Footsteps Leather Concrete](https://freesound.org/s/546827/), Kinoton | `fs_546827` |
+| `03-tile-quick-390.wav` | tiles, a man in tennis shoes, clean and dry: a few walking steps, then 380 ms | all of it, 18 s | [Footsteps, Tile, Male Tennis Shoes, Fast Pace.wav](https://freesound.org/s/170501/), SpliceSound | `fs_170501` |
+| `04-tile-quick-410.wav` | tiles, close, mostly 380 to 430 ms | all of it, 24 s | [Footsteps on Tiles.wav](https://freesound.org/s/50725/), RutgerMuller | `fs_50725` |
+| `05-tile-and-cloth.wav` | tiles, slow, with the cloth of the clothes | 4 to 26 s, 22 s | [SFX-Footsteps,Tiles,Cloth](https://freesound.org/s/776161/), soundandmelodies | `fs_776161` |
+| `06-stone-tile-floor.wav` | a stone tile floor, 6 s | all of it, 6 s | [footstops - stone tile floor.wav](https://freesound.org/s/117631/), soundmary | `fs_117631` |
+| `07-heavy-boots-jog-concrete.wav` | heavy boots jogging and stopping on concrete, very clean: weight rather than leather | all of it, 13 s | [Boots Heavy Steps Concrete Jogging and Stops_PSE_FTS_kbvAd](https://freesound.org/s/788231/), amsaenz03 | `fs_788231` |
+| `08-run-240.wav` | a run on a hard floor, 240 ms, 3 s | all of it, 3 s | [running](https://freesound.org/s/443218/), Topschool | `fs_443218` |
+| `09-stone-600.wav` | sneakers on stone, 600 ms, a room behind | all of it, 17 s | [Footsteps stone + sneaker](https://freesound.org/s/677069/), xkeril | `fs_677069` |
+
+## runner-feet-2
+
+The second search for the desert runners' feet (`runner-feet`, held back)
+
+Heard as: a continuous flutter  
+Wanted: a large ground bird walking and running on dry sandy soil, 30 to 50 cm away: one soft landing with two or three tiny claw contacts  
+Failed already, not here again: the nine of the first list, the Joao_Janz sand set, fs_571955
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-fox-run-on-grass.wav` | FIRST CHOICE: the run of a fox, made by hand for a film, on short grass: light landings in pairs, as a four-legged animal sets them down; each could be taken alone | all of it, 10 s | [21-CorrerZorroGrama.wav](https://freesound.org/s/430274/), Natymon | `fs_430274` |
+| `02-fox-on-sand.wav` | the same fox walking on sand; uneven, soft | all of it, 6 s | [13-PasosArenaZorro.wav](https://freesound.org/s/430284/), Natymon | `fs_430284` |
+| `03-claws.wav` | animal claws made by hand: dry tiny contacts, nothing else; for the two or three claws of a landing | 0 to 20 s, 20 s | [Claws animal (foley)](https://freesound.org/s/569255/), Nakhas | `fs_569255` |
+| `04-dog-paws-kitchen.wav` | a dog on a kitchen floor: real pads and claws, but the floor is hard | all of it, 7 s | [Dog paws on a kitchen floor.mp3](https://freesound.org/s/384403/), Caitlin_100 | `fs_384403` |
+| `05-dog-runs-past.wav` | a dog runs past on soft ground: real light weight, 5 s, something hums | all of it, 5 s | [Dog Running Past](https://freesound.org/s/827320/), qubodup | `fs_827320` |
+| `06-person-runs-in-sand.wav` | sand-2 01 again: a light run in loose sand, to be taken apart into single landings | all of it, 5 s | [37-CorrerArena1.wav](https://freesound.org/s/430259/), Natymon | `fs_430259` |
+
+## cave-drops-2
+
+The second search for the drops in the cave (`cave-drops`, held back)
+
+Heard as: mouth clicks  
+Wanted: single irregular drops into a shallow pool in a small stone recess, about a metre away; no stream, voices or bats  
+Failed already, not here again: the eight of the first list, fs_249929, fs_670850, fs_770033, jv_spillconc
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-into-water-irregular.wav` | FIRST CHOICE: single drops falling into water, irregular, each different, quiet between. No stone round it: the game could give it that | all of it, 33 s | [AAD WATER DRIPPING INTO WATER](https://freesound.org/s/815419/), AwenAudio | `fs_815419` |
+| `02-drops-1.wav` | single drops into water, close, one every 1.4 s, quiet behind | all of it, 20 s | [Water drops  #1](https://bigsoundbank.com/drops-of-water-1-s1384.html), Joseph Sardin | `bsb_1384` |
+| `03-drops-2.wav` | the same place, another pass | all of it, 22 s | [Water drops  #2](https://bigsoundbank.com/drops-of-water-2-s1385.html), Joseph Sardin | `bsb_1385` |
+| `04-real-cave.wav` | a real cave, water dripping; a far aeroplane | 0 to 60 s, 60 s | [Teufelsfelsen Cave Dripping Water – Distant Aircraft Overflight (Pirmasens Field Recording) - 20250814_006](https://freesound.org/s/843936/), TSP-Talk | `fs_843936` |
+| `05-giant-cave-slow.wav` | slow drops with the whole echo of a giant cave, one every 3 to 4 s; dark, made wet by the echo | 0 to 60 s, 60 s | [Drips, Giant Cave Drips, Slow](https://freesound.org/s/870748/), CHallSmith | `fs_870748` |
+
+## hand-wet
+
+The Hanged Hand lets go, the wet part (`hand-lets`, held back; its leather is cut from 03 of the first list)
+
+Heard as: suction pops  
+Wanted: a soaked leather glove opening slowly round a wet forearm or a smooth wooden handle, 20 to 30 cm, ending in drips  
+Failed already, not here again: the eight of the first list, fs_447928, fs_447929, fs_670850, fs_677288, fs_770033, fs_249929, jv_wringwet
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-sponge-and-drips.wav` | FIRST CHOICE: a full sponge pressed and let go, then single drips | all of it, 30 s | [Sponge squeeze .wav](https://freesound.org/s/391121/), Alexbuk | `fs_391121` |
+| `02-gel.wav` | wet gel between the hands, slow, silence between: single openings | all of it, 29 s | [Gel Squelches.wav](https://freesound.org/s/593990/), mincedbeats | `fs_593990` |
+| `03-rubber-lets-go.wav` | something wet and elastic that holds and lets go, 28 s; near to suction at times | all of it, 28 s | [Rubber-Like Suction and Release – Hollow Resonant Sounds](https://freesound.org/s/888356/), Audio_Opus | `fs_888356` |
+| `04-squelches.wav` | short wet presses with weight, 600 ms | all of it, 10 s | [squelching.mp3](https://freesound.org/s/547446/), tiddles451 | `fs_547446` |
+| `05-lotion.wav` | lotion between the hands, light and close | all of it, 26 s | [Wet Lotion Rubbing](https://freesound.org/s/528529/), YourMynx | `fs_528529` |
+| `06-lemon-torn.wav` | a wet lemon torn slowly apart: fibres giving way, then drips | 0 to 45 s, 45 s | [Tearing Apart a Juicy Lemon](https://freesound.org/s/738788/), CheatinSloth | `fs_738788` |
+| `07-mud-thick.wav` | thick wet mud, pulled | all of it, 8 s | [Wet Muddy Squelching – Thick Sticky Organic Sounds](https://freesound.org/s/888367/), Audio_Opus | `fs_888367` |
+
+## earth-sprint
+
+The hero's sprint on earth (`steps-earth`, held back; walk and run are cut from 05 and 02 of `earth`)
+
+Heard as: no source in the first list  
+Wanted: heavier boots on a dry compacted woodland trail without leaves or stones  
+Failed already, not here again: fs_264469
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-run-dry-dirt-300.wav` | FIRST CHOICE: a run on dry dirt, 300 ms, 17 steps, silence behind | all of it, 7 s | [Running on dry dirt](https://freesound.org/s/813374/), Luisa_Sanchez | `fs_813374` |
+| `02-trail-run-320.wav` | a trail run, 320 ms, 9 steps, full below, quiet behind | all of it, 3 s | [trail running 2 edit](https://freesound.org/s/816841/), Luisa_Sanchez | `fs_816841` |
+| `03-forest-floor-jog-and-run.wav` | one person on a soft forest floor (moss), close: jog at 410 ms, then a run at 305 ms | 18 to 36 s, 18 s | [Footsteps Moss - Forest, walk, jog & run](https://freesound.org/s/770095/), Vrymaa | `fs_770095` |
+| `04-forest-floor-walk.wav` | the same person, 485 ms | 0 to 18 s, 18 s | [Footsteps Moss - Forest, walk, jog & run](https://freesound.org/s/770095/), Vrymaa | `fs_770095` |
+| `05-jog-dirt.wav` | one person jogging on dirt, 430 ms, some wind below | 9 to 23 s, 14 s | [Footsteps-Dirt-Jogging-1Person.wav](https://freesound.org/s/625451/), tallfunnyjew | `fs_625451` |
+| `06-run-in-place-340.wav` | dirt, the same shoes as the chosen run (`earth` 02), running on the spot, 340 ms | all of it, 11 s | [Running in place Dirt Tennis Shoes.wav](https://freesound.org/s/319224/), worthahep88 | `fs_319224` |
+| `07-five-single-steps.wav` | five single steps on earth and grass, silence between | all of it, 4 s | [Footsteps - Dirt, Grass, Ground, Nature](https://freesound.org/s/813621/), SecureSubset | `fs_813621` |

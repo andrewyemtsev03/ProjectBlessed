@@ -2,8 +2,7 @@
 //   handSounds(A,H)   once. A: the armed hero, H: the Hands. Files snd/fight/relic/hand*.wav, cut from recordings by tools/vista/sound/real/real.py
 //   flood  his shadow runs out as water      breaks  an arm comes through it, streams, and drops fall back from the raised fingers      shuts  wet hide drawn tight round whoever it holds      lets  skin comes off skin, the water sucks at the wrist      sinks  the water closes over it
 // Up to twelve arms come one after the other every .085 seconds, always the same: heard one by one that would be a motor. So only some of them are heard, never after an even time, and the first loudest: of each kind no more than MOST in one go, and GAP seconds (about) between two
-import {held} from './unheard.js';
-const LIST={flood:2,shuts:6,sinks:3,...!held('hand-breaks')&&{breaks:4},...!held('hand-lets')&&{lets:5}},GAP={breaks:.16,shuts:.14,lets:.2,sinks:.4},MOST={breaks:4,shuts:4,lets:3,sinks:2},R=Math.random,turn=R()*3|0,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const LIST={flood:2,shuts:6,sinks:3,breaks:4,lets:5},GAP={breaks:.16,shuts:.14,lets:.2,sinks:.4},MOST={breaks:4,shuts:4,lets:3,sinks:2},R=Math.random,turn=R()*3|0,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export function handSounds(A,H){const S=A.F.snd,was={};for(const [k,n] of Object.entries(LIST))A.bring('relic/hand'+k,n,'fight/relic/hand'+k,'wav',0);
  const play=(k,p,o)=>S.play('relic/hand'+k,{at:[p.x,p.z],far:13,w:.10,vary:.05,...o}),T=()=>S.c?.currentTime??performance.now()/1e3;
  // a: the arm. The bigger it is, the deeper and louder
