@@ -46,11 +46,11 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | last0.mp3 | fight/serpent/last0, fs_437933, jv_boarfight |
 | last1.mp3 | fight/serpent/last0, fs_527844, jv_boarfight |
 | last2.mp3 | fight/serpent/last0, jv_boarfight |
-| tick_fire0.wav | fs_870180, jv_campcrackle |
-| tick_fire1.wav | fs_870180, jv_campcrackle |
-| tick_fire2.wav | fs_870180, jv_campcrackle |
-| tick_fire3.wav | fs_870180, jv_campcrackle |
-| tick_fire4.wav | fs_870180, jv_campcrackle |
+| tick_fire0.wav | fs_734243 |
+| tick_fire1.wav | fs_734243 |
+| tick_fire2.wav | fs_734243 |
+| tick_fire3.wav | fs_734243 |
+| tick_fire4.wav | fs_734243 |
 | tick_ice0.wav | fs_168712, jv_icecreak |
 | tick_ice1.wav | fs_168712, jv_icecreak |
 | tick_ice2.wav | fs_168712, jv_icecreak |
@@ -70,12 +70,11 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_439280 | [Angry tiger.wav](https://freesound.org/s/439280/), by schots, CC0 |
 | fs_527844 | [Alligator Growls 02.wav](https://freesound.org/s/527844/), by D.jones, CC0 |
 | fs_559079 | [Foley_Leather_Stress_Mono.wav](https://freesound.org/s/559079/), by Nox_Sound, CC0 |
+| fs_734243 | [Striking Matches](https://freesound.org/s/734243/), by yfjesse, CC0 |
 | fs_844329 | [Stone Slab Door Grinding - Heavy Rock Scrape (Mono)](https://freesound.org/s/844329/), by NahuelMartinez, CC0 |
-| fs_870180 | [Water Poured onto a Burning Fireplace – Hissing Steam and Sizzling Embers](https://freesound.org/s/870180/), by bassimat, CC0 |
 | jv_bigdrag | [R10-52-Large Object Dragged on Ground.flac](https://archive.org/details/Red_Library_Foley_Props_1), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_boarfight | [ANMLMisc-FIGHT_Panther and wild boar fight_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_camel1 | [ANMLWild_Camels grunt and call; birds in bg_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
-| jv_campcrackle | [FIREBurn-Samsung Galaxy Smartphone, CU_Campfire Crackling_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Fire), by Nicholas A. Judy, CC0 |
 | jv_elesnort | [R01-33-Elephant Snort.flac](https://archive.org/details/Red_Library_Animals_Misc), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_eletrump | [R01-34-Elephant trumpet.flac](https://archive.org/details/Red_Library_Animals_Misc), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_horsebreath | [R23-49-Horse Breathing.flac](https://archive.org/details/Red_Library_Animals_Horses_4), by USC School of Cinematic Arts / Sunset Editorial, CC0 |

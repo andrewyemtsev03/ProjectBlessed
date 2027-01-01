@@ -9,11 +9,11 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | mjolnir-flesh2.wav | fs_211606, fs_365574, fs_545562, fs_706979, fs_877027, jv_boxing, jv_ram, jv_wringwet |
 | mjolnir-flesh3.wav | fs_211606, fs_365574, fs_528834, fs_545562, fs_706979, jv_boxing, jv_ram, jv_wringwet |
 | mjolnir-flesh4.wav | fs_211606, fs_365574, fs_396133, fs_545562, fs_706979, jv_boxing, jv_ram, jv_wringwet |
-| mjolnir-hide0.wav | fs_211606, fs_365574, fs_545562, fs_649084, fs_706979, jv_bodydirt, jv_ram |
-| mjolnir-hide1.wav | fs_211606, fs_365574, fs_545562, fs_649084, fs_706979, jv_bodydirt, jv_ram |
-| mjolnir-hide2.wav | fs_211606, fs_365574, fs_545562, fs_649084, fs_706979, jv_bodydirt, jv_ram |
-| mjolnir-hide3.wav | fs_211606, fs_365574, fs_545562, fs_649084, fs_706979, jv_bodydirt, jv_ram |
-| mjolnir-hide4.wav | fs_211606, fs_365574, fs_545562, fs_649084, fs_706979, jv_bodydirt, jv_ram |
+| mjolnir-hide0.wav | jv_leather4 |
+| mjolnir-hide1.wav | jv_leather4 |
+| mjolnir-hide2.wav | jv_leather4 |
+| mjolnir-hide3.wav | jv_leather4 |
+| mjolnir-hide4.wav | jv_leather4 |
 | mjolnir-horn0.wav | fs_211606, fs_365574, fs_545562, fs_706979, jv_ram, jv_rockdirt, n_nuts |
 | mjolnir-horn1.wav | fs_211606, fs_365574, fs_545562, fs_706979, jv_ram, jv_rockdirt, n_nuts |
 | mjolnir-horn2.wav | fs_211606, fs_365574, fs_545562, fs_706979, jv_ram, jv_rockdirt, n_nuts |
@@ -35,10 +35,10 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | mjolnir-bone2.wav | fs_211606, fs_365574, fs_545562, fs_706979, jv_ram, jv_rockdirt, n_nuts |
 | mjolnir-bone3.wav | fs_211606, fs_365574, fs_545562, fs_706979, jv_ram, jv_rockdirt, n_nuts |
 | mjolnir-bone4.wav | fs_211606, fs_365574, fs_545562, fs_706979, jv_ram, jv_rockdirt, n_nuts |
-| mjolnir-hit0.wav | fs_365574, fs_545562, fs_706979, jv_heavystone, jv_ram, jv_rockdirt |
-| mjolnir-hit1.wav | fs_365574, fs_545562, fs_706979, jv_heavystone, jv_ram, jv_rockdirt |
-| mjolnir-hit2.wav | fs_365574, fs_545562, fs_706979, jv_heavystone, jv_ram, jv_rockdirt |
-| mjolnir-hit3.wav | fs_365574, fs_545562, fs_706979, jv_heavystone, jv_ram, jv_rockdirt |
+| mjolnir-hit0.wav | fs_569555, jv_stakes |
+| mjolnir-hit1.wav | fs_569555, jv_stakes |
+| mjolnir-hit2.wav | fs_569555, jv_stakes |
+| mjolnir-hit3.wav | fs_569555, jv_stakes |
 | mjolnir-catch0.wav | fs_365574, fs_545562, fs_559079, fs_649084, jv_ram, jv_skinslap, v_cloth |
 | mjolnir-catch1.wav | fs_365574, fs_545562, fs_559079, fs_649084, jv_ram, jv_skinslap, v_cloth |
 | mjolnir-catch2.wav | fs_365574, fs_432502, fs_545562, fs_559079, jv_ram, jv_skinslap, v_cloth |
@@ -63,6 +63,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_538531 | [THICK GLASS HITS.mp3](https://freesound.org/s/538531/), by escobarrb26, CC0 |
 | fs_545562 | [kettlebell concrete drag metal rock stone earth.wav](https://freesound.org/s/545562/), by rsellick, CC0 |
 | fs_559079 | [Foley_Leather_Stress_Mono.wav](https://freesound.org/s/559079/), by Nox_Sound, CC0 |
+| fs_569555 | [Foley_Impact_Metal_Long_Mono.wav](https://freesound.org/s/569555/), by Nox_Sound, CC0 |
 | fs_649084 | [[ MPooman ] Baseball Glove Sounds (High Quality)](https://freesound.org/s/649084/), by MPooman, CC0 |
 | fs_706979 | [Hitting a brick with a sledgehammer. OWI.wav](https://freesound.org/s/706979/), by JesterWhoo, CC0 |
 | fs_753925 | [Axe chopping wood](https://freesound.org/s/753925/), by xkeril, CC0 |
@@ -75,9 +76,11 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | jv_bodydirt | [FGHTBf_Body falls on dirt; grunts_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_boxing | [FGHTImpt_Body hits; boxing punches; very noisy_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_heavystone | [ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac](https://archive.org/details/SSE_Library_ROCKS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
+| jv_leather4 | [R27-05-Foley Hits - Leather Wood Metal.flac](https://archive.org/details/Red_Library_Foley_Props_4), by the archive named on its page, CC0 |
 | jv_ram | [WEAPSiege_Battering ram an large heavy door_CS_USC.flac](https://archive.org/details/SSE_Library_WEAPONS), by the archive named on its page, CC0 |
 | jv_rockdirt | [DIRTMvmt_Falling rock & dirt debris_CS_USC.flac](https://archive.org/details/SSE_Library_DIRT_SAND), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_skinslap | [HMNSkin-Blue Snowball Microphone, CU_Claps, Slaps, Multiple_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Human), by Nicholas A. Judy, CC0 |
+| jv_stakes | [R28-41-Hammer Metal Stakes or Nails.flac](https://archive.org/details/Red_Library_Tools), by the archive named on its page, CC0 |
 | jv_stickbreak | [R04-32-Wood Sticks Break.flac](https://archive.org/details/Red_Library_Foley_Props_4), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_whoosh2 | [R26-31-Large Sword Whooshes.flac](https://archive.org/details/Red_Library_Weapons_Swords), by the archive named on its page, CC0 |
 | jv_wringwet | [R27-05-Foley Hits - Leather Wood Metal.flac](https://archive.org/details/Red_Library_Foley_Props_4), by the archive named on its page, CC0 |

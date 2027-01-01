@@ -1,9 +1,9 @@
 // How the Carrion runners sound (id runner, files snd/fight/shore/runner-*). Twelve of them at once: one bark at a time, few feet, and every blow that kills one is heard.
 //   hear(name,{id,x,z,..})   what the place tells (ROAM.md: hears) and, for its body (runner.js), when a clip has it:  tears  knocks  clicks  barks  scrapes  body
 //   calm(beasts,dt)          every picture from the herd's step: tearing, bones and clicks while they feed, clicks while they circle him
-import {ShoreSound,hears,R,cl} from './shore-snd.js';
+import {ShoreSound,hears,R,cl} from './shore-snd.js';import {held} from './unheard.js';
 export {hears};
-export const LIST={'runner-tear':3,'runner-bone':3,'runner-click':3,'runner-bark':7,'runner-nip':5,'runner-step':6,'runner-wade':7/* the same foot in the shallows */,'runner-scrape':2,'runner-yelp':7,'runner-body':3};
+export const LIST={'runner-tear':3,'runner-bone':3,'runner-click':held('runner-throat')?3:4,'runner-bark':7,'runner-nip':5,'runner-step':6,'runner-wade':7/* the same foot in the shallows */,'runner-scrape':2,'runner-yelp':7,'runner-body':3};
 export class RunnerSound extends ShoreSound{
  constructor(ear){super(ear,LIST,12);this.answers=0;this.hit={}}
  bark(at,o){return this.speaks('runner-bark',{at,far:20,w:.14,must:true,most:1,...o},.1)}
