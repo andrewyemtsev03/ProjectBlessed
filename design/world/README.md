@@ -1,6 +1,6 @@
 # The open world: the layout
 
-One seamless continent, about 6 km across, with the town in its middle. One life. Five roads lead to five pinnacle bosses, each drops a key, and five keys open the Sixth Gate in the town. This folder is the plan, not the game: nothing in `game/` uses it yet. All names, and all creatures and places that are not built, are proposals.
+One seamless continent, about 6 km across, with the town in its middle. One life. Five roads lead to five pinnacle bosses. Each has a key that is never lost again, and five keys open the Sixth Gate in the town. This folder is the plan, not the game: nothing in `game/` uses it yet. All names, and all creatures and places that are not built, are proposals.
 
 | File | What it is |
 |---|---|
@@ -16,19 +16,51 @@ The owner, 2 Jan 2027: "I want the open world to have 5 pinnacle bosses, each pi
 
 ### Five journeys
 
-| Region | Road | On the way | Pinnacle and its sign | Distance |
+The built bosses stand on the way. The pinnacle waits behind them, in a lair of its own.
+
+| Region | Road | On the way | Lair | Distance |
 |---|---|---|---|---|
-| **The First Green**, south-west | the Carved Road | the Carvers' Deep; Club-tail | **The Tyrant** on the Lost Shore. Flyers always circle over the island | 3057 m |
-| **Rainward**, west | the City Road | Bellwraith, Our Lady | **The Last Door** in the Glassworks. Its kilns light the clouds | 3362 m |
-| **The Long Gold**, east | the Harvest Road | Toll Fort, the burning avenue | **The Two-Headed Serpent** in the Burning Field. The Smoke | 3090 m |
-| **The Hourless Sand**, south-east | the Caravan Road | the Broken Wheels in the Red Court | **The Sting-Tailed Beast** at the Sundial. A wall of sand that stands still | 3686 m |
-| **The High White**, north | the Valley Road | the Frozen Shrine, the Lamplighter | **The White Mother**, NEW, at the Glacier's Mouth. A plume of breath over the ice | 2954 m |
+| **The First Green**, south-west | the Carved Road | the Carvers' Deep, Club-tail, **the Tyrant** | The Masters' Garden, behind the shut temple gate on the beach | 3151 m |
+| **Rainward**, west | the City Road | Bellwraith, Our Lady, **the Last Door** | The Long Mole, the end of the walled-off harbour | 3914 m |
+| **The Long Gold**, east | the Harvest Road | Scythecrows, **the Serpent** | The Brink, the white cape behind the Burning Field | 3341 m |
+| **The Hourless Sand**, south-east | the Caravan Road | the Broken Wheels, **the Sting-Tailed Beast** | The Bowl, a round hollow in the last dunes | 4038 m |
+| **The High White**, north | the Valley Road | the Frozen Dead, the Lamplighter | The Glacier's Mouth, an ice cave | 2954 m |
 
-All five signs are seen from the town wall; the check proves it over the heights. Four pinnacles are built. Each road has at least one gate that is a place, and danger never falls along it.
+Each lair has one sign over it that is seen from the town wall. The island is larger toward the north than before, to hold the Garden; the built beach is unchanged. The Burning Field and the Sundial are back where they stood at first.
 
-**The new one, the White Mother:** a mammoth as tall as a house, half blind, lamps of lost travellers frozen into her coat. In the clear ice behind her sleeps her calf. A living animal with weight, breath and a reason; the other four pinnacles have nothing like her.
+### Three sets of pinnacles to pick from
 
-**What had to move:** the Burning Field stands 430 m farther east, on the chalk cape, so that it is the end of its region. The Sundial stands 155 m farther east. The cliff between wheat and canyon now has one way down, the Step Road. A wall with the Nave Door makes the street to the Glassworks lead past the Lady. The places themselves are unchanged.
+Every set uses the same five lairs, so the sets can also be mixed: one pinnacle from each region. On the map, "Keys" switches between them. None of them rings; on the island live dinosaurs only. In set C the built Serpent fight stays as it is, except for its last second: the body draws the beaten heads into the ground.
+
+**Set A: What the land grew over.** Five living animals, older than the roads; each one made its country. No built boss is among them. **Our advice.**
+
+| Lair | Pinnacle | What it is | How it fights | Key |
+|---|---|---|---|---|
+| The Masters' Garden | **The Pale Brooder** | A feathered dinosaur twelve metres tall on two legs, white as bone, a small head on a long neck, and on each hand three claws as long as scythes. Every animal on the island hatched under her. | She does not chase; she stands over her nest and mows. Long, slow, wide cuts that leave one way through, then a stamp, then the neck from above. Hurt, she lowers her arms like wings over him, and it gets dark inside. | The Third Claw: curved, white, and lighter than it looks |
+| The Long Mole | **The False Light** | The Harbour Light still flashes, and nobody tends it. It hangs from the brow of a deep-sea thing as large as a ship, which has hauled itself on to the mole on two thick, wrong arms: wet grey hide, a mouth like a sluice, no eyes worth the name. | It lures, then puts out its light: in the dark one hears only the wet weight coming. It slams, drags itself in a half circle, floods the apron with a wave and swallows whole stones. The light that comes back always shows where it is not. | The Cold Lamp: the lure itself, still glowing, cold as a fish |
+| The Brink | **Old Furrow** | A boar as high as a barn with two tusks on each side, ground to ploughshares. It was here before the farmers: every furrow of the Long Gold is its track, and people only learned to sow behind it. | It ploughs straight lines across the cape; the trenches stay and cut up the floor. It turns on the chalk edge and throws the ground itself. Whoever makes it miss at the brink sees a whole piece of the cape go. | The Share: the worn tip of a tusk, bright as a plough in spring |
+| The Bowl | **The Patient One** | The Bowl is not a hollow, it is a trap. At its bottom something the size of a house lies under the sand, six long arms spread to the rim, hide like baked clay, a jaw that opens sideways. All the dunes lean toward it. | The floor is its weapon: it lets the sand slide, he runs uphill. Arms break out where the sand trembles, and throw whole slopes. In the last phase it empties the Bowl and climbs out on all six. | The Side Jaw: a hooked tooth of something like horn; sand always trickles toward it |
+| The Glacier's Mouth | **The Long Sleeper** | A beast as long as the cave, grown into the glacier. Only its front half is free: a blind, grey head as large as a house, two forelegs with the nails worn flat, ribs that lift the ice with every breath. | It fights lying down, with sweeps of the head, its weight, and a breath that whitens the air. Each wound cracks the ice that holds it; in the last phase it pulls itself out and for the first time stands up. | The Worn Nail: a claw as long as an arm, ground flat by ten thousand years of holding on |
+
+**Set B: What people made.** Five giants of real skin, bone, iron, stone and straw, each built by the people of its region and never taken apart again. No built boss is among them.
+
+| Lair | Pinnacle | What it is | How it fights | Key |
+|---|---|---|---|---|
+| The Masters' Garden | **The Temple-Bearer** | The carvers built a temple no enemy could reach: on the back of a living long-necked dinosaur, thirty metres from nose to tail. The chains have grown into its hide. It is old, sore and furious, and the temple is still on it. | Four feet like pillars, a tail that clears half the garden, the neck that comes down like a tree. Stones fall from its back and become cover. Break the chains, and temple and rage slide off: the last phase is the animal alone, free, and much quicker. | The Chain Pin: grown round with skin; it took a long time to come out |
+| The Long Mole | **The Keelman** | The last work of the shipyard: a man of ship's ribs and boiled hide, sewn with rigging, drowned muscle on his arms, an anchor where the right hand should be. They built him to hold the harbour shut against the sea, and then walled him out. | He hauls: the anchor flies out, bites the stone and pulls him after it. He rips up bollards, wades off the apron and comes back over the other edge with a wave. Cut the seams, and his planks open on what still beats inside. | The Sail Needle: as long as a dagger, the thread still in it |
+| The Brink | **The Harvest Home** | Every autumn the farmers built a giant of straw, old iron and the bones of their oxen and burned it on the cape. One year it did not burn up. It stands eleven metres high, black, with embers in its chest and ploughshares for fingers. | It mows with both hands, sheds burning sheaves that go on fighting, and sets the grass alight in strips. The more straw it loses, the faster the iron under it moves. Wind from the sea fans it, and he can use that. | The Last Sheaf: seven ears of wheat, burnt black, and not one grain has fallen |
+| The Bowl | **The Owner of the Hand** | The stone hand at the Sundial belongs to somebody. He lies in the Bowl up to his chest: a king of red stone with sinews of dried hide and bronze, as tall as a tower, and he wants it back. | Only head, shoulders and one arm are free at first: the flat of the hand, the stump like a ram, sand swept over the whole floor. Then he gets his knees under him. Standing, he can only be reached at the sinews of the heels, until he kneels again. | The Ring Finger's Ring: bronze, wide as a belt: it fits the hand at the Sundial |
+| The Glacier's Mouth | **The Lampfather** | The pilgrims of the pass built a carrier for their greatest lamp: fourteen metres of iron bands and bound bone under a coat of a hundred pelts, hauling a lamp as big as a hut on a chain. It still walks its round. | The lamp is its weight and its weapon: dragged, swung, slammed. It lights only where the lamp is; outside the light the cold bites. In the last phase the chain breaks and it fights with bare iron hands, in the dark. | The Wick: a finger of plaited hair and iron, still glowing |
+
+**Set C: The Serpent and the hunters.** Keeps the Serpent and raises it: the two heads in the Burning Field are only its front. With it four great hunters, each of which hunts him in another way. The least new work.
+
+| Lair | Pinnacle | What it is | How it fights | Key |
+|---|---|---|---|---|
+| The Masters' Garden | **The Long Wing** | The flyers on the beach are its young. On the ground it is as tall as a house and walks on the knuckles of its folded wings; in the air its shadow covers the garden. Skin like old sails, a beak like a ship's bow. | It lands on him. It spears, vaults over him on its wings, beats the trees flat and him with them. It climbs, and only the shadow says where it will come down. Torn wings keep it on the ground, where it is slower and much worse. | The Wing Spur: a hooked thumb as long as a sword |
+| The Long Mole | **The Harbour Hound** | The city's watchdog, bred in the walls for generations until it was as high as the houses: hairless, wet, scarred, with a ship's chain round its neck that ends in the mole. They walled it out. It still guards. | The chain decides the floor: he learns how far it reaches, and it learns to use it, as a sweep, a snare, a whip. It feints, circles, pins. In the last phase the ring tears out of the stone, and there is no safe side any more. | The Collar Tongue: the iron tongue of a collar that two men could stand in |
+| The Brink | **The Serpent Entire** | In the Burning Field he has beaten two heads. The body drew them back into the ground, and the furrow it tore leads to the cape: there the rest of it comes out of the chalk, as thick as a tower, scarred, half of it burnt and half of it frozen. | The ground is its first weapon: coils rise, close, and leave a shrinking ring. Then both heads come again, one from each side of the cape, fire where it was frost. The end is fought along its back while it slides toward the edge. | The Twin Scale: one half hot, one half cold; they have grown together |
+| The Bowl | **Noon** | A lioness nine metres long, starved to rope and bone. Lightning has burned the sand into her hide: she wears a mane and flanks of green glass that cracks and grows with every move. | She hunts out of the light: glare first, then she is there. Long stalking circles, a leap across the whole Bowl, three blows, gone. Splinters stay on the floor and cut. Break the glass and she bleeds; then she no longer hides. | The Green Splinter: warm, and never dull |
+| The Glacier's Mouth | **The Floe-Breaker** | A tusked sea beast as heavy as thirty oxen, scarred grey hide over a hand of fat, that swims under the glacier and breaks the floor of its cave wherever it wants to breathe. | He sees its shadow under the clear ice; then the floor bursts. It heaves itself out, hacks with both tusks, rolls its weight over the cave and slides back. Every hole stays open, and the floor gets smaller. | The Short Tusk: broken long ago on something harder than ice |
 
 ### The Sixth Gate
 
@@ -36,7 +68,7 @@ Five gates lead out of the town. The sixth stands alone in the middle of the squ
 
 Below waits **the Blessed**, the one who already did all this: the hero's own body, hood, weapons and moves, used against him, first with iron, then with Bless, Chaos and Fate. It needs no new body. ("The Blessed" is also a name in the skill tree; if they must stay apart: the First One.)
 
-**How the world shows the keys**, without a word on the screen: a lamp burns over the town gate whose key is in its lock; the key stays in the lock; and out in the country the sign of that region goes out.
+**How the world shows the keys**, without a word on the screen: a lamp burns over the town gate whose key is in its lock; the key stays in the lock; and out in the country the sign of that region goes out for good.
 
 ### Dungeons and what they unlock for ever
 
@@ -61,27 +93,35 @@ Fourteen, each with a mouth, rooms and an end. No journey needs one, except the 
 
 **The menu** (`unlocks`): a starting choice, a find, a short cut for ever, a refuge that wakes, a constellation. None raises a number. Torch and longsword stay the default start.
 
-### How long is a run?
+### Keys stay for ever
 
-On foot, running, without a fight: 31.6 km (1 h 54 min) going home after every key, 21.9 km (1 h 19 min) in one round. With fights we guess 3.3 to 5.1 hours; nobody has played a journey yet. He can stop and come back at every refuge.
+Decided by the owner, 2 Jan 2027: "Keys stay forever".
 
-**Nothing forces an order.** Every pinnacle can be reached without a key, a short cut or a finished dungeon from elsewhere; the check proves it. A sensible player learns in the two home dungeons, then takes Rainward or the First Green, then north and east, and the sand last. Back ways join the regions: the Steam Stair (rain to jungle), the Goat Path and the plain (valley to the east), the Mill Track (gold to sand).
+- A key counts from the moment the pinnacle falls. He need not carry it home.
+- The next hero finds the lock turned, the lamp lit and the sign gone.
+- So a life is one journey: one road, one key, perhaps a dungeon. Nobody has to win all five in one life.
+- Once five locks have turned, any later hero may go down at once, with torch and longsword. We advise to allow it: the fight is no easier for it, and the way back to it is short.
+- The regions stay alive: packs, bosses on the way and dungeons are there in every life.
 
-### If keys are kept after death, or not
+**Fighting a pinnacle again, our advice:** it stays away until he asks for it. In the town he lays his hand on its turned lock. For this life its lamp goes dark, its sign stands again and the beast is back. Beating it gives a find, no second key. The key is never at risk and the Sixth Gate does not close.
 
-Both fit. **Kept:** keys stay in the locks, lamps and signs stay out for the next hero, and the lairs stay empty or hold a weaker heir. **All in one life:** at his death the locks spring open, the lamps go dark, the signs are lit again. Nothing on the map changes.
+### How long is a life?
+
+Running there takes 11 to 15 minutes, without a fight. With the fights we guess 33 to 50 minutes for a journey; nobody has played one yet. All five in one life would be a guess of 3.4 to 4.6 hours, and nobody has to. He can stop at every refuge.
+
+**Nothing forces an order.** Every pinnacle can be reached without a key or a finished dungeon from elsewhere. A sensible player learns in the two home dungeons, then takes the First Green or Rainward, then north and east, and the sand last.
 
 ### What was cut
 
-133 places became 68. Each that is left has a `role`: pinnacle, boss, way, refuge, sight or dungeon. Gone are the moor and the western capes, eight streets of Rainward, the far snow, the northern canyon, the outer dunes, the ocean side of the jungle, and fillers near the town. `cut` in the file, and "Regions" on the map, name every one and say why. Their ground remains, as wild country without places. Five proposed bosses went too (Hoar Ram, Char Bull, Anchor Man, Butcher, Sailback): five pinnacles are enough.
+133 places became 74. Each that is left has a `role`: pinnacle, boss, way, refuge, sight or dungeon. Gone are the moor and the western capes, eight streets of Rainward, the far snow, the northern canyon, the outer dunes, the ocean side of the jungle, and fillers near the town. `cut` in the file, and "Regions" on the map, name every one and say why. Their ground remains, as wild country without places. Five proposed bosses went too (Hoar Ram, Char Bull, Anchor Man, Butcher, Sailback).
 
-New bodies to make: 5 instead of 9 (boar, wolf, digger, giant man, mammoth). 17 more creatures need only a new coat, among them the Blessed. 16 exist.
+New bodies to make: four for the packs and dungeons (boar, wolf, digger, giant man), and five pinnacles, whichever set he picks. In set C the Serpent's heads are built already. 17 more creatures need only a new coat, among them the Blessed. 16 exist.
 
 ## Why the land looks as it does
 
 Everything follows from one fold, the Long Spine. West of it, it rains, and the Weirwater has drowned half of Rainward. On it lies snow; under the ice of Glass Tarn begins the Meltwater, which runs past the town and ends in the Slow Water. The town stands at its lowest dry bridge. East of it no rain arrives, and each country is one step drier than the last, down to the sand. In the south-west lies a line of old fire: the Hollow Sea is a drowned crater, and the ground of the Kettle Hills is still warm. That is why there is a jungle next to a cold city.
 
-The twelve `lands` are still there, but only as ground and climate. What counts for the player are the `regions`; each of the 45 countries (`subareas`) belongs to one.
+The twelve `lands` are still there, but only as ground and climate. What counts for the player are the `regions`; each of the 47 countries (`subareas`) belongs to one.
 
 **Under the Hollow Sea** two dungeons meet below the Unfinished Beast and come up at both ends of the island (the owner's decision). The fair way is the Carvers' Deep, from the refuge to the arrival cove. The hard one is the Black Breath, from the western mangroves. The Lamp Stone in the sea cave opens only from the beach. The built place needs a flooded stair behind the cove and a slab at the back of the cave.
 
@@ -90,8 +130,9 @@ The twelve `lands` are still there, but only as ground and climate. What counts 
 The check enforces all of these.
 
 **Keys**
-- Five regions with a pinnacle, five roads, five town gates, five keys, one to one. Each region says its boss, sign, key, gates and what changes afterwards.
-- The pinnacle lies at the far end of its region: everything else in it, dungeons too, is nearer on foot. It is danger 5.
+- Five regions with a lair, five roads, five town gates, five keys, one to one.
+- Three sets, each with a pinnacle for every lair: what it is, how it fights, key, sign, what changes afterwards. None is a boss that is built, none stands in two sets, none needs more room than its lair has, and the one on the island is a dinosaur.
+- The lair lies at the far end of its region: everything else in it, dungeons too, is nearer on foot. It is danger 5.
 - Along a journey the distance grows and the danger does not fall, and the way really leads through the gates it names. No journey needs a short cut.
 - Every sign of a pinnacle is seen from somewhere, and no hill hides it.
 - Two or three dungeons in each region, one or two at home. Each has an entrance, rooms, an end and an unlock from the menu. A short cut or refuge it unlocks must exist and agree.
@@ -115,7 +156,7 @@ The check enforces all of these.
 
 ## Build order
 
-Nine steps (`build_order`). One journey, one key, one step: 1 the first slice, town to Tyrant, with the first key and the Sixth Gate standing in the square; 2 the rest of the First Green; 3 home; 4 Rainward; 5 the Long Gold; 6 the Hourless Sand; 7 the High White, last because the White Mother has to be made; 8 the Sixth Gate; 9 the wild edges, rough ground only.
+Nine steps (`build_order`). One journey, one key, one step: 1 the first slice, town to Tyrant, with the Sixth Gate standing in the square; 2 the first pinnacle behind the temple gate, and the rest of the First Green; 3 home; 4 Rainward; 5 the Long Gold; 6 the Hourless Sand; 7 the High White; 8 the Sixth Gate; 9 the wild edges, rough ground only.
 
 ## Editing
 
@@ -132,11 +173,11 @@ The address of the page can hold a view: `#zone=shore`, `#to=sundial`, `#tab=lan
 
 ## Open decisions for the owner
 
-1. **Are keys kept after death?** A: all five in one life. B: a key, once won, stays in its lock. The map fits both.
-2. **Are these the right five pinnacles?** Four are built. The fifth, the White Mother, is a proposal. Other candidates: Our Lady instead of the Last Door, or the Hoar Ram instead of the mammoth.
+1. **Which set of pinnacles: A, B or C, or a mix by region?** Our advice: A.
+2. **How can a pinnacle be fought again?** A: when he asks for it at its lock (our advice). B: it is back in every life, without a key.
 3. **The ultimate challenge:** is the Sixth Gate right, and is it himself who waits behind it?
 4. **The unlocks:** which kinds from the menu does he want, and is anything in the table wrong? May a relic or unique be missing from the world until its dungeon is finished?
-5. **Do pinnacles come back?** If keys are kept: is the lair empty for the next hero, or does a weaker heir live there?
+5. **May a hero go through the Sixth Gate in his first minute**, once five keys are held? Our advice: yes.
 6. **A faster way to travel?** He decides later. Nothing drawn depends on it.
 7. **Does the Lamp Stone open only from the beach?** A: yes (drawn, our advice). B: also from below.
 8. **Do short cuts he opens himself stay open after a death?** A: no, only those a dungeon unlocks (drawn). B: all of them.
