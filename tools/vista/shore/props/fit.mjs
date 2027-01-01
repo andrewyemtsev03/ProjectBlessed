@@ -41,6 +41,8 @@ export const PIECES={
  hollow:{want:52000,err:.0013,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*9.8,(y+.273)*10.2,x*9.8]},
  // what has come down and closes the passage: its foot runs out to +z, its steep back stands in the dark. Steeper than it was sculpted
  rockfall:{want:42000,err:.0016,size:2048,tint:[1,1,1],to:(x,y,z)=>[(-.7071*x-.7071*z)*6.4,(y+.184)*9.2,(.7071*x-.7071*z)*6.4]},
+ /* THE FERN GLADE. The rock its stream falls over: a bed worn into its top runs right through it and out over a slab, and under that it is hollow, six metres deep, with a floor of flagstones one walks on (things.mjs: HOW). 14.3 m wide, the slab 5.0 to 5.7 m over its foot, its right shoulder 7.9 m. Its moss was lime and has been toned to that of the other rocks before it came in here */
+ grotto:{want:72000,err:.0018,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*14.6,(y+.272)*14.6,x*14.6]},
  // the foot of an old tree. Its crown grows on it as leaves (js/shore-plants.js: old), 5.6 m up, and hides the cut
  oldtree:{want:22000,err:.0024,size:2048,tint:[1,1,1],to:(x,y,z)=>[x*5.8,(y+.490)*5.8,z*5.8]},
  /* a great nest, its ring 4.4 m wide from crest to crest: size 1 is the first of NESTS (plan.mjs). Where the beast climbs in the ring is low and smooth */

@@ -30,13 +30,13 @@ export const VIEWS={
  /* the clock and the ropes: all of it, from the boards to the hands of the clock. At the arch, where he comes in, the eye turns so far and stands so near that it stays inside the south wall and before its braces: that one opens as soon as the eye is beyond it (z 10.5, place-ringers.js NEAR), and past its end there is nothing */
  bellwraith:{rest:{pitch:36,dist:12,fov:52,max:20,turn:[5,42],keep:[6,2.5,6],near:[3,.03]},fight:{pitch:40,dist:13,fov:46,max:22,turn:[5,42],keep:[6,2.5,6],near:[3,.03]}}};
 import * as THREE from 'three';
-/* THE LOST SHORE, where he roams. What goes on comes first: chest, a great one that fights him (by its name in roam-places.js), hunt (a pack is after him); else the spot he is at (at: x, z; r: metres from there; the first that holds him), else the open beach. To tune a spot change its four numbers; headland, nests, cave and glade are only a first guess */
+/* THE LOST SHORE, where he roams. What goes on comes first: chest, a great one that fights him (by its name in roam-places.js), hunt (a pack is after him); else the spot he is at (at: x, z; r: metres from there; the first that holds him), else the open beach. To tune a spot change its four numbers; headland, nests and cave are only a first guess */
 export const SHORE={
  beach:{pitch:30,dist:15,fov:50,max:28},
  spots:[
   {id:'temple',at:[1,0],r:13,pitch:23,dist:14.3,fov:56,max:26},/* the gate and the great statue stand up against the sky */
   {id:'lair',at:[-29,-33],r:19,pitch:28,dist:15,fov:52,max:28},
-  {id:'glade',at:[-65,-32],r:12,pitch:40,dist:14,fov:45,max:22},
+  {id:'glade',at:[-64.2,-33.5],r:13,pitch:26,dist:15,fov:54,max:24},/* low enough that the whole fall stands before him, from the way in to the pool */
   /* the sea cave has two of its own, before all of these: js/shore-eye.js. (`cave`, the last one here, is the guess from before it was built: nowhere one can walk is left to it) */
   {id:'nests',at:[54,-18],r:17,pitch:32,dist:15,fov:49,max:28},
   {id:'headland',at:[78,-7],r:13,pitch:29,dist:15,fov:51,max:28},

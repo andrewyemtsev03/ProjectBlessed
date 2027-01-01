@@ -39,6 +39,13 @@ export const ISLE={at:[31.5,-9.6],half:[1.15,3.5],turn:-5,over:.20};
 export const SPIT=[[24.6,2.6,1.7,.50],[27.2,5.0,1.5,.34],[29.4,7.0,1.2,.24],[31.0,8.0,.75,.13]];
 /* THE FALL: where the river comes from. At the end of its valley it drops over a wall of rock into a pool (things.mjs: #fall). at, turn: where the rock stands and how it is turned, as there     top: how high the ground behind it lies, half: half as wide as the rock     lip: where on it the water comes over, metres to its right, and how wide */
 export const FALL={at:[33,-43.3],turn:-24,top:5.6,half:5.6,lip:[-.45,2.1]};
+/* THE FERN GLADE. At its back a stream comes down from the hills, over a rock that is hollow under its edge (things.mjs: #glade_fall), into a clear pool. All of it is given from that rock: [metres to the right of whoever looks at its face, metres out of it toward him, ..]; glade() says where that is on the shore. at, turn: where the rock stands, as in things.mjs
+   level, deep: the pool, how high it stands and how deep it is at most, no deeper than he can wade. pool: rounds of it, how far each reaches; the first lie under the rock, whose floor of flagstones is half awash. runs: the arm by which it flows off, behind the boulders in the west and under the great leaves
+   lip: where on the rock the stream comes over, and how wide it is there; fill: how deep it runs in its bed up there, back: how many metres of it one sees
+   HILL: behind it the island rises to its hills. [right, out, how far its top reaches, how high that is, how far it takes to come down] */
+export const SPRING={at:[-57.9,-44.15],turn:-30,level:1.60,deep:.46,pool:[[0,.8,4.1],[0,3.6,3.6],[.1,6.3,3.0]],runs:[[-1.4,6.9,1.5],[-4.3,7.5,.85],[-7.1,7.2,.75],[-9.8,5.6,.7]],lip:[.05,2.2],fill:.36,back:8.4};
+export const glade=([e,u])=>{const a=SPRING.turn*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[SPRING.at[0]+e*c+u*s,SPRING.at[1]-e*s+u*c]};
+export const HILL=[[0,-9.5,4.6,7.5,7],[7.4,-5.6,2.4,7.3,5.2],[-8.5,-8.5,3.6,7.4,8],[-16.5,-6.6,4,6.4,9],/* and a low one between the glade and the lair */[13.4,8.0,2.2,4.5,4.6]];
 // the sandbar in the sea before it: its middle, half its length and width, how far it is turned, how high its back is
 export const BAR={at:[49.5,21.8],half:[5.4,3.1],turn:-.10,y:.42};
 
@@ -61,6 +68,9 @@ export const HEAPS={
 export const MOUTHS=[
  {id:'river_mouth',pack:'river_mouth',x:[17,22,38,42],shallows:6.6,trough:{line:[[21.8,21.7],[27.6,21.7],[33.6,20.9]],half:3.4,depth:1.15}},
  {id:'cave_mouth',pack:'cave_mouth',x:[84.5,88,100.5,103],shallows:6.6,trough:{line:[[88.4,21.5],[94.2,20.3],[100,21.6]],half:3.4,depth:1.15}}];
+
+// over the glade's pool he wades up to the fall, and behind it in under the rock (land.mjs: the line goes on from the clearing)
+WAYS.glade.push([...glade([0,7]),3.9],[...glade([0,3.2]),3.9],[...glade([0,-.6]),3.6]);
 
 // where the cliff in the east stands in deep water: there the way ends, out at sea
 export const EAST={from:90,z:24};
@@ -93,7 +103,7 @@ export const LONE=[
 export const CHEST=[
  {id:'sandbar',position:[49.6,21.8],face:[-.9,-.3],area:'river',hidden:'on the sandbar, reached through the shallows of the river mouth, past the trough of the stalkers'},
  {id:'plinth',position:[8.1,-8.6],face:[.9,.3],area:'temple',hidden:'behind the plinth of the horned statue, in the gap to the jungle; one gets in from its east end'},
- {id:'glade',position:[-68.2,-36.3],face:[.62,.78],area:'pocket',hidden:'at the end of the path that bends away under the tree ferns, behind a fallen trunk'},
+ {id:'glade',position:[-68.2,-36.3],face:[.62,.78],area:'pocket',hidden:'at the back of the fern glade, between the fallen trunk and the pool'},
  {id:'cave',position:[95.2,-8.9],face:[.42,.91],area:'cave',hidden:'in the sea cave, to one side of the gateway, under the overhang where the dripstone hangs; from the beach one does not see it'},
  {id:'nests',position:[56.2,-31.8],face:[.55,.83],area:'nests',hidden:'behind the nests, where the bank folds in'},
  {id:'fallen_tree',position:[-28.5,-48.9],face:[1,.12],area:'lair',hidden:'under the fallen giant, behind the bed of the Tyrant; one gets in round its crown'}];
