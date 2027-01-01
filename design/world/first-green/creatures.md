@@ -69,7 +69,7 @@ After number: piece 1 can be played after 1; piece 2 can be played after 2; piec
 - **In a pack:** Three, and only one charges at a time. They are there to teach one thing: look at the ground, step aside, strike.
 - **Health:** 24 (the owner's number). That is one blow.
 - **Sound:** As the Tusk hogs, higher and shorter.
-- **Where:** 3 The Nine Arches `[-286, 352]`.
+- **Where:** 3 The Nine Arches `[-284, 334]`.
 
 ### Tusk hogs
 
@@ -430,4 +430,4 @@ After number: piece 1 can be played after 1; piece 2 can be played after 2; piec
 - **Phases.** The stone counts 0, legs 0.5, the soft back 1.6. *1, whole to 60%:* the tide is out, all slabs dry. *2, to 25%:* the sea breathes in every 20 s for 8 s: half the slabs go under, it is fast in the water, waves. *3, below 25%:* a great blow splits the face from brow to chin: half the head falls off, the back stays bare, it fights without a house, quick and frightened, with both claws. It does not leave the landing. When it dies the mouth of the Black Breath lies open behind it.
 - **Health:** 3400 (the owner's number). That is half of them on the back; five or six openings.
 - **Sound:** Stone dragged over stone, water pouring out of a hollow, joints like wet wood, bubbles. When the face splits: one crack, then quiet.
-- **Where:** The Drowned Steps `[-1596, 1310]`.
+- **Where:** The Drowned Steps `[-1597, 1331]`.
