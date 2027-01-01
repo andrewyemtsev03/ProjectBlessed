@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import * as Original from './place.js';import {Subject as Wanderer} from './subject.js';
 import {surface} from './material.js';import {Hanging,Swing} from './life.js';
-import {MAXL} from './glsl.js';import {LOOK} from './fight-look.js';import {seeThrough,ready} from './fight-fx.js';import {lathe,smooth,rng} from './kit.js';import {FOES,chosen} from './fight-foes.js';import {there,make} from './fight-foe.js';
+import {MAXL} from './glsl.js';import {LOOK} from './fight-look.js';import {ready} from './fight-fx.js';import {lathe,smooth,rng} from './kit.js';import {FOES,chosen} from './fight-foes.js';import {there,make} from './fight-foe.js';
 export const {atmosphere,kindle,PROPS,DRESS}=Original;
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Q=new URLSearchParams(location.search),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),es=x=>{x=cl(x);return x*x*(3-2*x)};
 export const stage={size:1};// what the rules (fight.js) pick up: place, hero, enemy, lamps, real:{hero,enemy}, foe: the enemy's module, who: his name in the list, size: how big he is against his file
@@ -22,8 +22,6 @@ export async function build(ctx){const own1=FOES[chosen].place,place=await(own1?
  // listed almost dark (power), so that baked light and reflections do not count on them; fight-fx.js turns them up to so many times full.
  // he and the blows light the place like any lamp. on: they follow these points
  const foe=stage.foe=await import(FOES[chosen].file);stage.who=chosen;stage.listed=FOES[chosen];stage.real={hero:false,enemy:false};own(foe.look);const mine=new Set();place.root.traverse(m=>mine.add(m));const his=await foe.cast({ctx,place,stage});/* what came in with them and stands still, a carcass, is not of the place: its baked file fits all the same (gpu/shadows.js) */place.root.traverse(m=>{if(!mine.has(m))m.userData.guest=true});if(place.id==='field'&&chosen==='serpent')/* effigies in the wheat round her */stage.planted=await(await import('./field-crows.js')).Crows.make(ctx,place);const hit=stage.hitAt=new THREE.Object3D();place.root.add(hit);
- // tall props dissolve around the hero when he stands behind them
- place.root.traverse(m=>{if(m.isMesh&&!m.userData.dynamic&&/^(post|waymarker|lantern_bracket|brazier|coals?)(_|$)/.test(m.name||(m.parent?.children[0]?.name==='brazier'?'coals':'')))seeThrough(m.material)});
  place.lights=[...place.lights.slice(0,MAXL-3-his.length),...his,{pos:[0,-90,0],on:hit,color:[1,.45,.14],power:1e-3,full:9,radius:.05,range:6,kind:'steady',near:.04,each:1,shadow:false,fight:'hit'}];
  const st=place.start;place.start=w=>{st?.(w);foe.enter?.(w,stage);stage.planted?.enter(w);ready(w)};return place}
 

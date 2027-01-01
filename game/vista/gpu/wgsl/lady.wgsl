@@ -30,8 +30,8 @@ fn gazeSh(P:vec3f)->f32{let i=i32(W.gc.z);if(i<0){return 1.;}if(length(P-W.ga.xy
   for(var i=0;i<W.n.x;i++){let D=W.t[i].xyz-P;let d2=dot(D,D);if(d2>36.||(d2<1.6&&luma(s.df)<.012)){continue;}/* not the drop itself */let l=D/sqrt(d2);c+=vec3f(1.,.50,.16)*W.t[i].w*13.*atten(d2+.10,6.)*(spread(s,l)+mirrored(s,l,.12));}
   // the gaze
   let on=W.gb.y+W.gb.z*.02;if(on>.0006){let k=fan(P);if(k>.001){let D=W.ga.xyz-P;let d=length(D);let l=D/max(d,.01);let lo=spread(s,l);let mi=mirrored(s,l,.05);if(luma(lo+mi)>0.){let sh=select(shSoft(i32(W.gc.z),P,s.N,.030+.006*d,px),1.,W.gc.z>=0.&&d>L[max(i32(W.gc.z),0)].n.y-.4);c+=W.gk.rgb*on*k*sh*rays(P)*15./(1.+d*.22+d*d*.012)*(lo+mi*.35);}}}}
- // ---- and in the air on the way there. Where she opens round the hero (skirt.wgsl) the glow between him and the eye clears as well, or he would stand behind a wall of light
- var veil=1.;/* a little of it always: he is never to drown in her colours */if(F.uSeeA.w>0.){let k=vec2f(F.uSeeA.z,1.);let a=F.uSeeA.xy*k;let e=F.uSeeB.xy*k-a;let m=uv*k-a;veil=1.-.85*max(F.uSee.y,.65)*(1.-smoothstep(.5,1.6,length(m-e*sat(dot(m,e)/max(dot(e,e),1e-6)))/F.uSeeB.z));}let him=F.uSeeA.w;
+ // ---- and in the air on the way there. Before the hero the glow in the air is thinner, or he would stand behind a wall of light
+ var veil=1.;/* a little of it always: he is never to drown in her colours */if(F.uSeeA.w>0.){let k=vec2f(F.uSeeA.z,1.);let a=F.uSeeA.xy*k;let e=F.uSeeB.xy*k-a;let m=uv*k-a;veil=1.-.85*.65*(1.-smoothstep(.5,1.6,length(m-e*sat(dot(m,e)/max(dot(e,e),1e-6)))/F.uSeeB.z));}let him=F.uSeeA.w;
  let end=min(far,34.);
  for(var i=0;i<W.n.x;i++){let e=W.t[i].xyz-F.uCam;let m=dot(e,v);if(m<0.||m>end+.3){continue;}let h2=dot(e,e)-m*m;c+=vec3f(1.,.46,.13)*W.t[i].w*(.055*exp(-h2*14.)+.075*exp(-h2*1.6));}
  // the colours hang in the haze: broad shafts from every pane

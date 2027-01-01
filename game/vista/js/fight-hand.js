@@ -182,7 +182,6 @@ export class Mind extends Foe{
   if(S!=='shut'&&S!=='leap'&&S!=='sleep'){const c=b.sockets.bottle.getWorldPosition(V());for(let n=this.some('air',dt*26);n--;)X.g.bit(c.x+pn()*1.2,c.y+pn()*.7,c.z+pn()*1.2,pn()*.3,.2,pn()*.3,.5+R()*.6,.0034,0,1.2)}}
 
  /* ---- eye and light ---- */
- bulk(){const f=this.f;return{parts:[{x:f.x,y:f.y+(this.body.lift||0),z:f.z,r:.55,h:f.state==='stuck'?1.7:2.5}],alive:!f.dead,see:f.state==='grip'?.7:.92}}
  lamps(){const f=this.f,b=this.body,l=this.lb,X=this.fx,L=look.hand,dt=X.dt||0,S=f.state,shut=S==='shut'||S==='leap',w=this.wetAt;
   // open it glows, every beat and every squeeze lifts it; shut it is out, at once, everywhere; stuck it strains and burns; spilled it dies with the fluid
   const want=f.dead?f.over?1.7*Math.exp(-f.st*.75)*(1-f.gone):w?1.5*Math.exp(-w.t*1.5)*(1-ss(1.2,2.4,w.t)):b.whole?.7:.4*(1-f.gone):shut?0:(b.shine||0)*(S==='sleep'?1.25:1)*(S==='stuck'?1.25+.22*Math.sin(X.now*23)*Math.sin(X.now*7.7):1),a=want<this.lum?(shut?55:9):24;this.lum+=(want-this.lum)*(1-Math.exp(-dt*a));l.up=(this.lum+(shut?0:this.beat*.85))*L.full;if(shut&&this.lum<.03)l.up=0;

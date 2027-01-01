@@ -180,7 +180,6 @@ class Hopper extends Foe{
   // stuck he hauls and rattles the whole time, and the straw runs out of him
   else if(S==='stuck'){const k=1-ss(1.2,1.5,f.st);b.jar=Math.max(b.jar,.55*k);b.leanV+=(46+105*Math.sin(f.st*8.6))*dt*k;/* bent over his own stake, he throws himself back and forth */const n=this.some('leak',dt*46*k);if(n)this.chaff(n,1.25,0,0,.28,.6);if(R()<dt*16)this.splash(2,true)}
   else if(S==='wake'&&f.st<.75){const n=this.some('leak',dt*30);if(n)this.chaff(n,1.4,0,0,.25,.6)}}
- bulk(){const f=this.f,b=this.body;return{parts:[{x:f.x,y:f.y+b.air,z:f.z,r:.46,h:2.5-b.sink}],alive:!f.dead,see:.92}}
  lamps(){const f=this.f,b=this.body,l=this.lb,X=this.fx,L=look.crow,n=X.now,h=b.burning.heat,flick=.80+.13*Math.sin(n*7.3)*Math.sin(n*3.1)+.09*Math.sin(n*17.7+Math.sin(n*5))+.06*Math.sin(n*31),eye=f.dead?b.eye*(1-cl(h*4)):b.eye;for(let i=0;i<3;i++)l.color[i]=mix(L.eyes.color[i],L.burn.color[i],cl(h*2));l.up=eye*flick*L.eyes.full+h*(flick+.12)*L.burn.full;const on=l.up>.02&&f.y>-34&&b.at.y>-34;if(this.slot===undefined||l.slot>=0)this.slot=l.slot;l.slot=on?this.slot:-1;
   // stuck, he stands out against the night more than ever: that is the opening
   return[l]}
@@ -205,7 +204,6 @@ class Rooted extends Hopper{
  // a fight one leaves starts over: he is whole again when the hero has gone or fallen
  step(dt){if(this.iced)return this.icy(dt);const f=this.f,p=this.pos;f.st+=dt;if(f.dead)return this.drift(dt);if(f.state!=='sleep'&&!this.stake.turning&&(this.F.fallen||Math.hypot(p.x-f.x,p.z-f.z)>W.lose)){this.note('home');this.reset();return}this.stake.step(dt)}
  show(raw,dt){if(this.f.dead)super.show(raw,dt)}
- bulk(){return{...super.bulk(),see:undefined}}
  lamps(){const l=this.lb,X=this.fx,L=look.crow,b=this.body,h=b.burning.heat,n=X.now;l.color.splice(0,3,...L.burn.color);l.up=h*(.92+.13*Math.sin(n*7.3)*Math.sin(n*3.1)+.09*Math.sin(n*17.7))*L.burn.full;if(this.slot===undefined||l.slot>=0)this.slot=l.slot;l.slot=l.up>.02?this.slot:-1;return[l]}
 }
 export const Mind=function(F){return rooted?new Rooted(F):new Hopper(F)};

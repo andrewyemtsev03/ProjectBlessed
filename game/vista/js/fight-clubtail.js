@@ -4,7 +4,7 @@ export let Sound=GreatVoice;
 export async function cast(o){Sound=(await own('./clubtail-sound.js'))?.ClubtailSound||GreatVoice;return castGreat(o,'clubtail','createClubtail')}
 export const enter=enterGreat;
 const lr=m=>m.side>0?'_l':'_r';
-const K={Rules:Clubtail,LENGTH,one:'clubtail',bulk:[[0,1.3],[-1.4,1.1],[1.6,1]],
+const K={Rules:Clubtail,LENGTH,one:'clubtail',
  clip(m){const S=m.f.state,n=m.f.move,M=m.W.moves;if(S==='sleep')return['graze',0,true,.6];if(S==='warn')return m.beat<0?[m.see({x:m.look?.[0]??0,z:m.look?.[1]??0}).back>0?'turn_l':'turn_r',0,true,.2]:m.beat<m.W.alarm.sec?['warn',m.W.alarm.sec,false,.15]:['idle',0,true,.25];if(S==='dazed')return['dazed',0,true,.08];if(S==='sag'||S==='stagger')return['sag',m.len,false,.06];if(S==='seized')return['held',0,true,.15];if(S==='die')return['die',0,false,.10];const two=n==='sweep'||n==='drop'?lr(m):'';
   if(n==='hunker')return S==='wind'?['hunker_in',m.T,false,.12]:S==='strike'?['hunker',0,true,.1]:['hunker_out',m.len,false,.1];if(S==='wind')return[n+'_wind'+two,m.T,false,.12];if(S==='strike')return[n+two,n==='shove'?0:m.out,n==='shove',.03];
   if(n==='hammer')return m.stuck?['hammer_stuck',0,true,.05]:['hammer_free',M.hammer.free,false,.06];if(n==='drop')return m.lying?['drop_lie',0,true,.06]:['drop_up',M.drop.rises,false,.10];return[n+'_rest',m.len,false,.06]},

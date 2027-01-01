@@ -3,10 +3,10 @@
 //  mark({...,a,b,parts:[{a,b,r,R}]})  a sector of which only these pieces are struck (js/mark-parts.js), at most four about its middle: drawn as one area with one edge
 //  mark({...,spot:true,ring:R,out:r})  and what runs on outward from the spot, as far as R, weaker than the blow itself (the Tyrant's stamp): a second, thinner furrow there and cracks that reach for it. out: it has landed, and has run so far; behind that nothing is left
 //  place.depth(x,z)        a place with water says how deep it stands there, metres, 0 on dry land. There nothing is scorched: foam breaks along the edge and ripples run from it
-import {frame} from './frame.js';import {Over} from './see-mark.js';
+import {frame} from './frame.js';
 const S=32,TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,T='rgba16float';
 export class Torn{
- constructor(w){this.w=w;this.f=new Float32Array(24);this.at=null;this.age=9;/* great beasts open over it (see-mark.js) */this.over=new Over(w)}
+ constructor(w){this.w=w;this.f=new Float32Array(24);this.at=null;this.age=9;}
  async load(){const w=this.w,g=w.g;await g.load(['carve','crust','ground-mark']);this.A=g.buf('mark on the ground',this.f,GPUBufferUsage.UNIFORM);this.tW=g.tex('water under the mark',S,S,'r32float');this.d=g.draw('marks on the ground',['ground-mark'],{targets:[T],blend:'over'});
   w.lays.push(p=>{const W=w.fight;if(!(frame.uMarkB.value.z>0)||this.off)return;g.d.queue.writeBuffer(this.A,0,this.f);this.d.use(p,{A:this.A,tW:this.tW,R:W.R,tGo:W.go,tD:w.pipe.gD,g0:w.pipe.g0,g1:w.pipe.g1});p.draw(3)});return this}
  // the water in the square round it, asked once and again only when it has gone on
@@ -18,7 +18,7 @@ export class Torn{
  long(q){return q.parts?.length?q.parts.reduce((s,p)=>s+this.long({...q,...p,parts:null}),0):q.half!==undefined?2*(q.R-q.r+q.half):(q.b-q.a)*q.R+(q.b-q.a>6.2?0:2*(q.R-q.r))}
  damp(x,z){return!!this.f[1]&&(this.w.place.depth(x,z)||0)>.03}
  // every moment, after the show has taken up the numbers. q: what mark() was told last
- step(raw,fx,q){const was=this.q;if(raw<=0||this.w.own?.pool)return;this.over.step(raw,q);
+ step(raw,fx,q){const was=this.q;if(raw<=0||this.w.own?.pool)return;
   if(!q){this.age+=raw;this.f[0]=this.age;if(was?.spot&&was.p>.98&&was.out===undefined)this.lands(fx,was);this.q=null;return}
   if(q.out!==undefined&&was&&was.out===undefined)this.lands(fx,was);if(!was||was.R!==q.R||(was.half===undefined)!==(q.half===undefined)||q.p<was.p-.3){this.age=0;this.due=0}this.age+=raw;this.f[0]=this.age;this.f[3]=q.ring||0;this.f[7]=q.out||0;this.wets(q);this.q=q;const P=q.parts||[],n=this.f[2]=Math.min(4,P.length);for(let i=0;i<n;i++)this.f.set([P[i].a,P[i].b,P[i].r,P[i].R],8+i*4);
   /* as it opens the loose ground jumps along the whole of it; after that a crumb here and there, more as the blow comes near */const open=this.age<.16,L=q.out!==undefined?0:this.long(q)+(q.ring||0)*2.5;this.due+=L*raw*(open?17:.7+2.6*q.p);

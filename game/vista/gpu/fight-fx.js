@@ -9,8 +9,7 @@ export * from '../js/fight-fx.js';/* whatever stands there and not here goes thr
 const T='rgba16float',U=globalThis.GPUBufferUsage,V3=(...a)=>new THREE.Vector3(...a),V4=(...a)=>new THREE.Vector4(...a);
 // In a fight High draws at nine tenths of the screen and the frames are added up to its full size (wgsl/taa.wgsl): the same picture for a tenth less on the card. ?full draws every pixel. gpu.html and the viewer always do
 if(!/[?&]full\b/.test(location.search))TIERS.High.scale=.9;
-// things that open around the hero when he stands behind them; an enemy's surfaces open too. They have no light of their own to stand out by: what shows them is the place
-export const seeThrough=m=>{if(m?.again&&!m.userData.o.see)m.again({see:'props'})};
+// an enemy's surfaces are marked as his: whom fate takes is eaten away (material.js: burnt)
 export const prime=(w,root)=>root.traverse(m=>m.isMesh&&m.material.again&&m.material.userData.o.see!=='foe'&&m.material.again({see:'foe'}));
 // firelight lies thicker on the ground here than on WebGL: whoever stands on it needs less of his own light in the air before him
 const MIST={bellwraith:.3,bellshrine:.3},ROLLS=()=>['wheel','pack','roam'].includes(stage.who)/* a wheel may be among those who roam */;
@@ -59,7 +58,7 @@ class Show extends O.FX{
  seen(e){this.pair.look(e);this.hits.look(e);this.world.ember?.look(e);this.world.frost?.look(e)}get sudden(){return this.pair?.sudden||this.world?.ember?.sudden||0}
  // numbers of js/fight-fx.js into the block all shaders read
  maps(){const u=this.blast.u,F=frame,E=F.uRing.value.elements,K=F.uRingK.value.elements,w=this.world,lf=w.g.lampF,lu=w.g.lampU;let n=0;for(let i=0;i<4;i++){u.uRing.value[i].toArray(E,i*4);u.uRingK.value[i].toArray(K,i*4);if(K[i*4]>0)n++;const t=w.tolls?.[i];if(t){t.live=K[i*4]>0&&!!t.tiles;t.p.set(E[i*4],E[i*4+1]+.75,E[i*4+2]);const o=t.i*24,T=t.tiles;lf[o]=t.p.x;lf[o+1]=t.p.y;lf[o+2]=t.p.z;lf[o+7]=t.range;if(T)lu.set([T[0],T[1],T[2],t.live?1:0],o+16);lf.set([t.near,t.range,T?T[3]:1,0],o+20)}}if(w.tolls)w.g.d.queue.writeBuffer(w.g.lampB,32*96,lf,32*24,48);
-  for(const k of ['uTell','uTellP','uBand','uBandK','uMark','uMarkA','uMarkB','uEye','uEyeK','uPulseK','uSplit'])F[k].value.copy(u[k].value);F.uPulseA.value.copy(u.uPulse.value[0]);F.uPulseB.value.copy(u.uPulse.value[1]);F.uBlow.value.copy(u.uStun.value);F.uFx.value.set(u.uCeil.value,n,n&&w.tolls?w.tolls[0].i:-1,this.unit);const N=O.SEE,a=F.uSeeA.value.copy(N.uSeeA.value),b=F.uSeeB.value.copy(N.uSeeB.value);a.y=1-a.y;b.y=1-b.y;b.w=F.uV.value.elements[6];F.uSee.value.set(N.props.value,N.foe.value,N.uSeeF.value,N.uSeeB.value.w)}
+  for(const k of ['uTell','uTellP','uBand','uBandK','uMark','uMarkA','uMarkB','uEye','uEyeK','uPulseK','uSplit'])F[k].value.copy(u[k].value);F.uPulseA.value.copy(u.uPulse.value[0]);F.uPulseB.value.copy(u.uPulse.value[1]);F.uBlow.value.copy(u.uStun.value);F.uFx.value.set(u.uCeil.value,n,n&&w.tolls?w.tolls[0].i:-1,this.unit);const N=O.SEE,a=F.uSeeA.value.copy(N.uSeeA.value),b=F.uSeeB.value.copy(N.uSeeB.value);a.y=1-a.y;b.y=1-b.y;F.uThin.value=N.uSeeF.value}
  // what counts as too bright on this picture against the WebGL one
  get unit(){return 1.7}
  before(dt){super.before(dt);const T=this.world.torch;if(T?.lv){T.shove.add(T.lv);T.lv.set(0,0,0)}}

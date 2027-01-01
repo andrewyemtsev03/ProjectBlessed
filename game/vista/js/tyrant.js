@@ -35,7 +35,7 @@ export const travel=(n,t)=>goes(n,t)*(SIZE.tyrant??1);
 let many=0;
 // the body js/fight-great.js asks for: the same animal behind the rules' root (js/tyrant-great.js)
 export const createTyrant=async o=>(await import('./tyrant-great.js')).createTyrant(o);
-export async function create({assets,seed=++many}={}){return new Tyrant(await loadFoe({assets,kind:'tyrant',feel:{see:'foe',over:[2.9,4.3]}/* he stands under it: it opens round him, and over what it is about to strike (gpu/see-mark.js) */}),{seed})}
+export async function create({assets,seed=++many}={}){return new Tyrant(await loadFoe({assets,kind:'tyrant',feel:{see:'foe'}}),{seed})}
 export class Tyrant{
  constructor(b,{seed=1}={}){this.b=b;this.root=b.root;this.bones=b.bones;this.points=b.points;this.mesh=b.mesh;this.meshes=b.meshes;this.bend=b.bend;const z=this.z=b.size??1,rest={};for(const n in b.bones){const p=b.bones[n].position;rest[n]=[p.x/z,p.y/z,p.z/z]}const p=this.pose=new Pose(rest,seed);p.s=z;this.fn=[];p.say=(n,d)=>{for(const f of this.fn)f(n,d)};this.first=true;this.cam=null;this.shut=0;this.sees=seed*1.7;this.sore=0;this.radius=1.3*z;this.height=4.4*z;this.at={head:[0,0,0],body:[0,0,0],jaws:[0,0,0],tail:[0,0,0]};const Z=(r,h)=>({x:0,y:0,z:0,r:r*z,h:h*z,on:true});this.zones={legL:Z(.75,2.4),legR:Z(.75,2.4),flank:Z(.8,2.4),head:Z(.9,1.8),tail:Z(.7,2.4)};this.put_=Object.entries(p.L).filter(([n])=>!/^(root|Breath|LeftEye|RightEye|LeftLid|RightLid)$/.test(n)).map(([n,q])=>[b.bones[n],q])}
  set ground(f){this.pose.ground=f}get ground(){return this.pose.ground}

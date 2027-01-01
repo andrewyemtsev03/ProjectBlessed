@@ -124,7 +124,6 @@ export class Mind extends Foe{
   if(E.state==='alert'&&R()<dt*30)g.bit(E.x+pn()*.5,E.y+(1.4+R()*1.5)*Z,E.z+pn()*.5,pn()*.6,.3,pn()*.6,.8+R()*.5,.005,0);
   // the end of him
   if(E.dead&&E.state==='die'){if(this.dropIn>0&&(this.dropIn-=dt)<=0)this.loose.go(V(Math.sin(E.face)*1.5+pn()*.2,1.3,Math.cos(E.face)*1.5+pn()*.2),V(Math.cos(E.face)*3.4,pn()*1.5,-Math.sin(E.face)*3.4));if(this.loose){this.loose.step(dt);this.pen(dt)}const t=E.st-4.2;if(t>0&&t<2.6){if(e.setGone)e.setGone(cl(t/2.4));else E.sink=ss(0,2.4,t)*1.1;this.ash=(this.ash||0)+dt*110;while(this.ash>1){this.ash--;const a=E.face,q=(.1+R()*1.5)*Z,x=E.x+Math.sin(a)*q+pn()*.35,z=E.z+Math.cos(a)*q+pn()*.35;if(R()<.75)g.bit(x,E.y+.15+R()*.35,z,pn()*.4,.5+R()*1.1,pn()*.4,1+R()*1.2,.004,R()<.16?1:2,.5);else g.puff(x,E.y+.2,z,pn()*.2,.4,pn()*.2,1.6,.2,.24,1)}}}}
- bulk(){const e=this.f,Z=stage.size,B=this.body.sockets.bell_center.getWorldPosition(V());return{parts:[{x:e.x,y:e.y,z:e.z,r:.55*Z,h:2.3*Z},{x:B.x,y:e.y,z:B.z,r:.42*Z,h:B.y+.62*Z-e.y}],alive:!e.dead&&e.state!=='plunge'}}
  lamps(k){const f=this.f,b=this.lb,X=this.fx,B=stage.bellAt.position;this.body.sockets.bell_center.getWorldPosition(B);b.up=k.ember(f.state,f.dead,f.glow,X.flash,X.big||1,f.st);if(this.loose?.on)this.loose.o.localToWorld(B.set(0,-.62,0));if(this.slotB===undefined||b.slot>=0)this.slotB=b.slot;const on=b.up>.03&&f.y>-34;b.slot=on?this.slotB:-1;if(!on)B.y=-90;stage.bellAt.updateMatrixWorld();return[b]}
 }
 
