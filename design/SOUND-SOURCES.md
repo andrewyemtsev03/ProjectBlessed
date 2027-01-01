@@ -1330,3 +1330,124 @@ Failed already, not here again: fs_767229 and the others who imitate a pig; sque
 | `07-one-snort-a.wav` | a single snort, 1 s | all of it, 1 s | [Pig - Snort 6 - 96kHz.wav](https://freesound.org/s/233165/), JarredGibb | `fs_233165` |
 | `08-one-snort-b.wav` | another | all of it, 1 s | [Pig - Snort 5 - 96kHz.wav](https://freesound.org/s/233162/), JarredGibb | `fs_233162` |
 | `09-one-scream.wav` | one short scream, for the squeal: to be cut off before it climbs | all of it, 1 s | [Pig - Scream 3 - 96kHz.wav](https://freesound.org/s/233153/), JarredGibb | `fs_233153` |
+
+## rope-sling
+
+The Rope men (First Green): a stone on a cord goes round over his head, slow at first (1.2 turns a second), then quick (3 a second): every turn is heard as it comes by. That is the warning. Then he lets go
+
+Heard as: borrowed from the animals of the shore and the town (js/ropeman-snd.js)  
+Wanted: a weighted cord cutting the air, one turn at a time, slow and quick, six of each; then one longer pass that goes away. Air and nothing else: no whistle, no hum  
+Failed already, not here again: fs_269049, fs_242926 and fs_420387 (bullroarers, they hum), fs_840036 (holds a note), the whips (they crack), sticks and blades (they serve other weapons already)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-jump-rope-slow-to-quick.wav` | FIRST CHOICE: a rope swung through the air faster and faster, 45 single passes with silence between: from 3 to 6 a second. One recording for slow and quick | 1 to 13 s, 12 s | [jump rope swishing.wav](https://freesound.org/s/611412/), soundmix2020 | `fs_611412` |
+| `02-lasso.wav` | a lasso, five times 2.5 to 6 s, slow to quick, close; the passes run into each other and a faint pitch of the air lies on them | all of it, 23 s | [Lasso - Rope](https://freesound.org/s/794213/), Vrymaa | `fs_794213` |
+| `03-cable-round-the-head.wav` | a thin cable with a small weight round the head, 2 to 3 turns a second, beginning and end with it: the right movement, but the air sings a little | 0.8 to 19 s, 19 s | [USB - B Cable overhead spin](https://freesound.org/s/855778/), Sadiquecat | `fs_855778` |
+| `04-lasso-thrown.wav` | a lasso spun three times and thrown: for letting go | 0 to 2 s, 2 s | [Lasso rope being spun, spinning through air then throw](https://freesound.org/s/719638/), zapsplat.com | `fs_719638` |
+| `05-six-short-passes.wav` | six single short passes with weight below them | all of it, 5 s | [Whooshes](https://freesound.org/s/875462/), IENBA | `fs_875462` |
+| `06-rope-pass-long.wav` | one pass of a rope, .6 s, soft | all of it, 1 s | [22 Saltar Lazo.wav](https://freesound.org/s/443607/), checholio | `fs_443607` |
+| `07-rope-pass-short.wav` | the same rope, .3 s, darker | all of it, 0 s | [21 Saltar Lazo.wav](https://freesound.org/s/443602/), checholio | `fs_443602` |
+
+## rope-stone-hit
+
+The Rope men: the slung stone, as big as a fist. It strikes him, or the ground behind him
+
+Heard as: borrowed from the animals of the shore and the town (js/ropeman-snd.js)  
+Wanted: two things: a stone into a body, dull and short, a little hard at the very front; and a stone on stone, one hard dry blow, then it jumps on two or three times. No ring  
+Failed already, not here again: fs_655924 (rings), fs_328926 15-19 s (gravel), jv_stonewall (things break), fs_367834 (a fence)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-rocks-on-a-pile.wav` | FIRST CHOICE for the ground: stones thrown on a pile of stones, 21 single throws, each strikes and rolls out | all of it, 34 s | [Foley_Rocks_Stones_Impacts_Mono.wav](https://freesound.org/s/567701/), Nox_Sound | `fs_567701` |
+| `02-stone-on-asphalt.wav` | a stone thrown on asphalt, twice, close: one blow, then three or four small ones. Just as it happens; a road behind it | all of it, 7 s | [stone on asphalp.WAV](https://freesound.org/s/368267/), snoezel | `fs_368267` |
+| `03-rock-on-pavement.wav` | one rock on the pavement, two small jumps after it | 1.9 to 3 s, 1 s | [a Rock falling onto pavement](https://freesound.org/s/764968/), Christian.Combrinck | `fs_764968` |
+| `04-stones-on-a-lake-shore.wav` | stones on a stony shore, some thirty, very dry, many of them single blows | 20 to 69 s, 49 s | [Rocks - hits](https://freesound.org/s/328926/), JoseDu | `fs_328926` |
+| `05-two-stones-together.wav` | two stones as big as apples struck together, 16 times: only the hard front; they ring a little at 2.6 kHz, that would be damped | all of it, 18 s | [Stone on Stone Hit](https://freesound.org/s/858891/), xtra1 | `fs_858891` |
+| `06-small-rocks-2.wav` | smaller rocks on a pile, a dozen | all of it, 30 s | [Small Rock and Stone Hits 2.wav](https://freesound.org/s/179360/), lolamadeus | `fs_179360` |
+| `07-rock-into-earth.wav` | one rock into dry earth, dull: the nearest to a stone into a body | all of it, 2 s | [Single Rock hit dirt 2.wav](https://freesound.org/s/319229/), worthahep88 | `fs_319229` |
+| `08-twelve-dull-blows.wav` | for the body: twelve dull blows, as in hauler-shoulder | all of it, 16 s | [Punches/hits](https://freesound.org/s/853588/), Wigglesworth | `fs_853588` |
+
+## rope-hook-drag
+
+The Rope men: he lets out rope and a stone hook drags over the slabs behind him, 1 s, slowly: the second warning. After the throw it is jerked back over the stone
+
+Heard as: borrowed from the animals of the shore and the town (js/ropeman-snd.js)  
+Wanted: one piece of stone, a few pounds, pulled over stone: rough, low, uneven, it catches and jumps; then the same quickly, .4 s. Not a door of a tomb, no metal  
+Failed already, not here again: fs_321488 (an axe), fs_52603 and fs_424169 (hold notes), fs_545544 (iron), fs_513236 (a boulder, far too large), fs_700537 (a slab)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-cinderblock-halting.wav` | a block of concrete dragged over concrete, first in eight short jerks, then steady: both wanted movements in one recording, but a faint note at 2.1 kHz lies on it and would have to come out | all of it, 10 s | [Dragging a cinderblock across concrete, halting at first, then steady](https://freesound.org/s/578489/), PostProdDog | `fs_578489` |
+| `02-sandstone-over-sandstone.wav` | FIRST CHOICE: one sandstone drawn over another, 7 s without a stop, dark, quiet: the truest material | 1.4 to 9 s, 8 s | [stone_on_stone_ST.wav](https://freesound.org/s/347391/), wilhelmsqueek | `fs_347391` |
+| `03-stone-scrape-1.wav` | a stone wall scraped, 1.2 s, low and rough | all of it, 1 s | [Stone Scrape](https://freesound.org/s/667284/), alegemaate | `fs_667284` |
+| `04-stone-scrape-2.wav` | the same wall, 1.5 s, two pulls | all of it, 2 s | [Stone Scrape 2](https://freesound.org/s/667283/), alegemaate | `fs_667283` |
+| `05-stone-friction.wav` | stone on stone, 8 s, rough and bright, no pause | all of it, 8 s | [S_L_1_Friction_Stone_01.wav](https://freesound.org/s/576087/), Tim_Verberne | `fs_576087` |
+| `06-bone-over-skull.wav` | a bone drawn over a skull, many pulls of .5 to 5 s with silence between, dry, hollow: the hook as a smaller thing | all of it, 61 s | [Animal bone dragging on skull](https://freesound.org/s/880097/), kabaalmaker | `fs_880097` |
+| `07-block-on-concrete.wav` | another block on concrete, 31 s | all of it, 31 s | [Dragging block on concrete.mp3](https://freesound.org/s/370715/), Jadester64 | `fs_370715` |
+
+## rope-cord-tight
+
+The Rope men: the hook flies, the cord runs out behind it and jumps tight at its end; then it creaks under the pull of a man
+
+Heard as: borrowed from the animals of the shore and the town (js/ropeman-snd.js)  
+Wanted: a thin plant cord: a short dry run over the hand, one small hard jerk; then thin dry creaks. No reel, no whip, no string that sounds  
+Failed already, not here again: fs_507070 and fs_507089 (a fishing reel with its ratchet), fs_337668 (a string, it sings up), fs_637732 (nylon)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-snatched.wav` | FIRST CHOICE for the jerk: a rope snatched, four times; 1 and 3 clean | all of it, 4 s | [Rope - Quick snatch](https://freesound.org/s/802697/), Vrymaa | `fs_802697` |
+| `02-pulled-tight-five-times.wav` | a rope pulled tight, five times, duller: it also lies in hauler-rope-tight. Whichever the Haulers do not get | 5 to 18 s, 13 s | [ROPE_GOES_TIGHT.WAV](https://freesound.org/s/137711/), dansotak | `fs_137711` |
+| `03-rope-runs-over-a-hand.wav` | a rope rubbed, eight strokes that swell: for the cord that runs out | all of it, 14 s | [50.Roce_cuerda_01.wav](https://freesound.org/s/468267/), Amadeho | `fs_468267` |
+| `04-thin-creak-2.wav` | FIRST CHOICE for the creak: one dry creak, 1.7 s, a thin rope | all of it, 2 s | [Creaking rope  #2](https://bigsoundbank.com/rope-2-s3421.html), Joseph Sardin | `bsb_3421` |
+| `05-thin-creak-4.wav` | the same rope, 1.9 s, three pulls | all of it, 2 s | [Creaking rope  #4](https://bigsoundbank.com/rope-4-s3423.html), Joseph Sardin | `bsb_3423` |
+| `06-thin-creak-3.wav` | the same rope, 1.2 s | all of it, 1 s | [Creaking rope  #3](https://bigsoundbank.com/rope-3-s3422.html), Joseph Sardin | `bsb_3422` |
+| `07-swing-ropes.wav` | the ropes of a swing, thirty short dry creaks; the author has cut the lows away: even as it lies, so single ones only | all of it, 48 s | [26.07.04- Creaky Playground Swing - Rope Friction 1](https://freesound.org/s/862995/), Valerie-Vivegnis | `fs_862995` |
+
+## rope-shove
+
+The Rope men, close by: two flat hands against his chest. And the one hard breath out with which he throws or is struck
+
+Heard as: borrowed from the animals of the shore and the town (js/ropeman-snd.js)  
+Wanted: two flat hands on a clothed chest in the same moment: broad, dull, with the chest behind it; no clap. And a single short breath out, without voice  
+Failed already, not here again: fs_244515 (a dance), jv_gloveslap (one small slap), fs_396345 (ring)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-hands-on-a-chest.wav` | FIRST CHOICE: a man slaps his own chest with flat hands, some sixty blows, close. He plays a rhythm: only single ones, two of them laid on one another | all of it, 24 s | [Chest Drum](https://freesound.org/s/384245/), bfederi1 | `fs_384245` |
+| `02-shoulder-and-back-against-a-wall.wav` | a body thrown against a wall, as in hauler-shoulder: the weight behind the hands | all of it, 15 s | [Against the Wall.wav](https://freesound.org/s/573691/), MWsfx | `fs_573691` |
+| `03-breath-five-hard.wav` | the breath: five single hard breaths out, very close (hauler-breath 07) | all of it, 11 s | [Exhaling very close and intense](https://freesound.org/s/434830/), florianreichelt | `fs_434830` |
+| `04-breath-six.wav` | the breath: six breaths out, hard at the front (hauler-breath 08) | all of it, 14 s | [Heavy Breathing - TBDL.wav](https://freesound.org/s/620932/), Teebee_Deael | `fs_620932` |
+| `05-breath-through-a-mask.wav` | the breath: through a rubber mask, 62 s (hauler-breath 04) | all of it, 62 s | [Mask breathing 2](https://freesound.org/s/426298/), Diramus | `fs_426298` |
+
+## rope-steps
+
+The Rope men walk backward before him at 3 m/s, bare feet, light, toes first
+
+Heard as: borrowed from the animals of the shore and the town (js/ropeman-snd.js)  
+Wanted: bare light feet on stone and on earth: toe, then sole, quick and quiet; lighter than the Haulers, and not the same recording  
+Failed already, not here again: fs_712858 (only hiss), fs_767052 (carpet)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-bare-soles-scuff.wav` | FIRST CHOICE: bare soles of a man that turn, drag and are set down on tile | all of it, 29 s | [01-14 Footsteps, Tile, Male Barefoot, Scuffs.wav](https://freesound.org/s/197404/), SpliceSound | `fs_197404` |
+| `02-barefoot-walk-on-tiles.wav` | a slow barefoot walk, every step apart, light (hauler-steps 03) | all of it, 33 s | [Barefoot walking on tiles](https://freesound.org/s/614628/), johnnydekk | `fs_614628` |
+| `03-barefoot-run.wav` | a light barefoot run (hauler-steps 02) | 0 to 25 s, 25 s | [Running barefoot, Foley](https://freesound.org/s/850273/), Wigglesworth | `fs_850273` |
+| `04-barefoot-on-paving.wav` | barefoot on paving with sand under the sole | all of it, 23 s | [07-4_walk_barefoot pavement, inside.wav](https://freesound.org/s/461251/), tovje_amma | `fs_461251` |
+
+## rope-man-falls
+
+A Rope man falls or dies: a lean man on stone, and under him his cord and a belt of stone hooks
+
+Heard as: borrowed from the animals of the shore and the town (js/ropeman-snd.js)  
+Wanted: a light body, two or three contacts; then the cord that slaps down, and two or three small stones that knock together once. No voice, no metal  
+Failed already, not here again: jv_bodydirt and fs_438302 (men grunt), fs_128103 (bass added)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-bodies-on-wood.wav` | FIRST CHOICE for the body: nine falls in three or four contacts each (hauler-fall 02) | all of it, 22 s | [Bodyfall_wood surface.wav](https://freesound.org/s/235702/), speedygonzo | `fs_235702` |
+| `02-made-for-a-film.wav` | four falls in several blows (hauler-fall 03) | all of it, 7 s | [FGHTBf-Bodyfall (pessoa caindo no chão)_BSL_CalorDoCao](https://freesound.org/s/729566/), bufoaudio | `fs_729566` |
+| `03-cable-falls.wav` | FIRST CHOICE for the cord: a cable dropped on the floor, fifteen times, thin and then in coils | all of it, 53 s | [cable fall.WAV](https://freesound.org/s/556503/), cupido-1 | `fs_556503` |
+| `04-cord-on-tile-1.wav` | a cord falls on tiles, one drop | all of it, 1 s | [Thả Dây Xuống Đất](https://freesound.org/s/701199/), SieuAmThanh | `fs_701199` |
+| `05-cord-on-tile-4.wav` | the same, another | all of it, 1 s | [Thả Dây Xuống Đất 4.wav](https://freesound.org/s/701198/), SieuAmThanh | `fs_701198` |
+| `06-small-stones-and-shells.wav` | FIRST CHOICE for the hooks: small stones and shells set down, struck and scraped, many single small knocks | 0 to 45 s, 45 s | [Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav](https://freesound.org/s/435841/), Sonicquinn | `fs_435841` |

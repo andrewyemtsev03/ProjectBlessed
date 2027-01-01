@@ -78,6 +78,22 @@ In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings
 | `swipes`, `wounds` (the shoulder) | `club-air`, `club-thud` | `hauler-leaves`, `hauler-shoulder` | the skirt as he starts, the dull blow as he meets him |
 | `struck`, `draws` | `club-breath` | `hauler-breath` 07 | the air driven out of him, without voice |
 
+## The Rope men
+
+In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recordings to choose from lie in seven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). `roam-ropeman.js` tells every moment already; what is cut goes into a file of its own beside `ropeman-snd.js`, held, with the same names.
+
+| told as | borrowed now | folder | how it will be cut |
+|---|---|---|---|
+| `round` {rate} | `club-air` | `rope-sling` | one pass for each turn, never a loop: six slow, six quick, chosen by `rate`. It is his warning, so it stands clear of the jungle |
+| `looses` | `club-air`, `club-breath` | `rope-sling` 04, 05 | one longer pass that goes away |
+| `stone` {hit} | `club-thud`; `step_slab`, `club-scrape` | `rope-stone-hit` | in him: dull, with a hard front; beside him: one blow, then the stone's own small jumps |
+| `drag`, `hauls` | `club-scrape` | `rope-hook-drag` | 1 s, slow and uneven; then the jerk back, .4 s |
+| `throws`, `hooked` | `club-air`, `cloth_snap`, `club-thud`, `rope_creak` | `rope-cord-tight` | the cord runs, one jerk on its frame, thin creaks while he pulls |
+| `shoves` | `club-thud` | `rope-shove` 01, 02 | two hands as one blow |
+| `draws`, `struck` | `club-breath` | `rope-shove` 03-05 | one breath out, no voice; other takes than the Haulers' |
+| `steps` | `court/step_slab` | `rope-steps` | lighter than the Haulers', another recording |
+| `body`, `lands`, `wall` | `runner-body` | `rope-man-falls` | the body, the cord behind it, and two or three stones that knock once |
+
 ## The waterfall in the glade
 
 Wired in `js/shore-place-snd.js` and held (`glade-fall`). The place already says where its foot is (`place.heard.areas.fall`), so nothing is needed from Marlow. -34 LUFS at the foot, 12 dB less at 30 m, darker with every metre, gone at 64 m. 4 dB are taken out round 2 kHz, where the warnings lie. In the open country: `hear(V,{falls:[{position:[x,z],radius:3}]})`.
