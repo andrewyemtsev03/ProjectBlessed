@@ -32,7 +32,7 @@ The same body, moves and rules. `python $K/7_paint.py $W barn`, `python $K/8_dum
 
 The man is `js/hauler.js` (body and senses), `man-pose.js` (how a man of this build moves; no Hauler in it), `hauler-clips.js` (his moves as tables), `hauler-snd.js`, `rope.js` (a rope between two, with weight, that can be cut), `roam-hauler.js` (how the pairs fight, with THE OWNER'S NUMBERS on top). `H` is `tools/vista/world-foes/hauler`, `M` a work folder.
 
-1. `HERO_MODULES=... node $S/1_shape.mjs` * with the length `h1.95` (his height), then `node $K/2_mid.mjs`
+1. `HERO_MODULES=... node $S/1_shape.mjs` * with the length `h1.95` (his height). Not `2_mid.mjs`: that is for the hogs and fails on a man
 2. `python $H/4_weights.py $M` (the bones and the points where rope and hands are: `rig.py`)
 3. `AXIS=1 node $S/5_near.mjs $M 21000 '[[1.64,1.96,2.0],[0.60,1.0,0.85],[0,0.2,1.2]]'` (finer parts by height)
 4. `python $S/6_bake.py $M unwrap`, then `bake color|normal|rm|ao 2048 .03`
@@ -42,3 +42,14 @@ The man is `js/hauler.js` (body and senses), `man-pose.js` (how a man of this bu
 To look: `node $H/sketch.mjs $M out.jpg "haul@3.5" "die" "up/-1"` draws the moves without a browser; `node $H/look.mjs men|rope|cut` takes pictures of the running game.
 
 Another masked man: `create({kind,does})` in `hauler.js` takes another body file with the same bones and another table of moves. In a place: `kind:'hauler'`, always an even number (`size:2`, `4`, `8`), at least 14 m of flat ground.
+
+## The Rope men
+
+A Hauler's body with other gear, made in code: `js/roam-ropeman.js` (how they fight, with THE OWNER'S NUMBERS on top), `ropeman-clips.js` (moves), `ropeman-snd.js`, `rope-line.js` (the sling, its stone, the line with the hook), `roam-marks.js` (two kinds share the ground marks). `T` is `tools/vista/world-foes/ropeman`, `M` the Hauler's work folder after his step 5.
+
+1. `python $T/make.py $M $RM`, `FOE_DIR=world/foes node $S/9_pack.mjs $RM 5600` * (gear: `gear.py`)
+2. `python $T/line.py $LM`, `FOE_DIR=world/foes node $S/9_pack.mjs $LM 2400` * (the joint lengths stand in `rope-line.js` too: `DS`, `DL`)
+
+To look: `DOES=ropeman-clips node $H/sketch.mjs $RM out.jpg "sling_wind"` without a browser; `node $T/look.mjs ropemen|watch` and `node $T/look-hook.mjs` in the running game.
+
+In a place: `kind:'ropeman'`, `size:3`. They keep 7 to 10 m from him, so 12 m of open, fairly even ground all round the middle; steps over 0.55 m end the lane of a hook. Haulers whose ground is nearer than 14 m wake with them, and they fight as one (`?enemy=watch`).
