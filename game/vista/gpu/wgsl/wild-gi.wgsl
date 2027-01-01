@@ -19,6 +19,7 @@ fn ac(x:f32)->f32{let a=abs(x);let r=(1.5707963-.1565827*a)*sqrt(max(1.-a,0.));r
  {let w=W+(nw*.35+normalize(F.uCam-W)*.12)*F.uGridC;let g=(w-F.uGridO)/F.uGridC;let n=vec3i(F.uGridN.xyz);var b=clamp(vec3i(floor(g)),vec3i(0),n-2);var f=clamp(g-vec3f(b),vec3f(0.),vec3f(1.));if(isHis(px)){let q=gridBelow(GridAt(b,f));b=q.b;f=q.f;}var r=vec4f(0.);var gg=vec4f(0.);var bb=vec4f(0.);var S=1e-6;
   for(var k=0;k<8;k++){let o=vec3i(k&1,(k>>1)&1,k>>2);let q=b+o;let D=textureLoad(pD,q,0);if(D.w<=0.){continue;}let t=mix(1.-f,f,vec3f(o));let d=W+nw*.05-(F.uGridO+vec3f(q)*F.uGridC);let l=length(d);let u=d/max(l,1e-3);let far=D.w+dot(D.xyz,u);let see=1.-smoothstep(far*1.05+.10,far*1.3+.35,l);
    let k2=max(t.x*t.y*t.z*max(see*see,.0015)*(.15+.85*sat(-dot(u,nw)*.5+.6)),1e-6);r+=textureLoad(pR,q,0)*k2;gg+=textureLoad(pG,q,0)*k2;bb+=textureLoad(pB,q,0)*k2;S+=k2;}
+  /* at the foot of a steep face every point near by can lie under the ground: then none knows anything, and it was pitch black there. A shaded corner's share of sky and ground stands in */if(S<1.5e-6){let L=(mix(F.uSkyH,F.uSkyZ,.55)*.38+F.uSunB.rgb*.22);r=vec4f(0.,0.,0.,L.r)*S;gg=vec4f(0.,0.,0.,L.g)*S;bb=vec4f(0.,0.,0.,L.b)*S;}
   let mine=1.-outside(W);r*=mine;gg*=mine;bb*=mine;
   let sh=(r*.2126+gg*.7152+bb*.0722)/S;textureStore(oS,px,sh);textureStore(oC,px,vec4f(vec3f(r.w,gg.w,bb.w)/S/max(sh.w,1e-6),1.));}
  let R=1.15;let rp=min(R*F.uP[1].y*.5*F.uHalf.y/z,F.uHalf.y*.22);let sl=i32(F.uQ.x);let st=i32(F.uQ.y);let j0=blue(px,1);let j1=blue(px,2);var open=0.;var c=vec3f(0.);
