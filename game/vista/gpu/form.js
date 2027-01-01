@@ -16,3 +16,5 @@ export const form=({metal=1,lift=1,pale=1,grey=0,rough=null,mottle=.35,cav=.5,..
  c.assign(mix(c,vec3(l,l.mul(.985),l.mul(.96)),grey));if(lift!==1)c.mulAssign(pow(l,lift-1));
  const a=n3(PN.mul(vec3(.9,.45,.9))).rg.toVar(),b=n3(PN.mul(vec3(3.4,1.9,3.4)).add(.4)).r;c.mulAssign(a.r.mul(.65).add(b.mul(.35)).sub(.5).mul(2*mottle).add(1));c.mulAssign(mix(float(1-cav),float(1),smoothstep(.15,.80,ao)));al.assign(c.mul(pale).min(.62));
  me.mulAssign(metal);if(rough!==null)ro.assign(mix(ro,a.g.sub(.5).mul(.3).add(rough),.5));lies(o)}};
+// what he carries himself and is painted nearly black, by the name of its material (material.js: fromGLTF): by day it was a hole in the picture
+export const WARES={thorn_iron:form({metal:.5,lift:.74,pale:1.25,grey:.2,rough:.46,mottle:.45,cav:.55,edge:.05,fill:.10,bounce:.12}),thorn_hide:form({metal:0,lift:.74,pale:1.25,rough:.66,mottle:.4,cav:.55,edge:.03,fill:.10,bounce:.12}),widow_iron:form({metal:.6,lift:.95,pale:.85,grey:.1,rough:.40,mottle:.75,cav:.75,edge:.05,fill:.07,bounce:.09})};

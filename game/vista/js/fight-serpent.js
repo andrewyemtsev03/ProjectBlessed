@@ -46,7 +46,7 @@ export class Mind extends Foe{
   const s=this.s;this.out=null;this.mire=0;this.knot=false;this.due=false;this.firm=[0,0];s.sleep();this.ground.clear();(this.lit??=new Uint8Array(CELLS*CELLS)).fill(0);this.turned=[0,0];this.lay=[0,0];this.bow=[0,0];this.turnOff=[0,0];this.shade=[0,0];this.stay=[0,0];this.flip=[1,1];this.sink=[false,false];this.side=[0,0];this.cry=null;this.climb=false;this.push=0;this.up=null;this.lean=0;this.fist=-9;this.shed=false;this.leave=0;this.rests=0;this.let=false;this.seen=new Set();this.through=new Set();this.used={};this.did='';this.phase=1;this.shown2=new Set();this.wait=0;this.calm=false;this.chill=0;this.hop=0;this.tick={breath:0,ground:0,frost:0};this.lost=null;this.fresh=true;this.white=0;this.life={ice:{hp:W.hp.ice},fire:{hp:W.hp.fire}};this.F.rule.SPEED=this.run;
   this.F.f={x:0,y:0,z:5,face:0,hp:this.max,state:'sleep',st:0,dead:false,r:.8,hide:.9,head:null,part:'body',near:9};this.F.world.own?.lanes?.clear();clear(this);this.aim()}
  get tempo(){return this.s.state!=='fight'?1:this.last?W.fury:this.phase>1?W.tempo:1}
- /* he burns: for so long yet, and how freshly it has bitten. What is seen of it hangs on this alone (gpu/pair-fx.js: own) */get ablaze(){return this.burn>0?{left:this.burn,beat:this.flare/elements.burn.flare}:null}
+ /* he burns: for so long yet, and how freshly it has bitten. What is seen of it hangs on this alone (gpu/pair-fx.js: own) */get ablaze(){const left=Math.max(this.burn,this.slip?0:(this.stands||0)-this.F.clock);return left>0?{left,beat:this.flare/elements.burn.flare}:null}
  get slip(){return this.F.state==='dodge'&&this.F.st<W.roll}
  set(s){if(this.f.state!==s)this.go(s)}
 
@@ -233,7 +233,7 @@ export class Mind extends Foe{
   if(s.state!=='sleep')for(let i=Math.round(s.count*.74);i<s.count-4;i+=3){const o=i*4,B=s.body;if(B[o+1]-B[o+3]-s.spine.S[i*12+11]<.5)put(B[o],B[o+2],B[o+3])}}
  flames(x,z){const G=this.ground,g=W.ground,b=Math.hypot(x,z)<g.bare||!this.lit[Math.floor(z/CELL+CELLS/2)*CELLS+Math.floor(x/CELL+CELLS/2)]?0:G.burning(x,z);if(b<g.from||G.black(x,z)>G.fuel(x,z)*g.out)return 0;for(const [a,c] of RIM)if(G.burning(x+a*g.rim,z+c*g.rim)<g.from)return 0;return b}
  // cold ground, burning ground, and the frost on him
- earth(dt){const p=this.pos,F=this.F,G=this.ground,T=this.tick,c=G.cold(p.x,p.z),b=this.flames(p.x,p.z);this.on={c,b};T.ground-=dt;T.frost-=dt;if(b>W.ground.from&&T.ground<=0){T.ground=W.ground.every;this.scald(Math.max(1,Math.round(W.ground.harm*Math.min(1,b*1.4))),'ground',0,1)}
+ earth(dt){const p=this.pos,F=this.F,G=this.ground,T=this.tick,c=G.cold(p.x,p.z),b=this.flames(p.x,p.z);this.on={c,b};/* in burning wheat he burns for as long as he stands in it */if(b>W.ground.from&&!(F.safe>0||F.over||this.slip||this.out||this.stamps))this.stands=F.clock+.25;T.ground-=dt;T.frost-=dt;if(b>W.ground.from&&T.ground<=0){T.ground=W.ground.every;this.scald(Math.max(1,Math.round(W.ground.harm*Math.min(1,b*1.4))),'ground',0,1)}
   weather(this,dt,c,b)}
  adjustSwing(s){slowSwing(this,s)}
 

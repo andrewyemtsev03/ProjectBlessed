@@ -1,26 +1,26 @@
-// The Ember step as one sees it. The rules are js/weapons.json's, js/relics.js's and js/weapons-skills.js's; nothing here changes them: it listens, and what is seen of it is over in a second and a half, however long they burn.
+// The Ember step as one sees it. The rules are js/weapons.json's, js/relics.js's and js/weapons-skills.js's; nothing here changes them: it listens, and what is seen of its fire lasts exactly as long as theirs hurts (the owner, 1 Jan: the fire stays as long as the burn).
 //   he goes      a hard glare and a burst of fire where he stood; his own body stays behind in the air three times, burning (wgsl/ember-body.wgsl); behind him a torn stream of fire; the air swims
 //   he is there  the same glare and burst, and what lies on the ground flies
 //   the way      real gas, simulated in a box of cells along it (wgsl/ember-move.wgsl and the pressure of pair-fx.js), seen by wgsl/ember-fire.wgsl, parted by whoever stands in it; embers (ember-bits.wgsl); its light and what it does to snow, sand, water and stone (ember-ground.wgsl)
-//   it is over   BURN seconds after he is there (or when the rules' fire is, if that is sooner): all of it together, flames first, a little smoke and the soot last; also what clings to whoever it caught (wanes, read by pair-fx.js)
+//   it is over   when the rules' fire is: all of it together, flames first, a little smoke and the soot last. What clings to whoever it caught is pair-fx.js's and goes by his own burn
 // At rest nothing is written and nothing is drawn.
 import * as THREE from 'three';import {frame} from './frame.js';import {wet,level,hiss,sprays} from '../js/fire-wet.js';
 export const FILES=['ember-at','ember-move','ember-fire','ember-body','ember-ground','ember-bits'];
-const H='rgba16float',N=[100,40,36],CELL=.07,M=.62,SMALL=.5,ROUNDS=6,GHOSTS=3,STAY=.27,BURN=.55,OUT=.80,BITS=56,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},R=Math.random,pn=()=>R()*2-1,V=new THREE.Vector3();
+const H='rgba16float',N=[100,40,36],CELL=.07,M=.62,SMALL=.5,ROUNDS=6,GHOSTS=3,STAY=.27,LAST=.20/* so long before the rules' fire is out it begins to die down */,OUT=.80,BITS=56,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},R=Math.random,pn=()=>R()*2-1,V=new THREE.Vector3();
 // what lies there: snow, sand, water; how much of it boils
 const LIES={shrine:[1,0,0,.75],court:[0,1,0,0],sundial:[0,1,0,0],choir:[0,0,1,1],glassworks:[0,0,0,.30],/* pale sand, which takes soot more softly than the red; what of the way lies in water: G.wet */shore:[0,.30,0,0]};
 export class EmberStep{
- constructor(w){this.w=w;this.g=w.g;this.f=new Float32Array(52);this.h=new Float32Array(48);this.go=null;this.mine=new Map();this.air=[0,1].map(()=>({pos:[0,0,0],height:1}))}
+ constructor(w){this.w=w;this.g=w.g;this.f=new Float32Array(52);this.h=new Float32Array(48);this.go=null;this.air=[0,1].map(()=>({pos:[0,0,0],height:1}))}
  async load(){const g=this.g,w=this.w,U=GPUBufferUsage.UNIFORM;await g.load(FILES.filter(f=>!g.files[f]));const two=n=>[0,1].map(i=>g.tex('ember '+n+i,N[0],N[1],n==='press'?'r32float':H,{dim:'3d',d:N[2]}));
   this.A=g.buf('ember step',208,U);this.B=g.buf('ember body',192,U);this.V=two('goes');this.G=two('gas');this.P=two('press');this.D=g.tex('ember crowd',N[0],N[1],'r32float',{dim:'3d',d:N[2]});
   this.kM=g.kernel('ember move',['ember-move']);this.dF=g.draw('ember fire',['ember-fire'],{targets:[H],cull:'front',blend:'over'});this.dB=g.draw('ember body',['ember-body'],{targets:[H],blend:'over',depth:'depth32float'});this.dM=g.draw('ember soot',['ember-ground'],{fs:'fMul',targets:[H],blend:'mul',cull:'front'});this.dA=g.draw('ember light',['ember-ground'],{fs:'fAdd',targets:[H],blend:'add',cull:'front'});this.dE=g.draw('embers of the step',['ember-bits'],{targets:[H],blend:'add'});
   w.shine.push((p,tD)=>this.shine(p,tD));w.lays.push(p=>this.earth(p))}
  // show: gpu/fight-fx.js. A: js/weapons-fight.js
- listen(A,show){this.F=A.F;this.S=A;this.x=show;A.on((k,d)=>{if(k==='does'&&d.e.do==='step')this.begin(d);else if(k==='does'&&d.e.do==='fire'&&d.fire&&this.go)this.go.fire=d.fire;else if(k==='arrives'&&this.go&&!this.go.there)this.arrive();else if(k==='hit'&&d.burn&&d.event?.do!=='fire')this.mine.delete(d.target);else if(k==='hit'&&d.burn&&d.target)this.catches(d)})}
+ listen(A,show){this.F=A.F;this.S=A;this.x=show;A.on((k,d)=>{if(k==='does'&&d.e.do==='step')this.begin(d);else if(k==='does'&&d.e.do==='fire'&&d.fire&&this.go)this.go.fire=d.fire;else if(k==='arrives'&&this.go&&!this.go.there)this.arrive();else if(k==='hit'&&d.burn&&d.target&&d.event?.do==='fire')this.catches(d)})}
  // whoever goes up in it goes up with a rush
- catches(d){const G=this.go,m=this.S.targets().find(m=>m.id===d.target);/* the rules catch one or the other when nothing is to be seen any more: then he only flares up */this.mine.set(d.target,this.now-(!G||G.out?.30:0));if(!G||!m||(G.up??=new Set()).has(m.id))return;G.up.add(m.id);const y=m.y??G.a.y;this.x.pair.tear([m.x,y+m.h*.45,m.z],[0,1,0],{n:26,hot:.8,speed:5,wide:1.2,thick:1.6,life:.5,shut:.03});this.says('flare',{g:.7,r:1.05,w:.1});const b=this.x.pair.bodies.find(b=>b?.id===m.id);if(b)b.beat=1}
+ catches(d){const G=this.go,m=this.S.targets().find(m=>m.id===d.target);if(!G||!m||(G.up??=new Set()).has(m.id))return;G.up.add(m.id);const y=m.y??G.a.y;this.x.pair.tear([m.x,y+m.h*.45,m.z],[0,1,0],{n:26,hot:.8,speed:5,wide:1.2,thick:1.6,life:.5,shut:.03});this.says('flare',{g:.7,r:1.05,w:.1});const b=this.x.pair.bodies.find(b=>b?.id===m.id);if(b)b.beat=1}
 
- clear(){this.go=null;this.mine.clear();this.lit=null;this.breathe()}
+ clear(){this.go=null;this.lit=null;this.breathe()}
  get ready(){return!!(this.kM.p&&this.dF.p&&this.dB.p&&this.dM.p&&this.dA.p&&this.dE.p)}
 
  begin({at,to}){const x=to.x-at.x,z=to.z-at.z,L=Math.hypot(x,z);if(L<.3)return;const s=x/L,c=z/L,y=this.F.arena.y(to.x,to.z)??at.y,k=(y-at.y)/L;this.go={a:{...at},b:{x:to.x,y,z:to.z},L,s,c,k,t:0,new:true,u:0,was:0,there:0,arrives:.15,out:0,seed:R()*9,wet:this.floods(at,s,c,L),left:Array(GHOSTS).fill(-1),fire:null};this.kick(at,-s,-c);this.F.fx.jolt(s,c,7);this.says('swing',{g:1.1,r:.82,w:.05});this.says('flare',{g:.9,r:1.25,w:.05});
@@ -28,8 +28,6 @@ export class EmberStep{
  // where along it there is water: [how high it stands, from, to], or nothing
  floods(at,s,c,L){let a=null,b=0;if(this.w.place.depth)for(let i=0;i<=12;i++){const u=L*i/12;if(wet(this.w,at.x+s*u,at.z+c*u)){a??=u;b=u}}return a===null?null:[level(this.w,at.x+s*(a+b)/2,at.z+c*(a+b)/2),a-.2,b+.2]}
  arrive(){const G=this.go;G.there=1;G.u=G.L;G.arrives=Math.max(.02,G.t);this.kick(G.b,G.s,G.c);const fx=this.F.fx;fx.jolt(G.s,G.c,11);fx.cam.shake=Math.max(fx.cam.shake,.28);this.flash=[G.b,0];this.says('flare',{g:1.15,r:.58,w:.05});this.says('flare',{g:.6,r:.9,wait:.04})}
- // how much is still to be seen of the flames on somebody it has set alight: they go out with the rest, however long the rules burn him
- wanes(id){const t=this.mine.get(id);return t===undefined?1:1-ss(.50,1.0,this.now-t)}
  // recordings the fight has already (js/weapons-plain.js plays one more of them)
  says(n,o){this.F.snd?.play(n,o)}
  // what lies on the ground flies from under him
@@ -41,7 +39,7 @@ export class EmberStep{
  // raw: real seconds
  step(raw){this.now=(this.now||0)+raw;const G=this.go;if(this.flash&&(this.flash[1]+=raw)>.30)this.flash=null;if(!G)return;G.t+=raw;const p=this.F.pos;if(!G.there){G.u=Math.max(G.u,cl((p.x-G.a.x)*G.s+(p.z-G.a.z)*G.c,0,G.L));G.arrives=Math.max(.15,G.t+.03);if(G.t>.6)G.there=1}
   for(let j=0;j<GHOSTS;j++){if(G.left[j]>=0)G.left[j]+=raw/STAY;else if(G.u>=this.stands(G,j)+.05)G.left[j]=0}
-  /* struck in the middle of it, or begun anew: then there is no fire of the rules, and none here *//* and it is of the moment: the rules' fire goes on, what is seen of it does not (the owner: nothing lingers) */const burns=(G.fire?G.fire.left>0:G.t<.45)&&G.t<G.arrives+BURN;if(!burns)G.out+=raw;this.dt=(this.dt||0)+raw;this.breathe();if(G.out>OUT){this.go=null;this.breathe()}
+  /* struck in the middle of it, or begun anew: then there is no fire of the rules, and none here */const burns=G.fire?G.fire.left>LAST:G.t<.45;if(!burns)G.out+=raw;this.dt=(this.dt||0)+raw;this.breathe();if(G.out>OUT){this.go=null;this.breathe()}
   if(G.wet&&!G.out&&G.u>G.wet[1]&&R()<raw*22){const u=G.wet[1]+R()*(Math.min(G.u,G.wet[2])-G.wet[1]);hiss(this.x,G.a.x+G.s*u+pn()*.35,G.a.z+G.c*u+pn()*.35,{r:.35,k:.6,n:4})}
   const P=this.w.own?.pool;if(P&&G.there&&!G.out&&R()<raw*16){const u=R()*G.L;P.drop(G.a.x+G.s*u+pn()*.3,G.a.z+G.c*u+pn()*.3,.10,.0025)}}
  stands(G,j){return G.L*(j+.04)/GHOSTS}
