@@ -1995,3 +1995,173 @@ Failed already, not here again: bags thrown down (buckles), heavy falls (they be
 | `08-landings-on-grass-dry.wav` | some two dozen landings on grass, dry and short, each with the step before it | all of it, 54 s | [LANDING ON GRASS.wav](https://freesound.org/s/545679/), Bandslam33 | `fs_545679` |
 | `09-falls-on-earth.wav` | FIRST CHOICE for the dead one: a body falls on earth; it is heavy, so only its light half | all of it, 2 s | [BODY FALL - V HVY - DIRT](https://freesound.org/s/504626/), leonelmail | `fs_504626` |
 | `10-bodies-fall-on-dirt.wav` | a film library: bodies fall on dirt | all of it, 12 s | [FGHTBf_Body falls on dirt; grunts_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), USC School of Cinematic Arts / Sunset Editorial | `jv_bodydirt` |
+
+## foreman-knock
+
+The Foreman, 2.5 m, no voice: THE WARNING: the staff on the slab, once, and then eight men breathe in
+
+Heard as: borrowed: a dinosaur's foot and a club, slowed  
+Wanted: a staff as thick as an arm with a stone foot, struck once on a big loaded block: short, dull, deep, no ring; four  
+Failed already, not here again: a wooden staff beaten in a hall (it rings at 3 kHz for two seconds), a wooden rod dropped (bright)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-three-dull-blows.wav` | FIRST CHOICE for the weight: three heavy dull blows, nearly everything below 150 Hz, gone after .1 s | all of it, 2 s | [thump_thud_slam_fist_heavy.wav](https://freesound.org/s/529396/), bouncyballblue | `fs_529396` |
+| `02-log-on-concrete.wav` | FIRST CHOICE for the front: a log struck on concrete, some forty blows. Many carry a short note of the wood (300 to 700 Hz): only the dry ones, for example 24 to 37 s | 0 to 40 s, 40 s | [Wood_Log_Hit_Concrete_03](https://freesound.org/s/828612/), LamaMakesMusic | `fs_828612` |
+| `03-stone-dropped-nine-times.wav` | a stone dropped: for the stone foot on the staff; the King has these as well | all of it, 27 s | [Stone dropping to ground_northern87](https://freesound.org/s/369981/), northern87 | `fs_369981` |
+| `04-pole-on-a-cushion.wav` | the end of a pole, dull; the Rope men have these | all of it, 8 s | [Cushion Impacts.wav](https://freesound.org/s/593948/), mincedbeats | `fs_593948` |
+| `05-staff-into-a-hand.wav` | a wooden staff struck into a hand, seven times, dry and light | all of it, 12 s | [Wooden staff hitting hand](https://freesound.org/s/434979/), eveninx | `fs_434979` |
+
+## foreman-foot
+
+The Foreman, 2.5 m, no voice: the staff's stone foot driven into the chips; and his own heavy steps
+
+Heard as: borrowed: a club  
+Wanted: the stone foot into stone chips, hard, chips fly, three; a heavy bare foot in chips, six  
+Failed already, not here again: one gravel drop that is only bright
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-hard-blows-on-gravel.wav` | FIRST CHOICE: thirteen hard blows on gravel, each by itself, the chips come down after | all of it, 24 s | [Hard Impact on Gravel](https://freesound.org/s/683787/), Elements-Library | `fs_683787` |
+| `02-concrete-block-on-gravel.wav` | FIRST CHOICE for the weight: a concrete block falls on gravel, three times; the King has it too. A faint note at 1 kHz would have to come out | all of it, 4 s | [concrete cinder block drop on gravel.wav](https://freesound.org/s/452579/), kyles | `fs_452579` |
+| `03-a-man-jumps-onto-gravel.wav` | somebody jumps down onto gravel, once: low and heavy | all of it, 2 s | [Human jumping down to gravel w/ impact](https://freesound.org/s/819656/), DeqstersLab | `fs_819656` |
+| `04-gravel-struck.wav` | gravel struck, three times, and it scatters | 0 to 4 s, 4 s | [Gravel Impacts and Falls.wav](https://freesound.org/s/179341/), lolamadeus | `fs_179341` |
+| `05-crumbs-fall.wav` | stones and dirt falling, single bits, for afterwards | all of it, 5 s | [Gravel Stone Dirt Debris Falling Small 1 13](https://freesound.org/s/569746/), Sheyvan | `fs_569746` |
+| `06-heavy-steps-on-gravel.wav` | heavy slow steps on gravel, some eight, for his walk | all of it, 7 s | [Heavy steps on gravel.wav](https://freesound.org/s/679108/), IlMotografo | `fs_679108` |
+
+## foreman-men-breathe
+
+The Foreman, 2.5 m, no voice: eight men breathe in at once; single hard breaths of men who pull
+
+Heard as: borrowed: one huge breath, three times over  
+Wanted: eight men who breathe in at the same moment, short, through wooden masks, no voice in it  
+Failed already, not here again: gasps of a crowd (voices), a man who groans as he pushes (voice), breaths with a whistle in them
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-group-breathes-in-1.wav` | FIRST CHOICE: just this: a group of people breathe in through the nose together, a second and a half. Quiet, in the noise of a hall: it needs cleaning | all of it, 4 s | [CRWDMisc_Group Inhale, Nose_ShaneVincent_GSC24_XY-AKG214-96k.wav](https://freesound.org/s/763856/), ShangusBurger | `fs_763856` |
+| `02-a-group-breathes-in-2.wav` | the same moment from another microphone | all of it, 4 s | [CRWDMisc_Group Inhale, Nose_ShaneVincent_GSC24_MSDEC-MKH435-Spirit.wav](https://freesound.org/s/764191/), ShangusBurger | `fs_764191` |
+| `03-a-group-breathes-in-3.wav` | and from a third | all of it, 4 s | [CRWDMisc_Group Inhale, Nose_ShaneVincent_GSC24_SpacedOmni-MK012.wav](https://freesound.org/s/764300/), ShangusBurger | `fs_764300` |
+| `04-sharp-breaths-in.wav` | FIRST CHOICE for single men over the group: short sharp breaths in, four, with slow ones between | 30 to 54 s, 24 s | [slow deep breath and sharp intake of breath (breathing).wav](https://freesound.org/s/511256/), Tac_333 | `fs_511256` |
+| `05-one-deep-breath-in.wav` | one broad breath in, no note in it | 1 to 3 s, 2 s | [deepbreath.wav](https://freesound.org/s/21983/), billipo | `fs_21983` |
+| `06-many-breaths-in-and-out.wav` | a collection, some two dozen, in and out, different ones; a few whistle | all of it, 49 s | [Deep Inhales and Exhales (Compilation)](https://freesound.org/s/471080/), Sheyvan | `fs_471080` |
+| `07-a-man-gasps.wav` | one short gasp of a man, .3 s; there may be a little voice in it | all of it, 1 s | [Gasp Male](https://freesound.org/s/271245/), bertiehs | `fs_271245` |
+
+## foreman-sledge
+
+The Foreman, 2.5 m, no voice: the sledge moves: two heavy beams under nine tons, over stone chips
+
+Heard as: borrowed: a club dragged, slowed by half  
+Wanted: low grinding that can go on and follow the speed; three starts, three stops; no squeak, no note  
+Failed already, not here again: a wooden chair over a floor (it sings), a board over concrete (four steady notes), old ships (they moan a tone)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-large-object-over-the-ground.wav` | FIRST CHOICE for the loop (also in the King's `king-block-drag`): something large dragged over the ground for three quarters of a minute without a pause, broad, no note to be seen | 0 to 48 s, 48 s | [R10-52-Large Object Dragged on Ground.flac](https://archive.org/details/Red_Library_Foley_Props_1), USC School of Cinematic Arts / Sunset Editorial | `jv_bigdrag` |
+| `02-large-wood-dragged-1.wav` | FIRST CHOICE for starts and stops: a large wooden thing dragged over a wooden floor in single pulls of a second or two, deep, silence between | 2.5 to 40 s, 37 s | [R26-07-Large Wooden Object Dragged on Wood Floor.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_bigwooddrag` |
+| `03-large-wood-dragged-2.wav` | four more pulls, longer | 50 to 69 s, 19 s | [R26-07-Large Wooden Object Dragged on Wood Floor.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_bigwooddrag` |
+| `04-large-wood-dragged-3.wav` | two more, the heaviest | 71 to 80 s, 8 s | [R26-07-Large Wooden Object Dragged on Wood Floor.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_bigwooddrag` |
+| `05-log-scraped-and-rolled.wav` | a log scraped and rolled over concrete, uneven, with knocks | all of it, 30 s | [Wood_Log_Scrape_Roll_Concrete_02](https://freesound.org/s/828614/), LamaMakesMusic | `fs_828614` |
+| `06-over-gravel.wav` | a suitcase dragged over gravel: only for the chips under the beams | 0 to 50 s, 50 s | [Dragging a suitcase on gravel](https://freesound.org/s/766006/), Elizabethmoimane | `fs_766006` |
+| `07-stones-crunch.wav` | stones crunched, close: the chips that break | all of it, 7 s | [Crunching_Stones.wav](https://freesound.org/s/340621/), mickyman5000 | `fs_340621` |
+| `08-big-wood-scraped.wav` | big wood scraped quickly to and fro, for the one sweep of .9 s as the sledge swings; a faint band near 400 Hz in some | all of it, 18 s | [R30-08-Big Wooden Scrape and Quick Movement.flac](https://archive.org/details/Red_Library_Foley_Props_5), USC School of Cinematic Arts / Sunset Editorial | `jv_bigwoodscrape` |
+
+## foreman-sledge-strikes
+
+The Foreman, 2.5 m, no voice: the loaded sledge runs against rock, or is swung into it: beams groan, chips fall afterwards
+
+Heard as: borrowed: a dinosaur's crash  
+Wanted: one heavy blow of wood and stone on rock, the beams complain shortly, chips fall  
+Failed already, not here again: a frog made of wood slowed down to sound like a beam; a modern floor slowed down
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-blows-on-a-stone-wall.wav` | FIRST CHOICE for the rock: eight heavy blows on a stone wall | 3 to 32 s, 29 s | [R26-22-Hitting Objects on Stone Wall with Breakage.flac](https://archive.org/details/Red_Library_Foley_Props_4), USC School of Cinematic Arts / Sunset Editorial | `jv_stonewall` |
+| `02-stone-wall-gives.wav` | the blow under which it gives, pieces after it | 54.5 to 62 s, 8 s | [R26-22-Hitting Objects on Stone Wall with Breakage.flac](https://archive.org/details/Red_Library_Foley_Props_4), USC School of Cinematic Arts / Sunset Editorial | `jv_stonewall` |
+| `03-big-log-thrown.wav` | FIRST CHOICE for the wood: a big log thrown down; also in the folders of the King and the hogs | all of it, 15 s | [big log on dirt throwing.wav](https://freesound.org/s/584891/), KrystianPawlowski | `fs_584891` |
+| `04-wood-breaks.wav` | wood breaks and splinters, single, dry | 0 to 15 s, 15 s | [R27-16-Wood Splinters and Creaks.flac](https://archive.org/details/Red_Library_Creaks), USC School of Cinematic Arts / Sunset Editorial | `jv_splinters` |
+| `05-wood-under-stress.wav` | wood slowly forced until it breaks: crackling, no note. FIRST CHOICE for the groan | 0 to 40 s, 40 s | [Wood-break-stress.wav](https://freesound.org/s/467014/), audioninja001 | `fs_467014` |
+| `06-big-wood-creaks.wav` | some fifteen short dry creaks of big wood | 6 to 38 s, 32 s | [R22-45-Big Wood Creaks.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_bigcreaks` |
+| `07-giant-door.wav` | a giant door, the one stretch that grates and does not sing | 46 to 52 s, 6 s | [R29-47-Giant Door Creaks and Rattles.flac](https://archive.org/details/Red_Library_Creaks), USC School of Cinematic Arts / Sunset Editorial | `jv_giantdoor` |
+| `08-small-boulders-after.wav` | small boulders that come down after it, four times | all of it, 32 s | [RockFall1b.wav](https://freesound.org/s/381645/), AlanCat | `fs_381645` |
+
+## foreman-chain
+
+The Foreman, 2.5 m, no voice: the bronze chain from his belt to the sledge drags over the chips
+
+Heard as: nothing fits; the grinding stands in, higher  
+Wanted: a heavy chain dragged, low, links that clatter and scrape, never a ring; a loop that follows the speed  
+Failed already, not here again: measured for links that ring: the ferry chain (18 dB), heavy chains for a stage play (12, 19 at worst), a large chain rattled (13), a hoist chain (16), a chain on a fence (16), a chain for a horror film (20)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-heavy-chain-over-a-floor-1.wav` | FIRST CHOICE: a heavy chain dragged over a floor in pulls of two to six seconds. Of 35 chain recordings measured it is the lowest that is dragged, and hardly rings (6 dB): more than half of it lies below 600 Hz | 0 to 30 s, 30 s | [Chain Drag Floor.flac](https://freesound.org/s/191513/), Hitrison | `fs_191513` |
+| `02-heavy-chain-over-a-floor-2.wav` | the same, more pulls | 30 to 60 s, 30 s | [Chain Drag Floor.flac](https://freesound.org/s/191513/), Hitrison | `fs_191513` |
+| `03-heavy-chain-over-hollow-wood.wav` | heavy chains dragged over a hollow box, twelve pulls, low; the box speaks a little | 7 to 36 s, 29 s | [chains dragging and rattling.m4a](https://freesound.org/s/663920/), smjosephrn | `fs_663920` |
+| `04-heavy-chain-handled.wav` | a heavy chain dragged and handled; it rings even less (5 dB) but is brighter: for single links on top | all of it, 50 s | [heavy-metal-chain-dragging-handling.wav](https://freesound.org/s/455078/), audioninja001 | `fs_455078` |
+| `05-film-chains-dragged.wav` | a film library, chains dragged, three pulls | 0 to 9 s, 9 s | [R16-33-Chains Dragging.flac](https://archive.org/details/Red_Library_Metal), USC School of Cinematic Arts / Sunset Editorial | `jv_chaindrag` |
+| `06-chain-on-concrete.wav` | a chain on concrete, two pulls; there are steps in it | all of it, 5 s | [Chain Drag.wav](https://freesound.org/s/235959/), mffm | `fs_235959` |
+
+## foreman-chain-breaks
+
+The Foreman, 2.5 m, no voice: the chain jumps tight; the sledge strikes twice and a link breaks, both ends fall
+
+Heard as: nothing fits  
+Wanted: it jumps tight: one dull clash of many links; it breaks: a dull crack of cast metal, then the two ends fall; never a clang  
+Failed already, not here again: an iron bar dropped (rings two seconds), bars on a pile, two short strokes on bronze (pure notes), chains thrown on soft ground (20 dB)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-heavy-chain-dropped.wav` | FIRST CHOICE for both ends falling and for the clash: the same heavy chain dropped ten times, dull, over in less than a second, pulls between | all of it, 64 s | [Quick Chain Drops](https://freesound.org/s/191511/), Hitrison | `fs_191511` |
+| `02-dull-metal.wav` | FIRST CHOICE for the crack: a metal bar falls on a carpet, seven times here: the blow of metal with no ring behind it (the rest of the recording rings) | 5 to 13 s, 8 s | [Metal Drop](https://freesound.org/s/679994/), imnotdubMass | `fs_679994` |
+| `03-chain-falls-softly.wav` | one chain falls, very low and soft | all of it, 2 s | [Steel chain soft drop](https://freesound.org/s/167913/), ani_music | `fs_167913` |
+| `04-heavy-chains-thrown.wav` | heavy chains picked up and thrown onto a hollow box, some ten times | all of it, 26 s | [chains dragging and dropping.m4a](https://freesound.org/s/663921/), smjosephrn | `fs_663921` |
+| `05-chain-pulled-tight.wav` | a chain whipped and pulled tight, three times: the movement is right, the chain is light | 0 to 8 s, 8 s | [chains_whipAndTighten](https://freesound.org/s/733608/), C_Sander | `fs_733608` |
+| `06-chain-struck.wav` | a chain struck with metal, the calmest stretch of a recording that rings; even here a thin line stands at 4.1 kHz | 11 to 22 s, 11 s | [CHAINMvmt_Hitting chain with metal object; dragging_CS_USC.flac](https://archive.org/details/SSE_Library_CHAINS), USC School of Cinematic Arts / Sunset Editorial | `jv_chainhit` |
+
+## foreman-ropes
+
+The Foreman, 2.5 m, no voice: both tow ropes jump tight at once, eight men in them; the ropes cut
+
+Heard as: borrowed: rope creaks of the Ringers  
+Wanted: two ropes as thick as a wrist that jump tight at the same moment: one deep jerk, then they creak  
+Failed already, not here again: nothing tried yet
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-jerked-tight-three-times.wav` | FIRST CHOICE: a rope jerked tight, three times, deep and short | all of it, 4 s | [Rope - leash - medium - stretched - tighten - whoosh.wav](https://freesound.org/s/624485/), ValentinPetiteau | `fs_624485` |
+| `02-rope-under-tension.wav` | FIRST CHOICE for what follows: a rope under load, creaks and rubs, long and short; a hum below 100 Hz has to come off | 0 to 58 s, 58 s | [Rope under tension.WAV](https://freesound.org/s/547862/), gear_clinkz | `fs_547862` |
+| `03-pulled-tight-five-times.wav` | pulled tight, five times: the Haulers' own rope is made from it, so the eight and he belong together; somebody talks in the first four seconds | all of it, 20 s | [ROPE_GOES_TIGHT.WAV](https://freesound.org/s/137711/), dansotak | `fs_137711` |
+| `04-large-rope.wav` | a large rope takes weight | all of it, 46 s | [Large rope](https://bigsoundbank.com/big-rope-s3426.html), Joseph Sardin | `bsb_3426` |
+
+## foreman-air-and-leaves
+
+The Foreman, 2.5 m, no voice: the staff through the air; the leaf cloak opens; shells on his chest as he turns
+
+Heard as: borrowed: a club through the air, a cloth  
+Wanted: a thick pole, low; many big dry leaves at once, two; small cords of shells, four  
+Failed already, not here again: bamboo poles (they whistle a note), a power-up
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-board-1.wav` | FIRST CHOICE for the staff: a flat board of a metre, ten passes, mostly below 300 Hz; offered for the twin blades and the apes too, whoever gets it keeps it | all of it, 16 s | [Whoosh - 30x15x1000mm stick - Multitake ST 1](https://freesound.org/s/855751/), Sadiquecat | `fs_855751` |
+| `02-leaf-pile-dug.wav` | FIRST CHOICE for the cloak: a hand goes into a pile of dry leaves, six times, a burst each | all of it, 10 s | [leafdigging.wav](https://freesound.org/s/106129/), j1987 | `fs_106129` |
+| `03-leaf-pile-struck.wav` | a pile of leaves struck once | all of it, 1 s | [leafpilehit.wav](https://freesound.org/s/106130/), j1987 | `fs_106130` |
+| `04-leaves-thrown.wav` | leaves thrown, one broad gust | all of it, 3 s | [29 Tirar Hojas.wav](https://freesound.org/s/443633/), checholio | `fs_443633` |
+| `05-skirt-of-plant-fibre.wav` | the skirt the Haulers wear: many dry leaves against one another | all of it, 27 s | [Vahine skirt - grass skirt Polynesian](https://freesound.org/s/735402/), Vrymaa | `fs_735402` |
+| `06-seashells.wav` | small shells handled, short and long | 0 to 14 s, 14 s | [Objects, mis, seashells, handling, movement, dropping, rattling, shifting](https://freesound.org/s/853538/), Oldome | `fs_853538` |
+
+## foreman-steps
+
+The Foreman, 2.5 m, no voice: eight men who walk in step through chips, two lines on the ropes
+
+Heard as: borrowed: steps on slabs  
+Wanted: eight men in step, chips under bare feet, single set-downs, eight  
+Failed already, not here again: a large group marching (somebody shouts the time)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-small-platoon.wav` | FIRST CHOICE: a small platoon in step, some seventy set-downs, each a little spread, as eight men are | all of it, 42 s | [R16-16-Small Platoon Marching.flac](https://archive.org/details/Red_Library_Footsteps_4), USC School of Cinematic Arts / Sunset Editorial | `jv_platoon` |
+| `02-many-men.wav` | a whole army, broader, nearly without gaps | 0 to 39 s, 39 s | [R11-19-Army Marching Steadily.flac](https://archive.org/details/Red_Library_Footsteps_3), USC School of Cinematic Arts / Sunset Editorial | `jv_march1119` |
+| `03-crunching-in-step.wav` | slow crunching in step, twenty. Honestly: made with a box of fries; short and dry, and it may be just right over the platoon | all of it, 14 s | [Marching Sound](https://freesound.org/s/771884/), lyghtningwither | `fs_771884` |
+| `04-feet-dragged-through-gravel.wav` | feet dragged through gravel: for the moment they lean in and slip | all of it, 7 s | [dragging feet in gravel](https://freesound.org/s/811939/), DigPro120 | `fs_811939` |
