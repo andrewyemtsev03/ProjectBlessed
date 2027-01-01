@@ -10,7 +10,7 @@ export const PIECES={
  bar:{...metal,want:11000,to:(x,y,z)=>[x*7.2,(y+.051)*4.3,z*6.0]},
  winder:{...metal,want:30000,to:up(13.4,-.224)},
  // the post with the ball at x -1.5, the wall runs to x +1.5
- parapet:{size:2048,err:.0060,want:2800,tint:[1,1,1],to:(x,y,z)=>[-z*3.06,(y+.224)*3.45,x*3.06]},
+ parapet:{size:2048,err:.0100,want:2000,tint:[1,1,1],to:(x,y,z)=>[-z*3.06,(y+.224)*3.45,x*3.06]},
  'house-timber':{...house,to:up(11.3,-.491)},'house-stone':{...house,to:up(10.4,-.490)},'house-gallery':{...house,to:up(12.2,-.490)},'house-guild':{...house,want:36000,to:up(12.24,-.243)},
  'stall-fruit':{size:2048,err:.0050,want:26000,tint:[1,1,1],to:up(3.7,-.399)},'stall-copper':{size:2048,err:.0050,want:26000,tint:[1,1,1],to:up(3.6,-.462)},
  // hang under the edge of the bridge: y 0 is the ridge of the roof, z 0 the wall towards the street, the face with the balconies looks out over the drop
@@ -26,4 +26,7 @@ export const PIECES={
  hearth:{size:2048,err:.0060,want:13000,tint:[1,1,1],to:up(1.84,-.144)},
  // keel up on two trestles, along z
  boat:{size:2048,err:.0110,want:20000,tint:[1,1,1],to:(x,y,z)=>[x*4.1,(y+.229)*3.6,z*4.1]},
- 'stall-nets':{size:2048,err:.0050,want:26000,tint:[1,1,1],to:up(3.7,-.4)}};
+ // THE SMITHY: the hall on the footprint of the other three; the forge with the middle of its coals at nought, its bellows to the right; the anvil with a link half closed on it
+ smithy:{...house,want:32000,to:up(12.24,-.210,14)},forge:{size:2048,err:.0050,want:15000,tint:[1,1,1],to:(x,y,z)=>[-(z-.145)*3.4,(y+.146)*3.4,x*4.1]},anvil:{size:2048,err:.0050,want:10000,tint:[1,1,1],to:up(2.2,-.254)},
+ // THE LANTERN ARM. The sledge runs along +z
+ 'cairn-lamp':{size:2048,err:.0180,want:5000,tint:[1,1,1],to:up(1.64,-.491)},'stall-furs':{size:2048,err:.0120,want:24000,tint:[1,1,1],to:up(3.5,-.435)},'wood-stack':{size:2048,err:.0220,want:9000,tint:[1,1,1],to:up(2.55,-.202)},sledge:{size:2048,err:.0060,want:13000,tint:[1,1,1],to:up(2.86,-.145)},'snow-spruce':{size:2048,err:.0250,want:9000,tint:[1,1,1],to:up(7.2,-.487)}};
