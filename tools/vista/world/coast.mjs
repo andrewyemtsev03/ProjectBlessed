@@ -1,8 +1,8 @@
-// THE LINE OF THE SEA in the walkable world, for the waves of the open country (game/vista/js/wild/worker.js: shallows). Walks over the same sum of the ground as the page does (game/vista/js/grey/ground.js) and follows where it is nought.
+// THE LINE OF THE SEA in the walkable world, for the waves of the open country (game/vista/js/wild/worker.js: shallows). Walks over the same sum of the ground as the page does (game/vista/js/wild/soil.js) and follows where it is nought.
 //   node tools/vista/world/coast.mjs          after every new bake of grey.bin (grey.mjs)
 // Writes game/vista/assets/world/coast.bin: Float32, x z pairs in metres of the plan every five metres, lines apart by a pair of NaN. The closed ones begin where they are farthest from the first slice, for where a line closes the waves have a seam
 import {readFileSync,writeFileSync} from 'node:fs';import {fileURLToPath as F} from 'node:url';
-const A=F(new URL('../../../game/vista/assets/world/',import.meta.url)),{Ground,LAY}=await import(new URL('../../../game/vista/js/grey/ground.js',import.meta.url)),J=JSON.parse(readFileSync(A+'grey.json')),b=readFileSync(A+'grey.bin'),G=new Ground(J,new Uint16Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length)),1);
+const A=F(new URL('../../../game/vista/assets/world/',import.meta.url)),{Soil}=await import(new URL("../../../game/vista/js/wild/soil.js",import.meta.url)),{LAY}=await import(new URL("../../../game/vista/js/grey/ground.js",import.meta.url)),J=JSON.parse(readFileSync(A+'grey.json')),b=readFileSync(A+'grey.bin'),G=new Soil(J,new Uint16Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length)),1);
 const c=LAY.cell,K=8,N=Math.ceil(G.half/c/K),near=[-560,1140],t0=Date.now(),seg=new Map(),pt=new Map();
 // first roughly, every twenty metres; then the fields that lie near nought
 const R=new Map(),r=(i,j)=>{const k=i*65536+j;let h=R.get(k);if(h===undefined)R.set(k,h=G.height(i*c*K,j*c*K));return h};

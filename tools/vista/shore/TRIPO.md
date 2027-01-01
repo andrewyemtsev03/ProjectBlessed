@@ -2,7 +2,7 @@
 
 Every generation costs credits; each was submitted once. All `image_to_model`, family hd, `v3.5-20261108`, geometry detailed, PBR, delight on. Texture extreme (8K) for 1 to 5 and from 8 on, detailed (4K) for 6, 7 and 18. The pictures are in `art/` (sent as PNG, kept as WebP), painted with `make_image` after `design/approved/place-lost-shore.png`.
 
-**Count, 2 January 2027: 34 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Of ten more for the headland, the nests, the cave and the glade eight are used: four on the headland (23 to 26), three in the cave (27 to 29) and one in the glade (30). Of the ten for the flooded stair behind the arrival cove four are used (31 to 34). The nests needed none: the empty shells are cut by hand out of the egg (`props/shell.mjs`).
+**Count, 2 January 2027: 39 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Of ten more for the headland, the nests, the cave and the glade eight are used: four on the headland (23 to 26), three in the cave (27 to 29) and one in the glade (30). Of the ten for the flooded stair behind the arrival cove four are used (31 to 34). Of the twelve for the nesting ground, made anew, five (35 to 39), after `art/concept-nests.webp`; the nest of before (17) is no longer in the game. The empty shells are cut by hand out of the egg (`props/shell.mjs`).
 
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|
@@ -40,6 +40,11 @@ Every generation costs credits; each was submitted once. All `image_to_model`, f
 | 32 | that lintel, fallen, with the print | lintel.webp | 01a2d2a1-de19-78f3-ab6c-44768a1dfe50 | 01a2d2a3-ccb4-758f-9177-748295ccfafa | beach-lintel-v1 |
 | 33 | the standing stone at the head of the stair | marker.webp | 01a2d2a1-e524-7b4c-86f0-9ae81aeb921c | 01a2d2a4-022a-7bd7-8282-484be1dc26f6 | beach-marker-v1 |
 | 34 | its flight of steps with the carved cheek | flight.webp | 01a2d2a2-1ae2-7eb0-85f7-64b14eadc3ae | 01a2d2a4-f140-7890-8d7b-d3303613e1eb | beach-flight-v1 |
+| 35 | the great nest of rotting fern (`mound`) | nest-great.webp | 01a2d2e3-06cc-7d96-8445-aa845fa9f878 | 01a2d2e6-6762-7bad-886d-568c4be1d98d | beach-nest-great-v1 |
+| 36 | an older nest, torn open (`torn`) | nest-torn.webp | 01a2d2e3-0c51-7056-8b03-e74c09200e07 | 01a2d2e6-16ae-7633-a855-ce8c7a5aca01 | beach-nest-torn-v1 |
+| 37 | the bones of the old mother, curled round her nest (`mother`) | old-mother.webp | 01a2d2e3-13b6-78e7-92fb-2e0725250e63 | 01a2d2e5-919e-7a5e-a6c5-9d0af3def78f | beach-old-mother-v1 |
+| 38 | the egg thief, struck flat (`thief`) | thief.webp | 01a2d2e3-1afb-7a82-9ba2-2d62138a45f5 | 01a2d2e4-a013-7538-93c7-6cc5ebcb9d8c | beach-thief-v1 |
+| 39 | the first egg to open, and who is in it (`hatchling`) | hatchling.webp | 01a2d2e3-2244-7c1e-abab-a37bbbf936ea | 01a2d2e6-2bf2-74cd-8c47-e12b1bd20356 | beach-hatchling-v1 |
 
 No. 14 is called `wrack` in the game: `js/assets.js` takes whatever begins with "drift" for a drift of snow.
 

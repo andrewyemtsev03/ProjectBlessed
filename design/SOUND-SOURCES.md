@@ -972,7 +972,7 @@ Failed already, not here again: everything in `tile` and `tile-2` that was cut: 
 
 The Tusk hog (First Green, 30 health, packs of 4 to 8): grunts while it feeds in a loose ring, and its breath when one is near
 
-Heard as: nothing yet: the animal is being made  
+Heard as: sounds borrowed from the animals of the shore (js/hog-snd.js)  
 Wanted: heavy wild pigs, close: uneven grunts, sniffing, smacking, roots and mud; nothing comic, no farmyard. Each grunt is cut by itself  
 Failed already, not here again: fs_421734 and fs_579553 (toys), fs_571286 and fs_725919 (people who imitate a pig), fs_71836 (a singer), bsb_1658 and bsb_1659 (made with the mouth), fs_764944 (one call repeated, its source is not said)
 
@@ -994,7 +994,7 @@ Failed already, not here again: fs_421734 and fs_579553 (toys), fs_571286 and fs
 
 The Tusk hog: the hard snort with which one looks up and all stand; also before the charge and the toss
 
-Heard as: nothing yet: the animal is being made  
+Heard as: sounds borrowed from the animals of the shore (js/hog-snd.js)  
 Wanted: one hard push of air through a wide nose, over in a third of a second, with weight below it: a warning he learns to know  
 Failed already, not here again: fs_421734 and fs_579553 (toys), fs_571286 and fs_725919 (people who imitate a pig), fs_71836 (a singer), bsb_1658 and bsb_1659 (made with the mouth), fs_764944 (one call repeated, its source is not said)
 
@@ -1012,7 +1012,7 @@ Failed already, not here again: fs_421734 and fs_579553 (toys), fs_571286 and fs
 
 The Tusk hog: the squeal as it notices him, and the squeal cut short when it dies
 
-Heard as: nothing yet: the animal is being made  
+Heard as: sounds borrowed from the animals of the shore (js/hog-snd.js)  
 Wanted: rough and torn, a third to a full second, more throat than whistle: big animals, not piglets. No clear note held  
 Failed already, not here again: fs_421734 and fs_579553 (toys), fs_571286 and fs_725919 (people who imitate a pig), fs_71836 (a singer), bsb_1658 and bsb_1659 (made with the mouth), fs_764944 (one call repeated, its source is not said)
 
@@ -1034,7 +1034,7 @@ Failed already, not here again: fs_421734 and fs_579553 (toys), fs_571286 and fs
 
 The Tusk hog on the slabs of the Carved Road: trot 1.8 m/s, charge 8 m/s; 95 cm high, thin legs, small split hooves
 
-Heard as: nothing yet: the animal is being made  
+Heard as: sounds borrowed from the animals of the shore (js/hog-snd.js)  
 Wanted: small hard hooves on stone: dry, light, close together, each another. Not a horse's ring, no iron. Each contact is cut by itself and laid on the animal's own steps  
 Failed already, not here again: fs_571312, fs_571296 and fs_204961 (carriage horses in a street: iron shoes, people), fs_434811 (coconut shells), jv_hooffile
 
@@ -1050,7 +1050,7 @@ Failed already, not here again: fs_571312, fs_571296 and fs_204961 (carriage hor
 
 The Tusk hog in mud, earth and grass; and the forefoot that scrapes the earth twice before the charge: his warning, .75 s long
 
-Heard as: nothing yet: the animal is being made  
+Heard as: sounds borrowed from the animals of the shore (js/hog-snd.js)  
 Wanted: small hooves in soft ground: short, dull, a little water let go of; and one short scrape with earth thrown behind it  
 Failed already, not here again: fs_87306, fs_553929 (herds with bells)
 
@@ -1067,7 +1067,7 @@ Failed already, not here again: fs_87306, fs_553929 (herds with bells)
 
 Two Tusk hogs run into each other (he made them: the nicest moment of the fight), or one into a trunk or a stone: it lies dazed for 1.5 s
 
-Heard as: nothing yet: the animal is being made  
+Heard as: sounds borrowed from the animals of the shore (js/hog-snd.js)  
 Wanted: two skulls meeting, and a hundred kilos behind each: one hard dry knock with no ring, then the dull weight of the bodies. Made of two parts, the knock and the weight  
 Failed already, not here again: fs_702293 (plastic, slowed down), fs_837032 (claves and a flute), fs_743230 (holds a note)
 

@@ -29,7 +29,7 @@ Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` me
 | the worn slabs of the Carved Road | `slab` (real recordings, passed, walk, run and sprint) | the same with a leaf on top: folder `green-litter-steps` |
 | the road between slabs, trodden and dusty | `paving` (passed) | stays |
 | broken masonry, scree | `rubble` (passed) | stays |
-| forest floor, trodden earth | `paving`, the nearest | `earth` (walk and run passed, the sprint is being judged); it needs a line in `sound.js`, which I do when it is live |
+| forest floor, trodden earth | `paving`, the nearest | `earth` (live, all three gaits) |
 | mud | `paving` | a new set: folder `green-mud-steps` |
 | beach | `sand` | the owner is thinking about a pack |
 
@@ -51,17 +51,19 @@ So one line in `js/wild/place.js` is worth it at once: where the road lies, `sla
 
 ## The Tusk hog
 
-| moment (`creatures.md`) | folder | how it will be cut |
-|---|---|---|
-| feeds, circles | `hog-feeding` | single grunts, 8 or more, one throat at a time in the pack, as with the runners |
-| one looks up, all stand | `hog-snort`, then `hog-squeal` | one snort from the one that saw him, one squeal; the others stay silent |
-| charge: two scrapes of the forefoot in .75 s | `hog-hooves-mud` 01 | each scrape on the frame of its stroke; that is the warning, nothing louder over it |
-| toss, .60 s | `hog-snort` | short, higher than the one that wakes them |
-| trot, charge | `hog-hooves-stone`, `hog-hooves-mud` | one contact for each foot the body sets down; the nearest animal is heard whole, the others far less, as with the runners |
-| two collide, or one hits a trunk or a stone | `hog-collide` | the knock on the frame of the meeting, the weight .02 s behind it, then a breath while it lies dazed |
-| dies | `hog-squeal` | cut short within .4 s |
+In the game since 2 January (`?enemy=hogs`), every sound borrowed from the shore's animals. `js/hog-snd.js` says at each line what it wants. The body tells all of these already. Its `steps` carry only `run`, not the ground; the ear can ask the place (`place.under(x,z)`), as it does for his boots, once the place answers with more than sand.
 
-What the body has to tell me, whoever makes it: `steps` with the place, `run` and the ground under the foot; `scrapes` at each of the two strokes; `snorts`; `meets` with the place and what it met (`hog`, `wood`, `stone`); `struck`, `dies`.
+| told as | borrowed now | folder | how it will be cut |
+|---|---|---|---|
+| `calls`: one has found him | `club-grunt` | `hog-snort`, `hog-squeal` | ONE hard snort on `calls`, always from the same few takes, so that he learns it; the squeal stands on the clip's own moment, .26 s into `notice` |
+| `alert`, `gives_up`, `snorts`, `grunts` | `club-grunt` | `hog-feeding` | short single grunts, 8 or more, no take twice running |
+| `snuffs`, `digs` | `club-breath`, `club-scrape` | `hog-feeding` 02, 04, 05 | sniffing and smacking, under everything |
+| `draws` (charge .75 s, toss .60 s), `paws` | `club-grunt`, `club-scrape` | `hog-hooves-mud` 01; a short snort for the toss | each rake of the forefoot on its own `paws`: those are the charge's warning, the snort before it stays below them |
+| `steps` walking and running | `runner-step` | `hog-hooves-stone`, `hog-hooves-mud` | one contact a foot, by the ground; the nearest hog whole, the others far less, as the listener passed it for the runners |
+| `skids` | `club-furrow` | `hog-hooves-stone` 04, `hog-hooves-mud` 01 | several hooves that brake at once |
+| `swipes`, `struck` | `runner-yelp` | `hog-squeal` | rough, cut off after .2 to .4 s |
+| `crash` with `hog` or `stone` | `club-thud`, `runner-body`, `club-horn` | `hog-collide` | the knock on the frame, the weight .02 s behind it; on stone only the knock is harder. Then the breath of `hog-feeding` 01 while it lies dazed |
+| `dies` | `club-die` | `hog-squeal` 01, 03, 04 | one long squeal that breaks off |
 
 ## The waterfall in the glade
 
