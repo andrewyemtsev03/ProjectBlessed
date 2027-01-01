@@ -11,21 +11,25 @@ Open it: `gpu-fight.html?place=town`. Nobody to fight. He begins a few metres in
 | `gpu/town-bridge.js` | the square and five arms on their piers; where he may walk |
 | `gpu/town-gorge.js` | walls, river, crags, falls, the two overflows beside the lift |
 | `gpu/town-paint.js`, `gpu/town-shapes.js` | the surfaces; the little kit the shapes are made with |
-| `gpu/town.js`, `gpu/wgsl/town-*.wgsl` | the light of the day, the mist in the gorge |
-| `assets/town/` | 17 sculpts and the five textures |
+| `gpu/town-river.js` | which way the river runs and where its foam goes, worked out once as a picture of the gorge floor |
+| `gpu/town-water.js`, `gpu/wgsl/town-water.wgsl` | the falls: sheets, clumps and spray |
+| `gpu/town-feet.js` | worn ways, dirt, damp and old blots on the paving, as one picture of the whole bridge |
+| `gpu/town.js`, `gpu/wgsl/town-haze.wgsl` and others | the light of the day, the mist in the gorge |
+| `assets/town/` | the sculpts and the textures |
 
-Sizes: platform 14 m across, flush with the paving, and he can walk on it; bars, locks, hub, pedestals and cage are solid. Everything is even, as the owner asked: five arms 72 degrees apart (6, 78, 150, 222, 294) and all alike, 12 m clear between the fronts; the square is round all the way (edge at 22.4 m); every row stands on the same footprints (`ROWS` in `town-bridge.js`: 12 m for two houses, 6 m deep, from 29 m out), ten metres high across from the eye, roofs 2.2 m over the paving on its side. Four equal halls stand between the arms (`HALLS` in `place-town.js`), the fifth side is open towards the eye. One looks down between the halls and the first houses, and over the open side. Each arm can be walked to 36.8 m, where a chain hangs across. The river is 46 m down.
+Sizes: platform 14 m across, flush with the paving, and he can walk on it; bars, locks, hub, pedestals and cage are solid. Everything is even, as the owner asked: five arms 72 degrees apart (6, 78, 150, 222, 294) and all alike, 12 m clear between the fronts; the square is round all the way (edge at 22.4 m); every row stands on the same footprints (`ROWS` in `town-bridge.js`: 12 m for two houses, 6 m deep, from 29 m out), ten metres high across from the eye; on its own side the houses hang under the edge (`RIDGE`: how high the roof's ridge stands over the paving). Four equal halls stand between the arms (`HALLS` in `place-town.js`), the fifth side is open towards the eye. One looks down between the halls and the first houses, and over the open side. Four arms can be walked to 36.8 m (`WALK`), where a chain hangs across. The Shore Arm is open: Long Well at 60 m (`WELL`), gate at 100 (`GATE`), and the walk ends at 118 (`END`) on the head of the Carved Road: x -79, z 87.7, y -4 (52 m above the sea), heading 222 degrees. To join the land beyond, take away the chain on 'shore' in `place-town.js` and carry the walk on from there. Edge stones and plants outside the gate are the green kit's (`assets/world/green/`). The wheel's two towers stand behind the halls at 186 and 258 degrees, where nobody can walk behind them. The river is 46 m down.
 
 ## Build it again
 
 1. A picture (`art/`, painted with ChatGPT) becomes a sculpt in Tripo (image to model, v3.5, detailed, with PBR); export as glb.
 2. `node tools/vista/shore/props/raw.mjs <raw>/<name>` unpacks it, `node tools/vista/town/thin.mjs <raw> <name>` thins it and writes `assets/town/<name>.glb`. Sizes are in `fit.mjs`.
 3. `stuff.mjs` makes the textures out of the painted ones in `art/`.
-4. After anything has moved: `node tools/vista/gpu/bake.mjs town`. Without it the page works but takes about 25 s to open instead of 7.
+4. `far.mjs .14 <names>` adds the light version of a house or parapet that the closed arms use (run it after `thin.mjs`; houses, hung houses and parapet have one).
+5. After anything has moved: `node tools/vista/gpu/bake.mjs town`. Without it the page works but takes about 35 s to open instead of 10.
 
 To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 s (`--list` the views, `--feet` the numbers for FOOT in `town-haze.wgsl`, needed whenever a fall moves). `look.mjs <folder> [x,z,yaw ...]` takes stills in the running game. `walk.mjs <picture.png>` walks him against the lift, the parapets and a chain. `peek.mjs` and `sheet.mjs` show single sculpts.
 
-## Tripo: 17 generations, one for each sculpt
+## Tripo: 24 generations, one for each sculpt
 
 | Sculpt | Model |
 |---|---|
@@ -40,9 +44,16 @@ To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 
 | house-timber | 01a2d2c7-4af7-72b8-9ca4-0d0eb3d53e3e |
 | house-stone | 01a2d2c7-8a92-74b9-a445-9e36a7921cd0 |
 | house-gallery | 01a2d2c7-d1e1-7997-9d9c-c997205b40b0 |
-| house-low | 01a2d2ca-22fd-78ec-bfab-e4d6ebe9ea45 |
+| house-low (no longer used, replaced by the two hung houses) | 01a2d2ca-22fd-78ec-bfab-e4d6ebe9ea45 |
 | house-guild (the four halls) | 01a2d2e7-2204-701f-9230-e65214c85636 |
 | parapet | 01a2d2c5-a301-71c4-87b9-4957a1890e78 |
 | stall-fruit | 01a2d2cb-47a2-7799-8474-3f7f0fa66dd5 |
 | stall-copper | 01a2d2c9-eaa1-7174-a627-f1d7b210edee |
 | winder | 01a2d2c6-4b43-7eed-8c62-d41dfc7d0d29 |
+| hung-gable | 01a2d2fd-acc4-709e-a1d3-62cb6ea4f1b7 |
+| hung-stone | 01a2d2fe-45bd-717e-9330-061ed77871ba |
+| gate-tower | 01a2d2fd-db0a-7ee5-a168-0486b71ec6c1 |
+| well | 01a2d2fe-4fd6-7cf6-990d-2b6750f2352c |
+| lamp | 01a2d2fb-df6b-787d-8378-be22bf1c729f |
+| cart | 01a2d2fd-8bc3-76a2-b618-14d238eba5b5 |
+| goods | 01a2d2fd-72f0-7e12-9718-cb4a4068d1c6 |

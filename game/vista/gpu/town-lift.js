@@ -2,7 +2,7 @@
 //  lift({Q parts, mats}) gives {root, solids}. The platform lies flush with the paving (y 0), 14 m across, and is locked: nothing of it moves yet. What will have to go down with it hangs in `plate`.
 import * as THREE from 'three';import {Heap,turned,rivets,link,polar,dir,RAD,TAU} from './town-shapes.js';
 export const SPOKES=[{id:'north',b:6,lock:'lock-veiled'},{id:'east',b:78,lock:'lock-gear'},{id:'south',b:150,lock:'lock-globe'},{id:'shore',b:222,lock:'lock-spire'},{id:'west',b:294,lock:'lock-griffin'}];
-export const CHAINS=[[7.7,3.4],[-.9,8.4],[-4.2,-7.3]],CAGE=[[122,136],[164,176],[196,208],[236,280],[308,322]],LEGS=[[18,16.2],[-18,-16.2]],BEAM=25;
+export const CHAINS=[[7.7,3.4],[-.9,8.4],[-4.2,-7.3]],CAGE=[[122,136],[164,176],[196,208],[236,280],[308,322]],LEGS=[186,258].map(b=>polar(28.5,b)),BEAM=25;
 const LOOK=[-.669,.743];// where the game's eye looks: every keyhole is turned to it
 const M4=(x,y,z,yaw=0,s=1)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,yaw,0)),new THREE.Vector3(s,s,s));
 export function lift({part,mats}){const root=new THREE.Group(),plate=new THREE.Group(),solids=[];plate.name='plate';root.add(plate);const iron=new Heap(),dark=new Heap(),bronze=new Heap(),studs=[],gold=[];
@@ -27,10 +27,14 @@ export function lift({part,mats}){const root=new THREE.Group(),plate=new THREE.G
    iron.join(H);
    for(const e of [-1,1]){const q=c+e*w*.84,g=new THREE.TorusGeometry(.17,.028,6,18),m=M4(...at(q,1.98),yaw(q));iron.add(g,m,.3)}}}
  rivets(iron,studs,.036);rivets(bronze,gold,.045);
- /* THE HEADFRAME: two legs that stand beside the square, far down in the gorge, and a beam high over the middle with the wheel. The game's eye flies below it: one sees its shadow go over the paving, and its feet through the gaps */const frame=new Heap(),[A,B]=LEGS.map(([x,z])=>new THREE.Vector3(x,0,z)),way=B.clone().sub(A),yawB=Math.atan2(way.x,way.z),side=new THREE.Vector3(Math.cos(yawB),0,-Math.sin(yawB)),along=way.clone().normalize();
+ /* THE HEADFRAME. Two towers of iron stand far down in the gorge, behind the two halls across from the eye: nobody can walk on the other side of them, so they never stand before him. From their heads two booms reach in over the square and meet high above its middle, where they hold the wheel; stays hold them from behind. The game's eye flies below all that: one sees the shadows go over the paving, and the towers between the roofs */const frame=new Heap(),UP=new THREE.Vector3(0,1,0),T=LEGS.map(([x,z])=>new THREE.Vector3(x,0,z)),yawB=-.733;
  const pole=(a,b,w)=>{const d=b.clone().sub(a),l=d.length(),h=Math.hypot(d.x,d.z);frame.beam(a.clone().add(b).multiplyScalar(.5).toArray(),w,w,l,Math.atan2(d.x,d.z),Math.atan2(d.y,h))};
- for(const c of [A,B]){const foot=(s,t,y)=>{const k=.56*(1+Math.max(0,-y)*.016);/* there is just room for it between an arm and the house beside it */return c.clone().addScaledVector(side,s*k).addScaledVector(along,t*k).setY(y)};for(const s of [-1,1])for(const t of [-1,1])pole(foot(s,t,-47),foot(s,t,BEAM+2.6),.34);for(let y=-44;y<BEAM+2;y+=3.2)for(const [s,t,u,v] of [[-1,-1,1,-1],[1,-1,1,1],[1,1,-1,1],[-1,1,-1,-1]]){pole(foot(s,t,y),foot(u,v,y),.18);pole(foot(s,t,y),foot(u,v,y+3.2),.12)}}
- for(const s of [-1,1])for(const y of [BEAM+.2,BEAM+2.6])pole(A.clone().addScaledVector(side,s).setY(y),B.clone().addScaledVector(side,s).setY(y),.34);{const n=16;for(const s of [-1,1])for(let i=0;i<n;i++){const p=(f,y)=>A.clone().addScaledVector(way,f).addScaledVector(side,s).setY(y);pole(p(i/n,i%2?BEAM+2.6:BEAM+.2),p((i+1)/n,i%2?BEAM+.2:BEAM+2.6),.16)}}
- const w=part('winder').clone();w.position.set(0,BEAM+1.2,0);w.rotation.y=yawB+Math.PI/2;root.add(w);
+ // two flat girders side by side, from a to b, w metres apart at the ends, closed by cross pieces
+ const girder=(a,b,n,w0,w1)=>{const way=b.clone().sub(a),side=new THREE.Vector3().crossVectors(UP,way).normalize(),p=(f,y,s)=>a.clone().addScaledVector(way,f).addScaledVector(side,s*(w0+(w1-w0)*f)).setY(y);for(const s of [-1,1]){for(const y of [BEAM+.2,BEAM+2.6])pole(p(0,y,s),p(1,y,s),.34);for(let i=0;i<n;i++)pole(p(i/n,i%2?BEAM+2.6:BEAM+.2,s),p((i+1)/n,i%2?BEAM+.2:BEAM+2.6,s),.16)}for(let i=0;i<=n;i+=2)pole(p(i/n,BEAM+2.6,-1),p(i/n,BEAM+2.6,1),.16)};
+ for(const c of T){const along=c.clone().normalize(),side=new THREE.Vector3(-along.z,0,along.x),foot=(s,t,y)=>{const k=.62*(1+Math.max(0,-y)*.016);return c.clone().addScaledVector(side,s*k).addScaledVector(along,t*k).setY(y)};for(const s of [-1,1])for(const t of [-1,1])pole(foot(s,t,-47),foot(s,t,BEAM+2.6),.34);for(let y=-44;y<BEAM+2;y+=3.2)for(const [s,t,u,v] of [[-1,-1,1,-1],[1,-1,1,1],[1,1,-1,1],[-1,1,-1,-1]]){pole(foot(s,t,y),foot(u,v,y),.18);pole(foot(s,t,y),foot(u,v,y+3.2),.12)}
+  /* the stays */for(const s of [-1,1])pole(c.clone().addScaledVector(side,s*.62).setY(BEAM+2.4),c.clone().multiplyScalar(1.72).addScaledVector(side,s*2.2).setY(-46),.22);
+  girder(c,c.clone().multiplyScalar(-.045),18,.62,.95)}
+ girder(T[0],T[1],20,.62,.62);
+ const w=part('winder').clone();w.position.set(0,BEAM+1.2,0);w.rotation.y=yawB;root.add(w);
  plate.add(iron.mesh(mats.iron,'lift iron'),bronze.mesh(mats.bronze,'lift bronze'),thin.mesh(mats.iron,'gratings'),dark.mesh(mats.iron,'lift ribs'));root.add(frame.mesh(mats.iron,'headframe'));
  return{root,plate,solids}}
