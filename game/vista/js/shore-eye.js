@@ -1,7 +1,8 @@
-/* WHERE THE EYE STANDS AT THE SEA CAVE, and behind the fall of the glade. At the cave the rock is five to six metres high on every side of him, and nothing opens for his sake: so the eye goes to where it can see him.
+/* WHERE THE EYE STANDS AT THE SEA CAVE, behind the fall of the glade, and on the flooded stair behind the arrival cove. At the cave the rock is five to six metres high on every side of him, and nothing opens for his sake: so the eye goes to where it can see him.
      sight   before the mouth: from the bay, looking level into the arch, with the headland, its pools and the hills on both sides: what one sees of the island first, coming out. The farther in he goes the lower it is, and he is seen under the vault for as long as may be
      behind  the hollow under the slab of the glade, where he steps in through the falling water: seen from the clearing that stands before him, so the eye goes round to the side on which he is and looks in past it
      hall    behind the arch: it hangs over the back edge of it, above all the rock, and stays there. It only turns and tilts after him, and looks on past him to the gateway; close under the arch it looks at him alone
+     stair   he comes up out of the rock: down in the water the eye shows him the mouth, and while he climbs it goes round behind his back and lower, until the whole shore lies before him, the temple in the middle, the sea at his right. It stays so at the head of the steps and out on the sand, and only then goes over into the view of the beach, slowly. Who comes to the steps from the beach sees them as he saw the beach: this is for him who has been below
    Spots like those in views.js (SHORE), and before them: r says which of them holds him. Who is hunted into the cave is seen from the same places there: from where the beach shows a fight the arch would stand in between. To tune: the numbers. tools/vista/shore/hidden.mjs says where rock hides him */
 import {SHORE} from './views.js';
 /* LATE: every view runs on a spring, and for somebody who runs that one is so many seconds behind: what is asked for here is asked for the place where he will be by then */
@@ -20,5 +21,10 @@ let wet=false,side=1;const under=()=>{const [r,o]=rock(globalThis.FIGHT?.pos??{x
 const inside={get yaw(){return past()-30},get max(){return Math.max(16,1.1*(globalThis.FIGHT?.rig?.g.dist||0))}},low=()=>6*soft(-.8,-2.6,rock(him())[1]),
  behind=Object.defineProperties({id:'behind',at:[-57.9,-44.15],get r(){return under()?99:-9},get pitch(){return 25-low()},dist:14,fov:52},Object.getOwnPropertyDescriptors(inside)),
  fight=Object.defineProperties({get pitch(){return 31-low()},dist:13,fov:47},Object.getOwnPropertyDescriptors(inside));
-SHORE.spots.unshift(sight,hall,behind);
+// the flooded stair: metres to the right of its mouth and out of it (tools/vista/shore/plan.mjs: TIDE). came: he has been down in the water
+const flight=({x,z})=>{const a=x+105.2,b=z+1.4;return[a*.9936-b*.1132,a*.1132+b*.9936]};let came=false;
+const near=()=>{const [a,n]=flight(globalThis.FIGHT?.pos??{x:0,z:0}),is=a>-9&&a<(came?20:12)&&n>-5&&n<15;if(!is)came=false;else if(a<.8)came=true;return is},
+ mix=(a,b,k)=>a+(b-a)*k,climb=(low,sand,up)=>{const [a]=flight(him());return mix(mix(low,sand,soft(4,11,a)),up,came?soft(.5,6.5,a)*soft(20,11.5,a):0)},
+ stair={id:'stair',at:[-105.2,-1.4],get r(){return near()?99:-9},max:24,get pitch(){return climb(27,30,19)},get dist(){return climb(14.5,15,13.5)},get fov(){return climb(52,50,55)},get yaw(){return climb(-32,-30,-74)}};
+SHORE.spots.unshift(sight,hall,behind,stair);
 SHORE.hunt=new Proxy(SHORE.hunt,{get:(o,k)=>{const w=where();return(w==='hall'?hall:w==='sight'&&him().z<0?sight:under()?fight:o)[k]}});
