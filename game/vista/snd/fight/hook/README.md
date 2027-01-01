@@ -12,14 +12,13 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | throw1.wav | fs_349863, fs_663921, fs_733608, jv_whoosh2 |
 | throw2.wav | fs_349863, fs_663921, fs_733608, jv_whoosh2 |
 | throw3.wav | fs_349863, fs_663921, fs_733608, jv_whoosh2 |
-| taut0.wav | fs_559079, fs_663920, fs_791469, jv_bodydirt |
-| taut1.wav | fs_559079, fs_663920, fs_791469, jv_bodydirt |
-| taut2.wav | fs_559079, fs_663920, fs_733608, fs_791469, jv_bodydirt |
-| taut3.wav | fs_559079, fs_663920, fs_733608, fs_791469, jv_bodydirt |
+| taut0.wav | fs_663921, fs_733608, fs_791469 |
+| taut1.wav | fs_663921, fs_733608, fs_791469 |
+| taut2.wav | fs_663921, fs_733608, fs_791469 |
+| taut3.wav | fs_663921, fs_733608, fs_791469 |
 | drag0.wav | fs_663920, fs_663921 |
 | drag1.wav | fs_663920, fs_663921 |
 | drag2.wav | fs_663920, fs_663921 |
-| drag3.wav | fs_663920, fs_663921 |
 | fall0.wav | fs_663921, fs_791469, jv_bodydirt |
 | fall1.wav | fs_663921, fs_791469, jv_bodydirt |
 | fall2.wav | fs_663921, fs_733608, jv_bodydirt |
@@ -35,7 +34,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | recording | title, author, licence |
 |---|---|
 | fs_349863 | [Leather Jacket Wooshes](https://freesound.org/s/349863/), by jtnewlin13, CC0 |
-| fs_559079 | [Foley_Leather_Stress_Mono.wav](https://freesound.org/s/559079/), by Nox_Sound, CC0 |
 | fs_663920 | [chains dragging and rattling.m4a](https://freesound.org/s/663920/), by smjosephrn, CC0 |
 | fs_663921 | [chains dragging and dropping.m4a](https://freesound.org/s/663921/), by smjosephrn, CC0 |
 | fs_733608 | [chains_whipAndTighten](https://freesound.org/s/733608/), by C_Sander, CC0 |

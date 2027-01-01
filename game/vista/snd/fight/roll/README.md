@@ -6,10 +6,9 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 |---|---|
 | dirt0.wav | fs_349863, fs_611460, jv_bodydirt, jv_clothes1, jv_dirtuneven, q_mdirt2 |
 | dirt1.wav | fs_611460, fs_734599, jv_bodydirt, jv_clothes1, jv_dirtuneven, q_mdirt2, v_cloth |
-| dirt2.wav | fs_349863, fs_611460, jv_bodydirt, jv_clothes1, jv_dirtuneven, q_mdirt2 |
-| dirt3.wav | fs_611460, jv_bodydirt, jv_clothes1, jv_dirtuneven, q_mdirt2, v_cloth |
-| dirt4.wav | fs_349863, fs_611460, fs_734599, jv_bodydirt, jv_clothes1, jv_dirtuneven, q_mdirt2 |
-| dirt5.wav | fs_611460, jv_bodydirt, jv_clothes2, jv_dirtuneven, q_mdirt2, v_cloth |
+| dirt2.wav | fs_611460, jv_bodydirt, jv_clothes1, jv_dirtuneven, q_mdirt2, v_cloth |
+| dirt3.wav | fs_349863, fs_611460, fs_734599, jv_bodydirt, jv_clothes1, jv_dirtuneven, q_mdirt2 |
+| dirt4.wav | fs_611460, jv_bodydirt, jv_clothes2, jv_dirtuneven, q_mdirt2, v_cloth |
 | stone0.wav | fs_349863, fs_611460, jv_bodydirt, jv_clothes1, jv_hardstone, jv_rockdirt |
 | stone1.wav | fs_611460, fs_734599, jv_bodydirt, jv_clothes1, jv_hardstone, jv_rockdirt, v_cloth |
 | stone2.wav | fs_349863, fs_611460, jv_bodydirt, jv_clothes1, jv_hardstone, jv_rockdirt |

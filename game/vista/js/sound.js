@@ -276,7 +276,7 @@ const SURFACE = { snow: 'step_snow', deepsnow: 'step_deepsnow', wetstone: 'step_
 const SPLASH = { roll: 'roll_water', slide: 'slide_water', fall: 'fall_water', rise: 'rise_water', drag: 'drag_water' };
 const DETAIL = { gutter: 'candle_gutter', wax: 'wax_tick', drown: 'candle_drown', clump: 'snow_clump', grit: 'stone_grit', settle: 'stone_settle' };
 // how much of step_weight lies under a step: sand and snow take most of it up, and some recordings have their own
-const HEFT = { step_puddle: 0, step_stone: 1.2, step_wetstone: .8, step_snow: .8, step_deepsnow: .8, step_straw: 1.1, step_ash: .9, step_sand: .9, step_dust: .8, step_bone: 1.1, step_paving: 1.1, step_slab: 1.1, step_drift: .6, step_plank: .9 };
+const HEFT = { step_puddle: 0, step_stone: .95, step_wetstone: .8, step_snow: .8, step_deepsnow: .8, step_straw: 1.1, step_ash: .9, step_sand: .9, step_dust: .8, step_bone: 1.1, step_paving: 1.1, step_slab: 1.1, step_drift: .6, step_plank: .9 };
 const EVERYWHERE = new Set(['step_weight', 'boot_leather']);
 const SOIL = { earth: 'step_earth', stubble: 'step_stubble', straw: 'step_straw', ash: 'step_ash' };
 const TUMBLE = { roll: 'roll_earth', slide: 'slide_earth', fall: 'fall_earth', rise: 'rise_earth', drag: 'drag_straw' };

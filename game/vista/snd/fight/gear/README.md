@@ -15,7 +15,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | lay0.wav | fs_733608, fs_753925, jv_bodydirt, jv_leather1 |
 | lay1.wav | fs_733608, fs_753925, jv_bodydirt, jv_leather1 |
 | lay2.wav | fs_733608, fs_753925, jv_bodydirt, jv_leather1 |
-| lay3.wav | fs_753925, fs_791469, jv_bodydirt, jv_leather1 |
 | stow0.wav | fs_731606, jv_boxing, jv_clothes1 |
 | stow1.wav | fs_731606, jv_boxing, jv_clothes1 |
 | stow2.wav | fs_731606, jv_boxing, jv_clothes1 |
@@ -28,7 +27,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_731606 | [Taking a belt off and running it through the belt loops](https://freesound.org/s/731606/), by iggy1345, CC0 |
 | fs_733608 | [chains_whipAndTighten](https://freesound.org/s/733608/), by C_Sander, CC0 |
 | fs_753925 | [Axe chopping wood](https://freesound.org/s/753925/), by xkeril, CC0 |
-| fs_791469 | [Real Steel Chain-whip  (Multiple cracks)](https://freesound.org/s/791469/), by modusmogulus, CC0 |
 | jv_bodydirt | [FGHTBf_Body falls on dirt; grunts_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_boxing | [FGHTImpt_Body hits; boxing punches; very noisy_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_clothes1 | [R18-13-Heavy Clothing Movement in Room.flac](https://archive.org/details/Red_Library_Foley_Props_2), by USC School of Cinematic Arts / Sunset Editorial, CC0 |

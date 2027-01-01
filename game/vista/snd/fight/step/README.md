@@ -21,7 +21,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | boot6.wav | fs_751281 |
 | boot7.wav | fs_751281 |
 | boot8.wav | fs_611460 |
-| boot9.wav | fs_611460 |
 
 | recording | title, author, licence |
 |---|---|

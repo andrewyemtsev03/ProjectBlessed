@@ -10,8 +10,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | knife3.wav | fs_349863, fs_855840, jv_whoosh3, v_cloth |
 | knife4.wav | fs_349863, fs_855840, jv_whoosh3, v_cloth |
 | knife5.wav | fs_349863, fs_855840, jv_whoosh3, v_cloth |
-| knife6.wav | fs_349863, fs_855840, jv_whoosh3, v_cloth |
-| knife7.wav | fs_349863, fs_855840, jv_whoosh3, v_cloth |
 | quick0.wav | fs_349863, jv_whoosh1, v_cloth |
 | quick1.wav | fs_349863, jv_whoosh1, v_cloth |
 | quick2.wav | fs_349863, jv_whoosh1, v_cloth |
@@ -27,7 +25,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | club2.wav | fs_349863, fs_427979, jv_whoosh2, v_cloth |
 | club3.wav | fs_349863, fs_427979, jv_whoosh2, v_cloth |
 | club4.wav | fs_349863, fs_427979, jv_whoosh2, v_cloth |
-| club5.wav | fs_349863, fs_427979, jv_whoosh2, v_cloth |
 
 | recording | title, author, licence |
 |---|---|

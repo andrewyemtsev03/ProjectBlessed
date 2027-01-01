@@ -151,6 +151,5 @@
  {"file": "fight/step/boot5.wav", "group": "boot_leather", "lufs": -35.1},
  {"file": "fight/step/boot6.wav", "group": "boot_leather", "lufs": -33.4},
  {"file": "fight/step/boot7.wav", "group": "boot_leather", "lufs": -31.9},
- {"file": "fight/step/boot8.wav", "group": "boot_leather", "lufs": -33.9},
- {"file": "fight/step/boot9.wav", "group": "boot_leather", "lufs": -30.4}
+ {"file": "fight/step/boot8.wav", "group": "boot_leather", "lufs": -33.9}
 ]
