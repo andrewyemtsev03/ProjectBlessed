@@ -132,8 +132,8 @@
   },
   {
    "id": "cave",
-   "position": [95.2, 0.87, -8.9],
-   "rotationY": 0.43,
+   "position": [95.2, 0.99, -8.9],
+   "rotationY": 0,
    "area": "cave",
    "hidden": "in the sea cave, to one side of the gateway, under the overhang where the dripstone hangs; from the beach one does not see it"
   },
@@ -547,11 +547,11 @@
   }
  },
  "hall": {
-  "at": [97.6, 0.79, -5.2],
+  "at": [97.6, 0.96, -5.2],
   "radius": 5
  },
  "gateway": {
-  "at": [101.36, 0.96, -9.88],
+  "at": [101.36, 0.08, -9.88],
   "rotationY": 2.51,
   "width": 4,
   "height": 3.5,
@@ -559,6 +559,31 @@
   "free": 12,
   "open": false,
   "shut": "rockfall"
+ },
+ "hall_stair": {
+  "landing": [100.2, 0, -8.62],
+  "foot": [99.55, 0.13, -7.73],
+  "head": [97.58, 0.96, -5.02],
+  "rotationY": -0.63,
+  "steps": 7,
+  "rise": 0.137,
+  "width": 4,
+  "water": 0.155
+ },
+ "lampstone": {
+  "at": [100.85, 0.1, -9.74],
+  "rotationY": -0.54,
+  "size": [3.72, 3.72, 0.76],
+  "slides": {
+   "to": [97.69, -12.03],
+   "metres": 3.9
+  },
+  "shut": true
+ },
+ "islandlamp": {
+  "at": [100.32, 2.72, -8.88],
+  "hook": 4.42,
+  "drip": [100.99, 4.42, -8.1, 0.155]
  },
  "tide_stair": {
   "at": [-105.2, -0.35, -1.4],
