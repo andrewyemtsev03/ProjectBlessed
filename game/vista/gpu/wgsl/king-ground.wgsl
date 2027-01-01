@@ -2,7 +2,7 @@
 // The floor the Quarry King fights on (gpu/king-ground.js): the track of his block, the places it struck, and the holes of his slabs. Nothing here glows: crushed stone is pale because it is dry and broken, a hole is dark because no sky reaches into it.
 // A hole has depth: the eye's ray is followed below the floor to the bed of earth or to the cut side of the next slab, and the sun falls in as far as the brink lets it. a takes away, rgb gives
 struct Spot{a:vec4f,/* x,z, which way, half as wide */b:vec4f/* half as long (0: no hole, the block struck here), how much of it is left, a number of its own */}
-struct Floor{map:vec4f,/* its corner, 1 by its size; how many holes */s:array<Spot,12>}
+struct Floor{map:vec4f,/* its corner, 1 by its size; how many holes; below 0: the floor is pale itself, and what is pressed into it darker (foreman-ground.js) */s:array<Spot,12>}
 @bind var<uniform> K:Floor;
 @bind var T:texture_2d<f32>;
 @bind var<uniform> R:array<vec4f,2>;
@@ -21,7 +21,7 @@ const DEEP=.30;
  /* ---- the track: crushed stone, furrowed along, grit along both sides */
  if(all(uv>vec2f(0.))&&all(uv<vec2f(1.))){let e=vec2f(1./1024.,0.);let m=textureSampleLevel(T,sCla,uv,0.).rg;let mx=textureSampleLevel(T,sCla,uv+e.xy,0.).rg-textureSampleLevel(T,sCla,uv-e.xy,0.).rg;let mz=textureSampleLevel(T,sCla,uv+e.yx,0.).rg-textureSampleLevel(T,sCla,uv-e.yx,0.).rg;
   if(m.r+m.g>.01){let torn=.55*n3.r+.45*n4.g;let bed=smoothstep(.10,.36,m.r*(.66+.68*torn))*.94;let rim=smoothstep(.34,.60,m.g*(.50+.95*n4.r)+.10*(n2.g-.5))*.94;let dn=vec2f(mx.g*.55-mx.r*.30,mz.g*.55-mz.r*.30)+(n4.rb-.5)*.9*(bed+rim)*.6;
-   /* the meal fills the carving */let s0=max(bed,rim);let S=normalize(mix(N,vec3f(0.,1.,0.),.72*s0)-vec3f(dn.x,0.,dn.y));let tone=mix(al,vec3f(.86,.83,.75),.92)*(.80+.36*n4.g)*(1.-.34*smoothstep(.75,.45,m.r)*bed);let s=max(bed*(.86+.14*n3.b),rim);give=tone*lit(P,S,shine)*s;take=s;
+   /* the meal fills the carving */let s0=max(bed,rim);let S=normalize(mix(N,vec3f(0.,1.,0.),.72*s0)-vec3f(dn.x,0.,dn.y));let tone=select(mix(al,vec3f(.86,.83,.75),.92),al*vec3f(.46,.43,.39),K.map.w<0.)*(.80+.36*n4.g)*(1.-.34*smoothstep(.75,.45,m.r)*bed);let s=max(bed*(.86+.14*n3.b),rim);give=tone*lit(P,S,shine)*s;take=s;
    /* and the floor beside it is scuffed dark by what was pushed along */let sc=smoothstep(.02,.30,m.g)*(1.-s)*.62*(.6+.6*n3.g);take=1.-(1.-take)*(1.-sc);}}
  let eye=normalize(P-F.uCam);
  for(var i=0;i<12;i++){let w=K.s[i];if(w.b.y<=0.){continue;}let o=P.xz-w.a.xy;if(dot(o,o)>5.3){continue;}let fw=vec2f(sin(w.a.z),cos(w.a.z));let ri=vec2f(fw.y,-fw.x);let u=vec2f(dot(o,ri),dot(o,fw));let sd=w.b.z;
