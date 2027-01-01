@@ -33,7 +33,7 @@ export class Shore{
  static weather(w){return new Air(w,w.place)}
  constructor(world){this.w=world;const p=world.place;this.soil=true;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();world.trail=new Tracks(world.g,p,world.tier.trail,()=>world.subject?.p);
   /* where the clock was left does not count here: main.js reads it after this */try{localStorage.removeItem(CLOCK)}catch{}const c=world.clock;c.hours=START;c.haste=1;c.rate=CREEP;
-  {const S=world.solid;S.updateMatrixWorld=force=>{round=true;goes.call(S,force);round=false}}this.fog=p.fog;this.open=new Open(world,[]);this.vx=this.vz=this.speed=0;this.sky=new Sky(world);this.sea=new Sea(world);this.plants=new Plants(world,p.plants);this.plants.points(world.probes)}
+  {const S=world.solid;S.updateMatrixWorld=force=>{round=true;goes.call(S,force);round=false}}this.fog=p.fog;this.open=new Open(world,[]);this.vx=this.vz=this.speed=0;this.sky=new Sky(world);world.pipe.k.air.set({BARE:1});this.sea=new Sea(world);this.plants=new Plants(world,p.plants);this.plants.points(world.probes)}
  // what time it is, and all that follows from it, written once a frame into the numbers every shader reads
  hour(h){const o=this.now,F=frame,L=this.w.place.look,c=this.w.clock,f=this.fog;if(c.rate===CREEP&&c.to===null&&h>=LAST&&h<LAST+.1)c.rate=0;for(const [k,v] of LOOK)o[k]=Array.isArray(v)?v.map(q=>q(h)):v(h);
   const day=h>=SUN.from&&h<=SUN.to,W=day?SUN:MOON,t=!day&&h<12?h+24:h,up=t>=W.from&&t<=W.to,k=up?sm(0,.5,t-W.from)*sm(0,.5,W.to-t):0;this.sun.aim(to(this.d,W.az(t),W.el(t)));

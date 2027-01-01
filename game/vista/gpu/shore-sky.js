@@ -10,11 +10,11 @@ const CLOUDS=[
 /* HOW THE SKY LOOKS at an hour: overhead, at the horizon, sunlight on a cloud (times the sun's own colour), what its shade takes from the sky, how bright the far wood is, the haze before it */
 const HOURS=[
  {h:.5, top:[.010,.022,.062],low:[.034,.056,.098],sun:.30,shade:.9,wood:1,haze:[.020,.032,.055]},
- {h:5.4,top:[.060,.120,.300],low:[.42,.33,.34],sun:.10,shade:.8,wood:.66,haze:[.16,.15,.18]},
- {h:7.5,top:[.060,.230,.740],low:[.62,.70,.82],sun:.125,shade:.8,wood:.66,haze:[.30,.38,.48]},
- {h:10, top:[.030,.180,.740],low:[.48,.75,1.10],sun:.115,shade:.8,wood:.66,haze:[.25,.42,.58]},
- {h:14.6,top:[.030,.180,.740],low:[.48,.75,1.10],sun:.115,shade:.8,wood:.66,haze:[.25,.42,.58]},
- {h:16.6,top:[.060,.210,.700],low:[.66,.72,.84],sun:.125,shade:.8,wood:.66,haze:[.32,.38,.46]},
+ {h:5.4,top:[.060,.120,.300],low:[.42,.33,.34],sun:.10,shade:.8,wood:.9,haze:[.16,.15,.18]},
+ {h:7.5,top:[.060,.230,.740],low:[.62,.70,.82],sun:.125,shade:.8,wood:.9,haze:[.30,.38,.48]},
+ {h:10, top:[.030,.180,.740],low:[.48,.75,1.10],sun:.115,shade:.8,wood:.9,haze:[.25,.42,.58]},
+ {h:14.6,top:[.030,.180,.740],low:[.48,.75,1.10],sun:.115,shade:.8,wood:.9,haze:[.25,.42,.58]},
+ {h:16.6,top:[.060,.210,.700],low:[.66,.72,.84],sun:.125,shade:.8,wood:.9,haze:[.32,.38,.46]},
  {h:18.2,top:[.060,.130,.400],low:[.86,.50,.32],sun:.13,shade:.7,wood:1,haze:[.34,.25,.22]},
  {h:19.2,top:[.040,.075,.210],low:[.40,.25,.22],sun:.10,shade:.7,wood:1,haze:[.14,.11,.12]},
  {h:20.6,top:[.014,.030,.080],low:[.050,.070,.110],sun:.30,shade:.9,wood:1,haze:[.028,.040,.062]}];
