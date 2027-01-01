@@ -40,6 +40,7 @@ export function faces(F,A){if(new URLSearchParams(globalThis.location?.search||'
   if(s.how==='giant')return t>=s.hit?'the giant\'s blow is down':'';
   if(s.air&&t>=s.air[0]&&t<(W?.falls?s.flow:s.lands))return'in the air';
   if(!s.air&&l&&(l.past||l.through)&&t>=l.from&&t<l.to)return'the dash';
+  if(W?.down&&t>=W.down[0]&&t<W.down[1])return'what he holds is in the ground';
   if(s.buries&&t>=s.buries&&t<s.frees)return'the blade is in the ground';
   if(s.does==='call')return'he takes the hammer out of the air';
   if(K?.on&&K.s===s&&(K.move==='dash'||K.S&&K.t<SWING.sweep))return K.move==='dash'?'after his own iron':'the iron is out';

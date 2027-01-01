@@ -88,7 +88,7 @@ A new pair is a line in `MOVES`, one in `NEXT`, its keys in `combo-keys.mjs` (`g
 | `dual-dps.mjs` | `[weapons]`: what each way of pressing does a second, to one and to three; `CAND=` another copy of game/vista |
 | `dual-real.mjs` | `[--weapon dagger]`: with the browser's own mouse and keys |
 | `dual-look.mjs` | `<folder> <weapon> [--moves lc,lh,rc,rh]`: each move as a sheet from the game camera |
-| `dual-film.mjs` | `<folder> <weapon> <dead or serpent>`, then `<folder> --join`: film of the four moves with the button named in the corner |
+| `dual-film.mjs` | `<folder> <weapon> <dead or tyrant> [seconds]`, then `<folder> --join [film.mp4]`: film of the four moves with the button named in the corner |
 
 ## Over the brink (31 December 2026)
 `fall-keys.mjs` + `make.mjs --fall` write `game/vista/assets/hero/fall.json`; `game/vista/js/hero-fall.js` plays it (`fall`, `fall_back`: thrown backwards; `_two`: one hilt in both hands). New in the keys: `tilt` turns all of him in the air, the fifth number of a foot lets its toes hang, `every: 4` keeps 30 moments a second. `fallfilm.mjs` shows it (`--close 2 --hour 12` to see the body, `--jump 1` for pops and the end, `--foe wheel` for the Wheel's rush). `lip.mjs` counts which of his own rolls go over the open lip: only one steered within 35 degrees of straight out that would carry him .9 m past the edge (`fight.js` `leaves`). Blows are as they were. Sheet: `design/rolls/hero-fall.jpg`.
