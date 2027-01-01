@@ -214,5 +214,20 @@
  "jv_gr1224": {"item": "Red_Library_Guns_Misc", "file": "R12-24-Rifle Cocking, Close.flac", "by": null, "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
  "jv_gr1226": {"item": "Red_Library_Guns_Misc", "file": "R12-26-Guns Cocking.flac", "by": null, "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
  "jv_gr2327": {"item": "Red_Library_Guns_Misc", "file": "R23-27-Rifle Blast.flac", "by": null, "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
- "jv_rl1108": {"item": "Red_Library_Footsteps_3", "file": "R11-08-Running on a Tile or Wooden Floor.flac", "by": null, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}
+ "jv_rl1108": {"item": "Red_Library_Footsteps_3", "file": "R11-08-Running on a Tile or Wooden Floor.flac", "by": null, "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
+ "fs_641385": {"title": "Footsteps Running 01.wav", "by": "WhiteFire43", "license": "CC0 1.0", "page": "https://freesound.org/s/641385/", "url": "https://cdn.freesound.org/previews/641/641385_14113815-hq.ogg"},
+ "fs_740296": {"title": "running on wooden floor 1", "by": "FOSSarts", "license": "CC0 1.0", "page": "https://freesound.org/s/740296/", "url": "https://cdn.freesound.org/previews/740/740296_14631530-hq.ogg"},
+ "fs_766213": {"title": "FEETHmn_Int_Running on Wooden Floor_Kgopong_OwSFX", "by": "kgopong", "license": "CC0 1.0", "page": "https://freesound.org/s/766213/", "url": "https://cdn.freesound.org/previews/766/766213_15695817-hq.ogg"},
+ "fs_403605": {"title": "Human_Steps_Sand_Dry_Thicker.wav", "by": "LamaMakesMusic", "license": "CC0 1.0", "page": "https://freesound.org/s/403605/", "url": "https://cdn.freesound.org/previews/403/403605_3012788-hq.ogg"},
+ "fs_571951": {"title": "Footsteps_Sand_3", "by": "Joao_Janz", "license": "CC0 1.0", "page": "https://freesound.org/s/571951/", "url": "https://cdn.freesound.org/previews/571/571951_9961300-hq.ogg"},
+ "fs_205817": {"title": "footsteps pavement street", "by": "Yuval", "license": "CC0 1.0", "page": "https://freesound.org/s/205817/", "url": "https://cdn.freesound.org/previews/205/205817_770707-hq.ogg"},
+ "fs_273117": {"title": "paving_18c_trekkingboots_run.wav", "by": "sturmankin", "license": "CC0 1.0", "page": "https://freesound.org/s/273117/", "url": "https://cdn.freesound.org/previews/273/273117_4181170-hq.ogg"},
+ "fs_547276": {"title": "Running man on pavement", "by": "AlfredHitch", "license": "CC0 1.0", "page": "https://freesound.org/s/547276/", "url": "https://cdn.freesound.org/previews/547/547276_575561-hq.ogg"},
+ "fs_795517": {"title": "Running Pace Footsteps", "by": "nickeverest69", "license": "CC0 1.0", "page": "https://freesound.org/s/795517/", "url": "https://cdn.freesound.org/previews/795/795517_10953998-hq.ogg"},
+ "fs_452004": {"title": "footsteps heavy rubber boots semipacked some crusty snow run fast speed.flac", "by": "kyles", "license": "CC0 1.0", "page": "https://freesound.org/s/452004/", "url": "https://cdn.freesound.org/previews/452/452004_612689-hq.ogg"},
+ "fs_564893": {"title": "Footsteps_Mountain_Boots_Wet_Sand_Sequence_Mono.wav", "by": "Nox_Sound", "license": "CC0 1.0", "page": "https://freesound.org/s/564893/", "url": "https://cdn.freesound.org/previews/564/564893_9250976-hq.ogg"},
+ "fs_613849": {"title": "Footsteps_Mountain_Boots_Snow_Walk_Mono.wav", "by": "Nox_Sound", "license": "CC0 1.0", "page": "https://freesound.org/s/613849/", "url": "https://cdn.freesound.org/previews/613/613849_9250976-hq.ogg"},
+ "fs_705743": {"title": "Footsteps wearing sneakers and jeans walking on dry sand in the desert", "by": "felix.blume", "license": "CC0 1.0", "page": "https://freesound.org/s/705743/", "url": "https://cdn.freesound.org/previews/705/705743_1661766-hq.ogg"},
+ "fs_788032": {"title": "SFX-FootstepsOnSnow", "by": "soundandmelodies", "license": "CC0 1.0", "page": "https://freesound.org/s/788032/", "url": "https://cdn.freesound.org/previews/788/788032_10924423-hq.ogg"},
+ "jv_rl1035": {"item": "Red_Library_Footsteps_2", "file": "R10-35-Footsteps in Deep Snow.flac", "by": null, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}
 }

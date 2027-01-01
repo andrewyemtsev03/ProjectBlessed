@@ -107,7 +107,6 @@
  {"file": "fury0.mp3", "group": "fury", "secs": 2.0},
  {"file": "die0.mp3", "group": "die", "secs": 2.1},
  {"file": "die1.mp3", "group": "die", "secs": 2.1},
- {"file": "die2.mp3", "group": "die", "secs": 2.1},
  {"file": "fall0.mp3", "group": "fall", "secs": 1.86},
  {"file": "leaves0.mp3", "group": "leaves", "secs": 1.95}
 ]

@@ -14,10 +14,66 @@
   "jv_bootwood"
  ],
  "boards/run": [
-  "jv_rl1108"
+  "fs_766213"
  ],
  "boards/sprint": [
-  "jv_rl1108",
+  "fs_740296",
+  "fs_641385",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "sand/walk": [
+  "fs_705743"
+ ],
+ "sand/run": [
+  "fs_564893"
+ ],
+ "sand/sprint": [
+  "fs_705743",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "paving/walk": [
+  "fs_795517"
+ ],
+ "paving/run": [
+  "fs_273117"
+ ],
+ "paving/sprint": [
+  "fs_547276",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "slab/walk": [
+  "fs_205817"
+ ],
+ "slab/run": [
+  "fs_547276"
+ ],
+ "slab/sprint": [
+  "fs_547276",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "snow/walk": [
+  "fs_613849"
+ ],
+ "snow/run": [
+  "fs_452004"
+ ],
+ "snow/sprint": [
+  "fs_452004",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "deepsnow/walk": [
+  "jv_rl1035"
+ ],
+ "deepsnow/run": [
+  "fs_788032"
+ ],
+ "deepsnow/sprint": [
+  "jv_rl1035",
   "jv_clothes1",
   "jv_clothes2"
  ]
