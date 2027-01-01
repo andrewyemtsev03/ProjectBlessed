@@ -4,7 +4,7 @@ export let Sound=GreatVoice;
 export async function cast(o){Sound=(await own('./tyrant-sound.js'))?.TyrantSound||GreatVoice;return castGreat(o,'tyrant','createTyrant')}
 export const enter=enterGreat;
 const lr=m=>m.side>0?'_l':'_r';
-const K={Rules:Tyrant,LENGTH,one:'tyrant',bulk:[[0,1.5],[2.2,1.1],[-2.2,.9],[4,.7],[5.8,.8]],
+const K={Rules:Tyrant,LENGTH,one:'tyrant',
  // [clip, seconds the rules want it to last (0: as it is), loop, fade]
  clip(m){const S=m.f.state,n=m.f.move;if(S==='sleep')return['sleep',0,true,.8];if(S==='wake')return['wake',m.W.wake,false,.2];if(S==='dazed')return['dazed',0,true,.08];if(S==='kneel')return['kneel',m.len,false,.08];if(S==='stagger')return['kneel',m.len,false,.06];if(S==='seized')return['held',0,true,.15];if(S==='die')return['die',0,false,.10];
   if(n==='roar')return S==='wind'?['roar',m.W.moves.roar.wind+m.W.moves.roar.out+m.W.moves.roar.rest,false,.14]:['roar',0,false,0];const foot=n==='stamp'||n==='tail';if(S==='wind')return[n==='bite'&&m.linked?'bite_again':n+'_wind'+(foot?lr(m):''),m.T,false,.12];if(S==='strike')return[n+(foot?lr(m):''),n==='run'?0:m.out,n==='run',.03];return[n+'_rest',m.len,false,.06]},

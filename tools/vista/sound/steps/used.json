@@ -105,5 +105,75 @@
   "fs_558812",
   "jv_clothes1",
   "jv_clothes2"
+ ],
+ "earth/walk": [
+  "fs_264474"
+ ],
+ "earth/run": [
+  "fs_264474"
+ ],
+ "earth/sprint": [
+  "fs_264469",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "rubble/walk": [
+  "fs_207372"
+ ],
+ "rubble/run": [
+  "fs_571959"
+ ],
+ "rubble/sprint": [
+  "fs_571952",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "glass/walk": [
+  "fs_164457"
+ ],
+ "glass/run": [
+  "fs_164457"
+ ],
+ "glass/sprint": [
+  "fs_164457",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "shards/walk": [
+  "fs_757830"
+ ],
+ "shards/run": [
+  "fs_164457"
+ ],
+ "shards/sprint": [
+  "fs_164457",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "bone/walk": [
+  "fs_770084",
+  "fs_702293",
+  "fs_880097"
+ ],
+ "bone/run": [
+  "fs_770084",
+  "fs_702293",
+  "fs_880097"
+ ],
+ "bone/sprint": [
+  "fs_770084",
+  "fs_702293",
+  "fs_880097",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "kilnsand/walk": [
+  "fs_571945"
+ ],
+ "kilnsand/run": [
+  "fs_571951"
+ ],
+ "kilnsand/sprint": [
+  "fs_571948"
  ]
 }

@@ -4,7 +4,7 @@
 // What a weapon does to the air, each set a length and a weight of its own (tools/vista/sound/real/real.py). Every one of them is loudest PEAK seconds after it begins. [how many, which r= of a caller is its own speed]
 import {heard} from './unheard.js';
 const PEAK=.1,AIR={'swing/knife':[6,1.36],'swing/quick':[4,1.28],swing:[6,1],'swing/heavy':[6,.74],'swing/club':[5,.86]},GROUND=['dirt','stone','wood','sand','snow'];
-const LIST={...Object.fromEntries(Object.entries(AIR).map(([k,v])=>[k,v[0]])),crit:5,tread:6,...Object.fromEntries(GROUND.map(g=>['roll/'+g,g==='dirt'?5:6])),wound:2,fallen:1,'weapon/mawshot':7,'weapon/sevshot':6,'weapon/gunpress':6},SLOW=new Set(['knell','fallen']),R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const LIST={...Object.fromEntries(Object.entries(AIR).map(([k,v])=>[k,v[0]])),crit:5,tread:6,...Object.fromEntries(GROUND.map(g=>['roll/'+g,g==='dirt'?5:6])),wound:3,fallen:1,'weapon/mawshot':7,'weapon/sevshot':6,'weapon/gunpress':6},SLOW=new Set(['knell','fallen']),R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const OPEN=new Set(['field','court','shore']);/* places that have an echo of their own and no walls */
 export class FightSound{
  constructor(ear,{dir='',list={}}={}){this.list={...LIST,...list};this.ear=ear;this.raw={};this.buf={};this.last={};this.rises=[];this.live=0;this.n={};for(const [k,c] of Object.entries(this.list))for(let i=0;i<c;i++){const f=`${k in LIST?'':dir}${k}${i}.${SLOW.has(k)?'mp3':'wav'}`;fetch(new URL('../snd/'+heard('fight/'+f),import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){this.raw[k+i]=b;if(this.a)this.dec(k+i)}}).catch(()=>{});}const a=ear.s?.early;if(a)this.join(a)}

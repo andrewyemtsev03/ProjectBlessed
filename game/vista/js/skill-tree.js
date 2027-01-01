@@ -1,4 +1,4 @@
-// The skill tree: L opens and closes it, Escape closes it. The fight stands still behind it. One start at the foot, three branches that open like a fan: Bless, Chaos, Fate.
+// The skill tree: L opens and closes it, Escape closes it. The fight stands still behind it. One start at the foot, three branches that open like a fan: Grace, Chaos, Fate.
 // Loaded by gpu-fight.html before everything else, so that it hears the keys first: while it is open none of them reaches the fight. It fetches its pictures when the fight is ready, and draws only while it is open.
 //   window.TREE     open() close() on    has: the lines (in NODES) of the nodes he has (0, the start, always)   points: how many he may still take   reach(i)   path(i): the shortest way there from what he has {nodes, roads}   go(i): takes all of it   take(i): one that is next to him   hangs(i): what would be cut off without it   back(i): gives one back   none(): gives all back   find(words)   look: the view {x,y,z}, y down, z pixels of the window for one of the tree
 //                   Kept by the ids of the nodes, not by where they stand in the list: {v:2, has:[ids]}. If the layout has changed, what hangs in the air is tied on again as long as it costs no more than he had spent
@@ -11,9 +11,9 @@ import {CSS as CARDS,line,sized} from './item-cards.js';
 
 /* for now: so many to play with */export const POINTS=120;
 const KEY='vista-bag',FIELD='tree'/* in the record of the bag (inventory-fight.js: write), which keeps what it does not know */;
-export const BRANCH=['Bless','Chaos','Fate'],KIND=['start','small','cross','notable','key'];
+export const BRANCH=['Grace','Chaos','Fate'],KIND=['start','small','cross','notable','key'];
 /* what a node gives: [words, unit, how much a small one gives, a crossing, a notable]. All of it is there to be replaced */
-export const GIFTS=[[['Bless damage','%',3,4,12],['Healing','%',2,3,10],['Armour','%',3,4,14],['Bless reach','%',2,3,9],['Life','',5,8,25],['Movement speed','%',1,1,4]],
+export const GIFTS=[[['Grace damage','%',3,4,12],['Healing','%',2,3,10],['Armour','%',3,4,14],['Grace reach','%',2,3,9],['Life','',5,8,25],['Movement speed','%',1,1,4]],
  [['Chaos damage','%',3,4,12],['Critical chance','%',1,2,5],['Burning damage','%',4,5,16],['Attack speed','%',1,2,6],['Life','',5,8,25],['Movement speed','%',1,1,4]],
  [['Fate damage','%',3,4,12],['Dodge distance','%',2,3,8],['Relic recovery','%',2,3,9],['Slowing power','%',3,4,12],['Life','',5,8,25],['Movement speed','%',1,1,4]]];
 /* the keystones, from the start outwards; the number is that of the picture */
@@ -109,7 +109,7 @@ const CHARTV=`layout(location=0)in vec2 q;layout(location=1)in vec4 a;/* where, 
  CHARTF=`in vec2 w,d;flat in vec4 st;flat in float R,br;out vec4 o;
 void main(){burn(step(1.5,br));float r=length(d),a=atan(d.x,-d.y);vec3 L=toL(w);float dir=dot(d/max(r,.01),L.xy),side=dot(vec2(-d.y,d.x)/max(r,.01),L.xy);vec2 e=cut((r-1.80)*R,2.1,dir)+cut((r-1.88)*R,1.1,dir)+cut((r-2.42)*R,1.5,dir);
  float n=br<.5?72.:br<1.5?40.:96.,s=6.2831853/n,i=floor(a/s+.5),t=(a-i*s)*r*R,big=br<1.5?4.:8.;bool B=mod(i,big)<.5;if(r>1.88&&r<(B?2.12:1.97))e+=cut(t,B?1.5:1.,side);
- /* Bless: rays. Chaos: a star of seven. Fate: moons on their way */
+ /* Grace: rays. Chaos: a star of seven. Fate: moons on their way */
  if(br<.5){float q=6.2831853/18.,j=floor(a/q+.5),u=(a-j*q)*r*R;if(r>2.12&&r<2.42+.2*mod(j,2.))e+=cut(u,1.3,side);}
  else if(br<1.5){float q=6.2831853/7.;float m=1e9;vec2 g=vec2(0);for(int k=0;k<7;k++){float z=(float(k)+.13)*q;vec2 v=vec2(cos(z),sin(z));float x=dot(d,v)-.935*1.12*.52*2.;if(abs(x)<abs(m)){m=x;g=v;}}if(r<2.42&&r>1.2)e+=cut(m*R,1.5,dot(g,L.xy));}
  else{float q=6.2831853/8.,j=floor(a/q+.5),z=j*q;vec2 v=vec2(sin(z),-cos(z))*2.42,u=d-v;float x=length(u)-.17,y=length(u-vec2(.09*cos(z),.09*sin(z)))-.15;e+=cut(x*R,1.4,dot(normalize(u),L.xy));if(x<0.)e+=cut(y*R,1.1,.5);}
@@ -222,7 +222,7 @@ class Tree{
  /* for the shaders: what he looks at and searches, on its way there */
  look_(){const T=this.fxTo??=new Float32Array(64*64*4),N=this.n.length;T.fill(0);const w=this.way;if(w){const v=w.cost<=this.points?1:-1;for(const i of w.nodes)T[i*4]=v;w.roads.forEach((e,k)=>{T[(N+e.i)*4]=v;T[(N+e.i)*4+3]=e.b===w.nodes[k]?0:1})}if(this.lost?.length){const C=new Set([...this.lost,this.hover]);for(const i of C)T[i*4+1]=1;for(const e of this.e)if((C.has(e.a)||C.has(e.b))&&this.has.has(e.a)&&this.has.has(e.b))T[(N+e.i)*4+1]=1}if(this.hits){const H=new Set(this.hits);for(const n of this.n)if(n.k)T[n.i*4+(H.has(n.i)?3:2)]=1;for(const e of this.e)T[(N+e.i)*4+2]=H.has(e.a)&&H.has(e.b)?0:1}this.fxLive=true}
  gift(n){if(n.k===4)return null;const [w,u,...v]=GIFTS[n.b][n.g];return{w,u,v:v[n.k===3?2:n.k===2?1:0]}}
- /* all he has, added up: {'Bless damage': 12, ..} */sums(){const q={};for(const i of this.has){const n=this.n[i];if(!n.k)continue;if(n.k===4){const d=BRANCH[n.b]+' damage';q[d]=(q[d]||0)+30;q.Life=(q.Life||0)+40;continue}const g=this.gift(n);q[g.w]=(q[g.w]||0)+g.v}return q}
+ /* all he has, added up: {'Grace damage': 12, ..} */sums(){const q={};for(const i of this.has){const n=this.n[i];if(!n.k)continue;if(n.k===4){const d=BRANCH[n.b]+' damage';q[d]=(q[d]||0)+30;q.Life=(q.Life||0)+40;continue}const g=this.gift(n);q[g.w]=(q[g.w]||0)+g.v}return q}
  /* ---- kept with the bag: the ids of the nodes ---- */
  record(){try{const q=this.A?this.A.bag&&JSON.parse(localStorage.getItem(KEY)||'null')?.[FIELD]:JSON.parse(localStorage.getItem('vista-tree-alone')||'null');return q?.v===2&&Array.isArray(q.has)?q.has:[]/* the first tree saved lines of its list, and that list is no more: he has all of those points again */}catch{return[]}}
  recall(){this.has=new Set([0]);if(new URLSearchParams(location.search).get('bag')==='0')return;const want=new Set(this.record().map(i=>this.byId.get(i)).filter(i=>i>0)),most=Math.min(Tree.most,this.record().length),grow=()=>{const q=[...this.has];while(q.length)for(const [j] of this.next[q.shift()])if(want.has(j)&&!this.has.has(j)&&this.has.size-1<most){this.has.add(j);q.push(j)}};grow();

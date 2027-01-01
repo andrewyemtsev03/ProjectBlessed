@@ -9,7 +9,7 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),turn=(a,b)=>Math.atan2(Math.sin(
 export const LOW={most:4.6,near:10,up:[2.2,4],waits:.40/* metres deeper than it floats: only sail, eyes and nostrils are out */,under:.62/* only the tip of the sail */,needs:1.0/* metres of water */},SURGE={share:.34,at:6.1,wet:2,wait:3.5},BACK={far:3.8,near:1.1,arc:1.0,waits:1.3,share:.45},HOLD=5.3,ROUND={room:1.7,far:4,turn:2.2};const TRUNK=[1.6,.6,-.5,-1.6],TRUNK_OWN=[0,1.4];
 const A=(n,o)=>({...TRIAL.attacks.find(q=>q.name===n),clip:undefined,...o});
 // at: seconds from the start of the strike until the jaws, the tail are where he is, in the clip and so in the rules. The reaches belong to SIZE.stalker 1.1 (tools/vista/shore-foes/stalker/reach.mjs)
-export const TABLE={...TRIAL,id:'stalker',name:'Surf stalker',apart:2.4,steps:1e9/* its feet tell for themselves */,rises:.7,see:1/* he can stand behind it: it opens round him (roam.js: bulk) */,fade:.1,varies:.045,
+export const TABLE={...TRIAL,id:'stalker',name:'Surf stalker',apart:2.4,steps:1e9/* its feet tell for themselves */,rises:.7,fade:.1,varies:.045,
  pack:{...TRIAL.pack,does:['rest'],roams:[22,40]},
  moves:Object.fromEntries('idle walk run rest watch ready circle alert hurt step fly down up die'.split(' ').map(n=>[n,n])),
  attacks:[A('snap',{at:.08,clips:['snap_wind','snap','snap_rest'],from:4.4,inner:1.4,reach:4.4}),A('surge',{clips:['surge_wind','surge','surge_rest'],near:4.6,from:7.6,length:8.1,half:.8,nose:3.3,cool:[.9,1.5]}),A('slap',{at:.15,clips:['slap_wind','slap','slap_rest'],from:3.9,inner:1.2,reach:3.9})]};

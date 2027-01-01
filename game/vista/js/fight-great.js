@@ -75,8 +75,6 @@ export class GreatMind extends Foe{
  show(raw){void raw;this.over?.draw()}
  // only its head: the bar may lie over a back so long
  crown(){const f=this.f,h=this.body.height,[x,z]=this.m.at(this.m.W.zones.head);return{x,z,top:f.y+h,low:f.y+h*.6,r:.5*this.m.size}}
- // it hides him when he stands under it: the shared opening (see:'foe')
- bulk(){const f=this.f,h=this.body.height*.95,s=this.m.size,at=(a,r)=>{const [x,z]=this.m.at({ahead:a*s});return{x,y:f.y,z,r:r*s,h}};return{parts:this.K.bulk.map(q=>at(...q)),alive:!f.dead,see:1}}
  shown(){const f=this.f;return!['sleep','warn','home'].includes(f.state)&&!(f.dead&&f.st>1.8)}
  // on its way home, moment by moment (roam-lone.js). true: it is there
  homeward(){const m=this.m;m.homing=true;if(m.arrived){m.arrived=false;return true}return false}

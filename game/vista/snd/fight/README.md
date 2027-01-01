@@ -41,7 +41,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 
 ## Six sets made anew
 
-`wound`, `more/wound`, `shore/runner-step`, `shore/runner-click`, `more/burn`, `more/ui_look`, `hand/handslosh`, made by `tools/vista/sound/body/body.py`; what they replace lies in `heard/` beside them. All recordings are Creative Commons Zero 1.0 (public domain).
+`wound`, `shore/runner-step`, `shore/runner-click`, `more/burn`, `more/ui_look`, `hand/handslosh`, made by `tools/vista/sound/body/body.py`; what the runners' two and `more/burn` replace lies in `heard/` beside them until those are passed. All recordings are Creative Commons Zero 1.0 (public domain).
 
 - R27-05-Foley Hits - Leather Wood Metal.flac, the archive named on its page, https://archive.org/details/Red_Library_Foley_Props_4
 - CLOTHImpt-Samsung Galaxy Smartphone, CU_Swish, Impact, Fight_Nicholas Judy_TDC.flac, Nicholas A. Judy, https://archive.org/details/Designers-Choice-Collection-Cloth

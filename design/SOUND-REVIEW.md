@@ -152,6 +152,62 @@ The doubled landings of the sideways and backward runs are mended at their sourc
 | 9 `runner-throat` | 3 | an alligator's growl shut three or four times at uneven moments, its hiss as breath between |
 | 10 `hand-slosh` | 3 | a big bottle, partly full: tipped, stopped, turned back |
 
+**The last grounds** (agent 173, 2027-01-01, all held back, nobody has listened yet; clips `steps-<ground>-<gait>-{old,new,takes}`):
+
+| set | takes, left + right | the recording |
+|---|---|---|
+| earth (the wheat field) | 7+7, 7+7, 6+6 | one author on hard dirt: a walk, a real run (370 ms a step), a faster one from his other recording (300 ms) |
+| rubble (the courts) | 6+7, 5+6, 6+6 | walk: boots over rubble in a cave. Run and sprint: another man's gravel-and-dirt passages, one step at a time, toned towards the walk: NOT a recorded run |
+| bone (the tombs) | 5+6, 5+6, 4+6 | dry boots on rock, walk and a real run, with real bones pressed and dragged under the sole. LAID TOGETHER: nobody has recorded boots that run over bones in the public domain. The sprint is the later half of the run |
+| glass (the tombs) | 6+6, 6+6, 5+5 | one person on glass: a quick walk, then a run; the sprint is the second half of that run |
+| shards (the glassworks' heaps) | 7+7, 6+6, 6+6 | walk: another, denser heap; run and sprint: the quick walk and the run of the set above, toned towards it |
+| kilnsand (the glassworks' sand) | 5+5, 7+7, 7+7 | the passages of the new sand, duller and firmer: a thin wet layer on brick. Falls with the sand set, if that falls |
+
+Where these are in, the first step onto a heap no longer breaks out (`FRESH` in sound.js): it is an ordinary step, 1.2 dB louder. Stubble, straw and ash in the field have nobody's complaint and are as they were.
+
+**Agent 178's verdicts on 72b4c8e, and what was done** (2027-01-01). IN THE GAME, cut as the listener asked:
+
+| set | verdict | in the game now, left + right |
+|---|---|---|
+| wet stone | walk without a2 b2 a4 b4 a6; b0 b1 b3 b5 the same steps as a0 a1 a3 a5 (the author laid his passage end to end); run without a0 a2 a4 a5; sprint without b0 b1 b4 | walk 4+5, with b7 b8 b9 b10 new in place of the copies: NOT HEARD YET; run 2+6, sprint 6+3 |
+| paving | walk, sprint KEEP; run without b1 a4 | 5+7, 4+5, 5+4 |
+| slab | KEEP | 4+6, 6+6, 5+5 |
+| boards | walk, run KEEP (b0, b2 were a1, a3 over again); sprint without a0 b3, 1 dB down | walk 5+7, with b11 b14 new in place of the copies: NOT HEARD YET; 4+3, 5+5 |
+| brick | walk without b2 b3 a6; run without b0 b2; sprint without a2 a4 b5, 1 dB down | 6+5, 6+4, 4+5 |
+| tile | only the sprint, without a2 a4, 2 dB down | 4+6; walk and run stay those on stone |
+| deep snow | only the walk | 3+7; run and sprint are the old step |
+| the blow he takes | the two in `fight/` out, the three in `fight/more/` 2 dB down; the middle one is the reference | `fight/wound0-2` |
+| parchment | 2, 3 out, the rest 4 dB down | `ui_look0-3` |
+| the Hand's glass | 0 out, the rest 3 dB down | `handslosh0-1` |
+| Mjolnir | flesh, horn, straw, bone KEEP; wood without 1 2 4, glass without 2 | till there is a hide of its own, hide has the blow on flesh; the bare iron is the old one |
+| the Hanged Hand | flood, shuts, sinks KEEP | the arms come up and let go without a sound of their own, as before |
+
+Paving and slab went in without the sand: each ground is held back by itself, and the court's sand keeps its old step.
+
+REDO, **from other recordings, not other cuts**. For every one of them candidate recordings are laid out uncut first, and the listener picks the source:
+
+| set | heard as | wanted |
+|---|---|---|
+| sand, the third time | "sandpaper dragged across a surface", "identical bursts of friction"; the sprint "hard clapping on a solid surface" | boots sinking into loose dry outdoor sand, with the weight going over |
+| deep snow run, sprint | "a separate hollow plop after the crunch"; "every contact doubles, a gallop underneath" | one deeper compression in one movement |
+| tile walk, run | loose debris, scraping; hollow wooden clops | clean leather soles on fitted tiles |
+| `runner-feet` | a continuous flutter | single clawed feet on loose sand, softer landings |
+| `body-burn` 0-3 | poured liquid with rattling metal | cloth burning close by, embers flaring unevenly |
+| `runner-throat` | three gated chuckles | one continuous uneven breath out of a reptile |
+| Mjolnir `hide`, bare iron | padded; lacks iron | |
+| `handbreaks`, `handlets` | cartoon bubbles, suction pops | |
+| the Door's pull | accelerates like an engine | heavy timber bending on a loaded hinge |
+| `tick_fire` | miniature gunshots | soft ember ignition |
+| `cave_drop` | mouth clicks | real drops into shallow water in a stone space |
+
+The grounds cut after these (earth, rubble, bone, glass, the glassworks' heaps and sand) are to go the same way, source first.
+
+**The candidates lie ready** (agent 173, 2027-01-02): a folder for every sound in the media folder under `sources/`, each with a `LIST.md`; the whole list is [SOUND-SOURCES.md](SOUND-SOURCES.md). The waiting cut of the glassworks' sand comes from the recordings that failed as desert sand, so its source should be chosen anew, not the cut listened to.
+
+Wet stone, the run: two more steps of the left foot, a6 and a7, from the same recording, cut and not in the game until they are heard (`wait` in steps.py). Clip `steps-wetstone-run-left-takes`: a1, a3, then a6, a7.
+
+**The listener on hand-over 1** (98772b8): wet stone walk b7 b8 b10 KEEP, b9 CUT (splash, bright scrape); boards walk b5 b11 b14 KEEP, b6 CUT (b5 once more); boards sprint b2 KEEP, b4 CUT, b5 REDO; wet stone run a1 a3 KEEP, but two takes for one foot are heard as such after twenty seconds. Levels stay. The cuts are made. To be heard, and not in the game till then: boards sprint b7 in the place of b5 (the same runner, another step, set down about 2 dB softer), and wet stone run a6 a7. Clips, 24 s each, at the game's level: `steps-boards-sprint-with-b7`, `steps-wetstone-run-with-a6-a7`; `steps-boards-sprint-left-takes`: b0 b1 b2 b5 b7.
+
 ### The held-back sets
 
 The `things-*` clips, by their numbers; what is not named is kept:

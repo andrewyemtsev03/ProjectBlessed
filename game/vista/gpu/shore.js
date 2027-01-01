@@ -1,9 +1,9 @@
 // What the Lost Shore (js/place-shore.js) has and no other place: a bright day that hardly moves on, a sea (gpu/shore-sea.js), leaves in the wind (gpu/shore-plants.js), and a sun whose fine shadows go along with the hero (gpu/shore-sun.js).
 // Its haze and the light the ground throws on whoever stands on it are the red canyon court's (court-*.js, wgsl/court-*.wgsl), with its own colours (wgsl/shore-thru.wgsl, wgsl/shore-fill.wgsl); dust and drops under his feet stand in gpu/shore-dust.js.
 // main.js loads this file for the shore alone: prepare(g) before the first shader, then the world calls hour, start, step, before, grow, late and water.
-import {wears} from './hero-wet.js';import * as THREE from 'three';import {frame} from './frame.js';import {Tracks,FILES as TRACKS} from './shore-trail.js';import {Sun} from './shore-sun.js';import {Air,FILES as AIR} from './shore-dust.js';import {Open,FILES as OPEN} from './court-open.js';import {Sea,FILES as SEA} from './shore-sea.js';import {Plants,FILES as LEAF} from './shore-plants.js';import {Sky,FILES as SKY} from './shore-sky.js';import {wade} from '../js/shore-wade.js';
+import {wears} from './hero-wet.js';import * as THREE from 'three';import {frame} from './frame.js';import {Tracks,FILES as TRACKS} from './shore-trail.js';import {Sun} from './shore-sun.js';import {Air,FILES as AIR} from './shore-dust.js';import {Sea,FILES as SEA} from './shore-sea.js';import {Plants,FILES as LEAF} from './shore-plants.js';import {Sky,FILES as SKY} from './shore-sky.js';import {wade} from '../js/shore-wade.js';
 export const CLOCK='vista-clock-shore';
-export const FILES=['court-tap','court-soft','court-sight','shore-thru','court-haze','court-medium','shore-fill',...OPEN,...AIR,...SEA,...LEAF,...TRACKS,...SKY];
+export const FILES=['court-tap','court-soft','court-sight','shore-thru','court-haze','court-medium','shore-fill',...AIR,...SEA,...LEAF,...TRACKS,...SKY];
 export const prepare=async g=>{g.alias={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'shore-thru',air:'court-haze',medium:'court-medium','wax-none':'shore-fill'};frame.uGridC.value=1.2;await g.load(FILES)};
 // a clear afternoon. Each visit begins there, the sun 51 degrees high; in fifty minutes of play it goes on to LAST and stays there, 46 degrees high. No lower: the shadow of a flyer is the warning that it dives, and with a low sun it falls outside the picture (87 of 100 lie inside at 45 degrees, 69 at 35: tools/vista/shore-foes/flyer/ANIMATION.md). N still turns the hour
 const START=14.6,LAST=15,CREEP=.008;
@@ -33,7 +33,7 @@ export class Shore{
  static weather(w){return new Air(w,w.place)}
  constructor(world){this.w=world;const p=world.place;this.soil=true;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();world.trail=new Tracks(world.g,p,world.tier.trail,()=>world.subject?.p);
   /* where the clock was left does not count here: main.js reads it after this */try{localStorage.removeItem(CLOCK)}catch{}const c=world.clock;c.hours=START;c.haste=1;c.rate=CREEP;
-  {const S=world.solid;S.updateMatrixWorld=force=>{round=true;goes.call(S,force);round=false}}this.fog=p.fog;this.open=new Open(world,[]);this.vx=this.vz=this.speed=0;this.sky=new Sky(world);world.pipe.k.air.set({BARE:1});this.sea=new Sea(world);this.plants=new Plants(world,p.plants);this.plants.points(world.probes)}
+  {const S=world.solid;S.updateMatrixWorld=force=>{round=true;goes.call(S,force);round=false}}this.fog=p.fog;this.vx=this.vz=this.speed=0;this.sky=new Sky(world);world.pipe.k.air.set({BARE:1});this.sea=new Sea(world);this.plants=new Plants(world,p.plants);this.plants.points(world.probes)}
  // what time it is, and all that follows from it, written once a frame into the numbers every shader reads
  hour(h){const o=this.now,F=frame,L=this.w.place.look,c=this.w.clock,f=this.fog;if(c.rate===CREEP&&c.to===null&&h>=LAST&&h<LAST+.1)c.rate=0;for(const [k,v] of LOOK)o[k]=Array.isArray(v)?v.map(q=>q(h)):v(h);
   const day=h>=SUN.from&&h<=SUN.to,W=day?SUN:MOON,t=!day&&h<12?h+24:h,up=t>=W.from&&t<=W.to,k=up?sm(0,.5,t-W.from)*sm(0,.5,W.to-t):0;this.sun.aim(to(this.d,W.az(t),W.el(t)));
@@ -52,8 +52,8 @@ export class Shore{
  rests(p){const H=globalThis.FIGHT?.him,one=b=>{const r=b?.b?.root||b?.body?.root||b?.root;if(!r?.isObject3D)return;const own=Object.hasOwn(r,'updateMatrixWorld');if(Math.hypot(r.position.x-p.x,r.position.z-p.z)>FAR){if(!own)r.updateMatrixWorld=laid}else if(own&&r.updateMatrixWorld===laid)delete r.updateMatrixWorld};if(!H?.packs||!p)return;for(const k of H.packs)for(const b of k.all)one(b);if(H.alone)for(const a of H.alone)one(a)}
  step(dt,t){/* there is a fight, and it can be played: from now on the water holds him (js/shore-wade.js) */if(!this.wades&&globalThis.FIGHT?.ready&&this.w.place.depth){this.wades=true;const P=this.w.place;wade(FIGHT,P.depth,P.land.pick)}
   const s=this.w.subject;{const q=this.was??={x:s?.p.x||0,z:s?.p.z||0};if(s)this.sun.follow(s.p);if(s&&dt>0){let vx=(s.p.x-q.x)/dt,vz=(s.p.z-q.z)/dt;if(Math.hypot(vx,vz)>14)vx=vz=0;const k=1-Math.exp(-dt*16);this.vx+=(vx-this.vx)*k;this.vz+=(vz-this.vz)*k;this.speed=Math.hypot(this.vx,this.vz);q.x=s.p.x;q.z=s.p.z}}
-  this.rests(s?.p);this.w.weather.step(dt,t);this.open.step(dt);this.sea?.step(dt,t);this.sky.step(dt);this.plants.step(dt,t);if(this.w.clock.to!==null)this.jump=.7;else if(this.jump>0)this.jump-=dt;this.w.probes.haste=this.jump>0?2.5:1}
- before(e){this.open.before(e);this.plants?.cull(e);this.sea?.before(e);this.sky.before(e,frame.uMoonDir.value,frame.uMoonCol.value)}
+  this.rests(s?.p);this.w.weather.step(dt,t);this.sea?.step(dt,t);this.sky.step(dt);this.plants.step(dt,t);if(this.w.clock.to!==null)this.jump=.7;else if(this.jump>0)this.jump-=dt;this.w.probes.haste=this.jump>0?2.5:1}
+ before(e){this.plants?.cull(e);this.sea?.before(e);this.sky.before(e,frame.uMoonDir.value,frame.uMoonCol.value)}
  late(e){this.sun.draw(e)}
  // the leaves go into the five pictures before the ground does (gpu/pipeline.js)
  grow(e,pipe){this.pipe=pipe;this.sight();this.plants.grow(e,pipe)}

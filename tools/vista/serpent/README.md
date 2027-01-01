@@ -134,7 +134,7 @@ What the fight reaches into, so please keep it or tell us: `s.want`, `s.hides`, 
 - `s.near(x, z)`: her hide as a target: `d` metres to it (negative: inside), `part` `'body' | 'ice' | 'fire'`, `s`, normal `nx, nz`. What hangs higher than 1.7 m does not count.
 - `s.heads.ice.open`: the head lies on the ground and can be hit. `s.play('hurt', {head})`, `s.play('stun', {head})`, `s.play('die')` answer to blows.
 - `s.play(name, {head, to})` returns seconds, or 0 when she cannot now. `s.move({mode: 'still' | 'go' | 'chase' | 'circle' | 'hem' | 'home', to, r, pace, lead})`: over the ground.
-- `s.hides(eye)`: 0..1, how much she stands before the hero. Put it into `frame.uSee.value.y` and her hide opens round him, but only where she stands nearer to the camera than he does (`Skin.opens`). The common opening for foes (`see: 'foe'`) is not used on her any more: it cut a round dark hole into her when she lay behind him.
+- `s.hides(eye)`: 0..1, how much she stands before the hero. For tests only: nothing opens for him
 
 | Move | Wind-up | Hurts | Afterwards | All of it | Hurts where |
 |---|---|---|---|---|---|
@@ -237,7 +237,7 @@ The same card and size later, the ice head threatening, the passes of the whole 
 - The fire head, the same animal burnt, with the same face
 - Asleep, waking, idle and tracking, threat, bite, both at once, breath pose, slam, sweep, loop, swap, circling, chasing, going home, hurt, stunned, death
 - Lanes in the wheat, singed behind the fire end; earth and embers where she strikes
-- She opens before the hero, stands in his way, and lets go of him
+- She stands in his way, and lets go of him
 - Hems him in inside the ring, always with a way past; gives up when he is far; her corpse never shuts him in
 
 - Living necks and heads (watching, gliding, gathering, bite, lying open, rising)

@@ -1,104 +1,187 @@
 # The open world: the layout
 
-One seamless world with the town near its middle. The farther he walks, the deadlier. This folder is the plan, not the game: nothing in `game/` uses it yet.
+One seamless continent, about 6 km across, with the town in its middle. One life. Five roads lead to five pinnacle bosses. Each has a key that is never lost again, and five keys open the Sixth Gate in the town. This folder is the plan, not the game: nothing in `game/` uses it yet. All names, and all creatures and places that are not built, are proposals.
 
-- `world.json` is the layout, **the natural continent**, and the only file to edit. Everything on the map comes from it.
-- `world-slices.json` is the first layout, one land for every direction. It is a record only and no longer followed: in it snow touches dry land and the Lost Shore lies in an outer bay, both against later decisions. The page still has the switch (`#layout=slices`).
-- `index.html` shows it: open it through any static server, or straight from the disk. `viewer.js` draws it.
-- `check.mjs` looks for mistakes (overlapping zones, a zone in the sea, wrong numbers) at all three sizes: `node design/world/check.mjs`. When the file is sound it also puts a fresh copy into `index.html`, because a page opened from the disk may not read `world.json` itself. **Run it after every edit.**
-- `pictures/` are small copies of the approved place pictures; each zone names its source.
-
-## How the continent is made
-
-The land explains itself: cold in the north, warm in the south, wet in the west, dry in the east. Wet wind comes from the western ocean and has rained itself out before it reaches the far corner.
-
-- **The snow stays in the high north** (The High White). Where the mountains go on to the south-east they are bare rock (The Bare Shoulders).
-- **From snow to sand it goes down and dries out, step by step:** snow, bare rock, cold dry steppe (The Pale Reach), golden dry grass (The Long Gold), red cliffs (The Red Clefts), and only then sand (The Hourless Sand) in the far south-east corner. Between the last snow and the first sand lie about 2.9 km.
-- **The Meltwater** is born in the snow in Glass Tarn, cuts Lantern Pass, waters the farmland (The Near Fields) past the town and ends in a marsh, The Slow Water.
-- **The First Green** is the warm wet south-west, round the Hollow Sea. **Rainward** stands on the estuary and a lake in the cool wet west. **The Thornheath** is the cool hill country between them and the mountains.
-
-**The rule of the climate.** Every land has a `climate`: `warmth` 0 to 5 and `dryness` 0 to 4. Two lands that touch may differ by one step in each, not more. The check walks along every border and says where that is broken (shorter than 90 m does not count). `keep_apart` also asks for 600 m between snow and both dry lands.
-
-## Danger without rings
-
-Every zone says its own `danger`. The colour of the ground and the dotted lines are only a guide: how far he has **walked** from the town to stand there. That is really reckoned, on a net of squares of a hundredth of the radius (30 m). Water and crests (`ridges`) are closed, except where a road or track crosses; dungeons join their two ends. It may come out up to 3 % too long. It knows no heights, no fights and no cliffs inside a zone. Click a zone to see its way from the town and the nearest safe place. The check says where a zone is more or less dangerous than its distance; those cases are on purpose.
-
-## Moving a zone
-
-Glass Tarn should lie farther west. In `world.json` find `"id": "tarn"` and change its `at`:
-
-```
-"at": [24, -2100]       before: 24 m east and 2100 m north of the town
-"at": [-60, -2040]      after
-```
-
-Then run `node design/world/check.mjs` and reload the page. If distances change, the check says which numbers to correct (`sizes`, and the reckoned `worth` and `without`). A river and a track go to Glass Tarn: their end points stand under `rivers` (`meltwater`) and `tracks` (`tarn`) and have to follow by hand. Bigger or smaller: change the numbers in its `shape`.
-
-## Rules of the numbers
-
-- Metres. `[0, 0]` is the middle of the town. `+x` is east, `+z` is south, so north is `-z`. That is also how the game counts: its camera looks north.
-- All positions (`at`, roads, lands, rim, bands) are true metres: the coast lies **about 3000 m** from the town. `world-slices.json` is written for 1000 m and has three sizes.
-- `shape` is the outline around the zone's own middle. Proposed zones grow and shrink with the world. Built zones and the town keep their true size.
-- `lands` may overlap: the later one in the list wins. The Thornheath lies under all the others.
-- `landmarks` are things seen from far. `refuge: true` marks a smaller safe place.
-- `subareas` are the countries inside a land: wild ground, hand-directed. `at` is the middle; until the borders are drawn by hand they run half way to the next one. `grows` is what gets painted there, `roams` what one meets between the zones, `step` when it is built (`build_order`).
-- `crossings` are passes, bridges and fords. `worth` (also in a `passage`) is the longest detour any zone would have without it. `without`, at a safe place, is how far the loneliest zone would be from safety if it were missing. Both are reckoned; the check tells the right values.
-- The shape of a built zone is measured from the game: the ground the hero can stand on. Walls, cliffs and scenery need more room; its `note` says how much where it matters. None of the built places is turned: they stand as they are lit and filmed today.
-- A road or river can end inside a zone: `{"zone": "shore", "at": [33, -43]}` is counted from that zone's middle in true metres.
-- `level` says how deep a zone lies: 0 or nothing is the open ground, `-1` is underground. Zones on different levels may lie over each other. An underground zone can have a `passage`: its `points` are the whole way from entrance to exit, `length_m` is its length at the recommended size (the check tells the right number).
-- `seas` are salt water with land all round: a hole in the ground. `islands` are ground apart in the water, out in the ocean or inside such a sea. An island belongs to a `zone`, its `shape` is counted from that zone's middle in true metres, and like a built zone it keeps its size.
-- `danger` rises with the way from the town. `bands` are the guide: in `world.json` metres walked, in `world-slices.json` straight rings.
-- `lives`: `kind` is `boss`, `pack`, `lone` or `chest`; `status` is `exists` or `needed`. The names and notes of needed creatures are proposals. `reuse` marks a creature that exists and lives here a second time.
-- `sizes`: the `numbers` have to agree with `radius`; the check tells the right ones.
-
-## Size and the three kinds of ground
-
-About 6 km across is the owner's decision, so the continent has one size now.
-
-| The continent | |
+| File | What it is |
 |---|---|
-| Across | 5.8 x 5.7 km, land 25.1 km² (without the 0.7 km² of the Hollow Sea) |
-| Coast | 1.8 to 3.6 km from the town as the crow flies |
-| Farthest zone on foot, the Blue Cistern | 3507 m: 7 min 48 s sprinting, 12 min 42 s running, without a fight |
-| **Crafted** (zones, every metre by hand) | 1.21 km², 4.8 %: as much as **165 Lost Shores**. Built today: 3 |
-| **Hand-directed** (shaped by hand, planted by painted areas) | 23.3 km², 93 %, in 57 countries. 0.7 km² of it are crests nobody climbs |
-| **Roads and tracks** | 65 km, 0.27 km², 1 % |
-| Underground | 0.19 km² more, five dungeons |
+| `world.json` | The world. **The only file to edit** |
+| `index.html` | The map. Opens by double click or from any static server |
+| `check.mjs` | `node design/world/check.mjs`: says in plain words what is wrong, and puts a fresh copy of `world.json` into `index.html`. About ten seconds. **Run it after every edit** |
+| `reckon.js`, `paint.js`, `viewer.js` | The sums (also used by the check), the painting of the ground, the page |
+| `pictures.mjs` | `node design/world/pictures.mjs`: takes `preview.png` and `pictures/map-*.jpg` from the page again. Needs Playwright |
 
-There are 121 zones: 9 built, 112 proposed (12 of them safe places, 5 dungeons). From one zone to the next it is about a minute of sprinting.
+## The structure
 
-## One life at this size
+The owner, 2 Jan 2027: "I want the open world to have 5 pinnacle bosses, each pinnacle boss drops a key. If you collect all 5 keys then you can unlock the ultimate challenge in your town … Also I want a bunch of dungeons scattered throughout the map and each successful dungeon completion unlocks something that stays with you for all runs."
 
-- With the town as the only safe place, the way back could be 3.5 km. With the 12 smaller ones nobody is ever farther than 1317 m, just under three minutes of sprinting, from a door that closes.
-- Six of them cannot be left out without breaking those three minutes: the Carvers' Camp, the Tree Inn, the Salt Hospice, the Last Lit House, the Felt Tents and Ferryman's Rest.
-- Ways that save a minute or more: the Bolted Way, the Flat Ferry, Lantern Pass, the Long Weir. The Carvers' Deep is the only way to the Lost Shore.
-- The four side dungeons save no time. They are worth it for what is in them, or they have to be moved.
+### Five journeys
 
-**Does the game need a faster way to travel?** We think yes, but not for the first slice. Town to Lost Shore is about six and a half minutes of pure sprinting, and that first journey should be walked. But one life means starting again from the town each time: the same first three or four minutes after every death, and nearly eight to reach a far country he already knows. With the second or third region that becomes a chore. It is an open decision; nothing is designed.
+The built bosses stand on the way. The pinnacle waits behind them, in a lair of its own.
+
+| Region | Road | On the way | Lair | Distance |
+|---|---|---|---|---|
+| **The First Green**, south-west | the Carved Road | the Carvers' Deep, Club-tail, **the Tyrant** | The Masters' Garden, behind the shut temple gate on the beach | 3151 m |
+| **Rainward**, west | the City Road | Bellwraith, Our Lady, **the Last Door** | The Long Mole, the end of the walled-off harbour | 3914 m |
+| **The Long Gold**, east | the Harvest Road | Scythecrows, **the Serpent** | The Brink, the white cape behind the Burning Field | 3341 m |
+| **The Hourless Sand**, south-east | the Caravan Road | the Broken Wheels, **the Sting-Tailed Beast** | The Bowl, a round hollow in the last dunes | 4038 m |
+| **The High White**, north | the Valley Road | the Frozen Dead, the Lamplighter | The Glacier's Mouth, an ice cave | 2954 m |
+
+Each lair has one sign over it that is seen from the town wall. The island is larger toward the north than before, to hold the Garden; the built beach is unchanged. The Burning Field and the Sundial are back where they stood at first.
+
+### Three sets of pinnacles to pick from
+
+Every set uses the same five lairs, so the sets can also be mixed: one pinnacle from each region. On the map, "Keys" switches between them. None of them rings; on the island live dinosaurs only. In set C the built Serpent fight stays as it is, except for its last second: the body draws the beaten heads into the ground.
+
+**Set A: What the land grew over.** Five living animals, older than the roads; each one made its country. No built boss is among them. **Our advice.**
+
+| Lair | Pinnacle | What it is | How it fights | Key |
+|---|---|---|---|---|
+| The Masters' Garden | **The Pale Brooder** | A feathered dinosaur twelve metres tall on two legs, white as bone, a small head on a long neck, and on each hand three claws as long as scythes. Every animal on the island hatched under her. | She does not chase; she stands over her nest and mows. Long, slow, wide cuts that leave one way through, then a stamp, then the neck from above. Hurt, she lowers her arms like wings over him, and it gets dark inside. | The Third Claw: curved, white, and lighter than it looks |
+| The Long Mole | **The False Light** | The Harbour Light still flashes, and nobody tends it. It hangs from the brow of a deep-sea thing as large as a ship, which has hauled itself on to the mole on two thick, wrong arms: wet grey hide, a mouth like a sluice, no eyes worth the name. | It lures, then puts out its light: in the dark one hears only the wet weight coming. It slams, drags itself in a half circle, floods the apron with a wave and swallows whole stones. The light that comes back always shows where it is not. | The Cold Lamp: the lure itself, still glowing, cold as a fish |
+| The Brink | **Old Furrow** | A boar as high as a barn with two tusks on each side, ground to ploughshares. It was here before the farmers: every furrow of the Long Gold is its track, and people only learned to sow behind it. | It ploughs straight lines across the cape; the trenches stay and cut up the floor. It turns on the chalk edge and throws the ground itself. Whoever makes it miss at the brink sees a whole piece of the cape go. | The Share: the worn tip of a tusk, bright as a plough in spring |
+| The Bowl | **The Patient One** | The Bowl is not a hollow, it is a trap. At its bottom something the size of a house lies under the sand, six long arms spread to the rim, hide like baked clay, a jaw that opens sideways. All the dunes lean toward it. | The floor is its weapon: it lets the sand slide, he runs uphill. Arms break out where the sand trembles, and throw whole slopes. In the last phase it empties the Bowl and climbs out on all six. | The Side Jaw: a hooked tooth of something like horn; sand always trickles toward it |
+| The Glacier's Mouth | **The Long Sleeper** | A beast as long as the cave, grown into the glacier. Only its front half is free: a blind, grey head as large as a house, two forelegs with the nails worn flat, ribs that lift the ice with every breath. | It fights lying down, with sweeps of the head, its weight, and a breath that whitens the air. Each wound cracks the ice that holds it; in the last phase it pulls itself out and for the first time stands up. | The Worn Nail: a claw as long as an arm, ground flat by ten thousand years of holding on |
+
+**Set B: What people made.** Five giants of real skin, bone, iron, stone and straw, each built by the people of its region and never taken apart again. No built boss is among them.
+
+| Lair | Pinnacle | What it is | How it fights | Key |
+|---|---|---|---|---|
+| The Masters' Garden | **The Temple-Bearer** | The carvers built a temple no enemy could reach: on the back of a living long-necked dinosaur, thirty metres from nose to tail. The chains have grown into its hide. It is old, sore and furious, and the temple is still on it. | Four feet like pillars, a tail that clears half the garden, the neck that comes down like a tree. Stones fall from its back and become cover. Break the chains, and temple and rage slide off: the last phase is the animal alone, free, and much quicker. | The Chain Pin: grown round with skin; it took a long time to come out |
+| The Long Mole | **The Keelman** | The last work of the shipyard: a man of ship's ribs and boiled hide, sewn with rigging, drowned muscle on his arms, an anchor where the right hand should be. They built him to hold the harbour shut against the sea, and then walled him out. | He hauls: the anchor flies out, bites the stone and pulls him after it. He rips up bollards, wades off the apron and comes back over the other edge with a wave. Cut the seams, and his planks open on what still beats inside. | The Sail Needle: as long as a dagger, the thread still in it |
+| The Brink | **The Harvest Home** | Every autumn the farmers built a giant of straw, old iron and the bones of their oxen and burned it on the cape. One year it did not burn up. It stands eleven metres high, black, with embers in its chest and ploughshares for fingers. | It mows with both hands, sheds burning sheaves that go on fighting, and sets the grass alight in strips. The more straw it loses, the faster the iron under it moves. Wind from the sea fans it, and he can use that. | The Last Sheaf: seven ears of wheat, burnt black, and not one grain has fallen |
+| The Bowl | **The Owner of the Hand** | The stone hand at the Sundial belongs to somebody. He lies in the Bowl up to his chest: a king of red stone with sinews of dried hide and bronze, as tall as a tower, and he wants it back. | Only head, shoulders and one arm are free at first: the flat of the hand, the stump like a ram, sand swept over the whole floor. Then he gets his knees under him. Standing, he can only be reached at the sinews of the heels, until he kneels again. | The Ring Finger's Ring: bronze, wide as a belt: it fits the hand at the Sundial |
+| The Glacier's Mouth | **The Lampfather** | The pilgrims of the pass built a carrier for their greatest lamp: fourteen metres of iron bands and bound bone under a coat of a hundred pelts, hauling a lamp as big as a hut on a chain. It still walks its round. | The lamp is its weight and its weapon: dragged, swung, slammed. It lights only where the lamp is; outside the light the cold bites. In the last phase the chain breaks and it fights with bare iron hands, in the dark. | The Wick: a finger of plaited hair and iron, still glowing |
+
+**Set C: The Serpent and the hunters.** Keeps the Serpent and raises it: the two heads in the Burning Field are only its front. With it four great hunters, each of which hunts him in another way. The least new work.
+
+| Lair | Pinnacle | What it is | How it fights | Key |
+|---|---|---|---|---|
+| The Masters' Garden | **The Long Wing** | The flyers on the beach are its young. On the ground it is as tall as a house and walks on the knuckles of its folded wings; in the air its shadow covers the garden. Skin like old sails, a beak like a ship's bow. | It lands on him. It spears, vaults over him on its wings, beats the trees flat and him with them. It climbs, and only the shadow says where it will come down. Torn wings keep it on the ground, where it is slower and much worse. | The Wing Spur: a hooked thumb as long as a sword |
+| The Long Mole | **The Harbour Hound** | The city's watchdog, bred in the walls for generations until it was as high as the houses: hairless, wet, scarred, with a ship's chain round its neck that ends in the mole. They walled it out. It still guards. | The chain decides the floor: he learns how far it reaches, and it learns to use it, as a sweep, a snare, a whip. It feints, circles, pins. In the last phase the ring tears out of the stone, and there is no safe side any more. | The Collar Tongue: the iron tongue of a collar that two men could stand in |
+| The Brink | **The Serpent Entire** | In the Burning Field he has beaten two heads. The body drew them back into the ground, and the furrow it tore leads to the cape: there the rest of it comes out of the chalk, as thick as a tower, scarred, half of it burnt and half of it frozen. | The ground is its first weapon: coils rise, close, and leave a shrinking ring. Then both heads come again, one from each side of the cape, fire where it was frost. The end is fought along its back while it slides toward the edge. | The Twin Scale: one half hot, one half cold; they have grown together |
+| The Bowl | **Noon** | A lioness nine metres long, starved to rope and bone. Lightning has burned the sand into her hide: she wears a mane and flanks of green glass that cracks and grows with every move. | She hunts out of the light: glare first, then she is there. Long stalking circles, a leap across the whole Bowl, three blows, gone. Splinters stay on the floor and cut. Break the glass and she bleeds; then she no longer hides. | The Green Splinter: warm, and never dull |
+| The Glacier's Mouth | **The Floe-Breaker** | A tusked sea beast as heavy as thirty oxen, scarred grey hide over a hand of fat, that swims under the glacier and breaks the floor of its cave wherever it wants to breathe. | He sees its shadow under the clear ice; then the floor bursts. It heaves itself out, hacks with both tusks, rolls its weight over the cave and slides back. Every hole stays open, and the floor gets smaller. | The Short Tusk: broken long ago on something harder than ice |
+
+### The Sixth Gate
+
+Five gates lead out of the town. The sixth stands alone in the middle of the square, with no wall on either side: an arch, two leaves of black iron, five different locks. One can walk round it. Every hero starts his life in front of it. When the fifth key has turned, it opens, and where there was paving a stair goes down.
+
+Below waits **the Blessed**, the one who already did all this: the hero's own body, hood, weapons and moves, used against him, first with iron, then with Bless, Chaos and Fate. It needs no new body. ("The Blessed" is also a name in the skill tree; if they must stay apart: the First One.)
+
+**How the world shows the keys**, without a word on the screen: a lamp burns over the town gate whose key is in its lock; the key stays in the lock; and out in the country the sign of that region goes out for good.
+
+### Dungeons and what they unlock for ever
+
+Fourteen, each with a mouth, rooms and an end. No journey needs one, except the Carvers' Deep, which is the way to the island.
+
+| Dungeon | Region | Danger | In one line | Proposed unlock |
+|---|---|---|---|---|
+| The Tithe Vault | home | 2 | Somebody is still counting the grain | start: two plain daggers |
+| The Chalk Warren | home | 2 | Tunnels that get larger the deeper they go | tree: the constellation Iron |
+| The Carvers' Deep | First Green | 4 | Carved halls under the sea | refuge: the hall under the Unfinished Beast |
+| The Black Breath | First Green | 5 | A blind pipe the tide breathes through | find: Ember Step |
+| The Masters' Tombs | First Green | 4 | They walled their guardian in alive | find: the Giant's Bone |
+| The Bone Cellars | Rainward | 4 | Ends in the built Reliquary: the Bottled Hand | find: the Hanged Man's Hand |
+| The Furnace Ways | Rainward | 3 | Somebody still feeds the boilers | refuge: the Warm Room |
+| The Miners' Stair | Long Gold | 3 | The lamps went out from the far end first | short cut: the Wind Door |
+| The Quiet Barrow | Long Gold | 4 | Buried with its tolls | start: a plain gun |
+| The Flour Cellars | Hourless Sand | 3 | Dust that burns, and a millstone that still turns | find: the Chaos Harvester |
+| The Sunken Ferry | Hourless Sand | 4 | Air in the corners; the floor is a wall | short cut: the Ferryman's Raft |
+| The Blue Cistern | Hourless Sand | 5 | The only shade in the desert, and it is taken | tree: the constellation Still Water |
+| The Hanging Village | High White | 4 | The best loot hangs the lowest | short cut: the Bolted Way |
+| The Ice Ship | High White | 5 | It carried something cold, on purpose | find: the Still Heart |
+
+**The menu** (`unlocks`): a starting choice, a find, a short cut for ever, a refuge that wakes, a constellation. None raises a number. Torch and longsword stay the default start.
+
+### Keys stay for ever
+
+Decided by the owner, 2 Jan 2027: "Keys stay forever".
+
+- A key counts from the moment the pinnacle falls. He need not carry it home.
+- The next hero finds the lock turned, the lamp lit and the sign gone.
+- So a life is one journey: one road, one key, perhaps a dungeon. Nobody has to win all five in one life.
+- Once five locks have turned, any later hero may go down at once, with torch and longsword. We advise to allow it: the fight is no easier for it, and the way back to it is short.
+- The regions stay alive: packs, bosses on the way and dungeons are there in every life.
+
+**Fighting a pinnacle again, our advice:** it stays away until he asks for it. In the town he lays his hand on its turned lock. For this life its lamp goes dark, its sign stands again and the beast is back. Beating it gives a find, no second key. The key is never at risk and the Sixth Gate does not close.
+
+### How long is a life?
+
+Running there takes 11 to 15 minutes, without a fight. With the fights we guess 33 to 50 minutes for a journey; nobody has played one yet. All five in one life would be a guess of 3.4 to 4.6 hours, and nobody has to. He can stop at every refuge.
+
+**Nothing forces an order.** Every pinnacle can be reached without a key or a finished dungeon from elsewhere. A sensible player learns in the two home dungeons, then takes the First Green or Rainward, then north and east, and the sand last.
+
+### What was cut
+
+133 places became 74. Each that is left has a `role`: pinnacle, boss, way, refuge, sight or dungeon. Gone are the moor and the western capes, eight streets of Rainward, the far snow, the northern canyon, the outer dunes, the ocean side of the jungle, and fillers near the town. `cut` in the file, and "Regions" on the map, name every one and say why. Their ground remains, as wild country without places. Five proposed bosses went too (Hoar Ram, Char Bull, Anchor Man, Butcher, Sailback).
+
+New bodies to make: four for the packs and dungeons (boar, wolf, digger, giant man), and five pinnacles, whichever set he picks. In set C the Serpent's heads are built already. 17 more creatures need only a new coat, among them the Blessed. 16 exist.
+
+## Why the land looks as it does
+
+Everything follows from one fold, the Long Spine. West of it, it rains, and the Weirwater has drowned half of Rainward. On it lies snow; under the ice of Glass Tarn begins the Meltwater, which runs past the town and ends in the Slow Water. The town stands at its lowest dry bridge. East of it no rain arrives, and each country is one step drier than the last, down to the sand. In the south-west lies a line of old fire: the Hollow Sea is a drowned crater, and the ground of the Kettle Hills is still warm. That is why there is a jungle next to a cold city.
+
+The twelve `lands` are still there, but only as ground and climate. What counts for the player are the `regions`; each of the 47 countries (`subareas`) belongs to one.
+
+**Under the Hollow Sea** two dungeons meet below the Unfinished Beast and come up at both ends of the island (the owner's decision). The fair way is the Carvers' Deep, from the refuge to the arrival cove. The hard one is the Black Breath, from the western mangroves. The Lamp Stone in the sea cave opens only from the beach. The built place needs a flooded stair behind the cove and a slab at the back of the cave.
+
+## The rules the world obeys
+
+The check enforces all of these.
+
+**Keys**
+- Five regions with a lair, five roads, five town gates, five keys, one to one.
+- Three sets, each with a pinnacle for every lair: what it is, how it fights, key, sign, what changes afterwards. None is a boss that is built, none stands in two sets, none needs more room than its lair has, and the one on the island is a dinosaur.
+- The lair lies at the far end of its region: everything else in it, dungeons too, is nearer on foot. It is danger 5.
+- Along a journey the distance grows and the danger does not fall, and the way really leads through the gates it names. No journey needs a short cut.
+- Every sign of a pinnacle is seen from somewhere, and no hill hides it.
+- Two or three dungeons in each region, one or two at home. Each has an entrance, rooms, an end and an unlock from the menu. A short cut or refuge it unlocks must exist and agree.
+- Every place has a `role`. A country without places is called `wild`.
+
+**Ground**
+- Two lands that touch differ by one step of `climate` at most; snow stays 600 m from canyon and sand.
+- Every river runs downhill and arrives. Roads and tracks stay dry and are not too steep (`grades`).
+- A way goes through a crest, a cliff, a wall or the Blackthorn only where a named gate stands.
+- Places do not overlap, stand in water or in the wrong land.
+
+**One life**
+- A refuge is **safe, rest and save** (decided by the owner): nothing attacks inside, and he can stop playing there and come back. No trade. One refuge, the Warm Room, sleeps until a dungeon wakes it and counts for nothing until then.
+- No place lies farther than 1350 m (three minutes of sprinting) from a refuge, except one that says `dead_end`. Two refuges stand at least 450 m apart.
+- `danger` follows the distance walked from the town; a place that differs says `why_danger`. A dungeon may be one worse than its mouth. Where danger jumps by two, `told` says how he can know.
+- A short cut saves at least 300 m.
+
+**Sights and names**
+- Every sight line is reckoned over the heights. Trees are not: along a sight line they have to be kept low.
+- At the first view every name has room, at 1600 x 1000 and 1920 x 1080.
 
 ## Build order
 
-The map has a layer for it. First the slice from the town to the Lost Shore: one whole journey from safe to deadly, 13 zones (1 built) and 2.0 km² of directed ground. Then round the town, Rainward and the falls (four places and four bosses are already built there), the mountains, the Long Gold, the Red Clefts with the first dunes, the far north with the Pale Reach, and the far ends.
+Nine steps (`build_order`). One journey, one key, one step: 1 the first slice, town to Tyrant, with the Sixth Gate standing in the square; 2 the first pinnacle behind the temple gate, and the rest of the First Green; 3 home; 4 Rainward; 5 the Long Gold; 6 the Hourless Sand; 7 the High White; 8 the Sixth Gate; 9 the wild edges, rough ground only.
 
-## The Lost Shore is an island
+## Editing
 
-The owner's decision: not on the edge of the map, but inside it. It lies in **the Hollow Sea**, a drowned crater a kilometre across in the middle of the First Green, 1.7 km from the town. Its water is still sea, with a tide: a drowned gorge, the Narrows, joins it to the ocean in the south. Nobody swims that, and the way round crosses it on the Tide Arch.
+Metres. `[0, 0]` is the middle of the town, `+x` east, `+z` south (north is `-z`, as in the game).
 
-From the Green Gate on, the road follows the eastern shore. The island is always in sight, with a light burning in its sea cave, and never nearer: about 290 m of water at the narrowest, no bridge and no boat.
+- **Move a place:** change its `at`. Roads and tracks that name it in their points (`"larch"`, or `{"zone": "hedge", "at": [-60, 215]}` counted from its middle) follow by themselves. Regions, distances and journeys are worked out from where it stands. A dungeon that meets another names the meeting place in `meets` and among its points. Then run the check; it tells which numbers to correct (`numbers`, `worth`, `without`).
+- **Heights:** `spots` are spot heights `[x, z, metres]`; the ground runs softly between them. `ranges`, `peaks` and `scarps` stand on it, `coast`, `lakes` and `rivers` cut into it. A river point is `[x, z, height, steepness of the banks]`.
+- **What grows where:** `covers` are painted areas over a land; the later one wins. The same holds for `lands`.
+- **Built places** keep their true size and are not turned: they stand as they are lit today.
+- Spurs of mountains, single trees, roofs and furrows on the map are drawing. They are the same at the same place every time, and no fact about the world. The mountain spurs do count in the heights.
+- Not reckoned: fights, climbing (a metre uphill counts like any other), forests, and how far the game's camera really looks.
 
-The only way there is **the Carvers' Deep**: down a carved stair beside the Carvers' Camp, a good kilometre through galleries under the sea bed, and up through the sea cave at the island's east end. No door, no loading.
-
-**It is danger 5 although it lies nearer the town than other deadly places. The dungeon is what guards it, not the distance.** The Tyrant and two Club-tails are the danger; its packs stay easy. On foot, through the dungeon, it is 2.9 km from the town.
+The address of the page can hold a view: `#zone=shore`, `#to=sundial`, `#tab=lands&tint=region`, `#show=sights,life`, `#view=x0,z0,x1,z1&clean=names`.
 
 ## Open decisions for the owner
 
-1. **Does the game need a faster way to travel?** See above. Our opinion: yes, from the second or third region on.
-2. **Is the build order right?** See above and the map.
-3. **Where do the indoor places go?** Our proposal: the gallery, the Reliquary, the crypt and the glassworks are four buildings of one ruined, rainy city in the west, each deeper in and deadlier. You walk in from the street. Dungeons under the town would put bosses below the one safe place and need doors with loading; scattered over the wild they would carry their rain and night into every other land.
-4. **What is the edge of the world?** Our proposal: coast all round, never the same: ice cliffs in the north, grey cliffs under the steppe, a short chalk edge under the wheat in the east, dunes in the south-east, a bright sea in the south, a storm sea in the west. Should walking off the chalk edge kill?
-5. **How do death and the town belong together?** One life: when he dies, what is left? Does a new hero begin in the same town with nothing, does the town remember the dead one, and is the town really safe? This map only assumes that everybody starts there.
-6. **Does every land keep its own hour and weather?** The map assumes yes: noon in the canyon, rain and night in the city, and the sky changes as you cross the border. The other way is one sun for the whole world, and then the built places would need new light.
-7. **Should there be smaller safe places far out?** Twelve are drawn in green. At 6 km we think the game needs them; six are necessary to stay within three minutes of safety. Whether one may rest, heal or trade there is open too.
-8. **What else should be an island, or underground?** The Lost Shore is the first island and the Carvers' Deep the first dungeon; the Hollow Sea has room for a second, smaller rock if he wants one. Four side dungeons are drawn now: the Miners' Stair, the Flour Cellars, the Bone Cellars and the Swallowed River. The Smoking Reef could stand in the sea too. More of them make the world richer, but each needs its own way in.
-9. **Is the dungeon the only way to the island, every time?** The owner wants no bridge and no boat. Our proposal: the dungeon the first time. Once the Tyrant is dead, the closed temple door on the beach could open as a shorter way back.
-10. **The name of the town**, and all names on the map: proposals.
+1. **Which set of pinnacles: A, B or C, or a mix by region?** Our advice: A.
+2. **How can a pinnacle be fought again?** A: when he asks for it at its lock (our advice). B: it is back in every life, without a key.
+3. **The ultimate challenge:** is the Sixth Gate right, and is it himself who waits behind it?
+4. **The unlocks:** which kinds from the menu does he want, and is anything in the table wrong? May a relic or unique be missing from the world until its dungeon is finished?
+5. **May a hero go through the Sixth Gate in his first minute**, once five keys are held? Our advice: yes.
+6. **A faster way to travel?** He decides later. Nothing drawn depends on it.
+7. **Does the Lamp Stone open only from the beach?** A: yes (drawn, our advice). B: also from below.
+8. **Do short cuts he opens himself stay open after a death?** A: no, only those a dungeon unlocks (drawn). B: all of them.
+9. **Does walking off the chalk cliffs kill?** A: yes, with an edge that crumbles and shows itself. B: no.
+10. **Does every land keep its own hour and weather?** A: yes, the sky changes at the gates (assumed). B: one sun for the whole world, and the built places are lit again.
+11. **May the camera rise at lookouts?** The signs are true over the ground, but the game looks down at the hero. If it never rises, the signs have to work another way: light, sound, ash in the wind.
+12. **The names:** the town has none, and all others are proposals.
