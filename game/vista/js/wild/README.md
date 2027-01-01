@@ -4,7 +4,8 @@
 
     world.html?at=gate     gate road green walk shore camp, or x,z in metres of the plan
     ?patch=1               with the small test place set into the ground beside the Carved Road
-    keys                   WASD Shift Space, wheel, 1 to 6 jump, N hour, T quality, H hide, G times of the card. L: the low look with horizon and sky, ONLY for building (there right button, Q R turn it)
+    ?dev=1                 the read-out and its keys
+    keys                   those of the fights (WASD Shift Space, both clicks, E, Q relic, middle click bag, L tree, P pause), wheel, 1 to 6 jump, N hour, T stop the hour, X quality, M sound, H hide, shift G times of the card. U: the low look with horizon and sky, ONLY for building (there right button, comma and full stop turn it)
 
 ## What goes along with him
 
@@ -22,9 +23,23 @@
 
 **Shaders.** Where the open country needs something said another way than a shared shader says it, it has a file of its own, `gpu/wgsl/wild-*.wgsl`, and `OWN` in `gpu/wild/wild.js` gives that out under the shared one's name (`g.alias`). Its sea, sky, waves and wake are its own files too, so the shore's may change freely. Never search for a line in another topic's shader and replace it: that took the page down once.
 
+**The Lost Shore from afar.** What he sees from the Watchers' Terrace is a picture of the island, not the place: `gpu/wild/isle.js` (roof of crowns, old trees, palms, the flyers; lists at its top, by hand) on the plan's ground, whose sand and wood stand in `ground` of `carved-road.js`. Surf, reef, depth, swell and glitter beyond some hundred metres are `gpu/wgsl/wild-far.wgsl`, fed by the wide picture of the water (`worker.js`, `wide`); the reef belongs to the island alone, the surf to every beach. Under the game's own look none of it is drawn. Nearer than 235 m to its middle the crowns are not shown: there the island itself has to be, and when it is set in, `isle.js` and its lines in `main.js` go.
+
 Bounced light is one of these copies: `wild-gi.wgsl` is `gi.wgsl` plus the change at the edge of the points (without it far trunks had a pale foot). If the shared file gets better, carry it over by hand.
 
 Numbers of the page count from `NOUGHT` (`gpu/wild/main.js`), not from the plan's nought: here = plan - NOUGHT. Heights are never shifted, 0 is the sea. NOUGHT is the middle of the Lost Shore.
+
+## The fight, and who lives there
+
+The page plays the fight of `gpu-fight.html`: the same files, chosen by its import map and its list of scripts. `js/wild/fight.js` joins them to a country without an end, and only what has to be said differently is ours:
+
+- `js/wild/footing.js`: where one can stand, and ways round things, asked of the land and the dressing instead of a net over a whole place. What stops him, what stops a hog and what stops a walker without a fight is the one rule in `js/grey/walker.js`.
+- `js/wild/packs.js`: the packs of the build sheet (`dress/sheet.js`, `packs`). The animal is fetched at 220 m, its pack is there at 150 m and gone again at 190. The dead stay dead and a cleared ground stays empty for as long as the page is open. He wakes at the nearest jump spot that lies 24 m off from every pack.
+- **A new kind**: its line in `KINDS` (`js/roam-places.js`), and its name on the sheet in `WHO` (`packs.js`). Kinds that do not exist yet leave their spots empty.
+- **One pack otherwise than the sheet has it**: a line in the stretch's file, `packs:{road_hogs:{at:[x,z],r:5,size:3}}`, or `null` for none; `true` for one of the sheet on ground that is not dressed yet (`foreman_team`).
+- **Haulers** come in pairs with a rope: an even size, some 14 m of level ground. `ties` and `frees` in `packs.js` give each pack its ropes as it comes and take them back.
+- `gpu/wild/floor.js`: the ground on which clods, sparks and blood come to lie, 48 m round him.
+- The relic that stamps up the ground is not to be found here: `gpu/relic-stomp.js` has no ground of ours yet.
 
 ## What kind of ground lies where
 
@@ -44,7 +59,7 @@ Six materials (turf, earth, sand, rock, floor of a wood, shingle: `tools/vista/w
   - `groups:{'canopy -500,1112':{s:.8}}`: one of them laid otherwise, or `null` for not at all.
   - `more:[['cycads',-505,1186]]`: groups of the list's own, written as the sheet writes them.
   - `marks:{guard_west:[['watcher',0,0,{s:2.8}]]}`: what a landmark is made of, in metres from its middle. **When a model of the region's kit is in**: a line in `kit.js`, `kit.mjs`, and its name here; nothing else changes.
-  - Packs and chests are in `sheet.js` with their places, and nothing stands there yet. No dinosaur may stand in.
+  - Packs and chests are in `sheet.js` with their places (packs: above); no chest stands there yet. No dinosaur may stand in.
 - **It is seen from above.** The picture shows some 12 m before him and 10 m to each side, so what counts is the floor and what stands within 15 m. Nothing is see-through: after adding something tall run `node --no-warnings tools/vista/world/hides.mjs`; it says where he would be covered on the road, for how long and by which line. Great trees (jungle) carry their crowns over the eye, only trunk, roots and shade are seen; oaks, firs and poplars have theirs lower and belong beside the road or up the screen from it.
 - **No dinosaur in any form on the mainland**, no track, no relief, no statue: they belong to the island. The road's carvings are ferns, waves, knots and a shell; its guardians are human and look to the sea.
 - **Groups** (`bank`, `cycads`, `great`, `bush`, `low`, `row`, `wall` at the head of the file): five or six lines under one name, `...bank(1046,-9.2)`.

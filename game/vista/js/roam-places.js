@@ -10,6 +10,8 @@ export const PLACES={
  barnhogs:{name:'The Barn Hogs',gpu:'./place-sundial.js',foe:true,packs:['barnhog'],lone:[],gold:[0,0],anchors:{start:{position:[0,11],rotationY:3.1416},pack:[{id:'barnhogs',position:[-1,-7.5],radius:5.5}]}},
  haulers:{name:'The Haulers',gpu:'./place-sundial.js',foe:true,packs:['hauler'],lone:[],gold:[0,0],anchors:{start:{position:[0,11],rotationY:3.1416},pack:[{id:'haulers',position:[-1,-7.5],radius:5.5}]}},
  shore:{name:'The Lost Shore',gpu:'./place-shore.js',packs:['dead'],lone:['wheel'],gold:[18,45]},
+ // the open country (world.html alone): its packs come and go with their ground, js/wild/packs.js
+ wild:{name:'The open country',gpu:'./wild/place.js',packs:['hog'],lone:[],gold:[0,0]},
  // the trial ground: the red court of the Broken Wheels with stand-ins and anchors of its own. Nobody is led here but by the address
  1:{name:'The Red Court',gpu:'./place-court.js',packs:['dead'],lone:['wheel'],gold:[18,45],anchors:{water:{line:[[-14,-3],[14,-3]],sea:[0,-20]}/* a make-believe waterline for the trial of the stalkers */,
   start:{position:[.4,11.2],rotationY:3.1416},
