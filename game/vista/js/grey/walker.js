@@ -11,7 +11,7 @@ export class Walker{
  reset(){}
  // js/hero-faces.js asks for it
  get sprints(){const K=this.rig.keys;return this.state==='free'&&Math.hypot(...this.want)>.05&&(K.has('ShiftLeft')||K.has('ShiftRight'))}
- put(x,z,face){this.pos.set(x,this.G.ground(x,z),z);this.face=this.turn=face??this.face;this.vel=[0,0];this.state='free';this.quick=1;this.v.set(0,0,0);const h=this.hero;h.p.copy(this.pos);h.v.set(0,0,0);h.on=false;h.yaw=this.face;h.stop?.(0);this.rig.cut=true;this.metres=this.seconds=0}
+ put(x,z,face){/* from above: where there is a bridge, onto it */this.pos.y=1e9;this.pos.set(x,this.G.ground(x,z),z);this.face=this.turn=face??this.face;this.vel=[0,0];this.state='free';this.quick=1;this.v.set(0,0,0);const h=this.hero;h.p.copy(this.pos);h.v.set(0,0,0);h.on=false;h.yaw=this.face;h.stop?.(0);this.rig.cut=true;this.metres=this.seconds=0}
  // what stops him from a to b: null, or what it is
  stop(ax,az,bx,bz){const G=this.G,wet=(x,z)=>{const w=G.water(x,z);return w===null?0:w-G.ground(x,z)};const now=wet(bx,bz);if(now>LIMITS.wade&&now>=wet(ax,az)-1e-4)return'deep water';const c=this.places.closed(bx,bz);if(c&&!this.places.closed(ax,az))return c;const n=G.barred(bx,bz);if(n&&!G.barred(ax,az))return n;
   /* how steep the ground itself is there, whichever way he goes over it: else he would zigzag up a cliff. Down he may always */const e=.7,up=Math.hypot(G.ground(bx+e,bz)-G.ground(bx-e,bz),G.ground(bx,bz+e)-G.ground(bx,bz-e))/(2*e);return up>LIMITS.climb&&G.ground(bx,bz)>G.ground(ax,az)+1e-4?'too steep':null}
