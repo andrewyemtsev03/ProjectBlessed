@@ -23,13 +23,13 @@
   "jv_clothes2"
  ],
  "sand/walk": [
-  "fs_403605"
+  "fs_705743"
  ],
  "sand/run": [
-  "fs_403605"
+  "fs_564893"
  ],
  "sand/sprint": [
-  "fs_403605",
+  "fs_705743",
   "jv_clothes1",
   "jv_clothes2"
  ],
@@ -52,6 +52,28 @@
  ],
  "slab/sprint": [
   "fs_547276",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "snow/walk": [
+  "fs_613849"
+ ],
+ "snow/run": [
+  "fs_452004"
+ ],
+ "snow/sprint": [
+  "fs_452004",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "deepsnow/walk": [
+  "jv_rl1035"
+ ],
+ "deepsnow/run": [
+  "fs_788032"
+ ],
+ "deepsnow/sprint": [
+  "jv_rl1035",
   "jv_clothes1",
   "jv_clothes2"
  ]

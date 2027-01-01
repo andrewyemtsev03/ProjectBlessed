@@ -96,7 +96,6 @@ The desert court, **held back** (`steps-sand`, `steps-paving`, `steps-slab`); th
 
 | set | takes | from |
 |---|---|---|
-| sand walk, run, sprint | 6+7, 7+4, 6+6 | one person on dry sand in one recording, at 370, 330 and 318 ms; behind each step a little sand from the same recording where the feet plough through it (walk 15, run 12, sprint 9 dB under the step) |
 | paving walk | 7+7 | 69 s of an even walk on a pavement, heel and sole apart |
 | paving run | 7+7 | trekking boots running on paving |
 | paving sprint | 6+6 | a man running on a pavement (305 ms), toned towards the paving run |
@@ -105,7 +104,21 @@ The desert court, **held back** (`steps-sand`, `steps-paving`, `steps-slab`); th
 
 Takes after which something falls or crackles, or whose weight comes later than 45 ms after the first touch, rank last (`clean` in steps.py). Falls and rolls on these grounds use the run's takes (`beneath` in sound.js). The loudest twentieth of a second, new against old: sand 1 dB, paving 3 dB, slabs 5 dB lower.
 
-Clips: `steps-{sand,paving,slab}-{walk,run,sprint}-{old,new}`, `-takes` (each take by itself, 0.9 s apart), `steps-{sand,paving,slab}-walk-run-sprint-new`. Order in the `-takes` clips: a0 b0 a1 b1 ..; sand walk: a0 b0 a1 b1 a2 b2 a3 b3 b4 a5 b5 a6 b6; sand run: a0 a1 b1 a2 b2 a3 b3 a4 a5 b5 a6.
+Clips: `steps-{sand,paving,slab}-{walk,run,sprint}-{old,new}`, `-takes` (each take by itself, 0.9 s apart), `steps-{sand,paving,slab}-walk-run-sprint-new`. Order in the `-takes` clips: a0 b0 a1 b1 ..; (sand: see below).
+
+**Sand again, and the snow** (cut, held back: `steps-sand`, `steps-snow`, `steps-deepsnow`; to be heard next):
+
+| set | takes | from |
+|---|---|---|
+| sand walk | 8+8 | somebody walking over dry sand in the desert (sneakers), its tone brought towards the boots of the run |
+| sand run | 7+7 | heavy mountain boots running through sand, close to the microphone; the recording calls the sand wet. Sole first, then the sand giving way, as recorded |
+| sand sprint | 6+6 | the dry desert walk again, other steps, cut short for the push and toned towards the boots: NOT a real sprint |
+| snow walk | 5+3 | mountain boots on snow |
+| snow run, sprint | 6+8, 5+5 | heavy boots running fast over half packed snow with some crust |
+| deep snow walk, sprint | 7+7, 6+6 | one person in deep snow; the sprint is other steps of that walk, cut short: NOT a real sprint |
+| deep snow run | 6+5 | another walker, the snow gives in one go; toned towards the deep walk |
+
+No sand is added behind the steps any more: what moves is in the recordings. Snow 5 dB and deep snow 4 dB quieter than the old ones, by the loudest twentieth of a second (as with paving and slabs). Clips: `steps-{sand,snow,deepsnow}-{walk,run,sprint}-{old,new,takes}`, `steps-{..}-walk-run-sprint-new`. Order in `-takes` a0 b0 a1 b1 .., without the numbers left out: sand walk a0 a3 b1 b5; snow walk a0 b1 b3, run a3 a5, sprint a5 b1; deep run a6 b5 b6.
 
 ### The held-back sets
 
