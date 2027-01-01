@@ -13,21 +13,21 @@ lin = lambda d: 10**(d/20); db = lambda x: 20*np.log10(np.maximum(x, 1e-9))
 # toe: (recording, from, to, dB under the step, when it begins): what the toe throws up as it leaves, out of a passage of somebody's feet in the same stuff; another bit of it for every step
 # also: further recordings, where one does not hold enough steps. like: (ground, gait, how much): the tone of the whole set is brought that far towards a set that has passed: the same boots on the same floor
 WAY = {
- 'stone': {'walk': [('fs_777673', [(2.5, 15.5), (18, 36), (42, 52), (97, 108)]), dict(gap=.40, L=.34, air=-7, low=-3, over=2.5, n=7, out='a1 a6 b2 b3 b4 b5', more='a7 a8 b8 b10 b11 b13', wait='a7 a8 b8 b10 b11 b13')],
+ 'stone': {'walk': [('fs_777673', [(2.5, 15.5), (18, 36), (42, 52), (97, 108)]), dict(gap=.40, L=.34, air=-7, low=-3, over=2.5, n=7, out='a1 a6 b2 b3 b4 b5', more='b11')],
            'run': [('fs_777673', [(61.2, 74)]), dict(gap=.25, L=.27, air=-5, low=-3, n=8, out='a4 a7 b0 b3 b6')],
            'sprint': [('fs_777673', [(80, 89.4)]), dict(gap=.22, L=.235, air=-3, low=-3, n=6, push=True, out='b4 b5')]},
  'boards': {'walk': [('jv_bootwood', [(2, 13.9), (13.9, 21.6), (24.6, 30.3)]), dict(gap=.38, L=.34, air=5, from_=900, low=-7, n=7, out='a4 a5')],
-            'run': [('fs_766213', [(.3, 3.3), (4.1, 9.8)]), dict(gap=.23, L=.27, air=0, low=-6, n=6, like=('boards', 'walk', .8), rest=-9, out='a1 b5')],
+            'run': [('fs_766213', [(.3, 3.3), (4.1, 9.8)]), dict(gap=.23, L=.27, air=0, low=-6, n=6, like=('boards', 'walk', .8), rest=-9, out='a1 b5 a2 b2 b4')],
             'sprint': [('fs_740296', [(.5, 3.5)]), dict(gap=.2, L=.235, air=3, low=-6, n=6, push=True, also=[('fs_641385', [(3.7, 7.5)])], like=('boards', 'walk', .7))]},
  'sand': {'walk': [('fs_403605', [(0, 9.9)]), dict(gap=.26, L=.33, air=-3, low=-7, over=3, n=7, like=('sand', 'run', .7), toe=('fs_403605', 35, 38.5, -15, .12), out='a4')],
           'run': [('fs_403605', [(27.9, 33.6)]), dict(gap=.22, L=.28, air=-3, low=-5, over=4, n=7, toe=('fs_403605', 35, 38.5, -12, .08), out='b0 b4 b6')],
           'sprint': [('fs_403605', [(20, 26.2)]), dict(gap=.22, L=.235, air=-2, low=-5, over=4, n=6, push=True, like=('sand', 'run', .7), toe=('fs_403605', 35, 38.5, -9, .05))]},
- 'paving': {'walk': [('fs_795517', [(10, 79)]), dict(gap=.38, L=.34, air=-8, low=-4, over=2.5, n=7, clean=True)],
+ 'paving': {'walk': [('fs_795517', [(10, 79)]), dict(gap=.38, L=.34, air=-8, low=-4, over=2.5, n=7, clean=True, out='a3 a6')],
             'run': [('fs_273117', [(.5, 25.5)]), dict(gap=.32, L=.27, air=-3, low=-4, over=2.5, n=7, clean=True)],
-            'sprint': [('fs_547276', [(28, 50), (68, 80)]), dict(gap=.2, L=.235, air=-3, low=-3, over=3, n=6, push=True, clean=True, like=('paving', 'run', .7))]},
- 'slab': {'walk': [('fs_205817', [(1, 40)]), dict(gap=.45, L=.36, air=-3, low=-5, over=2.5, n=7, clean=True)],
-          'run': [('fs_547276', [(8, 27)]), dict(gap=.2, L=.24, air=-4, low=-4, over=3, n=7, clean=True, like=('slab', 'walk', .8))],
-          'sprint': [('fs_547276', [(1, 8), (50, 68)]), dict(gap=.2, L=.235, air=-3, low=-4, over=3, n=6, push=True, clean=True, like=('slab', 'walk', .6))]}}
+            'sprint': [('fs_547276', [(28, 50), (68, 80)]), dict(gap=.2, L=.235, air=-3, low=-3, over=3, n=6, push=True, clean=True, like=('paving', 'run', .7), out='a3 b4 b5')]},
+ 'slab': {'walk': [('fs_205817', [(1, 40)]), dict(gap=.45, L=.36, air=-3, low=-5, over=2.5, n=7, clean=True, out='a0 a1 a3 b4')],
+          'run': [('fs_547276', [(8, 27)]), dict(gap=.2, L=.24, air=-4, low=-4, over=3, n=7, clean=True, like=('slab', 'walk', .8), out='b2 a5')],
+          'sprint': [('fs_547276', [(1, 8), (50, 68)]), dict(gap=.2, L=.235, air=-3, low=-4, over=3, n=6, push=True, clean=True, like=('slab', 'walk', .6), out='a3 b4')]}}
 # the loudest twentieth of a second, as the ear weighs it (../audit/measure.py), of each gait before the game's own level (js/sound.js: KIND). The same for every ground: the sets differ in KIND, not here
 LOUD = -22.
 SLEEVE = [('jv_clothes1', t) for t in (4.05, 7.85, 18.75, 23.2, 34.5)]+[('jv_clothes2', t) for t in (17.3, 21.85)]
