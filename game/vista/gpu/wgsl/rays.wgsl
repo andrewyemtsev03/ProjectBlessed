@@ -19,8 +19,12 @@ fn trace(o:vec3f,d:vec3f,tmax:f32,any:bool)->Hit{let iv=1./select(d,vec3f(1e-7),
 @bindU var pB:texture_3d<f32>;
 @bindU var pD:texture_3d<f32>;
 fn toward(c:vec4f,n:vec3f)->f32{let e=max(c.w,0.);if(e<1e-7){return 0.;}let q=c.xyz/e;let r=min(length(q),.95);if(r<1e-3){return e;}let h=sat(.5+.5*dot(q,n)/r);let a=(1.-r)/(1.+r);return e*(a+(1.-a)*(2.+2.*r)*pow(h,1.+2.*r));}/* light by direction from four numbers (Geomerics) */
+// The points stand near stone only (probes.js): in the open, two metres over the ground, there is none, and a blade held up there would be black. What he is and holds (his mark, hero-rim.js) asks the uppermost ones below instead. g: cell and place in it
+struct GridAt{b:vec3i,f:vec3f}
+fn gridBelow(c:GridAt)->GridAt{var r=c;for(var j=0;j<14&&r.b.y>=0;j++){for(var k=0;k<8;k++){if(textureLoad(pD,r.b+vec3i(k&1,(k>>1)&1,k>>2),0).w>0.){return r;}}r.b.y-=1;r.f.y=1.;}return c;}
 // irradiance over pi. The eight points around, those behind a wall left out
-fn bounce(P:vec3f,N:vec3f,V:vec3f)->vec4f{let w=P+(N*.35+V*.15)*F.uGridC;let g=(w-F.uGridO)/F.uGridC;let n=vec3i(F.uGridN.xyz);let b=clamp(vec3i(floor(g)),vec3i(0),n-2);let f=clamp(g-vec3f(b),vec3f(0.),vec3f(1.));var c=vec4f(0.);var W=1e-5;
+fn bounce(P:vec3f,N:vec3f,V:vec3f)->vec4f{return bounceAt(P,N,V,false);}
+fn bounceAt(P:vec3f,N:vec3f,V:vec3f,his:bool)->vec4f{let w=P+(N*.35+V*.15)*F.uGridC;let g=(w-F.uGridO)/F.uGridC;let n=vec3i(F.uGridN.xyz);var b=clamp(vec3i(floor(g)),vec3i(0),n-2);var f=clamp(g-vec3f(b),vec3f(0.),vec3f(1.));if(his){let q=gridBelow(GridAt(b,f));b=q.b;f=q.f;}var c=vec4f(0.);var W=1e-5;
  for(var k=0;k<8;k++){let o=vec3i(k&1,(k>>1)&1,k>>2);let q=b+o;let D=textureLoad(pD,q,0);if(D.w<=0.){continue;}let t=mix(1.-f,f,vec3f(o));let at=F.uGridO+vec3f(q)*F.uGridC;let d=P+N*.05-at;let r=length(d);let u=d/max(r,1e-3);
   let far=D.w+dot(D.xyz,u);let see=1.-smoothstep(far*1.05+.10,far*1.3+.35,r);let fw=dot(-u,N);var k2=t.x*t.y*t.z*max(see*see,.0015)*(.15+.85*sat(fw*.5+.6));k2=max(k2,1e-6);c+=vec4f(toward(textureLoad(pR,q,0),N),toward(textureLoad(pG,q,0),N),toward(textureLoad(pB,q,0),N),1.)*k2;W+=k2;}
  return vec4f(c.rgb/W,sat(c.a*50.));}

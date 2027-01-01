@@ -4,16 +4,18 @@
 @bindU var hz:texture_2d<f32>;
 @bind var hn:texture_2d<f32>;
 @bind var g2:texture_2d<f32>;
+@bind var g3:texture_2d<f32>;
 @bind var tPrev:texture_2d<f32>;
 @bind var oA:texture_storage_2d<rgba16float,write>;// near light, how open
 @bind var oS:texture_storage_2d<rgba16float,write>;// the room's light: brightness by direction
 @bind var oC:texture_storage_2d<rgba16float,write>;// and its colour
+fn isHis(px:vec2i)->bool{let m=vec2i(F.uRes)-1;for(var i=0;i<4;i++){if(textureLoad(g3,min(px*2+vec2i(i&1,i>>1),m),0).w>=5.5){return true;}}return false;}// he (8), or what he holds (6)
 fn sectors(a:f32,b:f32)->u32{let s=u32(sat(a)*32.);let n=u32(sat(b-a)*32.+.5);if(n==0u){return 0u;}return (0xffffffffu>>(32u-min(n,32u)))<<min(s,31u);}
 fn ac(x:f32)->f32{let a=abs(x);let r=(1.5707963-.1565827*a)*sqrt(max(1.-a,0.));return select(PI-r,r,x>=0.);}
 @compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let px=vec2i(id.xy);if(any(vec2f(px)>=F.uHalf)){return;}let z=textureLoad(hz,px,0).r;if(z>9e3){textureStore(oA,px,vec4f(0.,0.,0.,1.));textureStore(oS,px,vec4f(0.));textureStore(oC,px,vec4f(0.));return;}
  let uv=(vec2f(px)+.5)/F.uHalf;let P=viewZ(uv,z);let nw=octD(textureLoad(hn,px,0).xy);let N=normalize((F.uV*vec4f(nw,0.)).xyz);let V=normalize(-P);let W=(F.uIV*vec4f(P,1.)).xyz;
  // the room
- {let w=W+(nw*.35+normalize(F.uCam-W)*.12)*F.uGridC;let g=(w-F.uGridO)/F.uGridC;let n=vec3i(F.uGridN.xyz);let b=clamp(vec3i(floor(g)),vec3i(0),n-2);let f=clamp(g-vec3f(b),vec3f(0.),vec3f(1.));var r=vec4f(0.);var gg=vec4f(0.);var bb=vec4f(0.);var S=1e-6;
+ {let w=W+(nw*.35+normalize(F.uCam-W)*.12)*F.uGridC;let g=(w-F.uGridO)/F.uGridC;let n=vec3i(F.uGridN.xyz);var b=clamp(vec3i(floor(g)),vec3i(0),n-2);var f=clamp(g-vec3f(b),vec3f(0.),vec3f(1.));if(isHis(px)){let q=gridBelow(GridAt(b,f));b=q.b;f=q.f;}var r=vec4f(0.);var gg=vec4f(0.);var bb=vec4f(0.);var S=1e-6;
   for(var k=0;k<8;k++){let o=vec3i(k&1,(k>>1)&1,k>>2);let q=b+o;let D=textureLoad(pD,q,0);if(D.w<=0.){continue;}let t=mix(1.-f,f,vec3f(o));let d=W+nw*.05-(F.uGridO+vec3f(q)*F.uGridC);let l=length(d);let u=d/max(l,1e-3);let far=D.w+dot(D.xyz,u);let see=1.-smoothstep(far*1.05+.10,far*1.3+.35,l);
    let k2=max(t.x*t.y*t.z*max(see*see,.0015)*(.15+.85*sat(-dot(u,nw)*.5+.6)),1e-6);r+=textureLoad(pR,q,0)*k2;gg+=textureLoad(pG,q,0)*k2;bb+=textureLoad(pB,q,0)*k2;S+=k2;}
   let sh=(r*.2126+gg*.7152+bb*.0722)/S;textureStore(oS,px,sh);textureStore(oC,px,vec4f(vec3f(r.w,gg.w,bb.w)/S/max(sh.w,1e-6),1.));}
