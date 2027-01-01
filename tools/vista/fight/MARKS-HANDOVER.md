@@ -20,3 +20,10 @@
 
 ## The Door's warnings, 31 December, evening (Agent 153)
 They break the real bricks of the glassworks: `gpu/wgsl/door-floor.wgsl`, `SIGN` in `gpu/foes/door-fx.js`. A brick belongs to a place when its middle lies inside the rule's shape, so the edge is as crooked as the paving and at most half a brick off. Holes and tilted bricks lie in the G-buffer, so the lamps light them. Inside, cracks run the way the blow goes, one manner for each move (the numbers in `SIGN`). Glass keeps its cold light, now in splinters. After the blow the fire goes out at once and the bricks settle in under half a second. This replaces what is said above about THRESHOLD's rim and closing ring. The rules were not touched. The shared marks (`ground-mark.wgsl`) are not used here: they know one lane or sector at a time, the Door has up to 24 shapes at once.
+
+## The marks of the great beasts, 1 January (Agent 153)
+The Tyrant's and the Club-tail's marks have no glowing outline any more: the ground itself breaks. `gpu/wgsl/crust.wgsl` (`slabAt`) cuts it into plates, `ground-mark.wgsl` presses them down, tilts them and opens the cracks as the blow comes near. In water the same net is foam over stirred sand.
+- Fair: the edge reaches past the rule's edge by `OUT` (2 cm) and at most `JAG` (18 cm) more, never short of it; the ring of a stamp by at most 9 cm.
+- `js/fight-great.js`, `signs()`: a beast only tells `mark()` what is its own. Before, one asleep within 34 m wiped out the mark of the one that was striking, one picture in eight.
+- Measure: `node tools/vista/look/marks.mjs <out> tyrant|clubtail|ctyrant|cclubtail|lady|wheel|pack --fair 1 --pics 1` (`OVERLAY=` for older files, `--time`, `--bare 1`, `--late 1`, `--cost 1`). Proven against the old marks for every move on the shore by day and night, and in the Court.
+- The Lady and the Wheels have their old marks: the same look was tried on them (commit 64cc04df) and put back, because it was not proven for all of theirs. Her spin marked more safe ground at .1 s, the large Wheel lost contrast just before it comes, her gaze, tears and panes cannot be measured with marks.mjs yet.
