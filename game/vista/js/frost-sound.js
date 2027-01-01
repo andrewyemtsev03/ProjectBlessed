@@ -8,8 +8,7 @@
 //   frost.clear()   the fight begins anew: all of it stops, nobody is frozen      frost.dispose()   gone for good      frost.n: how often each sound was started, frost.live: voices now
 // Loudness does not add up. What comes within one frame is gathered into one event: one main sound, larger (not louder) for three or more, and a few light pieces to its sides. What follows within a few tenths steps back (heat).
 // Files: snd/frost/, made by tools/vista/sound/frost/. Loudness is settled there.
-import {held} from './unheard.js';
-const SET={draw:2,rush:2,breath:held('still-heart')?0:3/* his own, a man's, pressed out under the frost (tools/vista/sound/real/) */,freeze:4,shatter:4,many:2,shard:4,thaw:3},FAR=12,BREAKS=.06/* so long the crack runs through him before he flies apart (fight-dead.js: ICE) */,R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const SET={draw:2,rush:2,breath:3/* his own, a man's, pressed out under the frost (tools/vista/sound/real/) */,freeze:4,shatter:4,many:2,shard:4,thaw:3},FAR=12,BREAKS=.06/* so long the crack runs through him before he flies apart (fight-dead.js: ICE) */,R=Math.random,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 let files=null;/* read and decoded once for a page, before there is a context: a decoded sound plays in any */
 const load=()=>files??=(async()=>{const c=new OfflineAudioContext(1,1,44100),o={};await Promise.all(Object.entries(SET).flatMap(([k,n])=>Array.from({length:n},async(_,i)=>{try{const r=await fetch(new URL(`../snd/frost/${k}${i}.wav`,import.meta.url));if(!r.ok)throw Error(r.status);o[k+i]=await c.decodeAudioData(await r.arrayBuffer())}catch(e){console.warn(`frost-sound: ${k}${i}: ${e.message}`)}})));return o})();
 export class FrostSound{
@@ -17,7 +16,7 @@ export class FrostSound{
  get live(){return this.voices.size}
  draws(at){if(!this.gone)this.drawn=this.play('draw',at,{w:.05,vary:.02})}
  hush(){const v=this.drawn,T=this.snd.c?.currentTime??0;this.drawn=null;if(v&&this.voices.has(v)){v.G.gain.setTargetAtTime(0,T,.012);try{v.s.stop(T+.08)}catch{}}}
- cast(at){this.drawn=null;if(!this.gone){if(!held('still-heart'))this.play('breath',at,{w:.05,vary:.03});this.play('rush',at,{w:.12})}}
+ cast(at){this.drawn=null;if(!this.gone){this.play('breath',at,{w:.05,vary:.03});this.play('rush',at,{w:.12})}}
  freeze(e){if(this.gone||this.frozen.has(e.id))return;this.frozen.add(e.id);this.tell('freeze',e)}
  shatter(e){if(!this.gone&&this.frozen.delete(e.id))this.tell('shatter',e)}
  thaw(e){if(!this.gone&&this.frozen.delete(e.id))this.tell('thaw',e)}
