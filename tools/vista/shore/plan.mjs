@@ -46,6 +46,16 @@ export const FALL={at:[33,-43.3],turn:-24,top:5.6,half:5.6,lip:[-.45,2.1]};
 export const SPRING={at:[-57.9,-44.15],turn:-30,level:1.60,deep:.46,pool:[[0,.8,4.1],[0,3.6,3.6],[.1,6.3,3.0]],runs:[[-1.4,6.9,1.5],[-4.3,7.5,.85],[-7.1,7.2,.75],[-9.8,5.6,.7]],lip:[.05,2.2],fill:.36,back:8.4};
 export const glade=([e,u])=>{const a=SPRING.turn*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[SPRING.at[0]+e*c+u*s,SPRING.at[1]-e*s+u*c]};
 export const HILL=[[0,-9.5,4.6,7.5,7],[7.4,-5.6,2.4,7.3,5.2],[-8.5,-8.5,3.6,7.4,8],[-16.5,-6.6,4,6.4,9],/* and a low one between the glade and the lair */[13.4,8.0,2.2,4.5,4.6]];
+/* THE FLOODED STAIR behind the arrival cove, the western one of the two ways up from below (design/world/README.md: the Carvers' Deep; its last room is the Tide Stair). The carvers have cut a passage into the foot of the hill, its floor lies under the sea. What the highest tides leave there stands still and clear behind a sill of rock, and out of it a flight of steps climbs along the wall to the cove, straight toward the gate of their temple, ninety-six metres off.
+   All of it is given from the middle of the passage's mouth: [metres to the right of whoever looks at it, metres out of it toward him, ..]; stair() says where that is on the shore. at, turn: that middle, and which way the mouth looks (degrees, 0 the sea)
+   level, deep: how high the water stands over the sea and how deep it is at most, no deeper than he can wade. width, height, long: the passage in the clear, from its floor, as it was sculpted. free: so many metres on into the hill, three to each side, stand no trunk and no sculpt: there the dungeon begins. shut: what closes it until then (things.mjs)
+   pool: rounds of it, how far each reaches     sill: the bar of rock between it and the sea, half its width, how high     flight: the steps, from where to where along the wall, from the wall outward, and how high their head lies     table: the bare rock at their head, how far it is flat and how far it takes to come down     hill: how high the ground lies over the passage */
+export const TIDE={at:[-105.2,-1.4],turn:6.5,level:.16,deep:.50,width:3.6,height:3.4,long:4.4,free:12,shut:['tide_lintel','tide_fall'],
+ pool:[[-2.3,1.5,1.7],[1.5,1.9,1.9],[-.4,2.3,2.5],[-.9,4.3,2.1],[1.6,4.9,2.2],[4.2,6.0,1.5],[6.1,6.1,.9]],sill:[[-5.3,1.4,1.2,.46],[-4.7,4.2,1.1,.34],[-2.4,7.5,1.1,.30],[.2,8.4,1.1,.30],[3.0,8.6,1.3,.46],[6.2,8.2,1.5,.72]],
+ flight:{from:2.9,to:8.9,side:[-1,4.5],top:1.21},table:[9.9,1.9,1.8,4.8],hill:4.6};
+/* its water, as POOLS below: the middle from which it fills, how far it may run, how deep, how high, out of which rock, and how many cells round it no wave of the sea shall reach */TIDE.still=[-104.54,1.75,8.8,.50,.16,'tide_flight',8];
+export const stair=([a,n])=>{const t=TIDE.turn*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return[TIDE.at[0]+a*c+n*s,TIDE.at[1]-a*s+n*c]};
+/* where one walks there: the passage, the pool, the steps, the rock at their head */WAYS.tide=[[0,-4,1.9],[0,-.6,1.9],[-.3,2.1,2.6],[1.4,4.7,2.0],[4.6,6.1,2.2],[4.9,1.9,2.4],[8.4,1.8,2.6],[11.4,2.2,3]].map(([a,n,r])=>[...stair([a,n]),r]);
 // the sandbar in the sea before it: its middle, half its length and width, how far it is turned, how high its back is
 export const BAR={at:[49.5,21.8],half:[5.4,3.1],turn:-.10,y:.42};
 
@@ -126,7 +136,7 @@ export const NESTS=[[57.4,-19.6,2.2,7],[41.05,-18.5,1.45,5],[46.3,-25.6,1.55,5],
 // the fallen giant at the back of the lair: from its roots to its crown, how thick
 export const TREE={from:[-38.9,-44.65],to:[-24.2,-47.05],thick:1.5};
 // tide pools in the rock of the headland: x, z, half the width, how deep, height of the water; and the name of the sculpt in whose hollow it lies (things.mjs), then lay.mjs fills that up to its height
-export const POOLS=[[76.4,7.62,3.4,.35,.66,'tide_rock'],[79.12,10.0,1.4,.35,.66,'tide_rock'],[81.05,8.35,1.2,.07,.66,'tide_rock'],[83.95,6.9,1.1,.25,.72,'tide_shelf'],[85.8,14.2,1.1,.25,.50,'surf_shelf']];
+export const POOLS=[[76.4,7.62,3.4,.35,.66,'tide_rock'],[79.12,10.0,1.4,.35,.66,'tide_rock'],[81.05,8.35,1.2,.07,.66,'tide_rock'],[83.95,6.9,1.1,.25,.72,'tide_shelf'],[85.8,14.2,1.1,.25,.50,'surf_shelf'],/* and two in the sill of the flooded stair */[-104.36,8.22,2.2,.25,.44,'tide_sill'],[-101.57,9.08,1.0,.25,.44,'tide_sill']];
 
 export const AREAS=[
  {id:'cove',name:'Arrival cove',at:[-84,-4.6],text:'the hero wakes here'},
@@ -140,4 +150,4 @@ export const AREAS=[
  {id:'cave',name:'Sea cave',at:[98,-17.4],text:'open to the bay'}];
 
 /* WHAT IS HEARD WHERE (js/shore-heard.js): x, z, how far round it, strung together. The river; the edge of the jungle, that is behind it all of it but the open place of the nests; the inside of the cave, from its mouth on; the rocks round the tide pools, where the sea slaps */
-export const HEARD={river:RIVER.map(q=>q.slice(0,3)),jungle:JUNGLE.filter(q=>q[0]<66),open:WAYS.nests,cave:WAYS.cave.slice(1),rocks:[[72.6,8.8,2.1],[78.2,7.8,3],[83,8.6,1.9],[81.8,12.2,1.6],[76.4,12.4,1.7]]};
+export const HEARD={river:RIVER.map(q=>q.slice(0,3)),jungle:JUNGLE.filter(q=>q[0]<66),open:WAYS.nests,cave:WAYS.cave.slice(1),rocks:[/* and the sill of the flooded stair */[-103.6,6.2,3.6],[72.6,8.8,2.1],[78.2,7.8,3],[83,8.6,1.9],[81.8,12.2,1.6],[76.4,12.4,1.7]]};
