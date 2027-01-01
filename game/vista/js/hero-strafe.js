@@ -10,7 +10,7 @@ const V=()=>new THREE.Vector3(),Qn=()=>new THREE.Quaternion(),cl=(x,a=0,b=1)=>Ma
 export const STRAFE={
  /* so much of the way to where he goes his hips turn, [slow, running], and how far at most */hips:[.42,.62],most:[.70,1.10],
  /* from here on he runs backward, and below this forward again: radians off where he faces */behind:[1.9,1.6],
- /* how fast his hips come round, and how fast the stride changes over: how eagerly (a second), radians a second at most */comes:[13,13],goes:[22,17],sway:20,heavy:.62,
+ /* how fast his hips come round, and how fast the stride changes over: how eagerly (a second), radians a second at most */comes:[13,13],goes:[22,17],sway:20,heavy:.62,/* held back by a wall: from how much on (a part of his speed), how soon his stride follows what is left of it, how soon that is over (a second), and below what he only stands, metres a second */held:{from:.12,soon:10,lets:6,stands:[.3,.8]},
  /* his chest: running forward it hangs over his knees; to the side and backward he stands up out of that and leans into where he goes. Radians */up:[.10,.36],side:.15,
  /* how soon */leans:9};
 export class Strafe{
@@ -21,6 +21,11 @@ export class Strafe{
  // is anything of it to be seen
  get live(){return this.w>.002||Math.abs(this.o)>.002}
  clear(){this.yaw=null;this.dx=this.dz=this.o=this.w=this.phi=this.lx=this.lz=0;this.back=false;this.nodes=[]}
+ // what the rules move him by is the truth, but along a wall or a ledge it leaps about from picture to picture, and where he is stuck it points every way in turn. Held back like that (D.asks: how fast he would go) his stride goes by what comes of it: steps along the wall, or he stands. As soon as he is free it is the truth again. Not in a throw or a roll; those have legs of their own
+ evens(dt,D){const h=this.h,a=h.act,v=h.v;if(!D?.asks||!h.on||a&&!a.only&&!h.walkSword){this.held=0;return}const q=D.asks,e=Math.hypot(v.x-q[0],v.z-q[1])/Math.max(1,Math.hypot(...q)),N=this.N.held;if(!this.held){this.vx=v.x;this.vz=v.z;this.owed=0}
+  this.held=Math.max(e,(this.held||0)*Math.exp(-dt*N.lets));if(this.held<N.from){this.held=0;return}const k=1-Math.exp(-dt*N.soon);this.vx+=(v.x-this.vx)*k;this.vz+=(v.z-this.vz)*k;const l=Math.hypot(this.vx,this.vz),m=ss(N.stands[0],N.stands[1],l);this.ex=l>1e-4?this.vx/l:0;this.ez=l>1e-4?this.vz/l:0;v.x=this.vx*m;v.z=this.vz*m}
+ // the ground he has really won since, to and fro taken together
+ goes_(x,z){const l=this.owed+x*this.ex+z*this.ez;this.owed=Math.max(-.12,Math.min(0,l));return Math.max(0,l)}
  // once a step: where he goes, against where he faces. Gives back how long his stride is
  turns(dt,want,stride,warp,jump){const h=this.h,N=this.N,face=h.yaw;if(jump||this.yaw===null){this.clear();this.yaw=face}const goes=want>.3;/* the way he goes, a little smoothed: along a rock it flickers from picture to picture; and turned right about his stride grows short and long again the other way */if(goes){const l=1/Math.hypot(h.v.x,h.v.z),x=h.v.x*l,z=h.v.z*l,e=h.go<.05||!this.goes&&!this.dx&&!this.dz?1:1-Math.exp(-dt*N.sway);this.dx+=(x-this.dx)*e;this.dz+=(z-this.dz)*e}const to=goes&&this.dx**2+this.dz**2>.01?Math.atan2(this.dx,this.dz):this.to??face,th=turn(to-face),m=this.tier=cl((want-1.4)/3.2),heavy=h.both||h.giant_?N.heavy:1;this.to=to;this.goes=goes;
   const a=Math.abs(th),says=goes&&h.strafes?h.strafes(th,{back:this.back?-1:1}):null;/* whether that is forward or backward the one place says (hero-faces.js: legs); under a blow, and where there is no cursor, the same borders are here */if(!goes)this.back=false;else if(says)this.back=says.back<0;else if(a>N.behind[0])this.back=true;else if(a<N.behind[1])this.back=false;
