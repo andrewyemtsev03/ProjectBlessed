@@ -493,6 +493,10 @@ Clips `watch3-ropemen-*`, and `watch3-both-kinds-together-*`. The five new sourc
 
 **To choose from** (2027-01-02, nobody has heard them): 67 uncut passages in eleven folders, `king-breath`, `king-cough`, `king-block-drag`, `king-rope-air`, `king-block-strikes`, `king-slab`, `king-fists-and-chest`, `king-steps`, `king-rope-breaks`, `king-roar`, `king-fall`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). `barn-hog` has six more (10-15): short squeals, lighter hooves, pigs in straw; 01-09 are as they were. Questions: is the gorilla of `king-roar` 01 enough, slowed; does anything in `king-rope-air` sing.
 
+### The Bough apes
+
+**To choose from** (2027-01-02, nobody has heard them): 58 uncut passages in eight folders, `ape-hoot`, `ape-cough`, `ape-palms`, `ape-climb`, `ape-leaves`, `ape-stone`, `ape-air`, `ape-lands`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Questions: are the baboons of `ape-hoot` 01-05 right for a lean ape of 1.6 m, or only dogs; does any of them laugh or sing; are 06 and 07 an animal or a person; is `ape-cough` 01-04 deep enough; may the board of `ape-air` 01 go to the apes, or do the twin blades need it.
+
 ### The held-back sets
 
 The `things-*` clips, by their numbers; what is not named is kept:

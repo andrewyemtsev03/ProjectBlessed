@@ -1849,3 +1849,149 @@ Failed already, not here again: twin-pass 01-16 were offered before
 | `02-flat-board-2-flat-side.wav` | the same board with its flat side forward, eleven passes | all of it, 19 s | [Whoosh - 30x15x1000mm stick - Multitake ST 2 Flat-side swing](https://freesound.org/s/855752/), Sadiquecat | `fs_855752` |
 | `03-flat-board-3-edge.wav` | the same board edge forward, eleven passes, darker and shorter | all of it, 14 s | [Whoosh - 30x15x1000mm stick - Multitake ST 3 Slicing side swings](https://freesound.org/s/855753/), Sadiquecat | `fs_855753` |
 | `04-sword-whooshes.wav` | a film library: nine other passes of a sword, real steel, but light | all of it, 23 s | [R26-28-Sword Whooshes.flac](https://archive.org/details/Red_Library_Weapons_Swords), USC School of Cinematic Arts / Sunset Editorial | `jv_sword28` |
+
+## ape-hoot
+
+The Bough apes, a lean ape of 1.6 m: THE WARNING, one hoot as its arms go up
+
+Heard as: borrowed: the breath of a big creature  
+Wanted: one short rough hoot of a real ape that rises and breaks off, .3 to .5 s, six of them at different heights; never a laugh, never a note one could sing  
+Failed already, not here again: chimpanzee chatter and screams as a whole (harmonic, like a toy or a party), gibbons and siamangs (they sing), four recordings of people who play apes
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-baboons-rising-1.wav` | FIRST CHOICE, with the next four, as one family, all from one troop: two calls, .17 and .27 s; the second rises from 435 to 550 Hz and breaks off | 14.4 to 16 s, 1 s | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_baboons` |
+| `02-baboons-rising-2.wav` | one call by itself, rises from 325 to 490 Hz in .25 s, breath in it: the best single one | 15.9 to 17 s, 1 s | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_baboons` |
+| `03-baboons-rising-3.wav` | longer and slower, rises the whole way, a little further off | 16.7 to 17 s, 1 s | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_baboons` |
+| `04-baboons-rising-4.wav` | rough, climbs from 230 to 530 Hz and drops at the end | 19.55 to 20 s, 1 s | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_baboons` |
+| `05-baboons-rising-5.wav` | two rough barks that climb, the angriest | 26.4 to 28 s, 1 s | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_baboons` |
+| `06-a-monkey-close-1.wav` | two short hoots, very close and clean, the first turns up at its end. Its page says a real monkey; it is so clean that I am not sure: does it sound like a person? | 0.4 to 2 s, 2 s | [Monkey hooting as he chews up a child's juicebox](https://freesound.org/s/888147/), wgwgsa | `fs_888147` |
+| `07-a-monkey-close-2.wav` | one more from the same file | 9 to 10 s, 1 s | [Monkey hooting as he chews up a child's juicebox](https://freesound.org/s/888147/), wgwgsa | `fs_888147` |
+| `08-chimpanzee-hoo.wav` | a real chimpanzee, one soft "hoo" of .17 s that rises from 320 to 380 Hz: nearly a pure note, so the risk of music | 26.4 to 27 s, 1 s | [ANMLPrim_Chimpanzee Chatter_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_chimpchat` |
+| `09-chimpanzee-draws-breath.wav` | a real chimpanzee draws breath between two screams, rough, .3 s | 1.3 to 2 s, 0 s | [ANMLPrim_Chimpanzee whimper and scream_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_chimpwhim` |
+
+## ape-cough
+
+The Bough apes, a lean ape of 1.6 m: the low cough, and the short hurt bark
+
+Heard as: borrowed: a huge animal's grunt, played almost twice as fast  
+Wanted: a low cough of an ape from deep in the chest, .2 to .3 s, eight; and a short hurt bark, four  
+Failed already, not here again: the gorilla belongs to the Quarry King; howler monkeys are a long roar behind insects
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-baboons-low-1.wav` | FIRST CHOICE for the cough, with the next three: two low grunts, all below 600 Hz, nothing above them | 0 to 1 s, 1 s | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_baboons` |
+| `02-baboons-low-2.wav` | two low grunts, the second with a catch at the front | 5.85 to 7 s, 1 s | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_baboons` |
+| `03-baboons-low-3.wav` | one low grunt by itself | 27.55 to 28 s, 1 s | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_baboons` |
+| `04-baboons-low-4.wav` | three short ones, one after the other, each another; to be used singly | 30.9 to 32 s, 1 s | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_baboons` |
+| `05-baboons-low-many.wav` | the same troop, low talk with a few higher voices over it | 3 to 5 s, 2 s | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_baboons` |
+| `06-baboons-bark-1.wav` | FIRST CHOICE for the hurt bark: two rough barks | 8.35 to 10 s, 1 s | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_baboons` |
+| `07-baboons-bark-2.wav` | two more, sharper | 22.5 to 24 s, 1 s | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_baboons` |
+| `08-chimpanzee-low.wav` | a real chimpanzee, one low rough sound after a scream | 3.05 to 4 s, 0 s | [ANMLPrim_Chimpanzee Loud screams_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_chimploud` |
+| `09-howler-monkeys-single.wav` | howler monkeys, single hoarse grunts, far off in a loud forest: only to compare | 26.5 to 33 s, 6 s | [Howler Monkeys.wav](https://freesound.org/s/332723/), sethlind | `fs_332723` |
+
+## ape-palms
+
+The Bough apes, a lean ape of 1.6 m: open palms slapped on the ground, and the palms as it walks and runs on its knuckles
+
+Heard as: borrowed: a stone slab being stepped on  
+Wanted: open palms on packed earth and on stone, hard, twelve; lighter for walking  
+Failed already, not here again: clean hand claps as the whole blow (`film-slaps`): no ground under them
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-palm-on-a-bag-on-the-floor.wav` | FIRST CHOICE for the earth: a flat hand slaps a heavy bag that lies on the floor, hard, thirteen times; its room comes off | all of it, 30 s | [Slapping Ground Pad/Punching Bag](https://freesound.org/s/334229/), oscaraudiogeek | `fs_334229` |
+| `02-hands-on-a-concrete-wall.wav` | FIRST CHOICE for the stone: palms and fists on a concrete wall, some fifteen single blows, light and hard | 0 to 36 s, 36 s | [Hand thumps on wall](https://freesound.org/s/862895/), lreeve | `fs_862895` |
+| `03-palm-lightly.wav` | FIRST CHOICE for walking: the palm of a hand set down a little harder than a pat, many, each another | all of it, 32 s | [Soft Hand Impacts](https://freesound.org/s/802602/), JelloApocalypse | `fs_802602` |
+| `04-hand-slaps.wav` | eight slaps of a hand, deep and dry | all of it, 21 s | [hand slaps.aif](https://freesound.org/s/125406/), jasonLON | `fs_125406` |
+| `05-clay-slapped.wav` | soft clay slapped, fourteen: for wet earth; a few have a small note at 520 Hz | all of it, 12 s | [LIQImpt_clay soft slaps_Funky Audio_FASS.wav](https://freesound.org/s/696020/), Funky_Audio | `fs_696020` |
+| `06-film-slaps.wav` | a film library: bare slaps, only skin: a thin front over one of the others | 0 to 16 s, 16 s | [HMNSkin-Blue Snowball Microphone, CU_Claps, Slaps, Multiple_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Human), Nicholas A. Judy | `jv_dcslaps` |
+| `07-bare-feet-padding.wav` | bare feet on a floor, for the soles | all of it, 6 s | [Bare feet padding.wav](https://freesound.org/s/245937/), sophiehall3535 | `fs_245937` |
+
+## ape-climb
+
+The Bough apes, a lean ape of 1.6 m: hands and soles on rough bark, one after the other
+
+Heard as: borrowed: a club dragged  
+Wanted: fingers and soles on rough bark, quick, hand after hand  
+Failed already, not here again: two other recordings of stroked bark, drowned in the noise of their places
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-fingers-on-bark-quick.wav` | FIRST CHOICE: fingers over a piece of bark, some forty single strokes, clean, silence between. Recorded through the bark itself, so a little dull and close | 39.5 to 64 s, 24 s | [VEGETree_ Fingers Scratching, Tree bark, Various Speeds, Recording 2,  Zoom F3, Contact Mic, Mono, 48Khs, 32 Bit_JW Audio](https://freesound.org/s/811809/), JW_Audio | `fs_811809` |
+| `02-fingers-on-bark-rough.wav` | the same hand, slower and rougher, with catches | 5 to 17 s, 12 s | [VEGETree_ Fingers Scratching, Tree bark, Various Speeds, Recording 2,  Zoom F3, Contact Mic, Mono, 48Khs, 32 Bit_JW Audio](https://freesound.org/s/811809/), JW_Audio | `fs_811809` |
+| `03-dog-climbs-a-tree.wav` | a big dog runs at a tree and claws its way up two metres: a real animal on a real trunk; quiet, birds behind it. FIRST CHOICE to learn the rhythm from | all of it, 6 s | [Dog Climbing Clawing Up a Tree](https://freesound.org/s/827322/), qubodup | `fs_827322` |
+| `04-bark-tapped.wav` | bark tapped and scraped, short | 16.9 to 21 s, 4 s | [261111-120410_TextureTreeBark_Mitzi](https://freesound.org/s/880562/), anamitzi_garcia | `fs_880562` |
+| `05-dead-bark-cracks.wav` | bark of a dead tree broken off, dry single cracks: what crumbles away under the hands | 20 to 48 s, 28 s | [dead tree bark cracking](https://freesound.org/s/674323/), Benoît.Déchaut | `fs_674323` |
+| `06-scuttling-over-bark.wav` | somebody scuttles over bark on the ground | 0 to 8 s, 8 s | [Scuttling on the Dirt](https://freesound.org/s/874462/), FairhavenCollection | `fs_874462` |
+
+## ape-leaves
+
+The Bough apes, a lean ape of 1.6 m: a trunk shaken, dry leaves rain down: the only sign before the drop
+
+Heard as: borrowed: the same dragged club, played very fast  
+Wanted: the trunk of a tree fern shaken once or twice, its dry leaves knock and fall, .9 s  
+Failed already, not here again: a quince tree and two bushes shaken in wind: one even hiss; a palm shaken together with a sheet of paper
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-cut-branches-struck.wav` | FIRST CHOICE for the shake: cut branches struck and wiggled in a field, single jolts, leaves and wood together | all of it, 11 s | [Shaking, wiggling tree/bush branches 005](https://freesound.org/s/733731/), Simonus18 | `fs_733731` |
+| `02-branches-struck-with-a-stick.wav` | one jolt through leafy branches, and how they come to rest | all of it, 3 s | [shaking a tree with a stick](https://freesound.org/s/840568/), Imp_sounds | `fs_840568` |
+| `03-small-leaves-fall.wav` | FIRST CHOICE for the fall: small dry leaves that fall, single ticks, thin and thick | 0 to 40 s, 40 s | [falling small leaves](https://freesound.org/s/192528/), Yuval | `fs_192528` |
+| `04-dry-leaves-single.wav` | dry leaves handled, larger ones, single | 1 to 20 s, 19 s | [Dry leaves rustle and break](https://freesound.org/s/862894/), lreeve | `fs_862894` |
+| `05-leaves-crushed.wav` | dry leaves crushed, close and clean | 5 to 18 s, 13 s | [R22-38-Crush Leaves and Twigs.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_crushleaves` |
+| `06-quince-tree-shaken.wav` | a small quince tree shaken by its trunk, without a pause: a thick rustle | 0 to 10 s, 10 s | [plant - quince tree - shaking a small quince tree 01.wav](https://freesound.org/s/399246/), Anthousai | `fs_399246` |
+
+## ape-stone
+
+The Bough apes, a lean ape of 1.6 m: the thrown stone, as big as a head, and both fists into the ground
+
+Heard as: borrowed: a club into earth  
+Wanted: a stone into earth, on stone, and into a body; two fists of a light animal into earth  
+Failed already, not here again: a stone dropped in a cave or a hall (long ring)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-rock-into-dirt.wav` | FIRST CHOICE for earth: one rock into dirt, then the crumbs | all of it, 2 s | [Single Rock hit Dirt.wav](https://freesound.org/s/319222/), worthahep88 | `fs_319222` |
+| `02-rock-into-earth-2.wav` | another from the same hand | all of it, 2 s | [Single Rock hit dirt 2.wav](https://freesound.org/s/319229/), worthahep88 | `fs_319229` |
+| `03-brick-on-soil.wav` | a brick dropped on soil, twice, it topples after | all of it, 4 s | [Brick on soil.wav](https://freesound.org/s/325268/), deleted_user_2104797 | `fs_325268` |
+| `04-stone-dropped-nine-times.wav` | FIRST CHOICE for stone on stone: a stone dropped nine times; the King has these as well, so here only the light ones | all of it, 27 s | [Stone dropping to ground_northern87](https://freesound.org/s/369981/), northern87 | `fs_369981` |
+| `05-rock-falls-and-rolls.wav` | a rock falls and rolls on, twelve times, no room | 0 to 20 s, 20 s | [Falling rock](https://bigsoundbank.com/fall-of-stone-s1022.html), Joseph Sardin | `bsb_1022` |
+| `06-stone-into-him.wav` | FIRST CHOICE for the body: the pole on a cushion the Rope men's stone was made from, so a stone in him is the same kind of blow | all of it, 8 s | [Cushion Impacts.wav](https://freesound.org/s/593948/), mincedbeats | `fs_593948` |
+| `07-fists.wav` | FIRST CHOICE for the two fists: blows of a fist, sixteen, each by itself; two laid a few hundredths apart over a palm on the bag | all of it, 11 s | [Hits & Fight - Punching](https://freesound.org/s/753427/), Vrymaa | `fs_753427` |
+
+## ape-air
+
+The Bough apes, a lean ape of 1.6 m: long arms come down, the stone leaves the hand, the drop
+
+Heard as: borrowed: a club through the air  
+Wanted: long thin arms with hair on them through the air, short; the same with leaves for the drop  
+Failed already, not here again: blades and canes (they whistle)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-board-edge-forward.wav` | FIRST CHOICE: a flat board swung edge forward, eleven dark short passes, each another; offered for the twin blades as well, whoever does not get them leaves them to the other | all of it, 14 s | [Whoosh - 30x15x1000mm stick - Multitake ST 3 Slicing side swings](https://freesound.org/s/855753/), Sadiquecat | `fs_855753` |
+| `02-board-flat-side.wav` | the same board, flat side forward, broader: for the drop | all of it, 19 s | [Whoosh - 30x15x1000mm stick - Multitake ST 2 Flat-side swing](https://freesound.org/s/855752/), Sadiquecat | `fs_855752` |
+| `03-rope-six-passes.wav` | a rope, six light passes: for the throw | all of it, 5 s | [Whooshes](https://freesound.org/s/875462/), IENBA | `fs_875462` |
+| `04-leaves-the-trunk.wav` | a dog pushes off from a tree: three short scratches, then nothing until it lands | 0 to 1 s, 1 s | [Dog Jumps Off Tree On Grass](https://freesound.org/s/827435/), qubodup | `fs_827435` |
+
+## ape-lands
+
+The Bough apes, a lean ape of 1.6 m: drops five metres onto hands and feet; and one falls dead
+
+Heard as: borrowed: the body of the Gallows Runner  
+Wanted: a light animal that lands on hands, then feet; a light body that falls and lies still  
+Failed already, not here again: bags thrown down (buckles), heavy falls (they belong to the Haulers and the King)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dog-jumps-out-of-a-tree.wav` | FIRST CHOICE for the landing: a big dog jumps out of a tree onto grass: forepaws, a quarter of a second later hind paws. Just what the ape does | all of it, 1 s | [Dog Jumps Off Tree On Grass](https://freesound.org/s/827435/), qubodup | `fs_827435` |
+| `02-dog-jumps-onto-grass.wav` | the same dog, lower | all of it, 1 s | [Dog Jumps Onto Grass](https://freesound.org/s/827436/), qubodup | `fs_827436` |
+| `03-jump-on-a-dirt-road.wav` | one jump on earth, very clean: the weight under it | all of it, 2 s | [Jumping on a dirt road  #2](https://bigsoundbank.com/jumping-on-dirt-road-2-s1838.html), Joseph Sardin | `bsb_1838` |
+| `04-jump-on-grass-1.wav` | one jump on grass | all of it, 1 s | [Jumping on Grass  #1](https://bigsoundbank.com/jumping-on-grass-1-s1839.html), Joseph Sardin | `bsb_1839` |
+| `05-jump-on-grass-2.wav` | another | all of it, 1 s | [Jumping on grass  #2](https://bigsoundbank.com/jumping-on-grass-2-s1840.html), Joseph Sardin | `bsb_1840` |
+| `06-jump-on-concrete.wav` | one jump on concrete, for the stone of the Carved Road | all of it, 2 s | [Jumping on concrete  #1](https://bigsoundbank.com/jumping-on-concrete-1-s1835.html), Joseph Sardin | `bsb_1835` |
+| `07-landings-on-grass.wav` | five landings on grass, two with the feet apart | all of it, 7 s | [land_grass.wav](https://freesound.org/s/880997/), Mihacappy | `fs_880997` |
+| `08-landings-on-grass-dry.wav` | some two dozen landings on grass, dry and short, each with the step before it | all of it, 54 s | [LANDING ON GRASS.wav](https://freesound.org/s/545679/), Bandslam33 | `fs_545679` |
+| `09-falls-on-earth.wav` | FIRST CHOICE for the dead one: a body falls on earth; it is heavy, so only its light half | all of it, 2 s | [BODY FALL - V HVY - DIRT](https://freesound.org/s/504626/), leonelmail | `fs_504626` |
+| `10-bodies-fall-on-dirt.wav` | a film library: bodies fall on dirt | all of it, 12 s | [FGHTBf_Body falls on dirt; grunts_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), USC School of Cinematic Arts / Sunset Editorial | `jv_bodydirt` |

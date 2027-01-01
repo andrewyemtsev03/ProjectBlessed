@@ -141,6 +141,26 @@ He is in the project since 6094a0a (card in `design/world/first-green/creatures.
 
 What nobody has found: a cough of a large animal close by; the hum of a heavy rope that is not a tone; a slab really lifted out of a pavement; a thick rope really parting under load (what there is, is thin); steps of an ape on its knuckles.
 
+## The Bough apes
+
+They are in the project since e5119d2 (card in `design/world/first-green/creatures.md`), every sound borrowed; the wanted ones stand beside each line in `js/ape-snd.js`. Recordings to choose from lie in eight folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). Never a laugh, never a tune: so one hoot for each warning, never the same height twice running, and never two apes' hoots so close that they make a row.
+
+| moment (name in `ape-snd.js`) | folder | how it will be cut |
+|---|---|---|
+| THE WARNING, `draws` | `ape-hoot` 01-05 | six single hoots, .3 to .5 s; the rise is the one the animal made, it is not bent upward by machine. It breaks off as the arms reach the top; then the silence of the lock |
+| `coughs`; `bark`, `struck` | `ape-cough` 01-04; 06, 07 | eight low coughs, .2 to .3 s, seldom; four hurt barks, shorter than the hoot and never rising, so that nobody takes one for a warning |
+| `slaps`, `palms`, `steps` | `ape-palms` 01, 02; 03, 07 | twelve hard slaps, of earth and of stone; lighter ones for the knuckle run. Slaps stand under the hoot |
+| `climbs` | `ape-climb` 01, 02 | single strokes set to the figure's hands and feet, a crumb of 05 now and then |
+| `leaves` (the only sign before the drop) | `ape-leaves` 01, then 03 | the jolt in front, the fall of leaves as long as the sign (.9 s), thinner to the end |
+| `swings`, `looses`, the drop | `ape-air` 01; 03; 02 | short passes, darker than any blade |
+| `slams` | `ape-stone` 07 over `ape-palms` 01 | two fists a few hundredths apart, light: an ape of 1.6 m, not the King |
+| `stone`, `falls` | `ape-stone` 01, 02; 04; 06 | into earth, on stone, into him: three sets, each on its frame |
+| `lands`, `body`, `wall` | `ape-lands` 01-06; 09, 10 | hands first, then feet; the dead one falls once and lies still |
+
+What nobody has found: a cough of an ape close by and alone; palms on real earth; a tree fern shaken; a hoot of a big ape that is not a song. The voices of 01-05 are baboons, all from one recording with the troop round them: six clean hoots will take care, perhaps only four are in it.
+
+`js/ape-snd.js` has one set for earth and stone alike, and one for hurt bark and cough; the cuts will want a name for each.
+
 ## The waterfall in the glade
 
 Wired in `js/shore-place-snd.js` and in the game (the listener: KEEP, do not raise it). The place already says where its foot is (`place.heard.areas.fall`), so nothing is needed from Marlow. -34 LUFS at the foot, 12 dB less at 30 m, darker with every metre, gone at 64 m. 4 dB are taken out round 2 kHz, where the warnings lie. In the open country: `hear(V,{falls:[{position:[x,z],radius:3}]})`.
