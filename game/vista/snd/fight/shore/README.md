@@ -204,6 +204,59 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | club-dazed0.wav | jv_horsebreath |
 | club-dazed1.wav | jv_horsebreath |
 | club-dazed2.wav | jv_horsebreath |
+| flyer-scream0.wav | fs_397690 |
+| flyer-scream1.wav | fs_397690 |
+| flyer-scream2.wav | fs_397690 |
+| flyer-scream3.wav | fs_397690 |
+| flyer-scream4.wav | fs_397690 |
+| flyer-beat0.wav | fs_572216 |
+| flyer-beat1.wav | fs_711122 |
+| flyer-beat2.wav | fs_572216 |
+| flyer-beat3.wav | fs_711122 |
+| flyer-beat4.wav | fs_572216 |
+| flyer-beat5.wav | fs_572216 |
+| flyer-beat6.wav | fs_711122 |
+| flyer-beat7.wav | fs_572216 |
+| flyer-snap0.wav | fs_483943, fs_711122 |
+| flyer-snap1.wav | fs_711122, k_flag |
+| flyer-snap2.wav | fs_349863, fs_711122 |
+| flyer-snap3.wav | fs_483943, fs_711122 |
+| flyer-snap4.wav | fs_711122, k_flag |
+| flyer-snap5.wav | fs_483943, fs_711122 |
+| flyer-snap6.wav | fs_711122, k_flag |
+| runner-bark0.wav | fs_832436 |
+| runner-bark1.wav | fs_397655 |
+| runner-bark2.wav | fs_832436 |
+| runner-bark3.wav | fs_397655 |
+| runner-bark4.wav | fs_832436 |
+| runner-bark5.wav | fs_397655 |
+| runner-bark6.wav | fs_832436 |
+| runner-bark7.wav | fs_397655 |
+| runner-yelp0.wav | fs_832436 |
+| runner-yelp1.wav | fs_561726 |
+| runner-yelp2.wav | fs_832436 |
+| runner-yelp3.wav | fs_561726 |
+| runner-yelp4.wav | fs_832436 |
+| runner-yelp5.wav | fs_397655 |
+| runner-yelp6.wav | fs_561726 |
+| runner-yelp7.wav | fs_832436 |
+| runner-wade0.wav | s_puddle, x_run |
+| runner-wade1.wav | s_puddle, x_run |
+| runner-wade2.wav | s_puddle, x_run |
+| runner-wade3.wav | s_puddle, x_run |
+| runner-wade4.wav | s_puddle, x_run |
+| runner-wade5.wav | s_puddle, x_run |
+| runner-wade6.wav | s_puddle, x_run |
+| runner-wade7.wav | s_puddle, x_run |
+| surf-rattle0.wav | fs_437933 |
+| surf-rattle1.wav | fs_527844 |
+| surf-rattle2.wav | fs_437933 |
+| surf-rattle3.wav | fs_527844 |
+| surf-choke0.wav | fs_527844, jv_horsebreath, jv_spillconc |
+| surf-choke1.wav | fs_527844, jv_horsebreath, jv_spillconc |
+| surf-choke2.wav | fs_437933, jv_horsebreath, jv_spillconc |
+| surf-choke3.wav | fs_437933, jv_horsebreath, jv_spillconc |
+| surf-choke4.wav | fs_527844, jv_horsebreath, jv_spillconc |
 
 | recording | title, author, licence |
 |---|---|
@@ -220,27 +273,35 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_233148 | [Pig - Snort 10 - 96kHz.wav](https://freesound.org/s/233148/), by JarredGibb, CC0 |
 | fs_344404 | [Knife Stab Melon.wav](https://freesound.org/s/344404/), by jawbutch, CC0 |
 | fs_349847 | [Cutting through rope](https://freesound.org/s/349847/), by simonjeffery13, CC0 |
+| fs_349863 | [Leather Jacket Wooshes](https://freesound.org/s/349863/), by jtnewlin13, CC0 |
 | fs_365134 | [Cow Scream](https://freesound.org/s/365134/), by gibarroule, CC0 |
 | fs_365574 | [Blunt Force Trauma (Clean and Juicy)](https://freesound.org/s/365574/), by TheFilmLook, CC0 |
+| fs_397655 | [Fox Barking](https://freesound.org/s/397655/), by gadzooks, CC0 |
+| fs_397690 | [Owl Screeches](https://freesound.org/s/397690/), by Yacob_l, CC0 |
 | fs_411683 | [Cabbage Rip.wav](https://freesound.org/s/411683/), by neilsher, CC0 |
 | fs_411743 | [Knife Stab.wav](https://freesound.org/s/411743/), by neilsher, CC0 |
 | fs_437933 | [G12-01-Alligator Growl.wav](https://freesound.org/s/437933/), by craigsmith, CC0 |
 | fs_439280 | [Angry tiger.wav](https://freesound.org/s/439280/), by schots, CC0 |
 | fs_473526 | [bones.mp3](https://freesound.org/s/473526/), by Kneeling, CC0 |
+| fs_483943 | [Jacket / Campera de Cuerina](https://freesound.org/s/483943/), by IENBA, CC0 |
 | fs_513560 | [Cows lowing and snorting](https://freesound.org/s/513560/), by spurioustransients, CC0 |
 | fs_527844 | [Alligator Growls 02.wav](https://freesound.org/s/527844/), by D.jones, CC0 |
 | fs_539535 | [melon-chop-take1.wav](https://freesound.org/s/539535/), by gagglepod, CC0 |
+| fs_561726 | [Cat Coughing.wav](https://freesound.org/s/561726/), by har2h, CC0 |
+| fs_572216 | [Giant Wings Flapping.mp3](https://freesound.org/s/572216/), by shatterstars, CC0 |
 | fs_594781 | [Cabbage being chopped 2.wav](https://freesound.org/s/594781/), by MessyAcousticApocalypse666, CC0 |
 | fs_635045 | [Flesh Stabs and Slashes](https://freesound.org/s/635045/), by sillygrizzlies, CC0 |
 | fs_635049 | [Flesh Stabs and Slashes 2](https://freesound.org/s/635049/), by sillygrizzlies, CC0 |
 | fs_637641 | [knife slice cut saw flesh butcher.flac](https://freesound.org/s/637641/), by kyles, CC0 |
 | fs_697398 | [Watermelon Ripping](https://freesound.org/s/697398/), by CJspellsfish, CC0 |
 | fs_704771 | [Tear/Skin Gore](https://freesound.org/s/704771/), by Err0rC0de, CC0 |
+| fs_711122 | [Large Wings / Superhero Cape Foley](https://freesound.org/s/711122/), by Cultureshock007, CC0 |
 | fs_737308 | [Lettuce wet juicy gore creature flesh](https://freesound.org/s/737308/), by Canakinsound, CC0 |
 | fs_737310 | [Pepper snaps gore creature monster](https://freesound.org/s/737310/), by Canakinsound, CC0 |
 | fs_743230 | [Bone Carving](https://freesound.org/s/743230/), by qubodup, CC0 |
 | fs_752214 | [Cutting Ripe Watermelon](https://freesound.org/s/752214/), by qubodup, CC0 |
 | fs_760374 | [Chopping Lettuce on a Cutting Board](https://freesound.org/s/760374/), by Colonnades, CC0 |
+| fs_832436 | [Fox screaming during the night](https://freesound.org/s/832436/), by felix.blume, CC0 |
 | fs_841318 | [Water Melon Stabs and impacts](https://freesound.org/s/841318/), by Cam_Alexander, CC0 |
 | fs_870180 | [Water Poured onto a Burning Fireplace – Hissing Steam and Sizzling Embers](https://freesound.org/s/870180/), by bassimat, CC0 |
 | fs_880107 | [Metal scrape on skull LONG](https://freesound.org/s/880107/), by kabaalmaker, CC0 |
@@ -262,8 +323,12 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | jv_liongrowl | [ANMLWcat_Lion growl & snarl_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_lionroar3 | [ANMLWcat_Lion snarls & roars 3_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_lionshort | [ANMLWcat_Short lion roars_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
+| jv_spillconc | [WATRPour-Samsung Galaxy Smartphone, MCU_Spilled On Concrete_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water), by Nicholas A. Judy, CC0 |
 | jv_stabslide | [R27-01-Large Sword Stab and Slide.flac](https://archive.org/details/Red_Library_Weapons_Swords), by the archive named on its page, CC0 |
 | jv_swordwood | [R19-45-Sword or Metal Objects hit Wood.flac](https://archive.org/details/Red_Library_Weapons_Swords), by the archive named on its page, CC0 |
 | jv_wringwet | [R27-05-Foley Hits - Leather Wood Metal.flac](https://archive.org/details/Red_Library_Foley_Props_4), by the archive named on its page, CC0 |
+| k_flag | [CLOTHFlp-Blue Snowball Microphone, CU_Flag, Large, Flapping_Nicholas Judy_TDC.wav](https://archive.org/details/Designers-Choice-Collection-Cloth), by the archive named on its page, CC0 |
 | n_bones | [R27-09-Sticks or Bones Break.wav](https://archive.org/details/Red_Library_Foley_Props_4), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | n_nuts | [R21-39-Nut Shells Breaking.wav](https://archive.org/details/Red_Library_Foley_Props_4), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
+| s_puddle | [FEETHmn-Samsung Galaxy Smartphone, CU_Cold Puddle, Splashes_Nicholas Judy_TDC.wav](https://archive.org/details/designers-choice-complete), by the archive named on its page, CC0 |
+| x_run | [R10-46-Running in Water.wav](https://archive.org/details/Red_Library_Footsteps_2), by the archive named on its page, CC0 |
