@@ -1,11 +1,14 @@
 // E, the one key for his hands: it takes up a weapon or a relic, opens the chest, and whatever else somebody offers here. The nearest thing within reach has it, and only that one shows the letter.
 // (Q uses the relic: fight-arms.js. The middle mouse button opens the inventory: ui-inventory.js.)
 //   offer(()=>({d,thing,act}) or null)   something he can do where he stands: d metres away from him, act() does it. Gives back what takes the offer away again
+//   beside(p,at,w,d), REACH             how far he is from a chest, whichever side of it he is on, and from how far he opens it
 //   nearest()                            the one the key means now, or null
 //   lying(A)                             offers the weapons and the relics on the ground, of an Armed that has its skills
 //   goes(A,t)                            where that weapon goes: {h,bag,says}
 import {HANDS} from './weapons.js';
 const offers=new Set();
+// A chest opens from any side of it. beside: metres from its walls, 0: against them (at: {x,z,yaw} of its middle; w, d: half as wide and half as deep as it is, metres). Within REACH he can open it
+export const REACH=1.6,beside=(p,at,w,d)=>{const x=p.x-at.x,z=p.z-at.z,s=Math.sin(at.yaw),c=Math.cos(at.yaw);return Math.hypot(Math.max(0,Math.abs(x*c-z*s)-w),Math.max(0,Math.abs(x*s+z*c)-d))};
 export const offer=fn=>{offers.add(fn);return()=>offers.delete(fn)};
 export function nearest(){let b=null;for(const f of offers){const q=f();if(q&&!(b?.d<=q.d))b=q}return b}
 
