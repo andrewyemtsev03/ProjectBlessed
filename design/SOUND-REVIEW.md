@@ -228,7 +228,7 @@ Wet stone, the run: two more steps of the left foot, a6 and a7, from the same re
 | 10 | earth | `earth`: run 02 at 7.5-14.8, walk 05 at 10-17 | | in the game, all three gaits |
 | 11 | rubble | `rubble` 08 at 0-5.5, 6.5-10.9 (contacts near 2, 3, 4, 8), second 07 at 11.5-15.1 | the deeper contacts | in the game |
 | 12 | bone | `bone` 02 at 2.7-5.8, 6.9-11.3 for the fracture, 07 at 2.8-12.6 (walk), 24-32 (run) for the boot | one fracture inside a contact, plain steps between | in the game |
-| 13 | glass | `glass` 07 at 7.5-12.7, 22.5-28; 01 at 1.2-6.6 (walk), 10.2-14 (quicker) | | the jars in the game, all three gaits; of the heaps the walk, run and sprint cut a third time |
+| 13 | glass | `glass` 07 at 7.5-12.7, 22.5-28; 01 at 1.2-6.6 (walk), 10.2-14 (quicker) | | the jars in the game, all three gaits; the heaps too |
 | 14 | the glassworks' sand | `kilnsand` 05 at 1-5.5, 7-10.9 (the same recording as rubble 08) | the lighter, finer contacts | in the game |
 
 **No source yet**, to be looked for again and laid out uncut:
@@ -314,6 +314,16 @@ The "takes" clips go a0 b0 a1 b1 and so on, without the numbers that are out. Se
 
 - *The heaps, run and sprint*: the contacts are now the walk's own, which have passed (28.33, 29.66, 12.25, 13.10, 13.63, 11.15), and two of the fast set that were not named (14.48, 35.47); a5, a3 and b4 are out with all the rest. What falls after the boot stays: measured above 2 kHz between .06 and .15 s it lies 10 to 19 dB under the contact (the thrown-out takes 20 to 30, the passed walk 10 to 15). Four a foot, a0-a3 and b0-b3. Clips `steps-shards-{run,sprint}-{takes,new}`, `steps-shards-run-sprint-by-turns`, `steps-shards-walk-run-sprint-new`.
 - *Runner feet*: the landing alone, 3 dB lower. `js/runner-snd.js` (`pad`): of a pack the nearest animal is heard whole; the others play at .35 of it, fall off after 4 m instead of 7, two at once at most, and beyond some 10 m not at all. Only on dry ground, and only once the set is let in; till then everything is as it was. Clips `cuts-runner-feet-takes` (the six by themselves) and `cuts-runner-feet-one-then-a-pack`: one walks; one runs 2 m away; from 6.8 s five of them, 2.5 to 10 m; from 11.6 s one comes from 12 m, passes him and goes, three behind it.
+
+**The listener again** (Agent 178, 2027-01-02, later), and what was done:
+
+| set | verdict | now |
+|---|---|---|
+| the heaps, run and sprint | KEEP a0-a3, b0-b3, both gaits, unchanged | in the game; the heaps have all three gaits |
+| runner feet | KEEP 0-5 with the mixing as it is: no claws, 3 dB lower, no more than two of the distant ones at once | in the game; the old files are gone |
+| tile | trial cuts from `tile-3`: walk from 01 near .02, .95, 2.07, 3.03, 4.05, the weight of the beginning kept, the loose movement faded after .12 to .18 s; run from 02 near .18, 1.12, 2.07, 3.07, 3.98, less of the second rattling, above all near 2.07; the recording's own speed. In reserve 04 near .04, 1.12, 2.22, 3.46, 4.81, if 02 grows repetitive | cut, held, the borrowed stone stays. See below |
+
+*The tile, third time* (agent 173; nobody has heard it): one pair of boots for both gaits (`fs_530588`), five contacts each, no more exist. Tone and low end are as recorded. Walk: a0 .02, a1 2.07, a2 4.05, b0 3.03, b1 .95; from .12 s on it goes down, 9 dB at .18 s. Run: a0 3.98, a1 .18, a2 2.07, b0 3.07, b1 1.12; nothing gets louder again after .045 s and it is down by 5 dB at .10 s, 13 at .18; a2 has 5 dB less from .035 s on. To be judged: two takes on one foot come strictly in turn. Clips `steps-tile-{walk,run}-{takes,new}`, `steps-tile-run-sprint-by-turns`, `steps-tile-walk-run-sprint-new`, all with the ossuary's echo.
 
 **Sand**: none of `sand-2`; 09 at 0-5.5 and 15.5-19 and 05 at 10-17 are references only. Wanted: substantial leather hiking boots on a sheltered inland dune, 10 to 15 cm of loose dry sand, the microphone 30 to 50 cm beside the track, low, out of the wind; real walk, jog and sprint; a muffled landing that deepens under the weight, then a short push of grains. The owner is asked how to go on; no searching until then.
 
