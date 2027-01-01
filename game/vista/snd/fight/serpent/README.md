@@ -4,6 +4,24 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 
 | file | made of |
 |---|---|
+| warnbite_ice0.wav | jv_lionclose, jv_snakehiss |
+| warnbite_ice1.wav | jv_lionroar3, jv_snakehiss |
+| warnbite_ice2.wav | jv_lionclose, jv_snakehiss |
+| warnbite_fire0.wav | jv_horsebreath2, jv_lionclose |
+| warnbite_fire1.wav | jv_hsnortloud, jv_lionroar3 |
+| warnbite_fire2.wav | jv_horsebreath, jv_lionclose |
+| warnloop_ice0.mp3 | fs_559079, jv_rockdirt |
+| warnloop_ice1.mp3 | fs_559079, jv_rockdirt |
+| warnloop_ice2.mp3 | fs_559079, jv_rockdirt |
+| warnloop_fire0.mp3 | fs_559079, jv_rockdirt |
+| warnloop_fire1.mp3 | fs_559079, jv_rockdirt |
+| warnloop_fire2.mp3 | fs_559079, jv_rockdirt |
+| warnsweep_ice0.mp3 | fs_844329, jv_bigdrag |
+| warnsweep_ice1.mp3 | fs_844329, jv_bigdrag |
+| warnsweep_ice2.mp3 | fs_844329, jv_bigdrag |
+| warnsweep_fire0.mp3 | fs_844329, jv_bigdrag |
+| warnsweep_fire1.mp3 | fs_844329, jv_bigdrag |
+| warnsweep_fire2.mp3 | fs_844329, jv_bigdrag |
 | scream_ice0.mp3 | fight/serpent/scream_ice0, fs_439280, jv_elesnort, jv_lionroar1, jv_snakehiss |
 | scream_ice1.mp3 | fight/serpent/scream_ice0, fs_439280, jv_eletrump, jv_lionroar1, jv_snakehiss |
 | scream_ice2.mp3 | fight/serpent/scream_ice0, fs_439280, jv_eletrump, jv_liongrowl, jv_snakehiss |
@@ -40,13 +58,21 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_437933 | [G12-01-Alligator Growl.wav](https://freesound.org/s/437933/), by craigsmith, CC0 |
 | fs_439280 | [Angry tiger.wav](https://freesound.org/s/439280/), by schots, CC0 |
 | fs_527844 | [Alligator Growls 02.wav](https://freesound.org/s/527844/), by D.jones, CC0 |
+| fs_559079 | [Foley_Leather_Stress_Mono.wav](https://freesound.org/s/559079/), by Nox_Sound, CC0 |
+| fs_844329 | [Stone Slab Door Grinding - Heavy Rock Scrape (Mono)](https://freesound.org/s/844329/), by NahuelMartinez, CC0 |
+| jv_bigdrag | [R10-52-Large Object Dragged on Ground.flac](https://archive.org/details/Red_Library_Foley_Props_1), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_boarfight | [ANMLMisc-FIGHT_Panther and wild boar fight_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_camel1 | [ANMLWild_Camels grunt and call; birds in bg_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_elesnort | [R01-33-Elephant Snort.flac](https://archive.org/details/Red_Library_Animals_Misc), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_eletrump | [R01-34-Elephant trumpet.flac](https://archive.org/details/Red_Library_Animals_Misc), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
+| jv_horsebreath | [R23-49-Horse Breathing.flac](https://archive.org/details/Red_Library_Animals_Horses_4), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
+| jv_horsebreath2 | [R13-05-Horse Breathing.flac](https://archive.org/details/Red_Library_Animals_Horses_1), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_horsesnort | [R12-57-Horses Snorting.flac](https://archive.org/details/Red_Library_Animals_Horses_1), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_horsesnort2 | [R13-04-Horse Snort.flac](https://archive.org/details/Red_Library_Animals_Horses_1), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_hsnortloud | [R13-48-Horse Slow Approach and Loud Snort.flac](https://archive.org/details/Red_Library_Animals_Horses_2), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
+| jv_lionclose | [ANMLWcat_Lion growls close up_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_liongrowl | [ANMLWcat_Lion growl & snarl_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_lionroar1 | [ANMLWcat_Lion roars & snarls 1_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
+| jv_lionroar3 | [ANMLWcat_Lion snarls & roars 3_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
+| jv_rockdirt | [DIRTMvmt_Falling rock & dirt debris_CS_USC.flac](https://archive.org/details/SSE_Library_DIRT_SAND), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_snakehiss | [ANMLRept-Blue Snowball Microphone_Snake Hiss, Simulated, Vocal_The Designer's Choice_GNRL1.flac](https://archive.org/details/Designers-Choice-Collection-Animals), by Nicholas A. Judy, CC0 |

@@ -100,3 +100,8 @@ From "two left" to "pack over", 20 seeds (`last.mjs`), median / nine in ten unde
 | `home.mjs [flyer\|flyer_trial]` | let go of on the Court: do they get home and up again, and which sounds were asked for and played |
 | `roam.mjs` | the real rules in the real game page, stills or film; `--edge 1`: the ground ends near him |
 | `cost.mjs` | 0, 6 and 10 of them at 2560x1440, only on a quiet card. On 2026-12-31, High, card at 0 % before: 6 cost 1.0 ms a picture, 10 cost 1.4 (medians of five turns, which spread over about 5 ms, so take it as "one to two"); script 1.05 and 1.58 ms |
+
+## After the merge (1 January 2027)
+- **Out of a corner of the walls.** In the notch of the Court's west wall (−15.4, .5) "away from the nearest wall" turned back and forth, and one hung there, trunk against the wall, until its time in the air was over. `leaves_` looks round once for the most open side and keeps to it. `node walls.mjs --stuck "-16.5,-1.5;-15.8,-.6;.."` puts one over the thick of the wall: before, five of six still hung there after 8 s; now all six are out within a second (trunk in the wall .07 to .45 s, flying out of it).
+- **Two that fall together do not lie alike.** Those who die standing take turns: belly, one side, the other side, with another wing loose each time (`BEFORE`, `nth_`).
+- Weapon cases seen through with `all.mjs`: Thorn-iron held, Severance, Widow's Hook and its dash, the thrown hammer.
