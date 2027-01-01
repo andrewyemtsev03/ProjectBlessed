@@ -104,7 +104,7 @@ class Herd{
 
  /* ---- what is heard, and what the ground shows of it ---- */
  hears(b,n,d){const q=b.q;if(!q||!this.F)return;const far=hyp(d.x-this.F.pos.x,d.z-this.F.pos.z),v=q.voice||this.voice,at={id:q.id,x:d.x,z:d.z};if(far>26)return;
-  if(n==='step'){const run=b.r.clip==='run';v?.hear('steps',{...at,run});if(far<16){this.w?.trail?.press(d.x,d.z,.10,run?.6:.4);if(run)this.sand(d.x,d.y,d.z,-Math.sin(d.yaw)*1.6,-Math.cos(d.yaw)*1.6,.10)}}
+  if(n==='step'){const run=b.r.clip==='run';v?.hear('steps',{...at,run,wet:(q.W?.water?.(d.x,d.z)??1)<0});if(far<16){this.w?.trail?.press(d.x,d.z,.10,run?.6:.4);if(run)this.sand(d.x,d.y,d.z,-Math.sin(d.yaw)*1.6,-Math.cos(d.yaw)*1.6,.10)}}
   else if(n==='scrape')this.sand(d.x,d.y,d.z,Math.sin(d.yaw)*3.2,Math.cos(d.yaw)*3.2,.55);else if(n==='plough'){this.sand(d.x,d.y,d.z,Math.sin(d.yaw)*1.8,Math.cos(d.yaw)*1.8,.4*d.v);this.w?.trail?.press(d.x,d.z,.13,.8)}
   else if(/^tear/.test(n))v?.hear('tears',at);else if(n==='bite')v?.hear('knocks',at);else if(/^snap/.test(n))v?.hear('clicks',at);else if(n==='body_down'){v?.hear('body',at);this.sand(d.x,d.y,d.z,0,0,.75*d.v);this.w?.trail?.press(d.x,d.z,.30,.6)}else if(n==='tail_down')this.sand(d.x,d.y,d.z,0,0,.14)}
  // sand by the handful; it is gone within the second
