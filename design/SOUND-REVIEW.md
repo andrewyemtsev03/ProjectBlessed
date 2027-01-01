@@ -212,7 +212,7 @@ Wet stone, the run: two more steps of the left foot, a6 and a7, from the same re
 
 **In the game now:** wet stone run a1 a3 a6 a7; boards sprint b0 b2 b7 (b1 too close to b0, b5 out). Levels as they were. Boards sprint wants one more distinct right-foot take some day.
 
-**Chosen sources.** Numbers as in [SOUND-SOURCES.md](SOUND-SOURCES.md), seconds in the candidate's WAV. Cut 1 to 5 are made and held back; the rest follow in this order.
+**Chosen sources.** Numbers as in [SOUND-SOURCES.md](SOUND-SOURCES.md), seconds in the candidate's WAV. Cut 1 to 9 are made and held back; the rest follow in this order.
 
 | | sound | from | how | state |
 |---|---|---|---|---|
@@ -221,10 +221,10 @@ Wet stone, the run: two more steps of the left foot, a6 and a7, from the same re
 | 3 | the Hand comes up | `hand-breaks` 01 at .45-1.1, 3.75-4.8, 7.1-8.3 (no round bubble); 02 at 2.35-3.55 for the first big lift, ending before the gulp | quieter than the flood | cut, `hand-breaks` |
 | 4 | the Last Door's pull | `door-pull` 02 at 1.15-2.25, 5.35-6.55, 7.1-8.7; 04 at 13.7-15.1 as a short strain | the uneven catches stay; never faster | cut, `door-warnings` |
 | 5 | the serpent's burn | `fire-ticks` 09, the flare after each strike: .28-1.20, 4.82-5.85, 8.32-9.40, 11.6-12.55, 15.35-16.35 | never the strike; a short bloom that vanishes into the fire | cut, `serpent-ticks` |
-| 6 | a body burns | `body-burn` 07 at 10-14, 24-30, the soft moments between the snaps, without the rumble of the wind; 02 at 17-20, 23-26 very quietly under it | it breathes quietly and unevenly | to do |
-| 7 | the runners' throat | `runner-throat` 01, the alligator: 6.0-8.4, 9.2-10.6, best 19.2-23.8; not the opening, not 14-18 | every breath whole, nothing switched on and off | to do |
-| 8 | the Hand lets go, its leather | `hand-lets` 03 at 6.1-7.9, 9.0-10.2, 14.6-16.5 | not the crack near 12.5 | to do |
-| 9 | deep snow, run (a trial) | `deepsnow` 03 at 1.2-5.8, 7.1-9.3 | not the later breaks of the crust | to do |
+| 6 | a body burns | `body-burn` 07 at 10-14, 24-30, the soft moments between the snaps, without the rumble of the wind; 02 at 17-20, 23-26 very quietly under it | it breathes quietly and unevenly | cut, `body-burn` |
+| 7 | the runners' throat | `runner-throat` 01, the alligator: 6.0-8.4, 9.2-10.6, best 19.2-23.8; not the opening, not 14-18 | every breath whole, nothing switched on and off | cut, `runner-throat` |
+| 8 | the Hand lets go, its leather | `hand-lets` 03 at 6.1-7.9, 9.0-10.2, 14.6-16.5 | not the crack near 12.5 | cut, `hand-lets` |
+| 9 | deep snow, run (a trial) | `deepsnow` 03 at 1.2-5.8, 7.1-9.3 | not the later breaks of the crust | cut, `steps-deepsnow-run` |
 | 10 | earth | `earth`: run 02 at 7.5-14.8, walk 05 at 10-17 | | to do |
 | 11 | rubble | `rubble` 08 at 0-5.5, 6.5-10.9 (contacts near 2, 3, 4, 8), second 07 at 11.5-15.1 | the deeper contacts | to do |
 | 12 | bone | `bone` 02 at 2.7-5.8, 6.9-11.3 for the fracture, 07 at 2.8-12.6 (walk), 24-32 (run) for the boot | one fracture inside a contact, plain steps between | to do |
@@ -244,6 +244,8 @@ Wet stone, the run: two more steps of the left foot, a6 and a7, from the same re
 | earth sprint | heavier boots on a dry, trodden woodland path without leaves or stones |
 
 **How 1 to 5 were cut** (agent 173; `asis` in real.py): every take is one moment of one recording at its own speed, only its beginning, fall and end shaped; only the iron has a second recording under it (the first .055 s), and the pull's third take begins with the short strain of 04. `mjolnir-hit` 0-3, `mjolnir-hide` 0-4, `handbreaks` 0-3 (3 is always the first arm), `dr_warn_pull` 0-2, `tick_fire` 0-4. Two changes in the page, both asleep while the sets are held: the pull is not played faster when he winds up quicker, it begins up to .12 s later in the recording; the first arm gets the big lift. `hand-lets` is held by itself now, with the old cut in it that failed. Clips, each set alone and as the game plays it: `cuts-mjolnir-{iron,hide}-{takes,in-swings}`, `cuts-hand-emerging-{takes,in-the-cast}` (takes in the order 3 0 1 2), `cuts-door-pull-{takes,with-its-blow}`, `cuts-serpent-ticks-{takes,burning}`.
+
+**How 6 to 9 were cut** (agent 173, 2027-01-02): `more/burn` 0-3, .95 s, from 07 near 10.1, 12.0, 24.1, 29.0, nothing under 320 Hz of it, and 02 9 dB under it, each with another uneven swell, 1.5 dB lower than before. `runner-click` 0-3 (four instead of three once let in), one whole breath each of 1.3 to 1.5 s, from 19.25, 21.0, 6.0, 9.2, 2 dB lower. `handlets` 0-4 (five), leather only, from 6.2, 6.9, 9.1, 14.8, 15.5, 2 dB lower; the thud at 7.6 is left out like the crack at 12.5. Deep snow run a0-a3, b0-b4, real steps of one run: where heel and sole came apart the hole between them is filled from the recording itself (`onego`), and nothing gets louder again after .13 s (`falls`, both in steps.py). Clips: `cuts-body-burn-{takes,biting}`, `cuts-runner-throat-{takes,among-barks}`, `cuts-hand-leather-{takes,at-the-end}`, `steps-deepsnow-run-{takes,new}` (takes in the order a0 b0 a1 b1 a2 b2 a3 b3 b4), `steps-deepsnow-walk-run`.
 
 ### The held-back sets
 

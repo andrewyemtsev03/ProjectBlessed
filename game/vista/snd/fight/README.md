@@ -50,9 +50,8 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 - Footsteps_Sand_4, Joao_Janz, https://freesound.org/s/571948/
 - Footsteps_Sand_2, Joao_Janz, https://freesound.org/s/571950/
 - Footsteps_Gravel+Dirt_1, Joao_Janz, https://freesound.org/s/571955/
-- R09-74-Fire Torch.wav, craigsmith, https://freesound.org/s/483316/
-- FIREBurn-Samsung Galaxy Smartphone, CU_Campfire Crackling_Nicholas Judy_TDC.flac, Nicholas A. Judy, https://archive.org/details/Designers-Choice-Collection-Fire
+- Paper Burn.wav, Soonus, https://freesound.org/s/528662/
+- R27-32-Heavy Cloth Fluttering or Torch.flac, the archive named on its page, https://archive.org/details/Red_Library_Foley_Props_5
 - Parchment - Unroll, Vrymaa, https://freesound.org/s/753282/
-- G12-01-Alligator Growl.wav, craigsmith, https://freesound.org/s/437933/
-- S27-11 Prehistoric lizard; alligator; & growl fight; misc mash.wav, craigsmith, https://freesound.org/s/675517/
+- S27-21 Alligator hiss twice.wav, craigsmith, https://freesound.org/s/675513/
 - Sloshes In Big Bottle FF267.aif, martinimeniscus, https://freesound.org/s/199450/

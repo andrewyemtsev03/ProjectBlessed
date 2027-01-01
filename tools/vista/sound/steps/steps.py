@@ -15,6 +15,7 @@ lin = lambda d: 10**(d/20); db = lambda x: 20*np.log10(np.maximum(x, 1e-9))
 # toe: (recording, from, to, dB under the step, when it begins): what the toe throws up as it leaves, out of a passage of somebody's feet in the same stuff; another bit of it for every step
 # hear: the band in which a landing is looked for, where the snow is pushed before it gives way. lines: what the author's cleaning left ringing (Hz), taken down by 12 dB
 # pops: after the first 40 ms nothing may stand more than so many dB above the fifth of a second round it: a lone crack of the crust is not a second landing
+# onego: how far a hole between heel and sole is filled. falls: from that second on nothing gets louder again
 # under: [(recording, [(from, to) ..], seconds, dB under the step, when it begins, lowest and highest Hz)]: what lies loose beneath the sole, another bit of it for every step. Only for bone: nobody has recorded boots that run over bones
 # also: further recordings, where one does not hold enough steps. like: (ground, gait, how much): the tone of the whole set is brought that far towards a set that has passed: the same boots on the same floor
 WAY = {
@@ -37,7 +38,7 @@ WAY = {
           'run': [('fs_571951', [(0, 15)]), dict(gap=.6, L=.32, air=0, low=0, over=4, n=7, lines=(250, 300, 610))],
           'sprint': [('fs_571948', [(0, 17)]), dict(gap=.6, L=.28, air=0, low=2, over=5, n=7, lines=(250, 300, 610))]},
  'deepsnow': {'walk': [('jv_rl1035', [(1, 32)]), dict(gap=.45, L=.42, air=-4, from_=2600, low=0, over=3, n=7, clean=True, rest=-6, like=('snow', 'walk', .3), out='a1 a3 a4 a5')],
-              'run': [('fs_773740', [(19.2, 26.7)]), dict(gap=.3, L=.38, air=-3, low=-4, over=3, n=7, hear=(1500, 9000), pops=0, rest=-15, like=('deepsnow', 'walk', .6))],
+              'run': [('fs_554326', [(134.25, 138.95), (140.3, 142.15)]), dict(gap=.34, L=.32, air=-2, low=0, over=3, n=7, clean=True, hear=(400, 9000), onego=.7, falls=.13, rest=-4, like=('deepsnow', 'walk', .3), out='a4 a5')],
               'sprint': [('fs_773740', [(26.7, 37.6)]), dict(gap=.28, L=.32, air=-2, low=-3, over=4, n=7, hear=(1500, 9000), pops=1, rest=-12, like=('deepsnow', 'walk', .5))]},
  'wetstone': {'walk': [('fs_770085', [(1, 17)]), dict(gap=.38, L=.36, air=0, low=-3, over=3, n=7, like=('stone', 'walk', .5), out='a2 b2 a4 b4 a6 b0 b1 b3 b5', more='b7 b8 b10')],
               'run': [('fs_770085', [(18, 24.2)]), dict(gap=.28, L=.28, air=0, low=-3, over=3, n=6, like=('stone', 'walk', .5), out='a0 a2 a4 a5', plus=[(23.965, 0)], more='a6 a7', short={'a6': .17})],
@@ -94,6 +95,13 @@ def under(x, f, g): """all below f by g dB"""; n = len(x)+4096; F = np.fft.rfft(
 def soft(x, over=5.):
     """the first instant may stand `over` dB above the forty thousandths round it, no more: a boot is set down, it does not strike"""
     p = np.sqrt(np.maximum(u(x**2, 96), 1e-14)); s = np.sqrt(np.maximum(u(x**2, 1920), 1e-14)); g = np.minimum(1, s*lin(over)/p); return x*u(minimum_filter1d(g, 96), 96)
+def rms(x, ms): return np.sqrt(np.maximum(u(x**2, int(ms*48)), 1e-14))
+def onego(x, much):
+    """heel and sole sink in one go: a hole between them in the first .15 s is filled up to what is round it, out of the recording itself"""
+    a = rms(x, 10); n = np.arange(len(x))/SR; s = np.interp(n, [0, .15, .2], [1, 1, 0]); g = np.clip(rms(x, 90)/a, .5, 8)**(much*s); return x*u(g, 480)
+def falls(x, t):
+    """from second t on it only gets less: no crack of the crust, no clod, comes after the landing"""
+    i = int(t*SR); e = rms(x, 4); r = rms(x, 30); m = np.r_[np.full(i, 1e9), np.minimum.accumulate(r[i:])*lin(2)]; return x*u(np.minimum(1, m/e), 96)
 def calm(x, much):
     p = np.sqrt(np.maximum(u(x**2, 240), 1e-14)); s = np.sqrt(np.maximum(median_filter(p[::48], 201, mode='nearest'), 1e-7)); s = np.interp(np.arange(len(x)), np.arange(len(s))*48, s); g = np.minimum(1, s*lin(much)/p); g[:int(.05*SR)] = 1; return x*u(minimum_filter1d(g, 192), 144)
 def k50(x):
@@ -124,6 +132,8 @@ def passage(key, spans, o):
         c = soft(even(r['c'], W), o.get('over', 5)); c = calm(c, o['pops']) if 'pops' in o else c; c = under(shelf(c, o.get('from_', 3200), o['air']), 130, o['low']); n = len(c); a, z = int(.010*SR), int(.07*SR); c[:a] *= np.sin(np.linspace(0, np.pi/2, a))**2; c[-z:] *= np.cos(np.linspace(0, np.pi/2, z))**2
         if o.get('push'):      # the ball of the foot, not the heel: it is off the ground again at once
             t = np.arange(n)/SR; c *= lin(np.interp(t, [0, .10, .17, .235], [0, 0, -5, -14]))
+        if o.get('onego'): c = onego(c, o['onego'])
+        if o.get('falls'): c = falls(c, o['falls'])
         if o.get('rest'): c *= lin(np.interp(np.arange(n)/SR, [0, .1, n/SR], [0, 0, o['rest']]))
         r['c'] = c; r['f'] = feel(c); r['k'] = k50(c); r['b'] = chirps(c)
     # two walks of one passage may begin on different feet: each is laid so that its feet fit those of the first
