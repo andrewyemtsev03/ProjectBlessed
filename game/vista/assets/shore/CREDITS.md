@@ -10,6 +10,7 @@ Everything here is written by the scripts in `tools/vista/shore/`.
 | Empty egg shells (`shell.glb`) | the studio's own | cut out of `egg.glb` by `props/shell.mjs`, no generation of their own |
 | The Tyrant's last kill, the dead tree it scores, six loose bones (`kill` `scored` `bones` `.glb`) | the studio's own | the same way (3 generations, same list) |
 | The headland: its flat top, the rock with the tide pools, the stack with the nests, a heaved-up slab (`table` `pools` `rook` `slab` `.glb`) | the studio's own | the same way (4 generations, same list) |
+| The sea cave: the hewn gateway, the wall the waves have hollowed, the rockfall (`gateway` `hollow` `rockfall` `.glb`) | the studio's own | the same way (3 generations, same list) |
 | Leaves: cycad frond, tree fern, sago frond, broad-leaved spray, umbrella leaf, horsetail (`leaf.avif`, `leafm.avif`) | the studio's own | painted with ChatGPT (`make_image`), relief worked out by `leaves.mjs` |
 | Foam, light on the sea floor, cracks in dried mud, small waves (`foam.avif`, `swell.avif`) | the studio's own | calculated by `water.mjs` |
 | Ripples in the sand (`ripple.avif`) | the studio's own | wind over sand, calculated by `ripples.mjs` |

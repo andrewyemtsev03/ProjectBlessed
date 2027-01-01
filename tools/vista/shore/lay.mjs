@@ -34,6 +34,7 @@ else{const all=new Float32Array(nx*nz*Q),t=Date.now(),rows=24;let next=0;const j
   carcasses:P.CARCASS.map(q=>({id:q.id,pack:q.pack,position:pos(q.at),rotationY:yaw(q.face),size:q.size,built:!!built(q.id)})),
   stops:P.STOPS.map(q=>({id:q.id,area:'lair',what:q.what,position:pos(q.at),radius:q.round,height:q.high,built:!!built(q.id)||!!q.boulder&&boulders.some(b=>Math.hypot(b[1]-q.at[0],b[2]-q.at[1])<.4)})),
   temple:{foot:pos(T.foot),rotationY:r2(T.turn*deg),steps:T.steps,rise:T.rise,run:T.run,width:T.width,door:{at:pos(loc(0,(T.steps-1)*T.run+T.landing)),size:T.door,open:false},plinth:{at:pos(loc(...T.plinth.at)),size:T.plinth.size}},
+  hall:{at:pos(P.HALL.at),radius:P.HALL.radius},gateway:{at:pos(P.GATEWAY.at),rotationY:r2(P.GATEWAY.into*deg),width:P.GATEWAY.width,height:P.GATEWAY.height,long:P.GATEWAY.long,free:P.GATEWAY.free,open:!P.GATEWAY.shut,shut:P.GATEWAY.shut||null},
   nests:P.NESTS.map(([x,z,r,e])=>({position:pos([x,z]),radius:r,eggs:e})),fallen_tree:{from:pos(P.TREE.from),to:pos(P.TREE.to),thick:P.TREE.thick,built:!!built('fallen_tree')},pools:P.POOLS.map(([x,z,r,d,h])=>({position:[x,h,z],radius:r,depth:d})),
   tracks:prints().map(p=>({position:pos(p.at),rotationY:r2(p.turn),left:p.left,fresh:r2(p.fresh)})),scrapes:scrapes().map(p=>({position:pos(p.at),rotationY:r2(p.turn),long:p.long,fresh:p.fresh})),
   bed:{at:P.BED.at,half:P.BED.half,rotationY:r2(P.BED.turn*deg)},falls:await fall(things)};

@@ -20,10 +20,16 @@ export const WAYS={
  nests:[[54,-9,11.5],[54.5,-15.6,14.2]],
  behind_nests:[[59,-28.6,2.3],[56.4,-31.4,2]],
  headland:[[70.5,-5,4.4],[78,-7.5,7.4]],
- cave:[[94.8,4.4,2.7],[95.8,.6,2.5],[97.6,-3.8,3.9],[99.2,-7,3.1]],
+ /* from the bay through its mouth into the hall, and to the sill of the passage at its back (GATEWAY) */cave:[[94.7,5,2.8],[96.6,.9,2.5],[98.1,-3.9,5.0],[94.2,-7.9,3.5],[98,-6.3,4.6],[101.3,-5.6,2.0],[100.18,-8.26,2.0]],
  bar:[[37.6,12,3.6],[41.4,16.6,3],[45.2,20,3.2],[49.6,21.7,4.6]],
  plinth:[[13.4,-4.4,2.4],[12.6,-7.6,1.5],[7.6,-8.7,1.3]],
  stair:[[-3.4,-4.8,4.7],[-2.6,-9.6,4.6]]};
+
+/* THE SEA CAVE, built so that a way onto the island can come up in it: the eastern one of the two (design/world/README.md: Under the Hollow Sea). Until that is built its gateway is shut. Its roof has fallen in: HALL is what is left, open to the sky, its middle and half its width.
+   GATEWAY stands at its back, hewn by the carvers: at, the middle of its passage; into, which way that leads on into the rock (degrees, as rotationY: 0 the sea, 90 east); how wide, how high, how long it is as it was sculpted. A rockfall closes it (things.mjs).
+   Whoever builds the tunnel, or the slab that is to stand there, takes the rockfall away and begins there. For twelve metres on along that line, three to each side, no trunk and no sculpt stands on the hill, only what may go */
+export const HALL={at:[97.6,-5.2],radius:5};
+export const GATEWAY={at:[101.36,-9.88],into:144,width:4,height:3.5,long:5,free:12,shut:'rockfall'};
 
 // the river: x, z, half the width of its bed, height of its water
 export const RIVER=[[32.1,-39.8,4.3,1.55],[31.5,-36.8,4.9,1.54],[31.0,-33,4.4,1.5],[30.0,-28,2.4,1.32],[29.0,-22.6,2.2,1.12],[30.2,-16.6,2.6,.92],[31.4,-10.6,3.8,.72],[31.0,-5.6,3.7,.46],[31.8,-.6,4.0,.22],[33,4.6,5.2,.06],[34,9.4,6.6,0],[34.8,14.6,9.5,0]];
@@ -88,7 +94,7 @@ export const CHEST=[
  {id:'sandbar',position:[49.6,21.8],face:[-.9,-.3],area:'river',hidden:'on the sandbar, reached through the shallows of the river mouth, past the trough of the stalkers'},
  {id:'plinth',position:[8.1,-8.6],face:[.9,.3],area:'temple',hidden:'behind the plinth of the horned statue, in the gap to the jungle; one gets in from its east end'},
  {id:'glade',position:[-68.2,-36.3],face:[.62,.78],area:'pocket',hidden:'at the end of the path that bends away under the tree ferns, behind a fallen trunk'},
- {id:'cave',position:[99.6,-8.2],face:[-.35,.94],area:'cave',hidden:'at the back of the sea cave, on dry sand under the hole in its roof'},
+ {id:'cave',position:[95.2,-8.9],face:[.42,.91],area:'cave',hidden:'in the sea cave, to one side of the gateway, under the overhang where the dripstone hangs; from the beach one does not see it'},
  {id:'nests',position:[56.2,-31.8],face:[.55,.83],area:'nests',hidden:'behind the nests, where the bank folds in'},
  {id:'fallen_tree',position:[-28.5,-48.9],face:[1,.12],area:'lair',hidden:'under the fallen giant, behind the bed of the Tyrant; one gets in round its crown'}];
 

@@ -2,7 +2,7 @@
 
 Every generation costs credits; each was submitted once. All `image_to_model`, family hd, `v3.5-20261108`, geometry detailed, PBR, delight on. Texture extreme (8K) for 1 to 5 and from 8 on, detailed (4K) for 6, 7 and 18. The pictures are in `art/` (sent as PNG, kept as WebP), painted with `make_image` after `design/approved/place-lost-shore.png`.
 
-**Count, 1 January 2027: 26 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Ten more may be used for the headland, the nests, the cave and the glade; of these four are used, all on the headland (23 to 26), and six are left. The nests needed none: the empty shells are cut by hand out of the egg (`props/shell.mjs`).
+**Count, 1 January 2027: 29 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Ten more may be used for the headland, the nests, the cave and the glade; of these seven are used, four on the headland (23 to 26) and three in the cave (27 to 29), and three are left. The nests needed none: the empty shells are cut by hand out of the egg (`props/shell.mjs`).
 
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|
@@ -32,6 +32,9 @@ Every generation costs credits; each was submitted once. All `image_to_model`, f
 | 24 | the stack with the flyers' nests | rook.webp | 01a2d1ae-89ca-735e-9584-6d0a9b5a75f8 | 01a2d1b3-fe71-79b1-a884-fac02ca22657 | beach-rook-v1 |
 | 25 | the rock with the tide pools | pools.webp | 01a2d1ae-8ee5-7c59-aa05-da10e97249a6 | 01a2d1b1-3cdf-7870-bfe0-350b5da85513 | beach-pools-v1 |
 | 26 | a broken slab, heaved up | slab.webp | 01a2d1c5-9afe-7ed6-940e-323927d775cf | 01a2d1c8-1b06-748e-8718-bf8dcbb643bc | beach-slab-v1 |
+| 27 | the hewn gateway at the back of the sea cave | gateway.webp | 01a2d21e-2546-7afc-a075-ead375c13a6d | 01a2d221-4555-7428-884a-578899cbc03f | beach-gateway-v1 |
+| 28 | a wall of the sea cave, hollowed by the waves, with dripstone | hollow.webp | 01a2d21e-2c50-7c92-9140-e26239ad31a3 | 01a2d221-3d03-7188-81b3-31376ffb02c6 | beach-hollow-v1 |
+| 29 | the rockfall that closes the passage | rockfall.webp | 01a2d21e-31b7-79b0-815b-a5f12e9521ee | 01a2d221-2c0b-759d-80e7-968983d8265f | beach-rockfall-v1 |
 
 No. 14 is called `wrack` in the game: `js/assets.js` takes whatever begins with "drift" for a drift of snow.
 
