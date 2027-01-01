@@ -17,27 +17,25 @@
   "fs_766213"
  ],
  "boards/sprint": [
-  "fs_740296",
-  "fs_641385",
+  "fs_565713",
   "jv_clothes1",
   "jv_clothes2"
  ],
  "sand/walk": [
-  "fs_705743"
+  "fs_571950",
+  "fs_571945"
  ],
  "sand/run": [
-  "fs_564893"
+  "fs_571951"
  ],
  "sand/sprint": [
-  "fs_705743",
-  "jv_clothes1",
-  "jv_clothes2"
+  "fs_571948"
  ],
  "paving/walk": [
   "fs_795517"
  ],
  "paving/run": [
-  "fs_273117"
+  "fs_558812"
  ],
  "paving/sprint": [
   "fs_547276",
@@ -70,10 +68,41 @@
   "jv_rl1035"
  ],
  "deepsnow/run": [
-  "fs_788032"
+  "fs_773740"
  ],
  "deepsnow/sprint": [
-  "jv_rl1035",
+  "fs_773740"
+ ],
+ "wetstone/walk": [
+  "fs_770085"
+ ],
+ "wetstone/run": [
+  "fs_770085"
+ ],
+ "wetstone/sprint": [
+  "fs_770085",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "tile/walk": [
+  "fs_555868"
+ ],
+ "tile/run": [
+  "fs_555868"
+ ],
+ "tile/sprint": [
+  "fs_558812",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "brick/walk": [
+  "fs_558812"
+ ],
+ "brick/run": [
+  "fs_558812"
+ ],
+ "brick/sprint": [
+  "fs_558812",
   "jv_clothes1",
   "jv_clothes2"
  ]

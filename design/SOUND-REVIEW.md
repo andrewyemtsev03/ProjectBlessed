@@ -126,13 +126,31 @@ No sand is added behind the steps any more: what moves is in the recordings. Sno
 |---|---|
 | packed snow | **IN THE GAME**: walk without a4 (double knock), run without b3 a4 b7, sprint without b0 b2; level as supplied. Left: walk 4+3, run 5+6, sprint 5+3 |
 | the shrine's other floors | the old wet stone by the fire 5 dB down, the old deep snow 4 dB down, until theirs pass |
-| tombs | **IN THE GAME** as a stopgap: `tile` uses the stone set (`of: 'stone'` in sound.js: STRIDES); tile still gets recordings of its own |
+| tombs | **IN THE GAME** as a stopgap: `tile` uses the stone set (`LENT` in sound.js) until `tile-own` is taken out of HELD |
 | deep snow walk | KEEP without a1 a3 a4 a5, held |
 | deep snow run | REDO: short airy bursts, clatter, no sinking |
 | deep snow sprint | REDO: clearly accelerated walking; b4 a hard knock. Wanted for both: someone really running and sprinting through loose powder over a packed base, breaking through, sinking, dragging snow forward. The level is right |
 | sand | REDO, all three, the second time. Walk: loose bright scatter like gravel or crumpled paper, b9 a hollow gulp. Run: wet, sticky slap and suction (a0 a2 a3 a4 a6). Sprint: fast little slaps, no stronger push; from run to sprint he changes his shoes. Wanted: boots in loose DRY sand at all three speeds, from one source if possible, a soft landing, grains moving long and unevenly behind the sole. Search wider first; if there is no true run or sprint, say so and do not shorten walks |
 
 Since the sideways and backward runs (js/hero-strafe.js) both boots can report a landing 0 to 40 ms apart; js/ear.js lets only one through within 110 ms.
+
+**The third cut** (agent 173, 2027-01-01, all held back, nobody has listened yet; clips `steps-<ground>-<gait>-{old,new,takes}` and `small-<number>-<name>-{old,new}`):
+
+| set | takes, left + right | the recording |
+|---|---|---|
+| sand, all three | 7+7 each | one author, one session, one tray of loose sand (Joao_Janz, Footsteps_Sand 1 to 4): four separate passages that go from long and slow to short and hard. Walk 2 and 1 with the foot lifting out at the end, run 3, sprint 4. Nothing is shortened and nothing laid over it. His pages do not say how fast he goes, what he wears, or that the sand is dry; that it is dry and that 3 and 4 serve as run and sprint is read from the pictures |
+| deep snow run, sprint | 7+7, 7+7 | boots on powder snow, no noise behind them; he walks, then really runs (one step in 470 ms: run), then faster (390 ms: sprint). Late cracks of the crust are let down. The passed walk is untouched |
+| wet stone (new: `steps-wetstone`) | 7+7, 6+6, 6+6 | wet boots on rock, walk and a real run. There is NO true sprint: its takes are other steps of the same run with a shorter push |
+| paving run | 5+6 | mountain boots really running on rock; toned towards the passed walk |
+| boards sprint | 6+6 | a real run on a solid wooden floor, one microphone |
+| tile (new: `tile-own`; held back, the tombs keep the steps on stone) | 4+4, 6+5, 6+6 | mountain boots on tile, walk and a real run; the sprint is the fast run on rock, toned towards it |
+| brick (new: `steps-brick`) | 7+7, 6+6, 6+6 | the same mountain boots on rock: walk, run, fast run, toned towards wet stone. No recording of boots on wet brick was found |
+| 5 `hero-wound` | 5 | a fist's weight, a heavy cloth and a leather hit, a short breath out 70 ms later |
+| 6 `runner-feet` | 6 | the firm sand passage slowed for weight, a drag through sand for the claws, a little grit |
+| 7 `ui-look` | 6 | the evenest 130 ms of somebody unrolling stiff parchment, no click in front |
+| 8 `body-burn` | 4 | a torch swung about: two or three uneven flares in .8 s, embers far behind; begins softly |
+| 9 `runner-throat` | 3 | an alligator's growl shut three or four times at uneven moments, its hiss as breath between |
+| 10 `hand-slosh` | 3 | a big bottle, partly full: tipped, stopped, turned back |
 
 ### The held-back sets
 
