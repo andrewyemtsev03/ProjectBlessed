@@ -2,7 +2,7 @@
 
 Models for dressing the south-west mainland, in `game/vista/assets/world/green/<name>/<name>.glb`; `kit.json` beside them lists size, footprint, triangles and how to place each. **No beasts on anything**: the owner keeps the dinosaurs to the island. Same pipeline as the Lost Shore's sculpts (`tools/vista/shore/props/`).
 
-Names come from `design/world/first-green/assets.md`; a variant is a file of its own, for the game draws a file as one thing. Done: the road's edge stones (`road_wall*`), tree ferns and cycads, the watchers, waystones, bridge, watch floor, the carvers' doorway, sledge, blocks, half-cut guardians and scaffold, the strangler fig, the Lone Fig and its inn, mangrove, reeds, turf and the temple road. To come: the rest of that list.
+Names come from `design/world/first-green/assets.md`; a variant is a file of its own, for the game draws a file as one thing. Done: the road's edge stones (`road_wall*`), tree ferns and cycads, the watchers, waystones, bridge, watch floor, the carvers' doorway, sledge, blocks, half-cut guardians and scaffold, the strangler fig, the Lone Fig and its inn, mangrove, reeds, turf and the temple road, the camp's tools, the work roof, raft and hull, the brook's stepping stones. `warm_room` and `stilt_house`. The first meadow outside the Shore Gate: grasses, herbs, bare earth, wallow, field wall, old road slabs, fallen drum, hay rack and heap, stump. The list is done. No roof in this game is ever taken off or made thin: houses keep what matters on an open floor on the camera's side (`front` in kit.json).
 
 ## Order
 
@@ -12,8 +12,13 @@ Names come from `design/world/first-green/assets.md`; a variant is a file of its
 2. `../shore/props/raw.mjs <raw>/<name>` unpacks a sculpt. `fit.mjs`: where its corners go; `quad` lays the four corners it really has onto a true rectangle, so the edge stones join. `thin.mjs <raw> <name>` makes the game's file (a copy of the shore's with its own list and folder).
 3. Plants: `thin.mjs <raw> fern-trunk <raw>/fern-trunk/thin.glb`, `stem.py <raw>/fern-trunk <raw>/fern-trunk` (foot and shaft taken off as on a lathe), `leaves.py <leaves>` (side leaves cut out of a painted frond), `plants.mjs <raw> <leaves>`. Every crown is set by the numbers in `PLANTS`.
 4. The watch floor and the bridge's paving: `flat.py <raw>/floor-bands <floor.npz>` (the carved panel as pictures), `floor.py <floor.npz> <flat>` (its courses bent round the half circle, wear laid over all), `sheet.mjs <flat>` (the game's files), `ropes.py <flat>` (the sledge's ropes), `rim.mjs <raw>` (the low wall, out of two edge stones). Do this before `thin.mjs` makes `bridge_span` and `guardian_headless`: they take their deck and their broken stone from `<flat>` (`SHEETS`).
+   `camp.mjs <raw>` makes `camp_kit` out of its three sculpts.
 5. `kit.mjs` writes `kit.json`. `look.py` a render without a window, `ingame.mjs <out.png> [road|watchers|giant] [distance]` one look in `world.html`, in the place of its test court; no file of the game is changed.
 
 Leaves are matt on purpose (roughness .92 and .80): glossier ones turn white under the open country's sky.
 
+`light.mjs` after every change of `great_fig`: its thinned copy for light and shade.
+
 The great trees: `thin.mjs <raw> fig <raw>/fig/thin.glb` (so too great_fig, mangrove), `boughs.py <leaves>` (leaf pictures), `trees.mjs <raw> <leaves> [name ..]` (limbs, crowns, turf, reeds). Where the limbs were sawn off (middle, direction, radius in the sculpt's measures) stands in `cuts/`. The game's sun takes cut-out leaves for whole squares: turf and reeds stand without a shadow.
+
+The first meadow: `thin.mjs` for `old_stump`, `hay_heap`, `hay_rack` and `hog_wallow` writes to `<raw>/<name>/thin.glb`, for the walls, slabs and drum straight into the game; `meadow.py <leaves>` (pictures of plants and earth), `meadow.mjs <raw> <leaves> [name ..]` (all else, and what grows round those four). `TINT` in it holds the plants down to the turf's green: under the open country's sun, without shadows, the painted colours stood bleached. `matt` in `fit.mjs` is the least roughness: wet mud below .7 turns white from above.

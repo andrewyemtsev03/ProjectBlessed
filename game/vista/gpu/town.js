@@ -1,9 +1,9 @@
-// What the town (js/place-town.js) has and no other place: a clear morning that hardly moves on, mist deep in the gorge under it, gulls far below. Sun and shadows are those of the Lost Shore (shore-sun.js: the fine map goes along with him, the coarse one holds the whole gorge), dust and the light on whoever stands in the sun are the red canyon court's.
+// What the town (js/place-town.js) has and no other place: a clear morning that hardly moves on, mist deep in the gorge under it, gulls far below. Sun and shadows are those of the Lost Shore (shore-sun.js: the fine map goes along with him, the coarse one holds the whole gorge), dust and the light on whoever stands in the sun are the red canyon court's. The falls and their spray: gpu/town-water.js.
 // Its own: wgsl/town-haze.wgsl (the air, with the mist), wgsl/town-thru.wgsl (the sky, and how little light comes down), wgsl/town-fill.wgsl (what this paving sends back).
 // main.js loads this file for the town alone: prepare(g) before the first shader, then the world calls hour, start, step, before and late.
-import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './shore-sun.js';import {Air as Dust,FILES as AIR} from './court-air.js';
+import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './shore-sun.js';import {Water} from './town-water.js';import {Air as Dust,FILES as AIR} from './court-air.js';
 export const CLOCK='vista-clock-town';
-export const FILES=['court-tap','court-soft','court-sight','town-thru','town-haze','court-medium','town-fill',...AIR];
+export const FILES=['court-tap','court-soft','court-sight','town-thru','town-haze','court-medium','town-fill','town-water','town-at',...AIR];
 export const prepare=async g=>{g.alias={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'town-thru',air:'town-haze',medium:'court-medium','wax-none':'town-fill'};frame.uGridC.value=1.2;await g.load(FILES)};
 // each visit begins at half past nine; in an hour of play it goes on to LAST and stays there, so that the shadows of the chains stay long
 const START=9.5,LAST=10.1,CREEP=.0024;
@@ -31,7 +31,7 @@ class Air extends Dust{constructor(w,p){super(w,{...p,falls:[{top:[0,-90,0],to:[
  draw(pass,tD){const k=this.k,r={tD,S:this.s,D:this.db,U:this.ub,Q:this.q},go=(p,n)=>{if(!(n>=1))return;p.use(pass,r);pass.draw(6,Math.round(n))};go(k.mote,700*this.t);if(frame.uTime.value-this.live<3.2){go(k.puff,PUFFS);go(k.grain,GRAINS)}}}
 export class Town{
  static weather(w){return new Air(w,w.place)}
- constructor(world){this.w=world;const p=world.place;this.soil=true;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();world.trail=new Trail(world.g,p,world.tier.trail);
+ constructor(world){this.w=world;const p=world.place;this.soil=true;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();world.trail=new Trail(world.g,p,world.tier.trail);this.falls=new Water(world,p.waters);
   /* where the clock was left does not count here: main.js reads it after this */try{localStorage.removeItem(CLOCK)}catch{}const c=world.clock;c.hours=START;c.haste=1;c.rate=CREEP;this.fog=p.fog;this.vx=this.vz=this.speed=0}
  // what time it is, and all that follows from it, written once a frame into the numbers every shader reads
  hour(h){const o=this.now,F=frame,L=this.w.place.look,c=this.w.clock,f=this.fog;if(c.rate===CREEP&&c.to===null&&h>=LAST&&h<LAST+.1)c.rate=0;for(const [k,v] of LOOK)o[k]=Array.isArray(v)?v.map(q=>q(h)):v(h);
@@ -46,7 +46,7 @@ export class Town{
  start(){if(this.w.subject)this.known(this.w.subject.root)}
  // whoever moves here is told to the light by a mark on his surfaces, so that sunlit stone and sky light him finely (wgsl/town-fill.wgsl). k: how much of it he takes
  known(root,k=1){root.traverse(m=>{const M=m.material;if(!m.isMesh||!M?.again||M.userData.known)return;M.userData.known=true;const p=M.userData.o.paint;M.again({paint:c=>{p?.(c);c.cover.assign(k)}})})}
- step(dt,t){const s=this.w.subject;{const q=this.was??={x:s?.p.x||0,z:s?.p.z||0};if(s)this.sun.follow(s.p);if(s&&dt>0){let vx=(s.p.x-q.x)/dt,vz=(s.p.z-q.z)/dt;if(Math.hypot(vx,vz)>14)vx=vz=0;const k=1-Math.exp(-dt*16);this.vx+=(vx-this.vx)*k;this.vz+=(vz-this.vz)*k;this.speed=Math.hypot(this.vx,this.vz);q.x=s.p.x;q.z=s.p.z}}
+ step(dt,t){const s=this.w.subject;{const q=this.was??={x:s?.p.x||0,z:s?.p.z||0};if(s)this.sun.follow(s.p);/* the hearth of the Rest Place burns only as long as the eye can see it */{const f=this.w.place.fires[0],b=this.w.fires.big;if(s&&f&&b){b.on=Math.hypot(s.p.x-f.pos[0],s.p.z-f.pos[2])<44;const e=this.w.fires.ps[0];if(e&&e!==this.w.fires.torch?.sp)e.off=!b.on}}if(s&&dt>0){let vx=(s.p.x-q.x)/dt,vz=(s.p.z-q.z)/dt;if(Math.hypot(vx,vz)>14)vx=vz=0;const k=1-Math.exp(-dt*16);this.vx+=(vx-this.vx)*k;this.vz+=(vz-this.vz)*k;this.speed=Math.hypot(this.vx,this.vz);q.x=s.p.x;q.z=s.p.z}}
   this.w.weather.step(dt,t);if(this.w.clock.to!==null)this.jump=.7;else if(this.jump>0)this.jump-=dt;this.w.probes.haste=this.jump>0?2.5:1}
  before(){}
  late(e){this.sun.draw(e)}

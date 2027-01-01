@@ -32,7 +32,7 @@ The same body, moves and rules. `python $K/7_paint.py $W barn`, `python $K/8_dum
 
 The man is `js/hauler.js` (body and senses), `man-pose.js` (how a man of this build moves; no Hauler in it), `hauler-clips.js` (his moves as tables), `hauler-snd.js`, `rope.js` (a rope between two, with weight, that can be cut), `roam-hauler.js` (how the pairs fight, with THE OWNER'S NUMBERS on top). `H` is `tools/vista/world-foes/hauler`, `M` a work folder.
 
-1. `HERO_MODULES=... node $S/1_shape.mjs` * with the length `h1.95` (his height), then `node $K/2_mid.mjs`
+1. `HERO_MODULES=... node $S/1_shape.mjs` * with the length `h1.95` (his height). Not `2_mid.mjs`: that is for the hogs and fails on a man
 2. `python $H/4_weights.py $M` (the bones and the points where rope and hands are: `rig.py`)
 3. `AXIS=1 node $S/5_near.mjs $M 21000 '[[1.64,1.96,2.0],[0.60,1.0,0.85],[0,0.2,1.2]]'` (finer parts by height)
 4. `python $S/6_bake.py $M unwrap`, then `bake color|normal|rm|ao 2048 .03`
@@ -42,3 +42,39 @@ The man is `js/hauler.js` (body and senses), `man-pose.js` (how a man of this bu
 To look: `node $H/sketch.mjs $M out.jpg "haul@3.5" "die" "up/-1"` draws the moves without a browser; `node $H/look.mjs men|rope|cut` takes pictures of the running game.
 
 Another masked man: `create({kind,does})` in `hauler.js` takes another body file with the same bones and another table of moves. In a place: `kind:'hauler'`, always an even number (`size:2`, `4`, `8`), at least 14 m of flat ground.
+
+## The Rope men
+
+A Hauler's body with other gear, made in code: `js/roam-ropeman.js` (how they fight, with THE OWNER'S NUMBERS on top), `ropeman-clips.js` (moves), `ropeman-snd.js`, `rope-line.js` (the sling, its stone, the line with the hook), `roam-marks.js` (two kinds share the ground marks). `T` is `tools/vista/world-foes/ropeman`, `M` the Hauler's work folder after his step 5.
+
+1. `python $T/make.py $M $RM`, `FOE_DIR=world/foes node $S/9_pack.mjs $RM 5600` * (gear: `gear.py`)
+2. `python $T/line.py $LM`, `FOE_DIR=world/foes node $S/9_pack.mjs $LM 2400` * (the joint lengths stand in `rope-line.js` too: `DS`, `DL`)
+
+To look: `DOES=ropeman-clips node $H/sketch.mjs $RM out.jpg "sling_wind"` without a browser; `node $T/look.mjs ropemen|watch` and `node $T/look-hook.mjs` in the running game.
+
+In a place: `kind:'ropeman'`, `size:3`. They keep 7 to 10 m from him, so 12 m of open, fairly even ground all round the middle; steps over 0.55 m end the lane of a hook. Haulers whose ground is nearer than 14 m wake with them, and they fight as one (`?enemy=watch`).
+
+## The Quarry King, and every ape after him
+
+`js/quarryking-rules.js` (his fight, with THE OWNER'S NUMBERS on top), `fight-quarryking.js` (how it meets the fight: marks, dust, floor), `quarryking.js` (ape, rope, block and slab together), `ape-pose.js` (how an ape moves; no King in it), `quarryking-clips.js` (his moves as tables), `king-rope.js` (rope and block), `quarryking-snd.js`, `roam-quarryking.js` (lone great beast), `gpu/king-ground.js` (ploughed line, craters, holes), `place-sundial-king.js` (his court, for the trial only). `Q` is `tools/vista/world-foes/king`, `A` a work folder.
+
+1. `HERO_MODULES=... node $S/1_shape.mjs raw.glb $A h4.6 +x` *, `node $Q/2_mid.mjs $A`, `python $Q/4_weights.py $A` (bones and points: `rig.py`; it also cuts the lips apart)
+2. `AXIS=1 node $S/5_near.mjs $A 62000 '[[3.35,4.6,1.7],[0.45,1.18,1.35]]'`, `python $Q/6_unwrap.py $A` (not the unwrap of `6_bake.py`: it never ends on the fur), then `python $S/6_bake.py $A bake color|normal|rm|ao 2048 .12`, all four at once
+3. `python $Q/7_paint.py $A`, `python $Q/8_dump.py $A` (mouth and teeth), `FOE_DIR=world/foes node $S/9_pack.mjs $A 20000` *
+4. Block `block.py` (far 1400), rope `rope.py` (2600), slab `slab.mjs` * (500), each packed the same way
+
+To look: `WIDE=5.4 node $Q/sketch.mjs $A out.jpg "walk@2.5%90" round` without a browser; `node $Q/look.mjs sit,drag,run,round,down,fists,look,two,slab,three,dazed,die,rules` in the running game.
+
+**The Bough apes on his bones.** A new body goes through steps 1 to 3 with its own height; `rig.py` holds the joints as shares of the King's 4.6 m, so scale them, and keep the bone names. In the game: `new Pose(bones,probe(bend,names),seed,CLIPS,scale)`, scale = height upright / 4.6 (1.6 m: .35), with a table of their own like `quarryking-clips.js`; gait, knuckles on the ground, looking and flinching come with it. Nothing in `ape-pose.js` knows the rope: leave out `orbit`, `pull` and `turns`.
+
+In a place: `kind:'quarryking'` at a `lone` spot. He needs a flat floor of slabs 26 m across, free within 11 m of its middle; two standing stones over 2 m thick at the edge, seen from the middle, as solids (there he is dazed); nothing hanging lower than 8 m. Leash 26 m.
+
+## The Bough apes
+
+Three lean apes of a pack (`?enemy=apes`), a body of their own (one Tripo generation: the King's gorilla could not be made this lean, and the approved sheet has another head), on the King's bone names, made 4.6 m tall like him and shown at 1.6 / 4.6.
+
+`js/roam-ape.js` (THE OWNER'S NUMBERS on top; the pack: who throws, who waits in the tree, pairs, jumping back, the last one), `ape.js` (the animal), `ape-clips.js` (its moves as tables; `onTrunk` and `feet`: how it holds on to a trunk of any thickness), `ape-things.js` (stone and leaves, one small body `apethings`), `ape-snd.js` (all borrowed, wanted sounds beside each line), `gpu/drop-shade.js` (the shadow that grows on the ground), `place-sundial-apes.js` (the trial ground).
+
+The body: as the King, with the scripts of `ape/`: `$S/1_shape`, `$S/../king/2_mid`, `ape/4_weights.py W`, `AXIS=1 $S/5_near W 21000 '[[3.5,4.6,1.7],[0.8,1.7,1.35]]'`, `ape/6_unwrap.py W`, `$S/6_bake.py W bake color|normal|rm|ao 2048 .12`, `ape/7_paint.py W`, `ape/8_dump.py W`, `FOE_DIR=world/foes $S/9_pack.mjs W 5000`. Moves without a browser: `DOES=ape-clips WIDE=8 node king/sketch.mjs W out.jpg "hop@7.5" "climb" ...`. In the game: `node ape/look.mjs near|begins|pack|last`.
+
+In a place: `kind:'ape'` in a `pack` spot with `trees:[[x,z,r,h,lx,lz],..]`: middle, how thick (radius), how high, and how far the trunk leans to x and z with every metre (`ape/trunk.mjs` measures it from the glb; turn it with the tree), in metres of the place. Or the place answers `climbs(x,z,r)` with the same list. Without trees they fight on the ground: nobody drops and the last one does not climb. Trunks: bare to 6.5 m, crown not under 7.5 m (else it hides the ape), radius up to .45; two or more within 7 m of the middle; 3 m of open flat ground round each, 14 m across for the fight. Measured at the scale 1: `treefern-12` .27, 9.8, -.018, -.052 (right); `treefern-8` has its crown too low.

@@ -7,18 +7,19 @@
      his footprints                    gpu/shore-trail.js, as on the shore
      the key light on him              gpu/hero-rim.js (KEYS.wild below): it looks at him alone and knows no bounds
    prepare(g) comes before the first shader, as for every place with files of its own */
-import * as THREE from 'three';import {wears} from '../hero-wet.js';import {frame} from '../frame.js';import {Shore} from '../shore.js';import {Tracks,FILES as TRACKS} from '../shore-trail.js';import {Sky,FILES as SKY} from '../shore-sky.js';import {Air as Dust,FILES as AIR} from '../shore-dust.js';import {KEYS} from '../hero-rim.js';import {Sun} from './sun.js';import {Window} from './probes.js';import {Water,FILES as WATER} from './sea.js';import {Leaves,FILES as LEAVES} from './leaves.js';import {Grass,FILES as GRASS} from './grass.js';
+import * as THREE from 'three';import {wears} from '../hero-wet.js';import {frame} from '../frame.js';import {Shore} from '../shore.js';import {Tracks,FILES as TRACKS} from '../shore-trail.js';import {Sky,FILES as SKY} from '../shore-sky.js';import {Air as Dust,FILES as AIR} from '../shore-dust.js';import {KEYS} from '../hero-rim.js';import {Sun} from './sun.js';import {Window} from './probes.js';import {Water,FILES as WATER} from './sea.js';import {Leaves,FILES as LEAVES} from './leaves.js';import {Grass,FILES as GRASS} from './grass.js';import {FILES as TOWN} from './town.js';
 /* where the open country needs a shared shader to say something else it has a file of its own, and g.alias gives it out under the shared one's name. NEVER look for a line in another topic's shader and change it: on the day that line changes, this page is gone.
      world-at  where a point of the picture lies, from the eye out and not from nought: as exact a kilometre from nought as beside it
      gi        light lent by the points round him, and by none beyond them
+     shore-dust  what feet and falling bodies throw up is earth, not the sand of the beach
      join      the air laid over hills that stand two kilometres off
      wax-none  the fine light on him comes from the ground he stands on, not from pale sand */
-const OWN={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'wild-thru',air:'wild-haze',medium:'wild-medium','medium-at':'wild-medium-at','wax-none':'wild-fill',join:'wild-join',gi:'wild-gi','world-at':'wild-world-at'};
-export const FILES=[...new Set([...Object.values(OWN),'wild-clear',...WATER,...LEAVES,...GRASS,...AIR,...TRACKS,...SKY])];
+const OWN={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'wild-thru',air:'wild-haze',medium:'wild-medium','medium-at':'wild-medium-at','wax-none':'wild-fill',join:'wild-join',gi:'wild-gi','world-at':'wild-world-at','shore-dust':'wild-dust','town-at':'wild-town-at'};
+export const FILES=[...new Set([...Object.values(OWN),'wild-clear',...WATER,...LEAVES,...GRASS,...AIR,...TRACKS,...SKY,...TOWN])];
 export const prepare=async g=>{frame.uGridC.value=1.2;await g.load(FILES);g.alias=OWN};
 // his light in the open: as in the sun court, a little less, for here the sky is all round him
 KEYS.wild={to:.66,k:4.6,c:[.95,1,1.07],sheen:.005};
-/* the haze over kilometres: how much a metre has at the sea, and how high it reaches */export const FAR={a:.00021,high:620};
+/* the haze over kilometres: how much a metre has at the sea, and how high it reaches */export const FAR={a:.00032,high:620};
 const hour=Shore.prototype.hour;
 export class Wild{
  static weather(w){return new Dust(w,{...w.place,land:w.place.land})}
@@ -39,7 +40,7 @@ export class Wild{
  start(){const s=this.w.subject;if(s){wears(s);this.known(s.root)}}
  step(dt,t){const s=this.w.subject;if(s){const p=s.p,q=this.was??={x:p.x,z:p.z},y=this.land.ground(p.x,p.z);this.sun.follow(p);if(dt>0){let vx=(p.x-q.x)/dt,vz=(p.z-q.z)/dt;if(Math.hypot(vx,vz)>14)vx=vz=0;const k=1-Math.exp(-dt*16);this.vx+=(vx-this.vx)*k;this.vz+=(vz-this.vz)*k;this.speed=Math.hypot(this.vx,this.vz);q.x=p.x;q.z=p.z}
    /* asked at one spot after the other round him, so that the colour glides */const n=this.n=(this.n||0)+1,a=n*2.39996,r=2+(n%7)*1.5,c=this.land.hue(p.x+Math.cos(a)*r,p.z+Math.sin(a)*r),k=this.level===undefined?1:1-Math.exp(-Math.max(dt,0)*1.1);for(let i=0;i<3;i++)this.tint[i]+=(c[i]-this.tint[i])*k;this.level=this.level===undefined?y:this.level+(y-this.level)*(1-Math.exp(-Math.max(dt,0)*1.5));this.ambient();this.local(p);this.w.probes.go(p,y)}
-  this.w.weather.step(dt,t);this.sky.step(dt);this.sea.step(dt,t);if(this.w.clock.to!==null)this.jump=.7;else if(this.jump>0)this.jump-=dt;this.w.probes.haste=this.jump>0?2.5:1}
+  if(s)this.rests(s.p);this.w.weather.step(dt,t);this.sky.step(dt);this.sea.step(dt,t);if(this.w.clock.to!==null)this.jump=.7;else if(this.jump>0)this.jump-=dt;this.w.probes.haste=this.jump>0?2.5:1}
  before(e){this.plants?.cull(e);this.lawn?.cull(e);this.sky.before(e,frame.uMoonDir.value,frame.uMoonCol.value);this.sea.before(e,frame.uMoonCol.value)}
  late(e){this.sun.draw(e)}
  resize(w,h){this.sea?.resize(w,h)}
@@ -48,4 +49,4 @@ export class Wild{
  // he has been set somewhere else, far off
  leap(){this.level=undefined;this.was=null;this.w.probes.jump()}
 }
-Wild.prototype.known=Shore.prototype.known;
+Wild.prototype.known=Shore.prototype.known;Wild.prototype.rests=Shore.prototype.rests;

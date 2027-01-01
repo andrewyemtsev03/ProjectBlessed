@@ -25,6 +25,12 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | kilnsand/run | fs_530589 |
 | kilnsand/sprint | fs_530589, jv_clothes1, jv_clothes2 |
 | kilnsand/walk | fs_530589 |
+| litter/run | fs_319225, fs_455063 |
+| litter/sprint | fs_770095, fs_455063, jv_clothes1, jv_clothes2 |
+| litter/walk | fs_264474, fs_455063 |
+| mud/run | fs_488076 |
+| mud/sprint | fs_770095, fs_487875, fs_488076, jv_clothes1, jv_clothes2 |
+| mud/walk | fs_487875, fs_488068 |
 | paving/run | fs_558812 |
 | paving/sprint | fs_547276, jv_clothes1, jv_clothes2 |
 | paving/walk | fs_795517 |
@@ -61,6 +67,10 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | fs_264474 | [Footsteps Dirt 02](https://freesound.org/s/264474/) | aglinder |
 | fs_319225 | [Running Dirt Tennis Shoes.wav](https://freesound.org/s/319225/) | worthahep88 |
 | fs_452004 | [footsteps heavy rubber boots semipacked some crusty snow run fast speed.flac](https://freesound.org/s/452004/) | kyles |
+| fs_455063 | [footsteps-wet-leaves.wav](https://freesound.org/s/455063/) | audioninja001 |
+| fs_487875 | [Footsteps_Mud_03.wav](https://freesound.org/s/487875/) | BenDrain |
+| fs_488068 | [Footsteps_Mud_01.wav](https://freesound.org/s/488068/) | BenDrain |
+| fs_488076 | [Footsteps_Mud_05.wav](https://freesound.org/s/488076/) | BenDrain |
 | fs_530588 | [Footsteps_Boots_Tile_Mono.wav](https://freesound.org/s/530588/) | Nox_Sound |
 | fs_530589 | [Footsteps_Boots_Gritty_Ground_(Gravel).wav](https://freesound.org/s/530589/) | Nox_Sound |
 | fs_533871 | [Steps on Debris of Tile, Garbage](https://freesound.org/s/533871/) | MarStan |

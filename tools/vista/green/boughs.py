@@ -1,5 +1,5 @@
 # The leaf pictures of the trees, the turf and the reeds, out of the painted cut-outs in art/.   python boughs.py <out folder>
-#   fig, mangrove: four boughs in a square, each laid of many painted sprays, the lower ones darker, each leaning its own way in the map of normals | turf: a row of four moss mats, under it six tufts | reed: six reeds | bark: the wood of the drawn limbs
+#   fig, mangrove: sixteen twigs and boughs, laid of the painted sprays, each leaning its own way in the map of normals | turf: a row of four moss mats, under it six tufts | reed: six reeds | bark: the wood of the drawn limbs
 import sys,os,math,numpy as np
 from PIL import Image,ImageFilter
 out=sys.argv[1];art=os.path.join(os.path.dirname(os.path.abspath(__file__)),'art');os.makedirs(out,exist_ok=True)
@@ -23,23 +23,33 @@ def write(name,c,a,nx,ny,mx=.75):
     im(np.dstack([bleed(c,a),a])).save(f'{out}/{name}_c.png');nx=np.clip(nx*(a>.3),-mx,mx);ny=np.clip(ny*(a>.3),-mx,mx);n=np.dstack([nx,ny,np.ones_like(nx)]);n/=np.linalg.norm(n,axis=-1,keepdims=True);im(n*.5+.5).save(f'{out}/{name}_n.png');print(name,c.shape[:2],'covered %.2f'%(a>.36).mean())
 def tone(c,sat,gain,mul=(1,1,1)):
     g=c.mean(-1,keepdims=True);return np.clip((g+(c-g)*sat)*gain*np.array(mul,'f4'),0,1)
-def bough(name,src,size,rings,seed,sat,gain,mul):
-    a=cut(src);h=a.shape[0]//2;S=[im(a[y:y+h,x:x+h]) for y in(0,h) for x in(0,h)];S=[s.crop(s.getbbox()) for s in S];W=2048;C=np.zeros((W,W,3),'f4');A=np.zeros((W,W),'f4');NX=np.zeros((W,W),'f4');NY=np.zeros((W,W),'f4');R=np.random.default_rng(seed)
-    for q in range(4):
-        cx,cy=512+1024*(q%2),512+1024*(q//2);c0=R.uniform(0,6.28);B=[math.ceil(0),]
-        for far,n,sh in rings:# far: how far from the middle a spray's foot stands, n sprays, sh how bright
-            for i in range(n):
-                t=c0+6.283*(i+R.uniform(-.28,.28))/n;c0+=1.1/n;s=S[R.integers(4)];k=size*R.uniform(.86,1.12)*1024/s.height;p=s.resize((int(s.width*k),int(s.height*k)),Image.LANCZOS)
-                if R.random()<.5:p=p.transpose(Image.FLIP_LEFT_RIGHT)
-                L=Image.new('RGBA',(p.width*2,p.height*2));L.paste(p,(p.width//2,0));ang=math.degrees(t)-90;L=L.rotate(ang,Image.BICUBIC,expand=True)# its foot is the middle of L
-                f=far*1024*R.uniform(.8,1.2);ox,oy=int(cx+math.cos(t)*f-L.width/2),int(cy-math.sin(t)*f-L.height/2);l=np.asarray(L,'f4')/255
-                x0,y0=max(ox,cx-508),max(oy,cy-508);x1,y1=min(ox+L.width,cx+508),min(oy+L.height,cy+508);l=l[y0-oy:y1-oy,x0-ox:x1-ox];sl=(slice(y0,y1),slice(x0,x1));m=l[...,3:]
-                sd=np.asarray(im(np.pad(l[...,3],0)).filter(ImageFilter.GaussianBlur(9)),'f4')/255;C[sl]*=(1-.34*sd[...,None]*(1-m))# shade on what lies under it
-                b=sh*R.uniform(.86,1.10);C[sl]=C[sl]*(1-m)+l[...,:3]*b*m;A[sl]=np.maximum(A[sl],l[...,3]);e=.34;NX[sl]=NX[sl]*(1-m[...,0])+math.cos(t)*e*m[...,0];NY[sl]=NY[sl]*(1-m[...,0])+math.sin(t)*e*m[...,0]
+def fans(name,src,seed,sat,gain,mul):
+    # sixteen twigs in a square of four by four, each from its foot (bottom, middle) upward: two rows of single painted sprays, two rows of boughs, a dark twig with seven to nine small sprays along it
+    a=cut(src);h=a.shape[0]//2;S=[im(a[y:y+h,x:x+h]) for y in(0,h) for x in(0,h)];S=[s.crop(s.getbbox()) for s in S];W=2048;K=512;C=np.zeros((W,W,3),'f4');A=np.zeros((W,W),'f4');NX=np.zeros((W,W),'f4');NY=np.zeros((W,W),'f4');R=np.random.default_rng(seed)
+    def put(cell,px,py,ang,size,bright):# foot at px,py of the cell, ang degrees from upright, size of the cell
+        s=S[R.integers(4)];k=size*K/s.height;p=s.resize((max(1,int(s.width*k)),max(1,int(s.height*k))),Image.LANCZOS)
+        if R.random()<.5:p=p.transpose(Image.FLIP_LEFT_RIGHT)
+        L=Image.new('RGBA',(p.width*2,p.height*2));L.paste(p,(p.width//2,0));L=L.rotate(-ang,Image.BICUBIC,expand=True);X,Y=(cell%4)*K,(cell//4)*K;ox,oy=int(X+px*K-L.width/2),int(Y+py*K-L.height/2);l=np.asarray(L,'f4')/255
+        x0,y0=max(ox,X+3),max(oy,Y+3);x1,y1=min(ox+L.width,X+K-3),min(oy+L.height,Y+K-3)
+        if x1<=x0 or y1<=y0:return
+        l=l[y0-oy:y1-oy,x0-ox:x1-ox];sl=(slice(y0,y1),slice(x0,x1));m=l[...,3:];sd=blur(l[...,3],6);C[sl]*=(1-.42*sd[...,None]*(1-m));C[sl]=C[sl]*(1-m)+l[...,:3]*bright*m;A[sl]=np.maximum(A[sl],l[...,3]);t=math.radians(ang)
+        NX[sl]=NX[sl]*(1-m[...,0])+math.sin(t)*.42*m[...,0];NY[sl]=NY[sl]*(1-m[...,0])+math.cos(t)*.30*m[...,0]
+    for q in range(8):put(q,.5,.99,R.uniform(-7,7),R.uniform(.90,.98),1.0);put(q,.5,.90,R.uniform(-38,38),.52,1.05)
+    for q in range(8,16):
+        bend=R.uniform(-.10,.10);X,Y=(q%4)*K,(q//4)*K
+        for i in range(140):# the twig
+            t=i/139;cx=int(X+(.5+bend*math.sin(t*3))*K);cy=int(Y+(.985-t*.62)*K);w=max(1,round(5*(1-t*.7)));C[cy-1:cy+2,cx-w:cx+w+1]=(.22,.17,.12);A[cy-1:cy+2,cx-w:cx+w+1]=1
+        n=R.integers(4,6)
+        for i in range(n):
+            t=.10+.62*i/(n-1)
+            for side in(-1,1):
+                if R.random()<.12:continue
+                put(q,.5+bend*math.sin(t*3),.97-t*.62,side*R.uniform(46,74)*(1-.45*t),R.uniform(.34,.44)*(1-.25*t),R.uniform(.80,.95)+.1*t)
+        put(q,.5+bend*math.sin(2.4),.52,R.uniform(-12,12),.47,1.05)
     C=tone(C,sat,gain,mul);gx,gy=relief(C,A);write(name,C,A,NX+gx,NY+gy)
 J=sys.argv[2].split(',') if len(sys.argv)>2 else ['fig','mangrove','turf','reed','bark']
-if 'fig' in J:bough('fig','fig-leaves',.27,[(.225,6,.80),(.15,6,.88),(.07,7,.94),(.0,6,.98),(-.08,5,1.03)],3,.84,.96,(1.04,1,.94))
-if 'mangrove' in J:bough('mangrove','mangrove-leaves',.36,[(.13,5,.84),(.06,6,.90),(-.02,5,.96),(-.11,4,1.04)],5,.78,.84,(1.0,1,.98))
+if 'fig' in J:fans('fig','fig-leaves',3,.84,1.32,(1.05,1,.92))
+if 'mangrove' in J:fans('mangrove','mangrove-leaves',5,.80,1.16,(1.0,1,.96))
 if 'turf' in J:
     C=np.zeros((1024,2048,3),'f4');A=np.zeros((1024,2048),'f4');m=cut('moss-mats');h=m.shape[0]//2
     for q in range(4):

@@ -1,6 +1,7 @@
 /* WHAT THE OPEN COUNTRY IS DRESSED WITH: the models: those of the region's own kit (assets/world/green/, its kit.json says how each is placed) and some out of other places of the game. No three in here: the worker, the page and the bake read it.
    file: under assets/. size: [half width, how high], metres, as the sculpt stands (the worker puts it down by these). tint: times its own colour. moss: how much of it grows over its upper sides, 0 to 1. grey: how much of its own colour is taken out. base: what of the sculpt is to lie at nought (some were cut out of a larger piece). cut: nothing of it above this height. shade false: too low to throw a shadow worth drawing.
    crown: [from how high, to how high, how wide, metres]: leaves cut out of a picture, each leaflet by itself: they sway, throw the shade of leaflets, and light is asked for among them. maybe: a model its maker has not handed over yet, and the kind (grow.js) that stands for it until then: when its file is there, run kit.mjs and it is used
+   solid may be several: [[x, z, radius], [x, z, half x, half z] ...]
    under: he walks on it or inside it: it covers nobody (tools/vista/world/hides.mjs)
    solid: what stops him: a radius in metres, or [half x, half z]; left out: nothing
    After a change of file, base or cut, and after a new model: node tools/vista/world/kit.mjs (the shorter lists of triangles for the distance, their shadows, their light copies) */
@@ -21,11 +22,18 @@ export const KIT={
  'treefern-12':{file:'world/green/treefern-12/treefern-12',tint:[.66,.80,.74],grey:.10,solid:.55,crown:[7,11.9,4]},
  'cycad-2':{file:'world/green/cycad-2/cycad-2',tint:[.86,.92,.86],solid:.45,crown:[.9,2,1.5]},
  'cycad-3':{file:'world/green/cycad-3/cycad-3',tint:[.82,.90,.86],solid:.6,crown:[1.6,3.45,2.2]},
- moss_grass:{file:'world/green/moss_grass/moss_grass',maybe:'fern'},
- step_stone:{file:'world/green/step_stone/step_stone',maybe:'shaft'},
- fig:{file:'world/green/fig/fig',maybe:'jungle',solid:3.2},
- reed:{file:'world/green/reed/reed',maybe:'reeds'},
- mangrove:{file:'world/green/mangrove/mangrove',maybe:'jungle',solid:1.6},
+ moss_grass:{file:'world/green/moss_grass/moss_grass',maybe:'fern',tint:[.80,.88,.66],shade:false},
+ moss_grass_b:{file:'world/green/moss_grass_b/moss_grass_b',tint:[.80,.88,.66],shade:false},
+ ...Object.fromEntries(['a','b','c','d'].map(k=>['paving_slab_'+k,{file:`world/green/paving_slab_${k}/paving_slab_${k}`,tint:[.66,.67,.66],grey:.5,moss:.5,shade:false}])),
+ /* 0 is the water, he walks .22 over it (`steps` in the stretch's list) */...Object.fromEntries(['','_b','_c','_d'].map(k=>['step_stone'+k,{file:`world/green/step_stone${k}/step_stone${k}`}])),
+ /* the carvers' yard and camp (kit.json: where a load lies, what opens where) */half_guardian:{file:'world/green/half_guardian/half_guardian',solid:[4,2.5]},half_guardian_back:{file:'world/green/half_guardian_back/half_guardian_back',solid:[4,2.4]},block:{file:'world/green/block/block',solid:[3,1.5]},scaffold:{file:'world/green/scaffold/scaffold',solid:[2,1.25]},
+ camp_kit:{file:'world/green/camp_kit/camp_kit',solid:[[-1.42,-.1,.88],[.92,-.86,.85]]},/* open on all sides, hides whoever is under it: beside the way only */leaf_roof:{file:'world/green/leaf_roof/leaf_roof',solid:[[-2.05,1.7,.2],[1.7,1.55,.2],[-2.35,-1.55,.2],[1.9,-1.55,.2],[-.3,.55,1.6,.6]]},
+ cliff:{file:'shore/cliff',tint:[.80,.78,.72],moss:.45,grey:.62,solid:[5.2,1.9]},
+ fig:{file:'world/green/fig/fig',maybe:'jungle',solid:3.2,crown:[6,20.6,9.5]},
+ fig_root:{file:'world/green/fig_root/fig_root',tint:[.50,.47,.42],grey:.45,moss:.45},
+ reed:{file:'world/green/reed/reed',maybe:'reeds',shade:false},
+ reed_b:{file:'world/green/reed_b/reed_b',shade:false},
+ mangrove:{file:'world/green/mangrove/mangrove',maybe:'jungle',solid:1.6,crown:[3.7,8.7,4.6]},
  road_wall:{file:'world/green/road_wall/road_wall',tint:[.95,.96,1.0],grey:.34,solid:[1.21,.3]},
  road_wall_wave:{file:'world/green/road_wall_wave/road_wall_wave',tint:[.95,.96,1.0],grey:.34,solid:[1.21,.3]},
  road_wall_walkers:{file:'world/green/road_wall_walkers/road_wall_walkers',tint:[.95,.96,1.0],grey:.34,solid:[1.21,.3]},
@@ -57,6 +65,21 @@ export const KIT={
  cart:{file:'field/props/hay_cart',tint:[1,1,1],solid:[.8,1.5]},
  hay:{file:'field/props/hay_heap_a',tint:[1,1,1],solid:.9},
  sheaf:{file:'field/props/sheaf_standing',tint:[1,1,1]},
+ sheaf_lying:{file:'field/props/sheaf_lying',tint:[1,1,1]},
+ sheaf_burst:{file:'field/props/sheaf_burst',tint:[1,1,1]},
+ hay_b:{file:'field/props/hay_heap_b',tint:[1,1,1]},
+ straw_a:{file:'field/props/straw_a',tint:[1,1,1],shade:false},
+ straw_c:{file:'field/props/straw_c',tint:[1,1,1],shade:false},
+ wattle_fallen:{file:'field/props/wattle_fallen',tint:[1,1,1],moss:.2},
+ /* burnt ones, made paler */stakes_a:{file:'field/props/stakes_a',tint:[6,5.6,5.2],moss:.12},
+ stakes_c:{file:'field/props/stakes_c',tint:[6,5.6,5.2],moss:.12},
+ plough:{file:'field/props/plough',tint:[1,1,1],solid:[.35,1.5]},
 };
+/* THE FIRST MEADOW (its kit.json, group 8, says how each is placed). node: only this piece of the file: the seven grasses and herbs lie in one, with one picture (tools/vista/world/meadow.mjs). sway: how far its tips go with the wind. far: its own distances instead of FAR. shade {name:false}: that piece of it throws none */
+Object.assign(KIT,Object.fromEntries(['meadow_grass','meadow_grass_b','meadow_grass_c','meadow_grass_d','herb_yarrow','herb_knapweed','herb_agrimony'].map((n,i)=>[n,{file:'world/meadow',node:n,shade:false,tint:[[1.50,1.46,1.02],[1.16,1.44,.96],[1.34,1.44,1.12],[1.42,1.36,1.0],[1.3,1.4,1.2],[1.3,1.4,1.2],[1.3,1.4,1.0]][i],grey:-.10,/* how much of a picture's point has to be leaf: less, and from afar stems run together into fans */thin:.40,sway:[.62,.44,.46,.16,.30,.34,.40][i],far:[17,30,52,120]}])),
+ Object.fromEntries(['earth_trodden','earth_trodden_b','hog_wallow'].map(n=>[n,{file:`world/green/${n}/${n}`,shade:false,/* as the painted earth of the country is */...(n==='hog_wallow'?{}:{tint:[.56,.50,.46]})}])),
+ {field_wall:{file:'world/green/field_wall/field_wall',solid:[1.5,.36]},field_wall_end:{file:'world/green/field_wall_end/field_wall_end',solid:[[-.55,0,.95,.36]]},field_wall_gap:{file:'world/green/field_wall_gap/field_wall_gap'},
+ old_slab:{file:'world/green/old_slab/old_slab'},old_slab_b:{file:'world/green/old_slab_b/old_slab_b'},old_slab_c:{file:'world/green/old_slab_c/old_slab_c',solid:.5},old_drum:{file:'world/green/old_drum/old_drum',solid:[.75,.53]},
+ old_stump:{file:'world/green/old_stump/old_stump',solid:.85,shade:{leaves:false}},hay_heap:{file:'world/green/hay_heap/hay_heap',solid:1.5,shade:{leaves:false}},hay_rack:{file:'world/green/hay_rack/hay_rack',solid:[1.6,.9],shade:{leaves:false}}});
 /* from how far off each shorter list is taken, in lengths of the thing itself; beyond the last it is not drawn */
 export const FAR=[9,26,70,230];

@@ -1,20 +1,35 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UNBLESSED, the open country</title>
 <link rel="icon" href="data:,">
-<!-- The world of the plan in the game's own renderer, on ground that comes along with him. gpu/wild/main.js says how; js/wild/README.md is for whoever builds in it -->
-<script type="importmap">{"imports":{"three":"./gpu/three.js","three/webgpu":"./gpu/lib/three.webgpu.js","three/tsl":"./gpu/lib/three.tsl.js","./js/pipeline.js":"./gpu/pipeline.js","./js/material.js":"./gpu/material.js","./js/shadows.js":"./gpu/shadows.js"}}</script>
+<!-- The world of the plan in the game's own renderer, on ground that comes along with him, with the fight of gpu-fight.html on it: the same files, pointed at the new renderer the same way. gpu/wild/main.js says how the country is drawn, js/wild/fight.js what of the fight is said otherwise here; js/wild/README.md is for whoever builds in it.
+     js/place-shrine.js and js/hero.js are asked of js/fight-cast.js, which brings in the place of the line `wild` in js/roam-places.js and whoever lives there -->
+<script type="importmap">{"imports":{"three":"./gpu/three.js","three/webgpu":"./gpu/lib/three.webgpu.js","three/tsl":"./gpu/lib/three.tsl.js","./js/pipeline.js":"./gpu/pipeline.js","./js/material.js":"./gpu/material.js","./js/shadows.js":"./gpu/shadows.js",
+"./js/place-shrine.js":"./js/fight-cast.js","./js/hero.js":"./js/fight-cast.js","./js/fight-fx.js":"./gpu/fight-fx.js"},
+"scopes":{"./js/fight-cast.js":{"./js/place-shrine.js":"./js/place-shrine.js","./js/hero.js":"./js/hero.js"},"./gpu/fight-fx.js":{"./js/fight-fx.js":"./js/fight-fx.js"},"./js/fight-fx.js":{"./js/pipeline.js":"./gpu/fight-shim.js"}}}</script>
+<script>{const q=new URLSearchParams(location.search);if(q.get('roam')!=='wild'){q.set('roam','wild');q.delete('enemy');history.replaceState(null,'','?'+q)}if(q.get('dev')==='1')document.documentElement.classList.add('dev')}globalThis.VISTA_PLACE='wild'</script>
 <style>
 html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#efe6d2;font:14px/1.5 Georgia,"Times New Roman",serif}
-#view{display:block;width:100vw;height:100vh;touch-action:none;outline:0}
-#panel,#say{text-shadow:0 1px 3px #000,0 0 10px #000;pointer-events:none}#panel{position:fixed;left:22px;bottom:16px;font-size:12.5px;color:#d8cdb4}#panel b{color:#fff;font-weight:400;margin-left:12px}#panel b.n{margin-left:0}
-#say{position:fixed;left:0;right:0;bottom:84px;text-align:center;font-size:16px}#prof{position:fixed;right:20px;top:16px;margin:0;font:12px/1.45 Consolas,monospace;color:#b9ae92;background:#0009;padding:10px 14px}
-.bare #panel,.bare #prof,.bare #say{display:none}
-#load{position:fixed;inset:0;background:#050608;display:grid;place-content:center;gap:14px;text-align:center;transition:opacity 1.2s}#load.gone{opacity:0;pointer-events:none}
+#view{display:block;width:100vw;height:100vh;touch-action:none;outline:0;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M16 3v9M16 20v9M3 16h9M20 16h9' stroke='%23000' stroke-width='4'/%3E%3Cpath d='M16 4v7M16 21v7M4 16h7M21 16h7' stroke='%23d8c9a0' stroke-width='1.6'/%3E%3C/svg%3E") 16 16,crosshair}
+#panel,#note{text-shadow:0 1px 3px #000,0 0 10px #000;pointer-events:none}#panel{position:fixed;right:22px;bottom:18px;max-width:46vw;text-align:right;font-size:12px;color:#d8cdb4}#panel b{color:#fff;font-weight:400}#panel .k b{margin-left:12px}
+#note{position:fixed;left:0;right:0;top:22px;text-align:center;font-size:16px}#prof{position:fixed;right:20px;top:16px;margin:0;font:12px/1.45 Consolas,monospace;color:#b9ae92;background:#0009;padding:10px 14px}
+/* the read-out and its keys: only with ?dev=1 */html:not(.dev) :is(#panel,#prof),.bare :is(#panel,#prof,#note){display:none}
+#load{position:fixed;inset:0;z-index:5;background:#050608;display:grid;place-content:center;gap:14px;text-align:center;transition:opacity 1.2s}#load.gone{opacity:0;pointer-events:none}
 #load h1{font-weight:400;letter-spacing:.06em;font-size:26px;margin:0;color:#d9c79c}#load p{margin:0;color:#837b68;max-width:460px}#load i{display:block;width:260px;height:1px;background:#2b2619;margin:0 auto}#bar{display:block;height:1px;background:#c98f3c;transform:scaleX(0);transform-origin:left;transition:transform .3s}#load.bad i{display:none}#load.bad p{color:#b3a686}
 </style></head><body>
 <canvas id="view" tabindex="0"></canvas>
-<div id="panel"><b class="n" id="tier"></b>, <b class="n" id="fps">0</b> fps <b>WASD</b> run <b>Shift</b> sprint <b>Space</b> roll <b>Wheel</b> distance <b>1 to 6</b> jump (test help) <b>N</b> hour <b>T</b> quality <b>L</b> low look, only for building (there right button, Q R turn it) <b>H</b> hide</div>
-<div id="say" hidden></div><pre id="prof" hidden></pre>
+<div id="panel"><div><b id="tier"></b>, <b id="fps">0</b> fps</div><div class="k"><b>1 to 7</b> jump (test help) <b>X</b> quality <b>N</b> hour <b>T</b> stop the hour <b>P</b> pause <b>M</b> sound <b>H</b> hide <b>U</b> low look, only for building (right button, comma and full stop turn it)</div></div>
+<div id="note" hidden></div><pre id="prof" hidden></pre>
 <div id="load"><h1>UNBLESSED</h1><i><span id="bar"></span></i><p>The open country</p></div>
+<script type="module">import {FOES} from './js/fight-foes.js';for(const f of Object.values(FOES))if(f.gpu)f.place=f.gpu</script>
+<!-- as in gpu-fight.html, in the same order: the tree on L hears the keys first -->
+<script type="module" src="./js/skill-tree.js"></script>
 <script type="module" src="./gpu/wild/main.js"></script>
+<script type="module" src="./js/fight-arms.js"></script>
+<script type="module" src="./js/inventory-fight.js"></script>
+<script type="module" src="./js/ui-inventory.js"></script>
+<script type="module" src="./js/hero-worn.js"></script>
+<script type="module" src="./js/ui-pause.js"></script>
+<script type="module" src="./js/loot-reveal.js"></script>
+<script type="module" src="./js/more-snd.js"></script>
+<script type="module" src="./js/tell-mix.js"></script>
 </body></html>

@@ -1,0 +1,2 @@
+// The Quarry King at a lone spot of a place to roam. His fight: fight-quarryking.js. He gives up at 26 m from his court and never heals: his wounds, his torn rope and the holes in the floor wait for the hero (card: design/world/first-green/creatures.md)
+export default{id:'quarryking',name:'The Quarry King',leash:26,patience:3,sees:11,view:'far',low:true,clock:true,load:()=>import('./fight-quarryking.js'),settle:(M,at,back)=>M.settle(at,back),homeward:M=>M.homeward(),may:M=>M.f.state==='hunt'};

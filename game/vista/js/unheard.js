@@ -2,8 +2,10 @@
 // To let a set in: take its name out of HELD. To hear all of them in the page: &unheard=1. To throw one out for good: leave its name here, and delete its files.
 export const HELD=new Set([
  'steps-sand',      // his steps, each ground by itself: snd/steps/<ground>/ in the place of step_drift .. (sound.js: STRIDES)
- 'steps-tile-walk',     // or one gait of a ground. The tombs' own tiles; till then they have the steps on stone
- 'steps-tile-run',
+ 'steps-mud',       // mud: until then his steps on earth
+ 'twin-spin',       // the single passes of the twin blades' long turn (unique/twinblade-snd.js); until then Thorn-iron's. All else of theirs is in the game
+ 'haulers',         // the Watch: hauler-own-snd.js and ropeman-own-snd.js are their old voices until these two go
+ 'ropemen',
 ]);
 if(/[?&]unheard=1\b/.test(globalThis.location?.search||''))HELD.clear();
 export const held=n=>HELD.has(n);
