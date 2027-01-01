@@ -202,6 +202,10 @@ REDO, **from other recordings, not other cuts**. For every one of them candidate
 
 The grounds cut after these (earth, rubble, bone, glass, the glassworks' heaps and sand) are to go the same way, source first.
 
+**The candidates lie ready** (agent 173, 2027-01-02): a folder for every sound in the media folder under `sources/`, each with a `LIST.md`; the whole list is [SOUND-SOURCES.md](SOUND-SOURCES.md). The waiting cut of the glassworks' sand comes from the recordings that failed as desert sand, so its source should be chosen anew, not the cut listened to.
+
+Wet stone, the run: two more steps of the left foot, a6 and a7, from the same recording, cut and not in the game until they are heard (`wait` in steps.py). Clip `steps-wetstone-run-left-takes`: a1, a3, then a6, a7.
+
 ### The held-back sets
 
 The `things-*` clips, by their numbers; what is not named is kept:
