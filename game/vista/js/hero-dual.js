@@ -2,19 +2,19 @@
 //               left click        left held          right click       right held
 //   swords      the cross         the whirl          the rift          the fall
 //   daggers     the pins          the flurry         the rip           the wings
-//   torches     the clap          the wheel          the fan           the pound
 //   guns        the draw          the broadside      the brace         the hail
 // The left click closes his arms, the right one opens them, so from hand to hand one grows out of the other; but each may come at any time and after any other, nothing is counted and nothing builds up. The same button again is a little slower than the other one, as with all weapons (weapons.js: flow, again).
 // Click or held: the strike begins with the press and its first DUAL.holds seconds are a wind-up. Is the button still down by then, he draws on into the big one; let go of sooner, the blow falls. Nothing has to be let go at the right moment: the big one comes by itself. Kept down it comes again and again. A button that was already down for so long when its turn comes begins with the big one at once.
 // Both buttons at once are one after the other. Out of a roll he has the attack he always had (hero-moves.js), an answer to a caught blow, the Giant's Bone and the hook's chain have theirs.
 // A move is one of hero-chain.js like any other (MOVES there: by, leap, stabs, trail ..), its clip one of tools/vista/hero/moves/dual-keys.mjs. ?combo=0 leaves all of it away.
 import * as THREE from 'three';
+/* The torches' four (clap, wheel, fan, pound) are gone with the torch as a weapon: their clips lie in combo.json, torches() and burns() below are never asked for. */
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2;
 /* ---- the numbers to try ---- */
 export const DUAL={
  holds:.18,// so long down is held, seconds. A quick click is .05 to .12
- of:{sword:{l:['dual_cross','dual_whirl'],r:['dual_rift','dual_fall']},dagger:{l:['dual_pins','dual_flurry'],r:['dual_rip','dual_wings']},torch:{l:['dual_clap','dual_wheel'],r:['dual_fan','dual_pound']},gun:{l:['dual_draw','dual_broadside'],r:['dual_brace','dual_hail']}}};
-/* as MOVES of hero-chain.js. by: times the harm of one plain blow of the weapon (sword 31 to 42, dagger 14 to 19, torch 18 to 24), last: times that for the last of several. bite, dust: what is seen where it goes in and on the ground (hero-pair.js). walk: how much of his attack walk (fight.js: ATTACK_WALK, a dagger's is his full run) is left until it lands, and after
+ of:{sword:{l:['dual_cross','dual_whirl'],r:['dual_rift','dual_fall']},dagger:{l:['dual_pins','dual_flurry'],r:['dual_rip','dual_wings']},gun:{l:['dual_draw','dual_broadside'],r:['dual_brace','dual_hail']}}};
+/* as MOVES of hero-chain.js. by: times the harm of one plain blow of the weapon (sword 31 to 42, dagger 14 to 19), last: times that for the last of several. bite, dust: what is seen where it goes in and on the ground (hero-pair.js). walk: how much of his attack walk (fight.js: ATTACK_WALK, a dagger's is his full run) is left until it lands, and after
    falls: two swords come down: how far the ground is torn before him, metres. down: from when to when what he holds lies in the ground; so long he keeps the way he struck (hero-faces.js: locked) */
 const steel=(from,to,o={})=>({steel:true,arc:.11,in:.52,out:.06,soft:.86,both:true,from,to,...o}),small=(from,to,o={})=>({steel:true,arc:.08,in:1.5,out:.22,soft:.78,both:true,from,to,...o});
 export const MOVES={
@@ -26,10 +26,6 @@ export const MOVES={
  dual_rip:{by:2.7,weight:1,stop:.05,walk:[1,1],leap:{least:0,most:1.1,from:.04,to:.20,stand:.68},thick:.32,trail:small(.165,.30),shake:.26,bite:.70,dust:.16},
  dual_flurry:{by:.90,stabs:[.255,.33,.405,.48,.555,.63,.845],last:3.1,weight:.9,stop:.022,walk:[.5,.9],leap:{least:0,most:1.9,from:.10,to:.86,stand:.72,steps:[[0,0],[.10,0],[.25,.62],[.63,.72],[.75,.72],[.855,1]]},thick:.34,trail:small(.24,.94,{arc:.05}),shake:.50,bite:.55,dust:.12},
  dual_wings:{by:6,weight:2.2,stop:.11,walk:[.3,.9],leap:{least:2.8,most:6.0,from:.25,to:.56,stand:1.0,through:1.1},lane:{wide:1.05,ahead:1.45},lifts:-.42,trail:small(.25,.60,{arc:.13,in:2.4,out:.45,soft:.7}),shake:.75,bite:1,dust:.5},
- dual_clap:{by:1.7,weight:1.5,stop:.075,walk:[1,1],leap:{least:0,most:1.2,from:.07,to:.25,stand:.92},thick:.32,blast:{at:.255,range:1.9,half:40,near:.75,edge:.5},fire:{from:.12,to:.40,cell:.066,back:1.0,spent:2.5,burns:1.0,rises:1.1,draws:[1,.6],parts:false},shake:.45,bite:0,burst:.8,dust:.25},
- dual_fan:{by:1.75,weight:1.4,stop:.07,walk:[1,1],leap:{least:0,most:1.2,from:.07,to:.25,stand:.92},round:true,thick:.34,fire:{from:.15,to:.40,cell:.070,back:1.6,spent:3.2,burns:1.15,rises:.8,draws:[1,.4]},shake:.42,bite:0,burst:.7,dust:.25},
- dual_wheel:{by:1.3,stabs:[.37,.62,.86],last:1.4,weight:1.5,stop:.05,walk:[.9,.6],leap:{least:0,most:1.5,from:.30,to:.80,stand:.95},round:true,whirls:true,thick:.38,fire:{from:.30,to:1.02,cell:.080,back:2.3,spent:4.4,burns:1.1,rises:.75,draws:[1,.5]},shake:.55,bite:0,burst:.7,dust:.4},
- dual_pound:{by:3.5,weight:2.6,down:[.45,.80],stop:.12,walk:[.6,0],leap:{least:0,most:1.2,from:.34,to:.46,stand:1.0},thick:.38,blast:{at:.465,range:3.4,half:38,near:.85,edge:.6},fire:{from:.34,to:.70,cell:.082,back:.9,spent:4.1,burns:.8,rises:1.1,draws:[.7,.8],parts:false},shake:.95,bite:0,burst:1.2,dust:.9},
  /* fan: what becomes of the gun's own (hero-chain.js). twin: both are fired, if the other one is loaded; each costs and does what it does (by) and has to load again */
  dual_draw:{by:1,weight:2,stop:.07,walk:[1,1],fan:{range:.95,full:1.25,wider:8,edge:.35},shake:.7},
  dual_brace:{by:1,weight:2,stop:.07,walk:[1,1],fan:{range:1.35,full:1.5,wider:-15,edge:.6},shake:.7},

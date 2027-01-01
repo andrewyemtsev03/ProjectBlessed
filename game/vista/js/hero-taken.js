@@ -25,7 +25,7 @@ const LIMBS=[
  {n:'back',b:['Spine','Spine1','Spine2'],to:'Neck',len:.75,k:95,z:.42,lim:44},{n:'head',b:['Neck','Head'],to:'HeadTop_End',len:.32,k:150,z:.40,lim:46},
  ...['Left','Right'].flatMap(s=>{const h=s[0].toLowerCase();return[{n:'arm',h,b:[s+'Arm'],to:s+'ForeArm',len:.55,k:80,z:.36,lim:80},{n:'fore',h,b:[s+'ForeArm'],to:s+'Hand',len:.36,k:110,z:.36,lim:58},{n:'hand',h,b:[s+'Hand'],item:'hand_'+h,len:.5,k:170,z:.45,lim:48},
   {n:'thigh',h,b:[s+'UpLeg'],to:s+'Leg',len:.78,k:62,z:.34,lim:52},{n:'shin',h,b:[s+'Leg'],to:s+'Foot',len:.46,k:58,z:.30,lim:75},{n:'foot',h,b:[s+'Foot'],to:s+'ToeBase',len:.2,k:200,z:.5,lim:30}]})];
-const ACTS=[['jaw_brace',3],['jaw_twist',2.4],['jaw_kick',2.6],['jaw_heave',1.8],['jaw_sag',.7]],BLOWS={longsword:['hack','hack','chop'],thornblade:['hack','hack','chop'],torch:['stab','hack'],dagger:['stab','stab','hack']},MIRROR=new Set(['jaw_brace','jaw_twist','jaw_kick','jaw_heave']);
+const ACTS=[['jaw_brace',3],['jaw_twist',2.4],['jaw_kick',2.6],['jaw_heave',1.8],['jaw_sag',.7]],BLOWS={longsword:['hack','hack','chop'],thornblade:['hack','hack','chop'],dagger:['stab','stab','hack']},MIRROR=new Set(['jaw_brace','jaw_twist','jaw_kick','jaw_heave']);
 const UPPER=['Spine','Spine1','Spine2','Neck','Head'],ARM={l:['LeftShoulder','LeftArm','LeftForeArm','LeftHand'],r:['RightShoulder','RightArm','RightForeArm','RightHand']};
 const xyz=(o,d)=>Array.isArray(o)?d.set(...o):d.set(o.x,o.y,o.z),ang=(a,b)=>Math.acos(cl(a.dot(b),-1,1)),bad=v=>!Number.isFinite(v.x+v.y+v.z+(v.w??0));
 export class Taken{
@@ -63,7 +63,7 @@ export class Taken{
  // out of her mouth and up, with a little of how she moves
  leap(){const z=V(0,0,1).applyQuaternion(this.J.q);z.y=0;if(z.lengthSq()<.04)z.copy(V(0,1,0).applyQuaternion(this.J.q)).setY(0);z.normalize();this.off=z.clone();const v=z.multiplyScalar(2.9).addScaledVector(this.J.v.clone().setY(0),.35).add(this.out);v.y+=2.3+cl(this.J.v.y*.3,-.5,1);return v}
  struggle(hand){if(typeof hand!=='string')return this.press(hand);if(this.state!=='held'||this.t<.34||this.tear!==null)return 0;hand=hand==='l'||hand==='r'?hand:this.h.both?'r':this.hand_==='l'?'r':'l';const B=this.blow;if(B&&B.t<B.again){this.next=hand;return 0}return this.strike(hand)}
- strike(hand){const h=this.h,k=h.both?'thornblade':h.kind(hand)||'dagger';if(h.both)hand='r';const L=BLOWS[k]||BLOWS.longsword,N=this.nth??={l:0,r:0},how=L[N[hand]++%L.length],n='jaw_'+how+(hand==='l'?'_l':''),d=h.data.clips[n],speed=(k==='thornblade'?.74:k==='dagger'?1.18:1)*(1-.42*this.chill);
+ strike(hand){const h=this.h;/* the torch is no weapon: the other hand does it, if there is one */if(!h.both&&h.kind(hand)==='torch'){hand=hand==='l'?'r':'l';if(h.kind(hand)==='torch')return 0}const k=h.both?'thornblade':h.kind(hand)||'dagger';if(h.both)hand='r';const L=BLOWS[k]||BLOWS.longsword,N=this.nth??={l:0,r:0},how=L[N[hand]++%L.length],n='jaw_'+how+(hand==='l'?'_l':''),d=h.data.clips[n],speed=(k==='thornblade'?.74:k==='dagger'?1.18:1)*(1-.42*this.chill);
   this.hand_=hand;this.start(n,.08/speed,speed);this.blow={hand,how,k,t:0,hits:d.hits,again:d.again,done:false,wait:0};this.tired+=.35;return d.hits/speed}
  breath(kind,k=1,from=null){this.want.fire=kind==='fire'?cl(k):0;this.want.cold=kind==='cold'?cl(k):0;this.from=from?xyz(from,V()):null}
  afflict(kind,k=0,over=0){if(kind in this.ailTo){this.ailTo[kind]=cl(k);this.over[kind]=over>0?cl(k)/over:0}}

@@ -6,7 +6,7 @@ Owner: a scythe whose attacks summon a big Death who strikes as well; he reaches
 ## Moves (both hands full, no other weapon has them)
 | Click | Hero | Death | Hero dmg / reach | Death dmg / reach |
 |---|---|---|---|---|
-| left 1 | wide sweep right to left | the same sweep, about 0.12 s later | small / about 2.4 m | larger / about 7 m, 200 degrees |
+| left 1 | wide sweep right to left | the same sweep, in the same moment | small / about 2.4 m | larger / about 7 m, 200 degrees |
 | left 2 | back sweep | back sweep, called back while he fades | same | same |
 | left 3 | overhead reap | blade comes down in a long lane | more | the most of the chain, lane about 8 m |
 | right (hold to charge) | full spin | full circle, shake | heavy | biggest, about 8 m all round |
@@ -45,11 +45,11 @@ Each submitted ONCE, HD v3.5, detailed geometry, 4K texture, PBR, delight. Do no
 - `boss.mjs <enemy>`: Death against a boss in its real fight. `look.mjs --hold s`, `film.mjs` plan `r@.4~1.75` keep the button down.
 
 ## NOW: his own scythe grown large (the owner, 1 January 2027: "my small scythe is facing one direction and big scythe is facing another")
-Nobody is seen, only the scythe. Two things are reckoned in harvester-spirit.js, and they are not the same:
-- THE RULES (`pose`, `D.blade`): whom it strikes, .10 to .24 s behind the hero (`lag`). Reach, arcs, damage and moments are the ones they were.
-- WHAT IS SEEN (`great`): the very mesh of the scythe in his hands, grown about the grip until it reaches as far as the rules (`grows` in harvester.js), without delay. It used to be drawn where the rules have it: at swing speed that is up to half a circle behind, so its edge pointed the other way. orient.mjs compares the two in every picture of every move (fails above 5 degrees) and looks that blade or wake is on whoever is struck. Only the ground may lift it, 3.4 degrees at the most (`TILT`).
+Nobody is seen, only the scythe. What is seen is also what strikes (the owner, 1 January 2027: "Yes, land it with the blade"):
+- WHOM IT STRIKES: the steel as it is drawn (`D.steel`: places on haft and blades; `lead`: the foremost or hindmost of it at a distance). `reaps` in harvester.js: whoever lies between where it was in the last picture and where it is now, at his own distance from the hero, each in the picture it reaches him. `falls` and `cleaves`: the third blow strikes each when the iron is down to his head (1.3 m at the most over the ground), the rest of its lane when it lies; the burst of the ground then. Reach, arcs and damage are the ones they were. There is no delay any more: `lag`, `keep`, `blade` and path.mjs are gone.
+- WHAT IS SEEN (`great`): the very mesh of the scythe in his hands, grown about the grip until it reaches as far as the rules (`grows` in harvester.js), without delay. It used to be drawn where the rules have it: at swing speed that is up to half a circle behind, so its edge pointed the other way. orient.mjs compares the two in every picture of every move (fails above 5 degrees) and looks that the iron is in whoever is struck, in that very picture. Only the ground may lift it, 3.4 degrees at the most (`TILT`).
 - harvest-great.wgsl: black iron lit by sun, sky and lanterns, two layers of chaos fire in its depth, a ground edge that burns; the shapes between two pictures before it, thinner and thinner (the blur of speed). assets/harvester/great.bin is the flat map of its blades (how far from the edge, how deep the carving), baked by great.mjs from scythe.glb: bake again if the scythe changes.
-- harvest-arc.wgsl: the wake. Behind the steel it parts into the ways of the three blades, and tears open hot once more where the rules have come to (CH[0].w, CH[1].w); gone after .38 s. The third blow has none: the ground answers it (`falls`).
+- harvest-arc.wgsl: the wake. Behind the steel it parts into the ways of the three blades; gone after .32 s. The third blow has none: the ground answers it (`falls`).
 - harvest-scar.wgsl: three scratches where the points go through sand or snow, gone in .9 s. harvest-over.wgsl: lays it over the scene, its shadow under the sun. harvest-front.wgsl: depth with it in it, so that dust goes behind.
 - By day and by night the same fire needs other strengths: `D.day`, `A.n.z`.
 - Gone: the streaks (harvester-wisps.js and its shaders), the marched figure, lab.mjs, shade.mjs.
@@ -64,9 +64,9 @@ Nobody is seen, only the scythe. Two things are reckoned in harvester-spirit.js,
 
 ### Handover, 1 January 2027
 - Done: the fix of the direction and the new look. They are one piece of work (the fix is that the real mesh is drawn instead of the old shadow shape) and can only be merged together.
-- Checked: orient.mjs (every move; its `stand` part again after main was merged in), test.mjs, exact.mjs, path.mjs (the blade of the rules 2.6 mm from its old way at most), loads.mjs bellwraith and pack, check.mjs.
-- Not measured: what it costs the card, old against new, on Medium and High (the card was busy every time).
-- Known: harm still lands .10 to .24 s after the steel has gone by, with the wake. Making it land with the steel is a change of the rules, for the Director to decide.
-- Next: `passes.mjs --tier Medium` and `--tier High` on a quiet card, then again with OVERLAY= the version before (commit 901eb2e2).
+- Checked on the change of the hits: orient.mjs, test.mjs, check.mjs, a film by day and at night (the held turn with the cursor sweeping: he is 1.7 degrees behind it at the most).
+- The hit: stop from js/hit-stop.js (.08, a kill +.02), once for a whole swing, whether his own scythe or the great one comes first; the sound of the cut in the same picture, several in one picture .035 s apart.
+- The first blow of the great one comes .07 to .2 s before his own small one lands: it swings wider and its points run ahead.
+- Not measured: frame cost.
 
 Looked at by day on the beach, the Court and the sun arena (Agent 153, 1 January 2027): the grown blades read alike in all three (bevels, violet fire, bright edge). Nothing of the scythe was changed.
