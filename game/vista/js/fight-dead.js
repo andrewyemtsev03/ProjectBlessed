@@ -57,7 +57,9 @@ export class Mind extends Foe{
  thing(){return null}struck(){return false}
 
  /* ---- one moment ---- */
- step(dt,raw){const F=this.F;this.t+=dt;this.f.st+=dt;const p=this.pos;if(this.ending)this.ending+=raw;
+ // what they look at, and what they stand on (skeleton-alive.js)
+ sees(){const F=this.F,p=this.pos,e=crowd.eye??={};e.x=p.x;e.y=p.y+(F.fallen?.3:1.5);e.z=p.z;e.down=!!F.fallen;e.hunt=this.mode==='hunt';crowd.ground??=this.under}
+ step(dt,raw){const F=this.F;this.sees();this.t+=dt;this.f.st+=dt;const p=this.pos;if(this.ending)this.ending+=raw;
   if(this.mode==='sleep'){if(!F.fallen&&Math.hypot(p.x-W.lair[0],p.z-W.lair[1])<W.wake)this.wake()}
   else if(this.mode==='hunt'){this.leave(dt);if(this.mode==='hunt'&&!F.fallen){this.rouse(dt);this.choose(dt)}}
   for(const q of this.all)if(q.lives)this.walks(q,dt);this.meet(dt);this.up=this.all.filter(q=>q.lives&&q.stands);this.W.step(dt);for(const q of this.all)if(!q.lives)if(q.broke)this.shatters(q,raw);else this.lies(q,dt);
