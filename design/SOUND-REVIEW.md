@@ -202,6 +202,12 @@ REDO, **from other recordings, not other cuts**. For every one of them candidate
 
 The grounds cut after these (earth, rubble, bone, glass, the glassworks' heaps and sand) are to go the same way, source first.
 
+**The candidates lie ready** (agent 173, 2027-01-02): a folder for every sound in the media folder under `sources/`, each with a `LIST.md`; the whole list is [SOUND-SOURCES.md](SOUND-SOURCES.md). The waiting cut of the glassworks' sand comes from the recordings that failed as desert sand, so its source should be chosen anew, not the cut listened to.
+
+Wet stone, the run: two more steps of the left foot, a6 and a7, from the same recording, cut and not in the game until they are heard (`wait` in steps.py). Clip `steps-wetstone-run-left-takes`: a1, a3, then a6, a7.
+
+**The listener on hand-over 1** (98772b8): wet stone walk b7 b8 b10 KEEP, b9 CUT (splash, bright scrape); boards walk b5 b11 b14 KEEP, b6 CUT (b5 once more); boards sprint b2 KEEP, b4 CUT, b5 REDO; wet stone run a1 a3 KEEP, but two takes for one foot are heard as such after twenty seconds. Levels stay. The cuts are made. To be heard, and not in the game till then: boards sprint b7 in the place of b5 (the same runner, another step, set down about 2 dB softer), and wet stone run a6 a7. Clips, 24 s each, at the game's level: `steps-boards-sprint-with-b7`, `steps-wetstone-run-with-a6-a7`; `steps-boards-sprint-left-takes`: b0 b1 b2 b5 b7.
+
 ### The held-back sets
 
 The `things-*` clips, by their numbers; what is not named is kept:
