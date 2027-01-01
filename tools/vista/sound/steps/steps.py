@@ -8,6 +8,8 @@ H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; OUT = H+'/../../../.
 lin = lambda d: 10**(d/20); db = lambda x: 20*np.log10(np.maximum(x, 1e-9))
 # ground: gait: (recording, from, to, seconds between two steps of it at most .., how long a step may last, high shelf dB (from_ which pitch on), body dB, how far the first instant may stand out, how many of each foot)
 # out: takes the listener threw out (their numbers stay free). more: takes further down the row, chosen by eye: nothing falls or rattles after the landing. wait: of those, the ones nobody has listened to yet; they are cut, and not in sounds.json, so the game does not know them
+# plus: steps just outside the passage (second, foot), filtered as it is; they come last in their foot's row. short: this take ends after so many seconds, before something ticks in it
+# the boards' sprint: b5 is b2 once more; b7, a softer and another step, is there to take its place: once it is heard, wait goes and b5 goes into out
 # the author of wet stone's walk (and of both of the boards') has laid his passage end to end: the same steps come again on the other foot. Those copies are out
 # clean: a step after which something still falls or crackles comes last in the row
 # rest: the room that is still there after the first tenth of a second falls by so many dB more
@@ -20,9 +22,9 @@ WAY = {
  'stone': {'walk': [('fs_777673', [(2.5, 15.5), (18, 36), (42, 52), (97, 108)]), dict(gap=.40, L=.34, air=-7, low=-3, over=2.5, n=7, out='a1 a6 b2 b3 b4 b5', more='b11')],
            'run': [('fs_777673', [(61.2, 74)]), dict(gap=.25, L=.27, air=-5, low=-3, n=8, out='a4 a7 b0 b3 b6')],
            'sprint': [('fs_777673', [(80, 89.4)]), dict(gap=.22, L=.235, air=-3, low=-3, n=6, push=True, out='b4 b5')]},
- 'boards': {'walk': [('jv_bootwood', [(2, 13.9), (13.9, 21.6), (24.6, 30.3)]), dict(gap=.38, L=.34, air=5, from_=900, low=-7, n=7, out='a4 a5 b0 b2', more='b11 b14')],
+ 'boards': {'walk': [('jv_bootwood', [(2, 13.9), (13.9, 21.6), (24.6, 30.3)]), dict(gap=.38, L=.34, air=5, from_=900, low=-7, n=7, out='a4 a5 b0 b2 b6', more='b11 b14')],
             'run': [('fs_766213', [(.3, 3.3), (4.1, 9.8)]), dict(gap=.23, L=.27, air=0, low=-6, n=6, like=('boards', 'walk', .8), rest=-9, out='a1 b5 a2 b2 b4')],
-            'sprint': [('fs_565713', [(0, 60)]), dict(gap=.2, L=.235, air=3, low=-4, over=3, n=6, push=True, like=('boards', 'walk', .7), out='a0 b3')]},
+            'sprint': [('fs_565713', [(0, 60)]), dict(gap=.2, L=.235, air=3, low=-4, over=3, n=6, push=True, like=('boards', 'walk', .7), out='a0 b3 b4', more='b7', wait='b7')]},
  'paving': {'walk': [('fs_795517', [(10, 79)]), dict(gap=.38, L=.34, air=-8, low=-4, over=2.5, n=7, clean=True, out='a3 a6')],
             'run': [('fs_558812', [(20, 38)]), dict(gap=.25, L=.25, air=0, low=-2, over=2.5, n=7, clean=True, like=('paving', 'walk', .8), out='a5 a6 b6 b1 a4')],
             'sprint': [('fs_547276', [(28, 50), (68, 80)]), dict(gap=.2, L=.235, air=-3, low=-3, over=3, n=6, push=True, clean=True, like=('was', 'paving', .7), out='a3 b4 b5')]},
@@ -38,8 +40,8 @@ WAY = {
  'deepsnow': {'walk': [('jv_rl1035', [(1, 32)]), dict(gap=.45, L=.42, air=-4, from_=2600, low=0, over=3, n=7, clean=True, rest=-6, like=('snow', 'walk', .3), out='a1 a3 a4 a5')],
               'run': [('fs_773740', [(19.2, 26.7)]), dict(gap=.3, L=.38, air=-3, low=-4, over=3, n=7, hear=(1500, 9000), pops=0, rest=-15, like=('deepsnow', 'walk', .6))],
               'sprint': [('fs_773740', [(26.7, 37.6)]), dict(gap=.28, L=.32, air=-2, low=-3, over=4, n=7, hear=(1500, 9000), pops=1, rest=-12, like=('deepsnow', 'walk', .5))]},
- 'wetstone': {'walk': [('fs_770085', [(1, 17)]), dict(gap=.38, L=.36, air=0, low=-3, over=3, n=7, like=('stone', 'walk', .5), out='a2 b2 a4 b4 a6 b0 b1 b3 b5', more='b7 b8 b9 b10')],
-              'run': [('fs_770085', [(18, 24.2)]), dict(gap=.28, L=.28, air=0, low=-3, over=3, n=6, like=('stone', 'walk', .5), out='a0 a2 a4 a5')],
+ 'wetstone': {'walk': [('fs_770085', [(1, 17)]), dict(gap=.38, L=.36, air=0, low=-3, over=3, n=7, like=('stone', 'walk', .5), out='a2 b2 a4 b4 a6 b0 b1 b3 b5', more='b7 b8 b10')],
+              'run': [('fs_770085', [(18, 24.2)]), dict(gap=.28, L=.28, air=0, low=-3, over=3, n=6, like=('stone', 'walk', .5), out='a0 a2 a4 a5', plus=[(23.965, 0)], more='a6 a7', wait='a6 a7', short={'a6': .17})],
               'sprint': [('fs_770085', [(24.2, 30)]), dict(gap=.28, L=.24, air=1, low=-2, over=4, n=6, push=True, like=('stone', 'walk', .5), out='b0 b1 b4')]},
  'tile': {'walk': [('fs_555868', [(0, 9.3)]), dict(gap=.38, L=.34, air=0, low=-3, over=3, n=5)],
           'run': [('fs_555868', [(9.6, 16)]), dict(gap=.25, L=.27, air=0, low=-2, over=3, n=6, clean=True, like=('stone', 'run', .6), out='b5')],
@@ -118,6 +120,7 @@ def passage(key, spans, o):
             L = min(o['L'], T[i+1]-t-.045); c = X[int((t-.014)*SR):int((t+L)*SR)].copy(); raw.append(dict(t=t, s=s, foot=k % 2, c=c, gap=g))
     W, hol = floor_([r['c'] for r in raw]); q = np.fft.rfftfreq(2**16, 1/SR)
     for h in o.get('lines', ()): W = W*lin(-12*np.exp(-(np.log(np.maximum(q, 1)/h)/.045)**2))
+    raw += [dict(t=t, s=0, foot=q, c=X[int((t-.014)*SR):int((t+o['L'])*SR)].copy(), gap=raw[0]['gap'], plus=True) for t, q in o.get('plus', ())]
     for r in raw:
         c = soft(even(r['c'], W), o.get('over', 5)); c = calm(c, o['pops']) if 'pops' in o else c; c = under(shelf(c, o.get('from_', 3200), o['air']), 130, o['low']); n = len(c); a, z = int(.010*SR), int(.07*SR); c[:a] *= np.sin(np.linspace(0, np.pi/2, a))**2; c[-z:] *= np.cos(np.linspace(0, np.pi/2, z))**2
         if o.get('push'):      # the ball of the foot, not the heel: it is off the ground again at once
@@ -135,21 +138,22 @@ def passage(key, spans, o):
                 if r['s'] == s: r['foot'] ^= 1
     for r in raw: r['hol'] = hol; r['key'] = key
     if o.get('like'):
-        lg, lm, much = o['like']; f, g, A = tone([r['c'] for r in pool(lg, lm)]); _, _, B = tone([r['c'] for r in raw]); D = A-B; D = np.clip((D-np.median(D))*much, -12, 12); W = lin(np.interp(np.log(np.maximum(f, 1)), np.log(g), D))
+        lg, lm, much = o['like']; f, g, A = tone([r['c'] for r in pool(lg, lm)]); _, _, B = tone([r['c'] for r in raw if 'plus' not in r]); D = A-B; D = np.clip((D-np.median(D))*much, -12, 12); W = lin(np.interp(np.log(np.maximum(f, 1)), np.log(g), D))
         for r in raw: a, z = int(.008*SR), int(.05*SR); c = np.fft.irfft(np.fft.rfft(r['c'], 2**15)*W, 2**15)[:len(r['c'])]; c[:a] *= np.linspace(0, 1, a)**.5; c[-z:] *= np.linspace(1, 0, z); r['c'] = c; r['f'] = feel(c); r['k'] = k50(c); r['b'] = chirps(c)
-        kk = np.median([r['k'] for r in raw])
+        kk = np.median([r['k'] for r in raw if 'plus' not in r])
         for r in raw: r['c'] = r['c']*lin(-30-kk); r['k'] += -30-kk
     return raw
 def make(ground, gait):
-    (key, spans), o = WAY[ground][gait]; raw = pool(ground, gait); hol = raw[0]['hol']; lv = np.median([r['k'] for r in raw]); got = []; rest = []; no = lambda k: set(o.get(k, '').split())
+    (key, spans), o = WAY[ground][gait]; raw = pool(ground, gait); hol = raw[0]['hol']; add = [r for r in raw if 'plus' in r]; raw = [r for r in raw if 'plus' not in r]; lv = np.median([r['k'] for r in raw]); got = []; rest = []; no = lambda k: set(o.get(k, '').split())
     for q in (0, 1):
-        R = [r for r in raw if r['foot'] == q]; me = np.median([r['f'] for r in R], 0); R.sort(key=lambda r: abs(r['f']-me).mean()+.5*abs(r['k']-lv)+max(0, r['b']-16)*.6+(litter(r['c'])*.5 if o.get('clean') else 0)); got.append(R[:o['n']]); rest.append(R)
+        R = [r for r in raw if r['foot'] == q]; me = np.median([r['f'] for r in R], 0); R.sort(key=lambda r: abs(r['f']-me).mean()+.5*abs(r['k']-lv)+max(0, r['b']-16)*.6+(litter(r['c'])*.5 if o.get('clean') else 0)); got.append(R[:o['n']]); rest.append(R+[r for r in add if r['foot'] == q])
     lv = [np.mean([r['k'] for r in R]) for R in got]; dif = np.clip((lv[0]-lv[1])/2, -1, 1); d = f'{OUT}/{ground}'; os.makedirs(d, exist_ok=True); [os.remove(p) for p in glob.glob(f'{d}/{gait}-*')]; L = []
     import imageio_ffmpeg; ff = imageio_ffmpeg.get_ffmpeg_exe()
     for q, R in enumerate(rest):
         for i, r in enumerate(R):
             c = r['c']; me = f'{"ab"[q]}{i}'
             if me in no('out') or i >= o['n'] and me not in no('more'): continue
+            if me in o.get('short', {}): t = o['short'][me]; c = c[:int((t+.03)*SR)]*np.interp(np.arange(int((t+.03)*SR))/SR, [0, t-.03, t+.03], [1, 1, 0])
             if o.get('toe'):
                 k, a, b, g, at = o['toe']; rg = np.random.default_rng([100*q+i, len(gait)]); y = quiet(load(k)[int(a*SR):int(b*SR)]); T = .2; j = int(rg.uniform(0, len(y)-T*SR)); y = soft(sos(y, [700, 5000], 'band')[j:j+int(T*SR)], 4); y = y*np.interp(np.arange(len(y))/SR, [0, .05, .1, T], [0, 1, .6, 0]); z = int(at*SR); c = np.pad(c, (0, max(0, z+len(y)-len(c)))); c[z:z+len(y)] += y*lin(k50(c)+g-k50(y))
             for v, (k, sp, T, g, at, lo, hi) in enumerate(o.get('under', ())):

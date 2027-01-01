@@ -1,0 +1,364 @@
+# Sources to choose from
+
+For every sound the listener sent back, recordings it could be made from, untouched: each file is one unbroken passage in mono, only its level set. The listener picks the recording, then it is cut. Made by `tools/vista/sound/candidates/candidates.py`; the files lie in the Director's media folder under `sources/<sound>/`, not in the repository. FIRST CHOICE is a guess from pictures of the sound and from its page, not a judgement: nobody has heard these yet.
+
+## sand
+
+The hero's steps in the desert court and on the beach: walk, run, sprint (`steps-sand`, held back; the old `step_drift` still plays)
+
+Heard as: sandpaper dragged across a surface, identical bursts of friction; the sprint is hard clapping on a solid surface  
+Wanted: boots sinking into loose dry outdoor sand, with weight passing over the foot; three gaits, from one person if possible  
+Failed already, not here again: the Joao_Janz sand set (fs_571945, 571948, 571950, 571951), fs_705743, fs_564893
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-one-person-walk.wav` | FIRST CHOICE, with 02 and 03: one person, one recording, all three gaits. Here the slow walk, a step every 820 ms | 0 to 48 s, 48 s | [walking slow, walking fast and running on sand](https://freesound.org/s/249933/), launemax | `fs_249933` |
+| `02-one-person-fast-walk.wav` | the same person walking fast, 575 ms: would be the run if 03 becomes the sprint | 53.5 to 93 s, 40 s | [walking slow, walking fast and running on sand](https://freesound.org/s/249933/), launemax | `fs_249933` |
+| `03-one-person-run.wav` | the same person really running, 365 to 385 ms (the hero runs at 300 in the game) | 122 to 145 s, 23 s | [walking slow, walking fast and running on sand](https://freesound.org/s/249933/), launemax | `fs_249933` |
+| `04-dry-thick-sand-fast.wav` | thick dry sand, quick steps, 320 to 380 ms | 0 to 26 s, 26 s | [Human_Steps_Sand_Dry_Thicker.wav](https://freesound.org/s/403605/), LamaMakesMusic | `fs_403605` |
+| `05-beach-run.wav` | a real run on a beach, about 370 ms; the sea is behind it | all of it, 32 s | [Running on beach sand.wav](https://freesound.org/s/531014/), Noted451 | `fs_531014` |
+| `06-clean-walk.wav` | a walk, little behind it | all of it, 13 s | [Walking - Sand](https://freesound.org/s/560950/), Bricklover | `fs_560950` |
+| `07-walk-660.wav` | a walk, 660 ms | all of it, 14 s | [Steps on sand](https://freesound.org/s/784913/), Primitv094 | `fs_784913` |
+| `08-soft-sand-walk.wav` | steps in soft sand | all of it, 34 s | [Soft sand steps.wav](https://freesound.org/s/543714/), 200221-WeanBekker | `fs_543714` |
+| `09-short-very-clean.wav` | only 5 s, the cleanest of all | all of it, 5 s | [Steps on sand](https://freesound.org/s/813377/), Luisa_Sanchez | `fs_813377` |
+| `10-stand-in-deep-dirt.wav` | stand-in: slow steps in deep loose dirt, no gravel, each step by itself, about 1.05 s | all of it, 25 s | [R19-19-Slow Footsteps Deep Dirt.flac](https://archive.org/details/Red_Library_Footsteps_4), USC School of Cinematic Arts / Sunset Editorial | `jv_deepdirt` |
+
+## deepsnow
+
+The hero's run and sprint in deep snow (`steps-deepsnow-run`, `-sprint`, held back; the new walk is live)
+
+Heard as: run: a separate hollow plop after the crunch. Sprint: every contact doubles, a gallop underneath  
+Wanted: one deeper compression in one movement  
+Failed already, not here again: fs_773740; jv_rl1035 (the live walk)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-long-run-355.wav` | FIRST CHOICE for the sprint: 34 s of one even, real run through snow in a wood, 350 to 365 ms, no stop; how deep the snow is, its page does not say | 0 to 34 s, 34 s | [running_forest_snow.wav](https://freesound.org/s/118417/), zerrofs | `fs_118417` |
+| `02-semi-deep-run.wav` | running in half-deep snow, 400 to 440 ms, on snowshoes | all of it, 24 s | [footsteps snowshoes old wood2 semideep snow run fast speed.flac](https://freesound.org/s/452084/), kyles | `fs_452084` |
+| `03-deep-broad-455.wav` | FIRST CHOICE for the run: the quick part of a long walk in snow, 455 ms, even, every step broad and heavy | 133 to 148 s, 15 s | [Snow Footsteps](https://freesound.org/s/554326/), unfa | `fs_554326` |
+| `04-deep-crusty-run.wav` | running in deep snow with a crust, snowshoes | all of it, 44 s | [footsteps snowshoes old wood1 forest melty crusty deep snow run fast speed awkward heavy short spurts.flac](https://freesound.org/s/452017/), kyles | `fs_452017` |
+| `05-run-435.wav` | a run, 435 ms, rumbling below; only the first 5 s, then the tape is empty | 0 to 5 s, 5 s | [snow running.wav](https://freesound.org/s/565912/), Fenodyrie | `fs_565912` |
+| `06-run-365.wav` | a run, 365 ms | all of it, 17 s | [SNOW_RUNNING_44100](https://freesound.org/s/707826/), stevielematt | `fs_707826` |
+| `07-run-short-clean.wav` | a run, only 2.4 s, clean | 1 to 3 s, 2 s | [Run in snow](https://freesound.org/s/813371/), Luisa_Sanchez | `fs_813371` |
+| `08-fresh-30-cm.wav` | fresh snow 30 cm deep, various speeds | 0 to 40 s, 40 s | [Footsteps in snow, various speeds](https://freesound.org/s/719624/), msimmonsvoice | `fs_719624` |
+| `09-quicker-walk.wav` | the quickest part of a long walk, 555 to 700 ms | 45 to 80 s, 35 s | [Footsteps in Snow](https://freesound.org/s/842972/), papimre | `fs_842972` |
+| `10-soft-snow-fast.wav` | soft snow, about 370 ms from 5 s into this file on | 10 to 30 s, 20 s | [Footsteps in soft snow - M4A](https://freesound.org/s/416938/), OBXJohn | `fs_416938` |
+| `11-jumps-into-deep-snow.wav` | somebody jumping in deep snow: single heavy sinkings, for the weight | all of it, 7 s | [springer i djupsnö.wav](https://freesound.org/s/94346/), Ryding | `fs_94346` |
+| `12-packed-snow-run.wav` | already in the game as the run on packed snow, which passed: could be darkened for deep snow if nothing else holds | 8 to 46 s, 38 s | [footsteps heavy rubber boots semipacked some crusty snow run fast speed.flac](https://freesound.org/s/452004/), kyles | `fs_452004` |
+
+## tile
+
+The hero's walk and run on the fitted tiles of the tombs (`steps-tile-walk`, `-run`, held back; the new sprint is live)
+
+Heard as: walk: loose debris and scraping. Run: hollow wooden clops  
+Wanted: clean leather soles on fitted tiles  
+Failed already, not here again: fs_555868, fs_558812 (walk and run passages)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-shoes-on-tiles.wav` | FIRST CHOICE for the walk: shoes on tiles, 600 ms, clean, 104 s of it | 0 to 30 s, 30 s | [Shoes Footsteps on Tiles](https://freesound.org/s/873814/), MainQND | `fs_873814` |
+| `02-shoes-on-tile-floor.wav` | film library: shoes on a tile floor, 850 ms | 14.3 to 53 s, 39 s | [R10-22-Shoes on Tile Floor.flac](https://archive.org/details/Red_Library_Footsteps_1), USC School of Cinematic Arts / Sunset Editorial | `jv_rl1022` |
+| `03-hard-tile.wav` | film library: hard tile, 750 ms | all of it, 31 s | [R10-05-Footsteps on Hard Tile Floor.flac](https://archive.org/details/Red_Library_Footsteps_1), USC School of Cinematic Arts / Sunset Editorial | `jv_rl1005` |
+| `04-leather-shoe-steady.wav` | film library: one leather shoe walking steadily, 860 ms; the floor is not named | 0 to 40 s, 40 s | [R10-23-Steady Leather Shoe.flac](https://archive.org/details/Red_Library_Footsteps_1), USC School of Cinematic Arts / Sunset Editorial | `jv_rl1023` |
+| `05-marble.wav` | steps on marble, 655 ms, only 5 s, clean | all of it, 5 s | [steps on marble](https://freesound.org/s/878006/), StarSoundzzz | `fs_878006` |
+| `06-monastery.wav` | steps in a monastery, 750 ms, the room is audible | 0 to 40 s, 40 s | [Monastery Footsteps.wav](https://freesound.org/s/467417/), markadirector | `fs_467417` |
+| `07-run-330.wav` | run: tile or wood, the library does not know which; 330 ms, somebody runs past | 1.5 to 14 s, 13 s | [R10-33-Running By on Tile or Wooden Floor.flac](https://archive.org/details/Red_Library_Footsteps_2), USC School of Cinematic Arts / Sunset Editorial | `jv_rl1033` |
+| `08-run-285.wav` | run: tile or wood, 285 ms | all of it, 17 s | [R11-08-Running on a Tile or Wooden Floor.flac](https://archive.org/details/Red_Library_Footsteps_3), USC School of Cinematic Arts / Sunset Editorial | `jv_rl1108` |
+| `09-marble-noisy.wav` | steps on marble, with noise behind them | all of it, 7 s | [male-foot-walk-marble-stereo.aif](https://freesound.org/s/118985/), ragamuffin | `fs_118985` |
+
+## runner-feet
+
+The desert runners' feet (`runner-feet`, held back)
+
+Heard as: a continuous flutter  
+Wanted: single clawed feet on loose sand, softer landings  
+Failed already, not here again: the Joao_Janz sand set, fs_571955
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-strokes-in-coarse-sand.wav` | FIRST CHOICE: somebody digging in coarse wet sand, every stroke by itself: short, soft, grains behind it | all of it, 12 s | [Digging in wet course sand (raw file)](https://freesound.org/s/651294/), f3bbbo | `fs_651294` |
+| `02-hands-in-sand.wav` | digging in sand with the hands | 0 to 40 s, 40 s | [digging sand with hands.WAV](https://freesound.org/s/662864/), schneidi67 | `fs_662864` |
+| `03-horse-pawing.wav` | a horse pawing the ground, strokes far apart | all of it, 24 s | [R13-06-Horse Pawing.flac](https://archive.org/details/Red_Library_Animals_Horses_1), USC School of Cinematic Arts / Sunset Editorial | `jv_horsepaw` |
+| `04-muffled-hooves.wav` | muffled hooves on dirt: soft, heavy | all of it, 18 s | [R13-26-Horse Muffled Hooves on Dirt.flac](https://archive.org/details/Red_Library_Animals_Horses_1), USC School of Cinematic Arts / Sunset Editorial | `jv_hoofmuffled` |
+| `05-horse-on-sand.wav` | a horse on sand or dirt | 0 to 40 s, 40 s | [R13-11-Horse on Sand or Dirt.flac](https://archive.org/details/Red_Library_Animals_Horses_1), USC School of Cinematic Arts / Sunset Editorial | `jv_horsesand` |
+| `06-soft-hoof.wav` | a soft hoof; its steps can hardly be told apart | all of it, 21 s | [R13-16-Soft Hoof Sounds.wav](https://freesound.org/s/479688/), craigsmith | `fs_479688` |
+| `07-animal-steps.wav` | an animal's quick steps, about 290 ms | all of it, 24 s | [Animal Footsteps](https://freesound.org/s/658429/), IENBA | `fs_658429` |
+| `08-stick-in-sand.wav` | a stick scratching in sand: only for the claw | all of it, 13 s | [stick scratching sand.wav](https://freesound.org/s/26911/), thedapperdan | `fs_26911` |
+| `09-person-in-sand-clean.wav` | the cleanest steps in sand, a person: to be taken apart into single light landings | all of it, 5 s | [Steps on sand](https://freesound.org/s/813377/), Luisa_Sanchez | `fs_813377` |
+
+## body-burn
+
+A body burning, 4 sounds (`body-burn`, held back)
+
+Heard as: poured liquid with rattling metal  
+Wanted: cloth burning close by, with irregular flares of embers  
+Failed already, not here again: fs_483316, jv_campcrackle
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-torch-being-lit.wav` | FIRST CHOICE: a torch being lit, flares at about 9, 11.5, 17 and 21 s, then it burns | all of it, 52 s | [R09-72-Lighting of Torch.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_torchlight` |
+| `02-heavy-cloth-or-torch.wav` | the library itself does not know whether it is heavy cloth fluttering or a torch | all of it, 31 s | [R27-32-Heavy Cloth Fluttering or Torch.flac](https://archive.org/details/Red_Library_Foley_Props_5), USC School of Cinematic Arts / Sunset Editorial | `jv_cloththorch` |
+| `03-torch-or-bottle.wav` | a torch or a burning bottle, close | 5 to 32 s, 27 s | [R28-08-Torch or Molotov Cocktail.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_torchmolo` |
+| `04-close-fire.wav` | a fire close by, steady | 0 to 40 s, 40 s | [R09-66-Close Up Burning Fire.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_closefire` |
+| `05-small-fire.wav` | a small crackling fire | all of it, 28 s | [R09-67-Small Crackling Fire.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_smallfire` |
+| `06-clear-flames.wav` | clear flames with crackles, 4.6 s | all of it, 5 s | [R09-54-Clear Crackling Flames.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_clearflames` |
+| `07-burning-paper.wav` | paper burning, even, without flares | 0 to 40 s, 40 s | [Paper Burn.wav](https://freesound.org/s/528662/), Soonus | `fs_528662` |
+| `08-torch-pulled.wav` | a torch pulled to and fro: two single breaths of fire. (The torch itself stays as it is; this is only the recording) | 9 to 13 s, 4 s | [R27-33-Torch Pulled Back and Forth.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_torchpull` |
+| `09-flame-burst.wav` | one burst of flame, dark and large: only for a flare | 0 to 3 s, 3 s | [Flame Burst](https://freesound.org/s/592572/), magnuswaker | `fs_592572` |
+
+## runner-throat
+
+The desert runners' breath and hiss, 3 sounds (`runner-throat`, held back)
+
+Heard as: three chuckles switched on and off  
+Wanted: one continuous, uneven reptilian exhalation  
+Failed already, not here again: fs_437933 in pieces, the breath out of fs_675517 (0 to 60 s)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-alligator-hiss.wav` | FIRST CHOICE: an alligator, one long unbroken hiss from 1.5 to 5.6 s, a softer one from 13 to 19 s | all of it, 27 s | [S27-21 Alligator hiss twice.wav](https://freesound.org/s/675513/), craigsmith | `fs_675513` |
+| `02-alligator-growls.wav` | an alligator, three long growls: lower, more throat | all of it, 10 s | [Alligator Growls 02.wav](https://freesound.org/s/527844/), D.jones | `fs_527844` |
+| `03-crocodile-like-growl.wav` | a growl of the crocodile kind, 3.8 s | all of it, 4 s | [CrocodilianTypeGrowl](https://freesound.org/s/825609/), Ovkovko | `fs_825609` |
+| `04-goose-hisses.wav` | a goose hissing, long breaths | all of it, 18 s | [Goose Hissing At Me.aiff](https://freesound.org/s/581156/), ChunaawChika09 | `fs_581156` |
+| `05-goose-again.wav` | another goose | all of it, 2 s | [Waterfowl - White Chinese Goose; Hiss](https://freesound.org/s/844558/), TheKingOfGeeks360 | `fs_844558` |
+| `06-barn-owl.wav` | barn owls: harsh, high, goes on without a breath | 0 to 40 s, 40 s | [Barn Owl Hiss 4.aiff](https://freesound.org/s/583545/), Proxmo_Kashacir | `fs_583545` |
+| `07-hiss.wav` | a hiss; its page does not say of what | all of it, 17 s | [Siseo Hiss](https://freesound.org/s/560773/), Podcapocalipsis | `fs_560773` |
+| `08-cat.wav` | a cat hissing, six times; the yowls after it are left off | 4 to 14 s, 10 s | [cat hiss yowl.wav](https://freesound.org/s/346310/), taure | `fs_346310` |
+| `09-horse-breath.wav` | a horse breathing heavily: for the weight of the breath | 2 to 22 s, 20 s | [R14-04-Horses Heavy Breathing.flac](https://archive.org/details/Red_Library_Animals_Horses_2), USC School of Cinematic Arts / Sunset Editorial | `jv_hheavy` |
+| `10-film-lizard.wav` | a film lizard, a later passage than the one that failed | 60 to 100 s, 40 s | [S27-11 Prehistoric lizard; alligator; & growl fight; misc mash.wav](https://freesound.org/s/675517/), craigsmith | `fs_675517` |
+
+## mjolnir-hide
+
+Mjolnir striking hide and flesh (`mjolnir-hide`, held back)
+
+Heard as: padded  
+Wanted: a heavy hammer into hide: short, hard, with a body behind it  
+Failed already, not here again: fs_365574, fs_545562, fs_706979, fs_211606, fs_649084, jv_bodydirt, jv_ram
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-sword-on-large-object.wav` | film library: hitting a large object with a sword | all of it, 7 s | [WEAPSwrd_Hitting large object with sword_CS_USC.flac](https://archive.org/details/SSE_Library_WEAPONS), USC School of Cinematic Arts / Sunset Editorial | `jv_hitlarge` |
+| `02-melon.wav` | water melons struck and stabbed: firm skin, wet inside | 0 to 40 s, 40 s | [Water Melon Stabs and impacts](https://freesound.org/s/841318/), Cam_Alexander | `fs_841318` |
+| `03-foley-leather-wood-metal.wav` | film foley: hits on leather, wood and metal, one after the other | 1.8 to 17 s, 16 s | [R27-05-Foley Hits - Leather Wood Metal.flac](https://archive.org/details/Red_Library_Foley_Props_4), USC School of Cinematic Arts / Sunset Editorial | `jv_leather4` |
+| `04-punching-bag.wav` | a punching bag; may be padded again | 1 to 41 s, 40 s | [SPRTGym_Hitting punching bag_CS_USC.flac](https://archive.org/details/SSE_Library_SPORTS), USC School of Cinematic Arts / Sunset Editorial | `jv_punchbag` |
+| `05-boxing.wav` | boxing blows; the library calls it very noisy | all of it, 36 s | [FGHTImpt_Body hits; boxing punches; very noisy_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), USC School of Cinematic Arts / Sunset Editorial | `jv_boxing` |
+| `06-sand-bags.wav` | sand bags dropped on a wooden floor: weight without a ring | 6 to 13 s, 7 s | [R28-56-Sand Bags Dropped onto Wood Floor.flac](https://archive.org/details/Red_Library_Impacts), USC School of Cinematic Arts / Sunset Editorial | `jv_sandbagdrop` |
+| `07-baseball-glove.wav` | a ball caught in a leather glove, one dry smack | all of it, 2 s | [Catching a baseball glove](https://freesound.org/s/813394/), Luisa_Sanchez | `fs_813394` |
+| `08-bare-skin.wav` | slaps on skin: only for the first instant | 0 to 30 s, 30 s | [HMNSkin-Blue Snowball Microphone, CU_Claps, Slaps, Multiple_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Human), Nicholas A. Judy | `jv_skinslap` |
+| `09-single-dull-hits.wav` | single dull blows with air between them | all of it, 35 s | [Air 01](https://freesound.org/s/264467/), aglinder | `fs_264467` |
+
+## mjolnir-iron
+
+Mjolnir striking plain iron (`mjolnir-iron`, held back)
+
+Heard as: lacks iron  
+Wanted: a heavy hammer on iron, hard and short, without a lasting tone  
+Failed already, not here again: jv_heavystone, jv_rockdirt, jv_ram, fs_706979, fs_545562, fs_365574
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-metal-on-metal.wav` | FIRST CHOICE: film foley, metal against metal, hard, hardly rings | all of it, 18 s | [METLImpt_Metal hits against metal; foley_CS_USC.flac](https://archive.org/details/SSE_Library_METAL), USC School of Cinematic Arts / Sunset Editorial | `jv_metmet` |
+| `02-heavy-metal-impacts.wav` | heavy metal impacts | 0 to 40 s, 40 s | [Foley_Impact_Metal_Long_Mono.wav](https://freesound.org/s/569555/), Nox_Sound | `fs_569555` |
+| `03-sledgehammer.wav` | a sledgehammer, two shovels and a hubcap | all of it, 34 s | [METLImpt-Samsung Galaxy Smartphone, CU_Sledgehammer, Two Shovels, Hubcap_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Metal), Nicholas A. Judy | `jv_sledge` |
+| `04-mallet-on-cement.wav` | a metal mallet on cement | 0 to 40 s, 40 s | [Metal Mallet hits cement ground, muffled ring](https://freesound.org/s/342888/), oscaraudiogeek | `fs_342888` |
+| `05-iron-stakes.wav` | a hammer on iron stakes or nails | 0 to 40 s, 40 s | [R28-41-Hammer Metal Stakes or Nails.flac](https://archive.org/details/Red_Library_Tools), USC School of Cinematic Arts / Sunset Editorial | `jv_stakes` |
+| `06-iron-hits.wav` | blows on iron, 3.4 s | all of it, 3 s | [Iron Hits.wav](https://freesound.org/s/371353/), Mrthenoronha | `fs_371353` |
+| `07-sledge-on-anvil.wav` | one blow of a light sledge on an anvil; rings | all of it, 1 s | [2lb sledge on anvil.wav](https://freesound.org/s/554012/), itinerantmonk108 | `fs_554012` |
+| `08-iron-bar-dropped.wav` | an iron bar dropped | all of it, 2 s | [Iron Bar Drop onto Wood & Straw Floor](https://freesound.org/s/213124/), dkudos | `fs_213124` |
+| `09-anvil.wav` | blows on an anvil; rings on a pitch, the ring would have to be cut short | all of it, 22 s | [Anvil hits.wav](https://freesound.org/s/615240/), JRankinBlaauw | `fs_615240` |
+| `10-clangs.wav` | film library: metal clangs and hollow hits | 0 to 21 s, 21 s | [R15-07-Metal Clangs and Hollow Hits.flac](https://archive.org/details/Red_Library_Metal), USC School of Cinematic Arts / Sunset Editorial | `jv_metclang` |
+
+## hand-breaks
+
+The Hanged Hand: an arm breaks up through shallow water (`handbreaks`, held back under `hand-breaks`)
+
+Heard as: cartoon bubbles  
+Wanted: a forearm rising through shallow water, the water running off it  
+Failed already, not here again: fs_249929, fs_389987, fs_770033, fs_677288, jv_spillconc, jv_bodydirt
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-moving-in-water.wav` | FIRST CHOICE: something moving through water, six separate sweeps with body, silence round them | 0 to 9 s, 9 s | [moving around in water- woosh, splash](https://freesound.org/s/390006/), morganveilleux | `fs_390006` |
+| `02-body-out-of-pool.wav` | a body stepping out of a pool, then the drips off it: exactly the movement | all of it, 5 s | [water movement body step out of pool splash drips.flac](https://freesound.org/s/637948/), kyles | `fs_637948` |
+| `03-gentle-movement.wav` | water moved gently, separate swells, no slap | all of it, 26 s | [Water, Gentle Movement.wav](https://freesound.org/s/431627/), Daen23 | `fs_431627` |
+| `04-thrashing.wav` | called Drowning: arms beating in water, heavier. Listen for a voice | 0 to 16 s, 16 s | [Drowning.m4a](https://freesound.org/s/475254/), DigPro120 | `fs_475254` |
+| `05-bath.wav` | somebody in a bath, single movements far apart | 10 to 50 s, 40 s | [bath.m4a](https://freesound.org/s/653575/), sifujordan | `fs_653575` |
+| `06-single-splashes.wav` | a few small splashes, each alone, very clean | all of it, 18 s | [Small_Splashes.wav](https://freesound.org/s/390391/), N-RAZM | `fs_390391` |
+| `07-splashes-and-trickle.wav` | splashes with trickling between them | all of it, 32 s | [Splashing Water.wav](https://freesound.org/s/241846/), rafael45 | `fs_241846` |
+| `08-swirling.wav` | water swirled round, for the run-off; the lighter part is the first 9 s | all of it, 24 s | [09_Swirling_Water.wav](https://freesound.org/s/461219/), 15GPanskaSupsakPatrik | `fs_461219` |
+| `09-swimming.wav` | film library: somebody swimming, then drips; noise behind it | 2.5 to 40 s, 38 s | [G54-33-Swimming and Drips.wav](https://freesound.org/s/438852/), craigsmith | `fs_438852` |
+| `10-small-splash.wav` | one small splash, 1.3 s | all of it, 1 s | [WATRSplsh-Samsung Galaxy Smartphone, CU_Water, Splash, Small_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water), Nicholas A. Judy | `jv_watersplash` |
+
+## hand-lets
+
+The Hanged Hand: fingers let go (`handlets`, held back under `hand-breaks`)
+
+Heard as: suction pops  
+Wanted: wet leather tightening, and the hold giving way  
+Failed already, not here again: fs_447928, fs_447929, fs_670850, fs_677288, fs_770033, fs_249929, jv_wringwet
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-slow-leather-stretch.wav` | FIRST CHOICE: leather stretched slowly, five separate pulls of about a second | all of it, 15 s | [Slow Leather Stretch](https://freesound.org/s/559003/), OldCouches | `fs_559003` |
+| `02-stretching.wav` | stretching, two long pulls that tighten towards their end | all of it, 9 s | [Leather Creak / Stretching](https://freesound.org/s/536187/), IENBA | `fs_536187` |
+| `03-leather-dark.wav` | leather stretched, darker and softer | all of it, 25 s | [Leather Stretched](https://freesound.org/s/174638/), altfuture | `fs_174638` |
+| `04-creaking-leather.wav` | leather creaking, close, in quick groups | all of it, 39 s | [Creaking leather.wav](https://freesound.org/s/611460/), guitargeorge-2 | `fs_611460` |
+| `05-leather-foley.wav` | leather stretched, film foley, 3.7 s | all of it, 4 s | [Leather Being Stretched - Foley.wav](https://freesound.org/s/596540/), tothrec2 | `fs_596540` |
+| `06-wet-clothing-peeled.wav` | wet clothes peeled off: the right thing, but a loud hum behind it | all of it, 30 s | [wet clothing peel](https://freesound.org/s/651106/), shutuplaika | `fs_651106` |
+| `07-wet-and-sticky.wav` | wet and sticky; may be comic again | all of it, 17 s | [Wet and Sticky Sounds – Squelching and Smacking](https://freesound.org/s/888349/), Audio_Opus | `fs_888349` |
+| `08-feet-out-of-mud.wav` | feet drawn out of mud, with a bridle rattling at times: the letting go | 22 to 35 s, 13 s | [R25-21-Muddy Footsteps with Bridle Rattles.flac](https://archive.org/details/Red_Library_Footsteps_4), USC School of Cinematic Arts / Sunset Editorial | `jv_mudsteps` |
+
+## door-pull
+
+The Last Door's pull, its warning (`door-warnings`, held back)
+
+Heard as: accelerates like an engine  
+Wanted: heavy timber bending on a loaded hinge  
+Failed already, not here again: fs_467014, fs_559079, jv_bigcreaks
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-large-door-slow.wav` | film library: a large wooden door opening slowly; groans, partly on a pitch | 0 to 40 s, 40 s | [DOORWood_Large wooden door opens slowly with extreme_CHS_USC.flac](https://archive.org/details/SSE_Library_DOORS), USC School of Cinematic Arts / Sunset Editorial | `jv_doorslow` |
+| `02-slow-heavy-creaks.wav` | slow creaks of a wooden floor, each by itself, no engine in it | all of it, 13 s | [R29-31-Slow Wood Floor Creaks.flac](https://archive.org/details/Red_Library_Creaks), USC School of Cinematic Arts / Sunset Editorial | `jv_slowfloor` |
+| `03-boat-against-dock.wav` | a boat working against its dock, heaviest from 4 to 8 s | all of it, 9 s | [BOATMisc-CREAKS_Boat creaking; moving against dock_CS_USC.flac](https://archive.org/details/SSE_Library_BOATS), USC School of Cinematic Arts / Sunset Editorial | `jv_boatdock` |
+| `04-very-large-door.wav` | film library: a very large door | 0 to 40 s, 40 s | [R26-05-Very Large Door Creaks.flac](https://archive.org/details/Red_Library_Creaks), USC School of Cinematic Arts / Sunset Editorial | `jv_largedoor` |
+| `05-giant-door.wav` | film library: a giant door, creaks and rattles | 3 to 43 s, 40 s | [R29-47-Giant Door Creaks and Rattles.flac](https://archive.org/details/Red_Library_Creaks), USC School of Cinematic Arts / Sunset Editorial | `jv_giantdoor` |
+| `06-ship.wav` | a large wooden ship | 0 to 40 s, 40 s | [R28-03-Large Wood Ship Creaking.flac](https://archive.org/details/Red_Library_Creaks), USC School of Cinematic Arts / Sunset Editorial | `jv_shipcreak` |
+| `07-boat.wav` | a boat | all of it, 12 s | [BOATMisc-CREAKS_Boat creaking_CS_USC.flac](https://archive.org/details/SSE_Library_BOATS), USC School of Cinematic Arts / Sunset Editorial | `jv_boatcreak` |
+| `08-creaky-wood.wav` | the best part of a short tape of creaking wood | 3 to 8 s, 4 s | [R04-51-Creaky Wood.flac](https://archive.org/details/Red_Library_Creaks), USC School of Cinematic Arts / Sunset Editorial | `jv_creakywood` |
+| `09-wood-under-stress.wav` | wood under stress, close | all of it, 6 s | [Wood under stress 3](https://freesound.org/s/724073/), Sadiquecat | `fs_724073` |
+| `10-wood-creaks-apart.wav` | wood giving way in short groups, each by itself, with body | 0 to 40 s, 40 s | [Wood Creaking.wav](https://freesound.org/s/397620/), laft2k | `fs_397620` |
+| `11-floor-like-ship-timbers.wav` | a floor that creaks like ship's timbers: lower, darker | 0 to 40 s, 40 s | [Creaking Floor-Creaking Ship Timbers.m4a](https://freesound.org/s/676033/), nathankwright | `fs_676033` |
+
+## fire-ticks
+
+The serpent's fire catching, small ticks (`serpent-ticks`, held back)
+
+Heard as: miniature gunshots  
+Wanted: embers catching softly  
+Failed already, not here again: fs_870180, jv_campcrackle
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-gas-catches.wav` | gas catching softly, 3 s | all of it, 3 s | [Gas furnace - Ignition tired](https://freesound.org/s/386167/), ldezem | `fs_386167` |
+| `02-stove-catches.wav` | a gas stove catching, then burning | 2.3 to 16 s, 13 s | [Gas Stove Igniting and burning](https://freesound.org/s/714949/), rhubbardstockfootage | `fs_714949` |
+| `03-small-fire-breath.wav` | one breath of fire | all of it, 5 s | [Basic Fire Whoosh 2](https://freesound.org/s/260555/), LookIMadeAThing | `fs_260555` |
+| `04-fire-breath.wav` | another, 4 s | all of it, 4 s | [fire-whoosh.wav](https://freesound.org/s/244926/), hnhnh | `fs_244926` |
+| `05-fire-being-lit.wav` | a fire being lit | all of it, 6 s | [Lighting a Fire](https://freesound.org/s/534702/), plasterbrain | `fs_534702` |
+| `06-flare.wav` | film library: a flare catching | all of it, 3 s | [FIREWhsh_Flare whoosh_CS_USC.flac](https://archive.org/details/SSE_Library_FIRE), USC School of Cinematic Arts / Sunset Editorial | `jv_flarewhoosh` |
+| `07-torch-catches.wav` | a torch catching: four flares | 5 to 25 s, 20 s | [R09-72-Lighting of Torch.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_torchlight` |
+| `08-match-blooms.wav` | a match blooming, without the scratch, under a second | all of it, 1 s | [Match Ignite (No Strike)](https://freesound.org/s/398448/), brachern | `fs_398448` |
+| `09-matches.wav` | matches struck: the soft bloom after the scratch is what counts | all of it, 18 s | [Striking Matches](https://freesound.org/s/734243/), yfjesse | `fs_734243` |
+
+## cave-drops
+
+Drops in the cave (`cave-drops`, held back)
+
+Heard as: mouth clicks  
+Wanted: real drops into shallow water in a stone space  
+Failed already, not here again: fs_249929, fs_670850, fs_770033, jv_spillconc
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-small-cave.wav` | FIRST CHOICE: recorded in a small cave, the drops and the stone round them as they are; 174 s in all | 60 to 100 s, 40 s | [Drops in the small cave](https://freesound.org/s/402929/), Selector | `fs_402929` |
+| `02-small-cave-later.wav` | the same cave, later | 110 to 150 s, 40 s | [Drops in the small cave](https://freesound.org/s/402929/), Selector | `fs_402929` |
+| `03-drops-into-water.wav` | drops into water, soft and low, close together; the place is not named | all of it, 29 s | [cave dripping water](https://freesound.org/s/818888/), mentos987 | `fs_818888` |
+| `04-trickle-23-s.wav` | more a steady trickle than single drops | all of it, 23 s | [water drops in cave.wav](https://freesound.org/s/583804/), banasz | `fs_583804` |
+| `05-drops-that-ring.wav` | single drops, but some ring on a pitch | 1.7 to 11 s, 9 s | [Water droplets falling in a cave.wav](https://freesound.org/s/607071/), radioscoopfi | `fs_607071` |
+| `06-big-cave.wav` | a big cave, more noise | 0 to 40 s, 40 s | [Many drops of water in a big cave (Karstic system Ojo Guareña, Burgos, Spain)](https://freesound.org/s/609161/), nomadas | `fs_609161` |
+| `07-cave-pitched.wav` | a cave; its drops ring on a pitch, which the game must not have: only if single ones are free of it | 0 to 40 s, 40 s | [Water Dripping in Cave.wav](https://freesound.org/s/177958/), Sclolex | `fs_177958` |
+| `08-bathtub.wav` | a bathtub: real drops into water, but no stone | all of it, 39 s | [WATRDrip_Bathtub Dripping_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water), Nicholas A. Judy | `jv_dripcase` |
+
+## earth
+
+The hero's steps on earth (`steps-earth`; cut in hand-over 1, never heard, held back)
+
+Heard as: not judged yet; the cut that waits is made from fs_264474 and fs_264469 (05 and 06 here)  
+Wanted: heavy boots on firm earth, three gaits  
+Failed already, not here again: nothing yet
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-combat-boots-all-speeds.wav` | FIRST CHOICE: combat boots on earth, one person from 650 ms to 530 and faster; very clean. Could give walk and run | all of it, 32 s | [Earthy footsteps in combat boots, varying speed (Royalty free!)](https://freesound.org/s/832849/), vaal01 | `fs_832849` |
+| `02-run-tennis-shoes.wav` | a real run on dirt, 335 to 375 ms, in light shoes | all of it, 19 s | [Running Dirt Tennis Shoes.wav](https://freesound.org/s/319225/), worthahep88 | `fs_319225` |
+| `03-jog.wav` | film library: a steady jog, 360 ms; some noise behind it | all of it, 17 s | [R10-18-Steady Jog on Dirt.flac](https://archive.org/details/Red_Library_Footsteps_1), USC School of Cinematic Arts / Sunset Editorial | `jv_jogdirt` |
+| `04-run.wav` | film library: a run, 270 to 300 ms: the sprint | 5 to 11 s, 6 s | [R11-11-Running on Dirt.flac](https://archive.org/details/Red_Library_Footsteps_3), USC School of Cinematic Arts / Sunset Editorial | `jv_rundirt` |
+| `05-waiting-cut-walk-run.wav` | what the waiting walk and run are cut from | all of it, 52 s | [Footsteps Dirt 02](https://freesound.org/s/264474/), aglinder | `fs_264474` |
+| `06-waiting-cut-sprint.wav` | what the waiting sprint is cut from | all of it, 26 s | [Footsteps Dirt 01](https://freesound.org/s/264469/), aglinder | `fs_264469` |
+| `07-trekking-boots-soil.wav` | trekking boots on soil, stepping on and off it | 0 to 37 s, 37 s | [soil_18d_trekkingboots_onoff.wav](https://freesound.org/s/278936/), sturmankin | `fs_278936` |
+| `08-deep-dirt.wav` | slow steps in deep dirt: softer ground | all of it, 25 s | [R19-19-Slow Footsteps Deep Dirt.flac](https://archive.org/details/Red_Library_Footsteps_4), USC School of Cinematic Arts / Sunset Editorial | `jv_deepdirt` |
+
+## rubble
+
+The hero's steps on rubble (`steps-rubble`; cut, never heard, held back)
+
+Heard as: not judged yet; the cut that waits is made from fs_207372 (walk), fs_571959 (run), fs_571952 (sprint)  
+Wanted: heavy boots on broken stone that gives a little; no loose clatter after the step  
+Failed already, not here again: nothing yet
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-waiting-cut-cave-rubble.wav` | rocky grit in a cave, walk, about 800 ms | all of it, 47 s | [rubble walk rocky grit cave footsteps.wav](https://freesound.org/s/207372/), martian | `fs_207372` |
+| `02-gravel-and-dirt-walk.wav` | gravel and dirt, 600 to 625 ms, very clean. By Joao_Janz, whose sand failed: cut apart by the author, silence between the steps | all of it, 13 s | [Footsteps_Gravel+Dirt_1](https://freesound.org/s/571955/), Joao_Janz | `fs_571955` |
+| `03-gravel-and-dirt-faster.wav` | the same, 515 to 530 ms | all of it, 14 s | [Footsteps_Gravel+Dirt_3](https://freesound.org/s/571953/), Joao_Janz | `fs_571953` |
+| `04-waiting-cut-run.wav` | the same author, the waiting run | all of it, 12 s | [Footsteps_Gravel+Dirt_5](https://freesound.org/s/571959/), Joao_Janz | `fs_571959` |
+| `05-debris-quick.wav` | walking on debris, quick, about 330 ms | all of it, 12 s | [walking_on_debris_2.wav](https://freesound.org/s/511785/), jerry.berumen | `fs_511785` |
+| `06-debris-slow.wav` | walking on debris, slow, noise behind it | all of it, 23 s | [walking_on_debris.wav](https://freesound.org/s/511786/), jerry.berumen | `fs_511786` |
+| `07-boots-pavement-gravel.wav` | boots on pavement with gravel on it | all of it, 32 s | [Boots on Pavement with Gravel.wav](https://freesound.org/s/683655/), B.Harkins | `fs_683655` |
+| `08-boots-gritty-ground.wav` | boots on gritty ground, single steps | all of it, 11 s | [Footsteps_Boots_Gritty_Ground_(Gravel).wav](https://freesound.org/s/530589/), Nox_Sound | `fs_530589` |
+| `09-wood-and-metal-rubble.wav` | steps in rubble with wood and metal in it, clean; the metal may be too much | all of it, 16 s | [Wood and Metal Rubble Steps](https://freesound.org/s/878286/), loganzsound | `fs_878286` |
+| `10-gravel-and-concrete.wav` | film library: quick steps on gravel and concrete | 6 to 26 s, 20 s | [R10-36-Quick Steps on Gravel and Concrete.flac](https://archive.org/details/Red_Library_Footsteps_2), USC School of Cinematic Arts / Sunset Editorial | `jv_rl1036` |
+
+## bone
+
+The hero's steps on bones (`steps-bone`; cut, never heard, held back)
+
+Heard as: not judged yet; the cut that waits is a boot on rock (fs_770084) with a little of fs_702293 loose beneath the sole  
+Wanted: a boot that settles on dry bones: short dry cracks under the weight, no wooden rattle  
+Failed already, not here again: nothing yet. Nobody seems to have recorded boots that walk over bones
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-flesh-and-bones.wav` | called Walking on flesh and bones: a step and then its crack, by turns, 570 ms, clean | all of it, 14 s | [Walking on flesh and bones](https://freesound.org/s/676531/), DeathRowBot | `fs_676531` |
+| `02-dry-twigs-underfoot.wav` | dry twigs breaking under the foot: the nearest thing to bones that give way | all of it, 17 s | [FOOTWood_Steps-Dry-Twigs-Breaking_Dakenber_Stereo-H1e_2](https://freesound.org/s/845991/), Dakenber | `fs_845991` |
+| `03-bones-on-floor.wav` | real bones clacking on a floor | all of it, 14 s | [Bones Clacking Angainst Floor](https://freesound.org/s/702293/), baal125_3 | `fs_702293` |
+| `04-sticks-or-bones.wav` | sticks or bones struck together; bright | all of it, 27 s | [Clatter of sticks on sticks or bones on bones](https://freesound.org/s/837032/), Wigglesworth | `fs_837032` |
+| `05-dry-wood-skeleton.wav` | dry wooden sticks played as a skeleton | 0 to 30 s, 30 s | [Skeletons bones dry wooden sticks hangers](https://freesound.org/s/848095/), ChExi | `fs_848095` |
+| `06-bone-on-skull.wav` | an animal's bone dragged over a skull: dark | 0 to 30 s, 30 s | [Animal bone dragging on skull](https://freesound.org/s/880097/), kabaalmaker | `fs_880097` |
+| `07-boot-on-rock.wav` | the boot of the waiting cut, walk and run | all of it, 36 s | [Footsteps Rock - Dry floor, walk & run](https://freesound.org/s/770084/), Vrymaa | `fs_770084` |
+
+## glass
+
+The hero's steps on broken glass and on the glassworks' shards (`steps-glass`, `steps-shards`; cut, never heard, held back)
+
+Heard as: not judged yet; the waiting `glass` is cut from fs_164457  
+Wanted: a heavy boot grinding glass into the floor; few splinters, no ringing  
+Failed already, not here again: nothing yet
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-waiting-cut-glass.wav` | steps on glass, 700 ms at first, later quick ones: three gaits in one recording | all of it, 28 s | [Foot Steps on Glass FF194.aif](https://freesound.org/s/164457/), martinimeniscus | `fs_164457` |
+| `02-slow-on-glass.wav` | the same author, slow | all of it, 16 s | [Foot Steps on Glass slow FF192.aif](https://freesound.org/s/164458/), martinimeniscus | `fs_164458` |
+| `03-close-crunch.wav` | stepping on broken glass, close, bright, hardly any body | all of it, 19 s | [Stepping on broken glass](https://freesound.org/s/757830/), LukaCafuka | `fs_757830` |
+| `04-walking-on-glass.wav` | walking on glass, with the body of the step; some noise | all of it, 23 s | [walking on glass.wav](https://freesound.org/s/557154/), martian | `fs_557154` |
+| `05-tiny-pieces.wav` | walking on tiny pieces of glass, medium pace | all of it, 24 s | [Walking on Broken Glass: Crunching on tiny pieces of glass, medium paced walking, stepping on glass with shoes. Recorded with ZoomH6, with rifle microphone, EQ used to reduce background noise.](https://freesound.org/s/708199/), RileyB711 | `fs_708199` |
+| `06-single-steps.wav` | a few single steps | all of it, 12 s | [stepping_on_glass.wav](https://freesound.org/s/376459/), Mystikuum | `fs_376459` |
+| `07-glass-recorded-2022.wav` | walking on broken glass, about 700 ms, close, with body (a voice before it is left off) | 2.9 to 43 s, 40 s | [2022 walking broken glass_SLIAC_MIXPRE-640.wav](https://freesound.org/s/676799/), peterkotrha | `fs_676799` |
+| `08-broken-glass-slow.wav` | walking on broken glass, slow, about 1 s | 10 to 29 s, 19 s | [walking_broken_glass.wav](https://freesound.org/s/511784/), jerry.berumen | `fs_511784` |
+
+## kilnsand
+
+The hero's steps on the glassworks' sand, grit on a hard floor (`steps-kilnsand`; cut, never heard, held back)
+
+Heard as: not judged yet, but the cut that waits comes from the same Joao_Janz recordings that failed as desert sand: better chosen anew here than listened to  
+Wanted: boots on a thin layer of coarse sand over stone  
+Failed already, not here again: fs_571945, fs_571948, fs_571951 and fs_564893, all for the desert
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-gritty-sand.wav` | steps on gritty sand, 540 to 575 ms, even | all of it, 15 s | [Foot_Step_grit_Sand.wav](https://freesound.org/s/384082/), savataivanov | `fs_384082` |
+| `02-sand-and-marble.wav` | sand on marble, 650 ms: exactly this floor, with noise behind it; 170 s in all | 0 to 40 s, 40 s | [Footsteps sand and marble](https://freesound.org/s/565029/), yosoyhache | `fs_565029` |
+| `03-wet-coarse-sand.wav` | coarse wet sand, 625 to 840 ms, no hard floor under it | 0 to 40 s, 40 s | [footsteps in wet coarse sand.wav](https://freesound.org/s/539175/), bruno.auzet | `fs_539175` |
+| `04-sand-690.wav` | steps in sand, 690 ms, quiet, noise behind them | all of it, 27 s | [sand_fs.wav](https://freesound.org/s/511781/), jerry.berumen | `fs_511781` |
+| `05-boots-gritty-ground.wav` | boots on gritty ground, single steps | all of it, 11 s | [Footsteps_Boots_Gritty_Ground_(Gravel).wav](https://freesound.org/s/530589/), Nox_Sound | `fs_530589` |
+| `06-run-in-sand.wav` | a run in sand, 270 ms, 5 s | all of it, 5 s | [Run in sand](https://freesound.org/s/813367/), Luisa_Sanchez | `fs_813367` |
