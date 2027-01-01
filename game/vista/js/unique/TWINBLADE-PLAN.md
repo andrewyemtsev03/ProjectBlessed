@@ -5,11 +5,11 @@ Two Uniques that share the endless spin and nothing else. `twinchaos` "Ruinwheel
 ## Both: the spin
 | Button | Move |
 |---|---|
-| right held | the whirlwind: 3.2 turns a second for as long as it is held, at nearly his full run, wherever the keys say. 2.4 m reach, everyone in it struck at every pass: the dead are flung out, the living dragged round by the rim. A tap is one turn |
+| right held | the whirlwind: he draws back, then goes round twice a second for as long as it is held, at nearly his full run, wherever the keys say. 2.4 m reach, everyone in it struck at every pass: the dead are flung out, the living dragged round by the rim. A tap is one turn |
 | let go | he runs out of speed onto the cursor and stands; the wheel is gone within a second |
 | roll in the spin | breaks it at any moment |
 
-The wheel is one marched volume (`gpu/wgsl/twin-wheel.wgsl`, `whirl` in `twinblade-fx.js`): fire and smoke torn round behind both blades, a skirt of dust under the rim, the steel and his cloak drawn into a blur. It is fed in every picture of the spin and runs down by itself. Camera shake goes the usual way, so the switch for it counts.
+Owner, 2 Jan: it must read as a man swinging a heavy two-bladed weapon, not as a ring. So: haft and blades stay bare and lit; each blade drags a trail of its own (`gpu/wgsl/twin-wheel.wgsl`, `whirl` in `twinblade-fx.js`, hung on where the two points really are), a quarter turn long, brightest at the steel and the rim, and between the two there is ground. His turn is not even: `FEEL.heave` faster as a blade comes by before him (that is where he goes, or the cursor), and the clip `twin_spin` is laid on it, hips first. There the air, a streak and a small push in the camera: the beat. The first two a blade meets it drags through (`FEEL.drag`); only the first bursts.
 
 ## Ruinwheel: it hooks, and gathers them
 | Button | Move | Clip |
@@ -41,5 +41,5 @@ A blow with `b.draw={to,most,dead}` is measured by `drawn` in `js/hit-force.js`:
 - Pictures: `tools/vista/weapons/twinblade/item.mjs` cuts the approved paintings, `tools/vista/ui/items.mjs` makes the sizes.
 
 ## Open
-- Sound: all borrowed (Thorn-iron). Wanted for both: a heavy double-bladed whoosh that can come 3 to 6 times a second and rises with the turn without sounding like a machine (6 takes), getting it moving (2), running out (2), a quick cut in passing on bone, flesh, wood and bell (4 each). For Ruinwheel: the crescent into stone (3), stone torn open toward him, half a second (3), bodies dragged over stone and sand (3 each). For Vesper Halo: a straight thrust through air (4) and through a body (3).
+- Sound: all borrowed (Thorn-iron). Wanted for both: a heavy double-bladed whoosh that can come 4 times a second, one for each blade that comes by without sounding like a machine (6 takes), getting it moving (2), running out (2), a quick cut in passing on bone, flesh, wood and bell (4 each). For Ruinwheel: the crescent into stone (3), stone torn open toward him, half a second (3), bodies dragged over stone and sand (3 each). For Vesper Halo: a straight thrust through air (4) and through a body (3).
 - The Giant's Bone refuses both ("finds no hold"): they have no giant form.
