@@ -8,14 +8,14 @@ export const NAMES=Object.keys(P0),DEG=new Set(['nk','hd','ny','hr','yw','bd','r
 // with what weight each wish is followed: [quick rad/s, still 0..1]. The trunk is heavy, jaw and ears are light
 export const WEIGHT={hy:[13,.62],cy:[13,.58],fw:[10,.7],sx:[10,.6],sp:[9,1],pw:[11,.9],nk:[13,.62],hd:[16,.6],ny:[11,.66],hr:[15,.5],yw:[10,.7],bd:[11,.62],ro:[11,.72],ar:[13,.66],jaw:[26,.7],ta:[9,.6],ty:[10,.4],er:[17,.6],lk:[8,1],scan:[5,1],fh:[13,1],hh:[13,1],lie:[9,1],cr:[7,.9],sk:[12,1],lp:[12,1],paw:[22,1],pa:[34,.9],pz:[34,.9]};
 // how hard a blow is held to its table, rad/s
-export const HARD={toss_wind:20,toss:58,toss_rest:16,charge_wind:17,charge:20,charge_rest:17,crash:42,reel:30,flinch:26,die:16,land:24,thrown:26};
+export const HARD={charge_wind3:17,toss_wind:20,toss:58,toss_rest:16,charge_wind:17,charge:20,charge_rest:17,crash:42,reel:30,flinch:26,die:16,land:24,thrown:26};
 /* seconds, and what the rules may want to know of a clip: loop; next: what follows by itself when it is over (else it holds its last picture); at: {name: 0..1} what is told and when */
 export const CLIPS={
  idle:{len:4,loop:1},root:{len:3.4,loop:1,at:{snuff:.10,shove:.38,shove2:.60,chew:.84}},watch:{len:4,loop:1},rest:{len:5,loop:1},shake:{len:1.1,next:'idle',at:{shakes:.1}},
  notice:{len:.7,at:{squeal:.26}},snort:{len:.5,at:{snort:.2}},
  walk:{len:1,loop:1},trot:{len:1,loop:1},run:{len:1,loop:1},circle:{len:1,loop:1},ready:{len:2.6,loop:1},
  /* the wind-up: it drops its head, tears the ground twice behind it with one fore foot, and for the last third of a second is wound up and still */
- charge_wind:{len:.75,next:'charge',at:{scrape:.24,scrape2:.52,lock:.67}},charge:{len:1},charge_rest:{len:.9,next:'idle',at:{skid:.04}},
+ charge_wind:{len:.75,next:'charge',at:{scrape:.24,scrape2:.52,lock:.67}},/* the slow one of the Barn hog: three times */charge_wind3:{len:1,next:'charge',at:{scrape:.18,scrape2:.38,scrape3:.58,lock:.70}},charge:{len:1},charge_rest:{len:.9,next:'idle',at:{skid:.04}},
  toss_wind:{len:.6,next:'toss',at:{lock:.70}},toss:{len:.12,next:'toss_rest',at:{hooks:.3}},toss_rest:{len:.7,next:'idle'},
  crash:{len:.5,next:'dazed',at:{knock:.02}},dazed:{len:2.4,loop:1},
  flinch:{len:.4,next:'idle'},reel:{len:.5,next:'idle'},thrown:{len:.6,loop:1},land:{len:.9,at:{}},up:{len:.55,next:'idle'},die:{len:1.3,at:{body_down:.36}},held:{len:1,loop:1}};
@@ -43,6 +43,7 @@ export const T={
  charge_wind:s=>({hy:[[0,-.02],[.16,-.01],[.60,-.03],[.74,-.095],[1,-.11]],cy:[[0,-.04],[.14,-.02],[.34,-.10],[.60,-.10],[.76,-.14],[1,-.15]],fw:[[0,0],[.24,-.035],[.52,-.045],[.76,-.13],[1,-.155]],nk:[[0,14],[.14,2],[.30,30],[.60,32],[.76,36],[1,37]],hd:[[0,6],[.14,-4],[.30,24],[.60,26],[.76,31],[1,33]],hr:[[0,0],[.22,9*s],[.38,-7*s],[.52,8*s],[.68,0]],ny:[[0,0],[.24,-7*s],[.52,-6*s],[.72,0]],yw:[[0,0],[.3,-4*s],[.72,0]],
   /* the foot goes up and forward, and rakes back */paw:[[0,0],[.06,1],[.66,1],[.74,0]],pa:[[0,0],[.14,1],[.20,.55],[.25,.02],[.32,.10],[.42,1],[.48,.55],[.53,.02],[.60,.12],[.72,0]],pz:[[0,0],[.15,.17],[.20,.15],[.31,-.25],[.43,.18],[.48,.16],[.60,-.26],[.72,0]],
   jaw:[[0,3],[.3,9],[.5,5],[.8,10],[1,11]],er:[[0,20],[.5,50],[1,55]],cr:1,ta:[[0,18],[.7,46],[1,52]],ar:[[.6,0],[.8,9],[1,11]],sk:[[.66,0],[.78,.8],[1,1]],sp:.05,lk:1}),
+ charge_wind3:s=>({...T.charge_wind(s),nk:[[0,14],[.10,2],[.22,30],[.62,32],[.76,36],[1,37]],hd:[[0,6],[.10,-4],[.22,24],[.62,26],[.76,31],[1,33]],fw:[[0,0],[.18,-.035],[.60,-.045],[.76,-.13],[1,-.155]],paw:[[0,0],[.05,1],[.68,1],[.75,0]],pa:[[0,0],[.10,1],[.14,.55],[.19,.02],[.24,.10],[.30,1],[.34,.55],[.39,.02],[.44,.10],[.50,1],[.54,.55],[.59,.02],[.66,.12],[.74,0]],pz:[[0,0],[.11,.17],[.14,.15],[.23,-.25],[.31,.18],[.34,.16],[.43,-.25],[.51,.18],[.54,.16],[.65,-.26],[.74,0]]}),
  charge:()=>({...LOW,hy:-.045,cy:[[0,-.13],[.2,-.09],[1,-.09]],nk:[[0,37],[.2,30],[1,30]],hd:[[0,33],[.2,27],[1,27]],jaw:8,er:60,ta:55,lk:.15}),
  /* it cannot stop: it sits down on its hocks, all four braced, and comes round */
  charge_rest:s=>({hy:[[0,-.05],[.14,-.17],[.42,-.13],[.75,-.03],[1,-.02]],cy:[[0,-.09],[.14,.0],[.45,-.03],[1,-.04]],fw:[[0,0],[.14,-.13],[.45,-.06],[1,0]],pw:[[0,0],[.10,.16],[.42,.10],[.7,0]],nk:[[0,30],[.16,-4],[.5,8],[1,12]],hd:[[0,27],[.16,-10],[.5,4],[1,6]],ny:[[.3,0],[.55,18*s],[1,0]],hr:[[0,0],[.45,0],[.56,16*s],[.66,-16*s],[.76,10*s],[.9,0]],jaw:[[0,8],[.3,12],[1,3]],er:[[0,60],[.5,20],[1,20]],cr:.9,ta:30,ar:[[0,0],[.15,16],[.5,0]],sp:[[0,0],[.15,.08],[.7,.02]],lk:[[0,.1],[.6,1]]}),

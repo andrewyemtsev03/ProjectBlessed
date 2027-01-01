@@ -1,5 +1,6 @@
 /* WHAT THE OPEN COUNTRY IS DRESSED WITH: the models: those of the region's own kit (assets/world/green/, its kit.json says how each is placed) and some out of other places of the game. No three in here: the worker, the page and the bake read it.
    file: under assets/. size: [half width, how high], metres, as the sculpt stands (the worker puts it down by these). tint: times its own colour. moss: how much of it grows over its upper sides, 0 to 1. grey: how much of its own colour is taken out. base: what of the sculpt is to lie at nought (some were cut out of a larger piece). cut: nothing of it above this height. shade false: too low to throw a shadow worth drawing.
+   crown: [from how high, to how high, how wide, metres]: leaves cut out of a picture, each leaflet by itself: they sway, throw the shade of leaflets, and light is asked for among them. maybe: a model its maker has not handed over yet, and the kind (grow.js) that stands for it until then: when its file is there, run kit.mjs and it is used
    under: he walks on it or inside it: it covers nobody (tools/vista/world/hides.mjs)
    solid: what stops him: a radius in metres, or [half x, half z]; left out: nothing
    After a change of file, base or cut, and after a new model: node tools/vista/world/kit.mjs (the shorter lists of triangles for the distance, their shadows, their light copies) */
@@ -16,6 +17,15 @@ export const KIT={
  watch_floor_rim:{file:'world/green/watch_floor_rim/watch_floor_rim',under:true},
  waystone:{file:'world/green/waystone/waystone',solid:[.52,.32]},
  waystone_left:{file:'world/green/waystone_left/waystone_left',solid:[.52,.32]},
+ 'treefern-8':{file:'world/green/treefern-8/treefern-8',tint:[.70,.82,.74],grey:.10,solid:.45,crown:[4.5,7.9,3.1]},
+ 'treefern-12':{file:'world/green/treefern-12/treefern-12',tint:[.66,.80,.74],grey:.10,solid:.55,crown:[7,11.9,4]},
+ 'cycad-2':{file:'world/green/cycad-2/cycad-2',tint:[.86,.92,.86],solid:.45,crown:[.9,2,1.5]},
+ 'cycad-3':{file:'world/green/cycad-3/cycad-3',tint:[.82,.90,.86],solid:.6,crown:[1.6,3.45,2.2]},
+ moss_grass:{file:'world/green/moss_grass/moss_grass',maybe:'fern'},
+ step_stone:{file:'world/green/step_stone/step_stone',maybe:'shaft'},
+ fig:{file:'world/green/fig/fig',maybe:'jungle',solid:3.2},
+ reed:{file:'world/green/reed/reed',maybe:'reeds'},
+ mangrove:{file:'world/green/mangrove/mangrove',maybe:'jungle',solid:1.6},
  road_wall:{file:'world/green/road_wall/road_wall',tint:[.95,.96,1.0],grey:.34,solid:[1.21,.3]},
  road_wall_wave:{file:'world/green/road_wall_wave/road_wall_wave',tint:[.95,.96,1.0],grey:.34,solid:[1.21,.3]},
  road_wall_walkers:{file:'world/green/road_wall_walkers/road_wall_walkers',tint:[.95,.96,1.0],grey:.34,solid:[1.21,.3]},
@@ -24,7 +34,6 @@ export const KIT={
  road_wall_post:{file:'world/green/road_wall_post/road_wall_post',tint:[.95,.96,1.0],grey:.34,solid:[.48,.48]},
  old:{file:'shore/oldtree',tint:[1.02,.95,.80],moss:.95,grey:.4,wrap:.92,solid:1.15},
  stem:{file:'shore/trunk',tint:[.80,.74,.66],moss:.35,grey:.2,cut:1.84,solid:.45},
- scored:{file:'shore/scored',tint:[.74,.72,.68],moss:.4,grey:.45,solid:1.35},
  giant:{file:'shore/giant',tint:[.70,.66,.58],moss:.8,grey:.35,solid:[1.15,6.4]},
  rock:{file:'shore/rock',tint:[.84,.81,.73],moss:.5,grey:.62,solid:1.0},
  rockfall:{file:'shore/rockfall',tint:[.78,.75,.68],moss:.55,grey:.62,solid:2.5},

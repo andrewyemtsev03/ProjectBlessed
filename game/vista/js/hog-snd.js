@@ -17,14 +17,14 @@ export const LIST={
  'club-die':7,      // wanted: a last long squeal that breaks off
  'runner-body':3};  // a body that falls
 export class HogSound extends ShoreSound{
- constructor(ear){super(ear,LIST,11);this.answers=0;this.hit={}}
- squeal(at,o){return this.speaks('runner-yelp',{at,far:20,w:.14,must:true,most:2,...o},.1)}
- hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0,a=this.blow(e),S=(n,o)=>this.say(n,{at,far:10,w:.08,...o});
-  if(name==='calls'){this.answers=2;this.speaks('club-grunt',{at,far:20,w:.14,must:true,most:2,g:1.35,r:1.2,vary:.04},.1)}
+ constructor(ear,high=1){super(ear,LIST,11);this.high=high/* how much higher than the Tusk hog's */;this.answers=0;this.hit={}}
+ squeal(at,o){return this.speaks('runner-yelp',{at,far:20,w:.14,must:true,most:2,...o,r:(o.r||1)*this.high},.1)}
+ hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0,a=this.blow(e),H=this.high,S=(n,o)=>this.say(n,{at,far:10,w:.08,...o,r:(o.r||1)*H});
+  if(name==='calls'){this.answers=2;this.speaks('club-grunt',{at,far:20,w:.14,must:true,most:2,g:1.35,r:1.2*H,vary:.04},.1)}
   else if(name==='alert'){if(this.answers>0&&S('club-grunt',{g:.9,r:1.7,gap:.12,most:2}))this.answers--}
   else if(name==='gives_up')S('club-grunt',{g:.8,r:1.45});
   else if(name==='steps')S('runner-step',{g:e.run?1.25:.5,r:e.run?.84:.95,gap:e.run?.05:.1,most:4,far:8,w:.05,vary:.09});
-  else if(name==='draws'){if(a==='charge')this.tell(e.id,'club-grunt',{at,g:1.3,r:1.3,far:18,gap:0,most:3});else this.tell(e.id,'club-grunt',{at,g:1,r:1.75,far:14,gap:0,most:3})}
+  else if(name==='draws'){if(a==='charge')this.tell(e.id,'club-grunt',{at,g:1.3,r:1.3*H,far:18,gap:0,most:3});else this.tell(e.id,'club-grunt',{at,g:1,r:1.75*H,far:14,gap:0,most:3})}
   else if(name==='paws')S('club-scrape',{g:1.1,r:1.35,gap:.1,most:3,far:16,must:true});
   else if(name==='swipes'){if(a==='charge')this.squeal(at,{g:.9,r:.82,vary:.05});else S('club-air',{g:.9,r:1.5,wait:.08,gap:0,must:true})}
   else if(name==='skids')S('club-furrow',{g:.9,r:1.4,gap:.2,most:2,far:14});
