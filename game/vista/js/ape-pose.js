@@ -20,6 +20,7 @@ const WEIGHT={hy:[7,.75],hz:[6,.8],sx:[6,.8],fz:[8,1],sp:[7,1],lz_:[8,1],rz_:[8,
 const LEG=[['Left',1],['Right',-1]].map(([w,s],i)=>({i,s,name:w+' foot',up:w+'UpLeg',lo:w+'Leg',end:w+'Foot',toe:w+'ToeBase'})),ARM=[['Left',1,'l'],['Right',-1,'r']].map(([w,s,c],i)=>({i:i+2,s,c,name:w+' hand',sh:w+'Shoulder',up:w+'Arm',lo:w+'ForeArm',tw:w+'Twist',end:w+'Hand',fi:w+'Fingers',tip:w+'FingerTips',th:w+'Thumb'}));
 // the gaits: metres a second they are made for, seconds of one round, how much of it a contact stands, how high it lifts, and when each comes down (left foot, right foot, left hand, right hand)
 const GAITS={walk:{v:2.5,T:1.46,duty:.67,h:.17,at:[0,.5,.24,.74]},run:{v:7,T:.78,duty:.34,h:.42,at:[.44,.56,.02,-.08]}};
+// a table may bring gaits of its own (does.GAITS) and a clip may ask for one by name (gait:'hop')
 const LIMP=[[.10,.94,.10],[.22,.84,.25]];
 const frame=(d,p,M=new THREE.Matrix4())=>{const y=d.clone().normalize(),z=p.clone().addScaledVector(y,-p.dot(y)).normalize(),x=V().crossVectors(y,z);return M.makeBasis(x,y,z)};
 const probes=new WeakMap();
@@ -65,7 +66,7 @@ export class Pose{
  lifts(f,T,h){f.on=false;f.t=0;f.T=T;f.h=h;f.sx=f.x;f.sz=f.z;f.sy=f.y;f.sa=f.yaw;f.p0=f.p||0}
  out_(l){return l.c?(l.s>0?this.x.lg:this.x.rg)<.5:this.x.fh>.5}
  steps(dt){const R=this.R,L=this.all??=[...this.legs,...this.arms],k=this.scale;if(!this.feet)this.feet=L.map(l=>{const f={on:true,jx:this.rnd()*.05,jz:(this.rnd()-.5)*(l.c?.12:.28),t:0,T:.3,h:0,yaw:R.yaw+l.s*(l.c?0:.3),p:0,away:false};const [X,Z]=this.out(...this.rest(l,f));f.x=f.tx=X;f.z=f.tz=Z;f.y=this.h_(X,Z);return f});const F=this.feet,v=this.vel,sp=hyp(v[0],v[1]),w=this.spin,ve=sp+Math.abs(w)*.5;
-  const gait=this.gait_=ve>(this.gait_==='run'?3.9:4.6)?'run':'walk',G=GAITS[gait],e=1-Math.exp(-dt*6);this.rn+=((this.going&&gait==='run'?1:0)-this.rn)*e;
+  const gait=this.gait_=ve>(this.gait_==='run'?3.9:4.6)?'run':'walk',G=this.does.GAITS?.[this.does.CLIPS[this.name].gait||gait]||GAITS[gait],e=1-Math.exp(-dt*6);this.rn+=((this.going&&gait==='run'?1:0)-this.rn)*e;
   const Tc=this.Tc=cl(G.T*Math.sqrt(G.v/Math.max(ve,.4)),G.T*.86,2.3)/this.pace;let duty=G.duty;const most=1.05*this.reach;if(ve*Tc*duty>most)duty=Math.max(.22,most/(ve*Tc));this.duty=duty;const held=this.x.fh>.5,goes=!held&&(this.going?ve>.22:ve>.42);if(goes&&!this.going){const b=this.off(F[0],L[0])>this.off(F[1],L[1])?0:1;this.ph=(G.at[b]+duty+.01+1)%1}this.going=goes;
   this.half=mix(this.half??0,goes?duty*Tc*.5:0,1-Math.exp(-dt*10));const wx=(v[0]*R.c+v[1]*R.s)*k,wz=(v[1]*R.c-v[0]*R.s)*k;
   if(goes){this.ph=(this.ph+dt/Tc)%1;L.forEach((l,i)=>{const f=F[i];if(!f.on||f.away)return;const u=(this.ph-G.at[i]+2)%1;if(u>duty&&u<duty+.5*(1-duty))this.lifts(f,Math.max(.14,(1-u)*Tc),G.h*(l.c?.75:1));else if(this.off(f,l)>.75*this.reach+.15)this.lifts(f,.22,.12)})}
@@ -98,7 +99,7 @@ export class Pose{
   const behind=(A.z-at.z)*Math.cos(ya),u=f.on?0:cl(f.t/f.T);let p=f.on?cl((behind-.35)*.9,0,.8):mix(f.p0||0,0,ss(u*1.5))+Math.sin(Math.PI*Math.pow(u,.55))*cl(f.h/.3)*(.5+.5*this.rn)-.2*ss((u-.55)/.45)*(this.going?1:0)*(1-this.rn);const q=Math.min(1,dt*22);l.p+=(p-l.p)*q;f.p=l.p;
   const Qf=(l.Qf??=Qn()).setFromAxisAngle(Y,ya).multiply(this.eul(l.p,0,0)),E=l.E??=V();if(l.p>0)E.copy(l.ball).applyQuaternion(Qf).add((this.v4??=V()).set(0,l.hb,0).sub((this.v5??=V()).copy(l.ball).setY(0).applyAxisAngle(Y,ya)));else E.set(0,l.h,0);E.add(at);
   const pole=(l.pole??=V()).set(l.s*.55,.1,1).applyAxisAngle(Y,ya*.8);
-  if(w>0){const [ox,oy,oz]=LIMP[l.i],v=(this.v6??=V()).set(l.s*ox,-this.reach*oy*(1-.25*(1-x.lp)),oz).add(this.b[l.up].position).applyQuaternion(this.Q.Hips).add(this.P.Hips);v.y=Math.max(v.y-.1*x.lp,this.floor(v.x,v.z)+.16);E.lerp(v,w);pole.lerp((this.v7??=V()).set(l.s*.35,0,1).applyQuaternion(this.Q.Hips),w)}
+  if(w>0){const [ox,oy,oz]=LIMP[l.i],v=(this.v6??=V()).set(l.s*ox,-this.reach*oy*(1-.25*(1-x.lp)),oz).add(this.b[l.up].position).applyQuaternion(this.Q.Hips).add(this.P.Hips);v.y=Math.max(v.y-.1*x.lp,this.floor(v.x,v.z)+.16);const C=this.clings?.[l.i];if(C)v.set(...C)/* where a foot holds on to a trunk, in the root's frame */;E.lerp(v,w);pole.lerp((this.v7??=V()).set(l.s*.35,0,1).applyQuaternion(this.Q.Hips),w)}
   this.limb(l,A,E,pole,'Hips');if(w>0)Qf.slerp((this.q6??=Qn()).copy(this.Q[l.lo]).multiply(this.eul(.4*x.lp,0,0)),w);this.put(l.end,l.lo,Qf);this.P[l.toe].copy(this.b[l.toe].position).applyQuaternion(Qf).add(this.P[l.end]);const t=l.p>0&&f.on?l.p*.9:0;this.put(l.toe,l.end,(this.q7??=Qn()).copy(Qf).multiply(this.eul(-t*(1-w),0,0)));(l.now??=V()).set(E.x,E.y-l.h,E.z)}
  arm(l,f,dt){const x=this.x,c=l.c,w=ss(f.free||0),at=this.into(f.x,f.y,f.z,l.at??=V()),ya=turn(f.yaw,this.R.yaw),free=(l.Fr??=V()).set(l.s*x[c+'x'],x[c+'y'],x[c+'z']);
   const E=(l.E??=V()).copy(at);E.y+=l.h;E.lerp(free,w);

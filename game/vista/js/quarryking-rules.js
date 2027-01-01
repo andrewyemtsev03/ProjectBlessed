@@ -11,6 +11,7 @@ export const KING={
  cool:[1.1,.9,.35],        // seconds between two of his moves, in each phase (proposal)
  greed:99,                 // a rest is a rest: no number of blows ends it
  turn:{left:2.0,right:2.0},// radians a second
+ court:{r:13.2,ahead:3.5},  // his floor is round: so many metres, its middle so far before his seat. His run ends at its edge
  holes:8,                  // so many slabs he can tear out. After that he has the block alone (proposal)
  moves:{
   // wind: the whole tell   lock: how much of its end is fixed   out: the strike   rest: he is open
@@ -49,7 +50,7 @@ export class QuarryKing extends Great{
   if(s.d<=M.fists.to)add('fists',3);
   if(this.phase===0){if(s.d>=M.round.from&&s.d<=M.round.to)add('round',3);if(off<.9&&s.d>=M.down.from&&s.d<=M.down.to)add('down',3)}
   else if(this.phase===1){if(s.d>=M.short.from&&s.d<=M.short.to)add('short',3);if(off<.9&&s.d>=M.down.from&&s.d<=M.down.to-1)add('down',2);if(off<.7&&s.d>=M.slab.from&&s.d<=M.slab.to&&this.holes.length<this.W.holes&&this.room(s.to,6)>=6)add('slab',4)}
-  else if(off<.6&&s.d>=M.run.from&&s.d<=M.run.to&&this.room(s.to,5)>=5)add('run',4);
+  else if(off<.6&&s.d>=M.run.from&&s.d<=M.run.to&&this.room(s.to,5)>=5&&this.edge(s.to)>=6)add('run',4);
   if(!L.length)return;let r=this.H.rnd()*L.reduce((a,l)=>a+l[1],0),n=L[0][0];for(const [k,w] of L){n=k;if((r-=w)<=0)break}this.begin(n)}
  may(n){return n==='fists'&&this.phase>1||super.may(n)}
  began(n){this.since[n]=0;if(n==='fists')this.side=null;this.spot=null;this.second=false;
@@ -59,15 +60,17 @@ export class QuarryKing extends Great{
  aims(A,h,s){if(this.f.move!=='down')return;const d=cl(s.d,A.from-.4,A.to-(this.phase?1:0)),a=s.to;this.spot=[this.f.x+Math.sin(a)*d,this.f.z+Math.cos(a)*d]}
  shape(A,h,s,locked){const f=this.f,n=f.move;if(n==='fists'){const P=[1,-1].map(k=>this.at({ahead:A.ahead,side:k*A.side})),[x,z]=this.at({ahead:A.ahead});return{kind:'spot',x,z,face:f.face,r:0,R:A.r,p:0,locked:false,move:n,parts:P.map(([x,z])=>({x,z,R:A.r}))}}
   if(A.shape==='throw')return{kind:'lane',x:f.x,z:f.z,face:f.face,half:A.half,r:0,R:A.len,p:0,locked:false,move:n};
-  const q=super.shape(A,h,s,locked);if(n==='round'||n==='short'){/* all round: `face` is only where the sweep is counted from */q.face=this.start+Math.PI;q.lead=this.leads(A,0)}return q}
+  const q=super.shape(A,h,s,locked);if(n==='run')q.R=cl(this.edge(f.face),A.nose+1,A.len);if(n==='round'||n==='short'){/* all round: `face` is only where the sweep is counted from */q.face=this.start+Math.PI;q.lead=this.leads(A,0)}return q}
+ // how far it is that way from where he stands to the edge of his floor, metres. Less than nothing: he is off it, and looks away from it
+ edge(a){const [x,z,y]=this.home,c=this.W.court,k=c.ahead,X=this.f.x-x-Math.sin(y)*k,Z=this.f.z-z-Math.cos(y)*k,s=Math.sin(a),o=Math.cos(a),b=X*s+Z*o,q=b*b-X*X-Z*Z+c.r**2;return q<0?-1:Math.sqrt(q)-b}
  // where the block is on its way round, radians from hit.face
  leads(A,k){return this.side*A.half*(1-2*((Math.min(.9999,k)*(A.turns||1))%1))}
- strikes(h){super.strikes(h);if(this.f.move==='slab'){const [x,z]=this.at({ahead:this.A.tears});this.H.tell('slab',{x,z,face:this.f.face,sec:this.A.out,len:this.A.len})}}
+ strikes(h){/* as fast as ever, and only as far as the strip on the ground goes */if(this.f.move==='run'){const A=this.A,R=this.hit.R;this.A={...A,len:R,out:A.out*(R-A.nose)/(A.len-A.nose)}}super.strikes(h);if(this.f.move==='slab'){const [x,z]=this.at({ahead:this.A.tears});this.H.tell('slab',{x,z,face:this.f.face,sec:this.A.out,len:this.A.len})}}
  blow(dt,h){const A=this.A,f=this.f,q=this.hit;if(A.shape==='throw'){const d=A.tears+(A.len-A.tears)*cl(f.st/A.out);q.lead=d;this.meets(h,{...q,r:Math.max(0,d-1.1),R:d+.2});return}
   if(A.turns>1){const k=f.st/A.out*A.turns;if(k>=1&&!this.second&&k<A.turns){this.second=true;this.touched=this.passed=false}}super.blow(dt,h)}
  ends(h){const A=this.A,f=this.f,q=this.hit;if(f.move==='fists'){for(const p of q.parts)this.H.tell('land',{x:p.x,z:p.z,r:q.R,move:'fists'});this.meets(h,q);this.spot=null;return this.goes(h)}if(f.move==='down')this.H.tell('sticks',{x:q.x,z:q.z});if(f.move==='run'&&!this.wall)return this.goes(h);super.ends(h)}
  // bare hands: fists, run, fists, and only then he stands open
- goes(h){const A=this.A,s=this.see(h);if(this.phase>1&&!h.out&&this.links<2){const M=this.W.moves,n=this.f.move==='fists'?s.d>=M.run.from&&s.d<=M.run.to&&this.room(s.to,4)>=4?'run':null:s.d<=M.fists.to+1?'fists':null;if(n&&this.clears(n,{})){this.links++;return this.begin(n,{linked:true})}}this.links=0;this.wall=false;this.rests(A.rest+(this.phase>1?.3:0))}
+ goes(h){const A=this.A,s=this.see(h);if(this.phase>1&&!h.out&&this.links<2){const M=this.W.moves,n=this.f.move==='fists'?s.d>=M.run.from&&s.d<=M.run.to&&this.room(s.to,4)>=4&&this.edge(s.to)>=6?'run':null:s.d<=M.fists.to+1?'fists':null;if(n&&this.clears(n,{})){this.links++;return this.begin(n,{linked:true})}}this.links=0;this.wall=false;this.rests(A.rest+(this.phase>1?.3:0))}
  falls(...a){this.links=0;return super.falls(...a)}
  over(more=0){super.over(more);this.f.cool=Math.max(more,this.W.cool[this.phase])}
  // a slab is out of the floor: there he walks round it

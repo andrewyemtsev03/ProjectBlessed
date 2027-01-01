@@ -28,6 +28,8 @@ export const atRock=(x,z)=>{const dx=x-P.SPRING.at[0],dz=z-P.SPRING.at[1];return
 const spring=(x,z)=>{const [u,v]=atRock(x,z);if(Math.abs(u)>18||v<-12||v>18)return[99,99];const n=(noise(x*.55+3,z*.55)-.5)*1.15+(noise(x*1.7+8,z*1.7)-.5)*.34,a=-wide(TANK,u,v)+n*ss(3,5,v),b=-wide(RUNS,u,v)+n*.55;return[-smax(-a,-b,.9),a]};
 /* the flooded stair (plan.mjs: TIDE), in its own measure: to the right of its mouth, out of it */const POND=line(P.TIDE.pool),SILL=line(P.TIDE.sill),ra=P.TIDE.turn*Math.PI/180,rc=Math.cos(ra),rs=Math.sin(ra);
 export const atStair=(x,z)=>{const dx=x-P.TIDE.at[0],dz=z-P.TIDE.at[1];return[dx*rc-dz*rs,dx*rs+dz*rc]};
+/* the great stair in the sea cave (plan.mjs: DESCENT), in the measure of its gateway: to the right, out of it */const ga=P.DESCENT.turn*Math.PI/180,gc=Math.cos(ga),gs=Math.sin(ga);
+export const atGate=(x,z)=>{const dx=x-P.DESCENT.at[0],dz=z-P.DESCENT.at[1];return[dx*gc-dz*gs,dx*gs+dz*gc]};
 // the low dunes (plan.mjs: DUNES)
 const dunes=heaped(P.DUNES,P.WIND);
 const HT=line(P.HEAD.top),T=P.TEMPLE,ta=T.turn*Math.PI/180,tc=Math.cos(ta),ts=Math.sin(ta);
@@ -64,6 +66,9 @@ export function at(x,z){const o={};
  if(x>P.HEAD.ramp[0]-4&&x<92){const Q=P.HEAD,down=cl((z+hn*6+hm*1.2-Q.down[0])/(Q.down[1]-Q.down[0])),raw=Q.foot+(Q.y-Q.foot)*(1-down),q=raw/Q.step,f=Math.floor(q),led=(f+ss(.26,.74,q-f))*Q.step,top=ss(Q.round+1.6,Q.round-1.2,near(HT,x,z)),high=mix(led,Q.y,top)+hm*.07,lay=(x-Q.edge.at[0])*-Q.edge.up[1]+(z-Q.edge.at[1])*Q.edge.up[0],low=Q.edge.low+hm*.06+Math.max(0,...Q.edge.blown.map(([s,w,d])=>{const q=(lay-s+(noise(x*.6+4,z*.6)-.5)*.9)/w,e=up-d;return 1.02*Math.exp(-q*q*q*q*.9-q*q*.25)*ss(-4.4,.15,e)*(1-.32*ss(.5,2.6,e+hm*1.4))})),plat=mix(Math.min(high,low),high,ss(-1.6,1.4,up)),k=ss(-3.4,.8,S+wade*.6);y=mix(y,mix(y,plat,k),ss(...Q.ramp,x+hn*2.4)*ss(88.4,85.8,x+hn*2)*ss(-20,-15.5,z))+Math.min(4,Math.max(0,e-1)*.42)*shelf*(1-cliff)}
  // and the cliff behind the bay, round the cave and down into the sea
  /* what one sees of it is sculpted (things.mjs: cliff, arch). This is the hill behind: it begins after their faces and stays below their tops */if(cliff>0){const d=-inl-/* beside the headland and round the corner before the bay they stand a step back from where one walks, and one sees the foot of them */1.25*ss(-13.5,-10,z)*ss(93.5,90.5,x);y+=cliff*(4.9*ss(.7,3.0,d)+(noise(x*.36,z*.36)-.5)*1.1*ss(1.6,4.5,d))}
+ /* THE HALL OF THE SEA CAVE: from the arch its sand climbs to the head of the great stair, and along both sides of that it lies a little lower toward the pillars. Under the steps the ground stays below them, and behind the stone it is a hand higher than the landing, so that what stands on that does not run off */
+ if(x>88&&z<4&&z>-20){const D=P.DESCENT,[a,n]=atGate(x,z),q=noise(x*.6+21,z*.6)-.5,f=noise(x*1.9+5,z*1.9)-.5,k=ss(11.4,7.4,n)*ss(-1.5,0,ways.cave)*ss(-.5,1.2,n);if(k>0)y=mix(y,mix(D.sides,D.head,ss(2.6,6.4,n))+q*.09+f*.03,k);
+  const s=Math.min(D.half+D.wall-.12-Math.abs(a),n+6.2,D.end-.10+q*.5+f*.2-n);if(s>0){const tread=n<D.foot?D.floor:mix(D.floor,D.head,Math.min(1,(n-D.foot)/(D.top-D.foot)));y=mix(y,Math.min(y,n<0?D.water+.03+.05*ss(-1,-4,n):tread-.42),ss(0,.3,s))}}
  // sandbar and the way to it. For the waves and the wet sand (O) it has a shore of its own
  let O=S;{const b=near(WAYS.bar,x,z,o),B=P.BAR,r=o[2],c=Math.cos(B.turn),s=Math.sin(B.turn),u=((x-B.at[0])*c+(z-B.at[1])*s)/B.half[0],v=((z-B.at[1])*c-(x-B.at[0])*s)/B.half[1],q=Math.hypot(u,v)+(noise(x*.31+4,z*.31)-.5)*.34;if(b<r+9)y=smax(y,-.35+(noise(x*.4,z*.4)-.5)*.05-2.2*ss(r*.72,r+4.4,b),.12);if(q<3)y=smax(y,q<1?mix(B.y,0,q*q):-.62*(q-1)-.25*(q-1)*(q-1),.12);if(q<5)O=smax(S,(1-q)*4,1.5)}
  // beyond the bay the cliff goes straight down into deep water
