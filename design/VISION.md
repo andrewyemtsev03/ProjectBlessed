@@ -11,6 +11,18 @@ Owner's words: "I test, agents don't. An agent makes the change, looks at it onc
 ## What the game is (owner, 1 Jan 2027)
 Owner's words: "my game shouldnt be considered like the game about rain, night and bells and bones. we have fucking beach with dinosours. i do want to have rainy locations but thats not everything." The game is NOT defined by gloom. It is a world of contrasting places and creatures: a frozen mountain shrine, a burning wheat field, a red canyon, a sun arena, a bright dinosaur beach, and also dark rainy places. Rain, night, bells and bone belong to SOME places and enemies. What every place shares is the standard (realistic, AAA, weighty, never cartoony) and the three elements Bless, Chaos, Fate. Nobody describes, scores or styles the game as "grim/dark/noir" by default; each place gets the mood that suits it.
 
+## The open world (owner, 1 Jan 2027; building starts after the current polish list)
+Owner's words: "my game is supposed to be Open world hardcore 1 live game… we can reuse zones, mobs, bosses that we already made, and it is encouraged. Obviously tho we will need much more zones and mobs and bosses".
+- ONE SEAMLESS WORLD, no doors or loading. One life: death ends the run.
+- "in the center there is a town - where u spawn… the further u go the more dangerous it becomes".
+- Not a pie of compass biomes: "I want my map to kind of feel like Diablo 4 map" = a believable continent shaped by geography: a mountain spine, rivers, a rain shadow, coasts. The principle only; no geography, names or places copied.
+- "the lost shore i want it to be an actual island and the way to get there probably would be through a underground dungeon." In the layout: the Carvers' Deep, from the jungle under the sea bed to the sea cave.
+- SIZE: "I want the map to definitely be larger. I want it to be hyper large. Ofc we will start slow." "About 6 km across".
+- "Hand-directed" wild country refines the rule "never procedural": people shape every hill, river, road and clearing by hand and decide what grows where; the computer only places the individual trees, rocks and grass inside the areas they painted. Nothing is randomly generated. The zones themselves are handcrafted to the standard of the Lost Shore.
+- The layout lives in design/world/: world.json is the source, index.html the map, README.md the rules. All new names, zones and creatures there are proposals until he approves them. Built zones keep true size and their light.
+- How it is built: (a) streaming of ground around the player first; (b) the whole continent as a rough walkable grey world with a marker for every zone; (c) one slice to full quality (proposed: the town to the Lost Shore); (d) region by region outward, built zones set into the terrain in place, never built in isolation and joined later.
+- OPEN DECISIONS (his): a faster way to travel; smaller safe places far out; what death means for the town and what is left of a run; where the indoor places stand (proposed: one ruined city, Rainward); the edge of the world and whether walking off it kills; whether each land keeps its own hour and weather; what else is an island or underground; whether the dungeon stays the only way to the island; the build order; the name of the town and all other names.
+
 ## The owner's fixes of 1 Jan 2027 and where they stand
 1. No turn-back special: a click behind him is the ordinary attack toward the cursor. IN.
 2. SAME-weapon pairs: the endless alternating chain is gone. Each pair has four both-handed moves: left click, left hold (after 0.18 s), right click, right hold; swords, daggers, torches, guns (js/hero-dual.js, numbers at its top; note tools/vista/hero/moves/DUAL-STATE.md). IN, awaiting his verdict; no film yet.
