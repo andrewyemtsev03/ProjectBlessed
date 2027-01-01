@@ -5,6 +5,8 @@
 const f=(x,z,y=.135)=>[x,y,z,1];
 export const STAND={y:.965,x:0,z:0,down:0,r:[0,0,0],tw:0,s:[4,0,0],h:[0,0,0],R:[-.18,-.47,.12],Rd:[-.25,-.55,.80],Re:[-.5,-.4,-.4],dw:0,L:[.30,-.26,.30],Ld:[.25,.75,.45],Le:[.5,-.6,-.1],LD:0,lf:[.05,-.78,.04],rf:[-.05,-.78,-.02],LF:f(.15,.10),RF:f(-.17,-.02),lp:0,rp:0,lw:0,rw:0,lk:[.12,0,1],rk:[-.12,0,1]};
 const S=STAND;
+// how he really stands as the blow finds him (idle, two_idle: their first picture): half turned away to his right, the left boot ahead. rest-make.mjs turns the keys by it; what is written below is said as if he stood square
+export const STANCE={one:{r:[-5,-43,0],s:[18,25,0],h:[0,19,0],LF:f(.069,.306),RF:f(-.065,-.221),lw:-51,rw:-64},two:{y:.85,r:[9,-26,0],s:[14,-30,0],h:[-12,50,0],LF:f(.21,.30),RF:f(-.23,-.27),lw:4,rw:-38}};
 const free={LF:[.15,.135,.1,0],RF:[-.17,.135,0,0]};
 export const REEL={
  // from before him: chest and head go back, arms and the chin are late; the right boot catches him far behind, the left is dragged after on its heel
@@ -99,5 +101,5 @@ export const DIE={
   [.34,{...FACE,z:.30,r:[86,2,4],tw:4,s:[-12,0,0],h:[-34,8,0],R:[-.36,.34,.06],L:[.38,.34,.06],Ld:[.4,.10,.9],lf:[.12,-.56,-.48],rf:[-.10,-.50,-.56]}],
   [.50,{r:[92,2,-3],tw:-2,s:[-26,2,0],h:[-26,16,0],lf:[.13,-.44,-.62],rf:[-.11,-.48,-.58]}],[.78,{r:[88,6,0],tw:-8,s:[-4,4,2],h:[-12,36,0],lf:[.14,-.74,-.08],rf:[-.11,-.78,.0]}],[.88,{lf:[.14,-.72,-.16],rf:[-.11,-.77,-.05]}],[1.1,FACE],[2.6,{...FACE,h:[-8,51,0]}]]}};
 // the same seen in a mirror. What is in which hand stays there: only his limbs change sides
-function mir(k){const o={},x=a=>[-a[0],...a.slice(1)],r=a=>[a[0],-a[1],-a[2]],V={R:'L',L:'R',Rd:'Ld',Ld:'Rd',Re:'Le',Le:'Re',lf:'rf',rf:'lf',lk:'rk',rk:'lk',LF:'RF',RF:'LF'},N={lp:'rp',rp:'lp',dw:'LD',LD:'dw'};for(const n in k)if(V[n])o[V[n]]=x(k[n]);else if(N[n])o[N[n]]=k[n];else if(n==='lw'||n==='rw')o[n==='lw'?'rw':'lw']=-k[n];else if(n==='r'||n==='s'||n==='h')o[n]=r(k[n]);else if(n==='x'||n==='tw')o[n]=-k[n];else o[n]=k[n];return o}
+function mir(k){const o={},x=a=>[-a[0],...a.slice(1)],r=a=>[a[0],-a[1],-a[2]],V={R:'L',L:'R',Rd:'Ld',Ld:'Rd',Re:'Le',Le:'Re',lf:'rf',rf:'lf',lk:'rk',rk:'lk',LF:'RF',RF:'LF'},N={lp:'rp',rp:'lp',dw:'LD',LD:'dw'};for(const n in k)if(V[n])o[V[n]]=x(k[n]);else if(N[n])o[N[n]]=k[n];else if(n==='lw'||n==='rw')o[n==='lw'?'rw':'lw']=-k[n];else if(n==='r'||n==='s'||n==='h')o[n]=r(k[n]);else if(n==='x'||n==='tw')o[n]=-k[n];else o[n]=k[n];/* iron that took the flame's way would stand up in his fist */if(o.Rd&&!o.dw&&o.Rd[1]>-.15)o.Rd=[o.Rd[0],-.15-.4*Math.abs(o.Rd[1]),o.Rd[2]];return o}
 export const mirror=M=>({...M,keys:M.keys.map(([t,k],i)=>[t,i?mir(k):k])});
