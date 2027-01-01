@@ -1316,7 +1316,7 @@ Failed already, not here again: fs_640526 (birds all the time)
 The Barn hogs (the town's fields, three of them, the first fight on the road): the same animal as the Tusk hog, lighter, half pig. Asked for: as the Tusk hogs, higher and shorter
 
 Heard as: as the Tusk hog  
-Wanted: short, higher grunts and snorts of a lighter pig, close. Everything the Tusk hog has serves here too, played 1.18 times as fast (clip barn-hogs-from-the-tusk-hogs); this folder is only for what should be another animal: grunt, warning snort, squeal  
+Wanted: as the Tusk hogs, higher and shorter: a half-tame pig's grunts, a short snort as the warning, lighter hooves on meadow earth, a short squeal; close. The Tusk hogs' own sounds serve too, played 1.18 times as fast (clip barn-hogs-from-the-tusk-hogs, built already); this folder is for what should be another animal  
 Failed already, not here again: fs_767229 and the others who imitate a pig; squeals held on one note
 
 | file | what is on it | of the recording | recording, author (all CC0) | key |
@@ -1330,6 +1330,12 @@ Failed already, not here again: fs_767229 and the others who imitate a pig; sque
 | `07-one-snort-a.wav` | a single snort, 1 s | all of it, 1 s | [Pig - Snort 6 - 96kHz.wav](https://freesound.org/s/233165/), JarredGibb | `fs_233165` |
 | `08-one-snort-b.wav` | another | all of it, 1 s | [Pig - Snort 5 - 96kHz.wav](https://freesound.org/s/233162/), JarredGibb | `fs_233162` |
 | `09-one-scream.wav` | one short scream, for the squeal: to be cut off before it climbs | all of it, 1 s | [Pig - Scream 3 - 96kHz.wav](https://freesound.org/s/233153/), JarredGibb | `fs_233153` |
+| `10-short-squeals.wav` | NEW, FIRST CHOICE for the squeal: a hungry pig, angry, close: seven short squeals and grunts of .1 to .5 s, silence between, none of them holds a note (the second half of hog-squeal 08) | 3.9 to 8 s, 4 s | [Angry Pig Oinking](https://freesound.org/s/352698/), Jofae | `fs_352698` |
+| `11-one-short-squeal.wav` | NEW: a film library, one squeal of .7 s, higher, rough (out of hog-snort 05) | 4.1 to 5 s, 1 s | [R01-56-Pig Snorts and Squeals.flac](https://archive.org/details/Red_Library_Animals_Farm), USC School of Cinematic Arts / Sunset Editorial | `jv_pigsnorts56` |
+| `12-piglet.wav` | NEW: a piglet squeals at its mother, 1.4 s; it holds on a little, for comparison | all of it, 1 s | [Piglet_Squeal_01.flac](https://freesound.org/s/618483/), wwstudioswastaken | `fs_618483` |
+| `13-light-hooves-on-earth.wav` | NEW, FIRST CHOICE for the hooves: a film library, muffled hooves, some fifty short soft set-downs, lighter than those of the Tusk hog, 6 to 8 a second: quick enough for a trot | all of it, 9 s | [R13-19-Muffled Hooves.flac](https://archive.org/details/Red_Library_Animals_Horses_1), USC School of Cinematic Arts / Sunset Editorial | `jv_hoofmuf` |
+| `14-soft-hooves.wav` | NEW: soft hooves (hog-hooves-mud 05), duller; a hum below them would be taken out | 4 to 20 s, 16 s | [R13-16-Soft Hoof Sounds.flac](https://archive.org/details/Red_Library_Animals_Horses_1), USC School of Cinematic Arts / Sunset Editorial | `jv_softhoof` |
+| `15-pigs-in-straw.wav` | NEW: pigs in straw, one snort and one short grunt with the straw under them | 9.8 to 15 s, 5 s | [pig_short.wav](https://freesound.org/s/567529/), titi2 | `fs_567529` |
 
 ## rope-sling
 
@@ -1451,3 +1457,191 @@ Failed already, not here again: jv_bodydirt and fs_438302 (men grunt), fs_128103
 | `04-cord-on-tile-1.wav` | a cord falls on tiles, one drop | all of it, 1 s | [Thả Dây Xuống Đất](https://freesound.org/s/701199/), SieuAmThanh | `fs_701199` |
 | `05-cord-on-tile-4.wav` | the same, another | all of it, 1 s | [Thả Dây Xuống Đất 4.wav](https://freesound.org/s/701198/), SieuAmThanh | `fs_701198` |
 | `06-small-stones-and-shells.wav` | FIRST CHOICE for the hooks: small stones and shells set down, struck and scraped, many single small knocks | 0 to 45 s, 45 s | [Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav](https://freesound.org/s/435841/), Sonicquinn | `fs_435841` |
+
+## king-breath
+
+The Quarry King (First Green): a silver ape, 3.4 m on his knuckles. His breath, slow, as long as he lives
+
+Heard as: nothing of his own yet  
+Wanted: a very large chest: air in, air out, a second and more each, low and broad, no voice, no growl, no rattle  
+Failed already, not here again: fs_867549 (a bison, a pitch at 1 kHz and a hum), fs_390997 (cows, all voice), fs_103118 (a hippo under the noise of the place), fs_462470 (an animal being slaughtered), jv_elesnort (a loop of snorts)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-giant-bellows.wav` | FIRST CHOICE: a giant bellows out of an old mill in the Jura, worked by hand: ten strokes of about 1 s, a quieter one back between them. Really a bellows, no animal, so no voice at all; a faint pitch of its wood at 930 Hz and the top would go, and the cut would slow it | 1.3 to 26 s, 25 s | [bellows.wav](https://freesound.org/s/613613/), noisymichael | `fs_613613` |
+| `02-cow-breath-close.wav` | one cow, very close: a deep breath out of .8 s at the beginning, two more at 13 and 15 s, all low; a little bird far behind. The truest large chest | 5.5 to 25 s, 20 s | [Breath of cow.wav](https://freesound.org/s/51178/), bodot | `fs_51178` |
+| `03-cow-breathing-and-chewing.wav` | another cow, seven breaths, quieter, dark | 1.5 to 11 s, 10 s | [Cow Breathing and Chewing](https://freesound.org/s/764587/), elricadavis | `fs_764587` |
+| `04-cow-snuffs.wav` | a third cow, three broad breaths, close | all of it, 3 s | [Cow - Breath Multiple 3 - 96kHz.wav](https://freesound.org/s/233143/), JarredGibb | `fs_233143` |
+| `05-horse-breathing.wav` | a horse, in and out, sixteen times, brighter and quicker: would have to be slowed by half | 2.6 to 20 s, 17 s | [R23-49-Horse Breathing.flac](https://archive.org/details/Red_Library_Animals_Horses_4), USC School of Cinematic Arts / Sunset Editorial | `jv_horsebreath` |
+| `06-accordion-bellows.wav` | the bellows of an accordion, two long strokes of air without a note; leather creaks in it | 0 to 4 s, 4 s | [bellows.wav](https://freesound.org/s/368498/), lensson | `fs_368498` |
+
+## king-cough
+
+The Quarry King (First Green): he coughs, once, before he comes, or when he is tired
+
+Heard as: nothing of his own yet  
+Wanted: one hard burst of air out of a very large chest, .2 to .4 s, dull; no word, no man, no bark  
+Failed already, not here again: fs_640669 (a cow does cough in it by its page, but what we have of it lies under the noise of the feedlot), sheep and dogs that bark
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-cow-puffs.wav` | FIRST CHOICE: the cow of king-breath 02, eleven short hard puffs of .15 to .3 s, one after the other, and a long breath at the end. An ape coughs like this: air, not voice | 40.5 to 48 s, 8 s | [Breath of cow.wav](https://freesound.org/s/51178/), bodot | `fs_51178` |
+| `02-cow-puffs-2.wav` | the same cow, a little later, six, louder, two of them long | 53.5 to 60 s, 6 s | [Breath of cow.wav](https://freesound.org/s/51178/), bodot | `fs_51178` |
+| `03-one-loud-snort.wav` | a horse, one loud snort, .5 s | 8.8 to 11 s, 2 s | [R13-48-Horse Slow Approach and Loud Snort.flac](https://archive.org/details/Red_Library_Animals_Horses_2), USC School of Cinematic Arts / Sunset Editorial | `jv_hsnortloud` |
+| `04-small-dog-coughs.wav` | a real cough of an animal: a small dog with a cold, seven single ones, hard in front. Slowed to less than half; after the front a little voice follows, that would be cut off | 18 to 36 s, 18 s | [Small Dog wheezing & coughing](https://freesound.org/s/825417/), Filmscore | `fs_825417` |
+| `05-man-coughs.wav` | a man, eight heavy coughs, close. Only the first tenth of a second of each is free of his voice | all of it, 4 s | [HMNCough-Blue Snowball Microphone, CU_Coughing_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Human), Nicholas A. Judy | `jv_coughheavy` |
+
+## king-block-drag
+
+The Quarry King (First Green): a mason's block, 80 cm each way, drags behind him on its rope wherever he goes
+
+Heard as: nothing of his own yet  
+Wanted: a great block over slabs: dull, grinding, uneven, it catches and comes loose; much weight, little hiss. Not a tomb, no note  
+Failed already, not here again: fs_424169 (holds notes), fs_316688 (a mortar, a line at 5 kHz), fs_844329 (joined together), fs_558216 (mixed from others), fs_106258 and fs_106259 (an electric machine)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-concrete-block-pulled.wav` | FIRST CHOICE: a block of concrete drawn over a concrete drive, seven single pulls of 1.5 to 2 s, every one begins with a jerk, as a rope does it. (The same as rope-hook-drag 07, which was only the last there) | 9.5 to 28 s, 19 s | [Dragging block on concrete.mp3](https://freesound.org/s/370715/), Jadester64 | `fs_370715` |
+| `02-boulder-pushed.wav` | a boulder pushed, 2.8 s, very dark, without a stop; a pitch near 500 Hz wanders in it, that would have to go | all of it, 3 s | [Boulder Push](https://freesound.org/s/513236/), IDLauncher | `fs_513236` |
+| `03-sandstone-over-sandstone.wav` | sandstone over sandstone, 7 s, dark (rope-hook-drag 02: only one of the two should get it) | 1.4 to 9 s, 8 s | [stone_on_stone_ST.wav](https://freesound.org/s/347391/), wilhelmsqueek | `fs_347391` |
+| `04-large-object-on-the-ground.wav` | a film library: something large dragged on the ground, 30 s without a stop, more hiss, for earth (also twin-drag) | 1 to 30 s, 29 s | [R10-52-Large Object Dragged on Ground.flac](https://archive.org/details/Red_Library_Foley_Props_1), USC School of Cinematic Arts / Sunset Editorial | `jv_bigdrag` |
+| `05-brick-dragged.wav` | a brick, nine long pulls, dry; its author made it to be slowed down for great stones (also twin-stone-torn) | 35.5 to 61 s, 26 s | [dekk_fractanimal_dragging_brick_concrete.wav](https://freesound.org/s/581338/), johnnydekk | `fs_581338` |
+| `06-cinderblock-halting.wav` | a smaller block, eight short jerks and then a steady pull (rope-hook-drag 01, the first choice there) | all of it, 10 s | [Dragging a cinderblock across concrete, halting at first, then steady](https://freesound.org/s/578489/), PostProdDog | `fs_578489` |
+
+## king-rope-air
+
+The Quarry King (First Green): Block round and Block down: the rope goes tight, the block leaves the ground and goes round him once, 8 m wide
+
+Heard as: nothing of his own yet  
+Wanted: two things: a thick rope that takes up a great weight, a dull creak; then the heavy thing and its rope in the air, one long low pass, or the beat of it coming by. Air only: nothing may sing  
+Failed already, not here again: fs_434098 (a cord whirled, a hum at 250 Hz all through: the nearest to the word "hum" and for that reason out), fs_794213, fs_855778 and fs_596514 (they hold a faint pitch), fs_269049 and the other bullroarers (they sing), fs_697432 and fs_730959 (made by a machine, or hold notes)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-one-heavy-pass.wav` | FIRST CHOICE for the pass: a bamboo stick swung past the microphone, slowed by half by its author: .8 s, one dark swell, hardly anything above 1 kHz, no line in it | all of it, 1 s | [Low Whoosh Bamboo 4](https://freesound.org/s/706679/), Sadiquecat | `fs_706679` |
+| `02-rope-pass-by-pass.wav` | FIRST CHOICE for the rope: a rope in the air, 22 single passes with silence between. Slowed to a third they become long and low (also rope-sling 01, there quick and light) | 1 to 7 s, 6 s | [jump rope swishing.wav](https://freesound.org/s/611412/), soundmix2020 | `fs_611412` |
+| `03-rope-six-passes.wav` | six passes of a rope, each with some weight below it (rope-sling 05) | all of it, 5 s | [Whooshes](https://freesound.org/s/875462/), IENBA | `fs_875462` |
+| `04-rope-one-long-pass.wav` | one pass of a rope, .6 s, soft, its swell low, near 120 Hz (rope-sling 06) | all of it, 1 s | [22 Saltar Lazo.wav](https://freesound.org/s/443607/), checholio | `fs_443607` |
+| `05-large-rope-takes-weight.wav` | FIRST CHOICE for the rope going tight: a large rope under load, slow dull creaks of a second each (also hauler-rope-tight) | 0 to 16 s, 16 s | [Large rope](https://bigsoundbank.com/big-rope-s3426.html), Joseph Sardin | `bsb_3426` |
+| `06-rope-being-tensioned.wav` | a rope being tensioned (also hauler-rope-tight) | all of it, 13 s | [tensando cuerda.wav](https://freesound.org/s/167611/), Andres89 | `fs_167611` |
+
+## king-block-strikes
+
+The Quarry King (First Green): Block down: the block comes down on the stone floor and sticks there 1.9 s
+
+Heard as: nothing of his own yet  
+Wanted: the heaviest blow in the region: stone on stone, a hard front and a great dull weight under it, broken bits after it, then nothing. It does not jump and does not ring  
+Failed already, not here again: fs_669719 (rings at 900 Hz), fs_321477 (short, a room), fs_755522 (mixed by its author out of other recordings), fs_513236
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-heavy-stone-on-stone.wav` | FIRST CHOICE: a film library, a heavy stone falls on stone, five times, .7 to 1 s each, broad and deep, small pieces after it (also twin-stone-in) | all of it, 10 s | [ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac](https://archive.org/details/SSE_Library_ROCKS), USC School of Cinematic Arts / Sunset Editorial | `jv_heavystone` |
+| `02-two-cobblestone-blocks.wav` | two large cobbles struck together, fourteen times, dry, close: the hard front; the author says it rattles a little on the heavy ones | all of it, 18 s | [two large cobblestone blocks](https://freesound.org/s/268055/), jobel0092 | `fs_268055` |
+| `03-stone-dropped-nine-times.wav` | a stone dropped on the ground, nine times, dull and dry, silence between: the weight | all of it, 27 s | [Stone dropping to ground_northern87](https://freesound.org/s/369981/), northern87 | `fs_369981` |
+| `04-heavy-stone-thrown-down.wav` | one heavy stone thrown on the ground | all of it, 1 s | [impact-stone-heavy.wav](https://freesound.org/s/513694/), kasparsj | `fs_513694` |
+| `05-brick-under-a-sledgehammer.wav` | a brick struck with a sledgehammer, four times: for the breaking in the front | all of it, 8 s | [Hitting a brick with a sledgehammer. OWI.wav](https://freesound.org/s/706979/), JesterWhoo | `fs_706979` |
+| `06-concrete-block-on-gravel.wav` | a concrete block falls on gravel, three times: for the floor that gives way under it | all of it, 4 s | [concrete cinder block drop on gravel.wav](https://freesound.org/s/452579/), kyles | `fs_452579` |
+| `07-big-log-thrown.wav` | a big log thrown on the ground, seven times: only weight, to lie below (hog-collide 07) | all of it, 15 s | [big log on dirt throwing.wav](https://freesound.org/s/584891/), KrystianPawlowski | `fs_584891` |
+
+## king-slab
+
+The Quarry King (First Green): Torn slab: both hands under a slab of the paving, it breaks loose, he throws it, it lands
+
+Heard as: nothing of his own yet  
+Wanted: two things: a slab that cracks out of its bed, .4 s, grit and a dull crack; and the same slab as it lands flat and goes to pieces  
+Failed already, not here again: fs_222521 (an earthquake mixed out of others), fs_884959 (made with plastic), jv_rocksfall (a noise without an end)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-cement-slab-falls.wav` | FIRST CHOICE for the landing: a film library, a slab of cement falls and breaks; by its name it falls on ice, so its top is a little bright | all of it, 3 s | [ICECrsh_Cement slab falling onto ice; ice crash;_CS_USC.flac](https://archive.org/details/SSE_Library_ICE), USC School of Cinematic Arts / Sunset Editorial | `jv_slabice` |
+| `02-stone-wall-breaks.wav` | FIRST CHOICE for the breaking loose: things struck against a stone wall until pieces come off, four blows, the pieces roll after them | 44 to 63 s, 19 s | [R26-22-Hitting Objects on Stone Wall with Breakage.flac](https://archive.org/details/Red_Library_Foley_Props_4), USC School of Cinematic Arts / Sunset Editorial | `jv_stonewall` |
+| `03-pick-in-a-tunnel.wav` | a tunnel dug with a pick: single blows, and between them stone that is broken out and drawn away. Quieter | 4.5 to 24 s, 20 s | [R28-57-Dig Tunnel with Pick and Shovel.flac](https://archive.org/details/Red_Library_Tools), USC School of Cinematic Arts / Sunset Editorial | `jv_picktunnel` |
+| `04-pick-in-a-tunnel-2.wav` | the same work, another take, 12 s, louder | all of it, 12 s | [R29-01-Dig Tunnel with Pick and Shovel.flac](https://archive.org/details/Red_Library_Tools), USC School of Cinematic Arts / Sunset Editorial | `jv_picktunnel2` |
+| `05-bricks-and-stones-fall.wav` | bricks, stones and gravel fall in a heap, 4 s: the pieces after it | all of it, 4 s | [Bricks/Stones/Rocks/Gravel Falling](https://freesound.org/s/567249/), iwanPlays | `fs_567249` |
+| `06-small-boulders-down-a-slope.wav` | small boulders crash down a short slope, four times 3 s, clean: the pieces after it, larger | all of it, 32 s | [RockFall1b.wav](https://freesound.org/s/381645/), AlanCat | `fs_381645` |
+| `07-boulders.wav` | a film library: boulders down a mountain: to lie far under it (also twin-stone-torn) | 0 to 22 s, 22 s | [NATDAval_Boulders crashing down mountain [two speeds]_CS_USC.flac](https://archive.org/details/SSE_Library_NATURAL_DISASTER), USC School of Cinematic Arts / Sunset Editorial | `jv_boulders1` |
+
+## king-fists-and-chest
+
+The Quarry King (First Green): Fists: he rises, strikes his own chest once, and both fists come down on the stone
+
+Heard as: nothing of his own yet  
+Wanted: two things: one blow on a great chest, deep, hollow, with the breath behind it, never two that make a beat; and two heavy fists on stone, flesh on the top, weight under it  
+Failed already, not here again: fs_609707 (a chest, but a wooden one, for clothes), fs_339832 (no page words, muddled)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-own-chest-struck.wav` | FIRST CHOICE for the chest: somebody strikes his own chest with the hand, a dozen blows, some quite alone; the quick beating at the end of the recording is left away. Small: would be slowed to half | 3.3 to 14 s, 11 s | [Chest banging.wav](https://freesound.org/s/367821/), shutup_outcast | `fs_367821` |
+| `02-flat-hands-on-a-chest.wav` | a man slaps his chest, sixty blows, louder, more clap in them; he plays a rhythm, so only single ones (rope-shove 01) | all of it, 24 s | [Chest Drum](https://freesound.org/s/384245/), bfederi1 | `fs_384245` |
+| `03-heavy-bag-deep.wav` | a fist into a heavy bag, ten, nearly only the deep part: the hollow under the chest | 0.7 to 3 s, 2 s | [punch on a heavy bag 2 edit](https://freesound.org/s/816825/), Luisa_Sanchez | `fs_816825` |
+| `04-hands-on-a-concrete-wall.wav` | FIRST CHOICE for the fists: hands, fists and knuckles on a concrete wall in a house, single, dry. The right material, too light: weight would come from king-block-strikes 03 | 0 to 33 s, 33 s | [Hand thumps on wall](https://freesound.org/s/862895/), lreeve | `fs_862895` |
+| `05-heavy-bag-single.wav` | a boxer at a heavy bag, eight single blows, 1 s apart, hard | 1.5 to 9 s, 8 s | [boxing punching bag practice 2.wav](https://freesound.org/s/655328/), 21100495 | `fs_655328` |
+| `06-film-blows-on-a-body.wav` | a film library: blows on a body, twenty single ones, much noise behind them (hog-collide 08) | all of it, 36 s | [FGHTImpt_Body hits; boxing punches; very noisy_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), USC School of Cinematic Arts / Sunset Editorial | `jv_boxing` |
+
+## king-steps
+
+The Quarry King (First Green): he walks on feet and knuckles, and runs 7 m/s: great weight on slabs and on earth
+
+Heard as: nothing of his own yet  
+Wanted: one dull, very heavy set-down after another, broad, soft in front, no heel, no shoe, no hoof  
+Failed already, not here again: jv_hardstone (shoes), jv_stoneslow (hooves), everything with a clear click in front
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-elephant-runs-past.wav` | FIRST CHOICE: a film library, a real elephant runs past on earth, 17 s, the feet heavy and close together. It stands in some hiss: for the run, and to take single ones from | all of it, 17 s | [ANMLWild_Elephant running by in dirt_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_elerun` |
+| `02-stone-dropped-nine-times.wav` | as king-block-strikes 03: the quiet ones as the weight of a knuckle on stone | all of it, 27 s | [Stone dropping to ground_northern87](https://freesound.org/s/369981/), northern87 | `fs_369981` |
+| `03-one-deep-stamp.wav` | one deep stamp (hauler-stamp 03) | all of it, 3 s | [Foot Stomp.wav](https://freesound.org/s/559069/), JakeEaton | `fs_559069` |
+| `04-five-heavy-stamps.wav` | five stamps with both feet on a wooden floor; a little of the floor sounds with it (hauler-stamp 02) | all of it, 11 s | [Stomp](https://freesound.org/s/784295/), dilly_deelin | `fs_784295` |
+| `05-bare-feet-heavy.wav` | bare feet, running, fourteen heavy ones, hardly any front: the skin on the stone (hauler-stamp 05) | all of it, 4 s | [Running barefoot](https://freesound.org/s/788636/), fuckdazeshit | `fs_788636` |
+
+## king-rope-breaks
+
+The Quarry King (First Green): the rope frays at a blow into the stuck block, and later it breaks
+
+Heard as: nothing of his own yet  
+Wanted: two things: strands that give way, dry, a few at a time; then a thick rope that parts under load: one hard dull crack, and its end flies back. No whip  
+Failed already, not here again: fs_609250 (music), fs_254735 (braided, thin)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-rope-snapping.wav` | FIRST CHOICE for the fraying: a rope that is made to snap: one hard crack at 3 s, then long runs of strands that tear. Quiet, with hiss behind it, that would be cleaned | 1 to 35 s, 34 s | [Rope Sound](https://freesound.org/s/444332/), taybaren | `fs_444332` |
+| `02-rope-snapping-2.wav` | the same, later: eight more runs of tearing strands | 50 to 115 s, 65 s | [Rope Sound](https://freesound.org/s/444332/), taybaren | `fs_444332` |
+| `03-rope-under-tension.wav` | FIRST CHOICE for the load: a rope near its limit, groaning in hard steps, 30 s, close (also hauler-rope-tight) | all of it, 30 s | [Rope under tension](https://bigsoundbank.com/rope-s0554.html), Joseph Sardin | `bsb_0554` |
+| `04-wood-and-rope-forced.wav` | wood and rope forced, strong dry creaks (also hauler-rope-tight) | 14 to 31 s, 17 s | [Wood_Friction_Torque_Pressure_Rope.wav](https://freesound.org/s/403648/), LamaMakesMusic | `fs_403648` |
+| `05-rope-breaks.wav` | the break itself: a rope breaks, .2 s, only the crack. Thin (hauler-rope-cut 01): the weight would come from below | all of it, 0 s | [43 Romper cuerda.wav](https://freesound.org/s/443833/), checholio | `fs_443833` |
+| `06-cut-through.wav` | a belt sawn until it gives: the end at 12 s (hauler-rope-cut 02) | 9 to 13 s, 4 s | [Cutting through rope](https://freesound.org/s/349847/), simonjeffery13 | `fs_349847` |
+| `07-rope-snatched.wav` | a rope snatched, four times: the end that flies back (also hauler-rope-cut, rope-cord-tight) | all of it, 4 s | [Rope - Quick snatch](https://freesound.org/s/802697/), Vrymaa | `fs_802697` |
+
+## king-roar
+
+The Quarry King (First Green): he roars once in the whole fight, when the rope breaks
+
+Heard as: nothing of his own yet  
+Wanted: one real roar of a great ape or another very large animal, 1 to 2 s, rough, breath in it. No lion, no film monster, nothing layered  
+Failed already, not here again: all lions; fs_178188, fs_205891, fs_59834, fs_763202, fs_370369, fs_722624 (people or machines that play a gorilla), fs_675431 and fs_65879 (chimpanzee and bonobos: thin high screams), jv_bull and jv_camel1 (they hold a note), the gorilla grunt and snarls of a pack on OpenGameArt (where they come from could not be settled)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-gorilla.wav` | FIRST CHOICE: a real one. An alpha gorilla in a zoo in Germany, one roar, hard at once, three thrusts in .5 s, the hall dies away behind it. As it is, a man-sized ape: played a third slower it has his size | all of it, 3 s | [Gorillaschrei.wav](https://freesound.org/s/397054/), J0ck0 | `fs_397054` |
+| `02-bison-bellow.wav` | a bison bull in Yellowstone, three bellows of 1 s, very rough and deep, close. Public domain (US National Park Service) | all of it, 11 s | [Bison, recording 914 (Yellowstone Sound Library)](https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm), National Park Service | `nps_bison1` |
+| `03-bison-bellow-2.wav` | another bull, five, .8 to 1.8 s, duller. Public domain (US National Park Service) | 5.5 to 30 s, 25 s | [Bison, recording 918 (Yellowstone Sound Library)](https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm), National Park Service | `nps_bison2` |
+| `04-bison-rut.wav` | several bulls at the rut, near and far, wind. Public domain (US National Park Service) | 0 to 60 s, 60 s | [Bison rut (Yellowstone Sound Library)](https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm), Jennifer Jerrett, National Park Service | `nps_bisonrut` |
+| `05-bear.wav` | a film library: a bear roars, four times, up to 2.5 s, a real one; brighter, and one hears a bear | 0.3 to 9 s, 9 s | [R19-13-Bear Roaring.flac](https://archive.org/details/Red_Library_Animals_Misc), USC School of Cinematic Arts / Sunset Editorial | `jv_bear` |
+| `06-howler-monkeys.wav` | howler monkeys, one long roar: real apes of the trees, but it holds on: for comparison | 24.5 to 30 s, 6 s | [Monos Aulladores - Howler monkeys](https://freesound.org/s/232748/), franciscoguerrero | `fs_232748` |
+
+## king-fall
+
+The Quarry King (First Green): he falls, once, and lies still
+
+Heard as: nothing of his own yet  
+Wanted: a mountain of an animal that goes down on stone: knees, then the whole body, .8 s and more, dull; a last breath out; dust and a few stones. No cry  
+Failed already, not here again: fs_438302 and jv_bodydirt (men grunt in them)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-very-heavy-on-earth.wav` | FIRST CHOICE: a heavy body falls on earth and the feet strike after it, four contacts in 1.6 s (hauler-fall 06, hog-collide 06: slowed here to two thirds) | all of it, 2 s | [BODY FALL - V HVY - DIRT](https://freesound.org/s/504626/), leonelmail | `fs_504626` |
+| `02-heavy-fall-four-times.wav` | four heavy, soft falls, .9 to 2.5 s, each in several contacts, no grunt; made with a heavy curtain on stairs, on wood | all of it, 9 s | [Body - Fall, heavy dangerous](https://freesound.org/s/734629/), Vrymaa | `fs_734629` |
+| `03-bodies-on-a-tiled-floor.wav` | a body on a tiled floor, four falls, flesh on stone (hauler-fall 01) | 12.8 to 23 s, 10 s | [Bodyfall_tile floor.wav](https://freesound.org/s/235701/), speedygonzo | `fs_235701` |
+| `04-body-on-stone.wav` | a film library: a body falls on stone, twice; a hum at 144 Hz under it would be taken out (hauler-fall 07) | 3.3 to 10 s, 7 s | [FGHTBf_Fight and body falls on stone_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), USC School of Cinematic Arts / Sunset Editorial | `jv_fallstone` |
+| `05-big-log-thrown.wav` | the weight under it: the big log of king-block-strikes 07 | all of it, 15 s | [big log on dirt throwing.wav](https://freesound.org/s/584891/), KrystianPawlowski | `fs_584891` |
+| `06-long-breath-out.wav` | the last breath: one cow, .8 s, low (out of the recording of king-breath 02) | 45.5 to 49 s, 4 s | [Breath of cow.wav](https://freesound.org/s/51178/), bodot | `fs_51178` |

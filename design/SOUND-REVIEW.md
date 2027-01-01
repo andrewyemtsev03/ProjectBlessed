@@ -369,6 +369,10 @@ Most uncertain by her own word: the sprint on wet leaves, the sprint in mud, the
 
 **To choose from** (2027-01-02, nobody has heard them): 44 uncut passages in seven folders, `rope-sling`, `rope-stone-hit`, `rope-hook-drag`, `rope-cord-tight`, `rope-shove`, `rope-steps`, `rope-man-falls`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). They keep their borrowed sounds until then. Some recordings lie in a Hauler's folder as well: what one of them gets, the other does not.
 
+### The Quarry King, and more for the Barn hogs
+
+**To choose from** (2027-01-02, nobody has heard them): 67 uncut passages in eleven folders, `king-breath`, `king-cough`, `king-block-drag`, `king-rope-air`, `king-block-strikes`, `king-slab`, `king-fists-and-chest`, `king-steps`, `king-rope-breaks`, `king-roar`, `king-fall`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). `barn-hog` has six more (10-15): short squeals, lighter hooves, pigs in straw; 01-09 are as they were. Questions: is the gorilla of `king-roar` 01 enough, slowed; does anything in `king-rope-air` sing.
+
 ### The held-back sets
 
 The `things-*` clips, by their numbers; what is not named is kept:

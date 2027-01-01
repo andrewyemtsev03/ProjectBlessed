@@ -59,7 +59,7 @@ Its own sounds are cut and held (`hogs`). `js/hog-own-snd.js` answers the same n
 
 While the set is held that line changes nothing: the borrowed sounds play. Hooves are stone or mud by what the ear says is under them (`place.under`). Only the whoosh of the toss is still borrowed (`club-air`).
 
-**The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`.
+**The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`. Since 2027-01-02 it holds fifteen: short grunts and snorts (01-08, 15), short squeals (10 first, then 11, 09, 12) and lighter hooves for meadow earth (13 first, 14). 01-03, 09, 10, 11 and 14 come from the Tusk hogs' own folders.
 
 ## The Haulers
 
@@ -93,6 +93,26 @@ In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recording
 | `draws`, `struck` | `club-breath` | `rope-shove` 03-05 | one breath out, no voice; other takes than the Haulers' |
 | `steps` | `court/step_slab` | `rope-steps` | lighter than the Haulers', another recording |
 | `body`, `lands`, `wall` | `runner-body` | `rope-man-falls` | the body, the cord behind it, and two or three stones that knock once |
+
+## The Quarry King
+
+He is being made (card in `design/world/first-green/creatures.md`); there is no sound file of his in the project yet. Recordings to choose from lie in eleven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). The air round the block never holds a pitch; he beats his chest once, never in time; he roars once in the whole fight.
+
+| moment of the card | folder | how it will be cut |
+|---|---|---|
+| he lives: breath like a bellows | `king-breath` | in and out as two sounds, six of each, 1 s and longer; the code sets their pace, slow at rest, quicker in phase 3. It is quiet: the warnings stand over it |
+| a cough | `king-cough` | single, .3 s, three or four; only the burst of air |
+| the block behind him | `king-block-drag` | pulls of 1 to 2 s with the jerk in front, as long as he walks; silent when he stands |
+| Block round: the rope goes tight, the block lifts, one circle | `king-rope-air` 05, 06, then 01, 02 | the creak on the frame the rope goes tight: that is the warning. Then one pass as long as the circle (.45 s), placed where the block is |
+| Block down: once over his head, into the floor, stuck 1.9 s | `king-rope-air`, `king-block-strikes`, `king-slab` 05 | the pass (.42 s), the blow on its frame, a few pieces after it, then nothing |
+| Fists: his chest once, then both on the stone | `king-fists-and-chest`, weight from `king-block-strikes` 03 | one blow on the chest in the warning; two fists as one blow |
+| Torn slab | `king-slab` 02-04, then 01 | it breaks loose in the warning, it lands on its frame |
+| his steps, his run | `king-steps` | single set-downs, eight or more, in the order the figure sets them |
+| the rope frays, the rope breaks | `king-rope-breaks` | torn strands at each blow into the block; the crack once, weight under it, the end that flies back |
+| the one roar | `king-roar` 01 | once, slowed until it has his size, never mixed with another animal unless the listener asks for it |
+| his fall | `king-fall` | knees, body, the breath out, a few stones |
+
+What nobody has found: a cough of a large animal close by; the hum of a heavy rope that is not a tone; a slab really lifted out of a pavement; a thick rope really parting under load (what there is, is thin); steps of an ape on its knuckles.
 
 ## The waterfall in the glade
 
