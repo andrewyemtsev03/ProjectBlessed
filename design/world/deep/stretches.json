@@ -101,15 +101,15 @@
    "sea": "black water 24 m below the kerb; nobody gets there",
    "kerb": "a kerb .5 m high on the open side: it holds walking, rolling and every push",
    "landmarks": [
-    {"id":"left_sledge","name":"The guardian on its sledge","at":[-632,1577],"y":-17,"size":[11,5,5],"asset":"green/half_guardian + green/sledge","above":"a great face on its back, rope ends like a fan before it; he goes round its feet","far":true},
+    {"id":"left_sledge","name":"The guardian on its sledge","at":[-650,1590],"y":-20,"size":[11,5,5],"asset":"green/half_guardian + green/sledge","above":"a great face on its back, rope ends like a fan before it; he goes round its feet","far":true},
     {"id":"windlass","name":"The windlass","at":[-611,1626],"y":-13,"size":[4,3,3],"asset":"NEW windlass","above":"a wheel with eight handles lying flat under him","far":true},
-    {"id":"pit","name":"The quarry pit","at":[-580,1585],"y":-37,"size":[90,24,40],"asset":"NEW cut_wall x14","above":"steps as high as houses going down into water, each cut a block that is now a guardian above","bare":true}
+    {"id":"pit","name":"The quarry pit","at":[-580,1585],"y":-37,"size":[90,24,40],"asset":"NEW cut_wall x14, NEW road_kerb","above":"steps as high as houses going down into water, each cut a block that is now a guardian above","bare":true}
    ],
    "creatures": [
     {"id":"road_haulers","kind":"Haulers","count":4,"room":"turning_place","r":8,"note":"two pairs; they stand with their backs to him, looking down the road"}
    ],
    "chests": [
-    {"id":"pit_ledge","at":[-570,1657],"y":-7.8,"hidden":"on the first step below the kerb, where the kerb has a gap with three hewn steps","extra":true}
+    {"id":"pit_ledge","at":[-563,1645],"y":-9,"hidden":"on the first step below the kerb, where the kerb has a gap with three hewn steps","extra":true}
    ],
    "length_m": 159,
    "minutes": 0.6,
@@ -252,7 +252,7 @@
    "sea": "water runs down the far wall in one thin sheet",
    "landmarks": [
     {"id":"rising_guardian","name":"The guardian that comes up","at":[-909,1571],"y":-42,"size":[4.5,9,5],"asset":"green/guardian","above":"out of the water come a brow, shoulders, knees, three metres beyond the kerb: he is the weight, as heavy as the floor","far":true},
-    {"id":"brake","name":"The brake","at":[-896,1565],"y":-27.4,"size":[1.5,1.2,1],"asset":"NEW lift_brake","above":"a stone lever in a ring of worn floor; down below its twin","far":true}
+    {"id":"brake","name":"The brake","at":[-896,1565],"y":-27.4,"size":[1.5,1.2,1],"asset":"NEW lift_floor, its brake","above":"a stone lever in a ring of worn floor; down below its twin","far":true}
    ],
    "creatures": [
     {"id":"lift_ropes","kind":"Rope men","count":5,"room":"platform","r":7,"note":"they swing over from three ledges, two and two and one, while it sinks: 30 s for 14.6 m"}
