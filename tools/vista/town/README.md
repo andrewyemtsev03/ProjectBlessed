@@ -21,6 +21,8 @@ Open it: `gpu-fight.html?place=town`. Nobody to fight. He begins a few metres in
 
 Sizes: platform 14 m across, flush with the paving, and he can walk on it; its three chains lean up and away from the eye to the heads of the two towers behind the halls (`HEADS` in `town-lift.js`), so that none hangs before the lens: keep that when a pedestal moves; bars, locks, hub, pedestals and cage are solid. Everything is even, as the owner asked: five arms 72 degrees apart (6, 78, 150, 222, 294) and all alike, 12 m clear between the fronts; the square is round all the way (edge at 22.4 m); every row stands on the same footprints (`ROWS` in `town-bridge.js`: 12 m for two houses, 6 m deep, from 29 m out), ten metres high across from the eye; on its own side the houses hang under the edge (`RIDGE`: how high the roof's ridge stands over the paving). Four equal halls stand between the arms (`HALLS` in `place-town.js`), the fifth side is open towards the eye. One looks down between the halls and the first houses, and over the open side. An arm that is not open yet can be walked to 36.8 m (`WALK`), where a chain hangs across. The Rain Arm (west) is open to 118 m (`END`), 18 m beyond the middle of its gate; the head of the City Road goes on to 135 m, 7.4 m wide. The Shore Arm is open: Long Well at 60 m (`WELL`), gate at 100 (`GATE`), and the walk ends at 118 (`END`) on the head of the Carved Road: x -79, z 87.7, y -4 (52 m above the sea), heading 222 degrees. To join the land beyond, take away the chain on 'shore' in `place-town.js` and carry the walk on from there. Edge stones and plants outside the gate are the green kit's (`assets/world/green/`). The wheel's two towers stand behind the halls at 186 and 258 degrees, where nobody can walk behind them. The river is 46 m down.
 
+The Lantern Arm (north) and the Smithy: snow is a paint (`LANDS.north` and `weather` in `town-lands.js`) over paving, roofs and goods, and real banks of it lie along fronts, parapet and road ("THE LANTERN ARM" in `place-town.js`). `cairns` in `town-streets.js` are the cairn lamps [metres out, side]; a bank is lower where one stands. The forge (`FORGE`, `ANVIL` in `place-town.js`) is `place.fires[1]`: `gpu/town.js` gives it its own flame and lets both fires burn only within 32 m of him.
+
 ## Build it again
 
 1. A picture (`art/`, painted with ChatGPT) becomes a sculpt in Tripo (image to model, v3.5, detailed, with PBR); export as glb.
@@ -29,9 +31,9 @@ Sizes: platform 14 m across, flush with the paving, and he can walk on it; its t
 4. `far.mjs .14 <names>` adds the light version of a house or parapet that the closed arms use (run it after `thin.mjs`; houses, hung houses and parapet have one).
 5. After anything has moved: `node tools/vista/gpu/bake.mjs town`. Without it the page works but takes about 35 s to open instead of 10.
 
-To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 s (`--list` the views, `--feet` the numbers for FOOT in `town-haze.wgsl`, needed whenever a fall moves). `look.mjs <folder> [x,z,yaw ...]` takes stills in the running game. `walk.mjs <picture.png>` walks him against the lift, the parapets and a chain. `peek.mjs` and `sheet.mjs` show single sculpts.
+To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 s (`--list` the views, `--feet` the numbers for FOOT in `town-haze.wgsl`, needed whenever a fall moves). `look.mjs <folder> [x,z,yaw ...]` takes stills in the running game. `walk.mjs <picture.png> [west | north]` walks him against the lift, the parapets and a chain. `peek.mjs` and `sheet.mjs` show single sculpts.
 
-## Tripo: 26 generations, one for each sculpt (`stall-nets`: task 01a2d31f-7ec3-7027-bea1-ec56f08287d5 failed there, task 01a2d325-55c0-7956-91fc-3a5fb58e1501, the second try, ran out of time; it is not in the game)
+## Tripo: 34 generations, one for each sculpt (`stall-nets`: task 01a2d31f-7ec3-7027-bea1-ec56f08287d5 failed there, task 01a2d325-55c0-7956-91fc-3a5fb58e1501, the second try, ran out of time; it is not in the game)
 
 | Sculpt | Model |
 |---|---|
@@ -47,7 +49,7 @@ To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 
 | house-stone | 01a2d2c7-8a92-74b9-a445-9e36a7921cd0 |
 | house-gallery | 01a2d2c7-d1e1-7997-9d9c-c997205b40b0 |
 | house-low (no longer used, replaced by the two hung houses) | 01a2d2ca-22fd-78ec-bfab-e4d6ebe9ea45 |
-| house-guild (the four halls) | 01a2d2e7-2204-701f-9230-e65214c85636 |
+| house-guild (three of the four halls) | 01a2d2e7-2204-701f-9230-e65214c85636 |
 | parapet | 01a2d2c5-a301-71c4-87b9-4957a1890e78 |
 | stall-fruit | 01a2d2cb-47a2-7799-8474-3f7f0fa66dd5 |
 | stall-copper | 01a2d2c9-eaa1-7174-a627-f1d7b210edee |
@@ -61,3 +63,11 @@ To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 
 | goods | 01a2d2fd-72f0-7e12-9718-cb4a4068d1c6 |
 | hearth | 01a2d321-dc7d-7bf6-bbd6-be71a36bdb44 |
 | boat | 01a2d323-5b2e-7ca2-a0a2-865bd68ce11b |
+| smithy | 01a2d34d-a757-71d0-aefb-743a8faf93ac |
+| forge | 01a2d34c-8b39-7f2e-a101-7400248f81b3 |
+| anvil | 01a2d34c-a911-76c4-a452-3489be48b11c |
+| cairn-lamp | 01a2d34c-95c7-7e53-a64e-4ed2ef8a7cd3 |
+| stall-furs | 01a2d351-4dce-7da5-a9c6-47a5f77369ea |
+| wood-stack | 01a2d34e-7f5b-7eff-aa8e-e94075d62fbc |
+| sledge | 01a2d34c-f5db-7193-803b-c70a8957cb8e |
+| snow-spruce | 01a2d34e-5357-759d-8992-bb8a02a43699 |
