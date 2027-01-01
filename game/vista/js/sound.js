@@ -278,7 +278,7 @@ import { held } from './unheard.js';
 const EVERYWHERE = new Set(['boot_leather']);
 // HIS STEPS OUT OF THE PASSAGES OF ONE WALKER (snd/steps/, made by tools/vista/sound/steps/steps.py): which of the old sets a ground takes the place of, and how loud he walks, runs and sprints on it. Each gait has recordings of its own, and each of his two feet (a, b).
 // The loudness is that of the loudest twentieth of a second. A ground whose set is held back (unheard.js) keeps the old one.
-const STRIDES = { stone: { was: 'step_stone', walk: -29, run: -29, sprint: -28.6 }, boards: { was: 'step_plank', walk: -29.5, run: -29.4, sprint: -28.6 } };
+const STRIDES = { stone: { was: 'step_stone', walk: -32, run: -32, sprint: -31.6 }, boards: { was: 'step_plank', walk: -31.5, run: -31.4, sprint: -30.6 } };
 for (const [n, s] of Object.entries(STRIDES)) for (const m of ['walk', 'run', 'sprint']) for (const f of 'ab') KIND[`${n}_${m}_${f}`] = { ...KIND[s.was], lufs: s[m], rate: .03, vary: 1, was: s.was };
 const STRIDE = Object.fromEntries(Object.entries(STRIDES).map(([n, s]) => [s.was, n]));
 const SOIL = { earth: 'step_earth', stubble: 'step_stubble', straw: 'step_straw', ash: 'step_ash' };

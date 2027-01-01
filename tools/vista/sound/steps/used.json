@@ -14,10 +14,11 @@
   "jv_bootwood"
  ],
  "boards/run": [
-  "jv_rl1108"
+  "fs_766213"
  ],
  "boards/sprint": [
-  "jv_rl1108",
+  "fs_740296",
+  "fs_641385",
   "jv_clothes1",
   "jv_clothes2"
  ]

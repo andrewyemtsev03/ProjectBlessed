@@ -17,7 +17,7 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). |
 | 5, the things: the Hand, cave drops, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the relics; the Beast's deaths, the flyers' low cries | heard ("Footsteps, guns and the held-back sets" below): six sets in the game, the rest partly to be made anew |
 | gun shots | in the game: all kept |
-| footsteps | stone and boards made anew, heard: three of six sets kept after cuts, three to be made again (below); the other grounds to come |
+| footsteps | stone in the game in all three gaits; boards held back until the new run and sprint are heard (below); the other grounds to come |
 
 ## Footsteps, guns and the held-back sets (Astra again, 2027-01-01, after the owner played)
 
@@ -53,12 +53,24 @@ Astra's last verdicts (a new listener judges what comes next):
 | boards run | REDO: hollow hard galloping clacks; wanted: heavy leather boots running on solid supported boards |
 | boards sprint | REDO: the gallop tires at speed; wanted: a shorter, weightier sole contact |
 
-The steps are still held back (`steps-stone`, `steps-boards` in `js/unheard.js`). Steps: `tools/vista/sound/steps/steps.py` -> `snd/steps/<ground>/<gait>-<a|b><n>.mp3`; a and b are his two feet, as they followed each other in the recording. Guns: `tools/vista/sound/guns/guns.py` -> `snd/fight/weapon/`. Recordings and their authors: `snd/steps/README.md`, `snd/fight/weapon/GUNS.md`.
+**Stone is in the game** in all three gaits, without the takes named above. The walk has the eight takes she found no fault with (a0 a2 a3 a4 a5, b0 b1 b6) and went down by the same 3 dB as the run, or he would walk louder than he runs. New and old takes are not mixed on one ground: the old ones are louder and have no body. So boards wait (`steps-boards` in `js/unheard.js`) until their run and sprint have passed.
+
+To be heard next (cut, not in the game):
+
+| set | takes | from |
+|---|---|---|
+| stone walk, six to add | a7 a8 b8 b10 b11 b13 | the same person and passage; only contacts after which nothing falls or rattles. `wait` in steps.py keeps them out of sounds.json; take them off `wait` and build again |
+| boards run | a0 a2-a5, b0-b4 | another person running (335 ms) on a wooden floor indoors, its tone brought towards the walk that passed, the room behind it let down |
+| boards sprint | a0-a5, b0-b4 | two passages of fast running (310 ms): nine tenths of each contact is over in 43 ms (walk 114 ms), most of it below 300 Hz |
+
+Clips: `steps-stone-{walk,run,sprint,walk-run-sprint}-new`, `steps-boards-{walk,run,sprint,walk-run-sprint}-new` at the new levels; `steps-stone-walk-added-takes`, `steps-boards-run-takes`, `steps-boards-sprint-takes`: each take by itself, 0.9 s apart, in the order a0 b0 a1 b1 .. (the run has no a1, no b5; stone in the order of the table).
+
+Steps: `tools/vista/sound/steps/steps.py` -> `snd/steps/<ground>/<gait>-<a|b><n>.mp3`; a and b are his two feet, as they followed each other in the recording. Guns: `tools/vista/sound/guns/guns.py` -> `snd/fight/weapon/`. Recordings and their authors: `snd/steps/README.md`, `snd/fight/weapon/GUNS.md`.
 
 | set | takes | from |
 |---|---|---|
 | stone | walk 7+7, run 8+8, sprint 6+6 | one person in medieval leather boots on dry pavement who walks (480 ms), runs (335 ms) and runs faster (300 ms) in one recording |
-| boards | walk 7+7, run 8+8, sprint 6+6 | walk: heavy boots on an old wooden floor. Run and sprint: another person running at 300 to 320 ms on a wooden floor; what rang in the room is taken out |
+| boards | walk 7+7, run 8+8, sprint 6+6 | walk: heavy boots on an old wooden floor. Run and sprint: thrown out, made again (above) |
 | `mawshot` 0-6 | the Cinder Maw | each a musket in the open field for the crack and another gun close by for the powder, brought to one barrel |
 | `sevshot` 0-5 | Severance | six shots of one .44 black-powder gun, each with a bright dry crack in front; nothing below 160 Hz |
 | `gunpress` 0-5 | either gun let off against somebody or into the ground (the pair specials, `js/hero-chain.js`) | darker, pressed; the old shot was played at 66 to 74 % of its speed there, which was the descending bass at its worst |
@@ -82,6 +94,8 @@ The `things-*` clips, by their numbers; what is not named is kept:
 | serpent | `tick_fire` 0-4 | little gunshots, wet pops |
 | cave drops | 0-9 | mouth clicks |
 | stalker, Beast, flyer | rattle 3; death 1; scream 5 | hollow knocks; explosive and oversized; a small bird |
+
+**In the game since** (the kept takes are enough, the bad ones are deleted): stalker rattles 0-2, the Beast's deaths (two: the third is now `die1`), flyer screams 0-4, the serpent's ice ticks, the Door's clap and brace. Still held: Mjolnir's blows, the Hand, the Door's pull, the fire ticks, the cave drops.
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
 
