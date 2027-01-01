@@ -28,9 +28,9 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | litter/run | fs_319225, fs_455063 |
 | litter/sprint | fs_770095, fs_455063, jv_clothes1, jv_clothes2 |
 | litter/walk | fs_264474, fs_455063 |
-| mud/run | fs_488076 |
+| mud/run | fs_488076, fs_319225, fs_487875, fs_488076 |
 | mud/sprint | fs_770095, fs_487875, fs_488076, jv_clothes1, jv_clothes2 |
-| mud/walk | fs_487875, fs_488068 |
+| mud/walk | fs_487875, fs_488068, fs_264474, fs_487875, fs_488068 |
 | paving/run | fs_558812 |
 | paving/sprint | fs_547276, jv_clothes1, jv_clothes2 |
 | paving/walk | fs_795517 |

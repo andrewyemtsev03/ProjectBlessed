@@ -29,4 +29,8 @@ export const PIECES={
  // THE SMITHY: the hall on the footprint of the other three; the forge with the middle of its coals at nought, its bellows to the right; the anvil with a link half closed on it
  smithy:{...house,want:32000,to:up(12.24,-.210,14)},forge:{size:2048,err:.0050,want:15000,tint:[1,1,1],to:(x,y,z)=>[-(z-.145)*3.4,(y+.146)*3.4,x*4.1]},anvil:{size:2048,err:.0050,want:10000,tint:[1,1,1],to:up(2.2,-.254)},
  // THE LANTERN ARM. The sledge runs along +z
- 'cairn-lamp':{size:2048,err:.0180,want:5000,tint:[1,1,1],to:up(1.64,-.491)},'stall-furs':{size:2048,err:.0120,want:24000,tint:[1,1,1],to:up(3.5,-.435)},'wood-stack':{size:2048,err:.0220,want:9000,tint:[1,1,1],to:up(2.55,-.202)},sledge:{size:2048,err:.0060,want:13000,tint:[1,1,1],to:up(2.86,-.145)},'snow-spruce':{size:2048,err:.0250,want:9000,tint:[1,1,1],to:up(7.2,-.487)}};
+ 'cairn-lamp':{size:2048,err:.0180,want:5000,tint:[1,1,1],to:up(1.64,-.491)},'stall-furs':{size:2048,err:.0120,want:24000,tint:[1,1,1],to:up(3.5,-.435)},'wood-stack':{size:2048,err:.0220,want:9000,tint:[1,1,1],to:up(2.55,-.202)},sledge:{size:2048,err:.0060,want:13000,tint:[1,1,1],to:up(2.86,-.145)},'snow-spruce':{size:2048,err:.0250,want:9000,tint:[1,1,1],to:up(7.2,-.487)},
+ // THE CRANE HOUSE: the hall with its treadwheel, on the footprint of the other three. Its crane: the post at nought, the jib along +z
+ 'crane-house':{...house,want:34000,err:.0060,to:up(12.24,-.236,14)},crane:{size:2048,err:.0060,want:16000,tint:[1,1,1],to:(x,y,z)=>[-x*12,(y+.245)*14,(.211-z)*12]},
+ // THE HARVEST ARM. The mill without its sails: the middle of the tower at nought, the end of its axle at y 9.2, z 3.6
+ mill:{...house,want:22000,err:.0050,to:(x,y,z)=>[-z*11,(y+.491)*11,(x+.047)*11]},grain:{size:2048,err:.0080,want:11000,tint:[1,1,1],to:up(2.5,-.228)},'stall-bread':{size:2048,err:.0080,want:24000,tint:[1,1,1],to:up(3.7,-.414)},oven:{size:2048,err:.0060,want:13000,tint:[1,1,1],to:up(2.4,-.463)}};

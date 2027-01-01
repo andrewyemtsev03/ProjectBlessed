@@ -37,7 +37,7 @@ Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` me
 | the worn slabs of the Carved Road, clean | `slab` | in the game |
 | slabs and floor under wet leaves | `litter` | in the game since the second trial |
 | forest floor, trodden earth | `earth` | in the game, but only with `place:'green'` |
-| mud, the wet ground | `mud` | held, second trial; sounds as `earth` till then |
+| mud, the wet ground | `mud` | in the game, all three gaits (third trial) |
 | road dust, broken masonry | `paving`, `rubble` | in the game |
 | beach | `sand` | the owner is thinking about a pack |
 
@@ -61,14 +61,29 @@ Hooves are stone or mud by what the ear says is under them (`place.under`). Only
 
 **The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`. Since 2027-01-02 it holds fifteen: short grunts and snorts (01-08, 15), short squeals (10 first, then 11, 09, 12) and lighter hooves for meadow earth (13 first, 14). 01-03, 09, 10, 11 and 14 come from the Tusk hogs' own folders.
 
+## The first field outside the Shore Gate
+
+Open grass, kept land going wild. Recordings to choose from lie in five folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)); nothing is cut. He comes out of the town's stone into width: this place is quieter than the jungle, and nothing in it is close but the grass. No tone, no bell, no choir of insects, nothing that calls in time.
+
+| what | folder | how it will be cut |
+|---|---|---|
+| the grass | `meadow-grass` | a bed of about 30 s that loops, louder and brighter with the same wind that moves the blades; the gusts as single swells on top |
+| the open air | `meadow-air` | a second bed, lower and darker, that stays when the grass is still |
+| what stirs beside him | `meadow-touch` | single strokes, 5 to 20 s apart, where there is tall grass; the same takes when he goes through it, if the page says so |
+| insects | `meadow-insects` | single grasshoppers, far apart and never twice from the same side; seldom a fly that passes, half a second, so short that its hum is no note |
+| the falls behind him | `meadow-far` 01-04 | a dark breath from where they are, without a single drop; louder the nearer he is to the gate. Close by, the falls have sounds of their own |
+| the town behind him | `meadow-far` 05-07 | under the falls, hardly there, gone after some 60 m: that there are people, no word |
+
+The page will have to say where the field is (`hear(V,{meadow:[{ring:[..]}],..})`, as for `works` and `wet`), where the gate stands and where the falls are. None of that exists yet.
+
 ## The Haulers
 
 In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings to choose from lie in nine folders (the listener has picked from them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). No voice, no word, nothing that holds a note. The page tells every moment already, so nothing is asked of `roam-hauler.js`: what is cut goes into a file of its own beside `hauler-snd.js`, held, with the same names.
 
-**Cut and held (2027-01-02, nobody has heard it):** `snd/fight/shore/hl-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/hauler-own-snd.js` answers the same words; while `haulers` stands in `HELD` (`js/unheard.js`) it is the borrowed voice. The one line that is still missing, in `roam-hauler.js` (`load`): `import('./hauler-snd.js')` becomes `import('./hauler-own-snd.js')`. Then `&unheard=1` plays them, and taking `haulers` out of `HELD` lets them in.
+**In the game (2027-01-02, passed by the listener):** `snd/fight/shore/hl-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/hauler-own-snd.js`, loaded by `roam-hauler.js`, plays them; were `haulers` put back into `HELD` (`js/unheard.js`), it would be the borrowed voice again.
 
 - Both men tell the stamp; the second telling is dropped, so it is one. The rope's jerk begins .07 s after `tight` is told (told .04 s before the heels come down, while the rope is still rising), which is .03 s behind the stamp.
-- Each man has his own breaths and his own falls (even and odd takes). On earth one fall in three is the heavy one, `hl-down6`.
+- Each man has his own breaths and his own falls (even and odd takes). The dry skirt under a fall is a set of its own (`hl-dry`), half as loud for the second of two who fall together; their bodies are never less than .09 s apart. On earth one fall in three is the heavy one, `hl-down6`.
 - Stone or earth under their soles by what the ear says is there, as with the hogs.
 
 | told as | borrowed now | folder | how it is cut |
@@ -88,7 +103,7 @@ In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings
 
 In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recordings to choose from lie in seven folders (the listener has picked from them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). `roam-ropeman.js` tells every moment already; what is cut goes into a file of its own beside `ropeman-snd.js`, held, with the same names.
 
-**Cut and held (2027-01-02, nobody has heard it):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js` answers the same words; while `ropemen` stands in `HELD` it is the borrowed voice. The one line that is still missing, in `roam-ropeman.js` (`load`): `import('./ropeman-snd.js')` becomes `import('./ropeman-own-snd.js')`.
+**Cut, heard once, redone in part, held (2027-01-02):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js`, loaded by `roam-ropeman.js`, answers the same words; while `ropemen` stands in `HELD` it is the borrowed voice. `&unheard=1` plays them.
 
 - One crossing for each turn told, `rm-slow` below two turns a second and `rm-quick` above.
 - The cord jumps tight .25 s after `throws`, when the hook has flown (`NUMBERS.hook.flies`; if that changes, `FLIES` in the sound file goes with it). Has the hook caught him before, that jerk is the only one.
@@ -125,6 +140,50 @@ He is in the project since 6094a0a (card in `design/world/first-green/creatures.
 | his fall | `king-fall` | knees, body, the breath out, a few stones |
 
 What nobody has found: a cough of a large animal close by; the hum of a heavy rope that is not a tone; a slab really lifted out of a pavement; a thick rope really parting under load (what there is, is thin); steps of an ape on its knuckles.
+
+## The Bough apes
+
+They are in the project since e5119d2 (card in `design/world/first-green/creatures.md`), every sound borrowed; the wanted ones stand beside each line in `js/ape-snd.js`. Recordings to choose from lie in eight folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). Never a laugh, never a tune: so one hoot for each warning, never the same height twice running, and never two apes' hoots so close that they make a row.
+
+| moment (name in `ape-snd.js`) | folder | how it will be cut |
+|---|---|---|
+| THE WARNING, `draws` | `ape-hoot` 01-05 | six single hoots, .3 to .5 s; the rise is the one the animal made, it is not bent upward by machine. It breaks off as the arms reach the top; then the silence of the lock |
+| `coughs`; `bark`, `struck` | `ape-cough` 01-04; 06, 07 | eight low coughs, .2 to .3 s, seldom; four hurt barks, shorter than the hoot and never rising, so that nobody takes one for a warning |
+| `slaps`, `palms`, `steps` | `ape-palms` 01, 02; 03, 07 | twelve hard slaps, of earth and of stone; lighter ones for the knuckle run. Slaps stand under the hoot |
+| `climbs` | `ape-climb` 01, 02 | single strokes set to the figure's hands and feet, a crumb of 05 now and then |
+| `leaves` (the only sign before the drop) | `ape-leaves` 01, then 03 | the jolt in front, the fall of leaves as long as the sign (.9 s), thinner to the end |
+| `swings`, `looses`, the drop | `ape-air` 04 for the push-off; **not the boards** (01, 02: reserved for the twin blades) | the drop needs no long rush: branch, departure, landing |
+| `slams` | `ape-stone` 07 over `ape-palms` 01 | two fists a few hundredths apart, light: an ape of 1.6 m, not the King |
+| `stone`, `falls` | `ape-stone` 01, 02; 04; 06 | into earth, on stone, into him: three sets, each on its frame |
+| `lands`, `body`, `wall` | `ape-lands` 01-06; 09, 10 | hands first, then feet; the dead one falls once and lies still |
+
+What nobody has found: a cough of an ape close by and alone; palms on real earth; a tree fern shaken; a hoot of a big ape that is not a song. The voices of 01-05 are baboons, all from one recording with the troop round them: six clean hoots will take care, perhaps only four are in it.
+
+`js/ape-snd.js` has one set for earth and stone alike, and one for hurt bark and cough; the cuts will want a name for each.
+
+## The Foreman
+
+He is in the project since 8556df3 (card in `design/world/first-green/creatures.md`), every sound borrowed, and nothing at all fits his chain. The wanted names and numbers stand beside each line in `js/foreman-snd.js`. Recordings to choose from lie in ten folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). He has no voice; nothing of his rings.
+
+| moment (wanted name) | folder | how it will be cut |
+|---|---|---|
+| THE WARNING: the knock (`foreman-knock` 4) | `foreman-knock` 01 under 02 | the weight of 01, a dry front of 02 whose note is taken out; gone after .2 s. Nothing else sounds in that moment but the breath |
+| eight men breathe in (`watch-inhale` 4) | `foreman-men-breathe` 01-03 | the real group, cleaned of its hall, three or four single men of 04 a few hundredths apart over it, dulled as behind wooden masks. The single hard breaths of the pullers are the Haulers' own `hl-breath`, which she kept |
+| both ropes jump tight (`tow-ropes` 3) | `foreman-ropes` 01, then 02 | two jerks .02 s apart, then a creak. The Haulers' `hl-tight` is the same thing small |
+| the sledge moves (`sledge-grind`, a loop, 3 starts, 3 stops) | `foreman-sledge` 01; 02-04; 06, 07 for chips | no loop that repeats: pieces of several seconds laid over one another, louder and a little brighter with the speed, as the twin blades' passes are |
+| it runs into the rock (`sledge-rock` 3); it is swung into it (`sledge-swing-rock` 2) | `foreman-sledge-strikes` 01, 03, then 05, 08 | blow, groan of the beams, chips: the blow on its frame, the rest after it |
+| the sledge swung round (`sledge-swing` 2) | `foreman-sledge` 08 | one sweep of .9 s |
+| THE CHAIN drags (`chain-drag`, a loop) | `foreman-chain` 01, 02; single links of 04 | as the sledge: pieces over one another. Whatever line still stands out is taken out before it goes in; louder with the speed, silent when he stands |
+| it jumps tight (`chain-tight` 2); a link breaks (`chain-part` 2) | `foreman-chain-breaks` 01; 02, then 01, 03 | the clash of many links at once; the dull crack, a breath of nothing, both ends down |
+| staff, cloak, shells | the staff: another source than `foreman-air-and-leaves` 01 (the board is reserved for the twin blades); 02, 03; 06 | the cloak in the warning, the pole after it |
+| stone foot into the chips (`foreman-foot` 3), his steps (6) | `foreman-foot` 01 over 02, 05 after; 03, 06 | on its frame, chips after it |
+| eight men walk in step (`watch-steps` 8) | `foreman-steps` 01 | one set-down for all eight, a little spread; fewer men alive, a thinner set |
+| a Hauler stamps, falls, is cut loose | none needed | `hl-stamp`, `hl-down`, `hl-dry`, `hl-cut` are in the game and hers; they can be used as they are |
+| his own fall; a blade into him | `king-fall`, and what the Rope men have | nothing new looked for; leaves of `foreman-air-and-leaves` 03 settle over it |
+
+The chain was measured before it was offered: how far the strongest steady line stands over its surroundings, in 35 recordings. 01 and 02 of `foreman-chain` have 6 dB, what was thrown out 12 to 20. Bronze itself nobody has recorded as a chain; what there is, is iron and steel, and cast bronze would be duller: so the top comes down.
+
+What nobody has found: a sledge under load on chips; a link that breaks; eight men through masks.
 
 ## The waterfall in the glade
 

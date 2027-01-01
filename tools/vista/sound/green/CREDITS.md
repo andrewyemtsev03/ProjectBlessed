@@ -38,6 +38,9 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | twins | [Flesh Stabs and Slashes 2](https://freesound.org/s/635049/) | sillygrizzlies | twin-flesh 03 |
 | twins | [knife slice cut saw flesh butcher.flac](https://freesound.org/s/637641/) | kyles | twin-flesh 07 |
 | twins | [dragging feet in gravel](https://freesound.org/s/811939/) | DigPro120 | twin-drag 09 |
+| twins | [Whoosh - 30x15x1000mm stick - Multitake ST 1](https://freesound.org/s/855751/) | Sadiquecat | twin-board 01 |
+| twins | [Whoosh - 30x15x1000mm stick - Multitake ST 2 Flat-side swing](https://freesound.org/s/855752/) | Sadiquecat | twin-board 02 |
+| twins | [Whoosh - 30x15x1000mm stick - Multitake ST 3 Slicing side swings](https://freesound.org/s/855753/) | Sadiquecat | twin-board 03 |
 | twins | [R17-25-Dragging and Sliding.flac](https://archive.org/details/Red_Library_Footsteps_4) | USC School of Cinematic Arts / Sunset Editorial | twin-drag 07 |
 | twins | [ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac](https://archive.org/details/SSE_Library_ROCKS) | USC School of Cinematic Arts / Sunset Editorial | twin-stone-in 07 |
 | twins | [R29-01-Dig Tunnel with Pick and Shovel.flac](https://archive.org/details/Red_Library_Tools) | USC School of Cinematic Arts / Sunset Editorial | twin-stone-in 06 |
@@ -45,27 +48,28 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | twins | [R10-10-Sliding Steps on Gravel.flac](https://archive.org/details/Red_Library_Footsteps_1) | USC School of Cinematic Arts / Sunset Editorial | twin-runout 07 |
 | twins | [R24-18-Tent or Tarp Whoosh.flac](https://archive.org/details/Red_Library_Foley_Props_3) | USC School of Cinematic Arts / Sunset Editorial | twin-start 04 |
 | twins | [R26-31-Large Sword Whooshes.flac](https://archive.org/details/Red_Library_Weapons_Swords) | USC School of Cinematic Arts / Sunset Editorial | twin-pass 12 |
-| ropemen | [Creaking rope  #2](https://bigsoundbank.com/rope-2-s3421.html) | Joseph Sardin | rope-cord-tight 04, works-rope 03 |
-| ropemen | [Creaking rope  #3](https://bigsoundbank.com/rope-3-s3422.html) | Joseph Sardin | rope-cord-tight 06, works-rope 05 |
+| ropemen | [Creaking rope  #2](https://bigsoundbank.com/rope-2-s3421.html) | Joseph Sardin | rope-cord-tight 04 |
+| ropemen | [Creaking rope  #3](https://bigsoundbank.com/rope-3-s3422.html) | Joseph Sardin | rope-cord-tight 06 |
+| ropemen | [Pillow hit.wav](https://freesound.org/s/108521/) | bsmacbride | rope-shove-again 03 |
 | ropemen | [ROPE_GOES_TIGHT.WAV](https://freesound.org/s/137711/) | dansotak | rope-cord-tight 02 |
 | ropemen | [Small Rock and Stone Hits 2.wav](https://freesound.org/s/179360/) | lolamadeus | rope-stone-hit 06 |
+| ropemen | [sandbag punch_single5.wav](https://freesound.org/s/185543/) | martian | rope-hit-again 02 |
+| ropemen | [Pillow Punch](https://freesound.org/s/190396/) | JoyDreamerJourney | rope-shove-again 01 |
 | ropemen | [01-14 Footsteps, Tile, Male Barefoot, Scuffs.wav](https://freesound.org/s/197404/) | SpliceSound | rope-steps 01 |
 | ropemen | [Bodyfall_wood surface.wav](https://freesound.org/s/235702/) | speedygonzo | rope-man-falls 01 |
-| ropemen | [stone_on_stone_ST.wav](https://freesound.org/s/347391/) | wilhelmsqueek | rope-hook-drag 02 |
-| ropemen | [Chest Drum](https://freesound.org/s/384245/) | bfederi1 | rope-shove 01 |
+| ropemen | [Running in place Dirt Tennis Shoes.wav](https://freesound.org/s/319224/) | worthahep88 | rope-soft-again 01 |
+| ropemen | [soft impact.wav](https://freesound.org/s/427973/) | lipalearning | rope-shove-again 02 |
+| ropemen | [Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav](https://freesound.org/s/435841/) | Sonicquinn | rope-drag-again 05 |
 | ropemen | [50.Roce_cuerda_01.wav](https://freesound.org/s/468267/) | Amadeho | rope-cord-tight 03 |
 | ropemen | [cable fall.WAV](https://freesound.org/s/556503/) | cupido-1 | rope-man-falls 03 |
 | ropemen | [Foley_Rocks_Stones_Impacts_Mono.wav](https://freesound.org/s/567701/) | Nox_Sound | rope-stone-hit 01 |
-| ropemen | [Against the Wall.wav](https://freesound.org/s/573691/) | MWsfx | rope-shove 02 |
+| ropemen | [Cushion Impacts.wav](https://freesound.org/s/593948/) | mincedbeats | rope-hit-again 01 |
 | ropemen | [jump rope swishing.wav](https://freesound.org/s/611412/) | soundmix2020 | rope-sling 01 |
 | ropemen | [Heavy Breathing - TBDL.wav](https://freesound.org/s/620932/) | Teebee_Deael | rope-shove 04 |
-| ropemen | [Stone Scrape](https://freesound.org/s/667284/) | alegemaate | rope-hook-drag 03 |
 | ropemen | [Thả Dây Xuống Đất 4.wav](https://freesound.org/s/701198/) | SieuAmThanh | rope-man-falls 05 |
 | ropemen | [Thả Dây Xuống Đất](https://freesound.org/s/701199/) | SieuAmThanh | rope-man-falls 04 |
 | ropemen | [a Rock falling onto pavement](https://freesound.org/s/764968/) | Christian.Combrinck | rope-stone-hit 03 |
 | ropemen | [Running barefoot, Foley](https://freesound.org/s/850273/) | Wigglesworth | rope-steps 03 |
-| ropemen | [hits](https://freesound.org/s/853588/) | Wigglesworth | rope-stone-hit 08 |
-| ropemen | [Whooshes](https://freesound.org/s/875462/) | IENBA | rope-sling 05 |
 | haulers | [ROPE_GOES_TIGHT.WAV](https://freesound.org/s/137711/) | dansotak | hauler-rope-tight 01 |
 | haulers | [FallingDown.wav](https://freesound.org/s/172413/) | cinevid | hauler-fall 05 |
 | haulers | [01-12 Footsteps, Tile, Male Barefoot, Fast Pace.wav](https://freesound.org/s/197401/) | SpliceSound | hauler-steps 01 |
