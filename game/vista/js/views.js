@@ -32,7 +32,7 @@ export const VIEWS={
  wild:{rest:{pitch:16.5,dist:11.6,fov:54,max:24,lift:1.75},fight:{pitch:36,dist:13.6,fov:45,max:26}},
  bellwraith:{rest:{pitch:36,dist:12,fov:52,max:20,turn:[5,42],keep:[6,2.5,6],near:[3,.03]},fight:{pitch:40,dist:13,fov:46,max:22,turn:[5,42],keep:[6,2.5,6],near:[3,.03]}},
  /* the town: one view for all of it, steep enough to look down past the parapets into the gorge. It never turns; how far it looks ahead says place-town.js (lean) */
- town:{rest:{pitch:49,dist:23,fov:36,max:30},fight:{pitch:50,dist:22,fov:36,max:30}}};
+ town:{rest:{pitch:50,dist:22,fov:36,max:30},fight:{pitch:50,dist:22,fov:36,max:30}}};
 import * as THREE from 'three';
 /* THE LOST SHORE, where he roams. What goes on comes first: chest, a great one that fights him (by its name in roam-places.js), hunt (a pack is after him); else the spot he is at (at: x, z; r: metres from there; the first that holds him), else the open beach. To tune a spot change its four numbers; headland, nests and cave are only a first guess */
 export const SHORE={

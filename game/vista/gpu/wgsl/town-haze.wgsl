@@ -10,7 +10,7 @@ fn medium(uv:vec2f,t:f32)->vec4f{return textureSampleLevel(tM,sCla,vec3f(uv,medi
 fn hg(c:f32,g:f32)->f32{let g2=g*g;return (1.-g2)/(4.*PI*pow(1.+g2-2.*g*c,1.5));}
 override BARE:bool=false;// the place draws what lies beyond it with a haze of its own (shore-sky.wgsl): none is laid over that
 // the feet of the falls, x and z, and how far their spray goes: gpu/town-gorge.js, FALLS (node tools/vista/town/try.mjs --feet)
-const FOOT=array<vec3f,8>(vec3f(-3.2,61.6,10.1),vec3f(35.2,61.0,5.7),vec3f(-58.8,12.5,9.5),vec3f(-65.9,-22.7,5.4),vec3f(-41.5,66.4,3.5),vec3f(-37.7,-51.9,12.2),vec3f(13.3,14.9,3.6),vec3f(-17.8,-8.9,3.6));
+const FOOT=array<vec3f,8>(vec3f(-6.1,57.6,10.1),vec3f(15.4,72.5,5.7),vec3f(-58.8,12.5,9.5),vec3f(-72.3,-7.6,5.4),vec3f(-33.2,68.1,3.5),vec3f(-32.9,-57.0,12.2),vec3f(21.6,17.4,3.6),vec3f(-19.6,-19.7,3.6));
 fn mist(p:vec3f)->f32{let h=sat((F.uBank.x-p.y)/max(F.uBank.x-F.uBank.y,.1));let t=F.uTime;let q=p/F.uBank.w;let n=cloud3(q*.31+vec3f(t*.004,-t*.006,t*.009)).r*.62+cloud3(q*.93+vec3f(-t*.006,-t*.021,t*.016)+.4).g*.38;var d=h*h*(.05+2.1*smoothstep(.50,.72,n+h*.03));
  for(var i=0;i<8;i++){let f=FOOT[i];let l=length(p.xz-f.xy)/f.z;if(l<2.2){let a=(p.y+46.)/(f.z*1.5);d+=2.6*exp(-l*l*2.2-a*a)*(.35+1.3*smoothstep(.36,.66,n));}}return d*F.uBank.z;}
 @compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let px=vec2i(id.xy);if(any(vec2f(px)>=F.uAirR)){return;}let uv=(vec2f(px)+.5)/F.uAirR;let d=textureLoad(tD,vec2i(uv*F.uRes),0);textureStore(oZ,px,vec4f(select(linZ(d),1e4,d>=1.),0.,0.,0.));

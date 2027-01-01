@@ -3,12 +3,12 @@
 import * as THREE from 'three';import {Heap,RAD,TAU,polar} from './town-shapes.js';import {n3,fbm} from '../js/noise.js';import {BED} from './town-bridge.js';
 const RIMS=[97,97.4,95,94,97,99,97.1,95,93,96,99,97,94.9,96,97.1,96,93.9,97,96,93,95,97.1,96,98,96,93,92,94.9,98,96];// every twelve degrees, from north over east
 // b: bearing, w: how wide, top: where it comes over the rock, out: how far the rock steps forward there
-export const FALLS=[{b:183,w:7.5,top:-9,out:15},{b:150,w:4.2,top:-5,out:7},{b:258,w:7,top:-8,out:16},{b:289,w:4,top:-5,out:6},{b:212,w:2.6,top:-5,out:4},{b:324,w:9,top:-5,out:9}];
-/* THE OVERFLOW of the town's cistern: out of a stone mouth in the side of two arms, in the two gaps beside the lift, and down through the open air into the river. arm: bearing, side, t: metres out, half: from the middle of the arm to its wall */
-export const SPOUTS=[{b:167,side:-1,t:17.5,half:6.3,w:2.5},{b:268,side:1,t:17.5,half:6.3,w:2.5}];
+export const FALLS=[{b:186,w:7.5,top:-9,out:15},{b:168,w:4.2,top:-5,out:7},{b:258,w:7,top:-8,out:16},{b:276,w:4,top:-5,out:6},{b:206,w:2.6,top:-5,out:4},{b:330,w:9,top:-5,out:9}];
+/* THE OVERFLOW of the town's cistern: out of a stone mouth in the side of two arms, where the square lets one look down beside the first houses, and down through the open air into the river. arm: bearing, side, t: metres out, half: from the middle of the arm to its wall */
+export const SPOUTS=[{b:150,side:-1,t:25.9,half:6.7,w:2.3},{b:294,side:1,t:25.9,half:6.7,w:2.3}];
 export const spout=(q,out=0,s=0)=>{const dx=Math.sin(q.b*RAD),dz=-Math.cos(q.b*RAD),o=(q.half+out)*q.side;return[dx*(q.t+s)-dz*o,dz*(q.t+s)+dx*o]};
-// islands of rock in the river, green on top: bearing, metres from the middle, how big, how much higher than wide. The four crags stand where he looks down through the two gaps
-export const ISLES=[[138,35,6.5,2.3],[112,37,7,1.8],[304,35,6.5,2.2],[328,38,7,1.9],[181,62,6],[172,38,3.6],[196,50,4.5],[152,46,4],[203,70,6.5],[160,66,5],[262,55,5.5],[250,40,4],[276,44,3.8],[243,63,6],[270,72,6],[290,56,4.5],[222,48,4.5],[214,30,3.4],[135,58,5.5],[310,60,5],[20,58,5],[50,50,5],[95,60,5]].map(([b,r,s,h=1])=>[...polar(r,b),s,h]),MANY=ISLES.length;
+// islands of rock in the river, green on top: bearing, metres from the middle, how big, how much higher than wide. The four crags stand where he looks down past the square
+export const ISLES=[[236,57,7,2.1],[208,57,7,2.1],[258,38,6.5,1.8],[186,38,6.5,1.8],[181,62,6],[172,38,3.6],[196,50,4.5],[152,46,4],[203,70,6.5],[160,66,5],[262,55,5.5],[250,40,4],[276,44,3.8],[243,63,6],[270,72,6],[290,56,4.5],[222,48,4.5],[214,30,3.4],[135,58,5.5],[310,60,5],[20,58,5],[50,50,5],[95,60,5]].map(([b,r,s,h=1])=>[...polar(r,b),s,h]),MANY=ISLES.length;
 const sm=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)},off=(a,b)=>((a-b+540)%360)-180;
 const rim=b=>{const q=((b%360)+360)%360/12,i=Math.floor(q),f=q-i,s=f*f*(3-2*f);return RIMS[i%30]*(1-s)+RIMS[(i+1)%30]*s};
 // how far from the middle the rock stands, at a bearing and a height

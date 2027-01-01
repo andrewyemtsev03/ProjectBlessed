@@ -11,5 +11,5 @@ export const PIECES={
  winder:{...metal,want:30000,to:up(13.4,-.224)},
  // the post with the ball at x -1.5, the wall runs to x +1.5
  parapet:{size:2048,err:.0030,want:5200,tint:[1,1,1],to:(x,y,z)=>[-z*3.06,(y+.224)*3.45,x*3.06]},
- 'house-timber':{...house,to:up(11.3,-.491)},'house-stone':{...house,to:up(10.4,-.490)},'house-gallery':{...house,to:up(12.2,-.490)},'house-low':{...house,want:24000,err:.0045,to:up(6.3,-.367)},
+ 'house-timber':{...house,to:up(11.3,-.491)},'house-stone':{...house,to:up(10.4,-.490)},'house-gallery':{...house,to:up(12.2,-.490)},'house-guild':{...house,want:42000,to:up(12.24,-.243)},'house-low':{...house,want:24000,err:.0045,to:up(6.3,-.367)},
  'stall-fruit':{size:2048,err:.0050,want:26000,tint:[1,1,1],to:up(3.7,-.399)},'stall-copper':{size:2048,err:.0050,want:26000,tint:[1,1,1],to:up(3.6,-.462)}};
