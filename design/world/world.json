@@ -10,7 +10,7 @@
    "id": "small",
    "name": "Compact",
    "radius": 600,
-   "verdict": "The quickest to finish, but every band is only about 125 m deep: the Lost Shore is longer than a band is wide, and the lands crowd each other.",
+   "verdict": "The quickest to finish, but every band is only about 125 m deep: the Lost Shore is longer than a band is wide, the lands crowd each other, and only a narrow channel is left before the island.",
    "numbers": {"area_km2": 1.13, "sprint_to_rim_s": 80, "run_to_rim_s": 130, "shore_sized_to_fill": 154}
   },
   {
@@ -35,6 +35,16 @@
   {"level": 4, "name": "Dangerous", "to": 790, "color": "#c0592f"},
   {"level": 5, "name": "Deadly", "to": 1000, "color": "#962b2b"}
  ],
+ "levels": {"note": "level 0 is the open ground and may be left out. -1 is underground, -2 would lie deeper still. Zones on different levels may lie over each other."},
+ "islands": [
+  {
+   "id": "lost_island",
+   "name": "The island of the Lost Shore",
+   "zone": "shore",
+   "note": "Ground that lies apart in the sea. The shape is counted from the middle of its zone, in true metres, and keeps its size at every world size. The south side follows the built water line; the rest gives the jungle, the lair, the glade and the cave their body.",
+   "shape": [[-112, -6], [-97, 5], [-84, 12], [-68, 10], [-50, 14], [-40, 15], [-22, 11], [-4, 7], [14, 8], [29, 11], [48, 10], [61, 9], [77, 15], [90, 8.5], [99, 10], [103, 16], [105, 24], [108, 36], [116, 45], [128, 38], [134, 18], [130, -12], [118, -45], [92, -74], [50, -92], [0, -98], [-48, -92], [-90, -72], [-119, -42], [-124, -18]]
+  }
+ ],
  "town": {
   "name": "The Town",
   "radius": 60,
@@ -54,10 +64,10 @@
    {"id": "ice", "name": "The ice wall", "kind": "glacier", "from": 316, "to": 40, "line": "Sheer blue glacier front, higher than any roof, with open crevasses at its foot.", "stops": "A wall he can see from a kilometre away. Nothing to climb."},
    {"id": "scarp", "name": "The Scarp", "kind": "cliff", "from": 40, "to": 104, "line": "The whole plain has broken off. Clouds below.", "stops": "An open edge that crumbles and shows itself in time. He may walk off it; that is his one life."},
    {"id": "stormwall", "name": "The Sand Wall", "kind": "dunes", "from": 104, "to": 168, "line": "Dunes as high as mountains, and the standing storm behind them.", "stops": "The steep side slides back under his feet: the same turning dunes the Sundial already has."},
-   {"id": "surf", "name": "The Bright Sea", "kind": "sea", "from": 168, "to": 247, "line": "Turquoise shallows, a reef, then dark deep water.", "stops": "It gets too deep to wade, as on the Lost Shore today; the current sets him back on the sand."},
+   {"id": "surf", "name": "The Bright Sea", "kind": "sea", "from": 168, "to": 247, "line": "Turquoise shallows, a reef, then dark deep water.", "stops": "It gets too deep to wade, as on the Lost Shore today; the current sets him back on the sand. The channel to the island is just as deep."},
    {"id": "stormsea", "name": "The Storm Sea", "kind": "stormsea", "from": 247, "to": 316, "line": "Black water, breakers on rock, harbour walls.", "stops": "Waves and cliffs. Whoever steps into the surf is thrown back ashore."}
   ],
-  "shape": [[0, -978], [137, -975], [268, -934], [400, -899], [511, -818], [629, -749], [715, -644], [807, -545], [868, -423], [932, -303], [953, -168], [975, -34], [956, 84], [951, 202], [926, 337], [858, 456], [798, 580], [712, 688], [606, 775], [488, 845], [361, 895], [246, 918], [148, 936], [49, 937], [-64, 913], [-151, 855], [-205, 806], [-290, 808], [-372, 811], [-455, 808], [-535, 806], [-600, 770], [-668, 712], [-735, 655], [-800, 565], [-862, 470], [-905, 385], [-935, 290], [-955, 190], [-935, 90], [-880, 35], [-822, 10], [-815, -35], [-872, -68], [-935, -130], [-950, -230], [-925, -325], [-872, -420], [-815, -520], [-740, -625], [-655, -722], [-560, -800], [-455, -862], [-345, -905], [-235, -950], [-115, -972]]
+  "shape": [[0, -978], [137, -975], [268, -934], [400, -899], [511, -818], [629, -749], [715, -644], [807, -545], [868, -423], [932, -303], [953, -168], [975, -34], [956, 84], [951, 202], [926, 337], [858, 456], [798, 580], [712, 688], [606, 775], [488, 845], [361, 895], [246, 918], [148, 936], [49, 937], [-45, 915], [-88, 850], [-118, 770], [-150, 690], [-205, 620], [-285, 566], [-390, 518], [-480, 490], [-555, 478], [-620, 490], [-690, 530], [-750, 552], [-808, 540], [-862, 470], [-905, 385], [-935, 290], [-955, 190], [-935, 90], [-880, 35], [-822, 10], [-815, -35], [-872, -68], [-935, -130], [-950, -230], [-925, -325], [-872, -420], [-815, -520], [-740, -625], [-655, -722], [-560, -800], [-455, -862], [-345, -905], [-235, -950], [-115, -972]]
  },
  "lands": [
   {
@@ -119,12 +129,12 @@
    "id": "jungle",
    "name": "The First Green",
    "color": "#4f7d4c",
-   "mood": "Bright, wet and full of life: fern valleys older than people, running down to a turquoise sea.",
+   "mood": "Bright, wet and full of life: fern valleys older than people, running down to a turquoise sea with an island in it.",
    "weather": "warm sun after rain, mist in the valleys",
    "time": "morning inland, clear midday on the coast",
-   "ground": "falls in steps from the fields to the beach",
+   "ground": "falls in steps from the fields to the coast; the Lost Shore lies across the water",
    "shape": [[-216, 92], [-196, 165], [-136, 236], [-45, 258], [42, 236], [109, 406], [108, 611], [70, 797], [161, 1149], [-214, 1211], [-615, 1065], [-942, 791], [-1068, 453], [-752, 274], [-548, 244], [-380, 124]],
-   "label": [-341, 506]
+   "label": [-470, 397]
   },
   {
    "id": "rain",
@@ -612,7 +622,7 @@
    "at": [-211, 453],
    "danger": 3,
    "look": "A paved temple road between stone dinosaurs, split open by roots.",
-   "why": "It leads to the gate on the Lost Shore.",
+   "why": "It leads to the Carvers' Deep, the only way to the island.",
    "lives": [
     {"kind": "pack", "name": "Canopy gliders", "status": "needed", "note": "feathered dinosaurs that drop from the crowns and climb back up", "count": 5},
     {"kind": "chest", "name": "a chest", "status": "needed", "note": "small chest, as on the shore", "count": 1}
@@ -639,10 +649,10 @@
    "name": "Horned Meadow",
    "status": "proposed",
    "land": "jungle",
-   "at": [-72, 686],
+   "at": [-30, 689],
    "danger": 4,
    "look": "A wide sunlit clearing trodden flat by a herd, seed drifting in the air.",
-   "why": "The living model of the statue on the shore.",
+   "why": "The living model of the statue on the island.",
    "lives": [
     {"kind": "lone", "name": "The Horned Elder", "status": "needed", "note": "a great three-horned dinosaur; leaves him alone until he comes close"},
     {"kind": "chest", "name": "a chest", "status": "needed", "note": "small chest, as on the shore", "count": 1}
@@ -670,7 +680,7 @@
    "status": "built",
    "place": "shore",
    "land": "jungle",
-   "at": [-372, 800],
+   "at": [-440, 745],
    "danger": 5,
    "look": "Pale sand, clear turquoise surf, a wall of jungle and a dinosaur temple: 210 m end to end.",
    "why": "Packs to run through, two Club-tails, and the Tyrant at the end.",
@@ -685,9 +695,44 @@
    "picture": {"file": "pictures/shore.jpg", "source": "design/approved/place-lost-shore.png"},
    "walkable_m2": 7576,
    "measured": "land.bin (where one may stand)",
-   "note": "Packs are easy, the great beasts deadly: so it lies at the rim. The sea is to the south exactly as it is built, so nothing has to be turned. Nesting ground, headland, cave and fern glade are still bare.",
+   "note": "An island at true size, its sea to the south exactly as it is built, so nothing has to be turned or relit. Band 5: the Tyrant and two Club-tails are deadly and the way back is long; the packs stay easy. He now arrives by the sea cave in the east, not by the cove in the west, so he meets the headland and the hardest stalker pack first. Nesting ground, headland, cave and fern glade are still bare. North of the beach the island needs 45 to 50 m more jungle.",
    "shape": [[-27, -51], [-20, -49], [-15.3, -41.8], [-19, -41], [-17.8, -38], [-14.5, -40], [-14.3, -30.8], [-10.3, -19.8], [-10, -8.3], [-7.3, -9.3], [-4.5, -14], [-0.3, -13.8], [2, -9], [4.5, -8.5], [10.3, -10], [18.3, -8.3], [24.8, -11], [25.5, -36.8], [29, -42.8], [37, -40], [37.3, -34.3], [44, -25.5], [48.3, -28.8], [55, -30], [55.5, -33.3], [59, -32], [67.8, -20.8], [69, -17], [68, -11.5], [71, -11], [77.8, -15], [82, -14], [85, -10], [87, -0.5], [90, 3], [93, 2.3], [94, -5.8], [97.3, -10], [102, -8.5], [101, -1.5], [97.5, 2.8], [100.8, 5.3], [102.8, 10], [104, 18.5], [95, 14.8], [85.8, 17.5], [83.3, 15.8], [77, 17], [71.5, 15.3], [60, 15.3], [51.5, 17], [54, 20], [54, 23.5], [51.8, 26], [47.5, 26], [43, 22.5], [35, 16], [19.8, 17.3], [2, 13.5], [-8.5, 15], [-32.5, 23], [-44.3, 23], [-66.3, 19.3], [-81, 19.8], [-94, 15], [-103.8, 6], [-106, 2.3], [-96.3, -1.3], [-86.5, -11], [-79.5, -13.8], [-72, -12.5], [-60.3, -13.8], [-62, -21.5], [-69.5, -26], [-72, -30], [-71, -36], [-68, -38], [-63, -38.5], [-59, -35.5], [-58, -32], [-60, -25.3], [-55.8, -15], [-41.8, -13.3], [-32.5, -15.3], [-41, -23.8], [-43, -28.5], [-43, -32], [-41, -33.5], [-43, -34.3], [-38.3, -44.5], [-27.3, -47], [-25, -46], [-25.5, -48.8], [-34, -47.5]],
    "wades": true
+  },
+  {
+   "id": "cove",
+   "name": "Raftmakers' Cove",
+   "status": "proposed",
+   "land": "jungle",
+   "at": [-390, 456],
+   "danger": 4,
+   "look": "A small cove under low cliffs, full of half-built rafts and broken hulls, with the green island in plain sight across the water.",
+   "why": "The first look at the Lost Shore, and the proof that nobody gets there by sea.",
+   "lives": [
+    {"kind": "pack", "name": "Hull crabs", "status": "needed", "note": "cart-wheel-sized shore crabs that wear broken planks and close in sideways", "count": 6},
+    {"kind": "chest", "name": "a chest", "status": "needed", "note": "small chest, as on the shore", "count": 1}
+   ],
+   "shape": [[-60, -28], [-18, -42], [28, -38], [62, -16], [58, 18], [20, 36], [-26, 40], [-62, 20]]
+  },
+  {
+   "id": "deep",
+   "name": "The Carvers' Deep",
+   "status": "proposed",
+   "level": -1,
+   "land": "jungle",
+   "at": [-222, 664],
+   "danger": 4,
+   "look": "Galleries under the sea bed, cut by the people who carved the dinosaur gate: green light through cracks in the roof, water to the ankle, beasts of stone along the walls.",
+   "why": "The only way to the Lost Shore. He goes down in the jungle and comes up in the sea cave.",
+   "lives": [
+    {"kind": "pack", "name": "Blind runners", "status": "needed", "note": "pale, eyeless runners that hunt by the sound of his steps; standing still loses them", "count": 6},
+    {"kind": "pack", "name": "Surf stalkers", "count": 3, "status": "exists", "reuse": true, "note": "in the flooded hall"},
+    {"kind": "lone", "name": "The Drowned Carver", "status": "needed", "note": "the last of the carvers, half grown into coral, still working with a stone maul"},
+    {"kind": "chest", "name": "two chests", "status": "needed", "note": "small chest, as on the shore", "count": 2}
+   ],
+   "passage": {"entrance": "A carved stair at the end of the Carved Road, open to the sky", "leaves_by": "The back of the sea cave on the Lost Shore (anchors.json: cave)", "length_m": 466, "minutes_with_fights": "8 to 10", "note": "Walked without a door or loading. The points are the whole way, entrance to exit. The minutes with fights are reckoned, not measured: two packs 2, the Carver 3 to 4, walking and looking 3 to 4.", "points": [[-150, 570], [-182, 588], [-152, 612], [-172, 640], [-206, 634], [-238, 622], [-262, 650], [-226, 668], [-200, 694], [-232, 708], [-262, 690], {"zone": "shore", "at": [99.2, -7]}]},
+   "note": "The dungeon lies under the channel. The sea cave is built as a closed cave today: its back has to be opened, and the small chest there has to move aside.",
+   "shape": [[-48, -30], [-14, -46], [26, -40], [46, -12], [40, 24], [12, 44], [-28, 40], [-50, 10]]
   },
   {
    "id": "reef",
@@ -898,7 +943,7 @@
    "id": "shore",
    "name": "The Carved Road",
    "gate": "shore",
-   "points": [[-28, 53], [-63, 147], [-86, 235], [-83, 335], [-164, 387], [-211, 453], [-267, 548], [-338, 636], {"zone": "shore", "at": [2, -52]}]
+   "points": [[-28, 53], [-63, 147], [-86, 235], [-83, 335], [-164, 387], [-211, 453], [-177, 515], [-150, 570]]
   },
   {
    "id": "west",
@@ -946,7 +991,12 @@
   {
    "id": "t_horned",
    "name": "",
-   "points": [[-211, 453], [-165, 577], [-72, 686]]
+   "points": [[-211, 453], [-150, 524], [-85, 604], [-30, 689]]
+  },
+  {
+   "id": "t_cove",
+   "name": "",
+   "points": [[-418, 293], [-392, 379], [-390, 456]]
   },
   {
    "id": "t_market",
@@ -965,8 +1015,8 @@
    "name": "The Meltwater",
    "kind": "river",
    "width": 12,
-   "note": "From Glass Tarn past the town to the real river mouth of the Lost Shore, where the fall is already built.",
-   "points": [[302, -620], [295, -511], [218, -428], [185, -320], [110, -247], [-4, -215], [-70, -193], [-127, -152], [-160, -58], [-158, 22], [-143, 73], [-128, 104], [-160, 172], [-248, 240], [-288, 320], [-325, 431], [-339, 543], [-339, 612], {"zone": "shore", "at": [33, -43]}, {"zone": "shore", "at": [30, -20]}, {"zone": "shore", "at": [34, 10]}]
+   "note": "From Glass Tarn past the town to the south-west coast, within sight of the island.",
+   "points": [[302, -620], [295, -511], [218, -428], [185, -320], [110, -247], [-4, -215], [-70, -193], [-127, -152], [-160, -58], [-158, 22], [-143, 73], [-128, 104], [-160, 172], [-248, 240], [-288, 320], [-287, 440], [-284, 510], [-286, 567]]
   },
   {
    "id": "weirwater",
@@ -983,6 +1033,14 @@
    "width": 14,
    "note": "No water for a hundred years. It ends in the Salt Mirror.",
    "points": [[380, 124], [391, 166], [348, 217], [291, 281], [212, 303], [162, 305], [130, 378], [138, 481], [209, 573], [313, 643]]
+  },
+  {
+   "id": "falls",
+   "name": "The Island Stream",
+   "kind": "river",
+   "width": 7,
+   "note": "Short and steep: it ends in the real fall and river mouth of the Lost Shore.",
+   "points": [{"zone": "shore", "at": [46, -70]}, {"zone": "shore", "at": [36, -58]}, {"zone": "shore", "at": [33, -43]}, {"zone": "shore", "at": [30, -20]}, {"zone": "shore", "at": [34, 10]}]
   }
  ]
 }
