@@ -1,4 +1,4 @@
-//#use common moon-tap thru wild-waves wild-sky
+//#use common moon-tap thru wild-waves wild-sky wild-far
 // THE WATER OF THE OPEN COUNTRY (gpu/wild/sea.js), laid over the lit picture: clear over sand, the bottom through it, bent and with the net of light the small waves throw on it; turquoise where it is waist deep, blue beyond; low waves that come in, break into foam and run up the beach as a thin sheet, and the dark shining sand they leave. Rivers and lakes are the same water, only that no waves come there.
 // It began as the sea of the Lost Shore (shore-sea.wgsl) and is this page's own since: the two are changed each by itself, and nothing here is read out of that one. So with wild-sky, wild-waves and wild-wake, -wake-at, -stir, -lean
 // Beside the picture it tells how far foam and running water have moved since the last frame, for the pass that smooths the picture (taa.wgsl): without that their edges would stay jagged
@@ -14,7 +14,7 @@ struct Sea{r:vec4f,t:vec4f,h:vec4f,w:vec4f}// the near picture: corner, 1 / size
 @bind var tWho:texture_2d<f32>;// a: above 2.5 somebody is seen there and not the place (material.js)
 @bind var<storage,read_write> T:array<atomic<u32>>;// told back to the small waves: in this cell of theirs something breaks the surface
 @bindU var tWas:texture_2d<f32>;// how far everything was in the last frame, at half size (pipeline.js: aoZ)
-@bind var tWide:texture_2d<f32>;// far round him: only how high rivers and lakes stand
+@bind var tWide:texture_2d<f32>;// far round him: how high rivers and lakes stand | metres inland from the nearest shore | how high the ground lies (wild-far.wgsl)
 fn rim(p:vec2f)->f32{let u=abs((p-A.r.xy+.1)*A.r.zw-.5);return max(u.x,u.y);}
 fn levels(p:vec2f)->f32{let u=(p-A.w.xy)*A.w.z;if(any(u<vec2f(0.))||any(u>=vec2f(1.))){return 0.;}return max(textureSampleLevel(tWide,sCla,u,0.).r,0.);}
 // beyond the near picture there is water wherever something lies under its level, and no wave comes
@@ -76,7 +76,7 @@ struct Out{@location(0) c:vec4f,/* on the screen, since the last frame; w: it co
   c=mix(c,w,hold);}
  // foam lies on top of all, in the sun and in the shade; its rim is thin, its middle a little domed
  if(foam>.004&&(ground||deep>0.)){let tap=moonTap(Q+vec3f(0.,.05,0.));let white=vec3f(.70,.72,.725)*(sun*mix(.10,1.,tap)*clamp(1.-rise*1.5,.45,1.25)+air*.62)*mix(.86,1.,dome);c=mix(c,white,foam*mix(.42,.95,dome));}
- if(off>0.){c=offing(c,Q,off);}else if(hold>0.&&!him){c=mix(c,offshore(c,Q,distance(Q,F.uCam)),hold*smoothstep(.4,3.2,deep)*select(1.,.45,river));}
+ if(off>0.){c=offing(c,Q,off,wide);}else if(hold>0.&&!him){let k=smoothstep(.40,.485,rim(Q.xz))*select(1.,0.,river);c=mix(c,offshore(c,Q,distance(Q,F.uCam),wide,k),hold*max(smoothstep(.4,3.2,deep),k)*select(1.,.45,river));}
  // what it tells the pass that smooths the picture (taa.wgsl), for the water only: whoever stands out of it keeps his own motion, and so does a body under it where no foam lies over him
  var went=vec4f(0.);
  if(ground||deep>0.){let still=uvOf(F.uVPn*vec4f(P,1.))-uvOf(F.uPVPn*vec4f(P,1.));
