@@ -2,7 +2,7 @@
 
 Every generation costs credits; each was submitted once. All `image_to_model`, family hd, `v3.5-20261108`, geometry detailed, PBR, delight on. Texture extreme (8K) for 1 to 5 and from 8 on, detailed (4K) for 6, 7 and 18. The pictures are in `art/` (sent as PNG, kept as WebP), painted with `make_image` after `design/approved/place-lost-shore.png`.
 
-**Count, 1 January 2027: 22 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Ten more may be used for landmarks of what is not dressed yet; of these none is used.
+**Count, 1 January 2027: 29 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Ten more may be used for the headland, the nests, the cave and the glade; of these seven are used, four on the headland (23 to 26) and three in the cave (27 to 29), and three are left. The nests needed none: the empty shells are cut by hand out of the egg (`props/shell.mjs`).
 
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|
@@ -28,6 +28,13 @@ Every generation costs credits; each was submitted once. All `image_to_model`, f
 | 20 | the Tyrant's last kill, a crested plant eater | kill.webp | 01a2ceca-4838-7ba0-8e4c-3f7a5e439cd2 | 01a2cecb-d011-708f-b392-09a57d6c5461 | beach-kill-v1 |
 | 21 | the dead tree it scores with its claws | scored.webp | 01a2ceca-613e-7e99-a287-b0d3d834ce90 | 01a2cecc-f2b7-7b6c-86ae-cb75cefb559f | beach-scored-tree-v1 |
 | 22 | six loose bones, one sculpt | bones.webp | 01a2ceca-7550-7b8e-a5c3-6fc409177930 | 01a2cecc-0b77-76fd-a88a-b6e15a7da7ed | beach-loose-bones-v1 |
+| 23 | the headland's flat top, cracked into slabs, with its steps | table.webp | 01a2d1ae-836c-7802-9eef-c9d8337bfd5f | 01a2d1b0-f2e7-7183-9ac1-265788ad01dd | beach-table-v1 |
+| 24 | the stack with the flyers' nests | rook.webp | 01a2d1ae-89ca-735e-9584-6d0a9b5a75f8 | 01a2d1b3-fe71-79b1-a884-fac02ca22657 | beach-rook-v1 |
+| 25 | the rock with the tide pools | pools.webp | 01a2d1ae-8ee5-7c59-aa05-da10e97249a6 | 01a2d1b1-3cdf-7870-bfe0-350b5da85513 | beach-pools-v1 |
+| 26 | a broken slab, heaved up | slab.webp | 01a2d1c5-9afe-7ed6-940e-323927d775cf | 01a2d1c8-1b06-748e-8718-bf8dcbb643bc | beach-slab-v1 |
+| 27 | the hewn gateway at the back of the sea cave | gateway.webp | 01a2d21e-2546-7afc-a075-ead375c13a6d | 01a2d221-4555-7428-884a-578899cbc03f | beach-gateway-v1 |
+| 28 | a wall of the sea cave, hollowed by the waves, with dripstone | hollow.webp | 01a2d21e-2c50-7c92-9140-e26239ad31a3 | 01a2d221-3d03-7188-81b3-31376ffb02c6 | beach-hollow-v1 |
+| 29 | the rockfall that closes the passage | rockfall.webp | 01a2d21e-31b7-79b0-815b-a5f12e9521ee | 01a2d221-2c0b-759d-80e7-968983d8265f | beach-rockfall-v1 |
 
 No. 14 is called `wrack` in the game: `js/assets.js` takes whatever begins with "drift" for a drift of snow.
 

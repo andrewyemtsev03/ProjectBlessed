@@ -13,7 +13,7 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | brick/run | fs_558812 |
 | brick/sprint | fs_558812, jv_clothes1, jv_clothes2 |
 | brick/walk | fs_558812 |
-| deepsnow/run | fs_773740 |
+| deepsnow/run | fs_554326 |
 | deepsnow/sprint | fs_773740 |
 | deepsnow/walk | jv_rl1035 |
 | earth/run | fs_264474 |
@@ -62,6 +62,7 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | fs_264474 | [Footsteps Dirt 02](https://freesound.org/s/264474/) | aglinder |
 | fs_452004 | [footsteps heavy rubber boots semipacked some crusty snow run fast speed.flac](https://freesound.org/s/452004/) | kyles |
 | fs_547276 | [Running man on pavement](https://freesound.org/s/547276/) | AlfredHitch |
+| fs_554326 | [Snow Footsteps](https://freesound.org/s/554326/) | unfa |
 | fs_555868 | [Footsteps_Mountain_Boots_Tile_Mono.wav](https://freesound.org/s/555868/) | Nox_Sound |
 | fs_558812 | [Footsteps_Mountain_Boots_Rock_Sequence_Mono.wav](https://freesound.org/s/558812/) | Nox_Sound |
 | fs_565713 | [Footsteps Running On Wooden Floor Fast Pace.wav](https://freesound.org/s/565713/) | ralph.whitehead |
