@@ -53,3 +53,18 @@ A Hauler's body with other gear, made in code: `js/roam-ropeman.js` (how they fi
 To look: `DOES=ropeman-clips node $H/sketch.mjs $RM out.jpg "sling_wind"` without a browser; `node $T/look.mjs ropemen|watch` and `node $T/look-hook.mjs` in the running game.
 
 In a place: `kind:'ropeman'`, `size:3`. They keep 7 to 10 m from him, so 12 m of open, fairly even ground all round the middle; steps over 0.55 m end the lane of a hook. Haulers whose ground is nearer than 14 m wake with them, and they fight as one (`?enemy=watch`).
+
+## The Quarry King, and every ape after him
+
+`js/quarryking-rules.js` (his fight, with THE OWNER'S NUMBERS on top), `fight-quarryking.js` (how it meets the fight: marks, dust, floor), `quarryking.js` (ape, rope, block and slab together), `ape-pose.js` (how an ape moves; no King in it), `quarryking-clips.js` (his moves as tables), `king-rope.js` (rope and block), `quarryking-snd.js`, `roam-quarryking.js` (lone great beast), `gpu/king-ground.js` (ploughed line, craters, holes), `place-sundial-king.js` (his court, for the trial only). `Q` is `tools/vista/world-foes/king`, `A` a work folder.
+
+1. `HERO_MODULES=... node $S/1_shape.mjs raw.glb $A h4.6 +x` *, `node $Q/2_mid.mjs $A`, `python $Q/4_weights.py $A` (bones and points: `rig.py`; it also cuts the lips apart)
+2. `AXIS=1 node $S/5_near.mjs $A 62000 '[[3.35,4.6,1.7],[0.45,1.18,1.35]]'`, `python $Q/6_unwrap.py $A` (not the unwrap of `6_bake.py`: it never ends on the fur), then `python $S/6_bake.py $A bake color|normal|rm|ao 2048 .12`, all four at once
+3. `python $Q/7_paint.py $A`, `python $Q/8_dump.py $A` (mouth and teeth), `FOE_DIR=world/foes node $S/9_pack.mjs $A 20000` *
+4. Block `block.py` (far 1400), rope `rope.py` (2600), slab `slab.mjs` * (500), each packed the same way
+
+To look: `WIDE=5.4 node $Q/sketch.mjs $A out.jpg "walk@2.5%90" round` without a browser; `node $Q/look.mjs sit,drag,run,round,down,fists,look,two,slab,three,dazed,die,rules` in the running game.
+
+**The Bough apes on his bones.** A new body goes through steps 1 to 3 with its own height; `rig.py` holds the joints as shares of the King's 4.6 m, so scale them, and keep the bone names. In the game: `new Pose(bones,probe(bend,names),seed,CLIPS,scale)`, scale = height upright / 4.6 (1.6 m: .35), with a table of their own like `quarryking-clips.js`; gait, knuckles on the ground, looking and flinching come with it. Nothing in `ape-pose.js` knows the rope: leave out `orbit`, `pull` and `turns`.
+
+In a place: `kind:'quarryking'` at a `lone` spot. He needs a flat floor of slabs 26 m across, free within 11 m of its middle; two standing stones over 2 m thick at the edge, seen from the middle, as solids (there he is dazed); nothing hanging lower than 8 m. Leash 26 m.
