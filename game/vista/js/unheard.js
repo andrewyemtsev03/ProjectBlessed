@@ -3,7 +3,6 @@
 export const HELD=new Set([
  'steps-stone',     // his steps, each ground by itself: snd/steps/<ground>/ in the place of step_stone .. (sound.js: STRIDES)
  'steps-boards',
- 'guns',            // fight/weapon/mawshot, sevshot, gunpress in the place of the one 'pistol' both guns had (fight-snd.js: GUN), and mawbreak, mawfeed, pistolset
  'mjolnir-blows',   // the plain blow by what it meets (mjolnir/mjolnir-flesh .. bone), and the bare iron made anew (mjolnir-hit)
  'hanged-hand',     // fight/relic/hand*
  'door-warnings',   // fight/door/dr_warn_pull, clap, brace
@@ -16,7 +15,7 @@ export const HELD=new Set([
 if(/[?&]unheard=1\b/.test(globalThis.location?.search||''))HELD.clear();
 export const held=n=>HELD.has(n);
 // a file's way from snd/ on, or the way to the one that was there before
-const WAS={'mjolnir-blows':/^mjolnir\/mjolnir-hit\d/,'flyer-screams':/^fight\/shore\/flyer-scream\d/,'guns':/^fight\/weapon\/(mawbreak|mawfeed|pistolset)\d/};
+const WAS={'mjolnir-blows':/^mjolnir\/mjolnir-hit\d/,'flyer-screams':/^fight\/shore\/flyer-scream\d/};
 export function heard(way){for(const n in WAS)if(HELD.has(n)&&WAS[n].test(way))return way.replace(/([^/]+)$/,'heard/$1');return way}
 // the same for a sounds.json: the groups of a set that is held get the files they had ([]: there was no such group)
 const two=n=>[0,1].map(i=>`heard/dr_warn_${n}${i}.mp3`),GROUPS={
