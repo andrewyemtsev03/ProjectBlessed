@@ -2,13 +2,13 @@
 // Everything is even: five arms 72 degrees apart, all alike, a square that is round all the way, every row of houses on the same footprints.
 import * as THREE from 'three';import {Heap,turned,polar,dir,RAD,TAU} from './town-shapes.js';
 export const ARMS=[{id:'north',b:6,half:6.6,tall:-1},{id:'east',b:78,half:6.6,tall:1},{id:'south',b:150,half:6.6,tall:1},{id:'shore',b:222,half:6.6,tall:0},{id:'west',b:294,half:6.6,tall:-1}];// tall: the side (looking out) whose houses stand on the paving and show their fronts: 1 right, -1 left, 0 both. On the other, the eye's side, they hang lower
-export const PIER=17,RIM=22.4,FAR=97,COLLAR=7.56,WALK=36.8;
+export const PIER=17,RIM=22.4,FAR=97,COLLAR=7.56,WALK=36.8,GATE=100,END=118,WELL=60;
 // the houses: two to a piece, from and to, metres from the middle. The same on both sides of every arm; between the pieces there is a parapet and the drop. CLEAR: the middle of an arm to a front
 export const ROWS=[[29,41],[43,55],[64,76],[78,90]],CLEAR=6.0,HALL=6.0;
 export const BED=-46,PIERS=[[42.5,51.5],[70.5,79.5]],SPANS=[[16,42.5],[51.5,70.5],[79.5,100]];
 const sm=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
 // how high the paving of an arm lies, t metres from the middle: four metres down to the rim
-export const fall=t=>{const k=Math.max(0,t-25)/72;return -4*k*sm(-.15,.25,k)};
+export const fall=t=>{const k=Math.min(1,Math.max(0,t-25)/72);return -4*k*sm(-.15,.25,k)};
 // a point t metres out along an arm and s metres to its right
 export const on=(a,t,s=0,y=0)=>{const [dx,dz]=dir(a.b);return[dx*t-dz*s,y+fall(t),dz*t+dx*s]};
 const arch=t=>{for(const [a,b] of SPANS)if(t>a&&t<b){const m=(a+b)/2,h=(b-a)/2,rise=h>12?12.5:9;return fall(t)-3.9-rise*(1-Math.sqrt(Math.max(0,1-((t-m)/h)**2)))}return null};
@@ -25,7 +25,10 @@ export function bridge({mats}){const root=new THREE.Group(),E=edges(),add=(H,m,n
  const slab=(H,r0,r1,y=0,rows=3)=>{const rm=(r0+r1)/2,rep=Math.max(1,Math.round(TAU*rm/3));for(const [f,g,n] of field(r0,r1))H.net(n,rows,(i,j)=>{const r=r0+(r1-r0)*j/rows,b=f(r)+(g(r)-f(r))*i/n,[x,z]=polar(r,b);return[x,y,z,b/360*rep*3,(r-r0)/(r1-r0)*Math.max(1,Math.round((r1-r0)/.6))*.6]},{to:()=>[0,1,0]})};
  const edge=(r,w=.34)=>slab(course,r,r+w,.0,1),gutter=(r,w=.30)=>{/* a shallow channel with iron gratings here and there */for(const [f,g,n] of field(r,r+w))drain.net(n,4,(i,j)=>{const q=r+w*j/4,b=f(q)+(g(q)-f(q))*i/n,[x,z]=polar(q,b);return[x,-[0,.045,.06,.045,0][j],z,b/360*Math.round(TAU*r/1.2)*1.2,j*.09]},{to:()=>[0,1,0]})};
  edge(COLLAR,.34);slab(pave,7.90,10.90);gutter(10.90);slab(pave,11.20,12.40,0,1);edge(12.40);slab(pave,12.74,15.74);edge(15.74);slab(pave,16.08,19.08);gutter(19.08);slab(pave,19.38,22.4);add(pave,mats.paving,'paving');
- for(const a of ARMS){const H=new Heap(),h=a.half,n=12,m=52;H.net(n,m,(i,j)=>{const s=-h+2*h*i/n,t0=Math.sqrt(RIM*RIM-s*s)-.02,t=t0+(FAR+6-t0)*j/m,p=on(a,t,s);return[p[0],p[1],p[2],s+.7,t]},{to:()=>[0,1,0]});add(H,mats.paving,'paving '+a.id)}
+ for(const a of ARMS){const H=new Heap(),h=a.half,put=(s,t)=>{const p=on(a,t,s);return[p[0],p[1],p[2],s+.7,t]},up={to:()=>[0,1,0]},first=s=>Math.sqrt(RIM*RIM-s*s)-.02,sheet=(s0,s1,t0,t1,n,m)=>H.net(n,m,(i,j)=>{const s=s0+(s1-s0)*i/n,f=t0??first(s);return put(s,f+(t1-f)*j/m)},up);
+  if(a.id!=='shore')sheet(-h,h,null,FAR+6,12,52);else{/* THE LONG WELL: a round hole in the paving, half way out (its kerb: js/place-town.js), with a shaft as far as one can look into it */const q=2,r=1.42;sheet(-h,h,null,WELL-q,12,24);sheet(-h,-q,WELL-q,WELL+q,4,3);sheet(q,h,WELL-q,WELL+q,4,3);sheet(-h,h,WELL+q,FAR+7,12,28);H.net(48,3,(i,j)=>{const f=i/48*TAU,c=Math.cos(f),s=Math.sin(f),k=q/Math.max(Math.abs(c),Math.abs(s)),l=k+(r-k)*j/3;return put(s*l,WELL+c*l)},up);
+   const S=new Heap(),[wx,wy,wz]=on(a,WELL);S.net(40,5,(i,j)=>{const [x,z]=polar(1.46,i*9);return[wx+x,wy+.4-j*1.7,wz+z,i*9*RAD*1.46,j*1.7]},{ring:true,to:(x,y,z)=>[wx-x,0,wz-z]});add(S,mats.shaft,'long well');
+   /* beyond the gate the paving goes on as the head of the Carved Road: narrower, its edge broken */const R=new Heap();R.net(10,30,(i,j)=>{const t=FAR+6.6+j,e=(i/10-.5)*2,w=5.2,p=on(a,t,e*w);return[p[0],p[1]-.05*Math.abs(e)**6,p[2],e*w+.7,t]},up);add(R,mats.paving,'head of the Carved Road')}add(H,mats.paving,'paving '+a.id)}
  // THE EDGE: a cornice under the parapet and the wall below it
  const PRO=[[-.62,.035],[.26,.035],[.34,-.04],[.34,-.34],[.20,-.50],[.10,-.58],[.10,-1.25]];
  for(const e of E){const H=new Heap(),L=e.L;let s=0;for(let k=0;k+1<PRO.length;k++){const [o0,y0]=PRO[k],[o1,y1]=PRO[k+1],l=Math.hypot(o1-o0,y1-y0);/* the corner between two stretches: the way out of both, halved */const at=(i,o,y)=>{const q=L[i],w=L[i+1]||q;let [nx,nz]=q.n;if(Math.abs(w.n[0]-nx)+Math.abs(w.n[1]-nz)>.2){nx+=w.n[0];nz+=w.n[1];const c=(nx*nx+nz*nz)/2;nx/=c;nz/=c}return[q.p[0]+nx*o,q.p[1]+y,q.p[2]+nz*o]};
@@ -48,7 +51,7 @@ export function bridge({mats}){const root=new THREE.Group(),E=edges(),add=(H,m,n
  // the shaft under the lift: as far as anybody can see it
  const S=new Heap();S.net(72,10,(i,j)=>{const [x,z]=polar(7.3,i*5),y=-.1-j*4.4;return[x,y,z,i*5*RAD*7.3,-y]},{ring:true,to:(x,y,z)=>[-x,0,-z]});add(S,mats.shaft,'shaft');
  add(course,mats.course,'courses');add(drain,mats.drain,'drains');
- // where he may walk: a flat skin, one metre from every edge. It ends on each arm where the chain hangs
+ // where he may walk: a flat skin, one metre from every edge. It ends where the chains hang: on four arms at WALK, on the Shore Arm at END, eighteen metres beyond the middle of its gate
  const W=new Heap(),M=.80;W.net(96,12,(i,j)=>{const [x,z]=polar(.01+(RIM-M-.01)*j/12,i*3.75);return[x,0,z,0,0]},{ring:true,to:()=>[0,1,0]});
- for(const a of ARMS){const h=a.half-1.35;W.net(4,24,(i,j)=>{const t=20.6+(WALK-20.6)*j/24,p=on(a,t,-h+2*h*i/4);return[...p,0,0]},{to:()=>[0,1,0]})}
+ for(const a of ARMS){const shore=a.id==='shore',to=shore?END:WALK,m=shore?98:24;W.net(4,m,(i,j)=>{const t=20.6+(to-20.6)*j/m,h=(a.half-1.35)*(t>FAR?.80:1),p=on(a,t,-h+2*h*i/4);return[...p,0,0]},{to:()=>[0,1,0]})}
  return{root,edges:E,walk:W.mesh(mats.ashlar,'walk')}}
