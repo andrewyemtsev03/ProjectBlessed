@@ -107,7 +107,7 @@ export default{id:'carved-road',way:'The Carved Road',long:1627,
   ...wall(668,5.5,'.bfwf....iwfpfwfi...bwf...bf'),...low(722,-6.2),
   ...low(744,6.6),...low(758,6.4),...cycads(756,-8.6),
   ...bank(776,-8.4,1),...low(783,-6.1),...low(794,6.2),...low(811,-6.2),...low(823,6.3),
-  ['dead',837,13,{s:1,turn:150}],['rock',830,7.6,{s:.9}],...cycads(843,-9.5),...great(855,13.5,1.1),...low(860,6.2),...bush(865,8.5),...wall(866,-5.6,'fwfb...pfb'),...bank(874,-9.4,1),
+  ['treefern-8',837,13,{s:1.05}],['rock',830,7.6,{s:.9}],...cycads(843,-9.5),...great(855,13.5,1.1),...low(860,6.2),...bush(865,8.5),...wall(866,-5.6,'fwfb...pfb'),...bank(874,-9.4,1),
   ['ruin',901,10.5,{turn:70,y:-.6}],['blocks',905,11.6],['shaft',910,12.2,{y:-.1}],['stub',914.5,11.6,{y:-1.2}],['road_wall_walkers',921,9.8,{turn:112}],['road_wall_broken',918.8,10.7,{turn:112}],['drum',907,-10.5,{y:-1}],['blocks',913,-11.5,{turn:50}],...cycads(899,-8.8),...bank(923,-8.8),...great(927,10.5,1.1),...great(919,-15.5,1),
   ...low(931,-6.1),...bush(934,8.4),...low(937,6.2),...great(940,-13,1.05),...bank(943,8.6),...bank(948,-8.4,1),...great(953,13,1),
   /* ---- 952 to 1597: the Green Gate, the Turn and the Strand. What is large comes from the build sheet (`sheet`, `groups`, `marks` above); here is only what lies at the road's own edge, all of it low ---- */
