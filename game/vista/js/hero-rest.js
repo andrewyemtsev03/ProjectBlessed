@@ -87,4 +87,4 @@ export async function rests(F,A_){if(new URLSearchParams(globalThis.location?.se
  const body0=hero.body0;hero.body0=function(...a){if(F.state==='fallen'&&hero.act&&(clips[hero.act.name].whole&&/^(die|giant)_/.test(hero.act.name)||hero.act.name==='land_hard'))/* he stays as he fell until it is dark */hero.act.hold=true;return body0.apply(this,a)};
  const reset=F.reset.bind(F);F.reset=s=>{hold=null;for(const i in x)x[i]=v[i]=0;k=0;lagH=lagC=lagN=0;yawWas=undefined;fast=0;S.spent=0;S.now=null;const a=hero.act&&/^(die_|giant_|land_hard|knocked)/.test(hero.act.name);reset(s);if(a)hero.act=hero.out=null;hero.shown=undefined};
  const rise=F.rise;F.rise=function(...a){const fell=F.state==='fallen'||F.state==='plunge',r=rise.apply(this,a);/* as it grows light he comes up from his knee. The first step or blow ends it */if(fell&&!hero.giant&&F.state==='free'){hero.play('rise',{speed:.78,fade:.001});hero.act.t=1.0;hero.act.age=1}return r};
- return F.rest=Object.assign(S,{get k(){return k},get foe(){return foe},spring:x,clips:json.clips})}
+ return F.rest=Object.defineProperties(Object.assign(S,{spring:x,clips:json.clips}),{k:{get:()=>k},foe:{get:()=>foe}})}
