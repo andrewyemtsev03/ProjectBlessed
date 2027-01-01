@@ -28,11 +28,12 @@ const X=HOURS.map(q=>q.h),LOOK=Object.keys(HOURS[0]).filter(k=>k!=='h'&&k!=='nam
 const way=W=>{const x=W.map(q=>q[0]);return{from:x[0],to:x[x.length-1],az:curve(x,W.map(q=>q[1])),el:curve(x,W.map(q=>q[2]))}},SUN=way(WAY),MOON=way(NIGHT),R=Math.PI/180,sm=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
 const to=(v,az,el)=>v.set(Math.sin(az*R)*Math.cos(el*R),Math.sin(el*R),-Math.cos(az*R)*Math.cos(el*R)),FILL=1.9,RIM=1.4;
 const NOWHERE=new THREE.Sphere(new THREE.Vector3(0,-1e6,0),0);
+/* metres from the hero: no picture of the shore reaches farther than 33, with the wheel turned out as far as it goes. laid: whoever asks for it by name still gets it; only three's own round through the place (Shore: round) passes it by */const FAR=45,goes=THREE.Object3D.prototype.updateMatrixWorld;let round=false;const laid=function(force){if(!round)goes.call(this,force)};
 export class Shore{
  static weather(w){return new Air(w,w.place)}
  constructor(world){this.w=world;const p=world.place;this.soil=true;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();world.trail=new Tracks(world.g,p,world.tier.trail,()=>world.subject?.p);
   /* where the clock was left does not count here: main.js reads it after this */try{localStorage.removeItem(CLOCK)}catch{}const c=world.clock;c.hours=START;c.haste=1;c.rate=CREEP;
-  this.fog=p.fog;this.open=new Open(world,[]);this.vx=this.vz=this.speed=0;this.sea=new Sea(world);this.plants=new Plants(world,p.plants);this.plants.points(world.probes)}
+  {const S=world.solid;S.updateMatrixWorld=force=>{round=true;goes.call(S,force);round=false}}this.fog=p.fog;this.open=new Open(world,[]);this.vx=this.vz=this.speed=0;this.sea=new Sea(world);this.plants=new Plants(world,p.plants);this.plants.points(world.probes)}
  // what time it is, and all that follows from it, written once a frame into the numbers every shader reads
  hour(h){const o=this.now,F=frame,L=this.w.place.look,c=this.w.clock,f=this.fog;if(c.rate===CREEP&&c.to===null&&h>=LAST&&h<LAST+.1)c.rate=0;for(const [k,v] of LOOK)o[k]=Array.isArray(v)?v.map(q=>q(h)):v(h);
   const day=h>=SUN.from&&h<=SUN.to,W=day?SUN:MOON,t=!day&&h<12?h+24:h,up=t>=W.from&&t<=W.to,k=up?sm(0,.5,t-W.from)*sm(0,.5,W.to-t):0;this.sun.aim(to(this.d,W.az(t),W.el(t)));
@@ -47,9 +48,11 @@ export class Shore{
  // whoever moves here is told to the light by a mark on his surfaces, so that sunlit sand and sky light him finely (wgsl/shore-fill.wgsl). k: how much of it he takes. An enemy says it once, when he comes in
  known(root,k=1){/* the great beasts say they are always to be drawn, for in an arena they are always there (js/fight-great.js). Here they lie a hundred metres off: a ball round each, wider than they ever reach */root.traverse(m=>{const b=m.isMesh&&!m.frustumCulled&&m.userData.bend&&m.geometry.boundingSphere;if(b){m.boundingSphere=new THREE.Sphere(b.center.clone(),b.radius*1.3+1);m.frustumCulled=true}});
   root.traverse(m=>{const M=m.material;if(!m.isMesh||!M?.again||M.userData.known)return;M.userData.known=true;const p=M.userData.o.paint;M.again({paint:c=>{p?.(c);c.cover.assign(k)}})});this.sea?.wake.joins(root)}
+ /* WHO IS FAR OFF RESTS. three.js works out for every picture where each joint of everybody in the place is, seen or not: twelve hundred of them belong to animals nobody can see. Theirs are left as they are until he comes nearer. A kind that sees to it itself (js/runner.js: walks) is not touched */
+ rests(p){const H=globalThis.FIGHT?.him,one=b=>{const r=b?.b?.root||b?.body?.root||b?.root;if(!r?.isObject3D)return;const own=Object.hasOwn(r,'updateMatrixWorld');if(Math.hypot(r.position.x-p.x,r.position.z-p.z)>FAR){if(!own)r.updateMatrixWorld=laid}else if(own&&r.updateMatrixWorld===laid)delete r.updateMatrixWorld};if(!H?.packs||!p)return;for(const k of H.packs)for(const b of k.all)one(b);if(H.alone)for(const a of H.alone)one(a)}
  step(dt,t){/* there is a fight, and it can be played: from now on the water holds him (js/shore-wade.js) */if(!this.wades&&globalThis.FIGHT?.ready&&this.w.place.depth){this.wades=true;const P=this.w.place;wade(FIGHT,P.depth,(x,z)=>P.land.pick('W',x,z))}
   const s=this.w.subject;{const q=this.was??={x:s?.p.x||0,z:s?.p.z||0};if(s)this.sun.follow(s.p);if(s&&dt>0){let vx=(s.p.x-q.x)/dt,vz=(s.p.z-q.z)/dt;if(Math.hypot(vx,vz)>14)vx=vz=0;const k=1-Math.exp(-dt*16);this.vx+=(vx-this.vx)*k;this.vz+=(vz-this.vz)*k;this.speed=Math.hypot(this.vx,this.vz);q.x=s.p.x;q.z=s.p.z}}
-  this.w.weather.step(dt,t);this.open.step(dt);this.sea?.step(dt,t);this.plants.step(dt,t);if(this.w.clock.to!==null)this.jump=.7;else if(this.jump>0)this.jump-=dt;this.w.probes.haste=this.jump>0?2.5:1}
+  this.rests(s?.p);this.w.weather.step(dt,t);this.open.step(dt);this.sea?.step(dt,t);this.plants.step(dt,t);if(this.w.clock.to!==null)this.jump=.7;else if(this.jump>0)this.jump-=dt;this.w.probes.haste=this.jump>0?2.5:1}
  before(e){this.open.before(e);this.plants?.cull(e);this.sea?.before(e)}
  late(e){this.sun.draw(e)}
  // the leaves go into the five pictures before the ground does (gpu/pipeline.js)
