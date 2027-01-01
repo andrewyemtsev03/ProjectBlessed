@@ -1,0 +1,9 @@
+/* A SOUND STAND-IN, all of it filtered noise: the wind of the Breath, the water, the stone that grinds while the floor goes. Never a tone. It begins with the first key or click, as every sound of the game, and is silent when that is (key M) */
+export class Noise{
+ constructor(quiet){this.quiet=quiet;const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);try{this.make()}catch(e){console.warn('no stand-in sound: '+e.message)}};addEventListener('pointerdown',go);addEventListener('keydown',go)}
+ make(){const c=this.c=new AudioContext(),n=c.sampleRate*6,b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;/* the end runs into the beginning */for(let i=0;i<2000;i++)d[n-2000+i]=d[n-2000+i]*(1-i/2000)+d[i]*i/2000}
+  this.out=c.createGain();this.out.gain.value=0;this.out.connect(c.destination);const voice=(...f)=>{const s=c.createBufferSource();s.buffer=b;s.loop=true;s.start(0,Math.random()*5);const g=c.createGain();g.gain.value=0;let a=s;const F=f.map(([type,hz,q])=>{const o=c.createBiquadFilter();o.type=type;o.frequency.value=hz;o.Q.value=q;a.connect(o);a=o;return o});a.connect(g);g.connect(this.out);return{g:g.gain,F}};
+  this.v={wind:voice(['highpass',140,.3],['lowpass',620,.4]),hiss:voice(['bandpass',2600,.35]),sea:voice(['lowpass',210,.5]),foam:voice(['bandpass',900,.3]),stone:voice(['lowpass',120,.6])}}
+ // wind, sea, stone: 0..1
+ step(t,wind,sea,stone){if(!this.v)return;const c=this.c,at=c.currentTime,set=(p,v,s)=>p.setTargetAtTime(v,at,s),g=.8+.2*Math.sin(t*.9)*Math.sin(t*.37+1),V=this.v;set(this.out.gain,this.quiet()?0:.8,.05);set(V.wind.g,.34*wind*g,wind<.5?.12:.5);set(V.wind.F[1].frequency,420+300*wind*g,.3);set(V.hiss.g,.035*wind*g,wind<.5?.1:.5);set(V.sea.g,1.1*sea*sea,.12);set(V.foam.g,.42*sea**3,.1);set(V.stone.g,.5*stone,.25)}
+}
