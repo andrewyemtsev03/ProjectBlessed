@@ -17,7 +17,7 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). |
 | 5, the things: the Hand, cave drops, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the relics; the Beast's deaths, the flyers' low cries | heard ("Footsteps, guns and the held-back sets" below): six sets in the game, the rest partly to be made anew |
 | gun shots | in the game: all kept |
-| footsteps | stone and packed snow in the game, the tombs on the stone set; slabs passed, paving, boards, deep snow partly passed, sand to be made again, all held back (below); the other grounds to come |
+| footsteps | stone and packed snow in the game, the tombs on the stone set; bone, rubble, the glassworks' sand and the walk on the tombs' jars in the game since; held back: earth, the heaps of glass, the tombs' own tiles, the deep snow sprint, the fast gaits on the jars, and sand, which has no source yet (below) |
 
 ## Footsteps, guns and the held-back sets (Astra again, 2027-01-01, after the owner played)
 
@@ -225,11 +225,11 @@ Wet stone, the run: two more steps of the left foot, a6 and a7, from the same re
 | 7 | the runners' throat | `runner-throat` 01, the alligator: 6.0-8.4, 9.2-10.6, best 19.2-23.8; not the opening, not 14-18 | every breath whole, nothing switched on and off | in the game |
 | 8 | the Hand lets go, its leather | `hand-lets` 03 at 6.1-7.9, 9.0-10.2, 14.6-16.5 | not the crack near 12.5 | in the game |
 | 9 | deep snow, run (a trial) | `deepsnow` 03 at 1.2-5.8, 7.1-9.3 | not the later breaks of the crust | in the game |
-| 10 | earth | `earth`: run 02 at 7.5-14.8, walk 05 at 10-17 | | cut, `steps-earth`; the sprint is still the old one |
-| 11 | rubble | `rubble` 08 at 0-5.5, 6.5-10.9 (contacts near 2, 3, 4, 8), second 07 at 11.5-15.1 | the deeper contacts | cut, `steps-rubble` |
-| 12 | bone | `bone` 02 at 2.7-5.8, 6.9-11.3 for the fracture, 07 at 2.8-12.6 (walk), 24-32 (run) for the boot | one fracture inside a contact, plain steps between | cut, `steps-bone` |
-| 13 | glass | `glass` 07 at 7.5-12.7, 22.5-28; 01 at 1.2-6.6 (walk), 10.2-14 (quicker) | | cut, `steps-glass`, `steps-shards` |
-| 14 | the glassworks' sand | `kilnsand` 05 at 1-5.5, 7-10.9 (the same recording as rubble 08) | the lighter, finer contacts | cut, `steps-kilnsand` |
+| 10 | earth | `earth`: run 02 at 7.5-14.8, walk 05 at 10-17 | | in the game, all three gaits |
+| 11 | rubble | `rubble` 08 at 0-5.5, 6.5-10.9 (contacts near 2, 3, 4, 8), second 07 at 11.5-15.1 | the deeper contacts | in the game |
+| 12 | bone | `bone` 02 at 2.7-5.8, 6.9-11.3 for the fracture, 07 at 2.8-12.6 (walk), 24-32 (run) for the boot | one fracture inside a contact, plain steps between | in the game |
+| 13 | glass | `glass` 07 at 7.5-12.7, 22.5-28; 01 at 1.2-6.6 (walk), 10.2-14 (quicker) | | the jars in the game, all three gaits; of the heaps the walk, run and sprint cut a third time |
+| 14 | the glassworks' sand | `kilnsand` 05 at 1-5.5, 7-10.9 (the same recording as rubble 08) | the lighter, finer contacts | in the game |
 
 **No source yet**, to be looked for again and laid out uncut:
 
@@ -267,6 +267,60 @@ These wishes are applied after the loudness is set: `AFTER` in real.py, `ease` i
 
 **Searched again** (2027-01-02): 51 new passages lie uncut under `sand-2`, `deepsnow-sprint`, `tile-2`, `runner-feet-2`, `cave-drops-2`, `hand-wet` and `earth-sprint` in [SOUND-SOURCES.md](SOUND-SOURCES.md). Nothing was found of boots on a dry dune, of a large running bird, or of wet leather: those lists are the nearest there is. New place to look: bigsoundbank.com, every page says CC0, no account (keys `bsb_`).
 
+**The listener on 10 to 14** (Agent 178, 2027-01-02, on fa2ecc0; the seven small edits to 1 to 9 passed as well):
+
+| ground | verdict | now |
+|---|---|---|
+| bone | every gait, every take KEEP | in the game, unchanged |
+| rubble | every gait KEEP; b1: the loose stones after the landing by 3 dB softer | done (from .045 s on, above 700 Hz), in the game |
+| the glassworks' sand | every gait KEEP; a2: the sharp grains of the attack by 3 dB softer | done, in the game. Only ever on the glassworks' floor, never as desert sand |
+| earth | walk KEEP; run KEEP, b4 4 dB softer on the first snap, b6 2 dB on the scraping attack; sprint REDO: hard flat slaps | done; the whole ground stays held until the new sprint has passed |
+| glass, the tombs' jars | walk KEEP, a2 by 3 dB softer; run and sprint REDO: "hollow short barking" | the walk is in the game by itself, run and sprint are the old sounds there until the new ones pass (`steps-glass-run`, `steps-glass-sprint`) |
+| the glassworks' heaps | walk KEEP, b1 and b3 by 3 dB softer on the bright wet attack; run and sprint REDO, the same barking | done; held as a whole (`steps-shards`): the walk was not released by itself |
+
+**Cut next, all held** (agent 173, 2027-01-02). Numbers and seconds are those of the candidates' WAVs. None of this has been heard:
+
+| set | from | how | clips |
+|---|---|---|---|
+| deep snow, sprint (`steps-deepsnow-sprint`) | `deepsnow-sprint` 05, the contacts between .8 and 6.3, 5 a foot | cut to .25 s at the sprint's pace, falling from .10 s on; the brushing between them is out, and the one contact that brushed. The recording walks: it is a trial | `steps-deepsnow-sprint-{takes,new}`, `steps-deepsnow-walk-run-sprint-new` |
+| the same, second | 03 at 5.5-11.5 and 14-18.5, 7 a foot | the same way; not in the game's folders | `steps-deepsnow-sprint-second-{takes,new}` |
+| tile, walk (`steps-tile-walk`) | `tile-2` 04 at .2-2.7 and 8.8-14.5, 4 + 7 | three with a scrape in them are out, nothing gets louder again after .08 s | `steps-tile-walk-{takes,new}` |
+| tile, run (`steps-tile-run`) | `tile-2` 03 at 2.5-8.2 and 11.8-17.5, 7 + 7 | brought half way towards the tone of the walk, so that they are one pair | `steps-tile-run-{takes,new}`; the two and the passed sprint with the ossuary's own echo and air: `steps-tile-walk-run-sprint-new`, against the borrowed stone: `steps-tombs-on-stone-set-new` |
+| earth, sprint (`steps-earth`) | `earth-sprint` 03 at 9.8-17.7, 7 + 7 | cut close, toned towards the passed run | `steps-earth-sprint-{takes,new}`, `steps-earth-run-sprint-by-turns` |
+| the same, second | 06 at 3.4-5.8 and 7.2-10.4, 7 + 7 | the same way; not in the game's folders | `steps-earth-sprint-second-{takes,new}` |
+| glass, run and sprint | a new recording, steps on the debris of tiles: `glass-fast` 01 and 02, ten single contacts | .28 and .235 s, no more than one crush each | `steps-glass-{run,sprint}-{takes,new}`, `steps-glass-walk-run-sprint-new` |
+| the same, second | `glass-fast` 03, trainers on shells and stones over stone, 6 + 6 | run only, not in the game's folders | `steps-glass-run-second-{takes,new}` |
+| the heaps, run and sprint | the walk's own recording, twelve more contacts of it, 8 kept for each | the three or four that ring or strike twice are out, 2 dB darker than the walk | `steps-shards-{run,sprint}-{takes,new}`, `steps-shards-walk-run-sprint-new` |
+| runner feet (`runner-feet`) | `runner-feet-2` 05 near 2.62, 2.99, 3.37, 3.75, 3.86, 4.07; two claws of 03 in each, 13 and 16 dB under the landing | .12 s instead of .25, so that a pack keeps its landings apart | `cuts-runner-feet-takes`, `cuts-runner-feet-one-then-a-pack` |
+| cave drops (`cave-drops`) | `cave-drops-2` 04, ten moments of its small falls, nothing below 900 Hz (the aeroplane); 05, four far drops with their own tail, played 8 dB softer | none of the four big plops of 04; no echo added by us or by the page | `cuts-cave-drops-takes` (ten near, then four far), `cuts-cave-drops-in-the-cave` |
+| the Hand lets go, wet (`hand-wet`) | `hand-wet` 01 at 23.95, 25.9, 7.75, 26.35, 15.95, nothing below 700 Hz, 11 dB under the passed leather | 06 was not needed. If it is comic the name stays in `HELD` and the leather stays alone, as it is in the game now | `cuts-hand-wet-takes`, `cuts-hand-wet-beside-leather` (each without, then with), `cuts-hand-wet-at-the-end` |
+
+The "takes" clips go a0 b0 a1 b1 and so on, without the numbers that are out. Second choices: `WAY['other']` in steps.py, made only when asked for (`STEPS_OUT=<folder>`, ground `other`). The tombs' passed sprint has not changed by a byte.
+
+**The listener on these** (Agent 178, 2027-01-02) and what was done at once. What is in the game stands in no list of `js/unheard.js` any more:
+
+| set | verdict | now |
+|---|---|---|
+| deep snow, sprint | trial 1 KEEP unchanged, a0-a4, b0-b4. Trial 2 REDO | in the game, not a byte changed; deep snow has all three gaits. Trial 2 is dropped |
+| earth, sprint | trial 1 KEEP unchanged, a0-a6, b0-b6. Trial 2 dropped | in the game, not a byte changed; earth has all three gaits |
+| the heaps | walk KEEP (a1-a4, b1-b3). Run and sprint REDO: b4 and a5 knock like a hollow container, a3 is a low knock and a scrape, too much of the fine trailing fragments was cut away. Keep more of them; if that fails, seek boots on small safety-glass fragments on concrete | the walk is in the game by itself (`steps-shards-run`, `steps-shards-sprint` stay held). The fast gaits are cut a third time, see below |
+| the tombs' jars | trial 1 run and sprint KEEP a0-a5, b1, b2; CUT b3 by 3 dB on the sharp first strike, b4 by 3 dB on the broad crunch. The second run REDO | both cuts made in run and sprint, in the game: the jars have all three gaits. The second run is dropped |
+| tile | walk REDO: b4 weak, b6 a hollow knock, sliding after the heel. Run REDO: a1 a snap, a4 and a5 wooden claps, two pitches that alternate every 370 ms | borrowed stone stays for both, the sprint stays. Wanted: heavier, flatter leather soles on tightly fitted stone tiles, no sharp heel, no scuff after it. New passages: `tile-3` |
+| runner feet | REDO as a set. Try the same landings without the claws, 3 dB lower, far less of the distant ones; the nearest stays readable. The pack decides | made so, held, see below |
+| cave drops | KEEP near 0 1 2 4 5 6 7 and far 10-13; CUT near 3 by 4 dB, near 8 and 9 by 3 dB. The uneven spacing stays | done, in the game |
+| the Hand lets go, wet | KEEP 0 1 2 4; CUT the wet of 3 by another 4 dB, the leather as it is | done (15 dB under the leather instead of 11), in the game |
+
+**Cut again, held** (agent 173, 2027-01-02; nobody has heard these):
+
+- *The heaps, run and sprint*: the contacts are now the walk's own, which have passed (28.33, 29.66, 12.25, 13.10, 13.63, 11.15), and two of the fast set that were not named (14.48, 35.47); a5, a3 and b4 are out with all the rest. What falls after the boot stays: measured above 2 kHz between .06 and .15 s it lies 10 to 19 dB under the contact (the thrown-out takes 20 to 30, the passed walk 10 to 15). Four a foot, a0-a3 and b0-b3. Clips `steps-shards-{run,sprint}-{takes,new}`, `steps-shards-run-sprint-by-turns`, `steps-shards-walk-run-sprint-new`.
+- *Runner feet*: the landing alone, 3 dB lower. `js/runner-snd.js` (`pad`): of a pack the nearest animal is heard whole; the others play at .35 of it, fall off after 4 m instead of 7, two at once at most, and beyond some 10 m not at all. Only on dry ground, and only once the set is let in; till then everything is as it was. Clips `cuts-runner-feet-takes` (the six by themselves) and `cuts-runner-feet-one-then-a-pack`: one walks; one runs 2 m away; from 6.8 s five of them, 2.5 to 10 m; from 11.6 s one comes from 12 m, passes him and goes, three behind it.
+
+**Sand**: none of `sand-2`; 09 at 0-5.5 and 15.5-19 and 05 at 10-17 are references only. Wanted: substantial leather hiking boots on a sheltered inland dune, 10 to 15 cm of loose dry sand, the microphone 30 to 50 cm beside the track, low, out of the wind; real walk, jog and sprint; a muffled landing that deepens under the weight, then a short push of grains. The owner is asked how to go on; no searching until then.
+
+### The twin blades
+
+Nothing of their own yet: every sound is borrowed from Thorn-iron. **To choose from** (2027-01-02): 86 uncut passages in ten folders, `twin-pass`, `twin-wheel`, `twin-air`, `twin-start`, `twin-runout` (both blades), `twin-stone-in`, `twin-stone-torn`, `twin-drag` (Ruinwheel), `twin-thrust`, `twin-body` (Vesper Halo), in [SOUND-SOURCES.md](SOUND-SOURCES.md). Names, moments and how they are switched in: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md).
+
 ### The held-back sets
 
 The `things-*` clips, by their numbers; what is not named is kept:
@@ -280,7 +334,7 @@ The `things-*` clips, by their numbers; what is not named is kept:
 | cave drops | 0-9 | mouth clicks |
 | stalker, Beast, flyer | rattle 3; death 1; scream 5 | hollow knocks; explosive and oversized; a small bird |
 
-**In the game since** (the kept takes are enough, the bad ones are deleted): stalker rattles 0-2, the Beast's deaths (two: the third is now `die1`), flyer screams 0-4, the serpent's ice ticks, the Door's clap and brace. Mjolnir's blows, the Hand, the Door's pull and the fire ticks were made anew and passed later (above). Still held: the cave drops.
+**In the game since** (the kept takes are enough, the bad ones are deleted): stalker rattles 0-2, the Beast's deaths (two: the third is now `die1`), flyer screams 0-4, the serpent's ice ticks, the Door's clap and brace. Mjolnir's blows, the Hand, the Door's pull and the fire ticks were made anew and passed later (above). The cave drops followed on 2 January 2027.
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
 
@@ -675,6 +729,10 @@ After that:
 
 - (Done, fourth batch.) The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
 - Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (done, fifth batch); (2) window glass, oak and straw impacts, different per weapon (done, sixth batch; the torch to be heard again); (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware (done, seventh batch).
+
+## Waiting for the listener's choice of a source (2 January 2027, second half)
+
+Nothing of this is in the game. Folders in the media folder under `sources/`, one table each in [SOUND-SOURCES.md](SOUND-SOURCES.md): `glade-fall` (the waterfall in the fern glade); `green-air`, `green-insects`, `green-ferns`, `green-calls`, `green-stream`, `green-sea-above`, `green-sea-beach`, `green-litter-steps`, `green-mud-steps` (the open country, plan: [GREEN-SOUNDS.md](GREEN-SOUNDS.md)); `twin-pass`, `twin-start`, `twin-runout`, `twin-flesh`, `twin-fire` and the five of Ruinwheel's haul and Vesper Halo's point (the twin blades, plan: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md)). Asked for each: which file, and which seconds.
 
 ## Do not touch (she says these are good)
 

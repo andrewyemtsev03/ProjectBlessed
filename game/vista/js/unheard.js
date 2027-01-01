@@ -2,16 +2,10 @@
 // To let a set in: take its name out of HELD. To hear all of them in the page: &unheard=1. To throw one out for good: leave its name here, and delete its files.
 export const HELD=new Set([
  'steps-sand',      // his steps, each ground by itself: snd/steps/<ground>/ in the place of step_drift .. (sound.js: STRIDES)
- 'steps-deepsnow-sprint',   // or one gait of a ground
- 'steps-tile-walk', // the tombs' own tiles; till then they have the steps on stone
+ 'steps-tile-walk',     // or one gait of a ground. The tombs' own tiles; till then they have the steps on stone
  'steps-tile-run',
- 'steps-earth',     // the wheat field
- 'steps-rubble',    // the courts
- 'steps-bone',      // the tombs: bone, and the old jars' glass
- 'steps-glass',
- 'steps-shards',    // the glassworks: the heaps of glass, and the sand
- 'steps-kilnsand',
- 'cave-drops',      // place/shore/cave_drop
+ 'steps-shards-run',    // the glassworks' heaps: the walk is in the game; till these are passed he runs and sprints there on the old sounds
+ 'steps-shards-sprint',
  'runner-feet',     // fight/shore/runner-step: made by tools/vista/sound/body/body.py
 ]);
 if(/[?&]unheard=1\b/.test(globalThis.location?.search||''))HELD.clear();
@@ -20,6 +14,5 @@ export const held=n=>HELD.has(n);
 const WAS={'runner-feet':/^fight\/shore\/runner-step\d/};
 export function heard(way){for(const n in WAS)if(HELD.has(n)&&WAS[n].test(way))return way.replace(/([^/]+)$/,'heard/$1');return way}
 // the same for a sounds.json: the groups of a set that is held get the files they had ([]: there was no such group)
-const GROUPS={
- 'cave-drops':{cave_drip:Array.from({length:10},(_,i)=>({file:`heard/cave_drip_${String(i+1).padStart(2,'0')}.mp3`,lufs:-20}))}};
-export function list(L,set){if(!HELD.has(set))return L;const G=GROUPS[set],done=new Set();return L.flatMap(l=>{const was=G[l.group];if(!was)return[l];if(done.has(l.group))return[];done.add(l.group);return was.map(f=>({...l,...(typeof f==='string'?{file:f}:f)}))})}
+const GROUPS={};
+export function list(L,set){if(!HELD.has(set)||!GROUPS[set])return L;const G=GROUPS[set],done=new Set();return L.flatMap(l=>{const was=G[l.group];if(!was)return[l];if(done.has(l.group))return[];done.add(l.group);return was.map(f=>({...l,...(typeof f==='string'?{file:f}:f)}))})}
