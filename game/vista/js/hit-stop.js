@@ -27,5 +27,5 @@ export function hitStop(F,A,mode=MODE){if(mode==='old')return;
  // the sound of the swing waits as long as the blade does
  const hold=F.snd.hold?.bind(F.snd);if(hold)F.snd.hold=s=>{s=Math.min(s,left*.97);if(s>0)hold(s)};
  const land=A.land;A.land=function(b){const id=b.strike.id??b.strike,was=cap,t0=at;if(id!==swing||F.clock-at>1.5){swing=id;met=new Set()}
-  const first=!met.size||met.has(b.target),g=this.find(b.target),v=first?holds(b,g?.hp>0&&b.dmg>=g.hp):0;if(first)met=new Set();met.add(b.target);cap=b.stop=mode==='0'?0:v;if(v)at=F.clock;
+  const first=!met.size||met.has(b.target)&&b.strike.weapon!=='harvester'/* his scythe and the great one are one blow */,g=this.find(b.target),v=first?holds(b,g?.hp>0&&b.dmg>=g.hp):0;if(first)met=new Set();met.add(b.target);cap=b.stop=mode==='0'?0:v;if(v)at=F.clock;
   try{return land.call(this,b)}finally{cap=was;if(v&&mode!=='0'&&left<v-1e-9){/* nobody was struck after all (fate-execute.js: held) */met.delete(b.target);at=t0}}}}
