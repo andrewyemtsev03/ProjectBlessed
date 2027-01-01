@@ -1,0 +1,130 @@
+{
+ "about": "The kit of the First Green. Metres, Y up, origin on the ground in the middle of the foot; whatever lies below 0 goes into the ground. size: x y z above the ground. radius: footprint. crown: how far leaves reach. No beasts on anything: the mainland has none. Written by tools/vista/green/kit.mjs",
+ "reuse": {
+  "boulders, slabs, broad old trunks, ferns as leaves": "assets/shore/ (rock, slab, oldtree, leaf.avif with js/shore-plants.js)"
+ },
+ "models": [
+  {
+   "name": "edge-fern",
+   "file": "edge-fern/edge-fern.glb",
+   "group": 1,
+   "size": [2.47, 0.9, 0.6],
+   "radius": 1.24,
+   "box": [1.21, 0.3],
+   "blocks": true,
+   "spacing": 2.4,
+   "triangles": 12000,
+   "megabytes": 2.45,
+   "nodes": ["edge-fern"],
+   "note": "Carved Road edge stone, five fern fronds over a rope. Carved face +z: turn it to the road; the back is plain. In a row every 2.40 m along x; all whole and broken stones share length, depth and height."
+  },
+  {
+   "name": "edge-wave",
+   "file": "edge-wave/edge-wave.glb",
+   "group": 1,
+   "size": [2.46, 0.9, 0.62],
+   "radius": 1.24,
+   "box": [1.21, 0.3],
+   "blocks": true,
+   "spacing": 2.4,
+   "triangles": 12000,
+   "megabytes": 2.52,
+   "nodes": ["edge-wave"],
+   "note": "Carved Road edge stone, waves, shells and a knot band. Carved face +z. In a row every 2.40 m along x; all whole and broken stones share length, depth and height."
+  },
+  {
+   "name": "edge-walkers",
+   "file": "edge-walkers/edge-walkers.glb",
+   "group": 1,
+   "size": [2.47, 0.9, 0.6],
+   "radius": 1.24,
+   "box": [1.21, 0.3],
+   "blocks": true,
+   "spacing": 2.4,
+   "triangles": 12000,
+   "megabytes": 2.48,
+   "nodes": ["edge-walkers"],
+   "note": "Carved Road edge stone, a row of people carrying stone. Carved face +z. In a row every 2.40 m along x; all whole and broken stones share length, depth and height."
+  },
+  {
+   "name": "edge-broken",
+   "file": "edge-broken/edge-broken.glb",
+   "group": 1,
+   "size": [2.47, 0.91, 0.84],
+   "radius": 1.24,
+   "box": [1.21, 0.3],
+   "blocks": true,
+   "spacing": 2.4,
+   "triangles": 13998,
+   "megabytes": 2.66,
+   "nodes": ["edge-broken"],
+   "note": "Broken edge stone: whole at its left end (-x), down to the plinth at its right (+x); two fallen pieces lie before it up to z +.53. Joins a whole stone on its left, a gap or the end post on its right. In a row every 2.40 m along x; all whole and broken stones share length, depth and height."
+  },
+  {
+   "name": "edge-post",
+   "file": "edge-post/edge-post.glb",
+   "group": 1,
+   "size": [0.67, 1.35, 0.68],
+   "radius": 0.4,
+   "box": [0.34, 0.34],
+   "blocks": true,
+   "spacing": 1.52,
+   "triangles": 11758,
+   "megabytes": 2.67,
+   "nodes": ["edge-post"],
+   "note": "End post, a fern on every side. Stands at the end of a row: 1.52 m from the middle of the last stone to its own. Also good between two stones, or alone at a gap."
+  },
+  {
+   "name": "treefern-8",
+   "file": "treefern-8/treefern-8.glb",
+   "group": 2,
+   "size": [5.86, 7.9, 5.62],
+   "radius": 0.45,
+   "crown": 3.1,
+   "blocks": true,
+   "triangles": 24297,
+   "megabytes": 3.94,
+   "nodes": ["trunk", "crown", "leaves"],
+   "note": "Giant tree fern. Only the stem stops him. The crown reaches 3 m out at 4.5 to 7.9 m, and it leans .4 m: turn each one another way, size .85 to 1.1."
+  },
+  {
+   "name": "treefern-12",
+   "file": "treefern-12/treefern-12.glb",
+   "group": 2,
+   "size": [7.18, 11.87, 6.67],
+   "radius": 0.55,
+   "crown": 4,
+   "blocks": true,
+   "triangles": 33917,
+   "megabytes": 4.06,
+   "nodes": ["trunk", "crown", "leaves"],
+   "note": "The tall tree fern, crown 4 m out at 7 to 11.9 m, leans .85 m. From the steep camera its crown comes near the eye: set it off the road or on the lower side of a slope. Size .85 to 1.1."
+  },
+  {
+   "name": "cycad-2",
+   "file": "cycad-2/cycad-2.glb",
+   "group": 2,
+   "size": [2.88, 1.99, 3.04],
+   "radius": 0.45,
+   "crown": 1.5,
+   "blocks": true,
+   "triangles": 17759,
+   "megabytes": 1.71,
+   "nodes": ["trunk", "leaves"],
+   "note": "Low cycad with its cone. He may brush through the fronds, the stem stops him. Turn each another way, size .8 to 1.15."
+  },
+  {
+   "name": "cycad-3",
+   "file": "cycad-3/cycad-3.glb",
+   "group": 2,
+   "size": [4.35, 3.45, 4.2],
+   "radius": 0.6,
+   "crown": 2.2,
+   "blocks": true,
+   "triangles": 22712,
+   "megabytes": 1.81,
+   "nodes": ["trunk", "leaves"],
+   "note": "Large cycad with its cone, for a corner or beside a post. Turn each another way, size .85 to 1.1."
+  }
+ ]
+}
