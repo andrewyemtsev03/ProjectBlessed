@@ -59,6 +59,25 @@ Its own sounds are cut and held (`hogs`). `js/hog-own-snd.js` answers the same n
 
 While the set is held that line changes nothing: the borrowed sounds play. Hooves are stone or mud by what the ear says is under them (`place.under`). Only the whoosh of the toss is still borrowed (`club-air`).
 
+**The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`.
+
+## The Haulers
+
+In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings to choose from lie in nine folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). No voice, no word, nothing that holds a note. The page tells every moment already, so nothing is asked of `roam-hauler.js`: what is cut goes into a file of its own beside `hauler-snd.js`, held, with the same names.
+
+| told as | borrowed now | folder | how it will be cut |
+|---|---|---|---|
+| `breath` | `club-breath` | `hauler-breath` | single breaths out, 8 or more; the two men never the same one, a few hundredths apart. Much quieter than the stamp and the rope |
+| `stamp` | `club-thud` | `hauler-stamp`, weight from `hauler-steps` | ONE blow for both, always from the same few takes: with `tight` it is the warning he learns |
+| `tight` | `rope_creak` | `hauler-rope-tight` | the jerk on the frame, the fibres working behind it until they run |
+| `creaks` | `rope_creak` | `hauler-rope-tight` 03, 05, 07 | single creaks, never in time |
+| `drag`, `coil` | `club-scrape` | `hauler-cord-on-stone` | short strokes, quiet |
+| `steps` | `court/step_slab` | `hauler-steps` | bare soles, on stone and on earth, by what the ear says is under them |
+| `cut` | `cloth_snap`, `rope_creak` | `hauler-rope-cut` | the crack on the frame of the blow, torn threads and slack ends behind it |
+| `body`, `lands`, `wall` | `runner-body` | `hauler-fall`, `hauler-leaves` | knees, then chest; the two men never the same fall |
+| `swipes`, `wounds` (the shoulder) | `club-air`, `club-thud` | `hauler-leaves`, `hauler-shoulder` | the skirt as he starts, the dull blow as he meets him |
+| `struck`, `draws` | `club-breath` | `hauler-breath` 07 | the air driven out of him, without voice |
+
 ## The waterfall in the glade
 
 Wired in `js/shore-place-snd.js` and held (`glade-fall`). The place already says where its foot is (`place.heard.areas.fall`), so nothing is needed from Marlow. -34 LUFS at the foot, 12 dB less at 30 m, darker with every metre, gone at 64 m. 4 dB are taken out round 2 kHz, where the warnings lie. In the open country: `hear(V,{falls:[{position:[x,z],radius:3}]})`.

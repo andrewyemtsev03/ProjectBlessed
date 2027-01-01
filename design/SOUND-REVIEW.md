@@ -361,6 +361,10 @@ The listener chose from the source folders; these are her picks (seconds in the 
 
 Most uncertain by her own word: the sprint on wet leaves, the sprint in mud, the hogs' hooves in mud, the cloth layer. Reserves not cut: `hog-hooves-stone` 01, `green-insects` 01, `green-sea-beach` 01, `green-litter-steps` 07, `green-mud-steps` 03, `glade-fall` 03.
 
+### The Haulers and the Barn hogs
+
+**To choose from** (2027-01-02, nobody has heard them): 61 uncut passages in ten folders, `hauler-breath`, `hauler-rope-tight`, `hauler-cord-on-stone`, `hauler-stamp`, `hauler-steps`, `hauler-rope-cut`, `hauler-fall`, `hauler-shoulder`, `hauler-leaves` and `barn-hog`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). The Haulers keep their borrowed sounds until then. The Barn hog uses the Tusk hog's own sounds 1.18 times as fast, held with them (`hogs`): clip `barn-hogs-from-the-tusk-hogs`; the question is whether that is enough.
+
 ### The held-back sets
 
 The `things-*` clips, by their numbers; what is not named is kept:

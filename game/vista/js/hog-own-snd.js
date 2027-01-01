@@ -8,7 +8,9 @@ export const LIST={'hog-grunt':9,'hog-breath':9/* 0-3 begin low in the throat, 4
  'club-air':3};/* the tusks going up: still borrowed, nobody has picked anything for it */
 const HARD=new Set(['stone','slab','paving','rock','tile','brick','wetstone','rubble','court','shards']);
 export class HogSound extends ShoreSound{
- constructor(ear){super(ear,LIST,12);this.answers=0}
+ // high: how much higher, and by as much shorter, than the Tusk hog: the Barn hog is 1.18 (roam-hog.js). Only what is the animal's own; the blade that meets it stays as it is
+ constructor(ear,high=1){super(ear,LIST,12);this.high=high;this.answers=0}
+ say(n,o={}){return super.say(n,/^hog-/.test(n)&&this.high!==1?{...o,r:(o.r||1)*this.high}:o)}
  // what lies under its hooves: the ear knows it, as it does for his boots
  hard(at){return!!at&&HARD.has(this.ear.under?.(at[0],this.y??0,at[1])??this.ear.w?.place?.under?.(at[0],at[1]))}
  squeal(at,o){return this.speaks('hog-squeal',{at,far:20,w:.14,must:true,most:2,vary:.05,...o},.1)}
