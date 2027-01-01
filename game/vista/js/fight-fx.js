@@ -3,16 +3,11 @@
 //  grains  one pool of clouds, snow grains and sparks, simulated here, lit by the lamps and by the ring
 // Rhea's modules are used as they are; everything is done through what they expose (weather.scene, world.flame, lamps, Hanging, Swing, Torch, Trail).
 import * as THREE from 'three';
-import {HEAD,FRAME,LIGHTS} from './glsl.js';import {Pass,frame,lights} from './pipeline.js';import {Show,Blade,SIGNS as U,SEE,NR} from './fight-show.js';
+import {HEAD,FRAME,LIGHTS} from './glsl.js';import {Pass,frame,lights} from './pipeline.js';import {Show,Blade,SIGNS as U,NR} from './fight-show.js';
 export * from './fight-show.js';
 const R=Math.random;
-// how near a point of the picture is to the hero: flames before him are thinner there (SEE, fight-show.js)
-const SEEN=`uniform vec4 uSeeA,uSeeB;uniform float uSeeF;float seen(vec2 u){vec2 k=vec2(uSeeA.z,1.),a=uSeeA.xy*k,d=uSeeB.xy*k-a,p=u*k-a;return 1.-smoothstep(.62,1.35,length(p-d*sat(dot(p,d)/max(dot(d,d),1e-6)))/uSeeB.z);}\n`;
 // only the WebGPU version has something to tell an enemy's surfaces (gpu/fight-fx.js)
-export const prime=()=>{};
-// and the big flame thins out where the hero stands behind it (fight-cast.js)
-export const ready=w=>{
- for(const m of w.flame.children)if(m.material?.uniforms?.uCore&&(w.cards||[]).some(([u])=>u===m.material.uniforms)){m.material.fragmentShader=m.material.fragmentShader.replace('uniform vec3 uLean;',()=>'uniform vec3 uLean;'+SEEN).replace('o=vec4(e*uPow,al*.8);','float hole=1.-.88*uSeeF*seen(gl_FragCoord.xy/uFull);o=vec4(e*uPow,al*.8)*hole;');Object.assign(m.material.uniforms,{uSeeA:SEE.uSeeA,uSeeB:SEE.uSeeB,uSeeF:SEE.uSeeF});m.material.needsUpdate=true}};
+export const prime=()=>{},ready=()=>{};
 // WebGL only: what an enemy's own light looks like in the air, drawn by the file that belongs to him from his plain data. Gives back (world,body) => {step(dt)}
 export const lightOf=async n=>({door:()=>import('./lastdoor-light.js').then(m=>(w,d)=>new m.DoorLight(w,d))})[n]();
 const RINGS=`uniform vec4 uRing[${NR}],uRingK[${NR}];/* x,y,z,radius | light, how much of it is left, seconds, size */uniform vec4 uTell,uTellP;/* x,y,z,reach | how far wound up, strength */uniform vec4 uBand,uBandK;/* x,y,z, how far wound up | from, to (metres), strength */uniform vec4 uMark,uMarkA,uMarkB;/* x,y,z, 1 a lane 2 a sector | where it points, from, to (metres), how far wound up | half its width, or its two angles, strength, where the blow begins (angle) */uniform vec4 uEye,uEyeK;/* x,y,z,radius | beats so far (0 to 5), shut 0 to 1, strength, which way it looks */uniform vec4 uPulse[2];uniform vec2 uPulseK;/* x,y,z,radius | how strong */uniform vec4 uSplit;/* cracked stone: x,y,z, how much is left of it */uniform vec3 uGold;\n`;

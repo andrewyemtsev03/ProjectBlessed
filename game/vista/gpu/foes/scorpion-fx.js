@@ -40,8 +40,7 @@ export class ScorpionFX extends Tells{
   this.rubble=new Rubble(this.w);this.rubble.him=()=>this.w.subject?.p;this.rubble.fell=(x,z,q)=>q.big&&this.puffs(x,z,.3,4,.8,.3,.22,.7,.30);await g.ready();this.w.lays.push(p=>this.shade(p));this.w.shine.push((p,tD)=>this.dust(p,tD));this.ok=true;return this}
  /* ---- dust ---- */
  y(x,z){return this.w.ground(x,z)??0}
- // a cloud never stands before the hero: whatever is born within a step of him stays small and thin
- puff(x,z,h,vx,vy,vz,s,T,k){const p=this.w.subject?.p,near=p&&Math.hypot(x-p.x,z-p.z)<1.5?.4:1;if(!this.df)return;this.put(x,this.y(x,z)+h,z,vx,vy,vz,s*(.5+.5*near),T,Math.min(1,k*near*1.25),0)}
+ puff(x,z,h,vx,vy,vz,s,T,k){if(!this.df)return;this.put(x,this.y(x,z)+h,z,vx,vy,vz,s,T,Math.min(1,k*1.25),0)}
  // one of them into the list, without leaving anything behind to be cleared away: there are hundreds a picture
  put(x,y,z,vx,vy,vz,s,T,k,kind){const f=this.df,i=this.di*12;f[i]=x;f[i+1]=y;f[i+2]=z;f[i+3]=this.t;f[i+4]=vx;f[i+5]=vy;f[i+6]=vz;f[i+7]=s;f[i+8]=T;f[i+9]=k;f[i+10]=R();f[i+11]=kind;this.di=(this.di+1)%PUFFS;this.dn=Math.min(PUFFS,this.dn+1);this.dusty=Math.max(this.dusty||0,this.t+T)}
  // n of a kind at once, thrown by the card (vBurst): kind 0 dust, 5 dust with poison, 1 grit, 2 venom, 3 spit, 4 stones; from r0 to r1 metres round x,z, toward yaw and half to either side; out and up: m/s; run: how fast it spreads from there, 0 at once; along: not round it but in a line, half metres wide
@@ -109,7 +108,7 @@ export class ScorpionFX extends Tells{
   /* the whole floor shivers under a great blow that is coming */const qk=this.S.quake,vl=this.S.veil;if(qk)for(let i=some(dt*(60+900*qk.p*qk.p));i--;){const a=R()*TAU,l=qk.R*Math.sqrt(R())*.9;this.bit(qk.x+Math.sin(a)*l,qk.z+Math.cos(a)*l,.02,pn()*.3,.5+2.4*R()*qk.p,pn()*.3,.009);if(R()<.16)this.puff(qk.x+Math.sin(a)*l,qk.z+Math.cos(a)*l,.04,pn()*.4,.5+1.6*R()*qk.p,pn()*.4,.28+.26*R(),.7+.4*R(),.8)}
   for(const v of this.veins){if(!v.cast){v.cast=true;this.runs(v)}const d=v.at-(v.was??v.at);if(!(d>0))continue;v.was=v.at;v.step=(v.step||0)+d;/* whole slabs, with shadows of their own */if(v.kind==='quake'){if(v.step>1.1){v.step=0;for(let i=0,n=Math.min(7,3+v.at);i<n;i++){const a=R()*TAU,x=v.x+Math.sin(a)*v.at,z=v.z+Math.cos(a)*v.at;if(paved(x,z)>.5){this.rubble?.chips(x,z,.2,1,.8,6.5,Math.sin(a)*1.6,Math.cos(a)*1.6);if(i<2)this.rubble?.heave(x,z,.3,1,1.7)}}}}
    else if(v.step>.8){v.step=0;const s=Math.sin(v.yaw),c=Math.cos(v.yaw),x=v.x+s*v.at,z=v.z+c*v.at;if(paved(x,z)>.3){this.rubble?.lean(x,z,.55,2,.7);this.rubble?.heave(x,z,.4,1,1.9);this.rubble?.chips(x,z,.3,2,1.6,6.5,s*2.2,c*2.2)}else this.op(WAKE,x,z,.40,v.yaw,.6,.7)}}
-  /* the cloud she dug up. It thins out before the hero by itself (scorpion-dust.wgsl), and what she is about to do is still to be seen on the floor */if(vl)for(let i=some(dt*120*vl.k);i--;){const a=R()*TAU,l=vl.r*Math.sqrt(R()),s=Math.sin(a),c=Math.cos(a);this.puff(vl.x+s*l,vl.z+c*l,.15+2.9*R()*R(),c*1.6+pn()*.7,.15+.6*R(),-s*1.6+pn()*.7,1.4+.8*R(),2+1.2*R(),.88);if(this.df)this.df[((this.di-1+PUFFS)%PUFFS)*12+11]=.25}
+  /* the cloud she dug up. What she is about to do is still to be seen on the floor */if(vl)for(let i=some(dt*120*vl.k);i--;){const a=R()*TAU,l=vl.r*Math.sqrt(R()),s=Math.sin(a),c=Math.cos(a);this.puff(vl.x+s*l,vl.z+c*l,.15+2.9*R()*R(),c*1.6+pn()*.7,.15+.6*R(),-s*1.6+pn()*.7,1.4+.8*R(),2+1.2*R(),.88);if(this.df)this.df[((this.di-1+PUFFS)%PUFFS)*12+11]=.25}
   if(w.subject?.b)(this.wear??=new VenomWear(w.subject,this)).step(this.S.venom?.k||0,dt);/* on him for as long as it hurts */
   this.rubble.step(dt);this.rubble.show()}
  /* ---- in the picture ---- */
