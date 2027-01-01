@@ -1,4 +1,4 @@
-//#use sprite
+//#use sprite town-at
 // The falls under the town, seen from far above (gpu/town-water.js). Three loose sheets one before the other give a fall its body; clumps of water that tear off and go down like comets give it its weight; round its foot hangs a slow cloud of spray. All of it soft, lit by the sun where the sun gets down there and by the open sky
 @bind var<storage,read> W:array<vec4f>;// eight falls, three numbers of four each: side x,z, out x,z | half width, how much wider below, seconds, spray | foot, seed; then 33 places down each
 struct Fa{s:vec3f,o:vec3f,half:f32,grow:f32,T:f32,size:f32,foot:vec3f,seed:f32}
@@ -6,7 +6,7 @@ fn fa(i:u32)->Fa{let a=W[i*3u];let b=W[i*3u+1u];let c=W[i*3u+2u];return Fa(vec3f
 // where the middle of a fall is, u of its seconds after the lip
 fn way(i:u32,u:f32)->vec3f{let q=clamp(u,0.,1.)*32.;let k=min(u32(q),31u);let at=24u+i*33u+k;return mix(W[at].xyz,W[at+1u].xyz,q-f32(k));}
 fn back(p:vec4f)->f32{return linZ(textureLoad(tD,vec2i(p.xy),0));}
-fn skyOn(p:vec3f)->vec3f{return mix(F.uSkyH,F.uSkyZ,.35)*mix(.44,.95,smoothstep(-46.,-3.,p.y));}
+fn skyOn(p:vec3f)->vec3f{return mix(F.uSkyH,F.uSkyZ,.35)*mix(.44,.95,smoothstep(-46.,-3.,p.y-TOWN.y));}
 struct O{@builtin(position) p:vec4f,@location(0) u:vec2f,@location(1) k:vec4f,@location(2) sun:vec3f,@location(3) sky:vec3f}
 fn off()->O{return O(OFF,vec2f(0.),vec4f(0.),vec3f(0.),vec3f(0.));}
 @vertex fn vSheet(@builtin(vertex_index) v:u32,@builtin(instance_index) n:u32)->O{let i=n/3u;let l=f32(n%3u);let c=v/6u;let q=corner(v%6u)*.5+.5;let x=(f32(c%10u)+q.x)/10.*2.-1.;let u=pow((f32(c/10u)+q.y)/40.,1.25);let f=fa(i);let t=u*f.T;

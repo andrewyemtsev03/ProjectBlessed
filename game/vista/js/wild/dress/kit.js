@@ -75,5 +75,11 @@ export const KIT={
  stakes_c:{file:'field/props/stakes_c',tint:[6,5.6,5.2],moss:.12},
  plough:{file:'field/props/plough',tint:[1,1,1],solid:[.35,1.5]},
 };
+/* THE FIRST MEADOW (its kit.json, group 8, says how each is placed). node: only this piece of the file: the seven grasses and herbs lie in one, with one picture (tools/vista/world/meadow.mjs). sway: how far its tips go with the wind. far: its own distances instead of FAR. shade {name:false}: that piece of it throws none */
+Object.assign(KIT,Object.fromEntries(['meadow_grass','meadow_grass_b','meadow_grass_c','meadow_grass_d','herb_yarrow','herb_knapweed','herb_agrimony'].map((n,i)=>[n,{file:'world/meadow',node:n,shade:false,tint:[[1.50,1.46,1.02],[1.16,1.44,.96],[1.34,1.44,1.12],[1.42,1.36,1.0],[1.3,1.4,1.2],[1.3,1.4,1.2],[1.3,1.4,1.0]][i],grey:-.10,/* how much of a picture's point has to be leaf: less, and from afar stems run together into fans */thin:.40,sway:[.62,.44,.46,.16,.30,.34,.40][i],far:[17,30,52,120]}])),
+ Object.fromEntries(['earth_trodden','earth_trodden_b','hog_wallow'].map(n=>[n,{file:`world/green/${n}/${n}`,shade:false,/* as the painted earth of the country is */...(n==='hog_wallow'?{}:{tint:[.56,.50,.46]})}])),
+ {field_wall:{file:'world/green/field_wall/field_wall',solid:[1.5,.36]},field_wall_end:{file:'world/green/field_wall_end/field_wall_end',solid:[[-.55,0,.95,.36]]},field_wall_gap:{file:'world/green/field_wall_gap/field_wall_gap'},
+ old_slab:{file:'world/green/old_slab/old_slab'},old_slab_b:{file:'world/green/old_slab_b/old_slab_b'},old_slab_c:{file:'world/green/old_slab_c/old_slab_c',solid:.5},old_drum:{file:'world/green/old_drum/old_drum',solid:[.75,.53]},
+ old_stump:{file:'world/green/old_stump/old_stump',solid:.85,shade:{leaves:false}},hay_heap:{file:'world/green/hay_heap/hay_heap',solid:1.5,shade:{leaves:false}},hay_rack:{file:'world/green/hay_rack/hay_rack',solid:[1.6,.9],shade:{leaves:false}}});
 /* from how far off each shorter list is taken, in lengths of the thing itself; beyond the last it is not drawn */
 export const FAR=[9,26,70,230];

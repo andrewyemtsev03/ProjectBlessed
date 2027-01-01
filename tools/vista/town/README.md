@@ -31,7 +31,7 @@ The Lantern Arm (north): cairn lamps, firewood, wool and furs, sledges, plank sh
 2. `node tools/vista/shore/props/raw.mjs <raw>/<name>` unpacks it, `node tools/vista/town/thin.mjs <raw> <name>` thins it and writes `assets/town/<name>.glb`. Sizes are in `fit.mjs`.
 3. `stuff.mjs` makes the textures out of the painted ones in `art/`.
 4. `far.mjs .14 <names>` adds the light version of a house or parapet that the closed arms use (run it after `thin.mjs`; houses, hung houses and parapet have one).
-5. After anything has moved: `node tools/vista/gpu/bake.mjs town`. Without it the page works but takes about 35 s to open instead of 10.
+5. After anything has moved: `node tools/vista/gpu/bake.mjs town`. Then `node tools/vista/world/town.mjs`: the open country (`world.html`) keeps its own light copy of the town. Without it the page works but takes about 35 s to open instead of 10.
 
 To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 s (`--list` the views, `--feet` the numbers for FOOT in `town-haze.wgsl`, needed whenever a fall moves). `look.mjs <folder> [x,z,yaw ...]` takes stills in the running game. `walk.mjs <picture.png> [west | north]` walks him against the lift, the parapets and a chain. `peek.mjs` and `sheet.mjs` show single sculpts.
 

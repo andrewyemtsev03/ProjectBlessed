@@ -5,7 +5,7 @@
     - a point that lies in both windows keeps what it knows, for it has its number by its place in the land and not by its place in the window. New ones look around four times before anybody sees them
    Beyond the window everything has the sky and the sunlit ground round about (wgsl/wild-thru.wgsl: aglow), and over the last two metres one runs into the other */
 import {frame} from '../frame.js';import {Probes} from '../probes.js';import {heaps} from '../stone.js';
-const HOP=4,CAP=13000,TRIS=90000;
+const HOP=4,CAP=13000,TRIS=160000;
 export const WINDOW={min:[0,0,0],max:[41.9,13.1,41.9]};/* 36 x 12 x 36 points */
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 export class Window extends Probes{
@@ -14,7 +14,7 @@ export class Window extends Probes{
  // the tree of boxes is built by a worker that stays
  tree(l){const w=this.tw??=new Worker(new URL('../bvh.js',import.meta.url));return new Promise((ok,no)=>{w.onerror=e=>no(Error('bvh: '+e.message));w.onmessage=e=>ok(e.data);w.postMessage(l,[l.tri.buffer,l.col.buffer])})}
  /* the light copy round (x,z), a place's own pieces with it */
- async copy(x,z){this.lights++;const l=await this.ask(x,z);let {tri,col,n}=l;const more=[...this.sets,...(this.dress?.sets||[])].filter(s=>s.copy&&Math.hypot(s.at[0]-x,s.at[2]-z)<150);if(more.length){const m=more.reduce((a,s)=>a+s.copy.n,n),T=new Float32Array(m*9),C=new Uint32Array(m);T.set(tri);C.set(col);let o=n;for(const s of more){const t=s.copy.tri;for(let i=0;i<s.copy.n*9;i+=3){T[o*9+i]=t[i]+s.at[0];T[o*9+i+1]=t[i+1]+s.at[1];T[o*9+i+2]=t[i+2]+s.at[2]}C.set(s.copy.col,o);o+=s.copy.n}tri=T;col=C;n=m}
+ async copy(x,z){this.lights++;const l=await this.ask(x,z);let {tri,col,n}=l;const more=[...[...this.sets,...(this.dress?.sets||[])].filter(s=>s.copy&&Math.hypot(s.at[0]-x,s.at[2]-z)<150),/* a place in pieces gives those round him (town.js) */...this.sets.flatMap(s=>s.copies?.(x,z)||[])];if(more.length){const m=more.reduce((a,s)=>a+s.copy.n,n),T=new Float32Array(m*9),C=new Uint32Array(m);T.set(tri);C.set(col);let o=n;for(const s of more){const t=s.copy.tri;for(let i=0;i<s.copy.n*9;i+=3){T[o*9+i]=t[i]+s.at[0];T[o*9+i+1]=t[i+1]+s.at[1];T[o*9+i+2]=t[i+2]+s.at[2]}C.set(s.copy.col,o);o+=s.copy.n}tri=T;col=C;n=m}
   if(n>TRIS)throw Error('the light copy is too large: '+n+' triangles');const b=await this.tree({tri,col,n});this.here={b,n,at:[x,z]};this.lights--}
  lay(){const {b,n,at}=this.here,S=this.sh,q=this.g.d.queue;this.here=null;q.writeBuffer(S.nodes,0,b.nodes);q.writeBuffer(S.tris,0,b.tris);S.info.light=n;S.heaps=heaps(b.nodes,b.nodes.length/8);S.hb=S.hc=null;this.lightAt=at;this.wake=true;this.hold=false}
  // a place for everything, large enough for good: who is bound to a buffer stays bound to it
