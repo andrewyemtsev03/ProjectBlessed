@@ -1,6 +1,6 @@
 # The twin blades: their own sounds
 
-From the sound engineer (agent 173, 2027-01-02) to Agent 154, who owns `js/unique/twinblade.js`. The listener has passed them (2027-01-02), **all but the passes of the long turn**, which are held (third trial: `lead` and `turn`, [SOUND-REVIEW.md](SOUND-REVIEW.md)) (`twin-spin` in `js/unheard.js`; `&unheard=1` plays them). Files: `snd/fight/twin/`, cut by `tools/vista/sound/green/twins.py` from her picks (the table in [SOUND-REVIEW.md](SOUND-REVIEW.md)).
+From the sound engineer (agent 173, 2027-01-02) to Agent 154, who owns `js/unique/twinblade.js`. The listener has passed them (2027-01-02), **the long turn as well**, in its third trial (`lead` and `turn`, [SOUND-REVIEW.md](SOUND-REVIEW.md)) (`twin-spin` in `js/unheard.js`; `&unheard=1` plays them). Files: `snd/fight/twin/`, cut by `tools/vista/sound/green/twins.py` from her picks (the table in [SOUND-REVIEW.md](SOUND-REVIEW.md)).
 
 ## The line that switches them on
 
