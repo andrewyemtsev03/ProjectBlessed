@@ -35,9 +35,9 @@ Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` me
 | ground | `under` answers | state |
 |---|---|---|
 | the worn slabs of the Carved Road, clean | `slab` | in the game |
-| slabs and floor under wet leaves | `litter` | held, second trial; sounds as `earth` till then |
+| slabs and floor under wet leaves | `litter` | in the game since the second trial |
 | forest floor, trodden earth | `earth` | in the game, but only with `place:'green'` |
-| mud, the wet ground | `mud` | thrown out, new recordings to choose from; sounds as `earth` till then |
+| mud, the wet ground | `mud` | held, second trial; sounds as `earth` till then |
 | road dust, broken masonry | `paving`, `rubble` | in the game |
 | beach | `sand` | the owner is thinking about a pack |
 
@@ -108,7 +108,7 @@ In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recording
 
 ## The Quarry King
 
-He is being made (card in `design/world/first-green/creatures.md`); there is no sound file of his in the project yet. Recordings to choose from lie in eleven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). The air round the block never holds a pitch; he beats his chest once, never in time; he roars once in the whole fight.
+He is in the project since 6094a0a (card in `design/world/first-green/creatures.md`), every sound borrowed. Which names he needs, and how many of each, stands beside each line in `js/quarryking-snd.js` (`king-breath` 8, `king-sleep` 2, `king-cough` 6, `king-roar` 1 and so on): what is cut gets those names. Two are loops, `king-rope-air` and `king-block-drag`: there above all no tone and no hum that holds a pitch. Recordings to choose from lie in eleven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). The air round the block never holds a pitch; he beats his chest once, never in time; he roars once in the whole fight.
 
 | moment of the card | folder | how it will be cut |
 |---|---|---|

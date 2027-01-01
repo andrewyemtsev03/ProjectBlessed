@@ -377,6 +377,25 @@ The listener could not run the game (her browser was blocked): she judged from t
 | `steps-litter` | REDO. Walk a2 a4 b1 b2 hollow wet pops, others torn paper; run a0 a1 b1 b5 conspicuous; sprint a0 b3 bright. What moves above the ground is louder than the boot | held. Second trial: the passed steps of `earth`, unchanged, and 8 to 9 dB under each the pressing of wet leaves (`fs_455063`) within the same contact. Clips `green5-steps-litter-*`, `green5-steps-earth-then-litter-*`. New recordings: `green-litter-steps-2` |
 | `steps-mud` | REDO, the whole family: a sharp clap, then a small thing dropping into water. Wanted: heavy boots in shallow, cohesive clay, the weight first, a little suction after | held, not cut again yet. New recordings: `green-mud-steps-2` |
 
+### Steps, second round (2027-01-02)
+
+**Wet leaves, second trial: KEEP**, worth having on the Carved Road ("a convincing boot beneath the leaves"). Walk KEEP. Run KEEP after one cut: `run-b4` has a sharp tear, its leaves another 4 dB lower, the earth under them as it is. Sprint KEEP. Do not raise the leaves. More variety, only if wanted: `green-litter-steps-2` 07 at 3.0-7.8 (small movements under the same earth contacts; no twig breaking, above all 8.69 and 13-17), 04 at 1.65-3.45 and 10.35-12.25 (a few heavier damp landings, cut close, no wind, no debris).
+*Done:* `run-b4` changed, no other file; `steps-litter` is out of `HELD`, all three gaits are in the game. The extra variety is not cut.
+
+**Mud, `green-mud-steps-2`: "a better direction".** Denser and softer than earth; the sign of mud is a slight resistance as the boot comes free, never a watery pop on every landing.
+
+| gait | picks | not |
+|---|---|---|
+| walk | 03, contacts centred at .48, .94, 1.66, 3.26, 3.97, 4.67 (the last three best); wetter, 01 at .21, 1.22, 2.76, 4.35, the low landing kept, the release shortened | 03 at 2.53; 01 at 1.97, 3.51 |
+| run | 05 at 1.20, 4.69, 5.48, 7.82, 8.60, 9.49, .18-.24 s each, background cleaned, no bird | 05 at 2-4 (the wet sequence) |
+| sprint | no recording: the firmest contacts of 03 and 05 under the approved earth sprint, by the way of the leaves, 7-9 dB below the boot, only pressure and short release | 02, 04, 06, 07, 08 |
+
+*Done, held (`steps-mud`):* walk 10 takes (03 and 01), run 6, sprint 14 (earth's own, one of seven contacts 8 dB under each). Two of the walk had no foot in them (03 at .48, 01 at 4.35): the low part of 03 at 3.97 lies under those. Clips `green6-steps-mud-second-trial-*`, `green6-steps-earth-then-mud-walk-run-sprint`.
+
+### The long turn of the twin blades, second trial (2027-01-02, held: `twin-spin`)
+
+As she asked: no cloth; each pass has .022 s cut off its front (was .05); 3 dB less over the first three passes at full speed; every pass is faded out before the next begins. The blade keeps its moment: a pass is loudest some .035 s after the blade has come by, as before, so it now begins up to .03 s earlier (the page knows when from the turn before). Measured in the page: 29 to 43 ms; only the first four passes, while he gathers speed, come 61 to 69 ms after. The blades come unevenly, .20 and .29 s apart by turns; that is how he moves, and it is left. Clips `green6-twins-long-turn-second-trial-grace`, `-chaos`, `-grace-with-hits`.
+
 ### Her picks for the Watch (2027-01-02)
 
 Seconds in the candidate files. No take serves both kinds. To be cut next, held.
