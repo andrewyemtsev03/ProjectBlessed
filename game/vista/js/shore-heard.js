@@ -1,5 +1,5 @@
 /* THE LOST SHORE IS HEARD. Its voice is js/shore-place-snd.js (snd/place/shore/, design/shore/SOUNDS.md): the sounds, how loud each of them is where and what of them comes by chance. js/more-snd.js makes it, once, wherever there is a fight. Here stands only what the place knows better than anybody:
-   knows(land,depth,H)  how far the sea is and how deep the water, where river, jungle, cave and rocks are (H: anchors.json, heard: by hand in tools/vista/shore/plan.mjs). The place carries it as `heard`, and more-snd.js hands it on
+   knows(land,depth,H)  how far the sea is and how deep the water, where river, jungle, cave and rocks are, and how far the nearest fall: fall(x,z), metres from its foot (H: anchors.json, heard: by hand in tools/vista/shore/plan.mjs; falls: the foot of each, [x, height of its pool, z]). The place carries it as `heard`, and more-snd.js hands it on
    waves(world)  gives a function to be called every picture: (seconds, time of the world). It tells the voice when a wave comes. place.snd is the voice from then on: surge(x,z,k) for a big body in the shallows, slap, foot ..
    THE WAVE ONE HEARS IS THE WAVE ONE SEES. For every place along the shore gpu/wgsl/shore-sea.wgsl knows when the next one reaches the edge of the sea; its numbers stand in js/shore-waves.js */
 import {cap} from './shore-ground.js';import {STAYS,wave,size} from './shore-waves.js';
@@ -9,7 +9,7 @@ const BREAKS=-.8/* the recordings are loudest so long after they begin */,TURNS=
 const chain=L=>(x,z)=>{let d=1e9;for(let i=1;i<L.length;i++)d=Math.min(d,cap(x,z,L[i-1],L[i]));return d};
 // the same from the edge of the jungle, which runs from west to east; in an open place within it he is as far from the leaves as its edge is away
 export const leaves=(L,open)=>{const line=chain(L.map(([x,z])=>[x,z,0])),clear=chain(open);return(x,z)=>{let i=1;while(i<L.length-1&&x>L[i][0])i++;const [a,b]=L[i-1],[c,d]=L[i],k=Math.min(1,Math.max(0,(x-a)/(c-a)));return Math.max(line(x,z)*(z<b+(d-b)*k?-1:1),-clear(x,z))}};
-export const areas=H=>({river:chain(H.river),jungle:leaves(H.jungle,H.open),cave:chain(H.cave),rocks:chain(H.rocks)});
+export const areas=H=>({river:chain(H.river),jungle:leaves(H.jungle,H.open),cave:chain(H.cave),rocks:chain(H.rocks),fall:(x,z)=>(H.falls||[]).reduce((m,f)=>Math.min(m,Math.hypot(x-f[0],z-f[2])),99)});
 export const knows=(land,depth,H)=>({water:(x,z)=>land.pick('S',x,z),depth,areas:areas(H)});
 export function waves(w){const P=w.place,up=[],back=[];let S=null,own=0;
  return(dt,t)=>{if(!S){S=globalThis.MORE?.shore||null;/* a page without a fight (gpu.html) has no more-snd.js: there, and only there, the voice is made here */if(!S&&!own&&globalThis.VISTA?.ready&&!/fight/.test(location.pathname)){own=1;import('./shore-place-snd.js').then(({ShorePlaceSound})=>{P.snd=own=S=new ShorePlaceSound(VISTA.ear,P.heard)},e=>console.info('The shore has no sounds of its own ('+e.message+')'))}if(!S)return;P.snd=S}

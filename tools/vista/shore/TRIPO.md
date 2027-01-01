@@ -2,7 +2,7 @@
 
 Every generation costs credits; each was submitted once. All `image_to_model`, family hd, `v3.5-20261108`, geometry detailed, PBR, delight on. Texture extreme (8K) for 1 to 5 and from 8 on, detailed (4K) for 6, 7 and 18. The pictures are in `art/` (sent as PNG, kept as WebP), painted with `make_image` after `design/approved/place-lost-shore.png`.
 
-**Count, 1 January 2027: 29 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Ten more may be used for the headland, the nests, the cave and the glade; of these seven are used, four on the headland (23 to 26) and three in the cave (27 to 29), and three are left. The nests needed none: the empty shells are cut by hand out of the egg (`props/shell.mjs`).
+**Count, 2 January 2027: 30 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Ten more may be used for the headland, the nests, the cave and the glade; of these eight are used, four on the headland (23 to 26), three in the cave (27 to 29) and one in the glade (30), and two are left. The nests needed none: the empty shells are cut by hand out of the egg (`props/shell.mjs`).
 
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|
@@ -35,6 +35,7 @@ Every generation costs credits; each was submitted once. All `image_to_model`, f
 | 27 | the hewn gateway at the back of the sea cave | gateway.webp | 01a2d21e-2546-7afc-a075-ead375c13a6d | 01a2d221-4555-7428-884a-578899cbc03f | beach-gateway-v1 |
 | 28 | a wall of the sea cave, hollowed by the waves, with dripstone | hollow.webp | 01a2d21e-2c50-7c92-9140-e26239ad31a3 | 01a2d221-3d03-7188-81b3-31376ffb02c6 | beach-hollow-v1 |
 | 29 | the rockfall that closes the passage | rockfall.webp | 01a2d21e-31b7-79b0-815b-a5f12e9521ee | 01a2d221-2c0b-759d-80e7-968983d8265f | beach-rockfall-v1 |
+| 30 | the glade's rock: a worn bed on top, a slab, a hollow with a floor under it | grotto.webp | 01a2d266-981e-7373-b850-353b9a3074d4 | 01a2d26a-6b33-78f7-99cd-2cac1ef9f74f | beach-grotto-v1 |
 
 No. 14 is called `wrack` in the game: `js/assets.js` takes whatever begins with "drift" for a drift of snow.
 

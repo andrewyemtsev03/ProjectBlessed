@@ -6,7 +6,6 @@
 //   voice.hush()   every sound of hers stops     voice.dispose()   she is gone     voice.n: how often each sound was started, voice.on: loops running now, voice.log: the last 200 starts
 // ICE is brittle and bright (above 1.5 kHz), FIRE is dry coal and a furnace (below 1.2 kHz): a warning tells by itself which head it is, so warnings carry far, lose no treble on the way, and everything else of hers steps back while one plays.
 // Files: snd/fight/serpent/ (sounds.json is the list), made by tools/vista/sound/serpent/. Loudness is settled in the files.
-import {list} from './unheard.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},R=Math.random,DIR=new URL('../snd/fight/serpent/',import.meta.url),FAR=22;
 /* event -> what is heard: [sound, options]. _ is the head's name. far: metres at which it has lost 6 dB; w: how much the field answers; at: 'head' (where the event is), 'body' (the piece of her nearest to him), 'ice'/'fire' */
 const SAYS={
@@ -24,7 +23,7 @@ export const EVENTS=Object.keys(SAYS).concat('ground_hit','struck');
 export function hear(serpent,ear,{out=null}={}){return new Voice(serpent,ear,out)}
 class Voice{
  constructor(s,ear,out){this.s=s;this.ear=ear;this.want=out;this.sets={};this.raw={};this.buf={};this.loopAt={};this.last={};this.live=new Set();this.loops={};this.on=[];this.n={};this.log=[];this.warns={};this.lt=0;this.rest=2;this.br={v:s.breathing,up:0};this.state=s.state;this.px=0;this.pz=0;this.rx=1;this.rz=0;this.steamed=-9;
-  this.ready=fetch(new URL('sounds.json',DIR)).then(r=>r.json()).then(L=>Promise.all(list(L,'serpent-ticks').map(l=>{const k=l.file;(this.sets[l.group]??=[]).push(k);if(l.loop)this.loopAt[k]=l.loop;return fetch(new URL(k,DIR)).then(r=>r.ok?r.arrayBuffer():Promise.reject(new Error(r.status+' '+k))).then(b=>{this.raw[k]=b;if(this.c||this.ear.s.early)return this.dec(k)})}))).then(()=>true).catch(e=>{console.warn('serpent-sound: '+e.message);return false});
+  this.ready=fetch(new URL('sounds.json',DIR)).then(r=>r.json()).then(L=>Promise.all(L.map(l=>{const k=l.file;(this.sets[l.group]??=[]).push(k);if(l.loop)this.loopAt[k]=l.loop;return fetch(new URL(k,DIR)).then(r=>r.ok?r.arrayBuffer():Promise.reject(new Error(r.status+' '+k))).then(b=>{this.raw[k]=b;if(this.c||this.ear.s.early)return this.dec(k)})}))).then(()=>true).catch(e=>{console.warn('serpent-sound: '+e.message);return false});
   this.off=s.onEvent(e=>this.heard(e));const up=s.update;this.own=Object.hasOwn(s,'update')?up:null;this.wrap=s.update=(dt,o)=>{const r=up.call(s,dt,o);this.tick(dt);return r};this.hide=()=>this.level();document.addEventListener('visibilitychange',this.hide)}
  dispose(){this.hush();this.off();this.airOff?.();document.removeEventListener('visibilitychange',this.hide);if(this.s.update===this.wrap){if(this.own)this.s.update=this.own;else delete this.s.update}const l=this.lim;this.lim=null;this.gone=true;setTimeout(()=>{l?.disconnect();this.door?.disconnect();this.main?.disconnect();this.send?.disconnect()},600)}
  dec(k){const b=this.raw[k];delete this.raw[k];return(this.c||this.ear.s.early).decodeAudioData(b).then(x=>{this.buf[k]=x}).catch(()=>console.warn('serpent-sound: cannot be read: '+k))}

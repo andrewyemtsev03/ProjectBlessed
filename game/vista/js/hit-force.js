@@ -50,4 +50,6 @@ export function push(b,{damage=b.dmg,health=Infinity,kills=false,from={x:0,z:0},
 // for one who keeps his feet: how far along his step he is after t seconds, 0..1. Fast at first, then he catches himself
 export const step=t=>{const k=cl(t/KNOCKBACK.step);return 1-(1-k)*(1-k)};
 // THE LINE IN weapons-fight.js. g: whom it met (fight-foe.js: targets). Who does not say his full health (max) is not moved
-export const measure=(b,g,from)=>{if(g?.max>0)b.push=push(b,{health:g.max,kills:b.dmg>=g.hp,from,at:g,light:!!g.light});return b};
+export const measure=(b,g,from)=>{if(g?.max>0){b.push=push(b,{health:g.max,kills:b.dmg>=g.hp,from,at:g,light:!!g.light});if(b.draw&&(!b.push.kills||b.draw.dead))b.push=drawn(b,g,from)}return b};
+// a blow that hooks (b.draw={to,most,dead}: unique/twinblade.js): toward the hero instead of away from him, until he is so far off and no farther than so many metres; dead: the dead as well; way: not to him but that way (the spin, round with its rim). The heavier he is the less: who loses less than a twenty-fifth of his health by it stays where he is
+export const drawn=(b,g,from)=>{const P=b.push,x=from.x-g.x,z=from.z-g.z,d=Math.hypot(x,z)||1,way=b.draw.way||[x/d,z/d],metres=Math.min(b.draw.most,b.draw.way?99:Math.max(0,d-b.draw.to))*(g.light?1:ss(.04,.14,P.share));return{share:P.share,kills:P.kills,drawn:true,metres,kind:kindOf(metres),way,...launch(Math.max(metres,P.kills?1.2:.3),way)}};
