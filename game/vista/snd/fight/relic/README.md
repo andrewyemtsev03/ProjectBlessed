@@ -6,12 +6,10 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 |---|---|
 | handflood0.wav | jv_pourtub, jv_rockdirt, jv_spillconc, jv_waterby |
 | handflood1.wav | jv_pourtub, jv_rockdirt, jv_spillconc, jv_waterby |
-| handbreaks0.wav | fs_249929, fs_389987, fs_677288, fs_770033, jv_bodydirt, jv_spillconc |
-| handbreaks1.wav | fs_249929, fs_389987, fs_677288, fs_770033, jv_bodydirt, jv_spillconc |
-| handbreaks2.wav | fs_249929, fs_389987, fs_677288, fs_770033, jv_bodydirt, jv_spillconc |
-| handbreaks3.wav | fs_249929, fs_389987, fs_677288, fs_770033, jv_bodydirt, jv_spillconc |
-| handbreaks4.wav | fs_249929, fs_389987, fs_677288, fs_770033, jv_bodydirt, jv_spillconc |
-| handbreaks5.wav | fs_249929, fs_389987, fs_677288, fs_770033, jv_bodydirt, jv_spillconc |
+| handbreaks0.wav | fs_390006 |
+| handbreaks1.wav | fs_390006 |
+| handbreaks2.wav | fs_390006 |
+| handbreaks3.wav | fs_637948 |
 | handshuts0.wav | fs_211606, fs_559079, fs_677288, jv_wringwet |
 | handshuts1.wav | fs_211606, fs_559079, fs_677288, jv_wringwet |
 | handshuts2.wav | fs_211606, fs_559079, fs_677288, jv_wringwet |
@@ -42,12 +40,13 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_211606 | [Chicken Bone Break](https://freesound.org/s/211606/), by qubodup, CC0 |
 | fs_249929 | [water splash and flounder about in a puddle](https://freesound.org/s/249929/), by launemax, CC0 |
 | fs_365574 | [Blunt Force Trauma (Clean and Juicy)](https://freesound.org/s/365574/), by TheFilmLook, CC0 |
-| fs_389987 | [coming out of water- woosh](https://freesound.org/s/389987/), by morganveilleux, CC0 |
+| fs_390006 | [moving around in water- woosh, splash](https://freesound.org/s/390006/), by morganveilleux, CC0 |
 | fs_412558 | [Combust.wav](https://freesound.org/s/412558/), by GrimGrum, CC0 |
 | fs_447928 | [Muddy Boots](https://freesound.org/s/447928/), by Breviceps, CC0 |
 | fs_447929 | [Step on a slug (Splat!) 1](https://freesound.org/s/447929/), by Breviceps, CC0 |
 | fs_545562 | [kettlebell concrete drag metal rock stone earth.wav](https://freesound.org/s/545562/), by rsellick, CC0 |
 | fs_559079 | [Foley_Leather_Stress_Mono.wav](https://freesound.org/s/559079/), by Nox_Sound, CC0 |
+| fs_637948 | [water movement body step out of pool splash drips.flac](https://freesound.org/s/637948/), by kyles, CC0 |
 | fs_670850 | [rubber boots in mud.wav](https://freesound.org/s/670850/), by bruno.auzet, CC0 |
 | fs_677288 | [wet_leather_rub.wav](https://freesound.org/s/677288/), by j1987, CC0 |
 | fs_683179 | [Fireball](https://freesound.org/s/683179/), by NearTheAtmoshphere, CC0 |

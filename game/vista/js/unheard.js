@@ -14,7 +14,8 @@ export const HELD=new Set([
  'steps-kilnsand',
  'mjolnir-hide',    // the plain blow on hide; till then he has the one on flesh (blade-snd.js: into)
  'mjolnir-iron',    // the bare iron made anew (mjolnir/mjolnir-hit)
- 'hand-breaks',     // fight/relic/handbreaks and handlets: silent till then, as they were
+ 'hand-breaks',     // fight/relic/handbreaks: silent till then, as it was
+ 'hand-lets',       // fight/relic/handlets: the same
  'door-warnings',   // fight/door/dr_warn_pull
  'serpent-ticks',   // fight/serpent/tick_fire
  'cave-drops',      // place/shore/cave_drop
