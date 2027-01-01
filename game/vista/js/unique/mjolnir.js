@@ -12,8 +12,8 @@ export const ID='mjolnir',HELD=new URLSearchParams(globalThis.location?.search||
 /* ---- the numbers to try ---- */
 const HEAD_=1.42,GRIP=1.16,NECK=.55;// how he holds it: fit() below
 export const HOLD=.24;// so long the button is down before a swing becomes a charge, seconds
-// at: seconds from there to each step. blows: how many of his blows one step is good for; the strongest are spent first. power: what a blow does, by step. walk: how fast he goes meanwhile, of his run
-export const CHARGE={at:[.40,.95,1.6],blows:3,power:[1,1.3,1.6,2],walk:.5};
+// at: seconds from there to each step. blows: how many of his blows one step is good for; the strongest are spent first. power: what a blow does, by step. walk: how fast he goes meanwhile, of what he goes under any blow of it (js/fight.js: ATTACK_WALK)
+export const CHARGE={at:[.40,.95,1.6],blows:3,power:[1,1.3,1.6,2],walk:1};
 // from a blow with lightning in it to those who stand near: how many, how far from one to the next (metres), what each takes
 export const ARCS=[null,{n:2,reach:3.5,damage:[12,16]},{n:3,reach:4.5,damage:[18,24]},{n:5,reach:6,damage:[26,34]}];
 // metres (farther, and it would lie outside the picture when he throws it up or down the screen), metres a second, how far beside its middle it strikes. damage: one pass takes an ordinary skeleton off his feet for good. stop: the picture holds so long at the first it meets, and three quarters of that at each one after him (over .06 the bones hold it longer of themselves: bone-hits.js). aside: how much of the blow throws them out of its way
