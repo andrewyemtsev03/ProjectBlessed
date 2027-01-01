@@ -3,6 +3,12 @@
 import {TEMPLE as T} from '../plan.mjs';
 const top=T.steps*T.rise,deep=(T.steps-1)*T.run,land=deep+T.landing,side=(z,a0,a1,w0,w1)=>{const a=Math.abs(z),s=Math.sign(z);return-s*(a<=a0?a*w0/a0:w0+(a-a0)*(w1-w0)/(a1-a0))};
 const AT=[-.119,-.085,-.053,-.024,.004,.029,.055,.079,.103,.127],TREAD=y=>{const i=AT.findIndex(t=>t>y);return i===0?1+(y-AT[0])*36:i<0?10+(y-AT[9])*36:i+(y-AT[i-1])/(AT[i]-AT[i-1])};
+/* the head of the great stair in the sea cave: the heights its seven treads were sculpted at, from the landing up, and how high the tops of its side walls lie over them along x */
+const HEAD={rise:.137,at:[-.0905,-.0665,-.0425,-.0182,.0060,.0286,.0515,.0665],wall:[[-.49,.1058],[-.39,.1045],[-.315,.1025],[-.265,.0990],[-.19,.0940],[-.115,.0885],[-.04,.0830],[.01,.0790],[.06,.0735],[.11,.0660],[.16,.0595],[.21,.0543],[.26,.0485],[.31,.0423],[.36,.0358],[.41,.0291],[.46,.0234],[.49,.0220]]},
+ line=(L,v)=>{let i=1;while(i<L.length-1&&v>L[i][0])i++;const [a,p]=L[i-1],[b,q]=L[i];return p+(q-p)*(v-a)/(b-a)},
+ headstep=y=>{const A=HEAD.at,n=A.length-1;return HEAD.rise*(y<=A[0]?(y-A[0])/.0236:y>=A[n]?n+(y-A[n])*.30/.0236:line(A.map((a,i)=>[a,i]),y))},
+ /* the walls beside the steps fell with them: here they go on nearly level, 30 cm over the floor of the hall at its head and 10 cm over it between the pillars, and only what is plain stone in them is drawn out for it, not the band on their top */
+ headwall=(x,y)=>{const lip=x<-.308?.086:Math.max(-.052,.086-.2887*(x+.308));if(y<=lip)return headstep(y);const t=line(HEAD.wall,x)-.022,top=7*HEAD.rise+(x<-.308?.30:.30-.20*(x+.308)/.798),foot=headstep(lip),band=top-.022*5.8;return y>=t?band+(y-t)*5.8:foot+(y-lip)/Math.max(.004,t-lip)*(band-foot)};
 export const PIECES={
  // the lowest riser of the sculpt is higher than the others: it goes that much deeper into the sand. Fourteen treads of 5 hundredths, then the landing, that reaches under the gate
  stair:{want:90000,err:.0016,size:4096,tint:[1,1,1],to:(x,y,z)=>[side(z,.384,.468,T.width/2,T.width/2+T.flank),(y+.1789)*top/.3299,x>-.226?-(.470-x)*deep/.696:-deep-(-.226-x)*(T.landing+.35)/.2645]},
@@ -52,6 +58,15 @@ export const PIECES={
  flight:{want:52000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[-(z+.025)*6.2,TREAD(y)*.155,(x-.475)*6.2]},
  // the stone at its head, 2.6 m
  marker:{want:24000,err:.0012,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*2.66,(y+.489)*2.66,x*2.66]},
+ /* THE HEAD OF THE GREAT STAIR, in the hall of the sea cave. The side down which it goes is +z: the riser of the landing at 0, the landing 2.6 m from there, seven steps of 13.7 cm up, and 1.2 m of its top; the landing at height 0. Four metres between its walls, as the gateway has them between its pillars. On the blocks at its head a hand, at the left of whoever comes to it from above, and a print of three toes */
+ stairhead:{want:52000,err:.0010,size:1536,rough:768,tint:[1,1,1],to:(x,y,z)=>[side(z,.2315,.3265,2.0,2.62),headwall(x,y),x>.17?(x-.17)*8.1:(x-.17)*6.4]},
+ // the stone that shuts it, 3.7 m: on it those who come up out of the sea bring the light, and the beast bows to it
+ lampstone:{want:46000,err:.0022,size:1280,rough:640,warm:true,tint:[1,1,1],to:(x,y,z)=>[-z*3.80,(y+.490)*3.80,x*3.80]},
+ // the two that stand before the pillars, each on its plinth, 3.3 m: the man with the shell, the tyrant with its head to its right
+ hallman:{want:32000,err:.0022,size:1024,rough:512,tint:[1,1,1],to:(x,y,z)=>[-z*3.36,(y+.490)*3.36,x*3.36]},
+ hallbeast:{want:36000,err:.0022,size:1024,rough:512,tint:[1,1,1],to:(x,y,z)=>[-z*3.36,(y+.490)*3.36,x*3.36]},
+ /* the lamp that hangs before it, a scalloped bowl of bronze eighty centimetres wide, its middle at 0: js/shore-lamp.js hangs it up, on chains through its three rings */
+ halllamp:{want:9000,err:.0035,size:768,rough:384,tint:[1,1,1],to:(x,y,z)=>[-z*.82,y*.82,x*.82]},
  // the foot of an old tree. Its crown grows on it as leaves (js/shore-plants.js: old), 5.6 m up, and hides the cut
  oldtree:{want:22000,err:.0024,size:2048,tint:[1,1,1],to:(x,y,z)=>[x*5.8,(y+.490)*5.8,z*5.8]},
  /* THE NESTING GROUND. The great nest, heaped up of rotting fern: size 1 is the first of NESTS (plan.mjs), eight metres with the sand that is raked up against it, its ring 5.4 m wide from crest to crest. The side on which it is trodden low is its right, seen from before */

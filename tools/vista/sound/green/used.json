@@ -106,6 +106,15 @@
   "fs_811939": [
    "twin-drag 09"
   ],
+  "fs_855751": [
+   "twin-board 01"
+  ],
+  "fs_855752": [
+   "twin-board 02"
+  ],
+  "fs_855753": [
+   "twin-board 03"
+  ],
   "jv_dragslide": [
    "twin-drag 07"
   ],
@@ -130,12 +139,13 @@
  },
  "ropemen": {
   "bsb_3421": [
-   "rope-cord-tight 04",
-   "works-rope 03"
+   "rope-cord-tight 04"
   ],
   "bsb_3422": [
-   "rope-cord-tight 06",
-   "works-rope 05"
+   "rope-cord-tight 06"
+  ],
+  "fs_108521": [
+   "rope-shove-again 03"
   ],
   "fs_137711": [
    "rope-cord-tight 02"
@@ -143,17 +153,23 @@
   "fs_179360": [
    "rope-stone-hit 06"
   ],
+  "fs_185543": [
+   "rope-hit-again 02"
+  ],
+  "fs_190396": [
+   "rope-shove-again 01"
+  ],
   "fs_197404": [
    "rope-steps 01"
   ],
   "fs_235702": [
    "rope-man-falls 01"
   ],
-  "fs_347391": [
-   "rope-hook-drag 02"
+  "fs_319224": [
+   "rope-soft-again 01"
   ],
-  "fs_384245": [
-   "rope-shove 01"
+  "fs_427973": [
+   "rope-shove-again 02"
   ],
   "fs_468267": [
    "rope-cord-tight 03"
@@ -164,8 +180,8 @@
   "fs_567701": [
    "rope-stone-hit 01"
   ],
-  "fs_573691": [
-   "rope-shove 02"
+  "fs_593948": [
+   "rope-hit-again 01"
   ],
   "fs_611412": [
    "rope-sling 01"
@@ -185,14 +201,12 @@
   "fs_764968": [
    "rope-stone-hit 03"
   ],
+  "fs_799521": [
+   "rope-drag-again 01",
+   "rope-drag-again 02"
+  ],
   "fs_850273": [
    "rope-steps 03"
-  ],
-  "fs_853588": [
-   "rope-stone-hit 08"
-  ],
-  "fs_875462": [
-   "rope-sling 05"
   ]
  },
  "haulers": {
