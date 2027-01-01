@@ -27,6 +27,20 @@ export const VIEWS={
  /* the clock and the ropes: all of it, from the boards to the hands of the clock */
  bellwraith:{rest:{pitch:31,dist:16,fov:48,max:20,turn:[3.4,30],keep:[6,2.5,6],near:[3,.03]},fight:{pitch:37,dist:17,fov:45,max:22,turn:[3.4,30],keep:[6,2.5,6],near:[3,.03]}}};
 import * as THREE from 'three';
+/* THE LOST SHORE, where he roams. What goes on comes first: chest, a great one that fights him (by its name in roam-places.js), hunt (a pack is after him); else the spot he is at (at: x, z; r: metres from there; the first that holds him), else the open beach. To tune a spot change its four numbers; headland, nests, cave and glade are only a first guess */
+export const SHORE={
+ beach:{pitch:30,dist:15,fov:50,max:28},
+ spots:[
+  {id:'temple',at:[1,0],r:13,pitch:23,dist:14.3,fov:56,max:26},/* the gate and the great statue stand up against the sky */
+  {id:'lair',at:[-29,-33],r:19,pitch:28,dist:15,fov:52,max:28},
+  {id:'glade',at:[-65,-32],r:12,pitch:40,dist:14,fov:45,max:22},
+  {id:'nests',at:[54,-18],r:17,pitch:32,dist:15,fov:49,max:28},
+  {id:'headland',at:[78,-7],r:13,pitch:29,dist:15,fov:51,max:28},
+  {id:'cave',at:[98,-5],r:10,pitch:42,dist:13,fov:44,max:20}],
+ hunt:{pitch:37,dist:15.5,fov:46,max:28},
+ tyrant:{pitch:35,dist:18.5,fov:49,max:30},/* twelve metres of him, with plough and tail */
+ clubtail:{pitch:36,dist:16.5,fov:47,max:28},
+ chest:{pitch:36,dist:9.5,fov:42,ahead:.5}};
 const KEYS=['pitch','dist','fov','yaw','max','ox','oz'],off=(p,a,most)=>p>a?-most*Math.tanh((p-a)/most):p<-a?most*Math.tanh((-p-a)/most):0,W=3.6;
 export const single=()=>new URLSearchParams(globalThis.location?.search||'').get('cam')==='one';
 // where the cursor points, at the height of his chest: F.aim. From a low eye it may stand in the sky; then it means the way from him to there, as far as the ground goes
@@ -34,12 +48,15 @@ const at=new THREE.Vector2(),him=new THREE.Vector3();
 export function pointed(F){const I=F.input,C=F.rig.cam,y=F.pos.y+.9,x=I.mx/innerWidth*2-1,z=1-I.my/innerHeight*2,ray=F.ray,hit=()=>{ray.setFromCamera(at,C);const o=ray.ray,k=(y-o.origin.y)/o.direction.y;if(!(k>0&&k<90))return false;F.aim.copy(o.direction).multiplyScalar(k).add(o.origin);return true};at.set(x,z);if(hit())return;
  him.copy(F.pos).setY(y).project(C);let a=0,b=1;for(let i=0;i<14;i++){const m=(a+b)/2;at.set(him.x+(x-him.x)*m,him.y+(z-him.y)*m);if(hit())a=m;else b=m}}
 export class Views{
- constructor(F,who){this.F=F;const g=F.rig.g;this.home={pitch:g.pitch,dist:g.dist,fov:g.fov,yaw:g.yaw,max:g.max,min:g.min,ox:0,oz:0};g.ox=g.oz=0;this.V=single()?null:VIEWS[who];this.v={};this.want={...this.home};this.cut=true}
+ constructor(F,who,place){this.F=F;const g=F.rig.g;this.home={pitch:g.pitch,dist:g.dist,fov:g.fov,yaw:g.yaw,max:g.max,min:g.min,ox:0,oz:0};g.ox=g.oz=0;this.V=single()?null:VIEWS[who]||(place==='shore'?SHORE:null);this.v={};this.want={...this.home};this.cut=true}
  // which of them is asked for now
- name(){const f=this.F.f;return this.V.chest&&this.F.state==='open'?'chest':!f||f.state==='sleep'||f.dead&&f.st>2?'rest':'fight'}
+ name(){if(this.V===SHORE)return this.roams();const f=this.F.f;return this.V.chest&&this.F.state==='open'?'chest':!f||f.state==='sleep'||f.dead&&f.st>2?'rest':'fight'}
+ roams(){const F=this.F,R=F.him,V=this.V;if(F.state==='open')return'chest';if(!R?.alone)return this.spot(F.pos);for(const l of R.alone)if(V[l.kind.id]&&(l.dead?l.M.f.st<3:l.mode==='fight'||l.mode==='warn'))return l.kind.id;return R.hunted?'hunt':this.spot(F.pos)}
+ // once at a spot he has to go two metres out of it again
+ spot(p){const q=this.V.spots.find(q=>Math.hypot(p.x-q.at[0],p.z-q.at[1])<q.r+(this.here===q?2:0));this.here=q;return q||'beach'}
  // a blow is landing, on him or on them
  get hot(){const F=this.F;return F.stop>0||(F.fx?.cam?.shake||0)>.2||F.state==='hurt'||F.state==='held'}
- aim(){const o=this.V[this.name()]||this.V.fight,t=this.want;for(const k of KEYS)t[k]=o[k]??this.home[k];if(o.side){t.yaw=this.home.yaw+o.side;t.ox=Math.sin(this.F.face)*o.ahead;t.oz=Math.cos(this.F.face)*o.ahead;return t}if(o.turn){const [by,most]=o.turn;t.yaw=this.home.yaw-most*Math.tanh(this.F.pos.x*by/most)}if(o.near)t.dist*=1-Math.min(.25,Math.max(0,this.F.pos.z-o.near[0])*o.near[1]);if(o.keep){const [x,z,most]=o.keep;t.ox=off(this.F.pos.x,x,most);t.oz=Math.min(0,off(this.F.pos.z,z,most))}return t}
+ aim(){const n=this.name(),o=typeof n==='string'?this.V[n]||this.V.fight:n,t=this.want;for(const k of KEYS)t[k]=o[k]??this.home[k];if(o.ahead){t.yaw=this.home.yaw+(o.side||0);t.ox=Math.sin(this.F.face)*o.ahead;t.oz=Math.cos(this.F.face)*o.ahead;return t}if(o.turn){const [by,most]=o.turn;t.yaw=this.home.yaw-most*Math.tanh(this.F.pos.x*by/most)}if(o.near)t.dist*=1-Math.min(.25,Math.max(0,this.F.pos.z-o.near[0])*o.near[1]);if(o.keep){const [x,z,most]=o.keep;t.ox=off(this.F.pos.x,x,most);t.oz=Math.min(0,off(this.F.pos.z,z,most))}return t}
  step(dt){if(!this.V)return;const r=this.F.rig,g=r.g,at={};if(r.mode!=='game')return;if(r.cut||this.cut){this.cut=false;this.aim();for(const k of KEYS){at[k]=this.want[k];this.v[k]=0}}
   else{if(!(dt>0))return;if(!this.hot)this.aim();const n=Math.max(1,Math.ceil(dt/.02)),h=dt/n;for(const k of KEYS){let x=k==='max'?this.want.max:g[k],v=this.v[k]||0;if(k!=='max')for(let i=0;i<n;i++){v+=(W*W*(this.want[k]-x)-2*W*v)*h;x+=v*h}this.v[k]=v;at[k]=x}}
   /* nearer or farther than the view stands, by the wheel: kept */const by=at.dist/g.dist;r.gd*=by;r.gdT*=by;Object.assign(g,at);/* the wheel's nearest goes with it */g.min=this.home.min*Math.min(1,at.dist/this.home.dist);r.gdT=Math.max(g.min,Math.min(g.max,r.gdT));const L=this.F.fx?.look;if(L)L.pitch=g.pitch}
