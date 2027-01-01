@@ -16,8 +16,10 @@ Made like the shore's (`../shore-foes/`), whose steps are used where they fit. T
 8. `python $K/8_dump.py $W`: rest pose, lids, 5000 bristles
 9. `FOE_DIR=world/foes node $S/9_pack.mjs $W` *
 
-To look: `node $K/sketch.mjs out.jpg "charge:0-1"` draws the moves without a browser; `node $K/look.mjs stand|fight|near|dead` takes pictures of the running game.
+To look: `node $K/sketch.mjs out.jpg "charge:0-1"` draws the moves without a browser; `node $K/look.mjs stand|fight|near|dead|pair|toss` takes pictures of the running game.
 
 ## To place a pack
 
 In a place that is opened with `?roam=<name>` (`js/roam-places.js`) add to its `pack` anchors `{id:'hogs1',position:[x,z],radius:5,kind:'hog'}`; `size:4` fixes how many. Give a pack at least 12 m of flat, open ground, with something solid at the edge for them to run into.
+
+Sizes, attacks, warnings and how the pack behaves follow the Tusk hog's card in `design/world/first-green/creatures.md`. A hog that runs into an animal of another kind dazes itself and hurts that one by its own rules (`roam-hog.js`: rams); what is too heavy to be shoved is a wall to it.

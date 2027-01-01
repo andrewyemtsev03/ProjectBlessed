@@ -10,8 +10,8 @@ for q,p in zip(L['uv'][L['i']]*S-.5,L['p'][L['i']]):
 I=nd.distance_transform_edt(~cov,return_distances=False,return_indices=True);X=X[I[0],I[1]]
 ridge=lambda z:np.interp(z,[-.9,-.7,-.5,-.34,-.2,-.1,0,.1,.3,.45,.56,.66],[.70,.78,.81,.81,.84,.90,.94,.94,.89,.80,.79,.75])
 def coat(rgb,x,y,z):# the fur's own colour, wherever a hair stands
- g=(rgb@K)[...,None];d=rgb-g;crest=(ss((y-ridge(z)+.035)/.07)*ss((z+.95)/.25)*ss((.70-z)/.10)*ss((.15-abs(x))/.06))[...,None];low=ss((.34-y)/.12)[...,None]
- dark=.47*g**1.14*np.array([1.03,.985,.92],'f4')+d*.50;pale=(.66*g**.98)*np.array([1.03,.985,.88],'f4')+d*.55;mud=.86*g*np.array([1.03,.98,.89],'f4')+d*.6;c=dark*(1-crest)+pale*crest;return np.clip(c*(1-low)+mud*low,0,1)
+ g=(rgb@K)[...,None];d=rgb-g;crest=(ss((y-ridge(z)+.07)/.06)*ss((z+.95)/.25)*ss((.78-z)/.08)*ss((.085-abs(x))/.045))[...,None];low=ss((.34-y)/.12)[...,None]
+ dark=.36*g**1.14*np.array([1.03,.985,.92],'f4')+d*.50;pale=(1.5*g**.98)*np.array([1.03,.985,.88],'f4')+d*.55;mud=.86*g*np.array([1.03,.98,.89],'f4')+d*.6;c=dark*(1-crest)+pale*crest;return np.clip(c*(1-low)+mud*low,0,1)
 x,y,z=X[...,0],X[...,1],X[...,2];a=abs(x);lum=C@K;soft=nd.gaussian_filter(C,(3,3,0));H=np.clip(C+.55*(C-soft),0,1);col=coat(H,x,y,z)
 warm=C[...,0]-C[...,2];tusk=(a>.070)&(z>.77)&(z<.885)&(y>.485)&(warm>.20)&(lum>.33);tusk=nd.gaussian_filter(nd.binary_closing(tusk,iterations=3).astype('f4'),1.2)[...,None]
 scar=(ss((C[...,0]-C[...,1]-.105)/.06)*(1-tusk[...,0])*(y>.42)*(z<.60))[...,None];col=col*(1-.75*scar)+np.clip(np.stack([lum*1.02,lum*.56,lum*.46],-1),0,1)*.75*scar

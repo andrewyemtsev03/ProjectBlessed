@@ -15,8 +15,8 @@ export const CLIPS={
  notice:{len:.7,at:{squeal:.26}},snort:{len:.5,at:{snort:.2}},
  walk:{len:1,loop:1},trot:{len:1,loop:1},run:{len:1,loop:1},circle:{len:1,loop:1},ready:{len:2.6,loop:1},
  /* the wind-up: it drops its head, tears the ground twice behind it with one fore foot, and for the last third of a second is wound up and still */
- charge_wind:{len:1.1,next:'charge',at:{scrape:.24,scrape2:.52,lock:.70}},charge:{len:.9},charge_rest:{len:.95,next:'idle',at:{skid:.04}},
- toss_wind:{len:.55,next:'toss',at:{lock:.62}},toss:{len:.13,next:'toss_rest',at:{hooks:.3}},toss_rest:{len:.8,next:'idle'},
+ charge_wind:{len:.75,next:'charge',at:{scrape:.24,scrape2:.52,lock:.67}},charge:{len:1},charge_rest:{len:.9,next:'idle',at:{skid:.04}},
+ toss_wind:{len:.6,next:'toss',at:{lock:.70}},toss:{len:.12,next:'toss_rest',at:{hooks:.3}},toss_rest:{len:.7,next:'idle'},
  crash:{len:.5,next:'dazed',at:{knock:.02}},dazed:{len:2.4,loop:1},
  flinch:{len:.4,next:'idle'},reel:{len:.5,next:'idle'},thrown:{len:.6,loop:1},land:{len:.9,at:{}},up:{len:.55,next:'idle'},die:{len:1.3,at:{body_down:.36}},held:{len:1,loop:1}};
 

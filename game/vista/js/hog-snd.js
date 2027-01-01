@@ -4,8 +4,8 @@
 import {ShoreSound,hears,R} from './shore-snd.js';
 export {hears};
 export const LIST={
- 'club-grunt':8,    // wanted: short wild boar grunts, close, dry, 8 of them
- 'runner-yelp':7,   // wanted: boar squeals. One long alarm squeal for the one that has found him, short ones for pain
+ 'club-grunt':8,    // wanted: short wild boar grunts, close, dry, 8 of them; and the hard warning snort of the one that has found him
+ 'runner-yelp':7,   // wanted: boar squeals cut short, for the charge and for pain
  'club-breath':2,   // wanted: snuffling and blowing with the snout in the earth
  'club-scrape':3,   // wanted: a cloven hoof raking back over earth, and over stone
  'club-furrow':2,   // wanted: four hooves that brake on earth, on stone
@@ -20,7 +20,7 @@ export class HogSound extends ShoreSound{
  constructor(ear){super(ear,LIST,11);this.answers=0;this.hit={}}
  squeal(at,o){return this.speaks('runner-yelp',{at,far:20,w:.14,must:true,most:2,...o},.1)}
  hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0,a=this.blow(e),S=(n,o)=>this.say(n,{at,far:10,w:.08,...o});
-  if(name==='calls'){this.answers=2;this.squeal(at,{g:1.15,r:.66,vary:.04})}
+  if(name==='calls'){this.answers=2;this.speaks('club-grunt',{at,far:20,w:.14,must:true,most:2,g:1.35,r:1.2,vary:.04},.1)}
   else if(name==='alert'){if(this.answers>0&&S('club-grunt',{g:.9,r:1.7,gap:.12,most:2}))this.answers--}
   else if(name==='gives_up')S('club-grunt',{g:.8,r:1.45});
   else if(name==='steps')S('runner-step',{g:e.run?1.25:.5,r:e.run?.84:.95,gap:e.run?.05:.1,most:4,far:8,w:.05,vary:.09});
