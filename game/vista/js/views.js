@@ -26,6 +26,8 @@ export const VIEWS={
  ropemen:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:41,dist:16.5,fov:43,max:30}},
  watch:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:42,dist:17,fov:43,max:31}},
  haulers:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:15.5,fov:43,max:29}},
+ /* a block that goes round him at seven metres, and lanes of eleven: far enough back to see the whole ring */
+ quarryking:{rest:{pitch:25,dist:16,fov:52,max:28},fight:{pitch:43,dist:17.5,fov:43,max:32}},
  barnhogs:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:14.6,fov:43,max:28}},
  /* the old view of this field: the burning ring lying wide in the dark, the red moon over it. She wakes against the sky. In the fight near and steep: her body lies two metres high all round him, and he has to be seen over it; going back a little for both heads is hers (gpu/foes/serpent-fx.js) */
  serpent:{rest:{pitch:21,dist:14.5,fov:56,max:22},wake:{pitch:31,dist:13,fov:50,max:22},fight:{pitch:46,dist:14,fov:41,max:22}},
