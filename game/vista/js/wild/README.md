@@ -63,6 +63,9 @@ Six materials (turf, earth, sand, rock, floor of a wood, shingle: `tools/vista/w
 - **`far`**: like `things`, for what is seen over the water from a long way off: the wood on the island's near shore. Take it out when the Lost Shore itself is set in.
 - **`spread`** is the only rule that sets plants by itself: ferns and low bushes, `every` so many metres inside such an area, a `share` of them, never on a way, never inside `not`. Nothing large goes in there.
 - **Another stretch**: copy the file, give it its own `id`, `way` (a name in `grey.json`) and `long`, and put it into `STRETCHES` in `dress/plan.js`.
+- **The edge of the jungle** is written like the walls, a letter a plant: `...hem(1150,-8.3,'BTFByF')` from metre 1150 on, 8.3 m to the left, one every 1.6 m; the letters are at `HEM` in `carved-road.js`. On the right of the road stands what throws its shade on the slabs (T 8 to 11 m off, L 12 to 15, g 14 to 24), on the eye's side only low things.
+- **The kit's plants**: `treefern-8`, `treefern-12`, `cycad-2`, `cycad-3` (`crown` in `kit.js`: leaflets that sway and throw the shade of leaflets). `treefern` is the small one, 3 m high.
+- **A model that is not made yet** has `maybe:'another kind'` in `kit.js` (`moss_grass`, `step_stone`, `fig`, `reed`, `mangrove`): that kind stands for it. When its file is in `assets/world/green/<name>/<name>.glb`, run `kit.mjs` and it is used; nothing else changes.
 - **Another model**: a line in `kit.js` with a file that is already under `assets/`, then `kit.mjs` (below).
 
 ## What is baked, and when to run it again
