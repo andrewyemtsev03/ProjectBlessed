@@ -1,5 +1,6 @@
 /* WHERE EVERY PLANT OF THE SHORE STANDS, by hand. node plants.mjs writes assets/shore/plants.json and says what stands where one walks and what would hide him from the camera.
    A line is one plant: C cycad size, height of its trunk | T tree fern size, height | F fern size | B bush half its width, height | U round leaves size | S young cycad size | D dry frond lying on the sand, turn | R boulder size (1: 2.6 m wide), turn, how far it leans (degrees)
+   H a stand of horsetails, in wet ground and in the shallows: how high, how far it reaches
    K the roof of an old tree: size of its leaves, half its width, height of its lowest leaves. The trees one sees the trunk of stand in things.mjs (oldtree) and get their roof here by themselves
    Along the jungle they stand in groups. Each was put together by hand (GROUPS: right along the edge, out toward the open sand) and is set by hand: G name x z turn (degrees: where its front looks; 0 the sea, 90 east) size. No two that lie within one picture are the same */
 import fs from 'node:fs';import {fileURLToPath} from 'node:url';import {at} from './land.mjs';import {read} from './things.mjs';
@@ -41,6 +42,48 @@ R -43.1 -12.5 .46 70 5 | R -42.2 -12.3 .22 240 | R -52.9 -13.0 .34 160 | R -34.0
 K -98.6 -15.5 1.0 3.2 5.2 | K -94.6 -20.6 1.1 3.5 5.8 | K -87.6 -20.8 1.05 3.4 5.3 | K -80.2 -23.0 1.1 3.5 5.9 | K -90.6 -27.2 1.0 3.3 5.4 | K -84.0 -29.2 1.15 3.6 6.0 | K -99.4 -24.6 1.0 3.2 5.5 | K -77.8 -30.4 1.0 3.2 5.2 | K -96.0 -31.6 1.1 3.4 5.7 | K -89.0 -35.0 1.05 3.4 5.6 | K -81.6 -36.6 1.1 3.5 5.9
 K -55.0 -27.8 1.0 3.2 5.3 | K -49.8 -24.6 1.1 3.4 5.8 | K -53.2 -34.6 1.1 3.5 5.8 | K -48.4 -31.0 1.0 3.2 5.2 | K -49.2 -39.4 1.1 3.5 5.7
 #
+# THE LAIR. The rock at its gate, before which it can be made to run (plan.mjs: STOPS), and smaller ones by it
+R -18.9 -26.2 1.12 205 -4 | R -17.5 -24.9 .46 40 6 | R -19.9 -24.6 .24 130
+# its north, behind the fallen giant: old trees whose trunks one sees, the wood close and dark between them
+G lean -39.9 -46.3 52 | G roots -34.3 -49.3 24 | G bank -29.4 -51.0 2 | G roots -24.6 -51.1 0 | G pair -20.4 -49.6 -26 | G roots -17.0 -43.9 -62 .95
+G thick -43.2 -49.4 50 | G thick -38.6 -54.4 20 | G thick -29.8 -54.8 0 | G thick -20.4 -54.4 -14 | G fernery -14.8 -50.6 -40 | G thick -33.0 -58.0 0 | G thick -25.0 -58.4 0
+# its east, as far as the passage
+G treefern -13.0 -40.2 -84 | G round -12.6 -36.0 -96 .95 | G thick -9.4 -42.6 -70 | G fernery -8.6 -37.6 -80 | G thick -9.8 -33.4 -70 .95
+# its west, in the shade of the wood: low where one looks over it
+G treefern -44.2 -41.4 64 | G round -44.5 -36.6 80 | G low -45.0 -32.0 92 | G bank -44.5 -27.4 102 .95 | G low -43.0 -23.4 122 | G low -39.9 -20.0 134
+G thick -48.6 -43.0 60 | G thick -48.6 -37.4 80 | G thick -48.8 -31.6 90 | G thick -48.2 -25.8 104 | G thick -45.2 -20.6 126 .95
+# along the passage to the forecourt: low on the side one looks from
+G round -11.6 -31.0 -52 .95 | G treefern -10.0 -27.2 -66 | G bank -9.8 -23.6 -84 .9 | F -17.4 -26.1 .9 | F -16.3 -26.3 .8 | U -15.5 -25.7 .9 | F -16.7 -25.0 1.0 | G low -14.9 -25.0 118 .85
+G thick -6.6 -30.0 -60 | G thick -5.6 -25.2 -80 .95
+# the roof over all that
+K -41.4 -51.0 1.05 3.4 5.7 | K -30.0 -56.0 1.1 3.5 5.9 | K -19.2 -52.8 1.05 3.4 5.6 | K -9.4 -45.8 1.1 3.5 5.9 | K -7.0 -39.2 1.0 3.2 5.4 | K -6.2 -32.4 1.05 3.3 5.6 | K -3.4 -26.6 1.0 3.2 5.4
+K -47.2 -47.4 1.05 3.4 5.7 | K -38.4 -58.4 1.1 3.5 5.9 | K -22.6 -58.6 1.05 3.4 5.6 | K -14.2 -56.0 1.1 3.5 5.8 | K -7.6 -52.0 1.05 3.4 5.7 | K -50.6 -44.4 1.05 3.3 5.6
+#
+# THE RIVER. At the beach it lies open. Stones lie at the head and at the foot of its island and on the bend of the west bank, horsetails stand with their feet in the water
+R 31.75 -13.55 .62 20 4 | R 32.75 -12.9 .38 140 | R 30.95 -13.15 .25 250 -6 | R 31.05 -5.75 .34 80 | R 30.5 -6.3 .18 10
+R 27.55 -6.7 .80 205 -5 | R 26.5 -7.75 .46 60 | R 28.6 -5.75 .38 130 7 | R 27.25 -5.25 .20 300 | R 36.5 -10.9 .55 70 | R 37.3 -10.1 .26 190 8 | R 35.6 -9.3 .30 330
+H 32.45 -11.3 1.8 .75 | H 32.5 -8.2 1.6 .6 | H 30.65 -7.6 1.3 .45 | H 26.7 -10.3 1.9 .8 | H 27.1 -12.2 1.9 .75 | H 26.9 -9.0 1.4 .5 | H 35.2 -12.9 1.85 .8 | H 34.6 -14.6 1.6 .6
+# up the valley, its west bank: low at the water, tree ferns behind, the great trees stand back so that the sun comes in
+H 26.9 -16.4 1.7 .6 | H 26.5 -20.3 1.9 .8 | H 27.0 -21.9 1.5 .5 | H 26.0 -27.9 2.0 .85 | H 25.9 -33.4 1.9 .7 | H 26.6 -37.2 2.0 .8 | H 27.9 -38.4 1.6 .55
+G bank 24.2 -24.6 90 .95 | G treefern 24.3 -30.2 88 | G pair 25.0 -35.9 80 | G round 26.3 -40.9 54 .95
+G thick 20.6 -25.8 90 | G thick 20.4 -31.6 90 | G fernery 21.2 -37.2 80 | G thick 22.2 -42.2 64 | G thick 12.4 -25.4 0 | G thick 17.0 -24.2 30 | G thick 16.6 -29.6 90 | G thick 16.4 -35.6 90 | G thick 17.6 -41.4 70
+# its east bank, a tongue of wood between the river and the nests
+G round 35.3 -21.4 -90 .95 | G low 34.7 -26.7 -86 .9
+F 38.6 -27.4 .95 | F 39.3 -26.0 .9 | U 40.1 -24.9 .95 | F 41.2 -23.7 1.0 | S 41.5 -22.5 .85 | F 41.1 -21.3 .95 | F 40.2 -20.2 1.0 | U 39.7 -18.3 .95 | F 40.0 -16.6 .95
+T 36.5 -22.9 1.15 2.8 | B 37.0 -26.6 1.25 1.5 | B 38.4 -25.2 1.2 1.4 | B 39.4 -23.2 1.25 1.5 | B 39.3 -21.3 1.25 1.6 | B 36.8 -20.8 1.3 1.9 | C 38.2 -18.9 1.15 1.5 | B 38.6 -17.1 1.2 1.6 | B 36.7 -17.7 1.25 1.7
+F 35.9 -16.8 .95 | F 35.9 -15.3 .9 | S 36.6 -14.5 .9 | F 37.6 -13.8 .85 | C 38.5 -14.9 1.1 .9 | F 38.9 -13.3 .9 | U 39.9 -14.1 .95 | F 40.5 -15.4 .9 | B 37.3 -16.0 1.15 1.4 | R 36.9 -12.9 .42 64 | R 37.7 -12.6 .19 200 | R 41.0 -14.2 .28 30 6
+H 33.1 -22.7 1.8 .6 | H 33.9 -17.4 1.9 .8 | H 32.9 -29.0 1.9 .7 | H 36.7 -35.0 1.9 .8 | H 36.9 -36.9 1.7 .6
+# where one climbs out of the valley to the nests: what stands on this side of the way looks down to the river
+G roots 39.1 -32.8 -56 | G lean 38.1 -36.3 -78 .95 | G treefern 41.5 -29.3 -52 .95 | G pair 44.6 -27.8 -14 .85 | G roots 37.6 -40.8 -60 .95
+G thick 41.8 -38.6 -60 | G thick 45.6 -35.2 -40 | G fernery 45.4 -31.6 -30 | G thick 49.2 -32.0 -10 | G thick 49.6 -36.8 -20 | G thick 44.4 -42.8 -50
+# stones in the run of the water and round the pool
+R 29.0 -17.2 .64 30 6 | R 30.3 -18.2 .38 200 | R 28.1 -24.4 .66 110 -5 | R 29.2 -25.4 .36 40 | R 31.0 -27.4 .58 250 5 | R 31.9 -26.5 .30 90 | R 34.9 -39.4 .76 15 -4 | R 35.7 -38.2 .40 160 | R 28.6 -40.2 .82 220 6 | R 29.6 -41.4 .46 75 | R 28.2 -38.8 .34 310
+# beside the fall and above it
+T 27.2 -46.6 1.15 2.6 | F 28.1 -45.1 1.0 | F 27.0 -44.5 1.05 | U 26.0 -45.5 1.05 | B 26.4 -47.9 1.3 1.8 | B 29.0 -48.8 1.3 1.7 | G roots 24.6 -44.0 40
+F 31.3 -47.4 1.1 | F 32.8 -46.9 1.0 | F 35.0 -45.7 1.0 | U 33.9 -46.8 1.05 | C 36.2 -45.9 1.1 .9 | T 31.0 -49.2 1.2 2.6 | T 37.9 -45.4 1.15 2.4 | F 37.2 -44.6 1.0 | F 38.8 -44.0 1.05 | B 33.2 -49.0 1.3 1.8 | B 35.4 -48.2 1.3 1.8 | B 39.6 -46.0 1.3 1.8 | B 37.4 -47.6 1.3 1.9 | B 30.2 -50.8 1.35 2.0 | B 33.4 -51.2 1.35 2.0 | B 41.8 -45.2 1.3 1.9
+# the roof over the valley
+K 17.4 -26.8 1.0 3.2 5.4 | K 16.8 -33.4 1.05 3.3 5.6 | K 17.8 -40.0 1.1 3.5 5.8 | K 12.0 -29.6 1.05 3.4 5.6 | K 11.4 -36.8 1.1 3.5 5.9 | K 15.6 -46.0 1.05 3.4 5.6 | K 29.4 -53.4 1.05 3.4 5.7 | K 35.8 -52.0 1.1 3.5 5.9 | K 42.2 -49.4 1.05 3.4 5.6 | K 46.6 -44.6 1.1 3.5 5.8 | K 46.4 -38.8 1.0 3.2 5.4 | K 51.4 -39.8 1.05 3.4 5.7 | K 50.6 -34.0 1.0 3.2 5.4 | K 21.6 -52.4 1.1 3.5 5.8
+#
 # THE FORECOURT
 # the tip of the wood west of the stair: the first green one sees, as in the approved picture
 C -15.8 -9.9 1.12 .95
@@ -48,10 +91,10 @@ F -17.0 -9.2 1.10 | F -14.7 -9.3 .95 | F -15.8 -8.5 .70 | F -18.1 -10.2 1.15 | F
 B -17.3 -12.0 1.25 1.7 | B -14.7 -12.0 1.1 1.5 | B -19.9 -12.1 1.15 1.4 | U -18.6 -11.9 1.05
 T -16.0 -13.0 1.12 2.7
 # its western edge toward the lair, its eastern along the passage
-F -20.9 -12.4 1.05 | B -21.6 -13.6 1.2 1.6 | F -22.8 -13.8 1.1 | C -22.4 -15.6 1.05 1.2 | F -24.0 -15.9 .95 | B -22.7 -17.6 1.2 1.5 | F -23.0 -19.0 1.1 | F -22.4 -20.0 1.0
+F -20.9 -12.4 1.05 | B -21.6 -13.6 1.2 1.6 | F -22.8 -13.8 1.1 | C -22.0 -14.9 1.05 1.2 | F -23.4 -15.2 .95 | B -21.4 -16.6 1.2 1.5
 F -14.0 -13.7 1.05 | F -14.0 -15.4 1.0 | U -14.3 -16.9 1.0 | F -13.9 -18.6 1.1 | B -15.2 -15.8 1.15 1.7 | B -15.1 -18.6 1.2 1.8 | F -14.2 -20.6 1.05 | B -15.4 -21.6 1.2 1.7
 # inside
-T -20.4 -14.8 1.15 3.1 | B -18.2 -14.4 1.3 2.0 | U -19.6 -13.6 1.1 | B -17.3 -16.4 1.3 1.9 | B -20.9 -16.9 1.35 2.1 | F -19.0 -16.2 1.2 | T -17.6 -18.9 1.1 3.4 | B -19.6 -19.0 1.3 2.0 | B -21.2 -18.9 1.3 1.7 | F -20.7 -20.6 1.2 | B -18.0 -21.4 1.35 2.1 | U -16.4 -20.2 1.1
+T -20.4 -14.8 1.15 3.1 | B -18.2 -14.4 1.3 2.0 | U -19.6 -13.6 1.1 | B -17.3 -16.4 1.3 1.9 | B -20.9 -16.9 1.35 2.1 | F -19.0 -16.2 1.2 | T -17.6 -18.9 1.1 3.4 | B -18.6 -19.4 1.3 2.0 | B -19.0 -17.7 1.3 1.7 | F -18.9 -21.6 1.2 | B -18.0 -21.4 1.35 2.1 | U -16.4 -20.2 1.1
 # between the passage and the temple: a cycad leans over the flank of the stair
 C -9.7 -10.3 1.0 1.25
 F -9.8 -8.9 1.0 | F -8.7 -9.1 .80 | U -9.3 -9.6 .9 | F -9.4 -12.0 1.05 | B -8.7 -13.6 1.0 1.6 | F -9.6 -14.6 1.0 | B -8.6 -16.0 1.1 1.8 | F -9.7 -17.4 1.05 | T -8.4 -18.3 1.1 3.2 | B -9.4 -19.8 1.15 1.8 | F -10.1 -21.4 1.0 | B -8.4 -21.8 1.2 1.9
@@ -78,13 +121,13 @@ R 13.0 -8.45 .38 62 | R 12.35 -8.25 .16 200 8 | R 16.5 -8.25 .21 140 | R 20.2 -8
 R 9.95 -2.05 .15 80 | R 10.1 -1.6 .08 10
 # what the wind has thrown down
 D -13.2 -8.0 70 | D 18.9 -7.5 205`;
-const KIND={C:['cycad','s','h'],T:['treefern','s','h'],F:['fern','s'],B:['broad','r','h'],U:['umbrella','s'],S:['sago','s'],D:['dry','turn'],R:['rock','s','turn','tip'],K:['crown','s','r','h']},plants=[],bad=[],r2=v=>+v.toFixed(2);
+const KIND={C:['cycad','s','h'],T:['treefern','s','h'],F:['fern','s'],B:['broad','r','h'],U:['umbrella','s'],S:['sago','s'],D:['dry','turn'],R:['rock','s','turn','tip'],K:['crown','s','r','h'],H:['horsetail','s','r']},plants=[],bad=[],r2=v=>+v.toFixed(2);
 const num=(q,l)=>l.map(v=>{if(!Number.isFinite(+v))throw Error('cannot read: '+q);return+v}),add=(q,to)=>{const [k,...l]=q.trim().split(/\s+/),[x,z,...n]=num(q,l),[kind,...names]=KIND[k],o={};names.forEach((a,i)=>{if(n[i]!==undefined)o[a]=n[i]});to.push([kind,x,z,o])};
 const groups={};{let g;for(const l of GROUPS.split('\n')){if(!l.trim())continue;if(l[0]==='='){groups[l.slice(1).split(':')[0].trim()]=g=[];continue}for(const q of l.split('|'))add(q,g)}}
 for(const l of LIST.split('\n')){if(!l.trim()||l[0]==='#')continue;for(const q of l.split('|')){if(q.trim()[0]!=='G'){add(q,plants);continue}/* a group, turned and set down; a little larger or smaller as a whole */const [,name,...w]=q.trim().split(/\s+/),[x,z,turn=0,k=1]=num(q,w);if(!groups[name])throw Error('no such group: '+q);const a=turn*Math.PI/180,c=Math.cos(a),s=Math.sin(a);for(const [kind,u,v,o] of groups[name]){const p={...o};for(const e of ['s','r','h'])if(p[e]&&kind!=='rock')p[e]=r2(p[e]*k);if(p.turn!==undefined)p.turn=r2(p.turn+turn);plants.push([kind,r2(x+(u*c+v*s)*k),r2(z+(-u*s+v*c)*k),p])}}}
 /* the old trees whose trunks stand there (things.mjs) */for(const t of read())if(t.kind==='oldtree'&&t.id!=='dead_giant'){const k=t.size[0];plants.push(['crown',t.x,t.z,{s:r2(1.12*k),r:r2(3.5*k),h:r2(5.62*t.size[1]-(t.foot||0)-.35)}])}
-/* ferns may stand on the edge itself: whoever goes there brushes through them */for(const [kind,x,z] of plants){const w=at(x,z).W;if(!/dry|rock/.test(kind)&&w>(/fern$|sago|umbrella/.test(kind)&&kind!=='treefern'?.45:-.1))bad.push(`${kind} ${x} ${z}: ${w.toFixed(2)} m inside the ground one walks on`)}
+/* ferns may stand on the edge itself: whoever goes there brushes through them */for(const [kind,x,z] of plants){const w=at(x,z).W;if(!/dry|rock|horsetail/.test(kind)&&w>(/fern$|sago|umbrella/.test(kind)&&kind!=='treefern'?.45:-.1))bad.push(`${kind} ${x} ${z}: ${w.toFixed(2)} m inside the ground one walks on`)}
 /* what stands on the camera's side of him, and too high: the line from his chest to the camera rises 1.19 m a metre, toward -.5 .866 (js/camera.js, 50 degrees down). top: how high it is, wide: how far round its middle it is that high, low: what lies under it is seen */
-const TALL={cycad:o=>[(o.h??1)+.85*o.s,1.1*o.s],treefern:o=>[o.h+.9*o.s,1.3*o.s],fern:o=>[.75*o.s,.5*o.s],umbrella:o=>[.95*o.s,.7*o.s],sago:o=>[.7*o.s,.5*o.s],broad:o=>[o.h*.92,o.r*.75],crown:o=>[o.h+1.9*o.s,o.r*.8]},hidden=[];
-for(const [kind,x,z,o] of plants){if(!TALL[kind])continue;const [top,wide]=TALL[kind](o),y=at(x,z).H+top;let worst=0,where;for(let e=-1;e<=1;e+=.5)for(let t=0;t<11;t+=.4){const px=x+e*wide*.866+t*.5,pz=z+e*wide*.5-t*.866,q=at(px,pz);if(q.W<.35||q.L-q.H>.6)continue;const d=Math.max(0,t-wide*Math.sqrt(1-e*e)),over=y-q.H-1.15-1.19*d;if(over>worst){worst=over;where=[px,pz]}}if(worst>.25)hidden.push([worst,`${kind} ${x} ${z}: hides him at ${where.map(v=>v.toFixed(1))} by ${worst.toFixed(1)} m`])}
+const TALL={cycad:o=>[(o.h??1)+.85*o.s,1.1*o.s],treefern:o=>[o.h+.9*o.s,1.3*o.s],fern:o=>[.75*o.s,.5*o.s],umbrella:o=>[.95*o.s,.7*o.s],sago:o=>[.7*o.s,.5*o.s],broad:o=>[o.h*.92,o.r*.75],crown:o=>[o.h+1.9*o.s,o.r*.8],horsetail:o=>[o.s*.85,(o.r??.8)*.7]},hidden=[];
+for(const [kind,x,z,o] of plants){if(!TALL[kind])continue;const [top,wide]=TALL[kind](o),y=at(x,z).H+top;let worst=0,where;for(let e=-1;e<=1;e+=.5)for(let t=0;t<11;t+=.4){const px=x+e*wide*.866+t*.5,pz=z+e*wide*.5-t*.866,q=at(px,pz);if(q.W<.35||q.L-q.H>.6)continue;const d=Math.max(0,t-wide*Math.sqrt(1-e*e)),over=y-q.H-1.15-1.19*d;if(over>worst){worst=over;where=[px,pz]}}if(worst>(kind==='horsetail'?.75/* thin as they are one sees him through them */:.25))hidden.push([worst,`${kind} ${x} ${z}: hides him at ${where.map(v=>v.toFixed(1))} by ${worst.toFixed(1)} m`])}
 const out=fileURLToPath(new URL('../../../game/vista/assets/shore/plants.json',import.meta.url));fs.writeFileSync(out,'{"note":"written by tools/vista/shore/plants.mjs: change it there","plants":[\n'+plants.map(p=>JSON.stringify(p)).join(',\n')+'\n]}\n');const c={};for(const p of plants)c[p[0]]=(c[p[0]]||0)+1;console.log(plants.length,'plants',JSON.stringify(c));for(const b of bad)console.log('NOT GOOD:',b);hidden.sort((a,b)=>b[0]-a[0]);for(const [,t] of hidden)console.log('IN THE WAY:',t);

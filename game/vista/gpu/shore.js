@@ -62,5 +62,5 @@ export class Shore{
  resize(w,h){this.sea?.resize(w,h)}
  tiles(){}
  // over the lit picture, before the air (gpu/pipeline.js)
- water(e,t,room,tD,prev){return this.sea.draw(e,t,tD,this.pipe.g2,t.aoZ[t.taa.indexOf(prev)])}
+ water(e,t,room,tD,prev){return this.sea.draw(e,t,tD,this.pipe.g2,t.aoZ[t.taa.indexOf(prev)],this.pipe.g3)}
 }
