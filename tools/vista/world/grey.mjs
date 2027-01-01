@@ -6,7 +6,7 @@
 import fs from 'node:fs';import vm from 'node:vm';
 const root=new URL('../../../',import.meta.url),plan=new URL('design/world/',root),out=new URL('game/vista/assets/world/',root),t0=Date.now();
 vm.runInThisContext(fs.readFileSync(new URL('reckon.js',plan),'utf8'));const {lay,relief,choose,gap,inside,fill,clamp,mix,country,regionOf,at}=globalThis.WorldMath;
-const W=JSON.parse(fs.readFileSync(new URL('world.json',plan),'utf8')),M=lay(choose(JSON.parse(JSON.stringify(W)),W.sets[0].id)),R=relief(M),{n,cell,edge}=R,H=Float32Array.from(R.H);
+const W=JSON.parse(fs.readFileSync(new URL('world.json',plan),'utf8')),copy=JSON.parse(JSON.stringify(W)),M=lay(W.sets?.length?choose(copy,W.sets[0].id):copy)/* a plan without sets to pick from is taken as it stands */,R=relief(M),{n,cell,edge}=R,H=Float32Array.from(R.H);
 const r1=v=>Math.round(v*10)/10,r2=v=>Math.round(v*100)/100,ring=P=>P.map(p=>[r1(p[0]),r1(p[1])]);
 /* ---- beds of the lakes: the farther from the shore, the deeper, to 3 m. A frozen one is ground to walk on ---- */
 for(const l of M.lakes){if(l.l.frozen)continue;const m=new Uint8Array(n*n);fill(l.ring,1,m);const shore=[...l.ring,l.ring[0]];for(let q=0;q<n*n;q++)if(m[q]){const d=WorldMath.toLine([edge+(q%n+.5)*cell,edge+(Math.floor(q/n)+.5)*cell],shore);H[q]=l.l.height-Math.min(3,.25+d*.09)}}
@@ -23,7 +23,7 @@ const way=(w,kind)=>{const P=even(w.line),grade=W.grades[kind],least=P.map(p=>{l
  return{id:w.id,name:w.name||'',kind,w:w.width||(kind==='road'?7:3.5),line:P.map((p,i)=>[r2(p[0]),r2(p[1]),r2(Y[i])])}};
 const ways=[...M.roads.map(w=>way(w,'road')),...M.tracks.map(w=>way(w,'track'))];
 /* ---- the places ---- */
-country(M);const gates=new Map(),spare=[];for(const c of W.crossings){const q=M.zones.filter(q=>q.z.role==='way'&&q.z.status!=='built'&&!q.under).sort((a,b)=>gap(a.c,c.at)-gap(b.c,c.at))[0];if(q&&gap(q.c,c.at)<60&&!gates.has(q.z.id))gates.set(q.z.id,c);else spare.push(c)}
+country(M);const gates=new Map(),spare=[];for(const c of W.crossings||[]){const q=M.zones.filter(q=>q.z.role==='way'&&q.z.status!=='built'&&!q.under).sort((a,b)=>gap(a.c,c.at)-gap(b.c,c.at))[0];if(q&&gap(q.c,c.at)<60&&!gates.has(q.z.id))gates.set(q.z.id,c);else spare.push(c)}
 const kind=q=>{const z=q.z;if(z.status==='built')return'built';if(gates.has(z.id))return'gate';if(z.role==='dungeon')return'dungeon';if(z.role==='pinnacle')return'lair';return z.role};
 const zones=M.zones.map(q=>{const z=q.z,L=q.line,o={id:z.id,name:z.name,kind:kind(q),built:z.status==='built'||undefined,at:q.c.map(r1),region:regionOf(M,q)?.id,danger:z.danger,look:z.look,ring:q.under?undefined:ring(q.ring)};
  /* under the ground: one sees its mouth; if it leads through (to another shore), the far mouth as well, and how long the way below is */if(q.under){if(L){o.at=L[0].slice(0,2).map(r1);if(z.passage.meets||z.passage.leaves_by){o.far=L.at(-1).slice(0,2).map(r1);o.metres=Math.round(q.length)}}else o.hidden=true}return o});
@@ -33,7 +33,7 @@ const J={about:'Made by tools/vista/world/grey.mjs from design/world/world.json.
  zones,ways,rivers:M.rivers.map(v=>({name:v.name||'',kind:v.salt?'salt':v.kind,w:v.width,line:v.line.map(p=>[r1(p[0]),r1(p[1]),r2(p[2]??0)])})),
  lakes:M.lakes.map(l=>({name:l.l.name||'',y:l.l.height,frozen:!!l.l.frozen,ring:ring(l.ring)})),seas:W.seas.map(s=>({name:s.name,at:s.label})),
  lands:M.lands.map(l=>({id:l.l.id,name:l.l.name,ring:ring(l.ring)})),covers:M.covers.map(c=>({kind:c.c.kind,name:c.c.name,ring:ring(c.ring)})),countries:W.subareas.map(s=>({name:s.name,land:s.land,region:s.region,at:s.at})),
- barriers:M.barriers.map(b=>({name:b.name,kind:b.kind||'crest',half:b.half,line:ring(b.line)})),landmarks:W.landmarks.map(l=>({id:l.id,name:l.name,at:l.at,high:l.high,sign:l.sign})),plumes:W.plumes.map(p=>({name:p.name,at:p.at,wind:p.wind,length:p.length,size:p.size,dark:p.dark})),
+ barriers:M.barriers.map(b=>({name:b.name,kind:b.kind||'crest',half:b.half,line:ring(b.line)})),landmarks:(W.landmarks||[]).map(l=>({id:l.id,name:l.name,at:l.at,high:l.high,sign:l.sign})),plumes:(W.plumes||[]).map(p=>({name:p.name,at:p.at,wind:p.wind,length:p.length,size:p.size,dark:p.dark})),
  regions:W.regions.map(r=>({id:r.id,name:r.name,color:r.color}))};
 J.regions.forEach(r=>{r.zones=zones.filter(z=>z.region===r.id).length});
 let lo=1e9,hi=-1e9;for(const h of H){lo=Math.min(lo,h);hi=Math.max(hi,h)}J.net.min=Math.floor(lo)-1;J.net.step=(Math.ceil(hi)+1-J.net.min)/65535;const B=Uint16Array.from(H,h=>Math.round((h-J.net.min)/J.net.step));
