@@ -16,14 +16,16 @@ The owner, 2 Jan 2027: "I want the open world to have 5 pinnacle bosses, each pi
 
 ### Five sections, one key each
 
+**Layout approved by the owner, 2 Jan 2027** ("I quite like it"). It is the basis now: nothing he has seen changes without cause. The north alone was drawn again the same day, on his word ("the key is on the highest point of the mountain").
+
 The owner, 2 Jan 2027: "I think we need 5 distinct sections for 5 keys. Yes there could be different areas inside the section." So there is nothing else: every piece of ground belongs to one of the five or to the home ring.
 
 | Section | Its landform | Areas inside it | Road, and the built boss on it | Where the key is | On foot |
 |---|---|---|---|---|---|
 | **The First Green**, south-west | The Hollow Sea: a round sea held inside the land, an island in it | jungle, Kettle Hills, Slow Water delta | Carved Road; the Tyrant | The Masters' Garden, on the island | 3151 m |
-| **The Hourless Sand**, south-east | The Red Step, a wall of red cliffs; behind it dunes, and a spit that curls into the sea | Caravan Plain, Red Clefts, dunes | Caravan Road; the Broken Wheels, the Sting-Tailed Beast | The Bowl, at the very tip of the spit | 5272 m |
+| **The Hourless Sand**, south-east | The Red Step, a wall of red cliffs; behind it dunes, and a spit that curls into the sea | Caravan Plain, Red Clefts, dunes | Caravan Road; the Broken Wheels, the Sting-Tailed Beast | The Bowl, at the very tip of the spit | 5278 m |
 | **The Long Gold**, east | A plateau with cliffs that runs out into the White Blade, a chalk headland with pillars in the sea | wheat, Silver Grass | Harvest Road; the Serpent | The Brink, at the tip of the Blade | 3573 m |
-| **The High White**, north | The White Crown: a ring of peaks full of ice, open only toward the town, where the Ice Tongue hangs out | larches, Lamp Slopes, ice | Valley Road; the Lamplighter | The Glacier's Mouth, at the back of the ring under the highest peak | 2587 m |
+| **The High White**, north | The Lantern: one mountain, 780 m, the highest ground in the world, seen from the town and from all five sections | larches, Lamp Slopes, snow | Valley Road, once round the whole mountain; the Lamplighter | The Bare Crown, the open summit | 4530 m |
 | **Rainward**, west | A drowned estuary: three city islands on causeways, and a breakwater far out into the storm | city, Rain Moor | City Road; Bellwraith, Our Lady, the Last Door | The Long Mole, at the end of the breakwater | 3827 m |
 
 **The Home Ring** is 1.2 km² of green fields closed by the Ring Wood, with five gaps for five roads.
@@ -38,11 +40,33 @@ The owner, 2 Jan 2027: "I think we need 5 distinct sections for 5 keys. Yes ther
 
 So now each section has one landform, its key at the point of that landform, and a border one can see.
 
+### The climb
+
+The owner, 2 Jan 2027: "I also definitely want the snowy area experience to be like the key is on the highest point of the mountain."
+
+![The climb](pictures/map-climb-profile.jpg)
+
+| Stage | Height | How he knows he is higher |
+|---|---|---|
+| Cairn of Lamps | 129 m | last bent larches, still air, the whole mountain above him |
+| Lantern Pass | 189 m | the first snow; behind him the lamps, one under the other |
+| The Frozen Shrine (built) | 268 m | deep snow on cut steps, cloud |
+| The Salt Hospice, refuge | 393 m | he walks out of the top of the clouds; the golden plain below |
+| The Blue Stairs | 502 m | steps across a hanging glacier, in shadow, over the black sea |
+| The Knife | 596 m | a crest with a drop on both sides, wind in gusts |
+| The Last Hearth, refuge | 650 m | bare rock; the town in the window, as small as a coin |
+| The Bare Crown, the key | 780 m | no wind, a sky almost black, all five sections below |
+
+- **One road, never steeper than 22 in a hundred**, the plan's limit. It is a ledge 20 m wide: rock above, a drop below. Each side of the mountain shows another part of the world.
+- **No way round it.** Cliffs run above and below the road. The check also sends a walker over the bare heights who may go wherever he can stand (up to 1.15 steep, as in the grey world): from the gate he finds 3096 m where the road has 3160.
+- **The dangers are the mountain's:** gusts on the Knife, the edge, ice that carries him and ice that does not (the Ice Bridge), snow cats, cliff flyers at the height of his eyes.
+- On its flanks: the Ice Ship in the north-east, the Glass Tarn in the west, the Hanging Village on the fjord.
+
 ### Borders, and the ways across
 
 | Between | The border is | The way across |
 |---|---|---|
-| North and east | a mountain wall, the East Arm and its spur | The Whistling Notch, 1178 m; under it the Miners' Stair |
+| North and east | a mountain wall, the East Arm and its spur | The Whistling Notch, 1468 m; under it the Miners' Stair |
 | East and south-east | the Blackthorn, then the cliff down to the Red Bay | The Mill Track through the Thorn Gate, 1115 m |
 | South-east and south-west | the Meltwater and its delta | The Delta Walk over the Flat Ferry, 2321 m |
 | South-west and west | the Seam, a river cold on one side and steaming on the other | The Steam Stair, 1172 m |
@@ -62,7 +86,7 @@ Every set uses the same five lairs, so the sets can also be mixed: one pinnacle 
 | The Long Mole | **The False Light** | The Harbour Light still flashes, and nobody tends it. It hangs from the brow of a deep-sea thing as large as a ship, which has hauled itself on to the mole on two thick, wrong arms: wet grey hide, a mouth like a sluice, no eyes worth the name. | It lures, then puts out its light: in the dark one hears only the wet weight coming. It slams, drags itself in a half circle, floods the apron with a wave and swallows whole stones. The light that comes back always shows where it is not. | The Cold Lamp: the lure itself, still glowing, cold as a fish |
 | The Brink | **Old Furrow** | A boar as high as a barn with two tusks on each side, ground to ploughshares. It was here before the farmers: every furrow of the Long Gold is its track, and people only learned to sow behind it. | It ploughs straight lines across the cape; the trenches stay and cut up the floor. It turns on the chalk edge and throws the ground itself. Whoever makes it miss at the brink sees a whole piece of the cape go. | The Share: the worn tip of a tusk, bright as a plough in spring |
 | The Bowl | **The Patient One** | The Bowl is not a hollow, it is a trap. At its bottom something the size of a house lies under the sand, six long arms spread to the rim, hide like baked clay, a jaw that opens sideways. All the dunes lean toward it. | The floor is its weapon: it lets the sand slide, he runs uphill. Arms break out where the sand trembles, and throw whole slopes. In the last phase it empties the Bowl and climbs out on all six. | The Side Jaw: a hooked tooth of something like horn; sand always trickles toward it |
-| The Glacier's Mouth | **The Long Sleeper** | A beast as long as the cave, grown into the glacier. Only its front half is free: a blind, grey head as large as a house, two forelegs with the nails worn flat, ribs that lift the ice with every breath. | It fights lying down, with sweeps of the head, its weight, and a breath that whitens the air. Each wound cracks the ice that holds it; in the last phase it pulls itself out and for the first time stands up. | The Worn Nail: a claw as long as an arm, ground flat by ten thousand years of holding on |
+| The Bare Crown | **The Long Sleeper** | A beast as long as the cave, grown into the glacier. Only its front half is free: a blind, grey head as large as a house, two forelegs with the nails worn flat, ribs that lift the ice with every breath. | It fights lying down, with sweeps of the head, its weight, and a breath that whitens the air. Each wound cracks the ice that holds it; in the last phase it pulls itself out and for the first time stands up. | The Worn Nail: a claw as long as an arm, ground flat by ten thousand years of holding on |
 
 **Set B: What people made.** Five giants of real skin, bone, iron, stone and straw, each built by the people of its region and never taken apart again. No built boss is among them.
 
@@ -72,7 +96,7 @@ Every set uses the same five lairs, so the sets can also be mixed: one pinnacle 
 | The Long Mole | **The Keelman** | The last work of the shipyard: a man of ship's ribs and boiled hide, sewn with rigging, drowned muscle on his arms, an anchor where the right hand should be. They built him to hold the harbour shut against the sea, and then walled him out. | He hauls: the anchor flies out, bites the stone and pulls him after it. He rips up bollards, wades off the apron and comes back over the other edge with a wave. Cut the seams, and his planks open on what still beats inside. | The Sail Needle: as long as a dagger, the thread still in it |
 | The Brink | **The Harvest Home** | Every autumn the farmers built a giant of straw, old iron and the bones of their oxen and burned it on the cape. One year it did not burn up. It stands eleven metres high, black, with embers in its chest and ploughshares for fingers. | It mows with both hands, sheds burning sheaves that go on fighting, and sets the grass alight in strips. The more straw it loses, the faster the iron under it moves. Wind from the sea fans it, and he can use that. | The Last Sheaf: seven ears of wheat, burnt black, and not one grain has fallen |
 | The Bowl | **The Owner of the Hand** | The stone hand at the Sundial belongs to somebody. He lies in the Bowl up to his chest: a king of red stone with sinews of dried hide and bronze, as tall as a tower, and he wants it back. | Only head, shoulders and one arm are free at first: the flat of the hand, the stump like a ram, sand swept over the whole floor. Then he gets his knees under him. Standing, he can only be reached at the sinews of the heels, until he kneels again. | The Ring Finger's Ring: bronze, wide as a belt: it fits the hand at the Sundial |
-| The Glacier's Mouth | **The Lampfather** | The pilgrims of the pass built a carrier for their greatest lamp: fourteen metres of iron bands and bound bone under a coat of a hundred pelts, hauling a lamp as big as a hut on a chain. It still walks its round. | The lamp is its weight and its weapon: dragged, swung, slammed. It lights only where the lamp is; outside the light the cold bites. In the last phase the chain breaks and it fights with bare iron hands, in the dark. | The Wick: a finger of plaited hair and iron, still glowing |
+| The Bare Crown | **The Lampfather** | The pilgrims of the pass built a carrier for their greatest lamp: fourteen metres of iron bands and bound bone under a coat of a hundred pelts, hauling a lamp as big as a hut on a chain. It still walks its round. | The lamp is its weight and its weapon: dragged, swung, slammed. It lights only where the lamp is; outside the light the cold bites. In the last phase the chain breaks and it fights with bare iron hands, in the dark. | The Wick: a finger of plaited hair and iron, still glowing |
 
 **Set C: The Serpent and the hunters.** Keeps the Serpent and raises it: the two heads in the Burning Field are only its front. With it four great hunters, each of which hunts him in another way. The least new work.
 
@@ -82,7 +106,7 @@ Every set uses the same five lairs, so the sets can also be mixed: one pinnacle 
 | The Long Mole | **The Harbour Hound** | The city's watchdog, bred in the walls for generations until it was as high as the houses: hairless, wet, scarred, with a ship's chain round its neck that ends in the mole. They walled it out. It still guards. | The chain decides the floor: he learns how far it reaches, and it learns to use it, as a sweep, a snare, a whip. It feints, circles, pins. In the last phase the ring tears out of the stone, and there is no safe side any more. | The Collar Tongue: the iron tongue of a collar that two men could stand in |
 | The Brink | **The Serpent Entire** | In the Burning Field he has beaten two heads. The body drew them back into the ground, and the furrow it tore leads to the cape: there the rest of it comes out of the chalk, as thick as a tower, scarred, half of it burnt and half of it frozen. | The ground is its first weapon: coils rise, close, and leave a shrinking ring. Then both heads come again, one from each side of the cape, fire where it was frost. The end is fought along its back while it slides toward the edge. | The Twin Scale: one half hot, one half cold; they have grown together |
 | The Bowl | **Noon** | A lioness nine metres long, starved to rope and bone. Lightning has burned the sand into her hide: she wears a mane and flanks of green glass that cracks and grows with every move. | She hunts out of the light: glare first, then she is there. Long stalking circles, a leap across the whole Bowl, three blows, gone. Splinters stay on the floor and cut. Break the glass and she bleeds; then she no longer hides. | The Green Splinter: warm, and never dull |
-| The Glacier's Mouth | **The Floe-Breaker** | A tusked sea beast as heavy as thirty oxen, scarred grey hide over a hand of fat, that swims under the glacier and breaks the floor of its cave wherever it wants to breathe. | He sees its shadow under the clear ice; then the floor bursts. It heaves itself out, hacks with both tusks, rolls its weight over the cave and slides back. Every hole stays open, and the floor gets smaller. | The Short Tusk: broken long ago on something harder than ice |
+| The Bare Crown | **The Floe-Breaker** | A tusked sea beast as heavy as thirty oxen, scarred grey hide over a hand of fat, that swims under the glacier and breaks the floor of its cave wherever it wants to breathe. | He sees its shadow under the clear ice; then the floor bursts. It heaves itself out, hacks with both tusks, rolls its weight over the cave and slides back. Every hole stays open, and the floor gets smaller. | The Short Tusk: broken long ago on something harder than ice |
 
 ### The Sixth Gate
 
@@ -129,7 +153,7 @@ Decided by the owner, 2 Jan 2027: "Keys stay forever".
 
 ### How long is a life?
 
-Running there takes 9 to 19 minutes, without a fight; the snow is nearest, the spit farthest. With the fights we guess 31 to 54 minutes for a journey; nobody has played one yet. All five in one life would be a guess of 3.5 to 4.7 hours, and nobody has to. He can stop at every refuge.
+Running there takes 11 to 19 minutes, without a fight; the First Green is nearest, the spit farthest, the summit takes 16. With the fights we guess half an hour to an hour for a journey; nobody has played one yet. All five in one life would be a guess of 3.5 to 5 hours, and nobody has to. He can stop at every refuge.
 
 **Nothing forces an order.** Every pinnacle can be reached without a key or a finished dungeon from elsewhere. A sensible player learns in the two home dungeons, then takes the First Green or Rainward, then north and east, and the sand last.
 
@@ -137,13 +161,13 @@ Running there takes 9 to 19 minutes, without a fight; the snow is nearest, the s
 
 From the continent itself: the Thornheath with the whole north-western cape, two thirds of the Pale Reach, the Bare Shoulders, the far snow west of the fjord, and the strip south of the town as a land of its own. What was left of them has a job: the moor is the wet road from the rain to the snow, the pale grass is the high end of the gold, the south of the old fields is the red Caravan Plain.
 
-Of 133 places 77 stand. `cut` in the file, and "Sections" on the map, name the others and say why.
+Of 133 places 77 stand, and the climb added two (the Knife, the Last Hearth). `cut` in the file, and "Sections" on the map, name the others and say why.
 
 New bodies to make: four for the packs and dungeons (boar, wolf, digger, giant man), and five pinnacles, whichever set he picks. 17 more creatures need only a new coat, 16 exist.
 
 ## Why the land looks as it does
 
-One fold, the Long Spine, catches the rain: the west drowned, the east dried out. Ice turned on one place in the north for ten thousand years and hollowed out the White Crown. From under its tongue comes the Meltwater, runs past the town and ends in the delta. In the south-west lies a line of old fire: the Hollow Sea is a drowned crater, and the ground of the Kettle Hills is still warm.
+One fold, the Long Spine, catches the rain: the west drowned, the east dried out. In the north the fold and the cold sea pushed against each other until one mountain stood up, the Lantern. Down its south side hangs the Ice Fall; from under it comes the Meltwater, runs past the town and ends in the delta. In the south-west lies a line of old fire: the Hollow Sea is a drowned crater, and the ground of the Kettle Hills is still warm.
 
 `regions` are the five sections and home, `lands` the areas inside them (each says its `region`), `subareas` the countries inside an area, `borders` the lines between the sections, `links` the ways across.
 
@@ -167,9 +191,15 @@ The check enforces all of these.
 - Two to four dungeons in each region, one or two at home. Each has an entrance, rooms, an end and an unlock from the menu. A short cut or refuge it unlocks must exist and agree.
 - Every place has a `role`. A country without places is called `wild`.
 
+**The climb** (`climb`)
+- The key of the north stands on the highest ground of the world.
+- Every stage stands at least 20 m higher than the last and not more than 60 m from the road, and says its ground, weather and view.
+- The road up is never steeper than `grades.road`, and the heights leave no way up that is a fifth shorter.
+
 **Ground**
 - Two lands that touch differ by one step of `climate` at most; snow stays 600 m from canyon and sand.
-- Every river runs downhill and arrives. Roads and tracks stay dry and are not too steep (`grades`).
+- Every river runs downhill and arrives, and its water never lies above its bed or the ground beside it. Roads and tracks stay dry and are not too steep (`grades`).
+- A gate that says `must` cannot be walked round: without it nobody reaches the key. The Red Court is one: two canyon walls run together on it, and the Red Step is closed from sea to sea.
 - A way goes through a crest, a cliff, a dune or the Blackthorn only where a named gate stands.
 - Places do not overlap, stand in water or in the wrong land.
 
@@ -193,6 +223,7 @@ Metres. `[0, 0]` is the middle of the town, `+x` east, `+z` south (north is `-z`
 
 - **Move a place:** change its `at`. Roads and tracks that name it in their points (`"larch"`, or `{"zone": "hedge", "at": [-60, 215]}` counted from its middle) follow by themselves. Regions, distances and journeys are worked out from where it stands. A dungeon that meets another names the meeting place in `meets` and among its points. Then run the check; it tells which numbers to correct (`numbers`, `worth`, `without`).
 - **Heights:** `spots` are spot heights `[x, z, metres]`; the ground runs softly between them. `ranges`, `peaks` and `scarps` stand on it, `coast`, `lakes` and `rivers` cut into it. A river point is `[x, z, height, steepness of the banks]`.
+- **The climb:** `climb.points` are `[x, z, height]`; the ground is laid to them as a ledge, and `terraces` `[x, z, height, radius]` are level ground beside it. The mountain is the peak of `kind: "great"` (`profile` is its height by distance from the summit). A barrier with a `step` is a cliff: metres its `high` side stands up, metres the other falls.
 - **What grows where:** `covers` are painted areas over a land; the later one wins. The same holds for `lands`.
 - **Moving a border:** the lands on both sides and the entry in `borders` share the same points; change all three. `hard: true` means the outline is drawn straight from point to point.
 - **Built places** keep their true size and are not turned: they stand as they are lit today.
@@ -201,17 +232,13 @@ Metres. `[0, 0]` is the middle of the town, `+x` east, `+z` south (north is `-z`
 
 The address of the page can hold a view: `#zone=shore`, `#to=sundial`, `#tab=lands&tint=region`, `#show=sights,life`, `#view=x0,z0,x1,z1&clean=names`.
 
-## Open decisions for the owner
+## Still the owner's to decide
 
-1. **Which set of pinnacles: A, B or C, or a mix by region?** Parked by the owner. Nothing on the map depends on it.
-2. **How can a pinnacle be fought again?** A: when he asks for it at its lock (our advice). B: it is back in every life, without a key.
-3. **The ultimate challenge:** is the Sixth Gate right, and is it himself who waits behind it?
-4. **The unlocks:** which kinds from the menu does he want, and is anything in the table wrong? May a relic or unique be missing from the world until its dungeon is finished?
-5. **May a hero go through the Sixth Gate in his first minute**, once five keys are held? Our advice: yes.
-6. **A faster way to travel?** He decides later. Nothing drawn depends on it.
-7. **Does the Lamp Stone open only from the beach?** A: yes (drawn, our advice). B: also from below.
-8. **Do short cuts he opens himself stay open after a death?** A: no, only those a dungeon unlocks (drawn). B: all of them.
-9. **Does walking off the chalk cliffs kill?** A: yes, with an edge that crumbles and shows itself. B: no.
-10. **Does every land keep its own hour and weather?** A: yes, the sky changes at the gates (assumed). B: one sun for the whole world, and the built places are lit again.
-11. **May the camera rise at lookouts?** The signs are true over the ground, but the game looks down at the hero. If it never rises, the signs have to work another way: light, sound, ash in the wind.
-12. **The names:** the town has none, and all others are proposals.
+1. **The walk to the spit:** 5.3 km from the town, the longest by far. A: as drawn. B: a shorter road through the dunes.
+2. **The Caravan Plain:** red as drawn, or gold as it was before.
+3. **The pinnacles:** parked by him. Three sets are ready (A, B, C, or a mix); nothing on the map depends on the choice. The texts for the north were written for a cave in a glacier (the Long Sleeper, the Floe-Breaker) and have to be fitted to an open summit when he takes them up. With them wait two smaller questions: how a beaten one can be fought again, and whether a hero may go through the Sixth Gate in his first minute once five keys are held.
+4. **The Lamp Stone:** does it open only from the beach (drawn, our advice), or also from below?
+5. **The unlock kinds:** which of the five on the menu does he want, and is anything in the dungeon table wrong?
+6. **Faster travel:** he decides later. Nothing drawn depends on it.
+
+Older questions, not urgent: whether short cuts he opens himself outlast a death; whether the chalk cliffs kill; whether every section keeps its own hour and weather (the map assumes it); whether the camera may rise at lookouts; whether the Sixth Gate and the one behind it are right; all names, the town's first.
