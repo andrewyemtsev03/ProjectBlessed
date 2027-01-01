@@ -141,19 +141,21 @@ Metres are `[x, z]` of the world; a height is over the sea.
 
 #### 6. The Counterweight
 53 m, 0.2 min; from -27.4 to -42 m; 6 m wide at least.
-- **The one thing:** The floor that sinks is a face. He stands on it, going down, and a shadow is drawn over it from the brow to the mouth, slowly, like a cloth.
+- **The one thing:** The floor that sinks is a face. He stands on it, going down, and a shadow is drawn across it, slowly, like a cloth: first one closed eye, then the other.
 - **On the screen:** he steps on from the left and leaves to the right, both on the far half of the disc, so that the floor he came from never stands between him and the eye. Then the floor sinks and the wall up the screen slides up past him.
 - **Floor:** pale cut stone, chips, grooves; a stone disc 17 m wide, a face cut a thumb deep into it, a kerb of .5 m; the same disc, landed.
-- **Light:** one white opening high in the far wall. Its light falls slanting on the disc; in the second half of the way the rising weight comes before it, and at the landing only the lowest third still lies in full light. What is in shadow keeps half of it: every mark on the floor can be read.
+- **Light:** one white opening high in the far wall. Its light falls slanting on the disc; in the second half of the time the rising weight comes before it, and at the landing only the lowest third still lies in full light. What is in shadow keeps half of it: every mark on the floor can be read.
 - **Water:** water runs down the far wall in one thin sheet.
 - **Landmarks, and how each reads from above:**
-  - **The face he stands on** `[-901, 1557]`, 17 x 0.1 x 17 m: a great calm human face, looking straight up, worn flat by feet: closed eyes as long as he is, the brow at the top of the picture, the mouth at the bottom.
-  - **The weight, and its shadow** `[-909, 1565]`, 14.3 x 2.9 x 3.7 m: he sees it only as it passes: for about two seconds a wet stone shoulder slides up beyond the far kerb. After that it is the edge of a shadow that moves over the face under him, from the brow down.
+  - **The face he stands on** `[-901, 1557]`, 17 x 0.1 x 17 m: a great calm human face, looking straight up, worn flat by feet: lying across the picture, the brow on the left where he steps on, the mouth on the right where he leaves; two closed eyes, each longer than he is, one above the other.
+  - **The weight, and its shadow** `[-909, 1565]`, 14.3 x 2.9 x 3.7 m: he sees it only as it passes: for two to three seconds a wet stone shoulder slides up beyond the far kerb. After that it is the edge of a shadow that comes down the picture over the face under him, from one eye to the other.
   - **The brake** `[-900.9, 1563.4]`, 1.1 x 1.5 x 1.1 m: a stone lever near the far edge of the disc; one more at each landing calls the floor.
 - **Shape:** the disc fits the shaft with a gap of a hand. It sinks 14.6 m in 30 s when he takes off the brake, and that wakes the Rope men; from then on he may take it both ways as often as he likes. Empty, it waits where he left it, and a lever at each landing calls it.
 - **Both ways on the far half.** He comes on from the left and goes off to the right, each a little up the screen. Nothing stands on the eye's side: from four metres down the floor he came from would cover him there.
-- **The face.** The disc is the face of a guardian who was never set up, looking straight up, its brow up the screen. The lines are a thumb deep and nothing stands up more than a hand's breadth, so that marks on the floor lie flat and nobody stumbles. Body, face, hand: these are the floors of the Deep.
-- **The weight** is a second guardian, lying across in the ropes beyond the far kerb. Seen from the middle of the disc it cannot be looked down upon: the disc's own edge hides what lies deeper behind it. So it is not meant to be looked at. He sees the four ropes running, for about two seconds a wet shoulder sliding up as they pass half way, and from then on its **shadow,** which comes over the brow, the eyes, the nose, and stops before the mouth. The light comes through one opening high in the far wall, `[-911, 1567]`, 8 m over the upper landing; that is what makes the shadow do this.
+- **The face.** The disc is the face of a guardian who was never set up, looking straight up, and it lies **across** the picture: brow on the left, where he steps on, chin on the right, where he leaves. So he walks over it from brow to mouth, and all that matters, both eyes, nose and mouth, lies in the upper two thirds of the picture, clear of the weapon names. Measured up the screen from the middle of the disc: one eye from 2.8 to 4.9 m, the other from -1.5 to .7 m, the mouth between 0 and 3.4 m. The lines are a thumb deep and nothing stands up more than a hand's breadth, so that marks on the floor lie flat and nobody stumbles. Body, face, hand: these are the floors of the Deep.
+- **The weight** is a second guardian, lying across in the ropes beyond the far kerb. Seen from the middle of the disc it cannot be looked down upon: the disc's own edge hides what lies deeper behind it. So it is not meant to be looked at. He sees the four ropes running, for two to three seconds a wet shoulder sliding up as they pass half way, and then its **shadow,** which comes down the picture: over the upper eye, the nose and the mouth, and last the lower eye. It stops 2.9 m below the middle; a cheek and the lowest third stay lit. One single light does it, through one opening high in the far wall, `[-911, 1567]`, 9.3 m over the upper landing. That height is exact: at 8.4 m only a fifth stays lit.
+- **How the sinking is paced.** First the fight, in full light, then the shadow: the late coming is wanted, the rush at the very end is not. So the floor falls 10 m in the first 16 s. Then the brake bites, one hears the ropes groan, and the last 4.6 m take 14 s. The last Rope man lands at 16.6 s, just then. The shadow reaches the middle of the upper eye at 21 s, the nose at 25 s, the middle of the lower eye at 27 s. At an even pace both eyes would close within the last six seconds.
+- **For who builds the real one.** The shadow maps take a thing that moves for no larger than 1.9 m in radius. The weight and the disc are far larger, and lose their shadow until late. Give both their true size (`far`, 9.5 m in the trial: `js/deep/place.js`).
 - **Why not as before.** In the first sheet the guardian rose upright beside the landing. At the game's camera his upper half is over the picture, and even a low camera cut off the head (grey trial).
 - **No low view.** The camera stays as it is everywhere.
 - **Lives there:** 5 Rope men, `[-901, 1557]`, on a floor 17 m across, who swing over while it sinks.
@@ -208,11 +210,13 @@ Metres are `[x, z]` of the world; a height is over the sea.
 
 **The ribs.** 22 of them, 1.8 m over the bed, level on top for 1.8 m, with sides 2.5 m long that one runs up. From the middle of one to the next it is 25 m at most: wherever he stands on the way, it is never more than 13 m, 2.7 s, to a dry place. Where a fight floor is, a rib crosses it or its rim is dry.
 
+**Every rib is announced by a streak on the floor.** The camera shows about 11 to 13 m ahead, so a rib 25 m away is not in the picture. We keep the 25 m: ribs every 15 m would make the Breath a row of hurdles and take the fear out of it. Instead a vein of the same rough pale rock runs out of each rib along the middle of the way, 12 m to both sides, level with the floor, .8 m wide at the rib and pointed at its tip. The foam shines in it as in the rib. **The broad end is where it is dry:** one glance at the floor says which way to run. Wherever he stands he has one under him or beside him, and the next one ahead is already in the picture, all along the Breath (the check proves it).
+
 **What he carries for light.**
 
 - **The lamp at his belt, always on: 6 m.** The ground he stands on, the thing that bites him, the foot of a rib if he is near it. Not the next rib. It costs no hand.
 - **The torch, if he takes it in a hand: about 13 m.** A way to feel safer and to fight with one hand less. Even so he does not see from one rib to the next.
-- **The ribs show themselves.** Their rock is rough where all else is smooth glass: foam hangs in it and goes on shining, a dim blue edge, for 40 s after each wave, until shortly before the next. So in the dark there is always a faint line 20 to 25 m ahead. It lights nothing but itself.
+- **The ribs show themselves.** Their rock is rough where all else is smooth glass: foam hangs in it and goes on shining, a dim blue edge. It is brightest just after the wave, a third of that from 40 s on, and never out before the next: in the six seconds of stillness he needs it most. It lights nothing but itself.
 - **The wave lights everything,** for the two seconds in which he can no longer use it for anything but running. That is the rule of the place, and it still holds: he sees six metres and a promise, and when he sees far, the water is there.
 
 #### 9. The Swallow
@@ -233,7 +237,7 @@ Metres are `[x, z]` of the world; a height is over the sea.
 - **The one thing:** Far up the picture the black wall turns blue. Then the line of the wave comes round the bend toward him, and for two seconds he sees everything: the folds of the glass, the next rib, and what was standing between him and it.
 - **On the screen:** up and to the left; the wall curves up the screen, down the screen the bed falls off into the channel.
 - **Floor:** black glass in folds, wet; black glass in low folds; two ribs cross it.
-- **Light:** his own, six metres; the dim blue edges the last wave has left on the ribs; and the sea fire of the next.
+- **Light:** his own, six metres; the dim blue edges and streaks the last wave has left on the ribs; and the sea fire of the next.
 - **Water:** the front comes toward him at 6 m/s, the bed stands .9 m deep for 7 s, then it drains away ahead of him, downhill.
 - **Landmarks, and how each reads from above:**
   - **The folds** `[-1500, 1395]`, 60 x 1 x 10 m: frozen ripples that catch the torch as moving red lines.
@@ -337,7 +341,7 @@ Metres are `[x, z]` of the world; a height is over the sea.
 - **Chest:** `[-938, 1362]`, in a side pocket on the cold side, grey among grey.
 
 #### 18. Behind the Lamp
-125 m, 0.5 min; from -19 to +1 m; 4 m wide at least.
+125 m, 0.5 min; from -19 to +0.1 m; 4 m wide at least.
 - **The one thing:** A line of warm light on the floor, as thin as a knife, under a slab that does not move from this side.
 - **On the screen:** up and to the right, and round to the left; then the eye of the sea cave (js/shore-eye.js, `hall`).
 - **Floor:** dark slabs, dust; a landing of worn steps.
@@ -346,7 +350,7 @@ Metres are `[x, z]` of the world; a height is over the sea.
 - **Landmarks, and how each reads from above:**
   - **The Lamp Stone from behind** `[-946.5, 1277.2]`, 4 x 3.5 x 0.6 m: a rough back, and bright lines round three sides. It is pushed from the beach.
 - **Shape:** 16 in 100, at its end one flight of stairs, a landing 8 m across before the slab.
-- **Before the slab has been pushed** this is a blind end, and the light round it says so: it can only be opened from the beach (`world.json`, `lampstone`). Then the gateway is the top of this stair, as Marlow is building it.
+- **Before the slab has been pushed** this is a blind end, and the light round it says so: it can only be opened from the beach (`world.json`, `lampstone`). Then the gateway is the top of this stair, as it now stands in the sea cave; the landing before it lies at -.3 m, its floor at +.1 m.
 
 ## Back again
 
@@ -413,7 +417,7 @@ From the green kit: `rock_door`, `guardian`, `guardian_fallen_worn`, `half_guard
 | 5 | The pillar of day | 12 to 14 | the Plated One; 20 to 23 | he comes to the hand from the west |
 | 6 | The second door | 17, 18 | 23, 24 | the Lamp Stone is pushed and the island has two doors |
 
-**The grey trial** (`game/vista/deep-grey.html`, keys 1, 2, 3; numbers in `js/deep/numbers.js`) has the three new things in plain shapes. This sheet has learnt from it. Three things in the trial are still as the first sheet had them: the wave comes from behind, the guardian stands upright beside the landing, and the view sinks to show him. Before anything is modelled the trial should show the wave coming toward him, the shadow over the face, and no low view.
+**The grey trial** (`game/vista/deep-grey.html`, keys 1, 2, 3; numbers in `js/deep/numbers.js`) has the three new things in plain shapes. This sheet has learnt from it. Its second version has the wave coming toward him, the shining ribs and the face under the shadow. What it does not have yet: the streaks that announce the ribs, the face lying across the picture, and the floor that falls fast first and then slowly. These three should be tried before anything is modelled.
 
 ## What the engine must be able to do
 

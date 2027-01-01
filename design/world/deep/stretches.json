@@ -3,7 +3,8 @@
  "speeds": {"run":4.6,"unit":"metres per second; minutes are reckoned at this speed, without a fight"},
  "limits": {"ramp":0.22,"stair":0.62,"step":0.42,"corner":2,"note":"metres up in one metre on. lift: the floor itself moves, no limit. step: metres; whatever is higher counts as a wall. corner: metres before and behind each bend that stay level; the slope is reckoned over what is left"},
  "views": {"normal":{"pitch":50,"dist":17.3,"fov":36,"lift":0.95},"note":"The game's isometric view. yaw as in js/wild/eye.js: 135 looks south-west, 225 south-east, 45 north-west. The hall keeps 135; each way out of it turns by a quarter, slowly, over 20 m of its finger. The Deep has the hall's own view from its door on. Going back he walks toward the eye: after 2 s in that direction the picture is led 3 m ahead of him"},
- "breath": {"every":50,"speed":6,"warn":6,"stands":7,"runs_off":5,"bed":0.9,"hit":14,"carries":6,"from":"gill_foot","to":"mouth_breath","rib":{"high":1.8,"top":1.8,"side":2.5,"apart":25},"glow":15,"light":{"belt":6,"torch":13,"ribs_shine":40},"note":"seconds, metres a second, metres, damage. The front bursts out at the foot of the Gills (`from`) and runs up the pipe to the Last Step, TOWARD whoever goes in; in the Swallow it is spent. `warn`: so long before it, at each place, the wind stops. rib: metres over the bed, width of its level top, length of each side, and the most that lies between the middles of two along the way. glow: metres the light of the front runs ahead of it on the walls. light: metres he sees by the lamp at his belt, by the torch in his hand; seconds the edges of the ribs shine after a wave"},
+ "breath": {"every":50,"speed":6,"warn":6,"stands":7,"runs_off":5,"bed":0.9,"hit":14,"carries":6,"from":"gill_foot","to":"mouth_breath","rib":{"high":1.8,"top":1.8,"side":2.5,"apart":25,"streak":{"long":12,"wide":[0.8,0.15]}},"glow":15,"light":{"belt":6,"torch":13,"ribs_shine":50},"note":"seconds, metres a second, metres, damage. The front bursts out at the foot of the Gills (`from`) and runs up the pipe to the Last Step, TOWARD whoever goes in; in the Swallow it is spent. `warn`: so long before it, at each place, the wind stops. rib: metres over the bed, width of its level top, length of each side, and the most that lies between the middles of two along the way; streak: the pale vein in the floor that runs from its middle along the way, to both sides, so long, and so wide at the rib and at its tip. glow: metres the light of the front runs ahead of it on the walls. light: metres he sees by the lamp at his belt, by the torch in his hand; seconds the edges and streaks of the ribs shine after a wave: bright at first, a third of it from 40 s on, never out before the next"},
+ "lift": {"deep":14.6,"seconds":30,"pace":[[0,0],[16,10],[30,14.6]],"note":"pace: [second, metres down]. Ten metres fast, then the brake bites"},
  "fields": {
   "wave": "spent: a hand deep, no hit; none: it does not come here",
   "from_to": "nodes: the stretches hang together by them",
@@ -12,7 +13,7 @@
   "width": "how wide the way is at least",
   "head": "free height over the floor; the rock over it is reckoned against the sea bed. The ceiling is never in the picture",
   "creatures": "room = where they fight; r = how far they are spread",
-  "landmarks": "above = how it reads from the eye; far = it stands up the screen; bare = flat or below him; covers, gate = on purpose",
+  "landmarks": "above = how it reads from the eye; far = it stands up the screen; bare = flat or below him; marks = from, to in metres up the screen from the middle of the floor; covers, gate = on purpose",
   "ribs": "the Breath only: see breath"
  },
  "palettes": {
@@ -241,7 +242,7 @@
    "width": 6,
    "head": 8,
    "screen": "he steps on from the left and leaves to the right, both on the far half of the disc, so that the floor he came from never stands between him and the eye. Then the floor sinks and the wall up the screen slides up past him",
-   "picture": "The floor that sinks is a face. He stands on it, going down, and a shadow is drawn over it from the brow to the mouth, slowly, like a cloth.",
+   "picture": "The floor that sinks is a face. He stands on it, going down, and a shadow is drawn across it, slowly, like a cloth: first one closed eye, then the other.",
    "paths": [
     {"id":"lift","points":[[-880,1570,-27.4],[-892.5,1575.1,-27.4],[-901,1557,-27.4],[-901,1557,-42,"lift"],[-919.1,1548.5,-42]]}
    ],
@@ -249,15 +250,15 @@
     {"id":"platform","at":[-901,1557],"r":8.5,"y":-27.4,"floor":"a stone disc 17 m wide, a face cut a thumb deep into it, a kerb of .5 m","moves":true},
     {"id":"shaft_foot","at":[-901,1557],"r":8.5,"y":-42,"floor":"the same disc, landed"}
    ],
-   "light": "one white opening high in the far wall. Its light falls slanting on the disc; in the second half of the way the rising weight comes before it, and at the landing only the lowest third still lies in full light. What is in shadow keeps half of it: every mark on the floor can be read",
+   "light": "one white opening high in the far wall. Its light falls slanting on the disc; in the second half of the time the rising weight comes before it, and at the landing only the lowest third still lies in full light. What is in shadow keeps half of it: every mark on the floor can be read",
    "sea": "water runs down the far wall in one thin sheet",
    "landmarks": [
-    {"id":"floor_face","name":"The face he stands on","at":[-901,1557],"y":-27.4,"size":[17,0.1,17],"asset":"NEW lift_floor","above":"a great calm human face, looking straight up, worn flat by feet: closed eyes as long as he is, the brow at the top of the picture, the mouth at the bottom","bare":true},
-    {"id":"shadow","name":"The weight, and its shadow","at":[-909,1565],"y":-42,"size":[14.3,2.9,3.7],"asset":"green/guardian_fallen_worn","above":"he sees it only as it passes: for about two seconds a wet stone shoulder slides up beyond the far kerb. After that it is the edge of a shadow that moves over the face under him, from the brow down","far":true,"rises":[-42,-27.4],"light":[-910.9,1566.9,-19]},
+    {"id":"floor_face","name":"The face he stands on","at":[-901,1557],"y":-27.4,"size":[17,0.1,17],"asset":"NEW lift_floor","above":"a great calm human face, looking straight up, worn flat by feet: lying across the picture, the brow on the left where he steps on, the mouth on the right where he leaves; two closed eyes, each longer than he is, one above the other","bare":true,"marks":{"upper_eye":[2.75,4.85],"nose":[1.2,2.2],"mouth":[0,3.4],"lower_eye":[-1.45,0.65]}},
+    {"id":"shadow","name":"The weight, and its shadow","at":[-909,1565],"y":-42,"size":[14.3,2.9,3.7],"asset":"green/guardian_fallen_worn","above":"he sees it only as it passes: for two to three seconds a wet stone shoulder slides up beyond the far kerb. After that it is the edge of a shadow that comes down the picture over the face under him, from one eye to the other","far":true,"rises":[-42,-27.4],"light":[-910.9,1566.9,-18.1]},
     {"id":"brake","name":"The brake","at":[-900.9,1563.4],"y":-27.4,"size":[1.1,1.5,1.1],"asset":"NEW lift_floor, its brake","above":"a stone lever near the far edge of the disc; one more at each landing calls the floor","far":true,"small":true}
    ],
    "creatures": [
-    {"id":"lift_ropes","kind":"Rope men","count":5,"room":"platform","r":7,"note":"they swing over from three ledges, two and two and one, while it sinks: 30 s for 14.6 m"}
+    {"id":"lift_ropes","kind":"Rope men","count":5,"room":"platform","r":7,"note":"they swing over from three ledges, two and two and one, while it sinks; the last one lands as the brake bites"}
    ],
    "chests": [],
    "length_m": 53,
@@ -398,7 +399,7 @@
    "rooms": [
     {"id":"wide_throat","at":[-1468,1417],"r":12,"y":-26,"floor":"black glass in low folds; two ribs cross it"}
    ],
-   "light": "his own, six metres; the dim blue edges the last wave has left on the ribs; and the sea fire of the next",
+   "light": "his own, six metres; the dim blue edges and streaks the last wave has left on the ribs; and the sea fire of the next",
    "sea": "the front comes toward him at 6 m/s, the bed stands .9 m deep for 7 s, then it drains away ahead of him, downhill",
    "ribs": [[-1575,1366],[-1555,1369],[-1535,1372],[-1517,1388],[-1498,1404],[-1480,1417],[-1456,1416],[-1434,1413],[-1410,1410]],
    "landmarks": [
@@ -670,21 +671,21 @@
    "screen": "up and to the right, and round to the left; then the eye of the sea cave (js/shore-eye.js, `hall`)",
    "picture": "A line of warm light on the floor, as thin as a knife, under a slab that does not move from this side.",
    "paths": [
-    {"id":"last","points":[[-935,1350,-19],[-922,1300,-11],[-924,1262,-4.6],[-929,1255,-4.6],[-938.6,1266.4,0.6,"stair"],[-945.69,1276.08,0.96]]}
+    {"id":"last","points":[[-935,1350,-19],[-922,1300,-11],[-924,1262,-4.6],[-929,1255,-4.6],[-938.6,1266.4,-0.28,"stair"],[-945.69,1276.08,0.08]]}
    ],
    "rooms": [
-    {"id":"lamp_landing","at":[-938.6,1266.4],"r":4,"y":0.6,"floor":"a landing of worn steps"}
+    {"id":"lamp_landing","at":[-938.6,1266.4],"r":4,"y":-0.28,"floor":"a landing of worn steps"}
    ],
    "light": "the lamp on the other side, through the gap round the slab",
    "sea": "dry; one hears the surf through the stone",
    "landmarks": [
-    {"id":"lamp_slab","name":"The Lamp Stone from behind","at":[-946.5,1277.2],"y":0.96,"size":[4,3.5,0.6],"asset":"assets/shore (Marlow: slab and lamp)","above":"a rough back, and bright lines round three sides. It is pushed from the beach","gate":true}
+    {"id":"lamp_slab","name":"The Lamp Stone from behind","at":[-946.5,1277.2],"y":0.08,"size":[4,3.5,0.6],"asset":"assets/shore (Marlow: slab and lamp)","above":"a rough back, and bright lines round three sides. It is pushed from the beach","gate":true}
    ],
    "creatures": [],
    "chests": [],
    "length_m": 125,
    "minutes": 0.5,
-   "depth": [0.96,-19]
+   "depth": [0.08,-19]
   }
  ]
 }
