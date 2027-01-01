@@ -38,3 +38,21 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | jv_whoosh2 | [R26-31-Large Sword Whooshes.flac](https://archive.org/details/Red_Library_Weapons_Swords), by the archive named on its page, CC0 |
 | jv_whoosh4 | [R26-29-Sword Whooshes.flac](https://archive.org/details/Red_Library_Weapons_Swords), by the archive named on its page, CC0 |
 | v_cloth | [R26-10-Shaking Heavy Cloth.wav](https://archive.org/details/Red_Library_Foley_Props_3), by the archive named on its page, CC0 |
+
+## Six sets made anew
+
+`wound`, `more/wound`, `shore/runner-step`, `shore/runner-click`, `more/burn`, `more/ui_look`, `hand/handslosh`, made by `tools/vista/sound/body/body.py`; what they replace lies in `heard/` beside them. All recordings are Creative Commons Zero 1.0 (public domain).
+
+- R27-05-Foley Hits - Leather Wood Metal.flac, the archive named on its page, https://archive.org/details/Red_Library_Foley_Props_4
+- CLOTHImpt-Samsung Galaxy Smartphone, CU_Swish, Impact, Fight_Nicholas Judy_TDC.flac, Nicholas A. Judy, https://archive.org/details/Designers-Choice-Collection-Cloth
+- FGHTImpt_Body hits; boxing punches; very noisy_CS_USC.flac, USC School of Cinematic Arts / Sunset Editorial, https://archive.org/details/SSE_Library_FIGHT
+- Male Breathing Exhale Grunts.wav, gtrempe, https://freesound.org/s/444726/
+- Footsteps_Sand_4, Joao_Janz, https://freesound.org/s/571948/
+- Footsteps_Sand_2, Joao_Janz, https://freesound.org/s/571950/
+- Footsteps_Gravel+Dirt_1, Joao_Janz, https://freesound.org/s/571955/
+- R09-74-Fire Torch.wav, craigsmith, https://freesound.org/s/483316/
+- FIREBurn-Samsung Galaxy Smartphone, CU_Campfire Crackling_Nicholas Judy_TDC.flac, Nicholas A. Judy, https://archive.org/details/Designers-Choice-Collection-Fire
+- Parchment - Unroll, Vrymaa, https://freesound.org/s/753282/
+- G12-01-Alligator Growl.wav, craigsmith, https://freesound.org/s/437933/
+- S27-11 Prehistoric lizard; alligator; & growl fight; misc mash.wav, craigsmith, https://freesound.org/s/675517/
+- Sloshes In Big Bottle FF267.aif, martinimeniscus, https://freesound.org/s/199450/
