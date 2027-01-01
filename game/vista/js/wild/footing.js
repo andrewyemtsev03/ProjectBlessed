@@ -9,7 +9,7 @@ export class Footing{
  y(x,z){const g=this.land.ground(x,z),w=this.land.water(x,z);return w!==null&&w-g>LIMITS.wade?null:g}
  // the height of what stands there: a trunk, a wall, a rock hides who is behind it
  top(x,z){return this.land.ground(x,z)+(this.closed(x,z,0)?1.5:0)}
- on(x,z,pad=0){if(this.y(x,z)===null||this.closed(x,z,pad)||this.land.barred(x,z))return false;const G=this.land,e=.7;return Math.hypot(G.ground(x+e,z)-G.ground(x-e,z),G.ground(x,z+e)-G.ground(x,z-e))/(2*e)<=LIMITS.climb}
+ /* a kind whose first blow has no reach (the Rope men) asks the rules of a pack for a spot that is no number (roam-pack.js, hunt): nobody stands there, and they take the next best */on(x,z,pad=0){if(x!==x||z!==z)return false;if(this.y(x,z)===null||this.closed(x,z,pad)||this.land.barred(x,z))return false;const G=this.land,e=.7;return Math.hypot(G.ground(x+e,z)-G.ground(x-e,z),G.ground(x,z+e)-G.ground(x,z-e))/(2*e)<=LIMITS.climb}
  air(){return false}brink(){return null}railed(){return true}rim(){return null}edge(){}
  deep(x,z,R){return this.into(null,x,z,R)>0}into(s,x,z,R){return this.closed(x,z,R)?.2:-1}
  // out of whatever it is in, to the nearest free ground

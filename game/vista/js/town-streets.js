@@ -1,0 +1,10 @@
+// THE FIVE STREETS of the town (js/place-town.js): what stands and lies on each arm of the bridge, and the first thirty metres of its land behind the gate. Every arm is a street of the same town; what its gate leads to is felt in it (design/world/town.json: gates, floor and stands).
+// Places are [metres out from the middle of the lift, metres to the right of whoever looks outward]. s below: side, 1 right, -1 left. On the eye's side of an arm nothing may stand higher than his waist close to the way.
+/* goods: what, metres out, side, turned by. posts: lamps, metres out. flags: banners out from the fronts. boats: lying along the street. road: half the width of the road outside, from the gate to where it is as wide as that land's road */
+export const STREETS={
+ shore:{stall:['copper','fruit'],goods:[['goods',30.6,1,.1],['cart',39.2,-1,.25],['cart',46.3,1,-.2],['stall-fruit',48.8,-1],['goods',53.2,1,-.1],['goods',57.2,-1,.3],['stall-copper',67.6,1],['goods',66.2,-1,0],['cart',73.2,-1,.2],['goods',74.3,1,.2],['stall-fruit',80.8,-1],['goods',82.4,1,0],['cart',87.6,1,-.3],['goods',88.2,-1,.15]],posts:[27.4,42,56,63,77,91.4],flags:[[32.2,-1],[38,1],[44.6,-1],[50.4,1],[65.3,1],[71.2,-1],[79.2,1],[85.4,-1]],road:5.2},
+ // RAIN ARM: black wet slate, gutters that run, oilcloth and lead. Net makers and boat builders a day from the sea
+ west:{wet:true,stall:['copper','copper'],goods:[['goods',30.4,-1,.1],['goods',39.4,-1,-.2],['boat',48.6,-1,.05],['goods',54.0,-1,.2],['boat',58.8,1,-.04],['goods',70.0,-1,-.1],['stall-copper',66.4,-1],['cart',74.2,-1,.2],['goods',72.6,1,.3],['boat',82.2,-1,-.06],['stall-copper',87.6,-1],['goods',93.6,-1,.1]],posts:[27.4,42,56,63,77,91.4],flags:[],road:3.7}};
+export const open=a=>!!STREETS[a.id];
+// how far to each side one may go, and the paving reaches, t metres out: behind the gate the road draws in to its own width
+export const half=(a,t)=>{const r=STREETS[a.id]?.road??a.half,k=Math.min(1,Math.max(0,(t-103)/(r>5?3:11)));return a.half+(r-a.half)*k*k*(3-2*k)};
