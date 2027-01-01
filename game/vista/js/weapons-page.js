@@ -79,7 +79,7 @@ async function boot(){while(!window.FIGHT?.ready){if($('#load.bad'))return;await
  /* ---- on the glass ---- */
  const slot={l:$('#hands .slot.l'),r:$('#hands .slot.r')},btn={l:$('#hands .mouse .l'),r:$('#hands .mouse .r')},tags=$('#tags'),tag=new Map(),kit=H.kit.weapons;
  const flash=(h,c)=>{const s=slot[h];s.classList.remove('go','no');void s.offsetWidth;s.classList.add(c);clearTimeout(s.w);s.w=setTimeout(()=>s.classList.remove(c),c==='no'?380:150);if(c==='go'){btn[h].classList.add('go');clearTimeout(btn[h].w);btn[h].w=setTimeout(()=>btn[h].classList.remove('go'),110)}};
- const MOVES={longsword:'slash, back stroke',torch:'swing, fire',dagger:'stab, stab, lunge',thornblade:{l:'wide cuts',r:'rip, bury, lunge'}};
+ const MOVES={longsword:'slash, back stroke',torch:'hold to raise it',dagger:'stab, stab, lunge',thornblade:{l:'wide cuts',r:'rip, bury, lunge'}};
  // what is called out over his hands: the name of what he just did with both, or that he caught a blow
  let said=0;const called=(t,good=0)=>{const e=$('#called');e.textContent=t;e.className=good?'on good':'on';clearTimeout(said);said=setTimeout(()=>e.className='',850)},relic=$('#relic'),blink=()=>{relic.classList.remove('no');void relic.offsetWidth;relic.classList.add('no');setTimeout(()=>relic.classList.remove('no'),320)};
  const use=()=>{const h=S.relic.held,c=S.relic.relic?.cooldown;if(!h||cards.usable(h.id))return S.use();called('Not usable yet');if(h.left>0||!c)cards.blink();else h.left=c};
