@@ -46,7 +46,7 @@ export class Town{
  start(){if(this.w.subject)this.known(this.w.subject.root)}
  // whoever moves here is told to the light by a mark on his surfaces, so that sunlit stone and sky light him finely (wgsl/town-fill.wgsl). k: how much of it he takes
  known(root,k=1){root.traverse(m=>{const M=m.material;if(!m.isMesh||!M?.again||M.userData.known)return;M.userData.known=true;const p=M.userData.o.paint;M.again({paint:c=>{p?.(c);c.cover.assign(k)}})})}
- step(dt,t){const s=this.w.subject;{const q=this.was??={x:s?.p.x||0,z:s?.p.z||0};if(s)this.sun.follow(s.p);if(s&&dt>0){let vx=(s.p.x-q.x)/dt,vz=(s.p.z-q.z)/dt;if(Math.hypot(vx,vz)>14)vx=vz=0;const k=1-Math.exp(-dt*16);this.vx+=(vx-this.vx)*k;this.vz+=(vz-this.vz)*k;this.speed=Math.hypot(this.vx,this.vz);q.x=s.p.x;q.z=s.p.z}}
+ step(dt,t){const s=this.w.subject;{const q=this.was??={x:s?.p.x||0,z:s?.p.z||0};if(s)this.sun.follow(s.p);/* the hearth of the Rest Place burns only as long as the eye can see it */{const f=this.w.place.fires[0],b=this.w.fires.big;if(s&&f&&b){b.on=Math.hypot(s.p.x-f.pos[0],s.p.z-f.pos[2])<44;const e=this.w.fires.ps[0];if(e&&e!==this.w.fires.torch?.sp)e.off=!b.on}}if(s&&dt>0){let vx=(s.p.x-q.x)/dt,vz=(s.p.z-q.z)/dt;if(Math.hypot(vx,vz)>14)vx=vz=0;const k=1-Math.exp(-dt*16);this.vx+=(vx-this.vx)*k;this.vz+=(vz-this.vz)*k;this.speed=Math.hypot(this.vx,this.vz);q.x=s.p.x;q.z=s.p.z}}
   this.w.weather.step(dt,t);if(this.w.clock.to!==null)this.jump=.7;else if(this.jump>0)this.jump-=dt;this.w.probes.haste=this.jump>0?2.5:1}
  before(){}
  late(e){this.sun.draw(e)}
