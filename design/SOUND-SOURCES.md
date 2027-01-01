@@ -686,3 +686,20 @@ Failed already, not here again: fs_851648 (slime, a humming room), fs_395373, fs
 | `06-wet-flesh.wav` | wet flesh (a water melon) stabbed and cut, single, far apart | 25 to 60 s, 35 s | [Flesh Stabs and Slashes](https://freesound.org/s/635045/), sillygrizzlies | `fs_635045` |
 | `07-wet-flesh-more.wav` | the same, later | 35 to 69 s, 34 s | [Flesh Stabs and Slashes 2](https://freesound.org/s/635049/), sillygrizzlies | `fs_635049` |
 | `08-leek.wav` | a leek stabbed: fibres, bright and dry; for what gives inside | 0 to 30 s, 30 s | [Porre_Stabbing_Knife_Various.wav](https://freesound.org/s/403532/), LamaMakesMusic | `fs_403532` |
+
+## glass-fast
+
+The hero's run and sprint on the tombs' old jars (`steps-glass-run`, `-sprint`, held back; the walk is in the game). Could serve the glassworks' heaps as well
+
+Heard as: hollow short barking  
+Wanted: boots crushing scattered broken unglazed pottery on stone  
+Failed already, not here again: fs_164457 at 10-14, the quick steps
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-tile-debris.wav` | FIRST CHOICE, and the trial in the game is cut from it: steps on the debris of tiles, close, dry, every step another; some rubbish between | 3 to 60 s, 57 s | [Steps on Debris of Tile, Garbage](https://freesound.org/s/533871/), MarStan | `fs_533871` |
+| `02-tile-debris-later.wav` | the same walk, later | 60 to 127 s, 67 s | [Steps on Debris of Tile, Garbage](https://freesound.org/s/533871/), MarStan | `fs_533871` |
+| `03-shells-and-stones.wav` | trainers step, stomp and scrape small shells and stones on stone, silence between; the second trial is cut from it | 0 to 60 s, 60 s | [Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav](https://freesound.org/s/435841/), Sonicquinn | `fs_435841` |
+| `04-heavy-boots-glass-on-tile.wav` | heavy boots crush glass on a tiled floor, slow, then quick; only 4 s | all of it, 4 s | [Heavy Boots Crushing Glass on Tiled Floor SFX](https://freesound.org/s/708023/), Soup_UnderScore | `fs_708023` |
+| `05-glass-on-concrete.wav` | steps on concrete with glass, bright | all of it, 13 s | [footsteps on concrete with glass](https://freesound.org/s/696595/), DreamArtSoundDesigners | `fs_696595` |
+| `06-demolished-building.wav` | walking on a demolished building; a low rumble behind | all of it, 23 s | [walking_on_debris.wav](https://freesound.org/s/511786/), jerry.berumen | `fs_511786` |

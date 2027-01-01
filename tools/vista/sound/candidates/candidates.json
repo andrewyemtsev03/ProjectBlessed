@@ -422,5 +422,13 @@
    ["fs_259542", 0, 0, "stabs-eight", "eight single hard stabs made for a fight, some drawn out after"],
    ["fs_635045", 25, 60, "wet-flesh", "wet flesh (a water melon) stabbed and cut, single, far apart"],
    ["fs_635049", 35, 0, "wet-flesh-more", "the same, later"],
-   ["fs_403532", 0, 30, "leek", "a leek stabbed: fibres, bright and dry; for what gives inside"]]}
+   ["fs_403532", 0, 30, "leek", "a leek stabbed: fibres, bright and dry; for what gives inside"]]},
+ "glass-fast": {"for": "The hero's run and sprint on the tombs' old jars (`steps-glass-run`, `-sprint`, held back; the walk is in the game). Could serve the glassworks' heaps as well", "heard": "hollow short barking", "wanted": "boots crushing scattered broken unglazed pottery on stone", "failed": "fs_164457 at 10-14, the quick steps",
+  "from": [
+   ["fs_533871", 3, 60, "tile-debris", "FIRST CHOICE, and the trial in the game is cut from it: steps on the debris of tiles, close, dry, every step another; some rubbish between"],
+   ["fs_533871", 60, 127, "tile-debris-later", "the same walk, later"],
+   ["fs_435841", 0, 60, "shells-and-stones", "trainers step, stomp and scrape small shells and stones on stone, silence between; the second trial is cut from it"],
+   ["fs_708023", 0, 0, "heavy-boots-glass-on-tile", "heavy boots crush glass on a tiled floor, slow, then quick; only 4 s"],
+   ["fs_696595", 0, 0, "glass-on-concrete", "steps on concrete with glass, bright"],
+   ["fs_511786", 0, 0, "demolished-building", "walking on a demolished building; a low rumble behind"]]}
 }

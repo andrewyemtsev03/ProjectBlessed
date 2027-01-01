@@ -27,11 +27,11 @@ def wound(i):
     x = mix(.46, (env(band(piece('jv_leather4', a, .3, .9, 10), 90, 5000), (0, 0), (.06, 0), (.3, -24)), 0, 0), (env(band(piece('jv_clothfight', b, .26, .8), 70, 3500), (0, 0), (.05, 0), (.26, -22)), .002, 0), (env(band(piece('jv_boxing', c, .22, .85), 45, 320), (0, 0), (.05, 0), (.22, -20)), 0, -5))
     return ends(soft(shelf(x, 2500, -5), 4)+mix(.46, (env(band(piece('fs_444726', AIR[i], .34, 1., 14), 250, 7000), (0, -6), (.05, 0), (.14, -3), (.34, -24)), .07, -9)), .002, .1)
 
-# a heavy bird runs on loose sand: three toes sink, the claws draw back through it, a little grit follows
+# a light heavy-toed runner on soft ground: one landing, as a dog's pad made it that came running, and far under it two claws that touch. Nothing after that, so that many of them stay many landings. The listener's moments (Agent 178): the dog before it rushes past (2.2 to 4.25), the softest of the claws
+LANDS = (2.621, 2.987, 3.365, 3.751, 3.858, 4.071); CLAW = ((1.681, 1.752), (2.523, 3.066), (12.537, 12.637), (12.883, 13.425), (17.015, 17.721), (17.992, 18.265))
 def step(i):
-    t = (1.0, 2.0, 2.96, 4.04, 5.95, 6.98)[i]; t = onset('fs_571948', t, .2); d = (1.35, 2.5, 3.72, 5.0, 6.3, 7.6)[i]; rng = np.random.default_rng(i+40)
-    foot = env(band(piece('fs_571948', t, .2, .78), 60, 6000), (0, 0), (.05, 0), (.11, -7), (.2, -24)); claw = env(band(piece('fs_571950', d, .16, 1.25), 500, 7000), (0, -30), (.03, -6), (.07, 0), (.16, -26)); grit = env(band(piece('fs_571955', rng.uniform(2, 9), .14), 1200, 8000), (0, -20), (.05, 0), (.14, -24))
-    return ends(soft(mix(.25, (foot, 0, 0), (claw, .055, -7), (grit, .08, -15)), 4), .004, .05)
+    t = LANDS[i]-.022; foot = env(under(soft(band(piece('fs_827320', t, .15, 1., 12), 110, 4500), 4), 220, -3), (0, -14), (.015, 0), (.05, 0), (.085, -10), (.12, -32)); claw = lambda k: env(band(piece('fs_569255', CLAW[i][k]-.004, .03), 2200, 8000), (0, -6), (.004, 0), (.03, -30))
+    return ends(mix(.16, (foot, 0, 0), (claw(0), .028+.004*(i % 3), -13), (claw(1), .052+.005*(i % 2), -16)), .006, .04)
 
 # fire lives on a body: it breathes, quietly and never evenly. The listener's moments (Agent 178): paper burning, the soft places between its snaps, without the rumble of the wind; and far under it the slow flutter of a torch
 SOFT = (10.12, 12.04, 24.12, 29.04); FLUTTER = (17.06, 18.86, 23.0, 24.92); SWELL = (((.14, -2), (.30, -7), (.52, 0), (.70, -6)), ((.22, 0), (.44, -8), (.60, -3), (.74, -7)), ((.10, -5), (.26, -1), (.50, -9), (.66, -2)), ((.32, 0), (.52, -5), (.62, -4), (.78, -10)))
