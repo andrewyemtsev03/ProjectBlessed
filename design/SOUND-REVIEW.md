@@ -12,9 +12,9 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 2, the rest of the voices | heard, culled ("Verdict on the fourth batch" below): `tyrant-pain` `grunt` `lunge` `breath` `inhale` `stagger` `dazed` `die`, `club-pain` `heave` `dazed`, `last` |
 | 3, chest and haul | heard and kept, all of it (`haul` "excellent"). Somebody did speak in the chest: `mg_saddle` begins with the recordist reading out his number |
 | 4, blades in flesh, hide and horn | heard, culled ("Verdict on the fifth batch" below) |
-| 4, glass, oak and straw per weapon; more horn and hide | heard, culled ("Verdict on the sixth batch" below). Made anew and kept: the torch on glass and oak, `thornglass`. `sword-horn9-12` softened and switched on, `crowhit4`, `5` with quieter snaps: both wait for her ear |
-| 4, roll, equipment, swings, the Hook's chain, the weight of a step | heard, culled ("Verdict on the seventh batch" below): 110 of 121 kept. `hook/taut` made anew, waits for her ear |
-| 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | built ("Eighth batch" below), waits for her ear |
+| 4, glass, oak and straw per weapon; more horn and hide | heard, culled ("Verdict on the sixth batch" below). Made anew and kept: the torch on glass and oak, `thornglass`. `sword-horn9-12` softened and switched on, `crowhit4`, `5` with quieter snaps: both kept |
+| 4, roll, equipment, swings, the Hook's chain, the weight of a step | heard, culled ("Verdict on the seventh batch" below): 110 of 121 kept. `hook/taut` made anew and kept |
+| 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out. Open: the scorpion's pain and death, the stalker's rattle and choke, more runner cries and flyer screams |
 | 5, the things: the Hand, cave drips, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the hero's relics | open |
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
@@ -204,6 +204,26 @@ Her word on the old ones: "a fist striking a bag; the sword lacks penetration an
 
 The pushed cut of `sword-flesh`, by take (the other sets begin further on in the same row): 0, 5 `fs_752214`; 1, 4, 8 `fs_760374`; 2, 7 `fs_594781`; 3 `fs_737310`; 6, 9 `fs_737308`. The pull of `out`: 2 `fs_411742`; 4 `fs_635049`; 5 `fs_637641`; the others `fs_635045`. The rip of `hide`: 0-7 `fs_411683`, 8, 9 `fs_704771` (Thorn-iron: 5, 6). What made what, file by file: `tools/vista/sound/real/used.json`.
 
+### Verdict on the eighth batch
+
+58 kept. The serpent's three warnings: all 18, "the strongest improvement in the batch"; she named 12 of 12 blind. All of `hit_tail` kept. Numbers are those of the eighth batch (below); files were renumbered after the cull, in the same order.
+
+| sound | out |
+|---|---|
+| `flyer-scream` | 0, 4 a small bird's squeal, almost comic |
+| `flyer-beat` | 1 a wooden knock after the push |
+| `flyer-snap` | 2 a crate breaking; 4, 6 a hollow pop |
+| `runner-bark` | 2, 4, 6 dogs |
+| `runner-yelp` | 0, 2, 4, 7 puppies; the knocked-out breath is what works |
+| `runner-wade` | 4 a hollow plop |
+| `scorpion/growl` | 1 a raspberry when played faster. The snarl between two blows now takes 2 and 3 (files 1 and 2) |
+| `surf-choke` | 0, 2, 3, 4 an explosive contact, then a comic cough or spit |
+| `scorpion/hurt` | all six: an explosion with the throat behind it. The old three are back until it is made anew |
+| `scorpion/die` | all three: thunder dying away, 2 with an electronic wobble. The old one is back: its exhausted breaths convinced more |
+| `surf-rattle` | all four: 0, 2 wind on a microphone, 1, 3 a small engine that accelerates. The old two are back |
+
+Wanted next. The Beast's pain and death: a close, dry, strained snarl with air escaping through the teeth; the death begins in the throat, falters and empties, 2.1 s; chest, throat and changing breath pressure, as the Tyrant has. No blow in front of the voice. The stalker's rattle and choke: a less regular alligator exhalation with saliva, interrupted pressure, escaping air; nothing that accelerates. More runner cries and rough flyer screams: no dogs, no small birds.
+
 ### Eighth batch: the smaller creatures and three warnings of the serpent
 
 Not heard by the one who made them; chosen by pictures and numbers. One animal to a voice, one gesture to a take. Every recording is CC0; who and where: README.md beside the files. What they replaced is in `old/`. Every set is as loud as the one before it, so the mix stands.
@@ -228,7 +248,7 @@ Not heard by the one who made them; chosen by pictures and numbers. One animal t
 
 The three warnings in numbers (rise from start to blow; how far single strokes stand out of it). Before, all of them lay between 2 and 6 dB in both. Now the bite rises 7 to 11 dB and is smooth (1.5 to 3), the coil stands in strokes (5 to 8), the sweep is even (rises 1 to 5, strokes 2.5). All are there from the first tenth of a second; lengths and wind-ups are as they were; ice still lies above 1.5 kHz and fire below 1.2.
 
-In the code: `flyer-beat` is loudest .17 s after its start in every file, and `js/flyer-snd.js` (`flap`) lays that on `press`, the moment the body's wing pushes hardest; measured in the page: within 1 ms. Every beat heard is now a beat seen: the chance flaps of `calm()` and the made-up row of strokes at the take-off and the flight home are gone, the body's own beats are played harder there instead. `js/roam-runner.js` says whether a foot is in the water. A runner's bark leaves .1 s before the next (was .25). The scorpion's snarl between two blows starts .18 s into `growl1` and `growl3`, the two that are at full strength there (was 0 and 2).
+In the code: `flyer-beat` is loudest .17 s after its start in every file, and `js/flyer-snd.js` (`flap`) lays that on `press`, the moment the body's wing pushes hardest; measured in the page: within 1 ms. Every beat heard is now a beat seen: the chance flaps of `calm()` and the made-up row of strokes at the take-off and the flight home are gone, the body's own beats are played harder there instead. `js/roam-runner.js` says whether a foot is in the water. A runner's bark leaves .1 s before the next (was .25). The scorpion's snarl between two blows starts .18 s into two growls that are at full strength there (which: see the verdict).
 
 ### Verdict on the seventh batch
 

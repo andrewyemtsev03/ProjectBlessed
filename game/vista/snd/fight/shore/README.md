@@ -207,39 +207,26 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | flyer-scream0.wav | fs_397690 |
 | flyer-scream1.wav | fs_397690 |
 | flyer-scream2.wav | fs_397690 |
-| flyer-scream3.wav | fs_397690 |
-| flyer-scream4.wav | fs_397690 |
 | flyer-beat0.wav | fs_572216 |
-| flyer-beat1.wav | fs_711122 |
-| flyer-beat2.wav | fs_572216 |
-| flyer-beat3.wav | fs_711122 |
+| flyer-beat1.wav | fs_572216 |
+| flyer-beat2.wav | fs_711122 |
+| flyer-beat3.wav | fs_572216 |
 | flyer-beat4.wav | fs_572216 |
-| flyer-beat5.wav | fs_572216 |
-| flyer-beat6.wav | fs_711122 |
-| flyer-beat7.wav | fs_572216 |
+| flyer-beat5.wav | fs_711122 |
+| flyer-beat6.wav | fs_572216 |
 | flyer-snap0.wav | fs_483943, fs_711122 |
 | flyer-snap1.wav | fs_711122, k_flag |
-| flyer-snap2.wav | fs_349863, fs_711122 |
+| flyer-snap2.wav | fs_483943, fs_711122 |
 | flyer-snap3.wav | fs_483943, fs_711122 |
-| flyer-snap4.wav | fs_711122, k_flag |
-| flyer-snap5.wav | fs_483943, fs_711122 |
-| flyer-snap6.wav | fs_711122, k_flag |
 | runner-bark0.wav | fs_832436 |
 | runner-bark1.wav | fs_397655 |
-| runner-bark2.wav | fs_832436 |
+| runner-bark2.wav | fs_397655 |
 | runner-bark3.wav | fs_397655 |
-| runner-bark4.wav | fs_832436 |
-| runner-bark5.wav | fs_397655 |
-| runner-bark6.wav | fs_832436 |
-| runner-bark7.wav | fs_397655 |
-| runner-yelp0.wav | fs_832436 |
+| runner-bark4.wav | fs_397655 |
+| runner-yelp0.wav | fs_561726 |
 | runner-yelp1.wav | fs_561726 |
-| runner-yelp2.wav | fs_832436 |
+| runner-yelp2.wav | fs_397655 |
 | runner-yelp3.wav | fs_561726 |
-| runner-yelp4.wav | fs_832436 |
-| runner-yelp5.wav | fs_397655 |
-| runner-yelp6.wav | fs_561726 |
-| runner-yelp7.wav | fs_832436 |
 | runner-wade0.wav | s_puddle, x_run |
 | runner-wade1.wav | s_puddle, x_run |
 | runner-wade2.wav | s_puddle, x_run |
@@ -247,16 +234,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | runner-wade4.wav | s_puddle, x_run |
 | runner-wade5.wav | s_puddle, x_run |
 | runner-wade6.wav | s_puddle, x_run |
-| runner-wade7.wav | s_puddle, x_run |
-| surf-rattle0.wav | fs_437933 |
-| surf-rattle1.wav | fs_527844 |
-| surf-rattle2.wav | fs_437933 |
-| surf-rattle3.wav | fs_527844 |
 | surf-choke0.wav | fs_527844, jv_horsebreath, jv_spillconc |
-| surf-choke1.wav | fs_527844, jv_horsebreath, jv_spillconc |
-| surf-choke2.wav | fs_437933, jv_horsebreath, jv_spillconc |
-| surf-choke3.wav | fs_437933, jv_horsebreath, jv_spillconc |
-| surf-choke4.wav | fs_527844, jv_horsebreath, jv_spillconc |
 
 | recording | title, author, licence |
 |---|---|
@@ -273,7 +251,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_233148 | [Pig - Snort 10 - 96kHz.wav](https://freesound.org/s/233148/), by JarredGibb, CC0 |
 | fs_344404 | [Knife Stab Melon.wav](https://freesound.org/s/344404/), by jawbutch, CC0 |
 | fs_349847 | [Cutting through rope](https://freesound.org/s/349847/), by simonjeffery13, CC0 |
-| fs_349863 | [Leather Jacket Wooshes](https://freesound.org/s/349863/), by jtnewlin13, CC0 |
 | fs_365134 | [Cow Scream](https://freesound.org/s/365134/), by gibarroule, CC0 |
 | fs_365574 | [Blunt Force Trauma (Clean and Juicy)](https://freesound.org/s/365574/), by TheFilmLook, CC0 |
 | fs_397655 | [Fox Barking](https://freesound.org/s/397655/), by gadzooks, CC0 |

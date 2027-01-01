@@ -3,7 +3,7 @@
 //   calm(beasts,dt)          every picture from the herd's step: tearing, bones and clicks while they feed, clicks while they circle him
 import {ShoreSound,hears,R,cl} from './shore-snd.js';
 export {hears};
-export const LIST={'runner-tear':3,'runner-bone':3,'runner-click':3,'runner-bark':8,'runner-nip':5,'runner-step':6,'runner-wade':8/* the same foot in the shallows */,'runner-scrape':2,'runner-yelp':8,'runner-body':3};
+export const LIST={'runner-tear':3,'runner-bone':3,'runner-click':3,'runner-bark':5,'runner-nip':5,'runner-step':6,'runner-wade':7/* the same foot in the shallows */,'runner-scrape':2,'runner-yelp':4,'runner-body':3};
 export class RunnerSound extends ShoreSound{
  constructor(ear){super(ear,LIST,12);this.answers=0;this.hit={}}
  bark(at,o){return this.speaks('runner-bark',{at,far:20,w:.14,must:true,most:1,...o},.1)}
