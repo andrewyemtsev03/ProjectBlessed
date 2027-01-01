@@ -6,7 +6,7 @@ struct Pin{p:vec4f,v:vec4f}
 @bind var g1:texture_2d<f32>;
 struct O{@builtin(position) p:vec4f,@location(0) w:vec3f,@location(1) @interpolate(flat) a:vec4f,@location(2) @interpolate(flat) b:vec4f,@location(3) @interpolate(flat) h:vec4f}
 // from here on they are the hero's own (pair-fx.js: OWN)
-const HIS=192u;
+const HIS=288u;
 fn none()->O{return O(OFF,vec3f(0.),vec4f(0.),vec4f(0.),vec4f(0.));}
 fn ramp(t:f32)->vec3f{return torchlight(t);}
 fn wind(p:vec3f)->vec3f{return vec3f(F.uWd.x,0.,F.uWd.y)*(F.uWd.z+F.uWd.w*gust(p.xz));}
