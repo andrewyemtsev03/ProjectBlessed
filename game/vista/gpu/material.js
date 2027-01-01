@@ -3,7 +3,7 @@
 // On top of every surface lies the weather: snow that gathers where it can lie, footprints in it, frost, glaze ice, rings of slush and water around whatever is hot.
 // New here: water and ice are a second, clear layer over the stone with a shape and smoothness of its own. The stone keeps its relief, the film over it mirrors.
 // Left out, because the shrine does not use them: parallax relief, texture mixing, puddle maps, moss, grime, rain.
-import * as THREE from 'three';
+import {WARES} from './form.js';import * as THREE from 'three';
 import {Fn,If,Discard,uniform,attribute,texture,texture3D,textureLoad,storage,instanceIndex,varyingProperty,property,vec2,vec3,vec4,float,int,ivec2,mat3,mat4,frontFacing,dFdx,dFdy,mix,smoothstep,select,screenCoordinate,modelWorldMatrix,renderGroup,outputStruct,sin,cos,exp2,fract,floor,normalize,cross,dot,length,max,min,abs,sqrt,expression} from 'three/tsl';
 import {frame,WET,quality} from './frame.js';
 export {WET,quality};
@@ -138,4 +138,4 @@ export function surface(o={},k0=null){const m=new THREE.NodeMaterial();m.lights=
  m.again=more=>{Object.assign(o,more);const d=m.userData.d;m.vertexNode=m.fragmentNode=null;m.needsUpdate=true;return d?m.wear(d):m};
  m.wear=(x={})=>{m.userData.d=x;/* builds the shader for the kind of mesh it is worn by: world.js calls it once everything stands */if(m.vertexNode)return m;const d={color:!!o.vertexColors,rib:!!o.ribbon,sway:!!o.sway,glow:!!o.glow,own:!!o.own,ground:!!(o.ground||o.drift),drift:!!o.drift,dynamic:!!(o.dynamic||o.own||o.ribbon),...x};m.vertexNode=vertex(o,d,k);m.fragmentNode=pixel(o,d,k);return m};return m}
 // a material that came with a glTF model
-export function fromGLTF(m,o={}){const c=m.color;return surface({map:m.map,normal:m.normalMap,arm:m.roughnessMap||m.metalnessMap||m.aoMap,normalScale:m.normalScale?[m.normalScale.x*(o.bump??1),m.normalScale.y*(o.bump??1)]:1,tint:[c.r,c.g,c.b],rough:m.roughness,metal:m.metalness,ao:m.aoMap?1:0,cut:m.alphaTest||0,foliage:m.alphaTest?.6:0,doubleSided:m.side===THREE.DoubleSide,emissiveMap:m.emissiveMap,emissive:m.emissiveMap?[m.emissive.r,m.emissive.g,m.emissive.b]:null,vary:.2,porous:.6,...o});}
+export function fromGLTF(m,o={}){const c=m.color;return surface({map:m.map,normal:m.normalMap,arm:m.roughnessMap||m.metalnessMap||m.aoMap,normalScale:m.normalScale?[m.normalScale.x*(o.bump??1),m.normalScale.y*(o.bump??1)]:1,tint:[c.r,c.g,c.b],rough:m.roughness,metal:m.metalness,ao:m.aoMap?1:0,cut:m.alphaTest||0,foliage:m.alphaTest?.6:0,doubleSided:m.side===THREE.DoubleSide,emissiveMap:m.emissiveMap,emissive:m.emissiveMap?[m.emissive.r,m.emissive.g,m.emissive.b]:null,vary:.2,porous:.6,...(WARES[m.name]?{paint:WARES[m.name]}:{}),...o});}
