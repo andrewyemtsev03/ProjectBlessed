@@ -1,0 +1,33 @@
+// WHERE THE EYE STANDS, fight by fight. One view for all of them is camera.js (VIEW, BIG); here each place and each fight says which one shows it best, and when it changes. ?cam=one: the single old view everywhere, to compare.
+//  rest    nobody fights yet (he sleeps), or it is over       fight   as long as it lasts
+//  pitch degrees down, dist metres, fov the lens, max how far out the wheel goes. turn:[degrees a metre, most]: the eye goes round him as he nears a side, so that he always has the near wall before him and never the back of one in between
+//  keep:[x,z,most]: beyond so many metres from the middle of the place the eye stays behind, most metres at the farthest: where the floor ends there is nothing to see and nobody to come from there. z only toward the eye
+// Every change runs on a spring: it begins softly, takes about a second and never jumps. While a blow lands nothing new is begun. What the player has turned the wheel to stays on top of it.
+// Nothing else needs to know: who asks for the view reads rig.g, as it is at that moment (the keys, the cursor, what opens before him: fight-look.js)
+export const VIEWS={
+ /* the old view of this field: the burning ring lying wide in the dark, the red moon over it. While she fights a little steeper, so that what she marks on the ground can be read; going back for both heads is hers (gpu/foes/serpent-fx.js) */
+ serpent:{rest:{pitch:21,dist:14.5,fov:56,max:22},fight:{pitch:25,dist:15,fov:56,max:22}},
+ /* the three kilns stand over him like a wall. As soon as the gate wakes the eye rises, for the floor is his weapon */
+ door:{rest:{pitch:29,dist:19,fov:46,max:25,turn:[2.2,20],keep:[6.5,5.5,3]},fight:{pitch:36,dist:20,fov:42,max:27,turn:[2.2,20],keep:[6.5,5.5,3]}},
+ /* a round room whose wall is the sight: low enough to see it lit from foot to arch, and it goes round with him */
+ hand:{rest:{pitch:30,dist:15.5,fov:46,max:21,turn:[3.5,28],keep:[8,6.5,2.5]},fight:{pitch:36,dist:16.5,fov:43,max:22,turn:[3.5,28],keep:[8,6.5,2.5]}},
+ /* the clock and the ropes: all of it, from the boards to the hands of the clock */
+ bellwraith:{rest:{pitch:31,dist:16,fov:48,max:20,turn:[3.4,30],keep:[6,3,5]},fight:{pitch:37,dist:17,fov:45,max:22,turn:[3.4,30],keep:[6,3,5]}}};
+import * as THREE from 'three';
+const KEYS=['pitch','dist','fov','yaw','max','ox','oz'],off=(p,a,most)=>p>a?-most*Math.tanh((p-a)/most):p<-a?most*Math.tanh((-p-a)/most):0,W=3.6;
+export const single=()=>new URLSearchParams(globalThis.location?.search||'').get('cam')==='one';
+// where the cursor points, at the height of his chest: F.aim. From a low eye it may stand in the sky; then it means the way from him to there, as far as the ground goes
+const at=new THREE.Vector2(),him=new THREE.Vector3();
+export function pointed(F){const I=F.input,C=F.rig.cam,y=F.pos.y+.9,x=I.mx/innerWidth*2-1,z=1-I.my/innerHeight*2,ray=F.ray,hit=()=>{ray.setFromCamera(at,C);const o=ray.ray,k=(y-o.origin.y)/o.direction.y;if(!(k>0&&k<90))return false;F.aim.copy(o.direction).multiplyScalar(k).add(o.origin);return true};at.set(x,z);if(hit())return;
+ him.copy(F.pos).setY(y).project(C);let a=0,b=1;for(let i=0;i<14;i++){const m=(a+b)/2;at.set(him.x+(x-him.x)*m,him.y+(z-him.y)*m);if(hit())a=m;else b=m}}
+export class Views{
+ constructor(F,who){this.F=F;const g=F.rig.g;this.home={pitch:g.pitch,dist:g.dist,fov:g.fov,yaw:g.yaw,max:g.max,ox:0,oz:0};g.ox=g.oz=0;this.V=single()?null:VIEWS[who];this.v={};this.want={...this.home};this.cut=true}
+ // which of them is asked for now
+ name(){const f=this.F.f;return!f||f.state==='sleep'||f.dead&&f.st>2?'rest':'fight'}
+ // a blow is landing, on him or on them
+ get hot(){const F=this.F;return F.stop>0||(F.fx?.cam?.shake||0)>.2||F.state==='hurt'||F.state==='held'}
+ aim(){const o=this.V[this.name()]||this.V.fight,t=this.want;for(const k of KEYS)t[k]=o[k]??this.home[k];if(o.turn){const [by,most]=o.turn;t.yaw=this.home.yaw-most*Math.tanh(this.F.pos.x*by/most)}if(o.keep){const [x,z,most]=o.keep;t.ox=off(this.F.pos.x,x,most);t.oz=Math.min(0,off(this.F.pos.z,z,most))}return t}
+ step(dt){if(!this.V)return;const r=this.F.rig,g=r.g,at={};if(r.mode!=='game')return;if(r.cut||this.cut){this.cut=false;this.aim();for(const k of KEYS){at[k]=this.want[k];this.v[k]=0}}
+  else{if(!(dt>0))return;if(!this.hot)this.aim();const n=Math.max(1,Math.ceil(dt/.02)),h=dt/n;for(const k of KEYS){let x=k==='max'?this.want.max:g[k],v=this.v[k]||0;if(k!=='max')for(let i=0;i<n;i++){v+=(W*W*(this.want[k]-x)-2*W*v)*h;x+=v*h}this.v[k]=v;at[k]=x}}
+  /* nearer or farther than the view stands, by the wheel: kept */const by=at.dist/g.dist;r.gd*=by;r.gdT*=by;Object.assign(g,at);r.gdT=Math.max(g.min,Math.min(g.max,r.gdT));const L=this.F.fx?.look;if(L)L.pitch=g.pitch}
+}
