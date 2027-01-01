@@ -50,7 +50,6 @@ export class Mind extends Foe{
  solid(){return false}reach(){return .3}open(){return false}mid(){return 1.1*SIZE}shove(){}
  targets(){return this.up.map(q=>q.target)}
  shown(){return this.mode==='hunt'||this.ending>0&&this.ending<2.4}
- bulk(){return{parts:this.up.map(q=>({x:q.x,y:q.y,z:q.z,r:.26*SIZE,h:1.6*SIZE})),alive:true}}
  crown(){const q=this.up.reduce((a,b)=>!a||b.z<a.z?b:a,null)||this.f;return{x:q.x,z:q.z,top:(q.y||0)+1.8*SIZE,low:(q.y||0)+1.2*SIZE,r:.35*SIZE}}
  // the giant's arms (relic-bone.js) lie only where somebody can reel from them. These do not reel: they are gone already
  reels(){}

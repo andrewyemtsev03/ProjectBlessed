@@ -21,9 +21,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | mjolnir-horn4.wav | fs_211606, fs_365574, fs_545562, fs_706979, jv_ram, jv_rockdirt, n_nuts |
 | mjolnir-wood0.wav | fs_545562, fs_706979, fs_753925, jv_ram, jv_stickbreak |
 | mjolnir-wood1.wav | fs_249158, fs_545562, fs_706979, fs_753925, jv_ram, jv_stickbreak |
-| mjolnir-wood2.wav | fs_177045, fs_545562, fs_706979, fs_753925, jv_ram, jv_stickbreak |
-| mjolnir-wood3.wav | fs_249158, fs_545562, fs_706979, fs_753925, jv_ram, jv_stickbreak |
-| mjolnir-wood4.wav | fs_177045, fs_545562, fs_706979, fs_753925, jv_ram, jv_stickbreak |
 | mjolnir-straw0.wav | fs_365574, fs_514103, fs_753925, jv_bodydirt, jv_ram, jv_wringwet, q_straw |
 | mjolnir-straw1.wav | fs_365574, fs_514103, fs_753925, jv_bodydirt, jv_ram, jv_wringwet, q_straw |
 | mjolnir-straw2.wav | fs_365574, fs_514103, fs_753925, jv_bodydirt, jv_ram, jv_wringwet, q_straw |
@@ -32,8 +29,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | mjolnir-glass0.wav | fs_475443, fs_538531, fs_545562, fs_706979, g_sm2, jv_heavystone |
 | mjolnir-glass1.wav | fs_475443, fs_538531, fs_545562, fs_706979, g_win, jv_heavystone |
 | mjolnir-glass2.wav | fs_475443, fs_538531, fs_545562, fs_706979, g_big, jv_heavystone |
-| mjolnir-glass3.wav | fs_475443, fs_538531, fs_545562, fs_706979, g_big, jv_heavystone |
-| mjolnir-glass4.wav | fs_475443, fs_538531, fs_545562, fs_706979, g_sm2, jv_heavystone |
+| mjolnir-glass3.wav | fs_475443, fs_538531, fs_545562, fs_706979, g_sm2, jv_heavystone |
 | mjolnir-bone0.wav | fs_211606, fs_365574, fs_545562, fs_706979, jv_ram, jv_rockdirt, n_nuts |
 | mjolnir-bone1.wav | fs_211606, fs_365574, fs_545562, fs_706979, jv_ram, jv_rockdirt, n_nuts |
 | mjolnir-bone2.wav | fs_211606, fs_365574, fs_545562, fs_706979, jv_ram, jv_rockdirt, n_nuts |
@@ -55,7 +51,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 
 | recording | title, author, licence |
 |---|---|
-| fs_177045 | [Log Split](https://freesound.org/s/177045/), by Veridiansunrise, CC0 |
 | fs_211606 | [Chicken Bone Break](https://freesound.org/s/211606/), by qubodup, CC0 |
 | fs_249158 | [SplittingWood.wav](https://freesound.org/s/249158/), by MHockett, CC0 |
 | fs_365574 | [Blunt Force Trauma (Clean and Juicy)](https://freesound.org/s/365574/), by TheFilmLook, CC0 |

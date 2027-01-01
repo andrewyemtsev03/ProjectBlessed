@@ -22,7 +22,6 @@ Nothing to change: as soon as `fight-great.js` is there, it finds `createTyrant`
 - `reset()` puts it down anew; if it only goes to sleep where it stands, it lies down.
 - What is heard of it, `onEvent(word,{x,z,v})`, `v` 0 to 1, the seven words of `js/tyrant-snd.js`: `foot_down` (.42 a shuffle, .5 to .76 a walk, 1 the run, .9 the knee), `body_down`, `snap` (the jaws have met: 1 the bite, .5 biting at nothing in the Hand, .15 idly), `breath` and `sleep` (asked for so long before the ribs are at their widest that the recording turns when they do), `sniff`, `growl`. Not told: the foot of the stamp and the one under the slam, for the fight says those (`lands`, `slam`); they leave their print. `voice.mjs` proves it. Other names (`scrape dig jaws lifts heave up ..`) are handed on too, for sand and dust; `lock strike hit roar` are not
 - `skins` (`{tyrant:[material]}`): what `fate-execute.js` eats away. The rules never let it, he is a boss
-- It opens round the hero when he stands under it (`see:'foe'` on its material). How far says `bulk()` in `fight-great.js` (`K.bulk` in `fight-tyrant.js`, the last of its parts is the head in a lunge), and `roam.js` hands that on, also once it is dead and lies on him
 
 ## Clips
 
@@ -65,7 +64,7 @@ Price in the real fight (`cost-fight.mjs`), 2560x1440, him against the same page
 - `node pose.mjs [--all --part 1/3]`: jumps, ground, times of the blows, any clip after any other
 - `node slide.mjs [names]`: how far a planted foot slides
 - `node fight.mjs [seed] [seconds]`: the real rules with this body behind them (`SHAKE=1`: brought to its knee out of anything), and how far a planted foot is wrung round
-- `node --import ../../hero/modules.mjs court.mjs under out.jpg`: the real page and the real rules, the hero beneath it from every side: how far it opens; `court.mjs film out.mp4 [--sec 44] [--fps 60] [--size 1920x1080]`: somebody plays the whole fight (its health is cut to half and to nothing, a player needs minutes)
+- `node --import ../../hero/modules.mjs court.mjs film out.mp4 [--sec 44] [--fps 60] [--size 1920x1080]`: somebody plays the whole fight (its health is cut to half and to nothing, a player needs minutes)
 - `node yard.mjs out.mp4 --scene life|attacks|show`: films and stills in the real renderer; scenes in `scenes.js`
 - `node alive.mjs`: is anything mechanical in how it goes and turns: each part's swing and lag, the bend of the tail, how unlike each other the steps are
 - `node voice.mjs [--all]`: every word of its voice, when and how loud, with the real rules and the real sounds; whether anything is heard twice
@@ -75,5 +74,3 @@ Price in the real fight (`cost-fight.mjs`), 2560x1440, him against the same page
 - `node --import ../../hero/modules.mjs court.mjs natural out.mp4 | --stills 2,4 out.jpg`: it stands, follows, turns after him to both sides
 - `node --import ../../hero/modules.mjs cost-fight.mjs --tier Medium|High`: its price in the real fight, card and processor (BENCH flag first)
 - `node cost.mjs --tier Medium|High`: its price a picture
-- `node --import ../../hero/modules.mjs seen.mjs hero|marks|fight|film [out]`: how much of the hero and of the warning marks is seen under it, from the game's far camera (`ONE=clubtail`, `TIER=High`, `OLD=1`: as it was). How it opens: `game/vista/gpu/README.md`, "Great beasts"
-- `node --import ../../hero/modules.mjs over.mjs`: the shape of the opening over a mark, without a page; `cost-seen.mjs --tier Medium|High`: what that opening costs, old and new in turns (BENCH flag first)

@@ -12,12 +12,11 @@ The game's part: `game/vista/js/flyer.js` (the interface, documented at its top)
 - **The rules' sudden stops** (8 m/s to 0 for `dive_wind`, 0 to 14 for the dive, a body carried back over the edge in a third of a second) are taken by the body: root exact, trunk following with its own momentum (`carries()` in `flyer.js`). Aim blows at `at.body` and `at.head`, not at the root.
 - **`held`** (the Hanged Man's Hand): the rules have no word for it. `seized()` plays `tipped` and gives the body a quarter of its time. `each()` in `kind.js` shows how to play `held` in the herd's own step.
 - Nothing here keeps two of them apart. The yard pushes them away from each other under 3.4 m; the rules must too, the wings are wide.
-- `create()` gives the body the `see:'foe'` feel: one that is between the camera and the hero opens round him.
 - **The dive's shadow** sharpens on its way down only if the place's sun is wide enough. The desert's `soft` (.003 to .004) gives a crisp edge at every height; the yard uses .018, and the shore's sun should have about that. At 3 m the middle of the shadow is in the picture 46 % of the time with the sun 26 degrees high, 69 % at 35, 87 % at 45, 96 % at 55 (`cover.mjs`): the shore's sun should stand at about 45 or higher.
 
 ## At 3 metres, under the real rules
 
-Ring 3.9 to 6 m from him, lean at most 37 degrees (less the lower it flies), lower wing tip never under .8 m. Four flyers in the air fill 1.8 % of the picture (most 6.4), six 3.2 % (most 7.9). One is before half of the hero or more 5.2 % of the time (six: 2.9 %), .6 s at the longest, and opens round him then.
+Ring 3.9 to 6 m from him, lean at most 37 degrees (less the lower it flies), lower wing tip never under .8 m. Four flyers in the air fill 1.8 % of the picture (most 6.4), six 3.2 % (most 7.9). One is before half of the hero or more 5.2 % of the time (six: 2.9 %), .6 s at the longest.
 
 Reaches, measured: dive beak 11.7 m at the end of the lane, stab 3.1 m (3.3 with half of him), wing tips 1.95 to 3.4 m. The stab's lane needs `nose:1.9`, or it hits before the beak is there. A whole table for the rules is in `kind.js`.
 

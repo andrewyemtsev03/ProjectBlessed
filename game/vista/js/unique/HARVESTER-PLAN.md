@@ -58,7 +58,7 @@ Nobody is seen, only the scythe. What is seen is also what strikes (the owner, 1
 ### Still true from before
 - harvest-noise.wgsl: the noise all of it is cut from, 128 cubed, worked out once at load. Heaps, small heaps, ropes (rounded backs, sharp creases), a smooth one.
 - Clouds of dust and snow (`behind()` in harvester-fx.js): the fight's, and those the air of the place throws up (court-air.js, sundial.js, snow.js), get a twin shader that is only as thick as the scythe and its wake leave room for; a bright puff on the black looked like a hole. The twin is cut from their shader by its line `@fragment fn fPuff(o:…)->@location(0) vec4f{`: change that line and test.mjs says so.
-- Where the hero is, is `F.uSubj`. `F.uDraft` is the draught: in the shrine and the Court it stays at the middle of the place, and there it once cut a disc out of him.
+- Where the hero is, is `F.uSubj`.
 - Parked, loaded by nothing: assets/harvester/skull.glb (Tripo Nexus v2.0, model 01a2c734-6801-79b4-bdf1-95b6913c316d, made by skull.mjs). The old cloth body (death.glb) is gone; its joints are kept as numbers in harvester-spirit.js.
 - `still.mjs`: the same seeded moments again and again, to lay two versions side by side (`GAME=<other game folder>`). `rate.mjs`: pictures a second with him there, the first blow, script and card time; refuses to measure on a busy card.
 

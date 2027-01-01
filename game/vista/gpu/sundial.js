@@ -1,8 +1,8 @@
 // What the sundial (js/place-sundial.js) has and no other place: a day of its own that begins at sunset, the storm behind the dunes, sand that runs over the ground. Sun, shadows, dust and light in the shade are the red canyon court's (court-*.js, wgsl/court-*.wgsl), taken as they are.
 // main.js loads this file for the sundial alone: prepare(g) before the first shader, then the world calls hour, start, step, before and late.
-import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './court-sun.js';import {Air as Dust,FILES as AIR} from './court-air.js';import {Open,FILES as OPEN} from './court-open.js';
+import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './court-sun.js';import {Air as Dust,FILES as AIR} from './court-air.js';
 export const CLOCK='vista-clock-sundial';
-export const FILES=['court-tap','court-soft','court-sight','sundial-thru','court-haze','court-medium','court-heat','court-fill','sundial-lit','sundial-puff',...OPEN,...AIR];
+export const FILES=['court-tap','court-soft','court-sight','sundial-thru','court-haze','court-medium','court-heat','court-fill','sundial-lit','sundial-puff',...AIR];
 export const prepare=async g=>{g.alias={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'sundial-thru',air:'court-haze',medium:'court-medium','wax-none':'court-fill'};frame.uGridC.value=1.15;await g.load(FILES)};
 const START=17.5,CREEP=.05;// the hour of the picture; each visit begins there, and a minute of play takes three from the day. N still turns the hour
 // THE WAY OF THE SUN, degrees from the back (-z) to the right, and above the ground. At half past five its light falls past the stone hand on to the pavement
@@ -35,7 +35,7 @@ export class Sundial{
  static weather(w){return new Air(w,w.place)}
  constructor(world){this.w=world;const p=world.place;this.soil=true;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();this.e=new THREE.Vector3();world.g.share0={stain:world.g.of(p.storm)};world.trail=new Trail(world.g,p,world.tier.trail);
   /* where the clock was left does not count here: main.js reads it after this */try{localStorage.removeItem(CLOCK)}catch{}const c=world.clock;c.hours=START;c.haste=1;c.rate=CREEP;
-  this.fog=p.fog;this.heat=world.g.kernel('hot ground',['court-heat']);this.open=new Open(world,[]);this.vx=this.vz=this.speed=0;frame.uWinB.value.set(47*R,12.5*R,1,0)}
+  this.fog=p.fog;this.heat=world.g.kernel('hot ground',['court-heat']);this.vx=this.vz=this.speed=0;frame.uWinB.value.set(47*R,12.5*R,1,0)}
  // what time it is, and all that follows from it, written once a frame into the numbers every shader reads
  hour(h){const o=this.now,F=frame,L=this.w.place.look,c=this.w.clock,f=this.fog;for(const [k,v] of LOOK)o[k]=Array.isArray(v)?v.map(q=>q(h)):v(h);
   const day=h>=SUN.from&&h<=SUN.to,W=day?SUN:MOON,t=!day&&h<12?h+24:h,up=t>=W.from&&t<=W.to,k=up?sm(0,.5,t-W.from)*sm(0,.5,W.to-t):0;this.sun.aim(to(this.d,W.az(t),W.el(t)));
@@ -51,8 +51,8 @@ export class Sundial{
  // whoever moves here is told to the light by a mark on his surfaces, so that sunlit sand and sky light him finely (wgsl/court-fill.wgsl). k: how much of it he takes. The enemy says it once, when he comes in
  known(root,k=1){root.traverse(m=>{const M=m.material;if(!m.isMesh||!M?.again||M.userData.known)return;M.userData.known=true;const p=M.userData.o.paint;M.again({paint:c=>{p?.(c);c.cover.assign(k)}})})}
  step(dt,t){const s=this.w.subject;{const q=this.was??={x:s?.p.x||0,z:s?.p.z||0};if(s&&dt>0){let vx=(s.p.x-q.x)/dt,vz=(s.p.z-q.z)/dt;if(Math.hypot(vx,vz)>14)vx=vz=0;const k=1-Math.exp(-dt*16);this.vx+=(vx-this.vx)*k;this.vz+=(vz-this.vz)*k;this.speed=Math.hypot(this.vx,this.vz);q.x=s.p.x;q.z=s.p.z}}
-  this.w.weather.step(dt,t);this.open.step(dt);if(this.w.clock.to!==null)this.jump=.7;else if(this.jump>0)this.jump-=dt;this.w.probes.haste=this.jump>0?2.5:1}
- before(e){this.open.before(e)}
+  this.w.weather.step(dt,t);if(this.w.clock.to!==null)this.jump=.7;else if(this.jump>0)this.jump-=dt;this.w.probes.haste=this.jump>0?2.5:1}
+ before(){}
  late(e){this.sun.draw(e)}
  resize(){}
  tiles(){}

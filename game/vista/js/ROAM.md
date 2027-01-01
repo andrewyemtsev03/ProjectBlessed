@@ -49,7 +49,6 @@ With it: `from,near,aim` when it may begin; `dmg,push,graze`; `parry:false` cann
 | `pack.late` | `{many:4,below:.5}` the last 4 of its number keep out of sight until half of the others are dead |
 | `pack.flinch` | `{within:2.5,sec:.4,back:.6}` when one beside it dies |
 | `pack.from:'water'` | `leash` is counted from the waterline, and along the shore from their ground. With `pace.wade` (m/s in the wet), `pace.dry:{beyond,turn}`, `circle.wet` |
-| `see:1` | for a body so large that he can stand behind it: it opens round him wherever one of its `bodies` is near him. Its skin needs `see:'foe'` (`prime`) |
 | `fly` | `{height,most,lame,stays,up,down,lies,pace,dips,reach,ring}` (`FLY` in `roam-beast.js`): at most `most` of them up, never again below `lame` of its health, struck or frozen it falls |
 
 `js/roam-trial.js` holds the runner, the flyer and the stalker of the design in these words, on skeletons: `&kind=stalker_trial&many=5`. Take your table from there. The runner is there no more in name: `&kind=runner` is the animal itself (`js/roam-runner.js`, the first real creature, a pattern for the others), the skeleton `runner_trial`; so is `&kind=flyer` (`js/roam-flyer.js`), its skeleton `flyer_trial`, and `&kind=stalker` (`js/roam-stalker.js`), its skeleton `stalker_trial`.

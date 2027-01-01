@@ -3,9 +3,9 @@
 //   globalThis.MORE.steam(x,z,k)   for js/fire-wet.js: hiss(), which nobody can hear from outside (design/SOUND-AUDIT.md has the line)
 // What nobody has passed yet plays as it was before (js/unheard.js).
 // It also gives brothers to sounds that came round too often (EXTRA): they join the list of the fight's own player once they are read, so that nothing is ever asked for that is not there. Files: snd/fight/more/, made by tools/vista/sound/more/more.py. Proof: tools/vista/sound/more/more.mjs
-export const SET={steam:4,burn:4,frostway:4,plunge:2,depth:2,cloak:5,ui_open:3,ui_close:3,ui_lift:5,ui_put:5,ui_no:4,ui_look:6,card_turn:3,card_land:3};
+export const SET={steam:4,burn:4,frostway:4,plunge:2,depth:2,cloak:5,ui_open:3,ui_close:3,ui_lift:5,ui_put:5,ui_no:4,ui_look:4,card_turn:3,card_land:3};
 // the fight's name for it: [file, how many]
-export const EXTRA={wound:['wound',3],'wheel/dig':['dig',4],'hand/handhit':['handhit',3]};
+export const EXTRA={'wheel/dig':['dig',4],'hand/handhit':['handhit',3]};
 import {heard} from './unheard.js';
 const read=f=>fetch(new URL('../snd/'+heard('fight/more/'+f+'.wav'),import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 export class More{
