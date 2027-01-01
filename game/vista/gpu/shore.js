@@ -1,7 +1,7 @@
 // What the Lost Shore (js/place-shore.js) has and no other place: a bright day that hardly moves on, a sea (gpu/shore-sea.js), leaves in the wind (gpu/shore-plants.js), and a sun whose fine shadows go along with the hero (gpu/shore-sun.js).
 // Its haze and the light the ground throws on whoever stands on it are the red canyon court's (court-*.js, wgsl/court-*.wgsl), with its own colours (wgsl/shore-thru.wgsl, wgsl/shore-fill.wgsl); dust and drops under his feet stand in gpu/shore-dust.js.
 // main.js loads this file for the shore alone: prepare(g) before the first shader, then the world calls hour, start, step, before, grow, late and water.
-import * as THREE from 'three';import {frame} from './frame.js';import {Tracks,FILES as TRACKS} from './shore-trail.js';import {Sun} from './shore-sun.js';import {Air,FILES as AIR} from './shore-dust.js';import {Open,FILES as OPEN} from './court-open.js';import {Sea,FILES as SEA} from './shore-sea.js';import {Plants,FILES as LEAF} from './shore-plants.js';import {Sky,FILES as SKY} from './shore-sky.js';import {wade} from '../js/shore-wade.js';
+import {wears} from './hero-wet.js';import * as THREE from 'three';import {frame} from './frame.js';import {Tracks,FILES as TRACKS} from './shore-trail.js';import {Sun} from './shore-sun.js';import {Air,FILES as AIR} from './shore-dust.js';import {Open,FILES as OPEN} from './court-open.js';import {Sea,FILES as SEA} from './shore-sea.js';import {Plants,FILES as LEAF} from './shore-plants.js';import {Sky,FILES as SKY} from './shore-sky.js';import {wade} from '../js/shore-wade.js';
 export const CLOCK='vista-clock-shore';
 export const FILES=['court-tap','court-soft','court-sight','shore-thru','court-haze','court-medium','shore-fill',...OPEN,...AIR,...SEA,...LEAF,...TRACKS,...SKY];
 export const prepare=async g=>{g.alias={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'shore-thru',air:'court-haze',medium:'court-medium','wax-none':'shore-fill'};frame.uGridC.value=1.2;await g.load(FILES)};
@@ -44,7 +44,7 @@ export class Shore{
  get map(){return this.sun.map}
  get air(){return this.w.weather.res}
  eye(){this.sun.fit();return this.sun.A}
- start(){if(this.w.subject)this.known(this.w.subject.root);this.sea?.start()}
+ start(){if(this.w.subject){wears(this.w.subject)/* wet where he waded: js/hero-wade.js */;this.known(this.w.subject.root)}this.sea?.start()}
  // whoever moves here is told to the light by a mark on his surfaces, so that sunlit sand and sky light him finely (wgsl/shore-fill.wgsl). k: how much of it he takes. An enemy says it once, when he comes in
  known(root,k=1){/* the great beasts say they are always to be drawn, for in an arena they are always there (js/fight-great.js). Here they lie a hundred metres off: a ball round each, wider than they ever reach */root.traverse(m=>{const b=m.isMesh&&!m.frustumCulled&&m.userData.bend&&m.geometry.boundingSphere;if(b){m.boundingSphere=new THREE.Sphere(b.center.clone(),b.radius*1.3+1);m.frustumCulled=true}});
   root.traverse(m=>{const M=m.material;if(!m.isMesh||!M?.again||M.userData.known)return;M.userData.known=true;const p=M.userData.o.paint;M.again({paint:c=>{p?.(c);c.cover.assign(k)}})});this.sea?.wake.joins(root)}

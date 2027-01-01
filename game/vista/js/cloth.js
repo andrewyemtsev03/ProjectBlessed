@@ -13,17 +13,17 @@ export class Cloth extends Cape{
   // no thread stretches further from the shoulder than it is long
   this.tie=new Float32Array(n);for(let c=0;c<C;c++)for(let r=1;r<R;r++)this.tie[at(r,c)]=this.tie[at(r-1,c)]+d(at(r-1,c),at(r,c));}
  // goal: where every point would hang if the cloth were stiff. caps: [x,y,z,r, x,y,z,r] per limb, in the world. wind: {x,z} m/s, gust 0..1, body: middle of his back
- step(dt,{goal,caps,wx=0,wz=0,gust=0,ground=null,body}){/* time that nearly stands still is saved up */dt=Math.min(this.wait+Math.max(0,dt||0),.1);if(dt<1/400){this.wait=dt;return;}this.wait=0;const n=Math.max(1,Math.ceil(dt*240-1e-3)),h=dt/n,{g,g0,p,v3}=this,m=this.n*3;
+ step(dt,{goal,caps,wx=0,wz=0,gust=0,ground=null,body,water=null}){/* water: {y: how high it stands, wet: 0..1 for every point}, or nothing */this.water=water;/* time that nearly stands still is saved up */dt=Math.min(this.wait+Math.max(0,dt||0),.1);if(dt<1/400){this.wait=dt;return;}this.wait=0;const n=Math.max(1,Math.ceil(dt*240-1e-3)),h=dt/n,{g,g0,p,v3}=this,m=this.n*3;
   if(!this.on||Math.hypot(goal[0]-g[0],goal[1]-g[1],goal[2]-g[2])>1.2+dt*8){p.set(goal);v3.fill(0);g.set(goal);this.c0=null;this.on=true;}g0.set(g);g.set(goal);if(!this.c0||this.c0.length!==caps.length)this.c0=Float32Array.from(caps);
   const cap=this.cap_&&this.cap_.length===caps.length?this.cap_:this.cap_=new Float32Array(caps.length),U=Math.hypot(wx,wz);for(let i=1;i<=n;i++){const u=i/n;for(let k=0;k<caps.length;k++)cap[k]=this.c0[k]+(caps[k]-this.c0[k])*u;this.air+=U*h;this.one(h,u,cap,wx,wz,U,gust,ground,body);}this.c0.set(caps);this.frames();}
- one(h,u,cap,wx,wz,U,gust,ground,body){const {C,R,p,q,g,g0,v3,N,pin,ia,ib,ll,lk,tie,thick}=this,n=this.n*3,dx=U>.01?wx/U:1,dz=U>.01?wz/U:0,A=this.air,F=1.28/this.weight,cut=1-Math.exp(-h*.55),nc=cap.length/8;
-  q.set(p);for(let r=pin;r<R;r++)for(let c=0;c<C;c++){const o=(r*C+c)*3,x=p[o],y=p[o+1],z=p[o+2],s=x*dx+z*dz,l=z*dx-x*dz;
+ one(h,u,cap,wx,wz,U,gust,ground,body){const {C,R,p,q,g,g0,v3,N,pin,ia,ib,ll,lk,tie,thick}=this,n=this.n*3,dx=U>.01?wx/U:1,dz=U>.01?wz/U:0,A=this.air,F0=1.28/this.weight,T0=.55/this.weight,wet=this.water?.wet,sea=this.water?this.water.y:-1e3,cut=1-Math.exp(-h*.55),nc=cap.length/8;
+  q.set(p);for(let r=pin;r<R;r++)for(let c=0;c<C;c++){const o=(r*C+c)*3,/* soaked it is heavy: the air can do little with it */F=wet?F0/(1+2.8*wet[r*C+c]):F0,x=p[o],y=p[o+1],z=p[o+2],s=x*dx+z*dz,l=z*dx-x*dz;
    // whirls that travel with the wind, a big slow one and a small quick one: the cloth snaps when they run down it
    const a=s*4.6-A*2.9,b=s*9.5-A*6.6,e=Math.sin(a+y*2.3+l*1.7)+.55*Math.sin(b+y*5.1-l*3.9),f=Math.sin(a*1.27+y*3.1+2)+.6*Math.sin(b*.83-y*3.7+l*5+4),w=Math.sin(a*.81-y*1.9+l*2.8+1)+.5*Math.sin(b*1.13+y*4.3);
    // behind his back the air is slower and rougher
    let k=1,rough=.30+.16*gust;if(body){const bs=(x-body.x)*dx+(z-body.z)*dz,bl=Math.abs((z-body.z)*dx-(x-body.x)*dz);if(bs>0){const sh=cl(1.15-bl/.30)*cl(1.4-bs*.9);k-=.42*sh;rough*=1+.5*sh;}}
-   const sp=U*k*(1+rough*.75*e),si=U*rough*1.15*f,ux=dx*sp-dz*si-v3[o],uy=U*rough*.95*w-v3[o+1],uz=dz*sp+dx*si-v3[o+2],nx=N[o],ny=N[o+1],nz=N[o+2],un=ux*nx+uy*ny+uz*nz,D=F*Math.min(26,Math.abs(un))*un,t=.55/this.weight;
-   let ax=nx*D+ux*t,ay=ny*D+uy*t-G,az=nz*D+uz*t;const al=Math.hypot(ax,ay,az);if(al>260){const j=260/al;ax*=j;ay*=j;az*=j;}
+   const sp=U*k*(1+rough*.75*e),si=U*rough*1.15*f,ux=dx*sp-dz*si-v3[o],uy=U*rough*.95*w-v3[o+1],uz=dz*sp+dx*si-v3[o+2],nx=N[o],ny=N[o+1],nz=N[o+2],un=ux*nx+uy*ny+uz*nz,D=F*Math.min(26,Math.abs(un))*un,t=F===F0?T0:T0*F/F0;
+   let ax=nx*D+ux*t,ay=ny*D+uy*t-G,az=nz*D+uz*t;/* in the water: it is held there, and weighs next to nothing */if(y<sea){const k=Math.min(1,(sea-y)*14);ax+=(-v3[o]*7.5-ax)*k;ay+=(-v3[o+1]*7.5-G*(.10+.16*wet[r*C+c])-ay)*k;az+=(-v3[o+2]*7.5-az)*k;}const al=Math.hypot(ax,ay,az);if(al>260){const j=260/al;ax*=j;ay*=j;az*=j;}
    v3[o]+=ax*h-v3[o]*cut;v3[o+1]+=ay*h-v3[o+1]*cut;v3[o+2]+=az*h-v3[o+2]*cut;p[o]+=v3[o]*h;p[o+1]+=v3[o+1]*h;p[o+2]+=v3[o+2]*h;
    if(r<pin+this.soft){const j=1-Math.exp(-h*70*(1-(r-pin+.4)/(this.soft+.4))**2);for(let i=0;i<3;i++)p[o+i]+=(g0[o+i]+(g[o+i]-g0[o+i])*u-p[o+i])*j;}}
   for(let i=0;i<pin*C*3;i++)p[i]=g0[i]+(g[i]-g0[i])*u;const P=pin*C;
