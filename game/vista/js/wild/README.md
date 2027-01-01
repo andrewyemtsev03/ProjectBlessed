@@ -94,6 +94,8 @@ Six materials (turf, earth, sand, rock, floor of a wood, shingle: `tools/vista/w
 - **For the carvers' camp** (`sledge`, `sledge_ropes`, `rock_door`, `half_guardian`; the first three are not in `kit.js` yet): carved faces look toward +z, the sledge's front is +x. A load sits on the `sledge` at y 1.35: `half_guardian` at s .75 is the camp's landmark, `block` the Foreman's. `sledge_ropes` takes the sledge's place and turn, on level ground. `rock_door` has two solid shapes in its `kit.json`, one each side of the passage, and its grassy top runs into a slope.
 - **A model that is not made yet** has `maybe:'another kind'` in `kit.js` (none at the moment): that kind stands for it. When its file is in `assets/world/green/<name>/<name>.glb`, run `kit.mjs` and it is used; nothing else changes.
 - **Another model**: a line in `kit.js` with a file that is already under `assets/`, then `kit.mjs` (below).
+- **The meadow** between the gate and the Nine Arches has a list of its own, `js/wild/dress/meadow.js`, which `carved-road.js` takes in: field walls, hay, wallow, old stones, and `drift(m,beside,'abcy')`, a letter a tuft (a to d grasses, y yarrow, k knapweed, g agrimony). Its seven grasses are one file, `meadow.glb`, so that they share their picture.
+- **More words in `kit.js`**: `node` (only that part of a file), `tint` (times its colour), `sway` (height in metres of what the wind moves), `far` (metres at which it gets simpler, the last one: gone), `thin` (how much leaf a point of the picture needs to be drawn), `shade:false` (throws no shadow) or `shade:{leaves:false}` (only its part `leaves` throws none).
 
 ## What is baked, and when to run it again
 
@@ -102,6 +104,7 @@ Six materials (turf, earth, sand, rock, floor of a wood, shingle: `tools/vista/w
 | a new plan | `node tools/vista/world/grey.mjs`, then `coast.mjs` (waves follow its line), then `place.mjs` | `grey.*`, `coast.bin`, `places/*.bin` | |
 | a changed hand-built place | `place.mjs` | `places/<id>.bin` | 15 s |
 | a changed model, `file`, `base` or `cut` in the kit | `kit.mjs` | `kit.json`, `kit.bin` | 4 s |
+| a new or changed meadow grass or herb (`assets/world/green/meadow_grass*`, `herb_*`) | `meadow.mjs`, then `kit.mjs` | `meadow.glb`, then the kit | 5 s |
 | a changed build sheet | `sheet.mjs` | `js/wild/dress/sheet.js` | 1 s |
 | a changed `shore` line | `coast.mjs` | `coast.bin` | 2 s |
 | a new bake of the town (`node tools/vista/gpu/bake.mjs town`), a changed gorge, an arm that gets ground of its own before its gate | `town.mjs` | `places/town.bin`, and `js/wild/town-rim.js` | 3 s |
