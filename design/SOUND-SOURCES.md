@@ -1645,3 +1645,41 @@ Failed already, not here again: fs_438302 and jv_bodydirt (men grunt in them)
 | `04-body-on-stone.wav` | a film library: a body falls on stone, twice; a hum at 144 Hz under it would be taken out (hauler-fall 07) | 3.3 to 10 s, 7 s | [FGHTBf_Fight and body falls on stone_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), USC School of Cinematic Arts / Sunset Editorial | `jv_fallstone` |
 | `05-big-log-thrown.wav` | the weight under it: the big log of king-block-strikes 07 | all of it, 15 s | [big log on dirt throwing.wav](https://freesound.org/s/584891/), KrystianPawlowski | `fs_584891` |
 | `06-long-breath-out.wav` | the last breath: one cow, .8 s, low (out of the recording of king-breath 02) | 45.5 to 49 s, 4 s | [Breath of cow.wav](https://freesound.org/s/51178/), bodot | `fs_51178` |
+
+## green-mud-steps-2
+
+The green region: his boots in mud, second search
+
+Heard as: The listener threw out the whole family of sloppy mud (green-mud-steps 02)  
+Wanted: heavy boots that press into shallow, cohesive, damp clay: the first thing heard is the foot taking weight; then a little suction as the heel rises. No puddle, no bog, no loose stones  
+Failed already, not here again: fs_795680 (a sharp clap, then a small thing that drops into water), fs_627006, fs_692537, fs_718900 and fs_553227 (noise of the place louder than the boot), fs_761229 and fs_660693 (all wet hiss), fs_508179 (a very wet floor, a telephone)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-mud-weight-then-suction-1.wav` | FIRST CHOICE: seven slow steps; the low weight comes first, the mud gives behind it for .1 to .2 s. Some wind below, that would be cleaned | all of it, 6 s | [Footsteps_Mud_01.wav](https://freesound.org/s/488068/), BenDrain | `fs_488068` |
+| `02-mud-weight-then-suction-2.wav` | the same author and ground, seven more, a little wetter behind the landing | all of it, 6 s | [Footsteps_Mud_02.wav](https://freesound.org/s/488069/), BenDrain | `fs_488069` |
+| `03-mud-weight-then-suction-3.wav` | the same, seven, the driest and firmest of them | all of it, 5 s | [Footsteps_Mud_03.wav](https://freesound.org/s/487875/), BenDrain | `fs_487875` |
+| `04-mud-weight-then-suction-4.wav` | the same, five or six, the wettest: for comparison | all of it, 4 s | [Footsteps_Mud_04.wav](https://freesound.org/s/487874/), BenDrain | `fs_487874` |
+| `05-mud-longer-walk.wav` | the same, ten steps of a longer walk, mostly the weight alone | 0 to 11 s, 11 s | [Footsteps_Mud_05.wav](https://freesound.org/s/488076/), BenDrain | `fs_488076` |
+| `06-mountain-boots.wav` | heavy mountain boots in mud: five walking, five running, three landing, silence between; weight in front, more splash after it (green-mud-steps 03, the reserve of then) | all of it, 15 s | [Footsteps_Mountain_Boots_Mud_Mono.wav](https://freesound.org/s/548384/), Nox_Sound | `fs_548384` |
+| `07-heavy-steps-soft-ground.wav` | heavy steps on soft ground, eight, dull, hardly wet; the slipping after it is left away | 0 to 8 s, 8 s | [Hiking on Soft Ground 1 - Through Mud Then Slipping](https://freesound.org/s/349082/), Yoyodaman234 | `fs_349082` |
+| `08-muddy-forest-path.wav` | boots on a muddy forest path, quick, firm ground under the mud | 0 to 13 s, 13 s | [Footsteps on a muddy path](https://freesound.org/s/449653/), Magnesus | `fs_449653` |
+
+## green-litter-steps-2
+
+The green region: his boots on wet leaves, second search
+
+Heard as: The listener threw out the first set: one heard the leaves, torn paper and hollow wet pops, and no boot (green-litter-steps 04)  
+Wanted: heavier footwear on damp broad leaves over firm soil: the boot lands, the leaves give under it, nothing flutters above the ground  
+Failed already, not here again: fs_503262 (the set that was thrown out), fs_679104 (dry leaves, 40 cm deep), fs_94342 (only hiss), fs_854190 (distorted on purpose by its author), jv_unevendirt (small, scraping)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-moss-and-short-grass.wav` | FIRST CHOICE: leather shoes walk on moss and short grass, 30 steps, close, no background: every one begins with the weight, a soft brush behind it. His sprint on earth is out of the same recording | 0.2 to 15 s, 15 s | [Footsteps Moss - Forest, walk, jog & run](https://freesound.org/s/770095/), Vrymaa | `fs_770095` |
+| `02-boots-on-a-forest-trail.wav` | boots on a forest trail, some fifteen steps, each with a dull landing and a little litter; clean | 0 to 10 s, 10 s | [footsteps wood mud](https://freesound.org/s/515300/), matt_beer | `fs_515300` |
+| `03-boots-jumps.wav` | the same boots, four jumps that land hard: for a run | 10.2 to 16 s, 6 s | [footsteps wood mud](https://freesound.org/s/515300/), matt_beer | `fs_515300` |
+| `04-boots-on-rain-soaked-grass.wav` | boots through short grass on ground soaked by rain, 20 slow steps, broad and heavy, noise behind | all of it, 15 s | [Footsteps-Mud&Grass](https://freesound.org/s/231317/), jonccox | `fs_231317` |
+| `05-boots-stones-and-leaves.wav` | boots on gritty ground with leaves, five walking, five running, silence between (green-litter-steps 05) | all of it, 11 s | [Footsteps_Boots_Gritty_Ground_Stones_Leaves_Mono.wav](https://freesound.org/s/530384/), Nox_Sound | `fs_530384` |
+| `06-rubber-soles-on-damp-grass.wav` | hard rubber soles on damp grass, 52 even steps, soft, much hiss | 0 to 30 s, 30 s | [FOLEY_Footsteps_Grass_001.wav](https://freesound.org/s/149233/), conleec | `fs_149233` |
+| `07-forest-floor-leaves-and-twigs.wav` | light shoes over leaves and twigs, lighter than wanted: the twigs crack | 3.6 to 26 s, 22 s | [Walking on forest floor](https://freesound.org/s/434559/), KieranKeegan | `fs_434559` |
+| `08-slow-steps-in-deep-dirt.wav` | a film library: slow steps in deep soil, twelve, heavy and long, no leaves: the weight alone | 0.7 to 12 s, 12 s | [R19-19-Slow Footsteps Deep Dirt.flac](https://archive.org/details/Red_Library_Footsteps_4), USC School of Cinematic Arts / Sunset Editorial | `jv_deepdirt` |

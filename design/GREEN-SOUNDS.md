@@ -28,16 +28,16 @@ What the plan does not know is said as it is built, in metres of the plan:
 
 Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` metres from its edge, below 0 inside.
 
-**What plays today** are the Lost Shore's own beds. The green region's own (`js/green-snd.js`, `snd/place/green/`) are cut and held: `&unheard=1` lets them be heard, and when the listener has passed them `green-beds` comes out of `js/unheard.js`. The two lines stay as they are. Far calls: `calls:true`, for the island alone.
+**What plays** are the green region's own beds (`js/green-snd.js`, `snd/place/green/`); the listener has passed them (2027-01-02). Far calls: `calls:true`, for the island alone.
 
 **His steps.** They need one word and one answer in `js/wild/place.js`: `hear:{place:'shore'` becomes `hear:{place:'green'` (the shore's grounds, and with them earth, wet leaves and mud), and `under(x,z)` says what lies there. It answers `sand` almost everywhere today.
 
 | ground | `under` answers | state |
 |---|---|---|
 | the worn slabs of the Carved Road, clean | `slab` | in the game |
-| slabs and floor under wet leaves | `litter` | held; sounds as `earth` till then |
+| slabs and floor under wet leaves | `litter` | held, second trial; sounds as `earth` till then |
 | forest floor, trodden earth | `earth` | in the game, but only with `place:'green'` |
-| mud, the wet ground | `mud` | held; sounds as `earth` till then |
+| mud, the wet ground | `mud` | thrown out, new recordings to choose from; sounds as `earth` till then |
 | road dust, broken masonry | `paving`, `rubble` | in the game |
 | beach | `sand` | the owner is thinking about a pack |
 
@@ -53,11 +53,11 @@ Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` me
 
 ## The Tusk hog
 
-Its own sounds are cut and held (`hogs`). `js/hog-own-snd.js` answers the same names as `js/hog-snd.js`. One line for Agent 190, in `js/roam-hog.js`:
+Its own sounds are released (2027-01-02), and **they are heard as soon as this one line is changed**. `js/hog-own-snd.js` answers the same names as `js/hog-snd.js`. One line for Agent 190, in `js/roam-hog.js`:
 
     import {Sound,hears} from './hog-own-snd.js';        // was './hog-snd.js'
 
-While the set is held that line changes nothing: the borrowed sounds play. Hooves are stone or mud by what the ear says is under them (`place.under`). Only the whoosh of the toss is still borrowed (`club-air`).
+Until then the borrowed sounds play. Hooves are stone or mud by what the ear says is under them (`place.under`). Only the whoosh of the toss is still borrowed (`club-air`).
 
 **The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`. Since 2027-01-02 it holds fifteen: short grunts and snorts (01-08, 15), short squeals (10 first, then 11, 09, 12) and lighter hooves for meadow earth (13 first, 14). 01-03, 09, 10, 11 and 14 come from the Tusk hogs' own folders.
 
@@ -116,4 +116,4 @@ What nobody has found: a cough of a large animal close by; the hum of a heavy ro
 
 ## The waterfall in the glade
 
-Wired in `js/shore-place-snd.js` and held (`glade-fall`). The place already says where its foot is (`place.heard.areas.fall`), so nothing is needed from Marlow. -34 LUFS at the foot, 12 dB less at 30 m, darker with every metre, gone at 64 m. 4 dB are taken out round 2 kHz, where the warnings lie. In the open country: `hear(V,{falls:[{position:[x,z],radius:3}]})`.
+Wired in `js/shore-place-snd.js` and in the game (the listener: KEEP, do not raise it). The place already says where its foot is (`place.heard.areas.fall`), so nothing is needed from Marlow. -34 LUFS at the foot, 12 dB less at 30 m, darker with every metre, gone at 64 m. 4 dB are taken out round 2 kHz, where the warnings lie. In the open country: `hear(V,{falls:[{position:[x,z],radius:3}]})`.

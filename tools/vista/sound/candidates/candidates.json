@@ -913,5 +913,25 @@
    ["fs_235701", 12.8, 23, "bodies-on-a-tiled-floor", "a body on a tiled floor, four falls, flesh on stone (hauler-fall 01)"],
    ["jv_fallstone", 3.3, 10, "body-on-stone", "a film library: a body falls on stone, twice; a hum at 144 Hz under it would be taken out (hauler-fall 07)"],
    ["fs_584891", 0, 0, "big-log-thrown", "the weight under it: the big log of king-block-strikes 07"],
-   ["fs_51178", 45.5, 49, "long-breath-out", "the last breath: one cow, .8 s, low (out of the recording of king-breath 02)"]]}
+   ["fs_51178", 45.5, 49, "long-breath-out", "the last breath: one cow, .8 s, low (out of the recording of king-breath 02)"]]},
+ "green-mud-steps-2": {"for": "The green region: his boots in mud, second search", "heard": "The listener threw out the whole family of sloppy mud (green-mud-steps 02)", "wanted": "heavy boots that press into shallow, cohesive, damp clay: the first thing heard is the foot taking weight; then a little suction as the heel rises. No puddle, no bog, no loose stones", "failed": "fs_795680 (a sharp clap, then a small thing that drops into water), fs_627006, fs_692537, fs_718900 and fs_553227 (noise of the place louder than the boot), fs_761229 and fs_660693 (all wet hiss), fs_508179 (a very wet floor, a telephone)",
+  "from": [
+   ["fs_488068", 0, 0, "mud-weight-then-suction-1", "FIRST CHOICE: seven slow steps; the low weight comes first, the mud gives behind it for .1 to .2 s. Some wind below, that would be cleaned"],
+   ["fs_488069", 0, 0, "mud-weight-then-suction-2", "the same author and ground, seven more, a little wetter behind the landing"],
+   ["fs_487875", 0, 0, "mud-weight-then-suction-3", "the same, seven, the driest and firmest of them"],
+   ["fs_487874", 0, 0, "mud-weight-then-suction-4", "the same, five or six, the wettest: for comparison"],
+   ["fs_488076", 0, 11, "mud-longer-walk", "the same, ten steps of a longer walk, mostly the weight alone"],
+   ["fs_548384", 0, 0, "mountain-boots", "heavy mountain boots in mud: five walking, five running, three landing, silence between; weight in front, more splash after it (green-mud-steps 03, the reserve of then)"],
+   ["fs_349082", 0, 8, "heavy-steps-soft-ground", "heavy steps on soft ground, eight, dull, hardly wet; the slipping after it is left away"],
+   ["fs_449653", 0, 13, "muddy-forest-path", "boots on a muddy forest path, quick, firm ground under the mud"]]},
+ "green-litter-steps-2": {"for": "The green region: his boots on wet leaves, second search", "heard": "The listener threw out the first set: one heard the leaves, torn paper and hollow wet pops, and no boot (green-litter-steps 04)", "wanted": "heavier footwear on damp broad leaves over firm soil: the boot lands, the leaves give under it, nothing flutters above the ground", "failed": "fs_503262 (the set that was thrown out), fs_679104 (dry leaves, 40 cm deep), fs_94342 (only hiss), fs_854190 (distorted on purpose by its author), jv_unevendirt (small, scraping)",
+  "from": [
+   ["fs_770095", 0.2, 15.3, "moss-and-short-grass", "FIRST CHOICE: leather shoes walk on moss and short grass, 30 steps, close, no background: every one begins with the weight, a soft brush behind it. His sprint on earth is out of the same recording"],
+   ["fs_515300", 0, 10.2, "boots-on-a-forest-trail", "boots on a forest trail, some fifteen steps, each with a dull landing and a little litter; clean"],
+   ["fs_515300", 10.2, 0, "boots-jumps", "the same boots, four jumps that land hard: for a run"],
+   ["fs_231317", 0, 0, "boots-on-rain-soaked-grass", "boots through short grass on ground soaked by rain, 20 slow steps, broad and heavy, noise behind"],
+   ["fs_530384", 0, 0, "boots-stones-and-leaves", "boots on gritty ground with leaves, five walking, five running, silence between (green-litter-steps 05)"],
+   ["fs_149233", 0, 30, "rubber-soles-on-damp-grass", "hard rubber soles on damp grass, 52 even steps, soft, much hiss"],
+   ["fs_434559", 3.6, 26, "forest-floor-leaves-and-twigs", "light shoes over leaves and twigs, lighter than wanted: the twigs crack"],
+   ["jv_deepdirt", 0.7, 12.5, "slow-steps-in-deep-dirt", "a film library: slow steps in deep soil, twelve, heavy and long, no leaves: the weight alone"]]}
 }

@@ -4,7 +4,7 @@
 // That makes V.ear (js/ear.js: his steps, the wind, the page's one way out) and lays the beds of the place round him. It reads from the plan where the sea, the rivers and the jungle are. What the plan does not know is said as it is built, in metres of the plan:
 //     hear(V,{streams:[{line:[[x,z],..],width:2}],  open:[{position:[x,z],radius:12}],  falls:[..],  rocks:[..],  caves:[..]})       a brook beside the road; clearings in which the leaves are farther off; the same ways of saying where as in shore-place-snd.js, and {ring:[[x,z],..]}
 // WHICH OF THE THREE GROUNDS HE IS ON: the jungle is read from the plan. The works and the wet ground are the outlines of design/world/first-green (GROUNDS below). To change them, or to add one:  hear(V,{works:[{ring:[[x,z],..]},{position:[x,z],radius:20}],  wet:[..],  yard:[x,z]})   yard: where the one chisel is heard from. sound.ground() says which one it is just now.
-// The beds are the green region's own (green-snd.js), as soon as 'green-beds' is taken out of unheard.js, or with &unheard=1. Until then those of the Lost Shore (snd/place/shore/).
+// The beds are the green region's own (green-snd.js). Were 'green-beds' put back into unheard.js: those of the Lost Shore (snd/place/shore/).
 import {Ear} from './ear.js';import {ShorePlaceSound,away} from './shore-place-snd.js';import {GreenSound} from './green-snd.js';import {held} from './unheard.js';
 export const GROUNDS={
  works:[{ring:[[-490,1590],[-370,1580],[-350,1650],[-370,1720],[-500,1720],[-570,1690],[-580,1620]]}/* the Carvers' Camp */,{ring:[[-500,1720],[-370,1720],[-330,1780],[-240,1810],[-235,1930],[-260,1990],[-420,1990],[-430,1900],[-430,1800]]}/* the Carvers' Yard */],
