@@ -82,6 +82,25 @@ From contact to contact in the page: run 303 ms at 4.6 m/s, sprint 298.5 ms at 7
 
 Clips: `steps-{stone,boards}-{walk,run,sprint}-{old,new}`, `steps-*-walk-run-sprint-new`, `guns-{maw,severance,press}-new`, `guns-both-old`, `guns-fight-mix-{old,maw-new,severance-new}`, `guns-reload-{old,new}`, `guns-tail-{open-air,gallery,crypt}-new`.
 
+### The other grounds (Agent 178's order)
+
+Agent 178 ranked the ten weakest things a player often hears (2027-01-01): 1 sand (`step_drift`: brushed air, padded knocks), 2 paving and slabs (crackles like debris; hollow), 3 snow and deep snow (puffs of air, loose rattling), 4 wet stone (hollow, a squeak that comes back), then 5 `fight/wound0-1`, `more/wound0-2` (tearing; flat slap), 6 `shore/runner-step0-5` (wooden tapping), 7 `more/ui_look0-5` (electronic ticks), 8 `more/burn0-3` (clap and scatter), 9 `shore/runner-click0-2` (bubbling trill), 10 `hand/handslosh0-2` (hollow groan).
+
+The desert court, cut and **held back** (`steps-sand`, `steps-paving`, `steps-slab`); nobody has listened yet. The three lie side by side on one floor, so they should go in together. Sand is also the beach's.
+
+| set | takes | from |
+|---|---|---|
+| sand walk, run, sprint | 6+7, 7+4, 6+6 | one person on dry sand in one recording, at 370, 330 and 318 ms; behind each step a little sand from the same recording where the feet plough through it (walk 15, run 12, sprint 9 dB under the step) |
+| paving walk | 7+7 | 69 s of an even walk on a pavement, heel and sole apart |
+| paving run | 7+7 | trekking boots running on paving |
+| paving sprint | 6+6 | a man running on a pavement (305 ms), toned towards the paving run |
+| slab walk | 7+7 | a heavy slow walker in a street, heel, sole and toe |
+| slab run, sprint | 7+7, 6+6 | the same man running (308 and 279 ms), other passages, toned towards the slab walk |
+
+Takes after which something falls or crackles, or whose weight comes later than 45 ms after the first touch, rank last (`clean` in steps.py). Falls and rolls on these grounds use the run's takes (`beneath` in sound.js). The loudest twentieth of a second, new against old: sand 1 dB, paving 3 dB, slabs 5 dB lower.
+
+Clips: `steps-{sand,paving,slab}-{walk,run,sprint}-{old,new}`, `-takes` (each take by itself, 0.9 s apart), `steps-{sand,paving,slab}-walk-run-sprint-new`. Order in the `-takes` clips: a0 b0 a1 b1 ..; sand walk: a0 b0 a1 b1 a2 b2 a3 b3 b4 a5 b5 a6 b6; sand run: a0 a1 b1 a2 b2 a3 b3 a4 a5 b5 a6.
+
 ### The held-back sets
 
 The `things-*` clips, by their numbers; what is not named is kept:

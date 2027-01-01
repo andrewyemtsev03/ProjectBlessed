@@ -21,5 +21,38 @@
   "fs_641385",
   "jv_clothes1",
   "jv_clothes2"
+ ],
+ "sand/walk": [
+  "fs_403605"
+ ],
+ "sand/run": [
+  "fs_403605"
+ ],
+ "sand/sprint": [
+  "fs_403605",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "paving/walk": [
+  "fs_795517"
+ ],
+ "paving/run": [
+  "fs_273117"
+ ],
+ "paving/sprint": [
+  "fs_547276",
+  "jv_clothes1",
+  "jv_clothes2"
+ ],
+ "slab/walk": [
+  "fs_205817"
+ ],
+ "slab/run": [
+  "fs_547276"
+ ],
+ "slab/sprint": [
+  "fs_547276",
+  "jv_clothes1",
+  "jv_clothes2"
  ]
 }

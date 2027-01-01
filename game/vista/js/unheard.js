@@ -2,6 +2,9 @@
 // To let a set in: take its name out of HELD. To hear all of them in the page: &unheard=1. To throw one out for good: leave its name here, and delete its files.
 export const HELD=new Set([
  'steps-boards',    // his steps, each ground by itself: snd/steps/<ground>/ in the place of step_plank .. (sound.js: STRIDES)
+ 'steps-sand',
+ 'steps-paving',
+ 'steps-slab',
  'mjolnir-blows',   // the plain blow by what it meets (mjolnir/mjolnir-flesh .. bone), and the bare iron made anew (mjolnir-hit)
  'hanged-hand',     // fight/relic/hand*
  'door-warnings',   // fight/door/dr_warn_pull
