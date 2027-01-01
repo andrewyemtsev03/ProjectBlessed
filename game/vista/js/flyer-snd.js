@@ -1,9 +1,10 @@
 // How the Cliff flyers sound (id flyer, files snd/fight/shore/flyer-*). Leather, wind and a dry throat. The scream is the tell of the dive and nothing else in a fight may be taken for it: it is heard from everywhere, once at a time.
 //   hear(name,{id,x,z,air,..})   what the place tells (ROAM.md: hears) and, for its body (flyer.js), when a clip has it:  flaps  opens  folds  clacks  knuckles  passes  screams
 //   calm(beasts,dt)              every picture from the herd's step: a beak that clacks, skin in the wind (the wingbeats come from the body, one by one: flap)
+import {held} from './unheard.js';
 import {ShoreSound,hears,R,cl} from './shore-snd.js';
 export {hears};
-export const LIST={'flyer-snap':4,'flyer-beat':7,'flyer-wind':2,'flyer-scream':5,'flyer-clack':5,'flyer-beak':2,'flyer-knuckle':4,'flyer-tear':3,'flyer-rattle':2,'runner-body':3/* something falls in sand: it is the same sand */};
+export const LIST={'flyer-snap':4,'flyer-beat':7,'flyer-wind':2,'flyer-scream':held('flyer-screams')?5:6,'flyer-clack':5,'flyer-beak':2,'flyer-knuckle':4,'flyer-tear':3,'flyer-rattle':2,'runner-body':3/* something falls in sand: it is the same sand */};
 /* every flyer-beat is loudest so many seconds after its start; the body says when the wing presses hardest (`press`, seconds from the top of the stroke): flyer-pose.js */const FULL=.17;
 export class FlyerSound extends ShoreSound{
  constructor(ear){super(ear,LIST,12);this.hit={};this.hard={}}
