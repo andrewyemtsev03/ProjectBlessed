@@ -31,7 +31,7 @@ As in the green region. Two pairs on the Haul Road, on a floor 22 m across. The 
 
 ### Rope men
 
-As in the green region. In the **Empty Giant** three stand on the chest and two on the rim above it; the two come down when the first has fallen. In the **Counterweight** the floor sinks for 30 s: the first after 3 s, then one every 3.4 s, each from a ledge up the screen where he sees them let go. Their hook pulls him toward them, never over the kerb. Health 30 (the owner's number).
+As in the green region. In the **Empty Giant** three stand on the chest and two on the rim above it; the two come down when the first has fallen. In the **Counterweight** the floor sinks for 30 s: the first after 3 s, then one every 3.4 s, so the last at 16.6 s, when the floor slows down and the shadow begins; each from a ledge up the screen where he sees them let go. Their hook pulls him toward them, never over the kerb. Health 30 (the owner's number).
 
 ### Shell divers
 

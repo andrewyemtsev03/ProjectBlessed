@@ -1,0 +1,3 @@
+/* haul_rope out of rope.py.   HERO_MODULES=<folder with node_modules> node rope.mjs <folder of rope.py> */
+import '../hero/modules.mjs';import {fileURLToPath as F} from 'node:url';import {sheet,save} from '../green/sheet.mjs';const {Document}=await import('@gltf-transform/core'),{default:sharp}=await import('sharp');
+const d=new Document(),b=d.createBuffer();d.getRoot().getAsset().generator='tools/vista/deep/rope.mjs';await sheet({d,sharp,scene:d.createScene(),say:console.log,acc:(t,a)=>d.createAccessor().setType(t).setArray(a).setBuffer(b)},{name:'rope',want:3200,err:.004,from:process.argv[2]});await save(d,F(new URL('../../../game/vista/assets/world/deep/haul_rope/haul_rope.glb',import.meta.url)));
