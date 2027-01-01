@@ -46,9 +46,9 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | stone/run | fs_777673 |
 | stone/sprint | fs_777673, jv_clothes1, jv_clothes2 |
 | stone/walk | fs_777673 |
-| tile/run | fs_170501 |
+| tile/run | fs_530588 |
 | tile/sprint | fs_558812, jv_clothes1, jv_clothes2 |
-| tile/walk | fs_50725 |
+| tile/walk | fs_530588 |
 | wetstone/run | fs_770085 |
 | wetstone/sprint | fs_770085, jv_clothes1, jv_clothes2 |
 | wetstone/walk | fs_770085 |
@@ -56,13 +56,12 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | recording | title | author |
 |---|---|---|
 | fs_164457 | [Foot Steps on Glass FF194.aif](https://freesound.org/s/164457/) | martinimeniscus |
-| fs_170501 | [Footsteps, Tile, Male Tennis Shoes, Fast Pace.wav](https://freesound.org/s/170501/) | SpliceSound |
 | fs_187381 | [Foley Snow Footsteps .wav](https://freesound.org/s/187381/) | jamesrodavidson |
 | fs_205817 | [footsteps pavement street](https://freesound.org/s/205817/) | Yuval |
 | fs_264474 | [Footsteps Dirt 02](https://freesound.org/s/264474/) | aglinder |
 | fs_319225 | [Running Dirt Tennis Shoes.wav](https://freesound.org/s/319225/) | worthahep88 |
 | fs_452004 | [footsteps heavy rubber boots semipacked some crusty snow run fast speed.flac](https://freesound.org/s/452004/) | kyles |
-| fs_50725 | [Footsteps on Tiles.wav](https://freesound.org/s/50725/) | RutgerMuller |
+| fs_530588 | [Footsteps_Boots_Tile_Mono.wav](https://freesound.org/s/530588/) | Nox_Sound |
 | fs_530589 | [Footsteps_Boots_Gritty_Ground_(Gravel).wav](https://freesound.org/s/530589/) | Nox_Sound |
 | fs_533871 | [Steps on Debris of Tile, Garbage](https://freesound.org/s/533871/) | MarStan |
 | fs_547276 | [Running man on pavement](https://freesound.org/s/547276/) | AlfredHitch |

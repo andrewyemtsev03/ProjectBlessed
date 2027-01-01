@@ -20,6 +20,7 @@ lin = lambda d: 10**(d/20); db = lambda x: 20*np.log10(np.maximum(x, 1e-9))
 # ease: what the listener wanted softer in one take, its loudness stays: (seconds, dB, above Hz or 0)
 # lull: the other way round, what comes after the landing: (from which second, dB, above Hz or 0)
 # push: the step of a sprint: the ball of the foot, off again at once, and his sleeve. 'half': it lets go half as fast, where what he treads on goes on falling
+# fade: [(seconds after the contact, dB) ..]: the loose movement that follows it goes down by so much
 # still: without the first of the sleeves, which ticks
 # under: [(recording, [(from, to) ..], seconds, dB under the step, when it begins, lowest and highest Hz)]: what lies loose beneath the sole, another bit of it for every step. Only for bone: nobody has recorded boots that run over bones
 # also: further recordings, where one does not hold enough steps. like: (ground, gait, how much): the tone of the whole set is brought that far towards a set that has passed: the same boots on the same floor
@@ -48,8 +49,8 @@ WAY = {
  'wetstone': {'walk': [('fs_770085', [(1, 17)]), dict(gap=.38, L=.36, air=0, low=-3, over=3, n=7, like=('stone', 'walk', .5), out='a2 b2 a4 b4 a6 b0 b1 b3 b5', more='b7 b8 b10')],
               'run': [('fs_770085', [(18, 24.2)]), dict(gap=.28, L=.28, air=0, low=-3, over=3, n=6, like=('stone', 'walk', .5), out='a0 a2 a4 a5', plus=[(23.965, 0)], more='a6 a7', short={'a6': .17})],
               'sprint': [('fs_770085', [(24.2, 30)]), dict(gap=.28, L=.24, air=1, low=-2, over=4, n=6, push=True, like=('stone', 'walk', .5), out='b0 b1 b4')]},
- 'tile': {'walk': [('fs_50725', [(.2, 2.72), (8.7, 14.6)]), dict(gap=.33, L=.30, air=0, low=-5, over=3, n=7, clean=True, falls=.08, out='a1 a2 a4')],
-          'run': [('fs_170501', [(2.4, 8.3), (11.7, 17.6)]), dict(gap=.3, L=.27, air=0, low=-3, over=3, n=7, clean=True, like=('tile', 'walk', .5))],
+ 'tile': {'walk': [('fs_530588', [(0, 5.9)]), dict(gap=.9, L=.28, air=0, low=0, over=3, n=7, falls=.12, fade=[(.12, 0), (.18, -9), (.28, -24)], at=[.02, .95, 2.07, 3.03, 4.05])],
+          'run': [('fs_530588', [(5.9, 10.7)]), dict(gap=.9, L=.25, air=0, low=0, over=3, n=7, falls=.045, fade=[(.05, 0), (.10, -5), (.18, -13), (.25, -26)], at=[6.08, 7.02, 7.97, 8.97, 9.88], lull={'a2': (.035, 5, 0)})],
           'sprint': [('fs_558812', [(40, 46.6)]), dict(gap=.22, L=.235, air=0, low=-2, over=3, n=6, clean=True, push=True, like=('was', 'tile', .8), out='a2 a4')]},
  'brick': {'walk': [('fs_558812', [(0, 18)]), dict(gap=.5, L=.34, air=0, low=-3, over=3, n=7, like=('wetstone', 'walk', .6), out='b2 b3 a6')],
            'run': [('fs_558812', [(20, 38)]), dict(gap=.25, L=.27, air=0, low=-3, over=3, n=6, clean=True, like=('wetstone', 'walk', .6), out='b0 b2')],
@@ -129,10 +130,11 @@ def pool(ground, gait):
 def tone(C):
     f = np.fft.rfftfreq(2**15, 1/SR); P = np.mean([abs(np.fft.rfft(c, 2**15))**2/(c**2).sum() for c in C], 0); g = np.geomspace(70, 11000, 40); return f, g, u(10*np.log10([P[(f >= q*.9) & (f < q*1.1)].mean()+1e-20 for q in g]), 3, mode='nearest')
 def passage(key, spans, o):
-    X = quiet(load(key)); X = sos(X, 55, 'high'); raw = []
+    X = quiet(load(key)); X = sos(X, 55, 'high'); raw = []; lead = .2 if o.get('at') and o['at'][0] < .2 else 0; X = np.pad(X, (int(lead*SR), 0))     # a recording that begins with the step itself
     for s, (a, b) in enumerate(spans):
         if 'at' in o:       # named by hand: where he stands still between two steps, or something else is louder than a step
             for k, t in enumerate(o['at']):
+                t += lead;
                 y = rms(X[int((t-.12)*SR):int((t+.16)*SR)], 8); t += int(np.argmax(y > y.max()*.5))/SR-.12-.002; raw.append(dict(t=t, s=s, foot=k % 2, c=X[int((t-.014)*SR):int((t+o['L'])*SR)].copy(), gap=1.))
             continue
         T = [t+a for t in contacts(X[int(a*SR):int(b*SR)], o['gap'], hear=o.get('hear', (70, 9000)))]; g = np.median(np.diff(T)); k = 0
@@ -149,6 +151,7 @@ def passage(key, spans, o):
             t = np.arange(n)/SR; c *= lin(np.interp(t, [0, .10, .17, .235], [0, 0, -5, -14])*(.5 if o['push'] == 'half' else 1))
         if o.get('onego'): c = onego(c, o['onego'])
         if o.get('falls'): c = falls(c, o['falls'])
+        if o.get('fade'): c *= lin(np.interp(np.arange(n)/SR-.012, *zip(*o['fade'])))
         if o.get('rest'): c *= lin(np.interp(np.arange(n)/SR, [0, .1, n/SR], [0, 0, o['rest']]))
         r['c'] = c; r['f'] = feel(c); r['k'] = k50(c); r['b'] = chirps(c)
     # two walks of one passage may begin on different feet: each is laid so that its feet fit those of the first
