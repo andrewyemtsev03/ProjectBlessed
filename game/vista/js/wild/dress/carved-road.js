@@ -37,8 +37,8 @@ const STEPS=[[-1.95,-1.0],[-.7,-.45],[.62,.2],[1.85,.95]];
 export default{id:'carved-road',way:'The Carved Road',long:1800,
  /* from here on the build sheet says what stands: these of its stretches (sheet.js, made by tools/vista/world/sheet.mjs) */
  sheet:['arches','ferncut','greengate','turn','strand'],
- /* who lives on it stands in the sheet as well (js/wild/packs.js). The watch stands beyond its end, on a clearing of its own ("the watch" below), the Foreman's team on ground that is still bare, in the Carvers' Yard */
- packs:{/* the Rope men and the Haulers by them are one watch: seven metres from one to the other */carved_ropes:true,carved_haulers:{at:[-421,1506.5]},foreman_team:true,/* a pair with a rope wants fourteen metres: not on the walk, which has six, but where it leaves the road */walk_watch:{at:[-409.5,1112.5],r:4}},
+ /* who lives on it stands in the sheet as well (js/wild/packs.js). The watch stands beyond its end, on a clearing of its own ("the watch" below) */
+ packs:{/* the Rope men and the Haulers by them are one watch: seven metres from one to the other */carved_ropes:true,carved_haulers:{at:[-421,1506.5]},/* a pair with a rope wants fourteen metres: not on the walk, which has six, but where it leaves the road */walk_watch:{at:[-409.5,1112.5],r:4}},
  /* how one of its groups is laid, where its own way does not fit: 'kind x,z': {like, turn, s, without}, or null for not at all (groups.js) */
  groups:{'canopy -353,758':{like:0,turn:-1},'canopy -500,1112':{s:.8},'canopy -548,1118':{s:.72}},
  /* groups of its own between those of the sheet, written as the sheet writes them */
@@ -51,7 +51,7 @@ export default{id:'carved-road',way:'The Carved Road',long:1800,
   /* under the walk, at the edge of the sand */['cycads',-533,1176,{s:.9}],['lowfern',-546,1180],
   /* round the clearing where the walk leaves the road, in which a pair of Haulers stands: nothing nearer than nine metres to its middle */['fernbank',-423,1096],['cycads',-431,1105],['lowfern',-419,1103],['lowfern',-429,1112],['canopy',-436,1092,{s:.9}],['canopy',-425,1083],['lowfern',-414,1095],['cycads',-413,1087],['fernbank',-440,1106],['lowfern',-437,1100],['lowfern',-421,1108],
   /* THE WATCH, where the road goes on to the camp: the sheet's groups there and some of our own, all of them 13 m and more from the middle of the fight. High up the picture and to its right, low toward the eye */['canopy',-403,1520],['canopy',-424,1543],['fernbank',-396,1506],['fernbank',-439,1549],['cycads',-432,1490],['lowfern',-416,1488],['lowfern',-453,1526],['lowfern',-443,1545],
-  ['canopy',-452,1503],['fernbank',-446,1508],['fernbank',-437,1528],['cycads',-441,1499],['fernbank',-417,1526],['canopy',-429,1534,{s:.9}],['lowfern',-409,1514],['cycads',-405,1508],['lowfern',-421,1491],['lowfern',-404,1500],['lowfern',-426,1526],['canopy',-447,1489],['fernbank',-438,1484]],
+  ['canopy',-452,1503],['fernbank',-446,1508],['cycads',-441,1499],['fernbank',-417,1526],['lowfern',-409,1514],['cycads',-405,1508],['lowfern',-421,1491],['lowfern',-404,1500],['lowfern',-426,1526],['canopy',-447,1489],['fernbank',-438,1484]],
  /* what its landmarks are made of: [kind, metres east, metres south of its middle, {how}]. All that is NEW in the sheet is made of what the game has, until the region's own models are in: then only the line here changes */
  marks:{
   bridge:[],/* `raised`, and the lines under "the Nine Arches" */gap_stone:[['waystone_left',0,0,{face:95}],['fern',-.9,.9,{s:.7}]],
@@ -116,6 +116,13 @@ export default{id:'carved-road',way:'The Carved Road',long:1800,
   /* THE CLIFF FOOT under the terrace: ledges of rock the surf runs over, and farther out the shoals one sees from its rim. Their shore is the sea's own: after a change run coast.mjs */...[[-606,1163,9,5.6],[-610,1149,9,6],[-605,1134,9,5.2],[-601,1177,9,4.6],[-619,1170,10,7],[-622,1139,10,7],[-632,1157,11,8.2],[-652,1174,17,9.6],[-664,1163,14,9.6],[-661,1124,18,10.4],[-688,1196,18,12.6],[-700,1142,17,15],[-642,1200,14,9.2],[-636,1108,15,8]].map(([x,z,r,h])=>({line:[['at',x,z]],r,h})),
   {line:[[88,-10.2],[97,-11.4]],r:5.2,h:.7},{line:[[112,9.8],[121,10.6]],r:5,h:.6},{line:[[120,-10],[129,-11]],r:5.2,h:.7},{line:[[140,9.9],[147,11]],r:5,h:-.5},{line:[[155,-10],[163,-11]],r:5.2,h:.7},{line:[[176,10],[184,10.6]],r:5.2,h:.6},{line:[[190,-10.2],[199,-11]],r:5.2,h:.6},{line:[[205,10.2],[213,11]],r:5.2,h:.6}],
  things:[
+  /* ---- the Meltwater under the Nine Arches: reeds along both banks, in stands with gaps, their feet on its bed ---- */
+  ...[[263.5,19,1],[265.5,15.8,.9],[268.5,13.2,1.05],[271.5,15.6,.95],[276,8.6,1],[278.6,11,.9],[285.6,-9.4,1],[287.6,-13,1.08],[291,-18.4,.95],[289.6,-15.2,.86],[292.5,20.6,1],[296.4,15.2,1.05],[295,18,.9],[300.2,9.4,.95],[298,12.4,.84],[307.6,-7.6,1],[310.4,-11.4,1.08],[313.4,-15.8,1],[316.2,-20,.95],[312.6,-9.2,.82]].map(([m,o,s],i)=>['reed',m,o,{s,turn:i*77,y:-.1}]),
+  ...[[262,16.4,1],[266.6,12,.95],[274,9.9,1.05],[280.2,8.8,.9],[284,-7.4,1],[290.4,-20.4,1.05],[294,13.8,.9],[301.6,7.2,1],[298.6,16,1],[305.8,-9,.95],[309,-13.8,.9],[315,-17.9,1.05],[318,-17.4,.9]].map(([m,o,s],i)=>['reed_b',m,o,{s,turn:i*131+40}]),
+  /* ---- mangroves in the still corner between the terrace's cliff and the beach: their cages of roots in knee-deep water ---- */
+  ['mangrove','at',-593.4,1189.5,{s:1,turn:30}],['mangrove','at',-597.5,1196.5,{s:.86,turn:150}],['mangrove','at',-601.5,1205,{s:.8,turn:260}],
+  /* ---- THE OLD FIG behind the watch: up the picture from it, its crown clear of the road. The hollow at its foot looks to the eye ---- */
+  ['fig','at',-430.5,1535.5,{face:128,s:.95}],['fern','at',-427.6,1529.6,{s:.9}],['fern','at',-432.8,1529.2,{s:.8}],['umbrella','at',-425.4,1532.8,{s:.9}],['fern','at',-436.2,1531.6,{s:1}],
   /* ---- the plain carved stones of the road: one to each stretch of it ---- */
 ['waystone_left',78,5.3,{face:100}],['waystone_left',208,-5.3,{face:100}],
   /* ---- 30 to 250: the town's fields ---- */
@@ -140,7 +147,6 @@ export default{id:'carved-road',way:'The Carved Road',long:1800,
   /* ---- 230 to 352: the Nine Arches. Its walls: nobody falls off it ---- */
   ['rock',226,8.6,{s:1}],['rockfall',231,-11,{s:.7}],['rock',233,7.4,{s:.7}],['broad',229,9.8,{r:1.1,h:1.2}],...Array.from({length:9},(_,i)=>['arch',236+9.63*(i+.5),0,{turn:-90,level:15,len:.9,wide:1.25}]),
   /* before it and behind it the road goes on its bank, between low walls */['road_wall_post',235.3,4.1,{turn:0}],['road_wall_post',235.3,-4.1,{turn:0}],...wall(225.3,4.1,'bfwf'),...wall(225.3,-4.1,'.fwp'),['road_wall_post',323.4,4.1,{turn:0}],['road_wall_post',323.4,-4.1,{turn:0}],...wall(323.9,4.45,'fwpfwfwfpfwi'),...wall(323.9,-4.45,'wfpwfb...bfi'),
-  ...[[262,9.6,1.6],[266,12.4,1.5],[271,15,1.7],[280,17.5,1.6],[290,19,1.5],[272,-22,1.5],[283,-18,1.7],[291,-14,1.6],[300,-20,1.5],[306,-15,1.6],[297,13,1.4]].map(([m,o,s],i)=>['reeds',m,o,{s,r:[1.2,1.5,1.3][i%3]}]),
   ['rock',268,10.2,{s:1}],['rock',279,-12,{s:1.1}],['slab',303,-11,{s:1}],['rock',306,11,{s:.9}],['broad',312,13,{r:1.3,h:1.6}],['broad',256,-13,{r:1.3,h:1.5}],['rockfall',318,-14,{s:.8}],['young',252,15,{s:1}],['broad',326,10,{r:1.2,h:1.3}],['rock',332,-10,{s:.9}],
   /* ---- 352 to 430: to the right, round the meadow. Up the picture (left) the slope, toward the eye only low things ---- */
   ['kerb_a',360,-4.3],['kerb_c',362.3,-4.3],['rock',358,-8,{s:1.1}],['spur',366,-11,{s:1}],['rockfall',374,-13,{s:1}],['broad',370,-8.4,{r:1.2,h:1.5}],['oak',381,-16,{s:1.15}],['broad',385,-9,{r:1.3,h:1.6}],['rock',389,-7.6,{s:.9}],['oak',399,-15,{s:1.05}],['rockfall',407,-12,{s:.9}],['rock',411,-7.6,{s:.8}],['broad',414,-9.6,{r:1.1,h:1.3}],['fir',420,-15,{s:1.1}],['kerb_a',396,4.3],['kerb_b',414,4.3],
