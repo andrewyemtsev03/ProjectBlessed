@@ -19,6 +19,8 @@ export function grow({kind,x,z,road=0,o},ground,out){const F=out.fronds,R=dice(M
  const leaf=(k,px,py,pz,yaw,e0,bend,L,W,fold,tone,dry,h,ao)=>F.push(px,py,pz,yaw,e0*D,bend*D,L,L*W,k+cl(dry,0,.99),tone*(o.tone??1),(own+R()*.6)%1,fold,x,z,h,ao);
  const slope=(k,e=1.2)=>{const a=(ground(x-e,z)-ground(x+e,z))/(2*e)*k,b=(ground(x,z-e)-ground(x,z+e))/(2*e)*k,l=Math.hypot(a,1,b);return[a/l,1/l,b/l]};
  const model=(id,k=[s,s,s],yaw=turn,dy=0,up)=>{const q=KIT[id];if(!q)throw Error('nothing is called '+id);out.inst.push([id,stand(x,y+dy-(SINK[id]||0)*k[1],z,yaw,k,up||slope(LIES[id]||0))]);if(q.solid){if(Array.isArray(q.solid))out.solids.push([x,z,q.solid[0]*k[0],q.solid[1]*k[2],yaw]);else out.solids.push([x,z,q.solid*Math.max(k[0],k[2])])}};
+ /* lie: it has fallen on its back, its face to the sky; turn is where its head points, k its own three sizes */
+ if(o.lie){const q=KIT[kind],k=o.k||[s,s,s],a=Math.sin(turn),b=Math.cos(turn);out.inst.push([kind,[-b*k[0],0,a*k[0],0,a*k[1],0,b*k[1],0,0,k[2],0,0,x,y,z,1]]);if(q.solid)out.solids.push([x+a*k[1]*1.3,z+b*k[1]*1.3,.8*k[0],1.15*k[1],turn]);return}
  // a bough from a up to b: the same sculpt as the trunk, thin
  const bough=(a,b,w)=>{const v=b.map((q,i)=>q-a[i]),l=Math.hypot(...v),up=v.map(q=>q/l);out.inst.push(['old',stand(...a,R()*6,[w,l/5.6,w],up)])};
  // a head of leaves: sprays that look outward from its middle

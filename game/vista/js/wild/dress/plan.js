@@ -3,7 +3,7 @@
      m, off    metres along the stretch's road from its beginning, and metres beside its middle: + to the right of who walks it that way, - to the left
      x, z      metres of the plan, after the word 'at'
    An area is a ring of plan points, {band:[m0,m1,off0,off1]} along the road, or {spot:[m,off,r]} a round one */
-import road from './carved-road.js';
+import road from './carved-road.js';import {SHEET} from './sheet.js';import {group} from './groups.js';
 export const STRETCHES=[road];
 /* metres, the squares the dressing comes and goes in: those of the ground (js/wild/squares.js) */export const TILE=160;
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -15,6 +15,10 @@ export class Stretch{
   const [m0,m1,a0,a1]=a.band,A=[],B=[],n=Math.max(1,Math.round((m1-m0)/8));for(let i=0;i<=n;i++){const m=mix(m0,m1,i/n);A.push(this.at(m,a0).slice(0,2));B.push(this.at(m,a1).slice(0,2))}return[...A,...B.reverse()]}
  // [kind, m, off, {}] or [kind, 'at', x, z, {}] => {kind, x, z, road: which way the road goes there, o}
  thing(t){if(t[1]==='at')return{kind:t[0],x:t[2],z:t[3],road:0,o:t[4]||{}};const [x,z,y]=this.at(t[1],t[2]);return{kind:t[0],x,z,road:y,o:t[3]||{}}}
+ /* ALL that stands on it: the lines written by hand, the groups it adds itself (more: [group, x, z, {how}], the sheet's own form), and what the build sheet sets there (sheet: which of its stretches): its groups of plants (groups.js; the stretch's own `groups` may say how one is laid, or null for not at all) and its landmarks, each of the pieces the stretch's `marks` names, [kind, metres east, metres south, {how}] from the landmark's middle */
+ get all(){if(this.all_)return this.all_;const d=this.def,L=[...d.things];for(const id of d.sheet||[]){const s=SHEET[id];for(const [k,x,z] of s.stands){const how=d.groups?.[k+' '+x+','+z];if(how!==null)L.push(...this.clear(group(k,x,z,how)))}for(const m of s.marks)for(const [k,x,z,o] of d.marks?.[m.id]||[])L.push([k,'at',m.at[0]+x,m.at[1]+z,o])}for(const [k,x,z,how] of d.more||[])L.push(...this.clear(group(k,x,z,how)));return this.all_=L}
+ /* a group set close to the road leaves out what would grow on its slabs, and what would grow on a raised walk */
+ clear(L){const on=(l,x,z,r)=>{for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i],X=b[0]-a[0],Z=b[1]-a[1],t=Math.min(1,Math.max(0,((x-a[0])*X+(z-a[1])*Z)/(X*X+Z*Z||1)));if(Math.hypot(x-a[0]-X*t,z-a[1]-Z*t)<r)return true}return false},r=this.way.w/2+.9;return L.filter(t=>!on(this.way.line,t[2],t[3],r)&&!(this.def.raised||[]).some(w=>on([...w.line,w.end.at],t[2],t[3],w.half+1)))}
  // how whole the paving is, m metres along
  whole(m){const W=this.def.paving;if(!W||m<W[0][0]||m>this.long)return 0;for(let i=1;i<W.length;i++)if(m<=W[i][0])return mix(W[i-1][1],W[i][1],(m-W[i-1][0])/(W[i][0]-W[i-1][0]));return W[W.length-1][1]}
  // the paved line in pieces some four metres long: [[x,z],[x,z],how whole]

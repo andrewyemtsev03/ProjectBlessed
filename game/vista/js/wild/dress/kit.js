@@ -17,6 +17,10 @@ export const KIT={
  way:{file:'shrine/props/waymarker',tint:[1.9,1.86,1.72],moss:.5,grey:.35,solid:.35},
 /* a robed figure of stone out of the Frozen Shrine: here three times as large, a guardian who looks to the sea */
  watcher:{file:'shrine/props/statue',tint:[2.1,2.0,1.75],moss:.55,grey:.85,solid:.95},
+/* and the same with its head gone: broken off at the neck */
+ headless:{file:'shrine/props/statue',tint:[2.1,2.0,1.75],moss:.55,grey:.85,cut:2.16,solid:.95},
+/* the temple's broad stair: plain blocks. He walks on the ground under it (js/wild/soil.js: stair) */
+ stair:{file:'shore/stair',tint:[.92,.90,.84],moss:.35,grey:.5},
 /* the low walls beside the road and round the floor over the sea, out of the Red Court */
  parapet:{file:'court/props/wall_low',tint:[.95,1.0,.98],moss:.6,grey:.85,solid:[2.9,.55]},
  blocks:{file:'court/props/blocks_a',tint:[.95,1.0,.98],moss:.6,grey:.85,solid:1.1},

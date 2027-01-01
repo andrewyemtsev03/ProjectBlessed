@@ -2,7 +2,7 @@
 
 `world.html` (code: `gpu/wild/`, `js/wild/`). The plan of the world, walked with the light, shadows, air, water and film of the Lost Shore, on ground that is fetched round him. The grey page (`grey.html`) stays the tool for planning; both read the same `assets/world/grey.*`.
 
-    world.html?at=gate     town gate road isle shore camp, or x,z in metres of the plan
+    world.html?at=gate     gate road green walk shore camp, or x,z in metres of the plan
     ?patch=1               with the small test place set into the ground beside the Carved Road
     keys                   WASD Shift Space, wheel, 1 to 6 jump, N hour, T quality, H hide, G times of the card. L: the low look with horizon and sky, ONLY for building (there right button, Q R turn it)
 
@@ -18,7 +18,7 @@
 | grass | tufts set by the card round him (30 m at High), where the stretch's `grass` says | `gpu/wild/grass.js` |
 | water | waves and foam in 288 m, its surface in 2.3 km, the sea (height 0) everywhere | `gpu/wild/sea.js` |
 | haze | near: counted from the ground under him. far: thins with the height over the sea | `gpu/wgsl/wild-haze.wgsl`, `FAR` in `gpu/wild/wild.js` |
-| camera | isometric, the game's own (50 degrees down, 17.3 m, up the screen is south-west): `VIEWS.wild` in `js/views.js`; places with their own view: `SPOTS` in `eye.js`, so far only the round floor over the sea | `eye.js` |
+| camera | isometric, the game's own (50 degrees down, 17.3 m, up the screen is south-west): `VIEWS.wild` in `js/views.js`; places with their own view: `SPOTS` in `eye.js`, the round floor over the sea (only while he stands still) and the town, whose own view runs over into this one within 30 m of its gates | `eye.js` |
 
 **Shaders.** Where the open country needs something said another way than a shared shader says it, it has a file of its own, `gpu/wgsl/wild-*.wgsl`, and `OWN` in `gpu/wild/wild.js` gives that out under the shared one's name (`g.alias`). Its sea, sky, waves and wake are its own files too, so the shore's may change freely. Never search for a line in another topic's shader and replace it: that took the page down once.
 
@@ -39,6 +39,12 @@ Six materials (turf, earth, sand, rock, floor of a wood, shingle: `tools/vista/w
     ['way',16,5,{turn:-90}]        turned, in degrees; 0 lies along the road. Left out: any way round
     ['rock','at',-1210,905,{}]     after 'at': metres of the plan. This one stands wherever the road may go
 
+- **The build sheet.** From the Green Gate on (metre 865) what is large comes from `design/world/first-green/stretches.json`. `node tools/vista/world/sheet.mjs` writes it to `dress/sheet.js`; `sheet:['greengate','turn','strand']` in the list says which of its stretches stand. Metres count from the Shore Gate, as in the sheet.
+  - `dress/groups.js`: how each of its groups (canopy, fernbank, cycads, lowfern ...) is laid, by hand, as the player sees it: to the right, up the picture. What would grow on slabs is left out.
+  - `groups:{'canopy -500,1112':{s:.8}}`: one of them laid otherwise, or `null` for not at all.
+  - `more:[['cycads',-505,1186]]`: groups of the list's own, written as the sheet writes them.
+  - `marks:{guard_west:[['watcher',0,0,{s:2.8}]]}`: what a landmark is made of, in metres from its middle. **When a model of the region's kit is in**: a line in `kit.js`, `kit.mjs`, and its name here; nothing else changes.
+  - Packs and chests are in `sheet.js` with their places, and nothing stands there yet. No dinosaur may stand in.
 - **It is seen from above.** The picture shows some 12 m before him and 10 m to each side, so what counts is the floor and what stands within 15 m. Nothing is see-through: after adding something tall run `node --no-warnings tools/vista/world/hides.mjs`; it says where he would be covered on the road, for how long and by which line. Great trees (jungle) carry their crowns over the eye, only trunk, roots and shade are seen; oaks, firs and poplars have theirs lower and belong beside the road or up the screen from it.
 - **No dinosaur in any form on the mainland**, no track, no relief, no statue: they belong to the island. The road's carvings are ferns, waves, knots and a shell; its guardians are human and look to the sea.
 - **Groups** (`bank`, `cycads`, `great`, `bush`, `low`, `row`, `wall` at the head of the file): five or six lines under one name, `...bank(1046,-9.2)`.
@@ -46,6 +52,7 @@ Six materials (turf, earth, sand, rock, floor of a wood, shingle: `tools/vista/w
 - `s` how large, `turn` which way, `y` metres higher or lower, `h` and `r` height and width of a tree's or bush's leaves. Trunks, rocks, walls and fences stop him by themselves (`solid` in the kit); bushes and ferns do not.
 - **Areas** are drawn by hand in one of three ways: `band:[from,to,left,right]` along the road, `spot:[along,beside,radius]`, or `ring:[[x,z],...]` in metres of the plan. `grass` (how thick, high, dry, how many flowers; the later line lies over the earlier), `ground` (another cover from `kinds.js`), `paving` (how whole the slabs are, from metre to metre). The slabs lie in the road's own direction, with a row of carved border stones along both edges (`slabs()` in `dress/plan.js`, `SLABS` and the carvings in `gpu/wild/ground.js`); only the first of `STRETCHES` has them so far.
 - **`raised`**: a walk of stone that leaves the road level while the land falls away under it, with a round carved floor at its end: the Watchers' Walk. It is part of the land (`js/wild/soil.js`: `raise`, `deck`), nobody steps over its edge, and it needs no bake. The grey page does not have it, nor does `design/world/world.json` yet.
+- **`shore`**, **`stairs`**: a beach shaped by hand along a line of the sea (flat sand, shallows he can wade), and the ground under the temple's stair so that he walks up it (`js/wild/soil.js`: `beach`, `stair`). After a changed shore line run `coast.mjs`.
 - **`far`**: like `things`, for what is seen over the water from a long way off: the wood on the island's near shore. Take it out when the Lost Shore itself is set in.
 - **`spread`** is the only rule that sets plants by itself: ferns and low bushes, `every` so many metres inside such an area, a `share` of them, never on a way, never inside `not`. Nothing large goes in there.
 - **Another stretch**: copy the file, give it its own `id`, `way` (a name in `grey.json`) and `long`, and put it into `STRETCHES` in `dress/plan.js`.
@@ -58,6 +65,8 @@ Six materials (turf, earth, sand, rock, floor of a wood, shingle: `tools/vista/w
 | a new plan | `node tools/vista/world/grey.mjs`, then `coast.mjs` (waves follow its line), then `place.mjs` | `grey.*`, `coast.bin`, `places/*.bin` | |
 | a changed hand-built place | `place.mjs` | `places/<id>.bin` | 15 s |
 | a changed model, `file`, `base` or `cut` in the kit | `kit.mjs` | `kit.json`, `kit.bin` | 4 s |
+| a changed build sheet | `sheet.mjs` | `js/wild/dress/sheet.js` | 1 s |
+| a changed `shore` line | `coast.mjs` | `coast.bin` | 2 s |
 | a changed dressing list | nothing | | |
 
 `place.mjs` opens the page unseen (`?bake`), so it needs Playwright and http-server: `NODE_PATH` the `node_modules` they are in, `HERO_MODULES` the folder above it. `kit.mjs` needs `HERO_MODULES` only.

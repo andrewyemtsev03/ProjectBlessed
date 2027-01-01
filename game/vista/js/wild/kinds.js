@@ -7,7 +7,7 @@ export const GROUNDS=['turf','earth','sand','rock','floor','shingle'];
 export const STRAW=[.170,.128,.056],SNOW=[.66,.70,.75];
 /* turf, earth, sand, rock, floor of a wood, dry, snow */
 export const LANDS={heath:[.62,.18,0,.20,0,.50,0],steppe:[.80,.20,0,0,0,.90,0],plain:[.85,.15,0,0,0,1,0],larch:[.50,.05,0,.15,.30,.55,0],rock:[.12,.10,0,.78,0,.50,0],snow:[0,0,0,.30,0,0,1],wheat:[.85,.15,0,0,0,1,0],canyon:[0,.35,.30,.35,0,.9,0],desert:[0,.05,.95,0,0,1,0],farm:[.90,.10,0,0,0,.16,0],marsh:[.62,.10,0,0,.28,.20,0],kettle:[.72,.05,0,.08,.15,.05,0],jungle:[.30,.04,0,0,.66,0,0],rain:[.35,.15,0,.50,0,.30,0]};
-export const COVERS={wood:[.16,.04,0,0,.80,.05,0],orchard:[.85,.15,0,0,0,.15,0],city:[.10,.40,0,.50,0,.5,0],clearing:[.92,.08,0,0,0,.05,0],moss:[.70,.03,0,0,.30,0,0],mangrove:[0,.20,.35,0,.45,0,0],reeds:[.60,.40,0,0,0,.6,0],sunflowers:[.5,.5,0,0,0,.4,0],burnt:[.15,.60,0,0,.25,.9,0],poppies:[.8,.2,0,0,0,.45,0],snowwood:[0,0,0,0,.45,0,.75],palms:[.35,0,.65,0,0,.35,0],ice:[0,0,0,.15,0,0,1],chalk:[.15,0,.35,.50,0,.7,0]};
+export const COVERS={dune:[.54,.16,.14,0,.16,.34,0],sand:[0,0,1,0,0,0,0],wood:[.16,.04,0,0,.80,.05,0],orchard:[.85,.15,0,0,0,.15,0],city:[.10,.40,0,.50,0,.5,0],clearing:[.92,.08,0,0,0,.05,0],moss:[.70,.03,0,0,.30,0,0],mangrove:[0,.20,.35,0,.45,0,0],reeds:[.60,.40,0,0,0,.6,0],sunflowers:[.5,.5,0,0,0,.4,0],burnt:[.15,.60,0,0,.25,.9,0],poppies:[.8,.2,0,0,0,.45,0],snowwood:[0,0,0,0,.45,0,.75],palms:[.35,0,.65,0,0,.35,0],ice:[0,0,0,.15,0,0,1],chalk:[.15,0,.35,.50,0,.7,0]};
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 // the two pictures the lands are painted into (worker.js), read at one spot
 export class Kinds{
