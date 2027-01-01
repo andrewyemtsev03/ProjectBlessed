@@ -74,15 +74,5 @@
  "far_call_04.mp3": ["scorpion/growl2"],
  "far_call_05.mp3": ["crow_07"],
  "far_call_06.mp3": ["scorpion/leaves0"],
- "far_call_07.mp3": ["court/vulture_grunt_08"],
- "cave_drip_01.mp3": ["choir/drip_stone_01"],
- "cave_drip_02.mp3": ["choir/drip_stone_03"],
- "cave_drip_03.mp3": ["choir/drip_stone_05"],
- "cave_drip_04.mp3": ["choir/drip_stone_07"],
- "cave_drip_05.mp3": ["choir/drip_stone_09"],
- "cave_drip_06.mp3": ["choir/drip_water_01"],
- "cave_drip_07.mp3": ["choir/drip_water_03"],
- "cave_drip_08.mp3": ["choir/drip_water_09"],
- "cave_drip_09.mp3": ["choir/drip_water_14"],
- "cave_drip_10.mp3": ["choir/drip_water_17"]
+ "far_call_07.mp3": ["court/vulture_grunt_08"]
 }

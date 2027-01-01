@@ -6,6 +6,7 @@ export const elements={
  burn:{last:4,every:.5,steps:[2,1],fade:2.4,flare:.18}
 };
 
+/* before the recordings, and while they are held back (unheard.js) */
 // A felted rush with a few short ice fractures. No oscillator or pitched tail.
 // Local noise generator so the sound never consumes the fight's random numbers.
 export function brittle(rate,fire=false){
@@ -18,11 +19,16 @@ export function brittle(rate,fire=false){
  }
  return a
 }
+// An ember on him spits, the ice on him cracks: recordings (snd/fight/serpent/tick_*.wav, made by tools/vista/sound/real/real.py), as loud as the noise they took the place of. They go round in order, so the sound never consumes the fight's random numbers.
+const turns={tick_fire:0,tick_ice:0};
 function crack(m,fire=false,breaks=false){
  const v=m.voice,c=v.c;if(!v.main||c?.state!=='running')return;
- const key=fire?'crackle':'frost';
- if(!v[key]){const a=brittle(c.sampleRate,fire);v[key]=c.createBuffer(1,a.length,c.sampleRate);v[key].copyToChannel(a,0)}
- const q=c.createBufferSource(),g=c.createGain();q.buffer=v[key];q.playbackRate.value=fire?.91+.06*(m.beat%4):breaks?1.12:.76;g.gain.value=fire?.34:breaks?.50:.78;q.connect(g);g.connect(v.main);q.onended=()=>{q.disconnect();g.disconnect()};q.start()
+ if(!v.sets.tick_fire){
+  const key=fire?'crackle':'frost';
+  if(!v[key]){const a=brittle(c.sampleRate,fire);v[key]=c.createBuffer(1,a.length,c.sampleRate);v[key].copyToChannel(a,0)}
+  const q=c.createBufferSource(),g=c.createGain();q.buffer=v[key];q.playbackRate.value=fire?.91+.06*(m.beat%4):breaks?1.12:.76;g.gain.value=fire?.34:breaks?.50:.78;q.connect(g);g.connect(v.main);q.onended=()=>{q.disconnect();g.disconnect()};q.start();return}
+ const n=fire?'tick_fire':'tick_ice',L=v.sets[n],b=L&&v.buf[L[turns[n]++%L.length]];if(!b)return;
+ const q=c.createBufferSource(),g=c.createGain();q.buffer=b;q.playbackRate.value=fire?.94+.05*(m.beat%4):breaks?1.18:.96;g.gain.value=!fire&&breaks?.64:1;q.connect(g);g.connect(v.main);q.onended=()=>{q.disconnect();g.disconnect()};q.start()
 }
 function burnTick(m){
  const b=elements.burn,F=m.F,hp=F.hp;
