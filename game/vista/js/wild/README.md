@@ -14,7 +14,7 @@
 | ground | 160 m squares on a 2.5 m net, rougher and larger with the distance, to the edge of the plan | `squares.js`, `worker.js` |
 | sun's shadows | fine 54 x 48 m in steps of 4 m, wide 224 m in steps of 16 m | `gpu/wild/sun.js` |
 | light that comes back from the ground | 43 x 14 x 43 m, a point every 1.2 m, in steps of 4.8 m; beyond it sky and the mean colour of the ground | `gpu/wild/probes.js` |
-| what stands on it | squares of 160 m: in at 300 m, out at 360 m (those with something in `far`: 470 and 530); each model in four lengths of its list of triangles | `gpu/wild/dress.js`, `dresser.js`, `dress/` |
+| what stands on it | squares of 160 m: in at 300 m, out at 360 m (those with something in `far`: 470 and 530); each model in four lengths of its list of triangles. A model's file is fetched when the first square that has it comes, the nearest first, one being made at a time; before the first picture only what stands within 60 m of him (`AT_ONCE`). So a new model costs the start nothing unless it stands where he begins | `gpu/wild/dress.js`, `dresser.js`, `dress/` |
 | leaves | drawn from 655,360 places on the card, thinned with the distance from 95 m, none beyond 560 m | `gpu/wild/leaves.js` |
 | grass | tufts set by the card round him (30 m at High), where the stretch's `grass` says | `gpu/wild/grass.js` |
 | water | waves and foam in 288 m, its surface in 2.3 km, the sea (height 0) everywhere | `gpu/wild/sea.js` |
