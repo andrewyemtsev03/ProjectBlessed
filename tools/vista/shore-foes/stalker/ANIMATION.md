@@ -78,14 +78,15 @@ Looks only: no number of the rules, no wind-up and no moment of a hit changed; t
 7. **Out of the ice as if nothing had been**: it shakes and shivers (`thaws`).
 8. **Same stance, same wait.** Six stances, five ways to lie in the sun, a carriage of its own for each (`STANCES`, `LIES`, `own`).
 9. Lying on its flank its legs went through it; each is laid its own way now.
-10. Water ran off it only when it was all out: now also from belly, jaws and tail when it is half risen.
+10. Lying still it trembled by 4 mm from one picture to the next (the ground let go and caught it again); now eased, under 1 mm (`still.mjs`).
+11. Water ran off it only when it was all out: now also from belly, jaws and tail when it is half risen.
 
 Measured after it: feet slide at most 14 mm a stance (28 mm turning on the spot), no joint changes its speed by more than 19.7 m/s in a picture. Through itself: die 23, 24, 18 %, die_water 26, 19, 13 %, get_up 22 %, toppled 5 %, bask 11 %, shoved none.
-COST
+Cost. In Node, turn by turn against the old pose, five bodies: 0.09 to 0.11 ms a picture less; `clears` adds 0.01. In the game (`price.mjs`, Medium, rules and bodies, what the stalkers add to an empty place; card at 0 to 7 % before each): five +0.87 and +0.86 ms before, +0.83 now; ten +1.85 and +1.88 before, +1.62 now. Two further runs of now, made while the computer was busier (the empty place itself took 1.13 and 1.37 ms), gave +1.00 and +1.36 for five.
 
-The sea: `own.sea.level(x,z)` is used for the rocking as soon as the place has it; without it the swell is made up. Tint, collar and wake read the joints, so their names and the group's name `stalker` have to stay.
+The sea: `own.sea.level(x,z)`, the water's height with its waves, is used as soon as the place has it (`Herd.rides`): whoever floats, living or dead, takes the mean of three points along itself, breast and hips each for itself, slowly. Without it the dead afloat rock by a made-up swell. Tint, collar and wake read the joints, so their names and the group's name `stalker` have to stay.
 
-New here: `over.mjs a.json ..` (heads in neighbours, from watch.mjs --data), `heights.mjs`, `all.mjs` (weapon cases), `price.mjs` (the pack's cost in the game, needs a quiet card), `cost2.mjs <old stalker-pose.js>` and `cost3.mjs` (cost in Node); `through.mjs` takes `clip:form:x,z,k`.
+New here: `still.mjs` (does what lies still tremble), `over.mjs a.json ..` (heads in neighbours, from watch.mjs --data), `heights.mjs`, `all.mjs` (weapon cases), `price.mjs` (the pack's cost in the game, needs a quiet card), `cost2.mjs <old stalker-pose.js>` and `cost3.mjs` (cost in Node); `through.mjs` takes `clip:form:x,z,k`.
 
 ## Left to others
 - **The real sea.** All the kind asks a place for is above. `own.water` and the foam rings are the stand-in's.
