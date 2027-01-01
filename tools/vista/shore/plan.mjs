@@ -17,8 +17,8 @@ export const WAYS={
  passage:[[-19,-32.4,2],[-15.4,-29.4,1.5],[-12.9,-24.6,1.4],[-11.9,-18.6,1.35],[-11.9,-12.6,1.6],[-12.6,-8,2.6]],
  gorge:[[30.4,-10,5.6],[30.2,-17,4.7],[29,-24,4.4],[29.8,-30,4.8],[31.4,-35,6.2],[32.2,-38.8,4.9]],
  climb:[[35.4,-32.6,1.9],[38.6,-29.8,1.5],[41,-25.8,1.5],[45,-21.8,2.2]],
- nests:[[54,-9,11.5],[54.5,-15.6,14.2]],
- behind_nests:[[59,-28.6,2.3],[56.4,-31.4,2]],
+ nests:[[54,-9,11.5],[54.6,-16,14.8],/* the small ones lie in bays of the wood, each strung to the middle */[41.4,-18.6,3.0],[50,-20,5],[46.3,-25.5,3.4],[54,-20,5],[63.5,-26,3.2],[60,-18,5],[67.0,-19.4,3.0]],
+ behind_nests:[[56.2,-27.6,3.4],[55.3,-30.5,4.3]],
  headland:[[70.5,-5,4.4],[78,-7.5,7.4]],
  /* from the bay through its mouth into the hall, and to the sill of the passage at its back (GATEWAY) */cave:[[94.7,5,2.8],[96.6,.9,2.5],[98.1,-3.9,5.0],[94.2,-7.9,3.5],[98,-6.3,4.6],[101.3,-5.6,2.0],[100.18,-8.26,2.0]],
  bar:[[37.6,12,3.6],[41.4,16.6,3],[45.2,20,3.2],[49.6,21.7,4.6]],
@@ -68,11 +68,11 @@ export const DUNES=[
  // from the ribs to the lair's mouth and the temple
  [-53.2,6.0,2.6,.20,2.7,.9,25],[-36.7,-5.3,4.0,.42,3.8,.8,17],[-34.0,6.0,2.8,.24,2.9,1.0,27],[-29.8,-3.2,3.4,.30,3.3,1.2,21],[-14.4,-4.6,2.8,.24,2.7,.9,28],[-12.6,3.2,2.4,.15,2.6,.8,12],
  // beyond the temple, both banks of the river, the foot of the nests
- [16.8,-3.2,3.4,.32,3.3,1.1,16],[23.4,-7.0,3.0,.31,3.1,.7,25],[41.2,-7.2,4.4,.42,3.7,1.3,20],[45.4,.2,3.0,.25,3.0,.8,29],[60.0,-1.6,3.2,.29,3.2,1.0,14],[63.6,4.0,2.4,.18,2.6,.8,26]];
+ [16.8,-3.2,3.4,.32,3.3,1.1,16],[23.4,-7.0,3.0,.31,3.1,.7,25],[42.2,4.0,2.4,.20,2.6,.7,29],[60.0,-1.6,3.2,.29,3.2,1.0,14],[63.6,4.0,2.4,.18,2.6,.8,26]];
 /* HEAPS: how the sand lies against what stands in the wind's way. drifts.mjs makes the shape of each heap from the outline of the thing itself; here only how much of it there is, for a kind or for one thing by its name. front, back: what share of the thing's height it climbs on the side of the wind, and behind it     cap: what stands higher counts as so high, metres     rise: how steep it is before it, degrees     reach: how far it goes on behind it, in times its height there     lip: 0 it runs out flat, 1 it ends in an edge down which the sand slides, as a dune does     wild: 1 here much of it and there little, 0 the same all along     even: gaps up to about twice as wide are none for the wind, metres     from: how many metres from the sea it begins */
 export const HEAPS={
  rock:{front:.62,back:.80,cap:.55,reach:7,wild:.4},ribs:{front:.62,back:.62,cap:.42,reach:4.4,lip:1,even:.35,wild:.7},skull:{front:.45,back:.70,cap:.50,reach:5,lip:.5,even:.15,wild:.6},wrack:{front:.90,back:.80,cap:.42,reach:3.6,lip:1},fish:{front:.5,back:.6,cap:.40,reach:3},shelf:{front:.40,back:.50,cap:.55,rise:22,reach:2.6,lip:1},
- giant:{front:.5,back:.5,cap:.90,reach:2.4,lip:1},kill:{front:.55,back:.60,cap:.42,reach:3.4,lip:.8,even:.2,wild:.6},scored:{front:.30,back:.45,cap:.60,reach:2.8},bones:{front:.60,back:.62,cap:.34,reach:3.6,lip:.5,wild:.6},nest:{front:.6,back:.7,cap:.55,reach:3,lip:.7},spur:{front:.35,back:.5,cap:.90,reach:3},cliff:{front:.30,back:.4,cap:.90,reach:2.5},arch:{front:.30,back:.4,cap:.90,reach:2.5}};
+ giant:{front:.5,back:.5,cap:.90,reach:2.4,lip:1},kill:{front:.55,back:.60,cap:.42,reach:3.4,lip:.8,even:.2,wild:.6},scored:{front:.30,back:.45,cap:.60,reach:2.8},bones:{front:.60,back:.62,cap:.34,reach:3.6,lip:.5,wild:.6},mother:{front:.50,back:.55,cap:.34,reach:3.2,lip:.5,even:.2,wild:.6},spur:{front:.35,back:.5,cap:.90,reach:3},cliff:{front:.30,back:.4,cap:.90,reach:2.5},arch:{front:.30,back:.4,cap:.90,reach:2.5}};
 /* THE TWO GROUNDS OF THE SURF STALKERS, at the mouth of the river and before the cave. Where the sea ends there: a strip the waves keep wet, then shallows one can fight in, no deeper than forty centimetres; and where they end, a trough. In there the stalkers lie and swim, out of it nobody can wade.
    x: from the first to the second and from the last back to the third the shallows are eased into the common beach     shallows: metres out from the sea's edge     trough: its middle line, half its width, how deep     */
 export const MOUTHS=[
@@ -108,20 +108,20 @@ export const PACK=[
  {id:'cave_mouth',position:[94.2,10.4],radius:5.2,kind:'stalker',size:5,area:'cave',note:'in the bay before the sea cave'}];
 export const LONE=[
  {id:'surf',position:[-21.7,2.4],face:[-.35,.94],radius:12,kind:'clubtail',area:'beach',note:'grazes along the jungle or drinks at the surf; seen from the temple'},
- {id:'nests',position:[54.5,-14],face:[-.3,.95],radius:12,kind:'clubtail',/* beside its clutch it warns from farther off than elsewhere (js/roam-lone.js) */warns:{at:9},area:'nests',note:'beside its clutch, the mound right behind it'},
+ {id:'nests',position:[54.5,-14],face:[-.3,.95],radius:12,kind:'clubtail',/* beside its clutch it warns from farther off than elsewhere (js/roam-lone.js) */warns:{at:9},area:'nests',note:'before its clutch, the great nest right behind it, in which the first egg has opened'},
  {id:'lair',position:[-29,-33],face:[.05,1],radius:12,kind:'tyrant',area:'lair',note:'its bed. The great tracks are its own'}];
 export const CHEST=[
  {id:'sandbar',position:[49.6,21.8],face:[-.9,-.3],area:'river',hidden:'on the sandbar, reached through the shallows of the river mouth, past the trough of the stalkers'},
  {id:'plinth',position:[8.1,-8.6],face:[.9,.3],area:'temple',hidden:'behind the plinth of the horned statue, in the gap to the jungle; one gets in from its east end'},
  {id:'glade',position:[-68.2,-36.3],face:[.62,.78],area:'pocket',hidden:'at the back of the fern glade, between the fallen trunk and the pool'},
  {id:'cave',position:[95.2,-8.9],face:[.42,.91],area:'cave',hidden:'in the sea cave, to one side of the gateway, under the overhang where the dripstone hangs; from the beach one does not see it'},
- {id:'nests',position:[56.2,-31.8],face:[.55,.83],area:'nests',hidden:'behind the nests, where the bank folds in'},
+ {id:'nests',position:[55.06,-31.15],face:[-.34,.94],area:'nests',hidden:'in the arms of the old mother, whose bones lie round her last nest in a bay of the wood: one gets there only across the whole of the nesting ground, past the one who stands guard'},
  {id:'fallen_tree',position:[-28.5,-48.9],face:[1,.12],area:'lair',hidden:'under the fallen giant, behind the bed of the Tyrant; one gets in round its crown'}];
 
 /* THE TYRANT'S BED: a hollow it has dug for itself and lies in, half as wide and half as long, how deep, how high the sand is pushed up round it; low before it, where it steps in
    SCRAPES: where it has raked the sand with three claws, beside the bed and where it turns: x, z, which way it raked (degrees; 0 the sea, 90 east), how long next to the longest, how fresh */
 export const BED={at:[-29,-33],half:[3.5,4.3],turn:8,deep:.27,rim:.27};
-export const SCRAPES=[[-34.9,-29.6,-58,1,1],[-35.9,-31.5,-74,.86,.8],[-24.2,-39.0,152,1,.95],[-23.0,-29.4,64,.92,.7],[-33.6,-39.6,-143,.9,.6]];
+export const SCRAPES=[[-34.9,-29.6,-58,1,1],[-35.9,-31.5,-74,.86,.8],[-24.2,-39.0,152,1,.95],[-23.0,-29.4,64,.92,.7],[-33.6,-39.6,-143,.9,.6],/* and where the mothers have dug the sand for the great nest */[54.1,-18.7,131,.62,.9],[60.4,-17.7,-141,.66,.8],[61.9,-21.9,-84,.58,.55]];
 
 // what the runners feed on: x, z, which way it lies (from tail to head), length, width, height. Eight metres round the ribs the sand stays clear
 export const CARCASS=[{id:'great_ribs',pack:'long_beach',at:[-45.8,0],face:[.95,.3],size:[9,3.2,2.9],clear:8},{id:'dead_fish',pack:'cove_end',at:[-70.6,8.3],face:[-.8,.45],size:[3.6,1.1,.9],clear:0}];
@@ -131,21 +131,30 @@ export const STOPS=[{id:'west_rock',what:'rock',at:[-42.15,-33.2],round:1.35,hig
 export const PERCH=[
  {id:'spur_west',area:'headland',at:[72.6,-11.4],over:1.5,face:[-.5,.86]},{id:'spur_north',area:'headland',at:[79.4,-14.2],over:2.2,face:[-.2,1]},{id:'spur_east',area:'headland',at:[85,-8.8],over:1.7,face:[-.5,.86],on:'rook',says:'the lowest nest on the stack'},{id:'spur_south',area:'headland',at:[84.6,-1.3],over:1.4,face:[-.3,1],says:'the high corner of a heaved-up slab'}];
 
-// great nests: x, z, half the width of the ring, eggs (things.mjs sets each of them). The first is the clutch of the Club-tail; the others lie in a wreath behind it, twelve metres and more from where it stands: three full, one out of which they have crept, one from another summer
-export const NESTS=[[57.4,-19.6,2.2,7],[41.05,-18.5,1.45,5],[46.3,-25.6,1.55,5],[54.4,-27.95,1.6,6],[63.15,-24.85,1.5,0],[68.25,-16.4,1.4,0]];
+/* THE MOTHERS' GROUND. Summer after summer the Club-tails come up from the sea to this place. They scrape the sand together and heap rotting fern on it, whose warmth hatches the eggs.
+   NESTS: x, z, half the width of the ring, eggs (things.mjs sets each of them). The first is the great one, before which the last of the mothers stands guard: today the first egg in it has opened. The others lie in a wreath round it, twelve metres and more from where she stands: in the west one that has been robbed, two full ones, and in the north-east one out of which they have crept
+   BLOWS: where her club has come down: x, z, half the width of the dent, how deep, how fresh. The thief lies in it with what it had taken
+   TRODDEN: the ways they tread, and the yard before the great nest: rounds of x, z, half the width, how much, strung together. There the sand is darker, without ripples and full of old steps
+   HERD: steps one can still make out: along x, z (and how fresh there), how far to each side of it the feet go, how long a step is    LOOT: those of the thief, from the nest it robbed to where it was struck */
+export const NESTS=[[57.4,-21.6,2.85,7],[40.65,-18.6,1.9,2],[45.9,-25.9,1.85,5],[63.9,-26.5,1.9,0],[67.85,-19.7,1.75,4]];
+/* what is left of the last nest of the old mother, between her bones: leaves and dark earth; no ring, nothing that stands in the way */export const OLD=[55.25,-31.1,1.3];
+export const BLOWS=[[44.2,-4.7,2.45,.28,.29]];
+export const TRODDEN=[[[55.0,-12.6,5.4,.85],[56.2,-17.0,6.3,1],[57.4,-21.6,6.3,1]],[[49.4,5.4,1.2,.40],[50.6,1,1.5,.65],[52.2,-4,1.9,.85],[54.0,-9.4,3,.95]],[[52.0,-14.6,2.2,.85],[46.6,-16.9,1.5,.70],[42.8,-17.9,2.4,.75]],[[53.6,-19.6,2.2,.9],[49.6,-23.4,1.5,.75],[47.0,-25.1,2.5,.75]],[[50.6,-21.8,1.4,.7],[46.6,-21.4,1.1,.5],[44.0,-22.6,1.0,.35]],[[60.8,-19.2,2.0,.85],[62.8,-23,1.5,.7],[63.5,-25.6,2.3,.65]],[[60.6,-16.8,1.8,.8],[64.4,-18.5,1.4,.65],[66.6,-19.4,2.2,.65]],[[53.7,-22.6,1.5,.75],[53.9,-26.4,1.3,.5],[54.7,-29.2,1.6,.35]]];
+export const HERD=[{wide:.66,step:1.34,way:[[49.0,7.2,.25],[50.2,2.4,.5],[51.9,-3.2,.8],[53.9,-9.4,1]]},{wide:.66,step:1.3,from:.5,way:[[52.6,-18.6,.95],[50.6,-22.0,.75],[48.2,-24.2,.6]]},{wide:.62,step:1.28,first:-1,way:[[50.6,-14.7,.8],[46.8,-16.7,.65],[44.0,-17.6,.5]]},{wide:.64,step:1.3,way:[[59.9,-15.4,.9],[62.4,-17.5,.7],[64.9,-18.7,.55]]},{wide:.62,step:1.3,first:-1,way:[[61.4,-19.2,.8],[62.6,-22.0,.6],[62.9,-23.9,.45]]},{wide:.64,step:1.36,way:[[53.3,-23.4,.5],[54.2,-27.4,.2]]}];
+export const LOOT={step:1.15,way:[[42.3,-16.0,.7],[42.8,-11.8,.85],[43.6,-7.9,1]]};
 // the fallen giant at the back of the lair: from its roots to its crown, how thick
 export const TREE={from:[-38.9,-44.65],to:[-24.2,-47.05],thick:1.5};
 // tide pools in the rock of the headland: x, z, half the width, how deep, height of the water; and the name of the sculpt in whose hollow it lies (things.mjs), then lay.mjs fills that up to its height
 export const POOLS=[[76.4,7.62,3.4,.35,.66,'tide_rock'],[79.12,10.0,1.4,.35,.66,'tide_rock'],[81.05,8.35,1.2,.07,.66,'tide_rock'],[83.95,6.9,1.1,.25,.72,'tide_shelf'],[85.8,14.2,1.1,.25,.50,'surf_shelf'],/* and two in the sill of the flooded stair */[-104.36,8.22,2.2,.25,.44,'tide_sill'],[-101.57,9.08,1.0,.25,.44,'tide_sill']];
 
 export const AREAS=[
- {id:'cove',name:'Arrival cove',at:[-84,-4.6],text:'the hero wakes here'},
+ {id:'cove',name:'Arrival cove',at:[-84,-4.6],text:'he comes up the flooded stair'},
  {id:'beach',name:'The long beach',at:[-58.6,-13.2],text:'open sand'},
- {id:'pocket',name:'Fern glade',at:[-64.6,-42.4],text:'dead end under the trees'},
+ {id:'pocket',name:'Fern glade',at:[-64.6,-42.4],text:'a stream falls into its pool'},
  {id:'lair',name:'The lair',at:[-28.4,-54.4],text:'the great tracks lead here'},
  {id:'temple',name:'Temple forecourt',at:[-1,-23],text:'gate stays shut for now'},
  {id:'river',name:'River mouth',at:[31.5,-46.5],text:'clear shallow water'},
- {id:'nests',name:'Nesting ground',at:[55,-39.4],text:'sand mounds, eggs'},
+ {id:'nests',name:'Nesting ground',at:[55,-39.4],text:'five nests, and bones'},
  {id:'headland',name:'Rocky headland',at:[78,-22],text:'flat top, tide pools'},
  {id:'cave',name:'Sea cave',at:[98,-17.4],text:'open to the bay'}];
 
