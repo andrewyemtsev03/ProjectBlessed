@@ -29,6 +29,7 @@ The stone, sand, canyon and props of the Broken Wheels' fight place (`assets/cou
 
 ## The Lost Shore
 The beach, its temple, statue and jungle (`assets/shore/`): made by the studio, the sculpted pieces with Tripo from pictures painted with ChatGPT, with Poly Haven textures (CC0). Sources and licences are in `assets/shore/CREDITS.md`.
+The bridge town, its lift, houses and gorge (`assets/town/`): made by the studio, the sculpted pieces with Tripo and the surfaces from pictures painted with ChatGPT. How: `tools/vista/town/README.md`.
 
 ## Hero
 The owner's hero from the painted game (`js/hero.js`, `js/cape.js`, `assets/hero/`). Sources and licences are in `assets/hero/CREDITS.md`.

@@ -21,6 +21,10 @@ export const VIEWS={
  lady:{rest:{pitch:28,dist:16,fov:50,max:23,turn:[3.2,34],keep:[5,10,3]},fight:{pitch:38,dist:14.8,fov:42,max:26,over:9,turn:[3.2,34],keep:[5,9,3.5]}},
  /* the old view of the sun arena: the stone hand against the low sun, the dunes behind. While he fights near and steep: jaws, legs and dust stand round him */
  scorpion:{rest:{pitch:22,dist:15,fov:56,max:22},fight:{pitch:44,dist:13.4,fov:43,max:24,over:9}},
+ /* the same arena at peace, and a pack that runs across all of it: steep enough to read the strips on the ground, far enough back to see who stands at the end of them */
+ hogs:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:14.6,fov:43,max:28}},
+ haulers:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:15.5,fov:43,max:29}},
+ barnhogs:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:14.6,fov:43,max:28}},
  /* the old view of this field: the burning ring lying wide in the dark, the red moon over it. She wakes against the sky. In the fight near and steep: her body lies two metres high all round him, and he has to be seen over it; going back a little for both heads is hers (gpu/foes/serpent-fx.js) */
  serpent:{rest:{pitch:21,dist:14.5,fov:56,max:22},wake:{pitch:31,dist:13,fov:50,max:22},fight:{pitch:46,dist:14,fov:41,max:22}},
  /* the three kilns stand over him like a wall. As soon as the gate wakes the eye rises, for the floor is his weapon */
@@ -28,9 +32,11 @@ export const VIEWS={
  /* a round room whose wall is the sight: low enough to see it lit from foot to arch, and it goes round with him */
  hand:{rest:{pitch:30,dist:15.5,fov:46,max:21,turn:[4.6,40],keep:[5.5,6.5,4]},fight:{pitch:38,dist:15,fov:41,max:22,turn:[4.6,40],keep:[5.5,6.5,4]}},
  /* the clock and the ropes: all of it, from the boards to the hands of the clock. At the arch, where he comes in, the eye turns so far and stands so near that it stays inside the south wall and before its braces: that one opens as soon as the eye is beyond it (z 10.5, place-ringers.js NEAR), and past its end there is nothing */
- /* the open country: low enough that the land lies before him to the horizon and sky stands over it. First proposal. lift: how high over his feet it looks (js/wild/place.js; no other place says it), so that he stands in the lower half and the way he goes is seen over his head */
- wild:{rest:{pitch:16.5,dist:11.6,fov:54,max:24,lift:1.75},fight:{pitch:36,dist:13.6,fov:45,max:26}},
- bellwraith:{rest:{pitch:36,dist:12,fov:52,max:20,turn:[5,42],keep:[6,2.5,6],near:[3,.03]},fight:{pitch:40,dist:13,fov:46,max:22,turn:[5,42],keep:[6,2.5,6],near:[3,.03]}}};
+ /* the open country: the game's own camera (VIEW in camera.js), at rest and in a fight. No horizon, no sky. max: under the crowns of the old trees. low: only to look at the land while building, key L of world.html (js/wild/eye.js) */
+ wild:{rest:{pitch:50,dist:17.3,fov:36,max:24,lift:.95},fight:{pitch:50,dist:17.3,fov:36,max:24},low:{pitch:16.5,dist:11.6,fov:54,max:24}},
+ bellwraith:{rest:{pitch:36,dist:12,fov:52,max:20,turn:[5,42],keep:[6,2.5,6],near:[3,.03]},fight:{pitch:40,dist:13,fov:46,max:22,turn:[5,42],keep:[6,2.5,6],near:[3,.03]}},
+ /* the town: one view for all of it, steep enough to look down past the parapets into the gorge. It never turns; how far it looks ahead says place-town.js (lean) */
+ town:{rest:{pitch:50,dist:22,fov:36,max:30},fight:{pitch:50,dist:22,fov:36,max:30}}};
 import * as THREE from 'three';
 /* THE LOST SHORE, where he roams. What goes on comes first: chest, a great one that fights him (by its name in roam-places.js), hunt (a pack is after him); else the spot he is at (at: x, z; r: metres from there; the first that holds him), else the open beach. To tune a spot change its four numbers; headland, nests and cave are only a first guess */
 export const SHORE={

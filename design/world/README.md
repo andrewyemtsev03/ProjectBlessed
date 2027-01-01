@@ -70,7 +70,7 @@ The owner, 2 Jan 2027: "I also definitely want the snowy area experience to be l
 |---|---|---|
 | North and east | a mountain wall, the East Arm and its spur | The Whistling Notch, 1468 m; under it the Miners' Stair |
 | East and south-east | the Blackthorn, then the cliff down to the Red Bay | The Mill Track through the Thorn Gate, 1115 m |
-| South-east and south-west | the Meltwater and its delta | The Delta Walk over the Flat Ferry, 2321 m |
+| South-east and south-west | the Meltwater and its delta | The Delta Walk over the Flat Ferry, 2315 m |
 | South-west and west | the Seam, a river cold on one side and steaming on the other | The Steam Stair, 1172 m |
 | West and north | a mountain wall, the Larch Ridge and the Long Spine | The Cliff Road round the end of the mountains, 1645 m |
 
@@ -145,10 +145,10 @@ Fourteen, each with a mouth, rooms and an end. No journey needs one, except the 
 
 ![The town](pictures/town-plan.jpg)
 
-Picked by the owner, 2 Jan 2027: **a bridge of five arms over a round gorge** (`design/approved/town-five-armed-bridge.png`). 200 m from rim to rim. On the map: the tab "Town", or zoom in. Side cut: `pictures/town-section.jpg`.
+Picked by the owner, 2 Jan 2027: **a bridge of five arms over a round gorge** (`design/approved/town-five-armed-bridge.png`). 200 m from gate to gate. **Even, like the picture** (the owner: "it should look more like this so it is all even"): five arms 72 degrees apart (222, 294, 6, 78, 150), all 12 m clear and equally long, the same houses along both edges, a round gorge. On the map: the tab "Town", or zoom in. Side cut: `pictures/town-section.jpg`.
 
 - **One view.** The game's steep isometric camera looks south-west, always. Everything is laid out for it: one arm runs straight up the picture, two go up to the sides, two down to the sides.
-- **Houses.** On the far side of an arm they stand. On the camera's side they hang over the drop: roofs at most 2.6 m over the paving, and at least three openings in each row. Shore Arm runs exactly with the view, so there both sides may stand.
+- **Houses.** On the far side of an arm they stand. On the camera's side they hang over the drop: roofs 2.2 m over the paving, and at least three openings in each row. Shore Arm runs exactly with the view, so there both sides may stand.
 - **In the middle the lift** (approved: `design/approved/town-lift-in-play.png`), 14 m across, on a square of 46 m. Five spokes with five locks point down the five arms. The winding wheel hangs above the camera. Every life starts beside it. With five keys it goes down through the middle pier into the underground.
 - **Each arm shows its land before its gate:** what lies on the floor, what the houses do, the light (`floor`, `stands`, `light`).
 - **Built first:** the square and Shore Arm (`pictures/town-first-walk.jpg`).
@@ -161,7 +161,7 @@ Picked by the owner, 2 Jan 2027: **a bridge of five arms over a round gorge** (`
 - To move a gate, change its `bearing` in `world.json` first, then the gate and its arm here. The gorge and the river are in `world.json` (`lakes`, `rivers`); its exact rim is here (`gorge.rim`).
 - Then run the check.
 
-**The check says so when:** a gate stands beside its place, its road or the rim; an arm is narrower than 10 m or steeper than 10 in a hundred; things stand in each other or in the way; something is so high that it hides him from the camera; the camera's side has too few openings; he cannot get from the start to a gate or a place; fewer than 3 m of a spoke and band, or not every lock, are seen from the start; the gorge, its water or the river differ from `world.json`.
+**The check says so when:** a gate stands beside its place, its road or the rim; the town is not even (angles, widths, footprints, the round of the gorge); an arm is narrower than 12 m or steeper than 10 in a hundred; things stand in each other or in the way; something is so high that it hides him from the camera; the camera's side has too few openings; he cannot get from the start to a gate or a place; fewer than 3 m of a spoke and band, or not every lock, are seen from the start; the gorge, its water or the river differ from `world.json`.
 
 ### Keys stay for ever
 
@@ -185,9 +185,11 @@ Running there takes 11 to 19 minutes, without a fight; the First Green is neares
 
 From the continent itself: the Thornheath with the whole north-western cape, two thirds of the Pale Reach, the Bare Shoulders, the far snow west of the fjord, and the strip south of the town as a land of its own. What was left of them has a job: the moor is the wet road from the rain to the snow, the pale grass is the high end of the gold, the south of the old fields is the red Caravan Plain.
 
-Of 133 places 77 stand, and the climb added two (the Knife, the Last Hearth). `cut` in the file, and "Sections" on the map, name the others and say why.
+Of 133 places 77 stand. Four are new: the Knife, the Last Hearth, the Watchers' Terrace, the Sunning Stone. `cut` in the file, and "Sections" on the map, name the others and say why.
 
-New bodies to make: four for the packs and dungeons (boar, wolf, digger, giant man), and five pinnacles, whichever set he picks. 17 more creatures need only a new coat, 16 exist.
+**Dinosaurs live only on the island** (the owner, 2 Jan 2027). Five places elsewhere wait for a new creature: in the file they say "To be proposed".
+
+New bodies to make: fourteen for packs, lone beasts and dungeons (ten of them from the three rosters of the First Green, see `first-green/`), and five pinnacles, whichever set he picks. 21 more creatures need only a new coat, 16 exist.
 
 ## Why the land looks as it does
 
@@ -222,7 +224,7 @@ The check enforces all of these.
 
 **Ground**
 - Two lands that touch differ by one step of `climate` at most; snow stays 600 m from canyon and sand.
-- Every river runs downhill and arrives, and its water never lies above its bed or the ground beside it. Roads and tracks stay dry and are not too steep (`grades`).
+- Every river runs downhill and arrives, and its water never lies above its bed or the ground beside it. Roads and tracks stay dry and are not too steep (`grades`), measured over every 20 m. Ways of sections that are not built yet stand in `grades.over_20m.not_laid_yet` with the worst they have; they may not get worse.
 - A gate that says `must` cannot be walked round: without it nobody reaches the key. The Red Court is one: two canyon walls run together on it, and the Red Step is closed from sea to sea.
 - A way goes through a crest, a cliff, a dune or the Blackthorn only where a named gate stands.
 - Places do not overlap, stand in water or in the wrong land.
@@ -234,6 +236,7 @@ The check enforces all of these.
 - A short cut saves at least 300 m.
 
 **Sights and names**
+- A sight with `outside_picture` is free of hills but never in the isometric picture in play.
 - Every sight line is reckoned over the heights. Trees are not: along a sight line they have to be kept low.
 - At the first view every name has room, at 1600 x 1000 and 1920 x 1080.
 
@@ -248,6 +251,7 @@ Metres. `[0, 0]` is the middle of the town, `+x` east, `+z` south (north is `-z`
 - **Move a place:** change its `at`. Roads and tracks that name it in their points (`"larch"`, or `{"zone": "hedge", "at": [-60, 215]}` counted from its middle) follow by themselves. Regions, distances and journeys are worked out from where it stands. A dungeon that meets another names the meeting place in `meets` and among its points. Then run the check; it tells which numbers to correct (`numbers`, `worth`, `without`).
 - **Heights:** `spots` are spot heights `[x, z, metres]`; the ground runs softly between them. `ranges`, `peaks` and `scarps` stand on it, `coast`, `lakes` and `rivers` cut into it. A river point is `[x, z, height, steepness of the banks]`.
 - **The climb:** `climb.points` are `[x, z, height]`; the ground is laid to them as a ledge, and `terraces` `[x, z, height, radius]` are level ground beside it. The mountain is the peak of `kind: "great"` (`profile` is its height by distance from the summit). A barrier with a `step` is a cliff: metres its `high` side stands up, metres the other falls.
+- **Ground laid by hand:** `laid`, after everything else. Along `points` `[x, z, height]` (or a stretch of a way with a `grade`) the ground is level for `half` metres to each side and then no steeper than `slope`. `only`: down cuts, up fills. The net of heights is 10 m wide, so nothing narrower shows.
 - **What grows where:** `covers` are painted areas over a land; the later one wins. The same holds for `lands`.
 - **Moving a border:** the lands on both sides and the entry in `borders` share the same points; change all three. `hard: true` means the outline is drawn straight from point to point.
 - **Built places** keep their true size and are not turned: they stand as they are lit today.

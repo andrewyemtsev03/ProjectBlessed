@@ -1,0 +1,33 @@
+# Tripo generations for the First Green's kit
+
+All `image_to_model` (7: `multiview_to_model` from three views), family hd, `v3.5-20261108`, geometry detailed, texture extreme (8K), PBR, delight on; each submitted once and exported once as GLB (exports are not generations). Raw sculpts are kept outside the repository.
+
+**Count, 2 January 2027: 25 generations.** None was spent on a dinosaur: the change of brief came before the first one was sent.
+
+| # | For | Picture | Task | Model | Idempotency key |
+|---|---|---|---|---|---|
+| 1 | edge stone, ferns | road_wall.webp | 01a2d2b3-9bfd-75d6-b86a-41ee6558c5ac | 01a2d2b5-fb09-7bd0-80b7-adfb2eda8f73 | green-edge-fern-v1 |
+| 2 | edge stone, waves and shells | road_wall_wave.webp | 01a2d2b3-a1bf-77e5-801f-cf0017adbc31 | 01a2d2b5-9cc2-7e76-b411-69a05e8e7c8b | green-edge-wave-v1 |
+| 3 | edge stone, people carrying stone | road_wall_walkers.webp | 01a2d2b3-a8f7-75ea-aa21-d45475823380 | 01a2d2b6-0c2b-7d62-8506-f5d75e40e5fc | green-edge-walkers-v1 |
+| 4 | edge stone, broken | road_wall_broken.webp | 01a2d2b3-b075-71b5-a7ba-633e2e601dbe | 01a2d2b5-d56c-7633-ad71-d428f3847cc4 | green-edge-broken-v1 |
+| 5 | end post | road_wall_low_post.webp | 01a2d2b3-b7b4-75fe-9038-ed86d396b05e | 01a2d2b5-cf3d-7435-b058-7a8e68c9bfd8 | green-edge-post-v1 |
+| 6 | stem of the tree fern | fern-trunk.webp | 01a2d2b4-40f8-7bd8-976f-ceed9f80bcf0 | 01a2d2b7-245f-7600-a2b7-34eee85d95b4 | green-fern-trunk-v1 |
+| 7 | watcher, seated | guardian-front.webp, -back, -left | 01a2d2c9-ef36-7c49-acc9-cc141bb570a8 | 01a2d2cc-78db-71f0-b0bb-7dea30153d80 | green-guardian-v1 |
+| 8 | watcher, fallen | guardian-fallen.webp | 01a2d2c9-f5fa-75ee-819a-a7319e272adf | 01a2d2cb-7815-76dc-8c02-7bb3905dad83 | green-guardian-fallen-v1 |
+| 9 | waystone | waystone.webp | 01a2d2c9-fee2-750c-b462-d4f41b901e9e | 01a2d2cb-dc8f-786e-8210-cb35cbae0889 | green-waystone-v1 |
+| 10 | tall end post | road-post.webp | 01a2d2ca-04ad-7dfb-90c8-54dc2304ecc6 | 01a2d2cb-fc3c-789a-b6c2-55b143c72ecf | green-road-post-v1 |
+| 11 | carved courses of the watch floor | floor-bands.webp | 01a2d2ca-0bd0-756d-bf39-17b0fd50a654 | 01a2d2cc-5824-7a9d-b183-5d6b0e34ff84 | green-floor-bands-v1 |
+| 12 | the middle shell | floor-shell.webp | 01a2d2ca-134b-793a-88df-a189b69f312a | 01a2d2cc-5fce-7144-a765-327d73c976c1 | green-floor-shell-v1 |
+| 13 | arch and pier | bridge-span.webp | 01a2d2ca-1a07-762a-ac41-83ce04483c8d | 01a2d2cc-3910-72a2-94ed-9cf93b5551c3 | green-bridge-span-v1 |
+| 14 | doorway in the rock | rock-door.webp | 01a2d2e9-5a9e-7356-a3cf-ded4bae9b8de | 01a2d2ec-a1d7-725c-b6af-8ec0a8f95148 | green-rock-door-v1 |
+| 15 | sledge | sledge.webp | 01a2d2e9-60ae-7638-abcb-ae97d59fb9fd | 01a2d2ea-c224-7bf1-8242-dfd7857e41e8 | green-sledge-v1 |
+| 16 | half guardian, face and arm | half-front.webp | 01a2d2e9-6752-7027-bcfa-22991a22231f | 01a2d2ec-67b4-7b52-98a0-5615ebca57d2 | green-half-front-v1 |
+| 17 | scaffold | scaffold.webp | 01a2d2e9-6e97-7e54-b15b-488c2a5e42e5 | 01a2d2ec-f75b-7ab9-9aae-dab4558dfd22 | green-scaffold-v1 |
+| 18 | dressed block | block.webp | 01a2d2e9-75e0-76b9-a7c2-5d1a7ad1c488 | 01a2d2eb-3e7f-739c-9ac8-10156522844a | green-block-v1 |
+| 19 | half guardian, back and foot | half-back.webp | 01a2d2e9-7d6d-7449-9883-dfaf8d750930 | 01a2d2eb-dcff-77ba-a343-723a673c0120 | green-half-back-v1 |
+| 20 | strangler fig, foot and trunk | fig.webp | 01a2d2e9-84bf-7b1e-80d5-9000a5b169ea | 01a2d2ec-a668-7d91-8ead-d0e9458b8067 | green-fig-v1 |
+| 21 | mossy paving | paving.webp | 01a2d2e9-8c3a-737e-8cd9-1b078e8118e1 | 01a2d2ec-d4c8-7d9e-8a82-150af6a97cbe | green-paving-v1 |
+| 22 | mangrove, its wood | mangrove.webp | 01a2d2e9-9317-7c9e-9287-c514ec60924e | 01a2d2ec-15a1-7247-a1f7-8845f934ead2 | green-mangrove-v1 |
+| 23 | the Lone Fig, lower thirty metres | great-fig.webp | 01a2d2f1-704e-72b6-a25d-0998952daf71 | 01a2d2f4-8d44-7ca5-ae2c-e5ba668f86b7 | green-great-fig-v1 |
+| 24 | one root, sawn off | fig-root.webp | 01a2d2fc-1554-7bdd-836c-fc74593de9c6 | 01a2d2fd-7575-734a-a650-30df1dac7ee9 | green-fig-root-v1 |
+| 25 | the inn on the Lone Fig | fig-inn.webp | 01a2d2fc-19fa-7b41-a47c-be6f780d5835 | 01a2d300-22a5-78b1-a562-479c61626f9b | green-fig-inn-v1 |
