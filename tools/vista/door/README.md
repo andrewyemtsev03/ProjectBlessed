@@ -11,7 +11,7 @@ The painted game's enemy (`feature/enemies-polish`, `game/js/door.js`) as a fini
 |---|---|
 | the six steps in `rebuild/` (see `rebuild/NOTES.md`) | make `door.glb` as it is now, 1.6 times as big as the first |
 | `node tools/vista/door/check.mjs --from A:/ProjectBlessed/tmp/door-body` | without a browser: glTF validator, every state and its times, where blows land, hands on their rings, feet that do not slide, a step in every move, crushing leaves shut at the blow, hips that stay in the gate, a death out of his fall, shadows that move with him, nothing in the ground |
-| `node tools/vista/door/anim.mjs --out dir [--body other/lastdoor.js] walkup beam ...` | films his clips from the game's camera, the same to the frame every time, so two versions of `lastdoor.js` can be laid side by side. Eight scenes a run at most |
+| `node tools/vista/door/anim.mjs --out dir [--body other/lastdoor.js] walkup beam ...` | films his clips from the game's camera, the same to the frame every time, so two versions of `lastdoor.js` can be laid side by side. Eight scenes a run at most. `sweeps breaks beats hangs face` are moves cut short by the next one, as the fight does it; `--near -.2` puts the hero closer, so the whole Door is in the picture |
 | `node tools/vista/door/fight.mjs --out dir name="js" ...` | pictures and films of him in the glassworks, out of sight. Its first lines say how |
 | `node tools/vista/door/vista.mjs name:js ...` | pictures of the real page, out of sight. Its first lines say how |
 | `node tools/vista/wheel/movie.mjs out.webm 30 folder prefix` | makes a film of such pictures |
@@ -27,6 +27,7 @@ Things to know:
 - **His shadow is three pieces**, the gate and each leaf, each in a holder with `userData.shadowRoot` in the middle of it. Without that `gpu/shadows.js` takes him for one stiff box that never leans nor opens, and drops what lies more than two metres from its origin.
 - **Phases 2 and 3 show while he stands**: he sinks to his west side, where the hinge burst, stoops and fetches his breath (`worn`).
 - **From the game's camera** a deep bow hides his front, and small movements do not show at all. Keep him upright until just after his leaves meet. Judge a clip with `anim.mjs`, not from the side.
+- **One move runs into the next.** Leaves, torn leaf, hands and feet start a clip from where the last one left them and go over within about half a second; nothing may begin from its own first pose. `knock` with `beats` runs in real seconds, because the fist has to land on the beats that hurt. `flinch` is as heavy as the weapon (`fight-door.js`, the longsword is 1). Whether he is still fought exactly as before: `old-foes/same.mjs save|check --who door`.
 - **Some meshes stand in no scene** of the file: the coarse bodies for shadows. `lastdoor.js` fetches them by name.
 - Arms and legs are bent on the processor, because the Vista needs to know where every point was a frame ago. On the WebGPU renderer the card does it (`gpu/bend.js`).
 - He falls backward when he dies and needs about 6.5 m of free ground behind him. `play('die', {back: false})` lets him fall on his face; the ground presses his leaves shut. Killed while he falls or lies there, he dies on his face whatever `back` says: `d.prone` is then 1 (he lay) or 2 (he was in the air). `idle` or `walk` while he lies makes him get up first.
