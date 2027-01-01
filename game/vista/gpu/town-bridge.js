@@ -54,4 +54,5 @@ export function bridge({mats}){const root=new THREE.Group(),E=edges(),add=(H,m,n
  // where he may walk: a flat skin, one metre from every edge. It ends where the chains hang: at WALK on an arm that is not open yet, else at END, eighteen metres beyond the middle of its gate
  const W=new Heap(),M=.80;W.net(96,12,(i,j)=>{const [x,z]=polar(.01+(RIM-M-.01)*j/12,i*3.75);return[x,0,z,0,0]},{ring:true,to:()=>[0,1,0]});
  for(const a of ARMS){const to=open(a)?END:WALK,m=open(a)?98:24;W.net(4,m,(i,j)=>{const t=20.6+(to-20.6)*j/m,h=Math.min(a.half-1.35,half(a,t)-(a.id==='shore'?1:.35)),p=on(a,t,-h+2*h*i/4);return[...p,0,0]},{to:()=>[0,1,0]})}
+ /* and the floor of the Rest Place, which is open to the square (gpu/town-halls.js) */{const [dx,dz]=dir(258);W.net(6,4,(i,j)=>{const s=-4.9+10*i/6,r=20.9+4.1*j/4;return[dx*r-dz*s,.02*Math.min(1,j),dz*r+dx*s,0,0]},{to:()=>[0,1,0]})}
  return{root,edges:E,walk:W.mesh(mats.ashlar,'walk')}}
