@@ -24,7 +24,7 @@ Two questions for every one of them: is it an animal, or does one hear a machine
 | `runner-body` | 3 | A limp drop in sand, the tail whips after, it slides. |
 | `surf-part` | 3 | Water pushed apart and closing again. A push, no splash. |
 | `surf-runoff` | 2 | A sheet of water comes off the back, then strings, then drops. **Tell of the tail slap.** |
-| `surf-rattle` | 2 | An alligator's breath out of a throat that shuts at uneven moments. **Tell of the side snap.** |
+| `surf-rattle` | 4 | An alligator's breath out of a throat that shuts at uneven moments. **Tell of the side snap.** |
 | `surf-hiss` | 2 | A boiler lets go: long, low, wide, with spit in it. **Tell of the surge**, with the tail beating twice. |
 | `surf-jaws` | 3 | A heavy door falls shut on wet wood. |
 | `surf-belly` | 2 | A wet hide as heavy as a boat pushed over sand. |
@@ -35,7 +35,7 @@ Two questions for every one of them: is it an animal, or does one hear a machine
 | `flyer-snap` | 4 | The skin of the wing pulled tight in one jerk: leather. |
 | `flyer-beat` | 7 | One heavy stroke. Loudest .17 s after its start in every file; `flap` lays that on the moment the wing pushes hardest (`press`). |
 | `flyer-wind` | 2 | Wind in the holes of the skin as it goes over him. No whistle. |
-| `flyer-scream` | 5 | **Tell of the dive.** 0 to 2 a barn owl, 3, 4 cockatoos, slowed and torn: up, over, and down. No note. |
+| `flyer-scream` | 6 | **Tell of the dive.** One barn owl, slowed and torn, 3 to 5 low and hoarse: up, over, and down. No note. |
 | `flyer-clack` | 3 | Horn on horn, hollow, and once more, smaller. **Tell of the beak stab.** |
 | `flyer-beak` | 2 | A short thrust into sand, and it works itself loose. |
 | `flyer-knuckle` | 4 | Knuckles of a folded wing press into sand, the skin creaks. |
@@ -168,7 +168,7 @@ What the spectrograms show: in `surf` a wave about every six seconds (3 to 8, ne
 | `rock_slap` | 7 | the headland | A flat slap, water goes up, falls, runs down the cracks. |
 | `leaf_gust` `sand_hiss` | 6, 6 | gusts, at the trees and on the sand | It comes, the leaves clap, it is over there now; sand runs over sand. |
 | `far_call` | 7 | every one to three minutes, from behind the trees | Something large and far away, once. Breath and distance. No bird, no tune. |
-| `cave_drip` | 10 | in the cave | One drop from high up, and the walls know it. |
+| `cave_drip` | 10 | in the cave | One real drop into a shallow pool (`cave_drop0-9`, by `tools/vista/sound/real/real.py`). |
 
 ### How loud
 
@@ -238,7 +238,7 @@ Loops are closed rings: made without an end, not faded into each other afterward
 | `leaf_gust` | 6 | 3.2 to 4.8 | 1 | -5.8 | -20.0 |  |
 | `sand_hiss` | 6 | 1.9 to 3.0 | 1 | -3.8 | -20.0 |  |
 | `far_call` | 7 | 2.4 to 3.1 | 1 | -2.6 | -20.0 |  |
-| `cave_drip` | 10 | 0.8 to 1.0 | 1 | -2.4 | -20.0 |  |
+| `cave_drip` | 10 | 0.2 to 0.4 | 1 |  | -20.9 to -18.6 |  |
 <!-- /place -->
 
 ## How they were made

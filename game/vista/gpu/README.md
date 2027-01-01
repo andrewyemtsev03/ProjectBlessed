@@ -271,7 +271,7 @@ Pictures: `tools/vista/gpu/shots/glassworks-*.jpg`.
 | File | What |
 |---|---|
 | `ringers.js` | Puts it together. The clock of the world stands at 23:00 and it is night at every hour (`?time=` or `?rate=` lets it go). `strike(x, z, dx, dz, k)`: a blow, k metres a second, for what hangs there; returns how many it met |
-| `ringers-ropes.js` | Ten ropes and the dead on them: two weights on threads each, pushed aside by the hero and by `world.foe`, a rope that trembles, legs and hem that come after. Nothing here stops anybody; walls and the clock stop them |
+| `ringers-ropes.js` | Ten ropes and the dead on them: two weights on threads each, pushed aside by the hero and by `world.foe`, a rope that trembles. Head, back, arms and legs of each hang loose in their joints (`js/ringers-limbs.js`: the pose of each of the ten, which corner hangs on what, the swinging). Nothing here stops anybody; walls and the clock stop them |
 | `ringers-clock.js` | The tower clock. The pendulum (one beat 1.62 s) lets the escape wheel go a tooth at each end of its swing, and the wheels hang on each other by their teeth (`props.json`, `clock_frame.works`). The hands stand near four minutes past eleven and tremble at every beat; every 24th beat (39 s) the train is wound a notch and the long hand falls a whole minute, so that one sees it go. `push`: its weights swing too |
 | `wgsl/ringers-thru.wgsl`, `-shaft` | The moon through the gaps in the shutters, worked out (no shadow map: the shutters throw none) / its blades in the dust, each a thin sheet a look crosses once: no steps, no noise |
 | `ringers-air.js`, `wgsl/ringers-mote.wgsl` | Dust in the blades and round the lanterns, in place of the storm |
