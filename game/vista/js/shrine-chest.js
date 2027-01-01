@@ -2,11 +2,11 @@
 // Whether it has given already, and whether the gift was saved, only the bag knows (inventory-fight.js: grantWeapon, claimed). If that says no, the lid stays shut and says why.
 // What one sees and hears of the opening is js/shrine-chest-show.js: it begins when the gift is saved, and nothing waits for it.
 import {make} from './shrine-chest-show.js';
-import {goldChest,OPEN,POSTS} from './shrine-chest-model.js';import {HeroOpens} from './hero-open.js';import {offer,nearest} from './interact.js';
+import {goldChest,OPEN,POSTS} from './shrine-chest-model.js';import {HeroOpens} from './hero-open.js';import {offer,nearest,beside,REACH} from './interact.js';
 const REWARD='pistol',ID='shrine-path-01';
 // Where it stands, metres: on the shoulder between the cold brazier and the bridge, in sight from where the Frozen Dead are met, its back to the boulder, the way past it before it (tools/vista/chest/gold/ways.mjs). Its face to the camera, tilted as the snow lies there.
 // It is 13.7 from the middle of the dead (fight-dead.js: lair), and they let go of whoever is more than 15.2 away (leash): whoever is near enough to open it is still theirs
-const X=10.38,Y=-2.505,Z=5.62,YAW=0,TILT=[.232,-.11],REACH=[-.1,.3,1.4];/* right, front, how far round that: he opens it from before it */
+const X=10.38,Y=-2.505,Z=5.62,YAW=0,TILT=[.232,-.11],WIDE=.70,DEEP=.45;/* half of it, metres: he opens it from any side */const far=p=>beside(p,{x:X,z:Z,yaw:YAW},WIDE,DEEP);
 // THE MODEL, all that anybody has to know of it. Metres in its own measure: the middle of its foot is 0, +Z points from the rear hinge to the latch, +X to the right. The node `lid` turns about its own place, the hinge: negative X rotation lifts it (tools/vista/chest/gold/check.mjs holds lid and chest clear of each other as far as 2.0).
 // A model that brings nodes named seam_l, seam_r, glow, heap_top, coins or coin_0.. is asked first (measure): they replace what stands here.
 const MODEL={id:ID,reward:REWARD,open:OPEN,
@@ -69,7 +69,7 @@ function interaction(show,y,hero){
   return f.input.live&&f.rig.mode==='game'&&!f.paused&&!window.SHEET?.on&&f.hp>0&&!f.fallen&&!f.out&&
    f.state==='free'&&!f.tow&&!f.tugged&&f.stop<=0&&!f.input.fresh&&!f.input.act&&!f.input.again&&
    !a.pick&&!a.ask&&!a.hands.now&&!a.hands.queue.length&&
-   Math.abs(p.y-y)<.8&&Math.hypot(p.x-X-REACH[0],p.z-Z-REACH[1])<=REACH[2];
+   Math.abs(p.y-y)<.8&&far(p)<=REACH;
  }
  function sound(n,o){window.FIGHT.snd.play(n,{at:[X,Z],...o})}
  function press(){
@@ -78,7 +78,7 @@ function interaction(show,y,hero){
   // shut, and nothing taken: he can try again
   prompt.textContent=bag.room?'The latch is stuck fast':'Your bag is full';told=2.2;show.refuse(told);sound('clink',{g:.4,r:.9});
  }
- /* as near as he is to the place where he opens it */const gone=offer(()=>!opened&&available()?{d:Math.hypot(window.FIGHT.pos.x-X-REACH[0],window.FIGHT.pos.z-Z-REACH[1]),act:press}:null);
+ const gone=offer(()=>!opened&&available()?{d:far(window.FIGHT.pos),act:press}:null);
  return dt=>{
   if(!opened){
    const hide=nearest()?.act!==press;
