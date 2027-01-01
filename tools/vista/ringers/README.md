@@ -19,6 +19,7 @@ The ringing chamber after `design/approved/place-bell-ringers-gallery.png`, with
 | `95_fight.mjs [stair hang bell walls shrine]` | the Bellwraith's fight here: pursuit, giving up, wounds kept; what swings; his bell on the planks; nobody through a wall; his old place still there |
 | `96_film.mjs [secs] [mbps] [folder]` | a film of that fight from the game camera |
 | `97_spots.mjs <folder> [south clock behind behind2 west east north ..] [--tier] [--size] [--perf 1]` | stills from the spots of the owner's pictures and at every wall; with `--perf 1` the pictures a second there |
+| `99_hang.mjs <out.mp4> [--scenes still,run,blade,toll,near] [--sheet sheet.jpg]` | the dead filmed and measured: run into, struck, tolled at, and how long they go on dangling. `FIGHT_GAME=<older copy>/game` films that one. The models are built straight (`props/ringers.py`); how each hangs is set by hand in `POSES`, `game/vista/js/ringers-limbs.js` |
 | `98_clock.mjs` | what the clock says to the sound against what its pendulum, wheel and hand do; a man against a wall |
 
 ## Measures

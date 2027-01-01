@@ -10,7 +10,7 @@
 //                       _l and _r: of turn and drop its left and right. Of sweep, as the rules name them (js/fight-clubtail.js: side 1 is _l): the club begins where guide.tail is +, and that is on its RIGHT
 //  guide(g)             what no clip can know, just before update: to {x,z} he whom its head follows; tail radians from straight behind (+ to its right) where the club has to be now (sweep, circle, warn, hammer); at {x,z} where the hammer comes down, stuck {x,z} while the club is in the sand; side. All may be missing
 //  update(dt)           once a step
-//  flinch('flinch'|'glance',x,z)   a blow goes through it, the way x,z. glance: it slid off horn, only the plates ring
+//  flinch('flinch'|'glance',x,z,weight)   a blow goes through it, the way x,z. glance: it slid off horn, only the plates ring
 //  onEvent(f)           f(name,{x,y,z,v}), in the step in which it happens:
 //                         foot_down (each step)   body_down (dead, the shell is down)   thud (the club on the sand: warn at .55 and 1.25 s, die)   bury (hammer: the club is in)   tug   torn (out it comes)   furrow (sweep_wind: the club begins to plough)   scrape (a forefoot)   breath   side_down (drop)   belly_down (hunker)   haunch_down (sag, die)   chin_down   roll (dead, the club turns over)
 //  at                   where its parts are in the world [x,y,z], each step: club (its middle; it is 1.1 m thick), head, body, haunch, tail (halfway along)
@@ -31,7 +31,7 @@ export class ClubtailBody{
  onEvent(f){this.fn.push(f);return()=>{this.fn=this.fn.filter(g=>g!==f)}}
  play(n,o={}){if(OVER[n]){this.flinch(n,-Math.sin(this.root.rotation.y),-Math.cos(this.root.rotation.y));return OVER[n]}if(!CLIPS[n]&&CLIPS[n+'_l'])n+=(o.side||this.pose.side||1)>0?'_l':'_r';if(!CLIPS[n])return 0;const v=o.speed||1;this.pose.play(n,{side:o.side??this.g?.side,speed:v,from:o.from,chain:!!o.chain});return CLIPS[n]/v}
  guide(g){this.g=g;const p=this.pose;p.g=g;if(g.side&&/^(circle|hunker|shove|sag|die)/.test(p.name)&&p.t===0&&p.side!==g.side)p.play(p.name,{side:g.side,speed:p.speed,chain:p.chain});if(g.to){const t=p.to??=[0,0,0];t[0]=g.to.x;t[1]=(g.to.y??this.root.position.y)+1.3;t[2]=g.to.z}else p.to=null}
- flinch(n,x=0,z=0){this.sore=n==='glance'?.10:.20;this.pose.struck(x,z,1,n==='glance')}
+ flinch(n,x=0,z=0,w=1){const k=Math.min(1.9,Math.max(.45,w)**.7);this.sore=(n==='glance'?.10:.20)*Math.max(1,k);this.pose.struck(x,z,k,n==='glance')}
  far(on){if(on!==this.thin){this.thin=on;this.b.far(on)}}
  hide(on=true){this.root.visible=!on}
  // no clip touches a lid

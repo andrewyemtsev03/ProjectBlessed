@@ -1,6 +1,6 @@
 // How the Sting-Tailed Beast moves, proved without a page: its own rules, its own fight (js/fight-scorpion.js: Mind) and js/scorpion-pose.js on the joints of the real model, against a hero who walks about. node tools/vista/scorpion/pose.mjs [seconds]   A few seconds.
 // What is measured: no joint jumps from one picture to the next, paws on the ground stay where they are, the sting meets its place, nothing below the ground, dead it lies still.
-import {registerHooks} from 'node:module';import {readFileSync} from 'node:fs';const G=new URL('../../../game/vista/',import.meta.url).href;
+import {registerHooks} from 'node:module';import {readFileSync} from 'node:fs';const G=process.env.FIGHT_GAME?'file:///'+process.env.FIGHT_GAME.replace(/\\/g,'/')+'/vista/':new URL('../../../game/vista/',import.meta.url).href;
 registerHooks({resolve(s,c,n){return s==='three'?{url:G+'gpu/lib/three.core.js',shortCircuit:true}:n(s,c)}});
 const THREE=await import('three'),{Pose}=await import(G+'js/scorpion-pose.js'),{Scorpion,SCORPION:W}=await import(G+'js/scorpion-rules.js');
 // the joints out of the model
