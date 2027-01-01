@@ -6,7 +6,9 @@ One seamless continent of five sections, one for each key, and a small home ring
 |---|---|
 | `world.json` | The world. **The only file to edit** |
 | `index.html` | The map. Opens by double click or from any static server |
-| `check.mjs` | `node design/world/check.mjs`: says in plain words what is wrong, and puts a fresh copy of `world.json` into `index.html`. About ten seconds. **Run it after every edit** |
+| `check.mjs` | `node design/world/check.mjs`: says in plain words what is wrong, and puts a fresh copy of `world.json` and `town.json` into `index.html`. About fifteen seconds. **Run it after every edit** |
+| `town.json` | The town at 1:1: walls, gates, streets, houses, places. Edited by hand like `world.json` |
+| `town.js` | The sums, the rules and the drawing of the town |
 | `reckon.js`, `paint.js`, `viewer.js` | The sums (also used by the check), the painting of the ground, the page |
 | `pictures.mjs` | `node design/world/pictures.mjs`: takes `preview.png` and `pictures/map-*.jpg` from the page again. Needs Playwright |
 
@@ -138,6 +140,26 @@ Fourteen, each with a mouth, rooms and an end. No journey needs one, except the 
 | The Ice Ship | High White | 5 | It carried something cold, on purpose | find: the Still Heart |
 
 **The menu** (`unlocks`): a starting choice, a find, a short cut for ever, a refuge that wakes, a constellation. None raises a number. Torch and longsword stay the default start.
+
+### The town
+
+![The town](pictures/town-plan.jpg)
+
+200 m across, 100 m from the square to every gate: 13 seconds sprinting, 22 running. On the map: the tab "Town", or zoom in. Names are proposals; the look is not decided here.
+
+- **Five ways in one look.** From the Sixth Gate five bands of stone run over the floor of the square into five straight streets, because the steep camera sees the floor best. Each gate has its own shape (`mark`) and its lamp.
+- **Nothing above him, nothing before him.** No roof, no arch: a gate is two towers with an open gap. In every street the camera looks along it, and where the camera stands behind the square there is only a low garden.
+- **Built first:** the square and Shore Street (`pictures/town-first-walk.jpg`).
+- Places with a job now: the Sixth Gate (keys), the Rest House (rest and save, at a fire in the open), the Fourteen Niches (what dungeons gave), the Old Well. Later: the Garden of Names, the Town Tower, the Smithy, the Post Yard.
+
+**Editing `town.json`.** Metres of the world, `[x, z]`.
+- A building is a `shape` of four corners, its `eaves` and its `height` at the ridge. `use: "back"` are the houses along the wall that nobody comes near.
+- A way has `points` `[x, z, height]` and a `width`. The ground follows them, the square is level, and between them lies the land of `world.json` (`TownPlan.ground`).
+- To move a gate, change its `bearing` in `world.json` first, then the gate, its towers, its street and the ends of the wall here.
+- `views` are proposals for the camera; `look` is a bearing (the game's yaw is 360 minus it).
+- Then run the check.
+
+**The check says so when:** a gate stands beside its place or its road; a street is narrower than 9 m or a row than 6 m, or steeper than 10 in a hundred; anything overlaps; a gate or place cannot be reached from the start; anything comes between him and the camera at the start, in the square (behind the Sixth Gate excepted) or in a street; a gate, or what stands beyond it, cannot be seen from `seen_from_m` metres down its street; a bridge misses its river.
 
 ### Keys stay for ever
 
