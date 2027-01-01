@@ -4,8 +4,8 @@
    low: ONLY FOR BUILDING, never the player's: key L brings the eye down behind him, with horizon and sky, and there the right button, Q and R turn it. L again, and it is the game's view */
 import * as THREE from 'three';import {Views} from '../views.js';
 export const SPOTS=[
- /* the Watchers' Terrace, twenty-four metres over the surf: the first sight of the Hollow Sea and the island. When he stands still at the rim the eye sinks; its upper edge comes to rest a degree and a half over the horizon, on the crowns of the island (gpu/wild/isle.js) and the hills behind it: no sky */
- {id:'watch',at:[-580,1150],r:12,still:.7,pitch:22.4,dist:22,fov:47,yaw:106},
+ /* the Watchers' Terrace, twenty-four metres over the surf: the first sight of the Hollow Sea and the island. When he stands still at the rim the eye sinks; its upper edge comes to rest three degrees over the horizon: over the crowns of the island (gpu/wild/isle.js) the wooded hills of the far shore stand in the haze, and only over their lowest saddles a hand of pale air */
+ {id:'watch',at:[-580,1150],r:12,still:.7,pitch:20.5,dist:22,fov:47,yaw:106},
  /* the town has its own view (design/world/town.json, view): a little farther off and turned by three degrees. Outside its gates it becomes the country's within thirty metres */
  {id:'town',at:[0,0],r:100,ease:30,dist:22,max:24,yaw:138}];
 const W=1.7,turn=(a,b)=>((a-b+540)%360+360)%360-180;
