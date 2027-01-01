@@ -55,9 +55,6 @@ WAY = {
  'tile': {'walk': [('fs_530588', [(0, 5.9)]), dict(gap=.9, L=.28, air=0, low=0, over=3, n=7, falls=.12, fade=[(.12, 0), (.18, -9), (.28, -24)], at=[.02, .95, 2.07, 3.03, 4.05], lull={'a2': (.10, 3, 0), 'b2': (.07, -4, 0), 'b3': (.07, -4, 0)}, bright=(600, 2), dab={'b2': (.080, .105, 8, 800)}, spare=('fs_813622', [(1.12, 1), (3.46, 1)], dict(falls=.05, fade=[(.18, 0), (.28, -14)], like=('tile', 'walk', 1))))],
           'run': [('fs_530588', [(5.9, 10.7)]), dict(gap=.9, L=.25, air=0, low=0, over=3, n=7, falls=.045, fade=[(.05, 0), (.10, -5), (.18, -13), (.25, -26)], at=[6.08, 7.02, 7.97, 8.97, 9.88], lull={'a2': (.030, 8, 0)}, bright=(600, 4))],
           'sprint': [('fs_558812', [(40, 46.6)]), dict(gap=.22, L=.235, air=0, low=-2, over=3, n=6, clean=True, push=True, like=('was', 'tile', .8), out='a2 a4')]},
- 'litter': {'walk': [('fs_503262', [(1, 10)]), dict(gap=.45, L=.42, air=-3, low=-1, over=3, n=7, pops=9, rest=-5, out='a1 b3 b5', at=[1.38, 1.91, 2.55, 3.23, 3.77, 4.25, 5.07, 5.64, 6.18, 6.87, 7.47, 8.02, 8.59])],
-            'run': [('fs_503262', [(38, 45.5)]), dict(gap=.3, L=.31, air=-3, low=-1, over=3, n=6, pops=8, falls=.16, rest=-6, like=('litter', 'walk', .5), out='a4 b2 b3', at=[38.61, 38.99, 39.41, 40.10, 40.75, 41.22, 41.59, 42.22, 42.64, 43.35, 43.93, 44.53])],
-            'sprint': [('fs_503262', [(11, 45)]), dict(gap=.3, L=.25, air=-3, low=0, over=3, n=6, pops=7, falls=.11, push='half', still=True, like=('litter', 'walk', .6), out='a5 b1 b5', at=[12.06, 12.61, 13.32, 14.07, 14.70, 15.25, 15.98, 41.59, 42.22, 42.64, 43.93, 44.53])]},
  'mud': {'walk': [('fs_795680', [(10, 37)]), dict(gap=.35, L=.38, air=-3, low=0, over=3, n=7, pops=8, at=[10.46, 10.89, 11.33, 11.79, 12.24, 12.69, 13.11, 13.56, 14.13, 14.45, 14.93, 15.35, 32.22, 32.69, 33.17, 33.66, 34.52, 35.37])],
          'run': [('fs_795680', [(18, 30)]), dict(gap=.35, L=.31, air=-3, low=0, over=3, n=6, pops=8, falls=.2, like=('mud', 'walk', .5), at=[18.48, 18.94, 19.42, 19.89, 20.34, 20.78, 24.19, 24.62, 25.04, 25.47, 25.91, 26.34])],
          'sprint': [('fs_795680', [(24, 30)]), dict(gap=.35, L=.25, air=-3, low=1, over=3, n=6, pops=7, falls=.13, push='half', still=True, like=('mud', 'walk', .5), at=[24.19, 24.62, 25.04, 25.47, 25.91, 26.34, 26.77, 27.23, 27.66, 28.10, 28.53, 29.00])]},
@@ -84,6 +81,14 @@ WAY = {
  'kilnsand': {'walk': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.36, air=3, from_=2400, low=-9, over=2.5, n=7, at=[1.02, 2.15, 6.42, 7.35, 9.40, 10.40], ease={'a2': (.10, 3.6, 1000)})],
               'run': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.26, air=3, from_=2400, low=-9, over=2.5, n=7, falls=.11, rest=-5, at=[1.02, 2.15, 6.42, 7.35, 9.40, 10.40], ease={'a2': (.10, 3.6, 1000)})],
               'sprint': [('fs_530589', [(0, 11.4)]), dict(gap=.6, L=.225, air=3, from_=2400, low=-8, over=2.5, n=7, falls=.10, push=True, at=[1.02, 2.15, 6.42, 7.35, 9.40, 10.40], ease={'a2': (.10, 3.6, 1000)})]}}
+# wet leaves, second time (the listener, 2027-01-02: of the first, all from a walk in wet leaves, one heard the leaves and no boot): the very steps of the trodden earth, and far under each of them leaves that are pressed, within the same contact
+WAY['litter'] = {m: [WAY['earth'][m][0], {**WAY['earth'][m][1], 'under': [('fs_455063', [(.6, 8), (8, 16), (16, 24), (24, 32)], T, g, .014, 500, 5200)]}] for m, T, g in (('walk', .20, -9), ('run', .17, -9), ('sprint', .15, -8))}
+WAY['litter']['run'][1]['less'] = {'b4': -4}      # a sharp tear in its leaves (the listener, second time): they lie 4 dB lower there, the boot as it was
+# mud, second time: single contacts that she named, denser and softer than earth. It is mud by the little it holds the boot back, not by a pop at every step: the landing stays, what comes free after it is short. The sprint is the trodden earth's, and under each boot one of the firmest of them, by the same way as the leaves
+_K = [('fs_487875', t) for t in (3.955, 4.645, 3.225, 1.645)]+[('fs_488076', t) for t in (1.155, 4.665, 8.585)]
+WAY['mud'] = {'walk': [('fs_487875', [(0, 0)]), dict(L=.33, air=-5, low=0, over=2.5, n=5, hp=80, exact=True, pops=6, falls=.19, fade=[(0, 0), (.11, 0), (.18, -9), (.30, -30)], land={'a4': 0, 'b4': -1}, like=('earth', 'walk', .6), at=[.405, .925, 1.645, 3.225, 3.955, 4.645], also=[('fs_488068', [(0, 0)], dict(at=[.197, 1.115, 2.655, 4.28], falls=.16, L=.28))])],
+              'run': [('fs_488076', [(0, 0)]), dict(L=.24, air=-4, low=0, over=2.5, n=3, hp=90, exact=True, pops=6, falls=.12, fade=[(0, 0), (.07, 0), (.14, -10), (.21, -28)], like=('mud', 'walk', .5), at=[1.178, 4.668, 5.460, 7.798, 8.582, 9.468])],
+              'sprint': [WAY['earth']['sprint'][0], {**WAY['earth']['sprint'][1], 'press': (_K, .17, -8, .010, 110, 3600)}]}
 # the loudest twentieth of a second, as the ear weighs it (../audit/measure.py), of each gait before the game's own level (js/sound.js: KIND). The same for every ground: the sets differ in KIND, not here
 LOUD = -22.
 SLEEVE = [('jv_clothes1', t) for t in (4.05, 7.85, 18.75, 23.2, 34.5)]+[('jv_clothes2', t) for t in (17.3, 21.85)]
@@ -134,16 +139,17 @@ def chirps(c): """a bird, a voice: one pitch that stands alone between 1.5 and 7
 def pool(ground, gait):
     """every step of the passages, filtered, each with its foot"""
     (key, spans), o = WAY[ground][gait]; raw = []
-    for key, spans in [(key, spans), *o.get('also', [])]: raw += passage(key, spans, o)
+    for key, spans, *own in [(key, spans), *o.get('also', [])]: raw += passage(key, spans, {**o, **(own[0] if own else {})})
     return raw
 def tone(C):
     f = np.fft.rfftfreq(2**15, 1/SR); P = np.mean([abs(np.fft.rfft(c, 2**15))**2/(c**2).sum() for c in C], 0); g = np.geomspace(70, 11000, 40); return f, g, u(10*np.log10([P[(f >= q*.9) & (f < q*1.1)].mean()+1e-20 for q in g]), 3, mode='nearest')
 def passage(key, spans, o):
-    X = quiet(load(key)); X = sos(X, 55, 'high'); raw = []; lead = .2 if o.get('at') and o['at'][0] < .2 else 0; X = np.pad(X, (int(lead*SR), 0))     # a recording that begins with the step itself
+    X = quiet(load(key)); X = sos(X, o.get('hp', 55), 'high'); raw = []; lead = .2 if o.get('at') and o['at'][0] < .2 else 0; X = np.pad(X, (int(lead*SR), 0))     # a recording that begins with the step itself
     for s, (a, b) in enumerate(spans):
         if 'at' in o:       # named by hand: where he stands still between two steps, or something else is louder than a step
             for k, t in enumerate(o['at']):
-                t += lead;
+                t += lead
+                if o.get('exact'): raw.append(dict(t=t, s=s, foot=k % 2, c=X[int((t-.008)*SR):int((t+o['L'])*SR)].copy(), gap=1.)); continue
                 y = rms(X[int((t-.12)*SR):int((t+.16)*SR)], 8); t += int(np.argmax(y > y.max()*.5))/SR-.12-.002; raw.append(dict(t=t, s=s, foot=k % 2, c=X[int((t-.014)*SR):int((t+o['L'])*SR)].copy(), gap=1.))
             continue
         T = [t+a for t in contacts(X[int(a*SR):int(b*SR)], o['gap'], hear=o.get('hear', (70, 9000)))]; g = np.median(np.diff(T)); k = 0
@@ -197,7 +203,11 @@ def make(ground, gait):
             if o.get('toe'):
                 k, a, b, g, at = o['toe']; rg = np.random.default_rng([100*q+i, len(gait)]); y = quiet(load(k)[int(a*SR):int(b*SR)]); T = .2; j = int(rg.uniform(0, len(y)-T*SR)); y = soft(sos(y, [700, 5000], 'band')[j:j+int(T*SR)], 4); y = y*np.interp(np.arange(len(y))/SR, [0, .05, .1, T], [0, 1, .6, 0]); z = int(at*SR); c = np.pad(c, (0, max(0, z+len(y)-len(c)))); c[z:z+len(y)] += y*lin(k50(c)+g-k50(y))
             for v, (k, sp, T, g, at, lo, hi) in enumerate(o.get('under', ())):
-                rg = np.random.default_rng([100*q+i, len(gait), v]); a, b = sp[(i*2+q+len(gait)) % len(sp)]; y = load(k); s = rg.uniform(a, b-T-.02); y = soft(sos(y[int(max(0, s-.05)*SR):int((s+T+.05)*SR)], [lo, hi], 'band'), 4); y = calm(y, 1)[int(min(s, .05)*SR):][:int(T*SR)]; y = y*np.interp(np.arange(len(y))/SR, [0, .02, T*.45, T], [0, 1, .6, 0]); z = int(at*SR); c = np.pad(c, (0, max(0, z+len(y)-len(c)))); c[z:z+len(y)] += y*lin(k50(c)+g-k50(y))
+                rg = np.random.default_rng([100*q+i, len(gait), v]); a, b = sp[(i*2+q+len(gait)) % len(sp)]; y = load(k); s = rg.uniform(a, b-T-.02); y = soft(sos(y[int(max(0, s-.05)*SR):int((s+T+.05)*SR)], [lo, hi], 'band'), 4); y = calm(y, 1)[int(min(s, .05)*SR):][:int(T*SR)]; y = y*np.interp(np.arange(len(y))/SR, [0, .02, T*.45, T], [0, 1, .6, 0]); z = int(at*SR); c = np.pad(c, (0, max(0, z+len(y)-len(c)))); c[z:z+len(y)] += y*lin(k50(c)+g+o.get('less', {}).get(me, 0)-k50(y))
+            if me in o.get('land', {}):      # she kept it for what is wet in it; the foot that comes down under it is that of the best one
+                y = sos(quiet(load(_K[0][0]))[int((_K[0][1]-.008)*SR):int((_K[0][1]+.12)*SR)], [70, 380], 'band')*np.interp(np.arange(int(.128*SR))/SR, [0, .004, .05, .128], [0, 1, .7, 0]); c[:len(y)] += y*lin(k50(c)+o['land'][me]-k50(y))
+            if o.get('press'):      # mud: one contact of a boot in it, its pressure and how it comes free, together with this one
+                K, T, g, at, lo, hi = o['press']; k, s = K[(i*2+q) % len(K)]; y = soft(sos(quiet(load(k))[int((s-.008)*SR):int((s+T)*SR)], [lo, hi], 'band'), 4); y = falls(y, .08)*np.interp(np.arange(len(y))/SR, [0, .004, T*.5, T], [0, 1, .7, 0]); z = int(at*SR)-int(.008*SR); c = np.pad(c, (0, max(0, z+len(y)-len(c)))); c[z:z+len(y)] += y*lin(k50(c)+g-k50(y))
             if me in o.get('crack', {}):      # something gives way under the sole, once, inside the contact
                 y = asis_('fs_845991', o['crack'][me]); z = int(.022*SR); y = y[:len(c)-z]; c[z:z+len(y)] += y*lin(k50(c)-3-k50(y))
             if o.get('push'):
@@ -208,7 +218,7 @@ def make(ground, gait):
             want = LOUD+(dif if q == 0 else -dif)+np.clip((r['k']-lv[q])*.5, -1.5, 1.5); c = c*lin(want-k50(c)); c = ease(c, *o['ease'][me]) if me in o.get('ease', {}) else c; c = lull(c, *o['lull'][me]) if me in o.get('lull', {}) else c; assert abs(c).max() < .98, (ground, gait, abs(c).max()); c = np.pad(c, (0, int(.01*SR)))
             n = f'{gait}-{me}'; w = f'{d}/{n}.wav'; sf.write(w, c, SR); subprocess.run([ff, '-v', 'error', '-y', '-i', w, '-map_metadata', '-1', '-c:a', 'libmp3lame', '-q:a', '3', w[:-3]+'mp3'], check=True); os.remove(w)
             if me not in no('wait'): L.append({'file': f'{ground}/{n}.mp3', 'group': f'{ground}_{gait}_{"ab"[q]}', 'lufs': LOUD})
-    print(f'{ground} {gait}: {len(raw)} steps {raw[0]["gap"]*1000:.0f} ms apart, in the game {[sum(l["group"][-1] == q for l in L) for q in "ab"]}, waiting {len(no("wait"))}, rang {hol:.1f} dB, feet differ {abs(np.mean([r["f"] for r in got[0]], 0)-np.mean([r["f"] for r in got[1]], 0)).mean():.1f} dB, {lv[0]-lv[1]:+.1f} loud', flush=True); return L, [key]+[k for k, _ in o.get('also', [])]+([o['toe'][0]] if o.get('toe') and o['toe'][0] != key else [])+[v[0] for v in o.get('under', ())]+([o['spare'][0]] if o.get('spare') else [])+(['fs_845991'] if 'crack' in o else [])+(sorted({k for k, _ in SLEEVE}) if o.get('push') else [])
+    print(f'{ground} {gait}: {len(raw)} steps {raw[0]["gap"]*1000:.0f} ms apart, in the game {[sum(l["group"][-1] == q for l in L) for q in "ab"]}, waiting {len(no("wait"))}, rang {hol:.1f} dB, feet differ {abs(np.mean([r["f"] for r in got[0]], 0)-np.mean([r["f"] for r in got[1]], 0)).mean():.1f} dB, {lv[0]-lv[1]:+.1f} loud', flush=True); return L, [key]+[v[0] for v in o.get('also', [])]+([o['toe'][0]] if o.get('toe') and o['toe'][0] != key else [])+[v[0] for v in o.get('under', ())]+(sorted({k for k, _ in o['press'][0]}) if o.get('press') else [])+([o['spare'][0]] if o.get('spare') else [])+(['fs_845991'] if 'crack' in o else [])+(sorted({k for k, _ in SLEEVE}) if o.get('push') else [])
 
 if __name__ == '__main__':
     import concurrent.futures as cf; ask = sys.argv[2:] or [g for g in WAY if g != 'was']; jobs = [(g, m) for g in ask for m in WAY[g]]; p = OUT+'/sounds.json'; os.makedirs(OUT, exist_ok=True); old = json.load(open(p)) if os.path.exists(p) else []

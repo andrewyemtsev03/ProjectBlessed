@@ -1,12 +1,12 @@
 // THE TUSK HOGS WITH RECORDINGS OF THEIR OWN (snd/fight/shore/hog-*, cut by tools/vista/sound/green/hogs.py from what the listener picked). It hears the same words as hog-snd.js, so one line in roam-hog.js switches it on:
 //     import {Sound,hears} from './hog-own-snd.js';
-// As long as 'hogs' is in HELD (unheard.js) this is hog-snd.js itself and the page sounds as before; &unheard=1 lets them be heard.
+// The listener has passed them (2027-01-02). Were 'hogs' put back into HELD (unheard.js), this would be hog-snd.js itself.
 //   More snuffling and breath than grunting. ONE warning, and it always begins the same: the hard snort. Squeals are cut off. Two that meet are one blow.
 import {held} from './unheard.js';import {ShoreSound,hears,R} from './shore-snd.js';import {Sound as Borrowed} from './hog-snd.js';
 export {hears};
-export const LIST={'hog-grunt':9,'hog-breath':9/* 0-3 begin low in the throat, 4-8 are breath alone */,'hog-snort':3,'hog-squeal':7,'hog-die':3,'hog-stone':9,'hog-mud':8,'hog-scrape':3,'hog-skid':2,'hog-brake':2,'hog-clash':3,'hog-crash':2,'hog-fall':3,'hog-dazed':3,
+export const LIST={'hog-grunt':9,'hog-breath':9/* 0-3 begin low in the throat, 4-8 are breath alone */,'hog-snort':3,'hog-squeal':6,'hog-die':3,'hog-stone':9,'hog-mud':8,'hog-scrape':3,'hog-skid':2,'hog-brake':2,'hog-clash':3,'hog-crash':2,'hog-fall':3,'hog-dazed':3,
  'club-air':3};/* the tusks going up: still borrowed, nobody has picked anything for it */
-const HARD=new Set(['stone','slab','paving','rock','tile','brick','wetstone','rubble','court','shards']);
+export const HARD=new Set(['stone','slab','paving','rock','tile','brick','wetstone','rubble','court','shards']);
 export class HogSound extends ShoreSound{
  // high: how much higher, and by as much shorter, than the Tusk hog: the Barn hog is 1.18 (roam-hog.js). Only what is the animal's own; the blade that meets it stays as it is
  constructor(ear,high=1){super(ear,LIST,12);this.high=high;this.answers=0}

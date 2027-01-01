@@ -1,0 +1,3 @@
+/* ONLY FOR deep-grey.html: its import map puts this file in the place of js/roam-places.js, which stays as it is. To the fight the grey trial is one more place to roam (js/roam.js): five Rope men who belong to the sinking floor, nothing else */
+import * as P from '../roam-places.js';import {LIFT} from './ground.js';
+export const KINDS=P.KINDS,ALONE=P.ALONE,roams='deep',here={name:'The grey trial of the deep',gpu:'./deep/place.js',packs:['ropeman'],lone:[],gold:[0,0],anchors:{start:{position:[0,0],rotationY:0},pack:[{id:'disc',position:[LIFT.x,LIFT.z],radius:5.5,size:LIFT.men}]}},PLACES={...P.PLACES,deep:here},anchorsOf=(place,own=here)=>P.anchorsOf(place,own);

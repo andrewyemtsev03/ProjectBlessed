@@ -15,7 +15,7 @@ def snort():     # 07 to .40, gone before the throat finds its note; far under i
         x = shape(fade(seg(Q, 7, .02, .40), .003, .12), [(0, 0), (.16, 0), (.30, -5), (.38, -16)]); w = speed(seg(Q, 4, .35, .70), r); w = shape(fade(w, .02, .08), [(0, -8), (.1, -3), (.35, g)]); y = add((band(x, 70, 9000), 0, 0), (band(w, 300, 9000), .03, -15)); o.append(y)
     return o
 def squeal():    # 08, and two of them a little lower: a wild hog is no farm pig
-    return [fade(band(speed(seg(S, 8, a, b), r), 150, 8000), .006, .035) for a, b, r in ((.84, 1.10, .92), (2.80, 3.10, .90), (2.94, 3.14, .95), (.90, 1.12, .84), (2.80, 2.99, .86), (3.37, 3.50, .88))]+[fade(band(speed(seg(S, 5, .20, .46), 1.06), 120, 7000), .01, .05)]
+    return [fade(band(speed(seg(S, 8, a, b), r), 150, 8000), .006, .035) for a, b, r in ((.84, 1.10, .92), (2.80, 3.10, .90), (2.94, 3.14, .95), (.90, 1.12, .84), (2.80, 2.99, .86), (3.37, 3.50, .88))]      # the one out of the reserve 05 is gone: it answered through its nose (the listener, 2027-01-02)
 def die():       # the last one is long, breaks off, and the breath goes out
     return [add((fade(shape(band(speed(seg(S, 8, a, a+.34), r), 120, 7000), [(0, -2), (.1, 0), (.34, -3)]), .006, .03), 0, 0), (fade(band(speed(seg(F, 1, *b), q), 60, 5000), .05, .25), .30/r, -9)) for a, r, b, q in ((2.79, .74, (43.45, 43.86), .7), (.83, .70, (41.14, 41.52), .66), (2.72, .68, (44.97, 45.23), .6))]
 def one(s, i, t, L, r, lo, hi, over=7, out=.03): """one hoof comes down: from its first contact on"""; x = speed(seg(s, i, t-.006, t+L*r), r); return fade(soft(band(quiet(np.pad(x, 2000), 16)[2000:-2000], lo, hi), over), .0015, out)
@@ -37,7 +37,8 @@ def mass(r=1.): return fade(shape(band(speed(seg(K, 6, .405, .85), r), 32, 700),
 def clash(): return [add((knock(r), 0, 1), (body(i, q), d, 1), (mass(m), d+.004, 3)) for r, i, q, d, m in ((.82, 1, .84, .012, .80), (.76, 0, .78, .016, .74), (.88, 1, .74, .010, .70))]
 def crash(): return [add((knock(r, 9000, .16), 0, 4), (body(i, .9), .010, -1), (mass(m), .012, 2)) for r, i, m in ((.95, 0, .86), (.88, 1, .8))]      # into stone: the skull alone, harder
 def fall(): return [add((body(i, q), 0, 0), (mass(m), .01, 0), (one(M, 2, LAND[i+3], .1, .9, 90, 2200, 6, .05), .03, -9)) for i, q, m in ((1, .9, .92), (0, .84, .86), (1, .8, .8))]
-def dazed(): return [fade(shape(band(speed(seg(F, 1, a, b), r), 60, 4200), [(0, -6), (.25, 0), (.5, -2), (.8, -10)]), .05, .25) for a, b, r in ((43.32, 43.86, .68), (41.0, 41.52, .64), (46.02, 46.46, .62))]
+def dazed():     # the third is gone before the two bubbles at its end (.54 and .60 s)
+    o = [fade(shape(band(speed(seg(F, 1, a, b), r), 60, 4200), [(0, -6), (.25, 0), (.5, -2), (.8, -10)]), .05, .25) for a, b, r in ((43.32, 43.86, .68), (41.0, 41.52, .64), (46.02, 46.46, .62))]; o[2] = fade(o[2][:int(.555*SR)], .001, .2); return o
 LIST = dict(grunt=(grunt, -20.5), breath=(breath, -27), snort=(snort, -15.5), squeal=(squeal, -16), die=(die, -15.5), stone=(stone, -25.8), mud=(mud, -25.8), scrape=(scrape, -16.5), skid=(skid, -18.5), brake=(brake, -18.5), clash=(clash, -7.9), crash=(crash, -8.5), fall=(fall, -14), dazed=(dazed, -20.5))
 if __name__ == '__main__':
     for n, (f, loud) in LIST.items():

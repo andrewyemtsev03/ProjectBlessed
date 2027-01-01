@@ -3,9 +3,6 @@
   "fs_158746": [
    "hog-feeding 01"
   ],
-  "fs_233153": [
-   "hog-squeal 05"
-  ],
   "fs_257858": [
    "hog-feeding 09"
   ],
@@ -59,9 +56,6 @@
   "fs_426074": [
    "green-sea-above 03"
   ],
-  "fs_437933": [
-   "green-calls 06"
-  ],
   "fs_451630": [
    "green-sea-beach 04"
   ],
@@ -112,9 +106,6 @@
   "fs_811939": [
    "twin-drag 09"
   ],
-  "jv_cloththorch": [
-   "twin-fire 06"
-  ],
   "jv_dragslide": [
    "twin-drag 07"
   ],
@@ -135,6 +126,138 @@
   ],
   "jv_whoosh2": [
    "twin-pass 12"
+  ]
+ },
+ "ropemen": {
+  "bsb_3421": [
+   "rope-cord-tight 04",
+   "works-rope 03"
+  ],
+  "bsb_3422": [
+   "rope-cord-tight 06",
+   "works-rope 05"
+  ],
+  "fs_137711": [
+   "rope-cord-tight 02"
+  ],
+  "fs_179360": [
+   "rope-stone-hit 06"
+  ],
+  "fs_197404": [
+   "rope-steps 01"
+  ],
+  "fs_235702": [
+   "rope-man-falls 01"
+  ],
+  "fs_347391": [
+   "rope-hook-drag 02"
+  ],
+  "fs_384245": [
+   "rope-shove 01"
+  ],
+  "fs_468267": [
+   "rope-cord-tight 03"
+  ],
+  "fs_556503": [
+   "rope-man-falls 03"
+  ],
+  "fs_567701": [
+   "rope-stone-hit 01"
+  ],
+  "fs_573691": [
+   "rope-shove 02"
+  ],
+  "fs_611412": [
+   "rope-sling 01"
+  ],
+  "fs_620932": [
+   "rope-shove 04"
+  ],
+  "fs_667284": [
+   "rope-hook-drag 03"
+  ],
+  "fs_701198": [
+   "rope-man-falls 05"
+  ],
+  "fs_701199": [
+   "rope-man-falls 04"
+  ],
+  "fs_764968": [
+   "rope-stone-hit 03"
+  ],
+  "fs_850273": [
+   "rope-steps 03"
+  ],
+  "fs_853588": [
+   "rope-stone-hit 08"
+  ],
+  "fs_875462": [
+   "rope-sling 05"
+  ]
+ },
+ "haulers": {
+  "fs_137711": [
+   "hauler-rope-tight 01"
+  ],
+  "fs_172413": [
+   "hauler-fall 05"
+  ],
+  "fs_197401": [
+   "hauler-steps 01"
+  ],
+  "fs_235701": [
+   "hauler-fall 01"
+  ],
+  "fs_254735": [
+   "hauler-rope-tight 07"
+  ],
+  "fs_266346": [
+   "hauler-shoulder 03"
+  ],
+  "fs_273530": [
+   "hauler-cord-on-stone 03"
+  ],
+  "fs_319103": [
+   "hauler-breath 03"
+  ],
+  "fs_349847": [
+   "hauler-rope-cut 02"
+  ],
+  "fs_403600": [
+   "hauler-stamp 06"
+  ],
+  "fs_403648": [
+   "hauler-rope-tight 04"
+  ],
+  "fs_434830": [
+   "hauler-breath 07"
+  ],
+  "fs_443833": [
+   "hauler-rope-cut 01"
+  ],
+  "fs_468253": [
+   "hauler-cord-on-stone 01"
+  ],
+  "fs_504626": [
+   "hauler-fall 06"
+  ],
+  "fs_540266": [
+   "hauler-rope-cut 04"
+  ],
+  "fs_573691": [
+   "hauler-shoulder 01"
+  ],
+  "fs_735402": [
+   "hauler-leaves 01"
+  ],
+  "fs_784295": [
+   "hauler-stamp 02"
+  ],
+  "fs_788636": [
+   "hauler-stamp 05"
+  ],
+  "fs_862894": [
+   "hauler-leaves 02"
   ]
  }
 }
