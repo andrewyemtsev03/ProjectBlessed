@@ -1,0 +1,12 @@
+/* ONLY A TEST (world.html?patch=1): a small sunken court with a gate of stone beside the Carved Road, to prove that a place built by hand can be set into the open country without a seam or a load. It is not in the plan. The way runs on across its corner; its floor is ten times finer than the land's; its stones throw shadows, give light back and stand in his way; its light is its own */
+import * as THREE from 'three';import {stone} from '../../gpu/shore-paint.js';import {texture,smoothstep,length,mix,float,vec2,vec3,If} from 'three/tsl';
+const dry={snow:0,frost:0,glaze:0,film:0,porous:0,ground:false,vary:0,ao:0,detail:{}},ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)},D='assets/shore/';
+const STONES=[[-8.6,7.6,.4,1.2],[-10.9,-2.2,2.1,1.5],[-3.4,-11.4,3.3,1.25],[9.9,7.2,1.2,1.6],[2.2,12.2,5.1,1.1],[11.9,-3.5,4.2,1.35]];
+export const test=async(as,here)=>{const [slab,slabn]=await Promise.all([as.tex(D+'shelf.avif',true),as.tex(D+'shelfn.avif')]),[X,Z]=here;
+ return{id:'test court',at:[-70,110],half:[20,20],cell:.25,band:12,hue:[.17,.15,.11],
+ height(x,z,h,way){const r=Math.hypot(x,z),y=this.y??=h0,bank=.75*Math.exp(-(((r-12.6)/1.5)**2)),floor=1-ease((r-8.2)/3.4),w=y+(h+bank-y)*(1-floor);return h+(w-h)*ease((way-.5)/4)},
+ // flat stones on its floor, with the country's own grass between them toward the rim
+ more({c,lean,ro,P,nz,dx,dy}){const p=P.xz.sub(vec2(X,Z)).toVar('court'),r=length(p).add(nz(P.xz.mul(.21)).r.sub(.5).mul(3.4)),k=smoothstep(8.6,7.9,r).toVar('paved');If(k.greaterThan(.01),()=>{const u=p.div(3.2),n=texture(slabn,u).grad(dx.div(3.2),dy.div(3.2)).xy.sub(.5).mul(2);c.assign(mix(c,texture(slab,u).grad(dx.div(3.2),dy.div(3.2)).rgb.mul(vec3(.58,.57,.54)),k));lean.assign(mix(lean,n.mul(1.1),k));ro.assign(mix(ro,.78,k))})},
+ async things(as,ground){const G=new THREE.Group(),o={...dry,tint:[.62,.60,.56],paint:stone(.10,.55)},[gate,rock]=await Promise.all([as.glb(D+'gateway.glb',o),as.glb(D+'rock.glb',{...dry,tint:[.80,.80,.80],paint:stone(.12,.45)})]);gate.position.set(6.6,ground(6.6,-6.6)-.12,-6.6);gate.rotation.y=-Math.PI/4;G.add(gate);for(const [x,z,a,s] of STONES){const m=rock.clone(true);m.position.set(x,ground(x,z)-.10*s,z);m.rotation.y=a;m.scale.multiplyScalar(s);G.add(m)}return G},
+ solids:[[3.9,-9.3,2],[9.3,-3.9,2],...STONES.map(([x,z,,s])=>[x,z,1.05*s])],light:{exp:1.06,fog:5,haze:[.020,.024,.022]}}};
+/* how high its floor lies, metres over the sea */const h0=36.2;

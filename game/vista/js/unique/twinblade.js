@@ -13,12 +13,13 @@
 /* ==== THE OWNER'S NUMBERS ==== metres, seconds. All first guesses, to be set by playing. Nothing of them stands anywhere else */
 export const NUMBERS={
  /* THE SPIN */spin:{
-  walk:.50,          // how fast he goes while he spins, as a share of his run (4.6 m/s)
-  turns:1.2,         // whole turns a second. Every turn strikes everyone in the circle twice, once with each blade
-  damage:[22,30],    // of one blade going through somebody
-  reach:1.65,        // from his middle to the skin of whoever it meets
-  weight:1.0,        // how hard each pass pushes
-  winds:.34,         // from the click until he goes round
+  walk:.95,          // how fast he goes while he spins, as a share of his run (4.6 m/s)
+  turns:3.2,         // whole turns a second. Every turn strikes everyone in the circle twice, once with each blade
+  damage:[12,17],    // of one blade going through somebody
+  reach:2.4,         // from his middle to the skin of whoever it meets
+  drags:.55,         // so many metres every pass drags along whoever lives, round with the rim and a little outward. The heavier he is the less; who dies of it is flung away
+  weight:.9,         // how hard each pass strikes
+  winds:.30,         // from the click until he goes round
   out:.95,frees:.50, // letting go: how long the stagger out of it is, and from when he may walk off
   cost:0},           // nothing. There is no stamina in this game
  /* RUINWHEEL. pull: so many metres a blow draws whoever lives through it toward him, and never nearer than near. Who is too heavy for it stays (hit-force.js: drawn) */twinchaos:{
@@ -31,12 +32,12 @@ export const NUMBERS={
   lance:{damage:[78,98],runs:3.6}}};// runs: metres
 /* ==== how it feels ==== */
 const FEEL={
- /* a blade that goes through somebody in the spin: the fight does not stand still for it (it would stutter twice a turn and never end), the turn drags instead: so much slower, so long */drag:{by:.24,T:.075},
- /* how eagerly he changes his way while he spins, 1/s (his run: 14) */steer:4.5,
- /* the disc dips and he leans toward where he goes, radians */dip:.11,lean:.085,
- /* boots in a turn, how high they lift, how long one is in the air as a share of its step */steps:4.4,lift:.10,air:.86,
- /* released: so far he still goes round, radians, and in what time he stops */brake:[1.0,4.2],stops:[.40,.70],
- /* a click in the spin: so far still to the cursor, and in what time */wheel:[.2,5.2],lands:{twinchaos:.40,twingrace:.27},
+ /* a blade that goes through somebody in the spin: the fight does not stand still for it (it would stutter twice a turn and never end), the turn drags instead: so much slower, so long */drag:{by:.07,T:.05},
+ /* how eagerly he changes his way while he spins, 1/s (his run: 14) */steer:7,
+ /* the disc dips and he leans toward where he goes, radians */dip:.13,lean:.15,
+ /* boots in a turn, how high they lift, how long one is in the air as a share of its step: a quick pivot from ball to ball */steps:3,lift:.07,air:.84,
+ /* released: so far he still goes round, radians, and in what time he stops */stops:[.50,.85],
+ /* a click in the spin: so far still to the cursor, and in what time */wheel:[2.8,5.7],lands:{twinchaos:.40,twingrace:.27},
  /* the haul, seconds into it: the fire runs out under the ground, he tears it back, it has come home. Then the lance: when he runs */rut:[.55,.80],rips:.83,home:1.04,runs:[.28,.56]};
 // what belongs to each. about: how far the file is turned about its haft, radians, so that blade A bulges to +X
 export const TWINS={
@@ -96,7 +97,7 @@ class Twin{
   if(S.part==='wind'&&st>=N.winds-.012){S.part='round';s.clip=F.lastClip='twin_spin';F.hero.play('twin_spin',{fade:.10,loop:true})}
   if(S.part!=='out'){/* he gets it moving, it does not jump to its speed */S.drag=Math.max(0,S.drag-dt);const want=top*ss(.12,N.winds+.30,st)*(S.drag>0?1-FEEL.drag.by:1);S.w+=(want-S.w)*(1-Math.exp(-dt*(S.drag>0?40:18)));S.yaw+=S.w*dt;S.spun+=S.w*dt;
    const left=this.ahead(S.yaw),within=([a,b])=>left>=a&&left<=b;/* a click of the other button: as soon as it comes out at the cursor */s.flow=S.part==='round'&&S.w>top*.6&&within(FEEL.wheel)?0:99;
-   if(!down&&S.part==='round'&&S.spun>2*PI*.62&&within(FEEL.brake)){const T=cl(2*left/Math.max(S.w,1),...FEEL.stops);S.stop={from:S.yaw,left,w:S.w,T,t:0};S.part='out';s.clip=F.lastClip='twin_out';F.hero.play('twin_out',{fade:.14});s.flow=st+N.frees*.6;s.again=s.move=st+N.frees;s.end=st+N.out;S.goes=[...this.go]}}
+   if(!down&&S.part==='round'&&S.spun>2*PI*.62){/* to the cursor, with as many whole turns before it as it takes to lose that speed */let l=left;while(2*l/Math.max(S.w,1)<FEEL.stops[0])l+=2*PI;const T=cl(2*l/Math.max(S.w,1),...FEEL.stops);S.stop={from:S.yaw,left:l,w:S.w,T,t:0};S.part='out';s.clip=F.lastClip='twin_out';F.hero.play('twin_out',{fade:.14});s.flow=st+Math.max(N.frees,T*.85)*.8;s.again=s.move=st+Math.max(N.frees,T*.85);s.end=Math.max(st+N.out,s.again+.3);S.goes=[...this.go]}}
   else{S.yaw=slows(S.stop);S.w=Math.max(0,S.stop.now);if(S.stop.t>=S.stop.T&&!S.still){S.still=true;s.spins=()=>F.st<s.again}}
   if(S.part==='out'){/* it carries him on, a step farther than he meant to */const q=1-ss(.05,.55,S.stop.t/S.stop.T),d=this.go,l=Math.hypot(...S.goes),x=l>.15?S.goes[0]/l:Math.sin(S.stop.from),z=l>.15?S.goes[1]/l:Math.cos(S.stop.from),v=Math.max(.45,l)*q;F.face=F.turn=S.yaw;return[x*v+d[0]*(1-q)*.3,z*v+d[1]*(1-q)*.3]}
   if(F.hero.act?.name==='twin_spin')F.hero.act.speed=Math.max(.3,S.w*.8/(2*PI));F.face=F.turn=S.yaw;return[...this.go]}
@@ -108,9 +109,10 @@ class Twin{
  step(dt,raw){this.carries();const F=this.F,fx=this.fx;if(fx)fx.held=this.held;if(!this.held){fx?.step(raw);return}if(fx)fx.element=TWINS[this.A.hands.two].element;const s=this.s,live=s&&F.state==='slash'&&F.sw===s;if(!live){this.spin=this.ending=null;this.ang=null}F.hero.both?.updateWorldMatrix(true,false);
   const ends=F.hero.both?[A_,B_].map(([a,b])=>[this.at(a-.10*Math.sign(a)),this.at(b)]):null,p=F.pos,S=this.spin;
   /* a thrust has no width: what it leaves is a streak as broad as the blade */if(live&&ends&&POINTS.test(s.clip))for(const q of ends){const [a,b]=q,l=Math.hypot(b[0]-a[0],b[2]-a[2])||1,o=[(b[2]-a[2])/l*.07,.06,-(b[0]-a[0])/l*.07];q[0]=b.map((v,i)=>v-o[i]);q[1]=b.map((v,i)=>v+o[i])}
-  /* which blades burn now, and how long it hangs */let on=[false,false],life=.26;if(live&&ends)if(S){const k=S.w/(NUMBERS.spin.turns*2*PI);on=[k>.35,k>.35];life=.36}else{const o=this.other(s)?1:0;if(F.st>s.wind-.02&&F.st<s.cut+.07)on[o]=true;/* the one that goes up behind him as the other comes down */if(s.clip==='twin_mill'&&F.st>s.wind&&F.st<s.cut)on[1-o]=true}
+  /* which blades burn now, and how long it hangs */let on=[false,false],life=.26;if(live&&ends)if(S){const k=S.w/(NUMBERS.spin.turns*2*PI);on=[k>.35,k>.35];/* no more than half a turn behind each: the rest is the body of fire */life=Math.min(.36,2.6/Math.max(S.w,1))}else{const o=this.other(s)?1:0;if(F.st>s.wind-.02&&F.st<s.cut+.07)on[o]=true;/* the one that goes up behind him as the other comes down */if(s.clip==='twin_mill'&&F.st>s.wind&&F.st<s.cut)on[1-o]=true}
   const walks=!!S;if(fx&&ends&&dt>0)for(const i of [0,1]){if(on[i]){const [a,b]=ends[i],L=this.last?.[i],w=L?[0,1,2].map(k=>(b[k]-L[k])/dt):null,V=w?Math.hypot(...w):0;if(V>4){fx.cut(i,a,b,walks?[p.x,p.z]:null,life);this.cutting[i]=true;this.throws(a,b,w,dt)}else if(this.cutting[i]&&!walks){fx.lift(i);this.cutting[i]=false}}else if(this.cutting[i]){fx.lift(i);this.cutting[i]=false}}
-  /* what is in the blades wakes while they go round, and lights him and the ground a little: else black iron is lost in the dark */const warm=S?S.w/(NUMBERS.spin.turns*2*PI):0;if(F.hero.both)F.hero.both.swell=1+2.2*(this.warm=(this.warm||0)+(warm-(this.warm||0))*(1-Math.exp(-raw*8)));if(fx&&warm>.35&&(this.shone=(this.shone||0)-raw)<0){this.shone=.10;fx.lamp([p.x,p.y+1.5,p.z],6.5*warm,.22,.06)}
+  /* what is in the blades wakes while they go round, and lights him and the ground a little: else black iron is lost in the dark */const warm=S?S.w/(NUMBERS.spin.turns*2*PI):0;if(F.hero.both)F.hero.both.swell=1+2.2*(this.warm=(this.warm||0)+(warm-(this.warm||0))*(1-Math.exp(-raw*8)));if(fx&&warm>.35&&(this.shone=(this.shone||0)-raw)<0){this.shone=.10;fx.lamp([p.x,p.y+1.5,p.z],15*warm,.24,.07)}
+  if(fx&&S&&dt>0&&S.w>3){const v=F.vel,k=cl(S.w/(NUMBERS.spin.turns*2*PI));fx.whirl({p:[p.x,p.y,p.z],k:ss(.15,.95,k),w:S.w,yaw:F.face,R:NUMBERS.spin.reach-.05,lean:[-v[0]*.028,-v[1]*.028],cloak:ss(.45,.95,k)});/* it is felt as long as it runs (and not with the shaking off) */F.fx.cam.shake=Math.max(F.fx.cam.shake||0,.20*k*k)}
   if(dt>0)this.last=ends?.map(q=>q[1]);if(live&&S&&dt>0)this.round(ends,dt);if(live&&s.clip==='twin_haul'&&dt>0)this.hauls(s,dt);if(fx)fx.step(raw)}
  // what tears off a blade that goes by
  throws(a,b,v,dt){const fx=this.fx,V=Math.hypot(...v),K=Math.min(1,26/V);this.bits=(this.bits||0)+V*dt*5;while(this.bits>1){this.bits--;const k=.45+.55*Math.sqrt(R()),u=R(),q=[0,1,2].map(i=>a[i]+(b[i]-a[i])*k-v[i]*dt*u),w=(.10+R()*R()*.45)*K;fx.bit(...q,v[0]*w+pn()*1.1,v[1]*w*.5+pn()*.9+.6,v[2]*w+pn()*1.1,.16+R()*.30,.0020+R()*R()*.0042,.5+R()*.5,.014+R()*.010)}}
@@ -118,12 +120,16 @@ class Twin{
  foes(){const F=this.F,p=F.pos,kin=F.him.kin?.()||[],one=new Map();for(const g of this.A.targets()){if(g.hp<=0)continue;const k=kin.includes(g.id)||g.of&&kin.includes(g.of)?'one of it':g.one??g.id,d=Math.hypot(g.x-p.x,g.z-p.z)-g.r,o=one.get(k);if(!o||d<o[0])one.set(k,[d,g])}return one}
  // the spin: whoever one of the blades has gone over since the last picture is struck by it, in that very picture. So everyone in the circle twice in a turn
  round(ends,dt){const F=this.F,A=this.A,S=this.spin,s=S.s,N=NUMBERS.spin,p=F.pos,az=ends.map(([,b])=>Math.atan2(b[0]-p.x,b[2]-p.z)),was=this.ang;this.ang=az;const quick=S.w/(N.turns*2*PI);if(!was||quick<.35)return;
-  /* the air it goes through, once for each blade that passes before him */S.whirr+=S.w*dt;if(S.whirr>PI){S.whirr-=PI;this.says('thornswing',{g:.62+.12*quick,r:1.02+.16*quick,w:.08,pick:(S.beat=(S.beat||0)+1)%2?R()*3|0:3+(R()*3|0)});/* and loose snow or dust from under it */this.sweeps(p,S)}
+  /* the air it goes through, once for each blade that passes before him */S.whirr+=S.w*dt;if(S.whirr>2*PI){S.whirr-=2*PI;this.says('thornswing',{g:.55+.35*quick,r:.80+.55*quick,w:.05,pick:(S.beat=(S.beat||0)+1)%2?R()*3|0:3+(R()*3|0)});}
+  this.sweeps(p,S,quick,dt);
   let n=0;for(const [k,[d,g]] of this.foes()){if(d>N.reach||g.y+g.h<p.y-.8||g.y>p.y+2.1)continue;const a=Math.atan2(g.x-p.x,g.z-p.z);for(const i of [0,1]){const way=turn(az[i],was[i]),o=turn(a,was[i]);if(way<=0||o<=0||o>way)continue;const last=this.met.get(k);if(last!==undefined&&F.clock-last<.45*PI/(N.turns*2*PI))break;this.met.set(k,F.clock);
-    const e={do:'ring',reach:N.reach,damage:N.damage,weight:N.weight,stop:0,high:1.0},b=A.hands.blast(e,p,F.face,g,s),w=[Math.cos(a)*.85+Math.sin(a)*.6,-Math.sin(a)*.85+Math.cos(a)*.6];b.way=w;b.goes=[w[0],.08,w[1]];b.stop=0;A.land(b);S.drag=FEEL.drag.T;
-    if(n++<3)this.marks([g.x-Math.sin(a)*g.r*.7,Math.min(g.y+g.h*.8,p.y+1.05),g.z-Math.cos(a)*g.r*.7],w,.8);break}}
-  if(n){F.fx.cam.shake=Math.max(F.fx.cam.shake||0,.16)}}
- sweeps(p,S){const F=this.F,g=F.fx.g;for(let i=0;i<9;i++){const a=R()*2*PI,d=.9+R()*.6,x=p.x+Math.sin(a)*d,z=p.z+Math.cos(a)*d,y=F.arena.y(x,z);if(y===null||y===undefined)continue;const c=Math.cos(a),q=Math.sin(a);g.bit(x,y+.03,z,c*(1+R()*1.6)+q*.5,.5+R()*1.3,-q*(1+R()*1.6)+c*.5,.3+R()*.35,.0035+R()*.005,0,1.1)/* only grit: a cloud of dust would stand before him */}}
+    const e={do:'ring',reach:N.reach,damage:N.damage,weight:N.weight,stop:0,high:1.0},b=A.hands.blast(e,p,F.face,g,s),w=[Math.cos(a)*.85+Math.sin(a)*.6,-Math.sin(a)*.85+Math.cos(a)*.6];/* round with the rim, and a little out: a crowd comes apart. Who dies of it flies */if(g.max>0&&g.hp>b.dmg){const u=[Math.cos(a)*.93+Math.sin(a)*.37,-Math.sin(a)*.93+Math.cos(a)*.37];b.way=u;b.draw={way:u,most:N.drags}}else b.way=w;b.goes=[w[0],.08,w[1]];b.stop=0;A.land(b);S.drag=FEEL.drag.T;
+    if(n++<3)this.nicks([g.x-Math.sin(a)*g.r*.7,Math.min(g.y+g.h*.8,p.y+1.05),g.z-Math.cos(a)*g.r*.7],w);break}}}
+ // what the spin tears along: grit off the ground, drawn in and up under the rim; embers off the rim; dust about his feet
+ sweeps(p,S,quick,dt){const F=this.F,g=F.fx.g,fx=this.fx,Q=NUMBERS.spin.reach,vx=F.vel[0],vz=F.vel[1];if(quick<.5)return;this.owes=(this.owes||0)+dt*60*quick;while(this.owes>=1){this.owes--;for(let i=0;i<4;i++){const a=R()*2*PI,d=Q*(.72+R()*.32),s=Math.sin(a),c=Math.cos(a),x=p.x+s*d,z=p.z+c*d,y=F.arena.y(x,z);if(y===null||y===undefined)continue;const v=4+R()*4;g.bit(x,y+.03,z,c*v-s*1.6+vx*.6,1.2+R()*3.4,-s*v-c*1.6+vz*.6,.35+R()*.45,.004+R()*R()*.012,i?0:2,1.1);if(i===0&&R()<.30)g.puff(x,y+.08,z,c*v*.5+vx*.5,.5+R()*.7,-s*v*.5+vz*.5,.35+R()*.3,.16+R()*.16,.26)}
+   if(fx)for(let i=0;i<5;i++){const a=R()*2*PI,d=Q*(.86+R()*.14),s=Math.sin(a),c=Math.cos(a),v=6+R()*7;fx.bit(p.x+s*d,p.y+1.0+pn()*.22,p.z+c*d,c*v+s*(1+R()*2.5)+vx*.7,.3+R()*2.6,-s*v+c*(1+R()*2.5)+vz*.7,.22+R()*.38,.0026+R()*R()*.006,.55+R()*.5,.016)}}}
+ // in the spin: sparks where it goes in, no burst of its own, there would be six a second of them
+ nicks(q,w){const fx=this.fx;if(!fx)return;fx.tear(q,[w[0],.3,w[1]],{n:12,hot:1,speed:11,wide:.6,thick:1.8,life:.28})}
  // where a blade goes in: a short burst of its fire, sparks along the cut
  marks(q,w,k){const fx=this.fx;if(!fx)return;const a=Math.atan2(w[0],w[1]);fx.burst(q,a,{fire:1.25*k,smoke:.85*k,tan:.85,secs:.36});fx.tear(q,[w[0],.25,w[1]],{n:Math.round(18*k),hot:.95,speed:10,wide:.7,thick:1.7,life:.28});fx.lamp(q,13*k,.14,.03)}
  bites(b){const F=this.F,g=this.A.find(b.target);if(!g)return;const w=b.way,p=b.p,big=b.strike.ends;if((b.strike.marks=(b.strike.marks||0)+1)<=3)this.marks(p,w,big?1.9:1.35);if(F.him.chips&&b.strike.marks<4)F.him.chips(p[0],p[1],p[2],w,big?14:7,1.3)}
@@ -148,16 +154,17 @@ function bears(K){const h=K.F.hero,V=()=>h.v.clone().set(0,0,0),Q=()=>h.root.qua
  h.throws=function(dt,a,...r){own.throws.call(this,dt,a,...r);if(!K.spin||!on()||!(d.k>.01))return;const ax=V().set(d.z,0,-d.x),T=(n,k)=>this.rot(this.b[n],Q().setFromAxisAngle(ax,FEEL.lean*d.k*k));T('Hips',.5);T('Spine',.6);T('Spine2',.3);T('Head',-.7)}}
 
 // HIS BOOTS IN THE SPIN, one after the other round him and along his way. A boot that is down stays where it is and turns on its ball no farther than it must; the next is put where his body will be when it bears him. Nothing slides
-function feet(K){const h=K.F.hero,own=h.stands,V=()=>h.v.clone().set(0,0,0),Q=()=>h.root.quaternion.clone(),UP=V().set(0,1,0),BALL=.14,TWIST=.92;let S=null;
- h.stands=function(dt,a,world,jump){const sp=K.spin;if(!sp||!K.turning||jump||sp.still||!K.held){if(S){/* handed back where they are: the clip takes them on from there (f.seen) */S=null;if(a)for(const f of this.feet)delete a['foot'+f.i]}return own.call(this,dt,a,world,jump)}
+function feet(K){const h=K.F.hero,own=h.stands,V=()=>h.v.clone().set(0,0,0),Q=()=>h.root.quaternion.clone(),UP=V().set(0,1,0),TWIST=.45;let S=null;
+ h.stands=function(dt,a,world,jump){const sp=K.spin;if(!sp||!K.turning||jump||!K.held||S?.done===sp){if(S&&!S.done){/* handed back where they are: the clip takes them on from there (f.seen) */S=null;if(a)for(const f of this.feet)delete a['foot'+f.i]}return own.call(this,dt,a,world,jump)}
   const here=(x,z)=>world.ground(x,z)??this.y??0,p=this.p,at=b=>V().setFromMatrixPosition(b.matrixWorld),ahead=y=>V().set(Math.sin(y),0,Math.cos(y)),vx=dt>0?this.v.x:0,vz=dt>0?this.v.z:0,w=sp.w;
-  const L=this.feet.map(f=>{const o=at(f.ankle),t=at(f.toe).sub(o);return{f,o,yaw:Math.atan2(t.x,t.z),high:o.y-p.y}});
-  if(S?.sp!==sp)S={sp,k:0,next:1/* the right one goes first: he turns to his left */,feet:L.map(q=>{const o=q.f.seen?q.f.seen.clone():q.o.clone();return{yaw:q.yaw,ball:o.clone().addScaledVector(ahead(q.yaw),BALL),up:null}})};
+  const L=this.feet.map(f=>{const o=at(f.ankle),t=at(f.toe).sub(o);return{f,o,yaw:Math.atan2(t.x,t.z),high:o.y-p.y,ball:Math.hypot(t.x,t.z)}});
+  if(S?.sp!==sp)S={sp,k:0,next:1/* the right one goes first: he turns to his left */,feet:L.map(q=>{const o=q.f.seen?q.f.seen.clone():q.o.clone();return{yaw:q.yaw,ball:o.clone().addScaledVector(ahead(q.yaw),q.ball),up:null}})};
   /* how much of a step has gone by: by what he turns, and by what he walks */const rate=Math.max(w*FEEL.steps/(2*PI),Math.hypot(vx,vz)/.62),T=1/Math.max(rate,.01);S.k+=rate*dt;
-  if(S.k>=1&&!S.feet.some(q=>q.up)){S.k%=1;const q=S.feet[S.next];q.up={t:0,T:Math.min(.34,T*FEEL.air),from:q.ball.clone(),yaw:q.yaw};S.next=1-S.next}
-  L.forEach((q,i)=>{const s=S.feet[i],f=q.f;let lift=0;if(s.up){const u=s.up;u.t+=dt;const k=cl(u.t/u.T),left=Math.max(0,u.T-u.t)+.55*T/* until it stands right under him */,y=this.yaw+w*left,own_=q.o.clone().sub(p).applyAxisAngle(UP,-this.yaw);own_.y=0;/* a little wider than he stands */const to=own_.multiplyScalar(1.05).applyAxisAngle(UP,y);to.x+=p.x+vx*left;to.z+=p.z+vz*left;const goal=y+turn(q.yaw,this.yaw);to.addScaledVector(ahead(goal),BALL);const e=k*k*(3-2*k);s.ball.lerpVectors(u.from,to,e);s.yaw=u.yaw+turn(goal,u.yaw)*e;lift=Math.sin(PI*k)*FEEL.lift;
+  if(sp.still){/* he stands: one boot and then the other to where the clip has them, and it may have them */if(!S.feet.some(q=>q.up)){const off=i=>{const b=L[i].o.clone().sub(p).addScaledVector(ahead(L[i].yaw),L[i].ball).add(p);return Math.hypot(b.x-S.feet[i].ball.x,b.z-S.feet[i].ball.z)>.025},j=off(S.next)?S.next:off(1-S.next)?1-S.next:-1;if(j<0){S={done:sp};if(a)for(const f of this.feet)delete a['foot'+f.i];return own.call(this,dt,a,world,jump)}const q=S.feet[j];q.up={t:0,T:.14,from:q.ball.clone(),yaw:q.yaw};S.next=1-j}}
+  else if(S.k>=1&&!S.feet.some(q=>q.up)){S.k%=1;const q=S.feet[S.next];q.up={t:0,T:Math.min(.34,T*FEEL.air),from:q.ball.clone(),yaw:q.yaw};S.next=1-S.next}
+  L.forEach((q,i)=>{const s=S.feet[i],f=q.f;let lift=0;if(s.up){const u=s.up;u.t+=dt;const k=cl(u.t/u.T),left=sp.still?0:Math.max(0,u.T-u.t)+.55*T/* until it stands right under him */,y=this.yaw+w*left,own_=q.o.clone().sub(p).applyAxisAngle(UP,-this.yaw);own_.y=0;/* a little wider than he stands */const to=own_.multiplyScalar(sp.still?1:1.05-.35*cl(w/14))/* narrow, at speed: he turns over one boot, then the other */.applyAxisAngle(UP,y);to.x+=p.x+vx*left;to.z+=p.z+vz*left;const goal=y+turn(q.yaw,this.yaw);to.addScaledVector(ahead(goal),q.ball);const e=k*k*(3-2*k);s.ball.lerpVectors(u.from,to,e);s.yaw=u.yaw+turn(goal,u.yaw)*e;lift=Math.sin(PI*k)*FEEL.lift;
     if(k>=1){s.up=null;const b=s.ball,gy=here(b.x,b.z);this.trod(f,b.clone());this.onStep?.(b.x,gy,b.z,true);world.trail?.foot(b.x,b.z,s.yaw,.95,f.s);/* and only every other one throws up dust: nothing may hide him */if(i)world.weather?.kick?.(b.x,gy+.03,b.z);this.tell('foot_down',{side:f.i?'right':'left',clip:a?.name,time:a?.t||0,p:V().set(b.x,gy,b.z)})}}
    else{/* down: it turns with him only past what a leg can be twisted, on its ball */const goal=this.yaw+turn(q.yaw,this.yaw),o=turn(s.yaw,goal);if(Math.abs(o)>TWIST)s.yaw=goal+cl(o,-TWIST,TWIST)}
-   const twist=turn(s.yaw,q.yaw),t=s.ball.clone().addScaledVector(ahead(s.yaw),-BALL);/* a twisted boot stands on its ball */t.y=p.y+q.high+here(s.ball.x,s.ball.z)-(this.y??p.y)+lift+(s.up?0:.05*cl(Math.abs(twist)-.35));
-   this.rot(f.hip,Q().setFromAxisAngle(UP,twist*.45));const hip=at(f.hip),max=this.long*.985,dy=t.y-hip.y,r=Math.sqrt(Math.max(.01,max*max-dy*dy)),l=Math.hypot(t.x-hip.x,t.z-hip.z);if(l>r){t.x=hip.x+(t.x-hip.x)*r/l;t.z=hip.z+(t.z-hip.z)*r/l;if(!s.up){const b=t.clone().addScaledVector(ahead(s.yaw),BALL);s.ball.x=b.x;s.ball.z=b.z}}
+   const twist=turn(s.yaw,q.yaw),t=s.ball.clone().addScaledVector(ahead(s.yaw),-q.ball);/* a twisted boot stands on its ball */t.y=p.y+q.high+here(s.ball.x,s.ball.z)-(this.y??p.y)+lift+(s.up?0:.05*cl(Math.abs(twist)-.35));
+   this.rot(f.hip,Q().setFromAxisAngle(UP,twist*.45));const hip=at(f.hip),max=this.long*.985,dy=t.y-hip.y,r=Math.sqrt(Math.max(.01,max*max-dy*dy)),l=Math.hypot(t.x-hip.x,t.z-hip.z);if(l>r){t.x=hip.x+(t.x-hip.x)*r/l;t.z=hip.z+(t.z-hip.z)*r/l;if(!s.up){const b=t.clone().addScaledVector(ahead(s.yaw),q.ball);s.ball.x=b.x;s.ball.z=b.z}}
    this.leg(f,t,0);const n=at(f.toe).sub(at(f.ankle));this.rot(f.ankle,Q().setFromAxisAngle(UP,turn(s.yaw,Math.atan2(n.x,n.z))));if(f.err)f.err.set(0,0,0);f.held=null})}}
