@@ -152,6 +152,19 @@ The doubled landings of the sideways and backward runs are mended at their sourc
 | 9 `runner-throat` | 3 | an alligator's growl shut three or four times at uneven moments, its hiss as breath between |
 | 10 `hand-slosh` | 3 | a big bottle, partly full: tipped, stopped, turned back |
 
+**The last grounds** (agent 173, 2027-01-01, all held back, nobody has listened yet; clips `steps-<ground>-<gait>-{old,new,takes}`):
+
+| set | takes, left + right | the recording |
+|---|---|---|
+| earth (the wheat field) | 7+7, 7+7, 6+6 | one author on hard dirt: a walk, a real run (370 ms a step), a faster one from his other recording (300 ms) |
+| rubble (the courts) | 6+7, 5+6, 6+6 | walk: boots over rubble in a cave. Run and sprint: another man's gravel-and-dirt passages, one step at a time, toned towards the walk: NOT a recorded run |
+| bone (the tombs) | 5+6, 5+6, 4+6 | dry boots on rock, walk and a real run, with real bones pressed and dragged under the sole. LAID TOGETHER: nobody has recorded boots that run over bones in the public domain. The sprint is the later half of the run |
+| glass (the tombs) | 6+6, 6+6, 5+5 | one person on glass: a quick walk, then a run; the sprint is the second half of that run |
+| shards (the glassworks' heaps) | 7+7, 6+6, 6+6 | walk: another, denser heap; run and sprint: the quick walk and the run of the set above, toned towards it |
+| kilnsand (the glassworks' sand) | 5+5, 7+7, 7+7 | the passages of the new sand, duller and firmer: a thin wet layer on brick. Falls with the sand set, if that falls |
+
+Where these are in, the first step onto a heap no longer breaks out (`FRESH` in sound.js): it is an ordinary step, 1.2 dB louder. Stubble, straw and ash in the field have nobody's complaint and are as they were.
+
 ### The held-back sets
 
 The `things-*` clips, by their numbers; what is not named is kept:

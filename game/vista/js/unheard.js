@@ -8,6 +8,12 @@ export const HELD=new Set([
  'steps-deepsnow',
  'steps-wetstone',
  'steps-brick',
+ 'steps-earth',     // the wheat field
+ 'steps-rubble',    // the courts
+ 'steps-bone',      // the tombs: bone, and the old jars' glass
+ 'steps-glass',
+ 'steps-shards',    // the glassworks: the heaps of glass, and the sand
+ 'steps-kilnsand',
  'tile-own',        // the tombs' own tiles; till then they have the steps on stone
  'mjolnir-blows',   // the plain blow by what it meets (mjolnir/mjolnir-flesh .. bone), and the bare iron made anew (mjolnir-hit)
  'hanged-hand',     // fight/relic/hand*

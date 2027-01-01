@@ -278,9 +278,11 @@ import { held } from './unheard.js';
 const EVERYWHERE = new Set(['boot_leather']);
 // HIS STEPS OUT OF THE PASSAGES OF ONE WALKER (snd/steps/, made by tools/vista/sound/steps/steps.py): which of the old sets a ground takes the place of, and how loud he walks, runs and sprints on it. Each gait has recordings of its own, and each of his two feet (a, b).
 // The loudness is that of the loudest twentieth of a second. A ground whose set is held back (unheard.js) keeps the old one.
-const STRIDES = { stone: { was: 'step_stone', walk: -32, run: -32, sprint: -31.6 }, boards: { was: 'step_plank', walk: -31.5, run: -33.4, sprint: -30.6 }, sand: { was: 'step_drift', walk: -34, run: -34, sprint: -33.2 }, paving: { was: 'step_paving', walk: -33, run: -33, sprint: -34.4 }, slab: { was: 'step_slab', walk: -32.5, run: -32.5, sprint: -33 }, snow: { was: 'step_snow', walk: -31.5, run: -31.5, sprint: -31 }, deepsnow: { was: 'step_deepsnow', walk: -32.5, run: -32.5, sprint: -32 }, tile: { was: 'step_tile', walk: -32, run: -32, sprint: -31.6 }, wetstone: { was: 'step_wetstone', walk: -32, run: -32, sprint: -31.5 }, brick: { was: 'step_brick', walk: -32, run: -32, sprint: -31.5 } }, LENT = { tile: 'stone' };   // LENT: whose steps a ground has while its own (unheard.js: <ground>-own) are held back
+const STRIDES = { stone: { was: 'step_stone', walk: -32, run: -32, sprint: -31.6 }, boards: { was: 'step_plank', walk: -31.5, run: -33.4, sprint: -30.6 }, sand: { was: 'step_drift', walk: -34, run: -34, sprint: -33.2 }, paving: { was: 'step_paving', walk: -33, run: -33, sprint: -34.4 }, slab: { was: 'step_slab', walk: -32.5, run: -32.5, sprint: -33 }, snow: { was: 'step_snow', walk: -31.5, run: -31.5, sprint: -31 }, deepsnow: { was: 'step_deepsnow', walk: -32.5, run: -32.5, sprint: -32 }, tile: { was: 'step_tile', walk: -32, run: -32, sprint: -31.6 }, wetstone: { was: 'step_wetstone', walk: -32, run: -32, sprint: -31.5 }, brick: { was: 'step_brick', walk: -32, run: -32, sprint: -31.5 }, earth: { was: 'step_earth', walk: -34, run: -34, sprint: -33.5 }, rubble: { was: 'step_rubble', walk: -33, run: -33, sprint: -32.5 }, bone: { was: 'step_bone', walk: -33, run: -33, sprint: -32.5 }, glass: { was: 'step_glass', walk: -33.5, run: -33.5, sprint: -33 }, shards: { was: 'step_grind', walk: -32.5, run: -32.5, sprint: -32 }, kilnsand: { was: 'step_sand', walk: -34, run: -34, sprint: -33.5 } }, LENT = { tile: 'stone' };   // LENT: whose steps a ground has while its own (unheard.js: <ground>-own) are held back
 for (const [n, s] of Object.entries(STRIDES)) for (const m of ['walk', 'run', 'sprint']) for (const f of 'ab') KIND[`${n}_${m}_${f}`] = { ...KIND[s.was], lufs: s[m], rate: .03, vary: 1, was: s.was };
 const STRIDE = Object.fromEntries(Object.entries(STRIDES).map(([n, s]) => [s.was, n]));
+// The first step onto loose stuff broke something, with a burst of its own; where the new steps are in, it is one of them, a little firmer: his own weight makes the difference, not an explosion
+const FRESH = { step_shards: 'step_grind', step_bone_snap: 'step_bone', step_glass_crack: 'step_glass', step_rubble_slip: 'step_rubble' };
 const SOIL = { earth: 'step_earth', stubble: 'step_stubble', straw: 'step_straw', ash: 'step_ash' };
 const TUMBLE = { roll: 'roll_earth', slide: 'slide_earth', fall: 'fall_earth', rise: 'rise_earth', drag: 'drag_straw' };
 const LOOSE = { creak: 'post_creak', rope: 'rope_tap', wheel: 'wheel_turn', skitter: 'straw_skitter', shutter: 'shutter_bang', crow: 'far_crow', flare: 'stubble_flare', spit: 'stubble_spit' };
@@ -1063,7 +1065,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   // one dry step: the ground's own recording, and one time in six the boot itself as the ankle bends
   function tread(name, o) {
     if (Math.random() < .16) play('boot_leather', { pos: o.pos, pan: o.pan, delay: rnd(.07, .15), level: rnd(.5, 1) });
-    const n = STRIDE[name]; if (n) { const s = `${n}_${stride.gait}_${stride.side < 0 ? 'b' : 'a'}`; if (groups[s]) return play(s, { ...o, rate: 1 }); }
+    const n = STRIDE[FRESH[name] || name]; if (n) { const s = `${n}_${stride.gait}_${stride.side < 0 ? 'b' : 'a'}`; if (groups[s]) return play(s, { ...o, rate: 1, level: (o.level ?? 1) * (FRESH[name] ? 1.15 : 1) }); }
     return play(name, o);
   }
   // the same ground under something else of his: a fall, a roll
@@ -1085,7 +1087,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         if (on === 'shards') {     // The first step onto a heap breaks glass, after that only one now and then: the rest is crushed, ground and pushed aside.
           const fresh = breaks();
           if (fresh && Math.random() < .5) play('shard_scatter', { pos: p, delay: rnd(.06, .16), level: level * rnd(.2, .4) });          // what his boot kicks away
-          return play(fresh ? 'step_shards' : 'step_grind', { pos: p, level, rate: fast ? 1.05 : .97, pan: .05 * foot });
+          return (groups.shards_walk_a ? tread : play)(fresh ? 'step_shards' : 'step_grind', { pos: p, level, rate: fast ? 1.05 : .97, pan: .05 * foot });
         }
         if (Math.random() < .2) play('drag_wet', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });                                  // the hem of his soaked coat
         return tread(FLOOR[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
