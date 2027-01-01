@@ -18,7 +18,7 @@ export class Turns{constructor(now){this.now=now;this.land=this.late=-9}
  fits(sec){return this.now()+sec>=this.late+.8}
  // one is begun that can meet him until in `sec` seconds
  says(sec){this.late=Math.max(this.late,this.now()+sec)}}
-// is that point in the game's picture? x,y,z: metres from the point the camera looks at (VIEW.lift over the hero's feet), V: VIEW of camera.js, yaw: the camera's, wide: width by height of the glass, m: so much of the half picture is left free at the edge (below 0: beyond it)
+// is that point in the game's picture? x,y,z: metres from the point the camera looks at (lift over the hero's feet), V: the view, {pitch,dist,fov}, yaw: the camera's, wide: width by height of the glass, m: so much of the half picture is left free at the edge (below 0: beyond it)
 export function pictured(x,y,z,V,yaw=0,wide=16/9,m=0,dist=V.dist){const a=V.pitch*Math.PI/180,s=Math.sin(yaw),c=Math.cos(yaw),X=x*c-z*s,Z=x*s+z*c,v=y-dist*Math.sin(a),w=Z-dist*Math.cos(a),f=-(v*Math.sin(a)+w*Math.cos(a)),t=Math.tan(V.fov*Math.PI/360)*f*(1-m);return f>0&&Math.abs(X)<t*wide&&Math.abs(v*Math.cos(a)-w*Math.sin(a))<t}
 // is he in it now? s: the creature {x,z,face}, h: the hero, spot: where the blow goes
 export function meets(A,s,h,spot){const dx=h.x-s.x,dz=h.z-s.z,d=len(dx,dz);if(A.shape==='spot')return len(h.x-spot[0],h.z-spot[1])<=A.r+NEAR;const S=Math.sin(s.face),C=Math.cos(s.face);if(A.shape==='lane'){const on=dx*S+dz*C,side=Math.abs(dx*C-dz*S);return side<=A.half+NEAR&&on>-.3&&on<=(A.nose??.5)+NEAR}

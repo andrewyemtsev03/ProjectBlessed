@@ -8,7 +8,10 @@ The owner wants different angles again. They stand in `game/vista/js/views.js` (
 | Last Door | 29, 19, 46 | 36, 20, 42 | turns up to 20 degrees |
 | Bottled Hand | 30, 15.5, 46 | 36, 16.5, 43 | turns up to 40 degrees |
 | Bellwraith (ringers) | 31, 16, 48 | 37, 17, 45 | turns up to 30 degrees; comes closer toward the south (`near`), so that the end of the floor is not seen |
-| Our Lady | 27, 18, 52 | 34, 20.5, 48 | turns up to 34 degrees |
+| Our Lady | 28, 16, 50 | 34, 18.5, 47 | turns up to 34 degrees |
+| Broken Wheels (the Court) | 25, 13.5, 52 | 35, 14.8, 46 | turns up to 34 degrees |
+| Scythecrow | 21, 13.2, 55 | 31, 13.8, 48 | changes with the first blow: he sleeps on his stake until then |
+| The frozen shrine (Frozen Dead, Broken Wheel, Bellwraith) | 38, 15.2, 42 | 45, 16, 39 | `chest`: 30, 8.2, 40, from 34 degrees to one side, as long as he opens the golden chest (`state` open) |
 | Sting-Tailed Beast | 22, 15, 56 (the old view) | 25, 16.5, 55 | |
 
 - `turn`: near a side wall the eye goes round him, so the near wall stands before him and hides the outside of the set. `keep`: at the edge of the floor the eye stays behind, so he is not in the middle there.
@@ -16,7 +19,9 @@ The owner wants different angles again. They stand in `game/vista/js/views.js` (
 - `pointed()`: the cursor's place in the world. With the cursor in the sky it means that way, as far as the ground goes.
 - The wheat (`field-wheat.js`, `wheat-cull.wgsl`) changes its shapes by size on the screen, not by metres, and thins where one looks flat over it. The serpent still costs about 0.4 ms more than with the old view (High, 1440p, one frozen moment: 6.7 to 7.2); the door and the ringers a little less; the ossuary even when frozen, 0.5 to 0.8 more in seeded fights on a busy card: measure again.
 
-Still to do: Broken Wheels, Scythecrow, the shrine (Frozen Dead, bell shrine, wheel; closing in for the chest), the Lost Shore. For court and shore `js/roam.js` `view()` and `pictured` in `js/roam-attack.js` still reckon with the constants of `camera.js`: they must read `rig.g` first. Old values of each place: the table below. Then once for all places: frame rate on High and Medium, `great-view.mjs`, `seen.mjs`, `door/warns.mjs`.
+**The Lost Shore** has its own table, `SHORE` in `views.js`. What goes on comes first: a chest he opens, the Tyrant or the Club-tail (by the name in `roam-places.js`), a pack that hunts him; otherwise the spot he is at (`spots`: middle, radius and four numbers), otherwise the open beach. `glade`, `nests`, `headland` and `cave` are a first guess from before they were dressed: look again when they are. Below about 26 degrees the plain grey sky comes into the picture; only the temple goes there, whose gate stands against it. `roam.js` (`seen`: nobody begins a blow from outside the picture) reckons with the view as it is at that moment. Its own `view()` now only works with `?cam=one` and on the trial grounds.
+
+Never run: frame rate on Medium, `great-view.mjs`, `seen.mjs`, `door/warns.mjs` for the later values. Old values of each place: the table below.
 
 # One camera for every place (Agent 158, 31 December 2026)
 
