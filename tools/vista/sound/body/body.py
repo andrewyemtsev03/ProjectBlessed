@@ -1,7 +1,7 @@
 """SIX SMALL SETS, made anew from recordings (Agent 178's list, 5 to 10): the blow he takes, the runners' feet and throats, fire on a body, a fingertip on parchment, the load in the Bottled Hand's glass.
-   python -I body.py <folder of the downloads> [set ...]   ->  game/vista/snd/fight/<set><n>.wav, each as loud as the take it replaces (that one lies in heard/ beside it until the listener has passed the new ones: js/unheard.js)
+   python -I body.py <folder of the downloads> [set ...]   ->  game/vista/snd/fight/<set><n>.wav, at the loudness written beside it (what it replaces lies in heard/ beside it until the listener has passed the new ones: js/unheard.js)
    Recordings: ../real/sources.json, all CC0. Nothing is synthesised, nothing may hold a note."""
-import sys, os, glob, shutil, numpy as np, soundfile as sf
+import sys, os, numpy as np, soundfile as sf
 from scipy import signal
 H = os.path.dirname(os.path.abspath(__file__)); _a = sys.argv; sys.path.insert(0, H+'/../steps'); from steps import load, sos, quiet, soft, shelf, under, calm, k50, lin, SR, u
 OUT = H+'/../../../../game/vista/snd/fight/'; RAW = {}
@@ -64,17 +64,12 @@ def slosh(i):
     a, b = TIP[i]; f = lambda t, L: calm(band(piece('fs_199450', t, L, .84, 20), 130, 5500), 5)
     return ends(soft(shelf(mix(1.05, (env(f(a, .78), (0, -6), (.06, 0), (.5, 0), (.78, -22)), 0, 0), (env(f(b, .5), (0, -10), (.08, 0), (.3, 0), (.5, -24)), .52, -5)), 2500, -4), 4), .012, .15)
 
-SETS = {'wound': [(wound, ['wound0', 'wound1', 'more/wound0', 'more/wound1', 'more/wound2'])], 'step': [(step, [f'shore/runner-step{i}' for i in range(6)])], 'burn': [(burn, [f'more/burn{i}' for i in range(4)])],
-        'look': [(look, [f'more/ui_look{i}' for i in range(6)])], 'throat': [(throat, [f'shore/runner-click{i}' for i in range(3)])], 'slosh': [(slosh, [f'hand/handslosh{i}' for i in range(3)])]}
+# which take of it goes into which file, and how loud (loudest twentieth of a second). The listener threw out the blows 0 and 1, the parchment 2 and 3, the glass 0, and had the rest of these three 2, 4 and 3 dB lower
+SETS = {'wound': (wound, {2: ('wound0', -15.97), 3: ('wound1', -15.09), 4: ('wound2', -15.10)}), 'step': (step, {i: (f'shore/runner-step{i}', -24.75) for i in range(6)}), 'burn': (burn, {i: (f'more/burn{i}', -24.94) for i in range(4)}),
+        'look': (look, {i: (f'more/ui_look{n}', -38.16) for n, i in enumerate((0, 1, 4, 5))}), 'throat': (throat, {i: (f'shore/runner-click{i}', -22.95) for i in range(3)}), 'slosh': (slosh, {i: (f'hand/handslosh{n}', -29.81) for n, i in enumerate((1, 2))})}
 if __name__ == '__main__':
     for s in _a[2:] or SETS:
-        for f, L in SETS[s]:
-            was = []
-            for n in L:
-                d, b = os.path.split(OUT+n); os.makedirs(d+'/heard', exist_ok=True); w = f'{d}/heard/{b}.wav'
-                if not os.path.exists(w): shutil.copyfile(f'{d}/{b}.wav', w)
-                x, r = sf.read(w, always_2d=True); was.append(k50(signal.resample_poly(x.mean(1), 160, 147)))
-            X = [f(i) for i in range(len(L))]
-            for i, (n, x) in enumerate(zip(L, X)):
-                g = was[i] if s == 'wound' else np.mean(was); x = x*lin(g-k50(x)); top = abs(x).max(); x = np.where(abs(x) > .7, np.sign(x)*(.7+.25*np.tanh((abs(x)-.7)/.25)), x); sf.write(OUT+n+'.wav', signal.resample_poly(x, 147, 160), 44100, subtype='PCM_16')
-                e = u(x**2, 480); print(f'{n:22s} {len(x)/SR:.2f} s  k50 {g:.1f}  top {top:.2f}  loudest at {np.argmax(e)/SR*1000:.0f} ms', flush=True)
+        f, L = SETS[s]
+        for i, (n, g) in L.items():
+            x = f(i); x = x*lin(g-k50(x)); top = abs(x).max(); x = np.where(abs(x) > .7, np.sign(x)*(.7+.25*np.tanh((abs(x)-.7)/.25)), x); sf.write(OUT+n+'.wav', signal.resample_poly(x, 147, 160), 44100, subtype='PCM_16')
+            e = u(x**2, 480); print(f'{n:22s} {len(x)/SR:.2f} s  k50 {g:.1f}  top {top:.2f}  loudest at {np.argmax(e)/SR*1000:.0f} ms', flush=True)
