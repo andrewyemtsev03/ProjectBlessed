@@ -161,6 +161,30 @@ What nobody has found: a cough of an ape close by and alone; palms on real earth
 
 `js/ape-snd.js` has one set for earth and stone alike, and one for hurt bark and cough; the cuts will want a name for each.
 
+## The Foreman
+
+He is in the project since 8556df3 (card in `design/world/first-green/creatures.md`), every sound borrowed, and nothing at all fits his chain. The wanted names and numbers stand beside each line in `js/foreman-snd.js`. Recordings to choose from lie in ten folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). He has no voice; nothing of his rings.
+
+| moment (wanted name) | folder | how it will be cut |
+|---|---|---|
+| THE WARNING: the knock (`foreman-knock` 4) | `foreman-knock` 01 under 02 | the weight of 01, a dry front of 02 whose note is taken out; gone after .2 s. Nothing else sounds in that moment but the breath |
+| eight men breathe in (`watch-inhale` 4) | `foreman-men-breathe` 01-03 | the real group, cleaned of its hall, three or four single men of 04 a few hundredths apart over it, dulled as behind wooden masks. The single hard breaths of the pullers are the Haulers' own `hl-breath`, which she kept |
+| both ropes jump tight (`tow-ropes` 3) | `foreman-ropes` 01, then 02 | two jerks .02 s apart, then a creak. The Haulers' `hl-tight` is the same thing small |
+| the sledge moves (`sledge-grind`, a loop, 3 starts, 3 stops) | `foreman-sledge` 01; 02-04; 06, 07 for chips | no loop that repeats: pieces of several seconds laid over one another, louder and a little brighter with the speed, as the twin blades' passes are |
+| it runs into the rock (`sledge-rock` 3); it is swung into it (`sledge-swing-rock` 2) | `foreman-sledge-strikes` 01, 03, then 05, 08 | blow, groan of the beams, chips: the blow on its frame, the rest after it |
+| the sledge swung round (`sledge-swing` 2) | `foreman-sledge` 08 | one sweep of .9 s |
+| THE CHAIN drags (`chain-drag`, a loop) | `foreman-chain` 01, 02; single links of 04 | as the sledge: pieces over one another. Whatever line still stands out is taken out before it goes in; louder with the speed, silent when he stands |
+| it jumps tight (`chain-tight` 2); a link breaks (`chain-part` 2) | `foreman-chain-breaks` 01; 02, then 01, 03 | the clash of many links at once; the dull crack, a breath of nothing, both ends down |
+| staff, cloak, shells | `foreman-air-and-leaves` 01; 02, 03; 06 | the cloak in the warning, the pole after it |
+| stone foot into the chips (`foreman-foot` 3), his steps (6) | `foreman-foot` 01 over 02, 05 after; 03, 06 | on its frame, chips after it |
+| eight men walk in step (`watch-steps` 8) | `foreman-steps` 01 | one set-down for all eight, a little spread; fewer men alive, a thinner set |
+| a Hauler stamps, falls, is cut loose | none needed | `hl-stamp`, `hl-down`, `hl-dry`, `hl-cut` are in the game and hers; they can be used as they are |
+| his own fall; a blade into him | `king-fall`, and what the Rope men have | nothing new looked for; leaves of `foreman-air-and-leaves` 03 settle over it |
+
+The chain was measured before it was offered: how far the strongest steady line stands over its surroundings, in 35 recordings. 01 and 02 of `foreman-chain` have 6 dB, what was thrown out 12 to 20. Bronze itself nobody has recorded as a chain; what there is, is iron and steel, and cast bronze would be duller: so the top comes down.
+
+What nobody has found: a sledge under load on chips; a link that breaks; eight men through masks.
+
 ## The waterfall in the glade
 
 Wired in `js/shore-place-snd.js` and in the game (the listener: KEEP, do not raise it). The place already says where its foot is (`place.heard.areas.fall`), so nothing is needed from Marlow. -34 LUFS at the foot, 12 dB less at 30 m, darker with every metre, gone at 64 m. 4 dB are taken out round 2 kHz, where the warnings lie. In the open country: `hear(V,{falls:[{position:[x,z],radius:3}]})`.
