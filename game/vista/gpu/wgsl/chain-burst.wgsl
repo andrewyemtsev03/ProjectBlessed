@@ -44,5 +44,5 @@ const SMALL=.5;
    if(e>.01){let c=p.xz-dir*T*.5;let m1=n3(vec3f(c*.26,p.y*.30-T*.09).xzy,sd).x;let m2=n3(vec3f(c*.70,p.y*.75-T*.15).xzy,sd).y;let m3=n3(vec3f(c*1.7,p.y*1.7-T*.2).xzy,sd).x;let f=e*1.35+m1*2.+m2*1.8+m3*.8-.40-sqrt(u)*.66;let d=smoothstep(0.,.75,f)*hang*select(1.,.55*smoothstep(.85,.25,T),sunny);
     if(d>0.){let al=1.-exp(-d*ds*select(5.4,7.5,snow)*mix(1.,.35,sqrt(u)));let l=n3(vec3f(c*.26+vec2f(-.10,.08),p.y*.30+.12-T*.09).xzy,sd).x;/* by day no smoke of it is dark within, */let lit=mix(.14,1.3,sat(.5+(m1-l)*2.6+p.y*.35));S+=tr*al*select(grey*hue(5u)*lit+hue(2u)*.7*exp(-T*7.)*smoothstep(.35,1.05,f),grey*vec3f(A.w.y,A.a.w,A.b.w)*lit,snow);tr*=1.-al;}}}
  }
- let al=1.-tr;if(al<.004){discard;}/* it thins out before him, so that he is not lost */let c=F.uDraft.xyz+vec3f(0.,.95,0.)-F.uCam;let k=dot(c,rw);var d3=rw*k-c;d3.y-=clamp(d3.y,-.8,.8);let hide=1.-.80*(1.-smoothstep(.25,.80,length(d3)))*step(t0,k)*smoothstep(.10,.26,T);
- return vec4f(S,al)*hide*smoothstep(1.,.75,u)*dim*A.w.z;}
+ let al=1.-tr;if(al<.004){discard;}
+ return vec4f(S,al)*smoothstep(1.,.75,u)*dim*A.w.z;}
