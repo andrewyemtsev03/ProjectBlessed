@@ -29,9 +29,21 @@ export const WAYS={
 export const RIVER=[[31.6,-37.4,5.0,1.55],[31.0,-33,4.4,1.5],[30.0,-28,2.4,1.32],[29.0,-22.6,2.2,1.12],[30.2,-16.6,2.6,.92],[31.6,-10.6,2.8,.72],[31.0,-5.6,3.2,.46],[31.8,-.6,4.0,.22],[33,4.6,5.2,.06],[34,9.4,6.6,0],[34.8,14.6,9.5,0]];
 // the sandbar in the sea before it: its middle, half its length and width, how far it is turned, how high its back is
 export const BAR={at:[49.5,21.8],half:[5.4,3.1],turn:-.10,y:.42};
-// what the highest tide has left lying, dry weed and bark in thin lines: from x to x, how many metres inland, half its width, how much. Never where great prints or a landmark want the eye
-export const STRAND=[{from:-92.5,to:-84,at:4.3,wide:.36,much:.42},{from:-79,to:-74.5,at:4.6,wide:.32,much:.38},{from:-66.5,to:-56.5,at:4.0,wide:.36,much:.42},{from:-57,to:-49.5,at:7.2,wide:.30,much:.30},{from:-44,to:-33.5,at:4.3,wide:.36,much:.42},{from:-30.5,to:-26,at:6.8,wide:.28,much:.28},{from:15,to:23.5,at:4.1,wide:.34,much:.40},{from:38,to:44,at:4.4,wide:.32,much:.38},{from:89.5,to:93.5,at:4.2,wide:.30,much:.36}];
 
+/* THE WIND'S WORK IN THE OPEN SAND. It comes from the sea and along the beach, everywhere the same (js/place-shore.js: wind).
+   DUNES: low ones, no two in a row: x and z of the middle of the crest, half its length, how high, how far its gentle side reaches back, how far its ends run ahead of the middle, degrees it is turned out of the wind (they were built by the wind of the whole summer, from farther west: so their steep side, which lies half in the shade, looks to the right in the picture). None on the ground of a pack, under the great tracks and where the great beasts turn round */
+export const WIND=[.8,-.6];
+export const DUNES=[
+ // the cove and the way to the ribs
+ [-84.2,-4.2,4.4,.46,3.9,1.4,22],[-76.2,-8.4,3.6,.34,3.4,.9,31],[-79.2,.4,2.4,.19,2.6,.8,14],[-67.4,-8.2,5.4,.44,3.9,.9,19],[-62.6,2.8,3.2,.29,3.2,1.1,28],[-57.2,-1.6,2.4,.21,2.6,.7,13],
+ // from the ribs to the lair's mouth and the temple
+ [-53.2,6.0,2.6,.20,2.7,.9,25],[-36.7,-5.3,4.0,.42,3.8,.8,17],[-34.0,6.0,2.8,.24,2.9,1.0,27],[-29.8,-3.2,3.4,.30,3.3,1.2,21],[-14.4,-4.6,2.8,.24,2.7,.9,28],[-12.6,3.2,2.4,.15,2.6,.8,12],
+ // beyond the temple, both banks of the river, the foot of the nests
+ [16.8,-3.2,3.4,.32,3.3,1.1,16],[23.4,-7.0,3.0,.31,3.1,.7,25],[41.2,-7.2,4.4,.42,3.7,1.3,20],[45.4,.2,3.0,.25,3.0,.8,29],[60.0,-1.6,3.2,.29,3.2,1.0,14],[63.6,4.0,2.4,.18,2.6,.8,26]];
+/* HEAPS: how the sand lies against what stands in the wind's way. drifts.mjs makes the shape of each heap from the outline of the thing itself; here only how much of it there is, for a kind or for one thing by its name. front, back: what share of the thing's height it climbs on the side of the wind, and behind it     cap: what stands higher counts as so high, metres     rise: how steep it is before it, degrees     reach: how far it goes on behind it, in times its height there     lip: 0 it runs out flat, 1 it ends in an edge down which the sand slides, as a dune does     wild: 1 here much of it and there little, 0 the same all along     even: gaps up to about twice as wide are none for the wind, metres     from: how many metres from the sea it begins */
+export const HEAPS={
+ rock:{front:.62,back:.80,cap:.55,reach:7,wild:.4},ribs:{front:.62,back:.62,cap:.42,reach:4.4,lip:1,even:.35,wild:.7},skull:{front:.45,back:.70,cap:.50,reach:5,lip:.5,even:.15,wild:.6},wrack:{front:.90,back:.80,cap:.42,reach:3.6,lip:1},fish:{front:.5,back:.6,cap:.40,reach:3},shelf:{front:.40,back:.50,cap:.55,rise:22,reach:2.6,lip:1},
+ giant:{front:.5,back:.5,cap:.90,reach:2.4,lip:1},nest:{front:.6,back:.7,cap:.55,reach:3,lip:.7},spur:{front:.35,back:.5,cap:.90,reach:3},cliff:{front:.30,back:.4,cap:.90,reach:2.5},arch:{front:.30,back:.4,cap:.90,reach:2.5}};
 /* THE TWO GROUNDS OF THE SURF STALKERS, at the mouth of the river and before the cave. Where the sea ends there: a strip the waves keep wet, then shallows one can fight in, no deeper than forty centimetres; and where they end, a trough. In there the stalkers lie and swim, out of it nobody can wade.
    x: from the first to the second and from the last back to the third the shallows are eased into the common beach     shallows: metres out from the sea's edge     trough: its middle line, half its width, how deep     */
 export const MOUTHS=[
