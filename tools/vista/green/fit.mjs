@@ -27,6 +27,11 @@ const inside=(q,x,y)=>{let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++){co
 // which of the four stones a point of their sculpt belongs to
 const STONE={a:(x,z)=>x<-.17&&z<.1&&(z>-.148||x<-.19&&z>-.23),b:(x,z)=>z<-.14&&x<.2&&!(x<-.19&&z>-.23),c:(x,z)=>z>.16&&x<.25,d:(x,z)=>x>.25&&z>-.15&&z<.27};
 const WOOD={size:2048,tint:[1,1,1]};
+// the ploughed slabs, five metres long; x of the sculpt is how high: .050 the floor of the groove, .085 the slabs
+// the earth in the hole, which came out as red as a flower pot
+const SOIL=(q,i)=>{const r=q[i],b=q[i+2],k=Math.min(1,Math.max(0,(r/(b+1)-1.35)/.3));q[i]*=1-.42*k;q[i+1]*=1-.34*k;q[i+2]*=1-.22*k};
+const KING=[.90,.86,.89],wob=(a,q)=>(Math.sin(a*3+q)+Math.sin(a*5+q*2.1)*.8+Math.sin(a*11+q*.7)*.5)/2.3,bend=([X,Y,Z],R)=>[Math.sin(X/R)*(R+Z),Y,Math.cos(X/R)*(R+Z)-R],SCAR=(x,y,z)=>{const s=z*40,w=.088+.016*Math.sin(s*.9)+.012*Math.sin(s*2.3+1)+.008*Math.sin(s*5.1),e=Math.max(Math.abs(y-.008)-w,(Math.abs(z)-.40)*.45);return[-z*5.1,x<.002?-.05:Math.max(-.05,.110+(x-.050)*(x>.050?1.15:.45)*Math.max(0,1-Math.max(0,e)*14)-Math.max(0,e)*1.7),-(y-.008)*5.1]};
+const GROOVE=(x,y,z)=>{const e=Math.max(Math.abs(z)-.462,(Math.abs(y)-.272)*1);return[-z*5.1,x<.002?-.05:.14+(x-.050)*(x>.050?1.45:.45)-Math.max(0,e)*2.4,-y*5.1]};
 export const PIECES={
  'road_wall':{...EDGE,to:quad({at:[[.236,-.448],[.135,.485],[-.236,.438],[-.133,-.487]],L,W,low:-.174,top:[.166,.174],H})},
  'road_wall_wave':{...EDGE,to:quad({at:[[.156,-.461],[.057,.483],[-.155,.461],[-.041,-.483]],L,W,low:-.155,top:[.143,.156],H})},
@@ -101,6 +106,21 @@ export const PIECES={
  // one stone of a waystone, lying along x
  old_drum:{want:9000,err:.004,size:2048,tint:[.92,.90,.93],to:(x,y,z)=>[x*1.53,(y+.368)*1.53-.13,z*1.53]},
  // a low dish, its edge pressed under the ground
+ // --- the Quarry King's court. Painted straight from above: the sculpts of the groove and of the sunk place stand upright, their good face at +x; only that face is kept. They lie ON the watch floor, whose carving stands up to .10 (few points .13): the lowest stone that is to be seen is therefore at .11, the rim goes down through it
+ king_groove:{want:9000,err:.0024,size:2048,tint:KING,drop:x=>x<-.02,to:GROOVE},
+ // the same, bent round a middle eight metres to its far side (-z)
+ king_groove_bend:{raw:'king_groove',want:9000,err:.0024,size:2048,tint:KING,drop:x=>x<-.02,to:(x,y,z)=>bend(GROOVE(x,y,z),8)},
+ king_sunk:{want:12000,err:.0026,size:2048,tint:KING,drop:x=>x<-.015,to:(x,y,z)=>{const r=Math.hypot(y,z);return[-z*4.5,x<-.002?-.05:.16+(x-.012)*(x>.012?2.1:.5)-Math.max(0,r-.455)*2.2,-y*4.5]}},
+ king_hole:{paint:SOIL,want:12000,err:.0026,size:2048,tint:KING,matt:.5,drop:(x,y)=>y<-.044,to:(x,y,z)=>{const r=Math.hypot(x,z);return[-z*3.9,.17+(y+.033)*(r<.24?1.6:1.5)-Math.max(0,r-.455)*2.4,x*3.9]}},
+ // the slab that was in it; its four hair-thin roots under the edge stay in the ground
+ // the same three without the slabs round them, for the carved floor: only the wound, its rim uneven and going down through the carving, which runs up to it
+ king_scar:{raw:'king_groove',want:5000,err:.0022,size:2048,tint:KING,drop:(x,y,z)=>x<-.02||y<-.13||y>.145,to:SCAR},
+ king_scar_bend:{raw:'king_groove',want:5000,err:.0022,size:2048,tint:KING,drop:(x,y,z)=>x<-.02||y<-.13||y>.145,to:(x,y,z)=>bend(SCAR(x,y,z),8)},
+ king_scar_hit:{raw:'king_sunk',want:8000,err:.0024,size:2048,tint:KING,drop:(x,y,z)=>x<-.015||Math.hypot(y,z)>.42,to:(x,y,z)=>{const r=Math.hypot(y,z),e=r-.245-.075*wob(Math.atan2(y,z),5)*1.2;return[-z*4.5,x<-.002?-.05:.112+(x-.012)*(x>.012?1.7:.5)-Math.max(0,e)*1.1,-y*4.5]}},
+ king_scar_hole:{raw:'king_hole',paint:SOIL,want:8000,err:.0024,size:2048,tint:KING,matt:.5,drop:(x,y,z)=>y<-.044||Math.hypot(x,z)>.40,to:(x,y,z)=>{const r=Math.hypot(x,z),e=r-.235-.05*wob(Math.atan2(x,z),3);return[-z*3.9,.112+(y+.033)*1.35-Math.max(0,e)*1.3,x*3.9]}},
+ king_slab:{want:4500,err:.0028,size:1024,tint:KING,matt:.5,to:(x,y,z)=>[-z*1.75,(y+.055)*1.55,x*1.75]},
+ king_heap:{want:20000,err:.0026,size:2048,tint:[.88,.84,.77],to:(x,y,z)=>[-z*4.3,(y+.085)*5.2-.02,x*4.3]},
+ king_trunk:{want:17000,err:.0026,size:2048,tint:[.74,.76,.78],paint:(q,i)=>{const g=(q[i]*.3+q[i+1]*.6+q[i+2]*.1)*.42;for(let k=0;k<3;k++)q[i+k]=q[i+k]*.58+g},to:(x,y,z)=>[x*6.2,(y+.073)*6.2-.06,z*6.2]},
  hog_wallow:{want:9000,err:.003,size:2048,matt:.72,tint:[.50,.46,.42],to:(x,y,z)=>{const e=(x/.31)**2+(z/.49)**2;return[-z*4.3,(y+.033)*2.6+.035-Math.max(0,e-.60)*.5,x*4.3]}},
  // these go to <raw>/<name>/thin.glb; meadow.mjs adds the shoots and the loose hay
  old_stump:{want:14000,err:.004,size:2048,tint:[.92,.92,.95],to:(x,y,z)=>[-z*2.25,(y+.197)*2.6-.06,x*2.25]},
