@@ -14,6 +14,7 @@ export const SCENES={
  stop_run:{set:'torch',to:2.4,do:[[0,'go 1 0'],[1,'stop']],from:.9},stop_sprint:{set:'torch',to:3,do:[[0,'shift 1'],[0,'go 1 0'],[1.4,'stop'],[1.4,'shift 0']],from:1.3},stop_left:{set:'torch',to:2.4,do:[[0,'go -1 0'],[1.15,'stop']],from:1.05},stop_thorn:{set:'thorn',to:2.6,do:[[0,'go 1 0'],[1,'stop']],from:.9},
  turn_tap:{set:'torch',to:1.6,do:[[.2,'go 1 0'],[.27,'stop']]},turn_about:{set:'torch',to:1.6,do:[[.2,'go -.56 -.83'],[.30,'stop']]},turn_thorn:{set:'thorn',to:1.6,do:[[.2,'go -.56 -.83'],[.30,'stop']]},
  pick:{set:'torch',to:1.8,do:[[.2,'pick']]},fire:{set:'torch',to:4,do:[[0,'fire 1']]},cold:{set:'torch',to:4,do:[[0,'cold 1']]},seize:{set:'torch',to:3.5,do:[[.2,'seize'],[1.8,'free']]},
+ /* when he may act again: pressed early, in time, late, and twice within a roll's rest */press_roll:{set:'torch',to:3.6,do:[[.2,'hit 90 1 20'],[.28,'roll'],[1.0,'hit 180 1 20'],[1.22,'roll'],[1.75,'roll'],[2.1,'roll'],[2.5,'hit 0 1.5 30'],[3.0,'roll']]},press_cut:{set:'torch',to:4,do:[[.2,'hit -90 .4 8'],[.3,'press r'],[.34,'up r'],[1.3,'hit 0 1 20'],[1.63,'press r'],[1.66,'up r'],[2.0,'hit 180 1 20'],[2.05,'go 1 0'],[2.7,'press r'],[2.75,'up r'],[3.1,'roll'],[3.2,'press r'],[3.25,'up r']]},
  wade:{set:'torch',at:'wade',to:4,do:[[0,'go 1 0'],[2.2,'stop']]},wade_deep:{set:'torch',at:'deep',to:4,do:[[0,'go 1 0'],[2.2,'stop']]},
 };
 const same=()=>{let n=7919;window.DICE=k=>{n=k*7919};Math.random=()=>{n=(n+0x6D2B79F5)|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
