@@ -2,7 +2,7 @@
      the front   comes up the pipe, from its foot toward the mouth, against whoever goes in, and is spent in the Swallow (ground.js: force)
      the wind    blows out of the pipe, toward him, and stops where he stands N.warn seconds before the water is there; it comes back when the bed is dry
      the water   rises at once, stands, runs off; it shines, and there is no other light here but what he carries
-     the ribs    foam hangs in their rough edges and goes on shining for N.shine seconds: nothing but itself is lit by it
+     the ribs    foam hangs in their rough edges and goes on shining, after N.shine seconds a third of it, until the next one: nothing but itself is lit by it
    Nothing on the glass says any of it */
 import * as THREE from 'three';import {surface} from '../material.js';import {N} from './numbers.js';import {BREATH,cl,ss} from './ground.js';
 const ROWS=440,ACROSS=[-6.4,-5.4,-4,-2.6,-1,.8,2.6,4.4,5.8,6.9],STEP=.55,FROM=BREATH.from-15,END=FROM+440*.55,/* metres behind the front, beside the line, power, range. The first runs ahead of it, along the wall */LAMPS=[[-N.glow*.45,3.4,16,Math.max(4,N.glow*.95)],[0,-3.2,30,15],[0,1.6,34,16],[0,5,24,14],[7,0,20,14],[15,0,16,14],[25,0,14,15]],SLIVERS=230,NONE=-400,TAU=Math.PI*2,M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),S=new THREE.Vector3(),O=new THREE.Vector3();
@@ -19,7 +19,7 @@ export class Wave{
  since(s){return this.t-this.t0-(BREATH.length-s)/N.speed}
  get round(){return Math.max(N.every,(BREATH.to-BREATH.from)/N.speed+N.stands+N.runs_off+2)}
  // 0..1 how much the foam in a rib still shines. There has always been a wave before this one
- shine(s){let q=this.since(s);if(q<0)q+=this.round;return q<0?0:ss(0,.4,q)*(.34+.66*Math.exp(-q*.07))*(1-ss(N.shine-2.5,N.shine,q))}
+ shine(s){let q=this.since(s);if(q<0)q+=this.round;return.34+(q<0?0:.66*ss(0,.4,q)*Math.exp(-q*2.8/Math.max(N.shine,1)))}
  // 1 it blows, 0 still
  wind(s){const q=this.since(s);return q<0?1-ss(0,.45,q+N.warn):ss(N.stands+N.runs_off-1,N.stands+N.runs_off+2.5,q)}
  // metres of water over the bed
