@@ -186,7 +186,7 @@ class Herd{
  tells(b,n,d){const q=b.q,F=this.F;if(!q||!F)return;const far=hyp(d.x-F.pos.x,d.z-F.pos.z);if(far>30)return;const v=q.voice||this.voice,at={id:q.id,x:d.x,z:d.z,air:q.winged,lame:q.lame},low=q.high<1.5;
   if(n==='scream'){if(this.call?.q===q){this.call=null;hears('calls',q,{},v)}}
   else if(n==='step'){if(d.hand){v?.hear('knuckles',at)}if(far<16)this.w?.trail?.press(d.x,d.z,d.hand?.09:.08,.5)}
-  else if(n==='beat'){v?.hear('flaps',at);if(low)this.wash(q,.5)}
+  else if(n==='beat'){v?.hear('flaps',{...at,press:d.press});if(low)this.wash(q,.5)}
   else if(n==='snap'){if(!q.striking)v?.hear('opens',at);if(low)this.wash(q,.8)}
   else if(n==='off')this.wash(q,1);else if(n==='fold')v?.hear('folds',at);else if(/^clack|^out/.test(n))v?.hear('clacks',at);else if(/^nibble|^shake/.test(n))v?.hear('folds',at);
   else if(n==='strike'){const h=b.r.at.head;if(b.r.clip==='stab')this.sand(h[0],d.y,h[2],Math.sin(d.yaw)*1.6,Math.cos(d.yaw)*1.6,.7);else this.wash(q,1.4)}

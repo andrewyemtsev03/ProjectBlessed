@@ -4,7 +4,7 @@
 // THREE TELLS, told apart by ear: the side snap rattles in the chest, the surge hisses while the tail beats the water twice, the tail slap lets water run from the lifted tail.
 import {ShoreSound,hears,R,cl} from './shore-snd.js';
 export {hears};
-export const LIST={'surf-part':5,'surf-runoff':2,'surf-rattle':2,'surf-hiss':2,'surf-jaws':3,'surf-belly':2,'surf-tail':3,'surf-choke':3,'surf-fallsand':1,'surf-fallwater':1,'runner-body':3/* something falls in sand: it is the same sand */};
+export const LIST={'surf-part':5,'surf-runoff':2,'surf-rattle':2,'surf-hiss':2,'surf-jaws':3,'surf-belly':2,'surf-tail':3,'surf-choke':1,'surf-fallsand':1,'surf-fallwater':1,'runner-body':3/* something falls in sand: it is the same sand */};
 export class StalkerSound extends ShoreSound{
  constructor(ear){super(ear,LIST,10)}
  hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0,wet=!!e.wet,S=(n,o)=>this.say('surf-'+n,{at,far:14,w:.1,gap:.2,...o}),a=this.blow(e),own=(n,o)=>this.tell(e.id,'surf-'+n,{at,far:20,w:.1,gap:0,...o});
