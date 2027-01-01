@@ -25,6 +25,8 @@ THE RULE: inside the gates every arm has the stone and the weather of the square
 
 The Lantern Arm (north): cairn lamps, firewood, wool and furs, sledges, plank shutters, smoke from every chimney (`place.smoke`, `Smoke` in `town-water.js`, `wgsl/town-smoke.wgsl`), grit and salt on the paving. From 64 m out rime in the shaded joints and on stone that looks north (`rimed`), from 76 m frost-split slabs; old snow only outside. Four sculpts were made with snow on them: `plain(..., clean)` and `fir` in `town-paint.js` take it off. `cairns` in `town-streets.js`: [metres out, side]. The Smithy: the forge (`FORGE`, `ANVIL` in `place-town.js`) is `place.fires[1]`: `gpu/town.js` gives it its own flame and lets both fires burn only within 32 m of him.
 
+The Harvest Arm (east): bakers' stalls, an oven with its fire in and smoke over it (`OVEN`, `EMBER`, `POT` in `place-town.js`), grain stacks with millstones, sheaves under the eaves (`sheaves` in `town-streets.js`), linen over doors, and the small mill in the gap of the tall side (`MILL`; its sails are built there and turn in `update`). Two cart ruts and some straw in the joints; chalk dust from 66 m on; the chalk road and dry grass only outside. Open to 118 m. The Crane House (114): the hall with its treadwheel on the same footprint as the others, closed; behind it over the drop a plank stage without a railing and the crane (`CRANE`).
+
 ## Build it again
 
 1. A picture (`art/`, painted with ChatGPT) becomes a sculpt in Tripo (image to model, v3.5, detailed, with PBR); export as glb.
@@ -33,9 +35,9 @@ The Lantern Arm (north): cairn lamps, firewood, wool and furs, sledges, plank sh
 4. `far.mjs .14 <names>` adds the light version of a house or parapet that the closed arms use (run it after `thin.mjs`; houses, hung houses and parapet have one).
 5. After anything has moved: `node tools/vista/gpu/bake.mjs town`. Then `node tools/vista/world/town.mjs`: the open country (`world.html`) keeps its own light copy of the town. Without it the page works but takes about 35 s to open instead of 10.
 
-To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 s (`--list` the views, `--feet` the numbers for FOOT in `town-haze.wgsl`, needed whenever a fall moves). `look.mjs <folder> [x,z,yaw ...]` takes stills in the running game. `walk.mjs <picture.png> [west | north]` walks him against the lift, the parapets and a chain. `peek.mjs` and `sheet.mjs` show single sculpts.
+To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 s (`--list` the views, `--feet` the numbers for FOOT in `town-haze.wgsl`, needed whenever a fall moves). `look.mjs <folder> [x,z,yaw ...]` takes stills in the running game. `walk.mjs <picture.png> [west | north | east]` walks him against the lift, the parapets and a chain. `peek.mjs` and `sheet.mjs` show single sculpts.
 
-## Tripo: 34 generations, one for each sculpt (`stall-nets`: task 01a2d31f-7ec3-7027-bea1-ec56f08287d5 failed there, task 01a2d325-55c0-7956-91fc-3a5fb58e1501, the second try, ran out of time; it is not in the game)
+## Tripo: 40 generations, one for each sculpt (`stall-nets`: task 01a2d31f-7ec3-7027-bea1-ec56f08287d5 failed there, task 01a2d325-55c0-7956-91fc-3a5fb58e1501, the second try, ran out of time; it is not in the game)
 
 | Sculpt | Model |
 |---|---|
@@ -51,7 +53,7 @@ To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 
 | house-stone | 01a2d2c7-8a92-74b9-a445-9e36a7921cd0 |
 | house-gallery | 01a2d2c7-d1e1-7997-9d9c-c997205b40b0 |
 | house-low (no longer used, replaced by the two hung houses) | 01a2d2ca-22fd-78ec-bfab-e4d6ebe9ea45 |
-| house-guild (three of the four halls) | 01a2d2e7-2204-701f-9230-e65214c85636 |
+| house-guild (two of the four halls) | 01a2d2e7-2204-701f-9230-e65214c85636 |
 | parapet | 01a2d2c5-a301-71c4-87b9-4957a1890e78 |
 | stall-fruit | 01a2d2cb-47a2-7799-8474-3f7f0fa66dd5 |
 | stall-copper | 01a2d2c9-eaa1-7174-a627-f1d7b210edee |
@@ -73,3 +75,9 @@ To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 
 | wood-stack | 01a2d34e-7f5b-7eff-aa8e-e94075d62fbc |
 | sledge | 01a2d34c-f5db-7193-803b-c70a8957cb8e |
 | snow-spruce | 01a2d34e-5357-759d-8992-bb8a02a43699 |
+| crane-house | 01a2d378-458f-78c1-9251-4ad649d886ac |
+| crane | 01a2d375-3270-7642-bce1-1e4643e6af67 |
+| mill (without its sails) | 01a2d376-9d75-771c-9820-0898673eb2e3 |
+| stall-bread | 01a2d37a-4640-7efc-8125-acda2a02159f |
+| grain | 01a2d376-f061-78af-b702-40576224af80 |
+| oven | 01a2d377-cc7f-75ee-abda-692a34d7181b |
