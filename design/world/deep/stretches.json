@@ -1,10 +1,11 @@
 {
  "about": "The two dungeons under the Hollow Sea, stretch by stretch. BUILD.md says it in words, assets.md what has to be made, creatures.md who lives there. Same form as ../first-green/stretches.json. Positions [x, z] and heights y in metres of world.json (0 = the sea). check.mjs proves it; node design/world/deep/check.mjs --write works out lengths and minutes",
  "speeds": {"run":4.6,"unit":"metres per second; minutes are reckoned at this speed, without a fight"},
- "limits": {"ramp":0.22,"stair":0.62,"note":"metres up in one metre on. lift: the floor itself moves, no limit"},
+ "limits": {"ramp":0.22,"stair":0.62,"step":0.42,"corner":2,"note":"metres up in one metre on. lift: the floor itself moves, no limit. step: metres; whatever is higher counts as a wall. corner: metres before and behind each bend that stay level; the slope is reckoned over what is left"},
  "views": {"normal":{"pitch":50,"dist":17.3,"fov":36,"lift":0.95},"note":"The game's isometric view. yaw as in js/wild/eye.js: 135 looks south-west, 225 south-east, 45 north-west. The hall keeps 135; each way out of it turns by a quarter, slowly, over 20 m of its finger. The Deep has the hall's own view from its door on. Going back he walks toward the eye: after 2 s in that direction the picture is led 3 m ahead of him"},
- "breath": {"every":50,"speed":6,"warn":6,"stands":7,"runs_off":5,"bed":0.9,"hit":14,"carries":6,"note":"seconds, metres a second, metres, damage. The front starts at the Last Step and runs inward to the steam floor. `warn`: so long before it the wind stops. ribs: dry places one man's height over the bed; from every point of the way the next one is nearer than he can run in `warn` seconds"},
+ "breath": {"every":50,"speed":6,"warn":6,"stands":7,"runs_off":5,"bed":0.9,"hit":14,"carries":6,"from":"gill_foot","to":"mouth_breath","rib":{"high":1.8,"top":1.8,"side":2.5,"apart":25},"glow":15,"light":{"belt":6,"torch":13,"ribs_shine":40},"note":"seconds, metres a second, metres, damage. The front bursts out at the foot of the Gills (`from`) and runs up the pipe to the Last Step, TOWARD whoever goes in; in the Swallow it is spent. `warn`: so long before it, at each place, the wind stops. rib: metres over the bed, width of its level top, length of each side, and the most that lies between the middles of two along the way. glow: metres the light of the front runs ahead of it on the walls. light: metres he sees by the lamp at his belt, by the torch in his hand; seconds the edges of the ribs shine after a wave"},
  "fields": {
+  "wave": "spent: a hand deep, no hit; none: it does not come here",
   "from_to": "nodes: the stretches hang together by them",
   "paths": "the way: [x, z, height, how it goes TO this point]: ramp if nothing is said, stair, lift",
   "rooms": "round level floors on the way or beside it (`link`); r = the free floor",
@@ -24,7 +25,7 @@
   "ember": {"colour":"#d8603a","floor":"glass and ash over red heat","air":"steam"}
  },
  "shortcuts": [
-  {"id":"long_rope","name":"The Long Rope","dungeon":"deep","from":"lift_foot","to":"road_head","opens_from":"lift_foot","points":[[-918,1553,-42],[-760,1620,-27],[-640,1648,-13],[-550,1670,-4]],"how":"a hewn groove behind the far wall with an empty sledge in it. The brake is at the foot. Let go, the weight that was the guardian pulls him up in 35 s; from then on it goes both ways","saves":"three packs and the Mason on the way back or for a second try in the same life"},
+  {"id":"long_rope","name":"The Long Rope","dungeon":"deep","from":"lift_foot","to":"road_head","opens_from":"lift_foot","points":[[-919.1,1548.5,-42],[-760,1620,-27],[-640,1648,-13],[-550,1670,-4]],"how":"a hewn groove behind the far wall with an empty sledge in it. The brake is at the foot. Let go, the weight that was the guardian pulls him up in 35 s; from then on it goes both ways","saves":"three packs and the Mason on the way back or for a second try in the same life"},
   {"id":"high_rib","name":"The High Rib","dungeon":"breath","from":"window_west","to":"throat_head","opens_from":"window_west","points":[[-1307,1474,-32],[-1330,1492,-30],[-1420,1446,-25],[-1500,1432,-22],[-1560,1392,-19.5],[-1575,1366,-19]],"how":"a dry ledge over the bed. A curtain of glass closes it; from the inside one blow brings it down","saves":"every wave between the Window and the Swallow"},
   {"id":"lamp_stone","name":"The Lamp Stone","dungeon":"cave_stair","from":"cave_mouth","to":"sea_cave","opens_from":"sea_cave","points":[[-945.69,1276.08,0.96],[-948.64,1280.12,0.96]],"how":"pushed aside from the beach (world.json: lampstone)","saves":"the long beach on the way home"}
  ],
@@ -92,7 +93,7 @@
    "screen": "to the right across the screen; the cut wall stands up the screen, the quarry drops away down the screen",
    "picture": "A broad pale road cut into the side of a black pit, with two worn grooves in it and a guardian lying on its sledge, left where the rope broke.",
    "paths": [
-    {"id":"road","points":[[-550,1670,-4],[-592,1629,-13],[-616,1603,-13],[-664,1560,-26.5]]}
+    {"id":"road","points":[[-550,1670,-4],[-592,1629,-13],[-616,1603,-13],[-664,1560,-26]]}
    ],
    "rooms": [
     {"id":"turning_place","at":[-604,1616],"r":11,"y":-13,"floor":"level slabs, grooves that cross, a windlass"}
@@ -113,7 +114,7 @@
    ],
    "length_m": 159,
    "minutes": 0.6,
-   "depth": [-4,-26.5]
+   "depth": [-4,-26]
   },
   {
    "order": 3,
@@ -131,10 +132,10 @@
    "screen": "up and to the right; he goes in at the crown of a head and out between the feet",
    "picture": "The floor is a man. A guardian seventy-six metres long was taken out of the rock here in pieces, and he walks through the hollow it left: head, throat, chest, belt, legs.",
    "paths": [
-    {"id":"body","points":[[-664,1560,-26.5],[-671,1562,-27.4],[-694,1570,-27.4],[-740,1588,-27.4]]}
+    {"id":"body","points":[[-664,1560,-26],[-677,1564.5,-27.4],[-694,1570,-27.4],[-740,1588,-27.4]]}
    ],
    "rooms": [
-    {"id":"head","at":[-673,1563],"r":8,"y":-27.4,"floor":"a round bowl, smooth, a nose-shaped rib of rock left standing at its edge"},
+    {"id":"head","at":[-680,1565.5],"r":6,"y":-27.4,"floor":"a round bowl, smooth, a nose-shaped rib of rock left standing at its edge"},
     {"id":"chest","at":[-696,1571],"r":13.5,"y":-27.4,"floor":"level, chisel lines running outward like ribs"},
     {"id":"hand_bay","at":[-703,1592],"r":5,"y":-27.4,"floor":"the hollow of an open hand","link":[[-699,1578],[-703,1592]]}
    ],
@@ -152,7 +153,7 @@
    ],
    "length_m": 81,
    "minutes": 0.3,
-   "depth": [-26.5,-27.4]
+   "depth": [-26,-27.4]
   },
   {
    "order": 4,
@@ -207,7 +208,7 @@
    "screen": "up and to the right; the stone people stand in a half ring up the screen",
    "picture": "Thirty stone people pull one stone rope round the far side of a round floor; the last place in the row is empty, and the man who carves it stands there and fits.",
    "paths": [
-    {"id":"floor","points":[[-812,1545,-27.4],[-848,1556,-27.4],[-880,1562,-27.4]]}
+    {"id":"floor","points":[[-812,1545,-27.4],[-848,1556,-27.4],[-866,1562,-27.4],[-880,1570,-27.4]]}
    ],
    "rooms": [
     {"id":"rope_floor","at":[-848,1556],"r":17,"y":-27.4,"floor":"level, pale chips, the rope inlaid as a raised band"}
@@ -222,7 +223,7 @@
     {"id":"mason","kind":"The Mason","count":1,"room":"rope_floor","r":12,"lone":true,"note":"he works; blow, pause, blow"}
    ],
    "chests": [],
-   "length_m": 70,
+   "length_m": 73,
    "minutes": 0.3,
    "depth": [-27.4,-27.4]
   },
@@ -239,27 +240,28 @@
    "to": "lift_foot",
    "width": 6,
    "head": 8,
-   "screen": "down: the floor itself sinks, the shaft walls slide up past him",
-   "picture": "A round stone floor sinks on four ropes, and as it lands a guardian rises out of the black water beside it, streaming, until they stand eye to eye.",
+   "screen": "he steps on from the left and leaves to the right, both on the far half of the disc, so that the floor he came from never stands between him and the eye. Then the floor sinks and the wall up the screen slides up past him",
+   "picture": "The floor that sinks is a face. He stands on it, going down, and a shadow is drawn over it from the brow to the mouth, slowly, like a cloth.",
    "paths": [
-    {"id":"lift","points":[[-880,1562,-27.4],[-893,1559,-27.4],[-901,1557,-27.4],[-901,1557,-42,"lift"],[-909,1555,-42],[-918,1553,-42]]}
+    {"id":"lift","points":[[-880,1570,-27.4],[-892.5,1575.1,-27.4],[-901,1557,-27.4],[-901,1557,-42,"lift"],[-919.1,1548.5,-42]]}
    ],
    "rooms": [
-    {"id":"platform","at":[-901,1557],"r":8.5,"y":-27.4,"floor":"a stone disc 17 m wide, rope rings at its rim, a kerb of .5 m","moves":true},
+    {"id":"platform","at":[-901,1557],"r":8.5,"y":-27.4,"floor":"a stone disc 17 m wide, a face cut a thumb deep into it, a kerb of .5 m","moves":true},
     {"id":"shaft_foot","at":[-901,1557],"r":8.5,"y":-42,"floor":"the same disc, landed"}
    ],
-   "light": "a shaft of white light straight down the middle; the disc carries its own circle of it with it",
+   "light": "one white opening high in the far wall. Its light falls slanting on the disc; in the second half of the way the rising weight comes before it, and at the landing only the lowest third still lies in full light. What is in shadow keeps half of it: every mark on the floor can be read",
    "sea": "water runs down the far wall in one thin sheet",
    "landmarks": [
-    {"id":"rising_guardian","name":"The guardian that comes up","at":[-909,1571],"y":-42,"size":[4.5,9,5],"asset":"green/guardian","above":"out of the water come a brow, shoulders, knees, three metres beyond the kerb: he is the weight, as heavy as the floor","far":true},
-    {"id":"brake","name":"The brake","at":[-896,1565],"y":-27.4,"size":[1.5,1.2,1],"asset":"NEW lift_floor, its brake","above":"a stone lever in a ring of worn floor; down below its twin","far":true}
+    {"id":"floor_face","name":"The face he stands on","at":[-901,1557],"y":-27.4,"size":[17,0.1,17],"asset":"NEW lift_floor","above":"a great calm human face, looking straight up, worn flat by feet: closed eyes as long as he is, the brow at the top of the picture, the mouth at the bottom","bare":true},
+    {"id":"shadow","name":"The weight, and its shadow","at":[-909,1565],"y":-42,"size":[14.3,2.9,3.7],"asset":"green/guardian_fallen_worn","above":"he sees it only as it passes: for about two seconds a wet stone shoulder slides up beyond the far kerb. After that it is the edge of a shadow that moves over the face under him, from the brow down","far":true,"rises":[-42,-27.4],"light":[-910.9,1566.9,-19]},
+    {"id":"brake","name":"The brake","at":[-900.9,1563.4],"y":-27.4,"size":[1.1,1.5,1.1],"asset":"NEW lift_floor, its brake","above":"a stone lever near the far edge of the disc; one more at each landing calls the floor","far":true,"small":true}
    ],
    "creatures": [
     {"id":"lift_ropes","kind":"Rope men","count":5,"room":"platform","r":7,"note":"they swing over from three ledges, two and two and one, while it sinks: 30 s for 14.6 m"}
    ],
    "chests": [],
-   "length_m": 39,
-   "minutes": 0.1,
+   "length_m": 53,
+   "minutes": 0.2,
    "depth": [-27.4,-42]
   },
   {
@@ -278,7 +280,7 @@
    "screen": "up and to the right over a low bridge; black water on both sides",
    "picture": "A low bridge over water so still that the bridge, he and his torch hang in it a second time, upside down; until one ring runs across it.",
    "paths": [
-    {"id":"bridge","points":[[-918,1553,-42],[-962,1540,-42],[-1000,1520,-42],[-1014,1512,-42]]}
+    {"id":"bridge","points":[[-919.1,1548.5,-42],[-962,1540,-42],[-1000,1520,-42],[-1014,1512,-42]]}
    ],
    "rooms": [
     {"id":"mid_pier","at":[-962,1540],"r":11,"y":-42,"floor":"the round head of a great pier, slabs, a hand of water"}
@@ -287,13 +289,13 @@
    "sea": "a mirror, 3 m deep; it gives him back at the nearest steps",
    "landmarks": [
     {"id":"low_bridge","name":"The low bridge","at":[-985,1529],"y":-42,"size":[75,2,6],"asset":"green/bridge_span x7","above":"the pale deck and under it the same deck again","bare":true},
-    {"id":"sunk_face","name":"A face under the water","at":[-944,1562],"y":-44,"size":[14,3,5],"asset":"green/guardian_fallen_worn","above":"two closed eyes two metres down, seen only while his light is over them","bare":true}
+    {"id":"sunk_face","name":"A face under the water","at":[-944,1560],"y":-44,"size":[8,5.8,5],"asset":"green/half_guardian","above":"two closed eyes two metres down, seen only while his light is over them","bare":true}
    ],
    "creatures": [
     {"id":"still_divers","kind":"Shell divers","count":4,"room":"mid_pier","r":8,"note":"the ring on the water is their warning"}
    ],
    "chests": [],
-   "length_m": 105,
+   "length_m": 103,
    "minutes": 0.4,
    "depth": [-42,-42]
   },
@@ -353,16 +355,17 @@
    "to": "throat_head",
    "width": 7,
    "head": 4,
+   "wave": "spent",
    "screen": "a spiral: first down and to the right, then round, then up and to the left",
-   "picture": "A black spiral going down like water in a drain, and along its inner edge a thread of blue light that runs ahead of him.",
+   "picture": "A black spiral going down like water in a drain, and up out of it, along the inner edge, a thread of blue light comes to meet him, touches his boots and goes back down.",
    "paths": [
-    {"id":"spiral","points":[[-1632,1330,0.5],[-1650,1334,-3.5],[-1656,1352,-7.2],[-1640,1368,-11.2],[-1610,1372,-15],[-1575,1366,-19]]}
+    {"id":"spiral","points":[[-1632,1330,0.5],[-1650,1334,-3.5,"stair"],[-1656,1352,-6.3],[-1640,1368,-10],[-1610,1372,-14.8],[-1575,1366,-19]]}
    ],
    "rooms": [
-    {"id":"first_rib","at":[-1640,1368],"r":5,"y":-11.2,"floor":"the first rib: rough black stone a man's height over the bed"}
+    {"id":"first_rib","at":[-1640,1368],"r":5,"y":-10,"floor":"the first rib: rough pale-edged rock 1.8 m over the bed"}
    ],
-   "light": "day for twelve steps; then his torch, and it comes back from everywhere, small and red, in black glass",
-   "sea": "every 50 s the sea falls in over the Last Step and runs down the bed past him",
+   "light": "day for twelve steps; then the lamp at his belt, which comes back from everywhere, small and red, in black glass",
+   "sea": "what is left of each wave comes up to him here: a hand deep, glowing, without force. It spills over the Last Step and runs back down",
    "ribs": [[-1632,1330],[-1643,1332],[-1655,1343],[-1652,1357],[-1640,1368],[-1625,1371],[-1610,1372],[-1592,1370],[-1575,1366]],
    "landmarks": [
     {"id":"last_hewn","name":"The last hewn step","at":[-1657,1336],"y":-3.5,"size":[9,0.3,2],"asset":"assets/shore/stair.glb","above":"a straight pale edge, and behind it nothing is straight any more","bare":true},
@@ -388,15 +391,15 @@
    "width": 10,
    "head": 8,
    "screen": "up and to the left; the wall curves up the screen, down the screen the bed falls off into the channel",
-   "picture": "The wave comes: a blue line of light across the whole throat, and for two seconds he sees everything, the folds of the glass, the next rib, and what was standing between him and it.",
+   "picture": "Far up the picture the black wall turns blue. Then the line of the wave comes round the bend toward him, and for two seconds he sees everything: the folds of the glass, the next rib, and what was standing between him and it.",
    "paths": [
     {"id":"throat","points":[[-1575,1366,-19],[-1535,1372,-21.5],[-1510,1395,-24],[-1480,1417,-26],[-1456,1416,-26],[-1410,1410,-28.5]]}
    ],
    "rooms": [
     {"id":"wide_throat","at":[-1468,1417],"r":12,"y":-26,"floor":"black glass in low folds; two ribs cross it"}
    ],
-   "light": "none but his torch, and the sea fire in the wave",
-   "sea": "the bed fills .5 to .9 m for 7 s, the front runs 6 m/s",
+   "light": "his own, six metres; the dim blue edges the last wave has left on the ribs; and the sea fire of the next",
+   "sea": "the front comes toward him at 6 m/s, the bed stands .9 m deep for 7 s, then it drains away ahead of him, downhill",
    "ribs": [[-1575,1366],[-1555,1369],[-1535,1372],[-1517,1388],[-1498,1404],[-1480,1417],[-1456,1416],[-1434,1413],[-1410,1410]],
    "landmarks": [
     {"id":"folds","name":"The folds","at":[-1500,1395],"y":-25,"size":[60,1,10],"asset":"NEW glass_bed x8","above":"frozen ripples that catch the torch as moving red lines","bare":true},
@@ -429,17 +432,17 @@
     {"id":"rims","points":[[-1410,1410,-28.5],[-1378,1434,-30],[-1368,1441,-30],[-1344,1458,-30],[-1330,1464,-30.5],[-1307,1474,-32]]}
    ],
    "rooms": [
-    {"id":"great_blister","at":[-1355,1450],"r":13,"y":-30,"floor":"the one bowl that is filled: fine black sand and water to the ankle"}
+    {"id":"great_blister","at":[-1355,1450],"r":13,"y":-30,"floor":"the one bowl that is filled: fine black sand and water to the ankle, a hump of rock in the middle, its rim dry all round"}
    ],
-   "light": "the bowls: sea fire for 20 s after each wave, then dark, then only his torch",
+   "light": "the bowls: sea fire for 20 s after each wave, then dark again but for the ribs",
    "sea": "1.5 to 3 m in the bowls: it throws him back on the nearest rim, 8 damage. The rims stay dry",
-   "ribs": [[-1410,1410],[-1394,1422],[-1378,1434],[-1368,1441],[-1344,1458],[-1330,1464],[-1307,1474]],
+   "ribs": [[-1410,1410],[-1394,1422],[-1378,1434],[-1368,1441],[-1356,1449.5],[-1344,1458],[-1330,1464],[-1307,1474]],
    "landmarks": [
     {"id":"honeycomb","name":"The bowls","at":[-1385,1452],"y":-32,"size":[40,3,24],"asset":"NEW glass_blister in three sizes x14","above":"rings of thin light round black","bare":true},
     {"id":"whole_one","name":"The one that did not burst","at":[-1343,1476],"y":-30,"size":[9,5,9],"asset":"NEW glass_blister, whole","above":"a black dome; in the glow of a wave one sees that something lies curled in it, empty: the skin of the Plated One","far":true}
    ],
    "creatures": [
-    {"id":"blister_fords","kind":"Ford crabs","count":5,"room":"great_blister","r":9,"note":"they come in with the wave and dig in when it goes"}
+    {"id":"blister_fords","kind":"Ford crabs","count":5,"room":"great_blister","r":9,"note":"the wave brings them; they dig in when it goes"}
    ],
    "chests": [
     {"id":"dry_bowl","at":[-1374,1424],"y":-30.4,"hidden":"in the one small bowl that stays dark when all others glow: it has a crack and is empty"}
@@ -470,7 +473,7 @@
     {"id":"well_floor","at":[-1290,1483],"r":18,"y":-32,"floor":"white shell sand on glass, a low island in the middle, a worn track round it"}
    ],
    "light": "the sun through the hollow rock called the Calf, 50 m up: a disc 9 m wide that moves half a metre in a minute",
-   "sea": "the wave runs round the island in the worn track and leaves by the east side",
+   "sea": "the wave comes in by the east side, runs round the island in the worn track and leaves to the west",
    "ribs": [[-1307,1474],[-1290,1482],[-1273,1494]],
    "landmarks": [
     {"id":"pillar","name":"The pillar of day","at":[-1290,1483],"y":-32,"size":[9,0.1,9],"asset":"(light)","above":"a white disc with dust and spray in it; what stands in it is seen, what stands outside is a shape","bare":true},
@@ -507,14 +510,14 @@
    "rooms": [
     {"id":"gill_floor","at":[-1241,1522],"r":11,"y":-35.5,"floor":"warm grey ash, glass blades at its far rim"}
    ],
-   "light": "from below: red heat behind the blades, brighter for 6 s after each wave has gone down",
-   "sea": "the wave is thin here, .3 m, and hisses",
+   "light": "from below: red heat behind the blades. It sinks when the wind stops and flares when the wave bursts out",
+   "sea": "here it is born: it bursts out between the last blades at the foot of the stretch, white first, then blue, and it is at its strongest",
    "ribs": [[-1273,1494],[-1257,1508],[-1241,1522],[-1226,1535],[-1215,1545]],
    "landmarks": [
     {"id":"blades","name":"The blades","at":[-1246,1543],"y":-35.5,"size":[26,7,4],"asset":"NEW glass_blade x12","above":"a comb of black lines on red, always up the screen","far":true}
    ],
    "creatures": [
-    {"id":"gill_thieves","kind":"Palm thieves","count":5,"room":"gill_floor","r":8,"note":"pale; the hiss of the wave covers his steps for 4 s"}
+    {"id":"gill_thieves","kind":"Palm thieves","count":5,"room":"gill_floor","r":8,"note":"pale; the roar of the wave covers his steps for 4 s"}
    ],
    "chests": [],
    "length_m": 77,
@@ -524,7 +527,7 @@
   {
    "order": 14,
    "id": "long_out",
-   "name": "Where It Breathes Out",
+   "name": "The Fire Under the Floor",
    "dungeon": "breath",
    "piece": 5,
    "danger": 4,
@@ -535,7 +538,7 @@
    "width": 7,
    "head": 10,
    "screen": "up and to the left; at its end the view goes round by a quarter into the hall",
-   "picture": "A floor of thin black glass with fire under it: he walks over a slow red river, and the white breath comes up through the cracks and runs back the way he came.",
+   "picture": "A floor of thin black glass with fire under it: he walks over a slow red river, and white steam stands over the cracks. Behind him he hears the wave go, away from him, for the first time.",
    "paths": [
     {"id":"out","points":[[-1215,1545,-38],[-1170,1545,-40.5],[-1125,1536,-42],[-1088,1510,-42]]}
    ],
@@ -543,8 +546,8 @@
     {"id":"steam_floor","at":[-1125,1536],"r":9,"y":-42,"floor":"glass a hand thick, cracks that are always the same"}
    ],
    "light": "red from below, white steam over it; then the first pale slab of the hall, grey",
-   "sea": "here it ends: what is left of each wave turns to steam, and the steam is the breath",
-   "ribs": [[-1215,1545],[-1192,1545],[-1170,1545],[-1147,1540],[-1125,1536],[-1106,1523],[-1088,1510]],
+   "sea": "none. The sea seeps in under this floor and boils; the wave leaves by the blades behind him. Here nothing reaches him",
+   "wave": "none",
    "landmarks": [
     {"id":"fire_river","name":"The fire under the floor","at":[-1150,1543],"y":-46,"size":[90,1,14],"asset":"NEW ember_floor","above":"a red river with black floes, moving as slowly as a clock hand","bare":true},
     {"id":"last_chisel","name":"Where the carvers broke through","at":[-1096,1516],"y":-42,"size":[6,4,2],"asset":"NEW cut_wall, broken edge","above":"pale cut stone ends like a torn page, and black glass begins","bare":true}
@@ -667,7 +670,7 @@
    "screen": "up and to the right, and round to the left; then the eye of the sea cave (js/shore-eye.js, `hall`)",
    "picture": "A line of warm light on the floor, as thin as a knife, under a slab that does not move from this side.",
    "paths": [
-    {"id":"last","points":[[-935,1350,-19],[-922,1300,-11],[-924,1262,-5.5],[-929,1255,-4],[-938.6,1266.4,0.6,"stair"],[-945.69,1276.08,0.96]]}
+    {"id":"last","points":[[-935,1350,-19],[-922,1300,-11],[-924,1262,-4.6],[-929,1255,-4.6],[-938.6,1266.4,0.6,"stair"],[-945.69,1276.08,0.96]]}
    ],
    "rooms": [
     {"id":"lamp_landing","at":[-938.6,1266.4],"r":4,"y":0.6,"floor":"a landing of worn steps"}
