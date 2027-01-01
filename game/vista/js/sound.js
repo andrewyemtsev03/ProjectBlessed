@@ -278,7 +278,7 @@ import { held } from './unheard.js';
 const EVERYWHERE = new Set(['boot_leather']);
 // HIS STEPS OUT OF THE PASSAGES OF ONE WALKER (snd/steps/, made by tools/vista/sound/steps/steps.py): which of the old sets a ground takes the place of, and how loud he walks, runs and sprints on it. Each gait has recordings of its own, and each of his two feet (a, b).
 // The loudness is that of the loudest twentieth of a second. A ground whose set is held back (unheard.js) keeps the old one.
-const STRIDES = { stone: { was: 'step_stone', walk: -29, run: -29, sprint: -28.6 }, boards: { was: 'step_plank', walk: -29.5, run: -29.4, sprint: -28.6 } };
+const STRIDES = { stone: { was: 'step_stone', walk: -32, run: -32, sprint: -31.6 }, boards: { was: 'step_plank', walk: -31.5, run: -33.4, sprint: -30.6 }, sand: { was: 'step_drift', walk: -34, run: -34, sprint: -33.2 }, paving: { was: 'step_paving', walk: -33, run: -33, sprint: -34.4 }, slab: { was: 'step_slab', walk: -32.5, run: -32.5, sprint: -33 }, snow: { was: 'step_snow', walk: -31.5, run: -31.5, sprint: -31 }, deepsnow: { was: 'step_deepsnow', walk: -32.5, run: -32.5, sprint: -32 } };
 for (const [n, s] of Object.entries(STRIDES)) for (const m of ['walk', 'run', 'sprint']) for (const f of 'ab') KIND[`${n}_${m}_${f}`] = { ...KIND[s.was], lufs: s[m], rate: .03, vary: 1, was: s.was };
 const STRIDE = Object.fromEntries(Object.entries(STRIDES).map(([n, s]) => [s.was, n]));
 const SOIL = { earth: 'step_earth', stubble: 'step_stubble', straw: 'step_straw', ash: 'step_ash' };
@@ -1066,6 +1066,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     const n = STRIDE[name]; if (n) { const s = `${n}_${stride.gait}_${stride.side < 0 ? 'b' : 'a'}`; if (groups[s]) return play(s, { ...o, rate: 1 }); }
     return play(name, o);
   }
+  // the same ground under something else of his: a fall, a roll
+  function beneath(name, o) { const s = `${STRIDE[name]}_run_${Math.random() < .5 ? 'a' : 'b'}`; return play(groups[s] ? s : name, o); }
 
   // ---- what the game can call --------------------------------------------------------------------------------------
 
@@ -1120,13 +1122,13 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       if (field) {
         if (!TUMBLE[kind]) return null;
         const p = point(pos), on = soil(surface, p), level = clamp(weight, 0, 1.5);
-        if (on !== 'earth' && kind !== 'drag') play(SOIL[on], { pos: p, level: level * (kind === 'fall' ? 1.2 : .9), delay: kind === 'rise' ? .35 : .01, rate: .85 });  // what he lands in, over the thud
+        if (on !== 'earth' && kind !== 'drag') beneath(SOIL[on], { pos: p, level: level * (kind === 'fall' ? 1.2 : .9), delay: kind === 'rise' ? .35 : .01, rate: .85 });  // what he lands in, over the thud
         return play(TUMBLE[kind], { pos: p, level });
       }
       if (works) {
         if (!TOPPLE[kind]) return null;
         const p = point(pos), on = paving(surface, p), level = clamp(weight, 0, 1.5);
-        if (on !== 'brick' && kind !== 'drag') play(FLOOR[on], { pos: p, level: level * (kind === 'fall' ? 1.2 : .9), delay: kind === 'rise' ? .4 : .01, rate: .88 });
+        if (on !== 'brick' && kind !== 'drag') beneath(FLOOR[on], { pos: p, level: level * (kind === 'fall' ? 1.2 : .9), delay: kind === 'rise' ? .4 : .01, rate: .88 });
         if (on === 'shards') play('shard_scatter', { pos: p, level: level * (kind === 'drag' ? .3 : .9), delay: kind === 'rise' ? .3 : .05 });
         return play(TOPPLE[kind], { pos: p, level });
       }
@@ -1134,7 +1136,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         if (!TUMULT[kind]) return null;
         const p = point(pos), on = tiles(surface, p), level = clamp(weight, 0, 1.5), late = kind === 'rise' ? .4 : .01;
         if (kind !== 'drag') {
-          if (on === 'dust') play('step_dust', { pos: p, level: level * 1.2, delay: late, rate: .85 });
+          if (on === 'dust') beneath('step_dust', { pos: p, level: level * 1.2, delay: late, rate: .85 });
           if (on === 'bone' || on === 'glass') {
             play(on === 'bone' ? 'step_bone_snap' : 'step_glass_crack', { pos: p, level: level * (kind === 'fall' ? 1.2 : .8), delay: late, rate: .88 });
             play(on === 'bone' ? 'bone_scatter' : 'glass_scatter', { pos: p, level: level * .9, delay: late + .05 });
@@ -1146,7 +1148,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         const on = footing(surface, point(pos)), name = (on === 'sand' ? SINK : SPRAWL)[kind]; if (!name) return null;
         const p = point(pos), level = clamp(weight, 0, 1.5), late = kind === 'rise' ? .4 : .01;
         if (kind !== 'drag' && on === 'rubble') play('step_rubble_slip', { pos: p, level: level * (kind === 'fall' ? 1.2 : .8), delay: late, rate: .88 });
-        if (kind !== 'drag' && kind !== 'slide' && on === 'paving') play('step_paving', { pos: p, level: level * .9, delay: late, rate: .85 });
+        if (kind !== 'drag' && kind !== 'slide' && on === 'paving') beneath('step_paving', { pos: p, level: level * .9, delay: late, rate: .85 });
         return play(name, { pos: p, level });
       }
       return SPLASH[kind] ? play(SPLASH[kind], { pos: point(pos), level: clamp(weight, 0, 1.5) }) : null;

@@ -23,7 +23,7 @@ export function brittle(rate,fire=false){
 const turns={tick_fire:0,tick_ice:0};
 function crack(m,fire=false,breaks=false){
  const v=m.voice,c=v.c;if(!v.main||c?.state!=='running')return;
- if(!v.sets.tick_fire){
+ if(!v.sets[fire?'tick_fire':'tick_ice']){
   const key=fire?'crackle':'frost';
   if(!v[key]){const a=brittle(c.sampleRate,fire);v[key]=c.createBuffer(1,a.length,c.sampleRate);v[key].copyToChannel(a,0)}
   const q=c.createBufferSource(),g=c.createGain();q.buffer=v[key];q.playbackRate.value=fire?.91+.06*(m.beat%4):breaks?1.12:.76;g.gain.value=fire?.34:breaks?.50:.78;q.connect(g);g.connect(v.main);q.onended=()=>{q.disconnect();g.disconnect()};q.start();return}

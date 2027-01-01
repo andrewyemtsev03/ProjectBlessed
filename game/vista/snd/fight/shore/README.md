@@ -209,7 +209,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | flyer-scream2.wav | fs_397690 |
 | flyer-scream3.wav | fs_397690 |
 | flyer-scream4.wav | fs_397690 |
-| flyer-scream5.wav | fs_397690 |
 | flyer-beat0.wav | fs_572216 |
 | flyer-beat1.wav | fs_572216 |
 | flyer-beat2.wav | fs_711122 |
@@ -245,7 +244,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | surf-rattle0.wav | fs_437933, fs_675513, jv_wringwet |
 | surf-rattle1.wav | fs_437933, fs_675513, jv_wringwet |
 | surf-rattle2.wav | fs_527844, fs_675513, jv_wringwet |
-| surf-rattle3.wav | fs_437933, fs_675513, jv_wringwet |
 | surf-choke0.wav | fs_527844, jv_horsebreath, jv_spillconc |
 | surf-choke1.wav | fs_437933, fs_675513, jv_wringwet |
 | surf-choke2.wav | fs_527844, fs_675513, jv_wringwet |

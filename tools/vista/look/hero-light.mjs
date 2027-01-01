@@ -1,0 +1,13 @@
+// The hero against the light: the same moment without (a) and with (b) what the lit ground and the sun's rim give him (gpu/form.js: him). He looks up the picture, his back to the eye.
+//   TEST_LIMIT=80 node tools/vista/look/hero-light.mjs <out folder> --place <court|shore|sundial|dead|..> [--to .5,.08;.9,.3: where the mouse points, parts of the picture] [--set 1.5,2: other strengths for bounce and rim] [--hold longsword]
+import {open} from '../gpu/lib.mjs';import {mkdirSync,writeFileSync} from 'node:fs';
+const [,,out,...A]=process.argv,o={place:'court',to:'.5,.08;.92,.35'};while(A.length){const k=A.shift();o[k.replace('--','')]=A.shift()}mkdirSync(out,{recursive:true});
+const PL={court:'enemy=pack',shore:'roam=shore',sundial:'enemy=scorpion',field:'enemy=serpent'}[o.place]||'enemy='+o.place;let bad=0;
+const g=await open({page:'gpu-fight.html',query:`demo=1&${PL}&rate=0${o.q?'&'+o.q:''}`,size:'1600x900',tier:'High',limit:+(process.env.TEST_LIMIT||80),code:1}),{p}=g,S=p.viewportSize();
+const go=s=>p.evaluate(async s=>{for(let i=0;i<Math.round(s*60);i++){FIGHT.hp=100;FIGHT.safe=99;VISTA.frames(1,1/60);if(i%6===5)await VISTA.g.d.queue.onSubmittedWorkDone()}},s);
+try{await p.waitForFunction(()=>window.FIGHT?.ready&&window.ARMS?.bag?.restored,null,{timeout:60000});await p.addStyleTag({content:'body>*:not(canvas),#fight,#hands,#relic{visibility:hidden!important}canvas{visibility:visible!important}'});
+ await p.evaluate(()=>{VISTA.hold();FIGHT.input.seen=true;FIGHT.safe=99});await go(.6);let n=0;
+ for(const t of o.to.split(';')){const [x,y]=t.split(',').map(Number);await p.mouse.move(x*S.width,y*S.height);await go(.8);
+  for(const [k,b,r] of [['a',0,0],['b',...(o.set||'1,1').split(',').map(Number)]]){await p.evaluate(async([b,r])=>{const {him}=await import('/vista/gpu/form.js');him.bounce.value=b;him.rim.value=r;VISTA.frames(8,1e-4);await VISTA.g.d.queue.onSubmittedWorkDone()},[b,r]);
+   const c=await p.evaluate(()=>{const F=FIGHT,v=F.pos.clone();v.y+=1;v.project(VISTA.rig.cam);return[(v.x+1)/2,(1-v.y)/2]}),w=400,h=300,clip={x:Math.max(0,Math.min(S.width-w,c[0]*S.width-w/2)),y:Math.max(0,Math.min(S.height-h,c[1]*S.height-h/2)),width:w,height:h};writeFileSync(`${out}/${o.place}-${n}${k}.png`,await p.screenshot({clip}));process.emit('director:test-active')}n++}
+ console.log(o.place,await p.evaluate(async()=>{const {frame}=await import('/vista/gpu/frame.js');return JSON.stringify([frame.uMoonCol.value.toArray(),frame.uMoonDir.value.toArray(),frame.uExpo.value])}));console.log(g.said.length?'SAID '+g.said.slice(0,5):'no complaints')}catch(e){bad=1;console.log('FAILED',e.message.slice(0,600))}finally{await g.end()}process.exit(bad);
