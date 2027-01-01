@@ -23,7 +23,7 @@ export const NUMBERS={
  falls:1.15,        // seconds they lie when the rope is cut, open to a hard blow
  single:4};         // seconds each is by himself before they tie it again
 // ================================================================================================================================================
-import {Herd} from './roam-hog.js';import {Rope} from './rope.js';import {NEAR} from './roam-attack.js';
+import {Herd} from './roam-hog.js';import {Rope} from './rope.js';import {NEAR} from './roam-attack.js';import {give} from './roam-marks.js';
 const N0=NUMBERS,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),hyp=Math.hypot;
 export const HAULER={id:'hauler',name:'Hauler',r:.40,h:1.75*N0.size,hp:N0.health,light:true,open:true,apart:1.15,varies:.02,back:1.0/* a blow he lives through moves him no farther */,bowls:12,lies:9,sinks:1.8,down:.9,rises:.95,alert:.7,steps:1e9/* his feet tell for themselves */,
  pace:{walk:N0.walk,run:N0.alone,turn:4,quick:9},stride:{walk:N0.walk,run:N0.alone},sight:{far:N0.notices,arc:1.3,near:N0.hears},
@@ -34,7 +34,7 @@ export const HAULER={id:'hauler',name:'Hauler',r:.40,h:1.75*N0.size,hp:N0.health
 const roped=q=>q.state==='strike'&&q.now?.name==='rope',going=q=>roped(q)&&q.t<q.now.wind+q.now.strike;
 
 /* ---- one of them, as the rules know him ---- */
-class Body{
+export class Body{
  constructor(r,herd){this.r=r;this.herd=herd;this.root=r.root;this.mesh=r.mesh;this.meshes=r.meshes;this.bend=r.bend;this.skins={hauler:[r.mesh.material]};this.q=null;this.word='';this.yaw=null;this.w=0;this.t=0;this.px=this.pz=0;this.v=0;this.vx=this.vz=0;this.lag=[0,0];this.run=null;this.daze=0;this.pair=null;r.on((n,d)=>herd.hears(this,n,d))}
  set size(k){this.r.size=k}get size(){return this.r.size}
  get tied(){return!!this.pair?.tied}
@@ -113,8 +113,7 @@ class Haulers extends Herd{
  hang(dt){const cam=this.L[0].cam,floor=(x,z)=>this.F.arena.y(x,z)??-9;for(const p of this.pairs){const {a,b}=p,G=p.grip??=[{shoulder:[0,0,0],hand:[0,0,0]},{shoulder:[0,0,0],hand:[0,0,0]}],seen=q=>!q.done&&q.b.root.visible&&(!q.lives||q.b.pair===p)/* he has another rope now */,A=seen(a)?a.b.r.rope(G[0]):null,B=seen(b)?b.b.r.rope(G[1]):null;p.rope.hide(0,!A);p.rope.hide(1,!B);if(!A&&!B)continue;const wound=roped(a)&&a.t>a.now.wind*.42&&a.t<a.now.wind+a.now.strike,to=!p.tied?0:wound?1:a.pack.mode==='hunt'?.55:0;p.tight+=(to-p.tight)*(1-Math.exp(-dt*(wound?26:4)));if(wound&&!p.tight_){p.tight_=true;const m=p.rope.mid;this.voice?.hear('tight',{x:m.x,z:m.z});this.F.note('tight',{id:a.id})}
    p.rope.step(p.a.iced||p.b.iced?0:dt,A,B,{tight:p.tight,floor,cam});const m=p.rope.mid;if(dt>0&&hyp(a.b.v,b.b.v)>.8&&m.y-floor(m.x,m.z)<.12&&Math.random()<dt*2)this.voice?.hear('drag',{x:m.x,z:m.z})}}
  // the strips, as the ground shows them (gpu/ground-mark.js)
- show(raw){const fx=this.F.fx,S=this.slots??=[{},{}],L=[];for(const p of this.pairs||[])if(!p.over&&p.tied&&going(p.a)&&!p.a.iced){const g=p.go;L.push([p,{x:g?g.x:p.C[0],y:p.a.y,z:g?g.z:p.C[1],face:p.face,half:N0.run.half,r:.25,R:Math.max(1,p.len||N0.run.long),p:cl(p.a.t/p.a.now.wind)}])}for(const q of this.beasts)if(q.lives&&!q.iced&&q.state==='strike'&&q.now?.name==='shoulder'&&q.t<q.now.wind+q.now.strike)L.push([q,{x:q.b.x0?.[0]??q.x,y:q.y,z:q.b.x0?.[1]??q.z,face:q.face,half:N0.shoulder.half,r:.35,R:N0.shoulder.long,p:cl(q.t/q.now.wind)}]);
-  for(const s of S)if(s.q&&!L.some(l=>l[0]===s.q))s.q=null;for(const [q,m] of L){const s=S.find(s=>s.q===q)||S.find(s=>!s.q&&!(s.k>0))||S.find(s=>!s.q);if(s){s.q=q;s.k=1;s.m=m}}for(const s of S)if(!s.q)s.k=Math.max(0,(s.k||0)-raw*6);const [a,b]=S;if(!(a.k>0||b.k>0)){if(this.marked){this.marked=false;fx.mark(null)}return}this.marked=true;fx.mark({...(a.m||b.m),k:a.k||0,...(b.k>0?{and:{...b.m,k:b.k}}:{})})}
+ show(raw){const L=[];for(const p of this.pairs||[])if(!p.over&&p.tied&&going(p.a)&&!p.a.iced){const g=p.go;L.push([p,{x:g?g.x:p.C[0],y:p.a.y,z:g?g.z:p.C[1],face:p.face,half:N0.run.half,r:.25,R:Math.max(1,p.len||N0.run.long),p:cl(p.a.t/p.a.now.wind)}])}for(const q of this.beasts)if(q.lives&&!q.iced&&q.state==='strike'&&q.now?.name==='shoulder'&&q.t<q.now.wind+q.now.strike)L.push([q,{x:q.b.x0?.[0]??q.x,y:q.y,z:q.b.x0?.[1]??q.z,face:q.face,half:N0.shoulder.half,r:.35,R:N0.shoulder.long,p:cl(q.t/q.now.wind)}]);give(this.F.fx,'hauler',L,raw)}
 
  /* ---- what is heard, and what the ground shows of it ---- */
  hears(b,n,d){const q=b.q;if(!q||!this.F)return;const far=hyp(d.x-this.F.pos.x,d.z-this.F.pos.z);if(far>26)return;const v=q.voice||this.voice,at={id:q.id,x:d.x,z:d.z},s=Math.sin(d.yaw),c=Math.cos(d.yaw);
