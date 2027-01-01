@@ -59,7 +59,7 @@
   },
   {
    "id": "headland",
-   "position": [78, 2.48, -7.5],
+   "position": [78, 2.44, -7.5],
    "radius": 5,
    "kind": "flyer",
    "size": 6,
@@ -433,38 +433,38 @@
   {
    "id": "spur_west",
    "area": "headland",
-   "position": [72.6, 3.64, -11.4],
+   "position": [72.48, 3.96, -11.22],
    "rotationY": -0.53,
    "on": "a spur of rock",
-   "built": false,
-   "seen": 6.57
+   "built": true,
+   "seen": 6
   },
   {
    "id": "spur_north",
    "area": "headland",
-   "position": [79.4, 4.63, -14.2],
+   "position": [79.61, 4.6, -14.28],
    "rotationY": -0.2,
    "on": "a spur of rock",
-   "built": false,
-   "seen": 5
+   "built": true,
+   "seen": 4.98
   },
   {
    "id": "spur_east",
    "area": "headland",
-   "position": [85, 4.14, -8.8],
-   "rotationY": -0.93,
-   "on": "a spur of rock",
-   "built": false,
-   "seen": 5.77
+   "position": [86.3, 5.47, -10.72],
+   "rotationY": -0.53,
+   "on": "the lowest nest on the stack",
+   "built": true,
+   "seen": 3.58
   },
   {
    "id": "spur_south",
    "area": "headland",
-   "position": [83.4, 3.55, -2.2],
+   "position": [84.55, 4.06, -1.36],
    "rotationY": -0.29,
-   "on": "a spur of rock",
-   "built": false,
-   "seen": 6.71
+   "on": "the high corner of a heaved-up slab",
+   "built": true,
+   "seen": 5.84
   }
  ],
  "carcasses": [
@@ -558,7 +558,7 @@
    "eggs": 5
   },
   {
-   "position": [67.4, 1.26, -16.6],
+   "position": [67.4, 1.16, -16.6],
    "radius": 1.4,
    "eggs": 4
   }
@@ -571,29 +571,29 @@
  },
  "pools": [
   {
-   "position": [72.6, 0.36, 8.8],
-   "radius": 2.1,
-   "depth": 0.4
+   "position": [76.4, 0.66, 7.62],
+   "radius": 3.4,
+   "depth": 0.35
   },
   {
-   "position": [78.2, 0.46, 7.8],
-   "radius": 3,
-   "depth": 0.55
+   "position": [79.12, 0.66, 10],
+   "radius": 1.4,
+   "depth": 0.35
   },
   {
-   "position": [83, 0.44, 8.6],
-   "radius": 1.9,
-   "depth": 0.38
+   "position": [81.05, 0.66, 8.35],
+   "radius": 1.2,
+   "depth": 0.07
   },
   {
-   "position": [76.4, 0.26, 12.4],
-   "radius": 1.7,
-   "depth": 0.36
+   "position": [83.95, 0.72, 6.9],
+   "radius": 1.1,
+   "depth": 0.25
   },
   {
-   "position": [81.8, 0.24, 12.2],
-   "radius": 1.6,
-   "depth": 0.36
+   "position": [85.8, 0.5, 14.2],
+   "radius": 1.1,
+   "depth": 0.25
   }
  ],
  "tracks": [

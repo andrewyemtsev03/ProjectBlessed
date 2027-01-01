@@ -60,7 +60,8 @@ export const MOUTHS=[
 export const EAST={from:90,z:24};
 
 // THE HEADLAND: its flat top (a line, how far round it, how high), and how the rock comes down from it in low steps to the pools: from z to z, down to y, a step
-export const HEAD={top:[[74.5,-7.5],[80,-7.5]],round:5.2,y:2.5,down:[-3.4,6.2],foot:.62,step:.34,ramp:[65.5,74.5]};
+/* edge: what one walks on is a sculpt (things.mjs: table). Under it the ground goes from the height of its top, behind it and to its right, down to its foot, before it and to its left: a point of that line, which way it is up, and how high the sand lies at its foot. The wind comes from just there and has blown sand up over its steps in two places, and there one walks up: how far along that line (toward the sea +), half as wide, how far before the line the top begins */
+export const HEAD={top:[[74.5,-7.5],[80,-7.5]],round:5.2,y:2.46,down:[-3.4,6.2],foot:.36,step:.34,ramp:[63.5,72.5],edge:{at:[77.2,-5.2],up:[.914,-.404],low:1.30,blown:[[-4.9,2.1,-4.5],[2.5,2.0,-3.1]]}};
 
 // THE TEMPLE. steps: risers, the last one leads onto the landing (the numbers are those of the sculpt, props/fit.mjs). foot: the middle of the lowest step, turn: the whole of it is turned that far to the west, toward whoever comes along the beach
 export const TEMPLE={foot:[-3.5,-4.5],turn:-12,steps:15,rise:.17333,run:.3529,width:8.6,flank:.8,landing:2.3,gate:[10.4,7.3,4.8],door:[2.6,4.0],plinth:{at:[9.75,2.1],size:[7.26,1.29,3.29]}};
@@ -100,16 +101,16 @@ export const SCRAPES=[[-34.9,-29.6,-58,1,1],[-35.9,-31.5,-74,.86,.8],[-24.2,-39.
 export const CARCASS=[{id:'great_ribs',pack:'long_beach',at:[-45.8,0],face:[.95,.3],size:[9,3.2,2.9],clear:8},{id:'dead_fish',pack:'cove_end',at:[-70.6,8.3],face:[-.8,.45],size:[3.6,1.1,.9],clear:0}];
 /* what a great body can run into in the lair: x, z, how thick, how high. They stand at its edge, twelve metres from the bed: so there is room for its run, and he can wait before one of them */
 export const STOPS=[{id:'west_rock',what:'rock',at:[-42.15,-33.2],round:1.35,high:2.1},{id:'dead_giant',what:'tree',at:[-16.9,-40.3],round:1.15,high:7},{id:'gate_rock',what:'rock',at:[-18.9,-26.2],round:1.2,high:1.7,/* a boulder of plants.mjs */boulder:true}];
-/* where a flyer can sit on the headland: spurs of rock at the edge of its top. x, z, how high over the ground, which way it looks. Those on the temple are measured on the sculpts (props/perch.mjs) */
+/* where a flyer can sit on the headland: three spurs of rock at the edge of its top, and the lowest nest on the stack. x, z, how high over the ground, which way it looks; on, seat: on which thing, and on which of its places (things.mjs: SEAT). Those on the temple are measured on the sculpts (props/perch.mjs) */
 export const PERCH=[
- {id:'spur_west',area:'headland',at:[72.6,-11.4],over:1.5,face:[-.5,.86]},{id:'spur_north',area:'headland',at:[79.4,-14.2],over:2.2,face:[-.2,1]},{id:'spur_east',area:'headland',at:[85,-8.8],over:1.7,face:[-.8,.6]},{id:'spur_south',area:'headland',at:[83.4,-2.2],over:1.1,face:[-.3,1]}];
+ {id:'spur_west',area:'headland',at:[72.6,-11.4],over:1.5,face:[-.5,.86]},{id:'spur_north',area:'headland',at:[79.4,-14.2],over:2.2,face:[-.2,1]},{id:'spur_east',area:'headland',at:[85,-8.8],over:1.7,face:[-.5,.86],on:'rook',says:'the lowest nest on the stack'},{id:'spur_south',area:'headland',at:[84.6,-1.3],over:1.4,face:[-.3,1],says:'the high corner of a heaved-up slab'}];
 
 // great nests: x, z, half the width of the ring, eggs. The first is the clutch of the Club-tail; the others lie in a wreath behind it, twelve metres and more from where it stands
 export const NESTS=[[57.4,-19.6,2.2,7],[41.8,-18.4,1.45,5],[46.6,-25.2,1.55,5],[54.4,-27.6,1.6,6],[62.8,-24.4,1.5,5],[67.4,-16.6,1.4,4]];
 // the fallen giant at the back of the lair: from its roots to its crown, how thick
 export const TREE={from:[-38.9,-44.65],to:[-24.2,-47.05],thick:1.5};
-// tide pools in the rock of the headland: x, z, half the width, how deep, height of the water
-export const POOLS=[[72.6,8.8,2.1,.40,.36],[78.2,7.8,3.0,.55,.46],[83,8.6,1.9,.38,.44],[76.4,12.4,1.7,.36,.26],[81.8,12.2,1.6,.36,.24]];
+// tide pools in the rock of the headland: x, z, half the width, how deep, height of the water; and the name of the sculpt in whose hollow it lies (things.mjs), then lay.mjs fills that up to its height
+export const POOLS=[[76.4,7.62,3.4,.35,.66,'tide_rock'],[79.12,10.0,1.4,.35,.66,'tide_rock'],[81.05,8.35,1.2,.07,.66,'tide_rock'],[83.95,6.9,1.1,.25,.72,'tide_shelf'],[85.8,14.2,1.1,.25,.50,'surf_shelf']];
 
 export const AREAS=[
  {id:'cove',name:'Arrival cove',at:[-84,-4.6],text:'the hero wakes here'},
@@ -123,4 +124,4 @@ export const AREAS=[
  {id:'cave',name:'Sea cave',at:[98,-17.4],text:'open to the bay'}];
 
 /* WHAT IS HEARD WHERE (js/shore-heard.js): x, z, how far round it, strung together. The river; the edge of the jungle, that is behind it all of it but the open place of the nests; the inside of the cave, from its mouth on; the rocks round the tide pools, where the sea slaps */
-export const HEARD={river:RIVER.map(q=>q.slice(0,3)),jungle:JUNGLE.filter(q=>q[0]<66),open:WAYS.nests,cave:WAYS.cave.slice(1),rocks:[0,1,2,4,3].map(i=>POOLS[i].slice(0,3))};
+export const HEARD={river:RIVER.map(q=>q.slice(0,3)),jungle:JUNGLE.filter(q=>q[0]<66),open:WAYS.nests,cave:WAYS.cave.slice(1),rocks:[[72.6,8.8,2.1],[78.2,7.8,3],[83,8.6,1.9],[81.8,12.2,1.6],[76.4,12.4,1.7]]};
