@@ -32,6 +32,9 @@
 | `walkswordlook.mjs` | strips, comparisons and a film of the same in the real fight: `node tools/vista/hero/walkswordlook.mjs <folder> [part ...] [--near] [--before] [--film]` (15 s each) |
 | `moves/` | three moves out of movement for each of longsword, dagger, torch and Thorn-iron blade, and walking with the last (`?moves=1`): their poses, the maker of their clips, checks and films: [moves/README.md](moves/README.md) |
 | `moves.mjs` | checks the moves: lengths, events once and in time at 22 to 144 frames a second, no jumps when chained |
+| `rest.mjs` | him when he does not strike, from the game camera: standing, struck, thrown, dying, stopping, turning, picking up. Sheets, films, or numbers picture by picture (`--data`, absolute paths). `--query rest=0` is the game without `js/hero-rest.js` |
+| `moves/rest-keys.mjs`, `moves/rest-make.mjs` | how he is struck (`reel_*`) and how he dies (`die_*`), moment by moment, written to `assets/hero/rest.json`; `hero.glb` is only read |
+| `moves/rest-blade.mjs` | no blade or torch of his goes through him in those clips, and how high a dead man's fists lie |
 | `shot.mjs`, `film.mjs` | pictures of the test page or the Vista, film of the Vista, headless |
 
 The Vista with him, without touching its files: http://127.0.0.1:8131/game/vista/hero.html (key **T**: how he walks; on the test page key **G**; or `?gait=stalk`, `trudge`, `old`)
