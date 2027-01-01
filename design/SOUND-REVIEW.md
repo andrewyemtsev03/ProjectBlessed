@@ -14,7 +14,7 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 4, blades in flesh, hide and horn | heard, culled ("Verdict on the fifth batch" below) |
 | 4, glass, oak and straw per weapon; more horn and hide | heard, culled ("Verdict on the sixth batch" below). Made anew and kept: the torch on glass and oak, `thornglass`. `sword-horn9-12` softened and switched on, `crowhit4`, `5` with quieter snaps: both kept |
 | 4, roll, equipment, swings, the Hook's chain, the weight of a step | heard, culled ("Verdict on the seventh batch" below): 110 of 121 kept. `hook/taut` made anew and kept |
-| 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out. Open: the scorpion's pain and death, the stalker's rattle and choke, more runner cries and flyer screams |
+| 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). Open, small: openings of the Beast's deaths, one voice for the flyers |
 | 5, the things: the Hand, cave drips, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the hero's relics | open |
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
@@ -203,6 +203,39 @@ Her word on the old ones: "a fist striking a bag; the sword lacks penetration an
 | `out` | a short wet pull | the same, longer | torn free, and a dull close behind it |
 
 The pushed cut of `sword-flesh`, by take (the other sets begin further on in the same row): 0, 5 `fs_752214`; 1, 4, 8 `fs_760374`; 2, 7 `fs_594781`; 3 `fs_737310`; 6, 9 `fs_737308`. The pull of `out`: 2 `fs_411742`; 4 `fs_635049`; 5 `fs_637641`; the others `fs_635045`. The rip of `hide`: 0-7 `fs_411683`, 8, 9 `fs_704771` (Thorn-iron: 5, 6). What made what, file by file: `tools/vista/sound/real/used.json`.
+
+### Verdict on the ninth batch, first part
+
+20 of 31 kept. "The Beast is the biggest improvement: the explosion has gone... lean, breathless and furious", and clearly not the Tyrant. Numbers are those of the ninth batch (below); files were renumbered after the cull, in the same order.
+
+| sound | out |
+|---|---|
+| `scorpion/hurt` | 3 a comic raspberry at the front; 5 mostly air, no throat |
+| `surf-rattle` | 1, 3 hollow knocks where the throat opens again, somebody tapping a pipe |
+| `surf-choke` | 4 hollow wooden clacks |
+| `runner-bark` | 6, 8 recognisably birds |
+| `runner-yelp` | 7 a nasal squawk, almost a duck |
+| `flyer-scream` | 3, 5 a parrot; 6 a deep bellow from a creature of another size |
+
+Kept whole: `scorpion/die` (1 the strongest), `growl`, `flyer-beat`, `flyer-snap`. Changed as she asked: in the stalker's kept rattles and chokes the spittle is 6 dB lower and the throat narrows by 11 dB where it shut by 17; the breath under it is as loud as it was.
+
+Later: the Beast's deaths each with an opening of its own (all three begin like a pain take); the flyers' voices as one species (the calls round 3 and 13 s of the flyers mix are the ones to match).
+
+### Ninth batch, first part: what she sent back of the eighth
+
+Not heard by the one who made them. Files that were kept are byte for byte the same and come first.
+
+| Files | New ones | What it is |
+|---|---|---|
+| `scorpion/hurt` | all, 0 to 5 | one tiger close to the microphone: a snarl pressed out through a throat that shuts on it, and the same animal's breath going on through its teeth. The pressure rises and gives, never evenly. No blow in it |
+| `scorpion/die` | all, 0 to 2, 2.1 s | the same throat: it begins, falters at .6 to .8 s, each time there is less voice and more air, and nobody pushes any more |
+| `shore/surf-rattle` | all, 0 to 3 | an alligator's sigh with its chest under it, out of a throat that shuts at uneven moments; a little spittle where it opens again. Lower and wetter than wind |
+| `shore/surf-choke` | 1 to 5 (0 is hers) | the same throat shut by the blow, and the air that gets past it in two or three uneven pieces. No blow, no lips, no nostrils |
+| `shore/runner-bark` | 5 to 8 | two herons, hoarse, slowed by a third to a half |
+| `shore/runner-yelp` | 4 to 7 | 4, 5, 6 breath knocked out (the cat of the kept ones, other moments), 7 a heron cut off |
+| `shore/flyer-scream` | 3 to 7 | 3, 5 a macaw, 4, 7 cockatoos in flight, 6 a cockatoo close: big parrots, whose throat is all gravel, slowed to half |
+
+Does it keep time like an engine? The strongest even beat in the loudness, 0 none to 1 a machine: the rattles she sent back .26 and .32 (one third of a take .57), the new ones 0 to .1. An alligator's bellow beats by itself (`fs_675513` at 13.2 s, twenty even strokes a second) and so does an egret's croak (.78): neither is used. How much throat there is in a voice, 0 wind to 1 a held note: the Tyrant's pain .42 to .54, the Beast's now .39 to .52, before .31 to .45.
 
 ### Verdict on the eighth batch
 

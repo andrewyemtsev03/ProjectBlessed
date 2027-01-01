@@ -13,7 +13,7 @@ const R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),H='
 /* the fire of the gun itself: the same, a pearl that stays one where many tongues lie behind each other, and more of the soap skin at the ends (the cards keep PALE) */
 export const FLAME={...PALE,core:[3.4,2.6,1.85],hot:[1.90,1.22,.82],body:[.30,.20,.150],rose:[1.42,.74,1.10],green:[.88,1.12,.90]};
 export class FateFx extends MawFx{
- static KIND={el:'Fate',files:['fate-pearl','fate-blast','fate-spark','fate-shine','serpent-fire'],colours:paleColours,blast:['fate-pearl','fate-blast'],spark:['fate-pearl','fate-spark'],marks:false};
+ static KIND={el:'Fate',files:['fate-pearl','gun-stream','fate-blast','fate-spark','fate-shine','serpent-fire'],colours:paleColours,blast:['fate-pearl','fate-blast'],spark:['fate-pearl','fate-spark'],marks:false};
  make(){super.make();const g=this.g,U=GPUBufferUsage.UNIFORM;for(let i=0;i<TAKES;i++)this.B.push(g.buf('fate takes '+i,112,U));this.FB=[0,1,2].map(i=>g.buf('fate shot '+i,112,U));this.dG=g.draw('fate shine',['fate-pearl','fate-shine'],{targets:[H],blend:'mul',cull:'front'});this.w.lays.push(p=>this.shine(p))}
  shot(o){super.shot(o);this.till=this.hot=-1;/* embers all through the fan, a moment after the fire: they rise out of its smoke */const {muzzle:m,face,half,range,far}=o;for(let i=0;i<46;i++){const a=face+pn()*half,r=.7+Math.sqrt(R())*(Math.min(far,range*.85)-.7);this.ember(m[0]+Math.sin(a)*r,m[1]+pn()*.10*r,m[2]+Math.cos(a)*r,Math.sin(a)*1.4+pn()*.5,.2+R()*.6,Math.cos(a)*1.4+pn()*.5,.35+R()*.55,.0035+R()*.0045,.55+R()*.5,.5+R()*.9,.05+R()*.16)}}
  // one thing that flies: shut is how long the eye holds it; below nought, an ember, and how fast it rises
