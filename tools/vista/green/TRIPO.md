@@ -2,7 +2,7 @@
 
 All `image_to_model` (7: `multiview_to_model` from three views), family hd, `v3.5-20261108`, geometry detailed, texture extreme (8K), PBR, delight on; each submitted once and exported once as GLB (exports are not generations). Raw sculpts are kept outside the repository.
 
-**Count, 2 January 2027: 32 generations.** None was spent on a dinosaur: the change of brief came before the first one was sent.
+**Count, 2 January 2027: 34 generations.** None was spent on a dinosaur: the change of brief came before the first one was sent.
 
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|
@@ -38,3 +38,5 @@ All `image_to_model` (7: `multiview_to_model` from three views), family hd, `v3.
 | 30 | raft on rollers | raft.webp | 01a2d318-3efe-75ed-85b4-738dfb95576d | 01a2d31a-ee34-7c0d-a9e0-880b277e2055 | green-raft-v1 |
 | 31 | broken hull | raft-hull.webp | 01a2d318-464b-7463-98ed-9c68c62e6b11 | 01a2d319-bf26-77f1-91ce-4dbdbfd5afb6 | green-raft-hull-v1 |
 | 32 | four stepping stones | stepping-stones.webp | 01a2d318-4d37-77f6-a340-5d0f162aa0ce | 01a2d31a-bebf-716c-8fc8-2d9f01dd6c5e | green-stepping-stones-v1 |
+| 33 | round bath house with its court | warm-room.webp | 01a2d32d-118a-7c54-823e-6e4f38bc6ec5 | 01a2d330-02fb-791d-aacf-6640f39fa7a1 | green-warm-room-v1 |
+| 34 | reed house on stilts | stilt-house.webp | 01a2d32d-1742-7a52-8bcc-ae5517e0f39e | 01a2d331-7f50-7366-9a60-7360d05c18c7 | green-stilt-house-v1 |
