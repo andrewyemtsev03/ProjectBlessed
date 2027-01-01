@@ -2,7 +2,7 @@
 // main.js loads this file for the gallery alone and hands it to the world, as crypt.js for the crypt: prepare(g) before the first shader, then the world calls start, step and before.
 import * as THREE from 'three';import {frame} from './frame.js';import {HOURS} from './look.js';import {Air} from './ringers-air.js';import {Ropes} from './ringers-ropes.js';import {Works} from './ringers-clock.js';import {STAIR} from '../js/place-ringers.js';
 export const CLOCK='vista-clock-ringers';// its hour is its own
-export const FILES=['ringers-thru','ringers-shaft','ringers-mote'];
+export const FILES=['ringers-thru','ringers-shaft','ringers-mote','ringers-night'];
 export const prepare=async g=>{g.alias={thru:'ringers-thru','shaft-none':'ringers-shaft'};await g.load(FILES)};
 // It is always the same night in here: eleven, and the clock of the world stands still. Whoever sets it going finds the gallery as dark at noon: the shutters are shut
 const SAME={sky:1,fog:1,dens:1,snow:1,exp:1,black:1,fire:1,reach:1,soft:1,moon:1,grey:0,dark:.7},NIGHT=23,TABLE=HOURS.map(q=>({...SAME,h:q.h,name:'night'}));
@@ -10,7 +10,7 @@ const NEAR=[[0,-1,10.5,0],[-Math.SQRT1_2,-Math.SQRT1_2,17*Math.SQRT1_2,0],[Math.
 const ROUND=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].map(([a,b])=>a&&b?[a*Math.SQRT1_2,b*Math.SQRT1_2,17*Math.SQRT1_2]:[a,b,10.5]);// the eight walls
 export class Ringers{
  static weather(w){return new Air(w,w.place)}
- constructor(world){this.w=world;this.p=world.place;this.hours=TABLE;frame.uDraftV.value.set(0,0,1,.017);this.ropes=new Ropes(this.p.hung,this.p.rope,world.weather.calls,this.p.anchors);this.rung=new WeakSet();this.fronts=[];this.cut=false;this.clock=new Works(this.p.works,world.weather.calls);world.clock.set(NIGHT)}
+ constructor(world){this.w=world;this.p=world.place;this.hours=TABLE;frame.uDraftV.value.set(0,0,1,.017);this.ropes=new Ropes(this.p.hung,this.p.rope,world.weather.calls,this.p.anchors);this.rung=new WeakSet();this.fronts=[];this.cut=false;this.clock=new Works(this.p.works,world.weather.calls);world.clock.set(NIGHT);/* beyond a wall that is open for the eye: the roofs of the church under the moon */const night=world.g.draw('roofs in the night',['ringers-night'],{targets:['rgba16float'],blend:'add',mask:7});world.shine.push((p,tD)=>{const C=frame.uCam.value;if(C.y<7.1||!NEAR.some(([a,b,d,n])=>C.x*a+C.z*b+d<n-.05))return;night.use(p,{tD});p.draw(3)})}
  get soil(){return true}/* what the fight throws up is dust and splinters, no snow (fight-fx.js) */
  /* and it stays indoors: a grain flies no faster at a wall than the drag of the air (a second) stops it there; what would be born beyond the walls is not. Through the arch, and on the stair (measures: layout.py), only while the stair is seen */
  hold(x,y,z,vx,vy,vz,drag){/* nor over the edge of a wall that is cut for the camera: what the toll shakes from its ledges and lanterns is not seen */const C=frame.uCam.value,top=x<-10.5?1.9:NEAR.some(([a,b,d,n])=>C.x*a+C.z*b+d<n-.4&&x*a+z*b+d<1.4)?1.5:6.5;if(y>top)return null;const v=this.within(x,z,vx,vz,drag);return v&&[v[0],Math.min(vy,(top-y)*1.9),v[1]]}
