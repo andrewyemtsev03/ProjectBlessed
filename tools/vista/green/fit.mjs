@@ -90,6 +90,23 @@ export const PIECES={
  warm_room:{want:26000,err:.0026,size:4096,tint:[1,1,1],to:(x,y,z)=>[-z*12,(y+.287)*11.6-.17,(x+.15)*12]},
  // pressed together from front to back, its floor laid level, the foot of the ladder drawn out so that it leans
  stilt_house:{want:52000,err:.007,size:4096,tint:[1,1,1],flags:['Prune'],to:(x,y,z)=>{const Y=(y-.017*x+.254)*11.9-.10;/* all feet reach the ground */return[-z*12.6,Y<1.2?1.2-(1.2-Y)*1.25:Y,(x<.375?x*8.6:3.225+(x-.375)*15.5)+.5]}},
+ // --- the first meadow, outside the Shore Gate
+ // a dry-stone wall, 3.00 from piece to piece, .95 high. Tripo laid two rows of cope stones a metre and a half thick: the better half is kept and stands with its own back
+ field_wall:{want:5200,err:.006,size:2048,tint:[.94,.95,.97],drop:(x,y,z)=>x<.10,snap:(x,y,z)=>[x<.104?.10:x,y,z],copies:[{flip:true,to:(x,y,z)=>[x,y,-z]}],to:(x,y,z)=>[-z*3.13,(y+.119)*4.0-.03,(x-.10)*2.4]},
+ // whole on the left (-x), down to its lowest course on the right; its stones have rolled to the front
+ field_wall_end:{want:10500,err:.005,size:2048,tint:[.94,.95,.97],to:(x,y,z)=>[-z*3.13,(y+.130)*3.7-.03,(x+.057)*4]},
+ field_wall_gap:{want:8000,err:.005,size:2048,tint:[.94,.95,.97],to:(x,y,z)=>[-z*3.06,(y+.06)*3.2-.04,x*3.06]},
+ // three slabs out of one sculpt, each round its own middle
+ ...Object.fromEntries(Object.entries({'':[-.237,.127,.182,.49],_b:[-.148,.058,-.254,.151],_c:[-.004,.238,-.49,-.273]}).map(([n,[x0,x1,z0,z1]])=>['old_slab'+n,{raw:'old_slabs',want:3000,err:.004,size:1024,tint:[.60,.60,.57],matt:.5,drop:(x,y,z)=>!(z>z0-.01&&z<z1+.01),to:(x,y,z)=>[-(z-(z0+z1)/2)*4.6,(y+.102)*4.6-.25,(x-(x0+x1)/2)*4.6]}])),
+ // one stone of a waystone, lying along x
+ old_drum:{want:9000,err:.004,size:2048,tint:[.92,.90,.93],to:(x,y,z)=>[x*1.53,(y+.368)*1.53-.13,z*1.53]},
+ // a low dish, its edge pressed under the ground
+ hog_wallow:{want:9000,err:.003,size:2048,matt:.72,tint:[.50,.46,.42],to:(x,y,z)=>{const e=(x/.31)**2+(z/.49)**2;return[-z*4.3,(y+.033)*2.6+.035-Math.max(0,e-.60)*.5,x*4.3]}},
+ // these go to <raw>/<name>/thin.glb; meadow.mjs adds the shoots and the loose hay
+ old_stump:{want:14000,err:.004,size:2048,tint:[.92,.92,.95],to:(x,y,z)=>[-z*2.25,(y+.197)*2.6-.06,x*2.25]},
+ hay_heap:{want:14000,err:.008,flags:['Prune'],size:2048,tint:[1.12,1.05,.92],to:(x,y,z)=>[-z*3.27,(y+.259)*4.0-.05,x*3.27]},
+ // pushed over along its own length, one end sunk
+ hay_rack:{want:20000,err:.009,flags:['Prune'],size:2048,tint:[1.12,1.05,.88],to:(x,y,z)=>{const Y=(y+.251)*3.7-.06;return[-z*3.2+.13*Y-.10,Y+z*.10,x*3.7]}},
  // not a model of its own: the stem plants.mjs takes apart. 2.9 m high
  'fern-trunk':{want:7000,err:.03,flags:['Prune'],size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*2.956,(y+.491)*2.956,x*2.956]}};
 PIECES['rim-wave']=round('road_wall_wave',[0,2,3,7,8,11,12,14]);PIECES['rim-broken']=round('road_wall_broken',[1,5,10]);PIECES['rim-wave'].raw='road_wall_wave';PIECES['rim-broken'].raw='road_wall_broken';
