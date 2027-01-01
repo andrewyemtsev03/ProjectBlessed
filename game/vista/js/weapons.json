@@ -2,6 +2,7 @@
  "note": "Weapons in two hands. The rules are js/weapons.js; this is the file to tune. Seconds, metres, health points. What stands in a move here wins over what assets/hero/hero.json says about its clip; what is left out is read from there (timing, lunge, flow_from, again_from), divided by rate.",
  "fields": {
   "hands": "one: held in one hand, moves.l and moves.r say which hands can take it. two: takes both hands, moves.l is the left button, moves.r the right",
+  "tool": "true: no weapon at all (the owner, 1 Jan 2027: the torch). It takes a hand, strikes nobody, and is no part of any move; its button is the thing's own (the torch: js/torch-raise.js). What the other hand holds strikes as if it were alone",
   "thick": "how far beside the blade it still counts",
   "reach": "who stands nearer than this to him, surface to body, is met at the moment hit even if the blade passes just short. Left out it is the clip's own reach (hero.json) and grace on top. The longsword's is RULE.REACH. arc: how far to the side of him, 1.5 (RULE.ARC) if left out",
   "stand": "how far from the surface of the enemy the step into the strike ends",
@@ -23,7 +24,7 @@
   "infusion": "Chaos: its harm is multiplied and every use takes health from him, by js/chaos-weapon.js. damage here is what it does without that",
   "moves": "clip, dir 1 from his right or -1 from his left, and of the seconds: step wind hit cut dodge move flow again end far. flow: from then on the OTHER hand may strike, again: the same hand, far: how long its next move is remembered (0: it begins anew)",
   "together": "(rhythm) both buttons pressed within this many seconds of each other, the first still down, are the pair's move. tap: two presses this close are one even if the first was let go. Measured by when the mouse sent them, not by the picture they were heard in",
-  "pairs": "(below) what LEFT and RIGHT together do. The key is the pair, left+right; if only the other order stands here it counts for both; a weapon for both hands is its own name; any: every pair without an entry. kind: attack, guard or trick. stand_in: true as long as it is put together from clips made for something else: whoever makes the real clip writes its name into clip and takes use, rate, from, still and the seconds out again (hero.json has them), and stand_in too",
+  "pairs": "(below) what LEFT and RIGHT together do. The key is the pair, left+right; if only the other order stands here it counts for both; a weapon for both hands is its own name; any (none now): every pair without an entry. kind: attack, guard or trick. stand_in: true as long as it is put together from clips made for something else: whoever makes the real clip writes its name into clip and takes use, rate, from, still and the seconds out again (hero.json has them), and stand_in too",
   "walk": "true: he can walk while he strikes with it (?walkSword=0 turns that off). Steered he has no step into the strike. A stage of a pair's move has to say it for itself: left out he stands to it",
   "stages": "one strike after the other. with: whose blade, a weapon's name or a hand, l or r. use: made of that weapon's own move, counted from 0. clip: one name, or one for each hand it may be in, {l,r}. from: seconds into the clip where it begins, rate: how fast it goes, still: the second of the clip at which it stands as long as the stage lasts. then: when the next stage begins, seconds or the name of one of its moments. blade: false if steel is to meet nobody. The rest as in moves",
   "hold": "a stage goes on beyond then for as long as both buttons are down, at most to most",
@@ -64,9 +65,8 @@
    ]}
   },
   "torch": {
-   "name": "Torch", "hands": "one", "walk": true, "close": 0.6, "bend": 1.3, "stretch": 0.55, "light": true, "thick": 0.24, "stand": 0.80, "step": [1.7, 1.05, 0.6], "damage": [18, 24], "weight": 0.8, "stop": 0.07, "burn": {"each": 5, "for": 3}, "sound": "torch",
-   "moves": {"l": [{"clip": "torch_1", "dir": -1}, {"clip": "torch_2", "dir": 1}, {"clip": "torch_3", "dir": -1, "damage": [24, 32], "weight": 1.2}],
-    "r": [{"clip": "torch_r_1", "dir": 1}, {"clip": "torch_r_2", "dir": -1}, {"clip": "torch_r_3", "dir": 1, "damage": [24, 32], "weight": 1.2}]}
+   "name": "Torch", "hands": "one", "tool": true, "light": true, "says": "Hold its button to raise it high. Its light reaches farther.", "sound": "torch",
+   "moves": {"l": [], "r": []}
   },
   "dagger": {
    "name": "Dagger", "hands": "one", "walk": true, "close": 0.6, "bend": 1.3, "stretch": 0.55, "thick": 0.20, "stand": 0.56, "step": [2.0, 1.05, 0.5], "damage": [14, 19], "weight": 0.5, "stop": 0.045, "glint": 0.12, "shine": 0.14, "sound": "dagger",
@@ -85,13 +85,6 @@
   }
  },
  "pairs": {
-  "torch+longsword": {"name": "Brand", "kind": "attack", "says": "the torch in his face, the sword after it", "stages": [
-   {"with": "torch", "clip": {"l": "brand_torch_l", "r": "brand_torch_r"}, "walk": true, "damage": [14, 18], "weight": 3, "stop": 0.06, "burn": {"each": 7, "for": 4}, "then": "cut", "events": [{"t": 0.19, "say": "blinds"}]},
-   {"with": "longsword", "clip": {"l": "brand_sword_l", "r": "brand_sword_r"}, "walk": true, "damage": [52, 66], "weight": 2.6, "stop": 0.14, "lunge": [1.2, 0.8, 0.5]}
-  ]},
-  "torch+dagger": {"name": "Gout of fire", "kind": "trick", "says": "a gout of fire from the torch", "stages": [
-   {"with": "torch", "clip": {"l": "gout_l", "r": "gout_r"}, "walk": true, "blade": false, "lunge": [0, 0, 0], "events": [{"t": 0.15, "do": "cone", "reach": 3.3, "arc": 0.40, "damage": [8, 12], "weight": 0.8, "stop": 0.03, "burn": {"each": 5, "for": 3}}]}
-  ]},
   "dagger+longsword": {"name": "Cross-parry", "kind": "guard", "says": "a parry; caught, strike back with either hand", "stages": [
    {"with": "longsword", "clip": {"l": "cross_parry_l", "r": "cross_parry_r"}, "blade": false, "lunge": [0, 0, 0], "rate": 0.9, "dodge": 0.42, "move": 0.56, "again": 0.60, "guard": {"from": 0, "to": 0.36, "arc": 1.3, "lets": 0, "clip": {"l": "cross_caught_l", "r": "cross_caught_r"}, "riposte": {"for": 1.3, "by": 1.9, "weight": 2.4, "clips": {"longsword": {"l": "riposte_sword_l", "r": "riposte_sword_r"}, "dagger": {"l": "riposte_dagger_l", "r": "riposte_dagger_r"}}}}}
   ]},
@@ -106,10 +99,6 @@
   "thornblade": {"name": "Planted guard", "kind": "guard", "says": "a guard behind the blade, then a shove; hold it", "stages": [
    {"with": "r", "clip": "thorn_guard", "blade": false, "lunge": [0, 0, 0], "wind": 0.04, "dodge": 99, "then": 0.45, "hold": {"most": 1.6}, "guard": {"from": 0.12, "arc": 1.2, "lets": 0, "riposte": {"for": 1.0, "by": 2, "weight": 1.4}}},
    {"with": "r", "clip": "thorn_shove", "caught": "thorn_answer", "damage": [34, 44], "weight": 4, "stop": 0.12, "lunge": [1.8, 1.2, 1.2], "arc": 0.9}
-  ]},
-  "any": {"name": "Joint strike", "kind": "attack", "says": "both weapons at once", "stages": [
-   {"with": "l", "clip": "torches_1", "walk": true, "dir": 1, "then": "cut"},
-   {"with": "r", "clip": "torches_2", "walk": true, "lunge": [1, 0.5, 0.3]}
   ]}
  },
  "coming": {
@@ -136,7 +125,7 @@
   ]},
   "giants_bone": {"name": "Giant's Bone", "says": "giant arms of bone grow round his own, and whatever he holds with them", "cooldown": 60, "card": {"picture": "assets/relics/cards/giants-bone", "text": "Giant arms of bone grow round your own, and any weapon you hold turns monstrous. For 10 seconds every blow is crushing and far-reaching. An empty hand strikes with a giant's fist. Moves of both hands together rest, and nothing is thrown."}, "body": {"scale": 1.5, "lathe": [[0, 0], [0.050, 0.006], [0.056, 0.03], [0.034, 0.06], [0.024, 0.11], [0.022, 0.20], [0.028, 0.26], [0.050, 0.30], [0.046, 0.335], [0, 0.345]]}, "clip": "bone_grow", "free": 0.92, "end": 1.20, "run": 4.2, "clicks": 0.9, "together": 0.11, "lean": 0.4,
    "kinds": {
-    "longsword": {"strokes": true, "damage": [96, 124]}, "torch": {"strokes": true, "damage": [62, 80]},
+    "longsword": {"strokes": true, "damage": [96, 124]},
     "dagger": {"rate": 1.45, "damage": [66, 84], "weight": 3, "stop": 0.09, "thick": 0.32, "reels": 1, "shake": 0.5, "crash": 0.8, "moves": {"bone_slam_r_S": {"damage": [84, 104], "weight": 4, "stop": 0.11, "shake": 0.65}, "bone_smash_l": {"damage": [84, 104], "weight": 4, "stop": 0.11, "shake": 0.65}}},
     "pistol": {"rate": 0.5, "damage": [67, 78], "weight": 3.4, "stop": 0.10, "range": 5, "full": 2, "edge": 0.45, "wide": 10, "reels": 1, "shake": 0.9},
     "fategun": {"rate": 0.5, "damage": [67, 78], "weight": 3.4, "stop": 0.10, "range": 5, "full": 2, "edge": 0.45, "wide": 10, "reels": 1, "shake": 0.9},

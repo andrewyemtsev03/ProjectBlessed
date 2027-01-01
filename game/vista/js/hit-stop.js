@@ -2,7 +2,7 @@
 // To compare while playing, in the address:   &stop=0  none at all   &stop=old  as it was before this table (each move's own `stop`, .045 to .18, and .16 for a boss's death)   without it: this table
 export const STOP={
  dagger:.03,
- longsword:.05,torch:.05,widowhook:.05,
+ longsword:.05,widowhook:.05,
  pistol:0,fategun:0,                       // shots, from whatever hand
  thornblade:.08,mjolnir:.08,harvester:.08,fist:.08,
  giant:.08,                                // every blow of the Giant's Bone, whatever he holds in it
@@ -27,5 +27,5 @@ export function hitStop(F,A,mode=MODE){if(mode==='old')return;
  // the sound of the swing waits as long as the blade does
  const hold=F.snd.hold?.bind(F.snd);if(hold)F.snd.hold=s=>{s=Math.min(s,left*.97);if(s>0)hold(s)};
  const land=A.land;A.land=function(b){const id=b.strike.id??b.strike,was=cap,t0=at;if(id!==swing||F.clock-at>1.5){swing=id;met=new Set()}
-  const first=!met.size||met.has(b.target),g=this.find(b.target),v=first?holds(b,g?.hp>0&&b.dmg>=g.hp):0;if(first)met=new Set();met.add(b.target);cap=b.stop=mode==='0'?0:v;if(v)at=F.clock;
+  const first=!met.size||met.has(b.target)&&b.strike.weapon!=='harvester'/* his scythe and the great one are one blow */,g=this.find(b.target),v=first?holds(b,g?.hp>0&&b.dmg>=g.hp):0;if(first)met=new Set();met.add(b.target);cap=b.stop=mode==='0'?0:v;if(v)at=F.clock;
   try{return land.call(this,b)}finally{cap=was;if(v&&mode!=='0'&&left<v-1e-9){/* nobody was struck after all (fate-execute.js: held) */met.delete(b.target);at=t0}}}}
