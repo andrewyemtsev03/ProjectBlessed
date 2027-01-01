@@ -78,7 +78,7 @@
 //   prepare()          while the page loads: builds the desk and reads the recordings, all that would hold up the picture of the first key. Nothing is heard and nothing runs until start()
 //   start()            call inside a click or key handler. Returns a promise that resolves when everything is loaded. Safe to repeat.
 //   update(dt, state)  safe to call before start()
-//   footstep({pos, surface, weight})   surface: 'snow' | 'deepsnow' | 'wetstone' | 'stone'; weight 0..1.5, default 1. Call when the foot lands
+//   footstep({pos, surface, weight, gait, side})   surface: 'snow' | 'deepsnow' | 'wetstone' | 'stone'; weight 0..1.5, default 1; gait 'walk' | 'run' | 'sprint'; side 1 left, -1 right. Call when the foot lands
 //   drip(pos)  snowslide(pos)  crack(pos)  crow(pos, {wings:false})  wings(pos)
 //   drip(pos, {onto, height})      in the choir
 //   splash(kind, {pos, weight})    the hero in water: 'roll' 'slide' 'fall' 'rise' 'drag'
@@ -274,7 +274,13 @@ const KIND = {
 const SURFACE = { snow: 'step_snow', deepsnow: 'step_deepsnow', wetstone: 'step_wetstone', stone: 'step_stone', water: 'step_water' };
 const SPLASH = { roll: 'roll_water', slide: 'slide_water', fall: 'fall_water', rise: 'rise_water', drag: 'drag_water' };
 const DETAIL = { gutter: 'candle_gutter', wax: 'wax_tick', drown: 'candle_drown', clump: 'snow_clump', grit: 'stone_grit', settle: 'stone_settle' };
+import { held } from './unheard.js';
 const EVERYWHERE = new Set(['boot_leather']);
+// HIS STEPS OUT OF THE PASSAGES OF ONE WALKER (snd/steps/, made by tools/vista/sound/steps/steps.py): which of the old sets a ground takes the place of, and how loud he walks, runs and sprints on it. Each gait has recordings of its own, and each of his two feet (a, b).
+// The loudness is that of the loudest twentieth of a second. A ground whose set is held back (unheard.js) keeps the old one.
+const STRIDES = { stone: { was: 'step_stone', walk: -29, run: -29, sprint: -28.6 }, boards: { was: 'step_plank', walk: -29.5, run: -29.4, sprint: -28.6 } };
+for (const [n, s] of Object.entries(STRIDES)) for (const m of ['walk', 'run', 'sprint']) for (const f of 'ab') KIND[`${n}_${m}_${f}`] = { ...KIND[s.was], lufs: s[m], rate: .03, vary: 1, was: s.was };
+const STRIDE = Object.fromEntries(Object.entries(STRIDES).map(([n, s]) => [s.was, n]));
 const SOIL = { earth: 'step_earth', stubble: 'step_stubble', straw: 'step_straw', ash: 'step_ash' };
 const TUMBLE = { roll: 'roll_earth', slide: 'slide_earth', fall: 'fall_earth', rise: 'rise_earth', drag: 'drag_straw' };
 const LOOSE = { creak: 'post_creak', rope: 'rope_tap', wheel: 'wheel_turn', skitter: 'straw_skitter', shutter: 'shutter_bang', crow: 'far_crow', flare: 'stubble_flare', spit: 'stubble_spit' };
@@ -333,6 +339,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   const live = { gust: 0, strength: 0, shelter: 0, crevasse: 0, fire: 0 };
   let ear = { x: 0, y: 0, z: 0 }, right = { x: 1, z: 0 }, toward = { x: 1, z: 0 };
   let armed = true, sinceGust = 99, tick = 0, foot = 1, unblock = null;
+  const stride = { gait: 'walk', side: 1 };   // how he goes just now, and on which foot
   const owned = {};              // detail kinds the game drives itself
   const wait = { drip: rnd(1, 4), snowslide: rnd(18, 45), crack: rnd(12, 40), crow: rnd(15, 50) };
 
@@ -342,7 +349,13 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     return r.json();
   });
   const wanted = !inside ? list('') : Promise.all([list(''), inside.dir ? list(inside.dir) : [], inside.more ? list(inside.more[0]) : []]).then(([a, b, c]) => [...a.filter(s => inside.keep.includes(s.group) || EVERYWHERE.has(s.group)), ...b.map(s => ({ ...s, file: inside.dir + s.file })), ...c.filter(s => inside.more[1].test(s.group)).map(s => ({ ...s, file: inside.more[0] + s.file }))]);
-  const files = wanted.then(list => Promise.all(list.map(async s => {
+  // the new steps, for the grounds this place has and that are not held back: they come in the place of the old
+  const trodden = wanted.then(async L => {
+    const on = Object.keys(STRIDES).filter(n => !held('steps-' + n) && L.some(s => s.group === STRIDES[n].was)); if (!on.length) return L;
+    const S = await list('steps/').catch(() => []), has = on.filter(n => S.some(s => s.group.startsWith(n + '_'))), gone = new Set(has.map(n => STRIDES[n].was));
+    return [...L.filter(s => !gone.has(s.group)), ...S.filter(s => has.includes(s.group.split('_')[0])).map(s => ({ ...s, file: 'steps/' + s.file }))];
+  });
+  const files = trodden.then(list => Promise.all(list.map(async s => {
     try {
       const r = await fetch(root + s.file);
       if (!r.ok) throw new Error(r.status);
@@ -438,7 +451,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     if (sweep) { p.pan.setValueAtTime(clamp(side - sweep, -1, 1), now); p.pan.linearRampToValueAtTime(clamp(side + sweep, -1, 1), now + secs); }
     src.connect(lp).connect(g).connect(p).connect(into || busses[k.bus]);
     let send = null;
-    const wet = inside ? inside.wet[name] ?? k.wet : k.wet;
+    const wet = inside ? inside.wet[name] ?? inside.wet[k.was] ?? k.wet : k.wet;
     // Between walls the echo of a far sound is as loud as that of a near one, so there the send makes up for most of the distance.
     if (wet) { send = gainNode(inside && !inside.open ? wet * Math.min(8, Math.pow(at.gain / (at.veil || 1), -.65)) : wet); g.connect(send); send.connect(echo); }
     voices.add(src);
@@ -1050,6 +1063,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   // one dry step: the ground's own recording, and one time in six the boot itself as the ankle bends
   function tread(name, o) {
     if (Math.random() < .16) play('boot_leather', { pos: o.pos, pan: o.pan, delay: rnd(.07, .15), level: rnd(.5, 1) });
+    const n = STRIDE[name]; if (n) { const s = `${n}_${stride.gait}_${stride.side < 0 ? 'b' : 'a'}`; if (groups[s]) return play(s, { ...o, rate: 1 }); }
     return play(name, o);
   }
 
@@ -1057,8 +1071,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
 
   return {
     prepare, start, update,
-    footstep({ pos, surface = 'snow', weight = 1, run } = {}) {
-      foot = -foot;
+    footstep({ pos, surface = 'snow', weight = 1, run, gait, side } = {}) {
+      foot = -foot; stride.side = side || foot; stride.gait = gait || ((run ?? weight > 1.1) ? 'run' : 'walk');
       if (field) {
         const fast = run ?? weight > 1.1, on = soil(surface, point(pos));
         if (on !== 'ash' && Math.random() < (on === 'earth' ? .12 : .35)) play('drag_straw', { pos: point(pos), delay: rnd(.08, .2), level: rnd(.5, 1) });
