@@ -28,7 +28,7 @@ export const FIELDS={
  uQ:['vec4f',V4(2,6,48,4)],uQ2:['vec4f',V4(10,8,8,1)],/* quality: GI slices, GI steps, mirror steps, blocker taps | shadow taps, contact steps, air steps, more */
 };
 export const frame=Object.fromEntries(Object.entries(FIELDS).map(([k,[,v]])=>[k,v]));
-Object.assign(frame,{tNoise:{value:null},tN3:{value:null},tBlue:{value:null},tFirst:{value:null},/* how far the giant hand stands open in this picture (relic-arm.js says it while it is drawn, see-fade.js asks) */tArm:{value:0},/* the picture of the mark (see-mark.js); was a body drawn that opens over it (material.js says so, see-fade.js asks) */tOver:{value:null},tGreat:{value:0}});
+Object.assign(frame,{tNoise:{value:null},tN3:{value:null},tBlue:{value:null},tFirst:{value:null},/* how far the giant hand stands open in this picture (relic-arm.js says it while it is drawn, see-fade.js asks) */tArm:{value:0},/* the picture of the mark (see-mark.js); was a body drawn that opens over it (material.js says so, see-fade.js asks) */tOver:{value:null},/* the hero alone, as distance (see-fade.js) */tHim:{value:null},tGreat:{value:0}});
 export const fireTex={value:null};
 // weather and ground: read by material.js, filled by world.js and trail.js
 export const WET={uSnow:N(),uSnowV:N(),uFrost:N(),uGlaze:N(),uSnowCol:{value:new THREE.Color(.8,.845,.9)},tSN:N(null),tSP:N(null),tRock:N(null),tHeat:N(null),uHeatO:frame.uHeatO,uHeatS:frame.uHeatS,tRoof:N(null),tTrail:N(null),uTrailR:V4(0,0,1,1),uTrailD:N(),uWindD:V2(1,0)};
