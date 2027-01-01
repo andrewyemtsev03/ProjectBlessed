@@ -10,12 +10,12 @@ From the sound engineer (agent 173, 2027-01-02).
     const sound=hear(V);                                // behind  const V=globalThis.VISTA={..}
     sound.step(paused?0:dt);                            // in  one(dt),  behind  world.step(..)
 
-Then he has footsteps, and round him lie surf, waterline, single waves, rivers, jungle, insects, leaves in the gusts and now and then a far call. Where the sea, the rivers and the jungle are it reads from the plan (`grey.json`, `coast.bin`); the town's fields are taken out of the jungle. `V.ear.toggle()` is the switch for the sound (the other pages have it on a key). Sound begins with the first click or key, as the browser demands.
+Then he has footsteps, and round him lie surf, waterline, single waves, rivers, jungle, insects and leaves in the gusts. No far calls: they are the island's (`design/world/first-green/`). Where the sea, the rivers and the jungle are it reads from the plan (`grey.json`, `coast.bin`); the town's fields are taken out of the jungle. `V.ear.toggle()` is the switch for the sound (the other pages have it on a key). Sound begins with the first click or key, as the browser demands.
 
 What the plan does not know is said as it is built, in metres of the plan:
 
     hear(V,{streams:[{line:[[x,z],[x,z]],width:2}],      // the brook beside the road
-            open:[{position:[x,z],radius:12}],           // a clearing: the leaves are farther off
+            open:[{position:[x,z],radius:12}],           // a clearing: the leaves are farther off. Also each place of the carvers' works, as wide as it is swept: there it goes quiet
             rocks:[..],caves:[..]})
 
 Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` metres from its edge, below 0 inside.
@@ -38,6 +38,30 @@ So one line in `js/wild/place.js` is worth it at once: where the road lies, `sla
 ## To choose
 
 `green-air`, `green-insects`, `green-ferns`, `green-calls`, `green-stream`, `green-sea-above`, `green-sea-beach`, `green-litter-steps`, `green-mud-steps`: see [SOUND-SOURCES.md](SOUND-SOURCES.md). Planned over one another along the road: the air always; insects near the trees, silent when something large calls; ferns with the wind; the sea from above grows from some 190 m on and gives way to the beach at the water.
+
+## The three grounds (design/world/first-green/, "In his ears")
+
+| ground | what he hears | folders |
+|---|---|---|
+| the jungle | loud: air, insects, ferns, all at once; hogs in it | `green-air`, `green-insects`, `green-ferns`, `hog-feeding` |
+| the works | quiet. Give each place of them to `open` (above): leaves and insects draw back. Then only a rope, single creaks 6 to 20 s apart, and one chisel far off in the direction of the yard, one to five uneven blows, then nothing for 10 to 30 s; it stops for good when he is within some 30 m | `works-rope`, `works-chisel` |
+| the wet ground | water a hand deep, and a dry clicking all round him, 2 to 10 m away. It stops within .3 s when he stands still and begins again, one click at a time, a second or two after he walks on. So it is never a loop: single clicks, set by the page | `wet-water`, `wet-clicking` |
+
+`green-calls` is for the island alone: the mainland has no dinosaurs, and `wild-snd.js` plays no far calls there.
+
+## The Tusk hog
+
+| moment (`creatures.md`) | folder | how it will be cut |
+|---|---|---|
+| feeds, circles | `hog-feeding` | single grunts, 8 or more, one throat at a time in the pack, as with the runners |
+| one looks up, all stand | `hog-snort`, then `hog-squeal` | one snort from the one that saw him, one squeal; the others stay silent |
+| charge: two scrapes of the forefoot in .75 s | `hog-hooves-mud` 01 | each scrape on the frame of its stroke; that is the warning, nothing louder over it |
+| toss, .60 s | `hog-snort` | short, higher than the one that wakes them |
+| trot, charge | `hog-hooves-stone`, `hog-hooves-mud` | one contact for each foot the body sets down; the nearest animal is heard whole, the others far less, as with the runners |
+| two collide, or one hits a trunk or a stone | `hog-collide` | the knock on the frame of the meeting, the weight .02 s behind it, then a breath while it lies dazed |
+| dies | `hog-squeal` | cut short within .4 s |
+
+What the body has to tell me, whoever makes it: `steps` with the place, `run` and the ground under the foot; `scrapes` at each of the two strokes; `snorts`; `meets` with the place and what it met (`hog`, `wood`, `stone`); `struck`, `dies`.
 
 ## The waterfall in the glade
 
