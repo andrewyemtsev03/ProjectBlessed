@@ -10,4 +10,4 @@
  let V=normalize(F.uCam-P);let N=normalize(mix(N0,vec3f(0.,1.,0.),.6)+vec3f(C.tilt.x,0.,C.tilt.y));let k=mix(48.,12.,C.milk);var c=vec3f(0.);
  for(var a=0;a<i32(F.uLA);a++){let D=L[a].p.xyz+vec3f(0.,.25,0.)-P;let d2=dot(D,D);let rg=L[a].c.w;if(d2>rg*rg){continue;}let l=D/sqrt(d2);let H=normalize(l+V);let q=pow(sat(dot(N,H)),k);if(q<.004){continue;}let E=L[a].c.rgb*atten(d2+.16,rg);if(luma(E)*q<.002){continue;}c+=E*q*shTap(a,P+vec3f(0.,.04,0.),.04);}
  {let H=normalize(F.uMoonDir+V);let q=pow(sat(dot(N,H)),k);let m=q*cloud(P);if(m>.004){c+=F.uMoonCol*moonHue(P)*m*moonTap(P+vec3f(0.,.04,0.))*.6;}}
- /* ice throws back a paler light than snow does */c=mix(c,vec3f(luma(c))*vec3f(.92,1.,1.10),.35);return ok4(vec4f(c*C.ice*mix(15.,8.,C.milk)*(1.-.5*R.fern),0.));}
+ /* ice throws back a paler light than snow does */c=mix(c,vec3f(luma(c))*vec3f(.92,1.,1.10),.35);/* and never whiter than the fire it is lit by */var g_=c*C.ice*mix(15.,8.,C.milk)*(1.-.5*R.fern);let D=dusk();if(D>0.){g_=mix(g_,g_*.17/(1.+luma(g_)*1.6),D);}return ok4(vec4f(g_,0.));}

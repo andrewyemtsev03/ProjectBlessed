@@ -40,7 +40,7 @@ class Bag extends Inventory{
  move(a,b){return this.did('move',super.move(a,b))}
  drop(cell){const A=this.A,q=super.drop(cell);return this.did('drop',q,()=>{if(A.items.has(q.thing.uid)&&this.hands.things.includes(q.thing)){A.dress();A.tell('laid',{hand:null,thing:q.thing})}else{A.bears.lies();/* its card waits until he has gone a step, as when he changes it for another */if(A.bears.cards)A.bears.cards.sent=q.thing;this.clink()}})}
  pick(kind,thing){const q=super.pick(this.F.pos,kind,thing);return this.did('pick',q,()=>{this.A.dress();this.A.bears.lies();this.clink()})}
- clink(){this.F.snd.play('clink',{g:.8,r:1.1,w:.05})}
+ clink(){this.F.snd.play('gear/stow',{w:.05})}
 
  /* ---- from one fight to the next ---- */
  // One synchronous replacement of the whole record, so the bag and what chests have given are written together or not at all.

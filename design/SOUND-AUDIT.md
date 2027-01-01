@@ -74,7 +74,7 @@ Never played by any line: `fight/door/{draught,gate,hinge,latch,light_out,shut,t
 | ringers/body_brushed_06.mp3 | 0.56 | -5.6 | -13.6 | 0.02 | 0.03 | 0.00 / 0.00 | 0.02 | 2 28 53 18 | +3.5 dB beside its brothers |
 | crack_04.mp3 | 5.70 | -4.3 | -13.9 | 0.00 | 0.76 | 0.00 / 0.00 | 0.17 | 36 46 18 0 | +3.3 dB beside its brothers |
 
-Weapons against each other (where the sound lies, how loud, how long). A dagger should be the thinnest and highest, the thorn-iron the heaviest. On wood the thorn-iron lies as high as the torch and higher than the sword: a fault in the old files, left as they are; its new brothers on wood lie lower (1180 Hz).
+Weapons against each other (where the sound lies, how loud, how long). A dagger should be the thinnest and highest, the thorn-iron the heaviest. On wood the thorn-iron lies as high as the torch and higher than the sword: a fault in the old files, left as they are; its new brothers on wood lie lower (1180 Hz). Mended on 2027-01-01: wood, glass and straw are new for every weapon, the Thorn-iron on wood lies at 320-480 Hz (SOUND-REVIEW.md, "Sixth batch"); the rows wood and glass below are the old files.
 
 | on | dagger | torch | sword | thorn-iron |
 |---|---|---|---|---|
