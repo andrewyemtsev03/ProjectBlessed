@@ -1,21 +1,22 @@
 /* THE LAND AS THE PAGE COUNTS IT. The plan is seven kilometres wide, and so far from nought the card's numbers are coarse: shadows would crawl, and edges tremble. So the page has a nought of its own, O: here = plan - O. Everything in the scene, the hero, the camera and every shader count from there; only this file and the workers know the plan.
    It is also what lets a place built by hand be set in as it is: while he is in it O is the place's own middle, and every number in its files holds (gpu/wild/patch.js, and js/wild/README.md).
    Heights are never shifted: nought is the sea */
-import {Soil} from './soil.js';import {Kinds} from './kinds.js';
+import {Soil,LOW} from './soil.js';import {Kinds} from './kinds.js';
 export class Land{
  constructor(J,H,O=[0,0]){this.J=J;this.H=H;this.soil=new Soil(J,H,1);this.O=O;this.half=this.soil.half}
  know(p){this.kinds=new Kinds(p.n,this.half,p.A,p.B)}
  here(x,z){return[x-this.O[0],z-this.O[1]]}
  plan(x,z){return[x+this.O[0],z+this.O[1]]}
  // the same questions as js/grey/ground.js answers: js/grey/walker.js asks them
- ground(x,z){return this.soil.ground(x+this.O[0],z+this.O[1])}
+ /* me: where he stands (gpu/wild/main.js). On a bridge its deck is the ground, as long as he is up there; under it, what lies under it */
+ ground(x,z){const X=x+this.O[0],Z=z+this.O[1],y=this.soil.over(X,Z);return y!==null&&(this.me?.y??1e9)>y-LOW?y:this.soil.ground(X,Z)}
  water(x,z){return this.soil.water(x+this.O[0],z+this.O[1])}
- barred(x,z){return this.soil.barred(x+this.O[0],z+this.O[1])}
+ barred(x,z){return this.soil.barred(x+this.O[0],z+this.O[1],this.me?.y)}
  way(x,z){const X=x+this.O[0],Z=z+this.O[1];return this.soil.way(X,Z,this.soil.ground(X,Z))}
  deep(x,z){const w=this.water(x,z);return w===null?0:Math.max(0,w-this.ground(x,z))}
  up(x,z){const e=.8,a=(this.ground(x+e,z)-this.ground(x-e,z))/(2*e),b=(this.ground(x,z+e)-this.ground(x,z-e))/(2*e);return 1/Math.hypot(a,1,b)}
  // the mean colour of the ground there, as light
  hue(x,z,to){const w=this.way(x,z);return this.kinds.mean(x+this.O[0],z+this.O[1],this.ground(x,z),this.up(x,z),w?w.d-.6:undefined,to)}
  // what lies under a boot: water, earth, sand, rock, turf or leaves
- under(x,z){if(this.deep(x,z)>.04)return'water';const w=this.way(x,z);if(w&&w.d<.8)return'earth';if(this.up(x,z)<.78)return'rock';if(this.ground(x,z)<1.8)return'sand';const k=this.kinds.at(x+this.O[0],z+this.O[1]);let b=0;for(let i=1;i<5;i++)if(k[i]>k[b])b=i;return['turf','earth','sand','rock','leaves'][b]}
+ under(x,z){if(this.deep(x,z)>.04)return'water';if(this.soil.over(x+this.O[0],z+this.O[1])===this.ground(x,z))return'rock';const w=this.way(x,z);if(w&&w.d<.8)return'earth';if(this.up(x,z)<.78)return'rock';if(this.ground(x,z)<1.8)return'sand';const k=this.kinds.at(x+this.O[0],z+this.O[1]);let b=0;for(let i=1;i<5;i++)if(k[i]>k[b])b=i;return['turf','earth','sand','rock','leaves'][b]}
 }
