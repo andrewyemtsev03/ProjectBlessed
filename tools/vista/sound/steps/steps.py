@@ -19,15 +19,21 @@ WAY = {
  'boards': {'walk': [('jv_bootwood', [(2, 13.9), (13.9, 21.6), (24.6, 30.3)]), dict(gap=.38, L=.34, air=5, from_=900, low=-7, n=7, out='a4 a5')],
             'run': [('fs_766213', [(.3, 3.3), (4.1, 9.8)]), dict(gap=.23, L=.27, air=0, low=-6, n=6, like=('boards', 'walk', .8), rest=-9, out='a1 b5 a2 b2 b4')],
             'sprint': [('fs_740296', [(.5, 3.5)]), dict(gap=.2, L=.235, air=3, low=-6, n=6, push=True, also=[('fs_641385', [(3.7, 7.5)])], like=('boards', 'walk', .7))]},
- 'sand': {'walk': [('fs_403605', [(0, 9.9)]), dict(gap=.26, L=.33, air=-3, low=-7, over=3, n=7, like=('sand', 'run', .7), toe=('fs_403605', 35, 38.5, -15, .12), out='a4')],
-          'run': [('fs_403605', [(27.9, 33.6)]), dict(gap=.22, L=.28, air=-3, low=-5, over=4, n=7, toe=('fs_403605', 35, 38.5, -12, .08), out='b0 b4 b6')],
-          'sprint': [('fs_403605', [(20, 26.2)]), dict(gap=.22, L=.235, air=-2, low=-5, over=4, n=6, push=True, like=('sand', 'run', .7), toe=('fs_403605', 35, 38.5, -9, .05))]},
  'paving': {'walk': [('fs_795517', [(10, 79)]), dict(gap=.38, L=.34, air=-8, low=-4, over=2.5, n=7, clean=True, out='a3 a6')],
             'run': [('fs_273117', [(.5, 25.5)]), dict(gap=.32, L=.27, air=-3, low=-4, over=2.5, n=7, clean=True)],
             'sprint': [('fs_547276', [(28, 50), (68, 80)]), dict(gap=.2, L=.235, air=-3, low=-3, over=3, n=6, push=True, clean=True, like=('paving', 'run', .7), out='a3 b4 b5')]},
  'slab': {'walk': [('fs_205817', [(1, 40)]), dict(gap=.45, L=.36, air=-3, low=-5, over=2.5, n=7, clean=True, out='a0 a1 a3 b4')],
           'run': [('fs_547276', [(8, 27)]), dict(gap=.2, L=.24, air=-4, low=-4, over=3, n=7, clean=True, like=('slab', 'walk', .8), out='b2 a5')],
-          'sprint': [('fs_547276', [(1, 8), (50, 68)]), dict(gap=.2, L=.235, air=-3, low=-4, over=3, n=6, push=True, clean=True, like=('slab', 'walk', .6), out='a3 b4')]}}
+          'sprint': [('fs_547276', [(1, 8), (50, 68)]), dict(gap=.2, L=.235, air=-3, low=-4, over=3, n=6, push=True, clean=True, like=('slab', 'walk', .6), out='a3 b4')]},
+ 'sand': {'walk': [('fs_705743', [(3, 150)]), dict(gap=.45, L=.40, air=-6, from_=2800, low=-8, over=3, n=7, clean=True, like=('sand', 'run', .4), out='a0 a3 b1 b5', more='a7 a8 a9 b7 b8 b9')],
+          'run': [('fs_564893', [(27.5, 35)]), dict(gap=.28, L=.30, air=-3, from_=2800, low=0, over=3, n=7)],
+          'sprint': [('fs_705743', [(150, 290)]), dict(gap=.45, L=.25, air=-3, from_=2800, low=-8, over=3, n=6, clean=True, push=True, like=('sand', 'run', .7))]},
+ 'snow': {'walk': [('fs_613849', [(0, 11.3)]), dict(gap=.5, L=.38, air=-4, from_=3000, low=-4, over=3, n=6, clean=True, like=('snow', 'run', .5), out='a0 b1 b3')],
+          'run': [('fs_452004', [(8, 31)]), dict(gap=.28, L=.29, air=-4, from_=3000, low=-4, over=3, n=8, clean=True, out='a3 a5')],
+          'sprint': [('fs_452004', [(1, 8), (31, 46)]), dict(gap=.26, L=.25, air=-3, from_=3000, low=-4, over=3, n=6, clean=True, push=True, out='a5 b1')]},
+ 'deepsnow': {'walk': [('jv_rl1035', [(1, 32)]), dict(gap=.45, L=.42, air=-4, from_=2600, low=0, over=3, n=7, clean=True, rest=-6, like=('snow', 'walk', .3))],
+              'run': [('fs_788032', [(1, 50)]), dict(gap=.32, L=.32, air=-4, from_=2600, low=0, over=3, n=7, clean=True, like=('deepsnow', 'walk', .7), out='a6 b5 b6')],
+              'sprint': [('jv_rl1035', [(32, 63)]), dict(gap=.45, L=.27, air=-3, from_=2600, low=0, over=3, n=6, clean=True, push=True, like=('snow', 'run', .4))]}}
 # the loudest twentieth of a second, as the ear weighs it (../audit/measure.py), of each gait before the game's own level (js/sound.js: KIND). The same for every ground: the sets differ in KIND, not here
 LOUD = -22.
 SLEEVE = [('jv_clothes1', t) for t in (4.05, 7.85, 18.75, 23.2, 34.5)]+[('jv_clothes2', t) for t in (17.3, 21.85)]
