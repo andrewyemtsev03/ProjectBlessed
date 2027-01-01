@@ -490,3 +490,199 @@ Failed already, not here again: fs_264469
 | `05-jog-dirt.wav` | one person jogging on dirt, 430 ms, some wind below | 9 to 23 s, 14 s | [Footsteps-Dirt-Jogging-1Person.wav](https://freesound.org/s/625451/), tallfunnyjew | `fs_625451` |
 | `06-run-in-place-340.wav` | dirt, the same shoes as the chosen run (`earth` 02), running on the spot, 340 ms | all of it, 11 s | [Running in place Dirt Tennis Shoes.wav](https://freesound.org/s/319224/), worthahep88 | `fs_319224` |
 | `07-five-single-steps.wav` | five single steps on earth and grass, silence between | all of it, 4 s | [Footsteps - Dirt, Grass, Ground, Nature](https://freesound.org/s/813621/), SecureSubset | `fs_813621` |
+
+## twin-pass
+
+Both twin blades: one blade going by, in the endless spin and in every swing (`twin-pass`, new)
+
+Heard as: borrowed from Thorn-iron: `thornswing`, six takes, pitched up a little; not judged for this weapon  
+Wanted: a long heavy blade passing close by the head: weight below 300 Hz, air above it, 0.2 to 0.4 s, no hollow tube note, no whistle. At least eight different passes from ONE object, because up to ten a second are heard: one that stands out makes it a loop, all alike make it a helicopter  
+Failed already, not here again: fs_697436 and fs_697432 (made by a computer), fs_794818 (synthesizer), fs_870149 and fs_870150 (a hollow pipe that sounds its own note), fs_840036 and fs_524569 (the rope whistles), fs_434871 and fs_730959 (processed, long tails)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-metal-tube-1.wav` | FIRST CHOICE, with the next four, as one family: a long metal tube swung past the microphone in a studio, deep, one pass and silence | all of it, 1 s | [Whoosh  #8](https://bigsoundbank.com/whoosh-8-s1801.html), Joseph Sardin | `bsb_1801` |
+| `02-metal-tube-2.wav` | the same family, a little longer | all of it, 1 s | [Whoosh  #7](https://bigsoundbank.com/whoosh-7-s1800.html), Joseph Sardin | `bsb_1800` |
+| `03-metal-tube-3.wav` | the same family, shorter and deeper | all of it, 1 s | [Whoosh  #6](https://bigsoundbank.com/whoosh-6-s1799.html), Joseph Sardin | `bsb_1799` |
+| `04-metal-tube-4.wav` | the same family, the shortest, 0.2 s | all of it, 0 s | [Whoosh  #9](https://bigsoundbank.com/whoosh-9-s1802.html), Joseph Sardin | `bsb_1802` |
+| `05-wooden-pole.wav` | a long wooden pole, the heaviest head of them all | all of it, 1 s | [Whoosh  #5](https://bigsoundbank.com/whoosh-5-s1797.html), Joseph Sardin | `bsb_1797` |
+| `06-stick-nine.wav` | nine passes of a heavy stick, each another, silence between; the page says the bark creaks faintly | all of it, 8 s | [Medium Stick Whooshes, Multiple Takes 01](https://freesound.org/s/728718/), HECKFRICKER | `fs_728718` |
+| `07-stick-eight.wav` | the same stick, eight more: with 06 seventeen of one object | all of it, 7 s | [Medium Stick Whooshes, Multiple Takes 02](https://freesound.org/s/728719/), HECKFRICKER | `fs_728719` |
+| `08-bo-staff.wav` | a real fighting staff swung fast, several blows 400 ms apart; some hiss behind | 0 to 11 s, 11 s | [Swing Stick.WAV](https://freesound.org/s/403000/), crawfordjohnb@bellsouth.net | `fs_403000` |
+| `09-branch-outdoors.wav` | a branch swung outdoors, fourteen deep thumping passes, one every 1.1 s; a low wind behind | 0 to 16 s, 16 s | [Whooshes.wav](https://freesound.org/s/500559/), agaudiodesigns | `fs_500559` |
+| `10-two-wands-outdoors.wav` | a 60 cm stick outdoors, about thirty passes, each another | all of it, 48 s | [Whoosh - 60cm ish stick Best-of - Multitake Stereo](https://freesound.org/s/855840/), Sadiquecat | `fs_855840` |
+| `11-eleven-even.wav` | eleven passes 1 s apart, studio, silence between; lighter | all of it, 11 s | [Whoosh  #1](https://bigsoundbank.com/whoosh-1-s0572.html), Joseph Sardin | `bsb_0572` |
+| `12-large-sword.wav` | a film library: large sword whooshes. Real steel, but the swings of the other blades are cut from it already | 3.5 to 19 s, 15 s | [R26-31-Large Sword Whooshes.flac](https://archive.org/details/Red_Library_Weapons_Swords), USC School of Cinematic Arts / Sunset Editorial | `jv_whoosh2` |
+| `13-whip-heavy.wav` | four heavy swishes of a whip with a long tail behind each | all of it, 6 s | [WEAPWhip_Whip swishes; Columbia Pictures_CS_USC.flac](https://archive.org/details/SSE_Library_WEAPONS), USC School of Cinematic Arts / Sunset Editorial | `jv_whipcol` |
+| `14-pipe-low.wav` | eight very low passes of a plastic pipe: weight only, perhaps hollow | all of it, 8 s | [Several low fast swooshes.aiff](https://freesound.org/s/507470/), Danjocross | `fs_507470` |
+| `15-bamboo-long.wav` | one pass of a long bamboo pole | all of it, 1 s | [Whoosh - Long Bamboo stick - OS ST 13](https://freesound.org/s/855844/), Sadiquecat | `fs_855844` |
+| `16-rope-long.wav` | one pass of a long rope: the air opens before it comes and closes behind it | all of it, 1 s | [Whoosh  #4](https://bigsoundbank.com/whoosh-4-s1796.html), Joseph Sardin | `bsb_1796` |
+
+## twin-wheel
+
+Both twin blades: the spin at full speed as ONE recording of something that really goes round, with the passes in it (`twin-wheel`, new)
+
+Heard as: borrowed from Thorn-iron: single `thornswing` takes, one for each blade that passes  
+Wanted: a wheel that never gets quite the same twice: 5 to 10 passes a second, heavy, torn air between them. No whistle, no motor, no helicopter  
+Failed already, not here again: bsb_1314 and bsb_3226 (wind turbines: both hum or whistle), the bullroarers (by their nature a note; not opened), fs_840036, fs_524569 (whistle)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-lasso-slower.wav` | FIRST CHOICE: a lasso swung close to the microphone, from 360 down to 130 ms a pass, the lowest and broadest of the five turns on this recording; clean, no room | 10.1 to 16 s, 6 s | [Lasso - Rope](https://freesound.org/s/794213/), Vrymaa | `fs_794213` |
+| `02-lasso-quick.wav` | the same rope quicker, 225 to 130 ms a pass; a narrow rushing band near 700 Hz which could be heard as a whistle | 0 to 3 s, 3 s | [Lasso - Rope](https://freesound.org/s/794213/), Vrymaa | `fs_794213` |
+| `03-lasso-heavy.wav` | the same rope, slow, 320 to 240 ms, six seconds | 16 to 23 s, 7 s | [Lasso - Rope](https://freesound.org/s/794213/), Vrymaa | `fs_794213` |
+| `04-jump-rope-fast.wav` | a rope round and round at 150 to 200 ms, six seconds without a mistake, silence between the passes | 6.8 to 13 s, 6 s | [jump rope swishing.wav](https://freesound.org/s/611412/), soundmix2020 | `fs_611412` |
+| `05-bamboo-round.wav` | a bamboo stick going back and forth at 90 ms: how dense ten passes a second are; light | 4.8 to 8 s, 3 s | [Swooshes, swish, small, variations, bamboo, stick, woosh, swing, weapon](https://freesound.org/s/855285/), Oldome | `fs_855285` |
+| `06-lasso-thrown.wav` | a lasso spun and let go, 2 s: no beat, one roaring ring of air | all of it, 2 s | [Lasso rope being spun, spinning through air then throw](https://freesound.org/s/719638/), zapsplat.com | `fs_719638` |
+| `07-rope-helicopter.wav` | a rope swung overhead in a sound booth, 180 ms; dull, more air than rope | all of it, 5 s | [Rope Swinging.wav](https://freesound.org/s/596514/), EugeneEverett | `fs_596514` |
+| `08-metal-pipe.wav` | a metal pipe swung round, one strong and one weak pass in turn, faster at the end; the pipe may sound a little | 2.5 to 12 s, 9 s | [Swinging metal pipe OWI.wav](https://freesound.org/s/327512/), DavidFrbr | `fs_327512` |
+
+## twin-air
+
+Both twin blades: the torn air under the sustained spin (`twin-air`, new; a long bed, quiet, under the passes)
+
+Heard as: nothing there today  
+Wanted: air torn by something large and heavy, close, uneven, for 10 s or more; no steady wind, no whistle, no beat  
+Failed already, not here again: bsb_1314, bsb_3226 (hum and whistle)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-large-flag.wav` | FIRST CHOICE: a large flag flapping close to the microphone, full and uneven | 0 to 40 s, 40 s | [CLOTHFlp-Blue Snowball Microphone, CU_Flag, Large, Flapping_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Cloth), Nicholas A. Judy | `jv_bigflag` |
+| `02-cloth-whipped.wav` | a shirt whipped, snapped and waved, 38 s, very close; weight below, quiet behind. The page advises to slow it down: then a sail | all of it, 38 s | [RAH_Flapping_Fabric_3.flac](https://freesound.org/s/57280/), _earthbound_ | `fs_57280` |
+| `03-flag-in-wind.wav` | a flag in the wind outdoors, 40 s of it | 0 to 40 s, 40 s | [Flag in the wind  #1](https://bigsoundbank.com/flag-in-the-wind-1-s1632.html), Joseph Sardin | `bsb_1632` |
+| `04-nylon-shaken.wav` | a nylon flag shaken by hand, 4 s, light and dry | all of it, 4 s | [Flag  #3](https://bigsoundbank.com/flag-3-s1789.html), Joseph Sardin | `bsb_1789` |
+| `05-large-flag-later.wav` | the same large flag, the second half | 40 to 79 s, 39 s | [CLOTHFlp-Blue Snowball Microphone, CU_Flag, Large, Flapping_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Cloth), Nicholas A. Judy | `jv_bigflag` |
+
+## twin-start
+
+Both twin blades: the heave into the turn, 0.34 s, then up to speed within another 0.3 s (`twin-start`, new)
+
+Heard as: nothing there today  
+Wanted: something heavy got moving: one long dark sweep that opens, the next pass already closer behind it. No voice  
+Failed already, not here again: fs_535359 (made, not recorded, as far as can be told)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-rope-gets-going.wav` | FIRST CHOICE for the gathering speed: a rope, real, from 360 to 180 ms a pass in six seconds; two or three neighbouring passes could be taken | 1 to 7 s, 6 s | [jump rope swishing.wav](https://freesound.org/s/611412/), soundmix2020 | `fs_611412` |
+| `02-lasso-gets-going.wav` | a lasso from standing still, the first five turns | 10.1 to 13 s, 3 s | [Lasso - Rope](https://freesound.org/s/794213/), Vrymaa | `fs_794213` |
+| `03-lasso-gets-going-quick.wav` | the same, quicker | 3.7 to 6 s, 3 s | [Lasso - Rope](https://freesound.org/s/794213/), Vrymaa | `fs_794213` |
+| `04-tent-cloth-heaved.wav` | FIRST CHOICE for the heave: a tent cloth thrown open, two great sweeps of more than half a second, dark, silence between | 3.9 to 10 s, 6 s | [R24-18-Tent or Tarp Whoosh.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_tarp` |
+| `05-shirt-heavy.wav` | five slow deep sweeps of cloth, made for capes and sails | all of it, 10 s | [Shirt Whoosh 2.wav](https://freesound.org/s/391447/), saturdaysoundguy | `fs_391447` |
+| `06-blanket.wav` | a blanket thrown open: almost only weight; perhaps dull | all of it, 7 s | [OBJFurn_Blanket Whooshing at Night_ODIMog_OWISFX](https://freesound.org/s/766748/), OMogadime | `fs_766748` |
+| `07-rope-one-sweep.wav` | one slow sweep of a long rope | all of it, 1 s | [Whoosh  #3](https://bigsoundbank.com/whoosh-3-s1795.html), Joseph Sardin | `bsb_1795` |
+
+## twin-runout
+
+Both twin blades: letting go, 0.95 s: the blades slow down and a step to catch himself (`twin-runout`, new; two halves, the step can come from the ground he stands on)
+
+Heard as: nothing there today  
+Wanted: two or three passes that come later and later and lower and lower; then one boot that slides and catches  
+Failed already, not here again: fs_342978 to fs_342980 and the other wheels that run down (bearings, clicks), fs_216762 (a marimba)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-stick-long-tails.wav` | FIRST CHOICE for the last passes: a stick, four single passes with a low tail behind each; hiss behind | all of it, 10 s | [Batiendo un palo Stick swing.mp3](https://freesound.org/s/520916/), Podcapocalipsis | `fs_520916` |
+| `02-spins-to-a-stop.wav` | the only true running down found: something spinning on a cloth, fast to slow, 9 s; a low rumble of the room under it | all of it, 9 s | [Swish, Spinning, Fast to Slow, on Fabric](https://freesound.org/s/826222/), TBMcQueen | `fs_826222` |
+| `03-spins-to-a-stop-skipping.wav` | the same with some skipping | all of it, 7 s | [Swish, Spinning, Fast to Slow, on Fabric, some Skipping](https://freesound.org/s/826223/), TBMcQueen | `fs_826223` |
+| `04-whip-slow.wav` | six slow heavy sweeps of a whip with air behind them | all of it, 15 s | [WEAPWhip_Whip whoosh_CS_USC.flac](https://archive.org/details/SSE_Library_WEAPONS), USC School of Cinematic Arts / Sunset Editorial | `jv_whipwhoosh` |
+| `05-stumble-back.wav` | FIRST CHOICE for the step: somebody stumbles back three steps and stands, heavy, on a floor | 2 to 4 s, 2 s | [StumbleBack.wav](https://freesound.org/s/684456/), gbnelso | `fs_684456` |
+| `06-stagger-gravel.wav` | staggering steps on gravel, several tries; quiet recording | all of it, 35 s | [StaggeredStepsonGravel.wav](https://freesound.org/s/415788/), tabiCATcreations | `fs_415788` |
+| `07-sliding-steps-gravel.wav` | sliding steps on gravel, 37 s, loud and close | all of it, 37 s | [R10-10-Sliding Steps on Gravel.flac](https://archive.org/details/Red_Library_Footsteps_1), USC School of Cinematic Arts / Sunset Editorial | `jv_slidegravel` |
+| `08-stony-path.wav` | one person on a dirty stony path: steps, a stumble, stops | all of it, 24 s | [Footsteps - Exterior - various steps, stumble, stops, dirty, stony path](https://freesound.org/s/591534/), TILIADESIGN | `fs_591534` |
+
+## twin-stone-in
+
+Ruinwheel: a crescent is driven into the stone (`twin-stone-in`, new; on the frame of the cut)
+
+Heard as: borrowed from Thorn-iron: `thornbury`  
+Wanted: a broad heavy iron edge bites into solid stone and stays in it: one dense blow, a crack, a little grit falling. No ringing metal, no anvil  
+Failed already, not here again: fs_841053 (a chisel in a quarry: it rings at every blow), fs_884959 (the page says it is plastic), fs_812116 (birds and a voice-like note)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-metal-tools-on-stone.wav` | FIRST CHOICE: metal hand tools on stone, single hard blows 2.5 s apart, fragments after some; the tool is put about from 10 to 15 s | 1.8 to 26 s, 24 s | [R26-21-Metal Hand Tools on Stone.flac](https://archive.org/details/Red_Library_Tools), USC School of Cinematic Arts / Sunset Editorial | `jv_toolstone` |
+| `02-stone-wall-breaks.wav` | things struck on a stone wall, with breakage: seven single blows, silence between | 2.5 to 32 s, 30 s | [R26-22-Hitting Objects on Stone Wall with Breakage.flac](https://archive.org/details/Red_Library_Foley_Props_4), USC School of Cinematic Arts / Sunset Editorial | `jv_stonewall` |
+| `03-stone-wall-breaks-more.wav` | the same, five more, two of them with pieces falling | 37 to 63 s, 26 s | [R26-22-Hitting Objects on Stone Wall with Breakage.flac](https://archive.org/details/Red_Library_Foley_Props_4), USC School of Cinematic Arts / Sunset Editorial | `jv_stonewall` |
+| `04-sword-stabs.wav` | a sword stabbed or scraped against something hard, ten single blows, 2 s apart | 2.7 to 25 s, 23 s | [R26-30-Sword Stabs or Scrapes.flac](https://archive.org/details/Red_Library_Weapons_Swords), USC School of Cinematic Arts / Sunset Editorial | `jv_stabs` |
+| `05-sword-on-large-object.wav` | a sword against a large object, four heavy blows, each with a scrape | all of it, 7 s | [WEAPSwrd_Hitting large object with sword_CS_USC.flac](https://archive.org/details/SSE_Library_WEAPONS), USC School of Cinematic Arts / Sunset Editorial | `jv_hitlarge` |
+| `06-pick-in-tunnel.wav` | a pick and a shovel driving a tunnel: the pick bites, earth and stone give | all of it, 12 s | [R29-01-Dig Tunnel with Pick and Shovel.flac](https://archive.org/details/Red_Library_Tools), USC School of Cinematic Arts / Sunset Editorial | `jv_pickshovel2` |
+| `07-stone-onto-stone.wav` | a heavy stone falls on stone, five times: only the weight, no iron | all of it, 10 s | [ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac](https://archive.org/details/SSE_Library_ROCKS), USC School of Cinematic Arts / Sunset Editorial | `jv_heavystone` |
+| `08-iron-into-hard-ground.wav` | an iron tool into hard stony ground, a dozen blows, close; the later ones drag grit out with them | all of it, 11 s | [Gathering Stone Resources.flac](https://freesound.org/s/184383/), qubodup | `fs_184383` |
+| `09-concrete-drops.wav` | pieces of concrete on asphalt: single cracks, the noise behind them taken out by its author | 0 to 4 s, 4 s | [Concrete Breaks Several Denoised](https://freesound.org/s/843339/), loganzsound | `fs_843339` |
+
+## twin-stone-torn
+
+Ruinwheel: the crescent is ripped back out and tears the stone open towards him, about half a second, 0.55 to 0.80 s into the blow (`twin-stone-torn`, new)
+
+Heard as: borrowed from Thorn-iron: `thornfree` and a slow `thornswing`  
+Wanted: stone breaking open along a line, coming nearer: a run of cracks with a deep grinding under it, then pieces falling. Short  
+Failed already, not here again: fs_222521 (mixed from other recordings, not all of them known to be free), fs_578488, fs_578491, bsb_0580 (they groan on a note), fs_370715 (speech), fs_545562 (the iron sings)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-rock-breaks-apart.wav` | FIRST CHOICE: a rock breaks apart, a deep blow and then a dense run of cracks that thins out, 1 s: nearly the whole event | 0 to 2 s, 2 s | [Rock destroy](https://freesound.org/s/524312/), Bertsz | `fs_524312` |
+| `02-heavy-stone-pushed.wav` | a stone pushed with its whole weight, 0.8 s, debris falling at the end | all of it, 1 s | [Heavy Stone Push](https://freesound.org/s/558254/), msavioti | `fs_558254` |
+| `03-rock-and-dirt-falls.wav` | rock and dirt come down in three waves of about a second | 0 to 12 s, 12 s | [DIRTMvmt_Falling rock & dirt debris_CS_USC.flac](https://archive.org/details/SSE_Library_DIRT_SAND), USC School of Cinematic Arts / Sunset Editorial | `jv_rockdirt` |
+| `04-brick-on-concrete.wav` | a brick dragged over concrete, short and long pulls, dry grain | 0 to 36 s, 36 s | [dekk_fractanimal_dragging_brick_concrete.wav](https://freesound.org/s/581338/), johnnydekk | `fs_581338` |
+| `05-stone-slab.wav` | a stone slab grinds open, deep, no hiss at all | 5 to 13 s, 8 s | [Stone Slab Door Grinding - Heavy Rock Scrape (Mono)](https://freesound.org/s/844329/), NahuelMartinez | `fs_844329` |
+| `06-boulders.wav` | boulders moving, 32 s | all of it, 32 s | [NATDAval_Boulders crashing down mountain [two speeds]_CS_USC.flac](https://archive.org/details/SSE_Library_NATURAL_DISASTER), USC School of Cinematic Arts / Sunset Editorial | `jv_boulders1` |
+| `07-rocks-fall.wav` | rocks falling, 47 s | all of it, 47 s | [NATDAval_Rocks falling_CS_USC.flac](https://archive.org/details/SSE_Library_NATURAL_DISASTER), USC School of Cinematic Arts / Sunset Editorial | `jv_rocksfall` |
+| `08-landslide.wav` | a landslide, 60 s | all of it, 60 s | [NATDAval_Landslide starts and stops_CS_USC.flac](https://archive.org/details/SSE_Library_NATURAL_DISASTER), USC School of Cinematic Arts / Sunset Editorial | `jv_landslide1` |
+
+## twin-drag
+
+Ruinwheel: bodies hauled over the ground towards him, about 0.3 to 0.5 s (`twin-drag`, new; one set for stone, one for sand and earth)
+
+Heard as: nothing there today  
+Wanted: a limp heavy body in cloth and leather pulled fast over the ground. Stone: broad dull scraping; sand and earth: a soft heavy furrow. No voice  
+Failed already, not here again: fs_798753 (a man groaning), fs_635450 (children talk), jv_dragroom
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-body-over-floor.wav` | FIRST CHOICE for stone: a body dragged across a floor, one long pull | 0 to 6 s, 6 s | [R18-34-Drag Body Across Floor.flac](https://archive.org/details/Red_Library_Foley_Props_2), USC School of Cinematic Arts / Sunset Editorial | `jv_dragbody` |
+| `02-body-over-floor-2.wav` | the same, the second pull | 9.9 to 20 s, 10 s | [R18-34-Drag Body Across Floor.flac](https://archive.org/details/Red_Library_Foley_Props_2), USC School of Cinematic Arts / Sunset Editorial | `jv_dragbody` |
+| `03-body-over-floor-3.wav` | another take, 3 s, denser | all of it, 3 s | [R18-35-Drag Body Across Floor.flac](https://archive.org/details/Red_Library_Foley_Props_2), USC School of Cinematic Arts / Sunset Editorial | `jv_dragbody2` |
+| `04-body-over-concrete.wav` | a body over concrete, four pulls of one to three seconds (its grunts are left out) | 8.9 to 31 s, 22 s | [Dragging a body across a concrete floor 2](https://freesound.org/s/578493/), PostProdDog | `fs_578493` |
+| `05-body-pulled-short.wav` | a body pulled in twenty short pulls of about 0.8 s: near the length the game needs; thin, no weight | 2 to 37 s, 35 s | [draggingbody](https://freesound.org/s/731864/), JDR777 | `fs_731864` |
+| `06-heavy-thing-over-ground.wav` | FIRST CHOICE for earth and sand: something large dragged over the ground outdoors, steady, full below | 0 to 28 s, 28 s | [R10-52-Large Object Dragged on Ground.flac](https://archive.org/details/Red_Library_Foley_Props_1), USC School of Cinematic Arts / Sunset Editorial | `jv_bigdrag` |
+| `07-dragging-and-sliding.wav` | dragging and sliding on the ground, uneven, swelling and falling | 3 to 40 s, 37 s | [R17-25-Dragging and Sliding.flac](https://archive.org/details/Red_Library_Footsteps_4), USC School of Cinematic Arts / Sunset Editorial | `jv_dragslide` |
+| `08-sandbag.wav` | a sandbag dragged, one pull of five seconds; a room hums below | 0.6 to 6 s, 6 s | [sandbag drag.wav](https://freesound.org/s/623692/), launchsite | `fs_623692` |
+| `09-feet-through-gravel.wav` | feet dragged through gravel and sand, short furrows | all of it, 7 s | [dragging feet in gravel](https://freesound.org/s/811939/), DigPro120 | `fs_811939` |
+| `10-broom-and-steps.wav` | made by hand with a broom and steps: an even scrape with footsteps in it | 2 to 12 s, 10 s | [Body Drag.wav](https://freesound.org/s/507473/), Wallch503 | `fs_507473` |
+
+## twin-thrust
+
+Vesper Halo: the straight sword blades thrust through the air (`twin-thrust`, new; four takes)
+
+Heard as: borrowed from Thorn-iron: `thornswing`, pitched up  
+Wanted: clean, fast and narrow: no arc, it comes and is gone, 0.15 to 0.25 s, bright steel air with a little body. No ring  
+Failed already, not here again: none yet
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-sword-plunges.wav` | FIRST CHOICE: a sword plunged and drawn back, eleven times, 2 to 7 s apart; bright and dry, a film library | 0 to 47 s, 47 s | [R27-07-Sword Plunges and Retracts.flac](https://archive.org/details/Red_Library_Weapons_Swords), USC School of Cinematic Arts / Sunset Editorial | `jv_plunge` |
+| `02-sword-plunges-more.wav` | the same, later | 66 to 108 s, 42 s | [R27-07-Sword Plunges and Retracts.flac](https://archive.org/details/Red_Library_Weapons_Swords), USC School of Cinematic Arts / Sunset Editorial | `jv_plunge` |
+| `03-bamboo-short.wav` | thirteen short whooshes of a bamboo stick, made for blades and arrows | all of it, 14 s | [Short Whoosh, 13x](https://freesound.org/s/427979/), Kinoton | `fs_427979` |
+| `04-bamboo-light.wav` | ten quick single passes of a bamboo stick, silence between | 0 to 5 s, 5 s | [Swooshes, swish, small, variations, bamboo, stick, woosh, swing, weapon](https://freesound.org/s/855285/), Oldome | `fs_855285` |
+| `05-bamboo-reeds.wav` | thin reeds of bamboo: bright air, no weight | 0 to 15 s, 15 s | [WhooshSFX_1.wav](https://freesound.org/s/351724/), scotthopkins | `fs_351724` |
+| `06-sword-or-arrow.wav` | eleven short passes, studio, silence between | all of it, 12 s | [Whoosh  #2](https://bigsoundbank.com/whoosh-2-s0573.html), Joseph Sardin | `bsb_0573` |
+| `07-rod-thin.wav` | a thin rod, the sharpest; could be too light for a sword | 0 to 10 s, 10 s | [Fishing Rod Swish Swoosh.wav](https://freesound.org/s/371313/), Mrthenoronha | `fs_371313` |
+
+## twin-body
+
+Vesper Halo: a straight blade goes into a body and through it (`twin-body`, new; three takes). The flesh of the sword (`sword-flesh`, `sword-out`, in the game and approved) is cut from fs_411743 and fs_841318 and could be kept under it
+
+Heard as: borrowed from Thorn-iron: `thorn-flesh`  
+Wanted: a point in to the hilt in one movement: a short tight bite, dense, something hard gives inside, no splash; then out again  
+Failed already, not here again: fs_851648 (slime, a humming room), fs_395373, fs_344404 (noise as loud as the stab)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-melon-in-and-out.wav` | FIRST CHOICE: a knife into a melon and drawn out again, the whole event, silence round it | all of it, 3 s | [Knife Stab Pull.wav](https://freesound.org/s/411742/), neilsher | `fs_411742` |
+| `02-melon-in.wav` | APPROVED MATERIAL: single stabs, the bite of the sword and dagger | all of it, 2 s | [Knife Stab.wav](https://freesound.org/s/411743/), neilsher | `fs_411743` |
+| `03-watermelon.wav` | APPROVED MATERIAL: a water melon stabbed and struck; the sword and dagger use this part of it | 48 to 90 s, 42 s | [Water Melon Stabs and impacts](https://freesound.org/s/841318/), Cam_Alexander | `fs_841318` |
+| `04-swede-with-whoosh.wav` | a large knife into a swede with its whoosh before it: the thrust and the body in one, hard and deep | all of it, 1 s | [Large Swede Stab with Whoosh.wav](https://freesound.org/s/385966/), minituffy | `fs_385966` |
+| `05-stabs-eight.wav` | eight single hard stabs made for a fight, some drawn out after | all of it, 11 s | [stabs.wav](https://freesound.org/s/259542/), nicktermer | `fs_259542` |
+| `06-wet-flesh.wav` | wet flesh (a water melon) stabbed and cut, single, far apart | 25 to 60 s, 35 s | [Flesh Stabs and Slashes](https://freesound.org/s/635045/), sillygrizzlies | `fs_635045` |
+| `07-wet-flesh-more.wav` | the same, later | 35 to 69 s, 34 s | [Flesh Stabs and Slashes 2](https://freesound.org/s/635049/), sillygrizzlies | `fs_635049` |
+| `08-leek.wav` | a leek stabbed: fibres, bright and dry; for what gives inside | 0 to 30 s, 30 s | [Porre_Stabbing_Knife_Various.wav](https://freesound.org/s/403532/), LamaMakesMusic | `fs_403532` |

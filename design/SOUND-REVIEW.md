@@ -267,6 +267,10 @@ These wishes are applied after the loudness is set: `AFTER` in real.py, `ease` i
 
 **Searched again** (2027-01-02): 51 new passages lie uncut under `sand-2`, `deepsnow-sprint`, `tile-2`, `runner-feet-2`, `cave-drops-2`, `hand-wet` and `earth-sprint` in [SOUND-SOURCES.md](SOUND-SOURCES.md). Nothing was found of boots on a dry dune, of a large running bird, or of wet leather: those lists are the nearest there is. New place to look: bigsoundbank.com, every page says CC0, no account (keys `bsb_`).
 
+### The twin blades
+
+Nothing of their own yet: every sound is borrowed from Thorn-iron. **To choose from** (2027-01-02): 86 uncut passages in ten folders, `twin-pass`, `twin-wheel`, `twin-air`, `twin-start`, `twin-runout` (both blades), `twin-stone-in`, `twin-stone-torn`, `twin-drag` (Ruinwheel), `twin-thrust`, `twin-body` (Vesper Halo), in [SOUND-SOURCES.md](SOUND-SOURCES.md). Names, moments and how they are switched in: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md).
+
 ### The held-back sets
 
 The `things-*` clips, by their numbers; what is not named is kept:
