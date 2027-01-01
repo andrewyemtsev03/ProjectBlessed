@@ -2,6 +2,7 @@
    A sculpt is given as it came: its front looks along its +x, its right side (his right, looking at it) along its -z. */
 import {TEMPLE as T} from '../plan.mjs';
 const top=T.steps*T.rise,deep=(T.steps-1)*T.run,land=deep+T.landing,side=(z,a0,a1,w0,w1)=>{const a=Math.abs(z),s=Math.sign(z);return-s*(a<=a0?a*w0/a0:w0+(a-a0)*(w1-w0)/(a1-a0))};
+const AT=[-.119,-.085,-.053,-.024,.004,.029,.055,.079,.103,.127],TREAD=y=>{const i=AT.findIndex(t=>t>y);return i===0?1+(y-AT[0])*36:i<0?10+(y-AT[9])*36:i+(y-AT[i-1])/(AT[i]-AT[i-1])};
 export const PIECES={
  // the lowest riser of the sculpt is higher than the others: it goes that much deeper into the sand. Fourteen treads of 5 hundredths, then the landing, that reaches under the gate
  stair:{want:90000,err:.0016,size:4096,tint:[1,1,1],to:(x,y,z)=>[side(z,.384,.468,T.width/2,T.width/2+T.flank),(y+.1789)*top/.3299,x>-.226?-(.470-x)*deep/.696:-deep-(-.226-x)*(T.landing+.35)/.2645]},
@@ -43,6 +44,14 @@ export const PIECES={
  rockfall:{want:42000,err:.0016,size:2048,tint:[1,1,1],to:(x,y,z)=>[(-.7071*x-.7071*z)*6.4,(y+.184)*9.2,(.7071*x-.7071*z)*6.4]},
  /* THE FERN GLADE. The rock its stream falls over: a bed worn into its top runs right through it and out over a slab, and under that it is hollow, six metres deep, with a floor of flagstones one walks on (things.mjs: HOW). 14.3 m wide, the slab 5.0 to 5.7 m over its foot, its right shoulder 7.9 m. Its moss was lime and has been toned to that of the other rocks before it came in here */
  grotto:{want:72000,err:.0018,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*14.6,(y+.272)*14.6,x*14.6]},
+ /* THE FLOODED STAIR (plan.mjs: TIDE). The mouth, hewn into the foot of the cape: its opening is the middle, 3.65 m wide, its two jambs of fern stand with their faces at 0, 3.67 m high, and the bed of the lintel over them is empty. It came turned in its box. It is two metres thick and no more: what stands behind it is the gateway of the cave once again */
+ mouth:{want:76000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[(-.3090*x-.9511*z-.016)*12,(y+.302)*10.8,(.9511*x-.3090*z-.08)*12]},
+ // its lintel, which lies in it: five metres by one and a quarter, the face with the print at 0
+ lintel:{want:26000,err:.0012,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*5.1,(y+.123)*5.1,x>.12?(x-.233)*5.1:-.576+(x-.12)*3.6]},
+ /* the flight: ten steps of one height, 3.47 m wide, the lowest with its edge at 0, the floor of the water at height 0; the carved cheek at his right as he climbs, rough rock at his left. They were sculpted of ten heights, hence the list */
+ flight:{want:52000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[-(z+.025)*6.2,TREAD(y)*.155,(x-.475)*6.2]},
+ // the stone at its head, 2.6 m
+ marker:{want:24000,err:.0012,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*2.66,(y+.489)*2.66,x*2.66]},
  // the foot of an old tree. Its crown grows on it as leaves (js/shore-plants.js: old), 5.6 m up, and hides the cut
  oldtree:{want:22000,err:.0024,size:2048,tint:[1,1,1],to:(x,y,z)=>[x*5.8,(y+.490)*5.8,z*5.8]},
  /* a great nest, its ring 4.4 m wide from crest to crest: size 1 is the first of NESTS (plan.mjs). Where the beast climbs in the ring is low and smooth */

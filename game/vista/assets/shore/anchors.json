@@ -353,6 +353,7 @@
    [100.18, -8.26, 2]
   ],
   "rocks": [
+   [-103.6, 6.2, 3.6],
    [72.6, 8.8, 2.1],
    [78.2, 7.8, 3],
    [83, 8.6, 1.9],
@@ -552,6 +553,24 @@
   "open": false,
   "shut": "rockfall"
  },
+ "tide_stair": {
+  "at": [-105.2, -0.35, -1.4],
+  "inside": [-105.65, -0.33, -5.37],
+  "rotationY": 3.26,
+  "width": 3.6,
+  "height": 3.4,
+  "long": 4.4,
+  "free": 12,
+  "water": 0.16,
+  "open": false,
+  "shut": ["tide_lintel", "tide_fall"],
+  "steps": {
+   "foot": [-102.5, -0.33, 0.2],
+   "head": [-97.14, 1.23, -0.41],
+   "rotationY": 1.68,
+   "width": 3.4
+  }
+ },
  "grotto": {
   "at": [-57.9, 1.1, -44.15],
   "rotationY": -0.5236
@@ -621,6 +640,16 @@
    "depth": 0.25
   },
   {
+   "position": [-104.36, 0.44, 8.22],
+   "radius": 2.2,
+   "depth": 0.25
+  },
+  {
+   "position": [-101.57, 0.44, 9.08],
+   "radius": 1,
+   "depth": 0.25
+  },
+  {
    "position": [-59.65, 1.6, -41.04],
    "radius": 6.87,
    "depth": 0.46,
@@ -631,6 +660,11 @@
    "radius": 5.75,
    "depth": 0.2,
    "area": "pocket"
+  },
+  {
+   "position": [-104.54, 0.16, 1.75],
+   "radius": 3.6,
+   "depth": 0.5
   }
  ],
  "tracks": [

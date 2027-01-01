@@ -12,6 +12,7 @@ Everything here is written by the scripts in `tools/vista/shore/`.
 | The headland: its flat top, the rock with the tide pools, the stack with the nests, a heaved-up slab (`table` `pools` `rook` `slab` `.glb`) | the studio's own | the same way (4 generations, same list) |
 | The sea cave: the hewn gateway, the wall the waves have hollowed, the rockfall (`gateway` `hollow` `rockfall` `.glb`) | the studio's own | the same way (3 generations, same list) |
 | The rock of the fern glade, over which its stream falls (`grotto.glb`) | the studio's own | the same way (1 generation, same list), its moss toned down by `props/moss.py` |
+| The flooded stair behind the arrival cove: its carved mouth, the fallen lintel, the flight of steps with its cheek, the standing stone (`mouth` `lintel` `flight` `marker` `.glb`) | the studio's own | the same way (4 generations, same list) |
 | Leaves: cycad frond, tree fern, sago frond, broad-leaved spray, umbrella leaf, horsetail (`leaf.avif`, `leafm.avif`) | the studio's own | painted with ChatGPT (`make_image`), relief worked out by `leaves.mjs` |
 | Foam, light on the sea floor, cracks in dried mud, small waves (`foam.avif`, `swell.avif`) | the studio's own | calculated by `water.mjs` |
 | Ripples in the sand (`ripple.avif`) | the studio's own | wind over sand, calculated by `ripples.mjs` |
