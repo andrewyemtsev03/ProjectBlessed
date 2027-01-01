@@ -9,6 +9,7 @@ Open it: `gpu-fight.html?place=town`. Nobody to fight. He begins a few metres in
 | `js/place-town.js` | puts it together: houses, stalls, parapets, chains over the arms, birds, light, where the camera leans |
 | `js/town-streets.js` | the open arms: what stands on each and where, how wide the road outside is. An arm that is listed here is open: its chain hangs beyond its gate |
 | `gpu/town-lands.js` | the traces each land leaves on the paving of its arm, and the ground behind its gate |
+| `gpu/town-halls.js` | two of the four halls, built from blocks and bronze, no sculpts: the Rest Place (`restHall`, its bowl `BOWL`) and the Fourteen Niches (`nicheHall`) |
 | `gpu/town-lift.js` | the lift. Everything that will go down with it hangs in the group `plate`; chains, pedestals, headframe and cage stay |
 | `gpu/town-bridge.js` | the square and five arms on their piers; where he may walk |
 | `gpu/town-gorge.js` | walls, river, crags, falls, the two overflows beside the lift |
@@ -27,17 +28,23 @@ The Lantern Arm (north): cairn lamps, firewood, wool and furs, sledges, plank sh
 
 The Harvest Arm (east): bakers' stalls, an oven with its fire in and smoke over it (`OVEN`, `EMBER`, `POT` in `place-town.js`), grain stacks with millstones, sheaves under the eaves (`sheaves` in `town-streets.js`), linen over doors, and the small mill in the gap of the tall side (`MILL`; its sails are built there and turn in `update`). Two cart ruts and some straw in the joints; chalk dust from 66 m on; the chalk road and dry grass only outside. Open to 118 m. The Crane House (114): the hall with its treadwheel on the same footprint as the others, closed; behind it over the drop a plank stage without a railing and the crane (`CRANE`).
 
+The Caravan Arm (south): jars, two potters' benches under striped cloth, dye vats, dyed cloth on lines over the drop in the gap of the tall side, cloth over doors and parapet (`jars`, `pots`, `vats` in `town-streets.js`). Red sand in the joints from 66 m on and in thin fans at the edges near the gate, the middle swept; red earth only outside. Open to 118 m. Now all five arms are open.
+
+The Rest Place (258): a roofless hearth hall, its far side open to the falls, the fire in the bronze bowl of the lift's makers (`place.fires[0]`, light 'hearth'). The Fourteen Niches (186): two rows of seven, all empty; `place.niches` is a list of fourteen `{pos,yaw}`, lower row first: where a trophy stands and which way it looks.
+
+The signs: `signs.mjs` draws `banner.webp` on the painted cloth `art/cloth.webp`: five cloths side by side, the bridge seen from above, the arm one stands on in gold.
+
 ## Build it again
 
 1. A picture (`art/`, painted with ChatGPT) becomes a sculpt in Tripo (image to model, v3.5, detailed, with PBR); export as glb.
 2. `node tools/vista/shore/props/raw.mjs <raw>/<name>` unpacks it, `node tools/vista/town/thin.mjs <raw> <name>` thins it and writes `assets/town/<name>.glb`. Sizes are in `fit.mjs`.
 3. `stuff.mjs` makes the textures out of the painted ones in `art/`.
-4. `far.mjs .14 <names>` adds the light version of a house or parapet that the closed arms use (run it after `thin.mjs`; houses, hung houses and parapet have one).
+4. `far.mjs .14 <names>` adds the light version of a house or parapet that the closed arms use (run it after `thin.mjs`; houses, hung houses and parapet have one). `LIST=mid node far.mjs .42 <names>` adds the middle version (houses, hung houses, parapet, gate tower); only the back half of the Caravan Arm uses it so far (`thin` in `place-town.js`), the other arms can.
 5. After anything has moved: `node tools/vista/gpu/bake.mjs town`. Then `node tools/vista/world/town.mjs`: the open country (`world.html`) keeps its own light copy of the town. Without it the page works but takes about 35 s to open instead of 10.
 
-To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 s (`--list` the views, `--feet` the numbers for FOOT in `town-haze.wgsl`, needed whenever a fall moves). `look.mjs <folder> [x,z,yaw ...]` takes stills in the running game. `walk.mjs <picture.png> [west | north | east]` walks him against the lift, the parapets and a chain. `peek.mjs` and `sheet.mjs` show single sculpts.
+To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 s (`--list` the views, `--feet` the numbers for FOOT in `town-haze.wgsl`, needed whenever a fall moves). `look.mjs <folder> [x,z,yaw ...]` takes stills in the running game. `walk.mjs <picture.png> [west | north | east | south]` walks him against the lift, the parapets and a chain. `peek.mjs` and `sheet.mjs` show single sculpts.
 
-## Tripo: 40 generations, one for each sculpt (`stall-nets`: task 01a2d31f-7ec3-7027-bea1-ec56f08287d5 failed there, task 01a2d325-55c0-7956-91fc-3a5fb58e1501, the second try, ran out of time; it is not in the game)
+## Tripo: 40 generations, one for each sculpt (`stall-nets`: task 01a2d31f-7ec3-7027-bea1-ec56f08287d5 failed there, task 01a2d325-55c0-7956-91fc-3a5fb58e1501, the second try, ran out of time; it is not in the game). The pictures `rest-hall`, `bowl`, `stall-pots`, `jars` and `vats` in `art/` were only looked at: those things are built in code
 
 | Sculpt | Model |
 |---|---|
@@ -53,7 +60,7 @@ To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 
 | house-stone | 01a2d2c7-8a92-74b9-a445-9e36a7921cd0 |
 | house-gallery | 01a2d2c7-d1e1-7997-9d9c-c997205b40b0 |
 | house-low (no longer used, replaced by the two hung houses) | 01a2d2ca-22fd-78ec-bfab-e4d6ebe9ea45 |
-| house-guild (two of the four halls) | 01a2d2e7-2204-701f-9230-e65214c85636 |
+| house-guild (no longer used) | 01a2d2e7-2204-701f-9230-e65214c85636 |
 | parapet | 01a2d2c5-a301-71c4-87b9-4957a1890e78 |
 | stall-fruit | 01a2d2cb-47a2-7799-8474-3f7f0fa66dd5 |
 | stall-copper | 01a2d2c9-eaa1-7174-a627-f1d7b210edee |
@@ -65,7 +72,7 @@ To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 
 | lamp | 01a2d2fb-df6b-787d-8378-be22bf1c729f |
 | cart | 01a2d2fd-8bc3-76a2-b618-14d238eba5b5 |
 | goods | 01a2d2fd-72f0-7e12-9718-cb4a4068d1c6 |
-| hearth | 01a2d321-dc7d-7bf6-bbd6-be71a36bdb44 |
+| hearth (no longer used, replaced by the bowl) | 01a2d321-dc7d-7bf6-bbd6-be71a36bdb44 |
 | boat | 01a2d323-5b2e-7ca2-a0a2-865bd68ce11b |
 | smithy | 01a2d34d-a757-71d0-aefb-743a8faf93ac |
 | forge | 01a2d34c-8b39-7f2e-a101-7400248f81b3 |
