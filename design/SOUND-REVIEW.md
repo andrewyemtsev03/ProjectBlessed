@@ -712,6 +712,10 @@ After that:
 - (Done, fourth batch.) The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
 - Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (done, fifth batch); (2) window glass, oak and straw impacts, different per weapon (done, sixth batch; the torch to be heard again); (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware (done, seventh batch).
 
+## Waiting for the listener's choice of a source (2 January 2027, second half)
+
+Nothing of this is in the game. Folders in the media folder under `sources/`, one table each in [SOUND-SOURCES.md](SOUND-SOURCES.md): `glade-fall` (the waterfall in the fern glade); `green-air`, `green-insects`, `green-ferns`, `green-calls`, `green-stream`, `green-sea-above`, `green-sea-beach`, `green-litter-steps`, `green-mud-steps` (the open country, plan: [GREEN-SOUNDS.md](GREEN-SOUNDS.md)); `twin-pass`, `twin-start`, `twin-runout`, `twin-flesh`, `twin-fire` and the five of Ruinwheel's haul and Vesper Halo's point (the twin blades, plan: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md)). Asked for each: which file, and which seconds.
+
 ## Do not touch (she says these are good)
 
 Cinder Maw and Severance shots; all the Bellwraith's bronze (strike, clapper, decay, dents, fallen bell); Thorn-iron; Frozen Dead; the Last Door's body impacts; serpent body landing, sliding, steam; the Wheels' skid, breakup, `crash0`, `hit1` (the held line there is real material: do not remove everything that briefly holds a frequency, only what Astra named); Scythecrow cloth and scythe pass; Hand finger taps and main smash; stalker water sounds; Tyrant and Club-tail footfalls and plates; every place's ambience bed (shrine, choir, burning field, ossuary, glassworks, Court, the new Lost Shore surf); chest latch, lid, coins; all of Juno's additions; the town's rain level.
