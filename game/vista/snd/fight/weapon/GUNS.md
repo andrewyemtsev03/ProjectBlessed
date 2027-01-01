@@ -1,6 +1,6 @@
 # The guns
 
-Made by `tools/vista/sound/guns/guns.py`. All recordings are Creative Commons Zero 1.0 (public domain), said so on their own pages when they were fetched (2027-01-01). Nothing is synthesised. What mawbreak, mawfeed and pistolset were before lies in `heard/`.
+Made by `tools/vista/sound/guns/guns.py`. All recordings are Creative Commons Zero 1.0 (public domain), said so on their own pages when they were fetched (2027-01-01). Nothing is synthesised. What mawbreak, mawfeed and pistolset were before, and the one shot both guns had (pistol0-2), lies in `old/`.
 
 | sound | recordings |
 |---|---|

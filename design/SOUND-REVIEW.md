@@ -16,7 +16,8 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 4, roll, equipment, swings, the Hook's chain, the weight of a step | heard, culled ("Verdict on the seventh batch" below): 110 of 121 kept. `hook/taut` made anew and kept |
 | 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). |
 | 5, the things: the Hand, cave drops, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the relics; the Beast's deaths, the flyers' low cries | heard ("Footsteps, guns and the held-back sets" below): six sets in the game, the rest partly to be made anew |
-| footsteps; gun shots | stone, boards and the guns made anew, held back, not heard yet (below); the other grounds to come |
+| gun shots | in the game: all kept |
+| footsteps | stone and boards made anew, heard: three of six sets kept after cuts, three to be made again (below); the other grounds to come |
 
 ## Footsteps, guns and the held-back sets (Astra again, 2027-01-01, after the owner played)
 
@@ -38,9 +39,21 @@ Steps, what is wrong, worst first: every contact too emphatic, as if he struck t
 
 Guns: `fight/weapon/pistol0-2` serve the pistol, the Cinder Maw and Severance alike: "an explosion followed by a descending cloud of bass", a cannon or a spell. Wanted: a voice for each, six or more whole black-powder shots, a violent crack first, less mass below, the ragged tear of powder and gas, a quick decay, a tail that answers the place; not louder. `mawbreak`, `mawfeed`, `pistolset`: iron under spring tension, a breech that opens, a charge seated, a positive closure.
 
-### First new takes: stone, boards, guns (held back: `steps-stone`, `steps-boards`, `guns` in `js/unheard.js`)
+### First new takes: stone, boards, guns
 
-Not heard by the one who made them. Steps: `tools/vista/sound/steps/steps.py` -> `snd/steps/<ground>/<gait>-<a|b><n>.mp3`; a and b are his two feet, as they followed each other in the recording. Guns: `tools/vista/sound/guns/guns.py` -> `snd/fight/weapon/`. Recordings and their authors: `snd/steps/README.md`, `snd/fight/weapon/GUNS.md`.
+Astra's last verdicts (a new listener judges what comes next):
+
+| set | verdict |
+|---|---|
+| guns: Maw, Severance, pressed, the lock | KEEP, all. Echo between walls (gallery, crypt) as it is; under the open sky 4 dB less echo, the shot itself untouched. In the game |
+| stone walk | REDO: a1, a6, b2, b3, b4, b5 (wet debris, chirps, loose rattles as the boot lands) |
+| stone run | KEEP without a4, a7, b0, b3, b6, and 3 dB down |
+| stone sprint | KEEP without b4, b5, and 3 dB down |
+| boards walk | KEEP without a4, a5, and 2 dB down |
+| boards run | REDO: hollow hard galloping clacks; wanted: heavy leather boots running on solid supported boards |
+| boards sprint | REDO: the gallop tires at speed; wanted: a shorter, weightier sole contact |
+
+The steps are still held back (`steps-stone`, `steps-boards` in `js/unheard.js`). Steps: `tools/vista/sound/steps/steps.py` -> `snd/steps/<ground>/<gait>-<a|b><n>.mp3`; a and b are his two feet, as they followed each other in the recording. Guns: `tools/vista/sound/guns/guns.py` -> `snd/fight/weapon/`. Recordings and their authors: `snd/steps/README.md`, `snd/fight/weapon/GUNS.md`.
 
 | set | takes | from |
 |---|---|---|
