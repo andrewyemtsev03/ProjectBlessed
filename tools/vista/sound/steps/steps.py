@@ -28,10 +28,10 @@ WAY = {
  'sand': {'walk': [('fs_705743', [(3, 150)]), dict(gap=.45, L=.40, air=-6, from_=2800, low=-8, over=3, n=7, clean=True, like=('sand', 'run', .4), out='a0 a3 b1 b5', more='a7 a8 a9 b7 b8 b9')],
           'run': [('fs_564893', [(27.5, 35)]), dict(gap=.28, L=.30, air=-3, from_=2800, low=0, over=3, n=7)],
           'sprint': [('fs_705743', [(150, 290)]), dict(gap=.45, L=.25, air=-3, from_=2800, low=-8, over=3, n=6, clean=True, push=True, like=('sand', 'run', .7))]},
- 'snow': {'walk': [('fs_613849', [(0, 11.3)]), dict(gap=.5, L=.38, air=-4, from_=3000, low=-4, over=3, n=6, clean=True, like=('snow', 'run', .5), out='a0 b1 b3')],
-          'run': [('fs_452004', [(8, 31)]), dict(gap=.28, L=.29, air=-4, from_=3000, low=-4, over=3, n=8, clean=True, out='a3 a5')],
-          'sprint': [('fs_452004', [(1, 8), (31, 46)]), dict(gap=.26, L=.25, air=-3, from_=3000, low=-4, over=3, n=6, clean=True, push=True, out='a5 b1')]},
- 'deepsnow': {'walk': [('jv_rl1035', [(1, 32)]), dict(gap=.45, L=.42, air=-4, from_=2600, low=0, over=3, n=7, clean=True, rest=-6, like=('snow', 'walk', .3))],
+ 'snow': {'walk': [('fs_613849', [(0, 11.3)]), dict(gap=.5, L=.38, air=-4, from_=3000, low=-4, over=3, n=6, clean=True, like=('snow', 'run', .5), out='a0 b1 b3 a4')],
+          'run': [('fs_452004', [(8, 31)]), dict(gap=.28, L=.29, air=-4, from_=3000, low=-4, over=3, n=8, clean=True, out='a3 a5 b3 a4 b7')],
+          'sprint': [('fs_452004', [(1, 8), (31, 46)]), dict(gap=.26, L=.25, air=-3, from_=3000, low=-4, over=3, n=6, clean=True, push=True, out='a5 b1 b0 b2')]},
+ 'deepsnow': {'walk': [('jv_rl1035', [(1, 32)]), dict(gap=.45, L=.42, air=-4, from_=2600, low=0, over=3, n=7, clean=True, rest=-6, like=('snow', 'walk', .3), out='a1 a3 a4 a5')],
               'run': [('fs_788032', [(1, 50)]), dict(gap=.32, L=.32, air=-4, from_=2600, low=0, over=3, n=7, clean=True, like=('deepsnow', 'walk', .7), out='a6 b5 b6')],
               'sprint': [('jv_rl1035', [(32, 63)]), dict(gap=.45, L=.27, air=-3, from_=2600, low=0, over=3, n=6, clean=True, push=True, like=('snow', 'run', .4))]}}
 # the loudest twentieth of a second, as the ear weighs it (../audit/measure.py), of each gait before the game's own level (js/sound.js: KIND). The same for every ground: the sets differ in KIND, not here
