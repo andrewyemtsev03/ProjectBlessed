@@ -2,7 +2,7 @@
 // main.js loads this file for the crypt alone and hands it to the world: prepare(g) before the first shader, then the world calls start, step and before, the renderer tiles and water.
 import * as THREE from 'three';import {frame} from './frame.js';import {n3} from '../js/noise.js';import {Pool,FILES as POOL} from './pool.js';import {Floats} from './floats.js';import {Motes} from './motes.js';import {HOURS} from './look.js';
 const V=(...a)=>new THREE.Vector3(...a),EDGE=9;
-export const FILES=['thru-window','wax-list','wax','wax-tiles','wax-see','wax-room','shaft','mote','lady-marks','crust',...POOL];
+export const FILES=['thru-window','wax-list','wax','wax-tiles','wax-see','wax-room','shaft','mote','lady-marks',...POOL];
 export const prepare=async g=>{g.alias={thru:'thru-window','wax-none':'wax','shaft-none':'shaft'};await g.load(FILES)};
 // The clock. Under the mountain it changes one thing: how bright the night, or the day, stands behind the broken window. The candles know no hour, nor do haze, exposure and the darkness between them; the light always falls along the same line, for it is no moon but what the snow outside sends in.
 // Her look outshines even the brightest day: while she looks, what comes in at the window dies back to a sixth (Pane.step, README, The Lady in the crypt)

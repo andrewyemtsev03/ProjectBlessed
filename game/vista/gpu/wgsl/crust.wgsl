@@ -1,4 +1,4 @@
-// Ground that breaks into plates, or paving into slabs, under a warning: ground-mark.wgsl, lady-marks.wgsl, wheel-mark.wgsl. One net over the whole floor, so that two warnings that overlap break the same plates
+// Ground that breaks into plates under a warning: ground-mark.wgsl. One net over the whole floor, so that two warnings that overlap break the same plates
 // A broken net. xy what plate this is (two dice), z how far to where it ends, w how thick the seam may get there; n which way that is, all in the measures of u
 struct Plate{at:vec4f,n:vec2f}
 

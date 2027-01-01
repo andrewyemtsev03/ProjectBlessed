@@ -6,7 +6,7 @@ import {frame} from './frame.js';
 const R=Math.random,pn=()=>R()*2-1,cl=x=>x<0?0:x>1?1:x,TAU=Math.PI*2,NS=8,NT=20,NP=24,H0=44,OFF=[H0,H0+NS*8,H0+NS*8+NT*8],SIZE=OFF[2]+NP*8;
 export const wet=Base=>class extends Base{
  constructor(f,stage){super(f,stage);const w=this.world,g=w.g,o=this.O=w.own;this.mf=new Float32Array(SIZE);this.mb=g.buf('marks',this.mf,GPUBufferUsage.UNIFORM);this.mk=w.fight.marks;this.up=new Map();o.more=this.stood=[];
-  /* over the floor and her light on it, under her glass */w.lays.splice(1,0,p=>{if(!this.any)return;this.mk.use(p,{M:this.mb,A:o.pool.A,tD:w.pipe.gD,tPool:o.pool.S,g0:w.pipe.g0});p.draw(3)});}
+  /* over the floor and her light on it, under her glass */w.lays.splice(1,0,p=>{if(!this.any)return;this.mk.use(p,{M:this.mb,A:o.pool.A,tD:w.pipe.gD,tPool:o.pool.S});p.draw(3)});}
  // he begins again: the candles swim back to where they were, and burn
  clear(first){super.clear(first);const o=this.O;if(first||!o)return;this.sw=this.ln=null;o.floats.reset();o.pool.rings.length=0;this.up.clear();this.stood.length=0;this.mf.fill(0)}
  gaze(q){const f=this.mf;/* the window dies back before her look, and begins to while she raises her head */if(this.O)this.O.looks=q?Math.min(1,Math.max(q.strength,(q.warn||0)*.6)):0;if(!q){f.fill(0,0,16);f[16]=0;return}f.set([q.x,q.y,q.z,q.yaw, q.half,q.near||0,q.strength,q.warn||0, q.bx,q.bz,q.range,q.fan||0, ...q.colour.slice(0,3),q.detached?1:0],0);const L=q.shades.slice(0,NS);f[16]=L.length;L.forEach((s,i)=>f.set([s.x,s.z,s.a,s.w, s.open,s.far,s.used?1:0,s.wear||0],OFF[0]+i*8))}
