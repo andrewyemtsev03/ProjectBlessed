@@ -15,10 +15,17 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | haul3.wav | jv_chaindrag, jv_chaindrop, jv_chainhit, jv_metslide |
 | haul4.wav | jv_chaindrag, jv_chaindrop, jv_chainhit, jv_metslide |
 | haul5.wav | jv_chaindrag, jv_chaindrop, jv_chainhit, jv_metslide |
+| swing0.wav | fs_349863, jv_whoosh1, jv_whoosh2, v_cloth |
+| swing1.wav | fs_349863, jv_whoosh1, jv_whoosh2, v_cloth |
+| swing2.wav | fs_349863, jv_whoosh1, jv_whoosh2, v_cloth |
+| swing3.wav | fs_349863, jv_whoosh2, jv_whoosh4, v_cloth |
+| swing4.wav | fs_349863, jv_whoosh2, jv_whoosh4, v_cloth |
+| swing5.wav | fs_349863, jv_whoosh2, jv_whoosh4, v_cloth |
 
 | recording | title, author, licence |
 |---|---|
 | fs_211606 | [Chicken Bone Break](https://freesound.org/s/211606/), by qubodup, CC0 |
+| fs_349863 | [Leather Jacket Wooshes](https://freesound.org/s/349863/), by jtnewlin13, CC0 |
 | jv_axehits | [R15-09-Axe Hits.flac](https://archive.org/details/Red_Library_Tools), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_bodydirt | [FGHTBf_Body falls on dirt; grunts_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_chaindrag | [R16-33-Chains Dragging.flac](https://archive.org/details/Red_Library_Metal), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
@@ -27,3 +34,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | jv_metslide | [METLFric_Sliding metal scrapes_CS_USC.flac](https://archive.org/details/SSE_Library_METAL), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_stickbreak | [R04-32-Wood Sticks Break.flac](https://archive.org/details/Red_Library_Foley_Props_4), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_treebreak | [VEGETree-Samsung Galaxy Smartphone_Tree, Branches, Break_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Vegetation), by Nicholas A. Judy, CC0 |
+| jv_whoosh1 | [R26-27-Sword Whooshes.flac](https://archive.org/details/Red_Library_Weapons_Swords), by the archive named on its page, CC0 |
+| jv_whoosh2 | [R26-31-Large Sword Whooshes.flac](https://archive.org/details/Red_Library_Weapons_Swords), by the archive named on its page, CC0 |
+| jv_whoosh4 | [R26-29-Sword Whooshes.flac](https://archive.org/details/Red_Library_Weapons_Swords), by the archive named on its page, CC0 |
+| v_cloth | [R26-10-Shaking Heavy Cloth.wav](https://archive.org/details/Red_Library_Foley_Props_3), by the archive named on its page, CC0 |

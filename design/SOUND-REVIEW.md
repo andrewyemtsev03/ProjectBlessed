@@ -13,7 +13,8 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 3, chest and haul | heard and kept, all of it (`haul` "excellent"). Somebody did speak in the chest: `mg_saddle` begins with the recordist reading out his number |
 | 4, blades in flesh, hide and horn | heard, culled ("Verdict on the fifth batch" below) |
 | 4, glass, oak and straw per weapon; more horn and hide | heard, culled ("Verdict on the sixth batch" below). The torch on glass and oak made anew and wired; the sword's scrape on horn made anew, NOT in the game; both wait for her ear |
-| 4, roll, equipment, swings; 5 | open |
+| 4, roll, equipment, swings, the Hook's chain, the weight of a step | made and wired ("Seventh batch" below), wait for her ear |
+| 5 | open |
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
 
@@ -40,9 +41,9 @@ To throw a take out: in `tools/vista/sound/real/real.py` put the takes that stay
 
 - `fight/shore/*-flesh*`: still a fist on a bag. Wanted: knife, broad blade, cleaver into melon or soaked leather, the withdrawal separately.
 - (Built, sixth batch.) `fight/weapon/*glass*`, `fight/more/*glass*`.
-- `fight/swing0-5`: one air cut re-pitched for every weapon. Wanted: separate knife, long blade and heavy sword passes with sleeve movement, several speeds.
-- `fight/roll0-2`: the same scrape and bright jingle every time.
-- Widow's Hook `chain_clink_*`, `chain_creak_02/03/05`: sing when slowed. Wanted: one whole gesture, chain thrown over stone, whipped taut, dragged back.
+- (Built, seventh batch.) `fight/swing0-5`: one air cut re-pitched for every weapon. Wanted: separate knife, long blade and heavy sword passes with sleeve movement, several speeds.
+- (Built, seventh batch.) `fight/roll0-2`: the same scrape and bright jingle every time.
+- (Built, seventh batch.) Widow's Hook `chain_clink_*`, `chain_creak_02/03/05`: sing when slowed. Wanted: one whole gesture, chain thrown over stone, whipped taut, dragged back.
 - (Built, sixth batch.) `fight/weapon/*wood*`, `fight/wheel/oak*`, `fight/crow/crowhit*`: blunt little knocks. The straw effigy must differ from a wheel.
 
 ## Group 5: flyers, runners, scorpion, stalker, the rest
@@ -202,6 +203,32 @@ Her word on the old ones: "a fist striking a bag; the sword lacks penetration an
 
 The pushed cut of `sword-flesh`, by take (the other sets begin further on in the same row): 0, 5 `fs_752214`; 1, 4, 8 `fs_760374`; 2, 7 `fs_594781`; 3 `fs_737310`; 6, 9 `fs_737308`. The pull of `out`: 2 `fs_411742`; 4 `fs_635049`; 5 `fs_637641`; the others `fs_635045`. The rip of `hide`: 0-7 `fs_411683`, 8, 9 `fs_704771` (Thorn-iron: 5, 6). What made what, file by file: `tools/vista/sound/real/used.json`.
 
+### Seventh batch: what the hero's own body, arms and chain do
+
+All from CC0 recordings (`real.py`, from `PASS` on); file number = take. What it replaced lies in `fight/old/` and `fight/more/old/`.
+
+**Passes through the air.** Every file is loudest exactly .10 s after it begins (`PEAK` in `js/fight-snd.js`), and the player lays that moment .012 s before the blow, where the edge is fastest (measured on the hero: .01 to .03 s before it). Sleeve before the blade, a turn of the wrist behind it. Callers still say `play('swing', {r})`; weapon and `r` choose the set, which then runs within 16 % of its own speed.
+
+| set | takes | made of | centre, Hz | before |
+|---|---|---|---|---|
+| `swing/knife` | 0-3 from the wrist (.20 s), 4-7 with the arm (.26 s) | a short blade, a thin switch | 2,400-3,300 | the longsword's at 1.42 times its speed |
+| `swing0-5` | 6, .32 s | steel of a sword's length | 1,600-2,200 | one cut, six filters |
+| `swing/quick` | 4, .24 s, for combinations and light cuts | the same, turned over faster | 2,500-3,000 | the same cut, faster |
+| `swing/heavy` | 6, .45 s, for both-button and finishing strokes | a broad heavy thing | 960-1,090 | the same cut at .62 to .78 |
+| `swing/club` | 6, .36 s, the torch (and its flare, as it was) | a round stick | 580-810 | the same cut at .86 |
+
+The Thorn-iron keeps its own.
+
+**The roll**, `roll/<dirt|stone|wood|sand|snow>0-5`, .6 s, one recording for the whole of it: the coat goes (0 s), the shoulder (.10), cloth and belt over the ground, the hip (.30), two boots (.40, .445). In takes 1 and 4 the buckle touches once, dull, held by the belt. What he rolls on comes from the same place as his steps (`ground()` in `js/sound.js`). Water stays as it was.
+
+**Equipment**, `gear/take` `heavy` `lay` `stow`, 4 each: a glove on a wrapped handle, the weight, iron touched once through leather. No chain any more when he takes up, lays down or stows a thing (`fight-arms.js`, `inventory-fight.js`, the relic out of a shrine's chest). The Thorn-iron's chain as it is held (`thorn-cleave.js`) is its own sound and was left.
+
+**The Widow's Hook**, `hook/`: `gather` (slack in the glove) `throw` `taut` (link on link within .04 s, dead at once) `drag` `fall` `home` (the fist shuts on it .12 s in) `no`, 4 each, `no` 3. One sound for each thing the chain does instead of four clinks in a row; the creaks are gone from it. The page test (`weapons/widowhook/sounds.mjs`) finds no held line in any of them.
+
+**Dry steps** (`step/weight0-7`, `step/boot0-9`): under each dry step, in the same moment, a boot with a man on it, nothing above 500 Hz; one step in six has a bend of leather .07 to .15 s after. The steps themselves are untouched. How much on which ground: `HEFT` in `js/sound.js`. It matters most where there was nothing under 220 Hz: dry stone, snow.
+
+What she is asked: whether the passes of knife, longsword and heavy strokes are told apart with closed eyes; whether the roll is one gesture on every ground, and sand and snow differ enough; whether `swing/club` hums (round sticks do: 7-10 dB near 215-430 Hz were left); whether the boot's leather comes too often; whether `hook/taut` is a chain or a door.
+
 ### Verdict on the sixth batch
 
 84 kept, 38 out or made anew. Numbers are those of the sixth batch (below); files were renumbered after the cull, in the same order.
@@ -258,7 +285,7 @@ To redo (done, but for "After that"):
 After that:
 
 - (Done, fourth batch.) The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
-- Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (done, fifth batch); (2) window glass, oak and straw impacts, different per weapon (done, sixth batch; the torch to be heard again); (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware.
+- Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (done, fifth batch); (2) window glass, oak and straw impacts, different per weapon (done, sixth batch; the torch to be heard again); (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware (done, seventh batch).
 
 ## Do not touch (she says these are good)
 
