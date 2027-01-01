@@ -2,9 +2,9 @@
 
 From the sound engineer (agent 173, 2027-01-02) to Agent 154, who owns `js/unique/twinblade.js`. The listener has passed them (2027-01-02), **all but the passes of the long turn**, which are held (`twin-spin` in `js/unheard.js`; `&unheard=1` plays them). Files: `snd/fight/twin/`, cut by `tools/vista/sound/green/twins.py` from her picks (the table in [SOUND-REVIEW.md](SOUND-REVIEW.md)).
 
-## One line switches them on
+## The line that switches them on
 
-In `js/unique/twinblade.js`, `equip()`, behind `K=new Twin(A,fx)`:
+It stands in `js/unique/twinblade.js`, `equip()`, behind `K=new Twin(A,fx)`, since 2027-01-02:
 
     (await import('./twinblade-snd.js')).ears(K);
 

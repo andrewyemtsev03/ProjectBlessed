@@ -4,11 +4,11 @@ From the sound engineer (agent 173, 2027-01-02).
 
 ## world.html: two lines switch it on
 
-`game/vista/js/wild-snd.js` is ready. In `gpu/wild/main.js`:
+`game/vista/js/wild-snd.js` is switched on since 2027-01-02. In `gpu/wild/main.js`:
 
     import {hear} from '../../js/wild-snd.js';          // at the top
-    const sound=hear(V);                                // behind  const V=globalThis.VISTA={..}
-    sound.step(paused?0:dt);                            // in  one(dt),  behind  world.step(..)
+    const sound=hear(V);                                // behind the line that makes V.ear (hear takes that one and does not step it)
+    sound.step(paused?0:dt);                            // in  one(dt),  behind  ear.step(..)
 
 Then he has footsteps, and round him lie surf, waterline, single waves, rivers, jungle, insects and leaves in the gusts. No far calls: they are the island's (`design/world/first-green/`). Where the sea, the rivers and the jungle are it reads from the plan (`grey.json`, `coast.bin`); the town's fields are taken out of the jungle. `V.ear.toggle()` is the switch for the sound (the other pages have it on a key). Sound begins with the first click or key, as the browser demands.
 
@@ -30,7 +30,7 @@ Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` me
 
 **What plays** are the green region's own beds (`js/green-snd.js`, `snd/place/green/`); the listener has passed them (2027-01-02). Far calls: `calls:true`, for the island alone.
 
-**His steps.** They need one word and one answer in `js/wild/place.js`: `hear:{place:'shore'` becomes `hear:{place:'green'` (the shore's grounds, and with them earth, wet leaves and mud), and `under(x,z)` says what lies there. It answers `sand` almost everywhere today.
+**His steps.** `js/wild/place.js` says `hear:{place:'green'` since 2027-01-02 (the shore's grounds, and with them earth, wet leaves and mud). Still asked for: `under(x,z)` there says what lies under him. It answers `sand` almost everywhere today.
 
 | ground | `under` answers | state |
 |---|---|---|
@@ -53,11 +53,11 @@ Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` me
 
 ## The Tusk hog
 
-Its own sounds are released (2027-01-02), and **they are heard as soon as this one line is changed**. `js/hog-own-snd.js` answers the same names as `js/hog-snd.js`. One line for Agent 190, in `js/roam-hog.js`:
+Its own sounds are released (2027-01-02), and **in the game**. `js/hog-own-snd.js` answers the same names as `js/hog-snd.js`. In `js/roam-hog.js`:
 
     import {Sound,hears} from './hog-own-snd.js';        // was './hog-snd.js'
 
-Until then the borrowed sounds play. Hooves are stone or mud by what the ear says is under them (`place.under`). Only the whoosh of the toss is still borrowed (`club-air`).
+Hooves are stone or mud by what the ear says is under them (`place.under`). Only the whoosh of the toss is still borrowed (`club-air`).
 
 **The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`. Since 2027-01-02 it holds fifteen: short grunts and snorts (01-08, 15), short squeals (10 first, then 11, 09, 12) and lighter hooves for meadow earth (13 first, 14). 01-03, 09, 10, 11 and 14 come from the Tusk hogs' own folders.
 
