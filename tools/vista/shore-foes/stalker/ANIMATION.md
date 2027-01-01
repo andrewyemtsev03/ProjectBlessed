@@ -67,6 +67,26 @@ All out of sight, one at a time: `HERO_MODULES=<folder> TEST_LIMIT=90 node ..`
 - `fight.mjs shore|one|two|three|four out.mp4`: played with keys and mouse, stepped and encoded picture by picture.
 - `turns.mjs`: how often each blow comes, in Node. `rate.mjs [--tier High]`: what a hunting pack costs. `sketch.mjs`: poses as lines, without a browser.
 
+## The polish (1 January 2027): what looked wrong, the worst first, and what was done
+Looks only: no number of the rules, no wind-up and no moment of a hit changed; the reach is the same to the centimetre (4.08, 3.31, 3.68 m).
+1. **It stood on the sea.** In half a metre of water its belly hung .46 m over the bed, clear of the water. Now it goes down into what it wades in (`WADES`, ramp in `want()`): belly .11 to .19 m over the bed in .3 to .5 m of water.
+2. **Every dead one lay belly up on top of the water.** Three deaths on sand, three in the water, three after being thrown, and one that settles (`die_down`), chosen by the blow's direction and never the same twice running (`ENDS`, `BEFORE`). In the shallows they sink up to .19 m into the sand that is washed out from under them; afloat they rock on the swell.
+3. **One thrown turned to face him in a single picture**, and one thrown again while on its back stood upright for a moment. It keeps the heading it has and spins out; the second throw goes on from how it lies.
+4. **Heads went through neighbours**: `Herd.clears` bends the neck beside another's body or up over it, never while it strikes. Inside another, share of bodies x pictures: a hunt 5.3 to 1.4 %, by the cave mouth 17.2 to 2.6 % (single runs, `over.mjs`).
+5. **All reeled alike.** From before the chest goes up and it sits, from behind the rump is driven under, from the side it bows round the blow (`shoved(s,f,b)`).
+6. **Neighbours did not care.** A hit or a death near by makes them start, each after its own moment (`Stalker.shock`, `startles`).
+7. **Out of the ice as if nothing had been**: it shakes and shivers (`thaws`).
+8. **Same stance, same wait.** Six stances, five ways to lie in the sun, a carriage of its own for each (`STANCES`, `LIES`, `own`).
+9. Lying on its flank its legs went through it; each is laid its own way now.
+10. Water ran off it only when it was all out: now also from belly, jaws and tail when it is half risen.
+
+Measured after it: feet slide at most 14 mm a stance (28 mm turning on the spot), no joint changes its speed by more than 19.7 m/s in a picture. Through itself: die 23, 24, 18 %, die_water 26, 19, 13 %, get_up 22 %, toppled 5 %, bask 11 %, shoved none.
+COST
+
+The sea: `own.sea.level(x,z)` is used for the rocking as soon as the place has it; without it the swell is made up. Tint, collar and wake read the joints, so their names and the group's name `stalker` have to stay.
+
+New here: `over.mjs a.json ..` (heads in neighbours, from watch.mjs --data), `heights.mjs`, `all.mjs` (weapon cases), `price.mjs` (the pack's cost in the game, needs a quiet card), `cost2.mjs <old stalker-pose.js>` and `cost3.mjs` (cost in Node); `through.mjs` takes `clip:form:x,z,k`.
+
 ## Left to others
 - **The real sea.** All the kind asks a place for is above. `own.water` and the foam rings are the stand-in's.
 - **What the rules lack.** Depth and height of water (only the distance from its edge); ground that swimmers have and he has not (the kind wraps the pack's world for it); a word for hidden; the waiting ones' ring is drawn round him and towards the pack's ground instead of along the shore; neighbours are only seen within 2.4 m, too little for six metres of body; who strikes always turns to him first, so a blow with the tail needs a plan of its own.
