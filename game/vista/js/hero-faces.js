@@ -1,7 +1,7 @@
-// HE FACES THE CURSOR. Standing and striking his facing IS where it points; walking he goes the way he goes, and only looks there.
+// HE FACES THE CURSOR, always: standing, running, striking. Where he runs is the keys' affair; his legs carry him there forward, aside or backward under a chest that stays on the cursor (legs(), below). Only a sprint (shift) faces the way it goes, and a roll.
 //   FACES.turn is the one number of it: how quickly he comes round. As it stands any angle is done in about .05 s.
 //   It is a control: it turns F.face and F.turn, the facing of the rules, at the start of every step (fight.js: hero1 calls F.faces). Whom a blow meets, which way a shot goes, which way he throws himself is taken from there in the moment it happens, so a blow goes where the cursor is when it lands.
-//   Free, no key held: he faces it at once. A blow, a shot, a pair's move, a unique, a relic's cast: from its first picture to its last he goes with it. What has to keep the way it began is listed in locked(), and nowhere else.
+//   Free he faces it at once, whatever the keys say. Sprinting he does not; the moment shift is let go he does. A blow, a shot, a pair's move, a unique, a relic's cast: from its first picture to its last he goes with it. What has to keep the way it began is listed in locked(), and nowhere else.
 //   No cursor seen yet, a fight that plays itself (F.auto), the inventory open: nothing here runs, he stands and strikes as he came to.
 //   What is seen of it: his body is there as soon as the rules are (hero.js: comes, for what he holds in both hands), his boots are dragged round with him past a small twist and step after that one by one (hero.js: walk). While he walks his head and chest look there.
 // ?face=0 leaves all of it away. ?rest=0 does not.
@@ -11,14 +11,24 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));r
 /* ---- the numbers to try ---- radians, metres, seconds */
 export const FACES={
  /* HOW QUICKLY HE TURNS: that share of what is left, a second. 90: a half turn in two or three pictures, as good as at once. 15 would be seen as turning, Infinity is one picture */turn:90,
+ /* how fast he runs, by the way he goes against the way he faces: shares of his run (fight.js: 4.6 metres a second). Ahead it is all of it */pace:{side:.85,back:.70},
  /* metres about his own feet in which the cursor says nothing */near:.25,
  /* his boots may be twisted so far under him; past it they are dragged round, and his legs under a blow so far, radians */boots:.60,legs:1.25,
  /* his gaze: how eagerly, how fast at most */gaze:{eager:20,W:15,chest:11},
  /* how far head and chest go: where he stands, and where he walks. Behind him he looks over his shoulder no longer */stand:{most:1.30,chest:.34},walk:{most:.95,chest:.30,back:[1.9,2.9],rest:.12},
  /* what he carries makes his chest stiffer */stiff:{both:.5,giant:0},
  /* now and then his eyes go to who is after him */flick:{every:[2.4,5],lasts:.5,most:.75,from:.35,far:11}};
+/* ---- HOW HIS LEGS GO UNDER HIM: THE ONE PLACE THAT SAYS SO ----
+   way: which way he runs, seen from where he faces, radians: 0 ahead, +-PI/2 to his left or right, PI straight back. was: what this gave the last time (so that he does not change over and back at the border), or nothing
+   Gives back  turn: how far his legs are turned against his chest, radians    back: 1 they run forward, -1 backward    side: 0..1 how much of it is aside, its sign is way's    pace: that share of his run
+   Who reads it: F.faces (pace), sword-footwork.js: begin (turn, back), by hero.strafes, which is this function while he runs so and null otherwise.
+   A FIRST PASS: there are no clips of their own yet. Aside, his run is turned under his chest as far as TWIST and its steps are laid along the way; backward, it is played backward (hero.js: phase, back).
+   For real side and back runs: choose and blend the clips by side and back where hero.js poses G.w and G.r ("idle, walk and run in step with the ground he covers"), and return turn 0 here for what the clip already does. The latest answer stands in F.faces.S.legs. */
+const TWIST=1.2,OVER=[1.6,1.9];
+export function legs(way,was){const a=Math.abs(way),back=a>OVER[1]?-1:a<OVER[0]?1:was?.back||(a>PI/2?-1:1),P=FACES.pace,side=Math.sin(Math.min(a,PI));
+ return{way,turn:cl(back<0?turn(way+PI):way,-TWIST,TWIST),back,side,pace:a<PI/2?1-(1-P.side)*ss(.5,PI/2,a):P.side-(P.side-P.back)*ss(PI/2,2.5,a)}}
 export function faces(F,A){if(new URLSearchParams(globalThis.location?.search||'').get('face')==='0')return null;const hero=F.hero,N=FACES;if(!hero.body||!hero.rot)return null;
- const S={N,sees:false,goal:null,w:0,way:0,k:0,rel:0,chest:0,flick:0,locks:null};let yawWas,next=3,left=0,seed=23;const R=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32;/* its own dice */
+ const S={N,sees:false,goal:null,w:0,way:0,k:0,rel:0,chest:0,flick:0,locks:null,legs:null};let yawWas,next=3,left=0,seed=23;const R=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32;/* its own dice */
  // where it points, seen from him. Once in every step of the rules; null: he is not to look for it
  const reads=()=>{if(F.auto||!F.input.seen||globalThis.SHEET?.on||F.fallen){S.goal=null;return S.sees=false}const x=F.aim.x-F.pos.x,z=F.aim.z-F.pos.z;if(Math.hypot(x,z)>N.near)S.goal=Math.atan2(x,z);else S.goal??=F.face;return S.sees=true};
  // right behind him he goes on round the way he is going
@@ -37,14 +47,16 @@ export function faces(F,A){if(new URLSearchParams(globalThis.location?.search||'
   return''};
  const casts=()=>{const K=A?.skills,n=K?.relic.now;return!n||K.go||n.events?.some(e=>e.do==='frost'&&F.st>=e.t)?'the cast':''};
  // he comes round, and his boots and his legs under him
- const round_=(to,dt)=>{const d=turn(to-S.way),e=Math.abs(d)<.002?d:d*(1-Math.exp(-dt*N.turn));S.way=turn(S.way+e);S.w+=(cl(e/Math.max(dt,.004),-12,12)-S.w)*(Math.abs(e)>.01?1:1-Math.exp(-dt*9));const U=hero.under;if(U?.on&&!U.whirl){const o=turn(U.yaw-S.way);if(Math.abs(o)>N.legs)U.yaw=turn(U.yaw-(o-cl(o,-N.legs,N.legs)))}
-  const Y=U?.on?U.yaw:S.way,p=F.pos;for(const f of hero.feet||[]){if(!f.down&&!(f.step>=0))continue;const o=turn(f.yaw-Y),a=-(o-cl(o,-N.boots,N.boots));if(Math.abs(a)<1e-4)continue;f.yaw=turn(f.yaw+a);const c=Math.cos(a),s=Math.sin(a);for(const q of [f.lock,f.step>=0?f.from:null])if(q){const x=q.x-p.x,z=q.z-p.z;q.x=p.x+x*c+z*s;q.z=p.z-x*s+z*c}}};
+ const round_=(to,dt,runs)=>{const d=turn(to-S.way),e=Math.abs(d)<.002?d:d*(1-Math.exp(-dt*N.turn));S.way=turn(S.way+e);S.w+=(cl(e/Math.max(dt,.004),-12,12)-S.w)*(Math.abs(e)>.01?1:1-Math.exp(-dt*9));const U=hero.under;if(U?.on&&!U.whirl){const o=turn(U.yaw-S.way);if(Math.abs(o)>N.legs)U.yaw=turn(U.yaw-(o-cl(o,-N.legs,N.legs)))}
+  const Y=U?.on?U.yaw:S.way,p=F.pos;if(!runs||U?.on)for(const f of hero.feet||[]){if(!f.down&&!(f.step>=0))continue;const o=turn(f.yaw-Y),a=-(o-cl(o,-N.boots,N.boots));if(Math.abs(a)<1e-4)continue;f.yaw=turn(f.yaw+a);const c=Math.cos(a),s=Math.sin(a);for(const q of [f.lock,f.step>=0?f.from:null])if(q){const x=q.x-p.x,z=q.z-p.z;q.x=p.x+x*c+z*s;q.z=p.z-x*s+z*c}}};
  // his facing in the rules. Called by fight.js at the start of every step of his
- F.faces=Object.assign((dt,goes)=>{const st=F.state,s=st==='slash'?F.sw:null,raw=F.raw>0?Math.min(F.raw,.05):dt;S.on=false;S.locks=null;hero.spins=0;const of=S.of;S.of=null;if(!now(dt)||F.tow||!(dt>0))return;S.of=of;const a=hero.act;
-  if(st==='free'){if(goes||a&&!a.only&&a.name!==F.lastClip)return}else if(s){if(S.locks=locked(s)||null){S.of=null;return}}else if(st==='skill'){if(S.locks=casts()||null)return}else return;
+ F.faces=Object.assign((dt,goes)=>{const st=F.state,s=st==='slash'?F.sw:null,raw=F.raw>0?Math.min(F.raw,.05):dt;S.on=false;S.locks=null;hero.spins=0;hero.strafes=null;const of=S.of;S.of=null;if(!now(dt)||F.tow||!(dt>0))return;S.of=of;const a=hero.act;
+  if(st==='free'){if(goes&&(F.sprints||A?.pick)||a&&!a.only&&(goes?!/skid/.test(a.name):a.name!==F.lastClip))return}else if(s){if(S.locks=locked(s)||null){S.of=null;return}}else if(st==='skill'){if(S.locks=casts()||null)return}else return;
   S.on=true;if(!s||S.of!==s)S.way=F.face;/* a whirl of his own (hero-chain.js, hero-moves.js) lies on top of it */S.of=s;
   /* the shot goes exactly there, in the picture it goes off; if the cursor lies on somebody's body, at him */let to=S.goal;if(s?.gun&&!s.fired){if(!s.chain&&A)to=aimed(A,s,to);if(F.st>=s.hit-.001){round_(to,1e3);hero.spins=S.w;F.face=F.turn=S.way;return}}
-  round_(to,raw);hero.spins=S.w;F.face=S.way;if(st!=='free')F.turn=S.way},{S});
+  round_(to,raw,st==='free'&&goes);hero.spins=S.w;F.face=S.way;if(st!=='free')F.turn=S.way;
+  /* he runs: his legs find their own way under him */if(st==='free'&&goes&&!hero.giant){S.legs=legs(turn(Math.atan2(F.want[0],F.want[1])-F.face),S.legs);hero.strafes=legs}else S.legs=null},
+ {S,/* that share of his run he has in the way he goes now */pace:()=>S.on&&S.legs?S.legs.pace:1});
  /* what he holds in both hands comes round with him, not after him */const comes=hero.comes;if(comes)hero.comes=function(dt,a,yaw,jump){if(!S.on||jump||!(this.both||this.giant_)||this.under?.whirl)return comes.call(this,dt,a,yaw,jump);this.turnV=0;const d=turn(yaw-(this.shown??yaw));return this.shown=yaw-d*Math.exp(-dt*N.turn)};
  // and what is seen of it before his body gets there
  const looks=(dt,go)=>{now(dt);if(F.state!=='free'||go>.5)hero.spins=0;const y=hero.yaw,dy=yawWas===undefined?0:turn(y-yawWas);yawWas=y;S.rel=cl(S.rel-dy,-1.35,1.35);S.chest=cl(S.chest-dy,-1.35,1.35);const on=S.sees&&F.state==='free'&&!F.tow&&!(hero.act&&!hero.act.only)&&!F.over,to=on?1-ss(.04,.45,hero.dash||0):0;S.k+=(to-S.k)*(1-Math.exp(-dt*(to>S.k?8:F.state==='free'?14:34)));if(!S.sees||S.k<.002){S.k=S.k<.002?0:S.k;S.rel*=Math.exp(-dt*12);S.chest*=Math.exp(-dt*12);if(!S.k)return}
