@@ -37,7 +37,7 @@ fn basis(n:vec3f)->Basis{let s=select(-1.,1.,n.z>=0.);let a=-1./(s+n.z);let c=n.
 fn linZ(d:f32)->f32{return F.uNear*F.uFar/(F.uFar-d*(F.uFar-F.uNear));}
 fn ndc(uv:vec2f)->vec2f{return vec2f(uv.x*2.-1.,1.-uv.y*2.);}
 fn uvOf(c:vec4f)->vec2f{return vec2f(c.x/c.w*.5+.5,.5-c.y/c.w*.5);}
-fn worldAt(uv:vec2f,d:f32)->vec3f{let p=F.uIVP*vec4f(ndc(uv),d,1.);return p.xyz/p.w;}
+//#use world-at
 fn viewAt(uv:vec2f,d:f32)->vec3f{let p=F.uIP*vec4f(ndc(uv),d,1.);return p.xyz/p.w;}
 // the same from a distance along the view axis
 fn viewZ(uv:vec2f,z:f32)->vec3f{let n=ndc(uv);return vec3f((n.x+F.uP[2].x)/F.uP[0].x*z,(n.y+F.uP[2].y)/F.uP[1].y*z,-z);}
