@@ -4,7 +4,7 @@
 // Told every moment. What is not told any more goes out by itself in a quarter of a second: nothing stays on the ground
 const N=3,OUT=.26,cl=x=>x<0?0:x>1?1:x;
 // loaded only where they fight
-export const ruts=async w=>{const g=w.g;await g.load(['carve','wheel-mark']);w.fight.ways=g.draw('ways of the wheels',['wheel-mark'],{targets:['rgba16float'],blend:'over'})};
+export const ruts=async w=>{const g=w.g;await g.load(['carve','crust','wheel-mark']);w.fight.ways=g.draw('ways of the wheels',['wheel-mark'],{targets:['rgba16float'],blend:'over'})};
 export const rolls=Base=>class extends Base{
  constructor(f,stage){super(f,stage);const w=this.world,g=w.g;this.way=Array.from({length:N},()=>({id:null,on:false,left:0}));this.wf=new Float32Array(N*12);this.wb=g.buf('ways of the wheels',this.wf,GPUBufferUsage.UNIFORM);w.lays.push(p=>{const W=w.fight;if(!this.any||!W.ways)return;W.ways.use(p,{M:this.wb,R:W.R,tGo:W.go,tD:w.pipe.gD,g0:w.pipe.g0,g1:w.pipe.g1});p.draw(3)})}
  clear(first){super.clear(first);for(const q of this.way||[]){q.id=null;q.on=false;q.left=0}}
