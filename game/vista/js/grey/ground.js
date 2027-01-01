@@ -5,13 +5,13 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>{
 export const LAY={
  /* the finest net the ground is drawn and walked on */cell:2.5,
  /* the town stands on level ground: to here, and from there on as the plan has it. It is always its true size */town:[63,92],
- /* beds of the rivers: the wide ones cannot be waded, the brooks can */deep:1.6,brook:.45,wide:9,
+ /* beds of the rivers: the wide ones cannot be waded, the brooks can */deep:1.6,brook:.35,wide:9,
  /* a wall, a thicket: so high above the ground */wall:8,thicket:3.2,/* how far a way opens them, to each side of it */open:4.5};
 // the plan's file, all its distances times k. What does not grow with them: the town, the width of the ways, he himself
 export function scaled(J,k){if(k===1)return J;const P=L=>{for(const p of L)for(let i=0;i<p.length;i++)p[i]*=k},at=o=>{if(o.at)o.at=o.at.map(v=>v*k)};
  for(const z of J.zones){at(z);if(z.far)z.far=z.far.map(v=>v*k);if(z.metres)z.metres*=k;if(z.ring){/* a built place keeps its true size round its middle */const s=z.built?1:k,o=z.at.map(v=>v/k);z.ring=z.ring.map(p=>[z.at[0]+(p[0]-o[0])*s,z.at[1]+(p[1]-o[1])*s])}}
- for(const w of J.ways)P(w.line);for(const r of J.rivers){P(r.line);r.w*=k}for(const l of J.lakes){P(l.ring);l.y*=k}for(const l of J.lands)P(l.ring);for(const c of J.covers)P(c.ring);for(const b of J.barriers){P(b.line);b.half*=k}
- J.seas.forEach(at);J.countries.forEach(at);J.landmarks.forEach(l=>{at(l);l.high*=k});J.plumes.forEach(p=>{at(p);p.length*=k;p.size*=k});return J}
+ for(const w of J.ways)P(w.line);for(const r of J.rivers){P(r.line);r.w*=k}for(const b of J.borders)P(b.line);for(const r of J.ices){P(r.line);r.w*=k}for(const l of J.lakes){P(l.ring);l.y*=k}for(const l of J.lands)P(l.ring);for(const c of J.covers)P(c.ring);for(const b of J.barriers){P(b.line);b.half*=k}
+ J.seas.forEach(at);J.regions.forEach(r=>{if(r.label)r.label=r.label.map(v=>v*k)});J.countries.forEach(at);J.landmarks.forEach(l=>{at(l);l.high*=k});J.plumes.forEach(p=>{at(p);p.length*=k;p.size*=k});return J}
 // segments in squares of 32 m, each in every square it can reach from
 const S=32,key=(x,z)=>(Math.floor(x/S)+2048)*4096+Math.floor(z/S)+2048;
 function net(list){const by=new Map();for(const s of list){const r=s.reach,x1=Math.floor((Math.max(s.a[0],s.b[0])+r)/S),z1=Math.floor((Math.max(s.a[1],s.b[1])+r)/S);for(let x=Math.floor((Math.min(s.a[0],s.b[0])-r)/S);x<=x1;x++)for(let z=Math.floor((Math.min(s.a[1],s.b[1])-r)/S);z<=z1;z++){const k=(x+2048)*4096+z+2048;let l=by.get(k);if(!l)by.set(k,l=[]);l.push(s)}}return by}
