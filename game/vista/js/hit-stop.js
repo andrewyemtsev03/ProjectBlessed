@@ -4,7 +4,7 @@ export const STOP={
  dagger:.03,
  longsword:.05,widowhook:.05,
  pistol:0,fategun:0,                       // shots, from whatever hand
- thornblade:.08,mjolnir:.08,harvester:.08,fist:.08,
+ thornblade:.08,mjolnir:.08,harvester:.08,twinchaos:.08,twingrace:.08,fist:.08,   // the spin of the twin blades holds nothing (b.stop 0, unique/twinblade.js)
  giant:.08,                                // every blow of the Giant's Bone, whatever he holds in it
  kill:.02,                                 // on top, if the blow ends him. Not for shots
  most:.08};                                // what has no weapon (a relic) or is named nowhere holds no longer than this
