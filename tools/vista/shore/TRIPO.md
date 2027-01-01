@@ -2,7 +2,7 @@
 
 Every generation costs credits; each was submitted once. All `image_to_model`, family hd, `v3.5-20261108`, geometry detailed, PBR, delight on. Texture extreme (8K) for 1 to 5 and from 8 on, detailed (4K) for 6, 7 and 18. The pictures are in `art/` (sent as PNG, kept as WebP), painted with `make_image` after `design/approved/place-lost-shore.png`.
 
-**Count, 2 January 2027: 39 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Of ten more for the headland, the nests, the cave and the glade eight are used: four on the headland (23 to 26), three in the cave (27 to 29) and one in the glade (30). Of the ten for the flooded stair behind the arrival cove four are used (31 to 34). Of the twelve for the nesting ground, made anew, five (35 to 39), after `art/concept-nests.webp`; the nest of before (17) is no longer in the game. The empty shells are cut by hand out of the egg (`props/shell.mjs`).
+**Count, 2 January 2027: 44 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Of ten more for the headland, the nests, the cave and the glade eight are used: four on the headland (23 to 26), three in the cave (27 to 29) and one in the glade (30). Of the ten for the flooded stair behind the arrival cove four are used (31 to 34). Of the twelve for the nesting ground, made anew, five (35 to 39), after `art/concept-nests.webp`; the nest of before (17) is no longer in the game. For the hall of the sea cave five (40 to 44). The empty shells are cut by hand out of the egg (`props/shell.mjs`).
 
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|
@@ -45,6 +45,11 @@ Every generation costs credits; each was submitted once. All `image_to_model`, f
 | 37 | the bones of the old mother, curled round her nest (`mother`) | old-mother.webp | 01a2d2e3-13b6-78e7-92fb-2e0725250e63 | 01a2d2e5-919e-7a5e-a6c5-9d0af3def78f | beach-old-mother-v1 |
 | 38 | the egg thief, struck flat (`thief`) | thief.webp | 01a2d2e3-1afb-7a82-9ba2-2d62138a45f5 | 01a2d2e4-a013-7538-93c7-6cc5ebcb9d8c | beach-thief-v1 |
 | 39 | the first egg to open, and who is in it (`hatchling`) | hatchling.webp | 01a2d2e3-2244-7c1e-abab-a37bbbf936ea | 01a2d2e6-2bf2-74cd-8c47-e12b1bd20356 | beach-hatchling-v1 |
+| 40 | the stone before the passage, with the relief of the haulers and the long-necked beast (`lampstone`) | lampstone.webp | 01a2d32a-0c97-77d3-823f-3895d2b2669b | 01a2d32d-0ab0-7155-8482-5f03b4bb67ce | beach-lampstone-v1 |
+| 41 | the guardian of the mainland, a man with a shell (`hallman`) | hall-man.webp | 01a2d32a-2187-7e34-b647-2f3899505b6f | 01a2d32b-df47-7bd8-aeec-e8c564128052 | beach-hall-man-v1 |
+| 42 | the guardian of the island, a great beast (`hallbeast`) | hall-beast.webp | 01a2d32a-38b5-7a35-9994-3fb65c5e70a2 | 01a2d32c-791e-77d8-9943-9bc72c538d93 | beach-hall-beast-v1 |
+| 43 | the head of the great stair: seven steps between two cheeks (`stairhead`) | stairhead.webp | 01a2d32a-506c-7cfc-aa5d-db3ae6f84abb | 01a2d32d-526a-72bb-bceb-7c007cbeb5c4 | beach-stairhead-v1 |
+| 44 | the bowl of the lamp (`halllamp`); its chains, oil and flame are drawn by hand | hall-lamp.webp | 01a2d333-5806-7a09-85d0-9e40f321c022 | 01a2d336-bdba-7a83-905c-bb6408a0d96d | beach-hall-lamp-v1 |
 
 No. 14 is called `wrack` in the game: `js/assets.js` takes whatever begins with "drift" for a drift of snow.
 
