@@ -68,3 +68,5 @@ Nobody is seen, only the scythe. Two things are reckoned in harvester-spirit.js,
 - Not measured: what it costs the card, old against new, on Medium and High (the card was busy every time).
 - Known: harm still lands .10 to .24 s after the steel has gone by, with the wake. Making it land with the steel is a change of the rules, for the Director to decide.
 - Next: `passes.mjs --tier Medium` and `--tier High` on a quiet card, then again with OVERLAY= the version before (commit 901eb2e2).
+
+Looked at by day on the beach, the Court and the sun arena (Agent 153, 1 January 2027): the grown blades read alike in all three (bevels, violet fire, bright edge). Nothing of the scythe was changed.
