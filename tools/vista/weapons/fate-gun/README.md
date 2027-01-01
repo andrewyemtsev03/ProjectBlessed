@@ -33,4 +33,4 @@ Another Fate weapon needs only `"infusion": "Fate"` in `weapons.json`: the roll 
 
 `gpu-fight.html?demo=1&hold=fategun`; without a bag `?bag=0&hold=fategun` or `?bag=0&hands=longsword+fategun`. `ARMS.fate.chance=1` in the console: every hit executes.
 
-**By day** the shot is another fire than at night (`fate-blast.wgsl`, the branch `day>.5`): a sooty smoke, and in it the pale fire as a stream drawn out into threads, because on sunlit sand white is seen only against something dark. The night, the fire on a beast's flank and the executions are as they were. Before and after in any light: `node tools/vista/look/daylight.mjs <folder> shore severance` (header of the file).
+**By day** the shot is another fire than at night (`fate-blast.wgsl`, the branch `day>.5`): a sooty smoke, and in it three sheets of long torn tongues of pale fire that begin in the bore (`gun-stream.wgsl`, shared with the Cinder Maw), because on sunlit sand white is seen only against something dark. The night, the fire on a beast's flank and the executions are as they were. Before and after in any light: `node tools/vista/look/daylight.mjs <folder> shore severance` (header of the file).

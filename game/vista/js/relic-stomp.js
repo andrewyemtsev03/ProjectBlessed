@@ -88,5 +88,28 @@ export class Crater{
   for(const[t,x,y,z,size]of this.plan?.fell||[]){if(size<.1)continue;const q=R()*TAU;add(x,z,t-.01,1.2+size*6,.6,.5+size*2,1,Math.cos(q),Math.sin(q),0,0,3,y-(ground?.(x,z)??a.y)-size*.4)}
   return L}
 }
+// A FLOOR OF BOARDS OVER A HOLLOW breaks another way: nothing of it is earth, and nothing comes off in round slabs. Here the boards that really lie round his foot (rows: where one ends and the next begins, along z; they run along x) snap into lengths with ragged ends, jump off their joists, turn over in the air end over end, clatter down askew and lie like that until they are drawn home. Worked out anew for each blow, as his leg goes up: it is a few thousand numbers, no net and no map of distances
+export const BOARDS={r:3.15,thick:.046,home:2.7/* seconds: when the first of them goes back. Soon: a floor is no field */,NS:14/* points along a board */,NW:5/* and across */,most:120};
+export class Boards extends Crater{
+ constructor(rows,seed=11){Boards.rows=rows;super(seed);this.rows=rows}
+ break(){this.cells=[];for(const m of ['now','was'])this[m]=new Float32Array(128*12);this.ids=new Uint8Array(STOMP.MAP*STOMP.MAP).fill(255);this.waves=new Array(9).fill(0);this.rows??=Boards.rows;this.split({x:0,y:0,z:0},1)}
+ split(at,seed){const R=dice(seed*6007+5),rows=this.rows,cells=this.cells=[],W=BOARDS.r;
+  for(let n=0;n+1<rows.length;n++){const z0=rows[n]-at.z,z1=rows[n+1]-at.z,zm=(z0+z1)/2;if(Math.abs(zm)>W)continue;const half=Math.sqrt(W*W-zm*zm),a=-half*(.72+R()*.5)-.15,b=half*(.72+R()*.5)+.15;/* where it snaps */const cuts=[a];while(b-cuts.at(-1)>2.1){cuts.push(cuts.at(-1)+.85+R()*1.25)}cuts.push(b);
+   const ends=cuts.map(x=>{const J=[],s=.05+R()*.11;for(let j=0;j<BOARDS.NW;j++)J.push(x+(R()-.5)*2*s*(j%2?1:.55));return J});
+   for(let i=0;i+1<cuts.length&&cells.length<BOARDS.most;i++){const A=ends[i],B=ends[i+1],P=[],w=z1-z0,N=BOARDS.NW-1,M=BOARDS.NS-1;/* its outline, once round: what flies starts there */for(let q=0;q<M;q++)P.push([A[0]+(B[0]-A[0])*q/M,z0]);for(let q=0;q<N;q++)P.push([B[q],z0+w*q/N]);for(let q=M;q>0;q--)P.push([A[N]+(B[N]-A[N])*q/M,z1]);for(let q=N;q>0;q--)P.push([A[q],z0+w*q/N]);
+    const x=(cuts[i]+cuts[i+1])/2,r=Math.hypot(x,zm)||1;cells.push({id:cells.length,k:r<.62||Math.abs(zm)<w*1.1&&A[0]<.35&&B[0]>-.35?0:r<1.5?2:r<2.4?3:4,P,A,B,z0,z1,c:[x,zm],r,e:[x<0?-1:1,0],size:Math.min(.8,(cuts[i+1]-cuts[i])*.45),deep:BOARDS.thick})}}
+  /* which board a spot belongs to */const M=STOMP.MAP,I=this.ids.fill(255),q=M/STOMP.SPAN,px=v=>Math.round((v+STOMP.SPAN/2)*q);for(const c of cells){const y0=px(c.z0),y1=px(c.z1),end=(E,t)=>{t*=BOARDS.NW-1;const i=Math.min(BOARDS.NW-2,t|0);return E[i]+(E[i+1]-E[i])*(t-i)};for(let y=y0;y<y1;y++){const t=cl((y+.5-y0)/(y1-y0));for(let x=Math.max(0,px(end(c.A,t)));x<Math.min(M,px(end(c.B,t)));x++)I[y*M+x]=c.id}}
+  this.pose=cells.map(()=>({y:0,open:0}))}
+ // the hole as the lamps know it: once it is known which of them hold
+ rim0(){const n=90,F=this.waves=[0],rim=[];for(let i=0;i<n;i++){const a=i/n*TAU,c=Math.cos(a),s=Math.sin(a);let r=.9;while(r<STOMP.SPAN/2-.2){const id=this.cell(c*r,s*r);if(id===255||this.cells[id].stay)break;r+=.06}rim.push(r);F[0]+=r/n}for(let h=1;h<=4;h++){let a=0,b=0;rim.forEach((v,i)=>{const t=i/n*TAU*h;a+=v*Math.cos(t)*2/n;b+=v*Math.sin(t)*2/n});F.push(a,b)}}
+ aim(at,yaw,firm,seed=Math.random()*1e6|0){this.split(at,seed);super.aim(at,0,firm,seed)}
+ roll(seed){const R=this.R=dice(seed*7919+13),n=()=>R()+R()-1,s=()=>R()<.5?-1:1;for(const c of this.cells){const k=c.k,far=ss(1,BOARDS.r,c.r);/* round him they give way, the next ring goes highest, at the edge one end only starts up */
+   c.up=k?(.30+1.15*R()*R()+.25*R())*(1-.55*far):0;c.tilt=k?-(.25+.75*R())*(1-.3*far)*(R()<.8?1:-1):n()*.02;c.lean=k?n()*.9:n()*.03;c.yaw=k?n()*.5:n()*.01;c.push=k?.05+R()*.25:0;c.spin=0;
+   /* how it lies when it has come down */c.ly=k?.006+.085*R()*R():-.012-.014*R();c.lt=k?n()*.065:n()*.016;c.ll=k?n()*.20:n()*.06;c.lw=k?n()*.15:n()*.006;c.lp=k?n()*.09:0;
+   c.t0=STOMP.hush+c.r/STOMP.run+R()*.05;c.home=BOARDS.home+R()*.9+(1-c.r/4)*.4;c.dur=.35+R()*.3;c.a=1;this.fling(c)}}
+ hold(k,lain){super.hold(k,lain);for(const c of this.cells){const q=cl(k(...this.out(...c.c),c.size*.6));if(q<1){const w=.25+.75*q;c.tilt*=w;c.lean*=w;c.yaw*=w}}}
+ lie(c,T,o){const s=T-c.t0,u=c.fly?cl(s/c.fly):cl((T-c.r*.012)/.07),air=c.fly?4*u*(1-u):0,l=c.a*ss(c.fly?.35:0,1,u)*(1-s5((T-c.home)/c.dur)),after=c.fly?Math.max(0,s-c.fly):9,ring=after>0&&after<.4?Math.abs(Math.sin(after*19))*Math.exp(-after*11)*c.a:0;
+  o.y=c.up*c.a*air+c.ly*l+.05*ring;o.t=air*c.a*c.tilt+c.lt*l+ring*.05*(c.lt<0?-1:1);o.l=air*c.a*c.lean+c.ll*l;o.yaw=air*c.a*c.yaw+c.lw*l;o.p=air*c.a*c.push+c.lp*l;o.open=cl(c.a*ss(0,.045,c.fly?s:T)*(1-s5((T-c.home)/c.dur)));return o}
+}
 // THE RULES. Whom the wave has reached is told so once: enemy.thrown({from,k}). from: {x,y,z}, where the foot struck; k: how hard, 1 beside it, .34 at fourteen metres. What he does then is his own affair (fight-foe.js); harm and stagger come as with every blow from weapons.json
 export const reached=(ring,targets,find)=>{ring.told??=new Set();for(const t of targets){if(ring.told.has(t.id))continue;const d=Math.max(0,Math.hypot(t.x-ring.at.x,t.z-ring.at.z)-(t.r||0));if(d>ring.r)continue;ring.told.add(t.id);find(t,{from:{...ring.at},k:force(d)})}};
