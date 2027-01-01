@@ -25,6 +25,12 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | kilnsand/run | fs_530589 |
 | kilnsand/sprint | fs_530589, jv_clothes1, jv_clothes2 |
 | kilnsand/walk | fs_530589 |
+| litter/run | fs_503262 |
+| litter/sprint | fs_503262, jv_clothes1, jv_clothes2 |
+| litter/walk | fs_503262 |
+| mud/run | fs_795680 |
+| mud/sprint | fs_795680, jv_clothes1, jv_clothes2 |
+| mud/walk | fs_795680 |
 | paving/run | fs_558812 |
 | paving/sprint | fs_547276, jv_clothes1, jv_clothes2 |
 | paving/walk | fs_795517 |
@@ -61,6 +67,7 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | fs_264474 | [Footsteps Dirt 02](https://freesound.org/s/264474/) | aglinder |
 | fs_319225 | [Running Dirt Tennis Shoes.wav](https://freesound.org/s/319225/) | worthahep88 |
 | fs_452004 | [footsteps heavy rubber boots semipacked some crusty snow run fast speed.flac](https://freesound.org/s/452004/) | kyles |
+| fs_503262 | [Walking forest wet leaves foley trousers rustle.wav](https://freesound.org/s/503262/) | nickmaysoundmusic |
 | fs_530588 | [Footsteps_Boots_Tile_Mono.wav](https://freesound.org/s/530588/) | Nox_Sound |
 | fs_530589 | [Footsteps_Boots_Gritty_Ground_(Gravel).wav](https://freesound.org/s/530589/) | Nox_Sound |
 | fs_533871 | [Steps on Debris of Tile, Garbage](https://freesound.org/s/533871/) | MarStan |
@@ -80,6 +87,7 @@ Made by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in 
 | fs_770095 | [Footsteps Moss - Forest, walk, jog & run](https://freesound.org/s/770095/) | Vrymaa |
 | fs_777673 | [Footsteps medieval boots on pavement](https://freesound.org/s/777673/) | YannSauvin |
 | fs_795517 | [Running Pace Footsteps](https://freesound.org/s/795517/) | nickeverest69 |
+| fs_795680 | [Walking on mud sloppy](https://freesound.org/s/795680/) | spaghettiSFX |
 | fs_813622 | [Footsteps - Stone, Rock, Concrete, Cement](https://freesound.org/s/813622/) | SecureSubset |
 | fs_845991 | [FOOTWood_Steps-Dry-Twigs-Breaking_Dakenber_Stereo-H1e_2](https://freesound.org/s/845991/) | Dakenber |
 | jv_bootwood | [R10-09-Heavy Boots on Wooden Floor.flac](https://archive.org/details/Red_Library_Footsteps_1) | the archive named on its page |

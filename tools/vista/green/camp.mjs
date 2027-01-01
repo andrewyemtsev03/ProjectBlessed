@@ -1,0 +1,4 @@
+/* The camp's three sculpts as one file, each its own node.   HERO_MODULES=<folder with node_modules> node camp.mjs <raw folder> */
+import '../hero/modules.mjs';import path from 'node:path';import fs from 'node:fs';import {promisify} from 'node:util';import {execFile} from 'node:child_process';import {fileURLToPath as F} from 'node:url';import {join} from './sheet.mjs';
+const raw=process.argv[2],P=['camp-fire','camp-tools','camp-baskets'],at=n=>path.join(raw,n+'.glb'),out=F(new URL('../../../game/vista/assets/world/green/camp_kit/camp_kit.glb',import.meta.url));
+await Promise.all(P.map(n=>promisify(execFile)(process.execPath,[F(new URL('thin.mjs',import.meta.url)),raw,n,at(n)]).then(r=>console.log(String(r.stdout??r).split('\n').filter(l=>/thin|MB/.test(l)).join('\n')))));fs.mkdirSync(path.dirname(out),{recursive:true});await join(P.map(at),out);

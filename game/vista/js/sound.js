@@ -164,6 +164,8 @@ const KIND = {
   shutter_bang:  { bus: 'detail', lufs: -34, ref: 40,  far: 400,rate: .08, vary: 2.5, wet: .3,  gap: 1.5 },
   far_crow:      { bus: 'detail', lufs: -38, ref: 30,  far: 300,rate: .06, vary: 2.5, wet: .3,  gap: 2 },
   step_earth:    { bus: 'feet',   lufs: -34, ref: 4,   far: 30, rate: .06, vary: 1.5 },
+  step_litter:   { bus: 'feet',   lufs: -33, ref: 4,   far: 30, rate: .06, vary: 1.5 },   // wet leaves on the road; and mud: both have no old sound (GROWN)
+  step_mud:      { bus: 'feet',   lufs: -33, ref: 4,   far: 30, rate: .06, vary: 1.5 },
   step_stubble:  { bus: 'feet',   lufs: -34, ref: 4,   far: 30, rate: .06, vary: 1.5 },
   step_straw:    { bus: 'feet',   lufs: -35, ref: 4,   far: 30, rate: .06, vary: 1.5 },
   step_ash:      { bus: 'feet',   lufs: -36, ref: 4,   far: 30, rate: .06, vary: 1.5 },
@@ -278,7 +280,7 @@ import { held } from './unheard.js';
 const EVERYWHERE = new Set(['boot_leather']);
 // HIS STEPS OUT OF THE PASSAGES OF ONE WALKER (snd/steps/, made by tools/vista/sound/steps/steps.py): which of the old sets a ground takes the place of, and how loud he walks, runs and sprints on it. Each gait has recordings of its own, and each of his two feet (a, b).
 // The loudness is that of the loudest twentieth of a second. A ground whose set is held back (unheard.js) keeps the old one.
-const STRIDES = { stone: { was: 'step_stone', walk: -32, run: -32, sprint: -31.6 }, boards: { was: 'step_plank', walk: -31.5, run: -33.4, sprint: -31.6 }, sand: { was: 'step_drift', walk: -34, run: -34, sprint: -33.2 }, paving: { was: 'step_paving', walk: -33, run: -33, sprint: -34.4 }, slab: { was: 'step_slab', walk: -32.5, run: -32.5, sprint: -33 }, snow: { was: 'step_snow', walk: -31.5, run: -31.5, sprint: -31 }, deepsnow: { was: 'step_deepsnow', walk: -32.5, run: -32.5, sprint: -32 }, tile: { was: 'step_tile', walk: -32, run: -32, sprint: -33.6 }, wetstone: { was: 'step_wetstone', walk: -32, run: -32, sprint: -31.5 }, brick: { was: 'step_brick', walk: -32, run: -32, sprint: -32.5 }, earth: { was: 'step_earth', walk: -34, run: -34, sprint: -33.5 }, rubble: { was: 'step_rubble', walk: -33, run: -33, sprint: -32.5 }, bone: { was: 'step_bone', walk: -33, run: -33, sprint: -32.5 }, glass: { was: 'step_glass', walk: -33.5, run: -33.5, sprint: -33 }, shards: { was: 'step_grind', walk: -32.5, run: -32.5, sprint: -32 }, kilnsand: { was: 'step_sand', walk: -34, run: -34, sprint: -33.5 } }, LENT = { tile: 'stone' };   // LENT: whose steps a ground has for a gait of its own that is held back (unheard.js: steps-<ground>-<gait>); any other ground keeps the old step there
+const STRIDES = { stone: { was: 'step_stone', walk: -32, run: -32, sprint: -31.6 }, boards: { was: 'step_plank', walk: -31.5, run: -33.4, sprint: -31.6 }, sand: { was: 'step_drift', walk: -34, run: -34, sprint: -33.2 }, paving: { was: 'step_paving', walk: -33, run: -33, sprint: -34.4 }, slab: { was: 'step_slab', walk: -32.5, run: -32.5, sprint: -33 }, snow: { was: 'step_snow', walk: -31.5, run: -31.5, sprint: -31 }, deepsnow: { was: 'step_deepsnow', walk: -32.5, run: -32.5, sprint: -32 }, tile: { was: 'step_tile', walk: -32, run: -32, sprint: -33.6 }, wetstone: { was: 'step_wetstone', walk: -32, run: -32, sprint: -31.5 }, brick: { was: 'step_brick', walk: -32, run: -32, sprint: -32.5 }, earth: { was: 'step_earth', walk: -34, run: -34, sprint: -33.5 }, rubble: { was: 'step_rubble', walk: -33, run: -33, sprint: -32.5 }, bone: { was: 'step_bone', walk: -33, run: -33, sprint: -32.5 }, glass: { was: 'step_glass', walk: -33.5, run: -33.5, sprint: -33 }, shards: { was: 'step_grind', walk: -32.5, run: -32.5, sprint: -32 }, kilnsand: { was: 'step_sand', walk: -34, run: -34, sprint: -33.5 }, litter: { was: 'step_litter', walk: -33, run: -33, sprint: -32.5 }, mud: { was: 'step_mud', walk: -33, run: -32.5, sprint: -32 } }, LENT = { tile: 'stone', litter: 'earth', mud: 'earth' };   // LENT: whose steps a ground has for a gait of its own that is held back (unheard.js: steps-<ground>-<gait>); any other ground keeps the old step there
 for (const [n, s] of Object.entries(STRIDES)) for (const m of ['walk', 'run', 'sprint']) for (const f of 'ab') KIND[`${n}_${m}_${f}`] = { ...KIND[s.was], lufs: s[m], rate: .03, vary: 1, was: s.was };
 const STRIDE = Object.fromEntries(Object.entries(STRIDES).map(([n, s]) => [s.was, n]));
 // The first step onto loose stuff broke something, with a burst of its own; where the new steps are in, it is one of them, a little firmer: his own weight makes the difference, not an explosion
@@ -294,7 +296,8 @@ const TILES = { tile: 'step_tile', dust: 'step_dust', bone: 'step_bone', glass: 
 const TUMULT = { roll: 'roll_tile', slide: 'slide_tile', fall: 'fall_tile', rise: 'rise_tile', drag: 'drag_dry' };
 const TOMB = { earth: 'earth_settle', grit: 'grit_fall', shift: 'bone_shift', creak: 'root_creak', tick: 'lamp_tick', breath: 'lamp_breath', glass: 'glass_tick', moth: 'moth_jar' };
 const RELIC = { belljar: 'glass_belljar', reliquary: 'reliquary_break', bones: 'bone_collapse', splinters: 'bone_scatter', scatter: 'glass_scatter' };
-const SANDS = { sand: 'step_drift', paving: 'step_paving', slab: 'step_slab', rubble: 'step_rubble' };
+const SANDS = { sand: 'step_drift', paving: 'step_paving', slab: 'step_slab', rubble: 'step_rubble', earth: 'step_earth', litter: 'step_litter', mud: 'step_mud' };
+const GROWN = ['earth', 'litter', 'mud'];      // what lies under his boots only in the open country (PLACES: green)
 const SPRAWL = { roll: 'roll_court', slide: 'slide_court', fall: 'fall_court', rise: 'rise_court', drag: 'drag_court' };
 const SINK = { ...SPRAWL, roll: 'roll_drift', slide: 'slide_drift', fall: 'fall_drift' };
 const HEAT = { snap: 'cloth_snap', flap: 'cloth_flap', creak: 'pole_creak', tick: 'wood_tick', pebble: 'pebble_fall', rock: 'rock_far', grunt: 'vulture_grunt', hiss: 'vulture_hiss', shake: 'vulture_shake' };
@@ -314,6 +317,7 @@ const PLACES = {
   court: { dir: 'court/', keep: ['fire', 'fire_roar', 'fire_pop'], wet: { fire_pop: .02 }, fire: .02, open: true },
   shore: { dir: 'court/', keep: ['fire', 'fire_roar', 'fire_pop'], more: ['choir/', /^(step|roll|slide|fall|rise|drag)_water/], wet: { fire_pop: .02, step_water: .03, step_water_run: .03, roll_water: .05, slide_water: .05, fall_water: .08, rise_water: .04, drag_water: .02 }, fire: .02, open: true },   // the sand of the court and, where he wades, the water of the choir
 };
+PLACES.green = { ...PLACES.shore, grown: true };      // the open country (world.html): the shore's grounds, and earth, wet leaves and mud
 const MAX_VOICES = 30, FIRE_SLOTS = 4, SECTORS = 8;
 const LIFT = 4.5; // dB on everything: the one number to turn if the whole scene should be louder or quieter
 
@@ -328,7 +332,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   const field = where === 'field';
   const works = where === 'glassworks';
   const tomb = where === 'ossuary';
-  const court = where === 'court' || where === 'shore';
+  const court = where === 'court' || where === 'shore' || where === 'green';
   const loft = where === 'ringers';
   const pit = inside && (field ? ground : works ? hall : tomb ? vault : court ? yard : loft ? gallery : chamber)(room || {});
 
@@ -353,8 +357,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   const wanted = !inside ? list('') : Promise.all([list(''), inside.dir ? list(inside.dir) : [], inside.more ? list(inside.more[0]) : []]).then(([a, b, c]) => [...a.filter(s => inside.keep.includes(s.group) || EVERYWHERE.has(s.group)), ...b.map(s => ({ ...s, file: inside.dir + s.file })), ...c.filter(s => inside.more[1].test(s.group)).map(s => ({ ...s, file: inside.more[0] + s.file }))]);
   // the new steps, for the grounds this place has and that are not held back: they come in the place of the old
   const trodden = wanted.then(async L => {
-    const on = Object.keys(STRIDES).filter(n => !held('steps-' + n) && L.some(s => s.group === STRIDES[n].was)); if (!on.length) return L;
-    const S = await list('steps/').catch(() => []), of = (n, m) => held(`steps-${n}-${m}`) ? LENT[n] : n, gone = new Set(), more = [];
+    const on = Object.keys(STRIDES).filter(n => !held('steps-' + n) && (L.some(s => s.group === STRIDES[n].was) || inside?.grown && GROWN.includes(n)) || held('steps-' + n) && LENT[n] && inside?.grown); if (!on.length) return L;
+    const S = await list('steps/').catch(() => []), of = (n, m) => held(`steps-${n}-${m}`) || held('steps-' + n) ? LENT[n] : n, gone = new Set(), more = [];
     for (const n of on) {
       const G = ['walk', 'run', 'sprint'].map(m => S.filter(s => of(n, m) && s.group.startsWith(`${of(n, m)}_${m}_`)).map(s => ({ ...s, group: `${n}_${m}${s.group.slice(-2)}`, file: 'steps/' + s.file })));
       more.push(...G.flat()); if (G.every(g => g.length)) gone.add(STRIDES[n].was);
@@ -985,7 +989,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   }
 
   function canyon(dt, state, gust, across, fires) {
-    if (where === 'shore') { if ((tick -= dt) <= 0) { tick = .05; mixFires(fires); } burn(dt, fires, 0); return; }
+    if (where === 'shore' || where === 'green') { if ((tick -= dt) <= 0) { tick = .05; mixFires(fires); } burn(dt, fires, 0); return; }
     const day = hours(state.hour), s = live.strength, g = live.gust, blown = dB(day.wind);
     live.hour = day.hour; live.night = day.night;
     if (gust < .18) armed = true;
@@ -1034,7 +1038,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   }
 
   function footing(surface, pos) {
-    if (SANDS[surface]) return surface;
+    if (SANDS[surface] && (groups[surface + '_walk_a'] || !GROWN.includes(surface))) return surface;
     const p = pos || ear; if (pit.rubble.some(s => Math.hypot(p.x - s.pos.x, p.z - s.pos.z) < s.r)) return 'rubble';
     const c = pit.rows[Math.round((p.z - pit.from.z) / pit.step)]?.[Math.round((p.x - pit.from.x) / pit.step)];
     return c === 's' ? 'sand' : c === '.' ? 'slab' : c === 'p' ? 'paving' : p.x > pit.c.x + 15 || p.z < pit.c.z - 15 ? 'paving' : 'sand';      // beyond the edge: sandy floor under the arches, else the canyon's sand
@@ -1122,7 +1126,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     // what lies under him where he rolls: 'dirt' 'stone' 'wood' 'sand' 'snow' (the fight's recordings of it: fight-snd.js)
     ground({ pos, surface = 'snow' } = {}) {
       const p = point(pos), on = field ? soil(surface, p) : works ? paving(surface, p) : tomb ? tiles(surface, p) : court && surface !== 'water' ? footing(surface, p) : loft && surface !== 'wood' ? 'stone' : surface;
-      return field ? 'dirt' : on === 'sand' || on === 'wood' ? on : on === 'snow' || on === 'deepsnow' ? 'snow' : on === 'earth' || on === 'straw' || on === 'stubble' || on === 'ash' ? 'dirt' : 'stone';
+      return field ? 'dirt' : on === 'sand' || on === 'wood' ? on : on === 'snow' || on === 'deepsnow' ? 'snow' : on === 'earth' || on === 'litter' || on === 'mud' || on === 'straw' || on === 'stubble' || on === 'ash' ? 'dirt' : 'stone';
     },
     splash(kind, { pos, weight = 1, surface } = {}) {
       if (field) {
@@ -1150,7 +1154,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
         }
         return play(TUMULT[kind], { pos: p, level });
       }
-      if (court && where !== 'shore') {
+      if (court && where !== 'shore' && where !== 'green') {
         const on = footing(surface, point(pos)), name = (on === 'sand' ? SINK : SPRAWL)[kind]; if (!name) return null;
         const p = point(pos), level = clamp(weight, 0, 1.5), late = kind === 'rise' ? .4 : .01;
         if (kind !== 'drag' && on === 'rubble') play('step_rubble_slip', { pos: p, level: level * (kind === 'fall' ? 1.2 : .8), delay: late, rate: .88 });

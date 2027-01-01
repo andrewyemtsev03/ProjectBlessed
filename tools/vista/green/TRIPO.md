@@ -2,7 +2,7 @@
 
 All `image_to_model` (7: `multiview_to_model` from three views), family hd, `v3.5-20261108`, geometry detailed, texture extreme (8K), PBR, delight on; each submitted once and exported once as GLB (exports are not generations). Raw sculpts are kept outside the repository.
 
-**Count, 2 January 2027: 25 generations.** None was spent on a dinosaur: the change of brief came before the first one was sent.
+**Count, 2 January 2027: 34 generations.** None was spent on a dinosaur: the change of brief came before the first one was sent.
 
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|
@@ -31,3 +31,12 @@ All `image_to_model` (7: `multiview_to_model` from three views), family hd, `v3.
 | 23 | the Lone Fig, lower thirty metres | great-fig.webp | 01a2d2f1-704e-72b6-a25d-0998952daf71 | 01a2d2f4-8d44-7ca5-ae2c-e5ba668f86b7 | green-great-fig-v1 |
 | 24 | one root, sawn off | fig-root.webp | 01a2d2fc-1554-7bdd-836c-fc74593de9c6 | 01a2d2fd-7575-734a-a650-30df1dac7ee9 | green-fig-root-v1 |
 | 25 | the inn on the Lone Fig | fig-inn.webp | 01a2d2fc-19fa-7b41-a47c-be6f780d5835 | 01a2d300-22a5-78b1-a562-479c61626f9b | green-fig-inn-v1 |
+| 26 | fire pit of the camp | camp-fire.webp | 01a2d318-23a5-7397-b3b0-e8fd4a03f92d | 01a2d31b-1b7b-742a-897c-31ea8d40c5a9 | green-camp-fire-v1 |
+| 27 | tools on a hide | camp-tools.webp | 01a2d318-2906-7281-af5a-e2b50742cfd2 | 01a2d319-c9f7-7d01-8568-36c9d41cfdd4 | green-camp-tools-v1 |
+| 28 | rope and baskets | camp-baskets.webp | 01a2d318-3069-76e7-ba31-d69dbbd27180 | 01a2d31b-1e26-7ef0-be6f-aefd8a7b57d2 | green-camp-baskets-v1 |
+| 29 | work roof of leaves | leaf-roof.webp | 01a2d318-37b1-78bb-9a10-5d29fe3bfd87 | 01a2d31e-e316-78a6-8f18-6a0b4b936213 | green-leaf-roof-v1 |
+| 30 | raft on rollers | raft.webp | 01a2d318-3efe-75ed-85b4-738dfb95576d | 01a2d31a-ee34-7c0d-a9e0-880b277e2055 | green-raft-v1 |
+| 31 | broken hull | raft-hull.webp | 01a2d318-464b-7463-98ed-9c68c62e6b11 | 01a2d319-bf26-77f1-91ce-4dbdbfd5afb6 | green-raft-hull-v1 |
+| 32 | four stepping stones | stepping-stones.webp | 01a2d318-4d37-77f6-a340-5d0f162aa0ce | 01a2d31a-bebf-716c-8fc8-2d9f01dd6c5e | green-stepping-stones-v1 |
+| 33 | round bath house with its court | warm-room.webp | 01a2d32d-118a-7c54-823e-6e4f38bc6ec5 | 01a2d330-02fb-791d-aacf-6640f39fa7a1 | green-warm-room-v1 |
+| 34 | reed house on stilts | stilt-house.webp | 01a2d32d-1742-7a52-8bcc-ae5517e0f39e | 01a2d331-7f50-7366-9a60-7360d05c18c7 | green-stilt-house-v1 |
