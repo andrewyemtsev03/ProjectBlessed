@@ -185,11 +185,11 @@ Running there takes 11 to 19 minutes, without a fight; the First Green is neares
 
 From the continent itself: the Thornheath with the whole north-western cape, two thirds of the Pale Reach, the Bare Shoulders, the far snow west of the fjord, and the strip south of the town as a land of its own. What was left of them has a job: the moor is the wet road from the rain to the snow, the pale grass is the high end of the gold, the south of the old fields is the red Caravan Plain.
 
-Of 133 places 77 stand. Three are new: the Knife, the Last Hearth, the Watchers' Terrace. `cut` in the file, and "Sections" on the map, name the others and say why.
+Of 133 places 77 stand. Four are new: the Knife, the Last Hearth, the Watchers' Terrace, the Sunning Stone. `cut` in the file, and "Sections" on the map, name the others and say why.
 
 **Dinosaurs live only on the island** (the owner, 2 Jan 2027). Five places elsewhere wait for a new creature: in the file they say "To be proposed".
 
-New bodies to make: four for the packs and dungeons (boar, wolf, digger, giant man), and five pinnacles, whichever set he picks. 16 more creatures need only a new coat, 16 exist.
+New bodies to make: fourteen for packs, lone beasts and dungeons (ten of them from the three rosters of the First Green, see `first-green/`), and five pinnacles, whichever set he picks. 21 more creatures need only a new coat, 16 exist.
 
 ## Why the land looks as it does
 
@@ -224,7 +224,7 @@ The check enforces all of these.
 
 **Ground**
 - Two lands that touch differ by one step of `climate` at most; snow stays 600 m from canyon and sand.
-- Every river runs downhill and arrives, and its water never lies above its bed or the ground beside it. Roads and tracks stay dry and are not too steep (`grades`).
+- Every river runs downhill and arrives, and its water never lies above its bed or the ground beside it. Roads and tracks stay dry and are not too steep (`grades`), measured over every 20 m. Ways of sections that are not built yet stand in `grades.over_20m.not_laid_yet` with the worst they have; they may not get worse.
 - A gate that says `must` cannot be walked round: without it nobody reaches the key. The Red Court is one: two canyon walls run together on it, and the Red Step is closed from sea to sea.
 - A way goes through a crest, a cliff, a dune or the Blackthorn only where a named gate stands.
 - Places do not overlap, stand in water or in the wrong land.
