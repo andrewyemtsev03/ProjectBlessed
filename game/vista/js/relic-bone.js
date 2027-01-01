@@ -7,6 +7,7 @@
 // It is spent when the arms are there (weapons.json: spends), not when the key is pressed: struck before that, he has lost nothing. When its time is over the blow he is in is still brought to its end.
 // What a blow meets is measured on the weapon as it is drawn (wear.reach), sword and torch each for itself; an enemy as long as the serpent gives all of itself (him.whole), not only what lies nearest to him; one creature of many places (him.kin) takes a blow once.
 // An enemy that can be staggered says how (him.reels(id,k): 1 a wide stroke, 2 from overhead).
+import {held} from './unheard.js';
 import {Object3D,Vector3} from 'three';
 // the bare fist, where a weapon is asked for. NEAR metres: whom it gets to
 const FIST={id:'fist'},NEAR=2.9;
@@ -18,7 +19,7 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),R=Math.random,pn=()=>R()*2-1,oth
 const ASKED=2.5,WAITS=['The bone is waking','The giant\'s arms are still loading'],READY=['The bone is awake','Press Q to use it'],STRUCK=['You lost hold of the bone','You were struck before it woke. Press Q again'],FAILED=['The bone does not wake','Its files did not load. Press Q to try again'];
 export const giantsBone=A=>new Bone(A);
 class Bone{
- constructor(A){const F=this.F=A.F,H=A.hands,S=A.skills,r=S.relic;Object.assign(this,{A,H,S,phase:'',left:0,grow:0,wear:null,loading:null,blows:[],on:false,asked:0,waits:0,guns:new WeakMap(),aim:{l:1,r:1},shoots:{l:{k:0,up:0,yaw:0},r:{k:0,up:0,yaw:0}}});A.bone=this;this.rule=A.kit.relics[ID];A.bring('relic/bonegrow',3,'fight/relic/bonegrow','wav',0);
+ constructor(A){const F=this.F=A.F,H=A.hands,S=A.skills,r=S.relic;Object.assign(this,{A,H,S,phase:'',left:0,grow:0,wear:null,loading:null,blows:[],on:false,asked:0,waits:0,guns:new WeakMap(),aim:{l:1,r:1},shoots:{l:{k:0,up:0,yaw:0},r:{k:0,up:0,yaw:0}}});A.bone=this;this.rule=A.kit.relics[ID];if(!held('giants-bone'))A.bring('relic/bonegrow',3,'fight/relic/bonegrow','wav',0);
   /* a gun in the giant's fist: as it was rolled, and so much more (kinds.pistol) */const arms=H.arms.bind(H);H.arms=h=>{const w=arms(h);return this.on&&w?.scatter?this.maw(w):w};A.on((k,b)=>{if(k==='hit'&&this.on&&b.strike.gun){F.him.reels?.(b.target,this.rule.kinds[b.strike.weapon].reels);F.fx.cam.shake=Math.max(F.fx.cam.shake,this.rule.kinds[b.strike.weapon].shake)}});
   /* ---- the key ---- */
   const use=S.use.bind(S);S.use=()=>{if(r.held?.id!==ID||r.left>0||F.fallen)return use();const no=this.bars();if(no){A.tell('waits',{left:0,why:no});F.hud.caption(...no,2.6);F.note('bone',{barred:true});return}if(!this.wear){/* still on its way from the disk */if(!this.waits){this.forget();this.waits=1e-3}this.asked=ASKED;this.load();return}use()};
@@ -26,7 +27,7 @@ class Bone{
   const take=S.take.bind(S);S.take=()=>this.phase?null:take();const carry=S.carry.bind(S);S.carry=id=>{const t=carry(id);if(id===ID)this.load();return t};const soon=A.soon.bind(A);A.soon=fn=>{if(this.phase&&this.phase!=='back')return;soon(fn)};
   /* and nothing offers itself to them */for(const [o,no] of [[H,()=>({l:null,r:null})],[r,()=>null]]){const near=o.near.bind(o);o.near=(...a)=>this.phase?no():near(...a)}
   A.on((k,d)=>{if(k==='relic took'&&d.took.id===ID)this.load();else if(k==='does'&&d.n.id===ID&&d.e.do==='bone')this.begins(d.e)});
-  const begin=S.begin.bind(S);S.begin=(n,w)=>{if(n.id===ID){this.forget();this.phase='grow';this.on=true;this.grow=0;F.hero.giant=true;H.drop();this.rests();this.storms();/* straps, pressed wood and joints, as long as it grows */this.cry=F.snd.play('relic/bonegrow',{w:.07,vary:.02})}begin(n,w)};
+  const begin=S.begin.bind(S);S.begin=(n,w)=>{if(n.id===ID){this.forget();this.phase='grow';this.on=true;this.grow=0;F.hero.giant=true;H.drop();this.rests();this.storms();/* straps, pressed wood and joints, as long as it grows */if(held('giants-bone')){F.snd.play('thornheave',{g:.9,r:.72,w:.05});F.snd.play('thornfree',{g:.6,r:.6,wait:.28,w:.05})}else this.cry=F.snd.play('relic/bonegrow',{w:.07,vary:.02})}begin(n,w)};
   /* ---- his hands ---- */
   const press=H.press.bind(H),step=H.step.bind(H);H.press=h=>this.on?this.press(h):press(h);H.step=(dt,raw,state,st)=>this.on?this.hands(raw,state,st):step(dt,raw,state,st);
   const h1=F.hero1.bind(F);F.hero1=(dt,ix,iz)=>{const k=this.on?this.rule.run/F.rule.SPEED:1;F.shift=this.on?false:undefined;h1(dt,ix*Math.min(1,k),iz*Math.min(1,k))};

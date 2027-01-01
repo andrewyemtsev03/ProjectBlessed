@@ -1,5 +1,6 @@
 // Puts the weapons (weapons.js) into the hands of a Fight (fight.js) without changing a line of it: arm(FIGHT,{arsenal,assets}). Each piece says which line of fight.js it takes the place of, so that it can be moved there.
 // Everything else stays the Fight's: his roll, his wounds, the edge, the enemy, the light, the pictures. A strike of a weapon has the same fields as RULE.SWING and simply stands in F.sw.
+import {heard} from './unheard.js';
 import * as THREE from 'three';
 import {arsenal,TwoHands,Burning,HANDS} from './weapons.js';import {blank,enterItem} from './held.js';import {measure} from './hit-force.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),R=Math.random,pn=()=>R()*2-1;
@@ -99,7 +100,7 @@ export class Armed{
   if(!F.fx.pair?.A)/* else the renderer lays the fire on him itself (gpu/pair-fx.js) */for(const id of this.fire.on.keys()){const m=this.find(id);if(m)for(let i=0;i<2;i++){const a=R()*6.283,y=.5+R()*(m.h-.6);F.fx.g.bit(m.x+Math.sin(a)*m.r*.8,m.y+y,m.z+Math.cos(a)*m.r*.8,pn()*.3,.9+R()*1.5,pn()*.3,.3+R()*.6,.0032+R()*.0025,1,.9)}}}
 
  // more recordings for the fight's own player (fight-snd.js): files named from+1, from+2 ...
- bring(name,n,from,end,first=1){const S=this.F.snd;if(S.list[name])return;S.list[name]=n;for(let i=0;i<n;i++)fetch(new URL('../snd/'+from+(i+first)+'.'+end,import.meta.url)).then(r=>r.arrayBuffer()).then(b=>{S.raw[name+i]=b;if(S.c)S.dec(name+i)}).catch(()=>{})}
+ bring(name,n,from,end,first=1){const S=this.F.snd;if(S.list[name])return;S.list[name]=n;for(let i=0;i<n;i++)fetch(new URL('../snd/'+heard(from+(i+first)+'.'+end),import.meta.url)).then(r=>r.arrayBuffer()).then(b=>{S.raw[name+i]=b;if(S.c)S.dec(name+i)}).catch(()=>{})}
 
  /* ---- sound: the fight's own recordings. Nothing musical ---- */
  /* the pass is loudest where the blade is fastest: a moment before the blow (fight.js calls this .115 s ahead of it) */

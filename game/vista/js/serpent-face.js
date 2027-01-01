@@ -41,6 +41,12 @@ export const STATES={
  strike:{jaw:1,lid:.10,under:.12,brow:.35,pupil:0,gape:1,lip:1,spread:.62,nostril:.8,muscle:0,throat:.12,fork:.4,rise:0, taste:0,quick:1,blink:0,slow:.2,air:0,pant:1},
  pain:{jaw:.80,fang:.3,lid:1,under:1,brow:.25,squeeze:1,pupil:.10,gape:.12,lip:.85,spread:.10,skew:1,nostril:.9,muscle:.55,throat:.10,fork:.2,rise:.1, taste:0,quick:1,blink:0,slow:.2,air:.5,pant:1.6},
  dying:{jaw:.46,lid:.52,under:.10,brow:0,pupil:1,lip:.10,spread:.16,skew:.55,nostril:-.35,muscle:0,throat:.30,tongue:.95,fork:.15,rise:-.6,slack:1, taste:0,quick:.3,blink:0,slow:2.4,air:.35,pant:.13}};
+/* THE TWO ARE NOT ONE ANIMAL. What each does otherwise than it stands above. The pale one shuts its mouth and stares: lids wide, a thread of a pupil, nothing moves; it grows broad before it opens, and when it opens it opens all the way. The burnt one never quite shuts its mouth, its lip jerks up off the teeth, it pants, and with every breath there is a glow behind the teeth */
+export const OWN=[
+ {watching:{jaw:0,lid:-.16,under:-.05,brow:.12,pupil:.17,nostril:-.30,muscle:.30},hunting:{jaw:.14,lid:-.10,brow:.85,pupil:.02,lip:.25,spread:1,nostril:.1,fang:.15},threat:{jaw:.97,lip:.75,gape:.30,throat:.55,muscle:.1},pain:{squeeze:.75,jaw:.62,skew:.4}},
+ {watching:{jaw:.20,lid:.06,brow:.22,lip:.26,nostril:.35,skew:.10},hunting:{jaw:.52,brow:.5,lip:.95,fang:.6,spread:.55,muscle:1,nostril:.9},threat:{jaw:.80,lip:1,skew:.18},pain:{jaw:.95}}];
+/* and what never rests in the face of the burnt one. t: seconds of its own. Three swings that have nothing to do with each other: now and then they meet, and the lip jumps */
+export const jerks=t=>Math.max(0,Math.sin(t*2.3)+Math.sin(t*3.71+1)+Math.sin(t*5.9+2)-1.55)/1.45;
 /* how fast each number follows, a second: a lid flies, a brow is heavy, life goes slowly */
 const PACE={lid:15,under:15,brow:6,squeeze:16,pupil:7,gape:26,lip:13,fang:9,spread:7.5,skew:9,nostril:10,muscle:8,throat:4.2,tongue:14,side:7,rise:7,fork:9,slack:1.1,jaw:13},cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
 /* where he is, for a tongue that tastes toward him: h {pos, dir} of js/serpent.js, he {x, y, z} -> {side, rise} */
