@@ -1,6 +1,7 @@
 {
  "about": "The First Green, stretch by stretch: what stands where. BUILD.md says it in words, assets.md what has to be made. Positions are [x, z] in metres of world.json ([0,0] the town, +x east, +z south). Every position was chosen by hand. `y`, `length_m` and `minutes` are worked out: node design/world/first-green/check.mjs --write",
  "speeds": {"run":4.6,"unit":"metres per second; minutes are reckoned at this speed, without a fight"},
+ "road_m": 1895,
  "views": {
   "note": "The mainland has one view: isometric, as in the town and the fights (VIEW in js/camera.js), turned so that up the screen is south-west; at the Drowned Steps south-east. yaw as in js/wild/eye.js. On level ground it shows 11.6 m ahead, 5.4 m behind, about 10 m to each side. `lookout` is the one exception, proposed, only while he stands still at a place that names it; its upper edge stays 1 degree under the horizon, so there is never sky.",
   "yaw": 135,
@@ -51,7 +52,8 @@
   "landmarks": "size = length along its front, height, depth; above = how it reads from the eye; on: water, edge or deck = not on dry walkable ground, on purpose; bare: flat on the ground; gate: the way leads through it",
   "creatures": "kind = see creatures.md; joins = fights together with that spot; lone = a beast by itself; boss = one of the three great fights; r = how far the pack is spread; zone = world.json gets it there by world-changes.json; later = comes when its body is made, the piece is played without it until then; extra = a spot with no place of its own in world.json",
   "chests": "covered: the thing it hides behind covers him too, for the moment he opens it",
-  "needs": "what the hand-made ground has to give there"
+  "needs": "what the hand-made ground has to give there",
+  "road_m": "how long the Carved Road is in the plan. All its metres count from the Shore Gate: if the plan changes this number, the metres have to be shifted by hand, --write does not do it"
  },
  "stand_radius": {"canopy":9,"hedge":7,"fernbank":6,"cycads":5,"wet":5,"mangroves":7,"reedbed":6,"lowfern":5},
  "groups": {
@@ -101,29 +103,29 @@
    "danger": 1,
    "palette": "home",
    "screen": "the road runs straight up the screen",
-   "ways": [["shore",0,555]],
-   "outline": [[-30,62],[-20,110],[-120,300],[-170,370],[-255,410],[-300,430],[-340,505],[-420,480],[-400,400],[-330,330],[-270,250],[-160,110],[-62,40]],
-   "picture": "A pale stone ribbon across the picture with clear water sliding out from under it, and the shadow of nine arches on the water.",
+   "ways": [["shore",0,515]],
+   "outline": [[-56,80],[-60,112],[-120,300],[-170,370],[-255,410],[-300,430],[-340,505],[-420,480],[-400,400],[-330,330],[-270,250],[-160,110],[-77,64]],
+   "picture": "A pale stone ribbon low over clear green water, the shadow of nine arches on it, and steep grass going up on both sides.",
    "stands": [
-    {"stand":"canopy","at":[-344,422],"y":50.6},
-    {"stand":"canopy","at":[-364,450],"y":65.3},
-    {"stand":"canopy","at":[-323,455],"y":47.1},
-    {"stand":"canopy","at":[-343,483],"y":61.5},
+    {"stand":"canopy","at":[-344,422],"y":58},
+    {"stand":"canopy","at":[-364,450],"y":67.9},
+    {"stand":"canopy","at":[-323,455],"y":52.7},
+    {"stand":"canopy","at":[-343,483],"y":64.4},
     {"stand":"fernbank","at":[-376,473],"y":69.6}
    ],
    "clearings": [],
    "landmarks": [
-    {"id":"bridge","name":"Nine Arches","at":[-226,318],"size":[96,7,6],"asset":"NEW bridge_span","above":"the light deck between two low walls, the water on both sides, and on it the shadow of the arches: that is how he knows it is high","world":"arches","on":"water","y":19.6},
-    {"id":"gap_stone","name":"The first waystone","at":[-371,477],"size":[1,2.4,0.6],"asset":"NEW waystone","faces":"the road","above":"a small upright thing with a shadow twice its length lying over the road","y":68.4}
+    {"id":"bridge","name":"Nine Arches","at":[-226,318],"size":[96,7,6],"asset":"NEW bridge_span","above":"the light deck between two low walls, clear water sliding out from under it, and on the water the shadow of the arches, close by: after the gorge under the town this is a bridge one could jump from","world":"arches","on":"water","y":9.5},
+    {"id":"gap_stone","name":"The first waystone","at":[-371,477],"size":[1,2.4,0.6],"asset":"NEW waystone","faces":"the road","above":"a small upright thing with a shadow twice its length lying over the road","y":68.5}
    ],
    "creatures": [
-    {"id":"hogs","kind":"Barn hogs","count":3,"at":[-286,352],"r":6,"zone":"arches","y":27.1}
+    {"id":"hogs","kind":"Barn hogs","count":3,"at":[-286,352],"r":6,"zone":"arches","y":24}
    ],
    "chests": [
-    {"id":"bridge_foot","at":[-262,322],"hidden":"under the last arch on the far bank; from the deck only its shadow shows","zone":"arches","guard":"hogs","y":21.9}
+    {"id":"bridge_foot","at":[-261,344],"hidden":"at the foot of the last arch, on the upstream side of the far bank; from the deck only its shadow shows","zone":"arches","guard":"hogs","y":15.5}
    ],
-   "length_m": 555,
-   "minutes": 2
+   "length_m": 515,
+   "minutes": 1.9
   },
   {
    "order": 2,
@@ -136,7 +138,7 @@
    "danger": 1,
    "palette": "deepgreen",
    "screen": "the road runs up and to the left; the brook lies on its right, up the screen, where nothing covers it",
-   "ways": [["shore",555,905]],
+   "ways": [["shore",515,865]],
    "outline": [[-340,505],[-420,480],[-445,510],[-470,600],[-458,690],[-400,712],[-408,790],[-400,850],[-290,850],[-300,760],[-330,680],[-335,600]],
    "picture": "Worn slabs striped with the shadows of fern fronds, a low carved wall, and a clear brook beside it with four stepping stones.",
    "stands": [
@@ -194,7 +196,7 @@
    "danger": 2,
    "palette": "glade",
    "screen": "the road runs up and to the left",
-   "ways": [["shore",905,1090]],
+   "ways": [["shore",865,1050]],
    "outline": [[-400,850],[-290,850],[-250,880],[-262,950],[-285,1010],[-380,1010],[-400,950]],
    "picture": "A round bright clearing after all the shade, and two long shadows of seated giants lying across the road.",
    "stands": [
@@ -245,7 +247,7 @@
    "danger": 2,
    "palette": "glade",
    "screen": "the road runs straight up; the Watchers' Walk leaves it up and to the right, over the falling land",
-   "ways": [["shore",1090,1300]],
+   "ways": [["shore",1050,1260]],
    "paths": [
     {"id":"watchers_walk","points":[[-411,1111],[-470,1138],[-520,1146],[-575,1150]],"width":6,"deck":24,"why":"not in world.json yet"}
    ],
@@ -304,7 +306,7 @@
    "danger": 2,
    "palette": "strand",
    "screen": "the road runs up and to the left, the beach lies to its right, and the surf comes in from the upper right corner",
-   "ways": [["shore",1300,1550]],
+   "ways": [["shore",1260,1510]],
    "outline": [[-595,1172],[-400,1180],[-395,1290],[-375,1370],[-405,1410],[-470,1430],[-560,1440],[-610,1300]],
    "picture": "Clean pale sand with the surf drawing its line across the picture, and in the shallows a stone face as large as a boat, looking up at him through the water.",
    "stands": [
@@ -366,7 +368,7 @@
    "danger": 3,
    "palette": "carved",
    "screen": "the road comes in from the right, rounds the court, and leaves straight up",
-   "ways": [["shore",1550,1775]],
+   "ways": [["shore",1510,1735]],
    "outline": [[-375,1370],[-310,1380],[-290,1420],[-290,1500],[-370,1580],[-490,1590],[-500,1500],[-470,1430],[-405,1410]],
    "picture": "A round stone floor with a knot band for its rim, and the roots of one enormous fig running into it like rivers on a map.",
    "stands": [
@@ -418,7 +420,7 @@
    "danger": 3,
    "palette": "camp",
    "screen": "the road runs up and to the left into the camp; the stair lies to the right of it",
-   "ways": [["shore",1775,1935]],
+   "ways": [["shore",1735,1895]],
    "outline": [[-490,1590],[-370,1580],[-350,1650],[-370,1720],[-500,1720],[-570,1690],[-580,1620]],
    "picture": "Three roofs of dry leaves round the fire where chisels were hardened, a giant on a wooden sledge with its ropes still tight, and a black stair going down into pale rock.",
    "stands": [

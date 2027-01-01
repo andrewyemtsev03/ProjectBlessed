@@ -53,7 +53,7 @@ They are masked, grown, all alike, and they strike first at whoever walks toward
 | `world-changes.json` | 58 notes for `world.json`: what must change there |
 | `check.mjs` | `node design/world/first-green/check.mjs`: proves the data against the plan and against the camera. After moving a spot: `--write`, then `picture.mjs` |
 
-**How to read it.** Positions are `[x, z]` of the plan. "Metre 1222" is counted along the Carved Road from the Shore Gate. Right and left are his, walking away from the town. Minutes are running (4.6 m/s), without a fight.
+**How to read it.** Positions are `[x, z]` of the plan. "Metre 1182" is counted along the Carved Road from the Shore Gate, 100 m from the middle of the town. Right and left are his, walking away from the town. Minutes are running (4.6 m/s), without a fight.
 
 ## The camera decides
 
@@ -75,8 +75,8 @@ The game is isometric: the eye hangs 13 m above and behind him, looks down 50 de
 
 ## When he sees the sea
 
-1. **Nowhere on the road.** He hears it from metre 1100 on. The island is not shown, only the sign over it from the town tower.
-2. **The Watchers' Terrace, first time.** At metre 1222 a stone walk leaves the road and runs out level over the falling land, 171 m, on ever taller piers, to a half-moon 24 m above the surf. In the normal view the upper half of the picture is surf and turquoise water. If he stands still at the rim, the eye sinks to the lookout view: the near shore of the island and the lower half of its jungle at the upper edge, 380 m away, and winged shadows crossing the water below it. No sky. What makes them cannot be told from here.
+1. **Nowhere on the road.** He hears it from metre 1060 on. The island is not shown, only the sign over it, from the bridge of the town.
+2. **The Watchers' Terrace, first time.** At metre 1182 a stone walk leaves the road and runs out level over the falling land, 171 m, on ever taller piers, to a half-moon 24 m above the surf. In the normal view the upper half of the picture is surf and turquoise water. If he stands still at the rim, the eye sinks to the lookout view: the near shore of the island and the lower half of its jungle at the upper edge, 380 m away, and winged shadows crossing the water below it. No sky. What makes them cannot be told from here.
 3. **The Strand:** the surf itself, at his feet.
 4. **The lip of the White Falls:** foam forty metres straight down.
 5. **The Raftmakers' Cove** and **the Drowned Steps:** water at his feet.
@@ -85,32 +85,34 @@ The game is isometric: the eye hangs 13 m above and behind him, looks down 50 de
 ## The way, stretch by stretch
 
 ### 1. The Nine Arches
-The Carved Road, metres 0 to 555. 555 m, 2 min. Danger 1. In the home ring; only what the way needs. Its fields belong to the town.
-- **Picture:** A pale stone ribbon across the picture with clear water sliding out from under it, and the shadow of nine arches on the water.
+The Carved Road, metres 0 to 515. 515 m, 1.9 min. Danger 1. In the home ring; only what the way needs. It begins at the Shore Gate, at the end of the town's Shore Arm (`../town.json`).
+- **Picture:** A pale stone ribbon low over clear green water, the shadow of nine arches on it, and steep grass going up on both sides.
 - **On the screen:** the road runs straight up the screen.
 - **Landmarks, and how each reads from above:**
-  - **Nine Arches** `[-226, 318]`, 96 x 7 x 6 m: the light deck between two low walls, the water on both sides, and on it the shadow of the arches: that is how he knows it is high.
+  - **Nine Arches** `[-226, 318]`, 96 x 7 x 6 m: the light deck between two low walls, clear water sliding out from under it, and on the water the shadow of the arches, close by: after the gorge under the town this is a bridge one could jump from.
   - **The first waystone** `[-371, 477]`, 1 x 2.4 x 0.6 m: a small upright thing with a shadow twice its length lying over the road.
-- **Ground:** short grass, open sky. The wall of trees begins at metre 486.
-- **Shape:** the deck lies 4 m over the river. Behind the bridge the road climbs 42 m in 150 (metres 400 to 550): two ramps with a landing at `[-340, 443]`.
-- **Lives there:** 3 Barn hogs at `[-286, 352]`, on open grass.
-- **Chest:** `[-262, 322]`, under the last arch on the far bank; from the deck only its shadow shows.
+- **Where the town ends:** towers, paving and the round place before them (to metre 30) belong to the town. Its floor already has roots and ferns in the joints; the road goes on from there as trodden earth with single slabs. The town's view turns by 3 degrees to ours and comes in from 22 to 17 m, over the first 30 m.
+- **Ground:** short grass, open sky, and a deep green valley: the river comes out of the gorge and lies 40 m below the gate. The wall of trees begins at metre 446 on the far side, above him.
+- **Shape:** the road goes down 27 m between metres 140 and 244 and up 52 m between 340 and 500. Drawn straight, as in the plan, that is up to 45 in 100, far too steep for a road. Lay it in bends up to 25 m to either side of the line: two on the way down, three on the way up, each level at its turn. The four groups of trees from metre 446 on stand for a straight road: set them again beside the last bend. A steep stair cuts straight through the bends for whoever is in a hurry. The bridge stands on the floor of the valley, its deck at 15 m, 6 m over the water, from metre 244 to 340. It is low on purpose: the town was the bridge over the abyss, this is the one beside the water.
+- **First turn on the far side:** a level meadow 20 m across, cut into the slope at 24 m, for the first fight.
+- **Lives there:** 3 Barn hogs at `[-286, 352]`, on that meadow.
+- **Chest:** `[-261, 344]`, at the foot of the last arch, on the upstream side of the far bank; from the deck only its shadow shows.
 
 ### 2. The Fern Cut
-The Carved Road, metres 555 to 905. 350 m, 1.3 min. Danger 1. 
+The Carved Road, metres 515 to 865. 350 m, 1.3 min. Danger 1. 
 - **Picture:** Worn slabs striped with the shadows of fern fronds, a low carved wall, and a clear brook beside it with four stepping stones.
 - **On the screen:** the road runs up and to the left; the brook lies on its right, up the screen, where nothing covers it.
 - **Landmarks, and how each reads from above:**
   - **The brook and its four stepping stones** `[-411, 619]`, 5 x 1 x 190 m: a bright moving band along the road, pebbles seen through it; the stones are four pale squares across it.
   - **The fallen giant** `[-408, 682]`, 13.5 x 3 x 2.9 m: a mossy trunk as long as the picture is high, a bridge for ferns, its root plate like a hand.
   - **The fork stone** `[-385, 729]`, 1 x 2.4 x 0.6 m: it stands exactly where a paler path leaves the slabs.
-- **Ground:** slabs begin one by one at metre 600. On the right a brook, 4 m wide and knee-deep, runs along the road from metre 590 to 785, with a low carved wall between. Ferns on the left never higher than a knee at the edge, tree ferns 10 m off.
+- **Ground:** slabs begin one by one at metre 560. On the right a brook, 4 m wide and knee-deep, runs along the road from metre 550 to 745, with a low carved wall between. Ferns on the left never higher than a knee at the edge, tree ferns 10 m off.
 - **Shape:** the brook is cut by hand and ends in a pool under the fork. Right bank 1.5 m high behind it.
 - **Lives there:** nobody. Green beetles on the wall, birds that stay until he is beside them.
 - **Chest:** `[-409, 696]`, behind the fallen giant; one goes in round its roots, and the trunk covers him while he opens it.
 
 ### 3. The Green Gate
-The Carved Road, metres 905 to 1090. 185 m, 0.7 min. Danger 2. Danger 2 begins here.
+The Carved Road, metres 865 to 1050. 185 m, 0.7 min. Danger 2. Danger 2 begins here.
 - **Picture:** A round bright clearing after all the shade, and two long shadows of seated giants lying across the road.
 - **On the screen:** the road runs up and to the left.
 - **Landmarks, and how each reads from above:**
@@ -122,7 +124,7 @@ The Carved Road, metres 905 to 1090. 185 m, 0.7 min. Danger 2. Danger 2 begins h
 - **Chest:** `[-323, 891]`, behind the headless guardian, between its seat and the ferns.
 
 ### 4. The Turn and the Watchers' Walk
-The Carved Road, metres 1090 to 1300. 210 m, 0.8 min. Danger 2. The Walk adds 171 m each way. It is the moment the section is built for.
+The Carved Road, metres 1050 to 1260. 210 m, 0.8 min. Danger 2. The Walk adds 171 m each way. It is the moment the section is built for.
 - **Picture:** A half-moon of carved stone over nothing: below its edge the crowns of trees, then white surf, then clear turquoise water with reefs in it.
 - **On the screen:** the road runs straight up; the Watchers' Walk leaves it up and to the right, over the falling land.
 - **Landmarks, and how each reads from above:**
@@ -130,12 +132,12 @@ The Carved Road, metres 1090 to 1300. 210 m, 0.8 min. Danger 2. The Walk adds 17
   - **The Watchers' Walk** `[-500, 1143]`, 150 x 24 x 8 m: a straight pale deck with tree crowns below it on both sides, smaller with every step: he sees the height grow.
   - **The Watchers' Terrace** `[-575, 1150]`, 24 x 24 x 14 m: a half-moon of rings, wave, shell, knot, and its straight side is the walk he came by.
   - **Two guardians at the rim** `[-578, 1164]`, 4.5 x 9 x 5 m: heads and shoulders left and right of him, looking where he looks; their shadows point inland.
-- **Ground:** the road falls 30 m between metres 1100 and 1300 through tree ferns. On the Walk bare stone, moss in the joints, no plant.
-- **Shape:** a level place at metre 1222 where the Walk begins. Deck 6 m wide at 24 m, parapets a hand over the knee, so that he cannot fall but sees down. The Walk leads west: where it is high it hides who is under it or up to 28 m south of it, so nothing stands there.
+- **Ground:** the road falls 30 m between metres 1060 and 1260 through tree ferns. On the Walk bare stone, moss in the joints, no plant.
+- **Shape:** a level place at metre 1182 where the Walk begins. Deck 6 m wide at 24 m, parapets a hand over the knee, so that he cannot fall but sees down. The Walk leads west: where it is high it hides who is under it or up to 28 m south of it, so nothing stands there.
 - **Lives there:** at the middle of the Walk, `[-497, 1142]`, 2 Haulers stand like posts, one on each side, and let him pass. He may look at the sea as long as he likes. On his way back their rope lies across the deck. They come with piece 3; until then the Walk is empty.
 
 ### 5. The Strand
-The Carved Road, metres 1300 to 1550. 250 m, 0.9 min. Danger 2. Its south end is harder than the rest. He comes down by the Sunk Stair, or off the road wherever he likes.
+The Carved Road, metres 1260 to 1510. 250 m, 0.9 min. Danger 2. Its south end is harder than the rest. He comes down by the Sunk Stair, or off the road wherever he likes.
 - **Picture:** Clean pale sand with the surf drawing its line across the picture, and in the shallows a stone face as large as a boat, looking up at him through the water.
 - **On the screen:** the road runs up and to the left, the beach lies to its right, and the surf comes in from the upper right corner.
 - **Landmarks, and how each reads from above:**
@@ -148,7 +150,7 @@ The Carved Road, metres 1300 to 1550. 250 m, 0.9 min. Danger 2. Its south end is
 - **Chest:** `[-565, 1297]`, between the Three Teeth, in their shade.
 
 ### 6. The Carved Road
-The Carved Road, metres 1550 to 1775. 225 m, 0.8 min. Danger 3. **The boss of the road stands here.**
+The Carved Road, metres 1510 to 1735. 225 m, 0.8 min. Danger 3. **The boss of the road stands here.**
 - **Picture:** A round stone floor with a knot band for its rim, and the roots of one enormous fig running into it like rivers on a map.
 - **On the screen:** the road comes in from the right, rounds the court, and leaves straight up.
 - **Landmarks, and how each reads from above:**
@@ -166,7 +168,7 @@ The Carved Road, metres 1550 to 1775. 225 m, 0.8 min. Danger 3. **The boss of th
 - **Chest:** `[-393, 1421]`, between two roots of the Splitting Fig, on the far side from the court.
 
 ### 7. The Carvers' Camp and the Dry Stair
-The Carved Road, metres 1775 to 1935. 160 m, 0.6 min. Danger 3. **Refuge.**
+The Carved Road, metres 1735 to 1895. 160 m, 0.6 min. Danger 3. **Refuge.**
 - **Picture:** Three roofs of dry leaves round the fire where chisels were hardened, a giant on a wooden sledge with its ropes still tight, and a black stair going down into pale rock.
 - **On the screen:** the road runs up and to the left into the camp; the stair lies to the right of it.
 - **Landmarks, and how each reads from above:**
@@ -175,7 +177,7 @@ The Carved Road, metres 1775 to 1935. 160 m, 0.6 min. Danger 3. **Refuge.**
   - **The Dry Stair** `[-488, 1668]`, 12 x 7.3 x 6.4 m: a pit cut into pale rock, each step darker than the last: the one black thing in a bright place.
 - **Ground:** swept earth, a ring of flat stones, old trees behind it up the screen.
 - **Shape:** the camp level, 34 m across, at 19.5 m. The stair in a pit of 10 x 16 m, 6 m down to the doorway, its walls carved with a line of hauling figures going down with him. The roofs are not for walking under.
-- **Mouth of the Carvers' Deep,** the fair way to the island. 7.0 min from the town.
+- **Mouth of the Carvers' Deep,** the fair way to the island. 6.9 min from the Shore Gate.
 
 ### 8. The Fern Steps
 The fern track, metres 0 to 614. 614 m, 2.2 min. Danger 2. The green way round: it leaves the Green Gate on the left and comes into the court of the Carved Road. About as long as the road.
@@ -204,7 +206,7 @@ The south track, metres 75 to 420. 345 m, 1.3 min. Danger 4. **A great fight. No
 - **Chest:** `[-284, 1877]`, in the crook of the stone arm, where the chisels lie. It opens only after the fight.
 
 ### 10. The Wet Cliffs and the White Falls
-The north path, metres 0 to 720. 720 m, 2.6 min. Danger 2. The north path, from the fork at metre 803.
+The north path, metres 0 to 720. 720 m, 2.6 min. Danger 2. The north path, from the fork at metre 763.
 - **Picture:** A river that reaches the edge of the land beside his feet and is gone; far below it white water spreads on turquoise, with a piece of rainbow over it.
 - **On the screen:** the path runs up and to the right; the cliff and the sea lie to its left, where the land drops away up the screen.
 - **Landmarks, and how each reads from above:**
