@@ -23,7 +23,7 @@
   sparks {x,y,z, dx,dy,dz, n, v, up, T, k}    dust {x,y,z, n, r, h, v, up, dx,dz, k}
  And of Greta's body as she says in her file: lady.lamps, gaze, window, sun, tears, shards. */
 import * as THREE from 'three';
-import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime,seeThrough} from './fight-fx.js';import {install,forget} from './fight-lady-fx.js';import {createLady,createPillar,RULES,ARENA} from './lady.js';
+import {Foe} from './fight-foe.js';import {stage} from './fight-cast.js';import {FightSound} from './fight-snd.js';import {prime} from './fight-fx.js';import {install,forget} from './fight-lady-fx.js';import {createLady,createPillar,RULES,ARENA} from './lady.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),TAU=Math.PI*2,R=Math.random,pn=()=>R()*2-1,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),EPS=1e-9;
 const W=RULES,SAFE=.42/* a roll hides him that long */,POOL=6;
 
@@ -38,7 +38,7 @@ export const measure=(A,edge,spots)=>{const q=A?.fight,h=A?.hero_entry,g=q?.pill
 export async function cast({ctx,place}){const at=stage.measure=measure(place.anchors,place.edge,place.spots);stage.spots=at.spots;stage.closed=true;/* a vault: no one rolls out of it into the open air (fight.js: leaves) */const l=stage.enemy=await createLady({assets:ctx.assets});stage.stones=[];for(let i=0;i<POOL;i++)stage.stones.push(await createPillar({assets:ctx.assets}));l.pillars=stage.stones;stage.real.enemy=true;stage.size=1;
  // she is six metres tall: how far off the camera stands says BIG (camera.js)
  return l.lamps.map(q=>Object.assign(q,{fight:'foe'}))}
-export const enter=w=>{const l=stage.enemy,{C,home:h}=stage.measure;l.setArena(...C);l.root.position.set(h[0],w.ground(h[0],h[1])??0,h[1]);l.reset();l.enter(w);prime(w,l.root);for(const p of stage.stones){p.enter(w);p.root.userData.soon=p===stage.stones[0];/* world.js: shaders. The others are made of the same */p.root.traverse(m=>m.isMesh&&seeThrough(m.material))}};
+export const enter=w=>{const l=stage.enemy,{C,home:h}=stage.measure;l.setArena(...C);l.root.position.set(h[0],w.ground(h[0],h[1])??0,h[1]);l.reset();l.enter(w);prime(w,l.root);for(const p of stage.stones){p.enter(w);p.root.userData.soon=p===stage.stones[0];/* world.js: shaders. The others are made of the same */}};
 
 export class Mind extends Foe{
  constructor(F){super(F);this.max=W.hp;this.words={over:['The window remembers the sun','Press R to face her again'],dead:['She lowers her head','Every soul comes back']};this.O=stage.measure;this.stones=[];this.at=V();this.body.ground=(x,z)=>this.arena.y(x,z);this.still=F.arena.sol.slice();this.steps=0;
@@ -197,10 +197,10 @@ export class Mind extends Foe{
  shatter(){const f=this.f,F=this.F,p=this.pos,X=this.fx,P=this.body.root.position,dx=p.x-P.x,dz=p.z-P.z,d=Math.hypot(dx,dz);f.phase=this.body.phase;f.count=f.after=0;this.note('phase',{n:f.phase});this.snd.cue('pour',{g:1,far:22});this.punch(1.5);F.stop=Math.max(F.stop,.10);X.ripple({x:f.x,z:f.z,r:1,R:13,v:19,k:2});X.ripple({x:f.x,z:f.z,r:1,R:8,v:9,k:1});this.jolt(dx,dz,16*this.near());f.did=false;if(d<5)this.strike(14,dx,dz,1.6,{as:'flung'});for(const q of this.stones)q.sinkAway();this.wall()}
 
  /* ---- the picture ---- */
- attach(X){install(X);/* her pillars are props he can stand behind, seen from the camera: they open round him like any other (fight-look.js: blocks) */this.blocks=stage.stones.map(()=>({x:0,z:0,y:-90,r:1,h:0}));X.look?.blocks.push(...this.blocks);this.lamp1=this.body.live?.[1]}
+ attach(X){install(X);this.lamp1=this.body.live?.[1]}
  clear(){this.steps=0;if(this.fx?.calls)forget(this.fx)}
  // what is said anew every frame
- show(raw,dt){const f=this.f,b=this.body,X=this.fx,S=this.iced?'':f.state,G=b.gaze,p=this.pos,F=this.F;X.runRings(dt);stage.stones.forEach((q,i)=>Object.assign(this.blocks[i],{x:q.x,z:q.z,r:q.r,y:q.up>0&&!q.go?q.y??f.y:-90,h:q.height*q.up}));this.hud.burn(f.dead?0:S==='stagger'?1-ease((f.st-3.05)/.25):S==='spent'?.45*(1-ease((f.st-2.45)/.25)):0);
+ show(raw,dt){const f=this.f,b=this.body,X=this.fx,S=this.iced?'':f.state,G=b.gaze,p=this.pos,F=this.F;X.runRings(dt);this.hud.burn(f.dead?0:S==='stagger'?1-ease((f.st-3.05)/.25):S==='spent'?.45*(1-ease((f.st-2.45)/.25)):0);
   const at={x:f.x,y:f.y,z:f.z};X.tell(f.dead?null:S==='coil'?{...at,R:(f.long?W.waltz.r:W.turn.r)+.1/* as far as it strikes */,p:cl(f.st/f.T)}:S==='waltz'?{...at,R:W.waltz.r+.1,p:1}:S==='break'&&f.st<1.5?{...at,R:5,p:f.st/1.5}:null);
   X.mark(S==='aim'&&!f.dead?{...at,face:b.beamYaw,/* ram(): it strikes whoever comes so near her way, at its end too */half:W.rush.w+.45,r:0,R:f.far+W.rush.w+.45,p:cl(f.st/f.T)}:null);
   const wn=S==='raise'||S==='glint'?Math.max(G.warn,.04)/* from the first moment */:G.warn;X.gaze(G.strength>.01||wn>.03?{x:G.origin.x,y:G.origin.y,z:G.origin.z,yaw:G.yaw,half:S==='glint'?W.glance.fan-.1+W.glance.half/* all it will sweep */:G.half,near:G.near,bx:f.x,bz:f.z,range:S==='glint'||S==='glance'?W.glance.far:G.range,strength:G.strength,warn:wn,fan:G.fan,detached:G.detached,colour:G.colour,hits:!!f.seen,shades:this.shades()}:null);
@@ -223,7 +223,6 @@ export class Mind extends Foe{
 
  /* ---- eye and light ---- */
  crown(){const h=this.body.headAt;return{x:h.x,z:h.z,top:h.y+1.6,low:h.y-.7,r:.8}}
- bulk(){const f=this.f,b=this.body,H=b.headAt,on=b.free<.02;/* with the head held up she is five metres tall and hides him from further off; let go of, it flies by itself */return{parts:[{x:f.x,y:f.y,z:f.z,r:1.25,h:on?Math.max(3.4,H.y-f.y+.5):3.4,far:8},{x:H.x,y:H.y-.6,z:H.z,r:.7,h:1.2,far:8}],alive:!f.dead||f.st<4,see:1}}
  lamps(){const f=this.f,b=this.body,l=this.lamp1,G=b.gaze;
   // the shadow of a pillar has to be dark as far as it keeps him safe. So the lamp of her look is let down until it is no higher than that
   if(l&&b.b?.eye){const want=G.strength>.02&&!G.detached?cl(G.strength*4):0;this.drop=(this.drop||0)+(want-(this.drop||0))*.3;const e=b.b.eye;e.updateWorldMatrix(true,false);const w=V(0,0,.10).applyMatrix4(e.matrixWorld),y=f.y+this.lampY();if(w.y>y)w.y+=(y-w.y)*this.drop;e.worldToLocal(w);l.at=[w.x,w.y,w.z]}

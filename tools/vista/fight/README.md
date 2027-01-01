@@ -73,7 +73,7 @@ Both buttons at once are the move of what he holds, and the relics work (`skills
 | `fight.js` `seize`, `grip`, `tow` | one who holds or drags him |
 | `fight.js` `begin`, `strike` | the old sword, only for `?standins`; `him.thing()` and `him.struck()`, the one fallen bell |
 | `weapons-fight.js` `begin` | leans toward `F.f` as well while `him.solid()`; a pack answers `solid()` with false and gives its list in `targets()` |
-| `fight-show.js` | one lane on the ground (`mark`), one `band`, one `eye`; one `him.show()`, `him.lamps()` and `him.bulk()` (its `parts` is a list already) |
+| `fight-show.js` | one lane on the ground (`mark`), one `band`, one `eye`; one `him.show()` and `him.lamps()` |
 | `fight-cast.js`, `gpu/fight-fx.js` | `stage.enemy` is one body: `sized`, `w.bends(stage.enemy)`, `w.foe=stage.enemy.root` |
 | `bots.js` | the players look at `F.f` |
 
@@ -95,15 +95,13 @@ Both buttons at once are the move of what he holds, and the relics work (`skills
 
 **No enemy is outlined or lit by the fight**: only his own lamps, the flash of a blow and the lamps of the place fall on him.
 
-An enemy says with `see` in `bulk()` how far he opens as soon as any part of him comes between the eye and the hero.
 
 **Nothing solid lets him through.** `Arena.keep(p,r,was)` in `fight.js` keeps a body out of round things (`sol`) and out of walls and chests with four sides (`box`), and never lets it come further into anything than it was: a hand's breadth (`TIGHT`) between two things that stand close, no more. It holds for walking, rolls, throws and pushes alike; the relic's step asks its own `ground()`. A place only has to list its walls in `solids`. Edges are asked before it (`leaves`), so the bridge stays open. Tests `<bell|wheel|crow|door|hand|lady|pack|serpent>-walls` (some hundred spots along everything that stands there, two rolls, the ember step and a throw at each), `<door|pack|crow>-open` (every gate stays a gate).
 
-**She opens round him.** `bulk()` of an enemy may give a part `far`: how many metres before the hero it still counts (five without it); the Lady with her head held up needs eight. Her glass is laid on after everything else, so `skirt.wgsl` clears it by the same measure as the material does (`uSee.y`), and `lady.wgsl` the glow between him and the eye. Test `lady-gaze-seen` counts him in the finished picture.
 
 **Words.** `--ink` (a dark rim) and `--soot` (a stain without an edge) in `fight-hud.js` make every word readable on noon sand; whatever new words come take `text-shadow:var(--ink)`. Tests `pack-words`, `door-words` (4.5 to 1 at least). The row of names never breaks one: `door-row`. R pressed too early waits until it can be obeyed: `pack-again`.
 
-Hero and enemies: `node test.mjs <bell|wheel|crow|door|hand|lady>-stay -view -seen -bar` (in `faults.mjs`). `<crow|door|hand>-room` asks in his own closed room on the WebGPU page what `-place` and `-kill` ask at the shrine on the old one. For decisions about length and danger: `node numbers.mjs <enemy>` (a careful win at 1, 1.5 and 2 times his health) and `node numbers.mjs edge` (how often each blow throws him off the bridge).
+Hero and enemies: `node test.mjs <bell|wheel|crow|door|hand|lady>-stay -view -bar` (in `faults.mjs`). `<crow|door|hand>-room` asks in his own closed room on the WebGPU page what `-place` and `-kill` ask at the shrine on the old one. For decisions about length and danger: `node numbers.mjs <enemy>` (a careful win at 1, 1.5 and 2 times his health) and `node numbers.mjs edge` (how often each blow throws him off the bridge).
 
 ## The Broken Wheel
 
@@ -170,7 +168,6 @@ Tools here, all headless and muted, all from this folder (`npm i` in `tools/vist
 
 **What a renderer brings.** The file that stands for `js/fight-fx.js` exports `FX` (extends `Show`), `heights(world)` (gives `{N,h}`: how high everything stands seen from above, N x N over `world.bounds`, first row the farthest; read once by `Arena`), `seeThrough`, `prime`, `ready` and `lightOf`. `Show` asks its FX for four things: `draws(f)` once, makes `this.g` (the grains: `puff bit clear step`) and `this.edge` (a `Blade`, or one that extends it: `P`, `A`, `on`); `sway(vx,vz)`, a push to the torch; `burn()` every frame, where `this.flames` (`lx lz low hot`, one for each of `place.fires`) and `this.brand` (`low hot seen`, the torch) go onto what is drawn. What its shaders read stands in `SIGNS`, `SEE` and `SKIN` of `fight-show.js`. Whoever wants to push a flame calls `fx.shove(flame|'torch',vx,vz,p)`; `fx.flames` and `fx.torchAt()` say where they are. No enemy file knows a renderer's cards or uniforms of fire any more.
 
-`-seen` runs on both pages: `await LEFT()` in `bots.js` counts the hero in the picture of whichever renderer is there (`HIS`: how many pixels he has without the enemy).
 
 ## The Two-Headed Serpent
 

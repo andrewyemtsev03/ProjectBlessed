@@ -6,12 +6,10 @@ import * as THREE from 'three';
 import {HEAD,FRAME,LIGHTS} from './glsl.js';import {Pass,frame,lights} from './pipeline.js';import {Show,Blade,SIGNS as U,SEE,NR} from './fight-show.js';
 export * from './fight-show.js';
 const R=Math.random;
-// how far a point of the picture lies inside the hole round the hero (SEE, fight-show.js)
+// how near a point of the picture is to the hero: flames before him are thinner there (SEE, fight-show.js)
 const SEEN=`uniform vec4 uSeeA,uSeeB;uniform float uSeeF;float seen(vec2 u){vec2 k=vec2(uSeeA.z,1.),a=uSeeA.xy*k,d=uSeeB.xy*k-a,p=u*k-a;return 1.-smoothstep(.62,1.35,length(p-d*sat(dot(p,d)/max(dot(d,d),1e-6)))/uSeeB.z);}\n`;
-// WebGL only: puts the hole into a finished surface shader of material.js, grain by grain, which the temporal pass turns into a soft edge
-export const seeThrough=(m,k=SEE.props)=>{if(!m?.fragmentShader||m.userData.see)return;m.userData.see=true;m.fragmentShader=m.fragmentShader.replace('void main(){',()=>SEEN+'uniform float uSeeK;void main(){if(uSeeK>0.&&1./gl_FragCoord.w<uSeeA.w-.25&&seen(gl_FragCoord.xy/uRes)*uSeeK>fract(52.9829189*fract(dot(floor(gl_FragCoord.xy)+5.588238*mod(uFrame,64.),vec2(.06711056,.00583715))))*.98+.01)discard;');const{uSeeA,uSeeB}=SEE;Object.assign(m.uniforms,{uSeeA,uSeeB,uSeeK:k});m.needsUpdate=true};
-// WebGL only, once, before anything is drawn (enter, fight-foe.js): an enemy's surfaces get the cold edge and the hole
-export const prime=(w,root)=>root.traverse(m=>m.isMesh&&seeThrough(m.material,SEE.foe));
+// only the WebGPU version has something to tell an enemy's surfaces (gpu/fight-fx.js)
+export const prime=()=>{};
 // and the big flame thins out where the hero stands behind it (fight-cast.js)
 export const ready=w=>{
  for(const m of w.flame.children)if(m.material?.uniforms?.uCore&&(w.cards||[]).some(([u])=>u===m.material.uniforms)){m.material.fragmentShader=m.material.fragmentShader.replace('uniform vec3 uLean;',()=>'uniform vec3 uLean;'+SEEN).replace('o=vec4(e*uPow,al*.8);','float hole=1.-.88*uSeeF*seen(gl_FragCoord.xy/uFull);o=vec4(e*uPow,al*.8)*hole;');Object.assign(m.material.uniforms,{uSeeA:SEE.uSeeA,uSeeB:SEE.uSeeB,uSeeF:SEE.uSeeF});m.material.needsUpdate=true}};
