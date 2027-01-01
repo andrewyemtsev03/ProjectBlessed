@@ -54,6 +54,8 @@ export class Crypt{
  before(e,dt){this.pool.waves(e,dt)}
  water(e,t,room,tD,prev){return this.pool.draw(e,t,room,tD,prev)}
  // beside the Lady all light is hers, red on his red cloak: the cold of the broken window catches his edges then, and so he is told from her glass. her: {x,z,k how strongly her window burns}, said by foes/lady-gl.js
+ // and how near he is to it, 0..1: so much more of his own light he gets (hero-rim.js, KEYS)
+ get hot(){const s=this.w.subject,H=this.w.herLight;if(!s||!H)return 0;const k=Math.max(0,Math.min(1,(10-Math.hypot(s.p.x-H.x,s.p.z-H.z))/5));return Math.min(1,H.k)*k*k*(3-2*k)}
  get figures(){const s=this.w.subject,H=this.w.herLight;if(!s||!H||H.k<.01)return null;const d=Math.hypot(s.p.x-H.x,s.p.z-H.z),k=EDGE*Math.min(1,H.k)*Math.max(0,Math.min(1,(9-d)/5)),D=frame.uMoonDir.value;return k>.01?[{p:s.p,r:1.1,h:1.95,to:[D.x,D.y+.25,D.z],c:[k*.72,k*.88,k*1.1],hero:true}]:null}
  get res(){return this.wax.res}
  tiles(e,t,w,h){this.wax.tiles(e,t.hz,w,h)}
