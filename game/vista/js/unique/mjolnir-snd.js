@@ -1,6 +1,6 @@
 // What Mjolnir's iron head says on whoever it meets, thrown or swung: a broad blunt weight, each material another. Files snd/mjolnir/mjolnir-<what>N.wav, cut from recordings by tools/vista/sound/real/real.py.
 //   flesh, hide, horn   as for the blades (../blade-snd.js: into asks for them by this name)      wood, straw, glass, bone   the oak door, the crow, glass, the frozen dead (../weapons-fight.js: MET)      The bell keeps its own bronze, and the bare iron (hit) is heard with it
 // M.rang: this blow was heard on what it met, so the bare iron is not said as well. What the lightning does by itself (the leap to the next, the wave of the slam) is no iron: lands() gives it another name for that moment
-import {MET} from '../weapons-fight.js';import {held} from '../unheard.js';
-const TAKES={flesh:5,hide:held('mjolnir-hide')?0:5,horn:5,wood:2,straw:5,glass:4,bone:5};
+import {MET} from '../weapons-fight.js';
+const TAKES={flesh:5,hide:5,horn:5,wood:2,straw:5,glass:4,bone:5};
 export function irons(A,M){const S=A.F.snd,mine=new Set();for(const k in TAKES){if(!TAKES[k])continue;const n=(k==='flesh'||k==='hide'||k==='horn'?'mjolnir-':'mjolnir')+k;mine.add(n);A.bring(n,TAKES[k],'mjolnir/mjolnir-'+k,'wav',0)}const play=S.play.bind(S);S.play=(n,o)=>{/* or what he says himself, which weapons-fight.js turns into one of these */if(mine.has(n)||A.meets==='mjolnir'&&mine.has('mjolnir'+MET[n]))M.rang=true;return play(n,o)}}
