@@ -24,6 +24,7 @@ export const VIEWS={
  /* the same arena at peace, and a pack that runs across all of it: steep enough to read the strips on the ground, far enough back to see who stands at the end of them */
  hogs:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:14.6,fov:43,max:28}},
  ropemen:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:41,dist:16.5,fov:43,max:30}},
+ apes:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:41,dist:16,fov:43,max:30}},
  watch:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:42,dist:17,fov:43,max:31}},
  haulers:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:15.5,fov:43,max:29}},
  /* a block that goes round him at seven metres, and lanes of eleven: far enough back to see the whole ring */
