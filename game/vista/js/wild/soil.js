@@ -4,7 +4,7 @@
    HUMPS: uneven ground by hand: low banks and hollows of some metres, humps:[{line:[[metres along, beside],...] or one point (['at',x,z]: metres of the plan), r how wide to its foot, h how high (minus: a hollow)}]
    SHORE: a beach shaped by hand along a line of the sea, where the plan's ground only runs evenly down into it: nearly flat sand, then shallows he can wade, then the plan's own sea floor again. STAIR: the ground under the model `stair`, so that he walks up it, with a bank of earth behind (both in js/wild/dress/*.js: shore, stairs). After a change of a shore's line: node tools/vista/world/coast.mjs, the waves follow it
    A place set in (gpu/wild/patch.js) is {id, box:[x0,z0,x1,z1], cell, n:[nx,nz], H}: a net of heights of its own, finer than the land's. Its box lies on the land's net (2.5 m), and along its rim its heights are those of the land: so the two meet without a step or a gap */
-import {Ground,LAY} from '../grey/ground.js';import {STRETCHES,Stretch} from './dress/plan.js';
+import {Ground,LAY} from '../grey/ground.js';import {STRETCHES,Stretch} from './dress/plan.js';import {brim,edge,SKIN} from './rim.js';
 /* BROOK: water cut by hand that the plan does not have: a river among its rivers, before anybody asks for them. line: [metres along the road, beside its middle, how high the water stands] */
 const brooks=J=>{for(const d of STRETCHES)for(const b of d.brooks||[]){if(J.rivers.some(r=>r.name===b.name))continue;const S=new Stretch(d,J),P=[];for(let i=1;i<b.line.length;i++){const p=b.line[i-1],q=b.line[i],n=Math.max(1,Math.round(Math.abs(q[0]-p[0])/4));for(let k=i>1?1:0;k<=n;k++){const t=k/n,v=p.map((a,e)=>a+(q[e]-a)*t),[x,z]=S.at(v[0],v[1]);P.push([x,z,v[2]])}}J.rivers.push({name:b.name,kind:'river',w:b.w,line:P})}};
 export class Soil extends Ground{
@@ -39,7 +39,9 @@ export class Soil extends Ground{
  set(x,z){for(const s of this.sets){const b=s.box;if(x>b[0]&&z>b[1]&&x<b[2]&&z<b[3])return s}return null}
  // the height of its own triangles, each field cut the same way as the land's
  on(s,x,z){const u=(x-s.box[0])/s.cell,v=(z-s.box[1])/s.cell,i=Math.min(s.n[0]-2,Math.floor(u)),j=Math.min(s.n[1]-2,Math.floor(v)),f=u-i,g=v-j,o=j*s.n[0]+i,H=s.H,b=H[o+1],c=H[o+s.n[0]];if(f+g<=1){const a=H[o];return a+(b-a)*f+(c-a)*g}const d=H[o+s.n[0]+1];return d+(c-d)*(1-f)+(b-d)*(1-g)}
- height(x,z){const s=this.sets.length&&this.set(x,z);return s?this.on(s,x,z):this.walks?.length?this.raise(x,z,this.shaped(x,z)):this.shaped(x,z)}
+ height(x,z){const s=this.sets.length&&this.set(x,z);return s?this.on(s,x,z):/* round the town its own rim: rim.js */brim(x,z,this.walks?.length?this.raise(x,z,this.shaped(x,z)):this.shaped(x,z))}
+ /* the river under the town is the town's own */
+ water(x,z){return x*x+z*z<14400&&edge(x,z)<SKIN?null:super.water(x,z)}
  ground(x,z){const s=this.sets.length&&this.set(x,z);return s?this.on(s,x,z):super.ground(x,z)}
  /* the country's own ground there, whatever is set in */
  lay(x,z){return this.shaped(x,z)}

@@ -20,7 +20,7 @@ Left out on purpose: the Drowned watchmen belong to Rainward, and the Glass wing
 ## Three rules that are only for down here
 
 1. **The Watch stops at the hand.** Their vow is that nobody walks toward the island, so they stand in the Deep with their backs to him, looking down the road: they wait for whatever might come up. Whoever passes them going down is struck. None of them has ever gone past the thumb, and none follows him there. Driven to the thumb tip they stand still and turn back.
-2. **In the Breath everything lives by the wave.** When the wind stops, every animal stops what it is doing for a second and then goes for the nearest rib, like him. Nobody attacks in the last 2 s before the front. The wave hits them as it hits him: whoever is caught on the bed is carried off and loses half its health.
+2. **In the Breath everything lives by the wave.** When the wind stops, every animal stops what it is doing for a second and then goes for the nearest rib, like him. Nobody attacks in the last 2 s before the front. The wave hits them as it hits him: whoever is caught on the bed is carried off, up the pipe, and loses half its health.
 3. **Nobody is thrown down a hole.** Kerbs hold in the Deep and on the hand. In the Breath a fall ends in water, which costs 8 and sets him on the nearest rim. What kills down here are blows and the wave, never the edge.
 
 ## The Watch, below
@@ -31,7 +31,7 @@ As in the green region. Two pairs on the Haul Road, on a floor 22 m across. The 
 
 ### Rope men
 
-As in the green region. In the **Empty Giant** three stand on the chest and two on the rim above it; the two come down when the first has fallen. In the **Counterweight** the floor sinks for 30 s: two swing over after 4 s, two after 12 s, one after 20 s, each from a ledge up the screen where he sees them let go. Their hook pulls him toward them, never over the kerb. Health 30 (the owner's number).
+As in the green region. In the **Empty Giant** three stand on the chest and two on the rim above it; the two come down when the first has fallen. In the **Counterweight** the floor sinks for 30 s: the first after 3 s, then one every 3.4 s, so the last at 16.6 s, when the floor slows down and the shadow begins; each from a ledge up the screen where he sees them let go. Their hook pulls him toward them, never over the kerb. Health 30 (the owner's number).
 
 ### Shell divers
 

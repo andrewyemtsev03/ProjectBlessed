@@ -25,6 +25,8 @@ export const FOES={
  // sling and hook (roam-ropeman.js), and both kinds together as they stand on the Carved Road
  ropemen:{name:'The Rope Men',title:'The Rope Men',file:'./roam.js',gpu:'./place-sundial.js',marks:[]},
  watch:{name:'The Watch',title:'The Watch',file:'./roam.js',gpu:'./place-sundial.js',marks:[]},
+ // three lean apes and two trunks (roam-ape.js): one drops out of a tree, one throws, the others come in two at a time
+ apes:{name:'The Bough Apes',title:'The Bough Apes',file:'./roam.js',gpu:'./place-sundial-apes.js',marks:[]},
  // the first great fight of the mainland: a silver ape with a mason's block on a rope (roam-quarryking.js), on a court of slabs between two guardians
  quarryking:{name:'The Quarry King',title:'The Quarry King',file:'./roam.js',gpu:'./place-sundial-king.js',marks:[.65,.3]},
  // no enemy: a place to walk about in (place-shore.js), on the WebGPU page alone. ?place=shore leads there as well (gpu-fight.html)
@@ -33,7 +35,7 @@ export const FOES={
  town:{name:'The Town',title:'The Town',file:'./fight-shore.js',gpu:'./place-town.js',marks:[],aside:true},
  // she is fought in the Sunken Crypt Choir. gpu-fight.html puts place-choir.js in the place of fight-choir.js (its import map); the old renderer cannot draw the crypt, so she is not offered there (below)
  lady:{name:'Our Lady of the Fallen Window',title:'Our Lady of the Fallen Window',file:'./fight-lady.js',place:'./fight-choir.js',marks:[1/3,2/3]}};
-/* only the WebGPU page can draw her */if(typeof location!=='undefined'&&!/gpu/.test(location.pathname)){delete FOES.serpent;delete FOES.dead;delete FOES.scorpion;delete FOES.hogs;delete FOES.barnhogs;delete FOES.haulers;delete FOES.ropemen;delete FOES.watch;delete FOES.quarryking;delete FOES.shore;delete FOES.town}
+/* only the WebGPU page can draw her */if(typeof location!=='undefined'&&!/gpu/.test(location.pathname)){delete FOES.serpent;delete FOES.dead;delete FOES.scorpion;delete FOES.hogs;delete FOES.barnhogs;delete FOES.haulers;delete FOES.ropemen;delete FOES.apes;delete FOES.watch;delete FOES.quarryking;delete FOES.shore;delete FOES.town}
 // a page without her crypt has only a bare floor to practise on: no link and no address leads to her there. The test tools ask for it by name (tools/vista/fight/lib.mjs)
 if(!import.meta.resolve('./fight-choir.js').endsWith('/place-choir.js')&&window.__fight!=='lady')delete FOES.lady;
 /* the shrine he left, kept on the WebGPU page beside his gallery; every other page has him there anyway */if(typeof location!=='undefined'&&/gpu-fight/.test(location.pathname))FOES.bellshrine={...FOES.bellwraith,name:'Bellwraith (shrine)',gpu:undefined};
