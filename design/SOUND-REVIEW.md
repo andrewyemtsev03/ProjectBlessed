@@ -132,7 +132,7 @@ No sand is added behind the steps any more: what moves is in the recordings. Sno
 | deep snow sprint | REDO: clearly accelerated walking; b4 a hard knock. Wanted for both: someone really running and sprinting through loose powder over a packed base, breaking through, sinking, dragging snow forward. The level is right |
 | sand | REDO, all three, the second time. Walk: loose bright scatter like gravel or crumpled paper, b9 a hollow gulp. Run: wet, sticky slap and suction (a0 a2 a3 a4 a6). Sprint: fast little slaps, no stronger push; from run to sprint he changes his shoes. Wanted: boots in loose DRY sand at all three speeds, from one source if possible, a soft landing, grains moving long and unevenly behind the sole. Search wider first; if there is no true run or sprint, say so and do not shorten walks |
 
-Since the sideways and backward runs (js/hero-strafe.js) both boots can report a landing 0 to 40 ms apart; js/ear.js lets only one through within 110 ms.
+The doubled landings of the sideways and backward runs are mended at their source (b496681: one landing per boot and stride, 250 to 330 ms apart at a run). js/ear.js still lets only one through within 60 ms, as a safety net.
 
 **The third cut** (agent 173, 2027-01-01, all held back, nobody has listened yet; clips `steps-<ground>-<gait>-{old,new,takes}` and `small-<number>-<name>-{old,new}`):
 
