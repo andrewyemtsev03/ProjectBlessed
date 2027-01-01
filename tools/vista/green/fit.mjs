@@ -24,6 +24,8 @@ const DOOR=(x,y,z)=>{const w=.1235+.064*x,h=-.008+.10*x,a=Math.abs(z),X=Math.sig
 // the paving: 4 m square. Its tipped slabs lie deep in the sculpt: what is under the joints is pressed together, only the outer edge goes down into the earth. Single slabs out of it: their outline in the joints, seen from above, in thousandths of the sculpt (right, down)
 const PAVE=(x,y,z,deep)=>{const s=deep??(Math.max(Math.abs(y),Math.abs(z))>.462?4:.15);return[z*4.08,.07+(x>.05?(x-.05)*3.2:x>.03?(x-.05)*1.25:-.025+(x-.03)*s),-y*4.08]},SINGLE={paving_slab_a:[[305,420],[372,350],[420,390],[600,440],[705,500],[705,625],[550,672],[420,655],[345,530]],paving_slab_b:[[622,290],[700,262],[840,275],[948,350],[968,570],[905,575],[800,530],[725,525],[640,440]],paving_slab_c:[[355,800],[425,680],[480,658],[545,688],[600,770],[635,850],[640,945],[500,968],[395,905]],paving_slab_d:[[200,40],[250,8],[345,30],[355,150],[290,170],[235,110]]};
 const inside=(q,x,y)=>{let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const [a,b]=q[i],[d,e]=q[j];if(b>y!==e>y&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c},middle=q=>[0,1].map(k=>(Math.min(...q.map(p=>p[k]))+Math.max(...q.map(p=>p[k])))/2);
+// which of the four stones a point of their sculpt belongs to
+const STONE={a:(x,z)=>x<-.17&&z<.1&&(z>-.148||x<-.19&&z>-.23),b:(x,z)=>z<-.14&&x<.2&&!(x<-.19&&z>-.23),c:(x,z)=>z>.16&&x<.25,d:(x,z)=>x>.25&&z>-.15&&z<.27};
 const WOOD={size:2048,tint:[1,1,1]};
 export const PIECES={
  'road_wall':{...EDGE,to:quad({at:[[.236,-.448],[.135,.485],[-.236,.438],[-.133,-.487]],L,W,low:-.174,top:[.166,.174],H})},
@@ -71,6 +73,18 @@ export const PIECES={
  // --- the temple road. Laid on its back, the tops of its slabs about at nought
  paving_moss:{raw:'paving',want:15000,err:.0026,size:3072,tint:[.92,.93,.96],drop:(x,y,z)=>x<(Math.max(Math.abs(y),Math.abs(z))>.462?-.02:-.088),to:(x,y,z)=>PAVE(x,y,z)},
  ...Object.fromEntries(Object.entries(SINGLE).map(([k,q])=>[k,{raw:'paving',want:2600,err:.004,size:2048,tint:[.92,.93,.96],drop:(x,y,z)=>x<-.02||!inside(q,z*1000+490,490-y*1000),to:(x,y,z)=>{const p=PAVE(x,y,z,4),m=middle(q);return[p[0]-(m[0]-490)/1000*4.08,p[1],p[2]-(m[1]-490)/1000*4.08]}}])),
+ // --- the camp and the shore. Nothing but work. camp_kit is three sculpts in one file, set side by side (camp.mjs joins them)
+ 'camp-fire':{want:14000,err:.008,size:2048,tint:[1,1,1],raw:'camp_fire',to:(x,y,z)=>[-1.42-z*1.78,-.03+(y+.092)*2.1,-.1+x*1.78]},
+ 'camp-tools':{want:10000,err:.0024,size:2048,tint:[1,1,1],raw:'camp_tools',to:(x,y,z)=>{const a=.10,X=-z*2.45,Z=x*2.45;return[.95+X*Math.cos(a)+Z*Math.sin(a),(y+.039)*2.45-.015,.82-X*Math.sin(a)+Z*Math.cos(a)]}},
+ 'camp-baskets':{want:16000,err:.012,flags:['Prune'],size:2048,tint:[1,1,1],raw:'camp_baskets',to:(x,y,z)=>[.92-z*1.75,(y+.177)*1.75-.02,-.86+x*1.75]},
+ // ridge along x, one long side to +z
+ leaf_roof:{want:56000,err:.007,flags:['Prune'],size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*5.1,(y+.291)*5.56-.04,x*4.97]},
+ // along x. Its rollers lie across, on the ground
+ raft:{...WOOD,want:26000,err:.0024,size:3072,to:(x,y,z)=>[x*9.18,(y+.165)*7.6-.08,z*7.05]},
+ // along x, its broken end at +x; sunk a little, for the sand has it
+ raft_hull:{...WOOD,want:20000,err:.0024,size:3072,to:(x,y,z)=>[x*8.16,(y+.077)*13.2-.14,z*11.0]},
+ // the brook's four stones out of one sculpt: the water stands at nought, the top, laid level, is .22 over it. [lowest and highest x, z of the stone | its top as it lies askew: along x, along z, height | how much broader]
+ ...Object.fromEntries(Object.entries({a:[-.446,-.186,-.226,.062,.0947,.1199,.0895,1],b:[-.194,.14,-.49,-.148,.1897,.1209,.1126,1],c:[-.062,.222,.169,.49,.1255,.0631,.0893,1],d:[.272,.446,-.137,.25,.078,.0529,.0826,1.4]}).map(([k,[x0,x1,z0,z1,u,v,h,b]])=>{const X=(x0+x1)/2,Z=(z0+z1)/2,e=.02;return['step_stone'+(k==='a'?'':'_'+k),{raw:'stepping_stones',want:2400,err:.004,size:1024,tint:[1,1,1],drop:(x,y,z)=>!STONE[k](x,z),to:(x,y,z)=>[-(z-Z)*4,.22+(y-h-u*(x-X)-v*(z-Z))*4,(x-X)*4*b]}]})),
  // not a model of its own: the stem plants.mjs takes apart. 2.9 m high
  'fern-trunk':{want:7000,err:.03,flags:['Prune'],size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*2.956,(y+.491)*2.956,x*2.956]}};
 PIECES['rim-wave']=round('road_wall_wave',[0,2,3,7,8,11,12,14]);PIECES['rim-broken']=round('road_wall_broken',[1,5,10]);PIECES['rim-wave'].raw='road_wall_wave';PIECES['rim-broken'].raw='road_wall_broken';
