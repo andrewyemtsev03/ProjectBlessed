@@ -1,7 +1,9 @@
 // How the hero moves with a twin blade (js/unique/twinblade.js), set by hand in the numbers of ../../hero/grabbed.mjs on the skeleton of assets/hero/hero.glb, which is only read. Writes assets/twinblade/moves.json. The way it is worked out is that of ../harvester/clips.mjs.
 //   node tools/vista/weapons/twinblade/clips.mjs [--list]
 // The haft lies across him from fist to fist, a blade beyond either: A past the right fist, B past the left. What points forward with one end points backward with the other, so it always goes by beside him, before the side his chest is turned to.
-// twin_1 the near blade (A) flat round from behind his right to before his left. twin_2 the haft goes over: B comes down from above, on his right. twin_3 the mill: once round upright, A down on his left, B down on his right behind it. twin_end out of the spin: up over his head and A into the ground.
+// Two weapons, which share the three clips of the spin and nothing else.
+// RUINWHEEL (crescents: they hook, the hollow edge goes first). twin_reap blade A flat round from behind his right to before his left. twin_low back again with it from his left to his right, at their shins. twin_mill the haft turned over once beside him, upright: A down on his left, B down on his right behind it. twin_haul out of the spin: up, blade A into the ground before him, and torn back toward himself.
+// VESPER HALO (two straight swords: they go the way they point). twin_thrust blade A forward along a line. twin_back the same line backward with blade B, without turning round. twin_cleave B from behind him over the top and straight down before him. twin_lance out of the spin: a long run behind the point of A.
 // THE SPIN is three clips, and in none of them does he turn: that is the game's (twinblade.js turns him and sets his boots). twin_wind he coils and throws himself round, twin_spin how he hangs against the weight (one turn of his is one round of the clip), twin_out it drags him on and he catches himself.
 // Azimuth grows to his left. roll 0: the blades lie flat and A's outer edge leads to the left, B's too. -90: they lead as the haft goes over (height falling)
 import fs from 'node:fs';import * as THREE from 'three';import {fileURLToPath as F} from 'node:url';import {grabbed} from '../../hero/grabbed.mjs';import {holder} from '../../hero/hold.mjs';import {THORN} from '../../hero/twohand.mjs';import {points} from './shape.mjs';
@@ -19,32 +21,32 @@ const HOME={...THORN.thorn_1.keys[0][1],y:.90,x:-.01,z:-.01,r:[4,-12,0],s:[5,-8,
 const SPIN={y:.80,x:0,z:-.09,r:[-9,10,0],s:[17,-12,0],h:[-4,30,0],...K(-2,-9,0,1.03,.36),LF:f(.20,.06),RF:f(-.20,-.04),lw:0,rw:0,lp:0,rp:0};
 const spun=(o,d,dev,el,y,z,x)=>({...SPIN,...o,...K(d,dev,el,y,z,x)});
 export const MOVES={
- twin_1:{button:'l',step:1,len:1.25,hit:.39,cut:.47,flow:.55,again:.62,lunge:[.10,.44,1.1],surge:[.27,.42],power:.8,l:[[0,.28],[.40,.88],[1.10,1.25]],r:[[0,.44],[.62,.96],[1.15,1.25]],keys:[[0,HOME],
-  [.13,{y:.80,x:-.03,z:-.08,r:[6,-34,0],s:[8,-26,3],h:[-8,52,0],...K(-60,-18,16,1.14,.31)}],
-  [.25,{y:.74,x:-.06,z:-.13,r:[8,-48,-3],s:[10,-36,6],h:[-8,72,0],...K(-84,-34,20,1.16,.31),LF:f(.22,.24)}],
-  [.31,{y:.72,x:-.04,z:-.05,r:[12,-18,0],s:[15,-46,4],h:[-14,56,0],...K(-62,-34,10,1.08,.33),LF:f(.22,.48,.26),lp:-12}],
-  [.35,{y:.69,x:0,z:.05,r:[15,18,0],s:[18,-20,0],h:[-22,4,0],...K(0,-6,-2,.98,.37),LF:f(.23,.62,.17),lp:-6}],
-  [.39,{y:.67,x:.03,z:.10,r:[16,46,2],s:[18,8,-2],h:[-22,-36,0],...K(55,24,-9,.94,.36),LF:f(.23,.66),lp:0,lw:24,rp:30,RF:f(-.22,-.30,.18)}],
-  [.43,{y:.67,x:.05,z:.11,r:[13,62,3],s:[14,26,-4],h:[-16,-60,0],...K(90,36,-7,.97,.35),rw:20}],
-  [.48,{y:.68,x:.06,z:.11,r:[10,68,4],s:[11,37,-6],h:[-12,-74,0],...K(105,42,0,1.03,.34),lw:34}],
-  [.62,{y:.70,x:.07,z:.10,r:[8,70,4],s:[9,40,-7],h:[-9,-80,0],...K(110,44,5,1.08,.33),RF:f(-.22,-.12),rp:0,rw:24}],
-  [.84,{y:.76,x:.04,z:.05,r:[8,44,2],s:[10,20,-3],h:[-11,-44,0],...K(64,26,-10,1.02,.33),rw:0}],
-  [1.06,{y:.86,x:0,z:.01,r:[6,8,0],s:[7,4,0],h:[-10,0,0],...K(12,20,-24,1.01,.31),LF:f(.20,.34,.17),RF:f(-.21,-.15,.15),rw:-20,lw:12}],[1.25,HOME]]},
- twin_2:{button:'l',step:2,len:1.30,hit:.37,cut:.45,flow:.56,again:.64,lunge:[.06,.40,1.0],surge:[.22,.40],power:.85,l:[[0,.44],[.70,1.02],[1.18,1.30]],r:[[0,.22],[.38,.92],[1.12,1.30]],keys:[
-  [0,{...HOME,y:.70,x:.07,z:.10,r:[8,70,4],s:[9,40,-7],h:[-9,-80,0],...K(110,44,5,1.08,.33,0,0,64),LF:f(.22,.44),RF:f(-.22,-.12),lw:30,rw:20}],
-  [.12,{y:.76,x:.05,z:.06,r:[4,58,3],s:[2,26,-4],h:[-2,-60,0],...K(84,0,-36,1.20,.33,0,-62,54)}],
-  [.22,{y:.84,x:.02,z:.02,r:[-2,30,0],s:[-10,8,0],h:[6,-24,0],...K(38,0,-92,1.34,.38,0,-90,36),RF:f(-.20,.12,.24),rp:-8}],
-  [.30,{y:.80,x:-.02,z:.07,r:[8,-4,0],s:[2,-12,0],h:[-8,12,0],...K(-16,0,-142,1.33,.35,-.06,-90,18),RF:f(-.24,.50,.20),rw:-4}],
-  [.345,{y:.72,x:-.03,z:.12,r:[16,-22,0],s:[16,-20,0],h:[-22,34,0],...K(-42,0,-168,1.18,.35,0,-90,14),RF:f(-.25,.64,.15)}],
-  [.38,{y:.66,x:-.04,z:.14,r:[21,-34,-1],s:[24,-26,0],h:[-28,48,0],...K(-60,0,-192,1.03,.35,0,-90,12),RF:f(-.25,.66),rp:0,lp:32,LF:f(.20,-.06,.19)}],
-  [.44,{y:.63,x:-.04,z:.14,r:[24,-40,-2],s:[28,-28,0],h:[-30,56,0],...K(-68,0,-212,.91,.35,0,-90,11)}],
-  [.56,{y:.63,x:-.04,z:.13,r:[23,-41,-2],s:[27,-29,0],h:[-28,58,0],...K(-70,0,-216,.89,.34,0,-90,11)}],
-  [.66,{y:.64,x:-.04,z:.12,r:[21,-41,-2],s:[25,-29,0],h:[-26,58,0],...K(-70,0,-216,.90,.34,0,-90,12)}],
-  [.88,{y:.74,x:-.03,z:.06,r:[14,-34,0],s:[15,-22,1],h:[-18,48,0],...K(-56,0,-196,1.0,.32,0,-128,54),LF:f(.20,.14,.18),lp:8}],
-  [1.10,{y:.86,x:-.02,z:.0,r:[6,-20,0],s:[7,-12,1],h:[-11,30,0],...K(-32,0,-166,1.03,.31,0,-168,86),LF:f(.19,.20),lp:0,RF:f(-.22,.10,.18),rw:-16}],
-  [1.30,{...HOME,...K(-20,0,-153,1.04,.30,0,-180,90)}]]},
- twin_3:{button:'l',step:3,len:1.80,hit:.38,cut:.80,flow:.98,again:1.08,lunge:[.14,.70,1.7],surge:[.28,.66],power:1,l:[[0,.24],[.42,1.10],[1.55,1.80]],r:[[0,.54],[.70,1.34],[1.66,1.80]],keys:[
-  [0,{...HOME,y:.64,x:-.04,z:.12,r:[21,-41,-2],s:[25,-29,0],h:[-26,58,0],...K(-70,0,-216,.90,.34,0,-90,12),RF:f(-.25,.46),LF:f(.20,-.10),rw:-10}],
+ twin_reap:{button:'l',step:1,len:1.25,hit:.39,cut:.47,flow:.55,again:.62,lunge:[.10,.44,1.1],surge:[.27,.42],power:.8,l:[[0,.28],[.40,.88],[1.10,1.25]],r:[[0,.44],[.62,.96],[1.15,1.25]],keys:[[0,HOME],
+  [.13,{y:.80,x:-.03,z:-.08,r:[6,-34,0],s:[8,-26,3],h:[-8,52,0],...K(-60,-18,16,1.14,.31,0,70)}],
+  [.25,{y:.74,x:-.06,z:-.13,r:[8,-48,-3],s:[10,-36,6],h:[-8,72,0],...K(-84,-34,20,1.16,.31,0,160),LF:f(.22,.24)}],
+  [.31,{y:.72,x:-.04,z:-.05,r:[12,-18,0],s:[15,-46,4],h:[-14,56,0],...K(-62,-34,10,1.08,.33,0,180),LF:f(.22,.48,.26),lp:-12}],
+  [.35,{y:.69,x:0,z:.05,r:[15,18,0],s:[18,-20,0],h:[-22,4,0],...K(0,-6,-2,.98,.37,0,180),LF:f(.23,.62,.17),lp:-6}],
+  [.39,{y:.67,x:.03,z:.10,r:[16,46,2],s:[18,8,-2],h:[-22,-36,0],...K(55,24,-9,.94,.38,0,180),LF:f(.23,.66),lp:0,lw:24,rp:30,RF:f(-.22,-.30,.18)}],
+  [.43,{y:.67,x:.05,z:.11,r:[13,62,3],s:[14,26,-4],h:[-16,-60,0],...K(90,36,-7,.97,.36,0,180),rw:20}],
+  [.48,{y:.68,x:.06,z:.11,r:[10,68,4],s:[11,37,-6],h:[-12,-74,0],...K(105,42,0,1.03,.33,0,180),lw:34}],
+  [.62,{y:.70,x:.07,z:.10,r:[8,70,4],s:[9,40,-7],h:[-9,-80,0],...K(110,44,5,1.08,.31,0,180),RF:f(-.22,-.12),rp:0,rw:24}],
+  [.84,{y:.76,x:.04,z:.05,r:[8,44,2],s:[10,20,-3],h:[-11,-44,0],...K(64,26,-10,1.02,.32,0,120),rw:0}],
+  [1.06,{y:.86,x:0,z:.01,r:[6,8,0],s:[7,4,0],h:[-10,0,0],...K(12,20,-24,1.01,.31,0,20),LF:f(.20,.34,.17),RF:f(-.21,-.15,.15),rw:-20,lw:12}],[1.25,HOME]]},
+ twin_low:{button:'l',step:2,len:1.34,hit:.34,cut:.47,flow:.58,again:.66,lunge:[.08,.42,.9],surge:[.22,.42],power:.85,l:[[0,.44],[.72,1.04],[1.22,1.34]],r:[[0,.18],[.34,.94],[1.14,1.34]],keys:[
+  [0,{...HOME,y:.70,x:.07,z:.10,r:[8,70,4],s:[9,40,-7],h:[-9,-80,0],...K(110,44,5,1.08,.31,0,180),LF:f(.22,.44),RF:f(-.22,-.12),lw:30,rw:20}],
+  [.13,{y:.70,x:.08,z:.05,r:[6,76,5],s:[6,46,-6],h:[-6,-86,0],...K(122,48,6,1.05,.32,0,270)}],
+  [.24,{y:.64,x:.07,z:.05,r:[12,68,5],s:[16,42,-4],h:[-16,-78,0],...K(114,44,-8,.90,.34,0,345),RF:f(-.24,.14,.24),rp:-8}],
+  [.30,{y:.60,x:.05,z:.09,r:[19,48,3],s:[24,32,-2],h:[-26,-56,0],...K(92,30,-19,.78,.37,0,360),RF:f(-.27,.36,.18)}],
+  [.345,{y:.57,x:.03,z:.12,r:[23,26,1],s:[28,18,0],h:[-31,-30,0],...K(62,16,-23,.72,.39,0,360),RF:f(-.28,.46),rp:0,rw:-10}],
+  [.39,{y:.56,x:0,z:.13,r:[24,0,0],s:[28,0,2],h:[-32,8,0],...K(20,2,-23,.71,.38,0,360),LF:f(.21,-.02,.17),lp:26}],
+  [.44,{y:.57,x:-.02,z:.12,r:[22,-18,-1],s:[25,-16,3],h:[-28,36,0],...K(-14,-6,-18,.76,.36,0,360),LF:f(.21,-.06,.19),lp:32}],
+  [.50,{y:.60,x:-.04,z:.11,r:[17,-26,-2],s:[18,-24,4],h:[-22,50,0],...K(-32,-6,-9,.85,.34,0,360)}],
+  [.66,{y:.64,x:-.05,z:.09,r:[14,-28,-2],s:[14,-28,4],h:[-18,56,0],...K(-40,-4,-3,.94,.33,0,360)}],
+  [.88,{y:.74,x:-.03,z:.05,r:[10,-22,-1],s:[11,-18,3],h:[-14,42,0],...K(-34,10,-14,1.0,.32,0,360),LF:f(.20,.14,.18),lp:8}],
+  [1.12,{y:.86,x:-.02,z:0,r:[5,-15,0],s:[6,-10,1],h:[-10,26,0],...K(-25,18,-24,1.03,.31,0,360),LF:f(.19,.20),lp:0,RF:f(-.22,.10,.18),rw:-16}],
+  [1.34,{...HOME,...K(-20,20,-27,1.04,.30,-.0,360)}]]},
+ twin_mill:{button:'l',step:3,len:1.80,hit:.38,cut:.80,flow:.98,again:1.08,lunge:[.14,.70,1.7],surge:[.28,.66],power:1,l:[[0,.24],[.42,1.10],[1.55,1.80]],r:[[0,.54],[.70,1.34],[1.66,1.80]],keys:[
+  [0,{...HOME,y:.64,x:-.05,z:.09,r:[14,-28,-2],s:[14,-28,4],h:[-18,56,0],...K(-40,0,-177,.94,.33,0,-180,46),RF:f(-.28,.34),LF:f(.20,-.10),rw:-10}],
   [.16,{y:.66,x:-.05,z:.02,r:[12,-44,-3],s:[10,-30,2],h:[-12,60,0],...K(-74,0,-226,1.02,.33,0,-90,11)}],
   [.28,{y:.84,x:-.01,z:.02,r:[-2,-16,0],s:[-8,-8,0],h:[2,20,0],...K(-24,0,-284,1.36,.36,0,-90,10),LF:f(.20,.34,.30),lp:-10}],
   [.345,{y:.82,x:.03,z:.08,r:[8,14,0],s:[6,10,0],h:[-10,-10,0],...K(24,0,-328,1.28,.35,0,-90,8),LF:f(.22,.60,.22)}],
@@ -59,6 +61,37 @@ export const MOVES={
   [1.22,{y:.68,x:-.03,z:.08,r:[17,-37,0],s:[19,-24,1],h:[-22,52,0],...K(-61,0,-560,.95,.33,0,-122,48),LF:f(.20,.16,.20),lp:12}],
   [1.50,{y:.84,x:-.02,z:.01,r:[7,-21,0],s:[8,-13,1],h:[-12,32,0],...K(-34,0,-528,1.03,.31,0,-166,84),LF:f(.19,.20),lp:0,RF:f(-.22,.10,.20),rw:-18}],
   [1.80,{...HOME,...K(-20,0,-513,1.04,.30,0,-180,90)}]]},
+ twin_thrust:{button:'l',step:1,len:1.24,hit:.30,cut:.41,flow:.54,again:.60,lunge:[.12,.38,1.7],surge:[.24,.38],power:.8,l:[[0,.14],[.36,.90],[1.12,1.24]],r:[[0,.50],[.64,.96],[1.14,1.24]],keys:[[0,HOME],
+  [.12,{y:.78,x:-.05,z:-.10,r:[6,-44,-2],s:[6,-30,2],h:[-8,70,0],...K(-74,0,-14,1.10,.32,0,-60,-34,0,-.10)}],
+  [.22,{y:.70,x:-.06,z:-.14,r:[8,-50,-3],s:[10,-34,3],h:[-12,80,0],...K(-84,0,-3,1.14,.32,0,-90,-2,0,-.20),LF:f(.20,.34,.24),lp:-14}],
+  [.28,{y:.66,x:-.03,z:.02,r:[14,-40,-1],s:[16,-28,1],h:[-20,62,0],...K(-66,0,-2,1.10,.34,0,-90,-1,0,.02),LF:f(.21,.60,.20),lp:-8}],
+  [.33,{y:.61,x:0,z:.16,r:[20,-26,0],s:[24,-16,0],h:[-30,40,0],...K(-46,0,-2,1.06,.36,0,-90,0,.06,.24),LF:f(.22,.74),lp:0,RF:f(-.22,-.36,.17),rp:34}],
+  [.38,{y:.59,x:.01,z:.20,r:[22,-22,0],s:[27,-12,0],h:[-34,32,0],...K(-38,0,-2,1.05,.36,0,-90,0,.08,.32)}],
+  [.60,{y:.60,x:.01,z:.18,r:[20,-23,0],s:[24,-14,0],h:[-31,35,0],...K(-40,0,-1,1.06,.36,0,-90,0,.07,.29)}],
+  [.84,{y:.72,x:0,z:.08,r:[12,-22,0],s:[13,-14,0],h:[-18,34,0],...K(-38,0,-12,1.06,.34,0,-60,-34,.02,.08),RF:f(-.21,-.14,.17),rp:8}],
+  [1.04,{y:.86,x:0,z:.01,r:[6,-15,0],s:[7,-9,1],h:[-11,24,0],...K(-25,0,-24,1.04,.31,0,-14,-78),LF:f(.20,.34,.17),RF:f(-.20,-.17),rp:0,rw:-26}],[1.24,HOME]]},
+ twin_back:{button:'l',step:2,len:1.16,hit:.24,cut:.34,flow:.46,again:.52,lunge:[.08,.32,-.5],surge:[.18,.32],power:.8,l:[[0,.44],[.66,.90],[1.02,1.16]],r:[[0,.08],[.28,.80],[1.00,1.16]],keys:[
+  [0,{...HOME,y:.60,x:.01,z:.18,r:[20,-23,0],s:[24,-14,0],h:[-31,35,0],...K(-40,0,-1,1.06,.36,0,-90,0,.07,.29),LF:f(.22,.52),RF:f(-.22,-.20),rw:-20}],
+  [.12,{y:.68,x:-.01,z:.10,r:[10,-36,0],s:[10,-24,0],h:[-12,4,0],...K(-60,0,5,1.12,.35,0,-90,2,.03,.16),RF:f(-.22,-.42,.22),rp:10}],
+  [.20,{y:.68,x:-.05,z:-.06,r:[3,-52,-2],s:[0,-34,1],h:[-3,-42,0],...K(-82,0,7,1.11,.34,0,-90,3,0,-.06),RF:f(-.23,-.66,.18),lp:0}],
+  [.26,{y:.64,x:-.07,z:-.20,r:[-3,-58,-3],s:[-8,-36,2],h:[4,-56,0],...K(-90,0,8,1.07,.34,0,-90,4,0,-.28),RF:f(-.24,-.74),rp:0,rw:-50}],
+  [.34,{y:.63,x:-.07,z:-.23,r:[-4,-60,-3],s:[-10,-36,2],h:[5,-58,0],...K(-92,0,8,1.06,.34,0,-90,4,0,-.32)}],
+  [.52,{y:.66,x:-.06,z:-.18,r:[0,-56,-2],s:[-4,-34,2],h:[0,-46,0],...K(-87,0,8,1.08,.33,0,-90,4,0,-.24)}],
+  [.74,{y:.78,x:-.03,z:-.06,r:[5,-36,0],s:[4,-22,1],h:[-8,20,0],...K(-54,0,-10,1.06,.32,0,-56,-36,0,-.08),LF:f(.20,.28,.17)}],
+  [.96,{y:.88,x:-.01,z:-.01,r:[5,-16,0],s:[6,-10,1],h:[-10,24,0],...K(-26,0,-24,1.04,.31,0,-12,-80),LF:f(.19,.20),RF:f(-.20,-.20,.16),rw:-34}],[1.16,HOME]]},
+ twin_cleave:{regrips:.40,button:'l',step:3,len:1.30,hit:.37,cut:.45,flow:.56,again:.64,lunge:[.06,.40,1.0],surge:[.22,.40],power:.85,l:[[0,.44],[.70,1.02],[1.18,1.30]],r:[[0,.22],[.38,.92],[1.12,1.30]],keys:[
+  [0,{...HOME,y:.74,x:-.05,z:-.06,r:[4,-52,-2],s:[2,-32,2],h:[-6,-34,0],...K(-82,0,8,1.10,.33,0,-90,4,0,-.16),LF:f(.20,.30),RF:f(-.22,-.34),lw:0,rw:-40}],
+  [.11,{y:.78,x:-.03,z:-.03,r:[0,-34,0],s:[-4,-20,0],h:[0,10,0],...K(-52,0,-34,1.20,.35,0,-90,12,0,-.06)}],
+  [.22,{y:.84,x:.02,z:.02,r:[-2,30,0],s:[-10,8,0],h:[6,-24,0],...K(38,0,-92,1.34,.38,0,-90,36),RF:f(-.20,.12,.24),rp:-8}],
+  [.30,{y:.80,x:-.02,z:.07,r:[8,-4,0],s:[2,-12,0],h:[-8,12,0],...K(-16,0,-142,1.33,.35,-.06,-90,18),RF:f(-.24,.50,.20),rw:-4}],
+  [.345,{y:.72,x:-.03,z:.12,r:[16,-22,0],s:[16,-20,0],h:[-22,34,0],...K(-42,0,-168,1.18,.35,0,-90,14),RF:f(-.25,.64,.15)}],
+  [.38,{y:.66,x:-.04,z:.14,r:[21,-34,-1],s:[24,-26,0],h:[-28,48,0],...K(-60,0,-192,1.03,.35,0,-90,12),RF:f(-.25,.66),rp:0,lp:32,LF:f(.20,-.06,.19)}],
+  [.44,{y:.63,x:-.04,z:.14,r:[24,-40,-2],s:[28,-28,0],h:[-30,56,0],...K(-68,0,-212,.91,.35,0,-90,11)}],
+  [.56,{y:.63,x:-.04,z:.13,r:[23,-41,-2],s:[27,-29,0],h:[-28,58,0],...K(-70,0,-216,.89,.34,0,-90,11)}],
+  [.66,{y:.64,x:-.04,z:.12,r:[21,-41,-2],s:[25,-29,0],h:[-26,58,0],...K(-70,0,-216,.90,.34,0,-90,12)}],
+  [.88,{y:.74,x:-.03,z:.06,r:[14,-34,0],s:[15,-22,1],h:[-18,48,0],...K(-56,0,-196,1.0,.32,0,-128,54),LF:f(.20,.14,.18),lp:8}],
+  [1.10,{y:.86,x:-.02,z:.0,r:[6,-20,0],s:[7,-12,1],h:[-11,30,0],...K(-32,0,-166,1.03,.31,0,-168,86),LF:f(.19,.20),lp:0,RF:f(-.22,.10,.18),rw:-16}],
+  [1.30,{...HOME,...K(-20,0,-153,1.04,.30,0,-180,90)}]]},
  twin_wind:{spin:true,ends:[1,0],len:.34,keys:[[0,HOME],[.13,{...SPIN,y:.77,x:-.04,z:-.06,r:[8,-36,-3],s:[12,-26,5],h:[-10,62,0],...K(-62,-16,7,1.05,.32),RF:f(-.20,-.16)}],[.22,{...SPIN,y:.755,x:-.03,z:-.06,r:[5,-26,-2],s:[14,-36,4],h:[-10,58,0],...K(-62,-20,5,1.03,.33),RF:f(-.20,-.12)}],[.34,SPIN]]},
  twin_spin:{spin:true,loop:1,ends:[0,0],len:.80,keys:[[0,SPIN],[.13,spun({y:.785,r:[-10,13,1],s:[18,-16,0],h:[-4,40,0]},-3,-11,0,1.01,.365)],[.27,spun({y:.81,r:[-8,8,-1],s:[16,-9,0],h:[-4,20,0]},-1,-7,0,1.045,.355)],[.40,spun({y:.80},-2,-9,0,1.03,.36)],[.53,spun({y:.785,r:[-10,13,1],s:[18,-16,0],h:[-4,40,0]},-3,-11,0,1.01,.365)],[.67,spun({y:.81,r:[-8,8,-1],s:[16,-9,0],h:[-4,20,0]},-1,-7,0,1.045,.355)],[.80,SPIN]]},
  twin_out:{spin:true,ends:[0,1],len:.95,keys:[[0,SPIN],[.14,{...SPIN,y:.76,r:[0,16,4],s:[16,8,0],h:[-10,0,0],...K(24,4,-3,1.0,.35)}],
@@ -66,17 +99,31 @@ export const MOVES={
   [.40,{y:.675,x:.07,z:.02,r:[17,26,8],s:[25,34,2],h:[-24,-42,0],...K(60,26,-13,.90,.34,.04)}],
   [.60,{y:.74,x:.03,z:.01,r:[11,10,3],s:[15,14,1],h:[-16,-14,0],...K(24,24,-18,.98,.33)}],
   [.78,{y:.85,x:0,z:0,r:[6,-6,0],s:[8,-2,1],h:[-11,10,0],...K(-8,22,-24,1.02,.31),LF:f(.20,.20),RF:f(-.20,-.17),lw:8,rw:-24}],[.95,HOME]]},
- twin_end:{button:'f',step:1,ends:[0,1],len:1.62,hit:.47,cut:.55,flow:.95,again:1.02,lunge:[.20,.48,1.5],surge:[.34,.48],power:1.2,low:.02,l:[[.50,1.20],[1.48,1.62]],r:[[.53,1.26],[1.50,1.62]],keys:[[0,SPIN],
-  [.13,{...SPIN,y:.72,z:-.06,r:[2,-10,-2],s:[8,-18,2],h:[-6,26,0],...K(-28,0,38,1.16,.33,0,-34,-104)}],
-  [.25,{y:.80,x:-.02,z:-.07,r:[-4,-16,0],s:[-16,-14,0],h:[8,24,0],...K(-30,0,96,1.50,.30,-.06,-80,-46),LF:f(.20,.16),RF:f(-.20,-.12),lp:0,rp:0}],
-  /* off the ground */[.35,{y:1.04,x:0,z:.02,r:[-6,-18,0],s:[-22,-14,0],h:[14,22,0],...K(-32,0,128,1.86,.22,-.10,-90,-14),LF:f(.20,.26,.40),RF:f(-.20,-.20,.42),lp:10,rp:44}],
-  [.42,{y:.96,x:.02,z:.09,r:[10,-20,0],s:[8,-18,0],h:[-8,30,0],...K(-38,0,62,1.52,.38,-.02,-90,-8),LF:f(.21,.52,.24),RF:f(-.22,-.28,.34),lp:0,rp:40}],
-  [.47,{y:.68,x:.04,z:.14,r:[24,-26,0],s:[28,-22,0],h:[-30,42,0],...K(-48,0,-8,1.0,.39,0,-90,-6),LF:f(.24,.62),RF:f(-.24,-.34,.19),rp:42}],
-  [.52,{y:.56,x:.05,z:.13,r:[29,-30,0],s:[35,-25,0],h:[-36,48,0],...K(-55,0,-35,.79,.39,0,-90,-6),rp:52}],
-  [.66,{y:.55,x:.05,z:.12,r:[29,-31,0],s:[36,-25,0],h:[-35,48,0],...K(-56,0,-36,.78,.39,0,-90,-7)}],
-  [.90,{y:.57,x:.04,z:.08,r:[24,-32,0],s:[29,-25,0],h:[-28,48,0],...K(-57,0,-33,.82,.37,0,-88,-12)}],
-  [1.16,{y:.72,x:.01,z:.02,r:[12,-26,0],s:[14,-18,1],h:[-16,40,0],...K(-44,0,-26,.98,.33,0,-46,-46),RF:f(-.22,-.28,.17),rp:16}],
-  [1.40,{y:.86,x:0,z:0,r:[5,-15,0],s:[6,-10,1],h:[-10,25,0],...K(-25,0,-26,1.03,.31,0,-8,-80),LF:f(.20,.34,.19),RF:f(-.20,-.17),rp:0,rw:-30}],[1.62,HOME]]}};
+ twin_haul:{regrips:.40,button:'f',step:1,ends:[0,1],len:1.86,hit:.47,cut:.55,flow:1.16,again:1.24,lunge:[.20,.48,1.5],surge:[.34,.48],power:1.2,low:.02,l:[[.50,1.44],[1.70,1.86]],r:[[.53,.68],[.84,1.50],[1.74,1.86]],keys:[[0,SPIN],
+  [.13,{...SPIN,y:.72,z:-.06,r:[2,-10,-2],s:[8,-18,2],h:[-6,26,0],...K(-28,0,38,1.16,.33,0,60,-104)}],
+  [.25,{y:.80,x:-.02,z:-.07,r:[-4,-16,0],s:[-16,-14,0],h:[8,24,0],...K(-30,0,96,1.50,.30,-.06,96,-46),LF:f(.20,.16),RF:f(-.20,-.12),lp:0,rp:0}],
+  /* off the ground */[.35,{y:1.04,x:0,z:.02,r:[-6,-18,0],s:[-22,-14,0],h:[14,22,0],...K(-32,0,128,1.86,.22,-.10,90,-14),LF:f(.20,.26,.40),RF:f(-.20,-.20,.42),lp:10,rp:44}],
+  [.42,{y:.96,x:.02,z:.09,r:[10,-20,0],s:[8,-18,0],h:[-8,30,0],...K(-38,0,62,1.52,.38,-.02,90,-8),LF:f(.21,.52,.24),RF:f(-.22,-.28,.34),lp:0,rp:40}],
+  [.47,{y:.68,x:.04,z:.14,r:[24,-26,0],s:[28,-22,0],h:[-30,42,0],...K(-48,0,-8,1.0,.39,0,90,-6),LF:f(.24,.62),RF:f(-.24,-.34,.19),rp:42}],
+  [.52,{y:.56,x:.05,z:.13,r:[29,-30,0],s:[35,-25,0],h:[-36,48,0],...K(-55,0,-35,.79,.39,0,90,-6),rp:52}],
+  [.66,{y:.55,x:.05,z:.12,r:[29,-31,0],s:[36,-25,0],h:[-35,48,0],...K(-56,0,-36,.78,.39,0,90,-7)}],
+  /* he sets himself against it */[.74,{y:.54,x:.04,z:.08,r:[27,-34,0],s:[34,-26,0],h:[-32,52,0],...K(-60,0,-38,.78,.39,0,90,-7),RF:f(-.26,-.52,.20),rp:10}],
+  /* and tears it out toward himself */[.82,{y:.60,x:.01,z:-.06,r:[8,-44,-2],s:[10,-34,2],h:[-12,70,0],...K(-76,0,-62,.94,.37,0,90,-6,-.07),RF:f(-.27,-.60),rp:0}],
+  [.89,{y:.66,x:-.03,z:-.16,r:[-6,-54,-3],s:[-12,-40,4],h:[6,84,0],...K(-92,0,-116,1.12,.35,0,90,-3,-.13)}],
+  [.98,{y:.68,x:-.05,z:-.19,r:[-9,-60,-4],s:[-18,-44,5],h:[12,90,0],...K(-102,0,-166,1.22,.34,0,90,0,-.12)}],
+  [1.20,{y:.68,x:-.05,z:-.17,r:[-5,-58,-3],s:[-12,-42,4],h:[6,88,0],...K(-98,0,-172,1.18,.33,0,96,2,-.08)}],
+  [1.46,{y:.80,x:-.03,z:-.07,r:[3,-36,-1],s:[2,-24,2],h:[-6,58,0],...K(-62,0,-160,1.08,.32,0,146,50),LF:f(.20,.36,.17)}],
+  [1.68,{y:.88,x:-.01,z:-.01,r:[4,-16,0],s:[5,-10,1],h:[-9,27,0],...K(-27,0,-154,1.04,.305,0,174,84),LF:f(.19,.20),RF:f(-.20,-.34,.18),rw:-40}],
+  [1.86,{...HOME,...K(-20,0,-153,1.04,.30,0,180,90)}]]},
+ twin_lance:{button:'f',step:1,ends:[0,1],len:1.66,hit:.36,cut:.60,flow:.98,again:1.06,lunge:[.28,.58,4.2],surge:[.26,.58],power:1.2,l:[[0,.26],[.58,1.24],[1.52,1.66]],r:[[0,.30],[1.10,1.36],[1.54,1.66]],keys:[[0,SPIN],
+  [.13,{...SPIN,y:.72,x:-.03,z:-.08,r:[4,-30,-2],s:[8,-24,2],h:[-8,50,0],...K(-54,0,2,1.10,.33,0,-50,-46,0,-.06)}],
+  [.26,{y:.62,x:-.06,z:-.16,r:[10,-52,-3],s:[14,-36,3],h:[-18,86,0],...K(-88,0,0,1.10,.32,0,-90,-2,0,-.24),LF:f(.20,.16),RF:f(-.22,-.22),lw:10}],
+  [.34,{y:.60,x:-.02,z:.06,r:[22,-36,0],s:[22,-24,0],h:[-34,58,0],...K(-60,0,0,1.04,.35,0,-90,0,.02,.12),LF:f(.20,.46,.26),lp:-10,RF:f(-.20,-.44,.20),rp:40}],
+  [.42,{y:.58,x:0,z:.18,r:[27,-22,0],s:[28,-12,0],h:[-42,32,0],...K(-38,0,-1,1.00,.37,0,-90,0,.07,.32),LF:f(.21,.68,.22),RF:f(-.20,-.58,.26),rp:58}],
+  [.58,{y:.54,x:.01,z:.20,r:[25,-20,0],s:[30,-10,0],h:[-40,28,0],...K(-34,0,-2,.98,.37,0,-90,0,.08,.34),LF:f(.23,.76),lp:0,RF:f(-.22,-.46,.17),rp:44}],
+  [.98,{y:.56,x:.01,z:.18,r:[22,-22,0],s:[26,-12,0],h:[-34,32,0],...K(-37,0,-3,1.0,.36,0,-90,0,.07,.29)}],
+  [1.24,{y:.70,x:0,z:.07,r:[12,-22,0],s:[14,-14,0],h:[-18,34,0],...K(-37,0,-14,1.04,.34,0,-60,-36,.02,.08),RF:f(-.21,-.14,.17),rp:8}],
+  [1.46,{y:.86,x:0,z:.01,r:[5,-15,0],s:[6,-9,1],h:[-10,24,0],...K(-25,0,-25,1.04,.31,0,-10,-80),LF:f(.20,.34,.17),RF:f(-.20,-.17),rp:0,rw:-26}],[1.66,HOME]]}};
 const STAND={two_idle:{len:4.0,loop:1,fade:.2,events:[],two:LEFT,long:TIP,fps:30,keys:[[0,HOME],[1.0,{y:.888,s:[7,-8,1],h:[-11,18,0],...K(-20,20,-28,1.025,.30)}],[2.0,{y:.902,s:[4,-7,1],h:[-7,25,0],...K(-20,20,-26.5,1.045,.30)}],[3.0,{y:.89,s:[7,-9,1],h:[-10,14,0],...K(-21,20,-28,1.03,.30)}],[4.0,'first']]}};
 const V=(...v)=>new THREE.Vector3(...v),D=Math.PI/180,cl=(x,p=0,q=1)=>Math.max(p,Math.min(q,x)),ss=(p,q,x)=>{x=cl((x-p)/(q-p));return x*x*(3-2*x)},r5=v=>+v.toFixed(4),flat=(L,get)=>{let was=null;return L.flatMap(f=>{const q=get(f).clone().normalize();if(was&&was.dot(q)<0)q.set(-q.x,-q.y,-q.z,-q.w);was=q;return q.toArray().map(r5)})};
 const M0=grabbed(THREE,node,names,S,hold.arm,()=>home,STAND).two_idle;Object.assign(home,M0.frames[0]);
@@ -89,9 +136,9 @@ const log=console.log,easy=()=>{console.log=()=>{};let M=MOVES;try{for(let round
   for(let it=0;it<45;it++){for(const f of L){const g=V();for(const [p,s,R] of [[f.c,f.sr,REACH[0]],[f.l,f.sl,REACH[1]]]){const u=s.clone().sub(p).sub(f.d),l=u.length();if(l>R)g.addScaledVector(u,(l-R)/l)}
     for(const [,a,b,R] of f.caps){const e=b.clone().sub(a),l=e.lengthSq();let best=.025,way=null;for(const q of f.Q){const p=q.clone().add(f.d),t=cl(p.clone().sub(a).dot(e)/l),u=p.sub(a.clone().addScaledVector(e,t)),r=u.length()-R;if(r<best){best=r;way=u}}if(way)g.addScaledVector(way.normalize(),(.025-best)*1.7)}f.d.addScaledVector(g,.45)}
    for(let k=0;k<2;k++){const D=L.map(f=>f.d.clone());L.forEach((f,i)=>{const p=D[Math.max(0,i-1)],q=D[Math.min(L.length-1,i+1)];f.d.multiplyScalar(.5).addScaledVector(p,.25).addScaledVector(q,.25)})}}
-  /* at its ends he is as he stands */const T=m.len;L.forEach((f,i)=>{const t=i/FPS;f.d.multiplyScalar(((m.ends||[n==='twin_1',1])[0]?ss(0,.12,t+1e-3):1)*((m.ends||[0,1])[1]?1-ss(T-.14,T,t):1))});
+  /* at its ends he is as he stands */const T=m.len;L.forEach((f,i)=>{const t=i/FPS;f.d.multiplyScalar(((m.ends||[n==='twin_reap'||n==='twin_thrust',1])[0]?ss(0,.12,t+1e-3):1)*((m.ends||[0,1])[1]?1-ss(T-.14,T,t):1))});
   return[n,{...m,keys:[...m.keys.map(([t,k])=>{const q={...k};delete q.RH;return[t,q]}),...L.map((f,i)=>[Math.min(T,i/FPS),{_:1,RH:[...f.c.clone().add(f.d).toArray(),1]}])].sort((a,b)=>a[0]-b[0]||(a[1]._?1:0)-(b[1]._?1:0)).reduce((A,[t,k])=>{const l=A.at(-1);if(l&&Math.abs(l[0]-t)<1e-4&&k._){Object.assign(l[1],{RH:k.RH})}else A.push([t,k]);return A},[])}]}))}}finally{console.log=log}return M};
-const B3=B2.filter((q,i)=>true),REACH=[.50,.50];console.log('arm',node.RightForeArm.position.length().toFixed(3),node.RightHand.position.length().toFixed(3),node.LeftForeArm.position.length().toFixed(3),node.LeftHand.position.length().toFixed(3),'fist',node.hand_r.position.length().toFixed(3),B2.length,B3.length);{put0(home);const c=WP('hand_r');console.log('home',c.toArray().map(v=>v.toFixed(3)).join(),'want',HOME.RH.slice(0,3).join(),'shoulders',WP('RightArm').toArray().map(v=>v.toFixed(3)).join(),WP('LeftArm').toArray().map(v=>v.toFixed(3)).join(),'head',WP('Head').toArray().map(v=>v.toFixed(3)).join())}const SOLVED=easy(),made=make(SOLVED);rests();if(process.argv.includes('--home')){for(const [n,F] of [['idle',M0],['solved',made.twin_1],['raw',make({twin_1:MOVES.twin_1}).twin_1]]){put0(F.frames[0]);console.log(n,WP('hand_r').toArray().map(v=>v.toFixed(3)).join(),V(0,1,0).transformDirection(node.hand_r.matrixWorld).toArray().map(v=>v.toFixed(3)).join(),WP('Head').toArray().map(v=>v.toFixed(3)).join())}}
+const B3=B2.filter((q,i)=>true),REACH=[.50,.50];console.log('arm',node.RightForeArm.position.length().toFixed(3),node.RightHand.position.length().toFixed(3),node.LeftForeArm.position.length().toFixed(3),node.LeftHand.position.length().toFixed(3),'fist',node.hand_r.position.length().toFixed(3),B2.length,B3.length);{put0(home);const c=WP('hand_r');console.log('home',c.toArray().map(v=>v.toFixed(3)).join(),'want',HOME.RH.slice(0,3).join(),'shoulders',WP('RightArm').toArray().map(v=>v.toFixed(3)).join(),WP('LeftArm').toArray().map(v=>v.toFixed(3)).join(),'head',WP('Head').toArray().map(v=>v.toFixed(3)).join())}const SOLVED=easy(),made=make(SOLVED);rests();if(process.argv.includes('--home')){for(const [n,F] of [['idle',M0],['solved',made.twin_reap],['raw',make({twin_reap:MOVES.twin_reap}).twin_reap]]){put0(F.frames[0]);console.log(n,WP('hand_r').toArray().map(v=>v.toFixed(3)).join(),V(0,1,0).transformDirection(node.hand_r.matrixWorld).toArray().map(v=>v.toFixed(3)).join(),WP('Head').toArray().map(v=>v.toFixed(3)).join())}}
 const put=p=>{names.forEach((n,i)=>node[n].quaternion.copy(p.q[i]));node.Hips.position.copy(p.h).multiplyScalar(S);node.hand_r.quaternion.copy(p.sq);node.root.updateMatrixWorld(true)};
 const out={note:'made by tools/vista/weapons/twinblade/clips.mjs',frames:{}},film=(n,L,len)=>{out.frames[n]={carry:true,frames:L.length,seconds:len,hips:L.flatMap(p=>p.h.toArray().map(r5)),tracks:{...Object.fromEntries(names.map((k,i)=>[k,flat(L,p=>p.q[i])])),hand_r:flat(L,p=>p.sq)}}};
 {const wp=n=>V().setFromMatrixPosition(node[n].matrixWorld),wq=n=>node[n].getWorldQuaternion(new THREE.Quaternion()),Qn=()=>new THREE.Quaternion(),ry=a=>Qn().setFromAxisAngle(V(0,1,0),a*D),rx=a=>Qn().setFromAxisAngle(V(1,0,0),a*D),set=(n,q)=>{const b=node[n];b.quaternion.copy(wq(b.parent.name).invert().multiply(q)).normalize();b.updateWorldMatrix(false,true)},TAU=2*Math.PI,say={};
@@ -106,7 +153,7 @@ const out={note:'made by tools/vista/weapons/twinblade/clips.mjs',frames:{}},fil
  film('two_idle',M0.frames.map(p=>({...p,h:p.h.clone().multiplyScalar(S)})),4.0);
  put(home);const [b]=[wp('hand_r')];console.log('stand: fist',b.toArray().map(v=>v.toFixed(3)).join());
  for(const [n,[r,l,w]] of Object.entries(say))console.log(n+': right misses',(r*100).toFixed(1),'left',(l*100).toFixed(1),'cm, wrist up to',(w/D).toFixed(0))}
-for(const [n,m] of Object.entries(MOVES)){const L=made[n].frames.map((p,i)=>{const w=(m.ends||[0,1])[1]?ss(m.len-.16,m.len-1/120,i/FPS):0;return{q:p.q.map((q,k)=>q.clone().slerp(home.q[k],w)),h:p.h.clone().lerp(home.h,w),sq:home.sq?p.sq.clone().slerp(home.sq,w):p.sq}});
+for(const [n,m] of Object.entries(MOVES)){const L=made[n].frames.map((p,i)=>{const w=(m.ends||[0,1])[1]?ss(m.len-(m.regrips||.16),m.len-1/120,i/FPS):0;if(!w||!home.sq)return p;/* the weapon goes its own straight way home, whatever his wrists do: after a blow that turned it over his forearm comes back the other way round (regrips: in so long) */const held=q=>{put(q);return node.hand_r.getWorldQuaternion(new THREE.Quaternion())},to=held(home),sq=held(p).slerp(to,w),n={q:p.q.map((q,k)=>q.clone().slerp(home.q[k],w)),h:p.h.clone().lerp(home.h,w),sq:home.sq};put(n);n.sq=node.hand_r.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(sq);return n});
  if(m.spin){out.frames[n]={frames:L.length,seconds:m.len,hips:L.flatMap(p=>p.h.clone().multiplyScalar(S).toArray().map(r5)),tracks:{...Object.fromEntries(names.map((k,i)=>[k,flat(L,p=>p.q[i])])),hand_r:flat(L,p=>p.sq)},data:{seconds:m.len,frames:L.length,loop:!!m.loop,lift:0,torch:0,events:[],timing:{wind:0,hit:0,cut:9,dodge:0,move:9,chain:9,end:9},hand:'both',flare:0,side:[-90,-90],turned:[0,0],surge:[-1,-.9],weapon:'twinblade',button:'r',flow_from:9,again_from:9,fade:.10}};continue}
  const at=(t,q,i)=>{const k=m.keys.filter(x=>x[1][q]),j=Math.max(1,k.findIndex(x=>x[0]>=t)),[p,s]=[k[j-1],k[j]];return p[1][q][i]+(s[1][q][i]-p[1][q][i])*cl((t-p[0])/(s[0]-p[0]))},az=t=>{const z=at(t,'A',0),e=at(t,'A',1);return Math.round(Math.cos(e*D)<0?z+180:z)},chest=t=>Math.round(at(t,'r',1)+at(t,'s',1));
  let far=0;L.forEach((p,i)=>{const t=i/FPS;if(t<m.hit-.03||t>m.cut+.01)return;put(p);const q=V(0,TIP,0).applyMatrix4(node.hand_r.matrixWorld);far=Math.max(far,Math.hypot(q.x,q.z))});
