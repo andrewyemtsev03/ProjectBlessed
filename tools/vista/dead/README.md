@@ -79,3 +79,10 @@ Every blow goes through `Armed.land` in `js/weapons-fight.js`; one line there (`
     node tools/vista/dead/film.mjs out.mp4 [--strip sheet.jpg]
     (the tests open the page with `bag=0`: with the bag, a weapon given by hand from a script is taken out of his hand again)
     node tools/vista/dead/perf.mjs             speed with nobody, twelve, and twelve and ten in the air
+
+## How alive they are
+
+`js/skeleton-alive.js` lays over the clips what makes one of them another than the next: stance, gaze, planted feet, loose weight, habits. It throws its own dice and no rule asks it anything.
+
+- `alive.mjs` films them from near and measures gaze, slipping feet and the farthest jump of any joint in one picture (`GAME=<older copy>/game` films that one).
+- `same.mjs save`, then `same.mjs check`: the same fight with the same dice in an older copy and in this one, to the last figure.
