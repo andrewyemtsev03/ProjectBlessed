@@ -7,6 +7,8 @@ fn landing(p:vec3f)->vec2f{return p.xz-F.uMoonDir.xz/F.uMoonDir.y*p.y;}
 // every hole is ragged: threads of root run across it, and they stir a little
 fn ragged(q:vec2f)->f32{let s=vec2f(sin(F.uTime*.23),cos(F.uTime*.19))*.004;let a=noise(q*.105+s).r;let b=noise(q.yx*.31+.4-s).g;return a*.58+b*.42;}
 fn hole(q:vec2f,k:i32)->f32{let H=HOLE[k];let l=length(q-H.xy)/H.z;if(l>1.35){return 0.;}/* the lip of the hole is torn, and as far up as it is its edge comes down a hand wide, no wider */let g=ragged(q);let w=smoothstep(1.30,.55,l+(.5-g)*1.3);return .86*H.w*w*mix(.12,1.,roots(q))*(.50+.50*smoothstep(.36,.60,g+.1));}
+// the same hole as it stands in the air before the wall of jars: soft, so that the jars stay what one looks at
+fn holeSoft(q:vec2f,k:i32)->f32{let H=HOLE[k];let l=length(q-H.xy)/H.z;if(l>1.35){return 0.;}let w=smoothstep(1.35,.25,l);return H.w*w*smoothstep(.36,.60,ragged(q)+w*.16);}
 // and across it hang the roots themselves, thick ones and threads: their shadows are what tells the eye that this light comes from above, through them
 fn roots(q:vec2f)->f32{let s=vec2f(sin(F.uTime*.23),cos(F.uTime*.19))*.0016;let a=abs(noise(q*.071+s).r-.5);let b=abs(noise(q.yx*.133+.27-s).g-.5);return smoothstep(.008,.060,a)*smoothstep(.004,.040,b);}
 fn cloud(p:vec3f)->f32{if(p.y>13.){return 1.;}let q=landing(p);let r=length(q);/* outside the hall, over the lip of the pit, the night falls where it likes */if(r>12.4){return .30*smoothstep(12.4,17.,r)*smoothstep(.30,.62,ragged(q*.7));}var c=0.;for(var k=0;k<HOLES;k++){c=max(c,hole(q,k));}return c;}

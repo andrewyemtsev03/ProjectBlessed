@@ -59,7 +59,7 @@ export const DRESS={lantern:{snow:.35,glaze:0,porous:.2,mats:{wax,wick:{snow:0,f
 
 // Night, deep in a snowstorm. The place is lit by fire: the brazier at F, whatever burns by hand around it, and the torch the wanderer carries.
 // A faint cold moon only finds the far cliffs and the fog far down (sun.away keeps it off everything one can walk on). place-shrine.js uses the same
-export function atmosphere({F,sky,snow,swept=[],away={path:[[7.4,12.5,4.6,2.9],[4.6,2.9,-4.6,-2.8],[-4.6,-2.8,-9.0,-7.0]],from:7,full:17,below:[2.4,9],/* the foot of the chest's stairs lies in the clear: the way down, and the snow there */gap:[10.4,13.6,5.6,2.1]}}){const fire=[1,.365,.13];return{
+export function atmosphere({F,sky,snow,swept=[],away={path:[[7.4,12.5,4.6,2.9],[4.6,2.9,-4.6,-2.8],[-4.6,-2.8,-9.0,-7.0]],from:7,full:17,below:[2.4,9],/* the foot of the chest's stairs lies in the clear: the way down, and the snow there */gap:[10.4,13.8,4.9,2.1]}}){const fire=[1,.365,.13];return{
   wind:{dir:[-.80,.60],base:2.1,gust:5.2,roll:9,start:0},clouds:{size:46,dark:.80,speed:3.6,start:[.1,.2]},
   lights:[{pos:[F[0],F[1]+1.22,F[2]],color:fire,power:36,radius:.17,range:22,kind:'fire',body:[.48,.64,60],near:.05,wide:true},
    {pos:[F[0],F[1]+.80,F[2]],color:[1,.33,.10],power:13,radius:.03,range:5.5,kind:'fire',near:.05,air:false}],

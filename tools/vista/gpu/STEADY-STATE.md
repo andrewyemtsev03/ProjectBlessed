@@ -232,7 +232,7 @@ The column "slow cores, before" was measured earlier in the same night with the 
 
 Not measured: Tyrant on the shore on Medium (somebody else drew; before, on the slow cores: 185), the first use on Medium but for the Ember step.
 
-## Lady, toll and Last Door towards 100 on High, 1 January 2027 (Bastian), unfinished
+## Lady, toll and Last Door towards 100 on High, 1 January 2027 (Bastian)
 2560x1440, `truth.mjs`, card 0 % before each run. Before: the table above and the runs after it.
 
 | moment | before | now | 1 in 20, before > now | card ms now |
@@ -249,4 +249,18 @@ The Lady, 900 pictures of one seeded fight, sum of all passes, old against new f
 
 **Tried, not kept.** An index for the stone's shared corners: same maps, no gain, 96 ms more loading. Calling a place dark when all five looks for blockers meet something: .1 to .2 ms, but up to 10 of 255 steps darker at shadow edges.
 
-**Not run yet.** Restoring single tiles of a map instead of copying whole ones.
+**Old and new on the same day, after the merge** (`truth.mjs`, High, 2560x1440; card load before the run in brackets; other agents were working, so only the pairs compare):
+
+| moment | old | new |
+|---|---|---|
+| lady | 92 (1 to 24 %), 86 (9 to 12 %) | 98 (0 %), 93 (15 to 18 %) |
+| bellshrine | 92 (0 %), 90 (6 to 8 %), 89 (1 to 5 %) | 91 (4 to 5 %), 87 (11 to 14 %) |
+| door | 89 (0 %) | 87 (0 %) |
+
+So the Lady gains 6 to 7 pictures a second; the toll and the Door gain nothing one could measure. The same seeded fight picture for picture, the smaller of two times of each: Lady 12.28 > 11.29 ms from the first to the last pass, toll 11.16 > 10.96, Door 13.82 > 14.04 (no difference).
+
+**Made after that.** The Door's floor fire (door-floor.wgsl) is added to what shines there (gfx.js: `blend` may be a list, one for each target, and `'lay'`) instead of reading a copy of it: one full-screen copy less, 12.27 > 12.15 ms, at most 1 of 255 steps different in seven stills.
+
+**Tried, not kept.** Restoring single tiles of a map instead of copying whole ones: same pictures, but what the copy no longer takes (.12) the drawing takes (.10). Asking less of the Door's flame and smoke where they end up empty: same picture, flames .07 slower. Heaps of 300 or 120 triangles instead of 900 for the stone of moving lamps: .03 and .04 less in the maps, nothing in the whole.
+
+**What is left is to be seen.** Smallest first: mirror rays for one point in 4 only (.6 ms, mirrors 1.4 % darker); no rays on thin films of water (.8 to 1.1 ms, 6 % darker). Neither alone brings the Door (1 to 2 ms too much) to 100.
