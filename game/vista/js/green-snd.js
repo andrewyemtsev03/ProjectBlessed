@@ -35,7 +35,7 @@ export class GreenSound extends ShorePlaceSound{
   const a=this.from=(this.from??0)+rnd(1.3,5),d=rnd(1.8,10),X=p.x+Math.sin(a)*d,Z=p.z+Math.cos(a)*d,s=/* nothing clicks out in the water */this.sea(X,Z)<0?null:this.play(R()<.3+.25*full?'handful':'click',X,Z,{k:rnd(.35,1),rate:rnd(.9,1.12),vary:3});if(s){this.dry.add(s);const e=s.onended;s.onended=()=>{this.dry.delete(s);e?.()}}}
  lives(A,{x,z,gust,rises,due,near}){if(!this.sets.fern_gust)return;const quiet=1-ss(-6,14,this.shop);
   if(this.own&&due('wave',A.sea<45,2.4,3.2))this.comes(...this.line(x,z,rnd(-16,16)),rnd(.2,1));
-  if((rises||due('leaf',A.jungle<40,10,16))&&A.jungle<50&&quiet<.5){const q=near(6,16);this.play('fern_gust',...q,{k:(.5+.5*gust)*(1-ss(12,50,A.jungle))*(1-quiet)})}
+  if((rises||due('leaf',A.jungle<40,10,16))&&A.jungle<50&&quiet<.5){const q=near(6,16);this.play('fern_gust',...q,{k:(.5+.21*gust)/* the strongest are 3 dB less than they were: they sounded like sheets of rain */*(1-ss(12,50,A.jungle))*(1-quiet)})}
   /* a rope takes the weight, somewhere among the scaffolds: 6 to 20 s apart */if(due('rope',this.shop<-2,6,5)){this.due.rope=Math.min(this.due.rope,20);const q=near(5,15);this.play('rope',...q,{k:rnd(.4,1),y:2.5,rate:rnd(.82,1),vary:2})}
   /* one man, one chisel, out of the yard: one to five blows, no two the same way apart, then nothing for a long while. Whoever comes within 30 m has been heard: he stops, and does not begin again until one has gone far away */
   if(this.yard){const d=hyp(this.yard[0]-x,this.yard[1]-z);if(d<30)this.near_=true;else if(d>110)this.near_=false;

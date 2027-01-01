@@ -1,22 +1,22 @@
 // THE TWIN BLADES HEARD (snd/fight/twin/, cut by tools/vista/sound/green/twins.py from what the listener picked). One line in twinblade.js, equip(), behind `K=new Twin(A,fx)`, switches it on:
 //     (await import('./twinblade-snd.js')).ears(K);
-// As long as 'twins' is in HELD (../unheard.js) it does nothing and they keep Thorn-iron's sounds; &unheard=1 lets them be heard. Nothing in twinblade.js has to say anything new: it listens to what is said there already.
+// The listener has passed all of it but the long turn (2027-01-02): as long as 'twin-spin' is in HELD (../unheard.js) the blades that go by in the turn keep Thorn-iron's sound, without the cloth; &unheard=1 lets their own be heard. Nothing in twinblade.js has to say anything new: it listens to what is said there already.
 //   THE SPIN is made of single passes of one great sword and of nothing else: one each time a blade comes by before him, never the same eight in the same order, each blade a little other than its brother. No layer runs on underneath: between two passes there is air
 import {held} from '../unheard.js';
-const TAKES={pass:8,start:2,last:3,boot:2,in:3,grind:2,torn:3,drag:4,soil:4,thrust:3,body:4,flesh:8,fire:9,cloth:6},R=Math.random,UP=.085/* the files of a pass are loudest here */,LATE=.035/* and that is heard so long after the blade has come by: its front must not be cut away */;
+const TAKES={pass:8,start:2,last:3,boot:2,in:3,grind:2,torn:3,drag:4,soil:4,thrust:3,body:4,flesh:8,fire:5,cloth:6},R=Math.random,UP=.085/* the files of a pass are loudest here */,LATE=.035/* and that is heard so long after the blade has come by: its front must not be cut away */;
 // the cloth of his coat under the passes. The listener is least sure of this one: false, and it is gone
 export const CLOTH=true;
 const HARD=new Set(['stone','slab','paving','rock','tile','brick','wetstone','rubble','court','shards','wood']);
 // every take once before one comes back, and never in the order of the last round
 export class Bag{constructor(n){this.n=n;this.left=[];this.was=-1}next(){if(!this.left.length){this.left=Array.from({length:this.n},(_,i)=>i);for(let i=this.n-1;i>0;i--){const j=R()*(i+1)|0;[this.left[i],this.left[j]]=[this.left[j],this.left[i]]}if(this.left.at(-1)===this.was&&this.n>1)this.left.unshift(this.left.pop())}return this.was=this.left.pop()}}
-export function ears(K){if(held('twins'))return;const A=K.A,F=K.F,S=F.snd,bags={};for(const [k,n] of Object.entries(TAKES)){A.bring('twin/'+k,n,'fight/twin/'+k,'wav',0);bags[k]=new Bag(n)}
+export function ears(K){if(held('twins'))return;const turn=!held('twin-spin'),A=K.A,F=K.F,S=F.snd,bags={};for(const [k,n] of Object.entries(TAKES)){A.bring('twin/'+k,n,'fight/twin/'+k,'wav',0);bags[k]=new Bag(n)}
  const play=S.play.bind(S),say=(k,o={})=>play('twin/'+k,{w:.06,vary:.03,pick:bags[k].next(),...o}),fire=()=>F.hero&&A.hands.two==='twinchaos';let burns=2,ends=0;
  const hard=()=>{const p=F.pos;return HARD.has(S.ear.under?.(p.x,p.y,p.z))};
  // what Twin says by name
  const says=K.says.bind(K);K.says=(n,o={})=>{const s=K.spin;
   if(n==='thornswing'&&s){const slow=o.g!==undefined?Math.max(0,Math.min(1,(o.g-.62)/.38)):1;
    /* let go: the last three, farther and farther apart, because he is */if(s.part==='out')return say('last',{pick:Math.min(2,ends++),g:.95-.12*ends,r:1.02-.05*ends});
-   ends=0;const b=o.pick>=3;say('pass',{g:.72+.28*slow,r:(b?.95:1.03)*(.84+.16*slow),off:UP-LATE,w:.045});if(CLOTH)say('cloth',{g:.5+.5*slow,w:.03});/* fire goes with one pass in three to five, never with two together */if(fire()&&--burns<=0){burns=3+(R()*3|0);say('fire',{g:.7+.3*slow,w:.05})}return}
+   ends=0;const b=o.pick>=3;if(!turn)play(n,{w:.06,...o})/* past the ears below, which would take it for a cut */;else{say('pass',{g:.72+.28*slow,r:(b?.95:1.03)*(.84+.16*slow),off:UP-LATE,w:.045});if(CLOTH)say('cloth',{g:.5+.5*slow,w:.03})}/* fire goes with one pass in three to five, never with two together */if(fire()&&--burns<=0){burns=3+(R()*3|0);say('fire',{g:.7+.3*slow,w:.05})}return}
   if(n==='thornswing')/* the crescent comes home */return say('pass',{g:1,r:.84,w:.06});
   /* into the ground; then it grinds under it until it breaks out (FEEL.rips: .83 s into the haul) */if(n==='thornbury'){say('in',{g:1,w:.08});say('grind',{g:1,wait:Math.max(0,.83-F.st-.56),w:.05});say('fire',{g:.9,wait:.10});return}
   if(n==='thornfree'){say('torn',{g:1,w:.08});/* whoever it has hold of is dragged along */const p=F.pos,f=F.face;let any=false;for(const [,[d,g]] of K.foes()){const a=Math.atan2(g.x-p.x,g.z-p.z)-f;if(d<3.9&&Math.cos(a)>.6)any=true}if(any)say(hard()?'drag':'soil',{g:1,wait:.06});return}
