@@ -2,7 +2,7 @@
 
 Every generation costs credits; each was submitted once. All `image_to_model`, family hd, `v3.5-20261108`, geometry detailed, PBR, delight on. Texture extreme (8K) for 1 to 5 and from 8 on, detailed (4K) for 6, 7 and 18. The pictures are in `art/` (sent as PNG, kept as WebP), painted with `make_image` after `design/approved/place-lost-shore.png`.
 
-**Count, 1 January 2027: 26 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Ten more may be used for the headland, the nests, the cave and the glade; of these four are used, all on the headland (23 to 26), and six are left.
+**Count, 1 January 2027: 26 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Ten more may be used for the headland, the nests, the cave and the glade; of these four are used, all on the headland (23 to 26), and six are left. The nests needed none: the empty shells are cut by hand out of the egg (`props/shell.mjs`).
 
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|

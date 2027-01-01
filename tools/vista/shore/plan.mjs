@@ -105,8 +105,8 @@ export const STOPS=[{id:'west_rock',what:'rock',at:[-42.15,-33.2],round:1.35,hig
 export const PERCH=[
  {id:'spur_west',area:'headland',at:[72.6,-11.4],over:1.5,face:[-.5,.86]},{id:'spur_north',area:'headland',at:[79.4,-14.2],over:2.2,face:[-.2,1]},{id:'spur_east',area:'headland',at:[85,-8.8],over:1.7,face:[-.5,.86],on:'rook',says:'the lowest nest on the stack'},{id:'spur_south',area:'headland',at:[84.6,-1.3],over:1.4,face:[-.3,1],says:'the high corner of a heaved-up slab'}];
 
-// great nests: x, z, half the width of the ring, eggs. The first is the clutch of the Club-tail; the others lie in a wreath behind it, twelve metres and more from where it stands
-export const NESTS=[[57.4,-19.6,2.2,7],[41.8,-18.4,1.45,5],[46.6,-25.2,1.55,5],[54.4,-27.6,1.6,6],[62.8,-24.4,1.5,5],[67.4,-16.6,1.4,4]];
+// great nests: x, z, half the width of the ring, eggs (things.mjs sets each of them). The first is the clutch of the Club-tail; the others lie in a wreath behind it, twelve metres and more from where it stands: three full, one out of which they have crept, one from another summer
+export const NESTS=[[57.4,-19.6,2.2,7],[41.05,-18.5,1.45,5],[46.3,-25.6,1.55,5],[54.4,-27.95,1.6,6],[63.15,-24.85,1.5,0],[68.25,-16.4,1.4,0]];
 // the fallen giant at the back of the lair: from its roots to its crown, how thick
 export const TREE={from:[-38.9,-44.65],to:[-24.2,-47.05],thick:1.5};
 // tide pools in the rock of the headland: x, z, half the width, how deep, height of the water; and the name of the sculpt in whose hollow it lies (things.mjs), then lay.mjs fills that up to its height

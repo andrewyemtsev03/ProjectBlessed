@@ -88,7 +88,7 @@
   },
   {
    "id": "nests",
-   "position": [54.5, 1.16, -14],
+   "position": [54.5, 1.15, -14],
    "rotationY": -0.31,
    "radius": 12,
    "kind": "clubtail",
@@ -139,7 +139,7 @@
   },
   {
    "id": "nests",
-   "position": [56.2, 1.54, -31.8],
+   "position": [56.2, 1.49, -31.8],
    "rotationY": 0.59,
    "area": "nests",
    "hidden": "behind the nests, where the bank folds in"
@@ -533,34 +533,34 @@
  },
  "nests": [
   {
-   "position": [57.4, 1.15, -19.6],
+   "position": [57.4, 1.6, -19.6],
    "radius": 2.2,
    "eggs": 7
   },
   {
-   "position": [41.8, 1.27, -18.4],
+   "position": [41.05, 1.67, -18.5],
    "radius": 1.45,
    "eggs": 5
   },
   {
-   "position": [46.6, 1.4, -25.2],
+   "position": [46.3, 1.79, -25.6],
    "radius": 1.55,
    "eggs": 5
   },
   {
-   "position": [54.4, 1.25, -27.6],
+   "position": [54.4, 1.65, -27.95],
    "radius": 1.6,
    "eggs": 6
   },
   {
-   "position": [62.8, 1.29, -24.4],
+   "position": [63.15, 1.68, -24.85],
    "radius": 1.5,
-   "eggs": 5
+   "eggs": 0
   },
   {
-   "position": [67.4, 1.16, -16.6],
+   "position": [68.25, 1.54, -16.4],
    "radius": 1.4,
-   "eggs": 4
+   "eggs": 0
   }
  ],
  "fallen_tree": {

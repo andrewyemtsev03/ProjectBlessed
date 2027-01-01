@@ -1,8 +1,8 @@
 /* WHERE EVERY SCULPT OF THE SHORE STANDS, by hand. lay.mjs reads it, presses the sculpts into the ground (stamp.mjs) and writes assets/shore/things.json for js/place-shore.js. The temple stands for itself (props/fit.mjs), the boulders go with the plants (plants.mjs, R).
    A line is one thing: kind, x, z, turn (degrees; which way its front looks: 0 to the sea, 90 east along the shore, 180 to the jungle, -90 west), size (1: as props/fit.mjs made it), foot (how deep its lowest point lies in the ground there; @1.4: at that height over the sea), lean (degrees, its front goes down), tip (degrees, its left side goes down), #name
-   What its front is: ribs, skull, fish the head | wrack, giant the roots | cliff the face with the fallen blocks | shelf the side down which its steps go | arch the face with the fallen blocks | nest where the beast climbs in | kill the head | scored the side with the marks of the claws | bones/femur, bones/blade, bones/rib, bones/jaw, bones/neck, bones/spine: one loose bone each | table, pools the side with the steps, and with mussels and weed | rook the fallen blocks and the lowest nest | slab its broken edge, the high corner on its right */
+   What its front is: ribs, skull, fish the head | wrack, giant the roots | cliff the face with the fallen blocks | shelf the side down which its steps go | arch the face with the fallen blocks | nest where the beast climbs in | shell/cup the lower part of an empty egg, standing, shell/half the upper, on its side, its opening, shell/bits four pieces of one | kill the head | scored the side with the marks of the claws | bones/femur, bones/blade, bones/rib, bones/jaw, bones/neck, bones/spine: one loose bone each | table, pools the side with the steps, and with mussels and weed | rook the fallen blocks and the lowest nest | slab its broken edge, the high corner on its right */
 export const HOW={/* stands in the way unless it says walk; hollow: it is walked on and has basins, in which no ground may show; close: gaps up to twice that wide do not count; knee: what is lower he steps over */
- ribs:{close:.35,knee:.35},skull:{knee:.35},fish:{knee:.35},wrack:{knee:.40},giant:{knee:.45},cliff:{},shelf:{walk:true},spur:{},arch:{},table:{walk:true},pools:{walk:true,hollow:true},rook:{},slab:{knee:.35},oldtree:{close:.25,knee:.40},nest:{close:.4,knee:.30},egg:{none:true},kill:{close:.35,knee:.40},scored:{close:.25,knee:.40},bones:{knee:.42}};
+ ribs:{close:.35,knee:.35},skull:{knee:.35},fish:{knee:.35},wrack:{knee:.40},giant:{knee:.45},cliff:{},shelf:{walk:true},spur:{},arch:{},table:{walk:true},pools:{walk:true,hollow:true},rook:{},slab:{knee:.35},oldtree:{close:.25,knee:.40},nest:{close:.4,knee:.30},egg:{none:true},shell:{none:true},kill:{close:.35,knee:.40},scored:{close:.25,knee:.40},bones:{knee:.42}};
 /* where on a sculpt a flyer can sit, in the sculpt's own metres (plan.mjs: PERCH) */export const SEAT={spur:[[.13,2.83,.18]],rook:[[1.15,3.42,2.2]],slab:[[1.36,1.66,.08]]};
 const LIST=`
 # THE ARRIVAL COVE. The cape in the west closes the way: a cliff from the jungle into the sea, shelves before its foot, the outer one awash
@@ -20,6 +20,8 @@ oldtree -91.4 -12.6 200 .95 .35 | oldtree -82.4 -16.7 20 1.05 .35 | oldtree -73.
 ribs -45.8 0 72.5 1 .62 -1.5 7 #great_ribs
 skull -38.5 2.7 16 1 .26 7 -6 #great_ribs
 oldtree -45.7 -17.2 75 1 .35
+# behind the glade
+oldtree -64.4 -44.2 10 1.02 .35 | oldtree -74.6 -36.8 110 .95 .35
 # THE LAIR. Everything great stands at its rim, twelve metres and more from the bed. Behind it a fallen giant walls it off, its roots in the west
 giant -31.4 -46.35 -80.8 1 .25 0 18 #fallen_tree
 # the dead tree it scores with its claws: the marks look to the bed and to whoever comes in
@@ -38,6 +40,24 @@ wrack 31.5 -9.5 168 .92 .14 0 -6
 # and where it comes from: a wall of rock at the end of its valley, over which it falls (plan.mjs: FALL). Old trees close the valley on both sides
 cliff 33 -43.3 -24 1 @1.18 #fall
 oldtree 22.5 -46.5 40 1.05 .3 | oldtree 40.4 -42.4 200 1 .35 | oldtree 41.75 -34.6 120 .95 .35
+# THE NESTS. Six rings of sand, dead fronds and sticks, each on its mound (plan.mjs: NESTS). The first is that of the Club-tail. The low side of each, where the beast steps in, looks to whoever comes up from the beach
+nest 57.4 -19.6 -30 1 .07 #nest_first
+nest 41.05 -18.5 -8 0.66 .07 #nest_west
+nest 46.3 -25.6 -44 0.7 .07 #nest_high
+nest 54.4 -27.95 -18 0.73 .07 #nest_back
+nest 63.15 -24.85 -52 0.68 .07 #nest_hatched
+nest 68.25 -16.4 -64 0.64 .07 #nest_old
+# the eggs stand on their ends, a third of them in the sand, leaning out from the middle
+egg 57.50 -18.87 8 1.40,1.15,1.40 .02 26 0 | egg 58.12 -19.25 64 1.33,1.09,1.33 .05 20 0 | egg 58.01 -19.98 122 1.43,1.17,1.43 .00 30 0 | egg 57.39 -20.39 181 1.36,1.11,1.36 .04 22 0 | egg 56.74 -19.94 243 1.40,1.15,1.40 .03 27 0 | egg 56.73 -19.15 304 1.31,1.08,1.31 .06 18 0 | egg 57.46 -19.60 90 1.45,1.19,1.45 .00 7 0
+egg 41.22 -18.03 20 1.01,0.83,1.01 .05 28 0 | egg 41.51 -18.56 98 1.05,0.86,1.05 .03 20 0 | egg 41.14 -19.01 170 0.98,0.81,0.98 .06 31 0 | egg 40.63 -18.74 240 1.03,0.84,1.03 .04 24 0 | egg 40.68 -18.17 312 1.01,0.83,1.01 .06 17 0
+egg 46.21 -25.09 350 1.05,0.86,1.05 .04 22 0 | egg 46.76 -25.4 66 1.01,0.83,1.01 .06 30 0 | egg 46.64 -26.01 140 1.05,0.86,1.05 .05 18 0 | egg 46.03 -26.01 214 0.98,0.81,0.98 .05 27 0 | egg 45.8 -25.47 284 1.03,0.84,1.03 .03 24 0
+egg 54.56 -27.37 15 1.03,0.84,1.03 .05 25 0 | egg 54.97 -27.82 77 0.98,0.81,0.98 .06 18 0 | egg 54.78 -28.42 141 1.05,0.86,1.05 .04 29 0 | egg 54.18 -28.47 203 1.01,0.83,1.01 .05 22 0 | egg 53.81 -28.03 262 1.03,0.84,1.03 .05 32 0 | egg 54.04 -27.49 322 1.01,0.83,1.01 .06 16 0
+# out of this one they have crept: empty shells, a few of them carried over its rim
+shell/cup 63.4 -24.42 140 0.92 .06 12 0 | shell/cup 63.38 -25.25 20 0.88 .05 16 6 | shell/cup 62.64 -24.92 250 0.94 .07 9 -8 | shell/half 63.1 -24.55 -50 0.92 -.05 0 8 | shell/half 62.85 -25.5 80 0.86 -.06 0 -10 | shell/bits 63.35 -24.82 40 1.0 -.10 0 0 | shell/half 61.85 -23.4 -20 0.94 .03 0 12 | shell/bits 60.9 -23.55 160 1.0 .01 0 0
+# and this one is from another summer, the wind has half filled it
+shell/cup 68.13 -16.72 70 0.9 .10 30 14 | shell/bits 68.39 -16.02 -60 0.96 -.07 0 0
+# the old tree at the head of the bay, over the chest, and two that stand back in the wood
+oldtree 57.2 -37.6 24 1.08 .35 | oldtree 50.4 -40.6 150 .96 .35 | oldtree 66.2 -37.4 -70 1 .35
 # THE HEADLAND. Its flat top lies there cracked into slabs, and by its own steps one comes up from the sand, in the west and from the sea. Behind it the cliff goes on up, and at its corner stands the stack on which the flyers breed
 table 77 -6.8 -30 1,.9,1 @1.30 #headland
 # more slabs lie against it: one in the east, on its floor, toward the sea one that is lower by a step
@@ -57,6 +77,11 @@ slab 83.3 -1.9 -20 1 @2.40 0 0 #spur_south
 slab 88.7 2.4 118 .85 .40
 # two old trees on the rock east of it, for the outline
 oldtree 99.6 -16.6 150 .92 .35 | oldtree 108.6 -6.4 40 .9 .35
+# the rock round the bay, from the mouth of the cave out into the sea: four walls of it, the second and the last show their other side
+cliff 102.4 7.3 -61 1.02,1.26,1 @-.10
+cliff 106.6 16.9 101 1.05,1.24,1 @-.35
+cliff 107.0 27.2 -76 1.08,1.30,1.1 @-1.0
+cliff 111.0 36.4 108 1.1,1.32,1.1 @-1.2
 # and at its foot the rocks the sea has worn, with its pools in them
 pools 78.6 8.2 -30 1 @-.22 #tide_rock
 shelf 71.0 8.8 -64 .78 @-.30
