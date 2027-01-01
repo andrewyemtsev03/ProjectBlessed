@@ -2,10 +2,12 @@
 
 `world.html` (code: `gpu/wild/`, `js/wild/`). The plan of the world, walked with the light, shadows, air, water and film of the Lost Shore, on ground that is fetched round him. The grey page (`grey.html`) stays the tool for planning; both read the same `assets/world/grey.*`.
 
-    world.html?at=gate     gate road green walk shore camp, or x,z in metres of the plan
-    ?patch=1               with the small test place set into the ground beside the Carved Road
+    world.html             his life begins at the lift in the middle of the town, half past nine on a clear morning
+    world.html?at=gate     lift gate road green walk shore camp, or x,z in metres of the plan. gate: outside the Shore Gate, where the page began before the town was joined
+    ?town=0                without the town
+    ?patch=1               with the small test place set into the ground beside the Carved Road, without the town (it lies where the gate is now)
     ?dev=1                 the read-out and its keys
-    keys                   those of the fights (WASD Shift Space, both clicks, E, Q relic, middle click bag, L tree, P pause), wheel, 1 to 6 jump, N hour, T stop the hour, X quality, M sound, H hide, shift G times of the card. U: the low look with horizon and sky, ONLY for building (there right button, comma and full stop turn it)
+    keys                   those of the fights (WASD Shift Space, both clicks, E, Q relic, middle click bag, L tree, P pause), wheel, 1 to 7 jump (1 the lift, 2 outside the Shore Gate), N hour, T stop the hour, X quality, M sound, H hide, shift G times of the card. U: the low look with horizon and sky, ONLY for building (there right button, comma and full stop turn it)
 
 ## What goes along with him
 
@@ -19,7 +21,8 @@
 | grass | tufts set by the card round him (30 m at High), where the stretch's `grass` says | `gpu/wild/grass.js` |
 | water | waves and foam in 288 m, its surface in 2.3 km, the sea (height 0) everywhere | `gpu/wild/sea.js` |
 | haze | near: counted from the ground under him. far: thins with the height over the sea | `gpu/wgsl/wild-haze.wgsl`, `FAR` in `gpu/wild/wild.js` |
-| camera | isometric, the game's own (50 degrees down, 17.3 m, up the screen is south-west): `VIEWS.wild` in `js/views.js`; places with their own view: `SPOTS` in `eye.js`, the round floor over the sea (only while he stands still) and the town, whose own view runs over into this one within 30 m of its gates | `eye.js` |
+| what he hears under his boots | `under` in `land.js`: slab, earth, leaves, mud, sand, water; on the road stone by stone, by the same sums as the picture. `place.js` gives it the ear's names (design/GREEN-SOUNDS.md) | `tread.js` |
+| camera | isometric, the game's own (50 degrees down, 17.3 m, up the screen is south-west): `VIEWS.wild` in `js/views.js`; places with their own view: `SPOTS` in `eye.js`, the round floor over the sea (only while he stands still) and the town, whose own view runs over into this one from the last houses to the end of the gate's slabs (90 to 116 m from the lift) | `eye.js` |
 
 **Shaders.** Where the open country needs something said another way than a shared shader says it, it has a file of its own, `gpu/wgsl/wild-*.wgsl`, and `OWN` in `gpu/wild/wild.js` gives that out under the shared one's name (`g.alias`). Its sea, sky, waves and wake are its own files too, so the shore's may change freely. Never search for a line in another topic's shader and replace it: that took the page down once.
 
@@ -91,6 +94,8 @@ Six materials (turf, earth, sand, rock, floor of a wood, shingle: `tools/vista/w
 - **For the carvers' camp** (`sledge`, `sledge_ropes`, `rock_door`, `half_guardian`; the first three are not in `kit.js` yet): carved faces look toward +z, the sledge's front is +x. A load sits on the `sledge` at y 1.35: `half_guardian` at s .75 is the camp's landmark, `block` the Foreman's. `sledge_ropes` takes the sledge's place and turn, on level ground. `rock_door` has two solid shapes in its `kit.json`, one each side of the passage, and its grassy top runs into a slope.
 - **A model that is not made yet** has `maybe:'another kind'` in `kit.js` (none at the moment): that kind stands for it. When its file is in `assets/world/green/<name>/<name>.glb`, run `kit.mjs` and it is used; nothing else changes.
 - **Another model**: a line in `kit.js` with a file that is already under `assets/`, then `kit.mjs` (below).
+- **The meadow** between the gate and the Nine Arches has a list of its own, `js/wild/dress/meadow.js`, which `carved-road.js` takes in: field walls, hay, wallow, old stones, and `drift(m,beside,'abcy')`, a letter a tuft (a to d grasses, y yarrow, k knapweed, g agrimony). Its seven grasses are one file, `meadow.glb`, so that they share their picture.
+- **More words in `kit.js`**: `node` (only that part of a file), `tint` (times its colour), `sway` (height in metres of what the wind moves), `far` (metres at which it gets simpler, the last one: gone), `thin` (how much leaf a point of the picture needs to be drawn), `shade:false` (throws no shadow) or `shade:{leaves:false}` (only its part `leaves` throws none).
 
 ## What is baked, and when to run it again
 
@@ -99,11 +104,22 @@ Six materials (turf, earth, sand, rock, floor of a wood, shingle: `tools/vista/w
 | a new plan | `node tools/vista/world/grey.mjs`, then `coast.mjs` (waves follow its line), then `place.mjs` | `grey.*`, `coast.bin`, `places/*.bin` | |
 | a changed hand-built place | `place.mjs` | `places/<id>.bin` | 15 s |
 | a changed model, `file`, `base` or `cut` in the kit | `kit.mjs` | `kit.json`, `kit.bin` | 4 s |
+| a new or changed meadow grass or herb (`assets/world/green/meadow_grass*`, `herb_*`) | `meadow.mjs`, then `kit.mjs` | `meadow.glb`, then the kit | 5 s |
 | a changed build sheet | `sheet.mjs` | `js/wild/dress/sheet.js` | 1 s |
 | a changed `shore` line | `coast.mjs` | `coast.bin` | 2 s |
+| a new bake of the town (`node tools/vista/gpu/bake.mjs town`), a changed gorge, an arm that gets ground of its own before its gate | `town.mjs` | `places/town.bin`, and `js/wild/town-rim.js` | 3 s |
 | a changed dressing list | nothing | | |
 
 `place.mjs` opens the page unseen (`?bake`), so it needs Playwright and http-server: `NODE_PATH` the `node_modules` they are in, `HERO_MODULES` the folder above it. `kit.mjs` needs `HERO_MODULES` only.
+
+## The town
+
+`gpu/wild/town.js` sets it in: the same `js/place-town.js` its own page shows, moved as a group so that its paving lies 56 m over the sea. It is built at the same time as the country round it, so the page opens in about the time the town alone needs. Nothing happens at the gate: both stand in one scene under one sun, haze, film and light that comes back.
+
+- **Ground.** The plan's gorge is not used. The country ends before the rock and is brought to the town's own corners: `js/wild/rim.js` (heights), `town-rim.js` (made). From the rock to 12.6 m behind it lies a skin in the country's ground, made in `town.js`; then come the squares. An arm in `LANDS` (the west) keeps its own ground before the gate. How high he stands and where he may go: `y` and `barred` in `town.js`, asked by `land.js`.
+- **Before the Shore Gate** the town has edge stones and green along a straight line, the road bends: `bend` takes them along with the road. The town's own slabs end ragged at 108.6 m from the lift (`HEAD`), there the Carved Road's begin.
+- **Closed gates** hang a chain inside, where the town has it, and one outside: `CHAINS`. When a land is joined: its gate open in `js/town-streets.js`, here `[]` for its chains, and `barred`, `deck` and `trim` as for the Shore Gate.
+- **Hooks in the town's files**, nothing else there knows of the country: `chains` in `build()` of `js/place-town.js`; `town-at.wgsl`, which says where the middle of the paving is, used by `town-water.wgsl` and listed in `gpu/town.js`. The gorge's mist and how little light comes down there are copied into `wild-haze.wgsl` and `wild-thru.wgsl` from `town-haze.wgsl` and `town-thru.wgsl`: if those change, carry it over by hand.
 
 ## Setting in a place built by hand
 
