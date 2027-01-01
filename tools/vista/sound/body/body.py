@@ -61,7 +61,7 @@ def slosh(i):
     return ends(soft(shelf(mix(1.05, (env(f(a, .78), (0, -6), (.06, 0), (.5, 0), (.78, -22)), 0, 0), (env(f(b, .5), (0, -10), (.08, 0), (.3, 0), (.5, -24)), .52, -5)), 2500, -4), 4), .012, .15)
 
 # which take of it goes into which file, and how loud (loudest twentieth of a second). The listener threw out the blows 0 and 1, the parchment 2 and 3, the glass 0, and had the rest of these three 2, 4 and 3 dB lower
-SETS = {'wound': (wound, {2: ('wound0', -15.97), 3: ('wound1', -15.09), 4: ('wound2', -15.10)}), 'step': (step, {i: (f'shore/runner-step{i}', -24.75) for i in range(6)}), 'burn': (burn, {i: (f'more/burn{i}', -26.5) for i in range(4)}),
+SETS = {'wound': (wound, {2: ('wound0', -15.97), 3: ('wound1', -15.09), 4: ('wound2', -15.10)}), 'step': (step, {i: (f'shore/runner-step{i}', -24.75) for i in range(6)}), 'burn': (burn, {i: (f'more/burn{i}', -26.5 if i < 3 else -28.5) for i in range(4)}),
         'look': (look, {i: (f'more/ui_look{n}', -38.16) for n, i in enumerate((0, 1, 4, 5))}), 'throat': (throat, {i: (f'shore/runner-click{i}', -25) for i in range(4)}), 'slosh': (slosh, {i: (f'hand/handslosh{n}', -29.81) for n, i in enumerate((1, 2))})}
 if __name__ == '__main__':
     for s in _a[2:] or SETS:

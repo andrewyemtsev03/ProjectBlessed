@@ -845,7 +845,7 @@ LIST = [(L_, 'ladystep', step, 6, -21.7), (L_, 'ladyglint', glint, 3, -18.6), (L
         (E_, 'scream_ice', wscream('ice'), [0, 1, 3, 6], -12.7, .9), (E_, 'scream_fire', wscream('fire'), [1, 3, 7, 9, 10, 12, 13, 14], -12.7, .9), (E_, 'die_ice', hdie('ice'), [0, 3, 6, 7], -12.7, .9), (E_, 'die_fire', hdie('fire'), [8, 9, 10, 11, 14], -12.7, .9), (E_, 'last', hlast, [11, 15, 19], -15.8, .9), (H_, 'handshut', handshut, 4, -20.9), (F_, 'swing', blade_pass, 6, -22.9), *[(F_+'swing/', n, f, c, -22.9) for n, f, c in (('knife', knife_pass, [2, 3, 4, 5, 6, 7]), ('quick', quick_pass, 4), ('heavy', heavy_pass, 6), ('club', club_pass, [0, 1, 2, 4, 5]))], *[(F_+'roll/', g, rolls_(g), [0, 1, 3, 4, 5] if g == 'dirt' else 6, -23.4) for g in UNDER], *[(F_+'hook/', n, quiet_(g), c, k, .8 if n in ('taut', 'fall') else .5) for n, g, c, k in (('gather', hook_gather, 4, -21.5), ('throw', hook_throw, 4, -18), ('taut', hook_taut, 4, -14), ('drag', hook_drag, [1, 2, 3], -19.5), ('fall', hook_fall, 4, -16), ('home', hook_home, 4, -19), ('no', hook_no, 3, -21.5))], *[(F_+'gear/', n, f, [0, 1, 2] if n == 'lay' else 4, k, .4) for n, f, k in (('take', gear_take, -20), ('heavy', gear_heavy, -18.5), ('lay', gear_lay, -19.5), ('stow', gear_stow, -22.5))], (F_+'step/', 'boot', boot_, [0, 1, 2, 3, 4, 5, 6, 7, 8], -28), (M_, 'slam', stomp, 3, -11.7),
         *[(J_, 'mjolnir-'+n, f, c, k, t) for n, f, c, k, t in (('flesh', iron_flesh, 5, -13.7, .8), ('hide', iron_hide, 5, -13.7, .8), ('horn', iron_horn, 5, -13.7, .8), ('wood', iron_wood, [0, 3], -14, .8), ('straw', iron_straw, 5, -14.4, .8), ('glass', iron_glass, [0, 1, 3, 4], -14.4, .8), ('bone', iron_bone, 5, -13.9, .8), ('hit', iron_bare, 4, None, .8), ('catch', iron_catch, 4, None, .8), ('spin', iron_spin, 5, None, .4))],
         *[(R_, n, f, c, k, .8) for n, f, c, k in (('handflood', hand_flood, 2, -19.5), ('handbreaks', hand_breaks, [0, 1, 2, 3], -22.5), ('handshuts', hand_shuts, 6, -18.5), ('handlets', hand_lets, [0, 1, 2, 3, 4], -23.5), ('handsinks', hand_sinks, 3, -22.5), ('bonegrow', bone_grow, 3, -18.5), ('emberstep', ember_step, 3, -18), ('ring', stagger_, 3, -14.7))], ('frost/', 'breath', frost_breath, 3, -19.5),
-        ('place/shore/', 'cave_drop', cave_drop, 10, -11.8), *[(D_, 'dr_warn_'+n, f, 3, -14.2, .8) for n, f in (('pull', door_pull), ('clap', door_clap), ('brace', door_brace))], ('fight/wheel/', 'dig', wheel_dig, 1, None), (E_, 'tick_fire', tick_fire, 5, TICKS[0]-1), (E_, 'tick_ice', tick_ice, 5, TICKS[1])]
+        ('place/shore/', 'cave_drop', cave_drop, 10, -11.8), *[(D_, 'dr_warn_'+n, f, c, -14.2, .8) for n, f, c in (('pull', door_pull, [0, 1]), ('clap', door_clap, 3), ('brace', door_brace, 3))], ('fight/wheel/', 'dig', wheel_dig, 1, None), (E_, 'tick_fire', tick_fire, 5, TICKS[0]-1), (E_, 'tick_ice', tick_ice, 5, TICKS[1])]
 MP3 = lambda d, n: d == HER and n[:8] != 'warnbite' and n[:5] != 'tick_' or d in (D_, 'place/shore/') or d == C_ and n in ('die', 'growl')     # what has to be there on the instant is wav
 def her_mp3(q, d=HER):
     """the serpent's player, and the scorpion's, read mp3 (sounds.json is their list)"""
@@ -855,6 +855,11 @@ def her_list(made, d=HER):
     for f, _, T in sorted(made): f = f.split('/')[-1]; by.setdefault(f[:-5], []).append({'file': f, 'group': f[:-5], 'secs': T})
     for l in L: o.extend([l] if l['group'] not in by else by[l['group']] if not any(q['group'] == l['group'] for q in o) else [])
     open(p, 'w', newline='\n').write('[\n'+',\n'.join(' '+json.dumps(l) for l in o)+'\n]\n')
+# what the listener wanted of a finished take, after its loudness is set: [(second, dB) ..], and it ends with the last of them
+AFTER = {'handbreaks1': [(0, 0), (.46, 0), (.56, -50)], 'handlets2': [(0, 0), (.40, 0), (.46, -50)], 'handlets4': [(0, 0), (.163, 0), (.172, -6), (.195, -6), (.212, 0), (9, 0)], **{f'tick_fire{i}': [(0, g), (9, g)] for i, g in enumerate((-4, -4, -4, -6, -4))}}
+def after(f):
+    e = AFTER.get(os.path.basename(f)[:-4])
+    if e: x, r = sf.read(f); t, d = zip(*e); x = x[:int(t[-1]*r)]; sf.write(f, x*B.lin(np.interp(np.arange(len(x))/r, t, d)), r, subtype='PCM_16')
 def work(a):
     global DL; j, DL = a; d, n, f, c, want, *top = LIST[j]; kit.SOURCES = (*kit.SOURCES, HER[:-1]); kit.OUT = kit.SND+'/'+d[:-1]; import sys as _s; _s.path.insert(0, H+'/../audit'); import measure as M
     if want is None: o = sorted(glob.glob(f'{kit.OUT}/old/{n}[0-9].*')); want = float(np.mean([M.one(os.path.relpath(p, M.SND).replace('\\', '/'))[1]['k50'] for p in o]))
@@ -863,7 +868,7 @@ def work(a):
         ext = 'mp3' if MP3(d, n) else 'wav'; back = [(i, t) for i, t in enumerate(c) if isinstance(t, str)]; [shutil.copy(f'{kit.OUT}/old/{n}{t}.{ext}', f'{kit.OUT}/{n}{i}.{ext}') for i, t in back]
         back = [(f'{d}{n}{i}.{ext}', [f'{d}old/{n}{t}'], *([round(sf.info(f'{kit.OUT}/{n}{i}.{ext}').duration, 2)] if d in (HER, C_) else [])) for i, t in back]
     else: back = []
-    made = kit.make(f, n, c, want+.7, 41000+sum(map(ord, n))*7, *(top or [.8])); return back+([her_mp3(q, d) for q in made] if MP3(d, n) else [(d+a, u, T) for a, _, T, u in made] if d in (HER, C_) else [(d+a, u) for a, _, _, u in made])
+    made = kit.make(f, n, c, want+.7, 41000+sum(map(ord, n))*7, *(top or [.8])); [after(f'{kit.OUT}/{q[0]}') for q in made]; return back+([her_mp3(q, d) for q in made] if MP3(d, n) else [(d+a, u, T) for a, _, T, u in made] if d in (HER, C_) else [(d+a, u) for a, _, _, u in made])
 def keep(d, n):
     """what was there before goes to old/, once"""
     o = f'{kit.SND}/{d}old'; L = [] if glob.glob(f'{o}/{n}[0-9].*') or d in ('fight/stomp/', 'fight/swing/', 'fight/roll/', 'fight/hook/', 'fight/gear/', 'fight/step/') else glob.glob(f'{kit.SND}/{d}{n}[0-9].*')
