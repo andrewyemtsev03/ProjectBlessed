@@ -1,0 +1,95 @@
+"""THE HERO'S STEPS, from passages of one person in boots who really walks, runs and sprints on that ground (Astra: new recordings, separate gaits, real left and right, weight out of the boot itself).
+   python -I steps.py <folder of the downloads> [ground ...]   ->  game/vista/snd/steps/<ground>/<gait>-<a|b><n>.mp3 and steps/sounds.json. a and b are his two feet, as they came one after the other in the recording.
+   Nothing is layered but the sleeve that goes with the arm of the sprint. Recordings: ../real/sources.json"""
+import sys, os, glob, json, subprocess, numpy as np, soundfile as sf
+from scipy import signal
+from scipy.ndimage import uniform_filter1d as u, minimum_filter1d
+H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; OUT = H+'/../../../../game/vista/snd/steps'; DL = sys.argv[1]
+lin = lambda d: 10**(d/20); db = lambda x: 20*np.log10(np.maximum(x, 1e-9))
+# ground: gait: (recording, from, to, seconds between two steps of it at most .., how long a step may last, high shelf dB (from_ which pitch on), body dB, how far the first instant may stand out, how many of each foot)
+WAY = {
+ 'stone': {'walk': [('fs_777673', [(2.5, 15.5), (18, 36), (42, 52), (97, 108)]), dict(gap=.40, L=.34, air=-7, low=-3, over=2.5, n=7)],
+           'run': [('fs_777673', [(61.2, 74)]), dict(gap=.25, L=.27, air=-5, low=-3, n=8)],
+           'sprint': [('fs_777673', [(80, 89.4)]), dict(gap=.22, L=.235, air=-3, low=-3, n=6, push=True)]},
+ 'boards': {'walk': [('jv_bootwood', [(2, 13.9), (13.9, 21.6), (24.6, 30.3)]), dict(gap=.38, L=.34, air=5, from_=900, low=-7, n=7)],
+            'run': [('jv_rl1108', [(8.2, 16.35)]), dict(gap=.23, L=.27, air=-4, low=-4, n=8)],
+            'sprint': [('jv_rl1108', [(5.1, 8.5), (1.2, 3.05)]), dict(gap=.2, L=.235, air=1, low=-4, n=6, push=True)]}}
+# the loudest twentieth of a second, as the ear weighs it (../audit/measure.py), of each gait before the game's own level (js/sound.js: KIND). The same for every ground: the sets differ in KIND, not here
+LOUD = -22.
+SLEEVE = [('jv_clothes1', t) for t in (4.05, 7.85, 18.75, 23.2, 34.5)]+[('jv_clothes2', t) for t in (17.3, 21.85)]
+
+def load(k):
+    x, s = sf.read(glob.glob(f'{DL}/{k}/a.*')[0], always_2d=True); x = x.mean(1); g = np.gcd(s, SR); return signal.resample_poly(x-x.mean(), SR//g, s//g) if s != SR else x-x.mean()
+def sos(x, f, kind, n=2): return signal.sosfiltfilt(signal.butter(n, f, kind, fs=SR, output='sos'), x)
+def quiet(x, much=14):
+    """the street or the room between his steps is let down, not cut away: what stands out of it stays whole"""
+    f, t, S = signal.stft(x, SR, nperseg=1024, noverlap=768); P = abs(S)**2; n = np.percentile(u(P, 9, axis=1), 12, axis=1, keepdims=True)*2.2; g = np.maximum(1-n/np.maximum(P, 1e-15), 0)**.5; g = u(u(g, 3, axis=1), 3, axis=0); y = signal.istft(S*np.maximum(g, lin(-much)), SR, nperseg=1024, noverlap=768)[1]; return np.pad(y, (0, max(0, len(x)-len(y))))[:len(x)]
+def contacts(x, gap, dyn=17):
+    """the moment each boot touches: where the sound first stands out"""
+    y = sos(x, [70, 9000], 'band'); e = np.sqrt(np.maximum(u(y**2, 288), 0))[::48]; d = db(e); S = 10*np.log10(u(e**2, 60)+1e-12); w = int(gap*600); pk = np.percentile(S, 98.5); T = []
+    for i in range(3, len(S)-3):
+        a = max(0, i-w)
+        if S[i] == S[a:i+w].max() and S[i] > pk-dyn: a = max(0, i-90); q = d[a:i+40]; h = int(np.argmax(q > q.max()-9)); T.append((a+h)/1000)
+    return T
+def even(x, W):
+    """what rings in the floor (or in the room) over the rest of it is let down by W, the same for every step of the passage"""
+    return np.fft.irfft(np.fft.rfft(x, 2**16)*W, 2**16)[:len(x)]
+def floor_(C):
+    f = np.fft.rfftfreq(2**16, 1/SR); P = np.mean([abs(np.fft.rfft(c, 2**16))**2/(c**2).sum() for c in C], 0); g = np.geomspace(70, 5000, 110); Q = 10*np.log10([P[(f >= q*.975) & (f < q*1.025)].mean()+1e-20 for q in g]); e = np.clip(Q-u(Q, 27, mode='nearest')-1.5, 0, 12)*.85; return lin(-np.interp(np.log(np.maximum(f, 1)), np.log(g), u(e, 3), 0, 0)), float((Q-u(Q, 27, mode='nearest')).max())
+def shelf(x, f, g): """all above f by g dB"""; n = len(x)+4096; F = np.fft.rfft(x, n); q = np.fft.rfftfreq(n, 1/SR); return np.fft.irfft(F*lin(g/(1+(f/np.maximum(q, 1))**3)), n)[:len(x)]
+def under(x, f, g): """all below f by g dB"""; n = len(x)+4096; F = np.fft.rfft(x, n); q = np.fft.rfftfreq(n, 1/SR); return np.fft.irfft(F*lin(g/(1+(np.maximum(q, 1)/f)**4)), n)[:len(x)]
+def soft(x, over=5.):
+    """the first instant may stand `over` dB above the forty thousandths round it, no more: a boot is set down, it does not strike"""
+    p = np.sqrt(np.maximum(u(x**2, 96), 1e-14)); s = np.sqrt(np.maximum(u(x**2, 1920), 1e-14)); g = np.minimum(1, s*lin(over)/p); return x*u(minimum_filter1d(g, 96), 96)
+def k50(x):
+    b, a = [1.53512485958697, -2.69169618940638, 1.19839281085285], [1., -1.69065929318241, .73248077421585]; y = signal.lfilter([1., -2., 1.], [1., -1.99004745483398, .99007225036621], signal.lfilter(b, a, np.pad(x, (0, 2400)))); return 10*np.log10(u(y**2, 2400).max()+1e-12)
+def feel(c): X = abs(np.fft.rfft(c, 2**14))**2; f = np.fft.rfftfreq(2**14, 1/SR); return np.array([10*np.log10(X[(f >= a) & (f < b)].sum()/X.sum()+1e-6) for a, b in zip((60, 150, 300, 600, 1200, 2400, 4800), (150, 300, 600, 1200, 2400, 4800, 12000))])
+def chirps(c): """a bird, a voice: one pitch that stands alone between 1.5 and 7 kHz"""; f, t, S = signal.stft(c, SR, nperseg=2048, noverlap=1536); P = abs(S[(f > 1500) & (f < 7000)])**2; return float(np.median(10*np.log10(P.max(0)/(np.median(P, 0)+1e-15))))
+
+def make(ground, gait):
+    (key, spans), o = WAY[ground][gait]; X = quiet(load(key)); X = sos(X, 55, 'high'); raw = []
+    for s, (a, b) in enumerate(spans):
+        T = [t+a for t in contacts(X[int(a*SR):int(b*SR)], o['gap'])]; g = np.median(np.diff(T)); k = 0
+        for i, t in enumerate(T[:-1]):
+            if i: k += max(1, round((t-T[i-1])/g))       # which foot: every second one, also where one was not heard
+            if T[i+1]-t < g*.72 or T[i+1]-t > g*1.6: continue
+            L = min(o['L'], T[i+1]-t-.045); c = X[int((t-.014)*SR):int((t+L)*SR)].copy(); raw.append(dict(t=t, s=s, foot=k % 2, c=c, gap=g))
+    W, hol = floor_([r['c'] for r in raw])
+    for r in raw:
+        c = soft(even(r['c'], W), o.get('over', 5)); c = under(shelf(c, o.get('from_', 3200), o['air']), 130, o['low']); n = len(c); a, z = int(.010*SR), int(.07*SR); c[:a] *= np.sin(np.linspace(0, np.pi/2, a))**2; c[-z:] *= np.cos(np.linspace(0, np.pi/2, z))**2
+        if o.get('push'):      # the ball of the foot, not the heel: it is off the ground again at once
+            t = np.arange(n)/SR; c *= lin(np.interp(t, [0, .10, .17, .235], [0, 0, -5, -14]))
+        r['c'] = c; r['f'] = feel(c); r['k'] = k50(c); r['b'] = chirps(c)
+    # two walks of one passage may begin on different feet: each is laid so that its feet fit those of the first
+    ref = None
+    for s in range(len(spans)):
+        M = [np.mean([r['f'] for r in raw if r['s'] == s and r['foot'] == q], 0) if any(r['s'] == s and r['foot'] == q for r in raw) else None for q in (0, 1)]
+        if M[0] is None or M[1] is None: continue
+        if ref is None: ref = M; continue
+        if sum(abs(M[q]-ref[q]).sum() for q in (0, 1)) > sum(abs(M[1-q]-ref[q]).sum() for q in (0, 1)):
+            for r in raw:
+                if r['s'] == s: r['foot'] ^= 1
+    mid = np.median([r['f'] for r in raw], 0); lv = np.median([r['k'] for r in raw]); rng = np.random.default_rng(7); got = []
+    for q in (0, 1):
+        R = [r for r in raw if r['foot'] == q]; me = np.median([r['f'] for r in R], 0); R.sort(key=lambda r: abs(r['f']-me).mean()+.5*abs(r['k']-lv)+max(0, r['b']-16)*.6); R = R[:o['n']]; got.append(R)
+    lv = [np.mean([r['k'] for r in R]) for R in got]; dif = np.clip((lv[0]-lv[1])/2, -1, 1); d = f'{OUT}/{ground}'; os.makedirs(d, exist_ok=True); [os.remove(p) for p in glob.glob(f'{d}/{gait}-*')]; L = []
+    import imageio_ffmpeg; ff = imageio_ffmpeg.get_ffmpeg_exe()
+    for q, R in enumerate(got):
+        for i, r in enumerate(R):
+            c = r['c']
+            if o.get('push'):
+                k, t = SLEEVE[(i*2+q) % 7]; y = load(k)[int(t*SR):int((t+.26)*SR)]; y = sos(y, [250, 5000], 'band'); y = np.pad(y*np.interp(np.arange(len(y))/SR, [0, .07, .16, .26], [0, 1, .5, 0]), (0, 0)); c = np.pad(c, (0, max(0, len(y)-len(c)))); c[:len(y)] += y*lin(k50(c)-15-k50(y))
+            # each keeps something of how loud it was: 1.5 dB either way, and the heavier foot stays the heavier
+            want = LOUD+(dif if q == 0 else -dif)+np.clip((r['k']-lv[q])*.5, -1.5, 1.5); c = c*lin(want-k50(c)); assert abs(c).max() < .98, (ground, gait, abs(c).max()); c = np.pad(c, (0, int(.01*SR)))
+            n = f'{gait}-{"ab"[q]}{i}'; w = f'{d}/{n}.wav'; sf.write(w, c, SR); subprocess.run([ff, '-v', 'error', '-y', '-i', w, '-map_metadata', '-1', '-c:a', 'libmp3lame', '-q:a', '3', w[:-3]+'mp3'], check=True); os.remove(w); L.append({'file': f'{ground}/{n}.mp3', 'group': f'{ground}_{gait}_{"ab"[q]}', 'lufs': LOUD})
+    print(f'{ground} {gait}: {len(raw)} steps {raw[0]["gap"]*1000:.0f} ms apart, kept {[len(R) for R in got]}, rang {hol:.1f} dB, feet differ {abs(np.mean([r["f"] for r in got[0]], 0)-np.mean([r["f"] for r in got[1]], 0)).mean():.1f} dB, {lv[0]-lv[1]:+.1f} loud', flush=True); return L, [key]+(sorted({k for k, _ in SLEEVE}) if o.get('push') else [])
+
+if __name__ == '__main__':
+    import concurrent.futures as cf; ask = sys.argv[2:] or list(WAY); jobs = [(g, m) for g in ask for m in WAY[g]]; p = OUT+'/sounds.json'; os.makedirs(OUT, exist_ok=True); old = json.load(open(p)) if os.path.exists(p) else []
+    with cf.ProcessPoolExecutor(6) as ex: R = list(ex.map(make, *zip(*jobs)))
+    L = [l for l in old if l['file'].split('/')[0] not in ask]+[l for r, _ in R for l in r]; open(p, 'w', newline='\n').write('[\n'+',\n'.join(' '+json.dumps(l) for l in L)+'\n]\n')
+    S = json.load(open(H+'/../real/sources.json', encoding='utf8')); q = H+'/used.json'; U = json.load(open(q)) if os.path.exists(q) else {}
+    for (g, m), (_, k) in zip(jobs, R): U[f'{g}/{m}'] = k
+    open(q, 'w', newline='\n').write(json.dumps(U, indent=1)+'\n'); ks = sorted({k for v in U.values() for k in v}); miss = [k for k in ks if k not in S]
+    line = lambda k: f"| {k} | [{S[k].get('title') or S[k]['file'].split('/')[-1]}]({S[k].get('page') or 'https://archive.org/details/'+S[k]['item']}) | {S[k].get('by') or 'the archive named on its page'} |" if k in S else f'| {k} | ? | ? |'
+    open(OUT+'/README.md', 'w', encoding='utf8', newline='\n').write('# The hero\'s steps\n\nMade by `tools/vista/sound/steps/steps.py`: single footfalls out of passages in which one person walks, runs and sprints in boots. Cut, filtered, set to one level; nothing is synthesised. All recordings are Creative Commons Zero 1.0 (public domain), said so on their own pages when they were fetched (2027-01-01).\n\n| set | recordings |\n|---|---|\n'+''.join(f'| {k} | {", ".join(v)} |\n' for k, v in sorted(U.items()))+'\n| recording | title | author |\n|---|---|---|\n'+'\n'.join(map(line, ks))+'\n'); print(len(L), 'takes listed', *(['MISSING IN sources.json:', *miss] if miss else []))
