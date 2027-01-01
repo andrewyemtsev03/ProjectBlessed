@@ -10,7 +10,7 @@
 "./js/fight-choir.js":"./js/place-choir.js"},
 "scopes":{"./js/fight-cast.js":{"./js/place-shrine.js":"./js/place-shrine.js","./js/hero.js":"./js/hero.js"},"./gpu/fight-fx.js":{"./js/fight-fx.js":"./js/fight-fx.js"},"./js/fight-fx.js":{"./js/pipeline.js":"./gpu/fight-shim.js"},"./gpu/foes/bellwraith.js":{"./js/bellwraith.js":"./js/bellwraith.js"},"./gpu/foes/lastdoor.js":{"./js/lastdoor.js":"./js/lastdoor.js"},"./gpu/foes/lastdoor-light.js":{"./js/lastdoor-light.js":"./js/lastdoor-light.js"}}}</script>
 <!-- ?demo=1: everything there is, in every fight. It is the trial of the Uniques (arsenal=1) and of the moves out of movement (moves=1) at once, with a full bag that is gone with the page (js/unique/arsenal.js: DEMO) -->
-<script>{const q=new URLSearchParams(location.search);if(q.get('place')==='shore'&&!q.has('enemy'))q.set('enemy','shore');if(q.get('demo')==='1'&&!(q.has('enemy')&&q.has('arsenal')&&q.has('moves'))){for(const[k,v]of[['enemy','dead'],['arsenal','1'],['moves','1']])if(!q.has(k))q.set(k,v);history.replaceState(null,'','?'+q)}if(q.get('place')!=='shrine'){q.set('place','shrine');history.replaceState(null,'','?'+q)}}</script>
+<script>{const q=new URLSearchParams(location.search);if(q.get('place')==='shore'&&!q.has('enemy'))q.set('enemy','shore');if(q.get('demo')==='1'&&!(q.has('enemy')&&q.has('arsenal')&&q.has('moves'))){for(const[k,v]of[['enemy','dead'],['arsenal','1'],['moves','1']])if(!q.has(k))q.set(k,v);history.replaceState(null,'','?'+q)}if(q.get('place')!=='shrine'){q.set('place','shrine');history.replaceState(null,'','?'+q)}if(q.get('dev')==='1')document.documentElement.classList.add('dev')}</script>
 <style>
 html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#cdbf9f;font:14px/1.5 Georgia,"Times New Roman",serif}
 #view{display:block;width:100vw;height:100vh;touch-action:none;outline:0;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M16 3v9M16 20v9M3 16h9M20 16h9' stroke='%23000' stroke-width='4'/%3E%3Cpath d='M16 4v7M16 21v7M4 16h7M21 16h7' stroke='%23d8c9a0' stroke-width='1.6'/%3E%3C/svg%3E") 16 16,crosshair}
@@ -18,6 +18,7 @@ html,body{margin:0;height:100%;background:#050608;overflow:hidden;color:#cdbf9f;
 #panel b{color:#cfc3a3;font-weight:400}#panel .k{color:#a0957c}#panel .k b{margin-left:12px}
 #panel.nofps .f{display:none}#prof{position:fixed;right:20px;top:16px;margin:0;font:12px/1.45 Consolas,monospace;color:#b9ae92;background:#0009;padding:10px 14px}
 .bare #panel,.bare #prof,.bare #foes{display:none}
+/* the read-out for whoever builds it, and its keys: seen only with ?dev=1. It is written all the same, the tests read it there */html:not(.dev) :is(#panel,#prof){display:none}
 /* eleven names in one row from 1600 pixels on: letters and gaps go with the width. Narrower than that two even rows. A name is never broken */#foes{position:fixed;z-index:6;left:8px;right:8px;top:clamp(12px,1.6vw,26px);text-align:center;text-wrap:balance;font-size:clamp(13px,.86vw,17px);line-height:1.35;transition:opacity .8s .4s;text-shadow:var(--ink,0 1px 3px #000,0 0 12px #000)}#foes a{display:inline-block;white-space:nowrap;color:#a89d86;text-decoration:none;margin:0 clamp(5px,.4vw,16px);padding:4px 2px;border-bottom:1px solid transparent}#foes a:hover{color:#eadcb8}#foes a.now{color:#d9c79c;border-color:#c98f3c}/* his name and his bar stand in the same place: the row is gone the moment they come, and comes when they have faded */#foes.off{opacity:0;visibility:hidden;transition:none}
 #load{position:fixed;inset:0;z-index:5;background:#050608;display:grid;place-content:center;gap:14px;text-align:center;transition:opacity 1.2s}#load.gone{opacity:0;pointer-events:none}
 #load h1{font-weight:400;letter-spacing:.06em;font-size:26px;margin:0;color:#d9c79c}#load p{margin:0;color:#837b68;max-width:460px}#load i{display:block;width:260px;height:1px;background:#2b2619;margin:0 auto}#bar{display:block;height:1px;background:#c98f3c;transform:scaleX(0);transform-origin:left;transition:transform .3s}#load.bad i{display:none}
@@ -40,6 +41,8 @@ const look=()=>{requestAnimationFrame(look);const F=window.FIGHT;n.classList.tog
 <!-- what he holds and carries, on the middle mouse button -->
 <script type="module" src="./js/ui-inventory.js"></script>
 <script type="module" src="./js/hero-worn.js"></script>
+<!-- what one sees while it is paused, on P -->
+<script type="module" src="./js/ui-pause.js"></script>
 <!-- what a chest or a boss gives him -->
 <script type="module" src="./js/loot-reveal.js"></script>
 <script type="module" src="./js/more-snd.js"></script>
