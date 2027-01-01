@@ -4,7 +4,7 @@
 // It also gives brothers to sounds that came round too often (EXTRA): they join the list of the fight's own player once they are read, so that nothing is ever asked for that is not there. Files: snd/fight/more/, made by tools/vista/sound/more/more.py. Proof: tools/vista/sound/more/more.mjs
 export const SET={steam:4,burn:4,frostway:4,plunge:2,depth:2,cloak:5,rollsand:5,ui_open:3,ui_close:3,ui_lift:5,ui_put:5,ui_no:4,ui_look:6,card_turn:3,card_land:3};
 // the fight's name for it: [file, how many]
-export const EXTRA={wound:['wound',3],roll:['roll',3],'wheel/dig':['dig',4],'crow/crowhit':['crowhit',3],'hand/handhit':['handhit',3],swordwood:['swordwood',3],daggerwood:['daggerwood',3],torchwood:['torchwood',3],thornwood:['thornwood',3],swordglass:['swordglass',3],daggerglass:['daggerglass',3],torchglass:['torchglass',3],thornglass:['thornglass',3]};
+export const EXTRA={wound:['wound',3],roll:['roll',3],'wheel/dig':['dig',4],'hand/handhit':['handhit',3]};
 const DIR=new URL('../snd/fight/more/',import.meta.url),read=f=>fetch(new URL(f+'.wav',DIR)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 export class More{
  constructor(F,{arms=null,sheet=null,loot=null,place=null,ear=null}={}){this.F=F;this.S=F.snd;this.place=place;this.ear=ear;this.last={};this.due=[];this.was=F.state;

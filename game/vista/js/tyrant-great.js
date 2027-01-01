@@ -15,7 +15,7 @@ export class Great{
  set cam(c){this.r.cam=c}
  enter(w){this.world=w;w.join(this);w.own?.known?.(this.root);this.r.cam??=w.cam||globalThis.VISTA?.rig?.cam||null}
  play(n,{fade,loop,speed=1}={}){if(!CLIPS[n])n='idle';const L=CLIPS[n].len/speed;if(n==='flinch'){return L}this.name=n;this.loops=loop&&!CLIPS[n].loop;if(this.fresh){this.first=[n,speed];return L}const p=this.r.pose;if(p.name===n&&p.chained&&p.t<.1){p.speed=speed;return L}this.r.play(n,{speed,...fade===0&&{fade}});if(n!=='dazed')this.crashed=false;return L}
- flinch(k,x=0,z=0){this.r.hit(x,z,k==='glance'?.25:.6)}
+ /* w: the weight of the blow. Four times as heavy is not four times as far: a dagger .6, a longsword 1, the thorn-iron 1.6, a relic 2.4 at most. What slides off its hide goes less than half as deep */flinch(k,x=0,z=0,w=1){this.r.hit(x,z,Math.min(2.4,Math.max(.45,w)**.7)*(k==='glance'?.45:1))}
  told(k){if(k==='crash')this.crashed=true}
  guide(g){this.g=g}
  // put down anew. If it only lies down where it stood, it lies down; else it is there already

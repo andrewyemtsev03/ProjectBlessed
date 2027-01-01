@@ -11,16 +11,20 @@ Nothing in the code plays these. Loudness is settled in the files: play them at 
 | `weapon/thornbury` | 3 | 0.85 s | the blade goes into stone (`buries`) |
 | `weapon/thornfree` | 3 | 0.54-0.62 s | it is torn out (`frees`); loose at .2 s |
 | `weapon/thornbell` | 3 | 0.62 s | on the Bellwraith |
-| `weapon/thornwood` | 3 | 0.51-0.58 s | on oak, straw figures: Wheel, Scythecrow, Last Door |
-| `weapon/thornglass` | 3 | 0.52 s | on the Bottled Hand |
-| `weapon/swordwood` | 3 | 0.31 s | the longsword on wood |
-| `weapon/swordglass` | 3 | 0.31 s | the longsword on the Hand. On the bell it is `dent0-4` |
+| `weapon/thornwood` | 6 | 0.48 s | on oak: the Broken Wheels, the Last Door. The darkest of all |
+| `weapon/thornglass` | 8 | 0.46-0.48 s | on glass: the Bottled Hand, Our Lady |
+| `weapon/swordwood` | 6 | 0.21-0.22 s | the longsword on oak |
+| `weapon/swordglass` | 8 | 0.23-0.26 s | the longsword on glass. On the bell it is `dent0-4` |
 | `weapon/daggerbell` | 3 | 0.21 s | a tick of a narrow point and a short scratch |
-| `weapon/daggerwood` | 3 | 0.17 s |  |
-| `weapon/daggerglass` | 3 | 0.19 s |  |
+| `weapon/daggerwood` | 7 | 0.11 s |  |
+| `weapon/daggerglass` | 7 | 0.11-0.15 s |  |
 | `weapon/torchbell` | 3 | 0.42 s | a burning club: dull, a breath of flame, embers |
-| `weapon/torchwood` | 3 | 0.42-0.50 s |  |
-| `weapon/torchglass` | 3 | 0.42 s |  |
+| `weapon/torchwood` | 8 | 0.36 s |  |
+| `weapon/torchglass` | 8 | 0.36 s |  |
+| `weapon/<weapon>straw` | 7, Thorn-iron 6 | 0.13-0.50 s | all four, on the Scythecrow |
+| `weapon/<weapon>bone` | 6 | 0.15-0.58 s | all four, on the Frozen Dead: the wood sets of 2026-12, kept for them |
+
+**Since 2027-01-01** glass, oak and straw are each their own for each weapon, and bone too. Which word of an enemy means which material stands in `MET` (`js/weapons-fight.js`): `oak` and `door-hit` wood, `wheel/oak` straw, `bone` bone, `hand/handhit` and `lady/pane` glass, `dent` the bell. The code quoted further down is older than that.
 
 **Wired on 2026-12-28** (Finn). `js/weapons-fight.js` holds the lines below with these changes: `bury` stays loaded (the ring of a relic plays it, `weapons-plain.js`); the thorn blade's blows are played at 1.3 times their level; one stroke through several targets plays the first at full level, the others at half, 22 ms apart; the planted guard's shove plays `thornfree` as the point comes out of the stone; a caught blow plays what he holds up on what struck it (`turned`), both weapons if he holds two, instead of the old chain; the straw men of the try-out page sound of the weapon on wood. Relics keep the enemy's own "struck". Storm and fight leave the page through one soft ceiling (`sound.js`: `out`), so that they do not clip together. Tests: `node test.mjs <bell|wheel|crow|door|hand|lady>-blows` and `<bell|wheel|door|hand|lady>-level` in `tools/vista/fight`. What follows is how it was before.
 
@@ -102,7 +106,7 @@ this.fire.light(b.target,b.burn);this.meets=null;if(s.two)
 
 The practice page (`weapons-page.js`) plays `straw` and `oak` for its figures outside of `land`; for the weapon's own there: `F.snd.play((b.strike.sound||'sword')+'wood',{w:.08})` instead of `F.snd.play('oak',...)`.
 
-An enemy with his own list needs nothing: `bring` adds these to whoever is fought. Our Lady's glass plays her own `lady*` sounds and is not touched by this.
+An enemy with his own list needs nothing: `bring` adds these to whoever is fought. Our Lady's glass plays her own `lady*` sounds, and since 2027-01-01 the weapon's `glass` beside them (`lady/pane`, `fight-lady.js`: `cut`).
 
 ## The pack of small Wheels (`wheel/`, for Finn)
 
