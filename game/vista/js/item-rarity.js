@@ -1,6 +1,8 @@
 // Tier rules apply to instances, independently of the weapon or relic id.
 // Affixes and unique moves are descriptions only. No rolls, stats or save data here.
+// Ids, as items, saves and effects carry them. The player reads elementWord(id): the owner renamed the element Bless to Grace (2 Jan 2027), its id stayed 'Bless'.
 export const INFUSIONS=Object.freeze(['Chaos','Bless','Fate']);
+export const elementWord=id=>id==='Bless'?'Grace':id;
 export const TIER_RULES=Object.freeze({
  Common:Object.freeze({minAffixes:0,maxAffixes:0}),
  Uncommon:Object.freeze({minAffixes:1,maxAffixes:1}),

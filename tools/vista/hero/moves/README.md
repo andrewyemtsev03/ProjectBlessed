@@ -51,7 +51,7 @@ The fire of its six specials was gas (`js/chain-gas.js`, `gpu/wgsl/chain-gas*.wg
 
 To try a pair at once: `gpu-fight.html?enemy=dead&bag=0&hands=longsword+longsword` (left+right: `longsword`, `dagger`, `torch`, `pistol`). Only with `bag=0`, so nothing the player has saved is read or written.
 
-They belong to the ordered pair of weapon **types** (`TYPES`, `typeOf`; a weapon may say `"type"` itself in weapons.json), never to one weapon; what takes both hands has no part in it. `ELEMENTS` has the colours of Chaos, Bless and Fate, `F.combo.chain.elementOf(strike)` says which one a move has: put another function there to give a single sword one.
+They belong to the ordered pair of weapon **types** (`TYPES`, `typeOf`; a weapon may say `"type"` itself in weapons.json), never to one weapon; what takes both hands has no part in it. `ELEMENTS` has the colours of Chaos, Grace (id `Bless`) and Fate, `F.combo.chain.elementOf(strike)` says which one a move has: put another function there to give a single sword one.
 
 A clip with `air: [from, to]` and `lands` leaves the ground: there his legs are the clip's (`L`, `R` in the keys), he only travels in the air, and stands still from landing until the next blow may come.
 

@@ -26,7 +26,7 @@ Dark fantasy action RPG in the browser (three.js, no build step). Painted isomet
 
 ## What the owner wants
 
-- The game is not about candles. Normal health bar. Three elements: Bless, Chaos, Fate.
+- The game is not about candles. Normal health bar. Three elements: Grace, Chaos, Fate.
 - Sounds are never musical. The Bellwraith only sounds like a bell and metal. Rain level is right as it is.
 - Look: realistic and AAA, never cartoony. Every place has its own mood (frozen shrine, burning field, bright dinosaur beach, and rainy night places too): the game is not defined by rain and night. See design/VISION.md.
 - Worlds are crafted by hand, not procedurally generated.
