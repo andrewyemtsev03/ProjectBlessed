@@ -5,6 +5,8 @@ export const HELD=new Set([
  'steps-sand',
  'steps-paving',
  'steps-slab',
+ 'steps-snow',
+ 'steps-deepsnow',
  'mjolnir-blows',   // the plain blow by what it meets (mjolnir/mjolnir-flesh .. bone), and the bare iron made anew (mjolnir-hit)
  'hanged-hand',     // fight/relic/hand*
  'door-warnings',   // fight/door/dr_warn_pull
