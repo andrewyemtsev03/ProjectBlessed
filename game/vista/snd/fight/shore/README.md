@@ -207,6 +207,9 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | flyer-scream0.wav | fs_397690 |
 | flyer-scream1.wav | fs_397690 |
 | flyer-scream2.wav | fs_397690 |
+| flyer-scream3.wav | fs_397690 |
+| flyer-scream4.wav | fs_397690 |
+| flyer-scream5.wav | fs_397690 |
 | flyer-beat0.wav | fs_572216 |
 | flyer-beat1.wav | fs_572216 |
 | flyer-beat2.wav | fs_711122 |
@@ -223,10 +226,15 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | runner-bark2.wav | fs_397655 |
 | runner-bark3.wav | fs_397655 |
 | runner-bark4.wav | fs_397655 |
+| runner-bark5.wav | fs_825293 |
+| runner-bark6.wav | fs_825293 |
 | runner-yelp0.wav | fs_561726 |
 | runner-yelp1.wav | fs_561726 |
 | runner-yelp2.wav | fs_397655 |
 | runner-yelp3.wav | fs_561726 |
+| runner-yelp4.wav | fs_561726 |
+| runner-yelp5.wav | fs_561726 |
+| runner-yelp6.wav | fs_561726 |
 | runner-wade0.wav | s_puddle, x_run |
 | runner-wade1.wav | s_puddle, x_run |
 | runner-wade2.wav | s_puddle, x_run |
@@ -234,7 +242,15 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | runner-wade4.wav | s_puddle, x_run |
 | runner-wade5.wav | s_puddle, x_run |
 | runner-wade6.wav | s_puddle, x_run |
+| surf-rattle0.wav | fs_437933, fs_675513, jv_wringwet |
+| surf-rattle1.wav | fs_437933, fs_675513, jv_wringwet |
+| surf-rattle2.wav | fs_527844, fs_675513, jv_wringwet |
+| surf-rattle3.wav | fs_437933, fs_675513, jv_wringwet |
 | surf-choke0.wav | fs_527844, jv_horsebreath, jv_spillconc |
+| surf-choke1.wav | fs_437933, fs_675513, jv_wringwet |
+| surf-choke2.wav | fs_527844, fs_675513, jv_wringwet |
+| surf-choke3.wav | fs_437933, fs_675513, jv_wringwet |
+| surf-choke4.wav | fs_437933, fs_675513, jv_wringwet |
 
 | recording | title, author, licence |
 |---|---|
@@ -270,6 +286,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_635045 | [Flesh Stabs and Slashes](https://freesound.org/s/635045/), by sillygrizzlies, CC0 |
 | fs_635049 | [Flesh Stabs and Slashes 2](https://freesound.org/s/635049/), by sillygrizzlies, CC0 |
 | fs_637641 | [knife slice cut saw flesh butcher.flac](https://freesound.org/s/637641/), by kyles, CC0 |
+| fs_675513 | [S27-21 Alligator hiss twice.wav](https://freesound.org/s/675513/), by craigsmith, CC0 |
 | fs_697398 | [Watermelon Ripping](https://freesound.org/s/697398/), by CJspellsfish, CC0 |
 | fs_704771 | [Tear/Skin Gore](https://freesound.org/s/704771/), by Err0rC0de, CC0 |
 | fs_711122 | [Large Wings / Superhero Cape Foley](https://freesound.org/s/711122/), by Cultureshock007, CC0 |
@@ -278,6 +295,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fs_743230 | [Bone Carving](https://freesound.org/s/743230/), by qubodup, CC0 |
 | fs_752214 | [Cutting Ripe Watermelon](https://freesound.org/s/752214/), by qubodup, CC0 |
 | fs_760374 | [Chopping Lettuce on a Cutting Board](https://freesound.org/s/760374/), by Colonnades, CC0 |
+| fs_825293 | [Haigur-1](https://freesound.org/s/825293/), by inspire153, CC0 |
 | fs_832436 | [Fox screaming during the night](https://freesound.org/s/832436/), by felix.blume, CC0 |
 | fs_841318 | [Water Melon Stabs and impacts](https://freesound.org/s/841318/), by Cam_Alexander, CC0 |
 | fs_870180 | [Water Poured onto a Burning Fireplace – Hissing Steam and Sizzling Embers](https://freesound.org/s/870180/), by bassimat, CC0 |

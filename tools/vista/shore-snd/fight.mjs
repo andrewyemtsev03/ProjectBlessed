@@ -1,6 +1,6 @@
 // The three dinosaurs' Sound classes in real fights, without a page: the rules of js/roam-pack.js and roam-beast.js (the field and the hero of ../roam/bots.mjs, the tables of js/roam-trial.js) tell, the classes answer through js/roam.js's own voice(), and a stand-in for the audio context writes down what starts when, how loud and until when.
 //   node tools/vista/shore-snd/fight.mjs [--out folder]     --out: runner.wav, stalker.wav, flyer.wav, the fights as they would sound, without storm, echo and limiter (15 s)
-import {readdirSync,mkdirSync} from 'node:fs';import {pathToFileURL} from 'node:url';import {ROOT,SND,said,missing,desk,mix,loud,wav} from './desk.mjs';
+import {held} from '../../../game/vista/js/unheard.js';import {readdirSync,mkdirSync} from 'node:fs';import {pathToFileURL} from 'node:url';import {ROOT,SND,said,missing,desk,mix,loud,wav} from './desk.mjs';
 const i0=process.argv.indexOf('--out'),dir=i0<0?'':process.argv[i0+1];let bad=0;const ok=(t,yes,d='')=>{if(!yes)bad++;console.log((yes?'  ok    ':'  FAILS ')+t+(d!==''?'   '+d:''))};
 // the page, as far as a sound asks for it
 const log=console.log;console.log=()=>{};const {world}=await import('../roam/bots.mjs');console.log=log;process.exitCode=0;const {RUNNER,FLYER,STALKER}=await import(pathToFileURL(ROOT+'game/vista/js/roam-trial.js')),{push}=await import(pathToFileURL(ROOT+'game/vista/js/hit-force.js'));
@@ -14,7 +14,7 @@ async function fight(id,K,{many,seed=1,secs=24,dmg=36,every=.45,wide=1.5,start=8
  Math.random=R;return{c,told,most,V,secs:w.W.t,n:c.log.reduce((o,s)=>(o[s.name]=(o[s.name]||0)+1,o),{})}}
 const over=(L,n)=>{const S=L.filter(s=>s.name===n).sort((a,b)=>a.t-b.t);return S.some((s,i)=>i&&s.t<S[i-1].end-.005)};
 function common(id,f){globalThis.KEEP?.push({id,log:f.c.log,secs:f.secs,tells:f.tells});const {told,c}=f,S=c.log,draws=told.filter(e=>e.n==='draws'),T=S.filter(s=>f.tells.includes(s.name));
- ok('every sound of its list is a file, and is there',!missing.size&&Object.entries(mods[id].LIST).every(([k,n])=>readdirSync(SND+'shore').filter(q=>new RegExp(`^${k}\\d+\\.wav$`).test(q)).length===n),[...missing].join(' '));
+ ok('every sound of its list is a file, and is there',!missing.size&&Object.entries(mods[id].LIST).every(([k,n])=>readdirSync(SND+'shore').filter(q=>new RegExp(`^${k}\\d+\\.wav$`).test(q)).length===n+({'flyer-scream':held('flyer-screams')?1:0,'surf-rattle':held('stalker-rattles')?2:0}[k]||0)/* made, but held back: js/unheard.js */),[...missing].join(' '));
  ok('every warning is heard, in the moment it begins',draws.length>3&&draws.every(e=>T.some(s=>Math.abs(s.t-e.t)<.03)),`${draws.length} blows announced`);
  ok('voices at once',f.most<=26,f.most+' of the 36 the desk has');const m=mix(S,f.secs),L=loud(m);f.mix=m;f.L=L;/* one alone, the loudest there is, beside all of them together */const one=Math.max(...S.map(s=>{const t=s.t;return loud(mix([Object.assign(Object.create(s),{t:0,end:s.end-t,vol:{}})],s.end-t)).db}));ok('together they are little louder than the loudest one of them',L.db-one<6,`${L.db.toFixed(1)} dB beside ${one.toFixed(1)}, highest point ${L.peak.toFixed(2)}`);
  console.log('        '+Object.entries(f.n).sort().map(([k,n])=>k+' '+n).join(', '));if(dir){mkdirSync(dir,{recursive:true});wav(`${dir}/${id}.wav`,m,Math.min(1,.95/L.peak))}}

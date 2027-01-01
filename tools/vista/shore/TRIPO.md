@@ -2,6 +2,8 @@
 
 Every generation costs credits; each was submitted once. All `image_to_model`, family hd, `v3.5-20261108`, geometry detailed, PBR, delight on. Texture extreme (8K) for 1 to 5 and from 8 on, detailed (4K) for 6, 7 and 18. The pictures are in `art/` (sent as PNG, kept as WebP), painted with `make_image` after `design/approved/place-lost-shore.png`.
 
+**Count, 1 January 2027: 22 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Ten more may be used for landmarks of what is not dressed yet; of these none is used.
+
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|
 | 1 | horned-dinosaur statue | statue.webp | 01a2cb8c-f9ec-7620-b6c5-e488b0cb01cf | 01a2cb8f-0a7e-7500-bd61-484e75b04e3f | beach-statue-v1 |
@@ -23,6 +25,9 @@ Every generation costs credits; each was submitted once. All `image_to_model`, f
 | 17 | a great nest | nest.webp | 01a2cdb5-42d3-7078-8168-3d90fe6b06cb | 01a2cdba-879c-7a05-b694-d902686e1c53 | beach-nest-v1 |
 | 18 | an egg | egg.webp | 01a2cdb5-471c-75f0-b94d-cdaf2245c51f | 01a2cdb6-e402-7d0d-8c26-35d517f3db8e | beach-egg-v1 |
 | 19 | the arch before the sea cave | arch3.webp | 01a2cdb6-850c-7bd7-88e7-81a2bdfd52fc | 01a2cdb9-317c-73af-acde-c944ade5f069 | beach-arch-v1 |
+| 20 | the Tyrant's last kill, a crested plant eater | kill.webp | 01a2ceca-4838-7ba0-8e4c-3f7a5e439cd2 | 01a2cecb-d011-708f-b392-09a57d6c5461 | beach-kill-v1 |
+| 21 | the dead tree it scores with its claws | scored.webp | 01a2ceca-613e-7e99-a287-b0d3d834ce90 | 01a2cecc-f2b7-7b6c-86ae-cb75cefb559f | beach-scored-tree-v1 |
+| 22 | six loose bones, one sculpt | bones.webp | 01a2ceca-7550-7b8e-a5c3-6fc409177930 | 01a2cecc-0b77-76fd-a88a-b6e15a7da7ed | beach-loose-bones-v1 |
 
 No. 14 is called `wrack` in the game: `js/assets.js` takes whatever begins with "drift" for a drift of snow.
 
