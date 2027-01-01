@@ -5,7 +5,7 @@
 //   sized(box,c,mode)           how large (c: the unit of every length) and in which of MODES, names fitted to their plates
 // The numbers are those the fight reckons with (weapons.json through weapons.js: arsenal), nothing is written down twice but CHARGE.
 // A new thing needs its picture: tools/vista/ui/items.mjs (assets/ui/items/<id>-card.webp). One without is a plate with its words. The iron: tools/vista/ui/cards.mjs
-import {metadataFor as dataFor,rarityFor} from './item-rarity.js';import {shown,mark,lineOf,awake,CSS as ELEMENTS} from './card-element.js';import {gunStats,gunAffixLines} from './gun-affixes.js';import {traitSays} from './chaos-weapon.js';import {ITEMS} from '../assets/ui/items/index.js';
+import {metadataFor as dataFor,rarityFor} from './item-rarity.js';import {shown,mark,lineOf,awake,CSS as ELEMENTS} from './card-element.js';import {gunStats,gunAffixLines} from './gun-affixes.js';import {traitSays} from './chaos-weapon.js';import {ITEMS} from '../assets/ui/items/index.js';import {typeOf} from './hero-chain.js';
 // The bonuses of a gun belong to the thing (t.gunAffixes), never to its id: whoever draws a card passes the thing itself. bonuses(kit,id,t): what the card says of them; a weapon the kit does not know (away) speaks for itself
 const bonuses=(kit,id,t)=>kit?.weapons[id]&&!kit.weapons[id].scatter?[]:gunAffixLines(t?.gunAffixes);
 /* worn grey, moss, steel, deep violet, blood-gold: a rim on leather and a word on a card */const colors={Common:'#a39b8d',Uncommon:'#84994f',Rare:'#6a94bb',Mythic:'#9777c4',Unique:'#cb8236'};
@@ -84,7 +84,7 @@ const arrow=(n,o,low)=>n===o?'':`<i class="${n>o?'up':'down'}${n>o!==!!low?' goo
 const table=(cls,L,than)=>{if(!L.length)return'';return`<dl class="${cls}">${L.map(s=>{const o=than?.find(o=>o.k===s.k);return`<div><dt>${s.what}${o&&s.m?arrow(s.m,o.m):''}</dt> <dd>${s.much}${o&&o.much!==s.much?arrow(s.n,o.n,s.low):''}</dd></div>`}).join(' ')}</dl>`};
 // what both clicks together would be with this in one hand and what he holds in the other: [how, the move's name]
 export function pairs(H,id){const kit=H.kit,P=kit.pairs,w=kit.weapons[id],of=(a,b)=>P[a+'+'+b]||P[b+'+'+a]||P.any;if(w.scatter)return[];/* a gun has no move with the other hand */if(w.hands==='two')return P[id]?[['Both clicks',P[id].name,P[id].says]]:[];if(H.two)return[];
- const out=[];for(const [h,o] of [['l','r'],['r','l']]){const t=H[o].thing;if(!t||!w.moves[h]||kit.weapons[t.id].scatter)continue;const p=of(id,t.id);if(p&&!out.some(q=>q[3]===t.id))out.push([`Both clicks, with ${kit.weapons[t.id].name}`,p.kind==='independent'?p.says:p.name,p.says,t.id])}return out}
+ const out=[];for(const [h,o] of [['l','r'],['r','l']]){const t=H[o].thing;if(!t||!w.moves[h]||kit.weapons[t.id].scatter||typeOf(kit.weapons[t.id])===typeOf(w)/* two of the same have a click and a held move on each button (hero-dual.js) and none of both */)continue;const p=of(id,t.id);if(p&&!out.some(q=>q[3]===t.id))out.push([`Both clicks, with ${kit.weapons[t.id].name}`,p.kind==='independent'?p.says:p.name,p.says,t.id])}return out}
 
 // how he holds it, in words. single: a Unique that lies in one hand and still leaves no room for another
 export const grasp=w=>w.single?`In your ${w.fist==='l'?'left':'right'} hand`:'In both hands';

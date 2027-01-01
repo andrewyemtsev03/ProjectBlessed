@@ -37,7 +37,7 @@ export const FEEL={/* till then the dash of the Widow's Hook has his boots off t
   stagger_ring:{k:1,w:.90,stab:0,free:1,deep:.18,load:{turn:-.05,lean:-.08,sink:.03,push:-.05,off:0},drive:{turn:.04,lean:.12,sink:.09,push:.06,off:0},after:{turn:.04,lean:.08,sink:.10,push:.02,off:0,over:0},at:[[.27,{lean:-1.2,sink:2.6,push:-.6}]]}},
  /* the moments of each cast: till then he gathers (wind), till then it goes through him (cut), till then he is spent (flow); weapons.json has when it does something */casts:{stomp:{wind:.46,hit:.60,cut:.80,flow:1.14},ember_step:{wind:.05,hit:.19,cut:.20,flow:.26},frost_bind:{wind:.26,hit:.28,cut:.74,flow:.80},stagger_ring:{wind:.20,hit:.27,cut:.33,flow:.50}},
  special:.5,// so much of it under a move that has a body of its own
- lift:{from:3,full:12,high:.11,most:{gun_drop:5,for:.12},/* down again he hops into his stance */sets:{flow_storm_8:{at:.6,from:.8,full:4,high:.075}}},// a boot that a move of its own puts elsewhere is lifted there, not dragged: from so many metres a second on, and how high at most
+ lift:{from:3,full:12,high:.11,most:{gun_drop:5,for:.12},sets:{}},// a boot that a move of its own puts elsewhere is lifted there, not dragged: from so many metres a second on, and how high at most
  comes:17,// radians a second
  elbows:15,// radians a second, round the line from shoulder to fist (the Harvester)
  slides:{most:5,gives:13},// once its blade is through, the haft goes past him no faster than that, metres a second; it leapt from one side of his breast to the other (harvester.js: round)
