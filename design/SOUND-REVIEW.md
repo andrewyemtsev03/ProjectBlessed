@@ -14,8 +14,8 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 4, blades in flesh, hide and horn | heard, culled ("Verdict on the fifth batch" below) |
 | 4, glass, oak and straw per weapon; more horn and hide | heard, culled ("Verdict on the sixth batch" below). Made anew and kept: the torch on glass and oak, `thornglass`. `sword-horn9-12` softened and switched on, `crowhit4`, `5` with quieter snaps: both kept |
 | 4, roll, equipment, swings, the Hook's chain, the weight of a step | heard, culled ("Verdict on the seventh batch" below): 110 of 121 kept. `hook/taut` made anew and kept |
-| 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). Open, small: openings of the Beast's deaths, one voice for the flyers |
-| 5, the things: the Hand, cave drips, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the hero's relics | open |
+| 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). |
+| 5, the things: the Hand, cave drops, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the relics; the Beast's deaths, the flyers' low cries | built ("The things" below), waits for her ear |
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
 
@@ -55,10 +55,10 @@ To throw a take out: in `tools/vista/sound/real/real.py` put the takes that stay
 - (Built, eighth batch.) Scorpion `scorpion/hurt*`, `die0`, `growl*`: a gunshot and falling debris. Wanted: big-cat pain, snarls, wet impact, shell fracture on the tail.
 - (Built, eighth batch.) Stalker `surf-rattle*`, `surf-choke*`: a small motor under water. Wanted: crocodile throat, water through nostrils.
 - (Built, eighth batch.) Serpent `warnbite_*`, `warnloop_*`, `warnsweep_*`: interchangeable rattles. Wanted: bite = violent intake of breath, loop = scales tightening on earth, sweep = heavy sideways scrape.
-- Hanged Man's Hand, activation: no emergence or grip sound. Wanted: forearm through shallow water, wet leather tightening, suction releasing.
-- `place/shore/cave_drip_*`: pitched hollow knocks. Wanted: real drops into shallow pools.
-- `mjolnir/mjolnir-spin*`; `fight/door/dr_warn_pull*`, `clap*`, `brace*`; `fight/wheel/dig0`.
-- The serpent's burn and frost ticks made in `js/serpent-elements.js`: an identical digital click.
+- (Built, the things.) Hanged Man's Hand, activation: no emergence or grip sound. Wanted: forearm through shallow water, wet leather tightening, suction releasing.
+- (Built.) `place/shore/cave_drip_*`: pitched hollow knocks. Wanted: real drops into shallow pools.
+- (Built.) `mjolnir/mjolnir-spin*`; `fight/door/dr_warn_pull*`, `clap*`, `brace*`; `fight/wheel/dig0`.
+- (Built.) The serpent's burn and frost ticks made in `js/serpent-elements.js`: an identical digital click.
 
 ## A bug she found (fixed with group 1)
 
@@ -203,6 +203,28 @@ Her word on the old ones: "a fist striking a bag; the sword lacks penetration an
 | `out` | a short wet pull | the same, longer | torn free, and a dull close behind it |
 
 The pushed cut of `sword-flesh`, by take (the other sets begin further on in the same row): 0, 5 `fs_752214`; 1, 4, 8 `fs_760374`; 2, 7 `fs_594781`; 3 `fs_737310`; 6, 9 `fs_737308`. The pull of `out`: 2 `fs_411742`; 4 `fs_635049`; 5 `fs_637641`; the others `fs_635045`. The rip of `hide`: 0-7 `fs_411683`, 8, 9 `fs_704771` (Thorn-iron: 5, 6). What made what, file by file: `tools/vista/sound/real/used.json`.
+
+### The things (built 2027-01-01, nobody has listened yet)
+
+Clips: `things-*` in the media folder. Before/after where there was a sound before. Every take is CC0, recipes in `tools/vista/sound/real/real.py`, sources in the README of each folder, the sounds they replaced in `old/`.
+
+| what | files | what it is |
+|---|---|---|
+| Mjolnir's plain blow, by what it meets | `mjolnir/mjolnir-{flesh,hide,horn,wood,straw,glass,bone}0-4` | a sledge's dull weight, then what the thing itself does: breaks, sinks in, splits. Chosen like the blades' sets; the bare iron (`mjolnir-hit0-3`, made anew) is only heard where none of them is, and on the Bellwraith beside his bronze. The full charge from the sky, the slam's wave and the leaping lightning are as they were |
+| its spin, its catch | `mjolnir-spin0-4`, `mjolnir-catch0-3` | a heavy thing passing at different distances (the old one beat eight times a second, evenly); iron into a glove, and the arm gives |
+| the Hanged Man's Hand | `fight/relic/hand{flood,breaks,shuts,lets,sinks}` | `js/relic-hand-snd.js`: water lifts and runs off, a finger comes through, leather draws tight, suction lets go, it sinks. It was the fire flare of every relic, and silence |
+| Giant's Bone, growing | `fight/relic/bonegrow0-2` | leather straining, wood under load, joints |
+| Ember Step, Stagger Ring | `fight/relic/emberstep0-2`, `ring0-2` | hot air shoved aside at once; the ring's own low shock. The fire flare no longer opens either, nor the Hand, the Bone or the Still Heart |
+| Still Heart, the cast | `frost/breath0-2` | a man's breath pressed out under the frost rush |
+| cave | `place/shore/cave_drop0-9` | real drops into shallow pools, none holds a note; still the group `cave_drip` |
+| the Last Door's warnings | `fight/door/dr_warn_{pull,clap,brace}0-2` | pull: oak bending, low, nearer and nearer. clap: the hinge pin torn through the post in jerks. brace: iron grinding on iron and stone. As long as before; three takes each instead of two |
+| `fight/wheel/dig0` | 1 | a rim grinding into packed earth |
+| the serpent's burn and frost on him | `fight/serpent/tick_fire0-4`, `tick_ice0-4` | ember spits, ice fractures, in turn, on the same beat as the harm (`js/serpent-elements.js`) |
+| stalker | `surf-rattle2`, `3` | two more throats beside the two kept |
+| the Beast's deaths | `scorpion/die0-2` | the same dying out, each from a cry of its own: none begins where a pain take begins |
+| flyers | `flyer-scream3-5` | the parrots are out: all six are one barn owl, three high and torn, three low and hoarse |
+
+Reeling footsteps, counted in the page: the Bellwraith 2 to 2.3 a second (walking 2.5), the Beast 3 to 6 on four legs, quiet (walking about 4). Not too many. The Bellwraith's two feet came down 70 to 100 ms apart as he began to reel: that is one sound now (`js/fight-bellwraith.js`).
 
 ### Verdict on the ninth batch, first part
 

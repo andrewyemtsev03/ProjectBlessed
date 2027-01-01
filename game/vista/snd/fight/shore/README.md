@@ -207,8 +207,9 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | flyer-scream0.wav | fs_397690 |
 | flyer-scream1.wav | fs_397690 |
 | flyer-scream2.wav | fs_397690 |
-| flyer-scream3.wav | fs_231303 |
-| flyer-scream4.wav | fs_231303 |
+| flyer-scream3.wav | fs_397690 |
+| flyer-scream4.wav | fs_397690 |
+| flyer-scream5.wav | fs_397690 |
 | flyer-beat0.wav | fs_572216 |
 | flyer-beat1.wav | fs_572216 |
 | flyer-beat2.wav | fs_711122 |
@@ -243,6 +244,8 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | runner-wade6.wav | s_puddle, x_run |
 | surf-rattle0.wav | fs_437933, fs_675513, jv_wringwet |
 | surf-rattle1.wav | fs_437933, fs_675513, jv_wringwet |
+| surf-rattle2.wav | fs_527844, fs_675513, jv_wringwet |
+| surf-rattle3.wav | fs_437933, fs_675513, jv_wringwet |
 | surf-choke0.wav | fs_527844, jv_horsebreath, jv_spillconc |
 | surf-choke1.wav | fs_437933, fs_675513, jv_wringwet |
 | surf-choke2.wav | fs_527844, fs_675513, jv_wringwet |
@@ -253,7 +256,6 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 |---|---|
 | fs_163727 | [Cow mooing in south of France (Limousin)](https://freesound.org/s/163727/), by felix.blume, CC0 |
 | fs_211606 | [Chicken Bone Break](https://freesound.org/s/211606/), by qubodup, CC0 |
-| fs_231303 | [Cockatoo flyby - 01.wav](https://freesound.org/s/231303/), by Metalman101, CC0 |
 | fs_233131 | [Donkey - Sneeze 1 - 96kHz.wav](https://freesound.org/s/233131/), by JarredGibb, CC0 |
 | fs_233137 | [Cow - Breath Multiple 1 - 96kHz.wav](https://freesound.org/s/233137/), by JarredGibb, CC0 |
 | fs_233138 | [Cow - Breath 1 - 96kHz.wav](https://freesound.org/s/233138/), by JarredGibb, CC0 |

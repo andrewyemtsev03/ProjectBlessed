@@ -164,5 +164,15 @@
  {"file": "die_fire3.mp3", "group": "die_fire", "secs": 2.45},
  {"file": "die_fire4.mp3", "group": "die_fire", "secs": 2.45},
  {"file": "skin_ice.mp3", "group": "skin_ice", "secs": 9.2, "loop": [0.4, 8.8]},
- {"file": "skin_fire.mp3", "group": "skin_fire", "secs": 9.2, "loop": [0.4, 8.8]}
+ {"file": "skin_fire.mp3", "group": "skin_fire", "secs": 9.2, "loop": [0.4, 8.8]},
+ {"file": "tick_fire0.wav", "group": "tick_fire", "secs": 0.24},
+ {"file": "tick_fire1.wav", "group": "tick_fire", "secs": 0.24},
+ {"file": "tick_fire2.wav", "group": "tick_fire", "secs": 0.24},
+ {"file": "tick_fire3.wav", "group": "tick_fire", "secs": 0.24},
+ {"file": "tick_fire4.wav", "group": "tick_fire", "secs": 0.24},
+ {"file": "tick_ice0.wav", "group": "tick_ice", "secs": 0.36},
+ {"file": "tick_ice1.wav", "group": "tick_ice", "secs": 0.36},
+ {"file": "tick_ice2.wav", "group": "tick_ice", "secs": 0.36},
+ {"file": "tick_ice3.wav", "group": "tick_ice", "secs": 0.36},
+ {"file": "tick_ice4.wav", "group": "tick_ice", "secs": 0.36}
 ]

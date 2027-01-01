@@ -18,7 +18,7 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),R=Math.random,pn=()=>R()*2-1,oth
 const ASKED=2.5,WAITS=['The bone is waking','The giant\'s arms are still loading'],READY=['The bone is awake','Press Q to use it'],STRUCK=['You lost hold of the bone','You were struck before it woke. Press Q again'],FAILED=['The bone does not wake','Its files did not load. Press Q to try again'];
 export const giantsBone=A=>new Bone(A);
 class Bone{
- constructor(A){const F=this.F=A.F,H=A.hands,S=A.skills,r=S.relic;Object.assign(this,{A,H,S,phase:'',left:0,grow:0,wear:null,loading:null,blows:[],on:false,asked:0,waits:0,guns:new WeakMap(),aim:{l:1,r:1},shoots:{l:{k:0,up:0,yaw:0},r:{k:0,up:0,yaw:0}}});A.bone=this;this.rule=A.kit.relics[ID];
+ constructor(A){const F=this.F=A.F,H=A.hands,S=A.skills,r=S.relic;Object.assign(this,{A,H,S,phase:'',left:0,grow:0,wear:null,loading:null,blows:[],on:false,asked:0,waits:0,guns:new WeakMap(),aim:{l:1,r:1},shoots:{l:{k:0,up:0,yaw:0},r:{k:0,up:0,yaw:0}}});A.bone=this;this.rule=A.kit.relics[ID];A.bring('relic/bonegrow',3,'fight/relic/bonegrow','wav',0);
   /* a gun in the giant's fist: as it was rolled, and so much more (kinds.pistol) */const arms=H.arms.bind(H);H.arms=h=>{const w=arms(h);return this.on&&w?.scatter?this.maw(w):w};A.on((k,b)=>{if(k==='hit'&&this.on&&b.strike.gun){F.him.reels?.(b.target,this.rule.kinds[b.strike.weapon].reels);F.fx.cam.shake=Math.max(F.fx.cam.shake,this.rule.kinds[b.strike.weapon].shake)}});
   /* ---- the key ---- */
   const use=S.use.bind(S);S.use=()=>{if(r.held?.id!==ID||r.left>0||F.fallen)return use();const no=this.bars();if(no){A.tell('waits',{left:0,why:no});F.hud.caption(...no,2.6);F.note('bone',{barred:true});return}if(!this.wear){/* still on its way from the disk */if(!this.waits){this.forget();this.waits=1e-3}this.asked=ASKED;this.load();return}use()};
@@ -26,7 +26,7 @@ class Bone{
   const take=S.take.bind(S);S.take=()=>this.phase?null:take();const carry=S.carry.bind(S);S.carry=id=>{const t=carry(id);if(id===ID)this.load();return t};const soon=A.soon.bind(A);A.soon=fn=>{if(this.phase&&this.phase!=='back')return;soon(fn)};
   /* and nothing offers itself to them */for(const [o,no] of [[H,()=>({l:null,r:null})],[r,()=>null]]){const near=o.near.bind(o);o.near=(...a)=>this.phase?no():near(...a)}
   A.on((k,d)=>{if(k==='relic took'&&d.took.id===ID)this.load();else if(k==='does'&&d.n.id===ID&&d.e.do==='bone')this.begins(d.e)});
-  const begin=S.begin.bind(S);S.begin=(n,w)=>{if(n.id===ID){this.forget();this.phase='grow';this.on=true;this.grow=0;F.hero.giant=true;H.drop();this.rests();this.storms();F.snd.play('thornheave',{g:.9,r:.72,w:.05});F.snd.play('thornfree',{g:.6,r:.6,wait:.28,w:.05})}begin(n,w)};
+  const begin=S.begin.bind(S);S.begin=(n,w)=>{if(n.id===ID){this.forget();this.phase='grow';this.on=true;this.grow=0;F.hero.giant=true;H.drop();this.rests();this.storms();/* straps, pressed wood and joints, as long as it grows */this.cry=F.snd.play('relic/bonegrow',{w:.07,vary:.02})}begin(n,w)};
   /* ---- his hands ---- */
   const press=H.press.bind(H),step=H.step.bind(H);H.press=h=>this.on?this.press(h):press(h);H.step=(dt,raw,state,st)=>this.on?this.hands(raw,state,st):step(dt,raw,state,st);
   const h1=F.hero1.bind(F);F.hero1=(dt,ix,iz)=>{const k=this.on?this.rule.run/F.rule.SPEED:1;F.shift=this.on?false:undefined;h1(dt,ix*Math.min(1,k),iz*Math.min(1,k))};
@@ -55,7 +55,7 @@ class Bone{
 
  /* ---- how it comes and goes ---- */
  begins(e){this.phase='on';this.left=e.for;this.F.note('bone',{on:true});this.dust(1)}
- breaks(){this.phase='back';this.on=false;this.blows=[];this.H.queue=[];this.F.note('bone',{broken:true})}
+ breaks(){/* and it is silent */const c=this.F.snd.c;if(this.cry&&c){this.cry.vol.setTargetAtTime(0,c.currentTime,.03);this.cry=null}this.phase='back';this.on=false;this.blows=[];this.H.queue=[];this.F.note('bone',{broken:true})}
  ends(){const F=this.F,d=F.hero.data.clips.bone_crumble,r=this.S.relic;this.phase='crumble';this.on=false;this.H.now=null;this.blows=[];this.H.drop();F.hero.giant=false;F.hero.play('bone_crumble');F.lastClip='bone_crumble';F.state='skill';F.st=0;F.vel=[0,0];/* the skill's own time runs in weapons-skills.js: a click or a step waits for him to be rid of it */r.now={...this.rule,id:ID,clip:'bone_crumble',events:[],done:0,free:.70,end:d.seconds,struck:new Set()};F.snd.play('thornbury',{g:.8,r:.8,w:.06});F.note('bone',{over:true})}
  // all of it away in this moment: he begins anew
  clear(){const F=this.F;if(this.phase||this.grow){F.fx?.edge&&this.still();this.phase='';this.on=false;this.left=this.grow=0;this.blows=[];this.H.now=null;this.H.drop();F.hero.giant=false;F.hero.stop(0);this.wear?.clear();this.iron?.clear();this.shows()}this.forget();F.shift=undefined}

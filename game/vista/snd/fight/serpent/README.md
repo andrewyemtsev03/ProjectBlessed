@@ -46,6 +46,16 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | last0.mp3 | fight/serpent/last0, fs_437933, jv_boarfight |
 | last1.mp3 | fight/serpent/last0, fs_527844, jv_boarfight |
 | last2.mp3 | fight/serpent/last0, jv_boarfight |
+| tick_fire0.wav | fs_870180, jv_campcrackle |
+| tick_fire1.wav | fs_870180, jv_campcrackle |
+| tick_fire2.wav | fs_870180, jv_campcrackle |
+| tick_fire3.wav | fs_870180, jv_campcrackle |
+| tick_fire4.wav | fs_870180, jv_campcrackle |
+| tick_ice0.wav | fs_168712, jv_icecreak |
+| tick_ice1.wav | fs_168712, jv_icecreak |
+| tick_ice2.wav | fs_168712, jv_icecreak |
+| tick_ice3.wav | fs_168712, jv_icecreak |
+| tick_ice4.wav | fs_168712, jv_icecreak |
 
 | recording | title, author, licence |
 |---|---|
@@ -54,15 +64,18 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | fight/serpent/last0 | `fight/serpent/last0` (finished sound of this project, credits beside it) |
 | fight/serpent/scream_fire0 | `fight/serpent/scream_fire0` (finished sound of this project, credits beside it) |
 | fight/serpent/scream_ice0 | `fight/serpent/scream_ice0` (finished sound of this project, credits beside it) |
+| fs_168712 | [Ice Cracks](https://freesound.org/s/168712/), by karlis.stigis, CC0 |
 | fs_233131 | [Donkey - Sneeze 1 - 96kHz.wav](https://freesound.org/s/233131/), by JarredGibb, CC0 |
 | fs_437933 | [G12-01-Alligator Growl.wav](https://freesound.org/s/437933/), by craigsmith, CC0 |
 | fs_439280 | [Angry tiger.wav](https://freesound.org/s/439280/), by schots, CC0 |
 | fs_527844 | [Alligator Growls 02.wav](https://freesound.org/s/527844/), by D.jones, CC0 |
 | fs_559079 | [Foley_Leather_Stress_Mono.wav](https://freesound.org/s/559079/), by Nox_Sound, CC0 |
 | fs_844329 | [Stone Slab Door Grinding - Heavy Rock Scrape (Mono)](https://freesound.org/s/844329/), by NahuelMartinez, CC0 |
+| fs_870180 | [Water Poured onto a Burning Fireplace – Hissing Steam and Sizzling Embers](https://freesound.org/s/870180/), by bassimat, CC0 |
 | jv_bigdrag | [R10-52-Large Object Dragged on Ground.flac](https://archive.org/details/Red_Library_Foley_Props_1), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_boarfight | [ANMLMisc-FIGHT_Panther and wild boar fight_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_camel1 | [ANMLWild_Camels grunt and call; birds in bg_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
+| jv_campcrackle | [FIREBurn-Samsung Galaxy Smartphone, CU_Campfire Crackling_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Fire), by Nicholas A. Judy, CC0 |
 | jv_elesnort | [R01-33-Elephant Snort.flac](https://archive.org/details/Red_Library_Animals_Misc), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_eletrump | [R01-34-Elephant trumpet.flac](https://archive.org/details/Red_Library_Animals_Misc), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_horsebreath | [R23-49-Horse Breathing.flac](https://archive.org/details/Red_Library_Animals_Horses_4), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
@@ -70,6 +83,7 @@ Made by `tools/vista/sound/real/real.py` from the recordings below, cut, slowed,
 | jv_horsesnort | [R12-57-Horses Snorting.flac](https://archive.org/details/Red_Library_Animals_Horses_1), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_horsesnort2 | [R13-04-Horse Snort.flac](https://archive.org/details/Red_Library_Animals_Horses_1), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_hsnortloud | [R13-48-Horse Slow Approach and Loud Snort.flac](https://archive.org/details/Red_Library_Animals_Horses_2), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
+| jv_icecreak | [ICEFric-Samsung Galaxy Smartphone, CU_Crackle, Creak_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Ice), by Nicholas A. Judy, CC0 |
 | jv_lionclose | [ANMLWcat_Lion growls close up_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_liongrowl | [ANMLWcat_Lion growl & snarl_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |
 | jv_lionroar1 | [ANMLWcat_Lion roars & snarls 1_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), by USC School of Cinematic Arts / Sunset Editorial, CC0 |

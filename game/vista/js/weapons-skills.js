@@ -5,7 +5,7 @@
 // 'relic' (n) one is used, 'arrives' {at,met} the step is over, 'waits' {left} it was asked for too soon, 'relic took' {took,laid}
 // An enemy whose blow was turned is told so: parried(seconds) in his Mind (fight-foe.js), and there he reels. Whatever he does then, he stands open to the answer for that long (targets).
 // A blow that no guard can turn says so: F.wound(x,z,{..,guard:false}). A ring that runs along the ground (F.waves) never is.
-import {Relics,Ground,Rings,stride} from './relics.js';import {reaches} from './weapons.js';import {plain} from './weapons-plain.js';import {Hands} from './relic-hand.js';
+import {Relics,Ground,Rings,stride} from './relics.js';import {reaches} from './weapons.js';import {plain} from './weapons-plain.js';import {Hands} from './relic-hand.js';import {handSounds} from './relic-hand-snd.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)};
 /* look: what is to be seen and heard of it, a function (arms,skills) that listens. The one there is now is plain and stands in for the real effects */
 export const skills=(A,o={})=>new Skills(A,o);
@@ -43,7 +43,7 @@ export class Skills{
   else if(e.do==='fire'){const w=this.way;if(!w||Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z)<.3)return;d.fire=this.fires.light(w.a,w.b,e,w.met.map(m=>m.id));d.fire.n=n;d.fire.face=face}
   F.note('does',{what:e.do||e.say,by:n.pair||n.id});A.tell('does',d)}
  /* hands out of the ground (relic-hand.js). Whom they hold stands open to the blade; what holding does to him is his own affair (grips, seized: written there) */
- reach(){const F=this.F,A=this.A,H=this.hands=new Hands({ground:(x,z)=>F.arena.y(x,z),free:(x,z,r)=>F.arena.on(x,z,r),eye:()=>F.rig.cam.position,hero:()=>F.pos,grips:()=>F.him.grips?.()??A.targets().map(g=>({id:g.id,name:g.id,x:g.x,y:g.y+g.h*.85,z:g.z,nx:0,ny:1,nz:0,r:Math.min(.6,g.r)})),big:g=>{const t=A.find(g.id);return!!t&&!t.small&&!t.light},soon:()=>this.relic.now?.id==='hanged_hand',mire:t=>F.him.mired?.(t),hold:o=>{const r=F.him.seized?.(o),g=H.live?.find(g=>g.name===o.name);if(r!==false&&g?.id!==undefined)this.bare.set(g.id,.12);return r},blow:a=>{const c=H.now,g=A.find(a.grip.id);if(g&&c.e.damage)this.strike(c.e,c.at,c.yaw,g,c.e.n)}});F.fx.hands?.(H);const rs=F.reset.bind(F);F.reset=s=>{rs(s);H.clear()}}
+ reach(){const F=this.F,A=this.A,H=this.hands=new Hands({ground:(x,z)=>F.arena.y(x,z),free:(x,z,r)=>F.arena.on(x,z,r),eye:()=>F.rig.cam.position,hero:()=>F.pos,grips:()=>F.him.grips?.()??A.targets().map(g=>({id:g.id,name:g.id,x:g.x,y:g.y+g.h*.85,z:g.z,nx:0,ny:1,nz:0,r:Math.min(.6,g.r)})),big:g=>{const t=A.find(g.id);return!!t&&!t.small&&!t.light},soon:()=>this.relic.now?.id==='hanged_hand',mire:t=>F.him.mired?.(t),hold:o=>{const r=F.him.seized?.(o),g=H.live?.find(g=>g.name===o.name);if(r!==false&&g?.id!==undefined)this.bare.set(g.id,.12);return r},blow:a=>{const c=H.now,g=A.find(a.grip.id);if(g&&c.e.damage)this.strike(c.e,c.at,c.yaw,g,c.e.n)}});F.fx.hands?.(H);handSounds(A,H);const rs=F.reset.bind(F);F.reset=s=>{rs(s);H.clear()}}
  strike(e,at,face,g,n){this.A.land(this.H.blast(e,at,face,g,n))}
  toward(){const F=this.F,p=F.pos;return F.input.seen||F.auto?Math.atan2(F.aim.x-p.x,F.aim.z-p.z):F.face}
  // where he can be: on stone, and not inside of anything but those he can strike
