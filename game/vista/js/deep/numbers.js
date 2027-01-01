@@ -16,11 +16,14 @@ export const N={
  spent:.36,     // (mine) how much of its depth is left of it in the Swallow: a hand over the floor there, and it strikes for nothing
  rib:1.8,       // metres the ribs stand over the bed
  glow:15,       // metres its light runs ahead of it on the walls
- shine:40,      // seconds the foam in the edges of the ribs goes on shining after it
+ shine:40,      // seconds after it until the foam in the edges and the veins of the ribs is down to a third; that it keeps until the next one
+ streak:12,     // metres the pale vein in the floor runs from the middle of each rib along the way, to both sides: broad where it is dry
  belt:6,        // metres he sees by the lamp at his belt, which is always on
  torch:13,      // metres he sees by the torch, if he has it in a hand (key 5)
  // 2. THE SINKING FLOOR
  sink:30,       // seconds for all the way
+ drop:10,       // metres of it that go fast, until the brake bites
+ drop_in:16,    // seconds for those
  deep:14.6,     // metres it sinks
  men:5,         // Rope men who swing over while it goes for the first time
  dim:.5,        // how bright the floor stays where the shadow of the weight lies, of what it is in full light
