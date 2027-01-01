@@ -11,6 +11,8 @@ export const SPOTS=[
 const W=1.7,turn=(a,b)=>((a-b+540)%360+360)%360-180;
 export class Eye extends Views{
  constructor(F,land){super(F,'wild','wild');this.land=land;this.low=false;this.by=0;this.dip=0;this.up=0;this.free=0;const r=F.rig;r.lens=(c,o)=>this.over(c,o)}
+ // whoever is after him, the eye stays the game's own
+ name(){return this.F.him?.hunted?'fight':'rest'}
  stretch(){const p=this.land.plan(this.F.pos.x,this.F.pos.z),v=this.F.v,still=Math.hypot(v.x,v.z)<.3,q=SPOTS.find(s=>{const d=Math.hypot(p[0]-s.at[0],p[1]-s.at[1]);if(d>=s.r+(s.ease||(this.on===s&&!s.still?8:0)))return false;this.part=s.ease?1-Math.max(0,d-s.r)/s.ease:1;return true});/* standing counts from the moment he stops */this.stood=still?(this.stood||0)+(this.dt||.016):0;return this.on=q?.still&&this.stood<q.still?undefined:q}
  aim(){const t=super.aim(),s=this.stretch();if(this.low)for(const k of['pitch','dist','fov','max'])t[k]=this.V.low[k];else{this.by=this.dip=0;if(s&&this.name()==='rest')for(const k of['pitch','dist','fov','max'])if(s[k])t[k]+=(s[k]-t[k])*this.part}/* the short way round */const y=this.home.yaw+(s?turn(s.yaw??this.home.yaw,this.home.yaw)*this.part:0)+this.by;t.yaw=this.F.rig.g.yaw+turn(y,this.F.rig.g.yaw);t.pitch=Math.max(8,Math.min(70,t.pitch+this.dip));return t}
  look(x,y){if(!this.low)return;this.by-=x;this.dip=Math.max(-14,Math.min(40,this.dip+y));this.free=6}

@@ -52,7 +52,7 @@ export default{id:'carved-road',way:'The Carved Road',long:1627,
  shore:[{line:[[-594,1184],[-590,1198],[-584,1212],[-580,1230],[-578,1246],[-576,1262],[-573,1278],[-571,1292],[-570,1306],[-569,1322],[-567,1338],[-566,1355],[-568,1372],[-569,1392],[-567,1425]],sand:28,wade:8}],
  stairs:[{foot:[-535.85,1200],turn:-90,half:5.1,run:4.9,rise:2.6}],
  /* a round place made level: the meadow before the bend */
- level:[{at:[-284,334],r:9,y:21.8,soft:7}],
+ level:[{at:[-284,334],r:9,y:21.8,soft:7},/* a dip beside the pool at the fork, where its water stood in the grass */{at:[-390.6,718.5],r:1.6,y:63.8,soft:2.4}],
  /* the brook of the Fern Cut, from a spring to a pool under the fork (js/wild/soil.js: brooks): [metres along, beside the middle, how high the water stands] */
  brooks:[{name:'the cut brook',w:3.6,line:[[640,11.5,69.9],[655,10.2,69.8],[672,10.6,69.7],[690,9.8,69.6],[710,10.4,69.5],[730,9.8,69.3],[748,10.6,68.9],[766,10.0,68.1],[784,10.8,67.1],[802,10.1,65.8],[818,10.6,64.5],[828,11.4,63.6]]},{name:'the pool under the fork',w:8,line:[[828,12.2,63.6],[833,12.6,63.6]]}],
  /* how whole its paving still is, from metre to metre: 1 as it was laid, 0 gone */
