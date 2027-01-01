@@ -27,8 +27,8 @@ export class GreatMind extends Foe{
  // one stroke through several parts is one blow, for as much as the best of them counts
  met(b,q){const s=this.stroke;if(this.f.dead)return;if(s&&b.strike&&s.of===b.strike&&this.clock-s.t<.5&&!s.ids.has(q.id)){s.ids.add(q.id);if(q.takes>s.takes){const more=Math.round(s.dmg*(q.takes-s.takes));s.takes=q.takes;this.note('part',{id:q.id,takes:q.takes,more});if(more>0)this.m.hurt(more,{quiet:true})}return}
   this.stroke={of:b.strike,t:this.clock,takes:q.takes,dmg:b.dmg,ids:new Set([q.id])};this.spot=q;this.note('part',{id:q.id,takes:q.takes});this.suffer({...b,dmg:Math.max(1,Math.round(b.dmg*q.takes))})}
- suffer(b){this.hurt(b.dmg,...b.way);this.cut(V(b.p[0],this.pos.y+this.mid(),b.p[2]),b.way,b.crit)}
- hurt(dmg,x=0,z=0){if(this.f.dead)return;this.woke=true;if(!this.iced)this.body.flinch?.(this.glances()?'glance':'flinch',x,z);this.m.hurt(dmg,{cold:!!this.iced})}
+ suffer(b){this.hurt(b.dmg,b.way[0],b.way[1],(b.weight??b.dmg/37)*(b.crit?1.3:1));this.cut(V(b.p[0],this.pos.y+this.mid(),b.p[2]),b.way,b.crit)}
+ /* w: how much is behind the blow, 1 is a longsword's stroke (weapons.json). Only its body's answer goes by it */hurt(dmg,x=0,z=0,w=dmg/37){if(this.f.dead)return;this.woke=true;if(!this.iced)this.body.flinch?.(this.glances()?'glance':'flinch',x,z,w);this.m.hurt(dmg,{cold:!!this.iced})}
  glances(){return this.spot?.takes<.5}
  afire(dmg,id){const b=this.burner;if(b&&b.id!==id&&this.clock-b.t<1.1)return;this.burner={id,t:this.clock};this.m.burn(dmg)}
  thrown({k}){if(!this.iced)this.m.shaken(k)}
