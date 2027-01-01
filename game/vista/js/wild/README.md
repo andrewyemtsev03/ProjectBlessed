@@ -17,6 +17,8 @@
 | haze | near: counted from the ground under him. far: thins with the height over the sea | `gpu/wgsl/wild-haze.wgsl`, `FAR` in `gpu/wild/wild.js` |
 | camera | `VIEWS.wild` in `js/views.js`; stretches with their own view: `SPOTS` in `eye.js` | `eye.js` |
 
+**Shaders.** Where the open country needs something said another way than a shared shader says it, it has a file of its own, `gpu/wgsl/wild-*.wgsl`, and `OWN` in `gpu/wild/wild.js` gives that out under the shared one's name (`g.alias`). Its sea, sky, waves and wake are its own files too, so the shore's may change freely. Never search for a line in another topic's shader and replace it: that took the page down once.
+
 Numbers of the page count from `NOUGHT` (`gpu/wild/main.js`), not from the plan's nought: here = plan - NOUGHT. Heights are never shifted, 0 is the sea. NOUGHT is the middle of the Lost Shore.
 
 ## What kind of ground lies where
