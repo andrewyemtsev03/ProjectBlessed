@@ -23,6 +23,8 @@ export const VIEWS={
  scorpion:{rest:{pitch:22,dist:15,fov:56,max:22},fight:{pitch:44,dist:13.4,fov:43,max:24,over:9}},
  /* the same arena at peace, and a pack that runs across all of it: steep enough to read the strips on the ground, far enough back to see who stands at the end of them */
  hogs:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:14.6,fov:43,max:28}},
+ haulers:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:15.5,fov:43,max:29}},
+ barnhogs:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:14.6,fov:43,max:28}},
  /* the old view of this field: the burning ring lying wide in the dark, the red moon over it. She wakes against the sky. In the fight near and steep: her body lies two metres high all round him, and he has to be seen over it; going back a little for both heads is hers (gpu/foes/serpent-fx.js) */
  serpent:{rest:{pitch:21,dist:14.5,fov:56,max:22},wake:{pitch:31,dist:13,fov:50,max:22},fight:{pitch:46,dist:14,fov:41,max:22}},
  /* the three kilns stand over him like a wall. As soon as the gate wakes the eye rises, for the floor is his weapon */
