@@ -13,5 +13,5 @@ export class Sea{
  step(dt,t){this.t=t;const o=this.w.own,p=this.w.subject?.p;this.f.set([p?.x||0,p?.y||0,p?.z||0,Math.min(1,(o.speed||0)/4.6)],8);if(this.fall){this.fall[2]=p&&Math.hypot(p.x-this.fall[0],p.z-this.fall[1])<40?1:0;this.f.set(this.fall,12)}this.wake.step(dt)}
  before(e){if(this.on)this.wake.run(e)}
  resize(w,h){this.out?.destroy();this.out=this.g.tex('sea',w,h,'rgba16float',{draw:true});this.size=[w,h]}
- draw(e,t,tD,moves,was,who){if(!this.on)return null;const g=this.g,k=this.k,W=this.wake;this.f.set(W.at,4);g.d.queue.writeBuffer(this.A,0,this.f);const s=g.pass(e,'sea',[this.out,moves]);s.setPipeline(k.p);s.setBindGroup(0,g.shared);s.setBindGroup(1,g.group(k,{A:this.A,tNow:t.lit,tD,tWake:W.S,tFroth:W.H[0],T:W.T,tWho:who,tWas:was,...this.tex}));s.draw(3);s.end();return this.out}
+ draw(e,t,tD,moves,was,who){if(!this.on)return null;const g=this.g,k=this.k,W=this.wake;this.f.set(W.at,4);g.d.queue.writeBuffer(this.A,0,this.f);const s=g.pass(e,'sea',[this.out,moves]);s.setPipeline(k.p);s.setBindGroup(0,g.shared);s.setBindGroup(1,g.group(k,{A:this.A,tNow:t.lit,tD,tWake:W.S,tFroth:W.H[0],T:W.T,tWho:who,tWas:was,...this.tex,...this.w.own.sky.res}));s.draw(3);s.end();return this.out}
 }
