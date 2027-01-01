@@ -355,7 +355,7 @@ The hero walks from the arrival cove along the beach. The side ways are his choi
 | 6 | Jungle pocket | **8 runners**, asleep | close quarters, trees at his back | **3**, behind a fallen trunk; those 8 |
 | 7 | Headland, top | **6 flyers** | their home; little room, but no drop that kills | |
 | 8 | Sea cave, at its mouth | **5 stalkers** | wet ground everywhere, the hardest pack | **4**, at the back of the cave, dry; the stalkers |
-| 9 | Nesting ground | **second Club-tail** beside its clutch | mounds take away the room behind it; here it warns at 9 m | **5**, between the nests; the Club-tail |
+| 9 | Nesting ground | **second Club-tail** before its clutch | the great nest takes away the room behind it; here it warns at 9 m | **5**, in the arms of an old mother's bones, across the open ground behind the nests; the Club-tail |
 | 10 | Lair clearing | **the Tyrant** | the end of the way | **6**, behind its bed; the Tyrant |
 
 Together: 24 runners, 10 flyers, 8 stalkers, 2 Club-tails, 1 Tyrant.

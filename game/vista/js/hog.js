@@ -15,7 +15,7 @@
 import {loadFoe} from '../assets/shore/foes/body.js';import {CLIPS} from './hog-clips.js';import {Pose,probe} from './hog-pose.js';export {CLIPS};
 const FAR=26/* metres from the camera: beyond, the form with fewer triangles */,NEAR=4/* metres: who feels it when one of them is struck */,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));let many=0,clock=0;const ALL=[];
 export const WHERE=new URL('../assets/world/foes/',import.meta.url).href;
-export async function create({assets,seed=++many,size}={}){return new Hog(await loadFoe({assets,kind:'hog',from:WHERE,feel:{porous:.1,vary:.14,cloth:.06/* coarse hair mirrors the sun no more than wool does: without it their backs shone silver */}}),{seed,size})}
+export async function create({assets,seed=++many,size,kind='hog'/* or barnhog: the same body in another coat */}={}){return new Hog(await loadFoe({assets,kind,from:WHERE,feel:{porous:.1,vary:.14,cloth:.06/* coarse hair mirrors the sun no more than wool does: without it their backs shone silver */}}),{seed,size})}
 export class Hog{
  constructor(b,{seed=1,size}={}){this.b=b;this.root=b.root;this.bones=b.bones;this.points=b.points;this.mesh=b.mesh;this.meshes=b.meshes;this.bend=b.bend;const p=this.pose=new Pose(b.bones,probe(b.bend,Object.keys(b.bones)),seed),R=p.rnd;R();R();p.quick=1+(R()-.5)*.2;this.size=size??1+(R()-.5)*.12;this.fn=[];p.say=(n,d)=>{if(!this.fn.length)return;const r=this.root,q={x:r.position.x,y:r.position.y,z:r.position.z,yaw:r.rotation.y,clip:p.name,...d};if(/^scrape/.test(n)){const e=this.bones[(p.side>0?'Left':'Right')+'Fingers'].matrixWorld.elements;q.x=e[12];q.z=e[14]}else if(/^(snuff|shove|chew|snort)/.test(n)){const e=this.points.nose.matrixWorld.elements;q.x=e[12];q.z=e[14]}for(const f of this.fn)f(n,q)};this.first=true;this.sore=0;this.shut=0;this.woke=R()*60;this.seen=clock;for(let i=ALL.length;i--;)if(clock-ALL[i].seen>4000)ALL.splice(i,1);ALL.push(this)}
  set size(k){this.k=k;this.pose.scale=k;this.root.scale.setScalar(k)}get size(){return this.k}
@@ -27,7 +27,7 @@ export class Hog{
  play(n,o={}){const b=this.pose.blow;if(n==='reel'&&b&&o.form===undefined)o={...o,form:b[1]<-.6?1:0,side:b[0]>0?-1:1};return this.pose.play(n,o)}
  hit(x,z,k=1){this.sore=.14;this.pose.struck(x,z,k);this.shock(.4+.3*k)}
  thrown(x,z){this.pose.tumbles(x,z);this.shock(1.1)}
- shock(k){const r=this.root.position;for(const o of ALL){if(o===this||clock-o.seen>90||!o.root.visible||o.pose.dead)continue;const q=o.root.position,d=Math.hypot(q.x-r.x,q.z-r.z);if(d<NEAR&&!/^(charge|crash|thrown|land|die|toss)$/.test(o.clip))o.pose.startles(r.x,r.z,k*(1.1-.2*d)*(/_wind$/.test(o.clip)?.3:1))}}
+ shock(k){const r=this.root.position;for(const o of ALL){if(o===this||clock-o.seen>90||!o.root.visible||o.pose.dead)continue;const q=o.root.position,d=Math.hypot(q.x-r.x,q.z-r.z);if(d<NEAR&&!/^(charge|crash|thrown|land|die|toss)$/.test(o.clip))o.pose.startles(r.x,r.z,k*(1.1-.2*d)*(/_wind3?$/.test(o.clip)?.3:1))}}
  pace(){/* its feet see for themselves how fast it goes */}
  far(on){if(on!==this.thin){this.thin=on;this.b.far(on)}}
  hide(on=true){this.root.visible=!on}

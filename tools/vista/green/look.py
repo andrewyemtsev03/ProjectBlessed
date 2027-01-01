@@ -1,5 +1,5 @@
 # The kit as the game's camera sees it, no window (Blender's own renderer; bpy in a venv).
-#   python look.py <out.png> <width,height> <pitch> <distance> <fov> <tx,ty,tz> name:x,z,turn[,size] ..      plain copies (../shore/props/plain.mjs) from PLAIN=<folder>; a flat pale ground, a man of 1.9 m for scale with `man:x,z,0`
+#   python look.py <out.png> <width,height> <pitch> <distance> <fov> <tx,ty,tz> name:x,z,turn[,size[,lift]] ..      plain copies (../shore/props/plain.mjs) from PLAIN=<folder>; a flat pale ground, a man of 1.9 m for scale with `man:x,z,0`
 import bpy,sys,math,os
 from mathutils import Vector
 a=sys.argv[1:];out=a[0];W,H=map(int,a[1].split(','));pitch,dist,fov=map(float,a[2:5]);tx,ty,tz=map(float,a[5].split(','));S=bpy.context.scene
@@ -23,7 +23,10 @@ for s in a[6:]:
         o.parent=e
         for mm in (o.data.materials if o.type=='MESH' else []):
             if mm and 'COLOR_0' in [] : pass
-    e.location=(v[0],-v[1],0);e.rotation_euler=(0,0,math.radians(v[2]));e.scale=(k,k,k)
+    if os.environ.get('NOCROWN'):
+        for o in list(bpy.data.objects):
+            if o.name.split('.')[0] in('limbs','leaves'):o.hide_render=True
+    e.location=(v[0],-v[1],v[4] if len(v)>4 else 0);e.rotation_euler=(0,0,math.radians(v[2]));e.scale=(k,k,k)
 S.view_settings.view_transform='AgX';S.render.resolution_x=W;S.render.resolution_y=H;S.render.image_settings.file_format='PNG'
 c=bpy.data.objects.new('c',bpy.data.cameras.new('c'));S.collection.objects.link(c);S.camera=c;c.data.sensor_fit='VERTICAL';c.data.angle=math.radians(fov);d=Vector((-.5*math.cos(math.radians(pitch)),-.866*math.cos(math.radians(pitch)),math.sin(math.radians(pitch))));c.location=Vector((tx,-tz,ty))+d*dist;c.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler();c.data.clip_end=1000
 S.render.filepath=out;bpy.ops.render.render(write_still=True)
