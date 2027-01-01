@@ -6,7 +6,7 @@
 //   fx.lamp(p,k,out,stand)    the fight's lamp for flashes     fx.step(raw)   once a picture     fx.clear()
 // Rings of fixed size. At rest nothing is written and nothing drawn.
 import * as THREE from 'three';import {CHAOS,chaosColours,MawFx} from '../maw-fx.js';import {Wisps} from './harvester-wisps.js';
-const FILES=['harvest-arc','harvest-smoke','gun-stream','maw-blast','maw-spark','serpent-fire','harvest-death','harvest-noise','harvest-now','harvest-over','harvest-wisp','harvest-front','harvest-move','harvest-order'],WAY=160,CLOUDS=900,SPARKS=900,SHOTS=4,LIFE=[.24,.36],H='rgba16float',R=Math.random,pn=()=>R()*2-1,V=new THREE.Vector3();
+const FILES=['harvest-arc','harvest-smoke','maw-blast','maw-spark','serpent-fire','harvest-death','harvest-noise','harvest-now','harvest-over','harvest-wisp','harvest-front','harvest-move','harvest-order','gun-stream'],WAY=160,CLOUDS=900,SPARKS=900,SHOTS=4,LIFE=[.24,.36],H='rgba16float',R=Math.random,pn=()=>R()*2-1,V=new THREE.Vector3();
 const DUST=/@fragment fn fPuff\(o:(\w+)\)->@location\(0\) vec4f\{/,HIDE=`
 @bind var harvB:texture_2d<f32>;// the scythe
 @bind var harvF:texture_2d<f32>;// the fire in its wake
