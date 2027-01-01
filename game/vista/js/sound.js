@@ -123,6 +123,9 @@ const KIND = {
   chain_clink:   { bus: 'detail', lufs: -33, ref: 2.5, far: 20, rate: .08, vary: 4,   wet: .12, gap: .35 },
   ribbon_flutter:{ bus: 'detail', lufs: -34, ref: 2,   far: 14, rate: .1,  vary: 3,   wet: .02, gap: .6 },
   ribbon_snap:   { bus: 'detail', lufs: -35, ref: 2,   far: 16, rate: .12, vary: 4,   wet: .05, gap: .3 },
+  /* under every dry step the man on the boot, and now and then the leather of its shaft (tools/vista/sound/real/real.py) */
+  step_weight:   { bus: 'feet',   lufs: -31, ref: 4,   far: 25, rate: .07, vary: 1.5, wet: .02 },
+  boot_leather:  { bus: 'feet',   lufs: -41, ref: 3,   far: 14, rate: .1,  vary: 2.5 },
   step_snow:     { bus: 'feet',   lufs: -27, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .02 },
   step_deepsnow: { bus: 'feet',   lufs: -26, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .02 },
   step_wetstone: { bus: 'feet',   lufs: -27, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .07 },
@@ -272,6 +275,9 @@ const KIND = {
 const SURFACE = { snow: 'step_snow', deepsnow: 'step_deepsnow', wetstone: 'step_wetstone', stone: 'step_stone', water: 'step_water' };
 const SPLASH = { roll: 'roll_water', slide: 'slide_water', fall: 'fall_water', rise: 'rise_water', drag: 'drag_water' };
 const DETAIL = { gutter: 'candle_gutter', wax: 'wax_tick', drown: 'candle_drown', clump: 'snow_clump', grit: 'stone_grit', settle: 'stone_settle' };
+// how much of step_weight lies under a step: sand and snow take most of it up, and some recordings have their own
+const HEFT = { step_puddle: 0, step_stone: .95, step_wetstone: .8, step_snow: .8, step_deepsnow: .8, step_straw: 1.1, step_ash: .9, step_sand: .9, step_dust: .8, step_bone: 1.1, step_paving: 1.1, step_slab: 1.1, step_drift: .6, step_plank: .9 };
+const EVERYWHERE = new Set(['step_weight', 'boot_leather']);
 const SOIL = { earth: 'step_earth', stubble: 'step_stubble', straw: 'step_straw', ash: 'step_ash' };
 const TUMBLE = { roll: 'roll_earth', slide: 'slide_earth', fall: 'fall_earth', rise: 'rise_earth', drag: 'drag_straw' };
 const LOOSE = { creak: 'post_creak', rope: 'rope_tap', wheel: 'wheel_turn', skitter: 'straw_skitter', shutter: 'shutter_bang', crow: 'far_crow', flare: 'stubble_flare', spit: 'stubble_spit' };
@@ -338,7 +344,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     if (!r.ok) throw new Error('sounds.json ' + r.status);
     return r.json();
   });
-  const wanted = !inside ? list('') : Promise.all([list(''), inside.dir ? list(inside.dir) : [], inside.more ? list(inside.more[0]) : []]).then(([a, b, c]) => [...a.filter(s => inside.keep.includes(s.group)), ...b.map(s => ({ ...s, file: inside.dir + s.file })), ...c.filter(s => inside.more[1].test(s.group)).map(s => ({ ...s, file: inside.more[0] + s.file }))]);
+  const wanted = !inside ? list('') : Promise.all([list(''), inside.dir ? list(inside.dir) : [], inside.more ? list(inside.more[0]) : []]).then(([a, b, c]) => [...a.filter(s => inside.keep.includes(s.group) || EVERYWHERE.has(s.group)), ...b.map(s => ({ ...s, file: inside.dir + s.file })), ...c.filter(s => inside.more[1].test(s.group)).map(s => ({ ...s, file: inside.more[0] + s.file }))]);
   const files = wanted.then(list => Promise.all(list.map(async s => {
     try {
       const r = await fetch(root + s.file);
@@ -1044,6 +1050,13 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     }
   }
 
+  // one dry step: the ground's own recording, his weight in the same moment, and one time in six the boot itself as the ankle bends
+  function tread(name, o) {
+    play('step_weight', { ...o, level: o.level * (HEFT[name] ?? 1) });
+    if (Math.random() < .16) play('boot_leather', { pos: o.pos, pan: o.pan, delay: rnd(.07, .15), level: rnd(.5, 1) });
+    return play(name, o);
+  }
+
   // ---- what the game can call --------------------------------------------------------------------------------------
 
   return {
@@ -1053,7 +1066,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
       if (field) {
         const fast = run ?? weight > 1.1, on = soil(surface, point(pos));
         if (on !== 'ash' && Math.random() < (on === 'earth' ? .12 : .35)) play('drag_straw', { pos: point(pos), delay: rnd(.08, .2), level: rnd(.5, 1) });
-        return play(SOIL[on], { pos: point(pos), level: clamp(weight, 0, 1.5), rate: fast ? 1.07 : .97, pan: .05 * foot });
+        return tread(SOIL[on], { pos: point(pos), level: clamp(weight, 0, 1.5), rate: fast ? 1.07 : .97, pan: .05 * foot });
       }
       if (works) {
         const p = point(pos), fast = run ?? weight > 1.1, on = paving(surface, p), level = clamp(weight, 0, 1.5);
@@ -1063,30 +1076,35 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
           return play(fresh ? 'step_shards' : 'step_grind', { pos: p, level, rate: fast ? 1.05 : .97, pan: .05 * foot });
         }
         if (Math.random() < .2) play('drag_wet', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });                                  // the hem of his soaked coat
-        return play(FLOOR[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
+        return tread(FLOOR[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
       }
       if (tomb) {
         const p = point(pos), fast = run ?? weight > 1.1, on = tiles(surface, p), level = clamp(weight, 0, 1.5), fresh = (on === 'bone' || on === 'glass') && breaks();
         if (fresh && Math.random() < .5) play(on === 'bone' ? 'bone_scatter' : 'glass_scatter', { pos: p, delay: rnd(.06, .16), level: level * rnd(.2, .4) });
         else if (Math.random() < .2) play('drag_dry', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });
-        return play(fresh ? (on === 'bone' ? 'step_bone_snap' : 'step_glass_crack') : TILES[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
+        return tread(fresh ? (on === 'bone' ? 'step_bone_snap' : 'step_glass_crack') : TILES[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
       }
       if (court && surface !== 'water') {
         const p = point(pos), fast = run ?? weight > 1.1, on = footing(surface, p), level = clamp(weight, 0, 1.5), slips = on === 'rubble' && breaks();
         if (Math.random() < .18) play('drag_court', { pos: p, delay: rnd(.08, .2), level: rnd(.5, 1) });
-        return play(slips ? 'step_rubble_slip' : SANDS[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
+        return tread(slips ? 'step_rubble_slip' : SANDS[on], { pos: p, level, rate: fast ? 1.06 : .97, pan: .05 * foot });
       }
       if (loft) {
         const p = point(pos), fast = run ?? weight > 1.1, wood = surface === 'wood', level = clamp(weight, 0, 1.5);
         if (wood && Math.random() < .14) play('plank_creak', { pos: p, delay: rnd(.06, .2), level: level * rnd(.4, 1) });      // now and then a board gives under him
-        return play(wood ? 'step_plank' : 'step_stone', { pos: p, level, rate: fast ? 1.05 : .97, pan: .05 * foot });
+        return tread(wood ? 'step_plank' : 'step_stone', { pos: p, level, rate: fast ? 1.05 : .97, pan: .05 * foot });
       }
       if (surface === 'water') {
         const fast = run ?? weight > 1.1;
         if (Math.random() < .35) play('drag_water', { pos: point(pos), delay: rnd(.1, .22), level: rnd(.5, 1) }); // the hem of his coat
         return play(fast ? 'step_water_run' : 'step_water', { pos: point(pos), level: clamp(run === undefined && fast ? weight / 1.25 : weight, 0, 1.5), pan: .05 * foot });
       }
-      return play(SURFACE[surface] || 'step_snow', { pos: point(pos), level: clamp(weight, 0, 1.5), pan: .05 * foot });
+      return tread(SURFACE[surface] || 'step_snow', { pos: point(pos), level: clamp(weight, 0, 1.5), pan: .05 * foot });
+    },
+    // what lies under him where he rolls: 'dirt' 'stone' 'wood' 'sand' 'snow' (the fight's recordings of it: fight-snd.js)
+    ground({ pos, surface = 'snow' } = {}) {
+      const p = point(pos), on = field ? soil(surface, p) : works ? paving(surface, p) : tomb ? tiles(surface, p) : court && surface !== 'water' ? footing(surface, p) : loft && surface !== 'wood' ? 'stone' : surface;
+      return field ? 'dirt' : on === 'sand' || on === 'wood' ? on : on === 'snow' || on === 'deepsnow' ? 'snow' : on === 'earth' || on === 'straw' || on === 'stubble' || on === 'ash' ? 'dirt' : 'stone';
     },
     splash(kind, { pos, weight = 1, surface } = {}) {
       if (field) {

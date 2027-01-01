@@ -1,0 +1,6 @@
+// How high trunk, sail, head, tail and legs are over the bed after four seconds, in so much water: does it stand in it or on it, does a dead one lie on the bed or awash. node heights.mjs
+import {Beast,names,skin,THREE} from './node.mjs';
+const n=skin.P.length/3,dom=[];for(let i=0;i<n;i++){let w=0;for(let k=skin.at[i];k<skin.at[i+1];k++)if(skin.w[k]>w){w=skin.w[k];dom[i]=names[skin.Jn[k]/12]}}
+const T=dom.map(q=>/^(Hips|Spine|Breath)/.test(q)?1:/^Sail/.test(q)?2:/^(Head|Jaw|Neck)/.test(q)?3:/^Tail/.test(q)?4:5);
+const show=(l,b)=>{const S=b.skin(),lo=[9,9,9,9,9,9],hi=[-9,-9,-9,-9,-9,-9];for(let i=0;i<n;i++){const y=S[i*3+1];lo[T[i]]=Math.min(lo[T[i]],y);hi[T[i]]=Math.max(hi[T[i]],y)}console.log(l.padEnd(30),['trunk','sail','head+neck','tail','legs'].map((q,i)=>q+' '+lo[i+1].toFixed(2)+'..'+hi[i+1].toFixed(2)).join('  '))};
+for(const [c,w,v] of [['stand',null],['stand',.3],['stand',.5],['stand',.6],['stand',.9],['walk',.5,1.6],['swim',.5,4],['stand',1.4],['swim',1.4,5],['bask',null],['toppled',null],['toppled',.5],['toppled',.9],['toppled',1.4],['die',null],['die',.5],['die',.9],['die_water',.8],['die_water',1.4]]){const b=new Beast(5),p=b.pose;p.water=w;b.at.y=0;p.play(c,{});for(let i=0;i<240;i++){b.at.z+=(v||0)/60;b.step(1/60)}show(c+' in '+w+' ['+p.name+']',b)}

@@ -437,7 +437,7 @@ def crowhit(i, rng):
 def crowsnap(i, rng):
     """he is shaken harder: dry stalks snap one after the other, and the sacking swings after"""
     f = [.004]; [f.append(f[-1]+rng.uniform(.016, .05)) for _ in range(5+i % 3)]
-    return cutto(onblow(add((crush(i+2, .3, .7, 200, 5000, .008), 0, 0), (thump(DROP[(i+1) % 5], .2, .8, 500, 14, 45), 0, 5), *[(hit_(((HUSK, CANE, FIBRE)[(i+q) % 3])[(i*2+q) % 4], .045, rng.uniform(.8, 1.2), 350, 6000, 60, 3), t, -3-1.2*q+rng.uniform(-2, 1)) for q, t in enumerate(f)], (shape(run(CLOTH[(i*2+1) % 7], .36, .85, 180, 3800), [(0, -10), (.07, 0), (.17, -4), (.36, -26)]), .03, -2)), 14, .75), .38, .0012, .15)
+    return cutto(onblow(add((crush(i+2, .3, .7, 200, 5000, .008), 0, 0), (thump(DROP[(i+1) % 5], .2, .8, 500, 14, 45), 0, 5), *[(hit_(((HUSK, CANE, FIBRE)[(i+q) % 3])[(i*2+q) % 4], .045, rng.uniform(.8, 1.2), 350, 6000, 60, 3), t, (-6 if i < 2 else -3)-1.2*q+rng.uniform(-2, 1)) for q, t in enumerate(f)], (shape(run(CLOTH[(i*2+1) % 7], .36, .85, 180, 3800), [(0, -10), (.07, 0), (.17, -4), (.36, -26)]), .03, -2)), 14, .75), .38, .0012, .15)
 def oak(i, rng):
     """a relic or a stone on a wooden foe: a short knock from inside the wood"""
     return cutto(onblow(add((thump(THUD_[(i+2) % 4], .18, .95, 1300, 17, 60), 0, 1), (hit_(AXE[(i+1) % 4], .07, .9, 220, 6000, 36, 4), 0, -3), (hit_(FIBRE[(i+3) % 5], .1, .85, 350, 6500, 30, 3), .02, -8))), .24, .0006, .09)
@@ -450,10 +450,11 @@ def dagger_scrape(i, rng):
     """a point skids over it"""
     return cutto(onblow(add((hit_(CLACK[i % 6], .05, 1., 500, 10000, 50, 3), 0, 0), (thump(BONE_[i % 6], .06, 1.1, 2500, 40, 200), 0, 0), (scrapes(i, .11, 1.75, 700, 9500, .008), .006, -3), (hit_(CARVE[i % 2], .06, 1.3, 600, 9000, 36, 3), .02, -8)), 9, .75), .16, .0005, .05)
 RASP = [('fs_473526', t) for t in (1.30, 1.98, 2.40, .52, 2.72, 1.70, 1.05, 3.20)]     # bones rubbed against each other
+def softer(x, g, f=2000): """what lies above f is let down by g dB, over the half octave round it"""; n = len(x)+4000; F = np.fft.rfft(x, n); q = np.fft.rfftfreq(n, 1/SR); return np.fft.irfft(F*lin(-g/(1+(f/np.maximum(q, 1))**6)), n)[:len(x)]
 def sword_scrape(i, rng):
     """hard on hard, and then the edge drags over rough bone: it catches, jumps, catches again. Nothing under 700 Hz goes on after the contact, for that was the hollow of the skull"""
     T = (.2, .24, .18, .22)[i % 4]; w = lambda up: [(0, -6), (up, 0), (T*.55, -3), (T*.85, -11), (T, -26)]
-    return cutto(onblow(add((hit_(CLACK[(i+2) % 6], .035, .9, 400, 8000, 90, 3), 0, 4), (hit_(HARD[(i*2+1) % 8], .05, .95, 250, 8000, 70, 4), 0, 0), (thump(BONE_[(i+1) % 6], .05, .8, 1600, 60, 120), 0, -2), (shape(shaken(dead(run(at(RASP, i), T, (.86, .78, .94, .82)[i % 4], 700, 7000, 7), 5), rng, 38, 16), w(.012)), .006, 8), (shape(shaken(dead(run(at(SKULL, i*3+1), T, (1.7, 1.45, 1.9, 1.6)[i % 4], 900, 7000, 9), 8), rng, 30, 16), w(.02)), .008, 0)), 9, .62), T+.05, .0005, .06)
+    return softer(cutto(onblow(add((hit_(CLACK[(i+2) % 6], .035, .9, 400, 8000, 90, 3), 0, 4), (hit_(HARD[(i*2+1) % 8], .05, .95, 250, 8000, 70, 4), 0, 0), (thump(BONE_[(i+1) % 6], .05, .8, 1600, 60, 120), 0, -2), (shape(shaken(dead(run(at(RASP, i), T, (.86, .78, .94, .82)[i % 4], 700, 7000, 7), 5), rng, 38, 16), w(.012)), .006, 8), (shape(shaken(dead(run(at(SKULL, i*3+1), T, (1.7, 1.45, 1.9, 1.6)[i % 4], 900, 7000, 9), 8), rng, 30, 16), w(.02)), .008, 0)), 9, .62), T+.05, .0005, .06), (3, 3, 5, 5)[i % 4])
 def thorn_scrape(i, rng):
     """it grinds a furrow into it, and the plate gives a crack"""
     return cutto(onblow(add((thump(BONE_[(i+2) % 6], .34, .42, 900, 10, 38), 0, 5), (thump(DROP[i % 5], .36, .5, 420, 10, 36), 0, 5), (hit_(CLACK[(i+4) % 6], .14, .42, 140, 4200, 22, 3), 0, -1), (scrapes(i+4, .42, .74, 170, 4200, .03), .012, -1), (hit_(BONE_[(i+4) % 6], .16, .48, 200, 4000, 20), .09+.015*(i % 3), -7)), 13, .72), .54, .0008, .2)
@@ -461,11 +462,128 @@ def thorn_rips(i, rng):
     """the iron catches in thick hide, drags it, and it comes apart: two tears, one after the other, no water"""
     a, b = RIP[(i*3+1) % 10], RIP[(i*3+4) % 10]; return cutto(onblow(add((thump(CHOPM[(i*3+2) % 10], .3, .46, 700, 9, 38), 0, 4), (hit_(BITE[(i+3) % 10], .16, .42, 90, 3000, 18, 3), 0, -3), (shape(run((a[0], a[1]-.012), .2, .56, 170, 5200, 3), [(0, -10), (.045, 0), (.1, -3), (.2, -18)]), .015, 1), (shape(run((b[0], b[1]-.012), .32, .44, 130, 4600, 3), [(0, -8), (.05, 0), (.14, -5), (.32, -26)]), .08+.012*(i % 3), -3), (hit_(ROPE[i % 6], .2, .5, 200, 3600, 14, 2), .05, -5)), 14, .64), .5, .0008, .22)
 late = lambda f, g: lambda i, rng: f(i, rng) if i < 10 else g(i-10, rng)
+# ---- the hero himself: what his weapons do to the air, how he rolls, what he wears and carries
+PASS = [('jv_whoosh1', t) for t in (5.53, 8.19, 10.14, 11.93, 13.95, 16.37, 19.38)]+[('jv_whoosh4', t) for t in (5.63, 7.14, 8.96, 10.77, 12.61, 14.66, 16.86, 18.82)]     # a sword's length of steel through the air
+LIGHT = [('jv_whoosh3', t) for t in (2.48, 4.68, 8.90, 11.55, 14.47, 17.24, 19.98, 22.94)]     # a short blade
+SWEEP = [('jv_whoosh2', t) for t in (3.98, 5.94, 7.89, 9.96, 11.92, 13.84, 15.69, 17.79)]     # a broad heavy thing
+CUDGEL = [('fs_427979', t) for t in (.30, 1.34, 2.34, 3.48, 4.71, 5.82, 6.91, 8.03, 9.21, 10.30, 11.47, 12.51, 13.59)]     # a round stick as thick as an arm
+SWITCH = [('fs_855840', t) for t in (18.88, 21.63, 23.63, 25.45, 27.56, 32.93, 34.07, 36.18, 38.06, 39.86, 42.98)]     # a thin one
+SLEEVE = [('fs_349863', t) for t in (2.29, 4.06, 6.23, 8.20, 11.5, 13.68, 15.35, 16.76, 21.32)]     # the arm of a leather jacket
+SHAKE = [('v_cloth', t) for t in (.64, 4.92, 6.07, 7.24, 7.83, 9.04, 11.45, 13.6)]     # a heavy cloth, shaken once
+PEAK = .1     # every pass is loudest here, in every file: js/fight-snd.js lays this moment on the fastest part of the cut
+def top_(x, w=.012): """second of its loudest moment"""; e = np.sqrt(uniform_filter1d(x**2, int(w*SR), mode='constant')); return int(np.argmax(e))/SR
+def passes(q, T, r, lo, hi, up, down, tune=3.5, at=PEAK):
+    """one pass through the air out of a recording, its loudest moment at second `at`: `up` dB quieter at the start, `down` at the end"""
+    x = run((q[0], q[1]-.4*r), .8, r, lo, hi, tune); w = x[int(.2*SR):int(.6*SR)]; j = .2+top_(w); y = x[max(0, int((j-at)*SR)):]; y = np.r_[np.zeros(max(0, int((at-j)*SR))), y][:int(T*SR)]; n = len(y)/SR
+    return even(shape(y, [(0, -up), (at*.55, -up*.38), (at, 0), (at+(n-at)*.45, -down*.42), (n, -down)]))
+def arm_(i, T, r, lo=130, hi=6500, back=.03):
+    """his sleeve goes before the blade, and the wrist turns over behind it"""
+    a = passes(at(SLEEVE, i), T, r, lo, hi, 14, 26, 3.5, PEAK-back); return add((a, 0, 0), (hit_(at(SHAKE, i*3+1), .07, 1.25, 400, 6000, 34, 3), PEAK+.055, -7))
+def sweep_(parts, T, sleeve):
+    """peaks laid on one another, and the whole moved until its own loudest moment is at PEAK"""
+    x = add(*parts, sleeve); d = int((PEAK-top_(x[:int(.2*SR)]))*SR); x = np.r_[np.zeros(d), x] if d > 0 else x[-d:]; return fade(x[:int(T*SR)], .006, .05)
+def knife_pass(i, rng):
+    """0-3 a flick of the wrist, 4-7 the arm goes with it. Thin, near, over at once"""
+    long_ = i > 3; T = .26 if long_ else .2; r = (1.3, 1.42, 1.2, 1.36, 1.02, 1.12, .96, 1.07)[i % 8]
+    return sweep_([(passes(at(LIGHT, i), T, r*1.1, 1000, 11000, 20, 30), 0, 0), (passes(at(SWITCH, i*3+1), T, r, 1200, 9000, 22, 34, 3), 0, -7)], T, (arm_(i, T, 1.2 if long_ else 1.4, 300), 0, -9))
+def blade_pass(i, rng):
+    """an arm's length of steel: it opens, is there, and is gone"""
+    T = .32; r = (.94, 1., .88, .97, .91, 1.04)[i % 6]; return sweep_([(passes(at(PASS, i*2+1), T, r, 190, 9000, 20, 28), 0, 0), (passes(at(SWEEP, i+2), T, r*1.1, 90, 1500, 16, 24), 0, -8)], T, (arm_(i+2, T, 1.), 0, -8))
+def quick_pass(i, rng):
+    """the same blade, turned over from the wrist"""
+    T = .24; r = (1.16, 1.24, 1.1, 1.2)[i % 4]; return sweep_([(passes(at(PASS, i*2+2), T, r, 300, 9500, 22, 32), 0, 0)], T, (arm_(i+5, T, 1.25, 200), 0, -8))
+def heavy_pass(i, rng):
+    """both shoulders behind it: the air is pushed aside before the edge arrives, and closes late"""
+    T = .46; r = (.74, .68, .8, .71, .77, .65)[i % 6]; return sweep_([(passes(at(SWEEP, i), T, r, 60, 5200, 13, 26), 0, 0), (passes(at(PASS, i*2+3), T, r*1.05, 240, 7000, 20, 28), 0, -5)], T, (arm_(i+1, T, .82, 90, 4800, .04), 0, -9))
+def club_pass(i, rng):
+    """a round stick with a burning head: no edge in it, broad and blunt"""
+    T = .36; r = (.84, .78, .9, .81, .87, .75)[i % 6]; return sweep_([(passes(at(CUDGEL, i*2+1), T, r, 260, 5200, 16, 26, 1.5), 0, -3), (passes(at(SWEEP, i+4), T, r*1.15, 90, 3600, 15, 26), 0, 0)], T, (arm_(i+6, T, .95), 0, -9))
+
+# one roll, one file: the coat goes first, the shoulder takes the ground, the back goes over it with the belt under it, the hip, and both boots stand. What lies under him is a recording of its own.
+#   ground: what he falls on (a blow), what rubs under the back (a run), what the boots come down on
+BUCKLE = [('fs_734599', t) for t in (1.42, 4.63, 9.10, 9.44)]
+UNDER = {'dirt': ([('jv_bodydirt', t) for t in (4.6, 1.64, 8.93, 10.3, 6.39, 3.1)], [('q_mdirt2', t) for t in (4.1, 5.0, 6.4, 1.65, 4.7, 5.6)], [('jv_dirtuneven', None)]),
+         'stone': ([('jv_bodydirt', t) for t in (.02, 6.39, 8.06, 8.93, 1.64, 4.6)], [('jv_rockdirt', t) for t in (6.3, 11.2, 16.4, 21.5, 23.7, 19.9)], [('jv_hardstone', None)]),
+         'wood': ([('q_sand', t) for t in (6.41, 7.72, 8.84, 10.62, 12.6, 7.12)], [('jv_rockdirt', t) for t in (11.2, 16.4, 21.5, 23.7, 19.9, 6.3)], [('jv_bootwood', None)]),
+         'sand': ([('jv_bodydirt', t) for t in (4.6, 1.64, 8.93, 10.3, 6.39, 3.1)], [('q_strug', t) for t in (1.45, 2.3, 3.7, 5.0, 8.0, 11.3)], [('jv_dirtuneven', None)]),
+         'snow': ([('a_body', t) for t in (5.04, 10.66, 16.64, 22.53, 5.04, 16.64)], [('s_snow', t) for t in (4., 9.3, 15.2, 21.1, 27.4, 33.6)], [('s_snow', None)])}
+def boots(k, i): """the i-th clear step in it"""; L = onsets(k, .3, 60, 12, 120); return k, L[(i*5+1) % len(L)]
+def rolls_(g):
+    hit, rub, foot = UNDER[g]; soft = g in ('sand', 'snow'); lo, gr = {'dirt': (170, (-3, 4200)), 'stone': (1100, (-9, 7000)), 'wood': (700, (-15, 4200)), 'sand': (900, (1, 9000)), 'snow': (420, (2, 7500))}[g]
+    def f(i, rng):
+        w = lambda a: a+rng.uniform(-.012, .012); k = foot[0][0]; r = (.92, 1., .86, .96, .9, 1.04)[i % 6]; s1, s2, s3 = w(.1), w(.3), w(.4)
+        coat = shape(run(at(SHAKE, i*3) if i % 2 else at(SLEEVE, i+1), .3, r*.85, 90, 5600, 4), [(0, -12), (.06, 0), (.16, -8), (.3, -26)])
+        cloth = shape(shaken(run(at(CLOTH, i), .5, r*.9, 110, 5200, 4), rng, 9, 9), [(0, -16), (.07, -5), (.15, 0), (.27, -3), (.34, -1), (.5, -24)])
+        floor = shape(run(at(rub, i), .46, r, lo, gr[1], 4), [(0, -20), (.05, -3), (.14, 0), (.27, -4), (.33, -1), (.46, -24)])
+        parts = [(coat, 0, -3), (cloth, .03, 0), (floor, .07, gr[0]),
+                 (thump(at(hit, i), .2, .85*r, {'sand': 420, 'snow': 520, 'wood': 620}.get(g, 760), 20 if g == 'wood' else 15, 38), s1, -1 if g != 'wood' else 0), (hit_(at(hit, i+2), .12, r, 160, 3200, 24, 3), s1+.004, {'stone': -4, 'wood': -4, 'dirt': -7}.get(g, -11)),
+                 (thump(at(hit, i+3), .16, r, 460, 18, 42), s2, -5), (hit_(boots(k, i), .16, .9, 60, 3600 if not soft else 5200, 16, 3), s3, -7 if soft else -4), (hit_(boots(k, i+3), .15, .94, 70, 3200 if not soft else 4800, 20, 3), s3+.045, -8),
+                 (shape(run(at(CREAK, i), .16, .8, 240, 2600, 3), [(0, -14), (.05, 0), (.16, -24)]), w(.2), -13)]
+        if i % 3 == 1: parts.append((hit_(at(BUCKLE, i), .06, .72, 300, 2600, 60, 3), w(.24), -13))     # two of six: the buckle touches once, held by the belt
+        return fade(add(*parts)[:int(.64*SR)], .006, .09)
+    return f
+# the Widow's Hook: one chain, heavy, and iron that is never let ring: every link is choked by the next
+WHIP = [('fs_733608', t) for t in (6.0, 3.95, 6.45, 4.15)]     # a chain whipped out
+REEL = [('fs_663921', t) for t in (1.3, 11.1, 8.2, 5.9, 3.9)]     # pulled through the hand and over the ground
+DROPC = [('fs_663921', t) for t in (2.47, 7.1, 4.84, 9.84, 12.43)]     # and let fall on it
+LINK = [('fs_791469', t) for t in (.5, 2.82, 5.7, 6.12)]+[('fs_733608', t) for t in (11.4, 16.3, 13.76, 14.27)]     # two links meet hard
+TRAIL = [('fs_663920', t) for t in (11.1, 18.45, 8.5, 13.5, 20.3, 23.2)]     # its whole weight dragged over stone
+GRIP = [('jv_leather1', t) for t in (7.16, 8.07, 7.78, 8.54, 3.3, 3.96)]     # a glove closes on it
+def links_(x, rng, k=0, rate=26, deep=12): """no link may sing on: what holds is broken up"""; return shaken(dead(x, k) if k else x, rng, rate, deep)
+def grip_(i, L=.14, g=0): return shape(run(at(GRIP, i), L, .85, 260, 4200, 4), [(0, -12), (.03, 0), (L*.5, -6), (L, -24)])
+quiet_ = lambda f: lambda i, rng: B.lp(np.pad(f(i, rng), (0, 400)), 8000, 4)[:-400]     # the recorder of REEL and DROPC whistles at 13 kHz
+def hook_gather(i, rng):
+    """he takes up the slack: glove, and a few links over each other"""
+    return cutto(add((grip_(i, .2), 0, -4), (shape(links_(run(at(REEL, i), .3, .62, 180, 5200, 3), rng), [(0, -14), (.07, 0), (.16, -5), (.3, -26)]), .02, 0), (hit_(at(LINK, i), .05, .5, 160, 2600, 60, 3), .1+.02*(i % 3), -5)), .34, .008, .1)
+def hook_throw(i, rng):
+    """it goes out of his hand: the air first, the links run after the iron, faster and then past"""
+    T = .42; air_ = passes(at(SWEEP, i*2), T, .8, 80, 4200, 14, 24, 3.5, .09); run_ = shape(links_(warp(run(at(WHIP, i), T, .62, 240, 6500, 3), (.8, 1.15, .9)), rng, 0, 34), [(0, -18), (.05, -5), (.13, 0), (.24, -6), (T, -28)])
+    return cutto(add((air_, 0, -3), (run_, .01, 2), (shape(run(at(SLEEVE, i+3), .2, 1., 150, 5000), [(0, -10), (.05, 0), (.2, -24)]), 0, -6), (shape(run(at(REEL, i+1), .3, .7, 130, 3600, 3), [(0, -18), (.1, 0), (.3, -24)]), .04, -5)), .44, .006, .12)
+def hook_taut(i, rng):
+    """a length of it jerked straight: the first links meet, the rest of them run into each other within forty thousandths of a second, each another size, and all of it stands still. Iron on iron and nothing else: no thump under it, or it is a door"""
+    t, L = .0, []
+    for j in range(8):     # the hardest first, then ever closer to each other
+        q = (LINK[(i*3+j) % 8], DROPC[(i+j) % 5], LINK[(i*5+j*3+1) % 8])[j % 3]; L.append((hit_(q, .04, (.62, .5, .78, .55, .9, .7, .6, .82)[j]*rng.uniform(.93, 1.07), (300, 220, 420)[j % 3], (7500, 5200, 9000)[j % 3], 150, 2), t, (0, -1, -3, -2, -4, -3, -6, -7)[j]+rng.uniform(-1, 1))); t += rng.uniform(.004, .0095)
+    clump = [(hit_(at(DROPC, i+q), .07, r, 180, 5200, 70, 2), d, g) for q, r, d, g in ((1, .6, 0, -4), (3, .74, .018, -7))]
+    return softer(cutto(onblow(add(*L, *clump, (shape(links_(run(at(WHIP, i), .085, .7, 400, 7000, 2), rng, 0, 90, 16), [(0, -3), (.02, 0), (.045, -4), (.085, -30)]), .002, -9)), 10, .72), .13, .0008, .035), 2, 5000)
+def hook_drag(i, rng):
+    """its weight comes back over the stone, in pulls"""
+    T = .46; return cutto(add((shape(links_(run(at(TRAIL, i+1), T, (.9, .84, .96, .8)[i % 4], 140, 4200, 3), rng, 4, 16, 12), [(0, -14), (.06, -1), (.2, 0), (.34, -4), (T, -26)]), 0, 0), (shape(links_(run(at(REEL, i+2), T, .6, 300, 5200, 3), rng, 0, 22, 14), [(0, -16), (.1, 0), (T, -24)]), .02, -6)), .5, .008, .12)
+def hook_fall(i, rng):
+    """the iron and what hangs on it come down on stone, all in one heap"""
+    return cutto(onblow(add((shape(hit_(at(DROPC, i), .32, .72, 90, 5200, 11, 3), [(0, 0), (.03, -2), (.12, -8), (.32, -20)]), 0, -2), (hit_(at(LINK, i+2), .06, .45, 120, 3000, 50, 3), 0, 2), (thump(DROP[(i+2) % 5], .16, .8, 500, 22, 42), 0, 1), (hit_(at(DROPC, i+2), .22, .8, 180, 4200, 15, 3), .055+.012*(i % 3), -10)), 11, .68), .42, .0008, .16)
+def hook_home(i, rng):
+    """the last of it runs into his hand, and the fist shuts on it"""
+    return cutto(add((shape(links_(run(at(REEL, i+3), .18, .8, 260, 5200, 3), rng, 0, 30), [(0, -18), (.09, -4), (.13, 0), (.18, -12)]), 0, -4), (grip_(i+2, .16), .1, -4), (hit_(at(LINK, i+1), .06, .5, 120, 2400, 55, 3), .12, 0), (thump(FIST[i % 8], .1, .8, 700, 30, 60), .12, -4)), .32, .01, .1)
+def hook_no(i, rng):
+    """he tugs at it, and it does not come: one short dull pull"""
+    return cutto(add((grip_(i+1, .12), 0, -3), (hit_(at(LINK, i+3), .05, .42, 110, 1900, 60, 3), .03, 0), (hit_(at(LINK, i), .04, .48, 130, 2200, 70, 3), .085, -6)), .2, .004, .08)
+# what he takes up and puts away: the glove on a wrapped handle, the weight of the thing, and its iron touched once through leather
+WRAP = [('fs_731606', t) for t in (2.42, 6.45, 9.9, 12.8, 16.15, 19.1)]     # a strap drawn through a loop
+def gear_(i, rng, T, r, hi, heavy):
+    g = (.04, .05, .035, .045)[i % 4]; L = [(grip_(i, .18), 0, -2), (shape(run(at(WRAP, i), .2, r, 200, hi, 4), [(0, -16), (.06, 0), (.2, -24)]), .015, -3), (thump(FIST[(i+2) % 8], .1, .7*r, 620, 26, 50), g, -2 if heavy else -6), (hit_(at(LINK, i+4), .05, .42*r, 130, 1700 if heavy else 2400, 60, 3), g+.004, -3 if heavy else -8), (shape(run(at(SLEEVE, i+2), .24, .9, 160, 4200), [(0, -14), (.08, 0), (.24, -24)]), .04, -8)]
+    if heavy: L += [(shape(run(IRON[i % 6], .22, .5, 150, 1900, 7), [(0, -16), (.07, 0), (.22, -26)]), .03, -6), (shape(run(at(LOADED, i), .24, .7, 150, 2000, 3), [(0, -16), (.1, 0), (.24, -24)]), .08, -7)]
+    return cutto(add(*L), T, .005, .12)
+def gear_take(i, rng): """a blade or a hilt, into his hand"""; return gear_(i, rng, .3, 1., 4800, False)
+def gear_heavy(i, rng): """two hands, and it is heavier than it looked"""; return gear_(i, rng, .42, .78, 3200, True)
+def gear_lay(i, rng):
+    """laid down, not dropped: the iron touches once, then the handle"""
+    return cutto(add((hit_(at(LINK, i+5), .06, .4, 110, 1800, 48, 3), 0, -2), (thump(DROP[(i+1) % 5], .14, .9, 520, 26, 45), .003, 0), (hit_(at(LOG, i), .09, .8, 120, 1800, 40, 3), .07+.01*(i % 3), -6), (grip_(i+3, .12), 0, -8)), .28, .002, .1)
+def gear_stow(i, rng): """into the coat: cloth, strap, no metal to speak of"""; return cutto(add((shape(run(at(CLOTH, i), .3, 1., 160, 4200), [(0, -14), (.08, 0), (.3, -24)]), 0, 0), (shape(run(at(WRAP, i+2), .2, .9, 200, 3600, 4), [(0, -16), (.06, 0), (.2, -24)]), .06, -4), (thump(FIST[(i+4) % 8], .08, .7, 500, 30, 50), .15, -5)), .34, .006, .1)
+# under every dry step: the man on the boot. js/sound.js lays it under the step of the ground he walks on (snd/sounds.json: step_weight, boot_leather)
+STAMP = [('jv_heavysteps', t) for t in (.53, 1.12, 1.71, 2.29, 2.86, 3.49, 4.1)]
+def weight_(i, rng):
+    """the heel takes him, the sole rolls after it. Only what is felt: nothing above 500 Hz, no room"""
+    return fade(np.r_[np.zeros(int(.008*SR)), add((thump(at(STAMP, i), .15, (.8, .88, .76, .84)[i % 4], 420, 30, 42), 0, 0), (thump(DROP[i % 5], .15, .78, 260, 20, 38), .002, -1), (thump(at(STAMP, i+3), .1, 1., 340, 36, 50), .05+.006*(i % 3), -9))], .002, .04)[:int(.2*SR)]
+BOOT = [('fs_751281', t) for t in (17.1, 20.3, 23.2, 36.4, 40.6, 44.8, 51.9, 57.2)]+CREAK
+def boot_(i, rng):
+    """the shaft bends at the ankle: leather, short and low, never a squeak"""
+    T = (.14, .18, .12, .2)[i % 4]; return fade(shape(shaken(run(at(BOOT, i), T, (.8, .72, .86)[i % 3], 240, 2600, 2.5), rng, 30, 10), [(0, -14), (T*.35, 0), (T, -22)]), .008, .05)
 
 G_ = 'fight/chest/'; E_ = HER; L_, S_, C_, F_, H_, M_ = 'fight/lady/', 'fight/shore/', 'scorpion/', 'fight/', 'fight/hand/', 'fight/stomp/'; W_ = 'fight/weapon/'
 # the blades: which takes of ten stay (her cull: design/SOUND-REVIEW.md)
-BLADES = {'dagger-flesh': [0, 1, 2, 3, 5, 6, 7, 8, 9], 'dagger-hide': [0, 1, 2, 3, 4, 5, 6, 8, 9], 'dagger-horn': [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 12], 'dagger-out': [0, 1, 3, 4, 5, 6, 7, 8, 9], 'sword-flesh': [0, 1, 2, 3, 4, 6, 7, 8, 9], 'sword-hide': [0, 1, 3, 4, 5, 6, 7, 8, 9], 'sword-horn': [0, 1, 2, 3, 4, 5, 7, 8, 9], 'sword-out': [0, 1, 3, 4, 6, 7, 8, 9], 'thorn-flesh': [0, 2, 3, 4, 5, 6, 7, 8], 'thorn-hide': [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13], 'thorn-horn': [0, 1, 2, 4, 6, 7, 8, 9, 11, 12], 'thorn-out': [0, 1, 3, 4, 6, 7, 8]}
-# sword-horn 10-13 (sword_scrape, made anew after her sixth verdict) wait for her ear: once she likes them, add the numbers here and the count in js/blade-snd.js
+BLADES = {'dagger-flesh': [0, 1, 2, 3, 5, 6, 7, 8, 9], 'dagger-hide': [0, 1, 2, 3, 4, 5, 6, 8, 9], 'dagger-horn': [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 12], 'dagger-out': [0, 1, 3, 4, 5, 6, 7, 8, 9], 'sword-flesh': [0, 1, 2, 3, 4, 6, 7, 8, 9], 'sword-hide': [0, 1, 3, 4, 5, 6, 7, 8, 9], 'sword-horn': [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13], 'sword-out': [0, 1, 3, 4, 6, 7, 8, 9], 'thorn-flesh': [0, 2, 3, 4, 5, 6, 7, 8], 'thorn-hide': [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13], 'thorn-horn': [0, 1, 2, 4, 6, 7, 8, 9, 11, 12], 'thorn-out': [0, 1, 3, 4, 6, 7, 8]}
+# sword-horn 10-13 are sword_scrape, softened above 2 kHz as she asked
 # and on glass, oak and straw, of eight; the torch on glass and oak was made anew after it
 KEPT = {'daggerglass': [0, 1, 2, 3, 4, 6, 7], 'daggerwood': [0, 1, 2, 3, 4, 5, 6], 'swordwood': [0, 2, 3, 4, 5, 7], 'thornwood': [0, 1, 3, 4, 5, 6], 'daggerstraw': [0, 1, 2, 3, 5, 6, 7], 'torchstraw': [0, 1, 2, 4, 5, 6, 7], 'swordstraw': [0, 1, 3, 4, 5, 6, 7], 'thornstraw': [0, 2, 3, 4, 5, 7]}
 # where, name, recipe, how many, loudest twentieth of a second (../audit/measure.py: k50) of the family it replaces, highest point
@@ -478,7 +596,7 @@ LIST = [(L_, 'ladystep', step, 6, -21.7), (L_, 'ladyglint', glint, 3, -18.6), (L
         (S_, 'tyrant-pain', tpain, [0, 1, 3, 6, 7, 8], -16.2, .48), (S_, 'tyrant-grunt', tgrunt, [0, 1, 3, 6, 7], -19.2, .33), (S_, 'tyrant-lunge', tlunge, [0, 1, 2, 3], -15.7, .48), (S_, 'tyrant-breath', tbreath, [0, 1, 3, 4, 5], -21.7, .33), (S_, 'tyrant-inhale', tinhale, [0, 2, 3], -19.2, .33), (S_, 'tyrant-stagger', tstag, [0, 1, 3, 4], -16.7, .48), (S_, 'tyrant-dazed', tdaze, [0, 1, 3], -19.7, .33), (S_, 'tyrant-die', tdie, [0, 2, 3, 4, 8], -15.7, .48),
         (S_, 'club-pain', cpain, [0, 1, 2, 3, 5, 7], -16.2, .48), (S_, 'club-heave', cheave, [0, 1, 2, 5, 7], -16.2, .48), (S_, 'club-dazed', cdaze, [0, 1, 2], -19.2, .33),
         (G_, 'gear', cgear, 3, -27.7), (G_, 'hands', chands, 3, -23.7), (G_, 'strain', cstrain, 3, -23.7), (G_, 'knee', cknee, 3, -20.7),
-        (E_, 'scream_ice', wscream('ice'), [0, 1, 3, 6], -12.7, .9), (E_, 'scream_fire', wscream('fire'), [1, 3, 7, 9, 10, 12, 13, 14], -12.7, .9), (E_, 'die_ice', hdie('ice'), [0, 3, 6, 7], -12.7, .9), (E_, 'die_fire', hdie('fire'), [8, 9, 10, 11, 14], -12.7, .9), (E_, 'last', hlast, [11, 15, 19], -15.8, .9), (H_, 'handshut', handshut, 4, -20.9), (M_, 'slam', stomp, 3, -11.7)]
+        (E_, 'scream_ice', wscream('ice'), [0, 1, 3, 6], -12.7, .9), (E_, 'scream_fire', wscream('fire'), [1, 3, 7, 9, 10, 12, 13, 14], -12.7, .9), (E_, 'die_ice', hdie('ice'), [0, 3, 6, 7], -12.7, .9), (E_, 'die_fire', hdie('fire'), [8, 9, 10, 11, 14], -12.7, .9), (E_, 'last', hlast, [11, 15, 19], -15.8, .9), (H_, 'handshut', handshut, 4, -20.9), (F_, 'swing', blade_pass, 6, -22.9), *[(F_+'swing/', n, f, c, -22.9) for n, f, c in (('knife', knife_pass, [2, 3, 4, 5, 6, 7]), ('quick', quick_pass, 4), ('heavy', heavy_pass, 6), ('club', club_pass, [0, 1, 2, 4, 5]))], *[(F_+'roll/', g, rolls_(g), [0, 1, 3, 4, 5] if g == 'dirt' else 6, -23.4) for g in UNDER], *[(F_+'hook/', n, quiet_(g), c, k, .8 if n in ('taut', 'fall') else .5) for n, g, c, k in (('gather', hook_gather, 4, -21.5), ('throw', hook_throw, 4, -18), ('taut', hook_taut, 4, -14), ('drag', hook_drag, [1, 2, 3], -19.5), ('fall', hook_fall, 4, -16), ('home', hook_home, 4, -19), ('no', hook_no, 3, -21.5))], *[(F_+'gear/', n, f, [0, 1, 2] if n == 'lay' else 4, k, .4) for n, f, k in (('take', gear_take, -20), ('heavy', gear_heavy, -18.5), ('lay', gear_lay, -19.5), ('stow', gear_stow, -22.5))], (F_+'step/', 'weight', weight_, 8, -24), (F_+'step/', 'boot', boot_, [0, 1, 2, 3, 4, 5, 6, 7, 8], -28), (M_, 'slam', stomp, 3, -11.7)]
 def her_mp3(q):
     """the serpent's player reads mp3 (sounds.json is its list)"""
     import imageio_ffmpeg, subprocess; f, n, T, u = q; w = f'{kit.OUT}/{f}'; subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-v', 'error', '-y', '-i', w, '-map_metadata', '-1', '-c:a', 'libmp3lame', '-q:a', '2', w[:-3]+'mp3'], check=True); os.remove(w); return HER+f[:-3]+'mp3', u, T
@@ -498,7 +616,7 @@ def work(a):
     made = kit.make(f, n, c, want+.7, 41000+sum(map(ord, n))*7, *(top or [.8])); return back+([her_mp3(q) for q in made] if d == HER else [(d+a, u) for a, _, _, u in made])
 def keep(d, n):
     """what was there before goes to old/, once"""
-    o = f'{kit.SND}/{d}old'; L = [] if glob.glob(f'{o}/{n}[0-9].*') or d == 'fight/stomp/' else glob.glob(f'{kit.SND}/{d}{n}[0-9].*')
+    o = f'{kit.SND}/{d}old'; L = [] if glob.glob(f'{o}/{n}[0-9].*') or d in ('fight/stomp/', 'fight/swing/', 'fight/roll/', 'fight/hook/', 'fight/gear/', 'fight/step/') else glob.glob(f'{kit.SND}/{d}{n}[0-9].*')
     if L: os.makedirs(o, exist_ok=True); [os.replace(p, o+'/'+os.path.basename(p)) for p in L]
 def readme(U, S):
     """who recorded what, beside the files"""
