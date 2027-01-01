@@ -3,15 +3,15 @@
 //   calm(beasts,dt)          every picture from the herd's step: tearing, bones and clicks while they feed, clicks while they circle him
 import {ShoreSound,hears,R,cl} from './shore-snd.js';
 export {hears};
-export const LIST={'runner-tear':3,'runner-bone':3,'runner-click':3,'runner-bark':3,'runner-nip':5,'runner-step':6,'runner-scrape':2,'runner-yelp':4,'runner-body':3};
+export const LIST={'runner-tear':3,'runner-bone':3,'runner-click':3,'runner-bark':5,'runner-nip':5,'runner-step':6,'runner-wade':7/* the same foot in the shallows */,'runner-scrape':2,'runner-yelp':4,'runner-body':3};
 export class RunnerSound extends ShoreSound{
  constructor(ear){super(ear,LIST,12);this.answers=0;this.hit={}}
- bark(at,o){return this.speaks('runner-bark',{at,far:20,w:.14,must:true,most:1,...o})}
+ bark(at,o){return this.speaks('runner-bark',{at,far:20,w:.14,must:true,most:1,...o},.1)}
  hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0,a=this.blow(e);
   if(name==='calls'){this.answers=2;this.bark(at,{g:1.1,vary:.05})}
   /* the others take it up: two at most answer, each when the one before is done; one or two only click */else if(name==='alert'){if(this.answers>0&&this.bark(at,{g:.6,r:1.1,vary:.08}))this.answers--;else if(R()<.4)this.say('runner-click',{at,g:.8,gap:.3,most:1,far:9})}
   else if(name==='gives_up'){this.bark(at,{g:.55,r:.88});this.say('runner-click',{at,wait:.5,gap:.3})}
-  else if(name==='steps')this.say('runner-step',{at,g:e.run?1:.5,gap:e.run?.045:.12,most:4,far:7,w:.05,vary:.09});
+  else if(name==='steps')this.say(e.wet?'runner-wade':'runner-step',{at,g:e.run?1:.5,gap:e.run?.045:.12,most:4,far:7,w:.05,vary:.09});
   else if(name==='draws'){const leap=a==='leap';this.tell(e.id,leap?'runner-scrape':'runner-nip',{at,g:leap?1:.95,r:this.pace(e,leap?.75:.6),gap:0,most:3,far:14,w:.07})}
   /* the leap leaves the ground; the nip has its teeth in its own sound */else if(name==='swipes'){if(a==='leap')this.say('runner-step',{at,g:1.8,r:.8,gap:.02,far:10})}
   else if(name==='wounds')this.say('runner-tear',{at,g:1.2,r:1.35,off:.5,gap:.12,most:2,far:9});

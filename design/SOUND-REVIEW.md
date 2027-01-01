@@ -12,9 +12,10 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 2, the rest of the voices | heard, culled ("Verdict on the fourth batch" below): `tyrant-pain` `grunt` `lunge` `breath` `inhale` `stagger` `dazed` `die`, `club-pain` `heave` `dazed`, `last` |
 | 3, chest and haul | heard and kept, all of it (`haul` "excellent"). Somebody did speak in the chest: `mg_saddle` begins with the recordist reading out his number |
 | 4, blades in flesh, hide and horn | heard, culled ("Verdict on the fifth batch" below) |
-| 4, glass, oak and straw per weapon; more horn and hide | heard, culled ("Verdict on the sixth batch" below). Made anew and kept: the torch on glass and oak, `thornglass`. `sword-horn9-12` softened and switched on, `crowhit4`, `5` with quieter snaps: both wait for her ear |
-| 4, roll, equipment, swings, the Hook's chain, the weight of a step | heard, culled ("Verdict on the seventh batch" below): 110 of 121 kept. `hook/taut` made anew, waits for her ear |
-| 5 | open |
+| 4, glass, oak and straw per weapon; more horn and hide | heard, culled ("Verdict on the sixth batch" below). Made anew and kept: the torch on glass and oak, `thornglass`. `sword-horn9-12` softened and switched on, `crowhit4`, `5` with quieter snaps: both kept |
+| 4, roll, equipment, swings, the Hook's chain, the weight of a step | heard, culled ("Verdict on the seventh batch" below): 110 of 121 kept. `hook/taut` made anew and kept |
+| 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out. Open: the scorpion's pain and death, the stalker's rattle and choke, more runner cries and flyer screams |
+| 5, the things: the Hand, cave drips, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the hero's relics | open |
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
 
@@ -48,12 +49,12 @@ To throw a take out: in `tools/vista/sound/real/real.py` put the takes that stay
 
 ## Group 5: flyers, runners, scorpion, stalker, the rest
 
-- Flyers `flyer-scream*`, `flyer-beat*`, `flyer-snap*`: a loose wooden board. Wanted: goose or swan take-off, single heavy wingbeats, leather snap. All four `flyer-beat` files reach their impact ~170 ms after the start: check against the downstroke.
+- (Built, eighth batch.) Flyers `flyer-scream*`, `flyer-beat*`, `flyer-snap*`: a loose wooden board. Wanted: goose or swan take-off, single heavy wingbeats, leather snap. All four `flyer-beat` files reach their impact ~170 ms after the start: check against the downstroke.
   - From the animator (merged 2027-01-01): the flyer's `beat` event fires at the TOP of the stroke and hands over `press` and `down`, in seconds. Hardest push (`press`): .31 s after the event gliding, .23 s climbing; wings fully down (`down`): .52 / .375 s. A beat takes .94 s (was .7). So the sound starts `press - .17` s after the event (.14 s gliding, .06 s climbing) as long as the files reach their impact ~170 ms in; new files: put in their own measured impact, divided by the playback rate. Look also at the fixed times and gaps of `beat` in `js/flyer-snd.js`: they were set for a beat of .7 s. `js/roam-flyer.js` hands `beat` on as `flaps` with the place only: `press` has to be passed along there first.
-- Runners `runner-yelp*`, `runner-bark*`: squeaky, repetition obvious in packs.
-- Scorpion `scorpion/hurt*`, `die0`, `growl*`: a gunshot and falling debris. Wanted: big-cat pain, snarls, wet impact, shell fracture on the tail.
-- Stalker `surf-rattle*`, `surf-choke*`: a small motor under water. Wanted: crocodile throat, water through nostrils.
-- Serpent `warnbite_*`, `warnloop_*`, `warnsweep_*`: interchangeable rattles. Wanted: bite = violent intake of breath, loop = scales tightening on earth, sweep = heavy sideways scrape.
+- (Built, eighth batch.) Runners `runner-yelp*`, `runner-bark*`: squeaky, repetition obvious in packs.
+- (Built, eighth batch.) Scorpion `scorpion/hurt*`, `die0`, `growl*`: a gunshot and falling debris. Wanted: big-cat pain, snarls, wet impact, shell fracture on the tail.
+- (Built, eighth batch.) Stalker `surf-rattle*`, `surf-choke*`: a small motor under water. Wanted: crocodile throat, water through nostrils.
+- (Built, eighth batch.) Serpent `warnbite_*`, `warnloop_*`, `warnsweep_*`: interchangeable rattles. Wanted: bite = violent intake of breath, loop = scales tightening on earth, sweep = heavy sideways scrape.
 - Hanged Man's Hand, activation: no emergence or grip sound. Wanted: forearm through shallow water, wet leather tightening, suction releasing.
 - `place/shore/cave_drip_*`: pitched hollow knocks. Wanted: real drops into shallow pools.
 - `mjolnir/mjolnir-spin*`; `fight/door/dr_warn_pull*`, `clap*`, `brace*`; `fight/wheel/dig0`.
@@ -202,6 +203,52 @@ Her word on the old ones: "a fist striking a bag; the sword lacks penetration an
 | `out` | a short wet pull | the same, longer | torn free, and a dull close behind it |
 
 The pushed cut of `sword-flesh`, by take (the other sets begin further on in the same row): 0, 5 `fs_752214`; 1, 4, 8 `fs_760374`; 2, 7 `fs_594781`; 3 `fs_737310`; 6, 9 `fs_737308`. The pull of `out`: 2 `fs_411742`; 4 `fs_635049`; 5 `fs_637641`; the others `fs_635045`. The rip of `hide`: 0-7 `fs_411683`, 8, 9 `fs_704771` (Thorn-iron: 5, 6). What made what, file by file: `tools/vista/sound/real/used.json`.
+
+### Verdict on the eighth batch
+
+58 kept. The serpent's three warnings: all 18, "the strongest improvement in the batch"; she named 12 of 12 blind. All of `hit_tail` kept. Numbers are those of the eighth batch (below); files were renumbered after the cull, in the same order.
+
+| sound | out |
+|---|---|
+| `flyer-scream` | 0, 4 a small bird's squeal, almost comic |
+| `flyer-beat` | 1 a wooden knock after the push |
+| `flyer-snap` | 2 a crate breaking; 4, 6 a hollow pop |
+| `runner-bark` | 2, 4, 6 dogs |
+| `runner-yelp` | 0, 2, 4, 7 puppies; the knocked-out breath is what works |
+| `runner-wade` | 4 a hollow plop |
+| `scorpion/growl` | 1 a raspberry when played faster. The snarl between two blows now takes 2 and 3 (files 1 and 2) |
+| `surf-choke` | 0, 2, 3, 4 an explosive contact, then a comic cough or spit |
+| `scorpion/hurt` | all six: an explosion with the throat behind it. The old three are back until it is made anew |
+| `scorpion/die` | all three: thunder dying away, 2 with an electronic wobble. The old one is back: its exhausted breaths convinced more |
+| `surf-rattle` | all four: 0, 2 wind on a microphone, 1, 3 a small engine that accelerates. The old two are back |
+
+Wanted next. The Beast's pain and death: a close, dry, strained snarl with air escaping through the teeth; the death begins in the throat, falters and empties, 2.1 s; chest, throat and changing breath pressure, as the Tyrant has. No blow in front of the voice. The stalker's rattle and choke: a less regular alligator exhalation with saliva, interrupted pressure, escaping air; nothing that accelerates. More runner cries and rough flyer screams: no dogs, no small birds.
+
+### Eighth batch: the smaller creatures and three warnings of the serpent
+
+Not heard by the one who made them; chosen by pictures and numbers. One animal to a voice, one gesture to a take. Every recording is CC0; who and where: README.md beside the files. What they replaced is in `old/`. Every set is as loud as the one before it, so the mix stands.
+
+| Files | Takes | What it is | By number |
+|---|---|---|---|
+| `shore/flyer-scream` | 5 (was 3) | a barn owl's shriek, slowed to the size of it, torn; goes up, over and drops. Still the tell of the dive | 0 and 4 the same cry in other places (it cracks twice), 1, 2, 3 each another cry |
+| `shore/flyer-beat` | 8 (was 4) | single strokes of a large wing of skin: it fills, and the air is pressed down | 0, 2, 4, 5, 7 one pair of wings, with the upstroke before it; 1, 3, 6 another, broader |
+| `shore/flyer-snap` | 7 (was 3) | leather pulled tight in one jerk | 0, 2, 3, 5 leather jackets, 1, 4, 6 a large heavy flag |
+| `shore/runner-bark` | 8 (was 3) | the barks of two wild foxes, hoarse. How it stops is another thing every time | 0 and 4 stop hard, 1 and 5 fall, 2 and 6 break in two, 3 and 7 swell |
+| `shore/runner-yelp` | 8 (was 4) | 0, 2, 4, 5, 7 a fox's cry cut short; 1, 3, 6 only the air knocked out of it (a cat's rough breath) | |
+| `shore/runner-wade` | 8, new | the same quick foot in the shallows | |
+| `scorpion/hurt` | 6 (was 3) | a lion's throat torn open, a short wet blow behind it | 0, 2, 4 snarls with weight, 1, 3, 5 drier and higher |
+| `scorpion/die` | 3 (was 1) | one cry that gives way, sinks, catches twice and is only air. 2.1 s (was 4.6) | |
+| `scorpion/growl` | 4 (was 3) | the same lion with its jaws shut | 1 the dry one |
+| `scorpion/hit_tail` | 6 (was 3) | crab shell and a nut shell crack through, splinters after it, wet under it | |
+| `shore/surf-rattle` | 4 (was 2) | an alligator lets its air out through a shut throat, stroke by stroke | |
+| `shore/surf-choke` | 5 (was 3) | the alligator's throat catches, then breath through a horse's nostrils and the water it throws | |
+| `serpent/warnbite_ice`, `_fire` | 3 | her LUNGS: air torn in, faster and faster, and stopped | |
+| `serpent/warnloop_ice`, `_fire` | 3 (was 2) | her SKIN: scales that catch on each other, stroke on stroke, closer and closer | |
+| `serpent/warnsweep_ice`, `_fire` | 3 (was 2) | her WEIGHT: one broad unbroken scrape over gritty ground and stone | |
+
+The three warnings in numbers (rise from start to blow; how far single strokes stand out of it). Before, all of them lay between 2 and 6 dB in both. Now the bite rises 7 to 11 dB and is smooth (1.5 to 3), the coil stands in strokes (5 to 8), the sweep is even (rises 1 to 5, strokes 2.5). All are there from the first tenth of a second; lengths and wind-ups are as they were; ice still lies above 1.5 kHz and fire below 1.2.
+
+In the code: `flyer-beat` is loudest .17 s after its start in every file, and `js/flyer-snd.js` (`flap`) lays that on `press`, the moment the body's wing pushes hardest; measured in the page: within 1 ms. Every beat heard is now a beat seen: the chance flaps of `calm()` and the made-up row of strokes at the take-off and the flight home are gone, the body's own beats are played harder there instead. `js/roam-runner.js` says whether a foot is in the water. A runner's bark leaves .1 s before the next (was .25). The scorpion's snarl between two blows starts .18 s into two growls that are at full strength there (which: see the verdict).
 
 ### Verdict on the seventh batch
 
