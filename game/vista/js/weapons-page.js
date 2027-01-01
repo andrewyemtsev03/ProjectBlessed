@@ -60,7 +60,7 @@ async function boot(){while(!window.FIGHT?.ready){if($('#load.bad'))return;await
  const lies=()=>{for(const t of S.relic.things){const o=seen.get(t.uid);if(!o)continue;o.visible=!!t.at;if(t.at){o.position.set(t.at.x,t.at.y,t.at.z);o.updateMatrixWorld(true)}}};
 
  /* ---- straw and sacking under steel. The sounds are the wheel's oak, the sword's and the pole's ---- */
- arms.bring('oak',3,'fight/wheel/oak','wav',0);arms.bring('straw',3,'fight/crow/crowhit','wav',0);arms.bring('clink',9,'chain_clink_0','mp3');
+ arms.bring('oak',3,'fight/wheel/oak','wav',0);arms.bring('straw',8,'fight/crow/crowhit','wav',0);arms.bring('clink',9,'chain_clink_0','mp3');
  arms.on((k,b)=>{if(k==='hit'){number(b.target,b.dmg,b.crit?'crit':'',b.p);tally(b);if(!arms.marks.some(f=>f.id===b.target))return;const g=F.fx.g,[px,py,pz]=b.p,l=Math.hypot(...b.way)||1,x=b.way[0]/l,z=b.way[1]/l,w=b.weight,C=b.crit,cam=F.fx.cam;
    for(let i=0;i<(C?52:26)*(.5+w*.5);i++){const v=.6+R()*4;g.bit(px+pn()*.12,py+pn()*.2,pz+pn()*.12,x*v+pn()*1.3,.4+R()*2.8,z*v+pn()*1.3,.7+R()*1.1,.007+R()*.005,4,1.1)}for(let i=0;i<8*w;i++)g.puff(px+pn()*.1,py+pn()*.15,pz+pn()*.1,x*(.8+R()*1.4)+pn()*.4,.2+R()*.5,z*(.8+R()*1.4)+pn()*.4,.5+R()*.4,.09+R()*.11,.26);for(let i=0;i<14;i++)g.bit(px+pn()*.2,py+.2+R()*.3,pz+pn()*.2,x*R()*2+pn(),.4+R()*1.4,z*R()*2+pn(),.6+R()*.6,.004+R()*.004,0,1);
    if(b.burn)for(let i=0;i<46;i++){const v=1+R()*4.5;g.bit(px+pn()*.08,py+pn()*.1,pz+pn()*.08,x*v+pn()*1.6,.4+R()*3.2,z*v+pn()*1.6,.3+R()*.8,.003+R()*.003,1,1.2)}

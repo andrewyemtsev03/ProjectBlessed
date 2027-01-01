@@ -13,7 +13,7 @@ export const JUNGLE=[[-112,2],[-104,1],[-97,-1],[-92,-6],[-86,-11],[-78,-13.6],[
 // ways and clearings under the trees and beyond the water line: x, z, half the width
 export const WAYS={
  glade:[[-57.5,-12,2.8],[-58.4,-17.5,1.9],[-60.4,-22.2,1.8],[-63,-26,2.8],[-65,-31.6,6.9]],
- lair:[[-27.6,-13,4.2],[-28.2,-18,4.2],[-28.4,-23.5,9.8],[-30,-31.5,13.2],[-27.6,-35.4,13.8]],
+ lair:[[-27.6,-13,4.2],[-28.2,-18,4.2],[-29.4,-24.3,8.2],[-30,-31.5,13.2],[-27.6,-35.4,13.8]],
  passage:[[-19,-32.4,2],[-15.4,-29.4,1.5],[-12.9,-24.6,1.4],[-11.9,-18.6,1.35],[-11.9,-12.6,1.6],[-12.6,-8,2.6]],
  gorge:[[30.4,-10,5.6],[30.2,-17,4.7],[29,-24,4.4],[29.8,-30,4.8],[31.4,-35,6.2]],
  climb:[[35.4,-32.6,1.9],[38.6,-29.8,1.5],[41,-25.8,1.5],[45,-21.8,2.2]],
@@ -30,6 +30,20 @@ export const RIVER=[[31.6,-37.4,5.0,1.55],[31.0,-33,4.4,1.5],[30.0,-28,2.4,1.32]
 // the sandbar in the sea before it: its middle, half its length and width, how far it is turned, how high its back is
 export const BAR={at:[49.5,21.8],half:[5.4,3.1],turn:-.10,y:.42};
 
+/* THE WIND'S WORK IN THE OPEN SAND. It comes from the sea and along the beach, everywhere the same (js/place-shore.js: wind).
+   DUNES: low ones, no two in a row: x and z of the middle of the crest, half its length, how high, how far its gentle side reaches back, how far its ends run ahead of the middle, degrees it is turned out of the wind (they were built by the wind of the whole summer, from farther west: so their steep side, which lies half in the shade, looks to the right in the picture). None on the ground of a pack, under the great tracks and where the great beasts turn round */
+export const WIND=[.8,-.6];
+export const DUNES=[
+ // the cove and the way to the ribs
+ [-84.2,-4.2,4.4,.46,3.9,1.4,22],[-76.2,-8.4,3.6,.34,3.4,.9,31],[-79.2,.4,2.4,.19,2.6,.8,14],[-67.4,-8.2,5.4,.44,3.9,.9,19],[-62.6,2.8,3.2,.29,3.2,1.1,28],[-57.2,-1.6,2.4,.21,2.6,.7,13],
+ // from the ribs to the lair's mouth and the temple
+ [-53.2,6.0,2.6,.20,2.7,.9,25],[-36.7,-5.3,4.0,.42,3.8,.8,17],[-34.0,6.0,2.8,.24,2.9,1.0,27],[-29.8,-3.2,3.4,.30,3.3,1.2,21],[-14.4,-4.6,2.8,.24,2.7,.9,28],[-12.6,3.2,2.4,.15,2.6,.8,12],
+ // beyond the temple, both banks of the river, the foot of the nests
+ [16.8,-3.2,3.4,.32,3.3,1.1,16],[23.4,-7.0,3.0,.31,3.1,.7,25],[41.2,-7.2,4.4,.42,3.7,1.3,20],[45.4,.2,3.0,.25,3.0,.8,29],[60.0,-1.6,3.2,.29,3.2,1.0,14],[63.6,4.0,2.4,.18,2.6,.8,26]];
+/* HEAPS: how the sand lies against what stands in the wind's way. drifts.mjs makes the shape of each heap from the outline of the thing itself; here only how much of it there is, for a kind or for one thing by its name. front, back: what share of the thing's height it climbs on the side of the wind, and behind it     cap: what stands higher counts as so high, metres     rise: how steep it is before it, degrees     reach: how far it goes on behind it, in times its height there     lip: 0 it runs out flat, 1 it ends in an edge down which the sand slides, as a dune does     wild: 1 here much of it and there little, 0 the same all along     even: gaps up to about twice as wide are none for the wind, metres     from: how many metres from the sea it begins */
+export const HEAPS={
+ rock:{front:.62,back:.80,cap:.55,reach:7,wild:.4},ribs:{front:.62,back:.62,cap:.42,reach:4.4,lip:1,even:.35,wild:.7},skull:{front:.45,back:.70,cap:.50,reach:5,lip:.5,even:.15,wild:.6},wrack:{front:.90,back:.80,cap:.42,reach:3.6,lip:1},fish:{front:.5,back:.6,cap:.40,reach:3},shelf:{front:.40,back:.50,cap:.55,rise:22,reach:2.6,lip:1},
+ giant:{front:.5,back:.5,cap:.90,reach:2.4,lip:1},nest:{front:.6,back:.7,cap:.55,reach:3,lip:.7},spur:{front:.35,back:.5,cap:.90,reach:3},cliff:{front:.30,back:.4,cap:.90,reach:2.5},arch:{front:.30,back:.4,cap:.90,reach:2.5}};
 /* THE TWO GROUNDS OF THE SURF STALKERS, at the mouth of the river and before the cave. Where the sea ends there: a strip the waves keep wet, then shallows one can fight in, no deeper than forty centimetres; and where they end, a trough. In there the stalkers lie and swim, out of it nobody can wade.
    x: from the first to the second and from the last back to the third the shallows are eased into the common beach     shallows: metres out from the sea's edge     trough: its middle line, half its width, how deep     */
 export const MOUTHS=[
@@ -61,7 +75,7 @@ export const PACK=[
  {id:'cave_mouth',position:[94.2,10.4],radius:5.2,kind:'stalker',size:5,area:'cave',note:'in the bay before the sea cave'}];
 export const LONE=[
  {id:'surf',position:[-21.7,2.4],face:[-.35,.94],radius:12,kind:'clubtail',area:'beach',note:'grazes along the jungle or drinks at the surf; seen from the temple'},
- {id:'nests',position:[54.5,-14],face:[-.3,.95],radius:12,kind:'clubtail',area:'nests',note:'beside its clutch, the mound right behind it'},
+ {id:'nests',position:[54.5,-14],face:[-.3,.95],radius:12,kind:'clubtail',/* beside its clutch it warns from farther off than elsewhere (js/roam-lone.js) */warns:{at:9},area:'nests',note:'beside its clutch, the mound right behind it'},
  {id:'lair',position:[-29,-33],face:[.05,1],radius:12,kind:'tyrant',area:'lair',note:'its bed. The great tracks are its own'}];
 export const CHEST=[
  {id:'sandbar',position:[49.6,21.8],face:[-.9,-.3],area:'river',hidden:'on the sandbar, reached through the shallows of the river mouth, past the trough of the stalkers'},
@@ -96,3 +110,6 @@ export const AREAS=[
  {id:'nests',name:'Nesting ground',at:[55,-39.4],text:'sand mounds, eggs'},
  {id:'headland',name:'Rocky headland',at:[78,-22],text:'flat top, tide pools'},
  {id:'cave',name:'Sea cave',at:[98,-17.4],text:'open to the bay'}];
+
+/* WHAT IS HEARD WHERE (js/shore-heard.js): x, z, how far round it, strung together. The river; the edge of the jungle, that is behind it all of it but the open place of the nests; the inside of the cave, from its mouth on; the rocks round the tide pools, where the sea slaps */
+export const HEARD={river:RIVER.map(q=>q.slice(0,3)),jungle:JUNGLE.filter(q=>q[0]<66),open:WAYS.nests,cave:WAYS.cave.slice(1),rocks:[0,1,2,4,3].map(i=>POOLS[i].slice(0,3))};

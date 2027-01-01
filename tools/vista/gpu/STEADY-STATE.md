@@ -173,3 +173,61 @@ Bodies thrown again and again (gpu/kills.mjs, 1440p, no limit, a new browser eac
 Tools: gaps.mjs (what the long pictures are), runs.mjs and faces.mjs (the pieces a lamp sees, against another casters.js), maps.mjs, kills.mjs, same.mjs, ../force/flights.mjs.
 
 Not made: kicked-up snow (.1 to .17 ms on the card, fight-fx.js and grain.wgsl) and body shadows on the card (.1 ms; what no lamp's face sees was left out already).
+
+## Every place in a real fight moment, 1 January 2027 (Bastian, `truth.mjs`)
+2560x1440, no limit on pictures, a new browser for each moment, BENCH flag held, card 0 to 12 % busy before all but one run, nobody else at 8 % or more of the card during it (such runs are thrown away). `fps` is pictures by time: pictures come in pairs, so the middle one alone flatters. One run each: 3 to 5 % between two runs mean nothing.
+
+**A hidden browser runs on the slow cores of this processor.** i7-14700KF: 8 fast cores, 12 slow ones. Same page, same moment (34 stalkers, High), the page's process held to one or the other: fast cores 118 fps and 5.9 ms of script, slow cores 92 and 10.2, left to Windows 90 to 101 and 9.0 to 10.8. So every number a hidden test browser gave until now has about 1.8 times the script time a window in front should have (NOT CHECKED in a visible window: we may not open one). `truth.mjs` now puts its own page and graphics process on the fast cores; `--cores any` leaves it as it was.
+
+**The low numbers of the playtests** (ossuary 25, Hook 9, Tyrant on the shore 12, shore 12 to 52) do not come back on a quiet card: 119, 111, 159, 151 to 169 on High. Runs of ours disturbed by another browser fell the same way: the shrine's toll to 23, the Ember step to 42.
+
+| moment | High fps | middle / 1 in 20 ms | card ms | script ms | Medium fps | middle / 1 in 20 ms | card ms | script ms | High on the slow cores, before | largest passes on High |
+|---|---|---|---|---|---|---|---|---|---|---|
+| lady | **86** | 11.3 / 18.0 | 10.7 | 4.8 | **99** | 10.9 / 17.9 | 9.6 | 4.7 | 86 | light 2.62, shadows 1.01, glass 0.80, gbuffer 0.76, water 0.70 |
+| bellshrine | **94** | 11.1 / 17.5 | 10.8 | 4.3 | **112** | 5.4 / 11.8 | 8.8 | 4.5 | 91 | light 2.58, gbuffer 1.46, shadows 1.41, mirror 0.74, air 0.53 |
+| door | **95** | 10.6 / 18.0 | 10.7 | 3.2 | **105** | 10.5 / 12.2 | 9.9 | 3.4 | 97 | light 2.54, gbuffer 1.15, mirror 0.83, door floor 0.65, shadows 0.63 |
+| fx_torch | **103** | 11.1 / 12.0 | 9.7 | 4.8 | **121** | 6.6 / 12.4 | 8.1 | 5.7 | 101 | light 2.29, gbuffer 1.47, shadows 0.97, mirror 0.63, air 0.50 |
+| wheel | **105** | 10.8 / 12.4 | 9.7 | 4.7 | **124** | 4.2 / 11.3 | 7.8 | 3.8 | 104 | light 1.97, gbuffer 1.57, shadows 1.03, air 0.71, mirror 0.65 |
+| fx_harvester | **106** | 6.1 / 12.3 | 9.1 | 5.3 | **126** | 5.4 / 12.1 | 7.9 | 5.1 | 104 | light 1.87, gbuffer 1.36, shadows 0.91, mirror 0.53, air 0.39 |
+| fx_ember | **107** | 6.3 / 12.3 | 8.7 | 5.4 | **130** | 4.9 / 11.7 | 7.3 | 4.5 | 96 | light 1.83, gbuffer 1.44, shadows 0.95, mirror 0.58, air 0.50 |
+| fx_fate | **109** | 10.9 / 11.6 | 9.0 | 4.2 | **129** | 4.4 / 11.4 | 7.8 | 4.1 | 110 | light 1.86, gbuffer 1.65, shadows 0.89, mirror 0.62, air 0.51 |
+| dead | **111** | 5.7 / 12.1 | 8.9 | 4.9 | **129** | 4.8 / 11.8 | 7.9 | 4.5 | 108 | light 2.00, gbuffer 1.36, shadows 1.08, mirror 0.60, temporal 0.39 |
+| fx_hook | **111** | 5.5 / 11.9 | 9.3 | 4.7 | **132** | 5.3 / 12.1 | 7.6 | 5.0 | 110 | light 1.99, gbuffer 1.51, shadows 1.03, mirror 0.61, air 0.44 |
+| bellwraith | **115** | 10.1 / 10.8 | 8.7 | 2.7 | **148** | 3.0 / 10.7 | 6.8 | 2.7 | 112 | light 2.43, air 1.05, shadows 0.72, gbuffer 0.69, temporal 0.42 |
+| fx_mjolnir | **115** | 5.1 / 11.8 | 8.5 | 4.6 | **133** | 5.1 / 11.9 | 7.3 | 4.8 | 105 | light 1.84, gbuffer 1.47, shadows 0.91, mirror 0.59, air 0.45 |
+| hand | **119** | 10.1 / 10.8 | 8.5 | 2.6 | **143** | 2.9 / 10.7 | 7.0 | 2.5 | 118 | light 2.01, clear glass 1.02, gbuffer 0.81, air 0.51, gi 0.47 |
+| court_stalker | **136** | 5.8 / 12.1 | 7.2 | 5.5 | **156** | 6.3 / 7.3 | 6.1 | 6.0 | 97 | light 1.03, gbuffer 0.81, gi 0.50, air 0.45, temporal 0.34 |
+| scorpion | **140** | 2.9 / 10.7 | 6.6 | 2.5 | **154** | 3.5 / 10.8 | 5.5 | 3.0 | 152 | light 1.00, scorpion floor 0.87, gbuffer 0.65, gi 0.41, temporal 0.35 |
+| court_runner | **143** | 5.1 / 11.8 | 6.7 | 4.7 | **170** | 4.7 / 11.4 | 5.3 | 4.3 | 128 | light 0.94, gbuffer 0.87, gi 0.45, air 0.45, temporal 0.33 |
+| serpent | **144** | 3.9 / 11.2 | 6.9 | 3.6 | **143** | 3.9 / 11.3 | 6.8 | 3.7 | 132 | light 1.23, gbuffer 0.80, air 0.62, wheat 0.58, taa 0.31 |
+| court_flyer | **147** | 4.8 / 11.7 | 6.4 | 4.4 | **184** | 5.2 / 6.1 | 5.1 | 4.8 | 117 | light 0.98, gbuffer 0.67, air 0.46, gi 0.44, temporal 0.34 |
+| pack | **148** | 3.3 / 11.1 | 6.7 | 3.1 | **164** | 3.3 / 11.1 | 5.5 | 3.0 | 143 | light 0.95, gbuffer 0.80, gi 0.48, air 0.38, temporal 0.34 |
+| court_clubtail | **148** | 3.3 / 10.9 | 6.7 | 3.0 | **163** | 3.9 / 11.4 | 5.3 | 3.6 | 142 | light 0.93, gbuffer 0.67, gi 0.47, air 0.45, temporal 0.34 |
+| shore_forecourt | **151** | 5.5 / 12.3 | 6.3 | 5.2 | **174** | 5.4 / 7.3 | 5.9 | 5.2 | 151 | light 1.00, gbuffer 0.56, sea 0.55, temporal 0.39, gi 0.35 |
+| court_tyrant | **153** | 3.1 / 10.9 | 6.5 | 2.8 | **164** | 3.1 / 11.1 | 5.3 | 2.9 | 144 | light 0.94, gbuffer 0.65, air 0.47, gi 0.42, temporal 0.33 |
+| shore_cave | **154** | 3.9 / 11.3 | 6.3 | 3.7 | **174** | 3.7 / 11.1 | 4.9 | 3.5 | 148 | light 1.04, gbuffer 0.56, sea 0.44, gi 0.41, temporal 0.38 |
+| crow | **157** | 2.1 / 10.4 | 6.4 | 1.9 | **162** | 2.2 / 10.4 | 6.1 | 1.9 | 153 | light 1.67, air 0.65, gbuffer 0.63, flames 0.55, taa 0.30 |
+| shore_clubtail | **157** | 3.7 / 11.3 | 6.1 | 3.5 | **179** | 3.6 / 11.2 | 4.8 | 3.4 | 150 | light 1.04, gbuffer 0.61, temporal 0.36, gi 0.36, taa 0.29 |
+| fx_frost | **158** | 3.3 / 11.3 | 6.2 | 3.2 | **174** | 3.4 / 11.2 | 5.0 | 3.3 | not measured | light 0.82, gbuffer 0.50, sea 0.50, frost jet 0.42, temporal 0.37 |
+| shore_tyrant | **159** | 3.5 / 11.2 | 5.9 | 3.4 | spoilt, not counted | | | | 160 | light 1.01, gbuffer 0.58, gi 0.41, temporal 0.34, taa 0.29 |
+| shore_river | **159** | 3.1 / 11.3 | 6.0 | 3.0 | **174** | 3.4 / 11.2 | 4.6 | 3.3 | 151 | light 0.99, sea 0.60, gbuffer 0.56, temporal 0.38, gi 0.35 |
+| shore_beach | **164** | 5.0 / 11.4 | 5.8 | 4.7 | **192** | 5.0 / 6.5 | 5.2 | 4.7 | 139 | light 1.00, gbuffer 0.59, gi 0.35, temporal 0.34, taa 0.28 |
+| shore_headland | **169** | 5.4 / 8.5 | 5.5 | 5.1 | **187** | 5.2 / 6.8 | 5.1 | 4.9 | 134 | light 1.00, gbuffer 0.59, gi 0.39, temporal 0.34, taa 0.28 |
+
+The column "slow cores, before" was measured earlier in the same night with the old light pass; it is not a before and after of the light pass. That is here, both on the fast cores, High, old > new: Lady 88 > 86 fps, card 11.3 > 10.7 ms, light 3.17 > 2.62; toll 94 > 94, 10.8 > 10.8, 2.63 > 2.58; Last Door 93 > 95, 11.3 > 10.7, 2.78 > 2.54. The frame rate does not move beyond the noise.
+
+**Below 100 fps** are only the Lady on both (Medium 99 and, another run with the old light pass, 110), the toll and the Last Door on High. All three wait for the card, not for the script. By far the largest pass is the light, and in it the soft shadows of the lamps (40 to 65 %).
+- Changed, not to be seen (`light.wgsl`): a lamp that hardly counts at a spot is asked fewer times for its shadow, and the faintest are left out a little sooner. In one held moment by turns: Lady 3.30 > 2.87 ms, toll 3.02 > 2.82, door 1.96 > 1.88, ossuary 1.70 > 1.65, field 1.74 > 1.70. Pixels more than 2 of 255 apart, old against new / old against old: Lady 4.6 / 5.9 %, toll 3.5 / 3.7, door 2.6 / 2.7, field 9.8 / 10.5, ossuary .28 / .32, shrine on Medium 3.1 / 3.5. Stills: `shots/speed-lamps-before-after.jpg`, `shots/speed-lamps-full-size.jpg`.
+- Tried, nothing won: fewer samples by a loop of changing length (slower), one turn for all samples, the contact walk in the space of the screen.
+- **To be seen, not made, for the owner:** High in fights at .82 of the screen's width instead of .9: Lady 101, toll 103, Last Door 96 (one run each, the new light pass). A little softer. The mirror rays in the crypt (above): .6 to 1.1 ms, darker wet stone.
+
+**First use** (`truth.mjs <case> --first 30`, new browser, High, longest picture). Below 30 to 32 ms: Still Heart 39 (before the cast), the Hook's dash 30 to 32, the Harvester 29, torch move 32, Tyrant 32, Club-tail and Tyrant in the Court none. Mjolnir 33 to 37: nothing is made there, the script itself takes 12 to 13 ms; left. Three things did stall:
+| what | before | after |
+|---|---|---|
+| "E · Open the golden chest" comes up (found because the Ember step carries him there): the browser makes the painter for its dark band | 107 to 126 ms | cure in `fight-orb.js`: warm. NOT MEASURED, no browser was to be had any more |
+| a weapon from the bag comes into his hand for the first time: its surface is made then | dagger 74, Fate gun 41, thornblade 196 | dagger none, Fate gun 28 or less, thornblade 76 to 93 (one more surface is still made late) |
+| a second longsword in his left hand | 73 | 58 to 75: not cured |
+
+**Loading**, new browser without any kept shaders, seconds from the start of the page to the fight: gallery 7, pack 9, ossuary, crypt, Last Door, field with the crow, sun arena 10 to 11, Court 10 to 17 (once 25), shrine 13 to 18, field with the serpent 13 to 17, shore 15 to 18 (once 24 and once 32 with the processor at 45 to 52 % before). The shore's loading is Marlow's.
+
+Not measured: Tyrant on the shore on Medium (somebody else drew; before, on the slow cores: 185), the first use on Medium but for the Ember step.

@@ -217,7 +217,7 @@ export class Mind extends Foe{
  // where stone keeps her light off the floor: behind each pillar, between the two lines from the light that pass it at r + .12, as the rule has it, to where he can go no further
  shades(){const G=this.body.gaze,o=[];for(const p of this.stones){if(p.up<.55||p.go)continue;const x=p.x-G.origin.x,z=p.z-G.origin.z,l=Math.hypot(x,z)||1,a=Math.atan2(x,z);if(Math.abs(turn(a,G.yaw))>G.half+.3&&!(G.near>0&&l<G.near+2))continue;const open=Math.asin(Math.min(.8,(p.r+.12)/l)),w=l*Math.tan(open),far=this.edge(p.x,p.z,x/l,z/l);o.push({x:p.x,z:p.z,a,w,open,far,used:p===this.f.shelter,wear:p.wear})}return o}
  edge(x,z,s,c){x-=this.O.C[0];z-=this.O.C[1];const m=this.O.edge,b=x*s+z*c;return-b+Math.sqrt(Math.max(0,b*b-(x*x+z*z-m*m)))}
- cut(p,o,crit,D){void D;const f=this.f,X=this.fx,l=Math.hypot(...o)||1,x=o[0]/l,z=o[1]/l,soft=f.state==='stagger'||f.state==='spent',u=this.pos.x-f.x,w=this.pos.z-f.z,m=Math.hypot(u,w)||1;X.spark=crit?1:soft?.7:.4;stage.hitAt.position.set(p.x+u/m*.35,p.y+.2,p.z+w/m*.35);X.sparks({x:p.x,y:p.y,z:p.z,dx:u/m*2+x*1.5,dy:.4,dz:w/m*2+z*1.5,n:crit?22:12,v:1.6,up:2.4,T:.35});X.cam.shake=Math.max(X.cam.shake,crit?.6:soft?.5:.28);X.cam.fv-=crit?14:soft?11:6;if(crit)this.snd.play('crit',{at:[f.x,f.z],w:.12,far:14})}
+ cut(p,o,crit,D){void D;const f=this.f,X=this.fx,l=Math.hypot(...o)||1,x=o[0]/l,z=o[1]/l,soft=f.state==='stagger'||f.state==='spent',u=this.pos.x-f.x,w=this.pos.z-f.z,m=Math.hypot(u,w)||1;X.spark=crit?1:soft?.7:.4;stage.hitAt.position.set(p.x+u/m*.35,p.y+.2,p.z+w/m*.35);X.sparks({x:p.x,y:p.y,z:p.z,dx:u/m*2+x*1.5,dy:.4,dz:w/m*2+z*1.5,n:crit?22:12,v:1.6,up:2.4,T:.35});X.cam.shake=Math.max(X.cam.shake,crit?.6:soft?.5:.28);X.cam.fv-=crit?14:soft?11:6;/* what struck her, on thick glass (weapons-fight.js: MET); her own crack is hurt()'s */this.snd.play('lady/pane',{at:[f.x,f.z],g:.8,w:.12,far:15});if(crit)this.snd.play('crit',{at:[f.x,f.z],w:.12,far:14})}
 
  /* ---- eye and light ---- */
  crown(){const h=this.body.headAt;return{x:h.x,z:h.z,top:h.y+1.6,low:h.y-.7,r:.8}}
@@ -231,6 +231,6 @@ export class Mind extends Foe{
 
 /* ---- her sounds: glass, stone, wet air, heat, never a note and never a voice. Takes, loudness, pitch and distance are what the painted game plays ---- */
 export class Sound extends FightSound{
- constructor(ear){super(ear,{dir:'',list:Object.fromEntries(Object.entries({blaze:1,chunk:4,crack:6,drag:4,fall:1,glance:2,glint:2,grind:2,leak:1,open:1,out:1,pour:4,rush:4,shat:4,shed:4,step:4,stone:2,tear:3,tick:4,turn:4,waltz:2,wind:4}).map(([k,n])=>['lady/lady'+k,n]))})}
+ constructor(ear){super(ear,{dir:'',list:Object.fromEntries(Object.entries({blaze:1,chunk:4,crack:6,drag:4,fall:1,glance:2,glint:3,grind:2,leak:1,open:1,out:1,pour:4,rush:4,shat:4,shed:4,step:6,stone:2,tear:3,tick:4,turn:4,waltz:2,wind:4}).map(([k,n])=>['lady/lady'+k,n]))})}
  cue(n,o={}){const f=window.FIGHT?.f;return this.play('lady/lady'+n,{at:f?[f.x,f.z]:null,w:.16,far:15,...o})}
 }

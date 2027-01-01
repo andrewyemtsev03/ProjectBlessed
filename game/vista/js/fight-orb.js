@@ -169,10 +169,11 @@ class RelicOrb{
 }
 
 // The browser makes the shaders for an orb that is not full only when it first paints one: one picture of 110 to 180 ms at the first relic, one more at the first wound (tools/vista/relics/FIRST-FREEZE.md).
-// So both are painted once part empty while the loading screen fades: copies over the real ones, at a hundredth of their strength, and gone again before it is.
+// So both are painted once part empty (and one band of the prompts) while the loading screen fades: copies over the real ones, at a hundredth of their strength, and gone again before it is.
 function warm(root){
  const L=['#hp','#socket'].map(q=>root.querySelector(q)?.querySelector('svg:last-of-type')).filter(Boolean).map(svg=>{const c=svg.cloneNode(true),d='M350 500 Q506 520 750 510 T1170 500';/* its own names, or its url(#..) would find the clips of the real one, which is full */c.innerHTML=c.innerHTML.replace(/(id="|url\(&quot;#|url\(#)/g,'$1warm-');c.style.opacity=.01;c.querySelector('.drain')?.setAttribute('visibility','visible');
   for(const q of ['.surface','.crest','.tide'])c.querySelector(q)?.setAttribute('d',d);c.querySelector('#warm-hp-line path')?.setAttribute('d',d+'V70H350Z');for(const q of ['.trail','.wine','#warm-relic-level path'])c.querySelector(q)?.setAttribute('d',d+'V960H350Z');svg.after(c);return c});
+ /* and the dark band behind "E · Open the chest" (shrine-chest.js, roam-chest.js): the first of its kind took 60 to 110 ms, when he came near a chest. Its own colours, all but clear */{const c=document.createElement('div');c.style.cssText='position:fixed;bottom:18%;left:50%;width:300px;height:32px;margin-left:-150px;pointer-events:none;background:linear-gradient(90deg,transparent,#100e0c03 24% 76%,transparent)';root.append(c);L.push(c)}
  /* .9 s in which they are really shown: a HUD that is hidden, or a page in the background, paints nothing */let shown=0;const every=setInterval(()=>{if(document.hidden||document.body.classList.contains('bare')||++shown<9)return;clearInterval(every);L.forEach(c=>c.remove())},100)}
 
 export class HealthOrb{
