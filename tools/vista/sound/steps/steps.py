@@ -89,6 +89,13 @@ _K = [('fs_487875', t) for t in (3.955, 4.645, 3.225, 1.645)]+[('fs_488076', t) 
 WAY['mud'] = {'walk': [('fs_487875', [(0, 0)]), dict(L=.33, air=-5, low=0, over=2.5, n=5, hp=80, exact=True, pops=6, falls=.19, fade=[(0, 0), (.11, 0), (.18, -9), (.30, -30)], land={'a4': 0, 'b4': -1}, like=('earth', 'walk', .6), at=[.405, .925, 1.645, 3.225, 3.955, 4.645], also=[('fs_488068', [(0, 0)], dict(at=[.197, 1.115, 2.655, 4.28], falls=.16, L=.28))])],
               'run': [('fs_488076', [(0, 0)]), dict(L=.24, air=-4, low=0, over=2.5, n=3, hp=90, exact=True, pops=6, falls=.12, fade=[(0, 0), (.07, 0), (.14, -10), (.21, -28)], like=('mud', 'walk', .5), at=[1.178, 4.668, 5.460, 7.798, 8.582, 9.468])],
               'sprint': [WAY['earth']['sprint'][0], {**WAY['earth']['sprint'][1], 'press': (_K, .17, -8, .010, 110, 3600)}]}
+# third time (the listener, 2027-01-02): what she kept stays; the takes she sent back are made as the sprint is: a landing of the trodden earth, and under it one of the contacts she kept (none of those she threw out). more_of: {their name: the earth's take it stands on}; how wet each of them is differs, so that it is not the same accent at every step (wet: dB)
+_K3 = [('fs_487875', t) for t in (3.955, 3.225, 4.645)]+[('fs_488068', t) for t in (2.855, .397)]
+_K4 = [('fs_488076', t) for t in (8.582, 1.178, 4.668)]+[('fs_487875', t) for t in (3.955, 3.225, 4.645)]
+WAY['was']['mudwalk'] = [WAY['earth']['walk'][0], {**WAY['earth']['walk'][1], 'press': (_K3, .24, -9, .012, 90, 3000), 'wet': {'a1': -8, 'a3': -10, 'b0': -9.5, 'b2': -8}}]
+WAY['was']['mudrun'] = [WAY['earth']['run'][0], {**WAY['earth']['run'][1], 'press': (_K4, .19, -9, .011, 100, 3200), 'wet': {'a0': -8, 'a1': -12, 'a2': -9.5, 'a3': -13, 'b0': -10, 'b1': -8, 'b2': -12.5, 'b4': -9, 'b5': -11}}]
+WAY['mud']['walk'][1].update(out='a0 a4 b0 b1', lull={'b4': (.045, 3, 0)}, more_of=('mudwalk', {'a0': 'a1', 'a4': 'a3', 'b0': 'b0', 'b1': 'b2'}))
+WAY['mud']['run'][1].update(out='a2 b0 b2', more_of=('mudrun', {'a2': 'a0', 'a3': 'a1', 'a4': 'a2', 'a5': 'a3', 'b0': 'b0', 'b2': 'b1', 'b3': 'b2', 'b4': 'b4', 'b5': 'b5'}))
 # the loudest twentieth of a second, as the ear weighs it (../audit/measure.py), of each gait before the game's own level (js/sound.js: KIND). The same for every ground: the sets differ in KIND, not here
 LOUD = -22.
 SLEEVE = [('jv_clothes1', t) for t in (4.05, 7.85, 18.75, 23.2, 34.5)]+[('jv_clothes2', t) for t in (17.3, 21.85)]
@@ -185,7 +192,8 @@ def passage(key, spans, o):
         kk = np.median([r['k'] for r in raw if 'plus' not in r])
         for r in raw: r['c'] = r['c']*lin(-30-kk); r['k'] += -30-kk
     return raw
-def make(ground, gait):
+def make(ground, gait, to=None):
+    """to: (ground, gait, {its take here: its name there})"""
     (key, spans), o = WAY[ground][gait]; raw = pool(ground, gait); hol = raw[0]['hol']; add = [r for r in raw if 'plus' in r]; raw = [r for r in raw if 'plus' not in r]; lv = np.median([r['k'] for r in raw]); got = []; rest = []; no = lambda k: set(o.get(k, '').split())
     for q in (0, 1):
         R = [r for r in raw if r['foot'] == q]; me = np.median([r['f'] for r in R], 0); R.sort(key=lambda r: abs(r['f']-me).mean()+.5*abs(r['k']-lv)+max(0, r['b']-16)*.6+(litter(r['c'])*.5 if o.get('clean') else 0)); got.append(R[:o['n']]); rest.append(R+[r for r in add if r['foot'] == q])
@@ -193,12 +201,12 @@ def make(ground, gait):
     if o.get('spare'):
         sk, T, own = o['spare']; S = passage(sk, [(0, 0)], {**o, **own, 'at': [t for t, _ in T]}); m = np.mean([r['k'] for r in S])
         for r, (_, q) in zip(S, T): r['foot'] = q; r['k'] += lv[q]-m; rest[q].append(r)
-    dif = np.clip((lv[0]-lv[1])/2, -1, 1); d = f'{OUT}/{ground}'; os.makedirs(d, exist_ok=True); [os.remove(p) for p in glob.glob(f'{d}/{gait}-*')]; L = []
+    dif = np.clip((lv[0]-lv[1])/2, -1, 1); d = f'{OUT}/{to[0] if to else ground}'; os.makedirs(d, exist_ok=True); [os.remove(p) for p in glob.glob(f'{d}/{gait}-*') if not to]; L = []
     import imageio_ffmpeg; ff = imageio_ffmpeg.get_ffmpeg_exe()
     for q, R in enumerate(rest):
         for i, r in enumerate(R):
             c = r['c']; me = f'{"ab"[q]}{i}'
-            if me in no('out') or i >= o['n'] and me not in no('more'): continue
+            if me in no('out') or i >= o['n'] and me not in no('more') or to and me not in to[2]: continue
             if me in o.get('short', {}): t = o['short'][me]; c = c[:int((t+.03)*SR)]*np.interp(np.arange(int((t+.03)*SR))/SR, [0, t-.03, t+.03], [1, 1, 0])
             if o.get('toe'):
                 k, a, b, g, at = o['toe']; rg = np.random.default_rng([100*q+i, len(gait)]); y = quiet(load(k)[int(a*SR):int(b*SR)]); T = .2; j = int(rg.uniform(0, len(y)-T*SR)); y = soft(sos(y, [700, 5000], 'band')[j:j+int(T*SR)], 4); y = y*np.interp(np.arange(len(y))/SR, [0, .05, .1, T], [0, 1, .6, 0]); z = int(at*SR); c = np.pad(c, (0, max(0, z+len(y)-len(c)))); c[z:z+len(y)] += y*lin(k50(c)+g-k50(y))
@@ -207,7 +215,7 @@ def make(ground, gait):
             if me in o.get('land', {}):      # she kept it for what is wet in it; the foot that comes down under it is that of the best one
                 y = sos(quiet(load(_K[0][0]))[int((_K[0][1]-.008)*SR):int((_K[0][1]+.12)*SR)], [70, 380], 'band')*np.interp(np.arange(int(.128*SR))/SR, [0, .004, .05, .128], [0, 1, .7, 0]); c[:len(y)] += y*lin(k50(c)+o['land'][me]-k50(y))
             if o.get('press'):      # mud: one contact of a boot in it, its pressure and how it comes free, together with this one
-                K, T, g, at, lo, hi = o['press']; k, s = K[(i*2+q) % len(K)]; y = soft(sos(quiet(load(k))[int((s-.008)*SR):int((s+T)*SR)], [lo, hi], 'band'), 4); y = falls(y, .08)*np.interp(np.arange(len(y))/SR, [0, .004, T*.5, T], [0, 1, .7, 0]); z = int(at*SR)-int(.008*SR); c = np.pad(c, (0, max(0, z+len(y)-len(c)))); c[z:z+len(y)] += y*lin(k50(c)+g-k50(y))
+                K, T, g, at, lo, hi = o['press']; g = o.get('wet', {}).get(me, g); k, s = K[(i*2+q) % len(K)]; y = soft(sos(quiet(load(k))[int((s-.008)*SR):int((s+T)*SR)], [lo, hi], 'band'), 4); y = falls(y, .08)*np.interp(np.arange(len(y))/SR, [0, .004, T*.5, T], [0, 1, .7, 0]); z = int(at*SR)-int(.008*SR); c = np.pad(c, (0, max(0, z+len(y)-len(c)))); c[z:z+len(y)] += y*lin(k50(c)+g-k50(y))
             if me in o.get('crack', {}):      # something gives way under the sole, once, inside the contact
                 y = asis_('fs_845991', o['crack'][me]); z = int(.022*SR); y = y[:len(c)-z]; c[z:z+len(y)] += y*lin(k50(c)-3-k50(y))
             if o.get('push'):
@@ -216,9 +224,10 @@ def make(ground, gait):
             if o.get('bright'): c = shelf(c, *o['bright'])
             # each keeps something of how loud it was: 1.5 dB either way, and the heavier foot stays the heavier
             want = LOUD+(dif if q == 0 else -dif)+np.clip((r['k']-lv[q])*.5, -1.5, 1.5); c = c*lin(want-k50(c)); c = ease(c, *o['ease'][me]) if me in o.get('ease', {}) else c; c = lull(c, *o['lull'][me]) if me in o.get('lull', {}) else c; assert abs(c).max() < .98, (ground, gait, abs(c).max()); c = np.pad(c, (0, int(.01*SR)))
-            n = f'{gait}-{me}'; w = f'{d}/{n}.wav'; sf.write(w, c, SR); subprocess.run([ff, '-v', 'error', '-y', '-i', w, '-map_metadata', '-1', '-c:a', 'libmp3lame', '-q:a', '3', w[:-3]+'mp3'], check=True); os.remove(w)
-            if me not in no('wait'): L.append({'file': f'{ground}/{n}.mp3', 'group': f'{ground}_{gait}_{"ab"[q]}', 'lufs': LOUD})
-    print(f'{ground} {gait}: {len(raw)} steps {raw[0]["gap"]*1000:.0f} ms apart, in the game {[sum(l["group"][-1] == q for l in L) for q in "ab"]}, waiting {len(no("wait"))}, rang {hol:.1f} dB, feet differ {abs(np.mean([r["f"] for r in got[0]], 0)-np.mean([r["f"] for r in got[1]], 0)).mean():.1f} dB, {lv[0]-lv[1]:+.1f} loud', flush=True); return L, [key]+[v[0] for v in o.get('also', [])]+([o['toe'][0]] if o.get('toe') and o['toe'][0] != key else [])+[v[0] for v in o.get('under', ())]+(sorted({k for k, _ in o['press'][0]}) if o.get('press') else [])+([o['spare'][0]] if o.get('spare') else [])+(['fs_845991'] if 'crack' in o else [])+(sorted({k for k, _ in SLEEVE}) if o.get('push') else [])
+            n = f'{to[1]}-{to[2][me]}' if to else f'{gait}-{me}'; w = f'{d}/{n}.wav'; sf.write(w, c, SR); subprocess.run([ff, '-v', 'error', '-y', '-i', w, '-map_metadata', '-1', '-c:a', 'libmp3lame', '-q:a', '3', w[:-3]+'mp3'], check=True); os.remove(w)
+            if me not in no('wait'): g_, m_ = to[:2] if to else (ground, gait); L.append({'file': f'{g_}/{n}.mp3', 'group': f'{g_}_{m_}_{"ab"[q]}', 'lufs': LOUD})
+    if o.get('more_of'): w, N = o['more_of']; M, K = make('was', w, (ground, gait, {v: k for k, v in N.items()})); L = sorted(L+M, key=lambda l: l['file'])
+    print(f'{ground} {gait}: {len(raw)} steps {raw[0]["gap"]*1000:.0f} ms apart, in the game {[sum(l["group"][-1] == q for l in L) for q in "ab"]}, waiting {len(no("wait"))}, rang {hol:.1f} dB, feet differ {abs(np.mean([r["f"] for r in got[0]], 0)-np.mean([r["f"] for r in got[1]], 0)).mean():.1f} dB, {lv[0]-lv[1]:+.1f} loud', flush=True); return L, [key]+[v[0] for v in o.get('also', [])]+([o['toe'][0]] if o.get('toe') and o['toe'][0] != key else [])+[v[0] for v in o.get('under', ())]+(sorted({k for k, _ in o['press'][0]}) if o.get('press') else [])+([o['spare'][0]] if o.get('spare') else [])+(['fs_845991'] if 'crack' in o else [])+(K if o.get('more_of') else [])+(sorted({k for k, _ in SLEEVE}) if o.get('push') else [])
 
 if __name__ == '__main__':
     import concurrent.futures as cf; ask = sys.argv[2:] or [g for g in WAY if g != 'was']; jobs = [(g, m) for g in ask for m in WAY[g]]; p = OUT+'/sounds.json'; os.makedirs(OUT, exist_ok=True); old = json.load(open(p)) if os.path.exists(p) else []

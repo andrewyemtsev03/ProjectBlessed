@@ -427,17 +427,79 @@ Seconds in the candidate files. No take serves both kinds. To be cut next, held.
 
 Recordings that lie in both: five pulls tight: Rope men 4.36, 6.83, Haulers 9.36, 12.34. Shoulder against a wall: Rope men 6.90, Haulers .39, 9.67, 11.60. Five hard breaths: Haulers. Six breaths out, twelve dull blows, barefoot run, bare sole scuffs, bodies on wood, rope rubbed over a hand: Rope men. The snatched cord with a whistle: nobody.
 
+### Her verdicts on mud, the long turn and the Watch (2027-01-02)
+
+Heard from the clips `green6-*`, `watch1-*`, `watch2-*` and the held files, not in the running game.
+
+**Mud.**
+
+| gait | verdict |
+|---|---|
+| sprint | KEEP, release it |
+| walk | KEEP a1, a2, a3, b2, b3. REDO a0 (a hard knock, a stone into water), a4, b0, b1 (suction with an upward pitch, comic). b4 stays, its wet release 3 dB down. Do it the sprint's way: the earth landing, mud 8-10 dB underneath |
+| run | KEEP a0, a1, b1. REDO a2 (brittle crack), b0 (hollow, hard), b2 (a bright rattling release). The approved earth run as the base, quieter mud contacts under it, at least five different landings for each foot, the wet accent not equally strong on every landing |
+
+Walk and run stay held for another listen; earth until then. **Wet leaves, run b4:** KEEP, nothing more to do.
+
+*Done:* the sprint is in the game (`HELD` now names `steps-mud-walk` and `steps-mud-run`). What she kept is untouched. The four of the walk and nine of the run (six for each foot now) stand on landings of the earth, a contact she kept lies under each, 8 to 10 dB down in the walk, 8 to 13 in the run; no contact of a take she sent back is in them. Clips `green7-steps-*`.
+
+**The long turn, second trial:** improved, no motor, no pitch. But held long it is a regular breathy "ff-ff, ff-ff", like something pumped or brushed; the first heave weighs far more than the turning; the .20/.29 s of the two blades is heard as a pair that limps a little; the eight recordings have very similar contours. Cloth stays off; heave, acceleration, ending, boot, fire and the real moments of the blades stay. Wanted: the second of each pair 2-3 dB quieter with another emphasis, so that each turn has one leading blow and one following blade; the brushing of the sustained passes some 3 dB down above 1.5 kHz, the low air kept; 2 dB less after two seconds; no continuous sound underneath.
+
+*Third trial, held (`twin-spin`):* from the fourth pass at full speed on, the blade that comes after the longer gap is a new set, `lead` (eight different passes of a flat wooden board, `twin-board` 01-03, drawn out, the sword 7 dB under it), the one behind it is the sword alone, `turn`, 2.4 dB quieter and 3.5 dB less above 1.5 kHz. 2 dB less after two seconds. Seen in the page: leading and following take turns without a slip, the loudest moment is some 20 to 50 ms behind the blade (60 to 67 for the first four). Clips `green7-twins-*`, 30 s each.
+
+**The Haulers:** KEEP after these cuts, then release. Their warning, the stamp and at once the rope, is "the best warning in this round" and stays exactly as it is.
+
+| set | verdict, and done |
+|---|---|
+| `hl-stamp`, `hl-tight`, `hl-breath`, `hl-strain` (seldom), `hl-coil`, `hl-shoulder` | KEEP, untouched |
+| `hl-driven`, `hl-soft` / `hl-leaf` | 2 dB / 3 dB quieter |
+| `hl-along` | 2 is out (a high squeak), the others 3 dB quieter (they are 0, 1, 2 now) |
+| `hl-step` | 2, 5, 9: the hard first slap 3 dB down |
+| `hl-cut` | the first crack is excellent; the tail ended in a metallic click, like scissors or a latch: 6 dB down and gone after .12 to .19 s |
+| `hl-down` | the dry skirt is a set of its own now, `hl-dry`, 4 dB quieter on 0, 1, 2, 4, 5. When two fall within half a second the second one's skirt is at half; the two bodies are never less than .09 s apart |
+
+*Done:* `haulers` is out of `HELD`, the Haulers have their own sounds in the game. Clips `watch4-haulers-*`.
+
+**The Rope men:** they stay held.
+
+| set | verdict | done |
+|---|---|---|
+| `rm-slow` / `rm-quick` | KEEP, 2 dB more / the last accelerating turns 3 dB more: their rhythm is the warning, and Haulers cover it | so; the 3 dB come in between 2 and 2.6 turns a second |
+| `rm-stone`, `rm-jerk`, `rm-fall1` | KEEP | untouched |
+| `rm-cord` / `rm-creak` | 0 and 1 / 0 and 2; out: "water being swallowed" / tiny wooden clicks | two each |
+| `rm-effort`, `rm-step`, `rm-scuff` | 2, 3, 4 dB quieter | so |
+| `rm-fall` 0, 2 | what knocks after the body 4 dB down | so |
+| `rm-loose` | REDO: an upward "woop", a cartoon projectile. A longer rush without pitch out of the slow sling, one outgoing sweep | three slow crossings run into one another, twice as long, their low note let down, the top fading as it leaves; measured, nothing in it rises |
+| `rm-hit` | REDO: a woody hollow knock, a padded door. A small hard front, much more yielding body | `rope-hit-again`: the end of a pole on a cushion, a sandbag under it |
+| `rm-drag`, `rm-back` | REDO: a fast rolling rattle, like a toothed mechanism. One short catch, broad friction, a jerk; home: one harder catch, a much shorter scrape | `rope-drag-again`: a rock on concrete, its quick beats evened out |
+| `rm-shove` | REDO: the same hollow knock as `rm-hit`; the two must differ in weight and surface. Two open palms on a thick coat over something heavy that yields, one movement, the cloth shifting | `rope-shove-again`: a pillow pressed in, twice within .01 s, and a thick jumper that shifts after it; no front of its own |
+| `rm-soft` | REDO: little hollow pops. Quieter, real soles on compact earth | `rope-soft-again`: light shoes on packed dirt |
+
+Clips `watch3-ropemen-*`, and `watch3-both-kinds-together-*`. The five new source folders are in [SOUND-SOURCES.md](SOUND-SOURCES.md), should she rather choose another recording.
+
+### The first field outside the Shore Gate
+
+**To choose from** (2027-01-02, nobody has heard them): 34 uncut passages in five folders, `meadow-grass`, `meadow-touch`, `meadow-insects`, `meadow-air`, `meadow-far`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); how each would be used: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Questions: does any grass hiss like rain; are flies wanted at all (they hum a note as long as they last); is the town wanted, or only the falls.
+
 ### The Haulers and the Barn hogs
 
 **To choose from** (2027-01-02, nobody has heard them): 61 uncut passages in ten folders, `hauler-breath`, `hauler-rope-tight`, `hauler-cord-on-stone`, `hauler-stamp`, `hauler-steps`, `hauler-rope-cut`, `hauler-fall`, `hauler-shoulder`, `hauler-leaves` and `barn-hog`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). The Haulers keep their borrowed sounds until then. The Barn hog uses the Tusk hog's own sounds 1.18 times as fast, held with them (`hogs`): clip `barn-hogs-from-the-tusk-hogs`; the question is whether that is enough.
 
 ### The Rope men
 
-**To choose from** (2027-01-02, nobody has heard them): 44 uncut passages in seven folders, `rope-sling`, `rope-stone-hit`, `rope-hook-drag`, `rope-cord-tight`, `rope-shove`, `rope-steps`, `rope-man-falls`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). They keep their borrowed sounds until then. Some recordings lie in a Hauler's folder as well: what one of them gets, the other does not.
+**To choose from** (2027-01-02, nobody has heard them): 44 uncut passages in seven folders, `rope-sling`, `rope-stone-hit`, `rope-hook-drag`, `rope-cord-tight`, `rope-shove`, `rope-steps`, `rope-man-falls`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Her picks and verdicts stand above. Some recordings lie in a Hauler's folder as well: what one of them gets, the other does not.
 
 ### The Quarry King, and more for the Barn hogs
 
 **To choose from** (2027-01-02, nobody has heard them): 67 uncut passages in eleven folders, `king-breath`, `king-cough`, `king-block-drag`, `king-rope-air`, `king-block-strikes`, `king-slab`, `king-fists-and-chest`, `king-steps`, `king-rope-breaks`, `king-roar`, `king-fall`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). `barn-hog` has six more (10-15): short squeals, lighter hooves, pigs in straw; 01-09 are as they were. Questions: is the gorilla of `king-roar` 01 enough, slowed; does anything in `king-rope-air` sing.
+
+### The Bough apes
+
+**To choose from** (2027-01-02, nobody has heard them): 58 uncut passages in eight folders, `ape-hoot`, `ape-cough`, `ape-palms`, `ape-climb`, `ape-leaves`, `ape-stone`, `ape-air`, `ape-lands`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Questions: are the baboons of `ape-hoot` 01-05 right for a lean ape of 1.6 m, or only dogs; does any of them laugh or sing; are 06 and 07 an animal or a person; is `ape-cough` 01-04 deep enough; may the board of `ape-air` 01 go to the apes, or do the twin blades need it.
+
+### The Foreman
+
+**To choose from** (2027-01-02, nobody has heard them): 60 uncut passages in ten folders, `foreman-knock`, `foreman-foot`, `foreman-men-breathe`, `foreman-sledge`, `foreman-sledge-strikes`, `foreman-chain`, `foreman-chain-breaks`, `foreman-ropes`, `foreman-air-and-leaves`, `foreman-steps`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Questions, the chain first: does anything in `foreman-chain` 01-04 or `foreman-chain-breaks` 01, 02 ring or chime; does the group of `foreman-men-breathe` 01 read as men who breathe in, or as wind; is the crunching of `foreman-steps` 03 (a box of fries) any good.
 
 ### The held-back sets
 

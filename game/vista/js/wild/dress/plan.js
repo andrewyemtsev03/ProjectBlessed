@@ -22,8 +22,8 @@ export class Stretch{
  // how whole the paving is, m metres along
  whole(m){const W=this.def.paving;if(!W||m<W[0][0]||m>this.long)return 0;for(let i=1;i<W.length;i++)if(m<=W[i][0])return mix(W[i-1][1],W[i][1],(m-W[i-1][0])/(W[i][0]-W[i-1][0]));return W[W.length-1][1]}
  // the paved line in pieces some four metres long: [[x,z],[x,z],how whole]
- /* metres of the road that a bridge carries: nothing is painted there, its model has its own slabs */
- bridged(m){return(this.def.raised||[]).some(w=>w.along&&w.open&&m>w.open.from&&m<w.open.to)}
+ /* metres of the road that a bridge carries, or that run over a floor which is a model (floors): nothing is painted there, its model has its own slabs */
+ bridged(m){return(this.def.floors||[]).some(f=>m>f.from&&m<f.to)||(this.def.raised||[]).some(w=>w.along&&w.open&&m>w.open.from&&m<w.open.to)}
  paved(){const o=[];if(this.def.paving)for(let m=this.def.paving[0][0];m<this.long;m+=4)if(!this.bridged(m+.5)||!this.bridged(m+3.5))o.push([this.at(m).slice(0,2),this.at(Math.min(m+4,this.long)).slice(0,2),this.whole(m+2),m]);return o}
  /* THE PICTURE OF ITS SLABS, for gpu/wild/ground.js: every two metres how far along the road (r), how far beside its middle (g, + right) and how whole the slabs are there (b), so that they lie in the road's own direction. A raised walk counts from 5000 on */
  slabs(){const c=2,P=[],road=this.paved();for(const [a,b] of road)P.push(a,b);const R=(this.def.raised||[]).filter(w=>!w.along);for(const w of R){for(const p of w.line)P.push(p);const [x,z]=w.end.at,r=w.end.r;P.push([x-r,z-r],[x+r,z+r])}const X=P.map(p=>p[0]),Z=P.map(p=>p[1]),x0=Math.floor((Math.min(...X)-12)/c)*c,z0=Math.floor((Math.min(...Z)-12)/c)*c,w=Math.ceil((Math.max(...X)+12-x0)/c),h=Math.ceil((Math.max(...Z)+12-z0)/c),D=new Float32Array(w*h*4),near=new Float32Array(w*h).fill(1e9);for(let i=0;i<w*h;i++)D[i*4+2]=-1;
