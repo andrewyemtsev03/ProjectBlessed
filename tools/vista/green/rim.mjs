@@ -1,0 +1,3 @@
+/* The low broken wall round the watch floor, out of two of the road's edge stones.   HERO_MODULES=<folder with node_modules> node rim.mjs <raw folder> */
+import {execFileSync as run} from 'node:child_process';import path from 'node:path';import {fileURLToPath as F} from 'node:url';import {join} from './sheet.mjs';
+const raw=process.argv[2],at=n=>path.join(raw,n+'.glb');for(const n of['rim-wave','rim-broken'])run(process.execPath,[F(new URL('thin.mjs',import.meta.url)),raw,n,at(n)],{stdio:'inherit'});await join(['rim-wave','rim-broken'].map(at),F(new URL('../../../game/vista/assets/world/green/watch_floor_rim/watch_floor_rim.glb',import.meta.url)));
