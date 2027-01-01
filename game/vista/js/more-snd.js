@@ -1,11 +1,13 @@
 // WHAT THE GAME DID WITHOUT A SOUND, HEARD: the fall over an edge, his cloak in a roll and the sand under it, the path of ice as it breaks up, fire on a living thing, fire that meets water, the inventory, the card of a find, a refusal; and the Lost Shore's own surf, river and jungle (shore-place-snd.js).
 // One line in gpu-fight.html is all of it: <script type="module" src="./js/more-snd.js"></script>. It waits for the page, then listens to what others already tell (ARMS.on, SHEET, LOOT, F.snd.dodge, F.state). No other file knows of it, and without it everything is as before.
 //   globalThis.MORE.steam(x,z,k)   for js/fire-wet.js: hiss(), which nobody can hear from outside (design/SOUND-AUDIT.md has the line)
+// What nobody has passed yet plays as it was before (js/unheard.js).
 // It also gives brothers to sounds that came round too often (EXTRA): they join the list of the fight's own player once they are read, so that nothing is ever asked for that is not there. Files: snd/fight/more/, made by tools/vista/sound/more/more.py. Proof: tools/vista/sound/more/more.mjs
 export const SET={steam:4,burn:4,frostway:4,plunge:2,depth:2,cloak:5,ui_open:3,ui_close:3,ui_lift:5,ui_put:5,ui_no:4,ui_look:6,card_turn:3,card_land:3};
 // the fight's name for it: [file, how many]
 export const EXTRA={wound:['wound',3],'wheel/dig':['dig',4],'hand/handhit':['handhit',3]};
-const DIR=new URL('../snd/fight/more/',import.meta.url),read=f=>fetch(new URL(f+'.wav',DIR)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+import {heard} from './unheard.js';
+const read=f=>fetch(new URL('../snd/'+heard('fight/more/'+f+'.wav'),import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 export class More{
  constructor(F,{arms=null,sheet=null,loot=null,place=null,ear=null}={}){this.F=F;this.S=F.snd;this.place=place;this.ear=ear;this.last={};this.due=[];this.was=F.state;
   for(const [n,c] of Object.entries(SET)){this.S.list['more/'+n]??=c;for(let i=0;i<c;i++)read(n+i).then(b=>{if(b)this.S.raw['more/'+n+i]=b})}

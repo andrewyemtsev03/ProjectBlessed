@@ -1,6 +1,6 @@
 {
- "about": "UNBLESSED: the first layout of the open world, one slice for every direction, kept to compare with world.json. After editing run: node design/world/check.mjs",
- "name": "Slices",
+ "about": "UNBLESSED: the first layout of the open world, one slice for every direction. Kept as a record only and no longer followed: it breaks two later decisions of the owner (snow and dry land touch; the Lost Shore lies in an outer bay). world.json is the layout.",
+ "name": "Slices (old)",
  "units": "Metres. The origin [0, 0] is the centre of the town. +x is east, +z is south (so north is -z). Every position is [x, z].",
  "drawn_at": {"radius": 1000, "note": "All positions are written for a world of this radius. Another size moves everything outward or inward in proportion; proposed zones grow with it, built zones and the town keep their true size."},
  "speeds": {"run": 4.6, "sprint": 7.5, "unit": "metres per second"},
