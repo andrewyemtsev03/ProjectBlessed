@@ -126,8 +126,8 @@ const KIND = {
   /* his steps on dry ground lie 6 dB lower than they were made (Astra, 2027-01-01): a step is no blow. In shallow water they were right. Now and then the leather of the boot's shaft (tools/vista/sound/real/real.py) */
   boot_leather:  { bus: 'feet',   lufs: -47, ref: 3,   far: 14, rate: .1,  vary: 2.5 },
   step_snow:     { bus: 'feet',   lufs: -33, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .02 },
-  step_deepsnow: { bus: 'feet',   lufs: -32, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .02 },
-  step_wetstone: { bus: 'feet',   lufs: -33, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .07 },
+  step_deepsnow: { bus: 'feet',   lufs: -36, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .02 },
+  step_wetstone: { bus: 'feet',   lufs: -38, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .07 },
   step_stone:    { bus: 'feet',   lufs: -34, ref: 4,   far: 30, rate: .05, vary: 1.5, wet: .07 },
   drip:          { bus: 'detail', lufs: -33, ref: 2,   far: 13, rate: .12, vary: 4,   wet: .1,  gap: .12 },
   snowslide:     { bus: 'detail', lufs: -28, ref: 4,   far: 45, rate: .1,  vary: 2,   wet: .2,  gap: 3 },
@@ -278,7 +278,7 @@ import { held } from './unheard.js';
 const EVERYWHERE = new Set(['boot_leather']);
 // HIS STEPS OUT OF THE PASSAGES OF ONE WALKER (snd/steps/, made by tools/vista/sound/steps/steps.py): which of the old sets a ground takes the place of, and how loud he walks, runs and sprints on it. Each gait has recordings of its own, and each of his two feet (a, b).
 // The loudness is that of the loudest twentieth of a second. A ground whose set is held back (unheard.js) keeps the old one.
-const STRIDES = { stone: { was: 'step_stone', walk: -32, run: -32, sprint: -31.6 }, boards: { was: 'step_plank', walk: -31.5, run: -33.4, sprint: -30.6 }, sand: { was: 'step_drift', walk: -34, run: -34, sprint: -33.2 }, paving: { was: 'step_paving', walk: -33, run: -33, sprint: -34.4 }, slab: { was: 'step_slab', walk: -32.5, run: -32.5, sprint: -33 }, snow: { was: 'step_snow', walk: -31.5, run: -31.5, sprint: -31 }, deepsnow: { was: 'step_deepsnow', walk: -32.5, run: -32.5, sprint: -32 } };
+const STRIDES = { stone: { was: 'step_stone', walk: -32, run: -32, sprint: -31.6 }, boards: { was: 'step_plank', walk: -31.5, run: -33.4, sprint: -30.6 }, sand: { was: 'step_drift', walk: -34, run: -34, sprint: -33.2 }, paving: { was: 'step_paving', walk: -33, run: -33, sprint: -34.4 }, slab: { was: 'step_slab', walk: -32.5, run: -32.5, sprint: -33 }, snow: { was: 'step_snow', walk: -31.5, run: -31.5, sprint: -31 }, deepsnow: { was: 'step_deepsnow', walk: -32.5, run: -32.5, sprint: -32 }, tile: { was: 'step_tile', walk: -32, run: -32, sprint: -31.6, of: 'stone' /* until it has recordings of its own */ } };
 for (const [n, s] of Object.entries(STRIDES)) for (const m of ['walk', 'run', 'sprint']) for (const f of 'ab') KIND[`${n}_${m}_${f}`] = { ...KIND[s.was], lufs: s[m], rate: .03, vary: 1, was: s.was };
 const STRIDE = Object.fromEntries(Object.entries(STRIDES).map(([n, s]) => [s.was, n]));
 const SOIL = { earth: 'step_earth', stubble: 'step_stubble', straw: 'step_straw', ash: 'step_ash' };
@@ -352,8 +352,8 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
   // the new steps, for the grounds this place has and that are not held back: they come in the place of the old
   const trodden = wanted.then(async L => {
     const on = Object.keys(STRIDES).filter(n => !held('steps-' + n) && L.some(s => s.group === STRIDES[n].was)); if (!on.length) return L;
-    const S = await list('steps/').catch(() => []), has = on.filter(n => S.some(s => s.group.startsWith(n + '_'))), gone = new Set(has.map(n => STRIDES[n].was));
-    return [...L.filter(s => !gone.has(s.group)), ...S.filter(s => has.includes(s.group.split('_')[0])).map(s => ({ ...s, file: 'steps/' + s.file }))];
+    const S = await list('steps/').catch(() => []), of = n => STRIDES[n].of || n, has = on.filter(n => S.some(s => s.group.startsWith(of(n) + '_'))), gone = new Set(has.map(n => STRIDES[n].was));
+    return [...L.filter(s => !gone.has(s.group)), ...has.flatMap(n => S.filter(s => s.group.startsWith(of(n) + '_')).map(s => ({ ...s, group: n + s.group.slice(of(n).length), file: 'steps/' + s.file })))];
   });
   const files = trodden.then(list => Promise.all(list.map(async s => {
     try {
