@@ -17,8 +17,6 @@
  {"file": "fern_gust_02.mp3", "group": "fern_gust", "lufs": -20.0},
  {"file": "fern_gust_03.mp3", "group": "fern_gust", "lufs": -20.0},
  {"file": "fern_gust_04.mp3", "group": "fern_gust", "lufs": -20.0},
- {"file": "call_01.mp3", "group": "call", "lufs": -20.0},
- {"file": "call_02.mp3", "group": "call", "lufs": -20.0},
  {"file": "call_03.mp3", "group": "call", "lufs": -20.0},
  {"file": "call_04.mp3", "group": "call", "lufs": -20.0},
  {"file": "rope_01.mp3", "group": "rope", "lufs": -20.0},

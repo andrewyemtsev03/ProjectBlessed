@@ -23,10 +23,10 @@ def body():     # in, and through
     return o+[add((fade(shelf(band(seg('twin-body', 5, a, a+L), 45, 5000), 2500, -5), .002, .06), 0, 0), (fade(shelf(band(seg('twin-body', 1, 1.72, 1.835), 90, 5000), 2500, -5), .02, .05), .05, g-3)) for a, L, g in ((.175, .12, -6), (2.745, .11, -8), (5.795, .13, -7))]
 def flesh():    # a blade that goes by through somebody: a wet slide, no more
     return [fade(soft(band(seg('twin-flesh', 7, a, a+L), 110, 6500), 5), .008, .05) for a, L in ((.015, .13), (.34, .15), (.555, .13), (1.045, .12), (1.36, .16), (3.67, .14), (4.13, .14))]+[fade(soft(band(seg('twin-flesh', 3, 15.575, 15.715), 80, 6000), 5), .01, .05)]
-def fire():     # the torch swung past, and the ragged flutter without what buffets in it
-    return [fade(shape(band(seg('twin-fire', 2, t-.19, t+.24), 130, 6500), [(0, -4), (.19, 0), (.43, -6)]), .09, .16) for t in (.30, 1.05, 4.50, 5.38, 6.15)]+[fade(band(seg('twin-fire', 6, a, a+.40), 330, 6500), .08, .16) for a in (5.35, 6.35, 12.3, 14.1)]
+def fire():     # the torch swung past. The ragged flutter of twin-fire 06 is gone: coarse pops
+    return [fade(shape(band(seg('twin-fire', 2, t-.19, t+.24), 130, 6500), [(0, -4), (.19, 0), (.43, -6)]), .09, .16) for t in (.30, 1.05, 4.50, 5.38, 6.15)]
 def cloth(): return [fade(band(soft(seg('twin-air', 3, a, a+.34), 6), 120, 5000), .07, .14) for a in (7.25, 8.15, 9.05, 12.55, 14.25, 15.85)]
-TAKES = dict(**{'pass': (pass_, 0)}, start=(start, -1), last=(last, -3), boot=(boot, -9), **{'in': (in_, 0)}, grind=(grind, -5), torn=(torn, 1), drag=(drag, -8), soil=(soil, -8), thrust=(thrust, 0), body=(body, 0), flesh=(flesh, -1), fire=(fire, -6), cloth=(cloth, -16.5))
+TAKES = dict(**{'pass': (pass_, 0)}, start=(start, -1), last=(last, -3), boot=(boot, -9), **{'in': (in_, 0)}, grind=(grind, -5), torn=(torn, 1), drag=(drag, -8), soil=(soil, -8), thrust=(thrust, 0), body=(body, 0), flesh=(flesh, -4), fire=(fire, -6), cloth=(cloth, -16.5))
 # against those of Thorn-iron that they take the place of
 REF = {'pass': -22, 'start': -22, 'last': -22, 'boot': -22, 'in': -14, 'grind': -14, 'torn': -19, 'drag': -14, 'soil': -14, 'thrust': -20, 'body': -14, 'flesh': -16, 'fire': -22, 'cloth': -22}
 if __name__ == '__main__':

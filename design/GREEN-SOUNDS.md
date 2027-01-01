@@ -4,11 +4,11 @@ From the sound engineer (agent 173, 2027-01-02).
 
 ## world.html: two lines switch it on
 
-`game/vista/js/wild-snd.js` is ready. In `gpu/wild/main.js`:
+`game/vista/js/wild-snd.js` is switched on since 2027-01-02. In `gpu/wild/main.js`:
 
     import {hear} from '../../js/wild-snd.js';          // at the top
-    const sound=hear(V);                                // behind  const V=globalThis.VISTA={..}
-    sound.step(paused?0:dt);                            // in  one(dt),  behind  world.step(..)
+    const sound=hear(V);                                // behind the line that makes V.ear (hear takes that one and does not step it)
+    sound.step(paused?0:dt);                            // in  one(dt),  behind  ear.step(..)
 
 Then he has footsteps, and round him lie surf, waterline, single waves, rivers, jungle, insects and leaves in the gusts. No far calls: they are the island's (`design/world/first-green/`). Where the sea, the rivers and the jungle are it reads from the plan (`grey.json`, `coast.bin`); the town's fields are taken out of the jungle. `V.ear.toggle()` is the switch for the sound (the other pages have it on a key). Sound begins with the first click or key, as the browser demands.
 
@@ -28,16 +28,16 @@ What the plan does not know is said as it is built, in metres of the plan:
 
 Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` metres from its edge, below 0 inside.
 
-**What plays today** are the Lost Shore's own beds. The green region's own (`js/green-snd.js`, `snd/place/green/`) are cut and held: `&unheard=1` lets them be heard, and when the listener has passed them `green-beds` comes out of `js/unheard.js`. The two lines stay as they are. Far calls: `calls:true`, for the island alone.
+**What plays** are the green region's own beds (`js/green-snd.js`, `snd/place/green/`); the listener has passed them (2027-01-02). Far calls: `calls:true`, for the island alone.
 
-**His steps.** They need one word and one answer in `js/wild/place.js`: `hear:{place:'shore'` becomes `hear:{place:'green'` (the shore's grounds, and with them earth, wet leaves and mud), and `under(x,z)` says what lies there. It answers `sand` almost everywhere today.
+**His steps.** `js/wild/place.js` says `hear:{place:'green'` since 2027-01-02 (the shore's grounds, and with them earth, wet leaves and mud). Still asked for: `under(x,z)` there says what lies under him. It answers `sand` almost everywhere today.
 
 | ground | `under` answers | state |
 |---|---|---|
 | the worn slabs of the Carved Road, clean | `slab` | in the game |
-| slabs and floor under wet leaves | `litter` | held; sounds as `earth` till then |
+| slabs and floor under wet leaves | `litter` | held, second trial; sounds as `earth` till then |
 | forest floor, trodden earth | `earth` | in the game, but only with `place:'green'` |
-| mud, the wet ground | `mud` | held; sounds as `earth` till then |
+| mud, the wet ground | `mud` | thrown out, new recordings to choose from; sounds as `earth` till then |
 | road dust, broken masonry | `paving`, `rubble` | in the game |
 | beach | `sand` | the owner is thinking about a pack |
 
@@ -53,13 +53,13 @@ Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` me
 
 ## The Tusk hog
 
-Its own sounds are cut and held (`hogs`). `js/hog-own-snd.js` answers the same names as `js/hog-snd.js`. One line for Agent 190, in `js/roam-hog.js`:
+Its own sounds are released (2027-01-02), and **in the game**. `js/hog-own-snd.js` answers the same names as `js/hog-snd.js`. In `js/roam-hog.js`:
 
     import {Sound,hears} from './hog-own-snd.js';        // was './hog-snd.js'
 
-While the set is held that line changes nothing: the borrowed sounds play. Hooves are stone or mud by what the ear says is under them (`place.under`). Only the whoosh of the toss is still borrowed (`club-air`).
+Hooves are stone or mud by what the ear says is under them (`place.under`). Only the whoosh of the toss is still borrowed (`club-air`).
 
-**The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`.
+**The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`. Since 2027-01-02 it holds fifteen: short grunts and snorts (01-08, 15), short squeals (10 first, then 11, 09, 12) and lighter hooves for meadow earth (13 first, 14). 01-03, 09, 10, 11 and 14 come from the Tusk hogs' own folders.
 
 ## The Haulers
 
@@ -94,6 +94,26 @@ In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recording
 | `steps` | `court/step_slab` | `rope-steps` | lighter than the Haulers', another recording |
 | `body`, `lands`, `wall` | `runner-body` | `rope-man-falls` | the body, the cord behind it, and two or three stones that knock once |
 
+## The Quarry King
+
+He is being made (card in `design/world/first-green/creatures.md`); there is no sound file of his in the project yet. Recordings to choose from lie in eleven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). The air round the block never holds a pitch; he beats his chest once, never in time; he roars once in the whole fight.
+
+| moment of the card | folder | how it will be cut |
+|---|---|---|
+| he lives: breath like a bellows | `king-breath` | in and out as two sounds, six of each, 1 s and longer; the code sets their pace, slow at rest, quicker in phase 3. It is quiet: the warnings stand over it |
+| a cough | `king-cough` | single, .3 s, three or four; only the burst of air |
+| the block behind him | `king-block-drag` | pulls of 1 to 2 s with the jerk in front, as long as he walks; silent when he stands |
+| Block round: the rope goes tight, the block lifts, one circle | `king-rope-air` 05, 06, then 01, 02 | the creak on the frame the rope goes tight: that is the warning. Then one pass as long as the circle (.45 s), placed where the block is |
+| Block down: once over his head, into the floor, stuck 1.9 s | `king-rope-air`, `king-block-strikes`, `king-slab` 05 | the pass (.42 s), the blow on its frame, a few pieces after it, then nothing |
+| Fists: his chest once, then both on the stone | `king-fists-and-chest`, weight from `king-block-strikes` 03 | one blow on the chest in the warning; two fists as one blow |
+| Torn slab | `king-slab` 02-04, then 01 | it breaks loose in the warning, it lands on its frame |
+| his steps, his run | `king-steps` | single set-downs, eight or more, in the order the figure sets them |
+| the rope frays, the rope breaks | `king-rope-breaks` | torn strands at each blow into the block; the crack once, weight under it, the end that flies back |
+| the one roar | `king-roar` 01 | once, slowed until it has his size, never mixed with another animal unless the listener asks for it |
+| his fall | `king-fall` | knees, body, the breath out, a few stones |
+
+What nobody has found: a cough of a large animal close by; the hum of a heavy rope that is not a tone; a slab really lifted out of a pavement; a thick rope really parting under load (what there is, is thin); steps of an ape on its knuckles.
+
 ## The waterfall in the glade
 
-Wired in `js/shore-place-snd.js` and held (`glade-fall`). The place already says where its foot is (`place.heard.areas.fall`), so nothing is needed from Marlow. -34 LUFS at the foot, 12 dB less at 30 m, darker with every metre, gone at 64 m. 4 dB are taken out round 2 kHz, where the warnings lie. In the open country: `hear(V,{falls:[{position:[x,z],radius:3}]})`.
+Wired in `js/shore-place-snd.js` and in the game (the listener: KEEP, do not raise it). The place already says where its foot is (`place.heard.areas.fall`), so nothing is needed from Marlow. -34 LUFS at the foot, 12 dB less at 30 m, darker with every metre, gone at 64 m. 4 dB are taken out round 2 kHz, where the warnings lie. In the open country: `hear(V,{falls:[{position:[x,z],radius:3}]})`.
