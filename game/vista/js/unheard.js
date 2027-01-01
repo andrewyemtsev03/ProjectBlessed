@@ -6,16 +6,25 @@ export const HELD=new Set([
  'steps-paving',
  'steps-slab',
  'steps-deepsnow',
+ 'steps-wetstone',
+ 'steps-brick',
+ 'tile-own',        // the tombs' own tiles; till then they have the steps on stone
  'mjolnir-blows',   // the plain blow by what it meets (mjolnir/mjolnir-flesh .. bone), and the bare iron made anew (mjolnir-hit)
  'hanged-hand',     // fight/relic/hand*
  'door-warnings',   // fight/door/dr_warn_pull
  'serpent-ticks',   // fight/serpent/tick_fire
  'cave-drops',      // place/shore/cave_drop
+ 'hero-wound',      // fight/wound, fight/more/wound: these six are made by tools/vista/sound/body/body.py
+ 'runner-feet',     // fight/shore/runner-step
+ 'runner-throat',   // fight/shore/runner-click
+ 'body-burn',       // fight/more/burn
+ 'ui-look',         // fight/more/ui_look
+ 'hand-slosh',      // fight/hand/handslosh
 ]);
 if(/[?&]unheard=1\b/.test(globalThis.location?.search||''))HELD.clear();
 export const held=n=>HELD.has(n);
 // a file's way from snd/ on, or the way to the one that was there before
-const WAS={'mjolnir-blows':/^mjolnir\/mjolnir-hit\d/};
+const WAS={'mjolnir-blows':/^mjolnir\/mjolnir-hit\d/,'hero-wound':/^fight\/(more\/)?wound\d/,'runner-feet':/^fight\/shore\/runner-step\d/,'runner-throat':/^fight\/shore\/runner-click\d/,'body-burn':/^fight\/more\/burn\d/,'ui-look':/^fight\/more\/ui_look\d/,'hand-slosh':/^fight\/hand\/handslosh\d/};
 export function heard(way){for(const n in WAS)if(HELD.has(n)&&WAS[n].test(way))return way.replace(/([^/]+)$/,'heard/$1');return way}
 // the same for a sounds.json: the groups of a set that is held get the files they had ([]: there was no such group)
 const two=n=>[0,1].map(i=>`heard/dr_warn_${n}${i}.mp3`),GROUPS={
