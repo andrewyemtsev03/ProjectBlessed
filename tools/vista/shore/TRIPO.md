@@ -2,7 +2,7 @@
 
 Every generation costs credits; each was submitted once. All `image_to_model`, family hd, `v3.5-20261108`, geometry detailed, PBR, delight on. Texture extreme (8K) for 1 to 5 and from 8 on, detailed (4K) for 6, 7 and 18. The pictures are in `art/` (sent as PNG, kept as WebP), painted with `make_image` after `design/approved/place-lost-shore.png`.
 
-**Count, 2 January 2027: 30 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Ten more may be used for the headland, the nests, the cave and the glade; of these eight are used, four on the headland (23 to 26), three in the cave (27 to 29) and one in the glade (30), and two are left. The nests needed none: the empty shells are cut by hand out of the egg (`props/shell.mjs`).
+**Count, 2 January 2027: 34 generations.** 1 to 7 made the temple and its beach. Of the 15 given for the rest of the shore all are used (8 to 22). Of ten more for the headland, the nests, the cave and the glade eight are used: four on the headland (23 to 26), three in the cave (27 to 29) and one in the glade (30). Of the ten for the flooded stair behind the arrival cove four are used (31 to 34). The nests needed none: the empty shells are cut by hand out of the egg (`props/shell.mjs`).
 
 | # | For | Picture | Task | Model | Idempotency key |
 |---|---|---|---|---|---|
@@ -36,6 +36,10 @@ Every generation costs credits; each was submitted once. All `image_to_model`, f
 | 28 | a wall of the sea cave, hollowed by the waves, with dripstone | hollow.webp | 01a2d21e-2c50-7c92-9140-e26239ad31a3 | 01a2d221-3d03-7188-81b3-31376ffb02c6 | beach-hollow-v1 |
 | 29 | the rockfall that closes the passage | rockfall.webp | 01a2d21e-31b7-79b0-815b-a5f12e9521ee | 01a2d221-2c0b-759d-80e7-968983d8265f | beach-rockfall-v1 |
 | 30 | the glade's rock: a worn bed on top, a slab, a hollow with a floor under it | grotto.webp | 01a2d266-981e-7373-b850-353b9a3074d4 | 01a2d26a-6b33-78f7-99cd-2cac1ef9f74f | beach-grotto-v1 |
+| 31 | the mouth of the flooded stair, ferns on its jambs, its lintel gone | mouth.webp | 01a2d2a1-d649-72db-b547-9e530dfe9f83 | 01a2d2a4-7861-7048-a981-1a22797fa375 | beach-mouth-v1 |
+| 32 | that lintel, fallen, with the print | lintel.webp | 01a2d2a1-de19-78f3-ab6c-44768a1dfe50 | 01a2d2a3-ccb4-758f-9177-748295ccfafa | beach-lintel-v1 |
+| 33 | the standing stone at the head of the stair | marker.webp | 01a2d2a1-e524-7b4c-86f0-9ae81aeb921c | 01a2d2a4-022a-7bd7-8282-484be1dc26f6 | beach-marker-v1 |
+| 34 | its flight of steps with the carved cheek | flight.webp | 01a2d2a2-1ae2-7eb0-85f7-64b14eadc3ae | 01a2d2a4-f140-7890-8d7b-d3303613e1eb | beach-flight-v1 |
 
 No. 14 is called `wrack` in the game: `js/assets.js` takes whatever begins with "drift" for a drift of snow.
 

@@ -1,0 +1,4 @@
+{
+ "about": "Used up: the 58 notes that stood here are in world.json since 4fa4c34. New ones go into `changes` as before: path (where, by id or name), was, now; or add, for new entries of a list. check.mjs reads them and proves that they fit.",
+ "changes": []
+}

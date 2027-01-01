@@ -755,10 +755,10 @@ def hand_shuts(i, rng):
     T = .48; x = warp(run(at(STRESS, i+1), 1., .56, 90, 3200), (1.2, 1., .66, .5))[:int(T*SR)]; w = warp(run(HIDE_[(i*2+1) % 6], 1., .6, 120, 3000), (1.3, 1., .7))[:int(T*SR)]
     return cutto(add((shape(stark(steady(x, .12, .6), .3), [(0, -9), (.07, -1), (.17, 0), (.3, -7), (T, -26)]), 0, 0), (shape(w, [(0, -8), (.1, 0), (.24, -5), (T, -28)]), 0, -1), (hit_(SOAK[(i*2) % 7], .2, .55, 110, 1800, 15, 3), .1+.015*(i % 3), -3), (hit_(BONE_[i % 6], .06, .5, 180, 1800, 40), .15+.02*(i % 3), -13)), T, .008, .2)
 LETGO = [(6.17, .74), (6.86, .69), (9.06, .86), (14.84, .7), (15.5, .76)]     # the listener's moments in one recording of leather stretched; its loud crack at 12.5 stays out, and the thud at 7.6
-SHEDS = [23.95, 25.90, 7.75, 26.35, 15.95]     # and the water it sheds: a sponge pressed, thin, no pops; 11 dB under the leather
+SHEDS = [23.95, 25.90, 7.75, 26.35, 15.95]     # and the water it sheds: a sponge pressed, thin, no pops; 11 dB under the leather, the fourth 15 (the listener)
 def hand_lets(i, rng):
     """it opens: leather drawn tight gives, little by little. And far under it thin water runs off"""
-    t, T = LETGO[i]; x = calm_(asis('fs_174638', t, T, [(0, -4), (.1, 0), (T*.6, -2), (T, -22)], .015, T*.35, 70), 5); w = calm_(asis('fs_391121', SHEDS[i], T, [(0, -24), (.12, -4), (.3, 0), (T*.8, -3), (T, -24)], .03, T*.3, 700), 5); return x+level(w, x, -11)
+    t, T = LETGO[i]; x = calm_(asis('fs_174638', t, T, [(0, -4), (.1, 0), (T*.6, -2), (T, -22)], .015, T*.35, 70), 5); w = calm_(asis('fs_391121', SHEDS[i], T, [(0, -24), (.12, -4), (.3, 0), (T*.8, -3), (T, -24)], .03, T*.3, 700), 5); return x+level(w, x, -15 if i == 3 else -11)
 def hand_sinks(i, rng):
     """and goes down: the water closes over it, slow and heavy, and is shut"""
     T = 1.; return cutto(add((shape(run(SPLASH[(i+1) % 4], .8, .46, 60, 1700), [(0, -14), (.2, -2), (.34, 0), (.8, -24)]), .04, 0), (shape(run(FLOW[i % 5], T, .5, 120, 1900), [(0, -12), (.3, 0), (.55, -6), (T, -32)]), 0, -4), (hit_(SOAK[(i*2+2) % 7], .24, .45, 80, 1100, 12, 3), .36, -5), (falls(i, .5, rng, .6, (9, 2)), .44, -10)), T, .05, .34)
@@ -858,7 +858,7 @@ def her_list(made, d=HER):
     for l in L: o.extend([l] if l['group'] not in by else by[l['group']] if not any(q['group'] == l['group'] for q in o) else [])
     open(p, 'w', newline='\n').write('[\n'+',\n'.join(' '+json.dumps(l) for l in o)+'\n]\n')
 # what the listener wanted of a finished take, after its loudness is set: [(second, dB) ..], and it ends with the last of them
-AFTER = {'handbreaks1': [(0, 0), (.46, 0), (.56, -50)], 'handlets2': [(0, 0), (.40, 0), (.46, -50)], 'handlets4': [(0, 0), (.163, 0), (.172, -6), (.195, -6), (.212, 0), (9, 0)], **{f'tick_fire{i}': [(0, g), (9, g)] for i, g in enumerate((-4, -4, -4, -6, -4))}}
+AFTER = {'handbreaks1': [(0, 0), (.46, 0), (.56, -50)], 'handlets2': [(0, 0), (.40, 0), (.46, -50)], 'handlets4': [(0, 0), (.163, 0), (.172, -6), (.195, -6), (.212, 0), (9, 0)], **{f'tick_fire{i}': [(0, g), (9, g)] for i, g in enumerate((-4, -4, -4, -6, -4))}, 'cave_drop3': [(0, -4), (9, -4)], 'cave_drop8': [(0, -3), (9, -3)], 'cave_drop9': [(0, -3), (9, -3)]}
 def after(f):
     e = AFTER.get(os.path.basename(f)[:-4])
     if e: x, r = sf.read(f); t, d = zip(*e); x = x[:int(t[-1]*r)]; sf.write(f, x*B.lin(np.interp(np.arange(len(x))/r, t, d)), r, subtype='PCM_16')
