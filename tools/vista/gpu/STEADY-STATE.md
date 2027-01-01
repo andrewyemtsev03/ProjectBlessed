@@ -231,3 +231,22 @@ The column "slow cores, before" was measured earlier in the same night with the 
 **Loading**, new browser without any kept shaders, seconds from the start of the page to the fight: gallery 7, pack 9, ossuary, crypt, Last Door, field with the crow, sun arena 10 to 11, Court 10 to 17 (once 25), shrine 13 to 18, field with the serpent 13 to 17, shore 15 to 18 (once 24 and once 32 with the processor at 45 to 52 % before). The shore's loading is Marlow's.
 
 Not measured: Tyrant on the shore on Medium (somebody else drew; before, on the slow cores: 185), the first use on Medium but for the Ember step.
+
+## Lady, toll and Last Door towards 100 on High, 1 January 2027 (Bastian), unfinished
+2560x1440, `truth.mjs`, card 0 % before each run. Before: the table above and the runs after it.
+
+| moment | before | now | 1 in 20, before > now | card ms now |
+|---|---|---|---|---|
+| lady | 86 to 91 | 98, 98 | 18.0 > 12.1, 15.3 | 10.1, 10.2 |
+| bellshrine | 94 | 95, 94 | 17.5 > 11.8, 17.7 | 10.4, 10.5 |
+| door | 87 to 95 | 87 | 18.0 > 18.1 | 11.1 |
+
+The Lady, 900 pictures of one seeded fight, sum of all passes, old against new files: 10.27 > 9.43 ms (light 2.73 > 1.96).
+
+**Made.** light.wgsl `shadow1`: a lamp of which less than .04 arrives is asked once instead of 7 to 13 times; what lies under the crypt's water counts only as far as it is seen; metal is always asked in full. casters.js `Bent`: enemies' bodies go into the lamps' maps limb by limb, as the hero did. shadows.js `same`: a map in which nothing moved is neither copied nor drawn. The last two change no point of any map (maps.mjs: Lady, toll, Door, dead; 1.9 to 3.8 thousand million points each, none differs; harvester and wheel only for the first of the two). maps.mjs says FAIL at bellshrine because fewer faces are marked as taken, which is the purpose; its points are the same.
+
+**Where the time is.** Lamps' shadows in the light pass: Lady 1.7 of 2.9 ms, Door 1.0 of 2.3, shrine .8 of 1.9. Toll: shadow maps 1.3 to 1.5, half of it the stone drawn anew for lamps that move (1.25 to 1.5 M triangles; a third lies outside the face it is drawn for), .25 to .6 the bodies. Copies of whole maps: about .35 in the gaps between passes. Door: door floor .74 (and .2 of copies), flames .87 (1.4 at the height), mirrors .88.
+
+**Tried, not kept.** An index for the stone's shared corners: same maps, no gain, 96 ms more loading. Calling a place dark when all five looks for blockers meet something: .1 to .2 ms, but up to 10 of 255 steps darker at shadow edges.
+
+**Not run yet.** Restoring single tiles of a map instead of copying whole ones.
