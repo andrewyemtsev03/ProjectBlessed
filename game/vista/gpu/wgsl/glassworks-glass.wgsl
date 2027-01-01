@@ -1,6 +1,5 @@
 //#use sprite
 //#use glassworks-kilns
-//#use see
 // Carboys, flasks and splinters: blown glass one looks through. Every vessel is a closed skin with an outside and an inside, so a look goes through it four times. It is drawn twice:
 //  tint   what lies behind takes the colour of the glass, the more the longer the way through it: pale in the middle, deep at the rim (order does not matter)
 //  shine  what the glass gives itself: the mouths of the kilns and the night as they lie on it, the light that is caught in it, and at the rim, where it is thick, what stands behind it bent out of place
@@ -10,10 +9,8 @@ struct Jar{M:mat4x4f,K:vec4f}// K: -, seed, how clean, 1/how high it is
 @bind var tB:texture_2d<f32>;// the picture before this one, for what stands behind (glassworks.js)
 struct O{@builtin(position) p:vec4f,@location(0) w:vec3f,@location(1) n:vec3f,@location(2) c:vec3f,@location(3) l:vec3f,@location(4) @interpolate(flat) i:u32}
 @vertex fn vs(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->O{let A=S[v*2u];let M=J[i].M;let w=M*vec4f(A.xyz,1.);return O(F.uVP*w,w.xyz,(M*vec4f(S[v*2u+1u].xyz,0.)).xyz,unpack4x8unorm(bitcast<u32>(A.w)).rgb,A.xyz,i);}
-// a bottle on a rack that stands open before him thins out with it (court-open.js)
-fn stays(p:vec4f)->f32{return 1.-seeAt(seeHoles(p.xy/F.uRes),1./p.w);}
 fn hidden(p:vec4f)->bool{return linZ(textureLoad(tD,vec2i(p.xy),0))<1./p.w-.004;}
-@fragment fn fsTint(o:O)->@location(0) vec4f{if(hidden(o.p)){discard;}let nv=max(abs(dot(normalize(o.n),normalize(F.uCam-o.w))),.05);let way=min(1./nv,7.);/* four skins, and old glass is never clean */let T=exp(log(max(o.c,vec3f(.02)))*(.30+.20*(way-1.)));return vec4f(mix(vec3f(1.),T*mix(1.,.93,sat(way*.15)),stays(o.p)),1.);}
+@fragment fn fsTint(o:O)->@location(0) vec4f{if(hidden(o.p)){discard;}let nv=max(abs(dot(normalize(o.n),normalize(F.uCam-o.w))),.05);let way=min(1./nv,7.);/* four skins, and old glass is never clean */let T=exp(log(max(o.c,vec3f(.02)))*(.30+.20*(way-1.)));return vec4f(T*mix(1.,.93,sat(way*.15)),1.);}
 // the light of the kilns and the lamps on one spot of the glass, with their shadows
 @fragment fn fsShine(o:O,@builtin(front_facing) ff:bool)->@location(0) vec4f{if(hidden(o.p)){discard;}let K=J[o.i].K;let V=normalize(F.uCam-o.w);let G0=normalize(o.n);let inner=dot(G0,V)<0.;let G=select(G0,-G0,inner);let B=basis(G);
  // blown, not cast: it is never quite smooth. Rain runs down it in crooked threads and stands on its shoulders in beads
@@ -30,4 +27,4 @@ fn hidden(p:vec4f)->bool{return linZ(textureLoad(tD,vec2i(p.xy),0))<1./p.w-.004;
  // the rim: thick glass, in which the place behind it stands bent
  let vn=(F.uV*vec4f(G,0.)).xyz;let z=1./o.p.w;let uv=o.p.xy/F.uRes;let a=sat(edge*1.3)*select(.72,.25,inner);let off=vec2f(-vn.x,vn.y)*vec2f(F.uRes.y/F.uRes.x,1.)*(.16/max(z,1.))*F.uP[1].y*.5*(.3+limb);let bg=textureSampleLevel(tB,sCla,clamp(uv+off,vec2f(0.),vec2f(1.)),0.).rgb;let deep=exp(log(max(tint,vec3f(.02)))*(.55+1.3*limb));
  c+=min(bg,vec3f(4.))*deep*a*.85;
- return ok4(vec4f(min(c,vec3f(12.)),sat(a+fr*.45))*stays(o.p));}
+ return ok4(vec4f(min(c,vec3f(12.)),sat(a+fr*.45)));}

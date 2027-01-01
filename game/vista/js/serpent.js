@@ -14,7 +14,7 @@
    WHAT A FIGHT NEEDS
    s.state       'sleep' 'wake' 'fight' 'home' 'die' 'dead';  s.heads.x.act  what that head does;  s.act  what the body does ('' 'sweep' 'loop' 'swap' 'open')
    s.onEvent(e => )   e = {name, head: 'ice'|'fire'|undefined, t, ...where}; the names stand in MOVES and in tools/vista/serpent/README.md
-   s.hides(eye)       0..1: she stands between the eye and the hero, open her there
+   s.hides(eye)       0..1: how far she stands between the eye and the hero
    s.blocks(x, z, p)  her hide is a wall, but never a cage: may who stands at p step to x, z?   s.shove(p, dt)  pushes him aside when she slides into him
    s.spent            out of breath from guarding the hole: she hangs her heads and crawls, for some four seconds
    s.ringed(p)        her body lies closed round p. She never keeps that up: after PACE.mercy seconds she springs open by herself (event 'uncoils')
@@ -647,7 +647,7 @@ export class Serpent{
   this.dress(dt)}
  // what the skin has to know: the faces, and where she is
  dress(dt){const S=this.spine,face=this.heads.map(h=>this.mien(h,dt));this.skin?.pose(S,{face,jaw:this.heads.map(h=>h.jaw),tongue:this.heads.map(h=>h.tongue),beat:this.heads.map(h=>h.beat),curl:this.heads.map(h=>-.25*h.tongue),eyes:this.heads.map(h=>h.eye*(.94+.06*Math.sin(this.t*13+h.e*2))),throat:this.heads.map(h=>h.throat),lid:this.heads.flatMap(h=>h.lid),gaze:this.heads.flatMap(h=>h.gaze),slit:this.heads.map(h=>h.slit),rattle:this.heads.map(h=>h.rattle),gulp:this.heads.map(h=>h.throat*(.75+.25*Math.sin(this.t*9+h.e*2))),heat:this.heat,front:this.front,t:this.t})}
- // how far she stands between an eye and the hero, 0..1: then her hide should open round him (frame.uSee.y, SEE.foe). A head that comes down on him from the other side stays whole all the same: only what is nearer to the eye than he is opens (gpu/wgsl/see.wgsl)
+ // how far she stands between an eye and the hero, 0..1. Nothing opens for it: she covers him. Asked by the tests (tools/vista/weapons/hands-play.mjs)
  hides(eye,p=this.hero){const b=this.body,x=p.x-eye.x,z=p.z-eye.z,l=Math.hypot(x,z)||1,ux=x/l,uz=z/l,tall=(eye.y-p.y)/l,r0=.35;let k=0;for(let i=0;i<ROWS;i+=3){const dx=p.x-b[i*4],dz=p.z-b[i*4+2],f=dx*ux+dz*uz,y=b[i*4+1]-p.y,r=b[i*4+3]*1.35,near=f+(y-.9)*tall;if(near<r0||f>l)continue;const q=Math.abs(dx*uz-dz*ux),low=f*tall;if(y+r<low||y-r>low+1.9)continue;k=Math.max(k,ss(r+1.4,r+.6,q)*ss(r0,.9,near))}return k}
  /* does she lie closed round p? What hangs higher than a man is no wall. Seen from p her low part has to go nearly all the way round, and one of its ends has to touch the rest */
  ringed(p=this.hero){const b=this.body,S=this.spine.S,low=i=>b[i*4+1]-b[i*4+3]-S[i*12+11]<1.7;let i0=0,i1=ROWS-1;while(i0<i1&&!low(i0))i0++;while(i1>i0&&!low(i1))i1--;let W=0,l=null;const A=this.seen??=new Float32Array(ROWS);for(let i=i0;i<=i1;i++){const a=Math.atan2(b[i*4]-p.x,b[i*4+2]-p.z);if(l!==null)W+=wrap(a-l);l=a;A[i]=W}if(Math.abs(W)<TAU*.86)return false;

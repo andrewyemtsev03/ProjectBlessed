@@ -179,7 +179,6 @@ export class Mind extends Foe{
   if(S==='down'||S==='fall'&&b.fell){a.steam+=dt*(8+34*b.ember);for(;a.steam>1;a.steam--){const q=R()*TAU,x=f.x+Math.sin(q)*1.36,z=f.z+Math.cos(q)*1.36;g.puff(x,this.fx.y(x,z,f.y)+.12,z,pn()*.15,.7+R()*.7,pn()*.15,.9+R()*.9,.10+R()*.14,.20*(.3+b.ember));if(R()<.7)g.bit(x,this.fx.y(x,z,f.y)+.06,z,pn()*.5,.4+R()*1.2,pn()*.5,.4+R()*.5,.0028,1,.9)}}}
  // the way he will take, on the ground: as wide as he strikes, from his rim to a little past you. It turns with him while he digs in, and burns out when he is past
  lane(){const f=this.f,S=f.state,p=this.pos;if(this.fly||f.dead||S!=='wind'&&!(S==='charge'&&!f.past))return null;const d=Math.hypot(p.x-f.cx,p.z-f.cz);return{x:f.cx,y:(f.y+p.y)/2,z:f.cz,face:f.face,half:.68,r:.9,R:Math.min(9,d+2.2),p:S==='wind'?.3+.7*cl(f.st*(f.fury?W.fury:1)/W.wind):1,go:S==='charge'?1:0,k:1.8}}
- bulk(){const f=this.f,b=this.body,low=b.fell;const s=Math.sin(f.face),c=Math.cos(f.face);return{parts:low?[{x:f.x,y:f.y,z:f.z,r:1.2,h:.9}]:[0,.95,-.95].map(u=>({x:f.x+s*u,y:f.y,z:f.z+c*u,r:.62,h:u?2:2.6})),alive:!f.dead,see:.92}}
  lamps(){const f=this.f,b=this.body,l=this.lb,X=this.fx,h=Math.max(b.heat,b.ember*(b.fell?.8:.55)),burn=b.gone>0?.5*ss(0,.1,b.gone)*(1-ss(.55,1,b.gone)):0;l.up=(Math.max(h,this.fly&&!b.gone?.62:0)*1.1*(1-b.gone))**2*(1+.10*Math.sin(X.now*31)*Math.sin(X.now*17))+burn;const on=l.up>.01&&f.y>-34;if(this.slot===undefined||l.slot>=0)this.slot=l.slot;l.slot=on?this.slot:-1;
   return[l]}
 }

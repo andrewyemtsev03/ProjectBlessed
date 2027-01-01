@@ -1,11 +1,11 @@
 /* THE RUINS ROUND THE SUNDIAL: the buried stone hand, broken columns, the frieze that once ran round the pavement, and the bones of a great draught ox. Pieces in assets/sundial/ruins/ (made in tools/vista/sundial/ruins/), placed by hand in LIST.
-   const R=await ruins({assets,ground,paint,see}) gives
+   const R=await ruins({assets,ground,paint}) gives
      root      a Group, everything solid            solids  [[x,z,radius]..] for place.solids       low  the ones not higher than a man's hip
      walk      [mesh..] for place.walk: ramps over the low stones, which are not in solids. They are felt, never drawn
      sunbox    {min,max}: what a sun's shadow map has to hold                                       hear {stone,bones}: places [x,y,z]
    ground(x,z)  height of the sand in metres (left out: flat, 0). Every piece is set on it, and the sand lies on each piece as high as it lies round it: fourth number of the vertex colour, 0 bare .. 1 buried
    sand         the material of the dunes, for the sand banked against the hand (left out: none)
-   paint        a last touch for surface(), the sand that lies on stone (as sanded({mask:true}) in gpu/court-paint.js)      see: 'place' (standard) opens a piece softly when it stands between the eye and the hero
+   paint        a last touch for surface(), the sand that lies on stone (as sanded({mask:true}) in gpu/court-paint.js)
    The middle of the pavement is 0,0. Nothing of all this stands nearer than INNER, and the way out, |x|<4 toward +z, is clear. between ruins that block the way are at least GAP metres, or none at all (check.mjs). */
 import * as THREE from 'three';
 export const INNER=13.2,GAP=3.5,DIR='assets/sundial/ruins/';
@@ -65,8 +65,8 @@ const WIND=[.86,.51],FEET=[[7.62,3.87,.80,.24],[6.95,-1.93,.80,.24],[3.75,6.8,.9
 export function banks(M,ground){const P=[],N=[],U=[],I=[];for(const [fx,fz,r,h] of FEET){_v.set(fx,0,fz).applyMatrix4(M);const X=_v.x,Z=_v.z,n=40,q=46,o=P.length/3,R0=r*3.1,H=(x,z)=>{const a=((x-X)*WIND[0]+(z-Z)*WIND[1])/r,b=((z-Z)*WIND[0]-(x-X)*WIND[1])/r+.16*Math.sin(a*2.1+fx),w=1+.22*Math.sin(b*3.1+fz)+.12*Math.sin(b*7.3+a),L=a>0?2.5*w:1.45*w,W=a>0?1.15+.25*a:1.35,d=Math.hypot(a/L,b/W);/* a round back */const y=d<1?(1-d)*(1-d)*(1+2*d)*(1-.30*ss(.0,.9,-a)*ss(1.6,.6,Math.abs(b))):0;return ground(x,z)+h*1.25*y-.035*ss(.80,1,d)};
   for(let j=0;j<=n;j++)for(let i=0;i<q;i++){const c=i/q*Math.PI*2,k=R0*Math.pow(j/n,1.15),x=X+Math.cos(c)*k,z=Z+Math.sin(c)*k,e=.05,gx=(H(x+e,z)-H(x-e,z))/(2*e),gz=(H(x,z+e)-H(x,z-e))/(2*e),l=Math.hypot(gx,1,gz);P.push(x,H(x,z),z);N.push(-gx/l,1/l,-gz/l);U.push(x/8,z/8);if(j<n){const A=o+j*q+i,B=o+j*q+(i+1)%q;I.push(A,B,A+q,B,B+q,A+q)}}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);return g}
-export async function ruins({assets,sand=null,ground=()=>0,paint=null,see='place'}){
- const dry={snow:0,frost:0,glaze:0,film:0,porous:0,ground:false,vertexColors:true,see,...(paint?{paint}:{})},mats={sundial_stone:{...dry,vary:.16,bump:1.15},sundial_bone:{...dry,vary:.10,bump:1.0}},root=new THREE.Group(),F={};root.name='sundial ruins';
+export async function ruins({assets,sand=null,ground=()=>0,paint=null}){
+ const dry={snow:0,frost:0,glaze:0,film:0,porous:0,ground:false,vertexColors:true,...(paint?{paint}:{})},mats={sundial_stone:{...dry,vary:.16,bump:1.15},sundial_bone:{...dry,vary:.10,bump:1.0}},root=new THREE.Group(),F={};root.name='sundial ruins';
  await Promise.all(FILES.map(async f=>{F[f]=await assets.glb(DIR+f+'.glb',dry,mats);F[f].traverse(m=>{if(m.isMesh)for(const [k,n] of [['position',3],['normal',3],['uv',2]])plain(m.geometry,k,n)})}));
  for(const q of LIST){const h=stand(q,ground),g=F[q.p].clone(true);h.name=q.p;h.add(g);h.updateMatrixWorld(true);g.traverse(m=>{if(!m.isMesh)return;const G=new THREE.BufferGeometry();for(const k of ['position','normal','uv'])G.setAttribute(k,m.geometry.attributes[k]);G.setIndex(m.geometry.index);G.userData.mask=true;if(CLOSE.test(q.p))G.userData.key='true shape of '+q.p;G.setAttribute('color',bury(G,m.matrixWorld,ground,m.geometry.attributes.color));m.geometry=G});root.add(h)}
  let bank=null;if(sand){const m=bank=new THREE.Mesh(banks(root.children.find(h=>h.name==='hand').matrixWorld,ground),sand);m.name='banks';root.add(m)}

@@ -7,5 +7,4 @@ export class Mind extends Foe{
  constructor(F){super(F);this.words={over:['',''],dead:['The tide takes you','Press R']}}
  reset(){this.F.f={x:0,y:FAR,z:0,r:.3,face:0,state:'sleep',st:0,dead:false,hp:this.max}}
  step(dt){this.f.st+=dt}
- solid(){return false}targets(){return[]}shown(){return false}afire(){}
- bulk(){return{parts:[],alive:true}}}
+ solid(){return false}targets(){return[]}shown(){return false}afire(){}}
