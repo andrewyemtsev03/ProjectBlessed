@@ -1,0 +1,3 @@
+// HAIR IN THE SHADE KEEPS ITS OWN COLOUR. Under an open sky whatever the sun does not reach is lit blue, and grey hair takes it all: a silver ape looked like an ice bear. This takes the blue of the sky out of what the hair sends back, and leaves how bright it is. For `feel` of loadFoe:  {paint:plain(1)}   k: how much of the blue goes, 1: as far as it can be told from the normal alone
+import {dot,uniform,renderGroup,vec3} from 'three/tsl';import {frame} from './frame.js';let sky=null;
+export const plain=(k=1,warm=[1.03,1,.94])=>({N,al,ao,em})=>{sky??=uniform(frame.uSkyZ.value,'vec3').setGroup(renderGroup).onRenderUpdate(()=>frame.uSkyZ.value);em.addAssign(vec3(...warm).mul(dot(sky,vec3(.2126,.7152,.0722))).sub(sky).mul(al).mul(ao).mul(N.y.mul(.5).add(.5)).mul(k))};

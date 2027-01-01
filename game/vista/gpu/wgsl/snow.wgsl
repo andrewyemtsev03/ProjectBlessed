@@ -1,4 +1,4 @@
-//#use sprite
+//#use sprite puff-veil
 // The storm. Snow comes in layers: the mass of small flakes, big soft ones close to the lens, grains that race along the ground, low sheets of drift, and loose snow with a place it comes from:
 // edges the gusts blow bare (puffs and bits), loads that let go now and then, what boots kick up; and drops from an eave. All of it obeys the one wind.
 @bind var<storage,read> S:array<vec4f>;// four random numbers each
@@ -37,7 +37,8 @@ fn loose(i:u32,s:vec4f)->Bit{let a=A[i*2u];let b=A[i*2u+1u];let id=f32(i);let k=
  else{let f=Ft[u32(b.w)];let t=F.uTime-f.w-s.z*.05;if(t<0.||t>1.1){return r;}r.age=t/1.1;let g=gust(f.xz);let an=s.x*6.283;let sp=.35+.8*s.y;r.v=vec3f(cos(an)*sp*.6,.55+.8*s.w,sin(an)*sp*.6);r.p=f.xyz+r.v*t*(1.-.35*t)-vec3f(0.,1.9*t*t,0.)+W3((F.uWd.z*.4+F.uWd.w*g*.6)*t*t);if(r.p.y<f.y-.02){return r;}r.v.y-=3.8*t;r.str=.8;r.big=.55;}
  r.str*=cold(r.p,.35,.9);return r;}
 @vertex fn vPuff(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->O{let s=S[i];let cq=corner(v);var o=O(OFF,cq,vec3f(0.),1.,vec4f(0.));let b=loose(i,s);if(b.str<=0.){return o;}let r=(.08+.46*pow(b.age,.7)+.10*s.y)*b.big;let a=F.uVPn*vec4f(b.p,1.);if(a.w<.6){return o;}let k=s.w*6.283+b.age;let q=vec2f(cos(k)*cq.x-sin(k)*cq.y,sin(k)*cq.x+cos(k)*cq.y);o.p=F.uVPn*vec4f(b.p+(right()*q.x+upw()*q.y)*r,1.);o.z=a.w-r*.4;o.c=dull(b.p)*b.str*pow(1.-b.age,1.3)*smoothstep(0.,.2,b.age+step(1.5,A[i*2u+1u].x)*.1)*.10;o.q=s;return o;}
-@fragment fn fPuff(o:O)->@location(0) vec4f{let d=length(o.u);if(d>=1.){discard;}let n=noise(o.u*.11+o.q.xy).r;let c=o.c*pow(sat(1.-d),1.4)*smoothstep(.25,.85,n+.30*(1.-d));if(max(c.r,max(c.g,c.b))<=NIL){discard;}return vec4f(c*sat((behind(o.p)-o.z)*3.),0.);}
+@fragment fn fPuff(o:O)->@location(0) vec4f{return puffOf(o)*puffVeil(o.p);}
+fn puffOf(o:O)->vec4f{let d=length(o.u);if(d>=1.){discard;}let n=noise(o.u*.11+o.q.xy).r;let c=o.c*pow(sat(1.-d),1.4)*smoothstep(.25,.85,n+.30*(1.-d));if(max(c.r,max(c.g,c.b))<=NIL){discard;}return vec4f(c*sat((behind(o.p)-o.z)*3.),0.);}
 @vertex fn vBit(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->O{let s=S[i];let cq=corner(v);var o=O(OFF,cq,vec3f(0.),1.,vec4f(0.));let b=loose(i,s);if(b.str<=0.){return o;}let t=streak(b.p,b.p-b.v*.012,.0014+.0018*fract(s.w*71.),cq);o.p=t.p;o.z=t.p.w-.02;o.c=dull(b.p)*t.thin*b.str*(1.-b.age)*2.8;return o;}
 // drops from an eave, and the splash
 @vertex fn vDrip(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->O{let k=i%6u;let id=f32(i/6u);let e=A[i*2u].xyz;let D=A[i*2u+1u];let cq=corner(v);var o=O(OFF,cq,vec3f(0.),1.,vec4f(0.));let ti=F.uTime/D.x+D.y;let c=floor(ti);var t=fract(ti)*D.x;var a=e;let h=(hash22(vec2f(id,c))-.5)*.03;a.x+=h.x;a.z+=h.y;let fl=D.z;let H=max(a.y-fl,.01);let tf=sqrt(H/4.9);
