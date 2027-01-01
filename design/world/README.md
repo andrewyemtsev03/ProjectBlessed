@@ -16,12 +16,14 @@ The owner, 2 Jan 2027: "I want the open world to have 5 pinnacle bosses, each pi
 
 ### Five sections, one key each
 
+**Layout approved by the owner, 2 Jan 2027** ("I quite like it"). It is the basis now: nothing he has seen changes without cause.
+
 The owner, 2 Jan 2027: "I think we need 5 distinct sections for 5 keys. Yes there could be different areas inside the section." So there is nothing else: every piece of ground belongs to one of the five or to the home ring.
 
 | Section | Its landform | Areas inside it | Road, and the built boss on it | Where the key is | On foot |
 |---|---|---|---|---|---|
 | **The First Green**, south-west | The Hollow Sea: a round sea held inside the land, an island in it | jungle, Kettle Hills, Slow Water delta | Carved Road; the Tyrant | The Masters' Garden, on the island | 3151 m |
-| **The Hourless Sand**, south-east | The Red Step, a wall of red cliffs; behind it dunes, and a spit that curls into the sea | Caravan Plain, Red Clefts, dunes | Caravan Road; the Broken Wheels, the Sting-Tailed Beast | The Bowl, at the very tip of the spit | 5272 m |
+| **The Hourless Sand**, south-east | The Red Step, a wall of red cliffs; behind it dunes, and a spit that curls into the sea | Caravan Plain, Red Clefts, dunes | Caravan Road; the Broken Wheels, the Sting-Tailed Beast | The Bowl, at the very tip of the spit | 5278 m |
 | **The Long Gold**, east | A plateau with cliffs that runs out into the White Blade, a chalk headland with pillars in the sea | wheat, Silver Grass | Harvest Road; the Serpent | The Brink, at the tip of the Blade | 3573 m |
 | **The High White**, north | The White Crown: a ring of peaks full of ice, open only toward the town, where the Ice Tongue hangs out | larches, Lamp Slopes, ice | Valley Road; the Lamplighter | The Glacier's Mouth, at the back of the ring under the highest peak | 2587 m |
 | **Rainward**, west | A drowned estuary: three city islands on causeways, and a breakwater far out into the storm | city, Rain Moor | City Road; Bellwraith, Our Lady, the Last Door | The Long Mole, at the end of the breakwater | 3827 m |
@@ -169,7 +171,8 @@ The check enforces all of these.
 
 **Ground**
 - Two lands that touch differ by one step of `climate` at most; snow stays 600 m from canyon and sand.
-- Every river runs downhill and arrives. Roads and tracks stay dry and are not too steep (`grades`).
+- Every river runs downhill and arrives, and its water never lies above its bed or the ground beside it. Roads and tracks stay dry and are not too steep (`grades`).
+- A gate that says `must` cannot be walked round: without it nobody reaches the key. The Red Court is one: two canyon walls run together on it, and the Red Step is closed from sea to sea.
 - A way goes through a crest, a cliff, a dune or the Blackthorn only where a named gate stands.
 - Places do not overlap, stand in water or in the wrong land.
 
@@ -201,17 +204,13 @@ Metres. `[0, 0]` is the middle of the town, `+x` east, `+z` south (north is `-z`
 
 The address of the page can hold a view: `#zone=shore`, `#to=sundial`, `#tab=lands&tint=region`, `#show=sights,life`, `#view=x0,z0,x1,z1&clean=names`.
 
-## Open decisions for the owner
+## Still the owner's to decide
 
-1. **Which set of pinnacles: A, B or C, or a mix by region?** Parked by the owner. Nothing on the map depends on it.
-2. **How can a pinnacle be fought again?** A: when he asks for it at its lock (our advice). B: it is back in every life, without a key.
-3. **The ultimate challenge:** is the Sixth Gate right, and is it himself who waits behind it?
-4. **The unlocks:** which kinds from the menu does he want, and is anything in the table wrong? May a relic or unique be missing from the world until its dungeon is finished?
-5. **May a hero go through the Sixth Gate in his first minute**, once five keys are held? Our advice: yes.
-6. **A faster way to travel?** He decides later. Nothing drawn depends on it.
-7. **Does the Lamp Stone open only from the beach?** A: yes (drawn, our advice). B: also from below.
-8. **Do short cuts he opens himself stay open after a death?** A: no, only those a dungeon unlocks (drawn). B: all of them.
-9. **Does walking off the chalk cliffs kill?** A: yes, with an edge that crumbles and shows itself. B: no.
-10. **Does every land keep its own hour and weather?** A: yes, the sky changes at the gates (assumed). B: one sun for the whole world, and the built places are lit again.
-11. **May the camera rise at lookouts?** The signs are true over the ground, but the game looks down at the hero. If it never rises, the signs have to work another way: light, sound, ash in the wind.
-12. **The names:** the town has none, and all others are proposals.
+1. **The walk to the spit:** 5.3 km from the town, the longest by far. A: as drawn. B: a shorter road through the dunes.
+2. **The Caravan Plain:** red as drawn, or gold as it was before.
+3. **The pinnacles:** parked by him. Three sets are ready (A, B, C, or a mix); nothing on the map depends on the choice. With them wait two smaller questions: how a beaten one can be fought again, and whether a hero may go through the Sixth Gate in his first minute once five keys are held.
+4. **The Lamp Stone:** does it open only from the beach (drawn, our advice), or also from below?
+5. **The unlock kinds:** which of the five on the menu does he want, and is anything in the dungeon table wrong?
+6. **Faster travel:** he decides later. Nothing drawn depends on it.
+
+Older questions, not urgent: whether short cuts he opens himself outlast a death; whether the chalk cliffs kill; whether every section keeps its own hour and weather (the map assumes it); whether the camera may rise at lookouts; whether the Sixth Gate and the one behind it are right; all names, the town's first.
