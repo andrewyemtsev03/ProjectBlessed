@@ -15,4 +15,4 @@ python look.py twinblade.glb out.jpg                         a render
 node hand.mjs outfolder                                      in his hands, in the place of the Harvester's scythe (see its first lines)
 ```
 
-A second twin blade of the same build: a new `half.glb`, then the same steps. The traced points in `trace.py`, the groove in which the halves meet (`GROOVE`) and the seam's colour test in `finish.mjs` belong to this picture.
+The Grace one is in `grace/`. The traced points in `trace.py`, the groove in which the halves meet (`GROOVE`) and the seam's colour test in `finish.mjs` belong to this picture.
