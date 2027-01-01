@@ -9,3 +9,6 @@
 | His bones, weights and moves, and the rope | the studio's own | made in code for this project (`tools/vista/world-foes/hauler/`) |
 | Rope man | the studio's own | the same body as the Hauler, leaner, longer arms; bare shoulders, crossed ropes, belt of stone hooks, coils and the line in the mask made in code (`tools/vista/world-foes/ropeman/`) |
 | Sling, stone, line and hook (`ropeline`) | the studio's own | made in code for this project (`tools/vista/world-foes/ropeman/line.py`) |
+| Quarry King, the body and its ground colours | the studio's own | sculpted with Tripo in the studio's account (one generation) from pictures painted with ChatGPT (`tools/vista/world-foes/king/ref/`) after the approved sheet `design/approved/first-green-roster-animals.png`; then fitted, lips cut, unwrapped, baked and repainted in the studio |
+| His bones, weights, moves, mouth and teeth, the rope (`kingrope`) and the block (`kingblock`) | the studio's own | made in code for this project (`tools/vista/world-foes/king/`) |
+| The slab he tears out (`kingslab`) | the studio's own | `paving_slab_a` of the green kit, larger, with an underside (`tools/vista/world-foes/king/slab.mjs`) |

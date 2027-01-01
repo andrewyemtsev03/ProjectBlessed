@@ -1,0 +1,21 @@
+// What the Quarry King writes on the floor: the pale line his block ploughs, which fades in about twenty seconds, the spots where the block came down, and the holes his slabs leave, which stay for the fight (wgsl/king-ground.wgsl). A pass of its own in the place's lays, over the lit ground and under everything that flies.
+//   const k=await new KingGround(world).load()     k.line(x,z,0..1)  the block is here and ploughs     k.lifts()  it does not     k.dent(x,z)     k.hole({x,z,face})     k.step(dt,holes)  every moment; `holes` are the ones there are     k.clear()
+// The line is kept as a map seen from above, drawn by plain script: 40 m round where it began, 4 cm a dot. Red: crushed stone in its track; green: the grit pushed up along both sides
+const N=1024,SIZE=40,HALF=.44,HOLES=8,DENTS=4,FADE=20,cl=x=>x<0?0:x>1?1:x,ss=x=>{x=cl(x);return x*x*(3-2*x)};
+export class KingGround{
+ constructor(w){this.w=w;const g=this.g=w.g,U=GPUTextureUsage;this.t=g.tex('the block\'s way',N,N,'rg8unorm',{usage:U.TEXTURE_BINDING|U.COPY_DST});this.m=new Uint8Array(N*N*2);this.at=null;this.last=null;this.age=0;this.any=false;this.holes=[];this.dents=[];this.f=new Float32Array(4+(HOLES+DENTS)*8);this.b=g.buf('the King\'s floor',this.f,GPUBufferUsage.UNIFORM);this.dirty=null;this.furrow=Array.from({length:64},(_,i)=>.55+.45*Math.abs(Math.sin(i*12.9898)*43758.5453%1))}
+ async load(){const g=this.g,w=this.w;await g.load(['carve','king-ground']);this.p=g.draw('the King\'s floor',['king-ground'],{targets:['rgba16float'],blend:'over'});w.lays.push(p=>{const W=w.fight;if(!this.any||!W?.go||!this.at)return;this.p.use(p,{K:this.b,T:this.t,R:W.R,tGo:W.go,tD:w.pipe.gD,g0:w.pipe.g0,g1:w.pipe.g1});p.draw(3)});return this}
+ clear(){this.m.fill(0);this.dirty=[0,0,N-1,N-1];this.last=null;this.at=null;this.any=false;this.holes=[];this.dents=[];this.lines=0}
+ middle(x,z){if(this.at&&Math.hypot(x-this.at[0],z-this.at[1])<SIZE/2-1.5)return;/* out of the map: a new one, and the old line is given up */this.at=[x,z];this.m.fill(0);this.dirty=[0,0,N-1,N-1];this.last=null}
+ lifts(){this.last=null}
+ line(x,z,k){this.middle(x,z);const L=this.last;if(!L){this.last=[x,z];return}let dx=x-L[0],dz=z-L[1];const l=Math.hypot(dx,dz);if(l<.05)return;dx/=l;dz/=l;this.any=true;this.lines=FADE;const s=N/SIZE,ox=this.at[0]-SIZE/2,oz=this.at[1]-SIZE/2,r=.85,x0=Math.max(0,Math.floor((Math.min(x,L[0])-r-ox)*s)),x1=Math.min(N-1,Math.ceil((Math.max(x,L[0])+r-ox)*s)),z0=Math.max(0,Math.floor((Math.min(z,L[1])-r-oz)*s)),z1=Math.min(N-1,Math.ceil((Math.max(z,L[1])+r-oz)*s));
+  for(let j=z0;j<=z1;j++)for(let i=x0;i<=x1;i++){const px=(i+.5)/s+ox-L[0],pz=(j+.5)/s+oz-L[1],t=px*dx+pz*dz,u=px*dz-pz*dx,e=t<0?-t:t>l?t-l:0;if(e>.30)continue;const a=Math.abs(u),q=1-e/.30,bed=ss((HALF-a)/.07)*this.furrow[Math.floor((u+HALF)/.062)&63]*k*q,rim=Math.exp(-(((a-HALF-.07)/.085)**2))*k*q,o=(j*N+i)*2;if(bed*255>this.m[o])this.m[o]=bed*255;if(rim*255>this.m[o+1])this.m[o+1]=rim*255}
+  this.mark(x0,z0,x1,z1);this.last=[x,z]}
+ mark(a,b,c,d){const D=this.dirty;this.dirty=D?[Math.min(a,D[0]),Math.min(b,D[1]),Math.max(c,D[2]),Math.max(d,D[3])]:[a,b,c,d]}
+ dent(x,z){this.middle(x,z);this.dents.push({x,z,t:0,a:Math.random()*6.28});if(this.dents.length>DENTS)this.dents.shift();this.any=true}
+ hole(h){this.middle(h.x,h.z);this.any=true}
+ step(dt,holes=[]){if(holes.length&&!this.at)this.middle(holes[0].x,holes[0].z);if(!this.at)return;this.any=holes.length>0||this.dents.length>0||this.lines>0;if(!this.any)return;
+  if(this.lines>0){this.lines-=dt;this.age+=dt;const every=FADE/85;if(this.age>every){this.age-=every;const m=this.m;for(let i=0;i<m.length;i++)if(m[i])m[i]=m[i]>3?m[i]-3:0;this.mark(0,0,N-1,N-1)}}
+  for(const d of this.dents)d.t+=dt;this.dents=this.dents.filter(d=>d.t<FADE);const f=this.f,q=this.g.d.queue;f.fill(0);f.set([this.at[0]-SIZE/2,this.at[1]-SIZE/2,1/SIZE,holes.length]);holes.slice(-HOLES).forEach((h,i)=>f.set([h.x,h.z,h.face,1.02,.82,1,(Math.abs(h.x*3.7+h.z*5.3)%7),0],4+i*8));this.dents.forEach((d,i)=>f.set([d.x,d.z,d.a,.95,0,1-ss((d.t-FADE*.6)/(FADE*.4)),d.a,0],4+(HOLES+i)*8));q.writeBuffer(this.b,0,f);
+  const D=this.dirty;if(D){this.dirty=null;const [a,b,c,d]=D;q.writeTexture({texture:this.t,origin:[a,b]},this.m,{offset:(b*N+a)*2,bytesPerRow:N*2,rowsPerImage:N},[c-a+1,d-b+1])}}
+}
