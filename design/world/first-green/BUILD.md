@@ -2,67 +2,58 @@
 
 What stands where between the town's Shore Gate and the two mouths under the Hollow Sea, and then the rest of the section. It follows `../world.json`. All names are proposals.
 
-## First: who lives here? Three rosters for the owner to pick from
+## Who lives here: three grounds
 
-The mainland has no dinosaurs: no living ones, no tracks, no carvings. They belong to the island, so that arriving there is a surprise. Here is who could live in the green instead. Every body is new and realistic. Each has to be told apart from above by its outline alone.
+The owner took all three rosters. So the mainland has three parts, and he feels under his feet when he goes from one to the next. Cards for every creature: `creatures.md`. No dinosaurs anywhere: they belong to the island.
 
-### A. The old animals (our advice)
+| | The jungle | The works | The wet ground |
+|---|---|---|---|
+| **Who** | the old animals | the Watch: masked watchers under a vow. Nobody walks toward the island | what grew in the shells |
+| **Where** | the Carved Road down to its court, the Fern Steps, the north path to the falls, the plain of the Lone Fig | the Watchers' Walk, the Carved Road behind the fallen guardian, camp, quarry, terraces, the mouth of the Deep, the rafts in the cove | the sand of the Strand, the Drowned Steps and the mouth of the Breath, the Kettle Hills, the delta |
+| **Under his feet** | moss, earth rooted up in furrows, flattened ferns | swept stone, pale chips, straight edges, ropes laid in lines; no leaf lies where it fell | sand, mud, a hand of water, empty shells that get larger |
+| **In his ears** | the jungle is loud | it goes quiet: rope creaking, one chisel far off | water, and a dry clicking that stops when he stops |
+| **Packs** | Tusk hogs, Bough apes, River otters | Haulers, Rope men, Shell divers | Palm thieves, Ford crabs, Glass wings |
+| **Alone** | the Moss Sloth, the Sun Cat | the Mason, the Night Hunter | the Green Mantis, the Plated One |
+| **Great fight** | **the Quarry King** | **the Foreman** | **the Hermit** |
 
-Big warm-blooded beasts that have taken over what the carvers left. Nothing here hides from him.
+Two guests: the Barn hogs belong to the town's fields, the Drowned watchmen to the rain city; they stand only at the two edges of the section.
 
-| | From above | How it fights |
+**Why this split.** The land gives it. The high inland side is jungle; the carvers' places lie together in the south-east round the stair, with one arm out to the sea; everything that is wet lies low. Two changes to the first idea: the **sand of the Strand** belongs to the shells but the **road above it** to the animals, so that the first piece has two grounds from the start; and **each dungeon mouth has its own keeper**, the Watch at the Deep, the shells at the Breath.
+
+### The three great fights
+
+| | Where | Why there |
 |---|---|---|
-| Pack: **Tusk hogs** | dark wedges with a pale stripe of bristles | they charge in straight lines: step aside and they hit each other |
-| Pack: **Bough apes** | rust-red, arms wider than the body is long | they drop from the trees and strike with both fists, while one sits back and throws stones |
-| Water pack: **River otters** | long brown streaks, cream throat, a V of water before each | they shoot out of the water, bite, roll, and are gone; on dry ground they are slow |
-| Lone: **The Moss Sloth** | a green boulder that stands up and is 4.5 m high | wide slow cuts with long claws; it turns slowly and is soft behind |
-| Lone: **The Sun Cat** | gold with broken rings; mostly only its shadow in the grass | it circles at the rim of the picture, then one long leap. Whoever strikes as it lands has it |
-| Boss: **The Quarry King** | a huge silver ape, white with stone dust, arms 5 m across | he swings a mason's block on its hauling rope, tears slabs out of the floor and throws them. Let the block stick in the ground, then go in |
+| **The Quarry King holds the road** | the court on the Carved Road, `[-345, 1430]` | He is the plainest of the three: one body, open floor, one thing to watch, the block. He took the road from the Watch: behind him begins their ground, and they have not got it back. He can be passed along the beach |
+| **The Foreman, a fight of his own** | the Carvers' Yard, `[-308, 1856]` | The sledge needs 38 m of level floor and rock to run into. Nobody has to go there. It is the hardest the section has above ground |
+| **The Hermit, keeper of a dungeon** | the landing of the Drowned Steps, `[-1596, 1310]` | It needs a tide, slabs and sand side by side. It sits on the mouth of the Black Breath, so the hard way to the island is hard from its first step. The head it wears is the one that is missing at the Green Gate |
 
-**For it:** bright, fast, five clear outlines, nothing anyone has to feel bad about; the King carries the carvers' story in his hand. **Against it:** five new bodies. One is the boar that the town ring needs anyway.
+The Drowned Carver stays the end of the Carvers' Deep.
 
-### B. The people who stayed
+### Where two grounds meet
 
-The last of the carvers. They watch the island, let nobody near it, and are still hauling stone.
+Four borders, each a thing he can see. At three of them two kinds are at war. They wake only when he comes near, their blows on each other do half, and never more than three blows reach him at once (`creatures.md`).
 
-| | From above | How it fights |
-|---|---|---|
-| Pack: **Haulers** | bare dusty shoulders, a rope between each two | two run past him with the rope taut; cut it and both fall |
-| Pack: **Rope men** | wide hats of leaves, a turning sling | they throw hooks from afar and pull him off his feet, and are weak close by |
-| Water pack: **Shell divers** | dark heads in the surf, white shields of shell | they rise behind their shields, strike over them and dive |
-| Lone: **The Mason** | a very broad man with a stone maul | three heavy blows, each a step forward; the third breaks the floor |
-| Lone: **The Night Hunter** | a cloak of ferns, seen only when it moves | a spear from the ferns, then a change of place |
-| Boss: **The Foreman** | a giant on a stone sledge drawn by eight men | first stop the sledge, then fight him on foot, chained to it |
+- **The Turn and the Watchers' Walk**, `[-411, 1111]`, the jungle and the works. He sees: the two posts of the Walk; behind them not one leaf lies on the slabs. What happens: nobody fights. Hogs follow him to the posts and stop.
+- **The Strand**, `[-532, 1226]`, the jungle and the wet ground. He sees: where the grass ends: furrows above it, rings of little sand balls below it. What happens: hogs come down for crabs. When he wakes both, two hogs turn on the thieves: they throw them on their backs, and the thieves hold them by the legs.
+- **The Carved Road**, `[-406, 1488]`, the jungle and the works. He sees: the fallen guardian across the road: stones thrown by apes lie on its north side, and its south side is swept. What happens: three apes throw stones over it at five of the Watch, who answer with slings. It goes on until he comes within 12 m; then the nearer side turns on him first, the other goes on fighting.
+- **Raftmakers' Cove**, `[-1418, 980]`, the works and the wet ground. He sees: the broken hull: west of it crab holes, east of it ropes coiled and laid in a row. What happens: the divers keep the ford crabs off the rafts. If he draws the crabs over the line, one diver turns to them.
 
-**For it:** two or three bodies for everything, they use weapons and the stones, the most story. **Against it:** he kills villagers who defend their home. That can feel wrong in the brightest place of the game.
+### The Watch: what is shown and what not
 
-### C. What grew in the shells
-
-Long ago small things became large here, and moved into the empty stone.
-
-| | From above | How it fights |
-|---|---|---|
-| Pack: **Palm thieves** | land crabs a metre wide, blue-black and orange, a round shield with ten legs | they come sideways in a half-circle and pinch; a blow from below turns them on their backs |
-| Pack: **Glass wings** | dragonflies with 1.5 m wings, and their shadows | they stand in the air, then dart in a dead straight line |
-| Water pack: **Ford crabs** | pale, flat, the colour of sand | they lie buried in the shallows and close round his feet; the sand trembles first |
-| Lone: **The Green Mantis** | a fern that is a little too regular | it stands still until he is near; two lightning cuts, then a long pause |
-| Lone: **The Plated One** | a flat millipede 6 m long, rust-brown plates | it runs a ring round him and draws it tighter; he has to jump the ring where it is thinnest |
-| Boss: **The Hermit** | a crab that wears the fallen head of a guardian, a stone face moving across the court | nothing hurts the face; he has to make it strike its claws into the floor, then the soft back comes out |
-
-**For it:** the strongest outlines from above, and a boss nobody forgets. **Against it:** giant crabs and insects are near to what he has ruled out (scorpions, frogs), and they are hard to make warm and alive.
-
-**They can be mixed.** The sheet below names places, not animals: `pack_1`, `pack_2`, `pack_water`, `lone_1`, `lone_2`, `boss`. Another choice changes one line in `stretches.json` and nothing on the map. A good mix would be A with the Hermit in the court.
+They are masked, grown, all alike, and they strike first at whoever walks toward the water. They never speak, plead or flee. What he sees of them is work: ropes, stone, swept floors. No village, no beds, no food, no families, nothing that could be a home. The camp is a workplace they have left; they do not cross its ring of flat stones, and that is why it is a refuge. The rafts in the cove are not theirs: others wanted to reach the island, and the Watch broke them.
 
 ![The stretches](stretches.jpg)
 
 | File | |
 |---|---|
 | `stretches.json` | every spot below as data: outlines, 250 groups of plants, landmarks, packs, chests, far sights, heights |
-| `assets.md` | what exists, with its path, and the 39 things to make |
-| `world-changes.json` | 50 notes for `world.json`: what must change there because only the island has dinosaurs |
+| `assets.md` | what exists, with its path, and the 56 things to make |
+| `creatures.md` | a card for each of the 20 kinds, and the order of making |
+| `world-changes.json` | 58 notes for `world.json`: what must change there |
 | `check.mjs` | `node design/world/first-green/check.mjs`: proves the data against the plan and against the camera. After moving a spot: `--write`, then `picture.mjs` |
 
-**How to read it.** Positions are `[x, z]` of the plan. "Metre 1222" is counted along the Carved Road from the Shore Gate. Right and left are his, walking away from the town. Minutes are running (4.6 m/s), without a fight.
+**How to read it.** Positions are `[x, z]` of the plan. "Metre 1182" is counted along the Carved Road from the Shore Gate, 100 m from the middle of the town. Right and left are his, walking away from the town. Minutes are running (4.6 m/s), without a fight.
 
 ## The camera decides
 
@@ -80,12 +71,12 @@ The game is isometric: the eye hangs 13 m above and behind him, looks down 50 de
 - **The carvers were people.** Their reliefs show ferns, waves, shells, knot bands and small figures hauling stone. Their guardians are human and all look toward the sea. So he always comes up behind them and sees backs and shoulders. The only faces he ever sees are those of the fallen ones, looking up at him.
 - Bright, clean, few things. If a place looks full, take something out. People place every tree, rock and group of plants; the computer only strews grass, litter and pebbles.
 - **Plants come in groups** (`groups` in the data): *canopy* = two old trees with ferns at their feet, *fernbank* = tree ferns over ferns, *hedge* = a dense screen, *cycads* = three cycads, sago, two rocks, *wet* = horsetail, *lowfern* = nothing above 1.1 m. Between groups the ground stays open. No palms, no flowers.
-- Packs are easy and fast, 24 m or more apart. Great beasts are the danger and have 12 m of clear ground. No animal comes within 60 m of a refuge.
+- Packs are easy and fast, 24 m or more apart. Lone beasts are the danger and have 12 m of clear ground. Nobody comes within 60 m of a refuge.
 
 ## When he sees the sea
 
-1. **Nowhere on the road.** He hears it from metre 1100 on. The island is not shown, only the sign over it from the town tower.
-2. **The Watchers' Terrace, first time.** At metre 1222 a stone walk leaves the road and runs out level over the falling land, 171 m, on ever taller piers, to a half-moon 24 m above the surf. In the normal view the upper half of the picture is surf and turquoise water. If he stands still at the rim, the eye sinks to the lookout view: the near shore of the island and the lower half of its jungle at the upper edge, 380 m away, and winged shadows crossing the water below it. No sky. What makes them cannot be told from here.
+1. **Nowhere on the road.** He hears it from metre 1060 on. The island is not shown, only the sign over it, from the bridge of the town.
+2. **The Watchers' Terrace, first time.** At metre 1182 a stone walk leaves the road and runs out level over the falling land, 171 m, on ever taller piers, to a half-moon 24 m above the surf. In the normal view the upper half of the picture is surf and turquoise water. If he stands still at the rim, the eye sinks to the lookout view: the near shore of the island and the lower half of its jungle at the upper edge, 380 m away, and winged shadows crossing the water below it. No sky. What makes them cannot be told from here.
 3. **The Strand:** the surf itself, at his feet.
 4. **The lip of the White Falls:** foam forty metres straight down.
 5. **The Raftmakers' Cove** and **the Drowned Steps:** water at his feet.
@@ -94,44 +85,46 @@ The game is isometric: the eye hangs 13 m above and behind him, looks down 50 de
 ## The way, stretch by stretch
 
 ### 1. The Nine Arches
-The Carved Road, metres 0 to 555. 555 m, 2 min. Danger 1. In the home ring; only what the way needs. Its fields belong to the town.
-- **Picture:** A pale stone ribbon across the picture with clear water sliding out from under it, and the shadow of nine arches on the water.
+The Carved Road, metres 0 to 515. 515 m, 1.9 min. Danger 1. In the home ring; only what the way needs. It begins at the Shore Gate, at the end of the town's Shore Arm (`../town.json`).
+- **Picture:** A pale stone ribbon low over clear green water, the shadow of nine arches on it, and steep grass going up on both sides.
 - **On the screen:** the road runs straight up the screen.
 - **Landmarks, and how each reads from above:**
-  - **Nine Arches** `[-226, 318]`, 96 x 7 x 6 m: the light deck between two low walls, the water on both sides, and on it the shadow of the arches: that is how he knows it is high.
+  - **Nine Arches** `[-226, 318]`, 96 x 7 x 6 m: the light deck between two low walls, clear water sliding out from under it, and on the water the shadow of the arches, close by: after the gorge under the town this is a bridge one could jump from.
   - **The first waystone** `[-371, 477]`, 1 x 2.4 x 0.6 m: a small upright thing with a shadow twice its length lying over the road.
-- **Ground:** short grass, open sky. The wall of trees begins at metre 486.
-- **Shape:** the deck lies 4 m over the river. Behind the bridge the road climbs 42 m in 150 (metres 400 to 550): two ramps with a landing at `[-340, 443]`.
-- **Lives there:** 3 Barn hogs at `[-286, 352]`, on open grass.
-- **Chest:** `[-262, 322]`, under the last arch on the far bank; from the deck only its shadow shows.
+- **Where the town ends:** towers, paving and the round place before them (to metre 30) belong to the town. Its floor already has roots and ferns in the joints; the road goes on from there as trodden earth with single slabs. The town's view turns by 3 degrees to ours and comes in from 22 to 17 m, over the first 30 m.
+- **Ground:** short grass, open sky, and a deep green valley: the river comes out of the gorge and lies 40 m below the gate. The wall of trees begins at metre 446 on the far side, above him.
+- **Shape:** the road goes down 27 m between metres 140 and 244 and up 52 m between 340 and 500. Drawn straight, as in the plan, that is up to 45 in 100, far too steep for a road. Lay it in bends up to 25 m to either side of the line: two on the way down, three on the way up, each level at its turn. The four groups of trees from metre 446 on stand for a straight road: set them again beside the last bend. A steep stair cuts straight through the bends for whoever is in a hurry. The bridge stands on the floor of the valley, its deck at 15 m, 6 m over the water, from metre 244 to 340. It is low on purpose: the town was the bridge over the abyss, this is the one beside the water.
+- **First turn on the far side:** a level meadow 20 m across, cut into the slope at 24 m, for the first fight.
+- **Lives there:** 3 Barn hogs at `[-286, 352]`, on that meadow.
+- **Chest:** `[-261, 344]`, at the foot of the last arch, on the upstream side of the far bank; from the deck only its shadow shows.
 
 ### 2. The Fern Cut
-The Carved Road, metres 555 to 905. 350 m, 1.3 min. Danger 1. 
+The Carved Road, metres 515 to 865. 350 m, 1.3 min. Danger 1. 
 - **Picture:** Worn slabs striped with the shadows of fern fronds, a low carved wall, and a clear brook beside it with four stepping stones.
 - **On the screen:** the road runs up and to the left; the brook lies on its right, up the screen, where nothing covers it.
 - **Landmarks, and how each reads from above:**
   - **The brook and its four stepping stones** `[-411, 619]`, 5 x 1 x 190 m: a bright moving band along the road, pebbles seen through it; the stones are four pale squares across it.
   - **The fallen giant** `[-408, 682]`, 13.5 x 3 x 2.9 m: a mossy trunk as long as the picture is high, a bridge for ferns, its root plate like a hand.
   - **The fork stone** `[-385, 729]`, 1 x 2.4 x 0.6 m: it stands exactly where a paler path leaves the slabs.
-- **Ground:** slabs begin one by one at metre 600. On the right a brook, 4 m wide and knee-deep, runs along the road from metre 590 to 785, with a low carved wall between. Ferns on the left never higher than a knee at the edge, tree ferns 10 m off.
+- **Ground:** slabs begin one by one at metre 560. On the right a brook, 4 m wide and knee-deep, runs along the road from metre 550 to 745, with a low carved wall between. Ferns on the left never higher than a knee at the edge, tree ferns 10 m off.
 - **Shape:** the brook is cut by hand and ends in a pool under the fork. Right bank 1.5 m high behind it.
 - **Lives there:** nobody. Green beetles on the wall, birds that stay until he is beside them.
 - **Chest:** `[-409, 696]`, behind the fallen giant; one goes in round its roots, and the trunk covers him while he opens it.
 
 ### 3. The Green Gate
-The Carved Road, metres 905 to 1090. 185 m, 0.7 min. Danger 2. Danger 2 begins here.
+The Carved Road, metres 865 to 1050. 185 m, 0.7 min. Danger 2. Danger 2 begins here.
 - **Picture:** A round bright clearing after all the shade, and two long shadows of seated giants lying across the road.
 - **On the screen:** the road runs up and to the left.
 - **Landmarks, and how each reads from above:**
   - **The western guardian** `[-345, 909]`, 4.5 x 9 x 5 m: broad stone shoulders and the back of a bowed head below him at eye height, moss on both; its shadow reaches over the road.
-  - **The eastern guardian, its head gone** `[-326, 901]`, 4.5 x 7 x 5 m: the same shoulders and between them a flat broken neck with a fern growing in it.
+  - **The eastern guardian, its head gone** `[-326, 901]`, 4.5 x 7 x 5 m: the same shoulders and between them a flat broken neck with a fern growing in it. He meets the head again at the Drowned Steps, on the Hermit.
   - **The fern stone** `[-324, 920]`, 1 x 2.4 x 0.6 m: where a second path leaves the round.
 - **Ground:** a round 44 m across, moss turf, worn slabs in the middle, cycads at the rim. After 300 m of shade it is bright.
 - **Lives there:** nobody. The calm before the Walk is on purpose.
 - **Chest:** `[-323, 891]`, behind the headless guardian, between its seat and the ferns.
 
 ### 4. The Turn and the Watchers' Walk
-The Carved Road, metres 1090 to 1300. 210 m, 0.8 min. Danger 2. The Walk adds 171 m each way. It is the moment the section is built for.
+The Carved Road, metres 1050 to 1260. 210 m, 0.8 min. Danger 2. The Walk adds 171 m each way. It is the moment the section is built for.
 - **Picture:** A half-moon of carved stone over nothing: below its edge the crowns of trees, then white surf, then clear turquoise water with reefs in it.
 - **On the screen:** the road runs straight up; the Watchers' Walk leaves it up and to the right, over the falling land.
 - **Landmarks, and how each reads from above:**
@@ -139,12 +132,12 @@ The Carved Road, metres 1090 to 1300. 210 m, 0.8 min. Danger 2. The Walk adds 17
   - **The Watchers' Walk** `[-500, 1143]`, 150 x 24 x 8 m: a straight pale deck with tree crowns below it on both sides, smaller with every step: he sees the height grow.
   - **The Watchers' Terrace** `[-575, 1150]`, 24 x 24 x 14 m: a half-moon of rings, wave, shell, knot, and its straight side is the walk he came by.
   - **Two guardians at the rim** `[-578, 1164]`, 4.5 x 9 x 5 m: heads and shoulders left and right of him, looking where he looks; their shadows point inland.
-- **Ground:** the road falls 30 m between metres 1100 and 1300 through tree ferns. On the Walk bare stone, moss in the joints, no plant.
-- **Shape:** a level place at metre 1222 where the Walk begins. Deck 6 m wide at 24 m, parapets a hand over the knee, so that he cannot fall but sees down. The Walk leads west: where it is high it hides who is under it or up to 28 m south of it, so nothing stands there.
-- **Lives there:** nobody.
+- **Ground:** the road falls 30 m between metres 1060 and 1260 through tree ferns. On the Walk bare stone, moss in the joints, no plant.
+- **Shape:** a level place at metre 1182 where the Walk begins. Deck 6 m wide at 24 m, parapets a hand over the knee, so that he cannot fall but sees down. The Walk leads west: where it is high it hides who is under it or up to 28 m south of it, so nothing stands there.
+- **Lives there:** at the middle of the Walk, `[-497, 1142]`, 2 Haulers stand like posts, one on each side, and let him pass. He may look at the sea as long as he likes. On his way back their rope lies across the deck. They come with piece 3; until then the Walk is empty.
 
 ### 5. The Strand
-The Carved Road, metres 1300 to 1550. 250 m, 0.9 min. Danger 2. Its south end is harder than the rest. He comes down by the Sunk Stair, or off the road wherever he likes.
+The Carved Road, metres 1260 to 1510. 250 m, 0.9 min. Danger 2. Its south end is harder than the rest. He comes down by the Sunk Stair, or off the road wherever he likes.
 - **Picture:** Clean pale sand with the surf drawing its line across the picture, and in the shallows a stone face as large as a boat, looking up at him through the water.
 - **On the screen:** the road runs up and to the left, the beach lies to its right, and the surf comes in from the upper right corner.
 - **Landmarks, and how each reads from above:**
@@ -153,11 +146,11 @@ The Carved Road, metres 1300 to 1550. 250 m, 0.9 min. Danger 2. Its south end is
   - **The Three Teeth** `[-574, 1292]`, 9 x 2.8 x 5 m: three dark rocks with white rings of foam, the only dark thing on the beach.
 - **Ground:** the road on its shelf, low ferns, a grass slope, then sand 25 to 30 m wide and nearly flat. On the sand nothing grows.
 - **Shape:** the sand at most 8 in 100. Before the south end shallows 7 m wide and .4 m deep, then a trough 1.15 m deep: the plan's sea floor drops to 1 m at once. The Drowned Watcher lies in 30 cm.
-- **Lives there:** 6 Tusk hogs at `[-556, 1216]`, rooting along the tide line: the first real pack, on open sand. 3 River otters at `[-570, 1338]`, south of the rocks; he can leave them alone. 3 Bough apes on the road at `[-448, 1351]`.
+- **Lives there:** *above the sand, the jungle:* 6 Tusk hogs on the grass slope, `[-502, 1238]`, and 4 on the road, `[-448, 1351]`. *On the sand, the wet ground:* 7 Palm thieves along the tide line, `[-560, 1222]`, and 3 Ford crabs buried south of the rocks, `[-570, 1338]`. The hogs alone make the piece playable; the crabs follow.
 - **Chest:** `[-565, 1297]`, between the Three Teeth, in their shade.
 
 ### 6. The Carved Road
-The Carved Road, metres 1550 to 1775. 225 m, 0.8 min. Danger 3. **The boss of the road stands here.**
+The Carved Road, metres 1510 to 1735. 225 m, 0.8 min. Danger 3. **The boss of the road stands here.**
 - **Picture:** A round stone floor with a knot band for its rim, and the roots of one enormous fig running into it like rivers on a map.
 - **On the screen:** the road comes in from the right, rounds the court, and leaves straight up.
 - **Landmarks, and how each reads from above:**
@@ -169,21 +162,22 @@ The Carved Road, metres 1550 to 1775. 225 m, 0.8 min. Danger 3. **The boss of th
   - **Guardian, looking out to sea** `[-447, 1517]`, 4.5 x 9 x 5 m: back and shoulders; where it looks the light is brighter.
 - **Ground:** the whole road is paved, 7 m wide, moss in the joints, the low wall on its outer side. Shade with holes in it. The Fern Steps come into the court from the left.
 - **Shape:** the court level, 32 m across, at 25 m. West of it the ground falls; the fig holds that edge.
-- **Lives there:** the Quarry King at `[-345, 1430]`. He sits on a block in the middle and watches; he gets up at 9 m. 5 Bough apes at `[-425, 1506]`, beyond the fallen guardian; they do not help him.
+- **Lives there:** the Quarry King at `[-345, 1430]`. He sits on his block in the middle and watches; he gets up at 9 m. Behind him 3 Bough apes, `[-382, 1471]`, throw stones over the fallen guardian at the Watch beyond it: 3 Rope men, `[-428, 1509]`, and 2 Haulers beside them.
+- **Here the ground changes:** north of the fallen guardian roots, dung and thrown stones; south of it the slabs are swept.
 - **Round him:** along the beach from the south end of the Strand, and up to the camp. He holds the road, not the country.
 - **Chest:** `[-393, 1421]`, between two roots of the Splitting Fig, on the far side from the court.
 
 ### 7. The Carvers' Camp and the Dry Stair
-The Carved Road, metres 1775 to 1935. 160 m, 0.6 min. Danger 3. **Refuge.**
-- **Picture:** Three roofs of dry leaves round a hearth, a giant on a wooden sledge with its ropes still tight, and a black stair going down into pale rock.
+The Carved Road, metres 1735 to 1895. 160 m, 0.6 min. Danger 3. **Refuge.**
+- **Picture:** Three roofs of dry leaves round the fire where chisels were hardened, a giant on a wooden sledge with its ropes still tight, and a black stair going down into pale rock.
 - **On the screen:** the road runs up and to the left into the camp; the stair lies to the right of it.
 - **Landmarks, and how each reads from above:**
-  - **Three roofs of leaves** `[-441, 1676]`, 5 x 3.2 x 4 m: three ribbed brown squares in a ring, up the screen from the hearth; one goes round them, not under.
+  - **Three roofs of leaves** `[-441, 1676]`, 5 x 3.2 x 4 m: three ribbed brown squares in a ring, up the screen from the fire; one goes round them, not under.
   - **The guardian on the sledge, half finished** `[-462, 1634]`, 11 x 5 x 5 m: a man of stone to the waist, the rest a block, on two long beams; four ropes run over the grass to where the haulers dropped them.
   - **The Dry Stair** `[-488, 1668]`, 12 x 7.3 x 6.4 m: a pit cut into pale rock, each step darker than the last: the one black thing in a bright place.
 - **Ground:** swept earth, a ring of flat stones, old trees behind it up the screen.
 - **Shape:** the camp level, 34 m across, at 19.5 m. The stair in a pit of 10 x 16 m, 6 m down to the doorway, its walls carved with a line of hauling figures going down with him. The roofs are not for walking under.
-- **Mouth of the Carvers' Deep,** the fair way to the island. 7.0 min from the town.
+- **Mouth of the Carvers' Deep,** the fair way to the island. 6.9 min from the Shore Gate.
 
 ### 8. The Fern Steps
 The fern track, metres 0 to 614. 614 m, 2.2 min. Danger 2. The green way round: it leaves the Green Gate on the left and comes into the court of the Carved Road. About as long as the road.
@@ -195,12 +189,12 @@ The fern track, metres 0 to 614. 614 m, 2.2 min. Danger 2. The green way round: 
   - **Lower step, 2 m** `[-236, 1122]`, 6 x 2 x 3 m: a second white line; the stream ends in a dark crack.
 - **Ground:** rock, moss, pebbles; horsetail at the pools.
 - **Shape:** the plan falls here only gently, 6 m in 160, and has no stream. Raise the head pool to 45 m, sink the pool under the middle fall to 37.5 m and the last one to 35.5 m, in a gully 12 m wide. The stream begins in a spring and ends in a crack of the rock.
-- **Lives there:** 4 Tusk hogs drinking at the low pool, `[-226, 1162]`.
+- **Lives there:** 4 Tusk hogs where the path leaves the glade, `[-270, 990]`. 4 River otters at the low pool, `[-227, 1163]`. And at `[-273, 1313]`, 17 m from the path, the Moss Sloth, asleep: one green boulder among grey ones. Nobody has to wake it.
 - **Chest:** `[-246, 1087]`, in the hollow of the rock behind the middle fall; its iron glints through the water.
 
 ### 9. The Carvers' Yard
-The south track, metres 75 to 420. 345 m, 1.3 min. Danger 4. **A great beast. Nobody has to pass it.** The floor is 225 m from the camp.
-- **Picture:** A white floor of stone chips, and giants of stone lying round it, still half in the rock, one of which breathes.
+The south track, metres 75 to 420. 345 m, 1.3 min. Danger 4. **A great fight. Nobody has to take it.** The floor is 225 m from the camp.
+- **Picture:** A white floor of stone chips, and giants of stone lying half in the rock round it, and across it the two straight tracks of a sledge.
 - **On the screen:** the track runs up and to the left, then past the floor; the cut rock stands at the top of the picture.
 - **Landmarks, and how each reads from above:**
   - **Half a guardian, head and one arm out of the rock** `[-294, 1883]`, 8 x 6 x 5 m: a great face on its side at the top of the picture, chisel lines fanning round it like rays.
@@ -208,11 +202,11 @@ The south track, metres 75 to 420. 345 m, 1.3 min. Danger 4. **A great beast. No
   - **The cut wall** `[-304, 1897]`, 11.4 x 5.1 x 5 m: straight steps in the rock: nothing else in the jungle is straight.
 - **Ground:** trees to metre 185, then white sun on pale chips.
 - **Shape:** a level floor 38 m across at 68 m, on the flat shoulder of the hill; the middle of the place in the plan lies on a slope. Cut the rock on its south side 6 m high.
-- **Lives there:** the Moss Sloth, asleep at `[-308, 1856]`, one green boulder among grey ones. At 8 m the boulder breathes in.
-- **Chest:** `[-284, 1877]`, in the crook of the stone arm, where the chisels lie. He can get there without a fight if he stays 8 m away.
+- **Lives there:** the Foreman on his sledge, `[-308, 1856]`, with the 8 Haulers who draw it. The tracks of the sledge are worn into the floor and show where it runs. On the way there, beside the track, a glade of knee-high ferns: one of them is the Night Hunter, `[-389, 1814]`.
+- **Chest:** `[-284, 1877]`, in the crook of the stone arm, where the chisels lie. It opens only after the fight.
 
 ### 10. The Wet Cliffs and the White Falls
-The north path, metres 0 to 720. 720 m, 2.6 min. Danger 2. The north path, from the fork at metre 803.
+The north path, metres 0 to 720. 720 m, 2.6 min. Danger 2. The north path, from the fork at metre 763.
 - **Picture:** A river that reaches the edge of the land beside his feet and is gone; far below it white water spreads on turquoise, with a piece of rainbow over it.
 - **On the screen:** the path runs up and to the right; the cliff and the sea lie to its left, where the land drops away up the screen.
 - **Landmarks, and how each reads from above:**
@@ -233,7 +227,7 @@ The north path, metres 720 to 1200. 480 m, 1.7 min. Danger 3.
   - **A broken hull, ribs up** `[-1412, 958]`, 8 x 2.6 x 3.5 m: a row of ribs like an open hand, their shadows longer than they are.
 - **Ground:** down through trees to pale sand and chips of wood.
 - **Shape:** shallows and trough as on the Strand.
-- **Lives there:** 3 River otters between the wrecks, `[-1388, 974]`.
+- **Lives there:** 3 Shell divers, `[-1388, 974]`, who keep the rafts from the water. West of the broken hull 3 Ford crabs, `[-1446, 976]`.
 - **Chest:** `[-1351, 928]`, behind the great raft, under the logs that were to finish it.
 
 ### 12. The Drowned Steps
@@ -245,7 +239,7 @@ The north path, metres 1200 to 1562. 362 m, 1.3 min. Danger 4.
   - **The Last Step, the mouth of the Black Breath** `[-1632, 1330]`, 6 x 4 x 5 m: a round black hole beside the lowest dry step; foam is drawn into it and blown out again.
 - **Ground:** jungle on the land side, mangroves along the water, green light from below.
 - **Shape:** the plan has the mouth 8 m above the sea. So the stair runs down in a cut 14 m wide to a landing at the height of the sea, 55 m long and open to the east. Its outer half stands .4 m under water. The mouth lies dry for one breath out of two. Keep the mangroves on the landing to its two sides.
-- **Lives there:** 4 River otters on the landing, `[-1592, 1306]`. Water on three sides: the hardest pack of the mainland.
+- **Lives there:** 4 Glass wings over the path, `[-1656, 1215]`. On the landing, `[-1596, 1310]`, the Hermit: a sleeping stone face in shallow water. Slabs in the middle of the landing, 9 m across, sand round them: on the slabs its claw jams.
 - **Chest:** `[-1654, 1287]`, in a niche of the stair wall, dry only when the sea breathes in.
 - **Mouth of the Black Breath,** the hard way to the island. 2.4 km and 9 min from the town.
 
@@ -264,14 +258,15 @@ The inn path, metres 170 to 615. 445 m, 1.6 min. Danger 4. **Refuge** in the cro
 - **On the screen:** the path runs up and to the right out of the trees.
 - **Landmarks, and how each reads from above:**
   - **The Lone Fig** `[-1965, 800]`, 70 x 62 x 70 m: first only its shade, a hundred steps of it; then roots like walls with lamps between them. The eye stays under the crown, which begins 25 m up.
-- **Lives there:** 8 Tusk hogs at `[-2120, 890]`, the largest pack of the mainland, with room to run. Behind them the Sun Cat, `[-2250, 870]`.
+- **Lives there:** 8 Tusk hogs at `[-2120, 890]`, the largest pack of the mainland, with room to run. Behind them the Sun Cat, `[-2250, 870]`. The hogs run from it.
 
 ### 15. The Sun Terraces
-The south track, metres 420 to 787. 367 m, 1.3 min. Danger 4. Climbs from 54 to 150 m. Nobody outside.
+The south track, metres 420 to 787. 367 m, 1.3 min. Danger 4. Climbs from 54 to 150 m.
 - **Picture:** Green steps in long curves, like the lines of a map drawn on the hill itself.
 - **On the screen:** the track runs up and to the right, along the hill.
 - **Landmarks, and how each reads from above:**
   - **The door of the Masters' Tombs** `[-780, 2165]`, 12 x 7.3 x 6.4 m: a dark square in the lowest green step.
+- **Lives there:** the Mason, `[-664, 2122]`, cutting a step that is longer than all the others.
 
 ### 16. The Kettle Hills
 The hill track, metres 345 to 1150; the Steam Stair down, metres 0 to 330; the bath road, metres 0 to 690. 1825 m, 6.6 min. Danger 3. From the Ring Wood over Honey Ford to the Steam Stair, down to the cove, and west to the sleeping Warm Room.
@@ -281,7 +276,7 @@ The hill track, metres 345 to 1150; the Steam Stair down, metres 0 to 330; the b
   - **The Steam Stair** `[-1335, 425]`, 6 x 60 x 160 m: a dark wet ribbon, one side in drizzle, one in sun: the line lies across the upper landing.
   - **Honey Ford** `[-978, 540]`, 15 x 0.4 x 6 m: pale stones, steam, butterflies on them.
   - **The Warm Room, asleep until the Furnace Ways wake it** `[-1985, 290]`, 9 x 6 x 9 m: a green dome with one round hole, and when it is awake smoke out of it.
-- **Lives there:** 5 Drowned watchmen on the one level landing, `[-1335, 450]`. **Chest:** `[-1327, 464]`, under the fallen roof of the customs post.
+- **Lives there:** the Plated One in the warm mud above Honey Ford, `[-880, 500]`. 5 Drowned watchmen on the one level landing, `[-1335, 450]`: the last of Rainward. **Chest:** `[-1327, 464]`, under the fallen roof of the customs post.
 
 ### 17. The Slow Water
 The marsh track, metres 440 to 2110. 1670 m, 6.1 min. Danger 3. From the Flat Ferry to the back of the Yard.
@@ -290,42 +285,45 @@ The marsh track, metres 440 to 2110. 1670 m, 6.1 min. Danger 3. From the Flat Fe
 - **Landmarks, and how each reads from above:**
   - **The milestone that only shows its number** `[559, 1723]`, 1 x 2.4 x 0.6 m: the top of a stone in a ring of still water.
   - **The house on stilts** `[654, 2245]`, 6 x 6 x 5 m: a reed roof over its own reflection.
-- **Lives there:** 4 River otters in the heart of the maze, `[572, 1880]`. **Chests:** `[604, 1852]`, in a sunk boat, two lanes off the path; `[545, 1922]`, on a hump of dry mud inside a ring of reeds.
+- **Lives there:** 5 Glass wings over the first lanes, `[566, 1772]`; 4 Ford crabs in the heart of the maze, `[572, 1880]`; at its far end the Green Mantis, `[622, 1975]`, a bundle of reeds that stands a little too regularly. **Chests:** `[604, 1852]`, in a sunk boat, two lanes off the path; `[545, 1922]`, on a hump of dry mud inside a ring of reeds.
 
 ## Where danger rises
 
 | | Who he meets | What is new |
 |---|---|---|
 | Nine Arches, 1 | 3 Barn hogs | striking and stepping aside |
-| Strand, 2 | 6 hogs, 3 apes; 3 otters if he wants them | a pack; something that throws |
-| Fern Steps, 2 | 4 hogs | less room |
-| Carved Road, 3 | **the Quarry King**, then 5 apes | the first boss; can be gone round |
-| Carvers' Yard, 4 | **the Moss Sloth** | a great beast; can be left asleep |
-| Drowned Steps, 4 | 4 otters | their ground, not his |
-| Trodden plain, 4 | 8 hogs, **the Sun Cat** | both at once, if he is careless |
+| Strand, 2 | 6 and 4 Tusk hogs; 7 Palm thieves and 3 Ford crabs if he goes on to the sand | a real pack; two kinds at war |
+| Fern Steps, 2 | 4 hogs, 4 otters; the Moss Sloth if he wakes it | water; letting something lie |
+| Carved Road, 3 | **the Quarry King**, then apes and Watch | the first boss; can be gone round |
+| Raftmakers' Cove, 3 | 3 Shell divers, 3 Ford crabs | an enemy behind a shield |
+| Drowned Steps, 4 | 4 Glass wings, **the Hermit** | a floor that goes under |
+| Carvers' Yard, 4 | the Night Hunter, **the Foreman** | the hardest above ground; nobody has to go |
+| Trodden plain, 4 | 8 hogs, the Sun Cat | both at once, if he is careless |
 | the Deep 4, the Breath 5, the island 5 | | and then the dinosaurs |
 
 ## Order of building
 
 Each piece can be played on its own when it is done.
 
-| | Piece | Stretches | It is done when |
-|---|---|---|---|
-| **1** | **The first sight** | 3, 4, 5 | he starts between the two guardians, walks out to the terrace, sees the sea, goes down to the beach and fights one pack. First the places with `guardian`, `bridge_span` and `watch_floor`, then the Tusk hogs, then the other two packs |
-| 2 | From the town | 1, 2 | he walks from the Shore Gate to the Strand without a seam. What Agent 186 has dressed is brought to this sheet |
-| 3 | To the stair | 6, 7 | the King can be fought and gone round; he rests at the camp and stands before the Dry Stair |
-| 4 | The green way round | 8 | there are two ways, and he chooses at the Green Gate |
-| 5 | The first great beast | 9 | the Sloth can be fought, and left asleep |
-| 6 | The north path | 10 | he stands on the lip |
-| 7 | The hard way down | 11, 12 | he stands on the Last Step when it falls dry |
-| 8 | Joining the island | 13 | with the Carvers' Deep; can come right after piece 3 |
-| 9 | The far green | 14, 15 | |
-| 10 | The edges | 16, 17 | the Kettle Hills together with Rainward, as in `build_order` |
+| | Piece | Stretches | Needs first | It is done when |
+|---|---|---|---|---|
+| **1** | **The first sight** | 3, 4, 5 | Tusk hogs | he starts between the two guardians, walks out to the terrace, sees the sea, goes down to the beach and fights one pack. Places with `guardian`, `bridge_span`, `watch_floor` |
+| 2 | From the town | 1, 2 | Barn hogs (coat) | he walks from the Shore Gate to the Strand without a seam |
+| 3 | To the stair | 6, 7 | Haulers, Rope men (gear), the Quarry King | the King can be fought and gone round; he rests at the camp and stands before the Dry Stair |
+| 4 | The green way round | 8 | nobody new: the hogs are there | there are two ways, and he chooses at the Green Gate |
+| 5 | The great fight of the Watch | 9 | the Foreman | the sledge can be stopped, and the Yard left alone |
+| 6 | The north path | 10 | Bough apes | he stands on the lip |
+| 7 | The hard way down | 11, 12 | Shell divers (gear), the Hermit | the Hermit is beaten and the Last Step falls dry |
+| 8 | Joining the island | 13 | nobody new | with the Carvers' Deep; can come right after piece 3 |
+| 9 | The far green | 14, 15 | the Mason (gear); hogs are there | |
+| 10 | The edges | 16, 17 | Drowned watchmen (coat), Ford crabs | the Kettle Hills together with Rainward, as in `build_order` |
+
+Seven new bodies make all ten pieces playable: hog, masked man, Quarry King, Foreman, ape, Hermit, ford crab. The other six (otter, sloth, cat, dragonfly, mantis, millipede) fill them up. Full order: `creatures.md`.
 
 **For piece 1 in the engine:** `js/wild/eye.js` and `VIEWS.wild` still hold low views with a horizon (pitch 15 to 19 along the road). The mainland wants `{pitch:50, dist:17.3, fov:36, yaw:135}` everywhere, and at `[-575, 1150]`, radius 14, standing still, `{pitch:28, dist:20, fov:54, yaw:112}`. Worked out, not tried.
 
 ## For the owner
 
-1. **Who lives here:** A, B, C, or a mix. Our advice: A.
+1. **Health and damage** of every creature in `creatures.md` are proposals for you to set when you have played them.
 2. **The lookout view.** At two places, the Watchers' Terrace and the top of the Steam Stair, may the eye sink while he stands still, so that the island comes into the picture? Our advice: yes, there and nowhere else. Without it he sees water, surf and the flying shadows, but never the island itself.
 3. **Does resting at a refuge fill his health?** Nothing heals him today, and the first bed comes after the first boss. Our advice: yes, a rest fills it, and nothing else does.
