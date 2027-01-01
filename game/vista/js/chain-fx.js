@@ -6,12 +6,12 @@
 //   fx.arc(of,base,tip,k,ago,{life,element,soft})                        a great sweep, moment by moment; of: whose (a new one begins a new arc)
 //   fx.step(raw) fx.clear()
 // At rest nothing is written and nothing is drawn. It is built as js/maw-fx.js is, whose colours of Chaos it uses; the other elements have theirs here
-import * as THREE from 'three';import {CHAOS} from './maw-fx.js';import {FLAME} from './fate-fx.js';
+import * as THREE from 'three';import {CHAOS} from './maw-fx.js';import {PALE} from './fate-fx.js';
 import {ChainGas,FILES as GAS} from './chain-gas.js';import {wet,level,hiss} from './fire-wet.js';
 const NAMES=['core','hot','body','deep','edge','smoke','soot','glow'];
 export const COLOURS=[{core:[9,5.6,2.6],hot:[4.4,1.25,.16],body:[.95,.13,.012],deep:[.045,.012,.005],edge:[.95,.22,.03],smoke:[.24,.215,.20],soot:[.17,.15,.135],glow:[.34,.07,.010]},/* powder */CHAOS,
  {core:[9,7.8,5.2],hot:[4.0,2.7,1.0],body:[.85,.50,.14],deep:[.05,.034,.014],edge:[.80,.56,.22],smoke:[.30,.28,.24],soot:[.30,.27,.22],glow:[.26,.18,.07]},/* Bless */
- FLAME/* js/fate-fx.js */,
+ {...PALE,hot:[1.85,2.55,1.05],body:[.006,.210,.128],edge:[.11,.39,.245]}/* js/fate-fx.js; colder, or so low over the ground it would be moss */,
  {core:[8.2,8.8,9.8],hot:[2.3,2.6,3.1],body:[.50,.57,.68],deep:[.020,.024,.030],edge:[.5,.55,.65],smoke:[.24,.25,.27],soot:[.2,.2,.21],glow:[.10,.11,.13]}/* bare steel */],AT={Chaos:1,Bless:2,Fate:3,Steel:4};
 /* what jumps up where he comes down: snow at the shrine, elsewhere the dust of that floor (as gpu/relic-stomp.js: GROUND has it) */const SNOW=[.80,.84,.92],SOIL={field:[.24,.20,.165],choir:[.30,.30,.30],court:[.70,.44,.24],sundial:[.70,.46,.27],glassworks:[.20,.165,.14],ossuary:[.31,.28,.245],ringers:[.30,.235,.17],shore:[.62,.49,.36]};
 const FILES=['chain-burst','chain-scorch','serpent-fire','chain-steel','chain-arc'],H='rgba16float',SMALL=.5,MAX=5,MARKS=8,THIN=24,ARC=96,SHAPE={glint:0,pierce:1,burst:2},KIND={drop:0,lane:1,thud:2},cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),V=new THREE.Vector3();

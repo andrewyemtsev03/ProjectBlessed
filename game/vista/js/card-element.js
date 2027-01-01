@@ -8,7 +8,7 @@
 // Drawn by one small WebGL canvas for all of them, off the page, and copied to a canvas in each plate, that lies on the iron and under every word. 30 times a second, pockets 15. Without WebGL there is the colour of the line and no more. Who wants no motion gets one still picture.
 // Nothing of it is ever drawn over the two glasses, a bar or the names of the fights: OFF.
 const NAMES=['Chaos','Bless','Fate'],INK={Chaos:'#b67cf0',Bless:'#e4c078',Fate:'var(--fate-ink,#ddd)'},LINE={Chaos:null/* that of a Mythic already */,Bless:'#a98a4e',Fate:'#bbb'},HAZE={Bless:'#a98a4e',Fate:'var(--fate-haze,#777)'}/* those of Fate come out of the fire of its gun: tune() */,OFF='#hp,#socket,#hp .reading,#socket .reading,#foes,#foe,#two .bar';
-/* Fate has the colours of its fire, PALE in js/fate-fx.js, and no others: the line, the word and the haze here, the rest in the shader (PH PE PS PR PG). Until they have come nothing of Fate is drawn */
+/* Fate has the colours of its fire, banked (BANKED in js/fate-fx.js), and no others: the line, the word and the haze here, the rest in the shader (PH PE PS PR PG). Until they have come nothing of Fate is drawn */
 let PAL=null;const tune=P=>{const c=(h,e)=>'#'+P.hot.map((v,i)=>Math.round(255*(1-Math.exp(-v*h-P.edge[i]*e))).toString(16).padStart(2,'0')).join(''),S=document.documentElement.style;PAL=P;LINE.Fate=c(.1,1.9);S.setProperty('--fate-ink',c(.5,2.2));S.setProperty('--fate-haze',c(0,1));S.setProperty('--fate-line',LINE.Fate);go()};
 const asked=()=>{const v=globalThis.CARDFX?.preview;return NAMES.includes(v)?v:null};
 /* in a style sheet, that is written before they come */const lineIn=n=>n==='Fate'?'var(--fate-line,#bbb)':LINE[n];
@@ -65,7 +65,7 @@ float hair(float x,float w){float px=.55/U;return 1.-smoothstep(max(w-px,0.),w+p
  }else light(vec3(.52,.34,.135)*(exp(-d*34.)*(.12+1.7*near)+exp(-d*11.)*(.030+.42*near))*still*A);
 }
 
-/* ---- Fate: the colours of pale fire, pearl and candle smoke, rose and green only where it thins out ---- */
+/* ---- Fate: the colours of pale fire, bone and sea-green, a little rose where it thins out ---- */
 #define CREAM (PH*.62+PE*.36)
 #define MILK (PH*.24+PE*.78)
 #define ASH (PS*2.6)
@@ -132,4 +132,4 @@ export function awake(box){if(typeof document==='undefined'||dead)return;let b=b
 export function pockets(L,box){const unit=parseFloat(box.style.getPropertyValue('--c'))||48;L.forEach(([el,m],i)=>{const e=elementOf(m);if(!e){if(el.dataset.element){delete el.dataset.element;cells.get(el)?.cv.remove();cells.delete(el)}return}if(el.dataset.element!==e)el.dataset.element=e;let q=cells.get(el);if(!q)cells.set(el,q=fresh());q.box=box;q.unit=unit;q.kind=NAMES.indexOf(e);q.seed=1+(i*2.37)%9;q.drawn=null});go()}
 const FX={preview:null,cost:{drawn:0,pixels:0},at(t){frozen=t;last=0;for(const c of all())c.done=false;go()},get running(){return going},drop(){GL?.g.getExtension('WEBGL_lose_context')?.loseContext();lose()},
  /* what one large card costs: [ms of the processor, ms until all of them are drawn] */bench(n,N=100){const q=fresh(),E=engine();if(!E)return null;fit(q,410,700,513,0,0,PAD.card);const px=new Uint8Array(4),run=()=>{const a=performance.now();for(let i=0;i<N;i++)draw(q,NAMES.indexOf(n),4+i*.03,1.2,1,false,[],2);const b=performance.now();E.g.readPixels(0,0,1,1,E.g.RGBA,E.g.UNSIGNED_BYTE,px);return[(b-a)/N,(performance.now()-a)/N].map(v=>+v.toFixed(3))};run();return run()}};
-if(typeof document!=='undefined'){import('./fate-fx.js').then(m=>tune(m.PALE)).catch(()=>{});globalThis.CARDFX=FX;const w=new URLSearchParams(location.search).get('element');FX.preview=NAMES.find(n=>n.toLowerCase()===w?.toLowerCase())||null}
+if(typeof document!=='undefined'){import('./fate-fx.js').then(m=>tune(m.BANKED)).catch(()=>{});globalThis.CARDFX=FX;const w=new URLSearchParams(location.search).get('element');FX.preview=NAMES.find(n=>n.toLowerCase()===w?.toLowerCase())||null}
