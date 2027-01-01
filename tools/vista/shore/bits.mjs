@@ -41,6 +41,16 @@ storm 46.0 52.0 | 2 stick 60 120 0 .8 | 2 cockle 15 21 0 1
 at 51.6 4.7 0 | 1 ammonite 70 .4
 tide 50.4 58.8 | 5 weed 30 95 0 .6 | 2 weed 30 50 .1 .7 0 | 6 cockle 14 22 0 1 | 1 cockle 18 20 0 .4 up | 2 pebble 8 13 .1 .9
 wave 58.0 65.0 | 3 cockle 13 18 0 1 | 3 pebble 8 14 0 .8
+# THE HEADLAND. What the flyers have let fall under their nests
+at 83.0 -9.6 1.0 | 4 stick 45 95 .5 1 | 2 bone 20 26 0
+at 80.3 -12.9 .7 | 3 stick 40 80 .5 1
+# what the sea has left in its pools, and between the rocks round them
+at 79.4 10.3 .2 | 1 nautilus 40 0
+at 76.0 7.9 .5 | 2 cockle 14 18 .2 .7 | 4 pebble 8 14 0 .7
+at 83.9 6.9 .1 | 1 ammonite 46 .5
+at 81.3 4.9 .9 | 6 pebble 8 20 0 .9 | 2 cockle 14 19 0 .8
+at 73.9 6.6 .9 | 5 pebble 8 18 0 .9 | 1 weed 40 50 .2 .5
+at 82.9 11.4 .8 | 7 pebble 8 21 0 .8 | 2 weed 30 60 .1 .6
 # THE BAY BEFORE THE CAVE
 tide 88.8 93.8 | 4 weed 30 95 .1 .7 | 3 cockle 14 21 0 1 | 5 pebble 8 18 0 .8
 at 97.8 5.4 .8 | 4 pebble 8 17 0 .7 | 1 stick 80 .2

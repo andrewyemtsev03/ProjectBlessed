@@ -37,6 +37,7 @@ export const SHORE={
   {id:'temple',at:[1,0],r:13,pitch:23,dist:14.3,fov:56,max:26},/* the gate and the great statue stand up against the sky */
   {id:'lair',at:[-29,-33],r:19,pitch:28,dist:15,fov:52,max:28},
   {id:'glade',at:[-65,-32],r:12,pitch:40,dist:14,fov:45,max:22},
+  /* the sea cave has two of its own, before all of these: js/shore-eye.js. (`cave`, the last one here, is the guess from before it was built: nowhere one can walk is left to it) */
   {id:'nests',at:[54,-18],r:17,pitch:32,dist:15,fov:49,max:28},
   {id:'headland',at:[78,-7],r:13,pitch:29,dist:15,fov:51,max:28},
   {id:'cave',at:[98,-5],r:10,pitch:42,dist:13,fov:44,max:20}],

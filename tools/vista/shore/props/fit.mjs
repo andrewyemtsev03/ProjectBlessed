@@ -25,9 +25,22 @@ export const PIECES={
  // its other side, along -z, is as good a face
  cliff:{want:56000,err:.0012,size:3072,tint:[1,1,1],to:(x,y,z)=>[(-.4352*x-.9003*z)*10.4,(y+.244)*10.4,(.9003*x-.4352*z)*10.4]},
  shelf:{want:40000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*9.2,(y+.061)*9.2,x*9.2]},
+ /* THE HEADLAND. Its flat top, cracked into slabs: the side on which it comes down in steps is +z. Flatter than it was sculpted, for a step of it is one of his */
+ table:{want:60000,err:.0009,size:4096,tint:[1,1,1],to:(x,y,z)=>[-z*15.6,(y+.072)*10.8,x*15.6]},
+ // the rock at the water with three basins, mussels and weed on its +z side
+ pools:{want:52000,err:.0015,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*9.4,(y+.062)*8.2,x*9.4]},
+ // the stack on which the flyers breed, 9.6 m high, three nests on it
+ slab:{want:26000,err:.0020,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*3.1,(y+.275)*3.1,x*3.1]},
+ rook:{want:64000,err:.0026,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*9.8,(y+.490)*9.8,x*9.8]},
  spur:{want:20000,err:.0030,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*2.9,(y+.491)*2.9,x*2.9]},
  // the mouth of the sea cave: its vault three metres high, wide enough for whoever lives in the bay. Its smooth side looks to -z
  arch:{want:60000,err:.0012,size:3072,tint:[1,1,1],to:(x,y,z)=>[(-.4818*x-.8763*z)*9.8,(y+.231)*11.4,(.8763*x-.4818*z)*9.8]},
+ /* THE SEA CAVE. The gateway the carvers have hewn: twelve metres wide with the rock round it, and a passage goes right through it, 4.0 m wide, 3.7 m high, 6.4 m long. Its back is as good a face */
+ gateway:{want:76000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*12.2,(y+.297)*12.2,x*12.2]},
+ // a wall the waves have hollowed, dripstone hanging in it
+ hollow:{want:52000,err:.0013,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*9.8,(y+.273)*10.2,x*9.8]},
+ // what has come down and closes the passage: its foot runs out to +z, its steep back stands in the dark. Steeper than it was sculpted
+ rockfall:{want:42000,err:.0016,size:2048,tint:[1,1,1],to:(x,y,z)=>[(-.7071*x-.7071*z)*6.4,(y+.184)*9.2,(.7071*x-.7071*z)*6.4]},
  // the foot of an old tree. Its crown grows on it as leaves (js/shore-plants.js: old), 5.6 m up, and hides the cut
  oldtree:{want:22000,err:.0024,size:2048,tint:[1,1,1],to:(x,y,z)=>[x*5.8,(y+.490)*5.8,z*5.8]},
  /* a great nest, its ring 4.4 m wide from crest to crest: size 1 is the first of NESTS (plan.mjs). Where the beast climbs in the ring is low and smooth */
