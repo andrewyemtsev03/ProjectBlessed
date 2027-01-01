@@ -1,0 +1,867 @@
+{
+ "about": "The First Green, stretch by stretch: what stands where. BUILD.md says it in words, assets.md what has to be made. Positions are [x, z] in metres of world.json ([0,0] the town, +x east, +z south). Every position was chosen by hand. `y`, `length_m` and `minutes` are worked out: node design/world/first-green/check.mjs --write",
+ "speeds": {"run":4.6,"unit":"metres per second; minutes are reckoned at this speed, without a fight"},
+ "views": {
+  "note": "The mainland has one view: isometric, as in the town and the fights (VIEW in js/camera.js), turned so that up the screen is south-west; at the Drowned Steps south-east. yaw as in js/wild/eye.js. On level ground it shows 11.6 m ahead, 5.4 m behind, about 10 m to each side. `lookout` is the one exception, proposed, only while he stands still at a place that names it; its upper edge stays 1 degree under the horizon, so there is never sky.",
+  "yaw": 135,
+  "normal": {"pitch":50,"dist":17.3,"fov":36,"lift":0.95},
+  "lookout": {"pitch":28,"dist":20,"fov":54,"lift":0.95}
+ },
+ "rosters": {
+  "advised": "a",
+  "slots": {"home_pack":"the first enemy, in the home ring (as in world.json)","pack_1":"on open ground, straight lines","pack_2":"from above and from the side","pack_water":"where there is water","hill_pack":"the watchmen of the rain city (as in world.json)","lone_1":"the Carvers' Yard","lone_2":"the trodden plain","boss":"holds the court on the Carved Road"},
+  "a": {"idea":"The old animals","home_pack":"Barn hogs","pack_1":"Tusk hogs","pack_2":"Bough apes","pack_water":"River otters","hill_pack":"Drowned watchmen","lone_1":"The Moss Sloth","lone_2":"The Sun Cat","boss":"The Quarry King"},
+  "b": {"idea":"The people who stayed","home_pack":"Barn hogs","pack_1":"Haulers","pack_2":"Rope men","pack_water":"Shell divers","hill_pack":"Drowned watchmen","lone_1":"The Mason","lone_2":"The Night Hunter","boss":"The Foreman"},
+  "c": {"idea":"What grew in the shells","home_pack":"Barn hogs","pack_1":"Palm thieves","pack_2":"Glass wings","pack_water":"Ford crabs","hill_pack":"Drowned watchmen","lone_1":"The Green Mantis","lone_2":"The Plated One","boss":"The Hermit"}
+ },
+ "fields": {
+  "outline": "the stretch on the map; stretches touch and do not overlap",
+  "ways": "[road or track of world.json, from metre, to metre]; the Carved Road counts from the Shore Gate",
+  "paths": "built ways world.json does not have; deck: height over the sea",
+  "screen": "how the way runs in the picture, up = away from the eye",
+  "stands": "a group of plants from `groups`, its middle. None of them covers the way, a fight or a clearing, seen from the eye",
+  "sights": "a far sight: what he sees from `from` in which of `views`. Reckoned over the heights and inside the picture. built: so many metres round him are shaped by hand (30 where nothing else is said)",
+  "landmarks": "size = length along its front, height, depth; above = how it reads from the eye; on: water, edge or deck = not on dry walkable ground, on purpose; bare: flat on the ground; gate: the way leads through it",
+  "creatures": "slot = a place in the roster (`rosters`), so a change of roster changes nothing here; r = how far the pack is spread; zone = it stands for what world.json has there; extra = added here",
+  "chests": "covered: the thing it hides behind covers him too, for the moment he opens it",
+  "needs": "what the hand-made ground has to give there"
+ },
+ "stand_radius": {"canopy":9,"hedge":7,"fernbank":6,"cycads":5,"wet":5,"mangroves":7,"reedbed":6,"lowfern":5},
+ "groups": {
+  "canopy": {"high":20,"what":{"oldtree":2,"crown":3,"broad":6,"fern":8}},
+  "hedge": {"high":6,"what":{"broad":12,"treefern":3,"crown":1}},
+  "fernbank": {"high":5,"what":{"treefern":3,"fern":10,"umbrella":4}},
+  "cycads": {"high":4,"what":{"cycad":3,"sago":5,"rock":2}},
+  "wet": {"high":1.8,"what":{"horsetail":5,"umbrella":3,"fern":3}},
+  "mangroves": {"high":9,"what":{"mangrove":3}},
+  "reedbed": {"high":4,"what":{"reed":14}},
+  "lowfern": {"high":1.1,"what":{"fern":7,"umbrella":2,"sago":1}}
+ },
+ "palettes": {
+  "home": {"colour":"#b9d77a","ground":{"turf":0.9,"earth":0.1},"light":"mid-morning, open sky","grows":"short grass, old trees at the gap","sounds":["river_loop","leaf_gust"]},
+  "deepgreen": {"colour":"#2f7a46","ground":{"floor":0.75,"turf":0.2,"earth":0.05},"light":"green shade, sun in shafts, mist to the knee before the first bend","grows":"old trees, tree ferns, umbrella leaves","sounds":["jungle_loop","insects_loop","leaf_gust"]},
+  "glade": {"colour":"#8fcf5f","ground":{"turf":0.6,"floor":0.25,"earth":0.15},"light":"full sun on moss","grows":"moss, low ferns, cycads at the rim","sounds":["jungle_loop","leaf_gust","far_call"]},
+  "strand": {"colour":"#ead7a4","ground":{"sand":0.9,"shingle":0.1},"light":"clear midday, as on the Lost Shore","grows":"nothing on the sand; cycads and sago where it ends","sounds":["surf_loop","surf_edge_loop","beach_wind_loop","run_up","draw_back"]},
+  "carved": {"colour":"#c9a24e","ground":{"paving_moss":0.6,"floor":0.3,"earth":0.1},"light":"shade with holes in it, the sea bright behind the trunks","grows":"one great fig, ferns in the cracks","sounds":["jungle_loop","insects_loop","leaf_gust"]},
+  "camp": {"colour":"#f0b45a","ground":{"earth":0.6,"paving_moss":0.2,"turf":0.2},"light":"late sun from over the water","grows":"kept bare; old trees behind it","sounds":["leaf_gust","surf_loop"]},
+  "water": {"colour":"#4fc3b0","ground":{"rock":0.35,"floor":0.35,"turf":0.2,"shingle":0.1},"light":"sun through spray","grows":"tree ferns, horsetail, umbrella leaves, moss on everything","sounds":["river_loop","NEW big_fall_loop","jungle_loop"]},
+  "quarry": {"colour":"#cfc6b0","ground":{"rock":0.5,"earth":0.2,"turf":0.3},"light":"white sun on pale stone, no shade","grows":"grass on the spoil, a rim of old trees","sounds":["beach_wind_loop","far_call"]},
+  "tidewood": {"colour":"#3f9d86","ground":{"sand":0.35,"floor":0.45,"earth":0.2},"light":"green light from below, off the water","grows":"mangroves, horsetail","sounds":["slosh_loop","pools_loop","insects_loop"]},
+  "steam": {"colour":"#b7c8bd","ground":{"turf":0.7,"floor":0.15,"rock":0.15},"light":"early light through white steam","grows":"broad bushes, moss, umbrella leaves","sounds":["NEW steam_loop","river_loop"]},
+  "reeds": {"colour":"#b9ad62","ground":{"turf":0.6,"earth":0.4},"light":"windless morning, water like glass","grows":"reeds, horsetail","sounds":["NEW reeds_loop","slosh_loop"]}
+ },
+ "pieces": [
+  {"n":1,"name":"The first sight","stretches":["greengate","turn","strand"]},
+  {"n":2,"name":"From the town","stretches":["arches","ferncut"]},
+  {"n":3,"name":"To the stair","stretches":["carved","camp"]},
+  {"n":4,"name":"The green way round","stretches":["fernsteps"]},
+  {"n":5,"name":"The first great beast","stretches":["yard"]},
+  {"n":6,"name":"The north path","stretches":["falls"]},
+  {"n":7,"name":"The hard way down","stretches":["cove","drowned"]},
+  {"n":8,"name":"Joining the island","stretches":["island"]},
+  {"n":9,"name":"The far green","stretches":["inn","terraces"]},
+  {"n":10,"name":"The edges","stretches":["kettle","delta"]}
+ ],
+ "stretches": [
+  {
+   "order": 1,
+   "section": "home",
+   "id": "arches",
+   "name": "The Nine Arches",
+   "piece": 2,
+   "detail": "full",
+   "danger": 1,
+   "palette": "home",
+   "screen": "the road runs straight up the screen",
+   "ways": [["shore",0,555]],
+   "outline": [[-30,62],[-20,110],[-120,300],[-170,370],[-255,410],[-300,430],[-340,505],[-420,480],[-400,400],[-330,330],[-270,250],[-160,110],[-62,40]],
+   "picture": "A pale stone ribbon across the picture with clear water sliding out from under it, and the shadow of nine arches on the water.",
+   "stands": [
+    {"stand":"canopy","at":[-344,422],"y":50.6},
+    {"stand":"canopy","at":[-364,450],"y":65.3},
+    {"stand":"canopy","at":[-323,455],"y":47.1},
+    {"stand":"canopy","at":[-343,483],"y":61.5},
+    {"stand":"fernbank","at":[-376,473],"y":69.6}
+   ],
+   "clearings": [],
+   "landmarks": [
+    {"id":"bridge","name":"Nine Arches","at":[-226,318],"size":[96,7,6],"asset":"NEW bridge_span","above":"the light deck between two low walls, the water on both sides, and on it the shadow of the arches: that is how he knows it is high","world":"arches","on":"water","y":19.6},
+    {"id":"gap_stone","name":"The first waystone","at":[-371,477],"size":[1,2.4,0.6],"asset":"NEW waystone","faces":"the road","above":"a small upright thing with a shadow twice its length lying over the road","y":68.4}
+   ],
+   "creatures": [
+    {"id":"hogs","slot":"home_pack","count":3,"at":[-286,352],"r":6,"zone":"arches","y":27.1}
+   ],
+   "chests": [
+    {"id":"bridge_foot","at":[-262,322],"hidden":"under the last arch on the far bank; from the deck only its shadow shows","zone":"arches","guard":"hogs","y":21.9}
+   ],
+   "length_m": 555,
+   "minutes": 2
+  },
+  {
+   "order": 2,
+   "section": "southwest",
+   "id": "ferncut",
+   "name": "The Fern Cut",
+   "piece": 2,
+   "detail": "full",
+   "danger": 1,
+   "palette": "deepgreen",
+   "screen": "the road runs up and to the left; the brook lies on its right, up the screen, where nothing covers it",
+   "ways": [["shore",555,905]],
+   "outline": [[-340,505],[-420,480],[-445,510],[-470,600],[-458,690],[-400,712],[-408,790],[-400,850],[-290,850],[-300,760],[-330,680],[-335,600]],
+   "picture": "Worn slabs striped with the shadows of fern fronds, a low carved wall, and a clear brook beside it with four stepping stones.",
+   "stands": [
+    {"stand":"canopy","at":[-394,497],"y":72},
+    {"stand":"canopy","at":[-371,527],"y":67.6},
+    {"stand":"canopy","at":[-378,547],"y":68.2},
+    {"stand":"canopy","at":[-421,565],"y":72.6},
+    {"stand":"canopy","at":[-384,598],"y":68.9},
+    {"stand":"canopy","at":[-418,636],"y":71.6},
+    {"stand":"canopy","at":[-375,658],"y":67},
+    {"stand":"canopy","at":[-366,697],"y":64.3},
+    {"stand":"canopy","at":[-353,758],"y":57},
+    {"stand":"canopy","at":[-384,776],"y":57.6},
+    {"stand":"fernbank","at":[-406,523],"y":72.2},
+    {"stand":"fernbank","at":[-389,556],"y":69.2},
+    {"stand":"fernbank","at":[-392,582],"y":69.7},
+    {"stand":"fernbank","at":[-390,616],"y":69.2},
+    {"stand":"fernbank","at":[-385,645],"y":68.2},
+    {"stand":"fernbank","at":[-376,681],"y":66.1},
+    {"stand":"fernbank","at":[-384,755],"y":60.1},
+    {"stand":"fernbank","at":[-355,783],"y":54.1},
+    {"stand":"lowfern","at":[-402,538],"y":70.6},
+    {"stand":"lowfern","at":[-393,576],"y":69.7},
+    {"stand":"lowfern","at":[-417,595],"y":72.2},
+    {"stand":"lowfern","at":[-390,626],"y":69},
+    {"stand":"lowfern","at":[-410,651],"y":70.2},
+    {"stand":"lowfern","at":[-383,670],"y":67.1},
+    {"stand":"lowfern","at":[-375,704],"y":64.2},
+    {"stand":"lowfern","at":[-368,738],"y":60.5},
+    {"stand":"lowfern","at":[-378,766],"y":58.3}
+   ],
+   "clearings": [
+    {"id":"fork","at":[-382,721],"r":9,"ground":"trodden earth, the first slabs in it","y":62.6}
+   ],
+   "landmarks": [
+    {"id":"brook","name":"The brook and its four stepping stones","at":[-411,619],"size":[5,1,190],"asset":"assets/shore/slab.glb","above":"a bright moving band along the road, pebbles seen through it; the stones are four pale squares across it","on":"edge","bare":true,"y":71.2},
+    {"id":"fallen_giant","name":"The fallen giant","at":[-408,682],"size":[13.5,3,2.9],"asset":"assets/shore/giant.glb","faces":"along the road, its roots to the north","above":"a mossy trunk as long as the picture is high, a bridge for ferns, its root plate like a hand","y":68.7},
+    {"id":"fork_stone","name":"The fork stone","at":[-385,729],"size":[1,2.4,0.6],"asset":"NEW waystone","faces":"the road; its carved hand points west, along the north path","above":"it stands exactly where a paler path leaves the slabs","y":62.1}
+   ],
+   "creatures": [],
+   "chests": [
+    {"id":"giant","at":[-409,696],"hidden":"behind the fallen giant; one goes in round its roots, and the trunk covers him while he opens it","extra":true,"covered":true,"y":67.8}
+   ],
+   "length_m": 350,
+   "minutes": 1.3
+  },
+  {
+   "order": 3,
+   "section": "southwest",
+   "id": "greengate",
+   "name": "The Green Gate",
+   "piece": 1,
+   "detail": "full",
+   "danger": 2,
+   "palette": "glade",
+   "screen": "the road runs up and to the left",
+   "ways": [["shore",905,1090]],
+   "outline": [[-400,850],[-290,850],[-250,880],[-262,950],[-285,1010],[-380,1010],[-400,950]],
+   "picture": "A round bright clearing after all the shade, and two long shadows of seated giants lying across the road.",
+   "stands": [
+    {"stand":"canopy","at":[-317,854],"y":47.2},
+    {"stand":"canopy","at":[-374,864],"y":47.7},
+    {"stand":"canopy","at":[-370,892],"y":46.8},
+    {"stand":"canopy","at":[-286,940],"y":46.4},
+    {"stand":"canopy","at":[-344,957],"y":46.2},
+    {"stand":"canopy","at":[-341,988],"y":45.9},
+    {"stand":"canopy","at":[-305,996],"y":45.6},
+    {"stand":"fernbank","at":[-366,862],"y":47.5},
+    {"stand":"fernbank","at":[-345,932],"y":46.3},
+    {"stand":"fernbank","at":[-307,928],"y":46.3},
+    {"stand":"fernbank","at":[-336,972],"y":46.1},
+    {"stand":"fernbank","at":[-313,974],"y":46},
+    {"stand":"cycads","at":[-363,893],"y":46.7},
+    {"stand":"cycads","at":[-310,915],"y":46.4},
+    {"stand":"lowfern","at":[-337,941],"y":46.3},
+    {"stand":"lowfern","at":[-316,963],"y":46.1},
+    {"stand":"lowfern","at":[-332,987],"y":45.9}
+   ],
+   "clearings": [
+    {"id":"gate","at":[-336,905],"r":22,"ground":"moss turf round worn slabs, bare in the middle","y":46.4}
+   ],
+   "landmarks": [
+    {"id":"guard_west","name":"The western guardian","at":[-345,909],"size":[4.5,9,5],"asset":"NEW guardian","faces":"the sea; he comes up behind it","above":"broad stone shoulders and the back of a bowed head below him at eye height, moss on both; its shadow reaches over the road","y":46.4},
+    {"id":"guard_east","name":"The eastern guardian, its head gone","at":[-326,901],"size":[4.5,7,5],"asset":"NEW guardian","faces":"the sea","above":"the same shoulders and between them a flat broken neck with a fern growing in it","y":46.5},
+    {"id":"fern_stone","name":"The fern stone","at":[-324,920],"size":[1,2.4,0.6],"asset":"NEW waystone","faces":"the fern path","above":"where a second path leaves the round","y":46.3}
+   ],
+   "creatures": [],
+   "chests": [
+    {"id":"behind_guard","at":[-323,891],"hidden":"behind the headless guardian, between its seat and the ferns","zone":"greengate","y":46.6}
+   ],
+   "length_m": 185,
+   "minutes": 0.7
+  },
+  {
+   "order": 4,
+   "section": "southwest",
+   "id": "turn",
+   "name": "The Turn and the Watchers' Walk",
+   "piece": 1,
+   "detail": "full",
+   "danger": 2,
+   "palette": "glade",
+   "screen": "the road runs straight up; the Watchers' Walk leaves it up and to the right, over the falling land",
+   "ways": [["shore",1090,1300]],
+   "paths": [
+    {"id":"watchers_walk","points":[[-411,1111],[-470,1138],[-520,1146],[-575,1150]],"width":6,"deck":24,"why":"not in world.json yet"}
+   ],
+   "outline": [[-380,1010],[-285,1010],[-280,1090],[-345,1150],[-400,1180],[-595,1172],[-600,1125],[-470,1090],[-440,1050]],
+   "picture": "A half-moon of carved stone over nothing: below its edge the crowns of trees, then white surf, then clear turquoise water with reefs in it.",
+   "stands": [
+    {"stand":"canopy","at":[-323,1039],"y":44.5},
+    {"stand":"canopy","at":[-354,1021],"y":45.2},
+    {"stand":"canopy","at":[-341,1064],"y":42.7},
+    {"stand":"canopy","at":[-359,1100],"y":40.8},
+    {"stand":"canopy","at":[-397,1142],"y":28.9},
+    {"stand":"canopy","at":[-413,1171],"y":24},
+    {"stand":"fernbank","at":[-340,1048],"y":43.5},
+    {"stand":"fernbank","at":[-371,1050],"y":40.8},
+    {"stand":"fernbank","at":[-388,1120],"y":31.3},
+    {"stand":"fernbank","at":[-419,1153],"y":22.1},
+    {"stand":"lowfern","at":[-375,1060],"y":38},
+    {"stand":"lowfern","at":[-392,1079],"y":31.9},
+    {"stand":"lowfern","at":[-438,1142],"y":17.9},
+    {"stand":"lowfern","at":[-449,1163],"y":15.4},
+    {"stand":"canopy","at":[-500,1112],"y":7.9},
+    {"stand":"canopy","at":[-548,1118],"y":3.3}
+   ],
+   "clearings": [
+    {"id":"walk_head","at":[-411,1111],"r":9,"ground":"slabs, short moss","y":24.6},
+    {"id":"terrace","at":[-575,1150],"r":12,"ground":"a half-moon of relief slabs: waves, shells, knot bands","y":1.5}
+   ],
+   "sights": [
+    {"id":"watch_surf","why":"the surf under the terrace, in the normal view","from":[-581,1152],"deck":24,"to":[-611,1181],"top":0,"view":"normal"},
+    {"id":"watch_island","why":"the first sight of the island: its near shore and the lower half of its jungle, no sky","from":[-581,1152],"deck":24,"to":[-926,1288],"top":2,"view":"lookout","yaw":112}
+   ],
+   "landmarks": [
+    {"id":"walk_posts","name":"The two posts of the Watchers' Walk","at":[-414,1106],"size":[7,3,1.5],"asset":"NEW road_wall (its end post x2)","faces":"the road","above":"two square tops with a shell on each; between them slabs go on where the ground does not","y":24.5},
+    {"id":"watchers_walk","name":"The Watchers' Walk","at":[-500,1143],"size":[150,24,8],"asset":"NEW bridge_span x14","above":"a straight pale deck with tree crowns below it on both sides, smaller with every step: he sees the height grow","on":"deck","y":7.5},
+    {"id":"terrace_floor","name":"The Watchers' Terrace","at":[-575,1150],"size":[24,24,14],"asset":"NEW watch_floor","faces":"the island","above":"a half-moon of rings, wave, shell, knot, and its straight side is the walk he came by","on":"deck","y":1.5},
+    {"id":"two_watchers","name":"Two guardians at the rim","at":[-578,1164],"size":[4.5,9,5],"asset":"NEW guardian x2 (the second at [-578,1136])","faces":"the island","above":"heads and shoulders left and right of him, looking where he looks; their shadows point inland","on":"deck","y":1.1}
+   ],
+   "creatures": [],
+   "chests": [],
+   "length_m": 210,
+   "minutes": 0.8
+  },
+  {
+   "order": 5,
+   "section": "southwest",
+   "id": "strand",
+   "name": "The Strand",
+   "piece": 1,
+   "detail": "full",
+   "danger": 2,
+   "palette": "strand",
+   "screen": "the road runs up and to the left, the beach lies to its right, and the surf comes in from the upper right corner",
+   "ways": [["shore",1300,1550]],
+   "outline": [[-595,1172],[-400,1180],[-395,1290],[-375,1370],[-405,1410],[-470,1430],[-560,1440],[-610,1300]],
+   "picture": "Clean pale sand with the surf drawing its line across the picture, and in the shallows a stone face as large as a boat, looking up at him through the water.",
+   "stands": [
+    {"stand":"canopy","at":[-434,1199],"y":18.3},
+    {"stand":"canopy","at":[-444,1232],"y":17.6},
+    {"stand":"canopy","at":[-448,1270],"y":19},
+    {"stand":"canopy","at":[-440,1308],"y":17.5},
+    {"stand":"canopy","at":[-425,1342],"y":17.6},
+    {"stand":"canopy","at":[-405,1362],"y":20.3},
+    {"stand":"fernbank","at":[-449,1214],"y":15.4},
+    {"stand":"fernbank","at":[-458,1250],"y":16},
+    {"stand":"fernbank","at":[-455,1291],"y":15.7},
+    {"stand":"fernbank","at":[-443,1329],"y":14.8},
+    {"stand":"fernbank","at":[-424,1360],"y":15.8},
+    {"stand":"cycads","at":[-487,1209],"y":9.2},
+    {"stand":"cycads","at":[-494,1273],"y":10.7},
+    {"stand":"cycads","at":[-478,1339],"y":9.1},
+    {"stand":"cycads","at":[-445,1392],"y":11},
+    {"stand":"lowfern","at":[-464,1195],"y":12.6},
+    {"stand":"lowfern","at":[-479,1240],"y":11.7},
+    {"stand":"lowfern","at":[-477,1288],"y":12.5},
+    {"stand":"lowfern","at":[-454,1355],"y":11.5},
+    {"stand":"lowfern","at":[-422,1388],"y":14.9}
+   ],
+   "clearings": [
+    {"id":"sand","at":[-566,1224],"r":20,"ground":"dry pale sand and nothing else","y":2.3}
+   ],
+   "sights": [
+    {"id":"strand_surf","why":"surf and clear water from the sand, in the normal view","from":[-582,1230],"to":[-589,1237],"top":0,"view":"normal"}
+   ],
+   "landmarks": [
+    {"id":"sunk_stair","name":"The Sunk Stair","at":[-532,1200],"size":[10.6,3.1,7.7],"asset":"assets/shore/stair.glb","faces":"the sea; its lowest steps lie under the sand","above":"broad stripes of light and shade that run out into smooth sand","y":4.4},
+    {"id":"drowned_watcher","name":"The Drowned Watcher","at":[-588,1246],"size":[14,3,5],"asset":"NEW guardian_fallen","faces":"on its back, the face to the sky, feet to the land","above":"a whole human figure lying in a hand of water: face, folded arms, and the foam that runs round them","on":"edge","y":1.4},
+    {"id":"three_teeth","name":"The Three Teeth","at":[-574,1292],"size":[9,2.8,5],"asset":"assets/shore/spur.glb x3","faces":"the sea","above":"three dark rocks with white rings of foam, the only dark thing on the beach","on":"edge","y":3}
+   ],
+   "creatures": [
+    {"id":"strand_pack","slot":"pack_1","count":6,"at":[-556,1216],"r":5,"extra":true,"note":"rooting for shells along the tide line","y":2.8},
+    {"id":"strand_water","slot":"pack_water","count":3,"at":[-570,1338],"r":6,"extra":true,"needs":"shallows 7 m wide and .4 m deep, then a trough 1.15 m deep (as `mouths` in the shore's anchors.json)","y":1.5},
+    {"id":"road_pack","slot":"pack_2","count":3,"at":[-448,1351],"r":4,"extra":true,"y":12.4}
+   ],
+   "chests": [
+    {"id":"teeth","at":[-565,1297],"hidden":"between the Three Teeth, in their shade","extra":true,"guard":"strand_water","y":3.4}
+   ],
+   "length_m": 250,
+   "minutes": 0.9
+  },
+  {
+   "order": 6,
+   "section": "southwest",
+   "id": "carved",
+   "name": "The Carved Road",
+   "piece": 3,
+   "detail": "full",
+   "danger": 3,
+   "palette": "carved",
+   "screen": "the road comes in from the right, rounds the court, and leaves straight up",
+   "ways": [["shore",1550,1775]],
+   "outline": [[-375,1370],[-310,1380],[-290,1420],[-290,1500],[-370,1580],[-490,1590],[-500,1500],[-470,1430],[-405,1410]],
+   "picture": "A round stone floor with a knot band for its rim, and the roots of one enormous fig running into it like rivers on a map.",
+   "stands": [
+    {"stand":"canopy","at":[-372,1382],"y":25.1},
+    {"stand":"canopy","at":[-378,1499],"y":24.4},
+    {"stand":"canopy","at":[-403,1520],"y":21.7},
+    {"stand":"canopy","at":[-424,1543],"y":19.4},
+    {"stand":"canopy","at":[-470,1550],"y":11.3},
+    {"stand":"fernbank","at":[-364,1391],"y":25.4},
+    {"stand":"fernbank","at":[-396,1506],"y":22.2},
+    {"stand":"fernbank","at":[-439,1549],"y":16.4},
+    {"stand":"cycads","at":[-391,1458],"y":21.5},
+    {"stand":"cycads","at":[-432,1490],"y":14.4},
+    {"stand":"lowfern","at":[-416,1488],"y":17.4},
+    {"stand":"lowfern","at":[-453,1526],"y":12.3},
+    {"stand":"lowfern","at":[-443,1545],"y":15.2}
+   ],
+   "clearings": [
+    {"id":"court","at":[-345,1430],"r":16,"ground":"a round floor of slabs, a knot band for its rim, heaved up by roots in the south-west","y":24.9}
+   ],
+   "landmarks": [
+    {"id":"court_floor","name":"The court of the haulers","at":[-345,1430],"size":[32,0.2,32],"asset":"NEW watch_floor x2, turned together","above":"two half-moons make the circle; the relief is a ring of small human figures, all pulling one rope round the floor","bare":true,"y":24.9},
+    {"id":"great_fig","name":"The Splitting Fig","at":[-385,1433],"size":[16,24,16],"asset":"NEW fig","above":"up the screen from the court, so it never covers him: he sees the roots and the foot of the trunk, the crown is out of the picture and lies on the floor as shade","y":22.9},
+    {"id":"a1","name":"Guardian, kneeling under a stone","at":[-377,1413],"size":[4.5,9,5],"asset":"NEW guardian","faces":"the sea","above":"shoulders and a square block on them","y":24.1},
+    {"id":"a2","name":"Its neighbour, grown over","at":[-366,1397],"size":[4.5,9,5],"asset":"NEW guardian","faces":"the sea","above":"a green shape that is a man only by its shadow","y":25.1},
+    {"id":"a3","name":"The one that fell across the road","at":[-406,1488],"size":[14,3,5],"asset":"NEW guardian_fallen","faces":"the face to the sky","above":"a stone man lying over the slabs in three pieces; the road goes between chest and knees","gate":true,"y":19.5},
+    {"id":"a5","name":"Guardian, looking out to sea","at":[-447,1517],"size":[4.5,9,5],"asset":"NEW guardian","faces":"the sea","above":"back and shoulders; where it looks the light is brighter","y":12.7}
+   ],
+   "creatures": [
+    {"id":"road_boss","slot":"boss","count":1,"at":[-345,1430],"r":14,"boss":true,"y":24.9},
+    {"id":"carved_pack","slot":"pack_2","count":5,"at":[-425,1506],"r":6,"zone":"carved","y":15.9}
+   ],
+   "chests": [
+    {"id":"roots","at":[-393,1421],"hidden":"between two roots of the Splitting Fig, on the far side from the court","zone":"carved","guard":"road_boss","y":21.1}
+   ],
+   "length_m": 225,
+   "minutes": 0.8
+  },
+  {
+   "order": 7,
+   "section": "southwest",
+   "id": "camp",
+   "name": "The Carvers' Camp and the Dry Stair",
+   "piece": 3,
+   "detail": "full",
+   "danger": 3,
+   "palette": "camp",
+   "screen": "the road runs up and to the left into the camp; the stair lies to the right of it",
+   "ways": [["shore",1775,1935]],
+   "outline": [[-490,1590],[-370,1580],[-350,1650],[-370,1720],[-500,1720],[-570,1690],[-580,1620]],
+   "picture": "Three roofs of dry leaves round a hearth, a giant on a wooden sledge with its ropes still tight, and a black stair going down into pale rock.",
+   "stands": [
+    {"stand":"canopy","at":[-425,1587],"y":20.5},
+    {"stand":"canopy","at":[-403,1625],"y":20},
+    {"stand":"canopy","at":[-401,1680],"y":22.1},
+    {"stand":"canopy","at":[-433,1697],"y":22.7},
+    {"stand":"canopy","at":[-394,1705],"y":26.7},
+    {"stand":"fernbank","at":[-407,1671],"y":20.9},
+    {"stand":"fernbank","at":[-424,1707],"y":24.7},
+    {"stand":"cycads","at":[-461,1588],"y":15.6},
+    {"stand":"lowfern","at":[-447,1608],"y":19.3},
+    {"stand":"lowfern","at":[-426,1618],"y":19.9},
+    {"stand":"hedge","at":[-470,1706],"y":23.2},
+    {"stand":"hedge","at":[-498,1696],"y":20},
+    {"stand":"canopy","at":[-520,1690],"y":15.6}
+   ],
+   "clearings": [
+    {"id":"hearth","at":[-428,1650],"r":17,"ground":"swept earth, a ring of flat stones","y":19.5},
+    {"id":"stairhead","at":[-484,1667],"r":9,"ground":"cut rock and slabs","y":18.4}
+   ],
+   "landmarks": [
+    {"id":"roofs","name":"Three roofs of leaves","at":[-441,1676],"size":[5,3.2,4],"asset":"NEW leaf_roof x3","faces":"the hearth","above":"three ribbed brown squares in a ring, up the screen from the hearth; one goes round them, not under","y":20.4},
+    {"id":"sledge","name":"The guardian on the sledge, half finished","at":[-462,1634],"size":[11,5,5],"asset":"NEW sledge + half_guardian","faces":"the sea","above":"a man of stone to the waist, the rest a block, on two long beams; four ropes run over the grass to where the haulers dropped them","y":19},
+    {"id":"dry_stair","name":"The Dry Stair","at":[-488,1668],"size":[12,7.3,6.4],"asset":"NEW rock_door + assets/shore/stair.glb","faces":"east, to the camp","above":"a pit cut into pale rock, each step darker than the last: the one black thing in a bright place","mouth":"deep","y":18}
+   ],
+   "creatures": [],
+   "chests": [],
+   "refuge": {"zone":"carvercamp","at":[-428,1650],"r":17},
+   "mouth": {"dungeon":"deep","at":[-488,1668]},
+   "length_m": 160,
+   "minutes": 0.6
+  },
+  {
+   "order": 8,
+   "section": "southwest",
+   "id": "fernsteps",
+   "name": "The Fern Steps",
+   "piece": 4,
+   "detail": "full",
+   "danger": 2,
+   "palette": "water",
+   "screen": "the path runs up and to the left; the stream and its falls lie on its right, up the screen, their faces to him",
+   "ways": [["ferns",0,614]],
+   "outline": [[-262,950],[-250,880],[-160,900],[-130,1040],[-140,1180],[-170,1300],[-230,1400],[-290,1420],[-310,1380],[-290,1300],[-290,1180],[-280,1090],[-285,1010]],
+   "picture": "Three pools one below the other, each another green, with white water between them and round fern crowns like wheels beside the path.",
+   "stands": [
+    {"stand":"fernbank","at":[-247,1001],"y":45.2},
+    {"stand":"fernbank","at":[-254,1030],"y":44.2},
+    {"stand":"fernbank","at":[-225,1036],"y":43.6},
+    {"stand":"fernbank","at":[-211,1069],"y":41.9},
+    {"stand":"fernbank","at":[-206,1131],"y":39.1},
+    {"stand":"fernbank","at":[-222,1198],"y":37.9},
+    {"stand":"fernbank","at":[-251,1221],"y":37.6},
+    {"stand":"fernbank","at":[-241,1269],"y":36.8},
+    {"stand":"fernbank","at":[-269,1331],"y":32.4},
+    {"stand":"fernbank","at":[-268,1384],"y":28.5},
+    {"stand":"fernbank","at":[-300,1387],"y":26.9},
+    {"stand":"canopy","at":[-242,991],"y":45.5},
+    {"stand":"canopy","at":[-221,1022],"y":44.3},
+    {"stand":"canopy","at":[-196,1089],"y":40.7},
+    {"stand":"canopy","at":[-195,1118],"y":39.5},
+    {"stand":"canopy","at":[-255,1204],"y":37.8},
+    {"stand":"canopy","at":[-228,1257],"y":37.2},
+    {"stand":"canopy","at":[-273,1301],"y":34.5},
+    {"stand":"canopy","at":[-245,1363],"y":31.2},
+    {"stand":"canopy","at":[-305,1381],"y":27},
+    {"stand":"wet","at":[-232,1061],"y":42.5},
+    {"stand":"wet","at":[-238,1181],"y":38.1},
+    {"stand":"lowfern","at":[-270,999],"y":45.4},
+    {"stand":"lowfern","at":[-208,1107],"y":39.9},
+    {"stand":"lowfern","at":[-229,1212],"y":37.8},
+    {"stand":"lowfern","at":[-253,1242],"y":37.3},
+    {"stand":"lowfern","at":[-260,1287],"y":35.7},
+    {"stand":"lowfern","at":[-249,1318],"y":34},
+    {"stand":"lowfern","at":[-272,1358],"y":30.1},
+    {"stand":"lowfern","at":[-282,1394],"y":27.3}
+   ],
+   "clearings": [
+    {"id":"middle_pool","at":[-228,1083],"r":9,"ground":"wet rock, pebbles, moss","y":41.3},
+    {"id":"low_pool","at":[-227,1163],"r":14,"ground":"trodden earth and pebbles","y":38.4}
+   ],
+   "landmarks": [
+    {"id":"fall_1","name":"Upper step, 2 m","at":[-248,1057],"size":[6,2,3],"asset":"assets/shore/shelf.glb","faces":"the path","above":"a white line, and below it rings in green water","on":"water","y":42.9},
+    {"id":"fall_2","name":"Middle step, 5.5 m: one can walk in behind it","at":[-243,1087],"size":[14.3,7.9,12.6],"asset":"assets/shore/grotto.glb","faces":"the path","above":"the stream on top of the rock, the white sheet, the pool: all three in one picture, because the land drops toward him","on":"water","y":41.3},
+    {"id":"fall_3","name":"Lower step, 2 m","at":[-236,1122],"size":[6,2,3],"asset":"assets/shore/shelf.glb","faces":"the path","above":"a second white line; the stream ends in a dark crack","on":"water","y":39.6}
+   ],
+   "creatures": [
+    {"id":"steps_pack","slot":"pack_1","count":4,"at":[-226,1162],"r":5,"zone":"fernsteps","y":38.4}
+   ],
+   "chests": [
+    {"id":"behind_water","at":[-246,1087],"hidden":"in the hollow of the rock behind the middle fall; its iron glints through the water","zone":"fernsteps","guard":"steps_pack","covered":true,"y":41.3}
+   ],
+   "length_m": 614,
+   "minutes": 2.2
+  },
+  {
+   "order": 9,
+   "section": "southwest",
+   "id": "yard",
+   "name": "The Carvers' Yard",
+   "piece": 5,
+   "detail": "full",
+   "danger": 4,
+   "palette": "quarry",
+   "screen": "the track runs up and to the left, then past the floor; the cut rock stands at the top of the picture",
+   "ways": [["yard",75,420]],
+   "outline": [[-500,1720],[-370,1720],[-330,1780],[-240,1810],[-235,1930],[-260,1990],[-420,1990],[-430,1900],[-430,1800]],
+   "picture": "A white floor of stone chips, and giants of stone lying round it, still half in the rock, one of which breathes.",
+   "stands": [
+    {"stand":"canopy","at":[-385,1733],"y":34.6},
+    {"stand":"canopy","at":[-417,1755],"y":37.6},
+    {"stand":"canopy","at":[-373,1769],"y":46.4},
+    {"stand":"canopy","at":[-404,1793],"y":50},
+    {"stand":"canopy","at":[-370,1960],"y":47.7},
+    {"stand":"canopy","at":[-412,1942],"y":62.3},
+    {"stand":"canopy","at":[-424,1954],"y":62.2},
+    {"stand":"fernbank","at":[-386,1754],"y":40.6},
+    {"stand":"fernbank","at":[-372,1790],"y":52.4},
+    {"stand":"fernbank","at":[-404,1976],"y":51.5},
+    {"stand":"canopy","at":[-262,1842],"y":65},
+    {"stand":"canopy","at":[-262,1872],"y":62.7},
+    {"stand":"hedge","at":[-284,1816],"y":61.7},
+    {"stand":"lowfern","at":[-318,1832],"y":64.7}
+   ],
+   "clearings": [
+    {"id":"quarry_floor","at":[-308,1856],"r":19,"ground":"pale chips of stone on earth, level, nothing on it higher than a hand","y":68.8}
+   ],
+   "landmarks": [
+    {"id":"half_1","name":"Half a guardian, head and one arm out of the rock","at":[-294,1883],"size":[8,6,5],"asset":"NEW half_guardian","faces":"the floor","above":"a great face on its side at the top of the picture, chisel lines fanning round it like rays","y":64.6},
+    {"id":"half_2","name":"A back and a foot, the rest still mountain","at":[-315,1888],"size":[8,6,5],"asset":"NEW half_guardian","faces":"the floor","above":"long smooth curves in rough rock","y":66.1},
+    {"id":"quarry_wall","name":"The cut wall","at":[-304,1897],"size":[11.4,5.1,5],"asset":"assets/shore/cliff.glb x3","faces":"the floor","above":"straight steps in the rock: nothing else in the jungle is straight","y":59.7}
+   ],
+   "creatures": [
+    {"id":"yard_lone","slot":"lone_1","count":1,"at":[-308,1856],"r":12,"zone":"carveryard","lone":true,"y":68.8}
+   ],
+   "chests": [
+    {"id":"half_guard","at":[-284,1877],"hidden":"in the crook of the stone arm, where the chisels lie","zone":"carveryard","guard":"yard_lone","y":65}
+   ],
+   "length_m": 345,
+   "minutes": 1.3
+  },
+  {
+   "order": 10,
+   "section": "southwest",
+   "id": "falls",
+   "name": "The Wet Cliffs and the White Falls",
+   "piece": 6,
+   "detail": "full",
+   "danger": 2,
+   "palette": "water",
+   "screen": "the path runs up and to the right; the cliff and the sea lie to its left, where the land drops away up the screen",
+   "ways": [["northshore",0,720]],
+   "outline": [[-400,712],[-458,690],[-470,640],[-640,690],[-800,660],[-960,640],[-1060,680],[-1080,790],[-1000,830],[-900,840],[-760,840],[-640,860],[-500,820],[-408,790]],
+   "picture": "A river that reaches the edge of the land beside his feet and is gone; far below it white water spreads on turquoise, with a piece of rainbow over it.",
+   "stands": [
+    {"stand":"canopy","at":[-475,735],"y":69.1},
+    {"stand":"canopy","at":[-496,782],"y":63.6},
+    {"stand":"canopy","at":[-527,752],"y":68.5},
+    {"stand":"canopy","at":[-621,772],"y":61.5},
+    {"stand":"canopy","at":[-662,807],"y":55.7},
+    {"stand":"canopy","at":[-693,760],"y":59.2},
+    {"stand":"canopy","at":[-743,787],"y":53.8},
+    {"stand":"canopy","at":[-777,733],"y":57.8},
+    {"stand":"canopy","at":[-827,763],"y":54.2},
+    {"stand":"canopy","at":[-861,719],"y":57.1},
+    {"stand":"fernbank","at":[-457,736],"y":67.5},
+    {"stand":"fernbank","at":[-482,768],"y":65.8},
+    {"stand":"fernbank","at":[-641,778],"y":60.4},
+    {"stand":"fernbank","at":[-683,794],"y":56},
+    {"stand":"fernbank","at":[-716,763],"y":57.2},
+    {"stand":"fernbank","at":[-765,770],"y":54.5},
+    {"stand":"fernbank","at":[-800,735],"y":56.7},
+    {"stand":"fernbank","at":[-846,749],"y":55.1},
+    {"stand":"fernbank","at":[-953,734],"y":54.7},
+    {"stand":"wet","at":[-911,728],"y":53.4},
+    {"stand":"wet","at":[-941,732],"y":53.6},
+    {"stand":"lowfern","at":[-549,784],"y":61},
+    {"stand":"lowfern","at":[-573,790],"y":59.3},
+    {"stand":"lowfern","at":[-600,781],"y":60.4},
+    {"stand":"lowfern","at":[-985,759],"y":53.4},
+    {"stand":"lowfern","at":[-1009,764],"y":53.2},
+    {"stand":"lowfern","at":[-1061,760],"y":53.6}
+   ],
+   "clearings": [
+    {"id":"falls_terrace","at":[-985,750],"r":18,"ground":"short moss on flat rock","y":54.1},
+    {"id":"falls_lip","at":[-922,798],"r":7,"ground":"wet bare rock, the edge of the land","y":50.2}
+   ],
+   "sights": [
+    {"id":"lip_sea","why":"the foot of the falls and the sea, in the normal view","from":[-922,803],"deck":49,"built":80,"to":[-928,874],"top":0,"view":"normal","yaw":165}
+   ],
+   "landmarks": [
+    {"id":"white_falls","name":"The White Falls: a step of 6 m, then 38 m into the sea","at":[-899,836],"size":[16,44,8],"asset":"assets/shore/cliff.glb x8 + two sheets by falls.mjs","faces":"the sea","above":"he stands on the lip: dark water slides to an edge, and the next thing in the picture is foam forty metres down","on":"water","y":36.1},
+    {"id":"warm_stones","name":"The Warm Stones: nine flat stones through the river","at":[-925,740],"size":[14,0.5,2],"asset":"assets/shore/slab.glb x9","above":"nine pale dots across a smooth band, steam curling between them","on":"water","y":52.6},
+    {"id":"shell_ring","name":"The ring of shells","at":[-985,750],"size":[8,0.1,8],"asset":"NEW watch_floor, its middle piece only","above":"one carved shell in the moss, as wide as four men, worn by feet","bare":true,"y":54.1}
+   ],
+   "creatures": [
+    {"id":"falls_pack","slot":"pack_2","count":5,"at":[-985,750],"r":6,"zone":"whitefalls","y":54.1}
+   ],
+   "chests": [
+    {"id":"ledge","at":[-921,799],"hidden":"on the wet ledge beside the lip, behind the spray of the upper step","zone":"whitefalls","guard":"falls_pack","y":50.2}
+   ],
+   "length_m": 720,
+   "minutes": 2.6
+  },
+  {
+   "order": 11,
+   "section": "southwest",
+   "id": "cove",
+   "name": "Raftmakers' Cove",
+   "piece": 7,
+   "detail": "full",
+   "danger": 3,
+   "palette": "strand",
+   "screen": "the path runs up and to the right; the little beach and the sea lie to its left",
+   "ways": [["northshore",720,1200]],
+   "outline": [[-1080,790],[-1060,680],[-1200,760],[-1330,800],[-1480,880],[-1530,950],[-1480,1010],[-1380,1000],[-1290,960],[-1240,900],[-1180,860]],
+   "picture": "A small pale bay with rafts lying in rows, all pointing the same way, none of them with a track down to the water.",
+   "stands": [
+    {"stand":"canopy","at":[-1107,763],"y":52.4},
+    {"stand":"canopy","at":[-1142,774],"y":49.6},
+    {"stand":"canopy","at":[-1180,789],"y":45.5},
+    {"stand":"canopy","at":[-1221,807],"y":40},
+    {"stand":"canopy","at":[-1258,825],"y":33.7},
+    {"stand":"canopy","at":[-1397,899],"y":9.3},
+    {"stand":"canopy","at":[-1435,924],"y":6.3},
+    {"stand":"canopy","at":[-1470,953],"y":4.9},
+    {"stand":"fernbank","at":[-1122,775],"y":50.4},
+    {"stand":"fernbank","at":[-1151,808],"y":47},
+    {"stand":"fernbank","at":[-1198,804],"y":42.9},
+    {"stand":"fernbank","at":[-1237,822],"y":37.4},
+    {"stand":"fernbank","at":[-1287,847],"y":26.1},
+    {"stand":"fernbank","at":[-1446,944],"y":4.7},
+    {"stand":"cycads","at":[-1369,885],"y":10.1},
+    {"stand":"cycads","at":[-1481,968],"y":4.1},
+    {"stand":"lowfern","at":[-1129,796],"y":48.7},
+    {"stand":"lowfern","at":[-1179,816],"y":44.5},
+    {"stand":"lowfern","at":[-1220,834],"y":40},
+    {"stand":"lowfern","at":[-1407,920],"y":6.3},
+    {"stand":"lowfern","at":[-1446,968],"y":3.1}
+   ],
+   "clearings": [
+    {"id":"cove_sand","at":[-1388,958],"r":20,"ground":"pale sand, chips of wood","y":3.3}
+   ],
+   "sights": [
+    {"id":"cove_surf","why":"the surf of the cove, in the normal view","from":[-1392,990],"to":[-1398,1001],"top":0,"view":"normal"}
+   ],
+   "landmarks": [
+    {"id":"great_raft","name":"The great raft on its rollers","at":[-1366,932],"size":[9,2.5,6],"asset":"NEW raft","faces":"the island","above":"a grid of logs and lashings, half of it still missing: a drawing of a raft","y":5.8},
+    {"id":"hull","name":"A broken hull, ribs up","at":[-1412,958],"size":[8,2.6,3.5],"asset":"NEW raft (its second part)","faces":"the island","above":"a row of ribs like an open hand, their shadows longer than they are","y":3.2}
+   ],
+   "creatures": [
+    {"id":"cove_water","slot":"pack_water","count":3,"at":[-1388,974],"r":6,"zone":"cove","needs":"shallows and trough as on the Strand","y":2.3}
+   ],
+   "chests": [
+    {"id":"under_raft","at":[-1351,928],"hidden":"behind the great raft, under the logs that were to finish it","zone":"cove","guard":"cove_water","y":6.2}
+   ],
+   "length_m": 480,
+   "minutes": 1.7
+  },
+  {
+   "order": 12,
+   "section": "southwest",
+   "id": "drowned",
+   "name": "The Drowned Steps",
+   "piece": 7,
+   "detail": "full",
+   "danger": 4,
+   "palette": "tidewood",
+   "yaw": 225,
+   "screen": "the view has turned a quarter (looking south-east): the path runs up and to the right, the stair and the sea lie up and to the left",
+   "ways": [["northshore",1200,1562]],
+   "outline": [[-1480,1010],[-1530,950],[-1620,1000],[-1740,1130],[-1760,1280],[-1730,1380],[-1600,1400],[-1540,1340],[-1550,1200],[-1560,1100]],
+   "picture": "A carved stair going down into green glass: with every breath of the sea two more steps are seen, and then they are gone.",
+   "stands": [
+    {"stand":"canopy","at":[-1533,990],"y":7.3},
+    {"stand":"canopy","at":[-1564,1012],"y":10.1},
+    {"stand":"canopy","at":[-1597,1040],"y":12},
+    {"stand":"canopy","at":[-1625,1079],"y":11.9},
+    {"stand":"canopy","at":[-1647,1121],"y":11.8},
+    {"stand":"canopy","at":[-1666,1162],"y":12},
+    {"stand":"canopy","at":[-1684,1205],"y":12.3},
+    {"stand":"fernbank","at":[-1544,1007],"y":7.7},
+    {"stand":"fernbank","at":[-1605,1063],"y":10.9},
+    {"stand":"fernbank","at":[-1648,1145],"y":10.2},
+    {"stand":"lowfern","at":[-1540,1026],"y":6.5},
+    {"stand":"lowfern","at":[-1580,1040],"y":9.5},
+    {"stand":"lowfern","at":[-1622,1099],"y":9.7},
+    {"stand":"lowfern","at":[-1660,1182],"y":9.7},
+    {"stand":"lowfern","at":[-1677,1229],"y":10.8},
+    {"stand":"mangroves","at":[-1564,1057],"y":7.1},
+    {"stand":"mangroves","at":[-1586,1091],"y":7.1},
+    {"stand":"mangroves","at":[-1610,1132],"y":6.9},
+    {"stand":"mangroves","at":[-1623,1175],"y":6.1},
+    {"stand":"mangroves","at":[-1641,1215],"y":6.5},
+    {"stand":"mangroves","at":[-1580,1256],"y":2.1},
+    {"stand":"mangroves","at":[-1574,1346],"y":3},
+    {"stand":"mangroves","at":[-1606,1380],"y":4.4},
+    {"stand":"wet","at":[-1606,1246],"y":3.6}
+   ],
+   "clearings": [
+    {"id":"landing","at":[-1600,1312],"r":16,"ground":"carved slabs under ankle-deep water, sand between them","y":5}
+   ],
+   "sights": [
+    {"id":"landing_sea","why":"the drowned steps and the sea behind them, in the normal view","from":[-1588,1312],"to":[-1580,1318],"top":0,"view":"normal","yaw":225,"deck":0.3}
+   ],
+   "landmarks": [
+    {"id":"drowned_stair","name":"The Drowned Steps: a hewn stair 9 m wide from the path down to the tide","at":[-1660,1306],"size":[9,8,40],"asset":"assets/shore/stair.glb x4","faces":"east, to the sea","above":"a ladder of light bands that turn green one by one","y":12.2},
+    {"id":"last_step","name":"The Last Step, the mouth of the Black Breath","at":[-1632,1330],"size":[6,4,5],"asset":"assets/shore/hollow.glb","faces":"east, to the sea","above":"a round black hole beside the lowest dry step; foam is drawn into it and blown out again","mouth":"breath","y":8.7}
+   ],
+   "creatures": [
+    {"id":"steps_water","slot":"pack_water","count":4,"at":[-1592,1306],"r":6,"zone":"mangrove","needs":"the landing cut down to the height of the sea, its outer half .4 m under water","y":4.2}
+   ],
+   "chests": [
+    {"id":"side_niche","at":[-1654,1287],"hidden":"in a niche of the stair wall, dry only when the sea breathes in","zone":"mangrove","guard":"steps_water","y":10.1}
+   ],
+   "mouth": {"dungeon":"breath","at":[-1632,1330]},
+   "length_m": 362,
+   "minutes": 1.3
+  },
+  {
+   "order": 13,
+   "section": "southwest",
+   "id": "island",
+   "name": "Coming up on the island",
+   "piece": 8,
+   "detail": "brief",
+   "danger": 5,
+   "palette": "strand",
+   "ways": [],
+   "built_place": "shore",
+   "screen": "its own cameras (js/views.js); nothing is changed",
+   "outline": [[-1190,1150],[-1130,1060],[-980,1060],[-920,1170],[-930,1330],[-1165,1330]],
+   "picture": "A flooded stair, a strip of daylight, and in the sand before him a print with three toes, longer than he is.",
+   "stands": [],
+   "clearings": [],
+   "landmarks": [
+    {"id":"tide_stair","name":"Top of the flooded stair (in work: Marlow)","at":[-1146,1292],"size":[10.6,3.1,7.7],"asset":"see tools/vista/shore","faces":"east, along the beach","above":"as built","on":"edge","y":2.7}
+   ],
+   "creatures": [],
+   "chests": [],
+   "built_note": "The Lost Shore stays as it is. It is the only place in the section with dinosaurs, alive or carved. Animals, chests and perches: game/vista/assets/shore/anchors.json, counted from [-1050,1290].",
+   "length_m": 0,
+   "minutes": 0
+  },
+  {
+   "order": 14,
+   "section": "southwest",
+   "id": "inn",
+   "name": "The Lone Fig and the trodden plain",
+   "piece": 9,
+   "detail": "brief",
+   "danger": 4,
+   "palette": "glade",
+   "screen": "the path runs up and to the right out of the trees",
+   "ways": [["innway",170,615]],
+   "outline": [[-1740,1130],[-1620,1000],[-1700,900],[-1850,740],[-1960,690],[-2060,720],[-2440,740],[-2450,920],[-2300,1020],[-2100,1020],[-1960,880],[-1850,980]],
+   "picture": "Short grass with black pools in it like ink, and crossing all of it the shadow of a single tree.",
+   "stands": [
+    {"stand":"canopy","at":[-1741,1099],"y":34.4},
+    {"stand":"canopy","at":[-1718,1049],"y":32.7},
+    {"stand":"canopy","at":[-1776,1008],"y":42.9},
+    {"stand":"canopy","at":[-1773,937],"y":47.8},
+    {"stand":"wet","at":[-2120,975],"y":71.6},
+    {"stand":"wet","at":[-2240,780],"y":64.2}
+   ],
+   "clearings": [
+    {"id":"horn_plain","at":[-2200,880],"r":90,"ground":"grass trodden flat, black pools","y":62.2}
+   ],
+   "landmarks": [
+    {"id":"lone_fig","name":"The Lone Fig","at":[-1965,800],"size":[70,62,70],"asset":"NEW great_fig","above":"first only its shade, a hundred steps of it; then roots like walls with lamps between them. The eye stays under the crown, which begins 25 m up","y":68.6}
+   ],
+   "creatures": [
+    {"id":"plain_pack","slot":"pack_1","count":8,"at":[-2120,890],"r":7,"extra":true,"y":62.6},
+    {"id":"plain_lone","slot":"lone_2","count":1,"at":[-2250,870],"r":12,"extra":true,"lone":true,"y":62.2}
+   ],
+   "chests": [],
+   "refuge": {"zone":"treeinn","at":[-1965,765],"r":12},
+   "length_m": 445,
+   "minutes": 1.6
+  },
+  {
+   "order": 15,
+   "section": "southwest",
+   "id": "terraces",
+   "name": "The Sun Terraces",
+   "piece": 9,
+   "detail": "brief",
+   "danger": 4,
+   "palette": "quarry",
+   "screen": "the track runs up and to the right, along the hill",
+   "ways": [["yard",420,787]],
+   "outline": [[-420,1990],[-430,1900],[-560,1990],[-700,2060],[-900,2060],[-930,2200],[-800,2270],[-650,2250],[-560,2130]],
+   "picture": "Green steps in long curves, like the lines of a map drawn on the hill itself.",
+   "stands": [
+    {"stand":"canopy","at":[-490,1997],"y":89},
+    {"stand":"canopy","at":[-505,2050],"y":92.2},
+    {"stand":"canopy","at":[-558,2038],"y":109.1},
+    {"stand":"cycads","at":[-652,2094],"y":128.8},
+    {"stand":"cycads","at":[-696,2141],"y":142.5}
+   ],
+   "clearings": [
+    {"id":"grass_steps","at":[-780,2150],"r":60,"ground":"grass steps 1.5 m high, kept short by the wind","y":148.8}
+   ],
+   "landmarks": [
+    {"id":"tomb_door","name":"The door of the Masters' Tombs","at":[-780,2165],"size":[12,7.3,6.4],"asset":"NEW rock_door","faces":"north-east, to him","above":"a dark square in the lowest green step","mouth":"tombs","y":148.1}
+   ],
+   "creatures": [],
+   "chests": [],
+   "mouth": {"dungeon":"tombs","at":[-780,2165]},
+   "length_m": 367,
+   "minutes": 1.3
+  },
+  {
+   "order": 16,
+   "section": "southwest",
+   "id": "kettle",
+   "name": "The Kettle Hills",
+   "piece": 10,
+   "detail": "brief",
+   "danger": 3,
+   "palette": "steam",
+   "screen": "the track runs up and to the right; down the south side straight up and to the left",
+   "ways": [["quarryway",345,1150],["stairsouth",0,330],["baths",0,690]],
+   "outline": [[-530,340],[-700,410],[-900,450],[-1090,420],[-1290,360],[-1460,310],[-1600,270],[-1760,250],[-2020,240],[-2030,560],[-1930,560],[-1940,350],[-1760,350],[-1600,370],[-1410,440],[-1380,600],[-1330,780],[-1270,760],[-1280,600],[-1290,500],[-1090,560],[-1060,660],[-990,650],[-960,590],[-700,530],[-540,450]],
+   "picture": "White steam that drifts over wet steps and opens for a moment on green far below.",
+   "stands": [
+    {"stand":"hedge","at":[-909,512],"y":74.3},
+    {"stand":"hedge","at":[-1068,536],"y":76.6},
+    {"stand":"hedge","at":[-1128,469],"y":112.3},
+    {"stand":"wet","at":[-982,523],"y":61.3}
+   ],
+   "clearings": [
+    {"id":"upper_landing","at":[-1335,450],"r":14,"ground":"wet worn steps, warm to the hand","y":144.6}
+   ],
+   "sights": [
+    {"id":"pass_sea","why":"from the top of the pass the Hollow Sea, for whoever comes from the rain city","from":[-1334,500],"to":[-1250,1130],"top":0,"view":"lookout","yaw":180}
+   ],
+   "landmarks": [
+    {"id":"steam_stair","name":"The Steam Stair","at":[-1335,425],"size":[6,60,160],"asset":"assets/shore/stair.glb x12","faces":"south, to the sea","above":"a dark wet ribbon, one side in drizzle, one in sun: the line lies across the upper landing","y":130.1},
+    {"id":"honey_ford","name":"Honey Ford","at":[-978,540],"size":[15,0.4,6],"asset":"assets/shore/slab.glb x7","above":"pale stones, steam, butterflies on them","on":"water","y":62.2},
+    {"id":"warm_room","name":"The Warm Room, asleep until the Furnace Ways wake it","at":[-1985,290],"size":[9,6,9],"asset":"NEW warm_room","faces":"south","above":"a green dome with one round hole, and when it is awake smoke out of it","y":100.4}
+   ],
+   "creatures": [
+    {"id":"landing_pack","slot":"hill_pack","count":5,"at":[-1335,450],"r":4,"zone":"steamstair","y":144.6}
+   ],
+   "chests": [
+    {"id":"customs_post","at":[-1327,464],"hidden":"under the fallen roof of the customs post","zone":"steamstair","guard":"landing_pack","y":143.2}
+   ],
+   "length_m": 1825,
+   "minutes": 6.6
+  },
+  {
+   "order": 17,
+   "section": "southwest",
+   "id": "delta",
+   "name": "The Slow Water",
+   "piece": 10,
+   "detail": "brief",
+   "danger": 3,
+   "palette": "reeds",
+   "screen": "the track runs up and to the left, then right along the coast",
+   "ways": [["marshway",440,2110]],
+   "outline": [[520,1670],[620,1660],[700,1800],[740,2000],[730,2380],[560,2400],[300,2340],[60,2290],[-60,2170],[-260,1990],[-235,1930],[-120,1940],[20,2080],[140,2190],[420,2240],[560,2270],[590,2120],[540,2000],[490,1850]],
+   "picture": "Lanes of still water between straw-coloured reeds: a maze he sees from above and cannot read from within.",
+   "stands": [
+    {"stand":"reedbed","at":[555,1773],"y":5.6},
+    {"stand":"reedbed","at":[580,1812],"y":4.5},
+    {"stand":"reedbed","at":[558,1855],"y":3.9},
+    {"stand":"reedbed","at":[590,1889],"y":4.5},
+    {"stand":"reedbed","at":[580,1944],"y":5.9},
+    {"stand":"reedbed","at":[585,2328],"y":4.8},
+    {"stand":"reedbed","at":[419,2312],"y":4.5},
+    {"stand":"reedbed","at":[297,2264],"y":3.3}
+   ],
+   "clearings": [
+    {"id":"maze_heart","at":[572,1880],"r":14,"ground":"mud and sea grass","y":4.1}
+   ],
+   "landmarks": [
+    {"id":"sunk_milestone","name":"The milestone that only shows its number","at":[559,1723],"size":[1,2.4,0.6],"asset":"NEW waystone, sunk","faces":"the road","above":"the top of a stone in a ring of still water","y":4.3},
+    {"id":"stilt_house","name":"The house on stilts","at":[654,2245],"size":[6,6,5],"asset":"NEW stilt_house","faces":"the path","above":"a reed roof over its own reflection","y":3}
+   ],
+   "creatures": [
+    {"id":"reed_water","slot":"pack_water","count":4,"at":[572,1880],"r":6,"zone":"reeds","needs":"lanes .4 m deep, one trough","y":4.1}
+   ],
+   "chests": [
+    {"id":"reed_boat","at":[604,1852],"hidden":"in a sunk boat, two lanes off the path","zone":"reeds","guard":"reed_water","y":4.6},
+    {"id":"reed_island","at":[545,1922],"hidden":"on a hump of dry mud inside a ring of reeds","zone":"reeds","guard":"reed_water","y":5}
+   ],
+   "length_m": 1670,
+   "minutes": 6.1
+  }
+ ]
+}
