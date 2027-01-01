@@ -35,9 +35,9 @@ Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` me
 | ground | `under` answers | state |
 |---|---|---|
 | the worn slabs of the Carved Road, clean | `slab` | in the game |
-| slabs and floor under wet leaves | `litter` | held, second trial; sounds as `earth` till then |
+| slabs and floor under wet leaves | `litter` | in the game since the second trial |
 | forest floor, trodden earth | `earth` | in the game, but only with `place:'green'` |
-| mud, the wet ground | `mud` | thrown out, new recordings to choose from; sounds as `earth` till then |
+| mud, the wet ground | `mud` | held, second trial; sounds as `earth` till then |
 | road dust, broken masonry | `paving`, `rubble` | in the game |
 | beach | `sand` | the owner is thinking about a pack |
 
@@ -63,9 +63,15 @@ Hooves are stone or mud by what the ear says is under them (`place.under`). Only
 
 ## The Haulers
 
-In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings to choose from lie in nine folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). No voice, no word, nothing that holds a note. The page tells every moment already, so nothing is asked of `roam-hauler.js`: what is cut goes into a file of its own beside `hauler-snd.js`, held, with the same names.
+In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings to choose from lie in nine folders (the listener has picked from them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). No voice, no word, nothing that holds a note. The page tells every moment already, so nothing is asked of `roam-hauler.js`: what is cut goes into a file of its own beside `hauler-snd.js`, held, with the same names.
 
-| told as | borrowed now | folder | how it will be cut |
+**Cut and held (2027-01-02, nobody has heard it):** `snd/fight/shore/hl-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/hauler-own-snd.js` answers the same words; while `haulers` stands in `HELD` (`js/unheard.js`) it is the borrowed voice. The one line that is still missing, in `roam-hauler.js` (`load`): `import('./hauler-snd.js')` becomes `import('./hauler-own-snd.js')`. Then `&unheard=1` plays them, and taking `haulers` out of `HELD` lets them in.
+
+- Both men tell the stamp; the second telling is dropped, so it is one. The rope's jerk begins .07 s after `tight` is told (told .04 s before the heels come down, while the rope is still rising), which is .03 s behind the stamp.
+- Each man has his own breaths and his own falls (even and odd takes). On earth one fall in three is the heavy one, `hl-down6`.
+- Stone or earth under their soles by what the ear says is there, as with the hogs.
+
+| told as | borrowed now | folder | how it is cut |
 |---|---|---|---|
 | `breath` | `club-breath` | `hauler-breath` | single breaths out, 8 or more; the two men never the same one, a few hundredths apart. Much quieter than the stamp and the rope |
 | `stamp` | `club-thud` | `hauler-stamp`, weight from `hauler-steps` | ONE blow for both, always from the same few takes: with `tight` it is the warning he learns |
@@ -80,9 +86,15 @@ In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings
 
 ## The Rope men
 
-In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recordings to choose from lie in seven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). `roam-ropeman.js` tells every moment already; what is cut goes into a file of its own beside `ropeman-snd.js`, held, with the same names.
+In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recordings to choose from lie in seven folders (the listener has picked from them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). `roam-ropeman.js` tells every moment already; what is cut goes into a file of its own beside `ropeman-snd.js`, held, with the same names.
 
-| told as | borrowed now | folder | how it will be cut |
+**Cut and held (2027-01-02, nobody has heard it):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js` answers the same words; while `ropemen` stands in `HELD` it is the borrowed voice. The one line that is still missing, in `roam-ropeman.js` (`load`): `import('./ropeman-snd.js')` becomes `import('./ropeman-own-snd.js')`.
+
+- One crossing for each turn told, `rm-slow` below two turns a second and `rm-quick` above.
+- The cord jumps tight .25 s after `throws`, when the hook has flown (`NUMBERS.hook.flies`; if that changes, `FLIES` in the sound file goes with it). Has the hook caught him before, that jerk is the only one.
+- Going away from him they go backward: a short scuff 10 dB under the foot, .09 s before the next foot is due by the last two. Never reversed.
+
+| told as | borrowed now | folder | how it is cut |
 |---|---|---|---|
 | `round` {rate} | `club-air` | `rope-sling` | one pass for each turn, never a loop: six slow, six quick, chosen by `rate`. It is his warning, so it stands clear of the jungle |
 | `looses` | `club-air`, `club-breath` | `rope-sling` 04, 05 | one longer pass that goes away |
@@ -96,7 +108,7 @@ In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recording
 
 ## The Quarry King
 
-He is being made (card in `design/world/first-green/creatures.md`); there is no sound file of his in the project yet. Recordings to choose from lie in eleven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). The air round the block never holds a pitch; he beats his chest once, never in time; he roars once in the whole fight.
+He is in the project since 6094a0a (card in `design/world/first-green/creatures.md`), every sound borrowed. Which names he needs, and how many of each, stands beside each line in `js/quarryking-snd.js` (`king-breath` 8, `king-sleep` 2, `king-cough` 6, `king-roar` 1 and so on): what is cut gets those names. Two are loops, `king-rope-air` and `king-block-drag`: there above all no tone and no hum that holds a pitch. Recordings to choose from lie in eleven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). The air round the block never holds a pitch; he beats his chest once, never in time; he roars once in the whole fight.
 
 | moment of the card | folder | how it will be cut |
 |---|---|---|

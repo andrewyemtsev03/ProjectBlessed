@@ -6,7 +6,7 @@ import {held} from './unheard.js';import {ShoreSound,hears,R} from './shore-snd.
 export {hears};
 export const LIST={'hog-grunt':9,'hog-breath':9/* 0-3 begin low in the throat, 4-8 are breath alone */,'hog-snort':3,'hog-squeal':6,'hog-die':3,'hog-stone':9,'hog-mud':8,'hog-scrape':3,'hog-skid':2,'hog-brake':2,'hog-clash':3,'hog-crash':2,'hog-fall':3,'hog-dazed':3,
  'club-air':3};/* the tusks going up: still borrowed, nobody has picked anything for it */
-const HARD=new Set(['stone','slab','paving','rock','tile','brick','wetstone','rubble','court','shards']);
+export const HARD=new Set(['stone','slab','paving','rock','tile','brick','wetstone','rubble','court','shards']);
 export class HogSound extends ShoreSound{
  // high: how much higher, and by as much shorter, than the Tusk hog: the Barn hog is 1.18 (roam-hog.js). Only what is the animal's own; the blade that meets it stays as it is
  constructor(ear,high=1){super(ear,LIST,12);this.high=high;this.answers=0}
