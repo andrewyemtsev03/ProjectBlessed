@@ -36,10 +36,10 @@ import {loadFoe} from '../assets/shore/foes/body.js';import {CLIPS} from './stal
 const FAR=30/* metres from the camera: beyond, the form with fewer triangles */;
 // [what is said, what it does in the water, from which depth]; back again .10 m sooner
 const WET={stand:['float',.72],walk:['wade',.12,'swim',.85],rush_sand:['swim',.30],bask:['float',.45],notice:['rise',.60],die:['die_water',.72]},DRY={float:['stand',.62],swim:['rush_sand',.20],wade:['walk',.06]},WORDS={idle:'stand',run:'rush_sand',circle:'walk',rest:'bask',down:'toppled',up:'get_up'},LASTS=/^(stand|walk|rush_sand|bask|float|swim|wade)$/;
-const cl=x=>Math.max(0,Math.min(1,x));let many=0;
+const cl=x=>Math.max(0,Math.min(1,x));let many=0,clock=0;const ALL=[]/* all of them in the page, so that one takes notice of another without the rules having to say so (as js/flyer.js) */,NEAR=7/* metres */;
 export async function create({assets,seed=++many,size}={}){return new Stalker(await loadFoe({assets,kind:'stalker',feel:{see:'foe'}/* it opens round the hero when it stands before him */}),{seed,size})}
 export class Stalker{
- constructor(b,{seed=1,size}={}){this.b=b;this.root=b.root;this.bones=b.bones;this.points=b.points;this.mesh=b.mesh;this.meshes=b.meshes;this.bend=b.bend;const p=this.pose=new Pose(b.bones,probe(b.bend,Object.keys(b.bones)),seed),R=p.rnd;R();R();p.quick=1+(R()-.5)*.16;this.size=size??1+(R()-.5)*.09;this.fn=[];p.say=(n,d)=>{if(!this.fn.length)return;const r=this.root;for(const f of this.fn)f(n,{x:r.position.x,y:r.position.y,z:r.position.z,face:r.rotation.y,clip:p.name,...d})};this.first=true;this.wets=true;this.said='stand';this.last=R()<.5?1:-1;this.at={sail:[0,0,0],belly:[0,0,0],jaws:[0,0,0],tail:[0,0,0]}}
+ constructor(b,{seed=1,size}={}){this.b=b;this.root=b.root;this.bones=b.bones;this.points=b.points;this.mesh=b.mesh;this.meshes=b.meshes;this.bend=b.bend;const p=this.pose=new Pose(b.bones,probe(b.bend,Object.keys(b.bones)),seed),R=p.rnd;R();R();p.quick=1+(R()-.5)*.16;this.size=size??1+(R()-.5)*.09;this.fn=[];p.say=(n,d)=>{if(!this.fn.length)return;const r=this.root;for(const f of this.fn)f(n,{x:r.position.x,y:r.position.y,z:r.position.z,face:r.rotation.y,clip:p.name,...d})};this.first=true;this.wets=true;this.said='stand';this.last=R()<.5?1:-1;this.at={sail:[0,0,0],belly:[0,0,0],jaws:[0,0,0],tail:[0,0,0]};this.jolt=null;this.seen=clock;for(let i=ALL.length;i--;)if(clock-ALL[i].seen>4000)ALL.splice(i,1);ALL.push(this)}
  set size(k){this.k=k;this.pose.scale=k;this.root.scale.setScalar(k)}get size(){return this.k}
  set water(w){this.pose.water=w}get water(){return this.pose.water}
  set dive(m){this.pose.dive=m}get dive(){return this.pose.dive}
@@ -48,10 +48,19 @@ export class Stalker{
  on(f){this.fn.push(f);return()=>{this.fn=this.fn.filter(g=>g!==f)}}
  place(x,y,z,face){const r=this.root;r.position.set(x,y,z);if(face!==undefined)r.rotation.y=face;return this}
  lookAt(x,y,z){const p=this.pose;if(x===null||x===undefined)p.to=null;else if(p.to){p.to[0]=x;p.to[1]=y;p.to[2]=z}else p.to=[x,y,z]}
- play(n,o={}){n=WORDS[n]||n;const p=this.pose;if(n==='snap_wind'||n==='turn'){const s=o.side||(this.last=-this.last);n+=s>0?'_l':'_r'}else if(n==='snap')n+=(o.side||(p.side||1))>0?'_l':'_r';if(!CLIPS[n])return 0;if(o.keep&&this.said===n)return CLIPS[n];this.said=n;this.o=o;const m=this.first?n:this.fits(n);return p.play(m,m===n?o:{...o,from:o.from&&LASTS.test(m)?o.from:0})}
+ // it lies where it lies, and the sea still moves it: metres and radians on top of its place, for one that floats dead. No sums over its bones
+ rocks(y,a){this.root.position.y+=y;this.root.rotation.z=a}
+ play(n,o={}){n=WORDS[n]||n;const p=this.pose;if(n==='snap_wind'||n==='turn'){const s=o.side||(this.last=-this.last);n+=s>0?'_l':'_r'}else if(n==='snap')n+=(o.side||(p.side||1))>0?'_l':'_r';if(!CLIPS[n])return 0;if(o.keep&&this.said===n)return CLIPS[n];this.said=n;this.o=o;const m=this.first?n:this.fits(n);return p.play(m,m===n||/^die/.test(m)?o:{...o,from:o.from&&LASTS.test(m)?o.from:0})}
  // the clip that belongs where it is now
  fits(n){if(!this.wets)return n;const d=this.pose.depth,now=this.pose.name,W=WET[n],D=DRY[n];/* up on its feet and watching somebody, it stays on them as long as they reach the ground */if(n==='stand'&&this.pose.to&&d<1.12&&now!=='float')return n;if(W){for(let i=W.length-2;i>=0;i-=2)if(d>W[i+1]-(now===W[i]?.10:0))return W[i];return n}if(D&&d<D[1]+(now===D[0]?.10:0))return D[0];if(n==='swim'&&d<.20)return'rush_sand';return n}
- hit(x,z,k=1){this.sore=.14;this.pose.struck(x,z,k)}
+ hit(x,z,k=1){this.sore=.14;this.pose.struck(x,z,k);this.shock(.35+.25*k)}
+ // the blow it dies of, before play('die'): which way it goes says how it falls
+ dies(x,z,k=1){this.pose.struck(x,z,k);this.pose.alive.ex=1;this.shock(1.15)}
+ // the ice has just let go of it: it shivers and shakes itself
+ thaws(){const l=this.pose.alive;l.act=null;l.force='thaw';l.next=.02+.3*this.pose.rnd()}
+ // one is struck, or dies: who is near feels it, the nearest first
+ shock(k){const r=this.root.position;for(const o of ALL){if(o===this||clock-o.seen>90||!o.root.visible)continue;const q=o.root.position,d=Math.hypot(q.x-r.x,q.z-r.z);if(d>NEAR)continue;const R=o.pose.rnd;o.jolt={t:.05+.03*d+.12*R(),x:r.x,z:r.z,k:k*(1.1-.12*d)*(.75+.5*R())}}}
+ minds(dt){this.seen=++clock;const J=this.jolt;if(!J||(J.t-=dt)>0)return;this.jolt=null;const n=this.pose.name;if(/^(die|toppled|get_up|held|shoved|snap_[lr]|surge|slap$)/.test(n))return;this.pose.startles(J.x,J.z,J.k*(/_wind/.test(n)?.3:1))}
  pace(){/* its feet see for themselves how fast it goes */}
  far(on){if(on!==this.thin){this.thin=on;this.b.far(on)}}
  hide(on=true){this.root.visible=!on}
@@ -63,6 +72,6 @@ export class Stalker{
  step(dt){const p=this.pose,r=this.root,q=this.now??={x:0,y:0,z:0,yaw:0};q.x=r.position.x;q.y=r.position.y;q.z=r.position.z;q.yaw=r.rotation.y;const dead=/^die/.test(p.name)&&p.over;this.lain=dead?(this.lain||0)+dt:0;
   if(this.lain<3||p.name==='die_water'&&p.level!==null/* the dead go on rocking on the water */){if(dt>0&&!this.first){if(p.over&&p.name==='stand')this.said='stand';/* it has come into the water, or out of it */if(LASTS.test(this.said)&&LASTS.test(p.name)||p.name==='die'&&p.k<.12){const m=this.fits(this.said);if(m!==p.name)p.play(m,{from:/^(float|stand)$/.test(m)?p.rnd():0})}}
    if(this.first){/* where it is first seen it is there already */Object.assign(p.root,q);p.level_();p.ground_(1);p.play(this.fits(this.said),{from:LASTS.test(this.said)?p.rnd():0,...this.o,fade:0})}p.step(dt,q)}
-  this.eyes(dt,p);this.b.step(this.first);this.first=false;if(p.pour>.02)for(const [k,n] of [['sail','Sail3'],['belly','Spine'],['jaws','Head'],['tail','Tail4']])p.toW(n,this.at[k]);
+  this.eyes(dt,p);this.b.step(this.first);this.first=false;if(dt>0)this.minds(dt);if(p.pour>.02)for(const [k,n] of [['sail','Sail3'],['belly','Spine'],['jaws','Head'],['tail','Tail4']])p.toW(n,this.at[k]);
   if(this.cam){const d=this.cam.position.distanceTo(r.position);this.far(d>FAR*this.k-(this.thin?2:0))}}
 }

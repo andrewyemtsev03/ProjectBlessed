@@ -1,0 +1,6 @@
+// What the poses alone take the processor, older file against the one in the game, in turns: five bodies in wet and dry, no page.   node cost2.mjs <older stalker-pose.js, with its neighbours beside it>
+import {pathToFileURL} from 'node:url';import {Beast,Pose,probe,skin,names} from './node.mjs';const Old=(await import(pathToFileURL(process.argv[2]).href)).Pose;
+const mk=(P,i)=>{const b=new Beast(i+1);b.pose=new P(b.bones,probe(skin,names),i+1);b.pose.water=i%2?.45:1.5;b.pose.ground=()=>0;b.pose.to=[0,1.2,0];return b};
+const S={old:[0,1,2,3,4].map(i=>mk(Old,i)),now:[0,1,2,3,4].map(i=>mk(Pose,i))},R={old:[],now:[]},D=[];const seq=['stand','wade','snap_wind_l','stand','swim','shoved','stand','float'];
+for(let k=0;k<130;k++){const T={};for(const w of k%2?['old','now']:['now','old']){const L=S[w];L.forEach((b,i)=>b.pose.play(seq[(k+i)%8],{}));const t=performance.now();for(let f=0;f<120;f++)for(const b of L){const v=b.pose.name==='swim'?4:b.pose.name==='wade'?1.6:0;b.at.z+=v/60;b.step(1/60)}T[w]=(performance.now()-t)/120;if(k>9)R[w].push(T[w])}if(k>9)D.push(T.now-T.old)}
+const m=a=>a.sort((x,y)=>x-y)[a.length>>1].toFixed(3);for(const w in R)console.log(w,'five bodies, ms a picture: middle',m(R[w]),' quickest',R[w][0].toFixed(3));console.log('turn by turn it takes more by',m(D));

@@ -12,8 +12,10 @@ Astra listened to the whole game (2027-01-01). These are her verdicts as the Dir
 | 2, the rest of the voices | heard, culled ("Verdict on the fourth batch" below): `tyrant-pain` `grunt` `lunge` `breath` `inhale` `stagger` `dazed` `die`, `club-pain` `heave` `dazed`, `last` |
 | 3, chest and haul | heard and kept, all of it (`haul` "excellent"). Somebody did speak in the chest: `mg_saddle` begins with the recordist reading out his number |
 | 4, blades in flesh, hide and horn | heard, culled ("Verdict on the fifth batch" below) |
-| 4, glass, oak and straw per weapon; more horn and hide | heard, culled ("Verdict on the sixth batch" below). The torch on glass and oak made anew and wired; the sword's scrape on horn made anew, NOT in the game; both wait for her ear |
-| 4, roll, equipment, swings; 5 | open |
+| 4, glass, oak and straw per weapon; more horn and hide | heard, culled ("Verdict on the sixth batch" below). Made anew and kept: the torch on glass and oak, `thornglass`. `sword-horn9-12` softened and switched on, `crowhit4`, `5` with quieter snaps: both kept |
+| 4, roll, equipment, swings, the Hook's chain, the weight of a step | heard, culled ("Verdict on the seventh batch" below): 110 of 121 kept. `hook/taut` made anew and kept |
+| 5, the creatures: flyers, runners, scorpion, stalker, the serpent's three warnings | heard, culled ("Verdict on the eighth batch" below): 58 kept, 32 out; what she sent back was made anew, heard and culled ("Verdict on the ninth batch" below). Open, small: openings of the Beast's deaths, one voice for the flyers |
+| 5, the things: the Hand, cave drips, Mjolnir, the Last Door, `dig0`, burn and frost ticks, the hero's relics | open |
 
 ## Group 1: pitched glass, the critical hit, the Hand's palm
 
@@ -40,19 +42,19 @@ To throw a take out: in `tools/vista/sound/real/real.py` put the takes that stay
 
 - `fight/shore/*-flesh*`: still a fist on a bag. Wanted: knife, broad blade, cleaver into melon or soaked leather, the withdrawal separately.
 - (Built, sixth batch.) `fight/weapon/*glass*`, `fight/more/*glass*`.
-- `fight/swing0-5`: one air cut re-pitched for every weapon. Wanted: separate knife, long blade and heavy sword passes with sleeve movement, several speeds.
-- `fight/roll0-2`: the same scrape and bright jingle every time.
-- Widow's Hook `chain_clink_*`, `chain_creak_02/03/05`: sing when slowed. Wanted: one whole gesture, chain thrown over stone, whipped taut, dragged back.
+- (Built, seventh batch.) `fight/swing0-5`: one air cut re-pitched for every weapon. Wanted: separate knife, long blade and heavy sword passes with sleeve movement, several speeds.
+- (Built, seventh batch.) `fight/roll0-2`: the same scrape and bright jingle every time.
+- (Built, seventh batch.) Widow's Hook `chain_clink_*`, `chain_creak_02/03/05`: sing when slowed. Wanted: one whole gesture, chain thrown over stone, whipped taut, dragged back.
 - (Built, sixth batch.) `fight/weapon/*wood*`, `fight/wheel/oak*`, `fight/crow/crowhit*`: blunt little knocks. The straw effigy must differ from a wheel.
 
 ## Group 5: flyers, runners, scorpion, stalker, the rest
 
-- Flyers `flyer-scream*`, `flyer-beat*`, `flyer-snap*`: a loose wooden board. Wanted: goose or swan take-off, single heavy wingbeats, leather snap. All four `flyer-beat` files reach their impact ~170 ms after the start: check against the downstroke.
+- (Built, eighth batch.) Flyers `flyer-scream*`, `flyer-beat*`, `flyer-snap*`: a loose wooden board. Wanted: goose or swan take-off, single heavy wingbeats, leather snap. All four `flyer-beat` files reach their impact ~170 ms after the start: check against the downstroke.
   - From the animator (merged 2027-01-01): the flyer's `beat` event fires at the TOP of the stroke and hands over `press` and `down`, in seconds. Hardest push (`press`): .31 s after the event gliding, .23 s climbing; wings fully down (`down`): .52 / .375 s. A beat takes .94 s (was .7). So the sound starts `press - .17` s after the event (.14 s gliding, .06 s climbing) as long as the files reach their impact ~170 ms in; new files: put in their own measured impact, divided by the playback rate. Look also at the fixed times and gaps of `beat` in `js/flyer-snd.js`: they were set for a beat of .7 s. `js/roam-flyer.js` hands `beat` on as `flaps` with the place only: `press` has to be passed along there first.
-- Runners `runner-yelp*`, `runner-bark*`: squeaky, repetition obvious in packs.
-- Scorpion `scorpion/hurt*`, `die0`, `growl*`: a gunshot and falling debris. Wanted: big-cat pain, snarls, wet impact, shell fracture on the tail.
-- Stalker `surf-rattle*`, `surf-choke*`: a small motor under water. Wanted: crocodile throat, water through nostrils.
-- Serpent `warnbite_*`, `warnloop_*`, `warnsweep_*`: interchangeable rattles. Wanted: bite = violent intake of breath, loop = scales tightening on earth, sweep = heavy sideways scrape.
+- (Built, eighth batch.) Runners `runner-yelp*`, `runner-bark*`: squeaky, repetition obvious in packs.
+- (Built, eighth batch.) Scorpion `scorpion/hurt*`, `die0`, `growl*`: a gunshot and falling debris. Wanted: big-cat pain, snarls, wet impact, shell fracture on the tail.
+- (Built, eighth batch.) Stalker `surf-rattle*`, `surf-choke*`: a small motor under water. Wanted: crocodile throat, water through nostrils.
+- (Built, eighth batch.) Serpent `warnbite_*`, `warnloop_*`, `warnsweep_*`: interchangeable rattles. Wanted: bite = violent intake of breath, loop = scales tightening on earth, sweep = heavy sideways scrape.
 - Hanged Man's Hand, activation: no emergence or grip sound. Wanted: forearm through shallow water, wet leather tightening, suction releasing.
 - `place/shore/cave_drip_*`: pitched hollow knocks. Wanted: real drops into shallow pools.
 - `mjolnir/mjolnir-spin*`; `fight/door/dr_warn_pull*`, `clap*`, `brace*`; `fight/wheel/dig0`.
@@ -202,6 +204,131 @@ Her word on the old ones: "a fist striking a bag; the sword lacks penetration an
 
 The pushed cut of `sword-flesh`, by take (the other sets begin further on in the same row): 0, 5 `fs_752214`; 1, 4, 8 `fs_760374`; 2, 7 `fs_594781`; 3 `fs_737310`; 6, 9 `fs_737308`. The pull of `out`: 2 `fs_411742`; 4 `fs_635049`; 5 `fs_637641`; the others `fs_635045`. The rip of `hide`: 0-7 `fs_411683`, 8, 9 `fs_704771` (Thorn-iron: 5, 6). What made what, file by file: `tools/vista/sound/real/used.json`.
 
+### Verdict on the ninth batch, first part
+
+20 of 31 kept. "The Beast is the biggest improvement: the explosion has gone... lean, breathless and furious", and clearly not the Tyrant. Numbers are those of the ninth batch (below); files were renumbered after the cull, in the same order.
+
+| sound | out |
+|---|---|
+| `scorpion/hurt` | 3 a comic raspberry at the front; 5 mostly air, no throat |
+| `surf-rattle` | 1, 3 hollow knocks where the throat opens again, somebody tapping a pipe |
+| `surf-choke` | 4 hollow wooden clacks |
+| `runner-bark` | 6, 8 recognisably birds |
+| `runner-yelp` | 7 a nasal squawk, almost a duck |
+| `flyer-scream` | 3, 5 a parrot; 6 a deep bellow from a creature of another size |
+
+Kept whole: `scorpion/die` (1 the strongest), `growl`, `flyer-beat`, `flyer-snap`. Changed as she asked: in the stalker's kept rattles and chokes the spittle is 6 dB lower and the throat narrows by 11 dB where it shut by 17; the breath under it is as loud as it was.
+
+Later: the Beast's deaths each with an opening of its own (all three begin like a pain take); the flyers' voices as one species (the calls round 3 and 13 s of the flyers mix are the ones to match).
+
+### Ninth batch, first part: what she sent back of the eighth
+
+Not heard by the one who made them. Files that were kept are byte for byte the same and come first.
+
+| Files | New ones | What it is |
+|---|---|---|
+| `scorpion/hurt` | all, 0 to 5 | one tiger close to the microphone: a snarl pressed out through a throat that shuts on it, and the same animal's breath going on through its teeth. The pressure rises and gives, never evenly. No blow in it |
+| `scorpion/die` | all, 0 to 2, 2.1 s | the same throat: it begins, falters at .6 to .8 s, each time there is less voice and more air, and nobody pushes any more |
+| `shore/surf-rattle` | all, 0 to 3 | an alligator's sigh with its chest under it, out of a throat that shuts at uneven moments; a little spittle where it opens again. Lower and wetter than wind |
+| `shore/surf-choke` | 1 to 5 (0 is hers) | the same throat shut by the blow, and the air that gets past it in two or three uneven pieces. No blow, no lips, no nostrils |
+| `shore/runner-bark` | 5 to 8 | two herons, hoarse, slowed by a third to a half |
+| `shore/runner-yelp` | 4 to 7 | 4, 5, 6 breath knocked out (the cat of the kept ones, other moments), 7 a heron cut off |
+| `shore/flyer-scream` | 3 to 7 | 3, 5 a macaw, 4, 7 cockatoos in flight, 6 a cockatoo close: big parrots, whose throat is all gravel, slowed to half |
+
+Does it keep time like an engine? The strongest even beat in the loudness, 0 none to 1 a machine: the rattles she sent back .26 and .32 (one third of a take .57), the new ones 0 to .1. An alligator's bellow beats by itself (`fs_675513` at 13.2 s, twenty even strokes a second) and so does an egret's croak (.78): neither is used. How much throat there is in a voice, 0 wind to 1 a held note: the Tyrant's pain .42 to .54, the Beast's now .39 to .52, before .31 to .45.
+
+### Verdict on the eighth batch
+
+58 kept. The serpent's three warnings: all 18, "the strongest improvement in the batch"; she named 12 of 12 blind. All of `hit_tail` kept. Numbers are those of the eighth batch (below); files were renumbered after the cull, in the same order.
+
+| sound | out |
+|---|---|
+| `flyer-scream` | 0, 4 a small bird's squeal, almost comic |
+| `flyer-beat` | 1 a wooden knock after the push |
+| `flyer-snap` | 2 a crate breaking; 4, 6 a hollow pop |
+| `runner-bark` | 2, 4, 6 dogs |
+| `runner-yelp` | 0, 2, 4, 7 puppies; the knocked-out breath is what works |
+| `runner-wade` | 4 a hollow plop |
+| `scorpion/growl` | 1 a raspberry when played faster. The snarl between two blows now takes 2 and 3 (files 1 and 2) |
+| `surf-choke` | 0, 2, 3, 4 an explosive contact, then a comic cough or spit |
+| `scorpion/hurt` | all six: an explosion with the throat behind it. The old three are back until it is made anew |
+| `scorpion/die` | all three: thunder dying away, 2 with an electronic wobble. The old one is back: its exhausted breaths convinced more |
+| `surf-rattle` | all four: 0, 2 wind on a microphone, 1, 3 a small engine that accelerates. The old two are back |
+
+Wanted next. The Beast's pain and death: a close, dry, strained snarl with air escaping through the teeth; the death begins in the throat, falters and empties, 2.1 s; chest, throat and changing breath pressure, as the Tyrant has. No blow in front of the voice. The stalker's rattle and choke: a less regular alligator exhalation with saliva, interrupted pressure, escaping air; nothing that accelerates. More runner cries and rough flyer screams: no dogs, no small birds.
+
+### Eighth batch: the smaller creatures and three warnings of the serpent
+
+Not heard by the one who made them; chosen by pictures and numbers. One animal to a voice, one gesture to a take. Every recording is CC0; who and where: README.md beside the files. What they replaced is in `old/`. Every set is as loud as the one before it, so the mix stands.
+
+| Files | Takes | What it is | By number |
+|---|---|---|---|
+| `shore/flyer-scream` | 5 (was 3) | a barn owl's shriek, slowed to the size of it, torn; goes up, over and drops. Still the tell of the dive | 0 and 4 the same cry in other places (it cracks twice), 1, 2, 3 each another cry |
+| `shore/flyer-beat` | 8 (was 4) | single strokes of a large wing of skin: it fills, and the air is pressed down | 0, 2, 4, 5, 7 one pair of wings, with the upstroke before it; 1, 3, 6 another, broader |
+| `shore/flyer-snap` | 7 (was 3) | leather pulled tight in one jerk | 0, 2, 3, 5 leather jackets, 1, 4, 6 a large heavy flag |
+| `shore/runner-bark` | 8 (was 3) | the barks of two wild foxes, hoarse. How it stops is another thing every time | 0 and 4 stop hard, 1 and 5 fall, 2 and 6 break in two, 3 and 7 swell |
+| `shore/runner-yelp` | 8 (was 4) | 0, 2, 4, 5, 7 a fox's cry cut short; 1, 3, 6 only the air knocked out of it (a cat's rough breath) | |
+| `shore/runner-wade` | 8, new | the same quick foot in the shallows | |
+| `scorpion/hurt` | 6 (was 3) | a lion's throat torn open, a short wet blow behind it | 0, 2, 4 snarls with weight, 1, 3, 5 drier and higher |
+| `scorpion/die` | 3 (was 1) | one cry that gives way, sinks, catches twice and is only air. 2.1 s (was 4.6) | |
+| `scorpion/growl` | 4 (was 3) | the same lion with its jaws shut | 1 the dry one |
+| `scorpion/hit_tail` | 6 (was 3) | crab shell and a nut shell crack through, splinters after it, wet under it | |
+| `shore/surf-rattle` | 4 (was 2) | an alligator lets its air out through a shut throat, stroke by stroke | |
+| `shore/surf-choke` | 5 (was 3) | the alligator's throat catches, then breath through a horse's nostrils and the water it throws | |
+| `serpent/warnbite_ice`, `_fire` | 3 | her LUNGS: air torn in, faster and faster, and stopped | |
+| `serpent/warnloop_ice`, `_fire` | 3 (was 2) | her SKIN: scales that catch on each other, stroke on stroke, closer and closer | |
+| `serpent/warnsweep_ice`, `_fire` | 3 (was 2) | her WEIGHT: one broad unbroken scrape over gritty ground and stone | |
+
+The three warnings in numbers (rise from start to blow; how far single strokes stand out of it). Before, all of them lay between 2 and 6 dB in both. Now the bite rises 7 to 11 dB and is smooth (1.5 to 3), the coil stands in strokes (5 to 8), the sweep is even (rises 1 to 5, strokes 2.5). All are there from the first tenth of a second; lengths and wind-ups are as they were; ice still lies above 1.5 kHz and fire below 1.2.
+
+In the code: `flyer-beat` is loudest .17 s after its start in every file, and `js/flyer-snd.js` (`flap`) lays that on `press`, the moment the body's wing pushes hardest; measured in the page: within 1 ms. Every beat heard is now a beat seen: the chance flaps of `calm()` and the made-up row of strokes at the take-off and the flight home are gone, the body's own beats are played harder there instead. `js/roam-runner.js` says whether a foot is in the water. A runner's bark leaves .1 s before the next (was .25). The scorpion's snarl between two blows starts .18 s into two growls that are at full strength there (which: see the verdict).
+
+### Verdict on the seventh batch
+
+"The hero finally sounds like one clothed, equipped man." 110 of 121 kept, the roll is the biggest gain. Numbers are those of the seventh batch (below); files were renumbered after the cull, in the same order.
+
+| sound | out |
+|---|---|
+| `swing/knife` | 0, 1 mechanical clicks in fast succession |
+| `swing/club` | 3 a rounded vocal hum |
+| `roll/dirt` | 2 a wet gulp at the end |
+| `gear/lay` | 3 a hollow bubbling pop |
+| `hook/drag` | 0 a hollow clunk at the end |
+| `step/boot` | 9 a rubbery croak |
+| `hook/taut` | all: "a door slamming or a wooden block struck" |
+
+- `hook/taut0-3` made anew: eight links run into each other within .05 s, each another size, and stand still; over at .1 s (was .25). No thump under it: that was the door. Same moment in the game.
+- The weight under `step_stone` is 2 dB lower (`HEFT` 1.2 to .95). All other grounds stay.
+- `crowhit4`, `5`: the snaps of the stalks 3 dB lower, the rest the same. `6`, `7` kept.
+- With two takes left from the wrist (`swing/knife0`, `1`), a quick cut draws from all six; the slower strokes from `2-5` as before.
+- For later: quick sword and long knife passes overlap by ear. If the knife is touched again: shorter and tighter.
+
+### Seventh batch: what the hero's own body, arms and chain do
+
+All from CC0 recordings (`real.py`, from `PASS` on); file number = take. What it replaced lies in `fight/old/` and `fight/more/old/`.
+
+**Passes through the air.** Every file is loudest exactly .10 s after it begins (`PEAK` in `js/fight-snd.js`), and the player lays that moment .012 s before the blow, where the edge is fastest (measured on the hero: .01 to .03 s before it). Sleeve before the blade, a turn of the wrist behind it. Callers still say `play('swing', {r})`; weapon and `r` choose the set, which then runs within 16 % of its own speed.
+
+| set | takes | made of | centre, Hz | before |
+|---|---|---|---|---|
+| `swing/knife` | 0-3 from the wrist (.20 s), 4-7 with the arm (.26 s) | a short blade, a thin switch | 2,400-3,300 | the longsword's at 1.42 times its speed |
+| `swing0-5` | 6, .32 s | steel of a sword's length | 1,600-2,200 | one cut, six filters |
+| `swing/quick` | 4, .24 s, for combinations and light cuts | the same, turned over faster | 2,500-3,000 | the same cut, faster |
+| `swing/heavy` | 6, .45 s, for both-button and finishing strokes | a broad heavy thing | 960-1,090 | the same cut at .62 to .78 |
+| `swing/club` | 6, .36 s, the torch (and its flare, as it was) | a round stick | 580-810 | the same cut at .86 |
+
+The Thorn-iron keeps its own.
+
+**The roll**, `roll/<dirt|stone|wood|sand|snow>0-5`, .6 s, one recording for the whole of it: the coat goes (0 s), the shoulder (.10), cloth and belt over the ground, the hip (.30), two boots (.40, .445). In takes 1 and 4 the buckle touches once, dull, held by the belt. What he rolls on comes from the same place as his steps (`ground()` in `js/sound.js`). Water stays as it was.
+
+**Equipment**, `gear/take` `heavy` `lay` `stow`, 4 each: a glove on a wrapped handle, the weight, iron touched once through leather. No chain any more when he takes up, lays down or stows a thing (`fight-arms.js`, `inventory-fight.js`, the relic out of a shrine's chest). The Thorn-iron's chain as it is held (`thorn-cleave.js`) is its own sound and was left.
+
+**The Widow's Hook**, `hook/`: `gather` (slack in the glove) `throw` `taut` (link on link within .04 s, dead at once) `drag` `fall` `home` (the fist shuts on it .12 s in) `no`, 4 each, `no` 3. One sound for each thing the chain does instead of four clinks in a row; the creaks are gone from it. The page test (`weapons/widowhook/sounds.mjs`) finds no held line in any of them.
+
+**Dry steps** (`step/weight0-7`, `step/boot0-9`): under each dry step, in the same moment, a boot with a man on it, nothing above 500 Hz; one step in six has a bend of leather .07 to .15 s after. The steps themselves are untouched. How much on which ground: `HEFT` in `js/sound.js`. It matters most where there was nothing under 220 Hz: dry stone, snow.
+
+What she is asked: whether the passes of knife, longsword and heavy strokes are told apart with closed eyes; whether the roll is one gesture on every ground, and sand and snow differ enough; whether `swing/club` hums (round sticks do: 7-10 dB near 215-430 Hz were left); whether the boot's leather comes too often; whether `hook/taut` is a chain or a door.
+
 ### Verdict on the sixth batch
 
 84 kept, 38 out or made anew. Numbers are those of the sixth batch (below); files were renumbered after the cull, in the same order.
@@ -220,7 +347,7 @@ Made anew, to be heard (clips `sound-*-v2.wav`):
 
 - `torchglass0-7`: the fire 5.7 dB lower, shorter, never at the same moment; the pane cracks across and five or six small pieces fall one by one.
 - `torchwood0-7`: the fire as above; a broad dry knock, and under it the timber of a struck door shudders (under 900 Hz, no even beat).
-- `sword-horn`, takes 10-13 of `real.py` (`sword_scrape`): the hard contact stays; after it only bones rubbed on each other and metal over a skull, above 700 Hz, in catches that never come evenly. Not in the game until she likes them: then the four numbers go into `BLADES` and the count in `js/blade-snd.js` from 9 to 13.
+- `sword-horn`, takes 10-13 of `real.py` (`sword_scrape`): the hard contact stays; after it only bones rubbed on each other and metal over a skull, above 700 Hz, in catches that never come evenly. Her second verdict: squeak and bonk are gone, but sharper than the kept nine. Above 2 kHz takes 10, 11 are now 3 dB lower, 12, 13 5 dB, and they are in the game as `sword-horn9-12`.
 - Her smaller wishes: `crowhit4-7`, four more in which dry stalks snap one after the other and sacking swings after; `thornglass` 6 dB duller above 1.3 kHz in its first .03 s, else the same takes.
 
 ### Sixth batch: glass, oak and straw, per weapon
@@ -258,7 +385,7 @@ To redo (done, but for "After that"):
 After that:
 
 - (Done, fourth batch.) The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
-- Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (done, fifth batch); (2) window glass, oak and straw impacts, different per weapon (done, sixth batch; the torch to be heard again); (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware.
+- Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (done, fifth batch); (2) window glass, oak and straw impacts, different per weapon (done, sixth batch; the torch to be heard again); (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware (done, seventh batch).
 
 ## Do not touch (she says these are good)
 
