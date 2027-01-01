@@ -24,10 +24,15 @@ export class HeroOpens{
  /* ---- his place, the fight's rules ---- */
  begin(lifts){const F=window.FIGHT,h=F?.hero;if(this.on||!h?.b?.hand_l||!h.feet||h.giant||F.state!=='free')return false;this.F=F;this.h=h;this.rise=undefined;this.hook();
   /* a long blade in his left hand he carries low before him: with it he stands farther off, or its point is in the angel */const more=(h.holds.l?.userData.weapon?.tip||0)>.8&&!h.both?LONG:0,c=this.root.localToWorld(V(SPOT[0],0,SPOT[1]+more));this.near=NEAR+more;const y=F.arena.y(c.x,c.z);if(y===null)return false;this.spot=V(c.x,y,c.z);const s=Math.sin(this.yaw),q=Math.cos(this.yaw);this.fwd=V(s,0,q);this.left=V(q,0,-s);
-  this.on=true;this.lifts=lifts;this.T=null;this.out=null;this.gave=0;this.did={};this.way=this.route();this.age=0;this.quiet=0;F.state='open';F.st=0;F.far=0;F.vel=[0,0];F.input.act=null;h.reaches=null;if(h.act)h.stop(.14);F.note('chest');return true}
- // round the angels, if one of them stands between him and his place
+  const way=this.route();if(!way)return false;this.on=true;this.lifts=lifts;this.T=null;this.out=null;this.gave=0;this.did={};this.way=way;this.age=0;this.quiet=0;F.state='open';F.st=0;F.far=0;F.vel=[0,0];F.input.act=null;h.reaches=null;if(h.act)h.stop(.14);F.note('chest');return true}
+ // round the angels, if one of them stands between him and his place; from beside the chest or behind it, round the chest
  route(){const p=this.F.pos,S=this.F.arena.sol.filter(s=>Math.hypot(s[0]-this.root.position.x,s[1]-this.root.position.z)<1.2),clear=(a,b)=>S.every(([x,z,r])=>{const dx=b.x-a.x,dz=b.z-a.z,u=cl(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1));return Math.hypot(a.x+dx*u-x,a.z+dz*u-z)>=r+.28||/* he may stand close to one already */u<.02});if(clear(p,this.spot))return[this.spot];
-  const side=Math.sign(p.clone().sub(this.spot).dot(this.left))||1,L=[[1.02,.2],[1.22,.06],[1.36,-.06],[1.5,-.16]].map(([a,b])=>this.at(a*side,0,b));return[L.find(q=>clear(p,q)&&clear(q,this.spot)&&this.F.arena.y(q.x,q.z)!==null)||L[1],this.spot]}
+  const side=Math.sign(p.clone().sub(this.spot).dot(this.left))||1,L=[[1.02,.2],[1.22,.06],[1.36,-.06],[1.5,-.16]].map(([a,b])=>this.at(a*side,0,b));const q=L.find(q=>clear(p,q)&&clear(q,this.spot)&&this.F.arena.y(q.x,q.z)!==null);return q?[q,this.spot]:this.round(p)}
+ // the shortest way over places that lie round the chest, past it and past whatever else stands there. null: there is none, and the lid goes by itself
+ round(p){const A=this.F.arena,o=this.root.position,N=[V(p.x,0,p.z),V(this.spot.x,0,this.spot.z)];for(const r of [1.05,1.25,1.5])for(let i=0;i<20;i++){const a=i*Math.PI/10,x=o.x+Math.sin(a)*r,z=o.z+Math.cos(a)*r;if(A.on(x,z,.28))N.push(V(x,0,z))}
+  const free=(a,b)=>{const n=Math.ceil(a.distanceTo(b)/.1);let y0=A.y(a.x,a.z);for(let i=1;i<=n;i++){const x=mix(a.x,b.x,i/n),z=mix(a.z,b.z,i/n),y=A.y(x,z);/* he may stand close to it already */if(!A.on(x,z,a===N[0]&&i<4?.16:.26)||Math.abs(y-(y0??y))>.3)return false;y0=y}return true},D=N.map((_,i)=>i?1/0:0),from=[],done=new Set();
+  for(;;){let c=-1;N.forEach((_,i)=>{if(!done.has(i)&&D[i]<1/0&&(c<0||D[i]<D[c]))c=i});if(c<0)return null;if(c===1)break;done.add(c);N.forEach((q,i)=>{const d=D[c]+q.distanceTo(N[c])+.1/* few corners */;if(!done.has(i)&&d<D[i]&&free(N[c],q)){D[i]=d;from[i]=c}})}
+  const W=[this.spot];for(let c=from[1];c;c=from[c])W.unshift(N[c]);return W}
  // a place by where he kneels: to his left, up, on
  at(l,u,f){return this.spot.clone().addScaledVector(this.left,l).addScaledVector(this.fwd,f+this.near).add(V(0,u,0))}
  ground(p){return this.F.arena.y(p.x,p.z)??this.spot.y}
@@ -38,7 +43,7 @@ export class HeroOpens{
    /* the air that comes out with the light: it takes cloak and scarf back over him */const t=this.show.t,b=this.on&&t>=0?ss(.30,.46,t)*(1-ss(.62,1.5,t)):0;if(b>0){h.wind.addScaledVector(this.fwd,-15*b);h.g=Math.min(1.4,g+.9*b)}if(this.on)h.gone=this.edge=((this.edge||0)+Math.hypot(h.wind.x,h.wind.z)*dt)%1e4;air.call(h,dt,jump,world);h.wind.copy(w);h.g=g}}
  // one moment of it, for the rules: where he is, which way he faces, and what is due
  goes(dt,ix,iz){const F=this.F,p=F.pos,S=this.show;F.pos1.copy(p);F.quick=1;this.age+=dt;const face=(a,k)=>{F.face+=diff(a,F.face)*Math.min(1,dt*k);F.turn=F.face};
-  if(this.T===null){/* he comes to it */const g=this.way[0],dx=g.x-p.x,dz=g.z-p.z,d=Math.hypot(dx,dz),rest=d+(this.way[1]?g.distanceTo(this.way[1]):0),v0=Math.hypot(...F.vel),v=Math.min(PACE,v0+9*dt,Math.sqrt(2*5.5*rest)+.12),l=Math.min(d,v*dt);F.vel=d>1e-5?[dx/d*l/dt,dz/d*l/dt]:[0,0];p.x+=F.vel[0]*dt;p.z+=F.vel[1]*dt;/* close by he looks at it and steps up to it, whichever way */if(rest>.75)face(Math.atan2(dx,dz),10);else face(this.yaw,9);
+  if(this.T===null){/* he comes to it */const g=this.way[0],dx=g.x-p.x,dz=g.z-p.z,d=Math.hypot(dx,dz),rest=this.way.reduce((s,q,i,W)=>i?s+Math.hypot(q.x-W[i-1].x,q.z-W[i-1].z):s,d),v0=Math.hypot(...F.vel),v=Math.min(PACE,v0+9*dt,Math.sqrt(2*5.5*rest)+.12),l=Math.min(d,v*dt);F.vel=d>1e-5?[dx/d*l/dt,dz/d*l/dt]:[0,0];p.x+=F.vel[0]*dt;p.z+=F.vel[1]*dt;/* close by he looks at it and steps up to it, whichever way */if(rest>.75)face(Math.atan2(dx,dz),10);else face(this.yaw,9);
    if(d-l<.004)this.way[1]?this.way.shift():(this.T=FROM,F.vel=[0,0],this.starts())}
   else{p.x=this.spot.x;p.z=this.spot.z;F.vel=[0,0];face(this.yaw,12);
    if(S.t<0){this.T+=dt;this.strains();if(this.T>=0){this.T=0;/* it is loose */this.lifts?.();this.lifts=null}}else this.T=S.t;
