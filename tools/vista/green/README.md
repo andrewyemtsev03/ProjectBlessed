@@ -2,7 +2,7 @@
 
 Models for dressing the south-west mainland, in `game/vista/assets/world/green/<name>/<name>.glb`; `kit.json` beside them lists size, footprint, triangles and how to place each. **No beasts on anything**: the owner keeps the dinosaurs to the island. Same pipeline as the Lost Shore's sculpts (`tools/vista/shore/props/`).
 
-Names come from `design/world/first-green/assets.md`; a variant is a file of its own, for the game draws a file as one thing. Done: the road's edge stones (`road_wall*`), tree ferns and cycads, the watchers, waystones, bridge, watch floor, the carvers' doorway, sledge, blocks, half-cut guardians and scaffold. To come: the rest of that list.
+Names come from `design/world/first-green/assets.md`; a variant is a file of its own, for the game draws a file as one thing. Done: the road's edge stones (`road_wall*`), tree ferns and cycads, the watchers, waystones, bridge, watch floor, the carvers' doorway, sledge, blocks, half-cut guardians and scaffold, the strangler fig, the Lone Fig and its inn, mangrove, reeds, turf and the temple road. To come: the rest of that list.
 
 ## Order
 
@@ -15,3 +15,5 @@ Names come from `design/world/first-green/assets.md`; a variant is a file of its
 5. `kit.mjs` writes `kit.json`. `look.py` a render without a window, `ingame.mjs <out.png> [road|watchers|giant] [distance]` one look in `world.html`, in the place of its test court; no file of the game is changed.
 
 Leaves are matt on purpose (roughness .92 and .80): glossier ones turn white under the open country's sky.
+
+The great trees: `thin.mjs <raw> fig <raw>/fig/thin.glb` (so too great_fig, mangrove), `boughs.py <leaves>` (leaf pictures), `trees.mjs <raw> <leaves> [name ..]` (limbs, crowns, turf, reeds). Where the limbs were sawn off (middle, direction, radius in the sculpt's measures) stands in `cuts/`. The game's sun takes cut-out leaves for whole squares: turf and reeds stand without a shadow.
