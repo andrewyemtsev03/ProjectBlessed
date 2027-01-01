@@ -4,6 +4,7 @@
 //   hump(x,z,r,v,dt)    the water swells up there, v metres a second, called every picture for as long as it is to stand: before a surge .8,.5
 //   swell(x,z,yaw,k,dt) one gathers himself to throw himself forward: before his breast the water heaps up, runs ahead of him and begins to break. x, z his middle, his snout three metres and a half before it (a stalker); k 0..1 how far he is with it. Every picture as well
 //   froth(x,z,r,f)      only froth
+//   T                   one number a cell, 255 where something breaks the surface of the water, less where it hangs close over it: the sea's shader writes it for whatever it sees, body or rock, and the next step of the waves lets froth and small rings come from there. Nobody has to say that he stands in the water, and the dead need not either
 // wgsl/shore-stir.wgsl pushes the water, shore-wake.wgsl moves it on, shore-lean.wgsl tells how steep it is, shore-sea.wgsl draws it.
 export const FILES=['shore-wake-at','shore-stir','shore-wake','shore-lean'];
 const N=512,SIDE=32,CELL=SIDE/N,STEP=1/60,SPEED=1.55,MAX=72,Z=20,HF='rgba16float',LIFT=.38,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -12,7 +13,7 @@ export const KEEL={stalker:[[['Head',.16],['Neck2',.20],['Neck',.30],['Spine3',.
 const FEET=[['LeftFoot','LeftToeBase'],['RightFoot','RightToeBase'],['LeftHand'],['RightHand']],SOLE={tyrant:.42,clubtail:.38,stalker:.16,flyer:.12,runner:.12};
 export class Wake{
  constructor(w){this.w=w;const g=this.g=w.g,r=w.place.maps.rect;this.H=[0,1].map(i=>g.tex('small waves '+i,N,N,HF,{draw:true}));this.S=g.tex('small waves, how steep',N,N,HF);this.I=[0,1].map(()=>new Int32Array(12));this.A=[0,1].map(i=>g.buf('small waves',48,GPUBufferUsage.UNIFORM));for(const I of this.I)new Float32Array(I.buffer).set([CELL,(SPEED*STEP/CELL)**2,1,0,r[0],r[1],1/(r[2]+.2),1/(r[3]+.2)],4);
-  this.b=new Float32Array(MAX*Z*3);this.B=g.storage('pushes',this.b);this.stir=g.draw('water stirred',['shore-stir'],{targets:[HF],blend:'add'});this.k=g.kernel('small waves',['shore-wake']);this.s=g.kernel('small waves, steep',['shore-lean']);this.land=g.of(w.place.maps.land);
+  this.b=new Float32Array(MAX*Z*3);this.B=g.storage('pushes',this.b);this.T=g.storage('breaks the surface',new Uint32Array(N*N));this.stir=g.draw('water stirred',['shore-stir'],{targets:[HF],blend:'add'});this.k=g.kernel('small waves',['shore-wake']);this.s=g.kernel('small waves, steep',['shore-lean']);this.land=g.of(w.place.maps.land);
   this.who=[];this.once=[];this.acc=0;this.dt=0;this.still=9;this.o=null;/* for the sea: the middle of the square, 1 / side, half its side (0: there are no waves) */this.at=[0,0,1/SIDE,0]}
  // called by gpu/shore.js for every body that comes into the place
  joins(root){root.traverse(o=>{if(!o.isGroup&&o!==root||this.who.some(q=>q.o===o))return;const b=n=>o.getObjectByName(n),hips=b('Hips');if(!hips||!KEEL[o.name]&&!SOLE[o.name])return;const L=[];for(const c of KEEL[o.name]||[])L.push(c.map(([n,r])=>({j:b(n),r})).filter(q=>q.j));const s=SOLE[o.name];if(s)for(const c of FEET){const q=c.map(n=>({j:b(n),r:s})).filter(q=>q.j);if(q.length)L.push(q)}this.who.push({o,hips,L:L.filter(c=>c.length)})})}
@@ -27,11 +28,11 @@ export class Wake{
  // once in every picture, before the ground is drawn. It rests when nobody has touched the water for a while
  run(e){const g=this.g,Q=g.d.queue,p=this.w.subject?.p;this.acc=Math.min(this.acc+this.dt,STEP*3);const dt=this.dt;this.dt=0;const n=Math.floor(this.acc/STEP+1e-6);this.acc-=n*STEP;if(!p)return;const [,B]=this.I;
   if(n){/* the camera looks from behind him: more of what it sees lies ahead */const cx=p.x+4,cz=p.z-4,o=[Math.round(cx/CELL)-N/2,Math.round(cz/CELL)-N/2],L=this.parts(cx,cz,dt),once=this.once.splice(0);this.still=L.some(q=>q[4]>.02||Math.abs(q[0][3]-q[2][3])>1e-4)||once.length?0:this.still+dt;
-   if(this.still>6){this.o=null;this.at[3]=0;return}const was=this.o||[1e6,1e6];this.o=o;this.at.splice(0,4,(o[0]+N/2)*CELL,(o[1]+N/2)*CELL,1/SIDE,SIDE/2-CELL);
+   /* but never where somebody stands in the water, or a rock (place.wades: x, z from and to): there it laps */if(this.still>6&&!L.length&&!this.w.place.wades?.some(b=>b[0]<cx+SIDE/2&&b[2]>cx-SIDE/2&&b[1]<cz+SIDE/2&&b[3]>cz-SIDE/2)){this.o=null;this.at[3]=0;return}const was=this.o||[1e6,1e6];this.o=o;this.at.splice(0,4,(o[0]+N/2)*CELL,(o[1]+N/2)*CELL,1/SIDE,SIDE/2-CELL);
    this.I[0].set([...o,...was]);B.set([...o,...o]);const b=this.b,m=Math.min(L.length,MAX-once.length),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);let c=0;const at=[];
    for(let i=0;i<n;i++){const c0=c,t0=i/n,t1=(i+1)/n;for(let j=0;j<m;j++){const [a,d,a0,d0,v]=L[j];b.set([...mix(a0,a,t1),...mix(d0,d,t1),...mix(a0,a,t0),...mix(d0,d,t0),1.9*cl((v-.8)/2.4),0,0,0],Z*c++)}if(!i)for(const [x,z,r,k,f,drop] of once){b.set(drop?[x,z,r,k,0,0,0,0,0,0,0,0,0,0,0,0,f,1,0,0]:[x,z,r,k,x,z,r,k,x,z,r,0,x,z,r,0,0,0,0,0],Z*c++)}at.push([c0,c-c0])}
    if(c)Q.writeBuffer(this.B,0,b,0,c*Z);for(const i of [0,1]){new Float32Array(this.I[i].buffer)[6]=i?this.acc/STEP:1;Q.writeBuffer(this.A[i],0,this.I[i])}
-   at.forEach(([c0,k],i)=>{if(k){const s=g.pass(e,'water stirred',[this.H[0]]);this.stir.use(s,{A:this.A[1],B:this.B});s.draw(6,k*4,0,c0*4);s.end()}this.k.run(e,{A:this.A[i?1:0],tH:this.H[0],tLand:this.land,oH:this.H[1]},N/8,N/8);this.H.reverse()})}
+   at.forEach(([c0,k],i)=>{if(k){const s=g.pass(e,'water stirred',[this.H[0]]);this.stir.use(s,{A:this.A[1],B:this.B});s.draw(6,k*4,0,c0*4);s.end()}this.k.run(e,{A:this.A[i?1:0],tH:this.H[0],tLand:this.land,oH:this.H[1],T:this.T},N/8,N/8);this.H.reverse()});e.clearBuffer(this.T)}
   else{if(!this.o)return;new Float32Array(B.buffer)[6]=this.acc/STEP;Q.writeBuffer(this.A[1],0,B)}
   this.s.run(e,{A:this.A[1],tH:this.H[0],oS:this.S},N/8,N/8)}
 }

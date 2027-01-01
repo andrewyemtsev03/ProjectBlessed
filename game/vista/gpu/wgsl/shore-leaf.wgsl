@@ -11,9 +11,9 @@ const ROWS=8.;
  o.k=vec4f(s,u,f.c.y,mix(f.d.w,1.,smoothstep(0.,.8,s)));o.q=vec4f(kind,fract(f.c.x),f.c.z,f.c.w);return o;}
 struct G{@location(0) a:vec4f,@location(1) b:vec4f,@location(2) c:vec4f,@location(3) d:vec4f,@location(4) e:vec4f}
 // how rough the skin of each kind is, and how much light comes through it
-const SKIN=array<vec2f,5>(vec2f(.56,.80),vec2f(.72,1.15),vec2f(.60,.85),vec2f(.60,1.05),vec2f(.54,.75));
+const SKIN=array<vec2f,6>(vec2f(.56,.80),vec2f(.72,1.15),vec2f(.60,.85),vec2f(.60,1.05),vec2f(.54,.75),vec2f(.62,1.05));
 // how much finer than usual its picture is looked at, and how much its blades grow when they are small
-const FINE=array<vec2f,5>(vec2f(.9,.030),vec2f(1.3,-.030),vec2f(.8,.030),vec2f(.8,.020),vec2f(.9,.045));
+const FINE=array<vec2f,6>(vec2f(.9,.030),vec2f(1.3,-.030),vec2f(.8,.030),vec2f(.8,.020),vec2f(.9,.045),vec2f(1.1,.075));
 @fragment fn fs(o:O,@builtin(front_facing) ff:bool)->G{let px=vec2i(o.p.xy);let n=blue(px,21);
  /* the eye has to find the hero: what stands before him opens round him */{let c=F.uCam;let h=vec3f(F.uSubj.x,F.uSubj.y+1.05,F.uSubj.z)-c;let L=length(h);let u=h/L;let v=o.w-c;let t=dot(v,u);if(t<L-.45){let r=length(v-u*t);if(smoothstep(.70,1.45,r)<n*.98+.01){discard;}}}
  let dx=dpdx(o.uv)*2048.;let dy=dpdy(o.uv)*2048.;let lod=max(.5*log2(max(max(dot(dx,dx),dot(dy,dy)),1e-6)),0.);let kind=u32(o.q.x);let m=textureSampleLevel(tM,sRep,o.uv,max(lod-FINE[kind].x,0.)).xyz;/* thin blades keep their width in the small pictures, and their edges are strewn, which the pictures that follow make smooth */let a=(m.x-.5)*1.7+.5+min(lod,4.)*FINE[kind].y;if(a<.5+(n-.5)*.62){discard;}
@@ -21,4 +21,4 @@ const FINE=array<vec2f,5>(vec2f(.9,.030),vec2f(1.3,-.030),vec2f(.8,.030),vec2f(.
  /* no two are alike: some yellower, some bluer, and the old ones dry from the tip */al*=o.k.z*mix(vec3f(.93,1.,1.06),vec3f(1.22,1.05,.80),fract(o.q.z*7.31));let d=sat(dry*1.25-.12+(o.k.x-.6)*dry*.9);al=mix(al,l*vec3f(2.5,1.85,.85),smoothstep(0.,.5,d));al=mix(al,l*vec3f(2.3,1.45,.72),smoothstep(.45,1.,d));
  // the two halves of a folded frond look different ways
  let fo=o.q.w;let e=clamp(o.k.y*9.,-1.,1.);let S=normalize(o.s);let T=normalize(o.t);var N=normalize(o.n);N=normalize(N*cos(fo)-S*sin(fo)*e);let V=normalize(F.uCam-o.w);let under=dot(N,V)<0.;/* one sees its lower side, which is paler */let nm=(m.yz*2.-1.)*(1.-smoothstep(2.5,5.,lod)*.5);N=normalize(N*sqrt(max(1.-dot(nm,nm),.05))+S*nm.x*1.1+T*nm.y*1.1);if(under){N=-N;al=al*vec3f(1.12,1.10,1.28)+.005;}{let q=dot(N,V);if(q<.05){N=normalize(N+V*(.05-q));}}
- let sk=SKIN[kind];let en=octE(N);return G(vec4f(sqrt(clamp(al,vec3f(0.),vec3f(1.))),0.),vec4f(en,mix(sk.x,.8,smoothstep(.2,.8,dry)),sk.y*(1.-.6*smoothstep(.3,.9,dry))),vec4f((o.a.xy/o.a.w-o.b.xy/o.b.w)*vec2f(.5,-.5),o.k.w,0.),vec4f(0.),vec4f(en*.5+.5,.2,0.));}
+ let sk=SKIN[kind];let en=octE(N);return G(vec4f(sqrt(clamp(al,vec3f(0.),vec3f(1.))),0.),vec4f(en,mix(sk.x,.8,smoothstep(.2,.8,dry)),sk.y*(1.-.6*smoothstep(.3,.9,dry))),vec4f((o.a.xy/o.a.w-o.b.xy/o.b.w)*vec2f(.5,-.5),o.k.w,0.),vec4f(0.,0.,0.,/* told to shore-sea.wgsl: this is a leaf */.5),vec4f(en*.5+.5,.2,0.));}

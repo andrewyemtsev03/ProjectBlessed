@@ -21,7 +21,7 @@ export const PIECES={
  fish:{want:24000,err:.0014,size:2048,tint:[1,1,1],to:(x,y,z)=>[-y*3.7,(x+.127)*3.7,z*3.7]},
  /* a whole tree the sea has brought. Not called driftwood: whatever begins with drift is snow for js/assets.js */
  wrack:{want:26000,err:.0014,size:2048,tint:[1,1,1],to:(x,y,z)=>[x*6.4,(y+.155)*6.4,z*6.4]},
- giant:{want:60000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[(x*.6871-z*.7266)*11.6,(y+.129)*11.6,(x*.7266+z*.6871)*11.6]},
+ giant:{free:400,want:60000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[(x*.6871-z*.7266)*11.6,(y+.129)*11.6,(x*.7266+z*.6871)*11.6]},
  // its other side, along -z, is as good a face
  cliff:{want:56000,err:.0012,size:3072,tint:[1,1,1],to:(x,y,z)=>[(-.4352*x-.9003*z)*10.4,(y+.244)*10.4,(.9003*x-.4352*z)*10.4]},
  shelf:{want:40000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[-z*9.2,(y+.061)*9.2,x*9.2]},
@@ -32,4 +32,13 @@ export const PIECES={
  oldtree:{want:22000,err:.0024,size:2048,tint:[1,1,1],to:(x,y,z)=>[x*5.8,(y+.490)*5.8,z*5.8]},
  /* a great nest, its ring 4.4 m wide from crest to crest: size 1 is the first of NESTS (plan.mjs). Where the beast climbs in the ring is low and smooth */
  nest:{want:40000,err:.0034,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*5.4,(y+.084)*5.4,x*5.4]},
- egg:{want:2600,err:.004,size:1024,tint:[1,1,1],to:(x,y,z)=>[x*.66,(y+.490)*.66,z*.66]}};
+ egg:{want:2600,err:.004,size:1024,tint:[1,1,1],to:(x,y,z)=>[x*.66,(y+.490)*.66,z*.66]},
+ // THE LAIR. What is left of a crested plant eater: its head along +z, its legs and the open flank to +x
+ kill:{want:52000,err:.0011,size:3072,tint:[1,1,1],to:(x,y,z)=>[x*7.4,(y+.116)*7.4,z*7.4]},
+ // the dead tree, seven metres and a half to its highest splinter; the marks of the claws on its +z side
+ scored:{want:34000,err:.0012,size:2048,tint:[1,1,1],to:(x,y,z)=>[-z*7.6,(y+.491)*7.6,x*7.6]},
+ /* six bones in one sculpt and on one picture. parts: each a thing of its own, lying as it would lie, its foot at 0 (things.mjs: bones/femur ..). of: which of them a point of the sculpt belongs to */
+ bones:{want:26000,err:.0016,size:2048,tint:[1,1,1],of:(x,y,z)=>z>.145?(y>0?'femur':'jaw'):z<-.196?(y>0?'blade':'neck'):y>(z<-.1?.03:.05)?'rib':'spine',parts:{
+  femur:(x,y,z)=>[(.3225-z)*5.4,(x+.078)*5.4,(.1165-y)*5.4],blade:(x,y,z)=>[(-.348-z)*5.6,(x+.049)*5.6,(.117-y)*5.6],rib:(x,y,z)=>[(-.0245-z)*6.4,(x+.034)*6.4,(.125-y)*6.4],
+  // upright: the chin to +z | its spine up, the neck along x | on its back
+  jaw:(x,y,z)=>[x*4.7,(y+.184)*4.7,(z-.323)*4.7],neck:(x,y,z)=>[(-.347-z)*4.0,(y+.189)*4.0,x*4.0],spine:(x,y,z)=>[(-.016-z)*3.7,(x+.096)*3.7,(-.0825-y)*3.7]}}};

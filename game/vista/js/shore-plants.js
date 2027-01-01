@@ -3,10 +3,11 @@
    cycad     a stout trunk with a cone, a crown of stiff fronds folded like a V      treefern  a slender stem, great soft fronds that hang over
    fern, sago  the same without a stem                                              broad     a bush of sprays: r, h how wide and how high
    umbrella  a few great round leaves on stalks                                     dry       an old frond that lies on the sand
+   horsetail a stand of them, in wet ground and in the shallows: s how high the highest is, r how far it reaches, n how many shoots
    crown     the roof of an old tree, h over the ground, r wide: a head of leaves in the middle and more of them on its boughs. Its trunk is a sculpt (assets/shore/oldtree.glb, things.json); deep in the wood, where nobody sees one, there is none
    rock      one boulder (assets/shore/rock.glb, 2.6 m wide), each time turned, leaning and stretched another way, and sunk a little */
 import * as THREE from 'three';import {boulder} from './shore-bits.js';
-const D=Math.PI/180,GOLD=2.39996323,mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),CYCAD=0,FERN=1,BROAD=2,ROUND=3,SAGO=4;
+const D=Math.PI/180,GOLD=2.39996323,mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),CYCAD=0,FERN=1,BROAD=2,ROUND=3,SAGO=4,HORSE=5;
 const dice=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const RING=1.80,/* where the fronds of the sculpted trunk grow, js/../assets/shore/trunk.glb */ARM=.26;
 export function plants(list,ground,trunk,rock){const F=[],meshes=[];
@@ -25,5 +26,6 @@ export function plants(list,ground,trunk,rock){const F=[],meshes=[];
     leaf(BROAD,x+Math.sin(a)*c*q*.34,y+h*.20+sn*Math.max(h-.62*L,0)*.80+(1-k)*r(0,.35)*h*.5,z+Math.cos(a)*c*q*.34,a,el*.80+r(0,14),mix(30,18,k)+r(-8,12),L,.42,-.14,mix(.66,1.14,k)*r(.88,1.12),R()<.05?r(.3,.6):r(0,.14),h*.4,mix(.34,.80,k))}}
   else if(kind==='crown'){/* each head is a bush of its own, higher or lower than the next, so that light falls between them */const h=o.h??5.4,w=(o.r??3.2),n=o.n??Math.round(w*1.9),head=(X,Y,Z,q,m,low,own)=>{const t0=R()*6.283;for(let i=0;i<m;i++){const k=(i+.5)/m,el=mix(low,86,k**1.1)+r(-8,8),a=t0+i*GOLD+r(-.3,.3),c=Math.cos(el*D),sn=Math.sin(el*D),L=mix(1.28,1.05,k)*q*r(.82,1.12);leaf(BROAD,X+Math.sin(a)*c*q*.30,Y+sn*q*.34,Z+Math.cos(a)*c*q*.30,a,el*.74+r(-4,12),mix(34,16,k)+r(-8,12),L,.42,-.14,mix(.62,1.12,k)*own*r(.9,1.1),R()<.04?r(.3,.6):r(0,.12),.9,mix(.34,.84,k))}};
    head(x+r(-.3,.3),y+h+.55*s,z+r(-.3,.3),1.62*s,17,-4,r(.95,1.1));for(let i=0;i<n;i++){const a=turn+(i+r(-.22,.22))/n*6.283,d=w*(i%2?r(.50,.62):r(.66,.80));head(x+Math.sin(a)*d,y+h+(i%2?r(.1,.5):r(-.45,.05))*s,z+Math.cos(a)*d,1.42*s*r(.88,1.12),12,-26,r(.80,1.08))}}
+  else if(kind==='horsetail'){/* each shoot is one upright strip: it turns its broad side more or less to where the game looks from, or half of them would be thin lines. In the middle they stand close and high */const w=o.r??.8,n=o.n??Math.round(9+22*w*Math.sqrt(w));for(let i=0;i<n;i++){const k=Math.sqrt((i+.5)/n),a=turn+i*GOLD+r(-.5,.5),d=w*k*r(.80,1.15),px=x+Math.sin(a)*d,pz=z+Math.cos(a)*d,L=s*mix(1.04,.52,k*k)*r(.66,1.10),yaw=-.524+(R()<.5?Math.PI:0)+r(-.95,.95);leaf(HORSE,px,ground(px,pz)-.04,pz,yaw,r(74,89),r(2,16),L,.150,.30,mix(1.06,.86,k)*r(.86,1.14),R()<.13?r(.35,.9):r(0,.16),.04,mix(.40,.66,k))}}
   else if(kind==='dry')leaf(o.fern?FERN:CYCAD,x,y+.035,z,turn,1.5,3,(o.fern?1.5:1.9)*s,.20,-.05,.95,o.dry??r(.75,.97),0,.8);}
  return{fronds:new Float32Array(F),meshes}}

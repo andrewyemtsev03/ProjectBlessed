@@ -4,13 +4,14 @@
    Where which leaf lies stands in CELLS, and once more in gpu/wgsl/shore-frond.wgsl */
 import '../hero/modules.mjs';import fs from 'node:fs';import {fileURLToPath} from 'node:url';import {Worker,isMainThread,workerData,parentPort} from 'node:worker_threads';
 const {default:sharp}=await import('sharp'),OUT=fileURLToPath(new URL('../../../game/vista/assets/shore/',import.meta.url)),ART=fileURLToPath(new URL('./art/',import.meta.url)),SIZE=2048,RIM=10;
-/* file | x, y, width, height in the picture, from above left | mean colour it is to have, as linear light: a leaf in the sun is a good deal darker than painters make it | how much of its own light and dark stays | relief: from the outline of each blade, from its light and dark | widest half blade, pixels */
+/* file | x, y, width, height in the picture, from above left | mean colour it is to have, as linear light: a leaf in the sun is a good deal darker than painters make it | how much of its own light and dark stays | relief: from the outline of each blade, from its light and dark | widest half blade, pixels | grow: so many pixels thicker all round, for needles that would be gone at the game's distance */
 export const CELLS=[
  {id:'cycad',   file:'frond-cycad2.webp', at:[0,0,512,1024],     mean:[.070,.116,.026],keep:1.0,dome:1,  tone:.35,wide:13},
  {id:'fern',    file:'frond-fern.webp',   at:[512,0,768,1024],   mean:[.064,.124,.022],keep:1.0,dome:1,  tone:.40,wide:12},
  {id:'broad',   file:'spray-broad.webp',  at:[1280,0,768,1024],  mean:[.050,.104,.026],keep:.9, dome:.35,tone:1.3,wide:26},
  {id:'umbrella',file:'leaf-umbrella.webp',at:[0,1024,1024,1024], mean:[.044,.104,.024],keep:.9, dome:.30,tone:1.1,wide:40},
- {id:'sago',    file:'frond-cycad.webp',  at:[1024,1024,512,1024],mean:[.052,.102,.028],keep:1.1,dome:.6,tone:.7,wide:5}];
+ {id:'sago',    file:'frond-cycad.webp',  at:[1024,1024,512,1024],mean:[.052,.102,.028],keep:1.1,dome:.6,tone:.7,wide:5},
+ {id:'horsetail',file:'shoot-horsetail.webp',at:[1536,1024,512,1024],mean:[.058,.112,.034],keep:.9,dome:1,tone:.4,wide:4,grow:2.2}];
 const L=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,S=v=>v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const blur=(a,w,h,r)=>{for(let p=0;p<3;p++){const t=new Float32Array(w*h),n=2*r+1;for(let j=0;j<h;j++){let s=0;for(let i=-r;i<=r;i++)s+=a[j*w+cl(i,0,w-1)];for(let i=0;i<w;i++){t[j*w+i]=s/n;s+=a[j*w+cl(i+r+1,0,w-1)]-a[j*w+cl(i-r,0,w-1)]}}const u=new Float32Array(w*h);for(let i=0;i<w;i++){let s=0;for(let j=-r;j<=r;j++)s+=t[cl(j,0,h-1)*w+i];for(let j=0;j<h;j++){u[j*w+i]=s/n;s+=t[cl(j+r+1,0,h-1)*w+i]-t[cl(j-r,0,h-1)*w+i]}}a=u}return a};
 // how far it is from every point of the leaf to where the leaf ends (two passes, eight neighbours)
@@ -21,7 +22,7 @@ async function one(c){const [,,w,h]=c.at,iw=w-2*RIM,ih=h-RIM;/* its foot stands 
  for(let j=0;j<ih;j++)for(let i=0;i<iw;i++){const q=(j+RIM)*w+i+RIM,p=(j*iw+i)*4;a[q]=data[p+3]/255;for(let e=0;e<3;e++)C[q*3+e]=L(data[p+e]/255)}
  const mean=[0,0,0];let n=0;for(let q=0;q<N;q++)if(a[q]>.9){n++;for(let e=0;e<3;e++)mean[e]+=C[q*3+e]}for(let e=0;e<3;e++)mean[e]/=n;
  const lum=new Float32Array(N);for(let q=0;q<N;q++)lum[q]=S(cl(C[q*3]*.2126+C[q*3+1]*.7152+C[q*3+2]*.0722));/* its hue goes to the wanted one, what differs from its mean stays */for(let q=0;q<N;q++)for(let e=0;e<3;e++){const r=Math.max(C[q*3+e]/mean[e],1e-3);C[q*3+e]=c.mean[e]*Math.pow(r,c.keep)}
- const solid=a.map(v=>v>.6?1:0);C=bleed(C,solid,w,h);
+ const solid=a.map(v=>v>.6?1:0);C=bleed(C,solid,w,h);if(c.grow){const D=inside(a.map(v=>v>.5?0:1),w,h);for(let q=0;q<N;q++)a[q]=Math.max(a[q],cl(c.grow+.5-D[q]))}
  // relief
  const d=inside(a,w,h),dome=new Float32Array(N);for(let q=0;q<N;q++){const x=cl(d[q]/c.wide);dome[q]=Math.sqrt(1-(1-x)*(1-x))*c.wide*.62}const soft=blur(dome,w,h,2);let l2=new Float32Array(N);for(let q=0;q<N;q++)l2[q]=a[q]>.5?lum[q]:NaN;const mL=(()=>{let s=0,k=0;for(const v of l2)if(v===v){s+=v;k++}return s/k})();for(let q=0;q<N;q++)if(l2[q]!==l2[q])l2[q]=mL;const lo=blur(l2,w,h,Math.round(c.wide*.55)),hi=blur(l2,w,h,1),H=new Float32Array(N);for(let q=0;q<N;q++)H[q]=soft[q]*c.dome+(hi[q]-lo[q])*c.wide*3.4*c.tone;
  const col=Buffer.alloc(N*3),map=Buffer.alloc(N*3);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const q=j*w+i,x0=cl(i-1,0,w-1),x1=cl(i+1,0,w-1),y0=cl(j-1,0,h-1),y1=cl(j+1,0,h-1);let gx=(H[j*w+x1]-H[j*w+x0])/2,gy=(H[y0*w+i]-H[y1*w+i])/2;const s=Math.hypot(gx,gy),m=1.1;if(s>m){gx*=m/s;gy*=m/s}const l=Math.hypot(gx,gy,1);for(let e=0;e<3;e++)col[q*3+e]=S(cl(C[q*3+e]))*255+.5;map[q*3]=a[q]*255+.5;map[q*3+1]=(.5-.5*gx/l)*255+.5;map[q*3+2]=(.5-.5*gy/l)*255+.5}
