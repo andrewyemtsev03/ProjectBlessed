@@ -1,0 +1,5 @@
+{"rest":{},
+"squeal":{"Neck":[-18,0,0],"Neck1":[-14,0,0],"Head":[-12,0,0],"Jaw":[28,0,0],"LeftEar":[14,0,0],"RightEar":[14,0,0]},
+"root":{"Neck":[24,0,0],"Neck1":[20,0,0],"Head":[6,10,10],"Jaw":[6,0,0],"Spine2":[6,0,0]},
+"gallop":{"Spine":[4,0,0],"Spine1":[4,0,0],"Spine2":[4,0,0],"LeftArm":[-35,0,0],"LeftForeArm":[-45,0,0],"LeftHand":[55,0,0],"LeftFingers":[50,0,0],"RightArm":[20,0,0],"RightForeArm":[-10,0,0],"LeftUpLeg":[-38,0,0],"LeftLeg":[35,0,0],"LeftFoot":[-20,0,0],"RightUpLeg":[35,0,0],"RightLeg":[20,0,0],"RightFoot":[-10,0,0],"Tail1":[-50,0,0]},
+"toss":{"Neck":[-22,14,8],"Neck1":[-18,14,10],"Head":[-10,8,10],"Spine":[0,6,0],"Spine1":[0,6,0]}}
