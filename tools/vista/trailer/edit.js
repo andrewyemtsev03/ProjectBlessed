@@ -1,6 +1,6 @@
 // THE EDIT: every shot of the trailer in its order. [take, from second, seconds, what it shows, {…}]
 //   quiet: a place, heard softly     gain: dB on top of the level cut.mjs finds by itself     tail: seconds its sound goes on under the next shot     lead: its sound begins so much earlier     hit: an extra blow under its first picture (dB)     in/out: fade of the picture     mute: no sound     under: other game sound laid beneath, [take, from, seconds, second of the shot, dB]
-//   ['card','BLESS.',seconds,...] letters on black      ['black',0,seconds] nothing at all
+//   ['card','GRACE.',seconds,...] letters on black      ['black',0,seconds] nothing at all
 export const EDIT=[
 ['d_open',1.0,4.0,'Snow, wind, the shrine far off',{quiet:1,in:1.4,tail:.1,gain:3}],
 ['e_shrine',.4,2.0,'The shrine, its fire',{quiet:1,tail:0}],
@@ -35,9 +35,9 @@ export const EDIT=[
 ['g_serpent2',3.35,1.5,'He strikes the head that bit'],
 ['s_rex',.95,1.75,'The Tyrant roars',{gain:3,tail:.5}],
 // the arsenal
-['card','BLESS.',.5,'Card',{hit:0}],
-['card','BLESS. CHAOS.',.5,'Card',{hit:0}],
-['card','BLESS. CHAOS. FATE.',.95,'Card',{hit:2}],
+['card','GRACE.',.5,'Card',{hit:0}],
+['card','GRACE. CHAOS.',.5,'Card',{hit:0}],
+['card','GRACE. CHAOS. FATE.',.95,'Card',{hit:2}],
 ['p_torch',.68,.85,'Two torches: the wheel of fire'],
 ['w_storm',1.28,.85,'Mjolnir: lightning'],
 ['w_reapd',1.72,.85,'The Chaos Harvester\'s great scythe'],
