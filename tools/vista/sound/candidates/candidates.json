@@ -1163,5 +1163,52 @@
    ["jv_platoon", 0, 0, "small-platoon", "FIRST CHOICE: a small platoon in step, some seventy set-downs, each a little spread, as eight men are"],
    ["jv_march1119", 0, 39, "many-men", "a whole army, broader, nearly without gaps"],
    ["fs_771884", 0, 0, "crunching-in-step", "slow crunching in step, twenty. Honestly: made with a box of fries; short and dry, and it may be just right over the platoon"],
-   ["fs_811939", 0, 0, "feet-dragged-through-gravel", "feet dragged through gravel: for the moment they lean in and slip"]]}
+   ["fs_811939", 0, 0, "feet-dragged-through-gravel", "feet dragged through gravel: for the moment they lean in and slip"]]},
+"ape-arm-again": {"for": "The Bough apes: a long arm with hair on it comes down; a fist, a throw",
+ "heard": "borrowed: a club through the air; of the first folder nothing could serve (the rope woops, the boards belong to the twin blades)",
+ "wanted": "a heavy sleeve of fur swung fast, in a dry room, 40 cm from a shielded microphone. No fur was found that is free; these are thick and heavy cloths",
+ "failed": "ape-air 01-03",
+ "from": [
+  ["fs_711122", 8.5, 39, "heavy-cape-single-passes", "FIRST CHOICE: a heavy cape swung in a studio, dry, eleven single passes .3 to .6 s long, silence between them, dark (most of it below 2 kHz)"],
+  ["fs_495390", 0, 0, "jacket-six-passes", "a jacket, six single passes, lighter, silence between"],
+  ["fs_459679", 15.5, 0, "thick-blanket-single-throws", "a big thick blanket thrown now and then; a faint hum at 300 Hz behind it that would be cut"],
+  ["fs_391448", 0, 0, "shirt-thrown", "a shirt, five short hard passes; the lightest and quickest"],
+  ["fs_880891", 0, 0, "towel-swung", "a wet or heavy towel, six passes without a pause, low and broad"]]},
+"ape-hoot-again": {"for": "The Bough apes: more hoots beside the four of the third round",
+ "heard": "the four baboon calls",
+ "wanted": "rough short contact calls of baboons or macaques: no bark, no laugh, no sung pitch",
+ "failed": "ape-hoot 04, 06, 07, 08; every other monkey that is free: howlers, siamangs, gibbons (they sing), chimpanzees (they laugh or scream), people and machines that play one. No macaque and no second baboon recording was found under CC0",
+ "from": [
+  ["fs_867543", 0, 0, "vervet-monkey-two-calls", "the only new one: a vervet monkey, two rough short calls .25 s apart; an alarm, so it may be too much of a bark"],
+  ["fs_879962", 0.58, 1.2, "vervet-monkey-one-call", "the same animal, one call, rough at the front, it sinks"]]},
+"king-block-drag-again": {"for": "The Quarry King: his block over the paving, as long as he walks (a loop), and short pieces as it starts",
+ "heard": "borrowed: a club dragged, slowed down; of the first folder only three catches pass, every long pull resonates or growls",
+ "wanted": "a very heavy broad flat stone dragged slowly over rough dusted paving, microphone 1 to 2 m away, 15 to 30 s with small catches, no hollow concrete block",
+ "failed": "king-block-drag 01-06",
+ "from": [
+  ["fs_738784", 0, 0, "big-slab-in-a-park", "FIRST CHOICE, and just what was asked for: a big slab of rock found in a park and dragged about, recorded close, nothing done to it: eight slow pulls of .6 to 1.6 s, each begins with a catch, silence between; the lowest part is strong near 150 Hz, no line that holds a note in the picture"]]},
+"rope-hook-again": {"for": "The Rope men: the hook is drawn over the stone towards him, and comes home short",
+ "heard": "small stones drawn over one another: in the whole action a wet rattle",
+ "wanted": "an unpolished iron bar or a large forged hook, its rounded end on a broad dry stone slab, drawn sideways under load: one uneven rasp of .6 to .9 s, a brief catch, a return of .25 to .4 s; 40 to 60 cm away, the iron damped where it is held",
+ "failed": "rope-hook-drag, rope-drag-again; fs_545562, fs_545544 (an iron weight: it sings at 1.5 to 2.5 kHz), fs_774260 (a shovel, it rings), fs_104361 (a pipe, all notes), fs_450356 (a bar on a gate, a line at 1.4 kHz)",
+ "from": [
+  ["fs_452587", 0, 0, "crowbar-over-concrete", "FIRST CHOICE, and already cut from, held: a crowbar drawn over concrete, close. Short pulls that catch and go on near 5.7 to 8.9 s, lower and heavier ones from 13.2 to 16.4 s; after 22 s it holds a line near 1 kHz"],
+  ["fs_383794", 0, 0, "metal-scraped-over-concrete", "nine pulls of .6 to .9 s, even and broad; a faint line near 500 Hz. It lies quietly under the first"],
+  ["jv_metslide", 0, 0, "metal-slides", "a film library: nine slides of metal, a second each, smooth, more hiss than weight"]]},
+"foreman-chain-again": {"for": "The Foreman: the loaded chain between him and the sledge, as long as it drags",
+ "heard": "borrowed: a club dragged, faster; his own cuts (held) are short pieces of foreman-chain 02 and 01",
+ "wanted": "a thick towing or anchor chain hauled over coarse concrete with something heavy at its far end, at the ground, 1 to 2 m away: friction and links at work, not a chain poured out",
+ "failed": "foreman-chain 03, 05, 06; measured and out, because links ring or everything lies above 5 kHz: fs_452575, fs_707860, fs_436462, fs_611673, fs_199282, fs_377489, fs_155859; fs_347837 (wind)",
+ "from": [
+  ["fs_573674", 0, 0, "chains-dragged-ten-pulls", "FIRST CHOICE: chains dragged, an old recording, ten long pulls of about a second, broad round 1 kHz, no link stands out of them; the hum under 200 Hz has to come off"],
+  ["fs_675455", 11, 24, "chain-dragged-then-again", "a film library: one long pull at 2 to 5 s, a harder one at 9 to 11 s; duller than most"],
+  ["fs_453383", 0, 20, "hoist-chain-on-its-track", "a thick hoist chain pulled on its track in a shop: it goes on and on, dull, but it runs over iron, not over stone"]]},
+"foreman-pole-again": {"for": "The Foreman: his staff goes through the air",
+ "heard": "borrowed: a club through the air, slowed",
+ "wanted": "a thick round hardwood pole swung past a shielded microphone, low air, no whistle. The flat board is the twin blades'",
+ "failed": "foreman-sledge 08 as air turns hollow when it comes again and again; fs_855840 (a stick of 60 cm, a note near 300 Hz), fs_855844, fs_422513 (bamboo, a note), fs_485279 (small)",
+ "from": [
+  ["fs_403000", 0, 0, "bo-staff", "FIRST CHOICE, and already cut from, held: a wooden bo staff swung fast in front of a shielded recorder, eleven passes, low, no line in the picture"],
+  ["fs_201216", 0, 0, "baseball-bat", "a bat swung past, four passes, the heaviest; the second is overdriven"],
+  ["fs_475135", 0, 0, "low-pass", "one low pass; its author made it darker"]]}
 }
