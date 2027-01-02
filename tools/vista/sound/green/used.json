@@ -171,6 +171,9 @@
   "fs_427973": [
    "rope-shove-again 02"
   ],
+  "fs_435841": [
+   "rope-drag-again 05"
+  ],
   "fs_468267": [
    "rope-cord-tight 03"
   ],
@@ -189,9 +192,6 @@
   "fs_620932": [
    "rope-shove 04"
   ],
-  "fs_667284": [
-   "rope-hook-drag 03"
-  ],
   "fs_701198": [
    "rope-man-falls 05"
   ],
@@ -200,10 +200,6 @@
   ],
   "fs_764968": [
    "rope-stone-hit 03"
-  ],
-  "fs_799521": [
-   "rope-drag-again 01",
-   "rope-drag-again 02"
   ],
   "fs_850273": [
    "rope-steps 03"

@@ -3,7 +3,7 @@
      m, off    metres along the stretch's road from its beginning, and metres beside its middle: + to the right of who walks it that way, - to the left
      x, z      metres of the plan, after the word 'at'
    An area is a ring of plan points, {band:[m0,m1,off0,off1]} along the road, or {spot:[m,off,r,long]} a round one (long: drawn out along the road, so many times) */
-import road from './carved-road.js';import yard from './carvers-yard.js';import {SHEET} from './sheet.js';import {group} from './groups.js';
+import road from './carved-road.js';import yard from './carvers-yard.js';import {SHEET} from './sheet.js';import {group,bed} from './groups.js';
 export const STRETCHES=[road,yard];
 /* metres, the squares the dressing comes and goes in: those of the ground (js/wild/squares.js) */export const TILE=160;
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -16,14 +16,16 @@ export class Stretch{
  // [kind, m, off, {}] or [kind, 'at', x, z, {}] => {kind, x, z, road: which way the road goes there, o}
  thing(t){if(t[1]==='at')return{kind:t[0],x:t[2],z:t[3],road:0,o:t[4]||{}};const [x,z,y]=this.at(t[1],t[2]);return{kind:t[0],x,z,road:y,o:t[3]||{}}}
  /* ALL that stands on it: the lines written by hand, the groups it adds itself (more: [group, x, z, {how}], the sheet's own form), and what the build sheet sets there (sheet: which of its stretches): its groups of plants (groups.js; the stretch's own `groups` may say how one is laid, or null for not at all) and its landmarks, each of the pieces the stretch's `marks` names, [kind, metres east, metres south, {how}] from the landmark's middle */
- get all(){if(this.all_)return this.all_;const d=this.def,L=[...d.things];for(const id of d.sheet||[]){const s=SHEET[id];for(const [k,x,z] of s.stands){const how=d.groups?.[k+' '+x+','+z];if(how!==null)L.push(...this.clear(group(k,x,z,how)))}for(const m of s.marks)for(const [k,x,z,o] of d.marks?.[m.id]||[])L.push([k,'at',m.at[0]+x,m.at[1]+z,o])}for(const [k,x,z,how] of d.more||[])L.push(...this.clear(group(k,x,z,how)));return this.all_=L}
+ get all(){if(this.all_)return this.all_;const d=this.def,L=[...d.things];for(const id of d.sheet||[]){const s=SHEET[id];for(const [k,x,z] of s.stands){const how=d.groups?.[k+' '+x+','+z];if(how!==null)L.push(...this.clear(group(k,x,z,how)))}for(const m of s.marks)for(const [k,x,z,o] of d.marks?.[m.id]||[])L.push([k,'at',m.at[0]+x,m.at[1]+z,o])}for(const [k,x,z,how] of d.more||[])L.push(...this.clear(group(k,x,z,how)));for(const q of d.beds||[])L.push(...this.bedded(q));return this.all_=L}
+ /* a bed of ferns (groups.js: bed), [metres along, beside, half as long along the road, half as wide, turned so many degrees, {how}] or ['at', x, z, ...]: none of it on the road, on a floor of slabs, or on ground that is kept free for who lives there (keep: [x, z, metres]) */
+ bedded(q){const at=q[0]==='at',[x,z,y]=at?[q[1],q[2],0]:this.at(q[0],q[1]),[a,b,t=0,how]=q.slice(at?3:2),d=this.def,no=[...(d.keep||[]),...(d.floors||[]).map(f=>[...f.at,f.r-.3])];return this.clear(bed(x,z,a,b,y+t/57.296,how)).filter(t=>!no.some(k=>Math.hypot(t[2]-k[0],t[3]-k[1])<k[2]))}
  /* a group set close to the road leaves out what would grow on its slabs, and what would grow on a raised walk */
  clear(L){const on=(l,x,z,r)=>{for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i],X=b[0]-a[0],Z=b[1]-a[1],t=Math.min(1,Math.max(0,((x-a[0])*X+(z-a[1])*Z)/(X*X+Z*Z||1)));if(Math.hypot(x-a[0]-X*t,z-a[1]-Z*t)<r)return true}return false},r=this.way.w/2+.9;return L.filter(t=>!on(this.way.line,t[2],t[3],r)&&!(this.def.raised||[]).some(w=>!w.along&&(on(w.line,t[2],t[3],w.half+1)||Math.hypot(t[2]-w.end.at[0],t[3]-w.end.at[1])<w.end.r+1)))}
  // how whole the paving is, m metres along
  whole(m){const W=this.def.paving;if(!W||m<W[0][0]||m>this.long)return 0;for(let i=1;i<W.length;i++)if(m<=W[i][0])return mix(W[i-1][1],W[i][1],(m-W[i-1][0])/(W[i][0]-W[i-1][0]));return W[W.length-1][1]}
  // the paved line in pieces some four metres long: [[x,z],[x,z],how whole]
- /* metres of the road that a bridge carries: nothing is painted there, its model has its own slabs */
- bridged(m){return(this.def.raised||[]).some(w=>w.along&&w.open&&m>w.open.from&&m<w.open.to)}
+ /* metres of the road that a bridge carries, or that run over a floor which is a model (floors): nothing is painted there, its model has its own slabs */
+ bridged(m){return(this.def.floors||[]).some(f=>m>f.from&&m<f.to)||(this.def.raised||[]).some(w=>w.along&&w.open&&m>w.open.from&&m<w.open.to)}
  paved(){const o=[];if(this.def.paving)for(let m=this.def.paving[0][0];m<this.long;m+=4)if(!this.bridged(m+.5)||!this.bridged(m+3.5))o.push([this.at(m).slice(0,2),this.at(Math.min(m+4,this.long)).slice(0,2),this.whole(m+2),m]);return o}
  /* THE PICTURE OF ITS SLABS, for gpu/wild/ground.js: every two metres how far along the road (r), how far beside its middle (g, + right) and how whole the slabs are there (b), so that they lie in the road's own direction. A raised walk counts from 5000 on */
  slabs(){const c=2,P=[],road=this.paved();for(const [a,b] of road)P.push(a,b);const R=(this.def.raised||[]).filter(w=>!w.along);for(const w of R){for(const p of w.line)P.push(p);const [x,z]=w.end.at,r=w.end.r;P.push([x-r,z-r],[x+r,z+r])}const X=P.map(p=>p[0]),Z=P.map(p=>p[1]),x0=Math.floor((Math.min(...X)-12)/c)*c,z0=Math.floor((Math.min(...Z)-12)/c)*c,w=Math.ceil((Math.max(...X)+12-x0)/c),h=Math.ceil((Math.max(...Z)+12-z0)/c),D=new Float32Array(w*h*4),near=new Float32Array(w*h).fill(1e9);for(let i=0;i<w*h;i++)D[i*4+2]=-1;

@@ -477,6 +477,77 @@ Walk and run stay held for another listen; earth until then. **Wet leaves, run b
 
 Clips `watch3-ropemen-*`, and `watch3-both-kinds-together-*`. The five new source folders are in [SOUND-SOURCES.md](SOUND-SOURCES.md), should she rather choose another recording.
 
+### The listener's third round (2027-01-02)
+
+Clips `green7-*`, `watch3-*`, `watch4-*` and the raw files of the source folders; not the running game. The seconds are hers, in the files of the media folder. Where a sound lies somewhere else than she says, it was taken where it is heard (`rope-drag-again` 05: some .3 s later). What is cut from this stays held until she has heard it. The Foreman's sources wait for her next round.
+
+**The long turn of the twin blades:** KEEP, release, both weapons: "one heavy revolution with two distinct crossings"; not to be lowered further. The recordings of the flat board (`twin-board` 01-03, `ape-air` 01, 02, `foreman-air-and-leaves` 01) are RESERVED FOR THE TWIN BLADES.
+**Mud:** run KEEP. Walk: release after two cuts, a1 what is wet in it 4 dB down, a3 its wet release 3 dB down, the boot kept under both. **Haulers:** passed for good.
+
+*Done:* `twin-spin`, `steps-mud-walk`, `steps-mud-run` are out of `HELD`.
+
+**The Rope men:** everything passes but two things: KEEP `rm-slow`, `rm-quick`, `rm-stone`, `rm-hit`, `rm-cord`, `rm-jerk`, `rm-creak`, `rm-shove`, `rm-effort`, `rm-step`, `rm-soft`, `rm-scuff`, `rm-fall`.
+
+| set | verdict | done, held |
+|---|---|---|
+| `rm-loose` | REDO the envelope: a spray burst, compressed air. Keep the recording, 4 dB less above 2.5 kHz, the first 15 to 25 ms softer, the outgoing sweep falls away over 80 to 120 ms more | so; it lasts some .09 s longer |
+| `rm-drag`, `rm-back` | REDO: a wet gargling growl, already in `rope-drag-again` 01-03; 04 squeaks. 05 at 1.65-2.55 and 3.7-4.15, the dry scrape, very quiet, behind one short stone contact; return 05 at 5.15-5.45; not the loose rattle, not the rounded noise near 7 s | so: one contact, the scrape 9 dB under it. If it fails, a new source: a rough flat-bottomed stone pulled once over a broad dry dusty slab, a brief catch, a short return |
+
+Clips `watch5-ropemen-*`.
+
+**The Barn hogs:** the Tusk family at 1.18 times for most, its snort, made faster, stays the warning.
+
+| for | take |
+|---|---|
+| feeding | `hog-feeding` / `barn-hog` 06 at 1.35-2.3, 3.1-4.35; not the big grunt near the end |
+| small grunts, now and then | 01 at .04-.36, .66-.95, 1.65-2.0; never the oink sequence whole |
+| another warning, if needed | 08 at .15-.55 |
+| pain | 10 at 1.72-2.15, 2.5-2.87, short; the Tusk squeal stays the main one |
+| hooves | the Tusk hog's in mud; not 13, 14, 15 |
+| out | 04, the piglet, the rising screams: never funny |
+
+**The meadow.**
+
+| what | take | not |
+|---|---|---|
+| grass, the bed, far quieter than the close strokes | 02 at 8.2-15.5, 18.2-23.7 (no taps, no bird) | 01, 04, 05, 07: rain |
+| swells, seldom, less on top | 03 at 4.3-7.6, 12.8-17.8, 23.6-27.8 | |
+| touch | 02 at 4.6-5.45, 6.05-6.9, 9.15-9.95 | the knock near 11 s |
+| he goes through tall grass, behind the boot | 01 at 1.95-2.83, 5.5-6.25, 13.0-13.7; something larger: 04 at .12-.87 | anything at regular intervals |
+| insects | 02, single dry ticks at .55-.86, 2.45-2.75, 7.95-8.24, 10.85-11.16, one now and then, the talk behind them taken out; if that cannot be done, none | a bed of insects; flies |
+| air, very low, fading toward the gate as the falls take over | 04 at 4-13, 20-29; in reserve 01 at 7-16 | 02, 05, 06 |
+| far | 01 at 5-25: a dark distant rush from where the gorge is | the town (05-07): voices, a dog. The falls behind, the quiet field ahead |
+
+**The Bough apes.**
+
+| what | take | not |
+|---|---|---|
+| hoot, four, not six | 01 at .20-.73 (no answer), 02 at .30-.75, 03 at .10-.56 (the best; cut before the squeak), 05 at .32-.81. Keep the first movement of the throat, or it is a small dog. More wanted: rough short contact calls of baboons or macaques, no bark, no laugh, no sung pitch | 04 laughter; 06, 07 a person; 08 sung |
+| cough, tried 8 to 12 % slower, its rough front kept | 02 at .08-.40, 03 at .13-.46, 04 at .36-.75 (the strongest); 01 at .04-.29 in reserve | 05, 07, 08, 09: dogs |
+| pain only | 06 at .16-.42, .48-.74, singly | |
+| palms | 01 near 2.39, 4.14, 6.23, 8.33, 10.26, 12.31, 14.42, 16.71, 18.80, 20.79, 23.07, 25.60, the room shortened; on stone 03 at 24.2-26.8 quietly over the bag; walking: less of the low bag | 05, 07 |
+| climb | 01 at .7-2.2, 3.7-5.9, 7.6-10.1 (hands and feet not the same contacts); 02 at 4.3-6.6 larger catches; 03 at .1-.7 pushing off | |
+| leaves | 01 at 3.48-4.27, 5.04-5.95, 8.35-9.1 (the hard blow at 5.18 down); 04 at 2.9-3.55, 5.3-5.95 behind | 02; 06 only very short |
+| stone | earth 02 at .25-.67 (reserve 01 at .22-.62); stone 05 at .14-.72, 1.65-2.25, 6.17-6.85; body 06 at .16, 1.41, 2.70, 4.73, .15 to .22 s each; fists into earth 07 at 4.75-5.10, 6.27-6.6, 8.4-8.75, two different ones close together, one quieter | |
+| air | push-off 04 at 0-.48; arms: nothing here (03 woops). Wanted: a heavy sleeve of fur swung fast, dry room, 40 cm from a shielded microphone. The drop needs no long rush: branch, departure, landing | the boards |
+| lands | 07 near .15, 1.80, 3.40, 5.1, 6.8, a weaker hand before the main landing; dirt 03 at .80-1.12; stone 06 at .9-1.24; dead 09 at .18-1.02, less low weight | 01, 02 |
+
+**The Quarry King.**
+
+| what | take | not |
+|---|---|---|
+| breath: slow single movements, silence between, no loop | 02 at .95-1.9; recovery 04 at .20-.47, .70-1.02, 1.55-1.97, 2.28-2.75; rough efforts 05 at 1.95-2.65, 3.75-4.4, 6.1-6.75, 7.35-7.9 (no rolled nostril, no voice) | 01 (an apparatus), 06 |
+| cough | 01 near 1.98, 2.75, 4.15, 5.56; 02 at 1.53-1.87, 3.02-3.39; the stronger warning: the start of 03 at .62-.92, quietly | 04, 05 |
+| the block drags | no loop, all of them resonate or growl; catches only: 01 at .12-.32, 3.94-4.18, 7.8-8.1. Wanted: a very heavy broad flat stone dragged slowly over rough dusted paving, microphone 1 to 2 m away, 15 to 30 s with small catches, no hollow concrete block. Until then his drag stays borrowed | |
+| the rope in the air | no loop; accents: 01 at .04-.53 as the block crosses the player, 04 at .06-.40 as the rope leaves the ground, 05 at 3.5-4.25 as it takes the weight (cut before it rolls). Wanted: rough air without pitch, a large weighted bundle on a thick frayed rope | 02, 03, 06 |
+| the block strikes, all the weight at once, fragments after | 01 at 3.15-3.85, 4.25-5.2, 6.25-7.1 (.06-.68 less so); 04 at .07-.7 for the fracture in front; set down: 06 at .09-.42, 2.12-2.46, 3.8-4.15, low weight from 07 at 4-4.5, 7.5-8.1 | the wooden scrape in 07 |
+| slab | 03 at 8.16-8.65, 9.74-10.85, 11.48-11.95; burst 05 at 0-1.4; cascade 06 at 28.1-29.25 | 01, 02 |
+| fists and chest | 01 at 4.32-4.68, 5.32-5.67, 6.8-7.05, 7.45-7.78, 9.24-9.55, pairs of different ones; body and fists 05 at 1.3-1.58, 2.31-2.62, 4.28-4.63; on paving a little solid stone under it: flesh first, then stone | |
+| steps | knuckles 05 near .49, 1.36, 2.20, 2.76, 3.32, 3.84; feet 01 at .06-.32, 1.53-1.83, 2.82-3.16, 4.08-4.40, 6.08-6.43; a planted foot 04 at .44-.73, 7.73-8.06 beneath | |
+| the rope breaks | fraying 04 at 11.03-11.58, 12.9-13.3, 13.47-13.88, 14.0-14.48; tension 03 at 5.55-6.48, 8.55-9.7; the break 05 whole 0-.20 with 06 at 2.7-3.08; silence just before he reacts | 01, 02, 07 |
+| THE ROAR, one only, as the rope breaks | 01 (the gorilla) at .15-1.42 at two thirds of its speed, some 1.9 s, its own breaks kept, the zoo's room trimmed, not drawn out. Stagger, very quiet: 04 at 6.8-7.65 | |
+| fall, in stages, no second roar | 02 at .28-.97, 7.63-8.58; 03 at 5.45-6.1, 9.35-10.05; 01 at .16-1.0; last air 06 at 1.57-2.9; against the guardian 04 at .94-1.56 | |
+
 ### The first field outside the Shore Gate
 
 **To choose from** (2027-01-02, nobody has heard them): 34 uncut passages in five folders, `meadow-grass`, `meadow-touch`, `meadow-insects`, `meadow-air`, `meadow-far`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); how each would be used: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Questions: does any grass hiss like rain; are flies wanted at all (they hum a note as long as they last); is the town wanted, or only the falls.
@@ -496,6 +567,10 @@ Clips `watch3-ropemen-*`, and `watch3-both-kinds-together-*`. The five new sourc
 ### The Bough apes
 
 **To choose from** (2027-01-02, nobody has heard them): 58 uncut passages in eight folders, `ape-hoot`, `ape-cough`, `ape-palms`, `ape-climb`, `ape-leaves`, `ape-stone`, `ape-air`, `ape-lands`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Questions: are the baboons of `ape-hoot` 01-05 right for a lean ape of 1.6 m, or only dogs; does any of them laugh or sing; are 06 and 07 an animal or a person; is `ape-cough` 01-04 deep enough; may the board of `ape-air` 01 go to the apes, or do the twin blades need it.
+
+### The Foreman
+
+**To choose from** (2027-01-02, nobody has heard them): 60 uncut passages in ten folders, `foreman-knock`, `foreman-foot`, `foreman-men-breathe`, `foreman-sledge`, `foreman-sledge-strikes`, `foreman-chain`, `foreman-chain-breaks`, `foreman-ropes`, `foreman-air-and-leaves`, `foreman-steps`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); which goes where: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Questions, the chain first: does anything in `foreman-chain` 01-04 or `foreman-chain-breaks` 01, 02 ring or chime; does the group of `foreman-men-breathe` 01 read as men who breathe in, or as wind; is the crunching of `foreman-steps` 03 (a box of fries) any good.
 
 ### The held-back sets
 

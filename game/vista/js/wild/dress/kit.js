@@ -5,6 +5,7 @@
    under: he walks on it or inside it: it covers nobody (tools/vista/world/hides.mjs)
    solid: what stops him: a radius in metres, or [half x, half z]; left out: nothing
    After a change of file, base or cut, and after a new model: node tools/vista/world/kit.mjs (the shorter lists of triangles for the distance, their shadows, their light copies) */
+import {SCORED} from './court.js';
 export const KIT={
 /* the First Green's own stone, as its maker left it: no moss of ours; the yellow in it taken back a little where it lies beside the road's pale slabs */
  guardian:{file:'world/green/guardian/guardian',solid:[2.26,2.39]},
@@ -81,5 +82,9 @@ Object.assign(KIT,Object.fromEntries(['meadow_grass','meadow_grass_b','meadow_gr
  {field_wall:{file:'world/green/field_wall/field_wall',solid:[1.5,.36]},field_wall_end:{file:'world/green/field_wall_end/field_wall_end',solid:[[-.55,0,.95,.36]]},field_wall_gap:{file:'world/green/field_wall_gap/field_wall_gap'},
  old_slab:{file:'world/green/old_slab/old_slab'},old_slab_b:{file:'world/green/old_slab_b/old_slab_b'},old_slab_c:{file:'world/green/old_slab_c/old_slab_c',solid:.5},old_drum:{file:'world/green/old_drum/old_drum',solid:[.75,.53]},
  old_stump:{file:'world/green/old_stump/old_stump',solid:.85,shade:{leaves:false}},hay_heap:{file:'world/green/hay_heap/hay_heap',solid:1.5,shade:{leaves:false}},hay_rack:{file:'world/green/hay_rack/hay_rack',solid:[1.6,.9],shade:{leaves:false}}});
+/* THE COURT AND THE CAMP (court.js, camp.js). scored: old lines a block has ploughed into the slabs, drawn into its own colour. The sledge stops him by its two beams, and by what lies on it; its ropes and the King's (tools/vista/world/court.mjs) he steps over */
+Object.assign(KIT,{court_floor:{file:'world/green/watch_floor/watch_floor',shade:false,scored:SCORED},guardian_fallen:{file:'world/green/guardian_fallen/guardian_fallen',solid:[[-4.8,0,2.6,1.8],[5.1,0,2.4,1.5],[5,-3.9,2.3]]},
+ sledge:{file:'world/green/sledge/sledge',solid:[[0,-1.75,5.4,.45],[0,1.75,5.4,.45]]},sledge_ropes:{file:'world/green/sledge_ropes/sledge_ropes',shade:false},
+ king_rope:{file:'world/court',node:'king_rope',tint:[.80,.76,.70]},king_rope_end:{file:'world/court',node:'king_rope_end',tint:[.80,.76,.70]},hair_fig:{file:'world/court',node:'hair_fig',shade:false},hair_bark:{file:'world/court',node:'hair_bark',shade:false}});
 /* from how far off each shorter list is taken, in lengths of the thing itself; beyond the last it is not drawn */
 export const FAR=[9,26,70,230];

@@ -31,28 +31,25 @@ def away(x, t0, hi, lo):
     return o
 def loose():     # crossings of the SLOW sling, drawn out to nearly twice their length, three of them running into one another: there at once, broad, and then it leaves. The low note of each crossing is let down (that and its slide were the "woop"); its length and its force tell that the stone has gone, no pitch does
     P = spread(hits(G, 1, .12, 3.0, .24, 300, .02), 6); o = []
-    for k in range(3):
-        y = np.zeros(int(.62*SR))
-        for q, (r, t, g) in enumerate(((.62, 0, 0), (.50, .035, -1), (.56, .12, -5))):
+    for k in range(3):      # third time: no burst of air at the front, less above 2.5 kHz, and it goes on leaving for a tenth of a second longer
+        y = np.zeros(int(.78*SR))
+        for q, (r, t, g) in enumerate(((.62, 0, 0), (.50, .035, -1), (.44, .14, -4))):
             x = band(speed(band(seg(G, 1, P[(k*2+q) % 6]-.055, P[(k*2+q) % 6]+.15), 130, 11000), r), 320, 0, 2); x = fade(x*lin(g-k50(x)), .03, .12); n = int(t*SR); x = x[:len(y)-n]; y[n:n+len(x)] += x
-        L = (.46, .50, .43)[k]; y = low_(y, 420, -5); e = env(y); y = y[int(np.argmax(e > e.max()-17)):][:int(L*SR)]; o.append(fade(shape(away(y, .10, 7500, 1100), [(0, 0), (.13, 0), (.24, -4), (L, -15)]), .02, .15))
+        L = (.56, .60, .53)[k]; y = shelf(low_(y, 420, -5), 2500, -4); e = env(y); y = y[int(np.argmax(e > e.max()-17)):][:int(L*SR)]; o.append(fade(shape(away(y, .10, 7500, 1100), [(0, -10), (.022, -4), (.05, 0), (.14, 0), (.27, -4), (L-.10, -11), (L, -20)]), .025, .20))
     return o
 def strike(hi=12000, L=.05): return cut(H_, 3, .17, .30, L, 300, hi, o=.02)
 def stone():     # beside him: one blow on the ground, and its own small jumps
     a, b, c = cut(H_, 1, 22.9, 23.7, .50, 160, 12000, o=.12), cut(H_, 1, 24.6, 25.2, .52, 160, 12000, o=.12), cut(H_, 6, 20.15, 20.95, .46, 160, 11000, o=.12); return [a, b, c, strike(L=.07), add((strike(), 0, 0), (cut(H_, 1, 24.80, 25.2, .34, 200, 11000, o=.10), .15, -11)), cut(H_, 1, 22.9, 23.7, .50, 160, 12000, .9, o=.12)]
 def struck():    # in him: small and hard for an instant, then something densely stuffed gives way under it. Nothing in it sounds on
     return [add((fade(shape(cut(HA, 1, a, a+.16, .15, 110, 7000, r, o=.07), [(0, 0), (.03, -1), (.08, -9), (.15, -18)]), .0006, .06), 0, 0), (fade(shape(cut(HA, 2, .15, .40, .17, 45, 520, q, o=.10), [(0, 0), (.06, -1), (.17, -12)]), .003, .09), .004, -3), (strike(5000, .018), 0, -15)) for a, r, q in ((1.35, .96, 1), (3.67, 1.04, .92), (7.0, .92, 1.06))]
-def rub(i, a, b, r, lo=240, hi=6500):
-    """broad friction of the rock: its quick beats are evened out, so that it does not roll or rattle"""
-    x = band(speed(seg(DA, i, a, b), r), lo, hi); e = np.sqrt(u(x**2, int(.014*SR))+1e-10); m = np.sqrt(u(x**2, int(.16*SR))+1e-10); return x*u(np.clip(m/e, .35, 2.2)**.75, int(.006*SR))
-def catch(r=1, L=.055): return cut(D, 3, .1, .35, L, 350, 7000, r, o=.04)
-def drag():      # it catches once, rubs broadly and unevenly, all but stops, and comes free with a jerk
+def rub(a, b, r=1, lo=260, hi=7500): """small stones drawn over one another: dry, no growl in it"""; return band(quiet(speed(seg(DA, 5, a, b), r), 10), lo, hi)
+def touch(a, L=.08, r=1): return cut(DA, 5, a, a+.10, L, 300, 9000, r, rel=14, o=.065)
+def drag():      # third time. One short contact of a stone, and behind it, far quieter, the dry scrape; no rock over concrete any more, that growled. Her seconds in this file lie some .3 s before the sounds she names, so they are taken where they are heard: contacts at 1.55, 4.02, 5.47, the scrapes after them; not the loose rattle nor the rounded noise (7.0 to 8.1)
     o = []
-    for i, a, r, P, j in ((1, .55, 1.12, [(0, -9), (.05, -3), (.20, -5), (.33, -15), (.42, -11), (.60, -4), (.74, -7)], .76), (1, 1.26, 1.18, [(0, -12), (.08, -5), (.17, -12), (.26, -6), (.47, -4), (.56, -13), (.66, -9)], .68), (1, 3.32, 1.06, [(0, -10), (.10, -6), (.38, -3), (.50, -9), (.62, -17), (.82, -12)], .84)):
-        L = P[-1][0]; x = fade(shape(rub(i, a, a+(L+.06)*r, r), P), .02, .07); y = fade(shape(rub(i, a+.62, a+.62+.17*1.3*r, 1.3*r), [(0, 0), (.06, -3), (.17, -12)]), .004, .09); g = float(np.sqrt((x**2).mean())); y = y*g/np.sqrt((y**2).mean()); n = np.zeros(int(j*SR)+len(y)+200); n[:len(x)] += x; n[int(j*SR):int(j*SR)+len(y)] += y*lin(4)
-        o.append(add((n, .012, 0), (catch((1, .9, 1.1)[len(o)]), 0, -4), (catch((.86, 1.05, .95)[len(o)], .04), j+.008, -7)))
+    for t, L in ((4.0, ((1.66, 2.34, 1, 0),)), (1.53, ((4.11, 4.44, .94, 0), (2.46, 2.84, 1, .31))), (5.45, ((1.72, 2.34, .93, 0),))):
+        o.append(add((touch(t), 0, 0), *((fade(shape(rub(a, b, r), [(0, 0), ((b-a)/r*.55, -1), ((b-a)/r, -9)]), .05, .14), .045+d, -9) for a, b, r, d in L)))
     return o
-def back(): return [add((catch(r, .06), 0, 0), (fade(shape(rub(i, a, a+.20*1.35, 1.35), [(0, 0), (.07, -2), (.20, -12)]), .008, .10), .016, -4)) for i, a, r in ((1, 1.25, 1.06), (2, 3.3, .92))]      # home: one hard catch, and hardly any way after it
+def back(): return [add((touch(5.45, .07, r), 0, 0), (fade(rub(5.60, 5.60+.20*r, r), .02, .11), .05, -7)) for r in (1, .92)]      # home: one contact, a short scrape
 def cord(): return [fade(band(quiet(seg(T, 3, a-.3, b+.3), 20)[int(.3*SR):-int(.3*SR)], 240, 2600), .03, .18) for a, b in ((3.55, 4.05), (5.20, 5.66))]      # it runs out through his hand
 def jerk(): return [cut(T, 2, a, b, .20, 100, 6500, r, o=.10) for a, b, r in ((4.30, 4.52, 1), (6.77, 7.0, 1), (4.30, 4.52, 1.1))]
 def creak(): return [fade(band(seg(s, i, a, b), 250, 3600), .006, .07) for s, i, a, b in ((T, 4, .25, .65), (T, 6, .25, .65))]
