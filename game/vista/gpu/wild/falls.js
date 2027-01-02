@@ -1,0 +1,16 @@
+/* FALLING WATER IN THE OPEN COUNTRY: the White Falls with their upper step, and the small brooks that go over a ledge beside the way. What falls where stands in the list of its stretch (js/wild/dress/falls.js: FALLS, STEPS, WHITE, STEAM, BOW), in metres of the plan. The sheets, the torn water and the spray are those of the gorge under the town (gpu/town-water.js), asked for and not changed; what the water does where it strikes, and the rainbow, is wgsl/wild-falls.wgsl.
+   Each of them is drawn only as long as it is near enough to be seen */
+import {Water,Smoke,ROWS} from '../town-water.js';import {FALLS,STEPS,WHITE,STEAM,BOW} from '../../js/wild/dress/falls.js';
+export const FILES=['wild-falls'];
+/* how far water has gone down after t seconds: torn to drops it gets no faster than V */const V=17,G=9.8,drop=t=>V*V/G*Math.log(Math.cosh(G*t/V)),lasts=L=>{let t=0;while(drop(t)<L)t+=.01;return t};
+/* one fall as town-water.js wants it */const way=(f,O)=>{const T=lasts(f.lip[1]-f.down),l=Math.hypot(...f.out),o=f.out.map(v=>v/l);return{rows:Array.from({length:ROWS},(_,j)=>{const t=T*j/(ROWS-1);return[f.lip[0]-O[0]+o[0]*f.fast*t,f.lip[1]+.06-drop(t),f.lip[2]-O[1]+o[1]*f.fast*t]}),seconds:T,half:f.half,grow:f.grow,side:[o[1],-o[0]],out:o,size:f.spray}};
+export class Falls{
+ constructor(world,land){this.w=world;this.land=land;const O=land.O,g=world.g;
+  /* groups of falls that are seen from equally far */for(const far of [...new Set(FALLS.map(f=>f.far))]){const L=FALLS.filter(f=>f.far===far);new Water(world,L.map(f=>way(f,O)));this.lay(L.map(f=>[f.lip[0],f.lip[2]]),far)}
+  this.b=g.storage('white water',new Float32Array(WHITE.flatMap(q=>[q.at[0]-O[0],q.at[1],q.at[2]-O[1],q.to/57.29578,q.long,q.half,q.fast,q.white,q.own,q.grow??1,q.back??.1,q.falls??0])));this.c=g.storage('the rainbow',new Float32Array([BOW[0]-O[0],BOW[1],BOW[2]-O[1],BOW[3]]));
+  /* lip, its own number | side x z, out x z | down, seconds, half, grow | fast, torn */this.s=g.storage('low falls',new Float32Array(STEPS.flatMap((q,i)=>{const l=Math.hypot(...q.out),o=q.out.map(v=>v/l),h=q.lip[1]-q.down;return[q.lip[0]-O[0],q.lip[1],q.lip[2]-O[1],i*.37+.1,o[1],-o[0],...o,h,Math.sqrt(2*h/G),q.half,q.grow,q.fast,q.torn,0,0]})));const mk=(l,vs,fs)=>g.draw(l,['wild-falls'],{vs,fs,targets:['rgba16float'],blend:'over'}),foam=mk('white water','vFoam','fFoam'),low=mk('low falls','vLow','fLow'),bow=mk('the rainbow','vBow','fBow');
+  /* under the falling water */world.lays.splice(world.lays.length-this.n,0,p=>{if(!this.near(WHITE.map(q=>[q.at[0],q.at[2]]),200))return;const r={W:this.b,tD:world.pipe.gD};foam.use(p,r);p.draw(72,WHITE.length);if(this.near(STEPS.map(q=>[q.lip[0],q.lip[2]]),90)){low.use(p,{W:this.s,tD:world.pipe.gD});p.draw(1440,STEPS.length*2)}});world.lays.push(p=>{if(this.near([[BOW[0],BOW[2]]],90)){bow.use(p,{W:this.c,tD:world.pipe.gD});p.draw(6)}});
+  new Smoke(world,STEAM.map(([x,y,z,k])=>[x-O[0],y,z-O[1],-k]));this.lay(STEAM.map(s=>[s[0],s[2]]),70)}
+ near(L,far){const p=this.land.me;if(!p)return false;const x=p.x+this.land.O[0],z=p.z+this.land.O[1];return L.some(q=>Math.hypot(q[0]-x,q[1]-z)<far)}
+ /* what was laid last is drawn from near only */lay(at,far){const d=this.w.lays.pop();this.w.lays.push(p=>{if(this.near(at,far))d(p)});this.n=(this.n||0)+1}
+}
