@@ -5,7 +5,8 @@
    A new one: its line in PLACES, and where the eye has to look another way one in SPOTS (js/wild/eye.js) */
 import {Patch} from './patch.js';
 export const FETCH=560,PLACES=[
- {id:'drowned steps',at:[-1610,1327.5],half:[90,47.5],get:async e=>(await import('../../js/steps-patch.js')).steps(e.as,e.land,e.world,e)}];
+ {id:'drowned steps',at:[-1610,1327.5],half:[90,47.5],get:async e=>(await import('../../js/steps-patch.js')).steps(e.as,e.land,e.world,e)},
+ {id:'watcher\'s house',at:[640,2216],half:[20,20],get:async e=>new(await import('../../js/slow-house.js')).House(e)}];
 export class Places{
  // sets: the page's list of what stands near by. env: what Patch wants
  constructor(sets,env){this.sets=sets;this.env=env;this.left=PLACES.map(w=>({...w}))}
