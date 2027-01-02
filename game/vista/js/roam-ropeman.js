@@ -107,6 +107,6 @@ class Ropemen extends Herd{
  hears(b,n,d){const q=b.q;if(!q||!this.F)return;const far=hyp(d.x-this.F.pos.x,d.z-this.F.pos.z);if(far>26)return;const at={x:d.x,z:d.z};if(n==='step'){this.say('steps',q,at);if(far<16)this.w?.trail?.press(d.x,d.z,.09,.45)}else if(/^cord/.test(n))this.say('coil',q,at);else if(n==='knees'||n==='body_down'){this.say('body',q,at);this.earth(d.x,d.y,d.z,0,0,n==='knees'?.3:.7);if(n!=='knees')this.w?.trail?.press(d.x,d.z,.34,.55)}}
 }
 export default{...ROPEMAN,
- async load({ctx,n}){const [{create},{prime},{Sound},DOES]=await Promise.all([import('./hauler.js'),import('./fight-fx.js'),import('./ropeman-snd.js'),import('./ropeman-clips.js')]),L=[],lines=[];for(let i=0;i<n;i++){L.push(await create({assets:ctx.assets,seed:i+41,kind:'ropeman',does:DOES}));lines.push(await RopeLine.make(ctx.assets))}const H=new Ropemen(L,lines);
+ async load({ctx,n}){const [{create},{prime},{Sound},DOES]=await Promise.all([import('./hauler.js'),import('./fight-fx.js'),import('./ropeman-own-snd.js'),import('./ropeman-clips.js')]),L=[],lines=[];for(let i=0;i<n;i++){L.push(await create({assets:ctx.assets,seed:i+41,kind:'ropeman',does:DOES}));lines.push(await RopeLine.make(ctx.assets))}const H=new Ropemen(L,lines);
   return{root:L[0].root,size:N0.size,Sound,enter:w=>H.enter(w,prime),begin:(F,host)=>H.begin(F,host),body:i=>H.body(i),frame:q=>q.b,step:(dt,raw,b)=>H.step(dt,raw,b),show:raw=>H.show(raw),herd:H}},
  own:{held:(q,dt)=>q.b?.herd?.held(q,dt)??null,hears:(n,q,e,v)=>q?.b?.herd?q.b.herd.told(n,q,e,v):undefined,dies:(q,b)=>q.b.herd.ends(q,b)}};

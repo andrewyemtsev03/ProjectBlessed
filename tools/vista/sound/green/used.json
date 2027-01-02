@@ -106,6 +106,15 @@
   "fs_811939": [
    "twin-drag 09"
   ],
+  "fs_855751": [
+   "twin-board 01"
+  ],
+  "fs_855752": [
+   "twin-board 02"
+  ],
+  "fs_855753": [
+   "twin-board 03"
+  ],
   "jv_dragslide": [
    "twin-drag 07"
   ],
@@ -130,12 +139,13 @@
  },
  "ropemen": {
   "bsb_3421": [
-   "rope-cord-tight 04",
-   "works-rope 03"
+   "rope-cord-tight 04"
   ],
   "bsb_3422": [
-   "rope-cord-tight 06",
-   "works-rope 05"
+   "rope-cord-tight 06"
+  ],
+  "fs_108521": [
+   "rope-shove-again 03"
   ],
   "fs_137711": [
    "rope-cord-tight 02"
@@ -143,17 +153,32 @@
   "fs_179360": [
    "rope-stone-hit 06"
   ],
+  "fs_185543": [
+   "rope-hit-again 02"
+  ],
+  "fs_190396": [
+   "rope-shove-again 01"
+  ],
   "fs_197404": [
    "rope-steps 01"
   ],
   "fs_235702": [
    "rope-man-falls 01"
   ],
-  "fs_347391": [
-   "rope-hook-drag 02"
+  "fs_319224": [
+   "rope-soft-again 01"
   ],
-  "fs_384245": [
-   "rope-shove 01"
+  "fs_383794": [
+   "rope-hook-again 02"
+  ],
+  "fs_427973": [
+   "rope-shove-again 02"
+  ],
+  "fs_435841": [
+   "rope-drag-again 05"
+  ],
+  "fs_452587": [
+   "rope-hook-again 01"
   ],
   "fs_468267": [
    "rope-cord-tight 03"
@@ -164,17 +189,14 @@
   "fs_567701": [
    "rope-stone-hit 01"
   ],
-  "fs_573691": [
-   "rope-shove 02"
+  "fs_593948": [
+   "rope-hit-again 01"
   ],
   "fs_611412": [
    "rope-sling 01"
   ],
   "fs_620932": [
    "rope-shove 04"
-  ],
-  "fs_667284": [
-   "rope-hook-drag 03"
   ],
   "fs_701198": [
    "rope-man-falls 05"
@@ -187,12 +209,6 @@
   ],
   "fs_850273": [
    "rope-steps 03"
-  ],
-  "fs_853588": [
-   "rope-stone-hit 08"
-  ],
-  "fs_875462": [
-   "rope-sling 05"
   ]
  },
  "haulers": {
@@ -258,6 +274,334 @@
   ],
   "fs_862894": [
    "hauler-leaves 02"
+  ]
+ },
+ "barn hogs": {
+  "fs_233180": [
+   "barn-hog 01"
+  ],
+  "fs_352698": [
+   "barn-hog 10"
+  ],
+  "fs_620078": [
+   "barn-hog 06"
+  ]
+ },
+ "apes": {
+  "bsb_1022": [
+   "ape-stone 05"
+  ],
+  "bsb_1835": [
+   "ape-lands 06"
+  ],
+  "bsb_1838": [
+   "ape-lands 03"
+  ],
+  "fs_319222": [
+   "ape-stone 01"
+  ],
+  "fs_319229": [
+   "ape-stone 02"
+  ],
+  "fs_334229": [
+   "ape-palms 01"
+  ],
+  "fs_459679": [
+   "ape-arm-again 03"
+  ],
+  "fs_495390": [
+   "ape-arm-again 02"
+  ],
+  "fs_504626": [
+   "ape-lands 09"
+  ],
+  "fs_593948": [
+   "ape-stone 06"
+  ],
+  "fs_733731": [
+   "ape-leaves 01"
+  ],
+  "fs_753427": [
+   "ape-stone 07"
+  ],
+  "fs_802602": [
+   "ape-palms 03"
+  ],
+  "fs_811809": [
+   "ape-climb 01",
+   "ape-climb 02"
+  ],
+  "fs_827322": [
+   "ape-climb 03"
+  ],
+  "fs_827435": [
+   "ape-air 04"
+  ],
+  "fs_862894": [
+   "ape-leaves 04"
+  ],
+  "fs_880997": [
+   "ape-lands 07"
+  ],
+  "jv_baboons": [
+   "ape-cough 01",
+   "ape-cough 02",
+   "ape-cough 03",
+   "ape-cough 04",
+   "ape-cough 06",
+   "ape-hoot 02",
+   "ape-hoot 05"
+  ]
+ },
+ "quarry king": {
+  "bsb_0554": [
+   "king-rope-breaks 03"
+  ],
+  "bsb_3426": [
+   "king-rope-air 05"
+  ],
+  "fs_233143": [
+   "king-breath 04"
+  ],
+  "fs_235701": [
+   "king-fall 03"
+  ],
+  "fs_349847": [
+   "king-rope-breaks 06"
+  ],
+  "fs_367821": [
+   "king-fists-and-chest 01"
+  ],
+  "fs_370715": [
+   "king-block-drag 01"
+  ],
+  "fs_381645": [
+   "king-slab 06"
+  ],
+  "fs_397054": [
+   "king-roar 01"
+  ],
+  "fs_403648": [
+   "king-rope-breaks 04"
+  ],
+  "fs_443607": [
+   "king-rope-air 04"
+  ],
+  "fs_443833": [
+   "king-rope-breaks 05"
+  ],
+  "fs_452579": [
+   "king-block-strikes 06"
+  ],
+  "fs_504626": [
+   "king-fall 01"
+  ],
+  "fs_51178": [
+   "king-breath 02",
+   "king-cough 01",
+   "king-cough 02",
+   "king-fall 06"
+  ],
+  "fs_513694": [
+   "king-block-strikes 04"
+  ],
+  "fs_567249": [
+   "king-slab 05"
+  ],
+  "fs_584891": [
+   "king-block-strikes 07"
+  ],
+  "fs_655328": [
+   "king-fists-and-chest 05"
+  ],
+  "fs_706679": [
+   "king-rope-air 01"
+  ],
+  "fs_734629": [
+   "king-fall 02"
+  ],
+  "fs_738784": [
+   "king-block-drag-again 01"
+  ],
+  "fs_784295": [
+   "king-steps 04"
+  ],
+  "fs_788636": [
+   "king-steps 05"
+  ],
+  "jv_elerun": [
+   "king-steps 01"
+  ],
+  "jv_fallstone": [
+   "king-fall 04"
+  ],
+  "jv_heavystone": [
+   "king-block-strikes 01"
+  ],
+  "jv_horsebreath": [
+   "king-breath 05"
+  ],
+  "jv_hsnortloud": [
+   "king-cough 03"
+  ],
+  "jv_picktunnel": [
+   "king-slab 03"
+  ],
+  "nps_bisonrut": [
+   "king-roar 04"
+  ]
+ },
+ "meadow": {
+  "bsb_1813": [
+   "meadow-touch 04"
+  ],
+  "bsb_1816": [
+   "meadow-grass 03"
+  ],
+  "fs_529670": [
+   "meadow-insects 02"
+  ],
+  "fs_538410": [
+   "meadow-touch 02"
+  ],
+  "fs_559082": [
+   "meadow-touch 01"
+  ],
+  "fs_672330": [
+   "meadow-air 04"
+  ],
+  "fs_740274": [
+   "meadow-far 01"
+  ],
+  "fs_818505": [
+   "meadow-grass 02"
+  ]
+ },
+ "foreman": {
+  "fs_106129": [
+   "foreman-air-and-leaves 02"
+  ],
+  "fs_106130": [
+   "foreman-air-and-leaves 03"
+  ],
+  "fs_137711": [
+   "foreman-ropes 03"
+  ],
+  "fs_172413": [
+   "hauler-fall 05"
+  ],
+  "fs_179341": [
+   "foreman-foot 04"
+  ],
+  "fs_235701": [
+   "hauler-fall 01"
+  ],
+  "fs_369981": [
+   "foreman-knock 03"
+  ],
+  "fs_381645": [
+   "foreman-sledge-strikes 08"
+  ],
+  "fs_403000": [
+   "foreman-pole-again 01"
+  ],
+  "fs_443633": [
+   "foreman-air-and-leaves 04"
+  ],
+  "fs_452579": [
+   "foreman-foot 02"
+  ],
+  "fs_453383": [
+   "foreman-chain-again 03"
+  ],
+  "fs_467014": [
+   "foreman-sledge-strikes 05"
+  ],
+  "fs_511256": [
+   "foreman-men-breathe 04"
+  ],
+  "fs_529396": [
+   "foreman-knock 01"
+  ],
+  "fs_547862": [
+   "foreman-ropes 02"
+  ],
+  "fs_569746": [
+   "foreman-foot 05"
+  ],
+  "fs_573674": [
+   "foreman-chain-again 01"
+  ],
+  "fs_584891": [
+   "foreman-sledge-strikes 03"
+  ],
+  "fs_593948": [
+   "foreman-knock 04"
+  ],
+  "fs_624485": [
+   "foreman-ropes 01"
+  ],
+  "fs_663921": [
+   "foreman-chain-breaks 04"
+  ],
+  "fs_675455": [
+   "foreman-chain-again 02"
+  ],
+  "fs_679108": [
+   "foreman-foot 06"
+  ],
+  "fs_679994": [
+   "foreman-chain-breaks 02"
+  ],
+  "fs_683787": [
+   "foreman-foot 01"
+  ],
+  "fs_735402": [
+   "foreman-air-and-leaves 05"
+  ],
+  "fs_763856": [
+   "foreman-men-breathe 01"
+  ],
+  "fs_764191": [
+   "foreman-men-breathe 02"
+  ],
+  "fs_764300": [
+   "foreman-men-breathe 03"
+  ],
+  "fs_766006": [
+   "foreman-sledge 06"
+  ],
+  "fs_811939": [
+   "foreman-steps 04"
+  ],
+  "fs_819656": [
+   "foreman-foot 03"
+  ],
+  "fs_828612": [
+   "foreman-knock 02"
+  ],
+  "fs_853538": [
+   "foreman-air-and-leaves 06"
+  ],
+  "jv_bigdrag": [
+   "foreman-sledge 01"
+  ],
+  "jv_bigwooddrag": [
+   "foreman-sledge 02",
+   "foreman-sledge 03",
+   "foreman-sledge 04"
+  ],
+  "jv_bigwoodscrape": [
+   "foreman-sledge 08"
+  ],
+  "jv_platoon": [
+   "foreman-steps 01"
+  ],
+  "jv_splinters": [
+   "foreman-sledge-strikes 04"
+  ],
+  "jv_stonewall": [
+   "foreman-sledge-strikes 01"
   ]
  }
 }

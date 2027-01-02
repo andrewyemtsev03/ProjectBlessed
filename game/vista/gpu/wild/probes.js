@@ -31,11 +31,13 @@ export class Window extends Probes{
  take(){const {o,l}=this.got,g=this.g,ids=new Map(),fresh=[],old=[];this.got=null;this.busy=false;for(let i=0;i<l.length;i+=3){const k=`${o[0]+l[i]},${o[1]+l[i+1]},${o[2]+l[i+2]}`,id=this.ids.get(k);if(id!==undefined&&!this.stale){ids.set(k,id);old.push(l[i],l[i+1],l[i+2],id)}else fresh.push([l[i],l[i+1],l[i+2],k])}
   this.stale=false;const kept=new Set(ids.values());this.idle=[];for(let i=this.made-1;i>=0;i--)if(!kept.has(i))this.idle.push(i);const A=[];for(const [x,y,z,k] of fresh){const id=this.idle.length?this.idle.pop():this.made<CAP?this.made++:-1;if(id<0)break;ids.set(k,id);A.push(x,y,z,id)}this.ids=ids;
   /* the new ones first, so that they can be asked by themselves; the others in a scattered order */const m=old.length/4,step=(k=>{while(m&&gcd(k,m)!==1)k++;return k})(Math.max(1,Math.round(m*.618)));for(let i=0,j=0;i<m;i++,j=(j+step)%m)A.push(old[j*4],old[j*4+1],old[j*4+2],old[j*4+3]);const n=A.length/4,L=n-m;this.count=n;this.set(o);this.stand=o;g.d.queue.writeBuffer(this.list,0,new Uint32Array(A));g.F.set('uGridO',frame.uGridO.value);
-  const keep=frame.uFrame.value;for(let i=0;i<4;i++){this.at=0;g.F.set('uFrame',i*17+3);g.F.flush();this.par(null,1/(i+1));const e=g.d.createCommandEncoder();if(!i)this.clear.run(e,this.out(),this.n[0]/4,this.n[1]/4,this.n[2]/4);if(L)this.look.run(e,{...this.res,list:this.list,P0:this.P,sh:this.data},L);this.write.run(e,{list:this.list,P0:this.P,sh:this.data,...this.out()},n/64);g.d.queue.submit([e.finish()])}g.F.set('uFrame',keep);g.F.flush();this.at=L%Math.max(1,n)}
+  const keep=frame.uFrame.value;for(let i=0;i<4;i++){this.at=0;g.F.set('uFrame',i*17+3);g.F.flush();this.par(null,1/(i+1));const e=g.d.createCommandEncoder();if(!i)this.clear.run(e,this.out(),this.n[0]/4,this.n[1]/4,this.n[2]/4);if(L)this.look.run(e,{...this.res,list:this.list,P0:this.P,sh:this.data},L);if(n)this.write.run(e,{list:this.list,P0:this.P,sh:this.data,...this.out()},n/64);g.d.queue.submit([e.finish()])}g.F.set('uFrame',keep);g.F.flush();this.at=L%Math.max(1,n)}
  out(){const [oR,oG,oB,oD]=this.t;return{oR,oG,oB,oD}}
  // once in every picture, before anything is drawn
  go(p,y){if(this.here)this.lay();if(this.got)this.take();if(this.lightAt&&!this.lights&&(Math.hypot(p.x-this.lightAt[0],p.z-this.lightAt[1])>24||this.again)){this.again=false;this.copy(p.x,p.z).catch(e=>{this.lights--;console.error(e)})}
   const o=this.want(p,y);if(!this.busy&&!this.hold&&this.stand&&(this.wake||o.some((v,i)=>v!==this.stand[i]))){this.busy=true;this.wake=false;this.survey(o)}}
+ // no point worth asking, as for a moment after a great leap: then there is nothing to run
+ step(e,n){if(this.count)super.step(e,n)}
  // somebody has been set far away: everything is asked anew
  jump(){this.stale=this.hold=true;this.lightAt=[1e9,1e9]}
 }

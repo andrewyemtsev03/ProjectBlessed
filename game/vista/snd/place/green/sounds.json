@@ -6,6 +6,9 @@
  {"file": "sea_above_loop.mp3", "group": "sea_above", "lufs": -22.0, "loop": [0.2, 26.2]},
  {"file": "beach_loop.mp3", "group": "beach", "lufs": -22.0, "loop": [0.2, 36.2]},
  {"file": "shallows_loop.mp3", "group": "shallows", "lufs": -22.0, "loop": [0.2, 22.2]},
+ {"file": "meadow_grass_loop.mp3", "group": "meadow_grass", "lufs": -22.0, "loop": [0.2, 30.2]},
+ {"file": "meadow_air_loop.mp3", "group": "meadow_air", "lufs": -22.0, "loop": [0.2, 32.2]},
+ {"file": "meadow_far_loop.mp3", "group": "meadow_far", "lufs": -22.0, "loop": [0.2, 34.2]},
  {"file": "fall_loop.mp3", "group": "fall", "lufs": -22.0, "loop": [0.2, 36.2]},
  {"file": "wave_01.mp3", "group": "wave", "lufs": -20.0},
  {"file": "wave_02.mp3", "group": "wave", "lufs": -20.0},
@@ -63,5 +66,17 @@
  {"file": "lap_02.mp3", "group": "lap", "lufs": -20.0},
  {"file": "lap_03.mp3", "group": "lap", "lufs": -20.0},
  {"file": "lap_04.mp3", "group": "lap", "lufs": -20.0},
- {"file": "lap_05.mp3", "group": "lap", "lufs": -20.0}
+ {"file": "lap_05.mp3", "group": "lap", "lufs": -20.0},
+ {"file": "meadow_gust_01.mp3", "group": "meadow_gust", "lufs": -20.0},
+ {"file": "meadow_gust_02.mp3", "group": "meadow_gust", "lufs": -20.0},
+ {"file": "meadow_gust_03.mp3", "group": "meadow_gust", "lufs": -20.0},
+ {"file": "meadow_touch_03.mp3", "group": "meadow_touch", "lufs": -20.0},
+ {"file": "meadow_brush_01.mp3", "group": "meadow_brush", "lufs": -20.0},
+ {"file": "meadow_brush_02.mp3", "group": "meadow_brush", "lufs": -20.0},
+ {"file": "meadow_brush_03.mp3", "group": "meadow_brush", "lufs": -20.0},
+ {"file": "meadow_big_01.mp3", "group": "meadow_big", "lufs": -20.0},
+ {"file": "meadow_tick_01.mp3", "group": "meadow_tick", "lufs": -20.0},
+ {"file": "meadow_tick_02.mp3", "group": "meadow_tick", "lufs": -20.0},
+ {"file": "meadow_tick_03.mp3", "group": "meadow_tick", "lufs": -20.0},
+ {"file": "meadow_tick_04.mp3", "group": "meadow_tick", "lufs": -20.0}
 ]

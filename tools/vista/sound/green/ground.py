@@ -68,10 +68,25 @@ def handful():   # .1 to .45 s with three or more in it
         if i > last and n >= (2 if L < .18 else 3 if L < .3 else 4): o.append(fade(x[i-int(.005*SR):i+int(L*SR)], .002, .03)); last = i+L*SR
     print('   handfuls', len(o), [round(len(q)/SR, 2) for q in o]); return o[:12]
 def laps(): return [fade(tame(band(seg('wet-water', 2, a, b), 140, 4600), 14), .04, .1) for a, b in ((19.48, 19.86), (23.80, 24.16), (29.98, 30.50), (33.82, 34.16), (34.66, 35.16))]
-SHOTS = dict(wave=waves, fern_gust=gusts, call=calls, rope=rope, chisel=chisel, click=clicks, handful=handful, lap=laps)
+# THE MEADOW outside the Shore Gate (the listener's third round, 2027-01-02). No rain in it: 01, 04, 05, 07 hissed
+BEDS.update({
+ # stalks that touch, far below the strokes close by. Its own small waterfall lies under 400 Hz and is cut: the falls come from one side only. What hisses evenly above 4 kHz is let down
+ 'meadow_grass': lambda: wide([('meadow-grass', 2, 8.2, 15.5), ('meadow-grass', 2, 18.2, 23.7)], 30, 1.5, lambda x: shelf(tame(band(x, 420, 11000), 9), 4200, -4)),
+ 'meadow_air': lambda: wide([('meadow-air', 4, 4, 13), ('meadow-air', 4, 20, 29)], 32, 2.5, lambda x: band(even(x, .5, .5), 90, 5200)),
+ 'meadow_far': lambda: wide([('meadow-far', 1, 5, 15.5), ('meadow-far', 1, 14, 25)], 34, 3, lambda x: band(even(x, .6, .5), 55, 1500))})
+def strokes(s, i, P, lo, hi, much=10, top=0): return [fade(soft(shelf(band(quiet(seg(s, i, a, b), much) if much else seg(s, i, a, b), lo, hi), 4200, top), 9), f, o) for a, b, f, o in P]
+def meadow_gust(): return strokes('meadow-grass', 3, ((4.3, 7.6, 1.2, 1.5), (12.8, 17.8, 1.8, 2.2), (23.6, 27.8, 1.5, 1.9)), 220, 9000, 0, -7)      # a swell goes through it: less on top than it had
+def meadow_touch(): return strokes('meadow-touch', 2, ((4.6, 5.45, .12, .30), (6.05, 6.9, .12, .30), (9.15, 9.95, .10, .28)), 700, 8500, 14, -2)      # not the knock near 11 s
+def meadow_brush(): return strokes('meadow-touch', 1, ((1.95, 2.83, .10, .35), (5.5, 6.25, .10, .30), (13.06, 13.75, .10, .30)), 260, 9000, 0, -3)      # he goes through it: it stands behind the boot
+def meadow_big(): return strokes('meadow-touch', 4, ((.12, .87, .05, .35),), 260, 9000, 0, -4)
+def meadow_tick():      # one insect, dry, above everything that is talked behind it: below 4.5 kHz nothing is left, and what hisses on behind it goes too
+    return [fade(band(quiet(seg('meadow-insects', 2, a-.3, b+.3), 26)[int(.3*SR):-int(.3*SR)], 4500, 14000, 4), .03, .08) for a, b in ((.53, .87), (1.84, 2.18), (7.87, 8.25), (10.61, 10.90))]      # the second and the last lie .6 and .25 s before where she has them
+SHOTS = dict(wave=waves, fern_gust=gusts, call=calls, rope=rope, chisel=chisel, click=clicks, handful=handful, lap=laps,
+ meadow_gust=meadow_gust, meadow_touch=meadow_touch, meadow_brush=meadow_brush, meadow_big=meadow_big, meadow_tick=meadow_tick)
 # WHAT THE LISTENER SENT BACK (2027-01-02), done to the finished file, so that all others of its group stay as she heard them. None: it is gone
 def short(a, b, o, g): return lambda x: at(fade(x[int(a*SR):int(b*SR)], .03, o), k50(x)+g)
-AFTER = {('call', 0): None, ('call', 1): None,                                                   # a hollow that rises and is held: a ghost, not an animal
+AFTER = {('meadow_touch', 0): None, ('meadow_touch', 1): None,                                   # fifth round: a squeak and a pop, a chirp and a click
+ ('call', 0): None, ('call', 1): None,                                                   # a hollow that rises and is held: a ghost, not an animal
  ('rope', 5): lambda x: x*lin(-3), ('rope', 6): lambda x: x*lin(-3),                              # many quick ones together, like a ratchet
  ('lap', 2): short(0, .27, .11, -4), ('lap', 3): short(0, .21, .10, -4), ('lap', 4): short(.06, .27, .11, -4)}   # less of the hollow gulp
 def fall():
@@ -95,3 +110,4 @@ if __name__ == '__main__':
     for _, q in R:
         for k, v in q.items(): USED.setdefault(k, set()).update(v)
     if set(ask) == set(names): used('ground')
+    elif all(n.startswith('meadow') for n in ask): used('meadow')      # python ground.py <downloads> meadow_grass meadow_air meadow_far meadow_gust meadow_touch meadow_brush meadow_big meadow_tick

@@ -1,9 +1,9 @@
 // THE ROPE MEN WITH RECORDINGS OF THEIR OWN (snd/fight/shore/rm-*, cut by tools/vista/sound/green/watch.py from what the listener picked). It hears the same words as ropeman-snd.js, so one line in roam-ropeman.js switches it on:
 //     import('./ropeman-own-snd.js')   in the place of   import('./ropeman-snd.js')
-// While 'ropemen' stands in HELD (unheard.js) this IS ropeman-snd.js. Thin and light, everything of theirs: a cord through the air once a turn, a small hook. Their only voice is a breath driven out.
+// Released in the fifth round; 'ropemen' in HELD (unheard.js) would make it ropeman-snd.js again. Only the third take of the hook over the stone still waits ('rope-drag-third'). Thin and light, everything of theirs: a cord through the air once a turn, a small hook. Their only voice is a breath driven out.
 import {held} from './unheard.js';import {ShoreSound,hears,R} from './shore-snd.js';import {Sound as Borrowed} from './ropeman-snd.js';import {HARD} from './hog-own-snd.js';
 export {hears};
-export const LIST={'rm-slow':6,'rm-quick':8,'rm-loose':3,'rm-stone':6/* 3: one clean knock */,'rm-hit':3,'rm-drag':3,'rm-back':2,'rm-cord':3,'rm-jerk':3,'rm-creak':5,'rm-shove':3,'rm-effort':6,'rm-step':12,'rm-soft':8,'rm-scuff':5,'rm-fall':3};
+export const LIST={'rm-slow':6,'rm-quick':8,'rm-loose':3,'rm-stone':6/* 3: one clean knock */,'rm-hit':3,'rm-drag':held('rope-drag-third')?2:3,'rm-back':2,'rm-cord':2,'rm-jerk':3,'rm-creak':2,'rm-shove':3,'rm-effort':6,'rm-step':12,'rm-soft':8,'rm-scuff':5,'rm-fall':3};
 const FLIES=.25;/* seconds the hook is on its way: NUMBERS.hook.flies in roam-ropeman.js. Then the cord is out */
 export class RopemanSound extends ShoreSound{
  constructor(ear){super(ear,LIST,11);this.feet=new Map();this.ends=new Map()}
@@ -13,7 +13,7 @@ export class RopemanSound extends ShoreSound{
   if(dt>.2&&dt<.9&&this.far(...at)>this.far(F.x,F.z)+.05)this.say('rm-scuff',{at,g:g*.7,wait:Math.max(0,dt-.09),gap:.04,most:2,far:6,w:.04,vary:.1});this.feet.set(e.id,{T,x:at[0],z:at[1]})}
  hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0,a=this.blow(e),S=(n,o)=>this.say(n,{at,far:10,w:.08,...o});
   if(name==='steps')this.foot(e,at);
-  else if(name==='round'){const q=Math.min(1,Math.max(0,(e.rate-1.2)/1.8));if(e.rate<2)S('rm-slow',{g:.26+.24*q,r:.80+.10*(e.rate-1.2),gap:.05,most:3,far:10,vary:.05});else S('rm-quick',{g:.26+.28*q,r:.80+.14*Math.min(1.2,e.rate-2),gap:.05,most:3,far:10,vary:.05})}
+  else if(name==='round'){const q=Math.min(1,Math.max(0,(e.rate-1.2)/1.8));if(e.rate<2)S('rm-slow',{g:.26+.24*q,r:.80+.10*(e.rate-1.2),gap:.05,most:3,far:10,vary:.05});else/* the last turns before it flies stand out, also when Haulers are at work: up to 3 dB more */S('rm-quick',{g:(.26+.28*q)*(1+.413*Math.min(1,(e.rate-2)/.6)),r:.80+.14*Math.min(1.2,e.rate-2),gap:.05,most:3,far:10,vary:.05})}
   else if(name==='draws'){if(a!=='sling')this.tell(e.id,'rm-effort',{at,g:.8,far:12,gap:0,most:3})}
   else if(name==='looses'){S('rm-loose',{g:1.0,gap:0,far:16,must:true});S('rm-effort',{g:.35,r:1.08,gap:0,most:2})}
   else if(name==='stone'){if(e.hit)S('rm-hit',{gap:0,far:14,w:.1,must:true});else if(a==='hook')/* the hook comes down at the end of its cord */S('rm-stone',{g:.55,r:1.15,pick:3,gap:0,far:12,must:true});else S('rm-stone',{g:1.1,gap:0,far:14,w:.12,must:true})}

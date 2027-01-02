@@ -25,10 +25,19 @@ export const VIEWS={
  hogs:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:14.6,fov:43,max:28}},
  ropemen:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:41,dist:16.5,fov:43,max:30}},
  apes:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:41,dist:16,fov:43,max:30}},
+ fordcrabs:{rest:{pitch:30,dist:15,fov:50,max:26},fight:{pitch:43,dist:14.6,fov:43,max:28}},
+ palmthieves:{rest:{pitch:30,dist:15,fov:50,max:26},fight:{pitch:43,dist:15.5,fov:43,max:28}},
+ shelldivers:{rest:{pitch:30,dist:15,fov:50,max:26},fight:{pitch:43,dist:14.6,fov:43,max:28}},
  watch:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:42,dist:17,fov:43,max:31}},
  haulers:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:15.5,fov:43,max:29}},
  /* a block that goes round him at seven metres, and lanes of eleven: far enough back to see the whole ring */
  quarryking:{rest:{pitch:25,dist:16,fov:52,max:28},fight:{pitch:43,dist:17.5,fov:43,max:32}},
+ /* a sledge with a team of fourteen metres, and lanes of sixteen: one has to see the ropes to know where it goes */
+ foreman:{rest:{pitch:27,dist:19,fov:50,max:32},fight:{pitch:45,dist:20.8,fov:42,max:36}},
+ /* one man, but his chips fly nine metres, and the blocks round him count */
+ mason:{rest:{pitch:28,dist:16,fov:50,max:28},fight:{pitch:44,dist:17,fov:42,max:32}},
+ /* legs nine metres across, a roll of six and a wave of fourteen: far enough back to see the slabs round him */
+ /* asleep he is the picture: the eye looks past the hero, so that the whole head lies in it */hermit:{sleeps:{pitch:38,dist:18,fov:50,max:32,oz:-5},rest:{pitch:30,dist:18,fov:50,max:32},fight:{pitch:45,dist:20,fov:42,max:36}},
  barnhogs:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:14.6,fov:43,max:28}},
  /* the old view of this field: the burning ring lying wide in the dark, the red moon over it. She wakes against the sky. In the fight near and steep: her body lies two metres high all round him, and he has to be seen over it; going back a little for both heads is hers (gpu/foes/serpent-fx.js) */
  serpent:{rest:{pitch:21,dist:14.5,fov:56,max:22},wake:{pitch:31,dist:13,fov:50,max:22},fight:{pitch:46,dist:14,fov:41,max:22}},
@@ -67,7 +76,7 @@ export function pointed(F){const I=F.input,C=F.rig.cam,y=F.pos.y+.9,x=I.mx/inner
 export class Views{
  constructor(F,who,place){this.F=F;const g=F.rig.g;this.home={pitch:g.pitch,dist:g.dist,fov:g.fov,yaw:g.yaw,max:g.max,min:g.min,ox:0,oz:0};g.ox=g.oz=0;this.V=single()?null:VIEWS[who]||(place==='shore'?SHORE:null);this.v={};this.want={...this.home};this.cut=true}
  // which of them is asked for now
- name(){if(this.V===SHORE)return this.roams();const f=this.F.f;return this.V.chest&&this.F.state==='open'?'chest':!f||f.state==='sleep'||f.dead&&f.st>2?'rest':this.V.wake&&this.F.him?.s?.state==='wake'?'wake':'fight'}
+ name(){if(this.V===SHORE)return this.roams();/* alone in his place, and not up yet */if(this.V.sleeps&&/^(sleep|wake)$/.test(this.F.him?.alone?.[0]?.M?.f?.state||''))return'sleeps';const f=this.F.f;return this.V.chest&&this.F.state==='open'?'chest':!f||f.state==='sleep'||f.dead&&f.st>2?'rest':this.V.wake&&this.F.him?.s?.state==='wake'?'wake':'fight'}
  roams(){const F=this.F,R=F.him,V=this.V;if(F.state==='open')return'chest';if(!R?.alone)return this.spot(F.pos);for(const l of R.alone)if(V[l.kind.id]&&(l.dead?l.M.f.st<3:l.mode==='fight'||l.mode==='warn'))return l.kind.id;return R.hunted?'hunt':this.spot(F.pos)}
  // once at a spot he has to go two metres out of it again
  spot(p){const q=this.V.spots.find(q=>Math.hypot(p.x-q.at[0],p.z-q.at[1])<q.r+(this.here===q?2:0));this.here=q;return q||'beach'}

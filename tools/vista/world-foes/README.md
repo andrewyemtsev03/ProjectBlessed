@@ -78,3 +78,66 @@ Three lean apes of a pack (`?enemy=apes`), a body of their own (one Tripo genera
 The body: as the King, with the scripts of `ape/`: `$S/1_shape`, `$S/../king/2_mid`, `ape/4_weights.py W`, `AXIS=1 $S/5_near W 21000 '[[3.5,4.6,1.7],[0.8,1.7,1.35]]'`, `ape/6_unwrap.py W`, `$S/6_bake.py W bake color|normal|rm|ao 2048 .12`, `ape/7_paint.py W`, `ape/8_dump.py W`, `FOE_DIR=world/foes $S/9_pack.mjs W 5000`. Moves without a browser: `DOES=ape-clips WIDE=8 node king/sketch.mjs W out.jpg "hop@7.5" "climb" ...`. In the game: `node ape/look.mjs near|begins|pack|last`.
 
 In a place: `kind:'ape'` in a `pack` spot with `trees:[[x,z,r,h,lx,lz],..]`: middle, how thick (radius), how high, and how far the trunk leans to x and z with every metre (`ape/trunk.mjs` measures it from the glb; turn it with the tree), in metres of the place. Or the place answers `climbs(x,z,r)` with the same list. Without trees they fight on the ground: nobody drops and the last one does not climb. Trunks: bare to 6.5 m, crown not under 7.5 m (else it hides the ape), radius up to .45; two or more within 7 m of the middle; 3 m of open flat ground round each, 14 m across for the fight. Measured at the scale 1: `treefern-12` .27, 9.8, -.018, -.052 (right); `treefern-8` has its crown too low.
+
+## The Foreman, and the Mason after him
+
+The great fight of the Watch (`?enemy=foreman`): `js/foreman-rules.js` (his fight, THE OWNER'S NUMBERS on top), `fight-foreman.js` (marks, targets, ice, dust), `foreman.js` (he, staff, cloak, chain, sledge, the eight and their ropes), `foreman-clips.js` (his moves, and where the staff is in each), `foreman-lines.js` (chain and ropes), `foreman-snd.js` (all borrowed; what is wanted stands there), `roam-foreman.js`, `place-sundial-foreman.js` (trial floor), `gpu/foreman-ground.js` (tracks).
+
+The body, W = work folder, R = the finished one: `1_shape.mjs raw.glb W h1.95`, `foreman/4_weights.py W`, `AXIS=1 node $S/5_near.mjs W 24000 '[[1.64,1.96,2.0],[0.60,1.15,0.85],[0,0.2,1.2]]'`, `$S/6_bake.py` (unwrap; color|normal|rm|ao 2048 .03), `hauler/7_paint.py W`, `foreman/make.py W R`, `FOE_DIR=world/foes node $S/9_pack.mjs R 7000`. Props: `foreman/props.py P`, then `9_pack.mjs P/staff 500`, `P/chain 2600`, `P/rope 1500`. He is 1.95 m in the file and drawn 2.5 / 1.95 as large.
+
+**The Mason on his bones.** W holds the bare man: no cloak, no fan, no shells. Copy `make.py`, leave out NET (the 42 joints K0_0 .. K5_6 of the cloak) and lay his own collar, mask binding and maul on; same bone names as the Hauler, so `create({assets,kind:'mason',size:2.6/1.95,does:<his clips>})` of `js/hauler.js` moves him. A thing in both hands: `pose.take={l,r}` with {x,y,z,k} in the frame of the root (`man-pose.js`), as `foreman.js: grips` does for the staff.
+
+In a place: `kind:'foreman'` at a `lone` spot, the middle of the sledge; rotationY is the way it points, the eight stand up to 10 m before it. He needs level ground 38 m across, rock or blocks higher than .9 m with solids 9 to 13 m from the middle or at the edge (into these he is led; on them the chain breaks), nothing hanging lower than 5 m. Leash 28 m. Look at him: `foreman/look.mjs part,part` (parts stand in its head).
+
+## The Mason
+
+`?enemy=mason`, number 12. `js/mason-rules.js` (his fight, THE OWNER'S NUMBERS on top, ours marked "proposal"), `fight-mason.js` (marks, blocks, dust), `mason.js` (he, the maul, the blocks), `mason-clips.js` (his moves, and where the maul is in each), `mason-snd.js` (all borrowed; what is wanted stands there), `roam-mason.js`, `place-sundial-mason.js` (trial floor). The tracks of the maul are the Foreman's (`gpu/foreman-ground.js`).
+
+**His fight.** Each time his maul meets a rough block it is more of a guardian: hewn, then a face. He never sets a FIRST blow on a finished face; but the three blows walk straight ahead and he does not turn in them, so who stands before a figure and steps aside has him break it. Then he kneels 4 s and blows count 1.5. The sweep breaks them as well. Each figure gives it once.
+
+In a place: `kind:'mason'` at a `lone` spot 2 m before the stone he cuts, rotationY toward it. Level ground 13 m round a point 5 m behind him. His four blocks are laid round the spot by `fight-mason.js` (LAID), each only where there is room; or the place says `masonBlocks:[{x,z,yaw,stage}]` (stage 0 rough, 1 hewn, 2 a face; +z of a block is its face, turn it to the eye). Leash 16 m.
+
+Made without any generation. W = the bare giant's folder (see the Foreman), G = the guardian's raw sculpt after `1_shape.mjs guardian.glb G h9`: `mason/make.py W R`, `mason/make.py maul L`, `mason/stone.py G H head`, `mason/stone.py G K block`, then `FOE_DIR=world/foes 9_pack.mjs` with R 9000, L 900, H 500, K 6000. Look at him: `mason/look.mjs part,part` (work wake walk three sweep chips face breaks low die rules).
+
+## The Hermit
+
+The great fight of the Drowned Steps (`?enemy=hermit`): `js/hermit-rules.js` (his fight, THE OWNER'S NUMBERS on top, ours marked "proposal"), `fight-hermit.js` (marks, targets, water, grit, tide), `hermit.js` (crab and stone: no clips, every foot is set down by code), `hermit-snd.js` (all borrowed; what is wanted stands there), `roam-hermit.js`, `place-sundial-hermit.js` (trial landing), `gpu/landing-water.js` with `gpu/wgsl/hermit-water.wgsl` (the sea on the trial landing; it reads the shore's textures and waves and changes none of its files).
+
+**What a place must answer.** `place.slab(x,z)`: true where a slab lies, false on sand. `place.depth(x,z)`: metres of water there just now, 0 where it is dry. `place.setTide(v)`: the fight calls it every step, v 0 (out) to 1 (in). Optional: `place.mouth(open)` when he dies. The game works on a COPY of what `build()` returns, so a function that reads `place.tide` from its own object sees the old value: keep the tide in an object of your own, as the trial landing does. The Wave brings its own water (`gpu/hermit-wave.js`, hung behind the place's `own.water`): it needs only `place.ground` and `place.depth`, and has no mark on the ground.
+
+In a place: `kind:'hermit'` at a `lone` spot, the point he sleeps on; rotationY is the way he looks. Level ground about 21 m round it without solids, slabs and sand mixed, somewhere to step up more than .45 m higher than the ground he stands on: there the hero is safe from the Wave. Leash 26 m.
+
+The stone, G and W = work folders: `1_shape.mjs guardian.glb G h9` (the original sculpt of the gate's guardian), `hermit/head.py G W`, `5_near.mjs W 32000 '[]'`, `6_bake.py W unwrap`, `6_bake.py W bake color|ao|rm|normal 2048 .16`, `hermit/headpaint.py W`, `FOE_DIR=world/foes 9_pack.mjs W 9000`. The crab, C: `hermit/crab.py shape C`, `5_near.mjs C 11500 '[]'`, `hermit/crab.py make C`, `FOE_DIR=world/foes 9_pack.mjs C 16000`. Look at him: `hermit/look.mjs part,part` (sleep wake walk claw jam shears roll heave tide wave split bare die).
+
+## The Ford crabs
+
+`?enemy=fordcrabs`. Built by the Hermit's way, no generation: two painted plates (`fordcrab/ref/`), every piece of shell blown up into a solid of its own.
+
+    python fordcrab/crab.py shape C
+    HERO_MODULES=.. node ../shore-foes/5_near.mjs C 4600 '[]'
+    python fordcrab/crab.py make C
+    HERO_MODULES=.. FOE_DIR=world/foes node ../shore-foes/9_pack.mjs C 3600
+
+15,428 triangles near, 3,544 far. No clips: `js/fordcrab.js` poses it every picture from what the rules say, `js/roam-fordcrab.js` has the rules with the owner's numbers on top, `js/fordcrab-snd.js` the (borrowed) sounds, `js/place-sundial-ford.js` the trial shallows. Look: `HERO_MODULES=.. node fordcrab/look.mjs near | sand | claws | last`.
+
+What a place gives: a pack anchor `kind:'fordcrab'` on sand under 0 to .4 m of water, radius 4 or more; the waterline (`anchors.water` or `place.water(x,z)`: they lie only where it says water, and follow him 6 m from it); `place.depth(x,z)` for the splashes.
+
+## The Palm thieves
+
+`?enemy=palmthieves`. The Ford crabs' body in a second coat: `python fordcrab/crab.py shape|make C palm`, the two steps between as above. `js/fordcrab.js` holds both (`FORMS`), `js/roam-palmthief.js` their rules and numbers, `js/palmthief-snd.js` the (borrowed) sounds, `js/place-sundial-strand.js` the trial sand. Look: `HERO_MODULES=.. node palmthief/look.mjs near | line | fight | backs`.
+
+What a place gives: a pack anchor `kind:'palmthief'` on open dry sand, about 10 m clear of solids, and the waterline (`anchors.water` or `place.water(x,z)`): they come out between him and the land, and turn back 12 m from it.
+
+## The Shell divers
+
+`?enemy=shelldivers`. The Rope man's finished body dressed anew, and a clam in three pieces with a blade. No generation.
+
+    HERO_MODULES=.. node shelldiver/body.mjs W
+    python shelldiver/make.py W
+    HERO_MODULES=.. FOE_DIR=world/foes node ../shore-foes/9_pack.mjs W 6200
+    python shelldiver/clam.py S
+    HERO_MODULES=.. FOE_DIR=world/foes node ../shore-foes/9_pack.mjs S 4200
+
+32,571 triangles near, 6,723 far; the shell 14,484 and 4,186. `js/roam-shelldiver.js` has the rules and numbers, `js/shelldiver-clips.js` how he moves, `js/diver-shell.js` the shell and how it breaks, `js/shelldiver-snd.js` the (borrowed) sounds, `js/place-sundial-cove.js` the trial cove. Look: `HERO_MODULES=.. node shelldiver/look.mjs near | calm | rise | push | shell`.
+
+What a place gives: a pack anchor `kind:'shelldiver'` in water .6 m deep or more, that depth again within 4 m of where he will walk (they go under only from .5 m), `place.depth(x,z)`, and the waterline: they never go farther than 5 m from it.
