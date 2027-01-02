@@ -23,9 +23,14 @@ def merge(L):
     for (n,s),q in by.items():
         k=np.cumsum([0]+[len(p['P']) for p in q]);o.append(dict(node=n,skin=s,**{a:np.concatenate([p[a] for p in q]) for a in'PNUC'},I=np.concatenate([p['I']+k[i] for i,p in enumerate(q)])))
     return o
+def finer(p):# every triangle in four
+    I=p['I'].astype(int);n=len(p['P']);o=dict(p)
+    for a in'PNUC':o[a]=np.concatenate([p[a]]+[(p[a][I[:,i]]+p[a][I[:,(i+1)%3]])/2 for i in range(3)]).astype('f4')
+    o['N']=unit(o['N']).astype('f4');m=len(I);k=np.arange(m);x,y,z=n+k,n+m+k,n+2*m+k;o['I']=np.concatenate([np.stack(t,1) for t in((I[:,0],x,z),(x,I[:,1],y),(z,y,I[:,2]),(x,y,z))]).astype('u4');return o
 def write_model(name,L):
     b=b'';J=[];t=0
     for p in merge(L):
+        while len(p['I'])<90:p=finer(p)# the world's list maker (tools/vista/world/kit.mjs) breaks on a part under eighty triangles
         e=dict(node=p['node'],skin=p['skin'])
         for a,d in(('P','f4'),('N','f4'),('U','f4'),('C','f4'),('I','u4')):q=p[a].astype(d).ravel();e[a]=[len(b),len(q)];b+=q.tobytes()
         t+=len(p['I']);J.append(e)
