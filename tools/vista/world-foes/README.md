@@ -97,6 +97,8 @@ In a place: `kind:'foreman'` at a `lone` spot, the middle of the sledge; rotatio
 
 In a place: `kind:'mason'` at a `lone` spot 2 m before the stone he cuts, rotationY toward it. Level ground 13 m round a point 5 m behind him. His four blocks are laid round the spot by `fight-mason.js` (LAID), each only where there is room; or the place says `masonBlocks:[{x,z,yaw,stage}]` (stage 0 rough, 1 hewn, 2 a face; +z of a block is its face, turn it to the eye). Leash 16 m.
 
+His blocks are quarried, not modelled as rock: `mason/stone.py` splits them along planes (`split`: wedge slots, half drill holes, spalled edges), then the hewn one gets its chisel rows (`strokes`). A broken block stays in the way: its base and two halves are solid (`fight-mason.js`: `down`, `sinks`).
+
 Made without any generation. W = the bare giant's folder (see the Foreman), G = the guardian's raw sculpt after `1_shape.mjs guardian.glb G h9`: `mason/make.py W R`, `mason/make.py maul L`, `mason/stone.py G H head`, `mason/stone.py G K block`, then `FOE_DIR=world/foes 9_pack.mjs` with R 9000, L 900, H 500, K 6000. Look at him: `mason/look.mjs part,part` (work wake walk three sweep chips face breaks low die rules).
 
 ## The Hermit
@@ -141,3 +143,11 @@ What a place gives: a pack anchor `kind:'palmthief'` on open dry sand, about 10 
 32,571 triangles near, 6,723 far; the shell 14,484 and 4,186. `js/roam-shelldiver.js` has the rules and numbers, `js/shelldiver-clips.js` how he moves, `js/diver-shell.js` the shell and how it breaks, `js/shelldiver-snd.js` the (borrowed) sounds, `js/place-sundial-cove.js` the trial cove. Look: `HERO_MODULES=.. node shelldiver/look.mjs near | calm | rise | push | shell`.
 
 What a place gives: a pack anchor `kind:'shelldiver'` in water .6 m deep or more, that depth again within 4 m of where he will walk (they go under only from .5 m), `place.depth(x,z)`, and the waterline: they never go farther than 5 m from it.
+
+## The Drowned watchmen
+
+`?enemy=watchmen`, number 13, kind `watchman`. `js/roam-watchman.js` (THE OWNER'S NUMBERS on top, ours marked "proposal"; the row, the round of knocks, lying down and getting up), `watchman-clips.js` (moves, and where the hook is in each), `watch-hook.js` (the boat hook, 2.5 m), `watchman-snd.js` (all borrowed; what is wanted stands there), `place-sundial-landing.js` (trial floor: the Ford's, with the water a hand deep).
+
+In a place: a pack spot on 7 x 4 m of level ground across the way, best under a hand of water; rotationY says which way the row looks. `SUNK` in `roam-watchman.js` is how deep they lie in the silt: the floor needs nothing under it, but keep slabs out of the strip they lie in.
+
+Made without any generation. W = what `shelldiver/body.mjs W` writes (the Rope man's body): `watchman/make.py W R none|coat|legs|head` (the parts to cut anew), `watchman/hook.py H`, then `FOE_DIR=world/foes 9_pack.mjs` with R 6000, H 420. Look at them: `watchman/look.mjs part,part` (near calm wake blows row home rules).

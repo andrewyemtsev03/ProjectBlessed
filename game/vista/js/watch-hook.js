@@ -1,0 +1,18 @@
+// THE BOAT HOOK of a Drowned watchman in his hands: before his pose it says where both hands are to be, after it the hook is laid where his hand is. Dropped (thrown, dead, or he lies) it lies on the ground beside him. No rules: js/roam-watchman.js. Its body: tools/vista/world-foes/watchman/hook.py (along +z, butt on the origin, the bill toward +x)
+import * as THREE from 'three';import {loadFoe} from '../assets/shore/foes/body.js';import {STANDS} from './watchman-clips.js';import {key} from './stalker-alive.js';
+const WHERE=new URL('../assets/world/foes/',import.meta.url).href,V=()=>new THREE.Vector3(),cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=x=>{x=cl(x);return x*x*(3-2*x)},v=V(),w=V(),X=V(),Y=V(),Z=V(),L=V(),q=new THREE.Quaternion(),M=new THREE.Matrix4();export const LONG=2.5;
+export class WatchHook{
+ static async make(assets){return new WatchHook(await loadFoe({assets,kind:'watchhook',from:WHERE,feel:{porous:.1,vary:.12}}))}
+ constructor(b){this.b=b;this.root=b.root;this.root.scale.setScalar(.95);this.x={};this.d=V().set(0,1,0);this.take={l:{x:0,y:0,z:0,k:0},r:{x:0,y:0,z:0,k:0}};this.free=0;this.at=V();this.Q=new THREE.Quaternion();this.lain=null;this.tip=V();this.first=true}
+ // r: the man (js/hauler.js), held: he has it
+ holds(r,dt,held){const p=r.pose,K=STANDS[p.name]||STANDS.ready,T=this.take,x=this.x,h=p.hold>30?70:p.hold?20:9,f=this.fresh?1-Math.exp(-dt*h):1;this.fresh=true;p.take=T;for(const c in K){const t=typeof K[c]==='number'?K[c]:key(K[c],p.k);x[c]=x[c]===undefined?t:x[c]+(t-x[c])*f}
+  this.free=held&&x.rh>.02?Math.max(0,this.free-dt*3.2):Math.min(1,this.free+dt*5);const k=(1-ss(this.free))*(held?1:0),d=this.d.set(x.dx,x.dy,x.dz);if(d.lengthSq()<1e-4)d.set(0,1,0);d.normalize();const dy=p.x.hy*.6;T.r.x=x.px;T.r.y=x.py+dy;T.r.z=x.pz+p.x.fw;T.r.k=k*ss(x.rh);T.l.x=T.r.x+d.x*x.ls;T.l.y=T.r.y+d.y*x.ls;T.l.z=T.r.z+d.z*x.ls;T.l.k=ss(x.lh)*T.r.k}
+ // floor(x,z): the ground there; side: where it lies when he has let go
+ lays(r,dt,floor){const o=this.root,s=o.scale.x*r.size,x=this.x;r.root.updateMatrixWorld(true);v.setFromMatrixPosition(r.points.gripR.matrixWorld);w.copy(this.d).transformDirection(r.root.matrixWorld);Z.copy(w);if(x.up>.5)Z.set(w.x*.4,1,w.z*.4).normalize();
+  /* its iron never into the ground */let hx=v.x+Z.x*(LONG*.95-x.gb),hz=v.z+Z.z*(LONG*.95-x.gb);const fy=(floor(hx,hz)??v.y-1)+.07,hy=v.y+Z.y*(LONG*.95-x.gb);if(hy<fy){Z.y+=(fy-hy)/(LONG*.95-x.gb);Z.normalize()}
+  const a=r.root.rotation.y,c=x.ro;/* the bill: to his left, or down */L.set(Math.cos(a)*c,-(1-c),-Math.sin(a)*c);X.copy(L).addScaledVector(Z,-L.dot(Z));if(X.lengthSq()<1e-3)X.set(Math.sin(a),0,Math.cos(a)).addScaledVector(Z,-Math.sin(a)*Z.x-Math.cos(a)*Z.z);X.normalize();Y.crossVectors(Z,X);q.setFromRotationMatrix(M.makeBasis(X,Y,Z));v.addScaledVector(Z,-x.gb);if(x.up>.5){const y=floor(v.x,v.z);if(y!==null)v.y+=(y-.01-v.y)*cl((x.up-.5)*2)}
+  if(this.free>0){if(!this.lain){/* beside him, its iron past his head */const P=r.root.position,u=Math.sin(a),n=Math.cos(a),e=this.lain={p:V(),q:new THREE.Quaternion()};e.p.set(P.x-n*.52-u*.9,0,P.z+u*.52-n*.9);const X1=e.p.x+u*2.2,Z1=e.p.z+n*2.2,y0=floor(e.p.x,e.p.z)??P.y,y1=floor(X1,Z1)??y0;e.p.y=y0+.03;Z.set(u*2.2,y1-y0+.02,n*2.2).normalize();X.set(n,0,-u);Y.crossVectors(Z,X).normalize();X.crossVectors(Y,Z);e.q.setFromRotationMatrix(M.makeBasis(X,Y,Z))}const k=ss(this.free);v.lerp(this.lain.p,k);q.slerp(this.lain.q,k)}else this.lain=null;
+  o.position.copy(v);o.quaternion.copy(q);o.updateMatrixWorld(true);this.tip.set(0,0,LONG*.95).applyQuaternion(q).multiplyScalar(r.size).add(v);this.b.step(this.first);this.first=false}
+ hide(on){this.root.visible=!on}
+ back(){this.free=0;this.lain=null;this.fresh=false;this.x={}}
+}
