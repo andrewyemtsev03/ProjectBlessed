@@ -2,6 +2,7 @@
    The listener's sixth round (2027-01-02, design/SOUND-REVIEW.md): only the seconds she gave, each folder and number as she heard it. RESERVE is a second choice and stands behind the others, or under them.
    Nothing here is stereo: every one of these stands somewhere, and the page says where. A loop ends where it begins (ground.py: mono)."""
 from ground import *
+from roads import cut_, feet, takes
 T_ = 'town-'; OUT = 'place/town/'
 # ---- what runs on: [pieces], seconds, seconds each goes over the next, what is done to it
 LOOPS = {
@@ -16,6 +17,8 @@ LOOPS = {
  'vat': lambda: mono([(T_+'vats', 1, 27, 29.1), (T_+'vats', 1, 28.5, 30.5), (T_+'vats', 1, 29.9, 31.8)], 14, .5, lambda x: band(x, 60, 1300)+tame(band(x, 1300, 6000), 1)*.5, 11),
  'pot': lambda: mono([(T_+'vats', 5, 15, 17.2), (T_+'vats', 5, 16.7, 19), (T_+'vats', 5, 18.5, 20.73)], 15, .5, lambda x: band(x, 90, 8000), 13),
  'ember_low': lambda: mono([(T_+'embers', 4, 3.72, 5.4), (T_+'embers', 4, 5, 6.72)], 9, .45, lambda x: band(x, 450, 10000), 15),
+ # the Crane House: the falls far below, up through the shaft: a dull rush without one splash of its own
+ 'crane_falls': lambda: mono([('crane-falls', 2, 5.79, 9.79), ('crane-falls', 3, 11.55, 15.55)], 21, 1.6, lambda x: shelf(tame(band(even(x, .5, .6), 60, 1900), 3), 700, -4), 27),
 }
 def cuts(s, P, lo, hi, much=0, line=0, top=0):
     """P: (file, from, to, comes in, goes out, how fast); much: the room behind it let down so many dB; line: what would hold a note let down to so many dB over its neighbours; top: treble from 4.2 kHz on"""
@@ -44,20 +47,34 @@ S_ = {
  'wings': lambda: cuts('wings', ((1, 0, 1.30, .004, .35), (2, 17.12, 20.12, .02, 1.1)), 90, 8000, 8),
  'net': lambda: cuts('nets', ((2, 3.92, 4.88, .04, .25), (3, 26.85, 27.89, .04, .25), (1, 41.30, 42.47, .04, .3)), 160, 6500, 8, 0, -3),
  'bucket': lambda: cuts('well-bucket', ((2, 13.64, 15.25, .02, .3), (1, 1.94, 2.51, .01, .14), (4, 2.205, 2.42, .003, .09)), 70, 7000, 8),
- 'pitch': lambda: cuts('pitch', ((3, .54, 1.51, .03, .15), (3, 9.00, 10.12, .05, .2), (3, 17.10, 19.00, .05, .3)), 40, 3200, 0, 0, -6),
+ 'pitch': lambda: cuts('pitch', ((3, .54, 1.51, .03, .15), (3, 9.00, 10.12, .05, .2), (3, 17.10, 18.42, .05, .11)), 40, 3200, 0, 0, -6),
  'drip': lambda: cuts('creel-drip', ((1, 3.40, 7.60, .03, .5), (2, 1.40, 2.84, .01, .3), (4, 3.01, 3.88, .01, .2)), 250, 9500, 6),
- 'chains': chains}
+ 'chains': chains,
+ # ---- THE SMITHY (her seventh round): each breath of the bellows short, and only now and then (js); 01 holds a thin line at 4.5 s and buzzes from 10 s on, neither is in it
+ 'bellows_in': lambda: cut_('smithy-bellows', ((1, 2.01, 3.19, .08, .25), (1, 6.65, 7.94, .08, .3)), 80, 6000, 8, 6, -3),
+ 'bellows_out': lambda: cut_('smithy-bellows', ((2, 3.19, 4.11, .05, .3), (4, 2.33, 3.10, .05, .25, 1, -2)), 80, 6000, 8, 6, -3),
+ 'coals': lambda: cut_('smithy-coals', ((1, .53, 1.59, .2, .45), (2, 2.53, 3.50, .2, .4)), 70, 6500, 0, 0, -3)+[(soft(soft(x, 7), 7), g) for x, g in cut_('smithy-coals', ((4, 31.36, 33.05, .3, .5), (4, 33.2, 35.36, .5, .9)), 70, 6500, 0, 0, -3)],      # 04 snaps now and then: no harder than the rest of it
+ 'beam': lambda: cut_('smithy-beam', ((3, 15.62, 16.22, .02, .15), (1, 2.08, 2.31, .01, .08), (4, 6.85, 7.20, .01, .1, 1, -2)), 70, 5500, 8, 6),
+ 'quench': lambda: cut_('smithy-quench', ((1, .05, 3.90, .05, 1.2), (1, 4.35, 5.85, .15, .6), (4, 1.55, 3.50, .15, .7, 1, -2), (5, 30.34, 34.34, .6, 1.3, 1, -2)), 200, 9000, 6, 0, -4),
+ 'links': lambda: cut_('smithy-links', ((2, 5.71, 6.19, .004, .2), (2, 7.34, 7.74, .004, .16), (2, 8.93, 9.44, .004, .2), (1, 7.15, 7.50, .004, .15, 1, -2)), 45, 5000, 8, 5, -3),
+ # ---- THE CRANE HOUSE
+ 'wheel': lambda: cut_('crane-wheel', ((3, 12.52, 13.36, .05, .25), (3, 13.94, 15.21, .05, .35), (4, .15, 1.40, .05, .35, 1, -2)), 45, 4200, 8, 5, -3),
+ 'strain': lambda: cut_('crane-rope', ((1, 4.09, 4.50, .02, .12), (2, 12.54, 13.37, .04, .25), (2, 14.76, 15.84, .04, .3)), 110, 6000, 8, 6),
+ 'shaft_drip': lambda: cut_('crane-drips', ((1, 18.84, 19.32, .004, .2), (1, 20.83, 21.60, .004, .25), (4, 7.21, 8.06, .01, .3, 1, -2)), 220, 7000, 10, 5),
+ # boards over a drop: other contacts than the North road's logs, each with the small movement of the sole that belongs to it
+ 'planks': lambda: feet('crane-planks', ((1, 2.70, 7.20), (1, 9, 15.20), (1, 19.80, 26.80), (2, 6.02, 9.51), (3, 7.70, 9.95)), 55, 8500, .46, .34, 8, -2, out=((1, 6.84), (2, 9.38)))}
 LESS = {('wings', 1): -2}      # dB, by her word
 def one(j):
     n, k = j
     if k == 'loop': x = LOOPS[n](); x = limit(x*lin(-22-lufs(x)), .8); p = int(PAD*SR); mp3(np.concatenate([x[-p:], x, x[:p]]), OUT+n+'_loop', '4'); return [dict(file=n+'_loop.mp3', group=n, lufs=-22.0, loop=[PAD, round(PAD+len(x)/SR, 4)])], {k: sorted(v) for k, v in USED.items()}
-    [os.remove(p) for p in glob.glob(f'{SND}/{OUT}{n}_[0-9]*.mp3')]; o = []
-    for i, x in enumerate(S_[n]()): f = f'{n}_{i+1:02d}'; mp3(limit(at(x, -20+LESS.get((n, i), 0)), .9), OUT+f); o.append(dict(file=f+'.mp3', group=n, lufs=-20.0))
+    o = []; L = S_[n]()      # nothing is deleted: what an earlier cut had more of is named at the end
+    if isinstance(L[0], tuple): return takes(n, L, OUT), {k: sorted(v) for k, v in USED.items()}
+    for i, x in enumerate(L): f = f'{n}_{i+1:02d}'; mp3(limit(at(x, -20+LESS.get((n, i), 0)), .9), OUT+f); o.append(dict(file=f+'.mp3', group=n, lufs=-20.0))
     return o, {k: sorted(v) for k, v in USED.items()}
 if __name__ == '__main__':
-    import concurrent.futures as cf; names = [*LOOPS, *S_]; ask = sys.argv[2:] or names; J = [(n, 'loop' if n in LOOPS else 'shot') for n in names if n in ask]; os.makedirs(f'{SND}/{OUT}', exist_ok=True); p = f'{SND}/{OUT}sounds.json'; old = json.load(open(p)) if os.path.exists(p) else []
+    import concurrent.futures as cf; names = [*LOOPS, *S_]; ask = sys.argv[2:] or names; J = [(n, 'loop' if n in LOOPS else 'shot') for n in names if n in ask]; os.makedirs(f'{SND}/{OUT}', exist_ok=True); p = f'{SND}/{OUT}sounds.json'; old = json.load(open(p)) if os.path.exists(p) else []; of = lambda g: g if g in names else g[:-2]      # planks_a, planks_b: his two feet
     with cf.ProcessPoolExecutor(6) as ex: R = list(ex.map(one, J))
-    L = sorted([l for l in old if l['group'] not in ask and l['group'] in names]+[l for r, _ in R for l in r], key=lambda l: (names.index(l['group']), l['file'])); open(p, 'w', newline='\n').write('[\n'+',\n'.join(' '+json.dumps(l) for l in L)+'\n]\n'); print(len(L), 'in the list')
+    L = sorted([l for l in old if of(l['group']) not in ask and of(l['group']) in names]+[l for r, _ in R for l in r], key=lambda l: (names.index(of(l['group'])), l['file'])); open(p, 'w', newline='\n').write('[\n'+',\n'.join(' '+json.dumps(l) for l in L)+'\n]\n'); print(len(L), 'in the list; files that are in no list:', sorted({os.path.basename(f) for f in glob.glob(f'{SND}/{OUT}*.mp3')}-{l['file'] for l in L}))
     if set(ask) == set(names):
         USED.clear()
         for _, q in R:

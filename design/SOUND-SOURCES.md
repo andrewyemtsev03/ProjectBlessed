@@ -4019,3 +4019,349 @@ Failed already, not here again: nobody has recorded a cord on wood: fs_776386 an
 | `02-finger-on-wood.wav` | a finger taps on a table, soft and dull, no ring: the cord itself | all of it, 24 s | [finger tap table counter wood various.wav](https://freesound.org/s/452621/), kyles | `fs_452621` |
 | `03-knocks-on-wood.wav` | already in north-log-steps: slower and heavier, a place at 129 Hz: for a post | all of it, 33 s | [Knocking wood.wav](https://freesound.org/s/578136/), ATG65 | `fs_578136` |
 | `04-foley-of-wood.wav` | a long foley take: knocks, scrapes and clicks of wood, some metal; single ones can be taken | 13 to 40 s, 27 s | [clicks, knocks, twangs, scrapes, taps, metal, wood ~ foley sequence](https://freesound.org/s/814238/), CVLTIV8R | `fs_814238` |
+
+## falls-great
+
+The White Falls, a great fall heard from the road and from its edge (`white-falls`, held: cut for now from water she has passed)
+
+Heard as: small water she has passed, made large  
+Wanted: a great weight of water, broad and even, most of it under 500 Hz; no single splashes, no birds, nobody speaking, no hum  
+Failed already, not here again: fs_442624 (a line at 305 Hz), fs_806569 (voices, and another place after 22 s), fs_411813 (uneven, voices at the end)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-thunderous-bass-at-a-distance.wav` | FIRST CHOICE for the road: a great fall at a distance, low, heavy and even | all of it, 87 s | [Waterfall, distance, thunderous bass](https://freesound.org/s/828404/), Sandy-Ogilvie | `fs_828404` |
+| `02-at-the-top-of-a-large-fall.wav` | FIRST CHOICE for the edge: recorded at the top of a large fall, where the water leaves the rock | all of it, 21 s | [At the Top of a Large Waterfall](https://freesound.org/s/352902/), ProductionNow | `fs_352902` |
+| `03-large-fall-farther-off.wav` | the fall of 01 from farther away | all of it, 93 s | [Waterfall, large distance](https://freesound.org/s/828403/), Sandy-Ogilvie | `fs_828403` |
+| `04-huge-fall.wav` | a huge fall, close, dense: for the stones at its foot | all of it, 26 s | [Huge Waterfall](https://freesound.org/s/383732/), deleted_user_7146007 | `fs_383732` |
+| `05-huge-fall-2.wav` | the same author, another place | all of it, 33 s | [Huge Waterfall 2](https://freesound.org/s/383733/), deleted_user_7146007 | `fs_383733` |
+| `06-skogafoss-from-afar.wav` | a fall in Iceland from afar | all of it, 30 s | [Ambiance_Waterfall_Big_Skogafoss_Far_Loop_Stereo_02.wav](https://freesound.org/s/690223/), Nox_Sound | `fs_690223` |
+| `07-yosemite-at-night.wav` | a fall at night | all of it, 90 s | [WATRFall_TopYosemiteFallsNight_Insects-RoaringWaterfall_ShaneVincent_AKG214_20230826](https://freesound.org/s/750012/), ShangusBurger | `fs_750012` |
+
+## falls-behind
+
+Behind the falling water of the Fern Steps, in the hollow rock (`fern-falls`, held: cut for now from water she has passed)
+
+Heard as: small water she has passed  
+Wanted: water that falls in front of him with rock at his back: close, dark, a little shut in, no hum of a cave  
+Failed already, not here again: an echo added to a dry fall: it hummed at 275 Hz, thrown away
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-walking-behind-a-fall.wav` | FIRST CHOICE, and the thing itself: somebody walks behind a waterfall | 3 to 40 s, 37 s | [Walking behind a waterfall.WAV](https://freesound.org/s/610323/), jackmichaelking | `fs_610323` |
+| `02-thrown-back-by-a-cave-wall.wav` | a fall as the wall of a cave throws it back | 2 to 25 s, 23 s | [Waterfall - Reflected from Cave Wall](https://freesound.org/s/348826/), Yoyodaman234 | `fs_348826` |
+
+## mason-maul
+
+The Mason (Works; js/mason-snd.js): mason-work 5 (THE WARNING OF THE PLACE), mason-ground 4, mason-third 3
+
+Heard as: borrowed from the Tyrant: a stamp, a crash  
+Wanted: a stone maul of a hundredweight on a fixed rock: one short dull blow, the rock answers low, no ring; on the floor the grit jumps with it  
+Failed already, not here again: fs_478958 (beeps, and a line at 469 Hz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-sledgehammer-on-a-stone-wall.wav` | FIRST CHOICE: thirteen single blows of a sledgehammer, full from 60 Hz up, gone in half a second. A faint place at 210 Hz to be taken out | all of it, 17 s | [DESTRCrsh_ sledgehammer hitting drywall stonewall variation construction debris hard continous_GABR_FCS2](https://freesound.org/s/827432/), jerry.berumen | `fs_827432` |
+| `02-heavy-thumps-on-stone.wav` | five thumps, nearly all under 200 Hz: the weight under 01. The first three ring at 861 Hz, which has to come off | all of it, 7 s | [heavy thumps on stone.wav](https://freesound.org/s/669719/), vestibule-door | `fs_669719` |
+| `03-heavy-stone-on-stone.wav` | a film library: a heavy stone falls on stone, five times, with a rough tail: for the third blow (also in king-block-strikes) | all of it, 10 s | [ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac](https://archive.org/details/SSE_Library_ROCKS), USC School of Cinematic Arts / Sunset Editorial | `jv_heavystone` |
+| `04-block-on-brick.wav` | four blows, short, dry | all of it, 8 s | [Hitting a brick with a sledgehammer. OWI.wav](https://freesound.org/s/706979/), JesterWhoo | `fs_706979` |
+| `05-mallet-on-cement.wav` | a mallet on cement, some twenty single blows, short and dry: the front of the blow on the floor (also in mjolnir-iron) | all of it, 42 s | [Metal Mallet hits cement ground, muffled ring](https://freesound.org/s/342888/), oscaraudiogeek | `fs_342888` |
+| `06-stone-on-stone.wav` | one small stone on another, some thirty knocks: only the grit in front | all of it, 45 s | [stone on stone.wav](https://freesound.org/s/565914/), Fenodyrie | `fs_565914` |
+
+## mason-splits
+
+The Mason (Works; js/mason-snd.js): mason-breaks 3, mason-splits 6, mason-chips 4, and the pieces of mason-third
+
+Heard as: borrowed: a slam of the Tyrant, a club that cracks  
+Wanted: stone that splits, sharp and dry; a breath; then pieces on a stone floor. Nothing rings  
+Failed already, not here again: none failed; fs_381645, fs_567249 and fs_567251 lie in other folders
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-rock-crumbles.wav` | a whole mass of rock gives way: single cracks, a dense fall from 3.4 to 7.4 s, last pieces until 13 s: for the floor that breaks and the head that falls | all of it, 13 s | [STONE BREAKING](https://freesound.org/s/884959/), jsabcyan | `fs_884959` |
+| `02-splits-at-3-and-6.wav` | FIRST CHOICE for the splitting: two splits with pieces after them, at 3.2 and 6.2 s (also in hermit-splits) | 2.9 to 8 s, 5 s | [Concrete Breaks Several Denoised](https://freesound.org/s/843339/), loganzsound | `fs_843339` |
+| `03-crack-then-bits.wav` | one crack, and then small pieces for four seconds: crack and chips in one recording | all of it, 6 s | [rock falls with cracking.mp3](https://freesound.org/s/157804/), SoundCollectah | `fs_157804` |
+| `04-stones-smashed.wav` | stones are smashed by hand, dense, bright: FIRST CHOICE for the chips and the flakes | 0 to 50 s, 50 s | [Steine Zerschlagen.m4a](https://freesound.org/s/559383/), sophie.liebold1 | `fs_559383` |
+| `05-a-great-heap-falls.wav` | a great heap comes down, 4 s, low: for the head of stone that falls in two halves | all of it, 5 s | [Big falling debris (crash)](https://freesound.org/s/703247/), xkeril | `fs_703247` |
+
+## mason-drag
+
+The Mason (Works; js/mason-snd.js): mason-drag (loop, starts, stops), mason-lift 4, mason-stuck 3
+
+Heard as: borrowed: a club dragged, for the crabs  
+Wanted: a block of stone dragged behind a slow man over a stone floor: grit, no squeal, it starts and it stops  
+Failed already, not here again: fs_593489 (a line at 281 Hz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-block-over-concrete-by-pulls.wav` | FIRST CHOICE: six pulls of 1.5 to 2 s, each with a start and a stop. The voice at 7 to 8.5 s is outside (also in king-block-drag) | 12.3 to 28 s, 16 s | [Dragging block on concrete.mp3](https://freesound.org/s/370715/), Jadester64 | `fs_370715` |
+| `02-brick-over-concrete.wav` | a brick, longer pulls, rougher, and darker at 36 s: for the tearing at the maul that sits fast | 30 to 38 s, 8 s | [dekk_fractanimal_dragging_brick_concrete.wav](https://freesound.org/s/581338/), johnnydekk | `fs_581338` |
+| `03-big-slab-in-a-park.wav` | a big slab of rock (her first choice of king-block-drag-again) | all of it, 28 s | [Heavy Stone Scraping, Being Dragged](https://freesound.org/s/738784/), CheatinSloth | `fs_738784` |
+
+## mason-shaft
+
+The Mason (Works; js/mason-snd.js): mason-shaft 4: the lashing of the maul works under load
+
+Heard as: borrowed: the rope of the Ringers  
+Wanted: wood and cord under a great load, one dull complaint at a time; no whine, no door  
+Failed already, not here again: 
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-wooden-creaks.wav` | wood under load, by pulls of 1 to 3 s. GRAINY, and lines at 400 to 750 Hz: the risk is a note. Perhaps only the short ones at 10, 15 and 54 to 60 s | 0 to 60 s, 60 s | [Wooden creaks.wav](https://freesound.org/s/612694/), HOGGanimation | `fs_612694` |
+| `02-rope-under-load.wav` | rope under load (also in works-rope) | all of it, 2 s | [Creaking rope  #2](https://bigsoundbank.com/rope-2-s3421.html), Joseph Sardin | `bsb_3421` |
+| `03-rope-under-load-2.wav` | the same archive, another (also in works-rope) | all of it, 2 s | [Creaking rope  #4](https://bigsoundbank.com/rope-4-s3423.html), Joseph Sardin | `bsb_3423` |
+
+## hunter-leaf
+
+The Night Hunter (First Green; js/hunter-snd.js): hunter-leaf 6 (THE ONLY WARNING BEFORE HE IS SEEN) and hunter-turn 4 (THE WARNING OF THE THROW)
+
+Heard as: borrowed: surf  
+Wanted: one dry frond drawn slowly over another, .5 s, close, and nothing else; then a whole fern turned the wrong way, 1 s, growing  
+Failed already, not here again: fs_637547 (even, a blow at 25 s), fs_331651, fs_640526, fs_575645, jv_bushrustle (too dense or noisy)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-fern-moved-by-hand.wav` | FIRST CHOICE: a real fern or plant moved by hand, quiet, nothing under 1 kHz, no front: the leaf | 0 to 12 s, 12 s | [Plants or ferns - Manipulation & Hit](https://freesound.org/s/770112/), Vrymaa | `fs_770112` |
+| `02-feather-drawn-slowly.wav` | a feather drawn slowly, pulls of 3 to 5 s, only above 1 kHz, soft: the same movement, drier | 12.5 to 34 s, 22 s | [Feather - Rustle](https://freesound.org/s/805465/), Vrymaa | `fs_805465` |
+| `03-bush-rubbed.wav` | some ten single strokes of half a second through a bush | 0 to 11 s, 11 s | [Bush Rubbing Movement](https://freesound.org/s/594774/), EminYILDIRIM | `fs_594774` |
+| `04-gusts-in-dry-ferns.wav` | wind in real dry ferns: waves that grow over 5 to 8 s: for the breath of leaves in the turn | all of it, 91 s | [gusts on dry ferns](https://freesound.org/s/829002/), bruno.auzet | `fs_829002` |
+| `05-two-leaves.wav` | one short rustle, two swells | all of it, 1 s | [leafrustle.wav](https://freesound.org/s/106131/), j1987 | `fs_106131` |
+| `06-foliage.wav` | 2.5 s, soft; all under 100 Hz has to come off | all of it, 3 s | [Rustling foilage 1.wav](https://freesound.org/s/190641/), GUS_MAN | `fs_190641` |
+
+## hunter-through
+
+The Night Hunter (First Green; js/hunter-snd.js): hunter-through 4, hunter-chaff 3, hunter-fells 4
+
+Heard as: borrowed: the hero's body through surf  
+Wanted: a man goes quickly through a fern; two hands of dry litter go up and come down for 1.5 s; a blade goes through twenty wet stalks  
+Failed already, not here again: fs_466637 (a rattle in an even beat, rumble)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-branches-shaken.wav` | FIRST CHOICE for going through: single strong strokes at 1, 3.5, 5, 6.7, 8.7 and 9.9 s, a front and a tail (also in ape-leaves) | all of it, 11 s | [Shaking, wiggling tree/bush branches 005](https://freesound.org/s/733731/), Simonus18 | `fs_733731` |
+| `02-fern-struck.wav` | the fern of hunter-leaf 01 struck, twelve times, a front under it: FIRST CHOICE for the fern that is hit | 11.7 to 25 s, 13 s | [Plants or ferns - Manipulation & Hit](https://freesound.org/s/770112/), Vrymaa | `fs_770112` |
+| `03-hands-in-leaves.wav` | FIRST CHOICE for the litter thrown up: hands dig in leaves, six single throws (also in foreman-air-and-leaves) | all of it, 10 s | [leafdigging.wav](https://freesound.org/s/106129/), j1987 | `fs_106129` |
+| `04-leaves-shuffled.wav` | a bed of leaves shuffled, dense, small grains: for the litter that comes down | 0 to 40 s, 40 s | [Leaves_Medium Shuffle](https://freesound.org/s/766067/), LizzBitzz | `fs_766067` |
+| `05-machete-in-the-forest.wav` | a machete on a branch in the forest, a blow every .8 s, the leaves shake after it: for the blade through stalks. The iron rings at 1.6 and 2.3 kHz in places | 0 to 30 s, 30 s | [Machete cuts a branch in the forest, foliage shaking, knife blade and traffic hum](https://freesound.org/s/672030/), felix.blume | `fs_672030` |
+| `06-corn-husks-torn.wav` | corn husks torn off the cob: stalks that give way | 4 to 16 s, 12 s | [Corn Husking Sequence x2.wav](https://freesound.org/s/161231/), petersrin | `fs_161231` |
+
+## hunter-shaft-leaves
+
+The Night Hunter (First Green; js/hunter-snd.js): hunter-throw 4 and hunter-thrust 4
+
+Heard as: borrowed: a club through the air, quickened  
+Wanted: a thin shaft leaves a hand: short and hard, then air that goes by, .3 s; no whistle  
+Failed already, not here again: fs_706679 (a line at 188 Hz), fs_569681 (hiss and hum, no arrow in it)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-fishing-rod.wav` | FIRST CHOICE: a fishing rod, nine single strokes, thin, 1 to 15 kHz, nothing low; those at 2.7 and 5.4 s are the hardest (also in diver-blade-air) | 0 to 9 s, 9 s | [Fishing Rod Swish Swoosh.wav](https://freesound.org/s/371313/), Mrthenoronha | `fs_371313` |
+| `02-blade-through-air.wav` | a shorter, fuller stroke (first choice of diver-blade-air) | all of it, 9 s | [Swooshes, swish, small, variations, bamboo, stick, woosh, swing, weapon](https://freesound.org/s/855285/), Oldome | `fs_855285` |
+| `03-bo-staff.wav` | a bo staff, for the weight of the shaft (also in foreman-pole-again) | all of it, 14 s | [Swing Stick.WAV](https://freesound.org/s/403000/), crawfordjohnb@bellsouth.net | `fs_403000` |
+
+## hunter-sticks
+
+The Night Hunter (First Green; js/hunter-snd.js): hunter-sticks 4, hunter-plucks 3
+
+Heard as: borrowed: a thud and a scrape of the club  
+Wanted: a stone blade goes a hand deep into soft earth and leaf, .5 s, no ring; and is pulled out, a root tears  
+Failed already, not here again: fs_534956 (an arrow into wood: a knock, and a line at 141 Hz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-stab-and-pull.wav` | FIRST CHOICE, both in one: a stab at .35 s, dull, and the pull at 1.8 s (made for a body; also in twin-body) | all of it, 3 s | [Knife Stab Pull.wav](https://freesound.org/s/411742/), neilsher | `fs_411742` |
+| `02-spade-into-a-hole.wav` | a spade driven into earth, six heavy blows four seconds apart, each with crumbs after it | 2.5 to 26 s, 23 s | [Digging a Hole and Shovelling Soil/Dirt](https://freesound.org/s/384361/), Ali_6868 | `fs_384361` |
+| `03-trowel-into-soft-soil.wav` | a trowel into soft soil, sixteen times, .4 s each: FIRST CHOICE for the earth alone | all of it, 18 s | [Digging Into Soft Soil with Small Trowell.wav](https://freesound.org/s/696531/), dhallcomposer | `fs_696531` |
+| `04-spade-in-grass.wav` | a spade in grass, many kinds; without the concrete at the beginning | 17 to 60 s, 43 s | [shovel on grass, concrete, hits, pulling out soil, leaves, garden.wav](https://freesound.org/s/513000/), be_a_hero_not_a_patriot | `fs_513000` |
+| `05-roots-pulled.wav` | 2 s, roots are pulled, three snaps: the root that tears. Dark, nothing over 7 kHz; rumble | all of it, 2 s | [Pulling roots.wav](https://freesound.org/s/594401/), Elandre01 | `fs_594401` |
+| `06-out-of-the-mud.wav` | pulled out of mud, one dull snap and small wet ones (also in crab-sand-again) | all of it, 2 s | [Pulling Something Out of the Mud - Foley.wav](https://freesound.org/s/596545/), tothrec2 | `fs_596545` |
+| `07-stone-into-dirt.wav` | a stone thrown into dirt: the blow alone, short (also in ape-stone) | all of it, 2 s | [Single Rock hit Dirt.wav](https://freesound.org/s/319222/), worthahep88 | `fs_319222` |
+
+## watchman-runs-off
+
+The Drowned watchmen (Slow Water; js/watchman-snd.js): water runs out of his sleeves and his coat, and thins out, 2 s, 4
+
+Heard as: borrowed: surf  
+Wanted: water running out of cloth onto water, thinner and thinner  
+Failed already, not here again: fs_728369 (a machine: a hum at 211 Hz), fs_528477 (hum), fs_810878 (a basin that hums at 328 Hz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-cloth-wrung-into-water.wav` | FIRST CHOICE, and the thing itself: a wet cloth wrung out into water, 12 s, dense at first, single drops from 7 s on; rumble under 100 Hz has to come off | all of it, 12 s | [wringing wet cloth into water.WAV](https://freesound.org/s/518475/), phonoflora | `fs_518475` |
+| `02-sponge-wrung.wav` | a sponge wrung, three times; hiss under it | 5.1 to 15 s, 10 s | [Wringing of sponge.wav](https://freesound.org/s/498127/), 16G_Panska_Neuer_Jiri | `fs_498127` |
+| `03-towel-wrung.wav` | a towel wrung, two pulls; a faint line at 164 Hz | 7 to 12 s, 5 s | [wring out towl.wav](https://freesound.org/s/82451/), Vampirella17 | `fs_82451` |
+| `04-cloth-wrung-film-library.wav` | a film library: the same, noisier (also in south-dye-drips) | all of it, 37 s | [WATRDrip-Samsung Galaxy Smartphone, MCU_Cloth, Wet, Wring Out_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water), Nicholas A. Judy | `jv_wringcloth` |
+| `05-drips-after-the-pool.wav` | the end of a body coming out of a pool (also in diver-surfaces) | 2.5 to 5 s, 2 s | [water movement body step out of pool splash drips.flac](https://freesound.org/s/637948/), kyles | `fs_637948` |
+
+## watchman-hook
+
+The Drowned watchmen (Slow Water; js/watchman-snd.js): THE WARNING OF THE THRUST: an iron spike drawn over wet stone, .7 s, 4
+
+Heard as: borrowed: a club dragged, for the crabs  
+Wanted: one pull of .7 s, rough and wet, low to middle; no screech, no note  
+Failed already, not here again: fs_452587 from 21.7 s on (a line at 914 Hz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-metal-over-concrete.wav` | FIRST CHOICE: eight pulls of .6 to .9 s, just the length; a line at 539 Hz has to come out (also in rope-hook-again) | 3.5 to 15 s, 12 s | [Metal Scraping on Concrete](https://freesound.org/s/383794/), deleted_user_7146007 | `fs_383794` |
+| `02-crowbar-over-concrete.wav` | a crowbar: short pulls, and longer ones from 12 s on (held for the Rope men already: other seconds would be taken) | 0 to 20 s, 20 s | [crowbar metal drag on concrete scrape and handling.wav](https://freesound.org/s/452587/), kyles | `fs_452587` |
+| `03-metal-scraping.wav` | a film library: seven scrapes of half a second (also in rope-hook-again) | all of it, 7 s | [R04-50-Metal Scraping.flac](https://archive.org/details/Red_Library_Metal), USC School of Cinematic Arts / Sunset Editorial | `jv_metscrape` |
+
+## wing-rattle
+
+The Glass wings (Slow Water; js/glasswing-snd.js): THE WARNING OF THE DART: gw-rattle 5
+
+Heard as: borrowed: a ribbon that flutters  
+Wanted: four stiff dry wings shaken faster and faster, 1 s; quicker and louder, never higher; stops dead  
+Failed already, not here again: fs_764889 (a line at 727 Hz), fs_511326 (synthetic, lines), fs_402781 (hum at 203 Hz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dragonfly-in-a-net.wav` | FIRST CHOICE, and the thing itself: a dragonfly caught in a net, its wings against the gauze, dry, dense, 4 to 14 kHz, by bursts of 3 to 10 s; all under 200 Hz has to come off. Does she hear a buzz on a note in it? | 2.4 to 40 s, 38 s | [Creature, Insect - Dragonfly, Caught in Net (Wing Movement).wav](https://freesound.org/s/240549/), jaegrover | `fs_240549` |
+| `02-paper-fan-fluttered.wav` | a paper fan, five strokes a second, growing for 12 s: every stroke can be taken singly and set closer and closer | all of it, 12 s | [Fluttering Chinese Fan 02](https://freesound.org/s/508673/), leonelmail | `fs_508673` |
+| `03-paper-fan-fluttered-2.wav` | the same fan, looser | 4.2 to 13 s, 9 s | [Fluttering Chinese Fan 01](https://freesound.org/s/508674/), leonelmail | `fs_508674` |
+| `04-papers-shaken.wav` | sheets shaken, twelve strokes in 2 s, bright, dry; rumble has to come off | 0 to 2 s, 2 s | [ShakingPapers06](https://freesound.org/s/489975/), falcospizaetus | `fs_489975` |
+| `05-paper-flutters-even.wav` | paper that flutters evenly, 11 s. An even flutter at this speed comes near to a note | 30 to 41 s, 11 s | [paper flutter](https://freesound.org/s/811719/), edgardomoreno | `fs_811719` |
+| `06-stiff-flaps.wav` | fifteen single hard flaps, the front of the stroke | 4.2 to 8 s, 4 s | [Flapping Foley](https://freesound.org/s/381954/), bbrocer | `fs_381954` |
+
+## wing-stroke
+
+The Glass wings (Slow Water; js/glasswing-snd.js): gw-jump 8 and gw-beat 12
+
+Heard as: borrowed: a ribbon that snaps  
+Wanted: one dry hard stroke of stiff wings, .12 s; and very quiet ones  
+Failed already, not here again: 
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-paper-shaken-single.wav` | FIRST CHOICE: paper shaken by single strokes of half a second with silence between, some twenty | 0 to 46 s, 46 s | [paper moved shaken fast](https://freesound.org/s/871600/), nomentero | `fs_871600` |
+| `02-paper-flutter-single.wav` | loose single flutters, quiet | all of it, 17 s | [Paper Fluttering.wav](https://freesound.org/s/382654/), bbrocer | `fs_382654` |
+| `03-bat-wings.wav` | a film library: wings of a bat beaten by hand, four a second, each stroke with its front: skin, a little too soft | all of it, 12 s | [WINGMisc-CU_Bat Wings, Flapping_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Wings), Nicholas A. Judy | `jv_z_bat` |
+| `04-feather-flicked.wav` | a feather flicked, nine times, a thin stroke that ends in a snap | 0 to 9 s, 9 s | [Feather flick, Finger being run down a feather, flicking sound. recorded on H6Zoom XY capsule](https://freesound.org/s/708086/), Rinaldobowles56 | `fs_708086` |
+| `05-parchment.wav` | stiff parchment crumpled: only for its dryness, under a stroke | 0 to 34 s, 34 s | [CrinklingParchmentPaper.wav](https://freesound.org/s/475502/), msause | `fs_475502` |
+
+## wing-dart
+
+The Glass wings (Slow Water; js/glasswing-snd.js): gw-pass 4: a body as long as a man goes by at chest height
+
+Heard as: borrowed: a flying creature of the shore  
+Wanted: dry air torn, .3 s, and the stiff edge of a wing in it; no whistle, no hum  
+Failed already, not here again: 
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-fishing-rod.wav` | a fishing rod: single strokes at 4.1, 5.3, 6.6, 14.8 and 16 s, thin air and nothing low | 4 to 16 s, 12 s | [Fishing Rod Swish Swoosh.wav](https://freesound.org/s/371313/), Mrthenoronha | `fs_371313` |
+| `02-dragonfly-goes-by.wav` | the thing itself: a dragonfly goes by, .5 s, some forty strokes a second, dry. THE RISK IS THE BUZZ: does she hear one? | 0.75 to 1 s, 1 s | [Dragonfly Flying By.wav](https://freesound.org/s/570203/), RatBird | `fs_570203` |
+| `03-feather-drawn-hard.wav` | a feather drawn hard, a strong wave of air with a dry edge | 41.5 to 46 s, 4 s | [Feather - Rustle](https://freesound.org/s/805465/), Vrymaa | `fs_805465` |
+| `04-stiff-cloth.wav` | stiff cloth in air (also in twin-air) | all of it, 124 s | [Flag in the wind  #1](https://bigsoundbank.com/flag-in-the-wind-1-s1632.html), Joseph Sardin | `bsb_1632` |
+
+## wing-breaks
+
+The Glass wings (Slow Water; js/glasswing-snd.js): gw-break 5 and gw-pane 6
+
+Heard as: borrowed: glass of the Glassworks  
+Wanted: a dozen thin panes fall out of a dry frame: mica, shell, more than window glass; .8 s, light, no ring; one pane on shallow water: a tick, and a drop  
+Failed already, not here again: fs_829241 (every pane rings at 1787 Hz), fs_558969 (a bulb bursts, and rings at 1359 Hz), fs_763616 (a line at 237 Hz, a knock)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-seashells-handled.wav` | FIRST CHOICE: thin sea shells, moved and dropped, very bright and dry, singles and handfuls (also in crab-shell-on-pebbles) | 1.5 to 13 s, 12 s | [Objects, mis, seashells, handling, movement, dropping, rattling, shifting](https://freesound.org/s/853538/), Oldome | `fs_853538` |
+| `02-seashells-dropped.wav` | the same shells, mostly singles and short falls | 24 to 46 s, 22 s | [Objects, mis, seashells, handling, movement, dropping, rattling, shifting](https://freesound.org/s/853538/), Oldome | `fs_853538` |
+| `03-egg-shells-crunched.wav` | egg shells: brittle, no ring at all, nothing under 1 kHz; the blow at 2.8 s left out: the breaking itself | all of it, 27 s | [Egg shell crunching](https://freesound.org/s/757512/), greenlinker | `fs_757512` |
+| `04-glass-slivers.wav` | slivers of glass under light pressure, single ticks; the two hard ones at 7.6 and 10 s left out | 0 to 11 s, 11 s | [Glass Shards - Light Pressure and Foley](https://freesound.org/s/802592/), JelloApocalypse | `fs_802592` |
+| `05-thin-ice.wav` | thin ice broken by hand, short brittle bursts; the squeak of the first four seconds left out | 4.6 to 22 s, 17 s | [Ice - Break 02](https://freesound.org/s/785104/), Vrymaa | `fs_785104` |
+| `06-ice-and-water.wav` | thin sheets of ice break and fall into water: FIRST CHOICE for the pane on the water | all of it, 35 s | [ice_sheets_breaking_wet_splashing_ST.wav](https://freesound.org/s/347389/), wilhelmsqueek | `fs_347389` |
+| `07-tile-breaks.wav` | one tile, half a second of falling bits; lines at 3.9 and 6.4 kHz | all of it, 1 s | [Tile Breaking](https://freesound.org/s/583310/), Fission9 | `fs_583310` |
+
+## wing-crawls
+
+The Glass wings (Slow Water; js/glasswing-snd.js): gw-crawl 6: an empty wing dragged through mud
+
+Heard as: borrowed: a shard that slides  
+Wanted: dry wire and skin over wet mud, slow, half a second a pull  
+Failed already, not here again: fs_770043 (slate under a brush: squeals)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-egg-shells-scraped.wav` | egg shells rustled and scraped; all under 250 Hz has to come off: FIRST CHOICE for the dry half | 5 to 40 s, 35 s | [Food - eggshells being rustled, scraped, and crushed.wav](https://freesound.org/s/433885/), jodybruchon | `fs_433885` |
+| `02-parchment-slow.wav` | stiff parchment, slower | 36 to 60 s, 24 s | [CrinklingParchmentPaper.wav](https://freesound.org/s/475502/), msause | `fs_475502` |
+| `03-nutshells-touching.wav` | nutshells, dry, 2 to 5 kHz (also in wet-clicking) | all of it, 40 s | [Nutshells touching – panoramic recording](https://freesound.org/s/846676/), NikoletB | `fs_846676` |
+
+## mantis-reeds
+
+The Green Mantis (Slow Water; js/mantis-snd.js): mantis-rustle 6: the sound that STOPS before the cut
+
+Heard as: borrowed: leaves of the apes  
+Wanted: a bundle of dry reeds leans and comes back, 1.2 s, close and quiet, a little too regular. Its end has to be clean, because THE SILENCE IS THE WARNING  
+Failed already, not here again: 
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-reed-leaves.wav` | FIRST CHOICE: reed leaves moved by hand, five times, 1.5 to 2.5 s, each swells and thins out to nothing (also in slow-reeds-touch) | all of it, 11 s | [Leave reed rustle](https://freesound.org/s/483123/), JonCon_Library | `fs_483123` |
+| `02-straw-and-dry-stalks.wav` | dry stalks, drier and brighter (also in slow-reeds-touch; the blow at 20 s left out) | 13 to 30 s, 17 s | [Plants or Straw hay - dried cereals](https://freesound.org/s/734643/), Vrymaa | `fs_734643` |
+| `03-dry-grass.wav` | four strokes through dry grass; a place at 215 Hz has to come out (also in slow-reeds-touch) | all of it, 10 s | [Dry Grass Rustle.wav](https://freesound.org/s/525268/), TheSupremeMuffinPooter | `fs_525268` |
+
+## mantis-click
+
+The Green Mantis (Slow Water; js/mantis-snd.js): mantis-click 6: one hard dry joint locks (the arms open, once, in the silence)
+
+Heard as: borrowed: a joint of the Ford crabs  
+Wanted: one hard dry snap of .08 s, like a stem; nothing after it  
+Failed already, not here again: 
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-twigs-broken.wav` | FIRST CHOICE: a film library: single twigs, one every 2 to 3 s, hard and short; a voice at 31 to 32 s is outside (also in thief-claw-shuts) | 0 to 30 s, 30 s | [R27-14-Break Sticks and Twigs.flac](https://archive.org/details/Red_Library_Foley_Props_5), USC School of Cinematic Arts / Sunset Editorial | `jv_twigs` |
+| `02-green-stalk-snaps.wav` | a green stalk snaps: two or three at once, bright | all of it, 2 s | [260710- Celery Stalk Snap 1](https://freesound.org/s/862073/), Valerie-Vivegnis | `fs_862073` |
+| `03-green-stalk-snaps-2.wav` | the same, one clean snap at .55 s | all of it, 1 s | [260710- Celery Stalk Snap 3](https://freesound.org/s/862075/), Valerie-Vivegnis | `fs_862075` |
+| `04-green-stalk-snaps-3.wav` | the same, snaps at .49 and .8 s | all of it, 2 s | [260710- Celery Stalk Snap 4](https://freesound.org/s/862076/), Valerie-Vivegnis | `fs_862076` |
+| `05-celery-two-snaps.wav` | two single snaps, at 1.1 and 2.6 s, fuller | 0.9 to 3 s, 2 s | [Celery Stick 2.m4a](https://freesound.org/s/466094/), recklessgoomba | `fs_466094` |
+
+## mantis-arm
+
+The Green Mantis (Slow Water; js/mantis-snd.js): mantis-arm 3 (an arm is cut off and falls into water) and mantis-hit 6 (a blade into a green stalk)
+
+Heard as: borrowed: a club that cracks; flesh of the Tyrant  
+Wanted: a thick green stalk breaks through and tears, .5 s: wet, fibrous, no flesh, no bone  
+Failed already, not here again: fs_545600 (a hum with lines at 301 Hz and up)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-cabbage-torn.wav` | FIRST CHOICE for the tearing: a cabbage torn apart, thick, wet, with weight under it; singles at 9.8, 10.4 and 16.1 s | all of it, 23 s | [Cabbage Rip.wav](https://freesound.org/s/411683/), neilsher | `fs_411683` |
+| `02-celery-broken.wav` | thick green stalks broken, three long goes | 2 to 10 s, 8 s | [Celery Breaking - Senn K6 SD 788T.WAV](https://freesound.org/s/382043/), lunchmoney | `fs_382043` |
+| `03-celery-cracks.wav` | six short goes of half a second with silence between: each could be the arm | all of it, 17 s | [Cracks & Crunches -of Celery.wav](https://freesound.org/s/382258/), GJOS | `fs_382258` |
+| `04-celery-broken-up.wav` | small, quick, close | 0 to 5 s, 5 s | [breaking up celery_1-2.aif](https://freesound.org/s/86133/), acrober | `fs_86133` |
+| `05-cabbage-chopped.wav` | FIRST CHOICE for the hit: a blade into a cabbage, singles at 1.6, 4 and 6.9 s | all of it, 8 s | [Cabbage being chopped 2.wav](https://freesound.org/s/594781/), MessyAcousticApocalypse666 | `fs_594781` |
+| `06-pepper-stabbed.wav` | one stab into a pepper, .15 s, hollow | all of it, 1 s | [Bell Pepper Stab](https://freesound.org/s/757508/), greenlinker | `fs_757508` |
+| `07-melon-stabbed.wav` | one stab into a melon, .07 s | all of it, 1 s | [Knife Stab Melon.wav](https://freesound.org/s/344404/), jawbutch | `fs_344404` |
+
+## mantis-leaves-beat
+
+The Green Mantis (Slow Water; js/mantis-snd.js): THE WARNING OF THE LEAF FALL: mantis-rattle 4
+
+Heard as: borrowed: a ribbon that flutters  
+Wanted: two long dry leaves beat against each other faster and faster, 1.2 s; quicker, never higher  
+Failed already, not here again: 
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-heavy-paper-shaken.wav` | FIRST CHOICE: one heavy sheet shaken, some fifty beats in 16 s, 300 Hz to 2 kHz: the size of a long leaf; single beats can be set closer and closer | all of it, 16 s | [Paper_Shake.aif](https://freesound.org/s/119847/), kbnevel | `fs_119847` |
+| `02-paper-flutter.wav` | dense, drier and brighter | 13 to 34 s, 21 s | [Paper Flutter .wav](https://freesound.org/s/320913/), mickdow | `fs_320913` |
+| `03-corn-husks.wav` | real dry leaves: corn husks handled; the best matter, but no beat in it | 13 to 16 s, 4 s | [Corn Husking Sequence x2.wav](https://freesound.org/s/161231/), petersrin | `fs_161231` |
+
+## mantis-stilts
+
+The Green Mantis (Slow Water; js/mantis-snd.js): mantis-step 8, mantis-land 4, mantis-stamp 4
+
+Heard as: borrowed: crabs in water; a thud of the club  
+Wanted: a thin stem set into water without a splash; drawn out of mud; four stilts and two hooks at once into mud under a hand of water, .4 s  
+Failed already, not here again: 
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-puddle-single.wav` | five single touches in a puddle (also in thief-feet-in-water): FIRST CHOICE for the step | 1 to 12 s, 11 s | [water splash and flounder about in a puddle](https://freesound.org/s/249929/), launemax | `fs_249929` |
+| `02-out-of-the-mud.wav` | something is pulled out of mud: the sucking end | all of it, 2 s | [Pulling Something Out of the Mud - Foley.wav](https://freesound.org/s/596545/), tothrec2 | `fs_596545` |
+| `03-wet-soil.wav` | one blow into wet soil, .3 s: the landing | all of it, 0 s | [Fs_Wet_Soil_03](https://freesound.org/s/854621/), renandosanjos | `fs_854621` |
+| `04-trowel-into-soft-soil.wav` | a blade into soft soil, sixteen singles: one stilt (also in hunter-sticks) | all of it, 18 s | [Digging Into Soft Soil with Small Trowell.wav](https://freesound.org/s/696531/), dhallcomposer | `fs_696531` |
+| `05-heavy-movement-in-water.wav` | six pushes through water, for the water over the landing (also in diver-surfaces) | all of it, 10 s | [moving around in water- woosh, splash](https://freesound.org/s/390006/), morganveilleux | `fs_390006` |
