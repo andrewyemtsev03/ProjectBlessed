@@ -46,9 +46,12 @@ def rasp(i, a, b, r=.92, lo=170, hi=5200): """iron with its weight on it: what w
 def home(a, L, lo=200): """how the iron takes hold"""; return cut(I_, 1, a, a+.10, L, lo, 5200, .92, rel=14, o=L*.6)
 def drag():      # fourth time. No small stones any more: they were a wet rattle. The dry catch of before, then one long uneven rasp of iron, which catches once on its way
     o = []
-    for t, i, (a, b), (c, d), g in ((1.53, 1, (7.56, 8.42), (13.84, 14.14), 0), (5.45, 1, (14.38, 15.12), (7.02, 7.34), 0), (1.53, 1, (15.28, 16.06), (8.24, 8.50), 0)):
-        x = rasp(i, a, b); n = len(x)/SR; w = np.zeros(len(x)); q = shelf(rasp(2, 6.78, 7.36, .8), 2200, -6); q = q[:len(w)]; w[:len(q)] += fade(q, .05, .3); o.append(add((cut(DA, 5, t, t+.10, .05, 300, 7000, rel=14, o=.04), 0, -2), (fade(shape(x, [(0, -3), (.06, 0), (n*.7, 0), (n, -12)]), .012, .13), .012, 0), (w, .02, -9)))
-    return o
+    for t, (a, b) in ((1.53, (7.56, 8.42)), (5.45, (14.38, 15.12))):
+        x = rasp(1, a, b); n = len(x)/SR; w = np.zeros(len(x)); q = shelf(rasp(2, 6.78, 7.36, .8), 2200, -6); q = q[:len(w)]; w[:len(q)] += fade(q, .05, .3); o.append(add((cut(DA, 5, t, t+.10, .05, 300, 7000, rel=14, o=.04), 0, -2), (fade(shape(x, [(0, -3), (.06, 0), (n*.7, 0), (n, -12)]), .012, .13), .012, 0), (w, .02, -9)))
+    return o+[third()]
+def third():     # fifth round: the third pull was a door that slams. The crowbar alone: a rough pull, which catches, and comes on with more weight
+    x = rasp(1, 7.13, 7.60); c = rasp(1, 13.74, 14.05, lo=340); y = rasp(1, 16.92, 17.40, lo=340); n = len(y)/SR
+    return add((fade(shape(x, [(0, -2), (.05, 0), (len(x)/SR, -3)]), .012, .07), 0, 0), (fade(c, .004, .12), len(x)/SR-.07, -2), (fade(shape(y, [(0, -3), (.08, 0), (n*.6, 0), (n, -12)]), .03, .16), len(x)/SR-.02, -1))
 def back(): return [fade(shape(rasp(1, a, b, r), [(0, 0), ((b-a)/r*.6, -1), ((b-a)/r, -10)]), .006, .10) for a, b, r in ((5.815, 6.03, .84), (8.385, 8.69, .96))]      # home: it takes hold at once and slides a third of a second
 def cord(): return [fade(band(quiet(seg(T, 3, a-.3, b+.3), 20)[int(.3*SR):-int(.3*SR)], 240, 2600), .03, .18) for a, b in ((3.55, 4.05), (5.20, 5.66))]      # it runs out through his hand
 def jerk(): return [cut(T, 2, a, b, .20, 100, 6500, r, o=.10) for a, b, r in ((4.30, 4.52, 1), (6.77, 7.0, 1), (4.30, 4.52, 1.1))]
