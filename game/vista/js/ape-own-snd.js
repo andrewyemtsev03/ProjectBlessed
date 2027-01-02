@@ -1,7 +1,7 @@
 // THE BOUGH APES WITH RECORDINGS OF THEIR OWN (snd/fight/shore/ape-*, cut by tools/vista/sound/green/apes.py from what the listener picked). It hears the same words as ape-snd.js, so one line in roam-ape.js (load) switches it on:
 //     import('./ape-own-snd.js')      in the place of      import('./ape-snd.js')
-// Released in the fifth round ('apes' in HELD, unheard.js, would make it ape-snd.js again). Only the arms through the air still wait ('ape-arms').
-//   A hoot warns, a low cough is all they say besides; no bark, no laugh. Hands on earth and hands on stone are two things, and so are a hand and a foot on bark. The arms through the air are a jacket, and a thick blanket when all of it comes down; until she has passed them a club's (club-air).
+// Released in the fifth round ('apes' in HELD, unheard.js, would make it ape-snd.js again). The arms through the air since the seventh ('ape-arms').
+//   A hoot warns, a low cough is all they say besides; no bark, no laugh. Hands on earth and hands on stone are two things, and so are a hand and a foot on bark. The arms through the air are a jacket, and a thick blanket when all of it comes down.
 import {held} from './unheard.js';import {ShoreSound,hears,R} from './shore-snd.js';import {Sound as Borrowed} from './ape-snd.js';import {HARD} from './hog-own-snd.js';
 export {hears};
 const ARMS=!held('ape-arms');
