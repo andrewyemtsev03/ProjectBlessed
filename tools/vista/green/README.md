@@ -62,3 +62,11 @@ In `ford.py`: `basket()` is woven (stakes, weft, rim of two strands), used by `h
 ## The Watcher's House
 
 `watch_face.py <folder> [face] [masks]` then `watch.mjs <folder>`: one human face as a function of heights, `face(u,v,eye,mouth,brow)`. It makes `drowned_face` and, with the eyes opened step by step, `watch_masks`, `watch_mask_wide` and `watch_mask_shut`; the fine relief is in their normal pictures. `watch_seat.py <works> <plain>` then `works.mjs .. watch_seat`.
+
+## The Fern Steps
+
+`HERO_MODULES=.. python fernsteps.py <works> <plain> [moss|names]` then `works.mjs <works> <raw> <names>`. Each stone is a volume (`Field`, a few centimetres to a cell; D < 0 is stone) with the White Falls' beds and joints (`beds`). `mossed` lays moss on it as a body, `stone` takes the skin off, bakes the shade of its hollows into the corners, thins it (`fernsteps.mjs`) and cuts the triangles along the line where the moss ends. `curtain` and `fern` are geometry: no cut-outs. Upright grain on a standing stone reads as a tree stump, four wedges round a lying one as a beast: neither again.
+
+## The standing wave of the Last Step
+
+`python steps.py <folder> picture` once (the glass), `python steps_wave.py <folder>`, then `HERO_MODULES=.. node steps_wave.mjs <folder>`: `game/vista/assets/steps/standing_wave.glb`. A closed sheet swept along a line (`sheet`: path, height, flutes as [width, strength]); `SPINE` is its section. The second script ends by looking along the lines of `cover` in `gpu/wild/under.js`: all 18 must be closed from -1.5 to 1.5, none at -5. Its foot, turn and nodes are at the head of `steps_wave.py`. Flutes of one width, evenly set, read as the plates on a beast's back: keep them few, unequal and raked.
