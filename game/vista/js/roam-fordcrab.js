@@ -26,7 +26,7 @@ export const NUMBERS={
  sand:{damage:13,push:.6/* proposal */,warns:.90,locks:.30,lands:.18,rests:1.20,spot:1.4/* metres across */,creeps:2.6/* metres a second the ring follows him with (proposal) */},
  claws:{damage:11,push:.5/* proposal */,warns:.75,locks:.26,lands:.14,rests:.90,from:2.2,inner:.6,reach:2.4,arc:.9}};
 // ================================================================================================================================================
-import {Herd} from './roam-hog.js';import {Beast} from './roam-beast.js';import {give} from './roam-marks.js';import {create} from './fordcrab.js';import {Sound,hears} from './fordcrab-snd.js';
+import {Herd} from './roam-hog.js';import {Beast} from './roam-beast.js';import {give} from './roam-marks.js';import {create} from './fordcrab.js';import {Sound,hears} from './fordcrab-own-snd.js';
 const N=NUMBERS,R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2,hyp=Math.hypot,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),WHITE=.02/* water that flies (gpu/fight-fx.js) */,LIES=Object.getOwnPropertyDescriptor(Beast.prototype,'lies').get;
 const does=(q,n)=>q.state==='strike'&&q.now?.name===n;
 export const FORDCRAB={id:'fordcrab',name:'Ford crab',r:.62,h:.55,hp:N.health,open:true,apart:2.3,varies:.07,lies:8,sinks:1.6,down:1.1,rises:.5,alert:N.rises,steps:1e9/* its feet tell for themselves */,

@@ -1,0 +1,53 @@
+// THE NIGHT HUNTER AS HIS RULES WANT HIM: createHunter({assets}), the body that js/fight-great.js plugs in, his two spears, the five ferns of his glade and the scraps of leaf that fly. He moves by js/man-pose.js and his own tables (js/hunter-clips.js). Nothing here decides who is hurt.
+//   .m = his rules (js/hunter-rules.js), set by js/fight-hunter.js: from there come the ferns (ferns: where, cut, how long each still moves), where he hides (hid) and what his spears do (spears)
+//   .chaff.burst(x,y,z,n,{r,out,up,x,z})   n scraps of leaf from about there      .tip: the point of the spear in his hand
+// Body, fern, chaff and spear: tools/vista/world-foes/hunter/ (make.py fern.py spear.py)
+import * as THREE from 'three';import {loadFoe} from '../assets/shore/foes/body.js';import * as DOES from './hunter-clips.js';import {create} from './hauler.js';import {WatchHook} from './watch-hook.js';
+const WHERE=new URL('../assets/world/foes/',import.meta.url).href,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=x=>{x=cl(x);return x*x*(3-2*x)},hyp=Math.hypot,V=(...a)=>new THREE.Vector3(...a),Qn=()=>new THREE.Quaternion(),D=Math.PI/180,R=Math.random,pn=()=>R()*2-1;
+export const TALL=2.0,SIZE=TALL/1.95,LONG=2.6,DOWN=58*D/* how steep it stands in the earth */;const FAR=30,v=V(),w=V(),X=V(),Y=V(),Z=V(),q=Qn(),q2=Qn(),M=new THREE.Matrix4(),E=new THREE.Euler();
+export async function createHunter({assets,seed=8,ferns=5}={}){const load=(kind,feel)=>loadFoe({assets,kind,from:WHERE,feel}),[man,a,b,chaff,...L]=await Promise.all([create({assets,seed,size:SIZE,kind:'hunter',does:DOES}),load('hunterspear',{porous:0,vary:.06}),load('hunterspear',{porous:0,vary:.06}),load('hunterchaff',{porous:.1,vary:.1}),...Array.from({length:ferns},()=>load('hunterfern',{porous:.12,vary:.10,cloth:.10,rough:1.3}))]);return new Hunter({man,spears:[a,b],chaff,ferns:L})}
+// ONE FERN of the glade: every frond goes with the wind by itself
+class Fern{
+ constructor(b){this.b=b;this.root=b.root;b.root.scale.setScalar(1.16);this.t=R()*9;this.L=Object.entries(b.bones).filter(([n])=>/^F\d/.test(n)).map(([n,o],i)=>({o,i,p:o.position.clone(),a:Math.atan2(o.position.x,o.position.z),e:i<7?24:i<14?44:66,s:R()*6.28,lie:[pn()*.5,.03+R()*.05,.18+R()*.34]}));this.turned=this.open=this.stir=this.push=0;this.cut=-1}
+ put(x,y,z,a){this.root.position.set(x,y,z);this.root.rotation.y=a;this.drawn=false}
+ // t: seconds of the world; W: the wind {x,z}; o {turned 0..1 against the wind, open 0..1 somebody rises in it, stir 0..1, hero [x,z]}
+ step(dt,t,W,o,cut){if(cut&&this.cut>1.4)return;const P=this.root.position,g=1-Math.exp(-dt*5),y=this.root.rotation.y;this.cut=cut?Math.max(0,this.cut)+dt:-1;this.turned+=(o.turned-this.turned)*(1-Math.exp(-dt*4));this.open+=(o.open-this.open)*(1-Math.exp(-dt*9));this.stir+=(o.stir-this.stir)*g;const dx=o.hero[0]-P.x,dz=o.hero[1]-P.z,d=hyp(dx,dz);this.push+=(cl(1.25-d,0,1)-this.push)*(1-Math.exp(-dt*7));
+  const wa=Math.atan2(W.x,W.z)-y,ha=Math.atan2(dx,dz)-y,gust=.5+.5*Math.sin(t*1.25-(P.x*Math.sin(wa+y)+P.z*Math.cos(wa+y))*.42),k=this.turned;this.b.bones.Crown.rotation.y=k*.55*(1-ss(this.cut/.3));
+  for(const l of this.L){const a=l.a,with_=(.05+.10*gust)*(1-k)-(.20+.03*Math.sin(t*9+l.s))*k,down=with_*Math.cos(a-wa)+.018*Math.sin(t*4.6+l.s)*(.4+gust)+this.stir*.15*Math.sin(t*12.5+l.s)+this.open*(.20+.10*Math.sin(l.s))*(l.e>40?1.5:.7)+this.push*.62*Math.max(0,Math.cos(a-ha)),side=with_*.7*Math.sin(wa-a)+this.stir*.11*Math.sin(t*10.3+l.s*2);
+   if(this.cut>=0){const c=ss((this.cut-l.i*.012)/.42),f=(l.e-10)*D;l.o.position.set(l.p.x+Math.sin(a)*l.lie[2]*c,l.p.y+(l.lie[1]-l.p.y)*c,l.p.z+Math.cos(a)*l.lie[2]*c);q.setFromAxisAngle(w.set(Math.cos(a),0,-Math.sin(a)),down*(1-c)+f*c);l.o.quaternion.setFromAxisAngle(w.set(0,1,0),side*(1-c)+l.lie[0]*c).multiply(q)}
+   else{l.o.position.copy(l.p);q.setFromAxisAngle(w.set(Math.cos(a),0,-Math.sin(a)),down);l.o.quaternion.setFromAxisAngle(w.set(0,1,0),side).multiply(q)}}
+  this.root.updateMatrixWorld(true);this.b.step(!this.drawn);this.drawn=true}
+}
+// SCRAPS OF LEAF. They fly, flutter down, lie a while and are gone
+class Chaff{
+ constructor(b){this.b=b;this.L=Object.entries(b.bones).filter(([n])=>n!=='root').map(([,o])=>{o.scale.setScalar(1e-3);return{o,t:-1}});this.n=0;this.b.root.visible=false}
+ burst(x,y,z,n,{r=.2,out=1.5,up=2,vx=0,vz=0}={}){if(!this.live)this.b.root.position.set(x,y,z);for(let i=0;i<n;i++){const l=this.L[this.n++%this.L.length],a=R()*6.283,s=R()**.5;Object.assign(l,{t:0,x:x+Math.sin(a)*r*s,y:y+pn()*.12,z:z+Math.cos(a)*r*s,vx:vx*(.5+R()*.8)+Math.sin(a)*out*(.3+R()),vy:up*(.4+R()*.9),vz:vz*(.5+R()*.8)+Math.cos(a)*out*(.3+R()),a:R()*6.283,w:4+R()*6,s:.65+R()*.6,down:0,life:2.5+R()*3})}this.live=true}
+ step(dt,F,W){if(!this.live){if(this.b.root.visible){this.b.root.visible=false;this.first=true}return}this.b.root.visible=true;const r=this.b.root.position;let any=false;for(const l of this.L){if(l.t<0){l.o.scale.setScalar(1e-3);continue}any=true;l.t+=dt;const g=(F(l.x,l.z)??r.y)+.015;if(l.y>g||l.vy>0){const k=Math.exp(-dt*3.4);l.vx=W.x*.12+(l.vx-W.x*.12)*k;l.vz=W.z*.12+(l.vz-W.z*.12)*k;l.vy=l.vy*k-3.9*dt;l.x+=(l.vx+Math.sin(l.a+l.t*l.w)*.45)*dt;l.z+=(l.vz+Math.cos(l.a+l.t*l.w)*.45)*dt;l.y=Math.max(g,l.y+l.vy*dt);E.set(1.1*Math.sin(l.t*l.w),l.a+l.t*2,.9*Math.cos(l.t*l.w*1.2))}else{l.y=g;l.down+=dt;E.set(0,l.a+(l.fix??=l.t*2),0);if(l.down>l.life){l.t=-1;l.fix=undefined}}l.o.position.set(l.x-r.x,l.y-r.y,l.z-r.z);l.o.quaternion.setFromEuler(E);l.o.scale.setScalar(l.s*cl((l.life-l.down)*1.5,1e-3,1))}
+  this.b.root.updateMatrixWorld(true);this.b.step(!!this.first);this.first=false;this.live=any}
+}
+export class Hunter{
+ constructor({man,spears,chaff,ferns}){this.man=man;const b=man.b;this.root=b.root;for(const k of['bones','points','mesh','meshes','bend'])this[k]=b[k];this.pose=man.pose;this.length=1;this.height=TALL;this.radius=.42;this.clips=Object.keys(DOES.CLIPS);this.skins={hunter:[b.mesh.material]};this.fn=[];this.g={};this.name='hide';this.fresh=true;this.at={body:[0,0,0,.42]};this.at.enemy=this.at.body;this.ferns=ferns.map(f=>new Fern(f));this.chaff=new Chaff(chaff);this.spears=spears.map(s=>({h:new WatchHook(s,{stands:DOES.STANDS,long:LONG,scale:1}),mode:''}));this.tip=V();this.T=0;man.on((n,d)=>this.say(n==='step'?'foot_down':n,d))}
+ say(n,d){for(const f of this.fn)f(n,d)}onEvent(f){this.fn.push(f)}
+ set ground(f){this.floor=f}get ground(){return this.floor}
+ get bodies(){return[this.man.b,...this.spears.map(s=>s.h.b),this.chaff.b,...this.ferns.map(f=>f.b)]}
+ enter(W){this.world=W;for(const b of this.bodies){W.join(b);W.own?.known?.(b.root)}this.cam=W.cam||globalThis.VISTA?.rig?.cam||null;this.man.cam=null}
+ play(n,{speed=1}={}){if(!DOES.CLIPS[n])n='idle';const L=DOES.CLIPS[n].len/speed;this.name=n;if(this.fresh){this.first=[n,speed];return L}const p=this.pose;if(p.name===n&&DOES.CLIPS[n].loop){p.speed=speed;return L}p.play(n,{speed,side:1,chain:false});return L}
+ flinch(k,x=0,z=0,s=1){this.pose.struck(x,z,Math.min(1.4,Math.max(.4,s)**.7)*.8)}
+ guide(g){this.g=g}told(){}
+ reset(){this.fresh=true;this.first=['hide',1];this.pose.reset();for(const s of this.spears){s.mode='';s.h.back();s.h.first=true}this.drawn=false}
+ update(dt,{wind}={}){this.T+=dt;const P=this.root.position,p=this.pose,F=this.floor||(()=>0),g=this.g,m=this.m,W=wind||{x:1,z:.5};if(this.fresh){this.fresh=false;p.reset();p.play(this.first[0],{speed:this.first[1],side:1,chain:false})}
+  p.ground=(x,z)=>F(x,z);p.to=g.to&&!/^(die|run|change|fetch)$/.test(p.name)?[g.to.x,P.y+1.2,g.to.z]:null;const H=this.here??={};H.x=P.x;H.y=P.y;H.z=P.z;H.yaw=this.root.rotation.y;
+  const S=m.spears.map((s,i)=>({s,h:this.spears[i].h,o:this.spears[i]})),hand=S.find(q=>q.s.mode==='held'||q.s.mode==='lies');for(const e of S)if(e.s.mode!==e.o.mode){if(e.s.mode==='held'){e.h.back()}e.o.t=0;if(e.s.mode==='none'||e.o.mode==='none'||!e.o.mode)e.h.first=true;e.o.mode=e.s.mode}
+  if(hand)hand.h.holds(this.man,dt,hand.s.mode==='held');else p.take=null;p.step(dt,H);this.root.updateMatrixWorld(true);if(hand){hand.h.lays(this.man,dt,F);this.tip.copy(hand.h.tip)}for(const e of S)if(e!==hand)this.lays(e,dt,F);
+  const first=!this.drawn;this.man.b.step(first);this.drawn=true;
+  const A=this.at.body;v.setFromMatrixPosition(this.bones.Spine1.matrixWorld);A[0]=v.x;A[1]=v.y;A[2]=v.z;this.leafs(dt,F,W,first);this.chaff.step(dt,F,W);
+  if(this.cam){const thin=this.cam.position.distanceTo(P)>FAR-(this.thin?2:0);if(thin!==this.thin){this.thin=thin;this.man.b.far(thin)}}}
+ // a spear that is not in his hand
+ lays({s,h,o},dt,F){const r=h.root;o.t+=dt;r.visible=s.mode!=='none';if(s.mode==='none')return;
+  if(s.mode==='back'){/* across his back, and in a fern flat beside him */const low=this.m.hid>=0&&!/wind|strike/.test(this.m.f.state)?1:0;o.low=(o.low??low)+(low-(o.low??low))*(1-Math.exp(-dt*7));const B=this.bones.Spine2;B.getWorldQuaternion(q2);v.setFromMatrixPosition(B.matrixWorld);Z.set(.26,.95,-.10).normalize().applyQuaternion(q2);X.set(1,0,0).applyQuaternion(q2);v.addScaledVector(w.set(.02,.10,-.21).applyQuaternion(q2),SIZE).addScaledVector(Z,-1.15);X.addScaledVector(Z,-X.dot(Z)).normalize();Y.crossVectors(Z,X);q.setFromRotationMatrix(M.makeBasis(X,Y,Z));if(o.low>.001){const a=this.root.rotation.y-.3,P=this.root.position,S=Math.sin(a),C=Math.cos(a);w.set(P.x+C*.34-S*1.2,P.y+.22,P.z-S*.34-C*1.2);v.lerp(w,o.low);q.slerp(q2.setFromEuler(E.set(-.03,a,0,'YXZ')),o.low)}r.position.copy(v);r.quaternion.copy(q)}
+  else{const S=Math.sin(s.a),C=Math.cos(s.a);if(s.mode==='flies'){const k=cl(s.k/s.R),d=.02+k*k*.20,y=(F(s.x,s.z)??0)+1.68-1.35*k*k,t=Math.max(.9,s.k);r.position.set(s.x+S*(t-LONG*.62),y+LONG*.62*d,s.z+C*(t-LONG*.62));r.quaternion.setFromEuler(E.set(d,s.a,0,'YXZ'))}
+   else{/* it stands, and trembles a moment */const d=DOWN+.07*Math.exp(-o.t*5)*Math.sin(o.t*52),f=Math.cos(d),L=LONG-.24;r.quaternion.setFromEuler(E.set(d,s.a+.02*Math.exp(-o.t*5)*Math.sin(o.t*41),0,'YXZ'));r.position.set(s.x-S*f*L,(F(s.x,s.z)??0)+Math.sin(d)*L,s.z-C*f*L)}}
+  r.updateMatrixWorld(true);if(s.mode!=='stuck'||o.t<1.6||h.first){h.b.step(h.first);h.first=false}}
+ leafs(dt,F,W,first){const m=this.m,L=m.ferns||[],S=m.f.state,h=this.g.to||{x:0,z:99};this.ferns.forEach((o,i)=>{const s=L[i];o.root.visible=!!s;if(!s)return;if(o.q!==s||first&&!o.drawn){o.q=s;o.cut=-1;o.put(s.x,(F(s.x,s.z)??0)-.02,s.z,s.yaw)}const in_=m.hid===i,tell=in_&&S==='wind'&&m.f.move==='spear',up=in_&&(S==='wind'||S==='strike'||S==='rest'&&m.f.st<.5);o.step(dt,this.T,W,{turned:tell||in_&&S==='strike'?1:0,open:up&&m.f.st>.25?1:0,stir:(in_&&S==='wake'?.7:0)+Math.min(1,s.moves/2.2),hero:[h.x,h.z]},s.cut)})}
+ still(){this.root.updateMatrixWorld(true);this.man.b.step(false);for(const s of this.spears)if(s.h.root.visible)s.h.b.step(false)}
+}
