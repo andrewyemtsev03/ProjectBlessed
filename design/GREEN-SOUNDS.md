@@ -197,18 +197,19 @@ Wired in `js/shore-place-snd.js` and in the game (the listener: KEEP, do not rai
 
 ## The falls of the open country: the Fern Steps and the White Falls
 
-`js/falls-snd.js`, files in `snd/place/falls/`, cut by `tools/vista/sound/green/falls.py`. Built and looked at in the page (2027-01-02), **held** under `fern-falls`, `white-falls`, `stones-wet`. Nothing has to be called: where a fall is and how high is read from what is drawn (`FALLS`, `STEPS` in `js/wild/dress/falls.js` and `fern-steps.js`), so a fall that is moved takes its sound along, and a fall more than 20 m high at the White Falls is a big one.
+`js/falls-snd.js`, files in `snd/place/falls/`, cut by `tools/vista/sound/green/falls.py`. The Fern Steps and the wet stones are IN THE GAME (ninth round); the White Falls are cut again and **held** (`white-falls`). Nothing has to be called: where a fall is and how high is read from what is drawn (`FALLS`, `STEPS` in `js/wild/dress/falls.js` and `fern-steps.js`), so a fall that is moved takes its sound along, and a fall more than 20 m high at the White Falls is a big one.
 
 | sound | where | how loud, LUFS |
 |---|---|---|
 | `fern_fall` | the green pool, 5.6 m. From the path through the fern, full at the shore, gone after 75 m; on the side it lies on | -39 at the shore, -42 on the path, -35 at the sheet |
 | `fern_behind` | in the hollow under its edge: dull, close, on all sides, nothing above 2 kHz. The jungle outside is let down by 15 dB and comes back as he steps out | -33 |
 | `fern_ledge` | the two ledges of a metre and a half, one at a time, within 32 m | -39 beside it |
-| `big_fall` | 42 m into the sea: a dark rush, first heard some 250 m off, darker the farther | -34 at the edge, -41 on the terrace, -44 at 150 m |
-| `big_fall_near` | the steps above it and the second arm: water on rock, within 80 m | -36 |
+| `big_fall` | 42 m into the sea: the distant mass, `falls-great` 01; first heard some 250 m off, darker the farther | -34 at the edge, -41 on the terrace, -44 at 150 m |
+| `big_fall_lip` | the broad break as he comes to the edge, `falls-great` 02; nothing beyond some 70 m | -37 |
+| `big_fall_near` | the steps above it and the second arm: water on rock, within 80 m | -40 |
 | his boots | on every stone that stands in water (the four of the Fern Steps, the nine of the White Falls, the brook of the Carved Road, the Ford) and behind the sheet: `steps/wetstone`, which has passed for the shrine | as on slabs |
 
-Cut only from water the listener has passed (`glade-fall` 06, `town-thin-falls` 01, `green-stream` 01, `meadow-far` 01) and from her reserve `glade-fall` 03, at other seconds than what is in the game. The White Falls are therefore a creek slowed down by a quarter. Real great falls to choose from: `falls-great`; the sheet from behind: `falls-behind`.
+Cut only from water the listener has passed (`glade-fall` 06, `town-thin-falls` 01, `green-stream` 01, `meadow-far` 01) and from her reserve `glade-fall` 03, at other seconds than what is in the game. Only the near spray of the White Falls is still of that; the two others are real great falls from her choice of `falls-great`. `falls-behind` is not needed: the hollow works as it is.
 
 **Not held, a mistake put right:** wherever somebody had drawn the banks of a brook by hand, the brook was silent, for those stretches are taken out of the plan's rivers. `drawn()` in `js/wild-snd.js` gives them back: the Fern Beck, the lower beck, the last of the Honeywater and its second arm, the brook of the wet ledge, the brook under the fern. They play the stream that has passed, as loud as before. Pools and the still lanes of the Slow Water stay silent.
 
@@ -270,7 +271,7 @@ Wanted (list of Agent 189, 2027-01-02). Recordings lie in the media folder, `sou
 | | a creel dripping, and rope | 61.4 m | `town-creel-drip` (rope: `town-rope-creak`) |
 | all arms | a small iron squeak of lanterns and signs | in gusts | `town-iron-squeak` |
 
-**Two workplaces on the square** (recordings laid out 2027-01-02, third hand-over: folders `smithy-*` and `crane-*`). What moves: `gpu/town-works.js`; both halls have a `step(t)` that says when. The last column is the folder in the media folder under `sources\`; `design/SOUND-SOURCES.md` has every recording. Cut by `town.py` and wired in `js/town-snd.js`, HELD as `smithy` and `crane-house`: the bellows follow `BREATH` of `gpu/town-stir.js`, one breath in four at most and never two in a row; the wheel groans when its load turns back; his steps on the hall's boards replace the borrowed ones. The water falls are heard over the shaft only.
+**Two workplaces on the square** (recordings laid out 2027-01-02, third hand-over: folders `smithy-*` and `crane-*`). What moves: `gpu/town-works.js`; both halls have a `step(t)` that says when. The last column is the folder in the media folder under `sources\`; `design/SOUND-SOURCES.md` has every recording. Cut by `town.py` and wired in `js/town-snd.js`, the Smithy IN THE GAME (ninth round), the Crane House HELD as `crane-house`: the bellows follow `BREATH` of `gpu/town-stir.js`, one breath in four at most and never two in a row; the wheel groans when its load turns back; his steps on the hall's boards replace the borrowed ones. The water falls are heard over the shaft only.
 
 | where | sound | when | folder |
 |---|---|---|---|
@@ -281,7 +282,7 @@ Wanted (list of Agent 189, 2027-01-02). Recordings lie in the media folder, `sou
 | | great links that hang over the trough knock together: heavy, dull, never a bell | in gusts | `smithy-links` |
 | the Crane House | the tread wheel and its axle groan under the load: wood, low, slow | as the wheel turns back, some 14 s apart and never even | `crane-wheel` |
 | | the rope strains | between the groans | `crane-rope` |
-| | drips off the green wheel of the river | now and then, down the shaft, not heard landing | `crane-drips` |
+| | drips off the green wheel of the river | NOT in it: no recording she has heard will do (ninth round) | `crane-drips` |
 | | the falls far below, up through the shaft | always, only over the gaps | `crane-falls` |
 | | his steps: hollow, on planks with a drop under them | a GROUND of its own, `planks over a drop` (the floor: `gpu/town-bridge.js`, FLOORS) | `crane-planks` |
 | the gutters | quiet running water in a stone channel | two rings, 11.0 and 19.2 m from the middle of the lift | `town-gutter` |
@@ -294,7 +295,7 @@ The Ford crabs are `crab-*` and the Hermit `hermit-*`; `shell-joints` and `shell
 
 ## The gate roads
 
-Cut 2027-01-02 by `tools/vista/sound/green/roads.py` into `snd/place/road/`, played by `js/road-snd.js` (loaded by `js/wild-snd.js`; a road is made when he comes within 85 m and let go beyond 150 m). HELD, each by its own name: `long-gold`, `north-road`, and below `west-road`, `south-road`, `slow-reeds`, `slow-water`, `slow-house`, `slow-steps`. The places are read from Agent 189's files where those export them; the others stand in road metres in `road-snd.js` and must be moved there if something on the road is moved.
+Cut 2027-01-02 by `tools/vista/sound/green/roads.py` into `snd/place/road/`, played by `js/road-snd.js` (loaded by `js/wild-snd.js`; a road is made when he comes within 85 m and let go beyond 150 m). HELD, each by its own name: `long-gold`, `north-road`, and below `west-road`, `south-road`, `slow-water`, `slow-steps`. `slow-reeds` and `slow-house` are IN THE GAME (ninth round); the others were cut again after it. The places are read from Agent 189's files where those export them; the others stand in road metres in `road-snd.js` and must be moved there if something on the road is moved.
 
 | road | sound | folder |
 |---|---|---|
@@ -319,7 +320,7 @@ Cut 2027-01-02 by `tools/vista/sound/green/roads.py` into `snd/place/road/`, pla
 | South, the Caravan Road | his steps on cracked mud | `south-dry-mud-steps` (no recording names it: dirt with grit) |
 | | his steps on the wet clay stair of the pits | `south-clay-steps` |
 | | a drip in the pit | `south-pit-drip` |
-| | cloth lets its dye fall; the baths drain into the black well | `south-dye-drips`, `south-well-drains` |
+| | cloth lets its dye fall (the baths draining into the black well are left out: ninth round) | `south-dye-drips` |
 | | dyed cloth on lines and on the earth; the strips on the wheel | `south-cloth-lines`, `south-wheel-strips` |
 | | the potters' kiln | `south-kiln-fire` (a real pottery kiln) |
 | | dry wind over red earth | `south-dust-wind` |
@@ -342,7 +343,7 @@ Both are hooked up since 2027-01-02 (one path each in `js/roam-palmthief.js` and
 
 ## The Mason, the Night Hunter, the Drowned watchmen, the Glass wings, the Green Mantis
 
-Recordings laid out 2027-01-02, nothing cut, nobody has heard them; all five kinds still play only borrowed sounds. What is wanted stands beside each line of their `-snd.js` (Agent 190). Folders in *italics* were laid out earlier for somebody else and serve here as they are.
+Cut 2027-01-02 from the listener's ninth round by `tools/vista/sound/green/lostfolk.py` (`snd/fight/shore/ms-*`, `nh-*`, `wm-*`, `gw-*`, `mt-*`), HELD as `mason`, `night-hunter`, `watchmen`, `glass-wings`, `mantis`; nobody has heard the cuts. Their voices: `js/mason-own-snd.js`, `hunter-own-snd.js`, `watchman-own-snd.js`, `glasswing-own-snd.js`, `mantis-own-snd.js`. NOT hooked up: each needs its path changed once in `fight-mason.js`, `fight-hunter.js`, `roam-watchman.js`, `roam-glasswing.js`, `fight-mantis.js`. Still borrowed: the Mason's maul in the air, breath, feet, knees, a blow on a man, fall; the Night Hunter's hand on the shaft, feet, breath, a blow on a man, fall; the watchmen's pole (butt and air), wading, feet, a blow on a man, fall; the Glass wings' body on the water; the mantis's arm in the air and a blow on a man. What is wanted stands beside each line of their `-snd.js` (Agent 190). Folders in *italics* were laid out earlier for somebody else and serve here as they are.
 
 | who | wanted | folders |
 |---|---|---|
@@ -382,7 +383,7 @@ Recordings laid out 2027-01-02, nothing cut, nobody has heard them; all five kin
 
 **The mantis's silence** is only a warning if nothing of the rustle is left: a loop cut so that it may stop at any moment within .1 s, and the reeds of the place (`slow-reeds-wind`) must not be louder than she is at 10 m.
 
-Two warnings have to get quicker and louder but not higher: the Glass wings' rattle and the leaf fall. They will be set from single strokes, closer and closer, each at its own pitch; a recording simply played faster would climb and begin to sing.
+Two warnings have to get quicker and louder but not higher: the Glass wings' rattle and the leaf fall. They are set from single strokes, closer and closer, each at its own pitch; a recording simply played faster would climb and begin to sing.
 
 ## The Moss Sloth: sources to choose from (2027-01-02, nobody has heard them)
 
@@ -407,7 +408,7 @@ A breath that is held is only a warning if the breath before it was noticed: the
 
 ## The Watcher's House, the small sounds (2027-01-02, nobody has heard them)
 
-Asked for by Agent 189. The house has its water, one plank creak and one tap on a cord (`slow-house`, held). Three more, each seldom and never in a beat, and a second laying out for the Glass wings round it. Nothing is cut.
+Asked for by Agent 189. The house has one plank creak and one tap on a cord (`slow-house`, in the game) and its water (`slow-water`, held). Three more, each seldom and never in a beat, and a second laying out for the Glass wings round it. Nothing is cut.
 
 | what | where (`js/slow-house.js`, metres from the middle of the face: right, toward the eye) | how often, LUFS | folder |
 |---|---|---|---|
@@ -418,8 +419,21 @@ Asked for by Agent 189. The house has its water, one plank creak and one tap on 
 
 **No free recording was found of:** a plumb line (a small block on wood stands in), a mask on a peg (a loose shutter in the wind). Every clock and pendulum is a beat and was left out; bamboo and wooden chimes hold notes.
 
-## The Slow Water (cut 2027-01-02, HELD)
+## The new rows on the Slow Water: sources to choose from (2027-01-02, nobody has heard them)
 
-Nine folders, 38 passages, in the media folder under `sources/` and in [SOUND-SOURCES.md](SOUND-SOURCES.md). Cut by `roads.py`, played by `js/road-snd.js`, HELD in four parts: `slow-reeds`, `slow-water`, `slow-house`, `slow-steps`. The folders: `slow-reeds-wind` (a bed that follows the gust), `slow-reeds-touch` (he, or something else, goes through a stand), `slow-lapping` (one lap, a pause of seconds, where water meets a post or a boat), `slow-insects` (a second bed, silent near him), `slow-mud-wade` (his steps in a hand of still water over mud), and for the house on stilts `slow-under-floor`, `slow-planks` (his steps), `slow-plank-creak`, `slow-cord-knock`.
+Asked for by Agent 189 (`js/slow-rows.js`). Nothing is cut, nothing is wired.
+
+| what | where | folder |
+|---|---|---|
+| strips of linen tick on a taut rope | metre 839, the coming of the water | `rows-linen` |
+| dry nets shift, their small wooden floats knock | metre 645, the hung nets | `rows-nets` |
+| hollow boards over shallow water, under his boots (they report `wood`) | metre 904, the plank way | `rows-boards` |
+| a faint hollow knock from upturned keels in wind | metre 778, the keels | `rows-keels` |
+
+**No free recording was found of:** strips or ribbons of linen on a rope (flags and cloths stand in), wooden net floats (a wooden chain, blinds, beads), wind on an upturned boat (one struck with an axe, thumps on hollow wood).
+
+## The Slow Water (cut 2027-01-02; reeds and house in the game, water and steps HELD)
+
+Nine folders, 38 passages, in the media folder under `sources/` and in [SOUND-SOURCES.md](SOUND-SOURCES.md). Cut by `roads.py`, played by `js/road-snd.js`, in four parts: `slow-reeds` and `slow-house` are IN THE GAME (ninth round), `slow-water` and `slow-steps` are cut again and HELD. The folders: `slow-reeds-wind` (a bed that follows the gust), `slow-reeds-touch` (he, or something else, goes through a stand), `slow-lapping` (one lap, a pause of seconds, where water meets a post or a boat), `slow-insects` (a second bed, silent near him), `slow-mud-wade` (his steps in a hand of still water over mud), and for the house on stilts `slow-under-floor`, `slow-planks` (his steps), `slow-plank-creak`, `slow-cord-knock`.
 
 Weakest when they were laid out (her answers: SOUND-REVIEW.md, eighth round): `slow-cord-knock` (nobody has recorded a cord on wood; taps of wood and of a finger stand in) and `slow-insects` (every recording of many insects has some line in it that runs on). Does any of `slow-reeds-wind` hiss like rain?

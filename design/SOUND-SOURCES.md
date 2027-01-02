@@ -4713,3 +4713,68 @@ Failed already, not here again: fs_571241 and fs_707846 (squeal), fs_253735 (rin
 | `04-a-hand-on-wet-glass.wav` | a hand on wet glass, pressed and drawn: what sticks and lets go; quiet, for under a step | all of it, 11 s | [Hand on wet glass](https://freesound.org/s/418014/), derjuli | `fs_418014` |
 | `05-slippers-on-a-wet-floor.wav` | soles that slap a wet floor, single ones | 2.5 to 19 s, 16 s | [Flip Flop Wet Floor](https://freesound.org/s/672741/), DaniloSFX | `fs_672741` |
 | `06-wet-footsteps-2.wav` | somebody walks in the wet, outdoors | all of it, 38 s | [wet footsteps.mp3](https://freesound.org/s/583756/), Bia12 | `fs_583756` |
+
+## rows-linen
+
+The new rows on the Slow Water (js/slow-rows.js, js/wild/dress/slow-water.js), metre 839, THE COMING OF THE WATER: taut ropes over the lake with a strip of linen every two feet: rows-tick 6, rows-flutter 3
+
+Heard as: nothing  
+Wanted: narrow strips of linen on a taut rope in a light wind: a soft dry tick when one strikes the rope or itself, now one, now three, and silence. No sail, no flag that cracks, no even fluttering  
+Failed already, not here again: fs_404118 and fs_481930 (even fluttering by hand, like a motor; 481930 may be a torch), fs_623624 (one tap, .1 s), no recording under "ribbon", "sailcloth" or "fabric strip"
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-small-flag-twice.wav` | FIRST CHOICE: a flag moved twice, close and clean: two short soft strokes, the second with a light tick at .72 s | all of it, 1 s | [Flag  #1](https://bigsoundbank.com/flag-1-s1787.html), Joseph Sardin | `bsb_1787` |
+| `02-a-flag-moves.wav` | one movement of 1.2 s, soft, single folds in it; a last one at 1.17 s | all of it, 1 s | [Flag  #5](https://bigsoundbank.com/flag-5-s1791.html), Joseph Sardin | `bsb_1791` |
+| `03-a-flag-longer.wav` | four seconds: strong at .5 s, then single light strokes up to 3.5 s: those after 2.5 s are the nearest to strips | all of it, 4 s | [Flag  #3](https://bigsoundbank.com/flag-3-s1789.html), Joseph Sardin | `bsb_1789` |
+| `04-a-flag-in-real-wind.wav` | a flag outside: gusts of two to four seconds with quieter cloth between them. Heavier than linen: only its single strokes | 10 to 50 s, 40 s | [Flag in the wind  #1](https://bigsoundbank.com/flag-in-the-wind-1-s1632.html), Joseph Sardin | `bsb_1632` |
+| `05-another-flag-in-real-wind.wav` | the same kind, a little lighter | 0 to 40 s, 40 s | [Flag in the Wind  #2](https://bigsoundbank.com/flag-in-the-wind-2-s1633.html), Joseph Sardin | `bsb_1633` |
+| `06-cloth-in-wind.wav` | cloth outside in wind; the wind rumbles on the microphone at 8 to 14 and after 25 s, a voice or a bird near 24 s | all of it, 34 s | [Cloth Flapping in Wind](https://freesound.org/s/245839/), PhilllChabbb | `fs_245839` |
+
+## rows-nets
+
+The new rows on the Slow Water (js/slow-rows.js, js/wild/dress/slow-water.js), metre 645, THE HUNG NETS: twelve dry nets on poles, wooden floats in a ring on the hem: rows-net 4, rows-floats 6
+
+Heard as: nothing  
+Wanted: a dry net that shifts on its pole, coarse cord over cord; and small wooden floats that touch each other, two or three, dull and light, then nothing  
+Failed already, not here again: no recording of net floats at all. fs_451397 (people talking), fs_581580 (a fish in water), fs_790034 and fs_614852 as beads (glass, small), fs_785119 (glass)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-coarse-net-in-the-hands.wav` | FIRST CHOICE for the net: coarse cord of fishing nets handled close, it says so itself. Busy: only single pulls of it | 0 to 40 s, 40 s | [rope thick handling rough hairy fishing nets.flac](https://freesound.org/s/637809/), kyles | `fs_637809` |
+| `02-net-cord-pulled-and-knotted.wav` | cord pulled through cord, single short pulls with silence between them; a hum at 132 Hz under it | 0 to 17 s, 17 s | [shoelaces nylon tie up knot or slide scrape friction or fish net mend.flac](https://freesound.org/s/637818/), kyles | `fs_637818` |
+| `03-wooden-links-on-wood.wav` | FIRST CHOICE for the floats: a chain of wooden links moved and set down: short light groups at .6, 2.3, 5.7, 7.4 and 11.2 s, silence between. Bright: it would have to be let down | 0 to 13 s, 13 s | [Wooden chain on wooden floor.wav](https://freesound.org/s/493248/), Hashdemboii | `fs_493248` |
+| `04-wooden-slats-on-cords.wav` | a wooden blind on its cords: light flat wood touching wood, single ones at .8, 3.4, 5.3 and 8.9 s. Something at 216 Hz holds on a little | 0 to 15 s, 15 s | [Wooden Blinds Opening and Closing Multiple Times](https://freesound.org/s/772129/), waterdemonDT | `fs_772129` |
+| `05-wooden-beads-and-cloth.wav` | small wooden beads with quiet cloth: too small, but dry and uneven | 29 to 60 s, 31 s | [Wooden Bead Bracelet fiddling & Quiet fabric movement](https://freesound.org/s/614852/), NichelleMedia | `fs_614852` |
+
+## rows-boards
+
+The new rows on the Slow Water (js/slow-rows.js, js/wild/dress/slow-water.js), metre 904, THE PLANK WAY: boards through the lake with a hand of water under them: rows-board a 7, rows-board b 7 (until then the boards of slow_planks would play, if she keeps them)
+
+Heard as: his ordinary steps on wood  
+Wanted: a boot on old boards laid over shallow water: a dull wooden step, hollow under it, a little give, perhaps a wet touch below. No high deck, no bridge that booms  
+Failed already, not here again: fs_839783 (the sea over everything), fs_636080 (far off, loud insects), fs_717454 (metal locks rattle), fs_815316 beyond its first minute (sneakers on a low rumble of wind), fs_883252 (snow)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-boardwalk-over-a-marsh.wav` | FIRST CHOICE by what it is: old rickety boards over a marsh, one walker, soft soles. Wind rumbles below 120 Hz and has to come off | 0 to 55 s, 55 s | [FEETHmn-Exterior_worn sneakers on old, rickety, wooden boardwalk over marshland, walking pace_QCF_Gulf Shores Alabama_Zoom F3 with Rode NTG2](https://freesound.org/s/815316/), treytatum3 | `fs_815316` |
+| `02-a-boardwalk.wav` | one walker, firmer, boards answer under almost every step; a faint steady 108 Hz | 12 to 60 s, 48 s | [walking_on_boardwalk.wav](https://freesound.org/s/494972/), kbeezy88 | `fs_494972` |
+| `03-several-on-a-wooden-bridge.wav` | several people on a wooden bridge, close and hollow: single steps could be taken, at .6, 1.1, 2.1 and 3.1 s | all of it, 14 s | [Multiple Footsteps over Wooden Bridge (WAV)](https://freesound.org/s/253092/), OBXJohn | `fs_253092` |
+| `04-boardwalk-from-above.wav` | single dry steps, one every .7 s, a clean front, rumble under them | all of it, 17 s | [boardwalk.wav](https://freesound.org/s/328436/), deleted_user_958643 | `fs_328436` |
+| `05-wake-under-a-boardwalk.wav` | no steps: a small wake that laps under a wooden boardwalk. What the boards might answer with from below | 0 to 40 s, 40 s | [Small Boat Wake on River lapping under Wooden Boardwalk](https://freesound.org/s/758858/), Alex_hears_things | `fs_758858` |
+
+## rows-keels
+
+The new rows on the Slow Water (js/slow-rows.js, js/wild/dress/slow-water.js), metre 778, THE KEELS: boats that lie keel up, one hole stove in each: rows-hull 4
+
+Heard as: nothing  
+Wanted: wind that now and then moves a loose board of an upturned boat: one faint, low, hollow knock, sometimes a second much softer. Never a drum, never a tone  
+Failed already, not here again: no recording of wind on an upturned boat. fs_554916 (a row of equal knocks with a note at 136 Hz), fs_882289 (a cartoon), fs_177681 (insects), fs_830460 (fence panels in a storm: the wind covers them), fs_364704 (a third of a second, rings)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-an-upturned-rowboat.wav` | FIRST CHOICE by what it is: a real old rowboat, keel up, struck with an axe: hollow fronts at .1, 1.35, 2.5, 4.0 and 5.15 s. Only the hull behind the blade, and far quieter | all of it, 9 s | [axe chop into old upside down wood rowboat hollow nice blade pull out detail.wav](https://freesound.org/s/452553/), kyles | `fs_452553` |
+| `02-on-a-large-hollow-wooden-surface.wav` | single thumps on large hollow wood, at .6, 2.8, 3.6, 7.1, 9.3, 12.2 and 15.0 s: round and low, no note stands out | all of it, 16 s | [R28-55-Thumps on Large Hollow Wooden Surface.wav](https://freesound.org/s/481106/), craigsmith | `fs_481106` |
+| `03-knocks-on-a-boat-with-water.wav` | a boat that is knocked while water laps on its hull: fibreglass, busy: only if one of its single knocks is duller than wood | 0 to 20 s, 20 s | [boat knocks fiberglass water laps on hull.flac](https://freesound.org/s/637206/), kyles | `fs_637206` |
+| `04-water-against-wood.wav` | a film library: water against wood, no knock. For the hulls that lie at the edge | 0 to 30 s, 30 s | [R23-43-Water Against Wood.wav](https://freesound.org/s/480845/), craigsmith | `fs_480845` |
+| `05-a-boat-creaks.wav` | a film library: a boat creaks, rumble under it: a creak, not a knock. At 2.5, 17 and 33 s | 0 to 40 s, 40 s | [G27-08-Movie Boat Creak Scene.wav](https://freesound.org/s/438354/), craigsmith | `fs_438354` |
