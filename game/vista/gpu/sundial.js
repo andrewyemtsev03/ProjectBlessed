@@ -30,6 +30,7 @@ const to=(v,az,el)=>v.set(Math.sin(az*R)*Math.cos(el*R),Math.sin(el*R),-Math.cos
 const PUFFS=640,GRAINS=2048;// as many as court-air.js keeps
 // the court's sand in the air, but nothing falls off a ledge here
 class Air extends Dust{constructor(w,p){super(w,{...p,falls:[{top:[0,-60,0],to:[0,-61,0],width:.1}]});this.falls=[];this.f.fill(0);/* lit as sand is in this low sun: wgsl/sundial-puff.wgsl */for(const [k,n] of [['puff','Puff'],['grain','Grain']])this.k[k]=w.g.draw('sundial '+k,['sundial-puff'],{vs:'v'+n,fs:'f'+n,targets:['rgba16float'],blend:'over'})}
+ /* whoever throws drops of water says so with a 2 before their size (js/hero-wade.js, the beach's shore-dust.js). Here that would be a grain two metres wide: a flat disc before the whole picture */grain(x,y,z,vx,vy,vz,s){super.grain(x,y,z,vx,vy,vz,s%2)}
  draw(pass,tD){const k=this.k,r={tD,S:this.s,D:this.db,U:this.ub,Q:this.q},go=(p,n)=>{if(!(n>=1))return;p.use(pass,r);pass.draw(6,Math.round(n))};go(k.mote,1500*this.t);go(k.blow,2400*this.t);if(frame.uTime.value-this.live<3.2){go(k.puff,PUFFS);go(k.grain,GRAINS)}}}
 export class Sundial{
  static weather(w){return new Air(w,w.place)}

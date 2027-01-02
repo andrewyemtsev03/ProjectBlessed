@@ -108,8 +108,26 @@ The stone, G and W = work folders: `1_shape.mjs guardian.glb G h9` (the original
     python fordcrab/crab.py make C
     HERO_MODULES=.. FOE_DIR=world/foes node ../shore-foes/9_pack.mjs C 3600
 
-14,310 triangles near, 3,246 far. No clips: `js/fordcrab.js` poses it every picture from what the rules say, `js/roam-fordcrab.js` has the rules with the owner's numbers on top, `js/fordcrab-snd.js` the (borrowed) sounds, `js/place-sundial-ford.js` the trial shallows. Look: `HERO_MODULES=.. node fordcrab/look.mjs near | sand | claws | last`.
+15,428 triangles near, 3,544 far. No clips: `js/fordcrab.js` poses it every picture from what the rules say, `js/roam-fordcrab.js` has the rules with the owner's numbers on top, `js/fordcrab-snd.js` the (borrowed) sounds, `js/place-sundial-ford.js` the trial shallows. Look: `HERO_MODULES=.. node fordcrab/look.mjs near | sand | claws | last`.
 
 What a place gives: a pack anchor `kind:'fordcrab'` on sand under 0 to .4 m of water, radius 4 or more; the waterline (`anchors.water` or `place.water(x,z)`: they lie only where it says water, and follow him 6 m from it); `place.depth(x,z)` for the splashes.
 
-The Palm thieves are to be a coat on this body: other plates in `ref/`, the same `PIECES`, `kind` in `rest.json`, and a table of their own beside `NUMBERS`.
+## The Palm thieves
+
+`?enemy=palmthieves`. The Ford crabs' body in a second coat: `python fordcrab/crab.py shape|make C palm`, the two steps between as above. `js/fordcrab.js` holds both (`FORMS`), `js/roam-palmthief.js` their rules and numbers, `js/palmthief-snd.js` the (borrowed) sounds, `js/place-sundial-strand.js` the trial sand. Look: `HERO_MODULES=.. node palmthief/look.mjs near | line | fight | backs`.
+
+What a place gives: a pack anchor `kind:'palmthief'` on open dry sand, about 10 m clear of solids, and the waterline (`anchors.water` or `place.water(x,z)`): they come out between him and the land, and turn back 12 m from it.
+
+## The Shell divers
+
+`?enemy=shelldivers`. The Rope man's finished body dressed anew, and a clam in three pieces with a blade. No generation.
+
+    HERO_MODULES=.. node shelldiver/body.mjs W
+    python shelldiver/make.py W
+    HERO_MODULES=.. FOE_DIR=world/foes node ../shore-foes/9_pack.mjs W 6200
+    python shelldiver/clam.py S
+    HERO_MODULES=.. FOE_DIR=world/foes node ../shore-foes/9_pack.mjs S 4200
+
+32,571 triangles near, 6,723 far; the shell 14,484 and 4,186. `js/roam-shelldiver.js` has the rules and numbers, `js/shelldiver-clips.js` how he moves, `js/diver-shell.js` the shell and how it breaks, `js/shelldiver-snd.js` the (borrowed) sounds, `js/place-sundial-cove.js` the trial cove. Look: `HERO_MODULES=.. node shelldiver/look.mjs near | calm | rise | push | shell`.
+
+What a place gives: a pack anchor `kind:'shelldiver'` in water .6 m deep or more, that depth again within 4 m of where he will walk (they go under only from .5 m), `place.depth(x,z)`, and the waterline: they never go farther than 5 m from it.
