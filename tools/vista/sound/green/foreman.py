@@ -43,8 +43,8 @@ def side():      # swung into it: more breaks, more comes down
 # fifth round: what was here was rolling stone, wind and gravel. Now links that are heard as links: a loaded chain drawn and let go (foreman-chain-again 02), its tension and how it stops (01), the check of a thick one (03). What would ring in them is let down
 CA = 'foreman-chain-again'
 def iron(i, a, b, lo=230, hi=6500, r=1, much=6, line=5): """chain: its contact stays on top, or nobody knows what it is"""; p = min(a, .3); x = quiet(seg(CA, i, a-p, b), much); return speed(band(flat(x, line, 700), lo, hi), r)[int(p*SR/r):]
-def chain(): return [fade(iron(2, a, b, 230, 6500, r), .05, .14) for a, b, r in ((9.14, 9.76, 1), (9.72, 10.36, .96), (10.34, 10.95, 1), (9.42, 10.10, .90), (2.96, 3.54, 1), (2.60, 3.10, .94))]
-def loose_(): return [fade(iron(2, a, b, 420, 7500, r), .02, .16) for a, b, r in ((10.50, 10.95, 1.06), (3.02, 3.54, 1), (9.14, 9.56, 1.1))]
+def chain(): return [fade(iron(2, a, b, 230, 6500, r), .05, .14) for a, b, r in ((9.14, 9.76, 1), (9.72, 10.36, .96), (9.42, 10.10, .90), (2.96, 3.54, 1), (2.60, 3.10, .94))]      # sixth round: 10.34-10.95 is out, a gulp after the catch
+def loose_(): return [fade(iron(2, a, b, 420, 7500, r), .02, .16) for a, b, r in ((3.02, 3.54, 1), (9.14, 9.56, 1.1))]      # 10.50-10.95 is out as well: like a splash
 def clash(k, r=1): a, b = ((9.845, 9.975), (18.612, 18.76))[k]; return shape(fade(part_(CB, 4, a, b, 60, 2600, r, 0, 4), .002, .09), [(0, 0), (.06, -1), (.14, -9)])
 STOP = ((1, .930), (1, 5.980), (1, 11.075)); CHECK = ((3, 5.190, .92), (3, 17.680, .92), (3, 5.190, .84))
 def check(k, L=.15, lo=420, hi=7000): i, t, r = CHECK[k]; return shape(fade(iron(i, t-.022, t+L*r, lo, hi, r, 8, 4), .012, .07), [(0, -4), (.022, 0), (.06, -5), (L, -16)])

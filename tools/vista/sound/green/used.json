@@ -603,5 +603,232 @@
   "jv_stonewall": [
    "foreman-sledge-strikes 01"
   ]
+ },
+ "town": {
+  "bsb_0554": [
+   "town-rope-creak 04"
+  ],
+  "bsb_0996": [
+   "town-thin-falls 03"
+  ],
+  "bsb_3322": [
+   "town-embers 03"
+  ],
+  "bsb_3417": [
+   "town-nets 03"
+  ],
+  "bsb_3418": [
+   "town-nets 02"
+  ],
+  "bsb_3419": [
+   "town-nets 01"
+  ],
+  "fs_164477": [
+   "town-wings 01"
+  ],
+  "fs_254735": [
+   "town-rope-creak 01"
+  ],
+  "fs_330638": [
+   "town-wet-cloth 01"
+  ],
+  "fs_386174": [
+   "town-lift-chain 07"
+  ],
+  "fs_407193": [
+   "town-wet-cloth 04"
+  ],
+  "fs_444799": [
+   "town-shutters 01"
+  ],
+  "fs_448116": [
+   "town-well-bucket 04"
+  ],
+  "fs_452664": [
+   "town-creel-drip 02"
+  ],
+  "fs_455758": [
+   "town-shutters 02"
+  ],
+  "fs_471160": [
+   "town-embers 02"
+  ],
+  "fs_491705": [
+   "town-well-bucket 02"
+  ],
+  "fs_507229": [
+   "town-gutter 01"
+  ],
+  "fs_542690": [
+   "town-chaff 03"
+  ],
+  "fs_572697": [
+   "town-shutters 03"
+  ],
+  "fs_596521": [
+   "town-wings 03"
+  ],
+  "fs_610413": [
+   "town-iron-squeak 04"
+  ],
+  "fs_629904": [
+   "town-door-creak 01"
+  ],
+  "fs_636178": [
+   "town-embers 01"
+  ],
+  "fs_637534": [
+   "town-wet-cloth 03"
+  ],
+  "fs_637979": [
+   "town-thin-falls 01"
+  ],
+  "fs_649240": [
+   "town-well-bucket 01"
+  ],
+  "fs_776155": [
+   "town-chaff 02"
+  ],
+  "fs_798340": [
+   "town-gulls 03"
+  ],
+  "fs_818829": [
+   "town-gulls 01"
+  ],
+  "fs_820118": [
+   "town-iron-squeak 03"
+  ],
+  "jv_bigcreaks": [
+   "town-scale-creak 01"
+  ],
+  "jv_bubbling": [
+   "town-pitch 03"
+  ],
+  "jv_campcrackle": [
+   "town-embers 04"
+  ],
+  "jv_cauldron": [
+   "town-vats 01"
+  ],
+  "jv_cauldronsmall": [
+   "town-vats 05"
+  ],
+  "jv_drawbridge": [
+   "town-lift-chain 04"
+  ],
+  "jv_fastwater": [
+   "town-gutter 02"
+  ],
+  "jv_gulls1": [
+   "town-gulls 05"
+  ],
+  "jv_heavycloth": [
+   "town-wet-cloth 02"
+  ],
+  "jv_largedoor": [
+   "town-door-creak 04"
+  ],
+  "jv_metaldrag": [
+   "town-lift-chain 02"
+  ],
+  "jv_strawbrush": [
+   "town-chaff 01"
+  ],
+  "jv_tubsplash": [
+   "town-creel-drip 01"
+  ],
+  "jv_wingsflap": [
+   "town-wings 02"
+  ],
+  "jv_woodclatter": [
+   "town-shutters 05"
+  ],
+  "jv_wringcloth": [
+   "town-creel-drip 04"
+  ]
+ },
+ "fordcrabs": {
+  "fs_201216": [
+   "crab-claws-air 01"
+  ],
+  "fs_233975": [
+   "crab-sand-sucks 01"
+  ],
+  "fs_249319": [
+   "crab-shell-on-pebbles 04"
+  ],
+  "fs_249929": [
+   "crab-feet-in-water 02"
+  ],
+  "fs_318105": [
+   "crab-claws-meet 04"
+  ],
+  "fs_390006": [
+   "crab-bursts-up 03"
+  ],
+  "fs_390391": [
+   "crab-bursts-up 04"
+  ],
+  "fs_403530": [
+   "crab-shell-on-pebbles 03"
+  ],
+  "fs_403648": [
+   "shell-joints 02"
+  ],
+  "fs_435841": [
+   "crab-shell-on-pebbles 01"
+  ],
+  "fs_504626": [
+   "crab-falls-on-its-back 01"
+  ],
+  "fs_567727": [
+   "shell-froth 01"
+  ],
+  "fs_614367": [
+   "crab-shell-breaks 03"
+  ],
+  "fs_637974": [
+   "crab-bursts-up 02"
+  ],
+  "fs_662864": [
+   "crab-sand-sucks 04"
+  ],
+  "fs_679389": [
+   "crab-falls-on-its-back 02"
+  ],
+  "fs_697398": [
+   "crab-shell-breaks 02"
+  ],
+  "fs_752214": [
+   "crab-shell-breaks 04"
+  ],
+  "fs_770031": [
+   "crab-claws-meet 01"
+  ],
+  "fs_770033": [
+   "crab-feet-in-water 01"
+  ],
+  "fs_841318": [
+   "crab-shell-hit 01"
+  ],
+  "fs_853538": [
+   "crab-shell-on-pebbles 02"
+  ],
+  "fs_888367": [
+   "crab-sand-sucks 02"
+  ],
+  "jv_nutshells": [
+   "crab-shell-breaks 01",
+   "crab-shell-hit 02"
+  ],
+  "jv_sandbagdrop": [
+   "crab-falls-on-its-back 04"
+  ],
+  "jv_tubsplash": [
+   "crab-bursts-up 01"
+  ],
+  "jv_woodfoley": [
+   "crab-claws-meet 02"
+  ]
  }
 }
