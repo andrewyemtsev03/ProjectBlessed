@@ -12,7 +12,7 @@ const MORE={hu_step:['court/step_slab_',12]/* wanted: hunter-step 8: a bare foot
 const leaf=(g,r,o={})=>['surf-hiss',{g,r,far:16,gap:.08,most:3,...o}];
 export const SAYS={
  's:wake':[leaf(.55,1.9),leaf(.5,1.6,{wait:.65})],
- spear_wind:[leaf(.95,1.35,{far:22,wind:1,gap:0}),['hu_creak',{g:.7,r:1.5,far:16,wait:.55,wind:1}]],throws:[['club-air',{g:1.1,r:1.55,far:26,gap:0}]],sticks:[['club-thud',{g:1.0,r:1.0,far:24,gap:0}],['hu_creak',{g:.5,r:1.9,far:14,wait:.04}]],plucks:[['club-scrape',{g:.5,r:1.5,far:16}]],
+ spear_wind:[leaf(.95,1.35,{far:22,wind:1,gap:0}),['hu_creak',{g:.7,r:1.5,far:16,wait:.55,wind:1}]],throws:[['club-air',{g:1.1,r:1.55,far:26,gap:0}]],sticks:[['club-thud',{w:0,g:1.0,r:1.0,far:24,gap:0}],['hu_creak',{g:.5,r:1.9,far:14,wait:.04}]],plucks:[['club-scrape',{g:.5,r:1.5,far:16}]],
  three_wind:[['club-scrape',{g:.55,r:1.7,far:16,wind:1,gap:0}],['hu_creak',{g:.6,r:1.3,far:14,gap:0}]],three:[['club-air',{g:.95,r:1.8,far:18,gap:0}]],
  change_wind:[leaf(.5,1.8)],scatters:[['surf-part',{g:.55,r:1.7,far:20,gap:0}],leaf(.6,1.2,{wait:.25})],hides:[['surf-part',{g:.30,r:1.5,far:18}],leaf(.5,1.7,{wait:.2}),leaf(.35,1.9,{wait:.9})],leaves:[['surf-part',{g:.30,r:1.7,far:16}]],
  leaf:[['surf-part',{g:.45,r:1.9,far:16,gap:.04}]],fells:[['surf-part',{g:.8,r:1.25,far:22,gap:0}],leaf(.8,1.0,{wait:.12})],

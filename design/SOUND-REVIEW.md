@@ -712,6 +712,26 @@ Where the "ong-ong-ong" came from: `court/canyon_ir.wav`, with which the court a
 | `hermit-wave` | 03 FIRST 0.35-6.80 | 01 9.03-10.99 | it comes on with its first break and loses force; no six seconds of one roar |
 | `hermit-tide` | 01 0.25-8.20; 04 5.00-14.00 (not the slap at 8.886); 05 17.00-26.00 | 02 12.25-15.25; 03 1.51-4.51 | far under the wave |
 
+### Her seventh round: the crabs, the apes' arms, the town, the Hermit
+
+Times are those of the clips she heard (`crabs2-*`, `apes2-*`, `town1-*`, `hermit1-*`). Written down from the Director's summary of her report.
+
+| set | verdict | her words | now |
+|---|---|---|---|
+| `fordcrabs`, second cut | RELEASED, all groups | the froth stays out | in the game |
+| `ape-arms` | RELEASED, all six | | in the game |
+| `town-lift` | RELEASED, all three jerks | | in the game |
+| `town-squeak` | OUT, both takes | a ratchet, and keys | deleted |
+| `town-water` | REDO | the inner gutter (the square, 6.00-9.90) is a rapid mechanical rattle: smoother flowing water, 5 dB lower. Outer gutter and falls pass | the inner one is made of `town-gutter` 02 (other seconds than the outer) and `town-thin-falls` 01; 5 dB lower |
+| `town-work` | REDO | vats: a small ceramic clink comes round again (4.00-4.40, 6.80-7.20, 12.00-12.40); 4 dB lower. Lantern pot (27.00-34.00): rounded bubbling nearly as loud as the boots, 5 dB lower. Pitch from 5.90: a comic "bwoip" at its end, 7.05-7.68. Other embers, pitch, drips, bucket pass | what is above 1.3 kHz in the vats is held down, so that nothing clinks; the levels as she says; that pitch ends after 1.1 s |
+| `town-wind` | takes OUT | the second scale (18.30, a nasal squeak), the third chaff (27.00, rubbing), the sparing shutter (12.40, a ratchet). The rest passes | gone |
+| `town-gulls` | takes OUT | the call at 5.70 (a toy; Shore Arm 13.23-13.85), wings 13.70 and 17.10 (a mechanical clatter). 10.30 and 20.50 stay, the latter 2 dB lower | done |
+| `hermit` | REDO of five sets, the rest passes | passed: the face splits; set down, on its side, half a face; settles; short and hard; all of the claw, tug, joints, air, claws meet; feet on stone; the blades; legs, fall; sea drawn up, wave, tide in and out; water off the claw 0.30 and 6.00; water out of the head. The crack at 41.20 and its pause stay exactly | passed takes untouched |
+| `hm-drag`, `hm-first` | REDO | on slabs (1.00-5.30; takes 5.40-12.90) a bassy rush like wind on a microphone hides the grain: coarse rock forward, the low rush 4 dB down. Grain: `hermit-drag-again` 06 at 0.45-2.61 and 4.22-5.31, 05 at 12.50-14.35; not 01 (a pitched groan); never the King's slab | the grain is only those seconds; against it the low lies 4 to 6 dB lower. `hm-first` (comes loose) was not named, but it begins every walk, so it was treated alike |
+| `hm-wet` | REDO, all four, urgent | hollow repeated glugs, like dunking a vessel (6.00-11.00; takes 15.10-19.60): not one rounded bubble, keep the low resistance and the broad displacement | water from `hermit-stone-into-water` 01 and 02 as it falls back, every bubble held down |
+| `hm-wade` | REDO | 8.00-12.00 five hollow glugs; 13.00, 14.00, 15.00 stay; the broad splash at 13.00 is the direction. They are why the whole fight is held (51-55, 59-62 s) | the three she kept, and three broad ones from `crab-feet-in-water` 05 |
+| `hm-lifts` | two of four REDO | 2.20-5.40 a rounded pouring: finer separate falling streams | two new ones of thin threads, nothing below 600 Hz |
+
 ### The first field outside the Shore Gate
 
 **To choose from** (2027-01-02, nobody has heard them): 34 uncut passages in five folders, `meadow-grass`, `meadow-touch`, `meadow-insects`, `meadow-air`, `meadow-far`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); how each would be used: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Questions: does any grass hiss like rain; are flies wanted at all (they hum a note as long as they last); is the town wanted, or only the falls.
@@ -1151,30 +1171,21 @@ Clips in the media folder. A set goes into the game when its name is taken out o
 
 | clips | what is new in them | `HELD` name |
 |---|---|---|
-| `apes2-a-fight-with-their-arms-hoots-and-fists` | the one fight she asked for. Arms at 6.75 (all of it comes down), 10.48, 13.2 and 16.6 (the throw), 25.06, and 26.2, which meets nothing; the fists follow at 6.95, 10.62, 25.20; hoots at 5.2, 9.7, 12.2, 15.6, 24.3. In this clip the arm lies 7 to 11 dB under the fist | `ape-arms` |
-| `town1-the-lift-from-eight-metres`, `town1-lift-three-jerks-takes` (0.30, 5.30, 10.30); at 21 s of the clip in the next line, from the rim | the jerk and what dies after it | `town-lift` |
-| `town1-the-square-over-both-gutters-to-the-rim-then-the-lift` | he goes from the lift over the inner ring (near 8 s) and the outer one (near 13 s) to the rim, two falls nearest | `town-water` |
-| `town1-embers-pitch-drips-bucket-takes` (embers 0.30, 1.10, 1.90; pitch 3.50, 5.90, 8.30; drips 11.50, 16.20, 20.90; bucket 26.40, 28.40, 30.40); `town1-rain-arm-pitch-then-the-creel`; vats in `town1-caravan-arm-*`, pot in `town1-lantern-arm-*` | what simmers, glows and drips | `town-work` |
-| `town1-cloth-ropes-scale-chaff-nets-takes` (cloth 0.30, 2.50, 4.70, the strong gust 7.70; rope 10.10, 12.20, 14.30; scale 17.20, 18.30; chaff 20.20, 23.60, 27.00; nets 31.20, 32.90, 34.60); `town1-door-and-shutters-takes` (door 0.30, 2.10, 3.90; shutter 6.50, 7.80, the strong gust 9.90, the sparing one 12.40); `town1-caravan-arm-vats-cloth-in-a-gust-rope`, `town1-harvest-arm-scale-and-chaff`, `town1-lantern-arm-door-shutters-pot-over-embers` | what the wind moves | `town-wind` |
-| `town1-gulls-and-wings-takes` (calls 0.30, 5.70, 7.90; wings 10.30, 13.70, 17.10, 20.50); `town1-shore-arm-gulls-wings-nets-bucket` | gulls | `town-gulls` |
-| `town1-iron-squeak-takes` (0.30, 1.30), `town1-iron-squeak-twice-as-loud-as-it-would-be` | a squeaking swing, or not? | `town-squeak` |
-| `crabs2-out-of-the-sand-twice-as-in-the-game` (1.00 and 5.00; out at 1.90 and 5.90), `crabs2-warning-out-of-the-sand-takes` (0.30, 2.20, 4.10, 6.00) | second time, FIRST: is the bucket gone, and is it wet sand that gives way, ever coarser, and not wind or surf? | `fordcrabs` |
-| `crabs2-both-claws-three-times-as-in-the-game` (1.82, 4.22, 6.42), `crabs2-claws-meet-takes` (0.30 to 4.80, .9 s apart) | second time: one hard closure and then silence? | `fordcrabs` |
-| `crabs2-digs-closes-then-feet-in-water-takes` (dig 0.30; closes 3.00, 4.60; feet 6.90 to 13.30, .8 s apart) | only what is left of them, nothing new | `fordcrabs` |
-| `crabs2-a-fight-in-the-ford-then-on-pebbles` | all together; from 21.6 on dry pebbles | `fordcrabs` |
-| `hermit1-the-face-splits` (crack 2.60, halves 4.17 and 4.57), `hermit1-head-set-down-then-on-its-side-then-half-a-face-takes` (set down 0.30, 1.90, 3.50; on its side 5.80, 7.70; half a face 10.30, 13.80) | FIRST: one crack and then nothing? Is the stone that falls into the water stone before it is water? | `hermit` |
-| `hermit1-he-walks-over-slabs-then-through-wet-sand`, `hermit1-head-loose-drag-on-slab-on-wet-sand-settles-takes` (comes loose 0.30, 2.50; slab 5.40 to 12.90; wet sand 15.10 to 19.60; settles 21.80, 23.30; short and hard 25.50, 26.90, 28.30) | does the drag run on without coming round, and is it another stone than the Quarry King's? | `hermit` |
-| `hermit1-claw-jams-in-a-slab-then-in-sand-then-slab`, `hermit1-claw-on-slab-on-sand-only-set-down-splash-takes` (slab 0.30 to 3.90, sand 5.80, 7.20, 8.60, set down 10.70, 11.50, 12.30, splash 13.80, 15.40, 17.00), `hermit1-tug-joints-air-claws-meet-takes` (tugs 0.30 to 3.90, joints 5.80 to 10.60, air 12.90 to 15.60, claws 17.20, 18.00) | claw, joints | `hermit` |
-| `hermit1-feet-on-stone-feet-in-water-takes` (stone 0.30 to 6.60, .7 s apart; water 8.00 to 15.00, 1 s apart), `hermit1-blade-on-stone-on-shell-in-the-back-takes` (stone 0.30 to 3.00; shell 4.60 to 8.20; back 9.80 to 14.30, .9 s apart), `hermit1-legs-fail-then-the-fall-takes` (0.30, 1.73) | feet, blades, his end | `hermit` |
-| `hermit1-tide-and-three-waves`, `hermit1-sea-drawn-up-wave-tide-in-tide-out-takes` (drawn up 0.30, 2.50; wave 5.40, 9.00; tide in 13.30, 21.30; out 30.00, 34.20), `hermit1-water-off-the-claw-out-of-the-head-takes` (claw 0.30 to 6.00; head 8.60, 12.10, 15.60) | sea and water | `hermit` |
-| (the five `hermit1-*` clips that are scenes were made again on 2027-01-02 under the same names, same times: with the echo the place really has, and none behind single hard blows) | | |
-| `hermit1-the-whole-fight-in-three-phases` | all together: tide out to 24, tide and wave to 41, one crack at 41.2, then without the house; he dies at 62.9 | `hermit` |
+| `hermit2-he-walks-through-wet-sand`, `hermit2-he-walks-over-slabs` | FIRST: is any glug left in the wet, and is there rock to be heard on the slabs? | `hermit` |
+| `hermit2-drag-on-slab-on-wet-sand-comes-loose-takes` (slab 0.30 to 7.80, 1.5 s apart; wet 10.00, 11.50, 13.00, 14.50; comes loose 16.70, 18.90), `hermit2-feet-in-water-then-water-off-the-claw-takes` (feet 0.30 to 5.30, 1 s apart, the last three are new; claw 7.00, 8.90, 10.80, 12.70, the middle two are new) | the redone takes | `hermit` |
+| `hermit2-the-whole-fight-in-three-phases` | all together, same times as before | `hermit` |
+| `town2-the-square-over-both-gutters-to-the-rim-then-the-lift` (inner gutter near 8 s) | the inner gutter | `town-water` |
+| `town2-caravan-arm-vats-cloth-in-a-gust-rope`, `town2-lantern-arm-door-shutters-pot-over-embers` (pot from 27 s), `town2-pitch-takes` (0.30, 2.70 the one cut short, 5.10), `town2-rain-arm-pitch-then-the-creel` | vats without the clink, pot and vats quieter, pitch | `town-work` |
+| `town2-scale-chaff-takes` (scale 0.30; chaff 2.20, 5.60), `town2-door-and-shutters-takes`, `town2-harvest-arm-scale-and-chaff` | only what is left, nothing new | `town-wind` |
+| `town2-gulls-and-wings-takes` (calls 0.30, 5.70; wings 8.10, 11.50), `town2-shore-arm-gulls-wings-nets-bucket` | only what is left, nothing new | `town-gulls` |
 
-In the `*-takes` clips every take is equally loud; how loud it is in the town the others say. Those of the town have his boots on stone in them to measure by and are 8 dB louder than the page. Released since: `foreman-chain`, `quarryking`, `rope-drag-third`.
+In the `*-takes` clips every take is equally loud; how loud it is in the town the others say. Those of the town have his boots on stone in them to measure by and are 8 dB louder than the page. Released since: `fordcrabs`, `ape-arms`, `town-lift`, `foreman-chain`, `quarryking`, `rope-drag-third`.
 
 Second hand-over of sources: the 19 folders `town-*`, 9 `crab-*`, 2 `shell-*`, 12 `hermit-*` have been heard (sixth round). Not heard yet: at the end of `foreman-chain-again` files 04 to 06 and at the end of `rope-hook-again` files 04 and 05. Asked of her first: is `foreman-chain-again` 04 a chain to the ear.
 
 New and uncut (third hand-over, 2 January 2027): 48 folders, 196 clips, 64 minutes: 5 `smithy-*`, 5 `crane-*`, 4 `gold-*` (East road), 9 `north-*` (North road), 9 `thief-*`, 13 `diver-*`, `hermit-drag-again`, `foreman-chain-third`, `ape-grunt`. Seconds in the notes of a LIST.md count from the start of the whole recording, not of the file (the column "of the recording" says where the file begins). Asked of her first:
+
+Fourth hand-over, nobody has heard them: nine folders `slow-*`, 38 clips, for the Slow Water. Asked of her first: does any of `slow-reeds-wind` hiss like rain, and does any insect of `slow-insects` hold a note she minds? If all do, `green-insects` 03, which she passed, could be taken thinner.
 
 - `ape-grunt`: no free recording of a grown primate was found, for the third time. 01 and 02 are a cow and a porcupine, 03 to 06 are men. Is any of them good enough, or do the apes stay at two hoots?
 - `foreman-chain-third`: no free recording of a chain under load was found in the fourth search. 01 is the nearest. `foreman-chain-again` 04 to 06 still wait for her too. If none will do: may 03 (a weight over gritty concrete) lie under the links she chose in `foreman-chain-again` 02?
