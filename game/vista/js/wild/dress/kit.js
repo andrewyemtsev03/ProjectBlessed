@@ -105,5 +105,9 @@ Object.assign(KIT,{...Object.fromEntries(['king_scar','king_scar_bend','king_sca
 /* THE FORD (group 13; dress/fords.js). 0 is the sand under .25 to .4 m of water that runs toward its +z; on ford_slabs he walks .47 over it (`steps` of the stretch). The sand that crabs have thrown out throws no shadow */
 Object.assign(KIT,{ford_slabs:set('ford_slabs'),ford_slabs_broken:set('ford_slabs_broken',{solid:[[2.55,.85,.55],[-.55,1.05,.55]]}),ford_rail:set('ford_rail',{solid:[[-3.8,0,.14],[-1.95,0,.14],[-.05,0,.14],[2,.2,.16],[3.7,0,.14]]}),ford_wrack:set('ford_wrack',{solid:[1.9,.85]}),ford_bitten:set('ford_bitten',{solid:[[-1.5,-.05,.14],[.15,.1,.12],[1.75,-.1,.12]]}),
  crab_holes:set('crab_holes',flat),crab_hoard:set('crab_hoard',{solid:[[1,.45,.42],[-1.55,.15,.3]]}),crab_cast:set('crab_cast')});
+/* THE COVE (dress/cove.js): the raft on its rollers, +x the way it is to go; the broken hull, torn open at +x, its ribs bare on the side of -z */
+Object.assign(KIT,{raft:set('raft',{solid:[4.5,3]}),raft_hull:set('raft_hull',{solid:[4,1.65]})});
+/* THE SAME PLANTS GONE DRY: the meadow's grasses golden, for the Long Gold and the edge of the marsh, and the reeds the colour of straw */
+for(const [n,tint] of [['meadow_grass',[2.35,1.72,.66]],['meadow_grass_b',[2.1,1.62,.70]],['meadow_grass_c',[2.2,1.66,.74]],['meadow_grass_d',[2.25,1.60,.62]],['reed',[1.55,1.22,.72]],['reed_b',[1.62,1.30,.80]]])KIT[n.replace('meadow_','dry_').replace('reed','dry_reed')]={...KIT[n],tint,grey:.12,maybe:undefined};
 /* from how far off each shorter list is taken, in lengths of the thing itself; beyond the last it is not drawn */
 export const FAR=[9,26,70,230];
