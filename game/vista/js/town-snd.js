@@ -7,14 +7,14 @@
 import {ShorePlaceSound,ss} from './shore-place-snd.js';import {held} from './unheard.js';import {ARMS,on,RUNNELS} from '../gpu/town-bridge.js';import {EVERY,BREATH} from '../gpu/town-stir.js';import {polar} from '../gpu/town-shapes.js';
 const DIR=new URL('../snd/place/town/',import.meta.url),R=Math.random,rnd=(a,b)=>a+(b-a)*R(),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),db=x=>10**(x/20),hyp=Math.hypot;
 export const SETS={'town-lift':/^chains$/,'town-water':/^(gutter|fall)_/,'town-work':/^(vat|pot|ember|ember_low|pitch|drip|bucket)$/,'town-wind':/^(cloth|cloth_big|creak|scale|chaff|net|door|shutter|shutter_big)$/,'town-gulls':/^(gull|gull_odd|wings)$/,
- 'smithy':/^(bellows_in|bellows_out|coals|beam|quench|links)$/,'crane-house':/^(crane_falls|wheel|strain|shaft_drip|planks(_[ab])?)$/};
+ 'smithy':/^(bellows_in|bellows_out|coals|beam|quench|links)$/,'crane-house':/^(crane_falls|wheel|strain|planks(_[ab])?)$/};
 const open=g=>!Object.entries(SETS).some(([n,r])=>r.test(g)&&held(n));
 // LUFS as it leaves the page (the old town's rain lies at -40); ref: metres at which it begins to fall off, far: where nothing is left, gap: seconds between two
 const ONCE={chains:{lufs:-26,ref:9,far:95,gap:5},cloth:{lufs:-33,ref:5,far:45,gap:.7},cloth_big:{lufs:-30,ref:6,far:55,gap:6},creak:{lufs:-39,ref:3.5,far:30,gap:1.5},scale:{lufs:-39,ref:3.5,far:28,gap:2},chaff:{lufs:-41,ref:4,far:28,gap:2},net:{lufs:-43,ref:3.5,far:24,gap:4},
  door:{lufs:-36,ref:3.5,far:32,gap:2.4},shutter:{lufs:-34,ref:4,far:42,gap:1.3},shutter_big:{lufs:-31,ref:5,far:55,gap:9},ember:{lufs:-40,ref:2.5,far:18,gap:.12},pitch:{lufs:-39,ref:2.5,far:20,gap:1},drip:{lufs:-41,ref:3,far:22,gap:1},bucket:{lufs:-39,ref:3,far:24,gap:20},
  gull:{lufs:-39,ref:16,far:120,gap:12},gull_odd:{lufs:-41,ref:16,far:110,gap:60},wings:{lufs:-32,ref:4,far:45,gap:.25},
  bellows_in:{lufs:-42,ref:3,far:24,gap:9},bellows_out:{lufs:-41,ref:3,far:24,gap:9},coals:{lufs:-44,ref:2.5,far:18,gap:4},beam:{lufs:-41,ref:3.5,far:26,gap:6},quench:{lufs:-45,ref:2.5,far:18,gap:30},links:{lufs:-40,ref:3.5,far:28,gap:3},
- wheel:{lufs:-38,ref:4,far:34,gap:9},strain:{lufs:-42,ref:3,far:22,gap:6},shaft_drip:{lufs:-46,ref:2.5,far:15,gap:2}};
+ wheel:{lufs:-38,ref:4,far:34,gap:9},strain:{lufs:-43,ref:3,far:22,gap:9}};
 /* places: [arm, metres out, metres to the right of whoever looks outward, metres above the paving] */
 const ARM=Object.fromEntries(ARMS.map(a=>[a.id,a])),spot=([id,t,s,y=1])=>{const p=on(ARM[id],t,s);return[p[0],p[2],y]},bearing=(b,r,y)=>[...polar(r,b),y];
 /* in a hall on the square: its bearing, metres from the middle, metres to the right of whoever looks outward */const inside=(b,r,s,y)=>{const [dx,dz]=polar(1,b);return[dx*r-dz*s,dz*r+dx*s,y]};
@@ -30,7 +30,7 @@ const STIRS=[...[56.4,59.4,62.5].map(t=>({n:'cloth',at:spot(['south',t,8.4,3.2])
  ...[['shore',57.4,7.9,3.4],['shore',61.6,-7.9,3.4],['shore',59.3,4.45,1]].map(p=>({n:'net',at:spot(p),every:[11,28],calm:.05,rate:[.8,.95]})),
  {n:'ember',at:spot(['north',61,-4.35,.1]),every:[.5,5],calm:.75},{n:'pitch',at:spot(['west',51.75,-4.25,.5]),every:[2.6,8.5],calm:1,rate:[.82,.98]},{n:'drip',at:spot(['west',61.4,-7.35,.2]),every:[5,13],calm:1},{n:'bucket',at:spot(['shore',60,1.4,1.2]),every:[34,85],calm:.4},
  {n:'links',at:inside(330,23,-3.4,2.4),every:[9,24],calm:.06,rate:[.82,.98]},{n:'quench',at:inside(330,22.6,-3.4,.7),every:[45,130],calm:1},
- {n:'strain',at:inside(114,24.4,-.6,1.6),every:[15,42],calm:.8,rate:[.82,.97]},{n:'shaft_drip',at:inside(114,24.3,-.8,-1),every:[6,24],calm:1},
+ {n:'strain',at:inside(114,24.4,-.6,1.6),every:[20,60],calm:.8,rate:[.82,.97]},
  {n:'gull',low:true,every:[13,42],calm:1}];
 /* THE TWO WORKPLACES: what of them moves has its clock in gpu/town-works.js. The bellows go up and down every BREATH seconds, and that is not heard each time: a wheeze every 5.6 s would be all one remembers of the square. One breath in four or so, never two in a row */
 const BAG=inside(330,25.2,-4.3,.9),FIRE=inside(330,25.2,-2.3,1),HAMMER=inside(330,25.2,-4.3,2.6),WHEEL=inside(114,24.9,1.6,2.6),turns=t=>.0552*Math.cos(t*.23)+.04575*Math.cos(t*.61+1)+.038*Math.cos(t*1.9);

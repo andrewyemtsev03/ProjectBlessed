@@ -19,20 +19,21 @@ def many(s, P, lo, hi, L, gap, much=8, line=0, top=0, least=16, o=.5, n=99):
 # ================ THE PALM THIEVES: small, dry, hard. The silence before the pinch is theirs, not ours
 TA, CS, SH, SR_, CR, AR, FL, CC, FW = 'thief-tapping', 'thief-claw-shuts', 'thief-shell-hit', 'thief-shell-rocks', 'thief-shell-cracks', 'thief-claw-air', 'thief-shell-falls', 'thief-claw-creaks', 'thief-feet-in-water'
 def tap():
-    """a few of its feet at a time, and no two groups alike: two, three or five of them, close or apart, one harder than the other. Never ten equal castanets"""
-    T = hits(TA, 2, 7.39, 10.90, .035, 300, .004, 20); C = [fade(part_(TA, 2, t-.006, t+.05, 260, 11000, 1, 10, 6), .002, .03) for t in T]+[fade(part_(TA, 3, 10.22, 10.30, 260, 11000, 1, 10, 6), .002, .03)]; r = np.random.default_rng(61); o = []
+    """a foot or two at a time, now and then three. Ninth round: continuous castanets. No doubled click any more: never two closer than a fourteenth of a second, the second always much softer, and duller"""
+    T = hits(TA, 2, 7.39, 10.90, .035, 300, .004, 20); C = [fade(part_(TA, 2, t-.006, t+.034, 260, 8000, 1, 12, 5, -5), .002, .026) for t in T]+[fade(part_(TA, 3, 10.22, 10.27, 260, 8000, 1, 12, 5, -5), .002, .03)]; r = np.random.default_rng(61); o = []
     for k in range(10):
         t = .004; L = []
-        for j in range((3, 2, 4, 3, 5, 2, 3, 4, 2, 3)[k]): L.append((speed(C[int(r.integers(len(C)))], r.uniform(.86, 1.08)), t, float(-9*r.random()**1.5))); t += r.uniform(.022, .075)
+        for j in range((1, 2, 1, 3, 1, 2, 1, 2, 1, 2)[k]): L.append((speed(C[int(r.integers(len(C)))], r.uniform(.72, .98)), t, float(-5*(j > 0)-8*r.random()))); t += r.uniform(.07, .17)
         o.append(add(*L))
     return o
 def knock_():    # THE WARNING OF THE RUN: one foot knocks, once: a hard contact with something low under it
-    A = lambda r: knock(CS, 3, .78, .86, .11, 220, 8000, r, 5); B = lambda r: knock(SH, 3, 11.36, 11.44, .14, 45, 420, r, 6); return [add((onset(A(r), .03, .065), 0, 0), (B(q), .001, -2)) for r, q in ((.9, .9), (.82, .84), (.97, .95))]
+    # ninth round: three equal bouncing balls. Now one hard contact of a shell with its own unevenness behind it (the claw of 03 shuts in two or three stages, .78 to .93), over the blow of 03; the game says it once for the three times the foot comes down
+    A = lambda a, L, r: fade(part_(CS, 3, a, a+L, 240, 8500, r, 6, 5), .001, L*.5); B = lambda L, r: knock(SH, 3, 11.40, 11.45, L, 55, 3200, r, 5); return [add((A(.768, .162, .86), 0, 0), (B(.14, .9), .002, -1)), add((B(.13, .82), 0, 0), (A(.842, .088, .78), .004, -1), (A(.768, .05, .7), .058, -9)), add((A(.768, .09, .94), 0, 0), (B(.15, .96), .0, -2), (A(.93, .05, .8), .083, -7))]
 def pwade(): return many(FW, ((1, 4.08, 8.08), (3, 11, 14.8)), 260, 9500, .16, .11, 8, 0, -3, n=8)
 def shut(): return [onset(knock(CS, i, a, b, L, 260, 10000, r, 5), .02, l) for i, a, b, L, r, l in ((1, 7.49, 7.60, .10, 1, .052), (2, 16.78, 16.90, .09, .95, .07), (1, 7.49, 7.60, .10, .88, .058), (2, 16.78, 16.90, .09, 1.06, .065), (4, 7.12, 7.20, .08, .95, .07), (3, .78, .86, .09, 1.05, .06))]
 def rock(): return [onset(part_(SR_, i, a, b, 90, 7000, r, 8, 6, -3), .12) for i, a, b, r in ((2, 38.75, 39.06, 1), (2, 38.75, 39.06, .88), (3, 3.55, 3.90, 1), (3, 3.55, 3.90, .9))]
 def phit(): return [add((knock(SH, 3, 11.36, 11.44, .15, 60, 6500, r, 6), 0, 0), (knock(SH, 1, 5.42, 5.50, .10, 400, 8500, q, 5), .001, -8)) for r, q in ((1, 1), (.93, .95), (1.06, .9), (.97, 1.05))]+[knock(SH, 2, 11.70, 11.80, .16, 60, 6500, r, 6) for r in (1, .93)]
-def crack(): return [fade(part_(CR, 3, .44, 1.42, 110, 9000, 1, 4, 0, -2), .002, .35), fade(part_(CR, 4, 8.39, 8.86, 110, 9000, .88, 4, 0, -2), .002, .2), add((fade(part_(CR, 1, 3.02, 3.28, 110, 9000, .9, 4), .002, .12), 0, 0), (fade(part_(CR, 3, .80, 1.42, 200, 8000, .92, 4, 0, -4), .05, .25), .12, -9))]
+def crack(): return [fade(part_(CR, 4, 8.39, 8.86, 110, 9000, .88, 4, 0, -2), .002, .2)]      # ninth round: the two others were plainly pottery
 def pair(): return [shape(crest(part_(AR, i, a, b, 200, 8000, r, 6, 0, -2)), [(0, -14), (.105, 0), (.16, -3), (.32, -18)]) for i, a, b, r in ((1, .85, 1.25, 1), (1, 3.90, 4.35, 1), (1, 5.85, 6.30, 1), (1, 11.13, 11.45, 1), (3, 1.93, 2.20, 1), (3, 8.15, 8.45, 1))]
 def pfall(): return [onset(part_(FL, i, a, b, 45, 7000, r, 5, 0, -3), .14, .26) for i, a, b, r in ((1, .10, .62, .92), (1, .10, .62, .82), (3, 2.70, 3.30, .9))]      # one landing and no second. (01 3.10-3.65 only begins to land where her seconds end)
 def creak(): return [fade(part_(CC, 2, 0, .412, 180, 7500, r, 0, 7, -3), .02, .06) for r in (1, .84, .92, 1.08)]
@@ -51,21 +52,22 @@ def rim(): return [fade(part_(RG, i, a, b, 70, 7000, r, 4, 6, -3), .03, .08) for
 def block():     # single dull knocks, and no second one behind any of them
     L = [x for x in many(SB, ((3, .70, 3.90), (3, 4.65, 6.85)), 55, 5500, .20, .30, 6, 6, -3, 12, .7)]; return L[:6]+[fade(speed(L[0], .9), .001, .1), fade(speed(L[3], .93), .001, .1)]
 def breaks_():
-    C = lambda r: fade(part_(BK, 1, 3.02, 3.28, 60, 8500, r, 3, 6, -2), .002, .12); F = lambda a, r: fade(part_(BK, 2, a, 1.70, 90, 8000, r, 3, 6, -3), .02, .4); S = lambda r: fade(part_(BK, 4, .14, .32, 90, 8000, r, 3), .002, .08); return [add((C(.85), 0, 0), (F(.75, .9), .09, -3)), add((C(.78), 0, 0), (F(.85, .84), .11, -4), (S(.8), .02, -8)), add((S(.72), 0, -2), (C(.9), .03, 0), (F(.80, .95), .13, -5))]
+    # ninth round: three equal crashes of pottery. The leading fracture of 01, and then single fragments of 02, each by itself, other ones each time and never at the same distance
+    C = lambda r: onset(part_(BK, 1, 3.10, 3.28, 50, 7000, r, 4, 5, -4), .07, rel=10); F = lambda t, r, L=.13: fade(part_(BK, 2, t-.012, t-.012+L, 90, 6500, r, 6, 5, -4), .003, L*.6); E = {1: .90, 2: 1.05, 3: 1.20, 4: 1.37, 5: 1.53, 6: .78}
+    return [add((C(r), 0, 0), *((F(E[n], q), t, g) for n, t, g, q in P)) for r, P in ((.82, ((1, .17, -6, .86), (4, .36, -10, .9), (3, .62, -14, .96))), (.74, ((5, .11, -7, .8), (2, .31, -8, .78), (6, .43, -13, .9), (1, .79, -16, 1))), (.9, ((3, .24, -5, .82), (5, .55, -12, .94))))]
 def piece(i, a, b, n, o, L=9): return [onset(part_(PF, i, a, b, 80, 8000, r, 4, 6, -3), o, L) for r in n]
 def bair():
+    # ninth round: five sweeps of a machine. All gone: two thrusts out of the night hunter's air (these two are theirs alone), the loudest moment .105 s in
     o = []
-    for a, b, r, hi in ((.15, .28, 1, 5000), (1.42, 1.58, 1, 5000), (2.68, 2.86, 1, 1100), (1.42, 1.58, .86, 5000), (.15, .28, .88, 5000)): x = even(flat(shelf(part_(BA, 2, a, b, 140, hi, r, 4), 2200, -6), 3, 260), .03, .6); n = len(x)/SR; x = np.pad(fade(x, .01, .01), (max(0, int((.105-n*.55)*SR)), 0)); m = .105 if n*.55 < .105 else n*.55; o.append(fade(shape(x, [(0, -26), (m*.6, -9), (m, 0), (m+n*.45, -24)]), .01, .02))
-    return o      # the short air only: the thin edge of a whip is let down
+    for p, r in ((4.00, 1), (7.37, 1), (4.00, .84), (7.37, .88)): x = part_('hunter-shaft-leaves', 3, p-.06*r, p+.095*r, 160, 7000, r, 8, 6, -4); n = len(x)/SR; o.append(fade(np.pad(fade(x, .03, .06), (int(.045*SR), 0)), .01, .04))
+    return o
 def ram(): return [onset(part_(IM, i, a, b, 45, 5000, r, 4, 0, -4), .15) for i, a, b, r in ((1, .30, .65, .95), (1, 2.95, 3.36, .95), (2, 11.90, 12.30, .95))]
-def dwade(): return many(WA, ((2, 51, 54.9), (1, 3.61, 6.45), (5, 6.30, 7.15)), 110, 8500, .52, .34, 6, 0, -3, 15, .5, n=9)
-def film():      # no clean wet bare foot has been found: this is only the water on one, over the step they have
-    return [fade(part_(WF, i, a, b, 450, 8000, 1, 8, 6, -3), .006, .05) for i, a, b in [(6, t-.006, t+.085) for t in hits(WF, 6, 8.21, 12.0, .30, 500, .008, 18)[:7]]]
+def dwade(): return [fade(shape(tame(part_(WA, i, a, a+L*r, 130, 7000, r, 6, 0, -4), 8, .2), [(0, -5), (.07, 0), (L*.5, -2), (L, -13)]), .03, L*.45) for i, a, L, r in ((2, 52.72, .50, 1), (1, 3.66, .46, .95), (2, 53.70, .52, .92), (1, 5.00, .48, 1), (2, 51.30, .44, .96), (1, 5.50, .50, .9), (2, 54.20, .46, 1.04), (1, 4.10, .42, 1.02))]      # ninth round: it glugged like a bucket. Short turbulent pushes, and no single bubble stands out of them
 def dfall(): return [onset(part_(BF, 2, .10, .55, 45, 6500, .95, 4, 0, -3), .2), onset(part_(BF, 1, .30, .95, 45, 6500, .95, 4, 0, -3), .25, rel=12), onset(part_(BF, 2, .10, .55, 45, 6500, .84, 4, 0, -3), .22)]
 def dsplash(): return [fade(part_(BF, 3, .15, 2.45, 55, 8500, r, 3, 0, -3), .006, .9) for r in (1, .9)]
 LIST = {'pt-tap': (tap, -24), 'pt-knock': (knock_, -13), 'pt-wade': (pwade, -23), 'pt-shut': (shut, -14), 'pt-rock': (rock, -19), 'pt-hit': (phit, -15), 'pt-crack': (crack, -14), 'pt-air': (pair, -19), 'pt-fall': (pfall, -14), 'pt-joint': (creak, -18),
  'sd-up': (up, -12), 'sd-runs': (runs, -19), 'sd-rise': (rise_, -14), 'sd-breath': (breath, -18), 'sd-rim': (rim, -15), 'sd-block': (block, -12), 'sd-break': (breaks_, -10), 'sd-stone': (lambda: piece(1, 3.72, 4.27, (1, .9), .2), -19), 'sd-sand': (lambda: piece(2, 2.70, 3.30, (1, .9), .12, .24), -20), 'sd-drops': (lambda: piece(3, .10, 1.45, (1, .92), .6), -19),
- 'sd-air': (bair, -17), 'sd-ram': (ram, -11), 'sd-wade': (dwade, -19), 'sd-film': (film, -26), 'sd-fall': (dfall, -13), 'sd-splash': (dsplash, -13)}
+ 'sd-air': (bair, -17), 'sd-ram': (ram, -11), 'sd-wade': (dwade, -19), 'sd-fall': (dfall, -13), 'sd-splash': (dsplash, -13)}
 def one_(n): f, loud = LIST[n]; L = f(); T = [wav(x, f'fight/shore/{n}{i}', loud) for i, x in enumerate(L)]; return n, len(L), f'{min(T):.2f}-{max(T):.2f} s', {k: sorted(v) for k, v in USED.items()}
 if __name__ == '__main__':
     import concurrent.futures as cf, re; ask = sys.argv[2:] or [*LIST]; USED.clear()
