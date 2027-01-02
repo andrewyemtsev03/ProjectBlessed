@@ -37,17 +37,22 @@ export const FOES={
  quarryking:{name:'The Quarry King',title:'The Quarry King',file:'./roam.js',gpu:'./place-sundial-king.js',marks:[.65,.3]},
  // the great fight of the Watch: he stands on a stone sledge that eight Haulers draw (roam-foreman.js), on a floor of stone chips before a cut rock
  foreman:{name:'The Foreman',title:'The Foreman',file:'./roam.js',gpu:'./place-sundial-foreman.js',marks:[.45]},
+ // he who stands alone at the longest of all steps (roam-mason.js), and makes guardians with every blow that misses
+ mason:{name:'The Mason',title:'The Mason',file:'./roam.js',gpu:'./place-sundial-mason.js',marks:[.40]},
  // the great fight of the Drowned Steps: a hermit crab in the missing head of a guardian (roam-hermit.js), on a landing of slabs and sand where the tide comes and goes
  hermit:{name:'The Hermit',title:'The Hermit',file:'./roam.js',gpu:'./place-sundial-hermit.js',marks:[.60,.25]},
  // no enemy: a place to walk about in (place-shore.js), on the WebGPU page alone. ?place=shore leads there as well (gpu-fight.html)
  shore:{name:'The Lost Shore',title:'The Lost Shore',file:'./fight-shore.js',gpu:'./place-shore.js',marks:[],aside:true},
+ // the same for the landing where the Hermit will sleep and the Black Breath begins (place-steps.js): ?place=steps
+ steps:{name:'The Drowned Steps',title:'The Drowned Steps',file:'./fight-shore.js',gpu:'./place-steps.js',marks:[],aside:true},
  // the same for the square of the hero's home town (place-town.js): ?place=town
  town:{name:'The Town',title:'The Town',file:'./fight-shore.js',gpu:'./place-town.js',marks:[],aside:true},
  // she is fought in the Sunken Crypt Choir. gpu-fight.html puts place-choir.js in the place of fight-choir.js (its import map); the old renderer cannot draw the crypt, so she is not offered there (below)
  lady:{name:'Our Lady of the Fallen Window',title:'Our Lady of the Fallen Window',file:'./fight-lady.js',place:'./fight-choir.js',marks:[1/3,2/3]}};
-/* only the WebGPU page can draw her */if(typeof location!=='undefined'&&!/gpu/.test(location.pathname)){delete FOES.serpent;delete FOES.dead;delete FOES.scorpion;delete FOES.hogs;delete FOES.barnhogs;delete FOES.haulers;delete FOES.ropemen;delete FOES.apes;delete FOES.fordcrabs;delete FOES.palmthieves;delete FOES.shelldivers;delete FOES.watch;delete FOES.quarryking;delete FOES.foreman;delete FOES.hermit;delete FOES.shore;delete FOES.town}
+/* only the WebGPU page can draw her */if(typeof location!=='undefined'&&!/gpu/.test(location.pathname)){delete FOES.serpent;delete FOES.dead;delete FOES.scorpion;delete FOES.hogs;delete FOES.barnhogs;delete FOES.haulers;delete FOES.ropemen;delete FOES.apes;delete FOES.fordcrabs;delete FOES.palmthieves;delete FOES.shelldivers;delete FOES.watch;delete FOES.quarryking;delete FOES.foreman;delete FOES.hermit;delete FOES.mason;delete FOES.shore;delete FOES.town}
 // a page without her crypt has only a bare floor to practise on: no link and no address leads to her there. The test tools ask for it by name (tools/vista/fight/lib.mjs)
 if(!import.meta.resolve('./fight-choir.js').endsWith('/place-choir.js')&&window.__fight!=='lady')delete FOES.lady;
+/* nor can the old page draw the Drowned Steps */if(typeof location!=='undefined'&&!/gpu/.test(location.pathname))delete FOES.steps;
 /* the shrine he left, kept on the WebGPU page beside his gallery; every other page has him there anyway */if(typeof location!=='undefined'&&/gpu-fight/.test(location.pathname))FOES.bellshrine={...FOES.bellwraith,name:'Bellwraith (shrine)',gpu:undefined};
 /* a place to roam instead of a fight: ?roam=<name> (roam-places.js) */if(here&&!here.foe)FOES.roam={name:here.name,title:here.name,file:'./roam.js',gpu:here.gpu,marks:[],aside:true};
 const q=here&&!here.foe?'roam':new URLSearchParams(location.search).get('enemy');

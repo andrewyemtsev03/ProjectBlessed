@@ -3,8 +3,9 @@
 // main.js loads this file for the shore alone: prepare(g) before the first shader, then the world calls hour, start, step, before, grow, late and water.
 import {wears} from './hero-wet.js';import * as THREE from 'three';import {frame} from './frame.js';import {Tracks,FILES as TRACKS} from './shore-trail.js';import {Sun} from './shore-sun.js';import {Air,FILES as AIR} from './shore-dust.js';import {Sea,FILES as SEA} from './shore-sea.js';import {Plants,FILES as LEAF} from './shore-plants.js';import {Sky,FILES as SKY} from './shore-sky.js';import {wade} from '../js/shore-wade.js';import {Lamp,FILES as LAMP} from './shore-lamp.js';
 export const CLOCK='vista-clock-shore';
-export const FILES=['court-tap','court-soft','court-sight','shore-thru','court-haze','court-medium','shore-fill',...AIR,...SEA,...LEAF,...TRACKS,...SKY,...LAMP];
-export const prepare=async g=>{g.alias={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'shore-thru',air:'court-haze',medium:'court-medium','wax-none':'shore-fill'};frame.uGridC.value=1.2;await g.load(FILES)};
+/* the Drowned Steps (gpu/steps.js) are a day at the same sea and take what they need from here */export {AIR,TRACKS,LEAF};export const LIGHT=['court-tap','court-soft','court-sight','shore-thru','court-haze','court-medium','shore-fill'];
+export const FILES=[...LIGHT,...AIR,...SEA,...LEAF,...TRACKS,...SKY,...LAMP];
+export const prepares=async(g,files)=>{g.alias={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'shore-thru',air:'court-haze',medium:'court-medium','wax-none':'shore-fill'};frame.uGridC.value=1.2;await g.load(files)},prepare=g=>prepares(g,FILES);
 // a clear afternoon. Each visit begins there, the sun 51 degrees high; in fifty minutes of play it goes on to LAST and stays there, 46 degrees high. No lower: the shadow of a flyer is the warning that it dives, and with a low sun it falls outside the picture (87 of 100 lie inside at 45 degrees, 69 at 35: tools/vista/shore-foes/flyer/ANIMATION.md). N still turns the hour
 const START=14.6,LAST=15,CREEP=.008;
 // THE WAY OF THE SUN, degrees from the back (-z) to the right (+x), and above the ground. It rises over the headland, stands over the sea at noon and goes down behind the cove
@@ -33,7 +34,8 @@ export class Shore{
  static weather(w){return new Air(w,w.place)}
  constructor(world){this.w=world;const p=world.place;this.soil=true;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();world.trail=new Tracks(world.g,p,world.tier.trail,()=>world.subject?.p);
   /* where the clock was left does not count here: main.js reads it after this */try{localStorage.removeItem(CLOCK)}catch{}const c=world.clock;c.hours=START;c.haste=1;c.rate=CREEP;
-  {const S=world.solid;S.updateMatrixWorld=force=>{round=true;goes.call(S,force);round=false}}this.fog=p.fog;this.vx=this.vz=this.speed=0;this.sky=new Sky(world);world.pipe.k.air.set({BARE:1});this.sea=new Sea(world);this.plants=new Plants(world,p.plants);this.plants.points(world.probes);this.lamp=new Lamp(world)}
+  {const S=world.solid;S.updateMatrixWorld=force=>{round=true;goes.call(S,force);round=false}}this.fog=p.fog;this.vx=this.vz=this.speed=0;world.pipe.k.air.set({BARE:1});this.makes(world)}
+ makes(world){this.sky=new Sky(world);this.sea=new Sea(world);this.plants=new Plants(world,world.place.plants);this.plants.points(world.probes);this.lamp=new Lamp(world)}
  // what time it is, and all that follows from it, written once a frame into the numbers every shader reads
  hour(h){const o=this.now,F=frame,L=this.w.place.look,c=this.w.clock,f=this.fog;if(c.rate===CREEP&&c.to===null&&h>=LAST&&h<LAST+.1)c.rate=0;for(const [k,v] of LOOK)o[k]=Array.isArray(v)?v.map(q=>q(h)):v(h);
   const day=h>=SUN.from&&h<=SUN.to,W=day?SUN:MOON,t=!day&&h<12?h+24:h,up=t>=W.from&&t<=W.to,k=up?sm(0,.5,t-W.from)*sm(0,.5,W.to-t):0;this.sun.aim(to(this.d,W.az(t),W.el(t)));
