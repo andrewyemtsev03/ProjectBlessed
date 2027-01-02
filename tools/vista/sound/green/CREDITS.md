@@ -102,6 +102,8 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | apes | [Single Rock hit Dirt.wav](https://freesound.org/s/319222/) | worthahep88 | ape-stone 01 |
 | apes | [Single Rock hit dirt 2.wav](https://freesound.org/s/319229/) | worthahep88 | ape-stone 02 |
 | apes | [Punching Bag](https://freesound.org/s/334229/) | oscaraudiogeek | ape-palms 01 |
+| apes | [Couverture épaisse secouée.WAV](https://freesound.org/s/459679/) | Ranne_Madsen | ape-arm-again 03 |
+| apes | [Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav](https://freesound.org/s/495390/) | Nox_Sound | ape-arm-again 02 |
 | apes | [BODY FALL - V HVY - DIRT](https://freesound.org/s/504626/) | leonelmail | ape-lands 09 |
 | apes | [Cushion Impacts.wav](https://freesound.org/s/593948/) | mincedbeats | ape-stone 06 |
 | apes | [bush branches 005](https://freesound.org/s/733731/) | Simonus18 | ape-leaves 01 |
@@ -112,7 +114,7 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | apes | [Dog Jumps Off Tree On Grass](https://freesound.org/s/827435/) | qubodup | ape-air 04 |
 | apes | [Dry leaves rustle and break](https://freesound.org/s/862894/) | lreeve | ape-leaves 04 |
 | apes | [land_grass.wav](https://freesound.org/s/880997/) | Mihacappy | ape-lands 07 |
-| apes | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS) | USC School of Cinematic Arts / Sunset Editorial | ape-cough 01, ape-cough 02, ape-cough 03, ape-cough 04, ape-cough 06, ape-hoot 01, ape-hoot 02, ape-hoot 03, ape-hoot 05 |
+| apes | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS) | USC School of Cinematic Arts / Sunset Editorial | ape-cough 01, ape-cough 02, ape-cough 03, ape-cough 04, ape-cough 06, ape-hoot 02, ape-hoot 05 |
 | quarry king | [Rope under tension](https://bigsoundbank.com/rope-s0554.html) | Joseph Sardin | king-rope-breaks 03 |
 | quarry king | [Large rope](https://bigsoundbank.com/big-rope-s3426.html) | Joseph Sardin | king-rope-air 05 |
 | quarry king | [Cow - Breath Multiple 3 - 96kHz.wav](https://freesound.org/s/233143/) | JarredGibb | king-breath 04 |
@@ -134,6 +136,7 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | quarry king | [boxing punching bag practice 2.wav](https://freesound.org/s/655328/) | 21100495 | king-fists-and-chest 05 |
 | quarry king | [Low Whoosh Bamboo 4](https://freesound.org/s/706679/) | Sadiquecat | king-rope-air 01 |
 | quarry king | [Body - Fall, heavy dangerous](https://freesound.org/s/734629/) | Vrymaa | king-fall 02 |
+| quarry king | [Heavy Stone Scraping, Being Dragged](https://freesound.org/s/738784/) | CheatinSloth | king-block-drag-again 01 |
 | quarry king | [Stomp](https://freesound.org/s/784295/) | dilly_deelin | king-steps 04 |
 | quarry king | [Running barefoot](https://freesound.org/s/788636/) | fuckdazeshit | king-steps 05 |
 | quarry king | [ANMLWild_Elephant running by in dirt_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS) | USC School of Cinematic Arts / Sunset Editorial | king-steps 01 |
@@ -154,27 +157,26 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | foreman | [leafdigging.wav](https://freesound.org/s/106129/) | j1987 | foreman-air-and-leaves 02 |
 | foreman | [leafpilehit.wav](https://freesound.org/s/106130/) | j1987 | foreman-air-and-leaves 03 |
 | foreman | [ROPE_GOES_TIGHT.WAV](https://freesound.org/s/137711/) | dansotak | foreman-ropes 03 |
-| foreman | [Steel chain soft drop](https://freesound.org/s/167913/) | ani_music | foreman-chain-breaks 03 |
 | foreman | [FallingDown.wav](https://freesound.org/s/172413/) | cinevid | hauler-fall 05 |
 | foreman | [Gravel Impacts and Falls.wav](https://freesound.org/s/179341/) | lolamadeus | foreman-foot 04 |
-| foreman | [Quick Chain Drops](https://freesound.org/s/191511/) | Hitrison | foreman-chain-breaks 01 |
-| foreman | [Chain Drag Floor.flac](https://freesound.org/s/191513/) | Hitrison | foreman-chain 01, foreman-chain 02 |
 | foreman | [Bodyfall_tile floor.wav](https://freesound.org/s/235701/) | speedygonzo | hauler-fall 01 |
 | foreman | [Stone dropping to ground_northern87](https://freesound.org/s/369981/) | northern87 | foreman-knock 03 |
 | foreman | [RockFall1b.wav](https://freesound.org/s/381645/) | AlanCat | foreman-sledge-strikes 08 |
 | foreman | [Swing Stick.WAV](https://freesound.org/s/403000/) | crawfordjohnb@bellsouth.net | foreman-pole-again 01 |
 | foreman | [29 Tirar Hojas.wav](https://freesound.org/s/443633/) | checholio | foreman-air-and-leaves 04 |
 | foreman | [concrete cinder block drop on gravel.wav](https://freesound.org/s/452579/) | kyles | foreman-foot 02 |
-| foreman | [heavy-metal-chain-dragging-handling.wav](https://freesound.org/s/455078/) | audioninja001 | foreman-chain 04 |
+| foreman | [metal shop hoist chains thick rattle pull on track1.flac](https://freesound.org/s/453383/) | kyles | foreman-chain-again 03 |
 | foreman | [Wood-break-stress.wav](https://freesound.org/s/467014/) | audioninja001 | foreman-sledge-strikes 05 |
 | foreman | [slow deep breath and sharp intake of breath (breathing).wav](https://freesound.org/s/511256/) | Tac_333 | foreman-men-breathe 04 |
 | foreman | [thump_thud_slam_fist_heavy.wav](https://freesound.org/s/529396/) | bouncyballblue | foreman-knock 01 |
 | foreman | [Rope under tension.WAV](https://freesound.org/s/547862/) | gear_clinkz | foreman-ropes 02 |
 | foreman | [Gravel Stone Dirt Debris Falling Small 1 13](https://freesound.org/s/569746/) | Sheyvan | foreman-foot 05 |
+| foreman | [Dragging dropping chains prisoner foley 07.mp3](https://freesound.org/s/573674/) | TRP | foreman-chain-again 01 |
 | foreman | [big log on dirt throwing.wav](https://freesound.org/s/584891/) | KrystianPawlowski | foreman-sledge-strikes 03 |
 | foreman | [Cushion Impacts.wav](https://freesound.org/s/593948/) | mincedbeats | foreman-knock 04 |
 | foreman | [Rope - leash - medium - stretched - tighten - whoosh.wav](https://freesound.org/s/624485/) | ValentinPetiteau | foreman-ropes 01 |
 | foreman | [chains dragging and dropping.m4a](https://freesound.org/s/663921/) | smjosephrn | foreman-chain-breaks 04 |
+| foreman | [S09-07 Hitting chain with metal object; dragging chain; hitting deadened chain.wav](https://freesound.org/s/675455/) | craigsmith | foreman-chain-again 02 |
 | foreman | [Heavy steps on gravel.wav](https://freesound.org/s/679108/) | IlMotografo | foreman-foot 06 |
 | foreman | [Metal Drop](https://freesound.org/s/679994/) | imnotdubMass | foreman-chain-breaks 02 |
 | foreman | [Hard Impact on Gravel](https://freesound.org/s/683787/) | Elements-Library | foreman-foot 01 |
