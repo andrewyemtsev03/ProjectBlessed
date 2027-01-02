@@ -184,7 +184,7 @@ Its models and shaders are made before the first picture (`early()`), its height
 
 The dungeons lie beneath the country, and the country has one height at each place. So he has a LEVEL: up, or down in one stretch. `js/wild/under.js` has the rules and the two lists (doors, stretches), `gpu/wild/under.js` what is drawn and lit. There is no loading screen, no cut of the camera and no fade: the level changes in one picture, as he crosses a line on the floor under a rock that hides him from the eye. The same happens on his way back up.
 
-**To see it:** `world.html?at=-1628.2,1320.6&under=1`. Walk round the near side of the grey rock and in under it. The one door so far is at the Last Step of the Drowned Steps; behind it lies the Black Breath's first stretch, the Swallow, in plain grey (`js/deep/swallow.js`), down to -18.6 m. The door says `open:false`: without `?under=1` no file of all this is loaded and nothing is different.
+**To see it:** `world.html?at=-1628.2,1320.6&under=1`. Walk round the near side of the grey rock and in under it. There are two doors: the Last Step of the Drowned Steps (the Black Breath) and the Dry Stair at the Carvers' Camp, `world.html?at=-489,1667.5&under=1` (the Carvers' Deep), which goes in under the real mossy rock. Behind them lies the whole net of 18 stretches, in plain grey: one can walk from either door to the hall of the Open Hand, where both dungeons meet. Both doors say `open:false`: without `?under=1` no file of all this is loaded and nothing is different.
 
 What happens, in this order:
 
@@ -198,15 +198,23 @@ A module in `js/deep/` with `make({land,door})`, one line for it in `STRETCHES`.
 
 - Everything hangs in `root`, in the numbers of the page (`land.here(x,z)` of the plan), in the game's own surfaces. Put pieces of your own in there, the grey ones go.
 - Floor and door have the same height for `back` metres before the line and `on` metres behind it, and level.
-- At most 20 lamps, and all lamps of a page together at most 32: the town, the torch and the belt have 23 of them. The stretch's own throw no shadow; the torch does. Everything else is as dark as `light(p)` says.
+- Lamps: as many as it likes. The nearest 27 burn, beside the torch, the belt and the fight's three; the country's own 18 are lent to it while he is down and have their places back when he comes up. The stretch's own throw no shadow; the torch does. Everything else is as dark as `light(p)` says.
 - The floor has to answer with a number a metre beyond the edge too.
 - What closes the view over him does not belong there: nothing is cut away and nothing is see-through, so a ceiling between him and the eye hides him. Build the far side and the floor, as the grey trial does.
 
-**Not there yet:** a second door out of the same stretch, or one stretch behind another; creatures, chests and packs below (those of the country stay up there and wait); the sea and its foam below (`water` stops him and sounds, but nobody draws it); sounds of its own; a stretch that reaches under another one.
+**The net** is `js/deep/net.js`, made by `node tools/vista/deep/net.mjs` out of `design/world/deep/stretches.json`. Do not write in it. A stretch without a module is made in grey straight from its line there (`js/deep/grey.js`), so a builder can replace one while all the others stay as they are.
+
+- **Where two meet.** Both end at the same node, at the same height, as wide as the narrower of the two. `open(node)` says whether the other stands there now: then the floor goes on for a metre past the node and neither end is closed. `beyond(node)` is the sheet's line of the other, so that a winding way can arrive in its direction (`pipe.js`: before, after). View and light go over from one into the other by themselves.
+- **Water.** `waters` is what one sees: level rounds that floor and walls cut. `water(x,z)` is what he wades in. With `body` of 2 or more it is black water without a bed. `swirl` turns it round a hole, as in the drain of the Swallow.
+- **A floor that moves** (the Counterweight) hangs in `moving`, and `step(dt,p)` sets its place; `ground` has to answer with its height of this moment. Nobody but he may stand on it.
+- **Creatures and chests** are the sheet's: packs by their name there (`NAMES` in `gpu/wild/under-life.js`), the rules those of the open country. The bodies are shared with the packs above. Who is after him stops before the level floor under the rock, on both grounds; comes he back within 6 seconds it is still after him, later it has gone home. What his fight cannot do down there is done by no second set of rules: a creature that works above works below, if the floor is wide enough for it.
+- **Sound.** The country's surf, wind, birds and town are silent down there. `js/wild/under-snd.js` has `VOICES`, empty, for the sound engineer; how a voice looks is said at its head.
+
+**Not there yet:** Shell divers (they want a trough .55 to .61 m deep four metres from dry floor), the Drowned Carver and the Plated One; the Rope men on the sinking floor; the two stairs up to the island, whose doors want the Lost Shore in this page first (one line each in `DOORS`, nodes of `cove_mouth` and `cave_mouth`); a stretch that reaches under another one.
 
 ### To open another door
 
-One entry in `DOORS`, and the rock. The rule: **at the moment he crosses, he is wholly covered by something that really stands there.** `V.under.covered` says how much of his outline was covered as he last crossed, 1 is all of it. What else is in the picture does change in that one picture, from beach to cave: the rock is what the eye holds on to, so it stands in both (`both`).
+One entry in `DOORS`, and the rock. The rule: **at the moment he crosses, he is wholly covered by something that really stands there.** `V.under.covered` says how much of his outline was covered as he last crossed, 1 is all of it. The rock stands in both pictures (`both`), and so should all that lies round him on the side he comes from: the same slabs, sand and walls, shown from below at the same spot (`below`; `before` in `js/deep/mouth.js` cuts them out of a place built by hand, `js/deep/dry-mouth.js` takes them from the dressing), under lamps that are as bright there as the day was. Never a fade. What may not be shown is anything that would lie over the way down.
 
 What the rock has to be, when the eye looks down at 50 degrees:
 
@@ -215,4 +223,4 @@ What the rock has to be, when the eye looks down at 50 degrees:
 - At the Last Step: 6.6 m long from south-west to north-east, its foot 1.3 m from the line's middle and 1.8 m thick, 4.3 m high, its lip 4.0 to 4.3 m up and .15 to .45 m to the eye's side of the line's middle. Under it a level floor 2.1 m wide, from 2.4 m before the line to 2.2 m behind it. Open to the north-east, closed at its south-west end.
 - He needs to be hidden about a metre before the line and a metre behind it.
 
-The mouth of the Last Step as it stands hides nothing: it is a sheer pipe with the sea in it, its crest at most half a metre over the sand. `js/deep/mouth.js` is a grey stand-in beside it that has the measures above. When the real rock is there, `rock` points at it, `open` becomes true, and the stand-in goes.
+The mouth of the Last Step as it stands hides nothing: it is a sheer pipe with the sea in it, its crest at most half a metre over the sand. `js/deep/mouth.js` is a grey stand-in beside it that has the measures above. When the real rock is there, `rock` points at its module, whose `below` is `await before(door,land,env.sets)`, `open` becomes true, and the stand-in goes.
