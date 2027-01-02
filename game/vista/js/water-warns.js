@@ -1,0 +1,10 @@
+// A WARNING THAT LIES ON WATER IS WATER: no strip of light on it, as on the ground (gpu/ground-mark.js), but what the face of the water does before something comes through it. Its outline breaks up in a fine line of froth that runs out from who strikes, and behind that line the water draws together into a ridge. For the small waves of gpu/shore-wake.js (world.own.sea.wake).
+//   waters(wake,deep,m,dt)   once every picture while the warning stands. deep(x,z): metres of water, m: the same words as for the ground mark: {x,z,face,half,r,R,p} a lane, {x,z,face,a,b,r,R,p} a ring or a part of one; p 0..1 how near the blow is. Where there is no water it does nothing
+//   dryFrom(deep,m,r)        from how many metres on a lane lies on dry ground; null if nowhere
+const R=Math.random,cl=x=>x<0?0:x>1?1:x,WET=.06;
+export function waters(w,deep,m,dt){if(!w||!(dt>0))return;const s=Math.sin(m.face),c=Math.cos(m.face),p=cl(m.p),out=cl(p*1.7),n=Math.min(9,Math.ceil(dt*420)),fr=(x,z,r,f)=>{if(deep(x,z)>WET)w.froth(x,z,r,f)},on=(a,u)=>[m.x+s*a+c*u,m.z+c*a-s*u];
+ if(m.half!==undefined){const L=m.R-m.r,far=m.r+L*out;for(let i=0;i<n;i++){const k=i%3,a=k===2&&out>=1?m.R:m.r+(far-m.r)*R(),u=k===2&&out>=1?(R()*2-1)*m.half:(k?1:-1)*m.half;fr(...on(a,u),.13,.16+.30*p)}
+  /* the ridge: thickest where it is just arriving, and it trembles before it breaks */for(let i=0;i<4;i++){const a=m.r+(far-m.r)*(i+.5+.5*Math.sin(p*9))/4.5,[x,z]=on(a,0);if(deep(x,z)>WET)w.hump(x,z,m.half*.62,.35+.55*p,dt)}return}
+ const A=m.a,B=m.b,whole=B-A>6.2;for(let i=0;i<n;i++){const k=!whole&&i%4===3,t=k?(R()<.5?A:B):A+(B-A)*R(),d=k?m.r+(m.R-m.r)*R()*out:m.R*(whole?1:out);if(d>m.R)continue;fr(m.x+Math.sin(m.face+t)*d,m.z+Math.cos(m.face+t)*d,.13,.16+.30*p)}
+ const t=A+(B-A)*R(),d=m.r+(m.R-m.r)*(.35+.4*R()),x=m.x+Math.sin(m.face+t)*d,z=m.z+Math.cos(m.face+t)*d;if(deep(x,z)>WET)w.hump(x,z,.30,-.5*p,dt)}
+export function dryFrom(deep,m,r){for(let a=r;a<m.R-.3;a+=.25)if(deep(m.x+Math.sin(m.face)*a,m.z+Math.cos(m.face)*a)<=WET)return a;return null}

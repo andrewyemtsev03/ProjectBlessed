@@ -2,14 +2,42 @@
 
 **State: both dungeons can be walked in grey, with `?under=1` only.** Doors: `world.html?at=-1628.2,1320.6&under=1` (the Last Step) and `world.html?at=-489,1667.5&under=1` (the Dry Stair). Without it nothing is loaded. How it works, how to dress a stretch and how to open a door: `game/vista/js/wild/README.md`, The ground under the ground.
 
-- All 18 stretches of `stretches.json` stand, joined at their nodes; the two dungeons meet in `open_hand`. The Counterweight sinks (14.6 m in 30 s) and comes when it is called.
-- Files: `js/wild/under.js` (rules, doors, stretches), `gpu/wild/under.js` (drawing, light, lamps), `gpu/wild/under-water.js`, `gpu/wild/under-life.js` (creatures, chests), `js/wild/under-snd.js` (silence, and the hook for voices), `js/deep/net.js` (made by `tools/vista/deep/net.mjs`), `js/deep/grey.js`, `pipe.js`, `swallow.js`, `mouth.js` (the grey stand-in rock), `dry-mouth.js`, four marked places in `gpu/wild/main.js`.
+- All 18 stretches of `stretches.json` stand, joined at their nodes; the two dungeons meet in `open_hand`. The Counterweight sinks (14.6 m in 30 s) with the Rope men on it and comes when it is called. All 18 were walked by his own keys on 2 Jan.
+- Files: `js/wild/under.js` (rules, doors, stretches), `gpu/wild/under.js` (drawing, light, lamps), `gpu/wild/under-water.js`, `gpu/wild/under-life.js` (creatures, chests), `js/wild/under-snd.js` (silence, and the hook for voices), `js/deep/net.js` (made by `tools/vista/deep/net.mjs`), `js/deep/grey.js`, `pipe.js`, `swallow.js`, `mouth.js` (the standing wave), `dry-mouth.js`, `pieces.js` (real pieces in a stretch), four marked places in `gpu/wild/main.js`.
+
+## To dress a stretch, step by step
+
+1. **Read its page** in `BUILD.md` (the Swallow is 9), its line in `stretches.json` and its pieces in `assets.md`. Look at it as it is: `world.html?at=-1628.2,1320.6&under=1`, in under the wave. `VISTA.under.down` is the stretch he stands in, `VISTA.under.down.sheet` its line, `VISTA.land.plan(FIGHT.pos.x,FIGHT.pos.z)` where he is on the plan.
+2. **Its file** is `game/vista/js/deep/<id>.js`, with `export async function make({land,id,sheet,assets,dress,doors,open,beyond,leads})`, and one line in `STRETCHES` (`game/vista/js/wild/under.js`): `glass_throat:()=>import('../deep/glass_throat.js')`. Until that line is there the grey one stands; the other 17 are not touched by it. What goes in and what comes out is written at the head of `js/wild/under.js`. The Swallow has its module: `js/deep/swallow.js`, the example for all others.
+3. **The way.** `way()` in `js/deep/pipe.js` takes the points of the sheet and answers `near`, `floor`, `half`; `mesh(from,to,material)` draws it in any surface of `gpu/material.js`, and its uv are metres (across from the middle, along). Whoever lays real floor pieces leaves `mesh` out and keeps the rest: `ground` and `closed` go on answering. Where a piece lies higher than the line, `ground` has to say so (the Swallow: `hewn`). At a node hold height and width, give `before` and `after` from `beyond(node)`, and let `closed` go on for a metre when `open(node)`: then the next stretch joins without a crack.
+4. **Real pieces:** `js/deep/pieces.js`:
+   `const K=pieces({land,assets,dress,sheet});root.add(K.root);await K.put('windlass',-620,1600,-20,{turn:30});` and `closed:(x,z,pad)=>edge(x,z,pad)||K.stops(x,z,pad)`. Names: the kit below, everything of the open country's list (`js/wild/dress/kit.js`), or any file under `assets/` (`'shore/stair'`). Places are metres of the plan, `turn` 0 looks at the eye. What stops him and the light copy come along.
+5. **Light:** `light(p)` says day, darkness, film and the lamp at his belt; `lamps` is a list as long as you like: the nearest 27 burn, they throw no shadow. Everything else is black, so a landmark wants its own lamp.
+6. **Water:** `waters` are level rounds that floor and walls cut, `water(x,z)` what he wades in. Water that runs down a slope, and the Breath's wave, are not made: see below.
+7. **Creatures and chests** come from the sheet by themselves. `packs` and `chests` of the module take their place. Rules and bodies are those of the open country.
+8. **Sound:** `VOICES` in `js/wild/under-snd.js`.
+9. **Nothing over his head** between him and the eye: no ceiling, no near wall higher than a kerb. The eye stands toward +z of a piece with `turn` 0 and looks down at 50 degrees.
+10. **Changed the sheet?** `node design/world/deep/check.mjs --write`, then `node design/world/check.mjs` (writes the copy in `design/world/index.html`), then `node tools/vista/deep/net.mjs`. Points of the ways stand in `world.json` and `world-changes.json` too; the checks name what does not fit.
+
+### What is made
+
+`game/vista/assets/world/deep/`, 16 pieces, `kit.json` says size, side and place of each: `cut_wall`, `cut_wall_b`, `cut_wall_slit`, `cut_wall_end` (8 m of dressed wall, 7 m high), `wall_walkers`, `wall_walkers_back` (the carved people), `road_kerb`, `road_kerb_end`, `road_kerb_steps`, `windlass`, `rope_drum`, `haul_rope`, `giant_mould`, `giant_niche`, `giant_niche_b`, `shell_window`. All of it is pale stone for the CARVERS' DEEP, its first four stretches. `<name>_light` beside a piece is its copy for the light and is never set by hand.
+
+**FOR THE BLACK BREATH NOTHING IS MADE YET**, and the Swallow wants these first (`assets.md`): `glass_bed` (15, the bed of black glass with the ribs in it) and `glass_funnel` (16, the drain). Of its two landmarks the last hewn step stands (the Shore's stair, in `swallow.js`); the drain is a grey shape with drawn water in it.
+
+### What is still stand-in at the Last Step
+
+- **The stair behind the wave** is grey: metres 9 to 25 of `way` in `swallow.js`, down to the last hewn step.
+- **The rock under the wave's foot**, `foot` in `js/deep/mouth.js`: a grey block, 15 m high, seen only from below. The real one has to begin under the wave's own foot (1.5 m under the floor) and must not reach over the way.
+- **The beach seen from below** ends 17 m from the door in a straight cut (`BEACH` in `mouth.js`): real slabs and sand, but behind them is black. Real rock has to stand at that edge, or the edge be broken.
+- **The sea's foam and water** are not there from below: on that beach the sand lies dry for as long as he is under.
+- **The Breath itself:** the wave every 50 s with its wind and its foam is only in the grey trial (`js/deep/wave.js`, `deep-grey.html`), not in world.html. In the Swallow it is spent, a hand deep, and hurts nobody; from the Glass Throat on it is the dungeon's danger.
 
 ## Next steps
 
-1. **The real rock at the Last Step** (Agent 188 makes it, Marlow sets it in). Then `rock` in `DOORS` points at it and `open` becomes true, on the Director's word.
-2. The Dry Stair has its real rock already; `open` is one word.
-3. Dress the stretches, one module each, in place of the grey.
+1. **The Last Step:** the door stands under the real wave of black glass (Agent 188). `open` stays false until the Swallow behind it is built and not grey; then it becomes true, on the Director's word.
+2. The Dry Stair has its real rock already; the same holds for it.
+3. Dress the stretches, one module each, in place of the grey: the steps below. The Swallow first.
 4. The voices below (`VOICES`).
-5. Shell divers, the Drowned Carver, the Plated One, Rope men on the sinking floor.
+5. The Drowned Carver and the Plated One: bodies and fights are still to be made. Then one name each in `NAMES` (`gpu/wild/under-life.js`).
 6. The island's two doors, when the Lost Shore stands in world.html.

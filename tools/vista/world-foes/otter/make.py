@@ -3,13 +3,20 @@
 # REST: it lies straight along z at y 0, nose ahead (+z), its left +x. Spine joints S0..S5, T0..T4 and Head stand where SP says. Legs lie beside it (every piece runs along +z from its joint): js/otter.js puts all of them where they belong
 import sys,os,numpy as np
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,os.path.dirname(H));from plates import *
-C=sys.argv[1]+'/';os.makedirs(C,exist_ok=True);M=Body();S=Sheet(2048,1152);R=np.random.RandomState(4);A=H+'/ref/otter.png';pl=np.asarray(Image.open(A).convert('RGB')).astype(float)/255
+C=sys.argv[1]+'/';os.makedirs(C,exist_ok=True);M=Body();S=Sheet(2048,1592);R=np.random.RandomState(4);A=H+'/ref/otter.png';pl=np.asarray(Image.open(A).convert('RGB')).astype(float)/255
 rs=lambda c,w,h:np.asarray(Image.fromarray((np.clip(c,0,1)*255).astype('u1')).resize((w,h),Image.LANCZOS)).astype(float)/255
 SP=[('Head',.80),('S0',.62),('S1',.38),('S2',.10),('S3',-.18),('S4',-.45),('S5',-.70),('T0',-.95),('T1',-1.20),('T2',-1.45),('T3',-1.70),('T4',-1.92)]
 Z0,Z1=-2.07,.80
 # ---- the sheet
 p=rs(pl[618:996,28:1508],2048,532)*.86;yy,xx=np.mgrid[0:532,0:2048];z=Z0+(Z1-Z0)*xx/2047;v=yy/531.;n=lambda s,k:(lambda q:q/q.std())(nd.gaussian_filter(np.random.RandomState(k).normal(size=(532,2048)),s))
-edge=np.clip((v-(.99-.40*np.clip((z-.28)/.5,0,1)**.8)+.030*n((10,26),1)+.02*n((3,14),5))/.05,0,1)*np.clip((z-.26)/.10,0,1);blot=np.clip((n((15,26),3)-.62)/.35,0,1);L=p@[.3,.59,.11];L=L/nd.gaussian_filter(L,30);cream=np.clip(L[...,None]**.75,.45,1.5)*np.array([.58,.50,.36]);k=(edge*(1-blot*.93))[...,None];p=p*(1-k)+cream*k;bp=p@[.3,.59,.11];tn=np.array([1.12,.97,.86]);rd=(np.clip((p[...,0]-p[...,2])*6-.2,0,1)*(1-k[...,0])*.75)[...,None];p=p*(1-rd)+bp[...,None]*tn*.72*rd;S.lay('pelt',p,0,0,.33,.9)
+L=p@[.3,.59,.11];L=L/nd.gaussian_filter(L,30);cream=np.clip(L[...,None]**.75,.45,1.5)*np.array([.58,.50,.36]);tn=np.array([1.12,.97,.86]);bare=p
+def throat(high,ragged,blot):# high: how far up its sides the cream goes; ragged: its edge; blot: where it is dark again, 0..1
+ edge=np.clip((v-(.99-high*np.clip((z-.28)/.5,0,1)**.8)+ragged*n((10,26),1)+.02*n((3,14),5))/.05,0,1)*np.clip((z-.26)/.10,0,1);k=(edge*(1-np.clip(blot,0,1)*.93))[...,None];p=bare*(1-k)+cream*k;bp=p@[.3,.59,.11];rd=(np.clip((p[...,0]-p[...,2])*6-.2,0,1)*(1-k[...,0])*.75)[...,None];return p*(1-rd)+bp[...,None]*tn*.72*rd
+p=throat(0,0,1)
+# SIX THROATS, no two alike, side by side under the rest: every otter takes one (js/otter.js: THROAT). In order: blotched, a clean bib, a dark stripe down the middle, spotted, two bars, hardly any
+ZT=.22;cw,ch=341,440;zt=(z-ZT)/(Z1-ZT);bar=lambda a,w_:np.exp(-((zt-a+.03*n((18,40),8))/w_)**2)
+for i,q in enumerate((throat(.40,.030,(n((15,26),3)-.62)/.35),throat(.44,.010,0*z),throat(.46,.026,(v-.86+.02*n((9,30),4))/.03),throat(.42,.022,(n((7,10),11)-.95)/.2),throat(.47,.024,np.clip((bar(.50,.07)+bar(.80,.06)-.35)/.2,0,1)),throat(.20,.045,(n((11,20),14)-.9)/.3))):S.lay('throat%d'%i,rs(q[:,int((ZT-Z0)/(Z1-Z0)*2047):],cw,ch),i*cw,1152,.33,.9)
+S.lay('pelt',p,0,0,.33,.9)
 h,mH=part(A,(22,30,896,566),'magenta');HX,HY=0,540;xs=np.where(mH.sum(0)>30)[0][-1]+1;h,mH=h[:,:xs],mH[:,:xs];hx=np.arange(h.shape[1])[None,:]/h.shape[1];bl=h@[.3,.59,.11];tone=np.median(p[100:300].reshape(-1,3),0);tone=tone/(tone@[.3,.59,.11]);br=np.clip((h[...,0]-h[...,2])*5-.1,0,1)*np.clip((.62-bl)*6,0,1)# the red of its cheeks goes into the nearly black of the pelt
 k=(br*(.45+.55*np.clip(1-hx*1.9,0,1)))[...,None];h=(h*(1-k)+bl[...,None]*tone*.80*k)*(.66+.22*np.clip(hx*1.8,0,1))[...,None];S.lay('head',h,HX,HY,.32,.8);hw,hh=h.shape[1],h.shape[0]
 q,mP=part(A,(938,15,1522,568),'magenta');S.lay('paw',(q*.45+(q@[.3,.59,.11])[...,None]*np.array([1.1,.97,.88])*.55)*.72,880,540,.35,.9)
@@ -34,7 +41,7 @@ pr=lambda z:np.array([nd.gaussian_filter1d(np.interp(G,PR[:,0],PR[:,i]),3)[np.cl
 G=np.linspace(Z0,Z1,400);SM=[np.interp(G,PR[:,0],PR[:,i]) for i in(1,2,3)];SM=[np.where((G>-2.0)&(G<.76),nd.gaussian_filter1d(s,7),s) for s in SM]
 def ring(z,f,lift=0.):
  w,u,d=pr(z);c=np.cos(f);s=np.sin(f);e=.90;x=np.sign(s)*np.abs(s)**e*(w+lift);y=np.sign(c)*np.abs(c)**e*np.where(c>0,u+lift,d+lift);return np.stack([x,y,np.full_like(x,z)],-1)
-f=np.linspace(0,2*np.pi,23);ZZ=np.r_[np.linspace(Z0,-1.95,4),np.linspace(-1.86,Z1,38)];P=np.array([ring(z,f) for z in ZZ]);vv=1-np.abs(f/np.pi-1);U=np.array([S.uv('pelt',np.full(23,(z-Z0)/(Z1-Z0)),vv) for z in ZZ]);net(P,normals(P),U)
+f=np.linspace(0,2*np.pi,23);ZZ=np.r_[np.linspace(Z0,-1.95,4),np.linspace(-1.86,Z1,38)];q=ZZ[np.argmin(np.abs(ZZ-ZT))];P=np.array([ring(z,f) for z in ZZ]);vv=1-np.abs(f/np.pi-1);NN=normals(P);a=ZZ<=q;b=ZZ>=q;net(P[a],NN[a],np.array([S.uv('pelt',np.full(23,(z-Z0)/(Z1-Z0)),vv) for z in ZZ[a]]));net(P[b],NN[b],np.array([S.uv('throat0',np.full(23,(z-ZT)/(Z1-ZT)),vv) for z in ZZ[b]]))# the breast by itself, on the first of the throats
 # wet locks along the back, the flanks and the root of the tail
 for i in range(330):
  z=R.uniform(-1.55,.74);a=R.normal(0,.85);a=np.clip(a,-2.2,2.2);p0=ring(z,np.array([a]))[0];out=un(np.array([p0[0],p0[1],0]));l=R.uniform(.07,.13)*(1 if z>-.9 else .7);d=un(np.array([0,0,-1.])+out*R.uniform(.05,.17)+np.array([R.normal(0,.18),0,0]));b=zi[int(np.clip(np.searchsorted(zs,z),0,len(zs)-1))];nm=names[b]
