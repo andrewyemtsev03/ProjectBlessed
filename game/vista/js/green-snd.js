@@ -2,7 +2,7 @@
 //   the jungle      loud: air, leaves that rub, insects far up, all at once
 //   the works       it goes quiet: single creaks of a rope under load, and one chisel far off. Uneven blows, long pauses; it stops for good when he comes near
 //   the wet ground  laps of water, and a dry clicking all round him that stops the moment he stops
-//   the meadow      between the town and the wood, held ('meadow', unheard.js): the quietest. Stalks that touch, far off on one side the falls in the gorge; now and then a swell, one stir in the grass, one dry tick of an insect, and the tall grass when he goes through it. No choir, no flies, no town
+//   the meadow      between the town and the wood: the quietest. Stalks that touch, far off on one side the falls in the gorge; now and then a swell, one stir in the grass, one dry tick of an insect, and the tall grass when he goes through it. No choir, no flies, no town
 // wild-snd.js makes it and says where everything is. Like ShorePlaceSound, and with:
 //   works, wet, meadow (x,z)=>metres from the edge of that ground, below 0 inside      gorge [x,z] where the falls of the town are      tall (x,z)=>0..1 how high the grass is that he stands in      yard [x,z] where the chisel is at work      areas.river is the brook, areas.fall a waterfall
 import {ShorePlaceSound,ss,falls} from './shore-place-snd.js';import {held} from './unheard.js';
@@ -10,7 +10,7 @@ const R=Math.random,rnd=(a,b)=>a+(b-a)*R(),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b
 // LUFS as it leaves the page. The old town's rain lies at -40
 export const LEVEL={air:-38,insects:-48,ferns:-41,stream:-39,sea_above:-42,beach:-41,shallows:-44,fall:-34,meadow_grass:-49,meadow_air:-48,meadow_far:-38};
 const ONCE={wave:{lufs:-35,ref:5,far:60,gap:.9},fern_gust:{lufs:-36,ref:10,far:70,gap:3},rope:{lufs:-39,ref:5,far:45,gap:2},chisel:{lufs:-30,ref:12,far:170,gap:.25},click:{lufs:-37,ref:3,far:16,gap:.02},handful:{lufs:-37,ref:3,far:16,gap:.06},lap:{lufs:-40,ref:3,far:24,gap:.8},call:{lufs:-43,ref:60,far:400,gap:25},
- meadow_gust:{lufs:-41,ref:10,far:60,gap:9},meadow_touch:{lufs:-41,ref:3,far:22,gap:3},meadow_tick:{lufs:-47,ref:4,far:26,gap:7},meadow_brush:{lufs:-35,ref:4,far:12,gap:.9},meadow_big:{lufs:-34,ref:4,far:12,gap:5},
+ meadow_gust:{lufs:-41,ref:10,far:60,gap:9},meadow_touch:{lufs:-41,ref:3,far:22,gap:9/* there is one of it */},meadow_tick:{lufs:-47,ref:4,far:26,gap:7},meadow_brush:{lufs:-37,ref:4,far:12,gap:.9},meadow_big:{lufs:-36,ref:4,far:12,gap:5},
  /* wading is the shore's own */wade_slow:{lufs:-29,ref:4,far:30,gap:.12},wade_fast:{lufs:-26,ref:4,far:36,gap:.1}};
 /* metres in, loudness and treble out (shore-place-snd.js: mixOf). works, wet: from their edges, below 0 inside */
 export function mixOf({sea=99,river=99,jungle=99,works=99,wet=99,fall=99,field=99,gorge=999,wind=.4,gust=0}={}){const m=1-ss(-10,8,field)/* how far he is in the meadow */;const q=1-ss(-6,14,works)/* how quiet it has become */,w=1-ss(-3,9,wet),leaves=(1-ss(0,34,jungle))*(1-.9*q),s=Math.max(0,sea),r=Math.max(0,river),in_=1-ss(-7,3,jungle),g=(n,k,cut)=>[db(LEVEL[n])*k,cut];return{
@@ -49,7 +49,7 @@ export class GreenSound extends ShorePlaceSound{
   /* one man, one chisel, out of the yard: one to five blows, no two the same way apart, then nothing for a long while. Whoever comes within 30 m has been heard: he stops, and does not begin again until one has gone far away */
   if(this.yard){const d=hyp(this.yard[0]-x,this.yard[1]-z);if(d<30)this.near_=true;else if(d>110)this.near_=false;
    if(!this.near_&&this.shop<25&&d<400&&(this.due.chisel-=.05)<=0){if(!(this.blows>0))this.blows=1+(R()*5|0);/* as far as he can be and still be heard; the way he lies in */const e=Math.min(1,55/d);this.play('chisel',x+(this.yard[0]-x)*e,z+(this.yard[1]-z)*e,{k:rnd(.45,1),rate:rnd(.88,.97),vary:1.5});this.due.chisel=--this.blows>0?rnd(.55,1.9)+(R()<.25?rnd(.5,1.5):0):rnd(10,30)}}
-  if(this.field<0){if(rises&&R()<.5||due('swell',true,15,20))this.play('meadow_gust',...near(7,18),{k:rnd(.45,1)*(.6+.4*gust),rate:rnd(.9,1.06)});if(due('stir',true,5,9))this.play('meadow_touch',...near(2.5,10),{k:rnd(.35,1),vary:2.5,rate:rnd(.88,1.08)});if(due('tick',true,10,16))this.play('meadow_tick',...near(4,14),{k:rnd(.4,1),vary:2})}
+  if(this.field<0){if(rises&&R()<.5||due('swell',true,15,20))this.play('meadow_gust',...near(7,18),{k:rnd(.45,1)*(.6+.4*gust),rate:rnd(.9,1.06)});if(due('stir',true,14,16))this.play('meadow_touch',...near(2.5,10),{k:rnd(.35,1),vary:2.5,rate:rnd(.88,1.08)});if(due('tick',true,10,16))this.play('meadow_tick',...near(4,14),{k:rnd(.4,1),vary:2})}
   if(due('lap',this.damp<2,1.8,2.6))this.play('lap',...near(3,10),{k:rnd(.4,1),vary:2.5});
   /* only on the island (wild-snd.js) */if(this.calls&&due('call',true,70,110)&&A.jungle<90&&quiet<.3){const a=rnd(0,6.283);this.play('call',x+Math.sin(a)*90,z+Math.cos(a)*90,{rate:rnd(.9,1.02)})}}
 }

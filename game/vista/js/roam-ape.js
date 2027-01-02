@@ -134,6 +134,6 @@ class Apes extends Herd{
   else if(/^slap/.test(n)){const s=Math.sin(d.yaw),c=Math.cos(d.yaw);this.say('slaps',q,at);this.earth(d.x+s*.55,d.y,d.z+c*.55,0,0,.14)}else if(/^reach/.test(n))this.say('climbs',q,at);else if(n==='cough')this.say('coughs',q,at);else if(n==='knees'||n==='body_down'){this.say('body',q,at);this.earth(d.x,d.y,d.z,0,0,n==='knees'?.25:.6);if(n!=='knees')this.w?.trail?.press(d.x,d.z,.32,.55)}}
 }
 export default{...APE,
- async load({ctx,n}){const [{create},{prime},{Sound}]=await Promise.all([import('./ape.js'),import('./fight-fx.js'),import('./ape-snd.js')]),L=[],lines=[];for(let i=0;i<n;i++){L.push(await create({assets:ctx.assets,seed:i+61}));lines.push(await ApeThings.make(ctx.assets))}const H=new Apes(L,lines);
+ async load({ctx,n}){const [{create},{prime},{Sound}]=await Promise.all([import('./ape.js'),import('./fight-fx.js'),import('./ape-own-snd.js')]),L=[],lines=[];for(let i=0;i<n;i++){L.push(await create({assets:ctx.assets,seed:i+61}));lines.push(await ApeThings.make(ctx.assets))}const H=new Apes(L,lines);
   return{root:L[0].root,size:N0.size,Sound,enter:w=>H.enter(w,prime),begin:(F,host)=>H.begin(F,host),body:i=>H.body(i),frame:q=>q.b,step:(dt,raw,b)=>H.step(dt,raw,b),show:raw=>H.show(raw),herd:H}},
  own:{held:(q,dt)=>q.b?.herd?.held(q,dt)??null,hears:(n,q,e,v)=>q?.b?.herd?q.b.herd.told(n,q,e,v):undefined,dies:(q,b)=>q.b.herd.ends(q,b)}};

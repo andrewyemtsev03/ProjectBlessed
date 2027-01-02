@@ -306,6 +306,12 @@
   "fs_334229": [
    "ape-palms 01"
   ],
+  "fs_459679": [
+   "ape-arm-again 03"
+  ],
+  "fs_495390": [
+   "ape-arm-again 02"
+  ],
   "fs_504626": [
    "ape-lands 09"
   ],
@@ -343,9 +349,7 @@
    "ape-cough 03",
    "ape-cough 04",
    "ape-cough 06",
-   "ape-hoot 01",
    "ape-hoot 02",
-   "ape-hoot 03",
    "ape-hoot 05"
   ]
  },
@@ -416,6 +420,9 @@
   "fs_734629": [
    "king-fall 02"
   ],
+  "fs_738784": [
+   "king-block-drag-again 01"
+  ],
   "fs_784295": [
    "king-steps 04"
   ],
@@ -480,21 +487,11 @@
   "fs_137711": [
    "foreman-ropes 03"
   ],
-  "fs_167913": [
-   "foreman-chain-breaks 03"
-  ],
   "fs_172413": [
    "hauler-fall 05"
   ],
   "fs_179341": [
    "foreman-foot 04"
-  ],
-  "fs_191511": [
-   "foreman-chain-breaks 01"
-  ],
-  "fs_191513": [
-   "foreman-chain 01",
-   "foreman-chain 02"
   ],
   "fs_235701": [
    "hauler-fall 01"
@@ -514,8 +511,8 @@
   "fs_452579": [
    "foreman-foot 02"
   ],
-  "fs_455078": [
-   "foreman-chain 04"
+  "fs_453383": [
+   "foreman-chain-again 03"
   ],
   "fs_467014": [
    "foreman-sledge-strikes 05"
@@ -532,6 +529,9 @@
   "fs_569746": [
    "foreman-foot 05"
   ],
+  "fs_573674": [
+   "foreman-chain-again 01"
+  ],
   "fs_584891": [
    "foreman-sledge-strikes 03"
   ],
@@ -543,6 +543,9 @@
   ],
   "fs_663921": [
    "foreman-chain-breaks 04"
+  ],
+  "fs_675455": [
+   "foreman-chain-again 02"
   ],
   "fs_679108": [
    "foreman-foot 06"

@@ -70,8 +70,6 @@
  {"file": "meadow_gust_01.mp3", "group": "meadow_gust", "lufs": -20.0},
  {"file": "meadow_gust_02.mp3", "group": "meadow_gust", "lufs": -20.0},
  {"file": "meadow_gust_03.mp3", "group": "meadow_gust", "lufs": -20.0},
- {"file": "meadow_touch_01.mp3", "group": "meadow_touch", "lufs": -20.0},
- {"file": "meadow_touch_02.mp3", "group": "meadow_touch", "lufs": -20.0},
  {"file": "meadow_touch_03.mp3", "group": "meadow_touch", "lufs": -20.0},
  {"file": "meadow_brush_01.mp3", "group": "meadow_brush", "lufs": -20.0},
  {"file": "meadow_brush_02.mp3", "group": "meadow_brush", "lufs": -20.0},
