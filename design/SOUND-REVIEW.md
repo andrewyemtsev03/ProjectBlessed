@@ -605,6 +605,23 @@ She wants to hear it in its place: clips of the fight, as for the Watch.
 - **When the chain breaks** the fragments of the collision step back 14 dB, or the silence after the crack would not be heard.
 - **The eight** on foot, one by one, have the Haulers' passed sounds (`hl-*`). His fall is a Hauler's body slowed, on the gravel of `foreman-foot` 03, with the leaves of `foreman-air-and-leaves` 03. The blade in him stays borrowed.
 
+### The listener's fifth round (2027-01-02)
+
+Seconds are hers, from the beginning of each clip; takes are counted from 0, **as they were numbered when she heard them** (what was taken out has closed up since).
+
+| set | verdict | done |
+|---|---|---|
+| **Rope men** | RELEASE, without `rm-drag2` (`hook-dragged-then-home-takes` 3.301-4.082: a door slams at 3.372, then a hollow rumble, too large). Drags 0 (0.301) and 1 (1.801), both returns (5.703, 7.202), all three releases (peaks 0.378, 1.481, 2.583) stay: the new iron works | in the game with two drags. The new third, held (`rope-drag-third`): `rope-hook-again` 01 alone, 7.130-7.600, the catch 13.740, the heavier pull 16.920-17.400, nothing under 340 Hz in the last two |
+| **Barn hogs** | RELEASE, all ten takes, no changes | in the game |
+| **Meadow** | RELEASE, without stir 0 (`swells-stirs-ticks-takes` 17.340-18.043, a squeak, then a pop) and stir 1 (18.846-19.602, a chirp, then a click). Stir 2, all swells, all ticks stay. The four moving grass brushes 2 dB down: the swish draws the ear from the boots. The bed holds 64 s without a seam | in the game. As there is one stir left, it comes every 14 to 30 s and no longer every 5 to 14 |
+| **Bough apes** | RELEASE, without `ape-hoot0` (0.341-0.752, two syllables that answer, almost a chuckle), `ape-hoot2` (2.910-3.337, a spoken "wee-oo"), `ape-hand5` (3.302-3.432, a hiss like static). All else stays; never the same cry twice running | in the game, the arms still borrowed |
+| apes' arms | `ape-arm-again`: 02 FIRST (2.890-3.160, 4.052-4.375, 5.182-5.447, 6.279-6.527, short fronts, the loose fabric after them away); 03 for harder blows (6.450-6.810, 11.810-12.170, quiet under the fist); 04 in reserve (0.540-0.840, 6.810-7.080); 01 and 05 rejected | cut, held (`ape-arms`): `ape-arm` 4, and `ape-arms` 2 when the whole animal comes down. Not in her next round |
+| `ape-hoot-again` | NONE: both bark or yelp and laugh. Wanted: one grown primate by itself, a contact grunt or a short hoarse breath out, close; no alarm, no answering | open; two hoots are in the game |
+| **Foreman** | everything passes BUT THE CHAIN. `chain-drags-loose-ends-takes`: drags 0-3 (0.336-4.953) are rolling stone, 4-5 (5.524-7.466) wind on a microphone, loose ends (8.891-11.986) gravel. `chain-tight-then-parts-takes`: the catches at 0.476, 2.193, 3.875 need a short check of iron; the low blows at 6.442 and 8.136 stay, under a new link that breaks free: the break is lost in the crash of the rock. Clearest in the fight at 44.286-51.365 | all but the chain is in the game; until the chain passes its links have the borrowed sounds of before. The chain anew, held (`foreman-chain`) |
+| for the chain | `foreman-chain-again` 01 tension and stops (0.750-1.110, 5.760-6.190, 11.000-11.360; not the ring near 18.940), 02 BEST for moving links (2.390-3.540, 9.140-10.950; not the clink at 0.227, not the talk), 03 only the checks (5.050-5.350, 17.520-17.840) | so cut: `fm-chain` 6 and `fm-loose` 3 from 02, `fm-taut` 3 from 01 with the check of 03 over the old clash, `fm-part` 2 with the old low blow. As the link breaks, the crash of the rock steps back at once. Still wanted: a thick logging or anchor chain drawn slowly over rough stone with a load on it, outdoors, one metre away |
+| his staff | the wooden pole (peaks 0.381, 1.497, 2.580) stays; the second trio (4.137, 5.198, 6.414) is out. `foreman-pole-again` 01 USE (0.469-0.665, 1.253-1.430, 3.422-3.615, 6.599-6.760, 7.336-7.463), 02 in reserve (2.020-2.180, 8.220-8.390), 03 rejected | the three in the game are three of these five; the other two are free |
+| **Quarry King** | REDO two things, then the whole set may go. `king-roar`: only 0.311-0.780 of `roar-alone` is the great animal (peak 0.588), out over 0.720-0.780; what answers at 0.800-1.460 makes a chuckle of it. The silence before it stays. The borrowed `club-scrape` under his block pulses softly and always the same (fight 2.349-6.716, from 10.762): instead `king-block-drag-again` 01, 4.220-5.280, 8.100-8.900, 11.320-12.390, 16.220-17.140, 22.170-23.040, each movement another, their uneven rhythm kept; not the knock at 15.967, the stop at 23.132, the birds. Out: `king-grind1` (an animal growls), `king-effort2` (a rattling croak), `king-pant0` (clipped like a valve) | done, all still held (`quarryking`). The roar is .48 s now. `king-drag` 5: whole pulls, one after the other with uneven pauses, and still the moment the block stands |
+
 ### The first field outside the Shore Gate
 
 **To choose from** (2027-01-02, nobody has heard them): 34 uncut passages in five folders, `meadow-grass`, `meadow-touch`, `meadow-insects`, `meadow-air`, `meadow-far`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); how each would be used: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Questions: does any grass hiss like rain; are flies wanted at all (they hum a note as long as they last); is the town wanted, or only the falls.
@@ -1040,18 +1057,17 @@ After that:
 
 ## Waiting for her ears (2027-01-02)
 
-Clips in the media folder. A set goes into the game when its name is taken out of `HELD` in `js/unheard.js`; the apes and the Quarry King need one import line each as well (at the head of their `*-own-snd.js`).
+Clips in the media folder. A set goes into the game when its name is taken out of `HELD` in `js/unheard.js`; nothing else is needed.
 
-| clips | part | `HELD` name |
+| clips | what is new in them | `HELD` name |
 |---|---|---|
-| `barn1-*` 2 | (C) the Barn hogs' own feeding, grunts, pain; among the Tusk family | `barn-hogs` |
-| `meadow1-*` 4 | (C) the field outside the Shore Gate: swells, stirs, ticks, tall grass, the beds | `meadow` |
-| `apes1-*` 10 | (D) the Bough apes | `apes` |
-| `king1-*` 14 | (E) the Quarry King | `quarryking` |
-| `watch6-ropemen-*` 6 | (F) the sling's release and the iron hook, fourth time | `ropemen` |
-| `foreman1-*` 17 | (G) the Foreman | `foreman` |
+| `foreman2-*` 5 | the chain: each take, over the sledge as the game plays it, into the rock twice, the whole fight | `foreman-chain` |
+| `king2-*` 5 | the roar, five pulls of the block, the block as the game plays it, the breaking rope, the whole fight | `quarryking` |
+| `watch7-ropemen-*` 2 | the third drag alone, and among the other two | `rope-drag-third` |
 
-`watch5-ropemen-*` and older are replaced. Uncut folders under `sources/` for her: `king-block-drag-again`, `ape-hoot-again`, `ape-arm-again`, `rope-hook-again`, `foreman-pole-again`, `foreman-chain-again`.
+Held and not in this round: `ape-arms` (the apes' arms, cut from the seconds she gave). `barn1-*`, `meadow1-*`, `apes1-*`, `king1-*`, `foreman1-*`, `watch6-*` have been heard.
+
+New and uncut (second hand-over): 19 folders `town-*`, 9 `crab-*`, 2 `shell-*`, 12 `hermit-*`; at the end of `foreman-chain-again` files 04 to 06 and at the end of `rope-hook-again` files 04 and 05. Asked of her first: does any squeak in `town-iron-squeak` stand on a note; is `foreman-chain-again` 04 a chain to the ear; may the Hermit have `hermit-drag` 02, now that the Quarry King's block is cut from another recording of the same kind (`king-block-drag-again` 01 is `hermit-drag` 01!): which of the two belongs to whom.
 
 ## Waiting for the listener's choice of a source (2 January 2027, second half)
 

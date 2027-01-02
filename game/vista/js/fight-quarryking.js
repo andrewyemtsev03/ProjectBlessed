@@ -1,5 +1,5 @@
 // The Quarry King (id: quarryking) in the fight: his clips, what his body cannot know by itself, his marks and what he does to the floor. His rules and THE OWNER'S NUMBERS: quarryking-rules.js. How they meet the fight: fight-great.js. cast, enter, Mind, Sound: as in fight-foe.js.
-import {GreatMind,castGreat,enterGreat} from './fight-great.js';import {QuarryKing,LENGTH} from './quarryking-rules.js';import {cl} from './great-rules.js';import {KingSound} from './quarryking-snd.js';import {stage} from './fight-cast.js';
+import {GreatMind,castGreat,enterGreat} from './fight-great.js';import {QuarryKing,LENGTH} from './quarryking-rules.js';import {cl} from './great-rules.js';import {KingSound} from './quarryking-own-snd.js';import {stage} from './fight-cast.js';
 export {KingSound as Sound};
 const R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2;
 export const cast=async o=>{const L=await castGreat(o,'quarryking','createQuarryking');for(const b of[...stage.enemy.rope.b,stage.enemy.slab])b.root.traverse(m=>{if(m.isMesh){m.userData.dynamic=true;m.frustumCulled=false}});return L};
