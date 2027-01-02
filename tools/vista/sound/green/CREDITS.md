@@ -252,10 +252,12 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | fordcrabs | [Walnuts_Rubbing-Together_Friction.wav](https://freesound.org/s/403530/) | LamaMakesMusic | crab-shell-on-pebbles 03 |
 | fordcrabs | [Wood_Friction_Torque_Pressure_Rope.wav](https://freesound.org/s/403648/) | LamaMakesMusic | shell-joints 02 |
 | fordcrabs | [Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav](https://freesound.org/s/435841/) | Sonicquinn | crab-shell-on-pebbles 01 |
+| fordcrabs | [footsteps-wet-sand.wav](https://freesound.org/s/455062/) | audioninja001 | crab-sand-again 01 |
 | fordcrabs | [BODY FALL - V HVY - DIRT](https://freesound.org/s/504626/) | leonelmail | crab-falls-on-its-back 01 |
-| fordcrabs | [200612 Lobsters, breathing, clicking, watery, almost electrical 5pm.flac](https://freesound.org/s/567727/) | TRP | shell-froth 01 |
+| fordcrabs | [footsteps in wet coarse sand.wav](https://freesound.org/s/539175/) | bruno.auzet | crab-sand-again 02 |
 | fordcrabs | [Egg Shell - opened and crunched.wav](https://freesound.org/s/614367/) | nicoproson | crab-shell-breaks 03 |
 | fordcrabs | [water splashes big hand slaps spray and wave.flac](https://freesound.org/s/637974/) | kyles | crab-bursts-up 02 |
+| fordcrabs | [Digging in wet course sand (raw file)](https://freesound.org/s/651294/) | f3bbbo | crab-sand-sucks 03 |
 | fordcrabs | [digging sand with hands.WAV](https://freesound.org/s/662864/) | schneidi67 | crab-sand-sucks 04 |
 | fordcrabs | [Fish flopping over on sand](https://freesound.org/s/679389/) | adviseme333 | crab-falls-on-its-back 02 |
 | fordcrabs | [Watermelon Ripping](https://freesound.org/s/697398/) | CJspellsfish | crab-shell-breaks 02 |
@@ -268,4 +270,40 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | fordcrabs | [R21-39-Nut Shells Breaking.flac](https://archive.org/details/Red_Library_Foley_Props_4) | USC School of Cinematic Arts / Sunset Editorial | crab-shell-breaks 01, crab-shell-hit 02 |
 | fordcrabs | [R28-56-Sand Bags Dropped onto Wood Floor.flac](https://archive.org/details/Red_Library_Impacts) | USC School of Cinematic Arts / Sunset Editorial | crab-falls-on-its-back 04 |
 | fordcrabs | [R27-11-Water Splash Into and Out of Tub..flac](https://archive.org/details/Red_Library_Water_2) | USC School of Cinematic Arts / Sunset Editorial | crab-bursts-up 01 |
-| fordcrabs | [R22-29-Wood Sticks - Foley.flac](https://archive.org/details/Red_Library_Foley_Props_2) | USC School of Cinematic Arts / Sunset Editorial | crab-claws-meet 02 |
+| hermit | [Small waves, rocks and beach](https://bigsoundbank.com/small-waves-rocks-and-beach-s1445.html) | Joseph Sardin | hermit-tide 05 |
+| hermit | [Small waves, foam and beach](https://bigsoundbank.com/small-waves-froth-and-beach-s1447.html) | Joseph Sardin | hermit-tide 04 |
+| hermit | [Slimy flesh](https://freesound.org/s/177017/) | iampagan | hermit-back-hit 05 |
+| hermit | [Icy Water - Cracking and Break through](https://freesound.org/s/209818/) | DogOmlet | hermit-splits 05 |
+| hermit | [two large cobblestone blocks](https://freesound.org/s/268055/) | jobel0092 | hermit-foot 01 |
+| hermit | [Water Pouring Onto Stone](https://freesound.org/s/363119/) | TheWoodlandNomad | hermit-water-runs-off 06 |
+| hermit | [RockFall1b.wav](https://freesound.org/s/381645/) | AlanCat | hermit-claw-strikes 03 |
+| hermit | [moving around in water- woosh, splash](https://freesound.org/s/390006/) | morganveilleux | crab-feet-in-water 05 |
+| hermit | [Wood_Friction_Torque_Pressure_Rope.wav](https://freesound.org/s/403648/) | LamaMakesMusic | shell-joints 02 |
+| hermit | [Water, Gentle Movement.wav](https://freesound.org/s/431627/) | Daen23 | crab-feet-in-water 04 |
+| hermit | [Tumbling Rocks](https://freesound.org/s/488660/) | Fission9 | hermit-falls 01 |
+| hermit | [Water Pouring Out of Bucket](https://freesound.org/s/508178/) | Breviceps | hermit-water-runs-off 04 |
+| hermit | [Meaty Splosh](https://freesound.org/s/528834/) | magnuswaker | hermit-back-hit 01 |
+| hermit | [Foley_Rocks_Stones_Impacts_Mono.wav](https://freesound.org/s/567701/) | Nox_Sound | hermit-claw-strikes 02, hermit-falls 02 |
+| hermit | [Rock Splash](https://freesound.org/s/583348/) | Fission9 | hermit-stone-into-water 02 |
+| hermit | [Creaking leather.wav](https://freesound.org/s/611460/) | guitargeorge-2 | shell-joints 03 |
+| hermit | [Heavy, wet impact.wav](https://freesound.org/s/626405/) | puppetmaster685719 | hermit-claw-strikes 05 |
+| hermit | [Flesh Stabs and Slashes](https://freesound.org/s/635045/) | sillygrizzlies | hermit-back-hit 02 |
+| hermit | [Rocks Thrown in Water](https://freesound.org/s/737644/) | Kraftaggregat | hermit-stone-into-water 01 |
+| hermit | [breaking_concrete](https://freesound.org/s/755522/) | zatar | hermit-splits 03 |
+| hermit | [Water - Shallow, splash](https://freesound.org/s/770033/) | Vrymaa | hermit-foot 04 |
+| hermit | [Water Melon Stabs and impacts](https://freesound.org/s/841318/) | Cam_Alexander | crab-shell-hit 01 |
+| hermit | [Concrete Breaks Several Denoised](https://freesound.org/s/843339/) | loganzsound | hermit-splits 02 |
+| hermit | [Stone Slab Door Grinding - Heavy Rock Scrape (Mono)](https://freesound.org/s/844329/) | NahuelMartinez | hermit-drag 03 |
+| hermit | [Meat Slime Hit Layer 1](https://freesound.org/s/877025/) | qubodup | hermit-back-hit 03 |
+| hermit | [Meat Slime Hit Layer 2](https://freesound.org/s/877026/) | qubodup | hermit-back-hit 04 |
+| hermit | [Big rock into water at  Spfd Lake.wav](https://freesound.org/s/98451/) | williew705 | hermit-stone-into-water 03 |
+| hermit | [R10-52-Large Object Dragged on Ground.flac](https://archive.org/details/Red_Library_Foley_Props_1) | USC School of Cinematic Arts / Sunset Editorial | hermit-drag 02 |
+| hermit | [R25-03-Four Big Ocean Waves.flac](https://archive.org/details/Red_Library_Water_2) | USC School of Cinematic Arts / Sunset Editorial | hermit-wave 03 |
+| hermit | [ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac](https://archive.org/details/SSE_Library_ROCKS) | USC School of Cinematic Arts / Sunset Editorial | hermit-sets-down 01 |
+| hermit | [R21-39-Nut Shells Breaking.flac](https://archive.org/details/Red_Library_Foley_Props_4) | USC School of Cinematic Arts / Sunset Editorial | crab-shell-hit 02 |
+| hermit | [R23-40-Slow Waves.flac](https://archive.org/details/Red_Library_Water_2) | USC School of Cinematic Arts / Sunset Editorial | hermit-tide 01 |
+| hermit | [R26-22-Hitting Objects on Stone Wall with Breakage.flac](https://archive.org/details/Red_Library_Foley_Props_4) | USC School of Cinematic Arts / Sunset Editorial | hermit-claw-strikes 01, hermit-stone-hit 03 |
+| hermit | [R24-18-Tent or Tarp Whoosh.flac](https://archive.org/details/Red_Library_Foley_Props_3) | USC School of Cinematic Arts / Sunset Editorial | crab-claws-air 02 |
+| hermit | [R23-21-Thunderous Waves.flac](https://archive.org/details/Red_Library_Water_1) | USC School of Cinematic Arts / Sunset Editorial | hermit-wave 01 |
+| hermit | [R26-21-Metal Hand Tools on Stone.flac](https://archive.org/details/Red_Library_Tools) | USC School of Cinematic Arts / Sunset Editorial | hermit-stone-hit 02 |
+| hermit | [R27-11-Water Splash Into and Out of Tub..flac](https://archive.org/details/Red_Library_Water_2) | USC School of Cinematic Arts / Sunset Editorial | hermit-stone-into-water 04, hermit-water-runs-off 01, hermit-water-runs-off 02 |
