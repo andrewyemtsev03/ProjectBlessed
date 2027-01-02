@@ -195,3 +195,77 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | foreman | [R16-16-Small Platoon Marching.flac](https://archive.org/details/Red_Library_Footsteps_4) | USC School of Cinematic Arts / Sunset Editorial | foreman-steps 01 |
 | foreman | [R27-16-Wood Splinters and Creaks.flac](https://archive.org/details/Red_Library_Creaks) | USC School of Cinematic Arts / Sunset Editorial | foreman-sledge-strikes 04 |
 | foreman | [R26-22-Hitting Objects on Stone Wall with Breakage.flac](https://archive.org/details/Red_Library_Foley_Props_4) | USC School of Cinematic Arts / Sunset Editorial | foreman-sledge-strikes 01 |
+| town | [Rope under tension](https://bigsoundbank.com/rope-s0554.html) | Joseph Sardin | town-rope-creak 04 |
+| town | [Mini waterfall](https://bigsoundbank.com/mini-waterfall-s0996.html) | Joseph Sardin | town-thin-falls 03 |
+| town | [Fire, Foley](https://bigsoundbank.com/fire-foley-s3322.html) | Joseph Sardin | town-embers 03 |
+| town | [Creaking rope net](https://bigsoundbank.com/rope-s3417.html) | Joseph Sardin | town-nets 03 |
+| town | [Creaking rope net  #2](https://bigsoundbank.com/rope-2-s3418.html) | Joseph Sardin | town-nets 02 |
+| town | [Creaking rope net  #3](https://bigsoundbank.com/rope-3-s3419.html) | Joseph Sardin | town-nets 01 |
+| town | [Birds_flapping 1.wav](https://freesound.org/s/164477/) | deleted_user_2104797 | town-wings 01 |
+| town | [Hang Man's Rope](https://freesound.org/s/254735/) | jergonda | town-rope-creak 01 |
+| town | [Cloth Flapping On A Clothesline Thickly](https://freesound.org/s/330638/) | leonelmail | town-wet-cloth 01 |
+| town | [Chain pulley 750kg - Chain pull](https://freesound.org/s/386174/) | ldezem | town-lift-chain 07 |
+| town | [Sheets flapping.WAV](https://freesound.org/s/407193/) | Spyboticer | town-wet-cloth 04 |
+| town | [Pivoting Shutters Opening and Closing .wav](https://freesound.org/s/444799/) | ross_sinc | town-shutters 01 |
+| town | [Bucket Splash Close](https://freesound.org/s/448116/) | indirect | town-well-bucket 04 |
+| town | [water trickle run onto floor from ice melt leaky faucet tap gutter drain.wav](https://freesound.org/s/452664/) | kyles | town-creel-drip 02 |
+| town | [door wood old with inlaid glass close hard rattle or window pane shutter.flac](https://freesound.org/s/455758/) | kyles | town-shutters 02 |
+| town | [embers 2.wav](https://freesound.org/s/471160/) | AuDRoger | town-embers 02 |
+| town | [Wooden Crank, Handle with rope, winding.wav](https://freesound.org/s/491705/) | aUREa | town-well-bucket 02 |
+| town | [brook.wav](https://freesound.org/s/507229/) | SiriusParsec | town-gutter 01 |
+| town | [Straw bush rustling.wav](https://freesound.org/s/542690/) | BonginkosiMakhubu190225 | town-chaff 03 |
+| town | [180704 Door various knocks bangs shutter closet foley.flac](https://freesound.org/s/572697/) | TRP | town-shutters 03 |
+| town | [Wings flapping.wav](https://freesound.org/s/596521/) | EugeneEverett | town-wings 03 |
+| town | [clean_swing_squeaking.wav](https://freesound.org/s/610413/) | DanielVega | town-iron-squeak 04 |
+| town | [door wood old open close creak clack rattle.flac](https://freesound.org/s/629904/) | kyles | town-door-creak 01 |
+| town | [Fire - Crackling, Spitting, Roaring](https://freesound.org/s/636178/) | jamesdrake89 | town-embers 01 |
+| town | [flap flag throw unfurl dramatically, or laundry sheet or blanket.flac](https://freesound.org/s/637534/) | kyles | town-wet-cloth 03 |
+| town | [waterfall small stream nearby.flac](https://freesound.org/s/637979/) | kyles | town-thin-falls 01 |
+| town | [water well with knob and rope.wav](https://freesound.org/s/649240/) | Fedor_Ogon | town-well-bucket 01 |
+| town | [SFX-Dry Grass,Hay,Movement](https://freesound.org/s/776155/) | soundandmelodies | town-chaff 02 |
+| town | [Seagull](https://freesound.org/s/798340/) | AlienXXX | town-gulls 03 |
+| town | [Herring Gulls overhead](https://freesound.org/s/818829/) | Sandy-Ogilvie | town-gulls 01 |
+| town | [Old-Timey Saloon Sign](https://freesound.org/s/820118/) | SoundsCoolio | town-iron-squeak 03 |
+| town | [R22-45-Big Wood Creaks.flac](https://archive.org/details/Red_Library_Foley_Props_3) | USC School of Cinematic Arts / Sunset Editorial | town-scale-creak 01 |
+| town | [R23-30-Water Bubbling.flac](https://archive.org/details/Red_Library_Water_2) | USC School of Cinematic Arts / Sunset Editorial | town-pitch 03 |
+| town | [FIREBurn-Samsung Galaxy Smartphone, CU_Campfire Crackling_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Fire) | Nicholas A. Judy | town-embers 04 |
+| town | [WATRBubl-Samsung Galaxy Smartphone, CU_Large Cauldron Bubbling_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water) | Nicholas A. Judy | town-vats 01 |
+| town | [WATRBubl-Samsung Galaxy Smartphone, CU_Large Cauldron, Small Bubbles_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water) | Nicholas A. Judy | town-vats 05 |
+| town | [R18-08-Drawbridge Opens or Closes.flac](https://archive.org/details/Red_Library_Doors) | USC School of Cinematic Arts / Sunset Editorial | town-lift-chain 04 |
+| town | [R23-07-Fast Water Running.flac](https://archive.org/details/Red_Library_Water_1) | USC School of Cinematic Arts / Sunset Editorial | town-gutter 02 |
+| town | [R01-25-Squawking Gulls or Parrots.flac](https://archive.org/details/Red_Library_Animals_Birds) | USC School of Cinematic Arts / Sunset Editorial | town-gulls 05 |
+| town | [R26-10-Shaking Heavy Cloth.flac](https://archive.org/details/Red_Library_Foley_Props_3) | USC School of Cinematic Arts / Sunset Editorial | town-wet-cloth 02 |
+| town | [R26-05-Very Large Door Creaks.flac](https://archive.org/details/Red_Library_Creaks) | USC School of Cinematic Arts / Sunset Editorial | town-door-creak 04 |
+| town | [R16-43-Metal Rattling and Dragging.flac](https://archive.org/details/Red_Library_Metal) | USC School of Cinematic Arts / Sunset Editorial | town-lift-chain 02 |
+| town | [R18-06-Straw or Brush Rattles and Crackles.flac](https://archive.org/details/Red_Library_Foley_Props_2) | USC School of Cinematic Arts / Sunset Editorial | town-chaff 01 |
+| town | [R27-11-Water Splash Into and Out of Tub..flac](https://archive.org/details/Red_Library_Water_2) | USC School of Cinematic Arts / Sunset Editorial | town-creel-drip 01 |
+| town | [R21-40b-Bird Wings Flapping.flac](https://archive.org/details/Red_Library_Animals_Birds) | USC School of Cinematic Arts / Sunset Editorial | town-wings 02 |
+| town | [R17-38-Wood Clattering.flac](https://archive.org/details/Red_Library_Creaks) | USC School of Cinematic Arts / Sunset Editorial | town-shutters 05 |
+| town | [WATRDrip-Samsung Galaxy Smartphone, MCU_Cloth, Wet, Wring Out_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water) | Nicholas A. Judy | town-creel-drip 04 |
+| fordcrabs | [Swoosh](https://freesound.org/s/201216/) | pasdepoisson | crab-claws-air 01 |
+| fordcrabs | [Water plopping in pulling out small object.wav](https://freesound.org/s/233975/) | vjoe1985 | crab-sand-sucks 01 |
+| fordcrabs | [bone shell](https://freesound.org/s/249319/) | blukotek | crab-shell-on-pebbles 04 |
+| fordcrabs | [water splash and flounder about in a puddle](https://freesound.org/s/249929/) | launemax | crab-feet-in-water 02 |
+| fordcrabs | [Cracking almonds - h4n](https://freesound.org/s/318105/) | frederic.font | crab-claws-meet 04 |
+| fordcrabs | [moving around in water- woosh, splash](https://freesound.org/s/390006/) | morganveilleux | crab-bursts-up 03 |
+| fordcrabs | [Small_Splashes.wav](https://freesound.org/s/390391/) | N-RAZM | crab-bursts-up 04 |
+| fordcrabs | [Walnuts_Rubbing-Together_Friction.wav](https://freesound.org/s/403530/) | LamaMakesMusic | crab-shell-on-pebbles 03 |
+| fordcrabs | [Wood_Friction_Torque_Pressure_Rope.wav](https://freesound.org/s/403648/) | LamaMakesMusic | shell-joints 02 |
+| fordcrabs | [Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav](https://freesound.org/s/435841/) | Sonicquinn | crab-shell-on-pebbles 01 |
+| fordcrabs | [BODY FALL - V HVY - DIRT](https://freesound.org/s/504626/) | leonelmail | crab-falls-on-its-back 01 |
+| fordcrabs | [200612 Lobsters, breathing, clicking, watery, almost electrical 5pm.flac](https://freesound.org/s/567727/) | TRP | shell-froth 01 |
+| fordcrabs | [Egg Shell - opened and crunched.wav](https://freesound.org/s/614367/) | nicoproson | crab-shell-breaks 03 |
+| fordcrabs | [water splashes big hand slaps spray and wave.flac](https://freesound.org/s/637974/) | kyles | crab-bursts-up 02 |
+| fordcrabs | [digging sand with hands.WAV](https://freesound.org/s/662864/) | schneidi67 | crab-sand-sucks 04 |
+| fordcrabs | [Fish flopping over on sand](https://freesound.org/s/679389/) | adviseme333 | crab-falls-on-its-back 02 |
+| fordcrabs | [Watermelon Ripping](https://freesound.org/s/697398/) | CJspellsfish | crab-shell-breaks 02 |
+| fordcrabs | [Cutting Ripe Watermelon](https://freesound.org/s/752214/) | qubodup | crab-shell-breaks 04 |
+| fordcrabs | [Crab - Legs](https://freesound.org/s/770031/) | Vrymaa | crab-claws-meet 01 |
+| fordcrabs | [Water - Shallow, splash](https://freesound.org/s/770033/) | Vrymaa | crab-feet-in-water 01 |
+| fordcrabs | [Water Melon Stabs and impacts](https://freesound.org/s/841318/) | Cam_Alexander | crab-shell-hit 01 |
+| fordcrabs | [Objects, mis, seashells, handling, movement, dropping, rattling, shifting](https://freesound.org/s/853538/) | Oldome | crab-shell-on-pebbles 02 |
+| fordcrabs | [Wet Muddy Squelching – Thick Sticky Organic Sounds](https://freesound.org/s/888367/) | Audio_Opus | crab-sand-sucks 02 |
+| fordcrabs | [R21-39-Nut Shells Breaking.flac](https://archive.org/details/Red_Library_Foley_Props_4) | USC School of Cinematic Arts / Sunset Editorial | crab-shell-breaks 01, crab-shell-hit 02 |
+| fordcrabs | [R28-56-Sand Bags Dropped onto Wood Floor.flac](https://archive.org/details/Red_Library_Impacts) | USC School of Cinematic Arts / Sunset Editorial | crab-falls-on-its-back 04 |
+| fordcrabs | [R27-11-Water Splash Into and Out of Tub..flac](https://archive.org/details/Red_Library_Water_2) | USC School of Cinematic Arts / Sunset Editorial | crab-bursts-up 01 |
+| fordcrabs | [R22-29-Wood Sticks - Foley.flac](https://archive.org/details/Red_Library_Foley_Props_2) | USC School of Cinematic Arts / Sunset Editorial | crab-claws-meet 02 |
