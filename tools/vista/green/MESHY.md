@@ -54,3 +54,24 @@ What it takes, as for the Foreman (`../world-foes/README.md`): `1_shape.mjs` wit
 A person with the Smith's settings 40, the carried thing 30: **70 each, 280 for the fur trader, caravan master, miller and herb seller with their things**. One second try for every body: 160 more, 440 at most. The balance is 1,896.
 
 Before they are sent: the face is a tenth of the sheet's height, so the service sees little of it. Sheets with a larger head, or a close view of the head as a third picture, may cure eyes and hair; that is a guess, not tried. Try it on the Smith first (40). The herb seller is the hardest: loose red hair, and a young, pretty face forgives nothing that an old smith's does.
+
+# The townspeople: where it stopped (2 January 2027, evening)
+
+Budget of the job 480 credits; **spent 40**, balance 1,856. No generation is running.
+
+| For | Input | Task | Credits | State |
+|---|---|---|---|---|
+| Herb seller | front, back, head close-up (crop of the front sheet, 390,0 to 730,340, enlarged to 1024) | 01a2d61e-014e-70c7-897e-0d3ab47aa792 | 40 | downloaded, `raw/woman/woman.glb` (114 MB); settings as the Smith's |
+
+`T` = `A:\ProjectBlessed\tmp\agent193`: `raw` the originals, `in` the pictures to send, ready and under plain names (`woman`, `trader` = fur trader, `rider` = caravan master, `miller`; each -front -back -head -thing), `w` the scripts (`r.py` Blender look, `pic.sh <name> <height>` four views of a raw model, `thin.mjs` simple cut, `game.mjs` the game's light and cameras, `sheet.py` contact sheets).
+
+**Herb seller, seen only in Blender, not in the game.** Her face is young, pretty and like the picture, eyes right: the head close-up works, she needs no second try for her face. To mend by hand: the freckles are far too many and sit like a net on forehead and cheeks; from the side the nose looks long and thick; hair reads as cords with a dotted pattern, a few locks as loops of wire; the sprig is a brown coral; neck and ribbon show the scale pattern.
+
+**The Smith: nothing on him is changed yet.** The owner keeps him, BOTH eyes blind; no second generation. What was found out: his colour picture is in hundreds of scraps, so he cannot be mended in the flat picture; his normal picture is almost empty, so most of the cracks must sit in the colour and the shape. Plan:
+1. `../shore-foes/1_shape.mjs` (h1.85, +z); work on the dense model, by place on the body, not by picture.
+2. Whiskers: press the clumps on jaw and cheeks back to the skin, keep the moustache and its two hanging ends.
+3. Colour: lay the approved front sheet on face and moustache from the front, take the fine cracks out of the skin of face and arms, tone toward the sheet; apron lighter with its rust-brown wear.
+4. Eyes: both clouded with a faint iris and a wet lid line, the same on both sides.
+5. `5_near.mjs` about 30,000, a new unwrap with more room for the head, `6_bake.py` at 2K, then `game/vista/assets/town/people/`.
+
+**Next:** the Smith by the plan; the herb seller's mending and her basket (30); then trader, rider, miller (40 each) and their things (30 each): 240 more, 280 in all, and one retry per body still fits into 480. Then one sheet per person; the Smith's with his face before (`T/out/g-face.jpg`) and after.
