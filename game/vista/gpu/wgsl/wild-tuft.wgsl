@@ -4,8 +4,4 @@ struct Tuft{p:vec3f,own:u32,b:vec4f,c:vec4f}// where, its own number | how high,
 struct Lawn{r:vec4f,m:vec4f,l:vec4f,h:vec4f,w:vec4f,o:vec4f,q:vec4f}
 fn stir(n:u32)->u32{let s=n*747796405u+2891336453u;let w=((s>>((s>>28u)+4u))^s)*277803737u;return(w>>22u)^w;}
 fn die(n:u32)->f32{return f32(stir(n)>>8u)/16777216.;}
-/* the ragged line of every border and the tufts that creep over it, as gpu/wild/ground.js paints them (m, tuftsAt): blades stand on the same ones. N: the noise. p: metres of the plan */
-fn sH(a:f32,b:f32)->f32{var q=fract(vec3f(a,b,a)*vec3f(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-fn tuftsAt(p:vec2f,size:f32,seed:f32)->f32{var o=0.;for(var k=0;k<3;k++){let t=f32(k);let a=.52+t*.81+seed;let c=size*select(select(.34,.58,k==1),1.,k==0);let q=vec2f(p.x*cos(a)+p.y*sin(a),p.y*cos(a)-p.x*sin(a))/c+t*13.7+seed;let i=floor(q);let n=i.x+i.y*61.;if(sH(n,t*5.+seed)>.66){continue;}let r=.24+.20*sH(n,t+31.);let m=fract(q)-.5-(vec2f(sH(n,t+3.),sH(n,t+9.))-.5)*(.98-2.*r);let g=sH(n,t+17.)*6.2832;let e=vec2f(m.x*cos(g)+m.y*sin(g),(m.y*cos(g)-m.x*sin(g))*(1.+.7*sH(n,t+23.)));o=max(o,1.-length(e)/r);}return o;}
-fn margin(N:texture_2d<f32>,p:vec2f)->vec2f{let w=p+(textureSampleLevel(N,sRep,p*.43,0.).rg-.5)*.55;let a=textureSampleLevel(N,sRep,vec2f(w.x*.857+w.y*.515,w.y*.857-w.x*.515)*.089,0.).r;let b=textureSampleLevel(N,sRep,vec2f(w.x*.423+w.y*.906,w.y*.423-w.x*.906)*.27,0.).gb;return vec2f((a-.5)*.95+(b.x-.5)*.75+(b.y-.5)*.30,tuftsAt(w,.74,0.));}
 fn gusts(p:vec2f,o:f32,w:vec2f)->f32{return smoothstep(.40,.80,textureSampleLevel(tGust,sRep,vec2f((dot(p,w)-o)*.0125,dot(p,vec2f(-w.y,w.x))*.0085+o*.0011),0.).r);}
