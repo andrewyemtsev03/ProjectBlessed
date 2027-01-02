@@ -8,7 +8,7 @@
    The Shore Gate is open. The others hang their chains, inside and, for who comes along from the country, outside as well (CHAINS). To open one: take its line away and look at barred() below */
 import * as THREE from 'three';import {vec3} from 'three/tsl';
 import {ARMS,RIM as SQUARE,WALK,END,FAR,fall} from '../town-bridge.js';import {dir,polar,RAD} from '../town-shapes.js';import {open,half} from '../../js/town-streets.js';import {RIM} from '../../js/wild/town-rim.js';import {STRETCHES,Stretch} from '../../js/wild/dress/plan.js';import {edge,rimY,kept,NOUGHT,SKIN} from '../../js/wild/rim.js';import {gather} from '../stone.js';import {Water as Falls,Smoke} from '../town-water.js';
-export const FILES=['town-water','town-smoke','wild-town-at'],START=[5.9,-6.5];
+export const FILES=['town-water','town-smoke','wild-town-at'],/* his life begins where it does on the town's own page (js/place-town.js: FIRST) */START=[-9.05,4.23];
 const SHORE=ARMS.find(a=>a.id==='shore'),/* metres out on that arm to which its own paving goes; there the road's slabs begin */HEAD=108.6,CHAINS={shore:[],...Object.fromEntries(ARMS.filter(a=>!open(a)).map(a=>[a.id,[WALK+.45,103.4]]))};
 /* metres round him of the town that the rays run through, and how many triangles at most; from how far the hearth and the gulls are seen */const ROUND=38,MOST=95000,SEEN=44,FLY=170;
 const rest=()=>new Promise(f=>setTimeout(f));
