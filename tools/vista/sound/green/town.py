@@ -59,10 +59,14 @@ S_ = {
  'links': lambda: cut_('smithy-links', ((2, 5.71, 6.19, .004, .2), (2, 7.34, 7.74, .004, .16), (2, 8.93, 9.44, .004, .2), (1, 7.15, 7.50, .004, .15, 1, -2)), 45, 5000, 8, 5, -3),
  # ---- THE CRANE HOUSE
  'wheel': lambda: cut_('crane-wheel', ((3, 12.52, 13.36, .05, .25), (3, 13.94, 15.21, .05, .35), (4, .15, 1.40, .05, .35, 1, -2)), 45, 4200, 8, 5, -3),
- 'strain': lambda: cut_('crane-rope', ((1, 4.09, 4.50, .02, .12), (2, 12.54, 13.37, .04, .25), (2, 14.76, 15.84, .04, .3)), 110, 6000, 8, 6),
- 'shaft_drip': lambda: cut_('crane-drips', ((1, 18.84, 19.32, .004, .2), (1, 20.83, 21.60, .004, .25), (4, 7.21, 8.06, .01, .3, 1, -2)), 220, 7000, 10, 5),
+ 'strain': lambda: strains(),
+ # (no drips: in her seconds of crane-drips 01 there is a bird call and hardly a drop. To be added when one is found that falls)
  # boards over a drop: other contacts than the North road's logs, each with the small movement of the sole that belongs to it
  'planks': lambda: feet('crane-planks', ((1, 2.70, 7.20), (1, 9, 15.20), (1, 19.80, 26.80), (2, 6.02, 9.51), (3, 7.70, 9.95)), 55, 8500, .46, .34, 8, -2, out=((1, 6.84), (2, 9.38)))}
+def strains():
+    """ninth round: the rope ticked like a ratchet and ran up into a buzz. Single catches, lower, and a rope's own pause between them: nothing here comes twice at the same distance"""
+    A = lambda r: cut_('crane-rope', ((1, 4.295, 4.44, .004, .09, r),), 110, 5000, 10, 6)[0][0]; B = lambda r: cut_('crane-rope', ((2, 12.872, 12.912, .003, .02, r),), 110, 5000, 10, 6)[0][0]; C = lambda r: cut_('crane-rope', ((2, 12.69, 12.735, .003, .025, r),), 110, 5000, 10, 6)[0][0]
+    return [(x, 0) for x in (A(.8), add((B(.7), 0, -4), (A(.72), .31, 0)), add((A(.86), 0, 0), (C(.66), .47, -7)), add((C(.72), 0, -2), (B(.6), .23, -6)))]
 LESS = {('wings', 1): -2}      # dB, by her word
 def one(j):
     n, k = j
