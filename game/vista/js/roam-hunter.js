@@ -1,0 +1,2 @@
+// The Night Hunter at a lone spot of a place to roam. His fight: fight-hunter.js. The spot is the fern he sits in, rotationY the way the glade opens before him. He lets everybody by who stays 9 m away from that fern; he follows nobody out of his glade, never heals, and what is cut stays cut (card: design/world/first-green/creatures.md)
+export default{id:'nighthunter',name:'The Night Hunter',leash:19,patience:2,sees:9,view:'far',clock:true,load:()=>import('./fight-hunter.js'),settle:(M,at,back)=>M.settle(at,back),homeward:M=>M.homeward(),may:M=>M.m.still};
