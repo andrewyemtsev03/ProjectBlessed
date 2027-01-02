@@ -86,7 +86,7 @@ def fray(node,at,d,R,r=.055,n=15,L=.55,down=.0,floor=None):# a rope's end come a
     return o
 # ================= pictures
 def ground_pictures():
-    E=pic('yard-ground');E=tone(E,.9,.76,(1.05,1.0,.925));S=E.shape[0]
+    E=pic('yard-ground');E=cl(E.mean()*(E/E.mean())**2.1);E=tone(E,.9,.76,(1.05,1.0,.925));S=E.shape[0]
     def lay(w,h,px,seed,wrap):# turned pieces of the painted two metres, each running out into the next
         R=rnd(seed);k=int(2*px);P=im(E).resize((k,k),Image.LANCZOS);t=np.asarray(P,'f4')/255;C=np.tile(np.concatenate([np.concatenate([t,t[:,::-1]],1),np.concatenate([t[::-1],t[::-1,::-1]],1)]),(h//k//2+1,w//k//2+1,1))[:h,:w].copy()
         for i in range(int(w*h/px/px*1.9)):
@@ -96,20 +96,18 @@ def ground_pictures():
     R=rnd(3);w=1024;C=lay(w,w+256,410,2,True);t=cl(np.arange(256)/255)[:,None,None];C[:256]=C[:256]*t+C[w:w+256]*(1-t);C=C[:w];g=np.pad(C,((8,8),(8,8),(0,0)),'wrap');gx,gy=relief(g,np.ones(g.shape[:2]),2.6,1.1);write('chip',C,np.ones((w,w)),gx[8:-8,8:-8],gy[8:-8,8:-8])
     # patches of ground, edges crumbling out
     for name,W,D,seed in(('yard_ground',5.,3.8,5),('yard_ground_b',4.2,2.4,9)):
-        px=400;w,h=int(W*px),int(D*px);R=rnd(seed);C=lay(w,h,px,seed,False);yy,xx=np.mgrid[0:h,0:w].astype('f4');u=(xx+.5)/w*2-1;v=(yy+.5)/h*2-1;rim=1-(abs(u)**2.4+abs(v)**2.4)**(1/2.4);e=rim+(noise(h,w,px*.6,R)-.5)*.34+(noise(h,w,px*.17,R)-.5)*.22-.14;A=cl((e+(noise(h,w,px*.028,R)-.5)*.55)/.05);A[rim<.02]=0;C=C*(.90+.10*cl(e/.3))[...,None]*(1+(noise(h,w,px*.8,R)[...,None]-.5)*.14);gx,gy=relief(C,np.ones((h,w)),2.2,1.2);write(name,C,A,gx,gy)
+        px=400;w,h=int(W*px),int(D*px);R=rnd(seed);C=lay(w,h,px,seed,False);yy,xx=np.mgrid[0:h,0:w].astype('f4');u=(xx+.5)/w*2-1;v=(yy+.5)/h*2-1;rim=1-(abs(u)**2.4+abs(v)**2.4)**(1/2.4);e=rim+(noise(h,w,px*.6,R)-.5)*.34+(noise(h,w,px*.17,R)-.5)*.22-.14;A=cl((e+(noise(h,w,px*.028,R)-.5)*.55)/.05);A[rim<.02]=0;C=C*(.90+.10*cl(e/.3))[...,None]*(1+(noise(h,w,px*.8,R)[...,None]-.5)*.14);gx,gy=relief(C,np.ones((h,w)),2.2,1.2);write(name,C,np.ones((h,w)),gx,gy)
     # the track: u along it, repeats every six metres; v across, five metres and twenty
     px=341;w,h=2046,int(5.2*px);R=rnd(21);C=lay(w,h,px,7,True);v=((np.arange(h)+.5)/h-.5)*5.2;V=np.broadcast_to(v[:,None],(h,w));wb=(noise(h,w,px*.9,R,True)-.5)*.10+(noise(h,w,px*.13,R,True)-.5)*.05;rut=np.zeros((h,w),'f4');ber=rut.copy()
     for z in(-1.6,1.6):d=abs(V-z+wb);rut=np.maximum(rut,cl((.27-d)/.07));ber=np.maximum(ber,np.exp(-((d-.37)/.085)**2))
     # the beams grind the chips to meal and draw it out along the rut; the feet of the haulers tread the middle and the sides
     k=121;q=np.concatenate([C[:,-k:],C,C[:,:k]],1);cs=np.cumsum(q,1,dtype='f8');sm=((cs[:,2*k//2+k:][:,:w]-cs[:,:w])/(2*k//2+k)).astype('f4');line=np.repeat(noise(h,1,2.2,R),w,1);meal=sm*(1.17+.36*(line[...,None]-.5))
-    C=C*(1-rut[...,None]*.86)+meal*rut[...,None]*.86;C*=(1+.10*ber)[...,None];edge=cl((abs(V)-2.02)/.58);foot=noise(h,w,px*.34,R,True);C*=(.95-.16*(foot-.5)*(1-rut)*(1-edge))[...,None];e=1-edge+(noise(h,w,px*.5,R,True)-.5)*.5+(noise(h,w,px*.03,R,True)-.5)*.5;A=cl((e-.42)/.10);A[abs(V)>2.56]=0;ho=-rut*.055+ber*.04;g=np.pad(C,((0,0),(8,8),(0,0)),'wrap');gx,gy=relief(g,np.ones(g.shape[:2]),2.0,1.2);gx,gy=gx[:,8:-8]*(1-.5*rut),gy[:,8:-8]*(1-.3*rut);gy=gy+np.gradient(ho,axis=0)*px*.9*.5;write('track',C,A,gx,gy)
-    # a track's end: the same, running out
-    u=np.arange(w)[None,:]/w;A2=A*cl((1-u-(noise(h,w,px*.35,R)-.5)*.5-(noise(h,w,px*.03,R)-.5)*.35-.12)/.12);write('track_end',C,A2,gx,gy)
+    C=C*(1-rut[...,None]*.86)+meal*rut[...,None]*.86;C*=(1+.10*ber)[...,None];edge=cl((abs(V)-2.02)/.58);foot=noise(h,w,px*.34,R,True);C*=(.95-.16*(foot-.5)*(1-rut)*(1-edge))[...,None];e=1-edge+(noise(h,w,px*.5,R,True)-.5)*.5+(noise(h,w,px*.03,R,True)-.5)*.5;A=cl((e-.42)/.10);A[abs(V)>2.56]=0;ho=-rut*.055+ber*.04;g=np.pad(C,((0,0),(8,8),(0,0)),'wrap');gx,gy=relief(g,np.ones(g.shape[:2]),2.0,1.2);gx,gy=gx[:,8:-8]*(1-.5*rut),gy[:,8:-8]*(1-.3*rut);gy=gy+np.gradient(ho,axis=0)*px*.9*.5;write('track',C,np.ones((h,w)),gx,gy)
 def stone_picture():
     E=tone(pic('yard-break'),.85,.82,(1.05,1,.90));n=E.shape[0];m=n//8;C=E[:n-m].copy();t=cl(np.arange(m)/m)[:,None,None];C[:m]=C[:m]*t+E[n-m:]*(1-t);D=C[:,:n-m].copy();t=t.transpose(1,0,2);D[:,:m]=D[:,:m]*t+C[:,n-m:]*(1-t);D=np.asarray(im(D).resize((1024,1024),Image.LANCZOS),'f4')/255;g=np.pad(D,((8,8),(8,8),(0,0)),'wrap');gx,gy=relief(g,np.ones(g.shape[:2]),2.2,1.6);write('broken',D,np.ones((1024,1024)),gx[8:-8,8:-8],gy[8:-8,8:-8])
 def break_pictures():# what was broken today: rubble (a metre and a quarter), a split face (half a metre)
-    for n,w,k in(('rubble',.55,2.6),('split',.60,4.2)):
-        E=pic('rock-'+n);m=E.shape[0]//10;t=cl(np.arange(m)/m)[:,None,None];C=E[:-m].copy();C[:m]=C[:m]*t+E[-m:]*(1-t);D=C[:,:-m].copy();t=t.transpose(1,0,2);D[:,:m]=D[:,:m]*t+C[:,-m:]*(1-t);D=np.asarray(im(D).resize((1024,1024),Image.LANCZOS),'f4')/255;D=cl(D.mean()*(D/D.mean())**(1.15 if n=='rubble' else 1.9));D=tone(D,.8,w/float(D.mean()),(1.03,1.,.925));D=D/D.mean((0,1))*w*np.array([1.075,1.,.85]);g=np.pad(D,((8,8),(8,8),(0,0)),'wrap');gx,gy=relief(g,np.ones(g.shape[:2]),k,1.2);write(n,D,np.ones((1024,1024)),gx[8:-8,8:-8],gy[8:-8,8:-8])
+    for n,w,k in(('rubble',.58,2.6),('split',.63,4.2)):
+        E=pic('rock-'+n);m=E.shape[0]//10;t=cl(np.arange(m)/m)[:,None,None];C=E[:-m].copy();C[:m]=C[:m]*t+E[-m:]*(1-t);D=C[:,:-m].copy();t=t.transpose(1,0,2);D[:,:m]=D[:,:m]*t+C[:,-m:]*(1-t);D=np.asarray(im(D).resize((1024,1024),Image.LANCZOS),'f4')/255;D=cl(D.mean()*(D/D.mean())**(1.15 if n=='rubble' else 1.9));D=tone(D,.8,w/float(D.mean()),(1.03,1.,.925));D=D/D.mean((0,1))*w*np.array([1.065,1.,.89]);g=np.pad(D,((8,8),(8,8),(0,0)),'wrap');gx,gy=relief(g,np.ones(g.shape[:2]),k,1.2);write(n,D,np.ones((1024,1024)),gx[8:-8,8:-8],gy[8:-8,8:-8])
 def wood_pictures():# left: bark-less timber, three wide four high..: upper three quarters the wood (grain along u, repeats), under it the four ends
     E=tone(pic('yard-wood'),.95,.86,(1.02,1,.97));n=E.shape[0];m=n//8;C=E[:,:n-m].copy();t=cl(np.arange(m)/m)[None,:,None];C[:,:m]=C[:,:m]*t+E[:,n-m:]*(1-t);D=C[:n-m].copy();t=t.transpose(1,0,2);D[:m]=D[:m]*t+C[n-m:]*(1-t);D=np.asarray(im(D).resize((1024,1024),Image.LANCZOS),'f4')/255;g=np.pad(D,((8,8),(8,8),(0,0)),'wrap');gx,gy=relief(g,np.ones(g.shape[:2]),2.4,1.);write('timber',D,np.ones((1024,1024)),gx[8:-8,8:-8],gy[8:-8,8:-8])
     F=tone(np.asarray(Image.open(os.path.join(art,'yard-ends.webp')).convert('RGB').resize((1024,1024),Image.LANCZOS),'f4')/255,.9,.84);gx,gy=relief(F,np.ones((1024,1024)),2.,1.);write('ends',F,np.ones((1024,1024)),gx,gy)
@@ -172,28 +170,42 @@ def king_hair():# on king_trunk: silver hair caught in the torn wood and under t
                 for e in(-1,1):P.append(b+s*e*w*.5*(.55+.6*t));U.append(((q+.5+e*.47)/6,1-t*.98-.01));n_.append(unit(np.array([0,1.,0])+d*.3+s*e*.25))
             I=[(k*2+a_,k*2+b_,k*2+c_) for k in range(4) for a_,b_,c_ in((0,1,3),(0,3,2))];P=np.array(P);c=R.uniform(.60,.95)*np.array([1.08,1.02,.92]);p=part('hair','hair',P,n_,U,I,c);L.append(p);m={**p,'P':p['P']-np.array([0,.004,0],'f4'),'I':p['I'][:,::-1].copy()};L.append(m)
     write_model('king_trunk',L)
-def strewn(node,skin,R,n,put,size,mid=(.5,.5)):# chips lying on a ground piece, in a whole part of its own picture; size: metres the picture spans
+sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(cl((np.asarray(x,float)-a)/(b-a)))
+def rough2(x,z,R,cells,per=0.):# uneven, -1 to 1: waves of these lengths; per: comes round after so many metres along x
+    o=0.
+    for c,k in cells:
+        for _ in range(3):a=R.uniform(0,6.28);fx,fz=math.cos(a)/c,math.sin(a)/c;fx=round(fx*per)/per if per else fx;o=o+k/3*np.sin(2*np.pi*(x*fx+z*fz)+R.uniform(0,6.28))*1.5
+    return o
+# AN EDGE IS EARTH AND STONE, never a hole in a picture: the sheet thins down into the ground, uneven as it is, so that the ground's own line cuts it; there it has the colour of the yard's floor, and loose chips lie on beyond it
+FLOOR,SHEET=np.array([.545,.535,.51]),np.array([.60,.60,.585])
+def scatter(node,R,n,at,lo=.04,hi=.17):# loose chips; at(i) -> x, y, z
     L=[]
-    for i in range(n):
-        a=.08+.24*R.random()**2.;q=stone(R,a,9,.5,1.);q.update(node=node,skin=skin,U=((q['U']-q['U'].mean(0))*.8/np.array(size)+np.array(mid)+R.uniform(-.06,.06,2)).astype('f4'),C=(np.ones_like(q['P'])*R.uniform(.52,1.16)).astype('f4'));L.append(move(q,rot('y',R.uniform(0,6.28))@rot('x',R.normal()*.16),np.add(put(i),(0,a*.09,0))))
+    for i in range(n):a=lo+(hi-lo)*R.random()**2.4;p=at(i);q=shard(R,a,.30*R.uniform(.6,1.2),R.uniform(.62,.98));q['node']=node;L.append(move(q,rot('y',R.uniform(0,6.28))@rot('x',R.normal()*.14),(p[0],p[1]+a*.07,p[2])))
     return L
-def flat(name,skin,W,D,nx=14,h0=.030):
-    nz=round(nx*D/W);R=rnd(3);u,v=np.meshgrid(np.arange(nx+1)/nx,np.arange(nz+1)/nz);e=np.maximum(abs(u*2-1),abs(v*2-1));r2=rnd(21)
-    def put(i):t=r2.uniform(0,6.28);k=r2.random()**.6*.86;return(math.cos(t)*k*W/2,h0,math.sin(t)*k*D/2)
-    y=h0+(1-e)*.014*R.random(u.shape)-cl(e-.78,0)*.17;P=np.stack([(u-.5)*W,y,(v-.5)*D],-1);o=(np.arange(nz)[:,None]*(nx+1)+np.arange(nx)).ravel();write_model(name,strewn('ground',skin,rnd(22),round(W*D*5),put,(W,D))+[part('ground',skin,P,np.broadcast_to([0,1,0],P.shape),np.stack([u,v],-1),np.concatenate([np.stack([o,o+nx+1,o+1],1),np.stack([o+1,o+nx+1,o+nx+2],1)]))])
+def flat(name,skin,W,D,seed=3,h0=.032):
+    R=rnd(seed);nt=int((W+D)*26);ph=R.uniform(0,6.28,8);t=np.arange(nt+1)/nt*2*np.pi;rim=lambda t:.87+.060*np.sin(2*t+ph[0])+.045*np.sin(3*t+ph[1])+.035*np.sin(5*t+ph[2])+.028*np.sin(9*t+ph[3])+.020*np.sin(16*t+ph[4])+.016*np.sin(27*t+ph[5])
+    se=lambda t:(abs(np.cos(t))**2.3+abs(np.sin(t))**2.3)**(-1/2.3);r=np.r_[0,.16,.32,.48,.60,np.linspace(.68,1.10,12)];T,Q=np.meshgrid(t,r);k=Q*rim(T)*se(T);X=np.cos(T)*k*W/2;Z=np.sin(T)*k*D/2;fine=rough2(X,Z,rnd(seed+1),[(.55,.5),(.24,.5),(.13,.4)]);Y=h0*(1-sm(.62,1.,Q))+.012*fine*(1-.5*sm(1,1.1,Q))-.10*np.maximum(Q-.93,0);Y[:,-1]=Y[:,0];e=sm(.55,.98,Q);col=((1-e)[...,None]*SHEET+e[...,None]*FLOOR)*(1+.09*fine[...,None])
+    o=(np.arange(len(r)-1)[:,None]*(nt+1)+np.arange(nt)).ravel();g=part('ground',skin,np.stack([X,Y,Z],-1),np.broadcast_to([0,1,0],X.shape+(3,)),np.stack([X/W+.5,Z/D+.5],-1),np.concatenate([np.stack([o,o+nt+1,o+1],1),np.stack([o+1,o+nt+1,o+nt+2],1)]),col.reshape(-1,3))
+    def at(i):
+        a=R.uniform(0,6.28);q=(.90+R.normal()*.11) if i%5<3 else math.sqrt(R.random())*.9;k=q*rim(a)*se(a);return(math.cos(a)*k*W/2,h0*float(1-sm(.62,1.,q)),math.sin(a)*k*D/2)
+    write_model(name,scatter('ground',R,round(W*D*9),at)+[g])
 RC=12.
 def tracks():
-    v=np.unique(np.r_[np.linspace(-2.6,2.6,15),[s*(1.6+d) for s in(-1,1) for d in(-.50,-.40,-.34,-.27,-.18,0,.18,.27,.34,.40,.50)]]);d=np.minimum(abs(v-1.6),abs(v+1.6));y=.070-.050*cl((.30-d)/.10)+.035*np.exp(-((d-.37)/.08)**2)-.05*cl((abs(v)-2.05)/.25)
-    for name,skin,bent in(('sledge_track','track',0),('sledge_track_bend','track',1),('sledge_track_end','track_end',0)):
-        n=24;u=np.arange(n+1)/n;X,V=np.meshgrid((u-.5)*6,v,indexing='ij');Y=np.broadcast_to(y,X.shape).copy()
-        if 'end' in name:Y-=cl((X-1.6)/1.4)*.075
-        g=np.gradient(y,v);N=np.stack([np.zeros_like(X),np.ones_like(X),-np.broadcast_to(g,X.shape)*.8],-1);P=np.stack([X,Y,V],-1)
+    v=np.unique(np.r_[np.linspace(-1.2,1.2,7),[s*(1.6+d) for s in(-1,1) for d in(-.40,-.34,-.27,-.18,0,.18,.27,.34,.40)],[s*d for s in(-1,1) for d in np.linspace(2.06,2.60,11)]]);prof=lambda v:(lambda d:.062-.046*cl((.30-d)/.10)+.032*np.exp(-((d-.37)/.08)**2))(np.minimum(abs(v-1.6),abs(v+1.6)))
+    for name,bent in(('sledge_track',0),('sledge_track_bend',1),('sledge_track_end',0)):
+        end='end' in name;u=np.unique(np.r_[np.linspace(0,1,73),np.linspace(.70,1,31)]) if end else np.linspace(0,1,73);n=len(u)-1;X,V=np.meshgrid((u-.5)*6,v,indexing='ij')
+        fine=rough2(X,V,rnd(77),[(.6,.5),(.26,.5),(.14,.4)],6.);wob=rough2(X,V*.0,rnd(78),[(2.,.6),(.7,.5),(.3,.35)],6.)*.13
+        out=sm(2.00,2.42,abs(V)+wob)# how far out of it
+        if end:out=np.maximum(out,sm(1.0,2.62,X+rough2(X*0,V,rnd(79),[(1.6,.6),(.6,.5),(.3,.3)])*.34+.5*(1-sm(.1,.5,np.minimum(abs(V-1.6),abs(V+1.6))))*-1))
+        y=lambda:prof(V)*(1-out)+.011*fine*(.35+.65*sm(.1,.6,out))-.030*sm(.72,1.,out);Y=y();e=sm(.25,.9,out)[...,None];col=((1-e)*SHEET+e*FLOOR)*(1+.07*fine[...,None]);g=np.gradient(prof(v),v);N=np.stack([np.zeros_like(X),np.ones_like(X),-np.broadcast_to(g,X.shape)*.8*(1-out)],-1);P=np.stack([X,Y,V],-1)
+        bend=lambda x,h,q:(math.sin(x/RC)*(RC+q),h,math.cos(x/RC)*(RC+q)-RC)
         if bent:a=X/RC;P=np.stack([np.sin(a)*(RC+V),Y,np.cos(a)*(RC+V)-RC],-1);N=np.stack([np.sin(a)*N[...,2],N[...,1],np.cos(a)*N[...,2]],-1)
-        r2=rnd(31+len(name))
-        def put(i):
-            x=r2.uniform(-2.9,1.6 if 'end' in name else 2.9);q=r2.uniform(-1.22,1.22) if i%4 else r2.choice([-1,1])*r2.uniform(1.95,2.35);h=float(np.interp(q,v,y))
-            return(math.sin(x/RC)*(RC+q),h,math.cos(x/RC)*(RC+q)-RC) if bent else(x,h,q)
-        m=len(v);o=(np.arange(n)[:,None]*m+np.arange(m-1)).ravel();write_model(name,strewn('track',skin,rnd(41+len(name)),150,put,(6.,5.2),(.35,.5))+[part('track',skin,P,N,np.stack(np.broadcast_arrays(u[:,None],V/5.2+.5),-1),np.concatenate([np.stack([o,o+m,o+1],1),np.stack([o+1,o+m,o+m+1],1)]))])
+        R=rnd(41+len(name))
+        def at(i):
+            c=i%4;x=R.uniform(-2.9,1.5 if end else 2.9);q=R.uniform(-1.2,1.2) if c==0 else R.choice([-1,1])*(2.28+R.normal()*.13)
+            if end and i%3==0:x=2.2+R.normal()*.42;q=R.uniform(-2.3,2.3)
+            j=int(cl(np.searchsorted((u-.5)*6,x),0,n));h=max(0.,float(np.interp(q,v,Y[j])));return bend(x,h,q) if bent else(x,h,q)
+        m=len(v);o=(np.arange(n)[:,None]*m+np.arange(m-1)).ravel();write_model(name,scatter('track',R,230 if end else 180,at)+[part('track','track',P,N,np.stack(np.broadcast_arrays(u[:,None],V/5.2+.5),-1),np.concatenate([np.stack([o,o+m,o+1],1),np.stack([o+1,o+m,o+m+1],1)]),col.reshape(-1,3))])
 def ball(k):
     h=ConvexHull(unit(np.array([(0,a,b*1.618034) for a in(-1,1) for b in(-1,1)]+[(a,b*1.618034,0) for a in(-1,1) for b in(-1,1)]+[(b*1.618034,0,a) for a in(-1,1) for b in(-1,1)])));V=[tuple(v) for v in h.points];T=[]
     for t in h.simplices:
@@ -346,6 +358,6 @@ def lashing():# over `block` at y 1.35 on `sledge`, same place and turn as both
     for x,dx in((-1.10,-.2),(2.15,.25)):# loose ends
         o,i,y=beam(x,1);C=spline([(x,y-.45,o+.05),(x+dx*.3,y-.75,o+.11),(x+dx*.7,.12,o+.20),(x+dx*1.6,.05,o+.50),(x+dx*3.6,.05,o+.66)],.08);L.append(tube('ropes','rope',C,r));L+=fray('ropes',C[-1],C[-1]-C[-3],R,r,10,.25,0,0.)
     write_model('sledge_lashing',L)
-MODELS=dict(king_ropes=king_ropes,king_rope_ends=king_rope_ends,king_hair=king_hair,ground=lambda:(flat('yard_ground','yard_ground',5.,3.8),flat('yard_ground_b','yard_ground_b',4.2,2.4)),tracks=tracks,heaps=heaps,timber=timber,wedges=wedges,rollers=block_on_rollers,lashing=lashing);PICS=dict(p_ground=ground_pictures,p_stone=stone_picture,p_break=break_pictures,p_wood=wood_pictures,p_hair=hair_picture,p_worn=groove_picture)
+MODELS=dict(king_ropes=king_ropes,king_rope_ends=king_rope_ends,king_hair=king_hair,ground=lambda:(flat('yard_ground','yard_ground',5.,3.8),flat('yard_ground_b','yard_ground_b',4.2,2.4,9)),tracks=tracks,heaps=heaps,timber=timber,wedges=wedges,rollers=block_on_rollers,lashing=lashing);PICS=dict(p_ground=ground_pictures,p_stone=stone_picture,p_break=break_pictures,p_wood=wood_pictures,p_hair=hair_picture,p_worn=groove_picture)
 if __name__=='__main__':# a word or more: only those
     ask=sys.argv_;[f() for n,f in {**PICS,**MODELS}.items() if not ask or n in ask]
