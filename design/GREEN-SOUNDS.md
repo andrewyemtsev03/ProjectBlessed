@@ -103,7 +103,7 @@ In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings
 
 In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recordings to choose from lie in seven folders (the listener has picked from them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). `roam-ropeman.js` tells every moment already; what is cut goes into a file of its own beside `ropeman-snd.js`, held, with the same names.
 
-**Cut, heard three times, the release and the hook made a fourth time, held (2027-01-02):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js`, loaded by `roam-ropeman.js`, answers the same words; while `ropemen` stands in `HELD` it is the borrowed voice. `&unheard=1` plays them.
+**In the game (2027-01-02, fifth round, the third drag in the sixth):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js`, loaded by `roam-ropeman.js`, answers the same words; were `ropemen` put back into `HELD`, it would be the borrowed voice again.
 
 - One crossing for each turn told, `rm-slow` below two turns a second and `rm-quick` above.
 - The cord jumps tight .25 s after `throws`, when the hook has flown (`NUMBERS.hook.flies`; if that changes, `FLIES` in the sound file goes with it). Has the hook caught him before, that jerk is the only one.
@@ -123,7 +123,7 @@ In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recording
 
 ## The Quarry King
 
-**Cut and HELD** (`quarryking`): `js/quarryking-own-snd.js`, `tools/vista/sound/green/king.py`. One line switches it on, in `fight-quarryking.js`: `import {KingSound} from './quarryking-own-snd.js'`. The drag and the rope that goes round are still borrowed; on top of them his own catch, the rope leaving the ground, and one rush as the block crosses the hero. Before the roar all strands fall silent for a quarter of a second. What follows is the plan from before.
+**In the game (2027-01-02, sixth round):** `js/quarryking-own-snd.js`, `tools/vista/sound/green/king.py`; `quarryking` in `HELD` would take it out again. Only the rope that goes round is still borrowed; on top of them his own catch, the rope leaving the ground, and one rush as the block crosses the hero. Before the roar all strands fall silent for a quarter of a second. What follows is the plan from before.
 
 He is in the project since 6094a0a (card in `design/world/first-green/creatures.md`), every sound borrowed. Which names he needs, and how many of each, stands beside each line in `js/quarryking-snd.js` (`king-breath` 8, `king-sleep` 2, `king-cough` 6, `king-roar` 1 and so on): what is cut gets those names. Two are loops, `king-rope-air` and `king-block-drag`: there above all no tone and no hum that holds a pitch. Recordings to choose from lie in eleven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). The air round the block never holds a pitch; he beats his chest once, never in time; he roars once in the whole fight.
 
@@ -145,7 +145,7 @@ What nobody has found: a cough of a large animal close by; the hum of a heavy ro
 
 ## The Bough apes
 
-**Cut and HELD** (`apes`): `js/ape-own-snd.js`, `tools/vista/sound/green/apes.py`. One line switches it on, in `roam-ape.js` (load): `import('./ape-own-snd.js')`. Four hoots, not six. Still borrowed: the arms and the throw. What follows is the plan from before.
+**In the game (2027-01-02, fifth round):** `js/ape-own-snd.js`, `tools/vista/sound/green/apes.py`. Two hoots. Their arms and the throw are cut and held (`ape-arms`); so long those are a club's. What follows is the plan from before.
 
 They are in the project since e5119d2 (card in `design/world/first-green/creatures.md`), every sound borrowed; the wanted ones stand beside each line in `js/ape-snd.js`. Recordings to choose from lie in eight folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). Never a laugh, never a tune: so one hoot for each warning, never the same height twice running, and never two apes' hoots so close that they make a row.
 
@@ -167,7 +167,7 @@ What nobody has found: a cough of an ape close by and alone; palms on real earth
 
 ## The Foreman
 
-**Cut, held, not heard yet (2027-01-02):** `snd/fight/shore/fm-*`, by `tools/vista/sound/green/foreman.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md): fourth round). `js/foreman-own-snd.js` answers the same words; `fight-foreman.js` has to import it in the place of `foreman-snd.js`, and while `foreman` stands in `HELD` it is the borrowed voice. Its numbers, how often a piece of grinding, a link, a step comes, stand in `drags()`, `chain()` and `foot()`. The knock's approach is begun ahead by the times of `foreman-clips.js` (`wake` .52, `run_wind` .22): if those change, `s:wake` and `s:wind` go with them. The table below is the plan it was cut from.
+**In the game (2027-01-02, fifth round, the chain in the sixth):** `snd/fight/shore/fm-*`, by `tools/vista/sound/green/foreman.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md): fourth round). `js/foreman-own-snd.js` answers the same words as `foreman-snd.js`; were `foreman` put back into `HELD`, it would be the borrowed voice again. Its numbers, how often a piece of grinding, a link, a step comes, stand in `drags()`, `chain()` and `foot()`. The knock's approach is begun ahead by the times of `foreman-clips.js` (`wake` .52, `run_wind` .22): if those change, `s:wake` and `s:wind` go with them. The table below is the plan it was cut from.
 
 He is in the project since 8556df3 (card in `design/world/first-green/creatures.md`), every sound borrowed, and nothing at all fits his chain. The wanted names and numbers stand beside each line in `js/foreman-snd.js`. Recordings to choose from lie in ten folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). He has no voice; nothing of his rings.
 
@@ -197,7 +197,14 @@ Wired in `js/shore-place-snd.js` and in the game (the listener: KEEP, do not rai
 
 ## The town
 
-Wanted (list of Agent 189, 2027-01-02). Recordings are laid out for the listener in the media folder, `sources/<folder>`; nothing is cut and nothing is wired. Distances are metres out from the lift. Nothing musical. What moves and where: `gpu/town-stir.js`, `js/town-life.js`.
+Wanted (list of Agent 189, 2027-01-02). Recordings lie in the media folder, `sources/<folder>`. Distances are metres out from the lift. Nothing musical. What moves and where: `gpu/town-stir.js`, `js/town-life.js`.
+
+**Cut and HELD (2027-01-02):** `snd/place/town/`, by `tools/vista/sound/green/town.py` from the seconds the listener gave ([SOUND-REVIEW.md](SOUND-REVIEW.md): sixth round); played by `js/town-snd.js`, which `js/wild-snd.js` loads when he comes within 190 m of the lift and drops beyond 260 m (on the town's own page `js/more-snd.js` does). No other file had to change. Six names in `js/unheard.js`, each goes in by itself: `town-lift`, `town-water`, `town-work`, `town-wind`, `town-gulls`, `town-squeak`; `&unheard=1` plays them all.
+
+- Each sound stands where the thing stands (LOOPS and STIRS at the top of `town-snd.js`: arm, metres out, metres to the right, height). Whoever moves a thing in `town-life.js` moves it there as well.
+- The lift jerks with the picture, by the clock of `TAUT`. The loose shutters, the door and the gulls on the parapets are found by their names in the scene (`loose shutter`, `door ajar`, `gull on the parapet`) and asked how they move: a shutter knocks when it has come back to its wall, as hard as it came; the door creaks as it turns; wings are heard the moment a gull goes.
+- Cloth, ropes, scale, chaff, nets and signs ask the wind for their own place. In still air they are all but silent.
+- NOT in it: the potter's wheel (nobody has a whole runout; the wheel in the picture never stops anyway), the Smithy and the Crane House (their sources have not been heard yet), and the river and the great falls of the gorge, which nobody has asked for: inside the town they are silent.
 
 | where | sound | at | folder |
 |---|---|---|---|
