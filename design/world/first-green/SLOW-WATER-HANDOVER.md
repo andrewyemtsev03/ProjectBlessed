@@ -1,12 +1,19 @@
 # The Slow Water (piece 17): where it stands, 2 January 2027
 
-Files: `game/vista/js/wild/dress/slow-water.js` (the stretch), `js/slow-house.js` and `gpu/slow-paint.js` (the house), a line in `gpu/wild/places.js`, two views (`harvest`, `watcher`) in `js/wild/eye.js`, and `deeps` in `js/wild/soil.js` (holes in the bed of a wide shallow water: the opposite of `shoals`).
+All three parts stand, metres 440 to 2110 of the Marshway.
 
-## Built
-- **Part 1, metres 440 to 612:** finished.
-- **Part 2, metres 612 to 1090:** finished. The reed harvest round `[611, 1980]`; the lake with the Watcher's house round `[640, 2216]`. The giant's face stands 1.1 m over the water (`HOUSE.giant`), the deck 2.7 m (`HOUSE.deck.y`).
-- The lake is `clear:true` on its line of `banks` (js/wild/README.md).
+| Metres | What | File (game/vista) |
+|---|---|---|
+| 440 - 612 | lanes, sunk milestones, Glass wings' ground `[567, 1773]` | `js/wild/dress/slow-water.js` |
+| 612 - 1090 | the reed harvest `[611, 1980]` (Mantis), the lake and the Watcher's house `[640, 2216]` | the same, `js/slow-house.js` |
+| 1198 - 1234 | the blind boats `[493, 2320.5]` | `js/wild/dress/slow-west.js` (`BOATS`), `js/slow-works.js` |
+| 1262 - 1386 | the reed road | `slow-west.js` (`MASSES`) |
+| 1386 - 1450 | the weir and the great lid `[289, 2306]`, chest `weir_lid` | `slow-west.js` (`WEIR`), `js/slow-works.js` |
+| 1573 - 1597 | the west arm's ford | `slow-west.js` |
+| 1610 - 2110 | the climb into the jungle, milestones rising | `slow-west.js` |
 
-## Next
-- Swap the stand-in reeds for Agent 188's `reeds_*` (`assets/world/green/reeds.js`) once they are in `kit.js`. They do not stop him: the lanes hold because the water under the reeds is deeper than he wades; the wall at the harvest holds by its `thicket` line.
-- **Part 3, metres 1090 to 2110:** not begun. Plan: a bridge of boats over the main river (metres 1205 to 1235), fish weirs in the basin near `[305, 2207]`, the west arm at about metre 1600, then the climb into the jungle.
+Paints: `gpu/slow-paint.js`. Views: `harvest`, `watcher`, `boats`, `lid` in `js/wild/eye.js`. The reeds are Agent 188's (`assets/world/green/reeds.js`).
+
+## Open
+- The Green Mantis asks for .05 to .35 m of water and reeds 3.5 to 4 m close behind and beside her. The harvest is dry and its standing reed begins 17 m up the picture from its middle. Either the round is flooded a hand deep and the reed brought close, or she takes it dry.
+- After metre 2110 the track goes on into land nobody has laid out; the thickets end there.

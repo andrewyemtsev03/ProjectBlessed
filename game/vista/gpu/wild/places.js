@@ -6,7 +6,8 @@
 import {Patch} from './patch.js';
 export const FETCH=560,PLACES=[
  {id:'drowned steps',at:[-1610,1327.5],half:[90,47.5],get:async e=>(await import('../../js/steps-patch.js')).steps(e.as,e.land,e.world,e)},
- {id:'watcher\'s house',at:[640,2216],half:[20,20],get:async e=>new(await import('../../js/slow-house.js')).House(e)}];
+ {id:'watcher\'s house',at:[640,2216],half:[20,20],get:async e=>new(await import('../../js/slow-house.js')).House(e)},
+ {id:'blind boats',at:[493,2320.5],half:[20,20],get:async e=>new(await import('../../js/slow-works.js')).Boats(e)},{id:'great lid',at:[289,2306],half:[10,10],get:async e=>new(await import('../../js/slow-works.js')).Lid(e)}];
 export class Places{
  // sets: the page's list of what stands near by. env: what Patch wants
  constructor(sets,env){this.sets=sets;this.env=env;this.left=PLACES.map(w=>({...w}))}
