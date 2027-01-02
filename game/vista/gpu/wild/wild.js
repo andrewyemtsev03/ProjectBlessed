@@ -7,7 +7,7 @@
      his footprints                    gpu/shore-trail.js, as on the shore
      the key light on him              gpu/hero-rim.js (KEYS.wild below): it looks at him alone and knows no bounds
    prepare(g) comes before the first shader, as for every place with files of its own */
-import * as THREE from 'three';import {wears} from '../hero-wet.js';import {frame} from '../frame.js';import {Shore} from '../shore.js';import {Tracks,FILES as TRACKS} from '../shore-trail.js';import {Sky,FILES as SKY} from '../shore-sky.js';import {Air as Dust,FILES as AIR} from '../shore-dust.js';import {KEYS} from '../hero-rim.js';import {Sun} from './sun.js';import {Window} from './probes.js';import {Water,FILES as WATER} from './sea.js';import {Leaves,FILES as LEAVES} from './leaves.js';import {Grass,FILES as GRASS} from './grass.js';import {FILES as TOWN} from './town.js';
+import * as THREE from 'three';import {wears} from '../hero-wet.js';import {frame} from '../frame.js';import {Shore} from '../shore.js';import {Tracks,FILES as TRACKS} from '../shore-trail.js';import {Sky,FILES as SKY} from '../shore-sky.js';import {Air as Dust,FILES as AIR} from '../shore-dust.js';import {KEYS} from '../hero-rim.js';import {Sun} from './sun.js';import {Window} from './probes.js';import {Water,FILES as WATER} from './sea.js';import {Leaves,FILES as LEAVES} from './leaves.js';import {Grass,FILES as GRASS} from './grass.js';import {FILES as TOWN} from './town.js';import {FILES as FALLING} from './falls.js';
 /* where the open country needs a shared shader to say something else it has a file of its own, and g.alias gives it out under the shared one's name. NEVER look for a line in another topic's shader and change it: on the day that line changes, this page is gone.
      world-at  where a point of the picture lies, from the eye out and not from nought: as exact a kilometre from nought as beside it
      gi        light lent by the points round him, and by none beyond them
@@ -15,7 +15,7 @@ import * as THREE from 'three';import {wears} from '../hero-wet.js';import {fram
      join      the air laid over hills that stand two kilometres off
      wax-none  the fine light on him comes from the ground he stands on, not from pale sand */
 const OWN={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'wild-thru',air:'wild-haze',medium:'wild-medium','medium-at':'wild-medium-at','wax-none':'wild-fill',join:'wild-join',gi:'wild-gi','world-at':'wild-world-at','shore-dust':'wild-dust','town-at':'wild-town-at'};
-export const FILES=[...new Set([...Object.values(OWN),'wild-clear',...WATER,...LEAVES,...GRASS,...AIR,...TRACKS,...SKY,...TOWN])];
+export const FILES=[...new Set([...Object.values(OWN),'wild-clear',...WATER,...LEAVES,...GRASS,...AIR,...TRACKS,...SKY,...TOWN,...FALLING])];
 export const prepare=async g=>{frame.uGridC.value=1.2;await g.load(FILES);g.alias=OWN};
 // his light in the open: as in the sun court, a little less, for here the sky is all round him
 KEYS.wild={to:.66,k:4.6,c:[.95,1,1.07],sheen:.005};

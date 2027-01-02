@@ -97,3 +97,23 @@ To look: `try.mjs <picture.jpg> [view]` draws the shapes without a browser in 4 
 | stall-bread | 01a2d37a-4640-7efc-8125-acda2a02159f |
 | grain | 01a2d376-f061-78af-b702-40576224af80 |
 | oven | 01a2d377-cc7f-75ee-abda-692a34d7181b |
+
+## The Smithy and the Crane House (gpu/town-works.js)
+
+Both are walked into from the paving and have no roof over their middle. In the hall's own numbers, as in gpu/town-halls.js.
+
+- Smithy (330): forge court 7.6 m deep. Roofs go down towards the eye: 3.8 m at the far wall, 3.1 at the back, 1.1 over the coal. SMITHY holds where forge, anvil and the white end of the big link are; js/place-town.js takes FORGE, ANVIL and WHITE from it. The bellows are lifted by the falls, one breath every BREATH seconds (gpu/town-stir.js: breath for what moves, blown for the coals; both from the same clock).
+- Crane House (114): floor of beams 7.85 m deep, shaft 5.1 by 2.7 m with a kerb as high as his knee. Nothing of stone is under it. The treadwheel creeps, drum, rope and load go with it.
+- FLOORS in gpu/town-bridge.js: the floors of the three halls he may enter. The sculpts smithy.glb and crane-house.glb are no longer asked for.
+- What moves is given back as groups of its own (`moving`), what stands as `root`.
+
+Shadows of cloth, lanterns, signs and nets: gpu/town-sway.js draws them with every picture, where the wind has them. wgsl/town-sway.wgsl repeats CLOTH and HUNG of gpu/town-stir.js: change both. In world.html they still stand still.
+
+## Beyond the gates (world.html only)
+
+The first 150 m of a road beyond a town gate is written in two places:
+
+- js/wild/dress/<name>.js: the stretch (what grows, what comes out of the country's kit). East: long-gold.js.
+- js/town-beyond.js with gpu/town-beyond-paint.js: the ground of road and fields, laid 5 cm over the country as a net, and the one thing built there. Only with `chains`, so the town page and its bake know nothing of it. What both need stands in js/town-beyond-lay.js.
+
+A gate lets him out only when its id is in JOINED of gpu/wild/town.js. What moves out there (sails, corn) moves while he is within 170 m of the lift.

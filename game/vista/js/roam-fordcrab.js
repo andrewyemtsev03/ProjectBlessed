@@ -35,7 +35,7 @@ export const FORDCRAB={id:'fordcrab',name:'Ford crab',r:.62,h:.55,hp:N.health,op
  moves:{idle:'idle',hurt:'hurt',fly:'fly',down:'down',up:'up',die:'die'},
  attacks:[{name:'claws',times:[N.claws.warns,N.claws.locks,N.claws.lands,N.claws.rests],at:.07,from:N.claws.from,inner:N.claws.inner,reach:N.claws.reach,arc:N.claws.arc,dmg:N.claws.damage,push:N.claws.push,cool:N.rests},
   {name:'out',times:[N.sand.warns,N.sand.locks,N.sand.lands,N.sand.rests],shape:'spot',r:N.sand.spot/2,near:99/* never the pack's to choose: comes() */,dmg:N.sand.damage,push:N.sand.push,cool:N.rests}]};
-class Bed extends Herd{
+export class Bed extends Herd{
  enter(w,prime){super.enter(w,prime);for(const c of this.L)w.own?.sea?.wake?.who?.push({o:c.root,hips:c.bones.Body,L:[['l1foot','r2foot'].map(n=>({j:c.bones[n],r:.14}))]})}
  begin(F,host){super.begin(F,host);this.place_=F.arena.w?.place;for(const c of this.L)c.on((n,d)=>this.treads(c,d));return this}
  body(i){const c=this.L[i];c.herd=this;c.deep=1;c.fresh=true;c.curl=0;c.flipped=false;return c}
@@ -86,7 +86,7 @@ class Bed extends Herd{
   for(const q of beasts){const b=q.b;if(q.lives){/* what lies in the sand no weapon finds */q.stands=!(b.deep>.9&&!(does(q,'out')&&q.t>.45));if(does(q,'claws')&&q.t>=q.now.lands&&!b.clapped){b.clapped=true;this.say('claps',q)}if(!does(q,'claws'))b.clapped=false;/* thrown, held or struck it is out of the sand */if(b.deep>0&&(q.state==='fly'||q.state==='down'||q.state==='hurt'||q.caught>0))b.deep=Math.max(0,b.deep-dt*5)}else b.deep=Math.max(0,b.deep-dt*5)}
   super.step(dt,raw,beasts)}
  // what the ground shows: the ring that follows him and stands, and the reach of the two claws
- show(raw){const L=[];for(const q of this.beasts||[]){const A=q.now,b=q.b;if(!q.lives||q.iced||q.caught>0||q.state!=='strike'||!A||q.t>=A.lands)continue;if(A.name==='out'){const s=q.spot||[q.x,q.z];L.push([b,{x:s[0],y:this.F.arena.y(...s)??q.y,z:s[1],face:0,a:-Math.PI,b:Math.PI,r:0,R:A.r,spot:true,p:cl(q.t/A.lands)}])}else L.push([b,{x:q.x,y:q.y,z:q.z,face:q.face,a:-A.arc,b:A.arc,r:A.inner,R:A.reach,p:cl(q.t/A.lands)}])}give(this.F.fx,'fordcrab',L,raw)}
+ show(raw){const L=[];for(const q of this.beasts||[]){const A=q.now,b=q.b;if(!q.lives||q.iced||q.caught>0||q.state!=='strike'||!A||q.t>=A.lands)continue;if(A.name==='out'){const s=q.spot||[q.x,q.z];L.push([b,{x:s[0],y:this.F.arena.y(...s)??q.y,z:s[1],face:0,a:-Math.PI,b:Math.PI,r:0,R:A.r,spot:true,soft:true,p:cl(q.t/A.lands)}])}else L.push([b,{soft:true/* it is sand and water here */,x:q.x,y:q.y,z:q.z,face:q.face,a:-A.arc,b:A.arc,r:A.inner,R:A.reach,p:cl(q.t/A.lands)}])}give(this.F.fx,'fordcrab',L,raw)}
 }
 export default {...FORDCRAB,
  async load({ctx,n}){const [{prime}]=await Promise.all([import('./fight-fx.js')]),L=[];for(let i=0;i<n;i++)L.push(await create({assets:ctx.assets,seed:i+1}));const H=new Bed(L,{...N,circles:N.claws.from*.86,toss:null,pairs:null});
