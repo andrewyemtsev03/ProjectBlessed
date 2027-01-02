@@ -41,7 +41,9 @@ Rules `js/deep/breath.js`, picture `gpu/wild/under-breath.js`, numbers the owner
 - **Lamps** of yours lean and sink with it. One that must not: `leans:false` (daylight above power 100 never does).
 - **What runs back down** the bed is made for you; `runs:[]` turns it off, or give your own.
 - **Not in the Swallow module:** three ribs of the sheet, [-1643,1332], [-1655,1343], [-1652,1357].
-- Creatures on the bed lose half their health and are thrown. That they run to the ribs when the wind stops, or that thieves are deaf for 4 s, is not made; `VISTA.under.sea_.B` (`since(s)`, `wind(s)`, `near(x,z)`) says all it would take.
+- Creatures on the bed lose half their health and are thrown. When the wind stops they stop for a second, run for the nearest rib, hump or rim and wait there until the bed is dry (`js/wild/under-heed.js`; every pack in the stretches of the wave, whatever its kind). Who stands alone (`roam-lone.js`: the Plated One) has to do it by himself. That thieves are deaf for 4 s is not made; `VISTA.under.sea_.B` (`since(s)`, `wind(s)`, `near(x,z)`) says all it would take.
+- One clock: the sea at the Last Step goes by the Breath's (`gpu/wild/under.js`: `clock`), above and below. As he comes in it is moved only by whole sighs of 12.5 s, so he meets the first wave somewhere between four and six eighths of the way round the Swallow, or nearer the door if a great breath is just going on as he comes in.
+- The standing wave stops him wherever its glass is .2 to 1.5 m over the floor, read from the model (`js/deep/mouth.js`: `bars`); a new sculpt needs no new numbers.
 
 ### The ground of the country round a door
 
