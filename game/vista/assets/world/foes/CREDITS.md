@@ -35,3 +35,4 @@
 | The Green Mantis (`mantis`) | the studio's own | made in code for this project (`tools/vista/world-foes/mantis/make.py`), plates painted with ChatGPT; no outside model |
 | The Moss Sloth (`sloth`) | the studio's own | made in code for this project (`tools/vista/world-foes/sloth/make.py`), plates painted with ChatGPT; no outside model |
 | The Sun Cat (`suncat`) | the studio's own | sculpted in code for this project (`tools/vista/world-foes/suncat/`), plates painted with ChatGPT; no outside model |
+| The Plated One (`plated`) | the studio's own | made in code for this project (`tools/vista/world-foes/plated/make.py`), plate painted with ChatGPT; no outside model |

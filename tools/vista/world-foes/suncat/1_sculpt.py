@@ -1,9 +1,17 @@
 # THE SUN CAT, sculpted by hand in numbers: 1.5 m at the shoulder when it stands up straight, 2.9 m from nose to rump. Every muscle below is laid over the painted side view (ref/side.png, its own pixels), sideways after ref/top.png, the head after ref/head.png.
 #   python 1_sculpt.py W   -> W/mid_p.bin, mid_i.bin (metres, nose ahead +z, its left +x), W/mid.npz. Only its left half: 3_coat.py adds the other
 import sys,os,numpy as np;H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,os.path.dirname(H));from solid import *;from PIL import Image
-W=sys.argv[1]+'/';os.makedirs(W,exist_ok=True);K=.0023;X0,Y0=900,707# metres to a pixel; the pixel that is the middle of the animal on the ground
+W=sys.argv[1]+'/';os.makedirs(W,exist_ok=True);K=.0024;X0,Y0=900,707# metres to a pixel; the pixel that is the middle of the animal on the ground
 OPEN=20.;HK=.318;hx=lambda u:112+(u-105)*HK;hy=lambda v:190+(v-600)*HK# the head plate into the side view
-HINGE=(hx(640),hy(560));metres=lambda v:np.stack([v[:,2]*K,(Y0-v[:,1])*K,(X0-v[:,0])*K],1)
+HINGE=(hx(640),hy(560));_s=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
+def metres(v):
+ # the painted cat is a slight one. Here it gets its weight, without moving a brush stroke: a head a quarter larger, a neck and breast as deep as a big cat's, broad shoulders, thick forelegs. Everything that asks for a place in metres (skin, joints, teeth, claws) goes through here
+ X,Y,w=[np.asarray(v[:,k],float) for k in range(3)];h=_s(430,300,X);neck=_s(640,470,X)*(1-h)*_s(450,350,Y);fore=_s(430,540,X)*_s(800,690,X);rib=_s(560,700,X)*_s(1180,960,X);leg=_s(385,450,Y);hind=_s(1120,1220,X)
+ x=X+.27*h*(X-372);y=Y+.27*h*(Y-150)+.16*neck*(Y-132);u=w*(1+.27*h+.40*neck)
+ trunk=_s(430,520,X)*_s(1180,800,X)*(1-neck);y=y+trunk*.11*np.clip(np.minimum(Y,384)-150,0,None)*_s(660,420,Y)
+ u=u*(1+(.34*fore*(1-h))*(1-leg*.15)+.20*rib*(1-fore)+.14*hind)
+ xl=np.interp(Y,[400,480,560,600,650,700],[638,638,638,634,628,606]);x=x+leg*fore*.20*(X-xl);xh=np.interp(Y,[400,470,520,560,650,700],[1326,1375,1414,1424,1410,1386]);x=x+leg*hind*.10*(X-xh)
+ return np.stack([u*K,(Y0-y)*K,(X0-x)*K],1)
 if __name__=='__main__':
  F=Field(((96,2112),(-20,714),(0,192)),2.)
  # ---- trunk: along it, its back line, its belly line, half its width
@@ -14,8 +22,8 @@ if __name__=='__main__':
  F.tube([(420,57,0,7,13),(560,66,0,7,13),(720,86,0,7,11),(900,86,0,7,11),(1060,73,0,7,11),(1180,70,0,7,11)],k=10)# the spine
  # ---- foreleg: from the top of the blade to the wrist
  F.tube([(618,92,58,40,34),(600,160,78,80,46),(590,235,88,96,56),(598,305,93,92,56),(622,366,92,70,50),(638,420,88,56,43),(640,480,85,51,40),(641,545,82,45,36),(638,600,81,42,35),(630,650,81,41,38)],k=22)
- F.egg(655,285,112,40,98,42,turn=8,k=18);F.egg(534,262,100,46,70,46,turn=-14,k=22);F.egg(590,190,108,48,80,36,turn=10,k=18);F.egg(604,92,40,66,28,36,k=34);F.egg(690,372,92,17,24,24,k=10)# triceps, point of the shoulder, blade, its upper edge, elbow
- F.tube([(628,76,66,10,12),(596,150,110,11,12),(556,232,136,13,12)],k=12)# the ridge of the blade
+ F.egg(655,285,112,40,98,42,turn=8,k=18);F.egg(534,262,100,46,70,46,turn=-14,k=22);F.egg(590,190,108,48,80,36,turn=10,k=18);F.egg(604,98,40,84,30,40,k=44);F.tube([(470,92,40,34,40),(560,92,48,36,46),(640,104,44,34,44),(740,124,40,26,40),(820,140,30,20,34)],k=40);F.egg(690,372,92,17,24,24,k=10)# triceps, point of the shoulder, blade, its upper edge, elbow
+ F.tube([(628,84,62,9,12),(596,150,106,10,12),(556,232,132,12,12)],k=26)# the ridge of the blade
  F.egg(668,455,96,20,58,24,turn=4,k=8);F.egg(612,452,98,24,64,22,k=8);F.egg(674,612,70,10,13,10,k=5)# the two long muscles of the forearm; the high claw
  F.egg(482,292,26,50,58,58,turn=-24,k=26);F.tube([(330,180,62,24,22),(400,225,66,28,26),(478,280,72,34,30)],k=24)# breast; the long muscle of the neck
  # ---- hind leg
@@ -53,4 +61,4 @@ if __name__=='__main__':
  if n[np.argmin(v[:,1])][1]>0:t=t[:,::-1];n=-n
  # in the pixels of the side view with the jaw shut; how deep inside the shut head a corner lies: the inside of the mouth
  u=105+(v[:,0]-112)/HK;h=600+(v[:,1]-190)/HK;S=v.copy();d=v[:,:2]-HINGE;r=np.c_[c*d[:,0]-s*d[:,1],s*d[:,0]+c*d[:,1]]+HINGE;rv=600+(r[:,1]-190)/HK;ru=105+(r[:,0]-112)/HK;low=(rv>lip(ru)-8)&(h>lip(u)+6)&(u<640)&(rv<880);S[low,:2]=r[low];Z=F.f;F.f=C0;q0=F.at(v);F.f=C1;q1=F.at(S);F.f=Z;deep=np.where(low,q1,q0)*((u<560)&(h>600))
- ao=F.shade(v,n);np.savez(W+'mid.npz',s=S.astype('f4'),low=low,deep=deep.astype('f4'),ao=ao.astype('f4'),n=n.astype('f4'),px=v.astype('f4'));P=metres(v);P.astype('f4').tofile(W+'mid_p.bin');t.astype('u4').tofile(W+'mid_i.bin');print('sculpt, one half',len(P),'corners',len(t),'triangles',P.min(0).round(2),P.max(0).round(2))
+ ao=F.shade(v,n);np.savez(W+'mid.npz',s=S.astype('f4'),low=low,deep=deep.astype('f4'),ao=ao.astype('f4'),n=n.astype('f4'),px=v.astype('f4'),mn=-normals(metres(v),t).astype('f4'));P=metres(v);P.astype('f4').tofile(W+'mid_p.bin');t.astype('u4').tofile(W+'mid_i.bin');print('sculpt, one half',len(P),'corners',len(t),'triangles',P.min(0).round(2),P.max(0).round(2))

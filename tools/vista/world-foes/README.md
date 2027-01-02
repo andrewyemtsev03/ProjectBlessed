@@ -199,3 +199,15 @@ Made without any generation, and NEW: A BODY SCULPTED IN NUMBERS, for animals wi
     HERO_MODULES=.. bash suncat/build.sh W          (coat only: bash suncat/build.sh W coat)
 
 Packed NOT with `PIECES=1`: one skin. The coat's colour in the game's light is one line in `3_coat.py`, `GR`. Look: `suncat/look.mjs face,asleep,wake` · `goes,leap` · `paws,back,die` · `home,rules`.
+
+Its weight is in one place: `metres()` in `1_sculpt.py` turns the slight painted cat into the heavy one (head, neck, breast, forelegs). 1.59 m at the shoulder standing straight; going, it carries itself lower.
+
+## The Plated One
+
+`?enemy=plated`, number 20, lone spot `plated`, an elite. `js/plated-rules.js` (numbers on top, ours marked "proposal"; where every ring of it is: `P`, `U`), `plated.js` (the body, no clips), `fight-plated.js`, `roam-plated.js`, `plated-snd.js` (all borrowed; what is wanted stands there), `place-sundial-kettle.js` (trial ground).
+
+Its own thing: FORTY RINGS THAT GO WHERE THE HEAD WENT. The ring it runs round him is kinematic: where its tail will lie, and so the gap, is known when the warning begins and stays there. Only the body itself hurts as it draws tight, and what is still inside when it shuts. Thirteen plates break off for good at two thirds and at one third, on that third of its length he has struck most; they fly, land and stay.
+
+In a place: open ground 12 m round the spot, wet or dry, rolling is fine; the ring needs 3.6 m free on every side of HIM, or it does not begin it.
+
+Made without any generation: `plated/make.py C`, then `FOE_DIR=world/foes 9_pack.mjs C 7000` (no `PIECES`). Plates of paint: `plated/ref/parts.png`. 126 joints: THE CARD BENDS NO MORE THAN 128 (`BONES` in `gpu/bend.js`), one more and every picture fails with "offset is out of bounds". Look: `plated/look.mjs asleep,goes,ring` · `plates,head` · `breaks,die,home` · `rules` (by itself). Without a picture: `node plated/rules.mjs 60`.

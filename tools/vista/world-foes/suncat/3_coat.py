@@ -3,7 +3,7 @@ import sys,os,json,numpy as np;H=os.path.dirname(os.path.abspath(__file__));sys.
 q=iu.spec_from_file_location('rg',H+'/2_rig.py');rg=iu.module_from_spec(q);q.loader.exec_module(rg);sc=rg.sc;from plates import *;import xatlas
 W=sys.argv[1]+'/';HK,K,hx,hy,lip=sc.HK,sc.K,sc.hx,sc.hy,lambda u:np.interp(u,[90,150,200,250,300,380,440,520],[716,722,738,756,765,752,724,690]);M=np.load(W+'mid.npz');WG=np.load(W+'mid_w.npy');I=np.fromfile(W+'near_i.bin','u4').reshape(-1,3);use,I=np.unique(I,return_inverse=True);I=I.reshape(-1,3);px,s_,nn,ao,deep,low=[M[k][use].astype(float) for k in('px','s','n','ao','deep','low')];WG=WG[use];R=np.random.RandomState(18)
 # ---- unwrapped
-P=sc.metres(px);N=un(np.stack([nn[:,2],-nn[:,1],-nn[:,0]],1));HEAD=(px[:,0]<330);at=xatlas.Atlas();part=HEAD[I].all(1);sets=[]
+P=sc.metres(px);N=un(M['mn'][use].astype(float));HEAD=(px[:,0]<330);at=xatlas.Atlas();part=HEAD[I].all(1);sets=[]
 for m,k in((~part,1.),(part,1.9)):u,j=np.unique(I[m],return_inverse=True);at.add_mesh((P[u]*k).astype('f4'),j.reshape(-1,3).astype('u4'),N[u].astype('f4'));sets.append(u)
 co=xatlas.ChartOptions();co.max_iterations=3;co.max_cost=8;co.normal_deviation_weight=1.2;po=xatlas.PackOptions();po.resolution=2048;po.padding=4;po.bilinear=True;at.generate(co,po);assert at.atlas_count==1;V,UV,T=[],[],[];o=0
 for k,u in enumerate(sets):vm,ix,uv=at[k];V.append(u[vm]);UV.append(uv);T.append(ix+o);o+=len(vm)
