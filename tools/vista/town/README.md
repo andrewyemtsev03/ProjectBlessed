@@ -116,4 +116,4 @@ The first 150 m of a road beyond a town gate is written in two places:
 - js/wild/dress/<name>.js: the stretch (what grows, what comes out of the country's kit). East: long-gold.js.
 - js/town-beyond.js with gpu/town-beyond-paint.js: the ground of road and fields, laid 5 cm over the country as a net, and the one thing built there. Only with `chains`, so the town page and its bake know nothing of it. What both need stands in js/town-beyond-lay.js.
 
-A gate lets him out only when its id is in JOINED of gpu/wild/town.js. What moves out there (sails, corn) moves while he is within 170 m of the lift.
+A gate lets him out only when its id is in JOINED of gpu/wild/town.js. What moves out there (sails, corn) moves while he is within 340 m of the lift (MOVES in the same file).
