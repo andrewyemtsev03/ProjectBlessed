@@ -1,11 +1,13 @@
 /* WHERE ONE STANDS IN THE OPEN COUNTRY, as the fight asks for it: what js/fight.js has as its Arena for a place with an end, without a net over all of it. Every answer comes from the land itself (js/wild/land.js) and from what is set on it (dress.closed), so a pack finds its way round a tree that came in with its ground a moment ago.
    What stops him is asked in one place for him, for the hogs and for who walks without a fight: js/grey/walker.js (stop, move, LIMITS).
    Nobody falls here: no edge lets anyone go (stage.closed), water that is too deep and ground that is too steep end the way like a wall.
+   sol: what a fight itself leaves lying, [x, z, metres round] (js/fight-hermit.js: the halves of his face). g: a place with an end has its net there; here it is empty, and whoever writes into it writes nothing
    Ways round things are looked for on a net of CELL metres, and only as much of it is ever worked out as somebody has asked for; readies() does it ahead, a little with every picture, where a pack lives */
 import {Walker,LIMITS} from '../grey/walker.js';
 const CELL=.5,ROOM=.38/* metres round a spot on that net that have to be free */,KEPT=90000,AHEAD=40,TAU=Math.PI*2,cl=(x,a,b)=>Math.max(a,Math.min(b,x)),{move,stop}=Walker.prototype;
 export class Footing{
- constructor(world,land,closed){this.w=world;this.land=land;this.closed=closed;this.b=world.bounds;this.sol=[];this.box=[];this.C=CELL;this.net=new Map();this.todo=[]}
+ constructor(world,land,closed){this.w=world;this.land=land;this.lies=[];this.g=new Float32Array(0);this.gw=0;this.closed=(x,z,pad=.24)=>closed(x,z,pad)||this.lies.some(s=>Math.hypot(x-s[0],z-s[1])<s[2]+pad);this.b=world.bounds;this.box=[];this.C=CELL;this.net=new Map();this.todo=[]}
+ get sol(){return this.lies}set sol(L){for(const s of [...this.lies,...L]){const n=Math.ceil((s[2]+ROOM+CELL)/CELL),i=Math.floor(s[0]/CELL),j=Math.floor(s[1]/CELL);for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)this.net.delete((i+a+40000)*80001+j+b+40000)}this.lies=L}
  y(x,z){const g=this.land.ground(x,z),w=this.land.water(x,z);return w!==null&&w-g>LIMITS.wade?null:g}
  // the height of what stands there: a trunk, a wall, a rock hides who is behind it
  top(x,z){return this.land.ground(x,z)+(this.closed(x,z,0)?1.5:0)}

@@ -13,3 +13,8 @@ export const DYE={m:88,off:13.5,at:[68.27,169.85],to:-.16,well:1.50,r:8.72,y:[49
 DYE.floors=[[2.98,DYE.y[0]],...[1,2,3,4].map(i=>[2.98+i*.38,DYE.y[0]+i*.1]),[5.68,DYE.y[1]],...[1,2,3,4].map(i=>[5.68+i*.4175,DYE.y[1]+i*.1]),[DYE.r,DYE.y[2]]].map(([r,y])=>({at:DYE.at,r,y,from:-2,to:-1}));
 DYE.spot=(a,r)=>[DYE.at[0]+Math.cos(a)*r,DYE.at[1]+Math.sin(a)*r];
 /* one way down to the well: for whoever tests it */{const T=Math.PI*2,s=DYE.to+4*T/14;DYE.walk=[[DYE.to,10.6],[DYE.to,8],[DYE.to,6.6],[DYE.to,5.1],[DYE.to+.45,5.1],[DYE.to+.9,5.1],[DYE.to+1.35,5.1],[s,5.1],[s,3.7],[s,2.4],[s+.7,2.4],[s+1.4,2.4]].map(([a,r])=>DYE.spot(a,r))}
+/* THE CLAY PITS of the Caravan Road, dug in benches by the spade. at: the middle; y: how high the ground round it is made level; R: metres from the middle to the head of each wall; deep: how far each goes down; water: how far below the ground it stands at the bottom; stair: the angle where he goes down, steps of .175 along the wall toward smaller angles, only to the first bench; a: as in DYE */
+export const PITS=[{at:[95.33,189.75],y:49.10,R:[4.2,3.0,2.1],deep:[1.05,2.0,3.05],water:2.72,stair:3.25,ladder:2.05,pad:6.5},{at:[98.57,199.62],y:49.10,R:[2.35,1.5],deep:[.75,1.7],water:.98,pad:4.3}];
+PITS.step=i=>[PITS[0].stair-.05-i*.118,.175*(i+1)];
+PITS.levels=PITS.flatMap(p=>[{at:p.at,r:p.pad+.2,y:p.y,soft:4},{at:p.at,r:p.R[0]-.55,y:p.y-p.deep.at(-1)-.4,soft:1.9}]);
+PITS.floors=[...[0,1,2,3,4].map(i=>{const [a,d]=PITS.step(i);return{at:[PITS[0].at[0]+Math.cos(a)*3.62,PITS[0].at[1]+Math.sin(a)*3.62],r:i?.42:.62,y:PITS[0].y-d}}),{at:PITS[0].at,r:PITS[0].R[0],y:PITS[0].y-1.03},...PITS.map(p=>({at:p.at,r:p.pad-.15,y:p.y+.06}))].map(f=>({...f,from:-2,to:-1}));

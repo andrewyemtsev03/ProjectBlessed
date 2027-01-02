@@ -1,6 +1,6 @@
 // THE QUARRY KING WITH RECORDINGS OF HIS OWN (snd/fight/shore/king-*, cut by tools/vista/sound/green/king.py from what the listener picked). He hears the same words as quarryking-snd.js, so one line in fight-quarryking.js switches it on:
 //     import {KingSound} from './quarryking-own-snd.js';      in the place of      './quarryking-snd.js'
-// HELD until she has passed them ('quarryking', unheard.js): so long this is quarryking-snd.js itself.
+// Released in the sixth round; 'quarryking' in HELD (unheard.js) would make it quarryking-snd.js again.
 //   He breathes in single slow movements with silence between them. One roar, when the rope breaks, and silence just before it. Stone comes down with all its weight at once.
 //   STILL BORROWED, because every recording of it held a note: the rope that goes round (club-air). His own stand on top of it: the rope leaving the ground, and one dark rush as the block crosses the hero.
 //   THE BLOCK over the floor is a real slab: a catch as it begins to move, then whole pulls of about a second, never the same twice running, with what lies between two pulls left open. When it stands, it is still.

@@ -2,10 +2,14 @@
 // To let a set in: take its name out of HELD. To hear all of them in the page: &unheard=1. To throw one out for good: leave its name here, and delete its files.
 export const HELD=new Set([
  'steps-sand',      // his steps, each ground by itself: snd/steps/<ground>/ in the place of step_drift .. (sound.js: STRIDES)
- 'rope-drag-third', // ropeman-own-snd.js: the third take of the hook over the stone (rm-drag2); without it there are two
+ 'town-lift',       // town-snd.js, the town by parts: the chains of the lift, every 41 s
+ 'town-water',      //   the two gutters round the lift and the five thin falls
+ 'town-work',       //   vats, pot and embers, pitch, the creel that drips, the bucket
+ 'town-wind',       //   cloth, ropes, the scale, chaff, nets, shutters, the door left ajar
+ 'town-gulls',      //   gulls below the Shore Arm, and their wings
+ 'town-squeak',     //   the iron of signs: two fragments, very quiet. She may leave them out for good
+ 'fordcrabs',       // fordcrab-own-snd.js is their borrowed voice until this goes
  'ape-arms',        // ape-own-snd.js: their arms through the air (ape-arm, ape-arms); without it a club's, as before
- 'quarryking',      // quarryking-own-snd.js is his borrowed voice until this goes
- 'foreman-chain',   // foreman-own-snd.js: the links (fm-chain, fm-loose, fm-taut, fm-part); without it the chain has the borrowed sounds of foreman-snd.js, all else is his own
 ]);
 if(/[?&]unheard=1\b/.test(globalThis.location?.search||''))HELD.clear();
 export const held=n=>HELD.has(n);
