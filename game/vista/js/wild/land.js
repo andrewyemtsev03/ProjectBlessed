@@ -10,7 +10,7 @@ export class Land{
  // the same questions as js/grey/ground.js answers: js/grey/walker.js asks them
  /* me: where he stands (gpu/wild/main.js). On a bridge its deck is the ground, as long as he is up there; under it, what lies under it */
  /* town: the bridge and the rim round it (gpu/wild/town.js), on the plan's metres: how high he stands there, and whether he may */
- ground(x,z){const X=x+this.O[0],Z=z+this.O[1],t=this.town?.y(X,Z)??null;if(t!==null)return t;const y=this.soil.over(X,Z);return y!==null&&(this.me?.y??1e9)>y-LOW?y:this.soil.ground(X,Z)}
+ ground(x,z){const X=x+this.O[0],Z=z+this.O[1],t=this.town?.y(X,Z)??null;if(t!==null)return t;const y=this.soil.over(X,Z,this.me?.y);return y!==null&&(this.me?.y??1e9)>y-LOW?y:this.soil.ground(X,Z)}
  water(x,z){return this.soil.water(x+this.O[0],z+this.O[1])}
  barred(x,z){const t=this.town?.barred(x+this.O[0],z+this.O[1]);if(t!==undefined)return t;return this.soil.barred(x+this.O[0],z+this.O[1],this.me?.y)}
  way(x,z){const X=x+this.O[0],Z=z+this.O[1];return this.soil.way(X,Z,this.soil.ground(X,Z))}
@@ -19,6 +19,6 @@ export class Land{
  // the mean colour of the ground there, as light
  hue(x,z,to){if(this.town?.deck(x+this.O[0],z+this.O[1])!=null)return this.town.hue;const w=this.way(x,z);return this.kinds.mean(x+this.O[0],z+this.O[1],this.ground(x,z),this.up(x,z),w?w.d-.6:undefined,to)}
  // what lies under a boot: water, rock (and every slab), earth, sand, turf, leaves or mud. Mud: the middle of a wallow, the last step before running water, and earth that the sea wets
- under(x,z){if(this.deep(x,z)>.04)return'water';const X=x+this.O[0],Z=z+this.O[1],h=this.ground(x,z);if(this.town?.deck(X,Z)!=null||this.soil.over(X,Z)===h)return'rock';const s=this.tread.stone(X,Z);if(s)return'rock';const t=this.tread.torn(X,Z),w=this.way(x,z);if(s===false||w&&w.d<.8)return'earth';if(t>.95)return'mud';if(t>0)return'earth';if(this.up(x,z)<.78)return'rock';
+ under(x,z){if(this.deep(x,z)>.04)return'water';const X=x+this.O[0],Z=z+this.O[1],h=this.ground(x,z);if(this.town?.deck(X,Z)!=null||this.soil.over(X,Z,this.me?.y)===h)return'rock';const s=this.tread.stone(X,Z);if(s)return'rock';const t=this.tread.torn(X,Z),w=this.way(x,z);if(s===false||w&&w.d<.8)return'earth';if(t>.95)return'mud';if(t>0)return'earth';if(this.up(x,z)<.78)return'rock';
   const k=this.kinds.at(X,Z);if(h<1.8)return k[1]+k[4]>k[2]&&k[4]>.2?'mud':'sand';for(const [a,b] of [[1.3,0],[-1.3,0],[0,1.3],[0,-1.3]]){const y=this.water(x+a,z+b);if(y!==null&&y>this.ground(x+a,z+b)&&h-y<.4)return k[2]>.4?'sand':'mud'}let b=0;for(let i=1;i<5;i++)if(k[i]>k[b])b=i;return['turf','earth','sand','rock','leaves'][b]}
 }
