@@ -22,7 +22,7 @@ KEYS.wild={to:.66,k:4.6,c:[.95,1,1.07],sheen:.005};
 /* the haze over kilometres: how much a metre has at the sea, and how high it reaches */export const FAR={a:.00032,high:620};
 const hour=Shore.prototype.hour;
 export class Wild{
- static weather(w){return new Dust(w,{...w.place,land:w.place.land})}
+ static weather(w){const d=new Dust(w,{...w.place,land:w.place.land}),grain=d.grain;/* the Mason's chips of stone come with 4 or 6 before their size, which only the Sundial's own dust knows (gpu/sundial.js): here each would be a drop of water two metres wide */d.grain=function(x,y,z,vx,vy,vz,s){grain.call(this,x,y,z,vx,vy,vz,s>=4&&s<8?s%2:s)};return d}
  constructor(world){const p=world.place,g=world.g;this.w=world;this.soil=true;this.now={};this.d=new THREE.Vector3();this.fog=p.fog;this.vx=this.vz=this.speed=0;this.mean=[.1,.1,.1];this.tint=[.1,.1,.1];const L=this.land=p.wild.land;this.sun=new Sun(world,(x,z)=>L.ground(x,z),p.wild.squares);this.sun.sets=p.wild.sets;
   {const old=world.probes;const W=world.probes=new Window(g,world.shadows,p.wild.light);for(const t of old.t)t.destroy();W.sets=p.wild.sets;W.who=()=>world.subject?.p||new THREE.Vector3(...p.wild.start)}
   world.trail=new Tracks(g,p,world.tier.trail,()=>world.subject?.p);const c=world.clock;c.hours=14.6;c.haste=1;c.rate=.008;this.sky=new Sky(world);this.sea=new Water(world)}

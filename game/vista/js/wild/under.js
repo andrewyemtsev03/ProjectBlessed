@@ -9,7 +9,7 @@
               back,on so many metres of level floor before and behind the line, which both grounds have
               needs   the place built by hand it belongs to (gpu/wild/places.js, id): it opens when that stands. Left out: the ground there is enough
               open    true: it is there for every player. false: only with ?under=1 in the address. NO DOOR IS OPENED BEFORE A REAL ROCK HIDES HIM THERE (README.md has the measures)
-              rock    the module with mouth(door,land,env) => {both, up, below, solid(t,w,pad)?, clears?}   both: the rock, seen from above and from below; up, below: only from there; solid: what of it stops him; clears: names of the kit (js/wild/dress/kit.js) that are taken away for it. env: {assets,dress,sets}, what of the country stands round it, so that the same pieces can be shown from below (deep/mouth.js: before; deep/dry-mouth.js)
+              rock    the module with mouth(door,land,env) => {both, up, below, solid(t,w,pad)?, clears?, runs?, lamps?, rays?, sea?, leaves?}   runs: as a stretch's; lamps: burn while it is seen from below; rays(): a lighter copy for the light; sea, leaves: gpu/wild/under-shore.js, under-leaves.js   both: the rock, seen from above and from below; up, below: only from there; solid: what of it stops him; clears: names of the kit (js/wild/dress/kit.js) that are taken away for it. env: {assets,dress,sets,squares}, what of the country stands round it, so that the same pieces can be shown from below (deep/mouth.js: before; deep/dry-mouth.js)
    STRETCHES  id: () => its module, for those that have one. The others are made in plain grey straight from the sheet (js/deep/grey.js). A module gives make({land,id,sheet,doors,open,beyond,leads}) =>
      what it is given    sheet: its line in NET    doors: those of DOORS that lead into it, with x and z in the numbers of the page    open(node): does a stretch stand behind that node now    beyond(node): the line in NET of the stretch that goes on there    leads(door): can he go up there now    assets, dress: for real pieces (js/deep/pieces.js)
      what it gives       {
@@ -22,6 +22,8 @@
               lamps             as many as it likes: {pos,color,power,radius,range, mist: 0 to 1, how much of it is seen in the haze, move, gust ..}. The nearest 27 burn. They count for nothing above ground
               water(x,z)        how high water stands, or null. Left out: none he can walk in
               waters            what is drawn of it: [{x,z,r,y, body: metres to its bed where nothing else is seen, swirl, flow:[x,z], glow:[r,g,b], tint:[r,g,b]}] level rounds of water, x and z in the numbers of the page. Who wants another shape lets floor and walls cut it
+              runs              water that runs down a slope, a stair or a wall: gpu/wild/under-breath.js, Runs. A stretch of the Breath that says nothing of it has what the wave leaves behind; []: none
+              foam, veins       of the Breath: false: its builder has made the shining edges of the ribs, or the pale veins in the floor, himself. The wave itself asks him nothing: it goes by the sheet (js/deep/breath.js)
               moving            groups of what moves there, not in root; the module sets their place in step
               packs, chests     instead of the sheet's: [{id,kind,at:[x,z],y,r,size}] and [{id,at:[x,z],y,yaw,gold,chance}] in metres of the plan (gpu/wild/under-life.js)
               sound             see js/wild/under-snd.js
@@ -39,7 +41,7 @@ export const outermost=(o,k,L,below,above)=>{const wrap=u=>{const was=(a,b,c,d,e
 export class Level{
  constructor(land,list){this.land=land;this.down=null;/* the stretch he is in, or null */this.here=new Set();/* and all that stand round him, his own among them */this.doors=list.map(d=>{const [x,z]=land.here(...d.at);return{...d,plan:d.at,x,z,rocks:null,ready:false}});const L=this;
   outermost(land,'ground',L,(was,x,z)=>L.whose(x,z).ground(x,z),(was,x,z)=>{const d=L.porch(x,z);return d?d.y:was(x,z)});
-  outermost(land,'water',L,(was,x,z)=>L.whose(x,z).water?.(x,z)??null,(was,x,z)=>L.porch(x,z)?null:was(x,z));
+  outermost(land,'water',L,(was,x,z)=>{const w=L.whose(x,z).water?.(x,z)??null,t=L.sea_?.on?L.sea_.B.level(x,z):null;return t===null?w:Math.max(t,w??-900)},(was,x,z)=>L.porch(x,z)?null:was(x,z));
   outermost(land,'barred',L,()=>null,(was,x,z)=>L.porch(x,z)?null:was(x,z));
   outermost(land,'way',L,()=>null);outermost(land,'under',L,(was,x,z)=>L.whose(x,z).under(x,z),(was,x,z)=>L.porch(x,z)?'rock':was(x,z));
   outermost(land,'hue',L,(was,x,z,to=[0,0,0])=>{L.down.hue.forEach((v,i)=>to[i]=v);return to})}

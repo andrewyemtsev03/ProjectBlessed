@@ -2868,17 +2868,17 @@
    "name": "sunning_stone",
    "file": "sunning_stone/sunning_stone.glb",
    "group": 19,
-   "size": [7.08, 0.76, 4.94],
+   "size": [7.19, 0.78, 4.99],
    "radius": 3.2,
    "box": [3, 2.1],
    "blocks": true,
    "height": 0.76,
    "top": 0.65,
    "lie": [-0.25, -0.42],
-   "triangles": 19090,
-   "megabytes": 1.02,
-   "nodes": ["rock", "grass"],
-   "note": "The Sun Cat's stone: 6.3 by 4.4 m, flat, warm, worn smooth. 0: the grass, its turf and five broken bits lie round it. The cat lies at lie (x z), long way along x, belly on y .65. At +x +z the corner has broken down in two low beds: that side to the eye, face about 135. Keep what hangs over it away: it is the one thing here the sun always has."
+   "triangles": 43222,
+   "megabytes": 2.89,
+   "nodes": ["rock", "grass", "grit"],
+   "note": "The Sun Cat's stone: 6.3 by 4.4 m, flat warm rock with cracks and lichen, worn smooth only where the cat lies. 0: the grass, its turf and five broken bits lie round it. The cat lies at lie (x z), long way along x, belly on y .65. At +x +z the corner has broken down in two low beds: that side to the eye, face about 135. Keep what hangs over it away: it is the one thing here the sun always has."
   },
   {
    "name": "black_rim_bay",
@@ -2926,7 +2926,7 @@
    "name": "great_root_wall",
    "file": "great_root_wall/great_root_wall.glb",
    "group": 19,
-   "size": [12.95, 1.9, 4.74],
+   "size": [13.23, 1.97, 5.03],
    "radius": 6.6,
    "blocks": false,
    "height": 1.6,
@@ -2941,16 +2941,16 @@
     [1.3, 0.85, 0.42],
     [2.2, 0.95, 0.38]
    ],
-   "triangles": 20226,
-   "megabytes": 1.4,
-   "nodes": ["rock", "grass"],
-   "note": "A root of the Lone Fig like a wall, 13 m along x, highest (1.6 m) a third of the way from its thick end at -x; every end goes into the ground. 0: the grass. Broad side to the eye: face about 135 to 150. solid: [x, z, radius], it stops him; past x 2.5 one steps over it. Never two of them side by side the same way: they would read as ribs."
+   "triangles": 48188,
+   "megabytes": 3.4,
+   "nodes": ["rock", "leaves", "grass", "fern"],
+   "note": "A root of the Lone Fig like a wall, 13 m along x, highest (1.6 m) a third of the way from its thick end at -x; every end goes into heaped earth. 0: the grass. Moss and fern grow from its wet side, -z. Broad side to the eye: face about 135 to 150. solid: [x, z, radius], it stops him; past x 2.5 one steps over it. Never two of them side by side the same way: they would read as ribs."
   },
   {
    "name": "great_root_fork",
    "file": "great_root_fork/great_root_fork.glb",
    "group": 19,
-   "size": [10.87, 1.27, 3.4],
+   "size": [10.93, 1.25, 4.07],
    "radius": 5.7,
    "blocks": false,
    "height": 0.92,
@@ -2963,16 +2963,16 @@
     [-0.1, -0.35, 0.42],
     [0.7, 0.05, 0.4]
    ],
-   "triangles": 16938,
-   "megabytes": 1.31,
-   "nodes": ["rock", "grass"],
+   "triangles": 42019,
+   "megabytes": 3.21,
+   "nodes": ["rock", "leaves", "grass", "fern"],
    "note": "The same, 11 m, knee to hip high, and it forks toward +x."
   },
   {
    "name": "great_root_loop",
    "file": "great_root_loop/great_root_loop.glb",
    "group": 19,
-   "size": [7.51, 1.26, 2.64],
+   "size": [7.51, 1.27, 3.23],
    "radius": 3.8,
    "blocks": false,
    "height": 1.15,
@@ -2981,9 +2981,9 @@
     [1.7, 0.2, 0.35],
     [2.3, 0.4, 0.35]
    ],
-   "triangles": 16332,
-   "megabytes": 1.29,
-   "nodes": ["rock", "grass"],
+   "triangles": 38097,
+   "megabytes": 3.05,
+   "nodes": ["rock", "leaves", "grass", "fern"],
    "note": "The same, 7.5 m: it lifts off the ground in a low arch, a thinner one wound round it; under it .4 m of air, too low for him, room for a lamp. solid are its two feet; put a third, [-.4,-.1,.4], if he must not cross."
   },
   {
@@ -3059,6 +3059,139 @@
    "megabytes": 2.22,
    "nodes": ["rock", "grass", "roots"],
    "note": "The other end, in a mirror: runs out toward -z, joins with its +z side."
+  },
+  {
+   "name": "yard_steps",
+   "file": "yard_steps/yard_steps.glb",
+   "group": 20,
+   "size": [4.46, 2.09, 4.14],
+   "radius": 2.6,
+   "box": [2, 1.5],
+   "blocks": false,
+   "height": 2.1,
+   "rise": [3.6, 1.632],
+   "next": [3.6, 1.632, 0, 0],
+   "triangles": 28091,
+   "megabytes": 2.45,
+   "nodes": ["rock", "grass", "stones", "fern"],
+   "note": "EIGHT WORN STEPS cut into rock, he climbs along +x: .45 m each, .204 up, 1.96 wide, hollowed where feet go. 0: the foot of the lowest riser, its middle, on the ground. A broken bank of rock stands on its -z side (turn that up the picture), the +z side goes under the ground. next [x, y, z, degrees about y]: where the next run stands and how much more it is turned. For ground that rises 45 in 100."
+  },
+  {
+   "name": "yard_steps_bend",
+   "file": "yard_steps_bend/yard_steps_bend.glb",
+   "group": 20,
+   "size": [6.02, 2.36, 5.05],
+   "radius": 3.4,
+   "blocks": false,
+   "height": 2.4,
+   "rise": [4.5, 2.04],
+   "next": [4.031, 2.04, 1.713, -46.04],
+   "triangles": 36221,
+   "megabytes": 2.65,
+   "nodes": ["rock", "grass", "stones", "fern"],
+   "note": "The same, ten steps, bending toward +z on a radius of 5.6 m, 46 degrees."
+  },
+  {
+   "name": "yard_steps_bend_b",
+   "file": "yard_steps_bend_b/yard_steps_bend_b.glb",
+   "group": 20,
+   "size": [5.77, 2.43, 5.16],
+   "radius": 3.4,
+   "blocks": false,
+   "height": 2.45,
+   "rise": [4.5, 2.04],
+   "next": [4.031, 2.04, -1.713, 46.04],
+   "triangles": 34683,
+   "megabytes": 2.6,
+   "nodes": ["rock", "grass", "stones", "fern"],
+   "note": "The same, bending toward -z."
+  },
+  {
+   "name": "yard_ramp",
+   "file": "yard_ramp/yard_ramp.glb",
+   "group": 20,
+   "size": [6.25, 3.16, 6.38],
+   "radius": 4.3,
+   "box": [3, 2.3],
+   "blocks": false,
+   "height": 3.2,
+   "rise": [6, 2.72],
+   "spacing": 6,
+   "gauge": 1.5,
+   "triangles": 35913,
+   "megabytes": 2.65,
+   "nodes": ["rock", "grass", "stones", "fern"],
+   "note": "SLEDGE RAMP cut into rock, up along +x, 6 m: two polished grooves at z -1.5 and 1.5 (the gauge of the Long Drag), between them short worn holds for the men and six square holes for the bars that held the sledge. 0: its foot, its middle. He walks .15 over the slope, a groove is .17 deep. In a row every 6.00 m along x and 2.72 UP, by level, never each on its own ground: both ends have one section. The ground may come up to .05 below the slope and no higher, or it drowns the grooves. Its two open ends go against rock, a yard floor or under earth."
+  },
+  {
+   "name": "yard_post",
+   "file": "yard_post/yard_post.glb",
+   "group": 20,
+   "size": [1.19, 1.55, 1.2],
+   "radius": 0.55,
+   "blocks": true,
+   "height": 1.55,
+   "solid": [
+    [0, 0, 0.38]
+   ],
+   "tie": [0, 0.93, 0],
+   "triangles": 9154,
+   "megabytes": 0.92,
+   "nodes": ["rock", "ropes", "cords", "grass"],
+   "note": "ROPE POST, as high as his chest: squared at the foot, worn to a waist, four turns of rope in it and an end come apart. tie: where a rope to the next one leaves. Same measures as the Long Drag's. Any turn."
+  },
+  {
+   "name": "yard_post_low",
+   "file": "yard_post_low/yard_post_low.glb",
+   "group": 20,
+   "size": [1.21, 0.92, 1.27],
+   "radius": 0.55,
+   "blocks": true,
+   "height": 0.92,
+   "solid": [
+    [0, 0, 0.34]
+   ],
+   "tie": [0, 0.55, 0],
+   "triangles": 9118,
+   "megabytes": 0.92,
+   "nodes": ["rock", "ropes", "cords", "grass"],
+   "note": "The low one, for the side of the eye."
+  },
+  {
+   "name": "yard_post_broken",
+   "file": "yard_post_broken/yard_post_broken.glb",
+   "group": 20,
+   "size": [2.07, 1.01, 1.8],
+   "radius": 1.3,
+   "blocks": true,
+   "height": 1,
+   "solid": [
+    [0, 0, 0.38],
+    [0.98, 0.38, 0.34]
+   ],
+   "triangles": 11236,
+   "megabytes": 1.24,
+   "nodes": ["rock", "ropes", "stones", "grass"],
+   "note": "The one that gave way: snapped at the waist, its head lies at +x +z, the rope sprang off in a loop. One."
+  },
+  {
+   "name": "spoil_fan",
+   "file": "spoil_fan/spoil_fan.glb",
+   "group": 20,
+   "size": [9.14, 0.99, 7.2],
+   "radius": 5,
+   "box": [4.4, 3.2],
+   "blocks": false,
+   "height": 0.99,
+   "solid": [
+    [3.35, -1.1, 0.5],
+    [3.75, 0.95, 0.55],
+    [2.55, -2, 0.4]
+   ],
+   "triangles": 40200,
+   "megabytes": 4.43,
+   "nodes": ["heap", "stones", "fern", "grass"],
+   "note": "TIPPED SPOIL, 9 x 7 m, as it ran: narrow at the rim (-x), out in tongues DOWN the slope (+x), fine above, the great broken blocks at the foot and past it. 0 is the slope itself: lean it with up, y -.05. Its head goes against the edge it was tipped from. Two side by side want different sizes, .8 and 1."
   },
   {
    "name": "treefern-8",
