@@ -1,0 +1,3 @@
+/* WHERE THINGS STAND BEYOND THE TOWN'S GATES that both the dressing of a stretch (js/wild/dress/) and the town's own builder (js/town-beyond.js) have to know. No three in here: the workers read it. Metres of the plan, whose nought is the middle of the lift; heights over the sea */
+/* THE SUN FLOOR of the Harvest Road, over which the road itself runs: its middle, how far to its kerb, how high he walks on it. mill: the middle of its tower. Half past nine in the morning the shade of its sails goes over the middle of the floor */
+export const FLOOR={at:[156.6,-24.4],r:8.5,y:52.19,mill:[162.7,-14.9]};

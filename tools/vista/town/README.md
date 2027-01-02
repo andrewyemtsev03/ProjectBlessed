@@ -108,3 +108,12 @@ Both are walked into from the paving and have no roof over their middle. In the 
 - What moves is given back as groups of its own (`moving`), what stands as `root`.
 
 Shadows of cloth, lanterns, signs and nets: gpu/town-sway.js draws them with every picture, where the wind has them. wgsl/town-sway.wgsl repeats CLOTH and HUNG of gpu/town-stir.js: change both. In world.html they still stand still.
+
+## Beyond the gates (world.html only)
+
+The first 150 m of a road beyond a town gate is written in two places:
+
+- js/wild/dress/<name>.js: the stretch (what grows, what comes out of the country's kit). East: long-gold.js.
+- js/town-beyond.js with gpu/town-beyond-paint.js: the ground of road and fields, laid 5 cm over the country as a net, and the one thing built there. Only with `chains`, so the town page and its bake know nothing of it. What both need stands in js/town-beyond-lay.js.
+
+A gate lets him out only when its id is in JOINED of gpu/wild/town.js. What moves out there (sails, corn) moves while he is within 170 m of the lift.
