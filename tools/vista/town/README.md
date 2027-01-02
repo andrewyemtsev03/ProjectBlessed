@@ -34,6 +34,15 @@ The Rest Place (258): a roofless hearth hall, its far side open to the falls, th
 
 The signs: `signs.mjs` draws `banner.webp` on the painted cloth `art/cloth.webp`: five cloths side by side, the bridge seen from above, the arm one stands on in gold.
 
+## What stirs, and what was just left
+
+- `game/vista/gpu/town-stir.js`: the motion in the shader. A surface with `sway:CLOTH` or `sway:HUNG` moves by the attribute `aSway`, metres of cloth or rope between a corner and what holds it (`Heap.loose`); every mesh of such a surface needs the attribute, and `Heap.mesh` gives it noughts by itself. `TAUT` is the jerk in the lift's chains, every `EVERY` (41) seconds. The gusts are the one wind of `gpu/material.js`.
+- What sways throws its shadow from a copy that is not drawn and lies 40 cm farther from the sun (end of `place-town.js`), else it would fall into its own shade. That shadow stands still.
+- `game/vista/js/town-life.js`: wheel, loose shutters, door, gulls, nets, signs, hoists, and the places where work was just put down, arm by arm.
+- Smoke list (`steam`): a fourth number below nought is steam, from ten on it is chaff (`gpu/town-water.js`).
+- Gutters run off the rim at `RUNNELS` (`gpu/town-gorge.js`); `MOST` in `town-water.js` and the 39u in `wgsl/town-water.wgsl` (three times MOST) belong together.
+- `try.mjs --from x,y,z --to x,y,z` draws from anywhere.
+
 ## Build it again
 
 1. A picture (`art/`, painted with ChatGPT) becomes a sculpt in Tripo (image to model, v3.5, detailed, with PBR); export as glb.
