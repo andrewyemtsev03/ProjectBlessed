@@ -296,8 +296,8 @@ const TILES = { tile: 'step_tile', dust: 'step_dust', bone: 'step_bone', glass: 
 const TUMULT = { roll: 'roll_tile', slide: 'slide_tile', fall: 'fall_tile', rise: 'rise_tile', drag: 'drag_dry' };
 const TOMB = { earth: 'earth_settle', grit: 'grit_fall', shift: 'bone_shift', creak: 'root_creak', tick: 'lamp_tick', breath: 'lamp_breath', glass: 'glass_tick', moth: 'moth_jar' };
 const RELIC = { belljar: 'glass_belljar', reliquary: 'reliquary_break', bones: 'bone_collapse', splinters: 'bone_scatter', scatter: 'glass_scatter' };
-const SANDS = { sand: 'step_drift', paving: 'step_paving', slab: 'step_slab', rubble: 'step_rubble', earth: 'step_earth', litter: 'step_litter', mud: 'step_mud' };
-const GROWN = ['earth', 'litter', 'mud'];      // what lies under his boots only in the open country (PLACES: green)
+const SANDS = { sand: 'step_drift', paving: 'step_paving', slab: 'step_slab', rubble: 'step_rubble', earth: 'step_earth', litter: 'step_litter', mud: 'step_mud', boards: 'step_plank' };
+const GROWN = ['earth', 'litter', 'mud', 'boards'];      // what lies under his boots only in the open country (PLACES: green)
 const SPRAWL = { roll: 'roll_court', slide: 'slide_court', fall: 'fall_court', rise: 'rise_court', drag: 'drag_court' };
 const SINK = { ...SPRAWL, roll: 'roll_drift', slide: 'slide_drift', fall: 'fall_drift' };
 const HEAT = { snap: 'cloth_snap', flap: 'cloth_flap', creak: 'pole_creak', tick: 'wood_tick', pebble: 'pebble_fall', rock: 'rock_far', grunt: 'vulture_grunt', hiss: 'vulture_hiss', shake: 'vulture_shake' };
@@ -1126,7 +1126,7 @@ export function createSound({ base = 'snd/', volume = 1, auto = true, bridge, al
     // what lies under him where he rolls: 'dirt' 'stone' 'wood' 'sand' 'snow' (the fight's recordings of it: fight-snd.js)
     ground({ pos, surface = 'snow' } = {}) {
       const p = point(pos), on = field ? soil(surface, p) : works ? paving(surface, p) : tomb ? tiles(surface, p) : court && surface !== 'water' ? footing(surface, p) : loft && surface !== 'wood' ? 'stone' : surface;
-      return field ? 'dirt' : on === 'sand' || on === 'wood' ? on : on === 'snow' || on === 'deepsnow' ? 'snow' : on === 'earth' || on === 'litter' || on === 'mud' || on === 'straw' || on === 'stubble' || on === 'ash' ? 'dirt' : 'stone';
+      return field ? 'dirt' : on === 'sand' || on === 'wood' ? on : on === 'boards' ? 'wood' : on === 'snow' || on === 'deepsnow' ? 'snow' : on === 'earth' || on === 'litter' || on === 'mud' || on === 'straw' || on === 'stubble' || on === 'ash' ? 'dirt' : 'stone';
     },
     splash(kind, { pos, weight = 1, surface } = {}) {
       if (field) {

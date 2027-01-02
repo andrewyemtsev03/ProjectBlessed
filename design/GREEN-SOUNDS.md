@@ -244,7 +244,9 @@ Wanted (list of Agent 189, 2027-01-02). Recordings lie in the media folder, `sou
 | | his steps: hollow, on planks with a drop under them | a GROUND of its own, `planks over a drop` (the floor: `gpu/town-bridge.js`, FLOORS) | `crane-planks` |
 | the gutters | quiet running water in a stone channel | two rings, 11.0 and 19.2 m from the middle of the lift | `town-gutter` |
 
-**The Ford crabs: cut and HELD (2027-01-02)** (`fordcrabs`): `snd/fight/shore/fc-*`, by `tools/vista/sound/green/crabs.py`; `js/fordcrab-own-snd.js` hears the same words as `fordcrab-snd.js`. One line in `roam-fordcrab.js` switches it on: `import {Sound,hears} from './fordcrab-own-snd.js'`. The warning out of the sand is .9 s long, as `NUMBERS.sand.warns`; whoever changes that number has to have it cut anew. The Palm thieves and the Shell divers keep voices of their own.
+**The Ford crabs: cut and HELD (2027-01-02)** (`fordcrabs`): `snd/fight/shore/fc-*`, by `tools/vista/sound/green/crabs.py`; `js/fordcrab-own-snd.js` hears the same words as `fordcrab-snd.js`. One line in `roam-fordcrab.js` switches it on: `import {Sound,hears} from './fordcrab-own-snd.js'`. The warning out of the sand is .9 s long, as `NUMBERS.sand.warns`; whoever changes that number has to have it cut anew. Her verdict was REDO (the table is in SOUND-REVIEW.md): the warning and the claws are cut anew, the froth is gone, claws and blows send nothing into the echo. The Palm thieves and the Shell divers keep voices of their own.
+
+**The Hermit: cut and HELD (2027-01-02)** (`hermit`): `snd/fight/shore/hm-*`, by `tools/vista/sound/green/hermit.py`; `js/hermit-own-snd.js` hears the same words as `hermit-snd.js`. One line in `fight-hermit.js` switches it on: `import {HermitSound} from './hermit-own-snd.js'`. He has no froth at his mouth yet (`bubbles()` is silent). The claw gives way 1.72 s after it has jammed, for a `HERMIT.jam` of 2.2 s; the legs fail for .73 s, as long as he takes to come down.
 
 The Ford crabs are `crab-*` and the Hermit `hermit-*`; `shell-joints` and `shell-froth` serve both, and so do `crab-shell-hit`, `crab-claws-air` and `crab-feet-in-water`.
 
@@ -266,8 +268,23 @@ Recordings laid out 2027-01-02 (third hand-over), nothing cut. Places and times 
 | | ropes creak on their pegs | `north-rope-pegs` |
 | | the small steady flame of a lamp | `north-lamp-flame` |
 | | wind in the firs | `north-fir-wind` |
+| West, the City Road | his steps through the creek over the road, ankle deep | `west-creek-wade` |
+| | his steps on soaked turf | `west-turf-steps` |
+| | a slow trickle where a pool runs over | `west-trickle` |
+| | wind in the reeds | `west-reeds-wind` |
+| | the Ark: thick timber gives; strips of sailcloth on its old ribs | `west-ark-timbers`, `west-ark-cloth` |
+| | the boat that waits in its pool | `west-boat-knocks` |
+| South, the Caravan Road | his steps on cracked mud | `south-dry-mud-steps` (no recording names it: dirt with grit) |
+| | his steps on the wet clay stair of the pits | `south-clay-steps` |
+| | a drip in the pit | `south-pit-drip` |
+| | cloth lets its dye fall; the baths drain into the black well | `south-dye-drips`, `south-well-drains` |
+| | dyed cloth on lines and on the earth; the strips on the wheel | `south-cloth-lines`, `south-wheel-strips` |
+| | the potters' kiln | `south-kiln-fire` (a real pottery kiln) |
+| | dry wind over red earth | `south-dust-wind` |
 
-Chalk, straw, bark, cold gravel, logs and planks over a drop are six GROUNDS that the game does not have yet.
+West and South: folders of the fourth hand-over (2027-01-02), nothing cut. The list is made from what stands along the two roads (`js/town-beyond-west.js`, `js/town-beyond-south.js`) and Agent 189's five additions. Not looked for, because the game or another road has them: the causeway's stones (`steps/slab`, `steps/wetstone`), the Ark's stage of planks (`crane-planks`), the bank of broken pots (`steps/shards`), the red road itself (`steps/earth`). Marsh birds are left out: nearly all of them whistle notes.
+
+Chalk, straw, bark, cold gravel, logs, planks over a drop, a shallow creek, soaked turf, cracked mud and wet clay are ten GROUNDS that the game does not have yet.
 
 ## The Palm thieves and the Shell divers
 
