@@ -30,7 +30,7 @@ export const NUMBERS={
  pinch:{damage:6,push:.3/* proposal */,warns:.65,locks:.20,lands:.12,rests:.80,from:1.8,inner:.5,reach:2.0,arc:.4},
  scuttle:{damage:7,push:1.0,warns:.70,locks:.24,lands:.70,rests:.90,near:3,from:6,long:6,half:.7}};
 // ================================================================================================================================================
-import {Herd} from './roam-hog.js';import {Bed} from './roam-fordcrab.js';import {NEAR} from './roam-attack.js';import {give,free} from './roam-marks.js';import {create} from './fordcrab.js';import {Sound,hears} from './palmthief-snd.js';
+import {Herd} from './roam-hog.js';import {Bed} from './roam-fordcrab.js';import {NEAR} from './roam-attack.js';import {give,free} from './roam-marks.js';import {create} from './fordcrab.js';import {Sound,hears} from './palmthief-own-snd.js';
 const N=NUMBERS,R=Math.random,hyp=Math.hypot,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),some=([a,b])=>a+(b-a)*R(),does=(q,n)=>q.state==='strike'&&q.now?.name===n,A_=(q,n)=>q.A.find(A=>A.name===n),BODY=.55/* from its middle to the end of its legs, where it stops */;
 const over=q=>q.lives&&(q.state==='fly'||q.state==='down');
 export const PALMTHIEF={id:'palmthief',name:'Palm thief',r:.48,h:.9,hp:N.health,light:true,open:true,apart:1.25,varies:.06,back:.8,bowls:0,lies:8,sinks:1.6,down:N.lies,rises:.55,alert:.45,steps:1e9/* its feet tell for themselves */,

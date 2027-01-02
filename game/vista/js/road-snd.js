@@ -7,10 +7,10 @@ import {TownSound} from './town-snd.js';import {held} from './unheard.js';import
 const DIR=new URL('../snd/place/road/',import.meta.url),R=Math.random,rnd=(a,b)=>a+(b-a)*R(),hyp=Math.hypot,pick=L=>L[R()*L.length|0],TAU=Math.PI*2;
 // LUFS as it leaves the page (the old town's rain lies at -40, his steps near -30); ref: metres at which it begins to fall off, far: where nothing is left, gap: seconds between two
 const ONCE={slow_reeds:{lufs:-41,ref:7,far:45,gap:2.5},slow_touch:{lufs:-42,ref:4,far:26,gap:2},/* 6 dB under what the jungle has of them (green-snd.js: LEVEL) */slow_hum:{lufs:-54,ref:12,far:45,gap:3},slow_near:{lufs:-50,ref:3,far:16,gap:40},slow_lap:{lufs:-43,ref:4,far:24,gap:1.6},slow_under:{lufs:-43,ref:3,far:20,gap:2.5},slow_creak:{lufs:-41,ref:3,far:20,gap:4},slow_cord:{lufs:-42,ref:3.5,far:24,gap:.3},
- west_rib:{lufs:-36,ref:5,far:45,gap:5},west_trestle:{lufs:-40,ref:3.5,far:28,gap:9},west_cloth:{lufs:-38,ref:5,far:36,gap:2},west_boat:{lufs:-39,ref:4,far:30,gap:5},west_reeds:{lufs:-41,ref:7,far:42,gap:3},west_trickle:{lufs:-45,ref:2.5,far:16,gap:1},
- south_cloth:{lufs:-36,ref:5,far:42,gap:1.5},south_drip:{lufs:-43,ref:2.5,far:16,gap:.8},south_well:{lufs:-48,ref:2,far:11,gap:5},south_pit:{lufs:-44,ref:3,far:18,gap:2},
- gold_sail:{lufs:-35,ref:7,far:60,gap:2},gold_corn:{lufs:-38,ref:8,far:55,gap:2.5},
- north_firs:{lufs:-39,ref:9,far:60,gap:3},north_slide:{lufs:-37,ref:4,far:34,gap:40},north_tick:{lufs:-44,ref:2.5,far:16,gap:.5},north_rope:{lufs:-41,ref:3,far:22,gap:5}};
+ west_rib:{lufs:-38,ref:5,far:45,gap:2.5},west_trestle:{lufs:-40,ref:3.5,far:28,gap:9},west_cloth:{lufs:-38,ref:5,far:36,gap:2},west_boat:{lufs:-39,ref:4,far:30,gap:5},west_reeds:{lufs:-41,ref:7,far:42,gap:3},west_trickle:{lufs:-45,ref:2.5,far:16,gap:1},
+ south_cloth:{lufs:-36,ref:5,far:42,gap:1.5},south_drip:{lufs:-43,ref:2.5,far:16,gap:.8},south_pit:{lufs:-44,ref:3,far:18,gap:2},
+ gold_sail:{lufs:-35,ref:7,far:60,gap:2},gold_corn:{lufs:-40,ref:8,far:55,gap:3},
+ north_firs:{lufs:-39,ref:9,far:60,gap:13},north_slide:{lufs:-37,ref:4,far:34,gap:40},north_tick:{lufs:-44,ref:2.5,far:16,gap:.5},north_rope:{lufs:-41,ref:3,far:22,gap:5}};
 /* a road asked back: which metre of it a place is, and how far beside its middle */
 const asked=(S,m0,m1)=>{const L=[];for(let m=m0;m<=m1;m+=1.5)L.push([...S.at(m,0),m]);return(x,z)=>{let b=null,d=1e9;for(const q of L){const e=(q[0]-x)**2+(q[1]-z)**2;if(e<d){d=e;b=q}}const a=Math.sin(b[2]),c=Math.cos(b[2]),X=x-b[0],Z=z-b[1];return[b[3]+X*a+Z*c,Z*a-X*c,Math.sqrt(d)]}};
 /* a place round him, so near and so far, for which ok says yes */
@@ -44,13 +44,13 @@ function books(land){const J=land.J,way=(id,m1=190)=>{const S=new Stretch({id:'h
   B.push({id:'south',near:[at(60,0),at(105,0),at(150,0)],dir:DIR,once:ONCE,grounds:['south_drymud','south_clay'],boots:{south_drymud:{lufs:-31},south_clay:{lufs:-31}},sets:{'south-road':/^south_/},
    loops:[{n:'south_kiln',at:at(62.5,7.2,.5),lufs:-43,ref:2.4,far:22}],
    stirs:[...[107.5,111.7,116,120].map((m,i)=>({n:'south_cloth',at:at(m,6.4,1.6),every:[3.5,12],calm:.05,rate:[.86,1.04]})),{n:'south_cloth',at:at(138,5.6,1),every:[9,26],calm:.04,rate:[1.05,1.15]},
-    {n:'south_drip',find:S=>{const a=rnd(0,TAU),r=pick([3.74,6.5,6.5]);return[CX+Math.cos(a)*r,CZ+Math.sin(a)*r,-.2]},only:S=>near([S.p.x-S.o[0],S.p.z-S.o[1]],CX,CZ)<20,every:[1.8,8],calm:.7,rate:[.9,1.06]},{n:'south_well',at:[CX,CZ,-1],every:[8,26],calm:1},
+    {n:'south_drip',find:S=>{const a=rnd(0,TAU),r=pick([3.74,6.5,6.5]);return[CX+Math.cos(a)*r,CZ+Math.sin(a)*r,-.2]},only:S=>near([S.p.x-S.o[0],S.p.z-S.o[1]],CX,CZ)<20,every:[1.8,8],calm:.7,rate:[.9,1.06]},
     {n:'south_pit',at:[...PITS[0].at,-2.7],every:[3.5,13],calm:1,rate:[.9,1.05]},{n:'south_pit',at:[...PITS[1].at,-1],every:[11,32],calm:1,rate:[.95,1.1]}],
    tread(x,z,y,on){if(on==='water')return null;const [m,,d]=ask(x,z);if(m<46||m>186||d>46)return null;if(dug(x,z))return'south_clay';return on==='earth'||on==='sand'||near(DYE.at,x,z)<DYE.r?'south_drymud':null}})}
  /* ---- EAST, THE LONG GOLD ---- */
  {const [at,ask]=way('east'),sail=[FLOOR.mill[0]-.3*3.42,FLOOR.mill[1]-.954*3.42,5],corn=(x,z)=>{const [m,o]=ask(x,z);return m>122&&m<188&&o>5.2&&o<36};
   B.push({id:'east',near:[at(60,0),at(110,0),at(160,0)],dir:DIR,once:ONCE,grounds:['gold_chalk','gold_straw'],boots:{gold_chalk:{lufs:-30.5},gold_straw:{lufs:-31}},sets:{'long-gold':/^gold_/},loops:[],
-   stirs:[{n:'gold_corn',find:S=>round(S,5,22,.6,corn,10)||at(rnd(126,150),rnd(7,14),.6),every:[3.5,13],calm:.10,rate:[.88,1.04]}],
+   stirs:[{n:'gold_corn',find:S=>round(S,5,22,.6,corn,10)||at(rnd(126,150),rnd(7,14),.6),every:[4,16],calm:.10,rate:[.88,1.04]}],
    /* one of the four arms goes by below whenever the sails have turned a quarter (town-beyond.js turns them so) */
    more(S){const t=S.w.t,q=Math.floor((t*.36+.5*Math.sin(t*.13+1)+1.1)/(Math.PI/2));if(S.q!==undefined&&q>S.q&&R()<.85)S.put('gold_sail',sail,{k:rnd(.55,1),rate:rnd(.8,.95)});S.q=q},
    tread(x,z,y,on){if(on==='water')return null;if(near(FLOOR.at,x,z)<FLOOR.r)return'gold_straw';const [m,o,d]=ask(x,z);if(m<46||m>186||d>40||on!=='earth'&&on!=='mud')return null;return Math.abs(o)<3?'gold_chalk':m>84&&(o>4.9||o<-11.2)?'gold_straw':null}})}
@@ -58,7 +58,7 @@ function books(land){const J=land.J,way=(id,m1=190)=>{const S=new Stretch({id:'h
  {const [at,ask]=way('north'),lamps=[[95.5,-4.8],[110.5,4.7],[124.5,-4.8],[139.5,4.8],[154,-4.8],[169,4.8]],firs=[[104,-11],[112,10],[121,-10],[130,9],[140,-12],[150,9],[161,-10],[172,10]].map(p=>at(...p,3)),ring=(x,z)=>near(RING.at,x,z)<RING.r+.4,chops=at(58.6,6.6);
   B.push({id:'north',near:[at(60,0),at(110,0),at(160,0)],dir:DIR,once:ONCE,grounds:['north_gravel','north_bark','north_barkrun','north_logs'],boots:{north_gravel:{lufs:-31},north_bark:{lufs:-31},north_barkrun:{lufs:-30.5},north_logs:{lufs:-30}},sets:{'north-road':/^north_/},
    /* the court in the middle of the stack: the wind stays outside */loops:[{n:'north_stack',at:[...RING.at,0],lufs:-48,ref:5.5,far:11},{n:'north_lamp',at:[...RING.at,1.2],lufs:-49,ref:1.6,far:9},...lamps.map(([m,o],i)=>({n:'north_lamp',at:at(m,o,1.1),lufs:-50,ref:1.5,far:9,rate:[1,.96,1.04,.98,1.05,.94][i]}))],
-   stirs:[{n:'north_firs',find:S=>pick(firs),every:[4,14],calm:.10,rate:[.88,1.02]},{n:'north_slide',find:S=>{const a=rnd(0,TAU);return R()<.7?[RING.at[0]+Math.sin(a)*6,RING.at[1]+Math.cos(a)*6,1]:at(66,-7,.6)},every:[60,190],calm:.5,rate:[.84,1]},{n:'north_tick',find:S=>{const a=rnd(0,TAU),r=rnd(3,7.4);return[RING.at[0]+Math.sin(a)*r,RING.at[1]+Math.cos(a)*r,1.2]},every:[2.5,12],calm:.8,rate:[.9,1.06]},{n:'north_rope',at:at(90.2,-6,1.4),every:[6,20],calm:.08,rate:[.9,1.04]}],
+   stirs:[{n:'north_firs',find:S=>pick(firs),every:[12,38],calm:.10,rate:[.84,1.04]},{n:'north_slide',find:S=>{const a=rnd(0,TAU);return R()<.7?[RING.at[0]+Math.sin(a)*6,RING.at[1]+Math.cos(a)*6,1]:at(66,-7,.6)},every:[60,190],calm:.5,rate:[.84,1]},{n:'north_tick',find:S=>{const a=rnd(0,TAU),r=rnd(3,7.4);return[RING.at[0]+Math.sin(a)*r,RING.at[1]+Math.cos(a)*r,1.2]},every:[2.5,12],calm:.8,rate:[.9,1.06]},{n:'north_rope',at:at(90.2,-6,1.4),every:[6,20],calm:.08,rate:[.9,1.04]}],
    /* the logs across the road lie .86 m apart from metre 93 on: on one of them, or between two */
    tread(x,z,y,on,run){if(on==='water')return null;if(ring(x,z)||near(chops,x,z)<4)return run?'north_barkrun':'north_bark';const [m,o,d]=ask(x,z);if(m<46||m>186||d>8)return null;if(m>92.8&&m<168&&Math.abs(o)<1.6){const f=(((m-93)/.86)%1+1)%1;if(f<.27||f>.73)return'north_logs'}return Math.abs(o)<3.4&&(on==='earth'||on==='mud'||on==='sand')?'north_gravel':null}})}
  return B.filter(b=>!Object.keys(b.sets).every(held))}

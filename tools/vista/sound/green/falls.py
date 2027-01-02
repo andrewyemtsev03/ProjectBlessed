@@ -1,5 +1,5 @@
 """THE FALLS OF THE OPEN COUNTRY: python falls.py <folder of the downloads> [name ..]   ->  game/vista/snd/place/falls/*.mp3, sounds.json (js/falls-snd.js)
-   The Fern Steps (5.6 m into a pool, and from behind the water; two low ledges) and the White Falls (42 m into the sea, and the steps above them). Only out of water the listener has passed (glade-fall 06, town-thin-falls 01, meadow-far 01, green-stream 01) and of her reserve (glade-fall 03), at seconds that are used nowhere else. All is sewn as in ground.py."""
+   The Fern Steps (5.6 m into a pool, and from behind the water; two low ledges) and the White Falls (42 m into the sea, and the steps above them). Out of water the listener has passed (glade-fall 06, town-thin-falls 01, green-stream 01), of her reserve (glade-fall 03), and for the White Falls out of falls-great 01 and 02 (her ninth round). All is sewn as in ground.py."""
 from ground import *
 OUT = 'place/falls/'
 G, C6 = 'glade-fall', [('glade-fall', 6, .3, 4.3), ('glade-fall', 6, 25.5, 30.6)]
@@ -19,8 +19,10 @@ LOOPS = {
  'fern_behind': lambda: narrow(shelf2(mix((wide(deep((12, 20), (29, 37), (46, 54)), 30, 2, body(55, 5200, .92), 11), 0), (wide(C6, 30, 1.2, lambda x: band(even(x, .5, .5), 350, 4200), 13), -9)), 1500, -7), .35),
  # a white line over a ledge of a metre and a half
  'fern_ledge': lambda: mix((wide([('town-thin-falls', 1, 1, 9), ('town-thin-falls', 1, 12, 20), ('town-thin-falls', 1, 19, 27)], 28, 1.5, lambda x: band(even(x, .5, .5), 190, 10500), 17), 0), (wide([('green-stream', 1, 44, 52), ('green-stream', 1, 60, 68)], 28, 1.5, lambda x: dip(tame(band(x, 200, 7000), 3.5), 165, .1, -6), 19), -4)),
- # forty metres, heard from above or from the path: a broad dark rush. The creek slowed down, and under it the falls far off at night
- 'big_fall': lambda: mix((wide(deep((54, 64), (63, 73), (72, 82)), 40, 3, body(70, 6000, .74), 23), 0), (wide([('meadow-far', 1, 5, 14), ('meadow-far', 1, 18.5, 27)], 40, 2.5, lambda x: band(even(x, .4, .8), 50, 1800), 29), -5)),
+ # forty metres, heard from above or from the path. Ninth round: the slowed creek lacked the deep distant mass and hummed like an engine. Now a real one: falls-great 01, its slow unrest left in
+ 'big_fall': lambda: wide([('falls-great', 1, 20, 25.5), ('falls-great', 1, 23.3, 28.8), ('falls-great', 1, 26.5, 32)], 34, 2.2, lambda x: band(x, 32, 7000), 23),
+ # and as one comes to the edge, the lip of a large fall: falls-great 02
+ 'big_fall_lip': lambda: wide([('falls-great', 2, 5, 9.8), ('falls-great', 2, 8.4, 13.4), ('falls-great', 2, 12.8, 18)], 31, 2, lambda x: band(x, 45, 11000), 31),
  # and the steps above it: water that strikes rock
  'big_fall_near': lambda: dip(mix((wide(deep((57, 65), (66, 74), (75, 83)), 36, 2, body(80, 10000, .88), 37), 0), (wide(C6, 36, 1.2, lambda x: band(even(x, .5, .5), 700, 14000), 41), -3)), 2100, .6, -3),
 }

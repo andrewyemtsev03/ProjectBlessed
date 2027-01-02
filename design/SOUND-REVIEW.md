@@ -639,6 +639,12 @@ Seconds are hers. In the first table from the beginning of each clip, takes coun
 - an unpowered wooden kick wheel spinning down, close by the axle, no workshop machinery
 - the whole warning of wet sand that sucks: a broad flat stone lifted slowly out of saturated fine sand under a few centimetres of water (searched a second time on 2027-01-02: nobody has recorded it; the second cut is built of wet sand, see the Ford crabs)
 - a rusted iron hook that twists a few degrees in a dry iron eye, close, the load restrained
+- a leopard's sawing cough, out and in (searched on 2027-01-02 for the Sun Cat: none is free; a jaguar's, "Jaguar saw" on Wikimedia Commons, is CC BY 4.0 and needs the owner's word and a line in the credits); claws on stone; a blade in fur
+- the Mason's shaft: a heavy wooden haft that gives in its wet lashing under a load, without an accelerating tail (ninth round; grains of a rope stand in)
+- the watchman's hook: an iron spike drawn slowly over wet stone, without a squeal and without a ring (ninth round; short pieces of a crowbar stand in)
+- drops falling far down a shaft, not heard landing (ninth round: hers sounded like little bird calls; the Crane House has none now)
+- the baths draining into the black well on the Caravan Road (ninth round; the well is silent now)
+- strips of linen ticking on a taut rope (only flags and large cloths are recorded), wooden net floats knocking together (only a wooden chain, blinds and beads), wind on an upturned keel (only an upturned rowing boat struck, and thumps on hollow wood): searched on 2027-01-02 for the new rows on the Slow Water, the nearest lie in `rows-linen`, `rows-nets`, `rows-keels`
 
 **The town** (cut by `tools/vista/sound/green/town.py`, played by `js/town-snd.js`, held by parts: "Waiting for her ears")
 
@@ -842,6 +848,68 @@ x: rejected.
 | `north-wood-ticks` | 03 8.15-13.15, single splinters; 02 32.95-33.20, rarely | | 01 |
 | `north-rope-pegs` | 01 0.10-1.03, 02 0-0.412 | | 03 |
 | `north-lamp-flame` | 01 45.50-50.50, very quiet | 03 5.54-10.54 | 02 |
+
+### Her ninth round (2 January 2027)
+
+Her words. Times are seconds in each clip or source file; the levels of places are judged against the boots, allowing for the 8 dB by which the clips are louder. She did not hear the running game.
+
+**The finished sets she heard.**
+
+| Held set | Verdict | Clip, seconds, findings and instructions |
+|---|---|---|
+| `hermit` | REDO feet only | `he-walks-through-wet-sand` 0.70–6.20. The bucket and microphone wind are gone. The drag now has grain. The new foot is an explosive, almost gunshot-like slap, repeated identically. Particularly clear in `the-whole-fight` 51.00–55.00 and 58.80–62.00. `feet-in-water-then-water-off-the-claw-takes` keep 0.30, replace 1.30–8.30. Keep the four claw runoffs and all four `wet-sand-drag-takes`. Use `crab-feet-in-water/01` 8.00–9.35, 9.60–10.27, 12.02–12.40, 15.16–15.92 and 24.04–24.72. Keep the initial hard foot, soften its front about 4 dB and let real uneven water carry the tail. Lose the clipped explosive layer. |
+| `slow-reeds` | KEEP | `through-the-lanes-between-the-reeds` 13–26, 34–56. The gusts have enough individual dry stalks. The lone insect around 43 is recognisable and brief. No continuous musical line. Keep its current rarity and level. |
+| `slow-water` | REDO | `the-watchers-house` 23.80–28.80 and `through-the-lanes` 41.80–46.00. An isolated rounded "gloop" keeps identifying the recording. Particularly obvious in `takes-water-creak-cord` 1.80–3.20 and 3.80–5.00. Replace the conspicuous raised bubbles with `slow-lapping/02` 0.25–1.20, 2.70–4.15, 30.00–34.30 and `04` 1.10–3.30. Keep the quieter running texture. |
+| `slow-house` | KEEP | `the-watchers-house` 10.50, 29.00, 49.50. The small dull knock works as a weighted cord. The softer second contact is particularly good. The boards and sheltered water establish the house. Keep the creak occasional. |
+| `slow-steps` | REDO wading | `takes-steps-on-planks-then-wading` keep 0.30–11.21. Wading at 12.62, 13.25, 14.17, 16.86 and 18.37 has a round liquid pop instead of weight. In `through-the-lanes` 2–13 and 26–34 the hero sounds like he is making little mouth clicks in water. Use `slow-mud-wade/01` 25.03–25.43, 26.35–26.79, 27.00–28.50 and `02` 0.10–2.40, 5.10–6.20, 11.86–12.55 beneath the approved earth boot. Start water around −8 dB relative to the landing. |
+| `west-road` | REDO | `city-road` 16–27. The Ark's longer wood strains roll like a motor starting. `takes-ark-cloth-boat-reeds-trickle` 2.20–3.90 and 5.00–7.30 are the worst. Use short irregular checks from `west-ark-timbers/03` 34.15–35.52 and 38.15–39.49, leave silence between them. Creek 40–46 in the road mix and 11.58 onward in `takes-steps` sounds like splashing by hand. The boot is lost. Keep the smaller spray from `west-creek-wade/02` 3.60–4.30 and `04` 7.04–8.78 beneath the present turf landing. The boat and cloth pass. |
+| `south-road` | REDO | `caravan-road` 33–43. The dry mud breaks with an identical large, papery crack each time. In `takes-steps` the hardest are 0.41, 1.10, 4.07 and 6.85. Reduce the loose edge another 4 dB and leave some contacts without it. Use `south-dry-mud-steps/02` 5.15–6.61 and 8.25–11.90 for weight. Clay at 9.76, 10.55, 13.65 and 15.24 sounds like spraying water. Use `south-clay-steps/01` 1.10–4.95 with a little `03` 2.49–2.98. In `takes-kiln-cloth-drips-well-pit` 18–21 the same pitched double glug occurs twice. Drop that pair. Keep the kiln and cloth. |
+| `long-gold` | REDO | `harvest-road` 40–50. The straw becomes a prominent repeating wet crunch. `takes-steps` remove 7.53, 9.99, 12.08 and 13.58, and the isolated hiss at 10.61. Use `gold-straw-steps/01` 25.96–30.96 as a quiet break over a dry landing with `02` 29.60–34.60 for brushing. `takes-sails-corn` 9–16 sounds like falling rain. The squeaky brush around 19–20 and again near 23 stands out. Use the more separated stalk movement from `gold-corn-wind/01` 23.00–29.00, leaving gaps. Keep chalk and the low mill movement. |
+| `north-road` | REDO | `lantern-road` 4–9 has an especially hollow pitched gravel contact, audible twice. `takes-steps` remove the raised rounded contact around 4.54 and inspect 7.48. Bark 9.65–29.66 is generally good. Logs 29.68–33.92 and in the road 38–52 expose the same hollow knock at different speeds. Use separate physical contacts from `north-log-steps/03` 0.30–4.60 and `02` 10.85–11.55 under several quieter sole recordings. No recurring common knock. In `takes-firs-slides-ticks-rope-stack-lamp` 0–8 the wind repeatedly swells identically. Use a longer uninterrupted passage from `north-fir-wind/01`, centred on 19.92–24.92. |
+| `smithy` | KEEP | `a-minute-in-the-court` 6–16 and the later cycles. The bellows are sufficiently sparse. The low movement of the beam, restrained coals and occasional metal contact establish the workplace. No persistent whistle. Do not increase the bellows frequency or level. |
+| `crane-house` | REDO rope and drips | `onto-the-boards` 6–12. The rope creak resembles a ratchet or insect call. In `takes-wheel-rope-drips-falls` approximately 5.00–9.50, the second and third strains accelerate into a buzz. Use short separated catches from `crane-rope/01` 4.09–4.50 and `02` 12.54–13.37. The drips at approximately 10.60–13.70 sound like little bird calls followed by someone pouring water. Drop them until a quieter falling drop is cut from `crane-drips/01` 18.84–19.32 or 20.83–21.60. Keep the boards, wheel and falls. The falls opening over the shaft works. |
+| `palm-thieves` | REDO | `a-pack-comes-pinches-runs-and-goes` 0.70–8.00, 10–12, 23–26 and 31–38. The feet are continuous castanets. The three warning knocks at 22.50 sound like identical bouncing balls. In `takes-tapping-knock-feet-in-water-creak-air-shut`, remove or thin the doubled clicks at 0.31–5.88. Replace the three knocks at 7.04, 7.64, 8.24 with one hard, irregular shell contact from `thief-claw-shuts/03` 0.78–0.93 over `thief-shell-hit/03` 11.36–11.57. Make the ordinary feet about 5 dB quieter and only the nearest animals prominent. Keep the three pinch gestures at 8.90, 12.70 and 27.00. Remove the plainly ceramic breaking takes around 8.60 and 10.90 in `takes-rocks-blade-on-shell-cracks-falls`, retain the middle dense break. |
+| `shell-divers` | REDO | `rises-blocks-pushes-his-shell-breaks-he-falls` 2 and 37. The bubble warning thickens without singing, KEEP. At 7–11 the wading produces distinct bucket glugs. Replace with `diver-wades/02` 51.00–54.90 and `01` 3.61–6.45, taking the short turbulent sections. `takes-blade-air…` 0.40–2.80 has five electronic-sounding sweeps, particularly 1.60. Drop this entire air set and borrow the short unpitched pass from `hunter-shaft-leaves/03` 3.98–4.09 or 7.33–7.46. At 14.98–18.59 the bare feet sound like fingers snapping. Suppress that layer and retain a softer landing. In `takes-rim-block-break-pieces` 10–15 the three identical pottery crashes are conspicuous. Use the leading fracture of `diver-shell-breaks/01` 3.02–3.28 and separate the fragments from 02 0.75–1.70. Keep the rise, breath, rim warning at 21 and body fall. |
+| `fern-falls`, `stones-wet` | KEEP | `falls1-fern-steps`. The four wet stones at 20–26 are clear. At 33–42 the water changes into a muffled enclosing wall, convincingly inside the hollow. The exit around 43 is particularly good. Keep the wet stone steps. |
+| `white-falls` | REDO | `falls1-white-falls` 43–52. The current water becomes louder and broader, but the deep distant mass is missing. `the-five-loops-alone` 27–35 contains a particularly steady engine-like bass. Replace the base with `falls-great/01` 20–32, add 02 5–18 approaching the edge. Preserve the existing close spray quietly. |
+
+**Her choices for the fifth hand-over** (folders under `media\sources\`; USE = cut from it; RESERVE = optional layer; NONE = nothing convincing).
+
+| Source folder / cue | USE | RESERVE / exclusions / cutting instructions |
+|---|---|---|
+| `falls-great` White Falls | 01 20.00–32.00 distant mass. 02 5.00–18.00 at the lip. | Reserve 03 38.27–42.27 and 07 40–52. Reject 04 and 05 (continuous whine). 06 8.59–12.59 distant air only. |
+| `falls-behind` Fern Steps | 02 2.00–12.00 if more reflected water is needed. | 01 25.88–29.88 is very bright spray. The current hollow already works; keep it unless this adds useful irregularity. |
+| `mason-maul` work, ground, third blow | 01 work peaks 0.26, 1.82, 3.26, 4.48, 5.67. Ground peaks 6.72, 7.73, 8.68, 9.64. Third blow peaks 12.75, 13.85, 15.02. | Keep the short shower of chips after each strike. Reserve 03 6.65–7.62 heavier ground blow, 04 0.95–1.20 and 06 3.97–4.20 hard fronts. Reject 02 (pitched drum) and 05 (small dry knock). |
+| `mason-splits` fracture, chips | 03 0.15–0.55 first fracture, 0.55–3.80 separated falling grains. 01 4.05–7.90 large material giving way. | 04 20.45–20.85 single sharp chip. Reject 02 (glassy ring) and 05 (explosive reverb). Do not make every ordinary work strike collapse a wall. |
+| `mason-drag` dragging, lifting, stuck | 02 1.70–2.88, 3.60–4.95, 5.50–7.50. | Cut separate starts and stops around its catches. 01 0.80–2.30 and 11.20–12.80 sounds like an animal growling. 03 belongs to the Quarry King. No clean continuous loop among these. |
+| `mason-shaft` maul lashing | 02 0.20–0.68, 0.78–1.12 and 03 0.15–0.48, 0.85–1.22. | Reject 01 (0–4, 18–20, 26–31, 45–49: squeaking door, mechanical clicks, human background). Use the rope grains quietly, without their accelerating tails. Still not a convincing complete recording. |
+| `hunter-leaf` unseen warning, turn | 05 0.02–0.24, 0.35–0.70, 0.95–1.30. 02 17.50–18.45 slow brushing approach. 03 2.00–2.75, 3.12–3.85 heavier turn. | 01 is a whole bush; its catch 5.75–6.40 reserve for the turn only. Reject 04 (broad wind). 06 belongs with breaking through. The warning must be close and individually legible. |
+| `hunter-through` movement, chaff, felling | 02 contacts at 0.35, 2.21, 2.95, 3.57, 4.41, 4.93, 5.58, 6.47. 03 0.10–0.65, 1.60–2.20, 3.15–3.90. 05 12.11–14.55 forceful cut. | 01 3.50–4.10 branches bending. 04 2.38–6.38 small falling leaves. 06 7.90–8.40 broken stalk. Exclude the metallic contact at the end of 05. |
+| `hunter-shaft-leaves` throw and thrust | 03 throws 0.47–0.67, 1.25–1.43, 3.02–3.18, 3.42–3.62. Thrusts 3.98–4.09, 4.34–4.46, 6.60–6.76, 7.33–7.46. | 01 5.20–5.42 very short leading air only. Reject 02 completely (cartoon whistles). Keep the passes free of feet and breath. Allocate different contacts if borrowing any for the divers. |
+| `hunter-sticks` lodging and pulling free | 01 0.30–0.72 lodging, 1.75–2.24 withdrawal. 02 5.76–6.15, 7.35–7.72. 07 0.21–0.75 loose earth. | 04 31.35–31.68 sharper root catch. 05 1.35–2.10 resistance. Reject 03 (indoor resonance) and 06 (liquid gulp). |
+| `watchman-runs-off` sleeves and coat | 03 0.05–2.10, 2.75–4.70. 02 1.15–3.15, 7.00–9.05. | Preserve thinning threads after the initial release. 05 0.15–0.75 isolated heavier first splash. Reject 01 (large rounded bubbles) and 04 (room and handling noise). |
+| `watchman-hook` thrust warning | 02 6.25–6.95, 7.50–8.20, 13.70–14.40, 14.58–15.28 as starting points. | The crowbar is the only credible source; still not convincing as a whole. Avoid the ringing checks at 8.90 and 16.30. Shorten any sustained squeal. Reject 01 (mechanical shriek) and 03 (vocal metallic growl). A small wet surface sound underneath. |
+| `wing-rattle` dart warning | 01 0.20–0.75, 3.10–3.66, 8.10–8.65, 11.75–12.31, 29.90–30.47. | Use the short broken beginnings; long stretches become a motor. 04 0.40–0.85 supporting tremor. Reject sustained use of 02, 03, 05, 06 (highly regular). |
+| `wing-stroke` jump and beat | 03 0.10–2.80, 4.10–6.05, 7.72–10.20, isolate the firmer strokes for jumping. 04 small passes around 1.46, 5.40, 6.25, 7.05, 7.85. | 02 14.55–16.60 broken edges. 01 29.30–29.65 occasional stronger launch. Avoid 05 (clattering paper chain). Never the entire bat sequence continuously. |
+| `wing-dart` passing the hero | 02 0.12–0.56 the brief crossing. 01 0.05–0.25, 1.18–1.37, 2.25–2.50 leading displacement if necessary. | One crossing only, with separation. Reject 03 (microphone blast) and 04 (buffeting). |
+| `wing-breaks` fracture and pane | 01 peaks 0.82, 1.90, 2.89, 3.94, 5.18, 6.06. 03 2.55–3.15 and 05 13.00–14.40 fine pieces. | For the pane only add a very little 04 10.16–10.29 at about −14 dB, avoiding its trailing glass note. Reserve 02 9.60–10.05 fragments. Reject 07 (ceramic jingle). |
+| `wing-crawls` empty wing dragged | 01 14.90–16.25, 16.70–18.10. 02 0.15–0.75, 1.25–1.90, 2.35–2.95, 3.20–3.80. | Remove the large knock at 16.478 in 01. Reject 03 22.68–26.68 (little metal links). A quiet wet surface under the brittle drag. |
+| `mantis-reeds` rustle stopping before cut | 01 0.06–0.47, 2.07–2.42, 3.89–4.25, 6.24–6.67, 7.30–7.85, 8.95–9.26. | Stop just before the loud stalk snaps at 0.518, 2.46, 4.30, 6.72, 9.31; ends faded 10–15 ms. Reserve 02 3.46–5.10. Reject 03 (rumble). The silence is essential. |
+| `mantis-click` joint locks | 02 0.43–0.66, 03 0.50–0.70, 04 0.46–0.62, 05 0.16–0.32 and 1.67–1.87. 01 0.28–0.43 hardest variant. | One locking contact each time. Avoid the second answering snap in 04 and the falling pieces in 01. No metallic tail. |
+| `mantis-arm` cut arm, green stalk hits | 01 15.90–16.65, 03 3.12–3.56, 02 1.70–2.45 for severing. 05 3.83–4.18, 5.05–5.60, 07 0.34–0.56 and smaller separated snaps from 02 for ordinary hits. | 04 4.10–4.50 final fibres. Reject 06 (hollow rubber pop). Follow the severed arm by a separate water impact from `mantis-stilts/05`. |
+| `mantis-leaves-beat` leaf fall warning | 02 3.45–4.30, 4.75–5.57, 9.45–10.40, 13.40–14.40. | 03 0.20–1.10 dry leading edge. Reject 01 (hollow mechanical knocking). The warning accelerates through unequal individual leaf movements and ceases cleanly. |
+| `mantis-stilts` steps, landing, stamp | 03 0–0.28 sharp wet point. 04 15.55–15.95, 16.65–17.00, 17.60–17.91 low ground contact. 05 3.61–4.55, 5.05–6.25, 6.65–7.50 landing water. | 02 0.50–0.76 sticky withdrawal only. Reject 01 (pitched plops). Ordinary feet: smaller water contacts from the quiet tails of 05; hard point leading; largest displacement reserved for the stamp. |
+
+Still without a convincing recording by her ear: the Mason's shaft, the watchman's hook.
+
+**What was done with it (2027-01-02).** Released: `slow-reeds`, `slow-house`, `smithy`, `fern-falls`, `stones-wet`, untouched. Every REDO was cut again and stays held; every row of the second table is cut, and held as `mason`, `night-hunter`, `watchmen`, `glass-wings`, `mantis` (`tools/vista/sound/green/lostfolk.py`). The clips are in "Waiting for her ears". Where it went another way than her words, or needed a choice:
+
+- Crane House: she found no drops that do, so there are none. Caravan Road: the draining well likewise.
+- `hunter-shaft-leaves` 03 at 3.98 and 7.33 went to the Shell divers, as she allowed; the Night Hunter has the others, so nobody shares a contact.
+- White Falls: 02 is a loop of its own, heard only from some 70 m before the lip, 3 dB under the distant mass there; the old near spray is 4 dB softer than it was.
+- The Palm thieves' feet are also fewer and softer in the page (at most two at once, and they fade faster with distance); the knock falls once for three taps.
+- The mantis's stamp now has a sound of its own (`mt-stamp`) where nothing was heard before.
+- The lashing of the Mason and the watchman's hook are only stand-ins: see "Still missing".
 
 ### The first field outside the Shore Gate
 
@@ -1278,43 +1346,37 @@ After that:
 
 ## Waiting for her ears (2027-01-02)
 
-Clips in the media folder. A set goes into the game when its name is taken out of `HELD` in `js/unheard.js`; nothing else is needed.
+Clips in the media folder. A set goes into the game when its name is taken out of `HELD` in `js/unheard.js`; nothing else is needed (the five last rows also need the line of Agent 190 that is named under the table).
+
+Cut again after her ninth round:
 
 | clips | what is new in them | `HELD` name |
 |---|---|---|
-| `hermit3-he-walks-through-wet-sand`, `hermit3-wet-sand-drag-takes` (0.30, 1.80, 3.30, 4.80) | FIRST: low grains under a quieter wet scrape, no broad rush. Is the microphone wind gone? | `hermit` |
-| `hermit3-feet-in-water-then-water-off-the-claw-takes` (feet 0.30 to 8.30, 1 s apart; claw 10.00, 11.90, 13.80, 15.70) | the hard foot first, the water 10 ms later; feet 2 to 9 are new, out of `west-creek-wade` 03; claw 2 and 3 are 4 dB softer | `hermit` |
-| `hermit3-the-whole-fight-in-three-phases` | 51-55 and 58.80-62 | `hermit` |
-| `slow1-through-the-lanes-between-the-reeds` (wading 2-13, 26-34; the lone insect 43), `slow1-takes-reeds-and-insects` | reeds only in gusts, insects with nothing between them | `slow-reeds` |
-| `slow1-the-watchers-house-water-under-it-masks-on-cords`, `slow1-takes-water-creak-cord` (lap 0.30-20.40, under 23.85, creak 34.92, cord 37.87) | water at the edge and under the boards; one tap, sometimes a softer second (10.5, 29, 49.5) | `slow-water`, `slow-house` |
-| `slow1-takes-steps-on-planks-then-wading` (wading from 12.60) | does the boot arrive before the water? | `slow-steps` |
-| `west1-city-road-turf-the-ark-the-creek-the-boat` (the Ark's boards 16-27, creek 40-46), `west1-takes-ark-cloth-boat-reeds-trickle`, `west1-takes-steps-turf-then-creek` (creek from 11.58) | the creek has little of a boot in it: is it still a step? | `west-road` |
-| `south1-caravan-road-kiln-dyers-cloth-clay-pit`, `south1-takes-kiln-cloth-drips-well-pit`, `south1-takes-steps-dry-mud-then-clay` (clay from 9.72) | the crumbling edge 8 dB under each step | `south-road` |
-| `gold1-harvest-road-chalk-sun-floor-mill-corn`, `gold1-takes-sails-corn`, `gold1-takes-steps-chalk-then-straw` (straw from 7.48) | does the corn hiss like rain? | `long-gold` |
-| `north1-lantern-road-gravel-wood-ring-lamp-logs-firs` (wood ring 9-35, logs 38-52), `north1-takes-firs-slides-ticks-rope-stack-lamp`, `north1-takes-steps-gravel-bark-bark-run-logs` (bark 9.65, run 21.20, logs 29.66) | logs: one recording of one knock at several speeds, with the two soles | `north-road` |
-| `smithy1-a-minute-in-the-court`, `smithy1-takes-bellows-coals-beam-quench-links` | is the bellows seldom enough? | `smithy` |
-| `crane1-onto-the-boards-over-the-shaft-and-off-again`, `crane1-takes-wheel-rope-drips-falls`, `crane1-takes-steps-on-the-boards` | the falls only over the shaft | `crane-house` |
-| `thief1-a-pack-comes-pinches-runs-and-goes` (pinches 8.9, 12.7, 27; the three knocks 22.5), `thief1-takes-tapping-knock-feet-in-water-creak-air-shut`, `thief1-takes-rocks-blade-on-shell-cracks-falls` | many feet, never castanets | `palm-thieves` |
-| `diver1-rises-blocks-pushes-his-shell-breaks-he-falls` (rise 2 and 37, push 21, break 26.3), `diver1-takes-rise-surfaces-water-runs-out-breath`, `diver1-takes-rim-block-break-pieces`, `diver1-takes-blade-air-runs-into-man-wades-wet-foot-falls` | the rise: bubbles that grow thicker and do not sing. The wet foot is still the borrowed step with real water over it | `shell-divers` |
+| `hermit4-feet-in-water-takes` (0.30 is the one she kept; 1.30 to 8.30 are new), `hermit4-he-walks-through-wet-sand`, `hermit4-the-whole-fight-in-three-phases` (51-55, 58.80-62) | eight different feet out of `crab-feet-in-water` 01: is the slap gone, and is none a repeat? Drag and claw are untouched | `hermit` |
+| `slow2-takes-water` (edge 0.30-8.33, under the boards 11.58-19.30), `slow2-the-watchers-house-water-under-it-masks-on-cords` | no gloop that gives the recording away | `slow-water` |
+| `slow2-takes-wading`, `slow2-through-the-lanes-between-the-reeds` (wading 2-13, 26-34) | the approved earth boot with the water 8 dB under it: a boot, no mouth clicks? | `slow-steps` |
+| `west2-city-road-turf-the-ark-the-creek-the-boat` (Ark 16-27, creek 40-46), `west2-takes-ark-cloth-boat-reeds-trickle` (the six checks 0.30-3.49), `west2-takes-steps-turf-then-creek` | single short checks of timber with silence between; the turf boot lands first, the spray after it | `west-road` |
+| `south2-caravan-road-kiln-dyers-cloth-clay-pit` (mud 33-42, clay 44-49), `south2-takes-cloth-drips-pit`, `south2-takes-steps-dry-mud-then-clay` | weight under the mud, the loose edge 4 dB less and often none; the clay a press, not a spray | `south-road` |
+| `gold2-harvest-road-chalk-sun-floor-mill-corn` (straw 9-16 and 42-48, corn from 18), `gold2-takes-sails-corn` (corn 4.83-11.43), `gold2-takes-steps-chalk-then-straw` (straw from 7.48) | separate waves of corn with quiet between them: still rain? Straw: a dry landing and a soft brush | `long-gold` |
+| `north2-lantern-road-gravel-wood-ring-lamp-logs-firs` (gravel 1-9, logs 38-52), `north2-takes-firs-slides-ticks-rope-stack-lamp` (firs 0.30-16), `north2-takes-steps-gravel-bark-bark-run-logs` | every log its own contact; one long quiet passage of firs | `north-road` |
+| `crane2-onto-the-boards-over-the-shaft-and-off-again`, `crane2-takes-rope` (0.30, 0.85, 1.71, 2.60) | four single catches of the rope, 20 s and more apart; no drops | `crane-house` |
+| `thief2-a-pack-comes-pinches-runs-and-goes` (feet 0.50-8, the one knock 22.5), `thief2-takes-tapping-knock-feet-in-water-creak-air-shut`, `thief2-takes-rocks-blade-on-shell-cracks-falls` | fewer and softer feet: still castanets? One hard shell contact for the warning, one crack | `palm-thieves` |
+| `diver2-rises-blocks-pushes-his-shell-breaks-he-falls` (wading 7-11, push 21, break 26.3), `diver2-takes-rise-surfaces-water-runs-out-breath`, `diver2-takes-rim-block-break-pieces` (break 10.84, 11.94, 13.21), `diver2-takes-blade-air-runs-into-man-wades-falls` | new air, new wading, a break that is a fracture and then pieces; the slimy film is gone and his foot is softer and lower | `shell-divers` |
+| `falls2-white-falls-from-the-path-to-the-edge-and-away` (edge 27-40), `falls2-white-falls-the-three-loops-alone` (far, at the lip, near; 12 s apart) | real great falls: is the mass there, and has the engine gone? | `white-falls` |
 
-In the `*-takes` clips every take is equally loud; how loud it is in the town the others say. Those of the town have his boots on stone in them to measure by and are 8 dB louder than the page. Released since: `town-water`, `town-work`, `town-wind`, `town-gulls` (eighth round), `fordcrabs`, `ape-arms`, `town-lift`, `foreman-chain`, `quarryking`, `rope-drag-third`.
+The fifth set, heard by nobody:
 
-New, held (`?unheard=1`), made only of water she has passed, at seconds nobody else uses (`tools/vista/sound/green/falls.py`):
-
-| clip | what to listen for | held as |
+| clips | what to listen for | `HELD` name |
 |---|---|---|
-| `falls1-fern-steps-from-the-path-over-the-stones-behind-the-fall-and-on` | 66 s: the fall of 5.6 m from the path, his boots on four wet stones (20 to 26 s), behind the falling water (33 to 42 s), on. Is he INSIDE behind it, or is it only louder? | `fern-falls`, `stones-wet` |
-| `falls1-white-falls-from-the-road-to-the-edge-and-up-to-the-stones` | 66 s: from the road to the edge (43 to 52 s). Is it a GREAT fall? The passed water is small and was only made large; the real ones lie in `falls-great` | `white-falls` |
-| `falls1-the-five-loops-alone-8-s-each` | fern fall, behind it, a low ledge, the White Falls, the same near; 9 s apart. Does any of them hum? | as above |
+| `mason1-takes-work-ground-third-blow`, `mason1-takes-crack-carve-break`, `mason1-takes-drag-stuck-lashing` (the lashing 10.48-12.67 is the weakest), `mason1-at-work-the-blows-the-guardian-breaks-he-falls` (work 0.8-7, blows 13.3 and 14.8, the third 16.7, the guardian breaks 38.5) | do three blows at work differ? Is the third the heaviest? | `mason` |
+| `hunter1-takes-leaf-slow-leaf-turned-fern`, `hunter1-takes-through-fern-cut-chaff`, `hunter1-takes-throw-thrust-sticks-pulled-out`, `hunter1-one-leaf-the-spear-the-thrusts-his-fern-cut` (the leaf 2 and 30, spears 6, 32.5, 34.2, thrusts 14.4-16.2) | is ONE leaf heard? It is his only warning | `night-hunter` |
+| `watch1-takes-he-gets-up-water-runs-the-hook` (hook from 17.75), `watch1-three-get-up-the-hook-over-stone-they-lie-down-again` (rise 1.5-3, hook 12.5 and 16) | does the crowbar pass for the spike, or shall it stay out? | `watchmen` |
+| `wings1-takes-the-rattle`, `wings1-takes-jump-beat-pass`, `wings1-takes-breaks-pane-crawls`, `wings1-jumps-over-still-water-the-rattle-the-dart-wings-break` (darts 11, 14.5, 23.5, 30) | the rattle grows quicker without a motor and without climbing | `glass-wings` |
+| `mantis1-takes-reeds-joint-clicks`, `mantis1-takes-the-beating-leaves`, `mantis1-takes-arm-cut-stalk-hits`, `mantis1-takes-steps-landing-stamp-arm-in-water`, `mantis1-she-sways-it-stops-one-click-the-cut-the-leaf-fall` (the rustle stops at 10.5, 18.5, 35, 42) | does the silence warn? Are her feet water and not plops? | `mantis` |
 
-Fifth hand-over of sources, nobody has heard them: 22 folders, 104 clips: `falls-great`, `falls-behind`, 4 `mason-*`, 4 `hunter-*`, 2 `watchman-*`, 5 `wing-*`, 5 `mantis-*`; which folder is for which line: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Asked of her first:
+These five are not hooked up: one path each in files of Agent 190. `fight-mason.js`: `./mason-own-snd.js`; `fight-hunter.js`: `./hunter-own-snd.js`; `roam-watchman.js`: `./watchman-own-snd.js`; `roam-glasswing.js`: `./glasswing-own-snd.js`; `fight-mantis.js`: `./mantis-own-snd.js`, each in the place of the same name without `own-`. While held they play exactly the borrowed sounds of today.
 
-- `falls-great` 01 and 02: do they say "great" where the cut of passed water does not?
-- `wing-rattle` 01 and `wing-dart` 02 are real dragonflies. Does either buzz on a note? Then the rattle is set from single strokes of a paper fan (02).
-- `wing-breaks`: is 01 (sea shells) brittle enough, or must a little of 04 (slivers of glass) lie on top?
-- `hunter-leaf` 01: one leaf over another, or a whole bush?
-- `mason-shaft` 01: a load on wood, or a door? It is the weakest of the 22.
-- `mantis-reeds` 01: may a stroke be broken off short without sounding cut? The silence after it is the warning.
+In the `*-takes` clips every take is equally loud; how loud it is in the town the others say. Those of the town have his boots on stone in them to measure by and are 8 dB louder than the page. Released since: `slow-reeds`, `slow-house`, `smithy`, `fern-falls`, `stones-wet` (ninth round), `town-water`, `town-work`, `town-wind`, `town-gulls` (eighth round), `fordcrabs`, `ape-arms`, `town-lift`, `foreman-chain`, `quarryking`, `rope-drag-third`.
 
 Second hand-over of sources: the 19 folders `town-*`, 9 `crab-*`, 2 `shell-*`, 12 `hermit-*` have been heard (sixth round). Not heard yet: at the end of `foreman-chain-again` files 04 to 06 and at the end of `rope-hook-again` files 04 and 05. Asked of her first: is `foreman-chain-again` 04 a chain to the ear.
 
@@ -1330,7 +1392,35 @@ Fourth hand-over, nobody has heard them: nine folders `slow-*`, 38 clips, for th
 
 ## Waiting for the listener's choice of a source (2 January 2027, second half)
 
-The third and fourth hand-over (`smithy-*`, `crane-*`, `gold-*`, `north-*`, `thief-*`, `diver-*`, `slow-*`, `west-*`, `south-*`) have been chosen from and cut: her tables stand under "Her eighth round". The questions below about them are answered there. Open: the fifth hand-over (`falls-*`, `mason-*`, `hunter-*`, `watchman-*`, `wing-*`, `mantis-*`) and what she still misses.
+The third and fourth hand-over (`smithy-*`, `crane-*`, `gold-*`, `north-*`, `thief-*`, `diver-*`, `slow-*`, `west-*`, `south-*`) have been chosen from and cut: her tables stand under "Her eighth round". The questions below about them are answered there. The fifth (`falls-*`, `mason-*`, `hunter-*`, `watchman-*`, `wing-*`, `mantis-*`) was chosen in her ninth round and is cut. Open: what she still misses, the sixth hand-over and the four folders of the rows, next.
+
+**The rows on the Slow Water (Agent 189, 2 January 2027): 4 folders, 21 clips, nobody has heard them, nothing is cut.** What we ask of her there:
+
+- `rows-linen`: nobody has recorded strips of linen on a rope; these are flags and cloths. Is there a dry small tick in any of them, without the whip of a flag?
+- `rows-nets`: a dry net that shifts, and something wooden and small for the floats. Do the beads or the blinds say "wood", or do they tinkle?
+- `rows-boards`: hollow boards over shallow water. Are they another floor than `slow_planks` and `crane-planks`, or may those serve?
+- `rows-keels`: a faint hollow knock. Does any hold a note like a drum?
+
+**The Sun Cat (2 January 2027): 11 folders `suncat-*`, 64 clips, nobody has heard them, nothing is cut.** What we ask of her there:
+
+- `suncat-cough` FIRST: do two grunts of the lion in 01 (4.12 and 4.74 s), brought closer together, say "a cat coughs over there", or "a lion ends its roar"? Is the donkey in 02 a donkey, or only a rough throat? May the saw of 03, far slowed down, lie under it as the rasp?
+- `suncat-cough` 05 and 06: does one of these strokes from afar do by itself?
+- `suncat-breath`: 01 is a house cat. Slowed down by a third, a large animal asleep, or a man?
+- `suncat-leap` 01, a lynx, and `suncat-hiss` 01, a tiger, are real wild cats. Is there any roar in the tiger?
+- `suncat-foot`: paws or pillow? How little of it is enough?
+- `suncat-claws`: for the climb on the stone, is 04 (stone on rock) a claw, or a tool?
+
+**The sixth hand-over (2 January 2027): 22 folders, 106 clips, nobody has heard them, nothing is cut.** `sloth-*` (ten: the Moss Sloth), `watcher-*` (three: the Watcher's House), `wing-rattle-2`, `under-*` (eight: the Black Breath under the ground). What each is for: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). What we ask of her there:
+
+- `sloth-breath`: 01, 03 are dogs and 05 is a man. Slowed down by a third, is it an animal of tons, or still a dog, a man? Is 04, a dying cow, the better one although insects are in it?
+- `sloth-groan`: an old slow thing that is made to get up. Is 01 (a bison) that, or is it a roar?
+- `sloth-hit`: would she lay the brush of `sloth-hair` 01 before the blow of 01, or is the blow enough?
+- `wing-rattle-2` 01 is a real insect that snaps its wings. Does it take the place of everything in `wing-rattle`?
+- `watcher-masks` 01 and `watcher-plumb` 01: which single knocks hold a note?
+- `under-breath` 01: the blow of air at 3.3 s. Is a train heard in it, or in `under-far` 02? Does it need the cloth of 02 before it as a front?
+- `under-draught`: does any of it whistle or hum on a note? It is the sound that has to be missed when it stops.
+- `under-drips`: nearly every drop climbs, and that is the note she heard. Is 01 free of it?
+- `under-glass-steps` 01: does the wet sole squeak?
 
 New and uncut (fourth hand-over, 2 January 2027): 16 folders, 61 clips: 7 `west-*` (the City Road) and 9 `south-*` (the Caravan Road). What we ask of her there:
 
