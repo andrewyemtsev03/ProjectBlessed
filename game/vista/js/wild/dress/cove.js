@@ -10,7 +10,7 @@
 import {hem} from './falls.js';
 const p=(kind,x,z,h={})=>[kind,'at',x,z,h],eye=(d=0)=>({face:135+d}),/* the way the rafts point: to the island */TO={face:-38},
  /* u metres toward the island, v metres toward the sea, from the middle of the great raft */G=[-1366,932],U=[.788,.616],at=(u,v)=>[G[0]+U[0]*u-U[1]*v,G[1]+U[1]*u+U[0]*v],r=(kind,u,v,h={})=>p(kind,...at(u,v),h);
-/* the five: [u, v, how large, how high the ground is made under it] */const RAFTS=[[17.2,1.2,.72,4.0],[7.4,15.2,.68,2.5]],SLIP=at(0,0),LINES=at(-8.2,13.6),UNDONE=[-1429,965],GOURDS=[-1414,960.6],MOOR=[-1413.5,985.2],/* the three that are sunk, in one line: face, and the first, the middle, the last */BAR=170,SUNK=[[-1437.1,998.4],[-1425.6,1000.4],[-1414.1,1002.4]];
+/* the five: [u, v, how large, how high the ground is made under it] */const RAFTS=[[17.2,1.2,.72,4.0],[7.4,15.2,.68,2.5]],SLIP=at(0,0),LINES=at(-8.2,13.6),UNDONE=[-1429,965],GOURDS=[-1414,960.6],MOOR=[-1413.5,985.2],/* the three that are sunk, in one line from the shallows out across the bay: the first lies where he can wade to it, its dry end and its face toward the sand, the last before the moored raft's bow. face, and the first, the middle, the last */BAR=149,SUNK=[[-1431.5,992],[-1421.6,998],[-1411.8,1003.9]];
 const LINE=[[-1462,1036],[-1463,1020],[-1466,1005],[-1465,994],[-1459.6,985.6],[-1451,980],[-1441,977.6,2.1,13],[-1431,978.6,2,17],[-1422,976.8,2.1,16],[-1413,971.4,2.8,12],[-1402,966.6,4],[-1389,965.6,4],[-1376,967,4],[-1363,970,4],[-1351,975,4],[-1340,981,3.6],[-1329,983.4,3],[-1318,980],[-1309,971]];
 export default{id:'cove',way:'northshore',long:1200,sheet:['cove'],
  packs:{/* in the shallows */cove_fords:{at:[-1444.6,983.6],r:4.5},/* in the trough, under water */cove_divers:{at:[-1388,973.6],r:3.4}},
