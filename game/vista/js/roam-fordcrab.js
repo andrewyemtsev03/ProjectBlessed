@@ -70,7 +70,7 @@ export class Bed extends Herd{
  hurt(q,b){const own=q.K.own,f=own.hurt,h=q.W.hero,k=Math.abs(turn(Math.atan2(h.x-q.x,h.z-q.z),q.face))<N.front?N.shell:N.flank;if(k!==1){const e=Object.create(b);Object.defineProperty(e,'dmg',{value:b.dmg*k});b=e}own.hurt=null;try{q.hurt(b)}finally{own.hurt=f}}
 
  /* ---- what sand and water show of it ---- */
- splash(x,z,r,n,k=1){const g=this.F.fx?.g,y=this.F.arena.y(x,z)??0,d=this.deep_(x,z);if(d<.03)return this.earth(x,y,z,0,0,k);this.wake?.drop(x,z,Math.max(.25,r),Math.min(.15,.07*k),.8*k);if(g)for(let i=0;i<n;i++){const a=R()*TAU,s=Math.sin(a),c=Math.cos(a),q=r*(.4+R()*.7),v=(.5+R()*1.5)*k;g.puff(x+s*q,y+d+.03,z+c*q,s*v,(1+R()*2.4)*k,c*v,.35+R()*.35,.03+R()*.07,.5,WHITE)}}
+ splash(x,z,r,n,k=1){const g=this.F.fx?.g,y=this.F.arena.y(x,z)??this.place_?.ground?.(x,z)??0,d=this.deep_(x,z);if(d<.03)return this.earth(x,y,z,0,0,k);this.wake?.drop(x,z,Math.max(.25,r),Math.min(.15,.07*k),.8*k);if(g)for(let i=0;i<n;i++){const a=R()*TAU,s=Math.sin(a),c=Math.cos(a),q=r*(.4+R()*.7),v=(.5+R()*1.5)*k;g.puff(x+s*q,y+d+.03,z+c*q,s*v,(1+R()*2.4)*k,c*v,.35+R()*.35,.03+R()*.07,.5,WHITE)}}
  silt(x,z,r,k,n=2){const a=R()*TAU,X=x+Math.sin(a)*r,Z=z+Math.cos(a)*r,d=this.deep_(X,Z),y=this.F.arena.y(X,Z);if(y===null)return;if(d>.03)this.wake?.drop(X,Z,.20,.018*k,.55*k);else this.earth(X,y,Z,Math.sin(a)*.3,Math.cos(a)*.3,.10*k);const g=this.F.fx?.g;if(g&&d>.03)for(let i=0;i<n;i++)g.puff(X,y+d+.02,Z,pn()*.3,.35+R()*.7*k,pn()*.3,.3+R()*.2,.02+R()*.035,.4,WHITE)}
  stirs(q,dt){if(R()<dt*26)this.silt(q.x,q.z,.85,1)}
  trembles(q,dt){const u=cl(q.t/q.now.wind);if(R()<dt*(18+30*u))this.silt(q.x,q.z,N.sand.spot/2*(.8+.25*R()),.6+.8*u);if(R()<dt*6)this.say('trembles',q)}

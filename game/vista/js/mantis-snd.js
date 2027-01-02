@@ -5,7 +5,7 @@ export const LIST={
  'fc-joint':5,         // wanted: mantis-click 6: one hard dry joint locks, .08 s, like a snapped stem (the arms open; once, in the silence)
  'club-air':3,         // wanted: mantis-cut 5: a long thin arm goes by, air and a dry leaf, .15 s
  'club-thud':3,        // wanted: mantis-land 4: four stilts and two hooks go into mud under a hand of water, .4 s; mantis-stamp 4: one stilt alone, short, a sucking end
- 'fc-wade':14,         // wanted: mantis-step 8: a thin stem is set into water, no splash, .2 s; one drawn out of mud
+ 'fc-wade':9,         // wanted: mantis-step 8: a thin stem is set into water, no splash, .2 s; one drawn out of mud
  'club-crack':1,       // wanted: mantis-arm 3: a thick green stalk breaks through and tears, .5 s, and falls into water
  'tyrant-flesh':5};    // wanted: mantis-hit 6: a blade into a green stalk: wet, fibrous, no flesh
 const MORE={mt_rattle:['ribbon_flutter_',7]/* wanted: THE WARNING OF THE LEAF FALL: mantis-rattle 4: two long dry leaves beat against each other faster and faster, 1.2 s */};

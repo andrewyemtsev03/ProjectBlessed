@@ -44,6 +44,7 @@ The page plays the fight of `gpu-fight.html`: the same files, chosen by its impo
 - **A new kind**: its line in `KINDS` (`js/roam-places.js`), and its name on the sheet in `WHO` (`packs.js`). Kinds that do not exist yet leave their spots empty.
 - **One pack otherwise than the sheet has it**: a line in the stretch's file, `packs:{road_hogs:{at:[x,z],r:5,size:3}}`, or `null` for none; `true` for one of the sheet on ground that is not dressed yet.
 - **Bough apes** climb what the list's `packs` calls `trees`: [x, z, how thick, how high, how far it leans to x and to z with every metre]. In `carved-road.js` the tree ferns themselves and what the apes are told of them come from one list (`CLIMB`). Trunks up the picture from their ground, so that the eye sees who sits there; 3 m of even ground round each.
+- **River otters** have a `swim` in the list's `packs`, the round they swim: [x, z], a closed line of 18 m or more in water over .6 m deep (`fern-steps.js`, the otters' pool). Water over .62 m ends the way for everyone else; a kind in `SWIM` (`packs.js`) gets the footing without water (`footing.js`, `swims`).
 - **Haulers** come in pairs with a rope: an even size, some 14 m of level ground. `ties` and `frees` in `packs.js` give each pack its ropes as it comes and take them back.
 - **Rope men** have a sling and hook each (`lines` of their herd), brought in with their own man. Some 12 m of even ground without stones; less than 14 m from a pack of Haulers they wake as one watch: `carved_ropes` and `carved_haulers`.
 - `gpu/wild/floor.js`: the ground on which clods, sparks and blood come to lie, 48 m round him.
@@ -113,6 +114,8 @@ Six materials (turf, earth, sand, rock, floor of a wood, shingle: `tools/vista/w
 - **`bare`**: rings in which no group, drift or hem sets a plant of its own (the trodden ground before the camp); what is a line in `things` stays.
 - **The set pieces of the two fights** (`king_*`, `chip_heap_l`, `roller_stack`, `split_block`, `block_rollers`, `sledge_lashing`): `king_scar*` lie on the carved floor .03 over its `level`, `king_groove*` in the road .05 under it, or their edge stands up like a plinth. `yard_ground` and `_b` are patches of real chips: they lie at 0 on level ground, never lifted (their edge has to go under), and throw no shadow; `chip_heap_s` he steps over, `_m` and `_l` stop him and stay outside the Foreman's 21 m. `sledge_track*` (the track worn into chips, every 6.00 m times its size) is whole too, but not used here: this yard's sledge runs in rock. `rock_track` lies every 7.98 m instead of 8.00, two centimetres over the next.
 - **The Quarry King's court** is `dress/court.js`, and with it the way round him; the camp is `dress/camp.js`. Both are laid as the picture shows them (u to the right, v up it) and `carved-road.js` takes them in. 11 m round the middle of the court stay bare, its two guardians stay solid and nothing may hang there lower than 8 m.
+- **Where two grounds meet** nobody has to do anything: `gpu/wild/ground.js` breaks up every such line by itself (ways, `torn`, sand, beds, rings of `ground`), with tufts of grass, leaves and single loose stones, all smaller than a metre. `gpu/wgsl/wild-tuft.wgsl` holds the same sums, so that blades of grass stand on the same tufts: who changes one changes both.
+- **Spray**: every fall in `FALLS` has its own, as large as its `spray` says (metres), with single drops; `MIST` adds a slow veil where there should be more.
 - **The Wet Cliffs and the White Falls** (north path, metres 0 to 720) are `dress/falls.js`; its head tells the stretch metre by metre. What falls and foams is listed there as well: `FALLS` (high, torn to spray: the town's sheets of water), `STEPS` (thin strands beside them), `WHITE` (where it strikes the sea), `STEAM` (thin veils off the warm stones), `MIST` (over each step and the gorge), `BOW`. The steps of the river itself are not in these lists: they come from its line (next point but one). In the gorge the eye goes back and a little lower (`falls` in `js/wild/eye.js`). `gpu/wild/falls.js` and `gpu/wgsl/wild-falls.wgsl` draw it, each only from near. On the nose the eye goes back and turns (`lip` in `js/wild/eye.js`), for from the ordinary place one cannot look down a cliff.
 - **Running water** (`js/wild/stream.js`; its head says how a line is written): `banks` in a stretch are lines down the water, each point with its height, the metres to either bank, the depth and how steep each bank is; the bed is cut into the land from them, in the game and on the grey page alike. Keep the bank toward the eye gentle (up to .9): the net of the land is 2.5 m, and a steep near bank shows it as teeth. Stones of the dressing that stand in water part the current by themselves: cushion before them, wake behind. A worker draws how the water goes round him (`flow`, a picture of 112 m), `gpu/wild/sea.js` and `wild-sea.wgsl` paint with it; this holds for every river and brook of the open country. Two heights that differ more than their distance are a step: white, and calm again after some 10 to 15 m.
 - **Standing water**: `still: true` on a brook of `banks`: it hardly goes, is green-brown, and has no white rim: **`foam`**, 0 to 1 on any line of `banks`, says how white the water may be of its own (left out: 0 for `still`, 1 for what runs; where a fall strikes, `strikes`, it is white all the same). Its bed is sand where the ground round it is `sand` or `silt` (kinds.js), otherwise shingle. The borders of `ground` areas wander by up to some 15 m (gpu/wild/ground.js, push): what must be there exactly is `torn`, `banks` or a model.
@@ -173,3 +176,40 @@ Its models and shaders are made before the first picture (`early()`), its height
 3. **What was worked out beforehand stays useful.** `baked/<place>.bin` has the shorter lists of triangles and the light copy: to be given to `shadow` and `copy` of the patch, or let `place.mjs` bake it like the test place.
 4. **Its light** is a row of numbers like `light` in the test place, over a band of 12 to 40 m.
 5. Its own shaders (the shore's river, jungle roof and plants) are not in this page; they come in with the place, within its bounds.
+
+## The ground under the ground
+
+The dungeons lie beneath the country, and the country has one height at each place. So he has a LEVEL: up, or down in one stretch. `js/wild/under.js` has the rules and the two lists (doors, stretches), `gpu/wild/under.js` what is drawn and lit. There is no loading screen, no cut of the camera and no fade: the level changes in one picture, as he crosses a line on the floor under a rock that hides him from the eye. The same happens on his way back up.
+
+**To see it:** `world.html?at=-1628.2,1320.6&under=1`. Walk round the near side of the grey rock and in under it. The one door so far is at the Last Step of the Drowned Steps; behind it lies the Black Breath's first stretch, the Swallow, in plain grey (`js/deep/swallow.js`), down to -18.6 m. The door says `open:false`: without `?under=1` no file of all this is loaded and nothing is different.
+
+What happens, in this order:
+
+1. The place the door belongs to stands (`needs`) and he is nearer than 230 m: the rock comes. Nearer than 90 m: the stretch comes, its shaders, its copy for the light and its own points of indirect light. Until all that is ready the door is shut to him, like rock.
+2. He crosses the line: the country's meshes, plants, sea and creatures are taken out of the picture and the stretch is set in; sun and sky go out; height, water, what stops him and the sound of his boots are the stretch's. What was worked out on the other ground is forgotten.
+3. He crosses it back: all of it the other way. Falling, waking and being set somewhere else bring him up too.
+
+### To dress a stretch
+
+A module in `js/deep/` with `make({land,door})`, one line for it in `STRETCHES`. What it gives is written at the head of `js/wild/under.js`. `js/deep/swallow.js` is the example; `js/deep/pipe.js` makes a winding way out of the points of `stretches.json` and answers height and edge along it.
+
+- Everything hangs in `root`, in the numbers of the page (`land.here(x,z)` of the plan), in the game's own surfaces. Put pieces of your own in there, the grey ones go.
+- Floor and door have the same height for `back` metres before the line and `on` metres behind it, and level.
+- At most 20 lamps, and all lamps of a page together at most 32: the town, the torch and the belt have 23 of them. The stretch's own throw no shadow; the torch does. Everything else is as dark as `light(p)` says.
+- The floor has to answer with a number a metre beyond the edge too.
+- What closes the view over him does not belong there: nothing is cut away and nothing is see-through, so a ceiling between him and the eye hides him. Build the far side and the floor, as the grey trial does.
+
+**Not there yet:** a second door out of the same stretch, or one stretch behind another; creatures, chests and packs below (those of the country stay up there and wait); the sea and its foam below (`water` stops him and sounds, but nobody draws it); sounds of its own; a stretch that reaches under another one.
+
+### To open another door
+
+One entry in `DOORS`, and the rock. The rule: **at the moment he crosses, he is wholly covered by something that really stands there.** `V.under.covered` says how much of his outline was covered as he last crossed, 1 is all of it. What else is in the picture does change in that one picture, from beach to cave: the rock is what the eye holds on to, so it stands in both (`both`).
+
+What the rock has to be, when the eye looks down at 50 degrees:
+
+- It stands on the eye's side of the line (at the Steps that is north-west, lower on the screen), and he walks in from the side, left or right on the screen.
+- A point h over the floor and d metres behind a wall is covered by a wall h + 1.19 d high. So it has to lean over him: a straight wall would be far too high.
+- At the Last Step: 6.6 m long from south-west to north-east, its foot 1.3 m from the line's middle and 1.8 m thick, 4.3 m high, its lip 4.0 to 4.3 m up and .15 to .45 m to the eye's side of the line's middle. Under it a level floor 2.1 m wide, from 2.4 m before the line to 2.2 m behind it. Open to the north-east, closed at its south-west end.
+- He needs to be hidden about a metre before the line and a metre behind it.
+
+The mouth of the Last Step as it stands hides nothing: it is a sheer pipe with the sea in it, its crest at most half a metre over the sand. `js/deep/mouth.js` is a grey stand-in beside it that has the measures above. When the real rock is there, `rock` points at it, `open` becomes true, and the stand-in goes.

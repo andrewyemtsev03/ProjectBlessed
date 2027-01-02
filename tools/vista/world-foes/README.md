@@ -162,12 +162,18 @@ In a place: a pack spot on 7 x 4 m of level ground across the way, best under a 
 
 Made without any generation. W = what `shelldiver/body.mjs W` writes (the Rope man's body): `watchman/make.py W R none|coat|legs|head` (the parts to cut anew), `watchman/hook.py H`, then `FOE_DIR=world/foes 9_pack.mjs` with R 6000, H 420. Look at them: `watchman/look.mjs part,part` (near calm wake blows row home rules).
 
-## The Glass wings and the Green Mantis (HANDOVER, 2 January 2027)
+## The Glass wings and the Green Mantis
 
-Both by hand, no generation: `plates.py` (shared: lofts, tubes, painted plates), `glasswing/make.py`, `mantis/make.py <work folder>`, then `FOE_DIR=world/foes node ../shore-foes/9_pack.mjs <work folder> 3200` (mantis 7000). The plates in their `ref/` are painted. Ground of both pages: `js/place-sundial-reeds.js`.
+Both by hand, no generation: `plates.py` (shared: lofts, tubes, painted plates), `glasswing/make.py`, `mantis/make.py <work folder>`, then `PIECES=1 FOE_DIR=world/foes node ../shore-foes/9_pack.mjs <work folder> 3200` (mantis 7000). `PIECES=1` thins every joint's piece by itself: without it the far form, which also throws the shadow, has triangles stretched between two limbs. The plates in their `ref/` are painted. Ground of both pages: `js/place-sundial-reeds.js`.
 
-**Glass wings, `?enemy=glasswings`, kind `glasswing`: made and seen in the running game.** `js/roam-glasswing.js` has the rules and numbers, `js/glasswing.js` the body. In a place: open water or mud 16 m across, .05 to .35 m deep, nothing solid in the lanes, reeds on one side at least; `place.perches=[[x,z,height],..]` are the reed heads they sit on, `place.depth(x,z)` the splashes.
+**Glass wings, `?enemy=glasswings`, kind `glasswing`.** `js/roam-glasswing.js` has the rules and numbers, `js/glasswing.js` the body. In a place: open water or mud 16 m across, .05 to .35 m deep, nothing solid in the lanes, reeds on one side at least; `place.perches=[[x,z,height],..]` are the reed heads they sit on, `place.depth(x,z)` the splashes.
 
-**Green Mantis, `?enemy=mantis`, lone spot `mantis`: written, NEVER RUN.** The body is finished and was seen only in views outside the game. `js/mantis-rules.js`, `mantis.js`, `fight-mantis.js`, `roam-mantis.js`, `mantis-snd.js` are complete and pass a syntax check, no more. Do not place her before she has been looked at. In a place: the edge of a reed wall 3.5 to 4 m high, level ground before it 14 m wide and 16 m deep, .05 to .35 m of water, nothing solid within 9 m.
+**Green Mantis, `?enemy=mantis`, lone spot `mantis`.** `js/mantis-rules.js` (numbers on top), `mantis.js`, `fight-mantis.js`, `roam-mantis.js`, `mantis-snd.js`. In a place: the edge of a reed wall 3.5 to 4 m high, rotationY out of it, level ground before it 14 m wide and 16 m deep, nothing solid within 9 m. DRY GROUND IS RIGHT FOR HER: nothing in her rules asks for water; up to .35 m of it only turns her dust into splashes. Look: `mantis/look.mjs` (hidden cut leaf kick arm die rules).
 
-Next: `node tools/vista/world-foes/mantis/look.mjs` (parts hidden, cut, leaf, kick, arm, die, rules), mend what shows; then the Night Hunter's open time held to the card's 4 s (`js/hunter-rules.js`, `stays` and `late`; longest measured 6.3 s, not begun).
+## The River otters
+
+`?enemy=otters`, number 15, kind `otter`. `js/roam-otter.js` (THE OWNER'S NUMBERS on top, ours marked "proposal"; the line, the shoot-out, who crosses behind him), `otter.js` (the animal: its back is a rope laid over water, bank and ground; no clips), `otter-snd.js` (all borrowed; what is wanted stands there), `place-sundial-river.js` (trial river).
+
+In a place: a pack anchor `kind:'otter'` in the middle of a pool or a stretch of river 16 m long and 5 m wide, .6 m deep or more (they swim from .5 m), that he can be let into or stand beside; its bank no higher than .5 m over the water and without a wall; dry or shallow ground beside it, 6 m across or more. `place.depth(x,z)` is a must: without it they do not know where the river is. `swim:[[x,z],..]` beside the anchor (or `place.swim`): the closed round they swim as one body, at least 18 m long, all of it deep; without it they look for one inside `radius`.
+
+Made without any generation: `otter/make.py C`, then `FOE_DIR=world/foes 9_pack.mjs C 3600` (NOT with `PIECES=1`: its back is one skin over twelve joints). Plate: `otter/ref/otter.png`, painted. Look: `otter/look.mjs peace,shoot` · `snap,tail,dead` · `mind`.
