@@ -194,3 +194,29 @@ What nobody has found: a sledge under load on chips; a link that breaks; eight m
 ## The waterfall in the glade
 
 Wired in `js/shore-place-snd.js` and in the game (the listener: KEEP, do not raise it). The place already says where its foot is (`place.heard.areas.fall`), so nothing is needed from Marlow. -34 LUFS at the foot, 12 dB less at 30 m, darker with every metre, gone at 64 m. 4 dB are taken out round 2 kHz, where the warnings lie. In the open country: `hear(V,{falls:[{position:[x,z],radius:3}]})`.
+
+## The town
+
+Wanted, nothing searched for or cut yet (list of Agent 189, 2027-01-02). Distances are metres out from the lift. Nothing musical. What moves and where: `gpu/town-stir.js`, `js/town-life.js`.
+
+| where | sound | at |
+|---|---|---|
+| the lift | its chains: a deep iron jerk, then a rattle that dies in 3 to 4 s | first at 15.6 s on the page clock (`uTime`), then every 41 s |
+| square | a trickle in the gutters | 11 and 19 m |
+| | thin falls | bearings 34, 50, 96.8, 168.9, 312.6 |
+| south | wheel rumble | 38 m |
+| | vats simmering | 49 and 75 m |
+| | heavy wet cloth flapping | 55-64 m |
+| | rope creak | 60.6 m |
+| east | scale creak | 60.7 m |
+| | dry chaff | 62 m |
+| north | door creak | 38 m |
+| | shutters knocking | 38-73 m |
+| | embers, and a bubbling pot | 61 m |
+| shore | gull calls from below | 50-70 m |
+| | wings | when a gull flies up |
+| | ropes and nets | 55-64 m |
+| | well bucket | 60 m |
+| west | pitch bubbling | 51.8 m |
+| | a creel dripping, and rope | 61.4 m |
+| all arms | a small iron squeak of lanterns and signs | in gusts |
