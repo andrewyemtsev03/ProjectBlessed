@@ -1,9 +1,9 @@
 // THE ROPE MEN WITH RECORDINGS OF THEIR OWN (snd/fight/shore/rm-*, cut by tools/vista/sound/green/watch.py from what the listener picked). It hears the same words as ropeman-snd.js, so one line in roam-ropeman.js switches it on:
 //     import('./ropeman-own-snd.js')   in the place of   import('./ropeman-snd.js')
-// Released in the fifth round; 'ropemen' in HELD (unheard.js) would make it ropeman-snd.js again. Only the third take of the hook over the stone still waits ('rope-drag-third'). Thin and light, everything of theirs: a cord through the air once a turn, a small hook. Their only voice is a breath driven out.
+// Released in the fifth round; 'ropemen' in HELD (unheard.js) would make it ropeman-snd.js again. Thin and light, everything of theirs: a cord through the air once a turn, a small hook. Their only voice is a breath driven out.
 import {held} from './unheard.js';import {ShoreSound,hears,R} from './shore-snd.js';import {Sound as Borrowed} from './ropeman-snd.js';import {HARD} from './hog-own-snd.js';
 export {hears};
-export const LIST={'rm-slow':6,'rm-quick':8,'rm-loose':3,'rm-stone':6/* 3: one clean knock */,'rm-hit':3,'rm-drag':held('rope-drag-third')?2:3,'rm-back':2,'rm-cord':2,'rm-jerk':3,'rm-creak':2,'rm-shove':3,'rm-effort':6,'rm-step':12,'rm-soft':8,'rm-scuff':5,'rm-fall':3};
+export const LIST={'rm-slow':6,'rm-quick':8,'rm-loose':3,'rm-stone':6/* 3: one clean knock */,'rm-hit':3,'rm-drag':3,'rm-back':2,'rm-cord':2,'rm-jerk':3,'rm-creak':2,'rm-shove':3,'rm-effort':6,'rm-step':12,'rm-soft':8,'rm-scuff':5,'rm-fall':3};
 const FLIES=.25;/* seconds the hook is on its way: NUMBERS.hook.flies in roam-ropeman.js. Then the cord is out */
 export class RopemanSound extends ShoreSound{
  constructor(ear){super(ear,LIST,11);this.feet=new Map();this.ends=new Map()}
