@@ -221,7 +221,6 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | town | [Wooden Crank, Handle with rope, winding.wav](https://freesound.org/s/491705/) | aUREa | town-well-bucket 02 |
 | town | [Dying Fire](https://freesound.org/s/508845/) | AugustSandberg | smithy-coals 04 |
 | town | [200912_01 Woodbridge Tidemill. (edited).WAV](https://freesound.org/s/535013/) | phonoflora | crane-wheel 03 |
-| town | [WATER DRIPPING IN WELL LR.WAV](https://freesound.org/s/535849/) | shamanth.nag | crane-drips 04 |
 | town | [180704 Door various knocks bangs shutter closet foley.flac](https://freesound.org/s/572697/) | TRP | town-shutters 03 |
 | town | [Creaking leather.wav](https://freesound.org/s/611460/) | guitargeorge-2 | smithy-bellows 04 |
 | town | [heavy_chain_211112-152243.WAV](https://freesound.org/s/611673/) | genel | smithy-links 02 |
@@ -238,7 +237,6 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | town | [SFX-Dry Grass,Hay,Movement](https://freesound.org/s/776155/) | soundandmelodies | town-chaff 02 |
 | town | [Seagull](https://freesound.org/s/798340/) | AlienXXX | town-gulls 03 |
 | town | [Herring Gulls overhead](https://freesound.org/s/818829/) | Sandy-Ogilvie | town-gulls 01 |
-| town | [Teufelsfelsen Cave Dripping Water – Distant Aircraft Overflight (Pirmasens Field Recording) - 20250814_006](https://freesound.org/s/843936/) | TSP-Talk | crane-drips 01 |
 | town | [Water Poured onto a Burning Fireplace – Hissing Steam and Sizzling Embers](https://freesound.org/s/870180/) | bassimat | smithy-quench 04 |
 | town | [R22-45-Big Wood Creaks.flac](https://archive.org/details/Red_Library_Foley_Props_3) | USC School of Cinematic Arts / Sunset Editorial | smithy-beam 03, town-scale-creak 01 |
 | town | [R23-30-Water Bubbling.flac](https://archive.org/details/Red_Library_Water_2) | USC School of Cinematic Arts / Sunset Editorial | town-pitch 03 |
@@ -288,7 +286,6 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | hermit | [Small waves, foam and beach](https://bigsoundbank.com/small-waves-froth-and-beach-s1447.html) | Joseph Sardin | hermit-tide 04 |
 | hermit | [Slimy flesh](https://freesound.org/s/177017/) | iampagan | hermit-back-hit 05 |
 | hermit | [Icy Water - Cracking and Break through](https://freesound.org/s/209818/) | DogOmlet | hermit-splits 05 |
-| hermit | [Footsteps Water 01](https://freesound.org/s/265582/) | aglinder | west-creek-wade 03 |
 | hermit | [two large cobblestone blocks](https://freesound.org/s/268055/) | jobel0092 | hermit-foot 01 |
 | hermit | [Water Pouring Onto Stone](https://freesound.org/s/363119/) | TheWoodlandNomad | hermit-water-runs-off 06 |
 | hermit | [RockFall1b.wav](https://freesound.org/s/381645/) | AlanCat | hermit-claw-strikes 03 |
@@ -306,6 +303,7 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | hermit | [Flesh Stabs and Slashes](https://freesound.org/s/635045/) | sillygrizzlies | hermit-back-hit 02 |
 | hermit | [Rocks Thrown in Water](https://freesound.org/s/737644/) | Kraftaggregat | hermit-stone-into-water 01 |
 | hermit | [breaking_concrete](https://freesound.org/s/755522/) | zatar | hermit-splits 03 |
+| hermit | [Water - Shallow, splash](https://freesound.org/s/770033/) | Vrymaa | crab-feet-in-water 01 |
 | hermit | [Water Melon Stabs and impacts](https://freesound.org/s/841318/) | Cam_Alexander | crab-shell-hit 01 |
 | hermit | [Concrete Breaks Several Denoised](https://freesound.org/s/843339/) | loganzsound | hermit-splits 02 |
 | hermit | [Stone Slab Door Grinding - Heavy Rock Scrape (Mono)](https://freesound.org/s/844329/) | NahuelMartinez | hermit-drag 03 |
@@ -323,45 +321,55 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | hermit | [R26-21-Metal Hand Tools on Stone.flac](https://archive.org/details/Red_Library_Tools) | USC School of Cinematic Arts / Sunset Editorial | hermit-stone-hit 02 |
 | hermit | [R27-11-Water Splash Into and Out of Tub..flac](https://archive.org/details/Red_Library_Water_2) | USC School of Cinematic Arts / Sunset Editorial | hermit-stone-into-water 04, hermit-water-runs-off 01, hermit-water-runs-off 02 |
 | falls | [Brooklet](https://bigsoundbank.com/brooklet-s0864.html) | Joseph Sardin | green-stream 01 |
+| falls | [At the Top of a Large Waterfall](https://freesound.org/s/352902/) | ProductionNow | falls-great 02 |
 | falls | [waterfall small stream nearby.flac](https://freesound.org/s/637979/) | kyles | town-thin-falls 01 |
-| falls | [Distant Waterfall](https://freesound.org/s/740274/) | Skannemusic | meadow-far 01 |
 | falls | [Small Waterfall (close)](https://freesound.org/s/740275/) | Skannemusic | glade-fall 06 |
+| falls | [Waterfall, distance, thunderous bass](https://freesound.org/s/828404/) | Sandy-Ogilvie | falls-great 01 |
 | falls | [Waterfall at Boise Creek CA](https://freesound.org/s/855904/) | CVLTIV8R | glade-fall 03 |
 | roads | [Flag in the wind  #1](https://bigsoundbank.com/flag-in-the-wind-1-s1632.html) | Joseph Sardin | west-ark-cloth 04 |
+| roads | [Flag  #1](https://bigsoundbank.com/flag-1-s1787.html) | Joseph Sardin | rows-linen 01 |
+| roads | [Flag  #3](https://bigsoundbank.com/flag-3-s1789.html) | Joseph Sardin | rows-linen 03 |
+| roads | [Flag  #5](https://bigsoundbank.com/flag-5-s1791.html) | Joseph Sardin | rows-linen 02 |
 | roads | [Cicadas](https://bigsoundbank.com/cicadas-s3002.html) | Joseph Sardin | green-insects 03 |
 | roads | [Creaking rope  #3](https://bigsoundbank.com/rope-3-s3422.html) | Joseph Sardin | north-rope-pegs 01 |
 | roads | [Creaking rope  #6](https://bigsoundbank.com/rope-6-s3425.html) | Joseph Sardin | north-rope-pegs 02 |
+| roads | [A tree is creaking in the patagonian forest of Argentina in a deep creaky sound. (Argentina, Tierra del Fuego).](https://freesound.org/s/140047/) | felix.blume | watcher-seat 01 |
 | roads | [LargeWoodenShip.mp3](https://freesound.org/s/195193/) | PimFeijen | west-ark-timbers 03 |
 | roads | [Grasshoppers](https://freesound.org/s/198277/) | miklovan | slow-insects 04 |
+| roads | [MudSquelch.wav](https://freesound.org/s/207142/) | ahill86 | south-clay-steps 03 |
 | roads | [Bois-empile.wav](https://freesound.org/s/316728/) | rombart | north-log-steps 02 |
+| roads | [boardwalk.wav](https://freesound.org/s/328436/) | deleted_user_958643 | rows-boards 04 |
 | roads | [Inside a traditional Dutch windmill, 2](https://freesound.org/s/345846/) | pcwvdmark | gold-mill-sails 01 |
 | roads | [Hiking on Soft Ground 1 - Through Mud Then Slipping](https://freesound.org/s/349082/) | Yoyodaman234 | south-clay-steps 01 |
-| roads | [20161210 Kijjaz - Windy Corn Field 02](https://freesound.org/s/372559/) | kijjaz | gold-corn-wind 03 |
 | roads | [steps_dry_grass.wav](https://freesound.org/s/377323/) | Mystikuum | gold-straw-steps 02 |
 | roads | [SFX_Steps_ChipWood_Walk.wav](https://freesound.org/s/401347/) | GiocoSound | north-bark-steps 02 |
 | roads | [SFX_Steps_ChipWood_Run.wav](https://freesound.org/s/401348/) | GiocoSound | north-bark-steps 03 |
-| roads | [Slowly walking over mud](https://freesound.org/s/413841/) | felix.blume | south-clay-steps 02 |
 | roads | [G27-11-Ship Creaks.wav](https://freesound.org/s/438357/) | craigsmith | west-ark-timbers 01 |
+| roads | [axe chop into old upside down wood rowboat hollow nice blade pull out detail.wav](https://freesound.org/s/452553/) | kyles | rows-keels 01 |
 | roads | [finger tap table counter wood various.wav](https://freesound.org/s/452621/) | kyles | slow-cord-knock 02 |
 | roads | [wind medium brisk breeze through stiff dry corn stalks or grass gusty rustling.flac](https://freesound.org/s/454363/) | kyles | slow-reeds-wind 04 |
 | roads | [wind medium brisk breeze through stiff dry corn stalks or grass sharp whistle.flac](https://freesound.org/s/454364/) | kyles | gold-corn-wind 01 |
 | roads | [footsteps-wood-bridge-02-walking.wav](https://freesound.org/s/455066/) | audioninja001 | slow-planks 01 |
 | roads | [wind, small yurt flaps, occasional wood thump, winter.wav](https://freesound.org/s/460506/) | be_a_hero_not_a_patriot | gold-mill-sails 05, north-stack-wind 03 |
 | roads | [Tiny waves lapping #2.m4a](https://freesound.org/s/464799/) | guyburns | slow-lapping 04 |
+| roads | [R28-55-Thumps on Large Hollow Wooden Surface.wav](https://freesound.org/s/481106/) | craigsmith | rows-keels 02 |
 | roads | [Leave reed rustle](https://freesound.org/s/483123/) | JonCon_Library | slow-reeds-touch 01 |
+| roads | [Wooden chain on wooden floor.wav](https://freesound.org/s/493248/) | Hashdemboii | rows-nets 03 |
 | roads | [Dying Fire](https://freesound.org/s/508845/) | AugustSandberg | north-wood-ticks 02 |
 | roads | [tuuli kaisla.wav](https://freesound.org/s/513736/) | JanneLaine | slow-reeds-wind 02 |
 | roads | [The sound of waves and footsteps on dry reeds](https://freesound.org/s/521418/) | tripjazz | slow-reeds-touch 02 |
 | roads | [Dry Grass Rustle.wav](https://freesound.org/s/525268/) | TheSupremeMuffinPooter | slow-reeds-touch 04 |
 | roads | [Footsteps_Boots_Gritty_Ground_Pebbles_Barks_Mono.wav](https://freesound.org/s/530385/) | Nox_Sound | gold-chalk-steps 04 |
-| roads | [WATER DRIPPING IN WELL LR.WAV](https://freesound.org/s/535849/) | shamanth.nag | south-well-drains 01 |
+| roads | [Small wood Block.wav](https://freesound.org/s/530437/) | Noted451 | watcher-plumb 01 |
 | roads | [Foley_Wood_Log_Small_Fall_CloseGround_Stereo_DR05.wav](https://freesound.org/s/554128/) | Nox_Sound | north-log-slides 01 |
 | roads | [Roseaux.wav](https://freesound.org/s/559483/) | nicotep | west-reeds-wind 02 |
 | roads | [Footsteps_Gravel+Dirt_1](https://freesound.org/s/571955/) | Joao_Janz | south-dry-mud-steps 02 |
 | roads | [Water lapping gurgling under dock 05.mp3](https://freesound.org/s/574869/) | TRP | slow-under-floor 01 |
 | roads | [Knocking wood.wav](https://freesound.org/s/578136/) | ATG65 | north-log-steps 03 |
+| roads | [FX SaSc Wood Window Door Rattle Small Impact Hit Wind Close 01.wav](https://freesound.org/s/583057/) | Profispiesser | watcher-masks 01 |
 | roads | [Walking in shallow water to shore.m4a](https://freesound.org/s/612964/) | sandralaughs | west-creek-wade 04 |
 | roads | [VEGEMisc_Walking Through Corn Field_FC_KOKORIN_8040.ORTF.wav](https://freesound.org/s/613567/) | zazz.sound.design | slow-reeds-touch 05 |
+| roads | [rope thick handling rough hairy fishing nets.flac](https://freesound.org/s/637809/) | kyles | rows-nets 01 |
 | roads | [Footsteps under the rain with rubber boots, stepping on mud, puddle, splash and water in the forest](https://freesound.org/s/638843/) | felix.blume | slow-mud-wade 01, slow-mud-wade 02 |
 | roads | [Wood - stairs - creak - squeak - plank - bend.wav](https://freesound.org/s/649076/) | ValentinPetiteau | slow-plank-creak 02 |
 | roads | [steps on wet field.wav](https://freesound.org/s/670305/) | bruno.auzet | west-turf-steps 03 |
@@ -374,24 +382,26 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | roads | [Plants or Straw hay - dried cereals](https://freesound.org/s/734643/) | Vrymaa | slow-reeds-touch 03 |
 | roads | [Squeaking Floor Planks Leaning](https://freesound.org/s/740802/) | qubodup | slow-plank-creak 04 |
 | roads | [Anagama Kiln Pottery Fire](https://freesound.org/s/761354/) | nicotep | south-kiln-fire 01 |
+| roads | [Wooden Blinds Opening and Closing Multiple Times](https://freesound.org/s/772129/) | waterdemonDT | rows-nets 04 |
 | roads | [Footsteps and actions on cut and dry wheat field](https://freesound.org/s/779752/) | YannSauvin | gold-straw-steps 01 |
 | roads | [WATER_Drips-On-Carpet-Bathmat_Bathroom_Clean_Stereo_01](https://freesound.org/s/783810/) | roisin.gleeson | south-dye-drips 01 |
+| roads | [tree_creak_5](https://freesound.org/s/797995/) | Comradar | watcher-seat 02 |
 | roads | [Warlking on dry bark crunch (woody gravel) XY](https://freesound.org/s/801791/) | Sadiquecat | north-bark-steps 01 |
 | roads | [Throwing a log on a pile of logs](https://freesound.org/s/801818/) | Sadiquecat | north-log-slides 02 |
+| roads | [FEETHmn-Exterior_worn sneakers on old, rickety, wooden boardwalk over marshland, walking pace_QCF_Gulf Shores Alabama_Zoom F3 with Rode NTG2](https://freesound.org/s/815316/) | treytatum3 | rows-boards 01 |
 | roads | [AAD WATER DRIPPING INTO WATER](https://freesound.org/s/815419/) | AwenAudio | south-pit-drip 03 |
 | roads | [Foley_Creak_Wood_Floor_Sequence_Stereo](https://freesound.org/s/822745/) | Nox_Sound | slow-plank-creak 03 |
 | roads | [Wood_Log_Scrape_Roll_Concrete_02](https://freesound.org/s/828614/) | LamaMakesMusic | north-log-slides 04 |
 | roads | [gusts on coniferous tree 2](https://freesound.org/s/829004/) | bruno.auzet | north-fir-wind 01 |
-| roads | [GAVDOS_Another_Dry_Wind_Pine_Trees](https://freesound.org/s/843926/) | nicotep | north-fir-wind 02 |
 | roads | [Windmill 4](https://freesound.org/s/853989/) | fran_marenco | gold-mill-sails 03 |
 | roads | [Boots walking wooden porch](https://freesound.org/s/855027/) | pushkin | slow-planks 04 |
+| roads | [Splashing Footsteps Shallow Water](https://freesound.org/s/861369/) | ChristopherJngs | west-creek-wade 02 |
 | roads | [foley, forest footsteps, crunch, dirt](https://freesound.org/s/869611/) | camdenavenue | south-dry-mud-steps 05 |
 | roads | [Wild Cloth Movement for Foley](https://freesound.org/s/870604/) | CHallSmith | south-cloth-lines 04 |
 | roads | [Footsteps on Wet Grass](https://freesound.org/s/880335/) | Guy_Personface | west-turf-steps 01 |
 | roads | [R26-07-Large Wooden Object Dragged on Wood Floor.flac](https://archive.org/details/Red_Library_Foley_Props_3) | USC School of Cinematic Arts / Sunset Editorial | north-log-slides 03 |
 | roads | [R23-36-Water Against Wooden Boat.flac](https://archive.org/details/Red_Library_Water_2) | USC School of Cinematic Arts / Sunset Editorial | west-boat-knocks 02 |
 | roads | [R26-10-Shaking Heavy Cloth.flac](https://archive.org/details/Red_Library_Foley_Props_3) | USC School of Cinematic Arts / Sunset Editorial | south-cloth-lines 03 |
-| roads | [R28-55-Thumps on Large Hollow Wooden Surface.flac](https://archive.org/details/Red_Library_Impacts) | USC School of Cinematic Arts / Sunset Editorial | north-log-steps 01 |
 | shellfolk | [Footsteps in the water](https://bigsoundbank.com/shoes-in-the-water-s0690.html) | Joseph Sardin | thief-feet-in-water 03 |
 | shellfolk | [Creaking rope  #6](https://bigsoundbank.com/rope-6-s3425.html) | Joseph Sardin | thief-claw-creaks 02 |
 | shellfolk | [SeaShell_03.wav](https://freesound.org/s/152776/) | agoniasboy | thief-shell-hit 01 |
@@ -399,10 +409,10 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | shellfolk | [water splash and flounder about in a puddle](https://freesound.org/s/249929/) | launemax | thief-feet-in-water 01 |
 | shellfolk | [Cracking almonds - h4n](https://freesound.org/s/318105/) | frederic.font | thief-claw-shuts 04 |
 | shellfolk | [Brick on soil.wav](https://freesound.org/s/325268/) | deleted_user_2104797 | diver-pieces-fall 02, thief-shell-falls 03 |
-| shellfolk | [Fishing Rod Swish Swoosh.wav](https://freesound.org/s/371313/) | Mrthenoronha | diver-blade-air 02 |
 | shellfolk | [coming out of water- woosh](https://freesound.org/s/389987/) | morganveilleux | diver-surfaces 02 |
 | shellfolk | [moving around in water- woosh, splash](https://freesound.org/s/390006/) | morganveilleux | diver-surfaces 01, diver-wades 01 |
-| shellfolk | [Clay Pottery Drop ’n’ Break](https://freesound.org/s/399080/) | Kinoton | diver-shell-breaks 01, thief-shell-cracks 01 |
+| shellfolk | [Clay Pottery Drop ’n’ Break](https://freesound.org/s/399080/) | Kinoton | diver-shell-breaks 01 |
+| shellfolk | [Swing Stick.WAV](https://freesound.org/s/403000/) | crawfordjohnb@bellsouth.net | hunter-shaft-leaves 03 |
 | shellfolk | [Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav](https://freesound.org/s/435841/) | Sonicquinn | diver-rim-grinds 03, thief-shell-rocks 02 |
 | shellfolk | [Deep Inhales and Exhales (Compilation)](https://freesound.org/s/471080/) | Sheyvan | diver-breath 04 |
 | shellfolk | [BODY FALL - STAGGER - GET UP](https://freesound.org/s/504627/) | leonelmail | diver-body-falls 02 |
@@ -418,7 +428,6 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | shellfolk | [WATRMvmt_Outdoor, Small River, Wading Through water, Distant Traffic Hum, Recording 1, Tascam DR-05X, Mono, 48Khs, 24 bit_JW Audio](https://freesound.org/s/803665/) | JW_Audio | diver-wades 02 |
 | shellfolk | [bug legs tapping](https://freesound.org/s/828623/) | c64cosmin | thief-tapping 03 |
 | shellfolk | [Water Melon Stabs and impacts](https://freesound.org/s/841318/) | Cam_Alexander | thief-shell-hit 03 |
-| shellfolk | [Wet Cloth Hits Slapping Fish Flopping Rhythmic 3](https://freesound.org/s/846431/) | ChristopherJngs | diver-wet-feet 06 |
 | shellfolk | [Objects, mis, seashells, handling, movement, dropping, rattling, shifting](https://freesound.org/s/853538/) | Oldome | diver-rim-grinds 04, thief-shell-rocks 03 |
 | shellfolk | [hits](https://freesound.org/s/853588/) | Wigglesworth | diver-shell-into-man 02 |
 | shellfolk | [Whoosh - 30x15x1000mm stick - Multitake ST 3 Slicing side swings](https://freesound.org/s/855753/) | Sadiquecat | thief-claw-air 01 |
@@ -426,8 +435,67 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | shellfolk | [WATRBubl-Samsung Galaxy Smartphone, CU_Large Cauldron Bubbling_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water) | Nicholas A. Judy | diver-bubbles 03 |
 | shellfolk | [WATRSplsh_Water Splash, Big, Dive Into Water, Person or Animal_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water) | Nicholas A. Judy | diver-body-falls 03 |
 | shellfolk | [R21-39-Nut Shells Breaking.flac](https://archive.org/details/Red_Library_Foley_Props_4) | USC School of Cinematic Arts / Sunset Editorial | thief-claw-shuts 01, thief-shell-cracks 04 |
-| shellfolk | [CERMCrsh_Pottery fall and breaks; several takes_CS_USC.flac](https://archive.org/details/SSE_Library_CERAMICS) | USC School of Cinematic Arts / Sunset Editorial | diver-shell-breaks 02, thief-shell-cracks 03 |
-| shellfolk | [R23-15-Several Water Splashes.flac](https://archive.org/details/Red_Library_Water_1) | USC School of Cinematic Arts / Sunset Editorial | diver-shell-runs-out 03, diver-wades 05 |
-| shellfolk | [R04-32-Wood Sticks Break.flac](https://archive.org/details/Red_Library_Foley_Props_4) | USC School of Cinematic Arts / Sunset Editorial | diver-shell-breaks 04 |
+| shellfolk | [CERMCrsh_Pottery fall and breaks; several takes_CS_USC.flac](https://archive.org/details/SSE_Library_CERAMICS) | USC School of Cinematic Arts / Sunset Editorial | diver-shell-breaks 02 |
+| shellfolk | [R23-15-Several Water Splashes.flac](https://archive.org/details/Red_Library_Water_1) | USC School of Cinematic Arts / Sunset Editorial | diver-shell-runs-out 03 |
 | shellfolk | [R27-11-Water Splash Into and Out of Tub..flac](https://archive.org/details/Red_Library_Water_2) | USC School of Cinematic Arts / Sunset Editorial | diver-shell-runs-out 02 |
 | shellfolk | [R27-14-Break Sticks and Twigs.flac](https://archive.org/details/Red_Library_Foley_Props_5) | USC School of Cinematic Arts / Sunset Editorial | thief-claw-shuts 02 |
+| lostfolk | [Creaking rope  #2](https://bigsoundbank.com/rope-2-s3421.html) | Joseph Sardin | mason-shaft 02 |
+| lostfolk | [Creaking rope  #4](https://bigsoundbank.com/rope-4-s3423.html) | Joseph Sardin | mason-shaft 03 |
+| lostfolk | [leafdigging.wav](https://freesound.org/s/106129/) | j1987 | hunter-through 03 |
+| lostfolk | [leafrustle.wav](https://freesound.org/s/106131/) | j1987 | hunter-leaf 05 |
+| lostfolk | [rock falls with cracking.mp3](https://freesound.org/s/157804/) | SoundCollectah | mason-splits 03 |
+| lostfolk | [Corn Husking Sequence x2.wav](https://freesound.org/s/161231/) | petersrin | hunter-through 06, mantis-leaves-beat 03 |
+| lostfolk | [Creature, Insect - Dragonfly, Caught in Net (Wing Movement).wav](https://freesound.org/s/240549/) | jaegrover | wing-rattle 01 |
+| lostfolk | [Single Rock hit Dirt.wav](https://freesound.org/s/319222/) | worthahep88 | hunter-sticks 07 |
+| lostfolk | [Paper Flutter .wav](https://freesound.org/s/320913/) | mickdow | mantis-leaves-beat 02 |
+| lostfolk | [Knife Stab Melon.wav](https://freesound.org/s/344404/) | jawbutch | mantis-arm 07 |
+| lostfolk | [Fishing Rod Swish Swoosh.wav](https://freesound.org/s/371313/) | Mrthenoronha | wing-dart 01 |
+| lostfolk | [Celery Breaking - Senn K6 SD 788T.WAV](https://freesound.org/s/382043/) | lunchmoney | mantis-arm 02 |
+| lostfolk | [Cracks & Crunches -of Celery.wav](https://freesound.org/s/382258/) | GJOS | mantis-arm 03 |
+| lostfolk | [Paper Fluttering.wav](https://freesound.org/s/382654/) | bbrocer | wing-stroke 02 |
+| lostfolk | [Dirt](https://freesound.org/s/384361/) | Ali_6868 | hunter-sticks 02 |
+| lostfolk | [moving around in water- woosh, splash](https://freesound.org/s/390006/) | morganveilleux | mantis-stilts 05 |
+| lostfolk | [Swing Stick.WAV](https://freesound.org/s/403000/) | crawfordjohnb@bellsouth.net | hunter-shaft-leaves 03 |
+| lostfolk | [Cabbage Rip.wav](https://freesound.org/s/411683/) | neilsher | mantis-arm 01 |
+| lostfolk | [Knife Stab Pull.wav](https://freesound.org/s/411742/) | neilsher | hunter-sticks 01 |
+| lostfolk | [Food - eggshells being rustled, scraped, and crushed.wav](https://freesound.org/s/433885/) | jodybruchon | wing-crawls 01 |
+| lostfolk | [crowbar metal drag on concrete scrape and handling.wav](https://freesound.org/s/452587/) | kyles | watchman-hook 02 |
+| lostfolk | [footsteps-wet-sand.wav](https://freesound.org/s/455062/) | audioninja001 | crab-sand-again 01 |
+| lostfolk | [Celery Stick 2.m4a](https://freesound.org/s/466094/) | recklessgoomba | mantis-click 05 |
+| lostfolk | [CrinklingParchmentPaper.wav](https://freesound.org/s/475502/) | msause | wing-crawls 02 |
+| lostfolk | [Leave reed rustle](https://freesound.org/s/483123/) | JonCon_Library | mantis-reeds 01 |
+| lostfolk | [ShakingPapers06](https://freesound.org/s/489975/) | falcospizaetus | wing-rattle 04 |
+| lostfolk | [Wringing of sponge.wav](https://freesound.org/s/498127/) | 16G_Panska_Neuer_Jiri | watchman-runs-off 02 |
+| lostfolk | [shovel on grass, concrete, hits, pulling out soil, leaves, garden.wav](https://freesound.org/s/513000/) | be_a_hero_not_a_patriot | hunter-sticks 04 |
+| lostfolk | [Steine Zerschlagen.m4a](https://freesound.org/s/559383/) | sophie.liebold1 | mason-splits 04 |
+| lostfolk | [stone on stone.wav](https://freesound.org/s/565914/) | Fenodyrie | mason-maul 06 |
+| lostfolk | [Dragonfly Flying By.wav](https://freesound.org/s/570203/) | RatBird | wing-dart 02 |
+| lostfolk | [dekk_fractanimal_dragging_brick_concrete.wav](https://freesound.org/s/581338/) | johnnydekk | mason-drag 02 |
+| lostfolk | [Pulling roots.wav](https://freesound.org/s/594401/) | Elandre01 | hunter-sticks 05 |
+| lostfolk | [Bush Rubbing Movement](https://freesound.org/s/594774/) | EminYILDIRIM | hunter-leaf 03 |
+| lostfolk | [Cabbage being chopped 2.wav](https://freesound.org/s/594781/) | MessyAcousticApocalypse666 | mantis-arm 05 |
+| lostfolk | [Pulling Something Out of the Mud - Foley.wav](https://freesound.org/s/596545/) | tothrec2 | mantis-stilts 02 |
+| lostfolk | [water movement body step out of pool splash drips.flac](https://freesound.org/s/637948/) | kyles | watchman-runs-off 05 |
+| lostfolk | [Machete cuts a branch in the forest, foliage shaking, knife blade and traffic hum](https://freesound.org/s/672030/) | felix.blume | hunter-through 05 |
+| lostfolk | [Digging Into Soft Soil with Small Trowell.wav](https://freesound.org/s/696531/) | dhallcomposer | mantis-stilts 04 |
+| lostfolk | [Feather flick, Finger being run down a feather, flicking sound. recorded on H6Zoom XY capsule](https://freesound.org/s/708086/) | Rinaldobowles56 | wing-stroke 04 |
+| lostfolk | [bush branches 005](https://freesound.org/s/733731/) | Simonus18 | hunter-through 01 |
+| lostfolk | [Egg shell crunching](https://freesound.org/s/757512/) | greenlinker | wing-breaks 03 |
+| lostfolk | [Leaves_Medium Shuffle](https://freesound.org/s/766067/) | LizzBitzz | hunter-through 04 |
+| lostfolk | [Plants or ferns - Manipulation & Hit](https://freesound.org/s/770112/) | Vrymaa | hunter-leaf 01, hunter-through 02 |
+| lostfolk | [Ice - Break 02](https://freesound.org/s/785104/) | Vrymaa | wing-breaks 05 |
+| lostfolk | [Glass Shards - Light Pressure and Foley](https://freesound.org/s/802592/) | JelloApocalypse | wing-breaks 04 |
+| lostfolk | [Feather - Rustle](https://freesound.org/s/805465/) | Vrymaa | hunter-leaf 02 |
+| lostfolk | [wring out towl.wav](https://freesound.org/s/82451/) | Vampirella17 | watchman-runs-off 03 |
+| lostfolk | [DESTRCrsh_ sledgehammer hitting drywall stonewall variation construction debris hard continous_GABR_FCS2](https://freesound.org/s/827432/) | jerry.berumen | mason-maul 01 |
+| lostfolk | [Objects, mis, seashells, handling, movement, dropping, rattling, shifting](https://freesound.org/s/853538/) | Oldome | wing-breaks 01 |
+| lostfolk | [Fs_Wet_Soil_03](https://freesound.org/s/854621/) | renandosanjos | mantis-stilts 03 |
+| lostfolk | [breaking up celery_1-2.aif](https://freesound.org/s/86133/) | acrober | mantis-arm 04 |
+| lostfolk | [260710- Celery Stalk Snap 1](https://freesound.org/s/862073/) | Valerie-Vivegnis | mantis-click 02 |
+| lostfolk | [260710- Celery Stalk Snap 3](https://freesound.org/s/862075/) | Valerie-Vivegnis | mantis-click 03 |
+| lostfolk | [260710- Celery Stalk Snap 4](https://freesound.org/s/862076/) | Valerie-Vivegnis | mantis-click 04 |
+| lostfolk | [paper moved shaken fast](https://freesound.org/s/871600/) | nomentero | wing-stroke 01 |
+| lostfolk | [STONE BREAKING](https://freesound.org/s/884959/) | jsabcyan | mason-splits 01 |
+| lostfolk | [ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac](https://archive.org/details/SSE_Library_ROCKS) | USC School of Cinematic Arts / Sunset Editorial | mason-maul 03 |
+| lostfolk | [R27-14-Break Sticks and Twigs.flac](https://archive.org/details/Red_Library_Foley_Props_5) | USC School of Cinematic Arts / Sunset Editorial | mantis-click 01 |
+| lostfolk | [WINGMisc-CU_Bat Wings, Flapping_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Wings) | Nicholas A. Judy | wing-stroke 03 |

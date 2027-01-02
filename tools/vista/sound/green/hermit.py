@@ -62,12 +62,12 @@ def split(): return [fade(tail(add((cut(SP, 3, .08, .17, .5, 45, 11000, .84, rel
 STONE = (.243, 1.629, 2.971, 4.217, 5.420, 10.151, 11.228, 12.022, 12.867, 15.994)
 def tap(t, L=.18, r=.92, hi=5200): return fade(flat(cut(FO, 1, t-.03, t+.03, L, 60, hi, r, rel=14, o=L*.7), 6, 300), .0008, L*.7)
 def step(): return [tap(t, .2 if k % 3 else .16, (.92, .86, .96)[k % 3]) for k, t in enumerate(STONE)]
-# Third time: two of the three she had kept chirped, and the three broad ones were bursts of static. Of the old ones only the first is left. The others are real steps on a floor with a film of water (west-creek-wade 03: nobody else has it): the hard foot arrives, and the water only after it
-FILM = (.455, 1.03, 1.745, 2.465, 3.99, 4.655, 5.345, 6.045, 6.755, 7.475)
+# Fourth time (her ninth round: the steps on a film of water were one explosive slap, always the same). Only the first is left. Under the others lies real uneven water out of crab-feet-in-water 01, at her seconds and no two alike; the hard foot in front of it is 4 dB softer and has no edge
+STIR = ((8.00, .46, .92), (12.02, .38, .84), (8.56, .50, .86), (15.16, .44, .90), (9.98, .29, .74), (24.17, .40, .82), (15.60, .32, .78), (9.62, .36, .88))
 def wade():
     o = [add((tap(STONE[9], .14, .8, 620), 0, -7), (fade(part_(FE, 5, 4.96, 5.24, 230, 8000, .9, 8, 0, -4), .015, .28*.55), .012, 0))]
-    for k, q in enumerate((0, 2, 3, 4, 5, 6, 7, 9)):
-        r = (.74, .80, .70, .77)[k % 4]; x = now('west-creek-wade', 3, FILM[q], .30, 190, 5200, r, .2); x = calm(shelf(x, 2200, -6), 4, 300); x = shape(x, [(0, -3), (.02, 0), (.10, -7), (.30, -22)]); o.append(add((tap(STONE[(k*3+1) % 10], .13, .84, 1500), 0, 0), (x, .010, -3)))
+    for k, (a, L, r) in enumerate(STIR):
+        x = tame(part_(FE, 1, a, a+L, 240, 7000, r, 8, 0, -4), 9); n = len(x)/SR; x = fade(shape(x, [(0, -5), (.05, 0), (n*.5, -2), (n, -14)]), .02, n*.45); t = fade(tap(STONE[(k*3+1) % 10], .13, (.84, .78, .9)[k % 3], 1500), .004, .08); o.append(add((t, 0, -4), (x, .014+.006*(k % 3), 0)))
     return o
 # ---- a blade on him: on the stone, which is hollow and dead; on shell; in the back, which is soft
 def stone():

@@ -12,3 +12,14 @@ Models for `design/world/deep/BUILD.md`, piece 1, *Down to the light*, in `game/
 4. `rope.py`, `rope.mjs`: the hauling rope.
 5. `light.mjs` after every change of a big piece: its copy for the light that comes back, never seen.
 6. `kit.mjs` writes `kit.json`. `ingame.mjs <out.png> [giant|road|stair] [distance,..]` is one look in `world.html`, in the place of its test court; no file of the game is changed.
+
+## The black glass
+
+The Black Breath is carved by `glass.py` and `glass_things.py` as numbers, by the hand that made the mouth above (`../green/steps_mouth.py`, `steps_wave.py`). No generation service. Needs Python with numpy, scipy, Pillow.
+
+1. `node glass.mjs line <folder>`: the way as the game walks it, out of `game/vista/js/deep/swallow-line.js`.
+2. `python glass.py <folder> [bed] [funnel] [foot] [hewn] [lamp] [grain]`.
+3. `node glass.mjs <folder> [glass_bed] ..`: thins it, writes the game's files and their copies for the light.
+4. `node kit.mjs`. `node swallow-look.mjs <folder>` is one look in the game. `art/swallow-guide.png` is the painted guide (ChatGPT, `make_image`).
+
+Where it stands and what comes next: `HANDOVER.md`.

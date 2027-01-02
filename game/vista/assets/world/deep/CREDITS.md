@@ -8,3 +8,4 @@ Everything here is written by the scripts in `tools/vista/deep/`.
 | The Empty Giant and the standing hollows (`giant_mould` `giant_niche` `giant_niche_b`) | the studio's own | drawn by hand and cut in `tools/vista/deep/mould.py`; its two stones painted with ChatGPT |
 | `haul_rope` | the studio's own | laid by hand in `tools/vista/deep/rope.py` |
 | `*_light` | the studio's own | thinned copies of the above, `light.mjs` |
+| The black glass (`glass_bed` `glass_funnel` `glass_foot`), the last hewn step (`glass_hewn`), the lamp of the Watch (`glass_lamp`), the grain of both stones | the studio's own | carved as numbers in `tools/vista/deep/glass.py` and `glass_things.py`, after a picture painted with ChatGPT |
