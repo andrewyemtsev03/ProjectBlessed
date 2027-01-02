@@ -44,3 +44,8 @@ They are a plain swap of `game/vista/assets/steps/frieze.glb` (nodes `haul`, `do
 - Ferns are closed leaves. Thin ones, far apart, looked like ribs and spines from above.
 - The Last Step keeps its crest of 6.6 x 4.2 m. New: on its dry side the glass stands up in claws, to 1.19 m over the foot (.46 before). Everything black lies within 1.17 of the crest, because `gpu/steps-paint.js` paints sand from there on.
 - After any change: `node tools/vista/gpu/bake.mjs steps`.
+
+## The rafts that were never finished, and the far raft
+
+`rafts.py <works> <plain> raft_decking|raft_bed|great_raft_far` on top of `cove.py`. The two go through `works.mjs`; the far one through `far.mjs <works> great_raft_far 12000`, which writes every part's own colour into its corners and makes it one piece with one small picture. `raft_decking` and `raft_bed` stand at size 1 where the stand-in `raft` stood at .72 and .68.
+`great_raft_far` is a file of its own with the corners of `great_raft`. Whoever draws it changes one for the other by distance (35 m and more).
