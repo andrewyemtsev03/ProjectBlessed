@@ -237,12 +237,12 @@ What the sound needs to know from the page, each picture: whether he is down and
 
 Wanted (list of Agent 189, 2027-01-02). Recordings lie in the media folder, `sources/<folder>`. Distances are metres out from the lift. Nothing musical. What moves and where: `gpu/town-stir.js`, `js/town-life.js`.
 
-**Cut; the lift is IN THE GAME, the rest HELD (2027-01-02):** `snd/place/town/`, by `tools/vista/sound/green/town.py` from the seconds the listener gave ([SOUND-REVIEW.md](SOUND-REVIEW.md): sixth round); played by `js/town-snd.js`, which `js/wild-snd.js` loads when he comes within 190 m of the lift and drops beyond 260 m (on the town's own page `js/more-snd.js` does). No other file had to change. Five parts; four names are still in `js/unheard.js`, each goes in by itself: `town-water`, `town-work`, `town-wind`, `town-gulls` (the squeaking iron is out for good); `&unheard=1` plays them all.
+**IN THE GAME, all five parts (2027-01-02, eighth round):** `snd/place/town/`, by `tools/vista/sound/green/town.py` from the seconds the listener gave ([SOUND-REVIEW.md](SOUND-REVIEW.md): sixth round); played by `js/town-snd.js`, which `js/wild-snd.js` loads when he comes within 190 m of the lift and drops beyond 260 m (on the town's own page `js/more-snd.js` does). No other file had to change. `town-water`, `town-work`, `town-wind` and `town-gulls` are released (the squeaking iron is out for good). The Smithy and the Crane House use the same file and are still HELD: `smithy`, `crane-house`.
 
 - Each sound stands where the thing stands (LOOPS and STIRS at the top of `town-snd.js`: arm, metres out, metres to the right, height). Whoever moves a thing in `town-life.js` moves it there as well.
 - The lift jerks with the picture, by the clock of `TAUT`. The loose shutters, the door and the gulls on the parapets are found by their names in the scene (`loose shutter`, `door ajar`, `gull on the parapet`) and asked how they move: a shutter knocks when it has come back to its wall, as hard as it came; the door creaks as it turns; wings are heard the moment a gull goes.
 - Cloth, ropes, scale, chaff, nets and signs ask the wind for their own place. In still air they are all but silent.
-- NOT in it: the potter's wheel (nobody has a whole runout; the wheel in the picture never stops anyway), the Smithy and the Crane House (their sources have not been heard yet), and the river and the great falls of the gorge, which nobody has asked for: inside the town they are silent.
+- NOT in it: the potter's wheel (nobody has a whole runout; the wheel in the picture never stops anyway), and the river and the great falls of the gorge, which nobody has asked for: inside the town they are silent.
 
 | where | sound | at | folder |
 |---|---|---|---|
@@ -266,7 +266,7 @@ Wanted (list of Agent 189, 2027-01-02). Recordings lie in the media folder, `sou
 | | a creel dripping, and rope | 61.4 m | `town-creel-drip` (rope: `town-rope-creak`) |
 | all arms | a small iron squeak of lanterns and signs | in gusts | `town-iron-squeak` |
 
-**Two workplaces on the square** (recordings laid out 2027-01-02, third hand-over: folders `smithy-*` and `crane-*`). What moves: `gpu/town-works.js`; both halls have a `step(t)` that says when. The last column is the folder in the media folder under `sources\`; `design/SOUND-SOURCES.md` has every recording. Nothing is cut.
+**Two workplaces on the square** (recordings laid out 2027-01-02, third hand-over: folders `smithy-*` and `crane-*`). What moves: `gpu/town-works.js`; both halls have a `step(t)` that says when. The last column is the folder in the media folder under `sources\`; `design/SOUND-SOURCES.md` has every recording. Cut by `town.py` and wired in `js/town-snd.js`, HELD as `smithy` and `crane-house`: the bellows follow `BREATH` of `gpu/town-stir.js`, one breath in four at most and never two in a row; the wheel groans when its load turns back; his steps on the hall's boards replace the borrowed ones. The water falls are heard over the shaft only.
 
 | where | sound | when | folder |
 |---|---|---|---|
@@ -290,7 +290,7 @@ The Ford crabs are `crab-*` and the Hermit `hermit-*`; `shell-joints` and `shell
 
 ## The gate roads
 
-Recordings laid out 2027-01-02 (third hand-over), nothing cut. Places and times come from Agent 189's files when the sounds are made.
+Cut 2027-01-02 by `tools/vista/sound/green/roads.py` into `snd/place/road/`, played by `js/road-snd.js` (loaded by `js/wild-snd.js`; a road is made when he comes within 85 m and let go beyond 150 m). HELD, each by its own name: `long-gold`, `north-road`, and below `west-road`, `south-road`, `slow-reeds`, `slow-water`, `slow-house`, `slow-steps`. The places are read from Agent 189's files where those export them; the others stand in road metres in `road-snd.js` and must be moved there if something on the road is moved.
 
 | road | sound | folder |
 |---|---|---|
@@ -320,13 +320,15 @@ Recordings laid out 2027-01-02 (third hand-over), nothing cut. Places and times 
 | | the potters' kiln | `south-kiln-fire` (a real pottery kiln) |
 | | dry wind over red earth | `south-dust-wind` |
 
-West and South: folders of the fourth hand-over (2027-01-02), nothing cut. The list is made from what stands along the two roads (`js/town-beyond-west.js`, `js/town-beyond-south.js`) and Agent 189's five additions. Not looked for, because the game or another road has them: the causeway's stones (`steps/slab`, `steps/wetstone`), the Ark's stage of planks (`crane-planks`), the bank of broken pots (`steps/shards`), the red road itself (`steps/earth`). Marsh birds are left out: nearly all of them whistle notes.
+West and South: folders of the fourth hand-over (2027-01-02), cut and HELD as said above. The list is made from what stands along the two roads (`js/town-beyond-west.js`, `js/town-beyond-south.js`) and Agent 189's five additions. Not looked for, because the game or another road has them: the causeway's stones (`steps/slab`, `steps/wetstone`), the Ark's stage of planks (`crane-planks`), the bank of broken pots (`steps/shards`), the red road itself (`steps/earth`). Marsh birds are left out: nearly all of them whistle notes.
 
-Chalk, straw, bark, cold gravel, logs, planks over a drop, a shallow creek, soaked turf, cracked mud and wet clay are ten GROUNDS that the game does not have yet.
+Chalk, straw, bark, cold gravel, logs, planks over a drop, a shallow creek, soaked turf, cracked mud and wet clay are ten GROUNDS; each now has its own steps in `road-snd.js` (`slow_planks`, `slow_wade`, `west_turf`, `west_creek`, `south_drymud`, `south_clay`, `gold_chalk`, `gold_straw`, `north_gravel`, `north_bark`, `north_logs`), in the game when their place is released.
 
 ## The Palm thieves and the Shell divers
 
-What is wanted stands beside each line in `js/palmthief-snd.js` and `js/shelldiver-snd.js` (Agent 190). Recordings laid out 2027-01-02, nothing cut.
+What is wanted stands beside each line in `js/palmthief-snd.js` and `js/shelldiver-snd.js` (Agent 190). Cut 2027-01-02 by `tools/vista/sound/green/shellfolk.py` (`snd/fight/shore/pt-*`, `sd-*`); their own voices are `js/palmthief-own-snd.js` and `js/shelldiver-own-snd.js`, HELD as `palm-thieves` and `shell-divers`. While held they play exactly the borrowed sounds of today.
+
+To hook them up, one path in each of Agent 190's files: in `js/roam-palmthief.js` `./palmthief-snd.js` becomes `./palmthief-own-snd.js`; in `js/roam-shelldiver.js` `./shelldiver-snd.js` becomes `./shelldiver-own-snd.js`. Still borrowed: the divers' wet bare foot (`court/step_slab`, with real water over it).
 
 | who | folders |
 |---|---|
@@ -378,8 +380,8 @@ Recordings laid out 2027-01-02, nothing cut, nobody has heard them; all five kin
 
 Two warnings have to get quicker and louder but not higher: the Glass wings' rattle and the leaf fall. They will be set from single strokes, closer and closer, each at its own pitch; a recording simply played faster would climb and begin to sing.
 
-## The Slow Water: sources to choose from (2027-01-02, nobody has heard them)
+## The Slow Water (cut 2027-01-02, HELD)
 
-Nine folders, 38 passages, in the media folder under `sources/` and in [SOUND-SOURCES.md](SOUND-SOURCES.md). Nothing is cut and nothing plays. `slow-reeds-wind` (a bed that follows the gust), `slow-reeds-touch` (he, or something else, goes through a stand), `slow-lapping` (one lap, a pause of seconds, where water meets a post or a boat), `slow-insects` (a second bed, silent near him), `slow-mud-wade` (his steps in a hand of still water over mud), and for the house on stilts `slow-under-floor`, `slow-planks` (his steps), `slow-plank-creak`, `slow-cord-knock`.
+Nine folders, 38 passages, in the media folder under `sources/` and in [SOUND-SOURCES.md](SOUND-SOURCES.md). Cut by `roads.py`, played by `js/road-snd.js`, HELD in four parts: `slow-reeds`, `slow-water`, `slow-house`, `slow-steps`. The folders: `slow-reeds-wind` (a bed that follows the gust), `slow-reeds-touch` (he, or something else, goes through a stand), `slow-lapping` (one lap, a pause of seconds, where water meets a post or a boat), `slow-insects` (a second bed, silent near him), `slow-mud-wade` (his steps in a hand of still water over mud), and for the house on stilts `slow-under-floor`, `slow-planks` (his steps), `slow-plank-creak`, `slow-cord-knock`.
 
-Weakest: `slow-cord-knock` (nobody has recorded a cord on wood; taps of wood and of a finger stand in) and `slow-insects` (every recording of many insects has some line in it that runs on). Does any of `slow-reeds-wind` hiss like rain?
+Weakest when they were laid out (her answers: SOUND-REVIEW.md, eighth round): `slow-cord-knock` (nobody has recorded a cord on wood; taps of wood and of a finger stand in) and `slow-insects` (every recording of many insects has some line in it that runs on). Does any of `slow-reeds-wind` hiss like rain?

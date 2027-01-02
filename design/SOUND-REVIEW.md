@@ -732,6 +732,117 @@ Times are those of the clips she heard (`crabs2-*`, `apes2-*`, `town1-*`, `hermi
 | `hm-wade` | REDO | 8.00-12.00 five hollow glugs; 13.00, 14.00, 15.00 stay; the broad splash at 13.00 is the direction. They are why the whole fight is held (51-55, 59-62 s) | the three she kept, and three broad ones from `crab-feet-in-water` 05 |
 | `hm-lifts` | two of four REDO | 2.20-5.40 a rounded pouring: finer separate falling streams | two new ones of thin threads, nothing below 600 Hz |
 
+### Her eighth round (2 January 2027)
+
+Seconds count from the start of each supplied WAV of a folder. USE and RESERVE are hers, word for word where it matters.
+
+**Released:** `town-water` (the new inner gutter passes), `town-wind` (all remaining takes), `town-gulls` (both calls, both departures, levels as they are), `town-work` after one correction: the pitch take that began at 5.10 of its clip ended in a comic "bap" near 6.60; it now ends before that.
+
+**The Hermit stays held, wet movement only.** PASS: walking over slabs, all six slab pulls, both `hm-first` takes, feet 0.30, water off the claw 7.00 and 12.70. REMOVE: feet 1.30 and 2.30 (hollow upward liquid chirps). REDO: feet 3.30, 4.30, 5.30 (three bursts like static: real short wading contacts, the hard foot heard first); wet-sand drags 10.00, 11.50, 13.00, 14.50 (the glug is gone, but the broad rush is microphone wind: low granular resistance under quieter wet scraping); water off the claw 8.90 and 10.80 4 dB less with softer fronts; walking through wet sand 1.00-6.00 (hollow glugs alternating with harsh spray). In the whole fight 51-55 and 58.80-62 were still the failure; 41.20, the silence after it and 62.90 stay exactly. Done since: the clips `hermit3-*` wait for her.
+
+Passed for a wet foot: `slow-mud-wade` 01 25.03-25.43, 26.35-26.79, 27.00-28.50, 02 0.10-2.40, 5.10-6.20, 11.86-12.55, 13.20-15.60 (the boot arrives before the water moves); `west-creek-wade` 04 7.04-8.78, 9.10-11.04. The Hermit's own recordings must differ from the hero's.
+
+| Slow Water | USE | RESERVE and warnings |
+|---|---|---|
+| `slow-reeds-wind` | 04 7.86-10.92, 22.00-25.00 | 02 8.58-11.67, 16.03-18.83. 01 and 03 are rain. Reeds stay INTERMITTENT: a continuous layer sounds rainy |
+| `slow-reeds-touch` | 01 1.70-3.40, 4.20-5.90, 6.09-7.70 (not the snap at 0.518); 03 3.46-7.46 | 02 9.30-10.65, 12.00-13.30; 04 5.15-6.30; 05 10.30-11.45 |
+| insects | `green-insects` 03 thinner, 6 dB under its jungle level, with distance between sounds; `slow-insects` 04 6.80-9.41 only as a rare single near insect | none of the new ones as a bed |
+| `slow-lapping` | 02 FIRST 0.25-1.20, 2.70-4.15, 9.30-11.50, 30.00-34.30, 39.10-42.80; 04 1.10-3.30, 6.00-10.50 | |
+| `slow-under-floor` | 01 4.40-6.37, 11.00-15.50, 26.80-29.10, low | |
+| `slow-planks` | 01 FIRST 0.40-6.10, 8.20-13.40, 14.64-18.76, 21.30-26.80; 04 16.00-18.10, 18.55-19.29 | |
+| `slow-plank-creak` | 04 29.62-30.23 | 02 4.00-4.20, 13.20-13.65; 03 16.90-17.29 |
+| `slow-cord-knock` | 02 15.69-16.31, 17.03-17.25, 19.16-19.88, 20.27-20.84 | one quiet tap, sometimes a much softer second, never a pattern |
+
+| West, the City Road | USE |
+|---|---|
+| `west-ark-timbers` | 03 34.15-35.52 first for the old ribs, also 11.30-13.70, 26.90-29.58, 38.15-39.49; 01 21.28-22.60 and 2.73-3.92 for the newer trestles |
+| `west-ark-cloth` | 04 5.31-7.35 |
+| `west-boat-knocks` | 02 1.53-2.62 |
+| `west-creek-wade` | 04 (above) for the hero; 01 for nobody |
+| `west-reeds-wind` | 02 6.20-10.00, 26.19-28.73 |
+| `west-trickle` | 02 40.15-42.43 |
+| `west-turf-steps` | 01 6.00-15.90; 03 0.75-1.24, 2.10-3.80 |
+
+| South, the Caravan Road | USE |
+|---|---|
+| `south-dry-mud-steps` | 02 0.10-3.15, 5.15-6.61, 8.25-11.90, with 05 3.53-4.70, 8.94-10.34, 13.20-15.80 as the crumbling edge about 8 dB under |
+| `south-clay-steps` | 01 1.10-4.95; 02 11.98-12.56 |
+| `south-cloth-lines` | 03 16.20-18.80, 19.50-20.62, 22.00-24.45 (not the spoken count at 12.880); 04 0.40-1.60 |
+| `south-dye-drips` | 01 35.27-35.57, 37.19-37.65 |
+| `south-kiln-fire` | 01 7.50-12.60, 56.01-60.01 |
+| `south-pit-drip` | 03 25.65-26.40, 28.71-29.18, leading contacts only |
+| `south-well-drains` | 01 15.31-16.41, very low |
+| `south-dust-wind` | none; still wanted: light air moving dry soil and low scrub, microphone sheltered |
+
+**Still missing by her ear:** the diver's short blade air (a broad unsharpened wedge past the microphone, no whip tip), clean wet bare feet stepping out of water onto rough stone, a broad mill sail pass, a bellows stroke without the returning buzz, a large isolated unpitched drop, a narrow thread of water on wet stone, the dry wind over red earth.
+
+### Her choices for the third hand-over (round seven; they reached us with the eighth)
+
+x: rejected.
+
+| Smithy | USE | RESERVE | x and warnings |
+|---|---|---|---|
+| `smithy-bellows` | 01 2.01-3.19, 6.65-7.94 (intake), 02 3.19-4.11 (outward) | 04 2.33-3.10 | 03. 01 has a thin line 4.52-5.49 and a buzz from about 10 s. Each breath short, much silence between: a wheeze every 5.6 s would become the square's soundtrack |
+| `smithy-coals` | 01 0.53-1.59, 02 2.53-3.50, 04 31.36-35.36 | | 03; not the passes at 01 1.902 and 02 3.929 |
+| `smithy-beam` | 03 15.62-16.22, 01 2.08-2.31 | 04 6.85-7.20 | 02, and 03 at 22.673 |
+| `smithy-quench` | 01 0.05-3.90, 4.35-5.85 | 04 1.55-3.50, 05 30.34-34.34 | 02, 03 |
+| `smithy-links` | 02 5.71-6.19, 7.34-7.74, 8.93-9.44 | 01 7.15-7.50 | 03 |
+
+| Crane House | USE | RESERVE | x and warnings |
+|---|---|---|---|
+| `crane-wheel` | 03 12.52-13.36, 13.94-15.21 | 04 0.15-1.40 | 01, 02 |
+| `crane-rope` | 01 4.09-4.50, 02 12.54-13.37, 14.76-15.84 | | 03; no ratchet of catches |
+| `crane-drips` | 01 18.84-19.32, 20.83-21.60 | 04 7.21-8.06 | 02, 03 |
+| `crane-falls` | 02 5.79-9.79, 03 11.55-15.55 | 01 3.86-7.86, low | |
+| `crane-planks` | 01 2.70-7.20, 9.00-15.20, 19.80-26.80, 02 6.02-9.51 | 03 7.70-9.95 | 04; keep the small sole movements with their steps; not the same contacts as the North road |
+
+| Palm thieves | USE | RESERVE | x and warnings |
+|---|---|---|---|
+| `thief-claw-air` | 01 0.85-1.25, 3.90-4.35, 5.85-6.30, 11.13-11.45 | 03 1.93-2.20, 8.15-8.45 | 02; not the twin blades' passes |
+| `thief-claw-creaks` | 02 0-0.412 | | 01, 03 |
+| `thief-claw-shuts` | 01 7.49-7.78, 02 16.78-17.08 | 03 0.78-0.93, 04 7.12-7.23 | |
+| `thief-feet-in-water` | 01 4.08-8.08, 03 11.00-14.80 | | 02 |
+| `thief-shell-cracks` | 03 0.44-1.42, 04 8.39-8.86 | 01 3.02-3.28 | 02, 05 |
+| `thief-shell-falls` | 01 0.10-0.62, 3.10-3.65 | 03 2.70-3.30 | 02 |
+| `thief-shell-hit` | 03 11.36-11.57 with 01 5.42-5.68 quietly over it | 02 11.70-11.95 | |
+| `thief-shell-rocks` | 02 38.75-39.06 | 03 3.55-3.90 | 01 |
+| `thief-tapping` | 02 7.39-10.90, 03 10.22-10.59 | | 04. The warning: one stronger contact from `thief-claw-shuts` 03 0.78-0.93 with the low part of `thief-shell-hit` 03. The run is never ten equal castanets |
+
+| Shell divers | USE | RESERVE | x and warnings |
+|---|---|---|---|
+| `diver-blade-air` | none whole; 02 0.15-0.32, 1.42-1.63, 2.68-2.92 for the short air only | | 01, 03 |
+| `diver-body-falls` | 02 0.10-0.55, 03 0.15-2.60 | 01 0.30-0.95 | 04, 05 |
+| `diver-breath` | 04 4.31-5.52, 8.11-9.21 | 01 5.35-6.51 | 02, 03 |
+| `diver-bubbles` | 03 5.75-6.60, 8.35-9.20, 10.80-11.65 brought together over .85 s for the rise | | 01, 02, 05 (they sing) |
+| `diver-pieces-fall` | 01 3.72-4.27 (stone), 02 2.70-3.30 (sand), 03 0.10-1.45 (water) | | 04 |
+| `diver-rim-grinds` | 03 37.92-38.62, 04 1.07-1.77 | | 01, 02 |
+| `diver-shell-hit` | 03 0.70-3.90, 4.65-6.85 (single dull knocks), 01 2.35-2.62 | 04 5.42-5.68 | 02 |
+| `diver-shell-breaks` | 01 3.02-3.28, then 02 0.75-1.70 | 04 0.14-0.32 | 03, 05 |
+| `diver-shell-into-man` | 01 0.30-0.65, 2.95-3.36, 02 11.90-12.30 | | |
+| `diver-shell-runs-out` | 02 0.65-3.90, 01 0.25-1.60 | 03 1.20-2.25 | no rounded last bubble |
+| `diver-surfaces` | 01 0.10-1.15, 1.72-2.85, 02 0.15-1.55 | 03 1.60-3.10 | 04 |
+| `diver-wades` | 02 51.00-54.90, 01 3.61-6.45 | 05 6.30-7.15 | 03, 04 |
+| `diver-wet-feet` | 06 8.21-12.21, textures only | 05 9.00-15.80 | 01-04 |
+
+| East, the Long Gold | USE | RESERVE | x and warnings |
+|---|---|---|---|
+| `gold-mill-sails` | 03 11.29-11.94, 05 13.44-14.58 | 01 0-0.99 | 02, 04; a broad sail pass is still missing |
+| `gold-corn-wind` | 01 23.00-29.00, 55.35-60.20, 03 16.00-21.00 | 05 23.87-25.80 | 02, 04 |
+| `gold-chalk-steps` | 04 0.13-4.91, 5.25-10.25, with a little 02 12.01-15.12 under it | | 03; 01 does not pass alone |
+| `gold-straw-steps` | 01 25.96-30.96, 02 29.60-34.60 | 03 3.87-8.87 | 04 |
+
+| North, the Lantern Road | USE | RESERVE | x and warnings |
+|---|---|---|---|
+| `north-fir-wind` | 01 19.92-24.92 | 02 10.82-15.82 | 03, 04 |
+| `north-gravel-steps` | 02 0.10-4.80, 03 6.47-11.47 | 01 19.76-24.76 | 04, 05 |
+| `north-bark-steps` | 02 0-5.00 (walk), 03 11.07-16.07 (run), 01 7.43-12.43 | 06 9.68-14.68 | 04, 05 |
+| `north-log-steps` | 02 10.85-11.55, 03 0.30-4.60 | 01 3.00-3.59 | 05; keep a real sole on the low wooden contacts |
+| `north-log-slides` | 03 6.30-8.20, 01 12.40-13.35 | 02 0-1.20, 04 2.90-3.35 | 05 |
+| `north-stack-wind` | 03 6.00-10.00, 13.66-18.66 | 01 18.90-23.90, outside the stack | 02 |
+| `north-wood-ticks` | 03 8.15-13.15, single splinters; 02 32.95-33.20, rarely | | 01 |
+| `north-rope-pegs` | 01 0.10-1.03, 02 0-0.412 | | 03 |
+| `north-lamp-flame` | 01 45.50-50.50, very quiet | 03 5.54-10.54 | 02 |
+
 ### The first field outside the Shore Gate
 
 **To choose from** (2027-01-02, nobody has heard them): 34 uncut passages in five folders, `meadow-grass`, `meadow-touch`, `meadow-insects`, `meadow-air`, `meadow-far`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); how each would be used: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Questions: does any grass hiss like rain; are flies wanted at all (they hum a note as long as they last); is the town wanted, or only the falls.
@@ -1171,15 +1282,22 @@ Clips in the media folder. A set goes into the game when its name is taken out o
 
 | clips | what is new in them | `HELD` name |
 |---|---|---|
-| `hermit2-he-walks-through-wet-sand`, `hermit2-he-walks-over-slabs` | FIRST: is any glug left in the wet, and is there rock to be heard on the slabs? | `hermit` |
-| `hermit2-drag-on-slab-on-wet-sand-comes-loose-takes` (slab 0.30 to 7.80, 1.5 s apart; wet 10.00, 11.50, 13.00, 14.50; comes loose 16.70, 18.90), `hermit2-feet-in-water-then-water-off-the-claw-takes` (feet 0.30 to 5.30, 1 s apart, the last three are new; claw 7.00, 8.90, 10.80, 12.70, the middle two are new) | the redone takes | `hermit` |
-| `hermit2-the-whole-fight-in-three-phases` | all together, same times as before | `hermit` |
-| `town2-the-square-over-both-gutters-to-the-rim-then-the-lift` (inner gutter near 8 s) | the inner gutter | `town-water` |
-| `town2-caravan-arm-vats-cloth-in-a-gust-rope`, `town2-lantern-arm-door-shutters-pot-over-embers` (pot from 27 s), `town2-pitch-takes` (0.30, 2.70 the one cut short, 5.10), `town2-rain-arm-pitch-then-the-creel` | vats without the clink, pot and vats quieter, pitch | `town-work` |
-| `town2-scale-chaff-takes` (scale 0.30; chaff 2.20, 5.60), `town2-door-and-shutters-takes`, `town2-harvest-arm-scale-and-chaff` | only what is left, nothing new | `town-wind` |
-| `town2-gulls-and-wings-takes` (calls 0.30, 5.70; wings 8.10, 11.50), `town2-shore-arm-gulls-wings-nets-bucket` | only what is left, nothing new | `town-gulls` |
+| `hermit3-he-walks-through-wet-sand`, `hermit3-wet-sand-drag-takes` (0.30, 1.80, 3.30, 4.80) | FIRST: low grains under a quieter wet scrape, no broad rush. Is the microphone wind gone? | `hermit` |
+| `hermit3-feet-in-water-then-water-off-the-claw-takes` (feet 0.30 to 8.30, 1 s apart; claw 10.00, 11.90, 13.80, 15.70) | the hard foot first, the water 10 ms later; feet 2 to 9 are new, out of `west-creek-wade` 03; claw 2 and 3 are 4 dB softer | `hermit` |
+| `hermit3-the-whole-fight-in-three-phases` | 51-55 and 58.80-62 | `hermit` |
+| `slow1-through-the-lanes-between-the-reeds` (wading 2-13, 26-34; the lone insect 43), `slow1-takes-reeds-and-insects` | reeds only in gusts, insects with nothing between them | `slow-reeds` |
+| `slow1-the-watchers-house-water-under-it-masks-on-cords`, `slow1-takes-water-creak-cord` (lap 0.30-20.40, under 23.85, creak 34.92, cord 37.87) | water at the edge and under the boards; one tap, sometimes a softer second (10.5, 29, 49.5) | `slow-water`, `slow-house` |
+| `slow1-takes-steps-on-planks-then-wading` (wading from 12.60) | does the boot arrive before the water? | `slow-steps` |
+| `west1-city-road-turf-the-ark-the-creek-the-boat` (the Ark's boards 16-27, creek 40-46), `west1-takes-ark-cloth-boat-reeds-trickle`, `west1-takes-steps-turf-then-creek` (creek from 11.58) | the creek has little of a boot in it: is it still a step? | `west-road` |
+| `south1-caravan-road-kiln-dyers-cloth-clay-pit`, `south1-takes-kiln-cloth-drips-well-pit`, `south1-takes-steps-dry-mud-then-clay` (clay from 9.72) | the crumbling edge 8 dB under each step | `south-road` |
+| `gold1-harvest-road-chalk-sun-floor-mill-corn`, `gold1-takes-sails-corn`, `gold1-takes-steps-chalk-then-straw` (straw from 7.48) | does the corn hiss like rain? | `long-gold` |
+| `north1-lantern-road-gravel-wood-ring-lamp-logs-firs` (wood ring 9-35, logs 38-52), `north1-takes-firs-slides-ticks-rope-stack-lamp`, `north1-takes-steps-gravel-bark-bark-run-logs` (bark 9.65, run 21.20, logs 29.66) | logs: one recording of one knock at several speeds, with the two soles | `north-road` |
+| `smithy1-a-minute-in-the-court`, `smithy1-takes-bellows-coals-beam-quench-links` | is the bellows seldom enough? | `smithy` |
+| `crane1-onto-the-boards-over-the-shaft-and-off-again`, `crane1-takes-wheel-rope-drips-falls`, `crane1-takes-steps-on-the-boards` | the falls only over the shaft | `crane-house` |
+| `thief1-a-pack-comes-pinches-runs-and-goes` (pinches 8.9, 12.7, 27; the three knocks 22.5), `thief1-takes-tapping-knock-feet-in-water-creak-air-shut`, `thief1-takes-rocks-blade-on-shell-cracks-falls` | many feet, never castanets | `palm-thieves` |
+| `diver1-rises-blocks-pushes-his-shell-breaks-he-falls` (rise 2 and 37, push 21, break 26.3), `diver1-takes-rise-surfaces-water-runs-out-breath`, `diver1-takes-rim-block-break-pieces`, `diver1-takes-blade-air-runs-into-man-wades-wet-foot-falls` | the rise: bubbles that grow thicker and do not sing. The wet foot is still the borrowed step with real water over it | `shell-divers` |
 
-In the `*-takes` clips every take is equally loud; how loud it is in the town the others say. Those of the town have his boots on stone in them to measure by and are 8 dB louder than the page. Released since: `fordcrabs`, `ape-arms`, `town-lift`, `foreman-chain`, `quarryking`, `rope-drag-third`.
+In the `*-takes` clips every take is equally loud; how loud it is in the town the others say. Those of the town have his boots on stone in them to measure by and are 8 dB louder than the page. Released since: `town-water`, `town-work`, `town-wind`, `town-gulls` (eighth round), `fordcrabs`, `ape-arms`, `town-lift`, `foreman-chain`, `quarryking`, `rope-drag-third`.
 
 New, held (`?unheard=1`), made only of water she has passed, at seconds nobody else uses (`tools/vista/sound/green/falls.py`):
 
@@ -1211,6 +1329,8 @@ Fourth hand-over, nobody has heard them: nine folders `slow-*`, 38 clips, for th
 - `gold-chalk-steps`: no recording names chalk. Does 01 (hard dry earth) pass for it?
 
 ## Waiting for the listener's choice of a source (2 January 2027, second half)
+
+The third and fourth hand-over (`smithy-*`, `crane-*`, `gold-*`, `north-*`, `thief-*`, `diver-*`, `slow-*`, `west-*`, `south-*`) have been chosen from and cut: her tables stand under "Her eighth round". The questions below about them are answered there. Open: the fifth hand-over (`falls-*`, `mason-*`, `hunter-*`, `watchman-*`, `wing-*`, `mantis-*`) and what she still misses.
 
 New and uncut (fourth hand-over, 2 January 2027): 16 folders, 61 clips: 7 `west-*` (the City Road) and 9 `south-*` (the Caravan Road). What we ask of her there:
 
