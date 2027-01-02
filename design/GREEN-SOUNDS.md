@@ -406,6 +406,28 @@ A breath that is held is only a warning if the breath before it was noticed: the
 
 **No free recording was found of:** a sleeping animal of this size (a dog slowed down, or a dying cow, stand in); an arm with long hair through the air (a blanket); wet moss torn off as one piece (moss handled, with the weight of something else); a blade into a hairy hide (one blow of a stick on matted hair); three claws pulled at that sit fast (roots).
 
+## The Sun Cat: sources to choose from (2027-01-02, nobody has heard them)
+
+`js/suncat-snd.js` (Agent 190) says beside each line what is wanted; all of it is borrowed today. Eleven folders, 64 clips. Nothing is cut.
+
+| wanted | when | folder |
+|---|---|---|
+| `suncat-cough` 3 | THE MOST IMPORTANT: from far off, .9 s, two strokes: the first thing anybody knows of it | `suncat-cough` |
+| `suncat-breath` 6, `suncat-pants` 6 | asleep in the sun, 2.5 s, in and out by themselves; blown after a run, .35 s | `suncat-breath` |
+| `suncat-leap` 3 | the breath it throws out as it leaps, .4 s | `suncat-leap` |
+| `suncat-hiss` 3, `suncat-snarl` 4 | ears flat, .6 s, the warning that it turns away; with each paw | `suncat-hiss` |
+| `suncat-hurt` 5, `suncat-dies` 1 | it is struck; the last breath | `suncat-hurt` |
+| `suncat-grass` 6, `suncat-flat` 2 | a low body goes through dry grass, .5 s; it presses itself flat, 1 s, and then nothing | `suncat-grass` |
+| `suncat-foot` 8, `suncat-run` 8 | its paws on turf, hardly to be heard; at nine metres a second | `suncat-foot` |
+| `suncat-air` 3, `suncat-paw` 4 | it goes by through the air, .4 s; a paw, .12 s | `suncat-air` |
+| `suncat-lands` 3, `suncat-down` 2 | on turf with its whole weight, and slides, .7 s; off its stone, light | `suncat-lands` |
+| `suncat-claws` 4 | through turf; on stone as it climbs back | `suncat-claws` |
+| `suncat-hit` 5 | a blade in short fur over hard muscle | `suncat-hit` |
+
+**The cough has to be built.** A leopard saws out and in. No free recording of it was found. The throat would come from a wild lion's last grunts (`suncat-cough` 01), the stroke inward from a donkey's hoarse breath (02) or as a grain from a real saw (03), and the distance from one filter and one short answer of the open ground, so that nobody hears three animals. The cleanest way out is one that only the owner can allow: "Jaguar saw" on Wikimedia Commons is the real call, 1.4 s, but CC BY 4.0: the zoo's channel would have to stand in the credits.
+
+**No free recording was found of:** a leopard's or jaguar's cough (see above); a big cat asleep (a house cat, slowed down); the paws of a big cat on turf (a house cat indoors, a large dog, a pillow); short dry grass parted by a body (strokes of a hand through grass); claws on stone (a cat on its post, and stone on rock); a blade or a blow in fur (a carpet, a heavy bag).
+
 ## The Watcher's House, the small sounds (2027-01-02, nobody has heard them)
 
 Asked for by Agent 189. The house has one plank creak and one tap on a cord (`slow-house`, in the game) and its water (`slow-water`, held). Three more, each seldom and never in a beat, and a second laying out for the Glass wings round it. Nothing is cut.

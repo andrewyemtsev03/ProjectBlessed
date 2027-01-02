@@ -4778,3 +4778,188 @@ Failed already, not here again: no recording of wind on an upturned boat. fs_554
 | `03-knocks-on-a-boat-with-water.wav` | a boat that is knocked while water laps on its hull: fibreglass, busy: only if one of its single knocks is duller than wood | 0 to 20 s, 20 s | [boat knocks fiberglass water laps on hull.flac](https://freesound.org/s/637206/), kyles | `fs_637206` |
 | `04-water-against-wood.wav` | a film library: water against wood, no knock. For the hulls that lie at the edge | 0 to 30 s, 30 s | [R23-43-Water Against Wood.wav](https://freesound.org/s/480845/), craigsmith | `fs_480845` |
 | `05-a-boat-creaks.wav` | a film library: a boat creaks, rumble under it: a creak, not a knock. At 2.5, 17 and 33 s | 0 to 40 s, 40 s | [G27-08-Movie Boat Creak Scene.wav](https://freesound.org/s/438354/), craigsmith | `fs_438354` |
+
+## suncat-cough
+
+The Sun Cat (js/suncat-snd.js, Agent 190), THE MOST IMPORTANT: one sawing cough from forty metres off, the first thing anybody knows of it: suncat-cough 3, .9 s, two strokes
+
+Heard as: ape-cough, slowed down, twice  
+Wanted: a leopard's saw: one hoarse stroke out, one drier stroke in, .9 s together, no roar, no note, heard over open ground, and then nothing  
+Failed already, not here again: NO FREE LEOPARD. The real thing exists: "Jaguar saw" on Wikimedia Commons, 1.4 s, but it is CC BY 4.0 (the zoo would have to be named), so it is not in here. iNaturalist and GBIF have 69 recordings of leopards, none CC0. fs_571287 and fs_571288 (called jaguar and tiger, two long growls, no cough), fs_683661 and fs_881060 (on a note), fs_696776 (a deer, on a note), fs_675503 (slowed down for a monster), in_1644542 and in_1644543 (a puma, lost in the noise)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-wild-lion-its-last-grunts.wav` | FIRST CHOICE for the throat: a wild lion, close and clean, nothing else in it. Short hoarse grunts at 3.50, 4.12, 4.74 and 5.44 s, .2 s each: two of them are two strokes. The three before are longer (.5 s) and have a note in them. A lion's are both outward: the stroke inward must come from 02 or 03 | 0 to 6 s, 6 s | [Lion, Panthera leo melanochaita](https://www.inaturalist.org/observations/303066452), Damien Wallace (iNaturalist) | `in_1590301` |
+| `02-a-donkey-breathes-in-and-out.wav` | FIRST CHOICE for the rasp: a donkey breathes hoarsely, IN and OUT in turn, .2 to .35 s each, some .65 s apart, round 1 kHz. Pairs at 1.30/1.92, 4.66/5.70, 7.80/8.74, 12.98/13.94. Does it say donkey? | 0 to 20 s, 20 s | [Donkey breathing in the early morning in south of France](https://freesound.org/s/170567/), felix.blume | `fs_170567` |
+| `03-a-saw-two-strokes-and-a-rest.wav` | what the cough is named after, and its very time: two strokes of a real saw in .92 s, then a rest: 1.14-2.06, 2.80-3.72, 4.48-5.28, 6.02-6.82. Too bright as it is; two octaves lower it is a dry throat: only as a grain under 01 | 0 to 8 s, 8 s | [Sawing](https://freesound.org/s/707867/), L.i.Z.e.L.l.E_+ | `fs_707867` |
+| `04-the-same-lion-seventeen-grunts.wav` | the same lion, seventeen single grunts of .2 s, each another, a little farther: 6.10, 6.92, 9.00, 10.86. Something clicks at 2.5 and 12.2 s | 0 to 14 s, 14 s | [Lion, Panthera leo melanochaita (2)](https://www.inaturalist.org/observations/303066452), Damien Wallace (iNaturalist) | `in_1590302` |
+| `05-big-cats-from-far-single.wav` | a film library, tigers and lions in the open: one hoarse stroke of 1.1 s at 22.8 s of the recording and one at 32.1 s, with the distance already in them; hiss of the tape | 22 to 34 s, 12 s | [G12-29-Tigers and Lions Growling.wav](https://freesound.org/s/437961/), craigsmith | `fs_437961` |
+| `06-big-cats-from-far-three.wav` | the same shelf: three strokes, 17.7, 20.5 and 24.7 s of the recording, the second .8 s long and the roughest | 17 to 26 s, 9 s | [G12-30-Tigers and Lions Growling.wav](https://freesound.org/s/437962/), craigsmith | `fs_437962` |
+| `07-lion-ends-its-roar.wav` | another lion at the end of its roar: single grunts at 11.6, 12.6, 13.7, 14.9, 16.2 and 17.6 s of the recording; birds far behind it | 11 to 18 s, 8 s | [Lions Roaring 1](https://freesound.org/s/869002/), Filmscore | `fs_869002` |
+| `08-a-deer-barks-far-off.wav` | no cat: a deer barks twice from far, hoarse, .6 s: for how such a thing stands in open ground. It may hold a note | 2.5 to 10 s, 7 s | [Deer barking.m4a](https://freesound.org/s/569926/), Spamanator | `fs_569926` |
+
+## suncat-breath
+
+The Sun Cat (js/suncat-snd.js, Agent 190), asleep in the sun, and blown after a run: suncat-breath 6, 2.5 s, in and out by themselves; suncat-pants 6, .35 s
+
+Heard as: tyrant-sleep  
+Wanted: a big cat asleep, slow, through a dry nose, no purr and no snore on a note; and the same animal with its mouth open, short hard breaths  
+Failed already, not here again: no recording of a big cat asleep. fs_648372 (only purr), fs_811963 and fs_196255 (snores on a note, like a voice), fs_395563 and fs_533825 (the wind or the room covers the breath), fs_261464 (a man), fs_511319 (barks in it)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-cat-asleep.wav` | FIRST CHOICE for the sleep: a real cat snores softly, one breath out of .9 s every 4.4 s, dark, silence between them: 1.34, 5.74, 10.04, 14.56, 18.56 s. Its breath in is hardly there. Slowed down by a third it is a large animal | 0 to 40 s, 40 s | [catsnores.wav](https://freesound.org/s/77267/), moxobna | `fs_77267` |
+| `02-a-cat-purrs-and-breathes.wav` | a cat close to the microphone: out .35 s, in .3 s in turn, quite even; the purr lies under 300 Hz and would come off, and then the breath alone is left, both ways | all of it, 14 s | [Cat heavy purr and breathing.wav](https://freesound.org/s/461547/), slv1 | `fs_461547` |
+| `03-a-pug-breathes-hard.wav` | FIRST CHOICE for the blown breath: a pug, single breaths with silence between: 38.0, 41.8, 45.6 s of the recording short and hard, 43.0, 46.9, 49.3 and 51.0 s long. Some have a grunt in them | 33 to 55 s, 22 s | [Pug Dog Grunts, Breaths, Snarls](https://freesound.org/s/377001/), EpicWizard | `fs_377001` |
+| `04-a-dog-pants-slowly.wav` | a dog pants, .15 s out and .1 s in, .45 s apart, soft, nothing above 3 kHz | all of it, 10 s | [dog panting](https://freesound.org/s/724909/), PanFlutist | `fs_724909` |
+| `05-a-cat-breathes-quietly.wav` | a cat, quiet, single breaths at 4.0, 7.2, 10.9, 13.9, 17.2 and 20.4 s; the room is as loud as the low half of it | 0 to 22 s, 22 s | [cat_breath.wav](https://freesound.org/s/201584/), tjandrasounds | `fs_201584` |
+| `06-a-pug-asleep.wav` | a pug asleep, in and out, 1 to 1.7 s each: the right time, but it snores: only if the upper half alone will do | 0 to 40 s, 40 s | [ANIMAL_PUG_DOG_SLEEP_SNORE_INHALE_EXHALE_BREATH_H4N_NTG3_20120527.wav](https://freesound.org/s/156597/), samueljustice00 | `fs_156597` |
+
+## suncat-leap
+
+The Sun Cat (js/suncat-snd.js, Agent 190), the breath it throws out as it leaps: suncat-leap 3, .4 s
+
+Heard as: tyrant-breath  
+Wanted: one hard hoarse breath out of a large chest, no voice in it  
+Failed already, not here again: fs_676477 (a monster with a voice), fs_396048 (a man whistles through his teeth)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-lynx-huffs.wav` | FIRST CHOICE, a real wild cat: a Siberian lynx huffs once, .24 to 1.04 s, broad and dark, no note; its first .4 s | 0 to 2 s, 2 s | [Wild Cats - Siberian Lynx, Huff](https://freesound.org/s/844316/), TheKingOfGeeks360 | `fs_844316` |
+| `02-a-huff.wav` | one huff of .6 s, dark, a clear front, very clean. Man or animal is not said | 0 to 1 s, 1 s | [Huff 1](https://freesound.org/s/389652/), _stubb | `fs_389652` |
+| `03-another-huff.wav` | the same source, another one | 0.3 to 2 s, 1 s | [Huff 2](https://freesound.org/s/389631/), _stubb | `fs_389631` |
+| `04-a-cat-spits-three-times.wav` | a very angry cat, close: .26, 1.76 and 3.16 s, .55 s each: the fronts of them for the hardness (they serve for the hiss too) | 0 to 4 s, 4 s | [Very angry cat](https://freesound.org/s/395917/), locontrario23 | `fs_395917` |
+| `05-a-mule-blows.wav` | a mule blows, .8 and .9 s, soft, airy: too kind? | 0 to 2 s, 2 s | [Mules - Mule Breaths, Close Perspective](https://freesound.org/s/832102/), TheKingOfGeeks360 | `fs_832102` |
+
+## suncat-hiss
+
+The Sun Cat (js/suncat-snd.js, Agent 190), ears flat: suncat-hiss 3, .6 s, the warning that it turns away; suncat-snarl 4, short, behind closed teeth, with each paw
+
+Heard as: hog-breath  
+Wanted: a spitting hiss that starts hard, no whistle; and a short rough snarl with the mouth shut. No roar  
+Failed already, not here again: fs_485952 (only the hum of the room), fs_241562 (on a note), fs_386738 (empty), fs_455494, fs_455495 and bsb_1885 (a growl that sings), fs_874259 (the hum under it)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-tiger-hisses-ten-times.wav` | FIRST CHOICE for the hiss: a real tiger, close, a film library: ten broad hisses of 1.2 s with silence between, each pair another: 3.6, 4.7, 6.3, 8.2, 9.9 s of the recording and so on. Hardly a note in them (3 to 5 dB) | 3.3 to 24 s, 21 s | [G12-45-Tiger Hiss and Growl.wav](https://freesound.org/s/437978/), craigsmith | `fs_437978` |
+| `02-a-cat-in-anger.wav` | FIRST CHOICE for the snarl: a cat close: spits at 3.8, 8.2, 21.2, 23.7, 25.7 and 32.5 s of the recording, and between them low growls with the mouth shut (11.2, 17.5, 28.7). The one at 21.2 s has a note | 3.5 to 34 s, 30 s | [Angry Cat (Perran)](https://freesound.org/s/750495/), Sadiquecat | `fs_750495` |
+| `03-a-cat-spits-once.wav` | one spit, .55 s, hard front, bright, very clean | 1.3 to 2 s, 1 s | [Cat hissing](https://freesound.org/s/819958/), rickismyname | `fs_819958` |
+| `04-a-cat-spits-shorter.wav` | another, .45 s | all of it, 1 s | [Cat hissing #2](https://freesound.org/s/826834/), rickismyname | `fs_826834` |
+| `05-a-lion-close.wav` | a film library: a lion growls close up: hard short beginnings at .44, 3.7 and 7.9 s, then it rattles on. Only the beginnings, for the snarl | 0.2 to 13 s, 13 s | [ANMLWcat_Lion growls close up_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_lionclose` |
+| `06-a-cat-hisses-in-a-room.wav` | one hiss, .55 s, a little farther off | 2 to 3 s, 1 s | [cat hiss.wav](https://freesound.org/s/532225/), patchytherat | `fs_532225` |
+
+## suncat-hurt
+
+The Sun Cat (js/suncat-snd.js, Agent 190), struck, and the end: suncat-hurt 5, short; suncat-dies 1
+
+Heard as: tyrant-grunt, tyrant-breath  
+Wanted: a short angry grunt through the teeth, never a cry; and one last long breath that goes out and is not followed by another  
+Failed already, not here again: bsb_1886, bsb_1887, fs_146972 (sing), fs_663856 (the same roar four times over), fs_270383 (a loud hum at 120 Hz), jv_catboar, jv_cathyena (two animals at once)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-lion-grunts-and-snarls.wav` | FIRST CHOICE: a lion, a film library: short bursts at 19.2, 22.2, 24.6 s and 27.2 to 31.3 s of the recording, rough, mouth half shut; a low hum at 150 Hz under some of them | 19 to 32 s, 13 s | [ANMLWcat_Lion growl & snarl_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_liongrowl` |
+| `02-growls-and-snarls.wav` | a film library: a hard short one at 9.5 s and at 44.5 s of the recording (.65 s), long growls between them: only the two and the beginnings | 5 to 46 s, 41 s | [G12-46-Growls and Snarls.wav](https://freesound.org/s/437979/), craigsmith | `fs_437979` |
+| `03-an-angry-tiger.wav` | a tiger in a zoo, short grunts at .3, 3.1, 11.1, 12.8, 15.5 and 18.8 s; the place is loud behind them | 0 to 21 s, 21 s | [Angry tiger.wav](https://freesound.org/s/439280/), schots | `fs_439280` |
+| `04-one-hard-burst.wav` | one burst of .7 s, rough, then it fades. It says lion; it may be worked on | 0.7 to 2 s, 1 s | [poujade_eva_2020_2021_RoarOfLion(son2).wav](https://freesound.org/s/567803/), iut_Paris8 | `fs_567803` |
+| `05-a-pug-blows-out.wav` | for the end: two long breaths out of a pug, 49.3 and 53.2 s of the recording, 1.2 s each: the second, slowed down | 49 to 55 s, 6 s | [Pug Dog Grunts, Breaths, Snarls](https://freesound.org/s/377001/), EpicWizard | `fs_377001` |
+| `06-a-lynx-huffs.wav` | for the end: the lynx of suncat-leap, slowed down to 1.5 s | all of it, 2 s | [Wild Cats - Siberian Lynx, Huff](https://freesound.org/s/844316/), TheKingOfGeeks360 | `fs_844316` |
+
+## suncat-grass
+
+The Sun Cat (js/suncat-snd.js, Agent 190), a low body goes through dry grass: suncat-grass 6, .5 s; it presses itself flat: suncat-flat 2, 1 s, and then nothing
+
+Heard as: hl-leaf  
+Wanted: short dry grass that parts and closes, soft, no steps in it; and grass pressed down slowly  
+Failed already, not here again: fs_578453, fs_578459, fs_331477 (steps), fs_395564 (handling the whole time), fs_387338 (wind), fs_593817 (one steady hiss)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dry-grass-four-strokes.wav` | FIRST CHOICE: dry grass, four strokes of .45 s with silence between, at .24, 2.80, 5.12 and 7.44 s (also in slow-reeds-touch and mantis-reeds); a hum under 400 Hz comes off | 0 to 8 s, 8 s | [Dry Grass Rustle.wav](https://freesound.org/s/525268/), TheSupremeMuffinPooter | `fs_525268` |
+| `02-foliage-and-grass-torn.wav` | grass and foliage, .9 and .55 s, with a heavier press in the first at 1.3 s: for the flat body | all of it, 4 s | [Tear Foliage Grass](https://freesound.org/s/364697/), alegemaate | `fs_364697` |
+| `03-high-grass-struck.wav` | single strokes into high grass, .2 s, hard, thin: .22, 2.08, 5.16, 11.14, 16.78 s. Only what comes after the blow | 0 to 21 s, 21 s | [Hitting Tall Grass.wav](https://freesound.org/s/319208/), worthahep88 | `fs_319208` |
+| `04-grass-rustles-on-and-on.wav` | grass that rustles in waves of one to five seconds, soft, no front in it: for the pressing flat | 1 to 18 s, 16 s | [Rustling grass](https://freesound.org/s/767220/), Wigglesworth | `fs_767220` |
+| `05-nine-strokes-through-high-grass.wav` | nine single strokes of .7 s, very clean (also in meadow-touch). High grass, not short: how much of it is in the game already, look at hl-leaf | all of it, 14 s | [Foley_Movement_High_Grass_Mono.wav](https://freesound.org/s/559082/), Nox_Sound | `fs_559082` |
+| `06-weeds-and-grass-torn.wav` | dry weeds pulled and torn, close, drier and coarser than the others | 1.5 to 12 s, 11 s | [Bush weed grass cut rip tear](https://freesound.org/s/400640/), LampEight | `fs_400640` |
+
+## suncat-foot
+
+The Sun Cat (js/suncat-snd.js, Agent 190), its feet on turf: suncat-foot 8, hardly to be heard; suncat-run 8, at nine metres a second
+
+Heard as: hl-soft  
+Wanted: a big soft paw set down, no claw, no click, almost only weight; running: pads and a little torn turf  
+Failed already, not here again: fs_384403, fs_569255, fs_461524 (claws that click), fs_74923 (only wind), fs_338352 (stairs), fs_754316 (the room)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-cat-runs-through-the-house.wav` | FIRST CHOICE for what a cat is: a real cat runs and turns, soft paws on a floor that gives: single ones at 1.5, 2.20, 2.98, 3.34 s. Indoors: only the paws, the turf comes from 03 | all of it, 4 s | [Cat Zoomies](https://freesound.org/s/855106/), qubodup | `fs_855106` |
+| `02-a-fist-in-a-pillow.wav` | FIRST CHOICE for the weight: one dull soft blow, .15 s, no cloth after it; very quietly, darker | 0 to 0 s, 0 s | [pillow punch](https://freesound.org/s/640869/), CaptainYulef | `fs_640869` |
+| `03-slow-steps-on-grass.wav` | some twenty steps on short grass, .1 s each, dark, no shoe to be heard: for the walk and, closer together, for the run | 0.4 to 7 s, 7 s | [SlowStepsOnGrass10](https://freesound.org/s/489956/), falcospizaetus | `fs_489956` |
+| `04-a-big-dog-runs-past.wav` | a large dog runs past in the open, the beat of four feet on the ground, 3.1 to 4.7 s of the recording: how it goes together; wind under it | 2.8 to 5 s, 2 s | [Dog Running Past](https://freesound.org/s/827320/), qubodup | `fs_827320` |
+| `05-steps-on-dry-grass.wav` | two dozen steps on grass, .25 s, with more grass in them: for the torn turf in the run | 1 to 18 s, 17 s | [Grass_Footsteps.wav](https://freesound.org/s/331167/), Adielees9 | `fs_331167` |
+| `06-another-in-the-pillow.wav` | the second of the pillow | 0 to 0 s, 0 s | [pillow punch 2](https://freesound.org/s/640870/), CaptainYulef | `fs_640870` |
+
+## suncat-air
+
+The Sun Cat (js/suncat-snd.js, Agent 190), it goes by through the air: suncat-air 3, .4 s; a paw: suncat-paw 4, .12 s
+
+Heard as: club-air  
+Wanted: something broad and soft that displaces air, no whistle, no edge; the paw the same, short  
+Failed already, not here again: fs_697432, fs_697436 and fs_730959 (seconds long), fs_500559 (thin, hum)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-sixteen-passes.wav` | FIRST CHOICE for the paw and for the leap: sixteen passes, .15 to .3 s, each another; the darkest at 9.32, 10.82, 12.68 and 20.48 s (.25 s), the shortest at 1.60 and 15.74 s | 0 to 25 s, 25 s | [Kung-Fu Whooshes .wav](https://freesound.org/s/434871/), Nic3_one | `fs_434871` |
+| `02-one-dark-pass.wav` | one pass of .2 s, dark, round, nothing over it: the middle of the leap | all of it, 0 s | [Whoosh - Plastic water pipe 80cmish - OS ST 4](https://freesound.org/s/855838/), Sadiquecat | `fs_855838` |
+| `03-eight-low-passes.wav` | eight low fast passes, .15 to .2 s, .98, 2.18, 2.94, 3.54 s ... (also in twin-pass); 2.18 has a note | 0.8 to 7 s, 6 s | [Several low fast swooshes.aiff](https://freesound.org/s/507470/), Danjocross | `fs_507470` |
+| `04-a-blanket-in-the-air.wav` | a blanket, the four single strokes at its end, 9.9, 10.8, 11.9 and 12.4 s of the recording: soft and broad, like a body with hair | 9.7 to 13 s, 4 s | [Fast Blanket Shaking](https://freesound.org/s/489068/), HeyHeyHHere | `fs_489068` |
+| `05-a-broom-in-the-air.wav` | a broom, ten passes of .15 s, dark, and behind each the bristles; some hold a note at 164 Hz (.24, 8.70) | 0 to 19 s, 19 s | [Plastic Broom Whoosh A-B 20cm Multi-take](https://freesound.org/s/788411/), Sadiquecat | `fs_788411` |
+
+## suncat-lands
+
+The Sun Cat (js/suncat-snd.js, Agent 190), it comes down on turf and slides: suncat-lands 3, .7 s; off its stone, light: suncat-down 2
+
+Heard as: ape-land  
+Wanted: forefeet, then hindfeet, a heavy soft body, then turf that gives way under it; no bones, no boots  
+Failed already, not here again: fs_438302 (a man grunts), fs_608368 (a sofa), fs_880997 (feet of a man, and in ape-lands already)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-body-on-leaves.wav` | FIRST CHOICE for the weight: ten times a body onto ground with leaves under it, .3 to .45 s; the heavy ones .96, 2.04, 10.76 and 12.02 s (lies in sloth-weight too: if she gives it to the sloth, other seconds) | all of it, 13 s | [A body falling to the ground, with leaf crush](https://freesound.org/s/853591/), Wigglesworth | `fs_853591` |
+| `02-a-big-dog-lands-on-grass.wav` | FIRST CHOICE for how it comes down: a large dog jumps onto grass, two feet and then the slide, .2 to .5 s (two takes of it are in ape-lands) | all of it, 1 s | [Dog Jumps Onto Grass](https://freesound.org/s/827436/), qubodup | `fs_827436` |
+| `03-turf-torn-four-times.wav` | for the slide: four broad strokes through earth with grass in it, .6 s (also in sloth-claws) | all of it, 4 s | [Digging dirt (and grass) loop](https://freesound.org/s/787925/), modusmogulus | `fs_787925` |
+| `04-a-cat-lands.wav` | off the stone: a real cat lands on a floor, three soft contacts in .3 s, dark | all of it, 1 s | [cat_land_floor](https://freesound.org/s/803297/), superEGsonic | `fs_803297` |
+| `05-a-cat-jumps.wav` | off the stone: another, one contact of .25 s | 1.9 to 2 s, 0 s | [cat_jumping.wav](https://freesound.org/s/498845/), 16FPanskaRollerova_Adriena | `fs_498845` |
+| `06-bodies-on-dirt.wav` | a film library: bodies fall on dirt, twelve times, .25 to .5 s, 3.10, 5.08, 8.08, 10.30 s; men grunt in some (used before: hog-collide, ape-lands) | all of it, 12 s | [FGHTBf_Body falls on dirt; grunts_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT), USC School of Cinematic Arts / Sunset Editorial | `jv_bodydirt` |
+
+## suncat-claws
+
+The Sun Cat (js/suncat-snd.js, Agent 190), claws out through turf, and on stone as it climbs back: suncat-claws 4
+
+Heard as: club-scrape  
+Wanted: four or five hard points drawn through earth and roots together, short; on stone dry, without a squeal  
+Failed already, not here again: no recording of claws on stone. fs_679411 (the door rattles), fs_498842 (the floor booms), fs_743262 (a third of a second), fs_569255 (nails that tap)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-cat-scratches-a-post.wav` | FIRST CHOICE for the claws: a real cat on its post: one strong pull at 9.54-9.98 s, single lighter ones at 6.56, 7.02 and 7.36 s, and 12.8 to 15.5 s without a stop | 0 to 16 s, 16 s | [Cat Scratching A Post](https://freesound.org/s/490730/), Samantha_Dolman | `fs_490730` |
+| `02-another-cat-scratches.wav` | a second cat, short pulls with silence between: 2.34, 3.96, 6.68, 9.08, 10.50 s; something hollow at 220 Hz under it | 2 to 11 s, 9 s | [Cat scratching.wav](https://freesound.org/s/418163/), 14FPanskaZummer_Jakub | `fs_418163` |
+| `03-single-strokes-into-earth.wav` | for the turf: single strokes into earth, .1 to .3 s, every two seconds, dry crumbs in them: 6.10, 8.48, 15.14, 19.88, 29.30 s | 5.5 to 30 s, 24 s | [Digging1.WAV](https://freesound.org/s/346046/), YemiMoses | `fs_346046` |
+| `04-stone-drawn-over-rock.wav` | for the climb: a stone drawn over rock close by, short pulls: 2.62, 3.86, 4.80, 6.86, 7.34 s. Stone on stone, not horn on stone | 1 to 10 s, 9 s | [Stone scratching over rock (close up), continuously, H6.wav](https://freesound.org/s/354100/), Bini_trns | `fs_354100` |
+| `05-a-dog-claws-up-a-tree.wav` | a dog climbs a tree: real claws that bear a real weight, 0.78 and 1.48 s (also in ape-climb) | 0.6 to 3 s, 2 s | [Dog Climbing Clawing Up a Tree](https://freesound.org/s/827322/), qubodup | `fs_827322` |
+
+## suncat-hit
+
+The Sun Cat (js/suncat-snd.js, Agent 190), a blade in short fur over hard muscle: suncat-hit 5
+
+Heard as: tyrant-flesh  
+Wanted: a short dense blow with a dry brush of hair on its front, no splash, no crack  
+Failed already, not here again: no recording of a blade or a blow in fur; fs_191597 (false fur stroked, only hum), fs_381789 (wet, a hum)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-single-thuds-on-a-carpet.wav` | FIRST CHOICE: single blows on a carpet, .1 s, dull, close, silence between, fourteen of them: pile on something hard: 4.42, 6.58, 8.20, 10.00, 13.78, 19.22 s | 3.4 to 21 s, 18 s | [carpet hit thud impact.wav](https://freesound.org/s/545525/), rsellick | `fs_545525` |
+| `02-six-blows-on-a-heavy-bag.wav` | FIRST CHOICE for the muscle under it: six blows on a heavy bag, .15 to .4 s, hard front, dark body | 0.4 to 3 s, 3 s | [Punching Bag.wav](https://freesound.org/s/540131/), aidansamuel | `fs_540131` |
+| `03-a-carpet-beaten.wav` | a carpet is beaten, one blow every .9 s, drier and brighter, with the hair in it: for the front | 2.5 to 19 s, 16 s | [Beating a Carpet 1 (Full of Anger)](https://freesound.org/s/212455/), unfa | `fs_212455` |
+| `04-blows-on-leather.wav` | single blows on a leather couch, .07 s, short and dull: the skin | 0.8 to 13 s, 12 s | [leather couch sounds impact thud strike.wav](https://freesound.org/s/545545/), rsellick | `fs_545545` |
+| `05-a-dull-knife-in-meat.wav` | a blunt knife goes through meat, pulls of .5 s: very quietly behind the blow, if at all: it must not be wet | 0 to 14 s, 14 s | [CUTTING MEAT WITH DULL KNIFE](https://freesound.org/s/593682/), levypeck | `fs_593682` |

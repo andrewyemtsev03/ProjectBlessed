@@ -639,6 +639,7 @@ Seconds are hers. In the first table from the beginning of each clip, takes coun
 - an unpowered wooden kick wheel spinning down, close by the axle, no workshop machinery
 - the whole warning of wet sand that sucks: a broad flat stone lifted slowly out of saturated fine sand under a few centimetres of water (searched a second time on 2027-01-02: nobody has recorded it; the second cut is built of wet sand, see the Ford crabs)
 - a rusted iron hook that twists a few degrees in a dry iron eye, close, the load restrained
+- a leopard's sawing cough, out and in (searched on 2027-01-02 for the Sun Cat: none is free; a jaguar's, "Jaguar saw" on Wikimedia Commons, is CC BY 4.0 and needs the owner's word and a line in the credits); claws on stone; a blade in fur
 - the Mason's shaft: a heavy wooden haft that gives in its wet lashing under a load, without an accelerating tail (ninth round; grains of a rope stand in)
 - the watchman's hook: an iron spike drawn slowly over wet stone, without a squeal and without a ring (ninth round; short pieces of a crowbar stand in)
 - drops falling far down a shaft, not heard landing (ninth round: hers sounded like little bird calls; the Crane House has none now)
@@ -1399,6 +1400,15 @@ The third and fourth hand-over (`smithy-*`, `crane-*`, `gold-*`, `north-*`, `thi
 - `rows-nets`: a dry net that shifts, and something wooden and small for the floats. Do the beads or the blinds say "wood", or do they tinkle?
 - `rows-boards`: hollow boards over shallow water. Are they another floor than `slow_planks` and `crane-planks`, or may those serve?
 - `rows-keels`: a faint hollow knock. Does any hold a note like a drum?
+
+**The Sun Cat (2 January 2027): 11 folders `suncat-*`, 64 clips, nobody has heard them, nothing is cut.** What we ask of her there:
+
+- `suncat-cough` FIRST: do two grunts of the lion in 01 (4.12 and 4.74 s), brought closer together, say "a cat coughs over there", or "a lion ends its roar"? Is the donkey in 02 a donkey, or only a rough throat? May the saw of 03, far slowed down, lie under it as the rasp?
+- `suncat-cough` 05 and 06: does one of these strokes from afar do by itself?
+- `suncat-breath`: 01 is a house cat. Slowed down by a third, a large animal asleep, or a man?
+- `suncat-leap` 01, a lynx, and `suncat-hiss` 01, a tiger, are real wild cats. Is there any roar in the tiger?
+- `suncat-foot`: paws or pillow? How little of it is enough?
+- `suncat-claws`: for the climb on the stone, is 04 (stone on rock) a claw, or a tool?
 
 **The sixth hand-over (2 January 2027): 22 folders, 106 clips, nobody has heard them, nothing is cut.** `sloth-*` (ten: the Moss Sloth), `watcher-*` (three: the Watcher's House), `wing-rattle-2`, `under-*` (eight: the Black Breath under the ground). What each is for: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). What we ask of her there:
 
