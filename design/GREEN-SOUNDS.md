@@ -37,7 +37,7 @@ Each is a list of `{line,width}`, `{position,radius}` or a function `(x,z)=>` me
 | the worn slabs of the Carved Road, clean | `slab` | in the game |
 | slabs and floor under wet leaves | `litter` | in the game since the second trial |
 | forest floor, trodden earth | `earth` | in the game, but only with `place:'green'` |
-| mud, the wet ground | `mud` | held, second trial; sounds as `earth` till then |
+| mud, the wet ground | `mud` | in the game, all three gaits (third trial) |
 | road dust, broken masonry | `paving`, `rubble` | in the game |
 | beach | `sand` | the owner is thinking about a pack |
 
@@ -152,7 +152,7 @@ They are in the project since e5119d2 (card in `design/world/first-green/creatur
 | `slaps`, `palms`, `steps` | `ape-palms` 01, 02; 03, 07 | twelve hard slaps, of earth and of stone; lighter ones for the knuckle run. Slaps stand under the hoot |
 | `climbs` | `ape-climb` 01, 02 | single strokes set to the figure's hands and feet, a crumb of 05 now and then |
 | `leaves` (the only sign before the drop) | `ape-leaves` 01, then 03 | the jolt in front, the fall of leaves as long as the sign (.9 s), thinner to the end |
-| `swings`, `looses`, the drop | `ape-air` 01; 03; 02 | short passes, darker than any blade |
+| `swings`, `looses`, the drop | `ape-air` 04 for the push-off; **not the boards** (01, 02: reserved for the twin blades) | the drop needs no long rush: branch, departure, landing |
 | `slams` | `ape-stone` 07 over `ape-palms` 01 | two fists a few hundredths apart, light: an ape of 1.6 m, not the King |
 | `stone`, `falls` | `ape-stone` 01, 02; 04; 06 | into earth, on stone, into him: three sets, each on its frame |
 | `lands`, `body`, `wall` | `ape-lands` 01-06; 09, 10 | hands first, then feet; the dead one falls once and lies still |
@@ -175,7 +175,7 @@ He is in the project since 8556df3 (card in `design/world/first-green/creatures.
 | the sledge swung round (`sledge-swing` 2) | `foreman-sledge` 08 | one sweep of .9 s |
 | THE CHAIN drags (`chain-drag`, a loop) | `foreman-chain` 01, 02; single links of 04 | as the sledge: pieces over one another. Whatever line still stands out is taken out before it goes in; louder with the speed, silent when he stands |
 | it jumps tight (`chain-tight` 2); a link breaks (`chain-part` 2) | `foreman-chain-breaks` 01; 02, then 01, 03 | the clash of many links at once; the dull crack, a breath of nothing, both ends down |
-| staff, cloak, shells | `foreman-air-and-leaves` 01; 02, 03; 06 | the cloak in the warning, the pole after it |
+| staff, cloak, shells | the staff: another source than `foreman-air-and-leaves` 01 (the board is reserved for the twin blades); 02, 03; 06 | the cloak in the warning, the pole after it |
 | stone foot into the chips (`foreman-foot` 3), his steps (6) | `foreman-foot` 01 over 02, 05 after; 03, 06 | on its frame, chips after it |
 | eight men walk in step (`watch-steps` 8) | `foreman-steps` 01 | one set-down for all eight, a little spread; fewer men alive, a thinner set |
 | a Hauler stamps, falls, is cut loose | none needed | `hl-stamp`, `hl-down`, `hl-dry`, `hl-cut` are in the game and hers; they can be used as they are |
