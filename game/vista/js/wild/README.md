@@ -7,7 +7,7 @@
     ?town=0                without the town
     ?patch=1               with the small test place set into the ground beside the Carved Road, without the town (it lies where the gate is now)
     ?dev=1                 the read-out and its keys
-    keys                   those of the fights (WASD Shift Space, both clicks, E, Q relic, middle click bag, L tree, P pause), wheel, 1 to 7 jump (1 the lift, 2 outside the Shore Gate), N hour, T stop the hour, X quality, M sound, H hide, shift G times of the card. U: the low look with horizon and sky, ONLY for building (there right button, comma and full stop turn it)
+    keys                   those of the fights (WASD Shift Space, both clicks, E, Q relic, middle click bag, L tree, P pause), wheel, 1 to 8 jump (1 the lift, 2 outside the Shore Gate, 8 the Drowned Steps), N hour, T stop the hour, X quality, M sound, H hide, shift G times of the card. U: the low look with horizon and sky, ONLY for building (there right button, comma and full stop turn it)
 
 ## What goes along with him
 
@@ -93,6 +93,7 @@ Six materials (turf, earth, sand, rock, floor of a wood, shingle: `tools/vista/w
 - **`spread`** is the only rule that sets plants by itself: ferns and low bushes, `every` so many metres inside such an area, a `share` of them, never on a way, never inside `not`. Nothing large goes in there. With `drift` it comes in broad masses with bare floor between them, so many metres from one to the next.
 - **`beds`**: the fern of the deep jungle, each drift laid by hand: `[metres along, beside, half as long, half as wide, turned, {of, s, gap}]` or `['at', x, z, ...]`; `of`: fern, leaf, sago, moss (`groups.js`: bed). Tall in the middle, small at a ragged edge, never on a way or a floor of slabs.
 - **`keep`**: `[x, z, metres]`, ground on which neither `beds` nor `spread` set anything: who lives there needs it.
+- **`thicket`** (`dress/thicket.js`): a line along which the wood is so dense that nobody goes through: it is planted five rows deep and stops him (`soil.js`: `barred`). Every dressed stretch in the wood should be closed to both sides by one, or by cliff and sea: beyond it nothing is laid out. So far: the north path from the Honeywater to the Drowned Steps. `over` leaves a gap for a road whose own stretch is not laid out yet; there a fallen trunk lies on it (the falls' way and the Steam Stair, both in `cove.js`): whoever lays those out takes trunk and gap away and opens the line.
 - **Ground in the deep jungle** is `shade` (litter, wet earth, hardly a blade) and, where a little sun falls, `mossy`; `clearing` and `moss` are turf and look like lawn from above.
 - **Another stretch**: copy the file, give it its own `id`, `way` (a name or an id in `grey.json`) and `long`, and put it into `STRETCHES` in `dress/plan.js`.
 - **The edge of the jungle** is written like the walls, a letter a plant: `...hem(1150,-8.3,'BTFByF')` from metre 1150 on, 8.3 m to the left, one every 1.6 m; the letters are at `HEM` in `carved-road.js`. On the right of the road stands what throws its shade on the slabs (T 8 to 11 m off, L 12 to 15, g 14 to 24), on the eye's side only low things.
@@ -149,6 +150,8 @@ Six materials (turf, earth, sand, rock, floor of a wood, shingle: `tools/vista/w
 - **Hooks in the town's files**, nothing else there knows of the country: `chains` in `build()` of `js/place-town.js`; `town-at.wgsl`, which says where the middle of the paving is, used by `town-water.wgsl` and listed in `gpu/town.js`. The gorge's mist and how little light comes down there are copied into `wild-haze.wgsl` and `wild-thru.wgsl` from `town-haze.wgsl` and `town-thru.wgsl`: if those change, carry it over by hand.
 
 ## Setting in a place built by hand
+
+**The Drowned Steps are in** (`js/steps-patch.js`, its own README: `tools/vista/steps/README.md`), by one line in `gpu/wild/places.js`: 560 m before its rim it is asked for, and it stands long before he can see it; who begins nearer has it before the first picture. What an open country needs beside it: its spot in `SPOTS` (`eye.js`), which turns the view by a quarter over the last 260 m, the stretch `dress/drowned.js` up to its rim, and `in:'drowned steps'` at whoever lives or lies there (`packs.js`): the Hermit and the chest in the niche come only when the place stands, for its slabs and its tide are what he fights with. `footing.js` takes what a fight leaves lying (`sol`).
 
 `gpu/wild/patch.js` does it, `test-place.js` is the example to copy (it is not in the plan). A place counts from its own middle and gives:
 
