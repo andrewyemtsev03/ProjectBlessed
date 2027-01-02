@@ -7,7 +7,7 @@
 //   WHEN THE FACE SPLITS everything of his stops, there is one crack, and then for .55 s nothing at all, until the first half lies in the water.
 //   HARD SINGLE BLOWS SEND NOTHING INTO THE ECHO (w:0): the court and the open country answer one with separate knocks (.40, .50, .86 s), which was a voice to her behind the Ford crabs' claws, and would fall into the silence after the crack.
 import {held} from './unheard.js';import {GreatSound,behind} from './great-snd.js';import {HermitSound as Borrowed} from './hermit-snd.js';
-export const LIST={'hm-drag':6,'hm-wet':4,'hm-first':2,'hm-rests':2,'hm-grate':3,'hm-sets':3,'hm-slam':2,'hm-half':2,'hm-splash':3,'hm-slab':4,'hm-sand':3,'hm-touch':3,'hm-pull':4,'hm-joint':4,'hm-air':4,'hm-meet':2,'hm-split':1,'hm-step':10,'hm-wade':8,'hm-stone':4,'hm-horn':5,'hm-back':6,'hm-legs':1,'hm-fall':1,'hm-lifts':4,'hm-pours':3,'hm-draws':2,'hm-wave':2,'hm-came':2,'hm-goes':2};
+export const LIST={'hm-drag':6,'hm-wet':4,'hm-first':2,'hm-rests':2,'hm-grate':3,'hm-sets':3,'hm-slam':2,'hm-half':2,'hm-splash':3,'hm-slab':4,'hm-sand':3,'hm-touch':3,'hm-pull':4,'hm-joint':4,'hm-air':4,'hm-meet':2,'hm-split':1,'hm-step':10,'hm-wade':6,'hm-stone':4,'hm-horn':5,'hm-back':6,'hm-legs':1,'hm-fall':1,'hm-lifts':4,'hm-pours':3,'hm-draws':2,'hm-wave':2,'hm-came':2,'hm-goes':2};
 const H=(n,o)=>['hm-'+n,o],far={far:32},wet=(Q,g,wait=.03)=>Q.deep()?[H('splash',{g,wait,far:28})]:[];
 export const SAYS={
  /* he trembles, he reaches out, and after 2.2 s he lifts the stone */wakes:[H('rests',{g:1.3,r:.85,...far}),H('joint',{g:.9,wait:.25,far:24}),H('first',{g:.9,wait:1.9,...far}),H('pours',{g:1,wait:2.25,...far})],

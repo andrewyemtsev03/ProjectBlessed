@@ -656,20 +656,8 @@
   "fs_491705": [
    "town-well-bucket 02"
   ],
-  "fs_507229": [
-   "town-gutter 01"
-  ],
-  "fs_542690": [
-   "town-chaff 03"
-  ],
   "fs_572697": [
    "town-shutters 03"
-  ],
-  "fs_596521": [
-   "town-wings 03"
-  ],
-  "fs_610413": [
-   "town-iron-squeak 04"
   ],
   "fs_629904": [
    "town-door-creak 01"
@@ -695,9 +683,6 @@
   "fs_818829": [
    "town-gulls 01"
   ],
-  "fs_820118": [
-   "town-iron-squeak 03"
-  ],
   "jv_bigcreaks": [
    "town-scale-creak 01"
   ],
@@ -719,9 +704,6 @@
   "jv_fastwater": [
    "town-gutter 02"
   ],
-  "jv_gulls1": [
-   "town-gulls 05"
-  ],
   "jv_heavycloth": [
    "town-wet-cloth 02"
   ],
@@ -739,9 +721,6 @@
   ],
   "jv_wingsflap": [
    "town-wings 02"
-  ],
-  "jv_woodclatter": [
-   "town-shutters 05"
   ],
   "jv_wringcloth": [
    "town-creel-drip 04"
@@ -862,9 +841,6 @@
   "fs_403648": [
    "shell-joints 02"
   ],
-  "fs_431627": [
-   "crab-feet-in-water 04"
-  ],
   "fs_488660": [
    "hermit-falls 01"
   ],
@@ -877,6 +853,9 @@
   "fs_567701": [
    "hermit-claw-strikes 02",
    "hermit-falls 02"
+  ],
+  "fs_581338": [
+   "hermit-drag-again 06"
   ],
   "fs_583348": [
    "hermit-stone-into-water 02"
@@ -895,9 +874,6 @@
   ],
   "fs_755522": [
    "hermit-splits 03"
-  ],
-  "fs_770033": [
-   "hermit-foot 04"
   ],
   "fs_841318": [
    "crab-shell-hit 01"
@@ -918,7 +894,8 @@
    "hermit-stone-into-water 03"
   ],
   "jv_bigdrag": [
-   "hermit-drag 02"
+   "hermit-drag 02",
+   "hermit-drag-again 05"
   ],
   "jv_fourwaves": [
    "hermit-wave 03"
