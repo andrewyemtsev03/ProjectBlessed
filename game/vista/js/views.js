@@ -36,6 +36,7 @@ export const VIEWS={
  /* a sledge with a team of fourteen metres, and lanes of sixteen: one has to see the ropes to know where it goes */
  foreman:{rest:{pitch:27,dist:19,fov:50,max:32},fight:{pitch:45,dist:20.8,fov:42,max:36}},
  /* one man, but his chips fly nine metres, and the blocks round him count */
+ nighthunter:{rest:{pitch:30,dist:15,fov:50,max:28},fight:{pitch:48,dist:16,fov:42,max:30}},
  mason:{rest:{pitch:28,dist:16,fov:50,max:28},fight:{pitch:44,dist:17,fov:42,max:32}},
  /* legs nine metres across, a roll of six and a wave of fourteen: far enough back to see the slabs round him */
  /* asleep he is the picture: the eye looks past the hero, so that the whole head lies in it */hermit:{sleeps:{pitch:38,dist:18,fov:50,max:32,oz:-5},rest:{pitch:30,dist:18,fov:50,max:32},fight:{pitch:45,dist:20,fov:42,max:36}},

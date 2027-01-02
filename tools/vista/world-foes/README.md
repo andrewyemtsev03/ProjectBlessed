@@ -101,7 +101,17 @@ His blocks are quarried, not modelled as rock: `mason/stone.py` splits them alon
 
 Made without any generation. W = the bare giant's folder (see the Foreman), G = the guardian's raw sculpt after `1_shape.mjs guardian.glb G h9`: `mason/make.py W R`, `mason/make.py maul L`, `mason/stone.py G H head`, `mason/stone.py G K block`, then `FOE_DIR=world/foes 9_pack.mjs` with R 9000, L 900, H 500, K 6000. Look at him: `mason/look.mjs part,part` (work wake walk three sweep chips face breaks low die rules).
 
+## The Night Hunter
+
+`?enemy=nighthunter`, number 14. `js/hunter-rules.js` (his fight, THE OWNER'S NUMBERS on top, ours marked "proposal"), `fight-hunter.js` (clips, the ferns as targets, leaf and dust), `hunter.js` (he, two spears, five ferns, the chaff), `hunter-clips.js` (moves, and where the spear is in each), `hunter-snd.js` (all borrowed, wanted beside each line), `roam-hunter.js`, `place-sundial-glade.js` (his trial glade; on top of it what he needs in the open world).
+
+In a place: `kind:'nighthunter'` at a `lone` spot, which is the fern he sleeps in; rotationY down the length of the glade. Level ground 24 x 18 m. His five ferns are laid by `fight-hunter.js` (LAID) or by the place: `place.hunterFerns=[{x,z,yaw}]`, the first one on the spot. Nobody else may use `hunterfern` within 20 m: one could not tell which are his.
+
+Made without any generation: `hunter/make.py D W` (the Rope man's body without hooks and coils, D as for the Shell diver; the coat of fronds and the green mask), `hunter/fern.py W C` (a fern with a bone to each frond; 56 scraps of leaf), `hunter/spear.py W`, then `9_pack.mjs` with 7000, 3000, 200 and 400 far triangles. Frond and leaf picture: `hunter/frond.py`. Look: `hunter/look.mjs hidden,throw,fetch` · `three,change,cut` · `low,bare,die` · `rules`.
+
 ## The Hermit
+
+**His wave and the moving picture.** The picture is put together from several small ones, so whatever moves has to say where it was: `gpu/wgsl/hermit-wave-goes.wgsl` writes that for the wave, and its foam is never finer than a drawn pixel. Ground higher than the wave reaches (raised slabs) stays dry: the lane says how high (`high`, fight-hermit.js). `PLACE=steps node hermit/look.mjs foam,phases,refuge` looks at him on the real landing.
 
 The great fight of the Drowned Steps (`?enemy=hermit`): `js/hermit-rules.js` (his fight, THE OWNER'S NUMBERS on top, ours marked "proposal"), `fight-hermit.js` (marks, targets, water, grit, tide), `hermit.js` (crab and stone: no clips, every foot is set down by code), `hermit-snd.js` (all borrowed; what is wanted stands there), `roam-hermit.js`, `place-sundial-hermit.js` (trial landing), `gpu/landing-water.js` with `gpu/wgsl/hermit-water.wgsl` (the sea on the trial landing; it reads the shore's textures and waves and changes none of its files).
 
