@@ -24,16 +24,18 @@ def divide(P,N,C,m,T):# where moss ends: triangles cut along the line, so it run
         for e in(b,c):f=((.5-m[a])/(m[e]-m[a])).clip(.04,.96)[:,None];A.append(P[a]*(1-f)+P[e]*f);B.append(N[a]*(1-f)+N[e]*f);D.append(C[a]*(1-f)+C[e]*f);new.append(k+np.arange(len(t)));k+=len(t)
         u,v=new;o+=[(np.stack([a,u,v],1),one==1),(np.concatenate([np.stack([u,b,c],1),np.stack([u,c,v],1)]),one==2)]
     return np.concatenate(A),unit(np.concatenate(B)),np.concatenate(D),np.concatenate([q for q,_ in o]),np.concatenate([np.full(len(q),k_) for q,k_ in o])
-def stone(name,F,D,want,colour,node='rock',err=.03,tile=3.,skin_='fallrock'):# the volume's skin with its light, thinned, its picture laid on from the side a triangle looks to. colour(P,N,light): three each
+def stone(name,F,D,want,colour,node='rock',err=.03,tile=3.,skin_='fallrock',soft=('fallmoss',1.5,(1.25,1.25,1.1)),trim=None,lay=None):# the volume's skin with its light, thinned, its picture laid on from the side a triangle looks to. colour(P,N,light): three each. soft: the other skin, its metres, its light. trim(P,T): what of it is kept. lay(P,T): [(triangles, a picture place for every corner of P)] instead of from the side
     lab,n_=nd.label(D<0);big_=np.bincount(lab.ravel());keep=big_*F.h**3>.012;D=np.where((lab>0)&~keep[lab],.03,D)# no crumb hangs in the air
-    D=D.astype('f4');E_=np.pad(D,1,constant_values=.5);lo=F.lo-F.h;P,T=skin(E_,lo,F.h);G=nd.gaussian_filter(E_.clip(-.4,.4),1.0);g=np.stack([at(d,P,lo,F.h) for d in np.gradient(G)],-1);N=unit(g);S=(E_<0).astype('f4');li=1.
+    D=D.astype('f4');E_=np.pad(D,1,constant_values=.5);lo=F.lo-F.h;P,T=skin(E_,lo,F.h);G=nd.gaussian_filter(E_.clip(-.4,.4),1.0);g=np.stack([at(d,P,lo,F.h) for d in np.gradient(G)],-1);N=unit(g);P,N,T=trim(P,N,T) if trim else (P,N,T);S=(E_<0).astype('f4');li=1.
     for sg in(.14,.45,1.1):q=S[::2,::2,::2] if sg>.3 else S;hq=F.h*(2 if sg>.3 else 1);b=nd.gaussian_filter(q,sg/hq,mode='nearest');li=li*(1-.62*cl((at(b,P+N*sg*.8,lo,hq)-.20)/.6))
     C,m=colour(P,N,li);f=f'{OUT}/_{name}';np.concatenate([P.ravel(),N.ravel(),C.ravel(),m.ravel()]).astype('f4').tofile(f+'.f32');T.astype('u4').tofile(f+'.u32');print(name,subprocess.run(['node',os.path.join(me2,'fernsteps.mjs'),f,str(want),str(err)],capture_output=True,text=True,check=True).stdout.strip());A=np.fromfile(f+'.f32','f4');n=len(A)//10;P,N,C,m=A[:n*3].reshape(-1,3),A[n*3:n*6].reshape(-1,3),A[n*6:n*9].reshape(-1,3),A[n*9:];T=np.fromfile(f+'.u32','u4').reshape(-1,3);os.remove(f+'.f32');os.remove(f+'.u32')
     o=rnd(sum(map(ord,name))*7).random(2);P,N,C,T,g=divide(P,N,C,m,T.astype(int));c=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]);ax=(abs(c)*[1,1.15,1]).argmax(1);L=[]
+    if lay:
+        for t,U in lay(P,T[~g]):u,inv=np.unique(t,return_inverse=True);L.append(part(node,skin_,P[u],N[u],U[u],inv.reshape(-1,3),C[u]));L[-1]['I']=inv.reshape(-1,3).astype('u4')
     for a,(i,j) in enumerate(((2,1),(0,2),(0,1))):
-        for k_,sk,tl in((False,skin_,tile),(True,'fallmoss',1.5)):
-            t=(ax==a)&(g==k_)
-            if t.any():u,inv=np.unique(T[t],return_inverse=True);L.append(part(node,sk,P[u],N[u],P[u][:,[i,j]]/tl*[1,-1 if a!=1 else 1]+a*.31+o,inv.reshape(-1,3),C[u]*(np.array([1.25,1.25,1.1]) if k_ else 1)));L[-1]['I']=inv.reshape(-1,3).astype('u4')# the skin knows its outside: thin slivers must not be turned by their light
+        for k_,sk,tl in((False,skin_,tile),(True,soft[0],soft[1])):
+            t=(ax==a)&(g==k_)&(k_ or not lay)
+            if t.any():u,inv=np.unique(T[t],return_inverse=True);L.append(part(node,sk,P[u],N[u],P[u][:,[i,j]]/tl*[1,-1 if a!=1 else 1]+a*.31+o,inv.reshape(-1,3),C[u]*(np.array(soft[2]) if k_ else 1)));L[-1]['I']=inv.reshape(-1,3).astype('u4')# the skin knows its outside: thin slivers must not be turned by their light
     return L
 # --- what grows on it
 def mossed(F,D,seed,share,thick=.09,where=1.,lo=.42):# moss lies on what looks up, a hand thick and lumpy, and laps over the edges. Gives the volume and how mossy it is there
