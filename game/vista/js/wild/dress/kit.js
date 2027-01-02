@@ -47,7 +47,7 @@ export const KIT={
  stem:{file:'shore/trunk',tint:[.80,.74,.66],moss:.35,grey:.2,cut:1.84,solid:.45},
  giant:{file:'shore/giant',tint:[.70,.66,.58],moss:.8,grey:.35,solid:[1.15,6.4]},
  /* THE HOLLOW ROCK of the Fern Steps: face +z, its water over the lip at x .3, z 3.3; one goes in behind it, and no farther back than half a metre before the middle */grotto:{file:'shore/grotto',tint:[.74,.74,.70],moss:.75,grey:.5,under:true,solid:[[0,-3.25,5.4,3.15],[-5.6,.5,1.45,3],[5.5,.4,1.5,3.2],[-4.2,3.9,1.1,1.4]]},
- rock:{file:'shore/rock',tint:[.84,.81,.73],moss:.5,grey:.62,solid:1.0},
+ rock:{file:'shore/rock',tint:[.84,.81,.73],moss:.5,grey:.62,solid:1.0},/* stand-in: the flat warm stone of the Sun Cat, until its own is made */sun_stone:{file:'shore/rock',tint:[1.02,.92,.74],moss:0,grey:.25,solid:.84},
  rockfall:{file:'shore/rockfall',tint:[.78,.75,.68],moss:.55,grey:.62,solid:2.5},
  slab:{file:'shore/slab',tint:[.66,.64,.58],moss:.55,grey:.62,solid:[1.4,.8]},
  spur:{file:'shore/spur',tint:[.56,.55,.51],moss:.55,grey:.62,solid:1.05},
@@ -125,6 +125,8 @@ for(const n of ['reeds_tall','reeds_tall_b','reeds_tall_c','reeds_mid','reeds_mi
 Object.assign(KIT,{wrack_line:set('wrack_line'),wrack_line_b:set('wrack_line_b'),hoard_baskets:set('hoard_baskets',{solid:.9}),hoard_basket_torn:set('hoard_basket_torn',{solid:.5})});
 /* THE WATCHER'S HOUSE (assets/world/green, its kit.json, group 17: how each is laid). drowned_face: 0 is the water. watch_masks, watch_mask_wide: 0 is the boards; watch_mask_shut: 0 is its middle. watch_seat: 0 is the middle of the deck's front edge, on its boards, +z out over the water; only its tail stands in his way, 1.75 m back from that edge */
 Object.assign(KIT,{drowned_face:set('drowned_face'),watch_masks:set('watch_masks'),watch_mask_wide:set('watch_mask_wide'),watch_mask_shut:set('watch_mask_shut'),watch_seat:set('watch_seat',{solid:[[0,-.875,.85,.875]]})});
+/* THE LONE FIG (dress/lone-fig.js; assets/world/green, its kit.json, group 5). What stops him at its foot and how he climbs it is no matter of a radius: soil.js, lofts, and dress/great-fig.js. The inn stands on its deck. cairn_lamp: the one of the town's Lantern Road; 0 is the ground */
+Object.assign(KIT,{great_fig:set('great_fig',{under:true,crown:[24,60,36]}),fig_inn:set('fig_inn',{under:true,solid:[4.6,2.7]}),cairn_lamp:{file:'town/cairn-lamp',tint:[.92,.90,.84],grey:.3,solid:.42}});
 /* THE SAME PLANTS GONE DRY: the meadow's grasses golden, for the Long Gold and the edge of the marsh, and the reeds the colour of straw */
 for(const [n,tint] of [['meadow_grass',[2.35,1.72,.66]],['meadow_grass_b',[2.1,1.62,.70]],['meadow_grass_c',[2.2,1.66,.74]],['meadow_grass_d',[2.25,1.60,.62]],['reed',[1.55,1.22,.72]],['reed_b',[1.62,1.30,.80]]])KIT[n.replace('meadow_','dry_').replace('reed','dry_reed')]={...KIT[n],tint,grey:.12,maybe:undefined};
 /* from how far off each shorter list is taken, in lengths of the thing itself; beyond the last it is not drawn */

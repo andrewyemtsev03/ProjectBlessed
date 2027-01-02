@@ -1,18 +1,25 @@
 # The Slow Water (piece 17): where it stands, 2 January 2027
 
-Files: `game/vista/js/wild/dress/slow-water.js` (the stretch), `js/slow-house.js` and `gpu/slow-paint.js` (the house), a line in `gpu/wild/places.js`, two views (`harvest`, `watcher`) in `js/wild/eye.js`, and `deeps` in `js/wild/soil.js` (holes in the bed of a wide shallow water: the opposite of `shoals`).
+All three parts stand, metres 440 to 2110 of the Marshway.
 
-## Built
-- **Part 1, metres 440 to 612:** finished and handed over.
-- **Part 2, the reed harvest**, round `[611, 1980]`: rows of bundles, the wall of standing reed, stubble, the Mantis's ground (`reed_mantis`, 12 m; its empty place in the first row is about `[601.6, 1985]`). Looks right.
-- **Part 2, the Watcher's house**, round `[640, 2216]`: lake, three floors, gangway, seat with plumb line, masks whose eyes open one after the other, ring of masks on poles. Looks right. Nobody has walked up the gangway yet.
+| Metres | What | File (game/vista) |
+|---|---|---|
+| 440 - 612 | lanes, sunk milestones, Glass wings' ground `[567, 1773]` | `js/wild/dress/slow-water.js` |
+| 612 - 1090 | the reed harvest `[611, 1980]` (Mantis), the lake and the Watcher's house `[640, 2216]` | the same, `js/slow-house.js` |
+| 1198 - 1234 | the blind boats `[493, 2320.5]` | `js/wild/dress/slow-west.js` (`BOATS`), `js/slow-works.js` |
+| 1262 - 1386 | the reed road | `slow-west.js` (`MASSES`) |
+| 1386 - 1450 | the weir and the great lid `[289, 2306]`, chest `weir_lid` | `slow-west.js` (`WEIR`), `js/slow-works.js` |
+| 1573 - 1597 | the west arm's ford | `slow-west.js` |
+| 1610 - 2110 | the climb into the jungle, milestones rising | `slow-west.js` |
 
-## Half done
-1. **The lake is two kinds of water with a hard line between them.** `stream.js` `flow` gives the distance to the bank, and `gpu/wgsl/wild-sea.wgsl` line 76 (`abs(rl.z)>30.`) drops the marsh water where that is over 30 m. The clear kind in the middle is the better one. Idea: a `clear:true` on that bank, so that `flow` leaves the stream out; then make the `deeps` about 1 m instead of 1.5 to 2, or they turn emerald.
-2. **The drowned giant lies too deep: its face cannot be seen,** and the whole house is about that face. `HOUSE.giant` (`tilt`, `y`, `z`). Measure how far the face stands out of the model first (`guardian.glb` times 2.2), then raise it until the face is about 1.5 m over the water, the plinth under it. `HOUSE.brow` (the plumb bob) follows it.
-3. The reeds in the lake, the slope (metres 780 to 910) and the lake's shore have hardly been looked at; white froth on the tufts in the lake.
+The face, masks and seat of the Watcher's house are Agent 188's (assets/world/green, kit.json group 17). Paints: `gpu/slow-paint.js`. Views: `harvest`, `watcher`, `brow` (on its deck), `boats`, `lid` in `js/wild/eye.js`. The reeds are Agent 188's (`assets/world/green/reeds.js`).
 
-## Next
-- The three points above, one look, a keyboard walk up the gangway, `node tools/check/check.mjs`, stills.
-- Swap the stand-in reeds for Agent 188's `reeds_*` (`assets/world/green/reeds.js`, `bed` and `bank`) once they are in `kit.js`. They do not stop him: the lanes hold because the water under the reeds is deeper than he wades; the wall at the harvest holds by its `thicket` line.
-- **Part 3, metres 1090 to 2110:** not begun. Plan: a bridge of boats over the main river (metres 1205 to 1235), fish weirs in the basin near `[305, 2207]`, the west arm at about metre 1600, then the climb into the jungle.
+## Done since
+- No stand-in reeds are left: low reed by the lanes is `reeds_low` made small.
+- The Glass wings live at `[567, 1773]` (five, `perches` in `slow-water.js`).
+- White rings round what only stands in a slow river are gone (`gpu/wgsl/wild-sea.wgsl`, `rim`).
+
+## Open
+- Metres 640 to 910 and 1600 to 1660 are finished but plain: road, grass, a few stones.
+- The Green Mantis: her ground is right as it is, dry (Agent 190). The empty place in the front row, `[601.6, 1985]`, is hers, facing out of the reeds; she is not placed yet.
+- After metre 2110 the track goes on into land nobody has laid out; the thickets end there.
