@@ -27,3 +27,7 @@ Files: `js/deep/swallow.js` (the stretch), `swallow-line.js` (its line, shared w
 3. At the joint both edges have to meet: the Swallow's sides end at metre 135.7 as carved. Carve the throat with the same seeds and a shared `s` (start at 135.7), then flutes and folds go on without a seam.
 4. `glass_drop` (the stopped drop) is its landmark and is not made.
 5. `glass({assets})`, `wears`, `sea(B,s)`, `step()` in `glass.js` are all the surface asks for.
+
+## The torch's shade
+- `swallow.js` hands the coarse copies of `glass_bed` to the torch as `InstancedMesh` of one copy each, with an unseen material (made unseen again in `enters`, the engine gives lists a new one). Instanced, not plain: `gpu/shadows.js` asks a plain mover only in the faces within 1.9 m of its middle; these pieces are some twenty metres long.
+- Known, not ours: on the upper stair the torch's light ends in a hard straight edge. It is the Shore's baked stone (`Shadows.boxes`), which still lies over the stair in the torch's map. With `boxes=()=>0` the edge is gone, with our shade hidden it stays. The engine should leave out the Shore's stone while he is under.
