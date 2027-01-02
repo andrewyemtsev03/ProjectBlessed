@@ -202,7 +202,7 @@ Wanted (list of Agent 189, 2027-01-02). Recordings are laid out for the listener
 | where | sound | at | folder |
 |---|---|---|---|
 | the lift | its chains: a deep iron jerk, then a rattle that dies in 3 to 4 s | first at 15.6 s on the page clock (`uTime`), then every 41 s | `town-lift-chain` |
-| square | a trickle in the gutters | 11 and 19 m | `town-gutter` |
+| square | a trickle in the gutters | 11.0 and 19.2 m, rings round the middle of the lift | `town-gutter` |
 | | thin falls | bearings 34, 50, 96.8, 168.9, 312.6 | `town-thin-falls` |
 | south | a potter's wheel running out (nobody at it) | 38 m | `town-potter-wheel` |
 | | vats simmering | 49 and 75 m | `town-vats` |
@@ -220,5 +220,21 @@ Wanted (list of Agent 189, 2027-01-02). Recordings are laid out for the listener
 | west | pitch bubbling | 51.8 m | `town-pitch` |
 | | a creel dripping, and rope | 61.4 m | `town-creel-drip` (rope: `town-rope-creak`) |
 | all arms | a small iron squeak of lanterns and signs | in gusts | `town-iron-squeak` |
+
+**Two workplaces on the square** (added 2027-01-02, after the recordings above were laid out: nothing has been searched for these). What moves: `gpu/town-works.js`; both halls have a `step(t)` that says when. The third column names a folder of the table above that may already hold something.
+
+| where | sound | when, and where to begin looking |
+|---|---|---|
+| the Smithy | bellows: a great leather bag that fills and empties, air and a soft creak, no wheeze on a note | every 5.6 s, on the breath of the bag (`breath(t)`, `gpu/town-stir.js`) |
+| | the coals roar up with each breath and sink back | the same beat, a little behind it |
+| | the hammer beam creaks: big dry timber on iron | as the beam tips, twice in a breath; `town-scale-creak`, `town-door-creak` |
+| | quench hiss: iron goes into the trough; here the water only simmers on, nobody is at work | rare, quiet |
+| | great links that hang over the trough knock together: heavy, dull, never a bell | in gusts; `town-lift-chain` |
+| the Crane House | the tread wheel and its axle groan under the load: wood, low, slow | as the wheel turns back, some 14 s apart and never even; `town-scale-creak` |
+| | the rope strains | between the groans; `town-rope-creak`, `works-rope` |
+| | drips off the green wheel of the river | now and then, down the shaft, not heard landing; `town-creel-drip` |
+| | the falls far below, up through the shaft | always, only over the gaps; `town-thin-falls`, `meadow-far` |
+| | his steps: hollow, on planks with a drop under them | a GROUND of its own, `planks over a drop` (the floor: `gpu/town-bridge.js`, FLOORS) |
+| the gutters | quiet running water in a stone channel | two rings, 11.0 and 19.2 m from the middle of the lift; `town-gutter` |
 
 The Ford crabs are `crab-*` and the Hermit `hermit-*`; `shell-joints` and `shell-froth` serve both, and so do `crab-shell-hit`, `crab-claws-air` and `crab-feet-in-water`.

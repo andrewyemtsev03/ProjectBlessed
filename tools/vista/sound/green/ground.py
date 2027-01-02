@@ -85,7 +85,8 @@ SHOTS = dict(wave=waves, fern_gust=gusts, call=calls, rope=rope, chisel=chisel, 
  meadow_gust=meadow_gust, meadow_touch=meadow_touch, meadow_brush=meadow_brush, meadow_big=meadow_big, meadow_tick=meadow_tick)
 # WHAT THE LISTENER SENT BACK (2027-01-02), done to the finished file, so that all others of its group stay as she heard them. None: it is gone
 def short(a, b, o, g): return lambda x: at(fade(x[int(a*SR):int(b*SR)], .03, o), k50(x)+g)
-AFTER = {('call', 0): None, ('call', 1): None,                                                   # a hollow that rises and is held: a ghost, not an animal
+AFTER = {('meadow_touch', 0): None, ('meadow_touch', 1): None,                                   # fifth round: a squeak and a pop, a chirp and a click
+ ('call', 0): None, ('call', 1): None,                                                   # a hollow that rises and is held: a ghost, not an animal
  ('rope', 5): lambda x: x*lin(-3), ('rope', 6): lambda x: x*lin(-3),                              # many quick ones together, like a ratchet
  ('lap', 2): short(0, .27, .11, -4), ('lap', 3): short(0, .21, .10, -4), ('lap', 4): short(.06, .27, .11, -4)}   # less of the hollow gulp
 def fall():

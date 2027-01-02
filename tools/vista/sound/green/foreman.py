@@ -1,5 +1,5 @@
 """THE FOREMAN: python foreman.py <folder of the downloads>   ->  game/vista/snd/fight/shore/fm-<what>N.wav (js/foreman-own-snd.js: LIST)
-   The listener's fourth round (2027-01-02, design/SOUND-REVIEW.md). Nobody has a voice. The knock is a dead blow of wood: no ring, no second knock, no chips. The chain works and scrapes, and where one link sounds bright it is let down or cut off. What starts and what stops the sledge is never heard in what goes on.
+   The listener's fourth round (2027-01-02, design/SOUND-REVIEW.md). Nobody has a voice. The knock is a dead blow of wood: no ring, no second knock, no chips. The chain is links of iron and no longer stones (fifth round). What starts and what stops the sledge is never heard in what goes on.
    Not from her list: the staff in the air (foreman-pole-again 01, a real wooden staff; she asked for one), and his fall, which is a Hauler's body slowed, on the gravel she picked."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from watch import *
 KN, FT, ME, SL, SS, CH, CB, RP, AL, ST, PO = 'foreman-knock', 'foreman-foot', 'foreman-men-breathe', 'foreman-sledge', 'foreman-sledge-strikes', 'foreman-chain', 'foreman-chain-breaks', 'foreman-ropes', 'foreman-air-and-leaves', 'foreman-steps', 'foreman-pole-again'
@@ -32,7 +32,6 @@ def stop(): return [fade(shape(part_(SL, i, a, b, 44, 3800, .88, 0, 6), [(0, 0),
 def swing(): return [fade(shape(add((part_(SL, 8, a, b, 55, 3000, .9, 0, 4), 0, 0), (part_(SL, 4, c, c+.80, 45, 2600, .84, 0, 6), 0, -3)), [(0, -4), (.35, 0), (.7, -1), (.95, -9)]), .08, .25) for a, b, c in ((11.76, 12.59, 1.55), (15.30, 16.18, .75))]
 def pole(t, r, L=.42): return fade(part_(PO, 1, t-.10*r, t+(L-.10)*r, 62, 2300, r, 12), .055, .20)
 def staff(): return [pole(t, r) for t, r in ((.530, .62), (3.455, .66), (7.375, .58))]      # one real staff each time, slowed; loudest .1 s in
-def staff08(): return [fade(part_(SL, 8, a, a+.38, 90, 900, .95, 10, 3), .09, .2) for a in (5.48, 6.96, 16.84)]      # her other trial, only for her ears: clip foreman1-staff-.., not in the game
 BIG, ROCK = (3.918, 7.302, 8.572, 11.068), (4.505, 12.28, 16.052, 25.0)
 def log(k, L=.30, r=.80): return blow(SS, 3, BIG[k], L, 36, 6000, r, .18, 6)
 def rock(k, L=.065): return blow(SS, 1, ROCK[k], L, 70, 5200, .84, .045, 6)
@@ -41,14 +40,19 @@ def crash():     # stone for an instant, then the wood with all its weight, then
 def side():      # swung into it: more breaks, more comes down
     return [add((rock(k, .07), 0, -4), (log(a, .30, .74), .003, 0), (log(b, .26, .84), .026, -4), (fade(part_(SS, 4, c, e, 110, 6500, .84, 0, 6), .002, .18), .03, -5), (fade(part_(SS, 5, f, f+.80, 75, 5000, .8, 0, 6), .02, .35), .16, -10), (fade(part_(SS, 8, d, d+1.5, 55, 5200, .88), .05, .7), .22, -8)) for k, a, b, c, e, f, d in ((1, 1, 0, 8.44, 8.80, 26.05, 20.08), (0, 3, 1, 14.53, 14.77, 23.06, 28.44), (2, 2, 3, 8.44, 8.80, 17.48, 20.08))]
 # ---- the chain
-def links(i, a, b, r=.9): return fade(soft(part_(CH, i, a, b, 110, 1700, r, 6, 4), 6), .09, .14)
-def chain(): return [links(*q) for q in ((2, 23.25, 24.22), (2, 9.36, 10.05), (2, 17.75, 18.50), (2, 23.60, 24.24, .82), (1, 5.10, 5.62), (1, 13.68, 14.30))]
-def loose_(): return [fade(soft(part_(CH, 4, a, b, 160, 2400, .9, 6, 4), 6), .03, .15) for a, b in ((14.3, 14.8), (15.9, 16.4), (22.1, 22.6))]
+# fifth round: what was here was rolling stone, wind and gravel. Now links that are heard as links: a loaded chain drawn and let go (foreman-chain-again 02), its tension and how it stops (01), the check of a thick one (03). What would ring in them is let down
+CA = 'foreman-chain-again'
+def iron(i, a, b, lo=230, hi=6500, r=1, much=6, line=5): """chain: its contact stays on top, or nobody knows what it is"""; p = min(a, .3); x = quiet(seg(CA, i, a-p, b), much); return speed(band(flat(x, line, 700), lo, hi), r)[int(p*SR/r):]
+def chain(): return [fade(iron(2, a, b, 230, 6500, r), .05, .14) for a, b, r in ((9.14, 9.76, 1), (9.72, 10.36, .96), (10.34, 10.95, 1), (9.42, 10.10, .90), (2.96, 3.54, 1), (2.60, 3.10, .94))]
+def loose_(): return [fade(iron(2, a, b, 420, 7500, r), .02, .16) for a, b, r in ((10.50, 10.95, 1.06), (3.02, 3.54, 1), (9.14, 9.56, 1.1))]
 def clash(k, r=1): a, b = ((9.845, 9.975), (18.612, 18.76))[k]; return shape(fade(part_(CB, 4, a, b, 60, 2600, r, 0, 4), .002, .09), [(0, 0), (.06, -1), (.14, -9)])
-def taut():      # the slack runs out, one dull clash, no more
-    return [add((fade(shape(part_(CB, 1, a, a+.19, 120, 2000, 1, 0, 4), [(0, -9), (.13, -2), (.19, -6)]), .02, .04), 0, -6), (clash(c, r), .165, 0), (blow(CB, 2, 1.045, .12, 45, 900, .9, .08, 4), .167, -4)) for a, c, r in ((.362, 0, 1), (7.553, 1, .94), (14.07, 0, .92))]
-def parts():     # cast metal gives with one dull crack. Nothing. Then the one end comes down, then the other
-    return [add((shape(blow(CB, 2, t, .17, 42, 5200, .95, .10, 3), [(0, 0), (.06, -2), (.17, -18)]), 0, 0), (blow(CB, 2, 3.17, .03, 500, 5200, 1, .02, 4), 0, -12), (fade(part_(CB, 4, *a, 80, 2600, .92, 0, 4), .004, .15), .27, -7), (fade(part_(CB, 4, *b, 70, 2200, .86, 0, 4), .004, .18), .55, -10), (fade(part_(CB, 3, .05, .56, 90, 2400, .92, 0, 5), .02, .3), .70, -13)) for t, a, b in ((1.045, (7.205, 7.50), (18.612, 18.85)), (5.258, (18.612, 18.85), (7.27, 7.52)))]
+STOP = ((1, .930), (1, 5.980), (1, 11.075)); CHECK = ((3, 5.190, .92), (3, 17.680, .92), (3, 5.190, .84))
+def check(k, L=.15, lo=420, hi=7000): i, t, r = CHECK[k]; return shape(fade(iron(i, t-.022, t+L*r, lo, hi, r, 8, 4), .012, .07), [(0, -4), (.022, 0), (.06, -5), (L, -16)])
+def halt(k, pre=.165, L=.14, lo=200): i, t = STOP[k]; a = max({0: .75, 1: 5.76, 2: 10.96}[k], t-pre); x = iron(i, a, t+L, lo, 6500); return np.pad(fade(shape(x, [(0, -6), (t-a-.03, -4), (t-a, 0), (t-a+.05, -4), (t-a+L, -15)]), .02, .05), (int((pre-(t-a))*SR), 0))
+def taut():      # the slack runs out over the links, then one short check of iron with the old dull clash under it
+    return [add((halt(k), 0, 0), (check(k), .143, -1), (clash(c, r), .165, -4), (blow(CB, 2, 1.045, .12, 45, 900, .9, .08, 4), .167, -5)) for k, c, r in ((0, 0, 1), (1, 1, .94), (2, 0, .92))]
+def parts():     # a link gives: the low blow of before, and over it iron that jumps free. Nothing. Then the links run off, the one end, and then the other
+    return [add((shape(blow(CB, 2, t, .17, 42, 5200, .95, .10, 3), [(0, 0), (.06, -2), (.17, -18)]), 0, 0), (shape(fade(iron(1, *q, 600, 9000, .92, 4, 5), .0008, .08), [(0, 0), (.05, -1), (.16, -9)]), 0, -1), (check(k, .10, 900, 9000), 0, -5), (fade(iron(2, *a, 260, 7000), .01, .25), .27, -7), (fade(iron(2, *b, 260, 6500, .92), .02, .30), .62, -11)) for k, (t, q, a, b) in enumerate(((1.045, (11.054, 11.24), (9.14, 9.62), (2.60, 3.20)), (5.258, (.915, 1.09), (10.34, 10.86), (3.02, 3.54))))]
 # ---- what he wears, and his feet
 def cloak(): return [fade(part_(AL, 2, a, b, 260, 7000, .92, 8), .03, .14) for a, b in ((1.55, 1.96), (3.23, 3.90), (5.19, 5.80), (7.95, 8.40))]
 def wide(): return [fade(part_(AL, 4, .95, 1.96, 230, 6500, .95, 10), .16, .4), fade(part_(AL, 5, 14.50, 15.45, 260, 6500, .92, 6), .16, .4)]
@@ -63,7 +67,7 @@ def knees(): return [add((fade(part_(FT, 3, .385, .72, 38, 2600, .86), .003, .2)
 def fall():      # all of him, slowly; the leaves settle last
     return [add((shape(cut(F, i, a, b, .50, 36, 2200, .78, rel=12, o=.24), [(0, 0), (.16, 0), (.5, -14)]), 0, 0), (fade(part_(FT, 3, .385, .72, 36, 1800, .74), .003, .25), .004, -2), (crumbs(k), .12, -14), (fade(part_(AL, 3, .30, .78, 300, 6500, .8, 6), .05, .3), .06, -11)) for k, (i, a, b) in enumerate(((5, 1.52, 2.2), (1, 14.85, 15.55)))]
 LIST = {'knock': (knock, -7.5), 'near': (near, -25), 'inhale': (inhale, -18), 'tight': (tight, -11), 'strain': (strain, -21), 'go': (go, -16), 'low': (low, -19), 'chips': (chips, -24), 'start': (start, -14), 'stop': (stop, -14), 'swing': (swing, -12), 'staff': (staff, -15), 'crash': (crash, -8), 'side': (side, -7.5),
- 'chain': (chain, -24), 'loose': (loose_, -26), 'taut': (taut, -13), 'part': (parts, -8.5), 'cloak': (cloak, -22), 'wide': (wide, -20), 'shell': (shell, -27), 'chipped': (chipped, -9.5), 'foot': (foot_, -18), 'march': (march, -18), 'slip': (slip, -22), 'knees': (knees, -15), 'fall': (fall, -11.5)}
+ 'chain': (chain, -21), 'loose': (loose_, -23), 'taut': (taut, -13), 'part': (parts, -8.5), 'cloak': (cloak, -22), 'wide': (wide, -20), 'shell': (shell, -27), 'chipped': (chipped, -9.5), 'foot': (foot_, -18), 'march': (march, -18), 'slip': (slip, -22), 'knees': (knees, -15), 'fall': (fall, -11.5)}
 if __name__ == '__main__':
     ask = sys.argv[2:]
     for n, (f, loud) in LIST.items():
