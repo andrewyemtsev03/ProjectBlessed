@@ -17,7 +17,7 @@ for(const [name,parts] of Object.entries(list)){if(only.length&&!only.includes(n
    sum+=I.length/3;console.log(name+(light?'_light':''),q.node,I0.length/3,'->',I.length/3,'off by',(e*k*1e3).toFixed(0)+' mm');
    const J=Uint32Array.from(I),[map,c]=E.reorderMesh(J,true,true),g=(w,T,f)=>{const o=new T(c*w);for(let i=0;i<n;i++)if(map[i]!==0xffffffff)for(let x=0;x<w;x++)o[map[i]*w+x]=f(i*12,x);return o},byte=v=>Math.round(Math.min(1,Math.max(0,v))*255),pr=d.createPrimitive().setMaterial(mat(light?'deep_light':q.mat||'black_glass')).setIndices(acc('SCALAR',c>65535?J:Uint16Array.from(J)));
    /* the copy lies a hand inside the glass, or its shade would fall on the glass itself. Its colour is a real one: dark glass, paler rock, twice as bright (light.mjs says why) */
-   pr.setAttribute('POSITION',acc('VEC3',g(3,Float32Array,(o,x)=>A[o+x]-(light?A[o+3+x]*.07:0)))).setAttribute('NORMAL',acc('VEC3',g(3,Float32Array,(o,x)=>A[o+3+x])));
+   pr.setAttribute('POSITION',acc('VEC3',g(3,Float32Array,(o,x)=>A[o+x]-(light?A[o+3+x]*.10:0)))).setAttribute('NORMAL',acc('VEC3',g(3,Float32Array,(o,x)=>A[o+3+x])));
    if(light)pr.setAttribute('COLOR_0',acc('VEC4',g(4,Uint8Array,(o,x)=>x===3?255:byte(2*(q.tone||[.030+.085*A[o+8],.034+.083*A[o+8],.040+.080*A[o+8]])[x])),true));else pr.setAttribute('TEXCOORD_0',acc('VEC2',g(2,Float32Array,(o,x)=>A[o+10+x]))).setAttribute('COLOR_0',acc('VEC4',g(4,Uint8Array,(o,x)=>byte(A[o+6+x])),true));
    scene.addChild(d.createNode(q.node).setMesh(d.createMesh(q.node).addPrimitive(pr)))}
   console.log(name+(light?'_light':''),'triangles',sum);return sum&&save(d,OUT+name+(light?'_light':'')+'/'+name+(light?'_light':'')+'.glb')};

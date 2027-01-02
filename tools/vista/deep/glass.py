@@ -48,15 +48,15 @@ def bed(s,u,P0):# how high the glass lies over the line's own slope, s and u net
     # toward both edges it rises a little: it ran as in a trough
     fold=fold+.055*ss(.72,1.,e)
     br=rib(s,.20*n1+.16*n2+.07*n3);tread=br*5+.55*n2+.5*n1;stp=(np.floor(tread)+ss(.25,.95,tread%1)-.55*n2-.5*n1)/5;R=cl(br+(stp-br)*.75*ss(0,.12,br)*ss(1,.9,br));v=vein(s,u);vk=ss(-.04,.05,v)
-    edge=ss(.02,.16,R)*1.;rock=np.maximum(edge,.92*vk)
+    edge=ss(.02,.16,R)*1.;rock=np.maximum(edge,(.40+.10*n3)*vk)
     pit=ss(.25,.60,rough(P0,.16,6))*.5+ss(.35,.62,rough(P0,.075,5))*.5;stone=.030*n2+.022*n3+.011*n4-.045*pit
     y=R*1.8+fold*(1-R)*(1-vk*.9)+stone*(ss(.05,.5,R)+.35*vk*(1-R))+.012*vk*(1-R)
     # the stair: the carvers cut it, and over the rib that lies across it. Level, their edges worn hollow in the middle, chipped at the nose
     w=ss(S0-.05,S0,s)*ss(S1+.05,S1,s)*ss(.02,.16,(h-.30+.16*n2)-abs(u));plain=line(s,5);base=plain+rib(s)*1.8
     if w.max()>0:
         nose=.05*n2+.030*n3;k=np.ceil((np.interp(s+nose,SF,YF))/RISE-.02)*RISE;worn=-.028*np.exp(-(u/1.25)**2);st=k+worn+.0045*n3+.003*n4-.010*pit;y=y*(1-w)+(st-plain)*w
-    fr=(np.interp(s,SF,YF)/RISE-.02)%1;dn=np.sign(np.interp(s+.05,SF,YF)-np.interp(s-.05,SF,YF));lip=w*ss(.25,.0,np.minimum(fr,1-fr)*1.)
-    hw=ss(25.38,25.42,s)*ss(27.52,27.45,s)*(abs(u)<3.18);y=y*(1-hw)+hw*(G_TOP-.05-plain);rock=rock*(1-hw)
+    fr=(np.interp(s+.05*n2+.030*n3,SF,YF)/RISE-.02)%1;lip=w*ss(.16,.02,np.minimum(fr,1-fr))*(.55+.6*ss(-.3,.4,n2))
+    hw=ss(25.38,25.42,s)*ss(27.52,27.45,s)*(abs(u)<3.18);y=y*(1-hw)+hw*(G_TOP-.17-plain);rock=rock*(1-hw)
     return y,rock,R,w,dict(t=t,saw=saw,pit=pit,n1=n1,n2=n2,n3=n3,n4=n4,v=v,lip=lip,am=am)
 FOLD=Flutes(11,150,1.35,.55);G_TOP=math.ceil(float(line(25.40,5))/RISE-.02)*RISE
 SF=np.arange(0,LEN,.02);YF=line(SF,5)+rib(SF)*1.8
@@ -108,9 +108,9 @@ def sculpt_bed():
     plainY=np.concatenate([np.interp(ci[:,0],[0,.04,.5,.6,.75,1.1,1.6,2.2,5],[0,.5,.5,.25,-.5,-2,-4,-6.5,-16]),np.zeros(nb+1),np.interp(co[:,0],[0,.04,.5,.6,.75,1.1,1.6,2.2,9],[0,.5,.5,.25,-.5,-2,-4,-6.5,-28])])
     N=normals(P);N=N if N[R//2,ni+nb//2,1]>0 else -N
     # ---- its four masks
-    thin=side*(ss(.78,1.,1-sc)*dp/.34*.75+.9*ss(.86,.955,qq)*ss(1.,.985,qq)*(lap>0))+(1-side)*(.55*ss(.60,.84,M['t'])*ss(.95,.86,M['t'])*M['am']*(1-st))+.9*up*ss(.3,1,claw)+.9*lipz*(.35+.65*ci_)+.95*M['lip']*(side<1);thin=cl(thin*(.75+.45*g3))*(1-.85*rk)
+    thin=side*(ss(.78,1.,1-sc)*dp/.34*.75+.9*ss(.86,.955,qq)*ss(1.,.985,qq)*(lap>0))+(1-side)*(.55*ss(.60,.84,M['t'])*ss(.95,.86,M['t'])*M['am']*(1-st))+.9*up*ss(.3,1,claw)+.9*lipz*(.35+.65*ci_)+.95*M['lip']*(side<1)+.85*ss(-.03,.05,M['v'])*(1-side)*(1-st)*(.75+.5*M['n3']);thin=cl(thin*(.75+.45*g3))*(1-.85*rk)
     cav=nd.gaussian_filter(P[...,1],(9,7))-P[...,1];shade=cl(1-1.9*np.maximum(cav,0)*(1-side)-.55*(1-sc)*0-side*.45*ss(.0,.5,1-sc)*0-.35*pt*rk)*(.72+.28*ss(0,.5,1-abs(M['n1'])))
-    shade=shade*np.where(inner>0,np.interp(v1,[0,.3,1],[1,.85,.5]),1);rk=np.maximum(rk,.50*st*(1-.55*np.exp(-(cl(U,-9,9)/1.2)**2)))# hewn glass is dull, and polished where they went
+    shade=shade*np.where(inner>0,np.interp(v1,[0,.3,1],[1,.85,.5]),1);rk=np.maximum(rk,st*(1-ss(.1,.5,RB))*(.34-.24*np.exp(-(cl(U,-9,9)/1.3)**2)+.16*M['n3']))# hewn glass is dull, and polished where they went
     # foam hangs along both brinks of a rib, in crumbs down its sides, and in the seams of the vein
     Rb=np.broadcast_to(rib(s,0*s)[:,None],U.shape);br=np.exp(-((RB-.91)/.06)**2)+.60*np.exp(-((RB-.08)/.05)**2)*ss(.01,.05,RB)+.16*(RB>.05)*(RB<.9);vn=(.75*np.exp(-((M['v']-.03)/.05)**2)+.10*(M['v']>0))*(RB<.05)*(1-st);foam=cl(br*np.where(side>0,ss(.6,.2,out),1)+vn*(1-side))*(1-.0*st)
     C=np.stack([shade,thin,rk,foam],-1);T=np.stack([arc,S+lean*.0],-1)
@@ -122,7 +122,7 @@ def sculpt_bed():
     P[...,0]-=OX;P[...,2]-=OZ;flip=np.cross(P[R//2,ni+41]-P[R//2,ni+40],P[R//2+1,ni+40]-P[R//2,ni+40])[1]<0
     cuts=[L['from'],17,28,40,52,64,76,88,100,112,124,LEN]
     for k in range(len(cuts)-1):
-        i0,i1=np.searchsorted(s,cuts[k]),min(R,np.searchsorted(s,cuts[k+1])+1);q=slice(i0,i1);put('glass_bed',f'bed_{k:02d}',P[q],N[q],C[q],T[q],grid(i1-i0,K,flip),want=24000 if k>1 else 20000,err=.022,light=1500)
+        i0,i1=np.searchsorted(s,cuts[k]),min(R,np.searchsorted(s,cuts[k+1])+1);q=slice(i0,i1);put('glass_bed',f'bed_{k:02d}',P[q],N[q],C[q],T[q],grid(i1-i0,K,flip),want=24000 if k>1 else 20000,err=.022,light=3600)
     # where water comes down the wall, and where it goes over the lip into the drain: nets of corners a finger before the glass, from the head down, for Runs (gpu/wild/under-breath.js)
     FA=[]
     for sm,half,side_ in((92.5,.55,1),(109.6,.8,1),(49.6,.55,-1),(66.3,.7,-1),(96.6,.5,-1)):
