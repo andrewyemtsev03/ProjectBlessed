@@ -1,5 +1,5 @@
 // What the Drowned Steps (js/place-steps.js) have and no other place: the day, the sun, the leaves and the tracks are the Lost Shore's (gpu/shore.js), its sea has a tide and the breath of the Last Step (gpu/steps-sea.js). No river, no cave, no lamp, no sky: under the game's own look there is none.
-// main.js loads this file for the Drowned Steps alone. In the open country the sea of that page has to do what this one does: js/steps-patch.js says how
+// main.js loads this file for the Drowned Steps alone. In the open country the sea of that page has to do what this one does: gpu/steps-wild.js says how
 import {Shore,LIGHT,AIR,TRACKS,LEAF,prepares} from './shore.js';import {Sea,FILES as SEA} from './steps-sea.js';import {Plants} from './shore-plants.js';import {TIDE} from './steps-paint.js';import {HIGH,edge} from '../js/steps-tide.js';
 export const CLOCK='vista-clock-steps';
 export const prepare=g=>prepares(g,[...LIGHT,...AIR,...SEA,...LEAF,...TRACKS]);

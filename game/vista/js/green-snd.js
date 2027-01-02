@@ -4,8 +4,8 @@
 //   the wet ground  laps of water, and a dry clicking all round him that stops the moment he stops
 //   the meadow      between the town and the wood: the quietest. Stalks that touch, far off on one side the falls in the gorge; now and then a swell, one stir in the grass, one dry tick of an insect, and the tall grass when he goes through it. No choir, no flies, no town
 // wild-snd.js makes it and says where everything is. Like ShorePlaceSound, and with:
-//   works, wet, meadow (x,z)=>metres from the edge of that ground, below 0 inside      gorge [x,z] where the falls of the town are      tall (x,z)=>0..1 how high the grass is that he stands in      yard [x,z] where the chisel is at work      areas.river is the brook, areas.fall a waterfall
-import {ShorePlaceSound,ss,falls} from './shore-place-snd.js';import {held} from './unheard.js';
+//   works, wet, meadow (x,z)=>metres from the edge of that ground, below 0 inside      gorge [x,z] where the falls of the town are      tall (x,z)=>0..1 how high the grass is that he stands in      yard [x,z] where the chisel is at work      plan (x,z)=>[x,z,how high the ground is] in metres of the plan: for the falls that are drawn there (falls-snd.js)      areas.river is the brook, areas.fall a waterfall
+import {ShorePlaceSound,ss,falls} from './shore-place-snd.js';import {held} from './unheard.js';import {fallsAt,FILES,NAMES} from './falls-snd.js';
 const R=Math.random,rnd=(a,b)=>a+(b-a)*R(),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),db=x=>10**(x/20),hyp=Math.hypot,DIR=new URL('../snd/place/green/',import.meta.url);
 // LUFS as it leaves the page. The old town's rain lies at -40
 export const LEVEL={air:-38,insects:-48,ferns:-41,stream:-39,sea_above:-42,beach:-41,shallows:-44,fall:-34,meadow_grass:-49,meadow_air:-48,meadow_far:-38};
@@ -25,13 +25,15 @@ export function mixOf({sea=99,river=99,jungle=99,works=99,wet=99,fall=99,field=9
  /* nothing but air over it, and less and less of that toward the gate, where the falls take over: behind him the rush, before him the quiet field */meadow_air:g('meadow_air',m*ss(90,300,gorge),5000),meadow_far:g('meadow_far',m*(1-ss(150,520,gorge))/(1+gorge/140),250+1500*Math.exp(-gorge/260)),
  fall:g('fall',falls(fall),13000*Math.exp(-Math.max(0,fall-2)/13)+750)}}
 export class GreenSound extends ShorePlaceSound{
- constructor(ear,{works=()=>99,wet=()=>99,meadow=()=>99,gorge=null,tall=null,yard=null,...o}={}){const quiet=held('meadow'),field=quiet?()=>99:meadow;super(ear,{...o,dir:DIR,once:ONCE,mix:A=>mixOf({...A,works:this.shop=works(this.p.x,this.p.z),wet:this.damp=wet(this.p.x,this.p.z),field:this.field=field(this.p.x,this.p.z),gorge:gorge?hyp(gorge[0]-this.p.x,gorge[1]-this.p.z):999}),
-   files:()=>Promise.all([fetch(new URL('sounds.json',DIR)).then(r=>r.json()),fetch(new URL('../shore/sounds.json',DIR)).then(r=>r.json())]).then(([a,b])=>[...a.filter(l=>(l.group!=='fall'||o.areas?.fall)&&!(quiet&&/^meadow_/.test(l.group))),...b.filter(l=>/^wade_/.test(l.group)).map(l=>({...l,file:'../shore/'+l.file}))])});
-  this.yard=yard;this.gorge=gorge;this.tall=tall;this.shop=this.damp=this.field=99;this.blows=0;this.still=0;this.goes=0;this.near_=false;Object.assign(this.due,{rope:rnd(3,8),chisel:rnd(4,10),click:0,lap:2,swell:rnd(5,14),stir:rnd(3,8),tick:rnd(6,16)});this.dry=new Set()}
+ constructor(ear,{works=()=>99,wet=()=>99,meadow=()=>99,gorge=null,tall=null,yard=null,plan=null,...o}={}){const quiet=held('meadow'),field=quiet?()=>99:meadow;super(ear,{...o,dir:DIR,once:ONCE,mix:A=>this.pours(mixOf({...A,works:this.shop=works(this.p.x,this.p.z),wet:this.damp=wet(this.p.x,this.p.z),field:this.field=field(this.p.x,this.p.z),gorge:gorge?hyp(gorge[0]-this.p.x,gorge[1]-this.p.z):999})),
+   files:()=>Promise.all([fetch(new URL('sounds.json',DIR)).then(r=>r.json()),fetch(new URL('../shore/sounds.json',DIR)).then(r=>r.json()),plan?FILES():[]]).then(([a,b,c])=>[...c,...a.filter(l=>(l.group!=='fall'||o.areas?.fall)&&!(quiet&&/^meadow_/.test(l.group))),...b.filter(l=>/^wade_/.test(l.group)).map(l=>({...l,file:'../shore/'+l.file}))])});
+  this.yard=yard;this.plan=plan;this.gorge=gorge;this.tall=tall;this.shop=this.damp=this.field=99;this.blows=0;this.still=0;this.goes=0;this.near_=false;Object.assign(this.due,{rope:rnd(3,8),chisel:rnd(4,10),click:0,lap:2,swell:rnd(5,14),stir:rnd(3,8),tick:rnd(6,16)});this.dry=new Set()}
  ground(){return this.damp<0?'wet':this.shop<0?'works':this.at&&this.at.jungle<0?'jungle':this.field<0?'meadow':'open'}
- // the falls lie on one side of him, and go round him as he turns
- bed(n,a,dt){super.bed(n,a,dt);if(n!=='meadow_far'||!this.gorge||!this.p)return;const q=this.beds[n];if(!q?.src)return;if(q.from!==q.src){q.from=q.src;q.side?.disconnect();q.side=this.c.createStereoPanner();q.gain.disconnect();q.gain.connect(q.side);q.side.connect(this.out)}
-  const x=this.gorge[0]-this.p.x,z=this.gorge[1]-this.p.z;q.side.pan.setTargetAtTime(cl((x*this.rx+z*this.rz)/(hyp(x,z)+20),-1,1)*.7,this.c.currentTime,.3)}
+ // the falls that are drawn in the open country: each a bed like the others. Behind the sheet of the Fern Steps the country outside is hardly there
+ pours(M){if(!this.plan)return M;const [X,Z,y]=this.plan(this.p.x,this.p.z),{beds,left}=fallsAt(X,Z,y),ox=X-this.p.x,oz=Z-this.p.z;if(left<1)for(const n in M)M[n][0]*=left;for(const n of NAMES)if(this.beds[n]){const b=beds[n];M[n]=b?[b[0],b[1],b[2]&&[b[2].x-ox,b[2].z-oz]]:[0,800]}return M}
+ // what falls lies on one side of him, and goes round him as he turns
+ bed(n,a,dt){super.bed(n,a,dt);const from=n==='meadow_far'?this.gorge:a[2];if(!from||!this.p)return;const q=this.beds[n];if(!q?.src)return;if(q.from!==q.src){q.from=q.src;q.side?.disconnect();q.side=this.c.createStereoPanner();q.gain.disconnect();q.gain.connect(q.side);q.side.connect(this.out)}
+  const x=from[0]-this.p.x,z=from[1]-this.p.z;q.side.pan.setTargetAtTime(cl((x*this.rx+z*this.rz)/(hyp(x,z)+20),-1,1)*.7,this.c.currentTime,.3)}
  // a boot in tall grass: the stalks close behind it. Not at every step, and never two the same way apart
  foot(x,z,run=false){const wet=super.foot(x,z,run);if(wet||!(this.field<0)||!this.tall)return wet;const h=this.tall(x,z);if(h>0&&R()<(run?.5:.62)){if(!(run&&h>.9&&R()<.35&&this.play('meadow_big',x,z,{k:rnd(.6,1),delay:.03})))this.play('meadow_brush',x,z,{k:(run?1:.62)*(.55+.45*h)*rnd(.7,1),rate:run?rnd(1.08,1.25):rnd(.9,1.05),delay:rnd(.03,.07),vary:2})}return wet}
  // the waves come as on the shore: each once, where it breaks. A page that draws them says wave(x,z,k) itself

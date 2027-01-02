@@ -33,3 +33,4 @@
 | The Glass wings (`glasswing`) | the studio's own | made in code for this project (`tools/vista/world-foes/glasswing/make.py`), plates painted with ChatGPT; no outside model |
 | The River otters (`otter`) | the studio's own | made in code for this project (`tools/vista/world-foes/otter/make.py`), plate painted with ChatGPT; no outside model |
 | The Green Mantis (`mantis`) | the studio's own | made in code for this project (`tools/vista/world-foes/mantis/make.py`), plates painted with ChatGPT; no outside model |
+| The Moss Sloth (`sloth`) | the studio's own | made in code for this project (`tools/vista/world-foes/sloth/make.py`), plates painted with ChatGPT; no outside model |

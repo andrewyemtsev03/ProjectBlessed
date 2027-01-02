@@ -3,23 +3,27 @@
 //   NOTHING OF IT IS A CLIP: its back is a rope that follows its breast over whatever lies there, water, bank and gravel, and every blow is a bow laid into that rope, from what its rules say (b.q: roam-beast.js).
 //   const c=await create({assets,seed:1});world.join(c.b);world.own?.known?.(c.root);c.ground=(x,z)=>metres;c.deep=(x,z)=>metres of water     c.place(x,y,z,yaw); c.step(dt)     hit(x,z,k)     on(fn)  fn('step',{x,z})
 //   set by who leads it: b.link (null: it swims by itself), b.chat 0..1 it chatters, b.up 0..1 it looks up, b.side 1|-1 to which side the tail bends
-import * as THREE from 'three';import {loadFoe} from '../assets/shore/foes/body.js';
+import * as THREE from 'three';import {float,mix as blend,smoothstep,uniform,vec3} from 'three/tsl';import {loadFoe} from '../assets/shore/foes/body.js';
 export const WHERE=new URL('../assets/world/foes/',import.meta.url).href;
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Qn=()=>new THREE.Quaternion(),cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k,hyp=Math.hypot,PI=Math.PI,TAU=PI*2,turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),E=new THREE.Euler(),m4=new THREE.Matrix4(),tx=V(),ty=V(),tz=V(),UP=V(0,1,0),q1=Qn(),q2=Qn(),inv=Qn(),v=V(),w=V(),u=V();
 const along=(q,d,up)=>{tz.copy(d).normalize();tx.crossVectors(up,tz);if(tx.lengthSq()<1e-6)tx.set(1,0,0);tx.normalize();ty.crossVectors(tz,tx);return q.setFromRotationMatrix(m4.makeBasis(tx,ty,tz))};
 /* the joints of its back, where they lie along it, and how high each stands over dry ground: metres */const JO=['S0','S1','S2','S3','S4','S5','T0','T1','T2','T3','T4'],AT=[.62,.38,.10,-.18,-.45,-.70,-.95,-1.20,-1.45,-1.70,-1.92],STAND=[.50,.47,.46,.46,.45,.41,.33,.24,.17,.12,.09],LIES=[.23,.23,.23,.23,.24,.20,.14,.11,.09,.07,.05],n=JO.length,FAR=24;
 const SWIM=.19/* so deep its middle lies under the face of the water: the back is out */,WAVE=TAU/2.35,TALL=.30/* the serpent: how long and how high its humps are */;
 let many=0;
-export async function create({assets,seed=++many}={}){return new Otter(await loadFoe({assets,kind:'otter',from:WHERE,feel:{porous:0,vary:.05,rough:.46,tint:[.36,.345,.34]}}),seed)}
+export async function create({assets,seed=++many}={}){const dry=uniform(0);return new Otter(await loadFoe({assets,kind:'otter',from:WHERE,feel:{porous:0,vary:.05,rough:.46,tint:[.36,.345,.34],paint:coat(dry)}}),seed,dry)}
+/* THE SAME COAT, WET AND DRY: nearly black and shining out of the river; after a few seconds ashore brown, dull and rough. b.dry 0..1 is set by who leads it (roam-otter.js) */
+const coat=dry=>({uv,al,ro,N})=>{const l=al.r.mul(.3).add(al.g.mul(.59)).add(al.b.mul(.11)).toVar(),/* the pale throat stays pale */pale=smoothstep(.022,.050,l).mul(smoothstep(.94,1.25,al.r.div(al.b.add(.004)).mul(.72))).toVar(),/* its own hairs, as the plate has them, in brown */fur=vec3(.052,.031,.0175).mul(l.mul(34).min(1.25).add(.42));al.assign(blend(al,blend(fur,al.mul(1.15),pale),dry));ro.assign(blend(ro,float(.96),dry.mul(.95)))};
+/* THE THROAT IS ITS OWN: make.py has painted six of them one over the other, and laid the breast of the body on the first. Every otter moves those corners over to its own */
+const THROAT=6,CELL=[1152/1592,341/2048],wears=(b,n)=>{const k=((n-1)%THROAT+THROAT)%THROAT,S=b.root.userData.throat={k};if(!k)return S;let own=null;b.far(true);const low=b.mesh.geometry;b.far(false);for(const g of new Set([b.mesh.geometry,low])){const a=g.attributes.uv,X=new Float32Array(a.count*2);for(let i=0;i<a.count;i++){const u=a.getX(i),v=a.getY(i);X[i*2]=v>CELL[0]?u+k*CELL[1]:u;X[i*2+1]=v}own??=new THREE.BufferAttribute(X,2);g.setAttribute('uv',own)}return S};
 export class Otter{
- constructor(b,seed=1){this.b=b;for(const k of['root','bones','points','mesh','meshes','bend'])this[k]=b[k];this.skins={otter:[b.mesh.material]};this.r=this;this.n=seed;this.life=seed*5.37%30;this.fn=[];this.at={x:0,y:0,z:0};this.yaw=this.face=0;this.clip='';this.q=null;this.fresh=true;const names=Object.keys(b.bones);this.jaw=b.rest[names.indexOf('Jaw')].clone().sub(V(0,0,.80));
+ constructor(b,seed=1,wet=null){this.b=b;this.coat_=wet;this.dry=0;wears(b,seed);for(const k of['root','bones','points','mesh','meshes','bend'])this[k]=b[k];this.skins={otter:[b.mesh.material]};this.r=this;this.n=seed;this.life=seed*5.37%30;this.fn=[];this.at={x:0,y:0,z:0};this.yaw=this.face=0;this.clip='';this.q=null;this.fresh=true;const names=Object.keys(b.bones);this.jaw=b.rest[names.indexOf('Jaw')].clone().sub(V(0,0,.80));
   this.X=new Float32Array(n);this.Y=new Float32Array(n);this.Z=new Float32Array(n);this.H=new Float32Array(n);this.P=JO.map(()=>V());this.D=JO.map(()=>V());this.U=JO.map(()=>V());this.ph=seed*.37;this.v=0;this.o={};this.kick=0;this.legs_=[['l0',1,0],['r0',-1,0],['l1',1,1],['r1',-1,1]].map(([n,k,h])=>({n,k,h,down:true}));this.head=[0,0];this.link=null;this.chat=0;this.up=0;this.side=1;this.turned=0}
  on(f){this.fn.push(f)}say(n,d){for(const f of this.fn)f(n,d)}
  set size(k){this.k=k;this.root.scale.setScalar(k)}get size(){return this.k??1}
  place(x,y,z,face){this.at.x=x;this.at.y=y;this.at.z=z;this.yaw=this.face=face}
  pace(){}play(n){this.clip=n}hide(on=true){this.root.visible=!on}frame(){return this}lands(){}
  hit(x,z,k=1){const s=Math.sin(this.yaw),c=Math.cos(this.yaw);this.kick+=(x*c-z*s>0?1:-1)*.5*k;this.shake=.35}
- whole(){this.fresh=true;this.link=null;this.chat=this.up=0}
+ whole(){this.fresh=true;this.dry=this.land=0;this.link=null;this.chat=this.up=0}
  // in the metres of the world
  set(n,p,q){const o=this.bones[n];o.position.copy(p).sub(this.root.position).applyQuaternion(inv).divideScalar(this.size);o.quaternion.multiplyQuaternions(inv,q);o.scale.setScalar(1)}
  step(dt){const q=this.q,b=this.b,p=this.at,k=this.size,S=q?.state||'stay',A=S==='strike'?q.now:null,t=q?.t||0,dead=!!q&&!q.lives,name=A?.name,wind=A&&t<A.wind,E_=A?A.wind+A.strike:0,goes=A&&t>=A.wind&&t<E_,rest=A&&t>=E_,jump=this.fresh||hyp(p.x-(this.px??p.x),p.z-(this.pz??p.z))>2.2;this.life+=dt;const T=this.life,o=this.o,to=(key,z,r)=>o[key]=jump||o[key]===undefined?z:mix(o[key],z,1-Math.exp(-dt*r));
@@ -49,7 +53,7 @@ export class Otter{
    e+=(i<6?o.body*Math.sin(i*1.3+.6)*(name==='tail'?.9:dt*6)*(name==='tail'||dead?1:1):0)+(i<4?this.kick*dt*5:0);if(o.bw>.02)e=mix(e,i>5?o.tail:o.body*.6,o.bw);e+=wet*cl(sp/5)*(1-o.hump*.6)*(1-o.st)*.10*Math.sin(T*7.5-i*.85)*dt*9;const h=H[i]=hp+e,dy=Y[i-1]-Y[i],l=Math.sqrt(Math.max(len*len*.25,len*len-dy*dy));X[i]=X[i-1]-Math.sin(h)*l;Z[i]=Z[i-1]-Math.cos(h)*l}
   /* ---- the joints of the back */const R=this.root;R.position.set(p.x,p.y,p.z);R.rotation.set(0,this.yaw,0);inv.copy(R.quaternion).invert();
   for(let i=0;i<n;i++){const a=Math.max(0,i-1),e=Math.min(n-1,i+1),D=this.D[i].set(X[a]-X[e],Y[a]-Y[e],Z[a]-Z[e]);if(i===0){D.normalize().multiplyScalar(.55);D.x+=s*.45;D.z+=c*.45}D.normalize();this.P[i].set(X[i],Y[i],Z[i]);const ang=o.rl-.10*Math.sin(o.rl)*i*.6;along(q1,D,UP);q1.multiply(q2.setFromAxisAngle(tz.set(0,0,1),ang));this.U[i].set(0,1,0).applyQuaternion(q1);this.set(JO[i],this.P[i],q1)}
-  this.face_(q,dt,T,{S,A,name,dead,limp,wind,goes,o,jump,sp,k});this.foot(dt,T,{ph,run,moving,wet,o,dead,limp,sp,k,G,W,jump});
+  if(this.coat_)this.coat_.value=this.dry;this.face_(q,dt,T,{S,A,name,dead,limp,wind,goes,o,jump,sp,k});this.foot(dt,T,{ph,run,moving,wet,o,dead,limp,sp,k,G,W,jump});
   b.step(jump);this.fresh=false;if(this.cam){const thin=this.cam.position.distanceTo(R.position)>FAR-(this.thin?2:0);if(thin!==this.thin){this.thin=thin;b.far(thin)}}}
  // its head looks at him before the rest of it does, and lies flat on the water while it swims
  face_(q,dt,T,{S,name,dead,limp,wind,goes,o,jump,sp,k}){const h=q?.W?.hero,D=this.D[0],base=Math.atan2(D.x,D.z);let a=.25*Math.sin(Math.floor(T*.6+this.n)*2.3),e=0;if(this.link!==null&&sp>.3)a=0;if(h&&!limp&&name!=='tail'&&(q.pack?.mode==='hunt'||S==='alert'||q.sure>.3)){a=cl(turn(Math.atan2(h.x-this.at.x,h.z-this.at.z),base),-1.05,1.05)*(name&&!wind?.3:1);e=-.05}if(limp)a=.2;if(S==='hurt'||this.shake>0)a+=.5*Math.sin(T*30);const r=jump?1:1-Math.exp(-dt*9),H=this.head;H[0]+=(a-H[0])*r;H[1]+=(e+o.np-H[1])*r;

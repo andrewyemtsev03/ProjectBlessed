@@ -70,3 +70,7 @@ In `ford.py`: `basket()` is woven (stakes, weft, rim of two strands), used by `h
 ## The standing wave of the Last Step
 
 `python steps.py <folder> picture` once (the glass), `python steps_wave.py <folder>`, then `HERO_MODULES=.. node steps_wave.mjs <folder>`: `game/vista/assets/steps/standing_wave.glb`. A closed sheet swept along a line (`sheet`: path, height, flutes as [width, strength]); `SPINE` is its section. The second script ends by looking along the lines of `cover` in `gpu/wild/under.js`: all 18 must be closed from -1.5 to 1.5, none at -5. Its foot, turn and nodes are at the head of `steps_wave.py`. Flutes of one width, evenly set, read as the plates on a beast's back: keep them few, unequal and raked.
+
+## The Lone Fig and the trodden plain
+
+`HERO_MODULES=.. python figplain.py <works> <plain> [pictures|names]` then `works.mjs <works> <raw> <names>`. Volumes again (`stone` of `fernsteps.py`, with a second skin of turf). `blades` are real blades of grass, both sides with the light of the upper one. `great_root` takes the nearest point of each branch (`ROOTS`: x, z, height of the crest, half width; wall: it stands on the ground all the way down), so the bark runs along the wood. `grass_step`: near its cut ends all that is uneven fades into one section, so any two join; `joins` in kit.json says where. A root with branches to both sides reads as a beast lying down: branches leave toward the thin end only. The game throws shade from 520 triangles: a shallow hollow in a flat top gets a black patch, so the cat's place is colour, not depth.
