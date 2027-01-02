@@ -1,0 +1,7 @@
+// THE SUNNING STONE, until the trodden plain has its cat: the Night Hunter's glade (place-sundial-glade.js) with the real stone in the middle of it, and short dry grass round its rim. Ten in the morning. Only for ?enemy=suncat (fight-foes.js). What it needs in the open world stands in roam-suncat.js
+import {build as glade} from './place-sundial-glade.js';
+const G='assets/world/green/',dry={snow:0,frost:0,glaze:0,film:0,porous:0,ground:false};
+export const STONE=[0,-6,1.15];// x, z, and which way it lies: the head of the cat points there
+/* tufts along the rim: x, z, turned, how large */const TUFT=Array.from({length:46},(_,i)=>{const a=i*2.399,r=10.6+(i*7%11)*.55;return[['meadow_grass','meadow_grass_b','meadow_grass_c','meadow_grass_d'][i%4],Math.sin(a)*r,Math.cos(a)*r-1.5,i*1.7,.55+(i*5%7)*.06]}).filter(q=>!(Math.abs(q[1])<3.2&&q[2]>5));
+export async function build(o){const names=['sunning_stone',...new Set(TUFT.map(q=>q[0]))],[P,...L]=await Promise.all([glade(o),...names.map(n=>o.assets.glb(G+n+'/'+n+'.glb',/grass/.test(n)?{...dry,vary:.2,foliage:.6,rough:.85}:{...dry,vary:.1}))]),at=Object.fromEntries(names.map((n,i)=>[n,L[i]])),[X,Z,A]=STONE,put=(n,x,z,a,s)=>{const g=at[n].clone();g.position.set(x,0,z);g.rotation.y=a;g.scale.setScalar(s);g.traverse(m=>{if(m.isMesh)m.name='lair '+n});g.updateMatrixWorld(true);P.root.add(g)};
+ /* the stone is long along its own x */put('sunning_stone',X,Z,A-Math.PI/2,1);for(const k of[-1.35,0,1.35])P.solids.push([X+Math.sin(A)*k,Z+Math.cos(A)*k,1.75]);for(const q of TUFT)put(...q);return P}
