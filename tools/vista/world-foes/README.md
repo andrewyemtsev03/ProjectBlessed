@@ -187,3 +187,15 @@ Its own thing: ITS MOSS IS ITS HEALTH. Fourteen cushions sit on its back; they f
 In a place: level earth 16 m across, nothing solid within 6.5 m of it, grey boulders of its own size beyond that, so that it is one of them. Dry ground.
 
 Made without any generation: `sloth/make.py C`, then `FOE_DIR=world/foes 9_pack.mjs C 7000` (NOT with `PIECES=1`: one skin). Plates `sloth/ref/{sloth,moss}.png`, painted. Look: `sloth/look.mjs asleep,mow` · `pull,sit,moss` · `die` · `rules`.
+
+## The Sun Cat
+
+`?enemy=suncat`, number 18, lone spot `suncat`. `js/suncat-rules.js` (numbers on top, ours marked "proposal"; its own way of going: round him, into his back), `suncat.js` (the body, no clips: feet that stand, blades that slide, a back that bends), `fight-suncat.js`, `roam-suncat.js`, `suncat-snd.js` (all borrowed; what is wanted stands there), `place-sundial-lair.js` (trial ground with the real stone).
+
+In a place: the spot is THE MIDDLE OF THE STONE, rotationY the long way of it, its head that way. The stone is `sunning_stone` (top .65 m; another: `SUNCAT.bed`), solid to everybody else. Round it level short ground, free for 15 m; single trunks are welcome, walls and deep water within 12 m are not.
+
+Made without any generation, and NEW: A BODY SCULPTED IN NUMBERS, for animals with muscle. Painted plates from the side, above and the front (`suncat/ref/`), then solids set into the side plate's own pixels and melted into one skin (`solid.py`: tubes, eggs, dents), thinned (`thin.mjs`, the same skin everywhere), hung on joints by letting each bone's share spread over the skin like warmth, and the plates laid on it where each looks at it squarely. W is any work folder:
+
+    HERO_MODULES=.. bash suncat/build.sh W          (coat only: bash suncat/build.sh W coat)
+
+Packed NOT with `PIECES=1`: one skin. The coat's colour in the game's light is one line in `3_coat.py`, `GR`. Look: `suncat/look.mjs face,asleep,wake` · `goes,leap` · `paws,back,die` · `home,rules`.
