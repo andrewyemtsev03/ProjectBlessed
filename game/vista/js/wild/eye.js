@@ -4,6 +4,8 @@
    low: ONLY FOR BUILDING, never the player's: key L brings the eye down behind him, with horizon and sky, and there the right button, Q and R turn it. L again, and it is the game's view */
 import * as THREE from 'three';import {Views} from '../views.js';
 export const SPOTS=[
+ /* the nose of rock beside the White Falls: from there the eye looks down the whole drop. It comes up and turns a little toward the falling water, steeper than anywhere else, so that the edge he stands on does not hide the foam under it */
+ {id:'lip',at:[-874.6,837],r:3.4,ease:8,pitch:57,dist:24,max:28,yaw:118},
  /* the Watchers' Terrace, twenty-four metres over the surf: the first sight of the Hollow Sea and the island. When he stands still at the rim the eye sinks; its upper edge comes to rest three degrees over the horizon: over the crowns of the island (gpu/wild/isle.js) the wooded hills of the far shore stand in the haze, and only over their lowest saddles a hand of pale air */
  {id:'watch',at:[-580,1150],r:12,still:.7,pitch:20.5,dist:22,fov:47,yaw:106},
  /* the town has its own view (design/world/town.json, view): a little farther off and turned by three degrees. It becomes the country's on the way through the gate: from the last houses to the end of the gate's own slabs. lead: near the lift the eye looks up to six metres ahead, so that all of it is in the picture, as on the town's own page (place-town.js, lean) */

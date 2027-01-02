@@ -4,12 +4,12 @@
    THE FOURTEEN NICHES: seven below, seven above, one step farther back. All empty: what a beaten dungeon unlocks will stand on the block in its niche (niches: middle of the block's top, in the hall's own numbers, from the left, the lower row first) */
 import * as THREE from 'three';
 import {Heap,RAD,TAU,turned,rivets,link} from './town-shapes.js';
-const M4=(x,y,z,yaw=0,s=1,pitch=0)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch,yaw,0,'YXZ')),new THREE.Vector3(s,s,s)),shape=H=>H.mesh(null,'').geometry;
-const dice=q=>()=>(q=(q*1664525+1013904223)>>>0)/2**32;
+export const M4=(x,y,z,yaw=0,s=1,pitch=0)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch,yaw,0,'YXZ')),new THREE.Vector3(s,s,s)),shape=H=>H.mesh(null,'').geometry;
+export const dice=q=>()=>(q=(q*1664525+1013904223)>>>0)/2**32;
 /* a wall of great blocks, no two alike. from x0,z0 along the unit way u, thick t; courses: heights; top(f): how high it stands at f of its length (for a broken one) */
-const wall=(H,R,x0,z0,ux,uz,len,t,courses,top=null,l=1.15)=>{let y=0;const yaw=Math.atan2(ux,uz);courses.forEach((h,c)=>{let d=c%2?-l*.45:0;while(d<len-.02){const w=Math.min(l*(.82+.42*R()),len-d),a=Math.max(0,d),b=d+w>len-.35?len:d+w,m=(a+b)/2;if(b-a>.05&&(!top||y+h*.5<top(m/len)))H.beam([x0+ux*m,y+h/2,z0+uz*m],t+(R()-.5)*.07,h-.012,b-a-.014,yaw+(R()-.5)*.012,(R()-.5)*.008);d=b}y+=h});return y};
+export const wall=(H,R,x0,z0,ux,uz,len,t,courses,top=null,l=1.15)=>{let y=0;const yaw=Math.atan2(ux,uz);courses.forEach((h,c)=>{let d=c%2?-l*.45:0;while(d<len-.02){const w=Math.min(l*(.82+.42*R()),len-d),a=Math.max(0,d),b=d+w>len-.35?len:d+w,m=(a+b)/2;if(b-a>.05&&(!top||y+h*.5<top(m/len)))H.beam([x0+ux*m,y+h/2,z0+uz*m],t+(R()-.5)*.07,h-.012,b-a-.014,yaw+(R()-.5)*.012,(R()-.5)*.008);d=b}y+=h});return y};
 // a wheel with five spokes, as the lift has five bars: in the plane x y, round the point o
-const wheel=(H,o,r,t,M=null)=>{const g=new THREE.TorusGeometry(r,t,8,44),K=new Heap();K.add(g,M4(0,0,0),r*2);K.add(new THREE.TorusGeometry(r*.24,t*.8,7,20),M4(0,0,0),r);K.add(new THREE.SphereGeometry(r*.13,10,8),M4(0,0,0),r);for(let i=0;i<5;i++){const s=new Heap();s.beam([0,0,r*.61],t*1.35,t*1.35,r*.76);const q=new THREE.Matrix4().makeRotationZ(-i/5*TAU).multiply(new THREE.Matrix4().makeRotationX(-Math.PI/2));K.add(shape(s),q)}H.add(shape(K),(M||new THREE.Matrix4()).clone().premultiply(new THREE.Matrix4().makeTranslation(...o)))};
+export const wheel=(H,o,r,t,M=null)=>{const g=new THREE.TorusGeometry(r,t,8,44),K=new Heap();K.add(g,M4(0,0,0),r*2);K.add(new THREE.TorusGeometry(r*.24,t*.8,7,20),M4(0,0,0),r);K.add(new THREE.SphereGeometry(r*.13,10,8),M4(0,0,0),r);for(let i=0;i<5;i++){const s=new Heap();s.beam([0,0,r*.61],t*1.35,t*1.35,r*.76);const q=new THREE.Matrix4().makeRotationZ(-i/5*TAU).multiply(new THREE.Matrix4().makeRotationX(-Math.PI/2));K.add(shape(s),q)}H.add(shape(K),(M||new THREE.Matrix4()).clone().premultiply(new THREE.Matrix4().makeTranslation(...o)))};
 
 export const BOWL={z:-2.75,r:1.2,coals:.90};
 export function restHall({mats}){const root=new THREE.Group(),stone=new Heap(),dark=new Heap(),bronze=new Heap(),ash=new Heap(),relief=new Heap(),wool=new Heap(),chain=new Heap(),solids=[],R=dice(77),studs=[];
