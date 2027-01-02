@@ -59,11 +59,11 @@ Its own sounds are released (2027-01-02), and **in the game**. `js/hog-own-snd.j
 
 Hooves are stone or mud by what the ear says is under them (`place.under`). Only the whoosh of the toss is still borrowed (`club-air`).
 
-**The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`. Since 2027-01-02 it holds fifteen: short grunts and snorts (01-08, 15), short squeals (10 first, then 11, 09, 12) and lighter hooves for meadow earth (13 first, 14). 01-03, 09, 10, 11 and 14 come from the Tusk hogs' own folders.
+**The Barn hog's own** (held, `barn-hogs`): `barn-feed`, `barn-grunt`, `barn-pain`, at their own pitch; cut by `tools/vista/sound/green/barn.py`. **The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`. Since 2027-01-02 it holds fifteen: short grunts and snorts (01-08, 15), short squeals (10 first, then 11, 09, 12) and lighter hooves for meadow earth (13 first, 14). 01-03, 09, 10, 11 and 14 come from the Tusk hogs' own folders.
 
 ## The first field outside the Shore Gate
 
-Open grass, kept land going wild. Recordings to choose from lie in five folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)); nothing is cut. He comes out of the town's stone into width: this place is quieter than the jungle, and nothing in it is close but the grass. No tone, no bell, no choir of insects, nothing that calls in time.
+Open grass, kept land going wild. Cut from her picks by `tools/vista/sound/green/ground.py` and HELD (`meadow`, `unheard.js`) until she has heard it. He comes out of the town's stone into width: this place is quieter than the jungle, and nothing in it is close but the grass. No tone, no bell, no choir of insects, nothing that calls in time.
 
 | what | folder | how it will be cut |
 |---|---|---|
@@ -74,7 +74,7 @@ Open grass, kept land going wild. Recordings to choose from lie in five folders 
 | the falls behind him | `meadow-far` 01-04 | a dark breath from where they are, without a single drop; louder the nearer he is to the gate. Close by, the falls have sounds of their own |
 | the town behind him | `meadow-far` 05-07 | under the falls, hardly there, gone after some 60 m: that there are people, no word |
 
-The page will have to say where the field is (`hear(V,{meadow:[{ring:[..]}],..})`, as for `works` and `wet`), where the gate stands and where the falls are. None of that exists yet.
+**As it is built.** The field is the plan's `farm` land, from 108 m off the town's middle on; `hear(V,{meadow:[{ring:[..]}]})` says it otherwise. Beds, LUFS in the page: grass -49 (to -45 in a gust), air -48, which fades in between 90 and 300 m from the gorge, the falls -38 at the gorge, about -44 at the gate, gone at 520 m; they come from where the gorge opens (`GROUNDS.gorge`) and go round him as he turns. Single: a swell every 15 to 50 s, a stir every 5 to 20 s, one tick every 10 to 40 s. In tall grass (the clumps set by hand, `tallIn`) about every other step takes some stalks with it, never two within .9 s. No flies, no town, no bed of insects: her verdict.
 
 ## The Haulers
 
@@ -103,7 +103,7 @@ In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings
 
 In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recordings to choose from lie in seven folders (the listener has picked from them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). `roam-ropeman.js` tells every moment already; what is cut goes into a file of its own beside `ropeman-snd.js`, held, with the same names.
 
-**Cut, heard once, redone in part, held (2027-01-02):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js`, loaded by `roam-ropeman.js`, answers the same words; while `ropemen` stands in `HELD` it is the borrowed voice. `&unheard=1` plays them.
+**Cut, heard three times, the release and the hook made a fourth time, held (2027-01-02):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js`, loaded by `roam-ropeman.js`, answers the same words; while `ropemen` stands in `HELD` it is the borrowed voice. `&unheard=1` plays them.
 
 - One crossing for each turn told, `rm-slow` below two turns a second and `rm-quick` above.
 - The cord jumps tight .25 s after `throws`, when the hook has flown (`NUMBERS.hook.flies`; if that changes, `FLIES` in the sound file goes with it). Has the hook caught him before, that jerk is the only one.
@@ -122,6 +122,8 @@ In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recording
 | `body`, `lands`, `wall` | `runner-body` | `rope-man-falls` | the body, the cord behind it, and two or three stones that knock once |
 
 ## The Quarry King
+
+**Cut and HELD** (`quarryking`): `js/quarryking-own-snd.js`, `tools/vista/sound/green/king.py`. One line switches it on, in `fight-quarryking.js`: `import {KingSound} from './quarryking-own-snd.js'`. The drag and the rope that goes round are still borrowed; on top of them his own catch, the rope leaving the ground, and one rush as the block crosses the hero. Before the roar all strands fall silent for a quarter of a second. What follows is the plan from before.
 
 He is in the project since 6094a0a (card in `design/world/first-green/creatures.md`), every sound borrowed. Which names he needs, and how many of each, stands beside each line in `js/quarryking-snd.js` (`king-breath` 8, `king-sleep` 2, `king-cough` 6, `king-roar` 1 and so on): what is cut gets those names. Two are loops, `king-rope-air` and `king-block-drag`: there above all no tone and no hum that holds a pitch. Recordings to choose from lie in eleven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). The air round the block never holds a pitch; he beats his chest once, never in time; he roars once in the whole fight.
 
@@ -143,6 +145,8 @@ What nobody has found: a cough of a large animal close by; the hum of a heavy ro
 
 ## The Bough apes
 
+**Cut and HELD** (`apes`): `js/ape-own-snd.js`, `tools/vista/sound/green/apes.py`. One line switches it on, in `roam-ape.js` (load): `import('./ape-own-snd.js')`. Four hoots, not six. Still borrowed: the arms and the throw. What follows is the plan from before.
+
 They are in the project since e5119d2 (card in `design/world/first-green/creatures.md`), every sound borrowed; the wanted ones stand beside each line in `js/ape-snd.js`. Recordings to choose from lie in eight folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). Never a laugh, never a tune: so one hoot for each warning, never the same height twice running, and never two apes' hoots so close that they make a row.
 
 | moment (name in `ape-snd.js`) | folder | how it will be cut |
@@ -162,6 +166,8 @@ What nobody has found: a cough of an ape close by and alone; palms on real earth
 `js/ape-snd.js` has one set for earth and stone alike, and one for hurt bark and cough; the cuts will want a name for each.
 
 ## The Foreman
+
+**Cut, held, not heard yet (2027-01-02):** `snd/fight/shore/fm-*`, by `tools/vista/sound/green/foreman.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md): fourth round). `js/foreman-own-snd.js` answers the same words; `fight-foreman.js` has to import it in the place of `foreman-snd.js`, and while `foreman` stands in `HELD` it is the borrowed voice. Its numbers, how often a piece of grinding, a link, a step comes, stand in `drags()`, `chain()` and `foot()`. The knock's approach is begun ahead by the times of `foreman-clips.js` (`wake` .52, `run_wind` .22): if those change, `s:wake` and `s:wind` go with them. The table below is the plan it was cut from.
 
 He is in the project since 8556df3 (card in `design/world/first-green/creatures.md`), every sound borrowed, and nothing at all fits his chain. The wanted names and numbers stand beside each line in `js/foreman-snd.js`. Recordings to choose from lie in ten folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). He has no voice; nothing of his rings.
 
@@ -188,3 +194,29 @@ What nobody has found: a sledge under load on chips; a link that breaks; eight m
 ## The waterfall in the glade
 
 Wired in `js/shore-place-snd.js` and in the game (the listener: KEEP, do not raise it). The place already says where its foot is (`place.heard.areas.fall`), so nothing is needed from Marlow. -34 LUFS at the foot, 12 dB less at 30 m, darker with every metre, gone at 64 m. 4 dB are taken out round 2 kHz, where the warnings lie. In the open country: `hear(V,{falls:[{position:[x,z],radius:3}]})`.
+
+## The town
+
+Wanted, nothing searched for or cut yet (list of Agent 189, 2027-01-02). Distances are metres out from the lift. Nothing musical. What moves and where: `gpu/town-stir.js`, `js/town-life.js`.
+
+| where | sound | at |
+|---|---|---|
+| the lift | its chains: a deep iron jerk, then a rattle that dies in 3 to 4 s | first at 15.6 s on the page clock (`uTime`), then every 41 s |
+| square | a trickle in the gutters | 11 and 19 m |
+| | thin falls | bearings 34, 50, 96.8, 168.9, 312.6 |
+| south | wheel rumble | 38 m |
+| | vats simmering | 49 and 75 m |
+| | heavy wet cloth flapping | 55-64 m |
+| | rope creak | 60.6 m |
+| east | scale creak | 60.7 m |
+| | dry chaff | 62 m |
+| north | door creak | 38 m |
+| | shutters knocking | 38-73 m |
+| | embers, and a bubbling pot | 61 m |
+| shore | gull calls from below | 50-70 m |
+| | wings | when a gull flies up |
+| | ropes and nets | 55-64 m |
+| | well bucket | 60 m |
+| west | pitch bubbling | 51.8 m |
+| | a creel dripping, and rope | 61.4 m |
+| all arms | a small iron squeak of lanterns and signs | in gusts |

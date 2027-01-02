@@ -1,13 +1,13 @@
 // THE GORGE under the town (js/place-town.js): walls of wet grey rock 46 m high with green on every ledge, a river over boulders, and water that falls from the rim. The rim is that of design/world/town.json.
 // What lies to the left and to the right of the lift is what one looks down on through the two gaps of the square: there the rock steps forward and the falls come over it (FALLS). wgsl/town-haze.wgsl hangs the mist over their feet (the same places stand there as numbers).
-import * as THREE from 'three';import {Heap,RAD,TAU,polar,dir} from './town-shapes.js';import {n3,fbm} from '../js/noise.js';import {BED,ARMS} from './town-bridge.js';import {open} from '../js/town-streets.js';
+import * as THREE from 'three';import {Heap,RAD,TAU,polar,dir} from './town-shapes.js';import {n3,fbm} from '../js/noise.js';import {BED,ARMS,RUNNELS} from './town-bridge.js';export {RUNNELS};import {open} from '../js/town-streets.js';
 const RIMS=[97,97.4,95,94,97,99,97.1,95,93,96,99,97,94.9,96,97.1,96,93.9,97,96,93,95,97.1,96,98,96,93,92,94.9,98,96];// every twelve degrees, from north over east
 // b: bearing, w: how wide, top: where it comes over the rock, out: how far the rock steps forward there
 export const FALLS=[{b:186,w:7.5,top:-9,out:15},{b:168,w:4.2,top:-5,out:7},{b:258,w:7,top:-8,out:16},{b:276,w:4,top:-5,out:6},{b:206,w:2.6,top:-5,out:4},{b:330,w:9,top:-5,out:9}];
 /* THE OVERFLOW of the town's cistern: out of a stone mouth in the side of two arms, where the square lets one look down beside the first houses, and down through the open air into the river. arm: bearing, side, t: metres out, half: from the middle of the arm to its wall */
 export const SPOUTS=[{b:150,side:-1,t:25.9,half:6.7,w:2.3},{b:294,side:1,t:25.9,half:6.7,w:2.3}];
 /* THE GUTTERS of the square run to its rim and off it: bearings where neither a hall nor an arm is in the way. The first two are on the side the eye looks from: there one sees the water go down */
-export const RUNNELS=[34,50,96.8,168.9,312.6],LIP={r:22.98,y:-.66};
+export const LIP={r:22.98,y:-.66};
 export const spout=(q,out=0,s=0)=>{const dx=Math.sin(q.b*RAD),dz=-Math.cos(q.b*RAD),o=(q.half+out)*q.side;return[dx*(q.t+s)-dz*o,dz*(q.t+s)+dx*o]};
 // islands of rock in the river, green on top: bearing, metres from the middle, how big, how much higher than wide. The four crags stand where he looks down past the square
 export const ISLES=[[236,57,7,2.1],[208,57,7,2.1],[258,38,6.5,1.8],[186,38,6.5,1.8],[181,62,6],[172,38,3.6],[196,50,4.5],[152,46,4],[203,70,6.5],[160,66,5],[262,55,5.5],[250,40,4],[276,44,3.8],[243,63,6],[270,72,6],[290,56,4.5],[222,48,4.5],[214,30,3.4],[135,58,5.5],[310,60,5],[20,58,5],[50,50,5],[95,60,5]].map(([b,r,s,h=1])=>[...polar(r,b),s,h]),MANY=ISLES.length;
