@@ -20,6 +20,7 @@ export const NUMBERS={
  keeps:[4.4,7.2],   // metres from him, those who swim (proposal)
  dry:10,patience:3, // metres from the water he must be for them to stop and chatter, and seconds until they let him go (patience: proposal)
  leash:16,          // metres beyond their own ground they follow him along the river (proposal)
+ dries:[2.5,5],     // so many seconds on land until its coat begins to dry, and until it is dry, brown and rough; in the water it is wet at once (proposal)
  ashore:7,          // no longer than so many seconds does one stay on land behind him (proposal)
  pause:[1.1,1.9],   // seconds between two attacks of the pack (proposal; never under .8)
  rests:[1.6,2.8],   // seconds one of them waits after its own blow (proposal)
@@ -28,7 +29,7 @@ export const NUMBERS={
  snap:{damage:11,push:.5/* proposal */,warns:.70,locks:.24,goes:.12,rests:.80,inner:.5,reach:2.6,arc:.5,from:2.4},
  tail:{damage:6,push:2.0,warns:.70,locks:.25,goes:.20,rests:.70,inner:.8,reach:2.6,arc:1.0,from:2.5}};
 // ================================================================================================================================================
-import {Herd} from './roam-hog.js';import {Bed} from './roam-fordcrab.js';import {give,free} from './roam-marks.js';import {create} from './otter.js';import {Sound,hears} from './otter-snd.js';
+import {Herd} from './roam-hog.js';import {Bed} from './roam-fordcrab.js';import {give,free} from './roam-marks.js';import {create} from './otter.js';import {waters,dryFrom} from './water-warns.js';import {Sound,hears} from './otter-snd.js';
 const N=NUMBERS,R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2,hyp=Math.hypot,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),does=(q,n)=>q.state==='strike'&&q.now?.name===n,NOSE=1.36,LINK=3.25/* from one nose to the next, in the line */,BEARS=.40/* so much of it lies under the face of the water: where that is deeper the water carries it, and not the ground */,WHITE=.02;
 const blow=(name,B,o)=>({name,times:[B.warns,B.locks,B.goes,B.rests],near:99/* never chosen by one of them for itself: leads() */,dmg:B.damage,push:B.push,cool:N.rests,...o});
 export const OTTER={id:'otter',name:'River otter',r:.44,h:.8,hp:N.health,open:true,apart:1.5,varies:.05,lies:9,sinks:1.8,down:.9,rises:.5,alert:.7,steps:1e9/* its feet tell for themselves */,poise:.15,
@@ -97,7 +98,7 @@ export class Family extends Bed{
  between(q,h,o){const x=h.x-q.x,z=h.z-q.z,l=hyp(x,z)||1,u=((o.x-q.x)*x+(o.z-q.z)*z)/l;return u>.5&&u<l&&Math.abs((o.x-q.x)*z-(o.z-q.z)*x)/l<.9}
  // its warning: under the water it gathers itself, and the water rises in a line towards him
  humps(q,dt){const A=q.now,u=cl(q.t/A.wind),s=Math.sin(q.face),c=Math.cos(q.face),w=this.wake;if(!w||!(dt>0))return;w.swell?.(q.x-s*1.9,q.z-c*1.9,q.face,ss(u),dt);const far=NOSE+ (A.length-NOSE)*ss(u*1.15);for(let m=NOSE;m<far;m+=.8){const x=q.x+s*m,z=q.z+c*m;if(this.deep_(x,z)>.06)w.hump(x,z,.42,.55*(.5+.5*Math.sin(m*2.4-q.t*16)),dt)}
-  const g=this.F.fx?.g;if(g&&R()<dt*40){const m=NOSE+R()*(far-NOSE),x=q.x+s*m+c*pn()*.4,z=q.z+c*m-s*pn()*.4,d=this.deep_(x,z);if(d>.05){w.froth(x,z,.2,.5*u);g.puff(x,(this.bed_(x,z)??0)+d+.03,z,pn()*.2,.4+R()*.7*u,pn()*.2,.3+R()*.2,.02+R()*.04,.45,WHITE)}}}
+  const g=this.F.fx?.g;if(g&&R()<dt*40){const m=NOSE+R()*(far-NOSE),x=q.x+s*m+c*pn()*.4,z=q.z+c*m-s*pn()*.4,d=this.deep_(x,z);if(d>.05){g.puff(x,(this.bed_(x,z)??0)+d+.03,z,pn()*.2,.4+R()*.7*u,pn()*.2,.3+R()*.2,.02+R()*.04,.45,WHITE)}}}
 
  /* ---- what becomes of it ---- */
  told(n,q,e,v){const b=q?.b;if(n==='steps'||n==='alert')return;if(n==='calls'){q.b.up=1;hears(n,q,e,v);return}
@@ -116,10 +117,13 @@ export class Family extends Bed{
   if(wet!==b.inn){b.inn=wet;if(q.speed>1||q.state==='fly'||does(q,'shoot')){if(!does(q,'shoot')){this.splash(q.x,q.z,.6,wet?30:12,wet?1.25:.7);this.say(wet?'enters':'leaves',q)}else if(!wet)this.say('slides',q)}if(!wet)b.pours=1.8;else b.ran=0}
   if(q.state==='strike'&&q.t>q.now.wind+q.now.strike&&!b.back){b.back=true;b.role=''}
   const g=this.F.fx?.g;if(!g)return;if(does(q,'shoot')&&q.t>q.now.wind+q.now.strike*.5&&q.t<q.now.wind+q.now.strike+.3&&!wet&&R()<dt*50){const u=pn()*.5;this.silt(q.x+Math.cos(q.face)*u+Math.sin(q.face)*.8,q.z-Math.sin(q.face)*u+Math.cos(q.face)*.8,.2,1.2,2)}
+  /* its coat */b.land=wet?0:(b.land||0)+dt;b.dry=wet?Math.max(0,(b.dry||0)-dt*2.5):Math.max(b.dry||0,cl((b.land-N.dries[0])/(N.dries[1]-N.dries[0])));
   if(b.pours>0){b.pours-=dt;if(R()<dt*26*b.pours){const u=pn()*.9,k=pn()*.18,s=Math.sin(q.face),c=Math.cos(q.face);g.puff(q.x+s*u+c*k,q.y+.42,q.z+c*u-s*k,pn()*.15,-.3,pn()*.15,.25+R()*.2,.014+R()*.02,.5,WHITE)}}}
  // what the ground shows: as long and as wide as what is hurt
  show(raw){const L=[];for(const q of this.beasts||[]){const A=q.now,b=q.b;if(!q.lives||q.iced||q.caught>0||q.state!=='strike'||!A||q.t>=(A.shape==='lane'?A.wind+A.strike:A.lands))continue;const Y=(x,z)=>(this.bed_(x,z)??q.y)+this.deep_(x,z);
-   if(A.shape==='lane'){if(q.t<A.wind-A.lock||!b.from)b.from=[q.x,q.z,this.lane(q,q.face,A.length),q.face];const [x,z,l,f]=b.from;L.push([b,{soft:true,x,y:Y(x,z),z,face:f,half:A.half,r:NOSE,R:l,p:cl(q.t/A.wind)}])}else L.push([b,{soft:true,x:q.x,y:Y(q.x,q.z),z:q.z,face:q.face+(A.turned||0),a:-A.arc,b:A.arc,r:A.inner,R:A.reach,p:cl(q.t/A.lands)}])}give(this.F.fx,'otter',L,raw)}
+   /* on the water it is the water that shows it, and the ground only where there is ground: js/water-warns.js */const dp=(x,z)=>this.deep_(x,z),w=this.wake;
+   if(A.shape==='lane'){if(q.t<A.wind-A.lock||!b.from)b.from=[q.x,q.z,this.lane(q,q.face,A.length),q.face];const [x,z,l,f]=b.from,m={soft:true,x,z,face:f,half:A.half,r:NOSE,R:l,p:cl(q.t/A.wind)};if(q.t<A.wind)waters(w,dp,m,raw);const r=dryFrom(dp,m,NOSE);if(r!==null)L.push([b,{...m,r,y:Y(x+Math.sin(f)*r,z+Math.cos(f)*r)}])}
+   else{const m={soft:true,x:q.x,z:q.z,face:q.face+(A.turned||0),a:-A.arc,b:A.arc,r:A.inner,R:A.reach,p:cl(q.t/A.lands)},k=(A.inner+A.reach)/2;if(dp(q.x+Math.sin(m.face)*k,q.z+Math.cos(m.face)*k)>.06)waters(w,dp,m,raw);else L.push([b,{...m,y:Y(q.x,q.z)}])}}give(this.F.fx,'otter',L,raw)}
 }
 export default {...OTTER,
  async load({ctx,n}){const [{prime}]=await Promise.all([import('./fight-fx.js')]),L=[];for(let i=0;i<n;i++)L.push(await create({assets:ctx.assets,seed:i+1}));const H=new Family(L,{...N,circles:N.keeps[0],toss:null,pairs:null});

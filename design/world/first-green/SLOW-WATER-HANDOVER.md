@@ -14,6 +14,12 @@ All three parts stand, metres 440 to 2110 of the Marshway.
 
 The face, masks and seat of the Watcher's house are Agent 188's (assets/world/green, kit.json group 17). Paints: `gpu/slow-paint.js`. Views: `harvest`, `watcher`, `brow` (on its deck), `boats`, `lid` in `js/wild/eye.js`. The reeds are Agent 188's (`assets/world/green/reeds.js`).
 
+## Done since
+- No stand-in reeds are left: low reed by the lanes is `reeds_low` made small.
+- The Glass wings live at `[567, 1773]` (five, `perches` in `slow-water.js`).
+- White rings round what only stands in a slow river are gone (`gpu/wgsl/wild-sea.wgsl`, `rim`).
+
 ## Open
+- Metres 640 to 910 and 1600 to 1660 are finished but plain: road, grass, a few stones.
 - The Green Mantis: her ground is right as it is, dry (Agent 190). The empty place in the front row, `[601.6, 1985]`, is hers, facing out of the reeds; she is not placed yet.
 - After metre 2110 the track goes on into land nobody has laid out; the thickets end there.
