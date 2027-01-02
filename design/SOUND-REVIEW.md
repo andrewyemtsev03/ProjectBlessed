@@ -680,7 +680,7 @@ Seconds are hers. In the first table from the beginning of each clip, takes coun
 | `shell-joints` | 02 FIRST: warning 2.94-3.44, 4.85-5.35, 7.67-8.17, 10.39-10.89, 12.82-13.32; the Hermit pulls 15.22-16.99. 03 for the Hermit 1.45-4.45, 9.15-10.27 | 04 21.30-21.78 | |
 | `shell-froth` | | 01 14.53-17.53, very quietly on a Ford crab | nothing for the Hermit: see "Still missing" |
 
-**The Hermit** (next to be cut. Free for the blades on his shell: `crab-shell-hit` 01 11.43, 55.52, 56.75 and 02 9.79. The melon at 19.64 has gone into the crab's breaking shell)
+**The Hermit** (cut by `tools/vista/sound/green/hermit.py`, played by `js/hermit-own-snd.js`, held: `hermit`. The blades on his shell: `crab-shell-hit` 01 11.43, 55.61, 56.82 and 02 9.79. The melon at 19.64 is the crab's breaking shell and not in here. No froth: still missing)
 
 | folder | USE | RESERVE | her words |
 |---|---|---|---|
@@ -1147,6 +1147,12 @@ Clips in the media folder. A set goes into the game when its name is taken out o
 | `crabs1-joints-claws-in-air-claws-meet-takes` (joints 0.30 to 5.50, air 7.50 to 9.10, claws 10.60 to 14.10), `crabs1-both-claws-three-times-as-in-the-game` | joints, claws | `fordcrabs` |
 | `crabs1-burst-dig-closes-takes` (burst 0.30, 2.60, 4.90, 7.20; digs 10.20, 12.20, 14.20; closes 16.90, 18.50, 20.10), `crabs1-feet-in-water-then-shell-on-pebbles-takes` (14 from 0.30, .8 s apart; several feet 12.20, 13.40, 14.60; pebbles 16.50 to 21.30), `crabs1-shell-hit-breaks-falls-takes` (hit 0.30 to 4.30; breaks 5.80, 7.30, 8.80; falls 11.00, 12.40, 13.80), `crabs1-froth-takes` (in the game hardly there) | the rest, each alone | `fordcrabs` |
 | `crabs1-a-fight-in-the-ford-then-on-pebbles` | all together; from 21.6 on dry pebbles | `fordcrabs` |
+| `hermit1-the-face-splits` (crack 2.60, halves 4.17 and 4.57), `hermit1-head-set-down-then-on-its-side-then-half-a-face-takes` (set down 0.30, 1.90, 3.50; on its side 5.80, 7.70; half a face 10.30, 13.80) | FIRST: one crack and then nothing? Is the stone that falls into the water stone before it is water? | `hermit` |
+| `hermit1-he-walks-over-slabs-then-through-wet-sand`, `hermit1-head-loose-drag-on-slab-on-wet-sand-settles-takes` (comes loose 0.30, 2.50; slab 5.40 to 12.90; wet sand 15.10 to 19.60; settles 21.80, 23.30; short and hard 25.50, 26.90, 28.30) | does the drag run on without coming round, and is it another stone than the Quarry King's? | `hermit` |
+| `hermit1-claw-jams-in-a-slab-then-in-sand-then-slab`, `hermit1-claw-on-slab-on-sand-only-set-down-splash-takes` (slab 0.30 to 3.90, sand 5.80, 7.20, 8.60, set down 10.70, 11.50, 12.30, splash 13.80, 15.40, 17.00), `hermit1-tug-joints-air-claws-meet-takes` (tugs 0.30 to 3.90, joints 5.80 to 10.60, air 12.90 to 15.60, claws 17.20, 18.00) | claw, joints | `hermit` |
+| `hermit1-feet-on-stone-feet-in-water-takes` (stone 0.30 to 6.60, .7 s apart; water 8.00 to 15.00, 1 s apart), `hermit1-blade-on-stone-on-shell-in-the-back-takes` (stone 0.30 to 3.00; shell 4.60 to 8.20; back 9.80 to 14.30, .9 s apart), `hermit1-legs-fail-then-the-fall-takes` (0.30, 1.73) | feet, blades, his end | `hermit` |
+| `hermit1-tide-and-three-waves`, `hermit1-sea-drawn-up-wave-tide-in-tide-out-takes` (drawn up 0.30, 2.50; wave 5.40, 9.00; tide in 13.30, 21.30; out 30.00, 34.20), `hermit1-water-off-the-claw-out-of-the-head-takes` (claw 0.30 to 6.00; head 8.60, 12.10, 15.60) | sea and water | `hermit` |
+| `hermit1-the-whole-fight-in-three-phases` | all together: tide out to 24, tide and wave to 41, one crack at 41.2, then without the house; he dies at 62.9 | `hermit` |
 
 In the `*-takes` clips every take is equally loud; how loud it is in the town the others say. Those of the town have his boots on stone in them to measure by and are 8 dB louder than the page. Released since: `foreman-chain`, `quarryking`, `rope-drag-third`.
 
@@ -1161,6 +1167,15 @@ New and uncut (third hand-over, 2 January 2027): 48 folders, 196 clips, 64 minut
 - `gold-chalk-steps`: no recording names chalk. Does 01 (hard dry earth) pass for it?
 
 ## Waiting for the listener's choice of a source (2 January 2027, second half)
+
+New and uncut (fourth hand-over, 2 January 2027): 16 folders, 61 clips: 7 `west-*` (the City Road) and 9 `south-*` (the Caravan Road). What we ask of her there:
+
+- `south-dry-mud-steps`: no recording names cracked mud. Does dirt with grit (01, 02) pass for plates that break, with a little of 05 on top?
+- `south-clay-steps`: is the slip in 01 (8.0 to 10.5 s) clay, or only wet earth?
+- `west-ark-timbers`: which strains of 01 and 03 are heavy timber on land, without the sea under it?
+- `south-well-drains` and `south-pit-drip`: where does a drop begin to sing?
+- `west-creek-wade` 01 lies in `diver-wades` too: who gets it, the hero or the Shell divers?
+- `hermit-drag-again` is only wanted if the Hermit's drag (`hermit1-he-walks-over-slabs-then-through-wet-sand`) is still the Quarry King's stone to her.
 
 Nothing of this is in the game. Folders in the media folder under `sources/`, one table each in [SOUND-SOURCES.md](SOUND-SOURCES.md): `glade-fall` (the waterfall in the fern glade); `green-air`, `green-insects`, `green-ferns`, `green-calls`, `green-stream`, `green-sea-above`, `green-sea-beach`, `green-litter-steps`, `green-mud-steps` (the open country, plan: [GREEN-SOUNDS.md](GREEN-SOUNDS.md)); `twin-pass`, `twin-start`, `twin-runout`, `twin-flesh`, `twin-fire` and the five of Ruinwheel's haul and Vesper Halo's point (the twin blades, plan: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md)). Asked for each: which file, and which seconds.
 

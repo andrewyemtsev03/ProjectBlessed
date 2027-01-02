@@ -3629,3 +3629,240 @@ Failed already, not here again: NO PRIMATE WAS FOUND. fs_65879 (bonobos scream a
 | `04-man-one-hard-breath.wav` | A MAN: the lowest of them | 14.8 to 16 s, 1 s | [DyingBreaths_Male](https://freesound.org/s/718904/), BaggoNotes | `fs_718904` |
 | `05-man-six-breaths-out.wav` | A MAN: six heavy breaths, hard at the front, much body (also in hauler-breath) | all of it, 14 s | [Heavy Breathing - TBDL.wav](https://freesound.org/s/620932/), Teebee_Deael | `fs_620932` |
 | `06-man-five-breaths-out.wav` | A MAN: five, very close, darker (also in hauler-breath) | all of it, 11 s | [Exhaling very close and intense](https://freesound.org/s/434830/), florianreichelt | `fs_434830` |
+
+## west-creek-wade
+
+Out of the West Gate, the City Road through the salt marsh: his steps through the shallow creek that runs over the road, ankle deep (metres 92 to 101)
+
+Heard as: nothing yet  
+Wanted: one step at a time: the boot goes in, water closes over it and runs off as it comes out; shallow, never a splash of something that falls in  
+Failed already, not here again: fs_321594 and fs_553159 (the river and the sea cover the steps), fs_563555 (a place near 352 Hz all the time), fs_627004 (wind in the microphone)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-wading-in-shallow-water.wav` | FIRST CHOICE: one person wades, some twenty steps, 300 Hz to 10 kHz, quiet between them (also in diver-wades: one owner only) | 0 to 17 s, 17 s | [Wading in Shallow Water.wav](https://freesound.org/s/342932/), ryansitz | `fs_342932` |
+| `02-splashing-footsteps.wav` | twelve steps in shallow water, closer and lower, with the weight of the foot in them | 0.6 to 9 s, 8 s | [Splashing Footsteps Shallow Water](https://freesound.org/s/861369/), ChristopherJngs | `fs_861369` |
+| `03-footsteps-water.wav` | eleven single steps on a wet floor with a film of water, thin and bright: for the edge of the creek | 0 to 9 s, 9 s | [Footsteps Water 01](https://freesound.org/s/265582/), aglinder | `fs_265582` |
+| `04-to-the-shore.wav` | a walk through shallow water, soft; low noise under 200 Hz has to come off | 0 to 22 s, 22 s | [Walking in shallow water to shore.m4a](https://freesound.org/s/612964/), sandralaughs | `fs_612964` |
+
+## west-turf-steps
+
+Out of the West Gate, the City Road through the salt marsh: his steps on soaked turf and peat beside the road
+
+Heard as: nothing yet  
+Wanted: short wet grass over soft ground: weight, then water pressed out of it; no mud that sucks, no dry rustle  
+Failed already, not here again: fs_559820 (the coat and the noise of the place are louder than the boot)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-wet-grass.wav` | FIRST CHOICE: about 27 single steps on wet grass, one a second, nothing between them; the weight is in front | 0 to 26 s, 26 s | [Footsteps on Wet Grass](https://freesound.org/s/880335/), Guy_Personface | `fs_880335` |
+| `02-marshy-ground.wav` | 28 steps on marshy ground, soft, hardly any front; quiet recording | all of it, 21 s | [footsteps marshy ground_2](https://freesound.org/s/807161/), Threes1 | `fs_807161` |
+| `03-wet-field.wav` | a quick even walk over a wet field, brighter, water in every step | 0 to 26 s, 26 s | [steps on wet field.wav](https://freesound.org/s/670305/), bruno.auzet | `fs_670305` |
+| `04-very-wet-grass.wav` | extremely wet grass, rustling and bright; a thin line near 1.1 kHz has to come out | 1 to 13 s, 12 s | [Isolated footstep sounds on extremely wet grass // Walking on wet grass w/ extremely wet rustling sounds](https://freesound.org/s/854489/), serøutōnin--deprivəd | `fs_854489` |
+| `05-long-grass-wet-ground.wav` | boots through long grass on wet ground: for where the reeds stand | 5 to 35 s, 30 s | [Walking through long grass and brush on wet ground wearing boots male](https://freesound.org/s/760861/), Whats_The_Frequency_Kennett | `fs_760861` |
+
+## west-trickle
+
+Out of the West Gate, the City Road through the salt marsh: a slow trickle, where a pool runs over into the creek, close by only
+
+Heard as: nothing yet  
+Wanted: thin, slow, single threads of water, nearly nothing; not a brook. At no place may it hold a note  
+Failed already, not here again: fs_179361 (lines at 280 Hz and 2 kHz), fs_179364 (hum at 100 Hz); fs_637977 is steadier and stronger than wanted. Brooks: green-stream, town-gutter
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-water-trickle.wav` | FIRST CHOICE: a trickle, 600 Hz to 2 kHz, gurgles one by one, quiet under it; the end is wind | 0 to 25 s, 25 s | [Water Trickle](https://freesound.org/s/363120/), TheWoodlandNomad | `fs_363120` |
+| `02-trickling-stream.wav` | fuller and a little lower, 48 s, alive, no line: the longest clean one | all of it, 48 s | [Trickling Stream](https://freesound.org/s/733226/), hargissssound | `fs_733226` |
+| `03-stream-droplets.wav` | very close, single drops in it up to 10 kHz | 0 to 11 s, 11 s | [Close-Up Stream Droplets – Flowing Water Details](https://freesound.org/s/846435/), NikoletB | `fs_846435` |
+| `04-small-splashes.wav` | six seconds that thin out into single drops: for a pool that only now and then gives some | all of it, 6 s | [water trickle small splash roomy bgsound.flac](https://freesound.org/s/454337/), kyles | `fs_454337` |
+| `05-badlands-trickle.wav` | a trickle in dry land, wide and thin | 1 to 22 s, 22 s | [Badlands, water trickling, stream, close, ALBERTA, 100315.mp3](https://freesound.org/s/575454/), TRP | `fs_575454` |
+
+## west-reeds-wind
+
+Out of the West Gate, the City Road through the salt marsh: the stands of reeds in the pools, wind from the coast
+
+Heard as: nothing yet  
+Wanted: dry blades on each other, high and fine, in slow waves; no leaves, no sea  
+Failed already, not here again: fs_411845 (an engine passes), fs_411847, fs_613960 and fs_795323 (rumble, hardly any reed); fs_844604 is in green-ferns
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-reed-in-the-wind.wav` | FIRST CHOICE: reed close by, slow waves between 1.5 and 10 kHz; short knocks of the wind under 400 Hz have to come off | 9 to 45 s, 36 s | [Juist-Hear-the-Gras, Sound of Reed in Wind](https://freesound.org/s/250815/), the_very_Real_Horst | `fs_250815` |
+| `02-roseaux.wav` | 57 s, fuller, every gust to be told from the next | 3 to 60 s, 57 s | [Roseaux.wav](https://freesound.org/s/559483/), nicotep | `fs_559483` |
+| `03-light-breeze.wav` | a light breeze in reeds and dry grass, quiet and thin | 0 to 26 s, 26 s | [A light breeze, the rustle of reeds. The rustle of dry grass](https://freesound.org/s/843069/), ReflektWave | `fs_843069` |
+| `04-wind-in-reed.wav` | stronger wind, the reed behind it | 8 to 35 s, 27 s | [Wind in reed](https://freesound.org/s/777598/), YannSauvin | `fs_777598` |
+
+## west-ark-timbers
+
+Out of the West Gate, the City Road through the salt marsh: the Ark: ribs and trestles of a great ship on its stocks, old wood at the bow, new at the stern
+
+Heard as: nothing yet  
+Wanted: thick timber that takes up a load and gives a little: one low slow creak, then long silence. Dry, on land: no water, no rocking, and no note  
+Failed already, not here again: jv_shipcreak and jv_boatdock (sliding notes), jv_shipcreak2 (a line at 603 Hz), fs_31574 (the same creak every three seconds, it rocks)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-ship-creaks.wav` | FIRST CHOICE: a film library: four or five separate strains of heavy timber, 60 Hz to 5 kHz, grain and no note | 18 to 44 s, 26 s | [G27-11-Ship Creaks.wav](https://freesound.org/s/438357/), craigsmith | `fs_438357` |
+| `02-next-to-the-mast.wav` | below deck beside the mast: many small cracks and ticks of thick wood, 200 Hz to 10 kHz; a line near 164 Hz has to come off | 7.5 to 40 s, 32 s | [Lovis ship sailboat below deck wood creaks next to mast bottom close intense cool +water sloshing.flac](https://freesound.org/s/450255/), kyles | `fs_450255` |
+| `03-large-wooden-ship.wav` | a large wooden ship, low and broad, every strain 3 s; it rocks: only single ones of it, far apart | 2 to 48 s, 46 s | [LargeWoodenShip.mp3](https://freesound.org/s/195193/), PimFeijen | `fs_195193` |
+| `04-tide-mill.wav` | an old tide mill of wood at work: drier and smaller; its low knocking under 120 Hz has to come off | all of it, 38 s | [200912_01 Woodbridge Tidemill. (edited).WAV](https://freesound.org/s/535013/), phonoflora | `fs_535013` |
+
+## west-ark-cloth
+
+Out of the West Gate, the City Road through the salt marsh: strips of sailcloth on the old ribs, they stream inland
+
+Heard as: nothing yet  
+Wanted: heavy narrow canvas in a steady wind: it pulls, shakes at the end and lies down again; each another length  
+Failed already, not here again: fs_763521 and fs_254130 (music, a harbour)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-flag.wav` | FIRST CHOICE: a heavy flag, in gusts with rests between, dark, hardly anything above 2 kHz | 6 to 22 s, 16 s | [flag.wav](https://freesound.org/s/448975/), GeorgeHopkins | `fs_448975` |
+| `02-flapping-fabric.wav` | closer, single slaps, lighter | 0 to 12 s, 12 s | [RAH_Flapping_Fabric_3.flac](https://freesound.org/s/57280/), _earthbound_ | `fs_57280` |
+| `03-sail-with-wind.wav` | a real sail, far softer; insects near 5 kHz have to come off | 66 to 91 s, 25 s | [Sailboat sail flapping with insect summer ambience](https://freesound.org/s/554439/), maryhelena.clark | `fs_554439` |
+| `04-flag-in-the-wind.wav` | a flag in gusts, close, even (also in twin-air) | 20 to 62 s, 42 s | [Flag in the wind  #1](https://bigsoundbank.com/flag-in-the-wind-1-s1632.html), Joseph Sardin | `bsb_1632` |
+
+## west-boat-knocks
+
+Out of the West Gate, the City Road through the salt marsh: the boat that waits in its pool: water under its planks, a knock on the stone now and then
+
+Heard as: nothing yet  
+Wanted: still water that moves a little under wood, and one dull wooden knock a minute  
+Failed already, not here again: jv_boathull 10.5 to 15.7 (a horn)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-water-against-a-wooden-boat.wav` | FIRST CHOICE FOR THE WATER: a film library: small lapping on planks, single | 15.9 to 24 s, 8 s | [R23-36-Water Against Wooden Boat.flac](https://archive.org/details/Red_Library_Water_2), USC School of Cinematic Arts / Sunset Editorial | `jv_boathull` |
+| `02-boat-knocks.wav` | FIRST CHOICE FOR THE KNOCK: the same boat: four dull knocks of wood at 7.5, 8.5, 9 and 10.2 s | 6.8 to 10 s, 4 s | [R23-36-Water Against Wooden Boat.flac](https://archive.org/details/Red_Library_Water_2), USC School of Cinematic Arts / Sunset Editorial | `jv_boathull` |
+| `03-small-boat-lapping.wav` | a small boat, denser; rumble under 150 Hz (also in wet-water) | 0 to 40 s, 40 s | [Venise_small_Boat_Lapping_water](https://freesound.org/s/843246/), nicotep | `fs_843246` |
+| `04-boat-at-a-dock.wav` | a film library: five knocks at a dock, harder; what follows them slides in notes and is left out | 1.8 to 4 s, 2 s | [BOATMisc-CREAKS_Boat creaking; moving against dock_CS_USC.flac](https://archive.org/details/SSE_Library_BOATS), USC School of Cinematic Arts / Sunset Editorial | `jv_boatdock` |
+
+## south-dry-mud-steps
+
+Out of the South Gate, the Caravan Road: his steps on cracked mud, plates of it that lie loose where water stood
+
+Heard as: nothing yet  
+Wanted: the plate breaks dry and thin under the weight, small crumbs slide; firm earth under it. Not gravel, not shards  
+Failed already, not here again: fs_813374 (a line at 280 Hz), fs_529692 (wind), jv_dirtuneven (noise of the place). No recording names cracked mud; gold-chalk-steps 01 is the nearest relative and the East road's
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dirt-with-grit-2.wav` | FIRST CHOICE: fourteen single steps on dirt with grit, short front, crumbs after it, 200 Hz to 15 kHz, silence between | all of it, 9 s | [Footsteps_Gravel+Dirt_2](https://freesound.org/s/571954/), Joao_Janz | `fs_571954` |
+| `02-dirt-with-grit-1.wav` | the same ground, twenty steps, slower roll, more crumbs | all of it, 13 s | [Footsteps_Gravel+Dirt_1](https://freesound.org/s/571955/), Joao_Janz | `fs_571955` |
+| `03-dirt-with-grit-4.wav` | the same, quicker, harder fronts: the run | all of it, 9 s | [Footsteps_Gravel+Dirt_4](https://freesound.org/s/571952/), Joao_Janz | `fs_571952` |
+| `04-crunchy-thuds.wav` | five very heavy ones, dull, with a dry top: for the weight | all of it, 3 s | [Heavy Footsteps | Crunchy Thuds](https://freesound.org/s/854190/), GammaGool | `fs_854190` |
+| `05-crunch-on-dirt.wav` | a forest floor: small sharp breaks on top: only for the plate that breaks | all of it, 19 s | [foley, forest footsteps, crunch, dirt](https://freesound.org/s/869611/), camdenavenue | `fs_869611` |
+
+## south-clay-steps
+
+Out of the South Gate, the Caravan Road: his steps on the wet clay stair and the benches of the pits
+
+Heard as: nothing yet  
+Wanted: dense, smooth, cohesive: the weight sinks a finger deep, a short suction as the boot comes free, sometimes it slips a hand's breadth. No water, no clap  
+Failed already, not here again: fs_692537 (noise), fs_888367 (by hand, wet all the time). The mud that passed as a direction is green-mud-steps-2; its first choice stays the ferns'
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-through-mud-then-slipping.wav` | FIRST CHOICE: eight dull steps on soft ground, then at 8 to 10.5 s the boot slips: the one recording that has the slipping | 0.5 to 14 s, 14 s | [Hiking on Soft Ground 1 - Through Mud Then Slipping](https://freesound.org/s/349082/), Yoyodaman234 | `fs_349082` |
+| `02-slowly-over-mud.wav` | five slow steps, one every 2.7 s, a long press and a release; small birds above 3 kHz have to come off | 49 to 62 s, 13 s | [Slowly walking over mud](https://freesound.org/s/413841/), felix.blume | `fs_413841` |
+| `03-mud-squelch.wav` | by hand: thirteen single suctions, small and sticky: only for the boot that comes free | 0 to 11 s, 11 s | [MudSquelch.wav](https://freesound.org/s/207142/), ahill86 | `fs_207142` |
+| `04-walking-in-wet-mud.wav` | a walk in wet mud, thinner and quicker; people far behind | 16 to 55 s, 39 s | [Rosentreterbecken_WalkingInMud_WetWalking](https://freesound.org/s/854300/), SMKoski02 | `fs_854300` |
+| `05-rubber-boots-deep.wav` | deep and slow, each step in and out (also in green-mud-steps) | 2 to 13 s, 11 s | [rubber boots in mud.wav](https://freesound.org/s/670850/), bruno.auzet | `fs_670850` |
+
+## south-pit-drip
+
+Out of the South Gate, the Caravan Road: one drop falls into the water at the bottom of the clay pit
+
+Heard as: nothing yet  
+Wanted: one dull round drop every few seconds into still water between walls of clay: close, no echo of a cave, no two alike  
+Failed already, not here again: fs_419741 (echo that sings at 495 Hz), fs_139748 (the same drop every 0.4 s); more in cave-drops-2 and crane-drips
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-water-drip.wav` | FIRST CHOICE: fifteen single drops, 2 to 4 s apart, low and full, quiet between; a hum near 305 Hz has to come off | all of it, 42 s | [sfx_waterdrip.wav](https://freesound.org/s/530730/), FairSonicStudio | `fs_530730` |
+| `02-water-drops.wav` | close and brighter, one every 1.4 s; each has a little near 500 Hz (also in cave-drops-2) | all of it, 20 s | [Water drops  #1](https://bigsoundbank.com/drops-of-water-1-s1384.html), Joseph Sardin | `bsb_1384` |
+| `03-drips-into-water.wav` | lively, each another; a line at 352 Hz (also in crane-drips) | all of it, 33 s | [AAD WATER DRIPPING INTO WATER](https://freesound.org/s/815419/), AwenAudio | `fs_815419` |
+| `04-giant-cave-drips.wav` | very low, but with the echo of a cave: only if the pit is to be deep | 0 to 40 s, 40 s | [Drips, Giant Cave Drips, Slow](https://freesound.org/s/870748/), CHallSmith | `fs_870748` |
+
+## south-dye-drips
+
+Out of the South Gate, the Caravan Road: cloth over its pole in the dye bath, and what it lets fall
+
+Heard as: nothing yet  
+Wanted: heavy wet cloth: single drops that come slower and slower, now and then a handful; once it is moved  
+Failed already, not here again: fs_528477 (wind, the drops are hardly there); town-vats and town-wet-cloth are the town's
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-drips-on-cloth.wav` | FIRST CHOICE: single drops on wet cloth, and three times a small gush that thins out, at 12, 27 and 36 s; nothing else in it | all of it, 40 s | [WATER_Drips-On-Carpet-Bathmat_Bathroom_Clean_Stereo_01](https://freesound.org/s/783810/), roisin.gleeson | `fs_783810` |
+| `02-wet-cloth.wav` | wet cloth is handled, wrung and laid down | 0 to 34 s, 34 s | [wet cloth.wav](https://freesound.org/s/391125/), Alexbuk | `fs_391125` |
+| `03-cloth-wrung.wav` | a cloth wrung, single splashes; a phone, noise under 500 Hz (also in town-creel-drip) | 3.5 to 20 s, 16 s | [WATRDrip-Samsung Galaxy Smartphone, MCU_Cloth, Wet, Wring Out_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water), Nicholas A. Judy | `jv_wringcloth` |
+
+## south-well-drains
+
+Out of the South Gate, the Caravan Road: the baths drain to the middle: a thread of water falls into the black well
+
+Heard as: nothing yet  
+Wanted: a thin thread from several sides into something deep and dark, heard only at its kerb; it stops and comes again  
+Failed already, not here again: fs_381419 (a line at 305 Hz), fs_637977 (too even)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dripping-in-a-well.wav` | FIRST CHOICE: a real well, dense dripping from all sides, no line (also in crane-drips, where it is the last choice) | 2 to 36 s, 34 s | [WATER DRIPPING IN WELL LR.WAV](https://freesound.org/s/535849/), shamanth.nag | `fs_535849` |
+| `02-down-a-drain.wav` | water goes down a drain in spurts and stops between them; lines at 800 and 1,270 Hz have to come out | 18 to 60 s, 42 s | [water-down-drain.aif](https://freesound.org/s/125309/), alienistcog | `fs_125309` |
+| `03-trickle-on-a-hard-floor.wav` | thin and high (also in town-gutter) | 0 to 9 s, 9 s | [water trickle run onto floor from ice melt leaky faucet tap gutter drain.wav](https://freesound.org/s/452664/), kyles | `fs_452664` |
+
+## south-cloth-lines
+
+Out of the South Gate, the Caravan Road: dyed cloth on lines, high, and the lashes laid out on the earth, whose free ends lift
+
+Heard as: nothing yet  
+Wanted: wide, heavy, slow: one fold goes through the whole cloth; on the earth only a low dry slide and a flap  
+Failed already, not here again: town-wet-cloth is the town's: 01 18.36-19.34, 02 17.46-18.19, 04 0.76-2.45 are used
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-clothesline-gently.wav` | FIRST CHOICE: cloth on a line in light wind, slow, rests between; the brother of town-wet-cloth 01 | all of it, 34 s | [Cloth Flapping On A Clothesline Gently](https://freesound.org/s/330639/), leonelmail | `fs_330639` |
+| `02-heavy-cloth-flutters.wav` | a film library: heavy cloth in steady wind, full, 100 Hz to 2 kHz: for a gust | 0.5 to 28 s, 28 s | [R27-32-Heavy Cloth Fluttering or Torch.flac](https://archive.org/details/Red_Library_Foley_Props_5), USC School of Cinematic Arts / Sunset Editorial | `jv_clothflutter` |
+| `03-heavy-cloth-shaken.wav` | a film library: heavy cloth, single strokes and long ones (other seconds than in town-wet-cloth); something like a voice at 25 to 27 s must not get into a cut | 13 to 43 s, 30 s | [R26-10-Shaking Heavy Cloth.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_heavycloth` |
+| `04-cloth-moved-by-hand.wav` | dry cloth moved, short and light: for the free end on the ground | 0 to 44 s, 44 s | [Wild Cloth Movement for Foley](https://freesound.org/s/870604/), CHallSmith | `fs_870604` |
+
+## south-kiln-fire
+
+Out of the South Gate, the Caravan Road: the potters' kiln: fire behind brick, heard at its mouth
+
+Heard as: nothing yet  
+Wanted: wood burns deep inside: soft ticks and cracks, a low breath of the draught; not a camp fire  
+Failed already, not here again: fs_624425 (a hum at 141 Hz, 26 dB), jv_furnaceflame and jv_furnace2 (one even roar), fs_386167 (gas); the town's embers are town-embers
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-pottery-kiln.wav` | FIRST CHOICE: a real wood-fired pottery kiln: dry cracks, many sizes, the draught under them very quiet, no line | all of it, 65 s | [Anagama Kiln Pottery Fire](https://freesound.org/s/761354/), nicotep | `fs_761354` |
+| `02-closed-stove.wav` | wood burns in a closed stove: duller, behind iron; 234 Hz has to come out | 2 to 20 s, 18 s | [closed_wood_stove_heating_up_01.flac](https://freesound.org/s/624429/), wwstudioswastaken | `fs_624429` |
+| `03-fire-close.wav` | close, sharper (also in town-embers) | all of it, 36 s | [Fire, Foley](https://bigsoundbank.com/fire-foley-s3322.html), Joseph Sardin | `bsb_3322` |
+
+## south-wheel-strips
+
+Out of the South Gate, the Caravan Road: the wheel to which every caravan ties a strip of its colour
+
+Heard as: nothing yet  
+Wanted: many small narrow strips, each by itself, quick and light, they rest when the wind rests  
+Failed already, not here again: nothing
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-flag-rustle.wav` | FIRST CHOICE: seven seconds of small cloth, close, quick, 200 Hz to 3 kHz | all of it, 7 s | [Flag Rustle 1, Foley, Close, Active](https://freesound.org/s/870601/), CHallSmith | `fs_870601` |
+| `02-flapping-fabric-quiet.wav` | the calmer middle of the recording in west-ark-cloth 02: thin strokes, each alone | 12 to 28 s, 16 s | [RAH_Flapping_Fabric_3.flac](https://freesound.org/s/57280/), _earthbound_ | `fs_57280` |
+
+## south-dust-wind
+
+Out of the South Gate, the Caravan Road: dry wind over red earth, a little dust in it
+
+Heard as: nothing yet  
+Wanted: a broad soft breath that comes and goes, grains along the ground at its end; no whistle, no desert storm  
+Failed already, not here again: fs_133487 (a voice, steps), fs_763521 (music); jv_windgust is in north-stack-wind and has a thin whistle near 3 kHz
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dunes-1.wav` | FIRST CHOICE: wind over dry sand, the grains to be heard above 2 kHz, even | 1 to 21 s, 20 s | [Desert sand - Dune atmosphere](https://freesound.org/s/825860/), Vrymaa | `fs_825860` |
+| `02-dunes-2.wav` | the same place: four gusts, 13 s apart, each comes and goes; it was cleaned, some of the quiet places sound washed | 66 to 119 s, 53 s | [Desert sand - Dune atmosphere](https://freesound.org/s/825860/), Vrymaa | `fs_825860` |

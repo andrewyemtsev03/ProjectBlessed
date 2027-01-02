@@ -830,5 +830,122 @@
   "jv_woodfoley": [
    "crab-claws-meet 02"
   ]
+ },
+ "hermit": {
+  "bsb_1445": [
+   "hermit-tide 05"
+  ],
+  "bsb_1447": [
+   "hermit-tide 04"
+  ],
+  "fs_177017": [
+   "hermit-back-hit 05"
+  ],
+  "fs_209818": [
+   "hermit-splits 05"
+  ],
+  "fs_268055": [
+   "hermit-foot 01"
+  ],
+  "fs_363119": [
+   "hermit-water-runs-off 06"
+  ],
+  "fs_381645": [
+   "hermit-claw-strikes 03"
+  ],
+  "fs_390006": [
+   "crab-feet-in-water 05"
+  ],
+  "fs_403648": [
+   "shell-joints 02"
+  ],
+  "fs_431627": [
+   "crab-feet-in-water 04"
+  ],
+  "fs_488660": [
+   "hermit-falls 01"
+  ],
+  "fs_508178": [
+   "hermit-water-runs-off 04"
+  ],
+  "fs_528834": [
+   "hermit-back-hit 01"
+  ],
+  "fs_567701": [
+   "hermit-claw-strikes 02",
+   "hermit-falls 02"
+  ],
+  "fs_583348": [
+   "hermit-stone-into-water 02"
+  ],
+  "fs_611460": [
+   "shell-joints 03"
+  ],
+  "fs_626405": [
+   "hermit-claw-strikes 05"
+  ],
+  "fs_635045": [
+   "hermit-back-hit 02"
+  ],
+  "fs_737644": [
+   "hermit-stone-into-water 01"
+  ],
+  "fs_755522": [
+   "hermit-splits 03"
+  ],
+  "fs_770033": [
+   "hermit-foot 04"
+  ],
+  "fs_841318": [
+   "crab-shell-hit 01"
+  ],
+  "fs_843339": [
+   "hermit-splits 02"
+  ],
+  "fs_844329": [
+   "hermit-drag 03"
+  ],
+  "fs_877025": [
+   "hermit-back-hit 03"
+  ],
+  "fs_877026": [
+   "hermit-back-hit 04"
+  ],
+  "fs_98451": [
+   "hermit-stone-into-water 03"
+  ],
+  "jv_bigdrag": [
+   "hermit-drag 02"
+  ],
+  "jv_fourwaves": [
+   "hermit-wave 03"
+  ],
+  "jv_heavystone": [
+   "hermit-sets-down 01"
+  ],
+  "jv_nutshells": [
+   "crab-shell-hit 02"
+  ],
+  "jv_slowwaves": [
+   "hermit-tide 01"
+  ],
+  "jv_stonewall": [
+   "hermit-claw-strikes 01",
+   "hermit-stone-hit 03"
+  ],
+  "jv_tarp": [
+   "crab-claws-air 02"
+  ],
+  "jv_thunderwaves": [
+   "hermit-wave 01"
+  ],
+  "jv_toolstone": [
+   "hermit-stone-hit 02"
+  ],
+  "jv_tubsplash": [
+   "hermit-stone-into-water 04",
+   "hermit-water-runs-off 01",
+   "hermit-water-runs-off 02"
+  ]
  }
 }
