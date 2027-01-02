@@ -1,6 +1,6 @@
 // The Mason (id: mason) in the fight: his clips, his blocks as things nobody walks through, every mark on the ground, and what stone does to stone. His rules and THE OWNER'S NUMBERS: mason-rules.js. How they meet the fight: fight-great.js. cast, enter, Mind, Sound: as in fight-foe.js.
 // A PLACE may say where his blocks stand: place.masonBlocks=[{x,z,yaw,stage 0 rough | 1 hewn | 2 a face}], at most four. Else they are laid round his spot (LAID), each only where the ground is free
-import * as THREE from 'three';import {GreatMind,castGreat,enterGreat} from './fight-great.js';import {Mason,LENGTH,MASON,BLOWS} from './mason-rules.js';import {cl,turn} from './great-rules.js';import {MasonSound} from './mason-snd.js';import {stage} from './fight-cast.js';import {prime} from './fight-fx.js';
+import * as THREE from 'three';import {GreatMind,castGreat,enterGreat} from './fight-great.js';import {Mason,LENGTH,MASON,BLOWS} from './mason-rules.js';import {cl,turn} from './great-rules.js';import {MasonSound} from './mason-own-snd.js';import {stage} from './fight-cast.js';import {prime} from './fight-fx.js';
 export {MasonSound as Sound};
 const R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2,hyp=Math.hypot;
 /* seen from him at his work, metres: to his left, behind him; turned so much more; how far it has come (proposal: four, and one is begun) */

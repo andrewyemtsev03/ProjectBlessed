@@ -9,6 +9,7 @@ export const NUMBERS={
  health:45,         // two light strokes of the longsword, one good one. The hero has 100
  size:1,            // 1: 1.9 metres from nose to rump, .95 at the shoulder
  varies:.08,        // one is so much larger or smaller than another
+ coughs:40,         // metres at which one of them lifts its head and coughs, once: the first he knows of them. It coughs again only after he has been half as far away again
  wakes:10,          // metres at which they have him, lying; from `hears` on also behind a wall
  hears:6,
  rises:.28,         // seconds it takes one to get on its feet
@@ -48,7 +49,9 @@ export class Pride extends Herd{
   (q?.voice||v)?.hear(n,q?{id:q.id,x:q.x,z:q.z,...e}:e)}
  // off its stone, dead, it comes down beside it
  ends(q,b){const B=q.b.bed;super.ends(q,b);if(B?.h>.2&&q.fly){const to=q.pack.place(q.x+q.fly.v[0]*.4,q.z+q.fly.v[2]*.4),t=.45;q.fly.to=to;q.fly.up=Math.max(q.fly.up,B.h);q.fly.v=[(to[0]-q.x)/t,1.6,(to[1]-q.z)/t]}q.b.bed=q.b.hop=q.b.pin=null}
- step(dt,raw,beasts){for(const q of beasts)if(q.b.q!==q)this.meets(q);super.step(dt,raw,beasts);if(!(dt>0))return;for(const q of beasts){const b=q.b;if(q.lives){if(b.bed)this.beds(q,dt);this.aims(q);const on=q.state==='strike'&&q.t>=q.now?.wind;if(on&&!b.sprung){q.voice?.hear('springs',{id:q.id,x:q.x,z:q.z});this.earth(q.x,q.y,q.z,-Math.sin(q.face),-Math.cos(q.face),.25)}b.sprung=on}}}
+ step(dt,raw,beasts){for(const q of beasts)if(q.b.q!==q)this.meets(q);super.step(dt,raw,beasts);if(!(dt>0))return;this.warns(beasts);for(const q of beasts){const b=q.b;if(q.lives){if(b.bed)this.beds(q,dt);this.aims(q);const on=q.state==='strike'&&q.t>=q.now?.wind;if(on&&!b.sprung){q.voice?.hear('springs',{id:q.id,x:q.x,z:q.z});this.earth(q.x,q.y,q.z,-Math.sin(q.face),-Math.cos(q.face),.25)}b.sprung=on}}}
+ // long before they have him: one cough over the open ground
+ warns(beasts){for(const P of new Set(beasts.map(q=>q.pack))){if(P.mode!=='calm')continue;const h=P.W.hero,d=hyp(h.x-P.area.x,h.z-P.area.z);if(d>N.coughs*1.5)P.coughed=false;if(P.coughed||d>N.coughs||h.down)continue;const L=P.live,q=L[L.length*R()|0];/* before the page may sound nobody would hear it */if(!q?.voice?.c)continue;P.coughed=true;q.role='looks';q.voice.hear('coughs',{id:q.id,x:q.x,z:q.z});P.note('coughs',{id:q.id,far:+d.toFixed(1)})}}
  show(){}
 }
 export default {...SUNCATS,

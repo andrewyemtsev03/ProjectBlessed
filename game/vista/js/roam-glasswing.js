@@ -25,7 +25,7 @@ export const NUMBERS={
  dart:{damage:9,push:.5/* proposal */,warns:.80,locks:.30,goes:.45,rests:.90,length:10,half:.5,from:4,to:10},
  two:{damage:9,push:.5/* proposal */,warns:1.00,locks:.35,goes:.45,rests:1.10,length:10,half:.5,from:4,to:10,alive:4/* so many must still fly */,angle:[1.15,2.0]/* radians between the two lanes; a right angle is 1.57 (proposal) */}};
 // ================================================================================================================================================
-import {Herd} from './roam-hog.js';import {Bed} from './roam-fordcrab.js';import {give} from './roam-marks.js';import {create} from './glasswing.js';import {Sound,hears} from './glasswing-snd.js';
+import {Herd} from './roam-hog.js';import {Bed} from './roam-fordcrab.js';import {give} from './roam-marks.js';import {create} from './glasswing.js';import {Sound,hears} from './glasswing-own-snd.js';
 const N=NUMBERS,R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2,hyp=Math.hypot,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),NOSE=.6;
 const blow=(name,B)=>({name,air:true,times:[B.warns,B.locks,B.goes,B.rests],shape:'lane',length:B.length,half:B.half,nose:NOSE,near:B.from,from:B.to,dmg:B.damage,push:B.push,cool:N.rests});
 export const GLASSWING={id:'glasswing',name:'Glass wing',r:.55,h:.5,hp:N.health,light:true,open:true,apart:2.2,varies:.05,lies:8,sinks:1.4,down:.7,rises:.5,steps:1e9,back:.6,
