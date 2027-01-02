@@ -31,6 +31,8 @@ export const VIEWS={
  quarryking:{rest:{pitch:25,dist:16,fov:52,max:28},fight:{pitch:43,dist:17.5,fov:43,max:32}},
  /* a sledge with a team of fourteen metres, and lanes of sixteen: one has to see the ropes to know where it goes */
  foreman:{rest:{pitch:27,dist:19,fov:50,max:32},fight:{pitch:45,dist:20.8,fov:42,max:36}},
+ /* legs nine metres across, a roll of six and a wave of fourteen: far enough back to see the slabs round him */
+ hermit:{rest:{pitch:30,dist:18,fov:50,max:32},fight:{pitch:45,dist:20,fov:42,max:36}},
  barnhogs:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:14.6,fov:43,max:28}},
  /* the old view of this field: the burning ring lying wide in the dark, the red moon over it. She wakes against the sky. In the fight near and steep: her body lies two metres high all round him, and he has to be seen over it; going back a little for both heads is hers (gpu/foes/serpent-fx.js) */
  serpent:{rest:{pitch:21,dist:14.5,fov:56,max:22},wake:{pitch:31,dist:13,fov:50,max:22},fight:{pitch:46,dist:14,fov:41,max:22}},
