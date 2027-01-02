@@ -10,7 +10,7 @@ const CHAIN=!held('foreman-chain');
 export const LIST={'fm-knock':4,'fm-near':4/* the same four, .04 s before */,'fm-inhale':3,'fm-tight':3,'fm-strain':3,'fm-go':12,'fm-low':3,'fm-chips':3,'fm-start':3,'fm-stop':3,'fm-swing':2,'fm-staff':3,'fm-crash':3,'fm-side':3,...(CHAIN?{'fm-chain':5/* 3 and 4: single links, now and then */,'fm-loose':2,'fm-taut':3,'fm-part':2}:{'club-scrape':3,'club-crack':1,'club-thud':3}),'fm-cloak':4,'fm-wide':2,'fm-shell':4,'fm-chipped':4,'fm-foot':6,'fm-march':8,'fm-slip':2,'fm-knees':1,'fm-fall':2,
  'hl-breath':10,'hl-stamp':3,'hl-strain':3,'hl-step':12,'hl-soft':8,'hl-cut':3,'hl-leaf':4,'hl-down':7,'hl-dry':7,'tyrant-flesh':5,'runner-body':3};
 /* the chain: her own links, or what was there before */const C=(L,was)=>CHAIN?L:was;
-const F=(n,o)=>['fm-'+n,o],U=(a,b)=>a+(b-a)*Math.random(),many=Q=>Math.sqrt((Q.m?.alive?.length??8)/8),NEAR=.042;
+/* wood and stone: hard and dry, nothing into the echo */const DRY=/^(knock|near|staff|chipped|crash|side)$/,F=(n,o)=>['fm-'+n,DRY.test(n)?{w:0,...o}:o],U=(a,b)=>a+(b-a)*Math.random(),many=Q=>Math.sqrt((Q.m?.alive?.length??8)/8),NEAR=.042;
 export const SAYS={
  /* the staff comes down: its contact is the frame of the knock (foreman-clips.js: wake .52, run_wind .22), so these .04 s before it are begun ahead of it */
  's:wake':[F('near',{wait:.988-NEAR,far:20,gap:0})],'s:wind':(k,Q)=>Q.m?.f.move==='run'?[F('near',{at:.22,wait:-NEAR,far:20,gap:0,wind:1})]:[],
@@ -22,7 +22,7 @@ export const SAYS={
  round:[F('swing',{g:1.15,far:34,gap:0}),F('shell',{g:.9,far:12})],parts:C([F('part',{g:1.1,far:36,gap:0,vary:.01})],[['club-crack',{g:1.7,r:.8,far:36}],['club-scrape',{g:1,r:1.5,wait:.10,gap:0}],['club-thud',{g:.9,r:1.3,wait:.25}]]),
  jumps:[F('cloak',{g:1.1,far:16}),F('shell',{g:.8,far:12,wait:.05})],down:[F('knees',{g:1.25,r:1.08,far:26})],knees:[F('knees',{g:1,far:26})],fall:[F('fall',{g:1.1,far:30})],
  step:[F('foot',{foot:1,g:1,far:14})],hit:k=>[['tyrant-flesh',{gap:.03,far:16,r:1.2,g:(.7+.2*k)*behind()}],F('cloak',{g:.4,far:12,gap:.4})],hits:[['runner-body',{g:.9}]],
- h_breath:[['hl-breath',{g:.7,far:8,gap:.2,most:2,must:false}]],h_stamp:[['hl-stamp',{g:1.1,gap:.3,far:20}]],h_body_down:[['hl-down',{g:1.1,gap:.09,far:14,most:4}],['hl-dry',{g:1,gap:.09,far:14,most:3}]],h_knees:[['hl-down',{g:.5,r:1.1,gap:.09,far:12}]],
+ h_breath:[['hl-breath',{g:.7,far:8,gap:.2,most:2,must:false}]],h_stamp:[['hl-stamp',{w:0,g:1.1,gap:.3,far:20}]],h_body_down:[['hl-down',{g:1.1,gap:.09,far:14,most:4}],['hl-dry',{w:0,g:1,gap:.09,far:14,most:3}]],h_knees:[['hl-down',{g:.5,r:1.1,gap:.09,far:12}]],
  cut:[['hl-cut',{g:1.3,far:20,gap:0}],['hl-strain',{g:.6,far:10,wait:.05}]],shoves:[['hl-leaf',{g:1.3,far:12,gap:.05}]]};
 export class OwnForemanSound extends GreatSound{
  constructor(ear){super(ear,LIST,SAYS);this.goes=null;this.pieces=new Set();this.step_=-9;this.bare=0}

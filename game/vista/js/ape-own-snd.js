@@ -10,7 +10,7 @@ export const LIST={'ape-hoot':2,'ape-cough':4,'ape-hurt':4,'ape-palm':12,'ape-tr
 export class ApeSound extends ShoreSound{
  constructor(ear){super(ear,LIST,12);this.reach=new Map()}
  hard(at){return!!at&&HARD.has(this.ear.under?.(at[0],this.y??0,at[1])??this.ear.w?.place?.under?.(at[0],at[1]))}
- hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0,a=this.blow(e),S=(n,o)=>this.say(n,{at,far:10,w:.08,...o}),on=n=>this.hard(at)?n+'-stone':n;
+ hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0,a=this.blow(e),S=(n,o)=>this.say(n,{at,far:10,w:/-stone$/.test(n)?0/* hard and dry: nothing into the echo */:.08,...o}),on=n=>this.hard(at)?n+'-stone':n;
   if(name==='steps')S(on('ape-tread'),{g:(e.run?.42:.26)*(.8+.4*R()),r:.88/* a sole: broader than the hand */,gap:.04,most:4,far:7,vary:.08});
   else if(name==='palms')S(on('ape-tread'),{g:(e.run?.6:.36)*(.8+.4*R()),r:1.06,gap:.04,most:4,far:8,vary:.08});
   else if(name==='slaps')S(on('ape-palm'),{g:1.25,gap:.05,most:3,far:14,vary:.07});
@@ -27,7 +27,7 @@ export class ApeSound extends ShoreSound{
   else if(name==='struck'){if(e.iced)return this.met(at,e,.5,1.1);if(e.dies)this.untell(e.id);this.met(at,e,.42,1);if(!e.dies)S('ape-hurt',{g:.8,gap:.18,most:1,far:13,must:true,vary:.05})}
   else if(name==='dies')this.untell(e.id);
   else if(name==='body')S('ape-dead',{g:.9,gap:.07,most:3,far:13,w:.12,must:true});
-  else if(name==='lands'||name==='wall'){if(v>1.2)S(name==='wall'||!this.hard(at)?'ape-land':'ape-land-stone',{g:.45+.09*Math.min(8,v),gap:.07,most:3,far:13,w:.12,must:true})}}
+  else if(name==='lands'||name==='wall'){if(v>1.2)S(name==='wall'||!this.hard(at)?'ape-land':'ape-land-stone',{g:.45+.09*Math.min(8,v),gap:.07,most:3,far:13,...(name!=='wall'&&this.hard(at)?{}:{w:.12}),must:true})}}
  calm(beasts,dt){this.idle(beasts,dt,12,[6,14],L=>{const b=L[R()*L.length|0];if(b)this.hear('coughs',{x:b.x,z:b.z})})}
 }
 export const Sound=held('apes')?Borrowed:ApeSound;
