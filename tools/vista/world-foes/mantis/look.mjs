@@ -1,7 +1,7 @@
 // The Green Mantis in the running game, out of sight: node look.mjs part,part   -> pictures in $OUT. Parts: hidden cut leaf kick arm die rules
 import {roam} from '../../roam/lib.mjs';import {mkdirSync} from 'node:fs';import {fileURLToPath as F} from 'node:url';
 const want=(process.argv[2]||'hidden').split(','),OUT=process.env.OUT||F(new URL('shots/',import.meta.url));mkdirSync(OUT,{recursive:true});
-const g=await roam({place:'mantis',query:'enemy=mantis&shake=0',size:'1600x900',tier:'High',limit:+process.env.LIMIT||110}),{p}=g;try{
+const g=await roam({place:'mantis',query:'enemy=mantis&shake=0',size:'1600x900',tier:'High',limit:+process.env.LIMIT||110}),{p}=g;try{p.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url().replace(/^.*?\/js\//,''))});
  const shot=async n=>{await p.screenshot({path:`${OUT}/${n}.jpg`,type:'jpeg',quality:90});process.emit('director:test-active')},ev=(f,...a)=>p.evaluate(f,...a);
  await ev(()=>{const F=FIGHT;VISTA.hold();window.L=F.him.alone[0];window.M=L.M;window.m=M.m;window.B=M.body;window.GO=(sec,go=null,stop=null)=>{F.auto=()=>go?go(F):[0,0];let i=0;for(;i<sec*60;i++){F.hp=100;VISTA.frames(1);if(stop?.())break}return i/60};
   window.PUT=(d,a=0)=>{const f=m.f,o=f.face+a,x=f.x+Math.sin(o)*d,z=f.z+Math.cos(o)*d;ROAM.put(x,z,Math.atan2(f.x-x,f.z-z))};window.QUIET=()=>{m.decide=()=>{}};window.FREE=()=>{delete m.decide};window.UP=()=>{if(m.asleep){m.rouse('near');GO(3,null,()=>m.f.state==='hunt')}QUIET()};

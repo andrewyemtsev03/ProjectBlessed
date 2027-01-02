@@ -10,8 +10,7 @@ export const HUNTER={
  half:.50,                 // below this share he has a second spear, and throws both
  open:4,                   // metres a second in the open
  hidden:6,                 // from fern to fern
- stays:4,                  // longer than that he does not stay in the open; thrusts that have begun he ends
- late:2.5,                 // after so long out there he begins no more thrusts while a fern is left (proposal)
+ stays:4,                  // longer than that he does not stay in the open while a fern is left. He counts beforehand: what would take longer he begins from a nearer fern
  turn:{left:6,right:6},    // radians a second (proposal)
  follows:.55,              // how fast he turns after you from one thrust to the next, radians a second: go round his front hand (proposal)
  cool:[1.1,.8],            // seconds between two things he does, above half and below (proposal)
@@ -22,7 +21,7 @@ export const HUNTER={
  ferns:{hp:60/* two strokes of a longsword (proposal) */,reels:1.25/* cut out of it he reels so long (proposal) */,moves:3.2/* so long the fern he has run into goes on moving (proposal) */,best:7.5/* so far from you he likes to sit (proposal) */},
  moves:{
   // wind: the whole tell   lock: how much of its end is fixed   out: the strike   rest: he is open
-  spear:{from:5/* the card: 6 (proposal) */,to:10.5,wind:1.00,again:.80/* the second one below half */,lock:.35,out:.25,rest:1.30,shape:'lane',len:10,half:.40,dmg:26,push:1.3},
+  spear:{from:6,to:10.5,wind:1.00,again:.80/* the second one below half */,lock:.35,out:.25,rest:1.30,shape:'lane',len:10,half:.40,dmg:26,push:1.3},
   three:{to:3.4,           wind:.80, lock:.28,out:.10,rest:1.20,shape:'lane',len:3.6,half:.35,dmg:14,push:.7},
   change:{                 wind:.60, lock:0,  out:.50,rest:0,   shape:'none'}}
 };
@@ -37,7 +36,7 @@ export class Hunter extends Great{
  reset(){const k=this.keep_;if(!k)this.whole();super.reset();if(k)Object.assign(this.f,k)}
  whole(){this.keep_=null;this.ferns=(this.H.ferns?.(this.home)||[]).map((b,i)=>({i,x:b.x,z:b.z,yaw:b.yaw||0,hp:HUNTER.ferns.hp,cut:false,moves:0}));this.two=false}
  // spears: in his hand `held`, over his shoulder `back`, `flies`, stands in the earth `stuck`, `lies` where he fell, or he has none yet `none`
- clear(){super.clear();this.goal=null;this.to=-1;this.out_=0;this.hurt_=false;this.fetches=false;this.waited=0;this.itch=0;this.count=0;this.spears=[{mode:'held'},{mode:this.two?'back':'none'}];let b=-1,d=1.2;for(const q of this.ferns||[]){const r=hyp(q.x-this.f.x,q.z-this.f.z);if(!q.cut&&r<d){d=r;b=q.i}}this.hid=b}
+ clear(){super.clear();this.goal=null;this.to=-1;this.nearer=-1;this.out_=0;this.hurt_=false;this.fetches=false;this.waited=0;this.itch=0;this.count=0;this.spears=[{mode:'held'},{mode:this.two?'back':'none'}];let b=-1,d=1.2;for(const q of this.ferns||[]){const r=hyp(q.x-this.f.x,q.z-this.f.z);if(!q.cut&&r<d){d=r;b=q.i}}this.hid=b}
  get soft(){return super.soft||this.f.state==='fetch'}
  get bare(){return!this.ferns.some(q=>!q.cut)}
  get hand(){return this.spears.find(s=>s.mode==='held')}
@@ -50,8 +49,12 @@ export class Hunter extends Great{
  /* ---- the ferns ---- */
  struck(){this.hurt_=true}
  cutFern(i,dmg){const q=this.ferns[i],f=this.f;if(!q||q.cut)return;q.hp-=dmg;q.moves=Math.max(q.moves,.5);this.H.tell('leaf',{i,x:q.x,z:q.z});if(q.hp>0)return;q.cut=true;q.hp=0;const him=this.hid===i;this.H.tell('fells',{i,x:q.x,z:q.z,him,left:this.ferns.filter(q=>!q.cut).length});if(this.to===i)this.to=this.pick(this.H.hero());if(!him||f.dead)return;this.hid=-1;if(f.state==='sleep')this.H.tell('wake',{why:'cut'});this.hurt_=true;this.falls('stagger',HUNTER.ferns.reels)}
+ // how long he would be out: over the ground to a spear, pulling it out, and into the nearest fern. i: from fern i, else from where he is
+ trip(p,i=-1){const q=i<0?this.f:this.ferns[i];return Math.max(0,hyp(p.x-q.x,p.z-q.z)-.85)/HUNTER.open+HUNTER.fetch.sec+this.home_(p.x,p.z)+/* setting off, twice */.75}
+ home_(x,z){let d=99;for(const q of this.ferns)if(!q.cut)d=Math.min(d,hyp(q.x-x,q.z-z));return Math.max(0,d-.45)/HUNTER.hidden+.35}
+ close_(){const f=this.f;let b=-1,d=99;for(const q of this.ferns){const e=hyp(q.x-f.x,q.z-f.z);if(!q.cut&&q.i!==this.hid&&e<d){d=e;b=q.i}}return b}
  // where he goes next: a fern that stands, not beside the hero, and not always the same
- pick(h){const f=this.f,C=HUNTER.ferns;let b=-1,v0=1e9;for(const q of this.ferns){if(q.cut||q.i===this.hid)continue;const d=hyp(q.x-h.x,q.z-h.z),e=hyp(q.x-f.x,q.z-f.z),a=Math.abs(turn(Math.atan2(q.x-f.x,q.z-f.z),Math.atan2(h.x-f.x,h.z-f.z)));const v=Math.abs(d-C.best)+(d<4?6:0)+e*.12+(a<.5&&e>hyp(h.x-f.x,h.z-f.z)?4:0)+(q.i===this.before?2:0)+this.H.rnd()*2.6;if(v<v0){v0=v;b=q.i}}return b}
+ pick(h){const f=this.f,C=HUNTER.ferns,n=this.nearer,left=HUNTER.stays-(this.hid<0?this.out_:0)-.6;this.nearer=-1;if(n>=0&&!this.ferns[n].cut&&n!==this.hid)return n;let b=-1,v0=1e9;for(const q of this.ferns){if(q.cut||q.i===this.hid)continue;const d=hyp(q.x-h.x,q.z-h.z),e=hyp(q.x-f.x,q.z-f.z);if(e/HUNTER.hidden>left)continue;const a=Math.abs(turn(Math.atan2(q.x-f.x,q.z-f.z),Math.atan2(h.x-f.x,h.z-f.z)));const v=Math.abs(d-C.best)+(d<4?6:0)+e*.12+(a<.5&&e>hyp(h.x-f.x,h.z-f.z)?4:0)+(q.i===this.before?2:0)+this.H.rnd()*2.6;if(v<v0){v0=v;b=q.i}}return b<0?this.close_():b}
  hides(i){const f=this.f;this.hid=i;this.before=i;this.to=-1;this.out_=0;this.hurt_=false;this.itch=0;this.fetches=false;this.waited=0;f.vx=f.vz=0;this.ferns[i].moves=HUNTER.ferns.moves;f.cool=Math.max(f.cool,.9+.7*this.H.rnd());if(this.low&&!this.two){this.two=true;this.spears[1].mode='back'}this.H.tell('hides',{i})}
 
  /* ---- himself ---- */
@@ -63,14 +66,14 @@ export class Hunter extends Great{
   this.goal=null;this.W.near=99;this.W.walk=HUNTER.open;const go=(x,z,v=HUNTER.open)=>{this.goal=[x,z];this.W.near=0;this.W.walk=v};
   if(this.to>=0){const q=this.ferns[this.to];if(hyp(q.x-f.x,q.z-f.z)<.45)this.hides(this.to);else go(q.x,q.z,HUNTER.hidden);return}
   if(!this.hand&&this.lost.length&&!(this.hid>=0&&this.hurt_&&this.ferns.some(q=>!q.cut&&q.i!==this.hid)))this.fetches=true;
-  if(this.hid>=0){if(!this.fetches)return;/* he waits for you to go away from it */const p=this.next();this.waited+=dt;if(!h.out&&hyp(h.x-p.x,h.z-p.z)<F.near&&this.waited<F.waits||this.waited<.35)return;this.H.tell('leaves',{i:this.hid});this.ferns[this.hid].moves=1;this.hid=-1;this.out_=0}
-  if(this.fetches){const p=this.next();if(!p){this.fetches=false;return}if(hyp(p.x-f.x,p.z-f.z)<.85){this.plucks=p;f.face+=turn(Math.atan2(p.x-f.x,p.z-f.z),f.face)*.5;this.falls('fetch',F.sec)}else go(p.x,p.z);return}
-  /* armed, and out of his coat: he goes for you only if you are near, or if he has no fern left */if(!h.out&&(this.bare||s.d<5.5))this.W.near=BODY.near}
+  if(this.hid>=0){if(!this.fetches)return;/* he waits for you to go away from it */const p=this.next();this.waited+=dt;if(!h.out&&hyp(h.x-p.x,h.z-p.z)<F.near&&this.waited<F.waits||this.waited<.35)return;/* too far for one run: first through the ferns to one that is nearer to it */if(p){let b=this.hid,t=this.trip(p,b);if(t>HUNTER.stays)for(const q of this.ferns)if(!q.cut&&this.trip(p,q.i)<t-.2){b=q.i;t=this.trip(p,b)}if(b!==this.hid){this.nearer=b;return}}this.H.tell('leaves',{i:this.hid});this.ferns[this.hid].moves=1;this.hid=-1;this.out_=0}
+  if(this.fetches){const p=this.next();if(!p||this.hand&&!this.bare&&this.out_+this.trip(p)>HUNTER.stays){this.fetches=false;return}if(hyp(p.x-f.x,p.z-f.z)<.85){this.plucks=p;f.face+=turn(Math.atan2(p.x-f.x,p.z-f.z),f.face)*.5;this.falls('fetch',F.sec)}else go(p.x,p.z);return}
+  /* armed, and no fern left: he goes for you */if(!h.out&&this.bare)this.W.near=BODY.near}
  next(){const f=this.f;return this.lost.sort((a,b)=>hyp(a.x-f.x,a.z-f.z)-hyp(b.x-f.x,b.z-f.z))[0]}
  free_(){const i=this.hid;return this.ferns.some(q=>!q.cut&&q.i!==i)}
- decide(h,s,dt){const f=this.f,M=HUNTER.moves,off=Math.abs(s.off),in_=this.hid>=0;if(this.to>=0)return;
-  /* hurt, or too long in the open: away. Not without his spear */if(!this.fetches&&this.free_()&&(this.hurt_||!in_&&this.out_>HUNTER.stays)){this.begin('change');return}
-  if(f.cool>0||!this.hand)return;if(s.d<=M.three.to){/* too late for three of them: he is off */if(!in_&&this.out_>HUNTER.late&&this.free_()&&!this.fetches){this.begin('change');return}if(off<.3&&this.begin('three')!==false)this.count=1;return}if(this.fetches)return;
+ decide(h,s,dt){const f=this.f,M=HUNTER.moves,off=Math.abs(s.off),in_=this.hid>=0;if(this.to>=0)return;if(this.nearer>=0){this.begin('change');return}
+  /* hurt, or out of his coat: away. Not without his spear. With a handful of chaff if there is time for it, else he runs at once */if(!this.fetches&&this.free_()&&(this.hurt_||!in_)){const i=this.close_(),q=this.ferns[i];if(!in_&&this.out_+M.change.wind+.35+hyp(q.x-f.x,q.z-f.z)/HUNTER.hidden>HUNTER.stays){this.to=i;this.hurt_=false;return}this.begin('change');return}
+  if(f.cool>0||!this.hand)return;if(s.d<=M.three.to){if(off<.3&&this.begin('three')!==false)this.count=1;return}if(this.fetches)return;
   if(s.d>=M.spear.from&&s.d<=M.spear.to&&(in_||this.bare)){if(off<.5&&this.sees(h))this.begin('spear');else this.itch+=dt}else if(in_)this.itch+=dt;
   /* neither near nor far enough, or something stands between: he looks for a better place, if there is one */if(in_&&this.itch>1.1){this.itch=0;const d0=Math.abs(s.d-HUNTER.ferns.best);if(s.d<M.spear.from||this.ferns.some(q=>!q.cut&&q.i!==this.hid&&Math.abs(hyp(q.x-h.x,q.z-h.z)-HUNTER.ferns.best)<d0-1))this.begin('change')}}
  // is the way to him free of what stands there

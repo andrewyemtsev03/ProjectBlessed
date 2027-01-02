@@ -10,12 +10,12 @@ export class HaulerSound extends ShoreSound{
  // which of two he is, and one of his own takes out of n, never the same twice
  his(id,n){let m=this.men.get(id);if(!m)this.men.set(id,m={k:this.men.size&1,was:{}});const c=n>>1;let i=R()*c|0;if(i===m.was[n])i=(i+1)%c;m.was[n]=i;return i*2+m.k}
  // two fall almost together: both bodies are heard, never less than .09 s apart, and the second one's skirt is only half as loud
- falls(id,at,g){const T=this.T,d=T-(this.fell??-9),late=d<.09?.09-d:0,pick=!this.hard(at)&&R()<.35?6:this.his(id,6),o={at,pick,wait:late,gap:0,most:4,far:14,w:.12,must:true};if(this.say('hl-down',{g,...o})){this.say('hl-dry',{g:d<.5?g*.5:g,...o,vary:0});this.fell=T+late}}
+ falls(id,at,g){const T=this.T,d=T-(this.fell??-9),late=d<.09?.09-d:0,pick=!this.hard(at)&&R()<.35?6:this.his(id,6),o={at,pick,wait:late,gap:0,most:4,far:14,w:.12,must:true};if(this.say('hl-down',{g,...o})){this.say('hl-dry',{g:d<.5?g*.5:g,...o,w:0/* hard and dry: nothing into the echo */,vary:0});this.fell=T+late}}
  hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0,a=this.blow(e),S=(n,o)=>this.say(n,{at,far:10,w:.08,...o});
-  if(name==='steps')S(this.hard(at)?'hl-step':'hl-soft',{g:e.run?1.0:.55,gap:.03,most:5,far:9,w:.05,vary:.06});
+  if(name==='steps')S(this.hard(at)?'hl-step':'hl-soft',{g:e.run?1.0:.55,gap:.03,most:5,far:9,w:this.hard(at)?0:.05,vary:.06});
   else if(name==='breath'){if(v>.3){const pick=this.his(e.id,10);S('hl-breath',{g:.25+.45*v,pick,wait:(pick&1)*.035+.03*R(),gap:.05,most:3,far:8,vary:.04})}}
   else if(name==='draws'){if(a==='shoulder')this.tell(e.id,'hl-driven',{at,g:1.1,far:14,gap:0,most:3})}
-  else if(name==='stamp')S('hl-stamp',{g:1.2,gap:.25/* both tell it: the second one is the same stamp */,most:2,far:20,w:.14,vary:.02,must:true});
+  else if(name==='stamp')S('hl-stamp',{g:1.2,gap:.25/* both tell it: the second one is the same stamp */,most:2,far:20,w:0,vary:.02,must:true});
   else if(name==='tight')/* told as it begins to rise, .04 s before the heels come down; it is taut .07 s later, and that is right behind them */S('hl-tight',{g:1.45,wait:.07,gap:0,far:20,w:.1,vary:.02,must:true});
   else if(name==='creaks')S('hl-strain',{g:.6,gap:.35,most:2,far:10,vary:.07});
   else if(name==='drag')S('hl-along',{g:.5,r:.9,gap:.5,most:2,far:7,vary:.06});

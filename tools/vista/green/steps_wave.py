@@ -1,0 +1,64 @@
+# THE STANDING WAVE beside the mouth of the Last Step: the one claw of its black glass that did close. It covers him from the eye while the ground changes under him.   python steps_wave.py <out folder>      then node steps_wave.mjs <out folder>
+# Its own metres: 0 the middle of the door line, on the floor; +x the way he goes in; +z toward the eye. In the plan: [-1631.8,1325.5], floor .52, turned -135 degrees about y (+z to the north-west). A sheet of glass swept along x: foot at z 1.3 to 3.1, the lip over z .15 to .6; flutes climb it as they climb the pipe, each ends in a claw.
+# Nodes: wave (stands above and below), wave_floor (the level floor, also both), wave_end (closes the south-west end, above only: below, the way goes on there)
+import sys,os
+me3=os.path.dirname(os.path.abspath(__file__));sys.argv=[os.path.join(me3,'steps.py'),sys.argv[1]];exec(open(os.path.join(me3,'steps.py'),encoding='utf8').read())
+from scipy.interpolate import PchipInterpolator as Pc
+# the middle of its section, foot to lip: how far along it, z, y, half as thick
+SPINE=np.array([[0,2.2,-1.5,1.0],[.17,2.18,-.3,.93],[.30,2.12,.7,.83],[.46,1.99,1.9,.74],[.60,1.72,2.85,.62],[.72,1.36,3.5,.47],[.83,.95,3.90,.31],[.92,.54,4.10,.17],[1.,.20,4.08,.07],[1.07,.10,3.90,.05]])
+def grid_normals(P):
+    a=np.gradient(P,axis=1);b=np.gradient(P,axis=0);N=np.cross(a,b);return N/np.maximum(np.linalg.norm(N,axis=2,keepdims=True),1e-9)
+def sheet(path,high,seed,W_,flare,shear=1.15,thick=1.,nu=620,over=1.,ends=(.34,.30)):# path(u): x,z and the way along; high(u): how high of the whole; flare(u): metres its foot and body step out
+    r=np.random.default_rng(seed);u=np.linspace(0,1,nu);no,ni=170,110;v=np.r_[np.linspace(0,1,no)**.92,(np.linspace(1,0,ni+1)**.92)[1:]];side=np.r_[np.ones(no),-np.ones(ni)];U,Vv=np.meshgrid(u,v,indexing='ij');S_=side[None]*np.ones_like(U)
+    x0,z0,tx,tz,L=path(u);h=high(u)
+    # the flutes, no two as wide
+    NF=len(W_);w=np.array([x for x,_ in W_],float);am_=np.array([y for _,y in W_],float);w=w/w.sum()*NF;e_=np.r_[0,np.cumsum(w)];E3=np.r_[e_[:-1]-NF,e_[:-1],e_+NF]# W_: how wide each, and how strong
+    warp=lambda q:np.interp(q,E3,np.arange(3*NF+1)-NF);amp=am_
+    lipph=warp(u*NF+.0);t=lipph%1;k=np.floor(lipph).astype(int)%NF;claw=ss(0,.84,t)**1.35*ss(1.,.93,t)*amp[k];end=.90+.155*np.minimum(claw,1.1)/1.1
+    s=Vv*end[:,None];f=lambda c:Pc(SPINE[:,0],SPINE[:,c])(s);cz,cy,T=f(1),f(2),f(3)*thick
+    ph=warp(U*NF+shear*(s-.95)+.10*np.sin(s*7+U*9));tt=ph%1;kk=np.floor(ph).astype(int)%NF;am=(amp[kk]*(1-abs(tt-.5))+np.where(tt>.5,amp[(kk+1)%NF],amp[(kk-1)%NF])*abs(tt-.5))*(.45+.75*cl(.5+.9*rough(np.stack([U*3.1,s*1.7,0*s],2),.55,seed+9)));scal=np.maximum(0,np.sin(np.pi*tt**.80))**.58
+    # thin and sharp where it ends, above and at both sides
+    lipT=(1-np.clip((Vv-.80)/.20,0,1)**2.2);lipT=lipT*(1-.0*claw[:,None]);ea=np.minimum(1,(u*L/ends[0]/3)**.5)*np.minimum(1,((1-u)*L/ends[1]/3)**.5);T=T*np.maximum(lipT,.045)*ea[:,None]
+    d1=np.gradient(cz,axis=1);d2=np.gradient(cy,axis=1)*1;d1[:,no:]*=-1;d2[:,no:]*=-1;d1[:,no-1]=d1[:,no-2];d2[:,no-1]=d2[:,no-2];l=np.hypot(d1,d2)+1e-9;nz,ny=d2/l,-d1/l# outward, to the eye
+    # the back is made of older waves, each closed over the one before: three torn edges that run across it
+    up=ss(.16,.34,s);q=s*2.7+1.5*U+.16*(claw[:,None]*.6+scal*.5)+.10*np.sin(U*11+1);qq=q%1;lap=ss(.05,.93,qq)**1.7*ss(1.,.965,qq)*up*ss(1.,.86,Vv)
+    depth=np.interp(s,[0,.2,.4,.7,.9,1],[.25,.5,.9,1.,.75,.4]);fl=(1-scal)*am;fin=abs(np.sin(np.pi*(ph*4+.3*np.sin(ph*2.1))))**.9
+    out=np.where(S_>0,.25*fl*depth+.17*lap+.030*(1-fin)*depth*up,.13*fl*depth+.020*(1-fin)*depth)-.06
+    out=out*np.minimum(1,T/.16)*ss(.12,.75,ea)[:,None]
+    out=nd.gaussian_filter(out,(1.9,1.3),mode='nearest')# no stairs along a ridge that crosses the net aslant
+    rho=(T+out);Z=cz+nz*rho*S_;Y=cy+ny*rho*S_
+    low=ss(.95,-.15,Y);fing=.16*np.sin(U*NF*2.1+seed)+.13*np.sin(U*NF*4.7+1.3*seed);Z=Z+S_*low*np.where(S_>0,.22+fing,.0)*ea[:,None]
+    hh=h[:,None];Y=np.where(Y>0,Y*hh,Y);Z=Z*over+(1-over)*2.2+flare(u)[:,None]
+    sweep=-.62*ss(.55,1.05,s)**1.6*(claw*amp[k])[:,None]-.45*ss(.25,1,s)# tips drawn along, the way the flutes lean
+    X=x0[:,None]+tx[:,None]*sweep*ea[:,None]+tz[:,None]*Z;ZZ=z0[:,None]+tz[:,None]*sweep*ea[:,None]*1.+np.where(1,-0*Z,0)-(-tx[:,None])*Z
+    P=np.stack([X,Y,ZZ],2);N=grid_normals(P);mid=nu//2
+    if N[mid,60]@np.array([tz[mid],0,tx[mid]])<0:N=-N
+    sg=1 if (np.cross(P[mid,61]-P[mid,60],P[mid+1,60]-P[mid,60])@N[mid,60])>0 else -1
+    g1,g2,g3=rough(P,.34,seed),rough(P,.11,seed+1),rough(P,.045,seed+2);pit=ss(.35,.62,rough(P,.085,seed+3));rock=ss(.62,.12,Y+.20*g1+.10*g2)
+    P=P+N*((rock*(.060*g1+.030*g2+.012*g3-.035*pit)+(1-rock)*.005*g1)*np.minimum(1,T/.10)*ea[:,None])[...,None];N=grid_normals(P)
+    if N[mid,60]@np.array([tz[mid],0,tx[mid]])<0:N=-N
+    # glass is black; where it is thin the light goes through, and what the sea has ground is pale
+    edge=ss(.80,1.,1-scal)*depth*up*.75+.95*ss(.84,.95,qq)*ss(1.,.985,qq)*up*(S_>0)*ss(1.,.86,Vv)*(.45+.55*am)+.95*ss(.88,1.,Vv)*(.55+.45*claw[:,None])+.5*ss(.30,.0,ea)[:,None]*ss(.2,.6,Y);groove=(.45+.55*np.maximum(1-scal,.5))*(1-.5*pit*rock)
+    gl=V(.020,.025,.031)+V(.010,.050,.050)*(ss(.72,1,Vv)*(.5+.5*scal))[...,None];rk=V(.078,.076,.076);C=(gl*(1-rock[...,None])+rk*(1+.35*g2+.25*g1)[...,None]*rock[...,None])*groove[...,None]+V(.125,.158,.172)*(cl(edge)**1.35*(1-rock)*(.75+.35*g2))[...,None]
+    C=C*np.where(S_>0,1,.55+.45*ss(.6,1.,Vv))[...,None];salt=ss(.15,.6,g1+.5*g3+.5*(N[...,1]-.3))*ss(.95,.5,Y)*rock*.5;C=C*(1-salt[...,None])+V(.66,.65,.62)*salt[...,None]
+    arc=np.cumsum(np.r_[0,np.linalg.norm(np.diff(P,axis=1),axis=2).mean(0)])[None];tex=np.stack([np.broadcast_to((U*L+shear*(s-.95)*L/NF)/1.25,Y.shape),np.broadcast_to(arc/1.25,Y.shape)],2)
+    R,K=Y.shape;i=np.arange(R*K).reshape(R,K);a,b,c,d=i[:-1,:-1].ravel(),i[:-1,1:].ravel(),i[1:,:-1].ravel(),i[1:,1:].ravel();I=np.concatenate([np.stack([a,b,c],1),np.stack([b,d,c],1)]);I=I if sg>0 else I[:,::-1]
+    return P.reshape(-1,3),N.reshape(-1,3),np.minimum(C,1).reshape(-1,3),rock.ravel(),tex.reshape(-1,2),I
+def put(name,G,on):
+    P,N,C,m,T,I=G;np.concatenate([P,N,C,m[:,None],T],1).astype('<f4').tofile(f'{OUT}/{name}.f32');I.astype('<u4').tofile(f'{OUT}/{name}.u32');o=0;J=[]
+    for p in on:J.append(p[3]+o);o+=len(p[0])
+    (np.concatenate([np.concatenate([p[k] for p in on]) for k in range(3)],1) if on else np.zeros((0,9))).astype('<f4').tofile(f'{OUT}/{name}_on.f32');(np.concatenate(J) if on else np.zeros((0,3))).astype('<u4').tofile(f'{OUT}/{name}_on.u32');print(name,len(I),P.min(0).round(2),P.max(0).round(2))
+def wave():
+    line=lambda u:(-3.05+6.35*u,0*u,np.ones_like(u),0*u,6.35);high=lambda u:np.interp(u,np.linspace(0,1,9),[.55,.80,.95,1.005,1.03,1.01,.98,.90,.74]);hs=lambda u:nd.gaussian_filter1d(high(u),14,mode='nearest')
+    G=sheet(line,hs,31,[(.7,.5),(1.3,.95),(.55,.45),(2.2,1.4),(.8,.6),(1.5,.9),(.5,.35),(1.1,.6)],lambda u:.50*ss(.24,0,u)+.05*np.sin(u*7),shear=1.9);P,N,C,m,T,I=G;r=np.random.default_rng(12);n=rough(P,.5,9)+.4*rough(P,.2,10);zz=lambda c:ss(1.2,1.5,c[:,2])
+    Nb=N.copy();Nb[:,2]=np.abs(Nb[:,2]);on=crust(P,Nb*0+N,I,None,n,lambda y:ss(-.25,-.05,y)*ss(.95,.45,y),900,r,(.012,.034))+weeds(P,N,I,lambda y:ss(-.1,.1,y)*ss(.75,.5,y),44,r,L=(.14,.34));put('wave',G,on)
+def wave_end():
+    # from behind the wave's own end round to the far side of the floor
+    a=np.array([[2.95,1.75],[3.2,1.1],[3.3,.2],[3.15,-.8],[2.75,-1.8]]);W=curve(a,40)
+    def path(u):
+        l=np.r_[0,np.cumsum(np.linalg.norm(np.diff(W,axis=0),axis=1))];x=np.interp(u*l[-1],l,W[:,0]);z=np.interp(u*l[-1],l,W[:,1]);dx,dz=np.gradient(x),np.gradient(z);q=np.hypot(dx,dz);return x-2.2*(-dz/q),z-2.2*(dx/q),dx/q,-dz/q*1.,l[-1]
+    G=sheet(path,lambda u:np.interp(u,[0,.25,.6,1],[.66,.76,.62,.34]),47,[(1.,.7),(1.7,1.),(.7,.5),(1.2,.8)],lambda u:0*u,thick=.62,nu=300,over=.48,ends=(.2,.34));put('wave_end',G,crust(G[0],G[1],G[5],None,rough(G[0],.5,9),lambda y:ss(-.2,0,y)*ss(.7,.3,y),110,np.random.default_rng(5),(.012,.032)))
+def floor():# trodden by the sea, level; its edges broken
+    nx,nz=230,120;u=np.linspace(-1,1,nx);v=np.linspace(-1,1,nz);A,B=np.meshgrid(u,v,indexing='ij');e=np.maximum(abs(A),abs(B));k=np.minimum(1,e/.86);a,b=A/np.maximum(e,1e-9)*k,B/np.maximum(e,1e-9)*k;X=-.16+a*2.78;Z=.06+b*1.34;dn=ss(.86,1.,e);X=X+np.sign(A)*(abs(A)>=abs(B))*dn*.45;Z=Z+np.sign(B)*(abs(B)>abs(A))*dn*.22;P=np.stack([X,-1.25*dn,Z],2);g1,g2=rough(P,.5,61),rough(P,.14,62);ed=ss(.70,.9,e);P[...,0]+=ed*.16*g1;P[...,2]+=ed*.12*rough(P,.45,63);rip=np.maximum(0,np.sin((X*.86+Z*.5)*9+1.6*g1))**.7;P[...,1]+=-.010-.012*(1-rip)*(1-ed)+.006*g2*(1-ed)-.07*ed*(1-dn)*(.6+.8*g1)
+    N=grid_normals(P);N*=np.sign(N[nx//2,nz//2,1]);rock=.25+.75*ed;C=(V(.034,.040,.048)*(1-rock[...,None])+V(.078,.076,.076)*(1+.35*g2)[...,None]*rock[...,None])*(.6+.4*rip)[...,None]+V(.25,.30,.35)*(.10*ss(.8,1,rip)*(1-ed))[...,None];s=ss(.2,.7,g1+.6*g2)*ed*.35;C=C*(1-s[...,None])+V(.66,.62,.54)*s[...,None];i=np.arange(nx*nz).reshape(nx,nz);a,b,c,d=i[:-1,:-1].ravel(),i[:-1,1:].ravel(),i[1:,:-1].ravel(),i[1:,1:].ravel();I=np.concatenate([np.stack([a,b,c],1),np.stack([b,d,c],1)]);put('wave_floor',(P.reshape(-1,3),N.reshape(-1,3),C.reshape(-1,3),ss(.4,.8,rock).ravel(),np.stack([Z,X],2).reshape(-1,2)/1.25,I),[])
+wave();wave_end();floor()

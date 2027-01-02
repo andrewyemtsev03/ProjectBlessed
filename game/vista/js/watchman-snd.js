@@ -17,10 +17,10 @@ export class Sound extends ShoreSound{
   if(name==='steps'){if(e.wet)S('runner-wade',{g:.34,r:.75,gap:.10,most:3,far:9,vary:.08});else S('wm_step',{g:.36,r:.9,gap:.07,most:3,far:8,vary:.08})}
   else if(name==='digs'){S('surf-part',{g:.75,r:.85,gap:.1,most:4,far:14,must:true});S('surf-hiss',{g:.45,r:1.3,gap:.2,most:3,far:12,wait:.5})}
   else if(name==='sinks')S('surf-part',{g:.4,r:.7,gap:.2,most:2,far:12,wait:.9});
-  else if(name==='knock'){S('wm_step',{g:1.1,r:.62,gap:.05,most:3,far:16,must:true,vary:.03});S('club-thud',{g:.28,r:1.5,gap:.05,most:2,far:12,vary:.03})}
+  else if(name==='knock'){S('wm_step',{w:0,g:1.1,r:.62,gap:.05,most:3,far:16,must:true,vary:.03});S('club-thud',{w:0,g:.28,r:1.5,gap:.05,most:2,far:12,vary:.03})}
   else if(name==='draws'){if(a==='thrust')this.tell(e.id,'club-scrape',{at,g:.8,r:1.15,far:13,gap:0,most:2});else if(a)this.tell(e.id,'surf-hiss',{at,g:.8,r:1.6,far:13,gap:0,most:2})}
   else if(name==='swipes')S('club-air',{g:a==='hook'?1.0:.8,r:a==='hook'?.95:1.35,gap:0,far:14,must:true});
-  else if(name==='wounds')S('club-thud',{g:.9,r:1.0,gap:0,far:14,must:true});
+  else if(name==='wounds')S('club-thud',{w:0,g:.9,r:1.0,gap:0,far:14,must:true});
   else if(name==='struck'){if(e.iced)return this.met(at,e,.5,1.1);if(e.dies)this.untell(e.id);this.met(at,e,.42,.9);S('surf-part',{g:.3,r:1.5,gap:.1,most:2,far:10})}
   else if(name==='dies')this.untell(e.id);
   else if(name==='lands'||name==='body'||name==='wall'){if(name==='body'||v>1.2)this.say('runner-body',{at,g:name==='body'?.9:.4+.09*Math.min(8,v),r:.85,gap:.07,most:3,far:14,w:.12,must:true})}}

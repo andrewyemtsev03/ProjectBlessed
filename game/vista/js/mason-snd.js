@@ -12,14 +12,14 @@ export const LIST={
  'tyrant-flesh':5,'tyrant-fall':1,'runner-body':3}; // wanted: mason-hit 5: a blade into leaf, shell and body; mason-falls 1: his knees, a pause, the shaft slides on stone, then all of him; and 1 of the maul that falls beside him
 const MORE={ms_step:['court/step_slab_',12]/* stands in for mason-step */,ms_creak:['ringers/rope_creak_',12]/* wanted: mason-shaft 4: the lashing of the maul works under load */};const far={far:34};
 export const SAYS={
- works:[['tyrant-stamp',{g:1.15,r:1.12,gap:.2,far:38}],['club-crack',{g:.45,r:.9,gap:.2,far:24}]],draws:[['club-scrape',{g:.35,r:.9,far:14}]],
+ works:[['tyrant-stamp',{w:0,g:1.15,r:1.12,gap:.2,far:38}],['club-crack',{w:0,g:.45,r:.9,gap:.2,far:24}]],draws:[['club-scrape',{g:.35,r:.9,far:14}]],
  lifts:[['club-scrape',{g:.45,r:1.2,far:16,gap:.2}],['ms_creak',{g:1.1,r:.6,far:18,wait:.1,gap:.2}]],plants:[['ms_step',{g:.9,r:.66,far:16}]],breathes:[['club-breath',{g:.9,r:.72,far:18}]],swings:[['club-air',{g:1.4,r:.52,far:28,gap:0}]],shifts:[['ms_creak',{g:1.3,r:.72,far:20}],['club-breath',{g:.8,r:.8,far:16}]],
- lands:(k,Q)=>Q.m?.f.move==='three'?[['tyrant-crash',{g:1.3,r:.9,far:40,gap:0}],['tyrant-stamp',{g:1.3,r:.7,...far}]]:[['tyrant-stamp',{g:1.25,r:.92,gap:0,...far}],['club-crack',{g:.5,r:.7,far:24,gap:0}]],
+ lands:(k,Q)=>Q.m?.f.move==='three'?[['tyrant-crash',{w:0,g:1.3,r:.9,far:40,gap:0}],['tyrant-stamp',{w:0,g:1.3,r:.7,...far}]]:[['tyrant-stamp',{w:0,g:1.25,r:.92,gap:0,...far}],['club-crack',{w:0,g:.5,r:.7,far:24,gap:0}]],
  sweep:[['club-air',{g:1.5,r:.40,far:32,gap:0}],['club-scrape',{g:1,r:1.0,far:24,wind:1}]],
- cracks:[['tyrant-stamp',{g:1.1,r:1.2,gap:0,...far}],['club-crack',{g:1.5,r:1.0,gap:0,...far}]],carves:[['club-crack',{g:1.2,r:.72,wait:.03,gap:0,far:32}],['club-thud',{g:.8,r:1.2,wait:.3,gap:0,far:20}]],
- breaks:[['tyrant-slam',{g:1.4,r:.9,gap:0,far:44}],['club-crack',{g:1.6,r:.6,gap:0,far:40}],['club-thud',{g:1.3,r:.6,gap:0,wait:.85,far:28}],['club-thud',{g:1.1,r:.68,gap:0,wait:1.0,far:28}]],
+ cracks:[['tyrant-stamp',{w:0,g:1.1,r:1.2,gap:0,...far}],['club-crack',{w:0,g:1.5,r:1.0,gap:0,...far}]],carves:[['club-crack',{w:0,g:1.2,r:.72,wait:.03,gap:0,far:32}],['club-thud',{w:0,g:.8,r:1.2,wait:.3,gap:0,far:20}]],
+ breaks:[['tyrant-slam',{w:0,g:1.4,r:.9,gap:0,far:44}],['club-crack',{w:0,g:1.6,r:.6,gap:0,far:40}],['club-thud',{w:0,g:1.3,r:.6,gap:0,wait:.85,far:28}],['club-thud',{w:0,g:1.1,r:.68,gap:0,wait:1.0,far:28}]],
  tugs:[['club-scrape',{g:.9,r:.7,far:20,gap:.1}],['ms_creak',{g:1.5,r:.55,far:20,gap:.1}]],tugs2:[['club-scrape',{g:1,r:.62,far:20,gap:.1}],['club-breath',{g:.8,r:.85,far:16}]],frees:[['club-scrape',{g:.9,r:1.1,far:18,gap:.1}]],
- knees:[['club-thud',{g:1.4,r:.58,far:28}],['tyrant-fall',{g:.5,r:1.3,far:24}]],maul_down:[['tyrant-stamp',{g:.7,r:1.15,far:24}]],fall:[['tyrant-fall',{g:1,r:1.05,far:32}]],
+ knees:[['club-thud',{w:0,g:1.4,r:.58,far:28}],['tyrant-fall',{g:.5,r:1.3,far:24}]],maul_down:[['tyrant-stamp',{w:0,g:.7,r:1.15,far:24}]],fall:[['tyrant-fall',{g:1,r:1.05,far:32}]],
  step:[['ms_step',{foot:1,g:1,r:.68,far:14}]],breath:k=>k>.45?[['club-breath',{g:.3,r:.8,far:10,gap:.6,most:1}]]:[],hit:k=>[['tyrant-flesh',{gap:.03,far:16,r:1.12,g:(.7+.2*k)*behind()}]],hits:[['runner-body',{g:.9}]]};
 export class MasonSound extends GreatSound{
  constructor(ear){super(ear,LIST,SAYS);for(const [k,[f,n]] of Object.entries(MORE)){this.list[k]=n;for(let i=0;i<n;i++)fetch(new URL(`../snd/${f}${String(i+1).padStart(2,'0')}.mp3`,import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b)this.raw[k+i]=b}).catch(()=>{})}}

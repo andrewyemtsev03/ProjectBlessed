@@ -9,14 +9,14 @@ export class RopemanSound extends ShoreSound{
  constructor(ear){super(ear,LIST,11);this.feet=new Map();this.ends=new Map()}
  hard(at){return!!at&&HARD.has(this.ear.under?.(at[0],this.y??0,at[1])??this.ear.w?.place?.under?.(at[0],at[1]))}
  // before him they go backward: then the sole is drawn over the ground, very short and far quieter, just before the next foot comes down. When that is, the last two feet say
- foot(e,at){const g=.56,F=this.feet.get(e.id),T=this.T,dt=F?T-F.T:9;this.say(this.hard(at)?'rm-step':'rm-soft',{at,g,gap:.04,most:3,far:8,w:.05,vary:.07});
+ foot(e,at){const g=.56,F=this.feet.get(e.id),T=this.T,dt=F?T-F.T:9;this.say(this.hard(at)?'rm-step':'rm-soft',{at,g,gap:.04,most:3,far:8,w:this.hard(at)?0:.05,vary:.07});
   if(dt>.2&&dt<.9&&this.far(...at)>this.far(F.x,F.z)+.05)this.say('rm-scuff',{at,g:g*.7,wait:Math.max(0,dt-.09),gap:.04,most:2,far:6,w:.04,vary:.1});this.feet.set(e.id,{T,x:at[0],z:at[1]})}
  hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0,a=this.blow(e),S=(n,o)=>this.say(n,{at,far:10,w:.08,...o});
   if(name==='steps')this.foot(e,at);
   else if(name==='round'){const q=Math.min(1,Math.max(0,(e.rate-1.2)/1.8));if(e.rate<2)S('rm-slow',{g:.26+.24*q,r:.80+.10*(e.rate-1.2),gap:.05,most:3,far:10,vary:.05});else/* the last turns before it flies stand out, also when Haulers are at work: up to 3 dB more */S('rm-quick',{g:(.26+.28*q)*(1+.413*Math.min(1,(e.rate-2)/.6)),r:.80+.14*Math.min(1.2,e.rate-2),gap:.05,most:3,far:10,vary:.05})}
   else if(name==='draws'){if(a!=='sling')this.tell(e.id,'rm-effort',{at,g:.8,far:12,gap:0,most:3})}
   else if(name==='looses'){S('rm-loose',{g:1.0,gap:0,far:16,must:true});S('rm-effort',{g:.35,r:1.08,gap:0,most:2})}
-  else if(name==='stone'){if(e.hit)S('rm-hit',{gap:0,far:14,w:.1,must:true});else if(a==='hook')/* the hook comes down at the end of its cord */S('rm-stone',{g:.55,r:1.15,pick:3,gap:0,far:12,must:true});else S('rm-stone',{g:1.1,gap:0,far:14,w:.12,must:true})}
+  else if(name==='stone'){if(e.hit)S('rm-hit',{gap:0,far:14,w:.1,must:true});else if(a==='hook')/* the hook comes down at the end of its cord */S('rm-stone',{w:0/* hard and dry: nothing into the echo */,g:.55,r:1.15,pick:3,gap:0,far:12,must:true});else S('rm-stone',{g:1.1,gap:0,far:14,w:0,must:true})}
   else if(name==='drag')S('rm-drag',{g:1.0,gap:.25,most:2,far:14,must:true});
   else if(name==='throws'){S('rm-loose',{g:.6,r:.9,gap:0,far:16,must:true});S('rm-cord',{g:1.3,gap:0,far:15,must:true});this.ends.set(e.id,S('rm-jerk',{g:.9,gap:0,far:15,must:true,wait:FLIES}))}
   else if(name==='hooked'){/* it has him before the cord is out: one jerk, this one */const s=this.ends.get(e.id);if(s&&this.own.has(s))this.hush(s,.004);this.ends.delete(e.id);S('rm-hit',{g:.55,r:1.2,gap:0,far:14,must:true});S('rm-jerk',{g:1.15,gap:0,far:16,must:true});S('rm-creak',{g:.6,gap:0,far:12,must:true,wait:.10})}

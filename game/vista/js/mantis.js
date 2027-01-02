@@ -26,8 +26,8 @@ class Body{
   /* ---- what she does */let y=HIGH,fw=0,pt=0,np=1.05,cov=0,sway=.55,air=0,arm=[ARMS.fold,ARMS.fold],r=8,hp=-.10,pl=0;const one=m.one;
   if(S==='sleep'){np=1.24;sway=1;arm=[ARMS.sleep,ARMS.sleep];y=HIGH+.06;hp=.05}
   else if(S==='wake'){const k=f.st/m.W.wake;sway=.3;np=mix(1.24,1.0,ss(k));arm=k<.75?[ARMS.wake,ARMS.wake]:arm;cov=.5*Math.sin(PI*cl(k));r=6}
-  else if(/cut|single/.test(n)){sway=0;const L=n==='cut'?[u>.18,u>.18]:null;
-   if(S==='wind'){np=1.12;fw=-.28*ss(u*1.6);pt=-.05;pl=1;if(n==='cut2'){arm=[0,1].map(i=>(i?-1:1)===m.first?ARMS.rest:ARMS.open);np=.72;fw=.35}else if(L[0])arm=[ARMS.open,ARMS.open];r=9}
+  else if(/cut|single/.test(n)){sway=0;const L=u>.18;
+   if(S==='wind'){np=1.12;fw=-.28*ss(u*1.6);pt=-.05;pl=1;if(n==='cut2'){arm=[0,1].map(i=>(i?-1:1)===m.first?ARMS.rest:ARMS.open);np=.72;fw=.35}else if(L)arm=[ARMS.open,ARMS.open];r=9}
    else if(S==='strike'){const k=n==='single'?-one:n==='cut'?m.first:-m.first;arm=[0,1].map(i=>{const j=i?-1:1;return j===k?ARMS.cut:n==='cut2'?ARMS.rest:ARMS.open});np=.40;fw=.72;pt=.12;y=HIGH-.22;r=34}
    else if(S==='rest'){const k=f.st/m.len,out=k<.72;np=out?.44:1.0;fw=out?.62:0;pt=out?.12:0;y=HIGH-(out?.24:0);arm=out?[ARMS.rest,ARMS.rest]:arm;r=out?8:5;hp=.1}}
   else if(n==='leaf'){sway=0;if(S==='wind'){const k=ss(u*1.3);y=HIGH-.52*k;fw=-.38*k;cov=ss(u*3)*(1+.10*Math.sin(T*58));np=1.0;arm=[ARMS.wake,ARMS.wake];pl=1}else if(S==='strike'){const k=cl(f.st/A.out);air=1.9*4*k*(1-k)*.9;cov=1;np=mix(1.1,.35,ss(k*1.6-.6));arm=k<.55?[ARMS.leap,ARMS.leap]:[ARMS.stab,ARMS.stab];pt=mix(-.2,.3,k);r=22}else if(S==='rest'){const out=f.st<m.len*.7;np=out?.30:1.0;y=HIGH-(out?.55:0);fw=out?.3:0;pt=out?.2:0;cov=out?.35:0;arm=out?[ARMS.stab,ARMS.stab]:arm}}

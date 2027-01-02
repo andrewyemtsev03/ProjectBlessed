@@ -7,8 +7,9 @@ fn sm(a:f32,b:f32,x:f32)->f32{let t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t
 fn lastStep(q:vec2f)->f32{let a=q-M.h.xy;return length(vec2f(a.x*M.w.z-a.y*M.w.w,a.x*M.w.w+a.y*M.w.z)/M.h.zw);}
 /* set into the open country: metres to its rim, and how much of the tide is left there. Out in the country there is none */fn rimAt(q:vec2f)->f32{return select(99.,min(M.o.z-abs(q.x),M.o.w-abs(q.y)),M.o.z>0.);}
 fn levelAt(q:vec2f)->f32{return M.l.x*sm(0.,12.,rimAt(q));}
-// q: in the place's own metres
-fn stands(q:vec2f)->f32{let d=q-M.h.xy;let out=levelAt(q)-M.b.y*sm(1.16,.80,length((q-M.t.xy)/M.t.zw))+M.b.z*exp(-dot(d,d)/30.);let k=clamp((M.l.x-.06)/.14,0.,1.);return mix(out,M.l.x+M.b.x,sm(1.05+.14*k,.98-.18*k,lastStep(q)));}
+// q: in the place's own metres. lee: 1 where the standing wave shelters from what comes out of the hole
+fn lee(q:vec2f)->f32{let d=q-M.h.xy;return sm(-.2,.7,dot(d,vec2f(.8017,-.598)))*sm(-.2,.7,dot(d,vec2f(-.9184,-.3957)))*sm(1.8,1.2,.7071*(q.x+q.y+23.8));}
+fn stands(q:vec2f)->f32{let d=q-M.h.xy;var out=levelAt(q)-M.b.y*sm(1.16,.80,length((q-M.t.xy)/M.t.zw));if(M.b.z>.0005){out+=M.b.z*exp(-dot(d,d)/30.)*(1.-lee(q));}let k=clamp((M.l.x-.06)/.14,0.,1.);return mix(out,M.l.x+M.b.x,sm(1.05+.14*k,.98-.18*k,lastStep(q)));}
 fn bent(z:f32)->f32{return 1.1*sin(z*.11+.7)+.6*sin(z*.27+2.1);}
 // inland from where the sea ends, minus out to sea, in the measure of the waves. y: how high the ground is there: what stands higher than the water a wave climbs by height
 // A little below the water's level the one goes over into the other: on a slab, which is even, that would be a line drawn with a ruler

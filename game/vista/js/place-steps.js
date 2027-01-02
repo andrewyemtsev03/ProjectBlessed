@@ -18,7 +18,7 @@ export async function build({assets:Q}){const tide=new Tide(),about=Q.json(D+'an
  const birds=new Birds({surface,map:wings,paint:feathers,ground:G.ground,sea:(x,z)=>tide.height(x,z)});root.add(birds.mesh);
  const walk=await Q.glb(D+'walk.glb',{...DRY});walk.name='walk';
  /* none of it ever moves: three would work out anew in every picture where each stone stands */root.updateMatrixWorld(true);for(const m of root.children)m.updateMatrixWorld=()=>{};
- const game=(x,z,o)=>({game:[x,z],...o}),at=A.start,spots={start:[at.position[0],at.position[2],at.rotationY],floor:[-53.6,-6.2,1.57],foot:[-28.4,-6,1.57],landing:[-3,-2.6,1.2],last:[-22.9,-1.75,.3],niche:[-31.5,6.2,-.7],sea:[30,-3.6,1.5]},first=spots[ask.get('at')]||spots.start;
+ const game=(x,z,o)=>({game:[x,z],...o}),at=A.start,spots={start:[at.position[0],at.position[2],at.rotationY],floor:[-53.6,-6.2,1.57],foot:[-28.4,-6,1.57],landing:[-3,-2.6,1.2],last:[-18.7,-5.1,-.785],niche:[-31.5,6.2,-.7],sea:[30,-3.6,1.5]},first=spots[ask.get('at')]||spots.start;
  {const t=ask.get('tide');if(t!==null&&isFinite(+t))tide.set(+t)}let ears=null,beat=0;
  return{id:'steps',root,land:G,maps,anchors:A,tides:tide,tide:tide.v,setTide:v=>{tide.drive(v)},slab:(x,z)=>G.kind(x,z)>0,birds,heard:knows(G,tide,G.depth,A.heard),update(t,dt,w){(ears??=waves(w))(dt,t);birds.step(t,dt,w.subject?.p,w.clock?.hours);if(ask.get('tide')==='hermit'){const k=Math.floor(t/20)+(t%20>8?.5:0);if(k!==beat){beat=k;tide.to(k%1?0:1,2.2)}}},
   plants:{...W,leaf,leafm},sunbox:{near:{min:[-27,-1.5,-27],max:[27,11,21],/* up the stair as well */climbs:true},far:{min:[-104,-3,-64],max:[104,26,64]}},bounds:{min:[-95,-7,-50],max:[50,24,42]},room:{min:[-40,.55,-14],max:[2,8.6,14]},walk:[walk],step:.45,
