@@ -6,8 +6,6 @@ const F=FLIGHT,top=F.steps*F.rise,deep=(F.steps-1)*F.run;
 export const PIECES={
  /* cut out of the sculpt of the temple's stair (tools/vista/shore, raw/stair), between its two flanks: fourteen treads and as much of its landing as makes a fifteenth */
  flight:{want:26000,err:.0011,size:3072,rough:1024,tint:[1,1,1],cut:(x,y,z)=>Math.abs(z)<.3835&&x>-.277&&y>-.179&&/* what is left of its flanks stood up like fins beside the lowest steps */!(Math.abs(z)>.366&&(y+.1789)*top/.3299>(Math.min(F.steps,Math.floor((.470-x)*deep/.696/F.run+.15)+1))*F.rise+.05),to:(x,y,z)=>[-z*F.width/2/.3835,(y+.1789)*top/.3299,x>-.226?(x-.470)*deep/.696:-deep-(-.226-x)*F.run/.051]},
- // the two carved walls, drawn and carved out of their paintings (frieze.py): seven metres and a half of men who haul a stone, seven metres of those who carry their lamps down the stair and under the waves
- frieze:{want:34000,err:.0010,size:2048,rough:1024,tint:[1,1,1],of:(x,y,z)=>x>50?'down':'haul',parts:{haul:(x,y,z)=>[x,y,z],down:(x,y,z)=>[x-100,y,z]}},
- // the mouth of the Last Step: a ring of black glass, ten metres by seven and a half, its hole 6.6 x 4.2 m at the crest, a shaft of three metres under it. A hand outside its crest it is bent down, half a metre on the way out: so it goes under the sand all round in one clean line, and none of its flutes cuts through it farther out
- laststep:{want:15000,err:.0009,size:2048,rough:1024,tint:[1,1,1],to:(x,y,z)=>{const t=Math.min(1,Math.max(0,(Math.hypot(x/3.3,z/2.1)-1.04)/.42));return[x,y-.5*t*t*(3-2*t),z]}},
+ /* NOT HERE ANY MORE: the two carved walls (frieze.glb: haul, 7.6 m, and down, 7.0 m, both 3 m high; x to the right, y up from the foot of the plinth, the front along +z, its field at z 0) and the mouth of the Last Step (laststep.glb: its hole 6.6 x 4.2 m at the crest; x east, z south).
+    They were pressed out of their paintings here once. Now tools/vista/green/steps.py and steps_mouth.py carve them and steps.mjs there packs them, to the same axes, places and sizes */
 };

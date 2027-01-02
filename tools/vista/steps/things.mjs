@@ -31,6 +31,8 @@ mangrove 43.2 24.6 35 .92 @-.95 #mangrove_south | mangrove 50.4 31.0 150 1.05 @-
 hull 44.8 14.6 38 1 @-2.35 6 -4 #wreck
 flight ${P.SUNK.at.join(' ')} 90 ${P.SUNK.size.join(',')} @${P.SUNK.y} #sunken_stair
 laststep ${P.LAST.at.join(' ')} ${P.LAST.turn} 1 @${P.LAST.y} 0 ${P.LAST.tip} #last_step
+# the one claw of it that closed, its level floor, and what shuts its end above the ground: three parts of one sculpt
+standing ${P.WAVE.at.join(' ')} ${P.WAVE.turn} 1 @${P.WAVE.y} #standing_wave | standing_floor ${P.WAVE.at.join(' ')} ${P.WAVE.turn} 1 @${P.WAVE.y} | standing_end ${P.WAVE.at.join(' ')} ${P.WAVE.turn} 1 @${P.WAVE.y}
 # THE FLOOR HALF WAY UP: the knot the carvers laid in its middle, and round it what is left of the paving; the Watch sweeps it
 knot -57.1 -6.0 226 1 @8.29
 pave_a -53.6 -9.6 4 1 @8.25 | pave_b -53.5 -8.0 92 1 @8.25 | pave_a -53.6 -3.1 178 1.05 @8.25 | pave_c -53.4 -4.6 12 1 @8.25 | pave_b -55.3 -10.0 186 1 @8.25 | pave_c -57.0 -10.2 80 1 @8.24 | pave_a -58.9 -2.0 185 1 @8.25 | pave_b -57.2 -1.9 95 1 @8.25 | pave_c -55.5 -2.0 20 1 @8.25 | pave_b -60.5 -3.2 60 1 @8.25 | pave_c -61.3 -1.9 140 1 @8.24
