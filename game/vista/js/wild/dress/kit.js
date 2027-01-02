@@ -1,5 +1,5 @@
 /* WHAT THE OPEN COUNTRY IS DRESSED WITH: the models: those of the region's own kit (assets/world/green/, its kit.json says how each is placed) and some out of other places of the game. No three in here: the worker, the page and the bake read it.
-   file: under assets/. size: [half width, how high], metres, as the sculpt stands (the worker puts it down by these). tint: times its own colour. moss: how much of it grows over its upper sides, 0 to 1. grey: how much of its own colour is taken out. base: what of the sculpt is to lie at nought (some were cut out of a larger piece). cut: nothing of it above this height. shade false: too low to throw a shadow worth drawing.
+   file: under assets/. size: [half width, how high], metres, as the sculpt stands (the worker puts it down by these). tint: times its own colour. moss: how much of it grows over its upper sides, 0 to 1. grey: how much of its own colour is taken out. earth: in place of tint for what of the piece is not green (turf and mud in one). base: what of the sculpt is to lie at nought (some were cut out of a larger piece). cut: nothing of it above this height. shade false: too low to throw a shadow worth drawing.
    crown: [from how high, to how high, how wide, metres]: leaves cut out of a picture, each leaflet by itself: they sway, throw the shade of leaflets, and light is asked for among them. maybe: a model its maker has not handed over yet, and the kind (grow.js) that stands for it until then: when its file is there, run kit.mjs and it is used
    solid may be several: [[x, z, radius], [x, z, half x, half z] ...]
    under: he walks on it or inside it: it covers nobody (tools/vista/world/hides.mjs)
@@ -47,7 +47,7 @@ export const KIT={
  stem:{file:'shore/trunk',tint:[.80,.74,.66],moss:.35,grey:.2,cut:1.84,solid:.45},
  giant:{file:'shore/giant',tint:[.70,.66,.58],moss:.8,grey:.35,solid:[1.15,6.4]},
  /* THE HOLLOW ROCK of the Fern Steps: face +z, its water over the lip at x .3, z 3.3; one goes in behind it, and no farther back than half a metre before the middle */grotto:{file:'shore/grotto',tint:[.74,.74,.70],moss:.75,grey:.5,under:true,solid:[[0,-3.25,5.4,3.15],[-5.6,.5,1.45,3],[5.5,.4,1.5,3.2],[-4.2,3.9,1.1,1.4]]},
- rock:{file:'shore/rock',tint:[.84,.81,.73],moss:.5,grey:.62,solid:1.0},/* stand-in: the flat warm stone of the Sun Cat, until its own is made */sun_stone:{file:'shore/rock',tint:[1.02,.92,.74],moss:0,grey:.25,solid:.84},
+ rock:{file:'shore/rock',tint:[.84,.81,.73],moss:.5,grey:.62,solid:1.0},
  rockfall:{file:'shore/rockfall',tint:[.78,.75,.68],moss:.55,grey:.62,solid:2.5},
  slab:{file:'shore/slab',tint:[.66,.64,.58],moss:.55,grey:.62,solid:[1.4,.8]},
  spur:{file:'shore/spur',tint:[.56,.55,.51],moss:.55,grey:.62,solid:1.05},
@@ -133,5 +133,10 @@ for(const [n,tint] of [['meadow_grass',[2.35,1.72,.66]],['meadow_grass_b',[2.1,1
 Object.assign(KIT,{ox_bones:{file:'court/props/ox_bones',tint:[.92,.88,.78]},ox_skull:{file:'court/props/ox_skull',tint:[.92,.88,.78]},limb_bones:{file:'sundial/ruins/limb_bones',tint:[.9,.86,.76]},ribs_loose:{file:'sundial/ruins/ribs_loose',tint:[.9,.86,.76]},dung:{file:'shore/rock',tint:[.21,.15,.09],moss:0,grey:.5,shade:false}});
 /* THE SUN TERRACES: the line of the next cut, five metres to a piece, its peg at -x; and the white stone at the end of every step */
 Object.assign(KIT,{mark_rope:works('mark_rope'),mark_peg:works('mark_peg',{of:'wood'}),end_stone:{file:'world/green/block/block',tint:[1.22,1.17,1.06],grey:.3,moss:.06}});
+/* THE TRODDEN PLAIN BY HAND (assets/world/green, its kit.json, group 19: how each is laid). 0 is the grass; for the three black rims it is the WATER, land at -x. They and the mud are walked on, nothing of them stops him */
+const /* as grey as the tree they come from */BARK={tint:[.98,1.02,.98],grey:.4},TURF={tint:[.80,.75,.68],earth:[1.12,1.02,.84],grey:.06};
+Object.assign(KIT,{sunning_stone:set('sunning_stone',{solid:[3,2.1],tint:[.93,.94,.95],grey:.2}),...Object.fromEntries(['black_rim_bay','black_rim_run','black_rim_wade'].map(n=>[n,set(n,{...flat,tint:[.80,.76,.70],earth:[.40,.30,.215],grey:.06})])),
+ great_root_wall:set('great_root_wall',{solid:[[-5,.3,.5],[-4.1,-.25,.62],[-3.2,-.5,.66],[-2.3,-.55,.66],[-1.4,-.3,.6],[-.5,.2,.55],[.4,.65,.5],[1.3,.85,.42],[2.2,.95,.38]],...BARK}),great_root_fork:set('great_root_fork',{...BARK,solid:[[-4.4,.85,.45],[-3.6,.15,.5],[-2.8,-.45,.5],[-1.9,-.85,.5],[-1,-.7,.45],[-.1,-.35,.42],[.7,.05,.4]]}),great_root_loop:set('great_root_loop',{...BARK,solid:[[-2.6,.3,.4],[-.4,-.1,.4],[1.7,.2,.35],[2.3,.4,.35]]}),
+ grass_step_long:set('grass_step_long',{solid:[2.4,4.7],...TURF}),grass_step_short:set('grass_step_short',{solid:[2.4,3.4],...TURF}),grass_step_end:set('grass_step_end',{solid:[2.3,2.6],...TURF}),grass_step_end_b:set('grass_step_end_b',{solid:[2.3,2.6],...TURF})});
 /* from how far off each shorter list is taken, in lengths of the thing itself; beyond the last it is not drawn */
 export const FAR=[9,26,70,230];

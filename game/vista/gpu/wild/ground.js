@@ -2,7 +2,7 @@
    Six grounds lie in one stack of pictures (js/wild/grounds.js); what the plan says of a spot comes from three small pictures of the whole country (A, B: js/wild/kinds.js, D: metres to ways and running water). From these every point takes the two grounds that count most there and lets the higher one come through at their border: so a border is made of stones, blades and leaves and is no soft line.
    What is not in the plan's pictures follows from the ground itself: sand at the sea, rock where it is steep, earth on a way, shingle in a river's bed.
    at: where the page's nought lies in the plan (js/wild/land.js). Its whole part to SIZE-long steps would show, so the pictures are laid by the plan's metres */
-import {Vector2} from 'three';import {wgslFn,texture,vec2,vec3,float,int,mix,smoothstep,normalize,dot,max,min,abs,exp,exp2,floor,fract,sin,select,attribute,dFdx,dFdy,If,uniform,renderGroup,textureLoad,ivec2} from 'three/tsl';
+import {Vector2} from 'three';import {wgslFn,texture,vec2,vec3,vec4,float,int,mix,smoothstep,normalize,dot,max,min,abs,exp,exp2,floor,fract,sin,select,attribute,dFdx,dFdy,If,uniform,renderGroup,textureLoad,ivec2} from 'three/tsl';
 import {SIZE,MEAN,TONE,STRAW,SNOW} from '../../js/wild/kinds.js';import {frame} from '../frame.js';
 export const at=uniform(new Vector2()).setGroup(renderGroup);
 const LUM=vec3(.2126,.7152,.0722),sunAt=uniform(frame.uMoonDir.value,'vec3').setGroup(renderGroup).onRenderUpdate(()=>frame.uMoonDir.value);
