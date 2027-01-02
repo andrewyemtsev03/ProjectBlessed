@@ -1,5 +1,5 @@
 // The Foreman (id: foreman) in the fight: his clips, the eight as targets of their own, the sledge nobody walks through, every mark on the ground, and what stone does to stone. His rules and THE OWNER'S NUMBERS: foreman-rules.js. How they meet the fight: fight-great.js. cast, enter, Mind, Sound: as in fight-foe.js.
-import * as THREE from 'three';import {GreatMind,castGreat,enterGreat} from './fight-great.js';import {Foreman,LENGTH,SLEDGE,FOREMAN} from './foreman-rules.js';import {cl} from './great-rules.js';import {ForemanSound} from './foreman-snd.js';import {stage} from './fight-cast.js';import {prime} from './fight-fx.js';import {give} from './roam-marks.js';
+import * as THREE from 'three';import {GreatMind,castGreat,enterGreat} from './fight-great.js';import {Foreman,LENGTH,SLEDGE,FOREMAN} from './foreman-rules.js';import {cl} from './great-rules.js';import {ForemanSound} from './foreman-own-snd.js';import {stage} from './fight-cast.js';import {prime} from './fight-fx.js';import {give} from './roam-marks.js';
 export {ForemanSound as Sound};
 const R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2,hyp=Math.hypot,V=(...a)=>new THREE.Vector3(...a);
 export const cast=async o=>{const L=await castGreat(o,'foreman','createForeman');for(const b of stage.enemy.bodies)b.root.traverse(m=>{if(m.isMesh){m.userData.dynamic=true;m.frustumCulled=false}});return L};
