@@ -295,3 +295,20 @@ What is wanted stands beside each line in `js/palmthief-snd.js` and `js/shelldiv
 | Palm thieves | `thief-tapping` (the feet 01, the one knock 02), `thief-feet-in-water`, `thief-claw-shuts`, `thief-shell-rocks`, `thief-shell-hit`, `thief-shell-cracks`, `thief-claw-air`, `thief-shell-falls`, `thief-claw-creaks` |
 | Shell divers | `diver-surfaces`, `diver-bubbles` (the warning of the rise), `diver-shell-runs-out`, `diver-breath`, `diver-rim-grinds` (the warning of the push), `diver-shell-hit`, `diver-shell-breaks`, `diver-pieces-fall`, `diver-blade-air`, `diver-shell-into-man`, `diver-wades`, `diver-body-falls`, `diver-wet-feet` |
 | searched again | the Hermit's own drag `hermit-drag-again`; the Foreman's chain `foreman-chain-third`; the apes' grunt `ape-grunt` |
+
+## Handover: sources for the Slow Water (stopped half way, 2027-01-02)
+
+**Done.** The West and South gate roads have all their source folders, with Agent 189's additions in them: wading in a shallow creek `west-creek-wade`, a slow trickle `west-trickle`, cracked mud `south-dry-mud-steps`, wet clay steps `south-clay-steps`, a drip in the pit `south-pit-drip`. They wait for the listener's picks.
+
+**Half done.** The Slow Water has no folder yet; nothing is in `candidates.json`. First candidates, seen as pictures only (keys are folders in `A:/ProjectBlessed/tmp/odile/dl`):
+
+| wanted | downloaded already | found by name, not downloaded (freesound, CC0) |
+|---|---|---|
+| wind in tall dry reeds, a hiss in waves, never rain | `west-reeds-wind` has four; also `fs_454363`, `fs_666175` (in `meadow-grass`) | 465442, 808211, 361915, 169128, 724599, 513736 |
+| reeds brushed by a body | `fs_521418` 3 to 25 s (steps on dry reeds, the best; after 40 s it is waves), `fs_542690` (straw bush; something at 300 to 600 Hz in it), `fs_559082` (in `meadow-touch`) | 525268, 387338, 734643, 611146, 400705 |
+| still water lapping a stilt post | `fs_501323` 6 to 32 s (small, quiet), `fs_464799`, `fs_843246` (in `wet-water`); `fs_568819` comes in time every 2 s, too regular | 838025, 438839, 758708 |
+| insects in heat, no note that holds | `green-insects` and `meadow-insects` and what failed there | 827357, 376831, 101741, 348570 |
+| his steps, ankle deep, still water over mud | `west-creek-wade` (no mud in it) | 733590, 376809, 638843, 543775, 508160 |
+| planks of a stilt house | `fs_855027`, `fs_863016`, `fs_451142`, `fs_403600` (barefoot), `fs_397670` | 455066, 253090, 740803, 740802, 648337 |
+
+**Next step.** Repeat the searches that the site refused or that were cut off (wind in dry grass, lapping at a dock or pier, marsh insects, wading, wooden deck), ONE after the other with a pause: six at once brought "too many requests". Download, look at the pictures, add six folders `slow-*` to `tools/vista/sound/candidates/candidates.json` and the credits to `sources.json`, run `candidates.py`, run the check.
