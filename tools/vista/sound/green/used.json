@@ -684,9 +684,6 @@
   "fs_535013": [
    "crane-wheel 03"
   ],
-  "fs_535849": [
-   "crane-drips 04"
-  ],
   "fs_572697": [
    "town-shutters 03"
   ],
@@ -734,9 +731,6 @@
   ],
   "fs_818829": [
    "town-gulls 01"
-  ],
-  "fs_843936": [
-   "crane-drips 01"
   ],
   "fs_870180": [
    "smithy-quench 04"
@@ -893,9 +887,6 @@
   "fs_209818": [
    "hermit-splits 05"
   ],
-  "fs_265582": [
-   "west-creek-wade 03"
-  ],
   "fs_268055": [
    "hermit-foot 01"
   ],
@@ -947,6 +938,9 @@
   ],
   "fs_755522": [
    "hermit-splits 03"
+  ],
+  "fs_770033": [
+   "crab-feet-in-water 01"
   ],
   "fs_841318": [
    "crab-shell-hit 01"
@@ -1005,14 +999,17 @@
   "bsb_0864": [
    "green-stream 01"
   ],
+  "fs_352902": [
+   "falls-great 02"
+  ],
   "fs_637979": [
    "town-thin-falls 01"
   ],
-  "fs_740274": [
-   "meadow-far 01"
-  ],
   "fs_740275": [
    "glade-fall 06"
+  ],
+  "fs_828404": [
+   "falls-great 01"
   ],
   "fs_855904": [
    "glade-fall 03"
@@ -1037,6 +1034,9 @@
   "fs_198277": [
    "slow-insects 04"
   ],
+  "fs_207142": [
+   "south-clay-steps 03"
+  ],
   "fs_316728": [
    "north-log-steps 02"
   ],
@@ -1046,9 +1046,6 @@
   "fs_349082": [
    "south-clay-steps 01"
   ],
-  "fs_372559": [
-   "gold-corn-wind 03"
-  ],
   "fs_377323": [
    "gold-straw-steps 02"
   ],
@@ -1057,9 +1054,6 @@
   ],
   "fs_401348": [
    "north-bark-steps 03"
-  ],
-  "fs_413841": [
-   "south-clay-steps 02"
   ],
   "fs_438357": [
    "west-ark-timbers 01"
@@ -1100,9 +1094,6 @@
   ],
   "fs_530385": [
    "gold-chalk-steps 04"
-  ],
-  "fs_535849": [
-   "south-well-drains 01"
   ],
   "fs_554128": [
    "north-log-slides 01"
@@ -1187,14 +1178,14 @@
   "fs_829004": [
    "north-fir-wind 01"
   ],
-  "fs_843926": [
-   "north-fir-wind 02"
-  ],
   "fs_853989": [
    "gold-mill-sails 03"
   ],
   "fs_855027": [
    "slow-planks 04"
+  ],
+  "fs_861369": [
+   "west-creek-wade 02"
   ],
   "fs_869611": [
    "south-dry-mud-steps 05"
@@ -1213,9 +1204,6 @@
   ],
   "jv_heavycloth": [
    "south-cloth-lines 03"
-  ],
-  "jv_hollowthump": [
-   "north-log-steps 01"
   ]
  },
  "shellfolk": {
@@ -1241,9 +1229,6 @@
    "diver-pieces-fall 02",
    "thief-shell-falls 03"
   ],
-  "fs_371313": [
-   "diver-blade-air 02"
-  ],
   "fs_389987": [
    "diver-surfaces 02"
   ],
@@ -1252,8 +1237,10 @@
    "diver-wades 01"
   ],
   "fs_399080": [
-   "diver-shell-breaks 01",
-   "thief-shell-cracks 01"
+   "diver-shell-breaks 01"
+  ],
+  "fs_403000": [
+   "hunter-shaft-leaves 03"
   ],
   "fs_435841": [
    "diver-rim-grinds 03",
@@ -1303,9 +1290,6 @@
   "fs_841318": [
    "thief-shell-hit 03"
   ],
-  "fs_846431": [
-   "diver-wet-feet 06"
-  ],
   "fs_853538": [
    "diver-rim-grinds 04",
    "thief-shell-rocks 03"
@@ -1330,21 +1314,200 @@
    "thief-shell-cracks 04"
   ],
   "jv_pottery": [
-   "diver-shell-breaks 02",
-   "thief-shell-cracks 03"
+   "diver-shell-breaks 02"
   ],
   "jv_severalsplash": [
-   "diver-shell-runs-out 03",
-   "diver-wades 05"
-  ],
-  "jv_stickbreak": [
-   "diver-shell-breaks 04"
+   "diver-shell-runs-out 03"
   ],
   "jv_tubsplash": [
    "diver-shell-runs-out 02"
   ],
   "jv_twigs": [
    "thief-claw-shuts 02"
+  ]
+ },
+ "lostfolk": {
+  "bsb_3421": [
+   "mason-shaft 02"
+  ],
+  "bsb_3423": [
+   "mason-shaft 03"
+  ],
+  "fs_106129": [
+   "hunter-through 03"
+  ],
+  "fs_106131": [
+   "hunter-leaf 05"
+  ],
+  "fs_157804": [
+   "mason-splits 03"
+  ],
+  "fs_161231": [
+   "hunter-through 06",
+   "mantis-leaves-beat 03"
+  ],
+  "fs_240549": [
+   "wing-rattle 01"
+  ],
+  "fs_319222": [
+   "hunter-sticks 07"
+  ],
+  "fs_320913": [
+   "mantis-leaves-beat 02"
+  ],
+  "fs_344404": [
+   "mantis-arm 07"
+  ],
+  "fs_371313": [
+   "wing-dart 01"
+  ],
+  "fs_382043": [
+   "mantis-arm 02"
+  ],
+  "fs_382258": [
+   "mantis-arm 03"
+  ],
+  "fs_382654": [
+   "wing-stroke 02"
+  ],
+  "fs_384361": [
+   "hunter-sticks 02"
+  ],
+  "fs_390006": [
+   "mantis-stilts 05"
+  ],
+  "fs_403000": [
+   "hunter-shaft-leaves 03"
+  ],
+  "fs_411683": [
+   "mantis-arm 01"
+  ],
+  "fs_411742": [
+   "hunter-sticks 01"
+  ],
+  "fs_433885": [
+   "wing-crawls 01"
+  ],
+  "fs_452587": [
+   "watchman-hook 02"
+  ],
+  "fs_455062": [
+   "crab-sand-again 01"
+  ],
+  "fs_466094": [
+   "mantis-click 05"
+  ],
+  "fs_475502": [
+   "wing-crawls 02"
+  ],
+  "fs_483123": [
+   "mantis-reeds 01"
+  ],
+  "fs_489975": [
+   "wing-rattle 04"
+  ],
+  "fs_498127": [
+   "watchman-runs-off 02"
+  ],
+  "fs_513000": [
+   "hunter-sticks 04"
+  ],
+  "fs_559383": [
+   "mason-splits 04"
+  ],
+  "fs_565914": [
+   "mason-maul 06"
+  ],
+  "fs_570203": [
+   "wing-dart 02"
+  ],
+  "fs_581338": [
+   "mason-drag 02"
+  ],
+  "fs_594401": [
+   "hunter-sticks 05"
+  ],
+  "fs_594774": [
+   "hunter-leaf 03"
+  ],
+  "fs_594781": [
+   "mantis-arm 05"
+  ],
+  "fs_596545": [
+   "mantis-stilts 02"
+  ],
+  "fs_637948": [
+   "watchman-runs-off 05"
+  ],
+  "fs_672030": [
+   "hunter-through 05"
+  ],
+  "fs_696531": [
+   "mantis-stilts 04"
+  ],
+  "fs_708086": [
+   "wing-stroke 04"
+  ],
+  "fs_733731": [
+   "hunter-through 01"
+  ],
+  "fs_757512": [
+   "wing-breaks 03"
+  ],
+  "fs_766067": [
+   "hunter-through 04"
+  ],
+  "fs_770112": [
+   "hunter-leaf 01",
+   "hunter-through 02"
+  ],
+  "fs_785104": [
+   "wing-breaks 05"
+  ],
+  "fs_802592": [
+   "wing-breaks 04"
+  ],
+  "fs_805465": [
+   "hunter-leaf 02"
+  ],
+  "fs_82451": [
+   "watchman-runs-off 03"
+  ],
+  "fs_827432": [
+   "mason-maul 01"
+  ],
+  "fs_853538": [
+   "wing-breaks 01"
+  ],
+  "fs_854621": [
+   "mantis-stilts 03"
+  ],
+  "fs_86133": [
+   "mantis-arm 04"
+  ],
+  "fs_862073": [
+   "mantis-click 02"
+  ],
+  "fs_862075": [
+   "mantis-click 03"
+  ],
+  "fs_862076": [
+   "mantis-click 04"
+  ],
+  "fs_871600": [
+   "wing-stroke 01"
+  ],
+  "fs_884959": [
+   "mason-splits 01"
+  ],
+  "jv_heavystone": [
+   "mason-maul 03"
+  ],
+  "jv_twigs": [
+   "mantis-click 01"
+  ],
+  "jv_z_bat": [
+   "wing-stroke 03"
   ]
  }
 }

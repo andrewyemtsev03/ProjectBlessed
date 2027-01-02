@@ -31,7 +31,7 @@ export class Sea{
  still(){this.m.visible=false;if(this.wet){const P=this.g.attributes,X=P.position.array,Z=P.aPrev.array;for(let o=this.wet[0]*COLS;o<(this.wet[1]+1)*COLS;o++)X[o*3+1]=Z[o*3+1]=-300;this.send(...this.wet);this.wet=null}for(const l of this.lamps)l.up=0}
  send(a,b){for(const [k,d] of [['position',3],['normal',3],['aPrev',3],['aGlow',1]]){const A=this.g.attributes[k];A.clearUpdateRanges();A.addUpdateRange(a*COLS*d,(b-a+1)*COLS*d);A.needsUpdate=true}}
  // dt: nought while the game stands still
- step(dt,p,F,beasts,here){const B=this.B,T=this.U.V.world,wd=T.wind;B.step(dt);const q=B.near(p.x,p.z),on=q&&q.out<12,hs=q?.s??0;this.at=q;
+ step(dt,p,F,beasts,here){const B=this.B,T=this.U.V.world,wd=T.wind;/* its clock: under.js, clock */const q=B.near(p.x,p.z),on=q&&q.out<12,hs=q?.s??0;this.at=q;
   /* beyond its foot, in the Fire Under the Floor, it is heard and not felt */this.blows=on?B.wind(hs):0;if(!this.calm)this.calm={x:wd.x,z:wd.z,base:wd.base,more:wd.more};const d=B.at(hs),w=this.blows,far=1-cl((q?.out??99)/12);wd.x=-d.dx*(w<0?-1:1);wd.z=-d.dz*(w<0?-1:1);wd.base=.05+(w<0?-w*5:4.6*w)*far;wd.more=(w<0?0:2.4*w)*far;
   if(dt>0){B.depth=Math.max(0,(B.level(p.x,p.z)??-99)-p.y);if(F)B.takes(dt,F,beasts);this.sea(hs,p);this.spray(dt,hs);if(on)this.throws(dt,hs,F)}
   for(const f of this.foam)if(here(f.id)){const k=B.shine(f.s);f.m.material.uniforms.uEmit.value.set(.010*k,.085*k,.135*k)}

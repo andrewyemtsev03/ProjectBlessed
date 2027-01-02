@@ -2,14 +2,14 @@
 //     import('./shelldiver-own-snd.js')      in the place of      import('./shelldiver-snd.js')
 // Until the listener has heard it, 'shell-divers' stands in HELD (unheard.js), and then this file IS shelldiver-snd.js.
 //   No word, no shout. THE WARNING OF THE RISE is .85 s of bubbles that grow thicker, and it ends as he is out. THE WARNING OF THE PUSH is the rim of the shell ground forward, .7 s. Steel on the shell is one dull knock, without a ring and without echo.
-//   STILL BORROWED: the step of a wet bare foot on stone (court/step_slab). No clean one has been found; a little water of a real one lies over it (sd-film). The short blade's air is what was good of a passage she did not like as a whole.
+//   STILL BORROWED: the step of a wet bare foot on stone (court/step_slab), softer: no clean one has been found, and the water laid over it snapped like fingers (ninth round). The short blade's air is the night hunter's (hunter-shaft-leaves 03), two passes the hunter does not have.
 import {held} from './unheard.js';import {ShoreSound,hears,R} from './shore-snd.js';import {Sound as Borrowed} from './shelldiver-snd.js';
 export {hears};
-export const LIST={'sd-up':4,'sd-runs':4,'sd-rise':4,'sd-breath':3,'sd-rim':4,'sd-block':8,'sd-break':3,'sd-stone':2,'sd-sand':2,'sd-drops':2,'sd-air':5,'sd-ram':3,'sd-wade':9,'sd-film':7,'sd-fall':3,'sd-splash':2};
+export const LIST={'sd-up':4,'sd-runs':4,'sd-rise':4,'sd-breath':3,'sd-rim':4,'sd-block':8,'sd-break':3,'sd-stone':2,'sd-sand':2,'sd-drops':2,'sd-air':4,'sd-ram':3,'sd-wade':8,'sd-fall':3,'sd-splash':2};
 export class ShelldiverSound extends ShoreSound{
  constructor(ear){super(ear,LIST,12);const n=12;this.list.sd_step=n;for(let i=0;i<n;i++)fetch(new URL(`../snd/court/step_slab_${String(i+1).padStart(2,'0')}.mp3`,import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b)this.raw['sd_step'+i]=b}).catch(()=>{})}
  hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],v=e.v||0,a=this.blow(e),S=(n,o)=>this.say(n,{at,far:11,w:.08,...o});
-  if(name==='steps'){if(e.wet)S('sd-wade',{g:.75,gap:.16,most:3,far:10,vary:.06});else{S('sd_step',{g:.36,r:.96,gap:.05,most:3,far:8,vary:.08});if(R()<.7)S('sd-film',{g:.4+.4*R(),gap:.05,most:3,far:7,vary:.08})}}
+  if(name==='steps'){if(e.wet)S('sd-wade',{g:.75,gap:.16,most:3,far:10,vary:.06});else S('sd_step',{g:.24,r:.86,gap:.08,most:3,far:8,vary:.08})}
   else if(name==='dives'){S('sd-breath',{g:.6,gap:.3,most:2,far:11});S('sd-up',{g:.35,r:.94,gap:.1,most:2,far:12,wait:.16})}
   else if(name==='surfaces'){this.untell(e.id);S('sd-up',{g:a==='rise'?1.1:.65,r:a==='rise'?.95:1.05,gap:0,far:18,must:true});S('sd-runs',{g:.75,gap:.1,most:2,far:12,wait:.35})}
   else if(name==='draws'){if(a==='rise')this.tell(e.id,'sd-rise',{at,g:1.1,far:17,gap:0,most:2});else if(a==='push')this.tell(e.id,'sd-rim',{at,g:1.1,far:15,gap:0,most:2});else if(a)this.tell(e.id,'sd-breath',{at,g:.6,r:1.3,far:11,gap:0,most:2})}
