@@ -14,12 +14,12 @@ const MORE={
 export class Sound extends ShoreSound{
  constructor(ear){super(ear,LIST,12);for(const [k,[f,n]] of Object.entries(MORE)){this.list[k]=n;for(let i=0;i<n;i++)fetch(new URL(`../snd/${f}${String(i+1).padStart(2,'0')}.mp3`,import.meta.url)).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b)this.raw[k+i]=b}).catch(()=>{})}}
  hear(name,e={}){const at=e.x===undefined?null:[e.x,e.z],S=(n,o)=>this.say(n,{at,far:11,w:.06,...o});
-  if(name==='beats')S('gw_snap',{g:.10,r:1.7,gap:.10,most:3,far:6,vary:.12});
-  else if(name==='jumps')S('gw_snap',{g:.34,r:1.35,gap:.07,most:3,far:10,vary:.1});
+  if(name==='beats')S('gw_snap',{w:0,g:.10,r:1.7,gap:.10,most:3,far:6,vary:.12});
+  else if(name==='jumps')S('gw_snap',{w:0,g:.34,r:1.35,gap:.07,most:3,far:10,vary:.1});
   else if(name==='draws')this.tell(e.id,'gw_dry',{at,g:1.5,r:1.5,gap:0,far:18,most:3});
-  else if(name==='darts'){this.untell(e.id);S('flyer-wind',{off:.12,g:1.1,r:1.5,gap:0,far:18,must:true});S('gw_snap',{g:.8,r:1.1,gap:0,far:16,must:true})}
-  else if(name==='breaks'){this.untell(e.id);S('gw_shards',{g:.75,r:1.3,gap:.04,most:3,far:15,must:true})}
-  else if(name==='pane')S('gw_drop',{g:.16,r:1.5,gap:.09,most:3,far:7,vary:.15});
+  else if(name==='darts'){this.untell(e.id);S('flyer-wind',{off:.12,g:1.1,r:1.5,gap:0,far:18,must:true});S('gw_snap',{w:0,g:.8,r:1.1,gap:0,far:16,must:true})}
+  else if(name==='breaks'){this.untell(e.id);S('gw_shards',{w:0,g:.75,r:1.3,gap:.04,most:3,far:15,must:true})}
+  else if(name==='pane')S('gw_drop',{w:0,g:.16,r:1.5,gap:.09,most:3,far:7,vary:.15});
   else if(name==='crawls')S('gw_slide',{g:.25,r:1.3,gap:.3,most:2,far:8,vary:.1});
   else if(name==='struck'){if(e.iced)return this.met(at,e,.5,1.2);this.untell(e.id);this.met(at,e,.35,1.3)}
   else if(name==='lands'||name==='wall')S('runner-body',{g:.45,r:1.35,gap:.08,most:2,far:13,must:true})}

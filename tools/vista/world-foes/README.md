@@ -161,3 +161,13 @@ What a place gives: a pack anchor `kind:'shelldiver'` in water .6 m deep or more
 In a place: a pack spot on 7 x 4 m of level ground across the way, best under a hand of water; rotationY says which way the row looks. `SUNK` in `roam-watchman.js` is how deep they lie in the silt: the floor needs nothing under it, but keep slabs out of the strip they lie in.
 
 Made without any generation. W = what `shelldiver/body.mjs W` writes (the Rope man's body): `watchman/make.py W R none|coat|legs|head` (the parts to cut anew), `watchman/hook.py H`, then `FOE_DIR=world/foes 9_pack.mjs` with R 6000, H 420. Look at them: `watchman/look.mjs part,part` (near calm wake blows row home rules).
+
+## The Glass wings and the Green Mantis (HANDOVER, 2 January 2027)
+
+Both by hand, no generation: `plates.py` (shared: lofts, tubes, painted plates), `glasswing/make.py`, `mantis/make.py <work folder>`, then `FOE_DIR=world/foes node ../shore-foes/9_pack.mjs <work folder> 3200` (mantis 7000). The plates in their `ref/` are painted. Ground of both pages: `js/place-sundial-reeds.js`.
+
+**Glass wings, `?enemy=glasswings`, kind `glasswing`: made and seen in the running game.** `js/roam-glasswing.js` has the rules and numbers, `js/glasswing.js` the body. In a place: open water or mud 16 m across, .05 to .35 m deep, nothing solid in the lanes, reeds on one side at least; `place.perches=[[x,z,height],..]` are the reed heads they sit on, `place.depth(x,z)` the splashes.
+
+**Green Mantis, `?enemy=mantis`, lone spot `mantis`: written, NEVER RUN.** The body is finished and was seen only in views outside the game. `js/mantis-rules.js`, `mantis.js`, `fight-mantis.js`, `roam-mantis.js`, `mantis-snd.js` are complete and pass a syntax check, no more. Do not place her before she has been looked at. In a place: the edge of a reed wall 3.5 to 4 m high, level ground before it 14 m wide and 16 m deep, .05 to .35 m of water, nothing solid within 9 m.
+
+Next: `node tools/vista/world-foes/mantis/look.mjs` (parts hidden, cut, leaf, kick, arm, die, rules), mend what shows; then the Night Hunter's open time held to the card's 4 s (`js/hunter-rules.js`, `stays` and `late`; longest measured 6.3 s, not begun).

@@ -30,3 +30,5 @@
 | The Night Hunter (`hunter`) | the studio's own | the Rope man's body and mask, without hooks and coils, his coat of fern fronds and the green of the mask made in code for this project (`tools/vista/world-foes/hunter/make.py`); no outside model |
 | His ferns (`hunterfern`), the scraps of leaf (`hunterchaff`) and his spear (`hunterspear`) | the studio's own | made in code for this project (`tools/vista/world-foes/hunter/fern.py`, `spear.py`); no outside model |
 | The floor of his glade (`hunter-glade`) | the studio's own | cut from the studio's own ground textures |
+| The Glass wings (`glasswing`) | the studio's own | made in code for this project (`tools/vista/world-foes/glasswing/make.py`), plates painted with ChatGPT; no outside model |
+| The Green Mantis (`mantis`) | the studio's own | made in code for this project (`tools/vista/world-foes/mantis/make.py`), plates painted with ChatGPT; no outside model |
