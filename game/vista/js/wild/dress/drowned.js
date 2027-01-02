@@ -1,4 +1,4 @@
-/* THE WAY TO THE DROWNED STEPS, piece 12 of the build sheet: the north path, metres 1200 to 1552, from the rocks that close the Raftmakers' Cove to the rim of the place itself (js/steps-patch.js), fifteen metres before the head of its stair. How such a file is written: js/wild/README.md
+/* THE WAY TO THE DROWNED STEPS, piece 12 of the build sheet: the north path, metres 1200 to 1552, from the rocks that close the Raftmakers' Cove to the rim of the place itself (js/steps-patch.js); from there the path goes on to the head of its stair (1577). How such a file is written: js/wild/README.md
    HERE THE EYE TURNS (js/wild/eye.js, steps): at metre 1215 it looks south-west like everywhere, at 1400 along the path, at the stair south-east. So first the hill, to his right, lies toward the eye, then the eye stands behind him, and at the end the hill is behind him and the sea's side up the picture. What is tall stands to his left all along, and to his right only from eight metres on
    Nobody cuts wood here any more. It is the oldest and the darkest of the north path, and from metre to metre more of what was built looks out of it
      1200 - 1290  out of the cove between two banks of mossy rock, and into the shade
@@ -9,7 +9,7 @@
 import {hem} from './falls.js';
 const p=(kind,x,z,h={})=>[kind,'at',x,z,h],low=(m,o)=>[['fern',m,o,{s:.9}],['fern',m+1,o+(o<0?-.8:.8),{s:1.1}],['umbrella',m-1,o+(o<0?-.6:.6),{s:.9}]],
  /* an old tree and what has settled between its roots */great=(m,o,s,q=0)=>{const d=o<0?-1:1;return[['jungle',m,o,{s,turn:q}],['fern',m-1.9,o-d*1.3,{s:1.1}],['fern',m+1.7,o-d*1.5,{s:.95}],['moss_grass',m-.5,o-d*1.9,{s:1.2}],['umbrella',m+2.5,o+d*.5,{s:1.1}],['fern',m-2.6,o+d*.7,{s:1.25}],['broad',m+.6,o+d*2.5,{h:1.9,r:1.2}]]};
-export default{id:'drowned',way:'northshore',long:1552,sheet:['drowned'],
+export default{id:'drowned',way:'northshore',long:1577,sheet:['drowned'],
  packs:{door_hermit:{at:[-1598.4,1330.1],r:12,yaw:-2.18,in:'drowned steps'}},
  chests:[{id:'side_niche',at:[-1644.3,1337.2],yaw:180,in:'drowned steps',dry:true,gold:[50,80]}],
  groups:{/* inside the place, or on its rim: it has its own */'mangroves -1574,1346':null,'mangroves -1606,1380':null,/* the clearing */'lowfern -1660,1182':{s:.9},'canopy -1666,1162':{s:.9},'canopy -1684,1205':{s:.9}},
@@ -21,7 +21,7 @@ export default{id:'drowned',way:'northshore',long:1552,sheet:['drowned'],
  ground:[{kind:'shade',band:[1196,1552,-52,46]},/* the hill the stair is cut into: under its trees lies what they let fall, and no sand */{kind:'shade',ring:[[-1752,1176],[-1698,1176],[-1660,1262],[-1634,1272],[-1630,1290],[-1654,1306],[-1670,1326],[-1674,1352],[-1662,1386],[-1752,1386]]},
   /* behind the last rocks of the cove the sand ends */{kind:'mossy',sharp:true,ring:[[-1496,1002],[-1478,1006],[-1470,1012],[-1463,1018],[-1463,1040],[-1500,1040]]},{kind:'mossrock',sharp:true,band:[1208,1240,-17,-5]},{kind:'mossrock',sharp:true,band:[1218,1252,5,17]},...[[1262,-9,6],[1284,8,7],[1318,-8,6],[1352,9,7],[1386,-9,6],[1420,8,6],[1512,-8,6]].map(([m,o,r])=>({kind:'mossy',spot:[m,o,r,1.6]})),{kind:'moss',spot:[1480,9,11,1.2]}],
  grass:[{band:[1200,1552,-46,-3],thick:.09,high:.2,dry:.05,flowers:0,soft:4},{band:[1200,1552,3,40],thick:.10,high:.2,dry:.05,flowers:.01,soft:4},{spot:[1480,8.6,9,1.25],thick:.42,high:.34,dry:.12,flowers:.10,soft:3}],
- /* the track goes on to the head of the stair (the plan ends it fifteen metres before), and their feet round the posts */torn:[...[-1,0,1].map(o=>({line:[['at',-1689+o,1285],['at',-1690.2+o,1294],['at',-1690.6+o*1.3,1304]],half:.86})),{line:[[1502,-2.2],[1509,-3.6],[1516,-2.4]],half:.6},{line:[[1527,2.4],[1533,3.6],[1539,2.2]],half:.6}],
+ /* their feet round the posts */torn:[{line:[[1502,-2.2],[1509,-3.6],[1516,-2.4]],half:.6},{line:[[1527,2.4],[1533,3.6],[1539,2.2]],half:.6}],
  keep:[[-1656,1215,8]],
  beds:[
   /* to the sea */[1206,-6.6,2.8,1.4,0],[1246,-7.2,3.4,1.6,4],[1258,-9.2,3.8,2.3,-6,{of:'leaf'}],[1271,-6.8,3,1.4,0],[1283,-8.8,3.8,2.1,6],[1296,-7,3.2,1.5,-4],[1327,-7.4,3.4,1.7,5],[1341,-9.4,3.8,2.2,0,{of:'leaf'}],[1354,-6.8,3,1.3,-5],[1367,-8.6,3.8,2.1,0],[1393,-7.2,3.2,1.6,6],[1406,-9.2,3.8,2.3,-4,{of:'leaf'}],[1419,-6.8,3,1.4,0],[1442,-8.4,3.6,2,5],[1455,-6.8,3,1.4,-6],[1468,-8.8,3.8,2.2,0,{of:'leaf'}],[1482,-7,3.2,1.5,4],[1496,-8.4,3.6,1.9,0],[1525,-8.6,3.4,1.8,-5],[1541,-9,3.6,2,0,{of:'leaf'}],
