@@ -139,7 +139,7 @@ export default{id:'carved-road',way:'The Carved Road',long:1982,
   ...hem(1717,6.6,'fFsFfCfF'),...hem(1716,8.9,'BTFBKTFB'),...hem(1719,-6.6,'FfsFfCf'),...hem(1718,-8.9,'TBFKBTF'),...hem(1714,12.4,'gBLg',3.4),...hem(1718,-12.6,'gBLg',3.4),
   /* on his back across it, his head to the left; the road goes through between chest and knees */['guardian_fallen',1736.2,.25,{turn:0}],...[[1733.1,-6.4,.8],[1739.6,-7.6,.9],[1733.6,7.6,.8],[1739.2,8.8,1],[1738.6,3.9,.5]].map(([m,o,s])=>['fern',m,o,{s}]),['umbrella',1739.8,-4.9,{s:.7}],
   ['kerb_a',1744,4.3],['kerb_b',1746.4,-4.3],...hem(1742,-6.8,'FfsF'),...hem(1742,6.8,'fFsF'),
-  ...wall(1806,5.5,'bfw...pfb....ifwfpwb..bfw...bfi'),...[...hem(1803,6.5,'fFs.FCfFf.sFfFfCF.sFfF.FsfFCfFfsF.F.FfCfFsfFfs.FCfF'),...hem(1804,8.6,'FTBFyBTF.KBFTByFBTFBKFTBFByTFBTF.BKFTBFyBTFBFT'),...hem(1806,11.6,'gBFLBTFBgFLBTFBLgFBTFLBFgTBLFBT',2.3),
+  ...wall(1806,5.5,'bfw...pfb....ifwfpwb..bfw...bfi'),...[...hem(1803,6.5,'fFs.FCfFf.sFfFfCF.sFfF.FsfFCfFfsF.F.FfCfFsfFfs.FCfF'),...hem(1804,8.6,'FTBFyBTF.KBFTByFBTFBKFTBFByTFBTF.BKFTBFyBTFBFT'),.../* no tree fern from 1868 on: the cloths and the young ones' carvings stand in the sun there */hem(1806,11.6,'gBFLBTFBgFLBTFBLgFBTFLBFgTBFFBF',2.3),
   ...hem(1800,-6.3,'FfsFfC.fFfsfF.FfCfFsfFf.FfFsCfFfFsf.fCfFfsFfF.sfFfCF'),...hem(1801,-7.9,'bFKFbFFCbF.FbFCKbFFbF.CFbFFKbFFbCFbF.FbKFbFCFbFFbK')].filter(t=>!CAMP.ours(t[1],t[2])),
   ...COURT.things,...COURT.round,...CAMP.things,
   /* ---- the Meltwater under the Nine Arches: reeds along both banks, in stands with gaps, their feet on its bed ---- */
