@@ -44,6 +44,7 @@ export const VIEWS={
  /* eight metres long, and it runs round him */
  plated:{rest:{pitch:34,dist:15,fov:50,max:28},fight:{pitch:50,dist:17,fov:43,max:32}},
  /* it goes round him at ten metres */
+ suncats:{rest:{pitch:32,dist:15,fov:50,max:26},fight:{pitch:45,dist:16.5,fov:43,max:30}},
  suncat:{rest:{pitch:32,dist:15,fov:50,max:28},fight:{pitch:48,dist:19,fov:43,max:34}},
  nighthunter:{rest:{pitch:30,dist:15,fov:50,max:28},fight:{pitch:48,dist:16,fov:42,max:30}},
  mason:{rest:{pitch:28,dist:16,fov:50,max:28},fight:{pitch:44,dist:17,fov:42,max:32}},

@@ -21,7 +21,7 @@ const P_={
  up:{h:.34,c:.10,a:.10,n:.35,hd:-.05,t:-.3,tc:.1,j:.1,e:.2,lid:.1,f:.10,k:.25,out:.02},
  dead:{h:1.05,c:1.02,a:.06,n:-.10,hd:-.04,t:0,tc:0,j:.45,e:.3,lid:.72,f:0,k:0,out:0}};
 /* when in a stride each foot is set down: hind left, fore left, hind right, fore right */const WALK=[0,.25,.5,.75],GALLOP=[0,.46,.10,.58];
-export async function createSuncat({assets}={}){return new Body(await loadFoe({assets,kind:'suncat',from:WHERE,feel:{porous:0,vary:.05,rough:1,cloth:0}}))}
+/* kind suncats: the light ones of the pack (suncats.js) */export async function createSuncat({assets,kind='suncat'}={}){return new Body(await loadFoe({assets,kind,from:WHERE,feel:{porous:0,vary:.05,rough:1,cloth:0,...(kind==='suncats'?{tint:[1.95,1.75,1.45]/* golden: they are to be told from brown ground at one look, ten at a time */}:{})}}))}
 class Body{
  constructor(b){this.b=b;for(const k of['root','bones','points','mesh','meshes','bend'])this[k]=b[k];this.skins={suncat:[b.mesh.material]};this.clips=['idle','walk','turn_l','turn_r','sleep','wake','climb','leap_wind','leap','leap_rest','paw_wind','paw','paw2_wind','paw2','back_wind','back','rest','reel','held','die'];this.length=3;this.height=1.5;this.radius=.6;this.fn=[];this.T=3;this.g={};this.at={};this.kick=V();this.fresh=true;this.ph=0;
   const names=Object.keys(b.bones),R=this.R=Object.fromEntries(names.map(n=>[n,b.rest[names.indexOf(n)].clone()]));this.Pn=Object.fromEntries(names.map(n=>[n,V()]));this.Qs=Object.fromEntries(names.map(n=>[n,Qn()]));this.p=new Array(7).fill(0);this.y=new Array(7).fill(0);this.ty=new Array(6).fill(0);this.tp=new Array(6).fill(0);this.o={};

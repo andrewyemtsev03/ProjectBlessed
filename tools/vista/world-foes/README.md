@@ -202,6 +202,18 @@ Packed NOT with `PIECES=1`: one skin. The coat's colour in the game's light is o
 
 Its weight is in one place: `metres()` in `1_sculpt.py` turns the slight painted cat into the heavy one (head, neck, breast, forelegs). 1.59 m at the shoulder standing straight; going, it carries itself lower.
 
+## The Sun cats (the pride)
+
+`?enemy=suncats`, pack kind `suncats`, six to ten of them: the ordinary mob made of the Sun Cat, and what fills the country. The lone big cat above is parked, whole and playable, in case it comes back as an elite. `js/roam-suncats.js` (THE OWNER'S NUMBERS on top, all of them proposals; the rush, the one spring, the beds on the stone), `suncats.js` (the animal: it puts a creature of the packs into the words of the big one's body, `suncat.js`, at .60 of its size, and throws it about when it dies), `suncats-snd.js` (all borrowed; what is wanted stands there). Trial ground: the big one's, `place-sundial-lair.js`.
+
+In a place: `{id,kind:'suncats',size:8,position,radius:7,perches:[[x,z,h],..]}`. `perches`: one cat to each, h metres over the ground; on `sunning_stone` .65, in the grass 0. Without them they lie where the pack puts them. Open level ground, 12 m free round it.
+
+Same sculpt, less weight, a quarter of the triangles (7,224 near, 1,500 far and for the shadow; ten: 72,240 and 15,000), pictures of 1024. One set of corners, weights and pictures for all of them. W2: another work folder than the big one's:
+
+    KIND=suncats HEAVY=.4 HERO_MODULES=.. bash suncat/build.sh W2
+
+Look: `suncat/pack.mjs lie,near` · `fight,stands` · `rules`.
+
 ## The Plated One
 
 `?enemy=plated`, number 20, lone spot `plated`, an elite. `js/plated-rules.js` (numbers on top, ours marked "proposal"; where every ring of it is: `P`, `U`), `plated.js` (the body, no clips), `fight-plated.js`, `roam-plated.js`, `plated-snd.js` (all borrowed; what is wanted stands there), `place-sundial-kettle.js` (trial ground).

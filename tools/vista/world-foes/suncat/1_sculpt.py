@@ -11,6 +11,7 @@ def metres(v):
  trunk=_s(430,520,X)*_s(1180,800,X)*(1-neck);y=y+trunk*.11*np.clip(np.minimum(Y,384)-150,0,None)*_s(660,420,Y)
  u=u*(1+(.34*fore*(1-h))*(1-leg*.15)+.20*rib*(1-fore)+.14*hind)
  xl=np.interp(Y,[400,480,560,600,650,700],[638,638,638,634,628,606]);x=x+leg*fore*.20*(X-xl);xh=np.interp(Y,[400,470,520,560,650,700],[1326,1375,1414,1424,1410,1386]);x=x+leg*hind*.10*(X-xh)
+ q=float(os.environ.get('HEAVY','1'));x,y,u=X+(x-X)*q,Y+(y-Y)*q,w+(u-w)*q# the cats of the pack (KIND=suncats) get only part of that weight
  return np.stack([u*K,(Y0-y)*K,(X0-x)*K],1)
 if __name__=='__main__':
  F=Field(((96,2112),(-20,714),(0,192)),2.)
