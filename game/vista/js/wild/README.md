@@ -201,8 +201,9 @@ What happens, in this order:
 
 ### To dress a stretch
 
-A module in `js/deep/` with `make({land,door})`, one line for it in `STRETCHES`. What it gives is written at the head of `js/wild/under.js`. `js/deep/swallow.js` is the example; `js/deep/pipe.js` makes a winding way out of the points of `stretches.json` and answers height and edge along it.
+Step by step, with what is made already and what is still stand-in: `design/world/deep/UNDER-HANDOVER.md`. In short: a module in `js/deep/` with `make({land,sheet,assets,dress,doors,open,beyond,leads})`, one line for it in `STRETCHES`. What it gives is written at the head of `js/wild/under.js`. `js/deep/swallow.js` is the example; `js/deep/pipe.js` makes a winding way out of the points of `stretches.json` and answers height and edge along it.
 
+- **Real pieces:** `js/deep/pieces.js`. `await K.put(name,x,z,y,{turn,s,sink,solid})` sets one of the kit, of the open country's list or any file under `assets/` into the stretch; what stops him and what gives light back comes with it.
 - Everything hangs in `root`, in the numbers of the page (`land.here(x,z)` of the plan), in the game's own surfaces. Put pieces of your own in there, the grey ones go.
 - Floor and door have the same height for `back` metres before the line and `on` metres behind it, and level.
 - Lamps: as many as it likes. The nearest 27 burn, beside the torch, the belt and the fight's three; the country's own 18 are lent to it while he is down and have their places back when he comes up. The stretch's own throw no shadow; the torch does. Everything else is as dark as `light(p)` says.
