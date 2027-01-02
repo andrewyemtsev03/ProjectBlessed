@@ -41,9 +41,10 @@ export const OTTER={id:'otter',name:'River otter',r:.44,h:.8,hp:N.health,open:tr
 export class Family extends Bed{
  constructor(L,n){super(L,n);this.moved=[]}
  enter(w,prime){Herd.prototype.enter.call(this,w,prime);for(const c of this.L)w.own?.sea?.wake?.who?.push({o:c.root,hips:c.bones.S2,L:[[{j:c.bones.Head,r:.15},{j:c.bones.S1,r:.21},{j:c.bones.S4,r:.22},{j:c.bones.T1,r:.10}]]})}
- begin(F,host){Herd.prototype.begin.call(this,F,host);this.place_=F.arena.w?.place;for(const c of this.L){c.deep=(x,z)=>this.deep_(x,z);c.on((n,d)=>this.treads(c,d))}return this}
+ begin(F,host){Herd.prototype.begin.call(this,F,host);this.place_=F.arena.w?.place;for(const c of this.L){c.deep=(x,z)=>this.deep_(x,z);c.ground=(x,z)=>this.bed_(x,z);c.on((n,d)=>this.treads(c,d))}return this}
  body(i){const c=this.L[i];c.herd=this;c.whole();return c}
  meets(q){const b=q.b,W=q.W,M=this;b.q=q;b.whole();/* the water bears it: for an otter the ground is never deeper than it lies in the river */q.W=Object.create(W,{y:{value:(x,z)=>{const y=W.y(x,z);return y===null?null:y+Math.max(0,M.deep_(x,z)-BEARS)}}});q.y=q.W.y(q.x,q.z)??q.y;b.link=null;b.ran=0;b.back=false;b.ashore=0;b.hand=q.n%2?1:-1}
+ /* the bed: where the water is too deep for him, the net he walks on has no height (js/wild/footing.js) */bed_(x,z){return this.F.arena.y(x,z)??this.place_?.ground?.(x,z)??null}
  swims(x,z){return this.deep_(x,z)>=N.deep}
 
  /* ---- the round they swim, all as one ---- */
@@ -96,7 +97,7 @@ export class Family extends Bed{
  between(q,h,o){const x=h.x-q.x,z=h.z-q.z,l=hyp(x,z)||1,u=((o.x-q.x)*x+(o.z-q.z)*z)/l;return u>.5&&u<l&&Math.abs((o.x-q.x)*z-(o.z-q.z)*x)/l<.9}
  // its warning: under the water it gathers itself, and the water rises in a line towards him
  humps(q,dt){const A=q.now,u=cl(q.t/A.wind),s=Math.sin(q.face),c=Math.cos(q.face),w=this.wake;if(!w||!(dt>0))return;w.swell?.(q.x-s*1.9,q.z-c*1.9,q.face,ss(u),dt);const far=NOSE+ (A.length-NOSE)*ss(u*1.15);for(let m=NOSE;m<far;m+=.8){const x=q.x+s*m,z=q.z+c*m;if(this.deep_(x,z)>.06)w.hump(x,z,.42,.55*(.5+.5*Math.sin(m*2.4-q.t*16)),dt)}
-  const g=this.F.fx?.g;if(g&&R()<dt*40){const m=NOSE+R()*(far-NOSE),x=q.x+s*m+c*pn()*.4,z=q.z+c*m-s*pn()*.4,d=this.deep_(x,z);if(d>.05){w.froth(x,z,.2,.5*u);g.puff(x,(this.F.arena.y(x,z)??0)+d+.03,z,pn()*.2,.4+R()*.7*u,pn()*.2,.3+R()*.2,.02+R()*.04,.45,WHITE)}}}
+  const g=this.F.fx?.g;if(g&&R()<dt*40){const m=NOSE+R()*(far-NOSE),x=q.x+s*m+c*pn()*.4,z=q.z+c*m-s*pn()*.4,d=this.deep_(x,z);if(d>.05){w.froth(x,z,.2,.5*u);g.puff(x,(this.bed_(x,z)??0)+d+.03,z,pn()*.2,.4+R()*.7*u,pn()*.2,.3+R()*.2,.02+R()*.04,.45,WHITE)}}}
 
  /* ---- what becomes of it ---- */
  told(n,q,e,v){const b=q?.b;if(n==='steps'||n==='alert')return;if(n==='calls'){q.b.up=1;hears(n,q,e,v);return}
@@ -117,7 +118,7 @@ export class Family extends Bed{
   const g=this.F.fx?.g;if(!g)return;if(does(q,'shoot')&&q.t>q.now.wind+q.now.strike*.5&&q.t<q.now.wind+q.now.strike+.3&&!wet&&R()<dt*50){const u=pn()*.5;this.silt(q.x+Math.cos(q.face)*u+Math.sin(q.face)*.8,q.z-Math.sin(q.face)*u+Math.cos(q.face)*.8,.2,1.2,2)}
   if(b.pours>0){b.pours-=dt;if(R()<dt*26*b.pours){const u=pn()*.9,k=pn()*.18,s=Math.sin(q.face),c=Math.cos(q.face);g.puff(q.x+s*u+c*k,q.y+.42,q.z+c*u-s*k,pn()*.15,-.3,pn()*.15,.25+R()*.2,.014+R()*.02,.5,WHITE)}}}
  // what the ground shows: as long and as wide as what is hurt
- show(raw){const L=[];for(const q of this.beasts||[]){const A=q.now,b=q.b;if(!q.lives||q.iced||q.caught>0||q.state!=='strike'||!A||q.t>=(A.shape==='lane'?A.wind+A.strike:A.lands))continue;const Y=(x,z)=>(this.F.arena.y(x,z)??q.y)+this.deep_(x,z);
+ show(raw){const L=[];for(const q of this.beasts||[]){const A=q.now,b=q.b;if(!q.lives||q.iced||q.caught>0||q.state!=='strike'||!A||q.t>=(A.shape==='lane'?A.wind+A.strike:A.lands))continue;const Y=(x,z)=>(this.bed_(x,z)??q.y)+this.deep_(x,z);
    if(A.shape==='lane'){if(q.t<A.wind-A.lock||!b.from)b.from=[q.x,q.z,this.lane(q,q.face,A.length),q.face];const [x,z,l,f]=b.from;L.push([b,{soft:true,x,y:Y(x,z),z,face:f,half:A.half,r:NOSE,R:l,p:cl(q.t/A.wind)}])}else L.push([b,{soft:true,x:q.x,y:Y(q.x,q.z),z:q.z,face:q.face+(A.turned||0),a:-A.arc,b:A.arc,r:A.inner,R:A.reach,p:cl(q.t/A.lands)}])}give(this.F.fx,'otter',L,raw)}
 }
 export default {...OTTER,

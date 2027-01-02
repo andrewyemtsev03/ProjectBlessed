@@ -7,6 +7,8 @@ import {Walker,LIMITS} from '../grey/walker.js';
 const CELL=.5,ROOM=.38/* metres round a spot on that net that have to be free */,KEPT=90000,AHEAD=40,TAU=Math.PI*2,cl=(x,a,b)=>Math.max(a,Math.min(b,x)),{move,stop}=Walker.prototype;
 export class Footing{
  constructor(world,land,closed){this.w=world;this.land=land;this.lies=[];this.g=new Float32Array(0);this.gw=0;this.closed=(x,z,pad=.24)=>closed(x,z,pad)||this.lies.some(s=>Math.hypot(x-s[0],z-s[1])<s[2]+pad);this.b=world.bounds;this.box=[];this.C=CELL;this.net=new Map();this.todo=[]}
+ id(){return -1}/* a cell of g: none (js/fight-mason.js asks) */
+ /* the same country for who swims: no water is too deep, the height is that of the bed */get swims(){return this.swims_??=new Footing(this.w,Object.create(this.land,{water:{value:()=>null}}),(x,z,pad)=>this.closed(x,z,pad))}
  get sol(){return this.lies}set sol(L){for(const s of [...this.lies,...L]){const n=Math.ceil((s[2]+ROOM+CELL)/CELL),i=Math.floor(s[0]/CELL),j=Math.floor(s[1]/CELL);for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)this.net.delete((i+a+40000)*80001+j+b+40000)}this.lies=L}
  y(x,z){const g=this.land.ground(x,z),w=this.land.water(x,z);return w!==null&&w-g>LIMITS.wade?null:g}
  // the height of what stands there: a trunk, a wall, a rock hides who is behind it
