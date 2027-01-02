@@ -377,8 +377,8 @@ After number: piece 1 can be played after 1; piece 2 can be played after 2; piec
 ### The Green Mantis
 
 - **Size:** 3.8 m high, 4 m long. Number 19 in the order of making: its own body.
-- **Build:** Long thin thorax, a narrow belly with leaf-shaped wing covers, four stilts of legs, two folded arms with a row of thorns. Fresh green, yellow in the joints. The head is small and turns.
-- **From above:** A bundle of reeds that stands a little too regularly: four thin lines going out from a green leaf. Two folded hooks point at him.
+- **Build:** Long thin thorax, a narrow belly with leaf-shaped wing covers, four stilts of legs, two folded arms with a row of thorns. Made of the marsh: dry straw and old gold, scarred, dusty, muddy feet; wing covers and forearms are bundled reed stems with dry heads. Green only where she opens: the inside of her arms and under her wings, each with a dark eye. That flash belongs to her warning. The head is small and turns.
+- **From above:** A bundle of reeds that stands a little too regularly: four thin lines going out from a sheaf of straw. Two folded hooks point at him.
 - **Moves:** It sways like a reed. Steps 1 m/s, once a leap of 5 m. The head follows him before the body does.
 - **Attacks:**
 
