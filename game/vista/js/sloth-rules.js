@@ -36,7 +36,7 @@ export class Sloth extends Great{
  clear(){super.clear();this.behind_=0;this.two=null;this.twice_=false;this.held_=false}
  get cushions(){return this.f.dead?0:Math.ceil(CUSHIONS*this.f.hp/SLOTH.hp-1e-6)}
  zones_(s){const T=SLOTH.takes,f=this.f,S=f.state,up=S==='sleep'?0:1,back=Math.abs(s.back)<1.25,L=[{id:'body',side:0,ahead:-.35,r:1.02,h:2.1,takes:back?T.behind:T.body},{id:'rear',side:0,ahead:-1.35,r:1.02,h:1.9,takes:back?T.behind:T.body},{id:'chest',side:0,ahead:.7,r:.72,h:2.1,takes:back?T.behind:T.body}];
-  if(up){const low=S==='rest'&&f.move==='pull';L.push({id:'head',side:0,ahead:low?3.0:2.2,r:.42,h:low?1.5:2.4,takes:T.head});for(const k of[1,-1])L.push({id:k>0?'arm_l':'arm_r',side:k*(low?SLOTH.moves.pull.side:.95),ahead:low?2.6:1.5,r:.34,h:1.7,takes:T.arms})}return L}
+  if(up){const low=S==='rest'&&f.move==='pull';L.push({id:'head',side:low?(this.aside||1)*.7:0,ahead:low?2.35:2.2,r:.42,h:low?2.0:2.4,takes:T.head});for(const k of[1,-1])L.push({id:k>0?'arm_l':'arm_r',side:k*(low?SLOTH.moves.pull.side:.95),ahead:low?2.6:1.5,r:.34,h:1.7,takes:T.arms})}return L}
  // it lets him pass, but it knows that he is there
  senses(dt,h,s){const f=this.f,B=SLOTH.behind,in_=!h.out&&s.d<B.r&&Math.abs(s.back)<B.arc;this.behind_=in_?this.behind_+dt:Math.max(0,this.behind_-dt*2);this.held_=f.state==='sleep'&&!h.out&&s.d<SLOTH.holds;this.W.walk=s.d>SLOTH.hurries[1]?SLOTH.hurries[0]:SLOTH.walk;
   /* with both arms up it lets itself fall towards him: nearer, as long as it still aims */if(f.state==='wind'&&f.move==='pull'&&f.st>.3&&f.st<this.T-this.A.lock){const d=s.d-SLOTH.moves.pull.ahead;if(d>.1){const m=Math.min(d,SLOTH.moves.pull.leans*dt),was={x:f.x,z:f.z};f.x+=Math.sin(f.face)*m;f.z+=Math.cos(f.face)*m;this.H.keep(f,f.r*.8,was)}}}
@@ -46,7 +46,9 @@ export class Sloth extends Great{
  faces(A,s){const n=this.f.move;return n==='sit'||n==='mow2'?null:s.to}
  shape(A,h,s,locked){const n=this.f.move;if(A.shape!=='spot')return super.shape(A,h,s,locked);if(n==='sit'){const [x,z]=this.at(A);return{kind:'spot',x,z,face:0,r:0,R:A.r,p:0,move:n}}
   this.two=[1,-1].map(k=>{const [x,z]=this.at({ahead:A.ahead,side:k*A.side});return{kind:'spot',x,z,face:0,r:0,R:A.r,p:0,move:n}});return this.two[0]}
- ends(h){const n=this.f.move;if(n==='pull'&&this.two){const q=this.two[1];this.meets(h,q);this.H.tell('land',{x:q.x,z:q.z,r:q.R,move:n})}super.ends(h)}
+ // stuck by both hands it holds its head to the side he is not on, and its breast stops him: he stands before it, not in it
+ bumps(){const f=this.f,L=super.bumps();if(f.state==='rest'&&f.move==='pull')L.push([...this.at({ahead:1.65,side:0}),.72]);return L}
+ ends(h){const n=this.f.move;if(n==='pull')this.aside=Math.sin(Math.atan2(h.x-this.f.x,h.z-this.f.z)-this.f.face)>0?-1:1;if(n==='pull'&&this.two){const q=this.two[1];this.meets(h,q);this.H.tell('land',{x:q.x,z:q.z,r:q.R,move:n})}super.ends(h)}
  follows(){if(this.f.move==='mow'&&this.low)return{n:'mow2',was:this.side};return null}
  clears(n,o){return n==='mow2'||super.clears(n,o)}
  // below `half` the second belongs to the first: the clock is told of both at once

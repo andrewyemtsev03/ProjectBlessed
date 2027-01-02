@@ -51,6 +51,8 @@ export const FOES={
  mantis:{name:'The Green Mantis',title:'The Green Mantis',file:'./roam.js',gpu:'./place-sundial-reeds.js',marks:[.50]},
  // a ground sloth under fourteen cushions of moss, asleep in a ring of grey stones (roam-sloth.js): what it loses in health falls off its back
  sloth:{name:'The Moss Sloth',title:'The Moss Sloth',file:'./roam.js',gpu:'./place-sundial-ring.js',marks:[.40]},
+ // a big cat on a warm stone (roam-suncat.js): it is where he is not looking
+ suncat:{name:'The Sun Cat',title:'The Sun Cat',file:'./roam.js',gpu:'./place-sundial-lair.js',marks:[.50]},
  // the great fight of the Drowned Steps: a hermit crab in the missing head of a guardian (roam-hermit.js), on a landing of slabs and sand where the tide comes and goes
  hermit:{name:'The Hermit',title:'The Hermit',file:'./roam.js',gpu:'./place-sundial-hermit.js',marks:[.60,.25]},
  // no enemy: a place to walk about in (place-shore.js), on the WebGPU page alone. ?place=shore leads there as well (gpu-fight.html)
@@ -61,7 +63,7 @@ export const FOES={
  town:{name:'The Town',title:'The Town',file:'./fight-shore.js',gpu:'./place-town.js',marks:[],aside:true},
  // she is fought in the Sunken Crypt Choir. gpu-fight.html puts place-choir.js in the place of fight-choir.js (its import map); the old renderer cannot draw the crypt, so she is not offered there (below)
  lady:{name:'Our Lady of the Fallen Window',title:'Our Lady of the Fallen Window',file:'./fight-lady.js',place:'./fight-choir.js',marks:[1/3,2/3]}};
-/* only the WebGPU page can draw her */if(typeof location!=='undefined'&&!/gpu/.test(location.pathname)){delete FOES.serpent;delete FOES.dead;delete FOES.scorpion;delete FOES.hogs;delete FOES.barnhogs;delete FOES.haulers;delete FOES.ropemen;delete FOES.apes;delete FOES.fordcrabs;delete FOES.palmthieves;delete FOES.shelldivers;delete FOES.watchmen;delete FOES.watch;delete FOES.quarryking;delete FOES.foreman;delete FOES.hermit;delete FOES.mason;delete FOES.nighthunter;delete FOES.glasswings;delete FOES.otters;delete FOES.mantis;delete FOES.sloth;delete FOES.shore;delete FOES.town}
+/* only the WebGPU page can draw her */if(typeof location!=='undefined'&&!/gpu/.test(location.pathname)){delete FOES.serpent;delete FOES.dead;delete FOES.scorpion;delete FOES.hogs;delete FOES.barnhogs;delete FOES.haulers;delete FOES.ropemen;delete FOES.apes;delete FOES.fordcrabs;delete FOES.palmthieves;delete FOES.shelldivers;delete FOES.watchmen;delete FOES.watch;delete FOES.quarryking;delete FOES.foreman;delete FOES.hermit;delete FOES.mason;delete FOES.nighthunter;delete FOES.glasswings;delete FOES.otters;delete FOES.mantis;delete FOES.sloth;delete FOES.suncat;delete FOES.shore;delete FOES.town}
 // a page without her crypt has only a bare floor to practise on: no link and no address leads to her there. The test tools ask for it by name (tools/vista/fight/lib.mjs)
 if(!import.meta.resolve('./fight-choir.js').endsWith('/place-choir.js')&&window.__fight!=='lady')delete FOES.lady;
 /* nor can the old page draw the Drowned Steps */if(typeof location!=='undefined'&&!/gpu/.test(location.pathname))delete FOES.steps;

@@ -1,0 +1,8 @@
+// Fewer triangles on corners that stay where they are. The open edge (the middle plane of a half body) is kept.
+//   HERO_MODULES=<folder> node thin.mjs W from to triangles [finer]      W/<from>_i.bin on W/mid_p.bin -> W/<to>_i.bin.  If W/mid_a.bin is there (numbers for every corner) what differs in them is kept apart: joints.  finer: [[axis,a,b,times],...] metres
+import '../hero/modules.mjs';import fs from 'node:fs';const {MeshoptSimplifier:S}=await import('meshoptimizer');await S.ready;const [,,W,from,to,want,fine='[]']=process.argv,rd=(n,T=Float32Array)=>{const q=fs.readFileSync(`${W}/${n}.bin`);return new T(q.buffer.slice(q.byteOffset,q.byteOffset+q.length))};
+const P=rd('mid_p'),I=rd(from+'_i',Uint32Array),n=P.length/3,has=to==='near'&&fs.existsSync(W+'/mid_a.bin'),A=has?rd('mid_a'):null,K=has?A.length/n:0,N=rd('mid_n');
+// what is to be finer is swollen for the count: an error there weighs more
+const X=Float32Array.from(P);if(to==='near')for(const [ax,a,b,f] of JSON.parse(fine)){const g=v=>v<=a?v:v>=b?v+(b-a)*(f-1):a+(v-a)*f,k=v=>1+(f-1)*Math.max(0,Math.min(1,(v-a+.04)/.04,(b+.04-v)/.04));for(let i=0;i<n;i++){const v=P[i*3+ax],m=k(v);for(let q=0;q<3;q++)X[i*3+q]=q===ax?g(X[i*3+q]):X[i*3+q]*m}}
+const D=3+K,at=new Float32Array(n*D);for(let i=0;i<n;i++){for(let k=0;k<3;k++)at[i*D+k]=N[i*3+k];for(let k=0;k<K;k++)at[i*D+3+k]=A[i*K+k]}
+const [R,e]=S.simplifyWithAttributes(I,X,3,at,D,[.05,.05,.05,...Array(K).fill(.03)],null,want*3,1,['LockBorder']);fs.writeFileSync(`${W}/${to}_i.bin`,Buffer.from(R.buffer,R.byteOffset,R.byteLength));console.log(to,R.length/3,'triangles, corners',new Set(R).size,'off by',e.toFixed(4));

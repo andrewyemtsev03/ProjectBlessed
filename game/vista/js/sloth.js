@@ -13,7 +13,7 @@ const P_={
  stand:{hy:1.40,hz:-.45,p:[1.02,1.10,1.10,.98,.66,.40,-.20],t:.35},
  mows:{hy:1.28,hz:-.55,p:[.56,.60,.56,.42,.30,.30,-.15],t:.10},
  swings:{hy:1.22,hz:.15,p:[.30,.28,.18,.06,.02,.10,-.10],t:-.1},
- falls:{hy:1.20,hz:.15,p:[.10,.02,-.14,-.22,-.06,.10,-.15],t:-.3},
+ /* while its hands are stuck he stands between them: the chest stays back, the neck goes straight up and the head to one side, over its own arm */holds:{hy:1.20,hz:-.15,p:[.12,.06,-.04,-.02,1.00,1.22,.10],t:-.3},
  lifts:{hy:1.46,hz:-.75,p:[-.46,-.36,-.20,-.02,.22,.36,.10],t:-.05},
  sits:{hy:.80,hz:-1.10,p:[.34,.36,.32,.24,.24,.24,-.20],t:.15},
  reels:{hy:1.16,hz:-1.0,p:[.34,.34,.22,.05,-.2,-.25,-.4],t:-.4},
@@ -35,11 +35,11 @@ class Body{
  update(dt){this.T+=dt;const m=this.m,f=m.f,S=f.state,n=f.move,T=this.T,F=this.floor||(()=>0),R=this.root,jump=this.fresh,o=this.o,to=(k,z,r)=>o[k]=jump||o[k]===undefined?z:mix(o[k],z,1-Math.exp(-dt*r)),u=S==='wind'?f.st/(m.T||1):0,out=S==='strike'?cl(f.st/(m.out||.3)):0,done=S==='rest'?f.st/(m.len||1):0,side=m.side||1,dead=S==='die';
   const yaw=R.rotation.y,s=Math.sin(yaw),c=Math.cos(yaw),P0=R.position;
   /* ---- what it does: a pose, how fast it goes there, how much later each joint of the back follows the one before, and what its arms do */
-  let E=P_.walk,r=3,late=.10,tw=0/* it turns in the back, + to its left */,roll=0,arms=null,dy=0;const sway=Math.sin(T*.9);
+  let E=P_.walk,r=3,late=.10,aside=0,tw=0/* it turns in the back, + to its left */,roll=0,arms=null,dy=0;const sway=Math.sin(T*.9);
   if(S==='sleep'){E=P_.sleep;r=1.6}
   else if(S==='wake'){const k=f.st/SLOTH.wake;/* the hind part first, then the rest of it after it */E=k<.45?P_.gets:k<.80?P_.stand:P_.walk;r=k<.45?2.6:2.9;late=.06;if(k>.45&&k<.8)arms='hang'}
   else if(n==='mow'||n==='mow2'){if(S==='wind'){E=P_.mows;tw=side*.30*ss(u*1.6);roll=-side*.10;r=n==='mow2'?6:3.6;arms='wide'}else if(S==='strike'){E=P_.swings;const a=m.hit?m.hit.lead??side*1.3:0;tw=a*.34;r=30;late=.02;arms='sweep'}else if(done<.72){E=P_.swings;tw=-side*.36*(1-ss(done));r=6;arms='swept'}}
-  else if(n==='pull'){if(S==='wind'){E=P_.stand;r=u>.8?9:3.0;arms='up';dy=.10*ss(u*1.3)+(u>.8?.06:0)}else if(S==='strike'){E=P_.falls;r=30;late=.01;arms='down'}else if(done<.90){E=P_.falls;r=8;arms='down';/* it pulls, and they do not come */const q=done>.35?Math.sin(T*9)*.05:0;dy=q;tw=.05*Math.sin(T*4.3)*(done>.35?1:0)}}
+  else if(n==='pull'){if(S==='wind'){E=P_.stand;r=u>.8?9:3.0;arms='up';dy=.10*ss(u*1.3)+(u>.8?.06:0)}else if(S==='strike'){E=P_.holds;r=30;late=.01;arms='down'}else if(done<.90){E=P_.holds;r=8;arms='down';aside=m.aside||1;/* it pulls, and they do not come */const q=done>.35?Math.sin(T*9)*.05:0;dy=q;tw=.05*Math.sin(T*4.3)*(done>.35?1:0)}}
   else if(n==='sit'){if(S==='wind'){E=P_.lifts;r=3.2;roll=.06*Math.sin(T*5)*cl(u*2-1)}else if(S==='strike'){E=P_.sits;r=26;late=.03}else if(done<.66){E=P_.sits;r=8}}
   else if(S==='stagger'||S==='seized'||S==='dazed'){E=P_.reels;r=7;roll=.07*Math.sin(T*6);tw=.14*Math.sin(T*3.1)}
   if(dead){E=P_.dead;r=f.st<.5?1.4:3.4;roll=.05;late=.05}
@@ -48,7 +48,7 @@ class Body{
   const amp=dead?0:S==='sleep'?.050:S==='wind'&&n==='pull'?.07*ss(u*1.4):.022,belly=1+br*amp;
   to('hy',E.hy+dy+Math.abs(w_)*.035,r*1.25);to('hz',E.hz,r*1.2);to('t',E.t+.05*sway,r);to('roll',roll,r);to('curl',(E.curl||0),S==='sleep'?2:2.2);this.kick.multiplyScalar(Math.exp(-dt*5));
   const look=S==='sleep'||dead?0:cl(this.g.look??0,-1.2,1.2);
-  for(let i=0;i<7;i++){const rr=r*Math.max(.3,1-late*i),e=jump?1:1-Math.exp(-dt*rr);this.p[i]+=(E.p[i]-this.p[i])*e;const yw=tw*(i===0?.12:i<4?.30:i<6?.14:.06)*(i?1:1)+(i>3&&S!=='strike'?look*[0,0,0,0,.16,.20,.36][i]:0)+o.curl*[0,.10,.26,.46,.70,.72,.60][i];this.y[i]+=(yw-this.y[i])*(jump?1:1-Math.exp(-dt*(S==='strike'?40:rr*1.3)))}
+  for(let i=0;i<7;i++){const rr=r*Math.max(.3,1-late*i),e=jump?1:1-Math.exp(-dt*rr);this.p[i]+=(E.p[i]-this.p[i])*e;const yw=tw*(i===0?.12:i<4?.30:i<6?.14:.06)*(i?1:1)+(i>3&&S!=='strike'?look*[0,0,0,0,.16,.20,.36][i]:0)+aside*[0,0,0,0,.45,.50,.50][i]+o.curl*[0,.10,.26,.46,.70,.72,.60][i];this.y[i]+=(yw-this.y[i])*(jump?1:1-Math.exp(-dt*(S==='strike'?40:rr*1.3)))}
   /* the back, out of the hips */const B=V(this.kick.x-o.curl*.25,o.hy,o.hz+this.kick.z),d=V(),up=V();let a=0;for(let i=0;i<7;i++){a+=this.y[i];const p=this.p[i]+(i===6?0:0),q=o.roll*(1-i*.1);d.set(Math.sin(a)*Math.cos(p),Math.sin(p),Math.cos(a)*Math.cos(p));up.set(-Math.sin(a)*Math.sin(p),Math.cos(p),-Math.cos(a)*Math.sin(p)).applyAxisAngle(d,q);this.D[i].copy(d);along(this.Q[i],d,up);if(i===0)this.P[0].copy(B);else this.P[i].copy(this.P[i-1]).addScaledVector(this.D[i-1],LEN[i-1]);this.set(JO[i],this.P[i],this.Q[i],i<4?belly:1)}
   this.TP.copy(this.P[0]).addScaledVector(this.D[0],-.66);{const t=o.t;d.set(0,Math.sin(t),Math.cos(t));up.set(0,Math.cos(t),-Math.sin(t));along(this.TQ,d,up);this.set('Tail',this.TP,this.TQ,1)}
   this.limb(dt,{S,n,m,f,F,s,c,sp,arms,side,u,out,done,dead,jump,r,E,o});
