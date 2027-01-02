@@ -124,3 +124,5 @@ A gate lets him out only when its id is in JOINED of gpu/wild/town.js. What move
 - South: caravan-road.js and js/town-beyond-south.js. The Dyers' Eye is drawn from DYE (js/town-beyond-lay.js): rings, basins, stairs, DYE.floors. Its colours are `dyes(h)` in gpu/town-beyond-paint.js, h 0 to 4 round the wheel. The ground is sunk by `level` in the stretch.
 - One shape many times out there is one draw: `many` in js/town-beyond-grow.js; `tufts` collects its rows and draws them at `.done()`.
 - All four gates are in JOINED now, so no street has chains any more (js/place-town.js makes none then).
+- The marsh's water is the open country's own: WATER in js/wild/dress/city-road.js (`banks`, all `still`). Let a creek fall gently all along (under 5 in 100 where he sees it from the road): steeper, or in steps, it turns white. The ground's paint gets the metres to the nearest bank as uv.x (js/town-beyond-west.js, `wet`).
+- The clay pits follow from PITS in js/town-beyond-lay.js: levels (the hole in the land), floors (where he stands), walls and stair (js/town-beyond-south.js).
