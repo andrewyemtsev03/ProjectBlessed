@@ -89,6 +89,16 @@ The body, W = work folder, R = the finished one: `1_shape.mjs raw.glb W h1.95`, 
 
 In a place: `kind:'foreman'` at a `lone` spot, the middle of the sledge; rotationY is the way it points, the eight stand up to 10 m before it. He needs level ground 38 m across, rock or blocks higher than .9 m with solids 9 to 13 m from the middle or at the edge (into these he is led; on them the chain breaks), nothing hanging lower than 5 m. Leash 28 m. Look at him: `foreman/look.mjs part,part` (parts stand in its head).
 
+## The Mason
+
+`?enemy=mason`, number 12. `js/mason-rules.js` (his fight, THE OWNER'S NUMBERS on top, ours marked "proposal"), `fight-mason.js` (marks, blocks, dust), `mason.js` (he, the maul, the blocks), `mason-clips.js` (his moves, and where the maul is in each), `mason-snd.js` (all borrowed; what is wanted stands there), `roam-mason.js`, `place-sundial-mason.js` (trial floor). The tracks of the maul are the Foreman's (`gpu/foreman-ground.js`).
+
+**His fight.** Each time his maul meets a rough block it is more of a guardian: hewn, then a face. He never sets a FIRST blow on a finished face; but the three blows walk straight ahead and he does not turn in them, so who stands before a figure and steps aside has him break it. Then he kneels 4 s and blows count 1.5. The sweep breaks them as well. Each figure gives it once.
+
+In a place: `kind:'mason'` at a `lone` spot 2 m before the stone he cuts, rotationY toward it. Level ground 13 m round a point 5 m behind him. His four blocks are laid round the spot by `fight-mason.js` (LAID), each only where there is room; or the place says `masonBlocks:[{x,z,yaw,stage}]` (stage 0 rough, 1 hewn, 2 a face; +z of a block is its face, turn it to the eye). Leash 16 m.
+
+Made without any generation. W = the bare giant's folder (see the Foreman), G = the guardian's raw sculpt after `1_shape.mjs guardian.glb G h9`: `mason/make.py W R`, `mason/make.py maul L`, `mason/stone.py G H head`, `mason/stone.py G K block`, then `FOE_DIR=world/foes 9_pack.mjs` with R 9000, L 900, H 500, K 6000. Look at him: `mason/look.mjs part,part` (work wake walk three sweep chips face breaks low die rules).
+
 ## The Hermit
 
 The great fight of the Drowned Steps (`?enemy=hermit`): `js/hermit-rules.js` (his fight, THE OWNER'S NUMBERS on top, ours marked "proposal"), `fight-hermit.js` (marks, targets, water, grit, tide), `hermit.js` (crab and stone: no clips, every foot is set down by code), `hermit-snd.js` (all borrowed; what is wanted stands there), `roam-hermit.js`, `place-sundial-hermit.js` (trial landing), `gpu/landing-water.js` with `gpu/wgsl/hermit-water.wgsl` (the sea on the trial landing; it reads the shore's textures and waves and changes none of its files).
