@@ -1,9 +1,9 @@
 // What the town (js/place-town.js) has and no other place: a clear morning that hardly moves on, mist deep in the gorge under it, gulls far below. Sun and shadows are those of the Lost Shore (shore-sun.js: the fine map goes along with him, the coarse one holds the whole gorge), dust and the light on whoever stands in the sun are the red canyon court's. The falls and their spray: gpu/town-water.js.
 // Its own: wgsl/town-haze.wgsl (the air, with the mist), wgsl/town-thru.wgsl (the sky, and how little light comes down), wgsl/town-fill.wgsl (what this paving sends back).
 // main.js loads this file for the town alone: prepare(g) before the first shader, then the world calls hour, start, step, before and late.
-import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './shore-sun.js';import {Water,Smoke} from './town-water.js';import {Air as Dust,FILES as AIR} from './court-air.js';
+import * as THREE from 'three';import {frame} from './frame.js';import {Trail} from './trail.js';import {Sun} from './shore-sun.js';import {Water,Smoke} from './town-water.js';import {Air as Dust,FILES as AIR} from './court-air.js';import {Swing} from './town-sway.js';
 export const CLOCK='vista-clock-town';
-export const FILES=['court-tap','court-soft','court-sight','town-thru','town-haze','court-medium','town-fill','town-water','town-at','town-smoke',...AIR];
+export const FILES=['court-tap','court-soft','court-sight','town-thru','town-haze','court-medium','town-fill','town-water','town-at','town-smoke','town-sway',...AIR];
 export const prepare=async g=>{g.alias={'moon-tap':'court-tap','moon-soft':'court-soft',sight:'court-sight',thru:'town-thru',air:'town-haze',medium:'court-medium','wax-none':'town-fill'};frame.uGridC.value=1.2;await g.load(FILES)};
 // each visit begins at half past nine; in an hour of play it goes on to LAST and stays there, so that the shadows of the chains stay long
 const START=9.5,LAST=10.1,CREEP=.0024;
@@ -31,7 +31,7 @@ class Air extends Dust{constructor(w,p){super(w,{...p,falls:[{top:[0,-90,0],to:[
  draw(pass,tD){const k=this.k,r={tD,S:this.s,D:this.db,U:this.ub,Q:this.q},go=(p,n)=>{if(!(n>=1))return;p.use(pass,r);pass.draw(6,Math.round(n))};go(k.mote,700*this.t);if(frame.uTime.value-this.live<3.2){go(k.puff,PUFFS);go(k.grain,GRAINS)}}}
 export class Town{
  static weather(w){return new Air(w,w.place)}
- constructor(world){this.w=world;const p=world.place;this.soil=true;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();world.trail=new Trail(world.g,p,world.tier.trail);this.falls=new Water(world,p.waters);if(p.smoke?.length)this.smoke=new Smoke(world,p.smoke);
+ constructor(world){this.w=world;const p=world.place;this.soil=true;this.sun=new Sun(world);this.now={};this.d=new THREE.Vector3();world.trail=new Trail(world.g,p,world.tier.trail);this.falls=new Water(world,p.waters);/* shore-sun.js asks it for the shadows of what goes in the wind */this.plants=new Swing(world);if(p.smoke?.length)this.smoke=new Smoke(world,p.smoke);
   /* where the clock was left does not count here: main.js reads it after this */try{localStorage.removeItem(CLOCK)}catch{}const c=world.clock;c.hours=START;c.haste=1;c.rate=CREEP;this.fog=p.fog;this.vx=this.vz=this.speed=0}
  // what time it is, and all that follows from it, written once a frame into the numbers every shader reads
  hour(h){const o=this.now,F=frame,L=this.w.place.look,c=this.w.clock,f=this.fog;if(c.rate===CREEP&&c.to===null&&h>=LAST&&h<LAST+.1)c.rate=0;for(const [k,v] of LOOK)o[k]=Array.isArray(v)?v.map(q=>q(h)):v(h);
