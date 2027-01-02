@@ -1,0 +1,2 @@
+// The Green Mantis at a lone spot of a place to roam. Her fight: fight-mantis.js. The spot is where she stands in the edge of the reeds, rotationY out of them. Who stays five metres away walks by and has perhaps not seen her; she follows nobody farther than 12 m, never heals, and the arm she has lost is lost (card: design/world/first-green/creatures.md, 19)
+export default{id:'mantis',name:'The Green Mantis',leash:12,patience:2,sees:5,view:'far',clock:true,load:()=>import('./fight-mantis.js'),settle:(M,at,back)=>M.settle(at,back),homeward:M=>M.homeward(),may:M=>M.m.still};
