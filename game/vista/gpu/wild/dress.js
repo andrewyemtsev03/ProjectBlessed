@@ -5,7 +5,7 @@
     - which copies are in view, and how finely each is drawn, is asked anew in every picture; the buffer goes to the card only when the answer is another
    It gives every other part what that one needs: shadows (sun.js, casters), a light copy (probes.js, sets), points of light among the leaves (probes.js, leafy), what stops him (walker.js, closed) */
 import * as THREE from 'three';import {StorageBufferAttribute} from '../lib/three.webgpu.js';import {storage,uniform,float,vec2,vec3,mix,smoothstep,dot,normalize,max,length,select} from 'three/tsl';
-import {surface} from '../material.js';import {FADE} from './leaves.js';import {KIT,FAR} from '../../js/wild/dress/kit.js';import {TILE} from '../../js/wild/dress/plan.js';
+import {surface} from '../material.js';import {FADE} from './leaves.js';import {made} from './hewn.js';import {grounds} from '../../js/wild/grounds.js';import {KIT,FAR} from '../../js/wild/dress/kit.js';import {TILE} from '../../js/wild/dress/plan.js';
 export const NEAR=300,AWAY=360,FAROFF=470,AT_ONCE=60;const ROOM={old:2600,stem:300,kerb_a:200,meadow_grass:700,meadow_grass_b:700,meadow_grass_c:900,meadow_grass_d:500,herb_yarrow:300,herb_knapweed:300},LODS=4,LUM=vec3(.2126,.7152,.0722);
 /* stone and bark that have stood here for long: some of their own colour taken out, toned for this sun, darker and green toward the ground, moss on what looks up */
 /* SCORED: where a block on a rope has gone over the slabs again and again: the carving ground away in a track as wide as the block, crushed stone and dirt in it, fine lines along it, dark grit at its sides, worn off in places. arcs [x, z, r, the way to its middle x z, cosine of half its width], lines [x, z, x, z], metres round `at` of the plan. O: the page's nought */
@@ -23,7 +23,7 @@ export class Dress{
  ask(i,j,k){this.tiles.set(k,{i,j});this.busy++;this.worker.postMessage({tile:[i,j]})}
  /* which models a square has that are not here yet, and how near their nearest copy stands. Within `now` metres they are fetched this moment */
  needs(d,x,z,now=0){/* after the first picture only what stands there or is being made this moment is no longer wanted: a file that was fetched ahead may have been forgotten, because its square went away again */const on=this.begun;if(d)for(const id in d.inst){if(on?this.kit[id]||this.making===id:this.models.has(id))continue;const B=d.inst[id].ball;let m=1e9;for(let n=0;n<B.length;n+=4)m=Math.min(m,Math.hypot(B[n]-x,B[n+2]-z)-B[n+3]);this.wanted.set(id,Math.min(m,this.wanted.get(id)??1e9));if(m<now&&!on)this.fetch(id)}}
- fetch(id){this.wanted.delete(id);if(!this.models.has(id)){const k=KIT[id];this.models.set(id,this.as.glb('assets/'+k.file+'.glb',{snow:0,frost:0,glaze:0,film:0,porous:0,ground:false,vary:0,ao:0,detail:{},...(k.thin?{cut:k.thin}:{}),...(k.scored?{paint:scored(k.scored,this.land.O)}:k.tint||k.moss?{paint:old(k)}:{})}))}return this.models.get(id)}
+ fetch(id){this.wanted.delete(id);if(!this.models.has(id)){const k=KIT[id];this.models.set(id,(k.made?grounds():Promise.resolve()).then(T=>this.as.glb('assets/'+k.file+'.glb',{snow:0,frost:0,glaze:0,film:0,porous:0,ground:false,vary:0,ao:0,detail:{},...(k.thin?{cut:k.thin}:{}),...(k.made?{paint:made(T,k.made,this.land.O)}:k.scored?{paint:scored(k.scored,this.land.O)}:k.tint||k.moss?{paint:old(k)}:{})})))}return this.models.get(id)}
  // only their files: wanted they stay, until their turn comes
  nextly(L){for(const [m,q] of L){const p=this.fetch(q);p.catch(()=>{});this.wanted.set(q,m)}}
  // before the first picture: what stands near him is here
