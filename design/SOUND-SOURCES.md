@@ -4365,3 +4365,351 @@ Failed already, not here again:
 | `03-wet-soil.wav` | one blow into wet soil, .3 s: the landing | all of it, 0 s | [Fs_Wet_Soil_03](https://freesound.org/s/854621/), renandosanjos | `fs_854621` |
 | `04-trowel-into-soft-soil.wav` | a blade into soft soil, sixteen singles: one stilt (also in hunter-sticks) | all of it, 18 s | [Digging Into Soft Soil with Small Trowell.wav](https://freesound.org/s/696531/), dhallcomposer | `fs_696531` |
 | `05-heavy-movement-in-water.wav` | six pushes through water, for the water over the landing (also in diver-surfaces) | all of it, 10 s | [moving around in water- woosh, splash](https://freesound.org/s/390006/), morganveilleux | `fs_390006` |
+
+## sloth-breath
+
+The Moss Sloth (First Green, the Fern Steps; js/sloth-snd.js): five metres, two tons, asleep as a green stone: sloth-breath 6, in and out, 2.2 s each; the last one is cut off and held: THE FIRST WARNING (sloth-holds 2)
+
+Heard as: borrowed from the sleeping Tyrant  
+Wanted: a very large sleeping animal through a wide wet nose, near, in and out by themselves, slow. Not comic: no whistle, no lips that flutter  
+Failed already, not here again: fs_406814, fs_346319 (small, whimpering), fs_516872 and fs_443292 (small dogs), fs_709430 and fs_562867 (hum louder than the dog)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-sleeping-dog-deep.wav` | FIRST CHOICE: a dog snores, one deep breath out every 4.5 s, full from 60 Hz up, and a quiet one in after each: slowed down by a third it is an animal of tons. Small whimpers at 20 to 23 s | 0 to 42 s, 42 s | [A dog snoring.](https://freesound.org/s/705722/), mudflea2 | `fs_705722` |
+| `02-another-sleeping-dog.wav` | a breath every 6 s, both halves clear, rougher; a low hum at 116 Hz | 7 to 45 s, 38 s | [Dog Snore 1.WAV](https://freesound.org/s/543645/), 5ound5murf23 | `fs_543645` |
+| `03-a-third-sleeping-dog.wav` | long breaths out with a nose in them, one every 7 s; rumble below 200 Hz has to come off | 0 to 40 s, 40 s | [Dog_is_snoring_20130424T1140.wav](https://freesound.org/s/185876/), gurkboll | `fs_185876` |
+| `04-the-breath-of-a-dying-cow.wav` | a cow that lies there and breathes, low, slow, wet, a second and more each way; insects above it at the beginning. The only real animal of this weight | 13 to 42 s, 29 s | [The last breath of a cow (Kinshasa, Congo)](https://freesound.org/s/462470/), felix.blume | `fs_462470` |
+| `05-a-man-snores.wav` | a man, close and clean, one breath every 4 s: is it still a man if it is slowed down? | 0 to 40 s, 40 s | [Man Snoring](https://bigsoundbank.com/man-snoring-s0170.html), Joseph Sardin | `bsb_0170` |
+| `06-made-for-a-monster.wav` | somebody made this for a monster: two breaths of five seconds, low. Is a person heard in it? | all of it, 10 s | [BORIERO_Nolwen_2020_2021_Monster breathing.wav](https://freesound.org/s/567723/), iut_Paris8 | `fs_567723` |
+
+## sloth-snuff
+
+The Moss Sloth (First Green, the Fern Steps; js/sloth-snd.js): five metres, two tons, asleep as a green stone: sloth-snuff 6, awake, blowing between what it does
+
+Heard as: borrowed from the Tyrant  
+Wanted: the same nose awake: short hard breaths blown out, wet, .5 to .9 s, no lips that flutter, no voice  
+Failed already, not here again: fs_611286, fs_479705 (one weak snort in much wind), fs_846064 (a cat)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-four-horse-snorts.wav` | FIRST CHOICE: a film library: four single snorts, full, .5 s. The reader and a tone in the first 1.5 s are outside | 1.8 to 11 s, 9 s | [G38-16-Four Horse Snorts.wav](https://freesound.org/s/437111/), craigsmith | `fs_437111` |
+| `02-two-horse-snorts.wav` | two, close, clean, silence between them | all of it, 3 s | [Horse Snort.wav](https://freesound.org/s/397236/), black_trillium | `fs_397236` |
+| `03-elephant-snorts.wav` | a real elephant, dull and dense, two breaths close together every few seconds: the right weight, far in the room | all of it, 44 s | [R01-33-Elephant Snort.wav](https://freesound.org/s/479813/), craigsmith | `fs_479813` |
+| `04-bison-huffs.wav` | an American bison blows through its nose, close | all of it, 4 s | [Bovines - American Bison; Nasal Huffs, Close Perspective](https://freesound.org/s/867549/), TheKingOfGeeks360 | `fs_867549` |
+| `05-horse-snorts-and-breathes.wav` | four snorts at .4, 5.3, 8.1 and 9.6 s, a low voice between them that is not wanted | all of it, 10 s | [horse snort.wav](https://freesound.org/s/538697/), bruno.auzet | `fs_538697` |
+| `06-one-horse-breath.wav` | one single breath | all of it, 1 s | [Horse breath  #4](https://bigsoundbank.com/breath-horse-4-s1543.html), Joseph Sardin | `bsb_1543` |
+
+## sloth-inhale
+
+The Moss Sloth (First Green, the Fern Steps; js/sloth-snd.js): five metres, two tons, asleep as a green stone: sloth-inhale 3, THE WARNING OF THE PULL: one long breath in, 1.4 s
+
+Heard as: borrowed from the Tyrant  
+Wanted: one long deep breath in, 1.4 s, the belly fills, it grows to its end and stops. No voice, no gasp of fright  
+Failed already, not here again: fs_252225 and fs_615047 (held notes in them), fs_608216 (too short)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-one-long-breath-in.wav` | FIRST CHOICE: one long breath in through the nose, 1.9 s, broad, full below as well | all of it, 2 s | [big sniff inhale](https://freesound.org/s/888069/), ewijah | `fs_888069` |
+| `02-deep-breath.wav` | one breath in, 1.4 s, close; to be taken down by a third | 1 to 3 s, 2 s | [deepbreath.wav](https://freesound.org/s/21983/), billipo | `fs_21983` |
+| `03-deep-breath-2.wav` | one breath in, 1.3 s | 0 to 2 s, 2 s | [- Deep Breath](https://freesound.org/s/717167/), rrehl | `fs_717167` |
+| `04-many-deep-breaths.wav` | a man, twelve deep breaths in and out, no two alike | 0 to 35 s, 35 s | [Deep Inhales and Exhales (Compilation)](https://freesound.org/s/471080/), Sheyvan | `fs_471080` |
+| `05-horse-breathing.wav` | a horse that breathes hard: several drawn in, short (also in king-breath) | 2.5 to 32 s, 30 s | [R23-49-Horse Breathing.flac](https://archive.org/details/Red_Library_Animals_Horses_4), USC School of Cinematic Arts / Sunset Editorial | `jv_horsebreath` |
+
+## sloth-groan
+
+The Moss Sloth (First Green, the Fern Steps; js/sloth-snd.js): five metres, two tons, asleep as a green stone: sloth-groan 5, while it gets up, 2 s; sloth-hurt 6, the same, short, surprised
+
+Heard as: borrowed from the Tyrant  
+Wanted: a groan that comes up from the belly, low, no roar and no anger in it, an old slow thing that is made to get up. No held note  
+Failed already, not here again: fs_535810 and fs_792852 (rhinoceroses: high, whining), fs_233141, fs_233146 and fs_365134 (a cow that says moo), fs_728102 (made by a machine), fs_771873 (a saw in it)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-bison-bellowing.wav` | FIRST CHOICE: a wild bison, five deep rough bellows of one to two seconds, 60 to 400 Hz, more air than note | 5.5 to 28 s, 23 s | [Bison bellowing - Yellowstone National Park](https://freesound.org/s/519594/), Nivatius | `fs_519594` |
+| `02-grizzly-while-it-eats.wav` | a grizzly growls over its food, three long low goes at 5, 21 and 43 s. Is it too angry? | 4 to 52 s, 48 s | [Grizzly Bear growl eating](https://freesound.org/s/519599/), Nivatius | `fs_519599` |
+| `03-camels.wav` | camels, long groans from the throat, 2 to 4 s; they carry a note | all of it, 15 s | [S035_Camels_Mono.wav](https://freesound.org/s/385912/), Pól | `fs_385912` |
+| `04-one-long-camel-groan.wav` | one camel, ten seconds without a pause; a piece of 2 s | 1.3 to 12 s, 11 s | [G12-05-Camel Grunt.wav](https://freesound.org/s/437937/), craigsmith | `fs_437937` |
+| `05-a-man-groans-deep.wav` | a man, two groans of .7 s, very low: for sloth-hurt. Is a man heard? | all of it, 2 s | [Deep Groan 3.wav](https://freesound.org/s/345734/), noahpardo | `fs_345734` |
+| `06-one-growl-that-rises-and-falls.wav` | one go of three seconds, comes up and sinks again | 1.4 to 5 s, 3 s | [Bear Angry Growl](https://freesound.org/s/763026/), celldroid | `fs_763026` |
+
+## sloth-claws
+
+The Moss Sloth (First Green, the Fern Steps; js/sloth-snd.js): five metres, two tons, asleep as a green stone: sloth-claws 5 (the mow goes through the ground), sloth-stuck 3 (the claws are pulled at and do not come)
+
+Heard as: borrowed: a club that scrapes  
+Wanted: three claws as long as a forearm drawn through forest earth, .3 s, roots tear in it; then two short dull pulls and nothing comes. Earth and roots, no gravel, no iron  
+Failed already, not here again: fs_346046, fs_407186 and bsb_1305 (an iron spade that rings), fs_830148 (a hum louder than the leaves)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-earth-and-grass-torn-four-times.wav` | FIRST CHOICE: four broad strokes through earth with grass in it, .7 s each, full from 50 Hz up; they are cut short at their ends | all of it, 4 s | [Digging dirt (and grass) loop](https://freesound.org/s/787925/), modusmogulus | `fs_787925` |
+| `02-seven-strokes-in-earth.wav` | hands in earth, heavy below, a longer and a shorter in turn | all of it, 5 s | [Digging20200426-125956_01.wav](https://freesound.org/s/515087/), szegvari | `fs_515087` |
+| `03-roots-pulled.wav` | roots give way one after the other, 2 s: under the claws, and for the pull that comes to nothing | all of it, 2 s | [Pulling roots.wav](https://freesound.org/s/594401/), Elandre01 | `fs_594401` |
+| `04-a-carpet-ripped.wav` | a carpet is torn off, thirteen short hard tears: roots of a great size. Too dry? | 2.2 to 13 s, 11 s | [Carpet ripping.wav](https://freesound.org/s/655807/), nathvandykOWI | `fs_655807` |
+| `05-shovel-in-dirt.wav` | single thrusts into earth with crumbs after them | all of it, 9 s | [Shovel_dirt.wav](https://freesound.org/s/353907/), dr19 | `fs_353907` |
+| `06-leaf-pile-dug.wav` | hands through a heap of leaves, five goes: the litter on top (also in foreman-air-and-leaves) | all of it, 10 s | [leafdigging.wav](https://freesound.org/s/106129/), j1987 | `fs_106129` |
+
+## sloth-mow
+
+The Moss Sloth (First Green, the Fern Steps; js/sloth-snd.js): five metres, two tons, asleep as a green stone: sloth-mow 3
+
+Heard as: borrowed: a club through the air  
+Wanted: a very long hairy arm goes by in .3 s: much air, soft edges, dull; no stick, no whistle, no cloth that snaps at its end  
+Failed already, not here again: 
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-blanket-swung.wav` | FIRST CHOICE: a heavy blanket swung six times, all of it under 600 Hz, no snap | all of it, 7 s | [OBJFurn_Blanket Whooshing at Night_ODIMog_OWISFX](https://freesound.org/s/766748/), OMogadime | `fs_766748` |
+| `02-a-towel-swung.wav` | seven slower sweeps, softer still | all of it, 5 s | [Towel_swings](https://freesound.org/s/880891/), Varvara1983 | `fs_880891` |
+| `03-one-heavy-swing.wav` | one heavy sweep made for a fighter (used before, for another); its tail near 550 Hz may hold a note | all of it, 1 s | [GASP_Swing_Heavy_3.wav](https://freesound.org/s/542017/), Rob_Marion | `fs_542017` |
+| `04-heavy-cloth-shaken.wav` | a film library: heavy cloth shaken, some forty goes, darker ones after 25 s | 0 to 40 s, 40 s | [R26-10-Shaking Heavy Cloth.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_heavycloth` |
+| `05-a-tarpaulin-thrown.wav` | a film library: five sweeps of a tarpaulin, large, a little rattle in them. The reader in the first 2 s is outside | 2.2 to 19 s, 17 s | [R24-18-Tent or Tarp Whoosh.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_tarpwhoosh` |
+
+## sloth-weight
+
+The Moss Sloth (First Green, the Fern Steps; js/sloth-snd.js): five metres, two tons, asleep as a green stone: sloth-hand 6, sloth-foot 6 (its side set down in leaves), sloth-pull 3 (two hands a forearm deep into earth, .2 s), sloth-sits 3, sloth-falls 1
+
+Heard as: borrowed: a club set down, a slam and a fall of the Tyrant  
+Wanted: something of tons set down softly: dull, deep, leaves pressed under it, no crack, no boom of a floor. For the fall: slowly, in two or three parts, and then a breath out  
+Failed already, not here again: fs_382642 (flour on a kitchen table), fs_626405 (a note), fs_536766
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-body-falls-in-leaves.wav` | FIRST CHOICE for the hand and the foot: ten times a body onto the ground with leaves crushed under it, .3 to .5 s | all of it, 13 s | [A body falling to the ground, with leaf crush](https://freesound.org/s/853591/), Wigglesworth | `fs_853591` |
+| `02-a-heavy-bag-on-earth.wav` | FIRST CHOICE for the two hands and for sitting down: twelve times a heavy bag dropped on earth, short, dull, deep | all of it, 43 s | [HEAVY BAG DROP DIRT.wav](https://freesound.org/s/392008/), burbujafilms | `fs_392008` |
+| `03-a-heavy-fall-four-times.wav` | four heavy falls in several parts, 1 s each: for the end (also in king-fall) | all of it, 9 s | [Body - Fall, heavy dangerous](https://freesound.org/s/734629/), Vrymaa | `fs_734629` |
+| `04-very-heavy-on-earth.wav` | one very heavy body, four parts (also in king-fall, hauler-fall) | all of it, 2 s | [BODY FALL - V HVY - DIRT](https://freesound.org/s/504626/), leonelmail | `fs_504626` |
+| `05-a-sandbag.wav` | a sandbag is lifted and put down, once | all of it, 3 s | [sandbag pick up and drop.wav](https://freesound.org/s/623691/), launchsite | `fs_623691` |
+| `06-last-breaths.wav` | eleven short breaths out of a man who dies (used before): one of them, slowed down | all of it, 23 s | [DyingBreaths_Male](https://freesound.org/s/718904/), BaggoNotes | `fs_718904` |
+
+## sloth-moss
+
+The Moss Sloth (First Green, the Fern Steps; js/sloth-snd.js): five metres, two tons, asleep as a green stone: sloth-moss 6: one comes off for every fourteenth of its life
+
+Heard as: borrowed: leaves of the apes  
+Wanted: a wet cushion of moss as large as a shield tears off, .3 s, and lands: soft, wet, roots and crumbs after it  
+Failed already, not here again: fs_803678 and fs_832362 (real moss, but the wood around it is louder), fs_419552 (steps)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-moss-and-plants-handled.wav` | FIRST CHOICE for the tearing: moss, grass and leaves pulled about, some thirty goes, dry and close; nothing below 200 Hz, the weight must come from another | all of it, 35 s | [Vegetation, grass, moss, foliage, handling, rustling, bushes, light_footsteps](https://freesound.org/s/853612/), Oldome | `fs_853612` |
+| `02-a-cabbage-torn.wav` | thick and wet, with weight under it; singles at 9.8, 10.4 and 16.1 s (also in mantis-arm) | all of it, 23 s | [Cabbage Rip.wav](https://freesound.org/s/411683/), neilsher | `fs_411683` |
+| `03-one-blow-into-wet-soil.wav` | one, .3 s: it lands (also in mantis-stilts) | all of it, 0 s | [Fs_Wet_Soil_03](https://freesound.org/s/854621/), renandosanjos | `fs_854621` |
+| `04-a-wet-towel-dropped.wav` | twelve times a wet towel on a floor: it lands. Is a floor heard? | all of it, 20 s | [Wet Towel Floor Impact Punch Drop Bag Cloth](https://freesound.org/s/74488/), qubodup | `fs_74488` |
+| `05-a-straw-bush.wav` | dry, dense rustling without a pause: crumbs afterwards | all of it, 23 s | [Straw bush rustling.wav](https://freesound.org/s/542690/), BonginkosiMakhubu190225 | `fs_542690` |
+
+## sloth-hair
+
+The Moss Sloth (First Green, the Fern Steps; js/sloth-snd.js): five metres, two tons, asleep as a green stone: sloth-hair 4, THE WARNING OF THE SIT: the hind part lifts and hair slides
+
+Heard as: borrowed: leaves  
+Wanted: long dry hair, an armful of it, slides over itself, .8 s, soft, no brush and no comb in it  
+Failed already, not here again: fs_850077, fs_366067, fs_636524 (hiss and a hum louder than the hair), fs_191597 (the same)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-knotted-hair.wav` | FIRST CHOICE: a brush through knotted hair, eight pulls, more hair than brush, 300 Hz to 2 kHz | 2.5 to 10 s, 8 s | [Brushing_Knotty_Hair.WAV](https://freesound.org/s/443037/), AmberdeMeillon | `fs_443037` |
+| `02-hair-brushed-evenly.wav` | twelve even strokes, brighter; the bristles are heard | all of it, 10 s | [Hair brushing](https://freesound.org/s/371909/), 13GPanska_Stanek_Vojtech | `fs_371909` |
+| `03-a-skirt-of-plant-fibre.wav` | an armful of long dry fibres shaken: the right size and no comb (also in hauler-leaves) | 0 to 26 s, 26 s | [Vahine skirt - grass skirt Polynesian](https://freesound.org/s/735402/), Vrymaa | `fs_735402` |
+| `04-dry-grass-moved.wav` | an armful of dry grass and hay moved, twice (used before) | 0 to 5 s, 5 s | [SFX-Dry Grass,Hay,Movement](https://freesound.org/s/776155/), soundandmelodies | `fs_776155` |
+
+## sloth-hit
+
+The Moss Sloth (First Green, the Fern Steps; js/sloth-snd.js): five metres, two tons, asleep as a green stone: sloth-hit 6
+
+Heard as: borrowed: flesh of the Tyrant  
+Wanted: a blade through long matted hair into thick hide: first a short brush, then a dull soft stop, .2 s; no wet slice, no ring  
+Failed already, not here again: nobody has cut into a hide for us
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-stick-hits-matted-hair.wav` | FIRST CHOICE, and nearly the thing itself: a stick strikes a dreadlock, once, soft, dull | all of it, 1 s | [Stick Hitting a Dreadlock (Small thud)](https://freesound.org/s/330997/), Rudmer_Rotteveel | `fs_330997` |
+| `02-a-carpet-beaten.wav` | some thirty single blows on a carpet, dull, a little dust in them | all of it, 18 s | [dusting carpet.wav](https://freesound.org/s/542636/), Warrick_Lendon | `fs_542636` |
+| `03-a-blade-into-cabbage.wav` | single cuts at 1.6, 4 and 6.9 s (also in mantis-arm) | all of it, 8 s | [Cabbage being chopped 2.wav](https://freesound.org/s/594781/), MessyAcousticApocalypse666 | `fs_594781` |
+| `04-a-stick-on-a-leather-ball.wav` | a stick on a heavy leather ball: the hide | all of it, 20 s | [Wooden Stick Whacks Medicine Ball.wav](https://freesound.org/s/569541/), bmacphail | `fs_569541` |
+
+## watcher-plumb
+
+The Watcher's House (the Slow Water; js/slow-house.js): the plumb line that hangs from the seat over the face, a white knot for every hand
+
+Heard as: silent  
+Wanted: a small weight on a cord that touches a trunk now and then: one dry tick, sometimes a second, softer; then ten seconds and more of nothing. Never a clock, never a beat  
+Failed already, not here again: every clock and pendulum (a beat), fs_567858
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-small-block-of-wood.wav` | FIRST CHOICE: a small block on wood, some forty dry clicks, by ones and twos, no two alike; a place at 2.6 kHz to be softened | 0 to 42 s, 42 s | [Small wood Block.wav](https://freesound.org/s/530437/), Noted451 | `fs_530437` |
+| `02-a-cork-on-glass.wav` | a cork against glass, small, dull: the line over the water | all of it, 26 s | [Cork on Glass Bottle](https://freesound.org/s/764366/), H_Botha | `fs_764366` |
+| `03-seashells.wav` | shells handled: a shell for a weight (also in foreman-air-and-leaves) | 0 to 20 s, 20 s | [Objects, mis, seashells, handling, movement, dropping, rattling, shifting](https://freesound.org/s/853538/), Oldome | `fs_853538` |
+| `04-wooden-taps.wav` | small taps of wood on wood; she chose three of its neighbours for the cord (also in slow-cord-knock): those at 6.5, 12 and 16.5 s hold a note | 0 to 36 s, 36 s | [wooden-taps.aif](https://freesound.org/s/125790/), alienistcog | `fs_125790` |
+
+## watcher-masks
+
+The Watcher's House (the Slow Water; js/slow-house.js): seven masks on their pegs along the back wall, and the ring of masks on poles in the water
+
+Heard as: the one tap on a cord she picked (`slow-house`)  
+Wanted: a light dry bowl of wood as large as a face knocks against reed and post when a gust goes by: one, or two that differ, soft, hollow but without a note; then a long pause  
+Failed already, not here again: fs_588244, fs_587294 and fs_412416 (bamboo: notes), fs_789008 and fs_617593 (bead curtains, they rattle)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-loose-wood-knocks-in-the-wind.wav` | FIRST CHOICE, and nearly the thing itself: a loose wooden shutter knocks in the wind, close, some thirty single knocks at uneven times, dull, short | all of it, 32 s | [FX SaSc Wood Window Door Rattle Small Impact Hit Wind Close 01.wav](https://freesound.org/s/583057/), Profispiesser | `fs_583057` |
+| `02-wooden-blinds-in-the-wind.wav` | thin flat wood moved by the wind, a dozen goes, lighter; some of them rattle | all of it, 14 s | [Wooden Blinds in Wind.wav](https://freesound.org/s/407763/), 170026 | `fs_407763` |
+| `03-a-small-box-of-wood-struck.wav` | some forty knocks on a small wooden box: thin hollow wood. Do some hold a note? | all of it, 47 s | [Small_Wooden_Box_Hits.wav](https://freesound.org/s/640602/), gokalp_gonen | `fs_640602` |
+| `04-corks-dropped.wav` | corks dropped: very light, no note, too many at once | all of it, 4 s | [cork_drops.wav](https://freesound.org/s/555240/), DirectD3D | `fs_555240` |
+
+## watcher-seat
+
+The Watcher's House (the Slow Water; js/slow-house.js): the two trunks that carry the seat over the brow
+
+Heard as: the one plank creak she picked (`slow-house`)  
+Wanted: a trunk as thick as a man takes up a little weight: one slow deep creak with dry ticks in it, then a minute of nothing. No door, no ship, no squeal  
+Failed already, not here again: fs_624737, fs_563571, fs_335891 and fs_527838 (the wind is louder than the tree), fs_414115 (squeals), fs_735401 (made by a machine)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-deep-tree-in-argentina.wav` | FIRST CHOICE: a tree that creaks deep and slow in a light wind, ten single goes with long pauses; the wind under them has to come off | 8 to 62 s, 54 s | [A tree is creaking in the patagonian forest of Argentina in a deep creaky sound. (Argentina, Tierra del Fuego).](https://freesound.org/s/140047/), felix.blume | `fs_140047` |
+| `02-a-tree-creaks-then-ticks.wav` | one creak, then five dry ticks that come slower and slower: the whole event, clean. A place at 96 Hz to be softened | all of it, 2 s | [tree_creak_5](https://freesound.org/s/797995/), Comradar | `fs_797995` |
+| `03-a-tree-creaks-then-ticks-2.wav` | the same tree, shorter | all of it, 2 s | [tree_creak_3](https://freesound.org/s/797993/), Comradar | `fs_797993` |
+| `04-a-tree-in-the-wind.wav` | six creaks at 2, 11, 14, 20, 25 and 44 s, rougher, higher | all of it, 46 s | [tree wind creaking.wav](https://freesound.org/s/554651/), HMTSCCSound | `fs_554651` |
+| `05-big-creaks-of-wood.wav` | a film library: one creak of big wood every 2.5 s, louder; mostly unused so far | 3 to 38 s, 35 s | [R22-45-Big Wood Creaks.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_bigcreaks` |
+
+## wing-rattle-2
+
+The Glass wings (Slow Water; js/glasswing-snd.js): THE WARNING OF THE DART: gw-rattle 5. A second laying out, beside wing-rattle
+
+Heard as: borrowed: a ribbon that flutters  
+Wanted: four stiff dry wings shaken faster and faster, 1 s; quicker and louder, never higher; stops dead  
+Failed already, not here again: bsb_1833 (a cockchafer in flight: a hum on one note), fs_511326 (made by a machine)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-grasshopper-snaps-its-wings.wav` | FIRST CHOICE, before all of wing-rattle: a real grasshopper that snaps its wings in flight: dry single snaps, closely set, 2 to 12 kHz, at .6 to 2.4, 12 to 14.4 and 15 to 17.5 s, and it stops dead | 0 to 18 s, 18 s | [Grasshopper wing snaps clicks KAMLOOPS 100824.flac](https://freesound.org/s/573934/), TRP | `fs_573934` |
+| `02-a-dragonfly-close.wav` | a real dragonfly, wings that beat against something, by bursts; a hum at 120 Hz has to come off | all of it, 25 s | [Dragonfly.wav](https://freesound.org/s/447319/), antoineopeng | `fs_447319` |
+| `03-a-moth.wav` | a moth, very close, by goes of two to four seconds: softer, more powder than glass; clipped in places | all of it, 31 s | [moth1.wav](https://freesound.org/s/693457/), HYPERBLOODHELL | `fs_693457` |
+| `04-straw-rattles.wav` | a film library: dry straw that rattles without a pause: the body of it | all of it, 25 s | [R18-06-Straw or Brush Rattles and Crackles.flac](https://archive.org/details/Red_Library_Foley_Props_2), USC School of Cinematic Arts / Sunset Editorial | `jv_strawbrush` |
+
+## under-draught
+
+Under the ground, the Black Breath (js/deep/; the list: GREEN-SOUNDS.md) 1: the air that always comes up the pipe of glass, and THAT IT STOPS, six seconds before the wave
+
+Heard as: nothing  
+Wanted: air moving without a pause through a long smooth pipe: broad, dull, 100 to 900 Hz, slow uneven swells. Never a whistle, never an oo, no hum of a fan  
+Failed already, not here again: fs_234537, fs_174458, fs_454356 (sing), fs_149486 and fs_454020 (a fan), fs_883375 (notes, made by a machine), fs_362417 and fs_872557 (chimneys that hold a note), fs_826179
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-wind-over-a-closed-chimney.wav` | FIRST CHOICE: heard inside a shut stove while wind goes over the chimney: air in a pipe, nearly all of it under 400 Hz, swells of five to ten seconds, no note | 0 to 60 s, 60 s | [Wind over chimney (closed stove)](https://freesound.org/s/482288/), richwise | `fs_482288` |
+| `02-noisy-dull-wind.wav` | a film library: a dull even wind without a whistle, 60 to 900 Hz: the body of it, if the swells come from 01 | 1 to 42 s, 41 s | [R22-15-Noisy Dull Wind.flac](https://archive.org/details/Red_Library_Nature_Wind), USC School of Cinematic Arts / Sunset Editorial | `jv_dullwind` |
+| `03-the-air-in-a-tunnel.wav` | the inside of a tunnel, wide and even; some drops and far rain in it | 0 to 60 s, 60 s | [Tunnel_1(rain, dripping water, wind).wav](https://freesound.org/s/475476/), o_ciz | `fs_475476` |
+| `04-steady-wind-with-swells.wav` | a film library: brighter, a swell every five seconds. Does it hiss? | 5.5 to 64 s, 58 s | [G56-26-Steady Blowing Wind.wav](https://freesound.org/s/438881/), craigsmith | `fs_438881` |
+| `05-an-empty-station.wav` | a film library: an underground station with nobody in it | 0 to 28 s, 28 s | [R07-26-Train or Subway Station.wav](https://freesound.org/s/486184/), craigsmith | `fs_486184` |
+
+## under-far
+
+Under the ground, the Black Breath (js/deep/; the list: GREEN-SOUNDS.md) 2: the wave from afar, 3.5 s
+
+Heard as: nothing  
+Wanted: a pressure first, hardly a sound, below 150 Hz; it grows by weight and not by pitch. No engine  
+Failed already, not here again: fs_336470 and fs_638914 (made, a hum), fs_867644 (a surf for sleeping), fs_476225 (an explosion)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-wave-runs-through-a-cave.wav` | FIRST CHOICE, and nearly the thing itself: one wave goes through a sea cave, grows, and is gone after eight seconds, nearly all of it under 300 Hz | 0 to 10 s, 10 s | [Wave Sound Traveling Through the cave](https://freesound.org/s/791291/), squteart | `fs_791291` |
+| `02-a-train-pushes-the-air.wav` | what is heard in an underground station before the train is there: it grows for 19 s. Is the train heard? (its end is in under-breath) | 0 to 19 s, 19 s | [metro subway Montreal arrive and blast mic with wind shockwave](https://freesound.org/s/450887/), kyles | `fs_450887` |
+| `03-a-rumble-of-water.wav` | one swell of five seconds, low | all of it, 5 s | [Water Rumble](https://freesound.org/s/885125/), CAT-FOX_ALEX | `fs_885125` |
+| `04-a-sea-cave.wav` | a cave in Cornwall, the swell moves in it, heavy | 0 to 60 s, 60 s | [Cornish Seacave](https://freesound.org/s/376710/), plantmonkey | `fs_376710` |
+
+## under-breath
+
+Under the ground, the Black Breath (js/deep/; the list: GREEN-SOUNDS.md) 3: THE BREATH ITSELF, every 50 s, the loudest thing down there
+
+Heard as: nothing  
+Wanted: a wall of foul air, thick, with grit in it, pushed past him: a front in .15 s, a body of 1.2 to 1.6 s, a tail drawn on up the stair. Never a roar with a throat, no note, no fire, no explosion  
+Failed already, not here again: fs_540091 and fs_730959 (made by a machine), fs_245974 and bsb_0748 (a thin hiss from a nozzle), fs_676005 (steam), jv_volcano
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-the-blast-of-a-train.wav` | FIRST CHOICE, and the thing itself: the air a train pushes before it strikes the microphone at 3.3 s, a real blow of air, and then drains off; a rail sings faintly after 5 s | 17 to 31 s, 14 s | [metro subway Montreal arrive and blast mic with wind shockwave](https://freesound.org/s/450887/), kyles | `fs_450887` |
+| `02-a-tarpaulin-thrown.wav` | a film library: broad pushes of air of .6 to 1 s, at 2.5, 6.8 and 11 s: the front (also in sloth-mow). The reader in the first 2 s is outside | 2.2 to 19 s, 17 s | [R24-18-Tent or Tarp Whoosh.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_tarpwhoosh` |
+| `03-a-canvas-wind-machine.wav` | a film library: canvas on a drum, thick, rough, unlike weather: the body. Something in it slides at 11 to 15 s | 9 to 45 s, 36 s | [WINDDsgn_Blizzard wind cold; canvas wind machine_CS_USC.flac](https://archive.org/details/SSE_Library_WIND), USC School of Cinematic Arts / Sunset Editorial | `jv_blizzard` |
+| `04-one-great-cloth-thrown.wav` | one throw of a great cloth, a hard front and a long tail (used before) | all of it, 5 s | [flap flag throw unfurl dramatically, or laundry sheet or blanket.flac](https://freesound.org/s/637534/), kyles | `fs_637534` |
+| `05-thar-she-blows.wav` | two goes of hard breath at 7 and 12 s, a deep mass after them; there are notes in it: only for its weight | all of it, 30 s | [Thar'she blows](https://freesound.org/s/533985/), kaekhor | `fs_533985` |
+
+## under-settles
+
+Under the ground, the Black Breath (js/deep/; the list: GREEN-SOUNDS.md) 5: what the wave leaves, 7 to 12 s after it: grit settles on glass
+
+Heard as: nothing  
+Wanted: fine grit that trickles down a stair of glass, thins out and stops, 2 to 4 s; then a few single grains. No pebbles, no sugar in a cup  
+Failed already, not here again: fs_516923 (a whistle in it), fs_137259
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-sand-off-a-shovel.wav` | FIRST CHOICE: sand slides slowly off a shovel and stops | 0 to 4 s, 4 s | [Sand slidding out of shovel slowly.wav](https://freesound.org/s/467301/), XfiXy8 | `fs_467301` |
+| `02-sand-falls.wav` | finer, brighter, 4 s | all of it, 4 s | [sandfall5.wav](https://freesound.org/s/326304/), Wagna | `fs_326304` |
+| `03-dirt-and-crumbs-fall.wav` | dirt and crumbs, single ones to be heard: the last grains | all of it, 3 s | [Gravel Stone Dirt Debris Falling Small 1 12](https://freesound.org/s/569745/), Sheyvan | `fs_569745` |
+| `04-sand-poured.wav` | sand poured five times, ten seconds each, thick; a place at 500 Hz in all of it | 0 to 40 s, 40 s | [SAND POUR.wav](https://freesound.org/s/627070/), nicoproson | `fs_627070` |
+
+## under-drips
+
+Under the ground, the Black Breath (js/deep/; the list: GREEN-SOUNDS.md) 6: drips in a great pipe of glass, 2 to 9 s apart; they hold their breath when the draught stops
+
+Heard as: nothing  
+Wanted: one drop on smooth wet glass or in a hand of water that is heard as water and not as a note: a small broad tick, a little wet after it, no "bloop" that climbs  
+Failed already, not here again: nearly every single drop there is climbs from 400 to 1100 Hz within .15 s, and that is the note she hears: fs_166325, fs_533146, fs_174718, fs_667386, fs_22438, fs_836841, fs_867586, fs_546279, fs_842164
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-three-drops.wav` | FIRST CHOICE: three drops, broad and short, a wet rest after each, none of them climbs | all of it, 5 s | [sfx_water_drops.wav](https://freesound.org/s/387904/), bajko | `fs_387904` |
+| `02-drops-on-a-plate.wav` | a film library: drops on a ceramic plate, all ticks and no water: a smooth hard floor. They fall evenly, and a hum at 120 Hz has to come off | 0 to 60 s, 60 s | [WATRDrip-Samsung Galaxy Smartphone, CU_On Ceramic Plate_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water), Nicholas A. Judy | `jv_plate` |
+| `03-single-drops-of-water.wav` | some twenty single drops, a tick with a small low body at 230 Hz; does that body hold a note? | all of it, 17 s | [12. Single drops od water.wav](https://freesound.org/s/498999/), 16G_Panska_Sand_Nikolas | `fs_498999` |
+| `04-drips-on-concrete.wav` | drips and small splashes on a concrete floor in a cellar, no two alike | 16 to 52 s, 36 s | [water trickle drips drops small splash onto concrete floor low ceiling unfinished basement.flac](https://freesound.org/s/454335/), kyles | `fs_454335` |
+| `05-drops-in-a-quarry-tunnel.wav` | a real tunnel with its real answer: single heavy drops, and something large falls into water at 15 s: how far such a place carries | 18 to 48 s, 30 s | [Quarry Tunnel Ambience 1, Large Splash](https://freesound.org/s/476318/), ecfike | `fs_476318` |
+| `06-drips-in-a-tunnel.wav` | many small ones in a tunnel (a train passes after 40 s: outside) | 0 to 38 s, 38 s | [dripping_water_in_tunnel_train_passing](https://freesound.org/s/731162/), nammedit | `fs_731162` |
+
+## under-sea
+
+Under the ground, the Black Breath (js/deep/; the list: GREEN-SOUNDS.md) 7: the sea through eighteen metres of rock
+
+Heard as: nothing  
+Wanted: no water any more, only weight: a slow heave every 7 to 11 s, below 120 Hz; now and then grit that answers it  
+Failed already, not here again: fs_257936 and fs_196713 (an even roar)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-sea-cave.wav` | FIRST CHOICE: a cave in Cornwall, heaves of ten seconds, heavy below; everything above 150 Hz comes off | 0 to 60 s, 60 s | [Cornish Seacave](https://freesound.org/s/376710/), plantmonkey | `fs_376710` |
+| `02-waves-in-a-cave.wav` | single waves, a low thud in the rock at 28 s | all of it, 42 s | [Sea waves in a cave](https://freesound.org/s/279046/), Eelke | `fs_279046` |
+| `03-a-wave-runs-through-a-cave.wav` | one heave (also in under-far) | 0 to 10 s, 10 s | [Wave Sound Traveling Through the cave](https://freesound.org/s/791291/), squteart | `fs_791291` |
+| `04-waves-in-a-cave-2.wav` | nearer to the water | all of it, 20 s | [Sea waves in a cave](https://freesound.org/s/279047/), Eelke | `fs_279047` |
+
+## under-drain
+
+Under the ground, the Black Breath (js/deep/; the list: GREEN-SOUNDS.md) 8: the drain in the middle of the stair: water far down that turns
+
+Heard as: nothing  
+Wanted: dull, far down, without a gurgle and without a hiss  
+Failed already, not here again: fs_148321 (a hole in the recording, bright), fs_231854 (gurgles), fs_835428 (a place at 400 Hz), fs_125309 (bright, whistles)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-a-stream-in-a-culvert.wav` | FIRST CHOICE: a stream inside a pipe of concrete, nearly all of it under 200 Hz, a little water on top | 1 to 37 s, 36 s | [Stream in a culvert](https://freesound.org/s/393869/), gaetanh | `fs_393869` |
+| `02-water-under-a-street.wav` | water that runs under a street, dull, even | all of it, 19 s | [250629_Albi Rue Rinaldi pontvieux - underground water - Mke600](https://freesound.org/s/814361/), Sadiquecat | `fs_814361` |
+
+## under-glass-steps
+
+Under the ground, the Black Breath (js/deep/; the list: GREEN-SOUNDS.md) 9: his boots on wet black glass in folds
+
+Heard as: the wet stone of the shrine  
+Wanted: a wet sole on something perfectly smooth: a flat short smack that lets go again, a breath of water; no crunch, no heel on stone, no rubber that squeals  
+Failed already, not here again: fs_571241 and fs_707846 (squeal), fs_253735 (rings), every recording of steps on glass is of BROKEN glass
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-wet-boots-on-tile.wav` | FIRST CHOICE, if she can bear it: wet boots on a smooth tiled floor, nine single steps, each lets go with water. Do they squeak on a note? | all of it, 13 s | [Squeaky wet boots on tile floor.wav](https://freesound.org/s/560709/), itinerantmonk108 | `fs_560709` |
+| `02-wet-footsteps.wav` | wet soles at a walk, eleven, close together, deep enough (also in diver-wet-feet) | all of it, 5 s | [WetFootsteps.wav](https://freesound.org/s/326543/), sqeeeek | `fs_326543` |
+| `03-bare-feet-on-wet-tile.wav` | bare feet on wet tile: the smack without a boot | all of it, 19 s | [Footsteps, barefoot on wet tile.wav](https://freesound.org/s/338106/), SpliceSound | `fs_338106` |
+| `04-a-hand-on-wet-glass.wav` | a hand on wet glass, pressed and drawn: what sticks and lets go; quiet, for under a step | all of it, 11 s | [Hand on wet glass](https://freesound.org/s/418014/), derjuli | `fs_418014` |
+| `05-slippers-on-a-wet-floor.wav` | soles that slap a wet floor, single ones | 2.5 to 19 s, 16 s | [Flip Flop Wet Floor](https://freesound.org/s/672741/), DaniloSFX | `fs_672741` |
+| `06-wet-footsteps-2.wav` | somebody walks in the wet, outdoors | all of it, 38 s | [wet footsteps.mp3](https://freesound.org/s/583756/), Bia12 | `fs_583756` |

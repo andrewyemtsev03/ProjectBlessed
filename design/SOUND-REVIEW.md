@@ -1330,7 +1330,19 @@ Fourth hand-over, nobody has heard them: nine folders `slow-*`, 38 clips, for th
 
 ## Waiting for the listener's choice of a source (2 January 2027, second half)
 
-The third and fourth hand-over (`smithy-*`, `crane-*`, `gold-*`, `north-*`, `thief-*`, `diver-*`, `slow-*`, `west-*`, `south-*`) have been chosen from and cut: her tables stand under "Her eighth round". The questions below about them are answered there. Open: the fifth hand-over (`falls-*`, `mason-*`, `hunter-*`, `watchman-*`, `wing-*`, `mantis-*`) and what she still misses.
+The third and fourth hand-over (`smithy-*`, `crane-*`, `gold-*`, `north-*`, `thief-*`, `diver-*`, `slow-*`, `west-*`, `south-*`) have been chosen from and cut: her tables stand under "Her eighth round". The questions below about them are answered there. Open: the fifth hand-over (`falls-*`, `mason-*`, `hunter-*`, `watchman-*`, `wing-*`, `mantis-*`) and what she still misses. And the sixth hand-over, next.
+
+**The sixth hand-over (2 January 2027): 22 folders, 106 clips, nobody has heard them, nothing is cut.** `sloth-*` (ten: the Moss Sloth), `watcher-*` (three: the Watcher's House), `wing-rattle-2`, `under-*` (eight: the Black Breath under the ground). What each is for: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). What we ask of her there:
+
+- `sloth-breath`: 01, 03 are dogs and 05 is a man. Slowed down by a third, is it an animal of tons, or still a dog, a man? Is 04, a dying cow, the better one although insects are in it?
+- `sloth-groan`: an old slow thing that is made to get up. Is 01 (a bison) that, or is it a roar?
+- `sloth-hit`: would she lay the brush of `sloth-hair` 01 before the blow of 01, or is the blow enough?
+- `wing-rattle-2` 01 is a real insect that snaps its wings. Does it take the place of everything in `wing-rattle`?
+- `watcher-masks` 01 and `watcher-plumb` 01: which single knocks hold a note?
+- `under-breath` 01: the blow of air at 3.3 s. Is a train heard in it, or in `under-far` 02? Does it need the cloth of 02 before it as a front?
+- `under-draught`: does any of it whistle or hum on a note? It is the sound that has to be missed when it stops.
+- `under-drips`: nearly every drop climbs, and that is the note she heard. Is 01 free of it?
+- `under-glass-steps` 01: does the wet sole squeak?
 
 New and uncut (fourth hand-over, 2 January 2027): 16 folders, 61 clips: 7 `west-*` (the City Road) and 9 `south-*` (the Caravan Road). What we ask of her there:
 

@@ -212,26 +212,30 @@ Cut only from water the listener has passed (`glade-fall` 06, `town-thin-falls` 
 
 **Not held, a mistake put right:** wherever somebody had drawn the banks of a brook by hand, the brook was silent, for those stretches are taken out of the plan's rivers. `drawn()` in `js/wild-snd.js` gives them back: the Fern Beck, the lower beck, the last of the Honeywater and its second arm, the brook of the wet ledge, the brook under the fern. They play the stream that has passed, as loud as before. Pools and the still lanes of the Slow Water stay silent.
 
-## Under the ground: the Black Breath (wanted, for the day the hook is there)
+## Under the ground: the Black Breath (wanted; recordings laid out 2027-01-02, nothing cut, nothing wired)
 
 Numbers: `js/deep/numbers.js`. Where: `js/deep/swallow.js`, a stair round a drain, from .5 m down to -18.6 m, black glass and rock, wet. First rule: **what is above falls silent.** Sea, wind, birds, insects and leaves go in the picture in which he crosses the line, over some .4 s and not at once, or it sounds like a fault; of the sea only a pressure is left.
 
 | | what is wanted | when, how loud | what there is |
 |---|---|---|---|
-| 1 | **The draught, and its stopping**: the most important sound of the place. Air that comes up the pipe without a pause, broad and dull, 100 to 900 Hz, slow uneven swells, a little rougher at each bend. Moving air through stone: never a whistle, never an "oo", no two swells alike | always, -42. **It stops 6 s before the wave is where he stands**: over .5 s down to nothing. Nothing else stops it, and while it is still nothing else may begin: the drips hold their breath too | `snd/place/shore/cave_air_loop`, which plays in the sea cave, as a stand-in. To search: wind in a tunnel, a mine, a ventilation shaft without its motor |
-| 2 | the wave from afar: a pressure first, hardly a sound, below 150 Hz; it grows by weight and not by pitch | from 3.5 s before it, -46 up to -36 | the lowest of `big_fall`, or a far surf in a cave, slowed down |
-| 3 | **the Breath itself**: a wall of foul air, thick, with grit and wet in it, pushed past him. A front in .15 s, a body of 1.2 to 1.6 s, a tail that is drawn on up the stair behind him. Never a roar with a throat, never a word, never a note; no fire, no explosion | every 50 s, as it reaches him; -27, the loudest thing there. On a rib 5 dB less and duller: it goes by under him | nothing. To search: an air blast, a train that pushes air into a station before one hears the train, a bellows, a heavy tarpaulin in a storm |
+| 1 | **The draught, and its stopping**: the most important sound of the place. Air that comes up the pipe without a pause, broad and dull, 100 to 900 Hz, slow uneven swells, a little rougher at each bend. Moving air through stone: never a whistle, never an "oo", no two swells alike | always, -42. **It stops 6 s before the wave is where he stands**: over .5 s down to nothing. Nothing else stops it, and while it is still nothing else may begin: the drips hold their breath too | `snd/place/shore/cave_air_loop`, which plays in the sea cave, as a stand-in. **Folder `under-draught`** |
+| 2 | the wave from afar: a pressure first, hardly a sound, below 150 Hz; it grows by weight and not by pitch | from 3.5 s before it, -46 up to -36 | **`under-far`**, before it the lowest of `big_fall` |
+| 3 | **the Breath itself**: a wall of foul air, thick, with grit and wet in it, pushed past him. A front in .15 s, a body of 1.2 to 1.6 s, a tail that is drawn on up the stair behind him. Never a roar with a throat, never a word, never a note; no fire, no explosion | every 50 s, as it reaches him; -27, the loudest thing there. On a rib 5 dB less and duller: it goes by under him | **`under-breath`**: 01 is the air a train pushes before it, which strikes the microphone |
 | 4 | what it does to him: his cloak torn back, once | with 3, if it strikes him | `foreman-air-and-leaves` (the cloak), `cloth_snap` |
-| 5 | what it leaves: it drains away down the stair, grit settles, thin foam goes out on the glass; then the draught begins again, slowly, over 3 s | 7 to 12 s after it | `shallows`, `lap`, dust from `foreman-foot` |
-| 6 | drips in a great pipe: single drops, seconds apart and never in step; half of them fall into standing water, half on glass. Each has a place, and a dull answer long after it from below. Never a tock that could be a note, never two of the same | 2 to 9 s apart, -44 to -38, from above and from the drain | `cave-drops` (fourteen passed), here with a longer, darker answer. To search: a drop in a cistern or a culvert |
-| 7 | the sea heard through 18 m of rock: no water any more, only weight: a slow heave every 7 to 11 s below 120 Hz, and now and then grit that answers it | always, -48; stronger toward the top of the stair | `sea_above`, cut off at 150 Hz; `cave_surf_loop` |
-| 8 | the drain in the middle: water far down that turns. Dull, without a gurgle | nearer than 14 m to its edge, -46 | `town-gutter` 02, slowed down and dark; `crane-falls` once it is heard |
-| 9 | his steps on wet carved stone: the stair's treads, then black glass in folds | `under` answers `rock` there today. Treads `wetstone`, passed. Glass: a wet sole on something perfectly smooth, no crunch, a short smack; to search | `steps/wetstone`; `glass-fast` is broken glass and wrong here |
+| 5 | what it leaves: it drains away down the stair, grit settles, thin foam goes out on the glass; then the draught begins again, slowly, over 3 s | 7 to 12 s after it | **`under-settles`**, then `shallows`, `lap`; the draught returns from `under-draught` |
+| 6 | drips in a great pipe: single drops, seconds apart and never in step; half of them fall into standing water, half on glass. Each has a place, and a dull answer long after it from below. Never a tock that could be a note, never two of the same | 2 to 9 s apart, -44 to -38, from above and from the drain | `cave-drops` (fourteen passed), here with a longer, darker answer; **`under-drips`** |
+| 7 | the sea heard through 18 m of rock: no water any more, only weight: a slow heave every 7 to 11 s below 120 Hz, and now and then grit that answers it | always, -48; stronger toward the top of the stair | **`under-sea`**; `sea_above`, cut off at 150 Hz |
+| 8 | the drain in the middle: water far down that turns. Dull, without a gurgle | nearer than 14 m to its edge, -46 | **`under-drain`**; `town-gutter` 02, slowed down and dark |
+| 9 | his steps on wet carved stone: the stair's treads, then black glass in folds | `under` answers `rock` there today. Treads `wetstone`, passed. Glass: a wet sole on something perfectly smooth, no crunch, a short smack | `steps/wetstone` for the treads; **`under-glass-steps`** for the glass. `glass-fast` is broken glass and wrong here |
 | 10 | the place answers: a long round pipe of glass, 1.5 to 2 s, dull, no flutter of separate knocks, no ring | on his steps, drips, blows | made in the page like the other echoes. The gorge's and the court's knock back one by one and may not be used |
 
 What the sound needs to know from the page, each picture: whether he is down and in which stretch; seconds until the wave reaches the spot where he stands (below 0: since it was there) and whether he stands on a rib; what is under his boot (`rock`, `glass`); how far the mouth is, for 1 and 7. Where the drips fall is written down by hand here.
 
-**To be settled by the Director:** the vision calls it a wave of foul AIR, the build sheet and the grey trial (`design/world/deep/BUILD.md`, `js/deep/wave.js`) draw glowing WATER that stands .9 m deep for 7 s. The list follows the vision. If it is water, 3 gets a second layer (the `hermit-wave` she picked) and 5 the wading.
+Agent 154's hook has begun (`js/wild/under-snd.js`: `VOICES`, the country falls silent by itself below). It gives where he stands, the stretches round him and the metres to the door. **Still to come from it, before 1 to 5 can be wired:** the seconds until the wave is where he stands (below 0: since it was there), on a rib or not, glass or rock under his boot. Until then nothing is cut for the wave.
+
+**Settled (the Director, 2027-01-02): the wave is foul AIR,** with its six seconds of warning, and the warning is that the draught stops. The pictures of the grey trial (`js/deep/wave.js`) still draw glowing water .9 m deep for 7 s; if that stays, 3 gets a second layer (the `hermit-wave` she picked) and 5 the wading.
+
+**No free recording was found of:** air in a pipe of GLASS (a shut chimney stands in); a sole on whole wet glass (wet tile stands in: every recording of steps on glass is of broken glass); single drops close by that do not climb (three, and ticks on a plate); the sea through rock (a sea cave, darkened). 10, the answer of the place, is made in the page and needs none.
 
 ## The town
 
@@ -328,7 +332,7 @@ Chalk, straw, bark, cold gravel, logs, planks over a drop, a shallow creek, soak
 
 What is wanted stands beside each line in `js/palmthief-snd.js` and `js/shelldiver-snd.js` (Agent 190). Cut 2027-01-02 by `tools/vista/sound/green/shellfolk.py` (`snd/fight/shore/pt-*`, `sd-*`); their own voices are `js/palmthief-own-snd.js` and `js/shelldiver-own-snd.js`, HELD as `palm-thieves` and `shell-divers`. While held they play exactly the borrowed sounds of today.
 
-To hook them up, one path in each of Agent 190's files: in `js/roam-palmthief.js` `./palmthief-snd.js` becomes `./palmthief-own-snd.js`; in `js/roam-shelldiver.js` `./shelldiver-snd.js` becomes `./shelldiver-own-snd.js`. Still borrowed: the divers' wet bare foot (`court/step_slab`, with real water over it).
+Both are hooked up since 2027-01-02 (one path each in `js/roam-palmthief.js` and `js/roam-shelldiver.js`); taking the name out of `js/unheard.js` releases them. Still borrowed: the divers' wet bare foot (`court/step_slab`, with real water over it).
 
 | who | folders |
 |---|---|
@@ -379,6 +383,40 @@ Recordings laid out 2027-01-02, nothing cut, nobody has heard them; all five kin
 **The mantis's silence** is only a warning if nothing of the rustle is left: a loop cut so that it may stop at any moment within .1 s, and the reeds of the place (`slow-reeds-wind`) must not be louder than she is at 10 m.
 
 Two warnings have to get quicker and louder but not higher: the Glass wings' rattle and the leaf fall. They will be set from single strokes, closer and closer, each at its own pitch; a recording simply played faster would climb and begin to sing.
+
+## The Moss Sloth: sources to choose from (2027-01-02, nobody has heard them)
+
+`js/sloth-snd.js` (Agent 190) says beside each line what is wanted; all of it is borrowed today. Ten folders. Nothing is cut.
+
+| wanted | when | folder |
+|---|---|---|
+| `sloth-breath` 6, `sloth-holds` 2 | asleep, in and out, 2.2 s each; at 8 m the breath is HELD: the first warning | `sloth-breath` |
+| `sloth-snuff` 6 | awake, between what it does | `sloth-snuff` |
+| `sloth-inhale` 3 | the warning of the pull, 1.4 s | `sloth-inhale` |
+| `sloth-groan` 5, `sloth-hurt` 6 | it gets up, 2 s; it is struck hard | `sloth-groan` |
+| `sloth-claws` 5, `sloth-stuck` 3 | the mow goes through the earth; the claws sit fast, 1.8 s | `sloth-claws` |
+| `sloth-mow` 3 | the arm goes by, .3 s | `sloth-mow` |
+| `sloth-hand` 6, `sloth-foot` 6, `sloth-pull` 3, `sloth-sits` 3, `sloth-falls` 1 | everything with its weight in it | `sloth-weight` |
+| `sloth-moss` 6 | a cushion comes off for every fourteenth of its life | `sloth-moss` |
+| `sloth-hair` 4 | the warning of the sit: the hind part lifts | `sloth-hair` |
+| `sloth-hit` 6 | a blade through hair into hide | `sloth-hit` |
+
+A breath that is held is only a warning if the breath before it was noticed: the sleeping breath has to be heard from 12 m, before he is at 8, and it must stop within a tenth of a second, at the end of a breath in.
+
+**No free recording was found of:** a sleeping animal of this size (a dog slowed down, or a dying cow, stand in); an arm with long hair through the air (a blanket); wet moss torn off as one piece (moss handled, with the weight of something else); a blade into a hairy hide (one blow of a stick on matted hair); three claws pulled at that sit fast (roots).
+
+## The Watcher's House, the small sounds (2027-01-02, nobody has heard them)
+
+Asked for by Agent 189. The house has its water, one plank creak and one tap on a cord (`slow-house`, held). Three more, each seldom and never in a beat, and a second laying out for the Glass wings round it. Nothing is cut.
+
+| what | where (`js/slow-house.js`, metres from the middle of the face: right, toward the eye) | how often, LUFS | folder |
+|---|---|---|---|
+| the plumb line ticks against a trunk of the seat | [0, 3.7] before the deck | one tick, sometimes a softer second, every 12 to 40 s, more in a gust; -46 | `watcher-plumb` |
+| a mask knocks on its peg | the back wall, seven pegs | only as a gust goes by, one mask of the seven, then 15 s and more of nothing; -44. The masks on poles in the water: farther, duller | `watcher-masks` |
+| the trunks of the seat creak | the seat at the front edge of the deck | one creak every 40 to 90 s, and once as he steps to the edge; -43 | `watcher-seat` |
+| the wings' rattle | `gw-rattle`, the warning of the dart | with the blow | `wing-rattle-2`, beside `wing-rattle` of the fifth hand-over |
+
+**No free recording was found of:** a plumb line (a small block on wood stands in), a mask on a peg (a loose shutter in the wind). Every clock and pendulum is a beat and was left out; bamboo and wooden chimes hold notes.
 
 ## The Slow Water (cut 2027-01-02, HELD)
 
