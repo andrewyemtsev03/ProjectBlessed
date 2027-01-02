@@ -9,7 +9,7 @@ They are the only way to the island. In from the east, in from the west, one hal
 | `stretches.json` | every way, floor, fight, chest, landmark and light as data, in metres of the world, with heights |
 | `creatures.md` | who lives there. No new body is needed, two new coats |
 | `assets.md` | the 24 things to make, in order, and what exists |
-| `world-changes.json` | 24 notes for `world.json` |
+| `world-changes.json` | 24 notes for `world.json`; all are in since 2 January 2027 |
 | `check.mjs`, `picture.mjs` | the proof, and the plan. After moving a point: `check.mjs --write`, then the picture |
 
 ## The two ideas
@@ -449,4 +449,4 @@ What the grey trial found, as rules. The dungeons lie under the sea and under th
 
 ## For world.json
 
-`world-changes.json` has 24 notes: the two ways point by point, their rooms and looks, four Haulers and two chests more, and the lengths that follow. The ways are longer than drawn: the Deep 1156 m instead of 1070, the Breath 1050 instead of 938. The mouths, the hall and both ends on the island stay where they are.
+`world-changes.json` has 24 notes, all in `world.json` since 2 January 2027: the two ways point by point, their rooms and looks, four Haulers and two chests more, and the lengths that follow. The ways are longer than drawn: the Deep 1156 m instead of 1070, the Breath 1050 instead of 938. The mouths, the hall and both ends on the island stay where they are.
