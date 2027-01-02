@@ -1,13 +1,14 @@
 # Credits: the Drowned Steps
 
-Everything here is written by the scripts in `tools/vista/steps/`.
+Everything here is written by the scripts in `tools/vista/steps/`, but for the two walls and the Last Step: those are `tools/vista/green/`'s.
 
 | What | Licence | Source |
 |---|---|---|
-| The lie of the land, the sea floor, where one can walk, what stands and grows where (`land.bin`, `walk.glb`, `things.json`, `plants.json`, `anchors.json`) | the studio's own | drawn by hand as numbers (`plan.mjs`, `things.mjs`, `plants.mjs`) after `design/world/first-green/BUILD.md` |
+| The lie of the land, the sea floor, where one can walk, what stands and grows where (`land.bin`, `wild.bin`, `walk.glb`, `things.json`, `plants.json`, `anchors.json`) | the studio's own | drawn by hand as numbers (`plan.mjs`, `things.mjs`, `plants.mjs`) after `design/world/first-green/BUILD.md` |
 | The carved slabs of the landing, five kinds (`slabs.glb`) | the studio's own | painted with ChatGPT (`make_image`), each a second time for its heights, and made into stones by `props/slabs.py` and `props/pack.mjs` |
-| The two carved walls and the black glass mouth of the Last Step (`frieze.glb`, `laststep.glb`) | the studio's own | the same way, by `props/frieze.py` and the shore's `props/thin.mjs` |
+| The two carved walls and the black glass mouth of the Last Step (`frieze.glb`, `laststep.glb`) | the studio's own | carved by hand as numbers, every limb and wave a solid, after the paintings in `tools/vista/steps/art`: `tools/vista/green/steps.py` with `steps_mouth.py`, packed by `tools/vista/green/steps.mjs` |
 | The flight of the great stair (`flight.glb`) | the studio's own | fourteen steps cut out of the sculpt of the Lost Shore's temple stair (Tripo, listed in `tools/vista/shore/TRIPO.md`) |
+| The white sea birds and the fern's tip they carry (`birds.webp`) | the studio's own | painted with ChatGPT (`make_image`, `tools/vista/steps/art/birds.webp`), made ready by `props/birds.py`; the bird itself is bent in `js/steps-birds.js` after outlines read off the painting |
 
 No Tripo generation was spent on this place.
 

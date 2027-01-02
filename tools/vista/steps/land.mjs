@@ -39,7 +39,7 @@ export function at(x,z){const rough=(noise(x*.31,z*.31)-.5)*.5+(noise(x*.83+7,z*
  {const q=ring(P.TERRACE.ring,x,z),e=q.d-.55;cut=smin(cut,P.TERRACE.y-.05+(e>0?e*(z>-5?1.25:.70)*(1+rough*.4):0),.12);if(q.d<-.05)tread=Math.max(tread??-9,P.TERRACE.y)}
  {const d=len(x-P.HEAD.at[0],z-P.HEAD.at[1])-P.HEAD.r;cut=smin(cut,P.HEAD.y+.01+(d>0?d*.72*(1+rough*.4):0),.12);const w=way(x,z);cut=smin(cut,w.y+(w.d>P.PATHHALF?(w.d-P.PATHHALF)*.62*(1+rough*.5):-.05*ss(P.PATHHALF,0,w.d)),.16)}
  let V=Math.min(cut,N);if(cut<N+1)V=smin(cut,N,1.1);
- /* toward its northern and its southern rim the floor of the sea becomes the country's: so the shoreline and the shallows go on beyond it and no edge shows in the water (js/steps-patch.js) */{const w=ss(34,50,x)*ss(P.EVEN,0,P.HALF[1]-Math.abs(z));if(w>0)V=mix(V,country(x,z)+rough*.3,w)}
+ /* toward its northern and its southern rim the floor of the sea becomes the country's: so the shoreline and the shallows go on beyond it and no edge shows in the water (gpu/steps-wild.js) */{const w=ss(34,50,x)*ss(P.EVEN,0,P.HALF[1]-Math.abs(z));if(w>0)V=mix(V,country(x,z)+rough*.3,w)}
  // what stays wet
  const [l,bed]=along(P.LANE,x,z);if(l<1.5&&inn<1)V=mix(V,Math.min(V,bed+(noise(x*.9,z*.9)-.5)*.05),ss(1.34,.50,l));
  // and sand that has run up over an edge

@@ -1,10 +1,11 @@
 /* WHAT THE DROWNED STEPS ARE MADE OF: every kind of thing that stands there, by the name things.json calls it. file: under this folder, node: only that part of it, tint: times its own colour, and the rest are the numbers of gpu/steps-paint.js (stone). The tools read it too (tools/vista/steps/things.mjs), so no three in here.
+   relief: where the picture on a carved wall is, half its width and from which height to which, in its own metres (js/steps-things.js: aged)
    walk: he stands on it      none: nothing of it stops him, or something else says what does (plan.mjs) */
 const S='assets/steps/',W='assets/world/green/',O='assets/shore/',k=(n,o)=>({file:W+n+'/'+n+'.glb',node:n,...o}),old={moss:.55,calm:.18,mid:.17};
 export const KIT={
- /* made for this place: out of their paintings (tools/vista/steps/props) */
+ /* made for this place: the slabs out of their paintings (tools/vista/steps/props), the flight cut out of the temple's stair (there too), the two walls and the Last Step carved by hand (tools/vista/green/steps.py, steps_mouth.py, steps.mjs) */
  knot:{file:S+'slabs.glb',node:'knot',tint:[1,1,1],slab:1,none:true},wave:{file:S+'slabs.glb',node:'wave',tint:[1,1,1],slab:1,none:true},broken:{file:S+'slabs.glb',node:'broken',tint:[1,1,1],slab:1,none:true},walkers:{file:S+'slabs.glb',node:'walkers',tint:[1,1,1],slab:1,none:true},piece:{file:S+'slabs.glb',node:'piece',tint:[1,1,1],slab:1,none:true},
- flight:{file:S+'flight.glb',tint:[.80,.785,.755],moss:.40,tread:1,none:true},haul:{file:S+'frieze.glb',node:'haul',tint:[1,1,1],moss:.45},down:{file:S+'frieze.glb',node:'down',tint:[1,1,1],moss:.45},laststep:{file:S+'laststep.glb',tint:[1,1,1],glass:1,none:true},
+ flight:{file:S+'flight.glb',tint:[.80,.785,.755],moss:.40,tread:1,none:true},haul:{file:S+'frieze.glb',node:'haul',tint:[1,1,1],moss:.3,calm:0,relief:[3.47,.74,2.21]},down:{file:S+'frieze.glb',node:'down',tint:[1,1,1],moss:.3,calm:0,relief:[3.18,.96,2.43]},laststep:{file:S+'laststep.glb',tint:[1,1,1],glass:1,none:true},
  /* the region's kit: the stones of the carvers, the work of the Watch */
  wall_f:k('road_wall',{tint:[.92,.92,.92],...old}),wall_w:k('road_wall_wave',{tint:[.92,.92,.92],...old}),wall_p:k('road_wall_walkers',{tint:[.92,.92,.92],...old}),wall_b:k('road_wall_broken',{tint:[.92,.92,.92],...old}),post:k('road_wall_low_post',{tint:[.92,.92,.92],...old}),door:k('rock_door',{tint:[.80,.80,.78],...old}),
  pave_a:k('paving_slab_a',{tint:[.86,.84,.80],moss:.3,none:true}),pave_b:k('paving_slab_b',{tint:[.86,.84,.80],moss:.3,none:true}),pave_c:k('paving_slab_c',{tint:[.86,.84,.80],moss:.3,none:true}),baskets:{file:W+'camp_kit/camp_kit.glb',node:'camp-baskets',tint:[1,1,1]},tools:{file:W+'camp_kit/camp_kit.glb',node:'camp-tools',tint:[1,1,1]},
